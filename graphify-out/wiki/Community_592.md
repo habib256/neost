@@ -1,27 +1,25 @@
 # Community 592
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Voice** (6 connections) — `src/audio/DriveSoundMix.hpp`
-- **size_t** (2 connections)
-- **gain** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **pcm** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **pos** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **retro_core_option_v2_category** (4 connections) — `src/libretro/libretro.h`
+- **desc** (1 connections) — `src/libretro/libretro.h`
+- **info** (1 connections) — `src/libretro/libretro.h`
+- **key** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 321](Community_321.md) (2 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSoundMix.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

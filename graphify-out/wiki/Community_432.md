@@ -1,39 +1,33 @@
 # Community 432
 
-> 14 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **impl_** (16 connections) — `src/core/EmuFiber.hpp`
-- **pthread_t** (1 connections)
-- **condition_variable** (1 connections)
-- **mutex** (1 connections)
-- **size_t** (1 connections)
-- **cv** (1 connections) — `src/core/EmuFiber.cpp`
-- **fiber** (1 connections) — `src/core/EmuFiber.cpp`
-- **fiberTurn** (1 connections) — `src/core/EmuFiber.cpp`
-- **host** (1 connections) — `src/core/EmuFiber.cpp`
-- **m** (1 connections) — `src/core/EmuFiber.cpp`
-- **map** (1 connections) — `src/core/EmuFiber.cpp`
-- **mapBytes** (1 connections) — `src/core/EmuFiber.cpp`
-- **quit** (1 connections) — `src/core/EmuFiber.cpp`
-- **ucontext_t** (1 connections)
+- **cpu_stop_irq_logic.cpp** (10 connections) — `tests/cpu_stop_irq_logic.cpp`
+- **Result** (5 connections) — `tests/cpu_stop_irq_logic.cpp`
+- **runProbe()** (5 connections) — `tests/cpu_stop_irq_logic.cpp`
+- **probeRom()** (4 connections) — `tests/cpu_stop_irq_logic.cpp`
+- **testCpuStopIrq()** (3 connections) — `tests/cpu_stop_irq_logic.cpp`
+- **halted** (2 connections) — `tests/cpu_stop_irq_logic.cpp`
+- **array** (1 connections)
+- **data** (1 connections) — `tests/cpu_stop_irq_logic.cpp`
 
 ## Relationships
 
-- [Community 59](Community_59.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 377](Community_377.md) (1 shared connections)
+- [Community 452](Community_452.md) (5 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 132](Community_132.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `tests/cpu_stop_irq_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 18 (90%)
+- INFERRED: 2 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,13 +1,12 @@
 # Community 114
 
-> 26 nodes
+> 25 nodes
 
 ## Key Concepts
 
 - **Touch** (18 connections) — `src/android/main_android.cpp`
 - **handleTouch()** (9 connections) — `src/android/main_android.cpp`
 - **Finger** (6 connections) — `src/android/main_android.cpp`
-- **injectClick()** (4 connections) — `src/android/main_android.cpp`
 - **.slotOf()** (3 connections) — `src/android/main_android.cpp`
 - **SDL_FingerID** (3 connections)
 - **.freeSlot()** (2 connections) — `src/android/main_android.cpp`
@@ -29,11 +28,11 @@
 - **remX** (1 connections) — `src/android/main_android.cpp`
 - **remY** (1 connections) — `src/android/main_android.cpp`
 - **startMs** (1 connections) — `src/android/main_android.cpp`
-- *... and 1 more nodes in this community*
+- **travel** (1 connections) — `src/android/main_android.cpp`
 
 ## Relationships
 
-- [Community 228](Community_228.md) (7 shared connections)
+- [Community 228](Community_228.md) (5 shared connections)
 - [Community 200](Community_200.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 
@@ -44,8 +43,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 36 (95%)
-- INFERRED: 2 (5%)
+- EXTRACTED: 33 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

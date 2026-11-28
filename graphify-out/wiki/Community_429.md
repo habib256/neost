@@ -1,13 +1,11 @@
 # Community 429
 
-> 19 nodes
+> 17 nodes
 
 ## Key Concepts
 
 - **Blitter et IRQ MegaSTE : contrôle des domaines d'horloge** (10 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
 - **Décomposition de l'écart global (2026-10-19)** (9 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
-- **.finishTransfer()** (5 connections) — `src/core/Blitter.hpp`
-- **Cohérence BUSY / GPU_DONE dans NeoST** (3 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
 - **Audit indépendant et expériences causales** (1 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
 - **Borne de durée** (1 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
 - **Correctif NeoST indépendant** (1 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
@@ -26,21 +24,17 @@
 
 ## Relationships
 
-- [Community 417](Community_417.md) (2 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 419](Community_419.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 435](Community_435.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/HATARI_MEGASTE_AUDIT.md`
-- `src/core/Blitter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (83%)
-- INFERRED: 4 (17%)
+- EXTRACTED: 18 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

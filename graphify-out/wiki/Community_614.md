@@ -14,8 +14,8 @@
 
 - [Community 39](Community_39.md) (1 shared connections)
 - [Community 397](Community_397.md) (1 shared connections)
-- [Community 449](Community_449.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 560](Community_560.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 

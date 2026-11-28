@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **EM_JS()** (4 connections) — `src/core/EmuFiber.cpp`
-- **Module** (1 connections)
-- **neost_jspi_park** (1 connections)
-- **neost_jspi_release** (1 connections)
+- **retro_system_content_info_override** (4 connections) — `src/libretro/libretro.h`
+- **extensions** (1 connections) — `src/libretro/libretro.h`
+- **need_fullpath** (1 connections) — `src/libretro/libretro.h`
+- **persistent_data** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 377](Community_377.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 

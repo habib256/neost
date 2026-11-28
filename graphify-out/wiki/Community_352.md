@@ -1,6 +1,6 @@
 # Community 352
 
-> 21 nodes
+> 23 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,8 @@
 - **10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)** (7 connections) — `docs/HATARI_MAPPING.md`
 - **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.pexecBpCreated()** (4 connections) — `src/io/GemdosHd.hpp`
+- **1. Bus & mémoire (ioMem.c, cpu/memory.c, stMemory.c)** (3 connections) — `docs/HATARI_MAPPING.md`
+- **3. MFP 68901 (mfp.c)** (3 connections) — `docs/HATARI_MAPPING.md`
 - **.setAnalog()** (2 connections) — `src/io/StePads.hpp`
 - **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Écarts voulus — ne pas réaligner** (2 connections) — `docs/HATARI_DIVERGENCES.md`
@@ -33,11 +35,13 @@
 - [Community 106](Community_106.md) (1 shared connections)
 - [Community 397](Community_397.md) (1 shared connections)
 - [Community 419](Community_419.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
+- [Community 508](Community_508.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 215](Community_215.md) (1 shared connections)
 - [Community 483](Community_483.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
+- [Community 396](Community_396.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 24 (80%)
-- INFERRED: 6 (20%)
+- EXTRACTED: 24 (71%)
+- INFERRED: 10 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

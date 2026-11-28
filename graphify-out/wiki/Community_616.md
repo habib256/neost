@@ -4,9 +4,9 @@
 
 ## Key Concepts
 
-- **retro_controller_description** (3 connections) — `src/libretro/libretro.h`
-- **desc** (1 connections) — `src/libretro/libretro.h`
-- **id** (1 connections) — `src/libretro/libretro.h`
+- **retro_hw_render_interface** (3 connections) — `src/libretro/libretro.h`
+- **interface_type** (1 connections) — `src/libretro/libretro.h`
+- **interface_version** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 

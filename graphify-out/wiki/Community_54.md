@@ -22,7 +22,7 @@
 - **u8** (4 connections)
 - **.read32()** (3 connections) — `tools/moira_bare_bench.cpp`
 - **.write32()** (3 connections) — `tools/moira_bare_bench.cpp`
-- **.sync()** (2 connections) — `tools/moira_bare_bench.cpp`
+- **V3 est CLOS : l'attribution de ligne à la grille réelle devient le défaut — et le verrou ne faisait rien (2026-09-01)** (3 connections) — `CHANGELOG.md`
 - **main()** (2 connections) — `tools/moira_bare_bench.cpp`
 - **i64** (2 connections)
 - **.BareMoira()** (1 connections) — `tools/moira_bare_bench.cpp`
@@ -33,19 +33,21 @@
 
 ## Relationships
 
-- [Community 102](Community_102.md) (3 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
 - [Community 9](Community_9.md) (2 shared connections)
 - [Community 57](Community_57.md) (1 shared connections)
-- [Community 205](Community_205.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 396](Community_396.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `extern/moira/Moira/MoiraTypes.h`
 - `tools/moira_bare_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 76 (96%)
+- EXTRACTED: 77 (96%)
 - INFERRED: 3 (4%)
 - AMBIGUOUS: 0 (0%)
 

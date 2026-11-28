@@ -2,7 +2,7 @@
 // CRC-CCITT, bourrage, adresse, fin/abort, FIFO de statuts et horloge DPLL.
 #include "io/Scc.hpp"
 
-#include <array>
+#include <algorithm>
 #include <cstdio>
 #include <vector>
 
@@ -95,17 +95,48 @@ bool testTtSdlc() {
     tx.send({0x42, 0xff});
     check(rx.scc.receiveSdlcFrame(tx.wire) && rx.drain().empty() && rx.rr(7) == 0,
           "address search drops nonmatching station");
+    rx.wr(3, 0xd7);  // adresse programmée $31, comparaison sur quatre bits
+    tx.send({0x3e, 0x11});
+    check(rx.scc.receiveSdlcFrame(tx.wire) && rx.drain().size() == 4,
+          "four-bit SDLC address search accepts a matching high nibble");
+    rx.rr(7); rx.rr(1);
+    tx.send({0x41, 0x11});
+    check(rx.scc.receiveSdlcFrame(tx.wire) && rx.drain().empty(),
+          "four-bit SDLC address search rejects a different high nibble");
+    rx.wr(3, 0xd5);
     tx.send({0xff, 0x7e, 0xff});
     check(tx.wire.size() > (3 + 2 + 2) * 8, "bit stuffing escapes all-ones and payload flag");
     check(rx.scc.receiveSdlcFrame(tx.wire), "broadcast bypasses address filter");
     const auto broadcast = rx.drain();
     check(broadcast.size() == 5 && broadcast[0] == 0xff && broadcast[1] == 0x7e && broadcast[2] == 0xff,
           "receiver removes stuffed bits");
+    rx.rr(7); rx.rr(1);
 
     tx.wr(10, 0x84); // aborte sur underrun, même si CRC activé
-    tx.send({0x31, 0x11});
-    check(rx.scc.receiveSdlcFrame(tx.wire) && (rx.rr(0) & 0x90) == 0x90 && rx.drain().empty(),
-          "seven ones latch Abort and return RX to Hunt");
+    const std::vector<uint8_t> interrupted = {0x31, 0x11, 0x22, 0x33, 0x44, 0x00};
+    tx.send(interrupted);
+    const auto flaggedAbort = tx.wire;
+    auto openAbort = flaggedAbort;
+    openAbort.resize(openAbort.size() - 8); // le réseau reste à un, sans drapeau
+    check(rx.scc.receiveSdlcFrame(openAbort), "receive an unterminated abort");
+    const auto prefix = rx.drain();
+    check(prefix.size() >= 4 && prefix.size() <= interrupted.size() &&
+          std::equal(prefix.begin(), prefix.end(), interrupted.begin()),
+          "an abort preserves previously assembled data");
+    check((rx.rr(0) & 0x90) == 0x90 && rx.rr(7) == 0x40 && rx.rr(6) == prefix.size(),
+          "an unterminated abort sets Abort/Hunt and records the delivered count");
+    rx.rr(1);
+    auto zeroAfterAbort = openAbort;
+    zeroAfterAbort.push_back(0);
+    check(rx.scc.receiveSdlcFrame(zeroAfterAbort) && rx.drain() == prefix &&
+          (rx.rr(0) & 0x90) == 0x10, "zero ends Abort while RX remains in Hunt");
+    rx.rr(7); rx.rr(1);
+    check(rx.scc.receiveSdlcFrame(flaggedAbort) && rx.drain() == prefix &&
+          (rx.rr(0) & 0x90) == 0, "flag after abort resynchronizes RX");
+    rx.rr(7); rx.rr(1);
+    tx.send({0x42, 0x11, 0x22, 0x33, 0});
+    check(rx.scc.receiveSdlcFrame(tx.wire) && rx.drain().empty() && rx.rr(7) == 0,
+          "aborted frame for another station does not enter either FIFO");
 
     rx.wr(3, 0xd1); tx.wr(10, 0x80); tx.send(checkString);
     check(rx.scc.receiveSdlcFrame(tx.wire), "queue frame before saving");
@@ -118,6 +149,13 @@ bool testTtSdlc() {
     restored.scc.serialize(load);
     restored.sched.serialize(load);
     check(load.ok() && restored.drain() == expected, "restore a received frame in progress");
+    check(rx.scc.receiveSdlcFrame(openAbort) && rx.scc.receiveSdlcFrame(tx.wire),
+          "queue a frame after an unterminated abort");
+    auto sequence = expected;
+    sequence.insert(sequence.end(), prefix.begin(), prefix.end());
+    sequence.insert(sequence.end(), expected.begin(), expected.end());
+    check(rx.drain() == sequence && !(rx.rr(0) & 0x90),
+          "back-to-back frames preserve receive order and leave Hunt at the next flag");
 
     SdlcRig loop;
     loop.wr(14, 0x10); // boucle locale sans changer la configuration du DPLL

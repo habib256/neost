@@ -1,6 +1,6 @@
 # Community 237
 
-> 29 nodes
+> 30 nodes
 
 ## Key Concepts
 
@@ -13,6 +13,7 @@
 - **6. 🔌 Extensions — matériel réel, OFF par défaut** (3 connections) — `TODO.md`
 - **9. 🔁 Validation du port et questions du 68000** (3 connections) — `TODO.md`
 - **3.2 MFP 68901** (2 connections) — `TODO.md`
+- **8. 🧱 Dette d'architecture et de documentation** (2 connections) — `TODO.md`
 - **Règles de tenue de ce fichier** (2 connections) — `TODO.md`
 - **10. Suites du Falcon expérimental et travaux communs** (1 connections) — `TODO.md`
 - **2. 🥅 Le filet de l'échange** (1 connections) — `TODO.md`
@@ -28,19 +29,18 @@
 - **Dette de l'adaptateur CPU** (1 connections) — `TODO.md`
 - **Instruments** (1 connections) — `TODO.md`
 - **Monter l'échelle** (1 connections) — `TODO.md`
-- **Priorité actuelle — Atari TT030** (1 connections) — `TODO.md`
-- *... and 4 more nodes in this community*
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
 - [Community 39](Community_39.md) (1 shared connections)
-- [Community 95](Community_95.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 449](Community_449.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
+- [Community 173](Community_173.md) (1 shared connections)
+- [Community 104](Community_104.md) (1 shared connections)
+- [Community 508](Community_508.md) (1 shared connections)
+- [Community 539](Community_539.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
 - [Community 30](Community_30.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,7 +48,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 31 (86%)
+- EXTRACTED: 32 (86%)
 - INFERRED: 5 (14%)
 - AMBIGUOUS: 0 (0%)
 

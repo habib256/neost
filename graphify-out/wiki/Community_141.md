@@ -33,20 +33,21 @@
 
 ## Relationships
 
-- [Community 18](Community_18.md) (19 shared connections)
+- [Community 18](Community_18.md) (23 shared connections)
 - [Community 100](Community_100.md) (7 shared connections)
-- [Community 26](Community_26.md) (7 shared connections)
 - [Community 3](Community_3.md) (5 shared connections)
 - [Community 287](Community_287.md) (4 shared connections)
-- [Community 283](Community_283.md) (2 shared connections)
+- [Community 26](Community_26.md) (3 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
 - [Community 273](Community_273.md) (2 shared connections)
 - [Community 204](Community_204.md) (2 shared connections)
-- [Community 207](Community_207.md) (1 shared connections)
-- [Community 369](Community_369.md) (1 shared connections)
-- [Community 325](Community_325.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 124](Community_124.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `tools/run_all.py`
 - `tools/run_closure_intro_guard.py`
 - `tools/run_perfbench.py`

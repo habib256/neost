@@ -1,30 +1,28 @@
 # Community 578
 
-> 6 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **retro_set_environment()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **scanTosFiles()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_init()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **buildOptions()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **registerDiskControl()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_environment_t** (1 connections)
+- **testMfpUsartControl()** (4 connections) — `tests/mfp_usart_control_logic.cpp`
+- **mfp_usart_control_logic.cpp** (4 connections) — `tests/mfp_usart_control_logic.cpp`
+- **main()** (2 connections) — `tests/mfp_usart_control_logic.cpp`
 
 ## Relationships
 
-- [Community 248](Community_248.md) (5 shared connections)
-- [Community 296](Community_296.md) (2 shared connections)
-- [Community 186](Community_186.md) (2 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `tests/mfp_usart_control_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (71%)
+- INFERRED: 2 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

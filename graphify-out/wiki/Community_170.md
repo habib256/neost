@@ -19,7 +19,7 @@
 - **.updateRestore()** (12 connections) — `src/io/Fdc.hpp`
 - **.updateSeek()** (12 connections) — `src/io/Fdc.hpp`
 - **.updateStep()** (12 connections) — `src/io/Fdc.hpp`
-- **.updateFloppyDensity()** (10 connections) — `src/io/Fdc.hpp`
+- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
 - **.bufferSize()** (9 connections) — `src/io/Fdc.hpp`
 - **.nextIndexCycles()** (7 connections) — `src/io/Fdc.hpp`
 - **.bufferReset()** (7 connections) — `src/io/Fdc.hpp`
@@ -32,12 +32,11 @@
 
 ## Relationships
 
-- [Community 95](Community_95.md) (47 shared connections)
-- [Community 12](Community_12.md) (26 shared connections)
-- [Community 24](Community_24.md) (17 shared connections)
-- [Community 486](Community_486.md) (5 shared connections)
-- [Community 78](Community_78.md) (1 shared connections)
-- [Community 406](Community_406.md) (1 shared connections)
+- [Community 95](Community_95.md) (30 shared connections)
+- [Community 12](Community_12.md) (25 shared connections)
+- [Community 24](Community_24.md) (21 shared connections)
+- [Community 173](Community_173.md) (13 shared connections)
+- [Community 451](Community_451.md) (7 shared connections)
 
 ## Source Files
 
@@ -45,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 46 (25%)
-- INFERRED: 140 (75%)
+- EXTRACTED: 45 (24%)
+- INFERRED: 141 (76%)
 - AMBIGUOUS: 0 (0%)
 
 ---

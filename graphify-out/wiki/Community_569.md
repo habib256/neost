@@ -1,29 +1,27 @@
 # Community 569
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **SCSI du TT** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **retro_frame_time_callback** (5 connections) — `src/libretro/libretro.h`
+- **retro_frame_time_callback_t** (1 connections)
+- **retro_usec_t** (1 connections)
+- **callback** (1 connections) — `src/libretro/libretro.h`
+- **reference** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (86%)
-- INFERRED: 1 (14%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

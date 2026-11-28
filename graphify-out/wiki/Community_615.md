@@ -4,9 +4,9 @@
 
 ## Key Concepts
 
-- **retro_keyboard_callback** (3 connections) — `src/libretro/libretro.h`
-- **retro_keyboard_event_t** (1 connections)
-- **callback** (1 connections) — `src/libretro/libretro.h`
+- **retro_core_option_value** (3 connections) — `src/libretro/libretro.h`
+- **label** (1 connections) — `src/libretro/libretro.h`
+- **value** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 

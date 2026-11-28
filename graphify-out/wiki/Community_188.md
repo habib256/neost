@@ -22,11 +22,11 @@
 
 ## Relationships
 
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
 - [Community 392](Community_392.md) (1 shared connections)
 - [Community 298](Community_298.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
 
 ## Source Files
 

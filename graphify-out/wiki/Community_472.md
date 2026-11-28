@@ -1,12 +1,13 @@
 # Community 472
 
-> 27 nodes
+> 31 nodes
 
 ## Key Concepts
 
 - **Rig** (20 connections) — `tests/ipf_image_logic.cpp`
 - **testIpfImage()** (18 connections) — `tests/ipf_image_logic.cpp`
 - **.data()** (7 connections) — `tests/ipf_image_logic.cpp`
+- **TrackRev** (6 connections) — `src/io/IpfImage.hpp`
 - **.readSector()** (5 connections) — `tests/ipf_image_logic.cpp`
 - **.reg()** (5 connections) — `tests/ipf_image_logic.cpp`
 - **Checks** (4 connections) — `tests/ipf_image_logic.cpp`
@@ -18,6 +19,9 @@
 - **.irq()** (2 connections) — `tests/ipf_image_logic.cpp`
 - **.select()** (2 connections) — `tests/ipf_image_logic.cpp`
 - **.Rig()** (1 connections) — `tests/ipf_image_logic.cpp`
+- **bytes** (1 connections) — `src/io/IpfImage.hpp`
+- **cylinder** (1 connections) — `src/io/IpfImage.hpp`
+- **head** (1 connections) — `src/io/IpfImage.hpp`
 - **count** (1 connections) — `tests/ipf_image_logic.cpp`
 - **failures** (1 connections) — `tests/ipf_image_logic.cpp`
 - **Bus** (1 connections)
@@ -25,30 +29,27 @@
 - **Mfp** (1 connections)
 - **Scheduler** (1 connections)
 - **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/ipf_image_logic.cpp`
-- **fdc** (1 connections) — `tests/ipf_image_logic.cpp`
-- **live** (1 connections) — `tests/ipf_image_logic.cpp`
-- **mfp** (1 connections) — `tests/ipf_image_logic.cpp`
-- *... and 2 more nodes in this community*
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
 - [Community 163](Community_163.md) (7 shared connections)
 - [Community 102](Community_102.md) (5 shared connections)
 - [Community 583](Community_583.md) (2 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
-- [Community 31](Community_31.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 624](Community_624.md) (1 shared connections)
+- [Community 31](Community_31.md) (2 shared connections)
+- [Community 143](Community_143.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
+- `src/io/IpfImage.hpp`
 - `tests/ipf_image_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 48 (89%)
-- INFERRED: 6 (11%)
+- EXTRACTED: 53 (90%)
+- INFERRED: 6 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

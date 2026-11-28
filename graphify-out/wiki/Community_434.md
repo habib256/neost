@@ -1,42 +1,29 @@
 # Community 434
 
-> 13 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **KeyZone** (14 connections) — `src/audio/MidiZones.hpp`
-- **.feed()** (9 connections) — `src/audio/MidiInHost.hpp`
-- **.pushForTest()** (7 connections) — `src/audio/MidiInHost.hpp`
-- **.deviceForTest()** (6 connections) — `src/audio/MidiInHost.hpp`
-- **.emitMessage()** (5 connections) — `src/audio/MidiInHost.hpp`
-- **.enqueue()** (3 connections) — `src/audio/MidiInHost.hpp`
-- **Device** (3 connections)
-- **size_t** (3 connections)
-- **.operator==()** (1 connections) — `src/audio/MidiZones.hpp`
-- **channel** (1 connections) — `src/audio/MidiZones.hpp`
-- **hi** (1 connections) — `src/audio/MidiZones.hpp`
-- **lo** (1 connections) — `src/audio/MidiZones.hpp`
-- **transpose** (1 connections) — `src/audio/MidiZones.hpp`
+- **setMouseCaptured()** (5 connections) — `src/web/main_web.cpp`
+- **onKey()** (4 connections) — `src/web/main_web.cpp`
+- **onPointerLockChange()** (4 connections) — `src/web/main_web.cpp`
+- **onMouseButton()** (3 connections) — `src/web/main_web.cpp`
+- **GLFWwindow** (3 connections)
+- **EM_BOOL** (1 connections)
+- **EmscriptenPointerlockChangeEvent** (1 connections)
 
 ## Relationships
 
-- [Community 300](Community_300.md) (7 shared connections)
-- [Community 4](Community_4.md) (5 shared connections)
-- [Community 220](Community_220.md) (5 shared connections)
-- [Community 185](Community_185.md) (2 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 361](Community_361.md) (1 shared connections)
+- [Community 68](Community_68.md) (5 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiInHost.hpp`
-- `src/audio/MidiZones.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (82%)
-- INFERRED: 7 (18%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

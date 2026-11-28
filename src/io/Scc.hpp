@@ -230,7 +230,7 @@ private:
     std::function<void(const std::vector<uint8_t>&)> sdlcSink_;
     struct Sdlc {
         std::vector<uint8_t> txBits;
-        std::vector<uint16_t> rxBytes; // données et RR1 de fin de trame
+        std::vector<uint16_t> rxBytes; // données avec RR1, ou transitions du fil SDLC
         uint32_t rxOffset = 0;
         uint16_t txCrc = 0, rxCount = 0;
         uint32_t status[10] = {};     // compteur 14 bits + cinq bits RR1
@@ -244,6 +244,7 @@ private:
     void finishSdlcFrame(bool explicitAbort);
     bool queueSdlcFrame(const std::vector<uint8_t>& bits, bool local);
     void advanceSdlcRx();
+    void finishSdlcRxCount(uint8_t status);
     void sdlcDpllCommand(uint8_t command);
     void serializeSdlc(StateArchive& ar);
     int externalRtxc(int channel) const { return ttClock_ && channel == 1 ? 2457600 : 3672000; }

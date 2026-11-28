@@ -1,58 +1,66 @@
 # Community 23
 
-> 38 nodes
+> 67 nodes
 
 ## Key Concepts
 
-- **StackFrame** (25 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Restart** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **BusError** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **AddressError** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **PrefetchQueue** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **exception** (4 connections)
-- **u16** (4 connections)
-- **u32** (4 connections)
-- **Moira::earlyAddressError()** (3 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **.BusError()** (3 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Moira::writeStackFrameAEBE()** (2 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **.AddressError()** (2 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **stackFrame** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **complete** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **custom** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **stackFrame** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **upperWord** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **edb** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **irc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **ird** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **entrySsp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **entryUsp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **fault** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **framePC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **frameSp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- *... and 13 more nodes in this community*
+- **main()** (196 connections) — `tests/selftest_logic.cpp`
+- **selftest_logic.cpp** (109 connections) — `tests/selftest_logic.cpp`
+- **checkBool()** (41 connections) — `tests/selftest_logic.cpp`
+- **checkStr()** (20 connections) — `tests/selftest_logic.cpp`
+- **checkInt()** (17 connections) — `tests/selftest_logic.cpp`
+- **checkHex()** (15 connections) — `tests/selftest_logic.cpp`
+- **testTosImageLoad()** (12 connections) — `tests/selftest_logic.cpp`
+- **testPortDevices()** (10 connections) — `tests/selftest_logic.cpp`
+- **testAndroidRoms()** (9 connections) — `tests/selftest_logic.cpp`
+- **testArchives()** (9 connections) — `tests/selftest_logic.cpp`
+- **testMidiZones()** (9 connections) — `tests/selftest_logic.cpp`
+- **AndroidRoms.hpp** (9 connections) — `src/android/AndroidRoms.hpp`
+- **testDmaSoundTruthTable()** (8 connections) — `tests/selftest_logic.cpp`
+- **testIkbdProtocol()** (8 connections) — `tests/selftest_logic.cpp`
+- **testArchiveDisks()** (7 connections) — `tests/selftest_logic.cpp`
+- **testBlitterTruthTable()** (7 connections) — `tests/selftest_logic.cpp`
+- **testMfpTimerLiveRead()** (7 connections) — `tests/selftest_logic.cpp`
+- **testMidiTimecode()** (7 connections) — `tests/selftest_logic.cpp`
+- **MissingHw** (6 connections) — `src/core/MachineType.hpp`
+- **testChannelMask()** (6 connections) — `tests/selftest_logic.cpp`
+- **testFixBools()** (6 connections) — `tests/selftest_logic.cpp`
+- **testJoyScript()** (6 connections) — `tests/selftest_logic.cpp`
+- **testMidiInJitter()** (6 connections) — `tests/selftest_logic.cpp`
+- **testStKeysCountries()** (6 connections) — `tests/selftest_logic.cpp`
+- **testTwoCpus()** (6 connections) — `tests/selftest_logic.cpp`
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [Community 64](Community_64.md) (9 shared connections)
-- [Community 57](Community_57.md) (5 shared connections)
-- [Community 166](Community_166.md) (3 shared connections)
-- [Community 16](Community_16.md) (3 shared connections)
-- [Community 281](Community_281.md) (2 shared connections)
-- [Community 155](Community_155.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
-- [Community 33](Community_33.md) (1 shared connections)
+- [Community 41](Community_41.md) (59 shared connections)
+- [Community 4](Community_4.md) (26 shared connections)
+- [Community 102](Community_102.md) (19 shared connections)
+- [Community 452](Community_452.md) (18 shared connections)
+- [Community 138](Community_138.md) (17 shared connections)
+- [Community 104](Community_104.md) (14 shared connections)
+- [Community 101](Community_101.md) (12 shared connections)
+- [Community 150](Community_150.md) (7 shared connections)
+- [Community 366](Community_366.md) (5 shared connections)
+- [Community 303](Community_303.md) (4 shared connections)
+- [Community 132](Community_132.md) (4 shared connections)
+- [Community 449](Community_449.md) (3 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraDataflow_cpp.h`
-- `extern/moira/Moira/MoiraExceptions_cpp.h`
-- `extern/moira/Moira/MoiraTypes.h`
+- `CHANGELOG.md`
+- `src/android/AndroidRoms.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/Pacing.hpp`
+- `tests/libretro_frontier_logic.cpp`
+- `tests/machine_mfp_tx_logic.cpp`
+- `tests/machine_midi_logic.cpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 69 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 305 (61%)
+- INFERRED: 192 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

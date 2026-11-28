@@ -1,15 +1,13 @@
 # Community 229
 
-> 53 nodes
+> 37 nodes
 
 ## Key Concepts
 
 - **MMU040** (39 connections) — `extern/moira/Moira/MMU/MMU040.h`
 - **MMU040.cpp** (21 connections) — `extern/moira/Moira/MMU/MMU040.cpp`
 - **u32** (14 connections)
-- **Atc040Entry** (13 connections) — `extern/moira/Moira/MMU/MMU040.h`
 - **u8** (6 connections)
-- **TTResult** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
 - **.translate()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
 - **.peek()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
 - **.atcFind()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
@@ -23,20 +21,24 @@
 - **.reset()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
 - **.readDescriptor()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
 - **.setTC()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atcTouch()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
 - **.atcFlushPage()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
 - **.setITT0()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
 - **.setITT1()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
 - **.setDTT0()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
 - **.setDTT1()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- *... and 28 more nodes in this community*
+- **.MMU040()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.atcFlush()** (2 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.isEnabled()** (1 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 149](Community_149.md) (3 shared connections)
+- [Community 377](Community_377.md) (8 shared connections)
+- [Community 149](Community_149.md) (2 shared connections)
+- [Community 582](Community_582.md) (2 shared connections)
 - [Community 329](Community_329.md) (1 shared connections)
-- [Community 492](Community_492.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
+- [Community 490](Community_490.md) (1 shared connections)
+- [Community 253](Community_253.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,7 +47,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 105 (99%)
+- EXTRACTED: 90 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

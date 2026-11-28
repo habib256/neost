@@ -1,63 +1,59 @@
 # Community 14
 
-> 208 nodes
+> 122 nodes
 
 ## Key Concepts
 
 - **Bus** (237 connections) — `src/core/Bus.hpp`
-- **Bus.cpp** (109 connections) — `src/core/Bus.cpp`
-- **.mmioWrite8()** (11 connections) — `src/core/Bus.hpp`
-- **.mmioRead8()** (8 connections) — `src/core/Bus.hpp`
-- **.hostRamPtr()** (8 connections) — `src/core/Bus.hpp`
-- **.aciaOddByteIsChipCycle()** (7 connections) — `src/core/Bus.hpp`
-- **.mmioTable()** (7 connections) — `src/core/Bus.hpp`
-- **.runTtSccDma()** (7 connections) — `src/core/Bus.hpp`
-- **A31 — le dispatch MMIO devient une table, et sa cohérence est PROUVÉE (2026-08-28)** (7 connections) — `CHANGELOG.md`
-- **MmioSlot** (6 connections) — `src/core/Bus.hpp`
-- **.ramSpaceRead8()** (6 connections) — `src/core/Bus.hpp`
-- **.mmioSlotFor()** (6 connections) — `src/core/Bus.hpp`
-- **.ramCycleMask()** (6 connections) — `src/core/Bus.hpp`
-- **.dmaRead8()** (5 connections) — `src/core/Bus.hpp`
-- **.dmaWrite8()** (5 connections) — `src/core/Bus.hpp`
-- **.videoRead16At()** (5 connections) — `src/core/Bus.hpp`
-- **.ramCycleRead16Slow()** (5 connections) — `src/core/Bus.hpp`
-- **.mmioTableSize()** (5 connections) — `src/core/Bus.hpp`
-- **.steVpaVoidWait()** (5 connections) — `src/core/Bus.hpp`
-- **.syncTtSccDmaIrq()** (5 connections) — `src/core/Bus.hpp`
-- **.resetTtSccDma()** (5 connections) — `src/core/Bus.hpp`
-- **.syncTtPaletteToSt()** (5 connections) — `src/core/Bus.hpp`
 - **.megaSteCacheFlush()** (5 connections) — `src/core/Bus.hpp`
-- **.megaSteCacheable()** (5 connections) — `src/core/Bus.hpp`
-- **.seedResetVectors()** (4 connections) — `src/core/Bus.hpp`
-- *... and 183 more nodes in this community*
+- **.read16Slow()** (3 connections) — `src/core/Bus.hpp`
+- **.wrMsteCtl()** (3 connections) — `src/core/Bus.hpp`
+- **.megaSteCacheFlushIfEnabled()** (3 connections) — `src/core/Bus.hpp`
+- **.read16()** (3 connections) — `src/core/Bus.hpp`
+- **Blitter** (2 connections) — `src/core/Bus.hpp`
+- **Cpu68k** (2 connections) — `src/core/Bus.hpp`
+- **DmaSound** (2 connections) — `src/core/Bus.hpp`
+- **Fdc** (2 connections) — `src/core/Bus.hpp`
+- **GemdosHd** (2 connections) — `src/core/Bus.hpp`
+- **Ikbd** (2 connections) — `src/core/Bus.hpp`
+- **Isp1160** (2 connections) — `src/core/Bus.hpp`
+- **Mfp** (2 connections) — `src/core/Bus.hpp`
+- **MidiAcia** (2 connections) — `src/core/Bus.hpp`
+- **Ne2000** (2 connections) — `src/core/Bus.hpp`
+- **Rtc** (2 connections) — `src/core/Bus.hpp`
+- **Scc** (2 connections) — `src/core/Bus.hpp`
+- **Shifter** (2 connections) — `src/core/Bus.hpp`
+- **YM2149** (2 connections) — `src/core/Bus.hpp`
+- **.lastMissingIoPc()** (2 connections) — `src/core/Bus.hpp`
+- **.lastMissingIoVector()** (2 connections) — `src/core/Bus.hpp`
+- **.lastVoidWritePc()** (2 connections) — `src/core/Bus.hpp`
+- **.megaSteCacheEnabled()** (2 connections) — `src/core/Bus.hpp`
+- **.megaSteReset()** (2 connections) — `src/core/Bus.hpp`
+- *... and 97 more nodes in this community*
 
 ## Relationships
 
-- [Community 131](Community_131.md) (58 shared connections)
-- [Community 102](Community_102.md) (38 shared connections)
-- [Community 449](Community_449.md) (20 shared connections)
+- [Community 207](Community_207.md) (48 shared connections)
+- [Community 131](Community_131.md) (27 shared connections)
+- [Community 102](Community_102.md) (16 shared connections)
+- [Community 399](Community_399.md) (10 shared connections)
 - [Community 244](Community_244.md) (4 shared connections)
-- [Community 95](Community_95.md) (4 shared connections)
-- [Community 41](Community_41.md) (3 shared connections)
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 135](Community_135.md) (1 shared connections)
-- [Community 306](Community_306.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 106](Community_106.md) (1 shared connections)
+- [Community 395](Community_395.md) (4 shared connections)
+- [Community 421](Community_421.md) (4 shared connections)
+- [Community 173](Community_173.md) (4 shared connections)
+- [Community 570](Community_570.md) (3 shared connections)
+- [Community 560](Community_560.md) (3 shared connections)
+- [Community 124](Community_124.md) (2 shared connections)
+- [Community 218](Community_218.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `DEV.md`
-- `docs/MAME_DIVERGENCES.md`
-- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 395 (84%)
-- INFERRED: 77 (16%)
+- EXTRACTED: 259 (98%)
+- INFERRED: 6 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

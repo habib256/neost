@@ -1,6 +1,6 @@
 # Community 163
 
-> 20 nodes
+> 22 nodes
 
 ## Key Concepts
 
@@ -12,10 +12,12 @@
 - **record()** (7 connections) — `tests/ipf_image_logic.cpp`
 - **.elem()** (6 connections) — `tests/ipf_image_logic.cpp`
 - **.end()** (6 connections) — `tests/ipf_image_logic.cpp`
+- **setBe32()** (4 connections) — `tests/ipf_image_logic.cpp`
 - **.bytes()** (4 connections) — `tests/ipf_image_logic.cpp`
 - **.sync3()** (3 connections) — `tests/ipf_image_logic.cpp`
 - **.weak()** (3 connections) — `tests/ipf_image_logic.cpp`
 - **.fill()** (2 connections) — `tests/ipf_image_logic.cpp`
+- **size_t** (1 connections)
 - **BAD_DATA_CRC** (1 connections) — `tests/ipf_image_logic.cpp`
 - **BAD_ID_CRC** (1 connections) — `tests/ipf_image_logic.cpp`
 - **DELETED** (1 connections) — `tests/ipf_image_logic.cpp`
@@ -27,9 +29,10 @@
 
 ## Relationships
 
-- [Community 102](Community_102.md) (12 shared connections)
+- [Community 102](Community_102.md) (7 shared connections)
 - [Community 472](Community_472.md) (7 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 452](Community_452.md) (6 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 - [Community 201](Community_201.md) (1 shared connections)
 - [Community 172](Community_172.md) (1 shared connections)
 
@@ -39,8 +42,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 51 (94%)
-- INFERRED: 3 (6%)
+- EXTRACTED: 54 (95%)
+- INFERRED: 3 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

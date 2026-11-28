@@ -1,11 +1,12 @@
 # Community 109
 
-> 39 nodes
+> 40 nodes
 
 ## Key Concepts
 
 - **StrWriter.h** (58 connections) — `extern/moira/Moira/StrWriter.h`
 - **Ea** (31 connections) — `extern/moira/Moira/StrWriter.h`
+- **Pd** (5 connections) — `extern/moira/Moira/StrWriter.h`
 - **An** (3 connections) — `extern/moira/Moira/StrWriter.h`
 - **Dn** (3 connections) — `extern/moira/Moira/StrWriter.h`
 - **Ai** (2 connections) — `extern/moira/Moira/StrWriter.h`
@@ -28,8 +29,7 @@
 - **Sep** (1 connections) — `extern/moira/Moira/StrWriter.h`
 - **Sfc** (1 connections) — `extern/moira/Moira/StrWriter.h`
 - **Sr** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **Usp** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- *... and 14 more nodes in this community*
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
@@ -37,10 +37,10 @@
 - [Community 222](Community_222.md) (6 shared connections)
 - [Community 169](Community_169.md) (6 shared connections)
 - [Community 327](Community_327.md) (3 shared connections)
+- [Community 23](Community_23.md) (3 shared connections)
 - [Community 385](Community_385.md) (2 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
 - [Community 2](Community_2.md) (2 shared connections)
-- [Community 492](Community_492.md) (1 shared connections)
+- [Community 490](Community_490.md) (1 shared connections)
 - [Community 189](Community_189.md) (1 shared connections)
 - [Community 0](Community_0.md) (1 shared connections)
 - [Community 398](Community_398.md) (1 shared connections)
@@ -52,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 92 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 93 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

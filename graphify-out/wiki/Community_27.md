@@ -1,6 +1,6 @@
 # Community 27
 
-> 103 nodes
+> 106 nodes
 
 ## Key Concepts
 
@@ -26,25 +26,25 @@
 - **L'élection de l'exception MFP : la règle chronologique existait mais ne pouvait jamais s'appliquer (2026-09-02)** (6 connections) — `CHANGELOG.md`
 - **.setCore()** (5 connections) — `src/core/Cpu68k.hpp`
 - **.reset()** (5 connections) — `src/core/Cpu68k.hpp`
+- **.cyclesRunInQuantum()** (5 connections) — `src/core/Cpu68k.hpp`
 - **.cyclesIntoInstr()** (5 connections) — `src/core/Cpu68k.hpp`
 - **.armHblPinAt()** (5 connections) — `src/core/Cpu68k.hpp`
-- **.archState()** (5 connections) — `src/core/Cpu68k.hpp`
-- *... and 78 more nodes in this community*
+- *... and 81 more nodes in this community*
 
 ## Relationships
 
-- [Community 9](Community_9.md) (32 shared connections)
-- [Community 102](Community_102.md) (12 shared connections)
-- [Community 449](Community_449.md) (11 shared connections)
+- [Community 9](Community_9.md) (28 shared connections)
+- [Community 102](Community_102.md) (10 shared connections)
+- [Community 449](Community_449.md) (6 shared connections)
 - [Community 66](Community_66.md) (5 shared connections)
-- [Community 4](Community_4.md) (4 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
+- [Community 291](Community_291.md) (3 shared connections)
+- [Community 88](Community_88.md) (3 shared connections)
 - [Community 314](Community_314.md) (3 shared connections)
-- [Community 468](Community_468.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 380](Community_380.md) (1 shared connections)
-- [Community 138](Community_138.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 171](Community_171.md) (1 shared connections)
+- [Community 113](Community_113.md) (2 shared connections)
+- [Community 218](Community_218.md) (2 shared connections)
+- [Community 160](Community_160.md) (2 shared connections)
+- [Community 131](Community_131.md) (2 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 247 (84%)
-- INFERRED: 47 (16%)
+- EXTRACTED: 250 (83%)
+- INFERRED: 50 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

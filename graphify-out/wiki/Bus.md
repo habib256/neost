@@ -64,8 +64,8 @@
 - TtScsi `EXTRACTED`
 - TtRtc `EXTRACTED`
 - StePads `EXTRACTED`
-- array `EXTRACTED`
 - Scu `EXTRACTED`
+- array `EXTRACTED`
 - FalconNvram `EXTRACTED`
 - CartDevice `EXTRACTED`
 - MmuGlue `EXTRACTED`

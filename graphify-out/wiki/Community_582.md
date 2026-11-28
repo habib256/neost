@@ -1,29 +1,26 @@
 # Community 582
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **ym_c10_noise_logic.cpp** (8 connections) — `tests/ym_c10_noise_logic.cpp`
-- **render()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
-- **testYmC10Noise()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
-- **setReg()** (3 connections) — `tests/ym_c10_noise_logic.cpp`
-- **swing()** (3 connections) — `tests/ym_c10_noise_logic.cpp`
-- **YM2149** (1 connections)
+- **TTResult** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **MATCH** (1 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **NO_MATCH** (1 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **NO_WRITE** (1 connections) — `extern/moira/Moira/MMU/MMU040.h`
 
 ## Relationships
 
-- [Community 102](Community_102.md) (6 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 229](Community_229.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/ym_c10_noise_logic.cpp`
+- `extern/moira/Moira/MMU/MMU040.h`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

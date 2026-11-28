@@ -19,7 +19,7 @@
 
 - [Community 143](Community_143.md) (3 shared connections)
 - [Community 361](Community_361.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
 
 ## Source Files
 

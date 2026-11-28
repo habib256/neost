@@ -1,61 +1,66 @@
 # Community 204
 
-> 41 nodes
+> 70 nodes
 
 ## Key Concepts
 
-- **Assembler** (23 connections) — `tools/timing_extended.py`
-- **cart()** (18 connections) — `tools/run_tt_scsi.py`
+- **Assembler** (27 connections) — `tools/timing_extended.py`
+- **cart()** (19 connections) — `tools/run_tt_scsi.py`
+- **timing_extended.py** (16 connections) — `tools/timing_extended.py`
+- **.w()** (15 connections) — `tools/timing_extended.py`
+- **run_tt_lan.py** (15 connections) — `tools/run_tt_lan.py`
+- **cartridge()** (14 connections) — `tools/make_tt_ram_probe.py`
+- **cartridge()** (14 connections) — `tools/make_tt_timing_probe.py`
 - **build()** (14 connections) — `tools/run_megaste_blitter_checks.py`
 - **build_extended()** (14 connections) — `tools/timing_extended.py`
-- **.w()** (13 connections) — `tools/timing_extended.py`
-- **run_tt_lan.py** (13 connections) — `tools/run_tt_lan.py`
-- **program()** (12 connections) — `tools/run_tt_lan.py`
+- **run_tt_probes.py** (14 connections) — `tools/run_tt_probes.py`
+- **program()** (13 connections) — `tools/run_tt_lan.py`
 - **run_hwtst_loop.py** (12 connections) — `tools/run_hwtst_loop.py`
 - **build_clock()** (11 connections) — `tools/run_hwtst_loop.py`
+- **.branch()** (11 connections) — `tools/timing_extended.py`
 - **build()** (10 connections) — `tools/run_hwtst_loop.py`
+- **.byte()** (10 connections) — `tools/timing_extended.py`
+- **.finish()** (10 connections) — `tools/timing_extended.py`
+- **.label()** (10 connections) — `tools/timing_extended.py`
+- **.long()** (10 connections) — `tools/timing_extended.py`
+- **make_tt_timing_probe.py** (10 connections) — `tools/make_tt_timing_probe.py`
 - **build()** (9 connections) — `tools/run_megaste_bus_oracle.py`
-- **.branch()** (9 connections) — `tools/timing_extended.py`
-- **.long()** (9 connections) — `tools/timing_extended.py`
-- **.byte()** (8 connections) — `tools/timing_extended.py`
-- **.finish()** (8 connections) — `tools/timing_extended.py`
-- **.label()** (8 connections) — `tools/timing_extended.py`
-- **main()** (7 connections) — `tools/run_tt_lan.py`
-- **.address()** (7 connections) — `tools/timing_extended.py`
-- **run()** (6 connections) — `tools/run_timing_oracle.py`
-- **.vector()** (6 connections) — `tools/timing_extended.py`
-- **measure()** (4 connections) — `tools/run_hwtst_loop.py`
-- **measure_clock()** (4 connections) — `tools/run_hwtst_loop.py`
-- **ports()** (4 connections) — `tools/run_tt_lan.py`
-- **check_byte()** (4 connections) — `tools/run_tt_scsi.py`
-- **dma()** (4 connections) — `tools/run_tt_scsi.py`
-- *... and 16 more nodes in this community*
+- **make_tt_ram_probe.py** (9 connections) — `tools/make_tt_ram_probe.py`
+- **main()** (8 connections) — `tools/run_tt_lan.py`
+- **.address()** (8 connections) — `tools/timing_extended.py`
+- **make_timing_probe.py** (7 connections) — `tools/make_timing_probe.py`
+- *... and 45 more nodes in this community*
 
 ## Relationships
 
-- [Community 151](Community_151.md) (17 shared connections)
-- [Community 18](Community_18.md) (11 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
+- [Community 18](Community_18.md) (22 shared connections)
+- [Community 151](Community_151.md) (20 shared connections)
+- [Community 3](Community_3.md) (9 shared connections)
 - [Community 141](Community_141.md) (2 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
-- [Community 283](Community_283.md) (2 shared connections)
+- [Community 253](Community_253.md) (2 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
 - [Community 30](Community_30.md) (1 shared connections)
-- [Community 391](Community_391.md) (1 shared connections)
+- [Community 579](Community_579.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
 
 ## Source Files
 
+- `tools/make_timing_probe.py`
+- `tools/make_tt_ram_probe.py`
+- `tools/make_tt_timing_probe.py`
 - `tools/run_hwtst_loop.py`
 - `tools/run_megaste_blitter_checks.py`
 - `tools/run_megaste_bus_oracle.py`
 - `tools/run_timing_oracle.py`
 - `tools/run_tt_lan.py`
+- `tools/run_tt_probes.py`
 - `tools/run_tt_scsi.py`
 - `tools/timing_extended.py`
 
 ## Audit Trail
 
-- EXTRACTED: 103 (66%)
-- INFERRED: 52 (34%)
+- EXTRACTED: 177 (73%)
+- INFERRED: 67 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

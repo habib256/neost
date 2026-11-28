@@ -1,64 +1,57 @@
 # Community 171
 
-> 38 nodes
+> 56 nodes
 
 ## Key Concepts
 
-- **main()** (57 connections) — `src/headless/main_headless.cpp`
+- **Observe.hpp** (19 connections) — `src/headless/Observe.hpp`
+- **Server.cpp** (18 connections) — `src/headless/Server.cpp`
+- **run()** (13 connections) — `src/headless/Server.cpp`
+- **JoyScript.hpp** (13 connections) — `src/util/JoyScript.hpp`
 - **ProbeSet** (11 connections) — `src/headless/Observe.hpp`
 - **ProbeSpec** (10 connections) — `src/headless/Observe.hpp`
 - **Options** (9 connections) — `src/headless/Server.hpp`
+- **Slot** (8 connections) — `src/headless/Server.cpp`
 - **probeFields()** (8 connections) — `src/headless/Observe.hpp`
+- **parseHexU32()** (7 connections) — `src/util/JoyScript.hpp`
+- **Server.hpp** (7 connections) — `src/headless/Server.hpp`
+- **parse()** (6 connections) — `src/util/JoyScript.hpp`
 - **Machine** (6 connections)
-- **.supported()** (5 connections) — `src/core/EmuFiber.hpp`
-- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
-- **stScancode()** (5 connections) — `src/headless/main_headless.cpp`
 - **addProbe()** (5 connections) — `src/headless/Observe.hpp`
 - **emitProbeLine()** (5 connections) — `src/headless/Observe.hpp`
 - **parseProbeSpec()** (5 connections) — `src/headless/Observe.hpp`
 - **probeValue()** (5 connections) — `src/headless/Observe.hpp`
-- **argHex()** (4 connections) — `src/headless/main_headless.cpp`
-- **argU32()** (4 connections) — `src/headless/main_headless.cpp`
-- **badArg()** (4 connections) — `src/headless/main_headless.cpp`
+- **arity()** (5 connections) — `src/headless/Server.cpp`
+- **string** (5 connections)
 - **ramHash()** (4 connections) — `src/headless/Observe.hpp`
 - **read8()** (4 connections) — `src/headless/Observe.hpp`
 - **screenHash()** (4 connections) — `src/headless/Observe.hpp`
+- **reply()** (4 connections) — `src/headless/Server.cpp`
+- **words()** (4 connections) — `src/headless/Server.cpp`
 - **string** (4 connections)
-- **.mfpPhaseForSeed()** (3 connections) — `src/core/Machine.hpp`
-- **argFrame()** (3 connections) — `src/headless/main_headless.cpp`
-- **usage()** (2 connections) — `src/headless/main_headless.cpp`
-- **mountFloppy** (2 connections) — `src/headless/Server.hpp`
-- **Headless : `--joy-at`, `--joy-script` et `--mouse-at` deviennent répétables (`OUTIL-1`) (2026-08-25)** (2 connections) — `CHANGELOG.md`
-- *... and 13 more nodes in this community*
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 4](Community_4.md) (19 shared connections)
-- [Community 449](Community_449.md) (9 shared connections)
-- [Community 160](Community_160.md) (8 shared connections)
-- [Community 51](Community_51.md) (5 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 138](Community_138.md) (4 shared connections)
-- [Community 119](Community_119.md) (4 shared connections)
-- [Community 99](Community_99.md) (3 shared connections)
-- [Community 383](Community_383.md) (2 shared connections)
+- [Community 452](Community_452.md) (12 shared connections)
+- [Community 4](Community_4.md) (11 shared connections)
+- [Community 160](Community_160.md) (5 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
 - [Community 253](Community_253.md) (2 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 377](Community_377.md) (1 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/EmuFiber.hpp`
-- `src/core/Machine.hpp`
 - `src/headless/Observe.hpp`
+- `src/headless/Server.cpp`
 - `src/headless/Server.hpp`
-- `src/headless/main_headless.cpp`
+- `src/util/JoyScript.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 102 (78%)
-- INFERRED: 29 (22%)
+- EXTRACTED: 130 (97%)
+- INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

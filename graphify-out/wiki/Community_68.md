@@ -1,6 +1,6 @@
 # Community 68
 
-> 72 nodes
+> 76 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **displaySize()** (4 connections) — `src/web/main_web.cpp`
 - **neost_hard_reset()** (4 connections) — `src/web/main_web.cpp`
 - **neost_mount_disk()** (4 connections) — `src/web/main_web.cpp`
-- *... and 47 more nodes in this community*
+- *... and 51 more nodes in this community*
 
 ## Relationships
 
-- [Community 102](Community_102.md) (10 shared connections)
-- [Community 51](Community_51.md) (8 shared connections)
-- [Community 99](Community_99.md) (6 shared connections)
-- [Community 4](Community_4.md) (6 shared connections)
-- [Community 449](Community_449.md) (5 shared connections)
-- [Community 553](Community_553.md) (5 shared connections)
+- [Community 4](Community_4.md) (7 shared connections)
+- [Community 51](Community_51.md) (6 shared connections)
+- [Community 434](Community_434.md) (5 shared connections)
+- [Community 452](Community_452.md) (5 shared connections)
 - [Community 130](Community_130.md) (4 shared connections)
+- [Community 508](Community_508.md) (3 shared connections)
+- [Community 99](Community_99.md) (3 shared connections)
+- [Community 223](Community_223.md) (3 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
+- [Community 91](Community_91.md) (2 shared connections)
+- [Community 449](Community_449.md) (2 shared connections)
 - [Community 419](Community_419.md) (2 shared connections)
-- [Community 545](Community_545.md) (2 shared connections)
-- [Community 454](Community_454.md) (1 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 296](Community_296.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 198 (90%)
-- INFERRED: 21 (10%)
+- EXTRACTED: 202 (91%)
+- INFERRED: 21 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

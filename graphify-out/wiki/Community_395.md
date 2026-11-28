@@ -1,41 +1,39 @@
 # Community 395
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Mode borne (kiosk)** (9 connections) — `docs/KIOSK.md`
-- **.state()** (5 connections) — `src/io/CartridgeKey.hpp`
-- **Chasse aux bugs en quatre vagues ; format d'état v60 (2026-11-11)** (3 connections) — `CHANGELOG.md`
-- **Dossiers ROM** (2 connections) — `docs/KIOSK.md`
-- **Raccourcis** (2 connections) — `docs/KIOSK.md`
-- **Borne Raspberry Pi** (1 connections) — `docs/KIOSK.md`
-- **Clavier & souris (SELECT manette, ou F12)** (1 connections) — `docs/KIOSK.md`
-- **Démarrage direct sur un jeu (attract)** (1 connections) — `docs/KIOSK.md`
-- **Joysticks** (1 connections) — `docs/KIOSK.md`
-- **Menu in-game (START manette, ou F9)** (1 connections) — `docs/KIOSK.md`
-- **Zoom adaptatif (défaut, bascule F10)** (1 connections) — `docs/KIOSK.md`
+- **.mmioTable()** (7 connections) — `src/core/Bus.hpp`
+- **MmioSlot** (6 connections) — `src/core/Bus.hpp`
+- **.mmioTableSize()** (5 connections) — `src/core/Bus.hpp`
+- **testMmioTable()** (5 connections) — `tests/selftest_logic.cpp`
+- **.mmioTableDisjoint()** (4 connections) — `src/core/Bus.hpp`
+- **Bus::Bus()** (4 connections) — `src/core/Bus.cpp`
+- **size_t** (4 connections)
+- **hi** (1 connections) — `src/core/Bus.hpp`
+- **lo** (1 connections) — `src/core/Bus.hpp`
+- **name** (1 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 150](Community_150.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 545](Community_545.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 361](Community_361.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 207](Community_207.md) (6 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 23](Community_23.md) (3 shared connections)
+- [Community 509](Community_509.md) (1 shared connections)
+- [Community 508](Community_508.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/KIOSK.md`
-- `src/io/CartridgeKey.hpp`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (65%)
-- INFERRED: 6 (35%)
+- EXTRACTED: 23 (85%)
+- INFERRED: 4 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

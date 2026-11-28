@@ -1,51 +1,67 @@
 # Community 223
 
-> 34 nodes
+> 49 nodes
 
 ## Key Concepts
 
-- **Frame** (60 connections) — `src/gui/AppLoop.cpp`
-- **string** (2 connections)
-- **ConfigUi** (1 connections)
-- **cfgUi** (1 connections) — `src/gui/AppLoop.cpp`
-- **cH** (1 connections) — `src/gui/AppLoop.cpp`
-- **color** (1 connections) — `src/gui/AppLoop.cpp`
-- **cTop** (1 connections) — `src/gui/AppLoop.cpp`
-- **cW** (1 connections) — `src/gui/AppLoop.cpp`
-- **fbh** (1 connections) — `src/gui/AppLoop.cpp`
-- **fbw** (1 connections) — `src/gui/AppLoop.cpp`
-- **kH** (1 connections) — `src/gui/AppLoop.cpp`
-- **kTop** (1 connections) — `src/gui/AppLoop.cpp`
-- **kW** (1 connections) — `src/gui/AppLoop.cpp`
-- **menuH** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEject** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEjectAcsi** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEjectB** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEjectCart** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEjectGemdos** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEjectScsi** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqHardReset** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqMonitor** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqMount** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqMountAcsi** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqMountB** (1 connections) — `src/gui/AppLoop.cpp`
-- *... and 9 more nodes in this community*
+- **** (28 connections) — `src/io/JoystickInput.hpp`
+- **CrtEffectStack.cpp** (20 connections) — `src/gui/CrtEffectStack.cpp`
+- **OpenGLShader.cpp** (17 connections) — `src/gui/OpenGLShader.cpp`
+- **glfw3** (12 connections)
+- **InputCallbacks.cpp** (11 connections) — `src/gui/InputCallbacks.cpp`
+- **compileShaderProgram()** (6 connections) — `src/gui/OpenGLShader.cpp`
+- **GlHeaders.hpp** (6 connections) — `src/gui/GlHeaders.hpp`
+- **compose()** (5 connections) — `src/io/JoystickInput.hpp`
+- **debug()** (5 connections) — `src/io/JoystickInput.hpp`
+- **GlslDialect** (4 connections) — `src/gui/OpenGLShader.cpp`
+- **.initialize()** (4 connections) — `src/gui/CrtEffectStack.h`
+- **framebufferTexture2DCompat()** (4 connections) — `src/gui/CrtEffectStack.cpp`
+- **glslDialects()** (4 connections) — `src/gui/OpenGLShader.cpp`
+- **readStick()** (4 connections) — `src/io/JoystickInput.hpp`
+- **GLuint** (4 connections)
+- **InputCallbacks.hpp** (4 connections) — `src/gui/InputCallbacks.hpp`
+- **gl** (4 connections)
+- **bindFramebufferCompat()** (3 connections) — `src/gui/CrtEffectStack.cpp`
+- **deleteFramebuffersCompat()** (3 connections) — `src/gui/CrtEffectStack.cpp`
+- **genFramebuffersCompat()** (3 connections) — `src/gui/CrtEffectStack.cpp`
+- **mouseReachesSt()** (3 connections) — `src/gui/InputCallbacks.cpp`
+- **onMouseButton()** (3 connections) — `src/gui/InputCallbacks.cpp`
+- **compileOne()** (3 connections) — `src/gui/OpenGLShader.cpp`
+- **readStickRaw()** (3 connections) — `src/io/JoystickInput.hpp`
+- **GLenum** (3 connections)
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (23 shared connections)
-- [Community 48](Community_48.md) (3 shared connections)
+- [Community 4](Community_4.md) (20 shared connections)
+- [Community 452](Community_452.md) (10 shared connections)
+- [Community 214](Community_214.md) (4 shared connections)
+- [Community 455](Community_455.md) (4 shared connections)
+- [Community 43](Community_43.md) (4 shared connections)
+- [Community 68](Community_68.md) (3 shared connections)
 - [Community 224](Community_224.md) (1 shared connections)
-- [Community 449](Community_449.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 355](Community_355.md) (1 shared connections)
+- [Community 299](Community_299.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/AppLoop.cpp`
+- `packaging/android/README.md`
+- `src/gui/CrtEffectStack.cpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/GlHeaders.hpp`
+- `src/gui/InputCallbacks.cpp`
+- `src/gui/InputCallbacks.hpp`
+- `src/gui/OpenGLShader.cpp`
+- `src/gui/OpenGLShader.h`
+- `src/io/JoystickInput.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 61 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 124 (97%)
+- INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -2,7 +2,7 @@
 
 > God node · 196 connections · `tests/selftest_logic.cpp`
 
-**Community:** [Community 41](Community_41.md)
+**Community:** [Community 23](Community_23.md)
 
 ## Connections by Relation
 

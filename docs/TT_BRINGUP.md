@@ -248,6 +248,30 @@ la capacité configurée pour le CPU, le DMA et la vidéo. Il faut mesurer
 `$800000` et son éventuel alias bas avec une carte de 2 Mio, avant et
 après les écritures à `$FF8001`, pour déterminer le décodage dynamique.
 
+### Relever les alias sur une carte 2 + 2 Mio
+
+La cartouche de diagnostic écrit en ST-RAM avant le bureau et garde la main
+jusqu’à la mise hors tension. Son code reste en ROM. Elle déplace le VBR
+à `$800` pour pouvoir reproduire le sondage de TOS à `$8` et `$1008`.
+Elle lit aussi `$800000` et recherche les miroirs entre `$8`, `$1008`,
+`$200008` et `$800008` avec deux motifs complémentaires. Elle fait trois
+passes, à l’entrée de la cartouche puis après les écritures `$0A` et `$05`
+à `$FF8001`. Chaque accès conserve son propre résultat de bus, y compris BERR.
+
+```sh
+python3 tools/make_tt_ram_probe.py --cart /tmp/tt-ram.bin
+./build/neost-headless roms/tos306uk.img --machine tt --mem 4m --no-disk \
+  --cart /tmp/tt-ram.bin --printer /tmp/tt-ram.cap --frames 32
+python3 tools/make_tt_ram_probe.py --decode /tmp/tt-ram.cap
+```
+
+Sur TT, enregistrer D0–D7 du port Centronics à chaque front descendant de
+STROBE, du préfixe ASCII `TTR1` à l’octet final `$7E` (241 octets). Le
+décodeur accepte la capture brute. Noter la révision de la carte mère et
+de l’extension, la ROM et le type de reset. La cartouche relève aussi les
+deux registres généraux du SCU et le port d’index du RTC à son entrée.
+Une trace depuis RESET permet de repérer d’éventuels accès antérieurs du TOS.
+
 [B] Le délai du SCU est de 16 µs par cycle bus sans acquittement
 (*TT030 Computer Field Service Manual*, §2.2.5.3). Le banc invité
 mesure 128 cycles de bus émulé pour l’accès sans réponse et 3 pour le
@@ -282,6 +306,33 @@ bus ouvert et la phase d’acquittement restent à relever sur matériel.
 Le fonctionnement de la RTC avec un sélecteur de diviseur destiné à un
 autre quartz reste à déterminer.
 `extern/datasheets/MC146818A_RTC.pdf`, tables 4 à 6, SHA-256 `ab2a1a92…`.
+
+### Stimuli de mesure pour vidéo, DMA et interruptions
+
+La commande suivante génère une image de cartouche de 64 Kio par essai.
+Le cas `dma` utilise exclusivement la commande SCSI INQUIRY. Les cartouches
+prennent la main au démarrage. Utiliser le moniteur correspondant au cas.
+
+```sh
+python3 tools/make_tt_timing_probe.py vga-hold /tmp/tt-hold.bin
+```
+
+| Cas | Stimulus et observation sur le TT |
+| --- | --- |
+| `vga-hold` | TT-medium, sample-and-hold actif. Les seize derniers pixels de chaque ligne sont rouges, la ligne suivante commence par l’indice zéro, dont la palette est bleue. Capturer la sortie RGB à la reprise du DE pour départager maintien et réinitialisation. |
+| `vga-mode` | Le 68030 alterne TT-medium et TT-low en boucle. Dater les écritures à `$FF8262`, les chargements vidéo, DE, HSYNC et VSYNC sur la même acquisition. |
+| `ecl` | TT-high 1280 × 960, bande de seize pixels en fin de ligne. Enregistrer les chargements et les synchros avec le moniteur ECL connecté. |
+| `iack` | Timer A du MFP-ST puis du MFP-TT, puis TX-empty du SCC. Capturer les sorties IRQ, IPL, le cycle IACK et DSACK. La première instruction de chaque gestionnaire écrit respectivement 1, 2 ou 3 à `$1000`. |
+| `dma` | Sur un bus SCSI avec la cible 0 et le TT comme seul initiateur, lecture INQUIRY de 36 octets en `$40000` et émission de 1 024 octets sur SCC A. Le départ suit un changement du compteur vidéo. Le CPU lit l’écran en ST-RAM durant l’attente. Capturer les deux requêtes DMA, l’octroi du bus, les écritures mémoire et les IRQ des deux contrôleurs. |
+
+Conserver le chronogramme brut, sa fréquence d’échantillonnage, le mode
+vidéo, l’identification de la cible SCSI et les révisions des circuits avec
+l’image utilisée. Sur NeoST, les cinq cartouches atteignent le témoin
+`$5454` à `$1002` en 40 trames (option `--mono` pour `ecl`, `--scsi`
+avec image temporaire pour `dma`). Cette exécution vérifie les stimuli.
+Les phases de FIFO, les temps d’arbitrage et d’IACK restent à mesurer sur carte.
+`python3 tools/run_tt_probes.py` exécute les six cartouches avec une amorce
+libre et vérifie également le format des captures Centronics à 2, 4 et 10 Mio.
 
 ## Lecteur de disquette DD ou HD
 
@@ -369,13 +420,17 @@ la recherche d’adresse, Hunt/Abort, la fin de trame et les registres de
 compteur et de statut. Le bouclage local repasse par le même décodeur.
 Le banc `testTtSdlc` relie deux SCC, vérifie le FCS publié de
 `123456789`, un FCS corrompu, le broadcast, le bourrage, un abort, le
-bouclage et la reprise d’une trame RX en cours.
+bouclage et la reprise d’une trame RX en cours. Une trame interrompue
+conserve les octets déjà assemblés et inscrit leur nombre dans le FIFO de
+statut. Le premier zéro après l’abort efface Abort. Le drapeau suivant quitte Hunt.
 
 [B] Zilog *SCC/ESCC User Manual*, UM010902-0609, pp. 114–130 et 169–171.
 [F] Le débit nominal du DPLL cadence les octets complets, huit bits
 sans parité en réception. L’horloge au fil, les transitions FM/NRZI,
-la durée des bits de bourrage, les collisions et la réception partielle
-d’une trame interrompue restent ouverts.
+la durée des bits de bourrage et les collisions restent à mesurer.
+À l’abort, le modèle estime la frontière du dernier octet avec le délai de
+trois bits du chemin RX. Le nombre exact d’octets pour chaque position de
+l’abort et l’espacement des fronts d’interruption restent à relever sur le SCC.
 
 Pour relier deux invités en headless, utiliser les mêmes ports dans l’ordre
 inverse. Chaque invité doit exécuter un programme qui configure et utilise le
@@ -391,8 +446,15 @@ une trame SDLC complète par datagramme. Le récepteur les collecte entre deux
 trames vidéo. Le câblage est local et la cadence d’arrivée dépend de l’hôte.
 Un réseau LocalTalk physique, son arbitrage et la compatibilité avec un pilote
 LocalTalk tiers restent à vérifier. `python3 tools/run_tt_lan.py` lance deux
-invités équipés de cartouches du banc et vérifie les données et le CRC dans les
-deux sens. Le dépôt ne fournit pas de pilote LocalTalk invité.
+invités équipés de cartouches du banc. Ils sélectionnent le LAN en mettant
+PA7 du PSG à zéro, échangent les trames de contrôle LLAP RTS et CTS, puis
+un datagramme DDP court avec contrôle du contenu et du FCS. Un paquet émis
+avant la commutation reste sur Serial 2. Le SCC accepte aussi la recherche
+d’adresse sur les quatre bits de poids fort (WR3 D1 et D2, Zilog p. 121).
+Le banc génère sa propre amorce. L’option `--rom roms/tos306uk.img` le
+rejoue avec TOS 3.06 UK. Le dépôt ne fournit pas de pilote LocalTalk tiers.
+[The Atari Compendium, XBIOS – The Serial Port](https://www.yardley.cc/atari/compendium/atari-compendium-chapter-4-XBIOS.htm) ·
+[Apple, Inside AppleTalk, 2e éd., ch. 1](https://www.tmetz.net/os/Apple/Inside_AppleTalk.pdf)
 
 ## Disque SCSI
 

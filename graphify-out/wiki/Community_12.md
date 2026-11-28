@@ -1,6 +1,6 @@
 # Community 12
 
-> 102 nodes
+> 104 nodes
 
 ## Key Concepts
 
@@ -20,6 +20,8 @@
 - **.acsiOverlayBytes()** (2 connections) — `src/io/Fdc.hpp`
 - **.acsiWriteOverlays()** (2 connections) — `src/io/Fdc.hpp`
 - **.attachUltraSatan()** (2 connections) — `src/io/Fdc.hpp`
+- **.floppyCommandActive()** (2 connections) — `src/io/Fdc.hpp`
+- **.inserted()** (2 connections) — `src/io/Fdc.hpp`
 - **.mountAcsi()** (2 connections) — `src/io/Fdc.hpp`
 - **.replaceAcsiImage()** (2 connections) — `src/io/Fdc.hpp`
 - **.setMediaRecreateFilter()** (2 connections) — `src/io/Fdc.hpp`
@@ -27,19 +29,18 @@
 - **.setSoundSink()** (2 connections) — `src/io/Fdc.hpp`
 - **mediaResolver_** (2 connections) — `src/io/Fdc.hpp`
 - **Overlay** (2 connections)
-- **Scheduler** (2 connections)
-- **.acsiActive()** (1 connections) — `src/io/Fdc.hpp`
-- *... and 77 more nodes in this community*
+- *... and 79 more nodes in this community*
 
 ## Relationships
 
-- [Community 95](Community_95.md) (42 shared connections)
-- [Community 24](Community_24.md) (31 shared connections)
-- [Community 170](Community_170.md) (26 shared connections)
-- [Community 406](Community_406.md) (10 shared connections)
-- [Community 102](Community_102.md) (7 shared connections)
-- [Community 486](Community_486.md) (6 shared connections)
-- [Community 78](Community_78.md) (3 shared connections)
+- [Community 24](Community_24.md) (37 shared connections)
+- [Community 95](Community_95.md) (33 shared connections)
+- [Community 170](Community_170.md) (25 shared connections)
+- [Community 173](Community_173.md) (15 shared connections)
+- [Community 451](Community_451.md) (6 shared connections)
+- [Community 102](Community_102.md) (4 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
+- [Community 78](Community_78.md) (2 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
@@ -48,7 +49,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 239 (100%)
+- EXTRACTED: 241 (100%)
 - INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 

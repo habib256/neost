@@ -1,28 +1,29 @@
 # Community 553
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **setMouseCaptured()** (5 connections) — `src/web/main_web.cpp`
-- **onKey()** (4 connections) — `src/web/main_web.cpp`
-- **onPointerLockChange()** (4 connections) — `src/web/main_web.cpp`
-- **onMouseButton()** (3 connections) — `src/web/main_web.cpp`
-- **GLFWwindow** (3 connections)
-- **EM_BOOL** (1 connections)
-- **EmscriptenPointerlockChangeEvent** (1 connections)
+- **** (10 connections) — `src/io/StJoyBits.hpp`
+- **DOWN** (1 connections) — `src/io/StJoyBits.hpp`
+- **FIRE** (1 connections) — `src/io/StJoyBits.hpp`
+- **LEFT** (1 connections) — `src/io/StJoyBits.hpp`
+- **RIGHT** (1 connections) — `src/io/StJoyBits.hpp`
+- **UP** (1 connections) — `src/io/StJoyBits.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (5 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `src/io/StJoyBits.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

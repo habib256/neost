@@ -1,6 +1,6 @@
 # Community 298
 
-> 23 nodes
+> 27 nodes
 
 ## Key Concepts
 
@@ -25,18 +25,23 @@
 - **.cmdReportLuns()** (4 connections) — `src/io/Acsi.hpp`
 - **.cmdFormatDrive()** (3 connections) — `src/io/Acsi.hpp`
 - **.lun()** (3 connections) — `src/io/Acsi.hpp`
-- **rdInt24()** (2 connections) — `src/io/Acsi.cpp`
-- **rdInt32()** (2 connections) — `src/io/Acsi.cpp`
+- **.reset()** (2 connections) — `src/io/Acsi.hpp`
+- **.anyEnabled()** (2 connections) — `src/io/Acsi.hpp`
+- **.anyImage()** (2 connections) — `src/io/Acsi.hpp`
+- **.imageFingerprint()** (2 connections) — `src/io/Acsi.hpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
 - [Community 103](Community_103.md) (29 shared connections)
 - [Community 392](Community_392.md) (11 shared connections)
 - [Community 122](Community_122.md) (6 shared connections)
-- [Community 102](Community_102.md) (6 shared connections)
 - [Community 175](Community_175.md) (3 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
+- [Community 452](Community_452.md) (2 shared connections)
 - [Community 4](Community_4.md) (2 shared connections)
 - [Community 188](Community_188.md) (1 shared connections)
+- [Community 253](Community_253.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 72 (60%)
-- INFERRED: 49 (40%)
+- EXTRACTED: 76 (61%)
+- INFERRED: 49 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

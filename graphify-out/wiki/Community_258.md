@@ -1,6 +1,6 @@
 # Community 258
 
-> 36 nodes
+> 35 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **.applyTone()** (3 connections) — `src/core/DmaSound.hpp`
 - **.setMfp()** (3 connections) — `src/core/DmaSound.hpp`
 - **.applyToneStereo()** (3 connections) — `src/core/DmaSound.hpp`
-- *... and 11 more nodes in this community*
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
 - [Community 13](Community_13.md) (28 shared connections)
 - [Community 378](Community_378.md) (11 shared connections)
-- [Community 102](Community_102.md) (7 shared connections)
+- [Community 102](Community_102.md) (4 shared connections)
 - [Community 314](Community_314.md) (3 shared connections)
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 130](Community_130.md) (3 shared connections)
 - [Community 496](Community_496.md) (2 shared connections)
-- [Community 449](Community_449.md) (2 shared connections)
+- [Community 452](Community_452.md) (2 shared connections)
+- [Community 4](Community_4.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
 - [Community 140](Community_140.md) (2 shared connections)
+- [Community 560](Community_560.md) (1 shared connections)
 - [Community 152](Community_152.md) (1 shared connections)
-- [Community 317](Community_317.md) (1 shared connections)
-- [Community 468](Community_468.md) (1 shared connections)
+- [Community 461](Community_461.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 84 (60%)
-- INFERRED: 55 (40%)
+- EXTRACTED: 83 (61%)
+- INFERRED: 54 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

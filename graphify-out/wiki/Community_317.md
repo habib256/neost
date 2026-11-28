@@ -1,12 +1,13 @@
 # Community 317
 
-> 15 nodes
+> 16 nodes
 
 ## Key Concepts
 
 - **4. Ce qui RESTE — l'angle « précision cycle »** (8 connections) — `docs/CYCLE_ACCURACY.md`
 - **Précision cycle — modèle, acquis, restant (oracle : Hatari)** (7 connections) — `docs/CYCLE_ACCURACY.md`
 - **2. Le modèle d'Hatari (l'architecture cible)** (6 connections) — `docs/CYCLE_ACCURACY.md`
+- **3. Ce qui est ACQUIS (phases 0-6 + extensions)** (4 connections) — `docs/CYCLE_ACCURACY.md`
 - **1. Pourquoi — le timing au cycle change le comportement** (1 connections) — `docs/CYCLE_ACCURACY.md`
 - **2.1 Une horloge globale, des compteurs par instruction (`cycles.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
 - **2.2 Ordonnanceur d'événements datés (`cycInt.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
@@ -22,8 +23,11 @@
 
 ## Relationships
 
-- [Community 88](Community_88.md) (2 shared connections)
-- [Community 417](Community_417.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 396](Community_396.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 435](Community_435.md) (1 shared connections)
 - [Community 258](Community_258.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 
@@ -33,8 +37,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 19 (86%)
+- INFERRED: 3 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

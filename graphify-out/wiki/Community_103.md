@@ -1,6 +1,6 @@
 # Community 103
 
-> 41 nodes
+> 37 nodes
 
 ## Key Concepts
 
@@ -11,10 +11,6 @@
 - **.overlayBytes()** (3 connections) — `src/io/Acsi.hpp`
 - **.serialize()** (3 connections) — `src/io/Acsi.hpp`
 - **UltraSatan** (2 connections) — `src/io/Acsi.hpp`
-- **.reset()** (2 connections) — `src/io/Acsi.hpp`
-- **.anyEnabled()** (2 connections) — `src/io/Acsi.hpp`
-- **.anyImage()** (2 connections) — `src/io/Acsi.hpp`
-- **.imageFingerprint()** (2 connections) — `src/io/Acsi.hpp`
 - **Overlay** (2 connections)
 - **StateArchive** (2 connections)
 - **UltraSatan + NetUSBee : le vrai couple stockage/réseau du ST (2026-08-21)** (2 connections) — `CHANGELOG.md`
@@ -29,15 +25,19 @@
 - **.usatanFirstTarget()** (1 connections) — `src/io/Acsi.hpp`
 - **.writeBuffer()** (1 connections) — `src/io/Acsi.hpp`
 - **.writeOverlay()** (1 connections) — `src/io/Acsi.hpp`
-- *... and 16 more nodes in this community*
+- **buf_** (1 connections) — `src/io/Acsi.hpp`
+- **command_** (1 connections) — `src/io/Acsi.hpp`
+- **devs_** (1 connections) — `src/io/Acsi.hpp`
+- **dmaBlockAddr_** (1 connections) — `src/io/Acsi.hpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
 - [Community 298](Community_298.md) (29 shared connections)
 - [Community 122](Community_122.md) (9 shared connections)
 - [Community 392](Community_392.md) (8 shared connections)
-- [Community 102](Community_102.md) (5 shared connections)
-- [Community 95](Community_95.md) (3 shared connections)
+- [Community 452](Community_452.md) (5 shared connections)
+- [Community 173](Community_173.md) (3 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
 - [Community 135](Community_135.md) (1 shared connections)
 - [Community 188](Community_188.md) (1 shared connections)
@@ -53,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 95 (92%)
+- EXTRACTED: 91 (92%)
 - INFERRED: 8 (8%)
 - AMBIGUOUS: 0 (0%)
 

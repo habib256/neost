@@ -1,41 +1,36 @@
 # Community 411
 
-> 16 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Reader::SevenZip** (15 connections) — `src/util/Archive.cpp`
-- **MemInStream** (8 connections) — `src/util/Archive.cpp`
-- **size_t** (3 connections)
-- **Byte** (1 connections)
-- **CLookToRead2** (1 connections)
-- **CSzArEx** (1 connections)
-- **ISeekInStream** (1 connections)
-- **pos** (1 connections) — `src/util/Archive.cpp`
-- **vt** (1 connections) — `src/util/Archive.cpp`
-- **blockIndex** (1 connections) — `src/util/Archive.cpp`
-- **db** (1 connections) — `src/util/Archive.cpp`
-- **look** (1 connections) — `src/util/Archive.cpp`
-- **lookBuf** (1 connections) — `src/util/Archive.cpp`
-- **mem** (1 connections) — `src/util/Archive.cpp`
-- **outBuffer** (1 connections) — `src/util/Archive.cpp`
-- **outBufferSize** (1 connections) — `src/util/Archive.cpp`
+- **TosInfo** (16 connections) — `src/core/TosChoice.hpp`
+- **diskIndexToken()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **size** (2 connections) — `src/core/TosChoice.hpp`
+- **size_t** (1 connections)
+- **country** (1 connections) — `src/core/TosChoice.hpp`
+- **emuTos** (1 connections) — `src/core/TosChoice.hpp`
+- **ntsc** (1 connections) — `src/core/TosChoice.hpp`
+- **ver** (1 connections) — `src/core/TosChoice.hpp`
 
 ## Relationships
 
-- [Community 319](Community_319.md) (6 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
-- [Community 285](Community_285.md) (1 shared connections)
+- [Community 509](Community_509.md) (3 shared connections)
+- [Community 487](Community_487.md) (3 shared connections)
+- [Community 508](Community_508.md) (2 shared connections)
+- [Community 186](Community_186.md) (2 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Archive.cpp`
+- `src/core/TosChoice.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (70%)
+- INFERRED: 6 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

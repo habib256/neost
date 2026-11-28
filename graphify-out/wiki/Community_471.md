@@ -1,38 +1,33 @@
 # Community 471
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **tcpConnect()** (8 connections) — `src/net/Socket.cpp`
-- **SocketHandle** (6 connections)
-- **socketValid()** (5 connections) — `src/net/Socket.hpp`
-- **sockClose()** (4 connections) — `src/net/Socket.cpp`
-- **FujiNet retiré : NeoST n'émule plus que du matériel qui a existé (2026-08-22)** (4 connections) — `CHANGELOG.md`
-- **sockRecv()** (3 connections) — `src/net/Socket.cpp`
-- **sockSend()** (3 connections) — `src/net/Socket.cpp`
-- **netInitOnce()** (2 connections) — `src/net/Socket.cpp`
-- **sockHasData()** (2 connections) — `src/net/Socket.cpp`
-- **string** (1 connections)
-- **SocketHandle** (1 connections)
+- **MegaSteTransferChecks** (11 connections) — `tools/test_timing_oracle.py`
+- **.valid()** (4 connections) — `tools/test_timing_oracle.py`
+- **.validate()** (4 connections) — `tools/test_timing_oracle.py`
+- **.test_lower_bounds_keep_blitter_at_bus_frequency()** (3 connections) — `tools/test_timing_oracle.py`
+- **.test_missing_sample_rejected()** (3 connections) — `tools/test_timing_oracle.py`
+- **.test_one_impossible_completion_or_irq_rejected()** (3 connections) — `tools/test_timing_oracle.py`
+- **.test_irq_while_busy_rejected_even_with_valid_counts_and_durations()** (2 connections) — `tools/test_timing_oracle.py`
+- **.setUpClass()** (1 connections) — `tools/test_timing_oracle.py`
+- **.test_iack_idle_keeps_cpu_clock_domain()** (1 connections) — `tools/test_timing_oracle.py`
+- **.test_iack_missing_or_wrong_domain_rejected()** (1 connections) — `tools/test_timing_oracle.py`
 
 ## Relationships
 
-- [Community 4](Community_4.md) (7 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 151](Community_151.md) (2 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/net/Socket.cpp`
-- `src/net/Socket.hpp`
+- `tools/test_timing_oracle.py`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (72%)
-- INFERRED: 7 (28%)
+- EXTRACTED: 18 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

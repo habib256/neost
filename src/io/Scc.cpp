@@ -57,6 +57,9 @@ constexpr uint32_t INT_RX_OVERRUN = 1u << 1, INT_RX_FRAMING = 1u << 2,
 constexpr size_t kSdlcMaxBytes = 16383;
 constexpr size_t kSdlcMaxBits = kSdlcMaxBytes * 10 + 32;
 constexpr uint8_t kSdlcFlag = 0x7e, kSdlcResidue = 0x06;
+// RR1 D1 et D2 ne marquent jamais un caractère dans la file RX interne.
+constexpr uint16_t kRxFlag = 0x100, kRxAbort = 0x200;
+constexpr uint16_t kAbortCount = 1, kAbortEnds = 2, kAbortFollowedByFlag = 4;
 uint16_t sdlcCrcBit(uint16_t crc, bool bit) {
     return uint16_t((crc >> 1) ^ ((bool(crc & 1) != bit) ? 0x8408 : 0));
 }
@@ -582,27 +585,33 @@ bool Scc::receiveSdlcFrame(const std::vector<uint8_t>& bits) {
 
 bool Scc::queueSdlcFrame(const std::vector<uint8_t>& bits, bool local) {
     if (!sdlcMode(0) || !receiveAllowed(0) || (!local && localLoopbackOnly(0)) ||
-        chn_[0].rxBits != 8 || (chn_[0].WR[4] & WR4_PARITY_ENABLE) || bits.size() < 16 || bits.size() > kSdlcMaxBits ||
+        chn_[0].rxBits != 8 || (chn_[0].WR[4] & WR4_PARITY_ENABLE) || bits.size() < 15 || bits.size() > kSdlcMaxBits ||
         !hasFlag(bits, 0)) return false;
     auto& ch = chn_[0];
-    updateRR0Clear(0, RR0_SYNC_HUNT | RR0_BREAK_ABORT);
-    updateRR0(0);
-    updateIRQ();
-
     std::vector<uint16_t> bytes;
     uint16_t crc = (ch.WR[10] & WR10_CRC_ONES) ? 0xffff : 0;
     unsigned ones = 0, bitCount = 0;
     uint8_t byte = 0;
-    const size_t last = bits.size() - 8;
+    const bool closingFlag = bits.size() >= 16 && hasFlag(bits, bits.size() - 8);
+    const size_t last = closingFlag ? bits.size() - 8 : bits.size();
+    uint16_t abort = 0;
     for (size_t i = 8; i < last; ++i) {
         const uint8_t bit = bits[i];
         if (bit > 1) return false;
         if (bit) {
             if (++ones == 7) {
-                updateRR0Set(0, RR0_SYNC_HUNT | RR0_BREAK_ABORT);
-                updateRR0(0);
-                updateIRQ();
-                return true;
+                // [B] UM0109 pp.91,125 : le caractère en cours est perdu.
+                // [F] Frontière estimée : retirer les six « 1 » déjà lus
+                // et les trois bits du délai entre synchro et registre RX.
+                const size_t decoded = bytes.size() * 8 + bitCount;
+                bytes.resize(decoded > 9 ? (decoded - 9) / 8 : 0);
+                abort = kRxAbort;
+                for (++i; i < bits.size(); ++i) {
+                    if (bits[i] > 1) return false;
+                    if (!bits[i]) abort |= kAbortEnds;
+                }
+                if (closingFlag) abort |= kAbortFollowedByFlag;
+                break;
             }
         } else {
             const bool stuffed = ones == 5;
@@ -616,17 +625,32 @@ bool Scc::queueSdlcFrame(const std::vector<uint8_t>& bits, bool local) {
             bitCount = byte = 0;
         }
     }
-    if (!hasFlag(bits, last) || bitCount != 0 || bytes.size() < 3 ||
-        bytes.size() > kSdlcMaxBytes) return false;
-    if ((ch.WR[3] & WR3_ADDRESS_SEARCH) && bytes[0] != ch.WR[6] && bytes[0] != 0xff)
-        return true;
-    // [B] UM0109 p.124 : le 85C30 reçoit le premier octet FCS et six
-    // bits du deuxième. Le statut CRC vaut seulement avec EOF.
-    bytes.back() &= 0x3f;
-    bytes.back() |= (RR1_EOF_SDLC | (crc == 0xf0b8 ? 0 : RR1_CRC_FRAMING)) << 8;
-    if (sdlc_.rxBytes.size() - sdlc_.rxOffset + bytes.size() > 2 * kSdlcMaxBytes) return false;
+    if (bytes.size() > kSdlcMaxBytes ||
+        (!abort && (!closingFlag || bitCount != 0 || bytes.size() < 3))) return false;
+    // [B] Zilog UM010902-0609 p.121 : WR3 D1 limite la comparaison de
+    // l'adresse programmée au demi-octet fort. L'adresse globale est $FF.
+    const uint8_t addressMask = (ch.WR[3] & WR3_SYNC_LOAD_INHIBIT) ? 0xf0 : 0xff;
+    const bool addressed = !(ch.WR[3] & WR3_ADDRESS_SEARCH) ||
+        (!bytes.empty() && (bytes.front() == 0xff || ((bytes.front() ^ ch.WR[6]) & addressMask) == 0));
+    if (!addressed) bytes.clear();
+    if (abort) {
+        bytes.push_back(abort | (addressed ? kAbortCount : 0));
+    } else if (addressed) {
+        // [B] UM0109 p.124 : le 85C30 reçoit le premier octet FCS et six
+        // bits du deuxième. Le statut CRC vaut seulement avec EOF.
+        bytes.back() &= 0x3f;
+        bytes.back() |= (RR1_EOF_SDLC | (crc == 0xf0b8 ? 0 : RR1_CRC_FRAMING)) << 8;
+    }
+    const size_t pending = sdlc_.rxBytes.size() - sdlc_.rxOffset;
+    if (pending + (pending != 0) + bytes.size() > 2 * kSdlcMaxBytes) return false;
     sdlc_.rxBytes.erase(sdlc_.rxBytes.begin(), sdlc_.rxBytes.begin() + sdlc_.rxOffset);
     sdlc_.rxOffset = 0;
+    if (pending) sdlc_.rxBytes.push_back(kRxFlag);
+    else {
+        updateRR0Clear(0, RR0_SYNC_HUNT | RR0_BREAK_ABORT);
+        updateRR0(0);
+        updateIRQ();
+    }
     sdlc_.rxBytes.insert(sdlc_.rxBytes.end(), bytes.begin(), bytes.end());
     if (sched_) updateSerial(0);
     else {
@@ -638,29 +662,53 @@ bool Scc::queueSdlcFrame(const std::vector<uint8_t>& bits, bool local) {
     return true;
 }
 
+void Scc::finishSdlcRxCount(uint8_t status) {
+    if (chn_[0].WR[15] & WR15_STATUS_FIFO) {
+        if (sdlc_.statusCount == 10) sdlc_.statusOverrun = true;
+        else {
+            if (sdlc_.rxOverrun) status |= RR1_RX_OVERRUN;
+            const unsigned tail = (sdlc_.statusHead + sdlc_.statusCount) % 10;
+            sdlc_.status[tail] = (uint32_t(status) << 16) | (sdlc_.rxCount & 0x3fff);
+            ++sdlc_.statusCount;
+        }
+    }
+    sdlc_.rxCount = 0;
+    sdlc_.rxOverrun = false;
+}
+
 void Scc::advanceSdlcRx() {
     if (!sdlcRxPending() || !receiveAllowed(0)) return;
     auto& ch = chn_[0];
     const uint16_t symbol = sdlc_.rxBytes[sdlc_.rxOffset++];
-    const uint8_t status = uint8_t(symbol >> 8);
-    ++sdlc_.rxCount;
-    sdlc_.rxOverrun |= ch.rxFifoCount == 3;
-    if (status & RR1_EOF_SDLC) {
-        const uint8_t frameStatus = uint8_t(kSdlcResidue | (status & RR1_CRC_FRAMING) |
-                                            (sdlc_.rxOverrun ? RR1_RX_OVERRUN : 0));
-        ch.RR[1] = uint8_t((ch.RR[1] & ~0x0e) | kSdlcResidue);
-        if (ch.WR[15] & WR15_STATUS_FIFO) {
-            if (sdlc_.statusCount == 10) sdlc_.statusOverrun = true;
-            else {
-                const unsigned tail = (sdlc_.statusHead + sdlc_.statusCount) % 10;
-                sdlc_.status[tail] = (uint32_t(frameStatus) << 16) | (sdlc_.rxCount & 0x3fff);
-                ++sdlc_.statusCount;
-            }
+    if (symbol == kRxFlag) {
+        updateRR0Clear(0, RR0_SYNC_HUNT | RR0_BREAK_ABORT);
+        updateRR0(0);
+        updateIRQ();
+    } else if ((symbol & 0xff00) == kRxAbort) {
+        // [B] UM0109 pp.58,125,127 : sept « 1 » déclenchent Abort/Hunt,
+        // le premier zéro termine Abort et seul un drapeau quitte Hunt.
+        updateRR0Set(0, RR0_SYNC_HUNT | RR0_BREAK_ABORT);
+        updateRR0(0);
+        if (symbol & kAbortEnds) {
+            updateRR0Clear(0, RR0_BREAK_ABORT);
+            updateRR0(0);
         }
-        sdlc_.rxCount = 0;
-        sdlc_.rxOverrun = false;
+        if (symbol & kAbortFollowedByFlag) {
+            updateRR0Clear(0, RR0_SYNC_HUNT);
+            updateRR0(0);
+        }
+        if (symbol & kAbortCount) finishSdlcRxCount(ch.RR[1] & (0x0e | RR1_CRC_FRAMING));
+        updateIRQ();
+    } else {
+        const uint8_t status = uint8_t(symbol >> 8);
+        ++sdlc_.rxCount;
+        sdlc_.rxOverrun |= ch.rxFifoCount == 3;
+        if (status & RR1_EOF_SDLC) {
+            ch.RR[1] = uint8_t((ch.RR[1] & ~0x0e) | kSdlcResidue);
+            finishSdlcRxCount(kSdlcResidue | (status & RR1_CRC_FRAMING));
+        }
+        deliverByte(0, uint8_t(symbol), -1, status);
     }
-    deliverByte(0, uint8_t(symbol), -1, status);
     if (!sdlcRxPending()) {
         sdlc_.rxOffset = 0;
         sdlc_.rxBytes.clear();

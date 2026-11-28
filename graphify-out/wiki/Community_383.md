@@ -1,52 +1,36 @@
 # Community 383
 
-> 27 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Server.cpp** (18 connections) — `src/headless/Server.cpp`
-- **run()** (13 connections) — `src/headless/Server.cpp`
-- **JoyScript.hpp** (13 connections) — `src/util/JoyScript.hpp`
-- **Slot** (8 connections) — `src/headless/Server.cpp`
-- **parseHexU32()** (7 connections) — `src/util/JoyScript.hpp`
-- **parse()** (6 connections) — `src/util/JoyScript.hpp`
-- **arity()** (5 connections) — `src/headless/Server.cpp`
-- **string** (5 connections)
-- **reply()** (4 connections) — `src/headless/Server.cpp`
-- **words()** (4 connections) — `src/headless/Server.cpp`
-- **applyJoy()** (3 connections) — `src/headless/Server.cpp`
-- **parseLong()** (3 connections) — `src/headless/Server.cpp`
-- **splitFirst()** (3 connections) — `src/headless/Server.cpp`
-- **data** (3 connections) — `src/headless/Server.cpp`
-- **bitFor()** (2 connections) — `src/util/JoyScript.hpp`
-- **hexDigit()** (2 connections) — `src/util/JoyScript.hpp`
-- **Machine** (2 connections)
-- **string** (2 connections)
-- **Options** (1 connections)
-- **size_t** (1 connections)
-- **frame** (1 connections) — `src/headless/Server.cpp`
-- **joy0** (1 connections) — `src/headless/Server.cpp`
-- **joy1** (1 connections) — `src/headless/Server.cpp`
-- **joyKnown** (1 connections) — `src/headless/Server.cpp`
-- **used** (1 connections) — `src/headless/Server.cpp`
-- *... and 2 more nodes in this community*
+- **SaveSector** (14 connections) — `src/io/StxImage.hpp`
+- **bitPos** (1 connections) — `src/io/StxImage.hpp`
+- **data** (1 connections) — `src/io/StxImage.hpp`
+- **dataMark** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **side** (1 connections) — `src/io/StxImage.hpp`
+- **track** (1 connections) — `src/io/StxImage.hpp`
+- **used** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 102](Community_102.md) (10 shared connections)
-- [Community 4](Community_4.md) (8 shared connections)
-- [Community 171](Community_171.md) (2 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 173](Community_173.md) (1 shared connections)
+- [Community 31](Community_31.md) (1 shared connections)
 
 ## Source Files
 
-- `src/headless/Server.cpp`
-- `src/util/JoyScript.hpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 65 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 14 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

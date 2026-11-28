@@ -4,9 +4,9 @@
 
 ## Key Concepts
 
-- **retro_core_options_intl** (3 connections) — `src/libretro/libretro.h`
-- **local** (1 connections) — `src/libretro/libretro.h`
-- **us** (1 connections) — `src/libretro/libretro.h`
+- **retro_memory_map** (3 connections) — `src/libretro/libretro.h`
+- **descriptors** (1 connections) — `src/libretro/libretro.h`
+- **num_descriptors** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 

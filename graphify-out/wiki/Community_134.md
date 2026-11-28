@@ -34,8 +34,7 @@
 ## Relationships
 
 - [Community 121](Community_121.md) (23 shared connections)
-- [Community 492](Community_492.md) (5 shared connections)
-- [Community 490](Community_490.md) (3 shared connections)
+- [Community 490](Community_490.md) (8 shared connections)
 - [Community 16](Community_16.md) (1 shared connections)
 - [Community 281](Community_281.md) (1 shared connections)
 

@@ -1,6 +1,6 @@
 # Community 113
 
-> 28 nodes
+> 32 nodes
 
 ## Key Concepts
 
@@ -20,37 +20,38 @@
 - **Moira::createJumpTable7()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
 - **Moira::createJumpTable8()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
 - **Moira::createJumpTable9()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **.core()** (3 connections) — `src/core/Cpu68k.hpp`
 - **.getDasmModel()** (2 connections) — `extern/moira/Moira/Moira.h`
 - **.getModel()** (2 connections) — `extern/moira/Moira/Moira.h`
+- **hasCPI()** (2 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **hasFPU()** (2 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **hasMMU()** (2 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **u16** (1 connections)
 - **M68000** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **M68010** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **M68020** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **M68030** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **M68040** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **M68EC020** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- *... and 3 more nodes in this community*
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 16](Community_16.md) (6 shared connections)
+- [Community 16](Community_16.md) (7 shared connections)
 - [Community 57](Community_57.md) (4 shared connections)
-- [Community 4](Community_4.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 - [Community 391](Community_391.md) (1 shared connections)
 - [Community 112](Community_112.md) (1 shared connections)
 - [Community 433](Community_433.md) (1 shared connections)
 - [Community 33](Community_33.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 253](Community_253.md) (1 shared connections)
 
 ## Source Files
 
 - `extern/moira/Moira/Moira.h`
 - `extern/moira/Moira/MoiraInit_cpp.h`
 - `extern/moira/Moira/MoiraTypes.h`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 67 (99%)
+- EXTRACTED: 72 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,6 +1,6 @@
 # Community 303
 
-> 21 nodes
+> 22 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - **.loadFromText()** (11 connections) — `src/io/CompDisks.hpp`
 - **string** (10 connections)
 - **.find()** (8 connections) — `src/io/CompDisks.hpp`
+- **testCompDisks()** (7 connections) — `tests/selftest_logic.cpp`
 - **.load()** (5 connections) — `src/io/CompDisks.hpp`
 - **.eat()** (5 connections) — `src/io/CompDisks.cpp`
 - **.str()** (5 connections) — `src/io/CompDisks.cpp`
@@ -28,11 +29,12 @@
 
 ## Relationships
 
-- [Community 282](Community_282.md) (4 shared connections)
-- [Community 41](Community_41.md) (3 shared connections)
+- [Community 282](Community_282.md) (5 shared connections)
+- [Community 23](Community_23.md) (4 shared connections)
 - [Community 4](Community_4.md) (2 shared connections)
 - [Community 102](Community_102.md) (2 shared connections)
-- [Community 406](Community_406.md) (1 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
+- [Community 21](Community_21.md) (1 shared connections)
 - [Community 119](Community_119.md) (1 shared connections)
 - [Community 99](Community_99.md) (1 shared connections)
 
@@ -40,11 +42,12 @@
 
 - `src/io/CompDisks.cpp`
 - `src/io/CompDisks.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 57 (93%)
-- INFERRED: 4 (7%)
+- EXTRACTED: 60 (91%)
+- INFERRED: 6 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

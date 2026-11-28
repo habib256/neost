@@ -1,56 +1,53 @@
 # Community 319
 
-> 21 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **Archive.cpp** (30 connections) — `src/util/Archive.cpp`
-- **.open()** (13 connections) — `src/util/Archive.hpp`
-- **extractZip()** (12 connections) — `src/util/Archive.cpp`
-- **gunzip()** (12 connections) — `src/util/Archive.cpp`
-- **size** (12 connections) — `src/util/Archive.cpp`
-- **Débogage headless (l'outil n°1)** (12 connections) — `DEV.md`
-- **listZip()** (11 connections) — `src/util/Archive.cpp`
-- **.extract()** (10 connections) — `src/util/Archive.hpp`
-- **fail()** (8 connections) — `src/util/Archive.cpp`
-- **string** (8 connections)
-- **inflateRaw()** (7 connections) — `src/util/Archive.cpp`
-- **data** (7 connections) — `src/util/Archive.cpp`
-- **utf16ToUtf8()** (6 connections) — `src/util/Archive.cpp`
-- **is7z()** (5 connections) — `src/util/Archive.cpp`
-- **isGzip()** (5 connections) — `src/util/Archive.cpp`
-- **safeMemberPath()** (5 connections) — `src/util/Archive.cpp`
-- **isZip()** (4 connections) — `src/util/Archive.cpp`
-- **le16()** (4 connections) — `src/util/Archive.cpp`
-- **le32()** (4 connections) — `src/util/Archive.cpp`
-- **szError()** (4 connections) — `src/util/Archive.cpp`
-- **Techniques vérifiées** (3 connections) — `DEV.md`
+- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
+- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
+- **main()** (9 connections) — `tools/run_nat_sting.py`
+- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
+- **build_floppy()** (7 connections) — `tools/make_sting_test.py`
+- **threading** (7 connections)
+- **build_prg()** (6 connections) — `tools/make_sting_test.py`
+- **build_code()** (5 connections) — `tools/make_sting_test.py`
+- **main()** (5 connections) — `tools/make_sting_test.py`
+- **handle()** (5 connections) — `tools/net_gateway80.py`
+- **net_gateway80.py** (5 connections) — `tools/net_gateway80.py`
+- **alloc()** (2 connections) — `tools/make_sting_test.py`
+- **set_fat()** (2 connections) — `tools/make_sting_test.py`
+- **pump()** (2 connections) — `tools/net_gateway80.py`
+- **chain()** (2 connections) — `tools/run_nat_sting.py`
+- **replace()** (2 connections) — `tools/run_nat_sting.py`
+- **cl_off()** (1 connections) — `tools/make_sting_test.py`
+- **entry()** (1 connections) — `tools/make_sting_test.py`
+- **rd()** (1 connections) — `tools/make_sting_test.py`
+- **serve()** (1 connections) — `tools/run_nat_sting.py`
+- **find()** (1 connections) — `tools/run_nat_sting.py`
+- **STinG/ENEC → NAT → HTTP loopback, avec DNS localhost, sans accès Internet. Le…** (1 connections) — `tools/run_nat_sting.py`
+- **Remplace AUTO/STGTEST.PRG dans les clusters déjà alloués du FAT12.** (1 connections) — `tools/run_nat_sting.py`
 
 ## Relationships
 
-- [Community 102](Community_102.md) (12 shared connections)
-- [Community 411](Community_411.md) (6 shared connections)
-- [Community 213](Community_213.md) (5 shared connections)
-- [Community 447](Community_447.md) (4 shared connections)
-- [Community 570](Community_570.md) (3 shared connections)
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 95](Community_95.md) (3 shared connections)
-- [Community 245](Community_245.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 131](Community_131.md) (2 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
+- [Community 3](Community_3.md) (7 shared connections)
+- [Community 18](Community_18.md) (6 shared connections)
+- [Community 8](Community_8.md) (4 shared connections)
+- [Community 287](Community_287.md) (4 shared connections)
+- [Community 253](Community_253.md) (4 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
+- [Community 273](Community_273.md) (1 shared connections)
 
 ## Source Files
 
-- `DEV.md`
-- `src/util/Archive.cpp`
-- `src/util/Archive.hpp`
+- `tools/make_sting_test.py`
+- `tools/net_gateway80.py`
+- `tools/run_nat_sting.py`
 
 ## Audit Trail
 
-- EXTRACTED: 98 (84%)
-- INFERRED: 19 (16%)
+- EXTRACTED: 60 (95%)
+- INFERRED: 3 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

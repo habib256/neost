@@ -1,18 +1,14 @@
 # Community 6
 
-> 126 nodes
+> 122 nodes
 
 ## Key Concepts
 
 - **Mfp** (206 connections) — `src/io/Mfp.hpp`
 - **function** (5 connections)
-- **Interruptions (MFP 68901)** (4 connections) — `docs/IMPLEMENTED.md`
-- **.iack()** (3 connections) — `src/io/Mfp.hpp`
 - **.setAciaLineKbd()** (3 connections) — `src/io/Mfp.hpp`
 - **.hostRxPending()** (2 connections) — `src/io/Mfp.hpp`
-- **.serialBaud()** (2 connections) — `src/io/Mfp.hpp`
 - **.serialize()** (2 connections) — `src/io/Mfp.hpp`
-- **.serialUcr()** (2 connections) — `src/io/Mfp.hpp`
 - **.setAciaLine()** (2 connections) — `src/io/Mfp.hpp`
 - **.setGpipReadHook()** (2 connections) — `src/io/Mfp.hpp`
 - **.setScheduler()** (2 connections) — `src/io/Mfp.hpp`
@@ -29,26 +25,29 @@
 - **.setColorMonitor()** (1 connections) — `src/io/Mfp.hpp`
 - **.setHasBlitter()** (1 connections) — `src/io/Mfp.hpp`
 - **.setHasDmaSound()** (1 connections) — `src/io/Mfp.hpp`
-- *... and 101 more nodes in this community*
+- **.setInDispatch()** (1 connections) — `src/io/Mfp.hpp`
+- **.setLoopback()** (1 connections) — `src/io/Mfp.hpp`
+- **.setTbiLevelQuiet()** (1 connections) — `src/io/Mfp.hpp`
+- **.tbiTracked()** (1 connections) — `src/io/Mfp.hpp`
+- *... and 97 more nodes in this community*
 
 ## Relationships
 
-- [Community 215](Community_215.md) (54 shared connections)
+- [Community 215](Community_215.md) (36 shared connections)
+- [Community 595](Community_595.md) (24 shared connections)
 - [Community 314](Community_314.md) (20 shared connections)
-- [Community 595](Community_595.md) (5 shared connections)
-- [Community 593](Community_593.md) (5 shared connections)
+- [Community 464](Community_464.md) (3 shared connections)
+- [Community 77](Community_77.md) (3 shared connections)
 - [Community 102](Community_102.md) (1 shared connections)
-- [Community 468](Community_468.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/IMPLEMENTED.md`
 - `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 217 (99%)
-- INFERRED: 3 (1%)
+- EXTRACTED: 215 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

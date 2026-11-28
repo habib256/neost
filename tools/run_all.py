@@ -255,7 +255,9 @@ FULL = FAST + [
     *[(f"TT030 TOS 3.06 ({case}, mémoire et bureau GEM)",
        [sys.executable, str(TOOLS / "run_tt_boot.py"), case])
       for case in ("uk", "de", "medium", "low", "high", "hd")],
-    ("TT030 port LAN, échange SDLC entre deux invités",
+    ("TT030 cartouches de mesure (RAM, vidéo, DMA, IACK)",
+     [sys.executable, str(TOOLS / "run_tt_probes.py")]),
+    ("TT030 port LAN, échange LLAP entre deux invités",
      [sys.executable, str(TOOLS / "run_tt_lan.py")]),
     ("TT030 SCSI NCR5380, DMA, interruptions et secteurs",
      [sys.executable, str(TOOLS / "run_tt_scsi.py")]),

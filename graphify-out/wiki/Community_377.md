@@ -1,52 +1,35 @@
 # Community 377
 
-> 18 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
-- **emuFiberEnter()** (6 connections) — `src/core/EmuFiber.cpp`
-- **.abort()** (5 connections) — `src/core/EmuFiber.hpp`
-- **windows** (5 connections)
-- **.switchToFiber()** (4 connections) — `src/core/EmuFiber.hpp`
-- **.resume()** (4 connections) — `src/core/EmuFiber.hpp`
-- **.requestAbort()** (3 connections) — `src/core/EmuFiber.hpp`
-- **.EmuFiber()** (3 connections) — `src/core/EmuFiber.hpp`
-- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
-- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **7zWindows.h** (2 connections) — `extern/lzma/7zWindows.h`
-- **emscripten** (2 connections)
-- **function** (1 connections)
-- **mman** (1 connections)
-- **pthread** (1 connections)
-- **ucontext** (1 connections)
+- **Atc040Entry** (13 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.atcTouch()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.atc()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **u32** (3 connections)
+- **.pageMask()** (2 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **history** (1 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **logical** (1 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **physical** (1 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **status** (1 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **super** (1 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **valid** (1 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **u8** (1 connections)
 
 ## Relationships
 
-- [Community 59](Community_59.md) (11 shared connections)
-- [Community 4](Community_4.md) (6 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 263](Community_263.md) (1 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
-- [Community 432](Community_432.md) (1 shared connections)
-- [Community 171](Community_171.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
-- [Community 126](Community_126.md) (1 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
+- [Community 229](Community_229.md) (8 shared connections)
+- [Community 149](Community_149.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zWindows.h`
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `extern/moira/Moira/MMU/MMU040.h`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (90%)
-- INFERRED: 5 (10%)
+- EXTRACTED: 20 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,63 +1,65 @@
 # Community 218
 
-> 38 nodes
+> 47 nodes
 
 ## Key Concepts
 
-- **Shifter::glueSelfTest()** (20 connections) — `src/core/VideoGlue.cpp`
-- **.renderLine()** (17 connections) — `src/core/Shifter.hpp`
-- **.stColorToArgb()** (12 connections) — `src/core/Shifter.hpp`
-- **.geometryFor()** (11 connections) — `src/core/Shifter.hpp`
-- **.resizeFor()** (10 connections) — `src/core/Shifter.hpp`
-- **.decodeLineIndices()** (10 connections) — `src/core/Shifter.hpp`
-- **.beginFrame()** (8 connections) — `src/core/Shifter.hpp`
-- **.scrollCounterAdvance()** (8 connections) — `src/core/Shifter.hpp`
-- **.serialize()** (8 connections) — `src/core/Shifter.hpp`
-- **.bordered()** (7 connections) — `src/core/Shifter.hpp`
-- **.rasterWidth()** (7 connections) — `src/core/Shifter.hpp`
-- **.syncGlueFrame()** (7 connections) — `src/core/Shifter.hpp`
-- **.spec512SelfTest()** (6 connections) — `src/core/Shifter.hpp`
-- **Shifter::glueBenchReplay()** (6 connections) — `src/core/VideoGlue.cpp`
-- **Mode** (5 connections) — `src/core/Shifter.hpp`
-- **.reset()** (5 connections) — `src/core/Shifter.hpp`
-- **.serializeTtVideo()** (5 connections) — `src/core/Shifter.hpp`
-- **Shifter::Shifter()** (5 connections) — `src/core/Shifter.cpp`
-- **.resetGlue()** (4 connections) — `src/core/Shifter.hpp`
-- **.steBorderBytes()** (4 connections) — `src/core/Shifter.hpp`
-- **.configureTtFrame()** (4 connections) — `src/core/Shifter.hpp`
-- **.beginTtFrame()** (4 connections) — `src/core/Shifter.hpp`
-- **Bug hunt 11ᵉ passe : 24 correctifs sur six sous-systèmes, save-state v51 (2026-10-20)** (4 connections) — `CHANGELOG.md`
-- **3.4 Shifter — deux tables au lieu de deux boucles** (4 connections) — `docs/PERFORMANCE.md`
-- **.frameTimingChanged()** (3 connections) — `src/core/Shifter.hpp`
-- *... and 13 more nodes in this community*
+- **Machine.cpp** (63 connections) — `src/core/Machine.cpp`
+- **machineIsSte()** (23 connections) — `src/core/MachineType.hpp`
+- **.reconfigure()** (16 connections) — `src/core/Machine.hpp`
+- **.~Machine()** (15 connections) — `src/core/Machine.hpp`
+- **.installSchedulerCallbacks()** (12 connections) — `src/core/Machine.hpp`
+- **.scheduleFrameEvents()** (9 connections) — `src/core/Machine.hpp`
+- **.abortParked_()** (9 connections) — `src/core/Machine.hpp`
+- **.beginFrame_()** (8 connections) — `src/core/Machine.hpp`
+- **.stepInstruction()** (8 connections) — `src/core/Machine.hpp`
+- **kHblOff()** (8 connections) — `src/core/Machine.cpp`
+- **.parkedInInstruction()** (8 connections) — `src/core/Machine.hpp`
+- **.finalizeFrame_()** (6 connections) — `src/core/Machine.hpp`
+- **.armTbiEdge()** (6 connections) — `src/core/Machine.hpp`
+- **.tbiLevelAt()** (6 connections) — `src/core/Machine.hpp`
+- **.retargetTimerB()** (6 connections) — `src/core/Machine.hpp`
+- **.onHbl()** (6 connections) — `src/core/Machine.hpp`
+- **.hardReset()** (6 connections) — `src/core/Machine.hpp`
+- **.timerBEdgeCycle()** (5 connections) — `src/core/Machine.hpp`
+- **.onTbiPulseMode()** (5 connections) — `src/core/Machine.hpp`
+- **.onTimerB()** (5 connections) — `src/core/Machine.hpp`
+- **.onVbl()** (5 connections) — `src/core/Machine.hpp`
+- **.setFrameFiber()** (5 connections) — `src/core/Machine.hpp`
+- **.requestParkedAbort()** (5 connections) — `src/core/Machine.hpp`
+- **.runFrameBody_()** (5 connections) — `src/core/Machine.hpp`
+- **.rollFrameInInstruction_()** (5 connections) — `src/core/Machine.hpp`
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (27 shared connections)
-- [Community 102](Community_102.md) (16 shared connections)
-- [Community 88](Community_88.md) (13 shared connections)
-- [Community 205](Community_205.md) (12 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
-- [Community 95](Community_95.md) (2 shared connections)
-- [Community 449](Community_449.md) (2 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 131](Community_131.md) (2 shared connections)
-- [Community 357](Community_357.md) (1 shared connections)
-- [Community 581](Community_581.md) (1 shared connections)
+- [Community 10](Community_10.md) (36 shared connections)
+- [Community 91](Community_91.md) (26 shared connections)
+- [Community 449](Community_449.md) (6 shared connections)
+- [Community 102](Community_102.md) (6 shared connections)
+- [Community 88](Community_88.md) (5 shared connections)
+- [Community 131](Community_131.md) (5 shared connections)
+- [Community 4](Community_4.md) (5 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 509](Community_509.md) (4 shared connections)
+- [Community 205](Community_205.md) (3 shared connections)
+- [Community 568](Community_568.md) (3 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/PERFORMANCE.md`
-- `src/core/Shifter.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
 - `src/core/Shifter.hpp`
 - `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 70 (48%)
-- INFERRED: 76 (52%)
+- EXTRACTED: 134 (59%)
+- INFERRED: 95 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

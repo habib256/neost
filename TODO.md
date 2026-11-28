@@ -13,14 +13,15 @@ la TT-RAM, le SCSI et la reprise. Les extensions Falcon restent au § 10.
 
 | Priorité et état | Chantier | Critère de clôture |
 | --- | --- | --- |
-| **P1 ⏸ pilote** | **Compatibilité LocalTalk** | Rejouer une session avec un pilote LocalTalk invité. Deux TT échangent déjà des trames SDLC dans les deux sens via leur port LAN. La réception d’une trame interrompue et les collisions restent à comparer au réseau physique. |
+| **P1 ⏸ pilote** | **Compatibilité LocalTalk** | Rejouer une session avec un pilote LocalTalk tiers. Les cartouches du banc échangent RTS, CTS et données LLAP après sélection du LAN. La réception d’une trame interrompue et les collisions restent à comparer au réseau physique. |
 | **P1 ⏸ matériel** | **Décodage de la ST-RAM** | Relever les alias à 4 Kio et à 8 Mio avant et après écriture de $FF8001 sur une carte 2 + 2 Mio. Le manuel ne précise pas le décodage de la dernière fenêtre sur cette variante. |
 | **P1 ⏸ matériel** | **Balayage couleur et ECL** | Dater DE, HBL, VBL, les lectures du FIFO et une écriture de mode en cours de ligne. Relever la couleur initiale du sample-and-hold après le retour horizontal. |
 | **P2 ⏸ matériel** | **Arbitrage des DMA SCSI et SCC** | Mesurer le service des requêtes, les deux tampons du DMAC et l’arrivée des IRQ sous contention CPU/vidéo. Conserver ensemble trace du bus, paramètres du pilote et révision de la carte. |
 | **P2 ⏸ matériel** | **Acquittement des interruptions** | Dater les fronts des deux MFP et du SCC jusqu’au cycle IACK. Vérifier le bus ouvert du port d’index RTC et les valeurs des registres généraux du SCU à la mise sous tension. |
 
-Les conditions de reproduction et la provenance des mesures figurent dans le
-[guide TT](docs/TT_BRINGUP.md). Le manuel matériel, les fiches du NCR5380 et
+Les [cartouches de mesure](docs/TT_BRINGUP.md#relever-les-alias-sur-une-carte-2--2-mio)
+couvrent la mémoire, le balayage, les DMA et les interruptions. Les conditions
+de reproduction figurent dans le [guide TT](docs/TT_BRINGUP.md). Le manuel matériel, les fiches du NCR5380 et
 du RTC sont épinglés dans `tools/setup_silicon_refs.sh`.
 Les comparaisons avec Hatari indiquent la révision et les options
 `--cpu-exact` et `--compatible`. [Échelle des preuves](docs/REFERENCE_LADDER.md)

@@ -1,39 +1,32 @@
 # Community 444
 
-> 10 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **IconButton()** (7 connections) — `src/gui/UiCommon.cpp`
-- **drawFloppyPage()** (6 connections) — `src/gui/MediaPages.cpp`
-- **drawHardDiskPage()** (6 connections) — `src/gui/MediaPages.cpp`
-- **drawCartPage()** (4 connections) — `src/gui/MediaPages.cpp`
-- **hardDiskDriveLetters()** (4 connections) — `src/gui/MediaPages.cpp`
-- **drawNetworkPage()** (3 connections) — `src/gui/MediaPages.cpp`
-- **pathEntryRow()** (3 connections) — `src/gui/MediaPages.cpp`
-- **string** (3 connections)
-- **ConfigUi** (2 connections)
-- **size_t** (1 connections)
+- **NavRepeat** (6 connections) — `src/gui/NavRepeat.hpp`
+- **NavRepeat.hpp** (4 connections) — `src/gui/NavRepeat.hpp`
+- **.tick()** (2 connections) — `src/gui/NavRepeat.hpp`
+- **kFirstDelayMs** (1 connections) — `src/gui/NavRepeat.hpp`
+- **kRepeatMs** (1 connections) — `src/gui/NavRepeat.hpp`
+- **next_** (1 connections) — `src/gui/NavRepeat.hpp`
+- **previous_** (1 connections) — `src/gui/NavRepeat.hpp`
 
 ## Relationships
 
-- [Community 4](Community_4.md) (7 shared connections)
-- [Community 449](Community_449.md) (5 shared connections)
-- [Community 282](Community_282.md) (1 shared connections)
-- [Community 15](Community_15.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
 - [Community 214](Community_214.md) (1 shared connections)
-- [Community 224](Community_224.md) (1 shared connections)
-- [Community 101](Community_101.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/MediaPages.cpp`
-- `src/gui/UiCommon.cpp`
+- `src/gui/NavRepeat.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (57%)
-- INFERRED: 12 (43%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

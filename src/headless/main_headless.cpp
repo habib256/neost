@@ -2757,7 +2757,7 @@ int main(int argc, char** argv) {
 
     }
 #ifdef NEOST_WITH_NET
-    TtLan ttLan(machine.scc);
+    TtLan ttLan(machine.scc, machine.psg);
     if (ttLanLocal) {
         if (!ttLan.open(ttLanLocal, ttLanPeer)) {
             std::fprintf(stderr, "[headless] --tt-lan: cannot bind local UDP port %d\n", ttLanLocal);

@@ -1,33 +1,37 @@
 # Community 560
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **compile()** (7 connections) — `src/android/main_android.cpp`
-- **initGl()** (3 connections) — `src/android/main_android.cpp`
-- **Pilotage externe : menu, spécification du protocole, recherche d'adresses (2026-09-05)** (2 connections) — `CHANGELOG.md`
-- **0. Démarrer en cinq commandes** (2 connections) — `docs/OPENDST.md`
-- **GLenum** (1 connections)
-- **GLuint** (1 connections)
+- **machineHasBlitter()** (10 connections) — `src/core/MachineType.hpp`
+- **.write16()** (3 connections) — `src/core/Bus.hpp`
+- **.write32()** (3 connections) — `src/core/Bus.hpp`
+- **Passe de cohérence doc ↔ code (2026-08-19)** (3 connections) — `CHANGELOG.md`
+- **.claimsBlitter()** (2 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 228](Community_228.md) (3 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 207](Community_207.md) (2 shared connections)
+- [Community 218](Community_218.md) (2 shared connections)
+- [Community 509](Community_509.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
+- [Community 614](Community_614.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
-- [Community 165](Community_165.md) (1 shared connections)
+- [Community 258](Community_258.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/OPENDST.md`
-- `src/android/main_android.cpp`
+- `src/core/Bus.hpp`
+- `src/core/MachineType.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (73%)
-- INFERRED: 3 (27%)
+- EXTRACTED: 8 (47%)
+- INFERRED: 9 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,5 +1,11 @@
 # Changelog — NeoST
 
+## 2026-11-29 — Qualification du TT030 après la 0.7.0
+
+- Le port LAN headless suit PA7 du PSG. Deux TT invités échangent RTS, CTS et un paquet de données LLAP. Le SCC prend en compte la recherche d’adresse sur quatre bits.
+- Sur une trame SDLC interrompue, le SCC conserve les octets déjà assemblés, enregistre leur nombre et distingue la fin d’abort de la resynchronisation sur le drapeau suivant.
+- Les cartouches de diagnostic permettent de relever les alias de ST-RAM, la vidéo couleur et ECL, l’activité simultanée des DMA SCSI/SCC et les acquittements des trois sources d’interruption. Les essais sur émulateur sont consignés dans le [guide TT](docs/TT_BRINGUP.md). Les relevés sur carte restent ouverts.
+
 ## 2026-11-29 — Corrections issues de la chasse aux bugs
 
 - Libretro distingue les disquettes, archives et disques durs homonymes par

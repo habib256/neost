@@ -1,12 +1,11 @@
 # Community 37
 
-> 26 nodes
+> 25 nodes
 
 ## Key Concepts
 
 - **Blitter** (44 connections) — `src/core/Blitter.hpp`
 - **Bus** (3 connections) — `src/core/Blitter.hpp`
-- **.read8()** (2 connections) — `src/core/Blitter.hpp`
 - **.Blitter()** (2 connections) — `src/core/Blitter.hpp`
 - **.serialize()** (2 connections) — `src/core/Blitter.hpp`
 - **.setScheduler()** (2 connections) — `src/core/Blitter.hpp`
@@ -29,14 +28,13 @@
 - **xReset_** (1 connections) — `src/core/Blitter.hpp`
 - **yLatch_** (1 connections) — `src/core/Blitter.hpp`
 - **function** (1 connections)
-- *... and 1 more nodes in this community*
+- **StateArchive** (1 connections)
 
 ## Relationships
 
-- [Community 417](Community_417.md) (14 shared connections)
-- [Community 435](Community_435.md) (5 shared connections)
+- [Community 435](Community_435.md) (16 shared connections)
+- [Community 486](Community_486.md) (4 shared connections)
 - [Community 102](Community_102.md) (2 shared connections)
-- [Community 429](Community_429.md) (1 shared connections)
 
 ## Source Files
 
@@ -44,7 +42,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 49 (100%)
+- EXTRACTED: 48 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

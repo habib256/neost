@@ -4,21 +4,21 @@
 
 ## Key Concepts
 
-- **retro_system_timing** (3 connections) — `src/libretro/libretro.h`
-- **fps** (1 connections) — `src/libretro/libretro.h`
-- **sample_rate** (1 connections) — `src/libretro/libretro.h`
+- **case_state_replay()** (4 connections) — `tools/run_libretro.py`
+- **scripted()** (1 connections) — `tools/run_libretro.py`
+- **Un état repris rejoue à l'identique (exécution anticipée, retour arrière,…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 247](Community_247.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
