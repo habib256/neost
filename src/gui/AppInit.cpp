@@ -396,7 +396,7 @@ int appInit(App& A, int argc, char** argv) {
         if (neost::readTosInfo(tosPath, tos)) {
             const MachineType requested = parseMachine(cfg.machine);
             const MachineType picked = neost::pickMachineForTos(requested, tos);
-            if (requested == MachineType::Tt || picked == MachineType::Tt)
+            if (machineHas68030(requested) || machineHas68030(picked))
                 cfg.machine = machineName(picked);
         }
     }
@@ -488,6 +488,7 @@ int appInit(App& A, int argc, char** argv) {
     A.machine = std::make_unique<Machine>(parseRamBytes(cfg.mem), Cpu68k::parseCore(cfg.cpu),
                                           machType0);   // RAM + cœur + modèle (cfg, ajusté au TOS)
     Machine& machine = *A.machine;
+    if (machType0 == MachineType::Tt) machine.setTtRamSize(std::size_t(cfg.ttRamMiB) << 20);
     A.rewind.setEnabled(cfg.rewind || A.rewindAt > 0);
     if (neost::log::verbose())
         std::fprintf(stderr, "[main] CPU core: %s | machine: %s | RAM: %s\n",
@@ -498,6 +499,7 @@ int appInit(App& A, int argc, char** argv) {
     } else {
         // Ce qui TOURNE (cf. App::hwRom) : la référence à laquelle applyConfig revient
         // si une ROM demandée plus tard ne se charge pas.
+        A.hwTtRamMiB = cfg.ttRamMiB;
         A.hwRom = romLogical; A.hwMachine = cfg.machine; A.hwMem = cfg.mem; A.hwFpu = cfg.fpu;
         A.hwValid = true;
     }
@@ -550,9 +552,7 @@ int appInit(App& A, int argc, char** argv) {
     machine.gemdos.setWriteProtect(cfg.gemdosRo);
     if (cfg.gemdosRo && !cfg.gemdos.empty())
         std::fprintf(stderr, "[main] GEMDOS HD write-protected (gemdos_ro=1)\n");
-    // Disque dur ACSI (image brute, cible 0) : le TOS lit la table de partitions et
-    // monte C:/D:… Mémorisé (acsi=) et configurable via le menu ; NEOST_ACSI_IMG
-    // prime (le temps de la séance). Cf. io/Acsi.hpp.
+    // Deux cibles 0 indépendantes sur le TT.
     if (!cfg.acsi.empty()) {
         bool ok = machine.fdc.mountAcsi(A.resolvePath(cfg.acsi));
         if (!ok && !A.envOverrides.acsi.empty()) {
@@ -563,8 +563,13 @@ int appInit(App& A, int argc, char** argv) {
             ok = cfg.acsi.empty() || machine.fdc.mountAcsi(A.resolvePath(cfg.acsi));
         }
         if (ok && !cfg.acsi.empty())
-            std::fprintf(stderr, "[main] ACSI : %d partition(s)\n", machine.fdc.acsiPartitionCount());
+            std::fprintf(stderr, "[main] ACSI: %d partition(s)\n", machine.fdc.acsiPartitionCount());
         else if (!ok) cfg.acsi.clear();        // image invalide → idem
+    }
+    if (machine.machineType() == MachineType::Tt && !cfg.scsi.empty()) {
+        if (machine.bus.ttScsi.mount(A.resolvePath(cfg.scsi)))
+            std::fprintf(stderr, "[main] SCSI: %d partition(s)\n", machine.bus.ttScsi.partitionCount());
+        else cfg.scsi.clear();
     }
     A.usatanApply();
     // Modem Hayes (modem= dans neost.cfg) : commandes AT sur l'USART → pont TCP.

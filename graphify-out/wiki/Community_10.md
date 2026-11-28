@@ -1,60 +1,71 @@
 # Community 10
 
-> 114 nodes
+> 187 nodes
 
 ## Key Concepts
 
-- **Machine** (170 connections) — `src/core/Machine.hpp`
-- **.reconfigure()** (16 connections) — `src/core/Machine.hpp`
-- **string** (6 connections)
-- **.reset()** (5 connections) — `src/core/Machine.hpp`
-- **.desktopMouseMove()** (4 connections) — `src/core/Machine.hpp`
-- **.plugPort()** (4 connections) — `src/core/Machine.hpp`
-- **IACK MFP +4 cyc (raster Super Hang-On verrouillé à l'oracle) + chaîne son STE fidèle (2026-08-06/07)** (4 connections) — `CHANGELOG.md`
-- **.desktopMousePosition()** (3 connections) — `src/core/Machine.hpp`
-- **.mouseEvent()** (3 connections) — `src/core/Machine.hpp`
-- **.enableNetUsbee()** (3 connections) — `src/core/Machine.hpp`
-- **.portsApply()** (3 connections) — `src/core/Machine.hpp`
-- **.wireDmaFetchWindow()** (3 connections) — `src/core/Machine.hpp`
-- **.keyEvent()** (2 connections) — `src/core/Machine.hpp`
-- **.disableEtherNec()** (2 connections) — `src/core/Machine.hpp`
-- **.disableNetUsbee()** (2 connections) — `src/core/Machine.hpp`
-- **.enableEtherNec()** (2 connections) — `src/core/Machine.hpp`
-- **.frameRelCycle()** (2 connections) — `src/core/Machine.hpp`
-- **.loadCart()** (2 connections) — `src/core/Machine.hpp`
-- **.loadDisk()** (2 connections) — `src/core/Machine.hpp`
-- **.loadDiskB()** (2 connections) — `src/core/Machine.hpp`
-- **.loadTos()** (2 connections) — `src/core/Machine.hpp`
-- **.setPrinterFile()** (2 connections) — `src/core/Machine.hpp`
-- **size_t** (2 connections)
-- **Reset à chaud : la trame reste sur la grille du bus (2026-11-13)** (2 connections) — `CHANGELOG.md`
-- **.disableUltraSatan()** (1 connections) — `src/core/Machine.hpp`
-- *... and 89 more nodes in this community*
+- **Machine** (171 connections) — `src/core/Machine.hpp`
+- **Machine.cpp** (63 connections) — `src/core/Machine.cpp`
+- **.~Machine()** (15 connections) — `src/core/Machine.hpp`
+- **.loadState()** (15 connections) — `src/core/Machine.hpp`
+- **.loadStateWithMedia()** (15 connections) — `src/core/Machine.hpp`
+- **Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)** (14 connections) — `docs/IMPLEMENTED.md`
+- **.saveState()** (13 connections) — `src/core/Machine.hpp`
+- **.installSchedulerCallbacks()** (12 connections) — `src/core/Machine.hpp`
+- **.stateHeaderOk()** (11 connections) — `src/core/Machine.hpp`
+- **Règles de l'adaptateur** (11 connections) — `docs/LIBRETRO.md`
+- **size_t** (10 connections)
+- **2026-11-24 — Frontière libretro : ce qu'un cinquième frontend exige du cœur** (10 connections) — `CHANGELOG.md`
+- **.scheduleFrameEvents()** (9 connections) — `src/core/Machine.hpp`
+- **.abortParked_()** (9 connections) — `src/core/Machine.hpp`
+- **stateCrc32()** (9 connections) — `src/core/Machine.cpp`
+- **.beginFrame_()** (8 connections) — `src/core/Machine.hpp`
+- **.stepInstruction()** (8 connections) — `src/core/Machine.hpp`
+- **.serializeState()** (8 connections) — `src/core/Machine.hpp`
+- **.saveStateWithMedia()** (8 connections) — `src/core/Machine.hpp`
+- **kHblOff()** (8 connections) — `src/core/Machine.cpp`
+- **.parkedInInstruction()** (8 connections) — `src/core/Machine.hpp`
+- **.loadStateBody_()** (7 connections) — `src/core/Machine.hpp`
+- **.switchTos()** (7 connections) — `src/core/Machine.hpp`
+- **.stateWithMediaHeaderOk()** (7 connections) — `src/core/Machine.hpp`
+- **.finalizeFrame_()** (6 connections) — `src/core/Machine.hpp`
+- *... and 162 more nodes in this community*
 
 ## Relationships
 
-- [Community 160](Community_160.md) (53 shared connections)
-- [Community 449](Community_449.md) (7 shared connections)
-- [Community 468](Community_468.md) (2 shared connections)
-- [Community 357](Community_357.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 484](Community_484.md) (1 shared connections)
-- [Community 150](Community_150.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 59](Community_59.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
+- [Community 449](Community_449.md) (22 shared connections)
+- [Community 102](Community_102.md) (17 shared connections)
+- [Community 67](Community_67.md) (7 shared connections)
+- [Community 296](Community_296.md) (7 shared connections)
+- [Community 41](Community_41.md) (6 shared connections)
+- [Community 568](Community_568.md) (5 shared connections)
+- [Community 171](Community_171.md) (4 shared connections)
+- [Community 130](Community_130.md) (4 shared connections)
+- [Community 454](Community_454.md) (3 shared connections)
+- [Community 91](Community_91.md) (3 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
+- [Community 59](Community_59.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `DEV.md`
+- `TODO.md`
+- `docs/IMPLEMENTED.md`
+- `docs/LIBRETRO.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/AudioMix.cpp`
+- `src/core/EmuFiber.hpp`
+- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
+- `src/core/Pacing.hpp`
+- `src/core/Shifter.hpp`
+- `src/util/Log.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 196 (93%)
-- INFERRED: 15 (7%)
+- EXTRACTED: 328 (70%)
+- INFERRED: 141 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

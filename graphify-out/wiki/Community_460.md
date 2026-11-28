@@ -1,58 +1,35 @@
 # Community 460
 
-> 23 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Blitter.cpp** (30 connections) — `src/core/Blitter.cpp`
-- **.onSlice()** (9 connections) — `src/core/Blitter.hpp`
-- **.runSlice()** (8 connections) — `src/core/Blitter.hpp`
-- **.readWord()** (6 connections) — `src/core/Blitter.hpp`
-- **.writeWord()** (6 connections) — `src/core/Blitter.hpp`
-- **.controlWritten()** (6 connections) — `src/core/Blitter.hpp`
-- **regWriteMask()** (6 connections) — `src/core/Blitter.cpp`
-- **.billCycles()** (5 connections) — `src/core/Blitter.hpp`
-- **.writeRegisters()** (5 connections) — `src/core/Blitter.hpp`
-- **.noteCpuBusAccess()** (5 connections) — `src/core/Blitter.hpp`
-- **.clearPreStartWindow()** (5 connections) — `src/core/Blitter.hpp`
-- **.write8()** (4 connections) — `src/core/Blitter.hpp`
-- **.write16()** (4 connections) — `src/core/Blitter.hpp`
-- **.write32()** (4 connections) — `src/core/Blitter.hpp`
-- **.start()** (4 connections) — `src/core/Blitter.hpp`
-- **.armPreStartWindow()** (4 connections) — `src/core/Blitter.hpp`
-- **.pauseTransfer()** (4 connections) — `src/core/Blitter.hpp`
-- **blitWordFault()** (4 connections) — `src/core/Blitter.cpp`
-- **.reset()** (3 connections) — `src/core/Blitter.hpp`
-- **accessObserver** (3 connections) — `src/core/Blitter.hpp`
-- **P2 — Blitter non-hog (`blitter.c:251,395`)** (3 connections) — `docs/CYCLE_ACCURACY.md`
-- **.read8()** (2 connections) — `src/core/Blitter.hpp`
-- **Bus** (1 connections)
+- **Dossiers des releases passées (archive)** (6 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Le JOUR J 0.6.1 — dossier de la release précédente (préparé le 2026-09-01)** (6 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Ce que la 0.6.1 emporte, déjà dans `main`** (2 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Le JOUR J 0.6.2 — dossier préparé le 2026-10-20** (2 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Dossier 0.6.3 — préparé le 2026-11-10** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Dossier 0.6.4 — 2026-11-11** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Dossier 0.6.5 — 2026-11-13** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **✅ Fait le 2026-09-02 — le dernier blocage est soldé** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Le numéro : `0.6.1`** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Les trois pas qu'on saute, dans l'ordre** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Notes de release, EN ANGLAIS, prêtes à coller** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Notes de release, EN ANGLAIS, prêtes à coller** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
 
 ## Relationships
 
-- [Community 37](Community_37.md) (19 shared connections)
-- [Community 102](Community_102.md) (5 shared connections)
-- [Community 417](Community_417.md) (3 shared connections)
-- [Community 397](Community_397.md) (2 shared connections)
-- [Community 445](Community_445.md) (1 shared connections)
-- [Community 449](Community_449.md) (1 shared connections)
-- [Community 444](Community_444.md) (1 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 301](Community_301.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 317](Community_317.md) (1 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
+- [Community 354](Community_354.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/CYCLE_ACCURACY.md`
-- `src/core/Blitter.cpp`
-- `src/core/Blitter.hpp`
+- `docs/archive/RELEASES_PASSEES.md`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (64%)
-- INFERRED: 30 (36%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

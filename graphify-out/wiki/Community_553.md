@@ -1,25 +1,28 @@
 # Community 553
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **retro_vr_eye** (4 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_EYE_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_EYE_LEFT** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_EYE_RIGHT** (1 connections) — `src/libretro/libretro.h`
+- **setMouseCaptured()** (5 connections) — `src/web/main_web.cpp`
+- **onKey()** (4 connections) — `src/web/main_web.cpp`
+- **onPointerLockChange()** (4 connections) — `src/web/main_web.cpp`
+- **onMouseButton()** (3 connections) — `src/web/main_web.cpp`
+- **GLFWwindow** (3 connections)
+- **EM_BOOL** (1 connections)
+- **EmscriptenPointerlockChangeEvent** (1 connections)
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 68](Community_68.md) (5 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

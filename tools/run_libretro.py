@@ -65,17 +65,22 @@ def write_prg(path, words):
     path.write_bytes(head + text + bytes(4))   # relocation : long nul = aucune
 
 
-def fat12_volume(files):
-    """Volume FAT12 de 720 Ko (BPB d'une disquette 2 faces, 9 secteurs), NON amorçable.
+def fat12_volume(files, *, high_density=False):
+    """Volume FAT12 de 720 Kio ou 1 440 Kio, NON amorçable.
     `files` = {"NOM.EXT" ou "DOSSIER/NOM.EXT": octets} ; un niveau de dossiers."""
     import struct
-    img = bytearray(1440 * 512)
+    sectors, spt, fat_sectors, root_entries, cluster_sectors, media = (
+        (2880, 18, 9, 224, 1, 0xF0) if high_density else (1440, 9, 3, 112, 2, 0xF9))
+    cluster_bytes = cluster_sectors * 512
+    img = bytearray(sectors * 512)
     img[0:2] = b"\x60\x1c"
-    struct.pack_into("<HBHBHHBHHH", img, 0x0B, 512, 2, 1, 2, 112, 1440, 0xF9, 3, 9, 2)
-    root, data = (1 + 2 * 3) * 512, (1 + 2 * 3 + 7) * 512
+    struct.pack_into("<HBHBHHBHHH", img, 0x0B, 512, cluster_sectors, 1, 2,
+                     root_entries, sectors, media, fat_sectors, spt, 2)
+    root = (1 + 2 * fat_sectors) * 512
+    data = root + root_entries * 32
 
     def fat(idx, val):
-        for base in (512, 512 + 3 * 512):
+        for base in (512, (1 + fat_sectors) * 512):
             off = base + idx * 3 // 2
             if idx & 1:
                 img[off] = (img[off] & 0x0F) | ((val << 4) & 0xF0)
@@ -83,7 +88,7 @@ def fat12_volume(files):
             else:
                 img[off] = val & 0xFF
                 img[off + 1] = (img[off + 1] & 0xF0) | ((val >> 8) & 0x0F)
-    fat(0, 0xFF9)
+    fat(0, 0xF00 | media)
     fat(1, 0xFFF)
     state = {"cluster": 2}
 
@@ -95,8 +100,8 @@ def fat12_volume(files):
 
     def alloc(content):
         c = state["cluster"]
-        n = max(1, (len(content) + 1023) // 1024)
-        off = data + (c - 2) * 1024
+        n = max(1, (len(content) + cluster_bytes - 1) // cluster_bytes)
+        off = data + (c - 2) * cluster_bytes
         img[off:off + len(content)] = content
         for k in range(n):
             fat(c + k, c + k + 1 if k + 1 < n else 0xFFF)
@@ -107,10 +112,10 @@ def fat12_volume(files):
     for path, content in files.items():
         folder, _, name = path.rpartition("/")
         if folder and folder not in dirs:
-            c = alloc(bytes(1024))
+            c = alloc(bytes(cluster_bytes))
             entry(root + slot * 32, folder, 0x10, c, 0)
             slot += 1
-            d = data + (c - 2) * 1024
+            d = data + (c - 2) * cluster_bytes
             entry(d, ".", 0x10, c, 0)
             entry(d + 32, "..", 0x10, 0, 0)
             img[d:d + 11] = b".          "
@@ -127,9 +132,9 @@ def fat12_volume(files):
     return bytes(img)
 
 
-def write_floppy(path, files):
-    """Disquette FAT12 720 Ko NON amorçable (cf. fat12_volume)."""
-    path.write_bytes(fat12_volume(files))
+def write_floppy(path, files, *, high_density=False):
+    """Disquette FAT12 NON amorçable (cf. fat12_volume)."""
+    path.write_bytes(fat12_volume(files, high_density=high_density))
 
 
 def write_hard_disk(path, files):
@@ -221,10 +226,54 @@ def case_floppy_private_copy(module, work):
     before = hashlib.sha1(original.read_bytes()).hexdigest()
     assert c.load(original)
     c.run(600)
-    copy = work / "saves" / "neost" / "disks" / "diskA.st"
+    copy, = (work / "saves" / "neost" / "disks").glob("img-*/diskA.st")
     assert copy.exists(), "no private copy"
     assert hashlib.sha1(original.read_bytes()).hexdigest() == before, "original written"
-    return f"{c.messages[0]} | copy at saves/neost/disks/diskA.st"
+    return f"{c.messages[0]} | private copy {copy.name}"
+
+
+def case_media_namesakes(module, work):
+    """Deux jeux appellent leur disque pareil ; chaque état garde son support,
+    dans la session locale et après transfert du même jeu chez un autre joueur."""
+    import zipfile
+    c, media = core(module, work)
+    for tag in ("alpha", "bravo"):
+        game = media / tag
+        game.mkdir()
+        marker = (tag * 32).encode()
+        write_floppy(game / "Disk 1.st", {"PROOF.TXT": marker})
+        write_hard_disk(game / "Games.hd", {"PROOF.TXT": marker})
+        with zipfile.ZipFile(game / "pack.zip", "w") as z:
+            z.write(game / "Disk 1.st", "Disk 1.st")
+    for name in ("Disk 1.st", "pack.zip", "Games.hd"):
+        for tag in ("alpha", "bravo"):
+            assert c.load(media / tag / name)
+            c.run(2)
+            blob = c.save_state()
+            assert blob
+            if name != "Games.hd":
+                assert (tag * 32).encode() in blob, (tag, name)
+            if tag == "alpha":
+                alpha = blob
+            elif name == "Games.hd":
+                assert not c.load_state(alpha), "wrong hard disk accepted an overlay"
+            c.lib.retro_unload_game()
+    own = work / "saves" / "neost" / "harddisks" / "by-image" / "Games.hd"
+    assert sorted(p.read_bytes() for p in own.glob("img-*/img-*.hd")) == sorted(
+        (media / t / "Games.hd").read_bytes() for t in ("alpha", "bravo"))
+    assert c.load(media / "alpha" / "Disk 1.st")
+    c.run(2)
+    alpha = c.save_state()
+    c.close()
+    c2, media2 = core(module, work / "other")
+    shutil.copy(media / "bravo" / "Disk 1.st", media2 / "Disk 1.st")
+    assert c2.load(media2 / "Disk 1.st")
+    assert not c2.load_state(alpha), "foreign state substituted a namesake disk"
+    c2.lib.retro_unload_game()
+    shutil.copy(media / "alpha" / "Disk 1.st", media2 / "Disk 1.st")
+    assert c2.load(media2 / "Disk 1.st") and c2.load_state(alpha)
+    c2.close()
+    return "same-name floppies, archives and HDs isolated; original media recognised on another host"
 
 
 def case_fast_floppy(module, work):
@@ -478,7 +527,7 @@ def case_zip_disks(module, work):
     c.pad[0] = set()
     c.run(2)
     assert c.disk.get_image_index() == 1
-    unpacked = work / "saves" / "neost" / "archives" / "Two disks"
+    unpacked, = (work / "saves" / "neost" / "archives").glob("img-*/Two disks")
     assert (unpacked / "Game (Disk 1 of 2).st").exists(), list(unpacked.iterdir())
     return c.messages[0]
 
@@ -513,7 +562,7 @@ def case_sevenzip_disk(module, work):
                     str(media / "Vectest.7z"), "-C", str(pack), "VECTEST"], check=True)
     assert c.load(media / "Vectest.7z")
     assert "1 disk in the archive" in c.messages[0], c.messages
-    unpacked = work / "saves" / "neost" / "archives" / "Vectest" / "VECTEST" / "VECTEST.ST"
+    unpacked, = (work / "saves" / "neost" / "archives").glob("img-*/Vectest/VECTEST/VECTEST.ST")
     assert unpacked.read_bytes() == (media / "diskA.st").read_bytes()
     c.run(300)
     return c.messages[0]
@@ -556,7 +605,7 @@ def case_hard_disk(module, work):
     w, h, raw = c.frame
     red = sum(1 for i in range(0, len(raw), 4) if raw[i + 2] > 200 and raw[i + 1] < 40 and raw[i] < 40)
     assert red > w * h * 0.3, f"{red} red pixels of {w * h}: C:\\AUTO not run"
-    assert (work / "saves" / "neost" / "harddisks" / "Games.hd").exists(), "no private copy"
+    assert len(list((work / "saves" / "neost" / "harddisks").glob("by-image/Games.hd/img-*/img-*.hd"))) == 1
     return c.messages[0]
 
 
@@ -583,7 +632,8 @@ def case_hard_disk_state(module, work):
     sector = (2 + 1000) * 512                             # secteur racine + réservé + logique 1000
 
     def disk_copy(w):
-        return (w / "saves" / "neost" / "harddisks" / "Games.hd").read_bytes()[sector:sector + 512]
+        copy, = (w / "saves" / "neost" / "harddisks").glob("by-image/Games.hd/img-*/img-*.hd")
+        return copy.read_bytes()[sector:sector + 512]
 
     c, media = core(module, work)
     prg = media / "HDW.PRG"

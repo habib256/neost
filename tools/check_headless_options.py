@@ -28,6 +28,7 @@ import re
 import subprocess
 import tempfile
 import sys
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -179,6 +180,20 @@ def lot_2026_11_12() -> None:
         rc, out = rc_of(["--from-cfg", cfg, "--frames", "2"])
         check("C9 --from-cfg rejoue midi_loopback=", "MIDI loopback cable plugged" in out,
               "la fiche MIDI OUT→IN du GUI était oubliée au rejeu.", out[-300:])
+
+        for name in ("side-a", "side-b"):
+            with zipfile.ZipFile(tmp / f"{name}.zip", "w", zipfile.ZIP_DEFLATED) as z:
+                z.write(ROOT / "disks/diskA.st", name + ".st")
+        cfg.write_text(f"rom={ROM}\nmachine=st\ndisk=side-a.zip\ndiskb=side-b.zip\n")
+        rc, out = rc_of(["--from-cfg", cfg, "--server"], stdin="hello\nquit\n")
+        check("Les deux lecteurs montent le membre du ZIP", rc == 0 and
+              re.search(r"disk=.*side-a\.st diskb=.*side-b\.st(?: |$)", out) is not None,
+              "le conteneur ZIP était monté comme disquette brute.", out[-1000:])
+        with zipfile.ZipFile(tmp / "empty.zip", "w") as z:
+            z.writestr("README.TXT", "No floppy")
+        rc, out = rc_of(["--from-cfg", cfg, "--disk", tmp / "empty.zip", "--frames", "0"])
+        check("Un ZIP sans disquette est refusé", rc != 0 and "no floppy image" in out,
+              "un média demandé doit être monté ou signalé en erreur.", out[-1000:])
 
         # --- Soupçons confirmés -----------------------------------------------------
         for extra in (["--machine", "mega-ste"], ["--mem", "3m"]):

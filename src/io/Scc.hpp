@@ -38,6 +38,7 @@
 #pragma once
 #include <cstdint>
 #include <functional>
+#include <vector>
 
 #include "core/StateArchive.hpp"
 #include "core/Scheduler.hpp"
@@ -56,6 +57,10 @@ public:
     void reset();
 
     // Horloge bus du Mega STE : callbacks SCC_BRG_A/B branchés par Machine.
+    void setTtClock(std::function<int()> timerCOutputDivider) { ttClock_ = std::move(timerCOutputDivider); }
+    void updateTtClock() { if (ttClock_) updateSerial(1); }
+    void setDmaRequestSink(std::function<void()> sink) { dmaRequestSink_ = std::move(sink); }
+    bool dmaRequestA(bool transmit) const;
     void setScheduler(Scheduler* scheduler) { sched_ = scheduler; }
     void onBrgEvent(int channel);
     void onSerialEvent(int channel, bool tx);
@@ -80,6 +85,10 @@ public:
     // Injection d'un octet hôte de données (RX), sans bit de parité physique.
     // Seuls les bouclages du TSR possèdent les métadonnées de parité émises.
     void receiveByte(int ch, uint8_t b);
+    // Canal A du TT : trames SDLC sur le fil logique, bits 0/1 après décodage
+    // de ligne. Le vecteur contient drapeaux, bourrage et FCS.
+    void setSdlcSink(std::function<void(const std::vector<uint8_t>&)> sink) { sdlcSink_ = std::move(sink); }
+    bool receiveSdlcFrame(const std::vector<uint8_t>& bits);
     // [F] Connecteurs de bouclage EXTERNES du kit Field Service (test « I SCC » : prises
     // Port A / Port B / LAN) : TxD→RxD, RTS→CTS, DTR→DCD et DTR→DSR (/SYNC) sur
     // CHAQUE canal. Câblage déduit de ce que le diagnostic Mega STE attend pour rendre
@@ -107,7 +116,8 @@ public:
             ar.check(!ch.txRemaining || (ch.txInterrupted && ch.txActive), "Scc::BREAK remainder without active frame");
             ar.check(ch.breakPending <= 3, "Scc::invalid BREAK edge mask");
             ar.check(!ch.txActive || ch.tsrFull, "Scc::active TX without TSR");
-            ar.check(ch.brgSource == 0 || ch.brgSource == 3672000 || ch.brgSource == neost::pacing::cpuHzInt(),
+            ar.check(ch.brgSource == 0 || ch.brgSource == 3672000 || (ttClock_ && ch.brgSource == 2457600)
+                     || ch.brgSource == neost::pacing::cpuHzInt(),
                      "Scc::invalid BRG source");
             ar.check(ch.brgSource ? ch.brgFraction < ch.brgSource : ch.brgFraction == 0,
                      "Scc::invalid BRG fraction");
@@ -138,6 +148,7 @@ public:
         // writeControl fait « ch.WR[activeReg_] = value » : un état forgé passant le CRC
         // écrirait hors du tableau WR[16] (même convention de garde qu'Acsi::serialize).
         ar.check(activeReg_ >= 0 && activeReg_ <= 15);
+        if (ttClock_) serializeSdlc(ar);
     }
 
 private:
@@ -214,6 +225,28 @@ private:
     void    processTX(int chn);
     void    updateBrg(int channel);
     int64_t nextBrgPeriod(int channel);
+    std::function<int()> ttClock_;
+    std::function<void()> dmaRequestSink_;
+    std::function<void(const std::vector<uint8_t>&)> sdlcSink_;
+    struct Sdlc {
+        std::vector<uint8_t> txBits;
+        std::vector<uint16_t> rxBytes; // données et RR1 de fin de trame
+        uint32_t rxOffset = 0;
+        uint16_t txCrc = 0, rxCount = 0;
+        uint32_t status[10] = {};     // compteur 14 bits + cinq bits RR1
+        uint8_t statusHead = 0, statusCount = 0;
+        bool statusRead = false, statusOverrun = false, rxOverrun = false, txOverrun = false;
+        bool dpllEnabled = false, dpllBrg = false, dpllFm = false;
+    } sdlc_;
+    bool sdlcMode(int channel) const;
+    bool sdlcRxPending() const { return sdlc_.rxOffset < sdlc_.rxBytes.size(); }
+    void sendSdlcByte();
+    void finishSdlcFrame(bool explicitAbort);
+    bool queueSdlcFrame(const std::vector<uint8_t>& bits, bool local);
+    void advanceSdlcRx();
+    void sdlcDpllCommand(uint8_t command);
+    void serializeSdlc(StateArchive& ar);
+    int externalRtxc(int channel) const { return ttClock_ && channel == 1 ? 2457600 : 3672000; }
     int64_t serialPeriod(int channel, bool tx, bool advance = false);
     void updateSerial(int channel);
     bool receiveAllowed(int channel) const;
@@ -222,7 +255,7 @@ private:
     void startRxFrame(int channel);
     bool transmitAllowed(int channel) const;
     void updateRts(int channel);
-    void deliverByte(int channel, uint8_t byte, int parity = -1);
+    void deliverByte(int channel, uint8_t byte, int parity = -1, uint8_t errors = 0);
     void refreshRx(int channel);
     void popRx(int channel);
 

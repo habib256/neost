@@ -1,33 +1,26 @@
 # Community 502
 
-> 9 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **7zBuf.c** (5 connections) — `extern/lzma/7zBuf.c`
-- **7zBuf.h** (4 connections) — `extern/lzma/7zBuf.h`
-- **Buf_Create()** (3 connections) — `extern/lzma/7zBuf.c`
-- **Buf_Free()** (3 connections) — `extern/lzma/7zBuf.c`
-- **CBuf** (3 connections)
-- **Buf_Init()** (2 connections) — `extern/lzma/7zBuf.c`
-- **typedef()** (2 connections) — `extern/lzma/7zBuf.h`
-- **ISzAllocPtr** (2 connections)
-- **EXTERN_C_BEGIN** (1 connections)
+- **retro_hw_render_context_negotiation_interface_type** (5 connections) — `src/libretro/libretro.h`
+- **RETRO_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_D3D11** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_D3D12** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_VULKAN** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 285](Community_285.md) (1 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zBuf.c`
-- `extern/lzma/7zBuf.h`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

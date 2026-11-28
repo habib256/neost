@@ -1,38 +1,50 @@
 # Community 223
 
-> 16 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **Scenario** (11 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **writeImage()** (9 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **updateExpected()** (7 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **rotatedDump()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **dumpTrack()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **position()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **put16()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **put32()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **checksum()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **path** (1 connections)
-- **ambiguousDam** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **badCrc** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **name** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **nonzeroSync** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **rotation** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **truncated** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **Frame** (60 connections) — `src/gui/AppLoop.cpp`
+- **string** (2 connections)
+- **ConfigUi** (1 connections)
+- **cfgUi** (1 connections) — `src/gui/AppLoop.cpp`
+- **cH** (1 connections) — `src/gui/AppLoop.cpp`
+- **color** (1 connections) — `src/gui/AppLoop.cpp`
+- **cTop** (1 connections) — `src/gui/AppLoop.cpp`
+- **cW** (1 connections) — `src/gui/AppLoop.cpp`
+- **fbh** (1 connections) — `src/gui/AppLoop.cpp`
+- **fbw** (1 connections) — `src/gui/AppLoop.cpp`
+- **kH** (1 connections) — `src/gui/AppLoop.cpp`
+- **kTop** (1 connections) — `src/gui/AppLoop.cpp`
+- **kW** (1 connections) — `src/gui/AppLoop.cpp`
+- **menuH** (1 connections) — `src/gui/AppLoop.cpp`
+- **reqEject** (1 connections) — `src/gui/AppLoop.cpp`
+- **reqEjectAcsi** (1 connections) — `src/gui/AppLoop.cpp`
+- **reqEjectB** (1 connections) — `src/gui/AppLoop.cpp`
+- **reqEjectCart** (1 connections) — `src/gui/AppLoop.cpp`
+- **reqEjectGemdos** (1 connections) — `src/gui/AppLoop.cpp`
+- **reqEjectScsi** (1 connections) — `src/gui/AppLoop.cpp`
+- **reqHardReset** (1 connections) — `src/gui/AppLoop.cpp`
+- **reqMonitor** (1 connections) — `src/gui/AppLoop.cpp`
+- **reqMount** (1 connections) — `src/gui/AppLoop.cpp`
+- **reqMountAcsi** (1 connections) — `src/gui/AppLoop.cpp`
+- **reqMountB** (1 connections) — `src/gui/AppLoop.cpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 102](Community_102.md) (15 shared connections)
-- [Community 70](Community_70.md) (6 shared connections)
+- [Community 214](Community_214.md) (23 shared connections)
+- [Community 48](Community_48.md) (3 shared connections)
+- [Community 224](Community_224.md) (1 shared connections)
+- [Community 449](Community_449.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_raw_track_wrap_logic.cpp`
+- `src/gui/AppLoop.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (100%)
+- EXTRACTED: 61 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

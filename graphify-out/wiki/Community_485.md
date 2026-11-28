@@ -1,29 +1,31 @@
 # Community 485
 
-> 3 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **.neBackend()** (5 connections) — `src/gui/App.hpp`
-- **Slirp : le « dernier pas » est clos — 5/5, le coupable était Little Snitch (2026-08-27)** (2 connections) — `CHANGELOG.md`
-- **NetBackend** (1 connections)
+- **testRtcElapsedDifferential()** (8 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **rtc_elapsed_differential_logic.cpp** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **configure()** (5 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **address()** (3 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **DateTime** (1 connections)
+- **Rtc** (1 connections)
 
 ## Relationships
 
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 449](Community_449.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 41](Community_41.md) (3 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
+- [Community 173](Community_173.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/gui/App.hpp`
+- `tests/rtc_elapsed_differential_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (67%)
-- INFERRED: 2 (33%)
+- EXTRACTED: 15 (88%)
+- INFERRED: 2 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

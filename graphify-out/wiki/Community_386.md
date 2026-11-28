@@ -1,37 +1,30 @@
 # Community 386
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
-- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
-- **crc32AddByte()** (5 connections) — `src/io/Ikbd.cpp`
-- **crc32Reset()** (5 connections) — `src/io/Ikbd.cpp`
-- **.commonBoot()** (4 connections) — `src/io/Ikbd.hpp`
-- **.armCommonBootForTest()** (3 connections) — `src/io/Ikbd.hpp`
-- **size_t** (2 connections)
-- **7. IKBD / ACIA / MIDI (acia.c, ikbd.c, midi.c)** (2 connections) — `docs/HATARI_MAPPING.md`
+- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
+- **drawCrtControls()** (5 connections) — `src/gui/CrtUi.cpp`
+- **drawCrtSettings()** (4 connections) — `src/gui/CrtUi.cpp`
+- **App** (2 connections)
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 483](Community_483.md) (7 shared connections)
-- [Community 7](Community_7.md) (4 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 171](Community_171.md) (1 shared connections)
-- [Community 352](Community_352.md) (1 shared connections)
+- [Community 4](Community_4.md) (3 shared connections)
+- [Community 449](Community_449.md) (2 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
+- [Community 224](Community_224.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `src/gui/CrtUi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (88%)
-- INFERRED: 3 (12%)
+- EXTRACTED: 9 (75%)
+- INFERRED: 3 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

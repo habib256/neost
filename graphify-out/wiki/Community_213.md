@@ -1,62 +1,48 @@
 # Community 213
 
-> 67 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **Archive.cpp** (30 connections) — `src/util/Archive.cpp`
-- **Reader::SevenZip** (15 connections) — `src/util/Archive.cpp`
 - **Reader** (14 connections) — `src/util/Archive.hpp`
-- **.open()** (13 connections) — `src/util/Archive.hpp`
 - **ZipMember** (12 connections) — `src/util/Archive.hpp`
-- **extractZip()** (12 connections) — `src/util/Archive.cpp`
-- **gunzip()** (12 connections) — `src/util/Archive.cpp`
-- **size** (12 connections) — `src/util/Archive.cpp`
-- **Débogage headless (l'outil n°1)** (12 connections) — `DEV.md`
-- **listZip()** (11 connections) — `src/util/Archive.cpp`
-- **.extract()** (9 connections) — `src/util/Archive.hpp`
-- **MemInStream** (8 connections) — `src/util/Archive.cpp`
-- **fail()** (8 connections) — `src/util/Archive.cpp`
-- **string** (8 connections)
 - **Member** (7 connections) — `src/util/Archive.hpp`
-- **inflateRaw()** (7 connections) — `src/util/Archive.cpp`
-- **data** (7 connections) — `src/util/Archive.cpp`
-- **utf16ToUtf8()** (6 connections) — `src/util/Archive.cpp`
-- **is7z()** (5 connections) — `src/util/Archive.cpp`
-- **isGzip()** (5 connections) — `src/util/Archive.cpp`
-- **memSeek()** (5 connections) — `src/util/Archive.cpp`
-- **safeMemberPath()** (5 connections) — `src/util/Archive.cpp`
-- **isZip()** (4 connections) — `src/util/Archive.cpp`
-- **le16()** (4 connections) — `src/util/Archive.cpp`
-- **le32()** (4 connections) — `src/util/Archive.cpp`
-- *... and 42 more nodes in this community*
+- **size** (3 connections) — `src/util/Archive.hpp`
+- **.Reader()** (2 connections) — `src/util/Archive.hpp`
+- **string** (2 connections)
+- **.directory()** (1 connections) — `src/util/Archive.hpp`
+- **SevenZip** (1 connections)
+- **unique_ptr** (1 connections)
+- **directory** (1 connections) — `src/util/Archive.hpp`
+- **name** (1 connections) — `src/util/Archive.hpp`
+- **size** (1 connections) — `src/util/Archive.hpp`
+- **data_** (1 connections) — `src/util/Archive.hpp`
+- **kMaxUnpacked** (1 connections) — `src/util/Archive.hpp`
+- **members_** (1 connections) — `src/util/Archive.hpp`
+- **sz_** (1 connections) — `src/util/Archive.hpp`
+- **zip_** (1 connections) — `src/util/Archive.hpp`
+- **compressedSize** (1 connections) — `src/util/Archive.hpp`
+- **crc** (1 connections) — `src/util/Archive.hpp`
+- **localHeader** (1 connections) — `src/util/Archive.hpp`
+- **method** (1 connections) — `src/util/Archive.hpp`
+- **name** (1 connections) — `src/util/Archive.hpp`
 
 ## Relationships
 
-- [Community 102](Community_102.md) (14 shared connections)
-- [Community 4](Community_4.md) (6 shared connections)
-- [Community 428](Community_428.md) (4 shared connections)
+- [Community 319](Community_319.md) (5 shared connections)
+- [Community 4](Community_4.md) (3 shared connections)
 - [Community 172](Community_172.md) (2 shared connections)
-- [Community 285](Community_285.md) (2 shared connections)
-- [Community 131](Community_131.md) (2 shared connections)
-- [Community 170](Community_170.md) (2 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
-- [Community 222](Community_222.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `DEV.md`
-- `src/gui/StbImage.cpp`
-- `src/util/Archive.cpp`
 - `src/util/Archive.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 150 (88%)
-- INFERRED: 21 (12%)
+- EXTRACTED: 31 (91%)
+- INFERRED: 3 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

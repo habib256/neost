@@ -57,7 +57,23 @@ void onMouseButton(GLFWwindow* w, int button, int action, int /*mods*/) {
 // Callback clavier GLFW → IKBD. Les touches Atari, dont Suppr et Échap, sont
 // transmises au ST (beaucoup de jeux/applications s'en servent).
 void onKey(GLFWwindow*, int key, int scancode, int action, int mods) {
-    if (!A.ikbd || action == GLFW_REPEAT) return;   // TOS gère sa propre répétition (pas l'IKBD)
+    if (!A.ikbd) return;
+    // Ctrl+Alt+R : retour arrière, un cran par appui, et la répétition du clavier en
+    // enchaîne tant que l'accord est tenu. Même discipline que Ctrl+Alt+G.
+    static bool rewindChordHeld = false;
+    if (key == GLFW_KEY_R) {
+        if ((action == GLFW_PRESS || (action == GLFW_REPEAT && rewindChordHeld))
+            && (mods & GLFW_MOD_CONTROL) && (mods & GLFW_MOD_ALT)) {
+            rewindChordHeld = true;
+            A.rewindReq = true;
+            return;
+        }
+        if (action == GLFW_RELEASE && rewindChordHeld) {
+            rewindChordHeld = false;
+            return;
+        }
+    }
+    if (action == GLFW_REPEAT) return;   // TOS gère la répétition des touches invitées.
     // Raccourci hôte : absorber aussi le relâchement si Alt est déjà relâché.
     static bool fullscreenChordHeld = false;
     if (key == GLFW_KEY_ENTER || key == GLFW_KEY_KP_ENTER) {
@@ -104,20 +120,6 @@ void onKey(GLFWwindow*, int key, int scancode, int action, int mods) {
         }
         if (action == GLFW_RELEASE && kioskChordHeld) {
             kioskChordHeld = false;
-            return;
-        }
-    }
-    // Ctrl+Alt+R : retour arrière, un cran par appui, et la répétition du clavier en
-    // enchaîne tant que l'accord est tenu. Même discipline que Ctrl+Alt+G.
-    static bool rewindChordHeld = false;
-    if (key == GLFW_KEY_R) {
-        if (action != GLFW_RELEASE && (mods & GLFW_MOD_CONTROL) && (mods & GLFW_MOD_ALT)) {
-            rewindChordHeld = true;
-            A.rewindReq = true;
-            return;
-        }
-        if (action == GLFW_RELEASE && rewindChordHeld) {
-            rewindChordHeld = false;
             return;
         }
     }

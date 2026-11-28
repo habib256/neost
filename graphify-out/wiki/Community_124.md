@@ -1,52 +1,52 @@
 # Community 124
 
-> 23 nodes
+> 46 nodes
 
 ## Key Concepts
 
-- **DasmStyle** (16 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Syntax** (8 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **LetterCase** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **.setDasmStyle()** (4 connections) — `extern/moira/Moira/Moira.h`
-- **.NeostMoira()** (4 connections) — `src/core/Cpu68k.cpp`
-- **.setDataStyle()** (3 connections) — `extern/moira/Moira/Moira.h`
-- **.getDasmStyle()** (3 connections) — `extern/moira/Moira/Moira.h`
-- **.getDataStyle()** (2 connections) — `extern/moira/Moira/Moira.h`
-- **.StrWriter()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **.validate()** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **letterCase** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **numberFormat** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **syntax** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **tab** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **LOWER_CASE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **MIXED_CASE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **UPPER_CASE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **GNU** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **GNU_MIT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **MOIRA** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **MOIRA_MIT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **MUSASHI** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **UAE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **TtRtc** (42 connections) — `src/io/TtRtc.hpp`
+- **TtRtc.cpp** (26 connections) — `src/io/TtRtc.cpp`
+- **.schedule()** (11 connections) — `src/io/TtRtc.hpp`
+- **.read()** (8 connections) — `src/io/TtRtc.hpp`
+- **.onEvent()** (8 connections) — `src/io/TtRtc.hpp`
+- **.write()** (7 connections) — `src/io/TtRtc.hpp`
+- **.now()** (6 connections) — `src/io/TtRtc.hpp`
+- **.ticksAt()** (6 connections) — `src/io/TtRtc.hpp`
+- **.updateEnabled()** (6 connections) — `src/io/TtRtc.hpp`
+- **.updating()** (5 connections) — `src/io/TtRtc.hpp`
+- **.calendarByte()** (5 connections) — `src/io/TtRtc.hpp`
+- **.powerOn()** (4 connections) — `src/io/TtRtc.hpp`
+- **.serialize()** (4 connections) — `src/io/TtRtc.hpp`
+- **.periodicTicks()** (4 connections) — `src/io/TtRtc.hpp`
+- **.advanceCalendar()** (3 connections) — `src/io/TtRtc.hpp`
+- **.writeCalendar()** (3 connections) — `src/io/TtRtc.hpp`
+- **.batteryImage()** (3 connections) — `src/io/TtRtc.hpp`
+- **.loadBatteryImage()** (3 connections) — `src/io/TtRtc.hpp`
+- **.cycleAt()** (3 connections) — `src/io/TtRtc.hpp`
+- **.dividerRunning()** (3 connections) — `src/io/TtRtc.hpp`
+- **Mfp** (2 connections) — `src/io/TtRtc.hpp`
+- **Scheduler** (2 connections) — `src/io/TtRtc.hpp`
+- **.encode()** (2 connections) — `src/io/TtRtc.hpp`
+- **.decode()** (2 connections) — `src/io/TtRtc.hpp`
+- **.disconnect()** (2 connections) — `src/io/TtRtc.hpp`
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [Community 16](Community_16.md) (7 shared connections)
-- [Community 57](Community_57.md) (3 shared connections)
-- [Community 2](Community_2.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
+- [Community 102](Community_102.md) (7 shared connections)
+- [Community 212](Community_212.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 325](Community_325.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/Moira/StrWriter.h`
-- `src/core/Cpu68k.cpp`
+- `src/io/TtRtc.cpp`
+- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (92%)
-- INFERRED: 3 (8%)
+- EXTRACTED: 76 (75%)
+- INFERRED: 26 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

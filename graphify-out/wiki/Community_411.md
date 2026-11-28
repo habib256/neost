@@ -1,30 +1,40 @@
 # Community 411
 
-> 9 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Décomposition de l'écart global (2026-10-19)** (9 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
-- **Correction du préfetch appuyée par le microcode matériel** (1 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
-- **Expérience de préfetch dans une copie temporaire de Moira** (1 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
-- **Expérience IACK en domaine bus (2026-10-19)** (1 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
-- **Expérience PRE_START dans Hatari temporaire** (1 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
-- **Mesures avant expériences supplémentaires** (1 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
-- **Partie dominante : IACK → handler** (1 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
-- **Remplissage du cache après invalidation DMA (2026-10-19)** (1 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
-- **Reproduction et preuves** (1 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
+- **Reader::SevenZip** (15 connections) — `src/util/Archive.cpp`
+- **MemInStream** (8 connections) — `src/util/Archive.cpp`
+- **size_t** (3 connections)
+- **Byte** (1 connections)
+- **CLookToRead2** (1 connections)
+- **CSzArEx** (1 connections)
+- **ISeekInStream** (1 connections)
+- **pos** (1 connections) — `src/util/Archive.cpp`
+- **vt** (1 connections) — `src/util/Archive.cpp`
+- **blockIndex** (1 connections) — `src/util/Archive.cpp`
+- **db** (1 connections) — `src/util/Archive.cpp`
+- **look** (1 connections) — `src/util/Archive.cpp`
+- **lookBuf** (1 connections) — `src/util/Archive.cpp`
+- **mem** (1 connections) — `src/util/Archive.cpp`
+- **outBuffer** (1 connections) — `src/util/Archive.cpp`
+- **outBufferSize** (1 connections) — `src/util/Archive.cpp`
 
 ## Relationships
 
-- [Community 417](Community_417.md) (1 shared connections)
+- [Community 319](Community_319.md) (6 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
+- [Community 285](Community_285.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MEGASTE_AUDIT.md`
+- `src/util/Archive.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 24 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

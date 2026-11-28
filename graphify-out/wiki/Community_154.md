@@ -1,11 +1,12 @@
 # Community 154
 
-> 17 nodes
+> 18 nodes
 
 ## Key Concepts
 
 - **Rig** (11 connections) — `tests/dmasound_microwire_timing_logic.cpp`
 - **testDmaSoundMicrowireTiming()** (8 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **dmasound_microwire_timing_logic.cpp** (8 connections) — `tests/dmasound_microwire_timing_logic.cpp`
 - **Checks** (4 connections) — `tests/dmasound_microwire_timing_logic.cpp`
 - **.equal()** (2 connections) — `tests/dmasound_microwire_timing_logic.cpp`
 - **main()** (2 connections) — `tests/dmasound_microwire_timing_logic.cpp`
@@ -33,7 +34,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 23 (96%)
+- EXTRACTED: 27 (96%)
 - INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 

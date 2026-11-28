@@ -1,31 +1,41 @@
 # Community 399
 
-> 8 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **make_disk()** (7 connections) — `tools/make_blankline_test.py`
-- **make_blankline_test.py** (5 connections) — `tools/make_blankline_test.py`
-- **delay()** (4 connections) — `tools/make_blankline_test.py`
-- **relative()** (3 connections) — `tools/make_blankline_test.py`
-- **w()** (3 connections) — `tools/make_blankline_test.py`
-- **label()** (2 connections) — `tools/make_blankline_test.py`
-- **Path** (1 connections)
-- **Disquette libre : lignes masquées, avec motif discriminant pour le compteur.…** (1 connections) — `tools/make_blankline_test.py`
+- **compare_screenshot.py** (20 connections) — `tools/compare_screenshot.py`
+- **_load_image()** (8 connections) — `tools/compare_screenshot.py`
+- **compare()** (7 connections) — `tools/compare_screenshot.py`
+- **_align_buffer()** (5 connections) — `tools/compare_screenshot.py`
+- **main()** (5 connections) — `tools/compare_screenshot.py`
+- **_read_png()** (4 connections) — `tools/compare_screenshot.py`
+- **Path** (4 connections)
+- **_crop()** (3 connections) — `tools/compare_screenshot.py`
+- **_downscale2()** (3 connections) — `tools/compare_screenshot.py`
+- **parse_zone()** (3 connections) — `tools/compare_screenshot.py`
+- **_print_report()** (3 connections) — `tools/compare_screenshot.py`
+- **_region()** (2 connections) — `tools/compare_screenshot.py`
+- **_rgb()** (2 connections) — `tools/compare_screenshot.py`
+- **Moyenne 2×2 — oracle Hatari plein écran → résolution NeoST.** (1 connections) — `tools/compare_screenshot.py`
+- **Recadre un plein écran Hatari 2× sur le buffer NeoST 416×276.** (1 connections) — `tools/compare_screenshot.py`
+- **« X,Y,W,H » → rectangle ; refuse une zone vide ou négative.** (1 connections) — `tools/compare_screenshot.py`
+- **Décodeur PNG en Python pur (zlib seulement) : 8 bits, gris/RGB/RGBA (± alpha),…** (1 connections) — `tools/compare_screenshot.py`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
+- [Community 18](Community_18.md) (7 shared connections)
+- [Community 247](Community_247.md) (5 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_blankline_test.py`
+- `tools/compare_screenshot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
+- EXTRACTED: 44 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

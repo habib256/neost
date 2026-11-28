@@ -1,28 +1,25 @@
 # Community 464
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **SysExJob** (7 connections) — `src/audio/MidiOutHost.cpp`
-- **HMIDIOUT** (1 connections)
-- **MIDIHDR** (1 connections)
-- **buf** (1 connections) — `src/audio/MidiOutHost.cpp`
-- **h** (1 connections) — `src/audio/MidiOutHost.cpp`
-- **hdr** (1 connections) — `src/audio/MidiOutHost.cpp`
+- **** (4 connections) — `src/io/IpfImage.hpp`
+- **CELL_0** (1 connections) — `src/io/IpfImage.hpp`
+- **CELL_1** (1 connections) — `src/io/IpfImage.hpp`
+- **CELL_WEAK** (1 connections) — `src/io/IpfImage.hpp`
 
 ## Relationships
 
 - [Community 102](Community_102.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiOutHost.cpp`
+- `src/io/IpfImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

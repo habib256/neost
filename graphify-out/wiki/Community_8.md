@@ -1,6 +1,6 @@
 # Community 8
 
-> 71 nodes
+> 72 nodes
 
 ## Key Concepts
 
@@ -20,6 +20,7 @@
 - **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
 - **.w()** (8 connections) — `tools/make_usatan_test.py`
 - **main()** (8 connections) — `tools/run_netusbee_boot.py`
+- **zipfile** (8 connections)
 - **build()** (7 connections) — `tools/make_netusbee_test.py`
 - **build()** (7 connections) — `tools/make_usatan_hd.py`
 - **build_prg()** (7 connections) — `tools/make_usatan_test.py`
@@ -28,22 +29,19 @@
 - **write_fs()** (6 connections) — `tools/make_usatan_test.py`
 - **Session** (5 connections) — `tools/check_server_media.py`
 - **body()** (5 connections) — `tools/make_mfp_iack_probe.py`
-- **cartridge()** (5 connections) — `tools/make_mfp_iack_probe.py`
-- *... and 46 more nodes in this community*
+- *... and 47 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (20 shared connections)
-- [Community 100](Community_100.md) (16 shared connections)
-- [Community 151](Community_151.md) (8 shared connections)
-- [Community 582](Community_582.md) (7 shared connections)
-- [Community 207](Community_207.md) (5 shared connections)
-- [Community 141](Community_141.md) (4 shared connections)
+- [Community 3](Community_3.md) (30 shared connections)
+- [Community 18](Community_18.md) (21 shared connections)
+- [Community 151](Community_151.md) (7 shared connections)
+- [Community 283](Community_283.md) (4 shared connections)
+- [Community 100](Community_100.md) (4 shared connections)
 - [Community 26](Community_26.md) (4 shared connections)
 - [Community 30](Community_30.md) (3 shared connections)
-- [Community 173](Community_173.md) (2 shared connections)
-- [Community 213](Community_213.md) (1 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
@@ -59,7 +57,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 210 (94%)
+- EXTRACTED: 216 (94%)
 - INFERRED: 14 (6%)
 - AMBIGUOUS: 0 (0%)
 

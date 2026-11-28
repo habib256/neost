@@ -1,27 +1,27 @@
 # Community 548
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Options** (6 connections) — `src/net/NatBackend.hpp`
-- **string** (2 connections)
-- **allowDomains** (1 connections) — `src/net/NatBackend.hpp`
-- **allowHostLoopback** (1 connections) — `src/net/NatBackend.hpp`
-- **forwards** (1 connections) — `src/net/NatBackend.hpp`
-- **restricted** (1 connections) — `src/net/NatBackend.hpp`
+- **.serialize()** (4 connections) — `src/io/TtScsi.hpp`
+- **.serializeIdentity()** (3 connections) — `src/io/TtScsi.hpp`
+- **commandLength()** (3 connections) — `src/io/TtScsi.cpp`
+- **StateArchive** (2 connections)
 
 ## Relationships
 
-- [Community 40](Community_40.md) (2 shared connections)
+- [Community 301](Community_301.md) (4 shared connections)
+- [Community 135](Community_135.md) (2 shared connections)
 
 ## Source Files
 
-- `src/net/NatBackend.hpp`
+- `src/io/TtScsi.cpp`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

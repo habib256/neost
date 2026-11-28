@@ -71,6 +71,34 @@ int testGemdosSnapshot() {
     struct Cleanup { fs::path p; ~Cleanup(){std::error_code ec;fs::remove_all(p,ec);} } cleanup{root};
     fs::create_directory(root/"SUB");
     std::ofstream(root/"A.TXT")<<"abcdef"; std::ofstream(root/"B.TXT")<<"uvwxyz";
+    {
+        // [C] TOS 1.04 US exécuté sur disquette : Fdup(1) après Fforce
+        // écrit trois octets dans le fichier. Les duplicatas partagent l'OFD.
+        Rig r(root.string());
+        const int h = r.open("C:\\DUP.TXT", 0, true);
+        auto dupOutput = [&] { r.bus.write16(0x1008, 1); return r.trap(0x45); };
+        r.bus.write16(0x1008, 1); r.bus.write16(0x100A, uint16_t(h));
+        eq("Fforce sortie", r.trap(0x46), 0);
+        const int first = dupOutput(), second = dupOutput();
+        eq("deux descripteurs distincts", h >= 88 && first > h && second > first, true);
+        eq("écrit par le duplicata", r.write(first, "ABC"), 3);
+        eq("fichier hôte écrit", fs::file_size(root/"DUP.TXT"), 3);
+        eq("position partagée avant sauvegarde", r.seek(second, 0), 0);
+        auto state = r.save();
+        Rig fresh(root.string());
+        eq("restaure les duplicatas", fresh.load(state), true);
+        eq("lecture standard après restauration", fresh.read(1), 'A');
+        eq("même curseur pour le duplicata", fresh.read(second), 'B');
+        eq("ferme le descripteur d'origine", fresh.close(h), 0);
+        eq("réemploie son numéro pour un autre fichier", fresh.open("C:\\B.TXT"), h);
+        eq("les duplicatas gardent le fichier initial", fresh.read(first), 'C');
+        eq("ferme un duplicata", fresh.close(first), 0);
+        eq("le second duplicata reste utilisable", fresh.seek(second, 0), 0);
+        eq("sortie standard toujours redirigée", fresh.read(1), 'A');
+        eq("dernier duplicata", fresh.close(second), 0);
+        eq("l'ouverture indépendante garde son curseur", fresh.read(h), 'u');
+        fresh.close(h);
+    }
     for(int mode : {0,1,2}) {
         Rig r(root.string()); const int h=r.open("C:\\A.TXT",mode); eq("Fopen",h,88 /* GemdosHd::BASE_FILEHANDLE */);
         eq("seek",r.seek(h,2),2);

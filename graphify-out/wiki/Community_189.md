@@ -1,56 +1,53 @@
 # Community 189
 
-> 18 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **main()** (52 connections) — `src/headless/main_headless.cpp`
-- **netusbeeSelfTest()** (8 connections) — `src/headless/main_headless.cpp`
-- **.check()** (7 connections) — `src/core/StateArchive.hpp`
-- **natSelfTest()** (7 connections) — `src/headless/main_headless.cpp`
-- **serialLoopbackSelfTest()** (6 connections) — `src/headless/main_headless.cpp`
-- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
-- **usatanSelfTest()** (5 connections) — `src/headless/main_headless.cpp`
-- **Machine** (5 connections)
-- **argHex()** (4 connections) — `src/headless/main_headless.cpp`
-- **argU32()** (4 connections) — `src/headless/main_headless.cpp`
-- **badArg()** (4 connections) — `src/headless/main_headless.cpp`
-- **enecSelfTest()** (4 connections) — `src/headless/main_headless.cpp`
-- **.mfpPhaseForSeed()** (3 connections) — `src/core/Machine.hpp`
-- **argFrame()** (3 connections) — `src/headless/main_headless.cpp`
-- **writePpm()** (3 connections) — `src/headless/Observe.hpp`
-- **Chasse round 5 : le save-state acceptait une AUTRE ROM, et le harnais annonçait des écritures tronquées comme réussies (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **usage()** (2 connections) — `src/headless/main_headless.cpp`
-- **portA** (2 connections) — `tests/psg_odd_write_logic.cpp`
+- **UInt32** (30 connections) — `extern/moira/Moira/StrWriter.h`
+- **7zCrc.c** (12 connections) — `extern/lzma/7zCrc.c`
+- **Z7_FASTCALL()** (6 connections) — `extern/lzma/7zCrc.c`
+- **CrcCalc()** (4 connections) — `extern/lzma/7zCrc.c`
+- **CrcUpdate()** (4 connections) — `extern/lzma/7zCrc.c`
+- **Z7_BRANCH_CONV_ST()** (4 connections) — `extern/lzma/Bra86.c`
+- **Z7_BRANCH_CONV_ENC()** (4 connections) — `extern/lzma/Bra.c`
+- **void()** (3 connections) — `extern/lzma/7zCrc.c`
+- **Z7_CRC_UPDATE_T1_FUNC_NAME()** (3 connections) — `extern/lzma/7zCrc.c`
+- **z7_GetFunc_CrcUpdate()** (2 connections) — `extern/lzma/7zCrc.c`
+- **CrcGenerateTable** (1 connections)
+- **Byte** (1 connections)
+- **SizeT** (1 connections)
+- **Byte** (1 connections)
+- **SizeT** (1 connections)
+- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **Z7_CRC_UPDATE_FUNC** (1 connections)
+- **7zcrcemu** (1 connections)
+- **intrin** (1 connections)
 
 ## Relationships
 
-- [Community 186](Community_186.md) (12 shared connections)
-- [Community 298](Community_298.md) (8 shared connections)
-- [Community 165](Community_165.md) (5 shared connections)
-- [Community 449](Community_449.md) (5 shared connections)
-- [Community 51](Community_51.md) (5 shared connections)
-- [Community 119](Community_119.md) (4 shared connections)
-- [Community 160](Community_160.md) (3 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 99](Community_99.md) (3 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 321](Community_321.md) (1 shared connections)
+- [Community 285](Community_285.md) (9 shared connections)
+- [Community 263](Community_263.md) (8 shared connections)
+- [Community 245](Community_245.md) (5 shared connections)
+- [Community 353](Community_353.md) (3 shared connections)
+- [Community 169](Community_169.md) (2 shared connections)
+- [Community 305](Community_305.md) (2 shared connections)
+- [Community 411](Community_411.md) (1 shared connections)
+- [Community 506](Community_506.md) (1 shared connections)
+- [Community 109](Community_109.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Machine.hpp`
-- `src/core/StateArchive.hpp`
-- `src/headless/Observe.hpp`
-- `src/headless/main_headless.cpp`
-- `tests/psg_odd_write_logic.cpp`
+- `extern/lzma/7zCrc.c`
+- `extern/lzma/Bra.c`
+- `extern/lzma/Bra86.c`
+- `extern/moira/Moira/StrWriter.h`
 
 ## Audit Trail
 
-- EXTRACTED: 62 (64%)
-- INFERRED: 35 (36%)
+- EXTRACTED: 55 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

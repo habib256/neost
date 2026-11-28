@@ -1,66 +1,61 @@
 # Community 207
 
-> 91 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **hashlib** (34 connections)
-- **run_timing_oracle.py** (32 connections) — `tools/run_timing_oracle.py`
-- **Assembler** (19 connections) — `tools/timing_extended.py`
-- **run_megaste_blitter_checks.py** (17 connections) — `tools/run_megaste_blitter_checks.py`
-- **TimingComparison** (16 connections) — `tools/test_timing_oracle.py`
-- **run_megaste_bus_oracle.py** (16 connections) — `tools/run_megaste_bus_oracle.py`
-- **build()** (14 connections) — `tools/run_megaste_blitter_checks.py`
-- **build_extended()** (14 connections) — `tools/timing_extended.py`
-- **analyze_megaste_blitter_gap.py** (12 connections) — `tools/analyze_megaste_blitter_gap.py`
-- **run_hwtst_loop.py** (12 connections) — `tools/run_hwtst_loop.py`
-- **timing_extended.py** (12 connections) — `tools/timing_extended.py`
-- **build_clock()** (11 connections) — `tools/run_hwtst_loop.py`
-- **read_transfer_trace()** (11 connections) — `tools/run_timing_oracle.py`
-- **.w()** (11 connections) — `tools/timing_extended.py`
-- **build()** (10 connections) — `tools/make_timing_probe.py`
-- **build()** (10 connections) — `tools/run_hwtst_loop.py`
-- **main()** (10 connections) — `tools/run_megaste_blitter_checks.py`
-- **capture()** (10 connections) — `tools/run_timing_oracle.py`
-- **build()** (9 connections) — `tools/run_megaste_bus_oracle.py`
-- **compare()** (9 connections) — `tools/run_timing_oracle.py`
-- **main()** (8 connections) — `tools/analyze_megaste_blitter_gap.py`
-- **identity()** (8 connections) — `tools/run_timing_oracle.py`
-- **.check()** (8 connections) — `tools/test_timing_oracle.py`
-- **.long()** (8 connections) — `tools/timing_extended.py`
-- **main()** (7 connections) — `tools/run_megaste_bus_oracle.py`
-- *... and 66 more nodes in this community*
+- **MidiOutHost.cpp** (46 connections) — `src/audio/MidiOutHost.cpp`
+- **.emit()** (12 connections) — `src/audio/MidiOutHost.hpp`
+- **.portAvailable()** (6 connections) — `src/audio/MidiOutHost.hpp`
+- **.releasePort_()** (6 connections) — `src/audio/MidiOutHost.hpp`
+- **.available()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **.reapSysEx_()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **.sendTo()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **.injectAt_()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **MidiOutHost::MidiOutHost()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **.workerLoop()** (4 connections) — `src/audio/MidiOutHost.hpp`
+- **.destinationsAvailable()** (4 connections) — `src/audio/MidiOutHost.hpp`
+- **.portKindName()** (4 connections) — `src/audio/MidiOutHost.hpp`
+- **.ensurePort_()** (4 connections) — `src/audio/MidiOutHost.hpp`
+- **.openVirtualPort()** (4 connections) — `src/audio/MidiOutHost.hpp`
+- **.closeVirtualPort()** (4 connections) — `src/audio/MidiOutHost.hpp`
+- **.anchor()** (4 connections) — `src/audio/MidiOutHost.hpp`
+- **.sendSysEx_()** (4 connections) — `src/audio/MidiOutHost.hpp`
+- **.whenFor_()** (4 connections) — `src/audio/MidiOutHost.hpp`
+- **Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31)** (4 connections) — `CHANGELOG.md`
+- **.closeSynth()** (3 connections) — `src/audio/MidiOutHost.hpp`
+- **.parse()** (3 connections) — `src/audio/MidiOutHost.hpp`
+- **.panic()** (3 connections) — `src/audio/MidiOutHost.hpp`
+- **.byteAt()** (3 connections) — `src/audio/MidiOutHost.hpp`
+- **.setLeadMs()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **.backendName()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 100](Community_100.md) (26 shared connections)
-- [Community 26](Community_26.md) (16 shared connections)
-- [Community 173](Community_173.md) (14 shared connections)
-- [Community 151](Community_151.md) (10 shared connections)
-- [Community 3](Community_3.md) (8 shared connections)
-- [Community 8](Community_8.md) (5 shared connections)
-- [Community 18](Community_18.md) (5 shared connections)
-- [Community 582](Community_582.md) (4 shared connections)
-- [Community 504](Community_504.md) (2 shared connections)
-- [Community 146](Community_146.md) (2 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
-- [Community 247](Community_247.md) (1 shared connections)
+- [Community 42](Community_42.md) (25 shared connections)
+- [Community 455](Community_455.md) (11 shared connections)
+- [Community 4](Community_4.md) (5 shared connections)
+- [Community 449](Community_449.md) (4 shared connections)
+- [Community 366](Community_366.md) (4 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 333](Community_333.md) (2 shared connections)
+- [Community 291](Community_291.md) (2 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 370](Community_370.md) (1 shared connections)
+- [Community 126](Community_126.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/analyze_megaste_blitter_gap.py`
-- `tools/make_timing_probe.py`
-- `tools/run_hwtst_loop.py`
-- `tools/run_megaste_blitter_checks.py`
-- `tools/run_megaste_bus_oracle.py`
-- `tools/run_timing_oracle.py`
-- `tools/test_timing_oracle.py`
-- `tools/timing_extended.py`
+- `CHANGELOG.md`
+- `src/audio/MidiOutHost.cpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 275 (88%)
-- INFERRED: 39 (12%)
+- EXTRACTED: 81 (71%)
+- INFERRED: 33 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

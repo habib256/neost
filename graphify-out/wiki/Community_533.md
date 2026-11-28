@@ -1,21 +1,22 @@
 # Community 533
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Base** (5 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **E** (1 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **TEN** (1 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **TWO** (1 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **Falcon030 expérimental** (4 connections) — `docs/FALCON_BRINGUP.md`
+- **Démarrer jusqu’au bureau** (2 connections) — `docs/FALCON_BRINGUP.md`
+- **Critères de clôture du profil expérimental** (1 connections) — `docs/FALCON_BRINGUP.md`
+- **Matériel et limites du jalon** (1 connections) — `docs/FALCON_BRINGUP.md`
+- **Reproduire l’identification par TOS** (1 connections) — `docs/FALCON_BRINGUP.md`
 
 ## Relationships
 
-- [Community 202](Community_202.md) (2 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- `docs/FALCON_BRINGUP.md`
 
 ## Audit Trail
 

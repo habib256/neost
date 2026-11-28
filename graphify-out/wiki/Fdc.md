@@ -1,6 +1,6 @@
 # Fdc
 
-> God node · 210 connections · `src/io/Fdc.hpp`
+> God node · 214 connections · `src/io/Fdc.hpp`
 
 **Community:** [Community 12](Community_12.md)
 
@@ -28,10 +28,10 @@
 - sr_ `EXTRACTED`
 - dr_ `EXTRACTED`
 - str_ `EXTRACTED`
+- ttDiskChanged_ `EXTRACTED`
 - stepDir_ `EXTRACTED`
 - side_ `EXTRACTED`
-- driveSel_ `EXTRACTED`
-- *…and 34 more `defines` connection(s) not listed (lowest-degree first to go)*
+- *…and 35 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
 - .loadImage() `EXTRACTED`
@@ -51,16 +51,16 @@
 - .cmdComplete() `EXTRACTED`
 - .writeBack() `EXTRACTED`
 - .nowCyc() `EXTRACTED`
+- .mediaSelfTest() `EXTRACTED`
 - .read8() `EXTRACTED`
 - .write8() `EXTRACTED`
-- .spinWaitDelay() `EXTRACTED`
-- *…and 126 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 129 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - [vector](vector.md) `EXTRACTED`
 - Acsi `EXTRACTED`
-- function `EXTRACTED`
 - string `EXTRACTED`
+- function `EXTRACTED`
 - [Bus](Bus.md) `EXTRACTED`
 - YM2149 `EXTRACTED`
 - [Mfp](Mfp.md) `EXTRACTED`

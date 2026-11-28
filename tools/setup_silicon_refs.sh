@@ -141,6 +141,9 @@ ARCH=https://archive.org/download
 # SCSI, RTC, vidéo TT.
 doc Atari_TT030_HW_Reference_Manual.pdf 93c17beebfc42517f1df3318f1c55c9f0ac68aadd07949369c0a0517d68063ee \
     "$ARCH/tos306uk/Atari-TT030-Hardware-Reference-Manual.pdf"
+# Atari Corp., TT030 Computer Field Service Manual C302483-001 rév. B, §2.2.7 et §3.
+doc Atari_TT030_Field_Service_Manual_RevB.pdf 242d88893112fc9c4f52f2962d1052db4da0447da4ec46cf82576ec41eefa55a \
+    https://www.atariworld.org/files/docs/Atari_TT030_Service_Manual.pdf
 # Atari Corp., Falcon030 Developer Documentation, 1ᵉʳ oct. 1992 : guide matériel (DSP et
 # sous-système audio, matrice de connexion du Crossbar, ports), XBIOS son/vidéo/DSP.
 doc Atari_Falcon030_DevDoc_1992-10-01.pdf 035d6bac88dd659b73d01e77d2bd539930c71944d56b34670ad297f3ee227bc9 \

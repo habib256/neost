@@ -1,28 +1,26 @@
 # Community 549
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **9. SCC Z85C30 et SCU (Mega STE) — `Scc.cpp`, `Scu.hpp` ↔ `scc.c`, `scu_vme.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Refermés** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Direction** (4 connections) — `src/io/TtScsi.hpp`
+- **None** (1 connections) — `src/io/TtScsi.hpp`
+- **Receive** (1 connections) — `src/io/TtScsi.hpp`
+- **Send** (1 connections) — `src/io/TtScsi.hpp`
 
 ## Relationships
 
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 135](Community_135.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (83%)
-- INFERRED: 1 (17%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

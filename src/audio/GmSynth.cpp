@@ -68,9 +68,10 @@ bool GmSynth::open(const std::string& sf, uint32_t outputRate) {
         return false;
     }
     tsf_set_output(f, TSF_STEREO_INTERLEAVED, int(outputRate), 0.0f);
-    // Canal 10 = percussions (banque SF2 128). tsf_channel_set_presetnumber le
-    // retrouvera aussi à chaque Program Change grâce au drapeau flag_mididrums.
-    tsf_channel_set_bank_preset(f, 9, 128, 0);
+    // Un Note On peut être le premier message sur chacun des 16 canaux.
+    // Canal 10 = percussions (banque SF2 128), les autres démarrent au piano.
+    for (int channel = 0; channel < 16; ++channel)
+        tsf_channel_set_bank_preset(f, channel, channel == 9 ? 128 : 0, 0);
     synth_ = f;
     sfName_ = loaded.filename().string();
     std::fprintf(stderr, "[gm] General MIDI synth started (TinySoundFont, %s, %d presets)\n",

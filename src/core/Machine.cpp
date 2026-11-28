@@ -57,8 +57,8 @@ bool Machine::resolveQuartz(const std::string& spec, MachineType machine,
 }
 
 MachineType Machine::adjustMachineForTos(MachineType requested, const std::string& romPath) {
-    // Le TT est un choix explicite ; les ROM contradictoires sont refusées par le Bus.
-    if (requested == MachineType::Tt) return requested;
+    // Le profil 68030 est explicite. Le Bus vérifie la famille de ROM demandée.
+    if (machineHas68030(requested)) return requested;
     std::ifstream f(romPath, std::ios::binary);
     if (!f) return requested;                 // introuvable → loadTos signalera l'erreur
     uint8_t b[2] = {0, 0};
@@ -181,7 +181,11 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     }
     // Horloge RTC : cycle CPU ABSOLU exact, même au milieu d'une lecture MMIO.
     // L'horloge maîtresse est désormais le cœur (busClockNow), conduit par sync().
-    rtc.setClock([this] { return sched.now() + cpu.cyclesRunInQuantum(); });
+    rtc.setClock([this] {
+        // Le TT reçoit les tics du MC146818A. Le calendrier partagé ne
+        // rattrape les cycles lui-même que pour les autres profils.
+        return machineType_ == MachineType::Tt ? int64_t{0} : sched.now() + cpu.cyclesRunInQuantum();
+    });
     // L'horloge de l'UltraSatan (pile propre) suit la même horloge émulée.
     usatan.setClock([this] { return sched.now() + cpu.cyclesRunInQuantum(); });
     isp1160.setClock([this] { return sched.liveNow(); });
@@ -286,6 +290,8 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     mfp.setClock(neost::pacing::cpuHzInt(), 0);   // quartz en service, grille historique
     mfpTt.setScheduler(&sched, /*secondTtMfp=*/true);
     mfpTt.setClock(neost::pacing::cpuHzInt(), 0);
+    bus.ttRtc().connect(rtc, sched, mfpTt);
+    if (machine == MachineType::Tt) bus.ttRtc().powerOn();
 
     // A42 — L'ÉLECTION DE L'IRQ MFP EST SUSPENDUE PENDANT UN LOT DE DISPATCH, puis
     // tranchée UNE FOIS à la fin, avant que l'IPL ne soit relu. C'est l'ordre d'Hatari :
@@ -359,6 +365,9 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     // Le profil peut devenir Mega STE via reconfigure() sans recréer les puces.
     // Le bus expose le SCC seulement sur ce modèle ; reset() annule ses timers.
     scc.setScheduler(&sched);
+    scc.setDmaRequestSink([this] { bus.runTtSccDma(); });
+    if (machine == MachineType::Tt)
+        scc.setTtClock([this] { return mfpTt.timerCOutputDivider(); });
     blitter.setScheduler(&sched);  // tranches non-hog du blitter (cf. Scheduler::BLITTER)
     dmasnd.setScheduler(&sched);   // le son DMA date sa consommation DAC (FIFO → Timer A)
     dmasnd.setMfp(&mfp);
@@ -390,14 +399,17 @@ void Machine::installSchedulerCallbacks() {
     sched.setFrameRollover(&frameEnd_, [this] { rollFrameInInstruction_(); });
     sched.setCallback(Scheduler::RENDER,  [this] { onRender(); });
     sched.setCallback(Scheduler::TIMER_B, [this] { onTimerB(); });
-    gemdos.setPartitionCountProvider([this] { return fdc.acsiPartitionCount(); });
+    gemdos.setPartitionCountProvider([this] {
+        const int scsi = machineType_ == MachineType::Tt ? bus.ttScsi.partitionCount() : 0;
+        return fdc.acsiPartitionCount() + scsi;
+    });
     gemdos.setFloppyProvider([this] { return fdc.inserted(0); });
     // Heure GEMDOS d'un fichier créé sur le lecteur hôte, quand les variables du GEMDOS de
     // la ROM restent introuvables (GemdosHd::romGemdosClock) : la puce d'horloge — la RTC
     // d'un Mega, l'IKBD ailleurs. Format DOS (heure, date depuis 1980). Cf. emulatedNow.
     gemdos.setClockProvider([this](uint16_t& tw, uint16_t& dw) {
         int y, mo, d, h, mi, s;
-        if (machineIsMega(bus.machine)) {
+        if (machineIsMega(bus.machine) || bus.machine == MachineType::Tt) {
             const Rtc::DateTime t = rtc.getDateTime();
             y = t.year; mo = t.month; d = t.day; h = t.hour; mi = t.min; s = t.sec;   // année depuis 1980
         } else {
@@ -416,6 +428,14 @@ void Machine::installSchedulerCallbacks() {
     });
     mfp.setTimerBEdgeSink([this](bool start) { retargetTimerB(start); });
     mfp.setTbiPulseSink([this](bool on) { onTbiPulseMode(on); });
+    // [B] TT030/32 C301762-001 rév. G feuille 6 : le signal ODE va
+    // à TBI de MFP-2. [D] Hatari video.c:3680–3682 @ 36a8acf0.
+    mfpTt.setTbiPulseSink([this](bool on) { onTbiPulseMode(on); });
+    mfpTt.setTimerBEdgeSink([this](bool high) {
+        const int64_t now = sched.liveNow();
+        if (mfpTt.timerBEventCount() && tbiLevelAt(now) == high) mfpTt.hblankAt(now);
+    });
+    sched.setCallback(Scheduler::TT_RTC, [this] { bus.ttRtc().onEvent(); cpu.updateIpl(); });
     sched.setCallback(Scheduler::TBI_EDGE, [this] { onTbiEdge(); });
     sched.setCallback(Scheduler::HBL,     [this] { onHbl(); });
     sched.setCallback(Scheduler::VBL,     [this] { onVbl(); });
@@ -522,7 +542,7 @@ void Machine::scheduleFrameEvents(bool scheduleVbl) {
     // un retrait de bordure haut/bas en cours de trame déplace les tics, comme Hatari.
     tbScheduledAt_ = frameStart_ + timerBPos();
     sched.schedule(Scheduler::TIMER_B, tbScheduledAt_);
-    if (mfp.tbiTracked()) armTbiEdge(frameStart_ - 1);
+    if (mfp.tbiTracked() || (bus.mfpTt && mfpTt.tbiTracked())) armTbiEdge(frameStart_ - 1);
     // Position de l'IRQ HBL dans la ligne : Hatari HBL_VIDEO_CYCLE_OFFSET = 0 →
     // l'interruption tombe à la FRONTIÈRE de ligne (cycle 512 = 0 de la suivante).
     // L'ancien −4 était une calibration d'avant la refonte IACK (2026-07-02) ;
@@ -599,11 +619,13 @@ void Machine::armTbiEdge(int64_t after) {
 }
 
 void Machine::onTbiEdge() {
+    if (!mfp.tbiTracked() && !(bus.mfpTt && mfpTt.tbiTracked())) return;
     const int64_t due = sched.firingDue();
     const int64_t when = due >= 0 ? due : sched.liveNow();
     // Pas de DE sur une ligne que la Glue n'affiche pas : TBI reste au repos.
     if (!tbiNextHigh_ || shifter.liveLineDisplayed(tbiLine_)) {
-        mfp.setTbiLine(tbiNextHigh_, when);
+        if (mfp.tbiTracked()) mfp.setTbiLine(tbiNextHigh_, when);
+        if (bus.mfpTt && mfpTt.tbiTracked()) mfpTt.setTbiLine(tbiNextHigh_, when);
         cpu.updateIpl();
     }
     armTbiEdge(when);
@@ -620,9 +642,14 @@ bool Machine::tbiLevelAt(int64_t now) {
 }
 
 void Machine::onTbiPulseMode(bool on) {
-    if (!on) { sched.cancel(Scheduler::TBI_EDGE); return; }
+    if (!on) {
+        if (!mfp.tbiTracked() && !(bus.mfpTt && mfpTt.tbiTracked())) sched.cancel(Scheduler::TBI_EDGE);
+        return;
+    }
     const int64_t now = sched.liveNow();
-    mfp.setTbiLevelQuiet(tbiLevelAt(now));
+    const bool high = tbiLevelAt(now);
+    if (mfp.tbiTracked()) mfp.setTbiLevelQuiet(high);
+    if (bus.mfpTt && mfpTt.tbiTracked()) mfpTt.setTbiLevelQuiet(high);
     if (frameInProgress_) armTbiEdge(now);
 }
 
@@ -1190,6 +1217,16 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     // flux symétrique il vaut 0 — seul le patch post-sérialisation le remplit.
     uint32_t crcField = 0;
     ar(crcField);
+    // Le format TT ajoute sa configuration après l’en-tête commun (couvert par CRC).
+    if (machineType_ == MachineType::Tt) {
+        uint32_t fastRam = static_cast<uint32_t>(bus.ttRam.size());
+        ar(fastRam);
+        ar.check(fastRam == bus.ttRam.size(), "TT-RAM size mismatch");
+        uint8_t hdFloppy = bus.ttHdFloppy();
+        ar(hdFloppy);
+        ar.check(hdFloppy == bus.ttHdFloppy(), "TT floppy drive density mismatch");
+        bus.ttScsi.serializeIdentity(ar);
+    }
     if (ar.loading()) machineType_ = static_cast<MachineType>(mt);
     // Config banques RAM du GLUE ($FF8001) : lue en LIVE par mmuTranslate à chaque
     // accès RAM — sans elle, l'aliasing MMU d'une session différente relirait la
@@ -1264,7 +1301,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     if (!ar.loading()) cpuSectionBegin_ = ar.saveSize();
     cpu.serialize(ar);      mapAt("sched",   ar.saveSize());
     if (!ar.loading()) cpuSectionEnd_ = ar.saveSize();
-    sched.serialize(ar);    mapAt("shifter", ar.saveSize());
+    sched.serialize(ar, machineType_ == MachineType::Tt); mapAt("shifter", ar.saveSize());
     // ⚠ ANCRAGE ABSOLU de la fenêtre de trame sur l'horloge maître — impossible plus
     // haut, `sched` n'étant restauré qu'ICI. Les gardes ci-dessus ne contraignent que
     // l'ÉCART entre frameStart_ et frameEnd_ : un couple décalé DE FAÇON COHÉRENTE
@@ -1293,15 +1330,23 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
                  "Cpu68k : horloge du CPU désancrée de l'horloge maître");
     }
     shifter.serialize(ar);  mapAt("mfp",     ar.saveSize());
-    mfp.serialize(ar);      mapAt("psg",     ar.saveSize());
+    mfp.serialize(ar);
+    if (machineType_ == MachineType::Tt) {
+        mfpTt.serialize(ar);
+        bus.ttRtc().serialize(ar);
+    }
+    mapAt("psg", ar.saveSize());
     psg.serialize(ar);      mapAt("dmasnd",  ar.saveSize());
     dmasnd.serialize(ar);   mapAt("blitter", ar.saveSize());
     blitter.serialize(ar);  mapAt("ikbd",    ar.saveSize());
     ikbd.serialize(ar);     mapAt("midi",    ar.saveSize());
     midi.serialize(ar);     mapAt("rtc",     ar.saveSize());
     rtc.serialize(ar);      mapAt("fdc",     ar.saveSize());
-    fdc.serialize(ar);      mapAt("scc",     ar.saveSize());   // inclut l'ACSI
-    scc.serialize(ar);      mapAt("ne2000",  ar.saveSize());   // SCC Z85C30 (Mega STE)
+    fdc.serialize(ar, machineType_ == MachineType::Tt);
+    mapAt("scc", ar.saveSize());   // inclut l'ACSI
+    scc.serialize(ar);                                          // SCC Z85C30
+    if (machineType_ == MachineType::Tt) bus.ttScsi.serialize(ar);
+    mapAt("ne2000", ar.saveSize());
     ne2000.serialize(ar);   mapAt("usatan",  ar.saveSize());   // NE2000/EtherNEC (v10)
     usatan.serialize(ar);   mapAt("isp1160", ar.saveSize());   // UltraSatan (v12)
     isp1160.serialize(ar);
@@ -1334,7 +1379,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
 static constexpr std::size_t kStateCfgOffset   = 22;
 static constexpr std::size_t kStateAcsiOffset  = kStateCfgOffset + Machine::kSessionCfgSize;
 static constexpr std::size_t kStateCrcOffset   = kStateAcsiOffset + 4 * Machine::kAcsiTargets;
-static constexpr std::size_t kStateHeaderSize  = kStateCrcOffset + 4;
+static_assert(Machine::kStateHeaderSize == kStateCrcOffset + 4);
 
 // CRC32 (IEEE, réflexe) du payload : détecte un fichier corrompu de la bonne longueur
 // AVANT de muter la machine — la seule troncature était couverte. Historique du coût :
@@ -1356,12 +1401,20 @@ bool Machine::desktopMousePosition(int& x, int& y, int& width, int& height) cons
     // complet, sans adresse propre à un TOS ni injection d'instructions.
     // Aucun résultat ambigu n'est accepté ; le cache est revalidé (reset/load).
     width = shifter.activeWidth(); height = shifter.activeHeight();
-    const int planes = width == 320 ? 4 : height == 400 ? 1 : 2;
     auto valid = [&](uint32_t base) {
-        return base >= 692 && base <= bus.ram.size() - 4 && !(base & 1)
-            && bus.peek16(base - 692) == width - 1 && bus.peek16(base - 690) == height - 1
+        if (base < 692 || base > bus.ram.size() - 4 || (base & 1)
+            || bus.peek16(base - 692) != width - 1 || bus.peek16(base - 690) != height - 1)
+            return false;
+        // Le VIDEL peut afficher plusieurs profondeurs pour une même résolution.
+        // Lire VPLANES et vérifier les deux copies du nombre d’octets par ligne.
+        const unsigned planes = bus.peek16(base);
+        const unsigned stPlanes = width == 320 ? 4u : height == 400 ? 1u : 2u;
+        const bool validPlanes = machineHas68030(machineType_)
+            ? (planes == 1 || planes == 2 || planes == 4 || planes == 8 || planes == 16)
+            : planes == stPlanes;
+        return validPlanes
             && bus.peek16(base - 12) == width && bus.peek16(base - 4) == height
-            && bus.peek16(base) == planes && bus.peek16(base + 2) == width * planes / 8
+            && bus.peek16(base + 2) == width * planes / 8
             && bus.peek16(base - 2) == width * planes / 8;
     };
     if (!valid(desktopLineA_)) {
@@ -1429,8 +1482,8 @@ void Machine::mouseEvent(int dx, int dy, bool left, bool right) {
 
 bool Machine::saveState(std::vector<uint8_t>& out) {
     out.clear();
-    if (machineType_ == MachineType::Tt) {
-        lastStateError_ = "TT save states are not supported yet";
+    if (machineType_ == MachineType::Falcon) {
+        lastStateError_ = "Falcon save states are not supported yet";
         return false;
     }
     // Taille du dernier état : un appelant qui passe un vecteur neuf à chaque trame
@@ -1488,8 +1541,8 @@ void Machine::acsiFingerprints(uint32_t out[kAcsiTargets]) const {
 // hôte, ce qui ne se défait pas si l'état est ensuite refusé (périphérique branché ou
 // cartouche changée depuis la capture).
 bool Machine::stateHeaderOk(const uint8_t* data, std::size_t n) {
-    if (machineType_ == MachineType::Tt) {
-        lastStateError_ = "TT save states are not supported yet";
+    if (machineType_ == MachineType::Falcon) {
+        lastStateError_ = "Falcon save states are not supported yet";
         return false;
     }
     // Valide l'en-tête (magic + version + empreinte de config + CRC du payload)
@@ -1519,6 +1572,18 @@ bool Machine::stateHeaderOk(const uint8_t* data, std::size_t n) {
                         bus.ram.size() / 1024u, bus.tosVersion);
         lastStateError_ = "State from another machine, RAM size or TOS";
         return false;
+    }
+    if (machineType_ == MachineType::Tt) {
+        uint32_t fastRam;
+        const std::size_t floppyOff = kStateHeaderSize + sizeof(fastRam);
+        if (n <= floppyOff) { lastStateError_ = "Truncated TT state"; return false; }
+        std::memcpy(&fastRam, data + kStateHeaderSize, sizeof(fastRam));
+        if (fastRam != bus.ttRam.size()) { lastStateError_ = "TT-RAM size mismatch"; return false; }
+        if (data[floppyOff] != bus.ttHdFloppy()) { lastStateError_ = "TT floppy drive density mismatch"; return false; }
+        const std::size_t scsiOff = floppyOff + 1;
+        StateArchive scsi = StateArchive::loader(data + scsiOff, n - scsiOff);
+        bus.ttScsi.serializeIdentity(scsi);
+        if (!scsi.ok()) { lastStateError_ = "TT SCSI media mismatch or changed since save"; return false; }
     }
     const uint8_t  flags  = data[13];
     uint32_t cartFp; std::memcpy(&cartFp, data + 14, 4);

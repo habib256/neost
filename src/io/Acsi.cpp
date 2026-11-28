@@ -58,26 +58,23 @@ Acsi::~Acsi() { unmountAll(); }
 // -----------------------------------------------------------------------------
 bool Acsi::mount(int target, const std::string& path) {
     if (target < 0 || target >= MAX_DEVS) return false;
-    Dev& d = devs_[target];
-    flushOverlay(d);
-    if (d.fp) { fclose(d.fp); d.fp = nullptr; }
-    d.enabled = false;
+    if (replaceImage(target, path)) return true;
+    unmountTarget(target);   // montage classique : un fichier refusé laisse le slot vide
+    return false;
+}
 
+bool Acsi::replaceImage(int target, std::string path) {
+    if (target < 0 || target >= MAX_DEVS) return false;
     // std::filesystem et non stat() : <sys/stat.h> manque hors POSIX, et la
     // surcharge à error_code ne LANCE pas sur un chemin illisible.
     std::error_code ec;
     const std::uintmax_t sz = std::filesystem::file_size(path, ec);
-    // Un slot UltraSatan reste PEUPLÉ même si l'image est refusée (appareil
-    // présent, carte absente) — comme après unmountAll().
-    const bool devicePopulated = usatanSlot(target) >= 0;
     // hdSize compte les blocs en uint32 : 2^32 blocs deviendraient zéro,
     // puis READ CAPACITY annoncerait une capacité sans rapport avec les accès.
     // Refuser avant fopen/conversion plutôt que monter une image tronquée.
     if (ec || sz == 0 || (sz & 511) || sz / 512 > UINT32_MAX) {
         neost::log::err("[acsi] invalid image (zero size, not a multiple of 512, or exceeds 32-bit block count): %s\n",
                         path.c_str());
-        d.path.clear();          // même raison qu'unmountAll : pas de chemin sans image
-        d.enabled = devicePopulated;
         return false;
     }
     bool ro = false;
@@ -85,10 +82,10 @@ bool Acsi::mount(int target, const std::string& path) {
     if (!fp) { fp = fopen(path.c_str(), "rb"); ro = true; }
     if (!fp) {
         neost::log::err("[acsi] cannot open: %s\n", path.c_str());
-        d.path.clear();          // même raison qu'unmountAll
-        d.enabled = devicePopulated;
         return false;
     }
+    unmountTarget(target);
+    Dev& d = devs_[target];
     d.fp = fp;
     d.readOnly = ro;
     d.blockSize = 512;
@@ -96,15 +93,15 @@ bool Acsi::mount(int target, const std::string& path) {
     d.scsiVersion = 1;
     d.lastError = HD_REQSENS_OK;
     d.enabled = true;
-    d.path = path;
-    neost::log::err("[acsi] ACSI %d <-> %s (%u sectors, %.1f MB%s)\n",
-                    target, path.c_str(), d.hdSize, d.hdSize / 2048.0, ro ? ", read-only" : "");
+    d.path = std::move(path);
+    neost::log::err("[disk] target %d <-> %s (%u sectors, %.1f MB%s)\n",
+                    target, d.path.c_str(), d.hdSize, d.hdSize / 2048.0, ro ? ", read-only" : "");
     return true;
 }
 
 // Le calque rejoint le fichier hôte : seulement au démontage (cf. Acsi.hpp).
 void Acsi::flushOverlay(Dev& d) {
-    if (!d.fp || d.overlay.empty()) { d.overlay.clear(); return; }
+    if (!overlayWriteBack_ || !d.fp || d.overlay.empty()) { d.overlay.clear(); return; }
     std::size_t failed = 0;
     for (const auto& [lba, data] : d.overlay) {
         if (d.readOnly || fseeko(d.fp, (off_t)lba * d.blockSize, SEEK_SET) != 0
@@ -169,23 +166,18 @@ void Acsi::readBlocks(Dev& d, uint32_t lba, int count, uint8_t* out, bool& ok) {
         std::memcpy(out + std::size_t(it->first - lba) * d.blockSize, it->second.data(), d.blockSize);
 }
 
+void Acsi::unmountTarget(int target) {
+    Dev& d = devs_[target];
+    flushOverlay(d);
+    if (d.fp) fclose(d.fp);
+    d.fp = nullptr;
+    d.path.clear();
+    // Le slot UltraSatan répond encore lorsque la carte est absente.
+    d.enabled = usatanSlot(target) >= 0;
+}
+
 void Acsi::unmountAll() {
-    for (int i = 0; i < MAX_DEVS; ++i) {
-        Dev& d = devs_[i];
-        flushOverlay(d);
-        if (d.fp) fclose(d.fp);
-        d.fp = nullptr;
-        // Le CHEMIN part avec le descripteur. Il survivait, et comme `mountedPath()`
-        // le rend dès que `enabled` est vrai — ce qui reste le cas des slots
-        // UltraSatan, appareil présent sans carte —, l'appelant lisait un chemin
-        // PÉRIMÉ. `App::usatanApply()` s'en sert comme unique test « faut-il
-        // remonter ? » : le chemin périmé étant égal à celui voulu, le remontage
-        // était sauté et le slot restait « carte absente » (NOT READY / ASC $3A)
-        // jusqu'à la fin de la session.
-        d.path.clear();
-        // Les cibles UltraSatan restent peuplées (appareil sans carte).
-        d.enabled = usatanSlot(i) >= 0;
-    }
+    for (int i = 0; i < MAX_DEVS; ++i) unmountTarget(i);
 }
 
 void Acsi::reset() {
@@ -491,15 +483,15 @@ void Acsi::cmdWriteSector() {
         status_ = HD_STATUS_ERROR; dev.lastError = HD_REQSENS_INVADDR;
     } else {
         dataLen_ = count() * dev.blockSize;
+        // [B] Seagate SCSI Interface Product Manual Rev. B, §8.56 note 6 :
+        // WRITE(10) de longueur nulle termine sans phase de données.
         if (dataLen_) {
             prepRespBuf(dataLen_);
             dmaWrite_ = true;                  // l'écriture se fait au transfert DMA
             dmaTarget_ = target_;
             dmaBlockAddr_ = dev.lastBlockAddr;
-            status_ = HD_STATUS_OK; dev.lastError = HD_REQSENS_OK;
-        } else {
-            status_ = HD_STATUS_ERROR; dev.lastError = HD_REQSENS_WRITEERR;
         }
+        status_ = HD_STATUS_OK; dev.lastError = HD_REQSENS_OK;
     }
     dev.setLastBlockAddr = true;
 }
@@ -546,8 +538,8 @@ void Acsi::writeToDisk(const uint8_t* src, int len) {
         return; // ne jamais écrire au curseur résiduel après un seek échoué
     }
     int n = (int)fwrite(src, 1, len, dev.fp);
-    fflush(dev.fp);
-    if (n != len) { status_ = HD_STATUS_ERROR; dev.lastError = HD_REQSENS_WRITEERR; }
+    const int flush = fflush(dev.fp);
+    if (n != len || flush != 0) { status_ = HD_STATUS_ERROR; dev.lastError = HD_REQSENS_WRITEERR; }
 }
 
 void Acsi::cmdSeek() {

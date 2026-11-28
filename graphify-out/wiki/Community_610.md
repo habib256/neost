@@ -1,26 +1,24 @@
 # Community 610
 
-> 3 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **mfp_gpip_composite_logic.cpp** (4 connections) — `tests/mfp_gpip_composite_logic.cpp`
-- **testMfpGpipComposite()** (3 connections) — `tests/mfp_gpip_composite_logic.cpp`
-- **main()** (2 connections) — `tests/mfp_gpip_composite_logic.cpp`
+- **.overlayBytes()** (2 connections) — `src/io/TtScsi.hpp`
+- **size_t** (1 connections)
 
 ## Relationships
 
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 135](Community_135.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_gpip_composite_logic.cpp`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (83%)
-- INFERRED: 1 (17%)
+- EXTRACTED: 2 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

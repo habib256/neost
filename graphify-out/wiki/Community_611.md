@@ -1,30 +1,26 @@
 # Community 611
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **mfp_rx_irq_timing_logic.cpp** (4 connections) — `tests/mfp_rx_irq_timing_logic.cpp`
-- **scc_sync_logic.cpp** (4 connections) — `tests/scc_sync_logic.cpp`
-- **testMfpRxIrqTiming()** (3 connections) — `tests/mfp_rx_irq_timing_logic.cpp`
-- **testSccSync()** (3 connections) — `tests/scc_sync_logic.cpp`
-- **main()** (2 connections) — `tests/mfp_rx_irq_timing_logic.cpp`
-- **main()** (2 connections) — `tests/scc_sync_logic.cpp`
+- **retro_device_power** (4 connections) — `src/libretro/libretro.h`
+- **percent** (1 connections) — `src/libretro/libretro.h`
+- **seconds** (1 connections) — `src/libretro/libretro.h`
+- **state** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 102](Community_102.md) (4 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_rx_irq_timing_logic.cpp`
-- `tests/scc_sync_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (83%)
-- INFERRED: 2 (17%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

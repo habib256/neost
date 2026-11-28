@@ -1,7 +1,8 @@
-# Atari TT030 — jalon d’amorçage
+# Atari TT030
 
 Le profil TT expérimental amorce TOS 3.06 UK et DE jusqu’au bureau GEM
-en headless.
+sur moniteur VGA ou ECL. Le choix du modèle et de la mémoire est aussi disponible
+dans la configuration graphique et dans les options du cœur libretro.
 Le cœur CPU est le Moira officiel 6.0b1, épinglé à `c6fbb4ea`. Le 68030 et
 la carte mère TT doivent être vérifiés ensemble. Les bancs autonomes de
 Moira couvrent le cœur CPU et sa MMU sans exercer la carte mère.
@@ -22,7 +23,9 @@ de base de 2 Mio (§ II.4).
   --frames 1800 --screenshot /tmp/neost-tt.ppm
 ```
 
-Le headless propose `--mem 2m` et `--mem 4m`. L’option `--tt-ram` accepte
+Le headless accepte les tailles de ST-RAM `2m`, `4m` et `10m`. La carte
+de 8 Mio complète les 2 Mio de la carte mère (§ 2.2.4 du manuel de maintenance).
+La clé de configuration `tt_ram` et l’option `--tt-ram` acceptent
 `0`, `4m` ou `16m`. Pour diagnostiquer un arrêt, borner la trace à une
 trame.
 
@@ -46,7 +49,7 @@ Sans disquette et sans TT-RAM, la capture à 1 800 trames montre le logo
 Atari et le message « Memory Test Complete. » avec 4 096 Kio de ST-RAM.
 
 Après 7 500 trames sans disque, le bureau GEM affiche les menus et les
-icônes en ST basse. La capture avec bordures mesure 416 × 276 pixels.
+icônes en ST basse. La sortie active VGA de ce mode mesure 320 × 200 pixels.
 Les deux essais utilisent TOS 3.06 sans modification.
 
 | ROM | ST-RAM | TT-RAM |
@@ -80,10 +83,54 @@ invalide le mot long concerné lorsqu’une écriture partielle rate le tag
 avec l’allocation sur écriture activée.
 [Détails et tests du cœur Moira](../extern/moira/NEOST_VENDOR.md)
 
-## Affichage TT-medium
+## Amorçage avec EmuTOS
+
+La ROM libre EmuTOS 1.4 `etos512us.img` (512 Kio) atteint le bureau GEM
+en TT-medium à la trame 3 300, avec 4 Mio de ST-RAM et 4 Mio de TT-RAM.
+Extraire cette ROM de l’archive 512 Kio publiée par EmuTOS.
+[EmuTOS 1.4, archive 512 Kio](https://sourceforge.net/projects/emutos/files/emutos/1.4/emutos-512k-1.4.zip/download)
+
+```sh
+./build/neost-headless /tmp/etos512us.img --machine tt --mem 4m --tt-ram 4m \
+  --no-disk --frames 3300 --screenshot /tmp/neost-tt-emutos.ppm
+python3 tools/run_tt_boot.py emutos --rom /tmp/etos512us.img
+```
+
+Le second essai génère une disquette FAT12 de 720 Kio. EmuTOS charge
+et exécute `AUTO/PROBE.PRG` depuis A:, puis affiche le bureau à
+640 × 480. Le banc contrôle le témoin `EMUT` en ST-RAM et la bande
+des menus. SHA-256 de la ROM testée
+`167f5f148419a684a3646519ef12cd7be00e1a35e10040358184f4d471e27da9`.
+
+## Sauvegarde et vérification de la reprise
+
+Le TT sauvegarde les registres 68030 et 68882, les caches, les entrées
+de traduction de la PMMU, les deux RAM, les périphériques et l’image.
+La configuration mémoire et l’empreinte de la ROM sont contrôlées avant
+la restauration. Pour reprendre un bureau, relancer le même profil avec
+`--load-state` et le chemin fourni à `--save-state`.
+
+Le palier complet lance `tools/run_tt_boot.py` pour les bureaux UK et DE,
+TT-medium, TT-low et TT-high, ainsi que pour la lecture d’une disquette HD. Le scénario UK ouvre le menu Desk puis
+compare un parcours de trois trames à une reprise en cours de parcours,
+dans un nouveau processus. L’état entier, le PPM et la trace d’instructions
+datée avec les vecteurs d’interruption doivent coïncider à l’octet.
+Le même banc lance un PRG depuis un dossier GEMDOS
+hôte et vérifie que le 68030 l’exécute dans les 4 Mio de TT-RAM. Le scénario
+ECL vérifie également les limites de mémoire déclarées par TOS avec les cartes
+10 Mio ST + 16 Mio TT.
+
+[A] Le décodage des lectures sur `$FF8000–$FFFFFF` est comparé aux
+deux balayages octet/mot enregistrés sur un TT sous TOS 3.06. Le
+registre de données du DMA disquette à `$FF8604` accepte le mot et
+déclenche une erreur de bus en lecture octet. Ces relevés décrivent
+les réponses du bus, indépendamment des valeurs lues dans les registres.
+[Relevés archivés dans Hatari 36a8acf0](https://github.com/hatari/hatari/tree/36a8acf0/tests/buserror/results)
+
+## Affichage TT-medium et TT-low
 
 Le mode 4 du registre `$FF8262` produit une image de 640 × 480 pixels
-à quatre plans. NeoST décode les 153 600 octets de ST-RAM en fin de trame,
+à quatre plans. NeoST décode les 153 600 octets de ST-RAM pendant le balayage,
 à partir de la base vidéo, et utilise une banque de 16 couleurs 0RGB
 choisie par l’octet `$FF8263`. L’interface graphique et les captures headless
 lisent la même image. Le test synthétique contrôle les quatre plans, la banque
@@ -92,10 +139,48 @@ de palette, le changement de ligne et le rejet d’une plage hors ST-RAM.
 conversion dans la banque de palette TT rend visibles les plans déjà
 dessinés en mémoire écran.
 
-L’image de fin de trame réutilise la cadence de planification existante.
-Les autres modes TT natifs et les effets de palette en cours de ligne restent
-hors du jalon. Le SCSI et le RTC disposent de registres provisoires.
-La sauvegarde et la restauration d’un état TT renvoient une erreur explicite.
+En TT-low (mode 7 de `$FF8262`), chaque groupe de 16 pixels occupe huit
+mots entrelacés. L’image mesure 320 × 480 et occupe également 153 600 octets.
+Les huit plans donnent directement l’indice dans les 256 registres de couleur.
+Le test synthétique parcourt ces 256 indices avec une banque ST non nulle
+et vérifie le dernier pixel de la dernière ligne.
+
+### Balayage TT, moniteur et palette
+
+L’option headless `--mono` ou le choix graphique **ECL (TT high)** active
+la détection moniteur du MFP. TOS choisit alors le mode 6 de `$FF8262`.
+L’image active mesure 1280 × 960 et occupe 153 600 octets sur un seul
+plan. Sur le moniteur VGA, le mode 2 produit le duochrome 640 × 400 avec
+les entrées TT 254 et 255, inversées par D1 de l’entrée 0. HyperMono
+utilise l’octet GB comme intensité commune aux trois canaux. En mode
+sample-and-hold, l’indice 0 prolonge la dernière couleur émise sur la
+ligne. Les écritures palette conservent les pixels déjà balayés.
+
+Le nouveau balayage recharge la base à chaque trame et expose le compteur
+`$FF8205/07/09` en lecture seule, par blocs de huit octets et sur 24 bits.
+Le test synthétique vérifie les six modes, la palette intra-ligne, le
+compteur, et la restitution de l’image et du balayage après rechargement.
+
+TOS 3.06 UK atteint le bureau ECL à la trame 3 450. La capture contient
+625 403 pixels blancs et 603 397 noirs.
+
+```sh
+./build/neost-headless roms/tos306uk.img --machine tt --mem 4m --mono \
+  --no-disk --frames 3450 --key-hold 5 --scancode-at 800 39 \
+  --screenshot /tmp/neost-tt-high.ppm
+```
+
+[B] Le manuel d’entretien du TTM195 donne 1 792 points, 1 004 lignes, et
+71,624 Hz en ECL. La fiche Atari PTC1426 indique 31,46 kHz pour le VGA.
+[F] NeoST planifie le balayage sur sa grille à ~8 MHz, avec 112 cycles
+par ligne en ECL et 256 en VGA. Le modèle regroupe deux lignes
+physiques pour une ligne logique en ST-basse et ST-moyenne. La phase
+du DE, les créneaux exacts du FIFO, les écritures de mode en cours de
+balayage et la réinitialisation de sample-and-hold au retour horizontal
+demandent des relevés sur la carte TT.
+[Manuel du TTM195, §3](https://www.atarimania.com/documents/Atari-TTM195-Monitor-Service-Manual.pdf) ·
+[Fiche Atari PTC1426](https://www.atari-computermuseum.de/archiv/archiv/werbung/st/PTM_144_PTC_1426.pdf) ·
+[Atari Compendium, §4.62](https://info-coach.fr/atari/software/_development/Atari-Compendium.pdf)
 
 ### Bureau GEM en TT-medium
 
@@ -128,13 +213,218 @@ la même ROM, 4 Mio de ST-RAM et 4 Mio de TT-RAM, PMMU et 68882 actifs et
 `--tos-res ttmed`. Hatari produit un `NEWDESK.INF` virtuel pour cette
 option. La comparaison porte sur ce bureau et cette configuration.
 
+### Bureau GEM en TT-low
+
+Dans la recette précédente, remplacer `#E 18 04 00 06` par `#E 18 06 00 06`
+avant de générer la disquette. Le deuxième champ vaut `06` pour TOS 3.06 UK.
+La ROM programme alors le mode matériel 7. Avec la même commande headless,
+le bureau apparaît en 320 × 480 à la trame 3 450.
+
+[D] Comparaison avec Hatari `36a8acf0`, TOS 3.06 UK, 4 Mio de ST-RAM et
+4 Mio de TT-RAM. Hatari lit le même fichier sur la même disquette, avec
+`--monitor vga --mmu on --fpu 68882 --addr24 off --cpu-exact on --compatible on
+--patch-tos off --fast-boot off`. Omettre `--tos-res` pour qu’il lise
+le bureau du disque. Sa capture à la VBL 7 500 double chaque colonne.
+Après le même doublement sur la capture NeoST, les 307 200 pixels RGB
+concordent. Ce relevé porte sur le bureau statique. La datation du balayage
+reste à mesurer sur un TT.
+
+## Carte mémoire et expiration du bus
+
+[B] Le manuel de maintenance §2.2.4 donne une plage de 2 Mio à
+`$800000–$9FFFFF` pour la RAM de la carte mère, dans les tableaux des
+extensions de 2 et 8 Mio. Pour la machine de 4 Mio, le tableau ne dit
+pas si cette plage est un miroir après la configuration de TOS.
+Le schéma C301762-001 rév. G, feuilles 2 et 5, expose les lignes
+d’adresses et de sélection du MCU U206 sans ses équations de décodage.
+
+[C] TOS 3.06 UK programme `$0A` à `$FF8001` dès `$E00114`.
+Il teste un alias à 4 Kio, puis réécrit `$05` si l’alias répond et
+`$0A` sinon (`$E0011A–$E0014A`). Le sondage qui suit
+(`$E0015E–$E0018E`) s’arrête au premier bloc absent dans la RAM
+contiguë. Il ne révèle rien sur un miroir au-delà d’un trou.
+[F] Le registre conserve sa valeur écrite. Le décodage reste continu selon
+la capacité configurée pour le CPU, le DMA et la vidéo. Il faut mesurer
+`$800000` et son éventuel alias bas avec une carte de 2 Mio, avant et
+après les écritures à `$FF8001`, pour déterminer le décodage dynamique.
+
+[B] Le délai du SCU est de 16 µs par cycle bus sans acquittement
+(*TT030 Computer Field Service Manual*, §2.2.5.3). Le banc invité
+mesure 128 cycles de bus émulé pour l’accès sans réponse et 3 pour le
+refus de protection. Une faute de traduction PMMU est traitée par le
+68030 avant le cycle sur le bus physique.
+
+## Interruptions et horloge
+
+Au niveau 6, la chaîne IEI/IEO donne la priorité au second MFP sur le MFP-ST.
+Le SCC fournit le vecteur du niveau 5. Le SCU présente ces deux demandes dans
+l’état VME avant masquage. Le banc synthétique arme les trois sources derrière
+le masque, puis vérifie l’ordre de leurs routines sur le 68030. Les timers
+des deux MFP ont des échéances indépendantes. Le DE pilote leur entrée TBI
+et la sortie du Timer C du second MFP cadence TRxCB du SCC. Le générateur
+logiciel IRQ3 passe par le masque système, sort sur le VME puis revient
+par le masque VME. La sonde vérifie son autovecteur et les deux masques.
+
+Le MC146818A utilise son propre quartz de 32 768 Hz. Le port de sélection
+`$FF8961` est en écriture seule et le port `$FF8963` donne accès au calendrier,
+aux registres d’alarme et aux 50 octets sur pile. Une lecture du registre C
+efface les drapeaux et relâche GPIP6. Le banc fait lire le calendrier et le
+registre C au 68030, et vérifie la conservation de la RAM après remise sous
+tension. Dans la configuration GUI, `tt_nvram` conserve les octets sur pile.
+Sur le schéma, la broche de remise à zéro du RTC est reliée au circuit RC
+d’alimentation. Un reset à chaud conserve donc son état et son index.
+
+[B] Atari, schéma TT030/32 C301762-001 rév. G, feuilles 4, 6 et 9,
+et *TT030 Hardware Reference Manual*, § II.5, II.7, III.3 et VI.
+Le plan du manuel décrit l’index RTC en écriture seule. Hatari
+`falcon/nvram.c @ 36a8acf0` renvoie l’index sur lecture. La valeur du
+bus ouvert et la phase d’acquittement restent à relever sur matériel.
+Le fonctionnement de la RTC avec un sélecteur de diviseur destiné à un
+autre quartz reste à déterminer.
+`extern/datasheets/MC146818A_RTC.pdf`, tables 4 à 6, SHA-256 `ab2a1a92…`.
+
+## Lecteur de disquette DD ou HD
+
+Le profil TT utilise par défaut le lecteur 1,44 Mo et le contrôleur
+AJAX. L’option headless `--tt-floppy dd` reproduit le lecteur 720 Kio
+des premiers TT. Un état sauvegardé exige le même type de lecteur.
+
+[B] Le kit Atari CA401220-001 demande un AJAX C302096-001, TOS 3.06 et
+le segment 7 de J203 sur ON. Sur le schéma TT030/32 C301762-001 rév. G
+feuilles 2 et 4, le commutateur met D30 à zéro via U207, soit D6 de
+`$FF9200`. Le MCU fournit FCCLK et la sélection de densité du lecteur.
+Le PSG sélectionne le lecteur et la face. DCH revient séparément au
+MFP TT et signale un changement de média.
+[Notice d’installation C302563-001](https://www.manualslib.com/manual/4097116/Atari-Tt030.html) ·
+[Schéma dans le manuel d’entretien](https://www.atari-computermuseum.de/archiv/tech/sm_tt.pdf)
+
+[C] Le BIOS TOS 3.06 garde la densité actuelle dans le bloc logiciel
+DSB et écrit `$0000` ou `$0003` à `$FF860E`. Il change de mode après
+un échec de lecture d’identifiant. Le profil AJAX exige l’accord
+entre le mode et le média. Le profil DD lit les médias DD.
+[Source Atari TOS, bios/floppy.S](https://github.com/th-otto/tos3x/blob/master/bios/floppy.S)
+
+Pour vérifier la lecture HD via TOS et le FDC sans accélération, créer
+une image FAT12 de 1 474 560 octets avec un bureau TT-medium demandé
+par le fichier `NEWDESK.INF`. Le cas `python3 tools/run_tt_boot.py hd`
+automatise le montage et la vérification.
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+from tools.run_libretro import write_floppy
+
+desktop = (
+    b"#E 18 04 00 06 \r\n"
+    b"#M 00 00 00 FF A FLOPPY DISK@ @ \r\n"
+    b"#M 01 00 00 FF B FLOPPY DISK@ @ \r\n"
+    b"#T 00 03 02 FF   TRASH@ @ \r\n"
+)
+write_floppy(Path("/tmp/neost-tt-hd-proof.st"), {"NEWDESK.INF": desktop}, high_density=True)
+PY
+NEOST_FDC_DEBUG=1 ./build/neost-headless roms/tos306uk.img --machine tt \
+  --mem 4m --tt-ram 4m --tt-floppy hd --disk /tmp/neost-tt-hd-proof.st --disk-ro \
+  --frames 3450 --key-hold 5 --scancode-at 800 39 --screenshot /tmp/neost-tt-hd-proof.ppm
+```
+
+À la trame 3 450, le bureau mesure 640 × 480. Dans la trace FDC,
+TOS lit `NEWDESK.INF` piste 0, face 1, secteur 16. Le premier mot
+long transféré vaut `$23452031` (`#E 1`). Avec `--tt-floppy dd`,
+le même disque laisse le bureau en ST-basse 320 × 200. Une image DD
+contenant la même demande donne bien 640 × 480 sur ce profil.
+
+[F] Les combinaisons mixtes des deux bits de densité, leur relecture
+matérielle et les délais internes de l’AJAX aux deux fréquences restent
+à mesurer sur un TT.
+
+## DMA du SCC
+
+Le DMAC U900 du TT de production met le canal A du Z85C30 en relation
+avec la mémoire physique. La demande `XSCCRQ` provient de `W/REQ A`.
+Le canal B reste accessible par les registres du SCC. En mode requête
+WR1, le sens sélectionne un RX disponible ou un TX prêt.
+Le pointeur et le décompte évoluent à chaque octet. En réception, les
+octets sont présentés au bus par mots longs et le logiciel récupère le
+fragment final dans le résidu. La fin de compte et l’erreur de bus
+abaissent GPIP2 du deuxième MFP. La lecture de `$FF8C15` efface les deux
+indicateurs. Le test `machine-scc` exerce les deux sens, le résidu, la
+source d’interruption, l’absence de DMA sur B et l’adresse invalide.
+
+[B] Manuel TT de juin 1990 §V, carte du DMA SCC et GPIP2. Schéma Atari
+C301762-001, feuilles 6 et 9, broche 73 du DMAC, broche 11 du SCC et
+GPIP2 de U607. Le manuel d’entretien C302483-001 §2.2.7.1 décrit les
+mots longs et le double tampon. Le dessin de production CA400961
+répertorie le DMAC U900 dans les ECO 1322/1323.
+[F] Le service de la requête est immédiat dans le modèle. Les délais
+d’arbitrage et la deuxième voie de tampon du DCU restent à mesurer.
+[Schéma Atari TT030/32](https://www.atariworld.org/files/docs/Atari_TT030_Schematic.pdf) ·
+[Manuel d’entretien Atari](https://www.atari-computermuseum.de/archiv/tech/sm_tt.pdf)
+
+## Trames SDLC sur le port LAN
+
+Le canal A du SCC assemble et reçoit les trames SDLC par une interface de
+fil logique. Elle porte les bits entre l’émetteur et le récepteur, avec
+drapeaux, bourrage et FCS CRC-CCITT. Le pilote invité manipule le FIFO RX,
+la recherche d’adresse, Hunt/Abort, la fin de trame et les registres de
+compteur et de statut. Le bouclage local repasse par le même décodeur.
+Le banc `testTtSdlc` relie deux SCC, vérifie le FCS publié de
+`123456789`, un FCS corrompu, le broadcast, le bourrage, un abort, le
+bouclage et la reprise d’une trame RX en cours.
+
+[B] Zilog *SCC/ESCC User Manual*, UM010902-0609, pp. 114–130 et 169–171.
+[F] Le débit nominal du DPLL cadence les octets complets, huit bits
+sans parité en réception. L’horloge au fil, les transitions FM/NRZI,
+la durée des bits de bourrage, les collisions et la réception partielle
+d’une trame interrompue restent ouverts.
+
+Pour relier deux invités en headless, utiliser les mêmes ports dans l’ordre
+inverse. Chaque invité doit exécuter un programme qui configure et utilise le
+canal A du SCC en SDLC.
+
+```sh
+./build/neost-headless roms/tos306uk.img --machine tt --tt-lan 9101 9102 --frames 10000
+./build/neost-headless roms/tos306uk.img --machine tt --tt-lan 9102 9101 --frames 10000
+```
+
+La liaison utilise uniquement des datagrammes UDP sur `127.0.0.1` et reçoit
+une trame SDLC complète par datagramme. Le récepteur les collecte entre deux
+trames vidéo. Le câblage est local et la cadence d’arrivée dépend de l’hôte.
+Un réseau LocalTalk physique, son arbitrage et la compatibilité avec un pilote
+LocalTalk tiers restent à vérifier. `python3 tools/run_tt_lan.py` lance deux
+invités équipés de cartouches du banc et vérifie les données et le CRC dans les
+deux sens. Le dépôt ne fournit pas de pilote LocalTalk invité.
+
+## Disque SCSI
+
+Le TT expose séparément le port ACSI et le bus SCSI du NCR5380. Le headless
+monte une image brute sur la cible 0 avec `--scsi chemin.raw` et l’interface
+graphique propose les deux bus dans la page des disques durs. Les clés
+`acsi` et `scsi` de `neost.cfg` sélectionnent leurs images indépendamment. La cible virtuelle
+utilise des secteurs de 512 octets. En libretro, les écritures vont dans la
+copie privée du disque. La reprise vérifie que l’image de base correspond
+au média sauvegardé. Les lettres GEMDOS hôtes suivent les partitions des deux bus.
+
+```sh
+python3 tools/run_tt_scsi.py
+```
+
+Le banc fait exécuter au 68030 une commande INQUIRY de 35 octets, un READ(6)
+et un WRITE(10) en TT-RAM. Il contrôle le résidu, les phases STATUS et MESSAGE IN,
+les deux interruptions MFP et le secteur réellement modifié. Un second démarrage
+sans cartouche ni disquette laisse TOS 3.06 UK exécuter le secteur AHDI d’une
+image temporaire. Le test recharge ensuite son état et détecte une modification
+du disque. La cible reste connectée pendant les commandes. Le modèle transfère
+les blocs immédiatement. Les délais d’arbitrage et les transitions électriques
+n’ont pas été mesurés. [Comparaison du DMAC et sources Atari](HATARI_DIVERGENCES.md#scsi-du-tt)
+
 ## Sources
 
 - [B] Atari Corporation, *TT030 Hardware Reference Manual*, juin 1990.
   Sections II.1–II.4 pour le processeur, la FPU, la ROM et la RAM.
   La section II.3 décrit les huit premiers octets de ROM et leur accès
   superviseur, ainsi que la fenêtre ROM à `$00E00000`. La section III.4
-  décrit les deux MC68901. La section V donne le plan mémoire du 68030
+  décrit les deux MC68901. Les sections III.8.1 et III.8.2 décrivent les
+  modes vidéo, les banques de palette et l’entrelacement des plans. La section V donne le plan mémoire du 68030
   et place la TT-RAM optionnelle à `$01000000`. Le scan local est
   `extern/datasheets/Atari_TT030_HW_Reference_Manual.pdf` (SHA-256
   `93c17beebfc42517f1df3318f1c55c9f0ac68aadd07949369c0a0517d68063ee`).

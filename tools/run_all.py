@@ -252,6 +252,19 @@ def gui_available() -> str | None:
         return "pas d'affichage (DISPLAY/WAYLAND_DISPLAY absents — xvfb-run pour forcer)"
     return None
 FULL = FAST + [
+    *[(f"TT030 TOS 3.06 ({case}, mémoire et bureau GEM)",
+       [sys.executable, str(TOOLS / "run_tt_boot.py"), case])
+      for case in ("uk", "de", "medium", "low", "high", "hd")],
+    ("TT030 port LAN, échange SDLC entre deux invités",
+     [sys.executable, str(TOOLS / "run_tt_lan.py")]),
+    ("TT030 SCSI NCR5380, DMA, interruptions et secteurs",
+     [sys.executable, str(TOOLS / "run_tt_scsi.py")]),
+    ("Falcon030 TOS 4.02, 1 Mio (menus du bureau GEM sans disque)",
+     [sys.executable, str(TOOLS / "run_falcon_boot.py"), "402"]),
+    ("Falcon030 TOS 4.04, 4 Mio (menus du bureau GEM sans disque)",
+     [sys.executable, str(TOOLS / "run_falcon_boot.py"), "404"]),
+    ("Falcon030 TOS 4.04, 14 Mio (mémoire haute et menu Desk)",
+     [sys.executable, str(TOOLS / "run_falcon_boot.py"), "404", "--mem", "14m"]),
     ("NetUSBee USB4TOS (clavier, souris, fichiers disque via les pilotes réels)",
      [sys.executable, str(TOOLS / "run_netusbee_boot.py")]),
     # Traces temporelles contre Hatari : références publiques, pas d'oracle local

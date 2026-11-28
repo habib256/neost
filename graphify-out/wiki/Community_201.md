@@ -1,6 +1,6 @@
 # Community 201
 
-> 32 nodes
+> 34 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **testStxAbsentTrack()** (24 connections) — `tests/stx_absent_track_logic.cpp`
 - **.finish()** (8 connections) — `tests/stx_absent_track_logic.cpp`
 - **.reg()** (8 connections) — `tests/stx_absent_track_logic.cpp`
+- **hatariCompatibleExtraBlocks()** (7 connections) — `tests/stx_absent_track_logic.cpp`
 - **.data()** (7 connections) — `tests/stx_absent_track_logic.cpp`
 - **.dma()** (7 connections) — `tests/stx_absent_track_logic.cpp`
 - **.writeSector()** (7 connections) — `tests/stx_absent_track_logic.cpp`
@@ -17,6 +18,7 @@
 - **Checks** (4 connections) — `tests/stx_absent_track_logic.cpp`
 - **.seek()** (4 connections) — `tests/stx_absent_track_logic.cpp`
 - **.seekVerify()** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **sectorIs()** (4 connections) — `tests/stx_absent_track_logic.cpp`
 - **.equal()** (2 connections) — `tests/stx_absent_track_logic.cpp`
 - **main()** (2 connections) — `tests/stx_absent_track_logic.cpp`
 - **.irq()** (2 connections) — `tests/stx_absent_track_logic.cpp`
@@ -27,16 +29,16 @@
 - **failures** (1 connections) — `tests/stx_absent_track_logic.cpp`
 - **Bus** (1 connections)
 - **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- *... and 7 more nodes in this community*
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 102](Community_102.md) (8 shared connections)
-- [Community 31](Community_31.md) (6 shared connections)
+- [Community 102](Community_102.md) (10 shared connections)
+- [Community 31](Community_31.md) (5 shared connections)
 - [Community 41](Community_41.md) (3 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
 - [Community 145](Community_145.md) (1 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
 
 ## Source Files
 
@@ -44,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 73 (92%)
-- INFERRED: 6 (8%)
+- EXTRACTED: 78 (91%)
+- INFERRED: 8 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,41 +1,38 @@
 # Community 304
 
-> 10 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **AudioMix.hpp** (12 connections) — `src/core/AudioMix.hpp`
-- **FrameMixBuffers** (7 connections) — `src/core/AudioMix.hpp`
-- **mixEmulatedFrame()** (5 connections) — `src/core/AudioMix.cpp`
-- **AudioMix.cpp** (4 connections) — `src/core/AudioMix.cpp`
-- **DmaSound** (1 connections) — `src/core/AudioMix.hpp`
-- **YM2149** (1 connections) — `src/core/AudioMix.hpp`
-- **DmaSound** (1 connections)
-- **YM2149** (1 connections)
-- **st** (1 connections) — `src/core/AudioMix.hpp`
-- **ym** (1 connections) — `src/core/AudioMix.hpp`
+- **FramePacer** (9 connections) — `src/core/Pacing.hpp`
+- **frameMillis()** (6 connections) — `src/core/Pacing.hpp`
+- **.resync()** (5 connections) — `src/core/Pacing.hpp`
+- **runDue()** (4 connections) — `src/core/Pacing.hpp`
+- **.due()** (3 connections) — `src/core/Pacing.hpp`
+- **.advance()** (2 connections) — `src/core/Pacing.hpp`
+- **A28 — le servo audio et la cadence rentrent dans le cœur (2026-08-28)** (2 connections) — `CHANGELOG.md`
+- **Restes de la chasse : fiches, horloge GEMDOS, STX, Android ; format d'état v65 (2026-11-12)** (2 connections) — `CHANGELOG.md`
+- **.nextDueMs()** (1 connections) — `src/core/Pacing.hpp`
+- **armed_** (1 connections) — `src/core/Pacing.hpp`
+- **kMaxCatchUp** (1 connections) — `src/core/Pacing.hpp`
+- **nextMs_** (1 connections) — `src/core/Pacing.hpp`
 
 ## Relationships
 
 - [Community 102](Community_102.md) (4 shared connections)
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
-- [Community 228](Community_228.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
+- [Community 228](Community_228.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/AudioMix.cpp`
-- `src/core/AudioMix.hpp`
+- `CHANGELOG.md`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 18 (78%)
+- INFERRED: 5 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

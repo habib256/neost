@@ -1,10 +1,10 @@
 # Community 391
 
-> 65 nodes
+> 66 nodes
 
 ## Key Concepts
 
-- **Cache** (35 connections) — `extern/moira/Moira/Cache/Cache.h`
+- **Cache** (36 connections) — `extern/moira/Moira/Cache/Cache.h`
 - **Cache.cpp** (24 connections) — `extern/moira/Moira/Cache/Cache.cpp`
 - **.insert()** (16 connections) — `extern/moira/Moira/Cache/Cache.h`
 - **u32** (16 connections)
@@ -23,28 +23,28 @@
 - **.invalidateLine()** (6 connections) — `extern/moira/Moira/Cache/Cache.h`
 - **.first()** (6 connections) — `extern/moira/Moira/Cache/Cache.h`
 - **.index()** (6 connections) — `extern/moira/Moira/Cache/Cache.h`
+- **Cache.h** (6 connections) — `extern/moira/Moira/Cache/Cache.h`
 - **Layout** (5 connections) — `extern/moira/Moira/Cache/Cache.h`
 - **.fetch()** (5 connections) — `extern/moira/Moira/Cache/Cache.h`
 - **.burstEnabled()** (5 connections) — `extern/moira/Moira/Cache/Cache.h`
 - **.burstEnabled()** (5 connections) — `extern/moira/Moira/Cache/Cache.h`
 - **.longword()** (5 connections) — `extern/moira/Moira/Cache/Cache.h`
-- **Cache.h** (5 connections) — `extern/moira/Moira/Cache/Cache.h`
-- *... and 40 more nodes in this community*
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
-- [Community 57](Community_57.md) (4 shared connections)
+- [Community 492](Community_492.md) (3 shared connections)
 - [Community 16](Community_16.md) (2 shared connections)
 - [Community 166](Community_166.md) (2 shared connections)
-- [Community 314](Community_314.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 213](Community_213.md) (1 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
+- [Community 78](Community_78.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 - [Community 200](Community_200.md) (1 shared connections)
-- [Community 31](Community_31.md) (1 shared connections)
-- [Community 364](Community_364.md) (1 shared connections)
-- [Community 406](Community_406.md) (1 shared connections)
-- [Community 486](Community_486.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 57](Community_57.md) (1 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 126 (74%)
-- INFERRED: 44 (26%)
+- EXTRACTED: 129 (74%)
+- INFERRED: 45 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

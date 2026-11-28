@@ -1,37 +1,50 @@
 # Community 291
 
-> 12 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **Guard** (10 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.guardAt()** (8 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.setEnableAt()** (7 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.isDisabledAt()** (5 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **u32** (5 connections)
-- **.isEnabledAt()** (4 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.toggleAt()** (4 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.disableAt()** (3 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.enableAt()** (3 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **addr** (1 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **enabled** (1 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **ignore** (1 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **MidiTimecode.hpp** (18 connections) — `src/audio/MidiTimecode.hpp`
+- **Timecode** (9 connections) — `src/audio/MidiTimecode.hpp`
+- **locate()** (7 connections) — `src/audio/MidiTimecode.hpp`
+- **realtime()** (7 connections) — `src/audio/MidiTimecode.hpp`
+- **advance()** (5 connections) — `src/audio/MidiTimecode.hpp`
+- **.startSchedule()** (5 connections) — `src/audio/MidiTimecode.hpp`
+- **fromFrames()** (4 connections) — `src/audio/MidiTimecode.hpp`
+- **fullFrame()** (4 connections) — `src/audio/MidiTimecode.hpp`
+- **observe()** (4 connections) — `src/audio/MidiTimecode.hpp`
+- **quarterFrameData()** (4 connections) — `src/audio/MidiTimecode.hpp`
+- **realFps()** (4 connections) — `src/audio/MidiTimecode.hpp`
+- **.qfCycle()** (3 connections) — `src/audio/MidiTimecode.hpp`
+- **.setRate()** (3 connections) — `src/audio/MidiTimecode.hpp`
+- **.songAt()** (3 connections) — `src/audio/MidiTimecode.hpp`
+- **rateCode()** (3 connections) — `src/audio/MidiTimecode.hpp`
+- **.setRs232LineSink()** (3 connections) — `src/core/Machine.hpp`
+- **validRate()** (2 connections) — `src/audio/MidiTimecode.hpp`
+- **s** (2 connections) — `src/audio/MidiTimecode.hpp`
+- **.operator==()** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **f** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **h** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **m** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **function** (1 connections)
 
 ## Relationships
 
-- [Community 121](Community_121.md) (11 shared connections)
-- [Community 219](Community_219.md) (9 shared connections)
-- [Community 287](Community_287.md) (1 shared connections)
-- [Community 492](Community_492.md) (1 shared connections)
+- [Community 105](Community_105.md) (8 shared connections)
+- [Community 4](Community_4.md) (3 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
+- [Community 207](Community_207.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraDebugger.h`
+- `src/audio/MidiTimecode.hpp`
+- `src/core/Machine.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (92%)
-- INFERRED: 3 (8%)
+- EXTRACTED: 53 (95%)
+- INFERRED: 3 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

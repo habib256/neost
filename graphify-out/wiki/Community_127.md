@@ -4,11 +4,11 @@
 
 ## Key Concepts
 
-- **make_hd_image.py** (18 connections) — `tools/make_hd_image.py`
+- **make_hd_image.py** (19 connections) — `tools/make_hd_image.py`
 - **main()** (7 connections) — `tools/make_hd_image.py`
+- **root_sector()** (7 connections) — `tools/make_hd_image.py`
 - **probe_donor()** (6 connections) — `tools/make_hd_image.py`
 - **run()** (6 connections) — `tools/make_hd_image.py`
-- **root_sector()** (5 connections) — `tools/make_hd_image.py`
 - **find_donor()** (4 connections) — `tools/make_hd_image.py`
 - **part_type()** (4 connections) — `tools/make_hd_image.py`
 - **run_batched()** (4 connections) — `tools/make_hd_image.py`
@@ -27,11 +27,9 @@
 
 ## Relationships
 
-- [Community 100](Community_100.md) (2 shared connections)
+- [Community 18](Community_18.md) (6 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
 - [Community 26](Community_26.md) (1 shared connections)
-- [Community 582](Community_582.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
 
 ## Source Files
 
@@ -39,7 +37,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 40 (100%)
+- EXTRACTED: 43 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

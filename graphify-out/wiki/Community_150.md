@@ -1,15 +1,13 @@
 # Community 150
 
-> 37 nodes
+> 34 nodes
 
 ## Key Concepts
 
 - **CartridgeKey** (42 connections) — `src/io/CartridgeKey.hpp`
-- **testCartridgeKey()** (19 connections) — `tests/selftest_logic.cpp`
 - **CartridgeKey.cpp** (12 connections) — `src/io/CartridgeKey.cpp`
 - **.cartRead()** (7 connections) — `src/io/CartridgeKey.hpp`
 - **.replay()** (7 connections) — `src/io/CartridgeKey.hpp`
-- **.serialize()** (6 connections) — `src/io/CartridgeKey.hpp`
 - **.rom4Listen()** (6 connections) — `src/io/CartridgeKey.hpp`
 - **.udsCycle()** (6 connections) — `src/io/CartridgeKey.hpp`
 - **.clockN()** (5 connections) — `src/io/CartridgeKey.hpp`
@@ -29,22 +27,24 @@
 - **FILE** (2 connections)
 - **Traces de référence pour `trace_diff` (2026-11-12)** (2 connections) — `docs/HATARI_AUTOMATION.md`
 - **.lastByte()** (1 connections) — `src/io/CartridgeKey.hpp`
-- *... and 12 more nodes in this community*
+- **.probes()** (1 connections) — `src/io/CartridgeKey.hpp`
+- **chosen_** (1 connections) — `src/io/CartridgeKey.hpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 48](Community_48.md) (6 shared connections)
-- [Community 99](Community_99.md) (5 shared connections)
-- [Community 41](Community_41.md) (3 shared connections)
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 395](Community_395.md) (2 shared connections)
-- [Community 435](Community_435.md) (2 shared connections)
+- [Community 41](Community_41.md) (13 shared connections)
+- [Community 99](Community_99.md) (3 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
 - [Community 244](Community_244.md) (1 shared connections)
+- [Community 395](Community_395.md) (1 shared connections)
 - [Community 416](Community_416.md) (1 shared connections)
-- [Community 444](Community_444.md) (1 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
+- [Community 468](Community_468.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,12 +52,11 @@
 - `docs/HATARI_AUTOMATION.md`
 - `src/io/CartridgeKey.cpp`
 - `src/io/CartridgeKey.hpp`
-- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 65 (66%)
-- INFERRED: 34 (34%)
+- EXTRACTED: 58 (68%)
+- INFERRED: 27 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -471,11 +471,11 @@ int run(Machine& machine, const Options& opts) {
             }
             // Un échec laisse le lecteur tel qu'il était (loadImage ne touche le lecteur
             // qu'une fois l'image lue et reconnue) — la raison est sur stderr.
-            if (!machine.fdc.loadImage(path, d)) {
+            if (!opts.mountFloppy(d, path)) {
                 if (!reply("err cannot mount " + path + " — reason on stderr")) return 1;
                 continue;
             }
-            if (!reply("ok drive=" + letter + " path=" + path)) return 1;
+            if (!reply("ok drive=" + letter + " path=" + machine.fdc.mountedPath(d))) return 1;
             continue;
         }
 

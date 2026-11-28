@@ -2,6 +2,31 @@
 
 (c) 2026 VERHILLE Arnaud. **Ce qui reste à faire — uniquement l'OUVERT.**
 
+## Priorité actuelle — Atari TT030
+
+Le jalon Falcon expérimental est clos. **La priorité est de qualifier le TT030
+sur les points qui distinguent encore la carte réelle du profil émulé.**
+Le palier complet garde les bureaux UK et DE de TOS 3.06, le monochrome ECL,
+la TT-RAM, le SCSI et la reprise. Les extensions Falcon restent au § 10.
+
+## 1. Feuille de route du TT030
+
+| Priorité et état | Chantier | Critère de clôture |
+| --- | --- | --- |
+| **P1 ⏸ pilote** | **Compatibilité LocalTalk** | Rejouer une session avec un pilote LocalTalk invité. Deux TT échangent déjà des trames SDLC dans les deux sens via leur port LAN. La réception d’une trame interrompue et les collisions restent à comparer au réseau physique. |
+| **P1 ⏸ matériel** | **Décodage de la ST-RAM** | Relever les alias à 4 Kio et à 8 Mio avant et après écriture de $FF8001 sur une carte 2 + 2 Mio. Le manuel ne précise pas le décodage de la dernière fenêtre sur cette variante. |
+| **P1 ⏸ matériel** | **Balayage couleur et ECL** | Dater DE, HBL, VBL, les lectures du FIFO et une écriture de mode en cours de ligne. Relever la couleur initiale du sample-and-hold après le retour horizontal. |
+| **P2 ⏸ matériel** | **Arbitrage des DMA SCSI et SCC** | Mesurer le service des requêtes, les deux tampons du DMAC et l’arrivée des IRQ sous contention CPU/vidéo. Conserver ensemble trace du bus, paramètres du pilote et révision de la carte. |
+| **P2 ⏸ matériel** | **Acquittement des interruptions** | Dater les fronts des deux MFP et du SCC jusqu’au cycle IACK. Vérifier le bus ouvert du port d’index RTC et les valeurs des registres généraux du SCU à la mise sous tension. |
+
+Les conditions de reproduction et la provenance des mesures figurent dans le
+[guide TT](docs/TT_BRINGUP.md). Le manuel matériel, les fiches du NCR5380 et
+du RTC sont épinglés dans `tools/setup_silicon_refs.sh`.
+Les comparaisons avec Hatari indiquent la révision et les options
+`--cpu-exact` et `--compatible`. [Échelle des preuves](docs/REFERENCE_LADDER.md)
+
+### Références du projet
+
 - Ce qui est fait, par puce → [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md)
 - Titres déjà diagnostiqués (corrigés **ou** jugés fidèles) → [`docs/CASE_STUDIES.md`](docs/CASE_STUDIES.md)
 - Chronologie (tout ce qui a été retiré d'ici) → [`CHANGELOG.md`](CHANGELOG.md)
@@ -11,30 +36,6 @@
 - Logiciels étalons par sous-système → [`docs/TEST_SOFTWARE.md`](docs/TEST_SOFTWARE.md)
 - Contre quoi chaque verdict est vrai → [`docs/REFERENCE_LADDER.md`](docs/REFERENCE_LADDER.md)
 - Échange du cœur : porte et contrat → [`docs/CPU_SWAP_GATE.md`](docs/CPU_SWAP_GATE.md)
-
-## Le cap
-
-**Le meilleur émulateur d'Atari ST, STE et Mega STE — puis le TT et le Falcon.** La branche
-0.7.0 intègre le Moira officiel de Dirk W. Hoffmann en mode 68000. Les §§ 1 à 8 couvrent
-les validations du port et le travail par sous-système, dont le filet (§ 2) et le cœur
-libretro (§ 7). Le § 9 suit les questions ouvertes du 68000. Le § 10 prépare les machines
-TT et Falcon.
-
-Quatre exigences ne changent pas d'un temps à l'autre : **le silicium pour référence**
-(chaque affirmation porte son grade, [`CLAUDE.md`](CLAUDE.md) ; Hatari et MAME sont des
-témoins, jamais la cible), **la logithèque qui tourne comme sur la machine**, **un harnais
-dont chaque verdict dit son échelon**, **des paquets livrables sans surprise**.
-
-**État au 2026-11-10** : contrat logiciel Mega STE tenu et gardé (suite Q du diagnostic Field
-Service 12/12, grade C) ; les écarts que les fiches MFP, WD1772, ACIA et SCC suffisaient à
-trancher sont corrigés ; blitter, GLUE et lecture du faisceau confrontés aux RTL sur STE
-(§ 5) ; 27 parcours de jeu contre Hatari et la collection entière inchangée en A/B
-après les corrections du jour. Le banc fx68k donnait 34 accords sur 48 variantes.
-**Pas d'accès à un vrai ST** : les ⏸ matériel passent par les relevés de tiers, les
-documents primaires, les ROM et le RTL épinglé.
-
-**Port 0.7.0** : **banc fx68k : 37 variantes sur 48 en accord** cycle à cycle, bus errors
-et doubles fautes comprises (§ 9).
 
 ### Règles de tenue de ce fichier
 
@@ -62,19 +63,15 @@ et doubles fautes comprises (§ 9).
 
 ---
 
-## 1. 🎯 Plan de travail
+### Autres travaux du projet
 
-Le filet de validation sert à juger le port et les prochaines corrections de fidélité.
-
-| Lot | But | Items (titre → §) | Prio |
-|-----|-----|-------------------|------|
-| **0. Jalons de version** | Conserver les versions de référence de l’ancien cœur | **0.6.3** publiée le 2026-11-10 (`355b6c0`) ; **0.6.4** publiée le 2026-11-11 (`bf5d61f`) ; **0.6.5** publiée le 2026-11-13 (`b3ced823`) → § 7 | P1 |
-| **1. Filet** | Comparer la base et le candidat avec le même corpus | Porte élargie, Mega STE 16 MHz, banc fx68k étendu et sort des `.state` (refus explicite) : faits → § 2 | P1 |
-| **2. Silicium hors cœur** | Fermer ce que les sources déjà en main tranchent | restes MFP de la fiche et WS3 en attente de source, DMA disque relevé et reporté au § 9 → § 3 ; étalons `rtl` en cours de ligne, relevés de tiers, documents primaires → § 5 | P2 |
-| **3. Logithèque** | Plus aucun plantage que le vrai matériel n'aurait pas | TOS 2.06 UK jugé (course réelle de la ROM), parcours étendus (son, STE, parties longues) → § 4 | P2 |
-| **4. Livrable** | Ce qui sert l'utilisateur sans toucher à l'émulation | Pilotes EtherNEC, EWeb par le NAT → § 6-7 | P2 |
-| **5. TT et Falcon** | Progresser sur le TT expérimental et préparer le Falcon | Amorçage, fiches et oracles → § 10 | P2 |
-| **6. Cœur libretro** | Valider l’adaptateur et les usages du frontend | Contrôles du module, du netplay et de la reprise d’état → § 7, carte : [`docs/LIBRETRO.md`](docs/LIBRETRO.md) | P2 |
+| Domaine | Où reprendre |
+| --- | --- |
+| Validation du port Moira 0.7.0 et questions du 68000 | Filet de comparaison au § 2, mesures et budget temps réel au § 9 |
+| Fidélité ST, STE et Mega STE | Puces au § 3, logithèque au § 4, bancs et étalons au § 5 |
+| Extensions et livraison | Réseau et périphériques au § 6, paquets et validation libretro au § 7 |
+| Dette d’architecture | § 8 |
+| Suites du Falcon expérimental et travaux communs avec le TT | § 10 |
 
 ---
 
@@ -629,7 +626,8 @@ Remesurer le budget temps réel (`run_perfbench.py --budget`) et les points chau
 
 ### Questions du 68000
 
-Sur les 48 variantes du cœur nu, 11 restent en écart avec fx68k @ `0602ee46`. Les
+Le port 0.7.0 donne au banc fx68k : 37 variantes sur 48 en accord cycle à cycle.
+Les 11 écarts restants sont relevés sur fx68k @ `0602ee46`. Les
 captures RTL localisent les accès et leur date. Les mesures sur matériel et les
 documents primaires gouvernent la décision. Le microcode transcrit et fx68k
 partagent leurs sources. La chaîne MFP→IPL de NeoST ajoute ses propres délais.
@@ -671,27 +669,17 @@ partagent leurs sources. La chaîne MFP→IPL de NeoST ajoute ses propres délai
 
 ---
 
-## 10. 🚀 Le TT et le Falcon
+## 10. Suites du Falcon expérimental et travaux communs
 
-Le profil TT expérimental affiche le test mémoire de TOS 3.06 UK en TT-medium.
-Les ROM UK et DE atteignent le bureau GEM en ST basse sans disque. Le menu
-Desk répond à la souris sur la ROM UK. Une disquette avec `NEWDESK.INF`
-sélectionne le bureau TT-medium sur cette ROM. La recette et les relevés sont dans
-[le guide TT](docs/TT_BRINGUP.md).
+Le [guide Falcon](docs/FALCON_BRINGUP.md) fixe les configurations et les contrôles
+du profil utilisable. Les extensions ci-dessous viennent après la feuille de route TT.
 
-- **Amorçage et périphériques TT** · P2 ◐ — compléter la datation vidéo TT, les modes natifs restants,
-  le SCSI NCR5380 et les sauvegardes propres au profil. Confronter les cycles
-  de bus et les interruptions à des relevés matériels.
-- **Puces du Falcon** · P2 ⭘ — porter la carte mère, le DSP56001, le VIDEL,
-  le Crossbar et l’IDE. Fiches dans `tools/setup_silicon_refs.sh` et témoin
-  d’implémentation dans `extern/hatari/src/falcon`.
-- **Fiches et oracle, restes** · P3 ⏸ source — fait le 2026-11-11 : MC68030, DSP56001, NCR5380,
-  MC146818A, TT030 Hardware Reference Manual et deux éditions de la doc développeur Falcon épinglés
-  (`tools/setup_silicon_refs.sh`) ; oracle Hatari en TT et en Falcon jusqu'au bureau avec EmuTOS
-  512 Ko (`docs/HATARI_AUTOMATION.md`). Manquent la carte des registres du VIDEL et une fiche du
-  Crossbar (aucune publiée par Atari), et la norme ATA pour l'IDE. Fixer `--cpu-exact`/`--compatible`
-  avant toute référence TT/Falcon.
-- **Terrain dans le code** → A32 fait (2026-11-11 : `VideoGlue`, `VideoCounter` et le Shifter, le compteur lisant la Glue par `GlueView`). Reste l'interface de puce vidéo que liront les frontends au lieu de `Shifter&` (`docs/HYPOTHESES_ST.md` § 5) ; ce que le TT et le Falcon remettent en cause, chiffré par catégorie : [`docs/HYPOTHESES_ST.md`](docs/HYPOTHESES_ST.md) (le plus structurel : `ADDR_MASK` et la frontière de 4 Mo du `Bus`, l'horloge unique à 8 MHz de l'ordonnanceur, 124 tests de `MachineType`).
+- **Balayage VIDEL** · P2 ◐ — dater le compteur, le défilement fin et les changements de mode ou de palette pendant une ligne. Qualifier la sortie monochrome et les banques de palette sur matériel.
+- **DSP56001 et Crossbar** · P2 ⭘ — exécuter le code chargé par le TOS, vérifier les transferts entre le 68030 et le DSP puis le routage et les transferts audio.
+- **Stockage Falcon** · P2 ⭘ — implémenter les transferts IDE et SCSI et valider la lecture et l’écriture sur image. Réutiliser les éléments du NCR5380 vérifiés sur TT lorsque le câblage le permet.
+- **Horloge et sauvegardes Falcon** · P2 ⭘ — compléter les interruptions et alarmes Dallas puis intégrer les périphériques Falcon à la sauvegarde d’état.
+- **Fiches Falcon** · P3 ⏸ source — compléter la carte des registres du VIDEL, les sources sur le Crossbar et la norme ATA. Les documents déjà archivés sont listés dans `tools/setup_silicon_refs.sh`.
+- **Interface vidéo commune** · P2 ⭘ — découpler les frontends de `Shifter&` lorsqu’un mode TT exige une information que l’interface actuelle ne fournit pas. [Hypothèses ST](docs/HYPOTHESES_ST.md)
 - **Suite AERA de yaary.music** · P2 ⏸ Falcon — <https://yaary.music/software/atari-st/>.
   Dix programmes GEM en C, sous GPL v2 : EWeb, EMail, ECal, EContact, EFTP, EPDF, EPlay,
   EHypView, EUpdate, ClaudeST. Sur Falcon, EWeb fait son TLS 1.2 et ses JPEG **sur le DSP**,

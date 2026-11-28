@@ -1,35 +1,55 @@
 # Community 300
 
-> 11 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **Validation sur matériel réel — registre par cible** (11 connections) — `docs/HW_VALIDATION.md`
-- **Ce qui se vérifie STATIQUEMENT, sans la cible (2026-09-01)** (2 connections) — `docs/HW_VALIDATION.md`
-- **Raspberry Pi (borne) — ⭘ aucun budget temps réel mesuré** (2 connections) — `docs/HW_VALIDATION.md`
-- **Android arm64 — ◐ émulateur arm64 API 36, jamais posé sur un appareil** (1 connections) — `docs/HW_VALIDATION.md`
-- **La mesure de débit : `--budget`** (1 connections) — `docs/HW_VALIDATION.md`
-- **Le protocole d'une passe** (1 connections) — `docs/HW_VALIDATION.md`
-- **⚠ Le trou structurel que cette passe a mis au jour** (1 connections) — `docs/HW_VALIDATION.md`
-- **Linux x86_64 — ⭘ non consigné** (1 connections) — `docs/HW_VALIDATION.md`
-- **Pas 1 et 2 — passés sur les HUIT paquets (2026-09-01)** (1 connections) — `docs/HW_VALIDATION.md`
-- **Pourquoi ce fichier** (1 connections) — `docs/HW_VALIDATION.md`
-- **Windows x64 — ⭘ jamais lancé hors CI** (1 connections) — `docs/HW_VALIDATION.md`
+- **MidiInHost.cpp** (28 connections) — `src/audio/MidiInHost.cpp`
+- **.setDevices()** (12 connections) — `src/audio/MidiInHost.hpp`
+- **.sources()** (9 connections) — `src/audio/MidiInHost.hpp`
+- **InBuffer** (5 connections) — `src/audio/MidiInHost.cpp`
+- **.openNames()** (5 connections) — `src/audio/MidiInHost.hpp`
+- **.readerLoop()** (5 connections) — `src/audio/MidiInHost.hpp`
+- **displayName()** (5 connections) — `src/audio/MidiInHost.cpp`
+- **uniqueId()** (5 connections) — `src/audio/MidiInHost.cpp`
+- **.openEndpoints()** (4 connections) — `src/audio/MidiInHost.hpp`
+- **.closeBackend()** (4 connections) — `src/audio/MidiInHost.hpp`
+- **.available()** (3 connections) — `src/audio/MidiInHost.hpp`
+- **.close()** (3 connections) — `src/audio/MidiInHost.hpp`
+- **string** (3 connections)
+- **data** (3 connections) — `src/audio/MidiInHost.cpp`
+- **MIDIPacketList** (2 connections) — `src/audio/MidiInHost.hpp`
+- **.tryPop()** (2 connections) — `src/audio/MidiInHost.hpp`
+- **.MidiInHost()** (2 connections) — `src/audio/MidiInHost.hpp`
+- **MidiInHost::coreMidiRead()** (2 connections) — `src/audio/MidiInHost.cpp`
+- **MIDIObjectRef** (2 connections)
+- **coremidi** (2 connections)
+- **MIDIHDR** (1 connections)
+- **hdr** (1 connections) — `src/audio/MidiInHost.cpp`
 
 ## Relationships
 
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 138](Community_138.md) (1 shared connections)
+- [Community 220](Community_220.md) (10 shared connections)
+- [Community 102](Community_102.md) (7 shared connections)
+- [Community 434](Community_434.md) (7 shared connections)
+- [Community 366](Community_366.md) (6 shared connections)
+- [Community 4](Community_4.md) (4 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 171](Community_171.md) (1 shared connections)
+- [Community 185](Community_185.md) (1 shared connections)
+- [Community 449](Community_449.md) (1 shared connections)
+- [Community 126](Community_126.md) (1 shared connections)
+- [Community 207](Community_207.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HW_VALIDATION.md`
+- `src/audio/MidiInHost.cpp`
+- `src/audio/MidiInHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 67 (91%)
+- INFERRED: 7 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

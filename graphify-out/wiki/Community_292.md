@@ -1,37 +1,44 @@
 # Community 292
 
-> 12 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **check_hog_park.py** (10 connections) — `tools/check_hog_park.py`
-- **hog_prg()** (8 connections) — `tools/check_hog_park.py`
-- **main()** (7 connections) — `tools/check_hog_park.py`
-- **run()** (5 connections) — `tools/check_hog_park.py`
-- **hashes()** (2 connections) — `tools/check_hog_park.py`
-- **Path** (2 connections)
-- **mvb()** (1 connections) — `tools/check_hog_park.py`
-- **mvl()** (1 connections) — `tools/check_hog_park.py`
-- **mvw()** (1 connections) — `tools/check_hog_park.py`
-- **check()** (1 connections) — `tools/check_hog_park.py`
-- **CompletedProcess** (1 connections)
-- **PRG superviseur : blit HOG xcount×ycount mots, puis compteur en $600.** (1 connections) — `tools/check_hog_park.py`
+- **FpuFrameType** (9 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **FPU.h** (9 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **FPUModel** (7 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **.stateFrameSize()** (6 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **.typeOfFrame()** (5 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **.computeFormatWord()** (5 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **u32** (5 connections)
+- **.setModel()** (3 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **.getModel()** (2 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **BUSY** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **IDLE** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **NULL_FRAME** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **UNIMP** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **M68040** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **M68881** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **M68882** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
 
 ## Relationships
 
-- [Community 100](Community_100.md) (6 shared connections)
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 582](Community_582.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
+- [Community 63](Community_63.md) (13 shared connections)
+- [Community 183](Community_183.md) (2 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
+- [Community 57](Community_57.md) (1 shared connections)
+- [Community 149](Community_149.md) (1 shared connections)
+- [Community 492](Community_492.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_hog_park.py`
+- `extern/moira/Moira/FPU/FPU.h`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 37 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

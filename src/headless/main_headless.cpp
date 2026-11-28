@@ -50,6 +50,8 @@
 #include "core/EmuFiber.hpp"
 #include "core/Rewind.hpp"
 #include "util/HostPath.hpp"   // chemins hôte : UNE définition d'« absolu »
+#include "util/ArchiveDisks.hpp"
+#include "util/ConfigPath.hpp"
 #include "gui/AppConfig.hpp"   // neost.cfg : UNE définition du rognage de ligne
 #include "net/NetBackend.hpp"
 #include "net/NatBackend.hpp"
@@ -57,6 +59,7 @@
 #ifdef NEOST_WITH_NET
 #include "net/HayesModem.hpp"
 #include "net/MidiRing.hpp"
+#include "headless/TtLan.hpp"
 #endif
 #include "core/Tracer.hpp"
 #include "io/CartridgeKey.hpp"
@@ -99,12 +102,13 @@ void usage() {
         "  --save-state-test DETERMINISM self-test: run --frames → save → load → re-run,\n"
         "                    the re-serialized state AND the screen must match, then exits\n"
         "  --cpu CORE        68000 core: moira (the only one, cycle-exact)\n"
-        "  --machine TYPE    profile: st, megast, ste (default), megaste, tt (experimental)\n"
-        "  --mono            monochrome monitor (high resolution)\n"
+        "  --machine TYPE    profile: st, megast, ste (default), megaste, tt or falcon (experimental)\n"
+        "  --mono            monochrome monitor (TT: 1280x960 ECL)\n"
         "  --fpu             populate the Mega STE MC68881 socket ($FFFA40, functional\n"
         "                    emulation — absent by default: Hatari-faithful \"not found\")\n"
         "  --tt-ram SIZE     TT fast RAM: 0 (default), 4m or 16m\n"
-        "  --mem SIZE        ST-RAM: 256k, 512k (default), 1m, 2m, 2176k, 2560k, 4m\n"
+        "  --tt-floppy TYPE  TT floppy hardware: hd (default, AJAX) or dd\n"
+        "  --mem SIZE        ST-RAM: 256k, 512k (default), 1m, 2m, 2176k, 2560k, 4m, 10m (TT), 14m (Falcon)\n"
         "  --walk-mouse      after --frames, inject a mouse move + click (diagnostic)\n"
         "  --keys STR        after --frames, type STR on the keyboard (4 frames per char),\n"
         "                    then run --frames more (e.g. diag menus). Every end-of-run\n"
@@ -184,6 +188,10 @@ void usage() {
         "                    (Cconout, Cconws, Fwrite to handle 1, Bconout to CON) into\n"
         "                    FILE, like Hatari's --tos none console; calls from ROM ignored\n"
         "  --printer FILE    Centronics printer: capture the printed bytes into FILE\n"
+#ifdef NEOST_WITH_NET
+        "  --tt-lan LOCAL PEER  connect TT SDLC over UDP loopback ports LOCAL and PEER\n"
+#endif
+        "  --scsi IMG        TT SCSI raw disk image (target 0)\n"
         "  --acsi IMG        ACSI hard disk image (target 0): TOS reads the partition\n"
         "                    table and mounts C:/D:… (alias --hd; port of hdc.c)\n"
         "  --modem           Hayes modem on the MFP USART: AT commands bridge the\n"
@@ -1555,6 +1563,7 @@ int main(int argc, char** argv) {
     // reste vide sans échec. Ses écritures restent en RAM (fichier suivi par git) ;
     // --no-disk laisse le lecteur vide.
     std::string diskPath = "disks/diskA.st";
+    std::string configFile;
     bool        diskRequested = false;   // --disk explicite (ou neost.cfg) : son absence est alors fatale
     std::string diskBPath;                       // lecteur B (optionnel, --diskb)
     bool        driveB     = true;    // --drive-b off : lecteur B débranché (_nflops = 1)
@@ -1572,6 +1581,8 @@ int main(int argc, char** argv) {
     std::string printerPath;                     // --printer FILE : capture Centronics (port parallèle)
     std::string gemdosDir;                       // --gemdos DIR : disque dur GEMDOS (dossier hôte)
     bool        gemdosRo = false;                // --gemdos-ro : lecteur GEMDOS protégé en écriture
+    std::string configuredScsi;                 // image mémorisée pour le profil TT
+    std::string scsiImg;                         // --scsi IMG : image SCSI TT
     std::string acsiImg;                         // --acsi IMG : image disque dur ACSI (cible 0)
     bool        modemFlag      = false;          // --modem : modem Hayes sur l'USART
     bool        ethernecFlag   = false;          // --ethernec : NE2000 port cartouche
@@ -1585,6 +1596,7 @@ int main(int argc, char** argv) {
     bool        ultrasatan     = false;          // --ultrasatan : interface SD sur le bus ACSI
     int         ultrasatanId   = 0;              // --ultrasatan-id N : première cible (0-6)
     std::string sd1Img, sd2Img;                  // --sd1/--sd2 IMG : images des slots SD
+    int ttLanLocal = 0, ttLanPeer = 0;           // --tt-lan LOCAL PEER
     std::string midiNetPeer;                     // --midi-net host:port[:listen] : anneau MIDI UDP
     std::string dongleModel;                     // --dongle cubase2|cubase3|auto
     std::vector<std::pair<std::string, std::string>> plugs;   // --plug PORT=DEV / --adapter DEV
@@ -1714,9 +1726,13 @@ int main(int argc, char** argv) {
     std::string dumpPath;
     CpuCore     cpuCore    = CpuCore::Moira;   // seul cœur disponible (cycle-exact)
     MachineType machType   = MachineType::Ste;
+    std::string falconNvram, ttNvram;
     std::size_t ramBytes   = 512u * 1024u;
     bool        ramSpecified = false;
     std::size_t ttRamBytes = 0;
+    bool ttFloppySpecified = false;
+    bool ttHdFloppy = true;
+    bool ttRamFromCfg = false;
     bool        fpuPresent = false;     // --fpu : MC68881 Mega STE (cf. Fpu.hpp)
 
     for (int i = 1; i < argc; ++i) {
@@ -1786,6 +1802,7 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--printer"))    printerPath = next(a);
         else if (!std::strcmp(a, "--console-log")) consoleLogPath = next(a);
         else if (!std::strcmp(a, "--auto"))       autoStart = next(a);
+        else if (!std::strcmp(a, "--scsi")) scsiImg = next(a);
         else if (!std::strcmp(a, "--acsi") || !std::strcmp(a, "--hd")) acsiImg = next(a);
         else if (!std::strcmp(a, "--modem"))           modemFlag = true;
         else if (!std::strcmp(a, "--ethernec"))        ethernecFlag = true;
@@ -1846,6 +1863,10 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--key-replay")) keyReplayPath = next(a);
         else if (!std::strcmp(a, "--button-at")) buttonAtFrame = argFrame(a, next(a));
         else if (!std::strcmp(a, "--azerty"))   g_azerty = true;
+        else if (!std::strcmp(a, "--tt-lan")) {
+            ttLanLocal = int(argInt(a, next(a), 1, 65535));
+            ttLanPeer = int(argInt(a, next(a), 1, 65535));
+        }
         else if (!std::strcmp(a, "--midi-net")) {
             // "host:port" ou "host:port:listen" (le port d'écoute par défaut est 6820).
             std::string s = next(a);
@@ -2080,6 +2101,7 @@ int main(int argc, char** argv) {
             // tous les paquets Windows (issue #37). Même remarque pour le séparateur :
             // un neost.cfg écrit sous Windows contient des « \\ ».
             const std::string cfgp = neost::hostpath::normalizeSeparators(p);
+            configFile = cfgp;
             const std::size_t slash = cfgp.find_last_of(neost::hostpath::SEP);
             const std::string cfgDir = (slash == std::string::npos) ? "" : cfgp.substr(0, slash);
             auto resolve = [&](std::string s) -> std::string {
@@ -2109,6 +2131,7 @@ int main(int argc, char** argv) {
             // défauts Config et headless coïncident (false), et le GUI écrit toutes
             // les clés de toute façon (writeConfigKeys full=true).
             fc.machine.clear(); fc.mem.clear(); fc.cpu.clear(); fc.quartz.clear();
+            fc.ttRamMiB = -1;
             std::string ln;
             while (std::getline(cf, ln))
                 neost::appconfig::parseConfigLine(fc, std::move(ln));
@@ -2118,7 +2141,8 @@ int main(int argc, char** argv) {
             if (!fc.cart.empty())   cartPath  = resolve(fc.cart);
             if (!fc.gemdos.empty()) gemdosDir = resolve(fc.gemdos);
             if (fc.gemdosRo)        gemdosRo = true;
-            if (!fc.acsi.empty())   acsiImg   = resolve(fc.acsi);
+            if (!fc.acsi.empty())   acsiImg = resolve(fc.acsi);
+            if (!fc.scsi.empty()) { configuredScsi = resolve(fc.scsi); scsiImg.clear(); }
             modemFlag    = fc.modem;
             ethernecFlag = fc.ethernec;
             netusbeeFlag = fc.netusbee;
@@ -2134,6 +2158,10 @@ int main(int argc, char** argv) {
             netAllowDomains = fc.netAllowDomains;
             if (!fc.machine.empty()) machType = parseMachine(fc.machine.c_str());
             if (!fc.mem.empty()) { ramBytes = parseRamBytes(fc.mem); ramSpecified = true; }
+            if (fc.ttRamMiB >= 0) ttRamBytes = std::size_t(fc.ttRamMiB) << 20;
+            ttRamFromCfg = true;
+            falconNvram = fc.falconNvram;
+            ttNvram = fc.ttNvram;
             if (!fc.cpu.empty())     cpuCore  = Cpu68k::parseCore(fc.cpu.c_str());
             if (!fc.quartz.empty())  quartzSpec = fc.quartz;
             machineMono  = fc.mono;
@@ -2181,8 +2209,8 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--machine")) {
             const char* v = next(a);
             if (std::strcmp(v, "st") && std::strcmp(v, "megast") && std::strcmp(v, "ste")
-                && std::strcmp(v, "megaste") && std::strcmp(v, "tt"))
-                badArg(a, v, "st, megast, ste, megaste or tt");
+                && std::strcmp(v, "megaste") && std::strcmp(v, "tt") && std::strcmp(v, "falcon"))
+                badArg(a, v, "st, megast, ste, megaste, tt or falcon");
             machType = parseMachine(v);
         }
         else if (!std::strcmp(a, "--fpu"))        fpuPresent = true;
@@ -2191,14 +2219,22 @@ int main(int argc, char** argv) {
             ramSpecified = true;
             ramBytes = parseRamBytes(v);
             if (std::strcmp(ramLabel(ramBytes), v) && std::strcmp(v, "2.5m"))
-                badArg(a, v, "256k, 512k, 1m, 2m, 2176k, 2560k or 4m");
+                badArg(a, v, "256k, 512k, 1m, 2m, 2176k, 2560k, 4m, 10m (TT) or 14m (Falcon)");
         }
         else if (!std::strcmp(a, "--tt-ram")) {
             const char* v = next(a);
+            ttRamFromCfg = false;
             if (!std::strcmp(v, "0")) ttRamBytes = 0;
             else if (!std::strcmp(v, "4m")) ttRamBytes = 4u << 20;
             else if (!std::strcmp(v, "16m")) ttRamBytes = 16u << 20;
             else badArg(a, v, "0, 4m or 16m");
+        }
+        else if (!std::strcmp(a, "--tt-floppy")) {
+            const char* v = next(a);
+            ttFloppySpecified = true;
+            if (!std::strcmp(v, "hd")) ttHdFloppy = true;
+            else if (!std::strcmp(v, "dd")) ttHdFloppy = false;
+            else badArg(a, v, "hd or dd");
         }
         else if (!std::strcmp(a, "--until-pc"))   { untilPc = argHex(a, next(a)); haveUntil = true; }
         else if (!std::strcmp(a, "--break"))      breakAddrs.push_back(argHex(a, next(a)));
@@ -2265,8 +2301,8 @@ int main(int argc, char** argv) {
         // --frames — en serveur elles étaient annoncées puis jamais servies (file UDP
         // jamais drainée, mesuré). Et elles cassent le déterminisme que le serveur
         // vend (docs/OPENDST.md § 1) : refus, pas avertissement.
-        if (modemFlag || !midiNetPeer.empty() || ethernecFlag || netusbeeFlag || slirpFlag) {
-            std::fprintf(stderr, "[server] --modem/--midi-net/--ethernec/--netusbee/--nat are "
+        if (modemFlag || !midiNetPeer.empty() || ethernecFlag || netusbeeFlag || slirpFlag || ttLanLocal) {
+            std::fprintf(stderr, "[server] --modem/--midi-net/--ethernec/--netusbee/--nat/--tt-lan are "
                                  "not supported in server mode: their host pumps only run in the "
                                  "--frames loop, and they break determinism\n");
             return 2;
@@ -2331,22 +2367,48 @@ int main(int argc, char** argv) {
         return 2;
     }
     neost::pacing::setQuartzGlobal(quartz);
-    if (machType == MachineType::Tt) {
-        if (stateHashEvery || archHashEvery || rewindTest || saveStateTest ||
-            !saveStatePath.empty() || !loadStatePath.empty()) {
-            std::fprintf(stderr, "[headless] TT save states, rewind and state hashes are not supported yet\n");
+    if (machineHas68030(machType)) {
+        if (machType == MachineType::Falcon && (stateHashEvery || archHashEvery || rewindTest || saveStateTest ||
+            !saveStatePath.empty() || !loadStatePath.empty())) {
+            std::fprintf(stderr, "[headless] %s save states, rewind and state hashes are not supported yet\n", machineName(machType));
             return 2;
         }
         if (!ramSpecified) ramBytes = 4u << 20;
-        if (ramBytes != (2u << 20) && ramBytes != (4u << 20)) {
-            std::fprintf(stderr, "[headless] TT ST-RAM: use --mem 2m or 4m\n");
-            return 2;
-        }
-    } else if (ttRamBytes) {
+    }
+    if (ramBytes != machineRamBytes(machType, ramBytes)) {
+        std::fprintf(stderr, "[headless] Invalid ST-RAM size for %s: %s\n", machineName(machType), ramLabel(ramBytes));
+        return 2;
+    }
+    if (ttLanLocal && (machType != MachineType::Tt || ttLanLocal == ttLanPeer || saveStateTest || rewindTest)) {
+        std::fprintf(stderr, "[headless] --tt-lan requires a TT, distinct ports and the normal frame loop\n");
+        return 2;
+    }
+#ifndef NEOST_WITH_NET
+    if (ttLanLocal) {
+        std::fprintf(stderr, "[headless] --tt-lan: networking is disabled in this build\n");
+        return 2;
+    }
+#endif
+    if (ttRamFromCfg && machType != MachineType::Tt) ttRamBytes = 0;
+    if (ttRamBytes && machType != MachineType::Tt) {
         std::fprintf(stderr, "[headless] --tt-ram requires --machine tt\n");
         return 2;
     }
+    if (ttFloppySpecified && machType != MachineType::Tt) {
+        std::fprintf(stderr, "[headless] --tt-floppy requires --machine tt\n");
+        return 2;
+    }
     Machine machine(ramBytes, cpuCore, machType);
+    machine.bus.setTtHdFloppy(ttHdFloppy);
+    if (machType == MachineType::Tt && !ttNvram.empty() &&
+        !machine.bus.ttRtc().loadBatteryImage(ttNvram)) {
+        std::fprintf(stderr, "[headless] Invalid tt_nvram image in configuration\n");
+    }
+    if (machType == MachineType::Falcon && !falconNvram.empty() &&
+        !machine.bus.falconNvram().loadBatteryImage(falconNvram)) {
+        std::fprintf(stderr, "[headless] Invalid falcon_nvram image in configuration\n");
+        return 2;
+    }
     if (ttRamBytes && !machine.setTtRamSize(ttRamBytes)) return 2;
     const int mfpPhase = Machine::mfpPhaseForSeed(mfpPhaseSeed);
     machine.setClocks(quartz, mfpPhase);
@@ -2378,6 +2440,8 @@ int main(int argc, char** argv) {
                  Cpu68k::coreName(machine.cpu.core()), machineName(machType), ramLabel(ramBytes));
     if (machType == MachineType::Tt)
         std::fprintf(stderr, "[headless] TT030: MC68030 + MC68882, %zu MiB TT-RAM (experimental)\n", ttRamBytes >> 20);
+    if (machType == MachineType::Falcon)
+        std::fprintf(stderr, "[headless] Falcon030: MC68030, 16-bit data bus, no FPU (experimental)\n");
     if (!machine.loadTos(romPath)) {
         std::fprintf(stderr, "[headless] cannot load %s\n", romPath.c_str());
         return 1;
@@ -2399,7 +2463,27 @@ int main(int argc, char** argv) {
         std::fprintf(stderr, "[headless] drive A: empty (default %s not found)\n", diskPath.c_str());
         diskPath.clear();
     }
-    const bool diskAOk = diskPath.empty() || machine.loadDisk(diskPath);   // lecteur A (optionnel)
+    // Le cache voisin de neost.cfg contient aussi les sauvegardes écrites
+    // dans les disquettes extraites par le GUI. Le ZIP reste le support source.
+    auto mountFloppy = [&](int drive, const std::string& path) {
+        namespace ar = neost::archive;
+        namespace fs = std::filesystem;
+        if (!ar::isArchiveName(path)) return machine.fdc.loadImage(path, drive);
+        if (configFile.empty()) {
+            const auto exeDir = fs::path(neost::hostpath::makeAbsolute(argv[0])).parent_path();
+            configFile = neost::cfgpath::resolve(exeDir.string(), neost::cfgpath::systemProbe());
+        }
+        const auto cache = fs::path(configFile).parent_path() / "archives";
+        const auto dir = ar::unpackDirFor(path, cache.string());
+        std::vector<std::string> images;
+        std::string error = "cannot read the archive";
+        if (dir.empty() || !ar::unpackFloppies(path, dir, images, &error)) {
+            std::fprintf(stderr, "[headless] %s: %s\n", path.c_str(), error.c_str());
+            return false;
+        }
+        return machine.fdc.loadImage(images.front(), drive);
+    };
+    const bool diskAOk = diskPath.empty() || mountFloppy(0, diskPath);
     // La disquette par défaut est suivie par git (issue #38 : écrasée par un test
     // d'écriture et livrée illisible) : ses écritures restent en RAM, l'invité n'y voit
     // aucune différence. Une disquette NOMMÉE (--disk) garde le write-through.
@@ -2407,7 +2491,7 @@ int main(int argc, char** argv) {
         machine.fdc.setDiskHostWriteBack(0, false);
         std::fprintf(stderr, "[headless] drive A: default %s, writes stay in RAM\n", diskPath.c_str());
     }
-    const bool diskBOk = diskBPath.empty() || machine.loadDiskB(diskBPath);
+    const bool diskBOk = diskBPath.empty() || mountFloppy(1, diskBPath);
     // Un média DEMANDÉ et introuvable fait échouer le run dans TOUS les modes : sinon la
     // machine démarrait sans lui et rendait une capture « valide », code 0 — faux vert
     // pour tout outil qui ne vérifie pas le fichier avant de lancer.
@@ -2471,6 +2555,19 @@ int main(int argc, char** argv) {
         else {
             std::fprintf(stderr, "[headless] cannot open %s for the printer\n", printerPath.c_str());
             outFail = true;
+        }
+    }
+    if (machine.machineType() == MachineType::Tt && scsiImg.empty()) scsiImg = configuredScsi;
+    if (!scsiImg.empty()) {
+        if (machine.bus.machine != MachineType::Tt) {
+            std::fprintf(stderr, "[headless] --scsi requires --machine tt\n");
+            outFail = true;
+        } else if (!machine.bus.ttScsi.mount(scsiImg)) {
+            std::fprintf(stderr, "[headless] --scsi: cannot mount %s on TT SCSI target 0\n", scsiImg.c_str());
+            outFail = true;
+        } else {
+            std::fprintf(stderr, "[headless] TT SCSI: %d partition(s) detected\n",
+                         machine.bus.ttScsi.partitionCount());
         }
     }
     // Disque dur ACSI (--acsi/--hd) : le TOS détecte le périphérique, lit la table de
@@ -2660,6 +2757,15 @@ int main(int argc, char** argv) {
 
     }
 #ifdef NEOST_WITH_NET
+    TtLan ttLan(machine.scc);
+    if (ttLanLocal) {
+        if (!ttLan.open(ttLanLocal, ttLanPeer)) {
+            std::fprintf(stderr, "[headless] --tt-lan: cannot bind local UDP port %d\n", ttLanLocal);
+            return 2;
+        }
+        std::fprintf(stderr, "[headless] TT LAN: UDP 127.0.0.1:%d <-> 127.0.0.1:%d\n",
+                     ttLanLocal, ttLanPeer);
+    }
     std::unique_ptr<MidiRing> midiRing;
     // Détruit avant midiRing : aucun callback de la machine ne doit conserver
     // l'adresse de l'anneau une fois son socket et son tampon libérés.
@@ -2807,6 +2913,8 @@ int main(int argc, char** argv) {
         // repart d'un boot à froid et rend un vert silencieux sur la mauvaise scène.
         if (!machine.loadStateFile(loadStatePath)) {
             std::fprintf(stderr, "[headless] FAILED to restore state %s\n", loadStatePath.c_str());
+            if (!machine.lastStateError().empty())
+                std::fprintf(stderr, "[headless] reason: %s\n", machine.lastStateError().c_str());
             outFail = true;
         } else {
             std::fprintf(stderr, "[headless] state restored from %s\n", loadStatePath.c_str());
@@ -2924,9 +3032,8 @@ int main(int argc, char** argv) {
         const uint64_t hR = screenHash();
         const bool stateEq = (stD == stR), screenEq = (hD == hR);
         if (!stateEq) {
-            // Démarre APRÈS l'en-tête (17 o) : le CRC du payload (offset 13) diverge
-            // dès que le payload diverge et masquerait l'offset du champ fautif.
-            size_t off = 17; const size_t m = std::min(stD.size(), stR.size());
+            // Le CRC d’en-tête diverge dès que le payload diverge.
+            size_t off = Machine::kStateHeaderSize; const size_t m = std::min(stD.size(), stR.size());
             while (off < m && stD[off] == stR[off]) ++off;
             std::fprintf(stderr, "[save-state-det] STATE DIVERGENCE @ offset %zu / %zu "
                          "(dir[%zu]=%02X res=%02X)\n", off, stD.size(), off,
@@ -2976,6 +3083,7 @@ int main(int argc, char** argv) {
                                  "--shot-every, --dump-at, --probe-every): use the "
                                  "shot/save/observe commands\n");
         server::Options so;
+        so.mountFloppy = mountFloppy;
         so.probes = probeSet;
         so.slots  = serverSlots;
         // Les médias (disk=, diskb=) sont composés par le serveur À CHAQUE « hello » :
@@ -3001,6 +3109,8 @@ int main(int argc, char** argv) {
                       + " cart=" + orDash(gemdosDir.empty() && autoStart.empty() ? cartPath : std::string())
                       + " gemdos=" + orDash(gemdosDir)
                       + " acsi=" + orDash(acsiImg)
+                      + (machType == MachineType::Tt ? " scsi=" + orDash(scsiImg) : std::string())
+                      + (machType == MachineType::Tt ? (ttHdFloppy ? " ttfloppy=hd" : " ttfloppy=dd") : "")
                       + " fdcseed=" + (haveFdcSeed ? std::to_string(fdcSeed) : std::string("-"))
                       + " quartz=" + neost::pacing::quartzInfo(neost::pacing::quartz()).name
                       + " mfpphase=" + std::to_string(machine.mfp.clockPhase64())
@@ -3106,6 +3216,9 @@ int main(int argc, char** argv) {
     // Une trame des séquences post-boucle, avec les mêmes instruments que la boucle :
     // sonde avant, puis empreintes, son et capture périodique après.
     auto extraFrame = [&]() {
+#ifdef NEOST_WITH_NET
+        if (ttLanLocal) { ttLan.poll(); machine.cpu.updateIpl(); }
+#endif
         if (probeEvery > 0 && (framesRun % probeEvery) == 0)
             observe::emitProbeLine(framesRun, machine, probeSet);
         machine.runFrame();
@@ -3141,9 +3254,10 @@ int main(int argc, char** argv) {
         if (machine.ne2000.enabled()) machine.ne2000.poll();   // trames RX → anneau
 #ifdef NEOST_WITH_NET
         if (midiRing) midiRing->poll([](uint8_t) { return false; });
+        if (ttLanLocal) { ttLan.poll(); machine.cpu.updateIpl(); }
 #endif
         for (const auto& [df, dp] : diskAtList)
-            if (frame == df && !machine.loadDisk(dp)) {
+            if (frame == df && !mountFloppy(0, dp)) {
                 std::fprintf(stderr, "[headless] --disk-at: cannot load %s\n", dp.c_str());
                 outFail = true;
             }

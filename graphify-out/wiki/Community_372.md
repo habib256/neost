@@ -1,24 +1,41 @@
 # Community 372
 
-> 2 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **A11 — l'oracle Hatari entre en CI, et sa première exécution trouve deux références non re-dérivables (2026-09-01)** (2 connections) — `CHANGELOG.md`
-- **Ce que la première exécution a trouvé** (1 connections) — `CHANGELOG.md`
+- **libretro_frontend.py** (13 connections) — `tools/libretro_frontend.py`
+- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
+- **.load()** (4 connections) — `tools/libretro_frontend.py`
+- **AvInfo** (2 connections) — `tools/libretro_frontend.py`
+- **Game** (2 connections) — `tools/libretro_frontend.py`
+- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
+- **SystemInfo** (2 connections) — `tools/libretro_frontend.py`
+- **.info()** (2 connections) — `tools/libretro_frontend.py`
+- **DiskControlExt** (1 connections) — `tools/libretro_frontend.py`
+- **Geometry** (1 connections) — `tools/libretro_frontend.py`
+- **Timing** (1 connections) — `tools/libretro_frontend.py`
+- **Variable** (1 connections) — `tools/libretro_frontend.py`
+- **midi_flush()** (1 connections) — `tools/libretro_frontend.py`
+- **midi_read()** (1 connections) — `tools/libretro_frontend.py`
+- **midi_write()** (1 connections) — `tools/libretro_frontend.py`
+- **Frontend libretro minimal, sans fenêtre, pour éprouver neost_libretro. Charge…** (1 connections) — `tools/libretro_frontend.py`
+- **ctypes** (1 connections)
 
 ## Relationships
 
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 200](Community_200.md) (5 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
+- `tools/libretro_frontend.py`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 20 (83%)
+- INFERRED: 4 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

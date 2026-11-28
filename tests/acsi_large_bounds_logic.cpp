@@ -119,8 +119,7 @@ int testAcsiLargeBounds() {
             check.equal("LBA hors image rejeté", acsi.status(), 2);
             check.equal("sense LBA INVADDR", sense(acsi), 0x21);
             command(acsi, true, write, 0, 0);
-            // Politique historique conservée : READ10 zéro réussit, WRITE10 zéro échoue.
-            check.equal("count10 zéro inchangé", acsi.status(), write ? 2 : 0);
+            check.equal("READ/WRITE(10) zéro bloc réussi", acsi.status(), 0);
             check.equal("count10 zéro sans données", acsi.dataLen(), 0);
             if (sectors == largeSectors) {
                 command(acsi, false, write, 0, 0);

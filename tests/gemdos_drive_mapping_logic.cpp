@@ -179,6 +179,36 @@ int testGemdosDriveMapping() {
         check.equal("Machine reset après retrait câble C", machine->gemdos.driveMask(), 1u << 2);
     }
     {
+        const auto writeImage = [&](const char* name, int partitions) {
+            const fs::path path = root / name;
+            std::vector<uint8_t> image(512, 0);
+            image[510] = 0x55;
+            image[511] = 0xAA;
+            for (int i = 0; i < partitions; ++i) image[0x1BE + 16 * i + 4] = 6;
+            std::ofstream disk(path, std::ios::binary);
+            disk.write(reinterpret_cast<const char*>(image.data()), image.size());
+            return path.string();
+        };
+        auto tt = std::make_unique<Machine>(2u << 20, CpuCore::Moira, MachineType::Tt);
+        tt->bus.rom.assign(512u << 10, 0);
+        tt->bus.romBase = 0xE00000;
+        const uint8_t vectors[] = {0, 1, 0, 0, 0, 0xE0, 0, 8, 0x60, 0xFE};
+        std::copy(std::begin(vectors), std::end(vectors), tt->bus.rom.begin());
+        check.equal("TT monte un dossier hôte avant les images", tt->gemdos.setDirectory(simple.string()), true);
+        check.equal("TT monte ACSI avec une partition", tt->fdc.mountAcsi(writeImage("tt-acsi.img", 1)), true);
+        check.equal("TT monte SCSI avec deux partitions", tt->bus.ttScsi.mount(writeImage("tt-scsi.img", 2)), true);
+        check.equal("TT refuse le remplacement par une image SCSI absente",
+                    tt->bus.ttScsi.mount((root / "absent.scsi").string()), false);
+        tt->reset();
+        check.equal("TT réserve C à E pour ACSI + SCSI", tt->gemdos.driveMask(), 1u << 5);
+        tt->fdc.unmountAcsi();
+        tt->reset();
+        check.equal("TT réserve C et D pour SCSI seul", tt->gemdos.driveMask(), 1u << 4);
+        tt->bus.ttScsi.unmount();
+        tt->reset();
+        check.equal("TT remappe le dossier sur C après retrait SCSI", tt->gemdos.driveMask(), 1u << 2);
+    }
+    {
         Rig rig;
         rig.partitions = 24;
         check.equal("multilettres explicites", rig.gemdos.setDirectory(multi.string()), true);

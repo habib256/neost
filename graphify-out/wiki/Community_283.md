@@ -1,37 +1,59 @@
 # Community 283
 
-> 13 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **InterruptRig** (10 connections) — `tests/scc_mie_ius_logic.cpp`
-- **testSccMieIus()** (10 connections) — `tests/scc_mie_ius_logic.cpp`
-- **scc_mie_ius_logic.cpp** (6 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.master()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.write()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.control()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.receive()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.InterruptRig()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.read()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
-- **main()** (2 connections) — `tests/scc_mie_ius_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_mie_ius_logic.cpp`
+- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
+- **socket** (11 connections)
+- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
+- **main()** (9 connections) — `tools/run_nat_sting.py`
+- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
+- **build_floppy()** (7 connections) — `tools/make_sting_test.py`
+- **threading** (7 connections)
+- **build_prg()** (6 connections) — `tools/make_sting_test.py`
+- **build_code()** (5 connections) — `tools/make_sting_test.py`
+- **main()** (5 connections) — `tools/make_sting_test.py`
+- **handle()** (5 connections) — `tools/net_gateway80.py`
+- **net_gateway80.py** (5 connections) — `tools/net_gateway80.py`
+- **net_localdns.py** (3 connections) — `tools/net_localdns.py`
+- **alloc()** (2 connections) — `tools/make_sting_test.py`
+- **set_fat()** (2 connections) — `tools/make_sting_test.py`
+- **pump()** (2 connections) — `tools/net_gateway80.py`
+- **chain()** (2 connections) — `tools/run_nat_sting.py`
+- **replace()** (2 connections) — `tools/run_nat_sting.py`
+- **cl_off()** (1 connections) — `tools/make_sting_test.py`
+- **entry()** (1 connections) — `tools/make_sting_test.py`
+- **rd()** (1 connections) — `tools/make_sting_test.py`
+- **qname()** (1 connections) — `tools/net_localdns.py`
+- **serve()** (1 connections) — `tools/run_nat_sting.py`
+- **find()** (1 connections) — `tools/run_nat_sting.py`
+- **STinG/ENEC → NAT → HTTP loopback, avec DNS localhost, sans accès Internet. Le…** (1 connections) — `tools/run_nat_sting.py`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 41](Community_41.md) (3 shared connections)
-- [Community 102](Community_102.md) (3 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
+- [Community 3](Community_3.md) (8 shared connections)
+- [Community 18](Community_18.md) (6 shared connections)
+- [Community 8](Community_8.md) (4 shared connections)
+- [Community 287](Community_287.md) (4 shared connections)
+- [Community 4](Community_4.md) (3 shared connections)
+- [Community 204](Community_204.md) (2 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
+- [Community 253](Community_253.md) (1 shared connections)
+- [Community 273](Community_273.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_mie_ius_logic.cpp`
+- `tools/make_sting_test.py`
+- `tools/net_gateway80.py`
+- `tools/net_localdns.py`
+- `tools/run_nat_sting.py`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 69 (96%)
+- INFERRED: 3 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

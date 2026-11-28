@@ -1,30 +1,30 @@
 # Community 531
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **1. MFP 68901 — `Mfp.cpp` ↔ `mfp.c`, `rs232.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — USART (`Mfp.cpp` ↔ `rs232.c`, MAME `mc68901.cpp`)** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.parseSpec()** (7 connections) — `src/io/UsbDevice.hpp`
+- **.attach()** (4 connections) — `src/io/UsbDevice.hpp`
+- **Kind** (2 connections)
+- **string** (2 connections)
 
 ## Relationships
 
-- [Community 39](Community_39.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 471](Community_471.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
+- [Community 315](Community_315.md) (2 shared connections)
+- [Community 22](Community_22.md) (2 shared connections)
+- [Community 449](Community_449.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 171](Community_171.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
+- `src/io/UsbDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (75%)
-- INFERRED: 2 (25%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

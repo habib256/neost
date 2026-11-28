@@ -992,7 +992,7 @@ bool Fdc::loadImage(const std::string& path, int drive) {
     dk.writeProtect = !dk.raw || !hostFileWritable(path);
 
     // Densité déduite de la géométrie (18 spt → HD 1,44 Mo, 36 spt → ED) — sur
-    // Mega STE, TOS doit accorder $FF860E à cette densité pour lire le disque.
+    // Mega STE et TT AJAX, TOS doit accorder $FF860E à cette densité pour lire le disque.
     updateFloppyDensity(drive & 1);
     // Hatari FDC_InsertFloppy : chaque nouveau média reçoit sa propre phase,
     // même lors d'un remplacement à chaud moteur déjà lancé.
@@ -1063,6 +1063,8 @@ void Fdc::reset(bool cold) {
         densityMode_ = 0;
     }
     stepDir_ = 1;
+    if (cold) ttDiskChanged_ = true;
+    updateTtDiskChange();
 
     command_      = 0;             // CMD_NULL : plus de commande en vol
     commandState_ = 0;
@@ -1196,16 +1198,18 @@ void Fdc::bufferAdd(uint8_t b) {
     bufTiming_.push_back(uint16_t(transferDelay(1)));
 }
 
-// Porte de densité (cf. Hatari FDC_CanMachineHandleDensity) : SEUL le Mega STE
-// (contrôleur AJAX + registre $FF860E) sait lire le HD — et encore faut-il que
-// TOS ait programmé $FF860E (bits 0-1 : 0x00 = DD, 0x03 = HD) en accord avec le
-// média. Toute discordance → secteur introuvable (RNF) ou LOST_DATA, comme sur
-// le vrai matériel. Sur ST/STE, on accepte tout (convenance, comme Hatari).
+// [B] Atari TT030/32 C301762-001 rév. G, feuilles 2/4 : le MCU produit
+// FCCLK (entrée CLK de l'AJAX U409) et HD A SEL (J401 broche 2).
+// [C] TOS 3.06 bios/floppy.S : denselect $FF860E prend $0000 ou $0003 ;
+// go2trac2 alterne les deux valeurs si le contrôleur ne lit aucun ID.
 bool Fdc::canHandleDensity() const {
-    if (bus_.machine != MachineType::MegaSte) return true;
+    const bool tt = bus_.machine == MachineType::Tt;
+    if (!tt && bus_.machine != MachineType::MegaSte) return true;
     if (driveSel_ < 0) return true;
+    if (tt && !bus_.ttHdFloppy()) return drive_[driveSel_].density == 1;
     if (drive_[driveSel_].density == 1) return (densityMode_ & 0x03) == 0x00;
-    return (densityMode_ & 0x03) == 0x03;                 // HD ou ED → mode HD requis
+    // [B] Kit Atari C302563-001 : lecteur 1,44 Mo et AJAX, sans mode ED.
+    return (!tt || drive_[driveSel_].density == 2) && (densityMode_ & 0x03) == 0x03;
 }
 
 // Longueur RÉELLE d'une piste STX (octets MFM) — cf. FDC_GetBytesPerTrack_STX. La
@@ -1258,12 +1262,29 @@ int64_t Fdc::cyclesPerRev() const {
 
 // Relit lecteur/face du PSG ; au changement de lecteur, réinitialise la référence
 // d'index (cf. Hatari FDC_SetDriveSide).
+void Fdc::updateTtDiskChange() {
+    if (!bus_.mfpTt) return;
+    // [B] TT030/32 C301762-001 rév. G feuilles 4 et 6 : DCH du lecteur
+    // interne J401 broche 34 arrive inversé sur GPIP4 de MFP-2.
+    // [D] Hatari fdc.c:1654–1668,4473 @ 36a8acf0 : le lecteur sélectionné
+    // affirme le changement jusqu'au premier pas avec média inséré.
+    const bool changed = selectedDrive() == 0 && ttDiskChanged_;
+    if (bus_.mfpTt->setTtGpipLine(4, changed) && bus_.cpu) bus_.cpu->updateIpl();
+}
+
+void Fdc::ttDriveStep() {
+    if (!bus_.mfpTt || driveSel_ != 0 || !drive_[0].present() || !ttDiskChanged_) return;
+    ttDiskChanged_ = false;
+    updateTtDiskChange();
+}
+
 void Fdc::refreshDriveSide() {
     const int nd = selectedDrive();
     const uint8_t ns = uint8_t(currentSide());
     if (nd != driveSel_) {
         indexTime_ = 0;                          // arrête le comptage d'index courant
         driveSel_ = nd;
+        updateTtDiskChange();
         if (nd >= 0 && drive_[nd].present() && (str_ & STR_MOTOR)) indexInit();
     }
     side_ = ns;
@@ -2388,7 +2409,7 @@ uint8_t Fdc::readTrackStx(int track, int side) {
 //  Recherche du prochain champ ID (latence rotationnelle), cf. FDC_NextSectorID_ST.
 // =============================================================================
 int Fdc::nextSectorID(int* pFdcCycles) {
-    // Densité du média ≠ mode $FF860E (Mega STE) → aucun champ ID lisible : la
+    // Densité du média ≠ mode $FF860E (Mega STE, TT AJAX) → aucun champ ID lisible : la
     // commande tourne à vide et finit en RNF après 5 tours ([B] WD177X-00 p. 1-10 ; cf. Hatari
     // FDC_NextSectorID_FdcCycles_ST, retour NO_DRIVE_FLOPPY, [D] fdc.c:5190-5191 @ f0736b24).
     if (!canHandleDensity()) return RET_NO_DRIVE;
@@ -2565,6 +2586,7 @@ int Fdc::updateRestore() {
             updateStr(STR_TR00, 0);
             tr_--;
             if (driveSel_ >= 0) {
+                ttDriveStep();
                 drive_[driveSel_].headTrack--;                // déplace la tête physique
                 updateFloppyDensity(driveSel_);               // densité de la nouvelle piste (STX)
             }
@@ -2641,6 +2663,7 @@ int Fdc::updateSeek() {
                 } else if (ht == 0 && stepDir_ == -1) {       // butée piste 0 ([B] WD177X-00 p. 1-7 : 0 → TR, sans pas ni délai)
                     tr_ = 0; commandState_ = RUN_SE_VERIFY; fdcCycles = CMD_IMMEDIATE;
                 } else {
+                    ttDriveStep();
                     ht += stepDir_;                           // déplace la tête physique
                     updateFloppyDensity(driveSel_);           // densité de la nouvelle piste (STX)
                 }
@@ -2709,7 +2732,7 @@ int Fdc::updateStep() {
             int& ht = drive_[driveSel_].headTrack;
             if (ht == MAX_TRACK && stepDir_ == 1)       fdcCycles = CMD_IMMEDIATE;
             else if (ht == 0 && stepDir_ == -1)         { tr_ = 0; fdcCycles = CMD_IMMEDIATE; }
-            else { ht += stepDir_; updateFloppyDensity(driveSel_); }  // densité de la nouvelle piste (STX)
+            else { ht += stepDir_; ttDriveStep(); updateFloppyDensity(driveSel_); }  // densité de la nouvelle piste (STX)
             if (ht == 0) updateStr(0, STR_TR00);
         }
         commandState_ = RUN_ST_VERIFY;
@@ -3377,6 +3400,10 @@ bool Fdc::transitionForceWprt(int drive) {
 
 void Fdc::transitionSetState(int drive, int phase) {
     if (!sched_) return;
+    if (bus_.mfpTt && (drive & 1) == 0) {
+        ttDiskChanged_ = true;
+        updateTtDiskChange();
+    }
     (void)transitionForceWprt(drive); // expirer les deux actions avant insertion
     FloppyDisk& dk = drive_[drive & 1];
     if (dk.transitionPhase == FloppyDisk::TRANS_NONE) {

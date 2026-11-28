@@ -1,6 +1,6 @@
 # vector
 
-> God node · 429 connections · `src/core/Cpu68k.hpp`
+> God node · 444 connections · `src/core/Cpu68k.hpp`
 
 **Community:** [Community 102](Community_102.md)
 
@@ -10,35 +10,35 @@
 - Fault `EXTRACTED`
 
 ### imports
+- neost_libretro.cpp `EXTRACTED`
 - selftest_logic.cpp `EXTRACTED`
 - AppLoop.cpp `EXTRACTED`
-- neost_libretro.cpp `EXTRACTED`
-- main_web.cpp `EXTRACTED`
 - Bus.hpp `EXTRACTED`
+- main_web.cpp `EXTRACTED`
 - AppInit.cpp `EXTRACTED`
 - Machine.hpp `EXTRACTED`
-- App.cpp `EXTRACTED`
 - main_headless.cpp `EXTRACTED`
+- App.cpp `EXTRACTED`
 - main_android.cpp `EXTRACTED`
 - Fdc.hpp `EXTRACTED`
 - Moira.cpp `EXTRACTED`
 - App.hpp `EXTRACTED`
-- YM2149.hpp `EXTRACTED`
+- Scc.hpp `EXTRACTED`
 - StateArchive.hpp `EXTRACTED`
+- YM2149.hpp `EXTRACTED`
 - fuzz_diskimage.cpp `EXTRACTED`
 - fdc_mount_guard_logic.cpp `EXTRACTED`
 - FpuFormats.cpp `EXTRACTED`
 - YM2149.cpp `EXTRACTED`
-- fuzz_state.cpp `EXTRACTED`
-- *…and 155 more `imports` connection(s) not listed (lowest-degree first to go)*
+- *…and 159 more `imports` connection(s) not listed (lowest-degree first to go)*
 
 ### references
-- [Fdc](Fdc.md) `EXTRACTED`
 - [Bus](Bus.md) `EXTRACTED`
+- [Fdc](Fdc.md) `EXTRACTED`
+- [Shifter](Shifter.md) `EXTRACTED`
 - [App](App.md) `EXTRACTED`
 - GemdosHd `EXTRACTED`
 - Machine `EXTRACTED`
-- Shifter `EXTRACTED`
 - DmaSound `EXTRACTED`
 - ConfigUi `EXTRACTED`
 - Config `EXTRACTED`
@@ -53,7 +53,7 @@
 - UsbDevice `EXTRACTED`
 - Audio `EXTRACTED`
 - MidiInHost `EXTRACTED`
-- *…and 233 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 244 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

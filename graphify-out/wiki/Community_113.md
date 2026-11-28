@@ -1,59 +1,57 @@
 # Community 113
 
-> 52 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **DriveSoundMix** (20 connections) — `src/audio/DriveSoundMix.hpp`
-- **DriveSound** (18 connections) — `src/audio/DriveSound.hpp`
-- **FdcSound** (12 connections) — `src/io/Fdc.hpp`
-- **DriveSoundMix.cpp** (12 connections) — `src/audio/DriveSoundMix.cpp`
-- **DriveSound.cpp** (11 connections) — `src/audio/DriveSound.cpp`
-- **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
-- **Voice** (6 connections) — `src/audio/DriveSoundMix.hpp`
-- **.shutdown()** (6 connections) — `src/audio/DriveSound.hpp`
-- **.load()** (5 connections) — `src/audio/DriveSoundMix.hpp`
-- **.init()** (4 connections) — `src/audio/DriveSound.hpp`
-- **.motorStop()** (4 connections) — `src/audio/DriveSound.hpp`
-- **.onEvent()** (4 connections) — `src/audio/DriveSound.hpp`
-- **.setEnabled()** (3 connections) — `src/audio/DriveSound.hpp`
-- **.onEvent()** (3 connections) — `src/audio/DriveSoundMix.hpp`
-- **.mix()** (2 connections) — `src/audio/DriveSound.hpp`
-- **.setMotor()** (2 connections) — `src/audio/DriveSoundMix.hpp`
-- **.mix()** (2 connections) — `src/audio/DriveSoundMix.hpp`
-- **.reset()** (2 connections) — `src/audio/DriveSoundMix.hpp`
-- **.~DriveSound()** (2 connections) — `src/audio/DriveSound.hpp`
-- **.loaded()** (2 connections) — `src/audio/DriveSoundMix.hpp`
-- **le16()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **le32()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **string** (2 connections)
-- **size_t** (2 connections)
-- **miniaudio** (2 connections)
-- *... and 27 more nodes in this community*
+- **CPUModel** (36 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **MoiraInit_cpp.h** (16 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **parse()** (14 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable1()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable10()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable11()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable12()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable2()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable3()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable4()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable5()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable6()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable7()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable8()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable9()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **.getDasmModel()** (2 connections) — `extern/moira/Moira/Moira.h`
+- **.getModel()** (2 connections) — `extern/moira/Moira/Moira.h`
+- **u16** (1 connections)
+- **M68000** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **M68010** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **M68020** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **M68030** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **M68040** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **M68EC020** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 102](Community_102.md) (9 shared connections)
-- [Community 4](Community_4.md) (6 shared connections)
-- [Community 239](Community_239.md) (2 shared connections)
-- [Community 95](Community_95.md) (1 shared connections)
-- [Community 101](Community_101.md) (1 shared connections)
-- [Community 446](Community_446.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
+- [Community 16](Community_16.md) (6 shared connections)
+- [Community 57](Community_57.md) (4 shared connections)
+- [Community 4](Community_4.md) (2 shared connections)
+- [Community 391](Community_391.md) (1 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
+- [Community 433](Community_433.md) (1 shared connections)
+- [Community 33](Community_33.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSound.cpp`
-- `src/audio/DriveSound.hpp`
-- `src/audio/DriveSoundMix.cpp`
-- `src/audio/DriveSoundMix.hpp`
-- `src/io/Fdc.hpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraInit_cpp.h`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 84 (90%)
-- INFERRED: 9 (10%)
+- EXTRACTED: 67 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -131,10 +131,13 @@ add_library(neost_core STATIC
     src/io/WrittenTrack.cpp
     src/io/IpfImage.cpp
     src/io/Rtc.cpp
+    src/io/FalconNvram.cpp
+    src/io/TtRtc.cpp
     src/io/MidiAcia.cpp
     src/io/Fpu.cpp
     src/io/GemdosHd.cpp
     src/io/Acsi.cpp
+    src/io/TtScsi.cpp
     src/io/Scc.cpp
     src/io/MediaScan.cpp src/io/CompDisks.cpp
     src/io/FloppyCatalog.cpp  # catalogue d'une disquette, programme à lancer
@@ -255,9 +258,10 @@ endif()
 set_source_files_properties(
     src/io/UsbDevice.cpp
     src/core/Bus.cpp src/core/Shifter.cpp src/core/VideoGlue.cpp
+    src/io/FalconNvram.cpp src/io/TtRtc.cpp
     src/core/VideoCounter.cpp src/core/YM2149.cpp src/core/DmaSound.cpp
     src/core/Blitter.cpp
-    src/core/Machine.cpp src/core/EmuFiber.cpp src/core/Rewind.cpp src/core/Tracer.cpp src/core/Symbols.cpp src/io/Mfp.cpp src/io/Ikbd.cpp src/io/Fdc.cpp src/io/StxImage.cpp src/io/WrittenTrack.cpp src/io/IpfImage.cpp src/io/Rtc.cpp src/io/MidiAcia.cpp src/io/Fpu.cpp src/io/GemdosHd.cpp src/io/Acsi.cpp src/io/Scc.cpp src/io/MediaScan.cpp src/io/CompDisks.cpp src/io/FloppyCatalog.cpp src/audio/DriveSoundMix.cpp src/io/Ne2000.cpp src/io/UltraSatan.cpp src/io/Isp1160.cpp src/io/CartridgeKey.cpp src/io/PortDevices.cpp src/io/DongleTable.cpp src/core/Framing.cpp src/core/TosChoice.cpp src/core/BitmapView.cpp src/util/HostPath.cpp src/util/Crc32.cpp src/util/ArchiveDisks.cpp src/util/Log.cpp src/util/ConfigPath.cpp src/util/RomProbe.cpp src/gui/AppConfig.cpp
+    src/core/Machine.cpp src/core/EmuFiber.cpp src/core/Rewind.cpp src/core/Tracer.cpp src/core/Symbols.cpp src/io/Mfp.cpp src/io/Ikbd.cpp src/io/Fdc.cpp src/io/StxImage.cpp src/io/WrittenTrack.cpp src/io/IpfImage.cpp src/io/Rtc.cpp src/io/MidiAcia.cpp src/io/Fpu.cpp src/io/GemdosHd.cpp src/io/Acsi.cpp src/io/TtScsi.cpp src/io/Scc.cpp src/io/MediaScan.cpp src/io/CompDisks.cpp src/io/FloppyCatalog.cpp src/audio/DriveSoundMix.cpp src/io/Ne2000.cpp src/io/UltraSatan.cpp src/io/Isp1160.cpp src/io/CartridgeKey.cpp src/io/PortDevices.cpp src/io/DongleTable.cpp src/core/Framing.cpp src/core/TosChoice.cpp src/core/BitmapView.cpp src/util/HostPath.cpp src/util/Crc32.cpp src/util/ArchiveDisks.cpp src/util/Log.cpp src/util/ConfigPath.cpp src/util/RomProbe.cpp src/gui/AppConfig.cpp
     PROPERTIES COMPILE_OPTIONS "${NEOST_STRICT_OPTS}")
 
 # =============================================================================
@@ -396,6 +400,7 @@ if(MINGW)
     target_sources(neost-headless PRIVATE $<TARGET_OBJECTS:neost_win_rc>)
 endif()
 if(NEOST_WITH_NET)
+    target_sources(neost-headless PRIVATE src/headless/TtLan.cpp)
     # Tout binaire réclamé par le palier fast (tools/run_all.py) doit être ici : la CI ne
     # bâtit que des cibles nommées, et un oubli sort en « Build requis » (neost-modem-test,
     # 2026-11-11).
@@ -468,6 +473,7 @@ add_executable(neost-selftest tests/selftest_logic.cpp tests/libretro_frontier_l
     tests/scc_zero_count_logic.cpp tests/mfp_underrun_clear_logic.cpp tests/mfp_state_forgery_logic.cpp tests/fdc_live_media_logic.cpp
     tests/fdc_mount_guard_logic.cpp
     tests/scc_rx_parity_logic.cpp tests/rtc_bank_logic.cpp
+    tests/falcon_nvram_logic.cpp
     tests/rtc_timer_logic.cpp tests/scc_ext_status_logic.cpp
     tests/rtc_long_elapsed_logic.cpp tests/rtc_elapsed_differential_logic.cpp tests/rtc_long_phase_logic.cpp
     tests/midi_tx_control_logic.cpp
@@ -475,7 +481,7 @@ add_executable(neost-selftest tests/selftest_logic.cpp tests/libretro_frontier_l
     tests/midi_tx_phase_logic.cpp tests/ikbd_tx_phase_logic.cpp tests/scc_status_modes_logic.cpp
     tests/mfp_break_logic.cpp tests/scc_auto_echo_logic.cpp
     tests/stx_written_track_logic.cpp tests/stx_absent_track_logic.cpp
-    tests/mfp_async_break_logic.cpp tests/scc_echo_receive_logic.cpp tests/acsi_transfer_logic.cpp
+    tests/mfp_async_break_logic.cpp tests/scc_echo_receive_logic.cpp tests/tt_sdlc_logic.cpp tests/acsi_transfer_logic.cpp
     tests/scc_local_loopback_logic.cpp tests/mfp_gpip_lines_logic.cpp
     tests/fdc_media_change_logic.cpp tests/scc_eom_reset_logic.cpp tests/machine_timer_b_aer_logic.cpp
     tests/scc_channel_reset_logic.cpp tests/scc_mie_ius_logic.cpp

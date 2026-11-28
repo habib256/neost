@@ -534,19 +534,23 @@ uint32_t GemdosHd::readLong (uint32_t a) { return checkArea(a, 4, true) ? bus_.r
 void GemdosHd::writeByte(uint32_t a, uint8_t  v) { if (checkArea(a, 1, false)) bus_.write8(a, v); }
 void GemdosHd::writeWord(uint32_t a, uint16_t v) { if (checkArea(a, 2, false)) bus_.write16(a, v); }
 void GemdosHd::writeLong(uint32_t a, uint32_t v) { if (checkArea(a, 4, false)) bus_.write32(a, v); }
-void GemdosHd::flushCache() { bus_.megaSteCacheFlushIfEnabled(); }
+void GemdosHd::flushCache() {
+    if (machineHas68030(bus_.machine)) cpu_.flush030Caches();
+    else bus_.megaSteCacheFlushIfEnabled();
+}
 
 bool GemdosHd::checkArea(uint32_t addr, uint32_t size, bool allowRom) {
     if (size == 0) size = 1;
     if (bus_.hostRamPtr(addr, size)) return true;
     if (allowRom) {
-        uint32_t a = addr & 0x00FFFFFF;
-        if (a >= bus_.romBase && a + size <= bus_.romBase + bus_.romWindowSize())
+        const uint32_t a = bus_.normalizeAddress(addr);
+        const uint32_t romEnd = bus_.romBase + bus_.romWindowSize();
+        if (a >= bus_.romBase && a < romEnd && size <= romEnd - a)
             return true;
         // Port cartouche, lu par le TOS comme n'importe quelle mémoire (Hatari :
         // banque ABFLAG_ROM, cpu/memory.c). Un tampon Fwrite ou un nom de fichier
         // posé là était refusé (ERANGE, ou repli sur le TOS).
-        if (a >= stmap::CART_BASE && a + size <= stmap::CART_END)
+        if (a >= stmap::CART_BASE && a < stmap::CART_END && size <= stmap::CART_END - a)
             return true;
     }
     return false;
@@ -693,8 +697,42 @@ void GemdosHd::initCurPaths() {
 // -----------------------------------------------------------------------------
 //  Gestion des handles de fichiers
 // -----------------------------------------------------------------------------
-void GemdosHd::closeFileHandle(int i) {
+int GemdosHd::backingHandle(int i) const {
+    const int owner = fileHandles_[i].aliasOf;
+    return owner < 0 ? i : owner;
+}
+
+void GemdosHd::closeFileHandle(int i, bool guestClose) {
     FileHandle& fh = fileHandles_[i];
+    if (!fh.used) return;
+    if (fh.aliasOf >= 0) {
+        fh = {};
+        return;
+    }
+    // Un autre numéro désigne encore ce fichier ouvert. Transférer l'OFD
+    // garde le même curseur, y compris si le premier numéro est réutilisé.
+    for (int j = 0; j < MAX_FILE_HANDLES; ++j) {
+        auto& alias = fileHandles_[j];
+        if (alias.aliasOf != i) continue;
+        const uint32_t owner = alias.basepage;
+        alias = std::move(fh);
+        alias.basepage = owner;
+        fh = {};
+        for (auto& other : fileHandles_)
+            if (other.aliasOf == i) other.aliasOf = j;
+        replaceForcedTarget(i, j);
+        return;
+    }
+    replaceForcedTarget(i, -1);
+    if (guestClose && fh.fp && fh.fp == infFile_) {
+        // Le bureau EmuTOS ouvre deux fois cet INF : seule sa dernière fermeture
+        // réelle invalide les autres ouvertures du même fichier virtuel.
+        FILE* inf = infFile_;
+        closeInfOverride(inf);
+        if (!infFile_) forgetInfHandles(inf);
+        fh = {};
+        return;
+    }
     // L'INF virtuel appartient à l'override (fermé par closeInfOverride).
     const bool real = fh.used && fh.fp && fh.fp != infFile_;
     if (real) fclose(fh.fp);
@@ -731,10 +769,12 @@ void GemdosHd::closeFileHandle(int i) {
 // échoue laissait les handles du processus marqués détruits sur un fichier intact).
 bool GemdosHd::openByOther(const std::string& host) {
     const uint32_t current = currentBasepage();
-    for (const auto& fh : fileHandles_)
-        if (fh.used && !fh.deleted && fh.fp && fh.fp != infFile_ && fh.actualName == host
-            && fh.basepage != current)
-            return true;
+    for (int i = 0; i < MAX_FILE_HANDLES; ++i) {
+        const auto& slot = fileHandles_[i];
+        const auto& fh = fileHandles_[backingHandle(i)];
+        if (slot.used && slot.basepage != current && !fh.deleted && fh.fp && fh.fp != infFile_
+            && fh.actualName == host) return true;
+    }
     return false;
 }
 void GemdosHd::markDeleted(const std::string& host) {
@@ -994,10 +1034,10 @@ void GemdosHd::setForcedHandle(int stdh, int idx) {
     else forced_[stdh].handle = idx;
 }
 
-void GemdosHd::dropForcedTo(int idx) {
-    for (int i = 0; i < FORCED_HANDLES; ++i) if (forced_[i].handle == idx) unforceFileHandle(i);
+void GemdosHd::replaceForcedTarget(int idx, int replacement) {
+    for (auto& f : forced_) if (f.handle == idx) f.handle = replacement;
     for (auto& pe : procPaths_)
-        for (int& f : pe.second.forced) if (f == idx) f = -1;
+        for (int& f : pe.second.forced) if (f == idx) f = replacement;
 }
 
 int GemdosHd::currentDrive() {
@@ -1060,11 +1100,10 @@ void GemdosHd::reapDead() {
         const FileHandle& fh = fileHandles_[i];
         // basepage nulle : ouvert au boot, sans processus lisible. L'INF virtuel appartient
         // à l'override (fermé par closeInfOverride).
-        if (!fh.used || !fh.basepage || alive(fh.basepage) || (fh.fp && fh.fp == infFile_)) continue;
+        if (!fh.used || !fh.basepage || alive(fh.basepage) || (infFile_ && fileHandles_[backingHandle(i)].fp == infFile_)) continue;
         if (trace_) neost::log::err("[gemdos] process $%06X ended without Pterm: closing handle %d\n",
                                     fh.basepage, i + BASE_FILEHANDLE);
         closeFileHandle(i);
-        dropForcedTo(i);
     }
     for (size_t i = 0; i < procPaths_.size();) {
         auto& pe = procPaths_[i];
@@ -1240,7 +1279,7 @@ int GemdosHd::getValidFileHandle(int handle) {
     if (handle >= 0 && handle < FORCED_HANDLES) return forcedHandle(handle);
     handle -= BASE_FILEHANDLE;
     // Accès croisé à un handle d'un autre processus (bug programme) : toléré comme Hatari.
-    if (handle >= 0 && handle < MAX_FILE_HANDLES && fileHandles_[handle].used) return handle;
+    if (handle >= 0 && handle < MAX_FILE_HANDLES && fileHandles_[handle].used) return backingHandle(handle);
     return -1;
 }
 
@@ -1867,26 +1906,12 @@ bool GemdosHd::gemClose(uint32_t p) {
         setD0(cpu_, GEMDOS_EOK);
         return true;
     }
-    if (fileHandles_[handle].fp && fileHandles_[handle].fp == infFile_) {
-        // INF_CloseOverride : rembobiné ou supprimé. Le FILE* appartient à l'override :
-        // on l'oublie dans le handle AVANT closeFileHandle, sans quoi, une fois
-        // infFile_ remis à nullptr par la fermeture réelle, le test « fp != infFile_ »
-        // de closeFileHandle refermait le même FILE* (double fclose, abort sous glibc).
-        // [D] Hatari gemdos.c GemDOS_Close @ f0736b24 — bUsed = false avant la fermeture.
-        FILE* const inf = infFile_;
-        closeInfOverride(inf);
-        if (!infFile_)                    // réellement fermé : plus aucun handle ne le garde
-            for (auto& fh : fileHandles_)
-                if (fh.fp == inf) { fh.fp = nullptr; fh.used = false; fh.basepage = 0; }
-        fileHandles_[handle].fp = nullptr;
-    }
     // Fichier détruit par son propriétaire pendant qu'il était ouvert : l'OFD est déjà
     // délié, ixclose ne le retrouve plus et rend EINTRN ; l'entrée est libérée quand
     // même. [C] EmuTOS fsopnclo.c ixclose:565 @ 5679730f ; TOS 1.04, 1.62, 2.06 et
     // EmuTOS exécutés (banc A/B : Fdelete puis Fclose → −65).
     const bool deleted = fileHandles_[handle].deleted;
-    closeFileHandle(handle);
-    dropForcedTo(handle);
+    closeFileHandle(raw - BASE_FILEHANDLE, true);
     setD0(cpu_, deleted ? GEMDOS_EINTRN : GEMDOS_EOK);
     return true;
 }
@@ -2079,9 +2104,25 @@ bool GemdosHd::gemFattrib(uint32_t p) {
     return true;
 }
 
+// [C] TOS 1.04 US : après Fforce(1, fichier), Fdup(1) donne un nouveau
+// handle qui écrit dans le même fichier à la position courante.
+bool GemdosHd::gemDup(uint32_t p) {
+    const int source = forcedHandle(readWord(p));
+    if (source < 0) return false;   // le TOS gère ses propres périphériques et fichiers
+    const int idx = findFreeFileHandle();
+    if (idx < 0) { setD0(cpu_, GEMDOS_ENHNDL); return true; }
+    auto& alias = fileHandles_[idx];
+    alias = {};
+    alias.used = true;
+    alias.aliasOf = source;
+    alias.basepage = currentBasepage();
+    setD0(cpu_, idx + BASE_FILEHANDLE);
+    return true;
+}
+
 int GemdosHd::gemForce(uint32_t p) {
     // L'appel que la cartouche relance pour la sonde (ci-dessous) va au TOS tel quel.
-    if ((callingPC_ & 0x00FFFFFF) == CART_RETRAP_RET) return false;
+    if (bus_.normalizeAddress(callingPC_) == CART_RETRAP_RET) return false;
     // Mots SIGNÉS : un handle BIOS (CON = −1, AUX = −2, PRN = −3) est négatif.
     int std_ = (int16_t)readWord(p);
     int own = (int16_t)readWord(p + 2);
@@ -2452,7 +2493,6 @@ void GemdosHd::terminateClose() {
     for (int i = 0; i < MAX_FILE_HANDLES; i++)
         if (fileHandles_[i].basepage == current && fileHandles_[i].used) {
             closeFileHandle(i);
-            dropForcedTo(i);
         }
     // Dossiers courants et redirections du processus : rendus avec lui ([C] EmuTOS
     // proc.c ixterm).
@@ -2524,7 +2564,9 @@ int GemdosHd::loadAndReloc(const std::string& prgName, uint32_t baseaddr, bool f
     // peuvent approcher 2^32 et la somme déborderait en 32 bits.
     if ((uint64_t)28 + nText + nData > prg.size()) return GEMDOS_EPLFMT;
 
-    uint32_t memtop = (baseaddr < 0x1000000) ? readLong(0x436) : readLong(0x5a4);
+    const bool fastRam = bus_.machine == MachineType::Tt && baseaddr >= Bus::kTtRamBase;
+    const uint32_t bankEnd = fastRam ? Bus::kTtRamBase + uint32_t(bus_.ttRam.size()) : uint32_t(bus_.ram.size());
+    const uint32_t memtop = std::min(bankEnd, readLong(fastRam ? 0x5a4 : 0x436));
     // Même précaution : la somme peut déborder en uint32_t et passer le test à tort.
     if ((uint64_t)baseaddr + 0x100 + nText + nData + nBss > memtop) return GEMDOS_ENSMEM;
 
@@ -2557,7 +2599,7 @@ int GemdosHd::loadAndReloc(const std::string& prgName, uint32_t baseaddr, bool f
     if (!(prg[25] & 1)) {
         uint32_t cur = baseaddr + 0x100 + nText + nData + nBss;   // ≤ memtop (vérifié plus haut)
         uint32_t hitpa = readLong(baseaddr + 4);                  // p_hitpa (fourni par l'invité)
-        uint32_t limit = std::min<uint32_t>(hitpa, (uint32_t)bus_.ram.size());
+        uint32_t limit = std::min(hitpa, memtop);
         for (uint32_t i = cur; i < limit; i++) writeByte(i, 0);
     }
 
@@ -2624,9 +2666,8 @@ void GemdosHd::pexecBpCreated() {
         const uint32_t born = reg(0);
         forgetProcess(born);
         for (int i = 0; i < MAX_FILE_HANDLES; ++i)
-            if (fileHandles_[i].used && fileHandles_[i].basepage == born && fileHandles_[i].fp != infFile_) {
+            if (fileHandles_[i].used && fileHandles_[i].basepage == born && !(infFile_ && fileHandles_[backingHandle(i)].fp == infFile_)) {
                 closeFileHandle(i);
-                dropForcedTo(i);
             }
     }
     if (errcode) {
@@ -2876,12 +2917,21 @@ bool GemdosHd::closeInfOverride(FILE* fp) {
     return true;
 }
 
+void GemdosHd::forgetInfHandles(FILE* inf) {
+    for (auto& fh : fileHandles_)
+        if (fh.aliasOf >= 0 && fileHandles_[fh.aliasOf].fp == inf) fh = {};
+    for (int i = 0; i < MAX_FILE_HANDLES; ++i) {
+        if (fileHandles_[i].fp != inf) continue;
+        replaceForcedTarget(i, -1);
+        fileHandles_[i] = {};
+    }
+}
+
 void GemdosHd::clearInfOverride() {
     if (infFile_) {                      // pas refermé par le TOS au boot précédent
         // Fermeture INCONDITIONNELLE : closeInfOverride ne fait que rembobiner au premier
         // Fclose d'EmuTOS, et le tmpfile (FILE + descripteur) fuyait à chaque reset.
-        for (auto& fh : fileHandles_)
-            if (fh.fp == infFile_) { fh.fp = nullptr; fh.used = false; fh.basepage = 0; }
+        forgetInfHandles(infFile_);
         std::fclose(infFile_);
     }
     infFile_ = nullptr;
@@ -2978,7 +3028,7 @@ void GemdosHd::setConsoleSink(std::function<void(const std::string&)> sink) {
 }
 
 bool GemdosHd::inRom(uint32_t pc) const {
-    uint32_t a = pc & 0x00FFFFFF;
+    const uint32_t a = bus_.normalizeAddress(pc);
     return a >= bus_.romBase && a < bus_.romBase + bus_.romWindowSize();
 }
 
@@ -3027,7 +3077,7 @@ int GemdosHd::trap() {
     callingPC_ = readLong(reg(15) + 2);
     uint32_t params;
     if (!(callingSReg & SR_SUPERMODE)) params = getUSP();          // appelant en mode user
-    else params = reg(15) + 2 + 4;                                 // sur la pile super (68000)
+    else params = reg(15) + (machineHas68030(bus_.machine) ? 8 : 6); // mot format/vecteur sur 68030
 
     uint16_t call = readWord(params);
     params += 2;
@@ -3074,6 +3124,7 @@ int GemdosHd::trap() {
     case 0x41: finished = gemFDelete(params); break;
     case 0x42: finished = gemLSeek(params); break;
     case 0x43: finished = gemFattrib(params); break;
+    case 0x45: finished = gemDup(params); break;
     case 0x46:
         finished = gemForce(params);
         if (finished == -1) { sr |= SR_OVERFLOW; finished = true; }   // sonde : cf. gemForce
@@ -3254,8 +3305,20 @@ void GemdosHd::serialize(StateArchive& ar) {
     for (int i = 0; i < MAX_FILE_HANDLES; ++i) {
         auto& h = handles[i];
         if (!ar.loading()) h = fileHandles_[i];
-        ar(h.used);
+        // Les états antérieurs encodent libre/ouvert par 0/1. Le type 2
+        // conserve un Fdup sans rouvrir son fichier avec un curseur indépendant.
+        uint8_t kind = h.aliasOf >= 0 ? 2 : uint8_t(h.used);
+        ar(kind);
+        if (kind > 2) { ar.fail("GEMDOS handle kind invalid"); return; }
+        h.used = kind != 0;
         if (!h.used) continue;
+        if (kind == 2) {
+            ar(h.aliasOf); ar(h.basepage);
+            if (!ar.ok() || h.aliasOf < 0 || h.aliasOf >= MAX_FILE_HANDLES) {
+                ar.fail("GEMDOS duplicate handle out of range"); return;
+            }
+            continue;
+        }
         ar(h.readOnly); ar(h.basepage);
         ar(h.datimeSet); ar(h.datime[0]); ar(h.datime[1]); ar(h.written);   // v61
         ar(h.deleted);                                                      // v62
@@ -3304,6 +3367,10 @@ void GemdosHd::serialize(StateArchive& ar) {
             opened.push_back(std::move(fp));
         }
     }
+    for (const auto& h : handles)
+        if (h.aliasOf >= 0 && (!handles[h.aliasOf].used || handles[h.aliasOf].aliasOf >= 0)) {
+            ar.fail("GEMDOS duplicate handle target invalid"); return;
+        }
     auto dtas = ar.loading() ? std::vector<InternalDta>() : dtas_;
     uint32_t count = uint32_t(dtas.size());
     ar(count);
@@ -3357,7 +3424,7 @@ void GemdosHd::serialize(StateArchive& ar) {
     ar.check(index < count || count == 0, "GEMDOS DTA index out of range");
     for (const auto& f : forced)
         ar.check(f.handle == -1 || (f.handle >= 0 && f.handle < MAX_FILE_HANDLES
-                 && handles[f.handle].used), "GEMDOS forced handle is closed");
+                 && handles[f.handle].used && handles[f.handle].aliasOf < 0), "GEMDOS forced handle is closed");
     // v61 : dossiers courants par processus, attributs de session.
     auto procs = ar.loading() ? decltype(procPaths_)() : procPaths_;
     uint32_t nprocs = uint32_t(procs.size());
@@ -3369,7 +3436,7 @@ void GemdosHd::serialize(StateArchive& ar) {
         ar(pe.second.ran);                                                  // v64
         for (int& f : pe.second.forced) {                                   // v62
             ar(f);
-            ar.check(f == -1 || (f >= 0 && f < MAX_FILE_HANDLES && handles[f].used),
+            ar.check(f == -1 || (f >= 0 && f < MAX_FILE_HANDLES && handles[f].used && handles[f].aliasOf < 0),
                      "GEMDOS process redirection invalid");
         }
         for (int i = 0; i < MAX_HARDDRIVES; ++i) {

@@ -1,63 +1,27 @@
 # Community 565
 
-> 29 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Cpu68k.hpp** (33 connections) — `src/core/Cpu68k.hpp`
-- **gemdos_directory_entries_logic.cpp** (12 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **gemdos_drive_mapping_logic.cpp** (11 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **blitter_share_gap_logic.cpp** (10 connections) — `tests/blitter_share_gap_logic.cpp`
-- **psg_odd_write_logic.cpp** (8 connections) — `tests/psg_odd_write_logic.cpp`
-- **Slice** (5 connections) — `tests/blitter_share_gap_logic.cpp`
-- **testGemdosDirectoryEntries()** (5 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **testGemdosDriveMapping()** (5 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **Checks** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **Checks** (4 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **run()** (4 connections) — `tests/blitter_share_gap_logic.cpp`
-- **testPsgOddWrite()** (4 connections) — `tests/psg_odd_write_logic.cpp`
-- **testBlitterShareGap()** (3 connections) — `tests/blitter_share_gap_logic.cpp`
-- **.equal()** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **main()** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **.equal()** (2 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **main()** (2 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **main()** (2 connections) — `tests/psg_odd_write_logic.cpp`
-- **count** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **Bus** (1 connections) — `src/core/Cpu68k.hpp`
-- **Scheduler** (1 connections) — `src/core/Cpu68k.hpp`
-- **StateArchive** (1 connections) — `src/core/Cpu68k.hpp`
-- **Tracer** (1 connections) — `src/core/Cpu68k.hpp`
-- **accesses** (1 connections) — `tests/blitter_share_gap_logic.cpp`
-- **last** (1 connections) — `tests/blitter_share_gap_logic.cpp`
-- *... and 4 more nodes in this community*
+- **retro_execution_phase** (5 connections) — `src/libretro/libretro.h`
+- **RETRO_EXECUTION_PHASE_REPLAY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_EXECUTION_PHASE_RETAINED** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_EXECUTION_PHASE_SPECULATIVE** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_EXECUTION_PHASE_UNKNOWN** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 102](Community_102.md) (28 shared connections)
-- [Community 4](Community_4.md) (9 shared connections)
-- [Community 41](Community_41.md) (4 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 177](Community_177.md) (2 shared connections)
-- [Community 132](Community_132.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 607](Community_607.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
-- [Community 205](Community_205.md) (1 shared connections)
-- [Community 60](Community_60.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
-- `tests/blitter_share_gap_logic.cpp`
-- `tests/gemdos_directory_entries_logic.cpp`
-- `tests/gemdos_drive_mapping_logic.cpp`
-- `tests/psg_odd_write_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 89 (95%)
-- INFERRED: 5 (5%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

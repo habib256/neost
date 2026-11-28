@@ -1,51 +1,50 @@
 # Community 36
 
-> 24 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **.checkArea()** (17 connections) — `src/io/GemdosHd.hpp`
-- **ProcPaths** (12 connections) — `src/io/GemdosHd.hpp`
-- **.readLong()** (10 connections) — `src/io/GemdosHd.hpp`
-- **.currentBasepage()** (10 connections) — `src/io/GemdosHd.hpp`
-- **.ensureEntry()** (10 connections) — `src/io/GemdosHd.hpp`
-- **.procEntry()** (7 connections) — `src/io/GemdosHd.hpp`
-- **.chainEntry()** (7 connections) — `src/io/GemdosHd.hpp`
-- **.effectiveState()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.freezeChildren()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.setCurrentPath()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.forcedHandle()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.setForcedHandle()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.openByOther()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.getValidFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.readWord()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.writeByte()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.writeWord()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.writeLong()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.romIsEmuTos()** (3 connections) — `src/io/GemdosHd.hpp`
-- **forced** (1 connections) — `src/io/GemdosHd.hpp`
-- **parent** (1 connections) — `src/io/GemdosHd.hpp`
-- **path** (1 connections) — `src/io/GemdosHd.hpp`
-- **ran** (1 connections) — `src/io/GemdosHd.hpp`
-- **tbase** (1 connections) — `src/io/GemdosHd.hpp`
+- **DriveSound** (18 connections) — `src/audio/DriveSound.hpp`
+- **DriveSound.cpp** (11 connections) — `src/audio/DriveSound.cpp`
+- **.shutdown()** (6 connections) — `src/audio/DriveSound.hpp`
+- **.init()** (4 connections) — `src/audio/DriveSound.hpp`
+- **.motorStop()** (4 connections) — `src/audio/DriveSound.hpp`
+- **.onEvent()** (4 connections) — `src/audio/DriveSound.hpp`
+- **sockShutdown()** (4 connections) — `src/net/Socket.cpp`
+- **.setEnabled()** (3 connections) — `src/audio/DriveSound.hpp`
+- **.mix()** (2 connections) — `src/audio/DriveSound.hpp`
+- **.~DriveSound()** (2 connections) — `src/audio/DriveSound.hpp`
+- **miniaudio** (2 connections)
+- **.enabled()** (1 connections) — `src/audio/DriveSound.hpp`
+- **.ok()** (1 connections) — `src/audio/DriveSound.hpp`
+- **string** (1 connections)
+- **clickPath_** (1 connections) — `src/audio/DriveSound.hpp`
+- **engine_** (1 connections) — `src/audio/DriveSound.hpp`
+- **motor_** (1 connections) — `src/audio/DriveSound.hpp`
+- **motorPlaying_** (1 connections) — `src/audio/DriveSound.hpp`
+- **seekPath_** (1 connections) — `src/audio/DriveSound.hpp`
+- **startupPath_** (1 connections) — `src/audio/DriveSound.hpp`
+- **tick_** (1 connections) — `src/audio/DriveSound.hpp`
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 152](Community_152.md) (27 shared connections)
-- [Community 17](Community_17.md) (19 shared connections)
-- [Community 123](Community_123.md) (1 shared connections)
-- [Community 448](Community_448.md) (1 shared connections)
-- [Community 449](Community_449.md) (1 shared connections)
-- [Community 203](Community_203.md) (1 shared connections)
+- [Community 4](Community_4.md) (5 shared connections)
+- [Community 471](Community_471.md) (2 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 564](Community_564.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosHd.hpp`
+- `src/audio/DriveSound.cpp`
+- `src/audio/DriveSound.hpp`
+- `src/net/Socket.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (55%)
-- INFERRED: 40 (45%)
+- EXTRACTED: 35 (85%)
+- INFERRED: 6 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

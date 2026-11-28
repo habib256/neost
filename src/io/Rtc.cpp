@@ -7,6 +7,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "io/Rtc.hpp"
+#include <algorithm>
 #include <ctime>
 
 Rtc::Rtc() {
@@ -17,6 +18,16 @@ Rtc::DateTime Rtc::getDateTime() {
     catchUp();
     auto get = [&](int u, int t) { return d_[u] + d_[t] * 10; };
     return { get(0, 1), get(2, 3), hour24(), int(d_[6]), get(7, 8), get(9, 10), get(11, 12) };
+}
+
+uint16_t Rtc::subsecondTicks() {
+    catchUp();
+    if (!now_) return 0;
+    const int64_t now = now_();
+    if (now <= baseCycle_) return 0;
+    const uint64_t elapsed = uint64_t(now) - uint64_t(baseCycle_);
+    const double phase = double(elapsed % uint64_t(secondCycles_)) / double(secondCycles_);
+    return std::min<uint16_t>(32767, uint16_t(phase * 32768));
 }
 
 void Rtc::setDateTime(const DateTime& dt) {

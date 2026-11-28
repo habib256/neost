@@ -1,57 +1,55 @@
 # Community 314
 
-> 32 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **CPUModel** (36 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **MoiraInit_cpp.h** (16 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **parse()** (14 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable1()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable10()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable11()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable12()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable2()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable3()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable4()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable5()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable6()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable7()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable8()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable9()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **.core()** (3 connections) — `src/core/Cpu68k.hpp`
-- **.getDasmModel()** (2 connections) — `extern/moira/Moira/Moira.h`
-- **.getModel()** (2 connections) — `extern/moira/Moira/Moira.h`
-- **hasCPI()** (2 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **hasFPU()** (2 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **hasMMU()** (2 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **u16** (1 connections)
-- **M68000** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **M68010** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- *... and 7 more nodes in this community*
+- **Audit Hatari, 5ᵉ passe : statuts remis en phase, chantiers Super Hang-On et Rick Dangerous (2026-07-07, complétée le 2026-07-08)** (25 connections) — `CHANGELOG.md`
+- **.gpipSetLine()** (16 connections) — `src/io/Mfp.hpp`
+- **.gpipInput()** (13 connections) — `src/io/Mfp.hpp`
+- **.gpipUpdateInterrupt()** (7 connections) — `src/io/Mfp.hpp`
+- **.gpipUpdateInterruptAt()** (7 connections) — `src/io/Mfp.hpp`
+- **.mfpSelfTest()** (6 connections) — `src/io/Mfp.hpp`
+- **.flushIrqUpdate()** (5 connections) — `src/io/Mfp.hpp`
+- **.setXsintLine()** (3 connections) — `src/io/Mfp.hpp`
+- **.setTtGpipLine()** (3 connections) — `src/io/Mfp.hpp`
+- **.setAciaLineKbdAt()** (3 connections) — `src/io/Mfp.hpp`
+- **.setAciaLineMidiAt()** (3 connections) — `src/io/Mfp.hpp`
+- **.setBlitterLine()** (3 connections) — `src/io/Mfp.hpp`
+- **.setFdcLine()** (3 connections) — `src/io/Mfp.hpp`
+- **.setMonitorButton()** (3 connections) — `src/io/Mfp.hpp`
+- **.timerBStartOfLine()** (3 connections) — `src/io/Mfp.hpp`
+- **.setAciaLineMidi()** (2 connections) — `src/io/Mfp.hpp`
+- **.setBusyLine()** (2 connections) — `src/io/Mfp.hpp`
+- **.setRs232Cts()** (2 connections) — `src/io/Mfp.hpp`
+- **.setRs232Dcd()** (2 connections) — `src/io/Mfp.hpp`
+- **.setRs232Ri()** (2 connections) — `src/io/Mfp.hpp`
+- **Page « Dongles » et adaptateurs de port : `PortDongle` (2026-08-23)** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 16](Community_16.md) (7 shared connections)
-- [Community 57](Community_57.md) (5 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 391](Community_391.md) (1 shared connections)
-- [Community 112](Community_112.md) (1 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
-- [Community 33](Community_33.md) (1 shared connections)
+- [Community 215](Community_215.md) (20 shared connections)
+- [Community 6](Community_6.md) (20 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 258](Community_258.md) (3 shared connections)
+- [Community 39](Community_39.md) (3 shared connections)
+- [Community 275](Community_275.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 131](Community_131.md) (2 shared connections)
+- [Community 60](Community_60.md) (2 shared connections)
+- [Community 88](Community_88.md) (2 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraInit_cpp.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `src/core/Cpu68k.hpp`
+- `CHANGELOG.md`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 72 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 43 (48%)
+- INFERRED: 46 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

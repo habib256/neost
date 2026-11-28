@@ -18,11 +18,12 @@
 
 ## Relationships
 
-- [Community 150](Community_150.md) (2 shared connections)
-- [Community 444](Community_444.md) (1 shared connections)
+- [Community 150](Community_150.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 545](Community_545.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 361](Community_361.md) (1 shared connections)
-- [Community 422](Community_422.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files

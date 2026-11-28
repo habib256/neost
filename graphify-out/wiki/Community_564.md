@@ -1,27 +1,36 @@
 # Community 564
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **retro_hw_render_context_negotiation_interface_type** (5 connections) — `src/libretro/libretro.h`
-- **RETRO_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_D3D11** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_D3D12** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_VULKAN** (1 connections) — `src/libretro/libretro.h`
+- **FdcSound** (12 connections) — `src/io/Fdc.hpp`
+- **.onEvent()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **Index** (1 connections) — `src/io/Fdc.hpp`
+- **MotorOff** (1 connections) — `src/io/Fdc.hpp`
+- **MotorOn** (1 connections) — `src/io/Fdc.hpp`
+- **Seek** (1 connections) — `src/io/Fdc.hpp`
+- **Step** (1 connections) — `src/io/Fdc.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 321](Community_321.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
+- [Community 258](Community_258.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/audio/DriveSoundMix.hpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (86%)
+- INFERRED: 2 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

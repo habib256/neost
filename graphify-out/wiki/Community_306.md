@@ -4,28 +4,39 @@
 
 ## Key Concepts
 
-- **framebufferTexture2DCompat()** (4 connections) — `src/gui/CrtEffectStack.cpp`
-- **GLuint** (4 connections)
-- **bindFramebufferCompat()** (3 connections) — `src/gui/CrtEffectStack.cpp`
-- **deleteFramebuffersCompat()** (3 connections) — `src/gui/CrtEffectStack.cpp`
-- **genFramebuffersCompat()** (3 connections) — `src/gui/CrtEffectStack.cpp`
-- **GLenum** (3 connections)
-- **checkFramebufferStatusCompat()** (2 connections) — `src/gui/CrtEffectStack.cpp`
-- **GLsizei** (2 connections)
-- **GLint** (1 connections)
+- **Architecture** (8 connections) — `DEV.md`
+- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
+- **Framing** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **.read8()** (1 connections) — `src/core/MmuGlue.hpp`
+- **.write8()** (1 connections) — `src/core/MmuGlue.hpp`
+- **memConfig_** (1 connections) — `src/core/MmuGlue.hpp`
+- **Active** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Adaptive** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Full** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 91](Community_91.md) (5 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 31](Community_31.md) (1 shared connections)
+- [Community 396](Community_396.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/CrtEffectStack.cpp`
+- `DEV.md`
+- `src/core/MmuGlue.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (61%)
+- INFERRED: 7 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

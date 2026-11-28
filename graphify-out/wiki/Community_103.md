@@ -1,16 +1,20 @@
 # Community 103
 
-> 35 nodes
+> 41 nodes
 
 ## Key Concepts
 
-- **Acsi** (76 connections) — `src/io/Acsi.hpp`
+- **Acsi** (81 connections) — `src/io/Acsi.hpp`
 - **.readOverlays()** (6 connections) — `src/io/Acsi.hpp`
 - **.setOverlays()** (5 connections) — `src/io/Acsi.hpp`
 - **.writeOverlays()** (4 connections) — `src/io/Acsi.hpp`
 - **.overlayBytes()** (3 connections) — `src/io/Acsi.hpp`
 - **.serialize()** (3 connections) — `src/io/Acsi.hpp`
 - **UltraSatan** (2 connections) — `src/io/Acsi.hpp`
+- **.reset()** (2 connections) — `src/io/Acsi.hpp`
+- **.anyEnabled()** (2 connections) — `src/io/Acsi.hpp`
+- **.anyImage()** (2 connections) — `src/io/Acsi.hpp`
+- **.imageFingerprint()** (2 connections) — `src/io/Acsi.hpp`
 - **Overlay** (2 connections)
 - **StateArchive** (2 connections)
 - **UltraSatan + NetUSBee : le vrai couple stockage/réseau du ST (2026-08-21)** (2 connections) — `CHANGELOG.md`
@@ -23,24 +27,21 @@
 - **.setIcdOk()** (1 connections) — `src/io/Acsi.hpp`
 - **.setWriteOverlay()** (1 connections) — `src/io/Acsi.hpp`
 - **.usatanFirstTarget()** (1 connections) — `src/io/Acsi.hpp`
+- **.writeBuffer()** (1 connections) — `src/io/Acsi.hpp`
 - **.writeOverlay()** (1 connections) — `src/io/Acsi.hpp`
-- **buf_** (1 connections) — `src/io/Acsi.hpp`
-- **command_** (1 connections) — `src/io/Acsi.hpp`
-- **devs_** (1 connections) — `src/io/Acsi.hpp`
-- **dmaBlockAddr_** (1 connections) — `src/io/Acsi.hpp`
-- **dmaTarget_** (1 connections) — `src/io/Acsi.hpp`
-- *... and 10 more nodes in this community*
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 369](Community_369.md) (29 shared connections)
+- [Community 298](Community_298.md) (29 shared connections)
 - [Community 122](Community_122.md) (9 shared connections)
-- [Community 212](Community_212.md) (6 shared connections)
+- [Community 392](Community_392.md) (8 shared connections)
 - [Community 102](Community_102.md) (5 shared connections)
-- [Community 406](Community_406.md) (3 shared connections)
+- [Community 95](Community_95.md) (3 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
+- [Community 135](Community_135.md) (1 shared connections)
 - [Community 188](Community_188.md) (1 shared connections)
-- [Community 484](Community_484.md) (1 shared connections)
+- [Community 306](Community_306.md) (1 shared connections)
 - [Community 175](Community_175.md) (1 shared connections)
 - [Community 416](Community_416.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
@@ -52,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 86 (91%)
-- INFERRED: 8 (9%)
+- EXTRACTED: 95 (92%)
+- INFERRED: 8 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

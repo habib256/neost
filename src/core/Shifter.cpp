@@ -4,6 +4,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "core/ShifterInternal.hpp"
+#include "core/BitmapView.hpp"
 #include "util/Unknowns.hpp"   // NEOST_F : passages dans les chemins [F]
 #include "util/Log.hpp"
 #include "core/VideoGlue.hpp"
@@ -160,7 +161,15 @@ Shifter::Shifter(Bus& bus) : bus_(bus) {
 // ⚠ Video_Reset ne touche PAS la palette : les registres couleur survivent au
 // reset (vérifié : aucun accès à HBLPalettes/IoMem $FF8240 dans Video_Reset).
 void Shifter::reset() {
-    ttFrame_.clear();
+    nativeFrame_.clear();
+    nativeWidth_ = nativeHeight_ = 0;
+    ttFrame_ = false;
+    ttResolution_ = 0;
+    ttFrameBase_ = ttHeldColor_ = 0;
+    ttDrawLine_ = -1;
+    ttDrawPixel_ = 0;
+    ttScreenReadable_ = false;
+    ttRaster_.clear();
     videoBase = 0;                       // VideoBase = 0L
     glue_.lateHiOn = false;
     // Video_Reset_Glue : freq et résolution à 0 (le RESET 68000 remet la Glue à
@@ -332,6 +341,8 @@ void Shifter::resetGlue(bool mono) {
 // du décodage). La géométrie de la trame (cycles/ligne, lignes/trame) découle de
 // ce couple — cf. geometry() — et est lue par Machine juste après cet appel.
 void Shifter::beginFrame() {
+    ttFrame_ = bus_.machine == MachineType::Tt;
+    if (ttFrame_) { beginTtFrame(); return; }
     // État de LIGNE de la Glue, hors save-state : remis à zéro à chaque trame pour que
     // le direct, le rejeu de fin de trame et une reprise d'état partent du même point.
     glue_.lateHiOn = false;
@@ -552,6 +563,7 @@ int Shifter::scrollCounterAdvance(int scanline) const {
 // Décode UNE scanline active (display-enable) avec l'état COURANT des registres
 // (palette, base vidéo) et la place à l'offset bordure dans le buffer overscan.
 void Shifter::renderLine(int y) {
+    if (ttFrame_) { renderTtLine(y, ttWidth_); return; }
     if (y < 0 || y >= curAH_) return;
     // Commit PARESSEUX du compteur matérialisé (2026-07-02, fidèle Video_EndHBL) :
     // les lignes < y sont committées ICI (au rendu de la ligne y = cycle
@@ -626,53 +638,209 @@ void Shifter::renderLine(int y) {
 
 }
 
-void Shifter::updateTtFrame() {
-    // [B] Atari TT030 Hardware Reference Manual, juin 1990, § V :
-    // mode 4 à $FF8262, 640×480 à quatre plans et palette 0RGB.
-    if (bus_.machine != MachineType::Tt || ((bus_.ttVideoMode() >> 8) & 7u) != 4u) {
-        ttFrame_.clear();
-        return;
+Shifter::Geometry Shifter::geometry() const {
+    return ttFrame_ ? ttGeometry_ : geometryFor(frameMode_, frameSync_);
+}
+
+void Shifter::configureTtFrame() {
+    const auto layout = neost::ttBitmapLayout(ttResolution_);
+    ttWidth_ = neost::bitmapWidthPx(layout);
+    ttDepth_ = layout.planes;
+    ttPitch_ = layout.strideBytes;
+    // [B] TTM195 Monitor Service Manual, §3 : 1792 points, 1004 lignes,
+    // 960 lignes actives, 4 lignes de VSYNC, 36 de retour vertical.
+    // [B] TT030/32 C301762-001 feuille 12 : CLK8 puis PLL DP8530 et
+    // sérialiseur DP8516 à 16 voies (16 points par cycle, 112 cycles/ligne).
+    // [F] Origine HDE (12), phases DE/HSYNC et temps de propagation du Timer B
+    // à relever au connecteur et sur la carte mère avec un analyseur logique.
+    if (ttResolution_ == 6) ttGeometry_ = {112, 1004, 960, 12, 92, 40};
+    // [B] Fiche Atari PTC1426 : 31,46 kHz sur l'entrée couleur.
+    // [F] Les modes ST à 200 lignes sont doublés sur le connecteur (FAQ TT,
+    // The Paranoid), ici modélisés par une ligne logique sur deux. Les phases
+    // et le total de lignes VGA demandent un relevé de TTVIDEO.
+    else if (ttResolution_ <= 1) ttGeometry_ = {512, 263, 200, 28, 188, 34};
+    else if (ttResolution_ == 2) ttGeometry_ = {256, 526, 400, 28, 188, 68};
+    else ttGeometry_ = {256, 526, 480, 28, 188, 36};
+}
+
+void Shifter::beginTtFrame() {
+    ttResolution_ = (bus_.ttVideoMode() >> 8) & 7u;
+    configureTtFrame();
+    ttFrameBase_ = videoBase & kTtVideoAddrMask;
+    ttDrawLine_ = -1;
+    ttDrawPixel_ = 0;
+    const size_t span = size_t(ttGeometry_.displayLines) * ttPitch_;
+    const bool mono = bus_.mfp && !bus_.mfp->colorMonitor();
+    ttScreenReadable_ = ttWidth_ != 0 && (!bus_.mfp || mono == (ttResolution_ == 6)) &&
+                        ttFrameBase_ <= bus_.ram.size() && span <= bus_.ram.size() - ttFrameBase_;
+    ttRaster_.resize(size_t(ttWidth_) * ttGeometry_.displayLines);
+    if (!ttScreenReadable_) std::fill(ttRaster_.begin(), ttRaster_.end(), 0xFF000000u);
+}
+
+void Shifter::renderTtLine(int y, int endPixel) {
+    if (!ttScreenReadable_ || ttRaster_.empty() ||
+        y < 0 || y >= ttGeometry_.displayLines || y < ttDrawLine_) return;
+    const uint16_t mode = bus_.ttVideoMode();
+    // [B] Manuel TT030 §V, Atari Compendium p.4.62 (EsetSmear).
+    const bool hold = ttResolution_ != 6 && (mode & 0x8000);
+    if (y == ttDrawLine_ && endPixel <= ttDrawPixel_) return;
+    std::array<uint32_t, 256> colors;
+    neost::ttBitmapPalette(bus_, ttResolution_, ttDepth_, colors.data());
+    if (y != ttDrawLine_) {
+        ttDrawLine_ = y;
+        ttDrawPixel_ = 0;
+        // [F] Réinitialisation au retour horizontal, à vérifier sur TTVIDEO.
+        ttHeldColor_ = colors[0];
     }
 
-    constexpr int wordsPerGroup = 4;
-    constexpr int pixelsPerGroup = 16;
-    constexpr int bytesPerGroup = wordsPerGroup * 2;
-    constexpr int groupsPerLine = kTtMediumWidth / pixelsPerGroup;
-    constexpr int imageBytes = groupsPerLine * kTtMediumHeight * bytesPerGroup;
-    const uint32_t base = videoBase;
-    ttFrame_.resize(kTtMediumWidth * kTtMediumHeight);
-    if (base > bus_.ram.size() || imageBytes > bus_.ram.size() - base) {
-        std::fill(ttFrame_.begin(), ttFrame_.end(), 0xFF000000u);
-        return;
-    }
-
-    // [D] Hatari video.c, Video_GetTTPaletteWords @ 36a8acf0 :
-    // le groupe sélectionné en $FF8263 s’applique aussi au TT-medium.
-    const unsigned bank = bus_.ttVideoMode() & 15u;
-    std::array<uint32_t, 16> colors;
-    for (unsigned i = 0; i < colors.size(); ++i) {
-        const uint16_t rgb = bus_.ttVideoPalette(static_cast<uint8_t>(bank * colors.size() + i));
-        const uint32_t red = ((rgb >> 8) & 15) * 17u;
-        const uint32_t green = ((rgb >> 4) & 15) * 17u;
-        const uint32_t blue = (rgb & 15) * 17u;
-        colors[i] = 0xFF000000u | (red << 16) | (green << 8) | blue;
-    }
-
-    // [D] Hatari video.c, Video_RenderTTScreen @ 36a8acf0 :
-    // groupes successifs de quatre mots BE entrelacés, bit fort à gauche.
-    const uint8_t* src = bus_.ram.data() + base;
-    uint32_t* dst = ttFrame_.data();
-    for (int group = 0; group < groupsPerLine * kTtMediumHeight; ++group) {
-        uint16_t planes[wordsPerGroup];
-        for (auto& plane : planes) {
-            plane = (uint16_t(src[0]) << 8) | src[1];
-            src += 2;
+    const uint8_t* line = bus_.ram.data() + ttFrameBase_ + size_t(y) * ttPitch_;
+    uint32_t* dst = ttRaster_.data() + size_t(y) * ttWidth_;
+    while (ttDrawPixel_ < endPixel) {
+        const uint8_t* src = line + (ttDrawPixel_ / 16) * ttDepth_ * 2 + ((ttDrawPixel_ >> 3) & 1);
+        uint64_t packed = 0;
+        for (int p = 0; p < ttDepth_; ++p) packed |= kSpread[src[2 * p]] << p;
+        uint8_t indices[8];
+        std::memcpy(indices, &packed, sizeof(indices));
+        const int end = std::min((ttDrawPixel_ | 7) + 1, endPixel);
+        for (; ttDrawPixel_ < end; ++ttDrawPixel_) {
+            const uint8_t index = indices[ttDrawPixel_ & 7];
+            if (!hold || index) ttHeldColor_ = colors[index];
+            dst[ttDrawPixel_] = ttHeldColor_;
         }
-        for (int bit = pixelsPerGroup - 1; bit >= 0; --bit) {
-            unsigned color = 0;
-            for (int plane = 0; plane < wordsPerGroup; ++plane)
-                color |= ((planes[plane] >> bit) & 1u) << plane;
-            *dst++ = colors[color];
+    }
+}
+
+void Shifter::beforeTtPaletteChange() {
+    if (!ttFrame_ || !beamClock_) return;
+    int line, cycle;
+    if (!beamPos(line, cycle) || cycle <= ttGeometry_.lineStartCycle) return;
+    const int active = std::min(cycle, ttGeometry_.lineEndCycle) - ttGeometry_.lineStartCycle;
+    renderTtLine(line - ttGeometry_.dispStartLine,
+                 active * ttWidth_ / (ttGeometry_.lineEndCycle - ttGeometry_.lineStartCycle));
+}
+
+void Shifter::finishTtFrame() {
+    if (ttRaster_.empty() && ttWidth_ != 0) return;
+    nativeWidth_ = ttWidth_;
+    nativeHeight_ = ttWidth_ == 0 ? 0 : ttGeometry_.displayLines;
+    nativeFrame_.swap(ttRaster_);
+    ttRaster_.clear();
+}
+
+void Shifter::serializeTtVideo(StateArchive& ar) {
+    if (bus_.machine != MachineType::Tt) return;
+    ar(ttFrame_);
+    ar(ttResolution_);
+    ar(ttFrameBase_);
+    ar(ttDrawLine_);
+    ar(ttDrawPixel_);
+    ar(ttHeldColor_);
+    ar(ttScreenReadable_);
+    ar(nativeWidth_);
+    ar(nativeHeight_);
+    ar.podVec(nativeFrame_);
+    ar.podVec(ttRaster_);
+    if (!ar.loading()) return;
+
+    ar.check(ttResolution_ <= 7 && (ttFrameBase_ & ~kTtVideoAddrMask) == 0,
+             "TT video mode or frame base out of range");
+    if (!ar.ok()) return;
+    configureTtFrame();
+    const size_t activePixels = size_t(ttWidth_) * ttGeometry_.displayLines;
+    ar.check(ttDrawLine_ >= -1 && ttDrawLine_ < ttGeometry_.displayLines &&
+             ttDrawPixel_ >= 0 && ttDrawPixel_ <= ttWidth_ &&
+             (ttRaster_.empty() || ttRaster_.size() == activePixels),
+             "TT raster cursor or buffer out of range");
+    ar.check(nativeWidth_ >= 0 && nativeWidth_ <= 1280 && nativeHeight_ >= 0 &&
+             nativeHeight_ <= 960 && nativeFrame_.size() == size_t(nativeWidth_) * nativeHeight_,
+             "TT display buffer geometry out of range");
+    if (ttScreenReadable_)
+        ar.check(ttWidth_ > 0 && ttFrameBase_ <= bus_.ram.size() &&
+                 size_t(ttPitch_) * ttGeometry_.displayLines <= bus_.ram.size() - ttFrameBase_,
+                 "TT scanout lies outside ST-RAM");
+}
+
+void Shifter::updateNativeFrame() {
+    if (bus_.machine == MachineType::Falcon) updateFalconFrame();
+    else nativeFrame_.clear();
+}
+
+void Shifter::updateFalconFrame() {
+    // [B] Atari Falcon030 Developer Documentation, 25-01-1993, Intro p.3-4.
+    // [D] Hatari src/falcon/videl.c:713-766,848-901 @ 36a8acf0.
+    const uint16_t shift = bus_.falconVideoWord(0x66);
+    const bool stPalette = bus_.falconUsesStPalette();
+    int depth = 4;
+    if (shift & 0x400) depth = 1;
+    else if (shift & 0x100) depth = 16;
+    else if (shift & 0x10) depth = 8;
+    else if (stPalette) depth = shifterRes_ == 0 ? 4 : (shifterRes_ == 1 ? 2 : 1);
+
+    const int words = bus_.falconVideoWord(0x10) & 0x3FF;
+    const int skip = bus_.falconVideoWord(0x0E) & 0x1FF;
+    const uint16_t vmode = bus_.falconVideoWord(0xC2);
+    const int start = bus_.falconVideoWord(0xA8) & 0x7FF;
+    const int end = bus_.falconVideoWord(0xAA) & 0x7FF;
+    int height = end - start;
+    if (!(vmode & 2)) height /= 2; // compteurs en demi-lignes en progressif
+    if (vmode & 1) height /= 2;    // une ligne mémoire affichée deux fois
+    const int width = words * 16 / depth;
+    // Le jalon présente les modes TOS et leur overscan. Une programmation
+    // transitoire/incomplète ne doit pas allouer une image arbitrairement large.
+    if (width == 0 || width > kFalconMaxDimension || height <= 0 || height > kFalconMaxDimension ||
+        (depth != 16 && words % depth != 0)) {
+        nativeFrame_.clear();
+        return;
+    }
+    std::array<uint32_t, 256> colors;
+    if (depth <= 8) {
+        // [F] Banque non nulle en 4 plans : interprétation des bits 3..0 de
+        // SPSHIFT décrits dans videl.c:497 @ 36a8acf0, à mesurer sur Falcon.
+        // TOS 4.02/4.04 sélectionne la banque 0 pendant le démarrage VGA.
+        const unsigned first = (depth == 4 && !stPalette) ? (shift & 15) * 16 : 0;
+        for (int i = 0; i < (1 << depth); ++i) {
+            colors[i] = stPalette && depth <= 4 ? stColorToArgb(palette[i])
+                                                 : bus_.falconPaletteArgb(uint8_t(first + i));
+        }
+    }
+    renderNativeFrame(width, height, depth, (words + skip) * 2, colors);
+}
+
+void Shifter::renderNativeFrame(int width, int height, int depth, int pitch,
+                                const std::array<uint32_t, 256>& colors) {
+    nativeWidth_ = width;
+    nativeHeight_ = height;
+    nativeFrame_.resize(size_t(width) * height);
+    const size_t span = size_t(height - 1) * pitch + size_t(width) * depth / 8;
+    if (videoBase > bus_.ram.size() || span > bus_.ram.size() - videoBase) {
+        std::fill(nativeFrame_.begin(), nativeFrame_.end(), 0xFF000000u);
+        return;
+    }
+
+    uint32_t* dst = nativeFrame_.data();
+    for (int y = 0; y < height; ++y) {
+        const uint8_t* src = bus_.ram.data() + videoBase + size_t(y) * pitch;
+        if (depth == 16) {
+            for (int x = 0; x < width; ++x, src += 2) {
+                const unsigned pixel = (unsigned(src[0]) << 8) | src[1];
+                const unsigned r = pixel >> 11, g = (pixel >> 5) & 63, b = pixel & 31;
+                *dst++ = 0xFF000000u | (((r << 3) | (r >> 2)) << 16) |
+                         (((g << 2) | (g >> 4)) << 8) | (b << 3) | (b >> 2);
+            }
+            continue;
+        }
+        // [B] TT Hardware Reference § III.8.2, Falcon Service Guide §2.2.1.1 :
+        // mots entrelacés par groupes de 16 pixels, bit 15 affiché à gauche.
+        for (int x = 0; x < width; x += 16) {
+            uint16_t planes[8];
+            for (int p = 0; p < depth; ++p, src += 2)
+                planes[p] = uint16_t((unsigned(src[0]) << 8) | src[1]);
+            for (int bit = 15; bit >= 0; --bit) {
+                unsigned color = 0;
+                for (int p = 0; p < depth; ++p)
+                    color |= ((planes[p] >> bit) & 1u) << p;
+                *dst++ = colors[color];
+            }
         }
     }
 }
@@ -684,7 +852,8 @@ void Shifter::updateTtFrame() {
 // palette qu'une fois tous les 4 cycles (bus 16 bits), donc au plus ~1 changement
 // tous les 4 pixels en basse résolution → jusqu'à 512 couleurs à l'écran.
 void Shifter::finishFrame() {
-    updateTtFrame();
+    if (ttFrame_) { finishTtFrame(); return; }
+    updateNativeFrame();
     // Commit de la DERNIÈRE ligne active : le commit paresseux de renderLine(y) ne
     // pousse dans endVideoLine que les lignes < y — la ligne curAH_−1 n'était donc
     // JAMAIS committée (pas de capture lineSnap_ pour elle → l'artefact « sprite en
@@ -1571,8 +1740,14 @@ bool Shifter::spec512SelfTest() {
 
 // Décode toute la trame d'un coup (repli / appel direct hors ordonnanceur).
 void Shifter::renderFrame() {
-    updateTtFrame();
-    if (hasTtFrame()) return;
+    if (bus_.machine == MachineType::Tt) {
+        beginFrame();
+        for (int y = 0; y < rasterLines(); ++y) renderLine(y);
+        finishTtFrame();
+        return;
+    }
+    updateNativeFrame();
+    if (hasNativeFrame()) return;
     beginFrame();
     for (int y = 0; y < curAH_; ++y) renderLine(y);   // lignes ACTIVES (bordures déjà posées)
 }
@@ -1580,7 +1755,7 @@ void Shifter::renderFrame() {
 uint8_t Shifter::read8(uint32_t addr) {
     // Palette $FF8240-$FF825F : 16 mots, big-endian.
     if (addr >= 0xFF8240 && addr < 0xFF8260) {
-        syncCpuBus();          // wait state bus 4 cycles (lecture registre couleur)
+        if (bus_.machine != MachineType::Tt) syncCpuBus();
         const int i = (addr - 0xFF8240) / 2;
         return (addr & 1) ? static_cast<uint8_t>(palette[i])
                           : static_cast<uint8_t>(palette[i] >> 8);
@@ -1600,7 +1775,7 @@ uint8_t Shifter::read8(uint32_t addr) {
     // n'existe pas : zone VOID → 0xFF ([D] ioMemTabST.c:53 @ f0736b24, IoMem_VoidRead — l'ancien 0
     // suivait Video_BaseLow_ReadByte, qui n'est PAS mappé sur la table ST).
     if (addr == 0xFF820D)
-        return (machineIsSte(bus_.machine) || bus_.machine == MachineType::Tt)
+        return (machineIsSte(bus_.machine) || machineHas68030(bus_.machine))
             ? static_cast<uint8_t>(videoBase) : 0xFF;
     // Une écriture du compteur pendant le DE est en attente (vc_.delayedOffset) : la
     // relecture doit déjà la refléter (port Video_ScreenCounter_ReadByte qui ajoute
@@ -1618,7 +1793,9 @@ uint8_t Shifter::read8(uint32_t addr) {
         // VC_WAIT=0 : EL en jeu propre (garbage→paysage net), étalons BYTE-IDENTIQUES
         // (spec512/overscan_top/scroll/glue 19-0). L'ancien commentaire « +2 requis sinon
         // LX/EL noir » datait d'AVANT RAM_SLOT défaut-ON → périmé. Override : NEOST_VC_WAIT.
-        const uint32_t vc = (videoCounter() + (vc_.delayedOffset & ~1)) & kVideoAddrMask;
+        const bool tt = bus_.machine == MachineType::Tt;
+        const uint32_t vc = tt ? videoCounter()
+                               : (videoCounter() + (vc_.delayedOffset & ~1)) & kVideoAddrMask;
         static const int vcWait = [] { const char* s = std::getenv("NEOST_VC_WAIT"); return s ? std::atoi(s) : 0; }();
         if (vcWait && bus_.cpu) bus_.cpu->addBusWaitCycles(vcWait);
         // DEBUG (oracle Hatari `--trace video_addr`) : trace chaque lecture du compteur
@@ -1626,7 +1803,7 @@ uint8_t Shifter::read8(uint32_t addr) {
         static const char* vctr = std::getenv("NEOST_VC_TRACE");
         if (vctr) {
             int64_t fc = beamClock_ ? beamClock_() : 0;
-            fc += kVideoCounterReadOffsetCyc;
+            if (!tt) fc += kVideoCounterReadOffsetCyc;
             const Geometry g = geometry();
             const int ln = g.cyclesPerLine ? static_cast<int>(fc / g.cyclesPerLine) : 0;
             const int X  = g.cyclesPerLine ? static_cast<int>(fc % g.cyclesPerLine) : 0;
@@ -1669,9 +1846,9 @@ uint8_t Shifter::read8(uint32_t addr) {
     // D8-D9, ce qu'une lecture OCTET de $FF8261 (D0-D7) voit sur le vrai matériel
     // n'est pas documenté — on garde l'alias complet, comme avant.
     if (addr == 0xFF8260 || addr == 0xFF8261) {
-        syncCpuBus();
+        if (bus_.machine != MachineType::Tt) syncCpuBus();
         const uint8_t r = shifterRes_ & 0x03;
-        return machineIsSte(bus_.machine) ? r : static_cast<uint8_t>(r | 0xFC);
+        return (machineIsSte(bus_.machine) || machineHas68030(bus_.machine)) ? r : static_cast<uint8_t>(r | 0xFC);
     }
     // Scroll fin (STE seulement — sur ST/MegaST $FF8262-7F est une zone void → 0xFF,
     // [D] ioMemTabST.c:72 @ f0736b24). $FF8264 : Hatari n'intercepte PAS la lecture ([D] video.c:5846 @ f0736b24,
@@ -1701,7 +1878,7 @@ void Shifter::write8(uint32_t addr, uint8_t v) {
     // Adresse de base vidéo : octets haut ($FF8201) et milieu ($FF8203). Le bit
     // bas est fixé à 0 (le ST aligne le framebuffer sur 256 octets).
     const bool ste = machineIsSte(bus_.machine);
-    const bool tt = bus_.machine == MachineType::Tt;
+    const bool cpu030 = machineHas68030(bus_.machine);
     switch (addr) {
         case 0xFF8201:
             // Octet haut masqué comme le compteur $FF8205 (port Hatari [D] video.c:5117 @ f0736b24
@@ -1710,16 +1887,16 @@ void Shifter::write8(uint32_t addr, uint8_t v) {
             // voire bus error déclenchée HORS exécution CPU).
             // [B] Atari TT030 Hardware Reference Manual § V : le TT dispose
             // des huit bits de l’octet haut. Le scanout vérifie la ST-RAM.
-            if (!tt) v &= 0x3F;
+            if (!cpu030) v &= 0x3F;
             videoBase = (videoBase & 0x00FF00) | (uint32_t(v) << 16);
             // STE/TT : écrire l'octet haut/milieu remet à 0 l'octet bas $FF820D
             // (cf. Hatari Video_ScreenBase_WriteByte).
-            if (ste || tt) videoBase &= 0xFFFF00;
+            if (ste || cpu030) videoBase &= 0xFFFF00;
             vc_.baseWritten(videoBase);
             return;
         case 0xFF8203:
             videoBase = (videoBase & 0xFF0000) | (uint32_t(v) << 8);
-            if (ste || tt) videoBase &= 0xFFFF00;
+            if (ste || cpu030) videoBase &= 0xFFFF00;
             vc_.baseWritten(videoBase);
             // DIAG beam-sync (gated NEOST_BASE_TRACE) : ligne/cycle/valeur des écritures de
             // base vidéo. Une base jittery trame à trame (joueur immobile) = la boucle de
@@ -1736,17 +1913,18 @@ void Shifter::write8(uint32_t addr, uint8_t v) {
         // [B] ST-4081 feuille 8 (ST4081S.PDF, sha256 935c4dd9), porte P8019 ; feuille 19, CMAP = VMAPB/SMAPB
         // seulement. [D] gstmcu.v @ 4a6db7cc, latence 0 mesurée (Vste_tb --dtack). [D] Hatari
         // Video_Sync_WriteByte @ f0736b24 n'aligne pas non plus. STE ; le GLUE du ST reste sans netlist.
-        case 0xFF820A: recordSyncWrite(false, v); sync = v; return;   // synchro 50/60 Hz (+ bordures + wait-state bus, FIX2 : aligne l'accès sur 4 cyc comme $FF8260/palette, port wait_cpu_cycle_write)
-        // Compteur vidéo $FF8205/07/09 : INSCRIPTIBLE sur STE/TT seulement (port
-        // Video_ScreenCounter_WriteByte) — immédiat hors affichage, différé sinon.
+        case 0xFF820A:
+            if (bus_.machine != MachineType::Tt) recordSyncWrite(false, v);
+            sync = v; return;
+        // Compteur vidéo $FF8205/07/09 inscriptible sur STE. [B] Manuel TT §V : RO.
         case 0xFF8205: case 0xFF8207: case 0xFF8209:
             if (ste) writeVideoCounterByte(addr, v);
             return;
         // [B] Atari TT030 Hardware Reference Manual § V : les trois bits bas
         // de $FF820D sont nuls sur TT. Le STE impose un alignement pair.
         case 0xFF820D:
-            if (ste || tt) {
-                const uint32_t mask = tt ? 0xF8u : 0xFEu;
+            if (ste || cpu030) {
+                const uint32_t mask = bus_.machine == MachineType::Tt ? 0xF8u : 0xFEu;
                 videoBase = (videoBase & 0xFFFF00) | (uint32_t(v) & mask);
                 vc_.baseWritten(videoBase);
             }
@@ -1770,7 +1948,13 @@ void Shifter::write8(uint32_t addr, uint8_t v) {
                 else                                  { newLineWidth_ = v; }
             }
             return;
-        case 0xFF8260: syncCpuBus(); recordSyncWrite(true, v); mode = static_cast<Mode>(v & 0x3);
+        case 0xFF8260:
+            if (bus_.machine == MachineType::Tt) {
+                mode = static_cast<Mode>(v & 3);
+                shifterRes_ = v & 3;
+                return;
+            }
+            syncCpuBus(); recordSyncWrite(true, v); mode = static_cast<Mode>(v & 0x3);
             // V2 res-switch : une écriture hi-res ($8260 bit1) peut raccourcir la ligne
             // courante (la Machine vérifie qu'elle est précoce). Cf. setHblShorten.
             if ((v & 0x3) == 2 && hblShorten_) hblShorten_();
@@ -1873,7 +2057,7 @@ void Shifter::write8(uint32_t addr, uint8_t v) {
         }
         // La couleur est STOCKÉE masquée — palette ST 512 couleurs ($777) ou STE
         // 4096 ($FFF) : des jeux écrivent $FFFF et RELISENT pour détecter le STE.
-        palette[i] = col & (ste ? 0x0FFF : 0x0777);
+        palette[i] = col & ((ste || bus_.machine == MachineType::Falcon) ? 0x0FFF : 0x0777);
         recordColorWrite(i);   // spec512 : date l'écriture au cycle ALIGNÉ (palette intra-ligne)
     }
     // Tout autre registre nouvellement routé mais non géré ($FF8266-$FF827F) :

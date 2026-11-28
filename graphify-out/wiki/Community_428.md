@@ -1,37 +1,39 @@
 # Community 428
 
-> 13 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **ArchiveDisks.cpp** (20 connections) — `src/util/ArchiveDisks.cpp`
-- **unpackFloppies()** (11 connections) — `src/util/ArchiveDisks.cpp`
-- **string** (9 connections)
-- **extOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **lowerOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **readAll()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **unpackedFloppies()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **writeIfAbsent()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **isArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
-- **isFloppyArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
-- **macJunk()** (3 connections) — `src/util/ArchiveDisks.cpp`
-- **unpackDirFor()** (2 connections) — `src/util/ArchiveDisks.cpp`
+- **Scenario** (11 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **writeImage()** (9 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **updateExpected()** (7 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **rotatedDump()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **dumpTrack()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **position()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **put16()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **put32()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **checksum()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 - **path** (1 connections)
+- **ambiguousDam** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **badCrc** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **name** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **nonzeroSync** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **rotation** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **truncated** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 
 ## Relationships
 
-- [Community 102](Community_102.md) (9 shared connections)
-- [Community 4](Community_4.md) (5 shared connections)
-- [Community 213](Community_213.md) (4 shared connections)
+- [Community 102](Community_102.md) (15 shared connections)
+- [Community 70](Community_70.md) (6 shared connections)
 
 ## Source Files
 
-- `src/util/ArchiveDisks.cpp`
+- `tests/stx_raw_track_wrap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (91%)
-- INFERRED: 4 (9%)
+- EXTRACTED: 41 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,7 +4,7 @@
 24 bits, un 68000, une seule carte MMIO, la liste des machines ST. Relevé le 2026-11-10 à
 `ee571b2`, **sans rien changer au code**. Il sert à chiffrer le TT (68030, bus 32 bits,
 TT-RAM, second MFP, SCSI, vidéo TT) et le Falcon (68030, VIDEL, DSP56001, Crossbar, IDE) ;
-ce qui reste à faire vit dans [`../TODO.md`](../TODO.md) § 10. Les numéros de ligne
+les travaux ouverts figurent dans la [feuille de route TT et les suites Falcon](../TODO.md). Les numéros de ligne
 bougent à chaque commit : relire à la révision courante avant de s'y fier.
 
 `src/core/Cpu68k.cpp` est hors périmètre, car l'échange du cœur le réécrit

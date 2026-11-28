@@ -119,7 +119,7 @@ void DmaSound::fifoRefill() {
                             uint8_t(fifo_[(fifoPos_ + fifoNb_ + 0) & 7]),
                             uint8_t(fifo_[(fifoPos_ + fifoNb_ + 1) & 7]));
         fifoNb_ += 2;
-        curAddr_ = (curAddr_ + 2) & 0x3FFFFE;          // compteur 22 bits (cf. supra)
+        curAddr_ = (curAddr_ + 2) & bus_.ramCycleMask();
         if (curAddr_ == frameEndAddr_) {               // fin de trame atteinte AU FETCH
             // Cas « début == fin, repeat ON » (trame 2^22 octets) : sur STE réel
             // AUCUNE interruption de fin de trame n'est générée ([D] dmaSnd.c:336-341 @ f0736b24)
@@ -724,14 +724,12 @@ void DmaSound::write8(uint32_t addr, uint8_t v) {
             armFrameEnd();                             // trame (re)partie ou close : fin à redater
             break;
         }
-        // Adresses 24 bits (paires forcées : bit0 de l'octet bas ignoré). Octet
-        // haut masqué à $3F : sur ST/STE ≤ 4 Mo le compteur DMA n'a que 22 bits
-        // (Hatari DMA_MaskAddressHigh, m68000.c) — le pointeur son ne sort
-        // jamais de l'espace RAM, comme sur le vrai matériel.
-        case 0x03: startAddr_ = (startAddr_ & 0x00FFFF) | (uint32_t(v & 0x3F) << 16); break;
+        // [B] TT030 Hardware Reference Manual §V, DMA sound subsystem :
+        // huit bits de poids fort sur TT. Le MCU STE en décode six.
+        case 0x03: startAddr_ = (startAddr_ & 0x00FFFF) | ((uint32_t(v) << 16) & bus_.ramCycleMask()); break;
         case 0x05: startAddr_ = (startAddr_ & 0xFF00FF) | (uint32_t(v) << 8);  break;
         case 0x07: startAddr_ = (startAddr_ & 0xFFFF00) | (uint32_t(v) & 0xFE); break;
-        case 0x0F: endAddr_   = (endAddr_   & 0x00FFFF) | (uint32_t(v & 0x3F) << 16); break;
+        case 0x0F: endAddr_   = (endAddr_   & 0x00FFFF) | ((uint32_t(v) << 16) & bus_.ramCycleMask()); break;
         case 0x11: endAddr_   = (endAddr_   & 0xFF00FF) | (uint32_t(v) << 8);  break;
         case 0x13: endAddr_   = (endAddr_   & 0xFFFF00) | (uint32_t(v) & 0xFE); break;
         // $FF8920 : octet pair sans bit écrivable, l'écriture est ignorée (cf. read8, [B] STE Developer Addendum 1989, manuel TT p. 26).

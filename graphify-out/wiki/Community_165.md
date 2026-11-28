@@ -1,47 +1,40 @@
 # Community 165
 
-> 20 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Observe.hpp** (19 connections) — `src/headless/Observe.hpp`
-- **ProbeSet** (11 connections) — `src/headless/Observe.hpp`
-- **ProbeSpec** (10 connections) — `src/headless/Observe.hpp`
-- **probeFields()** (8 connections) — `src/headless/Observe.hpp`
-- **Machine** (6 connections)
-- **addProbe()** (5 connections) — `src/headless/Observe.hpp`
-- **emitProbeLine()** (5 connections) — `src/headless/Observe.hpp`
-- **parseProbeSpec()** (5 connections) — `src/headless/Observe.hpp`
-- **probeValue()** (5 connections) — `src/headless/Observe.hpp`
-- **ramHash()** (4 connections) — `src/headless/Observe.hpp`
-- **read8()** (4 connections) — `src/headless/Observe.hpp`
-- **screenHash()** (4 connections) — `src/headless/Observe.hpp`
-- **string** (4 connections)
-- **hashRam** (1 connections) — `src/headless/Observe.hpp`
-- **hashRamAddr** (1 connections) — `src/headless/Observe.hpp`
-- **hashRamLen** (1 connections) — `src/headless/Observe.hpp`
-- **probes** (1 connections) — `src/headless/Observe.hpp`
-- **addr** (1 connections) — `src/headless/Observe.hpp`
-- **len** (1 connections) — `src/headless/Observe.hpp`
-- **name** (1 connections) — `src/headless/Observe.hpp`
+- **Piloter NeoST depuis l'extérieur (exploration d'états, fuzzing, Go-Explore)** (13 connections) — `docs/OPENDST.md`
+- **10. Outils — `memdiff`, `explore`** (3 connections) — `docs/OPENDST.md`
+- **1. Le contrat de déterminisme** (2 connections) — `docs/OPENDST.md`
+- **2. Ce que ça vaut, mesuré** (2 connections) — `docs/OPENDST.md`
+- **8. Pièges connus** (2 connections) — `docs/OPENDST.md`
+- **11. Rapporter une divergence** (1 connections) — `docs/OPENDST.md`
+- **4. Observer — `--probe`, `--probe-every`, `--hash-ram`** (1 connections) — `docs/OPENDST.md`
+- **6. La boucle d'exploration, en ligne de commande** (1 connections) — `docs/OPENDST.md`
+- **7. Recette vérifiée — Rick Dangerous jusqu'en jeu** (1 connections) — `docs/OPENDST.md`
+- **9. Oracle différentiel — `tools/opendst_oracle.py`** (1 connections) — `docs/OPENDST.md`
+- **Client d'exemple — `tools/opendst_explore.py`** (1 connections) — `docs/OPENDST.md`
+- **Trouver les variables du jeu — `tools/opendst_memdiff.py`** (1 connections) — `docs/OPENDST.md`
 
 ## Relationships
 
-- [Community 189](Community_189.md) (5 shared connections)
-- [Community 383](Community_383.md) (4 shared connections)
-- [Community 102](Community_102.md) (3 shared connections)
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 433](Community_433.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
+- [Community 449](Community_449.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 30](Community_30.md) (1 shared connections)
+- [Community 391](Community_391.md) (1 shared connections)
+- [Community 560](Community_560.md) (1 shared connections)
 
 ## Source Files
 
-- `src/headless/Observe.hpp`
+- `docs/OPENDST.md`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 15 (83%)
+- INFERRED: 3 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

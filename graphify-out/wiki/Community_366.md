@@ -1,6 +1,6 @@
 # Community 366
 
-> 34 nodes
+> 31 nodes
 
 ## Key Concepts
 
@@ -9,9 +9,9 @@
 - **MidiAlsa.hpp** (12 connections) — `src/audio/MidiAlsa.hpp`
 - **testMidiHomonymes()** (11 connections) — `tests/selftest_logic.cpp`
 - **Wanted** (10 connections) — `src/audio/MidiEndpoint.hpp`
+- **MidiMessageParser.hpp** (10 connections) — `src/audio/MidiMessageParser.hpp`
 - **Port** (7 connections) — `src/audio/MidiAlsa.hpp`
 - **countMatchable()** (7 connections) — `src/audio/MidiEndpoint.hpp`
-- **Appareils MIDI de l'hôte — le câble DIN du ST vers du vrai matériel** (7 connections) — `docs/EXTENSIONS.md`
 - **enumerate()** (6 connections) — `src/audio/MidiAlsa.hpp`
 - **alsaUid()** (6 connections) — `src/audio/MidiEndpoint.hpp`
 - **displayLabel()** (6 connections) — `src/audio/MidiEndpoint.hpp`
@@ -29,26 +29,25 @@
 - **snd_seq_t** (1 connections)
 - **string** (1 connections)
 - **client** (1 connections) — `src/audio/MidiAlsa.hpp`
-- *... and 9 more nodes in this community*
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 4](Community_4.md) (11 shared connections)
-- [Community 102](Community_102.md) (9 shared connections)
-- [Community 220](Community_220.md) (6 shared connections)
-- [Community 42](Community_42.md) (6 shared connections)
-- [Community 48](Community_48.md) (4 shared connections)
+- [Community 102](Community_102.md) (14 shared connections)
+- [Community 4](Community_4.md) (10 shared connections)
+- [Community 300](Community_300.md) (6 shared connections)
+- [Community 41](Community_41.md) (5 shared connections)
+- [Community 207](Community_207.md) (4 shared connections)
 - [Community 126](Community_126.md) (3 shared connections)
-- [Community 333](Community_333.md) (2 shared connections)
+- [Community 455](Community_455.md) (3 shared connections)
+- [Community 416](Community_416.md) (2 shared connections)
 - [Community 11](Community_11.md) (1 shared connections)
-- [Community 325](Community_325.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
+- [Community 333](Community_333.md) (1 shared connections)
+- [Community 449](Community_449.md) (1 shared connections)
+- [Community 160](Community_160.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/EXTENSIONS.md`
 - `src/audio/MidiAlsa.hpp`
 - `src/audio/MidiEndpoint.hpp`
 - `src/audio/MidiMessageParser.hpp`
@@ -56,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 88 (81%)
-- INFERRED: 20 (19%)
+- EXTRACTED: 91 (83%)
+- INFERRED: 19 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

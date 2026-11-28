@@ -87,8 +87,10 @@ public:
     // (créneau de 8 cycles CPU + accès 8 cycles, cf. wait_cpu_cycle_read_megaste_16)
     // sauf hit du cache 16 Ko (4 cycles). ROM/cartouche/IO : « FAST », pas de wait
     // state (mesuré sur vrai STF par Hatari) → 2× plus rapides.
+    void setBusSpeed(bool sixteenMhz);
     void setMegaSteSpeed(bool sixteenMhz);
     bool megaSte16Mhz() const;
+    void flush030Caches();   // modifications mémoire par le pilote GEMDOS hôte
 
     // Bit S du SR : vrai si le CPU est en mode superviseur. Consulté par le Bus
     // pour la protection mémoire du GLUE ($0-$7FF et IO réservés superviseur).

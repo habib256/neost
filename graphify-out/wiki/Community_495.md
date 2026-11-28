@@ -1,25 +1,35 @@
 # Community 495
 
-> 3 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Porte d'échange du cœur 68000 (Moira de NeoST → Moira officiel)** (3 connections) — `docs/CPU_SWAP_GATE.md`
-- **La porte** (2 connections) — `docs/CPU_SWAP_GATE.md`
-- **Ce que la porte ne couvre pas, à rejouer à part** (1 connections) — `docs/CPU_SWAP_GATE.md`
+- **AtcEntry** (13 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **u32** (3 connections)
+- **.pageMask()** (2 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **busError** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **ci** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **fc** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **history** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **logical** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **modified** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **physical** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **valid** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **wp** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **u8** (1 connections)
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 284](Community_284.md) (3 shared connections)
+- [Community 149](Community_149.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/CPU_SWAP_GATE.md`
+- `extern/moira/Moira/MMU/MMU030.h`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

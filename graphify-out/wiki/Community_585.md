@@ -1,25 +1,33 @@
 # Community 585
 
-> 3 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **retro_core_options_update_display_callback** (3 connections) — `src/libretro/libretro.h`
-- **retro_core_options_update_display_callback_t** (1 connections)
-- **callback** (1 connections) — `src/libretro/libretro.h`
+- **Log.cpp** (7 connections) — `src/util/Log.cpp`
+- **cstdarg** (5 connections)
+- **err()** (3 connections) — `src/util/Log.cpp`
+- **verr()** (3 connections) — `src/util/Log.cpp`
+- **va_list** (1 connections)
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 4](Community_4.md) (2 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 391](Community_391.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/util/Log.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (93%)
+- INFERRED: 1 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,46 +1,58 @@
 # Community 149
 
-> 20 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **M68kException** (23 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Moira::jumpToVector()** (4 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **ADDRESS_ERROR** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **BKPT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **BUS_ERROR** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **CHK** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **DIVIDE_BY_ZERO** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **FORMAT_ERROR** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **FPU_ARITHMETIC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **FPU_UNIMPLEMENTED** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **ILLEGAL** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **IRQ_SPURIOUS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **IRQ_UNINITIALIZED** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **LINEA** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **LINEF** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **PRIVILEGE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **RESET** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **TRACE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **TRAP** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **TRAPV** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **MMU** (16 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **MmuReg** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **MMU.h** (8 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **MMUModel** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **MMU030.h** (7 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **optional** (6 connections)
+- **.peek()** (5 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **.translate()** (5 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **MMU040.h** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.getModel()** (2 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **.isEnabled()** (2 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **.MMU()** (2 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **.setModel()** (2 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **u32** (2 connections)
+- **u8** (2 connections)
+- **.isPresent()** (1 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **.reset()** (1 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **CRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **MMUSR** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **SRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **TC** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **TT0** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **TT1** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **Moira** (1 connections)
+- **mmu030** (1 connections) — `extern/moira/Moira/MMU/MMU.h`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 64](Community_64.md) (4 shared connections)
-- [Community 57](Community_57.md) (1 shared connections)
-- [Community 166](Community_166.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 229](Community_229.md) (3 shared connections)
+- [Community 57](Community_57.md) (3 shared connections)
+- [Community 284](Community_284.md) (2 shared connections)
+- [Community 155](Community_155.md) (1 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
+- [Community 492](Community_492.md) (1 shared connections)
+- [Community 217](Community_217.md) (1 shared connections)
+- [Community 495](Community_495.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraDataflow_cpp.h`
-- `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/Moira/MMU/MMU.h`
+- `extern/moira/Moira/MMU/MMU030.h`
+- `extern/moira/Moira/MMU/MMU040.h`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (88%)
-- INFERRED: 3 (12%)
+- EXTRACTED: 54 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

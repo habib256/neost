@@ -18,7 +18,11 @@
 #include <cstdio>
 #include <string>
 
-enum class MachineType { St, MegaSt, Ste, MegaSte, Tt };
+enum class MachineType { St, MegaSt, Ste, MegaSte, Tt, Falcon };
+
+inline bool machineHas68030(MachineType t) {
+    return t == MachineType::Tt || t == MachineType::Falcon;
+}
 
 inline const char* machineName(MachineType t) {
     switch (t) {
@@ -27,6 +31,7 @@ inline const char* machineName(MachineType t) {
         case MachineType::Ste:     return "ste";
         case MachineType::MegaSte: return "megaste";
         case MachineType::Tt:      return "tt";
+        case MachineType::Falcon:  return "falcon";
     }
     return "ste";
 }
@@ -42,7 +47,10 @@ inline const char* machineName(MachineType t) {
 // 2026-09-02) : lecture de $FF8900 — le son DMA du STE — sur un profil ST.
 struct MissingHw { const char* chip; const char* needs; };
 inline bool mmioNeedsBetterMachine(uint32_t addr, MachineType cur, MissingHw& out) {
-    const uint32_t a = addr & 0x00FFFFFFu;          // le 68000 n'a que 24 bits d'adresse
+    // Le diagnostic de repli vers ST/STE ne décrit pas les sondes d’un TOS
+    // 68030 (dont le socket FPU du Mega STE et le blitter absent du TT).
+    if (machineHas68030(cur)) return false;
+    const uint32_t a = addr & 0x00FFFFFFu;
     const bool ste  = (cur == MachineType::Ste  || cur == MachineType::MegaSte);
     const bool mega = (cur == MachineType::MegaSt || cur == MachineType::MegaSte);
     // Son DMA + Microwire/LMC1992 : STE et Mega STE seulement.
@@ -52,7 +60,7 @@ inline bool mmioNeedsBetterMachine(uint32_t addr, MachineType cur, MissingHw& ou
     if (a >= 0xFF9200u && a <= 0xFF921Fu && !ste) { out = {"STE joypads", "ste"}; return true; }
     // Blitter : Mega ST, STE et Mega STE — absent du ST nu.
     if (a >= 0xFF8A00u && a <= 0xFF8A3Fu && !(mega || ste)) { out = {"Blitter", "megast or ste"}; return true; }
-    // SCU et SCC : Mega STE (et TT, non émulé).
+    // SCU et SCC sur Mega STE parmi les machines 68000.
     if (a >= 0xFF8E00u && a <= 0xFF8E0Fu && cur != MachineType::MegaSte) { out = {"Mega STE SCU", "megaste"}; return true; }
     if (a >= 0xFF8C80u && a <= 0xFF8C87u && cur != MachineType::MegaSte) { out = {"SCC 85C30", "megaste"}; return true; }
     // [D] Hatari ioMem.c:206-212 @ f0736b24 — registre cache/CPU du Mega STE ($FF8E21,
@@ -112,8 +120,9 @@ inline const char* tosUnsupportedMachine(uint16_t ver, bool emuTos, std::size_t 
     if (emuTos && size >= 512u * 1024u) return nullptr;
     if ((ver & 0x0F00u) == 0x0300u && !emuTos)
         return machine == MachineType::Tt ? nullptr : "TT";
-    if ((ver & 0x0F00u) == 0x0400u || ver == 0x0207u) return "Falcon";
-    if (machine == MachineType::Tt) return "ST family";
+    if (ver == 0x0207u) return "Falcon"; // prototype Sparrow
+    if ((ver >> 8) == 4 && !emuTos) return machine == MachineType::Falcon ? nullptr : "Falcon";
+    if (machineHas68030(machine)) return "ST family";
     return nullptr;
 }
 
@@ -121,11 +130,12 @@ inline MachineType parseMachine(const std::string& s) {
     if (s == "st")      return MachineType::St;
     if (s == "megast")  return MachineType::MegaSt;
     if (s == "megaste") return MachineType::MegaSte;
+    if (s == "falcon")  return MachineType::Falcon;
     if (s == "tt")      return MachineType::Tt;
     // Valeur inconnue → défaut STE, mais EN LE DISANT : « mega-ste » ou « ST » (casse)
     // silencieusement remplacés faisaient diffier l'utilisateur contre le mauvais profil.
     if (s != "ste" && !s.empty())
-        neost::log::err("[config] unknown machine \"%s\" → ste (valid: st, megast, ste, megaste, tt)\n", s.c_str());
+        neost::log::err("[config] unknown machine \"%s\" → ste (valid: st, megast, ste, megaste, tt, falcon)\n", s.c_str());
     return MachineType::Ste;                 // défaut : 1040 STE (son DMA, pas de blitter)
 }
 
@@ -143,8 +153,10 @@ inline std::size_t parseRamBytes(const std::string& s) {
     if (s == "2176k") return 2176u * 1024;                    // 2M + 128K
     if (s == "2560k" || s == "2.5m") return 2560u * 1024;     // 2M + 512K
     if (s == "4m")   return 4096u * 1024;
+    if (s == "10m")  return 10u << 20;
+    if (s == "14m")  return 14u << 20;
     if (!s.empty())                              // même politique que parseMachine : défaut ANNONCÉ
-        neost::log::err("[config] unknown mem \"%s\" → 512k (valid: 256k, 512k, 1m, 2m, 2176k, 2560k, 4m)\n", s.c_str());
+        neost::log::err("[config] unknown mem \"%s\" → 512k (valid: 256k, 512k, 1m, 2m, 2176k, 2560k, 4m, 10m, 14m)\n", s.c_str());
     return 512u * 1024;                          // défaut : 512 Ko
 }
 inline const char* ramLabel(std::size_t bytes) {
@@ -156,6 +168,8 @@ inline const char* ramLabel(std::size_t bytes) {
         case 2176: return "2176k";
         case 2560: return "2560k";
         case 4096: return "4m";
+        case 10240: return "10m";
+        case 14336: return "14m";
     }
     return "512k";
 }
@@ -187,10 +201,14 @@ inline uint8_t memConfigForBytes(std::size_t bytes) {
 
 // Matériel optionnel présent selon le modèle.
 // [B] Atari TT030 Field Service Manual, §2.2.4 : 2 Mio de base et extension
-// ST-RAM de 2 Mio pour la configuration de 4 Mio modélisée ici.
+// ST-RAM de 2 ou 8 Mio (4 ou 10 Mio adressables).
 inline std::size_t machineRamBytes(MachineType machine, std::size_t requested) {
-    if (machine == MachineType::Tt && requested != 2u * 1024 * 1024)
-        return 4u * 1024 * 1024;
+    if (machine == MachineType::Tt)
+        return requested == (2u << 20) || requested == (10u << 20) ? requested : 4u << 20;
+    // [B] Atari Falcon030 Service Guide C303062-001, §1.0–1.1.
+    if (machine == MachineType::Falcon)
+        return requested == (1u << 20) || requested == (14u << 20) ? requested : 4u << 20;
+    if (requested == (10u << 20) || requested == (14u << 20)) return 4u << 20;
     return requested;
 }
 inline bool machineHasDmaSound(MachineType t) {
@@ -198,7 +216,7 @@ inline bool machineHasDmaSound(MachineType t) {
 }
 inline bool machineHasBlitter(MachineType t) {
     // Blitter présent sur Mega ST, STE et Mega STE ; absent du STF d'origine.
-    return t == MachineType::MegaSt || t == MachineType::Ste || t == MachineType::MegaSte;
+    return t == MachineType::MegaSt || t == MachineType::Ste || t == MachineType::MegaSte || t == MachineType::Falcon;
 }
 // Machines « Mega » à chipset combiné IMP (GLUE+MMU+Shifter en un ASIC) : le
 // décodage d'adresses diffère du ST/STE discret — certaines zones réservées y

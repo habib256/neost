@@ -95,10 +95,21 @@ optional hardware correctly present or absent per model. The Mega STE gets its 8
 period **Field Service diagnostic cartridge passes 12 of its 12 tests**, and that run is
 replayed on every full test pass.
 
-The experimental TT030 profile boots unmodified UK and German TOS 3.06 to
-the GEM desktop. It detects optional TT-RAM and displays the memory test
-and a desktop configured for TT-medium at 640 × 480.
+The **TT030** boots unmodified UK and German TOS 3.06 to GEM. It supports
+the 68030 PMMU and caches, the 68882, optional 4 or 16 MiB TT-RAM, and
+the six TT video modes including 1280 × 960 monochrome. The desktop
+configuration and libretro expose both monitor types. The headless tests
+exercise SCSI sector transfers, interrupts, and save-state replay under TOS.
 [Atari TT030 bring-up guide](docs/TT_BRINGUP.md)
+
+The experimental **Falcon030** boots unmodified Atari TOS 4.02 and 4.04
+to the GEM desktop without a disk. It supports 1, 4 or 14 MiB of ST-RAM.
+TOS 4.04 also loads floppy AUTO programs with 14 MiB installed.
+On a VGA monitor, the VIDEL displays
+the Atari logo at 640 × 480 and the desktop at 320 × 200. Mouse input
+opens the Desk menu. DSP execution, Crossbar audio and hard disk transfers
+are still pending.
+[Falcon030 bring-up guide](docs/FALCON_BRINGUP.md)
 
 🐞 **A debugger that earns its keep.** Breakpoints, memory watchpoints, cycle-accurate
 single-stepping, symbols (`.sym` or straight out of a TOS executable), annotated
@@ -254,10 +265,9 @@ bundles TOS copies you already have locally). Point it at your own
 TOS dump if you own one — TOS 1.02 through 2.06 are supported, and NeoST picks the right
 machine profile for the ROM you give it.
 
-⚠️ The ROM decides the scan rate: a `us` suffix means **60 Hz NTSC**, while
-`uk`/`fr`/`de`/`es` mean **50 Hz PAL**. European demos come out visibly torn at 60 Hz —
-faithfully so, that is what real hardware does. If a demo looks wrong, check the status
-bar first.
+On a colour ST, the TOS header gives the default scan rate. US images normally
+start at **60 Hz NTSC** and European images at **50 Hz PAL**. The status bar
+shows the current rate. Check it if a European demo looks torn at 60 Hz.
 
 ## Real hardware is the reference
 
@@ -279,8 +289,8 @@ The goal is what a real Atari ST does — not what another emulator does. In pra
    game wins. Each test verdict states what it was checked against:
    [`docs/REFERENCE_LADDER.md`](docs/REFERENCE_LADDER.md).
 
-If you want an emulator to *use*, use Hatari — it is excellent, and it covers the TT and
-the Falcon, which NeoST does not. NeoST exists to be opened up.
+If you want an emulator to *use*, use Hatari — it is excellent, and its TT and Falcon
+hardware support is more extensive. NeoST exists to be opened up.
 
 ## Where it stands
 

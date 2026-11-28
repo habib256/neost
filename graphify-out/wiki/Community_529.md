@@ -4,27 +4,24 @@
 
 ## Key Concepts
 
-- **Av** (9 connections) — `extern/moira/Moira/StrWriter.h`
-- **Mode** (2 connections)
-- **ext1** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **I** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **M** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **S** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **make_disk()** (7 connections) — `tools/make_blankline_test.py`
+- **delay()** (4 connections) — `tools/make_blankline_test.py`
+- **relative()** (3 connections) — `tools/make_blankline_test.py`
+- **w()** (3 connections) — `tools/make_blankline_test.py`
+- **label()** (2 connections) — `tools/make_blankline_test.py`
+- **Path** (1 connections)
 
 ## Relationships
 
-- [Community 109](Community_109.md) (2 shared connections)
-- [Community 0](Community_0.md) (1 shared connections)
-- [Community 497](Community_497.md) (1 shared connections)
-- [Community 169](Community_169.md) (1 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/StrWriter.h`
+- `tools/make_blankline_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

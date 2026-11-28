@@ -1,34 +1,29 @@
 # Community 595
 
-> 9 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **rtc_long_phase_logic.cpp** (9 connections) — `tests/rtc_long_phase_logic.cpp`
-- **testRtcLongPhase()** (6 connections) — `tests/rtc_long_phase_logic.cpp`
-- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_long_phase_logic.cpp`
-- **rtcAddress()** (2 connections) — `tests/rtc_long_phase_logic.cpp`
-- **.RtcPhaseRig()** (1 connections) — `tests/rtc_long_phase_logic.cpp`
-- **Rtc** (1 connections)
-- **clock** (1 connections) — `tests/rtc_long_phase_logic.cpp`
-- **rtc** (1 connections) — `tests/rtc_long_phase_logic.cpp`
+- **.scheduleSerialRx()** (5 connections) — `src/io/Mfp.hpp`
+- **.onSerialRxEvent()** (4 connections) — `src/io/Mfp.hpp`
+- **.internalSerialLoopback()** (4 connections) — `src/io/Mfp.hpp`
+- **.rxSource()** (4 connections) — `src/io/Mfp.hpp`
+- **.receiveByte()** (3 connections) — `src/io/Mfp.hpp`
 
 ## Relationships
 
-- [Community 41](Community_41.md) (3 shared connections)
-- [Community 102](Community_102.md) (3 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 297](Community_297.md) (1 shared connections)
+- [Community 215](Community_215.md) (6 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 77](Community_77.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/rtc_long_phase_logic.cpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 9 (56%)
+- INFERRED: 7 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

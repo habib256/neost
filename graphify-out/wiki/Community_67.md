@@ -7,12 +7,12 @@
 - **.runFrame()** (21 connections) — `src/core/Machine.hpp`
 - **Cas tranchés — diagnostics de terrain** (21 connections) — `docs/CASE_STUDIES.md`
 - **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
+- **A34 — un seul modèle d'exécution, et les 83 verrous du cœur sont enfin classés (2026-08-28)** (4 connections) — `CHANGELOG.md`
 - **TOS 2.06 : la VBL écrase le contexte sur la pile temporaire (2026-11-04)** (3 connections) — `docs/CASE_STUDIES.md`
 - **Blit HOG : la trame continue, l'hôte reprend la main (2026-11-11)** (2 connections) — `CHANGELOG.md`
 - **Blit HOG long sur le web et Android (2026-11-12)** (2 connections) — `CHANGELOG.md`
 - **Chantiers de la chasse aux bugs fermés ; format d'état v61 (2026-11-11)** (2 connections) — `CHANGELOG.md`
 - **Les bandes de Super Hang-On : UNE trame de transitoire faisait sauter le cadre pendant 0,6 s (2026-09-02)** (2 connections) — `CHANGELOG.md`
-- **shforstv : ligne suivante invalidée** (2 connections) — `docs/CASE_STUDIES.md`
 - **shforstv STE : réveil STOP après une HBL préarmée (2026-11-15)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Switchblade : une VBL du TOS acquitte le READ TRACK du chargeur (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Vroom sous TOS 2.06 : la VBL désélectionne le lecteur pendant le chargement (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [Community 160](Community_160.md) (5 shared connections)
-- [Community 130](Community_130.md) (4 shared connections)
-- [Community 444](Community_444.md) (2 shared connections)
-- [Community 472](Community_472.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 130](Community_130.md) (5 shared connections)
+- [Community 88](Community_88.md) (4 shared connections)
 - [Community 175](Community_175.md) (1 shared connections)
 - [Community 378](Community_378.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
-- [Community 317](Community_317.md) (1 shared connections)
-- [Community 446](Community_446.md) (1 shared connections)
+- [Community 258](Community_258.md) (1 shared connections)
+- [Community 468](Community_468.md) (1 shared connections)
+- [Community 545](Community_545.md) (1 shared connections)
+- [Community 306](Community_306.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 29 (54%)
-- INFERRED: 25 (46%)
+- EXTRACTED: 30 (54%)
+- INFERRED: 26 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,26 +1,34 @@
 # Community 490
 
-> 5 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **retro_frame_time_callback** (5 connections) — `src/libretro/libretro.h`
-- **retro_frame_time_callback_t** (1 connections)
-- **retro_usec_t** (1 connections)
-- **callback** (1 connections) — `src/libretro/libretro.h`
-- **reference** (1 connections) — `src/libretro/libretro.h`
+- **SoftwareTraps** (8 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **SoftwareTrap** (4 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **.create()** (4 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **u16** (4 connections)
+- **.resolve()** (3 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **.isLineAInstr()** (3 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **.isLineFInstr()** (2 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **u16** (2 connections)
+- **instruction** (1 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **traps** (1 connections) — `extern/moira/Moira/MoiraDebugger.h`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 134](Community_134.md) (3 shared connections)
+- [Community 492](Community_492.md) (2 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `extern/moira/Moira/MoiraDebugger.h`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 20 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
