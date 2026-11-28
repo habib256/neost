@@ -873,21 +873,34 @@ l'ordre inverse. Version courante : **0.7.0** (en préparation).
 - « NeoST gère-t-il X ? » → [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md) (inventaire par puce)
 - « Que reste-t-il ? » → [`TODO.md`](TODO.md)
 
-## 0.7.0 — migration du cœur 68000 (en préparation)
+## 0.7.0 — nouveau cœur 68000, TT030 et premier bureau Falcon
 
-Le binaire de développement utilise le Moira officiel de Dirk W. Hoffmann
+NeoST utilise le Moira officiel de Dirk W. Hoffmann
 6.0b1 (`c6fbb4ea`) avec les adaptations de bus et d'interruptions de NeoST.
 Les modèles ST, Mega ST, STE et Mega STE exécutent le 68000. La nouvelle
 représentation de la file de prélecture et des registres porte le format
-d'état à **v69**. Pour reprendre un état v68, utiliser le binaire qui l'a créé.
+d'état à **v69**. Pour reprendre un état de la 0.6.5 (v67) ou des builds
+intermédiaires (v68), utiliser le binaire qui l'a créé.
+
+- Le TT030 démarre TOS 3.06 UK et DE jusqu’au bureau GEM. Le profil gère
+  la TT-RAM, les écrans couleur et ECL 1280 × 960, et l’amorçage SCSI.
+  Le profil Falcon expérimental atteint GEM sous TOS 4.02 et 4.04. Le DSP,
+  l’audio Crossbar et les transferts disque dur restent à réaliser sur Falcon.
+- Dans le navigateur, les dossiers hôtes deviennent des lecteurs GEMDOS,
+  les états se téléchargent et un lien peut lancer un programme depuis
+  un ZIP de cours. Le bureau et la borne ouvrent les disquettes en archive.
+- Les corrections couvrent notamment les écritures GEMDOS via `Fdup`, le
+  montage des archives en headless, les premiers messages de note MIDI
+  sur les seize canaux et le suivi vidéo dans l’explorateur bitmap.
 
 Le 28 novembre 2026, sur le pin d’import initial `bf98107f`, 37 des 48
 variantes du banc RTL fx68k concordaient cycle à cycle (34 avant le portage). Les trois gains concernent des doubles fautes. La
 variante de bus error présente les mêmes valeurs sur ses 611 accès ; un cycle
 de TAS la sépare encore du RTL. [Mesures et incertitudes](docs/FX68K_BENCH.md).
 
-La référence publiée reste le tag **0.6.5**. Le protocole d'acceptation de
-la migration figure dans [le plan 0.7.0](docs/MIGRATION_MOIRA_070.md).
+Le protocole et les résultats de la migration figurent dans
+[le bilan du port](docs/MIGRATION_MOIRA_070.md).
+[Notes de version en anglais](docs/release-notes/0.7.0.md)
 
 ## 0.6.5 — la dernière sur le Moira de NeoST (2026-11-13)
 
