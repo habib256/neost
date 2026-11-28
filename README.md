@@ -95,14 +95,14 @@ optional hardware correctly present or absent per model. The Mega STE gets its 8
 period **Field Service diagnostic cartridge passes 12 of its 12 tests**, and that run is
 replayed on every full test pass.
 
-The **TT030** boots unmodified UK and German TOS 3.06 to GEM. It supports
+The experimental **TT030** profile boots unmodified UK and German TOS 3.06 to GEM. It supports
 the 68030 PMMU and caches, the 68882, optional 4 or 16 MiB TT-RAM, and
 the six TT video modes including 1280 × 960 monochrome. The desktop
 configuration and libretro expose both monitor types. The headless tests
 exercise SCSI sector transfers, interrupts, and save-state replay under TOS.
 [Atari TT030 bring-up guide](docs/TT_BRINGUP.md)
 
-The experimental **Falcon030** boots unmodified Atari TOS 4.02 and 4.04
+The **Falcon030** alpha boots unmodified Atari TOS 4.02 and 4.04
 to the GEM desktop without a disk. It supports 1, 4 or 14 MiB of ST-RAM.
 TOS 4.04 also loads floppy AUTO programs with 14 MiB installed.
 On a VGA monitor, the VIDEL displays
@@ -294,15 +294,18 @@ hardware support is more extensive. NeoST exists to be opened up.
 
 ## Where it stands
 
-**Latest release: 0.6.5.** EmuTOS and TOS 1.02/1.06/1.62/2.06 boot; all three Field Service diagnostic
+**NeoST 0.7.0** adds experimental Atari TT030 support and an alpha Falcon030 profile.
+[Release notes and downloads](https://github.com/habib256/neost/releases/tag/0.7.0)
+
+On the ST and STE families, EmuTOS and TOS 1.02/1.06/1.62/2.06 boot. All three Field Service diagnostic
 cartridges pass their internal tests, the Mega STE's Q suite 12/12. Demanding games and
 demos run: Enchanted Land, Super Hang-On, Lethal Xcess, The Cuddly Demos, No Cooper,
 Closure. The whole thing is validated by a tiered regression suite ending in a
 pixel-exact comparison against the Hatari oracle (`tools/run_all.py --tier full`).
 
-**Development version 0.7.0** uses Dirk W. Hoffmann’s Moira 6.0b1. The four
-existing Atari machines still run a 68000. This build writes v69 save states.
-To resume a v68 state, open it with the build that created it.
+The ST, Mega ST, STE and Mega STE use Dirk W. Hoffmann’s Moira 6.0b1
+68000 interpreter. Version 0.7.0 writes v69 save states. To resume an older
+state, open it with the build that created it.
 [Migration and verification results](docs/MIGRATION_MOIRA_070.md)
 
 The long game is **cycle accuracy** — borders and the fine timing of games and demos.

@@ -74,7 +74,7 @@ le reste est ci-dessous.
 
 ## Dossiers des versions passées
 
-0.6.5, 0.6.4, 0.6.3, 0.6.2 et 0.6.1 : [`archive/RELEASES_PASSEES.md`](archive/RELEASES_PASSEES.md).
+Les dossiers des versions 0.6.1 à 0.7.0 figurent dans [l’archive des publications](archive/RELEASES_PASSEES.md).
 
 ## Ce qui BLOQUE encore une release publique
 

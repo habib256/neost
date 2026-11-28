@@ -3,6 +3,15 @@
 > **Archive.** Extrait de [`../RELEASE.md`](../RELEASE.md) le 2026-11-10 : dossiers « jour J » et notes
 > publiques des versions déjà publiées. La procédure en vigueur est dans `RELEASE.md`.
 
+## Dossier 0.7.0 — 2026-11-29
+
+Le tag annoté `0.7.0` pointe sur `67996e20`. Le palier complet local a validé
+68 étalons graphiques. La CI du tag a validé les tests et construit les huit paquets,
+publiés avec `SHA256SUMS.txt`. [Exécution du workflow](https://github.com/habib256/neost/actions/runs/46191515878)
+
+La version introduit le TT030 expérimental et le Falcon030 en alpha. Le format des
+états passe à v69. [Notes de version](../release-notes/0.7.0.md)
+
 ## Dossier 0.6.5 — 2026-11-13
 
 ✅ **Exécuté le 2026-11-13.** Tag annoté `0.6.5` posé sur `b3ced82`, après les CI de ce commit

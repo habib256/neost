@@ -868,12 +868,12 @@ sur la page actuelle : leur diff partait de la 0.6.1 et ne s'appliquait plus.
 - Test modem : le temps de garde de +++ est vérifié aux trames 49 et 50, indépendamment de la vitesse hôte. L’ancien délai mural de deux secondes ne laissait passer que 38 polls ici, faux échec reproduit.
 
 (c) 2026 VERHILLE Arnaud. **La chronologie** : releases, puis les chantiers datés dans
-l'ordre inverse. Version courante : **0.7.0** (en préparation).
+l'ordre inverse. Version courante : **0.7.0**.
 
 - « NeoST gère-t-il X ? » → [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md) (inventaire par puce)
 - « Que reste-t-il ? » → [`TODO.md`](TODO.md)
 
-## 0.7.0 — nouveau cœur 68000, TT030 et premier bureau Falcon
+## 0.7.0 — nouveau cœur 68000, TT030 expérimental et Falcon030 en alpha (2026-11-29)
 
 NeoST utilise le Moira officiel de Dirk W. Hoffmann
 6.0b1 (`c6fbb4ea`) avec les adaptations de bus et d'interruptions de NeoST.
@@ -882,9 +882,9 @@ représentation de la file de prélecture et des registres porte le format
 d'état à **v69**. Pour reprendre un état de la 0.6.5 (v67) ou des builds
 intermédiaires (v68), utiliser le binaire qui l'a créé.
 
-- Le TT030 démarre TOS 3.06 UK et DE jusqu’au bureau GEM. Le profil gère
+- Le profil TT030 expérimental démarre TOS 3.06 UK et DE jusqu’au bureau GEM. Il gère
   la TT-RAM, les écrans couleur et ECL 1280 × 960, et l’amorçage SCSI.
-  Le profil Falcon expérimental atteint GEM sous TOS 4.02 et 4.04. Le DSP,
+  Le profil Falcon en alpha atteint GEM sous TOS 4.02 et 4.04. Le DSP,
   l’audio Crossbar et les transferts disque dur restent à réaliser sur Falcon.
 - Dans le navigateur, les dossiers hôtes deviennent des lecteurs GEMDOS,
   les états se téléchargent et un lien peut lancer un programme depuis

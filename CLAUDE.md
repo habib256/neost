@@ -14,15 +14,15 @@ n'a **jamais tourné sur un appareil réel** (validé sous QEMU arm64 seulement)
 Architecture en deux mots : **le `Bus` *est* le plan mémoire** (route read8/write8 vers
 les puces) et **`neost_core` ne dépend pas du GUI**.
 
-**Version publiée : 0.6.5** (tag du 13 novembre 2026, `b3ced823`).
+**Version publiée : 0.7.0** (tag du 29 novembre 2026, `67996e20`).
 La **0.7.0** porte le cœur officiel de Dirk W. Hoffmann (Moira 6.0b1, `c6fbb4ea`).
 Les quatre machines ST utilisent son interpréteur 68000. La migration et ses
-critères d’acceptation sont dans `docs/MIGRATION_MOIRA_070.md`. Le TT030 utilise le 68030, la PMMU et le 68882.
+critères d’acceptation sont dans `docs/MIGRATION_MOIRA_070.md`. Le profil TT030 expérimental utilise le 68030, la PMMU et le 68882.
 Le palier complet exerce le bureau GEM de TOS 3.06 UK/DE, le moniteur
 ECL 1280 × 960, les modes couleur, le disque SCSI et la reprise d’état.
 [Recettes, sources et limites matérielles du TT](docs/TT_BRINGUP.md)
 
-Le [profil Falcon030 expérimental](docs/FALCON_BRINGUP.md) démarre TOS 4.02 et 4.04 sans disque jusqu’au bureau GEM et ouvre le menu Desk à la souris. Les résultats de mesure passent avant
+Le [profil Falcon030 en alpha](docs/FALCON_BRINGUP.md) démarre TOS 4.02 et 4.04 sans disque jusqu’au bureau GEM et ouvre le menu Desk à la souris. Les résultats de mesure passent avant
 la mise à jour des références.
 
 ## Où trouver quoi
