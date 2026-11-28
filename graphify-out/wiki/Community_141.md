@@ -1,62 +1,60 @@
 # Community 141
 
-> 50 nodes
+> 43 nodes
 
 ## Key Concepts
 
+- **run_all.py** (19 connections) — `tools/run_all.py`
 - **run_perfbench.py** (18 connections) — `tools/run_perfbench.py`
-- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
+- **time** (14 connections)
 - **run_closure_intro_guard.py** (13 connections) — `tools/run_closure_intro_guard.py`
-- **time** (12 connections)
-- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
 - **main()** (9 connections) — `tools/run_closure_intro_guard.py`
-- **main()** (9 connections) — `tools/run_nat_sting.py`
 - **host_info()** (9 connections) — `tools/run_perfbench.py`
-- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
-- **build_floppy()** (7 connections) — `tools/make_sting_test.py`
-- **threading** (7 connections)
-- **build_prg()** (6 connections) — `tools/make_sting_test.py`
+- **main()** (7 connections) — `tools/run_all.py`
 - **budget()** (6 connections) — `tools/run_perfbench.py`
 - **_cpu_name()** (6 connections) — `tools/run_perfbench.py`
 - **measure_load()** (6 connections) — `tools/run_perfbench.py`
-- **build_code()** (5 connections) — `tools/make_sting_test.py`
-- **main()** (5 connections) — `tools/make_sting_test.py`
-- **handle()** (5 connections) — `tools/net_gateway80.py`
+- **run_tier()** (5 connections) — `tools/run_all.py`
 - **features()** (5 connections) — `tools/run_closure_intro_guard.py`
 - **main()** (5 connections) — `tools/run_perfbench.py`
-- **net_gateway80.py** (5 connections) — `tools/net_gateway80.py`
+- **git_hooks_dir()** (4 connections) — `tools/run_all.py`
+- **gui_available()** (4 connections) — `tools/run_all.py`
+- **report_guards()** (4 connections) — `tools/run_all.py`
+- **run_step()** (4 connections) — `tools/run_all.py`
 - **measure_all()** (4 connections) — `tools/run_perfbench.py`
 - **run_timed()** (4 connections) — `tools/run_perfbench.py`
+- **check_guard_registry()** (3 connections) — `tools/run_all.py`
+- **install_hook()** (3 connections) — `tools/run_all.py`
+- **selftest_ids()** (3 connections) — `tools/run_all.py`
 - **compare()** (3 connections) — `tools/run_perfbench.py`
 - **measure()** (3 connections) — `tools/run_perfbench.py`
-- *... and 25 more nodes in this community*
+- **_ram_bytes()** (3 connections) — `tools/run_perfbench.py`
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 100](Community_100.md) (16 shared connections)
-- [Community 18](Community_18.md) (7 shared connections)
+- [Community 18](Community_18.md) (19 shared connections)
+- [Community 100](Community_100.md) (7 shared connections)
+- [Community 26](Community_26.md) (7 shared connections)
 - [Community 3](Community_3.md) (5 shared connections)
-- [Community 26](Community_26.md) (5 shared connections)
-- [Community 173](Community_173.md) (5 shared connections)
-- [Community 151](Community_151.md) (5 shared connections)
-- [Community 8](Community_8.md) (4 shared connections)
-- [Community 186](Community_186.md) (4 shared connections)
-- [Community 582](Community_582.md) (4 shared connections)
-- [Community 273](Community_273.md) (3 shared connections)
-- [Community 300](Community_300.md) (1 shared connections)
+- [Community 287](Community_287.md) (4 shared connections)
+- [Community 283](Community_283.md) (2 shared connections)
+- [Community 273](Community_273.md) (2 shared connections)
+- [Community 204](Community_204.md) (2 shared connections)
+- [Community 207](Community_207.md) (1 shared connections)
+- [Community 369](Community_369.md) (1 shared connections)
+- [Community 325](Community_325.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_sting_test.py`
-- `tools/net_gateway80.py`
+- `tools/run_all.py`
 - `tools/run_closure_intro_guard.py`
-- `tools/run_nat_sting.py`
 - `tools/run_perfbench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 135 (96%)
-- INFERRED: 5 (4%)
+- EXTRACTED: 117 (98%)
+- INFERRED: 3 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

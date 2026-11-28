@@ -1,29 +1,32 @@
 # Community 507
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **12. CPU 68000 et intégration — `Cpu68k.cpp`, `extern/moira` ↔ `cpu/newcpu.c`, `gencpu.c`, `hatari-glue.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Verrous du cœur : verdicts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **After** (9 connections) — `src/io/Fpu.hpp`
+- **.armIn()** (5 connections) — `src/io/Fpu.hpp`
+- **CtrlIn** (1 connections) — `src/io/Fpu.hpp`
+- **GenOp** (1 connections) — `src/io/Fpu.hpp`
+- **MovemIn** (1 connections) — `src/io/Fpu.hpp`
+- **MoveOutDone** (1 connections) — `src/io/Fpu.hpp`
+- **None** (1 connections) — `src/io/Fpu.hpp`
+- **RestoreIn** (1 connections) — `src/io/Fpu.hpp`
 
 ## Relationships
 
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
+- [Community 480](Community_480.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 437](Community_437.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (86%)
-- INFERRED: 1 (14%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

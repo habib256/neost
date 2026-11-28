@@ -181,6 +181,7 @@ private:
 
     struct FileHandle {
         bool  used = false;
+        int   aliasOf = -1;        // Fdup : index du descripteur portant le FILE* et sa position
         bool  readOnly = false;
         char  mode[4] = {0};      // "rb" / "rb+" / "wb+"
         uint32_t basepage = 0;
@@ -248,7 +249,7 @@ private:
     void setCurrentPath(int drive, const std::string& host);
     int  forcedHandle(int stdh);            // index redirigé du handle standard, -1 = TOS
     void setForcedHandle(int stdh, int idx);
-    void dropForcedTo(int idx);             // le fichier idx ferme : ses redirections tombent
+    void replaceForcedTarget(int idx, int replacement);             // transfert ou fermeture du descripteur partagé
     int  currentDrive();                    // p_curdrv du processus courant (repli : currentDrive_)
     void forgetProcess(uint32_t bp);
     // Processus terminés sans Pterm vu par la cartouche (Ctrl-C, xterm interne du TOS) :
@@ -314,7 +315,9 @@ private:
     bool initDrives(const std::string& hostDir);
     void initCurPaths();
     void clearAllFileHandles();
-    void closeFileHandle(int i);
+    void closeFileHandle(int i, bool guestClose = false);
+    int  backingHandle(int i) const;
+    void forgetInfHandles(FILE* inf);
     bool openByOther(const std::string& host);       // ouvert par un autre processus ?
     void markDeleted(const std::string& host);       // délie les handles du fichier détruit
     void unforceFileHandle(int i);
@@ -353,6 +356,7 @@ private:
     bool gemFDelete(uint32_t p);
     bool gemLSeek(uint32_t p);
     bool gemFattrib(uint32_t p);
+    bool gemDup(uint32_t p);
     int  gemForce(uint32_t p);       // -1 : sonde, le TOS tranche (cf. forceAccepted)
     void forceAccepted();            // 2e phase de la sonde Fforce (opcode 9, D0 = 0)
     bool gemGetDir(uint32_t p);

@@ -1,24 +1,27 @@
 # Community 570
 
-> 3 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **retro_log_callback** (3 connections) — `src/libretro/libretro.h`
-- **retro_log_printf_t** (1 connections)
-- **log** (1 connections) — `src/libretro/libretro.h`
+- **memSeek()** (5 connections) — `src/util/Archive.cpp`
+- **memRead()** (3 connections) — `src/util/Archive.cpp`
+- **SRes** (3 connections)
+- **ISeekInStreamPtr** (2 connections)
+- **ESzSeek** (1 connections)
+- **Int64** (1 connections)
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 319](Community_319.md) (3 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/util/Archive.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -17,13 +17,12 @@ les puces) et **`neost_core` ne dépend pas du GUI**.
 **Version publiée : 0.6.5** (tag du 13 novembre 2026, `b3ced823`).
 La **0.7.0** porte le cœur officiel de Dirk W. Hoffmann (Moira 6.0b1, `c6fbb4ea`).
 Les quatre machines ST utilisent son interpréteur 68000. La migration et ses
-critères d’acceptation sont dans `docs/MIGRATION_MOIRA_070.md`. Le profil TT
-expérimental utilise le 68030. TOS 3.06 UK et DE atteignent le bureau GEM
-sans disque. La ROM UK détecte la TT-RAM et affiche le test mémoire en
-TT-medium. Une disquette avec `NEWDESK.INF` configure aussi le bureau UK en
-TT-medium.
-Le guide `docs/TT_BRINGUP.md` donne la recette et les limites du jalon.
-La carte mère Falcon reste à porter. Les résultats de mesure passent avant
+critères d’acceptation sont dans `docs/MIGRATION_MOIRA_070.md`. Le TT030 utilise le 68030, la PMMU et le 68882.
+Le palier complet exerce le bureau GEM de TOS 3.06 UK/DE, le moniteur
+ECL 1280 × 960, les modes couleur, le disque SCSI et la reprise d’état.
+[Recettes, sources et limites matérielles du TT](docs/TT_BRINGUP.md)
+
+Le [profil Falcon030 expérimental](docs/FALCON_BRINGUP.md) démarre TOS 4.02 et 4.04 sans disque jusqu’au bureau GEM et ouvre le menu Desk à la souris. Les résultats de mesure passent avant
 la mise à jour des références.
 
 ## Où trouver quoi
@@ -40,7 +39,7 @@ clos et ne fait plus foi va dans `docs/archive/` (hors contrôle d'ancres).
 | [`DEV.md`](DEV.md) | **Détails techniques** : architecture, horloge, bus, débogage headless, mapping Hatari, pièges matériels. |
 | [`CHANGELOG.md`](CHANGELOG.md) | **Chronologie** : releases puis chantiers datés. |
 | [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md) | **Ce qui est fait, par puce** — répond à « NeoST gère-t-il X ? ». |
-| [`TODO.md`](TODO.md) | **Ce qui reste**, priorisé (P1-P3) et rangé par rapport à l'échange du cœur : plan en lots, filet de l'échange, restes par puce, bugs jeux, harnais, extensions, livraison, dette, puis ce qui est gelé jusqu'à l'échange et le TT/Falcon. Un item clos en sort. |
+| [`TODO.md`](TODO.md) | **Ce qui reste**. La feuille de route prioritaire du TT030 ouvre le fichier. Suivent les travaux ST/STE, le port du cœur, les extensions, la livraison et les suites du Falcon expérimental. |
 | [`README.md`](README.md) | Présentation et usage (en anglais, public). |
 
 **Méthode et preuve**
@@ -262,8 +261,9 @@ EmuTOS est le défaut libre. **Le build dépend de la machine** : **192 Ko**
 automatiquement en ST si un TOS ≤ 1.04 est lancé sur STE/MegaSTE
 (`adjustMachineForTos`, comme Hatari).
 
-⚠ **La ROM fixe la fréquence de balayage** : suffixe **`us` → 60 Hz NTSC**, suffixes
-**`uk`/`fr`/`de`/`es` → 50 Hz PAL**. Contrôle en une commande — `neost-headless
+Sur un ST couleur, le bit PAL de l'en-tête TOS donne la fréquence par défaut.
+Les images US démarrent habituellement à 60 Hz, les européennes à 50 Hz.
+Contrôle en une commande — `neost-headless
 roms/<rom>.img --frames 120` affiche `video: … @ NN Hz`. Ça **change l'image des
 démos** : les images Spectrum 512 sont calculées pour le 50 Hz et sortent **déchirées**
 en NTSC (fidèlement — Hatari fait pareil). Avant de soupçonner une régression sur un

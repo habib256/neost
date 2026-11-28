@@ -4,6 +4,7 @@
 // =============================================================================
 #include "gui/MediaPages.hpp"
 #include "gui/ConfigWindow.hpp"
+#include "core/Machine.hpp"
 
 #include <algorithm>
 #include <cstdio>
@@ -289,13 +290,12 @@ std::string hardDiskDriveLetters(uint32_t mask) {
     return letters;
 }
 
-void drawHardDiskPage(const std::string& hdDir, const std::string& gemdosDefault,
-                      const std::string& curGemdos, bool gemdosActive, uint32_t gemdosDrives,
-                      const std::string& curAcsi, bool acsiActive, int acsiParts,
-                      bool usatanOn, const std::string& curSd2,
-                      std::string& reqMountGemdos, bool& reqEjectGemdos,
-                      std::string& reqMountAcsi,  bool& reqEjectAcsi,
-                      int& reqUltraSatan, std::string& reqMountSd2, bool& reqEjectSd2) {
+void drawHardDiskPage(ConfigUi& ui) {
+    const auto& hdDir = ui.hdDir;
+    const auto& gemdosDefault = ui.gemdosDir;
+    const auto& machine = *ui.machine;
+    const bool gemdosActive = machine.gemdos.active();
+    const uint32_t gemdosDrives = machine.gemdos.driveMask();
     // Scan mis en cache 2 s, comme la page Disquettes : la fenêtre peut rester ouverte
     // et un parcours de dossier par trame coûte le budget PAL entier sur une grosse
     // ludothèque (cf. la note de drawFloppyPage).
@@ -326,7 +326,7 @@ void drawHardDiskPage(const std::string& hdDir, const std::string& gemdosDefault
                     std::string ext = e.path().extension().string();
                     for (auto& ch : ext) ch = (char)std::tolower((unsigned char)ch);
                     if (ext == ".img" || ext == ".hd" || ext == ".acsi" ||
-                        ext == ".vhd" || ext == ".raw") {
+                        ext == ".vhd" || ext == ".raw" || ext == ".scsi") {
                         acsiCands.push_back({ e.path().string(),
                                               e.path().filename().string() });
                     }
@@ -358,13 +358,13 @@ void drawHardDiskPage(const std::string& hdDir, const std::string& gemdosDefault
         // « conflicting ID » et les clics partent sur le mauvais bouton. driveRow(), page
         // Disquettes, applique déjà cette discipline ; ici elle manquait.
         ImGui::PushID("ejectGemdos");
-        if (IconButton(ICON_FA_EJECT, "Eject the GEMDOS drive")) reqEjectGemdos = true;
+        if (IconButton(ICON_FA_EJECT, "Eject the GEMDOS drive")) ui.reqEjectGemdos = true;
         ImGui::PopID();
         ImGui::SameLine();
         const std::string letters = hardDiskDriveLetters(gemdosDrives);
-        if (!letters.empty()) ImGui::Text("%s %s", letters.c_str(), curGemdos.c_str());
+        if (!letters.empty()) ImGui::Text("%s %s", letters.c_str(), ui.curGemdos.c_str());
         else {
-            ImGui::TextUnformatted(curGemdos.c_str());
+            ImGui::TextUnformatted(ui.curGemdos.c_str());
             ImGui::TextDisabled("(No drive letters available for this folder.)");
         }
         ImGui::TextDisabled("(occupies cartridge port $FA0000 — exclusive with a cartridge)");
@@ -373,49 +373,49 @@ void drawHardDiskPage(const std::string& hdDir, const std::string& gemdosDefault
     }
     for (const auto& c : gemCands) {
         ImGui::PushID(c.path.c_str());
-        if (gemdosActive && samePath(c.path, curGemdos)) ImGui::TextDisabled("●");
-        else if (ImGui::SmallButton("Mount")) reqMountGemdos = c.path;
+        if (gemdosActive && samePath(c.path, ui.curGemdos)) ImGui::TextDisabled("●");
+        else if (ImGui::SmallButton("Mount")) ui.reqMountGemdos = c.path;
         ImGui::SameLine();
         ImGui::TextUnformatted(c.label.c_str());
         ImGui::PopID();
     }
     if (pathEntryRow("##gdPath", "path to a host folder…", g_gdBuf, sizeof g_gdBuf, true))
-        reqMountGemdos = g_gdBuf;
+        ui.reqMountGemdos = g_gdBuf;
 
     ImGui::Separator();
 
-    // ── ACSI ──────────────────────────────────────────────────────────────
-    ImGui::TextDisabled(ICON_FA_HDD " ACSI — hard disk image (target 0)");
-    // acsiActive vient de acsiActive() = anyEnabled(), qui balaie TOUTES les cibles :
-    // l'UltraSatan seul, avec son slot 2 (ID 1) peuplé, suffit à le rendre vrai alors
-    // que la cible 0 — la seule dont parle cette section — est vide. On s'appuie donc
-    // sur curAcsi, qui EST le chemin de la cible 0. Sans lui, la ligne affichait
-    // « mounted:  — 0 partition(s) » : un nom vide, et un décompte de partitions qui
-    // sommait les autres cibles, donc appartenait au slot 2.
-    if (acsiActive && !curAcsi.empty()) {
-        ImGui::PushID("ejectAcsi");
-        if (IconButton(ICON_FA_EJECT, "Eject the ACSI image")) reqEjectAcsi = true;
+    auto diskRow = [&](const char* bus, const std::string& current, int parts,
+                       std::string& mount, bool& eject, char (&path)[512]) {
+        ImGui::PushID(bus);
+        ImGui::TextDisabled(ICON_FA_HDD " %s — hard disk image (target 0)", bus);
+        if (current.empty()) ImGui::TextDisabled("(no disk image mounted)");
+        else {
+            if (IconButton(ICON_FA_EJECT, "Eject the hard disk image")) eject = true;
+            ImGui::SameLine();
+            ImGui::Text("mounted: %s — %d partition(s) on bus",
+                        fs::path(current).filename().string().c_str(), parts);
+        }
+        for (const auto& c : acsiCands) {
+            ImGui::PushID(c.path.c_str());
+            if (samePath(c.path, current)) ImGui::TextDisabled("●");
+            else if (ImGui::SmallButton("Mount")) mount = c.path;
+            ImGui::SameLine();
+            ImGui::TextUnformatted(c.label.c_str());
+            ImGui::PopID();
+        }
+        if (pathEntryRow("##hdPath", "path to a hard disk image…", path, sizeof path, false))
+            mount = path;
         ImGui::PopID();
-        ImGui::SameLine();
-        ImGui::Text("mounted: %s — %d partition(s)",
-                    fs::path(curAcsi).filename().string().c_str(), acsiParts);
-    } else if (acsiActive) {
-        // Pas d'Eject ici : il n'y a pas de carte à retirer, et le bouton lançait
-        // quand même un hard reset.
-        ImGui::TextDisabled("(empty slot)");
-    } else {
-        ImGui::TextDisabled("(no ACSI image mounted)");
+    };
+    int diskParts = machine.fdc.acsiPartitionCount();
+    diskRow("ACSI", machine.fdc.acsiMountedPath(), diskParts, ui.reqMountAcsi, ui.reqEjectAcsi, g_hdBuf);
+    if (machine.machineType() == MachineType::Tt) {
+        static char scsiPath[512]{};
+        const auto& scsi = machine.bus.ttScsi;
+        const int parts = scsi.partitionCount();
+        diskParts += parts;
+        diskRow("SCSI", scsi.mountedPath(), parts, ui.reqMountScsi, ui.reqEjectScsi, scsiPath);
     }
-    for (const auto& c : acsiCands) {
-        ImGui::PushID(c.path.c_str());
-        if (acsiActive && samePath(c.path, curAcsi)) ImGui::TextDisabled("●");
-        else if (ImGui::SmallButton("Mount")) reqMountAcsi = c.path;
-        ImGui::SameLine();
-        ImGui::TextUnformatted(c.label.c_str());
-        ImGui::PopID();
-    }
-    if (pathEntryRow("##hdPath", "path to a hard disk image…", g_hdBuf, sizeof g_hdBuf, false))
-        reqMountAcsi = g_hdBuf;
 
     if (gemCands.empty() && acsiCands.empty())
         ImGui::TextDisabled("(nothing in %s/ — drop a folder or an image there)", hdDir.c_str());
@@ -424,24 +424,24 @@ void drawHardDiskPage(const std::string& hdDir, const std::string& gemdosDefault
     // slot 1 EST l'image ACSI ci-dessus (ID 0) ; le slot 2 (ID 1) se monte ici.
     // Sans carte, un slot répond quand même (INQUIRY « JOOKIE  UltraSatan »).
     ImGui::Separator();
-    bool us = usatanOn;
+    bool us = machine.ultraSatanEnabled();
     if (ImGui::Checkbox("UltraSatan (2 SD slots on ACSI IDs 0-1, JOOKIE INQUIRY, RTC, 'US' commands)", &us))
-        reqUltraSatan = us ? 1 : 0;
-    if (usatanOn) {
+        ui.reqUltraSatan = us ? 1 : 0;
+    if (machine.ultraSatanEnabled()) {
         ImGui::TextDisabled("slot 1 = the ACSI image above (ID 0) — slot 2 (ID 1):");
-        if (!curSd2.empty()) {
+        if (!ui.curSd2.empty()) {
             ImGui::PushID("ejectSd2");
-            if (IconButton(ICON_FA_EJECT, "Eject the slot 2 card")) reqEjectSd2 = true;
+            if (IconButton(ICON_FA_EJECT, "Eject the slot 2 card")) ui.reqEjectSd2 = true;
             ImGui::PopID();
             ImGui::SameLine();
-            ImGui::Text("slot 2: %s", fs::path(curSd2).filename().string().c_str());
+            ImGui::Text("slot 2: %s", fs::path(ui.curSd2).filename().string().c_str());
         } else {
             ImGui::TextDisabled("(slot 2 empty)");
         }
         for (const auto& c : acsiCands) {
             ImGui::PushID(("sd2" + c.path).c_str());
-            if (!curSd2.empty() && samePath(c.path, curSd2)) ImGui::TextDisabled("●");
-            else if (ImGui::SmallButton("Slot 2")) reqMountSd2 = c.path;
+            if (!ui.curSd2.empty() && samePath(c.path, ui.curSd2)) ImGui::TextDisabled("●");
+            else if (ImGui::SmallButton("Slot 2")) ui.reqMountSd2 = c.path;
             ImGui::SameLine();
             ImGui::TextUnformatted(c.label.c_str());
             ImGui::PopID();
@@ -450,21 +450,20 @@ void drawHardDiskPage(const std::string& hdDir, const std::string& gemdosDefault
         ImGui::SetNextItemWidth(-70.0f);
         ImGui::InputTextWithHint("##sd2Path", "path to a raw SD image for slot 2…", g_sd2Buf, sizeof g_sd2Buf);
         ImGui::SameLine();
-        if (ImGui::Button("Mount##sd2Free") && g_sd2Buf[0]) reqMountSd2 = g_sd2Buf;
+        if (ImGui::Button("Mount##sd2Free") && g_sd2Buf[0]) ui.reqMountSd2 = g_sd2Buf;
     }
 
     uint32_t acsiDrives = 0;
-    if (acsiActive)
-        for (int drive = 2; drive < 26 && drive - 2 < acsiParts; ++drive)
-            acsiDrives |= uint32_t(1) << drive;
+    for (int drive = 2; drive < 26 && drive - 2 < diskParts; ++drive)
+        acsiDrives |= uint32_t(1) << drive;
     const uint32_t sharedDrives = gemdosActive ? gemdosDrives & acsiDrives : 0;
     if (sharedDrives) {
         const std::string letters = hardDiskDriveLetters(sharedDrives);
         ImGui::TextColored(ImVec4(1.f, .6f, .2f, 1.f),
-                           "GEMDOS and ACSI both use %s", letters.c_str());
+                           "GEMDOS and disk partitions both use %s", letters.c_str());
     }
     ImGui::Separator();
-    ImGui::TextDisabled("Folder = GEMDOS drive, file = ACSI image. Mounting restarts");
+    ImGui::TextDisabled("Mounting restarts");
     ImGui::TextDisabled("the machine (TOS only probes disks at boot).");
 }
 

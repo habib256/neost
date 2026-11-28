@@ -47,7 +47,14 @@ Bus::Bus(std::size_t ramBytes, MachineType profile) : machine(profile) {
 // donc de l'état machine runtime, sans lequel la RAM restaurée pointe sur un port
 // cartouche dépeuplé. L'empreinte d'en-tête refuse de toute façon un rechargement croisé.
 void Bus::serialize(StateArchive& ar) {
-    ar.vec(ram);
+    if (machine == MachineType::Tt) {
+        uint32_t installed = static_cast<uint32_t>(ram.size());
+        ar(installed);
+        ar.check(installed == ram.size(), "TT ST-RAM size differs from header");
+        ar.raw(ram.data(), ram.size());
+    } else {
+        ar.vec(ram);
+    }
     ar.vec(cart);   // cf. en-tête : porte le vecteur GEMDOS sauvegardé, pas qu'une image
     // La cartouche est décodée par read8Slow AVANT le MMIO, pour tout
     // addr < CART_BASE + cart.size() (Bus.cpp:369 → 373). loadCart plafonne l'image à
@@ -67,12 +74,22 @@ void Bus::serialize(StateArchive& ar) {
         ar.check((ram.size() % 1024) == 0
                  && (kb == 128 || kb == 256 || kb == 512 || kb == 640
                      || kb == 1024 || kb == 2048 || kb == 2176 || kb == 2560
-                     || kb == 4096),
+                     || kb == 4096 || (machine == MachineType::Tt && kb == 10240)),
                  "Bus::ram.size() hors des configs ST supportées");
     }
 
     // Profil machine + config ROM/TOS chargée.
-    ar(machine);
+    auto savedMachine = machine;
+    ar(savedMachine);
+    ar.check(savedMachine == machine, "Bus machine disagrees with state header");
+    if (machine == MachineType::Tt) {
+        ar.raw(ttRam.data(), ttRam.size());
+        ar(ttVideoMode_); ar(ttPalette_);
+        ar(ttSccDmaAddress_); ar(ttSccDmaCount_);
+        ar(ttSccDmaControl_); ar(ttSccDmaLanes_); ar(ttSccDmaResidue_);
+        ar.check((ttSccDmaControl_ & 0x3C) == 0 && ttSccDmaLanes_ < 8,
+                 "TT SCC DMA control or residue lanes out of range");
+    }
     ar(romBase);
     ar(tosVersion);
 
@@ -138,7 +155,13 @@ void Bus::peripheralReset() {
     if (dmasnd && machine == MachineType::Ste) dmasnd->resbReset();
     if (psg)     psg->reset();             // PSG_Reset
     if (mfp)     mfp->resetChip();         // MFP_Reset_All
-    if (mfpTt)   mfpTt->resetChip();
+    if (mfpTt) {
+        mfpTt->resetChip();
+        ttScsi.reset();
+        ttScsi.syncIrq(*this);
+        resetTtSccDma();
+        if (scc) scc->reset();
+    }
     if (fdc)     fdc->reset(/*cold=*/false);   // FDC_Reset(false)
 }
 
@@ -174,9 +197,9 @@ bool Bus::loadTos(const std::string& path) {
 
     bool baseFromHeader = false;
     const uint32_t base = tosImageBase(img.data(), img.size(), &baseFromHeader);
-    if (machine == MachineType::Tt &&
+    if (machineHas68030(machine) &&
         (!baseFromHeader || base != stmap::ROM_E00000 || img.size() != 512u * 1024u)) {
-        neost::log::err("[Bus] TT requires a 512 KB TOS image linked at $E00000: %s\n", path.c_str());
+        neost::log::err("[Bus] %s requires a 512 KB TOS image linked at $E00000: %s\n", machineName(machine), path.c_str());
         return false;
     }
     rom = std::move(img);
@@ -336,7 +359,7 @@ namespace {
 // la banque visée n'est pas peuplée (→ zone « void » : on relit le dernier mot du
 // bus de données [cpuDb], l'écriture est perdue — cf. Hatari VoidMem_*).
 int64_t Bus::mmuTranslate(uint32_t addr) const {
-    if (machine == MachineType::Tt) return addr < ram.size() ? static_cast<int64_t>(addr) : -1;
+    if (machineHas68030(machine)) return addr < ram.size() ? static_cast<int64_t>(addr) : -1;
     const uint8_t conf = glue ? glue->memConfig_ : memConfigForBytes(ram.size());
     const uint32_t mmuB0 = mmuBank0Size(conf, machine);
     // STMemory_MMU_ConfToBank (Hatari) : seuls le ST/Mega ST (Config_IsMachineST,
@@ -454,7 +477,8 @@ uint8_t* Bus::hostRamPtr(uint32_t addr, uint32_t len) {
         const uint32_t off = addr - kTtRamBase;
         return off < ttRam.size() && len <= ttRam.size() - off ? ttRam.data() + off : nullptr;
     }
-    if (addr >= 0x400000 || len > 0x400000 - addr) return nullptr;
+    const uint32_t limit = stRamWindowEnd();
+    if (addr >= limit || len > limit - addr) return nullptr;
     const int64_t p0 = mmuTranslate(addr);
     const int64_t p1 = mmuTranslate(addr + len - 1);
     if (p0 < 0 || p1 < 0) return nullptr;
@@ -490,7 +514,7 @@ uint8_t Bus::read8Slow(uint32_t addr) {
     if (addr < 8 && addr < rom.size()) return rom[addr];
 
     // Espace RAM ($0-$3FFFFF) : décodé par le MMU (banques + aliasing).
-    if (addr < 0x400000) return ramSpaceRead8(addr);
+    if (addr < stRamWindowEnd()) return ramSpaceRead8(addr);
 
     // ROM TOS. La fenêtre décodée dépasse le fichier (1 Mo à $E00000, cf.
     // romWindowSize) : au-delà du TOS chargé on lit 0, comme le tampon ROM
@@ -589,7 +613,7 @@ void Bus::write8Slow(uint32_t addr, uint8_t v) {
 
     // Espace RAM ($0-$3FFFFF) : décodé par le MMU (banques + aliasing). Une banque
     // déclarée mais sans puce absorbe l'écriture dans le vide.
-    if (addr < 0x400000) {
+    if (addr < stRamWindowEnd()) {
         const int64_t phys = mmuTranslate(addr);
         if (phys >= 0) { ram[static_cast<std::size_t>(phys)] = v; return; }
         // Écriture perdue hors de la RAM posée, par une instruction en RAM : retenue
@@ -660,25 +684,47 @@ void Bus::buildIoFault() const {
                 ioFault_[addr - stmap::MMIO_BASE] = 0;
         }
     };
+    if (machine == MachineType::Falcon) {
+        // [A] Lectures sur Falcon, tests/buserror/results/fal_{n,c}_{b,w}.txt
+        // (archive Hatari @ 36a8acf0). Les bornes de fin des relevés sont exclues.
+        // [F] Les écritures suivent provisoirement le même décodage.
+        const bool compat = !(falconBusControl_ & 0x20);
+        if (compat) {
+            clear(0xFF8000, 0x400); clear(0xFF8560, 1); clear(0xFF8564, 1);
+            clear(0xFF8800, 0x114); clear(0xFF8960, 16);
+            clear(0xFF8C00, 0x100); clear(0xFF9000, 0x1000);
+            clear(0xFFC020, 2); clear(0xFFD020, 1);
+            clear(0xFFD420, 1); clear(0xFFD425, 1);
+        } else {
+            clear(0xFF8000, 2); clear(0xFF8006, 2); clear(0xFF800C, 2);
+            clear(0xFF8200, 0xC4); clear(0xFF8800, 4);
+            clear(0xFF8900, 0x14); clear(0xFF8960, 4); clear(0xFF8C80, 8);
+            clear(0xFF9200, 4); clear(0xFF9210, 8); clear(0xFF9220, 4);
+            clear(0xFF9800, 0x400);
+        }
+        clear(0xFF8604, 12); clear(0xFF8920, 6); clear(0xFF8930, 20);
+        clear(0xFF8A00, 0x40); clear(0xFFA200, 8); clear(0xFFFA00, 0x30);
+        clear(0xFFFC00, 8); clear(0xFFFF82, 2);
+        ioFaultMachine_ = machine;
+        ioFaultBuilt_ = true;
+        return;
+    }
     if (machine == MachineType::Tt) {
-        // [B] Atari TT030 Hardware Reference Manual, juin 1990, §V, « ST/TT I/O map ».
-        // [D] Hatari ioMemTabTT.c @ 36a8acf0 pour les voies d'octets des puces.
-        clear(0xFF8000, 2);
-        clear(0xFF8200, 16);
-        clear(0xFF8240, 36);
-        clear(0xFF8400, 512);
-        clear(0xFF8604, 12);
-        clear(0xFF8700, 22);
-        clear(0xFF8780, 16);
+        // [A] buserr_b.s et buserr_w.s, résultats d’un TT TOS 3.06 conservés
+        // dans Hatari 36a8acf0, tests/buserror/results/tt_{b,w}.txt.
+        // Les fins des plages du relevé sont exclusives. [F] Le même décodage
+        // sert aux écritures tant qu’un relevé de ces cycles ne les distingue pas.
+        clear(0xFF8000, 2); clear(0xFF8200, 16);
+        clear(0xFF8240, 64); clear(0xFF8400, 512);
+        clear(0xFF8608, 8); clear(0xFF8700, 32); clear(0xFF8780, 16);
+        for (uint32_t a = 0xFF8800; a <= 0xFF88FE; a += 2) clear(a, 1);
+        clear(0xFF8900, 0x14); clear(0xFF8920, 32);
         clear(0xFF8961, 1); clear(0xFF8963, 1);
-        clear(0xFF8C00, 22);
-        clear(0xFF8C80, 8);
+        clear(0xFF8C00, 32); clear(0xFF8C80, 16);
         for (uint32_t a = 0xFF8E01; a <= 0xFF8E0F; a += 2) clear(a, 1);
-        clear(0xFF9200, 2);
+        clear(0xFF9000, 2); clear(0xFF9200, 2);
         for (uint32_t a = 0xFFFA81; a <= 0xFFFABF; a += 2) clear(a, 1);
-        clear(0xFF8800, 4);
-        clear(0xFF8900, 0x20); clear(0xFF8920, 6);
-        clear(0xFFFC00, 8);
+        for (uint32_t a = 0xFFFC00; a <= 0xFFFC0E; a += 2) clear(a, 1);
     } else if (machineIsSte(machine)) {
         for (const auto& s : STE_OK) clear(s.addr, s.span);
     } else {
@@ -698,7 +744,7 @@ void Bus::buildIoFault() const {
     for (uint32_t a = 0xFFFA01; a <= 0xFFFA3F; a += 2) clear(a, 1);
 
     // ACIA clavier/MIDI + RTC + zone void contiguë : $FFFC00-$FFFDFF non fautif.
-    if (machine != MachineType::Tt) {
+    if (!machineHas68030(machine)) {
         clear(0xFFFC00, 0x200);
         // PSG : miroir matériel des 4 registres sur tout $FF8800-$FF88FF (Hatari).
         clear(0xFF8800, 0x100);
@@ -737,7 +783,7 @@ bool Bus::busFault(uint32_t addr) const {
     }
 
     // RAM ($0-$3FFFFF) : décodée par le MMU ; jamais de bus error (banque vide → 0).
-    if (addr < 0x400000) return machine == MachineType::Tt && addr >= ram.size();
+    if (addr < stRamWindowEnd()) return machineHas68030(machine) && addr >= ram.size();
 
     // ROM TOS : jamais de bus error sur TOUTE la fenêtre décodée (1 Mo à $E00000,
     // 192 Ko à $FC0000 — cf. romWindowSize), pas seulement la taille du fichier.
@@ -829,12 +875,8 @@ bool Bus::busSelfTest() {
     return fail == 0;
 }
 
-bool Bus::busFaultNSlow(uint32_t addr, unsigned n, bool write) const {
-    const uint32_t last = normalizeAddress(addr + n - 1);
+bool Bus::protectedBusCycle(uint32_t addr, bool write) const {
     addr = normalizeAddress(addr);
-    const bool tt = machine == MachineType::Tt;
-    if (tt && (last < addr || last - addr != n - 1)) return true;
-
     // 1) Écritures TOUJOURS fautives, même en superviseur (cf. Bus.hpp) : la ROM
     //    TOS et le port cartouche sont physiquement en lecture seule (Hatari
     //    ROMmem_*put → bus error — certains chargeurs s'en servent), et les 8
@@ -847,15 +889,20 @@ bool Bus::busFaultNSlow(uint32_t addr, unsigned n, bool write) const {
         if (steRomSelectVoid(addr) || steCartWindow(addr)) return true;
     }
 
-    // 2) Protection superviseur (GLUE/MMU) : en mode utilisateur, $0-$7FF et tout
-    //    l'espace IO ($FF8000-$FFFFFF) fautent — port de SysMem_*get/put (memory.c)
-    //    et du test is_super_access d'ioMem.c. Le bit S n'est consulté QUE si
-    //    l'adresse est concernée (l'immense majorité des accès l'évite).
-    if (addr < 0x800 || (addr >= stmap::MMIO_BASE && addr <= stmap::ADDR_MASK)) {
-        // Sur TT, FC2 décrit le cycle physique, y compris les recherches
-        // PMMU et les transferts MOVES dont le FC diffère du bit S.
-        if (cpu && !(tt ? cpu->supervisorBusCycle() : cpu->supervisor())) return true;
-    }
+    // Protection de la RAM système et de l'espace d'E/S. Sur 68030, FC2
+    // décrit le cycle physique, même pour MOVES ou la recherche des descripteurs.
+    if (addr < 0x800 || (addr >= stmap::MMIO_BASE && addr <= stmap::ADDR_MASK))
+        return cpu && !(machineHas68030(machine) ? cpu->supervisorBusCycle() : cpu->supervisor());
+    return false;
+}
+
+bool Bus::busFaultNSlow(uint32_t addr, unsigned n, bool write) const {
+    const uint32_t last = normalizeAddress(addr + n - 1);
+    addr = normalizeAddress(addr);
+    const bool tt = machine == MachineType::Tt;
+    if (tt && (last < addr || last - addr != n - 1)) return true;
+
+    if (protectedBusCycle(addr, write)) return true;
 
     // 3) Banque sélectionnée par l'adresse de DÉPART (Hatari cpu/memory.c : le
     //    dispatch lget/wget choisit la banque sur le premier octet). Un accès qui
@@ -863,8 +910,20 @@ bool Bus::busFaultNSlow(uint32_t addr, unsigned n, bool write) const {
     //    s'il déborde dedans : `move.l $FF7FFE` faute inconditionnellement
     //    (BusErrMem_bank), il ne « sauve » pas ses octets $FF8000-01.
     if (addr < stmap::MMIO_BASE || (tt && addr >= kTtRamBase))
-        return busFault(addr) || (tt && busFault(last));
+        return busFault(addr) || (machineHas68030(machine) && busFault(last));
     if (tt && last > stmap::ADDR_MASK) return true;
+
+    // [A] Le DMA disquette du TT acquitte les mots $8604/$8606, même si
+    // aucune de leurs voies ne répond à la lecture d’un octet isolé.
+    if (tt && n >= 2 && (addr == 0xFF8604 || addr == 0xFF8606)) return false;
+
+    // [A] Falcon en mode compatible : certaines voies acquittent seulement
+    // la lecture octet ou la lecture mot (fal_c_b.txt et fal_c_w.txt, ci-dessus).
+    if (machine == MachineType::Falcon && !(falconBusControl_ & 0x20) && n == 2) {
+        if (addr == 0xFF8560 || addr == 0xFF8564) return true;
+        if (addr >= 0xFFC020 && addr < 0xFFFA00)
+            return addr != 0xFFD074 && addr != 0xFFD520 && addr != 0xFFD530;
+    }
 
     // 4) Espace IO : carte par octet (whitelist ioMem) — un word/long ne faute
     //    que si TOUS ses octets fautent.
@@ -951,7 +1010,7 @@ bool Bus::megaSteCacheUpdate(uint32_t addr, int size, uint16_t val, bool write, 
 // -----------------------------------------------------------------------------
 uint8_t Bus::dmaRead8(uint32_t addr) {
     addr &= stmap::ADDR_MASK;
-    if (addr >= 0x400000) return 0x00;
+    if (addr >= stRamWindowEnd()) return 0x00;
     // Accès OCTET : une banque vide relit l'octet bas du bus ouvert (VoidMem_bget),
     // quelle que soit la largeur du dernier accès CPU.
     const uint8_t saved = ioAccessWidth_;
@@ -963,7 +1022,7 @@ uint8_t Bus::dmaRead8(uint32_t addr) {
 
 void Bus::dmaWrite8(uint32_t addr, uint8_t v) {
     addr &= stmap::ADDR_MASK;
-    if (addr >= 0x400000) return;
+    if (addr >= stRamWindowEnd()) return;
     // Les vecteurs $0-$7 : la copie RAM EST écrite (cycle RAM). L'ancienne garde
     // « addr < 8 » protégeait l'idiome de reboot à chaud « move.l $4.w,a0 ; jmp (a0) »
     // d'un pointeur DMA dégénéré à 0 ; ce n'est plus nécessaire, toute lecture CPU de
@@ -1018,7 +1077,7 @@ uint16_t Bus::ramCycleRead16Slow(uint32_t addr) {
     const uint8_t saved = ioAccessWidth_;
     ioAccessWidth_ = 2;
     const uint16_t hi = ramSpaceRead8(addr);
-    const uint16_t v  = uint16_t((hi << 8) | ramSpaceRead8((addr + 1) & 0x3FFFFFu));
+    const uint16_t v  = uint16_t((hi << 8) | ramSpaceRead8((addr + 1) & ramCycleMask()));
     ioAccessWidth_ = saved;
     return v;
 }
@@ -1032,7 +1091,7 @@ uint8_t Bus::peek8(uint32_t addr) const {
         return off < ttRam.size() ? ttRam[off] : 0xFF;
     }
     if (addr < 8 && addr < rom.size()) return rom[addr];   // vecteurs reset : ROM (cf. read8Slow)
-    if (addr < 0x400000) {
+    if (addr < stRamWindowEnd()) {
         const int64_t phys = mmuTranslate(addr);
         return phys >= 0 ? ram[static_cast<std::size_t>(phys)] : 0xFF;
     }
@@ -1056,7 +1115,7 @@ bool Bus::peekMapped8(uint32_t addr, uint8_t& v) const {
         v = ttRam[off];
         return true;
     }
-    if (addr < 0x400000) {
+    if (addr < stRamWindowEnd()) {
         const int64_t phys = mmuTranslate(addr);
         if (phys < 0) return false;
         v = ram[static_cast<std::size_t>(phys)];
@@ -1160,11 +1219,11 @@ void Bus::wrShifter(uint32_t a, uint8_t v) {
         // [D] Hatari video.c @ 36a8acf0, Video_TTColorRegs_STRegWrite :
         // seules les écritures mot/long commandent la palette ST sur TT.
         if (ioAccessWidth_ < 2) return;
+        shifter->beforeTtPaletteChange();
         const unsigned index = (a - 0xFF8240u) / 2;
         const unsigned bank = ttVideoMode() & 15;
         const unsigned off = (bank * 16 + index) * 2;
         const uint16_t previous = shifter->palette[index];
-        shifter->write8(a, v);
         const uint16_t st = ((a & 1) ? (previous & 0xFF00) | v
                                      : (previous & 0x00FF) | (uint16_t(v) << 8)) & 0x0FFF;
         shifter->palette[index] = st;
@@ -1173,6 +1232,9 @@ void Bus::wrShifter(uint32_t a, uint8_t v) {
         ttPalette_[off + 1] = uint8_t(tt);
         return;
     }
+    // [B] Manuel TT §III.8.1 : les deux registres sélectionnent la résolution.
+    if (machine == MachineType::Tt && a == 0xFF8260u)
+        ttVideoMode_[0] = uint8_t((ttVideoMode_[0] & 0x90) | (v & 3));
     shifter->write8(a, v);
 }
 
@@ -1200,11 +1262,11 @@ void Bus::wrPsg(uint32_t a, uint8_t v) {
 uint8_t Bus::rdFdc(uint32_t a) {
     // Le registre de densité est câblé seulement sur Mega STE (ioMem.c).
     // Ailleurs, les octets autorisés par la carte des bus errors sont void.
-    if (a >= 0xFF860E && machine != MachineType::MegaSte && machine != MachineType::Tt) return 0xFF;
+    if (a >= 0xFF860E && machine != MachineType::MegaSte && !machineHas68030(machine)) return 0xFF;
     return fdc->read8(a);
 }
 void    Bus::wrFdc(uint32_t a, uint8_t v) {
-    if (a >= 0xFF860E && machine != MachineType::MegaSte && machine != MachineType::Tt) return;
+    if (a >= 0xFF860E && machine != MachineType::MegaSte && !machineHas68030(machine)) return;
     fdc->write8(a, v);
     if (cpu) cpu->updateIpl();            // l'INTRQ FDC (GPIP5) a pu changer
 }
@@ -1250,6 +1312,8 @@ void Bus::wrMfp(uint32_t a, uint8_t v) {
     if (cpu && !blitterMasterAccess) cpu->addMfpWaitCycles();   // cf. rdMfp
     Mfp* chip = a >= 0xFFFA80u ? mfpTt : mfp;
     chip->write8(a, v);
+    if (chip == mfpTt && scc && (a == 0xFFFA9Du || a == 0xFFFAA3u))
+        scc->updateTtClock();
     if (cpu) cpu->updateIpl();            // (dé)masquage, fin d'interruption...
 }
 
@@ -1409,18 +1473,20 @@ void    Bus::wrFpu(uint32_t a, uint8_t v) { fpu.write8(a, v); }
 uint8_t Bus::rdScu(uint32_t a) { return scu.read8(a); }
 void    Bus::wrScu(uint32_t a, uint8_t v) {
     // Écrire un masque (dé)masque des IRQ → on recalcule l'IPL CPU (gating conditionnel).
-    if (scu.write8(a, v) && cpu) cpu->updateIpl();
+    if (scu.write8(a, v, machine == MachineType::Tt) && cpu) cpu->updateIpl();
 }
 
 // SCC Z85C30 ($FF8C80-$FF8C87) — Mega STE. Lecture comme écriture peuvent (dé)masquer
 // l'IRQ niveau 5.
 uint8_t Bus::rdScc(uint32_t a) {
     const uint8_t v = scc->read8(a);
+    if (machine == MachineType::Tt) runTtSccDma();
     if (cpu) cpu->updateIpl();
     return v;
 }
 void Bus::wrScc(uint32_t a, uint8_t v) {
     scc->write8(a, v);
+    if (machine == MachineType::Tt) runTtSccDma();
     if (cpu) cpu->updateIpl();
 }
 
@@ -1488,9 +1554,122 @@ void Bus::steVpaVoidWait(uint32_t addr) {
     cpu->addAciaWaitCycles();
 }
 
+void Bus::resetFalconIo() {
+    falconNvram_.reset();
+    ioFaultBuilt_ = false;
+    falconBusControl_ = 0x21;
+    falconVideo_.fill(0);
+    falconStPalette_ = false;
+    falconGpio_.fill(0);
+    falconPalette_.fill(0);
+}
+
+// [D] Hatari src/ioMemTabFalcon.c:243-291 @ 36a8acf0. Latches de programmation
+// du VIDEL, distincts des compteurs de balayage qui évoluent à chaque ligne.
+static bool falconVideoLatch(uint32_t addr) {
+    return (addr >= 0xFF820E && addr <= 0xFF8211) ||
+           (addr >= 0xFF8266 && addr <= 0xFF8267) ||
+           (addr >= 0xFF8282 && addr <= 0xFF8291) ||
+           (addr >= 0xFF82A2 && addr <= 0xFF82AD) ||
+           (addr >= 0xFF82C0 && addr <= 0xFF82C3);
+}
+
 void Bus::resetTtIo() {
-    ttIo_.fill(0);
+    ttVideoMode_.fill(0);
     ttPalette_.fill(0);
+    resetTtSccDma();
+    ttScsi.reset();
+    ttScsi.syncIrq(*this);
+}
+
+// [B] Atari TT030 Hardware Reference Manual, juin 1990, §V, « DMA SCC » :
+// pointeur et décompte sur les octets impairs, résidu dans les mots
+// $FF8C10/12, direction, armement, fin de compte et erreur bus dans $FF8C15.
+namespace {
+constexpr uint8_t kSccDmaTransmit = 0x01;
+constexpr uint8_t kSccDmaEnable = 0x02;
+constexpr uint8_t kSccDmaComplete = 0x40;
+constexpr uint8_t kSccDmaError = 0x80;
+constexpr uint8_t kSccDmaStatus = kSccDmaComplete | kSccDmaError;
+}
+
+void Bus::syncTtSccDmaIrq() {
+    // [B] Atari TT030/32 C301762-001 feuilles 6/9 et manuel §V : XDMAIRQ
+    // rejoint GPIP2 du deuxième MFP, actif bas.
+    if (mfpTt && mfpTt->setTtGpipLine(2, !(ttSccDmaControl_ & kSccDmaStatus)) && cpu)
+        cpu->updateIpl();
+}
+
+void Bus::resetTtSccDma() {
+    ttSccDmaAddress_ = ttSccDmaCount_ = 0;
+    ttSccDmaControl_ = ttSccDmaLanes_ = 0;
+    ttSccDmaResidue_.fill(0);
+    syncTtSccDmaIrq();
+}
+
+uint8_t Bus::readTtSccDma(uint32_t addr) {
+    const unsigned reg = addr - 0xFF8C00u;
+    if (reg < 16) {
+        if (!(reg & 1)) return 0;
+        const uint32_t value = reg < 8 ? ttSccDmaAddress_ : ttSccDmaCount_;
+        return uint8_t(value >> (24 - (reg & 6) * 4));
+    }
+    if (reg < 20) return ttSccDmaResidue_[reg - 16];
+    if (reg != 21) return 0;
+    const uint8_t control = ttSccDmaControl_;
+    ttSccDmaControl_ &= ~kSccDmaStatus;
+    syncTtSccDmaIrq();
+    return control;
+}
+
+void Bus::writeTtSccDma(uint32_t addr, uint8_t value) {
+    const unsigned reg = addr - 0xFF8C00u;
+    if (reg < 16 && (reg & 1)) {
+        uint32_t& word = reg < 8 ? ttSccDmaAddress_ : ttSccDmaCount_;
+        const unsigned shift = 24 - (reg & 6) * 4;
+        word = (word & ~(0xFFu << shift)) | (uint32_t(value) << shift);
+        if (reg < 8) ttSccDmaLanes_ = 0;
+    } else if (reg == 21) {
+        const uint8_t oldControl = ttSccDmaControl_;
+        ttSccDmaControl_ = (oldControl & kSccDmaStatus) |
+                           (value & (kSccDmaTransmit | kSccDmaEnable));
+        if ((oldControl ^ value) & kSccDmaTransmit) ttSccDmaLanes_ = 0;
+        runTtSccDma();
+    }
+}
+
+void Bus::runTtSccDma() {
+    if (machine != MachineType::Tt || !scc || !(ttSccDmaControl_ & kSccDmaEnable)) return;
+    // [B] TT030/32 C301762-001 feuille 9 : XSCCRQ est relié uniquement à
+    // W/REQ A de l'U902. Le DMAC ne voit pas W/REQ B ni DTR/REQ.
+    const bool transmit = (ttSccDmaControl_ & kSccDmaTransmit) != 0;
+    // [B] Field Service Manual C302483-001 §2.2.7.1 : assemblage en mots
+    // longs via le DCU. [F] Service dans le même cycle que le /REQ. Les
+    // créneaux d'arbitrage et le deuxième long mot du DCU restent à dater.
+    for (int i = 0; i < 3 && ttSccDmaCount_ && scc->dmaRequestA(transmit); ++i) {
+        uint8_t* byte = hostRamPtr(ttSccDmaAddress_, 1);
+        if (!byte) {
+            ttSccDmaControl_ = (ttSccDmaControl_ & ~kSccDmaEnable) | kSccDmaError;
+            break;
+        }
+        if (transmit) {
+            scc->write8(0xFF8C83u, *byte);
+        } else {
+            const unsigned lane = ttSccDmaAddress_ & 3;
+            ttSccDmaResidue_[lane] = scc->read8(0xFF8C83u);
+            ttSccDmaLanes_ |= uint8_t(1u << lane);
+            if (lane == 3) {
+                for (unsigned n = 0; n < 4; ++n)
+                    if (ttSccDmaLanes_ & (1u << n))
+                        byte[static_cast<int>(n) - static_cast<int>(lane)] = ttSccDmaResidue_[n];
+                ttSccDmaLanes_ = 0;
+            }
+        }
+        ++ttSccDmaAddress_;
+        if (--ttSccDmaCount_ == 0)
+            ttSccDmaControl_ = (ttSccDmaControl_ & ~kSccDmaEnable) | kSccDmaComplete;
+    }
+    syncTtSccDmaIrq();
 }
 
 void Bus::syncTtPaletteToSt(unsigned index) {
@@ -1500,21 +1679,36 @@ void Bus::syncTtPaletteToSt(unsigned index) {
     shifter->palette[index] = uint16_t(((tt & 0xEEE) >> 1) | ((tt & 0x111) << 3));
 }
 
-int Bus::ttIoLatch(uint32_t addr) {
-    if (addr >= 0xFF8262u && addr <= 0xFF8263u) return addr - 0xFF8262u;
-    if (addr >= 0xFF8700u && addr <= 0xFF8715u) return 2 + addr - 0xFF8700u;
-    if (addr >= 0xFF8C00u && addr <= 0xFF8C15u) return 24 + addr - 0xFF8C00u;
-    if (addr >= 0xFF8780u && addr <= 0xFF878Fu) return 46 + addr - 0xFF8780u;
-    if (addr == 0xFF8961u) return 62;
-    if (addr == 0xFF8963u) return 63;
-    return -1;
-}
-
 uint8_t Bus::mmioRead8(uint32_t addr) {
+    if (machine == MachineType::Falcon) {
+        if (addr == 0xFF8961) return falconNvram_.index();
+        if (addr == 0xFF8963) return falconNvram_.read(rtc);
+        // [D] Hatari src/stMemory.c:423-460 @ 36a8acf0, straps RAM et moniteur.
+        if (addr == 0xFF8006) return (mfp && !mfp->colorMonitor() ? 0 : 0x80) |
+                                     (ram.size() == (14u << 20) ? 0x26 : ram.size() == (1u << 20) ? 0x06 : 0x16);
+        if (addr == 0xFF8007) return falconBusControl_;
+        // [D] Hatari src/ioMemTabFalcon.c:171-174 @ 36a8acf0, DIP par défaut.
+        if (addr == 0xFF9200) return 0xBF;
+        if (addr >= 0xFF8940 && addr <= 0xFF8943) return falconGpio_[addr - 0xFF8940];
+        if (falconVideoLatch(addr)) return falconVideo_[addr & 0xFF];
+        if (addr >= 0xFF9800 && addr <= 0xFF9BFF) return falconPalette_[addr - 0xFF9800];
+    }
     if (machine == MachineType::Tt) {
+        // [B] Atari TT030 Hardware Reference Manual § II.7 : adresse en écriture seule.
+        if (addr == 0xFF8961u) return 0xFF;
+        if (addr == 0xFF8963u) {
+            const uint8_t value = ttRtc_.read();
+            if (cpu) cpu->updateIpl();
+            return value;
+        }
+        if ((addr >= 0xFF8700u && addr <= 0xFF8715u) ||
+            (addr >= 0xFF8780u && addr <= 0xFF878Fu)) return ttScsi.read(*this, addr);
         if (addr >= 0xFF8400u && addr < 0xFF8600u) return ttPalette_[addr - 0xFF8400u];
-        if (const int i = ttIoLatch(addr); i >= 0) return ttIo_[i];
-        if (addr == 0xFF9200u) return 0xBF;
+        if (addr == 0xFF8262u || addr == 0xFF8263u) return ttVideoMode_[addr & 1];
+        if (addr >= 0xFF8C00u && addr <= 0xFF8C15u) return readTtSccDma(addr);
+        // [B] Atari TT030/32 C301762-001 rév. G, feuille 2 : J203-7
+        // actif bas via U207 vers D30. Kit C302563-001, installation : ON pour 1,44 Mo.
+        if (addr == 0xFF9200u) return ttHdFloppy_ ? 0xBF : 0xFF;
         if (addr == 0xFF9201u) return 0;
     }
     if (const MmioSlot* s = mmioSlotFor(addr)) return (this->*(s->read))(addr);
@@ -1532,17 +1726,69 @@ uint8_t Bus::mmioRead8(uint32_t addr) {
 }
 
 void Bus::mmioWrite8(uint32_t addr, uint8_t v) {
+    if (machine == MachineType::Falcon) {
+        if (addr == 0xFF8961) { falconNvram_.select(v); return; }
+        if (addr == 0xFF8963) { falconNvram_.write(v, rtc); return; }
+        if (addr == 0xFF8006) return;
+        if (addr == 0xFF8007) {
+            if ((falconBusControl_ ^ v) & 0x20) ioFaultBuilt_ = false;
+            falconBusControl_ = v;
+            if (cpu) cpu->setBusSpeed(v & 1);
+            return;
+        }
+        // [C] TOS 4.04 $E0003E initialise la direction GPIO du Crossbar.
+        if (addr >= 0xFF8940 && addr <= 0xFF8943) { falconGpio_[addr - 0xFF8940] = v; return; }
+        if (falconVideoLatch(addr)) {
+            falconVideo_[addr & 0xFF] = v;
+            if (addr == 0xFF8266 || addr == 0xFF8267) falconStPalette_ = false;
+            return;
+        }
+        // [D] Hatari src/falcon/videl.c:392-437 @ 36a8acf0 : STSHIFT sélectionne
+        // aussi la palette STE et programme LINEWID et VMD selon le moniteur.
+        if (addr == 0xFF8260) {
+            const unsigned mode = v & 3;
+            const bool vga = !mfp || mfp->colorMonitor();
+            static constexpr uint8_t vgaMode[4] = {5, 9, 8, 0};
+            falconStPalette_ = true;
+            falconVideo_[0x10] = 0;
+            falconVideo_[0x11] = mode == 2 ? 40 : 80;
+            falconVideo_[0xC2] = 0;
+            falconVideo_[0xC3] = vga ? vgaMode[mode] : (mode == 1 ? 4 : 0);
+        }
+        if (addr >= 0xFF9800 && addr <= 0xFF9BFF) {
+            // [D] Hatari src/falcon/videl.c:255-260 @ 36a8acf0, R6 G6 00 B6.
+            falconPalette_[addr - 0xFF9800] = (addr & 3) == 2 ? 0 : v & 0xFC;
+            return;
+        }
+    }
     if (machine == MachineType::Tt) {
+        if (addr == 0xFF8961u) { ttRtc_.select(v); return; }
+        if (addr == 0xFF8963u) {
+            ttRtc_.write(v);
+            if (cpu) cpu->updateIpl();
+            return;
+        }
+        if ((addr >= 0xFF8700u && addr <= 0xFF8715u) ||
+            (addr >= 0xFF8780u && addr <= 0xFF878Fu)) {
+            ttScsi.write(*this, addr, v);
+            return;
+        }
         if (addr >= 0xFF8400u && addr < 0xFF8600u) {
-            ttPalette_[addr - 0xFF8400u] = v;
+            if (shifter) shifter->beforeTtPaletteChange();
+            ttPalette_[addr - 0xFF8400u] = (addr & 1) ? v : v & 0x0F;
             const unsigned index = (addr - 0xFF8400u) / 2;
             if (index / 16 == (ttVideoMode() & 15u))
                 syncTtPaletteToSt(index % 16);
             return;
         }
-        if (const int i = ttIoLatch(addr); i >= 0) {
-            const bool bankChanged = addr == 0xFF8263u && ((ttIo_[i] ^ v) & 15u);
-            ttIo_[i] = v;
+        if (addr >= 0xFF8C00u && addr <= 0xFF8C15u) { writeTtSccDma(addr, v); return; }
+        if (addr == 0xFF8262u || addr == 0xFF8263u) {
+            if (shifter) shifter->beforeTtPaletteChange();
+            v &= addr == 0xFF8262u ? 0x97 : 0x0F;
+            const bool bankChanged = addr == 0xFF8263u && ttVideoMode_[1] != v;
+            ttVideoMode_[addr & 1] = v;
+            if (addr == 0xFF8262u && (v & 7) <= 2 && shifter)
+                shifter->write8(0xFF8260u, v & 7);
             if (bankChanged)
                 for (unsigned index = 0; index < 16; ++index) syncTtPaletteToSt(index);
             return;

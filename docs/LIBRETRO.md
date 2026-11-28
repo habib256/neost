@@ -28,6 +28,11 @@ Trois contraintes libretro sont plus dures que celles des frontends existants :
 
 ## Où en est le cœur
 
+Sur TT030, le module expose la ST-RAM et la TT-RAM à leurs adresses physiques,
+le moniteur ECL en 1280 × 960 et le bus SCSI. Une image `.scsi` sélectionne
+le TT en mode automatique. Les états comprennent la MMU, les caches, le 68882
+et les secteurs modifiés dans le calque du disque. [Guide TT030](TT_BRINGUP.md)
+
 Le 2026-11-25, le module existe : `src/libretro/neost_libretro.cpp`, bâti par
 `-DNEOST_PIC=ON -DNEOST_BUILD_LIBRETRO=ON` (cible `neost_libretro`), n'exportant que les 25
 `retro_*`. Son guide d'utilisation est `packaging/libretro/README.md` ; ses shaders sont
@@ -93,7 +98,7 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   programme sur C: tournait huit fois trop vite et que le TOS répétait chaque touche.
   Gardé par le cas `fast_floppy_idle`.
 - **Les archives** (`util/Archive` : deflate de stb_image, 7z du SDK LZMA) : `.zip`, `.7z`
-  et `.gz` décompressés une fois dans `saves/neost/archives/<nom>/`, jamais réécrits ; la liste `.m3u` de
+  et `.gz` décompressés une fois dans `saves/neost/archives/<empreinte>/<nom>/`, jamais réécrits ; la liste `.m3u` de
   l'archive, sinon ses disquettes en liste, sinon son programme sur C: (jeu GEMDOS zippé),
   sinon son dossier en C:. `block_extract = true` : RetroArch n'en extrairait qu'un fichier.
 - **Les options en français** (`SET_CORE_OPTIONS_V2_INTL`) quand RetroArch l'est.
@@ -101,8 +106,9 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   et rappels ignorés ; port 4 « Mouse (for netplay) ».
 - **Un invité rejoint l'hôte** : un état nomme ses disquettes par leur chemin absolu, celui
   des copies privées de l'hôte. `Fdc::setMediaPathResolver` laisse le module retrouver la
-  sienne par son nom (copie privée, disquette d'archive, ou disquette de la liste) ; le
-  contenu vient de l'état. `tools/libretro_netplay.py` le prouve en deux processus aux
+  sienne par son chemin relatif sous le dossier des copies ou des archives.
+  Pour un ancien état, un nom unique dans la liste du jeu identifie la disquette.
+  Le contenu vient de l'état. `tools/libretro_netplay.py` le prouve en deux processus aux
   dossiers distincts, ceux de l'hôte effacés avant que l'invité ne le rejoigne à la trame
   500 : image et RAM identiques pendant 400 trames (CI).
 - **Les bruits du lecteur** dans le flux de la trame (`audio/DriveSoundMix`, cœur, sans

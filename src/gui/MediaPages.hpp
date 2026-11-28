@@ -33,15 +33,8 @@ void drawCartPage(const std::string& cartsDir, const std::string& mounted,
 // Lettres effectives du bureau, regroupées en plages contiguës.
 std::string hardDiskDriveLetters(uint32_t mask);
 
-void drawHardDiskPage(const std::string& hdDir, const std::string& gemdosDefault,
-                      const std::string& curGemdos, bool gemdosActive, uint32_t gemdosDrives,
-                      const std::string& curAcsi, bool acsiActive, int acsiParts,
-                      bool usatanOn, const std::string& curSd2,
-                      std::string& reqMountGemdos, bool& reqEjectGemdos,
-                      std::string& reqMountAcsi,  bool& reqEjectAcsi,
-                      int& reqUltraSatan, std::string& reqMountSd2, bool& reqEjectSd2);
-
 struct ConfigUi;
+void drawHardDiskPage(ConfigUi& ui);
 void drawNetworkPage(bool modemOn, bool etherOn,
                      bool netusbeeOn, bool cartMounted,
                      bool natOn, bool natAvail,

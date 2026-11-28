@@ -601,7 +601,7 @@ paquet `192k` est pour ST/STE (TOS 1.x), le `256k` pour Mega ST/STE/TT/Falcon (T
 
 ## Oracle en TT et en Falcon (EmuTOS 512 Ko, 2026-11-11)
 
-Préalable du TT et du Falcon (`TODO.md` § 10, *Fiches et oracle, dès maintenant*) :
+Relevé initial pour la [feuille de route TT030](../TODO.md) et le Falcon :
 l'oracle épinglé (`f0736b24`, v2.6.1-devel) démarre les deux machines **jusqu'au bureau
 GEM**, en headless, avec un EmuTOS 512 Ko. Aucun code NeoST n'y est engagé.
 

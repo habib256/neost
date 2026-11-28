@@ -1,31 +1,36 @@
 # Community 293
 
-> 8 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **testRtcWriteOnly()** (7 connections) — `tests/rtc_write_only_logic.cpp`
-- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
-- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
-- **address()** (2 connections) — `tests/rtc_write_only_logic.cpp`
-- **.equal()** (2 connections) — `tests/rtc_write_only_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_write_only_logic.cpp`
-- **count** (1 connections) — `tests/rtc_write_only_logic.cpp`
-- **failures** (1 connections) — `tests/rtc_write_only_logic.cpp`
+- **opendst_memdiff.py** (9 connections) — `tools/opendst_memdiff.py`
+- **main()** (7 connections) — `tools/opendst_memdiff.py`
+- **Server** (6 connections) — `tools/opendst_memdiff.py`
+- **runs()** (3 connections) — `tools/opendst_memdiff.py`
+- **.cmd()** (3 connections) — `tools/opendst_memdiff.py`
+- **.dump()** (3 connections) — `tools/opendst_memdiff.py`
+- **parse_hex()** (2 connections) — `tools/opendst_memdiff.py`
+- **read_word()** (2 connections) — `tools/opendst_memdiff.py`
+- **.close()** (2 connections) — `tools/opendst_memdiff.py`
+- **.__init__()** (1 connections) — `tools/opendst_memdiff.py`
+- **Image mémoire [start, start+length) par tranches de 4 Ko.** (1 connections) — `tools/opendst_memdiff.py`
+- **Adresses triées → plages contiguës [(début, fin)].** (1 connections) — `tools/opendst_memdiff.py`
 
 ## Relationships
 
-- [Community 41](Community_41.md) (3 shared connections)
-- [Community 102](Community_102.md) (3 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/rtc_write_only_logic.cpp`
+- `tools/opendst_memdiff.py`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 23 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

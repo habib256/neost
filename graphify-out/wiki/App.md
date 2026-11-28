@@ -1,6 +1,6 @@
 # App
 
-> God node · 189 connections · `src/gui/App.hpp`
+> God node · 190 connections · `src/gui/App.hpp`
 
 **Community:** [Community 1](Community_1.md)
 
@@ -30,7 +30,7 @@
 - kioskInjectHold `EXTRACTED`
 - kioskRomDirs `EXTRACTED`
 - romDirSel `EXTRACTED`
-- *…and 121 more `defines` connection(s) not listed (lowest-degree first to go)*
+- *…and 122 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
 - .applyConfig() `EXTRACTED`

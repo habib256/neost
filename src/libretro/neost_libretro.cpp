@@ -203,7 +203,7 @@ void buildOptions(int lang) {
           "Un programme qui a besoin du matériel du STE ou du Mega STE redémarre dessus."),
         "system",
         {{"auto", T("Automatic", "Automatique")}, {"st", "520/1040 ST"}, {"megast", "Mega ST"},
-         {"ste", "STE"}, {"megaste", "Mega STE"}}, "auto"));
+         {"ste", "STE"}, {"megaste", "Mega STE"}, {"tt", "TT030"}}, "auto"));
     {
         retro_core_option_v2_definition d = def("neost_tos", T("TOS (restart)", "TOS (redémarrage)"),
             T("Images found in the system folder, subfolder neost. Automatic: the TOS the machine shipped with when "
@@ -223,10 +223,13 @@ void buildOptions(int lang) {
         T("ST-RAM size. Automatic: 1 MB, and a program that crashes after writing beyond it restarts with more.",
           "Taille de la ST-RAM. Automatique : 1 Mo, et un programme qui plante après avoir écrit au-delà redémarre avec plus."),
         "system", {{"auto", T("Automatic", "Automatique")}, {"512k", T("512 KB", "512 Ko")}, {"1m", T("1 MB", "1 Mo")},
-                   {"2m", T("2 MB", "2 Mo")}, {"4m", T("4 MB", "4 Mo")}}, "auto"));
+                   {"2m", T("2 MB", "2 Mo")}, {"4m", T("4 MB", "4 Mo")}, {"10m", T("10 MB (TT)", "10 Mo (TT)")}, {"14m", T("14 MB (Falcon)", "14 Mo (Falcon)")}}, "auto"));
+    defs.push_back(def("neost_tt_ram", T("TT-RAM (restart)", "TT-RAM (redémarrage)"),
+        T("Fast RAM installed on the TT030.", "Mémoire rapide installée sur le TT030."),
+        "system", {{"0", off}, {"4m", "4 MiB"}, {"16m", "16 MiB"}}, "0"));
     defs.push_back(def("neost_monitor", T("Monitor (restart)", "Moniteur (redémarrage)"),
-        T("Colour (SC1224) for games, monochrome (SM124) for high-resolution software.",
-          "Couleur (SC1224) pour les jeux, monochrome (SM124) pour les logiciels en haute résolution."),
+        T("Colour or monochrome. On the TT030, choose between VGA and 1280×960 ECL.",
+          "Couleur ou monochrome. Sur TT030, choix entre VGA et ECL 1280×960."),
         "system", {{"color", T("Colour", "Couleur")}, {"mono", T("Monochrome", "Monochrome")}}, "color"));
     defs.push_back(def("neost_clock", T("Clock (restart)", "Horloge (redémarrage)"),
         T("Host time, or 1 January 2026 at noon for runs that must repeat exactly.",
@@ -416,18 +419,78 @@ bool insideSaveDir(const std::string& path) {
     return p.compare(0, base.size(), base) == 0;
 }
 
-std::string privateCopy(const std::string& original, const char* sub = "disks") {
-    if (g_saveDir.empty()) return std::string();
-    // Déjà à nous (disquette sortie d'une archive) : c'est elle, la copie privée.
+// Identité du support ORIGINAL, commune aux joueurs qui ont rangé la même
+// image ailleurs. Les écritures de l'Atari ne modifient que la copie.
+constexpr uint64_t kImageHashSeed = 14695981039346656037ULL;
+uint64_t hashImageBytes(uint64_t h, const uint8_t* p, std::size_t n) {
+    for (std::size_t i = 0; i < n; ++i) h = (h ^ p[i]) * 1099511628211ULL;
+    return h;
+}
+
+std::string imageKey(uint64_t h) {
+    char out[32];
+    std::snprintf(out, sizeof out, "img-%016llx", static_cast<unsigned long long>(h));
+    return out;
+}
+
+std::string fileImageKey(const fs::path& path) {
+    std::ifstream file(path, std::ios::binary);
+    if (!file) return {};
+    std::array<uint8_t, 65536> chunk;
+    const std::string name = path.filename().u8string();
+    uint64_t h = hashImageBytes(kImageHashSeed, reinterpret_cast<const uint8_t*>(name.c_str()), name.size() + 1);
+    do {
+        file.read(reinterpret_cast<char*>(chunk.data()), chunk.size());
+        h = hashImageBytes(h, chunk.data(), static_cast<std::size_t>(file.gcount()));
+    } while (file);
+    return file.eof() && !file.bad() ? imageKey(h) : std::string();
+}
+
+std::string privateCopy(const std::string& original, bool hardDisk = false) {
+    if (g_saveDir.empty()) return {};
+    // Disquette extraite d'archive, ou ancienne copie ouverte explicitement.
     if (insideSaveDir(original)) return original;
+    const auto key = fileImageKey(original);
+    if (key.empty()) return {};
+    const fs::path name = fs::path(original).filename();
+    const fs::path base = neostSaveDir() / (hardDisk ? "harddisks" : "disks");
+    // Le disque dur valide son état sur le nom de la copie et sa taille.
+    // L'empreinte dans le nom empêche d'appliquer le calque d'un homonyme.
+    const fs::path dir = hardDisk ? base / "by-image" / name / key : base / key;
+    const fs::path leaf = hardDisk ? fs::path(key + name.extension().string()) : name;
+    const fs::path dst = dir / leaf;
     std::error_code ec;
-    const fs::path dir = neostSaveDir() / sub;
-    fs::create_directories(dir, ec);
-    const fs::path dst = dir / fs::path(original).filename();
-    if (!fs::exists(dst, ec)) {
-        fs::copy_file(original, dst, ec);
-        if (ec) { logf(RETRO_LOG_WARN, "cannot copy %s to %s: %s\n", original.c_str(), dst.string().c_str(),
-                       ec.message().c_str()); return std::string(); }
+    if (fs::is_regular_file(dst, ec)) return dst.string();
+    fs::create_directories(dir.parent_path(), ec);
+    if (ec) return {};
+    // Publier le répertoire complet en un renommage. Deux instances peuvent
+    // copier la même source ; la seconde retrouve le répertoire déjà publié.
+    fs::path stage;
+    for (unsigned suffix = 0; ; ++suffix) {
+        stage = dir.parent_path() / (key + ".tmp-" + std::to_string(suffix));
+        if (fs::create_directory(stage, ec)) break;
+        if (ec) return {};
+    }
+    fs::copy_file(original, stage / leaf, ec);
+    const fs::path legacy = base / name;
+    std::error_code lookup;
+    if (!ec && fs::is_regular_file(legacy, lookup)) {
+        const auto ext = lower(name.extension().string());
+        fs::path sidecar = legacy, newSidecar = stage / leaf;
+        sidecar.replace_extension(".wd1772");
+        newSidecar.replace_extension(".wd1772");
+        if ((ext == ".stx" || ext == ".ipf") && fs::is_regular_file(sidecar, lookup) && fileImageKey(legacy) == key)
+            fs::copy_file(sidecar, newSidecar, ec);
+        logf(RETRO_LOG_INFO, "Previous private image remains available at %s\n", legacy.string().c_str());
+    }
+    if (!ec) fs::rename(stage, dir, ec);
+    if (ec) {
+        fs::remove_all(stage, lookup);
+        if (!fs::is_regular_file(dst, lookup)) {
+            logf(RETRO_LOG_WARN, "cannot copy %s to %s: %s\n", original.c_str(), dst.string().c_str(),
+                 ec.message().c_str());
+            return {};
+        }
     }
     return dst.string();
 }
@@ -444,32 +507,48 @@ bool mountDisk(int drive, const std::string& original) {
     return true;
 }
 
-// cf. setMediaPathResolver (loadContent), appelé pour TOUT chemin d'un état : le chemin
-// lu dans l'état n'est repris tel quel que s'il est dans saves/neost (copie privée,
-// disquette d'archive). Sinon, par nom de fichier : la copie privée de ce joueur, une
-// disquette extraite d'archive, ou une disquette de la liste (l'original, recopie
-// coupée, faute de copie). Jamais un autre fichier de l'hôte : un état forgé (netplay,
-// état partagé) l'aurait fait réécrire par l'image qu'il porte.
+// Une reprise sur un autre poste retrouve la même copie à partir de sa position
+// sous neost/disks ou neost/archives. Le recours au nom seul est réservé aux
+// anciens états, et seulement si la liste du jeu fournit une réponse unique.
 std::string resolveForeignDisk(const std::string& foreign) {
-    const std::string name = fs::path(foreign).filename().string();
-    if (name.empty()) return {};
     std::error_code ec;
     if (insideSaveDir(foreign) && fs::is_regular_file(foreign, ec))
         return fs::path(foreign).lexically_normal().string();
-    if (!g_saveDir.empty()) {
-        const fs::path own = neostSaveDir() / "disks" / name;
-        if (fs::exists(own, ec)) return own.string();
-        const fs::path arch = neostSaveDir() / "archives";
-        for (auto it = fs::recursive_directory_iterator(arch, ec); !ec && it != fs::recursive_directory_iterator();
-             it.increment(ec))
-            if (it->is_regular_file(ec) && it->path().filename() == name) return it->path().string();
+    std::string portable = foreign;
+    std::replace(portable.begin(), portable.end(), '\\', '/');
+    const fs::path saved = fs::path(portable).lexically_normal();
+    const fs::path name = saved.filename();
+    if (name.empty()) return {};
+    fs::path relative;
+    for (auto it = saved.begin(); it != saved.end(); ++it) {
+        if (*it != "neost") continue;
+        auto child = std::next(it);
+        if (child == saved.end() || (*child != "archives" && *child != "disks")) continue;
+        relative.clear();
+        for (; child != saved.end(); ++child) relative /= *child;
+        break;
     }
-    for (const Disk& d : g_s.playlist)
-        if (fs::path(d.path).filename() == name) {
-            const std::string copy = privateCopy(d.path);
-            return copy.empty() ? d.path : copy;
+    if (!relative.empty() && !g_saveDir.empty()) {
+        const fs::path own = neostSaveDir() / relative;
+        if (fs::is_regular_file(own, ec)) return own.string();
+    }
+    auto dir = relative.begin();
+    if (dir != relative.end()) ++dir;
+    const bool identified = dir != relative.end() && std::next(dir) != relative.end() && dir->string().rfind("img-", 0) == 0;
+    std::string candidate;
+    for (const Disk& d : g_s.playlist) {
+        if (fs::path(d.path).filename() != name) continue;
+        const std::string copy = privateCopy(d.path);
+        const auto& path = copy.empty() ? d.path : copy;
+        if (identified) {
+            if (!copy.empty() && fs::path(copy).lexically_relative(neostSaveDir()) == relative) return copy;
+            if (copy.empty() && relative.begin()->string() == "disks" && fileImageKey(d.path) == dir->string()) return d.path;
+        } else {
+            if (!candidate.empty() && candidate != path) return {};
+            candidate = path;
         }
-    return {};
+    }
+    return candidate;
 }
 
 std::string diskLabel(unsigned i) {
@@ -481,7 +560,7 @@ std::string diskLabel(unsigned i) {
 bool isFloppyExt(const std::string& e) {
     return e == ".st" || e == ".msa" || e == ".dim" || e == ".stx" || e == ".ipf";
 }
-bool isHardDiskExt(const std::string& e) { return e == ".hd" || e == ".vhd"; }
+bool isHardDiskExt(const std::string& e) { return e == ".hd" || e == ".vhd" || e == ".raw" || e == ".acsi" || e == ".scsi"; }
 
 // Un programme quelconque (même ambigu ou utilitaire) à la racine ou dans un dossier :
 // l'utilisateur a alors de quoi faire au bureau, ce n'est pas un démarrage raté.
@@ -585,6 +664,7 @@ bool parseMachine(const std::string& v, MachineType& out) {
     if (v == "st") { out = MachineType::St; return true; }
     if (v == "megast") { out = MachineType::MegaSt; return true; }
     if (v == "ste") { out = MachineType::Ste; return true; }
+    if (v == "tt") { out = MachineType::Tt; return true; }
     if (v == "megaste") { out = MachineType::MegaSte; return true; }
     return false;
 }
@@ -606,6 +686,8 @@ std::size_t parseRam(const std::string& v) {
     if (v == "512k") return 512u * 1024u;
     if (v == "2m") return 2u * 1024u * 1024u;
     if (v == "4m") return 4u * 1024u * 1024u;
+    if (v == "10m") return 10u << 20;
+    if (v == "14m") return 14u << 20;
     return 1024u * 1024u;
 }
 
@@ -636,6 +718,8 @@ bool chooseTos(const std::string& contentPath, std::string& tosPath, MachineType
     }
     const std::string mOpt = optionValue("neost_machine", "auto");
     const std::string tOpt = optionValue("neost_tos", "auto");
+    const bool scsi = extOf(contentPath) == ".scsi";
+    const auto preferred = scsi ? MachineType::Tt : contentWantsSte(contentPath) ? MachineType::Ste : MachineType::St;
     if (tOpt == "auto" && !g_s.tosOverride.empty()) {
         // Repli de TOS en cours (checkBootFailed) : la machine reste celle de l'essai
         // précédent, ou celle que la machine automatique a imposée.
@@ -652,20 +736,19 @@ bool chooseTos(const std::string& contentPath, std::string& tosPath, MachineType
             tosPath = (fs::path(dir) / tOpt).string();
             neost::TosInfo t;
             if (autoMachine && neost::readTosInfo(tosPath, t))
-                machine = neost::pickMachineForTos(contentWantsSte(contentPath) ? MachineType::Ste
-                                                                                 : MachineType::St, t);
+                machine = neost::pickMachineForTos(preferred, t);
             return true;
         }
         notify("TOS " + tOpt + " not found, choosing one", 4000, RETRO_LOG_WARN);
     }
-    if (autoMachine) machine = contentWantsSte(contentPath) ? MachineType::Ste : MachineType::St;
+    if (autoMachine) machine = preferred;
     // Un TOS Atari PAL de préférence : la plupart des jeux ST visent le 50 Hz. Le pays
     // reste libre (country = -1).
     neost::TosInfo want;
     want.emuTos = false;
     want.ntsc = false;
     int i = neost::pickTosForMachine(machine, &want, infos);
-    if (i < 0 && autoMachine) {
+    if (i < 0 && autoMachine && !scsi) {
         // Rien pour un STE : un ST plutôt que rien (le titre le dira s'il exige un STE).
         machine = MachineType::St;
         i = neost::pickTosForMachine(machine, &want, infos);
@@ -680,6 +763,7 @@ bool chooseTos(const std::string& contentPath, std::string& tosPath, MachineType
 
 const char* machineLabel(MachineType t) {
     switch (t) {
+    case MachineType::Falcon: return "Atari Falcon030";
     case MachineType::Tt: return "Atari TT030";
     case MachineType::St: return "Atari ST";
     case MachineType::MegaSt: return "Mega ST";
@@ -690,7 +774,7 @@ const char* machineLabel(MachineType t) {
 }
 
 // « TOS 1.04 UK, 50 Hz », « EmuTOS FR, 50 Hz » : ce qui décide du clavier et de la cadence.
-std::string tosLabel(const std::string& path) {
+std::string tosLabel(const std::string& path, MachineType machine) {
     neost::TosInfo t;
     if (!neost::readTosInfo(path, t)) return fs::path(path).filename().string();
     static const char* const kCountry[] = {"US", "DE", "FR", "UK", "ES", "IT", "SE", "CH", "CH", "TR",
@@ -703,7 +787,8 @@ std::string tosLabel(const std::string& path) {
         s = buf;
     }
     if (t.country >= 0 && t.country < int(sizeof kCountry / sizeof kCountry[0])) s += std::string(" ") + kCountry[t.country];
-    s += t.ntsc ? ", 60 Hz" : ", 50 Hz";
+    if (machineHas68030(machine)) s += t.ntsc ? ", NTSC ROM" : ", PAL ROM";
+    else s += t.ntsc ? ", 60 Hz" : ", 50 Hz";
     return s;
 }
 
@@ -756,12 +841,17 @@ float aspectFor(const Rect& r) {
     return (float(r.w) * sx) / (float(r.h) * sy);
 }
 
+retro_game_geometry geometryFor(const Rect& r) {
+    const auto model = g_s.machine->machineType();
+    const bool falcon = model == MachineType::Falcon;
+    const bool tt = model == MachineType::Tt;
+    const unsigned maxWidth = falcon ? Shifter::kFalconMaxDimension : tt ? 1280u : kMaxWidth;
+    const unsigned maxHeight = falcon ? Shifter::kFalconMaxDimension : tt ? 960u : kMaxHeight;
+    return {unsigned(r.w), unsigned(r.h), maxWidth, maxHeight, aspectFor(r)};
+}
+
 void fillAvInfo(retro_system_av_info* info, const Rect& r) {
-    info->geometry.base_width = unsigned(r.w);
-    info->geometry.base_height = unsigned(r.h);
-    info->geometry.max_width = kMaxWidth;
-    info->geometry.max_height = kMaxHeight;
-    info->geometry.aspect_ratio = aspectFor(r);
+    info->geometry = geometryFor(r);
     const int64_t fc = g_s.machine->frameCycles();
     info->timing.fps = fc > 0 ? neost::pacing::cpuHz() / double(fc) : 50.0;
     info->timing.sample_rate = double(kSampleRate);
@@ -791,7 +881,7 @@ void presentVideo(bool shown) {
         g_s.announcedFc = settledFc;
         g_env(RETRO_ENVIRONMENT_SET_SYSTEM_AV_INFO, &info);
     } else if (change & neost::pacing::AvTracker::Geometry) {
-        retro_game_geometry g{unsigned(r.w), unsigned(r.h), kMaxWidth, kMaxHeight, aspectFor(r)};
+        retro_game_geometry g = geometryFor(r);
         g_s.aspect = g.aspect_ratio;
         g_env(RETRO_ENVIRONMENT_SET_GEOMETRY, &g);
     }
@@ -1285,7 +1375,7 @@ void insertNextDisk() {
 //  Chargement d'un contenu
 // =============================================================================
 // =============================================================================
-//  Archives (.zip, .7z, .gz) : décompressées UNE fois dans saves/neost/archives/<nom>/
+//  Archives (.zip, .7z, .gz) : décompressées dans saves/neost/archives/<empreinte>/<nom>/
 // =============================================================================
 // Ce qu'on charge d'une archive (util/Archive) :
 //  · sa propre liste .m3u ;
@@ -1328,7 +1418,7 @@ std::string unpackArchive(const std::string& archive, std::string& note) {
     if (!readFile(archive, raw)) { notify("Cannot read " + archive, 5000, RETRO_LOG_ERROR); return {}; }
     std::error_code ec;
     const fs::path root = (g_saveDir.empty() ? fs::temp_directory_path(ec) / "neost-archives"
-                                             : neostSaveDir() / "archives") / archiveCacheName(archive);
+                                             : neostSaveDir() / "archives") / imageKey(hashImageBytes(kImageHashSeed, raw.data(), raw.size())) / archiveCacheName(archive);
     std::string err;
     if (ar::isGzip(raw)) {
         std::vector<uint8_t> out;
@@ -1443,6 +1533,10 @@ bool loadContent(const char* path) {
         g_s.machine.reset();
         return false;
     }
+    if (machine == MachineType::Tt) {
+        const auto fast = optionValue("neost_tt_ram", "0");
+        m.setTtRamSize(fast == "16m" ? 16u << 20 : fast == "4m" ? 4u << 20 : 0);
+    }
     // Un état d'un autre joueur (jeu en réseau) nomme SES copies privées : chercher ici
     // la copie de même nom, sinon la disquette de même nom de la liste (copiée alors).
     m.fdc.setMediaPathResolver([](const std::string& foreign) { return resolveForeignDisk(foreign); });
@@ -1490,13 +1584,23 @@ bool loadContent(const char* path) {
         }
         what = p.filename().string() + " on C:";
     } else if (isHardDiskExt(ext)) {
-        // Disque dur ACSI, cible 0 : EmuTOS le monte seul ; un TOS Atari exige un pilote
+        // Disque dur SCSI sur TT, ACSI sur ST, cible 0 : EmuTOS le monte seul ; un TOS Atari exige un pilote
         // sur le disque (secteur racine amorçable). Copie privée, comme une disquette :
         // l'image d'origine n'est jamais écrite.
-        std::string copy = privateCopy(content, "harddisks");
-        if (copy.empty()) copy = content;
-        if (!m.fdc.mountAcsi(copy, 0)) { notify("Cannot mount the hard disk image", 5000, RETRO_LOG_ERROR); return false; }
-        what = "ACSI hard disk " + fs::path(content).filename().string();
+        if (ext == ".scsi" && machine != MachineType::Tt) {
+            notify("SCSI disks require an Atari TT030", 4000, RETRO_LOG_ERROR);
+            return false;
+        }
+        const std::string copy = privateCopy(content, true);
+        const auto& path = copy.empty() ? content : copy;
+        const bool scsi = machine == MachineType::Tt && ext != ".acsi";
+        if (scsi) m.bus.ttScsi.setWriteOverlay(true, !copy.empty());
+        else m.fdc.setAcsiWriteOverlay(true, !copy.empty());
+        if (!(scsi ? m.bus.ttScsi.mount(path) : m.fdc.mountAcsi(path, 0))) {
+            notify("Cannot mount the hard disk image", 5000, RETRO_LOG_ERROR);
+            return false;
+        }
+        what = std::string(scsi ? "SCSI hard disk " : "ACSI hard disk ") + fs::path(content).filename().string();
     } else if (ext == "/") {
         // Un jeu GEMDOS sans programme évident : son dossier en C:, le bureau ouvert.
         if (!m.gemdos.setDirectory(content)) { notify("Cannot mount the archive as C:", 5000, RETRO_LOG_ERROR); return false; }
@@ -1563,25 +1667,40 @@ bool loadContent(const char* path) {
     g_s.loaded = true;
 
     if (!archiveNote.empty()) what += " (" + archiveNote + ")";
-    std::string head = std::string(machineLabel(m.machineType())) + " · " + tosLabel(tos) + " · " +
+    std::string head = std::string(machineLabel(m.machineType())) + " · " + tosLabel(tos, m.machineType()) + " · " +
                        std::to_string(m.bus.ram.size() / 1024) + " KB";
+    if (m.machineType() == MachineType::Tt)
+        head += " ST + " + std::to_string(m.bus.ttRam.size() >> 20) + " MB TT";
     notify(what.empty() ? head : head + " · " + what, 5000);
     return true;
 }
 
-// Carte mémoire (triches, succès) : la ST-RAM, en grand-boutiste (le 68000), à
-// l'adresse 0. Republiée après tout redémarrage sur une autre machine : la Machine
-// neuve a un autre tampon (TODO « Machine automatique : la carte mémoire suit »).
+// Les deux RAM ont des adresses invitées distinctes. Avec select=0, libretro
+// demande une puissance de deux par descripteur, y compris pour les 10 Mio du TT.
 void publishMemoryMap() {
     if (!g_env || !g_s.machine) return;
-    static retro_memory_descriptor desc[1];
-    static retro_memory_map map{desc, 1};
-    desc[0] = retro_memory_descriptor{};
-    desc[0].flags = RETRO_MEMDESC_SYSTEM_RAM | RETRO_MEMDESC_BIGENDIAN;
-    desc[0].ptr = g_s.machine->bus.ram.data();
-    desc[0].start = 0;
-    desc[0].len = g_s.machine->bus.ram.size();
-    desc[0].addrspace = "RAM";
+    static std::vector<retro_memory_descriptor> descriptors;
+    descriptors.clear();
+    auto addBank = [&](std::vector<uint8_t>& bank, size_t base) {
+        size_t offset = 0;
+        while (offset < bank.size()) {
+            size_t chunk = 1;
+            while (chunk <= (bank.size() - offset) / 2) chunk *= 2;
+            retro_memory_descriptor desc{};
+            desc.flags = RETRO_MEMDESC_SYSTEM_RAM | RETRO_MEMDESC_BIGENDIAN;
+            desc.ptr = bank.data();
+            desc.offset = offset;
+            desc.start = base + offset;
+            desc.len = chunk;
+            desc.addrspace = "RAM";
+            descriptors.push_back(desc);
+            offset += chunk;
+        }
+    };
+    auto& bus = g_s.machine->bus;
+    addBank(bus.ram, 0);
+    if (bus.machine == MachineType::Tt) addBank(bus.ttRam, Bus::kTtRamBase);
+    retro_memory_map map{descriptors.data(), static_cast<unsigned>(descriptors.size())};
     g_env(RETRO_ENVIRONMENT_SET_MEMORY_MAPS, &map);
 }
 
@@ -1615,13 +1734,13 @@ bool checkBootFailed() {
     const int i = neost::pickTosForMachine(m.machineType(), haveCur ? &cur : nullptr, infos);
     g_s.bootExpected = false;                   // une décision par chargement
     if (i < 0) return false;
-    const std::string before = tosLabel(g_s.tosPath);
+    const std::string before = tosLabel(g_s.tosPath, g_s.machine->machineType());
     g_s.tosOverride = files[std::size_t(i)];
     const std::string content = g_s.content;
     logf(RETRO_LOG_INFO, "the disk left the machine at the desktop with %s: retrying with %s\n", before.c_str(),
-         tosLabel(g_s.tosOverride).c_str());
+         tosLabel(g_s.tosOverride, g_s.machine->machineType()).c_str());
     if (!loadContent(content.empty() ? nullptr : content.c_str())) { g_s.machine.reset(); return false; }
-    notify("The disk did not start with " + before + ": restarted with " + tosLabel(g_s.tosPath), 6000);
+    notify("The disk did not start with " + before + ": restarted with " + tosLabel(g_s.tosPath, g_s.machine->machineType()), 6000);
     publishMemoryMap();
     return true;
 }
@@ -1741,7 +1860,7 @@ RETRO_API void retro_get_system_info(retro_system_info* info) {
     std::memset(info, 0, sizeof *info);
     info->library_name = "NeoST";
     info->library_version = NEOST_VERSION_STR;
-    info->valid_extensions = "st|msa|dim|stx|ipf|m3u|prg|tos|ttp|app|gtp|stc|hd|vhd|zip|7z|gz";
+    info->valid_extensions = "st|msa|dim|stx|ipf|m3u|prg|tos|ttp|app|gtp|stc|hd|vhd|raw|acsi|scsi|zip|7z|gz";
     info->need_fullpath = true;
     // Les archives sont à nous (util/Archive) : RetroArch n'en extrairait qu'un fichier,
     // et les autres disquettes d'un jeu, ou les données d'un programme, seraient perdues.
@@ -1763,7 +1882,7 @@ RETRO_API void retro_get_system_av_info(retro_system_av_info* info) {
     // 313 de 512 à 50 Hz ; la mono garde la cadence de la Glue.
     int64_t fc = g_s.machine->frameCycles();
     neost::TosInfo t;
-    if (g_s.machine->mfp.colorMonitor() && neost::readTosInfo(g_s.tosPath, t))
+    if (!machineHas68030(g_s.machine->machineType()) && g_s.machine->mfp.colorMonitor() && neost::readTosInfo(g_s.tosPath, t))
         fc = t.ntsc ? int64_t(263) * 508 : int64_t(313) * 512;
     info->timing.fps = neost::pacing::cpuHz() / double(fc);
     g_s.announcedFc = fc;
@@ -1880,8 +1999,9 @@ RETRO_API size_t retro_serialize_size(void) {
         // au boot, une disquette plus grande peut être insérée). Ne fait que croître.
         // Avec un disque dur, la place du calque d'écriture : 4 Mo de secteurs écrits,
         // large pour des sauvegardes de jeu ; au-delà, l'état ne tient plus (dit une fois).
+        const bool hardDisk = g_s.machine->fdc.acsiAnyImage() || !g_s.machine->bus.ttScsi.mountedPath().empty();
         const std::size_t want = g_s.state.size() + 1024u * 1024u
-                                 + (g_s.machine->fdc.acsiAnyImage() ? kAcsiOverlayReserve : 0);
+                                 + (hardDisk ? kAcsiOverlayReserve : 0);
         if (want > g_s.stateBound) g_s.stateBound = want;
     }
     return g_s.stateBound;
@@ -1891,7 +2011,7 @@ RETRO_API bool retro_serialize(void* data, size_t size) {
     if (!g_s.machine || !g_s.machine->saveStateWithMedia(g_s.state)) return false;   // blit HOG garé : trame sautée
     if (g_s.state.size() > size) {
         logf(RETRO_LOG_WARN, "state of %zu bytes does not fit in %zu\n", g_s.state.size(), size);
-        if (g_s.machine->fdc.acsiOverlayBytes() > kAcsiOverlayReserve && !g_s.overlayFullSaid) {
+        if (g_s.machine->fdc.acsiOverlayBytes() + g_s.machine->bus.ttScsi.overlayBytes() > kAcsiOverlayReserve && !g_s.overlayFullSaid) {
             g_s.overlayFullSaid = true;
             notify("Too much written to the hard disk for save states; close the content to keep the writes",
                    8000, RETRO_LOG_WARN);

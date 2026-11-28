@@ -98,6 +98,7 @@ int testFdcForceInterrupt(); // IRQ forcée et phase INDEX du média
 bool testSccZeroCount(); // compteur BRG avant les diviseurs de sortie
 bool testSccRxParity(); // parité reçue visible en bouclage avec mots courts
 int testRtcBank(); // registres de banque indépendants du calendrier
+int testFalconNvram();
 int testRtcTimer(); // retenue du diviseur pendant arrêt TIMER EN
 int testRtcLongElapsed(); // rattrapage calendaire sans limite de durée
 int testRtcElapsedDifferential(); // comparaison avec les pas unitaires
@@ -159,6 +160,7 @@ int testStxWrittenTrack(); // une piste STX effacée ne ressuscite pas ses ancie
 int testStxAbsentTrack(); // WRITE TRACK crée la piste absente d’une STX, relue et persistée
 int testMfpAsyncBreak(); // cadence BREAK, fin TE et reprise asynchrones
 bool testSccEchoReceive(); // écho hôte des formats RX connus
+bool testTtSdlc();         // canal A TT : trames et statuts SDLC
 int testAcsiTransfer(); // statut SCSI d'une erreur de plage DMA
 bool testSccLocalLoopback(); // multiplexage RxD et sortie TxD en boucle locale
 int testMfpGpipLines(); // fronts BUSY/XSINT et qualification GPIO
@@ -626,6 +628,8 @@ static void testTosChoice() {
     checkBool("Mega STE + tos162uk → STE", neost::pickMachineForTos(MachineType::MegaSte, tos162uk) == MachineType::Ste, true);
     checkBool("Mega ST + tos206uk → Mega STE", neost::pickMachineForTos(MachineType::MegaSt, c[9]) == MachineType::MegaSte, true);
     checkBool("STE + tos206uk → STE (convient)", neost::pickMachineForTos(MachineType::Ste, c[9]) == MachineType::Ste, true);
+    checkBool("TOS 4.04 sélectionne le Falcon", neost::pickMachineForTos(MachineType::Ste, c[11]) == MachineType::Falcon, true);
+    checkBool("TOS 3.06 incompatible avec le Falcon", neost::tosRunsMachine(c[10], MachineType::Falcon), false);
     checkBool("Choix de la ROM TOS 3.06 → TT", neost::pickMachineForTos(MachineType::Ste, c[10]) == MachineType::Tt, true);
     checkBool("TOS 3.06 sur TT", neost::tosRunsMachine(c[10], MachineType::Tt), true);
     checkBool("TOS 2.06 sur TT", neost::tosRunsMachine(c[9], MachineType::Tt), false);
@@ -1024,10 +1028,89 @@ static void testTosImageLoad() {
     checkHex ("… la ROM précédente (2.06) reste en place", bus.tosVersion, 0x0206);
     checkInt ("… avec sa taille", long(bus.rom.size()), 256L * 1024);
 
+    {
+        Machine falcon(1u << 20, CpuCore::Moira, MachineType::Falcon);
+        const auto path = makeTos("falcon-probe.img", 512 * 1024, 0x0404, 0xE00000);
+        const uint16_t program[] = {
+            0x7000, 0x4E7B, 0x0801,       // MOVEQ #0,D0 ; MOVEC D0,VBR (68030)
+            0x1038, 0x8006,               // MOVE.B $FFFF8006,D0
+            0x23C0, 0x1200, 0x0900,       // MOVE.L D0,$12000900 : alias 24 bits
+            0x60FE
+        };
+        std::fstream image(path, std::ios::binary | std::ios::in | std::ios::out);
+        image.seekp(0x30);
+        for (uint16_t word : program) {
+            image.put(static_cast<char>(word >> 8));
+            image.put(static_cast<char>(word));
+        }
+        image.close();
+        checkBool("Falcon : chargement ROM", falcon.loadTos(path), true);
+        falcon.reset();
+        falcon.cpu.run(1000);
+        checkHex("Falcon : sonde 68030, straps VGA/1 Mio et bus 24 bits", falcon.bus.read32(0x900), 0x86);
+        checkBool("Falcon : fin RAM", falcon.bus.busFaultN(0x00100000, 2, false), true);
+        checkBool("Falcon : TT-RAM refusée", falcon.setTtRamSize(4u << 20), false);
+        falcon.bus.write32(0xFFFF9804, 0xFFAABBFF);
+        checkHex("Falcon : voies RGB666 de la palette", falcon.bus.read32(0xFF9804), 0xFCA800FC);
+        falcon.bus.write16(0xFF8210, 0x0050);
+        checkHex("Falcon : largeur de ligne VIDEL", falcon.bus.read16(0xFFFF8210), 0x0050);
+        // [A] FNV-1a des verdicts 0/1 dans l’ordre de buserr_b.s et buserr_w.s.
+        // Source : tests/buserror/results/fal_{n,c}_{b,w}.txt @ Hatari 36a8acf0.
+        const uint32_t expected[2][2] = { { 0x8A0897BCu, 0x7CBC00F3u }, { 0xFDE12735u, 0xEA76CEA3u } };
+        for (unsigned mode = 0; mode < 2; ++mode) {
+            falcon.bus.write8(0xFF8007, mode ? 0 : 0x21);
+            for (unsigned width = 1; width <= 2; ++width) {
+                uint32_t hash = 2166136261u;
+                for (uint32_t addr = 0xFF8000; addr < 0x1000000 - width; addr += width)
+                    hash = (hash ^ falcon.bus.busFaultN(addr, width, false)) * 16777619u;
+                checkHex("Falcon : carte des bus errors conforme au relevé", hash, expected[mode][width-1]);
+            }
+        }
+        falcon.hardReset();
+        checkHex("Falcon : retour au bus natif après mise sous tension", falcon.bus.read8(0xFF8007), 0x21);
+        checkBool("Falcon : carte MMIO reconstruite", falcon.bus.busFault(0xFF8002), true);
+        std::vector<uint8_t> state;
+        checkBool("Falcon : sauvegarde refusée", falcon.saveState(state), false);
+    }
+    {
+        Bus bus14(14u << 20, MachineType::Falcon);
+        const uint32_t top = 0xE00000;
+        checkHex("Falcon 14 Mio : straps VGA", bus14.read8(0xFF8006), 0xA6);
+        bus14.write16(0x400000, 0x1234);
+        bus14.dmaWrite8(0xC00000, 0xAB);
+        checkHex("Falcon 14 Mio : banques distinctes", bus14.dmaRead8(0x400000), 0x12);
+        checkHex("Falcon 14 Mio : alias CPU 24 bits", bus14.read8(0x12C00000), 0xAB);
+        bus14.write16(top-2, 0xCAFE);
+        checkHex("Falcon 14 Mio : dernier mot", bus14.peek16(top-2), 0xCAFE);
+        checkBool("Falcon 14 Mio : dernier mot acquitté", bus14.busFaultN(top-2, 2, true), false);
+        checkBool("Falcon 14 Mio : pointeur hôte jusqu’en fin de RAM", bus14.hostRamPtr(top-2, 2) != nullptr, true);
+        checkBool("Falcon 14 Mio : borne ROM", bus14.hostRamPtr(top-2, 3) == nullptr, true);
+    }
+    {
+        Machine tt(10u << 20, CpuCore::Moira, MachineType::Tt);
+        tt.bus.write32(0x009FFFFC, 0x12345678);
+        checkHex("TT 10 Mio : dernier mot long, alias haut", tt.bus.read32(0xFF9FFFFC), 0x12345678);
+        tt.bus.dmaWrite8(0x00800100, 0x42);
+        checkHex("TT 10 Mio : accès DMA à la RAM de la carte mère", tt.bus.read8(0x800100), 0x42);
+        checkHex("TT 10 Mio : le DMA ne se replie pas sur la RAM basse", tt.bus.read8(0x100), 0);
+        checkBool("TT 10 Mio : fin de ST-RAM", tt.bus.busFault(0x00A00000), true);
+        tt.bus.write8(0xFF8903, 0x80);
+        checkHex("TT : adresse audio sur 24 bits", tt.bus.read8(0xFF8903), 0x80);
+    }
     // Sonde redistribuable : reset par la ROM, MOVEC du 68030, FMOVE du 68882
     // et transfert long non aligné en TT-RAM, à travers l'adaptateur réel.
     {
         Machine tt(2u << 20, CpuCore::Moira, MachineType::Tt);
+        tt.cpu.setSr(0x2700);
+        // [A] FNV-1a des réponses du TT aux lectures octet et mot des sondes
+        // buserr_{b,w}.s (résultats archivés dans Hatari 36a8acf0).
+        const uint32_t expected[] = {0xE7A93AE4u, 0xF3CFB343u};
+        for (unsigned width = 1; width <= 2; ++width) {
+            uint32_t hash = 2166136261u;
+            for (uint32_t addr = 0xFF8000; addr < 0x1000000 - width; addr += width)
+                hash = (hash ^ tt.bus.busFaultN(addr, width, false)) * 16777619u;
+            checkHex("TT : décodage MMIO du relevé matériel", hash, expected[width - 1]);
+        }
         const auto path = makeTos("tt-probe.img", 512 * 1024, 0x0306, 0xE00000);
         const uint16_t words[] = {
             0x7000, 0x4E7B, 0x0801,         // MOVEQ #0,D0 ; MOVEC D0,VBR
@@ -1058,6 +1141,34 @@ static void testTosImageLoad() {
         checkHex("TT : la TT-RAM ne replie pas sur la ST-RAM", tt.bus.read8(0x804), 0xA5);
         checkHex("TT : miroir haut de la ST-RAM", tt.bus.read8(0xFF000804), 0xA5);
         checkBool("TT : pas de miroir au-delà de la Fast RAM", tt.bus.busFault(0x02000801u), true);
+
+        // Reprendre après FMOVE.L D0,FP0, avant la copie de FP0 vers D1.
+        // Le reset vide le coprocesseur et les deux banques sont modifiées.
+        tt.hardReset();
+        tt.bus.write8(0x01001000, 0x5A);
+        tt.cpu.setBreakpoint(0xE0003C);
+        tt.runFrame();
+        checkHex("TT : arrêt après chargement de FP0", tt.cpu.breakpointHitAddr(), 0xE0003C);
+        tt.cpu.clearAllBreakpoints();
+        tt.cpu.clearBreakpointHit();
+        std::vector<uint8_t> checkpoint;
+        checkBool("TT : sauvegarde du 68882 et TT-RAM", tt.saveState(checkpoint), true);
+        tt.hardReset();
+        if (!checkpoint.empty()) {
+            checkBool("TT : reprise après reset du 68882", tt.loadState(checkpoint.data(), checkpoint.size()), true);
+            tt.runFrame();
+            checkHex("TT : FP0 restauré, lu par le programme", tt.bus.read32(0x900), 42);
+            checkHex("TT : banque rapide restaurée", tt.bus.read8(0x01001000), 0x5A);
+            tt.setTtRamSize(0);
+            tt.bus.write32(0x900, 0x12345678);
+            checkBool("TT : refus d’une extension différente", tt.loadState(checkpoint.data(), checkpoint.size()), false);
+            checkHex("TT : refus avant mutation de la RAM", tt.bus.read32(0x900), 0x12345678);
+            tt.setTtRamSize(4u << 20);
+            tt.bus.setTtHdFloppy(false);
+            checkBool("TT : refus d’un état pris avec un lecteur HD", tt.loadState(checkpoint.data(), checkpoint.size()), false);
+            checkHex("TT : refus du lecteur incompatible avant mutation de la RAM", tt.bus.read32(0x900), 0x12345678);
+            tt.bus.setTtHdFloppy(true);
+        }
 
         // [C] TOS 3.06 UK : CRP dans la page système, puis RTE en mode utilisateur.
         const auto mmuPath = makeTos("tt-pmmu.img", 512 * 1024, 0x0306, 0xE00000);
@@ -1138,6 +1249,152 @@ static void testTosImageLoad() {
             checkHex("TT : Timer C principal après reset du second MFP", tt.bus.read8(0xFFFFFA0D) & 0x20, 0x20);
             checkHex("TT : pending du second MFP remis à zéro", tt.bus.read8(0xFFFFFA8D) & 0x20, 0);
         }
+    }
+
+    {
+        Machine tt(2u << 20, CpuCore::Moira, MachineType::Tt);
+        const auto path = makeTos("tt-irq.img", 512 * 1024, 0x0306, 0xE00000);
+        auto writeRom = [&](int offset, std::initializer_list<uint16_t> words) {
+            std::fstream image(path, std::ios::binary | std::ios::in | std::ios::out);
+            image.seekp(offset);
+            for (uint16_t word : words) {
+                image.put(static_cast<char>(word >> 8));
+                image.put(static_cast<char>(word));
+            }
+        };
+        writeRom(0x30, {0x2E7C, 0x001F, 0x0000,               // pile superviseur en ST-RAM
+                        0x13FC, 0x0000, 0xFFFF, 0x8961,       // sélection secondes
+                        0x13F9, 0xFFFF, 0x8963, 0, 0x945,      // lecture secondes
+                        0x13FC, 0x0009, 0xFFFF, 0x8961,        // sélection année
+                        0x13F9, 0xFFFF, 0x8963, 0, 0x946,      // lecture année
+                        0x46FC, 0x2000, 0x60FE});             // SR sans masque, boucle
+
+        // Chaque vecteur inscrit son rang d'exécution. Le premier lit en plus
+        // le registre C de la RTC pour relâcher /IRQ à sa source.
+        writeRom(0x100, {0x5239, 0, 0x940, 0x13F9, 0, 0x940, 0, 0x941,
+                        0x13FC, 0x000C, 0xFFFF, 0x8961,
+                        0x13F9, 0xFFFF, 0x8963, 0, 0x944, 0x4E73});
+        writeRom(0x140, {0x5239, 0, 0x940, 0x13F9, 0, 0x940, 0, 0x942, 0x4E73});
+        writeRom(0x180, {0x5239, 0, 0x940, 0x13F9, 0, 0x940, 0, 0x943,
+                        0x13FC, 0x0028, 0xFFFF, 0x8C85, 0x13FC, 0x0038, 0xFFFF, 0x8C85,
+                        0x4E73});
+        writeRom(0x1C0, {0x5239, 0, 0x947, 0x13FC, 0, 0xFFFF, 0x8E07, 0x4E73});
+        checkBool("TT IRQ : ROM chargée", tt.loadTos(path), true);
+        tt.reset();
+        auto wr = [&](uint32_t address, uint8_t value) { tt.bus.write8(address, value); };
+        auto rd = [&](uint32_t address) { return tt.bus.read8(address); };
+        auto rtcWrite = [&](uint8_t reg, uint8_t value) { wr(0xFFFF8961, reg); wr(0xFFFF8963, value); };
+        auto sccWrite = [&](uint32_t address, uint8_t reg, uint8_t value) {
+            wr(address, reg); wr(address, value);
+        };
+        tt.rtc.setDateTime({58, 59, 23, 2, 31, 12, 44});
+        tt.bus.write32(4 * 0x5E, 0xE00100); // RTC -> GPIP6, MFP-2, source 14
+        tt.bus.write32(4 * 0x46, 0xE00140); // ACIA -> GPIP4, MFP-ST, source 6
+        tt.bus.write32(4 * 0xA0, 0xE00180); // SCC canal B, TX vide
+        tt.bus.write32(4 * 27, 0xE001C0);   // autovecteur IRQ3
+        wr(0xFFFFFA97, 0x50); wr(0xFFFFFA87, 0x40); wr(0xFFFFFA93, 0x40);
+        wr(0xFFFFFA17, 0x40); wr(0xFFFFFA09, 0x40); wr(0xFFFFFA15, 0x40);
+        sccWrite(0xFFFF8C81, 2, 0xA0);
+        sccWrite(0xFFFF8C81, 9, 0x08);
+        sccWrite(0xFFFF8C85, 1, 0x02);
+        sccWrite(0xFFFF8C85, 5, 0x08);
+        wr(0xFFFF8C87, 0x55); // TDR -> TSR, demande TX empty
+        rtcWrite(11, 0x46); rtcWrite(10, 0x23); // périodique 8192 Hz
+        tt.mfp.raise(Mfp::SRC_ACIA);
+        wr(0xFFFF8E01, 0x60); // masque système sans effet sur SCC / MFP
+        tt.cpu.run(1300);
+        tt.sched.syncTo(tt.cpu.busClockOfInstance());
+        checkHex("TT RTC : le 68030 lit les secondes binaires", rd(0x945), 58);
+        checkHex("TT RTC : le 68030 lit l’année depuis 1968", rd(0x946), 56);
+        checkHex("TT IRQ : demandes SCC et MFP visibles avant masque", rd(0xFFFF8E0F) & 0x60, 0x60);
+        checkHex("TT IRQ : masque système sans effet sur les niveaux 5 et 6", rd(0x940), 0);
+        checkHex("TT RTC : /IRQ bas sur GPIP6", rd(0xFFFFFA81) & 0x40, 0);
+        // Désactiver le rythme rapide sans effacer le drapeau PF qui attend son IACK.
+        rtcWrite(10, 0x20);
+        wr(0xFFFF8E0D, 0x60);
+        tt.cpu.run(1500);
+        tt.sched.syncTo(tt.cpu.busClockOfInstance());
+        checkHex("TT IRQ : le MFP-2 fournit en premier son vecteur", rd(0x941), 1);
+        checkHex("TT IRQ : le MFP-ST fournit le prochain vecteur", rd(0x942), 2);
+        checkHex("TT IRQ : le SCC fournit un vecteur de niveau 5", rd(0x943), 3);
+        checkHex("TT RTC : le 68030 lit IRQF et PF dans C", rd(0x944), 0xC0);
+        checkHex("TT RTC : la lecture de C relâche GPIP6", rd(0xFFFFFA81) & 0x40, 0x40);
+        wr(0xFFFF8961, 12);
+        checkHex("TT RTC : C effacé après lecture", rd(0xFFFF8963), 0);
+        wr(0xFFFF8E07, 1);
+        checkHex("TT SCU : le masque système retient la sortie IRQ3", rd(0xFFFF8E0F) & 8, 0);
+        wr(0xFFFF8E01, 8);
+        checkHex("TT SCU : IRQ3 rebouclée sur le VME", rd(0xFFFF8E0F) & 8, 8);
+        tt.cpu.run(150);
+        tt.sched.syncTo(tt.cpu.busClockOfInstance());
+        checkHex("TT SCU : le masque VME retient le retour IRQ3", rd(0x947), 0);
+        wr(0xFFFF8E0D, 8);
+        tt.cpu.run(200);
+        tt.sched.syncTo(tt.cpu.busClockOfInstance());
+        checkHex("TT SCU : IRQ3 autovectorisée", rd(0x947), 1);
+        checkHex("TT SCU : IRQ3 relâchée par l’invité", rd(0xFFFF8E0F) & 8, 0);
+        sccWrite(0xFFFF8C81, 9, 0xC0); // remet les deux canaux au repos
+        sccWrite(0xFFFF8C85, 4, 4);    // asynchrone, 1 bit stop, horloge x1
+        sccWrite(0xFFFF8C85, 5, 0x68); // émission 8 bits
+        sccWrite(0xFFFF8C85, 11, 8);   // émission cadencée par TRxCB
+        wr(0xFFFF8C87, 0xA5);
+        checkBool("TT SCC : émission en attente sans Timer C",
+                  tt.sched.rawCyclesUntil(Scheduler::SCC_TX_B) <= 0, true);
+        wr(0xFFFFFAA3, 1); wr(0xFFFFFA9D, 0x10);
+        const auto charCycles = (80 * neost::pacing::cpuHzInt() + 2457599) / 2457600;
+        checkBool("TT SCC : émission cadencée par Timer C de MFP-2",
+                  tt.sched.rawCyclesUntil(Scheduler::SCC_TX_B) == charCycles, true);
+        tt.bus.write32(0xFFFF8960, 0x003F005A);
+        checkHex("TT RTC : écriture longue adresse/donnée", rd(0xFFFF8963), 0x5A);
+        checkHex("TT RTC : index en écriture seule", rd(0xFFFF8961), 0xFF);
+        tt.reset();
+        checkHex("TT RTC : la remise à zéro à chaud conserve l’index", rd(0xFFFF8963), 0x5A);
+        tt.hardReset();
+        wr(0xFFFF8961, 63);
+        checkHex("TT RTC : RAM sur pile après remise sous tension", rd(0xFFFF8963), 0x5A);
+        tt.rtc.setDateTime({5, 0, 12, 4, 1, 1, 46});
+        tt.rtc.getDateTime();
+        tt.sched.runTo(tt.sched.now() + 3LL * neost::pacing::cpuHzInt());
+        const auto beforeSwitch = tt.rtc.getDateTime();
+        tt.reconfigure(4u << 20, CpuCore::Moira, MachineType::MegaSte);
+        checkHex("TT vers Mega STE : aucun double comptage", tt.rtc.getDateTime().sec, beforeSwitch.sec);
+        tt.rtc.setSecondCycles(100);
+        tt.sched.runTo(tt.sched.now() + 300);
+        tt.reconfigure(2u << 20, CpuCore::Moira, MachineType::Tt);
+        checkHex("Mega STE vers TT : secondes écoulées conservées", tt.rtc.getDateTime().sec, beforeSwitch.sec + 3);
+    }
+
+    {
+        Machine tt(2u << 20, CpuCore::Moira, MachineType::Tt);
+        const auto path = makeTos("tt-timeout.img", 512 * 1024, 0x0306, 0xE00000);
+        {
+            std::fstream image(path, std::ios::binary | std::ios::in | std::ios::out);
+            image.seekp(0x30);
+            for (uint16_t word : {0x2E7C, 0x001F, 0x0000, // MOVEA.L #$1F0000,A7
+                                  0x2079, 0x0000, 0x0900, // MOVEA.L $900,A0
+                                  0x1080, 0x60FE}) {      // MOVE.B D0,(A0) ; BRA.S *
+                image.put(static_cast<char>(word >> 8));
+                image.put(static_cast<char>(word));
+            }
+            image.seekp(0x100);
+            image.put(0x60); image.put(static_cast<char>(0xFE));
+        }
+        checkBool("TT SCU : ROM de la sonde /BERR", tt.loadTos(path), true);
+        auto measureFault = [&](uint32_t target) {
+            tt.reset();
+            tt.bus.write32(8, 0x00E00100);
+            tt.bus.write32(0x900, target);
+            tt.cpu.run(1); tt.cpu.run(1);
+            const auto before = tt.cpu.busClockOfInstance();
+            tt.cpu.run(1);
+            return tt.cpu.busClockOfInstance() - before;
+        };
+        const auto protectedCycles = measureFault(0x00E00000);
+        checkHex("TT SCU : écriture ROM refusée via vecteur 2", tt.cpu.pc(), 0x00E00100);
+        const auto timeoutCycles = measureFault(0x00600000);
+        checkHex("TT SCU : accès sans réponse via vecteur 2", tt.cpu.pc(), 0x00E00100);
+        checkBool("TT SCU : refus de protection sans attente de bus", protectedCycles < 16, true);
+        checkInt("TT SCU : expiration à 16 µs sans réponse", long(timeoutCycles), 128);
     }
 
     // Cartouches.
@@ -1230,6 +1487,19 @@ static void testStKeysCountries() {
 static void testConfigParser() {
     using namespace neost::appconfig;
     std::printf("neost.cfg (analyse / écriture)\n");
+    {
+        Config cfg;
+        cfg.falconNvram = std::string(100, 'a');
+        std::ostringstream full, profile;
+        writeConfigKeys(full, cfg, true);
+        writeConfigKeys(profile, cfg, false);
+        std::istringstream saved(full.str());
+        Config restored;
+        std::string line;
+        while (std::getline(saved, line)) parseConfigLine(restored, line);
+        checkStr("cfg : image de pile Falcon restaurée", restored.falconNvram, cfg.falconNvram);
+        checkBool("profil : la NVRAM appartient à la machine", profile.str().find("falcon_nvram=") == std::string::npos, true);
+    }
 
     // --- Listes d'appareils MIDI : le piège des PROFILS ------------------------
     // parseConfigLine est partagé avec les profils nommés, qui s'appliquent PAR-DESSUS
@@ -1631,6 +1901,31 @@ static void testBitmapView() {
     checkInt("2 plans px18 = 1", neost::bitmapPixelIndex(g4, 2, 18), 1);
     checkInt("2 plans px19 = 2", neost::bitmapPixelIndex(g4, 2, 19), 2);
     checkInt("2 plans px31 = 2", neost::bitmapPixelIndex(g4, 2, 31), 2);
+
+    Bus bus;
+    Shifter shifter(bus);
+    shifter.mode = Shifter::Mode::High;
+    auto follow = neost::screenBitmapLayout(bus, shifter);
+    checkInt("suivi mono : 640 px", neost::bitmapWidthPx(follow), 640);
+    checkInt("suivi mono : 32000 octets", long(neost::bitmapBytes(follow)), 32000);
+    bus.machine = MachineType::Tt;
+    bus.write16(0xFF8262u, 0x0703);
+    follow = neost::screenBitmapLayout(bus, shifter);
+    checkInt("suivi TT-low : 320 px", neost::bitmapWidthPx(follow), 320);
+    checkInt("suivi TT-low : 480 lignes", follow.height, 480);
+    uint8_t g8[16] = {};
+    g8[14] = 0x80;
+    bus.write16(0xFF8500u, 0x0F00);
+    uint32_t ttPalette[256], row[16];
+    neost::ttBitmapPalette(bus, 7, follow.planes, ttPalette);
+    neost::decodeBitmap({8, 16, 1}, g8, nullptr, ttPalette, 0, row);
+    checkHex("TT-low : plan 7, couleur 128 hors banque ST", row[0], 0xFFFF0000u);
+    checkHex("TT-low : pixel suivant, couleur 0", row[1], 0xFF000000u);
+    neost::decodeBitmap({8, 16, 1}, g8, nullptr, ttPalette, 0, row, true);
+    checkHex("TT-low : sample-and-hold", row[1], 0xFFFF0000u);
+    neost::bitmapGrayPalette(8, ttPalette);
+    checkHex("TT-low : gris 128", ttPalette[128], 0xFF808080u);
+    checkHex("TT-low : gris 255", ttPalette[255], 0xFFFFFFFFu);
 
     // Palette : couleur ST $0RGB → ARGB comme le Shifter ; monochrome selon reg0.
     uint16_t st[16] = {0x777, 0x700, 0x070, 0x007};
@@ -3399,6 +3694,33 @@ static void testFdcTruthTable() {
     checkHex("densité : gardée au reset à chaud", d.fdc.densityMode(), 0x03);
     d.fdc.reset(/*cold=*/true);
     checkHex("densité : DD après mise sous tension", d.fdc.densityMode(), 0x00);
+
+    // [B] Kit C302563-001 et schéma TT030/32 : DIP J203-7, AJAX, FCCLK.
+    g.bus.machine = MachineType::Tt;
+    std::vector<uint8_t> hdImage(80u * 18u * 2u * 512u, 0xA6);
+    hdImage[0x13] = 0x40; hdImage[0x14] = 0x0B;
+    hdImage[0x18] = 18; hdImage[0x19] = 0;
+    hdImage[0x1A] = 2; hdImage[0x1B] = 0;
+    const auto hdPath = work / "hd.st";
+    disk = std::fopen(hdPath.string().c_str(), "wb");
+    checkBool("TT : création image HD", disk != nullptr, true);
+    if (!disk) return;
+    const bool hdSaved = std::fwrite(hdImage.data(), 1, hdImage.size(), disk) == hdImage.size();
+    const bool hdClosed = std::fclose(disk) == 0;
+    checkBool("TT : image HD complète", hdSaved && hdClosed, true);
+    if (!hdSaved || !hdClosed) return;
+    checkBool("TT : montage HD", g.fdc.loadImage(hdPath.string()), true);
+    checkHex("TT : DIP 7 annonce le lecteur HD", g.bus.read8(0xFF9200) & 0x40, 0);
+    g.fdc.write8(FDCR + 0x0F, 0);
+    checkHex("TT : RNF en mode DD sur une piste HD", sector(false, 0, 18) & 0x10, 0x10);
+    g.fdc.write8(FDCR + 0x0F, 3);
+    checkHex("TT : lecture du dix-huitième secteur avec AJAX", sector(false, 0, 18) & 0x10, 0);
+    checkHex("TT : contenu HD après DMA", g.bus.ram[0x2000], 0xA6);
+    g.bus.setTtHdFloppy(false);
+    checkHex("TT : DIP 7 annonce un lecteur DD", g.bus.read8(0xFF9200) & 0x40, 0x40);
+    checkHex("TT DD : un média HD reste illisible", sector(false, 0, 18) & 0x10, 0x10);
+    checkBool("TT DD : montage DD", g.fdc.loadImage(path.string()), true);
+    checkHex("TT DD : secteur DD lu même si le logiciel écrit 3", sector(false, 0, 2) & 0x10, 0);
 }
 
 // -----------------------------------------------------------------------------
@@ -4267,7 +4589,8 @@ static void testGmSynth() {
     // seconde doit sonner — c'est la datation à l'échantillon qu'on éprouve.
     {
         std::vector<float> lr(1600, 0.0f);
-        for (uint8_t b : {uint8_t(0x90), uint8_t(0x3C), uint8_t(0x64)}) gm.byteAt(b, 80000);
+        // Canal 16 dès l'ouverture, sans Program Change préalable.
+        for (uint8_t b : {uint8_t(0x9F), uint8_t(0x3C), uint8_t(0x64)}) gm.byteAt(b, 80000);
         gm.render(lr.data(), 800, 0, 160000);
         checkBool("1re moitié muette (note à mi-trame)", energy(lr.data(), 0, 390) == 0.0, true);
         checkBool("2e moitié sonne", energy(lr.data(), 410, 800) > 0.0, true);
@@ -4279,10 +4602,10 @@ static void testGmSynth() {
         gm.render(lr.data(), 800, 0, 160000);
         checkBool("canal 10 percussif sonne", energy(lr.data(), 0, 800) > 0.0, true);
     }
-    // Note-off par vélocité 0 (running status implicite du 0x90) : pas de crash,
+    // Note-off par vélocité 0 : pas de crash,
     // et le silence revient une fois les queues de relâchement éteintes.
     {
-        for (uint8_t b : {uint8_t(0x90), uint8_t(0x3C), uint8_t(0x00),
+        for (uint8_t b : {uint8_t(0x9F), uint8_t(0x3C), uint8_t(0x00),
                           uint8_t(0x99), uint8_t(0x26), uint8_t(0x00)}) gm.byteAt(b, 0);
         std::vector<float> lr(9600, 0.0f);
         for (int i = 0; i < 40; ++i) {           // ~4 s : au-delà de tout release GM
@@ -4657,6 +4980,7 @@ int main() {
     if (testSccZeroCount()) ++g_ok; else ++g_fail;
     if (testSccRxParity()) ++g_ok; else ++g_fail;
     if (const int failures = testRtcBank()) g_fail += failures; else ++g_ok;
+    if (const int failures = testFalconNvram()) g_fail += failures; else ++g_ok;
     if (const int failures = testRtcTimer()) g_fail += failures; else ++g_ok;
     if (const int failures = testRtcLongElapsed()) g_fail += failures; else ++g_ok;
     if (const int failures = testRtcElapsedDifferential()) g_fail += failures; else ++g_ok;
@@ -4722,6 +5046,7 @@ int main() {
     if (const int failures = testStxAbsentTrack()) g_fail += failures; else ++g_ok;
     if (const int failures = testMfpAsyncBreak()) g_fail += failures; else ++g_ok;
     if (testSccEchoReceive()) ++g_ok; else ++g_fail;
+    if (testTtSdlc()) ++g_ok; else ++g_fail;
     if (const int failures = testAcsiTransfer()) g_fail += failures; else ++g_ok;
     if (testSccLocalLoopback()) ++g_ok; else ++g_fail;
     if (const int failures = testMfpGpipLines()) g_fail += failures; else ++g_ok;

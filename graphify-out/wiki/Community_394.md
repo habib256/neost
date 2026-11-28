@@ -4,26 +4,24 @@
 
 ## Key Concepts
 
-- **FPUModel** (7 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **.setModel()** (3 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **.getModel()** (2 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **M68040** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **M68881** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **M68882** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **Pending** (6 connections) — `src/audio/MidiOutHost.hpp`
+- **time_point** (2 connections)
+- **b** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **len** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **msg** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **when** (1 connections) — `src/audio/MidiOutHost.hpp`
 
 ## Relationships
 
-- [Community 63](Community_63.md) (3 shared connections)
-- [Community 57](Community_57.md) (1 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.h`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

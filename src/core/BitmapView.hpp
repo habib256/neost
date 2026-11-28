@@ -21,18 +21,29 @@
 #include <cstddef>
 #include <cstdint>
 
+class Bus;
+class Shifter;
+
 namespace neost {
 
 // Géométrie d'une vue : `strideBytes` est la largeur d'une ligne en octets (ce
 // que l'ASE appelle « width in bytes ») ; la largeur en pixels s'en déduit
-// (bitmapWidthPx). `planes` ∈ {1, 2, 4}.
+// (bitmapWidthPx). `planes` ∈ {1, 2, 4, 8}.
 struct BitmapLayout {
     int planes      = 4;
     int strideBytes = 160;
     int height      = 200;
 };
 
-// Nombre de plans accepté (1, 2 ou 4) ; toute autre valeur retombe sur 4.
+// Géométrie programmée ; les modes TT réservés ont un pas nul.
+BitmapLayout ttBitmapLayout(unsigned resolution);
+BitmapLayout screenBitmapLayout(const Bus& bus, const Shifter& shifter);
+
+// Couleurs TT effectives (1 << planes entrées) : banque, duochrome, ECL et HyperMono.
+void ttBitmapPalette(const Bus& bus, unsigned resolution, int planes, uint32_t* out);
+void bitmapGrayPalette(int planes, uint32_t* out);
+
+// Nombre de plans accepté (1, 2, 4 ou 8) ; toute autre valeur retombe sur 4.
 int bitmapPlanes(int planes);
 
 // Largeur en pixels d'une ligne : un groupe de 16 pixels par tranche complète de
@@ -62,6 +73,7 @@ uint8_t bitmapPixelIndex(const uint8_t* row, int planes, int x);
 // nullptr) marque les octets réellement présents : un groupe dont un octet ne
 // l'est pas (au-delà de la RAM, trou du plan mémoire) sort en `voidColor`.
 void decodeBitmap(const BitmapLayout& l, const uint8_t* src, const uint8_t* valid,
-                  const uint32_t pal[16], uint32_t voidColor, uint32_t* out);
+                  const uint32_t* pal, uint32_t voidColor, uint32_t* out,
+                  bool sampleHold = false);
 
 }  // namespace neost

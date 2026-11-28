@@ -1,26 +1,30 @@
 # Community 499
 
-> 3 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **bus_mmio_mirror_logic.cpp** (5 connections) — `tests/bus_mmio_mirror_logic.cpp`
-- **testBusMmioMirror()** (3 connections) — `tests/bus_mmio_mirror_logic.cpp`
-- **main()** (2 connections) — `tests/bus_mmio_mirror_logic.cpp`
+- **Key** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **name** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **sc** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **sticky** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **x0** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **x1** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **y0** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **y1** (1 connections) — `src/gui/KeyboardWindow.cpp`
 
 ## Relationships
 
-- [Community 102](Community_102.md) (3 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/bus_mmio_mirror_logic.cpp`
+- `src/gui/KeyboardWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (86%)
-- INFERRED: 1 (14%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

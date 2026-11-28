@@ -42,11 +42,11 @@ public:
 
     // Renvoie true si l'écriture a (dé)masqué des IRQ → l'appelant doit recalculer
     // l'IPL CPU. Écrire un masque remet l'état pending à 0 (cf. Hatari).
-    bool write8(uint32_t addr, uint8_t v) {
+    bool write8(uint32_t addr, uint8_t v, bool tt = false) {
         switch (addr & 0x0F) {
             case 0x01: sysIntMask = v; sysIntState = 0; return true;  // reset pending (cf. Hatari)
             case 0x05: sysInterrupter = v; return true;       // bit0 → soft IRQ1 (niveau 1)
-            case 0x07: vmeInterrupter = v; return false;      // bit0 → IRQ3 VME (ignoré, pas de bus VME)
+            case 0x07: vmeInterrupter = v; return tt;         // bit0 → IRQ3 VME sur TT
             case 0x09: gpr1 = v; return false;
             case 0x0B: gpr2 = v; return false;
             case 0x0D: vmeIntMask = v; vmeIntState = 0; return true;  // reset pending (cf. Hatari)
@@ -58,9 +58,16 @@ public:
     // Synchronise l'état SCU depuis les sources vivantes de NeoST (appelé avant le
     // gating). MFP→niveau 6, SCC→niveau 5 (VmeIntState), VBL→4, HBL→2, soft IRQ1→1
     // (SysIntState).
-    void syncState(bool mfp6, bool scc5, bool vbl, bool hbl) {
+    void syncState(bool mfp6, bool scc5, bool vbl, bool hbl, bool tt = false) {
         vmeIntState = uint8_t((vmeIntState & ~0x60)                                  // niveaux 6 et 5
                               | (mfp6 ? 0x40 : 0) | (scc5 ? 0x20 : 0));
+        if (tt) {
+            // [B] TT030/32 C301762-001 rév. G feuille 6 : SIR3 → U606C
+            // → U611B → XIRQ3 du VME, rebouclée sur l'entrée BIR3.
+            // Hardware Reference Manual § VI note 3 : SysIntMask autorise la sortie.
+            const bool irq3 = (vmeInterrupter & 1) && (sysIntMask & 0x08);
+            vmeIntState = uint8_t((vmeIntState & ~0x08) | (irq3 ? 0x08 : 0));
+        }
         uint8_t s = sysIntState & ~0x16;                                            // niveaux 4,2,1
         if (vbl)                  s |= 0x10;                                         // niveau 4
         if (hbl)                  s |= 0x04;                                         // niveau 2
@@ -69,13 +76,13 @@ public:
     }
 
     // Niveau d'IRQ le plus prioritaire autorisé à atteindre le CPU (state & mask),
-    // 0 si aucun. MFP(6)/SCC(5) via VmeIntMask, le reste via SysIntMask.
-    int gatedLevel() const {
+    // 0 si aucun. MFP(6)/SCC(5) et le retour IRQ3 du TT via VmeIntMask.
+    int gatedLevel(bool tt = false) const {
         const uint8_t sys = sysIntState & sysIntMask;
         const uint8_t vme = vmeIntState & vmeIntMask;
         for (int l = 7; l >= 1; --l) {
             const uint8_t bit = uint8_t(1u << l);
-            const bool on = (l == 6 || l == 5) ? (vme & bit) : (sys & bit);
+            const bool on = (l == 6 || l == 5 || (tt && l == 3)) ? (vme & bit) : (sys & bit);
             if (on) return l;
         }
         return 0;
@@ -84,10 +91,14 @@ public:
     // Reset matériel : tous les masques/états remis à 0 — le vrai SCU masque TOUT
     // jusqu'à reprogrammation par l'OS (cf. Hatari SCU_Reset). GPR1 forcé à 0x01
     // (contournement « TOS v2/v3 crash »). GPR2 effacé au cold boot, conservé au warm.
-    void reset(bool cold) {
+    void reset(bool cold, bool tt = false) {
         sysIntMask = sysIntState = sysInterrupter = 0;
         vmeIntMask = vmeIntState = vmeInterrupter = 0;
-        gpr1 = 0x01;
+        // [B] Atari TT030 Hardware Reference Manual § V, table SCU :
+        // les deux GPR du TT ne sont remis à zéro qu'à la mise sous tension.
+        // [D] Hatari scu_vme.c:120–142 @ 36a8acf0 : valeur initiale de
+        // GPR1 conservée pour le démarrage de TOS. [F] Valeur brute à mesurer.
+        if (cold || !tt) gpr1 = 0x01;
         if (cold) gpr2 = 0;
     }
 

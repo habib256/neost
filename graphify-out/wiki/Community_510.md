@@ -1,14 +1,15 @@
 # Community 510
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **retro_execution_phase** (5 connections) — `src/libretro/libretro.h`
-- **RETRO_EXECUTION_PHASE_REPLAY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_EXECUTION_PHASE_RETAINED** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_EXECUTION_PHASE_SPECULATIVE** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_EXECUTION_PHASE_UNKNOWN** (1 connections) — `src/libretro/libretro.h`
+- **retro_power_state** (6 connections) — `src/libretro/libretro.h`
+- **RETRO_POWERSTATE_CHARGED** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_POWERSTATE_CHARGING** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_POWERSTATE_DISCHARGING** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_POWERSTATE_PLUGGED_IN** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_POWERSTATE_UNKNOWN** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
@@ -20,7 +21,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -883,6 +883,11 @@ async function main() {
             JSON.stringify(await btnState()) === '[true,true]' && logsHave(/GEMDOS HDD unmounted/),
             'Hard disk: remove unmounts and discards the files');
 
+      const single = deflateZip([['HELLO.PRG', Buffer.from(gemdosWriter())]]);
+      const singleOk = await cdp.ev(`hdImportZip(Uint8Array.from(atob('${single.toString('base64')}'), c => c.charCodeAt(0)))
+        .then(letters => letters.join() === 'C' && Module.FS.analyzePath('/hd/C/HELLO.PRG').exists)`);
+      check(singleOk, 'Hard disk: a single root file is imported on C:');
+
       // Archive « deflate » d'un dossier de cours entier, avec ses déchets macOS et une
       // entrée qui tente de sortir de son lecteur.
       const course = deflateZip([

@@ -62,11 +62,12 @@ struct ConfigUi {
     bool  color  = true;          // moniteur courant : couleur (vs mono)
     bool  driveSound = false;     // son du lecteur de disquettes
     bool  driveSoundAvail = false;    // échantillons roms/drivesound/ chargés (sinon : réglage sans effet)
-    std::string curGemdos, curAcsi;   // chemins RÉSOLUS des disques durs montés
+    std::string curGemdos;   // chemins RÉSOLUS des disques durs montés
     std::string curSd2;               // image du slot 2 de l'UltraSatan (résolue)
 
     // Réglages matériels EN ATTENTE (cf. « Appliquer et redémarrer »).
     std::string pendMachine, pendMem, pendRom;
+    int pendTtRamMiB = 0;
     // Dernier changement de ROM fait par le choix de la machine (page Machine), à
     // afficher sous les boutons ; vide sinon. Cf. core/TosChoice.hpp.
     std::string romAutoNote;
@@ -75,9 +76,9 @@ struct ConfigUi {
     bool pendInit = false;        // faux tant que les champs ci-dessus n'ont pas été semés
 
     // Requêtes sortantes (toutes consommées puis remises à zéro par l'appelant).
-    std::string reqMountA, reqMountB, reqMountCart, reqMountGemdos, reqMountAcsi;
+    std::string reqMountA, reqMountB, reqMountCart, reqMountGemdos, reqMountAcsi, reqMountScsi;
     bool reqEjectA = false, reqEjectB = false, reqEjectCart = false;
-    bool reqEjectGemdos = false, reqEjectAcsi = false;
+    bool reqEjectGemdos = false, reqEjectAcsi = false, reqEjectScsi = false;
     int  reqModem = -1;                   // modem Hayes RS-232 (0/1)
     int  reqEther = -1;                   // EtherNEC NE2000 (0/1)
     // Sorties MIDI (page Sound) : synthé GM, port CoreMIDI, MT-32 (0/1) ; modèle 0 auto/1 MT-32/2 CM-32L.
@@ -150,8 +151,6 @@ enum ConfigPage {
     kCfgScreen, kCfgSound, kCfgMidi, kCfgInput, kCfgEmul, kCfgProfiles, kCfgKiosk, kCfgCount
 };
 
-// Suffixe pays d'une ROM → fréquence de balayage (« us » = 60 Hz NTSC).
-bool romIsNtsc(const std::string& filename);
 // Modèle en clair (« ST », « Mega ST », « STE », « Mega STE »).
 const char* machineLabel(MachineType t);
 // Le modèle RÉEL (Machine::machineType(), après adjustMachineForTos) diffère-t-il du

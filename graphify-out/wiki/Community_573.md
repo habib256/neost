@@ -1,12 +1,13 @@
 # Community 573
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_controller_info** (3 connections) — `src/libretro/libretro.h`
-- **num_types** (1 connections) — `src/libretro/libretro.h`
-- **types** (1 connections) — `src/libretro/libretro.h`
+- **retro_rumble_effect** (4 connections) — `src/libretro/libretro.h`
+- **RETRO_RUMBLE_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_RUMBLE_STRONG** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_RUMBLE_WEAK** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
@@ -18,7 +19,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

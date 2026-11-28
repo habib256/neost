@@ -142,13 +142,14 @@ public:
     // `target` (0-7, généralement 0). Le TOS/EmuTOS détecte le périphérique au boot,
     // lit la table de partitions et monte les partitions FAT (C:, D:…). Cf. io/Acsi.hpp.
     bool mountAcsi(const std::string& path, int target = 0) { return acsi_.mount(target, path); }
+    bool replaceAcsiImage(const std::string& path, int target = 0) { return acsi_.replaceImage(target, path); }
     void unmountAcsi() { acsi_.unmountAll(); }   // le TOS ne le verra qu'au prochain boot
     bool acsiActive() const { return acsi_.anyEnabled(); }
     // Empreinte de l'image montée sur `target` (chemin + taille), 0 si aucune — portée
     // par l'en-tête des save-states (Machine::stateHeaderOk), cf. Acsi::imageFingerprint.
     uint32_t acsiImageFingerprint(int target) const { return acsi_.imageFingerprint(target); }
     // Calque d'écriture ACSI (cf. Acsi::setWriteOverlay) : état autonome, cœur libretro.
-    void setAcsiWriteOverlay(bool on) { acsi_.setWriteOverlay(on); }
+    void setAcsiWriteOverlay(bool on, bool writeBack = true) { acsi_.setWriteOverlay(on, writeBack); }
     std::size_t acsiOverlayBytes() const { return acsi_.overlayBytes(); }
     void acsiWriteOverlays(StateArchive& ar) const { acsi_.writeOverlays(ar); }
     bool acsiReadOverlays(StateArchive& ar, std::vector<Acsi::Overlay>& out) const { return acsi_.readOverlays(ar, out); }
@@ -255,7 +256,8 @@ public:
     // de chaque lecteur, plus tous les registres/état DMA/FIFO/rotation. Le
     // contrôleur ACSI (acsi_) et les liaisons (bus_/psg_/mfp_/sched_/soundSink_)
     // sont hors périmètre.
-    void serialize(StateArchive& ar) {
+    void serialize(StateArchive& ar, bool tt = false) {
+        if (tt) ar(ttDiskChanged_);
         ar(vblCounter_);
         ar.check(vblCounter_ >= 0 && vblCounter_ <= INT64_MAX - 36, "Fdc::VBL counter");
         // --- Position physique / transition par lecteur (PAS le contenu image) ---
@@ -456,14 +458,16 @@ private:
     // La densité (DD=1, HD=2, ED=4) est DÉDUITE de la géométrie : 18 spt → HD,
     // 36 spt → ED (.ST), ou de la longueur réelle de piste (STX). Le débit MFM
     // est multiplié d'autant (256 cyc/octet en DD, 128 en HD) ; la rotation
-    // (300 tr/min) ne change pas. Sur Mega STE, $FF860E (bits 0-1) doit être
+    // (300 tr/min) ne change pas. Sur Mega STE et TT AJAX, $FF860E (bits 0-1) doit être
     // accordé à la densité du média, sinon RNF/LOST_DATA (CanMachineHandleDensity).
     // [D] fdc.c:131-134, 1898-1920 @ f0736b24. [B] WD177X-00 p. 1-1 ne connaît que 125 et
     // 250 kbit/s, à 8 MHz (p. 1-2) : la fiche est muette sur HD et ED.
     int      computeFloppyDensity(const FloppyDisk& dk, int track, int side) const;
+    void     updateTtDiskChange();
+    void     ttDriveStep();
     void     updateFloppyDensity(int drive);    // rafraîchit FloppyDisk::density (sélection, seek/step)
     int      densityFactor() const;             // facteur du lecteur sélectionné (1 si aucun)
-    bool     canHandleDensity() const;          // porte $FF860E (Mega STE seulement)
+    bool     canHandleDensity() const;          // accord entre lecteur, contrôleur et média
     int      transferDelay(int nbBytes) const;  // n octets MFM en cycles FDC (cf. FDC_TransferByte_FdcCycles)
 
     // --- Modèle rotationnel : impulsions d'index (cf. Hatari FDC_IndexPulse_*) --
@@ -634,6 +638,7 @@ private:
     uint8_t  sr_ = 1;        // Sector Register
     uint8_t  dr_ = 0;        // Data Register (destination des SEEK, [B] WD177X-00 p. 1-3)
     uint8_t  str_ = 0;       // Status Register
+    bool     ttDiskChanged_ = true;
     int      stepDir_ = 1;   // sens du dernier pas (+1 / −1) ([B] WD177X-00 p. 1-6, p. 1-8)
     uint8_t  side_ = 0;      // face sélectionnée (0/1)
     int      driveSel_ = -1; // lecteur sélectionné (0/1) ou −1

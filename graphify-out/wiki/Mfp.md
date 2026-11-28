@@ -1,6 +1,6 @@
 # Mfp
 
-> God node · 203 connections · `src/io/Mfp.hpp`
+> God node · 206 connections · `src/io/Mfp.hpp`
 
 **Community:** [Community 6](Community_6.md)
 
@@ -24,13 +24,13 @@
 - SRC_TIMERC `EXTRACTED`
 - SRC_ACIA `EXTRACTED`
 - SRC_FDC `EXTRACTED`
+- SRC_TIMERB `EXTRACTED`
 - aer `EXTRACTED`
 - ddr `EXTRACTED`
 - gpip `EXTRACTED`
-- SRC_TIMERB `EXTRACTED`
 - iera `EXTRACTED`
 - ierb `EXTRACTED`
-- *…and 78 more `defines` connection(s) not listed (lowest-degree first to go)*
+- *…and 79 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
 - .write8() `EXTRACTED`
@@ -39,21 +39,21 @@
 - .writeTimerCtrl() `EXTRACTED`
 - .scheduleTimerAt() `EXTRACTED`
 - .gpipInput() `EXTRACTED`
-- .advanceSerialTx() `EXTRACTED`
 - .timerCtrl() `EXTRACTED`
+- .advanceSerialTx() `EXTRACTED`
 - .readTimerData() `EXTRACTED`
 - .storeStoppedCounter() `EXTRACTED`
 - .updatePulseGate() `EXTRACTED`
-- .timerPulseMode() `EXTRACTED`
 - .timerPeriodSubCycles() `EXTRACTED`
+- .timerPulseMode() `EXTRACTED`
 - .timerA_setLineInput() `EXTRACTED`
 - .read8() `EXTRACTED`
 - .gpipEdges() `EXTRACTED`
 - .timerSource() `EXTRACTED`
+- .setTbiLine() `EXTRACTED`
 - .startSerialTx() `EXTRACTED`
-- .gpipIrqView() `EXTRACTED`
-- .gpipUpdateInterruptAt() `EXTRACTED`
-- *…and 80 more `method` connection(s) not listed (lowest-degree first to go)*
+- .updateTbiTracking() `EXTRACTED`
+- *…and 82 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - function `EXTRACTED`

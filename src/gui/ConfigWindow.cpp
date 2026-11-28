@@ -12,7 +12,6 @@
 #include <cstdio>
 #include <cstring>
 #include <filesystem>
-#include <fstream>
 
 #include "imgui.h"
 
@@ -52,16 +51,17 @@ void drawFloppyWindow(App& A, ConfigUi& ui) {
     ImGui::End();
 }
 
-// Suffixe pays d'une ROM → fréquence de balayage. C'est LA cause d'écran « déchiré »
-// la plus fréquente sur les démos européennes (images Spectrum 512 calculées pour le
-// 50 Hz, jouées en 60 Hz) et rien ne la montrait dans l'interface. Cf. CLAUDE.md.
-bool romIsNtsc(const std::string& filename) {
-    const std::string stem = fs::path(filename).stem().string();
-    return stem.size() >= 2 && stem.compare(stem.size() - 2, 2, "us") == 0;
+// Les profils gardent des chemins relatifs au paquet, le sélecteur peut
+// aussi recevoir une ROM externe homonyme ou un lien vers la même image.
+static bool sameRom(const std::string& a, const std::string& b, const std::string& exeDir) {
+    if (a == b) return true;
+    std::error_code ec;
+    return fs::equivalent(resolveData(a, exeDir), resolveData(b, exeDir), ec);
 }
 
 const char* machineLabel(MachineType t) {
     switch (t) {
+        case MachineType::Falcon:  return "Falcon030 (experimental)";
         case MachineType::Tt:      return "TT030 (experimental)";
         case MachineType::St:      return "ST";
         case MachineType::MegaSt:  return "Mega ST";
@@ -75,7 +75,8 @@ bool machineForcedByTos(const std::string& requested, MachineType real,
                         std::string& why, std::string& advice) {
     // Lecture SILENCIEUSE de cfg.machine : parseMachine journalise une valeur inconnue,
     // et ceci est appelé à chaque trame par la barre d'état. Même défaut (STE).
-    const MachineType req = requested == "tt" ? MachineType::Tt
+    const MachineType req = requested == "falcon" ? MachineType::Falcon
+                          : requested == "tt" ? MachineType::Tt
                           : requested == "st"      ? MachineType::St
                           : requested == "megast"  ? MachineType::MegaSt
                           : requested == "megaste" ? MachineType::MegaSte : MachineType::Ste;
@@ -108,11 +109,11 @@ bool machineForcedByTos(const std::string& requested, MachineType real,
 // dans roms/ le meilleur candidat (core/TosChoice.hpp : même famille, même pays, TOS
 // d'origine de la machine). Aucun candidat : on laisse la ROM, et l'avertissement
 // « Running as … » de la page le dira après Apply.
-static void pickRomForMachine(ConfigUi& ui, const std::string& machineId) {
+static void pickRomForMachine(ConfigUi& ui, const std::string& machineId, const std::string& exeDir) {
     ui.romAutoNote.clear();
     const MachineType m = parseMachine(machineId);
     neost::TosInfo cur;
-    const bool haveCur = neost::readTosInfo(ui.pendRom, cur);
+    const bool haveCur = neost::readTosInfo(resolveData(ui.pendRom, exeDir), cur);
     if (haveCur && neost::tosRunsMachine(cur, m)) return;
     std::error_code ec;
     if (!fs::is_directory(ui.romsDir, ec)) return;
@@ -161,7 +162,7 @@ static void pickMachineForRom(ConfigUi& ui) {
     const MachineType m = neost::pickMachineForTos(cur, t);
     if (m == cur) return;
     ui.pendMachine = machineName(m);
-    if (m == MachineType::Tt && ui.pendMem != "2m") ui.pendMem = "4m";
+    ui.pendMem = ramLabel(machineRamBytes(m, parseRamBytes(ui.pendMem)));
     ui.romAutoNote = std::string("Model switched to ") + machineLabel(m) + " to match this TOS.";
 }
 
@@ -175,6 +176,7 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
     if (!ui.pendInit) {
         ui.pendMachine = cfg.machine; ui.pendMem = cfg.mem;
         ui.pendRom = cfg.rom;         ui.pendFpu = cfg.fpu;
+        ui.pendTtRamMiB = cfg.ttRamMiB;
         ui.pendQuartz = cfg.quartz;
         ui.pendInit = true;
     }
@@ -208,7 +210,7 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         ImGui::SameLine();
         const std::string rom = pickPresetRom(p);
         const bool cur = ui.pendMachine == p.machine && ui.pendMem == p.mem
-                      && fs::path(ui.pendRom).filename() == fs::path(rom).filename();
+                      && sameRom(ui.pendRom, rom, A.exeDir);
         if (cur) ImGui::PushStyleColor(ImGuiCol_Button, ImGui::GetStyleColorVec4(ImGuiCol_ButtonActive));
         if (ImGui::SmallButton(p.label)) {
             ui.pendMachine = p.machine; ui.pendMem = p.mem; ui.pendRom = rom;
@@ -264,15 +266,15 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
             ImGui::Separator();
         }
         ImGui::TextDisabled("Machine model");
-        static const char* labels[] = { "ST", "Mega ST", "STE", "Mega STE", "TT030 (experimental)" };
-        static const char* ids[]    = { "st", "megast", "ste", "megaste", "tt" };
+        static const char* labels[] = { "ST", "Mega ST", "STE", "Mega STE", "TT030 (experimental)", "Falcon030 (experimental)" };
+        static const char* ids[]    = { "st", "megast", "ste", "megaste", "tt", "falcon" };
         for (size_t i = 0; i < IM_ARRAYSIZE(ids); ++i)
             if (ImGui::RadioButton(labels[i], ui.pendMachine == ids[i])) {
                 // Re-cliquer le modèle déjà coché le recale aussi : une config enregistrée
                 // « ste » + tos102uk (qui tourne en ST) se répare d'un clic.
                 ui.pendMachine = ids[i];
-                if (ui.pendMachine == "tt" && ui.pendMem != "2m") ui.pendMem = "4m";
-                pickRomForMachine(ui, ui.pendMachine);
+                ui.pendMem = ramLabel(machineRamBytes(parseMachine(ui.pendMachine), parseRamBytes(ui.pendMem)));
+                pickRomForMachine(ui, ui.pendMachine, A.exeDir);
             }
         if (!ui.romAutoNote.empty())
             ImGui::TextColored(ImVec4(.5f, .85f, 1.f, 1.f), ICON_FA_INFO_CIRCLE " %s", ui.romAutoNote.c_str());
@@ -311,10 +313,22 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         ImGui::TextDisabled("ST-RAM");
         // 2176/2560 KB : banque 0 de 2 Mo + banque 1 de 128/512 Ko (combinaisons MMU réelles).
         static const char* mlabels[] = { "256 KB", "512 KB", "1 MB", "2 MB",
-                                         "2176 KB (2 MB + 128 KB)", "2.5 MB (2 MB + 512 KB)", "4 MB" };
-        static const char* mids[]    = { "256k", "512k", "1m", "2m", "2176k", "2560k", "4m" };
-        for (int i = 0; i < 7; ++i)
-            if ((ui.pendMachine != "tt" || i == 3 || i == 6) && ImGui::RadioButton(mlabels[i], ui.pendMem == mids[i])) ui.pendMem = mids[i];
+                                         "2176 KB (2 MB + 128 KB)", "2.5 MB (2 MB + 512 KB)", "4 MB", "10 MB", "14 MB" };
+        static const char* mids[]    = { "256k", "512k", "1m", "2m", "2176k", "2560k", "4m", "10m", "14m" };
+        const MachineType model = parseMachine(ui.pendMachine);
+        for (unsigned i = 0; i < sizeof(mids) / sizeof(*mids); ++i) {
+            const auto bytes = parseRamBytes(mids[i]);
+            if (machineRamBytes(model, bytes) == bytes && ImGui::RadioButton(mlabels[i], ui.pendMem == mids[i]))
+                ui.pendMem = mids[i];
+        }
+        if (model == MachineType::Tt) {
+            ImGui::Separator();
+            ImGui::TextDisabled("TT-RAM");
+            ImGui::RadioButton("None", &ui.pendTtRamMiB, 0);
+            ImGui::RadioButton("4 MB##tt", &ui.pendTtRamMiB, 4);
+            ImGui::RadioButton("16 MB##tt", &ui.pendTtRamMiB, 16);
+            break;
+        }
         ImGui::Separator();
         ImGui::TextWrapped("512 KB = the 1985 machine. Many games from 1989 on, and most "
                            "cracks/depackers, require 1 MB: with 512 KB they give no "
@@ -328,7 +342,6 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         ImGui::TextDisabled("TOS images in %s/", ui.romsDir.c_str());
         std::error_code ec;
         if (fs::is_directory(ui.romsDir, ec)) {
-            const std::string curName = fs::path(ui.pendRom).filename().string();
             std::vector<fs::path> roms;
             fs::directory_iterator it(ui.romsDir, fs::directory_options::skip_permission_denied, ec), end;
             while (!ec && it != end) {
@@ -349,44 +362,35 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
                       [&](const fs::path& a, const fs::path& b) { return key(a) < key(b); });
             for (const auto& p : roms) {
                 const std::string name = p.filename().string();
-                if (ImGui::RadioButton(name.c_str(), name == curName) && name != curName) {
+                const bool selected = sameRom(ui.pendRom, p.string(), A.exeDir);
+                if (ImGui::RadioButton(name.c_str(), selected) && !selected) {
                     ui.pendRom = p.string();
                     pickMachineForRom(ui);
                 }
                 ImGui::SameLine();
                 // Montrer le modèle demandé par la ROM avant le changement de profil.
-                uint8_t h[0x30] = {};
-                std::ifstream rf(p, std::ios::binary);
-                rf.read(reinterpret_cast<char*>(h), sizeof h);
-                const std::size_t got = static_cast<std::size_t>(rf.gcount());
-                std::error_code ecs;
-                const std::uintmax_t fsz = fs::file_size(p, ecs);
-                if (const char* tgt = tosUnsupportedMachine(tosHeaderVersion(h, got),
-                                                            tosHeaderIsEmuTos(h, got),
-                                                            ecs ? 0 : std::size_t(fsz), parseMachine(ui.pendMachine)))
+                neost::TosInfo info;
+                const auto model = parseMachine(ui.pendMachine);
+                if (!neost::readTosInfo(p.string(), info)) ImGui::TextDisabled("Unreadable TOS header");
+                else if (const char* tgt = tosUnsupportedMachine(info.ver, info.emuTos, info.size, model))
                     ImGui::TextColored(ImVec4(1.f, .35f, .3f, 1.f), "Requires %s hardware", tgt);
-                else if (romIsNtsc(name)) ImGui::TextColored(ImVec4(1.f, .6f, .2f, 1.f), "60 Hz NTSC");
-                else                      ImGui::TextDisabled("50 Hz PAL");
+                else if (!machineHas68030(model)) {
+                    if (info.ntsc) ImGui::TextColored(ImVec4(1.f, .6f, .2f, 1.f), "60 Hz NTSC");
+                    else ImGui::TextDisabled("50 Hz PAL");
+                }
             }
         } else {
             ImGui::TextDisabled("(roms/ folder not found)");
         }
         ImGui::Separator();
-        ImGui::TextWrapped("The ROM sets the scan rate: an \"us\" suffix = 60 Hz NTSC, "
-                           "\"uk/fr/de/es\" = 50 Hz PAL. European demos come out TORN "
-                           "at 60 Hz — faithfully so, that also happens on real "
-                           "hardware.");
+        if (machineHas68030(parseMachine(ui.pendMachine)))
+            ImGui::TextWrapped("The video mode and monitor determine the scan rate.");
+        else ImGui::TextWrapped("The TOS header gives the default colour scan rate. "
+                                "European demos designed for 50 Hz may look torn at 60 Hz.");
         break;
     }
     case kCfgHd:
-        drawHardDiskPage(ui.hdDir, ui.gemdosDir,
-                         ui.curGemdos, ui.machine->gemdos.active(), ui.machine->gemdos.driveMask(),
-                         ui.curAcsi, ui.machine->fdc.acsiActive(),
-                         ui.machine->fdc.acsiPartitionCount(),
-                         ui.machine->ultraSatanEnabled(), ui.curSd2,
-                         ui.reqMountGemdos, ui.reqEjectGemdos,
-                         ui.reqMountAcsi,   ui.reqEjectAcsi,
-                         ui.reqUltraSatan, ui.reqMountSd2, ui.reqEjectSd2);
+        drawHardDiskPage(ui);
         break;
     case kCfgCart:
         drawCartPage(ui.cartsDir, ui.machine->bus.mountedCartPath(),
@@ -461,8 +465,11 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
 
     case kCfgScreen: {
         ImGui::TextDisabled("Atari monitor");
-        if (ImGui::RadioButton("Color (low/medium res)", ui.color))  ui.reqMonitor = 1;
-        if (ImGui::RadioButton("Mono (high res)",        !ui.color))  ui.reqMonitor = 0;
+        const bool tt = ui.machine && ui.machine->machineType() == MachineType::Tt;
+        if (ImGui::RadioButton(tt ? "VGA (color)" : "Color (low/medium res)", ui.color))
+            ui.reqMonitor = 1;
+        if (ImGui::RadioButton(tt ? "ECL (TT high)" : "Mono (high res)", !ui.color))
+            ui.reqMonitor = 0;
         ImGui::Separator();
         // Même cadrage adaptatif que la borne : l'écran cale sa zone de contenu sur la
         // hauteur disponible, les bordures inutilisées sortent du cadre, et une
@@ -1127,9 +1134,10 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
     int pending = 0;
     if (ui.pendMachine != cfg.machine) ++pending;
     if (ui.pendMem     != cfg.mem)     ++pending;
+    if (ui.pendTtRamMiB != cfg.ttRamMiB) ++pending;
     if (ui.pendFpu     != cfg.fpu)     ++pending;
     if (ui.pendQuartz  != cfg.quartz)  ++pending;
-    if (fs::path(ui.pendRom).filename() != fs::path(cfg.rom).filename()) ++pending;
+    if (!sameRom(ui.pendRom, cfg.rom, A.exeDir)) ++pending;
     if (pending > 0) {
         // Texte PUIS boutons sur leur propre ligne : ancrée sur le côté, la fenêtre
         // est étroite et « Appliquer et redémarrer » sortait du cadre.

@@ -26,7 +26,9 @@ constexpr uint8_t WR0_CMD_RESET_EXT_STATUS = 0x02, WR0_CMD_RESET_TX_IP = 0x05,
 constexpr uint8_t WR1_EXT_INT_ENABLE = 0x01, WR1_TX_INT_ENABLE = 0x02, WR1_PARITY_SPECIAL = 0x04;
 constexpr uint8_t WR1_RX_MODE_FIRST_SPECIAL = 0x01, WR1_RX_MODE_ALL_SPECIAL = 0x02;
 // [B] UM0109 WR3 p.148, WR5 p.152.
-constexpr uint8_t WR3_RX_ENABLE = 0x01, WR3_SYNC_LOAD_INHIBIT = 0x02, WR3_AUTO_ENABLES = 0x20;
+constexpr uint8_t WR3_RX_ENABLE = 0x01, WR3_SYNC_LOAD_INHIBIT = 0x02, WR3_ADDRESS_SEARCH = 0x04,
+                  WR3_ENTER_HUNT = 0x10, WR3_AUTO_ENABLES = 0x20;
+constexpr uint8_t WR5_TX_CRC = 0x01, WR10_ABORT_UNDERRUN = 0x04, WR10_CRC_ONES = 0x80;
 [[maybe_unused]] constexpr uint8_t WR5_RTS = 0x02, WR5_TX_ENABLE = 0x08, WR5_SEND_BREAK = 0x10, WR5_DTR = 0x80;
 // [B] UM0109 WR4 p.150 : bits de stop.
 constexpr uint8_t WR4_PARITY_ENABLE = 0x01, WR4_STOP_SYNC = 0x00;
@@ -50,6 +52,25 @@ constexpr uint8_t RR3_EXT_IP_B = 0x01, RR3_TX_IP_B = 0x02, RR3_RX_IP_B = 0x04,
 constexpr uint32_t INT_RX_OVERRUN = 1u << 1, INT_RX_FRAMING = 1u << 2,
     INT_RX_PARITY = 1u << 4, INT_TX_BUFFER_EMPTY = 1u << 5;
 
+// [B] UM0109 pp.114-117, 124 : bits SDLC LSB en premier, CRC-CCITT
+// inversé sur le fil. Le reste $1D0F du manuel est réfléchi ici ($F0B8).
+constexpr size_t kSdlcMaxBytes = 16383;
+constexpr size_t kSdlcMaxBits = kSdlcMaxBytes * 10 + 32;
+constexpr uint8_t kSdlcFlag = 0x7e, kSdlcResidue = 0x06;
+uint16_t sdlcCrcBit(uint16_t crc, bool bit) {
+    return uint16_t((crc >> 1) ^ ((bool(crc & 1) != bit) ? 0x8408 : 0));
+}
+
+void appendWireByte(std::vector<uint8_t>& bits, uint8_t byte) {
+    for (unsigned i = 0; i < 8; ++i) bits.push_back((byte >> i) & 1);
+}
+
+bool hasFlag(const std::vector<uint8_t>& bits, size_t at) {
+    for (unsigned i = 0; i < 8; ++i)
+        if (bits[at + i] != ((kSdlcFlag >> i) & 1)) return false;
+    return true;
+}
+
 Scheduler::Source brgSource(int channel) {
     return channel == 0 ? Scheduler::SCC_BRG_A : Scheduler::SCC_BRG_B;
 }
@@ -64,6 +85,7 @@ Scheduler::Source serialSource(int c, bool tx) {
 // -----------------------------------------------------------------------------
 void Scc::resetChannel(int c, bool hw) {
     Chn& ch = chn_[c];
+    if (c == 0) sdlc_ = {};
     // [B] UM0109 « Z85X30 Register Reset Value » p.35 : masques WR/RR de cette fonction
     // comparés bit à bit aux colonnes Hardware et Channel, sans écart.
     // [D] Hatari scc.c:590-634 @ f0736b24 — mêmes masques.
@@ -158,7 +180,7 @@ void Scc::updateBrg(int c) {
     // [B] UM0109 WR14 D1 p.172 : source du BRG = PCLK si 1, sinon /RTxC.
     // [D] Hatari scc.c:40-41,108 @ f0736b24 — sur Mega STE, PCLK = CLK8 et /RTxC = 3,672 MHz.
     //     Tranché par : le schéma du Mega STE.
-    const uint32_t source = (ch.WR[14] & 2) ? uint32_t(neost::pacing::cpuHzInt()) : 3672000;
+    const uint32_t source = (ch.WR[14] & 2) ? uint32_t(neost::pacing::cpuHzInt()) : uint32_t(externalRtxc(c));
     // [B] UM0109 figure p.72 : ZC précède le diviseur /2 et le multiplicateur WR4.
     // [B] UM0109 p.72, WR12 p.167 : une nouvelle constante n'entre au compteur qu'au
     // prochain rechargement.
@@ -216,8 +238,10 @@ uint16_t Scc::getDCD(int c) const { return extLoopback_ ? ((chn_[c].WR[5] & 0x80
 void Scc::setLoopback(bool plugged) {
     extLoopback_ = plugged;
     for (int c = 0; c < 2; ++c) {
-        if (plugged && (chn_[c].WR[5] & 0x80)) updateRR0Set(c, RR0_SYNC_HUNT);
-        else                                   updateRR0Clear(c, RR0_SYNC_HUNT);
+        if (!sdlcMode(c)) {
+            if (plugged && (chn_[c].WR[5] & 0x80)) updateRR0Set(c, RR0_SYNC_HUNT);
+            else                                   updateRR0Clear(c, RR0_SYNC_HUNT);
+        }
         updateRR0(c);
         updateSerial(c);
     }
@@ -495,12 +519,191 @@ void Scc::serialWriteByte(int c, uint8_t v) {
     if (sink_ && !extLoopback_) sink_(c, v);
 }
 
+// [B] Zilog SCC/ESCC UM010902-0609, pp.114-130. La frontière hôte
+// fournit/reçoit une trame avec les drapeaux et le bourrage. [F] L'arrivée est
+// cadencée par caractères, sans le détail des transitions de la paire LAN.
+bool Scc::sdlcMode(int c) const {
+    return c == 0 && ttClock_ && (chn_[0].WR[4] & 0x3c) == 0x20;
+}
+
+void Scc::sendSdlcByte() {
+    const auto& ch = chn_[0];
+    if (ch.WR[14] & 8) return; // Auto Echo déconnecte le TSR.
+    if (sdlc_.txBits.size() + ch.tsrBits > (kSdlcMaxBytes - 2) * 8) {
+        sdlc_.txOverrun = true;
+        return;
+    }
+    if (sdlc_.txBits.empty() && (ch.WR7p & 2)) {
+        updateRR0Clear(0, RR0_TX_UNDERRUN_EOM);
+        sdlc_.txCrc = (ch.WR[10] & WR10_CRC_ONES) ? 0xffff : 0;
+    }
+    for (unsigned i = 0; i < ch.tsrBits; ++i) {
+        const bool bit = (ch.tsr >> i) & 1;
+        sdlc_.txBits.push_back(bit);
+        if (ch.WR[5] & WR5_TX_CRC) sdlc_.txCrc = sdlcCrcBit(sdlc_.txCrc, bit);
+    }
+}
+
+void Scc::finishSdlcFrame(bool explicitAbort) {
+    if (sdlc_.txBits.empty() && !explicitAbort) return;
+    auto& ch = chn_[0];
+    const bool underrun = !(ch.rr0NoLatch & RR0_TX_UNDERRUN_EOM);
+    const bool abort = explicitAbort || sdlc_.txOverrun ||
+        (underrun && (ch.WR[10] & WR10_ABORT_UNDERRUN));
+    if (!abort && underrun && (ch.WR[5] & WR5_TX_CRC)) {
+        const uint16_t fcs = uint16_t(~sdlc_.txCrc);
+        appendWireByte(sdlc_.txBits, uint8_t(fcs));
+        appendWireByte(sdlc_.txBits, uint8_t(fcs >> 8));
+    }
+    std::vector<uint8_t> wire;
+    appendWireByte(wire, ch.WR[7]);
+    unsigned ones = 0;
+    for (const uint8_t bit : sdlc_.txBits) {
+        wire.push_back(bit);
+        ones = bit ? ones + 1 : 0;
+        if (ones == 5) {
+            wire.push_back(0);
+            ones = 0;
+        }
+    }
+    if (abort) wire.insert(wire.end(), 8, 1);
+    appendWireByte(wire, ch.WR[7]);
+    sdlc_.txBits.clear();
+    sdlc_.txOverrun = false;
+    updateRR0Set(0, RR0_TX_UNDERRUN_EOM);
+    updateRR0(0);
+    if ((ch.WR[14] & 0x10) || extLoopback_) queueSdlcFrame(wire, true);
+    if (sdlcSink_ && !extLoopback_) sdlcSink_(wire);
+}
+
+bool Scc::receiveSdlcFrame(const std::vector<uint8_t>& bits) {
+    return queueSdlcFrame(bits, false);
+}
+
+bool Scc::queueSdlcFrame(const std::vector<uint8_t>& bits, bool local) {
+    if (!sdlcMode(0) || !receiveAllowed(0) || (!local && localLoopbackOnly(0)) ||
+        chn_[0].rxBits != 8 || (chn_[0].WR[4] & WR4_PARITY_ENABLE) || bits.size() < 16 || bits.size() > kSdlcMaxBits ||
+        !hasFlag(bits, 0)) return false;
+    auto& ch = chn_[0];
+    updateRR0Clear(0, RR0_SYNC_HUNT | RR0_BREAK_ABORT);
+    updateRR0(0);
+    updateIRQ();
+
+    std::vector<uint16_t> bytes;
+    uint16_t crc = (ch.WR[10] & WR10_CRC_ONES) ? 0xffff : 0;
+    unsigned ones = 0, bitCount = 0;
+    uint8_t byte = 0;
+    const size_t last = bits.size() - 8;
+    for (size_t i = 8; i < last; ++i) {
+        const uint8_t bit = bits[i];
+        if (bit > 1) return false;
+        if (bit) {
+            if (++ones == 7) {
+                updateRR0Set(0, RR0_SYNC_HUNT | RR0_BREAK_ABORT);
+                updateRR0(0);
+                updateIRQ();
+                return true;
+            }
+        } else {
+            const bool stuffed = ones == 5;
+            ones = 0;
+            if (stuffed) continue;
+        }
+        crc = sdlcCrcBit(crc, bit != 0);
+        byte |= uint8_t(bit << bitCount);
+        if (++bitCount == 8) {
+            bytes.push_back(byte);
+            bitCount = byte = 0;
+        }
+    }
+    if (!hasFlag(bits, last) || bitCount != 0 || bytes.size() < 3 ||
+        bytes.size() > kSdlcMaxBytes) return false;
+    if ((ch.WR[3] & WR3_ADDRESS_SEARCH) && bytes[0] != ch.WR[6] && bytes[0] != 0xff)
+        return true;
+    // [B] UM0109 p.124 : le 85C30 reçoit le premier octet FCS et six
+    // bits du deuxième. Le statut CRC vaut seulement avec EOF.
+    bytes.back() &= 0x3f;
+    bytes.back() |= (RR1_EOF_SDLC | (crc == 0xf0b8 ? 0 : RR1_CRC_FRAMING)) << 8;
+    if (sdlc_.rxBytes.size() - sdlc_.rxOffset + bytes.size() > 2 * kSdlcMaxBytes) return false;
+    sdlc_.rxBytes.erase(sdlc_.rxBytes.begin(), sdlc_.rxBytes.begin() + sdlc_.rxOffset);
+    sdlc_.rxOffset = 0;
+    sdlc_.rxBytes.insert(sdlc_.rxBytes.end(), bytes.begin(), bytes.end());
+    if (sched_) updateSerial(0);
+    else {
+        while (sdlcRxPending()) {
+            advanceSdlcRx();
+            if (dmaRequestSink_) dmaRequestSink_();
+        }
+    }
+    return true;
+}
+
+void Scc::advanceSdlcRx() {
+    if (!sdlcRxPending() || !receiveAllowed(0)) return;
+    auto& ch = chn_[0];
+    const uint16_t symbol = sdlc_.rxBytes[sdlc_.rxOffset++];
+    const uint8_t status = uint8_t(symbol >> 8);
+    ++sdlc_.rxCount;
+    sdlc_.rxOverrun |= ch.rxFifoCount == 3;
+    if (status & RR1_EOF_SDLC) {
+        const uint8_t frameStatus = uint8_t(kSdlcResidue | (status & RR1_CRC_FRAMING) |
+                                            (sdlc_.rxOverrun ? RR1_RX_OVERRUN : 0));
+        ch.RR[1] = uint8_t((ch.RR[1] & ~0x0e) | kSdlcResidue);
+        if (ch.WR[15] & WR15_STATUS_FIFO) {
+            if (sdlc_.statusCount == 10) sdlc_.statusOverrun = true;
+            else {
+                const unsigned tail = (sdlc_.statusHead + sdlc_.statusCount) % 10;
+                sdlc_.status[tail] = (uint32_t(frameStatus) << 16) | (sdlc_.rxCount & 0x3fff);
+                ++sdlc_.statusCount;
+            }
+        }
+        sdlc_.rxCount = 0;
+        sdlc_.rxOverrun = false;
+    }
+    deliverByte(0, uint8_t(symbol), -1, status);
+    if (!sdlcRxPending()) {
+        sdlc_.rxOffset = 0;
+        sdlc_.rxBytes.clear();
+    }
+}
+
+void Scc::sdlcDpllCommand(uint8_t command) {
+    // [B] UM0109 pp.170-171, WR14 D7-D5.
+    switch (command) {
+    case 1: sdlc_.dpllEnabled = true; break;
+    case 2: case 3: sdlc_.dpllEnabled = false; break;
+    case 4: sdlc_.dpllBrg = true; break;
+    case 5: sdlc_.dpllBrg = false; break;
+    case 6: sdlc_.dpllFm = true; break;
+    case 7: sdlc_.dpllFm = false; break;
+    default: break;
+    }
+}
+
+void Scc::serializeSdlc(StateArchive& ar) {
+    ar.vec(sdlc_.txBits); ar.podVec(sdlc_.rxBytes); ar(sdlc_.rxOffset);
+    ar(sdlc_.txCrc); ar(sdlc_.rxCount); ar.arr(sdlc_.status);
+    ar(sdlc_.statusHead); ar(sdlc_.statusCount); ar(sdlc_.statusRead);
+    ar(sdlc_.statusOverrun); ar(sdlc_.rxOverrun); ar(sdlc_.txOverrun);
+    ar(sdlc_.dpllEnabled); ar(sdlc_.dpllBrg); ar(sdlc_.dpllFm);
+    if (ar.loading()) {
+        ar.check(sdlc_.txBits.size() <= (kSdlcMaxBytes - 2) * 8 &&
+                 std::all_of(sdlc_.txBits.begin(), sdlc_.txBits.end(), [](uint8_t bit) { return bit <= 1; }) &&
+                 sdlc_.rxBytes.size() <= 2 * kSdlcMaxBytes && sdlc_.rxOffset <= sdlc_.rxBytes.size() &&
+                 sdlc_.rxCount <= kSdlcMaxBytes && sdlc_.statusHead < 10 && sdlc_.statusCount <= 10,
+                 "SCC SDLC state");
+    }
+}
+
 void Scc::processTX(int c) {
     Chn& ch = chn_[c];
     if (ch.WR[5] & WR5_SEND_BREAK) return;
     if ((ch.RR[0] & RR0_TX_BUFFER_EMPTY) && !ch.tsrFull) return;   // underrun
     if (ch.tsrFull && (ch.txActive || transmitAllowed(c))) {
-        if (!ch.txInterrupted) serialWriteByte(c, ch.tsr);
+        if (!ch.txInterrupted) {
+            if (sdlcMode(c)) sendSdlcByte();
+            else serialWriteByte(c, ch.tsr);
+        }
         ch.txInterrupted = false; ch.txRemaining = 0;
         ch.tsrFull = false; ch.txActive = false;
         // [B] UM0109 RR1 D0 p.180 : All Sent suit la fin de trame en asynchrone ; il se lit
@@ -510,6 +713,8 @@ void Scc::processTX(int c) {
     if ((ch.RR[0] & RR0_TX_BUFFER_EMPTY) == 0 && transmitAllowed(c))
         copyTdrTsr(c, ch.WR[8]);
     if (!(ch.RR[0] & RR0_TX_BUFFER_EMPTY)) ch.RR[1] &= ~RR1_ALL_SENT;
+    if (sdlcMode(c) && !ch.tsrFull && (ch.rr0NoLatch & RR0_TX_BUFFER_EMPTY))
+        finishSdlcFrame(false);
     updateRts(c);
     updateRR3(c); updateIRQ();
 }
@@ -539,7 +744,7 @@ void Scc::popRx(int c) {
         ch.rxFifoHead = (ch.rxFifoHead + 1) % 3; --ch.rxFifoCount;
     }
 }
-void Scc::deliverByte(int c, uint8_t b, int parity) {
+void Scc::deliverByte(int c, uint8_t b, int parity, uint8_t errors) {
     auto& ch = chn_[c];
     if (!receiveAllowed(c)) return;
     // [B] UM0109 WR3 p.148 : en asynchrone, les bits RR8
@@ -567,10 +772,10 @@ void Scc::deliverByte(int c, uint8_t b, int parity) {
         && (async || syncMode != 0x10 || !(ch.WR[10] & 1)) && b == ch.WR[6]) return;
     if (ch.rxFifoCount == 3) {
         const int newest = (ch.rxFifoHead + 2) % 3;
-        ch.rxFifo[newest] = b; ch.rxErrors[newest] |= RR1_RX_OVERRUN;
+        ch.rxFifo[newest] = b; ch.rxErrors[newest] = uint8_t((sdlcMode(c) ? 0 : ch.rxErrors[newest]) | errors | RR1_RX_OVERRUN);
     } else {
         const int tail = (ch.rxFifoHead + ch.rxFifoCount) % 3;
-        ch.rxFifo[tail] = b; ch.rxErrors[tail] = 0; ++ch.rxFifoCount;
+        ch.rxFifo[tail] = b; ch.rxErrors[tail] = errors; ++ch.rxFifoCount;
     }
     // [B] UM0109 p.47 : en mode First, le premier caractère reçu ou déjà stocké pose l'IP.
     if (ch.rxFirstArmed && ((ch.WR[1] >> 3) & 3) == 1) {
@@ -592,23 +797,33 @@ int64_t Scc::serialPeriod(int c, bool tx, bool advance) {
     //    00 en mode caractère (p.84). [F] L'horloge reste traitée en 1X ; aucune de ces variantes
     //    n'est modélisée. Tranché par : un 85C30 en External Sync avec D7-D6 ≠ 00.
     const int mult = (ch.WR[4] & 12) ? mults[ch.WR[4] >> 6] : 1;
-    const int source = (ch.WR[11] >> (tx ? 3 : 5)) & 3;
+    const int selector = (ch.WR[11] >> (tx ? 3 : 5)) & 3;
+    const bool dpll = selector == 3 && sdlcMode(c) && sdlc_.dpllEnabled;
+    const int source = dpll ? (sdlc_.dpllBrg ? 2 : 0) : selector;
     const int bits = tx ? (ch.tsrFull ? ch.tsrBits : ch.txBits) : ch.rxBits;
     const int selectedStops = (ch.WR[4] >> 2) & 3;
     // [B] UM0109 p.93/p.151 : WR4 ne sélectionne que les stops émis ;
     // le récepteur vérifie un seul stop, quel que soit ce sélecteur TX.
-    const int halfBits = 2*(bits + 1 + ch.parityBits)
-        + ((!tx && selectedStops) ? 2 : stops2[selectedStops]);
+    const int halfBits = sdlcMode(c) ? 2 * (bits + ch.parityBits)
+        : 2 * (bits + 1 + ch.parityBits) + ((!tx && selectedStops) ? 2 : stops2[selectedStops]);
     if (source == 3 || (source == 2 && !(ch.WR[14] & 1))) return 0;
     // [B] UM0109 WR11 p.165-167, WR14 D1 p.172 : sélecteurs d'horloge.
     // [D] Hatari scc.c:40-43,108-109 @ f0736b24 — /RTxC = 3,672 MHz, /TRxCB = BCLK 2,4576 MHz.
     // [F] /TRxCA est LCLK, broche du connecteur, et non BCLK : Hatari scc.c:42 @ f0736b24,1001-1003
     //     @ f0736b24 marque ce repli d'un TODO, NeoST le reprend. Tranché par : le schéma.
-    const int64_t freq = source == 2 ? ((ch.WR[14] & 2) ? neost::pacing::cpuHzInt() : 3'672'000)
-                                     : (source == 0 ? 3'672'000 : 2'457'600);
-    // [B] UM0109 WR12/13 p.168 : BRG = source / [2*(TC+2)]. La cadence des
-    // caractères ne doit pas hériter de l'arrondi du timer Zero Count historique.
-    const int64_t divider = source == 2 ? 2 * (((int(ch.WR[13]) << 8) | ch.WR[12]) + 2) : 1;
+    const int64_t freq = source == 2 ? ((ch.WR[14] & 2) ? neost::pacing::cpuHzInt() : externalRtxc(c))
+                                     : (source == 0 ? externalRtxc(c) : 2'457'600);
+    // [B] UM0109 WR12/13 p.168 : BRG = source / [2*(TC+2)].
+    int64_t divider = source == 2 ? 2 * (((int(ch.WR[13]) << 8) | ch.WR[12]) + 2) : 1;
+    // [B] UM0109 pp.169–171 : cadence nominale de récupération FM/NRZI.
+    // [F] Aucun asservissement à un front analogique à cette frontière de trame.
+    if (dpll) divider *= sdlc_.dpllFm ? 16 : 32;
+    if (source == 1 && ttClock_) {
+        // [B] TT030 Hardware Reference Manual § III.3 : TRxCA vient du LAN
+        // (aucune horloge externe branchée ici), TRxCB du Timer C de MFP-2.
+        divider = c == 1 ? ttClock_() : 0;
+        if (!divider) return 0;
+    }
     {
         const uint32_t divisor = uint32_t(2 * freq);
         const uint32_t previous = ch.serialDivisor[tx] == divisor ? ch.serialFraction[tx] : 0;
@@ -694,7 +909,8 @@ void Scc::updateSerial(int c) {
         // [F] Comme /CTS, il ne retient que le prochain caractère dans le TDR : le manuel dit
         // seulement que /CTS haut coupe le transmetteur (p.95). Tranché par : /CTS en cours de trame.
         const bool pending = tx ? ch.tsrFull && !(ch.WR[5] & WR5_SEND_BREAK) && (ch.txActive || transmitAllowed(c))
-                                : ch.rxCount && (receiveAllowed(c) || (ch.WR[14] & 8) || ch.rxEchoStarted);
+                                : (sdlcMode(c) ? sdlcRxPending() && receiveAllowed(c)
+                                    : ch.rxCount && (receiveAllowed(c) || (ch.WR[14] & 8) || ch.rxEchoStarted));
         const int64_t period = serialPeriod(c, tx);
         if (!pending || !period) sched_->cancel(source);
         else if (sched_->cyclesUntil(source) < 0) {
@@ -708,7 +924,7 @@ void Scc::updateSerial(int c) {
             // Une reprise d'horloge n'est pas un nouveau caractère : conserver
             // l'invalidation d'un écho interrompu. Le prochain pop/start dans
             // onSerialEvent capturera une nouvelle éligibilité.
-            else if (!ch.rxEchoStarted) startRxFrame(c);
+            else if (!sdlcMode(c) && !ch.rxEchoStarted) startRxFrame(c);
         }
     }
 }
@@ -716,6 +932,7 @@ void Scc::updateSerial(int c) {
 void Scc::onSerialEvent(int c, bool tx) {
     if (c < 0 || c > 1 || !sched_) return;
     if (tx) processTX(c);
+    else if (sdlcMode(c)) advanceSdlcRx();
     else {
         auto& ch = chn_[c];
         if (ch.rxCount) {
@@ -732,26 +949,39 @@ void Scc::onSerialEvent(int c, bool tx) {
     const int64_t period = serialPeriod(c, tx);
     auto& ch = chn_[c];
     const bool pending = tx ? ch.tsrFull && !(ch.WR[5] & WR5_SEND_BREAK) && transmitAllowed(c)
-                            : ch.rxCount && (receiveAllowed(c) || (ch.WR[14] & 8));
+                            : (sdlcMode(c) ? sdlcRxPending() && receiveAllowed(c)
+                                : ch.rxCount && (receiveAllowed(c) || (ch.WR[14] & 8)));
     if (pending && period) {
         const auto due = sched_->firingDue();
         sched_->schedule(serialSource(c, tx), (due >= 0 ? due : sched_->liveNow()) + serialPeriod(c, tx, true));
         if (tx) ch.txActive = true;
-        else startRxFrame(c);
+        else if (!sdlcMode(c)) startRxFrame(c);
     }
+    if (c == 0 && dmaRequestSink_) dmaRequestSink_();
 }
 
 void Scc::receiveByte(int c, uint8_t b) {
-    if (c < 0 || c > 1 || localLoopbackOnly(c)
+    if (c < 0 || c > 1 || sdlcMode(c) || localLoopbackOnly(c)
         || (!receiveAllowed(c) && !(chn_[c].WR[14] & 8))) return;
     if (!sched_) {
         if (echoByteAllowed(c) && sink_ && !extLoopback_) sink_(c, b);
-        deliverByte(c, b); return;
+        deliverByte(c, b);
+        if (c == 0 && dmaRequestSink_) dmaRequestSink_();
+        return;
     }
     auto& ch = chn_[c];
     if (ch.rxCount == 256) return;
     ch.rxQueue[(ch.rxHead + ch.rxCount) & 255] = b; ++ch.rxCount;
     updateSerial(c);
+}
+
+bool Scc::dmaRequestA(bool transmit) const {
+    const auto& ch = chn_[0];
+    // [B] Zilog UM010902-0609 p.63, 67–68 : /W//REQ, WR1 D7..D5 = 110 (TX)
+    // ou 111 (RX). Un RX spécial verrouillé inhibe les requêtes.
+    if ((ch.WR[1] & 0xE0) != (transmit ? 0xC0 : 0xE0)) return false;
+    return transmit ? (ch.RR[0] & RR0_TX_BUFFER_EMPTY) != 0
+                    : ch.rxFifoCount && !ch.rxLocked;
 }
 
 uint8_t Scc::readDataReg(int c) {
@@ -817,6 +1047,15 @@ uint8_t Scc::readControl(int c) {
         // [B] UM0109 RR1 D0 p.180 : « This bit is always set in synchronous and SDLC modes » ;
         // WR4 D3-D2 = 00 sélectionne ces modes (p.150). Le suivi interne reste celui de l'asynchrone.
         value = chn_[c].RR[1] | ((chn_[c].WR[4] & 0x0C) == 0 ? RR1_ALL_SENT : 0);
+        if (sdlcMode(c) && sdlc_.statusCount && (chn_[c].WR[15] & WR15_STATUS_FIFO)) {
+            constexpr uint8_t stored = 0x0e | RR1_RX_OVERRUN | RR1_CRC_FRAMING;
+            value = uint8_t((value & ~stored) | RR1_EOF_SDLC | (sdlc_.status[sdlc_.statusHead] >> 16));
+            if (sdlc_.statusRead) {
+                sdlc_.statusHead = (sdlc_.statusHead + 1) % 10;
+                --sdlc_.statusCount;
+                sdlc_.statusRead = false;
+            }
+        }
         break;
     case 2:
         updateRR2();
@@ -826,14 +1065,26 @@ uint8_t Scc::readControl(int c) {
     case 3: value = c ? 0 : chn_[0].RR[3]; break;   // [B] UM0109 RR3 p.181 : tout à 0 sur B.
     case 6: case 7:
         value = chn_[c].RR[reg];
+        if (sdlcMode(c) && (chn_[c].WR[15] & WR15_STATUS_FIFO)) {
+            const uint32_t entry = sdlc_.statusCount ? sdlc_.status[sdlc_.statusHead] : 0;
+            value = uint8_t(entry);
+            if (reg == 7) {
+                sdlc_.statusRead = sdlc_.statusCount != 0;
+                value = uint8_t(((entry >> 8) & 0x3f) | (sdlc_.statusRead ? 0x40 : 0)
+                                | (sdlc_.statusOverrun ? 0x80 : 0));
+            }
+        }
         break;
     case 8: value = readDataReg(c); break;
     case 10: case 14: value = chn_[c].RR[10]; break;
     case 12: value = chn_[c].WR[12]; break;
     case 13: case 9: value = chn_[c].WR[13]; break;
-    // [B] UM0109 RR15 p.187 : D0 et D2 lus à 0, sans toucher WR15. Lecture SANS effet de bord :
+    // [B] UM0109 RR15 p.187 : D0 et D2 lus à 0, sans toucher WR15. En SDLC CMOS,
+    // p.129 : D2 relit l’activation de la FIFO de statuts. Lecture SANS effet de bord :
     // « &= » effaçait pour de bon WR15 bit0 (accès WR7') et bit2 (FIFO de statut) à chaque lecture.
-    case 15: case 11: value = chn_[c].WR[15] & 0xFA; break;
+    case 15: case 11:
+        value = chn_[c].WR[15] & (sdlcMode(c) ? 0xfe : 0xfa);
+        break;
     default: value = 0; break;
     }
     return value;
@@ -850,9 +1101,17 @@ void Scc::writeControl(int c, uint8_t value) {
             updateRR0Clear(c, RR0_TX_UNDERRUN_EOM);
             updateRR0(c); updateIRQ();
         }
+        if (sdlcMode(c) && (value & 0xc0) == 0x80)
+            sdlc_.txCrc = (ch.WR[10] & WR10_CRC_ONES) ? 0xffff : 0;
         const uint8_t command = (value >> 3) & 7;
         // [B] UM0109 WR0 p.142, RR0 D6 p.175 : Send Abort (011) vide le tampon TX et remet Underrun/EOM à 1.
         if (command == 3) {
+            if (sdlcMode(c)) {
+                finishSdlcFrame(true);
+                ch.tsrFull = ch.txActive = ch.txInterrupted = false;
+                ch.txRemaining = 0;
+                if (sched_) sched_->cancel(serialSource(c, true));
+            }
             updateRR0Set(c, RR0_TX_BUFFER_EMPTY | RR0_TX_UNDERRUN_EOM);
             updateRR0(c); updateIRQ();
         }
@@ -937,6 +1196,7 @@ void Scc::writeControl(int c, uint8_t value) {
         // l'on revient avant le stop, ce fragment n'est plus un octet intact.
         if (activeReg_ == 14 && (value & 0x18) == 0x10) ch.rxReceiveEligible = false;
     }
+    const bool wasSdlc = sdlcMode(c);
     const uint8_t oldWr1 = ch.WR[1], oldWr4 = ch.WR[4], oldWr5 = ch.WR[5], oldWr11 = ch.WR[11];
     // [B] UM0109 WR15 D0 p.174, p.157 : WR7' = Active_Reg==7 et WR15 bit0=1
     if (activeReg_ == 7 && (ch.WR[15] & 1)) ch.WR7p = value;
@@ -966,9 +1226,29 @@ void Scc::writeControl(int c, uint8_t value) {
     case 2: chn_[0].WR[2] = value; break;                 // [B] UM0109 WR2 p.147 : WR2 commun
     case 3: {
         static constexpr uint8_t bits[] = {5,7,6,8};
-        ch.rxBits = bits[value >> 6]; updateRts(c); updateSerial(c); break;
+        ch.rxBits = bits[value >> 6];
+        if (sdlcMode(c) && ((value & WR3_ENTER_HUNT) || !(value & WR3_RX_ENABLE))) {
+            updateRR0Set(c, RR0_SYNC_HUNT);
+            sdlc_.rxBytes.clear();
+            sdlc_.rxOffset = sdlc_.rxCount = 0;
+            sdlc_.rxOverrun = false;
+            updateRR0(c);
+            updateIRQ();
+        }
+        updateRts(c); updateSerial(c); break;
     }
     case 4: {
+        if (wasSdlc != sdlcMode(c)) {
+            sdlc_.txBits.clear();
+            sdlc_.txOverrun = false;
+            sdlc_.rxBytes.clear();
+            sdlc_.rxOffset = sdlc_.rxCount = 0;
+            sdlc_.statusHead = sdlc_.statusCount = 0;
+            sdlc_.statusRead = sdlc_.statusOverrun = sdlc_.rxOverrun = false;
+            if (sched_) sched_->cancel(serialSource(c, false));
+            if (sdlcMode(c)) updateRR0Set(c, RR0_SYNC_HUNT);
+            else updateRR0Clear(c, RR0_SYNC_HUNT | RR0_BREAK_ABORT);
+        }
         ch.parityBits = (value & WR4_PARITY_ENABLE) ? 1 : 0;
         // [B] UM0109 p.58, RR0 D6 p.175 : Underrun/EOM à 1 en asynchrone.
         // [D] Hatari scc.c:1816-1817 @ f0736b24 — le repose à l'écriture de WR4.
@@ -1002,7 +1282,7 @@ void Scc::writeControl(int c, uint8_t value) {
                 if ((oldWr5 & WR5_SEND_BREAK) && (ch.WR[4] & 0x0c)) deliverByte(c, 0x00);
             }
         }
-        if (extLoopback_) {
+        if (extLoopback_ && !sdlcMode(c)) {
             if (value & 0x80) updateRR0Set(c, RR0_SYNC_HUNT);
             else              updateRR0Clear(c, RR0_SYNC_HUNT);
         }
@@ -1017,6 +1297,7 @@ void Scc::writeControl(int c, uint8_t value) {
         if ((oldWr11 ^ value) & 0x80) { updateRR0(c); updateIRQ(); }
         break;
     case 12: case 13: case 14:
+        if (activeReg_ == 14 && c == 0 && ttClock_) sdlcDpllCommand(value >> 5);
         updateBrg(c); updateSerial(c);
         break;
     case 9: {
@@ -1031,6 +1312,10 @@ void Scc::writeControl(int c, uint8_t value) {
         break;
     }
     case 15:
+        if (sdlcMode(c) && !(value & WR15_STATUS_FIFO)) {
+            sdlc_.statusHead = sdlc_.statusCount = 0;
+            sdlc_.statusRead = sdlc_.statusOverrun = false;
+        }
         if (!(value & WR15_BREAK_ABORT_IE)) ch.breakPending = 0;
         // [B] UM0109 p.59 : IE à 0, le bit ZC est forcé à 0.
         if ((value & WR15_ZERO_COUNT_IE) == 0) updateRR0Clear(c, RR0_ZERO_COUNT);

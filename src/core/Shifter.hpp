@@ -287,6 +287,7 @@ struct VideoCounter {
 
 class Shifter : private GlueView {
 public:
+    static constexpr int kFalconMaxDimension = 1024; // limite de présentation du VIDEL
     // Résolutions ST, sélectionnées par le registre $FF8260 :
     //   0 = basse  (320x200, 16 couleurs, 4 plans)
     //   1 = moyenne(640x200,  4 couleurs, 2 plans)
@@ -381,7 +382,7 @@ public:
     // SCANLINES_PER_FRAME_*, LINE_START/END_CYCLE_*). Verrouillée à beginFrame.
     using Geometry = VideoGeometry;                 // cf. VideoGeometry (A32 : partagé avec VideoGlue)
     // Géométrie de la trame VERROUILLÉE (cf. frameMode_/frameSync_, posés par beginFrame).
-    Geometry geometry() const { return geometryFor(frameMode_, frameSync_); }
+    Geometry geometry() const;
     // Longueur par défaut de la ligne qui COMMENCE d'après la FRÉQUENCE live ($FF820A
     // bit 1 : 512 / 508), lue par Machine::onHbl à chaque HBL indépendamment du verrou de
     // trame (≙ Hatari Video_StartHBL pour la fréquence ; mux de rechargement du compteur
@@ -393,9 +394,11 @@ public:
     // trame (frameMode_ : trame mono = 224) ; les lignes 224 isolées restent décidées par
     // les Freq_match 71 Hz du Glue (re-pose du HBL) et setHblShorten.
     int liveLineLength() const {
+        if (ttFrame_) return geometry().cyclesPerLine;
         return ((static_cast<int>(frameMode_) & 3) == 2) ? 224 : (sync & 0x02) ? 512 : 508;
     }
     bool frameTimingChanged() const {
+        if (ttFrame_) return false;
         const Geometry current = geometryFor(mode, sync);
         const Geometry latched = geometry();
         return current.cyclesPerLine != latched.cyclesPerLine
@@ -403,15 +406,16 @@ public:
     }
 
     // Image présentée au frontend ou à un dump, en ARGB8888.
-    const uint32_t* pixels() const { return hasTtFrame() ? ttFrame_.data() : frame_.data(); }
-    int width()  const { return hasTtFrame() ? kTtMediumWidth : curW_; }
-    int height() const { return hasTtFrame() ? kTtMediumHeight : curH_; }
-    int activeHeight() const { return hasTtFrame() ? kTtMediumHeight : curAH_; }
-    int activeWidth() const { return hasTtFrame() ? kTtMediumWidth : rasterWidth(); }
-    int activeLeft() const { return hasTtFrame() ? 0 : activeX_; }
-    int activeTop()  const { return hasTtFrame() ? 0 : activeY_; }
+    bool hasNativeFrame() const { return !nativeFrame_.empty(); }
+    const uint32_t* pixels() const { return hasNativeFrame() ? nativeFrame_.data() : frame_.data(); }
+    int width()  const { return hasNativeFrame() ? nativeWidth_ : curW_; }
+    int height() const { return hasNativeFrame() ? nativeHeight_ : curH_; }
+    int activeHeight() const { return hasNativeFrame() ? nativeHeight_ : curAH_; }
+    int activeWidth() const { return hasNativeFrame() ? nativeWidth_ : rasterWidth(); }
+    int activeLeft() const { return hasNativeFrame() ? 0 : activeX_; }
+    int activeTop()  const { return hasNativeFrame() ? 0 : activeY_; }
     // Lignes rendues par le chemin raster programmé par Machine.
-    int rasterLines() const { return curAH_; }
+    int rasterLines() const { return ttFrame_ ? ttGeometry_.displayLines : curAH_; }
     // La trame COURANTE retire-t-elle une bordure (overscan démo : haut/bas via
     // glue_.vOverscan, gauche/droite via glue_.bordersTrick) ? Signal MATÉRIEL de la Glue,
     // STABLE — PAS une détection au pixel. Le zoom kiosk s'en sert : cadre FIXE sur la
@@ -438,28 +442,29 @@ public:
     // utiliser ces accesseurs (et non liveTop/liveHeight) pour éviter de lire l'état
     // de début de trame N+1 au lieu de fin de trame N.
     int snapLiveTop() const {
-        if (hasTtFrame()) return 0;
+        if (hasNativeFrame()) return 0;
         return std::max(0, activeY_ + (glue_.snapStart - geometry().dispStartLine));
     }
     int snapLiveHeight() const {
-        if (hasTtFrame()) return kTtMediumHeight;
+        if (hasNativeFrame()) return nativeHeight_;
         const int lt = snapLiveTop();
         return std::min(curH_ - lt, (glue_.snapEnd + glue_.snapBlankLines) - glue_.snapStart);
     }
-    bool snapBordersOpen() const { return !hasTtFrame() && (glue_.snapBordersTrick || glue_.snapVOverscan != 0); }
+    bool snapBordersOpen() const { return !hasNativeFrame() && (glue_.snapBordersTrick || glue_.snapVOverscan != 0); }
     // Les DEUX MOITIÉS du signal ci-dessus, séparément. Le cadrage adaptatif en a
     // besoin : une bordure LATÉRALE retirée étend l'image en LARGEUR, une bordure
     // haute/basse en HAUTEUR — et les confondre élargit à 416 px une image qui n'en
     // occupe que 320 (cf. core/Framing.cpp, chantier Enchanted Land du 2026-09-02).
-    bool snapSideBordersOpen() const { return !hasTtFrame() && glue_.snapSideTrick; }
+    bool snapSideBordersOpen() const { return !hasNativeFrame() && glue_.snapSideTrick; }
     // Nombre de lignes AFFICHÉES dont le DE déborde des cycles nominaux — la moitié
     // LATÉRALE du trick, en proportion et non en booléen (cf. Framing.cpp).
-    int  snapSideTrickLines() const { return hasTtFrame() ? 0 : glue_.snapSideTrickLines; }
-    bool snapVertBordersOpen() const { return !hasTtFrame() && glue_.snapVOverscan != 0; }
+    int  snapSideTrickLines() const { return hasNativeFrame() ? 0 : glue_.snapSideTrickLines; }
+    bool snapVertBordersOpen() const { return !hasNativeFrame() && glue_.snapVOverscan != 0; }
 
     // Fréquence verrouillée pour la trame. Une impulsion hi-res de bordure
     // ne transforme pas l'affichage couleur en écran mono dans le frontend.
     int refreshHz() const {
+        if (ttFrame_) return ttResolution_ == 6 ? 72 : 60;
         if (frameMode_ == Mode::High) return 71;
         return (frameSync_ & 0x02) ? 50 : 60;
     }
@@ -467,6 +472,7 @@ public:
     // Interface MMIO ($FF8200-$FF8260) appelée par le Bus.
     uint8_t read8(uint32_t addr);
     void    write8(uint32_t addr, uint8_t v);
+    void    beforeTtPaletteChange();
 
     // Wakeup state STF — TRANCHÉ WS3 (défaut oracle Hatari ; NEOST_WS=1..4 pour
     // A/B). Détermine les positions horizontales de la Glue (+0/+3/+1/+2), la
@@ -483,6 +489,7 @@ public:
     // Constantes de `extern/hatari/src/includes/video.h` (LINE_START/END_CYCLE_*).
     // Remplace l'ancienne position figée au cycle 400 (≙ 50 Hz / fin de ligne seule).
     int timerBLinePos(bool startOfLine) const {
+        if (ttFrame_) return startOfLine ? ttGeometry_.lineStartCycle : ttGeometry_.lineEndCycle;
         constexpr int kOffset = 24;          // TIMERB_VIDEO_CYCLE_OFFSET
         int de;
         if (mode == Mode::High)   de = startOfLine ? 0  : 160;   // 71 Hz mono
@@ -612,6 +619,7 @@ private:
     // chaque mot fetché par le DMA vidéo est adressé modulo 4 Mo (video_memcpy_mmu,
     // [D] video.c:3797 @ f0736b24) — jamais la MMIO $FFxxxx (lectures à effets de bord).
     static constexpr uint32_t kVideoAddrMask = VideoCounter::kAddrMask;
+    static constexpr uint32_t kTtVideoAddrMask = 0xFFFFF8u;
     static constexpr int kLineSnapBytes = 256;   // ≥ kSnapLead + 230 (LEFT+RIGHT_OFF) + marge décodage
     // Marge de TÊTE de chaque slot de capture : les octets [base−kSnapLead, base)
     // précèdent la base de ligne — nécessaires quand l'offset source d'une ligne
@@ -638,7 +646,11 @@ public:
     // tricks, glue_.startHBL/glue_.endHBL + NO_DE par ligne (avance liveGlueCatchUp).
     // Pilote les tics Timer B event-count (Machine::onTimerB), comme Hatari
     // Video_AddInterruptTimerB recalculé par ligne.
-    bool liveLineDisplayed(int line) { return glue_.liveLineDisplayed(line); }   // cf. VideoGlue
+    bool liveLineDisplayed(int line) {
+        return ttFrame_ ? line >= ttGeometry_.dispStartLine &&
+                          line < ttGeometry_.dispStartLine + ttGeometry_.displayLines
+                        : glue_.liveLineDisplayed(line);
+    }
 
     // RESTART du compteur vidéo en fin de trame (port Video_RestartVideoCounter,
     // cf. vc_.restartBase). Appelé par Machine à la ligne 310 (50 Hz) / 260 (60 Hz),
@@ -830,10 +842,26 @@ private:
     int rasterWidth() const {
         return curW_ - (bordered() ? kBorderLeftPx + kBorderRightPx : 0);
     }
-    static constexpr int kTtMediumWidth = 640;
-    static constexpr int kTtMediumHeight = 480;
-    bool hasTtFrame() const { return !ttFrame_.empty(); }
-    void updateTtFrame();
+    // Le TTVIDEO a sa propre grille, indépendante de la Glue ST.
+    void beginTtFrame();
+    void configureTtFrame();
+    void renderTtLine(int y, int endPixel);
+    void finishTtFrame();
+    void serializeTtVideo(StateArchive& ar);
+    uint32_t ttVideoCounter(int64_t frameCycle) const;
+    bool ttFrame_ = false;
+    Geometry ttGeometry_{};
+    unsigned ttResolution_ = 0;
+    int ttWidth_ = 0, ttDepth_ = 0, ttPitch_ = 0;
+    int ttDrawLine_ = -1, ttDrawPixel_ = 0;
+    uint32_t ttFrameBase_ = 0, ttHeldColor_ = 0;
+    bool ttScreenReadable_ = false;
+    std::vector<uint32_t> ttRaster_;
+    int nativeWidth_ = 0, nativeHeight_ = 0;
+    void updateNativeFrame();
+    void updateFalconFrame();
+    void renderNativeFrame(int width, int height, int depth, int pitch,
+                           const std::array<uint32_t, 256>& colors);
 
     Bus&          bus_;
     int           curW_ = 0, curH_ = 0;     // dimensions du buffer (overscan inclus)
@@ -842,7 +870,7 @@ private:
     Mode          frameMode_ = Mode::Low;   // résolution verrouillée pour la trame
     int           frameStartRes_ = 0;       // $FF8260 au début de la trame (peut différer de frameMode_)
     uint8_t       frameSync_ = 0x02;        // fréquence ($FF820A) verrouillée pour la trame
-    std::vector<uint32_t> ttFrame_;         // instantané de présentation TT, dérivé de la RAM
+    std::vector<uint32_t> nativeFrame_;         // instantané TT/VIDEL dérivé de la ST-RAM
     std::vector<uint32_t> frame_;           // curW_*curH_ pixels ARGB
     std::function<int64_t()> beamClock_;    // cycles dans la trame (cf. setBeamClock)
     std::function<void()>    hblShorten_;   // V2 : signal d'impulsion hi-res (cf. setHblShorten)
@@ -1071,6 +1099,7 @@ public:
                  && vc_.lineY <= static_cast<int>(glue_.lines.size()) + curAH_,
                  "Shifter::vc_.lineY hors bornes");
         syncGlueFrame();   // A32 : la Glue suit la trame verrouillée rechargée
+        serializeTtVideo(ar);
     }
 };
 

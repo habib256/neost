@@ -1,33 +1,46 @@
 # Community 405
 
-> 6 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **.ramSpaceRead8()** (6 connections) — `src/core/Bus.hpp`
-- **.videoRead16At()** (5 connections) — `src/core/Bus.hpp`
-- **.ramCycleRead16Slow()** (4 connections) — `src/core/Bus.hpp`
-- **.dmaRead8()** (4 connections) — `src/core/Bus.hpp`
-- **.ramCycleRead16()** (3 connections) — `src/core/Bus.hpp`
-- **.ramCycleRead8()** (3 connections) — `src/core/Bus.hpp`
+- **EnvOverrides** (11 connections) — `src/gui/AppConfig.hpp`
+- **MidiInDev** (11 connections) — `src/gui/AppConfig.hpp`
+- **MidiOutDev** (6 connections) — `src/gui/AppConfig.hpp`
+- **string** (4 connections)
+- **acsi** (1 connections) — `src/gui/AppConfig.hpp`
+- **gemdos** (1 connections) — `src/gui/AppConfig.hpp`
+- **savedAcsi** (1 connections) — `src/gui/AppConfig.hpp`
+- **savedCart** (1 connections) — `src/gui/AppConfig.hpp`
+- **savedGemdos** (1 connections) — `src/gui/AppConfig.hpp`
+- **channel** (1 connections) — `src/gui/AppConfig.hpp`
+- **name** (1 connections) — `src/gui/AppConfig.hpp`
+- **uid** (1 connections) — `src/gui/AppConfig.hpp`
+- **zones** (1 connections) — `src/gui/AppConfig.hpp`
+- **channels** (1 connections) — `src/gui/AppConfig.hpp`
+- **name** (1 connections) — `src/gui/AppConfig.hpp`
+- **uid** (1 connections) — `src/gui/AppConfig.hpp`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 607](Community_607.md) (4 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 377](Community_377.md) (1 shared connections)
-- [Community 203](Community_203.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
+- [Community 101](Community_101.md) (3 shared connections)
+- [Community 21](Community_21.md) (3 shared connections)
+- [Community 11](Community_11.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 434](Community_434.md) (1 shared connections)
+- [Community 449](Community_449.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
+- `src/gui/AppConfig.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (60%)
-- INFERRED: 8 (40%)
+- EXTRACTED: 25 (86%)
+- INFERRED: 4 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

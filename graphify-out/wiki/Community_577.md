@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **retro_message_target** (4 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TARGET_ALL** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TARGET_LOG** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TARGET_OSD** (1 connections) — `src/libretro/libretro.h`
+- **NetUSBee : Ethernet et périphériques USB** (4 connections) — `docs/NETUSBEE.md`
+- **Modèle et limites** (1 connections) — `docs/NETUSBEE.md`
+- **Preuves et reproduction** (1 connections) — `docs/NETUSBEE.md`
+- **Utilisation** (1 connections) — `docs/NETUSBEE.md`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `docs/NETUSBEE.md`
 
 ## Audit Trail
 

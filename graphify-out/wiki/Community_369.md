@@ -1,56 +1,35 @@
 # Community 369
 
-> 27 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Acsi.cpp** (46 connections) — `src/io/Acsi.cpp`
-- **.emulateCommand()** (16 connections) — `src/io/Acsi.hpp`
-- **.usatanSlot()** (11 connections) — `src/io/Acsi.hpp`
-- **.prepRespBuf()** (10 connections) — `src/io/Acsi.hpp`
-- **.feedByte()** (10 connections) — `src/io/Acsi.hpp`
-- **.lba()** (8 connections) — `src/io/Acsi.hpp`
-- **.cmdReadSector()** (8 connections) — `src/io/Acsi.hpp`
-- **.count()** (7 connections) — `src/io/Acsi.hpp`
-- **.cmdInquiry()** (7 connections) — `src/io/Acsi.hpp`
-- **.cmdWriteSector()** (7 connections) — `src/io/Acsi.hpp`
-- **.cmdRequestSense()** (6 connections) — `src/io/Acsi.hpp`
-- **.writeToDisk()** (6 connections) — `src/io/Acsi.hpp`
-- **.readBlocks()** (5 connections) — `src/io/Acsi.hpp`
-- **.executeUltraSatan()** (5 connections) — `src/io/Acsi.hpp`
-- **.cmdReadCapacity()** (5 connections) — `src/io/Acsi.hpp`
-- **.cmdTestUnitReady()** (4 connections) — `src/io/Acsi.hpp`
-- **.cmdModeSense()** (4 connections) — `src/io/Acsi.hpp`
-- **.cmdSeek()** (4 connections) — `src/io/Acsi.hpp`
-- **.cmdReportLuns()** (4 connections) — `src/io/Acsi.hpp`
-- **.cmdFormatDrive()** (3 connections) — `src/io/Acsi.hpp`
-- **.lun()** (3 connections) — `src/io/Acsi.hpp`
-- **.reset()** (2 connections) — `src/io/Acsi.hpp`
-- **.anyEnabled()** (2 connections) — `src/io/Acsi.hpp`
-- **.anyImage()** (2 connections) — `src/io/Acsi.hpp`
-- **.imageFingerprint()** (2 connections) — `src/io/Acsi.hpp`
-- *... and 2 more nodes in this community*
+- **Validation sur matériel réel — registre par cible** (11 connections) — `docs/HW_VALIDATION.md`
+- **Ce qui se vérifie STATIQUEMENT, sans la cible (2026-09-01)** (2 connections) — `docs/HW_VALIDATION.md`
+- **Raspberry Pi (borne) — ⭘ aucun budget temps réel mesuré** (2 connections) — `docs/HW_VALIDATION.md`
+- **Android arm64 — ◐ émulateur arm64 API 36, jamais posé sur un appareil** (1 connections) — `docs/HW_VALIDATION.md`
+- **La mesure de débit : `--budget`** (1 connections) — `docs/HW_VALIDATION.md`
+- **Le protocole d'une passe** (1 connections) — `docs/HW_VALIDATION.md`
+- **⚠ Le trou structurel que cette passe a mis au jour** (1 connections) — `docs/HW_VALIDATION.md`
+- **Linux x86_64 — ⭘ non consigné** (1 connections) — `docs/HW_VALIDATION.md`
+- **Pas 1 et 2 — passés sur les HUIT paquets (2026-09-01)** (1 connections) — `docs/HW_VALIDATION.md`
+- **Pourquoi ce fichier** (1 connections) — `docs/HW_VALIDATION.md`
+- **Windows x64 — ⭘ jamais lancé hors CI** (1 connections) — `docs/HW_VALIDATION.md`
 
 ## Relationships
 
-- [Community 103](Community_103.md) (29 shared connections)
-- [Community 212](Community_212.md) (10 shared connections)
-- [Community 122](Community_122.md) (6 shared connections)
-- [Community 102](Community_102.md) (5 shared connections)
-- [Community 175](Community_175.md) (3 shared connections)
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 188](Community_188.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 173](Community_173.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Acsi.cpp`
-- `src/io/Acsi.hpp`
+- `docs/HW_VALIDATION.md`
 
 ## Audit Trail
 
-- EXTRACTED: 74 (60%)
-- INFERRED: 50 (40%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

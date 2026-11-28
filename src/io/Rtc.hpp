@@ -37,6 +37,13 @@ public:
     // sur sched.now() + le delta intra-quantum du CPU (cf. Cpu68k::cyclesRunInQuantum)
     // pour un cycle exact même au milieu d'une lecture MMIO.
     void setClock(std::function<int64_t()> now) { now_ = std::move(now); }
+    // Changement de profil : terminer le décompte de l'ancien pilote du
+    // calendrier, puis dater le prochain top dans le repère du nouveau.
+    void rebaseClock(int64_t newCycle) {
+        catchUp();
+        baseCycle_ = newCycle;
+        primed_ = true;
+    }
     // Longueur d'une seconde, en cycles CPU, telle que la machine émulée la vit
     // (trame × Hz). Posée par Machine à chaque trame : la géométrie vidéo change
     // (50/60/71 Hz) et l'horloge doit suivre la MÊME base de temps que le reste.
@@ -47,6 +54,8 @@ public:
 
     // Instantané après rattrapage (émulation + persistance neost.cfg).
     DateTime getDateTime();
+    // Phase du quartz 32 768 Hz dans la seconde émulée, de 0 à 32 767.
+    uint16_t subsecondTicks();
     void     setDateTime(const DateTime& dt);
     void     advanceSeconds(int64_t n);      // pont horloge hôte entre deux sessions, sans perte
 

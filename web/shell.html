@@ -1705,7 +1705,9 @@
         // Archive d'un dossier entier (« Course/C/… », « Course/D/… ») : le dossier racine
         // unique est retiré, comme celui qu'on choisit avec « Folder as C:… ».
         var top = entries.length ? entries[0][0][0] : null;
-        if (top && !/^[C-Zc-z]$/.test(top) && entries.every(function (e) { return e[0][0] === top; }))
+        if (top && !/^[C-Zc-z]$/.test(top) && entries.every(function (e) {
+          return e[0][0] === top && (e[0].length > 1 || e[1] === null);
+        }))
           entries = entries.map(function (e) { return [e[0].slice(1), e[1]]; })
                            .filter(function (e) { return e[0].length > 0; });
         var total = entries.reduce(function (n, e) { return n + (e[1] ? e[1].length : 0); }, 0);

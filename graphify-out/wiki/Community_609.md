@@ -1,20 +1,20 @@
 # Community 609
 
-> 3 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **An** (3 connections) — `extern/moira/Moira/StrWriter.h`
-- **.An()** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **.mount()** (3 connections) — `src/io/TtScsi.hpp`
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 109](Community_109.md) (1 shared connections)
+- [Community 301](Community_301.md) (1 shared connections)
+- [Community 135](Community_135.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/StrWriter.h`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 

@@ -1,37 +1,47 @@
 # Community 417
 
-> 10 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Blitter et IRQ MegaSTE : contrôle des domaines d'horloge** (10 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
-- **.finishTransfer()** (5 connections) — `src/core/Blitter.hpp`
-- **Cohérence BUSY / GPU_DONE dans NeoST** (3 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
-- **Audit indépendant et expériences causales** (1 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
-- **Borne de durée** (1 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
-- **Correctif NeoST indépendant** (1 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
-- **Horloge des cycles internes après IACK** (1 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
-- **Protocole** (1 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
-- **Reproduire** (1 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
-- **Résultats observés au pin** (1 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
+- **Blitter.cpp** (30 connections) — `src/core/Blitter.cpp`
+- **.onSlice()** (9 connections) — `src/core/Blitter.hpp`
+- **.controlWritten()** (6 connections) — `src/core/Blitter.hpp`
+- **regWriteMask()** (6 connections) — `src/core/Blitter.cpp`
+- **.writeRegisters()** (5 connections) — `src/core/Blitter.hpp`
+- **.noteCpuBusAccess()** (5 connections) — `src/core/Blitter.hpp`
+- **.clearPreStartWindow()** (5 connections) — `src/core/Blitter.hpp`
+- **.write8()** (4 connections) — `src/core/Blitter.hpp`
+- **.write16()** (4 connections) — `src/core/Blitter.hpp`
+- **.write32()** (4 connections) — `src/core/Blitter.hpp`
+- **.start()** (4 connections) — `src/core/Blitter.hpp`
+- **.armPreStartWindow()** (4 connections) — `src/core/Blitter.hpp`
+- **.pauseTransfer()** (4 connections) — `src/core/Blitter.hpp`
+- **.reset()** (3 connections) — `src/core/Blitter.hpp`
+- **P2 — Blitter non-hog (`blitter.c:251,395`)** (3 connections) — `docs/CYCLE_ACCURACY.md`
+- **.notePreStartCpuAccess()** (2 connections) — `src/core/Blitter.hpp`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 218](Community_218.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 411](Community_411.md) (1 shared connections)
+- [Community 37](Community_37.md) (14 shared connections)
+- [Community 435](Community_435.md) (8 shared connections)
+- [Community 102](Community_102.md) (7 shared connections)
+- [Community 429](Community_429.md) (2 shared connections)
+- [Community 4](Community_4.md) (2 shared connections)
+- [Community 449](Community_449.md) (1 shared connections)
+- [Community 468](Community_468.md) (1 shared connections)
+- [Community 317](Community_317.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MEGASTE_AUDIT.md`
+- `docs/CYCLE_ACCURACY.md`
+- `src/core/Blitter.cpp`
 - `src/core/Blitter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (75%)
-- INFERRED: 4 (25%)
+- EXTRACTED: 46 (69%)
+- INFERRED: 21 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -194,7 +194,7 @@ bool parseRtcConfig(const std::string& s, Rtc::DateTime& dt) {
 // writeConfigKeys refuse d'écrire une valeur qui contient '\r' ou '\n'.
 static bool isPathKey(const std::string& line) {
     static const char* const keys[] = {
-        "rom=", "disk=", "diskb=", "cart=", "gemdos=", "acsi=", "gm_soundfont=",
+        "rom=", "disk=", "diskb=", "cart=", "gemdos=", "acsi=", "scsi=", "gm_soundfont=",
         "mt32_roms=", "usb1=", "usb2=", "sd2=", "kiosk_romdir=" };
     for (const char* k : keys)
         if (line.rfind(k, 0) == 0) return true;
@@ -215,6 +215,7 @@ void parseConfigLine(Config& c, std::string line) {
     else if (line.rfind("cart=", 0) == 0) c.cart = line.substr(5);
     else if (line.rfind("gemdos=", 0) == 0) c.gemdos = line.substr(7);
     else if (line.rfind("gemdos_ro=", 0) == 0) c.gemdosRo = (line.substr(10) == "1");
+    else if (line.rfind("scsi=", 0) == 0) c.scsi = line.substr(5);
     else if (line.rfind("acsi=", 0) == 0) c.acsi = line.substr(5);
     else if (line.rfind("modem=", 0) == 0) c.modem = (line.substr(6) == "1");
     else if (line.rfind("midi_loopback=", 0) == 0) c.midiLoopback = (line.substr(14) == "1");
@@ -325,6 +326,10 @@ void parseConfigLine(Config& c, std::string line) {
     else if (line.rfind("cpu=", 0)  == 0) c.cpu  = line.substr(4);
     else if (line.rfind("machine=", 0) == 0) c.machine = line.substr(8);
     else if (line.rfind("mem=", 0)  == 0) c.mem  = line.substr(4);
+    else if (line.rfind("tt_ram=", 0) == 0) {
+        const auto size = line.substr(7);
+        c.ttRamMiB = size == "16m" ? 16 : size == "4m" ? 4 : 0;
+    }
     else if (line.rfind("fpu=", 0)  == 0) c.fpu  = (line.substr(4) == "1");
     else if (line.rfind("quartz=", 0) == 0) c.quartz = line.substr(7);
     else if (line.rfind("joyport=", 0) == 0) c.joyport = (line.substr(8) == "0") ? 0 : 1;
@@ -374,6 +379,8 @@ void parseConfigLine(Config& c, std::string line) {
     else if (line.rfind("desktop_mouse=", 0) == 0) c.desktopMouse = line.substr(14) == "1";
     else if (line.rfind("rtc_saved=", 0) == 0) c.rtcSaved = std::strtoll(line.substr(10).c_str(), nullptr, 10);
     else if (line.rfind("rtc=", 0) == 0) c.rtc = line.substr(4);
+    else if (line.rfind("tt_nvram=", 0) == 0) c.ttNvram = line.substr(9);
+    else if (line.rfind("falcon_nvram=", 0) == 0) c.falconNvram = line.substr(13);
     else if (line.rfind("kiosk_romdir=", 0) == 0) { const std::string d = line.substr(13); if (!d.empty()) c.romDirs.push_back(d); }
     // Effets CRT (cf. gui/CrtParams.h). Un preset (--crt-preset / applyCrtPreset)
     // n'est qu'un raccourci qui écrit ces mêmes clés numériques.
@@ -424,7 +431,7 @@ static std::string oneLine(const std::string& v) {
 void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
     f << "rom=" << oneLine(w.rom) << "\ndisk=" << oneLine(w.disk) << "\ndiskb=" << oneLine(w.diskb)
       << "\ncart=" << oneLine(w.cart)
-      << "\ngemdos=" << oneLine(w.gemdos) << "\ngemdos_ro=" << (w.gemdosRo ? 1 : 0) << "\nacsi=" << oneLine(w.acsi)
+      << "\ngemdos=" << oneLine(w.gemdos) << "\ngemdos_ro=" << (w.gemdosRo ? 1 : 0) << "\nacsi=" << oneLine(w.acsi) << "\nscsi=" << oneLine(w.scsi)
       << "\nmodem=" << (w.modem ? 1 : 0)
       << "\nmidi_loopback=" << (w.midiLoopback ? 1 : 0)
       << "\nmidi_net=" << oneLine(w.midiNet)
@@ -457,6 +464,7 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
       << "\nsd2=" << oneLine(w.sd2)
       << "\nmono=" << (w.mono ? 1 : 0)
       << "\ncpu=" << oneLine(w.cpu) << "\nmachine=" << oneLine(w.machine) << "\nmem=" << oneLine(w.mem)
+      << "\ntt_ram=" << (w.ttRamMiB == 16 ? "16m" : w.ttRamMiB == 4 ? "4m" : "0")
       << "\nfpu=" << (w.fpu ? 1 : 0)
       << "\nquartz=" << oneLine(w.quartz)
       << "\njoyport=" << w.joyport
@@ -515,6 +523,8 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
       << "\ncrt_gamma=" << w.crtParams.phosphorGamma << "\n";
     if (full) {
         f << "rtc=" << oneLine(w.rtc) << "\nrtc_saved=" << w.rtcSaved << "\n";
+        if (!w.ttNvram.empty()) f << "tt_nvram=" << oneLine(w.ttNvram) << "\n";
+        if (!w.falconNvram.empty()) f << "falcon_nvram=" << oneLine(w.falconNvram) << "\n";
         // Dossiers ROM additionnels (0..N) : une ligne kiosk_romdir= par dossier.
         for (const auto& d : w.romDirs) f << "kiosk_romdir=" << oneLine(d) << "\n";
     }

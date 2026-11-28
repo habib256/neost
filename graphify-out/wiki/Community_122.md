@@ -31,8 +31,8 @@
 
 - [Community 102](Community_102.md) (10 shared connections)
 - [Community 103](Community_103.md) (9 shared connections)
-- [Community 369](Community_369.md) (6 shared connections)
-- [Community 212](Community_212.md) (3 shared connections)
+- [Community 298](Community_298.md) (6 shared connections)
+- [Community 392](Community_392.md) (3 shared connections)
 - [Community 41](Community_41.md) (2 shared connections)
 - [Community 152](Community_152.md) (1 shared connections)
 

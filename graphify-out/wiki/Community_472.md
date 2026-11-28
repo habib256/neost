@@ -1,64 +1,54 @@
 # Community 472
 
-> 28 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **Vidéo (Shifter)** (23 connections) — `docs/IMPLEMENTED.md`
-- **.renderGlueFrame()** (17 connections) — `src/core/Shifter.hpp`
-- **A32 clos : le Shifter en trois classes (2026-11-11)** (12 connections) — `CHANGELOG.md`
-- **.glueLineBytes()** (11 connections) — `src/core/Shifter.hpp`
-- **.updateGlueState()** (10 connections) — `src/core/Shifter.hpp`
-- **Bug hunt multi-agents (2026-07-29)** (10 connections) — `CHANGELOG.md`
-- **.startHBL()** (9 connections) — `src/core/Shifter.hpp`
-- **.videoCounter()** (8 connections) — `src/core/Shifter.hpp`
-- **.liveGlueCatchUp()** (8 connections) — `src/core/Shifter.hpp`
-- **VideoGlue::replayGlue()** (7 connections) — `src/core/VideoGlue.cpp`
-- **7. CHANTIER RESTANT (plus de deadlock, mais EL scramble en jeu)** (7 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
-- **.updateGlueRes()** (6 connections) — `src/core/Shifter.hpp`
-- **VideoGlue::liveGlueCatchUp()** (6 connections) — `src/core/VideoGlue.cpp`
-- **2. Vidéo / Shifter / Glue (video.c, spec512.c, conv_st.c)** (5 connections) — `docs/HATARI_MAPPING.md`
-- **.applyShifterBusAlignment()** (4 connections) — `src/core/Shifter.hpp`
-- **.decodeWindowIndicesFromBytes()** (4 connections) — `src/core/Shifter.hpp`
-- **.replayGlue()** (4 connections) — `src/core/Shifter.hpp`
-- **glueLineLenFor()** (4 connections) — `src/core/VideoGlue.cpp`
-- **.commitScanline()** (3 connections) — `src/core/Shifter.hpp`
-- **.updateLiveStartHBL()** (3 connections) — `src/core/Shifter.hpp`
-- **A16b — le segfault du chantier V3 : un invariant rompu par `replayGlue`, pas un défaut du selftest (2026-08-28)** (3 connections) — `CHANGELOG.md`
-- **.catchUp()** (2 connections) — `src/core/Shifter.hpp`
-- **.lineBytes()** (2 connections) — `src/core/Shifter.hpp`
-- **VideoGlue::liveLineDisplayed()** (2 connections) — `src/core/VideoGlue.cpp`
-- **lineGeom** (2 connections) — `src/core/Shifter.hpp`
-- *... and 3 more nodes in this community*
+- **Rig** (20 connections) — `tests/ipf_image_logic.cpp`
+- **testIpfImage()** (18 connections) — `tests/ipf_image_logic.cpp`
+- **.data()** (7 connections) — `tests/ipf_image_logic.cpp`
+- **.readSector()** (5 connections) — `tests/ipf_image_logic.cpp`
+- **.reg()** (5 connections) — `tests/ipf_image_logic.cpp`
+- **Checks** (4 connections) — `tests/ipf_image_logic.cpp`
+- **pattern()** (3 connections) — `tests/ipf_image_logic.cpp`
+- **.finish()** (3 connections) — `tests/ipf_image_logic.cpp`
+- **.mode()** (3 connections) — `tests/ipf_image_logic.cpp`
+- **.equal()** (2 connections) — `tests/ipf_image_logic.cpp`
+- **main()** (2 connections) — `tests/ipf_image_logic.cpp`
+- **.irq()** (2 connections) — `tests/ipf_image_logic.cpp`
+- **.select()** (2 connections) — `tests/ipf_image_logic.cpp`
+- **.Rig()** (1 connections) — `tests/ipf_image_logic.cpp`
+- **count** (1 connections) — `tests/ipf_image_logic.cpp`
+- **failures** (1 connections) — `tests/ipf_image_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/ipf_image_logic.cpp`
+- **fdc** (1 connections) — `tests/ipf_image_logic.cpp`
+- **live** (1 connections) — `tests/ipf_image_logic.cpp`
+- **mfp** (1 connections) — `tests/ipf_image_logic.cpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 88](Community_88.md) (20 shared connections)
-- [Community 60](Community_60.md) (10 shared connections)
-- [Community 396](Community_396.md) (10 shared connections)
-- [Community 5](Community_5.md) (8 shared connections)
-- [Community 205](Community_205.md) (7 shared connections)
-- [Community 130](Community_130.md) (5 shared connections)
-- [Community 444](Community_444.md) (3 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 317](Community_317.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 328](Community_328.md) (2 shared connections)
+- [Community 163](Community_163.md) (7 shared connections)
+- [Community 102](Community_102.md) (5 shared connections)
+- [Community 583](Community_583.md) (2 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
+- [Community 31](Community_31.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 624](Community_624.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/IMPLEMENTED.md`
-- `docs/MOIRA_WINUAE_CONVERGENCE.md`
-- `src/core/Shifter.hpp`
-- `src/core/VideoGlue.cpp`
+- `tests/ipf_image_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (27%)
-- INFERRED: 97 (73%)
+- EXTRACTED: 48 (89%)
+- INFERRED: 6 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

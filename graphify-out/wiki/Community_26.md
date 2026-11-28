@@ -1,10 +1,10 @@
 # Community 26
 
-> 67 nodes
+> 68 nodes
 
 ## Key Concepts
 
-- **argparse** (107 connections)
+- **argparse** (115 connections)
 - **compare_titles.py** (35 connections) — `tools/compare_titles.py`
 - **compare_sound.py** (24 connections) — `tools/compare_sound.py`
 - **title_cmd.py** (20 connections) — `tools/title_cmd.py`
@@ -29,21 +29,21 @@
 - **mouse_events()** (6 connections) — `tools/title_cmd.py`
 - **swap_copy()** (6 connections) — `tools/title_cmd.py`
 - **Path** (6 connections)
-- *... and 42 more nodes in this community*
+- *... and 43 more nodes in this community*
 
 ## Relationships
 
-- [Community 100](Community_100.md) (60 shared connections)
-- [Community 173](Community_173.md) (18 shared connections)
-- [Community 207](Community_207.md) (16 shared connections)
-- [Community 18](Community_18.md) (13 shared connections)
-- [Community 582](Community_582.md) (9 shared connections)
-- [Community 151](Community_151.md) (7 shared connections)
-- [Community 141](Community_141.md) (5 shared connections)
+- [Community 18](Community_18.md) (68 shared connections)
+- [Community 151](Community_151.md) (20 shared connections)
+- [Community 100](Community_100.md) (19 shared connections)
+- [Community 141](Community_141.md) (7 shared connections)
+- [Community 287](Community_287.md) (6 shared connections)
 - [Community 30](Community_30.md) (5 shared connections)
+- [Community 247](Community_247.md) (5 shared connections)
 - [Community 49](Community_49.md) (4 shared connections)
 - [Community 8](Community_8.md) (4 shared connections)
-- [Community 288](Community_288.md) (4 shared connections)
+- [Community 332](Community_332.md) (4 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
 - [Community 273](Community_273.md) (3 shared connections)
 
 ## Source Files
@@ -57,7 +57,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 304 (97%)
+- EXTRACTED: 314 (97%)
 - INFERRED: 11 (3%)
 - AMBIGUOUS: 0 (0%)
 

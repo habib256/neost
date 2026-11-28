@@ -1,34 +1,39 @@
 # Community 477
 
-> 5 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **.parseSpec()** (7 connections) — `src/io/UsbDevice.hpp`
-- **.netUsbeeApply()** (5 connections) — `src/gui/App.hpp`
-- **.attach()** (4 connections) — `src/io/UsbDevice.hpp`
-- **Kind** (2 connections)
-- **string** (2 connections)
+- **Ext** (14 connections) — `src/io/Fpu.hpp`
+- **.genOp()** (13 connections) — `src/io/Fpu.hpp`
+- **.dToExt()** (5 connections) — `src/io/Fpu.hpp`
+- **.toE()** (5 connections) — `src/io/Fpu.hpp`
+- **.extToD()** (4 connections) — `src/io/Fpu.hpp`
+- **.toF()** (4 connections) — `src/io/Fpu.hpp`
+- **Le FPU arrondissait deux fois — et son banc de test ne voyait pas les tests qu'on lui ajoutait (2026-09-02)** (4 connections) — `CHANGELOG.md`
+- **.Ext()** (1 connections) — `src/io/Fpu.hpp`
+- **man** (1 connections) — `src/io/Fpu.hpp`
+- **pad_** (1 connections) — `src/io/Fpu.hpp`
+- **se** (1 connections) — `src/io/Fpu.hpp`
 
 ## Relationships
 
-- [Community 449](Community_449.md) (2 shared connections)
-- [Community 315](Community_315.md) (2 shared connections)
-- [Community 22](Community_22.md) (2 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
+- [Community 437](Community_437.md) (9 shared connections)
+- [Community 480](Community_480.md) (8 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 15](Community_15.md) (2 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 484](Community_484.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
-- `src/io/UsbDevice.hpp`
+- `CHANGELOG.md`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 25 (62%)
+- INFERRED: 15 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,26 +1,33 @@
 # Community 532
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **NetUSBee : Ethernet et périphériques USB** (4 connections) — `docs/NETUSBEE.md`
-- **Modèle et limites** (1 connections) — `docs/NETUSBEE.md`
-- **Preuves et reproduction** (1 connections) — `docs/NETUSBEE.md`
-- **Utilisation** (1 connections) — `docs/NETUSBEE.md`
+- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
+- **Relecture adversariale pré-release (2026-08-01)** (4 connections) — `CHANGELOG.md`
+- **ABS** (1 connections) — `src/io/Ikbd.hpp`
+- **CURSOR** (1 connections) — `src/io/Ikbd.hpp`
+- **OFF** (1 connections) — `src/io/Ikbd.hpp`
+- **REL** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/NETUSBEE.md`
+- `CHANGELOG.md`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 7 (70%)
+- INFERRED: 3 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -79,7 +79,7 @@ public:
     // IKBD_MONITOR : échantillonnage joystick périodique demandé par $17.
     // SCC_TX/RX : fin d'un caractère série, distincte du pulse Zero Count du BRG.
     enum Source { RENDER, TIMER_A, TIMER_B, TIMER_B_DELAY, TIMER_C, TIMER_D, MFP_IRQ, FDC, FDC_INDEX, DMASND, IKBD, IKBD_RX, IKBD_TX, MIDI_TX, MIDI_RX, SERIAL_RX, MICROWIRE, BLITTER, VC_RESTART, HBL, VBL, ACSI_IRQ, SCC_BRG_A, SCC_BRG_B, IKBD_MONITOR, SCC_TX_A, SCC_TX_B, SCC_RX_A, SCC_RX_B, IKBD_AUTOSEND, SERIAL_TX, TBI_EDGE, TT_TIMER_A, TT_TIMER_B, TT_TIMER_C, TT_TIMER_D,
-                  TT_MFP_IRQ, TT_SERIAL_RX, TT_SERIAL_TX, SRC_COUNT };
+                  TT_MFP_IRQ, TT_SERIAL_RX, TT_SERIAL_TX, TT_RTC, SRC_COUNT };
     static_assert(TT_TIMER_A == 32 && SRC_COUNT <= 64, "v69 has 32 scheduler sources");
 
     using Callback = std::function<void()>;
@@ -464,16 +464,16 @@ public:
 
     // Save-state : échéances par source + horloges. Les callbacks (cb_), la liveClock_
     // et l'endSlice_ sont re-liés à la construction de Machine → PAS sérialisés.
-    void serialize(StateArchive& ar) {
-        // L'état v69 ne couvre que les machines 68000. Le TT et ses sources
-        // restent hors archive tant que Machine refuse ses sauvegardes.
-        ar.raw(due_.data(), TT_TIMER_A * sizeof(due_[0]));
+    void serialize(StateArchive& ar, bool tt = false) {
+        // Les 32 sources historiques gardent le format v69 des profils ST.
+        const int count = tt ? SRC_COUNT : TT_TIMER_A;
+        ar.raw(due_.data(), count * sizeof(due_[0]));
         ar(now_); ar(nextDue_); ar(runTarget_);
         // armed_ est PUREMENT DÉRIVÉ de due_ : on le reconstruit au chargement plutôt
         // que de le sérialiser (un état ancien ou forgé ne peut donc pas désynchroniser
         // l'invariant, et le format de save-state ne change pas).
         if (ar.loading()) {
-            std::fill(due_.begin() + TT_TIMER_A, due_.end(), kInactive);
+            std::fill(due_.begin() + count, due_.end(), kInactive);
             armed_ = 0;
             for (int s = 0; s < SRC_COUNT; ++s)
                 if (due_[s] != kInactive) armed_ |= uint64_t{1} << s;

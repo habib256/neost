@@ -1,12 +1,14 @@
 # Community 574
 
-> 3 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **retro_hw_render_context_negotiation_interface** (3 connections) — `src/libretro/libretro.h`
-- **interface_type** (1 connections) — `src/libretro/libretro.h`
-- **interface_version** (1 connections) — `src/libretro/libretro.h`
+- **retro_message_type** (5 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TYPE_NOTIFICATION** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TYPE_NOTIFICATION_ALT** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TYPE_PROGRESS** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TYPE_STATUS** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
@@ -18,7 +20,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

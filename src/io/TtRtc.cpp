@@ -1,0 +1,260 @@
+#include "io/TtRtc.hpp"
+#include "core/Scheduler.hpp"
+#include "io/Mfp.hpp"
+#include <algorithm>
+#include <charconv>
+
+namespace {
+constexpr uint64_t kCrystal = 32768;
+constexpr uint64_t kUpdateTicks = 64; // [B] MC146818A, Table 6, 1,948 ms à 32,768 kHz
+constexpr uint8_t kPeriodic = 0x40;
+constexpr uint8_t kAlarm = 0x20;
+constexpr uint8_t kUpdate = 0x10;
+}
+
+void TtRtc::connect(Rtc& calendar, Scheduler& scheduler, Mfp& mfp) {
+    calendar_ = &calendar;
+    sched_ = &scheduler;
+    mfp_ = &mfp;
+}
+
+void TtRtc::powerOn() {
+    // [B] TT030/32 C301762-001 rév. G feuille 4 : pin /RST sur le RC
+    // d'alimentation (R405/C405/CR403), séparé du reset système /XRES.
+    index_ = 0;
+    // [B] MC146818A, « Reset » : efface PIE, AIE, UIE, SQWE et le
+    // registre C. Le diviseur, le calendrier et les octets sur pile continuent.
+    controlB_ &= 0x87;
+    flags_ = 0;
+    updateIrq();
+    schedule(now());
+}
+
+void TtRtc::disconnect() {
+    if (sched_) sched_->cancel(Scheduler::TT_RTC);
+}
+
+int64_t TtRtc::now() const { return sched_ ? sched_->liveNow() : 0; }
+
+uint64_t TtRtc::ticksAt(int64_t cycle) const {
+    const uint64_t lead = halfSecondLead_ ? kCrystal / 2 : 0;
+    if (cycle <= origin_) return lead;
+    const uint64_t elapsed = uint64_t(cycle) - uint64_t(origin_);
+    const uint64_t hz = neost::pacing::cpuHzInt();
+    return lead + (elapsed / hz) * kCrystal + (elapsed % hz) * kCrystal / hz;
+}
+
+int64_t TtRtc::cycleAt(uint64_t ticks) const {
+    if (halfSecondLead_) ticks -= kCrystal / 2;
+    const uint64_t hz = neost::pacing::cpuHzInt();
+    return origin_ + int64_t((ticks / kCrystal) * hz
+                          + ((ticks % kCrystal) * hz + kCrystal - 1) / kCrystal);
+}
+
+// [B] MC146818A, Table 5 : RS=1 et RS=2 rebouclent vers 256 et 128 Hz
+// pour le quartz 32,768 kHz.
+unsigned TtRtc::periodicTicks() const {
+    const unsigned rate = controlA_ & 15;
+    if (rate == 0) return 0;
+    if (rate < 3) return 1u << (rate + 6);
+    return 1u << (rate - 1);
+}
+
+void TtRtc::schedule(int64_t after) {
+    if (!sched_) return;
+    const uint64_t tick = ticksAt(after);
+    const uint64_t update = tick < kCrystal
+        ? kCrystal + kUpdateTicks : ((tick - kUpdateTicks) / kCrystal + 1) * kCrystal + kUpdateTicks;
+    uint64_t next = updateEnabled() ? update : UINT64_MAX;
+    const unsigned period = periodicTicks();
+    if (dividerRunning() && period && !(flags_ & kPeriodic))
+        next = std::min(next, (tick / period + 1) * period);
+    if (next == UINT64_MAX) sched_->cancel(Scheduler::TT_RTC);
+    else sched_->schedule(Scheduler::TT_RTC, cycleAt(next));
+}
+
+void TtRtc::updateIrq() {
+    if (mfp_) mfp_->setTtGpipLine(6, !(flags_ & controlB_ & 0x70));
+}
+
+void TtRtc::onEvent() {
+    // L'échéance et non le cycle de dispatch fixe les fronts du diviseur.
+    const int64_t due = sched_->firingDue();
+    const uint64_t tick = ticksAt(due);
+    if (const auto period = periodicTicks(); period && tick % period == 0)
+        flags_ |= kPeriodic;
+    if (updateEnabled() && tick >= kCrystal && tick % kCrystal == kUpdateTicks) {
+        advanceCalendar();
+        flags_ |= kUpdate;
+        const auto date = calendar_->getDateTime();
+        bool match = true;
+        for (unsigned i = 0; i < alarms_.size(); ++i)
+            match &= (alarms_[i] & 0xC0) == 0xC0
+                  || alarms_[i] == calendarByte(uint8_t(i * 2), date);
+        if (match) flags_ |= kAlarm;
+    }
+    updateIrq();
+    schedule(due);
+}
+
+void TtRtc::advanceCalendar() {
+    const auto date = calendar_->getDateTime();
+    // [B] MC146818A, « Register B » (DSE) : dernier dimanche d'avril
+    // et d'octobre. Un verrou empêche de reculer deux fois la même nuit.
+    if (date.hour != 1) fallBackDone_ = false;
+    if ((controlB_ & 1) && date.wday == 0 && date.hour == 1 && date.min == 59 && date.sec == 59) {
+        if (date.month == 4 && date.day >= 24) {
+            calendar_->advanceSeconds(3601);
+            return;
+        }
+        if (date.month == 10 && date.day >= 25 && !fallBackDone_) {
+            auto earlier = date;
+            earlier.min = earlier.sec = 0;
+            calendar_->setDateTime(earlier);
+            fallBackDone_ = true;
+            return;
+        }
+    }
+    calendar_->advanceSeconds(1);
+}
+
+bool TtRtc::updating(uint64_t tick) const {
+    return updateEnabled() && tick >= kCrystal && tick % kCrystal < kUpdateTicks;
+}
+
+uint8_t TtRtc::encode(int number) const {
+    return uint8_t((controlB_ & 4) ? number : ((number / 10) << 4) | (number % 10));
+}
+
+int TtRtc::decode(uint8_t value) const {
+    if (controlB_ & 4) return value;
+    if ((value & 15) > 9 || (value >> 4) > 9) return 256;
+    return 10 * (value >> 4) + (value & 15);
+}
+
+uint8_t TtRtc::calendarByte(uint8_t index, const Rtc::DateTime& date) const {
+    switch (index) {
+    case 0: return encode(date.sec);
+    case 2: return encode(date.min);
+    case 4:
+        if (controlB_ & 2) return encode(date.hour);
+        return uint8_t(encode((date.hour + 11) % 12 + 1) | (date.hour >= 12 ? 0x80 : 0));
+    case 6: return encode(date.wday + 1);
+    case 7: return encode(date.day);
+    case 8: return encode(date.month);
+    // [C] EmuTOS bios/clock.c:1165–1191 @ 05285e51 : TOS 3.06, base 1968.
+    case 9: return encode((date.year + 12) % 100);
+    default: return 0;
+    }
+}
+
+uint8_t TtRtc::read() {
+    if (index_ >= 14) return ram_[index_ - 14];
+    if (index_ < 10 && updating(ticksAt(now()))) return 0xFF;
+    switch (index_) {
+    case 1: case 3: case 5: return alarms_[index_ / 2];
+    case 10: {
+        // [B] MC146818A, « Update Cycle », fig. 5 : UIP monte 244 µs
+        // avant et reste haut jusqu'à la fin du transfert du calendrier.
+        const uint64_t tick = ticksAt(now());
+        const bool uip = updating(tick) || (updateEnabled() && tick % kCrystal >= kCrystal - 8);
+        return uint8_t(controlA_ | (uip ? 0x80 : 0));
+    }
+    case 11: return controlB_;
+    case 12: {
+        // [B] MC146818A, « Register C » : lecture efface tous les drapeaux.
+        const uint8_t value = uint8_t(flags_ | ((flags_ & controlB_) ? 0x80 : 0));
+        flags_ = 0;
+        updateIrq();
+        schedule(now());
+        return value;
+    }
+    case 13: return 0x80; // VRT : pile en service
+    default: return calendar_ ? calendarByte(index_, calendar_->getDateTime()) : 0;
+    }
+}
+
+void TtRtc::writeCalendar(uint8_t value) {
+    if (!calendar_) return;
+    auto date = calendar_->getDateTime();
+    const int n = decode(value);
+    switch (index_) {
+    case 0: if (n < 60) date.sec = n; break;
+    case 2: if (n < 60) date.min = n; break;
+    case 4:
+        if (controlB_ & 2) {
+            if (n < 24) date.hour = n;
+        } else {
+            const int hour = decode(value & 0x7F);
+            if (hour >= 1 && hour <= 12) date.hour = hour % 12 + ((value & 0x80) ? 12 : 0);
+        }
+        break;
+    case 6: if (n >= 1 && n <= 7) date.wday = n - 1; break;
+    case 7: if (n >= 1 && n <= 31) date.day = n; break;
+    case 8: if (n >= 1 && n <= 12) date.month = n; break;
+    case 9: if (n < 100) date.year = (n + 88) % 100; break;
+    }
+    calendar_->setDateTime(date);
+}
+
+void TtRtc::write(uint8_t value) {
+    if (index_ >= 14) {
+        ram_[index_ - 14] = value;
+        return;
+    }
+    if (index_ < 10 && updating(ticksAt(now()))) return;
+    switch (index_) {
+    case 1: case 3: case 5: alarms_[index_ / 2] = value; break;
+    case 10:
+        if ((controlA_ ^ value) & 0x70) {
+            origin_ = now();
+            // [B] MC146818A, « Divider Control » : le premier transfert
+            // commence une demi-seconde après libération du reset diviseur.
+            halfSecondLead_ = (controlA_ & 0x60) == 0x60 && (value & 0x70) == 0x20;
+        }
+        controlA_ = value & 0x7F;
+        schedule(now());
+        break;
+    case 11:
+        // [B] MC146818A, « Register B » : SET force UIE et UIP à zéro.
+        controlB_ = (value & 0x80) ? value & 0xEF : value;
+        updateIrq();
+        schedule(now());
+        break;
+    case 12: case 13: break;
+    default: writeCalendar(value); break;
+    }
+}
+
+void TtRtc::serialize(StateArchive& ar) {
+    ar.raw(ram_.data(), ram_.size());
+    ar.raw(alarms_.data(), alarms_.size());
+    ar(halfSecondLead_); ar(fallBackDone_);
+    ar(index_); ar(controlA_); ar(controlB_); ar(flags_); ar(origin_);
+    ar.check(index_ < 64 && !(controlA_ & 0x80) && !(flags_ & 0x8F), "TtRtc: registres invalides");
+    ar.check(origin_ >= 0 && origin_ <= now(), "TtRtc: origine du diviseur invalide");
+}
+
+std::string TtRtc::batteryImage() const {
+    constexpr char digits[] = "0123456789abcdef";
+    std::string image;
+    image.reserve(2 * ram_.size());
+    for (uint8_t value : ram_) {
+        image.push_back(digits[value >> 4]);
+        image.push_back(digits[value & 15]);
+    }
+    return image;
+}
+
+bool TtRtc::loadBatteryImage(std::string_view image) {
+    if (image.size() != 2 * ram_.size()) return false;
+    auto next = ram_;
+    for (auto& value : next) {
+        const char* end = image.data() + 2;
+        const auto result = std::from_chars(image.data(), end, value, 16);
+        if (result.ec != std::errc{} || result.ptr != end) return false;
+        image.remove_prefix(2);
+    }
+    ram_ = next;
+    return true;
+}

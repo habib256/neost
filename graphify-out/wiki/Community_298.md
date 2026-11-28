@@ -1,57 +1,52 @@
 # Community 298
 
-> 32 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **Rewind** (23 connections) — `src/core/Rewind.hpp`
-- **Rewind.cpp** (11 connections) — `src/core/Rewind.cpp`
-- **.onFrame()** (8 connections) — `src/core/Rewind.hpp`
-- **.stepBack()** (8 connections) — `src/core/Rewind.hpp`
-- **Snap** (7 connections) — `src/core/Rewind.hpp`
-- **.blocker()** (5 connections) — `src/core/Rewind.hpp`
-- **.setBudget()** (5 connections) — `src/core/Rewind.hpp`
-- **.setEnabled()** (4 connections) — `src/core/Rewind.hpp`
-- **.clear()** (4 connections) — `src/core/Rewind.hpp`
-- **.bytes()** (4 connections) — `src/core/Rewind.hpp`
-- **.trim()** (4 connections) — `src/core/Rewind.hpp`
-- **.count()** (3 connections) — `src/core/Rewind.hpp`
-- **.taken()** (3 connections) — `src/core/Rewind.hpp`
-- **Machine** (3 connections)
-- **size_t** (3 connections)
-- **.enabled()** (2 connections) — `src/core/Rewind.hpp`
-- **.setInterval()** (2 connections) — `src/core/Rewind.hpp`
-- **set** (2 connections)
-- **size_t** (1 connections)
-- **string** (1 connections)
-- **deque** (1 connections)
-- **MediaCopy** (1 connections)
-- **shared_ptr** (1 connections)
-- **budget_** (1 connections) — `src/core/Rewind.hpp`
-- **interval_** (1 connections) — `src/core/Rewind.hpp`
-- *... and 7 more nodes in this community*
+- **Acsi.cpp** (48 connections) — `src/io/Acsi.cpp`
+- **.emulateCommand()** (16 connections) — `src/io/Acsi.hpp`
+- **.prepRespBuf()** (10 connections) — `src/io/Acsi.hpp`
+- **.feedByte()** (10 connections) — `src/io/Acsi.hpp`
+- **.usatanSlot()** (10 connections) — `src/io/Acsi.hpp`
+- **.lba()** (8 connections) — `src/io/Acsi.hpp`
+- **.cmdReadSector()** (8 connections) — `src/io/Acsi.hpp`
+- **.count()** (7 connections) — `src/io/Acsi.hpp`
+- **.cmdInquiry()** (7 connections) — `src/io/Acsi.hpp`
+- **.cmdWriteSector()** (7 connections) — `src/io/Acsi.hpp`
+- **.cmdRequestSense()** (6 connections) — `src/io/Acsi.hpp`
+- **.writeToDisk()** (6 connections) — `src/io/Acsi.hpp`
+- **.readBlocks()** (5 connections) — `src/io/Acsi.hpp`
+- **.executeUltraSatan()** (5 connections) — `src/io/Acsi.hpp`
+- **.cmdReadCapacity()** (5 connections) — `src/io/Acsi.hpp`
+- **.cmdTestUnitReady()** (4 connections) — `src/io/Acsi.hpp`
+- **.cmdModeSense()** (4 connections) — `src/io/Acsi.hpp`
+- **.cmdSeek()** (4 connections) — `src/io/Acsi.hpp`
+- **.cmdReportLuns()** (4 connections) — `src/io/Acsi.hpp`
+- **.cmdFormatDrive()** (3 connections) — `src/io/Acsi.hpp`
+- **.lun()** (3 connections) — `src/io/Acsi.hpp`
+- **rdInt24()** (2 connections) — `src/io/Acsi.cpp`
+- **rdInt32()** (2 connections) — `src/io/Acsi.cpp`
 
 ## Relationships
 
-- [Community 189](Community_189.md) (8 shared connections)
-- [Community 228](Community_228.md) (6 shared connections)
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 406](Community_406.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 321](Community_321.md) (1 shared connections)
-- [Community 366](Community_366.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
+- [Community 103](Community_103.md) (29 shared connections)
+- [Community 392](Community_392.md) (11 shared connections)
+- [Community 122](Community_122.md) (6 shared connections)
+- [Community 102](Community_102.md) (6 shared connections)
+- [Community 175](Community_175.md) (3 shared connections)
+- [Community 4](Community_4.md) (2 shared connections)
+- [Community 188](Community_188.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Rewind.cpp`
-- `src/core/Rewind.hpp`
+- `src/io/Acsi.cpp`
+- `src/io/Acsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 51 (73%)
-- INFERRED: 19 (27%)
+- EXTRACTED: 72 (60%)
+- INFERRED: 49 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

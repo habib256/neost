@@ -45,6 +45,7 @@ namespace neost::appconfig {
 struct Config { std::string rom; std::string disk; std::string diskb; std::string cart; bool mono = false;
                 std::string gemdos;   // HD GEMDOS : dossier hôte monté en C: (vide = off)
                 bool gemdosRo = false; // HD GEMDOS protégé en écriture (EWRPRO, hôte intact)
+                std::string scsi;     // image SCSI cible 0 du TT
                 std::string acsi;     // image disque dur ACSI cible 0 (vide = off)
                 bool modem = false;   // modem Hayes sur l'USART (pont AT → TCP)
                 bool midiLoopback = false; // fiche de bouclage MIDI OUT→IN (diagnostics ; OFF = vrai ST)
@@ -114,6 +115,7 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 bool ultrasatan = false; // UltraSatan sur les cibles ACSI 0-1 (slot 1 = acsi, slot 2 = sd2)
                 std::string sd2;       // image SD du slot 2 de l'UltraSatan (cible 1 ; vide = slot vide)
                 std::string cpu = "moira"; std::string machine = "st";
+                int ttRamMiB = 0;
                 std::string mem = "512k"; bool fpu = false;   // MC68881 Mega STE (cf. Fpu.hpp)
                 // Quartz maître (core/Pacing.hpp) : pal (défaut), 32042, 32216 ou auto.
                 std::string quartz = "pal";
@@ -150,7 +152,9 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 bool crt = false;              // effets CRT actifs (façade moniteur)
                 neost::CrtParams crtParams;    // réglages CRT (cf. gui/CrtParams.h)
                 std::vector<std::string> romDirs;   // kiosk : dossiers ROM/disques additionnels (en plus de disks/)
-                std::string rtc; std::time_t rtcSaved = 0; };
+                std::string rtc; std::time_t rtcSaved = 0;
+                std::string falconNvram;
+                std::string ttNvram; };
 
 // Chemin du neost.cfg (à côté de build/, cf. exeDir).
 std::string cfgPath(const std::string& exeDir);

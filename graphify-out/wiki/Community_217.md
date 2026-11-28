@@ -1,38 +1,50 @@
 # Community 217
 
-> 8 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **decode()** (10 connections) — `src/io/IpfImage.cpp`
-- **.scanAll()** (10 connections) — `src/io/IpfImage.cpp`
-- **.track()** (8 connections) — `src/io/IpfImage.cpp`
-- **be32()** (7 connections) — `src/io/IpfImage.cpp`
-- **.fail()** (6 connections) — `src/io/IpfImage.cpp`
-- **.parseImge()** (4 connections) — `src/io/IpfImage.cpp`
-- **.parseInfo()** (4 connections) — `src/io/IpfImage.cpp`
-- **data** (4 connections) — `src/io/IpfImage.cpp`
+- **MmuContext** (33 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **u32** (20 connections)
+- **.walk()** (13 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **.lookupLong()** (11 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **.lookupShort()** (10 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **.nextAddrBits()** (6 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **.peekAddrBits()** (5 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **.remainingAddrBits()** (5 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **.stop()** (5 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **.violation()** (4 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **u64** (1 connections)
+- **addrBits** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **ci** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **depth** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **descrAddr** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **faultAddr** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **fc** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **flags** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **indexBits** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **lastTable** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **level** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **lowerLimit** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **modified** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **ptest** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **shiftCnt** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 361](Community_361.md) (10 shared connections)
-- [Community 332](Community_332.md) (4 shared connections)
-- [Community 583](Community_583.md) (2 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 561](Community_561.md) (1 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
-- [Community 143](Community_143.md) (1 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
+- [Community 284](Community_284.md) (28 shared connections)
+- [Community 149](Community_149.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/IpfImage.cpp`
+- `extern/moira/Moira/MMU/MMU030.cpp`
+- `extern/moira/Moira/MMU/MMU030.h`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 76 (95%)
+- INFERRED: 4 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

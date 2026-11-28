@@ -1,71 +1,59 @@
 # Community 186
 
-> 58 nodes
+> 43 nodes
 
 ## Key Concepts
 
-- **main_headless.cpp** (58 connections) — `src/headless/main_headless.cpp`
-- **cstdlib** (52 connections)
-- **MidiRing.cpp** (24 connections) — `src/net/MidiRing.cpp`
-- **Socket.cpp** (24 connections) — `src/net/Socket.cpp`
-- **hayes_modem_logic.cpp** (20 connections) — `tests/hayes_modem_logic.cpp`
-- **chrono** (15 connections)
-- **thread** (12 connections) — `src/core/EmuFiber.cpp`
-- **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
-- **midi_ring_logic.cpp** (11 connections) — `tests/midi_ring_logic.cpp`
-- **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
-- **unistd** (9 connections)
-- **tcpConnect()** (8 connections) — `src/net/Socket.cpp`
-- **socket** (8 connections)
-- **SocketHandle** (6 connections)
-- **.parseSpec()** (5 connections) — `src/net/MidiRing.hpp`
-- **.encode()** (5 connections) — `src/net/MidiRing.hpp`
-- **.ingest()** (5 connections) — `src/net/MidiRing.hpp`
-- **socketValid()** (5 connections) — `src/net/Socket.hpp`
-- **cerrno** (5 connections)
-- **sockClose()** (4 connections) — `src/net/Socket.cpp`
-- **sockShutdown()** (4 connections) — `src/net/Socket.cpp`
-- **ingestChecks()** (4 connections) — `tests/midi_ring_logic.cpp`
-- **FujiNet retiré : NeoST n'émule plus que du matériel qui a existé (2026-08-22)** (4 connections) — `CHANGELOG.md`
-- **in** (4 connections)
-- **inet** (4 connections)
-- *... and 33 more nodes in this community*
+- **loadContent()** (32 connections) — `src/libretro/neost_libretro.cpp`
+- **string** (29 connections)
+- **unpackArchive()** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **chooseTos()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **logf()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **notify()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **checkBootFailed()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **checkMissingHardware()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **privateCopy()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **siblingDisks()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **checkMissingMemory()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **extOf()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **lower()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **optionValue()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **Disk** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **fileImageKey()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **resolveForeignDisk()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **systemNeostDir()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **mountDisk()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **neostSaveDir()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **tosLabel()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **contentWantsSte()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **insideSaveDir()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **isFloppyExt()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **machineLabel()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 4](Community_4.md) (46 shared connections)
-- [Community 102](Community_102.md) (32 shared connections)
-- [Community 189](Community_189.md) (12 shared connections)
-- [Community 227](Community_227.md) (6 shared connections)
-- [Community 136](Community_136.md) (5 shared connections)
-- [Community 59](Community_59.md) (4 shared connections)
-- [Community 383](Community_383.md) (4 shared connections)
-- [Community 141](Community_141.md) (4 shared connections)
-- [Community 220](Community_220.md) (3 shared connections)
-- [Community 42](Community_42.md) (3 shared connections)
-- [Community 214](Community_214.md) (3 shared connections)
-- [Community 152](Community_152.md) (3 shared connections)
+- [Community 248](Community_248.md) (48 shared connections)
+- [Community 449](Community_449.md) (7 shared connections)
+- [Community 296](Community_296.md) (7 shared connections)
+- [Community 508](Community_508.md) (6 shared connections)
+- [Community 102](Community_102.md) (4 shared connections)
+- [Community 239](Community_239.md) (3 shared connections)
+- [Community 578](Community_578.md) (2 shared connections)
+- [Community 105](Community_105.md) (1 shared connections)
+- [Community 568](Community_568.md) (1 shared connections)
+- [Community 551](Community_551.md) (1 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/BuildInfo.hpp`
-- `src/core/EmuFiber.cpp`
-- `src/gui/App.hpp`
-- `src/headless/main_headless.cpp`
-- `src/net/MidiRing.cpp`
-- `src/net/MidiRing.hpp`
-- `src/net/Socket.cpp`
-- `src/net/Socket.hpp`
-- `tests/hayes_modem_logic.cpp`
-- `tests/midi_ring_logic.cpp`
-- `tools/stblitter_bench.cpp`
-- `tools/stcpu_bench.cpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 277 (97%)
-- INFERRED: 9 (3%)
+- EXTRACTED: 189 (95%)
+- INFERRED: 9 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

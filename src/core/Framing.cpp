@@ -26,6 +26,13 @@ constexpr int kSideNum = 1, kSideDen = 4;
 }  // namespace
 
 void stContentRegion(const Shifter& sh, FramingLatch& latch, int& cTop, int& cH, int& cW) {
+    if (sh.hasNativeFrame()) {
+        latch.reset();
+        cTop = 0;
+        cH = sh.height();
+        cW = sh.width();
+        return;
+    }
     int&  overscanLatch = latch.overscanLatch;
     int&  openStreak    = latch.openStreak;
     int&  latchTop      = latch.latchTop;

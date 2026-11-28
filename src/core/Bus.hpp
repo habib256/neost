@@ -14,8 +14,11 @@
 // autonome de 30 lignes sans dépendance : aucun cycle d'inclusion possible.
 #include "core/MmuGlue.hpp"
 #include "io/Fpu.hpp"
+#include "io/FalconNvram.hpp"
+#include "io/TtRtc.hpp"
 #include "io/Scu.hpp"
 #include "io/StePads.hpp"
+#include "io/TtScsi.hpp"
 #include <cstdint>
 #include <cstddef>
 #include <functional>
@@ -99,8 +102,30 @@ public:
         if (machine != MachineType::Tt || addr >= 0xFF000000u) return addr & stmap::ADDR_MASK;
         return addr;
     }
+    uint32_t stRamWindowEnd() const {
+        if (machine == MachineType::Tt) return 0xA00000u;
+        return machine == MachineType::Falcon ? stmap::ROM_E00000 : 0x400000u;
+    }
+    uint32_t ramCycleMask() const { return machineHas68030(machine) ? stmap::ADDR_MASK : 0x3FFFFFu; }
     void resetTtIo();
-    uint16_t ttVideoMode() const { return uint16_t((ttIo_[0] << 8) | ttIo_[1]); }
+    void setTtHdFloppy(bool enabled) { ttHdFloppy_ = enabled; }
+    bool ttHdFloppy() const { return ttHdFloppy_; }
+    void runTtSccDma();
+    TtScsi ttScsi;
+    void resetFalconIo();
+    TtRtc& ttRtc() { return ttRtc_; }
+    FalconNvram& falconNvram() { return falconNvram_; }
+    uint8_t falconBusControl() const { return falconBusControl_; }
+    uint16_t falconVideoWord(uint8_t offset) const {
+        return uint16_t(falconVideo_[offset] << 8) | falconVideo_[uint8_t(offset + 1)];
+    }
+    bool falconUsesStPalette() const { return falconStPalette_; }
+    uint32_t falconPaletteArgb(uint8_t index) const {
+        const uint8_t* rgb = falconPalette_.data() + index * 4;
+        auto expand = [](uint8_t component) -> uint32_t { return component | (component >> 6); };
+        return 0xFF000000u | (expand(rgb[0]) << 16) | (expand(rgb[1]) << 8) | expand(rgb[3]);
+    }
+    uint16_t ttVideoMode() const { return uint16_t((ttVideoMode_[0] << 8) | ttVideoMode_[1]); }
     uint16_t ttVideoPalette(uint8_t index) const {
         const std::size_t off = std::size_t(index) * 2;
         return uint16_t((ttPalette_[off] << 8) | ttPalette_[off + 1]);
@@ -188,12 +213,12 @@ public:
     // [D] gstmcu.v:132-138 @ 4a6db7cc (MiSTery a00deb5b) — mux ADDR : vidéo et son
     //     posent { 2'b0, snd } / vid_reg, toujours en cycle RAM (addrselb = 1).
     uint8_t ramCycleRead8(uint32_t addr) {
-        addr &= 0x3FFFFFu;
+        addr &= ramCycleMask();
         if (addr < mmuFastLimit()) return ram[addr];
         return ramSpaceRead8(addr);
     }
     uint16_t ramCycleRead16(uint32_t addr) {
-        addr &= 0x3FFFFFu;
+        addr &= ramCycleMask();
         if (addr + 1 < mmuFastLimit()) return uint16_t((ram[addr] << 8) | ram[addr + 1]);
         return ramCycleRead16Slow(addr);
     }
@@ -202,7 +227,7 @@ public:
     // MMU seul, banque vide = écriture perdue, $0-$7 compris (la GLUE ne protège les
     // vecteurs qu'en lecture CPU, cf. dmaWrite8).
     void ramCycleWrite8(uint32_t addr, uint8_t v) {
-        addr &= 0x3FFFFFu;
+        addr &= ramCycleMask();
         if (addr < mmuFastLimit()) { ram[addr] = v; return; }
         const int64_t phys = mmuTranslate(addr);
         if (phys >= 0) ram[static_cast<std::size_t>(phys)] = v;
@@ -312,7 +337,7 @@ public:
     //  espace IO, étage 3 = busFault(), dont la toute première ligne renvoie false
     //  pour tout `addr < $400000`). On court-circuite donc l'appel hors ligne.
     bool busFaultN(uint32_t addr, unsigned n, bool write) const {
-        if (machine == MachineType::Tt) return busFaultNSlow(addr, n, write);
+        if (machineHas68030(machine)) return busFaultNSlow(addr, n, write);
         addr &= stmap::ADDR_MASK;
         if (addr >= stmap::VECTORS_END && addr < 0x400000) return false;
         // LECTURE en ROM TOS : jamais fautive sur toute la fenêtre décodée (étage 3
@@ -321,6 +346,7 @@ public:
         return busFaultNSlow(addr, n, write);
     }
     bool busFaultNSlow(uint32_t addr, unsigned n, bool write) const;
+    bool protectedBusCycle(uint32_t addr, bool write) const;
     // Dernière faute sur un registre IO ABSENT du modèle courant (étage 4 : la carte
     // ioMem, pas la protection superviseur ni une écriture interdite), et leur compte.
     // Pour un frontend qui veut dire QUEL matériel manquait : le CPU ne garde que sa
@@ -401,7 +427,7 @@ public:
     // le frontend via GemdosHd::setDirectory. Cf. io/GemdosHd.hpp.
     GemdosHd* gemdos = nullptr;
     // Contrôleur série SCC Z85C30 ($FF8C80-$FF8C87) — Mega STE uniquement. IRQ niv5
-    // vectorisée gatée par le SCU. Posé par Machine (Mega STE). Cf. io/Scc.hpp.
+    // vectorisée filtrée par le SCU. Posé par Machine (Mega STE et TT). Cf. io/Scc.hpp.
     Scc*     scc    = nullptr;
     // Carte réseau NE2000 sur le port cartouche (EtherNEC — extension NeoST).
     // Non nul + activée = les lectures dans $FA0000-$FBFFFF sont décodées comme
@@ -605,19 +631,33 @@ private:
     // RTC RP5C15 : registres sur adresses IMPAIRES uniquement — une adresse paire
     // de la plage n'appartient PAS au RTC et doit retomber sur la glue.
     bool claimsRtc     (uint32_t a) const { return (a & 1) && rtc && machineIsMega(machine); }
-    bool claimsStePads (uint32_t) const { return machineIsSte(machine); }
+    bool claimsStePads (uint32_t) const { return machineIsSte(machine) || machine == MachineType::Falcon; }
     bool claimsMsteCtrl(uint32_t) const { return machine == MachineType::MegaSte; }
     bool claimsFpu     (uint32_t) const { return machine == MachineType::MegaSte && fpu.present; }
     bool claimsScu     (uint32_t) const { return machine == MachineType::MegaSte || machine == MachineType::Tt; }
     bool claimsScc     (uint32_t) const { return (machine == MachineType::MegaSte || machine == MachineType::Tt) && scc; }
 
     // Handlers : les CORPS des anciennes branches, déplacés tels quels.
-    static int ttIoLatch(uint32_t addr);
+    // [D] Hatari src/ioMem.c:434 et src/ioMemTabFalcon.c:139-154 @ 36a8acf0.
+    // Amorçage à 16 MHz en mode de bus Falcon.
+    uint8_t falconBusControl_ = 0x21;
+    TtRtc ttRtc_;
+    FalconNvram falconNvram_;
+    bool falconStPalette_ = false;
+    std::array<uint8_t, 0x100> falconVideo_{};
+    std::array<uint8_t, 4> falconGpio_{};
+    std::array<uint8_t, 1024> falconPalette_{};
     void syncTtPaletteToSt(unsigned index);
-    // Registres TT accessibles au boot : mode vidéo, SCSI, DMA et horloge.
-    // Les latches SCSI/DMA n’exécutent aucun transfert.
     std::array<uint8_t, 512> ttPalette_{};
-    std::array<uint8_t, 64> ttIo_{};
+    std::array<uint8_t, 2> ttVideoMode_{};
+    bool ttHdFloppy_ = true; // Caractéristique de la machine, conservée au reset.
+    uint8_t readTtSccDma(uint32_t addr);
+    void writeTtSccDma(uint32_t addr, uint8_t value);
+    void syncTtSccDmaIrq();
+    void resetTtSccDma();
+    uint32_t ttSccDmaAddress_ = 0, ttSccDmaCount_ = 0;
+    uint8_t ttSccDmaControl_ = 0, ttSccDmaLanes_ = 0;
+    std::array<uint8_t, 4> ttSccDmaResidue_{};
     uint8_t rdShifter(uint32_t a);  void wrShifter(uint32_t a, uint8_t v);
     uint8_t rdPsg    (uint32_t a);  void wrPsg    (uint32_t a, uint8_t v);
     uint8_t rdFdc    (uint32_t a);  void wrFdc    (uint32_t a, uint8_t v);
@@ -692,7 +732,7 @@ private:
         return glue ? glue->memConfig_ : memConfigForBytes(ram.size());
     }
     uint32_t mmuFastLimit() const {
-        if (machine == MachineType::Tt) return static_cast<uint32_t>(ram.size());
+        if (machineHas68030(machine)) return static_cast<uint32_t>(ram.size());
         const uint8_t conf = mmuConfNow();
         if (conf != mmuCacheConf_ || ram.size() != mmuCacheRam_ || machine != mmuCacheMachine_)
             rebuildMmuCache(conf);

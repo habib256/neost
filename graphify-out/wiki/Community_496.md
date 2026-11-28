@@ -1,33 +1,48 @@
 # Community 496
 
-> 10 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **FpuFrameType** (9 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **.stateFrameSize()** (6 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **.typeOfFrame()** (5 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **.computeFormatWord()** (5 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **u32** (5 connections)
-- **BUSY** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **IDLE** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **NULL_FRAME** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **UNIMP** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Prochains travaux de précision** (6 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Refermés** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.setHpfBypass()** (4 connections) — `src/core/YM2149.hpp`
+- **.applyHpfMono()** (3 connections) — `src/core/DmaSound.hpp`
+- **Audit de cartographie Hatari ↔ NeoST — tables du 2026-07-08 (archive)** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **P4 — Audio (registre-exactitude et chaîne STE)** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **✗ Candidats réfutés (mémo anti-faux-positifs)** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **CHANGELOG.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **DEV.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **docs/CYCLE_ACCURACY.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **docs/HATARI_DIVERGENCES.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **P2 — Datation d'événements localisée** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **P3 — Comportement / protocole (IRQ, registres, resets)** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **TODO.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
 
 ## Relationships
 
-- [Community 63](Community_63.md) (8 shared connections)
-- [Community 57](Community_57.md) (1 shared connections)
+- [Community 258](Community_258.md) (2 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 449](Community_449.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 215](Community_215.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 140](Community_140.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.h`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/DmaSound.hpp`
+- `src/core/YM2149.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (91%)
-- INFERRED: 2 (9%)
+- EXTRACTED: 18 (75%)
+- INFERRED: 6 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

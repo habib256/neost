@@ -1,27 +1,31 @@
 # Community 509
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Balayage GLUE — la machine de NeoST contre le modèle GSTMCU** (5 connections) — `docs/GLUE_SWEEP.md`
-- **Comment** (1 connections) — `docs/GLUE_SWEEP.md`
-- **Les écarts restants, inscrits en référence** (1 connections) — `docs/GLUE_SWEEP.md`
-- **Résultat (2026-11-04)** (1 connections) — `docs/GLUE_SWEEP.md`
-- **Sur un écran entier à 60 Hz** (1 connections) — `docs/GLUE_SWEEP.md`
+- **CLAUDE.md** (7 connections) — `CLAUDE.md`
+- **Disquettes & ROM** (2 connections) — `CLAUDE.md`
+- **⭐ Méthode imposée (ordre strict)** (2 connections) — `CLAUDE.md`
+- **Où trouver quoi** (2 connections) — `CLAUDE.md`
+- **Build & run** (1 connections) — `CLAUDE.md`
+- **Conventions non négociables** (1 connections) — `CLAUDE.md`
+- **Les grades de preuve — à écrire dans le code** (1 connections) — `CLAUDE.md`
+- **Tester = le headless (outil n°1)** (1 connections) — `CLAUDE.md`
 
 ## Relationships
 
+- [Community 449](Community_449.md) (2 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/GLUE_SWEEP.md`
+- `CLAUDE.md`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 8 (80%)
+- INFERRED: 2 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

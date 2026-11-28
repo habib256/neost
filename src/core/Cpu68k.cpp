@@ -304,11 +304,17 @@ public:
         // [B] Atari TT030 Computer Field Service Manual C302483-001 rév. B,
         // §2.2.2 : coprocesseur MC68882 à 32 MHz, ID 1.
         setCPModel(tt ? moira::CPModel::M68882 : moira::CPModel::NONE);
-        setModel(tt ? moira::CPUModel::M68030 : moira::CPUModel::M68000);
+        setModel(machineHas68030(g_cur->bus->machine) ? moira::CPUModel::M68030 : moira::CPUModel::M68000);
         // [B] Atari TT030 Computer Field Service Manual C302483-001 rév. B, §2.2.1.
         // Le 68030 de production tourne à 32 MHz. L'ordonnanceur garde
         // son unité ST de 8 MHz ; le rapport ne décrit pas les états d'attente.
-        const int mul = tt ? 4 : (g_cur->cpuMul == 4 ? 1 : g_cur->cpuMul);
+        // [B] Atari Falcon030 Service Guide C303062-001, §1.1 : 68030 à
+        // 16 MHz, FPU optionnelle. [D] Bit 0 du sélecteur 8/16 MHz :
+        // Hatari src/ioMemTabFalcon.c:104-135 @ 36a8acf0.
+        int mul = g_cur->cpuMul == 4 ? 1 : g_cur->cpuMul;
+        if (tt) mul = 4;
+        if (g_cur->bus->machine == MachineType::Falcon)
+            mul = (g_cur->bus->falconBusControl() & 1) ? 2 : 1;
         if (mul != g_cur->cpuMul) {
             const auto busClock = busOfClock(getClock());
             g_cur->cpuMul = mul;
@@ -498,6 +504,14 @@ public:
     // jusqu'au catch(DoubleFault) de Moira::processException, qui appelle le vrai
     // halt(), qui conserve PC0, remet le PC interne à PC0 + 2 et appelle didHaltCPU().
     bool faultOrHalt(moira::u32 a, bool write, bool external = false) const {
+        // [B] Atari TT030 Field Service Manual §2.2.5.3 et schéma
+        // C301762-001 rév. G feuille 6 : TTSCU, CLK16E, /BERR après 16 µs
+        // sans terminaison. 256 cycles SCU = 128 cycles du bus d'émulation.
+        // Un refus de protection ou une faute logicielle externe n'attend pas.
+        // La PMMU lève ses propres exceptions avant l'appel du cycle physique.
+        if (!external && g_cur->bus->machine == MachineType::Tt &&
+            !g_cur->bus->protectedBusCycle(a, write))
+            const_cast<NeostMoira*>(this)->sync(128 * g_cur->cpuMul);
         if (g_cur->inBusError) {
             g_cur->faultAddr = a;
             g_cur->faultPc = getPC0();
@@ -515,9 +529,7 @@ public:
         // relu le 2026-11-11) : « The ST will automatically generate this signal [BERR] if a
         // bus cycle does not complete within 64 clock cycles. » Mega STE : [F], pas de source —
         // attente non comptée. Hatari ne compte aucune attente.
-        // [B] Atari TT030 Field Service Manual, §2.2.5.3 : la SCU du TT
-        // a son propre délai de 16 µs. [F] Datation des fautes TT non modélisée.
-        if (g_cur->bus->machine != MachineType::MegaSte && g_cur->bus->machine != MachineType::Tt)
+        if (g_cur->bus->machine != MachineType::MegaSte && !machineHas68030(g_cur->bus->machine))
             const_cast<NeostMoira*>(this)->sync(kBerrTimeoutWait);
         raiseBusError(a, write, external);            // [[noreturn]] : lève moira::BusError
         return true;                        // inatteignable
@@ -579,7 +591,7 @@ public:
     // d'Hatari. Au milieu du cycle, une tranche blitter peut déjà avoir tourné :
     // réaligner alors le callback ajoute une attente parasite après la restitution.
     void alignRamBus(moira::u32 a) {
-        if (g_cur->cpuMul != 1 || !g_ramSlot) return;
+        if (g_cur->cpuMul != 1 || !g_ramSlot || g_cur->bus->machine == MachineType::Falcon) return;
         // Hors RAM, seuls $FF8920-$FF893F du STE passent par le même créneau (SMAPB). $FF8240-7F
         // aussi (VMAPB), mais Shifter::syncCpuBus l'aligne lui-même, à la date qu'il observe.
         // [B] ST-4081 feuilles 19 et 21 (ST4081S.PDF, sha256 935c4dd9) : CMAP cadencé par CYCSEL, comme RAMSEL.
@@ -606,10 +618,10 @@ public:
     // C'est l'horloge de la clé Cubase 2 (PAL16R8), qui voit CHAQUE cycle du CPU —
     // fetchs compris. Un seul test de bool quand aucune clé noire n'est branchée.
     void udsDone(moira::u32 a, int size) const { if (g_cur->bus->udsObserved && (size == 2 || !(a & 1))) g_cur->bus->udsCycle(a); }
-    moira::u8  read8 (moira::u32 a) const override { if (g_cur->bus->busFaultN(a, 1, false) && faultOrHalt(a, false)) return 0; moira::u8 v; if (g_cur->cpuMul == 2) v = moira::u8(readMste16Mhz(a, 1)); else { if (g_busDiagPage >= 0) busDiag('r', a, getClock()); v = g_cur->bus->read8(a); } latchDb8(v); udsDone(a, 1); return v; }
-    moira::u16 read16(moira::u32 a) const override { if (g_cur->bus->busFaultN(a, 2, false) && faultOrHalt(a, false)) return 0; moira::u16 v; if (g_cur->cpuMul == 2) v = readMste16Mhz(a, 2); else { if (g_busDiagPage >= 0) busDiag('R', a, getClock()); v = g_cur->bus->read16(a); } latchDb(v); udsDone(a, 2); return v; }
-    void write8 (moira::u32 a, moira::u8  v) const override { if (g_cur->bus->busFaultN(a, 1, true)) { if (faultOrHalt(a, true)) return; } latchDb8(v); if (g_cur->cpuMul == 2) { writeMste16Mhz(a, 1, v); udsDone(a, 1); return; } g_cur->bus->write8(a, v); udsDone(a, 1); }
-    void write16(moira::u32 a, moira::u16 v) const override { if (g_cur->bus->busFaultN(a, 2, true)) { if (faultOrHalt(a, true)) return; } latchDb(v); if (g_cur->cpuMul == 2) { writeMste16Mhz(a, 2, v); udsDone(a, 2); return; } g_cur->bus->write16(a, v); udsDone(a, 2); }
+    moira::u8  read8 (moira::u32 a) const override { if (g_cur->bus->busFaultN(a, 1, false) && faultOrHalt(a, false)) return 0; moira::u8 v; if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) v = moira::u8(readMste16Mhz(a, 1)); else { if (g_busDiagPage >= 0) busDiag('r', a, getClock()); v = g_cur->bus->read8(a); } latchDb8(v); udsDone(a, 1); return v; }
+    moira::u16 read16(moira::u32 a) const override { if (g_cur->bus->busFaultN(a, 2, false) && faultOrHalt(a, false)) return 0; moira::u16 v; if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) v = readMste16Mhz(a, 2); else { if (g_busDiagPage >= 0) busDiag('R', a, getClock()); v = g_cur->bus->read16(a); } latchDb(v); udsDone(a, 2); return v; }
+    void write8 (moira::u32 a, moira::u8  v) const override { if (g_cur->bus->busFaultN(a, 1, true)) { if (faultOrHalt(a, true)) return; } latchDb8(v); if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) { writeMste16Mhz(a, 1, v); udsDone(a, 1); return; } g_cur->bus->write8(a, v); udsDone(a, 1); }
+    void write16(moira::u32 a, moira::u16 v) const override { if (g_cur->bus->busFaultN(a, 2, true)) { if (faultOrHalt(a, true)) return; } latchDb(v); if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) { writeMste16Mhz(a, 2, v); udsDone(a, 2); return; } g_cur->bus->write16(a, v); udsDone(a, 2); }
     moira::u32 read32(moira::u32 addr) const override {
         if (getModel() == moira::CPUModel::M68030) {
             if (g_cur->bus->busFaultN(addr, 4, false) && faultOrHalt(addr, false)) return 0;
@@ -665,13 +677,67 @@ public:
 
     // Format v69. Le PC interne désigne le mot IRC. EDB et NMI font partie de
     // l'état de reprise. Les champs sont transférés sans le padding des types amont.
-    void serializeState(StateArchive& ar) {
-        ar(clock); ar(reg.pc); ar(reg.pc0); ar(reg.prev_pc0);
+    static void serializeRegisters(StateArchive& ar, moira::Registers& reg) {
+        ar(reg.pc); ar(reg.pc0); ar(reg.prev_pc0);
         ar(reg.r); ar(reg.usp); ar(reg.isp); ar(reg.msp);
         ar(reg.sr.t1); ar(reg.sr.t0); ar(reg.sr.s); ar(reg.sr.m);
         ar(reg.sr.x); ar(reg.sr.n); ar(reg.sr.z); ar(reg.sr.v); ar(reg.sr.c);
         ar(reg.sr.ipl); ar(reg.ipl);
         ar(reg.vbr); ar(reg.sfc); ar(reg.dfc); ar(reg.cacr); ar(reg.caar);
+    }
+
+    void flush030Caches() { iCache.flush(); dCache.flush(); }
+
+    void serialize030(StateArchive& ar) {
+        ar(budget.penalty); ar(budget.accumulated); ar(budget.stalled);
+        ar.check(budget.stalled >= 0 && budget.stalled < 4 && budget.accumulated <= 1 &&
+                 budget.accumulated >= -1024, "68030 cycle budget");
+        iCache.serializeStorage(ar);
+        dCache.serializeStorage(ar);
+
+        auto& m = mmu.mmu030;
+        ar(m.crp); ar(m.srp); ar(m.tc); ar(m.tt0); ar(m.tt1); ar(m.mmusr);
+        ar.check(m.isEnabled() == bool(flags & moira::State::MMU), "68030 MMU enable");
+        for (auto& e : m.atc) {
+            ar(e.logical); ar(e.physical); ar(e.fc); ar(e.valid); ar(e.busError);
+            ar(e.wp); ar(e.modified); ar(e.ci); ar(e.history);
+            ar.check(e.fc < 8, "68030 ATC function code");
+        }
+
+        for (auto& fp : fpu.fpr) {
+            auto exp = fp.signExp();
+            auto mantissa = fp.mantissa();
+            ar(exp); ar(mantissa);
+            if (ar.loading()) fp = moira::MFloat80::fromBits(exp, mantissa);
+        }
+        ar(fpu.fpcr); ar(fpu.fpsr); ar(fpu.fpiar); ar(fpu.resetState); ar(fpu.pendingTrap);
+        ar.check(fpu.pendingTrap == 0 || (fpu.pendingTrap >= 48 && fpu.pendingTrap <= 54),
+                 "68882 exception vector");
+        auto& env = fpu.env;
+        auto prec = env.precision();
+        auto mode = env.roundingMode();
+        auto limits = env.limitsExponent();
+        auto exceptions = env.flags();
+        ar(prec); ar(mode); ar(limits); ar(exceptions);
+        ar.check(prec == moira::Precision::SINGLE || prec == moira::Precision::DOUBLE ||
+                 prec == moira::Precision::EXTENDED, "68882 precision");
+        ar.check(unsigned(mode) <= 3 && !(exceptions & ~moira::FloatFlags::ALL), "68882 environment");
+        if (ar.loading() && ar.ok()) {
+            env.setPrecision(prec); env.setRoundingMode(mode); env.setLimitsExponent(limits);
+            env.clearFlags(); env.raiseFlags(exceptions);
+        }
+
+        // Une sauvegarde au milieu du gestionnaire BERR doit permettre le RTE.
+        ar(restart.valid);
+        serializeRegisters(ar, restart.pre);
+        serializeRegisters(ar, restart.fault);
+        ar(restart.preSr); ar(restart.pc); ar(restart.frameSp); ar(restart.frameSr);
+        ar(restart.framePC); ar(restart.entrySsp); ar(restart.entryUsp);
+    }
+
+    void serializeState(StateArchive& ar) {
+        ar(clock);
+        serializeRegisters(ar, reg);
         ar(queue.edb); ar(queue.irc); ar(queue.ird);
         ar(ipl); ar(iplPrev); ar(nmiTaken); ar(fcSource); ar(writeBuffer);
         ar.check(ipl <= 7 && iplPrev <= 7 && reg.ipl <= 7 && reg.sr.ipl <= 7,
@@ -715,7 +781,13 @@ public:
         flags = (saved & ~hostFlags) | host;
         constexpr int cpuFlags = moira::State::HALTED | moira::State::STOPPED | moira::State::TRACING
                                | moira::State::TRACE_EXC | moira::State::CHECK_IRQ;
-        ar.check(!(flags & ~(cpuFlags | hostFlags)), "Moira::flags hors modèle 68000");
+        const bool cpu030 = getModel() == moira::CPUModel::M68030;
+        const int allowed = cpuFlags | hostFlags | (cpu030 ? moira::State::SAVE_REGS | moira::State::MMU : 0);
+        ar.check(!(flags & ~allowed), "Moira flags outside CPU model");
+        if (cpu030) {
+            ar.check(flags & moira::State::SAVE_REGS, "68030 instruction restart disabled");
+            serialize030(ar);
+        }
         // Les sauvegardes se prennent entre instructions. Moira vérifie ces
         // trois relations avant le prochain dispatch (Moira::execute).
         ar.check(reg.pc == reg.pc0 + 2, "Moira::PC incohérent avec la prélecture");
@@ -744,7 +816,7 @@ public:
         g_cur->blitterAccessCounted = false;
         if (g_cur->bus->blitterWinEnd >= 0) noteBlitterPreStart();
         g_cur->megaSteAccessHit = false;
-        if (g_cur->cpuMul == 2) {
+        if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) {
             // Hatari choisit hit/miss AVANT les cycles de l'accès. Une prise de
             // bus blitter peut invalider le cache pendant ceux-ci : conserver la
             // valeur déjà lue sur un hit, sans reconsulter le cache après la DMA.
@@ -950,8 +1022,8 @@ public:
             neost::log::err("[BLIRQ] iack level=%u clock=%lld\n", unsigned(level),
                             (long long)(g_cur->sched ? g_cur->sched->liveNow() : busOfClock(getClock())));
         if (level == 6 && (g_cur->bus->mfp || g_cur->bus->mfpTt)) {
-            // [D] Hatari mfp.c:822–845 @ 36a8acf0 : le second 68901 du TT
-            // a priorité sur le MFP principal au cycle d'acquittement.
+            // [B] TT030/32 C301762-001 rév. G feuille 6 : IEO du MFP-2
+            // commande IEI du MFP-ST ; le MFP-2 a priorité à l'IACK.
             int v = g_cur->bus->mfpTt ? g_cur->bus->mfpTt->iack() : -1;
             if (v < 0 && g_cur->bus->mfp) v = g_cur->bus->mfp->iack();
             if (g_cur->tracer) g_cur->tracer->onInterrupt(level, v);
@@ -1031,8 +1103,9 @@ void neostUpdateIpl(bool commit) {
     if (g_cur->bus && (g_cur->bus->machine == MachineType::MegaSte ||
                        g_cur->bus->machine == MachineType::Tt)) {
         const bool scc5 = g_cur->bus->scc && g_cur->bus->scc->irqActive();  // SCC série niveau 5
-        g_cur->bus->scu.syncState(mfp6, scc5, g_cur->vblPending, g_cur->hblPending);  // état ← sources vivantes
-        lvl = g_cur->bus->scu.gatedLevel();                            // plus haut niveau autorisé
+        const bool tt = g_cur->bus->machine == MachineType::Tt;
+        g_cur->bus->scu.syncState(mfp6, scc5, g_cur->vblPending, g_cur->hblPending, tt);
+        lvl = g_cur->bus->scu.gatedLevel(tt);                            // plus haut niveau autorisé
     } else {
         lvl = mfp6 ? 6 : g_cur->vblPending ? 4 : g_cur->hblPending ? 2 : 0;
     }
@@ -1301,7 +1374,7 @@ int Cpu68k::run(int cycles) {
             // avance d'un nombre PAIR de cycles CPU ; une échéance impaire est servie au
             // cycle pair suivant, le premier où le 68000 peut voir l'IPL.
             moira::i64 jumpClk = cpuClockForBus(jumpTo);
-            if (g_stopPhase && state_->cpuMul != 4 && ((jumpClk - state_->moira->getClock()) & 1)) {
+            if (g_stopPhase && !machineHas68030(state_->bus->machine) && ((jumpClk - state_->moira->getClock()) & 1)) {
                 ++jumpClk;
                 jumpTo = busOfClock(jumpClk);
             }
@@ -1473,11 +1546,6 @@ bool Cpu68k::watchpointByIndex(int nr, uint32_t& outAddr) const {
 
 // Save-state : état du cœur Moira + timing du wrapper + vitesse Mega STE (g_cur->cpuMul).
 void Cpu68k::serialize(StateArchive& ar) {
-    // L'archive 68000 omet notamment VBR, CACR, MSP, MMU, caches et redémarrage 030.
-    if (state_->moira->getModel() == moira::CPUModel::M68030) {
-        ar.fail("Atari TT CPU save states are unsupported");
-        return;
-    }
     state_->moira->serializeState(ar);
     ar(state_->cpuMul);
     // state_->cpuMul ∈ {1 (8 MHz), 2 (16 MHz Mega STE)} : sélecteur de conversion horloge
@@ -1485,10 +1553,12 @@ void Cpu68k::serialize(StateArchive& ar) {
     // (addBusWaitCycles : n * state_->cpuMul, Cpu68k.cpp:736). Forgé énorme → débordement /
     // bond d'horloge Moira. On rejette toute autre valeur (rejoue le backup), comme
     // cpl_/lpf_/now_.
-    ar.check(state_->cpuMul == 1 || state_->cpuMul == 2, "Cpu68k::state_->cpuMul hors {1,2}");
+    const bool tt = state_->bus->machine == MachineType::Tt;
+    ar.check(tt ? state_->cpuMul == 4 : (state_->cpuMul == 1 || state_->cpuMul == 2),
+             "CPU multiplier disagrees with machine");
     // Seuils NEOST_IPLFETCH : ré-dérivés de la configuration du processus courant (le
     // fichier n'a pas autorité, cf. serializeState).
-    if (ar.loading() && (state_->cpuMul == 1 || state_->cpuMul == 2))
+    if (ar.loading() && ar.ok())
         state_->moira->applyIplFetchConfig(state_->cpuMul);
     // state_->cpuBias accompagne state_->cpuMul : rebasé à CHAQUE bascule 8/16 MHz et non nul
     // même après retour à 8 MHz — sans lui, busOfClock() rendrait des valeurs d'un
@@ -1517,21 +1587,27 @@ int64_t Cpu68k::cyclesIntoInstr() const {
 // Bascule 8/16 MHz du Mega STE — cf. Cpu68k.hpp. Le rebasage de g_cur->cpuBias garde
 // l'horloge bus CONTINUE au cycle courant (la bascule arrive en plein quantum,
 // pendant l'écriture $FF8E21) : busOfClock(c) garde la même valeur avant/après.
+void Cpu68k::flush030Caches() { state_->moira->flush030Caches(); }
+
 void Cpu68k::setMegaSteSpeed(bool sixteenMhz) {
-    if (state_->bus->machine == MachineType::Tt) return;
+    if (machineHas68030(state_->bus->machine)) return;
+    setBusSpeed(sixteenMhz);
+}
+
+void Cpu68k::setBusSpeed(bool sixteenMhz) {
     const int mul = sixteenMhz ? 2 : 1;
     if (mul == state_->cpuMul) return;
     const int64_t c = static_cast<int64_t>(state_->moira->getClock());
-    const int64_t b = busOfClock(c);
+    const int64_t b = busClockOfInstance();
     state_->cpuMul  = mul;
     state_->cpuBias = (mul == 2) ? (2 * b - c) : (b - c);
     // Seuils du délai IPL : en cycles CPU, inchangés par la vitesse (cf. constructeur) —
     // même chemin qu'au chargement d'un save-state.
     state_->moira->applyIplFetchConfig(mul);
-    neost::log::err("[cpu] Mega STE: 68000 at %d MHz\n", sixteenMhz ? 16 : 8);
+    neost::log::err("[cpu] %s at %d MHz\n", machineName(state_->bus->machine), sixteenMhz ? 16 : 8);
 }
 
-bool Cpu68k::megaSte16Mhz() const { return state_->cpuMul == 2; }
+bool Cpu68k::megaSte16Mhz() const { return state_->cpuMul == 2 && state_->bus->machine == MachineType::MegaSte; }
 
 bool Cpu68k::supervisor() const {
     return (state_->moira->getSR() & 0x2000) != 0;

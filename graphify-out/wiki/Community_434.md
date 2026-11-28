@@ -1,37 +1,42 @@
 # Community 434
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Prochains travaux de précision** (6 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Audit de cartographie Hatari ↔ NeoST — tables du 2026-07-08 (archive)** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Commentaires code (signalés au passage)** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **✗ Candidats réfutés (mémo anti-faux-positifs)** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **CHANGELOG.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **DEV.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **docs/CYCLE_ACCURACY.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **docs/HATARI_DIVERGENCES.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **P2 — Datation d'événements localisée** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **P3 — Comportement / protocole (IRQ, registres, resets)** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **TODO.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **KeyZone** (14 connections) — `src/audio/MidiZones.hpp`
+- **.feed()** (9 connections) — `src/audio/MidiInHost.hpp`
+- **.pushForTest()** (7 connections) — `src/audio/MidiInHost.hpp`
+- **.deviceForTest()** (6 connections) — `src/audio/MidiInHost.hpp`
+- **.emitMessage()** (5 connections) — `src/audio/MidiInHost.hpp`
+- **.enqueue()** (3 connections) — `src/audio/MidiInHost.hpp`
+- **Device** (3 connections)
+- **size_t** (3 connections)
+- **.operator==()** (1 connections) — `src/audio/MidiZones.hpp`
+- **channel** (1 connections) — `src/audio/MidiZones.hpp`
+- **hi** (1 connections) — `src/audio/MidiZones.hpp`
+- **lo** (1 connections) — `src/audio/MidiZones.hpp`
+- **transpose** (1 connections) — `src/audio/MidiZones.hpp`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
-- [Community 215](Community_215.md) (1 shared connections)
-- [Community 449](Community_449.md) (1 shared connections)
+- [Community 300](Community_300.md) (7 shared connections)
+- [Community 4](Community_4.md) (5 shared connections)
+- [Community 220](Community_220.md) (5 shared connections)
+- [Community 185](Community_185.md) (2 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 361](Community_361.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiZones.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 32 (82%)
+- INFERRED: 7 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

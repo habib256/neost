@@ -1,42 +1,32 @@
 # Community 451
 
-> 15 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **MoiraInfo_cpp.h** (11 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::availabilityMask()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::isAvailable()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::isValidExt()** (5 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **.availabilityMask()** (3 connections) — `extern/moira/Moira/Moira.h`
-- **Mode** (3 connections)
-- **u16** (3 connections)
-- **u32** (3 connections)
-- **Moira::getAddrMask()** (2 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::getCacrMask()** (2 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Size** (2 connections)
-- **Moira::hasCPI()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasExternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasInternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasMMU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Fdc::MediaCopy** (12 connections) — `src/io/Fdc.cpp`
+- **path** (2 connections) — `src/io/Fdc.cpp`
+- **map** (1 connections)
+- **gen** (1 connections) — `src/io/Fdc.cpp`
+- **hostWriteBack** (1 connections) — `src/io/Fdc.cpp`
+- **image** (1 connections) — `src/io/Fdc.cpp`
+- **overlayKnown** (1 connections) — `src/io/Fdc.cpp`
+- **stOverride** (1 connections) — `src/io/Fdc.cpp`
+- **stx** (1 connections) — `src/io/Fdc.cpp`
 
 ## Relationships
 
-- [Community 0](Community_0.md) (3 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 57](Community_57.md) (1 shared connections)
-- [Community 314](Community_314.md) (1 shared connections)
-- [Community 112](Community_112.md) (1 shared connections)
+- [Community 95](Community_95.md) (4 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraInfo_cpp.h`
+- `src/io/Fdc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (90%)
-- INFERRED: 3 (10%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

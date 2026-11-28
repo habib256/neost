@@ -1,5 +1,69 @@
 # Changelog — NeoST
 
+## 2026-11-29 — Corrections issues de la chasse aux bugs
+
+- Libretro distingue les disquettes, archives et disques durs homonymes par
+  l’empreinte de l’image d’origine. Une ancienne copie privée modifiée reste
+  accessible en l’ouvrant directement.
+- Le lecteur GEMDOS hôte respecte `Fdup` après redirection de la sortie
+  standard. Les descripteurs partagent la position du fichier et survivent à
+  la fermeture de l’original ainsi qu’à la reprise d’état.
+- Le headless extrait les disquettes d’archives comme le GUI. Sur le Web,
+  un ZIP contenant un seul fichier à la racine s’importe sur C:.
+- Le synthé General MIDI accepte une première note sur chacun des seize
+  canaux. Maintenir Ctrl+Alt+R répète le retour arrière.
+- Passer du TT au Mega STE conserve l’heure du calendrier. Sur un LBA valide,
+  une commande SCSI WRITE(10) de zéro bloc réussit sans phase de données.
+- Le sélecteur de ROM distingue deux chemins homonymes et lit la fréquence
+  couleur par défaut dans l’en-tête TOS. Le suivi d’écran de l’explorateur
+  bitmap respecte la géométrie du ST monochrome et les six modes vidéo du TT.
+
+## 2026-11-28 — Bureau, périphériques et reprise du TT030
+
+- Le moniteur ECL affiche GEM en 1280 × 960. Le palier complet conserve
+  les menus des ROM britannique et allemande sur six configurations de démarrage.
+- Le contrôleur NCR5380 identifie une cible et transfère des secteurs.
+  TOS 3.06 UK exécute le secteur AHDI sans disquette. Le second MFP reçoit
+  les interruptions du contrôleur et du DMA. Le RTC
+  conserve ses 50 octets de mémoire sur pile dans `neost.cfg`.
+- Le DMA du SCC échange des données avec le canal A. Deux SCC échangent des
+  trames SDLC avec contrôle CRC, y compris entre deux instances headless sur
+  la boucle locale. Le pilote GEMDOS hôte charge des PRG en TT-RAM.
+- EmuTOS 1.4 exécute un programme du dossier AUTO et affiche GEM en TT-medium.
+  Sur la variante AJAX, TOS 3.06 lit le secteur 16 d’une disquette HD.
+- Une reprise de GEM dans un nouveau processus restitue la même mémoire,
+  les mêmes pixels et la même trace d’interruptions. La taille de TT-RAM
+  se configure dans le GUI, le headless et libretro. [Guide du TT030](docs/TT_BRINGUP.md)
+
+## 2026-11-28 — Clôture du profil Falcon expérimental et priorité au TT030
+
+- Le Falcon accepte 14 Mio de ST-RAM. TOS 4.04 identifie la mémoire, charge
+  un programme depuis une disquette FAT12 et atteint GEM. Le palier complet
+  vérifie aussi le menu Desk à la souris avec les configurations 1 et 4 Mio.
+- L’interface graphique conserve les 50 octets de NVRAM du Falcon dans
+  `neost.cfg`. Le headless les recharge avec `--from-cfg`. [Recettes et limites](docs/FALCON_BRINGUP.md)
+- La [feuille de route TT030](TODO.md) passe en tête du travail. Les premiers
+  lots couvrent les tests de démarrage UK/DE et le moniteur monochrome 1280 × 960.
+
+## 2026-11-28 — Premier amorçage Falcon030
+
+- Le GUI et le headless proposent le Falcon030 avec 1 ou 4 Mio de ST-RAM.
+  TOS 4.02 et 4.04 démarrent sans disque et ouvrent le menu Desk à la souris.
+  L’horloge Dallas débloque l’initialisation du pilote vidéo. Le VIDEL affiche
+  le logo en 640 × 480, puis le bureau GEM en 320 × 200.
+- Les lectures MMIO des deux modes de bus sont vérifiées contre quatre
+  balayages sur un Falcon réel. Le VIDEL conserve les registres programmés
+  par la ROM et sa palette RGB666. [Relevés et périmètre](docs/FALCON_BRINGUP.md)
+
+## 2026-11-28 — Bureau TT030 en basse résolution 256 couleurs
+
+- [B] Le mode 7 du Shifter TT décode huit plans en 320 × 480 et indexe
+  directement les 256 couleurs. Le test vérifie chaque indice, le pas de
+  ligne, le dernier pixel et la transition avec TT-medium.
+- [C/D] TOS 3.06 UK affiche le bureau GEM configuré par disquette. Sa
+  capture concorde avec Hatari `36a8acf0` après doublement horizontal
+  des pixels NeoST. [Configuration et mesures](docs/TT_BRINGUP.md)
+
 ## 2026-11-28 — Porte CPU, conservation de la référence après un échec
 
 - `cpu_swap_gate.py --record` remplace la référence en une opération après validation.

@@ -758,6 +758,12 @@ void Mfp::updateSerialConfig() {
 // [D] Hatari mfp.c @ f0736b24, MFP_StartTimer_AB : « pulse width mode -> delay mode ». NeoST
 //     s'en écarte volontairement : la fiche prime. Ne pas réaligner.
 static constexpr int kMfpDiv[8] = {0, 4, 10, 16, 50, 64, 100, 200};
+int Mfp::timerCOutputDivider() const {
+    const int ctrl = timerCtrl(2);
+    // [B] MC68901 § 5.1.1 : la sortie bascule à chaque passage à zéro.
+    const int reload = timer_[0x23] ? timer_[0x23] : 256;
+    return 2 * kMfpDiv[ctrl] * reload;
+}
 static inline int delayCtrl(int ctrl) { return (ctrl > 8) ? (ctrl & 0x07) : ctrl; }
 static inline bool isPulseCtrl(int ctrl) { return ctrl > 8; }
 static constexpr Scheduler::Source kTimerSrc[4] = {
@@ -795,7 +801,7 @@ uint8_t Mfp::gpipIrqView(uint8_t gpip) const {
 
 // TBI n'a besoin d'être suivi qu'en mode pulse : les jeux à rasters ne paient pas deux événements par ligne.
 void Mfp::updateTbiTracking() {
-    const bool wanted = timerPulseMode(1);
+    const bool wanted = timerPulseMode(1) || (secondTtMfp_ && timerBEventCount());
     if (wanted != tbiTracked_) {
         tbiTracked_ = wanted;
         if (tbiPulseSink_) tbiPulseSink_(wanted);
@@ -823,6 +829,7 @@ void Mfp::setTbiLine(bool level, int64_t when) {
     tbi_ = level;
     updatePulseGate(1, when);
     gpipEdges(before, gpipIrqView(gpipInput()), aer, aer, when);
+    if (secondTtMfp_ && level == timerBStartOfLine()) hblankAt(when);
 }
 
 int Mfp::timerCtrl(int timer) const {
@@ -1444,7 +1451,18 @@ bool Mfp::mfpSelfTest() {
     return fail == 0;
 }
 
+bool Mfp::setTtGpipLine(unsigned bit, bool high) {
+    if (!secondTtMfp_ || bit >= 8) return false;
+    const uint8_t mask = uint8_t(1u << bit);
+    const uint8_t before = ttGpipInput_;
+    ttGpipInput_ = uint8_t((before & ~mask) | (high ? mask : 0));
+    if (before == ttGpipInput_) return false;
+    gpipUpdateInterrupt(before, ttGpipInput_, aer, aer);
+    return true;
+}
+
 uint8_t Mfp::gpipInput() const {
+    if (secondTtMfp_) return ttGpipInput_;
     // Repos des lignes, d'après le MATÉRIEL (et non plus d'après Hatari) :
     //
     //  · bit6 = RS-232 RI. [B] Atari STe Field Service Manual (C302481-001, §2.12.5), non rouvert en A43 :

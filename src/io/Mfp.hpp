@@ -60,6 +60,8 @@ public:
 
     // Branche l'ordonnanceur : le MFP y date lui-même ses timers en mode délai
     // (Timer A/C/D) à partir de leurs registres prescaler/données.
+    int timerCOutputDivider() const;
+    bool setTtGpipLine(unsigned bit, bool high);
     void setScheduler(Scheduler* s, bool secondTtMfp = false) { sched_ = s; secondTtMfp_ = secondTtMfp; }
     // Liaison vidéo non persistée : appelée avant changement AER3, pour servir
     // l'ancien front DE puis repositionner le prochain ([D] mfp.c:2742-2813 @ f0736b24).
@@ -235,6 +237,7 @@ public:
     void serialize(StateArchive& ar) {
         // --- Registres d'interruption exposés au débogueur (publics) -----------------
         ar(gpip); ar(aer); ar(ddr);
+        if (secondTtMfp_) ar(ttGpipInput_);
         ar(iera); ar(ierb);
         ar(ipra); ar(iprb);
         ar(imra); ar(imrb);
@@ -700,6 +703,9 @@ private:
     // Période MFP convertie en unités internes de 1/256 cycle CPU, sans flottant.
     int64_t timerPeriodSubCycles(int timer, bool fromCounter) const;
 
+    // [B] TT030/32 C301762-001 rév. G feuille 6 : rappel haut RP600
+    // sur les broches GPIP. SCSIRQ est active haut, DCH inversée.
+    uint8_t ttGpipInput_ = 0x6F;
     bool secondTtMfp_ = false;
     Scheduler::Source timerSource(int timer) const;
     Scheduler::Source irqSource() const { return secondTtMfp_ ? Scheduler::TT_MFP_IRQ : Scheduler::MFP_IRQ; }

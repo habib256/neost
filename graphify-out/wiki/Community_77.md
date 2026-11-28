@@ -1,10 +1,10 @@
 # Community 77
 
-> 40 nodes
+> 41 nodes
 
 ## Key Concepts
 
-- **Source** (57 connections) — `src/core/Scheduler.hpp`
+- **Source** (59 connections) — `src/core/Scheduler.hpp`
 - **ACSI_IRQ** (1 connections) — `src/core/Scheduler.hpp`
 - **BLITTER** (1 connections) — `src/core/Scheduler.hpp`
 - **DMASND** (1 connections) — `src/core/Scheduler.hpp`
@@ -29,18 +29,20 @@
 - **SCC_TX_B** (1 connections) — `src/core/Scheduler.hpp`
 - **SERIAL_RX** (1 connections) — `src/core/Scheduler.hpp`
 - **SERIAL_TX** (1 connections) — `src/core/Scheduler.hpp`
-- *... and 15 more nodes in this community*
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
 - [Community 39](Community_39.md) (7 shared connections)
-- [Community 593](Community_593.md) (3 shared connections)
+- [Community 215](Community_215.md) (2 shared connections)
 - [Community 19](Community_19.md) (2 shared connections)
 - [Community 246](Community_246.md) (1 shared connections)
 - [Community 418](Community_418.md) (1 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
+- [Community 547](Community_547.md) (1 shared connections)
 - [Community 184](Community_184.md) (1 shared connections)
-- [Community 215](Community_215.md) (1 shared connections)
+- [Community 286](Community_286.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
+- [Community 595](Community_595.md) (1 shared connections)
 - [Community 180](Community_180.md) (1 shared connections)
 
 ## Source Files
@@ -49,7 +51,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 57 (100%)
+- EXTRACTED: 59 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,71 +1,44 @@
 # Community 91
 
-> 57 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **** (28 connections) — `src/io/JoystickInput.hpp`
-- **CrtEffectStack.cpp** (20 connections) — `src/gui/CrtEffectStack.cpp`
-- **OpenGLShader.cpp** (17 connections) — `src/gui/OpenGLShader.cpp`
-- **KeyboardWindow.cpp** (13 connections) — `src/gui/KeyboardWindow.cpp`
-- **glfw3** (12 connections)
-- **InputCallbacks.cpp** (11 connections) — `src/gui/InputCallbacks.cpp`
-- **drawKeyboardWindow()** (7 connections) — `src/gui/KeyboardWindow.cpp`
-- **keyboardWindowReleaseAll()** (7 connections) — `src/gui/KeyboardWindow.cpp`
-- **StKeysSymbolic.cpp** (7 connections) — `src/gui/StKeysSymbolic.cpp`
-- **compileShaderProgram()** (6 connections) — `src/gui/OpenGLShader.cpp`
-- **GlHeaders.hpp** (6 connections) — `src/gui/GlHeaders.hpp`
-- **scancodeFor()** (5 connections) — `src/gui/StKeys.cpp`
-- **compose()** (5 connections) — `src/io/JoystickInput.hpp`
-- **debug()** (5 connections) — `src/io/JoystickInput.hpp`
-- **GlslDialect** (4 connections) — `src/gui/OpenGLShader.cpp`
-- **.initialize()** (4 connections) — `src/gui/CrtEffectStack.h`
-- **releaseSticky()** (4 connections) — `src/gui/KeyboardWindow.cpp`
-- **glslDialects()** (4 connections) — `src/gui/OpenGLShader.cpp`
-- **symbolicForCountry()** (4 connections) — `src/gui/StKeysSymbolic.cpp`
-- **readStick()** (4 connections) — `src/io/JoystickInput.hpp`
-- **InputCallbacks.hpp** (4 connections) — `src/gui/InputCallbacks.hpp`
-- **StKeys.cpp** (4 connections) — `src/gui/StKeys.cpp`
-- **gl** (4 connections)
-- **mouseReachesSt()** (3 connections) — `src/gui/InputCallbacks.cpp`
-- **onMouseButton()** (3 connections) — `src/gui/InputCallbacks.cpp`
-- *... and 32 more nodes in this community*
+- **FramingLatch** (14 connections) — `src/core/Framing.hpp`
+- **L'image : zoom adaptatif et shaders** (5 connections) — `docs/LIBRETRO.md`
+- **Zoom adaptatif : ce que libretro permet** (4 connections) — `docs/LIBRETRO.md`
+- **stContentRegion()** (3 connections) — `src/core/Framing.cpp`
+- **.reset()** (1 connections) — `src/core/Framing.hpp`
+- **Shifter** (1 connections)
+- **latchBot** (1 connections) — `src/core/Framing.hpp`
+- **latchTop** (1 connections) — `src/core/Framing.hpp`
+- **latchWide** (1 connections) — `src/core/Framing.hpp`
+- **openStreak** (1 connections) — `src/core/Framing.hpp`
+- **overscanLatch** (1 connections) — `src/core/Framing.hpp`
+- **Le reste du métier, à hauteur de POM2** (1 connections) — `docs/LIBRETRO.md`
+- **Shaders : ce qu'un shader slang peut savoir** (1 connections) — `docs/LIBRETRO.md`
 
 ## Relationships
 
-- [Community 4](Community_4.md) (29 shared connections)
-- [Community 102](Community_102.md) (12 shared connections)
-- [Community 214](Community_214.md) (7 shared connections)
-- [Community 306](Community_306.md) (5 shared connections)
-- [Community 444](Community_444.md) (4 shared connections)
-- [Community 43](Community_43.md) (4 shared connections)
-- [Community 68](Community_68.md) (3 shared connections)
-- [Community 48](Community_48.md) (3 shared connections)
-- [Community 422](Community_422.md) (1 shared connections)
-- [Community 454](Community_454.md) (1 shared connections)
-- [Community 213](Community_213.md) (1 shared connections)
-- [Community 224](Community_224.md) (1 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 296](Community_296.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
+- [Community 173](Community_173.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `packaging/android/README.md`
-- `src/gui/CrtEffectStack.cpp`
-- `src/gui/CrtEffectStack.h`
-- `src/gui/GlHeaders.hpp`
-- `src/gui/InputCallbacks.cpp`
-- `src/gui/InputCallbacks.hpp`
-- `src/gui/KeyboardWindow.cpp`
-- `src/gui/OpenGLShader.cpp`
-- `src/gui/OpenGLShader.h`
-- `src/gui/StKeys.cpp`
-- `src/gui/StKeysSymbolic.cpp`
-- `src/io/JoystickInput.hpp`
+- `docs/LIBRETRO.md`
+- `src/core/Framing.cpp`
+- `src/core/Framing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 149 (91%)
-- INFERRED: 14 (9%)
+- EXTRACTED: 15 (65%)
+- INFERRED: 8 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

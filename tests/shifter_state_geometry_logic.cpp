@@ -4,6 +4,8 @@
 // renderLine décodait 928 px dans son tampon de pile idx[660] (SIGABRT).
 #include "core/Bus.hpp"
 #include "core/Shifter.hpp"
+#include "io/Mfp.hpp"
+#include <algorithm>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
@@ -51,6 +53,7 @@ int testShifterStateGeometry() {
     // Rendu TT-medium. Le motif encode cinq pixels connus et vérifie
     // la banque non nulle, les quatre plans et le passage à la ligne suivante.
     bus.machine = MachineType::Tt;
+    bus.shifter = &sh;
     bus.ram.assign(2u << 20, 0);
     sh.reset();
     sh.write8(0xFF8201u, 1);
@@ -85,22 +88,207 @@ int testShifterStateGeometry() {
               "TT line pitch and final planar word group");
     }
     sh.beginFrame();
-    check(sh.height() == 480 && sh.rasterLines() == 200,
+    check(sh.height() == 480 && sh.rasterLines() == 480,
           "TT image survives the next scheduled raster");
     sh.write8(0xFF8201u, 0x1F);
     sh.write8(0xFF8203u, 0xFF);
-    sh.finishFrame();
+    sh.renderFrame();
     check(sh.width() == 640 && sh.height() == 480 && sh.pixels()[0] == 0xFF000000u,
           "TT incomplete screen span returns a black frame");
     sh.write8(0xFF8201u, 0xC1);
     sh.write8(0xFF8203u, 0x20);
     sh.write8(0xFF820Du, 0x58);
-    sh.finishFrame();
+    sh.renderFrame();
     check(sh.read8(0xFF8201u) == 0xC1 && sh.pixels()[0] == 0xFF000000u,
           "TT out-of-range high address does not alias into ST RAM");
+    // [B] Manuel TT030 § III.8.1–2 : construire les indices 0 à 255
+    // sur la première ligne puis vérifier la palette sans décalage de banque.
+    sh.write8(0xFF8201u, 1);
+    sh.write8(0xFF820Du, 0x58);
+    std::fill_n(bus.ram.begin() + base, 320 * 480, uint8_t(0));
+    bus.write16(0xFF8262u, 0x0703);
+    for (int group = 0; group < 16; ++group) {
+        for (int plane = 0; plane < 8; ++plane) {
+            uint16_t word = 0;
+            for (int x = 0; x < 16; ++x)
+                word |= (((group * 16 + x) >> plane) & 1) << (15 - x);
+            bus.ram[base + group * 16 + plane * 2] = uint8_t(word >> 8);
+            bus.ram[base + group * 16 + plane * 2 + 1] = uint8_t(word);
+        }
+    }
+    for (unsigned i = 0; i < 256; ++i)
+        bus.write16(0xFF8400u + 2 * i, uint16_t(i));
+    bus.ram[base + 320 + 14] = 0x80;            // plan 7, ligne 1, pixel 0
+    bus.ram[base + 320 * 480 - 1] = 1;          // plan 7, dernier pixel
+    sh.renderFrame();
+    check(sh.width() == 320 && sh.height() == 480 &&
+          sh.activeWidth() == 320 && sh.activeHeight() == 480,
+          "TT low exposes a 320x480 image after TT medium");
+    if (sh.width() == 320 && sh.height() == 480) {
+        const uint32_t* pixels = sh.pixels();
+        bool paletteOk = true;
+        for (unsigned i = 0; i < 256; ++i) {
+            const uint32_t argb = 0xFF000000u | ((i >> 4) * 17u << 8) | ((i & 15) * 17u);
+            if (pixels[i] != argb) paletteOk = false;
+        }
+        check(paletteOk, "TT low addresses all 256 colors with a nonzero ST bank");
+        check(pixels[320] == 0xFF008800u && pixels[320 * 480 - 1] == 0xFF008800u,
+              "TT low line pitch and last bit of the eighth plane");
+        bus.write16(0xFF8262u, 0x0403);
+        check(sh.width() == 320, "display width follows the completed frame until redraw");
+        sh.renderFrame();
+        check(sh.width() == 640, "TT medium geometry restored after TT low");
+    }
     bus.write16(0xFF8262u, 0);
     sh.renderFrame();
     check(sh.height() != 480, "TT mode transition discards the previous image");
+    check(sh.width() == 320 && sh.height() == 200, "TT ST low scans 320x200");
+    bus.write16(0xFF8262u, 0x0100u);
+    sh.renderFrame();
+    check(sh.width() == 640 && sh.height() == 200 && bus.read8(0xFF8260u) == 1,
+          "TT ST medium scans 640x200 and updates the ST shift register");
+
+    Mfp monitor;
+    bus.mfp = &monitor;
+    bus.write8(0xFF8260u, 2);
+    check(bus.read8(0xFF8262u) == 2, "TT ST mode write selects duochrome");
+    std::fill_n(bus.ram.begin() + base, 153600, uint8_t(0));
+    bus.ram[base] = 0x40;
+    bus.write16(0xFF85FCu, 0x01A3);
+    bus.write16(0xFF85FEu, 0x0E57);
+    bus.write16(0xFF8400u, 0);
+    sh.renderFrame();
+    check(sh.width() == 640 && sh.height() == 400 && sh.refreshHz() == 60 &&
+          sh.pixels()[0] == 0xFF11AA33u && sh.pixels()[1] == 0xFFEE5577u,
+          "TT duochrome uses physical palette entries 254 and 255");
+    bus.write16(0xFF8400u, 2);
+    sh.renderFrame();
+    check(sh.pixels()[0] == 0xFFEE5577u && sh.pixels()[1] == 0xFF11AA33u,
+          "TT duochrome inverts with bit 1 of palette register 0");
+    bus.write16(0xFF8262u, 0x9203);
+    bus.write16(0xFF8400u, 0);
+    sh.renderFrame();
+    check(sh.pixels()[0] == 0xFFA3A3A3u && sh.pixels()[1] == 0xFF575757u &&
+          sh.pixels()[2] == 0xFF575757u && sh.pixels()[640] == 0xFFA3A3A3u,
+          "TT HyperMono and sample-and-hold apply to the scanned indices");
+
+    bus.write16(0xFF8262u, 0x0600u);
+    sh.renderFrame();
+    check(sh.width() == 1280 && sh.height() == 960 && sh.pixels()[0] == 0xFF000000u,
+          "VGA monitor cannot receive the TT high ECL image");
+    monitor.setColorMonitor(false);
+    bus.ram[base + 153599] = 1;
+    sh.renderFrame();
+    check(sh.width() == 1280 && sh.height() == 960 && sh.refreshHz() == 72 &&
+          sh.pixels()[0] == 0xFFFFFFFFu && sh.pixels()[1] == 0xFF000000u &&
+          sh.pixels()[1280 * 960 - 1] == 0xFF000000u,
+          "TT high ECL displays 960 lines of one bit per pixel");
+
+    int64_t fc = 0;
+    sh.setBeamClock([&] { return fc; });
+    sh.beginFrame();
+    const auto g = sh.geometry();
+    auto counter = [&] {
+        return (uint32_t(sh.read8(0xFF8205u)) << 16) |
+               (uint32_t(sh.read8(0xFF8207u)) << 8) | sh.read8(0xFF8209u);
+    };
+    check(g.cyclesPerLine == 112 && g.linesPerFrame == 1004 &&
+          g.displayLines == 960 && counter() == base, "TT high beam geometry and frame reload");
+    fc = int64_t(g.dispStartLine) * g.cyclesPerLine + g.lineStartCycle + 4;
+    check(counter() == base + 8, "TT video counter steps by a 64-bit fetch during DE");
+    sh.write8(0xFF8209u, 0);
+    sh.write8(0xFF820Du, 0x68);
+    check(counter() == base + 8, "TT video counter is read-only and base is latched");
+    fc += g.cyclesPerLine;
+    check(counter() == base + 160 + 8, "TT high video counter advances by 160 bytes per line");
+
+    std::vector<uint8_t> ttState;
+    { auto ar = StateArchive::saver(ttState); sh.serialize(ar); }
+    Shifter loaded(bus);
+    { auto ar = StateArchive::loader(ttState.data(), ttState.size()); loaded.serialize(ar);
+      check(ar.ok(), "TT raster state reloads"); }
+    check(loaded.geometry().linesPerFrame == 1004 && loaded.width() == 1280 &&
+          loaded.height() == 960 && loaded.pixels()[1] == 0xFF000000u,
+          "TT raster state restores the beam and the finished image");
+
+    monitor.setColorMonitor(true);
+    bus.write16(0xFF8262u, 0x0400u);
+    sh.write8(0xFF820Du, 0x58);
+    std::fill_n(bus.ram.begin() + base, 153600, uint8_t(0));
+    bus.write16(0xFF8400u, 0x0F00);
+    fc = 0;
+    sh.beginFrame();
+    const auto colorGeometry = sh.geometry();
+    fc = int64_t(colorGeometry.dispStartLine) * colorGeometry.cyclesPerLine +
+         colorGeometry.lineStartCycle + 1;
+    bus.write16(0xFF8400u, 0x000F);
+    sh.renderLine(0);
+    sh.renderLine(1);
+    sh.finishFrame();
+    check(sh.width() == 640 && sh.pixels()[3] == 0xFFFF0000u &&
+          sh.pixels()[4] == 0xFF0000FFu && sh.pixels()[640] == 0xFF0000FFu,
+          "TT palette writes preserve the pixels already scanned");
+    sh.setBeamClock({});
+    bus.mfp = nullptr;
+
+    // VIDEL : deux lignes mémoire avec un mot de saut et une banque non nulle.
+    bus.machine = MachineType::Falcon;
+    bus.shifter = &sh;
+    bus.resetFalconIo();
+    sh.reset();
+    sh.videoBase = 0x20000;
+    std::fill_n(bus.ram.begin() + sh.videoBase, 1024, uint8_t(0));
+    bus.write16(0xFF8210, 4);
+    bus.write16(0xFF820E, 1);
+    bus.write16(0xFF82A8, 30);
+    bus.write16(0xFF82AA, 38);
+    bus.write16(0xFF82C2, 1);
+    bus.write16(0xFF8266, 3); // banque 3, quatre plans, palette Falcon
+    bus.write32(0xFF98C4, 0xFC000000);
+    bus.write32(0xFF98C8, 0x00800000);
+    bus.ram[sh.videoBase] = 0x80;
+    bus.ram[sh.videoBase + 12] = 0x80;
+    sh.finishFrame();
+    check(sh.width() == 16 && sh.snapLiveHeight() == 2 &&
+          sh.pixels()[0] == 0xFFFF0000u && sh.pixels()[16] == 0xFF008200u,
+          "Falcon planar words, palette bank, RGB666, line offset and double line mode");
+    bus.write16(0xFF8266, 0x10);
+    bus.write16(0xFF8210, 8);
+    bus.write32(0xFF9A04, 0x000000FC);  // indice 129
+    bus.ram[sh.videoBase + 12] = 0;
+    bus.ram[sh.videoBase + 14] = 0x80;
+    sh.renderFrame();
+    check(sh.width() == 16 && sh.height() == 2 && sh.pixels()[0] == 0xFF0000FFu,
+          "Falcon eight-plane pixel uses the full 256-color palette");
+    bus.write16(0xFF8266, 0x100);
+    bus.write16(0xFF8210, 2);
+    bus.ram[sh.videoBase] = 0x07;
+    bus.ram[sh.videoBase + 1] = 0xE0;
+    bus.ram[sh.videoBase + 3] = 0x1F;
+    sh.renderFrame();
+    check(sh.width() == 2 && sh.height() == 2 &&
+          sh.pixels()[0] == 0xFF00FF00u && sh.pixels()[1] == 0xFF0000FFu,
+          "Falcon packed true color reads big-endian RGB565 pixels");
+    bus.write16(0xFF8266, 0);
+    bus.write8(0xFF8260, 1);
+    bus.write16(0xFF8242, 0x0F00);
+    bus.ram[sh.videoBase] = 0x80;
+    bus.ram[sh.videoBase + 2] = 0;
+    sh.renderFrame();
+    check(bus.read8(0xFF8260) == 1 && sh.width() == 640 && sh.height() == 2 &&
+          sh.pixels()[0] == 0xFFFF0000u,
+          "Falcon STSHIFT selects STE palette, line width and VGA double line mode");
+    bus.write16(0xFF8266, 0x400);
+    bus.write16(0xFF8210, 1);
+    bus.write16(0xFF82C2, 2);
+    bus.write32(0xFF9804, 0x000000FC);
+    sh.renderFrame();
+    check(sh.width() == 16 && sh.height() == 8 && sh.pixels()[0] == 0xFF0000FFu,
+          "Falcon SPSHIFT restores the native palette in one-plane interlaced mode");
+    sh.videoBase = uint32_t(bus.ram.size() - 2);
+    sh.renderFrame();
+    check(sh.width() == 16 && sh.height() == 8 && sh.pixels()[0] == 0xFF000000u,
+          "Falcon line pitch extending past ST RAM produces a black frame");
 
     std::printf("[shifter-state-geometry] %d checks, %d FAIL\n", checks, failures);
     return failures;

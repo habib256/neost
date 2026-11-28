@@ -1,64 +1,31 @@
 # Community 446
 
-> 38 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **DmaSound.cpp** (48 connections) — `src/core/DmaSound.cpp`
-- **.fifoRefill()** (15 connections) — `src/core/DmaSound.hpp`
-- **.updateDac()** (12 connections) — `src/core/DmaSound.hpp`
-- **Audio** (12 connections) — `docs/IMPLEMENTED.md`
-- **.write8()** (10 connections) — `src/core/DmaSound.hpp`
-- **.liveCounter()** (7 connections) — `src/core/DmaSound.hpp`
-- **.armFrameEnd()** (6 connections) — `src/core/DmaSound.hpp`
-- **.setXsint()** (6 connections) — `src/core/DmaSound.hpp`
-- **.startNewFrame()** (6 connections) — `src/core/DmaSound.hpp`
-- **.fifoSetStereo()** (5 connections) — `src/core/DmaSound.hpp`
-- **.onHbl()** (5 connections) — `src/core/DmaSound.hpp`
-- **.onFetchEvent()** (5 connections) — `src/core/DmaSound.hpp`
-- **.catchUpMicrowire()** (5 connections) — `src/core/DmaSound.hpp`
-- **.advanceMicrowire()** (5 connections) — `src/core/DmaSound.hpp`
-- **.recordEvent()** (5 connections) — `src/core/DmaSound.hpp`
-- **.read8()** (5 connections) — `src/core/DmaSound.hpp`
-- **Refermés** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.fifoPull()** (4 connections) — `src/core/DmaSound.hpp`
-- **.capPush()** (4 connections) — `src/core/DmaSound.hpp`
-- **.resbReset()** (4 connections) — `src/core/DmaSound.hpp`
-- **.decodeMicrowire()** (4 connections) — `src/core/DmaSound.hpp`
-- **.reset()** (3 connections) — `src/core/DmaSound.hpp`
-- **.mwMaskRead()** (3 connections) — `src/core/DmaSound.hpp`
-- **.onMicrowireShift()** (3 connections) — `src/core/DmaSound.hpp`
-- **.applyTone()** (3 connections) — `src/core/DmaSound.hpp`
-- *... and 13 more nodes in this community*
+- **testMfpInternalLoopback()** (7 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **mfp_internal_loopback_logic.cpp** (7 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **Checks** (4 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **.equal()** (2 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **main()** (2 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **count** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **failures** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
 
 ## Relationships
 
-- [Community 13](Community_13.md) (30 shared connections)
-- [Community 378](Community_378.md) (10 shared connections)
-- [Community 102](Community_102.md) (6 shared connections)
-- [Community 39](Community_39.md) (3 shared connections)
-- [Community 140](Community_140.md) (3 shared connections)
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 449](Community_449.md) (2 shared connections)
-- [Community 471](Community_471.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 301](Community_301.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
+- [Community 41](Community_41.md) (3 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
+- [Community 547](Community_547.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/CYCLE_ACCURACY.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `src/core/DmaSound.cpp`
-- `src/core/DmaSound.hpp`
+- `tests/mfp_internal_loopback_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 86 (60%)
-- INFERRED: 58 (40%)
+- EXTRACTED: 15 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

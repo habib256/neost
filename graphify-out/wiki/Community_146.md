@@ -1,59 +1,53 @@
 # Community 146
 
-> 50 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **run_gstmcu_bench.py** (19 connections) — `tools/run_gstmcu_bench.py`
 - **P** (18 connections) — `tools/make_stcpu_rom.py`
-- **run_vbl_entry_probe.py** (14 connections) — `tools/run_vbl_entry_probe.py`
+- **run_stcpu_bench.py** (14 connections) — `tools/run_stcpu_bench.py`
 - **make_stcpu_rom.py** (13 connections) — `tools/make_stcpu_rom.py`
-- **make_stcpu_raster.py** (10 connections) — `tools/make_stcpu_raster.py`
+- **main()** (9 connections) — `tools/run_stcpu_bench.py`
 - **DriverChecks** (8 connections) — `tools/test_stcpu_driver.py`
 - **movebi()** (8 connections) — `tools/make_stcpu_rom.py`
-- **build()** (7 connections) — `tools/make_stcpu_raster.py`
 - **make_stcpu_snd.py** (7 connections) — `tools/make_stcpu_snd.py`
-- **main()** (6 connections) — `tools/run_gstmcu_bench.py`
-- **write_ref()** (6 connections) — `tools/run_gstmcu_bench.py`
-- **main()** (6 connections) — `tools/run_vbl_entry_probe.py`
-- **program()** (6 connections) — `tools/run_vbl_entry_probe.py`
-- **make_rtl_screen.py** (6 connections) — `tools/make_rtl_screen.py`
-- **boot_disk()** (5 connections) — `tools/make_rtl_screen.py`
-- **screen_words()** (5 connections) — `tools/make_rtl_screen.py`
+- **check_dma_sound()** (6 connections) — `tools/run_stcpu_bench.py`
 - **build()** (5 connections) — `tools/make_stcpu_rom.py`
 - **build()** (5 connections) — `tools/make_stcpu_snd.py`
-- **analyse()** (5 connections) — `tools/run_gstmcu_bench.py`
-- **make_screen()** (5 connections) — `tools/run_gstmcu_bench.py`
 - **.run_case()** (4 connections) — `tools/test_stcpu_driver.py`
-- **w()** (3 connections) — `tools/make_rtl_screen.py`
-- **build()** (3 connections) — `tools/run_gstmcu_bench.py`
-- **falling()** (3 connections) — `tools/run_gstmcu_bench.py`
-- **physical()** (3 connections) — `tools/run_gstmcu_bench.py`
-- *... and 25 more nodes in this community*
+- **dma_steps()** (3 connections) — `tools/run_stcpu_bench.py`
+- **done_dbra()** (2 connections) — `tools/make_stcpu_rom.py`
+- **lea_a0()** (2 connections) — `tools/make_stcpu_rom.py`
+- **.addr()** (2 connections) — `tools/make_stcpu_rom.py`
+- **.b8()** (2 connections) — `tools/make_stcpu_rom.py`
+- **.l()** (2 connections) — `tools/make_stcpu_rom.py`
+- **.w()** (2 connections) — `tools/make_stcpu_rom.py`
+- **tables()** (2 connections) — `tools/run_stcpu_bench.py`
+- **.setUp()** (2 connections) — `tools/test_stcpu_driver.py`
+- **.test_bad_arguments()** (2 connections) — `tools/test_stcpu_driver.py`
+- **.test_halted_cpu()** (2 connections) — `tools/test_stcpu_driver.py`
+- **.test_short_rom()** (2 connections) — `tools/test_stcpu_driver.py`
+- **.done()** (1 connections) — `tools/make_stcpu_rom.py`
+- **.__init__()** (1 connections) — `tools/make_stcpu_rom.py`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 100](Community_100.md) (23 shared connections)
-- [Community 3](Community_3.md) (11 shared connections)
-- [Community 151](Community_151.md) (5 shared connections)
-- [Community 173](Community_173.md) (3 shared connections)
+- [Community 18](Community_18.md) (19 shared connections)
+- [Community 3](Community_3.md) (10 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
 - [Community 26](Community_26.md) (2 shared connections)
-- [Community 207](Community_207.md) (2 shared connections)
-- [Community 582](Community_582.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_rtl_screen.py`
-- `tools/make_stcpu_raster.py`
 - `tools/make_stcpu_rom.py`
 - `tools/make_stcpu_snd.py`
-- `tools/run_gstmcu_bench.py`
-- `tools/run_vbl_entry_probe.py`
+- `tools/run_stcpu_bench.py`
 - `tools/test_stcpu_driver.py`
 
 ## Audit Trail
 
-- EXTRACTED: 131 (98%)
+- EXTRACTED: 79 (98%)
 - INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 

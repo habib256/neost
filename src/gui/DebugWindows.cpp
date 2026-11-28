@@ -404,7 +404,7 @@ void drawDebugger(App& A, Machine& machine) {
 namespace {
 struct BitmapExplorerState {
     int  addr    = 0;           // adresse de départ (24 bits)
-    int  planes  = 4;           // 1, 2 ou 4
+    int  planes  = 4;           // 1, 2, 4 ou 8
     int  stride  = 160;         // largeur d'une ligne en octets
     int  height  = 200;         // lignes affichées
     int  zoom    = 2;
@@ -429,11 +429,19 @@ void drawBitmapExplorer(App& A, Machine& machine) {
     if (ImGui::IsItemHovered())
         ImGui::SetTooltip("Track the video base address, resolution and STE line width.\n"
                           "Shows the screen RAM - no border, fine scroll or raster.");
+    const bool tt = machine.machineType() == MachineType::Tt;
+    if (!tt && S.planes == 8) S.planes = 4;
     if (S.follow) {
+        const auto layout = neost::screenBitmapLayout(machine.bus, sh);
+        if (layout.planes == 0) {
+            ImGui::TextDisabled("Reserved TT video mode");
+            ImGui::End();
+            return;
+        }
         S.addr   = int(sh.videoBase & 0xFFFFFEu);
-        S.planes = sh.mode == Shifter::Mode::High ? 1 : sh.mode == Shifter::Mode::Medium ? 2 : 4;
-        S.stride = 160 + 2 * int(sh.lineWidth);
-        S.height = sh.mode == Shifter::Mode::High ? 400 : 200;
+        S.planes = layout.planes;
+        S.stride = layout.strideBytes;
+        S.height = layout.height;
     }
 
     // --- Géométrie -----------------------------------------------------------
@@ -450,6 +458,10 @@ void drawBitmapExplorer(App& A, Machine& machine) {
     if (ImGui::RadioButton("2 (medium)", S.planes == 2)) S.planes = 2;
     ImGui::SameLine();
     if (ImGui::RadioButton("4 (low)", S.planes == 4))    S.planes = 4;
+    if (tt) {
+        ImGui::SameLine();
+        if (ImGui::RadioButton("8 (TT low)", S.planes == 8)) S.planes = 8;
+    }
     ImGui::SetNextItemWidth(140.0f);
     ImGui::InputInt("Width (bytes)", &S.stride, 2 * S.planes, 16 * S.planes);
     if (ImGui::IsItemDeactivated()) ImGui::SetWindowFocus(nullptr);
@@ -493,14 +505,16 @@ void drawBitmapExplorer(App& A, Machine& machine) {
         uint8_t v = 0;
         if (machine.bus.peekMapped8(a, v)) { S.bytes[i] = v; S.valid[i] = 1; }
     }
-    uint32_t pal[16];
-    // Haute résolution = moniteur monochrome : un plan, polarité du registre 0 seule
-    // (cf. neost::bitmapPalette). Un plan en basse ou moyenne → registres 0 et 1.
-    const bool mono = (sh.mode == Shifter::Mode::High) && S.planes == 1;
-    neost::bitmapPalette(sh.palette.data(), S.planes, mono, S.palette == 1, pal);
+    uint32_t pal[256];
+    const unsigned ttResolution = (machine.bus.ttVideoMode() >> 8) & 7u;
+    if (S.palette == 1) neost::bitmapGrayPalette(S.planes, pal);
+    else if (tt) neost::ttBitmapPalette(machine.bus, ttResolution, S.planes, pal);
+    else neost::bitmapPalette(sh.palette.data(), S.planes, sh.mode == Shifter::Mode::High,
+                              false, pal);
+    const bool hold = S.follow && tt && ttResolution != 6 && (machine.bus.ttVideoMode() & 0x8000);
     S.argb.assign(std::size_t(w) * std::size_t(S.height), 0xFF000000u);
     // Trou du plan mémoire (banque vide, MMIO) : une teinte sombre distincte du noir.
-    neost::decodeBitmap(lay, S.bytes.data(), S.valid.data(), pal, 0xFF402040u, S.argb.data());
+    neost::decodeBitmap(lay, S.bytes.data(), S.valid.data(), pal, 0xFF402040u, S.argb.data(), hold);
 
     const uint32_t endAddr = (uint32_t(S.addr) + uint32_t(n) - 1u) & 0xFFFFFFu;
     ImGui::Text("$%06X-$%06X  %d x %d px", unsigned(S.addr), unsigned(endAddr), w, S.height);
@@ -511,12 +525,12 @@ void drawBitmapExplorer(App& A, Machine& machine) {
         const uint32_t c = pal[i];
         const ImVec4 col(float((c >> 16) & 0xFF) / 255.0f, float((c >> 8) & 0xFF) / 255.0f,
                          float(c & 0xFF) / 255.0f, 1.0f);
-        if (i) ImGui::SameLine(0.0f, 2.0f);
+        if (i % 16) ImGui::SameLine(0.0f, 2.0f);
         ImGui::PushID(i);
         ImGui::ColorButton("##pal", col, ImGuiColorEditFlags_NoTooltip | ImGuiColorEditFlags_NoBorder,
                            ImVec2(16.0f, 16.0f));
         if (ImGui::IsItemHovered())
-            ImGui::SetTooltip("Color %d = $%03X", i, unsigned(sh.palette[i]) & 0xFFFu);
+            ImGui::SetTooltip("Color %d = #%06X", i, unsigned(c & 0xFFFFFFu));
         ImGui::PopID();
     }
 

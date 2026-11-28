@@ -131,6 +131,13 @@ public:
     Cache(Moira &ref) : moira(ref) { }
     virtual ~Cache() = default;
 
+    // NeoST snapshot: transfer the emulated storage, not the reference to the CPU.
+    template<class Archive> void serializeStorage(Archive &ar) {
+        ar(data); ar(tags);
+        for (bool &entry : valid) ar(entry);
+        if (ar.loading()) refresh();
+    }
+
     // Selects a layout and invalidates all entries
     void reset(Layout layout);
 
@@ -264,6 +271,11 @@ public:
     void flush() override;
     void cacrDidChange(u32 value) override;
     void caarDidChange(u32 value) override;
+
+    template<class Archive> void serializeStorage(Archive &ar) {
+        Cache::serializeStorage(ar);
+        ar(latch.addr); ar(latch.data);
+    }
 
     // Forgets the longword that has been fetched last
     void flushLatch() { latch = { 0xffffffff, 0xffffffff }; }

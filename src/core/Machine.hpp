@@ -147,6 +147,7 @@ public:
     void reset() {
         abortParked_();   // une instruction garée (blit HOG) est coupée par le reset
         desktopLineA_ = 0;
+        if (machineType_ == MachineType::Falcon) bus.resetFalconIo();
         if (machineType_ == MachineType::Tt) {
             bus.resetTtIo();
             mfpTt.reset();
@@ -156,7 +157,7 @@ public:
         fdc.reset(/*cold=*/false); // FDC_Reset : commande/DMA en vol annulés
         blitter.reset();           // Blitter_Reset : blit en vol annulé, BUSY retombe
         ikbd.resetHw();            // IKBD_Reset (chaud) : SCI + modes aux défauts, $F1 différé
-        bus.megaSteReset(); cpu.setMegaSteSpeed(false); bus.fpu.reset(); bus.scu.reset(/*cold=*/false);
+        bus.megaSteReset(); cpu.setMegaSteSpeed(false); bus.fpu.reset(); bus.scu.reset(/*cold=*/false, machineType_ == MachineType::Tt);
         gemdos.reset();    // ferme les fichiers HD GEMDOS ouverts (no-op si inactif)
         scc.reset();       // SCC série (Mega STE) au repos
         midi.warmReset();  // ACIA MIDI : pas de broche de reset ([B] MC6850 p. 1), cf. MidiAcia::warmReset
@@ -182,9 +183,11 @@ public:
         abortParked_();
         desktopLineA_ = 0;
         bus.ram.assign(bus.ram.size(), 0);
+        if (machineType_ == MachineType::Falcon) bus.resetFalconIo();
         if (machineType_ == MachineType::Tt) {
             bus.ttRam.assign(bus.ttRam.size(), 0);
             bus.resetTtIo();
+            bus.ttRtc().powerOn();
             mfpTt.reset();
         }
         psg.reset(); dmasnd.reset(/*cold=*/true); mfp.reset();
@@ -192,7 +195,7 @@ public:
         fdc.reset(/*cold=*/true);
         blitter.reset(/*cold=*/true); // miroir MMIO brut effacé à la mise sous tension
         ikbd.resetHw();
-        bus.megaSteReset(); cpu.setMegaSteSpeed(false); bus.fpu.reset(); bus.scu.reset(/*cold=*/true);
+        bus.megaSteReset(); cpu.setMegaSteSpeed(false); bus.fpu.reset(); bus.scu.reset(/*cold=*/true, machineType_ == MachineType::Tt);
         gemdos.reset();    // ferme les fichiers HD GEMDOS ouverts (no-op si inactif)
         scc.reset();       // SCC série (Mega STE) au repos
         midi.reset();      // ACIA MIDI ([D] reset.c:111 @ f0736b24 ACIA_Reset + :124 Midi_Reset)
@@ -224,17 +227,26 @@ public:
         abortParked_();
         ramBytes = machineRamBytes(machine, ramBytes);
         bus.ram.assign(ramBytes, 0);
-        if (machineType_ == MachineType::Tt) mfpTt.reset(); // annule aussi ses échéances
+        if ((machineType_ == MachineType::Tt) != (machine == MachineType::Tt))
+            rtc.rebaseClock(machine == MachineType::Tt ? 0 : sched.liveNow());
+        if (machineType_ == MachineType::Tt) {
+            mfpTt.reset();
+            bus.ttRtc().disconnect();
+        }
         bus.mfpTt = machine == MachineType::Tt ? &mfpTt : nullptr;
         if (machine != MachineType::Tt) bus.ttRam.clear();
         if (machine == MachineType::Tt) {
             bus.ttRam.assign(bus.ttRam.size(), 0);
             bus.resetTtIo();
+            bus.ttRtc().powerOn();
         }
+        if (machine == MachineType::Falcon) bus.resetFalconIo();
         bus.machine     = machine;
         machineType_    = machine;
         mfp.setHasBlitter(machineHasBlitter(machine));   // GPIP3 : pull-up R4 sans blitter
         bus.scc         = (machine == MachineType::MegaSte || machine == MachineType::Tt) ? &scc : nullptr;
+        if (machine == MachineType::Tt) scc.setTtClock([this] { return mfpTt.timerCOutputDivider(); });
+        else scc.setTtClock({});
         glue.memConfig_ = memConfigForBytes(ramBytes);
         bus.megaSteReset();                // $FF8E21 → 0 (8 MHz, cache invalidé)
         cpu.setMegaSteSpeed(false);
@@ -333,6 +345,7 @@ public:
     // Empreinte de l'image ACSI de chaque cible (en-tête des états, v64).
     static constexpr std::size_t kAcsiTargets = 8;
     void acsiFingerprints(uint32_t out[kAcsiTargets]) const;
+    static constexpr std::size_t kStateHeaderSize = 22 + kSessionCfgSize + 4 * kAcsiTargets + 4;
     // Empreinte INDÉPENDANTE DU CŒUR CPU (porte d'échange, docs/CPU_SWAP_GATE.md) :
     // `machine` hache l'archive du save-state privée de son en-tête (version de format)
     // et de la section CPU ; `cpu` hache Cpu68k::archState(). FNV-1a 64 bits.
@@ -391,7 +404,7 @@ public:
     // Émulation disque dur GEMDOS (redirection vers un dossier hôte). Inactive tant
     // que le frontend n'a pas appelé gemdos.setDirectory(...) — cf. io/GemdosHd.hpp.
     GemdosHd  gemdos{bus, cpu};
-    Scc       scc;     // SCC série Z85C30 ($FF8C80) — Mega STE uniquement (cf. ctor/reconfigure)
+    Scc       scc;     // SCC série Z85C30 ($FF8C80) — Mega STE et TT (cf. ctor/reconfigure)
     // Carte réseau NE2000 sur le port cartouche (EtherNEC, extension NeoST,
     // INACTIVE par défaut). Le backend physique (NetBackend) est posé par le
     // frontend. Exclusive d'une cartouche montée (mêmes adresses $FA0000).

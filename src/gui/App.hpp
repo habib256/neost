@@ -303,6 +303,7 @@ struct App {
     // dans neost.cfg : « Starting without a TOS » au lancement suivant. applyConfig
     // revient sur eux quand la ROM voulue ne se charge pas.
     std::string hwRom, hwMachine, hwMem;
+    int hwTtRamMiB = 0;
     bool hwFpu = false;
     bool hwValid = false;                  // faux tant qu'aucune ROM n'a été chargée
     // Un chemin HORS de la fenêtre Configuration a changé cfg.rom/machine/mem (dépôt
@@ -429,7 +430,7 @@ bool fileExists(const std::string& p);
 // sans sa ROM. romUnloadableReason rend "" si oui, sinon le message à afficher.
 bool romLoadable(const std::string& resolvedPath, MachineType model = MachineType::St);
 std::string romUnloadableReason(const std::string& resolvedPath, MachineType model = MachineType::St);
-// « TT » / « Falcon » si ce fichier est un TOS de machine non émulée, sinon nullptr.
+// Famille ou format requis quand la ROM ne convient pas au profil demandé.
 const char* tosFileUnsupportedMachine(const std::string& resolvedPath, MachineType model = MachineType::St);
 // Le fichier a-t-il l'en-tête d'un TOS : BRA.S ($601E pour TOS 1.00, $602E ensuite)
 // puis une version plausible à l'offset 2 ? `size` reçoit la taille du fichier.

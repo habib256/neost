@@ -45,6 +45,7 @@ int Shifter::wakestate() { return glue::wakestate(); }
 // phases défavorables il tombait AVANT l'écriture 60 Hz@374 → tic à la position
 // par défaut (400) au lieu du DE réel (488) — 2 phases sur 5, mesuré vs oracle.
 int64_t Shifter::timerBFrameCycleForLine(int line, bool startOfLine) {
+    if (ttFrame_) return -1;
     const bool lineLen = lineLenAttrEnv();
     static const bool dbg = std::getenv("NEOST_TBGRID_DIAG") != nullptr;
     if (!lineLen || frameMode_ == Mode::High || glue_.syncWrites.empty()
@@ -70,6 +71,7 @@ int64_t Shifter::timerBFrameCycleForLine(int line, bool startOfLine) {
 // réel de la machine Glue compris — port de Video_TimerB_GetPosFromDE appliqué à
 // ShifterLines[n]. Hors trame à écritures freq/res : défaut global historique.
 int Shifter::timerBPosForLine(int line, bool startOfLine) {
+    if (ttFrame_) return timerBLinePos(startOfLine);
     if (frameMode_ != Mode::High && !glue_.syncWrites.empty()
         && line >= 0 && static_cast<std::size_t>(line) + 1 < glue_.lines.size()) {
         glue_.liveGlueCatchUp(line);
@@ -1905,7 +1907,7 @@ void Shifter::syncGlueFrame() {
     glue_.frame.mode     = static_cast<int>(frameMode_);
     glue_.frame.sync     = frameSync_;
     glue_.frame.startRes = frameStartRes_;
-    glue_.frame.geo      = geometry();
+    glue_.frame.geo      = geometryFor(frameMode_, frameSync_);
 }
 
 // Latch 336 px du STE vu par la ligne : celui capturé à son commit s'il existe, sinon le courant.

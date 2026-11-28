@@ -1,49 +1,39 @@
 # Community 253
 
-> 15 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **TosInfo** (15 connections) — `src/core/TosChoice.hpp`
-- **TosChoice.cpp** (9 connections) — `src/core/TosChoice.cpp`
-- **pickTosForMachine()** (6 connections) — `src/core/TosChoice.cpp`
-- **tosRunsMachine()** (6 connections) — `src/core/TosChoice.cpp`
-- **pickMachineForTos()** (5 connections) — `src/core/TosChoice.cpp`
-- **Terminal sobre ; la page ROM choisit le modèle (2026-11-13)** (4 connections) — `CHANGELOG.md`
-- **system_error** (4 connections)
-- **versionRank()** (3 connections) — `src/core/TosChoice.cpp`
-- **fadeStereo()** (2 connections) — `src/core/Pacing.hpp`
-- **size** (2 connections) — `src/core/TosChoice.hpp`
-- **size_t** (1 connections)
-- **country** (1 connections) — `src/core/TosChoice.hpp`
-- **emuTos** (1 connections) — `src/core/TosChoice.hpp`
-- **ntsc** (1 connections) — `src/core/TosChoice.hpp`
-- **ver** (1 connections) — `src/core/TosChoice.hpp`
+- **TtLan.cpp** (12 connections) — `src/headless/TtLan.cpp`
+- **TtLan** (8 connections) — `src/headless/TtLan.hpp`
+- **TtLan.hpp** (7 connections) — `src/headless/TtLan.hpp`
+- **.open()** (5 connections) — `src/headless/TtLan.hpp`
+- **.send()** (4 connections) — `src/headless/TtLan.hpp`
+- **Scc** (3 connections) — `src/headless/TtLan.hpp`
+- **.TtLan()** (3 connections) — `src/headless/TtLan.hpp`
+- **.poll()** (3 connections) — `src/headless/TtLan.hpp`
+- **endpoint()** (3 connections) — `src/headless/TtLan.cpp`
+- **sockaddr_in** (1 connections)
+- **SocketHandle** (1 connections)
+- **socket_** (1 connections) — `src/headless/TtLan.hpp`
 
 ## Relationships
 
-- [Community 248](Community_248.md) (5 shared connections)
+- [Community 4](Community_4.md) (5 shared connections)
 - [Community 102](Community_102.md) (4 shared connections)
-- [Community 449](Community_449.md) (4 shared connections)
-- [Community 325](Community_325.md) (3 shared connections)
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 203](Community_203.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 444](Community_444.md) (1 shared connections)
-- [Community 221](Community_221.md) (1 shared connections)
-- [Community 258](Community_258.md) (1 shared connections)
+- [Community 171](Community_171.md) (2 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 283](Community_283.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Pacing.hpp`
-- `src/core/TosChoice.cpp`
-- `src/core/TosChoice.hpp`
+- `src/headless/TtLan.cpp`
+- `src/headless/TtLan.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (79%)
-- INFERRED: 9 (21%)
+- EXTRACTED: 29 (91%)
+- INFERRED: 3 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

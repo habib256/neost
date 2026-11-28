@@ -1,6 +1,6 @@
 # main()
 
-> God node · 194 connections · `tests/selftest_logic.cpp`
+> God node · 196 connections · `tests/selftest_logic.cpp`
 
 **Community:** [Community 41](Community_41.md)
 
@@ -26,8 +26,8 @@
 - testConfigParser() `EXTRACTED`
 - testAcsiWriteDestination() `INFERRED`
 - testFdcSectorSizeSwitch() `INFERRED`
-- testIkbdMonitor() `INFERRED`
-- *…and 173 more `calls` connection(s) not listed (lowest-degree first to go)*
+- testTtSdlc() `INFERRED`
+- *…and 175 more `calls` connection(s) not listed (lowest-degree first to go)*
 
 ### contains
 - selftest_logic.cpp `EXTRACTED`

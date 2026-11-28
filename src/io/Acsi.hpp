@@ -36,6 +36,7 @@ public:
     // Monte une image disque sur la cible `target` (0-7). Ouvre en lecture/écriture
     // si possible, sinon lecture seule. Taille = multiple de 512. Renvoie true si OK.
     bool mount(int target, const std::string& path);
+    bool replaceImage(int target, std::string path); // garde le support si le nouveau est refusé
     void unmountAll();
 
     // --- Calque d'écriture (frontends à états fréquents : cœur libretro) ----------
@@ -51,7 +52,10 @@ public:
     // chemin : chaque joueur monte SA copie privée, sous un dossier qui lui est propre.
     // À poser avant le premier montage ; désactivé par défaut (GUI, headless : écriture
     // directe, empreinte au chemin, états inchangés).
-    void setWriteOverlay(bool on) { overlayMode_ = on; }
+    void setWriteOverlay(bool on, bool writeBack = true) {
+        overlayMode_ = on;
+        overlayWriteBack_ = writeBack;
+    }
     bool writeOverlay() const { return overlayMode_; }
     // Octets de secteurs dans les calques (borne de retro_serialize_size).
     std::size_t overlayBytes() const;
@@ -126,6 +130,7 @@ public:
     int      dataLen() const { return dataLen_; }      // octets à transférer (0 = aucun)
     bool     isWrite() const { return dmaWrite_; }     // true = RAM→disque, false = disque→RAM
     const uint8_t* readBuffer() const { return buf_.data(); }   // données disque→RAM
+    uint8_t* writeBuffer() { return buf_.data(); }                 // collecte SCSI RAM→disque
     // Abandon de la phase de données : le secteur attendu par un paquet 'USWr…'
     // ne viendra plus, donc on désarme aussi. Sans cela le drapeau survivait à
     // l'abandon et détournait la prochaine écriture (cf. Acsi::emulateCommand).
@@ -200,7 +205,9 @@ private:
     Dev devs_[MAX_DEVS];
 
     bool overlayMode_ = false;
+    bool overlayWriteBack_ = true;   // sans copie privée, calque éphémère du frontend
     void flushOverlay(Dev& d);
+    void unmountTarget(int target);
     void readBlocks(Dev& d, uint32_t lba, int count, uint8_t* out, bool& ok);
 
     // État du contrôleur (≈ SCSI_CTRLR).

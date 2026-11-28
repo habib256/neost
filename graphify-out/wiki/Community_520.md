@@ -1,26 +1,28 @@
 # Community 520
 
-> 3 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **scc_async_logic.cpp** (4 connections) — `tests/scc_async_logic.cpp`
-- **testSccAsync()** (3 connections) — `tests/scc_async_logic.cpp`
-- **main()** (2 connections) — `tests/scc_async_logic.cpp`
+- **Options** (6 connections) — `src/net/NatBackend.hpp`
+- **string** (2 connections)
+- **allowDomains** (1 connections) — `src/net/NatBackend.hpp`
+- **allowHostLoopback** (1 connections) — `src/net/NatBackend.hpp`
+- **forwards** (1 connections) — `src/net/NatBackend.hpp`
+- **restricted** (1 connections) — `src/net/NatBackend.hpp`
 
 ## Relationships
 
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/scc_async_logic.cpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (83%)
-- INFERRED: 1 (17%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

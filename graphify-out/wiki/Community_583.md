@@ -15,12 +15,10 @@
 
 ## Relationships
 
-- [Community 143](Community_143.md) (2 shared connections)
-- [Community 217](Community_217.md) (2 shared connections)
-- [Community 332](Community_332.md) (2 shared connections)
-- [Community 163](Community_163.md) (2 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
+- [Community 143](Community_143.md) (4 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 361](Community_361.md) (2 shared connections)
+- [Community 472](Community_472.md) (2 shared connections)
 
 ## Source Files
 

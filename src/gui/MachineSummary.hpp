@@ -20,6 +20,7 @@ namespace neost {
 inline std::string machineSummary(const Machine& m, const std::string& romPath) {
     const char* model = "ST";
     switch (m.machineType()) {
+    case MachineType::Falcon:  model = "Falcon030 (experimental)"; break;
     case MachineType::Tt:      model = "TT030 (experimental)"; break;
     case MachineType::St:      model = "ST"; break;
     case MachineType::MegaSt:  model = "Mega ST"; break;
@@ -28,7 +29,9 @@ inline std::string machineSummary(const Machine& m, const std::string& romPath) 
     }
     const std::size_t kb = m.bus.ram.size() / 1024;
     char ram[32];
-    if (kb % 1024 == 0) std::snprintf(ram, sizeof ram, "%zu MB", kb / 1024);
+    if (m.machineType() == MachineType::Tt)
+        std::snprintf(ram, sizeof ram, "%zu MB ST + %zu MB TT", kb / 1024, m.bus.ttRam.size() >> 20);
+    else if (kb % 1024 == 0) std::snprintf(ram, sizeof ram, "%zu MB", kb / 1024);
     else                std::snprintf(ram, sizeof ram, "%zu KB", kb);
     std::string tos = "no TOS";
     const auto& rom = m.bus.rom;
@@ -37,11 +40,13 @@ inline std::string machineSummary(const Machine& m, const std::string& romPath) 
         const bool emu = tosHeaderIsEmuTos(rom.data(), rom.size());
         // os_conf (mot à $1C) : bit 0 = PAL (même lecture que Machine::resolveQuartz).
         const bool pal = rom.size() > 0x1D && (rom[0x1D] & 1) != 0;
+        const char* standard = machineHas68030(m.machineType()) ? (pal ? "PAL ROM" : "NTSC ROM")
+                                                               : (pal ? "50 Hz" : "60 Hz");
         char t[96];
         if (emu) std::snprintf(t, sizeof t, "%s (EmuTOS, %s)", neost::log::baseName(romPath).c_str(),
-                               pal ? "50 Hz" : "60 Hz");
+                               standard);
         else     std::snprintf(t, sizeof t, "%s (TOS %X.%02X, %s)", neost::log::baseName(romPath).c_str(),
-                               ver >> 8, ver & 0xFF, pal ? "50 Hz" : "60 Hz");
+                               ver >> 8, ver & 0xFF, standard);
         tos = t;
     }
     return std::string("[NeoST] ") + model + " | " + ram + " | " + tos;

@@ -1,29 +1,37 @@
 # Community 447
 
-> 7 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **setMouseCaptured()** (5 connections) — `src/web/main_web.cpp`
-- **onKey()** (4 connections) — `src/web/main_web.cpp`
-- **onPointerLockChange()** (4 connections) — `src/web/main_web.cpp`
-- **onMouseButton()** (3 connections) — `src/web/main_web.cpp`
-- **GLFWwindow** (3 connections)
-- **EM_BOOL** (1 connections)
-- **EmscriptenPointerlockChangeEvent** (1 connections)
+- **ArchiveDisks.cpp** (20 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackFloppies()** (11 connections) — `src/util/ArchiveDisks.cpp`
+- **string** (9 connections)
+- **extOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **lowerOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **readAll()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackedFloppies()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **writeIfAbsent()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **isArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
+- **isFloppyArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
+- **macJunk()** (3 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackDirFor()** (2 connections) — `src/util/ArchiveDisks.cpp`
+- **path** (1 connections)
 
 ## Relationships
 
-- [Community 68](Community_68.md) (5 shared connections)
+- [Community 102](Community_102.md) (10 shared connections)
+- [Community 319](Community_319.md) (4 shared connections)
+- [Community 4](Community_4.md) (4 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `src/util/ArchiveDisks.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 42 (91%)
+- INFERRED: 4 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

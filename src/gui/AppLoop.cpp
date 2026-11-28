@@ -121,7 +121,8 @@ struct Frame {
     ConfigUi* cfgUi = nullptr;   // le `static ConfigUi` de prepareConfigUi (vit HORS de la trame)
     std::string reqMount, reqMountB; bool reqEject = false, reqEjectB = false;
     std::string reqMountCart; bool reqEjectCart = false;
-    std::string reqMountGemdos, reqMountAcsi; bool reqEjectGemdos = false, reqEjectAcsi = false;
+    std::string reqMountGemdos, reqMountAcsi, reqMountScsi;
+    bool reqEjectGemdos = false, reqEjectAcsi = false, reqEjectScsi = false;
     // Chrome du bureau : posés par une barre, lus par la suivante.
     bool  color = false;
     float menuH = 0.0f, toolPadY = 0.0f, toolH = 0.0f;
@@ -752,8 +753,11 @@ static void drawMenuBar(App& A, Frame& F) {
         }
         // Affichage : ce qui change la façon de REGARDER, pas la machine émulée.
         if (ImGui::BeginMenu(ICON_FA_DESKTOP " Display")) {
-            if (ImGui::MenuItem(ICON_FA_PALETTE " Color (low res)", nullptr,  color)) reqMonitor = 1;
-            if (ImGui::MenuItem(ICON_FA_ADJUST " Mono (high res)",     nullptr, !color)) reqMonitor = 0;
+            const bool tt = A.machine->machineType() == MachineType::Tt;
+            if (ImGui::MenuItem(tt ? ICON_FA_PALETTE " VGA (color)" : ICON_FA_PALETTE " Color (low res)",
+                                nullptr, color)) reqMonitor = 1;
+            if (ImGui::MenuItem(tt ? ICON_FA_ADJUST " ECL (TT high)" : ICON_FA_ADJUST " Mono (high res)",
+                                nullptr, !color)) reqMonitor = 0;
             ImGui::Separator();
             // Même cadrage adaptatif que la borne : l'écran cale sa zone de contenu
             // sur la hauteur disponible, les bordures inutilisées sortent du cadre,
@@ -953,11 +957,16 @@ static void drawStatusBar(App& A, Frame& F) {
         // orange ne vise que le 60 Hz (déchirement des démos européennes).
         std::snprintf(hzbuf, sizeof hzbuf, "%d Hz %s",
                       hz, hz == 60 ? "NTSC" : hz >= 70 ? "mono" : "PAL");
-        seg(hzbuf, kCfgRom, "Scan rate (set by the ROM)", hz == 60);
+        if (machine.machineType() == MachineType::Tt)
+            std::snprintf(hzbuf, sizeof hzbuf, "%d Hz %s", hz, machine.mfp.colorMonitor() ? "VGA" : "ECL");
+        seg(hzbuf, kCfgRom, "Scan rate", hz == 60 && !machineHas68030(machine.machineType()));
         seg("A: " + shortName(machine.fdc.mountedPath(0)), -1, "Floppy drive A");
         seg("B: " + shortName(machine.fdc.mountedPath(1)), -1, "Floppy drive B");
         // La barre ne relit pas les tables de partitions à chaque image.
         // La page Disques durs vérifie les chevauchements lorsqu’elle est ouverte.
+        const auto& scsiPath = machine.bus.ttScsi.mountedPath();
+        if (machine.machineType() == MachineType::Tt && !scsiPath.empty())
+            seg("SCSI: " + shortName(scsiPath), kCfgHd, "TT SCSI hard disk");
         if (machine.fdc.acsiActive()) {
             const std::string image = !cfg.acsi.empty() ? cfg.acsi : cfg.sd2;
             seg("ACSI: " + shortName(image), kCfgHd, "ACSI hard disk");
@@ -967,7 +976,7 @@ static void drawStatusBar(App& A, Frame& F) {
             seg((letters.empty() ? "GEMDOS (no free letters)" : letters) + " " + shortName(cfg.gemdos) + "/",
                 kCfgHd, "GEMDOS host folder");
         }
-        if (!machine.gemdos.active() && !machine.fdc.acsiActive())
+        if (!machine.gemdos.active() && !machine.fdc.acsiActive() && scsiPath.empty())
             seg("HD: —", kCfgHd, "Hard disks");
         char fps[32];
         std::snprintf(fps, sizeof fps, "%.1f fps", double(ImGui::GetIO().Framerate));
@@ -999,7 +1008,6 @@ static void syncConfigUi(App& A, Frame& F) {
     cfgUi.driveSoundAvail = driveSoundAvail;
     cfgUi.rewind = A.rewind.enabled();
     cfgUi.curGemdos = cfg.gemdos.empty() ? std::string() : A.resolvePath(cfg.gemdos);
-    cfgUi.curAcsi   = cfg.acsi.empty()   ? std::string() : A.resolvePath(cfg.acsi);
     cfgUi.curSd2    = cfg.sd2.empty()    ? std::string() : A.resolvePath(cfg.sd2);
     cfgUi.mt32Status = mt32.isOpen() ? (mt32.model() + " running") : mt32.lastError();
     cfgUi.gmStatus = gm.isOpen() ? (gm.soundFont() + " running") : gm.lastError();
@@ -1092,6 +1100,8 @@ static void consumeStorageRequests(App& A, Frame& F) {
     if (!cfgUi.reqMountCart.empty())   { reqMountCart   = cfgUi.reqMountCart;   cfgUi.reqMountCart.clear(); }
     if (!cfgUi.reqMountGemdos.empty()) { reqMountGemdos = cfgUi.reqMountGemdos; cfgUi.reqMountGemdos.clear(); }
     if (!cfgUi.reqMountAcsi.empty())   { reqMountAcsi   = cfgUi.reqMountAcsi;   cfgUi.reqMountAcsi.clear(); }
+    if (!cfgUi.reqMountScsi.empty()) F.reqMountScsi.swap(cfgUi.reqMountScsi);
+    if (cfgUi.reqEjectScsi) { F.reqEjectScsi = true; cfgUi.reqEjectScsi = false; }
     if (cfgUi.reqEjectCart)   { reqEjectCart   = true; cfgUi.reqEjectCart = false; }
     if (cfgUi.reqEjectGemdos) { reqEjectGemdos = true; cfgUi.reqEjectGemdos = false; }
     if (cfgUi.reqEjectAcsi)   { reqEjectAcsi   = true; cfgUi.reqEjectAcsi = false; }
@@ -1105,7 +1115,7 @@ static void consumeStorageRequests(App& A, Frame& F) {
         cfgUi.reqUltraSatan = -1;
     }
     if (!cfgUi.reqMountSd2.empty()) {
-        if (machine.fdc.mountAcsi(A.resolvePath(cfgUi.reqMountSd2), 1)) {
+        if (machine.fdc.replaceAcsiImage(A.resolvePath(cfgUi.reqMountSd2), 1)) {
             cfg.sd2 = cfgUi.reqMountSd2; saveConfig(A, exeDir, cfg, &machine);
             reqHardReset = true;
         } else {
@@ -1118,7 +1128,8 @@ static void consumeStorageRequests(App& A, Frame& F) {
         // Pas d'éjection d'une seule cible dans Acsi : on vide tout et on remonte
         // ce que la config garde (image ACSI du slot 1).
         machine.fdc.unmountAcsi();
-        if (!cfg.acsi.empty()) machine.fdc.mountAcsi(A.resolvePath(cfg.acsi));
+        if (!cfg.acsi.empty())
+            machine.fdc.replaceAcsiImage(A.resolvePath(cfg.acsi));
         A.usatanApply();
         saveConfig(A, exeDir, cfg, &machine);
         reqHardReset = true;
@@ -1401,6 +1412,7 @@ static void consumeApplyRequests(App& A, Frame& F) {
         } else {
             cfg.machine = cfgUi.pendMachine;
             cfg.mem     = cfgUi.pendMem;
+            cfg.ttRamMiB = cfgUi.pendTtRamMiB;
             cfg.fpu     = cfgUi.pendFpu;
             cfg.quartz  = cfgUi.pendQuartz;
             cfg.rom     = rom;
@@ -1502,7 +1514,7 @@ static void consumeProfileRequests(App& A, Frame& F) {
             if ((p.rom != cfg.rom || p.machine != cfg.machine) && !romLoadable(resolveData(p.rom, exeDir), parseMachine(p.machine))) {
                 note(tosFileUnsupportedMachine(resolveData(p.rom, exeDir), parseMachine(p.machine))
                          ? "Incompatible ROM" : "ROM", p.rom);
-                p.rom = cfg.rom; p.machine = cfg.machine; p.mem = cfg.mem; p.fpu = cfg.fpu;
+                p.rom = cfg.rom; p.machine = cfg.machine; p.mem = cfg.mem; p.ttRamMiB = cfg.ttRamMiB; p.fpu = cfg.fpu;
             }
             if (!p.cart.empty() && p.cart != cfg.cart && !fileExists(resolveData(p.cart, exeDir))) {
                 note("cartridge", p.cart);
@@ -1515,6 +1527,10 @@ static void consumeProfileRequests(App& A, Frame& F) {
             if (!p.acsi.empty() && p.acsi != cfg.acsi && !fileExists(A.resolvePath(p.acsi))) {
                 note("ACSI image", p.acsi);
                 p.acsi = cfg.acsi;
+            }
+            if (!p.scsi.empty() && p.scsi != cfg.scsi && !fileExists(A.resolvePath(p.scsi))) {
+                note("SCSI image", p.scsi);
+                p.scsi = cfg.scsi;
             }
             // Cartouche et HD GEMDOS s'excluent ($FA0000) : si l'un des deux a été gardé
             // de l'ancienne config, le HD GEMDOS prime, comme au démarrage (AppInit).
@@ -2150,7 +2166,8 @@ static void drawOverlays(App& A) {
             // choisi tournait en rond : on parle de la ROM.
             std::string why, advice;
             MissingHw missReq{};
-            const MachineType reqMdl = A.cfg.machine == "tt" ? MachineType::Tt
+            const MachineType reqMdl = A.cfg.machine == "falcon" ? MachineType::Falcon
+                                     : A.cfg.machine == "tt" ? MachineType::Tt
                                      : A.cfg.machine == "st"      ? MachineType::St
                                      : A.cfg.machine == "megast"  ? MachineType::MegaSt
                                      : A.cfg.machine == "megaste" ? MachineType::MegaSte
@@ -2240,7 +2257,8 @@ static void handleDrops(App& A, Frame& F) {
     std::string& reqMountB = F.reqMountB;
     std::string& reqMountCart = F.reqMountCart;
     std::string& reqMountGemdos = F.reqMountGemdos;
-    std::string& reqMountAcsi = F.reqMountAcsi;
+    const bool tt = machine.machineType() == MachineType::Tt;
+    auto& defaultDisk = tt ? F.reqMountScsi : F.reqMountAcsi;
     // --- Glisser-déposer : le TYPE du support décide de la destination ----
     // Un DOSSIER = lecteur GEMDOS (C:), une image disquette = lecteur A (la deuxième
     // = lecteur B), une image de disque dur = ACSI, un TOS = ROM, une petite image =
@@ -2276,7 +2294,9 @@ static void handleDrops(App& A, Frame& F) {
                 // déposées une à une — la 1re en A, la 2e en B (jeu à deux disques).
                 for (const std::string& f : archiveFloppies(A, d)) addFloppy(f);
             } else if (ext == ".hd" || ext == ".acsi" || ext == ".vhd" || ext == ".raw") {
-                reqMountAcsi = d;
+                (ext == ".acsi" ? F.reqMountAcsi : defaultDisk) = d;
+            } else if (ext == ".scsi" && tt) {
+                F.reqMountScsi = d;
             } else if (ext == ".stc") {
                 // Image de cartouche .STC (en-tête factice de 4 octets, cf. Bus::loadCart).
                 reqMountCart = d;
@@ -2311,7 +2331,7 @@ static void handleDrops(App& A, Frame& F) {
                 } else if (!ec && fsz <= 128u * 1024u) {
                     reqMountCart = d;
                 } else {
-                    reqMountAcsi = d;
+                    defaultDisk = d;
                 }
             } else {
                 A.stateMsg = "Dropped: unknown type (" +
@@ -2500,19 +2520,32 @@ static void consumeMediaRequests(App& A, Frame& F) {
         reqHardReset = true;
     }
     if (!reqMountAcsi.empty()) {
-        if (machine.fdc.mountAcsi(A.resolvePath(reqMountAcsi))) {
-            std::fprintf(stderr, "[main] ACSI : %d partition(s)\n",
-                         machine.fdc.acsiPartitionCount());
-            cfg.acsi = reqMountAcsi; saveConfig(A, exeDir, cfg, &machine);
+        if (machine.fdc.replaceAcsiImage(A.resolvePath(reqMountAcsi))) {
+            cfg.acsi = reqMountAcsi;
+            saveConfig(A, exeDir, cfg, &machine);
             reqHardReset = true;
         } else {
             A.stateMsg = "Unreadable ACSI image"; A.stateMsgFrames = 120;
         }
     }
     if (reqEjectAcsi) {
-        machine.fdc.unmountAcsi();          // vide TOUTES les cibles (slot 2 compris)
+        machine.fdc.unmountAcsi();
         cfg.acsi.clear(); saveConfig(A, exeDir, cfg, &machine);
-        A.usatanApply();                      // ré-attache l'UltraSatan + remonte le slot 2
+        A.usatanApply();
+        reqHardReset = true;
+    }
+    if (!F.reqMountScsi.empty() && machine.machineType() == MachineType::Tt) {
+        if (machine.bus.ttScsi.mount(A.resolvePath(F.reqMountScsi))) {
+            cfg.scsi = F.reqMountScsi;
+            saveConfig(A, exeDir, cfg, &machine);
+            reqHardReset = true;
+        } else {
+            A.stateMsg = "Unreadable SCSI image"; A.stateMsgFrames = 120;
+        }
+    }
+    if (F.reqEjectScsi) {
+        machine.bus.ttScsi.unmount();
+        cfg.scsi.clear(); saveConfig(A, exeDir, cfg, &machine);
         reqHardReset = true;
     }
 }

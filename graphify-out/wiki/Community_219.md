@@ -1,43 +1,48 @@
 # Community 219
 
-> 16 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **Guards** (41 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **isize** (8 connections)
-- **.setEnable()** (7 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.setEnableAll()** (4 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.toggle()** (4 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.disable()** (3 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.enable()** (3 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.isSet()** (3 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.disableAll()** (2 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.elements()** (2 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.enableAll()** (2 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.removeAll()** (2 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.setNeedsCheck()** (2 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **capacity** (1 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **count** (1 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **hit** (1 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **GlueView** (26 connections) — `src/core/Shifter.hpp`
+- **VideoCounter::read()** (2 connections) — `src/core/VideoCounter.cpp`
+- **.blankLines()** (1 connections) — `src/core/Shifter.hpp`
+- **.catchUp()** (1 connections) — `src/core/Shifter.hpp`
+- **.frame()** (1 connections) — `src/core/Shifter.hpp`
+- **.~GlueView()** (1 connections) — `src/core/Shifter.hpp`
+- **.hasSyncWrites()** (1 connections) — `src/core/Shifter.hpp`
+- **.lineBytes()** (1 connections) — `src/core/Shifter.hpp`
+- **.lineCount()** (1 connections) — `src/core/Shifter.hpp`
+- **.lineStart()** (1 connections) — `src/core/Shifter.hpp`
+- **.lineStartCount()** (1 connections) — `src/core/Shifter.hpp`
+- **.lineState()** (1 connections) — `src/core/Shifter.hpp`
+- **.lineWidthWords()** (1 connections) — `src/core/Shifter.hpp`
+- **.liveLine()** (1 connections) — `src/core/Shifter.hpp`
+- **.liveStartHBL()** (1 connections) — `src/core/Shifter.hpp`
+- **.scrollAdvance()** (1 connections) — `src/core/Shifter.hpp`
+- **.scrollPrefetch()** (1 connections) — `src/core/Shifter.hpp`
+- **.steBorder()** (1 connections) — `src/core/Shifter.hpp`
+- **.traceSyncWrites()** (1 connections) — `src/core/Shifter.hpp`
+- **.vdeEnd()** (1 connections) — `src/core/Shifter.hpp`
+- **.vdeStart()** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 121](Community_121.md) (10 shared connections)
-- [Community 291](Community_291.md) (9 shared connections)
-- [Community 287](Community_287.md) (8 shared connections)
-- [Community 134](Community_134.md) (5 shared connections)
-- [Community 492](Community_492.md) (1 shared connections)
-- [Community 444](Community_444.md) (1 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 270](Community_270.md) (2 shared connections)
+- [Community 328](Community_328.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraDebugger.h`
+- `src/core/Shifter.hpp`
+- `src/core/VideoCounter.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 58 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 24 (89%)
+- INFERRED: 3 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

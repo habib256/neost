@@ -11,11 +11,13 @@
 #include "core/Machine.hpp"
 #include "headless/Observe.hpp"
 
+#include <functional>
 #include <string>
 
 namespace neost::server {
 
 struct Options {
+    std::function<bool(int, const std::string&)> mountFloppy;
     observe::ProbeSet probes;        // sondes déclarées en ligne de commande
     // Réponse à « hello » : identityHead + « disk=… diskb=… » (médias montés À
     // L'INSTANT, insert/eject les changent) + identityTail.

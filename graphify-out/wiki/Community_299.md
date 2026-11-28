@@ -4,43 +4,38 @@
 
 ## Key Concepts
 
-- **FatImage** (18 connections) — `tests/selftest_logic.cpp`
-- **testFloppyCatalog()** (9 connections) — `tests/selftest_logic.cpp`
-- **.folder()** (5 connections) — `tests/selftest_logic.cpp`
-- **.pick()** (5 connections) — `tests/selftest_logic.cpp`
-- **.entry()** (4 connections) — `tests/selftest_logic.cpp`
-- **.fat()** (4 connections) — `tests/selftest_logic.cpp`
-- **.file()** (4 connections) — `tests/selftest_logic.cpp`
-- **.autoFolder()** (3 connections) — `tests/selftest_logic.cpp`
-- **.FatImage()** (3 connections) — `tests/selftest_logic.cpp`
-- **.bootable()** (2 connections) — `tests/selftest_logic.cpp`
-- **img** (1 connections) — `tests/selftest_logic.cpp`
-- **kData** (1 connections) — `tests/selftest_logic.cpp`
-- **kRoot** (1 connections) — `tests/selftest_logic.cpp`
-- **next** (1 connections) — `tests/selftest_logic.cpp`
-- **slot** (1 connections) — `tests/selftest_logic.cpp`
+- **DockLayout.cpp** (14 connections) — `src/gui/DockLayout.cpp`
+- **renderDockSpace()** (5 connections) — `src/gui/DockLayout.cpp`
+- **WinSettings_WriteAll()** (4 connections) — `src/gui/DockLayout.cpp`
+- **ImGuiContext** (4 connections)
+- **ImGuiSettingsHandler** (4 connections)
+- **DockLayout.hpp** (4 connections) — `src/gui/DockLayout.hpp`
+- **applyDockLayout()** (3 connections) — `src/gui/DockLayout.cpp`
+- **registerWindowSettings()** (3 connections) — `src/gui/DockLayout.cpp`
+- **WinSettings_ApplyAll()** (3 connections) — `src/gui/DockLayout.cpp`
+- **WinSettings_ReadLine()** (3 connections) — `src/gui/DockLayout.cpp`
+- **WinSettings_ReadOpen()** (3 connections) — `src/gui/DockLayout.cpp`
+- **App** (3 connections)
+- **imgui_internal** (3 connections)
+- **App** (1 connections) — `src/gui/DockLayout.hpp`
+- **ImGuiTextBuffer** (1 connections)
 
 ## Relationships
 
-- [Community 48](Community_48.md) (5 shared connections)
+- [Community 4](Community_4.md) (6 shared connections)
+- [Community 214](Community_214.md) (4 shared connections)
+- [Community 449](Community_449.md) (1 shared connections)
 - [Community 102](Community_102.md) (1 shared connections)
-- [Community 150](Community_150.md) (1 shared connections)
-- [Community 435](Community_435.md) (1 shared connections)
-- [Community 170](Community_170.md) (1 shared connections)
-- [Community 197](Community_197.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 145](Community_145.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 406](Community_406.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/selftest_logic.cpp`
+- `src/gui/DockLayout.cpp`
+- `src/gui/DockLayout.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (79%)
-- INFERRED: 8 (21%)
+- EXTRACTED: 32 (91%)
+- INFERRED: 3 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

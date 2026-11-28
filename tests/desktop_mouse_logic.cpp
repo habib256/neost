@@ -31,9 +31,20 @@ int testDesktopMouse() {
     for(int i=0;i<2;++i) { p.button(false,true,516,326); p.button(false,false,516,326); }
     eq("double clic conservé",p.clicks.size(),4);
     eq("premier appui",p.clicks[0].left,true); eq("premier relâchement",p.clicks[1].left,false);
-    {
-        auto m=std::make_unique<Machine>(1024u*1024u,CpuCore::Moira,MachineType::St);
+    for (const auto model : {MachineType::St, MachineType::Falcon}) {
+        auto m=std::make_unique<Machine>(1024u*1024u,CpuCore::Moira,model);
         auto& bus=m->bus;
+        if (model == MachineType::Falcon) {
+            // Mode du bureau VGA TOS 4.x, 640 × 480 à quatre plans.
+            bus.write16(0xFF8210,160);
+            bus.write16(0xFF82A8,0x3F);
+            bus.write16(0xFF82AA,0x3FF);
+            bus.write16(0xFF82C2,8);
+            bus.write16(0xFF8266,0);
+            m->shifter.renderFrame();
+            eq("largeur VIDEL",m->shifter.activeWidth(),640);
+            eq("hauteur VIDEL",m->shifter.activeHeight(),480);
+        }
         auto table=[&](uint32_t base) {
             const int width=m->shifter.activeWidth(), height=m->shifter.activeHeight();
             bus.write16(base-692,uint16_t(width-1)); bus.write16(base-690,uint16_t(height-1));

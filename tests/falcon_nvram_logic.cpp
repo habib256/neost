@@ -1,0 +1,83 @@
+#include "core/Bus.hpp"
+#include <cstdio>
+
+int testFalconNvram() {
+    Bus bus(1u << 20, MachineType::Falcon);
+    Rtc rtc;
+    bus.rtc = &rtc;
+    int64_t cycles = 0;
+    rtc.setClock([&] { return cycles; });
+    rtc.setSecondCycles(100);
+    rtc.setDateTime({59, 59, 23, 2, 31, 12, 44});
+
+    const auto read = [&](uint8_t index) {
+        bus.write8(0xFFFF8961, index);
+        return bus.read8(0xFFFF8963);
+    };
+    const auto write = [&](uint8_t index, uint8_t value) {
+        bus.write8(0xFF8961, index);
+        bus.write8(0xFF8963, value);
+    };
+    int failures = 0;
+    const auto check = [&](const char* label, int got, int expected) {
+        if (got != expected) {
+            ++failures;
+            std::printf("  FAIL Falcon NVRAM %s : %02x attendu %02x\n", label, got, expected);
+        }
+    };
+
+    uint8_t sum = 0;
+    for (uint8_t i = 14; i < 62; ++i) sum += read(i);
+    check("checksum", read(63), sum);
+    check("complément", read(62), uint8_t(~sum));
+    check("mode VGA", read(29), 0x1A);
+    write(13, 0);
+    check("pile", read(13), 0x80);
+    check("année depuis 1968", read(9), 56);
+    cycles += 100;
+    check("passage au nouvel an", read(9), 57);
+    check("mois", read(8), 1);
+    check("jour", read(7), 1);
+    check("jour de semaine", read(6), 4);
+    check("minuit", read(4), 0);
+    write(11, 0x80); // SET, BCD et 12 h
+    check("minuit BCD 12h", read(4), 0x12);
+    write(4, 0x91);
+    write(0, 0x58);
+    cycles += 2800;
+    check("heure gelée", read(4), 0x91);
+    check("secondes gelées", read(0), 0x58);
+    write(11, 6);    // reprise en binaire, 24 h
+    check("23 heures", read(4), 23);
+    cycles += 100;
+    check("reprise", read(0), 59);
+    write(14, 0x53);
+    write(15, 0xA1);
+    check("sélecteur relisible", bus.read8(0xFF8961), 15);
+    bus.resetFalconIo();
+    check("RAM après reset", read(14), 0x53);
+    check("octets indépendants", read(15), 0xA1);
+    check("checksum écrit par le logiciel", read(63), sum);
+    const auto image = bus.falconNvram().batteryImage();
+    FalconNvram restored;
+    check("image de pile complète", restored.loadBatteryImage(image), true);
+    restored.select(15);
+    check("octet persistant après relance", restored.read(nullptr), 0xA1);
+    auto invalid = image;
+    invalid.front() = 'f';
+    invalid.back() = '?';
+    check("image de pile malformée", restored.loadBatteryImage(invalid), false);
+    check("image de pile tronquée", restored.loadBatteryImage(image.substr(2)), false);
+    check("restauration atomique", restored.batteryImage() == image, true);
+    rtc.setSecondCycles(32768);
+    rtc.setDateTime({0, 0, 0, 0, 1, 1, 0});
+    check("UIP au départ", read(10), 0x20);
+    cycles += 32759;
+    check("UIP avant transfert", read(10), 0x20);
+    ++cycles;
+    check("UIP pendant transfert", read(10), 0xA0);
+    cycles += 8;
+    check("UIP après transfert", read(10), 0x20);
+    check("seconde transférée", read(0), 1);
+    return failures;
+}

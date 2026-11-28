@@ -379,3 +379,10 @@ différentes pour `0x80000000 / 0x8000` (banc `cpu_div_ram` : vert sous macOS, �
 sous Linux). Les valeurs absolues sont désormais calculées en non signé ; |−2³¹| >> 16 =
 `0x8000` ≥ `0x8000` → débordement, comme `getDivs68kCycles` d'Hatari.
 
+
+## Sauvegarde des caches du 68030
+
+`Moira/Cache/Cache.h` expose les mots, les étiquettes, les bits de validité
+et le dernier mot lu par le cache d’instructions. La restauration recalcule
+les indicateurs d’activation et de gel depuis CACR. Le TT garde
+ainsi le contenu vu par le processeur, même quand il diffère de la RAM.

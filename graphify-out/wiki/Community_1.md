@@ -1,10 +1,14 @@
 # Community 1
 
-> 163 nodes
+> 168 nodes
 
 ## Key Concepts
 
-- **App** (189 connections) — `src/gui/App.hpp`
+- **App** (190 connections) — `src/gui/App.hpp`
+- **.switchKioskMode()** (6 connections) — `src/gui/App.hpp`
+- **.usatanApply()** (3 connections) — `src/gui/App.hpp`
+- **.etherApply()** (3 connections) — `src/gui/App.hpp`
+- **.toggleFullscreen()** (3 connections) — `src/gui/App.hpp`
 - **Audio** (2 connections) — `src/gui/App.hpp`
 - **DriveSound** (2 connections) — `src/gui/App.hpp`
 - **GLFWwindow** (2 connections) — `src/gui/App.hpp`
@@ -25,21 +29,17 @@
 - **audioRate** (1 connections) — `src/gui/App.hpp`
 - **autoCartKey** (1 connections) — `src/gui/App.hpp`
 - **autoPortDev** (1 connections) — `src/gui/App.hpp`
-- **autoZoom** (1 connections) — `src/gui/App.hpp`
-- **browseDir** (1 connections) — `src/gui/App.hpp`
-- **browseSel** (1 connections) — `src/gui/App.hpp`
-- **browseShortcutLabels** (1 connections) — `src/gui/App.hpp`
-- *... and 138 more nodes in this community*
+- *... and 143 more nodes in this community*
 
 ## Relationships
 
-- [Community 4](Community_4.md) (19 shared connections)
-- [Community 449](Community_449.md) (4 shared connections)
-- [Community 99](Community_99.md) (3 shared connections)
-- [Community 333](Community_333.md) (2 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
+- [Community 4](Community_4.md) (22 shared connections)
+- [Community 449](Community_449.md) (7 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 99](Community_99.md) (2 shared connections)
+- [Community 160](Community_160.md) (1 shared connections)
 - [Community 21](Community_21.md) (1 shared connections)
-- [Community 286](Community_286.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 - [Community 90](Community_90.md) (1 shared connections)
 - [Community 43](Community_43.md) (1 shared connections)
 - [Community 129](Community_129.md) (1 shared connections)
@@ -52,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 204 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 210 (98%)
+- INFERRED: 5 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

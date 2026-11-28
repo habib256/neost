@@ -6,7 +6,7 @@
 
 - **Blitter** (44 connections) — `src/core/Blitter.hpp`
 - **Bus** (3 connections) — `src/core/Blitter.hpp`
-- **.notePreStartCpuAccess()** (2 connections) — `src/core/Blitter.hpp`
+- **.read8()** (2 connections) — `src/core/Blitter.hpp`
 - **.Blitter()** (2 connections) — `src/core/Blitter.hpp`
 - **.serialize()** (2 connections) — `src/core/Blitter.hpp`
 - **.setScheduler()** (2 connections) — `src/core/Blitter.hpp`
@@ -33,9 +33,10 @@
 
 ## Relationships
 
-- [Community 460](Community_460.md) (19 shared connections)
+- [Community 417](Community_417.md) (14 shared connections)
+- [Community 435](Community_435.md) (5 shared connections)
 - [Community 102](Community_102.md) (2 shared connections)
-- [Community 417](Community_417.md) (1 shared connections)
+- [Community 429](Community_429.md) (1 shared connections)
 
 ## Source Files
 

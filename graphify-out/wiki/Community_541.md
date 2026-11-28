@@ -1,28 +1,35 @@
 # Community 541
 
-> 6 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **retro_log_level** (7 connections) — `src/libretro/libretro.h`
-- **RETRO_LOG_DEBUG** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_LOG_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_LOG_ERROR** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_LOG_INFO** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_LOG_WARN** (1 connections) — `src/libretro/libretro.h`
+- **RuntimeOptions** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **PadA** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **Fire** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Space** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Up** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **driveSound** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **driveVolume** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **fastFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **framing** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **midiIn** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mouseSpeed** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mouseStick** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **padA** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
 - [Community 248](Community_248.md) (1 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 306](Community_306.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

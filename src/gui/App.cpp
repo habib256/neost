@@ -146,9 +146,9 @@ const char* tosFileUnsupportedMachine(const std::string& p, MachineType model) {
     if (!f) return nullptr;
     f.read(reinterpret_cast<char*>(h), sizeof h);
     const std::size_t got = static_cast<std::size_t>(f.gcount());
-    if (model == MachineType::Tt && (n != 512u * 1024u || got < 12 ||
+    if (machineHas68030(model) && (n != 512u * 1024u || got < 12 ||
         h[8] != 0 || h[9] != 0xE0 || h[10] != 0 || h[11] != 0))
-        return "512 KB TT ROM at $E00000";
+        return model == MachineType::Tt ? "512 KB TT ROM at $E00000" : "512 KB Falcon ROM at $E00000";
     return tosUnsupportedMachine(tosHeaderVersion(h, got), tosHeaderIsEmuTos(h, got),
                                  static_cast<std::size_t>(n), model);
 }
@@ -249,6 +249,10 @@ std::string pickTosForMachine(const std::string& machine,
 }
 
 void loadRtcFromConfig(Machine& m, const Config& c) {
+    if (!c.ttNvram.empty() && !m.bus.ttRtc().loadBatteryImage(c.ttNvram))
+        std::fprintf(stderr, "[config] Invalid tt_nvram image, keeping power-on defaults\n");
+    if (!c.falconNvram.empty() && !m.bus.falconNvram().loadBatteryImage(c.falconNvram))
+        std::fprintf(stderr, "[config] Invalid falcon_nvram image, keeping power-on defaults\n");
     Rtc::DateTime dt;
     if (!c.rtc.empty() && parseRtcConfig(c.rtc, dt)) {
         m.rtc.setDateTime(dt);
@@ -259,6 +263,10 @@ void loadRtcFromConfig(Machine& m, const Config& c) {
     }
 }
 void snapshotRtc(Machine& m, Config& c) {
+    if (m.machineType() == MachineType::Tt)
+        c.ttNvram = m.bus.ttRtc().batteryImage();
+    if (m.machineType() == MachineType::Falcon)
+        c.falconNvram = m.bus.falconNvram().batteryImage();
     const Rtc::DateTime dt = m.rtc.getDateTime();
     char buf[80];
     std::snprintf(buf, sizeof(buf), "%d,%d,%d,%d,%d,%d,%d",
@@ -347,7 +355,7 @@ void App::usatanApply() {
     if (!machine.ultraSatanEnabled()) machine.enableUltraSatan(0);
     if (!cfg.sd2.empty()) {
         const std::string want = A.resolvePath(cfg.sd2);
-        if (machine.fdc.acsiMountedPath(1) != want && !machine.fdc.mountAcsi(want, 1))
+        if (machine.fdc.acsiMountedPath(1) != want && !machine.fdc.replaceAcsiImage(want, 1))
             cfg.sd2.clear();               // image invalide → on ne la mémorise pas
     }
 }
@@ -724,7 +732,7 @@ void App::applyConfig() {
         if (A.stateMsg.empty()) A.stateMsg = "ROM not loadable: " + fs::path(badRom).filename().string();
         A.stateMsg += " - previous machine kept";
         A.stateMsgFrames = 300;
-        cfg.rom = A.hwRom; cfg.machine = A.hwMachine; cfg.mem = A.hwMem; cfg.fpu = A.hwFpu;
+        cfg.rom = A.hwRom; cfg.machine = A.hwMachine; cfg.mem = A.hwMem; cfg.ttRamMiB = A.hwTtRamMiB; cfg.fpu = A.hwFpu;
         saveConfig(A, exeDir, cfg, &machine);
         A.cfgUiResync = true;
     };
@@ -735,6 +743,10 @@ void App::applyConfig() {
     }
     // Abaisse la machine si le TOS ne la supporte pas (TOS <= 1.04 → ST), comme Hatari.
     MachineType machTypeR = Machine::adjustMachineForTos(parseMachine(cfg.machine), romP);
+    if (machine.machineType() == MachineType::Tt && machTypeR != MachineType::Tt)
+        cfg.ttNvram = machine.bus.ttRtc().batteryImage();
+    if (machine.machineType() == MachineType::Falcon && machTypeR != MachineType::Falcon)
+        cfg.falconNvram = machine.bus.falconNvram().batteryImage();
     // Horloges AVANT la reconfiguration, qui est un boot à froid : la phase MFP reste celle
     // de la session (0 dans le GUI), le quartz suit la config.
     machine.setClocks(quartzFromConfig(cfg.quartz, machTypeR, romP), machine.mfp.clockPhase64());
@@ -751,7 +763,9 @@ void App::applyConfig() {
         machine.reconfigure(parseRamBytes(cfg.mem), Cpu68k::parseCore(cfg.cpu), machTypeR);
         romOk = machine.loadTos(romP);
     }
+    if (machTypeR == MachineType::Tt) machine.setTtRamSize(std::size_t(cfg.ttRamMiB) << 20);
     if (romOk) {
+        A.hwTtRamMiB = cfg.ttRamMiB;
         A.hwRom = cfg.rom; A.hwMachine = cfg.machine; A.hwMem = cfg.mem; A.hwFpu = cfg.fpu;
         A.hwValid = true;
     } else {
@@ -795,14 +809,19 @@ void App::applyConfig() {
         A.cfgUiResync = true;
     }
     machine.gemdos.setWriteProtect(cfg.gemdosRo);   // un profil peut aussi la changer
-    if (cfg.acsi.empty())   machine.fdc.unmountAcsi();
+    if (cfg.acsi.empty()) machine.fdc.unmountAcsi();
     else {
-        // Remonter aussi quand la config désigne une AUTRE image : le seul test
-        // « déjà actif » laissait l'ancienne image montée alors que la barre de
-        // statut et neost.cfg affichaient la nouvelle (profil chargé).
-        const std::string want = A.resolvePath(cfg.acsi);
-        if (!machine.fdc.acsiActive() || machine.fdc.acsiMountedPath() != want)
-            machine.fdc.mountAcsi(want);
+        const auto want = A.resolvePath(cfg.acsi);
+        if (want != machine.fdc.acsiMountedPath() && !machine.fdc.replaceAcsiImage(want))
+            cfg.acsi = machine.fdc.acsiMountedPath();
+    }
+    if (machine.machineType() == MachineType::Tt) {
+        auto& scsi = machine.bus.ttScsi;
+        if (cfg.scsi.empty()) scsi.unmount();
+        else {
+            const auto want = A.resolvePath(cfg.scsi);
+            if (want != scsi.mountedPath() && !scsi.mount(want)) cfg.scsi = scsi.mountedPath();
+        }
     }
     A.usatanApply();                         // slot 2 + attache (unmountAcsi a tout vidé)
     machine.mfp.setColorMonitor(!cfg.mono);

@@ -171,6 +171,7 @@ void Shifter::endVideoLine() {
 // la RAM de fin de trame et l'artefact sprite y persistait). Le rattrapage de
 // renderLine/finishFrame reste en filet (CPU halté, bordure haute mi-trame).
 void Shifter::commitScanline(int line) {
+    if (ttFrame_) return;
     // Met la Glue LIVE à jour jusqu'à la ligne qui se termine AVANT d'évaluer
     // l'ancre : commitAnchor() consulte glue_.startHBL (fenêtre verticale réelle).
     if (frameMode_ != Mode::High && !glue_.syncWrites.empty())
@@ -220,12 +221,31 @@ bool Shifter::beamPos(int& line, int& lineCyc) const {
 // supposait 1 octet/cycle depuis le cycle 216 — faux en milieu de ligne, d'où l'échec
 // du test « T0 » des diagnostics qui relisent $FF8205/07/09 au cycle près.)
 uint32_t Shifter::videoCounter() {
+    if (bus_.machine == MachineType::Tt)
+        return ttFrame_ && beamClock_ ? ttVideoCounter(beamClock_()) : videoBase & kTtVideoAddrMask;
     if (!beamClock_) return videoBase & kVideoAddrMask; // pas d'horloge → base brute
     int64_t fc = beamClock_();                          // cycles dans la trame
     fc += kVideoCounterReadOffsetCyc;                   // datation lecture fidèle Hatari (fin d'accès − 8)
     // (NEOST_VC_OFF est déjà intégré à kVideoCounterReadOffsetCyc — ne pas l'ajouter
     // une 2ᵉ fois ici ; l'ancien double-ajout faussait les balayages de calibration.)
     return vc_.read(fc, *this, lineLenAttrEnv());
+}
+
+uint32_t Shifter::ttVideoCounter(int64_t fc) const {
+    const Geometry& g = ttGeometry_;
+    fc -= int64_t(g.dispStartLine) * g.cyclesPerLine;
+    if (fc < 0) return ttFrameBase_;
+    const int64_t line = fc / g.cyclesPerLine;
+    if (line >= g.displayLines)
+        return (ttFrameBase_ + g.displayLines * ttPitch_) & kTtVideoAddrMask;
+    const int cycle = static_cast<int>(fc % g.cyclesPerLine);
+    const int active = std::clamp(cycle, g.lineStartCycle, g.lineEndCycle) - g.lineStartCycle;
+    // [B] Atari TT030 Hardware Reference Manual §III.8.2 et V : lectures
+    // par blocs de 64 bits, les trois bits bas du compteur sont à zéro.
+    // [F] Répartition uniforme des créneaux de lecture dans le DE. La phase
+    // du premier accès et l'avance du FIFO demandent un relevé sur TT.
+    const int bytes = (active * ttPitch_ / (g.lineEndCycle - g.lineStartCycle)) & ~7;
+    return (ttFrameBase_ + static_cast<uint32_t>(line) * ttPitch_ + bytes) & kTtVideoAddrMask;
 }
 
 // Le calcul lui-même (A32, 2026-11-11) : il ne lit plus le Shifter que par la vue `glue`.
@@ -464,6 +484,7 @@ void Shifter::traceSyncWrites() const {
 // écrit à chaque ligne, bas de l'écran cassé au-delà de la 200e ligne).
 bool Shifter::beamLineActive(int line) {
     if (line < 0) return false;
+    if (ttFrame_) return liveLineDisplayed(line);
     if (frameMode_ == Mode::High || glue_.syncWrites.empty()) {
         const int la = line - glue_.liveStartHBL;
         return la >= 0 && la < geometry().displayLines;

@@ -1,14 +1,14 @@
 # Community 12
 
-> 99 nodes
+> 102 nodes
 
 ## Key Concepts
 
-- **Fdc** (210 connections) — `src/io/Fdc.hpp`
+- **Fdc** (214 connections) — `src/io/Fdc.hpp`
+- **string** (5 connections)
 - **.acsiReadOverlays()** (4 connections) — `src/io/Fdc.hpp`
 - **.Fdc()** (4 connections) — `src/io/Fdc.hpp`
 - **function** (4 connections)
-- **string** (4 connections)
 - **Bus** (3 connections) — `src/io/Fdc.hpp`
 - **Mfp** (3 connections) — `src/io/Fdc.hpp`
 - **YM2149** (3 connections) — `src/io/Fdc.hpp`
@@ -21,26 +21,25 @@
 - **.acsiWriteOverlays()** (2 connections) — `src/io/Fdc.hpp`
 - **.attachUltraSatan()** (2 connections) — `src/io/Fdc.hpp`
 - **.mountAcsi()** (2 connections) — `src/io/Fdc.hpp`
+- **.replaceAcsiImage()** (2 connections) — `src/io/Fdc.hpp`
 - **.setMediaRecreateFilter()** (2 connections) — `src/io/Fdc.hpp`
 - **.setScheduler()** (2 connections) — `src/io/Fdc.hpp`
 - **.setSoundSink()** (2 connections) — `src/io/Fdc.hpp`
+- **mediaResolver_** (2 connections) — `src/io/Fdc.hpp`
 - **Overlay** (2 connections)
 - **Scheduler** (2 connections)
 - **.acsiActive()** (1 connections) — `src/io/Fdc.hpp`
-- **.acsiAnyImage()** (1 connections) — `src/io/Fdc.hpp`
-- **.acsiImageFingerprint()** (1 connections) — `src/io/Fdc.hpp`
-- *... and 74 more nodes in this community*
+- *... and 77 more nodes in this community*
 
 ## Relationships
 
-- [Community 95](Community_95.md) (48 shared connections)
-- [Community 24](Community_24.md) (29 shared connections)
-- [Community 406](Community_406.md) (26 shared connections)
+- [Community 95](Community_95.md) (42 shared connections)
+- [Community 24](Community_24.md) (31 shared connections)
+- [Community 170](Community_170.md) (26 shared connections)
+- [Community 406](Community_406.md) (10 shared connections)
 - [Community 102](Community_102.md) (7 shared connections)
-- [Community 377](Community_377.md) (5 shared connections)
-- [Community 204](Community_204.md) (4 shared connections)
-- [Community 78](Community_78.md) (2 shared connections)
-- [Community 170](Community_170.md) (2 shared connections)
+- [Community 486](Community_486.md) (6 shared connections)
+- [Community 78](Community_78.md) (3 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
@@ -49,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 234 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 239 (100%)
+- INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

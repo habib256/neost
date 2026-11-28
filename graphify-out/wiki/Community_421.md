@@ -1,42 +1,30 @@
 # Community 421
 
-> 13 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **FramingLatch** (14 connections) — `src/core/Framing.hpp`
-- **L'image : zoom adaptatif et shaders** (5 connections) — `docs/LIBRETRO.md`
-- **Zoom adaptatif : ce que libretro permet** (4 connections) — `docs/LIBRETRO.md`
-- **stContentRegion()** (3 connections) — `src/core/Framing.cpp`
-- **.reset()** (1 connections) — `src/core/Framing.hpp`
-- **Shifter** (1 connections)
-- **latchBot** (1 connections) — `src/core/Framing.hpp`
-- **latchTop** (1 connections) — `src/core/Framing.hpp`
-- **latchWide** (1 connections) — `src/core/Framing.hpp`
-- **openStreak** (1 connections) — `src/core/Framing.hpp`
-- **overscanLatch** (1 connections) — `src/core/Framing.hpp`
-- **Le reste du métier, à hauteur de POM2** (1 connections) — `docs/LIBRETRO.md`
-- **Shaders : ce qu'un shader slang peut savoir** (1 connections) — `docs/LIBRETRO.md`
+- **testGemdosDriveMapping()** (5 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **Checks** (4 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **.equal()** (2 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **main()** (2 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **count** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **failures** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
 
 ## Relationships
 
-- [Community 160](Community_160.md) (4 shared connections)
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 248](Community_248.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
-- [Community 138](Community_138.md) (1 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/LIBRETRO.md`
-- `src/core/Framing.cpp`
-- `src/core/Framing.hpp`
+- `tests/gemdos_drive_mapping_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (65%)
-- INFERRED: 8 (35%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

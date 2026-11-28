@@ -1,33 +1,42 @@
 # Community 486
 
-> 5 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Log.cpp** (7 connections) — `src/util/Log.cpp`
-- **cstdarg** (5 connections)
-- **err()** (3 connections) — `src/util/Log.cpp`
-- **verr()** (3 connections) — `src/util/Log.cpp`
-- **va_list** (1 connections)
+- **.fifoPush()** (10 connections) — `src/io/Fdc.hpp`
+- **dmaAddressMask()** (9 connections) — `src/io/Fdc.cpp`
+- **.fifoPull()** (7 connections) — `src/io/Fdc.hpp`
+- **.mediaCopyBytes()** (6 connections) — `src/io/Fdc.hpp`
+- **FDC WD1772 et DMA** (5 connections) — `docs/MAME_DIVERGENCES.md`
+- **.billDmaCycles()** (4 connections) — `src/io/Fdc.hpp`
+- **.noteFifoFlush()** (4 connections) — `src/io/Fdc.hpp`
+- **.writeDmaAddressByte()** (4 connections) — `src/io/Fdc.hpp`
+- **dmaMaskAddressHigh()** (3 connections) — `src/io/Fdc.cpp`
+- **size_t** (3 connections)
 
 ## Relationships
 
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 391](Community_391.md) (1 shared connections)
+- [Community 95](Community_95.md) (9 shared connections)
+- [Community 12](Community_12.md) (6 shared connections)
+- [Community 170](Community_170.md) (5 shared connections)
+- [Community 24](Community_24.md) (4 shared connections)
 - [Community 160](Community_160.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 483](Community_483.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
+- [Community 406](Community_406.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Log.cpp`
+- `docs/MAME_DIVERGENCES.md`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 27 (64%)
+- INFERRED: 15 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

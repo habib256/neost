@@ -1,46 +1,41 @@
 # Community 288
 
-> 18 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
-- **main()** (8 connections) — `tools/run_glue_sweep.py`
-- **probe_vroom_intro_glue.py** (8 connections) — `tools/probe_vroom_intro_glue.py`
-- **main()** (7 connections) — `tools/probe_vroom_intro_glue.py`
-- **run_neost()** (5 connections) — `tools/run_glue_sweep.py`
-- **run_rtl()** (5 connections) — `tools/run_glue_sweep.py`
-- **one()** (4 connections) — `tools/run_glue_sweep.py`
-- **writes_of()** (4 connections) — `tools/run_glue_sweep.py`
-- **as_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
-- **logical_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
-- **line_pieces()** (3 connections) — `tools/run_glue_sweep.py`
-- **compare()** (2 connections) — `tools/run_glue_sweep.py`
-- **experiments()** (2 connections) — `tools/run_glue_sweep.py`
-- **rtl_plan_line()** (2 connections) — `tools/run_glue_sweep.py`
-- **Path** (1 connections)
-- **Sonde des deux séquences horizontales de l'intro Elite : NeoST et GSTMCU. Les…** (1 connections) — `tools/probe_vroom_intro_glue.py`
-- **Écritures en coordonnées de la GLUE : ligne, cycle, résolution ?, valeur.** (1 connections) — `tools/run_glue_sweep.py`
-- **Morceaux de DE (début, fin, octets) des deux lignes qui suivent, en cycles…** (1 connections) — `tools/run_glue_sweep.py`
+- **Server** (8 connections) — `tools/opendst_explore.py`
+- **main()** (8 connections) — `tools/opendst_explore.py`
+- **opendst_explore.py** (7 connections) — `tools/opendst_explore.py`
+- **build()** (5 connections) — `tools/make_blitter_programs.py`
+- **random** (5 connections)
+- **.cmd()** (4 connections) — `tools/opendst_explore.py`
+- **.fields()** (3 connections) — `tools/opendst_explore.py`
+- **.close()** (2 connections) — `tools/opendst_explore.py`
+- **.tail()** (2 connections) — `tools/opendst_explore.py`
+- **key_of()** (1 connections) — `tools/opendst_explore.py`
+- **score_of()** (1 connections) — `tools/opendst_explore.py`
+- **.__init__()** (1 connections) — `tools/opendst_explore.py`
+- **Le serveur NeoST au bout d'un tuyau : une commande, une réponse.** (1 connections) — `tools/opendst_explore.py`
+- **Réponse « frame=… screen=… ram=… nom=0x… » → dictionnaire.** (1 connections) — `tools/opendst_explore.py`
 
 ## Relationships
 
-- [Community 100](Community_100.md) (6 shared connections)
-- [Community 26](Community_26.md) (4 shared connections)
-- [Community 173](Community_173.md) (4 shared connections)
-- [Community 151](Community_151.md) (2 shared connections)
-- [Community 582](Community_582.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 18](Community_18.md) (4 shared connections)
+- [Community 73](Community_73.md) (3 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/probe_vroom_intro_glue.py`
-- `tools/run_glue_sweep.py`
+- `tools/make_blitter_programs.py`
+- `tools/opendst_explore.py`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 31 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -32,8 +32,14 @@ an ST, `etos256us.img` for an STE. Any Atari TOS image you own works too. With
 shipped with when you have it (PAL before NTSC), otherwise EmuTOS. A real TOS
 runs more games than EmuTOS: Stunt Car Racer, for one, needs it.
 
-The TOS also sets the video standard: a US TOS runs at 60 Hz, a European one at
+On the colour ST models, a US TOS starts at 60 Hz and a European one at
 50 Hz. Most ST games were written for 50 Hz.
+
+For the TT030, place TOS 3.06 or a compatible 512 KiB EmuTOS ROM in
+the same system folder and select **Atari TT030** under **Machine**.
+Select **Monochrome** for the 1280 × 960 ECL display. ST-RAM and TT-RAM
+are separate options. With 10 MiB of ST-RAM and 16 MiB of TT-RAM,
+TOS reports 26 MiB in total.
 
 ## Drive sounds
 
@@ -51,7 +57,7 @@ empty, and with run-ahead each step is heard once.
 | `.st`, `.msa`, `.dim`, `.stx` (Pasti), `.ipf` | Inserted in drive A. Other disks of the same game in the same folder (`Disk 1 of 3`, `_a`/`_b`) join a playlist. |
 | `.m3u` | A playlist, one disk per line; `disk.st|Label` names it. |
 | `.prg`, `.tos`, `.app`, `.gtp`, `.ttp` | Its folder becomes drive C:, and the program starts by itself. |
-| `.hd`, `.vhd` | A hard disk image on ACSI target 0, copied once to `saves/neost/harddisks/`. EmuTOS mounts its partitions by itself; an Atari TOS needs a driver on the disk. What programs write is kept in save states (rewind, run-ahead and netplay undo or share it) and reaches the copy when you close the content. |
+| `.hd`, `.vhd`, `.raw`, `.acsi`, `.scsi` | A raw sector image on target 0. TT uses SCSI by default. The other machines use ACSI. The extensions `.acsi` and `.scsi` select the bus explicitly, and `.scsi` selects a TT when the machine is automatic. Writes stay in save states and reach the private copy in `saves/neost/harddisks/` when you close the content. |
 | `.stc` | A cartridge. |
 | `.zip`, `.7z`, `.gz` | Unpacked once into `saves/neost/archives/`. Its own `.m3u`, else its floppies as a playlist, else its program (a zipped GEMDOS game) on C:. Files already unpacked are never overwritten, so game saves survive. |
 
@@ -59,7 +65,10 @@ IPF images need no extra library: NeoST has its own decoder.
 
 **Your disks are never written.** Each floppy is copied once to
 `saves/neost/disks/` in RetroArch's save directory, and the game saves there.
-Delete that copy to start afresh.
+Copies are grouped by the original image's name and contents, so two different
+images named `Disk 1.st` keep their own saves. To resume a modified copy from
+an earlier version, open that copy directly in RetroArch. Delete a private
+copy to start afresh from its original.
 
 ## What NeoST does for you
 

@@ -910,6 +910,10 @@ incrément et masque de l'adresse DMA ; court-circuit FIFO.
 
 ### Écarts voulus — ne pas réaligner
 
+- **WRITE(10) de zéro bloc** · [B] Sur un LBA valide, la cible termine avec
+  GOOD sans phase de données. Le banc TT vérifie le statut par le NCR5380 et
+  compare l'image après exécution. Hatari renvoie WRITEERR dans ce cas
+  (`hdc.c:592–603 @ 36a8acf0`). [Manuel SCSI Seagate, rév. B, § 8.56, note 6](https://www.seagate.com/support/disc/manuals/scsi/75789509b.pdf#page=332)
 - **Délai d'IRQ après le DMA** · conforme à l'oracle, non mesuré · 2026-10-18 —
   `Fdc::acsiDmaTransfer` (`Fdc.cpp:3570`) efface la source HDC puis programme
   `Scheduler::ACSI_IRQ` après 1 000 cycles CPU (`Fdc::onAcsiIrq`, `Fdc.cpp:3553`), comme
@@ -951,6 +955,27 @@ incrément et masque de l'adresse DMA ; court-circuit FIFO.
 —
 
 ---
+### SCSI du TT
+
+- **Résidu DMA SCSI** · voulu [B] · 2026-11-28 — les octets de fin qui ne
+  complètent pas le long restent lisibles dans le registre résiduel. Le pilote
+  les recopie depuis ce registre. Hatari `Ncr5380_DmaTransfer`
+  (`ncr5380.c:743-757 @ 36a8acf0`) écrit directement tout en RAM et reprend
+  l'alignement de l'adresse de départ pour calculer le résidu. NeoST
+  `TtScsi::runDma` utilise l'adresse finale. Sources [B] *Atari TT030 Computer
+  Field Service Manual*, C302483-001 rév. B, §2.2.7.1, et contrat invité dans
+  Linux v6.1, `drivers/scsi/atari_scsi.c::atari_scsi_fetch_restbytes`.
+  Garde fonctionnelle : `python3 tools/run_tt_scsi.py`, INQUIRY de 35 octets.
+- **Interruptions NCR et DMAC au second MFP** · voulu [B] · 2026-11-28 — la
+  cartouche Atari vérifie deux interruptions séparées après un DMA. Hatari
+  `ncr5380.c:1178-1223 @ 36a8acf0` expose la ligne NCR mais ne lève pas celle
+  du DMAC pour le compte zéro. NeoST `TtScsi::syncIrq` pilote les deux lignes.
+  Source [B] *Atari TT030 Computer Field Service Manual*, C302483-001 rév. B,
+  §3 « SCSI TEST (I) ». Garde fonctionnelle : `tools/run_tt_scsi.py` vérifie
+  les deux bits IPR et l'acquittement du NCR.
+
+---
+
 ## 5. Son (YM2149, DMA STE, Microwire/LMC1992) — `YM2149.cpp`, `DmaSound.cpp` ↔ `psg.c`, `sound.c`, `dmaSnd.c`
 
 **Concordant** : générateurs YM (tons, bruit LFSR 17 bits, enveloppes, mixeur, masques,

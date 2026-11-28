@@ -1,11 +1,10 @@
 # Community 128
 
-> 21 nodes
+> 20 nodes
 
 ## Key Concepts
 
 - **Tracer** (19 connections) — `src/core/Tracer.hpp`
-- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
 - **.open()** (4 connections) — `src/core/Tracer.hpp`
 - **.close()** (4 connections) — `src/core/Tracer.hpp`
 - **Cpu68k** (3 connections) — `src/core/Tracer.hpp`
@@ -28,19 +27,16 @@
 
 ## Relationships
 
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
+- [Community 4](Community_4.md) (6 shared connections)
 
 ## Source Files
 
-- `src/core/Tracer.cpp`
 - `src/core/Tracer.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 27 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---
