@@ -29,11 +29,6 @@
 // cycle d'instruction est indépendante du dispatch). VALIDÉ : EL remarche (jeu rendu),
 // étalons 19/0, différentiel 14/14. Le sync-driven reste accessible en OPT-IN pour A/B.
 
-// Choisit une machine compatible avec la ROM originale. Les adaptations de
-// TOS_CheckSysConfig d'Hatari visant TT/Falcon restent hors champ NeoST : ces
-// ROM (3.0x, 4.x, 2.07) ne basculent rien ici, Bus::loadTos les REFUSE avec un
-// message (tosUnsupportedMachine, MachineType.hpp) — on ne rétrograde pas un TOS
-// 68030 vers une machine qui ne peut pas l'exécuter.
 // [C] En-tête TOS, mot os_conf à l'offset $1C : bit 0 = 1 en PAL, 0 en NTSC (relu sur les
 //     ROM TOS 1.00-2.06 US, $0000, contre UK $0007 et FR $0005 ; EmuTOS us/fr idem). C'est
 //     la fréquence que la ROM programme au boot (CLAUDE.md : « us → 60 Hz »).
@@ -56,16 +51,9 @@ bool Machine::resolveQuartz(const std::string& spec, MachineType machine,
     return true;
 }
 
-MachineType Machine::adjustMachineForTos(MachineType requested, const std::string& romPath) {
+static MachineType adjustMachineForVersion(MachineType requested, uint16_t tosVer) {
     // Le profil 68030 est explicite. Le Bus vérifie la famille de ROM demandée.
     if (machineHas68030(requested)) return requested;
-    std::ifstream f(romPath, std::ios::binary);
-    if (!f) return requested;                 // introuvable → loadTos signalera l'erreur
-    uint8_t b[2] = {0, 0};
-    f.seekg(2);                               // version TOS : mot big-endian à l'offset 2
-    f.read(reinterpret_cast<char*>(b), 2);
-    if (f.gcount() != 2) return requested;    // fichier tronqué/illisible → loadTos signalera
-    const uint16_t tosVer = uint16_t((b[0] << 8) | b[1]);
     // TOS <= 1.04 (TOS 1.0x ; EmuTOS 192 Ko se présente en « Atari ST » 1.4) ne gère ni
     // le STE ni le Mega STE → Hatari bascule en mode ST. machineIsSte() = STE || Mega STE
     // (le Mega ST tourne nativement sous TOS 1.0x, donc PAS de bascule).
@@ -113,6 +101,16 @@ MachineType Machine::adjustMachineForTos(MachineType requested, const std::strin
         return MachineType::Ste;
     }
     return requested;
+}
+
+MachineType Machine::adjustMachineForTos(MachineType requested, const std::string& romPath) {
+    std::ifstream f(romPath, std::ios::binary);
+    if (!f) return requested;                 // introuvable → loadTos signalera l'erreur
+    uint8_t b[2] = {0, 0};
+    f.seekg(2);                               // version TOS : mot big-endian à l'offset 2
+    f.read(reinterpret_cast<char*>(b), 2);
+    if (f.gcount() != 2) return requested;    // fichier tronqué/illisible → loadTos signalera
+    return adjustMachineForVersion(requested, uint16_t((b[0] << 8) | b[1]));
 }
 
 namespace { // Décalage de la position d'IRQ HBL dans la ligne, relatif à cpl.
@@ -181,6 +179,7 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     }
     // Horloge RTC : cycle CPU ABSOLU exact, même au milieu d'une lecture MMIO.
     // L'horloge maîtresse est désormais le cœur (busClockNow), conduit par sync().
+    rtc.setFalconCalendar(machine == MachineType::Falcon);
     rtc.setClock([this] {
         // Le TT reçoit les tics du MC146818A. Le calendrier partagé ne
         // rattrape les cycles lui-même que pour les autres profils.
@@ -1715,9 +1714,31 @@ bool Machine::loadStateBody_(const uint8_t* data, std::size_t n) {
     return true;
 }
 
+bool Machine::closePrinterFile() {
+    if (!printerFile_) return true;
+    // Un fflush après un strobe a pu échouer même si la fermeture réussit.
+    const bool written = std::ferror(printerFile_) == 0;
+    const bool closed = std::fclose(printerFile_) == 0;
+    printerFile_ = nullptr;
+    return written && closed;
+}
+
+bool Machine::setPrinterFile(const std::string& path) {
+    if (path.empty()) return closePrinterFile();
+    std::FILE* next = std::fopen(path.c_str(), "ab");
+    if (!next) return false;
+    if (!closePrinterFile()) {
+        std::fclose(next);
+        return false;
+    }
+    printerFile_ = next;
+    return true;
+}
+
 bool Machine::switchTos(const std::string& path, MachineType requested) {
-    if (!loadTos(path)) return false;
-    const MachineType adj = adjustMachineForTos(requested, path);
+    // Vérifier contre la destination avant d'effacer la RAM ou de remplacer le profil.
+    if (!bus.loadTos(path, requested)) return false;
+    const MachineType adj = bus.rom.size() >= 4 ? adjustMachineForVersion(requested, bus.tosVersion) : requested;
     if (adj != machineType_) reconfigure(bus.ram.size(), cpu.core(), adj);
     return true;
 }
@@ -1840,16 +1861,25 @@ bool Machine::loadStateWithMedia(const uint8_t* data, std::size_t n, bool recrea
     }
     // Hors des dossiers que le frontend admet (setMediaRecreateFilter), rien n'est recréé :
     // le résolveur de restoreMedia cherche alors la disquette du même nom, ou refuse.
-    if (recreateMissing && (!fdc.recreateMediaIfAllowed(*a) || !fdc.recreateMediaIfAllowed(*b))) {
+    std::string created[2];
+    bool ok = true;
+    if (recreateMissing && (!fdc.recreateMediaIfAllowed(*a, &created[0])
+                            || !fdc.recreateMediaIfAllowed(*b, &created[1]))) {
         lastStateError_ = "Floppy image is gone and cannot be recreated";
-        return false;
+        ok = false;
     }
-    if (!fdc.restoreMedia(0, *a) || !fdc.restoreMedia(1, *b)) {
-        lastStateError_ = "Floppy image is gone";
+    if (ok) {
+        ok = fdc.restoreMediaPair(a.get(), b.get(), [&] { return loadStateBody_(st, len); });
+        if (!ok && lastStateError_.empty()) lastStateError_ = "Floppy image is gone";
+    }
+    if (!ok) {
+        std::error_code ec;
+        for (const auto& path : created)
+            if (!path.empty()) std::filesystem::remove(path, ec);
         return false;
     }
     if (version >= 3) fdc.acsiSetOverlays(std::move(overlays));
-    return loadStateBody_(st, len);
+    return true;
 }
 
 bool Machine::archHash(uint64_t& machine, uint64_t& cpuHash) {

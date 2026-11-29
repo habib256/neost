@@ -5,7 +5,7 @@
 ## Key Concepts
 
 - **Rig** (22 connections) — `tests/acsi_transfer_logic.cpp`
-- **testAcsiTransfer()** (11 connections) — `tests/acsi_transfer_logic.cpp`
+- **testAcsiTransfer()** (17 connections) — `tests/acsi_transfer_logic.cpp`
 - **.mode()** (5 connections) — `tests/acsi_transfer_logic.cpp`
 - **Checks** (4 connections) — `tests/acsi_transfer_logic.cpp`
 - **.prepare()** (4 connections) — `tests/acsi_transfer_logic.cpp`
@@ -33,7 +33,9 @@
 
 ## Relationships
 
-- [Community 102](Community_102.md) (4 shared connections)
+- [Community 122](Community_122.md) (5 shared connections)
+- [Community 452](Community_452.md) (4 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 - [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
@@ -42,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 42 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 42 (86%)
+- INFERRED: 7 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

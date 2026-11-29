@@ -35,6 +35,7 @@
 #include "io/Mfp.hpp"
 #include "core/YM2149.hpp"
 #include "core/StateArchive.hpp"
+#include "core/Symbols.hpp"
 #include "audio/MidiEndpoint.hpp"
 #include "audio/MidiInHost.hpp"
 #include "audio/GmSynth.hpp"
@@ -49,6 +50,8 @@
 #include "io/Fdc.hpp"
 #include "core/Pacing.hpp"
 #include "gui/NavRepeat.hpp"
+#include "gui/KioskMenu.hpp"
+#include "io/StJoyBits.hpp"
 
 #include <cmath>
 #include "util/MouseScale.hpp"
@@ -683,14 +686,17 @@ struct FatImage {
         const uint16_t w = uint16_t(0x1234 - sum);
         img[510] = uint8_t(w >> 8); img[511] = uint8_t(w);
     }
-    std::string pick(const std::string& hint = std::string()) const {
-        neost::FloppyCatalog cat;
+    bool catalog(neost::FloppyCatalog& cat) const {
         const auto rd = [this](int lsn, uint8_t* out) {
             if (std::size_t(lsn + 1) * 512 > img.size()) return false;
             std::memcpy(out, img.data() + std::size_t(lsn) * 512, 512);
             return true;
         };
-        if (!neost::readFloppyCatalog(rd, cat)) return "<no catalogue>";
+        return neost::readFloppyCatalog(rd, cat);
+    }
+    std::string pick(const std::string& hint = std::string()) const {
+        neost::FloppyCatalog cat;
+        if (!catalog(cat)) return "<no catalogue>";
         return neost::pickAutoStartProgram(cat, hint);
     }
 };
@@ -874,42 +880,85 @@ static void testArchiveDisks() {
 
     // 7z : la seule image, sous son sous-dossier ; le README n'est pas extrait.
     const std::string z7 = put("Game.7z", kTest7zLzma2, sizeof kTest7zLzma2);
-    const std::string dir7 = ar::unpackDirFor(z7, cache);
-    checkStr("dossier : nom et taille", fs::path(dir7).filename().string(),
-             "Game-" + std::to_string(sizeof kTest7zLzma2));
+    checkStr("avant extraction : pas de copie", ar::cachedUnpackDir(z7, cache), "");
     std::vector<std::string> disks;
     std::string err;
-    checkBool("7z : disquette extraite", ar::unpackFloppies(z7, dir7, disks, &err) && disks.size() == 1, true);
+    checkBool("7z : disquette extraite", ar::unpackFloppies(z7, cache, disks, &err) && disks.size() == 1, true);
+    const std::string dir7 = ar::cachedUnpackDir(z7, cache);
     if (disks.size() == 1) {
         checkStr("7z : chemin gardé", fs::path(disks[0]).lexically_relative(dir7).generic_string(), "GAME/GAME.ST");
         checkBool("7z : contenu", slurp(disks[0]).size() == 1000, true);
         checkBool("7z : README laissé dans l'archive", fs::exists(fs::path(dir7) / "GAME/README.TXT"), false);
         std::ofstream(disks[0], std::ios::binary) << "SAVED";       // le jeu a écrit sa disquette
         std::vector<std::string> again;
-        ar::unpackFloppies(z7, dir7, again);
+        ar::unpackFloppies(z7, cache, again);
         checkStr("7z : écriture du jeu gardée à la réouverture", slurp(disks[0]), "SAVED");
         checkBool("déjà extraites : relues sans l'archive", ar::unpackedFloppies(dir7) == disks, true);
+        // Sur un volume partagé, macOS peut ajouter un compagnon AppleDouble après l'extraction.
+        const fs::path game = fs::path(dir7) / "GAME";
+        std::ofstream(game / "._GAME.ST") << "AppleDouble";
+        fs::create_directories(game / "__MACOSX", ec);
+        std::ofstream(game / "__MACOSX" / "GAME.ST") << "metadata";
+        checkBool("cache : seule la disquette apparaît parmi les fichiers macOS",
+                  ar::unpackedFloppies(dir7) == disks, true);
     }
     // zip : le zip-slip « ../evil.st » est écarté, rien n'est écrit hors du dossier.
     const std::string zip = put("Disk.zip", kTestZip, sizeof kTestZip);
-    const std::string dirz = ar::unpackDirFor(zip, cache);
-    checkBool("zip : une disquette (zip-slip écarté)", ar::unpackFloppies(zip, dirz, disks) && disks.size() == 1
+    checkBool("zip : une disquette (zip-slip écarté)", ar::unpackFloppies(zip, cache, disks) && disks.size() == 1
               && fs::path(disks[0]).filename() == "DISK.ST", true);
     checkBool("zip : rien hors du dossier", fs::exists(fs::path(cache) / "evil.st"), false);
     // gzip : nom d'origine (FNAME), sinon le nom de l'archive moins « .gz ».
     const std::string gzn = put("whatever.gz", kTestGzNamed, sizeof kTestGzNamed);
-    checkBool("gzip à nom : game.st", ar::unpackFloppies(gzn, ar::unpackDirFor(gzn, cache), disks)
+    checkBool("gzip à nom : game.st", ar::unpackFloppies(gzn, cache, disks)
               && disks.size() == 1 && fs::path(disks[0]).filename() == "game.st", true);
     const std::string gz = put("demo.st.gz", kTestGz, sizeof kTestGz);
-    checkBool("gzip sans nom : demo.st", ar::unpackFloppies(gz, ar::unpackDirFor(gz, cache), disks)
+    checkBool("gzip sans nom : demo.st", ar::unpackFloppies(gz, cache, disks)
               && disks.size() == 1 && fs::path(disks[0]).filename() == "demo.st", true);
+    // Deux archives homonymes de même longueur, aux contenus distincts. Les
+    // sauvegardes doivent suivre leur source même si on remplace l'archive sur place.
+    fs::create_directories(base / "src/other", ec);
+    auto alternate = std::vector<uint8_t>(kTestGz, kTestGz + sizeof kTestGz);
+    ++alternate[4];   // MTIME du gzip ; sa disquette initiale reste identique.
+    const std::string other = put("other/demo.st.gz", alternate.data(), alternate.size());
+    const fs::path oldDir = fs::path(cache) / ("demo.st-" + std::to_string(sizeof kTestGz));
+    fs::create_directories(oldDir, ec);
+    const auto oldDisk = (oldDir / "demo.st").string();
+    std::ofstream(oldDisk, std::ios::binary) << "OLD SAVE";
+    if (ar::unpackFloppies(gz, cache, disks) && disks.size() == 1) {
+        const std::string saved = disks.front();
+        std::ofstream(saved, std::ios::binary) << "SAVE A";
+        checkStr("ancienne sauvegarde disponible par son chemin", slurp(oldDisk), "OLD SAVE");
+        checkBool("homonyme de même taille : cache A invisible à B", ar::cachedUnpackDir(other, cache).empty(), true);
+        checkBool("homonyme de même taille : B monte sa propre image",
+                  ar::unpackFloppies(other, cache, disks) && disks.size() == 1 &&
+                  disks.front() != saved && slurp(disks.front()) != "SAVE A", true);
+        const auto modified = fs::last_write_time(other);
+        put("other/demo.st.gz", kTestGz, sizeof kTestGz);
+        fs::last_write_time(other, modified);
+        checkStr("ludothèque : remplacement à date et taille conservées",
+                 ar::cachedUnpackDir(other, cache), ar::cachedUnpackDir(gz, cache));
+        checkBool("contenu original déplacé : A retrouve sa sauvegarde",
+                  ar::unpackFloppies(other, cache, disks) && disks.size() == 1 &&
+                  disks.front() == saved && slurp(disks.front()) == "SAVE A", true);
+    }
     const std::string notFloppy = put("notes.txt.gz", kTestGz, sizeof kTestGz);
-    checkBool("gzip d'autre chose : refusé", ar::unpackFloppies(notFloppy, ar::unpackDirFor(notFloppy, cache),
+    checkBool("gzip d'autre chose : refusé", ar::unpackFloppies(notFloppy, cache,
               disks, &err), false);
+    {
+        const fs::path lib = base / "games";
+        for (const char* dir : {"A", "B"}) {
+            fs::create_directories(lib / dir, ec);
+            std::ofstream(lib / dir / "Game.st") << dir;
+        }
+        const std::string mounted = (lib / "B" / "." / "Game.st").string();
+        const auto games = neost::scanDiskImages({lib.string(), (lib / "B" / ".").string()}, mounted);
+        checkBool("borne : dossiers recouvrants, deux disquettes distinctes", games.size() == 2, true);
+        checkBool("borne : disque monté sélectionné parmi les homonymes", !games.empty() && games[0] == mounted, true);
+    }
     const std::string junk = put("junk.st.zip", kTestGz, sizeof kTestGz);   // un gzip nommé .zip
     checkBool("contenu reconnu à la signature, pas à l'extension",
-              ar::unpackFloppies(junk, ar::unpackDirFor(junk, cache), disks), true);
-    checkStr("archive absente : pas de dossier", ar::unpackDirFor((base / "nope.zip").string(), cache), "");
+              ar::unpackFloppies(junk, cache, disks), true);
+    checkStr("archive absente : pas de dossier", ar::cachedUnpackDir((base / "nope.zip").string(), cache), "");
     // Ludothèque de la borne (io/MediaScan) : l'archive, puis ses disquettes extraites.
     {
         const fs::path lib = base / "lib";
@@ -922,7 +971,7 @@ static void testArchiveDisks() {
                   neost::scanDiskImages({lib.string()}, "").empty(), true);
         std::vector<std::string> seen = neost::scanDiskImages({lib.string()}, "", cache2);
         checkBool("borne : archive listée avant extraction", seen.size() == 1 && seen[0] == arch, true);
-        ar::unpackFloppies(arch, ar::unpackDirFor(arch, cache2), disks);
+        ar::unpackFloppies(arch, cache2, disks);
         seen = neost::scanDiskImages({lib.string()}, "", cache2);
         checkBool("borne : puis sa disquette extraite", seen.size() == 1 && disks.size() == 1 && seen[0] == disks[0], true);
     }
@@ -946,6 +995,18 @@ static void testFloppyCatalog() {
       checkStr("rien à la racine : l'unique programme d'un dossier", f.pick(), "A:\\RICK_DAN\\RICKLOAD.PRG"); }
     { FatImage f; f.folder("ONE", "A"); f.folder("TWO", "B");
       checkStr("deux dossiers à programme : rien", f.pick(), ""); }
+    {
+        FatImage f;
+        f.folder("ONE", "GAME");
+        for (int n = 1; n < 16; ++n) f.folder(("DIR" + std::to_string(n)).c_str(), "INSTALL");
+        f.folder("LAST", "OTHER");
+        f.autoFolder("START");
+        neost::FloppyCatalog cat;
+        checkBool("lecture de la racine sur deux secteurs", f.catalog(cat), true);
+        checkInt("seize dossiers ordinaires conservés", int(cat.folders.size()), 16);
+        checkStr("AUTO en dix-huitième position", cat.autoFolder.size() == 1 ? cat.autoFolder[0].name : "", "START.PRG");
+        checkStr("dossiers au-delà du plafond : programme unique incertain", neost::pickAutoStartProgram(cat), "");
+    }
     { FatImage f; f.file("INSTALL", "PRG"); f.file("GAME", "TOS");
       checkStr("utilitaire écarté → le jeu", f.pick(), "A:\\GAME.TOS"); }
     { FatImage f; f.file("MENU", "PRG"); f.file("GHOST", "PRG");
@@ -955,6 +1016,27 @@ static void testFloppyCatalog() {
       checkStr("un .TTP attend des paramètres → rien", f.pick(), ""); }
     { FatImage f; f.img[0x0B] = 0; f.img[0x0C] = 1;   // 256 octets par secteur
       checkStr("BPB incohérent → pas de catalogue", f.pick(), "<no catalogue>"); }
+}
+
+static void testPrinterCapture() {
+    namespace fs = std::filesystem;
+    const fs::path file = fs::temp_directory_path() / "neost-selftest-printer.bin";
+    std::ofstream(file, std::ios::binary) << "A";
+    Machine machine;
+    checkBool("imprimante : ouvre un fichier existant", machine.setPrinterFile(file.string()), true);
+    checkBool("imprimante : autre destination refusée", machine.setPrinterFile((file / "absent").string()), false);
+    // Front de strobe avec 'B' sur le port parallèle après le refus.
+    machine.bus.write8(0xff8800, 15); machine.bus.write8(0xff8802, 'B');
+    machine.bus.write8(0xff8800, 14); machine.bus.write8(0xff8802, 0xff);
+    machine.bus.write8(0xff8802, 0xdf);
+    checkBool("imprimante : fermeture", machine.setPrinterFile(""), true);
+    {
+        std::ifstream in(file, std::ios::binary);
+        checkStr("imprimante : capture précédente poursuivie en ajout",
+                 std::string(std::istreambuf_iterator<char>(in), {}), "AB");
+    }
+    std::error_code ec;
+    fs::remove(file, ec);
 }
 
 static void testTosImageLoad() {
@@ -1027,6 +1109,20 @@ static void testTosImageLoad() {
               bus.loadTos(makeTos("t207.img", 256 * 1024, 0x0207, 0xE00000)), false);
     checkHex ("… la ROM précédente (2.06) reste en place", bus.tosVersion, 0x0206);
     checkInt ("… avec sa taille", long(bus.rom.size()), 256L * 1024);
+
+    {
+        Machine m(4u << 20, CpuCore::Moira, MachineType::St);
+        const auto falconRom = (dir / "t404.img").string();
+        checkBool("changement ST → Falcon avec sa ROM", m.switchTos(falconRom, MachineType::Falcon), true);
+        checkBool("profil Falcon actif", m.machineType() == MachineType::Falcon, true);
+        m.bus.ram[0x2000] = 0xA5;
+        checkBool("ROM Falcon refusée pour la destination TT", m.switchTos(falconRom, MachineType::Tt), false);
+        checkBool("refus : profil et ROM conservés", m.machineType() == MachineType::Falcon && m.bus.tosVersion == 0x0404, true);
+        checkHex("refus : RAM conservée", m.bus.ram[0x2000], 0xA5);
+        checkBool("changement Falcon → TT avec sa ROM", m.switchTos((dir / "t306.img").string(), MachineType::Tt), true);
+        checkBool("retour vers le ST avec sa ROM", m.switchTos((dir / "t104.img").string(), MachineType::St), true);
+        checkBool("profil et ROM ST actifs", m.machineType() == MachineType::St && m.bus.tosVersion == 0x0104, true);
+    }
 
     {
         Machine falcon(1u << 20, CpuCore::Moira, MachineType::Falcon);
@@ -1431,6 +1527,47 @@ static void testTosImageLoad() {
     fs::remove_all(dir, ec);
 }
 
+// [interne] Le routage du bureau peut réserver Alt droit au tir, ou transmettre
+// les deux Alt au ST. Seule la dernière touche physique transmise libère Alt.
+static void testStKeysHeld() {
+    neost::stkeys::HeldKeys<2> held;
+    constexpr int left = 0, right = 1;
+    constexpr uint8_t alt = 0x38;
+    checkBool("Alt gauche transmis", held.press(left, alt), true);
+    checkHex("relâcher le tir ne libère pas Alt gauche", held.release(right), 0);
+    checkHex("relâcher Alt gauche envoie son BREAK", held.release(left), alt);
+    checkBool("Alt droit transmis avant la bascule de mode", held.press(right, alt), true);
+    checkBool("Alt gauche également tenu, sans second MAKE", held.press(left, alt), false);
+    checkHex("Alt droit relâché après la bascule, Alt gauche reste tenu", held.release(right), 0);
+    checkHex("dernier Alt relâché", held.release(left), alt);
+    checkBool("Alt droit transmis seul", held.press(right, alt), true);
+    checkHex("BREAK même si le tir a pris la touche depuis le MAKE", held.release(right), alt);
+
+    // Android : la page clavier maintient Espace quatre trames. Son relâchement
+    // peut tomber pendant l'appui sur la barre physique, ou dans l'ordre inverse.
+    constexpr int clavier = 0, tactile = 1;
+    constexpr uint8_t espace = 0x39;
+    for (int premier : {clavier, tactile}) {
+        const int second = premier == clavier ? tactile : clavier;
+        checkBool("Android : premier Espace transmis", held.press(premier, espace), true);
+        checkBool("Android : second Espace tenu", held.press(second, espace), false);
+        checkHex("Android : fin de l'injection, barre physique tenue", held.release(tactile), 0);
+        checkHex("Android : dernier Espace relâché", held.release(clavier), espace);
+    }
+
+    neost::stkeys::DesktopKeyboard<128> bureau;
+    for (uint8_t sc : {0x1D, 0x39}) {  // Ctrl collant et Espace tenu à la souris
+        checkHex("bureau : appui physique", bureau.physical(sc, sc, true), sc);
+        checkHex("bureau : même touche sur la photo", bureau.onScreen(sc, true), 0);
+        checkHex("bureau : fermer la photo conserve la touche physique", bureau.onScreen(sc, false), 0);
+        checkHex("bureau : dernier relâchement physique", bureau.physical(sc, 0, false), sc);
+        checkHex("bureau : appui à la souris", bureau.onScreen(sc, true), sc);
+        checkHex("bureau : même touche physique", bureau.physical(sc, sc, true), 0);
+        checkHex("bureau : relâchement physique conserve la touche de la photo", bureau.physical(sc, 0, false), 0);
+        checkHex("bureau : dernier relâchement de la photo", bureau.onScreen(sc, false), sc);
+    }
+}
+
 // ---------------------------------------------------------------------------
 //  Clavier : tables SYMBOLIQUES par pays du TOS (gui/StKeysSymbolic).
 //  [D] Hatari src/sdl/keymap.c:265-420 et 963-1001 @ f0736b24. Jusqu'au
@@ -1817,8 +1954,12 @@ static void testConfigParser() {
                  profileFileName("../../x"), "x");
         checkStr("profil : points et espaces de tête/queue rognés",
                  profileFileName("  .mon profil.  "), "mon profil");
-        checkBool("profil : nom borné à 64 caractères",
+        checkBool("profil : nom borné à 64 octets",
                   profileFileName(std::string(200, 'a')).size() == 64, true);
+        const std::string prefix(62, 'a');
+        checkStr("profil : accent entier à la limite", profileFileName(prefix + "éx"), prefix + "é");
+        checkStr("profil : accent coupé et espace de bord retirés",
+                 profileFileName(prefix + " é"), prefix);
     }
     // L'horloge sérialisée doit se relire (sinon la date repart à zéro à chaque boot).
     {
@@ -2386,7 +2527,7 @@ static void testMidiHomonymes() {
         using neost::midi::learnUids;
         // openEndpoints() rend les points OUVERTS dans l'ordre de la config :
         // l'entrée 0 a été appariée au point « 111 », la 1 au point « 222 ».
-        const std::vector<Endpoint> open = {{"Piano 88", "111"}, {"Piano 88", "222"}};
+        const std::vector<neost::midi::OpenEndpoint> open = {{"Piano 88", "111", 0}, {"Piano 88", "222", 1}};
         std::vector<Wanted> cfgw = {{"Piano 88", ""}, {"Piano 88", ""}};
         checkBool("apprentissage : il a bien appris", learnUids(cfgw, open), true);
         checkBool("apprentissage : la 1re ligne prend le 1er point", cfgw[0].uid == "111", true);
@@ -2397,7 +2538,7 @@ static void testMidiHomonymes() {
     //      même si le point connu vient en premier dans la liste ouverte.
     {
         using neost::midi::learnUids;
-        const std::vector<Endpoint> open = {{"Piano 88", "111"}, {"Piano 88", "222"}};
+        const std::vector<neost::midi::OpenEndpoint> open = {{"Piano 88", "111", 0}, {"Piano 88", "222", 1}};
         std::vector<Wanted> cfgw = {{"Piano 88", "111"}, {"Piano 88", ""}};
         learnUids(cfgw, open);
         checkBool("apprentissage : l'uid déjà connu est réservé", cfgw[1].uid == "222", true);
@@ -2407,7 +2548,7 @@ static void testMidiHomonymes() {
     //      que ne rien apprendre.
     {
         using neost::midi::learnUids;
-        const std::vector<Endpoint> open = {{"Piano 88", "111"}};
+        const std::vector<neost::midi::OpenEndpoint> open = {{"Piano 88", "111", 0}};
         std::vector<Wanted> cfgw = {{"Piano 88", ""}, {"Piano 88", ""}};
         learnUids(cfgw, open);
         checkBool("apprentissage : un seul point, une seule ligne servie",
@@ -2450,22 +2591,30 @@ static void testMidiHomonymes() {
                   pick.size() == 2 && pick[0] == -1 && pick[1] == 0, true);
     }
 
-    // (7) GARDE de la reconnexion à 1 Hz : countMatchable dit ce qu'une re-tentative
-    //     OUVRIRAIT. Le bug chassé le 2026-08-30 : la garde comparait au CONFIGURÉ,
-    //     donc un appareil durablement absent déclenchait la re-tentative à chaque
-    //     seconde — or re-tenter ferme tout d'abord, ce qui paniquait (All Notes
-    //     Off) le synthé encore branché une fois par seconde.
+    // Entre deux scans, deux claviers homonymes peuvent échanger leur place :
+    // le nombre de connexions suffit à détecter un ajout, mais pas un échange.
     {
-        using neost::midi::countMatchable;
-        // Config : deux appareils. Branché : UN seul. Ouvert : ce seul-là (1).
-        const std::vector<Wanted> cfgw = {{"Piano 88", "111"}, {"Fantôme", "999"}};
-        const std::vector<Endpoint> plugged = {{"Piano 88", "111"}};
-        checkBool("garde 1 Hz : l'absent durable ne re-déclenche pas (1 ouvrable = 1 ouvert)",
-                  countMatchable(cfgw, plugged) == 1, true);
-        // Le Fantôme revient : 2 ouvrables ≠ 1 ouvert → la re-tentative se justifie.
-        const std::vector<Endpoint> back = {{"Piano 88", "111"}, {"Fantôme", "999"}};
-        checkBool("garde 1 Hz : le retour de l'appareil re-déclenche (2 ouvrables)",
-                  countMatchable(cfgw, back) == 2, true);
+        using neost::midi::OpenEndpoint;
+        using neost::midi::needsReconnect;
+        const std::vector<Wanted> want = {{"Piano 88", "111"}, {"Piano 88", "222"}};
+        const std::vector<OpenEndpoint> open = {{"Piano 88", "111", 0}};
+        checkBool("reconnexion : un appareil durablement absent", needsReconnect(want, {have[0]}, open), false);
+        checkBool("reconnexion : un second clavier revient", needsReconnect(want, have, open), true);
+        checkBool("reconnexion : remplacement entre deux scans", needsReconnect(want, {have[1]}, open), true);
+        checkBool("reconnexion : même point mais mauvaise ligne et canal",
+                  needsReconnect(want, {have[1]}, {{"Piano 88", "222", 0}}), true);
+        checkBool("reconnexion : renuméroter les ports conserve les connexions",
+                  needsReconnect(want, {have[1], have[0]}, {open[0], {"Piano 88", "222", 1}}), false);
+    }
+    {
+        std::vector<Wanted> want = {{"Piano 88", "ancien"}, {"Piano 88", ""}};
+        checkBool("apprentissage : un remplacement ne change pas la ligne absente",
+                  neost::midi::learnUids(want, {{"Piano 88", "333", 0}}), false);
+        checkBool("apprentissage : la ligne absente reste sans identifiant", want[1].uid.empty(), true);
+        want[0].uid.clear();
+        checkBool("apprentissage : si la première ouverture échoue, la seconde apprend son identifiant",
+                  neost::midi::learnUids(want, {{"Piano 88", "333", 1}}) &&
+                  want[0].uid.empty() && want[1].uid == "333", true);
     }
 
     // (8) LONGUEUR D'UN MESSAGE COURT — la table de vérité de winmm.
@@ -2756,6 +2905,31 @@ static void testMidiTimecode() {
     checkBool("mtc : Continue repart en Quarter Frames à 00:00:01:00",
               sortie.size() >= 2 && std::llabs(sortie.back().c - t1) <= 64 && sortie.back().b[0] == 0xF1
               && sortie.back().b[1] == 0x00, true);
+
+    // Arrêt entre deux doubles-croches. Le séquenceur se tait cinq secondes avant
+    // de reprendre : le premier Quarter Frame doit coder la position annoncée.
+    {
+        mtc::Generator pause(24000);
+        pause.setRate(24);
+        sortie.clear();
+        pause.observe(0xFA, 0, emit);
+        pause.observe(0xF8, 100, emit);
+        pause.observe(0xF8, 600, emit);   // 120 BPM : deux horloges par image
+        pause.observe(0xFC, 601, emit);
+        sortie.clear();
+        pause.observe(0xFB, 120100, emit);
+        pause.observe(0xF8, 120600, emit);
+        pause.advance(120600, emit);
+        checkBool("mtc : après une pause, Full Frame et Quarter Frame repartent à l'image 1",
+                  sortie.size() == 2 && sortie[0].b.size() == 10 && sortie[0].b[8] == 1
+                  && sortie[1].b == std::vector<uint8_t>{0xF1, 1} && sortie[1].c == 120600, true);
+        pause.observe(0xFC, 120601, emit);
+        pause.observe(0xF2, 120602, emit);
+        pause.observe(1, 120603, emit);
+        pause.observe(0, 120604, emit);
+        checkBool("mtc : le silence conserve le tempo du SPP (une double-croche = 3 images)",
+                  sortie.back().b.size() == 10 && sortie.back().b[7] == 0 && sortie.back().b[8] == 3, true);
+    }
 
     // (5) Coupé : rien ne sort, mais le transport est suivi.
     {
@@ -3749,6 +3923,12 @@ static void testNavRepeat() {
     checkBool("haut lâché : pas de front", m.tick(4, 30), false);
     checkBool("tout lâché", m.tick(0, 40), false);
     checkBool("rappui : front", m.tick(4, 50), true);
+    checkHex("clavier borne : L1/R1 gardent F5", kioskMoveKey(4, false, false, false, false), 4);
+    checkHex("clavier borne : flèche gauche vers F4", kioskMoveKey(4, false, false, true, false), 3);
+    checkHex("clavier borne : colonne rabattue sur la rangée courte", kioskMoveKey(17, false, true, false, false), 25);
+    checkHex("borne : inclinaison faible hors zone morte", stjoy::analogDirections(0.4f, -0.4f, 0.3f),
+             stjoy::RIGHT | stjoy::UP);
+    checkHex("borne : inclinaison à la limite", stjoy::analogDirections(0.4f, -0.4f, 0.4f), 0);
 }
 
 static void testPacing() {
@@ -4614,6 +4794,47 @@ static void testGmSynth() {
         }
         checkBool("silence après note off + release", energy(lr.data(), 0, 4800) < 1e-9, true);
     }
+    // Avec la pédale active, la panique et le CC121 doivent tous deux permettre
+    // de relâcher la prochaine note. L'orgue tient son niveau tant que la pédale reste basse.
+    for (bool panic : {false, true}) {
+        std::vector<float> lr(9600);
+        auto render = [&] {
+            std::fill(lr.begin(), lr.end(), 0.0f);
+            gm.render(lr.data(), 4800, 0, 960000);
+        };
+        for (int b : {0xC0, 16, 0xB0, 64, 127}) gm.byteAt(uint8_t(b), 0);
+        render();
+        if (panic) gm.panic();
+        else for (int b : {0xB0, 121, 0}) gm.byteAt(uint8_t(b), 0);
+        for (int b : {0x90, 60, 100}) gm.byteAt(uint8_t(b), 0);
+        render();
+        checkBool("note après reset des contrôleurs audible", energy(lr.data(), 0, 4800) > 0, true);
+        for (int b : {0x80, 60, 0}) gm.byteAt(uint8_t(b), 0);
+        for (int i = 0; i < 21; ++i) render();
+        checkBool(panic ? "panique relâche la pédale" : "CC121 relâche la pédale",
+                  energy(lr.data(), 0, 4800) < 1e-9, true);
+    }
+    // Même note, même banque : les contrôleurs transitoires doivent revenir
+    // à leur valeur de repos sans modifier les réglages du mixage ou du RPN.
+    auto attack = [&](std::initializer_list<int> setup) {
+        std::vector<float> lr(1600);
+        if (!gm.open("roms/gm", 48000)) {
+            ++g_fail;
+            return lr;
+        }
+        for (int b : setup) gm.byteAt(uint8_t(b), 0);
+        for (int b : {0x90, 60, 100}) gm.byteAt(uint8_t(b), 0);
+        gm.render(lr.data(), 800, 0, 160000);
+        return lr;
+    };
+    checkBool("CC121 recentre le pitch bend", attack({0xE0, 127, 127, 0xB0, 121, 0})
+              == attack({}), true);
+    checkBool("CC121 restaure l'expression et conserve volume/pan",
+              attack({0xB0, 7, 90, 10, 16, 11, 32, 43, 0, 121, 0})
+              == attack({0xB0, 7, 90, 10, 16}), true);
+    checkBool("CC121 conserve la plage du bend et désélectionne le RPN",
+              attack({0xB0, 101, 0, 100, 0, 6, 12, 121, 0, 6, 3, 0xE0, 127, 127})
+              == attack({0xB0, 101, 0, 100, 0, 6, 12, 0xE0, 127, 127}), true);
     gm.close();
     checkBool("close() : plus ouvert", gm.isOpen(), false);
 }
@@ -4679,6 +4900,7 @@ static void testJoyScript() {
     // Confort des scripts en fichier : blancs ignorés, « # » commente la ligne.
     checkMasks("blancs et sauts de ligne",     " R\tR\n R ", {0x08, 0x08, 0x08});
     checkMasks("commentaire # jusqu'au \\n",   "# feu\nF F", {0x80, 0x80});
+    checkMasks("commentaires CR, CRLF et fin de fichier", "R# un\rU# deux\r\nD# fin", {0x08, 0x01, 0x02});
     checkMasks("script vide",                  "", {});
 
     // Refus : un script fautif doit échouer AVANT le boot, pas se taire. L'ancien
@@ -4725,6 +4947,8 @@ static void testCompDisks() {
     checkInt("compdisks: nom exact sans casse ni extension", (name("disks/st/pp_001.msa") == "Pompey Pirates Disk 1") ? 1 : 0, 1);
     checkInt("compdisks: préfixe compatible (fuz ⊂ fuzcd)", (name("fuzcd077.msa") == "Fuzion Disk 77") ? 1 : 0, 1);
     checkInt("compdisks: nom d'équipe et numéro", (name("Automation 77.st") == "Automation Disk 77") ? 1 : 0, 1);
+    checkStr("compdisks: nom d'équipe distinct de l'abréviation du fichier",
+             name("Pompey Pirates Disk 1.st"), "Pompey Pirates Disk 1");
     checkInt("compdisks: numéro seul ne suffit pas", (name("xyz077.st") == "-") ? 1 : 0, 1);
     checkInt("compdisks: pas de numéro, pas d'entrée", (name("Rick Dangerous.st") == "-") ? 1 : 0, 1);
     checkInt("compdisks: échappements \\u et \\\" rendus", (c.find("mb12.st") && c.find("mb12.st")->games == "Caf\xc3\xa9 \"Q\"") ? 1 : 0, 1);
@@ -4735,6 +4959,11 @@ static void testCompDisks() {
     if (real.load("data/compdisks/CompDisks.json")) {
         checkInt("compdisks: catalogue réel, 4 515 entrées", (real.size() == 4515) ? 1 : 0, 1);
         checkInt("compdisks: fuzcd077 → Fuzion", (real.find("fuzcd077.msa") && real.find("fuzcd077.msa")->team == "Fuzion") ? 1 : 0, 1);
+        const auto* pompey = real.find("Pompey Pirates Disk 12.st");
+        checkStr("compdisks: le menu réel PP_012 par nom d'équipe", pompey ? pompey->name : "", "Pompey Pirates Disk 12");
+        const auto* fuzion = real.find("Fuzion Disk 8.st");
+        checkStr("compdisks: le 8 de l'équipe Fuzion & V8 n'est pas un numéro de disque",
+                 fuzion ? fuzion->name : "", "Fuzion Disk 8");
     }
 }
 
@@ -4932,7 +5161,82 @@ static void testBlitterAddressWrap() {
     }
 }
 
+static void testDebuggerSymbols() {
+    namespace fs = std::filesystem;
+    fs::path dir;
+    bool created = false;
+    for (int n = 0; n < 1000 && !created; ++n) {
+        dir = fs::temp_directory_path() / ("neost-symbols-" + std::to_string(n));
+        std::error_code ec;
+        created = fs::create_directory(dir, ec);
+        if (ec) break;
+    }
+    checkBool("symboles : répertoire temporaire", created, true);
+    if (!created) return;
+    const fs::path path = dir / "symbols";
+    SymbolTable table;
+    constexpr uint32_t ttMask = 0xFFFFFFFFu, ttBank = 0x01000000, programBase = ttBank + 0x1000;
+    uint32_t addr = 0, off = 0;
+    {
+        std::ofstream f(path);
+        f << "00000008 T low\n0x01000008 T high\n"
+             "100000001 T overflow\nfile.o: T archive\n";
+    }
+    checkBool("nm TT : chargement", table.load(path.string(), 0, ttMask), true);
+    checkInt("nm : seules les adresses hex entières comptent", table.count(), 2);
+    checkBool("nm TT : adresse 32 bits", table.lookup("HIGH", addr) && addr == ttBank + 8, true);
+    checkStr("nm TT : étiquette en ST-RAM", table.nameFor(8), "low");
+    checkStr("nm TT : étiquette en TT-RAM", table.nameFor(ttBank + 12, &off), "high");
+    checkHex("nm TT : décalage dans le symbole", off, 4);
+    checkBool("nm ST : alias du bus à 24 bits", table.load(path.string()) &&
+              table.lookup("HIGH", addr) && addr == 8, true);
+
+    // Exécutable de 8 octets de TEXT et 4 de DATA, suivi de 6 entrées DRI/GST.
+    // La première version reproduit les offsets de vlink, la seconde -tos-textbased.
+    auto writePrg = [&](bool textBased, bool incompleteName) {
+        std::vector<uint8_t> bytes(28 + 8 + 4, 0);
+        bytes[0] = 0x60; bytes[1] = 0x1a;
+        bytes[5] = 8; bytes[9] = 4; bytes[13] = 8;
+        auto entry = [&](const char* name, uint16_t type, uint32_t value) {
+            const size_t pos = bytes.size();
+            bytes.resize(pos + 14);
+            std::memcpy(bytes.data() + pos, name, std::strlen(name));
+            bytes[pos + 8] = uint8_t(type >> 8);
+            bytes[pos + 9] = uint8_t(type);
+            for (int i = 0; i < 4; ++i)
+                bytes[pos + 10 + i] = uint8_t(value >> (24 - 8 * i));
+        };
+        entry("buffer", 0x8400, textBased ? 10 : 2);
+        entry("workarea", 0x8100, textBased ? 16 : 4);
+        entry("constant", 0xC000, 0xF00D);
+        entry("reg", 0x9000, 3);
+        entry("function", 0x8248, 0);
+        if (!incompleteName) {
+            bytes.resize(bytes.size() + 14);
+            std::memcpy(bytes.data() + bytes.size() - 14, "_entry", 6);
+        }
+        bytes[17] = uint8_t(bytes.size() - (28 + 8 + 4));
+        std::ofstream f(path, std::ios::binary);
+        f.write(reinterpret_cast<const char*>(bytes.data()), bytes.size());
+    };
+    for (bool textBased : {false, true}) {
+        writePrg(textBased, false);
+        checkBool("DRI TT : chargement", table.load(path.string(), programBase, ttMask), true);
+        checkBool("DRI : DATA", table.lookup("buffer", addr) && addr == programBase + 10, true);
+        checkBool("DRI : BSS", table.lookup("workarea", addr) && addr == programBase + 16, true);
+        checkBool("DRI : symbole absolu", table.lookup("constant", addr) && addr == 0xF00D, true);
+        checkBool("DRI : registre ignoré", table.lookup("reg", addr), false);
+        checkStr("GST : nom long au début de TEXT", table.nameFor(programBase), "function_entry");
+    }
+    writePrg(false, true);
+    checkBool("GST : continuation manquante", table.load(path.string()), false);
+    checkStr("GST : échec conserve la table TT", table.nameFor(programBase), "function_entry");
+    fs::remove(path);
+    fs::remove(dir);
+}
+
 int main() {
+    testDebuggerSymbols();
     testCrc32Paths();
     testCompDisks();
     testDongleTable();
@@ -5113,12 +5417,14 @@ int main() {
     testMouseScale();
     testMissingHwHint();
     testTosImageLoad();
+    testPrinterCapture();
     testTosChoice();
     testFloppyCatalog();
     testArchives();
     testArchiveDisks();
     testAudioRefill();
     testConfigParser();
+    testStKeysHeld();
     testStKeysCountries();
     testRamDisplay();
     testBitmapView();

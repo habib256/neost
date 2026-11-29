@@ -69,6 +69,17 @@ int testAcsiTransfer() {
     const auto path=work/"disk.img";
     std::vector<uint8_t> image(2048,0xA5);FILE*f=std::fopen(path.string().c_str(),"wb");if(!f)return 1;
     const bool ok=std::fwrite(image.data(),1,image.size(),f)==image.size();std::fclose(f);if(!ok)return 1;
+    {
+        Acsi target;
+        c.expect("montage MODE SENSE", target.mount(0, path.string()), true);
+        for (int allocation : {4, 64}) {
+            target.selectTarget(0);
+            for (int byte : {0x1A, 0, 4, 0, allocation, 0}) target.feedByte(uint8_t(byte));
+            c.expect("MODE SENSE géométrie accepté", target.status(), 0);
+            c.expect("transfert borné par l'allocation", target.dataLen(), std::min(28, allocation));
+            c.expect("longueur disponible après le premier octet", target.readBuffer()[0], 27);
+        }
+    }
     for(bool write:{false,true}) {
         Rig r;c.expect("montage",r.fdc.mountAcsi(path.string()),true);
         r.prepare(write?0x0A:0x08,write);

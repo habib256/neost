@@ -7,7 +7,7 @@
 - **Atari TT030** (13 connections) — `docs/TT_BRINGUP.md`
 - **Affichage TT-medium et TT-low** (4 connections) — `docs/TT_BRINGUP.md`
 - **Carte mémoire et expiration du bus** (2 connections) — `docs/TT_BRINGUP.md`
-- **Trames SDLC sur le port LAN** (2 connections) — `docs/TT_BRINGUP.md`
+- **Disque SCSI** (2 connections) — `docs/TT_BRINGUP.md`
 - **Amorçage avec EmuTOS** (1 connections) — `docs/TT_BRINGUP.md`
 - **Balayage TT, moniteur et palette** (1 connections) — `docs/TT_BRINGUP.md`
 - **Bureau GEM en TT-low** (1 connections) — `docs/TT_BRINGUP.md`
@@ -23,9 +23,9 @@
 ## Relationships
 
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 464](Community_464.md) (1 shared connections)
-- [Community 315](Community_315.md) (1 shared connections)
+- [Community 333](Community_333.md) (1 shared connections)
 - [Community 286](Community_286.md) (1 shared connections)
+- [Community 22](Community_22.md) (1 shared connections)
 
 ## Source Files
 

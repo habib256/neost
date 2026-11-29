@@ -1,39 +1,30 @@
 # Community 477
 
-> 11 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Ext** (14 connections) — `src/io/Fpu.hpp`
-- **.genOp()** (13 connections) — `src/io/Fpu.hpp`
-- **.dToExt()** (5 connections) — `src/io/Fpu.hpp`
-- **.toE()** (5 connections) — `src/io/Fpu.hpp`
-- **.extToD()** (4 connections) — `src/io/Fpu.hpp`
-- **.toF()** (4 connections) — `src/io/Fpu.hpp`
-- **Le FPU arrondissait deux fois — et son banc de test ne voyait pas les tests qu'on lui ajoutait (2026-09-02)** (4 connections) — `CHANGELOG.md`
-- **.Ext()** (1 connections) — `src/io/Fpu.hpp`
-- **man** (1 connections) — `src/io/Fpu.hpp`
-- **pad_** (1 connections) — `src/io/Fpu.hpp`
-- **se** (1 connections) — `src/io/Fpu.hpp`
+- **1. MFP 68901 — `Mfp.cpp` ↔ `mfp.c`, `rs232.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — USART (`Mfp.cpp` ↔ `rs232.c`, MAME `mc68901.cpp`)** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 437](Community_437.md) (9 shared connections)
-- [Community 480](Community_480.md) (8 shared connections)
-- [Community 20](Community_20.md) (6 shared connections)
-- [Community 15](Community_15.md) (2 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 539](Community_539.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Fpu.hpp`
+- `docs/HATARI_DIVERGENCES.md`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (62%)
-- INFERRED: 15 (38%)
+- EXTRACTED: 6 (75%)
+- INFERRED: 2 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

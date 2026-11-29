@@ -511,7 +511,7 @@ static void runDueFrames(App& A) {
                     std::FILE* f = std::fopen(A.shotPath.c_str(), "wb");
                     bool ok = f != nullptr;
                     if (f) {
-                        std::fprintf(f, "P6\n%d %d\n255\n", w, h);
+                        ok = std::fprintf(f, "P6\n%d %d\n255\n", w, h) > 0;
                         for (int k = 0; k < w * h && ok; ++k) {
                             const uint32_t c = px[k];               // ARGB8888
                             const unsigned char rgb[3] = {
@@ -525,6 +525,7 @@ static void runDueFrames(App& A) {
                     std::fprintf(stderr, ok ? "[main] shot -> %s (%dx%d)\n"
                                             : "[main] FAILED shot %s (%dx%d)\n",
                                  A.shotPath.c_str(), w, h);
+                    if (!ok) A.captureFailed = true;
                 }
                 glfwSetWindowShouldClose(window, GLFW_TRUE);
             }
@@ -1013,8 +1014,8 @@ static void syncConfigUi(App& A, Frame& F) {
     cfgUi.gmStatus = gm.isOpen() ? (gm.soundFont() + " running") : gm.lastError();
     // (L'énumération et la reconnexion des appareils MIDI vivent dans pollMidiDevices,
     // appelée dans TOUS les modes — cf. là-bas.)
-    cfgUi.midiOutOpen   = midiOut.openDestinations();
-    cfgUi.midiInOpen    = midiIn.openNames();
+    cfgUi.midiOutOpen   = midiOut.openEndpoints();
+    cfgUi.midiInOpen    = midiIn.openEndpoints();
     cfgUi.midiInBytes   = midiIn.delivered();
     cfgUi.midiLateBytes = midiOut.lateBytes();
     // Anneau MIDI : état et preuve de vie (datagrammes reçus et perdus).
@@ -1065,17 +1066,15 @@ static void pollMidiDevices(App& A, Frame& F) {
             // appareils branchés en sortie, purge du tampon en entrée — et un
             // appareil configuré durablement absent rendait l'ancienne garde
             // vraie À CHAQUE SECONDE. Les notes tenues du synthé restant
-            // tombaient au rythme de la re-tentative (cf. countMatchable).
+            // tombaient au rythme de la re-tentative (cf. needsReconnect).
             const auto wanted = [](const auto& cfgList) {
                 std::vector<neost::midi::Wanted> w;
                 w.reserve(cfgList.size());
                 for (const auto& d : cfgList) w.push_back({d.name, d.uid});
                 return w;
             };
-            if (neost::midi::countMatchable(wanted(cfg.midiOutDevices), cfgUi.midiOutDevs)
-                    != midiOut.destinationCount()) A.midiOutApply();
-            if (neost::midi::countMatchable(wanted(cfg.midiInDevices), cfgUi.midiInDevs)
-                    != midiIn.deviceCount()) A.midiInApply();
+            if (neost::midi::needsReconnect(wanted(cfg.midiOutDevices), cfgUi.midiOutDevs, midiOut.openEndpoints())) A.midiOutApply();
+            if (neost::midi::needsReconnect(wanted(cfg.midiInDevices), cfgUi.midiInDevs, midiIn.openEndpoints())) A.midiInApply();
             // Un appareil qui vient d'être rebranché peut enfin livrer son
             // identifiant : on le retient, et on ne persiste que si on a appris.
             if (A.midiLearnUids()) saveConfig(A, exeDir, cfg, &machine);
@@ -1108,10 +1107,15 @@ static void consumeStorageRequests(App& A, Frame& F) {
     // UltraSatan : bascule + slot 2, appliqués ici (même discipline qu'EtherNEC :
     // le TOS ne sonde le bus ACSI qu'au boot → hard reset).
     if (cfgUi.reqUltraSatan >= 0) {
-        cfg.ultrasatan = (cfgUi.reqUltraSatan == 1);
+        const bool enable = cfgUi.reqUltraSatan == 1;
+        cfg.ultrasatan = enable;
         A.usatanApply();
-        saveConfig(A, exeDir, cfg, &machine);
-        reqHardReset = true;
+        if (machine.ultraSatanEnabled() == enable) {
+            saveConfig(A, exeDir, cfg, &machine);
+            reqHardReset = true;
+        } else {
+            A.stateMsg = "Could not save SD image"; A.stateMsgFrames = 120;
+        }
         cfgUi.reqUltraSatan = -1;
     }
     if (!cfgUi.reqMountSd2.empty()) {
@@ -1124,15 +1128,13 @@ static void consumeStorageRequests(App& A, Frame& F) {
         cfgUi.reqMountSd2.clear();
     }
     if (cfgUi.reqEjectSd2) {
-        cfg.sd2.clear();
-        // Pas d'éjection d'une seule cible dans Acsi : on vide tout et on remonte
-        // ce que la config garde (image ACSI du slot 1).
-        machine.fdc.unmountAcsi();
-        if (!cfg.acsi.empty())
-            machine.fdc.replaceAcsiImage(A.resolvePath(cfg.acsi));
-        A.usatanApply();
-        saveConfig(A, exeDir, cfg, &machine);
-        reqHardReset = true;
+        if (machine.fdc.unmountAcsi(1)) {
+            cfg.sd2.clear();
+            saveConfig(A, exeDir, cfg, &machine);
+            reqHardReset = true;
+        } else {
+            A.stateMsg = "Could not save SD image"; A.stateMsgFrames = 120;
+        }
         cfgUi.reqEjectSd2 = false;
     }
 }
@@ -1721,23 +1723,8 @@ static void kioskPageQuit(App& A, const KioskNav& nav) {
 // tourne derrière), (B) revient au menu.
 static void kioskPageKeys(App& A, const KioskNav& nav) {
     Machine& machine = *A.machine;
-    if (nav.step) {
-        int row = 0;
-        for (int r = 0; r < KIOSK_KEY_ROWN; ++r)
-            if (A.kioskKeySel >= KIOSK_KEY_ROWS[r][0] && A.kioskKeySel < KIOSK_KEY_ROWS[r][1]) row = r;
-        int col = A.kioskKeySel - KIOSK_KEY_ROWS[row][0];
-        if (nav.up || nav.down) {
-            row = (row + (nav.down ? 1 : -1) + KIOSK_KEY_ROWN) % KIOSK_KEY_ROWN;
-            const int len = KIOSK_KEY_ROWS[row][1] - KIOSK_KEY_ROWS[row][0];
-            if (col >= len) col = len - 1;
-        } else {   // gauche/droite : dans la rangée, avec butée
-            const int len = KIOSK_KEY_ROWS[row][1] - KIOSK_KEY_ROWS[row][0];
-            col += nav.right ? 1 : -1;
-            if (col < 0) col = 0;
-            if (col >= len) col = len - 1;
-        }
-        A.kioskKeySel = KIOSK_KEY_ROWS[row][0] + col;
-    }
+    if (nav.step)
+        A.kioskKeySel = kioskMoveKey(A.kioskKeySel, nav.up, nav.down, nav.left, nav.right);
     // On ne pose une nouvelle frappe QUE si la précédente a fini son
     // maintien (A.kioskInjectHold == 0) : sinon un 2ᵉ appui < 4 trames
     // écraserait A.kioskKeyRelease → le MAKE précédent n'aurait jamais
@@ -2010,23 +1997,6 @@ static void runKioskMenu(App& A, Frame& F) {
         }
         return false;
     };
-    // Zone morte de l'utilisateur (A.joyDeadzone) et non un seuil figé : un stick
-    // au repos décentré ne doit pas compter comme une direction tenue.
-    auto padAxis = [&](int axis) {
-        // Sur la page JOYSTICKS elle-même, toute manette peut bouger la sélection :
-        // sinon on ne pourrait pas RÉ-ACTIVER une manette qu'on vient de couper.
-        const bool anyPad = (A.kioskPage == KIOSK_PAGE_JOY);
-        for (int j = GLFW_JOYSTICK_1; j <= GLFW_JOYSTICK_LAST; ++j) {
-            GLFWgamepadstate gs;
-            if ((anyPad || navUsable(j)) && glfwJoystickPresent(j) && glfwGetGamepadState(j, &gs)) {
-                const float v = gs.axes[axis];
-                if (std::fabs(v) > A.joyDeadzone) return v;
-            }
-        }
-        return 0.0f;
-    };
-    auto padAxisY = [&]() { return padAxis(GLFW_GAMEPAD_AXIS_LEFT_Y); };
-    auto padAxisX = [&]() { return padAxis(GLFW_GAMEPAD_AXIS_LEFT_X); };
     // Ouvrir / fermer : START manette ou F9 clavier (front montant). La liste
     // est triée par PROXIMITÉ au disque courant → les phases B/C/D du jeu en
     // cours arrivent en tête, et la sélection démarre sur le disque monté.
@@ -2077,14 +2047,24 @@ static void runKioskMenu(App& A, Frame& F) {
 
         // Directions (D-pad / stick / flèches) avec répétition sur maintien,
         // partagées par toutes les pages (la liste n'utilise que haut/bas).
+        // Au-delà de la zone morte choisie, chaque manette émet ses directions.
+        // La page d'affectation doit également répondre aux manettes coupées.
+        uint8_t analog = 0;
+        for (int j = GLFW_JOYSTICK_1; j <= GLFW_JOYSTICK_LAST; ++j) {
+            if (!navUsable(j) && A.kioskPage != KIOSK_PAGE_JOY) continue;
+            GLFWgamepadstate gs;
+            if (glfwGetGamepadState(j, &gs))
+                analog |= stjoy::analogDirections(gs.axes[GLFW_GAMEPAD_AXIS_LEFT_X],
+                                                  gs.axes[GLFW_GAMEPAD_AXIS_LEFT_Y], A.joyDeadzone);
+        }
         const bool up    = padBtn(GLFW_GAMEPAD_BUTTON_DPAD_UP)    ||
-                           glfwGetKey(window, GLFW_KEY_UP)    == GLFW_PRESS || padAxisY() < -0.5f;
+                           glfwGetKey(window, GLFW_KEY_UP)    == GLFW_PRESS || (analog & stjoy::UP);
         const bool down  = padBtn(GLFW_GAMEPAD_BUTTON_DPAD_DOWN)  ||
-                           glfwGetKey(window, GLFW_KEY_DOWN)  == GLFW_PRESS || padAxisY() >  0.5f;
+                           glfwGetKey(window, GLFW_KEY_DOWN)  == GLFW_PRESS || (analog & stjoy::DOWN);
         const bool left  = padBtn(GLFW_GAMEPAD_BUTTON_DPAD_LEFT)  ||
-                           glfwGetKey(window, GLFW_KEY_LEFT)  == GLFW_PRESS || padAxisX() < -0.5f;
+                           glfwGetKey(window, GLFW_KEY_LEFT)  == GLFW_PRESS || (analog & stjoy::LEFT);
         const bool right = padBtn(GLFW_GAMEPAD_BUTTON_DPAD_RIGHT) ||
-                           glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS || padAxisX() >  0.5f;
+                           glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS || (analog & stjoy::RIGHT);
         // L1 / R1 (gâchettes hautes) ou Page↑/Page↓ : saut de PAGE dans la liste des
         // jeux (défilement rapide). Traités comme des directions (même répétition).
         const bool pgUp = padBtn(GLFW_GAMEPAD_BUTTON_LEFT_BUMPER)  ||
@@ -2529,10 +2509,12 @@ static void consumeMediaRequests(App& A, Frame& F) {
         }
     }
     if (reqEjectAcsi) {
-        machine.fdc.unmountAcsi();
-        cfg.acsi.clear(); saveConfig(A, exeDir, cfg, &machine);
-        A.usatanApply();
-        reqHardReset = true;
+        if (machine.fdc.unmountAcsi(0)) {
+            cfg.acsi.clear(); saveConfig(A, exeDir, cfg, &machine);
+            reqHardReset = true;
+        } else {
+            A.stateMsg = "Could not save ACSI image"; A.stateMsgFrames = 120;
+        }
     }
     if (!F.reqMountScsi.empty() && machine.machineType() == MachineType::Tt) {
         if (machine.bus.ttScsi.mount(A.resolvePath(F.reqMountScsi))) {
@@ -2544,9 +2526,12 @@ static void consumeMediaRequests(App& A, Frame& F) {
         }
     }
     if (F.reqEjectScsi) {
-        machine.bus.ttScsi.unmount();
-        cfg.scsi.clear(); saveConfig(A, exeDir, cfg, &machine);
-        reqHardReset = true;
+        if (machine.bus.ttScsi.unmount()) {
+            cfg.scsi.clear(); saveConfig(A, exeDir, cfg, &machine);
+            reqHardReset = true;
+        } else {
+            A.stateMsg = "Could not save SCSI image"; A.stateMsgFrames = 120;
+        }
     }
 }
 
@@ -2648,16 +2633,23 @@ static void captureWindow(App& A) {
             std::vector<unsigned char> buf(size_t(ww) * wh * 3);
             glPixelStorei(GL_PACK_ALIGNMENT, 1);
             glReadPixels(0, 0, ww, wh, GL_RGB, GL_UNSIGNED_BYTE, buf.data());
-            char path[512];
-            std::snprintf(path, sizeof path, "%s%05d.ppm",
-                          A.shotWinPrefix.c_str(), A.shotWinDone);
-            if (std::FILE* f = std::fopen(path, "wb")) {
-                std::fprintf(f, "P6\n%d %d\n255\n", ww, wh);
+            char suffix[24];
+            std::snprintf(suffix, sizeof suffix, "%05d.ppm", A.shotWinDone);
+            const std::string path = A.shotWinPrefix + suffix;
+            std::FILE* f = std::fopen(path.c_str(), "wb");
+            bool ok = f != nullptr;
+            if (f) {
+                ok = std::fprintf(f, "P6\n%d %d\n255\n", ww, wh) > 0;
                 // glReadPixels rend l'origine EN BAS : on réécrit ligne par ligne
                 // de haut en bas pour une PPM lisible par les outils du dépôt.
-                for (int y = wh - 1; y >= 0; --y)
-                    std::fwrite(buf.data() + size_t(y) * ww * 3, 1, size_t(ww) * 3, f);
-                std::fclose(f);
+                const size_t stride = size_t(ww) * 3;
+                for (int y = wh - 1; y >= 0 && ok; --y)
+                    ok = std::fwrite(buf.data() + size_t(y) * stride, 1, stride, f) == stride;
+                if (std::fclose(f) != 0) ok = false;
+            }
+            if (!ok) {
+                A.captureFailed = true;
+                std::fprintf(stderr, "[main] FAILED window shot %s (%dx%d)\n", path.c_str(), ww, wh);
             }
             ++A.shotWinDone;
         }

@@ -195,16 +195,15 @@ std::string archiveCacheRoot(const std::string& exeDir) {
 std::vector<std::string> archiveFloppies(App& A, const std::string& archive) {
     namespace ar = neost::archive;
     const std::string name = std::filesystem::path(archive).filename().string();
-    const std::string dir = ar::unpackDirFor(archive, archiveCacheRoot(A.exeDir));
     std::vector<std::string> disks;
     std::string err = "cannot read the archive";
-    if (dir.empty() || !ar::unpackFloppies(archive, dir, disks, &err)) {
+    if (!ar::unpackFloppies(archive, archiveCacheRoot(A.exeDir), disks, &err)) {
         A.stateMsg = "No floppy from " + name + ": " + err;
         A.stateMsgFrames = 300;
         std::fprintf(stderr, "[archive] %s: %s\n", archive.c_str(), err.c_str());
         return {};
     }
-    std::fprintf(stderr, "[archive] %s: %zu floppy image(s) in %s\n", archive.c_str(), disks.size(), dir.c_str());
+    std::fprintf(stderr, "[archive] %s: %zu floppy image(s), first: %s\n", archive.c_str(), disks.size(), disks.front().c_str());
     return disks;
 }
 
@@ -342,21 +341,25 @@ std::string App::resolvePath(const std::string& given) {
 }
 
 // UltraSatan (ultrasatan=/sd2= dans neost.cfg) : interface SD sur les IDs 0-1 —
-// slot 1 = l'image acsi= (ID 0), slot 2 = sd2= (ID 1). À rejouer après TOUT
-// montage/démontage ACSI : unmountAcsi() vide toutes les cibles, slot 2 compris.
+// slot 1 = l'image acsi= (ID 0), slot 2 = sd2= (ID 1).
 void App::usatanApply() {
     App& A = *this;
     Machine& machine = *A.machine;
     Config& cfg = A.cfg;
     if (!cfg.ultrasatan) {
-        if (machine.ultraSatanEnabled()) machine.disableUltraSatan();
+        if (machine.ultraSatanEnabled()) {
+            if (machine.fdc.unmountAcsi(1)) machine.disableUltraSatan();
+            else cfg.ultrasatan = true;
+        }
         return;
     }
     if (!machine.ultraSatanEnabled()) machine.enableUltraSatan(0);
-    if (!cfg.sd2.empty()) {
+    if (cfg.sd2.empty()) {
+        if (!machine.fdc.unmountAcsi(1)) cfg.sd2 = machine.fdc.acsiMountedPath(1);
+    } else {
         const std::string want = A.resolvePath(cfg.sd2);
         if (machine.fdc.acsiMountedPath(1) != want && !machine.fdc.replaceAcsiImage(want, 1))
-            cfg.sd2.clear();               // image invalide → on ne la mémorise pas
+            cfg.sd2 = machine.fdc.acsiMountedPath(1);
     }
 }
 
@@ -675,7 +678,7 @@ bool App::midiLearnUids() {
     // deux homonymes branchés apprenaient tous deux l'identifiant du premier
     // (bug corrigé le 2026-08-30, cf. MidiEndpoint.hpp). Ici : conversion
     // config ↔ Wanted, et le journal de ce qui a été appris.
-    const auto learn = [](auto& cfgList, const std::vector<neost::midi::Endpoint>& open,
+    const auto learn = [](auto& cfgList, const std::vector<neost::midi::OpenEndpoint>& open,
                           const char* tag) {
         std::vector<neost::midi::Wanted> want;
         want.reserve(cfgList.size());
@@ -689,9 +692,7 @@ bool App::midiLearnUids() {
             }
         return true;
     };
-    std::vector<neost::midi::Endpoint> outOpen;
-    for (const auto& d : A.midiOut->openDestinations()) outOpen.push_back({d.name, d.uid});
-    const bool out = learn(cfg.midiOutDevices, outOpen,                   "midi-out");
+    const bool out = learn(cfg.midiOutDevices, A.midiOut->openEndpoints(), "midi-out");
     const bool in  = learn(cfg.midiInDevices,  A.midiIn->openEndpoints(), "midi-in");
     return out || in;
 }
@@ -809,21 +810,23 @@ void App::applyConfig() {
         A.cfgUiResync = true;
     }
     machine.gemdos.setWriteProtect(cfg.gemdosRo);   // un profil peut aussi la changer
-    if (cfg.acsi.empty()) machine.fdc.unmountAcsi();
-    else {
+    if (cfg.acsi.empty()) {
+        if (!machine.fdc.unmountAcsi(0)) cfg.acsi = machine.fdc.acsiMountedPath();
+    } else {
         const auto want = A.resolvePath(cfg.acsi);
         if (want != machine.fdc.acsiMountedPath() && !machine.fdc.replaceAcsiImage(want))
             cfg.acsi = machine.fdc.acsiMountedPath();
     }
     if (machine.machineType() == MachineType::Tt) {
         auto& scsi = machine.bus.ttScsi;
-        if (cfg.scsi.empty()) scsi.unmount();
-        else {
+        if (cfg.scsi.empty()) {
+            if (!scsi.unmount()) cfg.scsi = scsi.mountedPath();
+        } else {
             const auto want = A.resolvePath(cfg.scsi);
             if (want != scsi.mountedPath() && !scsi.mount(want)) cfg.scsi = scsi.mountedPath();
         }
     }
-    A.usatanApply();                         // slot 2 + attache (unmountAcsi a tout vidé)
+    A.usatanApply();
     machine.mfp.setColorMonitor(!cfg.mono);
     machine.fdc.setFastFdc(cfg.fastfdc);   // ré-applique le FDC rapide après reconfig
     machine.bus.stePadsWired = cfg.stePads;

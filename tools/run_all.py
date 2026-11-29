@@ -135,6 +135,8 @@ FAST = [
      [sys.executable, str(TOOLS / "check_hog_park.py")]),
     ("Verdicts des rejeux (halt, captures manquantes, diagnostics séparés)",
      [sys.executable, str(TOOLS / "check_game_replays.py")]),
+    ("Verdicts GEMDOS A/B (sortie headless, journaux série et mesures Ptermres)",
+     [sys.executable, str(TOOLS / "check_gemdos_ab.py")]),
     ("Verdicts Spectrum 512 (ROM absentes, couverture partielle, références préservées)",
      [sys.executable, str(TOOLS / "check_spec512_verdicts.py")]),
     ("Comparateur de titres (pixels RGB, boutons et déplacements datés)",
@@ -232,6 +234,8 @@ GUI_STEPS = [
       "--shot", str(_GUI_SHOT)]),
     ("Boot GUI — la capture montre quelque chose",
      [sys.executable, str(TOOLS / "check_ppm_nonuniform.py"), str(_GUI_SHOT)]),
+    ("GUI — échec d’écriture des captures demandées",
+     [sys.executable, str(TOOLS / "check_gui_captures.py"), str(GUI)]),
 ]
 # Sorties qu'une étape DOIT recréer : effacées avant l'étape, exigées après. Sans cela,
 # un GUI qui sortait 0 sans rien capturer laissait l'étape suivante valider la capture

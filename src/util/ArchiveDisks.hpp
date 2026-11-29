@@ -15,10 +15,14 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #pragma once
+#include <filesystem>
 #include <string>
 #include <vector>
 
 namespace neost::archive {
+
+// Métadonnées macOS qui peuvent porter le nom d'un disque ou d'une liste.
+bool isMacMetadata(const std::filesystem::path& rel);
 
 // Une archive, à son extension : .zip, .7z, .gz (casse indifférente).
 bool isArchiveName(const std::string& path);
@@ -28,18 +32,14 @@ bool isArchiveName(const std::string& path);
 // un .tar.gz ou un journal compressé n'est pas une disquette.
 bool isFloppyArchiveName(const std::string& path);
 
-// Dossier d'extraction d'une archive sous `cacheRoot` : « <nom sans extension>-<taille> ».
-// La taille sépare deux archives homonymes de deux dossiers (« Disk1.zip » de deux jeux),
-// qui sinon se partageraient leurs disquettes extraites ; elle se lit sans ouvrir le
-// fichier (la ludothèque en a besoin pour chaque archive, à chaque rafraîchissement).
-// Vide si l'archive est illisible.
-std::string unpackDirFor(const std::string& archive, const std::string& cacheRoot);
+// Dossier de cette archive déjà extraite sous cacheRoot ; vide en l'absence de
+// copie. Une archive dont le groupe (nom, taille) est absent n'est pas ouverte.
+std::string cachedUnpackDir(const std::string& archive, const std::string& cacheRoot);
 
-// Extrait les images disquette (.st .msa .dim .stx .ipf) de `archive` sous `dir`, en
-// gardant leurs sous-dossiers, et rend leurs chemins triés par nom (« Disk 1 » avant
-// « Disk 2 »). Un fichier déjà présent est gardé tel quel. Faux si l'archive est
+// Extrait sous cacheRoot/v2/<nom>/<taille>/<empreinte>/ et rend les chemins triés.
+// Garde les images déjà présentes et leurs écritures. Faux si l'archive est
 // illisible ou sans disquette ; `err` dit pourquoi, en anglais.
-bool unpackFloppies(const std::string& archive, const std::string& dir,
+bool unpackFloppies(const std::string& archive, const std::string& cacheRoot,
                     std::vector<std::string>& disks, std::string* err = nullptr);
 
 // Les images déjà extraites sous `dir`, triées comme unpackFloppies, sans relire

@@ -1,52 +1,47 @@
 # Community 78
 
-> 35 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **FloppyDisk** (38 connections) — `src/io/Fdc.hpp`
-- **ImgFormat** (4 connections) — `src/io/Fdc.hpp`
-- **TransitionPhase** (4 connections) — `src/io/Fdc.hpp`
-- **ImgType** (3 connections) — `src/io/Fdc.hpp`
-- **density** (1 connections) — `src/io/Fdc.hpp`
-- **gen** (1 connections) — `src/io/Fdc.hpp`
-- **headTrack** (1 connections) — `src/io/Fdc.hpp`
-- **hostWriteBack** (1 connections) — `src/io/Fdc.hpp`
-- **image** (1 connections) — `src/io/Fdc.hpp`
-- **imgFormat** (1 connections) — `src/io/Fdc.hpp`
-- **imgType** (1 connections) — `src/io/Fdc.hpp`
-- **msaSides** (1 connections) — `src/io/Fdc.hpp`
-- **msaSpt** (1 connections) — `src/io/Fdc.hpp`
-- **path** (1 connections) — `src/io/Fdc.hpp`
-- **raw** (1 connections) — `src/io/Fdc.hpp`
-- **sides** (1 connections) — `src/io/Fdc.hpp`
-- **spt** (1 connections) — `src/io/Fdc.hpp`
-- **stOverride** (1 connections) — `src/io/Fdc.hpp`
-- **stx** (1 connections) — `src/io/Fdc.hpp`
-- **transitionEndVbl** (1 connections) — `src/io/Fdc.hpp`
-- **transitionEndVbl2** (1 connections) — `src/io/Fdc.hpp`
-- **transitionPhase** (1 connections) — `src/io/Fdc.hpp`
-- **transitionPhase2** (1 connections) — `src/io/Fdc.hpp`
-- **wd1772Path** (1 connections) — `src/io/Fdc.hpp`
-- **writeProtect** (1 connections) — `src/io/Fdc.hpp`
-- *... and 10 more nodes in this community*
+- **Stream** (11 connections) — `tests/ipf_image_logic.cpp`
+- **sectorStream()** (11 connections) — `tests/ipf_image_logic.cpp`
+- **Kind** (9 connections) — `tests/ipf_image_logic.cpp`
+- **buildIpf()** (9 connections) — `tests/ipf_image_logic.cpp`
+- **record()** (7 connections) — `tests/ipf_image_logic.cpp`
+- **be32()** (6 connections) — `tests/ipf_image_logic.cpp`
+- **.elem()** (6 connections) — `tests/ipf_image_logic.cpp`
+- **.end()** (6 connections) — `tests/ipf_image_logic.cpp`
+- **setBe32()** (4 connections) — `tests/ipf_image_logic.cpp`
+- **.bytes()** (4 connections) — `tests/ipf_image_logic.cpp`
+- **.sync3()** (3 connections) — `tests/ipf_image_logic.cpp`
+- **.weak()** (3 connections) — `tests/ipf_image_logic.cpp`
+- **.fill()** (2 connections) — `tests/ipf_image_logic.cpp`
+- **size_t** (1 connections)
+- **BAD_DATA_CRC** (1 connections) — `tests/ipf_image_logic.cpp`
+- **BAD_ID_CRC** (1 connections) — `tests/ipf_image_logic.cpp`
+- **DELETED** (1 connections) — `tests/ipf_image_logic.cpp`
+- **NO_DAM** (1 connections) — `tests/ipf_image_logic.cpp`
+- **NORMAL** (1 connections) — `tests/ipf_image_logic.cpp`
+- **WEAK** (1 connections) — `tests/ipf_image_logic.cpp`
+- **cells** (1 connections) — `tests/ipf_image_logic.cpp`
+- **d** (1 connections) — `tests/ipf_image_logic.cpp`
 
 ## Relationships
 
-- [Community 95](Community_95.md) (7 shared connections)
-- [Community 12](Community_12.md) (2 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 31](Community_31.md) (1 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
+- [Community 452](Community_452.md) (13 shared connections)
+- [Community 472](Community_472.md) (7 shared connections)
+- [Community 201](Community_201.md) (1 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fdc.hpp`
+- `tests/ipf_image_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 54 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

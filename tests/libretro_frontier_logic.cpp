@@ -20,6 +20,7 @@
 //  machine_fdc_media_vbl_logic.cpp.
 // =============================================================================
 #include "core/Machine.hpp"
+#include "core/Rewind.hpp"
 #include "util/Log.hpp"
 #include "core/Pacing.hpp"
 
@@ -134,6 +135,57 @@ int testMediaState() {
     check(readFile(pathA) == imageA, "recreated file holds the saved image");
     check(Machine::isStateWithMedia(blob.data(), blob.size()) && m->stateWithMediaHeaderOk(blob.data(), blob.size()),
           "media state recognised, header accepted");
+
+    // A a reçu de nouvelles écritures et B a été déplacée. Un refus doit laisser
+    // la RAM, les deux lecteurs, le fichier A et les deux instantanés au présent.
+    {
+        Rewind rewind;
+        rewind.setEnabled(true);
+        rewind.setInterval(2);
+        auto capture = [&] {
+            for (int i = 0; i < 2; ++i) { m->runFrame(); rewind.onFrame(*m); }
+        };
+        check(m->enableNetUsbee() && m->isp1160.attach(0, UsbDevice::Kind::Keyboard),
+              "attach USB keyboard");
+        check(m->loadDiskB(pathB), "mount second floppy");
+        capture();
+        std::vector<uint8_t> twoDrives, present;
+        check(m->saveStateWithMedia(twoDrives), "save two drives");
+        m->fdc.eject(1);
+        fs::rename(pathB, pathB + ".moved", ec);
+        check(!ec, "move B away");
+        writeFile(pathA, imageA2);
+        check(m->loadDisk(pathA), "remount updated A");
+        capture();
+        check(m->saveStateWithMedia(present), "save present before refusal");
+        std::string why;
+        check(!rewind.stepBack(*m, &why) && rewind.count() == 2, "refused rewind keeps history");
+        check(m->saveStateWithMedia(again) && again == present && readFile(pathA) == imageA2,
+              "refused rewind preserves machine, drives and host file");
+        check(!m->loadStateWithMedia(twoDrives.data(), twoDrives.size()), "missing B refuses state");
+        check(m->saveStateWithMedia(again) && again == present && readFile(pathA) == imageA2,
+              "refused load preserves machine, drives and host file");
+        fs::rename(pathB + ".moved", pathB, ec);
+        check(!ec, "bring B back");
+        // La souris à la place du clavier est refusée dans le corps de l'état,
+        // après validation des deux fichiers disquette et de l'en-tête machine.
+        check(m->isp1160.attach(0, UsbDevice::Kind::Mouse), "replace USB keyboard with mouse");
+        check(m->saveStateWithMedia(present), "save present USB configuration");
+        check(!m->loadStateWithMedia(twoDrives.data(), twoDrives.size()), "USB mismatch refuses state");
+        check(m->saveStateWithMedia(again) && again == present && readFile(pathA) == imageA2,
+              "refused body preserves both drives and host file");
+        fs::remove(pathA, ec);
+        check(!m->loadStateWithMedia(twoDrives.data(), twoDrives.size(), true)
+                  && !fs::exists(pathA) && m->saveStateWithMedia(again) && again == present,
+              "refused body undoes optional recreation of a missing file");
+        writeFile(pathA, imageA2);
+        check(m->isp1160.attach(0, UsbDevice::Kind::Keyboard), "restore USB keyboard");
+        check(rewind.stepBack(*m, &why) && rewind.count() == 1, "retry rewind after B returns");
+        check(m->saveStateWithMedia(again) && again == twoDrives && readFile(pathA) == imageA,
+              "retry restores both drives and the host file");
+        m->isp1160.attach(0, UsbDevice::Kind::None);
+        m->disableNetUsbee();
+    }
 
     // Même chose pour une .msa et une .dim : recréées DANS LEUR CONTENEUR (export honnête),
     // puis remontées avec le même contenu.

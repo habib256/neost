@@ -1,29 +1,29 @@
 # Community 434
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **setMouseCaptured()** (5 connections) — `src/web/main_web.cpp`
-- **onKey()** (4 connections) — `src/web/main_web.cpp`
-- **onPointerLockChange()** (4 connections) — `src/web/main_web.cpp`
-- **onMouseButton()** (3 connections) — `src/web/main_web.cpp`
-- **GLFWwindow** (3 connections)
-- **EM_BOOL** (1 connections)
-- **EmscriptenPointerlockChangeEvent** (1 connections)
+- **.abort()** (5 connections) — `src/core/EmuFiber.hpp`
+- **.switchToFiber()** (4 connections) — `src/core/EmuFiber.hpp`
+- **.resume()** (4 connections) — `src/core/EmuFiber.hpp`
+- **.requestAbort()** (3 connections) — `src/core/EmuFiber.hpp`
+- **.EmuFiber()** (3 connections) — `src/core/EmuFiber.hpp`
+- **function** (1 connections)
 
 ## Relationships
 
-- [Community 68](Community_68.md) (5 shared connections)
+- [Community 188](Community_188.md) (5 shared connections)
+- [Community 59](Community_59.md) (5 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (73%)
+- INFERRED: 4 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

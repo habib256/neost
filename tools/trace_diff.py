@@ -33,8 +33,9 @@ import sys
 # capté pour le harnais de timing différentiel (--periods), sinon ignoré.
 RE_NEOST  = re.compile(r'^(?:cyc=(\d+)\s+)?([0-9A-Fa-f]{5,8}):\s+(.*)$')   # [cyc] adr ':'
 RE_HATARI = re.compile(
-    r'^(?:cpu video_cyc=\s*\d+\s+\d+@\s*\d+\s+(\d+)\s*:\s*)?'              # [video_cyc … GCLK :]
-    r'([0-9A-Fa-f]{6,8})\s+([0-9A-Fa-f]{2,4}\s.*)$')                       # adresse + octets
+    r'^(?:cpu video_cyc=\s*-?\d+\s+-?\d+@\s*-?\d+\s+(?P<cyc>\d+)\s*:\s*)?'
+    r'(?:\((?P<logical>[0-9A-Fa-f]{8})\)\s+)?'
+    r'\$?(?P<address>[0-9A-Fa-f]{6,8})(?:\s*:\s*|\s+)[0-9A-Fa-f]{2,4}\s+.*$')
 
 # Registres, tolérant aux deux notations ("D0=12345678" ou "D0 12345678").
 # La largeur évite de lire « D0 D0=... » comme un registre valant $D0.
@@ -64,7 +65,7 @@ class Insn:
 
 def detect_format(lines):
     """Devine le format (neost/hatari) en regardant les premières lignes."""
-    for ln in lines[:200]:
+    for ln in lines:
         if RE_NEOST.match(ln):       # NeoST d'abord ('adresse:' sans ambiguïté)
             return 'neost'
         if RE_HATARI.match(ln):
@@ -127,14 +128,13 @@ def parse_hatari(lines):
             else:
                 match = RE_HATARI.match(line)
                 if match:
-                    preview = Insn(int(match.group(2), 16), line.rstrip())
+                    preview = hatari_instruction(match, line)
                 else:
                     dump.append(line)
             continue
         match = RE_HATARI.match(line)
         if match:
-            cycle = int(match.group(1)) if match.group(1) is not None else None
-            events.append(('exec', Insn(int(match.group(2), 16), line.rstrip(), cycle)))
+            events.append(('exec', hatari_instruction(match, line)))
     if not any(kind == 'exec' for kind, _ in events):
         return [ins for _, ins in events]  # cpu_regs seul
     result, pending = [], None
@@ -147,6 +147,13 @@ def parse_hatari(lines):
             pending = None
             result.append(ins)
     return result
+
+
+def hatari_instruction(match, line):
+    # [D] Hatari cpu/newcpu.c:960-977 @ f0736b24 : lors d'une
+    # traduction, le PC logique précède entre parenthèses l'adresse physique.
+    pc = match['logical'] or match['address']
+    return Insn(int(pc, 16), line.rstrip(), int(match['cyc']) if match['cyc'] else None)
 
 
 def trim_to_pc(insns, pc):
@@ -164,8 +171,8 @@ def cycle_periods(insns, pc):
     trace avec colonne cycle (NEOST_TRACE_CYC=1 / Hatari cpu_video_cycles)."""
     last, deltas = None, []
     for ins in insns:
-        if ins.pc == pc and ins.cyc is not None:
-            if last is not None:
+        if ins.pc == pc:
+            if last is not None and ins.cyc is not None:
                 deltas.append(ins.cyc - last)
             last = ins.cyc
     return deltas
@@ -180,10 +187,10 @@ def report_periods(a, b, pcs, col):
     """Harnais de timing DIFFÉRENTIEL : compare, pour chaque PC-repère, la période
     (cycles/itération) côté Moira(NeoST) vs WinUAE(Hatari). La période DOMINANTE
     (mode) est robuste aux IRQ ponctuelles qui détournent la boucle."""
-    if not any(ins.cyc is not None for ins in a[:5000]):
+    if not any(ins.cyc is not None for ins in a):
         sys.exit("[trace_diff] trace NeoST sans colonne cycle : relancer avec "
                  "NEOST_TRACE_CYC=1 ./build/neost-headless … --trace …")
-    if not any(ins.cyc is not None for ins in b[:5000]):
+    if not any(ins.cyc is not None for ins in b):
         sys.exit("[trace_diff] trace Hatari sans colonne cycle : ajouter "
                  "cpu_video_cycles au --trace (ex. --trace cpu_disasm,cpu_video_cycles).")
     print(f"\n{'PC':>8} | {'Moira (NeoST) cyc/itér':>26} | "
@@ -257,9 +264,6 @@ def main():
     print(f"[trace_diff] NeoST  : {len(a):>7} insn ({fa})  ←  {args.neost}")
     print(f"[trace_diff] Hatari : {len(b):>7} insn ({fb})  ←  {args.hatari}")
 
-    if args.periods:                        # mode harnais de timing différentiel
-        return report_periods(a, b, args.periods, col)
-
     if args.align_pc:
         pc = int(args.align_pc, 16)
         a, b = trim_to_pc(a, pc), trim_to_pc(b, pc)
@@ -267,6 +271,9 @@ def main():
             sys.exit(f"[trace_diff] PC d'alignement ${pc:06X} absent d'au moins une trace.")
         print(f"[trace_diff] aligné sur ${pc:06X} "
               f"(reste {len(a)} / {len(b)} insn)")
+
+    if args.periods:
+        return report_periods(a, b, args.periods, col)
 
     n = min(len(a), len(b))
     regs_checked = 0                        # instructions dont les registres ont VRAIMENT été comparés

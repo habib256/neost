@@ -1,26 +1,25 @@
 # Community 569
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_frame_time_callback** (5 connections) — `src/libretro/libretro.h`
-- **retro_frame_time_callback_t** (1 connections)
-- **retro_usec_t** (1 connections)
-- **callback** (1 connections) — `src/libretro/libretro.h`
-- **reference** (1 connections) — `src/libretro/libretro.h`
+- **EM_JS()** (4 connections) — `src/core/EmuFiber.cpp`
+- **Module** (1 connections)
+- **neost_jspi_park** (1 connections)
+- **neost_jspi_release** (1 connections)
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 188](Community_188.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/EmuFiber.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

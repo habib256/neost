@@ -152,11 +152,20 @@ void HayesModem::execute(const std::string& line) {
     const std::string body = line.substr(2);
     mtrace("AT", body);
     std::size_t i = 0;
+    // [B] UIT-T V.250 (07/2003), § 5.2.1 et 5.3.1 : les espaces sont libres
+    // dans les commandes de syntaxe de base, y compris avant leur paramètre.
+    auto skipSpaces = [&] {
+        while (i < body.size() && body[i] == ' ') ++i;
+    };
     auto digits = [&](int def) {
+        skipSpaces();
         if (i >= body.size() || !std::isdigit(uint8_t(body[i]))) return def;
         int v = 0;
-        while (i < body.size() && std::isdigit(uint8_t(body[i])) && v < 100000)
-            v = v * 10 + (body[i++] - '0');
+        while (i < body.size() && std::isdigit(uint8_t(body[i]))) {
+            if (v < 100000) v = v * 10 + (body[i] - '0');
+            ++i;
+            skipSpaces();
+        }
         return v;
     };
     while (i < body.size()) {
@@ -183,9 +192,12 @@ void HayesModem::execute(const std::string& line) {
             digits(0);
             resetProfile();
             break;
-        case 'E':                                // ATE0/ATE1 : écho
-            echo_ = digits(0) != 0;
+        case 'E': {                              // [B] UIT-T V.250 (07/2003), § 6.2.4
+            const int e = digits(0);
+            if (e > 1) { sendStr("ERROR"); return; }
+            echo_ = e != 0;
             break;
+        }
         case 'I':                                // ATI : identification
             digits(0);
             sendStr("NeoST virtual Hayes modem (TCP bridge)");
@@ -197,6 +209,7 @@ void HayesModem::execute(const std::string& line) {
             break;
         }
         case '&': {                              // &Dn, &F ; le reste est toléré
+            skipSpaces();
             if (i >= body.size()) { sendStr("ERROR"); return; }
             const char e = char(std::toupper(uint8_t(body[i++])));
             const int n = digits(-1);
@@ -294,21 +307,27 @@ void HayesModem::onTx(uint8_t b) {
     }
 
     // Mode commande : écho + accumulation jusqu'au CR.
+    constexpr std::size_t maxLine = 200;         // préfixe AT compris
     if (echo_) out(b);
     if (b == '\r') {
         std::string line = cmd_;
         cmd_.clear();
         // Le préfixe AT/at est requis ; tout le reste est ignoré en silence.
         if (line.size() >= 2 && std::toupper(uint8_t(line[0])) == 'A'
-            && std::toupper(uint8_t(line[1])) == 'T')
-            execute(line);
+            && std::toupper(uint8_t(line[1])) == 'T') {
+            // [B] UIT-T V.250 (07/2003), § 5.5 : ERROR à la terminaison si la
+            // ligne a débordé. Exécuter le préfixe tronqué modifiait le profil.
+            if (line.size() > maxLine) sendStr("ERROR");
+            else execute(line);
+        }
         return;
     }
+    if (cmd_.size() > maxLine) return;           // un octet de trop mémorise le débordement
     if (b == 8 || b == 127) {                    // backspace
         if (!cmd_.empty()) cmd_.pop_back();
         return;
     }
-    if (b >= 0x20 && cmd_.size() < 200) cmd_ += char(b);
+    if (b >= 0x20) cmd_ += char(b);
 }
 
 // '+' retenus (début d'échappement avorté) : c'étaient des données.

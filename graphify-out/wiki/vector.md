@@ -1,6 +1,6 @@
 # vector
 
-> God node · 444 connections · `src/core/Cpu68k.hpp`
+> God node · 327 connections · `src/core/Cpu68k.hpp`
 
 **Community:** [Community 452](Community_452.md)
 
@@ -10,50 +10,50 @@
 - Fault `EXTRACTED`
 
 ### imports
-- neost_libretro.cpp `EXTRACTED`
-- selftest_logic.cpp `EXTRACTED`
-- AppLoop.cpp `EXTRACTED`
-- Bus.hpp `EXTRACTED`
 - main_web.cpp `EXTRACTED`
 - AppInit.cpp `EXTRACTED`
-- Machine.hpp `EXTRACTED`
-- main_headless.cpp `EXTRACTED`
-- App.cpp `EXTRACTED`
-- main_android.cpp `EXTRACTED`
-- Fdc.hpp `EXTRACTED`
 - Moira.cpp `EXTRACTED`
 - YM2149.hpp `EXTRACTED`
-- App.hpp `EXTRACTED`
 - Scc.hpp `EXTRACTED`
 - StateArchive.hpp `EXTRACTED`
 - fuzz_diskimage.cpp `EXTRACTED`
-- fdc_mount_guard_logic.cpp `EXTRACTED`
 - FpuFormats.cpp `EXTRACTED`
 - YM2149.cpp `EXTRACTED`
-- *…and 159 more `imports` connection(s) not listed (lowest-degree first to go)*
+- fuzz_state.cpp `EXTRACTED`
+- ipf_image_logic.cpp `EXTRACTED`
+- stx_raw_track_wrap_logic.cpp `EXTRACTED`
+- stx_absent_track_logic.cpp `EXTRACTED`
+- gstmcu_bench.cpp `EXTRACTED`
+- Shifter.hpp `EXTRACTED`
+- stx_raw_track_overlay_logic.cpp `EXTRACTED`
+- stx_read_address_crc_logic.cpp `EXTRACTED`
+- Unknowns.hpp `EXTRACTED`
+- libretro_frontier_logic.cpp `EXTRACTED`
+- MoiraCore_cpp.h `EXTRACTED`
+- *…and 126 more `imports` connection(s) not listed (lowest-degree first to go)*
 
 ### references
-- [Bus](Bus.md) `EXTRACTED`
-- [Fdc](Fdc.md) `EXTRACTED`
-- [Shifter](Shifter.md) `EXTRACTED`
-- [App](App.md) `EXTRACTED`
+- Shifter `EXTRACTED`
 - GemdosHd `EXTRACTED`
-- Machine `EXTRACTED`
 - DmaSound `EXTRACTED`
-- ConfigUi `EXTRACTED`
-- Config `EXTRACTED`
 - .saver() `EXTRACTED`
 - YM2149 `EXTRACTED`
-- Acsi `EXTRACTED`
 - Ne2000 `EXTRACTED`
-- MidiOutHost `EXTRACTED`
 - Isp1160 `EXTRACTED`
 - VideoGlue `EXTRACTED`
-- Session `EXTRACTED`
 - UsbDevice `EXTRACTED`
 - Audio `EXTRACTED`
-- MidiInHost `EXTRACTED`
-- *…and 244 more `references` connection(s) not listed (lowest-degree first to go)*
+- StxImage `EXTRACTED`
+- Track `EXTRACTED`
+- MidiRing `EXTRACTED`
+- AndroidMenu `EXTRACTED`
+- Mt32Synth `EXTRACTED`
+- BareMoira `EXTRACTED`
+- DriveSoundMix `EXTRACTED`
+- Sdlc `EXTRACTED`
+- .queueSdlcFrame() `EXTRACTED`
+- Rig `EXTRACTED`
+- *…and 160 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

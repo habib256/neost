@@ -45,6 +45,25 @@ def check(directory):
         # sont précisément celles que la mesure sur carte doit départager.
         decode(raw)
         print(f"PASS: {mem} ST-RAM probe, {len(raw)} Centronics bytes")
+    if sys.platform != "win32":
+        import resource
+        import signal
+
+        def one_byte_limit():
+            signal.signal(signal.SIGXFSZ, signal.SIG_IGN)
+            resource.setrlimit(resource.RLIMIT_FSIZE, (1, 1))
+
+        # La même cartouche émet 241 octets. Le fichier accepte le premier
+        # puis renvoie EFBIG. L'échec doit parvenir au pilote dans les deux modes.
+        for mode, commands in ((["--frames", "40"], None), (["--server"], "run 40\nquit\n")):
+            capture.unlink(missing_ok=True)
+            result = subprocess.run([HEADLESS, rom, "--machine", "tt", "--mem", "2m", "--cart", cart,
+                                     "--no-disk", "--printer", capture, *mode], input=commands,
+                                    capture_output=True, text=True, timeout=30, preexec_fn=one_byte_limit)
+            if (result.returncode != 1 or capture.stat().st_size != 1
+                    or f"FAILED printer capture {capture}" not in result.stderr):
+                raise ValueError(f"{mode}: truncated printer capture, exit {result.returncode}\n{result.stderr}")
+            print(f"PASS: {mode[0]} reports the truncated Centronics capture")
     for case in CASES:
         options = []
         if case == "ecl":

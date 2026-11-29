@@ -6,8 +6,10 @@ import io
 import json
 from pathlib import Path
 import re
+import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import run_timing_oracle as timing
 import trace_diff as td
@@ -90,6 +92,45 @@ cpu video_cyc=106596 100@208 55796520 : 00e01246 217c 00e0 126a 0008 move.l #$00
         mutated = self.HATARI.replace('55796516 : 00e01244', '55796516 : 00e00c06')
         ins = td.parse_hatari(mutated.splitlines())
         self.assertEqual(ins[1].regs, {})
+
+    def test_hatari_old_disassembly(self):
+        lines = ['$00fc0030 : 601c  bra.s $fc004e']
+        self.assertEqual(td.detect_format(lines), 'hatari')
+        self.assertEqual([i.pc for i in td.parse_hatari(lines)], [0xfc0030])
+
+    def test_detect_format_after_long_preamble(self):
+        lines = ['>>> IRQ niveau 4, vecteur $1C'] * 201 + ['00FC0030: nop']
+        self.assertEqual(td.detect_format(lines), 'neost')
+
+    def test_hatari_mmu_keeps_logical_pc_registers_and_clock(self):
+        trace = self.HATARI.replace('\n00e01244 2040', '\n01001244 2040')
+        trace = trace.replace('55796516 : ', '55796516 : (01001244) ')
+        ins = td.parse_hatari(trace.splitlines())
+        self.assertEqual([i.pc for i in ins], [0xe01240, 0x1001244, 0xe01246])
+        self.assertEqual((ins[1].cyc, ins[1].regs['A0']), (55796516, 0xe0095d))
+
+    def test_missing_timestamp_breaks_consecutive_passages(self):
+        ins = [td.Insn(0x173c, '', cycle) for cycle in (0, 4, None, 12, 16)]
+        self.assertEqual(td.cycle_periods(ins, 0x173c), [4, 4])
+
+    def test_cycle_trace_can_start_after_disassembly(self):
+        ins = [td.Insn(0, '')] * 5000 + [td.Insn(0x173c, '', c) for c in (100, 104)]
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(td.report_periods(ins, ins, ['173c'], False), 0)
+
+    def test_period_verdict_starts_at_alignment_pc(self):
+        # Le même PC boucle à quatre cycles au boot, puis diffère dans le passage testé.
+        with tempfile.TemporaryDirectory() as directory:
+            paths = []
+            for period in (4, 8):
+                path = Path(directory) / str(period)
+                path.write_text(''.join(f'cyc={t} 00173C: nop\n' for t in (0, 4, 8, 12)) +
+                                'cyc=16 002000: nop\ncyc=100 00173C: nop\n' +
+                                f'cyc={100 + period} 00173C: nop\n')
+                paths.append(str(path))
+            with patch.object(sys, 'argv', ['trace_diff', *paths, '--align-pc', '2000',
+                                             '--periods', '173c']), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(td.main(), 1)
 
 
 class TimingComparison(unittest.TestCase):

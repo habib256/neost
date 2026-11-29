@@ -702,12 +702,12 @@ int GemdosHd::backingHandle(int i) const {
     return owner < 0 ? i : owner;
 }
 
-void GemdosHd::closeFileHandle(int i, bool guestClose) {
+int GemdosHd::closeFileHandle(int i, bool guestClose) {
     FileHandle& fh = fileHandles_[i];
-    if (!fh.used) return;
+    if (!fh.used) return GEMDOS_EOK;
     if (fh.aliasOf >= 0) {
         fh = {};
-        return;
+        return GEMDOS_EOK;
     }
     // Un autre numéro désigne encore ce fichier ouvert. Transférer l'OFD
     // garde le même curseur, y compris si le premier numéro est réutilisé.
@@ -721,7 +721,7 @@ void GemdosHd::closeFileHandle(int i, bool guestClose) {
         for (auto& other : fileHandles_)
             if (other.aliasOf == i) other.aliasOf = j;
         replaceForcedTarget(i, j);
-        return;
+        return GEMDOS_EOK;
     }
     replaceForcedTarget(i, -1);
     if (guestClose && fh.fp && fh.fp == infFile_) {
@@ -731,11 +731,11 @@ void GemdosHd::closeFileHandle(int i, bool guestClose) {
         closeInfOverride(inf);
         if (!infFile_) forgetInfHandles(inf);
         fh = {};
-        return;
+        return GEMDOS_EOK;
     }
     // L'INF virtuel appartient à l'override (fermé par closeInfOverride).
     const bool real = fh.used && fh.fp && fh.fp != infFile_;
-    if (real) fclose(fh.fp);
+    const int result = real && fclose(fh.fp) != 0 ? errno2gemdos(errno, false) : GEMDOS_EOK;
     if (real && !fh.actualName.empty()) {
         // Fermeture d'un fichier modifié : le TOS pose le bit archive et recopie dans
         // l'entrée de dossier la date de l'OFD — celle d'un Fdatime, s'il y en a eu un,
@@ -758,6 +758,7 @@ void GemdosHd::closeFileHandle(int i, bool guestClose) {
     fh.datimeSet = false;
     fh.written = false;
     fh.deleted = false;
+    return result;
 }
 
 // Le fichier hôte `host` va être détruit (Fdelete, Fcreate qui le remplace). [C] EmuTOS
@@ -1199,25 +1200,31 @@ void GemdosHd::setExtraAttr(const std::string& host, uint8_t bits) {
 // fsopnclo.c ixclose @ 5679730f ; TOS 1.04, 2.06 et EmuTOS exécutés, banc A/B). Un
 // dossier renommé emporte les chemins de tout ce qu'il contient.
 void GemdosHd::renameHostEntry(const std::string& from, const std::string& to, uint8_t bits, bool isDir) {
-    const std::string fromDir = from + PATHSEP, toDir = to + PATHSEP;
-    auto moved = [&](const std::string& path, std::string& out) {
-        if (path == from) { out = to; return true; }
-        if (isDir && path.compare(0, fromDir.size(), fromDir) == 0) {
-            out = toDir + path.substr(fromDir.size());
-            return true;
-        }
-        return false;
+    const std::string fromDir = from + PATHSEP;
+    auto movePath = [&](std::string& path) {
+        if (path == from || (isDir && path.compare(0, fromDir.size(), fromDir) == 0))
+            path.replace(0, from.size(), to);
     };
-    for (auto& fh : fileHandles_) {
-        std::string now;
-        if (fh.used && moved(fh.actualName, now)) fh.actualName = now;
+    for (auto& fh : fileHandles_)
+        if (fh.used) movePath(fh.actualName);
+    if (isDir) {
+        // [C] TOS 1.04 sur disquette : Dgetpath et Fopen relatif suivent
+        // le renommage d'un ancêtre du dossier courant.
+        for (auto& drive : emudrives_) movePath(drive.fsCurrPath);
+        for (auto& proc : procPaths_)
+            for (auto& path : proc.second.path) movePath(path);
+        for (auto& dta : dtas_)
+            if (dta.used) movePath(dta.path);
     }
     decltype(extraAttr_) keep;
+    const std::string toDir = to + PATHSEP;
     for (const auto& at : extraAttr_) {
-        std::string now;
-        if (at.first == to) continue;            // destination absente avant : entrée périmée
-        if (moved(at.first, now)) keep[now] = at.second;
-        else keep.insert(at);
+        // La destination n'existait pas avant le renommage : toute ancienne
+        // entrée sous ce nom était périmée, y compris celles de ses descendants.
+        if (at.first == to || (isDir && at.first.compare(0, toDir.size(), toDir) == 0)) continue;
+        std::string path = at.first;
+        movePath(path);
+        keep.emplace(std::move(path), at.second);
     }
     extraAttr_ = std::move(keep);
     if (!isDir) {
@@ -1911,8 +1918,8 @@ bool GemdosHd::gemClose(uint32_t p) {
     // même. [C] EmuTOS fsopnclo.c ixclose:565 @ 5679730f ; TOS 1.04, 1.62, 2.06 et
     // EmuTOS exécutés (banc A/B : Fdelete puis Fclose → −65).
     const bool deleted = fileHandles_[handle].deleted;
-    closeFileHandle(raw - BASE_FILEHANDLE, true);
-    setD0(cpu_, deleted ? GEMDOS_EINTRN : GEMDOS_EOK);
+    const int result = closeFileHandle(raw - BASE_FILEHANDLE, true);
+    setD0(cpu_, deleted ? GEMDOS_EINTRN : result);
     return true;
 }
 
@@ -1989,10 +1996,20 @@ bool GemdosHd::gemWrite(uint32_t p) {
     const auto entryTime = hostTime_ ? stdfs::file_time_type{}
                                      : stdfs::last_write_time(fileHandles_[fh].actualName, tec);
     const bool keepTime = !hostTime_ && !tec;
-    fseek(fp, 0, SEEK_CUR);
+    if (fseeko(fp, 0, SEEK_CUR) != 0) {
+        setD0(cpu_, errno2gemdos(errno, false));
+        clearerr(fp);
+        return true;
+    }
     long nwritten = src ? (long)fwrite(src, 1, size, fp) : 0;
-    if (ferror(fp)) { setD0(cpu_, errno2gemdos(errno, false)); clearerr(fp); }
-    else { fflush(fp); setD0(cpu_, (int32_t)nwritten); if (nwritten > 0) fileHandles_[fh].written = true; }
+    // Un fwrite mis en tampon peut réussir même si l'hôte refuse ensuite les octets.
+    if (ferror(fp) || fflush(fp) != 0) {
+        setD0(cpu_, errno2gemdos(errno, false));
+        clearerr(fp);
+    } else {
+        setD0(cpu_, (int32_t)nwritten);
+    }
+    if (nwritten > 0) fileHandles_[fh].written = true;
     if (keepTime && nwritten > 0) stdfs::last_write_time(fileHandles_[fh].actualName, entryTime, tec);
     return true;
 }

@@ -4,6 +4,13 @@
 #include <cstdio>
 #include <filesystem>
 #include <vector>
+#if defined(__APPLE__) || defined(__linux__)
+#include <cerrno>
+#include <csignal>
+#include <sys/resource.h>
+#include <sys/wait.h>
+#include <unistd.h>
+#endif
 
 int testAcsiPartitions() {
     int checks = 0, failures = 0;
@@ -70,9 +77,54 @@ int testAcsiPartitions() {
     equal("slots peuplés sans carte", acsi.partitionCount(), 0);
     equal("carte dans slot", acsi.mount(7, atari.string()), true);
     equal("slot vide ne crée pas partition", acsi.partitionCount(), 2);
+    equal("seconde carte présente", acsi.mount(6, dos.string()), true);
+    equal("éjection d'un seul slot", acsi.unmountTarget(6), true);
+    equal("autre carte toujours montée", acsi.mountedPath(7) == atari.string(), true);
+    equal("autre racine accessible", acsi.partitionCount(), 2);
+    acsi.selectTarget(6);
+    equal("slot éjecté reste présent", acsi.targetEnabled(), true);
     acsi.unmountAll();
     equal("retrait carte garde cible sans partition", acsi.partitionCount(), 0);
     acsi.detachUltraSatan();
+
+#if defined(__APPLE__) || defined(__linux__)
+    // Le système de fichiers refuse l'écriture au moment où le tampon stdio
+    // est vidé. Le processus fils limite uniquement ses propres écritures.
+    const pid_t child = fork();
+    if (child == 0) {
+        Acsi disk;
+        disk.setWriteOverlay(true);
+        if (!disk.mount(0, empty.string())) _exit(2);
+        disk.selectTarget(0);
+        for (uint8_t b : {0x0A, 0, 0, 0, 1, 0}) disk.feedByte(b);
+        std::vector<uint8_t> sector(512, 0x6B);
+        disk.writeToDisk(sector.data(), int(sector.size()));
+        if (disk.status() != 0 || !disk.overlayBytes()) _exit(2);
+        struct rlimit previous;
+        if (getrlimit(RLIMIT_FSIZE, &previous) || std::signal(SIGXFSZ, SIG_IGN) == SIG_ERR)
+            _exit(2);
+        struct rlimit limit = previous;
+        limit.rlim_cur = 0;
+        if (setrlimit(RLIMIT_FSIZE, &limit)) _exit(2);
+        if (disk.replaceImage(0, dos.string()) || disk.unmountAll() ||
+            disk.mountedPath() != empty.string() || !disk.overlayBytes()) _exit(1);
+        if (setrlimit(RLIMIT_FSIZE, &previous)) _exit(2);
+        if (!disk.replaceImage(0, dos.string()) || disk.overlayBytes()) _exit(1);
+        _exit(0);
+    }
+    int status = 0;
+    pid_t waited = -1;
+    if (child > 0)
+        do { waited = waitpid(child, &status, 0); } while (waited < 0 && errno == EINTR);
+    equal("calque conservé puis remontage réussi", waited > 0 && WIFEXITED(status) && WEXITSTATUS(status) == 0, true);
+    FILE* saved = std::fopen(empty.string().c_str(), "rb");
+    if (!saved) return 1;
+    std::vector<uint8_t> persisted(512);
+    const size_t read = std::fread(persisted.data(), 1, persisted.size(), saved);
+    std::fclose(saved);
+    equal("secteur sauvegardé après nouvel essai", read == persisted.size() &&
+          persisted == std::vector<uint8_t>(512, 0x6B), true);
+#endif
 
     equal("montage avant EOF", acsi.mount(0, shortImage.string()), true);
     std::filesystem::resize_file(shortImage, 0);

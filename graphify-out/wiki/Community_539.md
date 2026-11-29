@@ -1,34 +1,39 @@
 # Community 539
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **MediaScan.cpp** (10 connections) — `src/io/MediaScan.cpp`
-- **scanDiskImages()** (9 connections) — `src/io/MediaScan.cpp`
-- **areSiblingImages()** (5 connections) — `src/io/MediaScan.cpp`
-- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
-- **string** (4 connections)
-- **lowerOf()** (3 connections) — `src/io/MediaScan.cpp`
-- **size_t** (1 connections)
+- **machineHasBlitter()** (10 connections) — `src/core/MachineType.hpp`
+- **Bus::buildIoFault()** (6 connections) — `src/core/Bus.cpp`
+- **Passe de cohérence doc ↔ code (2026-08-19)** (3 connections) — `CHANGELOG.md`
+- **.claimsBlitter()** (2 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 4](Community_4.md) (5 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
+- [Community 508](Community_508.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
+- [Community 207](Community_207.md) (1 shared connections)
+- [Community 291](Community_291.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 477](Community_477.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 - [Community 92](Community_92.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 15](Community_15.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/MediaScan.cpp`
+- `CHANGELOG.md`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/MachineType.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (83%)
-- INFERRED: 4 (17%)
+- EXTRACTED: 6 (33%)
+- INFERRED: 12 (67%)
 - AMBIGUOUS: 0 (0%)
 
 ---

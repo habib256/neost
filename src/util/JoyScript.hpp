@@ -82,7 +82,11 @@ inline bool parse(const std::string& src, std::vector<uint8_t>& out, std::string
     for (std::size_t i = 0; i < src.size(); ++i) {
         const char c = src[i];
         if (c == ' ' || c == '\t' || c == '\n' || c == '\r') continue;
-        if (c == '#') { while (i + 1 < src.size() && src[i + 1] != '\n') ++i; continue; }
+        if (c == '#') {
+            i = src.find_first_of("\r\n", i + 1);
+            if (i == std::string::npos) break;
+            continue;
+        }
         uint8_t mask = 0;
         if (c == '[') {
             const std::size_t end = src.find(']', i);

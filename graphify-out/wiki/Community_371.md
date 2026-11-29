@@ -10,7 +10,7 @@
 - **.readReg()** (7 connections) — `src/io/Ne2000.hpp`
 - **.remoteDmaReadByte()** (6 connections) — `src/io/Ne2000.hpp`
 - **.remoteDmaWriteByte()** (6 connections) — `src/io/Ne2000.hpp`
-- **.transmit()** (6 connections) — `src/io/Ne2000.hpp`
+- **.transmit()** (5 connections) — `src/io/Ne2000.hpp`
 - **.advanceRemoteDma()** (4 connections) — `src/io/Ne2000.hpp`
 - **.countMissed()** (4 connections) — `src/io/Ne2000.hpp`
 - **.localDmaOff()** (4 connections) — `src/io/Ne2000.hpp`
@@ -29,11 +29,8 @@
 - [Community 89](Community_89.md) (18 shared connections)
 - [Community 474](Community_474.md) (7 shared connections)
 - [Community 462](Community_462.md) (5 shared connections)
+- [Community 4](Community_4.md) (4 shared connections)
 - [Community 452](Community_452.md) (3 shared connections)
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 253](Community_253.md) (1 shared connections)
 - [Community 481](Community_481.md) (1 shared connections)
 
 ## Source Files
@@ -43,8 +40,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 52 (69%)
-- INFERRED: 23 (31%)
+- EXTRACTED: 52 (70%)
+- INFERRED: 22 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

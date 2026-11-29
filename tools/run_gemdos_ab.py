@@ -24,7 +24,7 @@
 #  Usage : run_gemdos_ab.py [--build build] [--out DIR] [--verbose] [rom…]
 #  (ROM par défaut : tos104us, tos206us, etos192us ; TOS Atari = médias privés)
 # =============================================================================
-import argparse, os, shutil, subprocess, sys, tempfile
+import argparse, os, re, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'gemdos_ab'))
@@ -86,6 +86,18 @@ def compare(reg, a, b, normalize):
     return out
 
 
+def run_error(returncode, text, last_record):
+    if returncode:
+        return f'headless exited with code {returncode}'
+    # Le dernier appel de la table principale publie D0 et, selon le test, un dump.
+    # Exiger la fin de ligne AUX : un arrêt au milieu du dernier octet est un échec.
+    record, dump_bytes = last_record
+    dump = f' [0-9A-Fa-f]{{{2 * dump_bytes}}}' if dump_bytes else ''
+    if not re.search(rf'(?:^|\n){record} [0-9A-Fa-f]{{8}}{dump}\n', text):
+        return f'incomplete serial output (missing final record {record})'
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser(description='GEMDOS A/B bench: floppy (real GEMDOS) vs --gemdos folder')
     ap.add_argument('--build', default=os.path.join(ROOT, 'build'))
@@ -102,26 +114,26 @@ def main():
     h_prg = cases_host.mk_host(); l_prg = cases_main.mk_leak('C:')
 
     jobs = []
-    def job(tag, rom, setup, frames):
+    def job(tag, rom, setup, frames, last_record):
         w = os.path.join(out, tag)
         shutil.rmtree(w, ignore_errors=True); os.makedirs(os.path.join(w, 'G'))
         open(os.path.join(w, 'blank.st'), 'wb').write(floppy([]))
         cmd = [hl, os.path.join(ROOT, 'roms', rom), '--machine', 'st', '--mem', '1m'] + setup(w) + \
               ['--serial-dump', os.path.join(w, 'ser.txt'), '--frames', str(frames)]
-        jobs.append((w, cmd))
+        jobs.append((w, cmd, last_record))
 
     def put(path, data): open(path, 'wb').write(data)
     for rom in args.roms:
         t = rom.replace('.img', '')
         k = 4 if '206' in t else 1       # TOS 2.06 sur ST : ~7 000 trames avant le bureau
         job('f_' + t, rom, lambda w: (put(os.path.join(w, 'a.st'), floppy([('T.PRG', t_prg)])),
-            ['--disk', os.path.join(w, 'a.st'), '--fastfdc', '--auto', 'A:\\T.PRG'])[1], 3000 * k)
+            ['--disk', os.path.join(w, 'a.st'), '--fastfdc', '--auto', 'A:\\T.PRG'])[1], 3000 * k, ('00F2', 0))
         job('g_' + t, rom, lambda w: (put(os.path.join(w, 'G', 'T.PRG'), t_prg),
-            ['--gemdos', os.path.join(w, 'G'), '--disk', os.path.join(w, 'blank.st'), '--auto', 'C:\\T.PRG'])[1], 3000 * k)
+            ['--gemdos', os.path.join(w, 'G'), '--disk', os.path.join(w, 'blank.st'), '--auto', 'C:\\T.PRG'])[1], 3000 * k, ('00F2', 0))
         job('ra_' + t, rom, lambda w: (put(os.path.join(w, 'a.st'), floppy([('R.PRG', ra)])),
-            ['--disk', os.path.join(w, 'a.st'), '--fastfdc', '--auto', 'A:\\R.PRG'])[1], 2500 * k)
+            ['--disk', os.path.join(w, 'a.st'), '--fastfdc', '--auto', 'A:\\R.PRG'])[1], 2500 * k, ('001B', 8))
         job('rc_' + t, rom, lambda w: (put(os.path.join(w, 'G', 'R.PRG'), rc),
-            ['--gemdos', os.path.join(w, 'G'), '--disk', os.path.join(w, 'blank.st'), '--auto', 'C:\\R.PRG'])[1], 2500 * k)
+            ['--gemdos', os.path.join(w, 'G'), '--disk', os.path.join(w, 'blank.st'), '--auto', 'C:\\R.PRG'])[1], 2500 * k, ('001B', 8))
 
     def host_setup(w):
         g = os.path.join(w, 'G')
@@ -131,7 +143,9 @@ def main():
                      ('caf\u00e9.txt', b'acc'), ('archive.tar.gz', b'gz'), ('lowercase.txt', b'lc'), ('.hidden', b'x')):
             put(os.path.join(g, n), c)
         return ['--gemdos', g, '--disk', os.path.join(w, 'blank.st'), '--auto', 'C:\\H.PRG']
-    job('h_tos104us', 'tos104us.img', host_setup, 3000)
+    host_rom = 'tos104us.img' if os.path.isfile(os.path.join(ROOT, 'roms', 'tos104us.img')) else args.roms[0]
+    host_tag = 'h_' + host_rom.replace('.img', '')
+    job(host_tag, host_rom, host_setup, 12000 if '206' in host_rom else 3000, ('0031', 0))
 
     leak_roms = [r for r in ('tos100us.img', 'tos102us.img', 'tos104us.img')
                  if os.path.exists(os.path.join(ROOT, 'roms', r))]
@@ -140,24 +154,30 @@ def main():
             put(os.path.join(w, 'G', 'T.PRG'), t_prg)
             put(os.path.join(w, 'a.st'), floppy([('T.PRG', t_prg)], [('L.PRG', l_prg)]))
             return ['--gemdos', os.path.join(w, 'G'), '--disk', os.path.join(w, 'a.st'), '--fastfdc']
-        job('l_' + rom.replace('.img', ''), rom, leak_setup, 3000)
+        job('l_' + rom.replace('.img', ''), rom, leak_setup, 3000, ('0034', 0))
 
-    procs = [(w, subprocess.Popen(cmd, stdout=open(os.path.join(w, 'log.txt'), 'w'), stderr=subprocess.STDOUT))
-             for w, cmd in jobs]
-    for w, p in procs:
-        p.wait()
+    procs = []
+    for w, cmd, last_record in jobs:
+        with open(os.path.join(w, 'log.txt'), 'w') as log:
+            procs.append((w, subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT), last_record))
+    failed = False
+    for w, proc, last_record in procs:
+        returncode = proc.wait()
         try: data = open(os.path.join(w, 'ser.txt'), 'rb').read().decode('latin-1').replace('\r', '')
         except FileNotFoundError: data = ''
         open(os.path.join(w, 'res.txt'), 'w').write(data)
+        error = run_error(returncode, data, last_record)
+        if error:
+            print(f'{w}: {error}')
+            failed = True
+    if failed:
+        return 1
 
     total_raw = total = 0
-    empty = []
     for rom in args.roms:
         t = rom.replace('.img', '')
         for a, b, reg in (('f_', 'g_', reg_main), ('ra_', 'rc_', reg_rel)):
             fa, fb = os.path.join(out, a + t, 'res.txt'), os.path.join(out, b + t, 'res.txt')
-            for f in (fa, fb):
-                if not parse(f)[1]: empty.append(f)
             raw = compare(reg, fa, fb, False); nd = compare(reg, fa, fb, True)
             total_raw += len(raw); total += len(nd)
             print(f'{a}{t} vs {b}{t}: raw {len(raw)}, normalized {len(nd)}')
@@ -171,16 +191,13 @@ def main():
         kept_c = (int(d['0016'], 16) - int(d['0032'], 16)) if '0032' in d and '0016' in d else None
         kept_a = (int(d['0032'], 16) - int(d['0034'], 16)) if '0034' in d and '0032' in d else None
         same = len(set(free)) == 1 and '-' not in free
-        leak_bad |= not same or kept_c != kept_a
+        leak_bad |= not same or kept_c is None or kept_a is None or kept_c != kept_a
         print(f'Pexec 0 leak {rom}: Malloc(-1) {" ".join(free)} ->',
               'constant' if same else 'LEAKS', f'| Ptermres kept C: {kept_c} A: {kept_a}')
     if args.verbose:
         print('host names (NeoST only):')
-        print(open(os.path.join(out, 'h_tos104us', 'res.txt')).read())
+        print(open(os.path.join(out, host_tag, 'res.txt')).read())
     print(f'runs in {out}')
-    if empty:
-        print('NO OUTPUT (boot too slow or ROM missing):', *empty, sep='\n  ')
-        return 1
     return 1 if leak_bad else 0
 
 

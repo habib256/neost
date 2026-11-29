@@ -1,50 +1,56 @@
 # Community 93
 
-> 22 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **Isp1160.cpp** (24 connections) — `src/io/Isp1160.cpp`
-- **.dataPortRead()** (5 connections) — `src/io/Isp1160.hpp`
-- **.dataPortWrite()** (5 connections) — `src/io/Isp1160.hpp`
-- **.attach()** (5 connections) — `src/io/Isp1160.hpp`
-- **.sync()** (5 connections) — `src/io/Isp1160.hpp`
-- **.cartRead()** (5 connections) — `src/io/Isp1160.hpp`
-- **.finishFifo()** (4 connections) — `src/io/Isp1160.hpp`
-- **.writeReg()** (4 connections) — `src/io/Isp1160.hpp`
-- **.softReset()** (4 connections) — `src/io/Isp1160.hpp`
-- **.portPower()** (3 connections) — `src/io/Isp1160.hpp`
-- **.serialize()** (3 connections) — `src/io/Isp1160.hpp`
-- **.reset()** (3 connections) — `src/io/Isp1160.hpp`
-- **.is32()** (3 connections) — `src/io/Isp1160.hpp`
-- **.readReg()** (2 connections) — `src/io/Isp1160.hpp`
-- **.keyEvent()** (2 connections) — `src/io/Isp1160.hpp`
-- **.mouseEvent()** (2 connections) — `src/io/Isp1160.hpp`
-- **.poll()** (2 connections) — `src/io/Isp1160.hpp`
-- **.trace()** (2 connections) — `src/io/Isp1160.hpp`
-- **.updateIrq()** (2 connections) — `src/io/Isp1160.hpp`
-- **Kind** (1 connections)
-- **StateArchive** (1 connections)
-- **string** (1 connections)
+- **Archive.cpp** (30 connections) — `src/util/Archive.cpp`
+- **.open()** (13 connections) — `src/util/Archive.hpp`
+- **extractZip()** (12 connections) — `src/util/Archive.cpp`
+- **gunzip()** (12 connections) — `src/util/Archive.cpp`
+- **size** (12 connections) — `src/util/Archive.cpp`
+- **listZip()** (11 connections) — `src/util/Archive.cpp`
+- **.extract()** (9 connections) — `src/util/Archive.hpp`
+- **Débogage headless (l'outil n°1)** (9 connections) — `DEV.md`
+- **string** (8 connections)
+- **fail()** (7 connections) — `src/util/Archive.cpp`
+- **inflateRaw()** (7 connections) — `src/util/Archive.cpp`
+- **data** (7 connections) — `src/util/Archive.cpp`
+- **utf16ToUtf8()** (6 connections) — `src/util/Archive.cpp`
+- **is7z()** (5 connections) — `src/util/Archive.cpp`
+- **isGzip()** (5 connections) — `src/util/Archive.cpp`
+- **safeMemberPath()** (5 connections) — `src/util/Archive.cpp`
+- **isZip()** (4 connections) — `src/util/Archive.cpp`
+- **le16()** (4 connections) — `src/util/Archive.cpp`
+- **le32()** (4 connections) — `src/util/Archive.cpp`
+- **size_t** (3 connections)
+- **Techniques vérifiées** (1 connections) — `DEV.md`
 
 ## Relationships
 
-- [Community 45](Community_45.md) (18 shared connections)
-- [Community 452](Community_452.md) (4 shared connections)
-- [Community 173](Community_173.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 253](Community_253.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 452](Community_452.md) (11 shared connections)
+- [Community 491](Community_491.md) (5 shared connections)
+- [Community 213](Community_213.md) (5 shared connections)
+- [Community 163](Community_163.md) (5 shared connections)
+- [Community 141](Community_141.md) (3 shared connections)
+- [Community 4](Community_4.md) (3 shared connections)
+- [Community 95](Community_95.md) (2 shared connections)
+- [Community 350](Community_350.md) (1 shared connections)
+- [Community 538](Community_538.md) (1 shared connections)
+- [Community 222](Community_222.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Isp1160.cpp`
-- `src/io/Isp1160.hpp`
+- `DEV.md`
+- `src/util/Archive.cpp`
+- `src/util/Archive.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 45 (79%)
-- INFERRED: 12 (21%)
+- EXTRACTED: 98 (89%)
+- INFERRED: 12 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

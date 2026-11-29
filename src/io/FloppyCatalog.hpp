@@ -34,6 +34,7 @@ struct FloppyCatalog {
     std::vector<FloppyEntry> autoFolder; // contenu de \AUTO (vide sans dossier AUTO)
     // Dossiers de la racine (hors AUTO) et leur contenu, 16 au plus.
     std::vector<std::pair<std::string, std::vector<FloppyEntry>>> folders;
+    bool foldersTruncated = false;       // au-delà du plafond : unicité d'un programme en dossier inconnue
 };
 
 // Lit un secteur LOGIQUE de 512 octets ; faux s'il manque.

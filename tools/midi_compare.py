@@ -129,7 +129,7 @@ def read_smf(path: str):
         i = end
     raw.sort()
     # ticks → secondes, tempo par morceaux (défaut 120 bpm = 500 000 µs/noire)
-    tempos.sort()
+    tempos.sort(key=lambda event: event[0])     # à tick égal, le dernier tempo de la piste prend effet
     out, cur_tick, cur_sec, cur_us, ti = [], 0, 0.0, 500000, 0
     for tick, _o, msg in raw:
         while ti < len(tempos) and tempos[ti][0] <= tick:
@@ -216,7 +216,7 @@ def compare(log_path, smf_path, tol_ms, min_notes, max_notes, dur_tol_ms):
     if len(got) < min_notes:
         fails.append(f"moins de {min_notes} notes émises ({len(got)})")
     n = min(len(got), len(want))
-    if len(got) != len(want) and not max_notes:
+    if len(got) != len(want):
         fails.append(f"nombre de notes : attendu {len(want)}, émis {len(got)}")
     pitch_bad = [(i, w, g) for i, (w, g) in enumerate(zip(want, got)) if (w[1], w[2]) != (g[1], g[2])]
     if pitch_bad:
@@ -233,16 +233,25 @@ def compare(log_path, smf_path, tol_ms, min_notes, max_notes, dur_tol_ms):
             fails.append(f"pente de tempo {slope:.4f} (tolérance ±0,5 %)")
         if jitter * 1000 > tol_ms:
             fails.append(f"gigue σ {jitter * 1000:.2f} ms > {tol_ms} ms")
-        # Durées : tolérance À PART, plus large. Cubase Lite émet ses note-off avec un
-        # tick interne d'avance (mesuré : −1,6 ms à 150 bpm, −5 ms à 55 bpm, constant par
-        # morceau) — c'est le séquenceur, pas l'ACIA : les note-on, eux, tiennent la gigue.
-        dur_bad = [(w, g) for w, g in zip(want[:n], got[:n])
-                   if w[4] is not None and g[4] is not None
-                   and abs(w[4] - g[4]) * 1000 > dur_tol_ms + 2.0 * w[4]]   # + 0,2 % (pente de tempo)
-        if dur_bad:
-            w, g = dur_bad[0]
-            fails.append(f"{len(dur_bad)} durées hors tolérance ; ex. n{w[2]} attendu "
-                         f"{w[4] * 1000:.1f} ms, émis {g[4] * 1000:.1f} ms")
+    # Durées : Cubase Lite avance ses note-off d'un tick (−1,6 à −5 ms mesurés).
+    # Une seule note suffit à mesurer sa durée. En mode préfixe, une dernière
+    # note tenue peut dépasser la capture ; le journal date chaque message émis.
+    last_time = max((t for t, _ in got_msgs), default=0.0)
+    dur_bad = []
+    for w, g in zip(want, got):
+        if w[4] is None:
+            continue
+        tolerance = dur_tol_ms / 1000 + .002 * w[4]
+        if g[4] is None:
+            if not max_notes or last_time - g[0] > w[4] + tolerance:
+                dur_bad.append((w, g))
+        elif abs(w[4] - g[4]) > tolerance:
+            dur_bad.append((w, g))
+    if dur_bad:
+        w, g = dur_bad[0]
+        observed = "note-off absent" if g[4] is None else f"{g[4] * 1000:.1f} ms"
+        fails.append(f"{len(dur_bad)} durées hors tolérance ; ex. n{w[2]} attendu "
+                     f"{w[4] * 1000:.1f} ms, émis {observed}")
     # Pédale : bornée à la fenêtre [1re note, dernière note comparée] de chaque côté.
     # Avant la 1re note, Cubase envoie son « reset » de Play (CC64=0, CC121… sur les
     # 16 canaux) — ce n'est pas le morceau, on l'ignore.

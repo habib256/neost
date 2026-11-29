@@ -1,46 +1,39 @@
 # Community 437
 
-> 15 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Fpu.cpp** (36 connections) — `src/io/Fpu.cpp`
-- **.completeInput()** (10 connections) — `src/io/Fpu.hpp`
-- **.decodeFmt()** (9 connections) — `src/io/Fpu.hpp`
-- **.setIdle()** (9 connections) — `src/io/Fpu.hpp`
-- **.checkException()** (7 connections) — `src/io/Fpu.hpp`
-- **.write8()** (7 connections) — `src/io/Fpu.hpp`
-- **.sfFold()** (6 connections) — `src/io/Fpu.hpp`
-- **.read8()** (5 connections) — `src/io/Fpu.hpp`
-- **.restoreHeader()** (5 connections) — `src/io/Fpu.hpp`
-- **.condition()** (4 connections) — `src/io/Fpu.hpp`
-- **get32()** (4 connections) — `src/io/Fpu.cpp`
-- **.reset()** (3 connections) — `src/io/Fpu.hpp`
-- **get64()** (3 connections) — `src/io/Fpu.cpp`
-- **.roundMode()** (2 connections) — `src/io/Fpu.hpp`
-- **.trace()** (2 connections) — `src/io/Fpu.hpp`
+- **libretro_frontier_logic.cpp** (20 connections) — `tests/libretro_frontier_logic.cpp`
+- **testMediaState()** (12 connections) — `tests/libretro_frontier_logic.cpp`
+- **makeMachine()** (5 connections) — `tests/libretro_frontier_logic.cpp`
+- **readFile()** (4 connections) — `tests/libretro_frontier_logic.cpp`
+- **writeFile()** (4 connections) — `tests/libretro_frontier_logic.cpp`
+- **makeImage()** (3 connections) — `tests/libretro_frontier_logic.cpp`
+- **testMachineReconstruct()** (3 connections) — `tests/libretro_frontier_logic.cpp`
+- **testLogSink()** (2 connections) — `tests/libretro_frontier_logic.cpp`
+- **string** (2 connections)
+- **Machine** (1 connections)
+- **unique_ptr** (1 connections)
 
 ## Relationships
 
-- [Community 480](Community_480.md) (17 shared connections)
-- [Community 20](Community_20.md) (12 shared connections)
-- [Community 477](Community_477.md) (9 shared connections)
-- [Community 15](Community_15.md) (3 shared connections)
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 507](Community_507.md) (2 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 419](Community_419.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 452](Community_452.md) (9 shared connections)
+- [Community 160](Community_160.md) (5 shared connections)
+- [Community 4](Community_4.md) (5 shared connections)
+- [Community 23](Community_23.md) (3 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 304](Community_304.md) (1 shared connections)
+- [Community 288](Community_288.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.cpp`
-- `src/io/Fpu.hpp`
+- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 53 (65%)
-- INFERRED: 28 (35%)
+- EXTRACTED: 33 (80%)
+- INFERRED: 8 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -102,13 +102,11 @@ bool Rewind::stepBack(Machine& m, std::string* why) {
     // de nouveau valides.
     if (!m.stateHeaderOk(target.state.data(), target.state.size()))
         return fail("State refused");
-    if (skipLast) ring_.pop_back();      // `target` (l'avant-dernier) reste valide
-    // Le média d'abord : la remontée arme des transitions que loadState écrase ensuite.
-    for (int drive = 0; drive < 2; ++drive)
-        if (target.disk[drive] && !m.fdc.restoreMedia(drive, *target.disk[drive]))
-            return fail("Floppy image is gone");
-    if (!m.loadState(target.state.data(), target.state.size()))
-        return fail("State refused");
+    if (!m.fdc.restoreMediaPair(target.disk[0].get(), target.disk[1].get(), [&] {
+            return m.loadState(target.state.data(), target.state.size());
+        }))
+        return fail(m.lastStateError().empty() ? "Floppy image is gone" : "State refused");
+    if (skipLast) ring_.pop_back();
     since_ = 0;
     return true;
 }

@@ -1,25 +1,24 @@
 # Community 582
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **TTResult** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **MATCH** (1 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **NO_MATCH** (1 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **NO_WRITE** (1 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **retro_core_option_value** (3 connections) — `src/libretro/libretro.h`
+- **label** (1 connections) — `src/libretro/libretro.h`
+- **value** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 229](Community_229.md) (2 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MMU/MMU040.h`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

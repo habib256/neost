@@ -125,6 +125,29 @@ int main() {
         r.out.clear();
         r.type("AT+FCLASS=0\r");
         expect(r.out == "OK\r\n", "extended command tolerated");
+        r.out.clear();
+        r.type("AT E 1 I\r");
+        expect(r.out == "NeoST virtual Hayes modem (TCP bridge)\r\nOK\r\n",
+               "spaces before the echo parameter preserve the following command");
+        r.out.clear();
+        r.type("ATE2I\r");
+        expect(r.out == "ATE2I\rERROR\r\n", "invalid echo value stops before I");
+        r.out.clear();
+        r.type("ATE0\r");
+        expect(r.out == "ATE0\rOK\r\n", "rejected echo value leaves the previous setting");
+        r.out.clear();
+        const std::string fullLine = "ATE1" + std::string(196, ' ');
+        r.type(fullLine + "I\r");
+        expect(r.out == "ERROR\r\n", "oversized AT line rejected at CR");
+        r.out.clear();
+        r.type("AT\r");
+        expect(r.out == "OK\r\n", "truncated echo setting was never executed");
+        r.out.clear();
+        r.type(fullLine + "\r");
+        expect(r.out == "OK\r\n", "AT line exactly at the limit is accepted");
+        r.out.clear();
+        r.type("ATE0\r");
+        expect(r.out == "ATE0\rOK\r\n", "full-length command set echo and next line works");
         // Port hors bornes ou non numérique : refusé, sans numéroter. std::atoi
         // repliait 4294967319 sur 23 (fuzz du 2026-11-16).
         for (const char* bad : { "ATDT127.0.0.1:4294967319\r", "ATDT127.0.0.1:23abc\r",

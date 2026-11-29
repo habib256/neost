@@ -116,7 +116,13 @@ public:
     // seule sur Mega STE : cf. Fdc::read8) — pour les bancs.
     uint16_t densityMode() const { return densityMode_; }
     // Même chose pour la seule disquette montée dans `drive` (jusqu'au prochain montage).
-    void setDiskHostWriteBack(int drive, bool on) { drive_[drive & 1].hostWriteBack = on; }
+    void setDiskHostWriteBack(int drive, bool on) {
+        auto& disk = drive_[drive & 1];
+        if (disk.hostWriteBack != on) {
+            disk.hostWriteBack = on;
+            touchMedia(disk);  // le retour arrière conserve ce réglage dans MediaCopy
+        }
+    }
     bool fastFdc() const { return fastFloppy_; }
 
     // Monte/éjecte une image (.st, .msa, .dim, .stx, .ipf) dans le lecteur `drive`
@@ -143,7 +149,8 @@ public:
     // lit la table de partitions et monte les partitions FAT (C:, D:…). Cf. io/Acsi.hpp.
     bool mountAcsi(const std::string& path, int target = 0) { return acsi_.mount(target, path); }
     bool replaceAcsiImage(const std::string& path, int target = 0) { return acsi_.replaceImage(target, path); }
-    void unmountAcsi() { acsi_.unmountAll(); }   // le TOS ne le verra qu'au prochain boot
+    bool unmountAcsi() { return acsi_.unmountAll(); }
+    bool unmountAcsi(int target) { return acsi_.unmountTarget(target); }
     bool acsiActive() const { return acsi_.anyEnabled(); }
     // Empreinte de l'image montée sur `target` (chemin + taille), 0 si aucune — portée
     // par l'en-tête des save-states (Machine::stateHeaderOk), cf. Acsi::imageFingerprint.
@@ -195,6 +202,10 @@ public:
     // Remonte le média copié (chemin, puis contenu .ST et overlays) et réécrit le fichier
     // hôte au même instant. Faux si l'image ne se remonte plus.
     bool restoreMedia(int drive, const MediaCopy& copy);
+    // Prépare les deux lecteurs avant de rappeler la restauration de la machine.
+    // Un refus (média ou état) conserve les lecteurs et leurs fichiers hôtes.
+    bool restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
+                          const std::function<bool()>& loadState);
     static uint64_t mediaCopyGeneration(const MediaCopy& copy);
     static std::size_t mediaCopyBytes(const MediaCopy& copy);
     // États AUTONOMES (Machine::saveStateWithMedia) : le média d'un lecteur en octets.
@@ -215,10 +226,10 @@ public:
     // présent ; refuse un chemin relatif ou portant « .. » (le chemin vient d'un état,
     // donc d'un fichier que l'utilisateur a pu recevoir) et une copie STX (rien à
     // écrire). Vrai si le fichier existe en sortie.
-    static bool recreateMediaFile(const MediaCopy& copy);
+    static bool recreateMediaFile(const MediaCopy& copy, std::string* created = nullptr);
     // recreateMediaFile là où le filtre l'admet (setMediaRecreateFilter) ; ailleurs, rien
     // n'est créé et la réponse est vraie : au résolveur de restoreMedia de trancher.
-    bool recreateMediaIfAllowed(const MediaCopy& copy) const;
+    bool recreateMediaIfAllowed(const MediaCopy& copy, std::string* created = nullptr) const;
     // Une commande est en cours sur un STX : ses dates suivent la piste réelle, on n'y
     // prend pas d'instantané. Sur un .ST le save-state porte la commande entière : l'exclure
     // aussi priverait de retour arrière les chargeurs qui lisent sans relâche.

@@ -138,7 +138,7 @@ void usage() {
         "                    to F and exit: feeds the same input to the Hatari oracle\n"
         "  --mouse-at N S    mouse script from frame N: L/R/U/D = +/-8 px, l/r/u/d = the same\n"
         "                    move with the left button held (drag), 1/2 = left/\n"
-        "                    right click, . = idle (one frame each)\n"
+        "                    right click, 3 = both buttons, . = idle (one frame each)\n"
         "                    (repeatable)\n"
         "  --mouse-step N    displacement per L/R/U/D token (1..127, default 8)\n"
         "  --joy P1[,P0]     hold a joystick state (bits up$01 down$02 l$04 r$08 fire$80)\n"
@@ -1690,7 +1690,7 @@ int main(int argc, char** argv) {
     // naviguer un menu souris (ex. Vroom). Un token = une trame ; L/R/U/D = déplacement
     // (±8 px), '1' = clic gauche, '2' = clic droit (appui+relâche sur 2 trames), '.' = idle.
     // RÉPÉTABLE. Si deux scripts se CHEVAUCHENT sur une trame, le DERNIER de la ligne de
-    // commande gagne (ils sont appliqués dans l'ordre) ; s'ils ne se chevauchent pas, ils
+    // commande gagne ; s'ils ne se chevauchent pas, ils
     // jouent tous les deux.
     std::vector<std::pair<int, std::string>> mouseAtList;
     int mouseStep = 8;
@@ -1971,7 +1971,17 @@ int main(int argc, char** argv) {
             }
             joyAtList.emplace_back(f, uint8_t(v));
         }
-        else if (!std::strcmp(a, "--mouse-at"))    { const int f = argFrame(a, next(a)); mouseAtList.emplace_back(f, next(a)); }
+        else if (!std::strcmp(a, "--mouse-at")) {
+            const int f = argFrame(a, next(a));
+            const std::string script = next(a);
+            const auto bad = script.find_first_not_of(".LRUDlrud123");
+            if (bad != std::string::npos) {
+                std::fprintf(stderr, "--mouse-at: unknown mouse token '%c' at frame offset %zu\n",
+                             script[bad], bad);
+                return 2;
+            }
+            mouseAtList.emplace_back(f, script);
+        }
         else if (!std::strcmp(a, "--mouse-step")) {
             const char* value = next(a);
             char* end = nullptr;
@@ -2474,10 +2484,9 @@ int main(int argc, char** argv) {
             configFile = neost::cfgpath::resolve(exeDir.string(), neost::cfgpath::systemProbe());
         }
         const auto cache = fs::path(configFile).parent_path() / "archives";
-        const auto dir = ar::unpackDirFor(path, cache.string());
         std::vector<std::string> images;
         std::string error = "cannot read the archive";
-        if (dir.empty() || !ar::unpackFloppies(path, dir, images, &error)) {
+        if (!ar::unpackFloppies(path, cache.string(), images, &error)) {
             std::fprintf(stderr, "[headless] %s: %s\n", path.c_str(), error.c_str());
             return false;
         }
@@ -2557,6 +2566,13 @@ int main(int argc, char** argv) {
             outFail = true;
         }
     }
+    auto finishPrinter = [&](int rc) {
+        if (!machine.closePrinterFile()) {
+            std::fprintf(stderr, "[headless] FAILED printer capture %s (disk full?)\n", printerPath.c_str());
+            return 1;
+        }
+        return rc;
+    };
     if (machine.machineType() == MachineType::Tt && scsiImg.empty()) scsiImg = configuredScsi;
     if (!scsiImg.empty()) {
         if (machine.bus.machine != MachineType::Tt) {
@@ -2896,7 +2912,7 @@ int main(int argc, char** argv) {
     // Exécution déterministe : nombre fixe de trames (pas de Date/random/sleep).
     // Symboles (débogueur) : charge la table puis résout les breakpoints par nom.
     if (!symbolsPath.empty()) {
-        if (symbols.load(symbolsPath, symBase))
+        if (symbols.load(symbolsPath, symBase, machine.bus.addressMask()))
             std::fprintf(stderr, "[headless] symbols: %zu loaded from %s\n",
                          symbols.count(), symbolsPath.c_str());
         else {
@@ -3004,7 +3020,7 @@ int main(int argc, char** argv) {
         std::fprintf(stderr, "[rewind-test] state %s | replay %s | media %s | budget %s | stx %s | off %s\n",
                      sameState ? "OK" : "DIFF", sameReplay ? "OK" : "DIFF", media ? "OK" : "FAIL",
                      budget ? "OK" : "FAIL", stx ? "OK" : "FAIL", off ? "OK" : "FAIL");
-        return (sameState && sameReplay && media && budget && stx && off) ? 0 : 1;
+        return finishPrinter((sameState && sameReplay && media && budget && stx && off) ? 0 : 1);
     }
 
     // Save-state — test de DÉTERMINISME (le vrai) : run N trames → save A → passe DIRECTE
@@ -3041,7 +3057,7 @@ int main(int argc, char** argv) {
         }
         std::fprintf(stderr, "[save-state-det] screen %s | re-serialized state %s\n",
                      screenEq ? "OK (identical)" : "DIFF", stateEq ? "OK (identical)" : "DIFF");
-        return (stateEq && screenEq) ? 0 : 1;
+        return finishPrinter((stateEq && screenEq) ? 0 : 1);
     }
     for (uint32_t a : breakAddrs) machine.cpu.setBreakpoint(a);   // débogueur : breakpoints PC
     for (uint32_t a : watchAddrs) machine.cpu.setWatchpoint(a);   // débogueur : watchpoints mémoire
@@ -3125,7 +3141,7 @@ int main(int argc, char** argv) {
                          "TRUNCATED (disk full?)\n", tracePath.c_str());
             return 1;
         }
-        return rc;
+        return finishPrinter(rc);
     }
 
     bool traceAttached = false;   // --trace-from réellement atteint ? (cf. garde de fin)
@@ -3227,6 +3243,10 @@ int main(int argc, char** argv) {
         if (soundDump) dumpFrame();
         periodicShot(framesRun);
     };
+    bool mouseButtonHeld = false;
+    bool joyScriptWasActive = false;
+    // Un --joy-at ultérieur ne change que le port 1, même après --load-state.
+    if (!haveJoy) machine.ikbd.hostJoystick(joy0Hold, joy1Hold);
     for (int frame = 0; frame < frames; ++frame) {
         // Sonde périodique : l'état publié est celui qui SUIT `frame` trames exécutées
         // (même convention que --dump-at) et PRÉCÈDE les injections de la trame
@@ -3336,87 +3356,61 @@ int main(int argc, char** argv) {
             machine.pressPortButton();
             std::fprintf(stderr, "[headless] cartridge button pressed at frame %d\n", frame);
         }
+        // Une seule entrée souris par trame. Les déplacements sont RELATIFS et
+        // s'additionneraient si l'on envoyait aussi les scripts masqués.
+        char mouseToken = 0;
+        for (auto it = mouseAtList.rbegin(); it != mouseAtList.rend(); ++it) {
+            if (frame < it->first) continue;
+            const auto idx = std::size_t(frame - it->first);
+            if (idx < it->second.size()) { mouseToken = it->second[idx]; break; }
+        }
+        if (mouseToken || mouseButtonHeld) {
+            int dx = 0, dy = 0;
+            bool left = false, right = false;
+            switch (mouseToken) {
+                case 'l': left = true; [[fallthrough]];
+                case 'L': dx = -mouseStep; break;
+                case 'r': left = true; [[fallthrough]];
+                case 'R': dx = mouseStep; break;
+                case 'u': left = true; [[fallthrough]];
+                case 'U': dy = -mouseStep; break;
+                case 'd': left = true; [[fallthrough]];
+                case 'D': dy = mouseStep; break;
+                case '1': left = true; break;
+                case '2': right = true; break;
+                case '3': left = right = true; break;
+                default: break;  // '.' ou fin d'un appui : relâchement.
+            }
+            machine.mouseEvent(dx, dy, left, right);
+            machine.cpu.updateIpl();
+            mouseButtonHeld = left || right;
+        }
+
+        // --joy-at change l'état tenu, y compris pendant une fenêtre de script.
+        bool joyChanged = false;
         for (const auto& ja : joyAtList) {
             if (frame != ja.first) continue;
-            // --joy-at ne règle que le port 1 : le port 0 garde le --joy P1,P0 tenu (il
-            // était remis à 0, ce qui lâchait la souris/le second joystick tenu).
-            const uint8_t p0 = haveJoy ? joy0Hold : 0;
-            machine.ikbd.setJoystick(p0, ja.second);
-            machine.bus.setStePadInput(p0, ja.second);   // joypads STE ($FF9200/02)
+            joy1Hold = ja.second;
+            joyChanged = true;
+            haveJoy = true;
             std::fprintf(stderr, "[headless] joystick applied at frame %d: port1=$%02X\n", frame, ja.second);
         }
-        // Script souris daté (--mouse-at) : 1 token = 1 trame. Pilote un menu souris.
-        // Statiques : l'état des BOUTONS est global à la souris, pas au script —
-        // deux scripts successifs ne doivent pas perdre un appui en cours.
-        static bool mClickL = false, mClickR = false;
-        for (const auto& ms : mouseAtList) {
-            const std::string& mouseAt = ms.second;
-            if (frame < ms.first) continue;
-            const int idx = frame - ms.first;
-            // Script terminé sur un appui (« ...1 ») : relâché à la trame suivante,
-            // sinon le bouton restait tenu indéfiniment (un double-clic de bureau
-            // ouvrait alors plusieurs fenêtres).
-            if (idx == (int)mouseAt.size() && (mClickL || mClickR)) {
-                mClickL = mClickR = false;
-                machine.mouseEvent(0, 0, false, false);
-                machine.cpu.updateIpl();
-                continue;
-            }
-            if (idx < (int)mouseAt.size()) {
-                const char t = mouseAt[idx];
-                int dx = 0, dy = 0; bool l = false, r = false;
-                switch (t) {
-                    case 'L': dx = -mouseStep; break;
-                    case 'R': dx =  mouseStep; break;
-                    case 'U': dy = -mouseStep; break;
-                    case 'D': dy =  mouseStep; break;
-                    // Glisser (A15) : déplacement bouton gauche TENU, pour un glisser-déposer.
-                    case 'l': dx = -mouseStep; l = true; mClickL = true; break;
-                    case 'r': dx =  mouseStep; l = true; mClickL = true; break;
-                    case 'u': dy = -mouseStep; l = true; mClickL = true; break;
-                    case 'd': dy =  mouseStep; l = true; mClickL = true; break;
-                    case '1': l = true; mClickL = true; break;   // clic gauche : appui
-                    case '2': r = true; mClickR = true; break;   // clic droit : appui
-                    case '3': l = r = true; mClickL = mClickR = true; break;  // les deux (ex. nitro Super Hang-On)
-                    default: break;                              // '.' = idle
-                }
-                // Maintien d'un clic : si la trame précédente était un appui et celle-ci
-                // ne l'est pas, on relâche (paquet bouton=0) pour finir le clic.
-                const bool leftHeld = t == '1' || t == '3' || t == 'l' || t == 'r' || t == 'u' || t == 'd';
-                if (!leftHeld && mClickL) { l = false; mClickL = false; }
-                if (t != '2' && t != '3' && mClickR) { r = false; mClickR = false; }
-                machine.mouseEvent(dx, dy, l, r);
-                machine.cpu.updateIpl();
-            }
+        const uint8_t* joyMask = nullptr;
+        for (auto it = joyScrList.rbegin(); it != joyScrList.rend(); ++it) {
+            if (frame < it->first) continue;
+            const auto idx = std::size_t(frame - it->first);
+            if (idx < it->second.size()) { joyMask = &it->second[idx]; break; }
         }
-        // Script joystick daté (--joy-script) : 1 token = 1 trame. Pulse feu / déplace
-        // une sélection dans un menu joystick (ex. menu Vroom atteint au feu).
-        bool scriptActive = false, scriptEnded = false;
-        for (const auto& js : joyScrList) {
-            const std::vector<uint8_t>& joyScr = js.second;
-            if (frame < js.first) continue;
-            const int idx = frame - js.first;
-            if (idx < (int)joyScr.size()) {
-                const uint8_t st = joyScr[std::size_t(idx)];   // script COMPILÉ
-                machine.ikbd.setJoystick(0, st);
-                machine.bus.setStePadInput(0, st);   // joypads STE ($FF9200/02)
-                machine.cpu.updateIpl();
-                scriptActive = true;
-            } else if (idx == (int)joyScr.size()) {
-                scriptEnded = true;
-            }
-        }
-        // Fin de fenêtre d'un script : le --joy TENU reprend (l'aide le promet — le script
-        // ne le masque que « pendant cette fenêtre »). Le port restait jusque-là sur le
-        // dernier masque du script : « --joy 80 --joy-script 10 . » lâchait le feu pour
-        // tout le reste du run.
-        if (scriptEnded && !scriptActive && haveJoy) {
-            machine.ikbd.setJoystick(joy0Hold, joy1Hold);
-            machine.bus.setStePadInput(joy0Hold, joy1Hold);
+        if (joyMask || joyChanged || (joyScriptWasActive && haveJoy)) {
+            const uint8_t p0 = joyMask ? 0 : joy0Hold;
+            const uint8_t p1 = joyMask ? *joyMask : joy1Hold;
+            machine.setJoysticks(p0, p1);
             machine.cpu.updateIpl();
-            std::fprintf(stderr, "[headless] joystick script ended at frame %d: held --joy "
-                                 "restored (port1=$%02X port0=$%02X)\n", frame, joy1Hold, joy0Hold);
+            if (joyScriptWasActive && !joyMask)
+                std::fprintf(stderr, "[headless] joystick script ended at frame %d: held --joy "
+                                     "restored (port1=$%02X port0=$%02X)\n", frame, p1, p0);
         }
+        joyScriptWasActive = joyMask != nullptr;
         machine.runFrame();
         hashLines(frame + 1);
         framesRun = frame + 1;
@@ -3781,5 +3775,5 @@ int main(int argc, char** argv) {
         }
         consoleLog = nullptr;
     }
-    return outFail ? 1 : 0;   // une sortie fichier a échoué → visible du runner
+    return finishPrinter(outFail ? 1 : 0);   // une sortie fichier a échoué → visible du runner
 }

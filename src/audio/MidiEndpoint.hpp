@@ -36,6 +36,13 @@ struct Endpoint {
     std::string uid;      // vide = l'hôte n'en fournit pas (ALSA)
 };
 
+// Ligne de configuration réellement ouverte par le backend (des lignes peuvent
+// manquer si un appareil est absent ou déjà réservé par un autre logiciel).
+struct OpenEndpoint {
+    std::string name, uid;
+    std::size_t configIndex;
+};
+
 // Un appareil VOULU par la configuration.
 struct Wanted {
     std::string name;
@@ -68,45 +75,33 @@ inline std::vector<int> matchEndpoints(const std::vector<Wanted>& want,
     return out;
 }
 
-// Combien d'appareils voulus un setDevices/setDestinations OUVRIRAIT maintenant.
-// C'est la garde de la boucle de reconnexion à 1 Hz : elle ne doit rappeler
-// l'ouverture que si ce nombre DIFFÈRE de ce qui est ouvert. L'ancienne garde
-// comparait au nombre d'appareils CONFIGURÉS : un appareil durablement absent la
-// rendait vraie à chaque seconde, et chaque re-tentative ferme tout d'abord —
-// donc paniquait (All Notes Off) les appareils encore branchés une fois par
-// seconde en sortie, et jetait les octets en attente une fois par seconde en
-// entrée. Un appareil absent doit coûter zéro tant que rien ne change.
-inline std::size_t countMatchable(const std::vector<Wanted>& want,
-                                  const std::vector<Endpoint>& have) {
+// La reconnexion à 1 Hz compare les appareils ET les lignes qui les pilotent.
+// Un échange entre deux scans peut garder le même nombre de ports ouverts.
+inline bool needsReconnect(const std::vector<Wanted>& want, const std::vector<Endpoint>& have,
+                           const std::vector<OpenEndpoint>& open) {
+    const auto pick = matchEndpoints(want, have);
     std::size_t n = 0;
-    for (int idx : matchEndpoints(want, have)) if (idx >= 0) ++n;
-    return n;
+    for (std::size_t w = 0; w < pick.size(); ++w) {
+        if (pick[w] < 0) continue;
+        const Endpoint& ep = have[std::size_t(pick[w])];
+        if (n >= open.size() || open[n].configIndex != w ||
+            open[n].uid != ep.uid || open[n].name != ep.name) return true;
+        ++n;
+    }
+    return n != open.size();
 }
 
-// Apprentissage des identifiants manquants. `want` = les entrées de config (uid
-// vide = à apprendre) ; `open` = les points réellement OUVERTS, dans l'ordre de la
-// config. Renvoie true si au moins un identifiant a été appris.
-//
-// JAMAIS deux fois le même identifiant — c'est le pendant de matchEndpoints, et
-// l'oubli qui rendait l'apprentissage FAUX pour son cas d'usage même : deux
-// homonymes branchés, config sans uid → les deux lignes apprenaient l'identifiant
-// du PREMIER point ouvert. Tant que les deux claviers restaient branchés, le repli
-// par nom masquait l'erreur ; on débranchait le premier, et le masque de canaux de
-// la seconde ligne pilotait le mauvais appareil. Une ligne dont l'homonyme ouvert
-// est déjà réclamé reste donc VIDE : ne rien apprendre vaut mieux qu'apprendre faux.
-inline bool learnUids(std::vector<Wanted>& want, const std::vector<Endpoint>& open) {
-    std::vector<std::string> used;
-    for (const Wanted& w : want) if (!w.uid.empty()) used.push_back(w.uid);
-    const auto taken = [&used](const std::string& u) {
-        return std::find(used.begin(), used.end(), u) != used.end();
-    };
+// Chaque identifiant appartient à la ligne effectivement ouverte, même si un
+// homonyme placé plus haut dans la configuration a échoué à l’ouverture.
+inline bool learnUids(std::vector<Wanted>& want, const std::vector<OpenEndpoint>& open) {
     bool learned = false;
-    for (Wanted& w : want) {
-        if (!w.uid.empty()) continue;
-        for (const Endpoint& o : open)
-            if (o.name == w.name && !o.uid.empty() && !taken(o.uid)) {
-                w.uid = o.uid; used.push_back(o.uid); learned = true; break;
-            }
+    for (const auto& ep : open) {
+        if (ep.configIndex >= want.size() || ep.uid.empty()) continue;
+        Wanted& w = want[ep.configIndex];
+        if (!w.uid.empty() || w.name != ep.name) continue;
+        const bool taken = std::any_of(want.begin(), want.end(),
+                                       [&](const Wanted& item) { return item.uid == ep.uid; });
+        if (!taken) { w.uid = ep.uid; learned = true; }
     }
     return learned;
 }

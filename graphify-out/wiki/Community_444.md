@@ -1,32 +1,31 @@
 # Community 444
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **NavRepeat** (6 connections) — `src/gui/NavRepeat.hpp`
-- **NavRepeat.hpp** (4 connections) — `src/gui/NavRepeat.hpp`
-- **.tick()** (2 connections) — `src/gui/NavRepeat.hpp`
-- **kFirstDelayMs** (1 connections) — `src/gui/NavRepeat.hpp`
-- **kRepeatMs** (1 connections) — `src/gui/NavRepeat.hpp`
-- **next_** (1 connections) — `src/gui/NavRepeat.hpp`
-- **previous_** (1 connections) — `src/gui/NavRepeat.hpp`
+- **Info** (10 connections) — `src/io/IpfImage.hpp`
+- **encoder** (1 connections) — `src/io/IpfImage.hpp`
+- **maxCylinder** (1 connections) — `src/io/IpfImage.hpp`
+- **maxHead** (1 connections) — `src/io/IpfImage.hpp`
+- **minCylinder** (1 connections) — `src/io/IpfImage.hpp`
+- **minHead** (1 connections) — `src/io/IpfImage.hpp`
+- **release** (1 connections) — `src/io/IpfImage.hpp`
+- **revision** (1 connections) — `src/io/IpfImage.hpp`
 
 ## Relationships
 
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 361](Community_361.md) (2 shared connections)
 - [Community 4](Community_4.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/NavRepeat.hpp`
+- `src/io/IpfImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -54,8 +54,13 @@ modem utilisable. **Échappement `+++` avec temps de garde** (2026-11-12) : sile
 `+++` d'un transfert binaire (ZMODEM, archive) avalait ses trois octets et passait en mode
 commande au milieu du flux. Les `+` d'un échappement avorté repartent comme données, dans
 l'ordre. Les lignes `AT` enchaînent plusieurs commandes (`AT&FE0&D2`) ; `Sn?`
-répond `000`. Grades : [E] pour le jeu Hayes et V.250 (aucun texte dans
-`extern/datasheets`), [F] pour le défaut `&D2`. Contrôle local : `tests/hayes_modem_logic.cpp`
+répond `000`. Les espaces sont admis dans les commandes de base. `ATE` accepte
+0 ou 1. Au-delà de 200 caractères (préfixe compris), le modem répond `ERROR` au
+retour chariot et écarte la ligne entière. NeoST fixe la limite à 200 ; les espaces,
+la commande d’écho et le traitement du dépassement sont de grade [B].
+[UIT-T V.250 (07/2003), §§ 5.2.1, 5.5 et 6.2.4](https://www.itu.int/rec/T-REC-V.250-200307-I/en).
+Les autres comportements Hayes ci-dessus sont de grade [E], le défaut `&D2`
+de grade [F]. Contrôle local : `tests/hayes_modem_logic.cpp`
 (cible `neost-modem-test`, palier `fast`, écouteur TCP sur 127.0.0.1).
 
 ```sh

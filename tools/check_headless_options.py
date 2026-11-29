@@ -68,6 +68,101 @@ def rc_of(args, stdin=None, timeout=180):
     return cp.returncode, cp.stdout + cp.stderr
 
 
+def check_input_scripts():
+    def hashes(*options):
+        rc, out = rc_of([ROM, "--no-disk", "--frames", "4", "--state-hash-every", "1", *options])
+        values = re.findall(r"^state-hash frame=(\d+) ([0-9a-f]{16})$", out, re.M)
+        return values if rc == 0 and [n for n, _ in values] == ["1", "2", "3", "4"] else []
+
+    for name, options, reference in (
+        ("Déplacements souris concurrents", ["--mouse-at", "0", "RRR", "--mouse-at", "0", "LLL"],
+         ["--mouse-at", "0", "LLL"]),
+        ("Reprise du glisser après une fenêtre prioritaire", ["--mouse-at", "0", "rr", "--mouse-at", "0", "."],
+         ["--mouse-at", "0", ".r"]),
+        ("Reprise de --joy-at à la fin du script",
+         ["--joy", "04", "--joy-at", "0", "80", "--joy-script", "1", "."],
+         ["--joy", "04", "--joy-at", "0", "80", "--joy-at", "1", "00", "--joy-at", "2", "80"]),
+        ("--joy-at reçu pendant un script sans --joy initial",
+         ["--joy-script", "0", "RR", "--joy-at", "1", "80"],
+         ["--joy-at", "0", "08", "--joy-at", "2", "80"]),
+    ):
+        expected = hashes(*reference)
+        check(name, bool(expected) and hashes(*options) == expected,
+              "les deux séquences équivalentes doivent produire le même état à chaque trame.")
+
+    with tempfile.TemporaryDirectory() as work:
+        state = Path(work) / "held.state"
+        rc, out = rc_of([ROM, "--no-disk", "--frames", "2", "--joy", "00,04", "--save-state", state])
+        expected = hashes("--load-state", state, "--joy", "00,04", "--joy-at", "0", "80")
+        check("--joy-at préserve le port 0 restauré", rc == 0 and bool(expected) and
+              hashes("--load-state", state, "--joy-at", "0", "80") == expected,
+              "le pilotage du port 1 doit conserver l'état du port 0 chargé depuis la sauvegarde.", out)
+
+        cli, server = Path(work) / "cli.state", Path(work) / "server.state"
+        rc, out = rc_of([ROM, "--no-disk", "--frames", "3", "--key-down", "1", "a",
+                         "--mouse-at", "1", "r.", "--save-state", cli])
+        commands = (f"run 1\nkey make 1e\nmouse 8 0 1\nrun 1\nmouse 0 0 0\n"
+                    f"run 1\nsave 0\nexport 0 {server}\nquit\n")
+        srv_rc, srv_out = rc_of([ROM, "--no-disk", "--server"], stdin=commands)
+        check("Clavier et souris identiques en serveur et en CLI", rc == srv_rc == 0 and
+              cli.is_file() and server.is_file() and cli.read_bytes() == server.read_bytes(),
+              "un make tenu doit conserver son routage dans les deux sauvegardes.", out + srv_out)
+
+    rc, out = rc_of(["--mouse-at", "0", "LZ"])
+    check("Token souris invalide signalé", rc == 2 and "unknown mouse token 'Z'" in out,
+          "une faute de frappe doit être signalée avant le démarrage.", out)
+
+
+def sleeping_libretro_case(module, work):
+    import time
+    time.sleep(10)
+
+
+def check_determinism_runner():
+    from run_determinism import parse_hashes
+
+    value = "fedcba9876543210"
+    first = f"state-hash frame=2 {value}\n"
+    second = f"state-hash frame=4 {value}\n"
+    for label, output in (("trame absente", second), ("fin tronquée", first),
+                          ("instruction garée", first + "state-hash frame=4 parked\n"),
+                          ("trame répétée", first + first + second)):
+        try:
+            parse_hashes(output, 4, 2)
+        except ValueError:
+            rejected = True
+        else:
+            rejected = False
+        check("déterminisme : " + label, rejected, "chaque période doit livrer son empreinte complète.")
+    run = subprocess.run([sys.executable, str(ROOT / "tools" / "run_determinism.py"),
+                          "--frames", "10", "--every", "2"], capture_output=True, text=True, timeout=60)
+    check("déterminisme : reprise alignée sur la cadence des relevés",
+          run.returncode == 0 and "identique sur 3 empreintes" in run.stdout,
+          "la reprise à la trame 5 comparait les trames impaires avec les trames paires.", run.stdout + run.stderr)
+
+
+def check_libretro_runner():
+    import multiprocessing
+    from run_libretro import run_case
+
+    result = subprocess.run([sys.executable, str(ROOT / "tools" / "run_libretro.py"),
+                             "--module", __file__, "--only", "unknown-case"],
+                            capture_output=True, text=True, timeout=10)
+    check("libretro : un nom de cas inconnu échoue", result.returncode == 2,
+          "une faute dans --only donnait un succès avec zéro cas exécuté.")
+    for join in ("0", "1"):
+        result = subprocess.run([sys.executable, str(ROOT / "tools" / "libretro_netplay.py"),
+                                 "--frames", "1", "--join", join], capture_output=True, text=True)
+        check(f"netplay : jonction {join} sur une seule trame refusée",
+              result.returncode == 2 and "--join < --frames" in result.stderr,
+              "le banc doit transférer un état puis comparer au moins une trame.")
+    previous = set(multiprocessing.active_children())
+    ok, detail = run_case(sleeping_libretro_case, None, timeout=0.2)
+    check("libretro : le délai termine le processus du cas", not ok and "timeout" in detail
+          and set(multiprocessing.active_children()) == previous,
+          "un fils resté actif bloquait la sortie du banc après le délai.")
+
+
 def lot_2026_11_12() -> None:
     """Pannes silencieuses du headless relevées le 2026-11-12 (C1-C9 du lot de correction).
 
@@ -183,12 +278,13 @@ def lot_2026_11_12() -> None:
 
         for name in ("side-a", "side-b"):
             with zipfile.ZipFile(tmp / f"{name}.zip", "w", zipfile.ZIP_DEFLATED) as z:
-                z.write(ROOT / "disks/diskA.st", name + ".st")
+                z.writestr("Set/__MACOSX/A.st", "metadata")
+                z.write(ROOT / "disks/diskA.st", "Set/" + name + ".st")
         cfg.write_text(f"rom={ROM}\nmachine=st\ndisk=side-a.zip\ndiskb=side-b.zip\n")
         rc, out = rc_of(["--from-cfg", cfg, "--server"], stdin="hello\nquit\n")
-        check("Les deux lecteurs montent le membre du ZIP", rc == 0 and
+        check("Les deux lecteurs montent la disquette du ZIP malgré __MACOSX", rc == 0 and
               re.search(r"disk=.*side-a\.st diskb=.*side-b\.st(?: |$)", out) is not None,
-              "le conteneur ZIP était monté comme disquette brute.", out[-1000:])
+              "la première image doit être la disquette, même si les métadonnées la précèdent.", out[-1000:])
         with zipfile.ZipFile(tmp / "empty.zip", "w") as z:
             z.writestr("README.TXT", "No floppy")
         rc, out = rc_of(["--from-cfg", cfg, "--disk", tmp / "empty.zip", "--frames", "0"])
@@ -208,6 +304,8 @@ def lot_2026_11_12() -> None:
               "le port restait sur le dernier masque du script.", out[-300:])
 
         # --- D : outils Python -------------------------------------------------------
+        check_determinism_runner()
+        check_libretro_runner()
         tools = ROOT / "tools"
         a, b = tmp / "a.txt", tmp / "b.txt"
         a.write_text("FC0030: bra $fc004e\nFC004E: move.w #$2700,sr\nFC0052: cmpi.b\n")
@@ -230,6 +328,16 @@ def lot_2026_11_12() -> None:
                                 str(ref), "--crop", "buffer"], capture_output=True).returncode
         check("D compare_screenshot : une image de taille inattendue est refusée", cs_rc == 2,
               "elle était recadrée au centre et comparée (vert possible).")
+        bright = tmp / "red15.ppm"
+        bright.write_bytes(b"P6\n1 1\n15\n\x0f\x00\x00")
+        rgb = tmp / "rgb.ppm"
+        for red, expected in ((15, 1), (255, 0)):
+            rgb.write_bytes(b"P6\r\n1 1\r\n255\r\n" + bytes([red, 0, 0]))
+            cp = subprocess.run([sys.executable, str(tools / "compare_screenshot.py"),
+                                 str(bright), str(rgb), "--crop", "full", "--max", "0"],
+                                capture_output=True)
+            check(f"PPM : rouge 15/15 comparé à {red}/255", cp.returncode == expected,
+                  "l'intensité d'une composante dépend du maximum annoncé dans l'en-tête.")
         tc = subprocess.run([sys.executable, "-c",
                              "import title_cmd as t; a = t.parse(['o', 'd.st', '--mem', '3']); print(a.mem)"],
                             cwd=tools, capture_output=True, text=True)
@@ -257,6 +365,8 @@ def main() -> int:
         print(f"neost-headless absent ({HEADLESS}) — bâtir d'abord.")
         return 1
     print("Auto-tests du harnais headless (options de pilotage) :")
+
+    check_input_scripts()
 
     # --- OUTIL-1 : les options de pilotage sont RÉPÉTABLES --------------------
     # Le bug : scalaires, dernière occurrence gagnante, sans avertissement. Trois

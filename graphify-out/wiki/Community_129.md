@@ -1,11 +1,10 @@
 # Community 129
 
-> 20 nodes
+> 15 nodes
 
 ## Key Concepts
 
 - **CrtParams** (22 connections) — `src/gui/CrtParams.h`
-- **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
 - **.setParams()** (2 connections) — `src/gui/CrtEffectStack.h`
 - **barrel** (1 connections) — `src/gui/CrtParams.h`
 - **brightness** (1 connections) — `src/gui/CrtParams.h`
@@ -20,20 +19,17 @@
 - **shadowMask** (1 connections) — `src/gui/CrtParams.h`
 - **shadowMaskStrength** (1 connections) — `src/gui/CrtParams.h`
 - **sharpness** (1 connections) — `src/gui/CrtParams.h`
-- **Aperture** (1 connections) — `src/gui/CrtParams.h`
-- **Dot** (1 connections) — `src/gui/CrtParams.h`
-- **Off** (1 connections) — `src/gui/CrtParams.h`
-- **Triad** (1 connections) — `src/gui/CrtParams.h`
 
 ## Relationships
 
 - [Community 43](Community_43.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
 - [Community 21](Community_21.md) (1 shared connections)
-- [Community 531](Community_531.md) (1 shared connections)
+- [Community 508](Community_508.md) (1 shared connections)
 - [Community 4](Community_4.md) (1 shared connections)
+- [Community 531](Community_531.md) (1 shared connections)
 - [Community 455](Community_455.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
+- [Community 417](Community_417.md) (1 shared connections)
 
 ## Source Files
 
@@ -42,8 +38,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 25 (93%)
-- INFERRED: 2 (7%)
+- EXTRACTED: 21 (91%)
+- INFERRED: 2 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

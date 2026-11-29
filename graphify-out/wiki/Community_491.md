@@ -1,29 +1,28 @@
 # Community 491
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Z7_C_IFACE_DECL()** (8 connections) — `extern/lzma/7zTypes.h`
-- **ISeekInStream** (1 connections)
-- **IByteIn** (1 connections)
-- **IByteOut** (1 connections)
-- **ICompressProgress** (1 connections)
-- **ILookInStream** (1 connections)
-- **ISeqInStream** (1 connections)
-- **ISeqOutStream** (1 connections)
+- **memSeek()** (5 connections) — `src/util/Archive.cpp`
+- **szError()** (4 connections) — `src/util/Archive.cpp`
+- **memRead()** (3 connections) — `src/util/Archive.cpp`
+- **SRes** (3 connections)
+- **ISeekInStreamPtr** (2 connections)
+- **ESzSeek** (1 connections)
+- **Int64** (1 connections)
 
 ## Relationships
 
-- [Community 245](Community_245.md) (1 shared connections)
+- [Community 93](Community_93.md) (5 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zTypes.h`
+- `src/util/Archive.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

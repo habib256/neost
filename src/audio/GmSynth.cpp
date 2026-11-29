@@ -17,6 +17,21 @@ GmSynth::~GmSynth() { close(); }
 bool GmSynth::available() { return true; }
 
 namespace {
+void controlChange(tsf* synth, int channel, int controller, int value) {
+    if (controller != 121) {
+        tsf_channel_midi_control(synth, channel, controller, value);
+        return;
+    }
+    // MIDI Association RP-015, « Response to Reset All Controllers ».
+    // Volume, pan, banque et valeurs des paramètres enregistrés sont conservés.
+    tsf_channel_set_pitchwheel(synth, channel, 8192);
+    tsf_channel_set_sustain(synth, channel, 0);
+    tsf_channel_midi_control(synth, channel, 11, 127);  // Expression MSB/LSB
+    tsf_channel_midi_control(synth, channel, 43, 127);
+    tsf_channel_midi_control(synth, channel, 101, 127); // RPN Null (7F 7F)
+    tsf_channel_midi_control(synth, channel, 100, 127);
+}
+
 // Où chercher une banque quand `sf` n'aboutit pas : les emplacements standards des
 // distributions (Arch/CachyOS puis Debian/Ubuntu). `default.sf2` est le lien que
 // pose le paquet soundfont d'Arch — priorité au choix de l'utilisateur système.
@@ -111,7 +126,7 @@ void GmSynth::panic() {
     // panique arrive entre deux trames (requête de l'interface), la file est vide.
     for (int ch = 0; ch < 16; ++ch) {
         tsf_channel_sounds_off_all(f, ch);              // CC 120 All Sound Off : coupe net
-        tsf_channel_midi_control(f, ch, 121, 0);        // CC 121 Reset All Controllers (pédale comprise)
+        controlChange(f, ch, 121, 0);                   // CC 121 Reset All Controllers (pédale comprise)
         tsf_channel_note_off_all(f, ch);                // CC 123 All Notes Off
     }
 }
@@ -125,7 +140,7 @@ void GmSynth::apply(const uint8_t* msg, int len) {
         if (len >= 3 && msg[2]) tsf_channel_note_on(f, ch, msg[1], float(msg[2]) / 127.0f);
         else tsf_channel_note_off(f, ch, msg[1]);        // vélocité 0 = note off (usage courant)
         break;
-    case 0xB0: if (len >= 3) tsf_channel_midi_control(f, ch, msg[1], msg[2]); break;
+    case 0xB0: if (len >= 3) controlChange(f, ch, msg[1], msg[2]); break;
     case 0xC0: tsf_channel_set_presetnumber(f, ch, msg[1], ch == 9); break;
     case 0xE0: if (len >= 3) tsf_channel_set_pitchwheel(f, ch, (int(msg[2]) << 7) | msg[1]); break;
     default: break;                                      // $A0/$D0 : TSF ne module pas la pression

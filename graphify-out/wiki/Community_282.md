@@ -1,46 +1,49 @@
 # Community 282
 
-> 17 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **CompDiskCatalog** (19 connections) — `src/io/CompDisks.hpp`
-- **CompDiskInfo** (7 connections) — `src/io/CompDisks.hpp`
-- **Key** (4 connections) — `src/io/CompDisks.hpp`
-- **.size()** (4 connections) — `src/io/CompDisks.hpp`
-- **string** (3 connections)
-- **number** (3 connections) — `src/io/CompDisks.hpp`
-- **size_t** (2 connections)
-- **byNumber_** (1 connections) — `src/io/CompDisks.hpp`
-- **byStem_** (1 connections) — `src/io/CompDisks.hpp`
-- **entries_** (1 connections) — `src/io/CompDisks.hpp`
-- **fileKeys_** (1 connections) — `src/io/CompDisks.hpp`
-- **teamKeys_** (1 connections) — `src/io/CompDisks.hpp`
-- **games** (1 connections) — `src/io/CompDisks.hpp`
-- **name** (1 connections) — `src/io/CompDisks.hpp`
-- **team** (1 connections) — `src/io/CompDisks.hpp`
-- **unordered_map** (1 connections)
-- **letters** (1 connections) — `src/io/CompDisks.hpp`
+- **Fdc::MediaCopy** (12 connections) — `src/io/Fdc.cpp`
+- **StOverrideTrack** (8 connections) — `src/io/Fdc.hpp`
+- **.acsiReadOverlays()** (6 connections) — `src/io/Fdc.hpp`
+- **.acsiSetOverlays()** (5 connections) — `src/io/Fdc.hpp`
+- **.serialize()** (5 connections) — `src/io/Fdc.hpp`
+- **vector** (5 connections)
+- **.acsiWriteOverlays()** (4 connections) — `src/io/Fdc.hpp`
+- **Fdc::stOverrideHere()** (3 connections) — `src/io/Fdc.cpp`
+- **StateArchive** (3 connections)
+- **path** (2 connections) — `src/io/Fdc.cpp`
+- **Overlay** (2 connections)
+- **map** (1 connections)
+- **raw** (1 connections) — `src/io/Fdc.hpp`
+- **secs** (1 connections) — `src/io/Fdc.hpp`
+- **gen** (1 connections) — `src/io/Fdc.cpp`
+- **hostWriteBack** (1 connections) — `src/io/Fdc.cpp`
+- **image** (1 connections) — `src/io/Fdc.cpp`
+- **overlayKnown** (1 connections) — `src/io/Fdc.cpp`
+- **stOverride** (1 connections) — `src/io/Fdc.cpp`
+- **stx** (1 connections) — `src/io/Fdc.cpp`
+- **StOverrideSector** (1 connections)
 
 ## Relationships
 
-- [Community 303](Community_303.md) (5 shared connections)
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 11](Community_11.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 508](Community_508.md) (1 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 101](Community_101.md) (1 shared connections)
+- [Community 95](Community_95.md) (6 shared connections)
+- [Community 12](Community_12.md) (6 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 548](Community_548.md) (4 shared connections)
+- [Community 34](Community_34.md) (2 shared connections)
+- [Community 170](Community_170.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.hpp`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (88%)
-- INFERRED: 4 (12%)
+- EXTRACTED: 36 (82%)
+- INFERRED: 8 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

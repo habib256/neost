@@ -1,42 +1,35 @@
 # Community 306
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Architecture** (8 connections) — `DEV.md`
-- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
-- **Framing** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **.read8()** (1 connections) — `src/core/MmuGlue.hpp`
-- **.write8()** (1 connections) — `src/core/MmuGlue.hpp`
-- **memConfig_** (1 connections) — `src/core/MmuGlue.hpp`
-- **Active** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Adaptive** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Full** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Ext** (14 connections) — `src/io/Fpu.hpp`
+- **.genOp()** (13 connections) — `src/io/Fpu.hpp`
+- **.toE()** (5 connections) — `src/io/Fpu.hpp`
+- **.romConstant()** (4 connections) — `src/io/Fpu.hpp`
+- **.toF()** (4 connections) — `src/io/Fpu.hpp`
+- **.extToD()** (3 connections) — `src/io/Fpu.hpp`
+- **.Ext()** (1 connections) — `src/io/Fpu.hpp`
+- **man** (1 connections) — `src/io/Fpu.hpp`
+- **pad_** (1 connections) — `src/io/Fpu.hpp`
+- **se** (1 connections) — `src/io/Fpu.hpp`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 31](Community_31.md) (1 shared connections)
-- [Community 396](Community_396.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 189](Community_189.md) (10 shared connections)
+- [Community 224](Community_224.md) (7 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 15](Community_15.md) (2 shared connections)
 
 ## Source Files
 
-- `DEV.md`
-- `src/core/MmuGlue.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (61%)
-- INFERRED: 7 (39%)
+- EXTRACTED: 24 (67%)
+- INFERRED: 12 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

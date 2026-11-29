@@ -11,6 +11,7 @@
 #include <cctype>
 #include <chrono>
 #include <filesystem>
+#include <unordered_set>
 
 namespace fs = std::filesystem;
 
@@ -47,8 +48,20 @@ std::vector<std::string> scanDiskImages(const std::vector<std::string>& dirs,
                                         const std::string& mounted,
                                         const std::string& archiveCache) {
     std::vector<std::string> out;
+    std::unordered_set<fs::path> seenPaths;
+    std::error_code mountError;
+    const fs::path mountedPath = mounted.empty() ? fs::path{} : fs::canonical(mounted, mountError);
+    auto add = [&](const std::string& p) {
+        // Le même fichier peut provenir de deux dossiers ROM qui se recouvrent,
+        // dont l'un est relatif ou passe par un lien symbolique.
+        std::error_code ec;
+        fs::path key = fs::canonical(p, ec);
+        if (ec) key = fs::path(p).lexically_normal();
+        if (seenPaths.insert(key).second)
+            out.push_back(!mountedPath.empty() && key == mountedPath ? mounted : p);
+    };
 
-    auto scanInto = [&out, &archiveCache](const std::string& dir) {
+    auto scanInto = [&add, &archiveCache](const std::string& dir) {
         std::error_code e2;
         if (dir.empty() || !fs::is_directory(dir, e2)) return;
         // ⚠ Le range-for incrémente via operator++() qui LANCE filesystem_error sur un
@@ -69,16 +82,13 @@ std::vector<std::string> scanDiskImages(const std::vector<std::string>& dirs,
             std::error_code e3;
             if (e.is_regular_file(e3)) {
                 const std::string ext = lowerOf(e.path().extension().string());
-                auto add = [&](const std::string& p) {
-                    if (std::find(out.begin(), out.end(), p) == out.end()) out.push_back(p);
-                };
                 if (ext == ".st" || ext == ".msa" || ext == ".dim" || ext == ".stx" || ext == ".ipf") {
                     add(e.path().string());
                 } else if (!archiveCache.empty() && archive::isFloppyArchiveName(e.path().string())) {
                     // Archive : ses disquettes si elles sont déjà extraites, sinon
-                    // l'archive, que le montage extrait (sans l'ouvrir ici).
+                    // l'archive, que le montage extrait.
                     const auto disks = archive::unpackedFloppies(
-                        archive::unpackDirFor(e.path().string(), archiveCache));
+                        archive::cachedUnpackDir(e.path().string(), archiveCache));
                     for (const auto& d : disks) add(d);
                     if (disks.empty()) add(e.path().string());
                 }
@@ -89,7 +99,8 @@ std::vector<std::string> scanDiskImages(const std::vector<std::string>& dirs,
     for (const auto& d : dirs) scanInto(d);
 
     const std::string mref = lowerOf(fs::path(mounted).filename().string());
-    std::sort(out.begin(), out.end(), [&mref](const std::string& a, const std::string& b) {
+    std::sort(out.begin(), out.end(), [&](const std::string& a, const std::string& b) {
+        if ((a == mounted) != (b == mounted)) return a == mounted;
         const std::string an = lowerOf(fs::path(a).filename().string());
         const std::string bn = lowerOf(fs::path(b).filename().string());
         // 1) les VRAIES suites du jeu monté (face A/B, partie 1/2/3) en tête
@@ -101,7 +112,7 @@ std::vector<std::string> scanDiskImages(const std::vector<std::string>& dirs,
         const std::size_t pa = commonPrefixLenCI(an, mref);
         const std::size_t pb = commonPrefixLenCI(bn, mref);
         if (pa != pb) return pa > pb;
-        return an < bn;
+        return an != bn ? an < bn : a < b;
     });
     return out;
 }

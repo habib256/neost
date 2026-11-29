@@ -81,10 +81,7 @@ inline void readStickRaw(int jid, float thr, uint8_t& analog, uint8_t& digital) 
     GLFWgamepadstate gs;
     if (glfwGetGamepadState(jid, &gs)) {         // manette mappée (gamepad)
         // Stick gauche → analogique (deadzone).
-        if (gs.axes[GLFW_GAMEPAD_AXIS_LEFT_Y] < -thr) analog |= UP;
-        if (gs.axes[GLFW_GAMEPAD_AXIS_LEFT_Y] >  thr) analog |= DOWN;
-        if (gs.axes[GLFW_GAMEPAD_AXIS_LEFT_X] < -thr) analog |= LEFT;
-        if (gs.axes[GLFW_GAMEPAD_AXIS_LEFT_X] >  thr) analog |= RIGHT;
+        analog = analogDirections(gs.axes[GLFW_GAMEPAD_AXIS_LEFT_X], gs.axes[GLFW_GAMEPAD_AXIS_LEFT_Y], thr);
         // D-pad → numérique (anti-bloqué : un hat/dpad lu « collé » au repos, ex.
         // DualShock 4 en Bluetooth/macOS, est ainsi neutralisé en aval).
         if (gs.buttons[GLFW_GAMEPAD_BUTTON_DPAD_UP])    digital |= UP;
@@ -123,12 +120,7 @@ inline void readStickRaw(int jid, float thr, uint8_t& analog, uint8_t& digital) 
 #ifndef __EMSCRIPTEN__
     hat = glfwGetJoystickHats(jid, &hatN);
 #endif
-    if (ax && axN >= 2) {
-        if (ax[0] < -thr) analog |= LEFT;
-        if (ax[0] >  thr) analog |= RIGHT;
-        if (ax[1] < -thr) analog |= UP;
-        if (ax[1] >  thr) analog |= DOWN;
-    }
+    if (ax && axN >= 2) analog = analogDirections(ax[0], ax[1], thr);
     if (hat && hatN >= 1) {
         if (hat[0] & GLFW_HAT_UP)    digital |= UP;
         if (hat[0] & GLFW_HAT_DOWN)  digital |= DOWN;

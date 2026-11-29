@@ -117,10 +117,22 @@ private:
     bool fail_ = false;
 };
 
+// Préfixe alphabétique commun aux noms d'équipe et de fichier.
+std::string diskLetters(const std::string& text) {
+    std::string raw;
+    for (unsigned char c : text) {
+        if (std::isalpha(c)) raw += static_cast<char>(std::tolower(c));
+    }
+    for (const char* w : {"disk", "menu"}) {
+        const std::size_t p = raw.size() >= 4 ? raw.rfind(w) : std::string::npos;
+        if (p != std::string::npos && p + 4 == raw.size() && p > 0) raw.resize(p);
+    }
+    return raw;
+}
+
 }  // namespace
 
 void splitDiskName(const std::string& stem, std::string& letters, int& number) {
-    letters.clear();
     number = -1;
     // Dernier groupe de chiffres : « pp_001 » → 1, « fuzcd077 » → 77, « disk 12b » → 12.
     std::size_t end = stem.size();
@@ -128,17 +140,7 @@ void splitDiskName(const std::string& stem, std::string& letters, int& number) {
     std::size_t beg = end;
     while (beg > 0 && std::isdigit(static_cast<unsigned char>(stem[beg - 1]))) --beg;
     if (beg < end && end - beg <= 6) number = std::stoi(stem.substr(beg, end - beg));
-    // Lettres AVANT le numéro, sans séparateurs ni mots « disk »/« menu ».
-    std::string raw;
-    for (std::size_t k = 0; k < beg; ++k) {
-        const unsigned char c = static_cast<unsigned char>(stem[k]);
-        if (std::isalpha(c)) raw += static_cast<char>(std::tolower(c));
-    }
-    for (const char* w : {"disk", "menu"}) {
-        const std::size_t p = raw.size() >= 4 ? raw.rfind(w) : std::string::npos;
-        if (p != std::string::npos && p + 4 == raw.size() && p > 0) raw.resize(p);
-    }
-    letters = raw;
+    letters = diskLetters(end ? stem.substr(0, beg) : stem);
 }
 
 bool CompDiskCatalog::load(const std::string& path) {
@@ -181,10 +183,10 @@ bool CompDiskCatalog::loadFromText(const std::string& json) {
         splitDiskName(st, fk.letters, fk.number);
         // Équipe + numéro du NOM (« Fuzion Disk 77 ») : rattrape les fichiers nommés
         // d'après l'équipe plutôt que d'après le fichier d'origine.
-        std::string nm; int nn;
-        splitDiskName(lowerAscii(name), nm, nn);
-        splitDiskName(lowerAscii(info.team), tk.letters, tk.number);
-        tk.number = nn;
+        std::string nm;
+        splitDiskName(name, nm, tk.number);
+        if (lowerAscii(name) == lowerAscii(info.team)) tk.number = -1;
+        tk.letters = diskLetters(info.team);
         fileKeys_.push_back(fk);
         teamKeys_.push_back(tk);
         if (!st.empty()) byStem_.emplace(st, idx);          // premier gardé en cas de doublon

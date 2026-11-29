@@ -285,7 +285,7 @@
     <fieldset>
       <legend>Floppies</legend>
       <div class="row">
-        <select id="diskSel" title="Bundled floppy image"></select>
+        <select id="diskSel" title="Floppy image"></select>
         <button id="btnMount" class="primary" title="Mount in A: and reboot">Mount A: + Reset</button>
         <button id="btnMountB" title="Mount the selected floppy in drive B (no reset)">→ B:</button>
         <label class="file touch-only" for="fileBoot" title="Pick a floppy image on this device, mount it in A: and reboot">Boot floppy…</label>
@@ -1038,7 +1038,9 @@
       return ready && Module.ccall('neost_mount_disk', 'number', ['string', 'number'],
                                    [p, reset ? 1 : 0]) === 1;
     }
-    function callMountB(p)  { if (ready) Module.ccall('neost_mount_disk_b', null, ['string'], [p]); }
+    function callMountB(p) {
+      return ready && Module.ccall('neost_mount_disk_b', 'number', ['string'], [p]) === 1;
+    }
     // Rend true si la ROM est chargée ; false = machine inchangée (ancienne ROM).
     function callLoadTos(p) {
       var ok = ready && Module.ccall('neost_load_tos', 'number', ['string'], [p]) === 1;
@@ -1160,8 +1162,9 @@
     // Monte la disquette sélectionnée dans le lecteur B (pas de reset).
     document.getElementById('btnMountB').addEventListener('click', function () {
       var p = document.getElementById('diskSel').value;
-      callMountB(p);
-      setStatusOk('Drive B: ' + p.split('/').pop());
+      var name = p.split('/').pop();
+      if (callMountB(p)) setStatusOk('Drive B: ' + name);
+      else Module.setStatus('Cannot mount ' + name + ' in drive B.');
       focusScreen();
     });
     document.getElementById('diskSel').addEventListener('change', focusScreen);
@@ -1228,25 +1231,29 @@
 
     // Monte une disquette en A: et reboote. Les disquettes de jeu ne bootent pas
     // sous EmuTOS : si on y est encore (et que l'utilisateur n'a pas choisi de
-    // ROM), bascule sur un vrai TOS adapté à la machine avant de monter, sinon
+    // ROM), bascule sur un vrai TOS adapté à la machine au démarrage, sinon
     // « monter » semble ne rien faire.
     function mountWithAutoTos(path, displayName) {
+      // Un fichier refusé doit aussi laisser la ROM et la session en cours intactes.
+      if (!callMount(path, false)) {
+        Module.setStatus('Cannot mount ' + displayName + ' (unreadable or unsupported image).');
+        return false;
+      }
       var rom = document.getElementById('romSel');
       var note = '';
       var noRealTos = false;
+      var booted = false;
       if (!romUserChosen && /etos|emutos/i.test(rom.value)) {
         var tos = findRealTos();
-        if (tos && callLoadTos(tos)) { rom.value = tos; romPrev = tos; note = ' — ROM: ' + tos.split('/').pop(); }
+        booted = tos && callLoadTos(tos);   // le changement de ROM inclut son boot à froid
+        if (booted) { rom.value = tos; romPrev = tos; note = ' — ROM: ' + tos.split('/').pop(); }
         else {
           noRealTos = true;
           // Trouvé mais illisible : le cœur a gardé EmuTOS (neost_load_tos rend 0).
           if (tos) console.warn('[NeoST] ' + tos + ' could not be loaded — EmuTOS kept');
         }
       }
-      if (!callMount(path, true)) {
-        Module.setStatus('Cannot mount ' + displayName + ' (unreadable or unsupported image).');
-        return;
-      }
+      if (!booted) callReset();
       // Depuis la purge du 2026-08-30, le bundle public n'embarque QUE de l'EmuTOS :
       // findRealTos() ne trouve donc plus rien et la bascule ci-dessus est un no-op.
       // Sans ce message, une disquette de jeu était montée EN SILENCE sous EmuTOS —
@@ -1259,6 +1266,7 @@
                          'A game floppy usually needs an original Atari TOS: drop your TOS image on the screen.');
       else
         setStatusOk('Mounted: ' + displayName + note);
+      return true;
     }
 
     document.getElementById('btnMount').addEventListener('click', function () {
@@ -1270,10 +1278,12 @@
     // Insertion À CHAUD dans A: (aucun reset) : la machine continue, le programme
     // voit le changement de disquette — c'est « insert disk 2 » en pleine partie.
     function insertDiskA(path, displayName) {
-      if (callMount(path, false))
+      var mounted = callMount(path, false);
+      if (mounted)
         setStatusOk('Inserted in A: ' + displayName + ' — no reset (Shift+drop or "Mount A: + Reset" to boot from it)');
       else
         Module.setStatus('Cannot mount ' + displayName + ' (unreadable or unsupported image).');
+      return mounted;
     }
 
     // ===== Lecteur A : ce qui y est, et son export =============================
@@ -1281,11 +1291,20 @@
     // boot) : cf. announceDriveA dans main_web.cpp.
     var driveA = '';
     var uploadNames = {};          // chemin MEMFS → nom d'origine du fichier déposé
+    function listUploadedDisk(path) {
+      session.userDisk = true;
+      var sel = document.getElementById('diskSel');
+      if (!Array.prototype.some.call(sel.options, function (o) { return o.value === path; }))
+        sel.add(new Option(path.split('/').pop() + ' (yours)', path));
+    }
     window.neostOnDriveA = function (p) {
       driveA = p || '';
       // Une disquette déposée revenue d'un état (recréée dans /uploads) est à
       // l'utilisateur : le départ de la page doit la protéger comme au dépôt.
-      if (/^\/uploads\//.test(driveA)) session.userDisk = true;
+      if (/^\/uploads\//.test(driveA)) {
+        listUploadedDisk(driveA);
+        document.getElementById('diskSel').value = driveA;
+      }
       var b = document.getElementById('btnDownloadA');
       if (b) b.disabled = !driveA;
     };
@@ -1354,24 +1373,27 @@
       };
       reader.onload = function () {
         var data = new Uint8Array(reader.result);
-        // UN FICHIER PAR NOM sous /uploads (et non plus un unique /disks/_upload.st) :
-        // déposer la disquette 2 ne doit pas écraser la 1, qui porte peut-être une
-        // sauvegarde. L'extension est mise en minuscules : le FDC détecte aussi par
-        // contenu, mais STX (Pasti) se repère par son en-tête + extension.
+        // Chaque dépôt a son propre fichier : deux disquettes homonymes peuvent
+        // aller dans A: et B: et garder les écritures de chacun des lecteurs.
         // Caractères de contrôle : tout ce qui précède l'espace, écrit SANS l'échappement
         // hexadécimal du caractère nul — Emscripten 6.0.8 le réécrit dans le shell en un
         // vrai octet NUL, et la regex invalide arrêtait tout le script de la page.
         var base = file.name.slice(0, file.name.length - m[0].length)
                             .replace(/[\/\\]|[^ -\uffff]/g, '_').slice(0, 120) || 'floppy';
-        var path = '/uploads/' + base + '.' + m[1].toLowerCase();
+        var ext = '.' + m[1].toLowerCase();
         try {
           try { Module.FS.mkdir('/uploads'); } catch (e) { /* déjà là */ }
+          var names = Module.FS.readdir('/uploads');
+          var suffixes = ext === '.stx' || ext === '.ipf' ? ['.stx', '.ipf', '.wd1772'] : [ext];
+          var stem = base;
+          for (var n = 2; suffixes.some(function (s) { return names.indexOf(stem + s) >= 0; }); ++n)
+            stem = base + ' (' + n + ')';
+          var path = '/uploads/' + stem + ext;
           Module.FS.writeFile(path, data);
-          uploadNames[path] = file.name;
-          session.userDisk = true;
           var label = file.name + ' (' + data.length + ' bytes)';
-          if (withReset) mountWithAutoTos(path, label);
-          else           insertDiskA(path, label);
+          var mounted = withReset ? mountWithAutoTos(path, label) : insertDiskA(path, label);
+          if (mounted) uploadNames[path] = file.name;
+          else Module.FS.unlink(path);
           focusScreen();
         } catch (e) {
           Module.setStatus('Cannot store the image (' + e + ')');
@@ -1455,14 +1477,20 @@
           return;
         }
         var path = '/userroms/' + safeBase(file.name, m[0].length, 'tos') + '.' + m[1].toLowerCase();
+        // Un dépôt homonyme ne remplace le fichier associé au menu qu'après
+        // acceptation par le cœur. Le chargement et le renommage sont synchrones.
+        var pending = '/userroms/.pending';
         try {
           try { Module.FS.mkdir('/userroms'); } catch (e) { /* déjà là */ }
-          Module.FS.writeFile(path, data);
+          Module.FS.writeFile(pending, data);
+          if (!callLoadTos(pending)) {
+            Module.setStatus('Not a usable TOS image: ' + file.name + ' — previous ROM kept, machine untouched.');
+            return;
+          }
+          Module.FS.rename(pending, path);
         } catch (e) { Module.setStatus('Cannot store the ROM (' + e + ')'); return; }
-        if (!callLoadTos(path)) {
-          try { Module.FS.unlink(path); } catch (e) {}
-          Module.setStatus('Not a usable TOS image: ' + file.name + ' — previous ROM kept, machine untouched.');
-          return;
+        finally {
+          if (Module.FS.analyzePath(pending).exists) Module.FS.unlink(pending);
         }
         var sel = document.getElementById('romSel');
         var opt = Array.prototype.find.call(sel.options, function (o) { return o.value === path; });
@@ -1498,7 +1526,14 @@
     // neostOnStateLoaded avec le verdict.
     var stateName = '';
     window.neostOnStateLoaded = function (ok, why) {
-      if (ok) setStatusOk('State restored: ' + stateName);
+      if (ok) {
+        // La reprise peut aussi avoir recréé la disquette en B.
+        if (Module.FS.analyzePath('/uploads').exists)
+          Module.FS.readdir('/uploads').forEach(function (name) {
+            if (/\.(st|msa|dim|stx|ipf)$/i.test(name)) listUploadedDisk('/uploads/' + name);
+          });
+        setStatusOk('State restored: ' + stateName);
+      }
       else    Module.setStatus('State refused: ' + (why || 'inconsistent file') + ' — session state kept.');
     };
     function loadLocalState(file) {
@@ -1906,15 +1941,22 @@
         el.classList.add('down');
         onDown();
       });
-      function up(e) {
-        if (e.pointerId !== held) return;
+      function release() {
+        if (held === null) return;
         held = null;
         el.classList.remove('down');
         onUp();
       }
+      function up(e) { if (e.pointerId === held) release(); }
       el.addEventListener('pointerup', up);
       el.addEventListener('pointercancel', up);
+      el.addEventListener('lostpointercapture', up);
       el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      return release;
+    }
+    function onTouchInterrupted(cancel) {
+      window.addEventListener('blur', cancel);
+      document.addEventListener('visibilitychange', function () { if (document.hidden) cancel(); });
     }
     function setToggle(btn, on, label) {
       btn.textContent = label + ': ' + (on ? 'on' : 'off');
@@ -1931,13 +1973,16 @@
     // Échelle de l'APK (kTouchSpeed = 900 unités ST par largeur d'écran) : un glissé
     // sur toute la largeur du canvas parcourt ~2,8 écrans basse résolution.
     var kTouchSpeed = 900, kTapMaxMs = 250, kTapMaxTravel = 0.02;
+    function cancelTouchMouse() {
+      tm.pts = {}; tm.count = 0; tm.mover = null; tm.remX = 0; tm.remY = 0;
+      releaseMouseL(); releaseMouseR();
+    }
     function setTouchMouse(on) {
       tm.on = on;
-      tm.pts = {}; tm.count = 0; tm.mover = null;
+      if (!on) cancelTouchMouse();
       canvasEl.style.touchAction = on ? 'none' : '';
       document.getElementById('mouseBtns').classList.toggle('open', on);
       setToggle(document.getElementById('btnTouchMouse'), on, 'Touch mouse');
-      if (!on && ready) Module.ccall('neost_touch_buttons', null, ['number', 'number'], [0, 0]);
     }
     canvasEl.addEventListener('pointerdown', function (e) {
       if (!tm.on || e.pointerType !== 'touch') return;
@@ -1975,7 +2020,7 @@
       if (!tm.pts[e.pointerId]) return;
       delete tm.pts[e.pointerId];
       tm.count--;
-      if (e.type === 'pointercancel') tm.cancelled = true;
+      if (e.type !== 'pointerup') tm.cancelled = true;
       if (e.pointerId === tm.mover) {           // relais à un doigt restant, sans saut
         var ids = Object.keys(tm.pts);
         tm.mover = ids.length ? +ids[0] : null;
@@ -1987,14 +2032,16 @@
     }
     canvasEl.addEventListener('pointerup', touchEnd);
     canvasEl.addEventListener('pointercancel', touchEnd);
+    canvasEl.addEventListener('lostpointercapture', touchEnd);
+    var releaseMouseL, releaseMouseR;
     (function () {
       var l = false, r = false;
       function send() {
         if (ready) Module.ccall('neost_touch_buttons', null, ['number', 'number'], [l ? 1 : 0, r ? 1 : 0]);
       }
-      holdButton(document.getElementById('mouseL'), function () { l = true; send(); },
+      releaseMouseL = holdButton(document.getElementById('mouseL'), function () { l = true; send(); },
                                                     function () { l = false; send(); });
-      holdButton(document.getElementById('mouseR'), function () { r = true; send(); },
+      releaseMouseR = holdButton(document.getElementById('mouseR'), function () { r = true; send(); },
                                                     function () { r = false; send(); });
     })();
     document.getElementById('btnTouchMouse').addEventListener('click', function () {
@@ -2002,6 +2049,7 @@
       focusScreen();
     });
     setTouchMouse(isTouchDevice);               // par défaut sur téléphone et tablette
+    onTouchInterrupted(cancelTouchMouse);
 
     // --- Joystick : pavé 8 directions, FEU, ESPACE -----------------------------
     (function () {
@@ -2042,14 +2090,20 @@
       }
       pad.addEventListener('pointerup', padUp);
       pad.addEventListener('pointercancel', padUp);
+      pad.addEventListener('lostpointercapture', padUp);
       pad.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-      holdButton(document.getElementById('joyFire'), function () { fire = true; send(); },
+      var releaseFire = holdButton(document.getElementById('joyFire'), function () { fire = true; send(); },
                                                      function () { fire = false; send(); });
-      holdButton(document.getElementById('joySpace'), function () { kbdSend(0x39, true); },
-                                                      function () { kbdSend(0x39, false); });
+      var releaseSpace = holdButton(document.getElementById('joySpace'), function () { kbdSend(0x39, true, true); },
+                                                                        function () { kbdSend(0x39, false, true); });
+      function cancelJoy() {
+        dir = 0; padId = null; knob.style.transform = '';
+        releaseFire(); releaseSpace(); send();
+      }
+      onTouchInterrupted(cancelJoy);
       window.neostSetTouchJoy = function (on) {
         overlay.classList.toggle('open', on);
-        if (!on) { dir = 0; fire = false; padId = null; knob.style.transform = ''; send(); }
+        if (!on) cancelJoy();
         setToggle(document.getElementById('btnTouchJoy'), on, 'Touch joystick');
       };
       // Le port suit la boîte Joystick : renvoyer l'état sur le nouveau port.
@@ -2066,8 +2120,15 @@
     });
 
     // --- Clavier ST à l'écran ----------------------------------------------------
-    function kbdSend(sc, down) {
-      if (ready) Module.ccall('neost_key_event', null, ['number', 'number'], [sc, down ? 1 : 0]);
+    // Espace se trouve sur les deux panneaux, qui peuvent être ouverts ensemble.
+    var touchKeySources = new Uint8Array(128);
+    function kbdSend(sc, down, fromJoystick) {
+      if (!ready) return;
+      var source = fromJoystick ? 2 : 1, previous = touchKeySources[sc];
+      var current = down ? previous | source : previous & ~source;
+      touchKeySources[sc] = current;
+      if (!!previous !== !!current)
+        Module.ccall('neost_key_event', null, ['number', 'number'], [sc, current ? 1 : 0]);
     }
     (function () {
       var overlay = document.getElementById('kbdOverlay');
@@ -2100,7 +2161,7 @@
               0x34: ':', 0x35: '=', 0x0C: ')', 0x0D: '-', 0x1A: '^' },
         15: { 0x15: 'Z', 0x2C: 'Y' }
       };
-      var keys = [], armed = {};
+      var keys = [], releases = [], armed = {};
       function releaseMods() {
         Object.keys(armed).forEach(function (sc) {
           kbdSend(+sc, false);
@@ -2128,8 +2189,8 @@
             b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
           } else {
             // Tenue tant que le doigt est posé : la répétition est celle du TOS.
-            holdButton(b, function () { kbdSend(k[1], true); },
-                          function () { kbdSend(k[1], false); releaseMods(); });
+            releases.push(holdButton(b, function () { kbdSend(k[1], true); },
+                                        function () { kbdSend(k[1], false); releaseMods(); }));
           }
           div.appendChild(b);
         });
@@ -2145,9 +2206,14 @@
         });
       };
       neostKbdRelabel();
+      function cancelKeys() {
+        releases.forEach(function (release) { release(); });
+        releaseMods();
+      }
+      onTouchInterrupted(cancelKeys);
       function setOpen(on) {
         overlay.classList.toggle('open', on);
-        if (!on) releaseMods();
+        if (!on) cancelKeys();
         else neostKbdRelabel();
         // Le joystick tactile se pose au-dessus du clavier.
         document.documentElement.style.setProperty('--kbd-h', on ? overlay.offsetHeight + 'px' : '0px');

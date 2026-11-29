@@ -1,36 +1,30 @@
 # Community 459
 
-> 13 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **TrackInfo** (17 connections) — `src/io/IpfImage.cpp`
-- **blockCount** (1 connections) — `src/io/IpfImage.cpp`
-- **cylinder** (1 connections) — `src/io/IpfImage.cpp`
-- **data** (1 connections) — `src/io/IpfImage.cpp`
-- **dataSize** (1 connections) — `src/io/IpfImage.cpp`
-- **hasData** (1 connections) — `src/io/IpfImage.cpp`
-- **head** (1 connections) — `src/io/IpfImage.cpp`
-- **indexCells** (1 connections) — `src/io/IpfImage.cpp`
-- **infoSet** (1 connections) — `src/io/IpfImage.cpp`
-- **process** (1 connections) — `src/io/IpfImage.cpp`
-- **sigtype** (1 connections) — `src/io/IpfImage.cpp`
-- **sizeCells** (1 connections) — `src/io/IpfImage.cpp`
-- **type** (1 connections) — `src/io/IpfImage.cpp`
+- **ParentDirTime** (7 connections) — `src/io/GemdosHd.cpp`
+- **.ParentDirTime()** (3 connections) — `src/io/GemdosHd.cpp`
+- **file_time_type** (1 connections)
+- **path** (1 connections)
+- **dir_** (1 connections) — `src/io/GemdosHd.cpp`
+- **ok_** (1 connections) — `src/io/GemdosHd.cpp`
+- **time_** (1 connections) — `src/io/GemdosHd.cpp`
 
 ## Relationships
 
-- [Community 361](Community_361.md) (4 shared connections)
-- [Community 143](Community_143.md) (1 shared connections)
+- [Community 152](Community_152.md) (2 shared connections)
+- [Community 203](Community_203.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/IpfImage.cpp`
+- `src/io/GemdosHd.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 8 (89%)
+- INFERRED: 1 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

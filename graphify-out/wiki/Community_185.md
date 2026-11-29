@@ -1,49 +1,54 @@
 # Community 185
 
-> 21 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **KeyZone** (14 connections) — `src/audio/MidiZones.hpp`
-- **Device** (13 connections) — `src/audio/MidiInHost.hpp`
-- **Want** (10 connections) — `src/audio/MidiInHost.hpp`
-- **string** (2 connections)
-- **.operator==()** (1 connections) — `src/audio/MidiZones.hpp`
-- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
-- **hdrs** (1 connections) — `src/audio/MidiInHost.hpp`
-- **name** (1 connections) — `src/audio/MidiInHost.hpp`
-- **owner** (1 connections) — `src/audio/MidiInHost.hpp`
-- **parser** (1 connections) — `src/audio/MidiInHost.hpp`
-- **src** (1 connections) — `src/audio/MidiInHost.hpp`
-- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
-- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
-- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
-- **name** (1 connections) — `src/audio/MidiInHost.hpp`
-- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
-- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
-- **channel** (1 connections) — `src/audio/MidiZones.hpp`
-- **hi** (1 connections) — `src/audio/MidiZones.hpp`
-- **lo** (1 connections) — `src/audio/MidiZones.hpp`
-- **transpose** (1 connections) — `src/audio/MidiZones.hpp`
+- **cpu_swap_gate.py** (29 connections) — `tools/cpu_swap_gate.py`
+- **main()** (11 connections) — `tools/cpu_swap_gate.py`
+- **Scenario** (7 connections) — `tools/cpu_swap_gate.py`
+- **scenarios()** (7 connections) — `tools/cpu_swap_gate.py`
+- **megaste_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
+- **replay_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
+- **collection_scenarios()** (5 connections) — `tools/cpu_swap_gate.py`
+- **run()** (5 connections) — `tools/cpu_swap_gate.py`
+- **assemble_at_speed()** (4 connections) — `tools/cpu_swap_gate.py`
+- **etalon_scenarios()** (4 connections) — `tools/cpu_swap_gate.py`
+- **build()** (4 connections) — `tools/cpu_swap_gate.py`
+- **compare()** (3 connections) — `tools/cpu_swap_gate.py`
+- **build()** (3 connections) — `tools/cpu_swap_gate.py`
+- **self_blit()** (3 connections) — `tools/cpu_swap_gate.py`
+- **suite_of()** (2 connections) — `tools/cpu_swap_gate.py`
+- **__init__()** (1 connections) — `tools/cpu_swap_gate.py`
+- **build()** (1 connections) — `tools/cpu_swap_gate.py`
+- **diag()** (1 connections) — `tools/cpu_swap_gate.py`
+- **build()** (1 connections) — `tools/cpu_swap_gate.py`
+- **Assemble une sonde pour le Mega STE : `move.b #$40,$FF8E0D` (SCU : MFP…** (1 connections) — `tools/cpu_swap_gate.py`
+- **Le blitter écrit sa RAM de demi-teinte ($FF8A00), le CPU la relit, puis le…** (1 connections) — `tools/cpu_swap_gate.py`
+- **(id, statut, empreintes). Statut : 'ok', ou 'skip: …', ou 'error: …'.** (1 connections) — `tools/cpu_swap_gate.py`
+- **None si accord ; sinon la description de la première divergence.** (1 connections) — `tools/cpu_swap_gate.py`
+- **dataclasses** (1 connections)
+- **typing** (1 connections)
 
 ## Relationships
 
-- [Community 220](Community_220.md) (5 shared connections)
-- [Community 452](Community_452.md) (3 shared connections)
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 302](Community_302.md) (1 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
+- [Community 18](Community_18.md) (6 shared connections)
+- [Community 301](Community_301.md) (5 shared connections)
+- [Community 26](Community_26.md) (3 shared connections)
+- [Community 30](Community_30.md) (3 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
+- [Community 273](Community_273.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiInHost.hpp`
-- `src/audio/MidiZones.hpp`
+- `tools/cpu_swap_gate.py`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 57 (86%)
+- INFERRED: 9 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

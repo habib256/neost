@@ -1,19 +1,19 @@
 # Community 52
 
-> 41 nodes
+> 43 nodes
 
 ## Key Concepts
 
-- **Rtc** (30 connections) — `src/io/Rtc.hpp`
+- **Rtc** (32 connections) — `src/io/Rtc.hpp`
 - **Rtc.cpp** (17 connections) — `src/io/Rtc.cpp`
 - **DateTime** (8 connections) — `src/io/Rtc.hpp`
 - **.advanceWholeSeconds()** (8 connections) — `src/io/Rtc.hpp`
 - **.setHour24()** (6 connections) — `src/io/Rtc.hpp`
 - **.tickOneSecond()** (6 connections) — `src/io/Rtc.hpp`
 - **.hour24()** (5 connections) — `src/io/Rtc.hpp`
+- **.catchUp()** (5 connections) — `src/io/Rtc.hpp`
 - **.getDateTime()** (4 connections) — `src/io/Rtc.hpp`
 - **.setDateTime()** (4 connections) — `src/io/Rtc.hpp`
-- **.catchUp()** (4 connections) — `src/io/Rtc.hpp`
 - **.write8()** (3 connections) — `src/io/Rtc.hpp`
 - **.advanceDays()** (3 connections) — `src/io/Rtc.hpp`
 - **.advanceSeconds()** (3 connections) — `src/io/Rtc.hpp`
@@ -23,17 +23,18 @@
 - **.read8()** (2 connections) — `src/io/Rtc.hpp`
 - **.rebaseClock()** (2 connections) — `src/io/Rtc.hpp`
 - **.setClock()** (2 connections) — `src/io/Rtc.hpp`
+- **.setFalconCalendar()** (2 connections) — `src/io/Rtc.hpp`
 - **DateTime** (2 connections)
 - **function** (2 connections)
 - **now_** (2 connections) — `src/io/Rtc.hpp`
 - **Rtc::Rtc()** (1 connections) — `src/io/Rtc.cpp`
 - **.setSecondCycles()** (1 connections) — `src/io/Rtc.hpp`
-- **day** (1 connections) — `src/io/Rtc.hpp`
-- *... and 16 more nodes in this community*
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 102](Community_102.md) (3 shared connections)
+- [Community 466](Community_466.md) (2 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
 - [Community 4](Community_4.md) (1 shared connections)
 
 ## Source Files
@@ -43,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 60 (83%)
-- INFERRED: 12 (17%)
+- EXTRACTED: 63 (84%)
+- INFERRED: 12 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,50 +4,54 @@
 
 ## Key Concepts
 
-- **SymbolTable** (17 connections) — `src/core/Symbols.hpp`
-- **Symbols.cpp** (17 connections) — `src/core/Symbols.cpp`
-- **.load()** (7 connections) — `src/core/Symbols.hpp`
-- **.loadTosProgram()** (7 connections) — `src/core/Symbols.hpp`
-- **.lookup()** (6 connections) — `src/core/Symbols.hpp`
-- **string** (6 connections)
-- **.nameFor()** (5 connections) — `src/core/Symbols.hpp`
-- **.finalize()** (5 connections) — `src/core/Symbols.hpp`
-- **.loadSymText()** (5 connections) — `src/core/Symbols.hpp`
-- **Sym** (4 connections) — `src/core/Symbols.hpp`
-- **be16()** (4 connections) — `src/core/Symbols.cpp`
-- **lower()** (4 connections) — `src/core/Symbols.cpp`
-- **.clear()** (2 connections) — `src/core/Symbols.hpp`
-- **be32()** (2 connections) — `src/core/Symbols.cpp`
-- **.count()** (2 connections) — `src/core/Symbols.hpp`
-- **string** (2 connections)
-- **unordered_map** (1 connections)
-- **addr** (1 connections) — `src/core/Symbols.hpp`
-- **name** (1 connections) — `src/core/Symbols.hpp`
-- **byName_** (1 connections) — `src/core/Symbols.hpp`
-- **syms_** (1 connections) — `src/core/Symbols.hpp`
+- **UInt32** (30 connections) — `extern/moira/Moira/StrWriter.h`
+- **7zCrc.c** (12 connections) — `extern/lzma/7zCrc.c`
+- **Z7_FASTCALL()** (6 connections) — `extern/lzma/7zCrc.c`
+- **7zCrc.h** (5 connections) — `extern/lzma/7zCrc.h`
+- **CrcCalc()** (4 connections) — `extern/lzma/7zCrc.c`
+- **CrcUpdate()** (4 connections) — `extern/lzma/7zCrc.c`
+- **Z7_BRANCH_CONV_ST()** (4 connections) — `extern/lzma/Bra86.c`
+- **Z7_BRANCH_CONV_ENC()** (4 connections) — `extern/lzma/Bra.c`
+- **void()** (3 connections) — `extern/lzma/7zCrc.c`
+- **Z7_CRC_UPDATE_T1_FUNC_NAME()** (3 connections) — `extern/lzma/7zCrc.c`
+- **z7_GetFunc_CrcUpdate()** (2 connections) — `extern/lzma/7zCrc.c`
+- **arm_acle** (2 connections)
+- **CrcGenerateTable** (1 connections)
+- **Byte** (1 connections)
+- **SizeT** (1 connections)
+- **Byte** (1 connections)
+- **SizeT** (1 connections)
+- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **Z7_CRC_UPDATE_FUNC** (1 connections)
+- **7zcrcemu** (1 connections)
+- **intrin** (1 connections)
 
 ## Relationships
 
-- [Community 160](Community_160.md) (4 shared connections)
-- [Community 452](Community_452.md) (3 shared connections)
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 455](Community_455.md) (3 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 95](Community_95.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
+- [Community 285](Community_285.md) (10 shared connections)
+- [Community 263](Community_263.md) (8 shared connections)
+- [Community 245](Community_245.md) (5 shared connections)
+- [Community 353](Community_353.md) (4 shared connections)
+- [Community 169](Community_169.md) (2 shared connections)
+- [Community 305](Community_305.md) (2 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 506](Community_506.md) (1 shared connections)
+- [Community 109](Community_109.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Symbols.cpp`
-- `src/core/Symbols.hpp`
+- `extern/lzma/7zCrc.c`
+- `extern/lzma/7zCrc.h`
+- `extern/lzma/Bra.c`
+- `extern/lzma/Bra86.c`
+- `extern/moira/Moira/StrWriter.h`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (77%)
-- INFERRED: 14 (23%)
+- EXTRACTED: 60 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

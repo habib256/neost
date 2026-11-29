@@ -50,7 +50,7 @@ DEVICE_JOYPAD, DEVICE_MOUSE, DEVICE_ANALOG = 1, 2, 5
 PAD = {"B": 0, "Y": 1, "SELECT": 2, "START": 3, "UP": 4, "DOWN": 5, "LEFT": 6, "RIGHT": 7,
        "A": 8, "X": 9, "L": 10, "R": 11, "L2": 12, "R2": 13, "L3": 14, "R3": 15}
 RETROK = {"RETURN": 13, "ESCAPE": 27, "SPACE": 32, "UP": 273, "DOWN": 274, "RIGHT": 275,
-          "LEFT": 276, "F1": 282, "F2": 283}
+          "LEFT": 276, "F1": 282, "F2": 283, "LSHIFT": 304, "RCTRL": 305, "LCTRL": 306}
 RETROK.update({chr(c): c for c in range(ord("a"), ord("z") + 1)})
 RETROK.update({str(d): ord(str(d)) for d in range(10)})
 
@@ -87,7 +87,8 @@ class DiskControlExt(C.Structure):
                 ("get_image_index", C.CFUNCTYPE(C.c_uint)),
                 ("set_image_index", C.CFUNCTYPE(C.c_bool, C.c_uint)),
                 ("get_num_images", C.CFUNCTYPE(C.c_uint)),
-                ("replace_image_index", C.c_void_p), ("add_image_index", C.c_void_p),
+                ("replace_image_index", C.CFUNCTYPE(C.c_bool, C.c_uint, C.POINTER(Game))),
+                ("add_image_index", C.c_void_p),
                 ("set_initial_image", C.c_void_p),
                 ("get_image_path", C.CFUNCTYPE(C.c_bool, C.c_uint, C.c_char_p, C.c_size_t)),
                 ("get_image_label", C.CFUNCTYPE(C.c_bool, C.c_uint, C.c_char_p, C.c_size_t))]

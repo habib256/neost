@@ -2,6 +2,10 @@
   "_doc": "A38 : registre des contrôles du palier fast. Pour chaque étape (libellé EXACT de run_all.py) : date de pose et DERNIER DÉCLENCHEMENT RÉEL — un défaut véritable arrêté, jamais un fil-piège ni une mutation volontaire. Un déclenchement réel se consigne ici dans le commit qui corrige le défaut. Règle de retrait : sans déclenchement réel depuis plus de review_after_days jours, le contrôle se rejustifie (pourquoi le garder ?) ou s'en va ; run_all.py --tier fast les liste, sans échouer.",
   "review_after_days": 180,
   "guards": {
+    "Verdicts GEMDOS A/B (sortie headless, journaux série et mesures Ptermres)": {
+      "since": "2026-11-29",
+      "last_real_catch": {"date": "2026-11-29", "what": "les deux exécutions du programme de chemins relatifs sous EmuTOS s’arrêtaient au cas 0014 sur le RTS du programme enfant ; leurs journaux incomplets donnaient le même résultat", "source": "tools/gemdos_ab/cases_host.py, SMALL"}
+    },
     "Verdicts Spectrum 512 (ROM absentes, couverture partielle, références préservées)": {
       "since": "2026-11-10",
       "last_real_catch": {"date": "2026-11-10", "what": "une ROM STE absente devenait un écart de référence au lieu de SKIP ; issue #44", "source": "https://github.com/habib256/neost/issues/44"}
@@ -129,6 +133,10 @@
     "Boot GUI — la capture montre quelque chose": {
       "since": "2026-08-17",
       "last_real_catch": {"date": "2026-09-23", "what": "même cas : capture uniforme repérée", "source": "commentaire de run_all.py"}
+    },
+    "GUI — échec d’écriture des captures demandées": {
+      "since": "2026-11-29",
+      "last_real_catch": {"date": "2026-11-29", "what": "--shot et --shot-window sortaient en succès quand la capture demandée échouait", "source": "check_gui_captures.py"}
     },
     "NAT intégré : protocoles, fragments, IPv6 et redirections locales": {
       "since": "2026-11-09",

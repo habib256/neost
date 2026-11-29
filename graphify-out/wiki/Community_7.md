@@ -1,13 +1,12 @@
 # Community 7
 
-> 127 nodes
+> 126 nodes
 
 ## Key Concepts
 
 - **Ikbd** (212 connections) — `src/io/Ikbd.hpp`
+- **.setJoystickProbe()** (3 connections) — `src/io/Ikbd.hpp`
 - **Mfp** (2 connections) — `src/io/Ikbd.hpp`
-- **.setClock()** (2 connections) — `src/io/Ikbd.hpp`
-- **.setJoystickProbe()** (2 connections) — `src/io/Ikbd.hpp`
 - **.setScheduler()** (2 connections) — `src/io/Ikbd.hpp`
 - **function** (2 connections)
 - **Scheduler** (2 connections)
@@ -29,22 +28,23 @@
 - **chaosFirst_** (1 connections) — `src/io/Ikbd.hpp`
 - **chaosIgnore_** (1 connections) — `src/io/Ikbd.hpp`
 - **chaosIndex_** (1 connections) — `src/io/Ikbd.hpp`
-- *... and 102 more nodes in this community*
+- **clock_** (1 connections) — `src/io/Ikbd.hpp`
+- *... and 101 more nodes in this community*
 
 ## Relationships
 
-- [Community 483](Community_483.md) (28 shared connections)
-- [Community 47](Community_47.md) (18 shared connections)
-- [Community 252](Community_252.md) (17 shared connections)
-- [Community 422](Community_422.md) (9 shared connections)
+- [Community 483](Community_483.md) (34 shared connections)
+- [Community 47](Community_47.md) (17 shared connections)
+- [Community 372](Community_372.md) (9 shared connections)
+- [Community 424](Community_424.md) (8 shared connections)
 - [Community 370](Community_370.md) (8 shared connections)
+- [Community 446](Community_446.md) (4 shared connections)
 - [Community 452](Community_452.md) (2 shared connections)
-- [Community 532](Community_532.md) (1 shared connections)
+- [Community 568](Community_568.md) (1 shared connections)
 - [Community 290](Community_290.md) (1 shared connections)
 - [Community 233](Community_233.md) (1 shared connections)
 - [Community 255](Community_255.md) (1 shared connections)
-- [Community 334](Community_334.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
+- [Community 455](Community_455.md) (1 shared connections)
 
 ## Source Files
 

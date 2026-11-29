@@ -1,43 +1,32 @@
 # Community 330
 
-> 18 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Rig** (15 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **testGemdosDtaReuse()** (9 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **.first()** (5 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **.dta()** (3 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **.name()** (3 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **.next()** (3 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **.trap()** (3 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **string** (3 connections)
-- **main()** (2 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **.copy()** (2 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **.Rig()** (2 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **Bus** (1 connections)
-- **Cpu68k** (1 connections)
-- **GemdosHd** (1 connections)
-- **bus** (1 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **cpu** (1 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **gemdos** (1 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **intercepted** (1 connections) — `tests/gemdos_dta_reuse_logic.cpp`
+- **After** (9 connections) — `src/io/Fpu.hpp`
+- **.armIn()** (5 connections) — `src/io/Fpu.hpp`
+- **CtrlIn** (1 connections) — `src/io/Fpu.hpp`
+- **GenOp** (1 connections) — `src/io/Fpu.hpp`
+- **MovemIn** (1 connections) — `src/io/Fpu.hpp`
+- **MoveOutDone** (1 connections) — `src/io/Fpu.hpp`
+- **None** (1 connections) — `src/io/Fpu.hpp`
+- **RestoreIn** (1 connections) — `src/io/Fpu.hpp`
 
 ## Relationships
 
-- [Community 102](Community_102.md) (3 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 224](Community_224.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 189](Community_189.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_dta_reuse_logic.cpp`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

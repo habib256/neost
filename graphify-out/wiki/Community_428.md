@@ -1,44 +1,39 @@
 # Community 428
 
-> 19 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **stx_raw_track_wrap_logic.cpp** (26 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **Scenario** (11 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **testStxRawTrackWrap()** (10 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **writeImage()** (9 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **updateExpected()** (7 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **rotatedDump()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **dumpTrack()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **position()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **put16()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **put32()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **checksum()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **main()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **path** (1 connections)
-- **ambiguousDam** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **badCrc** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **name** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **nonzeroSync** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **rotation** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **truncated** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **Probe** (9 connections) — `src/util/ConfigPath.hpp`
+- **ConfigPath.cpp** (9 connections) — `src/util/ConfigPath.cpp`
+- **resolve()** (7 connections) — `src/util/ConfigPath.cpp`
+- **userConfigDir()** (6 connections) — `src/util/ConfigPath.cpp`
+- **profilesDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
+- **string** (3 connections)
+- **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
+- **dirWritable** (2 connections) — `src/util/ConfigPath.hpp`
+- **env** (2 connections) — `src/util/ConfigPath.hpp`
+- **exists** (2 connections) — `src/util/ConfigPath.hpp`
+- **function** (1 connections)
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 70](Community_70.md) (11 shared connections)
-- [Community 102](Community_102.md) (9 shared connections)
-- [Community 452](Community_452.md) (8 shared connections)
+- [Community 4](Community_4.md) (3 shared connections)
+- [Community 75](Community_75.md) (3 shared connections)
+- [Community 452](Community_452.md) (2 shared connections)
 - [Community 23](Community_23.md) (1 shared connections)
+- [Community 508](Community_508.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_raw_track_wrap_logic.cpp`
+- `src/util/ConfigPath.cpp`
+- `src/util/ConfigPath.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 63 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 25 (86%)
+- INFERRED: 4 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

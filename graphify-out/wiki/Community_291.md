@@ -1,63 +1,67 @@
 # Community 291
 
-> 29 nodes
+> 54 nodes
 
 ## Key Concepts
 
+- **.geometry()** (28 connections) — `src/core/Shifter.hpp`
+- **machineIsSte()** (23 connections) — `src/core/MachineType.hpp`
 - **.write8()** (14 connections) — `src/core/Shifter.hpp`
-- **Convergence Moira ↔ WinUAE — chantier « full timing-engine » (beam-sync)** (10 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
+- **Vidéo (Shifter)** (14 connections) — `docs/IMPLEMENTED.md`
+- **lineLenAttrEnv()** (12 connections) — `src/core/ShifterInternal.hpp`
+- **.read8()** (11 connections) — `src/core/Shifter.hpp`
 - **.syncCpuBus()** (9 connections) — `src/core/Shifter.hpp`
+- **.videoCounter()** (9 connections) — `src/core/Shifter.hpp`
+- **Shifter::endVideoLine()** (9 connections) — `src/core/VideoCounter.cpp`
 - **liveFrameClock_** (9 connections) — `src/core/Shifter.hpp`
-- **.recordColorWrite()** (7 connections) — `src/core/Shifter.hpp`
+- **envFlag()** (7 connections) — `src/core/ShifterInternal.hpp`
+- **A32 — le Shifter perd 1 586 lignes, le GLUE vidéo retrouve son nom (2026-08-28)** (7 connections) — `CHANGELOG.md`
+- **Bug hunt multi-agents (2026-07-29)** (7 connections) — `CHANGELOG.md`
+- **Le palier P1 de l'audit est soldé : A16-A24, neuf corrections en une passe (2026-08-27)** (7 connections) — `CHANGELOG.md`
+- **.stealBusCycles()** (5 connections) — `src/core/Bus.hpp`
+- **.onHbl()** (5 connections) — `src/core/Machine.hpp`
+- **.recordColorWrite()** (5 connections) — `src/core/Shifter.hpp`
+- **.commitAnchor()** (5 connections) — `src/core/Shifter.hpp`
 - **Shifter::writeVideoCounterByte()** (5 connections) — `src/core/VideoCounter.cpp`
-- **Passe de cohérence doc ↔ code, 3ᵉ tour (2026-08-19)** (5 connections) — `CHANGELOG.md`
-- **⭐ ÉTAT COURANT (posé le 2026-08-27 — lire CECI avant tout le reste)** (5 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
-- **.renderTtLine()** (4 connections) — `src/core/Shifter.hpp`
-- **.beforeTtPaletteChange()** (4 connections) — `src/core/Shifter.hpp`
+- **Closure (Sync) boote : datation des écritures freq/res par parité d'accès (2026-08-12)** (5 connections) — `CHANGELOG.md`
+- **.lineLenEnv()** (4 connections) — `src/core/Shifter.hpp`
 - **.beamPos()** (4 connections) — `src/core/Shifter.hpp`
 - **.realLinePos()** (4 connections) — `src/core/Shifter.hpp`
-- **.recordSyncWrite()** (4 connections) — `src/core/Shifter.hpp`
-- **Shifter::fetchWindowFrom()** (4 connections) — `src/core/VideoGlue.cpp`
-- **Shifter::recordSyncWrite()** (4 connections) — `src/core/VideoGlue.cpp`
-- **.beamLineActive()** (3 connections) — `src/core/Shifter.hpp`
-- **.datedResWriteCycle()** (3 connections) — `src/core/Shifter.hpp`
-- **.restartVideoCounter()** (3 connections) — `src/core/Shifter.hpp`
-- **Shifter::outsideHorizontalDe()** (3 connections) — `src/core/VideoGlue.cpp`
-- **Shifter::writeShifterRes()** (3 connections) — `src/core/VideoGlue.cpp`
-- **.writeShifterRes()** (2 connections) — `src/core/Shifter.hpp`
-- **.writeVideoCounterByte()** (2 connections) — `src/core/Shifter.hpp`
-- **Shifter::datedResWriteCycle()** (2 connections) — `src/core/VideoGlue.cpp`
-- **hblShorten_** (2 connections) — `src/core/Shifter.hpp`
-- **A10 — la couverture Spectrum 512 est RENDUE, sans une ligne de ROM Atari (2026-08-28)** (2 connections) — `CHANGELOG.md`
-- *... and 4 more nodes in this community*
+- **.writeShifterRes()** (4 connections) — `src/core/Shifter.hpp`
+- **Shifter::videoCounter()** (4 connections) — `src/core/VideoCounter.cpp`
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (15 shared connections)
-- [Community 205](Community_205.md) (8 shared connections)
-- [Community 461](Community_461.md) (6 shared connections)
-- [Community 102](Community_102.md) (5 shared connections)
-- [Community 88](Community_88.md) (5 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
-- [Community 314](Community_314.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 396](Community_396.md) (2 shared connections)
-- [Community 218](Community_218.md) (1 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
+- [Community 5](Community_5.md) (27 shared connections)
+- [Community 88](Community_88.md) (21 shared connections)
+- [Community 4](Community_4.md) (19 shared connections)
+- [Community 10](Community_10.md) (8 shared connections)
+- [Community 508](Community_508.md) (6 shared connections)
+- [Community 130](Community_130.md) (6 shared connections)
+- [Community 396](Community_396.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 430](Community_430.md) (2 shared connections)
+- [Community 91](Community_91.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/MOIRA_WINUAE_CONVERGENCE.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
 - `src/core/Shifter.hpp`
+- `src/core/ShifterInternal.hpp`
 - `src/core/VideoCounter.cpp`
 - `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (43%)
-- INFERRED: 51 (57%)
+- EXTRACTED: 70 (33%)
+- INFERRED: 143 (67%)
 - AMBIGUOUS: 0 (0%)
 
 ---

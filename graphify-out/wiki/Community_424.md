@@ -1,24 +1,33 @@
 # Community 424
 
-> 2 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **.setDmaGate()** (2 connections) — `src/audio/Audio.hpp`
-- **function** (2 connections)
+- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
+- **.exitExeMode()** (6 connections) — `src/io/Ikbd.hpp`
+- **.froggiesWrite()** (5 connections) — `src/io/Ikbd.hpp`
+- **.audioSculptureRead()** (5 connections) — `src/io/Ikbd.hpp`
+- **.chaosWrite()** (4 connections) — `src/io/Ikbd.hpp`
+- **.checkPressedKey()** (3 connections) — `src/io/Ikbd.hpp`
+- **.dragonnelsWrite()** (3 connections) — `src/io/Ikbd.hpp`
+- **.audioSculptureWrite()** (3 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 61](Community_61.md) (2 shared connections)
+- [Community 483](Community_483.md) (10 shared connections)
+- [Community 7](Community_7.md) (8 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
+- [Community 446](Community_446.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.hpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (55%)
+- INFERRED: 13 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

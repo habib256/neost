@@ -1,60 +1,32 @@
 # Community 315
 
-> 25 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **UsbDevice.cpp** (23 connections) — `src/io/UsbDevice.cpp`
-- **.transfer()** (8 connections) — `src/io/UsbDevice.hpp`
-- **.bulk()** (7 connections) — `src/io/UsbDevice.hpp`
-- **.parseSpec()** (7 connections) — `src/io/UsbDevice.hpp`
-- **.netUsbeeApply()** (5 connections) — `src/gui/App.hpp`
-- **setup_** (5 connections) — `src/io/UsbDevice.hpp`
-- **.scsi()** (5 connections) — `src/io/UsbDevice.hpp`
-- **.control()** (4 connections) — `src/io/UsbDevice.hpp`
-- **.attach()** (4 connections) — `src/io/UsbDevice.hpp`
-- **.descriptor()** (4 connections) — `src/io/UsbDevice.hpp`
-- **.serialize()** (3 connections) — `src/io/UsbDevice.hpp`
-- **le16()** (3 connections) — `src/io/UsbDevice.cpp`
-- **le32()** (3 connections) — `src/io/UsbDevice.cpp`
-- **Result** (3 connections)
-- **.keyEvent()** (2 connections) — `src/io/UsbDevice.hpp`
-- **.mouseEvent()** (2 connections) — `src/io/UsbDevice.hpp`
-- **.tick()** (2 connections) — `src/io/UsbDevice.hpp`
-- **.UsbDevice()** (2 connections) — `src/io/UsbDevice.hpp`
-- **.reset()** (2 connections) — `src/io/UsbDevice.hpp`
-- **be32()** (2 connections) — `src/io/UsbDevice.cpp`
-- **put32()** (2 connections) — `src/io/UsbDevice.cpp`
-- **Kind** (2 connections)
-- **string** (2 connections)
-- **Disque SCSI** (2 connections) — `docs/TT_BRINGUP.md`
-- **StateArchive** (1 connections)
+- **MegaSteTransferChecks** (11 connections) — `tools/test_timing_oracle.py`
+- **.valid()** (4 connections) — `tools/test_timing_oracle.py`
+- **.validate()** (4 connections) — `tools/test_timing_oracle.py`
+- **.test_lower_bounds_keep_blitter_at_bus_frequency()** (3 connections) — `tools/test_timing_oracle.py`
+- **.test_missing_sample_rejected()** (3 connections) — `tools/test_timing_oracle.py`
+- **.test_one_impossible_completion_or_irq_rejected()** (3 connections) — `tools/test_timing_oracle.py`
+- **.test_irq_while_busy_rejected_even_with_valid_counts_and_durations()** (2 connections) — `tools/test_timing_oracle.py`
+- **.setUpClass()** (1 connections) — `tools/test_timing_oracle.py`
+- **.test_iack_idle_keeps_cpu_clock_domain()** (1 connections) — `tools/test_timing_oracle.py`
+- **.test_iack_missing_or_wrong_domain_rejected()** (1 connections) — `tools/test_timing_oracle.py`
 
 ## Relationships
 
-- [Community 22](Community_22.md) (14 shared connections)
-- [Community 117](Community_117.md) (3 shared connections)
-- [Community 452](Community_452.md) (3 shared connections)
-- [Community 449](Community_449.md) (2 shared connections)
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 160](Community_160.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 112](Community_112.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 522](Community_522.md) (1 shared connections)
+- [Community 151](Community_151.md) (3 shared connections)
 
 ## Source Files
 
-- `docs/TT_BRINGUP.md`
-- `src/gui/App.hpp`
-- `src/io/UsbDevice.cpp`
-- `src/io/UsbDevice.hpp`
+- `tools/test_timing_oracle.py`
 
 ## Audit Trail
 
-- EXTRACTED: 58 (85%)
-- INFERRED: 10 (15%)
+- EXTRACTED: 18 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -6,6 +6,7 @@
 #include "util/ArchiveDisks.hpp"
 
 #include "util/Archive.hpp"
+#include "util/ImageKey.hpp"
 #include "util/RomProbe.hpp"
 
 #include <algorithm>
@@ -56,12 +57,12 @@ bool writeIfAbsent(const fs::path& path, const std::vector<uint8_t>& data) {
     return true;
 }
 
-// Membres parasites des archives faites sur Mac : ni des disquettes ni à extraire.
-bool macJunk(const std::string& rel) {
-    return rel.rfind("__MACOSX/", 0) == 0 || fs::path(rel).filename().string().rfind("._", 0) == 0;
-}
-
 }  // namespace
+
+bool isMacMetadata(const fs::path& rel) {
+    return rel.filename().string().rfind("._", 0) == 0 ||
+           std::find(rel.begin(), rel.end(), "__MACOSX") != rel.end();
+}
 
 bool isArchiveName(const std::string& path) {
     const std::string e = extOf(path);
@@ -74,28 +75,33 @@ bool isFloppyArchiveName(const std::string& path) {
     return e == ".gz" && romprobe::isFloppyImageName(fs::path(path).stem().string());
 }
 
-std::string unpackDirFor(const std::string& archive, const std::string& cacheRoot) {
-    std::error_code ec;
-    const std::uintmax_t size = fs::file_size(archive, ec);
-    if (ec) return {};
-    std::string name;
-    for (char c : fs::path(archive).stem().string()) {
-        const unsigned char u = static_cast<unsigned char>(c);
-        // Nom de dossier sûr sur les trois hôtes ; l'UTF-8 (≥ $80) passe tel quel.
-        name += (std::isalnum(u) || u >= 0x80 || std::string(" -_()[].,'&+").find(c) != std::string::npos) ? c : '_';
-    }
-    while (!name.empty() && (name.back() == '.' || name.back() == ' ')) name.pop_back();   // Windows
-    if (name.empty()) name = "archive";
-    return (fs::path(cacheRoot) / (name + "-" + std::to_string(size))).string();
+// La collection parcourt les noms et tailles sans ouvrir les archives encore
+// jamais montées. L'empreinte départage les homonymes de même taille.
+static fs::path cacheGroup(const fs::path& archive, const fs::path& cacheRoot, std::uintmax_t size) {
+    return cacheRoot / "v2" / archive.filename() / std::to_string(size);
 }
 
-bool unpackFloppies(const std::string& archive, const std::string& dir,
+std::string cachedUnpackDir(const std::string& archive, const std::string& cacheRoot) {
+    std::error_code ec;
+    const auto size = fs::file_size(archive, ec);
+    if (ec) return {};
+    const auto group = cacheGroup(archive, cacheRoot, size);
+    if (!fs::is_directory(group, ec)) return {};
+    // Une copie peut conserver taille et date en remplaçant les octets.
+    const auto key = fileImageKey(archive);
+    if (key.empty()) return {};
+    const auto dir = group / key;
+    return fs::is_directory(dir, ec) ? dir.string() : std::string();
+}
+
+bool unpackFloppies(const std::string& archive, const std::string& cacheRoot,
                     std::vector<std::string>& disks, std::string* err) {
     disks.clear();
     auto fail = [&](const std::string& why) { if (err) *err = why; return false; };
     std::vector<uint8_t> raw;
     if (!readAll(archive, raw)) return fail("cannot read the archive");
-    const fs::path root(dir);
+    const auto key = imageKey(hashImageBytes(imageNameHash(archive), raw.data(), raw.size()));
+    const auto root = cacheGroup(archive, cacheRoot, raw.size()) / key;
     std::string e;
 
     if (isGzip(raw)) {
@@ -119,7 +125,7 @@ bool unpackFloppies(const std::string& archive, const std::string& dir,
         const Member& m = reader.members()[i];
         if (m.directory) continue;
         const std::string rel = safeMemberPath(m.name);
-        if (rel.empty() || macJunk(rel) || !romprobe::isFloppyImageName(rel)) continue;
+        if (rel.empty() || isMacMetadata(rel) || !romprobe::isFloppyImageName(rel)) continue;
         found.push_back({lowerOf(rel), rel, i});
     }
     if (found.empty()) return fail("no floppy image in the archive");
@@ -148,7 +154,8 @@ std::vector<std::string> unpackedFloppies(const std::string& dir) {
     for (; !ec && it != end; it.increment(ec)) {
         std::error_code e2;
         if (!it->is_regular_file(e2) || !romprobe::isFloppyImageName(it->path().string())) continue;
-        found.push_back({lowerOf(it->path().lexically_relative(dir).generic_string()), it->path().string()});
+        const fs::path rel = it->path().lexically_relative(dir);
+        if (!isMacMetadata(rel)) found.push_back({lowerOf(rel.generic_string()), it->path().string()});
     }
     // Même ordre qu'unpackFloppies : chemin relatif en minuscules (« Disk 1 of 2 » d'abord).
     std::sort(found.begin(), found.end());

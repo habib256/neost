@@ -1,42 +1,52 @@
 # Community 165
 
-> 14 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **Piloter NeoST depuis l'extérieur (exploration d'états, fuzzing, Go-Explore)** (13 connections) — `docs/OPENDST.md`
-- **10. Outils — `memdiff`, `explore`** (3 connections) — `docs/OPENDST.md`
-- **1. Le contrat de déterminisme** (2 connections) — `docs/OPENDST.md`
-- **2. Ce que ça vaut, mesuré** (2 connections) — `docs/OPENDST.md`
-- **3. Injecter les entrées** (2 connections) — `docs/OPENDST.md`
-- **8. Pièges connus** (2 connections) — `docs/OPENDST.md`
-- **Scripts joystick — `--joy-script N "SCRIPT"`, `--joy-script-file N FICHIER`** (2 connections) — `docs/OPENDST.md`
-- **11. Rapporter une divergence** (1 connections) — `docs/OPENDST.md`
-- **4. Observer — `--probe`, `--probe-every`, `--hash-ram`** (1 connections) — `docs/OPENDST.md`
-- **6. La boucle d'exploration, en ligne de commande** (1 connections) — `docs/OPENDST.md`
-- **7. Recette vérifiée — Rick Dangerous jusqu'en jeu** (1 connections) — `docs/OPENDST.md`
-- **9. Oracle différentiel — `tools/opendst_oracle.py`** (1 connections) — `docs/OPENDST.md`
-- **Client d'exemple — `tools/opendst_explore.py`** (1 connections) — `docs/OPENDST.md`
-- **Trouver les variables du jeu — `tools/opendst_memdiff.py`** (1 connections) — `docs/OPENDST.md`
+- **FalconNvram** (17 connections) — `src/io/FalconNvram.hpp`
+- **FalconNvram.cpp** (11 connections) — `src/io/FalconNvram.cpp`
+- **testFalconNvram()** (6 connections) — `tests/falcon_nvram_logic.cpp`
+- **.read()** (5 connections) — `src/io/FalconNvram.hpp`
+- **.loadBatteryImage()** (4 connections) — `src/io/FalconNvram.hpp`
+- **.running()** (4 connections) — `src/io/FalconNvram.hpp`
+- **.batteryImage()** (4 connections) — `src/io/FalconNvram.hpp`
+- **.write()** (4 connections) — `src/io/FalconNvram.hpp`
+- **charconv** (3 connections)
+- **.reset()** (2 connections) — `src/io/FalconNvram.hpp`
+- **.encode()** (2 connections) — `src/io/FalconNvram.hpp`
+- **.decode()** (2 connections) — `src/io/FalconNvram.hpp`
+- **.select()** (2 connections) — `src/io/FalconNvram.hpp`
+- **Rtc** (2 connections)
+- **FalconNvram::FalconNvram()** (1 connections) — `src/io/FalconNvram.cpp`
+- **.index()** (1 connections) — `src/io/FalconNvram.hpp`
+- **string** (1 connections)
+- **string_view** (1 connections)
+- **bytes_** (1 connections) — `src/io/FalconNvram.hpp`
+- **held_** (1 connections) — `src/io/FalconNvram.hpp`
+- **array** (1 connections)
+- **DateTime** (1 connections)
 
 ## Relationships
 
+- [Community 466](Community_466.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 - [Community 449](Community_449.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 579](Community_579.md) (1 shared connections)
-- [Community 228](Community_228.md) (1 shared connections)
-- [Community 30](Community_30.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 303](Community_303.md) (1 shared connections)
+- [Community 321](Community_321.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/OPENDST.md`
+- `src/io/FalconNvram.cpp`
+- `src/io/FalconNvram.hpp`
+- `tests/falcon_nvram_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (80%)
-- INFERRED: 4 (20%)
+- EXTRACTED: 35 (83%)
+- INFERRED: 7 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

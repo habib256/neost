@@ -275,6 +275,44 @@ void noDiskCases(Checks& c) {
     }
 }
 
+void refusedSwapCases(Checks& c, const fs::path& dir) {
+    const fs::path first = dir / "session.st", second = dir / "next.st";
+    const fs::path unreadable = dir / "incomplete.stx";
+    const auto original = stImage();
+    writeFile(first, original);
+    writeFile(second, original);
+    writeFile(unreadable, {'R','S','Y',0,3});
+    Rig r;
+    r.fdc.setHostWriteBack(true);
+    c.equal("échange : montage de travail", r.fdc.loadImage(first.string()), true);
+    const auto writable = r.fdc.copyMedia(0);
+    r.fdc.setDiskHostWriteBack(0, false);
+    const auto sessionOnly = r.fdc.copyMedia(0);
+    c.equal("instantané distinct après désactivation de la persistance",
+            Fdc::mediaCopyGeneration(*writable) != Fdc::mediaCopyGeneration(*sessionOnly), true);
+    const auto generation = r.fdc.mediaGeneration(0);
+    for (const fs::path& replacement : {dir / "missing.st", unreadable}) {
+        c.equal("échange refusé", r.fdc.loadImage(replacement.string()), false);
+        c.equal("génération conservée après refus", r.fdc.mediaGeneration(0), generation);
+    }
+    auto writeSector = [&] {
+        r.select(5);
+        std::fill_n(r.bus.ram.begin() + 0x20000, 512, uint8_t(0x5A));
+        r.reg(4, 2);
+        r.dma(true, 1);
+        c.equal("écriture du secteur en session", r.cmd(true, 0xA8) & 0x5C, 0);
+    };
+    writeSector();
+    uint8_t sector[512];
+    c.equal("écriture visible dans la disquette en mémoire",
+            r.fdc.readLogicalSector(0, 1, sector) && sector[0] == 0x5A, true);
+    c.equal("fichier précédent conservé après l'échange refusé", readFile(first) == original, true);
+    c.equal("montage suivant accepté", r.fdc.loadImage(second.string()), true);
+    for (int i = 0; i < 40; ++i) r.fdc.onVbl();
+    writeSector();
+    c.equal("le nouveau montage écrit dans son propre fichier", readFile(second).at(512), 0x5A);
+}
+
 void stxReadOnlyCase(Checks& c, const fs::path& dir) {
     const fs::path stx = dir / "ro.stx";
     writeFile(stx, stxImage());
@@ -423,6 +461,7 @@ int testFdcMountGuards() {
     dimCases(c, dir.path);
     dimUsedCases(c, dir.path);
     sameFileCases(c, dir.path);
+    refusedSwapCases(c, dir.path);
     noDiskCases(c);
     stxReadOnlyCase(c, dir.path);
     acsiStateCases(c, dir.path);

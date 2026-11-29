@@ -1,5 +1,120 @@
 # Changelog — NeoST
 
+## 2026-11-29 — Changement de ROM, écritures disque et pilotage headless
+
+- Lors d’un changement de ROM, le cœur vérifie la compatibilité avec le
+  modèle demandé. Un ST peut passer au Falcon avec TOS 4.04, puis au TT avec
+  TOS 3.06. Une ROM refusée conserve le profil, la RAM et la ROM en cours.
+- Si l’hôte refuse l’écriture des secteurs modifiés, un remplacement ou un
+  démontage ACSI ou TT-SCSI garde le disque monté et permet de réessayer.
+  Éjecter une carte UltraSatan laisse l’autre carte en place.
+- En headless, la fin d’un script joystick rétablit le dernier état demandé
+  et préserve l’autre port. Les scripts souris qui se chevauchent respectent
+  la priorité du dernier argument. Le serveur et la ligne de commande
+  acheminent les événements clavier et souris par le même chemin.
+- Le synthétiseur General MIDI conserve le volume, le panoramique et la
+  sensibilité du pitch bend à la réception de CC121. Il recentre la molette
+  et réinitialise l’expression et la pédale de maintien.
+- Le débogueur conserve les adresses de symboles 32 bits sur TT et les
+  constantes absolues des exécutables TOS. Il reconnaît les offsets DATA
+  et BSS relatifs à leur section quand la table permet de les distinguer.
+  Pour les tables ambiguës, il conserve la convention relative à TEXT.
+- Le modem Hayes rejette les lignes trop longues avant d’en exécuter le
+  début. Il accepte les espaces entre commandes et signale `ERROR` pour
+  `ATE2` en conservant le réglage d’écho.
+- Le comparateur de traces reconnaît les adresses logiques du 68030 avec
+  MMU et l’ancienne syntaxe Hatari. Les mesures de périodes commencent au
+  PC demandé et s’interrompent lorsqu’un horodatage manque.
+- Les commandes tactiles Web relâchent leurs touches à la fermeture d’un
+  panneau ou à la perte de focus. Quand le clavier et le joystick tiennent
+  tous deux Espace, la touche reste enfoncée jusqu’au dernier relâchement.
+- Sur libretro, la souris relative reste utilisable avant le bureau GEM.
+  Désactiver le toucher relâche le bouton virtuel, et un clic physique tenu
+  survit à un geste tactile. Les nouveaux états restaurent aussi la fraction
+  d’échantillon audio en cours. Les anciens états restent lisibles.
+- La borne affiche une seule ligne par disquette quand les dossiers de
+  recherche se recouvrent et sélectionne le bon fichier parmi deux homonymes.
+  Sur son clavier virtuel, L1 et R1 ne déplacent plus la sélection. Le stick
+  respecte la zone morte configurée.
+- Les entrées et sorties MIDI sont reconnectées quand la liste des
+  périphériques change à nombre égal. Deux claviers de même nom gardent
+  leur identité, y compris lorsqu’un seul a pu être ouvert.
+
+## 2026-11-29 — Disquettes homonymes, listes M3U et capture Centronics
+
+- Le bureau, la borne et le headless distinguent deux archives de même nom et
+  de même taille par leur contenu. Les disquettes modifiées dans l’ancien
+  cache restent accessibles en ouvrant leur fichier directement.
+- Sur le Web, deux disquettes déposées sous le même nom peuvent être montées
+  en A et B, modifiées et restaurées séparément. Un dépôt refusé conserve
+  aussi la ROM courante. Dans le cœur, un échange refusé conserve le réglage
+  qui protège le fichier hôte des écritures et l’état de retour arrière.
+- Libretro lit les listes M3U avec une marque UTF-8 et les chemins relatifs
+  Windows. Le tiroir doit être ouvert pour retirer ou remplacer une entrée.
+  Les dossiers de métadonnées macOS imbriqués sont écartés des listes ZIP.
+- Le catalogue FAT12 trouve le dossier `AUTO` au-delà des seize premiers
+  dossiers. Libretro lance un programme en sous-dossier seulement si le
+  catalogue permet de vérifier qu’il est le seul. Le catalogue de compilations retrouve
+  aussi une disquette renommée d’après son équipe, comme « Pompey Pirates Disk 12 ».
+- Une capture Centronics tronquée fait échouer la commande headless, y
+  compris en mode serveur. Si le fichier de remplacement ne peut pas être
+  ouvert, l’imprimante continue d’écrire dans la capture en cours.
+- Sur le bureau, une touche tenue à la fois au clavier physique et sur le
+  clavier à l’écran reste enfoncée jusqu’au dernier relâchement, y compris
+  si l’on ferme la fenêtre du clavier.
+- Le banc netplay exige au moins une trame de comparaison après le
+  transfert d’état et vérifie la longueur des deux relevés. Le banc de
+  déterminisme détecte les empreintes absentes et aligne la reprise sur
+  leur cadence, y compris quand la mi-parcours tombe entre deux relevés.
+- Le banc MIDI garde l’ordre des changements de tempo au même tick et
+  vérifie les durées même pour une seule note. Un préfixe enregistré trop
+  court pour avoir observé le relâchement d’une note reste accepté.
+
+## 2026-11-29 — Reprise MIDI, clavier libretro et outils de contrôle
+
+- Après un arrêt entre deux doubles-croches, le MIDI Time Code reprend à la
+  position annoncée. Une pause silencieuse ne change plus le tempo utilisé
+  pour convertir un Song Position Pointer en temps.
+- Dans libretro, basculer du clavier local au clavier netplay en maintenant
+  Maj la relâche dans l’Atari. Sur Android et dans libretro, deux touches
+  physiques associées au même Ctrl ou Alt le maintiennent jusqu’au dernier
+  relâchement. Sur Android, la même règle couvre le clavier tactile.
+- Les noms de profils du bureau gardent leurs caractères accentués entiers
+  à la limite de 64 octets. Les commandes de capture `--shot` et
+  `--shot-window` indiquent le chemin en échec et rendent un code d’erreur
+  si l’écriture échoue.
+- Sur le Web, refuser une ROM importée sous le nom d’une ROM déjà chargée
+  laisse l’original accessible depuis le menu.
+- Au premier montage et à la réouverture du cache, les métadonnées macOS
+  d’une archive sont exclues de la liste des disquettes.
+- Le serveur headless rejette les arguments en trop sur les commandes
+  `hello`, `observe`, `slots`, `exit` et `quit`. Une faute sur la commande
+  de sortie conserve la session et ses sauvegardes.
+- Le comparateur d’images tient compte de l’intensité maximale du PPM.
+  Le banc sonore signale un échec si Hatari s’arrête en erreur ou si le WAV
+  ne contient aucune fenêtre de 40 ms à mesurer.
+- Dans le banc libretro, une faute dans le nom du test demandé donne le code
+  de sortie 2. Un cas qui dépasse son délai est marqué en échec et son
+  processus est arrêté avant le cas suivant.
+
+## 2026-11-29 — Sauvegardes, GEMDOS et interfaces
+
+- Si la disquette B manque, une restauration refusée conserve la disquette A,
+  son fichier hôte et l’historique de retour arrière. Dans libretro, une reprise
+  rétablit aussi le tiroir et la sélection du menu disque. Tout indice hors
+  liste permet de vider le lecteur.
+- Le lecteur GEMDOS signale les échecs d’écriture au programme invité. Renommer
+  un dossier conserve les chemins relatifs des processus qui travaillent dans
+  ses sous-dossiers, comme sur disquette sous TOS 1.04.
+- Le tir au joystick clavier préserve Alt gauche. La commande de panique du
+  synthé General MIDI et le contrôleur MIDI 121 relâchent la pédale de sustain.
+  Le bouton Web de montage en B signale le refus si la disquette est déjà en A.
+- La page de géométrie SCSI annonce sa longueur complète. Le calendrier du
+  Falcon avance après le passage depuis un Mega STE dont le Ricoh était arrêté.
+- Les sondes headless préservent les champs de trame, d’écran et de RAM.
+  Le banc A/B GEMDOS signale un processus en échec ou un relevé interrompu.
+  Son programme de test termine par `Pterm0` pour rendre la main à EmuTOS.
+
 ## 2026-11-29 — Qualification du TT030 après la 0.7.0
 
 - Le port LAN headless suit PA7 du PSG. Deux TT invités échangent RTS, CTS et un paquet de données LLAP. Le SCC prend en compte la recherche d’adresse sur quatre bits.

@@ -1,34 +1,31 @@
 # Community 377
 
-> 12 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Atc040Entry** (13 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atcTouch()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atc()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **u32** (3 connections)
-- **.pageMask()** (2 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **history** (1 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **logical** (1 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **physical** (1 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **status** (1 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **super** (1 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **valid** (1 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **u8** (1 connections)
+- **StxStats** (12 connections) — `src/io/IpfImage.hpp`
+- **dataCrcErrors** (1 connections) — `src/io/IpfImage.hpp`
+- **deleted** (1 connections) — `src/io/IpfImage.hpp`
+- **fuzzySectors** (1 connections) — `src/io/IpfImage.hpp`
+- **idCrcErrors** (1 connections) — `src/io/IpfImage.hpp`
+- **noData** (1 connections) — `src/io/IpfImage.hpp`
+- **sectors** (1 connections) — `src/io/IpfImage.hpp`
+- **timedSectors** (1 connections) — `src/io/IpfImage.hpp`
+- **tracks** (1 connections) — `src/io/IpfImage.hpp`
 
 ## Relationships
 
-- [Community 229](Community_229.md) (8 shared connections)
-- [Community 149](Community_149.md) (1 shared connections)
+- [Community 143](Community_143.md) (3 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MMU/MMU040.h`
+- `src/io/IpfImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

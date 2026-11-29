@@ -43,7 +43,7 @@ void Rtc::setDateTime(const DateTime& dt) {
     set(7, 8, dt.day);
     set(9, 10, dt.month);
     set(11, 12, dt.year);
-    timerCarry_ = false;
+    if (!falconCalendar_) timerCarry_ = false;
     bank1_[11] = uint8_t(dt.year & 3);
     primed_ = false;                             // recale la phase au prochain accès MMIO
 }
@@ -90,7 +90,7 @@ void Rtc::catchUp() {
     // [B] Ricoh EK-086-9908 p7 : les étages sous-seconde continuent ; leur
     // retenue est mémorisée tant que TIMER EN=0, puis délivrée au redémarrage.
     // Un seul carry est retenu, sans accumuler toutes les secondes arrêtées.
-    if (!(mode_ & 0x08)) { timerCarry_ = true; return; }
+    if (!falconCalendar_ && !(mode_ & 0x08)) { timerCarry_ = true; return; }
     advanceWholeSeconds(secs);
 }
 

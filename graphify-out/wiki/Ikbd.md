@@ -49,6 +49,7 @@
 - .customWriteDispatch() `EXTRACTED`
 - .sendKeycodeJoystick() `EXTRACTED`
 - .sendRelMousePacket() `EXTRACTED`
+- .mouseEvent() `EXTRACTED`
 - .customReadDispatch() `EXTRACTED`
 - .sendCursorKeys() `EXTRACTED`
 - .sciWakeCleared() `EXTRACTED`
@@ -56,11 +57,10 @@
 - .onJoystickMonitor() `EXTRACTED`
 - .customCodeCrcForTest() `EXTRACTED`
 - .exitExeMode() `EXTRACTED`
-- .readJoystickState() `EXTRACTED`
 - *…and 66 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
-- [Mfp](Mfp.md) `EXTRACTED`
+- Mfp `EXTRACTED`
 - Scheduler `EXTRACTED`
 - function `EXTRACTED`
 - deque `EXTRACTED`

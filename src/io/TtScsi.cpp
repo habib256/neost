@@ -27,9 +27,10 @@ bool TtScsi::mount(const std::string& path, int target) {
     return true;
 }
 
-void TtScsi::unmount() {
-    disks_.unmountAll();
+bool TtScsi::unmount() {
+    if (!disks_.unmountAll()) return false;
     reset();
+    return true;
 }
 
 void TtScsi::reset() {

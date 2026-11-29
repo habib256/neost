@@ -1,57 +1,55 @@
 # Community 171
 
-> 56 nodes
+> 35 nodes
 
 ## Key Concepts
 
 - **Observe.hpp** (19 connections) — `src/headless/Observe.hpp`
-- **Server.cpp** (18 connections) — `src/headless/Server.cpp`
-- **run()** (13 connections) — `src/headless/Server.cpp`
 - **JoyScript.hpp** (13 connections) — `src/util/JoyScript.hpp`
 - **ProbeSet** (11 connections) — `src/headless/Observe.hpp`
-- **ProbeSpec** (10 connections) — `src/headless/Observe.hpp`
-- **Options** (9 connections) — `src/headless/Server.hpp`
-- **Slot** (8 connections) — `src/headless/Server.cpp`
+- **Options** (10 connections) — `src/headless/Server.hpp`
+- **ProbeSpec** (9 connections) — `src/headless/Observe.hpp`
 - **probeFields()** (8 connections) — `src/headless/Observe.hpp`
-- **parseHexU32()** (7 connections) — `src/util/JoyScript.hpp`
-- **Server.hpp** (7 connections) — `src/headless/Server.hpp`
-- **parse()** (6 connections) — `src/util/JoyScript.hpp`
+- **parseHexU32()** (6 connections) — `src/util/JoyScript.hpp`
 - **Machine** (6 connections)
-- **addProbe()** (5 connections) — `src/headless/Observe.hpp`
-- **emitProbeLine()** (5 connections) — `src/headless/Observe.hpp`
-- **parseProbeSpec()** (5 connections) — `src/headless/Observe.hpp`
 - **probeValue()** (5 connections) — `src/headless/Observe.hpp`
-- **arity()** (5 connections) — `src/headless/Server.cpp`
-- **string** (5 connections)
+- **parse()** (5 connections) — `src/util/JoyScript.hpp`
+- **addProbe()** (4 connections) — `src/headless/Observe.hpp`
+- **emitProbeLine()** (4 connections) — `src/headless/Observe.hpp`
+- **parseProbeSpec()** (4 connections) — `src/headless/Observe.hpp`
 - **ramHash()** (4 connections) — `src/headless/Observe.hpp`
 - **read8()** (4 connections) — `src/headless/Observe.hpp`
-- **screenHash()** (4 connections) — `src/headless/Observe.hpp`
-- **reply()** (4 connections) — `src/headless/Server.cpp`
-- **words()** (4 connections) — `src/headless/Server.cpp`
 - **string** (4 connections)
-- *... and 31 more nodes in this community*
+- **screenHash()** (3 connections) — `src/headless/Observe.hpp`
+- **bitFor()** (2 connections) — `src/util/JoyScript.hpp`
+- **hexDigit()** (2 connections) — `src/util/JoyScript.hpp`
+- **string** (2 connections)
+- **function** (1 connections)
+- **string** (1 connections)
+- **vector** (1 connections)
+- **hashRam** (1 connections) — `src/headless/Observe.hpp`
+- **hashRamAddr** (1 connections) — `src/headless/Observe.hpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 452](Community_452.md) (12 shared connections)
-- [Community 4](Community_4.md) (11 shared connections)
-- [Community 160](Community_160.md) (5 shared connections)
+- [Community 4](Community_4.md) (12 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
 - [Community 23](Community_23.md) (2 shared connections)
-- [Community 253](Community_253.md) (2 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
 
 ## Source Files
 
 - `src/headless/Observe.hpp`
-- `src/headless/Server.cpp`
 - `src/headless/Server.hpp`
 - `src/util/JoyScript.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 130 (97%)
-- INFERRED: 4 (3%)
+- EXTRACTED: 78 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -7,7 +7,9 @@ from gen import *
 def prg(tlen_code, data=b'', bss=0, reloc=b'\0\0\0\0'):
     return struct.pack('>HIIIIIIH', 0x601A, len(tlen_code), len(data), bss, 0, 0, 0, 0) + tlen_code + data + reloc
 
-SMALL = prg(b'\x4e\x75\x4e\x75', b'\x12\x34', 8)
+# Pexec(0) lance un programme, sans adresse de retour pour RTS sur sa pile.
+# Terminer par Pterm0 pour que le parent reprenne aussi sous EmuTOS.
+SMALL = prg(b'\x42\x67\x4e\x41', b'\x12\x34', 8)
 BIG = prg(b'\x4e\x75\x4e\x75', b'', 0x00300000)
 
 def mk_rel(drv):

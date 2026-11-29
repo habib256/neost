@@ -1,33 +1,35 @@
 # Community 422
 
-> 9 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **.catchUpCpuTx()** (11 connections) — `src/io/Ikbd.hpp`
-- **.scheduleCpuTx()** (6 connections) — `src/io/Ikbd.hpp`
-- **.write8()** (5 connections) — `src/io/Ikbd.hpp`
-- **.resetHw()** (5 connections) — `src/io/Ikbd.hpp`
-- **.nextTxClock()** (4 connections) — `src/io/Ikbd.hpp`
-- **.aciaFrameBits()** (4 connections) — `src/io/Ikbd.hpp`
-- **.read8()** (4 connections) — `src/io/Ikbd.hpp`
-- **.aciaFrameBit()** (3 connections) — `src/io/Ikbd.hpp`
-- **.advanceTx()** (3 connections) — `src/io/Ikbd.hpp`
+- **OpenDest** (9 connections) — `src/audio/MidiOutHost.hpp`
+- **Dest** (7 connections) — `src/audio/MidiOutHost.hpp`
+- **.destinationCount()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **size_t** (2 connections)
+- **string** (2 connections)
+- **channels** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **name** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **channels** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **configIndex** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **ep** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **name** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiOutHost.hpp`
 
 ## Relationships
 
-- [Community 483](Community_483.md) (9 shared connections)
-- [Community 7](Community_7.md) (9 shared connections)
-- [Community 47](Community_47.md) (3 shared connections)
+- [Community 42](Community_42.md) (6 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (55%)
-- INFERRED: 15 (45%)
+- EXTRACTED: 18 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -648,8 +648,14 @@ std::string profileFileName(const std::string& in) {
         out += char(ch);
     }
     while (!out.empty() && (out.front() == ' ' || out.front() == '.')) out.erase(out.begin());
+    if (out.size() > 64) {
+        // ImGui fournit de l'UTF-8 : si le premier octet exclu est une suite,
+        // retirer aussi le début du caractère, sinon le nom devient illisible.
+        std::size_t end = 64;
+        while (end > 0 && (static_cast<unsigned char>(out[end]) & 0xc0) == 0x80) --end;
+        out.resize(end);
+    }
     while (!out.empty() && (out.back()  == ' ' || out.back()  == '.')) out.pop_back();
-    if (out.size() > 64) out.resize(64);
     return out;
 }
 

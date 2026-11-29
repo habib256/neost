@@ -1,26 +1,25 @@
 # Community 504
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
-- **.RtcPhaseRig()** (1 connections) — `tests/rtc_long_phase_logic.cpp`
-- **Rtc** (1 connections)
-- **clock** (1 connections) — `tests/rtc_long_phase_logic.cpp`
-- **rtc** (1 connections) — `tests/rtc_long_phase_logic.cpp`
+- **retro_core_option_v2_category** (4 connections) — `src/libretro/libretro.h`
+- **desc** (1 connections) — `src/libretro/libretro.h`
+- **info** (1 connections) — `src/libretro/libretro.h`
+- **key** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/rtc_long_phase_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

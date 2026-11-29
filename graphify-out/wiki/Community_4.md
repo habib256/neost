@@ -1,55 +1,53 @@
 # Community 4
 
-> 127 nodes
+> 190 nodes
 
 ## Key Concepts
 
-- **cstdint** (107 connections)
-- **string** (97 connections)
+- **cstdint** (111 connections)
+- **string** (65 connections)
 - **AppInit.cpp** (64 connections) — `src/gui/AppInit.cpp`
+- **cstring** (64 connections)
+- **Machine.hpp** (63 connections) — `src/core/Machine.hpp`
+- **App.cpp** (61 connections) — `src/gui/App.cpp`
 - **main_headless.cpp** (61 connections) — `src/headless/main_headless.cpp`
-- **App.cpp** (60 connections) — `src/gui/App.cpp`
+- **cstdlib** (52 connections)
 - **App.hpp** (45 connections) — `src/gui/App.hpp`
 - **Log.hpp** (42 connections) — `src/util/Log.hpp`
+- **VideoGlue.cpp** (37 connections) — `src/core/VideoGlue.cpp`
+- **string** (35 connections)
 - **MachineType.hpp** (33 connections) — `src/core/MachineType.hpp`
+- **vector** (33 connections)
 - **ConfigWindow.cpp** (29 connections) — `src/gui/ConfigWindow.cpp`
-- **YM2149.cpp** (26 connections) — `src/core/YM2149.cpp`
+- **memory** (28 connections)
 - **cmath** (25 connections)
+- **DebugWindows.cpp** (24 connections) — `src/gui/DebugWindows.cpp`
+- **VideoCounter.cpp** (23 connections) — `src/core/VideoCounter.cpp`
 - **cstddef** (22 connections)
 - **MidiInHost.hpp** (21 connections) — `src/audio/MidiInHost.hpp`
-- **MidiOutHost.hpp** (19 connections) — `src/audio/MidiOutHost.hpp`
-- **AppConfig.hpp** (19 connections) — `src/gui/AppConfig.hpp`
+- **Unknowns.hpp** (20 connections) — `src/util/Unknowns.hpp`
 - **KioskMenu.cpp** (19 connections) — `src/gui/KioskMenu.cpp`
 - **MediaPages.cpp** (19 connections) — `src/gui/MediaPages.cpp`
-- **cctype** (19 connections)
-- **Audio.cpp** (18 connections) — `src/audio/Audio.cpp`
-- **Audio.hpp** (17 connections) — `src/audio/Audio.hpp`
-- **ConfigWindow.hpp** (16 connections) — `src/gui/ConfigWindow.hpp`
-- **imgui** (16 connections)
-- **DongleTable.hpp** (15 connections) — `src/io/DongleTable.hpp`
-- **chrono** (15 connections)
-- **AndroidMenu.cpp** (14 connections) — `src/android/AndroidMenu.cpp`
-- *... and 102 more nodes in this community*
+- **AppConfig.hpp** (19 connections) — `src/gui/AppConfig.hpp`
+- *... and 165 more nodes in this community*
 
 ## Relationships
 
-- [Community 452](Community_452.md) (112 shared connections)
-- [Community 102](Community_102.md) (88 shared connections)
-- [Community 214](Community_214.md) (42 shared connections)
-- [Community 253](Community_253.md) (36 shared connections)
-- [Community 23](Community_23.md) (26 shared connections)
-- [Community 508](Community_508.md) (22 shared connections)
-- [Community 223](Community_223.md) (20 shared connections)
-- [Community 449](Community_449.md) (19 shared connections)
-- [Community 1](Community_1.md) (16 shared connections)
-- [Community 160](Community_160.md) (14 shared connections)
-- [Community 248](Community_248.md) (13 shared connections)
-- [Community 140](Community_140.md) (13 shared connections)
+- [Community 452](Community_452.md) (213 shared connections)
+- [Community 214](Community_214.md) (64 shared connections)
+- [Community 508](Community_508.md) (43 shared connections)
+- [Community 23](Community_23.md) (37 shared connections)
+- [Community 253](Community_253.md) (27 shared connections)
+- [Community 1](Community_1.md) (20 shared connections)
+- [Community 248](Community_248.md) (19 shared connections)
+- [Community 291](Community_291.md) (19 shared connections)
+- [Community 228](Community_228.md) (13 shared connections)
+- [Community 223](Community_223.md) (13 shared connections)
+- [Community 171](Community_171.md) (12 shared connections)
+- [Community 304](Community_304.md) (12 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/MFloat80.cpp`
-- `extern/moira/Moira/FPU/MFloat80.h`
 - `src/BuildInfo.hpp`
 - `src/android/AndroidMenu.cpp`
 - `src/android/AndroidMenu.hpp`
@@ -62,16 +60,18 @@
 - `src/audio/MidiInHost.hpp`
 - `src/audio/MidiMessageParser.hpp`
 - `src/audio/MidiOutHost.hpp`
+- `src/audio/MidiTimecode.hpp`
 - `src/audio/MidiZones.hpp`
 - `src/audio/Mt32Synth.hpp`
 - `src/audio/SampleRing.hpp`
 - `src/core/AudioMix.hpp`
+- `src/core/BitmapView.hpp`
 - `src/core/CartDevice.hpp`
-- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1109 (99%)
+- EXTRACTED: 1464 (99%)
 - INFERRED: 9 (1%)
 - AMBIGUOUS: 0 (0%)
 

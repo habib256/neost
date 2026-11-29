@@ -1,60 +1,59 @@
 # Community 176
 
-> 46 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **fdc_mount_guard_logic.cpp** (31 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **Rig** (21 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **stxOverlayStateCases()** (18 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **dimUsedCases()** (13 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **Checks** (11 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **dimCases()** (11 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **stxReadOnlyCase()** (11 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.cmd()** (10 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **fdc_mount_guard_logic.cpp** (32 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **Checks** (12 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **stxOverlayStateCases()** (10 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **testFdcMountGuards()** (10 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **writeFile()** (10 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.reg()** (9 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **sameFileCases()** (9 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **testFdcMountGuards()** (9 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **path** (9 connections)
-- **acsiStateCases()** (8 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.equal()** (8 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **noDiskCases()** (8 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.data()** (8 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.dma()** (8 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.select()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **stxImage()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **stImage()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **TempDir** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **path** (10 connections)
+- **refusedSwapCases()** (8 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **sameFileCases()** (8 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **acsiStateCases()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **dimCases()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **dimUsedCases()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **stImage()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **stxReadOnlyCase()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **TempDir** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.mediaCopyGeneration()** (5 connections) — `src/io/Fdc.hpp`
+- **stxImage()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **bareMachine()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **readFile()** (3 connections) — `tests/fdc_mount_guard_logic.cpp`
-- *... and 21 more nodes in this community*
+- **readFile()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **vector** (4 connections)
+- **noDiskCases()** (3 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.~TempDir()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **path** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.TempDir()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **unique_ptr** (1 connections)
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 102](Community_102.md) (9 shared connections)
-- [Community 452](Community_452.md) (8 shared connections)
-- [Community 95](Community_95.md) (2 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 173](Community_173.md) (2 shared connections)
-- [Community 119](Community_119.md) (1 shared connections)
-- [Community 145](Community_145.md) (1 shared connections)
+- [Community 452](Community_452.md) (10 shared connections)
+- [Community 95](Community_95.md) (4 shared connections)
+- [Community 4](Community_4.md) (4 shared connections)
+- [Community 160](Community_160.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 - [Community 24](Community_24.md) (1 shared connections)
+- [Community 31](Community_31.md) (1 shared connections)
+- [Community 389](Community_389.md) (1 shared connections)
 - [Community 23](Community_23.md) (1 shared connections)
 - [Community 172](Community_172.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 138](Community_138.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
+- `src/io/Fdc.hpp`
 - `tests/fdc_mount_guard_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 145 (96%)
-- INFERRED: 6 (4%)
+- EXTRACTED: 95 (97%)
+- INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

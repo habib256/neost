@@ -1,35 +1,25 @@
 # Community 583
 
-> 8 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **CellTrack** (14 connections) — `src/io/IpfImage.hpp`
-- **.totalNs()** (3 connections) — `src/io/IpfImage.hpp`
-- **.Stream()** (2 connections) — `src/io/IpfImage.cpp`
-- **cells** (1 connections) — `src/io/IpfImage.hpp`
-- **cylinder** (1 connections) — `src/io/IpfImage.hpp`
-- **head** (1 connections) — `src/io/IpfImage.hpp`
-- **noise** (1 connections) — `src/io/IpfImage.hpp`
-- **timeNs** (1 connections) — `src/io/IpfImage.hpp`
+- **retro_hw_render_interface** (3 connections) — `src/libretro/libretro.h`
+- **interface_type** (1 connections) — `src/libretro/libretro.h`
+- **interface_version** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 143](Community_143.md) (4 shared connections)
-- [Community 361](Community_361.md) (2 shared connections)
-- [Community 472](Community_472.md) (2 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/IpfImage.cpp`
-- `src/io/IpfImage.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (88%)
-- INFERRED: 2 (12%)
+- EXTRACTED: 3 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

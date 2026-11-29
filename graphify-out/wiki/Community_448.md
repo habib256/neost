@@ -1,34 +1,33 @@
 # Community 448
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **StKeysSymbolic.cpp** (7 connections) — `src/gui/StKeysSymbolic.cpp`
-- **scancodeFor()** (4 connections) — `src/gui/StKeys.cpp`
-- **symbolicForCountry()** (4 connections) — `src/gui/StKeysSymbolic.cpp`
-- **StKeys.cpp** (4 connections) — `src/gui/StKeys.cpp`
-- **setCountryFromTos()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
-- **utf8First()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
-- **positionalScancode()** (2 connections) — `src/gui/StKeys.cpp`
-- **symbolicDefault()** (2 connections) — `src/gui/StKeysSymbolic.cpp`
+- **Listener** (7 connections) — `tests/hayes_modem_logic.cpp`
+- **.accept()** (5 connections) — `tests/hayes_modem_logic.cpp`
+- **peerSeesEof()** (3 connections) — `tests/hayes_modem_logic.cpp`
+- **SocketHandle** (3 connections)
+- **.poll()** (2 connections) — `src/net/HayesModem.hpp`
+- **.~Listener()** (1 connections) — `tests/hayes_modem_logic.cpp`
+- **.open()** (1 connections) — `tests/hayes_modem_logic.cpp`
+- **fd** (1 connections) — `tests/hayes_modem_logic.cpp`
+- **port** (1 connections) — `tests/hayes_modem_logic.cpp`
 
 ## Relationships
 
-- [Community 23](Community_23.md) (3 shared connections)
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
+- [Community 253](Community_253.md) (3 shared connections)
+- [Community 56](Community_56.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StKeys.cpp`
-- `src/gui/StKeysSymbolic.cpp`
+- `src/net/HayesModem.hpp`
+- `tests/hayes_modem_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (74%)
-- INFERRED: 5 (26%)
+- EXTRACTED: 13 (93%)
+- INFERRED: 1 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

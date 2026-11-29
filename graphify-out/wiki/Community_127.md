@@ -1,14 +1,17 @@
 # Community 127
 
-> 20 nodes
+> 24 nodes
 
 ## Key Concepts
 
 - **make_hd_image.py** (19 connections) — `tools/make_hd_image.py`
+- **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
 - **main()** (7 connections) — `tools/make_hd_image.py`
 - **root_sector()** (7 connections) — `tools/make_hd_image.py`
 - **probe_donor()** (6 connections) — `tools/make_hd_image.py`
 - **run()** (6 connections) — `tools/make_hd_image.py`
+- **main()** (6 connections) — `tools/run_tt_scsi.py`
+- **native_boot()** (6 connections) — `tools/run_tt_scsi.py`
 - **find_donor()** (4 connections) — `tools/make_hd_image.py`
 - **part_type()** (4 connections) — `tools/make_hd_image.py`
 - **run_batched()** (4 connections) — `tools/make_hd_image.py`
@@ -23,21 +26,26 @@
 - **Offset en octets de la 1re partition d'un disque Atari, ou None.** (1 connections) — `tools/make_hd_image.py`
 - **(code d'amorçage, nom du pilote, offset partition) si `disk` est amorçable.** (1 connections) — `tools/make_hd_image.py`
 - **Donneur explicite, sinon premier disque amorçable trouvé dans hd/.** (1 connections) — `tools/make_hd_image.py`
+- **Cartouche de diagnostic 68030, SCSI TT par MMIO, preuve fonctionnelle invité.** (1 connections) — `tools/run_tt_scsi.py`
 - **glob** (1 connections)
 
 ## Relationships
 
-- [Community 18](Community_18.md) (6 shared connections)
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
+- [Community 18](Community_18.md) (7 shared connections)
+- [Community 30](Community_30.md) (5 shared connections)
+- [Community 204](Community_204.md) (4 shared connections)
+- [Community 26](Community_26.md) (3 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
 
 ## Source Files
 
 - `tools/make_hd_image.py`
+- `tools/run_tt_scsi.py`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (100%)
+- EXTRACTED: 64 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

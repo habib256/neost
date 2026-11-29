@@ -20,7 +20,8 @@
 #            [--mem 1m] [--frames 2500] [--window 12] [--min-corr 0.7] [--jobs 6] [--launch]
 #  --launch : démarre le plus gros programme de la racine (.PRG, .TOS, .APP) par --auto, pour
 #  les titres qui attendent au bureau. .st et .msa seulement ; sans programme, le verdict est « no-program ».
-#  Exige ffmpeg et l'Hatari épinglé ; code 77 sinon. Sortie : SORTIE/summary.json.
+#  Exige ffmpeg et l'Hatari épinglé ; code 77 sinon. Une erreur de capture rend 1.
+#  Sortie : SORTIE/summary.json.
 #
 #  (c) 2026 VERHILLE Arnaud — projet NeoST.
 # =============================================================================
@@ -173,7 +174,14 @@ def run_hatari(disk: Path, args, work: Path, wav: Path) -> None:
         os.write(fd, b"hatari-shortcut recsound\n")
         os.close(fd)
         break
-    proc.wait(timeout=900)
+    try:
+        status = proc.wait(timeout=900)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        proc.wait()
+        raise
+    if status:
+        raise subprocess.CalledProcessError(status, str(HATARI))
 
 
 def compare(disk: Path, args) -> dict:
@@ -195,8 +203,11 @@ def compare(disk: Path, args) -> dict:
             a, b = envelope(neost_wav), envelope(hatari_wav)
         except (OSError, subprocess.SubprocessError) as error:
             return {**result, "verdict": "error", "detail": str(error)[:200]}
-    active_a = sum(v > SILENCE for v in a) / max(len(a), 1)
-    active_b = sum(v > SILENCE for v in b) / max(len(b), 1)
+    for source, samples in (("NeoST", a), ("Hatari", b)):
+        if not samples:
+            return {**result, "verdict": "error", "detail": f"{source} WAV has no complete audio window"}
+    active_a = sum(v > SILENCE for v in a) / len(a)
+    active_b = sum(v > SILENCE for v in b) / len(b)
     result.update(neost_s=round(len(a) * WINDOW / RATE, 1), hatari_s=round(len(b) * WINDOW / RATE, 1),
                   neost_active=round(active_a, 3), hatari_active=round(active_b, 3))
     if active_a < MIN_ACTIVE or active_b < MIN_ACTIVE:
@@ -240,7 +251,7 @@ def main() -> int:
         if r["verdict"] != "ok":
             print(r)
     print("SOUND:", counts)
-    return 0
+    return 1 if "error" in counts else 0
 
 
 if __name__ == "__main__":

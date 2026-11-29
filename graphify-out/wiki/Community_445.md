@@ -1,14 +1,12 @@
 # Community 445
 
-> 13 nodes
+> 11 nodes
 
 ## Key Concepts
 
 - **WireTrace** (10 connections) — `src/net/NatBackend.cpp`
 - **.frame()** (6 connections) — `src/net/NatBackend.cpp`
-- **.rd16()** (6 connections) — `src/net/NatBackend.cpp`
-- **.decodeWindowIndicesFromBytes()** (4 connections) — `src/core/Shifter.hpp`
-- **.recv()** (4 connections) — `src/net/NatBackend.hpp`
+- **.rd16()** (4 connections) — `src/net/NatBackend.cpp`
 - **.send()** (3 connections) — `src/net/NatBackend.hpp`
 - **.dotted()** (3 connections) — `src/net/NatBackend.cpp`
 - **.qname()** (3 connections) — `src/net/NatBackend.cpp`
@@ -20,25 +18,19 @@
 
 ## Relationships
 
-- [Community 40](Community_40.md) (6 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
+- [Community 40](Community_40.md) (5 shared connections)
+- [Community 545](Community_545.md) (1 shared connections)
 - [Community 88](Community_88.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 435](Community_435.md) (1 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
 - `src/net/NatBackend.cpp`
 - `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (83%)
-- INFERRED: 5 (17%)
+- EXTRACTED: 19 (90%)
+- INFERRED: 2 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

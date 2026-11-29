@@ -19,4 +19,13 @@ namespace stjoy {
 // Bits d'état joystick ST (cf. Hatari joy.h).
 enum : uint8_t { UP = 0x01, DOWN = 0x02, LEFT = 0x04, RIGHT = 0x08, FIRE = 0x80 };
 
+inline uint8_t analogDirections(float x, float y, float deadzone) {
+    uint8_t bits = 0;
+    if (x < -deadzone) bits |= LEFT;
+    if (x >  deadzone) bits |= RIGHT;
+    if (y < -deadzone) bits |= UP;
+    if (y >  deadzone) bits |= DOWN;
+    return bits;
+}
+
 }  // namespace stjoy

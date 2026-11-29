@@ -1,6 +1,6 @@
 # Community 286
 
-> 17 nodes
+> 18 nodes
 
 ## Key Concepts
 
@@ -16,6 +16,7 @@
 - **main()** (2 connections) — `tests/tt_sdlc_logic.cpp`
 - **.pop()** (2 connections) — `tests/tt_sdlc_logic.cpp`
 - **.SdlcRig()** (2 connections) — `tests/tt_sdlc_logic.cpp`
+- **Trames SDLC sur le port LAN** (2 connections) — `docs/TT_BRINGUP.md`
 - **Scc** (1 connections)
 - **Scheduler** (1 connections)
 - **scc** (1 connections) — `tests/tt_sdlc_logic.cpp`
@@ -32,11 +33,12 @@
 
 ## Source Files
 
+- `docs/TT_BRINGUP.md`
 - `tests/tt_sdlc_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (95%)
+- EXTRACTED: 41 (95%)
 - INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 

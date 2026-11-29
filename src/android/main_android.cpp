@@ -509,7 +509,6 @@ float              g_uiScale = 1.0f;
 // Le premier jet faisait le clic down+up DANS LA MÊME TRAME : un jeu qui scrute
 // l'état du bouton chaque VBL pouvait ne jamais le voir.
 int                g_injectHold     = 0;      // trames de maintien restantes
-uint8_t            g_injectScancode = 0;      // touche à relâcher (0 = clic)
 bool               g_injectClick    = false;  // le maintien est un clic souris
 // Boutons TENUS par l'injection en cours. Un glissé pendant le maintien doit les
 // transmettre : Ikbd::mouseEvent écrase l'état des boutons à chaque appel, et un
@@ -521,7 +520,6 @@ bool               g_injectR        = false;
 // Pose un clic maintenu (tap, ou page clavier) ; relâché par la boucle de trame.
 void injectClick(Machine& m, bool right) {
     m.mouseEvent(0, 0, !right, right);
-    g_injectScancode = 0;
     g_injectClick    = true;
     g_injectL        = !right;
     g_injectR        = right;
@@ -607,10 +605,10 @@ uint8_t stScancodeForSdl(const SDL_Keysym& k) {
     }
     return positionalForSdl(k.scancode);
 }
-// Scancode ST envoyé au MAKE, par scancode SDL : le BREAK renvoie le MÊME (même si
-// la disposition ou le TOS a changé entre-temps), et une touche relâchée sans MAKE
-// connu (enfoncée menu ouvert, ou avant un RESTART) n'envoie rien.
-uint8_t g_physMake[SDL_NUM_SCANCODES] = {};
+// Les deux Ctrl physiques pilotent le même Ctrl ST. Une touche du menu peut
+// aussi être tenue au clavier : seul le dernier relâchement envoie le BREAK.
+constexpr int kMenuKey = SDL_NUM_SCANCODES;
+neost::stkeys::HeldKeys<kMenuKey + 1> g_heldKeys;
 
 // L'état de la machine vient d'être REMPLACÉ (RESTART, retour arrière) : la relâche
 // différée d'une frappe injectée n'a plus de sens. Envoyée quand même, elle livrait
@@ -618,10 +616,9 @@ uint8_t g_physMake[SDL_NUM_SCANCODES] = {};
 // touche n'était pas enfoncée). Idem pour les touches physiques tenues.
 void cancelPendingInput() {
     g_injectHold     = 0;
-    g_injectScancode = 0;
     g_injectClick    = false;
     g_injectL = g_injectR = false;
-    for (auto& m : g_physMake) m = 0;
+    g_heldKeys = {};
 }
 
 constexpr float kTouchSpeed   = 900.0f;   // pixels ST par unité d'écran normalisée
@@ -814,11 +811,7 @@ void resetSessionGlobals() {
     g_touch   = Touch{};
     g_menu    = neost::AndroidMenu{};
     g_uiScale = 1.0f;
-    g_injectHold     = 0;
-    g_injectScancode = 0;
-    g_injectClick    = false;
-    g_injectL = g_injectR = false;
-    for (auto& m : g_physMake) m = 0;
+    cancelPendingInput();
 }
 
 }  // namespace
@@ -1025,21 +1018,18 @@ int main(int argc, char* argv[]) {
                 // Clavier physique → IKBD, menu fermé seulement (ouvert, ImGui a la
                 // main). Répétition ignorée : sur un vrai ST c'est le TOS qui répète,
                 // l'IKBD n'émet qu'un MAKE par appui (comme le bureau et Hatari).
-                if (!uiHasInput && !e.key.repeat
-                    && e.key.keysym.scancode < SDL_NUM_SCANCODES
-                    && g_physMake[e.key.keysym.scancode] == 0) {
-                    if (const uint8_t sc = stScancodeForSdl(e.key.keysym)) {
+                if (!uiHasInput && !e.key.repeat && e.key.keysym.scancode < SDL_NUM_SCANCODES) {
+                    const uint8_t sc = stScancodeForSdl(e.key.keysym);
+                    if (g_heldKeys.press(e.key.keysym.scancode, sc))
                         machine.keyEvent(sc, true);
-                        g_physMake[e.key.keysym.scancode] = sc;
-                    }
                 }
                 break;
             case SDL_KEYUP:
                 // Le BREAK suit son MAKE même menu ouvert (une touche tenue à
                 // l'ouverture ne doit pas rester collée côté ST).
                 if (e.key.keysym.scancode < SDL_NUM_SCANCODES) {
-                    uint8_t& made = g_physMake[e.key.keysym.scancode];
-                    if (made) { machine.keyEvent(made, false); made = 0; }
+                    if (const uint8_t sc = g_heldKeys.release(e.key.keysym.scancode))
+                        machine.keyEvent(sc, false);
                 }
                 break;
             default: break;
@@ -1109,8 +1099,8 @@ int main(int argc, char* argv[]) {
         // est DIFFÉRÉE d'une ou deux trames, jamais perdue ni empilée.
         if (g_injectHold == 0 && g_menu.reqKeyPress >= 0) {
             const int k = g_menu.reqKeyPress;
-            machine.keyEvent(neost::kKeys[k].scancode, true);
-            g_injectScancode = neost::kKeys[k].scancode;
+            const uint8_t sc = neost::kKeys[k].scancode;
+            if (g_heldKeys.press(kMenuKey, sc)) machine.keyEvent(sc, true);
             g_injectClick    = false;
             g_injectHold     = 4;                     // ~4 trames de maintien
             g_menu.reqKeyPress = -1;
@@ -1139,7 +1129,8 @@ int main(int argc, char* argv[]) {
                 rewind.onFrame(machine);
                 if (g_injectHold > 0 && --g_injectHold == 0) {
                     if (g_injectClick) machine.mouseEvent(0, 0, false, false);
-                    else               machine.keyEvent(g_injectScancode, false);
+                    else if (const uint8_t sc = g_heldKeys.release(kMenuKey))
+                        machine.keyEvent(sc, false);
                     g_injectL = g_injectR = false;
                 }
                 return machine.frameCycles();

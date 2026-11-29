@@ -1,41 +1,33 @@
 # Community 372
 
-> 17 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **libretro_frontend.py** (13 connections) — `tools/libretro_frontend.py`
-- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
-- **.load()** (4 connections) — `tools/libretro_frontend.py`
-- **AvInfo** (2 connections) — `tools/libretro_frontend.py`
-- **Game** (2 connections) — `tools/libretro_frontend.py`
-- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
-- **SystemInfo** (2 connections) — `tools/libretro_frontend.py`
-- **.info()** (2 connections) — `tools/libretro_frontend.py`
-- **DiskControlExt** (1 connections) — `tools/libretro_frontend.py`
-- **Geometry** (1 connections) — `tools/libretro_frontend.py`
-- **Timing** (1 connections) — `tools/libretro_frontend.py`
-- **Variable** (1 connections) — `tools/libretro_frontend.py`
-- **midi_flush()** (1 connections) — `tools/libretro_frontend.py`
-- **midi_read()** (1 connections) — `tools/libretro_frontend.py`
-- **midi_write()** (1 connections) — `tools/libretro_frontend.py`
-- **Frontend libretro minimal, sans fenêtre, pour éprouver neost_libretro. Charge…** (1 connections) — `tools/libretro_frontend.py`
-- **ctypes** (1 connections)
+- **.catchUpCpuTx()** (11 connections) — `src/io/Ikbd.hpp`
+- **.scheduleCpuTx()** (6 connections) — `src/io/Ikbd.hpp`
+- **.write8()** (5 connections) — `src/io/Ikbd.hpp`
+- **.resetHw()** (5 connections) — `src/io/Ikbd.hpp`
+- **.nextTxClock()** (4 connections) — `src/io/Ikbd.hpp`
+- **.aciaFrameBits()** (4 connections) — `src/io/Ikbd.hpp`
+- **.read8()** (4 connections) — `src/io/Ikbd.hpp`
+- **.aciaFrameBit()** (3 connections) — `src/io/Ikbd.hpp`
+- **.advanceTx()** (3 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 200](Community_200.md) (4 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
+- [Community 483](Community_483.md) (10 shared connections)
+- [Community 7](Community_7.md) (9 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/libretro_frontend.py`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (83%)
-- INFERRED: 4 (17%)
+- EXTRACTED: 18 (55%)
+- INFERRED: 15 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -315,7 +315,7 @@ private:
     bool initDrives(const std::string& hostDir);
     void initCurPaths();
     void clearAllFileHandles();
-    void closeFileHandle(int i, bool guestClose = false);
+    int closeFileHandle(int i, bool guestClose = false);
     int  backingHandle(int i) const;
     void forgetInfHandles(FILE* inf);
     bool openByOther(const std::string& host);       // ouvert par un autre processus ?

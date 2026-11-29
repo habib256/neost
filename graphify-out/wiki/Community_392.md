@@ -1,45 +1,45 @@
 # Community 392
 
-> 15 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **.mount()** (8 connections) — `src/io/Acsi.hpp`
-- **testAcsiPartitions()** (8 connections) — `tests/acsi_partitions_logic.cpp`
-- **.unmountTarget()** (7 connections) — `src/io/Acsi.hpp`
-- **.unmountAll()** (6 connections) — `src/io/Acsi.hpp`
-- **.attachUltraSatan()** (5 connections) — `src/io/Acsi.hpp`
-- **.replaceImage()** (5 connections) — `src/io/Acsi.hpp`
-- **.flushOverlay()** (4 connections) — `src/io/Acsi.hpp`
-- **.partitionCount()** (4 connections) — `src/io/Acsi.hpp`
-- **.detachUltraSatan()** (3 connections) — `src/io/Acsi.hpp`
-- **partitionCountOne()** (3 connections) — `src/io/Acsi.cpp`
-- **Acsi::~Acsi()** (2 connections) — `src/io/Acsi.cpp`
-- **main()** (2 connections) — `tests/acsi_partitions_logic.cpp`
-- **string** (2 connections)
+- **Dev** (18 connections) — `src/io/Acsi.hpp`
+- **.closeTarget()** (6 connections) — `src/io/Acsi.hpp`
+- **.flushOverlay()** (6 connections) — `src/io/Acsi.hpp`
+- **Acsi::unmountAll()** (4 connections) — `src/io/Acsi.cpp`
+- **Acsi::~Acsi()** (3 connections) — `src/io/Acsi.cpp`
+- **vector** (2 connections)
+- **map** (1 connections)
+- **blockSize** (1 connections) — `src/io/Acsi.hpp`
+- **enabled** (1 connections) — `src/io/Acsi.hpp`
+- **fp** (1 connections) — `src/io/Acsi.hpp`
+- **hdSize** (1 connections) — `src/io/Acsi.hpp`
+- **lastBlockAddr** (1 connections) — `src/io/Acsi.hpp`
+- **lastError** (1 connections) — `src/io/Acsi.hpp`
+- **overlay** (1 connections) — `src/io/Acsi.hpp`
+- **path** (1 connections) — `src/io/Acsi.hpp`
+- **readOnly** (1 connections) — `src/io/Acsi.hpp`
+- **scsiVersion** (1 connections) — `src/io/Acsi.hpp`
+- **setLastBlockAddr** (1 connections) — `src/io/Acsi.hpp`
 - **FILE** (1 connections)
-- **UltraSatan** (1 connections)
 
 ## Relationships
 
-- [Community 298](Community_298.md) (11 shared connections)
-- [Community 103](Community_103.md) (8 shared connections)
-- [Community 122](Community_122.md) (3 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 188](Community_188.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 298](Community_298.md) (6 shared connections)
+- [Community 103](Community_103.md) (5 shared connections)
+- [Community 122](Community_122.md) (2 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/Acsi.cpp`
 - `src/io/Acsi.hpp`
-- `tests/acsi_partitions_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (61%)
-- INFERRED: 17 (39%)
+- EXTRACTED: 28 (85%)
+- INFERRED: 5 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -13,10 +13,10 @@
 - **.serialize()** (5 connections) — `src/io/UltraSatan.hpp`
 - **.fromSecs()** (5 connections) — `src/io/UltraSatan.hpp`
 - **.getDateTime()** (4 connections) — `src/io/UltraSatan.hpp`
-- **.writeData()** (4 connections) — `src/io/UltraSatan.hpp`
 - **.setDateTime()** (4 connections) — `src/io/UltraSatan.hpp`
 - **DateTime** (4 connections)
 - **.execute()** (3 connections) — `src/io/UltraSatan.hpp`
+- **.writeData()** (3 connections) — `src/io/UltraSatan.hpp`
 - **.initFromHostTime()** (3 connections) — `src/io/UltraSatan.hpp`
 - **.buildInquiry()** (2 connections) — `src/io/UltraSatan.hpp`
 - **.catchUp()** (2 connections) — `src/io/UltraSatan.hpp`
@@ -33,11 +33,8 @@
 
 ## Relationships
 
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 253](Community_253.md) (1 shared connections)
+- [Community 4](Community_4.md) (4 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
 
 ## Source Files
 
@@ -46,8 +43,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 76 (92%)
-- INFERRED: 7 (8%)
+- EXTRACTED: 76 (93%)
+- INFERRED: 6 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -12,7 +12,7 @@ class StateArchive;
 class TtScsi {
 public:
     bool mount(const std::string& path, int target = 0);
-    void unmount();
+    bool unmount();
     const std::string& mountedPath(int target = 0) const { return disks_.mountedPath(target); }
     uint32_t imageFingerprint(int target = 0) const { return disks_.imageFingerprint(target); }
     int partitionCount() const { return disks_.partitionCount(); }

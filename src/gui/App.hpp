@@ -203,6 +203,7 @@ struct App {
     // qu'un harnais veut (le bouton reste enfoncé).
     long        runFrames = -1;            // -1 = illimité (comportement normal)
     std::string shotPath;                  // --shot PATH (PPM avant la sortie)
+    bool        captureFailed = false;     // au moins une sortie PPM demandée a échoué
     long        emuFrame = 0;              // trames ÉMULÉES (croissant, sites nominaux)
     int         keyHold  = 2;
     std::vector<std::pair<long, std::vector<uint8_t>>> scanAt;
@@ -439,7 +440,7 @@ bool looksLikeTosHeader(const std::string& path, std::uintmax_t& size);
 // puis relatif au répertoire de l'exécutable (utile quand on lance depuis build/).
 std::string resolveData(const std::string& given, const std::string& exeDir);
 // Disquettes d'une archive (.zip, .7z, .gz) : extraites UNE fois sous
-// « <dossier de neost.cfg>/archives/<nom>-<taille>/ », jamais réécrites (le jeu y garde
+// « <dossier de neost.cfg>/archives/v2/<nom>/<taille>/<empreinte>/ », jamais réécrites (le jeu y garde
 // ce qu'il écrit), triées par nom. Vide si rien n'est montable : A.stateMsg dit pourquoi.
 std::string archiveCacheRoot(const std::string& exeDir);
 std::vector<std::string> archiveFloppies(App& A, const std::string& archive);

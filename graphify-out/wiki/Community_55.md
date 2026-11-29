@@ -1,6 +1,6 @@
 # Community 55
 
-> 163 nodes
+> 162 nodes
 
 ## Key Concepts
 
@@ -29,10 +29,11 @@
 - **RETROK_BROWSER_FAVORITES** (1 connections) — `src/libretro/libretro.h`
 - **RETROK_BROWSER_FORWARD** (1 connections) — `src/libretro/libretro.h`
 - **RETROK_BROWSER_HOME** (1 connections) — `src/libretro/libretro.h`
-- *... and 138 more nodes in this community*
+- *... and 137 more nodes in this community*
 
 ## Relationships
 
+- [Community 239](Community_239.md) (1 shared connections)
 - [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files

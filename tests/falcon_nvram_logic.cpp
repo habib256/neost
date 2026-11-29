@@ -1,5 +1,6 @@
-#include "core/Bus.hpp"
+#include "core/Machine.hpp"
 #include <cstdio>
+#include <memory>
 
 int testFalconNvram() {
     Bus bus(1u << 20, MachineType::Falcon);
@@ -79,5 +80,33 @@ int testFalconNvram() {
     cycles += 8;
     check("UIP après transfert", read(10), 0x20);
     check("seconde transférée", read(0), 1);
+
+    // [interne] Le calendrier suit la session lors d'un changement de profil.
+    // La retenue du Ricoh reste propre au Mega, y compris si le Falcon règle l'heure.
+    for (bool pending : {false, true}) {
+        auto m = std::make_unique<Machine>(4u << 20, CpuCore::Moira, MachineType::MegaSte);
+        m->rtc.setSecondCycles(100);
+        m->rtc.setDateTime({58, 59, 23, 2, 31, 12, 44});
+        m->bus.write8(0xFFFC3B, 0);            // TIMER EN = 0
+        if (pending) m->sched.runTo(m->sched.now() + 100);
+        m->reconfigure(4u << 20, CpuCore::Moira, MachineType::Falcon);
+        const auto dallas = [&](uint8_t reg) {
+            m->bus.write8(0xFF8961, reg);
+            return m->bus.read8(0xFF8963);
+        };
+        check("Mega arrêté vers Falcon : heure conservée", dallas(0), 58);
+        m->sched.runTo(m->sched.now() + 200);
+        check("Falcon : minuit", dallas(4), 0);
+        check("Falcon : jour de l'an", dallas(7), 1);
+        m->bus.write8(0xFF8961, 2);
+        m->bus.write8(0xFF8963, 13);           // 00:13:00
+        m->sched.runTo(m->sched.now() + 100);  // seconde non encore lue du Falcon
+        m->reconfigure(4u << 20, CpuCore::Moira, MachineType::MegaSte);
+        check("retour Mega : TIMER EN conservé", m->bus.read8(0xFFFC3B) & 8, 0);
+        check("retour Mega : minute du Falcon", m->rtc.getDateTime().min, 13);
+        check("retour Mega : seconde du Falcon", m->rtc.getDateTime().sec, 1);
+        m->bus.write8(0xFFFC3B, 8);
+        check("retour Mega : retenue du Ricoh seul", m->rtc.getDateTime().sec, pending ? 2 : 1);
+    }
     return failures;
 }

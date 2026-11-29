@@ -1,14 +1,15 @@
 # Community 41
 
-> 104 nodes
+> 128 nodes
 
 ## Key Concepts
 
-- **.saver()** (108 connections) — `src/core/StateArchive.hpp`
-- **.loader()** (106 connections) — `src/core/StateArchive.hpp`
+- **.saver()** (97 connections) — `src/core/StateArchive.hpp`
+- **.loader()** (95 connections) — `src/core/StateArchive.hpp`
+- **Scc.hpp** (45 connections) — `src/io/Scc.hpp`
 - **.eq()** (44 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **testGemdosDtaReuse()** (9 connections) — `tests/gemdos_dta_reuse_logic.cpp`
 - **testMfpClock()** (7 connections) — `tests/mfp_clock_logic.cpp`
-- **testMfpInternalLoopback()** (7 connections) — `tests/mfp_internal_loopback_logic.cpp`
 - **testMfpTurnaround()** (7 connections) — `tests/mfp_turnaround_logic.cpp`
 - **testMmioFidelity()** (7 connections) — `tests/mmio_fidelity_logic.cpp`
 - **testDmaSoundMmioState()** (6 connections) — `tests/dmasound_mmio_state_logic.cpp`
@@ -28,15 +29,15 @@
 - **testMidiTxPhase()** (6 connections) — `tests/midi_tx_phase_logic.cpp`
 - **testMidiTxReclock()** (6 connections) — `tests/midi_tx_reclock_logic.cpp`
 - **testMmuMapping()** (6 connections) — `tests/mmu_logic.cpp`
-- **testRtcBank()** (6 connections) — `tests/rtc_bank_logic.cpp`
-- *... and 79 more nodes in this community*
+- *... and 103 more nodes in this community*
 
 ## Relationships
 
-- [Community 452](Community_452.md) (78 shared connections)
-- [Community 23](Community_23.md) (59 shared connections)
-- [Community 102](Community_102.md) (16 shared connections)
-- [Community 91](Community_91.md) (6 shared connections)
+- [Community 452](Community_452.md) (100 shared connections)
+- [Community 23](Community_23.md) (53 shared connections)
+- [Community 466](Community_466.md) (8 shared connections)
+- [Community 304](Community_304.md) (8 shared connections)
+- [Community 4](Community_4.md) (6 shared connections)
 - [Community 197](Community_197.md) (5 shared connections)
 - [Community 116](Community_116.md) (4 shared connections)
 - [Community 376](Community_376.md) (4 shared connections)
@@ -44,15 +45,15 @@
 - [Community 164](Community_164.md) (4 shared connections)
 - [Community 234](Community_234.md) (3 shared connections)
 - [Community 191](Community_191.md) (3 shared connections)
-- [Community 246](Community_246.md) (3 shared connections)
 
 ## Source Files
 
 - `extern/moira/Moira/FPU/FpuEnv.h`
 - `src/core/StateArchive.hpp`
-- `tests/acia_odd_byte_logic.cpp`
+- `src/io/Scc.hpp`
 - `tests/dmasound_microwire_byte_logic.cpp`
 - `tests/dmasound_mmio_state_logic.cpp`
+- `tests/gemdos_dta_reuse_logic.cpp`
 - `tests/ikbd_tx_control_logic.cpp`
 - `tests/ikbd_tx_phase_logic.cpp`
 - `tests/machine_scc_logic.cpp`
@@ -61,7 +62,6 @@
 - `tests/mfp_break_rx_logic.cpp`
 - `tests/mfp_clock_logic.cpp`
 - `tests/mfp_gpip_lines_logic.cpp`
-- `tests/mfp_internal_loopback_logic.cpp`
 - `tests/mfp_rx_enable_logic.cpp`
 - `tests/mfp_rx_format_logic.cpp`
 - `tests/mfp_rx_timing_logic.cpp`
@@ -71,8 +71,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 374 (80%)
-- INFERRED: 96 (20%)
+- EXTRACTED: 455 (83%)
+- INFERRED: 96 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -17,6 +17,11 @@
 
 namespace {
 App& A = app();          // les callbacks GLFW n'ont pas d'argument de contexte
+neost::stkeys::DesktopKeyboard<GLFW_KEY_LAST + 1> keyboard;
+}
+
+void onScreenKey(Machine& machine, uint8_t scancode, bool down) {
+    if (const uint8_t sc = keyboard.onScreen(scancode, down)) machine.keyEvent(sc, down);
 }
 
 bool mouseReachesSt() { return !A.port0Joystick && !A.kioskDiskMenu; }
@@ -58,109 +63,45 @@ void onMouseButton(GLFWwindow* w, int button, int action, int /*mods*/) {
 // transmises au ST (beaucoup de jeux/applications s'en servent).
 void onKey(GLFWwindow*, int key, int scancode, int action, int mods) {
     if (!A.ikbd) return;
-    // Ctrl+Alt+R : retour arrière, un cran par appui, et la répétition du clavier en
-    // enchaîne tant que l'accord est tenu. Même discipline que Ctrl+Alt+G.
     static bool rewindChordHeld = false;
-    if (key == GLFW_KEY_R) {
-        if ((action == GLFW_PRESS || (action == GLFW_REPEAT && rewindChordHeld))
-            && (mods & GLFW_MOD_CONTROL) && (mods & GLFW_MOD_ALT)) {
-            rewindChordHeld = true;
-            A.rewindReq = true;
-            return;
-        }
-        if (action == GLFW_RELEASE && rewindChordHeld) {
-            rewindChordHeld = false;
-            return;
-        }
-    }
-    if (action == GLFW_REPEAT) return;   // TOS gère la répétition des touches invitées.
-    // Raccourci hôte : absorber aussi le relâchement si Alt est déjà relâché.
-    static bool fullscreenChordHeld = false;
-    if (key == GLFW_KEY_ENTER || key == GLFW_KEY_KP_ENTER) {
-        if (action == GLFW_PRESS && (mods & GLFW_MOD_ALT)) {
-            fullscreenChordHeld = true;
-            if (A.kiosk && A.kioskDiskMenu) A.resumeAtariReq = true;
-            else A.fullscreenToggleReq = !A.fullscreenToggleReq;
-            return;
-        }
-        if (action == GLFW_RELEASE && fullscreenChordHeld) {
-            fullscreenChordHeld = false;
-            return;
-        }
-    }
-    // Secours pour les trackpads et souris à deux boutons : même bascule que le clic
-    // molette. Ctrl+Alt+G est réservé à l'hôte, mais G SEUL poursuit normalement
-    // vers l'IKBD. Le latch absorbe aussi le BREAK du raccourci si Ctrl/Alt sont
-    // relâchés avant G. En kiosk la capture reste imposée.
-    static bool mouseCaptureChordHeld = false;
-    if (key == GLFW_KEY_G) {
-        if (action == GLFW_PRESS && (mods & GLFW_MOD_CONTROL) && (mods & GLFW_MOD_ALT)) {
-            mouseCaptureChordHeld = true;
-            if (!A.kiosk) A.mouseCaptureToggleReq = true;
-            return;
-        }
-        if (action == GLFW_RELEASE && mouseCaptureChordHeld) {
-            mouseCaptureChordHeld = false;
-            return;
-        }
-    }
-    // Touches réservées HÔTE : F5/F7 (save-state),
-    // F11 (bascule joystick clavier), + F9/F10 en kiosk (menu disques, zoom). Sans
-    // cette exclusion, le ST recevait la touche F5/F7 EN MÊME TEMPS que l'état était
-    // écrasé/rechargé sous ses pieds (beaucoup de jeux/GEM mappent les touches de fonction).
-    // Ctrl+Alt+F : bascule bureau ⇄ borne, même depuis le menu, sous forme de chord hôte
-    // (même discipline que Ctrl+Alt+G : F SEUL continue vers l'IKBD, le latch
-    // absorbe le BREAK du chord si Ctrl/Alt sont relâchés avant F).
-    static bool kioskChordHeld = false;
-    if (key == GLFW_KEY_F) {
-        if (action == GLFW_PRESS && (mods & GLFW_MOD_CONTROL) && (mods & GLFW_MOD_ALT)) {
-            kioskChordHeld = true;
-            A.kioskSwitchReq = A.kiosk ? 2 : 1;
-            return;
-        }
-        if (action == GLFW_RELEASE && kioskChordHeld) {
-            kioskChordHeld = false;
-            return;
-        }
-    }
-    // F5/F7 : latchés ICI comme Alt+Entrée (même justification anti-scrutation — un appui
-    // bref entre deux tours de boucle était perdu, l'utilisateur croyait l'état
-    // sauvé sans qu'il le soit). Consommés à la frontière de trame.
-    if (key == GLFW_KEY_F5) { if (action == GLFW_PRESS) A.saveStateReq = true; return; }
-    if (key == GLFW_KEY_F7) { if (action == GLFW_PRESS) A.loadStateReq = true; return; }
-    if (key == GLFW_KEY_F11) return;
-    // F12 n'a PAS de scancode ST (positionalScancode ne le mappe pas) : il ne peut donc
-    // jamais laisser de touche collée, et se filtre ici sans risque.
-    if (A.kiosk && key == GLFW_KEY_F12) return;
-    const uint8_t sc = neost::stkeys::scancodeFor(key, scancode);   // symbolique (layout hôte + pays TOS) → positionnel
-    if (!sc) return;
-    // Suivi des touches dont le MAKE a été transmis au ST : leur BREAK doit
-    // TOUJOURS partir, même si entre-temps un widget ImGui a pris le focus ou
-    // que l'émulation joystick a été (dés)activée. Sinon la touche reste
-    // « collée » côté ST (make sans break) et le clavier semble en panne.
-    static bool stHeld[128] = {};
-    if (action != GLFW_PRESS) {
-        if (stHeld[sc & 0x7F]) {
-            stHeld[sc & 0x7F] = false;
-            A.machine->keyEvent(sc, false);
-        }
+    // Le BREAK suit le MAKE de cette touche physique, même si le mode joystick,
+    // le menu, le focus ou la disposition du clavier ont changé depuis l'appui.
+    if (action == GLFW_RELEASE) {
+        if (key == GLFW_KEY_R) rewindChordHeld = false;
+        if (const uint8_t sc = keyboard.physical(key, 0, false)) A.machine->keyEvent(sc, false);
         return;
     }
+    const bool ctrlAlt = (mods & GLFW_MOD_CONTROL) && (mods & GLFW_MOD_ALT);
+    if (key == GLFW_KEY_R && ctrlAlt && (action == GLFW_PRESS || rewindChordHeld)) {
+        rewindChordHeld = true;
+        A.rewindReq = true;
+        return;
+    }
+    if (action != GLFW_PRESS) return;   // TOS gère la répétition des touches invitées.
+    if ((key == GLFW_KEY_ENTER || key == GLFW_KEY_KP_ENTER) && (mods & GLFW_MOD_ALT)) {
+        if (A.kiosk && A.kioskDiskMenu) A.resumeAtariReq = true;
+        else A.fullscreenToggleReq = !A.fullscreenToggleReq;
+        return;
+    }
+    if (key == GLFW_KEY_G && ctrlAlt) {
+        if (!A.kiosk) A.mouseCaptureToggleReq = true;
+        return;
+    }
+    if (key == GLFW_KEY_F && ctrlAlt) {
+        A.kioskSwitchReq = A.kiosk ? 2 : 1;
+        return;
+    }
+    // F5/F7 sont mémorisées dès le callback pour capter aussi un appui bref
+    // entre deux trames. F11 est réservé à la bascule du joystick clavier.
+    if (key == GLFW_KEY_F5) { A.saveStateReq = true; return; }
+    if (key == GLFW_KEY_F7) { A.loadStateReq = true; return; }
+    if (key == GLFW_KEY_F11) return;
     // On ne cède le clavier à ImGui (saisie d'un champ) QUE hors capture souris :
     // souris capturée = l'utilisateur « est dans » le ST, les touches (espace
     // inclus) doivent toujours l'atteindre, jamais être avalées par un widget
     // resté focalisé (sinon le clavier ST « se déconnecte »).
     if (!A.mouseCaptured && ImGui::GetIO().WantCaptureKeyboard) return;
-    // F9/F10 sont des raccourcis HÔTE du kiosk : ils ne partent pas au ST. K a été
-    // ABANDONNÉ comme raccourci — c'est une lettre, donc du jeu (taper ses initiales dans
-    // une table des scores ouvrait le bandeau clavier) ; l'intercepter privait en plus le
-    // ST du K sans même supprimer l'ouverture parasite, qui venait de la scrutation.
-    // ⚠ APRÈS le bloc de relâchement, et pas avant. `A.kiosk` est une condition VOLATILE
-    // — la bascule bureau ⇄ borne se fait au clavier — et F9/F10 ont, eux, un scancode ST
-    // ($43 et $44). Placé plus haut, ce filtre était le SEUL à pouvoir avaler un BREAK :
-    // un MAKE transmis en mode bureau, puis la bascule en borne pendant l'appui, et la
-    // touche restait collée côté ST. C'est exactement l'invariant que le commentaire du
-    // bloc de relâchement énonce, et que les trois filtres voisins respectent déjà.
+    // F9/F10 ouvrent le menu ou règlent le zoom en mode borne.
     if (A.kiosk && (key == GLFW_KEY_F9 || key == GLFW_KEY_F10)) return;
     // Émulation joystick clavier active : les touches du joystick (flèches + Alt droit,
     // cf. stjoy::kbdBit) pilotent la manette et NE sont PAS transmises au clavier ST (sinon
@@ -170,6 +111,6 @@ void onKey(GLFWwindow*, int key, int scancode, int action, int mods) {
     // (flèches/Entrée/Échap), on ne transmet PAS le MAKE au ST. Les BREAK des
     // touches déjà tenues sont gérés plus haut → pas de touche « collée ».
     if (A.kioskDiskMenu) return;
-    stHeld[sc & 0x7F] = true;
-    A.machine->keyEvent(sc, true);
+    const uint8_t sc = neost::stkeys::scancodeFor(key, scancode);
+    if (keyboard.physical(key, sc, true)) A.machine->keyEvent(sc, true);
 }
