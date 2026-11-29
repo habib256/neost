@@ -28,9 +28,9 @@
 
 ## Relationships
 
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 509](Community_509.md) (2 shared connections)
-- [Community 132](Community_132.md) (1 shared connections)
+- [Community 452](Community_452.md) (2 shared connections)
+- [Community 508](Community_508.md) (2 shared connections)
+- [Community 432](Community_432.md) (1 shared connections)
 
 ## Source Files
 

@@ -1,37 +1,37 @@
 # Community 302
 
-> 10 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Parser** (15 connections) — `src/audio/MidiMessageParser.hpp`
-- **.reset()** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **size_t** (1 connections)
-- **data_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **got_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **inSysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **kMaxSysex** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **needed_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **status_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **sysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **Guard** (10 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **.guardAt()** (8 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **.setEnableAt()** (7 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **.isDisabledAt()** (5 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **u32** (5 connections)
+- **.isEnabledAt()** (4 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **.toggleAt()** (4 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **.disableAt()** (3 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **.enableAt()** (3 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **addr** (1 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **enabled** (1 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **ignore** (1 connections) — `extern/moira/Moira/MoiraDebugger.h`
 
 ## Relationships
 
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 185](Community_185.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 121](Community_121.md) (11 shared connections)
+- [Community 133](Community_133.md) (9 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 490](Community_490.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiMessageParser.hpp`
+- `extern/moira/Moira/MoiraDebugger.h`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 34 (92%)
+- INFERRED: 3 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

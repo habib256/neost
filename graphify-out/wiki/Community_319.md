@@ -1,53 +1,44 @@
 # Community 319
 
-> 23 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
-- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
-- **main()** (9 connections) — `tools/run_nat_sting.py`
-- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
-- **build_floppy()** (7 connections) — `tools/make_sting_test.py`
-- **threading** (7 connections)
-- **build_prg()** (6 connections) — `tools/make_sting_test.py`
-- **build_code()** (5 connections) — `tools/make_sting_test.py`
-- **main()** (5 connections) — `tools/make_sting_test.py`
-- **handle()** (5 connections) — `tools/net_gateway80.py`
-- **net_gateway80.py** (5 connections) — `tools/net_gateway80.py`
-- **alloc()** (2 connections) — `tools/make_sting_test.py`
-- **set_fat()** (2 connections) — `tools/make_sting_test.py`
-- **pump()** (2 connections) — `tools/net_gateway80.py`
-- **chain()** (2 connections) — `tools/run_nat_sting.py`
-- **replace()** (2 connections) — `tools/run_nat_sting.py`
-- **cl_off()** (1 connections) — `tools/make_sting_test.py`
-- **entry()** (1 connections) — `tools/make_sting_test.py`
-- **rd()** (1 connections) — `tools/make_sting_test.py`
-- **serve()** (1 connections) — `tools/run_nat_sting.py`
-- **find()** (1 connections) — `tools/run_nat_sting.py`
-- **STinG/ENEC → NAT → HTTP loopback, avec DNS localhost, sans accès Internet. Le…** (1 connections) — `tools/run_nat_sting.py`
-- **Remplace AUTO/STGTEST.PRG dans les clusters déjà alloués du FAT12.** (1 connections) — `tools/run_nat_sting.py`
+- **usatanSelfTest()** (9 connections) — `src/headless/main_headless.cpp`
+- **string** (7 connections)
+- **.acsiMountedPath()** (5 connections) — `src/io/Fdc.hpp`
+- **.mountAcsi()** (5 connections) — `src/io/Fdc.hpp`
+- **.attachUltraSatan()** (4 connections) — `src/io/Fdc.hpp`
+- **.disableUltraSatan()** (4 connections) — `src/core/Machine.hpp`
+- **.enableUltraSatan()** (4 connections) — `src/core/Machine.hpp`
+- **.detachUltraSatan()** (3 connections) — `src/io/Fdc.hpp`
+- **UltraSatan** (1 connections)
 
 ## Relationships
 
-- [Community 3](Community_3.md) (7 shared connections)
-- [Community 18](Community_18.md) (6 shared connections)
-- [Community 8](Community_8.md) (4 shared connections)
-- [Community 287](Community_287.md) (4 shared connections)
-- [Community 253](Community_253.md) (4 shared connections)
-- [Community 141](Community_141.md) (2 shared connections)
-- [Community 273](Community_273.md) (1 shared connections)
+- [Community 214](Community_214.md) (6 shared connections)
+- [Community 12](Community_12.md) (5 shared connections)
+- [Community 508](Community_508.md) (2 shared connections)
+- [Community 122](Community_122.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 487](Community_487.md) (1 shared connections)
+- [Community 449](Community_449.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_sting_test.py`
-- `tools/net_gateway80.py`
-- `tools/run_nat_sting.py`
+- `src/core/Machine.hpp`
+- `src/headless/main_headless.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (95%)
-- INFERRED: 3 (5%)
+- EXTRACTED: 17 (50%)
+- INFERRED: 17 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

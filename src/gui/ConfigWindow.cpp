@@ -572,6 +572,11 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
                 if (pick[w] < 0) rows.push_back({conf[w].name, conf[w].uid, conf[w].name, false, int(w)});
             return rows;
         };
+        const auto isLive = [](const DevRow& row, const std::vector<neost::midi::OpenEndpoint>& open) {
+            return row.cfgIdx >= 0 && std::any_of(open.begin(), open.end(), [&](const auto& ep) {
+                return ep.configIndex == std::size_t(row.cfgIdx) && ep.name == row.name && ep.uid == row.uid;
+            });
+        };
 
         // ⚠ L'identifiant ImGui d'une ligne est son INDEX, jamais son nom : deux lignes
         // homonymes partageraient sinon le même ID et leurs cases se piloteraient l'une
@@ -619,8 +624,7 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
             for (const auto& r : buildRows(ui.midiOutDevs, conf)) {
                 const bool on = r.cfgIdx >= 0;
                 uint16_t mask = on ? cfg.midiOutDevices[std::size_t(r.cfgIdx)].channels : uint16_t(0xFFFF);
-                bool live = false;
-                for (const auto& d : ui.midiOutOpen) if (d.name == r.name && d.uid == r.uid) { live = true; break; }
+                const bool live = isLive(r, ui.midiOutOpen);
 
                 ImGui::PushID(rowId++);
                 bool want = on;
@@ -749,8 +753,7 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
             for (const auto& r : buildRows(ui.midiInDevs, conf)) {
                 const bool on = r.cfgIdx >= 0;
                 int chan = on ? cfg.midiInDevices[std::size_t(r.cfgIdx)].channel : 0;
-                bool live = false;
-                for (const auto& n : ui.midiInOpen) if (n == r.name) { live = true; break; }
+                const bool live = isLive(r, ui.midiInOpen);
 
                 ImGui::PushID(rowId++);
                 bool want = on;

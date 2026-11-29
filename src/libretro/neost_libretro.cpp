@@ -45,11 +45,14 @@
 #include "core/MachineType.hpp"
 #include "core/Pacing.hpp"
 #include "core/TosChoice.hpp"
+#include "gui/StKeys.hpp"
 #include "io/FloppyCatalog.hpp"
 #include "io/MediaScan.hpp"
 #include "util/Archive.hpp"
+#include "util/ArchiveDisks.hpp"
 #include "io/StJoyBits.hpp"
 #include "util/Log.hpp"
+#include "util/ImageKey.hpp"
 
 #ifndef NEOST_VERSION_STR
 #define NEOST_VERSION_STR "dev"
@@ -341,7 +344,10 @@ void readRuntimeOptions() {
 // =============================================================================
 //  La session
 // =============================================================================
-struct Disk { std::string path; std::string label; };
+struct Disk {
+    std::string path, label;
+    std::string mountedPath{};   // chemin effectivement ouvert, copie privée comprise
+};
 
 struct Session {
     std::unique_ptr<Machine> machine;
@@ -360,6 +366,8 @@ struct Session {
     std::size_t stateBound = 0;            // taille annoncée par retro_serialize_size
     bool overlayFullSaid = false;          // calque ACSI trop gros pour l'état : dit une fois
     uint32_t padPrev[2] = {0, 0};          // boutons de la trame précédente (fronts)
+    std::array<bool, 128> keyHeld{};       // scancodes tenus par le mode clavier actif
+    neost::stkeys::HeldKeys<RETROK_LAST> callbackKeys;  // touches physiques du rappel
     bool mouseL = false, mouseR = false;
     double mouseFracX = 0, mouseFracY = 0;
     bool ledOn = false;
@@ -421,30 +429,10 @@ bool insideSaveDir(const std::string& path) {
 
 // Identité du support ORIGINAL, commune aux joueurs qui ont rangé la même
 // image ailleurs. Les écritures de l'Atari ne modifient que la copie.
-constexpr uint64_t kImageHashSeed = 14695981039346656037ULL;
-uint64_t hashImageBytes(uint64_t h, const uint8_t* p, std::size_t n) {
-    for (std::size_t i = 0; i < n; ++i) h = (h ^ p[i]) * 1099511628211ULL;
-    return h;
-}
-
-std::string imageKey(uint64_t h) {
-    char out[32];
-    std::snprintf(out, sizeof out, "img-%016llx", static_cast<unsigned long long>(h));
-    return out;
-}
-
-std::string fileImageKey(const fs::path& path) {
-    std::ifstream file(path, std::ios::binary);
-    if (!file) return {};
-    std::array<uint8_t, 65536> chunk;
-    const std::string name = path.filename().u8string();
-    uint64_t h = hashImageBytes(kImageHashSeed, reinterpret_cast<const uint8_t*>(name.c_str()), name.size() + 1);
-    do {
-        file.read(reinterpret_cast<char*>(chunk.data()), chunk.size());
-        h = hashImageBytes(h, chunk.data(), static_cast<std::size_t>(file.gcount()));
-    } while (file);
-    return file.eof() && !file.bad() ? imageKey(h) : std::string();
-}
+using neost::fileImageKey;
+using neost::hashImageBytes;
+using neost::imageKey;
+using neost::kImageHashSeed;
 
 std::string privateCopy(const std::string& original, bool hardDisk = false) {
     if (g_saveDir.empty()) return {};
@@ -495,15 +483,16 @@ std::string privateCopy(const std::string& original, bool hardDisk = false) {
     return dst.string();
 }
 
-bool mountDisk(int drive, const std::string& original) {
+bool mountDisk(Disk& disk) {
     Machine& m = *g_s.machine;
-    const std::string copy = privateCopy(original);
+    const std::string copy = privateCopy(disk.path);
     m.fdc.setHostWriteBack(!copy.empty());
-    const std::string& path = copy.empty() ? original : copy;
-    if (!m.fdc.loadImage(path, drive)) {
-        notify("Cannot open floppy " + fs::path(original).filename().string(), 4000, RETRO_LOG_ERROR);
+    const std::string& path = copy.empty() ? disk.path : copy;
+    if (!m.fdc.loadImage(path, 0)) {
+        notify("Cannot open floppy " + fs::path(disk.path).filename().string(), 4000, RETRO_LOG_ERROR);
         return false;
     }
+    disk.mountedPath = m.fdc.mountedPath(0);
     return true;
 }
 
@@ -579,8 +568,6 @@ bool isProgramExt(const std::string& e) {
     return e == ".prg" || e == ".tos" || e == ".ttp" || e == ".app" || e == ".gtp";
 }
 
-// Liste .m3u : un chemin par ligne, relatif au dossier de la liste ; « chemin|nom » donne
-// un libellé (comme POM2) ; # commente.
 // Un jeton d'indice de disquette : « 1 », « b », « d2 », « disk3 », « side a ».
 bool diskIndexToken(std::string t) {
     for (const char* p : {"disk", "disc", "side", "face", "d", "s"})
@@ -638,20 +625,33 @@ std::vector<Disk> siblingDisks(const std::string& path, unsigned& index) {
     return out;
 }
 
+// Un chemin par ligne, relatif au dossier de la liste ; « chemin|nom » donne un libellé.
 std::vector<Disk> readM3u(const std::string& path) {
     std::vector<Disk> out;
     std::ifstream in(path);
     std::string line;
     const fs::path base = fs::path(path).parent_path();
+    bool first = true;
     while (std::getline(in, line)) {
-        while (!line.empty() && (line.back() == '\r' || line.back() == '\n' || line.back() == ' ')) line.pop_back();
-        if (line.empty() || line[0] == '#') continue;
+        if (first && line.compare(0, 3, "\xEF\xBB\xBF") == 0) line.erase(0, 3);
+        first = false;
+        while (!line.empty() && std::strchr(" \t\r", line.back())) line.pop_back();
+        const auto start = line.find_first_not_of(" \t");
+        if (start == std::string::npos || line[start] == '#') continue;
         Disk d;
         const auto bar = line.find('|');
         d.path = line.substr(0, bar);
         if (bar != std::string::npos) d.label = line.substr(bar + 1);
-        fs::path p(d.path);
-        if (p.is_relative()) p = base / p;
+        fs::path p = base / d.path;
+        // Une liste écrite sous Windows peut voyager avec ses disquettes. Sur Unix
+        // une barre inverse fait aussi partie d'un nom légal : essayer ce nom d'abord.
+        if (fs::path::preferred_separator != '\\' && d.path.find('\\') != std::string::npos) {
+            std::error_code ec;
+            if (!fs::exists(p, ec)) {
+                std::replace(d.path.begin(), d.path.end(), '\\', '/');
+                p = base / d.path;
+            }
+        }
         d.path = p.lexically_normal().string();
         out.push_back(d);
     }
@@ -981,21 +981,19 @@ uint8_t scancodeFor(unsigned k) {
 constexpr unsigned kKeyboardPort = 2, kMousePort = 3;
 unsigned g_portDevice[4] = {RETRO_DEVICE_JOYPAD, RETRO_DEVICE_JOYPAD, RETRO_DEVICE_NONE, RETRO_DEVICE_NONE};
 bool polledKeyboard() { return (g_portDevice[kKeyboardPort] & RETRO_DEVICE_MASK) == RETRO_DEVICE_KEYBOARD; }
-std::array<bool, 128> g_keyHeld{};   // scancodes tenus par le clavier relu
-std::array<bool, 128> g_cbHeld{};    // scancodes tenus par les rappels clavier
 
 void RETRO_CALLCONV onKeyboard(bool down, unsigned keycode, uint32_t, uint16_t) {
     if (!g_s.machine || polledKeyboard()) return;
-    const uint8_t sc = scancodeFor(keycode);
-    if (!sc) return;
-    if (sc < g_cbHeld.size()) g_cbHeld[sc] = down;
+    uint8_t sc;
+    if (down) {
+        sc = scancodeFor(keycode);
+        if (!g_s.callbackKeys.press(keycode, sc)) return;
+    } else {
+        sc = g_s.callbackKeys.release(keycode);
+        if (!sc) return;
+    }
+    g_s.keyHeld[sc] = down;
     g_s.machine->keyEvent(sc, down);
-}
-
-bool anyKeyHeld() {
-    for (std::size_t i = 1; i < 128; ++i)
-        if (g_keyHeld[i] || g_cbHeld[i]) return true;
-    return false;
 }
 
 // Clavier relu (port 3) : chaque RETROK de la table, OU par scancode (Ctrl gauche et
@@ -1007,15 +1005,16 @@ void pollKeyboard(Machine& m) {
         if (sc && sc < now.size() && g_inputState(kKeyboardPort, RETRO_DEVICE_KEYBOARD, 0, k)) now[sc] = true;
     }
     for (std::size_t sc = 1; sc < now.size(); ++sc)
-        if (now[sc] != g_keyHeld[sc]) m.keyEvent(uint8_t(sc), now[sc]);
-    g_keyHeld = now;
+        if (now[sc] != g_s.keyHeld[sc]) m.keyEvent(uint8_t(sc), now[sc]);
+    g_s.keyHeld = now;
 }
 
-void releasePolledKeys() {
+void releaseKeyboard() {
     if (g_s.machine)
-        for (std::size_t sc = 1; sc < g_keyHeld.size(); ++sc)
-            if (g_keyHeld[sc]) g_s.machine->keyEvent(uint8_t(sc), false);
-    g_keyHeld.fill(false);
+        for (std::size_t sc = 1; sc < g_s.keyHeld.size(); ++sc)
+            if (g_s.keyHeld[sc]) g_s.machine->keyEvent(uint8_t(sc), false);
+    g_s.keyHeld.fill(false);
+    g_s.callbackKeys = {};
 }
 
 constexpr uint32_t bit(unsigned id) { return 1u << id; }
@@ -1049,9 +1048,16 @@ void insertNextDisk();
 // Toucher → pointeur GEM (option « Touch moves the GEM pointer »). Coordonnées
 // RETRO_DEVICE_POINTER (-0x7FFF..0x7FFF sur l'image montrée) → point du tampon dans le
 // cadre envoyé → point de l'écran ST (zone active). Vrai tant que le pointeur a la main.
-bool applyPointer(Machine& m) {
-    const bool pressed = g_inputState(0, RETRO_DEVICE_POINTER, 0, RETRO_DEVICE_ID_POINTER_PRESSED) != 0;
-    if (g_s.rw > 0 && pressed) {
+bool applyPointer(Machine& m, bool physicalLeft, bool physicalRight) {
+    const bool pressed = g_opt.pointer && g_inputState(0, RETRO_DEVICE_POINTER, 0, RETRO_DEVICE_ID_POINTER_PRESSED) != 0;
+    if (!pressed && !g_s.pointerHeld && g_s.pointerQueue.empty()) return false;
+    int x, y, w, h;
+    if (!g_opt.pointer || !g_s.rw || !m.desktopMousePosition(x, y, w, h)) {
+        g_s.pointerQueue.clear();
+        g_s.pointerHeld = false;
+        return false;   // hors de GEM ou option coupée : la souris relative reprend dès cette trame
+    }
+    if (pressed) {
         const int px = g_inputState(0, RETRO_DEVICE_POINTER, 0, RETRO_DEVICE_ID_POINTER_X);
         const int py = g_inputState(0, RETRO_DEVICE_POINTER, 0, RETRO_DEVICE_ID_POINTER_Y);
         const Shifter& sh = m.shifter;
@@ -1065,17 +1071,15 @@ bool applyPointer(Machine& m) {
     if (pressed && !g_s.pointerHeld) g_s.pointerQueue.push_back({g_s.pointerX, g_s.pointerY, true});
     if (!pressed && g_s.pointerHeld) g_s.pointerQueue.push_back({g_s.pointerX, g_s.pointerY, false});
     g_s.pointerHeld = pressed;
-    if (!g_s.pointerQueue.empty()) {
-        const auto& a = g_s.pointerQueue.front();
-        if (m.desktopMouseMove(a.x, a.y, a.left, false)) g_s.pointerQueue.erase(g_s.pointerQueue.begin());
-        // Hors du bureau GEM (un jeu) : desktopMouseMove refuse ; la file ne doit pas
-        // retenir la souris indéfiniment.
-        int x, y, w, h;
-        if (!m.desktopMousePosition(x, y, w, h)) g_s.pointerQueue.clear();
-        return true;
+    const bool queued = !g_s.pointerQueue.empty();
+    const auto a = queued ? g_s.pointerQueue.front() : Session::PointerAction{g_s.pointerX, g_s.pointerY, true};
+    const bool left = a.left || physicalLeft;
+    if (m.desktopMouseMove(a.x, a.y, left, physicalRight)) {
+        g_s.mouseL = left;
+        g_s.mouseR = physicalRight;
+        if (queued) g_s.pointerQueue.erase(g_s.pointerQueue.begin());
     }
-    if (pressed) { m.desktopMouseMove(g_s.pointerX, g_s.pointerY, true, false); return true; }   // glisser
-    return false;
+    return true;
 }
 
 bool loadContent(const char* path);
@@ -1237,7 +1241,6 @@ void applyInput() {
     g_s.padPrev[1] = p1;
 
     if (polledKeyboard()) pollKeyboard(m);
-    const bool pointerBusy = g_opt.pointer && applyPointer(m);
 
     // Souris : celle de l'hôte (ou du port 4 réglé pour le netplay), plus le stick droit,
     // boutons gauche/droit ou L2/R2.
@@ -1265,7 +1268,9 @@ void applyInput() {
     const int ix = int(g_s.mouseFracX), iy = int(g_s.mouseFracY);
     g_s.mouseFracX -= ix;
     g_s.mouseFracY -= iy;
-    g_s.inputHeld = p0 || p1 || l || r || anyKeyHeld() || pointerBusy;
+    const bool pointerBusy = applyPointer(m, l, r);
+    g_s.inputHeld = p0 || p1 || l || r || pointerBusy ||
+                    std::find(g_s.keyHeld.begin(), g_s.keyHeld.end(), true) != g_s.keyHeld.end();
     if (pointerBusy) return;   // le pointeur absolu a la souris cette trame
     if (ix || iy || l != g_s.mouseL || r != g_s.mouseR) {
         m.mouseEvent(ix, iy, l, r);
@@ -1310,7 +1315,7 @@ bool RETRO_CALLCONV diskSetEject(bool ejected) {
     if (!g_s.machine) return false;
     if (ejected == g_s.ejected) return true;
     if (ejected) g_s.machine->fdc.eject(0);
-    else if (g_s.diskIndex < g_s.playlist.size() && !mountDisk(0, g_s.playlist[g_s.diskIndex].path)) return false;
+    else if (g_s.diskIndex < g_s.playlist.size() && !mountDisk(g_s.playlist[g_s.diskIndex])) return false;
     g_s.ejected = ejected;
     return true;
 }
@@ -1318,23 +1323,27 @@ bool RETRO_CALLCONV diskGetEject() { return g_s.ejected; }
 unsigned RETRO_CALLCONV diskGetIndex() { return g_s.diskIndex; }
 bool RETRO_CALLCONV diskSetIndex(unsigned i) {
     if (!g_s.ejected) return false;
-    if (i > g_s.playlist.size()) return false;   // == taille : « pas de disque »
-    g_s.diskIndex = i;
+    g_s.diskIndex = std::min(i, unsigned(g_s.playlist.size()));   // tout indice hors liste = lecteur vide
     return true;
 }
 unsigned RETRO_CALLCONV diskCount() { return unsigned(g_s.playlist.size()); }
 bool RETRO_CALLCONV diskReplace(unsigned i, const retro_game_info* info) {
-    if (i >= g_s.playlist.size()) return false;
-    if (!info || !info->path) {
+    if (!g_s.ejected || i >= g_s.playlist.size()) return false;
+    if (!info) {
         g_s.playlist.erase(g_s.playlist.begin() + i);
         if (g_s.diskIndex > i || g_s.diskIndex >= g_s.playlist.size())
             g_s.diskIndex = g_s.diskIndex > 0 ? g_s.diskIndex - 1 : 0;
         return true;
     }
+    if (!info->path || !*info->path) return false;
     g_s.playlist[i] = Disk{info->path, std::string()};
     return true;
 }
-bool RETRO_CALLCONV diskAdd() { g_s.playlist.push_back(Disk{}); return true; }
+bool RETRO_CALLCONV diskAdd() {
+    if (g_s.diskIndex == g_s.playlist.size()) ++g_s.diskIndex;   // conserver la sélection vide
+    g_s.playlist.push_back(Disk{});
+    return true;
+}
 bool RETRO_CALLCONV diskSetInitial(unsigned, const char*) { return false; }
 bool RETRO_CALLCONV diskGetPath(unsigned i, char* out, size_t len) {
     if (i >= g_s.playlist.size() || !out || !len) return false;
@@ -1363,7 +1372,8 @@ void registerDiskControl() {
 // sans reboot : on glisse une autre disquette dans le lecteur).
 void insertNextDisk() {
     if (g_s.playlist.size() < 2) return;
-    const unsigned next = (g_s.diskIndex + 1) % unsigned(g_s.playlist.size());
+    const unsigned next = g_s.diskIndex >= g_s.playlist.size() ? 0
+        : (g_s.diskIndex + 1) % unsigned(g_s.playlist.size());
     diskSetEject(true);
     g_s.diskIndex = next;
     if (diskSetEject(false))
@@ -1438,7 +1448,7 @@ std::string unpackArchive(const std::string& archive, std::string& note) {
         const auto& m = reader.members()[i];
         if (m.directory) continue;
         const std::string rel = ar::safeMemberPath(m.name);
-        if (rel.empty() || fs::path(rel).filename().string().rfind("._", 0) == 0 || rel.find("__MACOSX") == 0) continue;
+        if (rel.empty() || ar::isMacMetadata(rel)) continue;
         const std::string e = extOf(rel);
         all.push_back({rel, i});
         total += std::size_t(m.size);
@@ -1614,7 +1624,7 @@ bool loadContent(const char* path) {
     }
     if (!g_s.playlist.empty()) {
         const unsigned i = g_s.diskIndex;
-        if (!mountDisk(0, g_s.playlist[i].path)) return false;
+        if (!mountDisk(g_s.playlist[i])) return false;
         g_s.ejected = false;
         what = "A: " + diskLabel(i);
         if (g_s.playlist.size() > 1)
@@ -1656,7 +1666,12 @@ bool loadContent(const char* path) {
     g_s.pacer.reset();
     g_s.rw = 0;
     g_s.padPrev[0] = g_s.padPrev[1] = 0;
+    g_s.keyHeld.fill(false);
+    g_s.callbackKeys = {};
     g_s.mouseL = g_s.mouseR = false;
+    g_s.mouseFracX = g_s.mouseFracY = 0;
+    g_s.pointerQueue.clear();
+    g_s.pointerHeld = false;
     g_s.tosPath = tos;
     g_s.lastMachine = m.machineType();
     if (std::find(g_s.triedTos.begin(), g_s.triedTos.end(), tos) == g_s.triedTos.end()) g_s.triedTos.push_back(tos);
@@ -1893,7 +1908,7 @@ RETRO_API void retro_get_system_av_info(retro_system_av_info* info) {
 RETRO_API void retro_set_controller_port_device(unsigned port, unsigned device) {
     if (port >= 4 || g_portDevice[port] == device) return;
     // Le clavier change de main (relu ↔ rappels) : ce que l'autre mode tenait est relâché.
-    if (port == kKeyboardPort) releasePolledKeys();
+    if (port == kKeyboardPort) releaseKeyboard();
     g_portDevice[port] = device;
 }
 
@@ -1991,6 +2006,57 @@ RETRO_API void retro_run(void) {
 
 // --- États (règle 3) -----------------------------------------------------------------
 constexpr std::size_t kAcsiOverlayReserve = 4u << 20;
+// Le FDC mémorise le support monté. Libretro distingue aussi le tiroir ouvert
+// avec une sélection en attente du tiroir fermé sans disque. Ces 12 octets en
+// fin de tampon sont dans le remplissage que les lecteurs NSTM ignorent.
+constexpr char kTrayTag[] = "LRTRAY1";
+constexpr std::size_t kTrayBytes = sizeof(kTrayTag) + sizeof(uint32_t);
+// La fraction d'échantillon détermine la taille du prochain bloc et donc l'état
+// du synthétiseur. Le bloc précède le tiroir pour que les anciens lecteurs le retrouvent.
+constexpr char kPacerTag[] = "LRPACE1";
+constexpr std::size_t kPacerBytes = sizeof(kPacerTag) + sizeof(double);
+
+void restoreDiskControl(const uint8_t* data, std::size_t size) {
+    const unsigned count = diskCount();
+    unsigned selected = count;
+    bool open = true;   // un ancien état sans support ne précise pas la position du tiroir
+    if (size >= kTrayBytes) {
+        const uint8_t* tail = data + size - kTrayBytes;
+        if (std::memcmp(tail, kTrayTag, sizeof(kTrayTag) - 1) == 0) {
+            open = tail[sizeof(kTrayTag) - 1] != 0;
+            uint32_t index;
+            std::memcpy(&index, tail + sizeof(kTrayTag), sizeof(index));
+            selected = std::min(unsigned(index), count);
+        }
+    }
+    const std::string& mounted = g_s.machine->fdc.mountedPath(0);
+    if (mounted.empty()) {
+        g_s.ejected = open;
+        g_s.diskIndex = open ? selected : count;
+        return;
+    }
+    g_s.ejected = false;
+    auto matches = [&](Disk& d) {
+        if (d.mountedPath == mounted || d.path == mounted) return true;
+        // État d'un autre poste : la disquette peut n'avoir jamais été montée
+        // dans cette session. Deux originaux de même nom ont des copies distinctes.
+        if (!d.mountedPath.empty() || fs::path(d.path).filename() != fs::path(mounted).filename())
+            return false;
+        if (g_saveDir.empty() || !insideSaveDir(mounted)) return false;
+        const auto key = fileImageKey(d.path);
+        if (key.empty() || neostSaveDir() / "disks" / key / fs::path(d.path).filename() != fs::path(mounted))
+            return false;
+        d.mountedPath = mounted;
+        return true;
+    };
+    if (selected < count && matches(g_s.playlist[selected])) {
+        g_s.diskIndex = selected;
+        return;
+    }
+    const auto disk = std::find_if(g_s.playlist.begin(), g_s.playlist.end(), matches);
+    g_s.diskIndex = unsigned(disk - g_s.playlist.begin());
+    if (disk == g_s.playlist.end()) g_s.playlist.push_back(Disk{mounted, {}, mounted});
+}
 
 RETRO_API size_t retro_serialize_size(void) {
     if (!g_s.machine) return 0;
@@ -2000,7 +2066,7 @@ RETRO_API size_t retro_serialize_size(void) {
         // Avec un disque dur, la place du calque d'écriture : 4 Mo de secteurs écrits,
         // large pour des sauvegardes de jeu ; au-delà, l'état ne tient plus (dit une fois).
         const bool hardDisk = g_s.machine->fdc.acsiAnyImage() || !g_s.machine->bus.ttScsi.mountedPath().empty();
-        const std::size_t want = g_s.state.size() + 1024u * 1024u
+        const std::size_t want = g_s.state.size() + kTrayBytes + 1024u * 1024u
                                  + (hardDisk ? kAcsiOverlayReserve : 0);
         if (want > g_s.stateBound) g_s.stateBound = want;
     }
@@ -2009,7 +2075,7 @@ RETRO_API size_t retro_serialize_size(void) {
 
 RETRO_API bool retro_serialize(void* data, size_t size) {
     if (!g_s.machine || !g_s.machine->saveStateWithMedia(g_s.state)) return false;   // blit HOG garé : trame sautée
-    if (g_s.state.size() > size) {
+    if (g_s.state.size() + kPacerBytes + kTrayBytes > size) {
         logf(RETRO_LOG_WARN, "state of %zu bytes does not fit in %zu\n", g_s.state.size(), size);
         if (g_s.machine->fdc.acsiOverlayBytes() + g_s.machine->bus.ttScsi.overlayBytes() > kAcsiOverlayReserve && !g_s.overlayFullSaid) {
             g_s.overlayFullSaid = true;
@@ -2019,7 +2085,17 @@ RETRO_API bool retro_serialize(void* data, size_t size) {
         return false;
     }
     std::memcpy(data, g_s.state.data(), g_s.state.size());
-    std::memset(static_cast<uint8_t*>(data) + g_s.state.size(), 0, size - g_s.state.size());
+    auto* bytes = static_cast<uint8_t*>(data);
+    auto* tail = bytes + size - kTrayBytes;
+    auto* pacer = tail - kPacerBytes;
+    std::memset(bytes + g_s.state.size(), 0, size - g_s.state.size() - kTrayBytes - kPacerBytes);
+    const double carry = g_s.pacer.carry();
+    std::memcpy(pacer, kPacerTag, sizeof(kPacerTag));
+    std::memcpy(pacer + sizeof(kPacerTag), &carry, sizeof(carry));
+    std::memcpy(tail, kTrayTag, sizeof(kTrayTag) - 1);
+    tail[sizeof(kTrayTag) - 1] = g_s.ejected;
+    const uint32_t index = g_s.diskIndex < diskCount() ? g_s.diskIndex : UINT32_MAX;
+    std::memcpy(tail + sizeof(kTrayTag), &index, sizeof(index));
     return true;
 }
 
@@ -2029,6 +2105,15 @@ RETRO_API bool retro_unserialize(const void* data, size_t size) {
         logf(RETRO_LOG_WARN, "state refused: %s\n", g_s.machine->lastStateError().c_str());
         return false;
     }
+    const auto* bytes = static_cast<const uint8_t*>(data);
+    restoreDiskControl(bytes, size);
+    double carry = 0.0;  // anciens états : repartir de la même phase à chaque lecture
+    if (size >= kTrayBytes + kPacerBytes) {
+        const auto* pacer = bytes + size - kTrayBytes - kPacerBytes;
+        if (std::memcmp(pacer, kPacerTag, sizeof(kPacerTag)) == 0)
+            std::memcpy(&carry, pacer + sizeof(kPacerTag), sizeof(carry));
+    }
+    g_s.pacer.reset(carry);
     return true;
 }
 

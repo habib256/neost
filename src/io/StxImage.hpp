@@ -154,9 +154,8 @@ public:
     // autonomes et le retour arrière, qui portent ainsi les écritures d'une STX/IPF.
     std::vector<uint8_t> overlayBytes() const;
     bool loadOverlayBytes(const std::vector<uint8_t>& in, const std::string& what);
-    // Revient à l'image d'ORIGINE, sans aucune écriture : reparse les octets bruts gardés
-    // (les pistes ajoutées disparaissent), durées de tour d'une IPF conservées.
-    bool resetOverlay();
+    // Reconstitue dans out l'image d'origine, sans écriture et avec les durées de tour IPF.
+    bool copyBaseTo(StxImage& out) const;
     Sector* findSectorByPosition(int track, int side, uint16_t bitPos);
 
     // Réinterprète le flux WRITE TRACK associé à `t` (saveTracks[t.saveTrackIndex])

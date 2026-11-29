@@ -1,11 +1,12 @@
 # Community 376
 
-> 18 nodes
+> 19 nodes
 
 ## Key Concepts
 
 - **Rig** (16 connections) — `tests/ikbd_sci_framing_logic.cpp`
 - **testIkbdSciFraming()** (11 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **ikbd_sci_framing_logic.cpp** (10 connections) — `tests/ikbd_sci_framing_logic.cpp`
 - **index()** (3 connections) — `tests/ikbd_sci_framing_logic.cpp`
 - **.cr()** (3 connections) — `tests/ikbd_sci_framing_logic.cpp`
 - **tick()** (3 connections) — `tests/ikbd_sci_framing_logic.cpp`
@@ -25,9 +26,10 @@
 
 ## Relationships
 
-- [Community 452](Community_452.md) (5 shared connections)
+- [Community 452](Community_452.md) (6 shared connections)
 - [Community 41](Community_41.md) (4 shared connections)
 - [Community 23](Community_23.md) (1 shared connections)
+- [Community 304](Community_304.md) (1 shared connections)
 
 ## Source Files
 
@@ -35,8 +37,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 28 (90%)
-- INFERRED: 3 (10%)
+- EXTRACTED: 34 (92%)
+- INFERRED: 3 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

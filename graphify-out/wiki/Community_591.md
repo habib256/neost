@@ -1,25 +1,24 @@
 # Community 591
 
-> 4 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **** (4 connections) — `src/io/IpfImage.hpp`
-- **CELL_0** (1 connections) — `src/io/IpfImage.hpp`
-- **CELL_1** (1 connections) — `src/io/IpfImage.hpp`
-- **CELL_WEAK** (1 connections) — `src/io/IpfImage.hpp`
+- **stb_image** (3 connections)
+- **StbImage.cpp** (1 connections) — `src/gui/StbImage.cpp`
 
 ## Relationships
 
 - [Community 4](Community_4.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/IpfImage.hpp`
+- `src/gui/StbImage.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

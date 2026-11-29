@@ -181,6 +181,11 @@ int run(Machine& machine, const Options& opts) {
             return true;
         };
 
+        if (!a.empty() && (cmd == "quit" || cmd == "exit" || cmd == "hello" ||
+                           cmd == "observe" || cmd == "slots")) {
+            if (!reply("err " + cmd + " expects no arguments")) return 1;
+            continue;
+        }
         if (cmd == "quit" || cmd == "exit") { return reply("ok bye") ? 0 : 1; }
 
         if (cmd == "hello") {
@@ -246,7 +251,7 @@ int run(Machine& machine, const Options& opts) {
                 if (!reply("err key expects 'make|break <ST scancode in hex>'")) return 1;
                 continue;
             }
-            machine.ikbd.keyEvent(uint8_t(sc), a[0] == "make");
+            machine.keyEvent(uint8_t(sc), a[0] == "make");
             machine.cpu.updateIpl();
             if (!reply("ok")) return 1;
             continue;
@@ -260,7 +265,7 @@ int run(Machine& machine, const Options& opts) {
                 if (!reply("err mouse expects 'DX DY BUTTONS' (integers, buttons 0-3)")) return 1;
                 continue;
             }
-            machine.ikbd.mouseEvent(int(dx), int(dy), (bt & 1) != 0, (bt & 2) != 0);
+            machine.mouseEvent(int(dx), int(dy), (bt & 1) != 0, (bt & 2) != 0);
             machine.cpu.updateIpl();
             if (!reply("ok")) return 1;
             continue;

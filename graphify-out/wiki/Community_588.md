@@ -1,34 +1,25 @@
 # Community 588
 
-> 6 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **FrameMixBuffers** (7 connections) — `src/core/AudioMix.hpp`
-- **mixEmulatedFrame()** (5 connections) — `src/core/AudioMix.cpp`
-- **DmaSound** (1 connections)
-- **YM2149** (1 connections)
-- **st** (1 connections) — `src/core/AudioMix.hpp`
-- **ym** (1 connections) — `src/core/AudioMix.hpp`
+- **PadKey** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **id** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **scancode** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/AudioMix.cpp`
-- `src/core/AudioMix.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (91%)
-- INFERRED: 1 (9%)
+- EXTRACTED: 3 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

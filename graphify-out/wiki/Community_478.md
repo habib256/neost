@@ -1,32 +1,27 @@
 # Community 478
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **drawStKiosk()** (8 connections) — `src/gui/StScreenView.cpp`
-- **crtApply()** (6 connections) — `src/gui/StScreenView.cpp`
-- **drawStScreen()** (5 connections) — `src/gui/StScreenView.cpp`
-- **App** (3 connections)
-- **GlScreen** (3 connections)
-- **GLuint** (1 connections)
+- **retro_frame_time_callback** (5 connections) — `src/libretro/libretro.h`
+- **retro_frame_time_callback_t** (1 connections)
+- **retro_usec_t** (1 connections)
+- **callback** (1 connections) — `src/libretro/libretro.h`
+- **reference** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 329](Community_329.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StScreenView.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (76%)
-- INFERRED: 4 (24%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

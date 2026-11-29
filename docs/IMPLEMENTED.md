@@ -1189,7 +1189,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   un lecteur à la fois (`Fdc::loadImage`, `.wd1772` partagé compris).
 - **Écritures STX/IPF dans les copies de média et l'état autonome** (2026-11-25, état v2) :
   `StxImage::overlayBytes`/`loadOverlayBytes` (le format `.wd1772` en mémoire),
-  `resetOverlay` (retour à l'image d'origine, durées de tour d'IPF conservées) ;
+  `copyBaseTo` (retour à l'image d'origine, durées de tour d'IPF conservées) ;
   `Fdc::copyMedia`/`writeMedia` portent l'overlay, `restoreMedia` le rejoue et réécrit ou
   efface le compagnon `.wd1772`. Un état v1 se relit, overlay du lecteur laissé tel quel.
   Test `stxOverlayStateCases` (`tests/fdc_mount_guard_logic.cpp`). Le retour arrière garde
@@ -1203,9 +1203,11 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   zip et 7z derrière une interface et garde le dernier bloc solide décodé ; chiffrement
   refusé, contenu borné à 256 Mo. Ouvertes par le cœur libretro, et depuis le 2026-11-26
   par le GUI de bureau et la borne (`util/ArchiveDisks.*`, test `testArchiveDisks`) : les
-  images disquette seules, extraites une fois sous `<dossier de neost.cfg>/archives/<nom>-<taille>/`
-  et jamais réécrites (les écritures du jeu y restent, l'archive n'est pas touchée) ;
-  dépôt (1re en A, 2e en B), argument positionnel, `disk=`/`diskb=`, ludothèque et menu
+  images disquette seules, extraites une fois sous `<dossier de neost.cfg>/archives/v2/<nom>/<taille>/<empreinte>/`
+  et jamais réécrites. Les anciennes disquettes modifiées sous `archives/<nom>-<taille>/`
+  restent montables directement. Ce cache historique ne garde aucune identité qui
+  permette d’attribuer une sauvegarde à l’une de deux archives homonymes.
+  Montage par dépôt (1re en A, 2e en B), argument positionnel, `disk=`/`diskb=`, ludothèque et menu
   de la borne (l'archive, puis ses disquettes une fois extraites). Web et Android : TODO § 7.
 - **Registre absent : la dernière faute retenue par le `Bus`** (2026-11-25) :
   `lastMissingIoFault`, `lastMissingIoPc`, `lastMissingIoVector`, `missingIoFaults`, posés
@@ -2552,7 +2554,10 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   `frameInProgress_`) → au breakpoint on rend la main sans finaliser, la reprise/le pas
   continue la MÊME trame en **lockstep** (aucune dérive d'horloge CPU↔vidéo). **Symboles**
   (`SymbolTable`, cœur) : `.sym` nm-style OU symboles DRI + noms étendus GST d'un
-  exécutable TOS `$601A`, décalés d'une base ; `lookup` + `nameFor` (« nom+offset »).
+  exécutable TOS `$601A`. La base de chargement s’applique à TEXT, DATA et BSS.
+  Les constantes absolues gardent leur valeur. Pour DATA et BSS, les offsets
+  sont relatifs à TEXT quand la table laisse les deux conventions possibles.
+  Les recherches par nom et par adresse suivent la largeur du bus de la machine.
   GUI (fenêtre Débogueur) : pause/continue/step, listes breakpoints & watchpoints,
   désasm cliquable annoté, chargement de symboles + BP par nom. Headless : `--break`,
   `--watch`, `--symbols`/`--symbols-base`/`--break-sym`. Non-régression : self-tests P1,

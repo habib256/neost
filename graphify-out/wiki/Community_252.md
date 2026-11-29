@@ -1,42 +1,37 @@
 # Community 252
 
-> 17 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **.sendAutoInput()** (14 connections) — `src/io/Ikbd.hpp`
-- **.rxFree()** (14 connections) — `src/io/Ikbd.hpp`
-- **.onLineIdle()** (11 connections) — `src/io/Ikbd.hpp`
-- **.sendRelMousePacket()** (8 connections) — `src/io/Ikbd.hpp`
-- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
-- **.lineFree()** (6 connections) — `src/io/Ikbd.hpp`
-- **.emitButtonKeys()** (6 connections) — `src/io/Ikbd.hpp`
-- **.sendAbsMousePos()** (6 connections) — `src/io/Ikbd.hpp`
-- **.sendAutoJoysticks()** (5 connections) — `src/io/Ikbd.hpp`
-- **.mouseEvent()** (5 connections) — `src/io/Ikbd.hpp`
-- **.sendOnMouseAction()** (5 connections) — `src/io/Ikbd.hpp`
-- **.onRxDeliver()** (5 connections) — `src/io/Ikbd.hpp`
-- **.sendAutoJoysticksMonitoring()** (4 connections) — `src/io/Ikbd.hpp`
-- **.effectiveButtons()** (4 connections) — `src/io/Ikbd.hpp`
-- **.outputBlocked()** (4 connections) — `src/io/Ikbd.hpp`
-- **.onAutoSend()** (3 connections) — `src/io/Ikbd.hpp`
-- **.updateInternalAbsPos()** (3 connections) — `src/io/Ikbd.hpp`
+- **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
+- **.send()** (3 connections) — `tests/selftest_logic.cpp`
+- **.run()** (3 connections) — `tests/selftest_logic.cpp`
+- **vector** (3 connections)
+- **.drain()** (2 connections) — `tests/selftest_logic.cpp`
+- **Mfp** (2 connections)
+- **.IkbdRig()** (1 connections) — `tests/selftest_logic.cpp`
+- **initializer_list** (1 connections)
+- **Ikbd** (1 connections)
+- **ikbd** (1 connections) — `tests/selftest_logic.cpp`
+- **mfp** (1 connections) — `tests/selftest_logic.cpp`
+- **sched** (1 connections) — `tests/selftest_logic.cpp`
 
 ## Relationships
 
-- [Community 483](Community_483.md) (20 shared connections)
-- [Community 7](Community_7.md) (17 shared connections)
-- [Community 47](Community_47.md) (11 shared connections)
-- [Community 370](Community_370.md) (2 shared connections)
+- [Community 23](Community_23.md) (3 shared connections)
+- [Community 386](Community_386.md) (1 shared connections)
+- [Community 104](Community_104.md) (1 shared connections)
+- [Community 138](Community_138.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (42%)
-- INFERRED: 46 (57%)
+- EXTRACTED: 18 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

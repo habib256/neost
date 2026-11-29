@@ -3,6 +3,9 @@
 # (c) 2026 VERHILLE Arnaud — projet NeoST.
 import argparse
 import hashlib
+import io
+import struct
+from contextlib import redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -10,11 +13,71 @@ from unittest.mock import patch
 
 from compare_titles import Image, mouse_events, parse_mouse, pixel_difference, read_neost_frames
 import compare_titles
+import compare_sound
+import midi_compare
 import run_etalons
 import run_game_replay
 
 
+def check_sound_capture() -> None:
+    with TemporaryDirectory() as tmp:
+        disk = Path(tmp) / "source.st"
+        disk.touch()
+        args = SimpleNamespace(launch=False, auto=None, machine="st", rom="rom.img", mem="1m", frames=50)
+
+        for status, envelopes, expected in (
+            (9, ([0], [0]), "error"),   # Hatari a écrit le WAV avant de s'arrêter en erreur.
+            (0, ([], [0]), "error"),
+            (0, ([0], []), "error"),
+            (0, ([0], [0]), "silent"),
+        ):
+            def start_hatari(*cmd, cwd, **kwargs):
+                (cwd / "h.wav").touch()
+                return SimpleNamespace(poll=lambda: status, wait=lambda timeout: status)
+
+            with patch.object(compare_sound, "run_neost"), \
+                 patch.object(compare_sound.subprocess, "Popen", side_effect=start_hatari), \
+                 patch.object(compare_sound, "envelope", side_effect=envelopes):
+                row = compare_sound.compare(disk, args)
+            assert row["verdict"] == expected, (status, envelopes, row)
+
+        argv = ["compare_sound.py", tmp, str(disk)]
+        for verdict, expected in (("error", 1), ("diverge", 0)):
+            with patch.object(compare_sound, "compare", return_value={"verdict": verdict}), \
+                 patch.object(compare_sound, "HATARI", disk), patch.object(compare_sound, "HEADLESS", disk), \
+                 patch.object(compare_sound.shutil, "which", return_value="ffmpeg"), \
+                 patch.object(compare_sound.sys, "argv", argv):
+                assert compare_sound.main() == expected, verdict
+
+
+def check_midi_performance() -> None:
+    with TemporaryDirectory() as tmp:
+        song, log = Path(tmp) / "source.mid", Path(tmp) / "midi.log"
+        # Piste à 96 ticks/noire : deux tempos au tick zéro, le dernier vaut 120 BPM.
+        track = bytes.fromhex("00 FF 51 03 0F 42 40 00 FF 51 03 07 A1 20 "
+                              "00 90 3C 40 30 80 3C 00 30 90 3E 40 30 80 3E 00 00 FF 2F 00")
+        song.write_bytes(b"MThd" + struct.pack(">IHHH", 6, 0, 1, 96)
+                         + b"MTrk" + struct.pack(">I", len(track)) + track)
+        assert [t for t, _ in midi_compare.read_smf(song)] == [0, .25, .5, .75]
+
+        on, off = (0, "90 3C 40"), (250, "80 3C 00")
+        second = [(500, "90 3E 40"), (750, "80 3E 00")]
+        for events, limit, expected in (
+            ([on, off, *second], 0, 0),                  # morceau entier
+            ([on, off], 2, 1),                           # seule la première des deux notes
+            ([on, *second], 2, 1),                       # relâchement dû à 250 ms
+            ([on, (500, "80 3C 00")], 1, 1),             # durée fausse sur une seule note
+            ([on, (100, "F8")], 1, 0),                   # capture arrêtée avant le note-off
+        ):
+            log.write_text("# cpu_hz=1000\n" + "".join(f"{t} {b}\n" for t, msg in events for b in msg.split()))
+            with redirect_stdout(io.StringIO()) as output:
+                result = midi_compare.compare(log, song, 5, 1, limit, 12)
+            assert result == expected, (events, output.getvalue())
+
+
 def main() -> int:
+    check_midi_performance()
+    check_sound_capture()
     with TemporaryDirectory() as tmp:
         prefix = Path(tmp) / "n_"
         Image.new("RGB", (2, 1), "red").save(f"{prefix}00101.ppm")

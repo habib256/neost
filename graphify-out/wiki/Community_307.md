@@ -1,29 +1,41 @@
 # Community 307
 
-> 5 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Audio::Audio()** (5 connections) — `src/audio/Audio.cpp`
-- **.stop()** (3 connections) — `src/audio/Audio.hpp`
-- **DriveSound** (1 connections)
-- **DmaSound** (1 connections)
-- **YM2149** (1 connections)
+- **Piloter NeoST depuis l'extérieur (exploration d'états, fuzzing, Go-Explore)** (13 connections) — `docs/OPENDST.md`
+- **10. Outils — `memdiff`, `explore`** (3 connections) — `docs/OPENDST.md`
+- **2. Ce que ça vaut, mesuré** (2 connections) — `docs/OPENDST.md`
+- **3. Injecter les entrées** (2 connections) — `docs/OPENDST.md`
+- **8. Pièges connus** (2 connections) — `docs/OPENDST.md`
+- **Scripts joystick — `--joy-script N "SCRIPT"`, `--joy-script-file N FICHIER`** (2 connections) — `docs/OPENDST.md`
+- **11. Rapporter une divergence** (1 connections) — `docs/OPENDST.md`
+- **4. Observer — `--probe`, `--probe-every`, `--hash-ram`** (1 connections) — `docs/OPENDST.md`
+- **6. La boucle d'exploration, en ligne de commande** (1 connections) — `docs/OPENDST.md`
+- **7. Recette vérifiée — Rick Dangerous jusqu'en jeu** (1 connections) — `docs/OPENDST.md`
+- **9. Oracle différentiel — `tools/opendst_oracle.py`** (1 connections) — `docs/OPENDST.md`
+- **Client d'exemple — `tools/opendst_explore.py`** (1 connections) — `docs/OPENDST.md`
+- **Trouver les variables du jeu — `tools/opendst_memdiff.py`** (1 connections) — `docs/OPENDST.md`
 
 ## Relationships
 
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 391](Community_391.md) (1 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
+- [Community 508](Community_508.md) (1 shared connections)
+- [Community 30](Community_30.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.cpp`
-- `src/audio/Audio.hpp`
+- `docs/OPENDST.md`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (86%)
-- INFERRED: 1 (14%)
+- EXTRACTED: 16 (84%)
+- INFERRED: 3 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -73,19 +73,13 @@ void StxImage::buildSectorsSimple(Track& trk, const uint8_t* p) {
     }
 }
 
-bool StxImage::resetOverlay() {
-    // Durées de tour d'une IPF : posées par Fdc::loadImage APRÈS le parse, elles ne sont
-    // pas dans les octets bruts.
-    struct Rev { int track, side; uint16_t bytes; };
-    std::vector<Rev> revs;
+bool StxImage::copyBaseTo(StxImage& out) const {
+    if (!out.parse(buf_)) return false;
+    // Durées de tour d'une IPF : posées au montage, absentes des octets STX.
     for (const Track& t : tracks_)
-        if (!t.added && t.revolutionBytes) revs.push_back({t.trackNumber & 0x7F, t.trackNumber >> 7, t.revolutionBytes});
-    std::vector<uint8_t> raw = buf_;
-    saveSectors.clear();
-    saveTracks.clear();
-    if (!parse(std::move(raw))) return false;
-    for (const Rev& r : revs)
-        if (Track* t = findTrack(r.track, r.side)) t->revolutionBytes = r.bytes;
+        if (!t.added && t.revolutionBytes)
+            if (Track* dest = out.findTrack(t.trackNumber & 0x7F, t.trackNumber >> 7))
+                dest->revolutionBytes = t.revolutionBytes;
     return true;
 }
 

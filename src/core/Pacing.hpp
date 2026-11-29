@@ -214,7 +214,10 @@ public:
             stereo[i] = std::max(-1.0f, std::min(1.0f, stereo[i]));
     }
 
-    void reset() { carry_ = 0.0; volSmooth_ = 1.0f; }
+    void reset(double carry = 0.0) {
+        carry_ = carry >= 0.0 && carry < 1.0 ? carry : 0.0;
+        volSmooth_ = 1.0f;
+    }
     double carry() const { return carry_; }
     float  volumeSmoothed() const { return volSmooth_; }
 

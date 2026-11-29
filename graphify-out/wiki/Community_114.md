@@ -1,50 +1,52 @@
 # Community 114
 
-> 25 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **Touch** (18 connections) — `src/android/main_android.cpp`
-- **handleTouch()** (9 connections) — `src/android/main_android.cpp`
-- **Finger** (6 connections) — `src/android/main_android.cpp`
-- **.slotOf()** (3 connections) — `src/android/main_android.cpp`
-- **SDL_FingerID** (3 connections)
-- **.freeSlot()** (2 connections) — `src/android/main_android.cpp`
-- **.promote()** (2 connections) — `src/android/main_android.cpp`
-- **count** (2 connections) — `src/android/main_android.cpp`
-- **Chasse round 3 : trois axes rendent ZÉRO, et la lentille de régression démolit deux de mes correctifs (2026-09-01)** (2 connections) — `CHANGELOG.md`
-- **SDL_Event** (1 connections)
-- **Uint64** (1 connections)
-- **id** (1 connections) — `src/android/main_android.cpp`
-- **used** (1 connections) — `src/android/main_android.cpp`
-- **x** (1 connections) — `src/android/main_android.cpp`
-- **y** (1 connections) — `src/android/main_android.cpp`
-- **active** (1 connections) — `src/android/main_android.cpp`
-- **f** (1 connections) — `src/android/main_android.cpp`
-- **kMax** (1 connections) — `src/android/main_android.cpp`
-- **mover** (1 connections) — `src/android/main_android.cpp`
-- **moverOk** (1 connections) — `src/android/main_android.cpp`
-- **peak** (1 connections) — `src/android/main_android.cpp`
-- **remX** (1 connections) — `src/android/main_android.cpp`
-- **remY** (1 connections) — `src/android/main_android.cpp`
-- **startMs** (1 connections) — `src/android/main_android.cpp`
-- **travel** (1 connections) — `src/android/main_android.cpp`
+- **DasmStyle** (16 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Syntax** (8 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **LetterCase** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **.setDasmStyle()** (4 connections) — `extern/moira/Moira/Moira.h`
+- **.NeostMoira()** (4 connections) — `src/core/Cpu68k.cpp`
+- **.setDataStyle()** (3 connections) — `extern/moira/Moira/Moira.h`
+- **.getDasmStyle()** (3 connections) — `extern/moira/Moira/Moira.h`
+- **.getDataStyle()** (2 connections) — `extern/moira/Moira/Moira.h`
+- **.StrWriter()** (2 connections) — `extern/moira/Moira/StrWriter.h`
+- **.validate()** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **letterCase** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **numberFormat** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **syntax** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **tab** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **LOWER_CASE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **MIXED_CASE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **UPPER_CASE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **GNU** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **GNU_MIT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **MOIRA** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **MOIRA_MIT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **MUSASHI** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **UAE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 
 ## Relationships
 
-- [Community 228](Community_228.md) (5 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 16](Community_16.md) (7 shared connections)
+- [Community 57](Community_57.md) (3 shared connections)
+- [Community 2](Community_2.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/android/main_android.cpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/Moira/StrWriter.h`
+- `src/core/Cpu68k.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 35 (92%)
+- INFERRED: 3 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

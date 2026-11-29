@@ -308,7 +308,13 @@ def case_program(module, work):
 def case_playlist(module, work):
     """Liste .m3u : deux disquettes, libellés, R3 passe à la suivante."""
     c, media = core(module, work)
-    assert c.load(media / "two.m3u")
+    listing = media / "list"
+    listing.mkdir()
+    (media / "Disk images").mkdir()
+    (media / "PDATS295.msa").rename(media / "Disk images" / "PDATS295.msa")
+    (listing / "two.m3u").write_bytes(
+        b"\xef\xbb\xbf#EXTM3U\r\n\t\r\n../diskA.st|Boot disk\r\n..\\Disk images\\PDATS295.msa|Public domain\r\n")
+    assert c.load(listing / "two.m3u"), c.messages
     assert c.disk.get_num_images() == 2
     import ctypes as C
     buf = C.create_string_buffer(256)
@@ -321,6 +327,21 @@ def case_playlist(module, work):
     assert c.disk.get_image_index() == 1, c.disk.get_image_index()
     assert any("Public domain" in m for m in c.messages), c.messages
     return c.messages[-1]
+
+
+def case_playlist_edit(module, work):
+    """Le retrait d'une disquette exige l'éjection préalable du tiroir."""
+    c, media = core(module, work)
+    assert c.load(media / "two.m3u")
+    assert not c.disk.replace_image_index(0, None), "closed tray allowed removal"
+    assert c.disk.get_num_images() == 2
+    from libretro_frontend import Game
+    assert c.disk.set_eject_state(True)
+    assert not c.disk.replace_image_index(0, Game()), "missing replacement path removed a disk"
+    assert c.disk.get_num_images() == 2 and c.disk.replace_image_index(0, None)
+    assert c.disk.get_num_images() == 1 and c.disk.set_eject_state(False)
+    assert b"PDATS295.msa" in c.save_state()
+    return "removal refused with the tray closed; remaining disk mounted after ejection"
 
 
 def case_state_replay(module, work):
@@ -347,6 +368,85 @@ def case_state_replay(module, work):
     b = scripted()
     assert a == b, f"diverged at frame {next(i for i in range(len(a)) if a[i] != b[i])}"
     return f"state {len(blob)} bytes, 120 frames replayed identically"
+
+
+def case_state_audio_phase(module, work):
+    """La fraction d'échantillon au moment de la sauvegarde survit au retour arrière."""
+    c, media = core(module, work, {"neost_fast_floppy": "disabled"})
+    assert c.load(media / "diskA.st")
+    c.run(2)
+    state = c.save_state()
+    assert state
+
+    def next_blocks():
+        lengths = []
+        for _ in range(5):
+            start = c.audio_frames
+            c.run(1)
+            lengths.append(c.audio_frames - start)
+        return lengths, c.save_state()
+
+    direct = next_blocks()
+    assert len(set(direct[0])) > 1, "fixture did not exercise the fractional sample count"
+    for _ in range(2):
+        assert c.load_state(state)
+        replay = next_blocks()
+        assert replay == direct, f"audio/state changed after load: {direct[0]} -> {replay[0]}"
+
+    # Format précédent : le NSTM et les 12 octets du tiroir, séparés par du remplissage nul.
+    end = int.from_bytes(state[10:14], "little")
+    legacy = state[:end] + bytes(len(state) - end - 12) + state[-12:]
+    assert c.load_state(legacy)
+    first = next_blocks()
+    c.run(3)
+    assert c.load_state(legacy) and next_blocks() == first, "legacy state depends on the previous audio phase"
+    return f"audio blocks {direct[0]} and machine state replayed, legacy tray states supported"
+
+
+def case_disk_control_state(module, work):
+    """Les états rétablissent le disque monté, le tiroir et la sélection en attente."""
+    c, media = core(module, work)
+    assert c.load(media / "two.m3u")
+    c.run(3)
+    disk = c.disk
+    first = c.save_state()
+    assert first and disk.set_eject_state(True) and disk.set_image_index(1)
+    pending = c.save_state()
+    assert pending and disk.set_eject_state(False)
+    second = c.save_state()
+    assert second and disk.set_eject_state(True)
+    assert disk.set_image_index(0xffffffff), "valid empty-drive index refused"
+    assert disk.get_image_index() >= disk.get_num_images() and disk.set_eject_state(False)
+    empty = c.save_state()
+    assert empty
+
+    assert c.load_state(first)
+    assert not disk.get_eject_state() and disk.get_image_index() == 0
+    assert disk.set_eject_state(True) and b"diskA.st" not in c.save_state()
+    assert c.load_state(pending)
+    assert disk.get_eject_state() and disk.get_image_index() == 1
+    assert disk.set_eject_state(False) and b"PDATS295.msa" in c.save_state()
+    assert c.load_state(empty)
+    assert not disk.get_eject_state() and disk.get_image_index() >= disk.get_num_images()
+
+    # Les anciens états contenaient seulement le NSTM, complété de zéros.
+    def legacy(blob):
+        size = int.from_bytes(blob[10:14], "little")
+        return blob[:size] + bytes(len(blob) - size)
+
+    assert c.load_state(legacy(pending))
+    assert disk.get_eject_state() and disk.get_image_index() >= disk.get_num_images()
+    c.close()
+    # Un autre poste range les disques de la même liste dans l'ordre inverse.
+    # Sa copie privée du second support existe après résolution par le FDC.
+    c, media = core(module, work / "peer")
+    (media / "reverse.m3u").write_text("PDATS295.msa|Data\ndiskA.st|Boot\n")
+    assert c.load(media / "reverse.m3u") and c.load_state(first)
+    assert c.disk.get_num_images() == 2 and c.disk.get_image_index() == 1
+    assert c.load_state(legacy(second))
+    assert not c.disk.get_eject_state() and c.disk.get_image_index() == 0
+    c.close()
+    return "mounted, pending and empty trays restored; legacy states and reordered peer playlist"
 
 
 def case_runahead_hidden(module, work):
@@ -516,6 +616,7 @@ def case_zip_disks(module, work):
     import zipfile
     c, media = core(module, work)
     with zipfile.ZipFile(media / "Two disks.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("Extras/__MACOSX/Disk 1.st", b"metadata")
         z.write(media / "diskA.st", "Game (Disk 1 of 2).st")
         z.write(media / "PDATS295.msa", "Game (Disk 2 of 2).msa")
     assert c.load(media / "Two disks.zip")
@@ -686,6 +787,67 @@ def case_touch_pointer(module, work):
     return f"double tap on drive A: {before} -> {after} white pixels (window open)"
 
 
+def case_touch_mouse_handoff(module, work):
+    """La souris relative reste disponible avant GEM et reprend le bouton au changement d'option."""
+    c, media = core(module, work, {"neost_pointer": "enabled", "neost_fast_floppy": "disabled"})
+    assert c.load(media / "diskA.st")
+    c.run(2)
+    initial = c.save_state()
+    assert initial
+
+    def early_frame(dx, pointer):
+        c.lib.retro_unload_game()
+        assert c.load(media / "diskA.st")
+        c.mouse[0], c.pointer = 0, None
+        c.run(2)  # même géométrie publiée et même phase de sortie sonore à chaque essai
+        assert c.load_state(initial)
+        c.mouse[0], c.pointer = dx, pointer
+        c.run(1)
+        return c.save_state()
+
+    idle = early_frame(0, None)
+    moved = early_frame(7, None)
+    assert moved and moved != idle, "relative motion was not visible in the machine state"
+    assert early_frame(7, (0, 0)) == moved, "touch swallowed relative motion before GEM"
+    c.mouse[0], c.pointer = 0, None
+    c.run(700)
+
+    # Tableau Line-A du bureau EmuTOS 320 × 200 : maxima X/Y, 4 plans, 160 octets par ligne.
+    ram = c.ram()
+    marker = bytes.fromhex("013f 00c7")
+    pos = ram.find(marker)
+    while pos >= 0 and ram[pos + 692:pos + 696] != bytes.fromhex("0004 00a0"):
+        pos = ram.find(marker, pos + 1)
+    assert pos >= 0, "GEM desktop not initialized"
+    buttons = pos + 692 - 596
+
+    def left_down():
+        return bool(c.ram()[buttons + 1] & 1)
+
+    c.pointer = (0, 0)
+    c.run(10)
+    assert left_down(), "touch did not press the GEM button"
+    c.set_option("neost_pointer", "disabled")
+    c.pointer = None
+    c.run(10)
+    assert not left_down(), "disabling touch left the GEM button pressed"
+
+    c.mouse[2] = True
+    c.run(5)
+    assert left_down()
+    c.set_option("neost_pointer", "enabled")
+    c.pointer = (0, 0)
+    c.run(5)
+    c.pointer = None
+    for _ in range(10):
+        c.run(1)
+        assert left_down(), "releasing touch lost a held physical button"
+    c.mouse[2] = False
+    c.run(5)
+    assert not left_down()
+    return "relative motion before GEM, touch disabled mid-press, physical press restored after touch"
+
+
 def case_drive_sound(module, work):
     """Bruits du lecteur : un boot sur disquette (EmuTOS muet) porte nettement plus de son
     avec eux que sans ; les trames cachées de l'anticipation ne sonnent pas."""
@@ -721,7 +883,42 @@ def case_netplay_keyboard(module, work):
     c.keys = {ord("a")}; c.run(4); c.keys = set(); c.run(20)  # port 3 : « a » = $61
     after = colour0()
     assert after != before, f"polled key not seen: {after}"
-    return f"background {before} -> {after} after 'a' on the keyboard port"
+    # Basculer vers le netplay pendant que Shift est tenu : la source quittée doit
+    # relâcher Shift dans l'IKBD même si le frontend envoie le rappel après la bascule.
+    c.set_port(2, 0)
+    c.key("LSHIFT", True)
+    c.tap("a")
+    upper = colour0()
+    assert upper != after, "Shift+a from the callback did not produce uppercase A"
+    c.set_port(2, 3)
+    c.key("LSHIFT", False)
+    c.keys = {ord("a")}; c.run(4); c.keys = set(); c.run(20)
+    assert colour0() == after, "callback Shift remained held on the netplay keyboard"
+    return f"keyboard port: lowercase a {after}, callback Shift+A {upper}, lowercase a after switch"
+
+
+def case_keyboard_alias(module, work):
+    """Le BIOS doit voir Ctrl tant qu'au moins une des deux touches physiques reste tenue."""
+    c, media = core(module, work)
+    # Boucle : Kbshift(-1), puis écriture de l'octet d'état après la signature KBSHFT.
+    write_prg(media / "MODS.PRG",
+              [0x3F3C, 0xFFFF, 0x3F3C, 0x000B, 0x4E4D, 0x588F, 0x41FA, 0x000C,
+               0x1080, 0x60EC, 0x4B42, 0x5348, 0x4654, 0xFFFF])
+    assert c.load(media / "MODS.PRG")
+    c.run(900)
+    signature = b"KBSHFT"
+    addr = c.ram().index(signature + b"\x00\xff") + len(signature)
+    c.key("LCTRL", True)
+    c.key("RCTRL", True)
+    c.run(5)
+    assert c.ram()[addr] & 4, "BIOS did not report Ctrl"
+    c.key("LCTRL", False)
+    c.run(5)
+    assert c.ram()[addr] & 4, "BIOS lost Ctrl while right Ctrl was still held"
+    c.key("RCTRL", False)
+    c.run(5)
+    assert not c.ram()[addr] & 4, "BIOS kept Ctrl after both keys were released"
+    return "Kbshift kept Ctrl until release of the last physical key"
 
 
 def case_probe_restored(module, work):
@@ -792,37 +989,52 @@ def case_sibling_disks(module, work):
 CASES = {n[5:]: f for n, f in sorted(globals().items()) if n.startswith("case_")}
 
 
-def _worker(name, module, q):
-    work = Path(tempfile.mkdtemp(prefix=f"neost-lr-{name}-"))
+def _worker(case, module, work):
     try:
-        q.put((True, CASES[name](module, work)))
+        verdict = True, case(module, work)
     except AssertionError as e:
-        q.put((False, f"assertion: {e}"))
+        verdict = False, f"assertion: {e}"
     except Exception:
-        q.put((False, traceback.format_exc(limit=3)))
-    finally:
-        shutil.rmtree(work, ignore_errors=True)
+        verdict = False, traceback.format_exc(limit=3)
+    (work / "result.json").write_text(json.dumps(verdict), encoding="utf-8")
+
+
+def run_case(case, module, timeout=300):
+    # Le parent possède le répertoire : il le nettoie aussi si le cœur plante
+    # ou dépasse le délai avant d'avoir rendu son verdict.
+    with tempfile.TemporaryDirectory(prefix=f"neost-lr-{case.__name__}-") as tmp:
+        work = Path(tmp)
+        p = mp.get_context("spawn").Process(target=_worker, args=(case, module, work))
+        p.start()
+        try:
+            p.join(timeout)
+            if p.exitcode is None:
+                return False, f"timeout after {timeout}s"
+            if p.exitcode:
+                return False, f"process exit {p.exitcode}"
+            result = work / "result.json"
+            if not result.is_file():
+                return False, "process exited without a verdict"
+            return json.loads(result.read_text(encoding="utf-8"))
+        finally:
+            if p.is_alive():
+                p.kill()
+            p.join()
+            p.close()
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--module", type=Path, default=default_module())
-    ap.add_argument("--only")
+    ap.add_argument("--only", choices=sorted(CASES))
     ap.add_argument("--json", type=Path)
     args = ap.parse_args()
     if not args.module.exists():
         print(f"module not found: {args.module} (cmake -DNEOST_PIC=ON -DNEOST_BUILD_LIBRETRO=ON)")
         return 2
-    ctx = mp.get_context("spawn")
     results, failed = {}, 0
-    for name in CASES:
-        if args.only and name != args.only:
-            continue
-        q = ctx.Queue()
-        p = ctx.Process(target=_worker, args=(name, args.module.resolve(), q))
-        p.start()
-        p.join(300)
-        ok, detail = q.get() if not q.empty() else (False, f"process exit {p.exitcode}")
+    for name in ([args.only] if args.only else CASES):
+        ok, detail = run_case(CASES[name], args.module.resolve())
         results[name] = {"ok": ok, "detail": detail}
         failed += not ok
         print(f"{'OK  ' if ok else 'FAIL'} {name:24s} {detail}")

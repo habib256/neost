@@ -1,29 +1,25 @@
 # Community 553
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **** (10 connections) — `src/io/StJoyBits.hpp`
-- **DOWN** (1 connections) — `src/io/StJoyBits.hpp`
-- **FIRE** (1 connections) — `src/io/StJoyBits.hpp`
-- **LEFT** (1 connections) — `src/io/StJoyBits.hpp`
-- **RIGHT** (1 connections) — `src/io/StJoyBits.hpp`
-- **UP** (1 connections) — `src/io/StJoyBits.hpp`
+- **retro_vfs_authorized_location** (4 connections) — `src/libretro/libretro.h`
+- **flags** (1 connections) — `src/libretro/libretro.h`
+- **label** (1 connections) — `src/libretro/libretro.h`
+- **path** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StJoyBits.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

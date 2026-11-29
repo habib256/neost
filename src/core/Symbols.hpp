@@ -23,9 +23,9 @@ public:
     struct Sym { std::string name; uint32_t addr; };
 
     // Auto-détecte le format (magic $601A = exécutable TOS, sinon texte nm-style).
-    // baseOffset : ajouté aux valeurs des symboles d'un exécutable TOS (relocation ;
-    // sans effet sur un fichier texte à adresses absolues). Renvoie false si illisible.
-    bool load(const std::string& path, uint32_t baseOffset = 0);
+    // baseOffset est l'adresse du segment TEXT, sans effet sur les valeurs absolues.
+    // addressMask est celui du bus (24 bits sur ST, 32 sur TT).
+    bool load(const std::string& path, uint32_t baseOffset = 0, uint32_t addressMask = 0xFFFFFFu);
 
     bool loadSymText(const std::string& path);                    // nm-style, adresses absolues
     bool loadTosProgram(const std::string& path, uint32_t base);  // DRI/GST embarqués + base
@@ -43,6 +43,7 @@ public:
 
 private:
     void finalize();   // trie par adresse + (re)construit l'index par nom
+    uint32_t addressMask_ = 0xFFFFFFu;
 
     std::vector<Sym> syms_;                                // trié par adresse (nameFor)
     std::unordered_map<std::string, uint32_t> byName_;     // nom minuscule → adresse

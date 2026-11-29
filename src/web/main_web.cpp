@@ -868,9 +868,8 @@ EMSCRIPTEN_KEEPALIVE int neost_mount_disk(const char* path, int reset) {
 }
 
 // Monte une image dans le lecteur B (secondaire) — pas de reset (B ne boote pas).
-EMSCRIPTEN_KEEPALIVE void neost_mount_disk_b(const char* path) {
-    if (!g_machine || !path) return;
-    g_machine->fdc.loadImage(path, 1);
+EMSCRIPTEN_KEEPALIVE int neost_mount_disk_b(const char* path) {
+    return g_machine && path && g_machine->fdc.loadImage(path, 1);
 }
 
 // Dossier du système de fichiers virtuel (Module.FS). Le montage et le reset

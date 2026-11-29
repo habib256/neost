@@ -1,35 +1,35 @@
 # Community 393
 
-> 11 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **case_hard_disk_state()** (7 connections) — `tools/run_libretro.py`
-- **write_hard_disk()** (6 connections) — `tools/run_libretro.py`
-- **case_hard_disk()** (5 connections) — `tools/run_libretro.py`
-- **case_media_namesakes()** (5 connections) — `tools/run_libretro.py`
-- **hd_writer_prg()** (3 connections) — `tools/run_libretro.py`
-- **disk_copy()** (1 connections) — `tools/run_libretro.py`
-- **Disque dur ACSI : secteur racine Atari (taille du disque à $1C2, table de…** (1 connections) — `tools/run_libretro.py`
-- **Deux jeux appellent leur disque pareil ; chaque état garde son support, dans la…** (1 connections) — `tools/run_libretro.py`
-- **Image de disque dur (.hd) : montée en ACSI 0, EmuTOS lit sa partition et lance…** (1 connections) — `tools/run_libretro.py`
-- **C:\\AUTO : Rwabs écrit le secteur logique 1000 de C: (libre), fond vert, puis…** (1 connections) — `tools/run_libretro.py`
-- **Disque dur dans l'état : les écritures vont au calque (la copie privée n'est…** (1 connections) — `tools/run_libretro.py`
+- **drawStKiosk()** (8 connections) — `src/gui/StScreenView.cpp`
+- **crtApply()** (6 connections) — `src/gui/StScreenView.cpp`
+- **drawStScreen()** (5 connections) — `src/gui/StScreenView.cpp`
+- **Mode kiosk — invariants d'implémentation (`gui/AppInit.cpp`, `gui/AppLoop.cpp`, `gui/KioskMenu.cpp`)** (5 connections) — `DEV.md`
+- **App** (3 connections)
+- **GlScreen** (3 connections)
+- **GLuint** (1 connections)
 
 ## Relationships
 
-- [Community 247](Community_247.md) (8 shared connections)
-- [Community 321](Community_321.md) (2 shared connections)
-- [Community 369](Community_369.md) (2 shared connections)
+- [Community 214](Community_214.md) (4 shared connections)
+- [Community 4](Community_4.md) (3 shared connections)
+- [Community 329](Community_329.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
+- [Community 485](Community_485.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `DEV.md`
+- `src/gui/StScreenView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (67%)
+- INFERRED: 7 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

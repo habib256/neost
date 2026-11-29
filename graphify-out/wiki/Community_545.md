@@ -1,29 +1,44 @@
 # Community 545
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **case_midi_hidden()** (5 connections) — `tools/run_libretro.py`
-- **case_midi_out()** (5 connections) — `tools/run_libretro.py`
-- **bconout_midi()** (4 connections) — `tools/run_libretro.py`
-- **Bconout(3, b) : un octet sur le port MIDI par le BIOS.** (1 connections) — `tools/run_libretro.py`
-- **MIDI OUT vers l'interface MIDI de RetroArch : note on envoyée par Bconout(3),…** (1 connections) — `tools/run_libretro.py`
-- **Trames cachées de l'anticipation (son coupé) : rien ne part vers le MIDI.** (1 connections) — `tools/run_libretro.py`
+- **.runSlice()** (8 connections) — `src/core/Blitter.hpp`
+- **serialLoopbackSelfTest()** (5 connections) — `src/headless/main_headless.cpp`
+- **8. Blitter — `Blitter.cpp` ↔ `blitter.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Refermés** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.finishTransfer()** (4 connections) — `src/core/Blitter.hpp`
+- **Cohérence BUSY / GPU_DONE dans NeoST** (3 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 247](Community_247.md) (5 shared connections)
-- [Community 321](Community_321.md) (2 shared connections)
+- [Community 435](Community_435.md) (5 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 486](Community_486.md) (2 shared connections)
+- [Community 445](Community_445.md) (1 shared connections)
+- [Community 508](Community_508.md) (1 shared connections)
+- [Community 449](Community_449.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 429](Community_429.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HATARI_MEGASTE_AUDIT.md`
+- `src/core/Blitter.hpp`
+- `src/headless/main_headless.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (52%)
+- INFERRED: 12 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

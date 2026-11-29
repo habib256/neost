@@ -1,41 +1,50 @@
 # Community 188
 
-> 15 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Dev** (19 connections) — `src/io/Acsi.hpp`
-- **blockSize** (1 connections) — `src/io/Acsi.hpp`
-- **enabled** (1 connections) — `src/io/Acsi.hpp`
-- **fp** (1 connections) — `src/io/Acsi.hpp`
-- **hdSize** (1 connections) — `src/io/Acsi.hpp`
-- **lastBlockAddr** (1 connections) — `src/io/Acsi.hpp`
-- **lastError** (1 connections) — `src/io/Acsi.hpp`
-- **overlay** (1 connections) — `src/io/Acsi.hpp`
-- **path** (1 connections) — `src/io/Acsi.hpp`
-- **readOnly** (1 connections) — `src/io/Acsi.hpp`
-- **scsiVersion** (1 connections) — `src/io/Acsi.hpp`
-- **setLastBlockAddr** (1 connections) — `src/io/Acsi.hpp`
-- **FILE** (1 connections)
-- **map** (1 connections)
-- **string** (1 connections)
+- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
+- **emuFiberEnter()** (6 connections) — `src/core/EmuFiber.cpp`
+- **.yield()** (4 connections) — `src/core/EmuFiber.hpp`
+- **.runJobs()** (4 connections) — `src/core/EmuFiber.hpp`
+- **.switchToHost()** (4 connections) — `src/core/EmuFiber.hpp`
+- **.supported()** (3 connections) — `src/core/EmuFiber.hpp`
+- **.synchronous()** (2 connections) — `src/core/EmuFiber.hpp`
+- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
+- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **mutex** (2 connections)
+- **emscripten** (2 connections)
+- **condition_variable** (1 connections)
+- **mman** (1 connections)
+- **pthread** (1 connections)
+- **ucontext** (1 connections)
 
 ## Relationships
 
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 392](Community_392.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
+- [Community 59](Community_59.md) (7 shared connections)
+- [Community 434](Community_434.md) (5 shared connections)
+- [Community 4](Community_4.md) (3 shared connections)
+- [Community 452](Community_452.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 508](Community_508.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
+- [Community 126](Community_126.md) (1 shared connections)
+- [Community 569](Community_569.md) (1 shared connections)
+- [Community 406](Community_406.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Acsi.hpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 42 (91%)
+- INFERRED: 4 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

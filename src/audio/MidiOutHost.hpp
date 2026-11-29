@@ -105,6 +105,7 @@ public:
     void closeDestinations();
     std::size_t destinationCount() const { return dests_.size(); }
     std::vector<Dest> openDestinations() const;
+    std::vector<neost::midi::OpenEndpoint> openEndpoints() const;
 
     bool anyOpen() const { return synthOpen() || portOpen() || !dests_.empty(); }
 
@@ -166,7 +167,7 @@ private:
     uint32_t outPort_ = 0;
     // uintptr_t et non uint32_t : un HMIDIOUT fait 64 bits. CoreMIDI (MIDIEndpointRef,
     // 32 bits) et ALSA (client<<8|port) y tiennent sans changer de sens.
-    struct OpenDest { std::string name; uint16_t channels; uintptr_t ep; std::string uid; };
+    struct OpenDest { std::string name; uint16_t channels; uintptr_t ep; std::string uid; std::size_t configIndex; };
     std::vector<OpenDest> dests_;
     // winmm : les SysEx EN VOL (std::vector<SysExJob>*, cf. le .cpp). midiOutLongMsg
     // rend la main aussitôt mais le tampon appartient au pilote jusqu'à MHDR_DONE, et

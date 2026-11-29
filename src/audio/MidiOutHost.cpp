@@ -473,7 +473,7 @@ std::size_t MidiOutHost::setDestinations(const std::vector<Dest>& want) {
         if (pickA[w] < 0) continue;               // absent : l'appelant re-tentera
         const auto& pt = ports[std::size_t(pickA[w])];
         dests_.push_back({pt.ep.name, want[w].channels,
-                          (uint32_t(pt.client) << 8 | uint32_t(pt.port)) + 1, pt.ep.uid});
+                          (uint32_t(pt.client) << 8 | uint32_t(pt.port)) + 1, pt.ep.uid, w});
         std::fprintf(stderr, "[midi-out] MIDI OUT -> \"%s\" (ALSA %d:%d%s%s) channels $%04X\n",
                      pt.ep.name.c_str(), pt.client, pt.port,
                      pt.ep.uid.empty() ? "" : ", uid ", pt.ep.uid.c_str(),
@@ -507,7 +507,7 @@ std::size_t MidiOutHost::setDestinations(const std::vector<Dest>& want) {
             if (uniqueId(e) == ep.uid && displayName(e) == ep.name) { found = e; break; }
         }
         if (!found) continue;
-        dests_.push_back({ep.name, want[w].channels, found, ep.uid});
+        dests_.push_back({ep.name, want[w].channels, found, ep.uid, w});
         std::fprintf(stderr, "[midi-out] MIDI OUT -> \"%s\" (CoreMIDI uid %s) channels $%04X\n",
                      ep.name.c_str(), ep.uid.c_str(), unsigned(want[w].channels));
         // Repli par NOM assumé, mais plus en silence (cf. le même avis côté entrée) :
@@ -538,7 +538,7 @@ std::size_t MidiOutHost::setDestinations(const std::vector<Dest>& want) {
                          ep.name.c_str(), neost::midi::winmm::errorText(r));
             continue;
         }
-        dests_.push_back({ep.name, want[w].channels, reinterpret_cast<uintptr_t>(h), ep.uid});
+        dests_.push_back({ep.name, want[w].channels, reinterpret_cast<uintptr_t>(h), ep.uid, w});
         std::fprintf(stderr, "[midi-out] MIDI OUT -> \"%s\" (winmm #%u%s%s) channels $%04X\n",
                      ep.name.c_str(), unsigned(devs[std::size_t(idx)].id),
                      ep.uid.empty() ? "" : ", uid ", ep.uid.c_str(), unsigned(want[w].channels));
@@ -583,6 +583,13 @@ void MidiOutHost::closeDestinations() {
 #endif
     releasePort_();
     updateTimerRes_();
+}
+
+std::vector<neost::midi::OpenEndpoint> MidiOutHost::openEndpoints() const {
+    std::vector<neost::midi::OpenEndpoint> out;
+    out.reserve(dests_.size());
+    for (const auto& d : dests_) out.push_back({d.name, d.uid, d.configIndex});
+    return out;
 }
 
 std::vector<MidiOutHost::Dest> MidiOutHost::openDestinations() const {

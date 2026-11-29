@@ -1,25 +1,26 @@
 # Community 615
 
-> 3 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **retro_core_option_value** (3 connections) — `src/libretro/libretro.h`
-- **label** (1 connections) — `src/libretro/libretro.h`
-- **value** (1 connections) — `src/libretro/libretro.h`
+- **.process()** (4 connections) — `src/gui/CrtEffectStack.h`
+- **.createTextures()** (3 connections) — `src/gui/CrtEffectStack.h`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
+- [Community 43](Community_43.md) (2 shared connections)
+- [Community 455](Community_455.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/gui/CrtEffectStack.h`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 4 (67%)
+- INFERRED: 2 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

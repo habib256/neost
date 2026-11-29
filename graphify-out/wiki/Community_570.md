@@ -1,35 +1,26 @@
 # Community 570
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.loadTos()** (10 connections) — `src/core/Bus.hpp`
-- **.seedResetVectors()** (4 connections) — `src/core/Bus.hpp`
-- **tosImageBase()** (4 connections) — `src/core/MachineType.hpp`
-- **.loadCart()** (3 connections) — `src/core/Bus.hpp`
-- **string** (2 connections)
+- **Direction** (4 connections) — `src/io/TtScsi.hpp`
+- **None** (1 connections) — `src/io/TtScsi.hpp`
+- **Receive** (1 connections) — `src/io/TtScsi.hpp`
+- **Send** (1 connections) — `src/io/TtScsi.hpp`
 
 ## Relationships
 
-- [Community 207](Community_207.md) (3 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 508](Community_508.md) (3 shared connections)
-- [Community 131](Community_131.md) (2 shared connections)
-- [Community 314](Community_314.md) (1 shared connections)
-- [Community 509](Community_509.md) (1 shared connections)
-- [Community 449](Community_449.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
+- [Community 135](Community_135.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/MachineType.hpp`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (53%)
-- INFERRED: 9 (47%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

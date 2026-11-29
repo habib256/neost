@@ -25,20 +25,22 @@
 - **rom_is_free()** (3 connections) — `tools/run_etalons.py`
 - **_run_one_buffered()** (3 connections) — `tools/run_etalons.py`
 - **run_selftest()** (3 connections) — `tools/run_etalons.py`
+- **Porte d'échange du cœur 68000 (2026-11-10)** (3 connections) — `CHANGELOG.md`
 - **ladder_summary()** (2 connections) — `tools/run_etalons.py`
-- **Porte d'échange du cœur 68000 (2026-11-10)** (2 connections) — `CHANGELOG.md`
 - **Commande neost-headless d'un étalon pixel, sans la capture. Partagée avec…** (1 connections) — `tools/run_etalons.py`
 - **Environnement d'un run hatari_oracle.sh : `oracle_keys` du manifeste devient…** (1 connections) — `tools/run_etalons.py`
 - *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 18](Community_18.md) (7 shared connections)
-- [Community 26](Community_26.md) (5 shared connections)
+- [Community 18](Community_18.md) (5 shared connections)
+- [Community 30](Community_30.md) (4 shared connections)
+- [Community 26](Community_26.md) (3 shared connections)
+- [Community 301](Community_301.md) (2 shared connections)
 - [Community 100](Community_100.md) (2 shared connections)
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 273](Community_273.md) (1 shared connections)
+- [Community 185](Community_185.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 80 (98%)
-- INFERRED: 2 (2%)
+- EXTRACTED: 80 (96%)
+- INFERRED: 3 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -12,8 +12,8 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "gui/KeyboardWindow.hpp"
+#include "gui/InputCallbacks.hpp"
 
-#include <GLFW/glfw3.h>
 #ifdef __APPLE__
 #include <OpenGL/gl.h>
 #else
@@ -103,12 +103,12 @@ void loadTexture(const std::string& path) {
 
 void releaseSticky(Machine& machine) {
     for (const Key& k : kKeys)
-        if (k.sticky && g_sticky[k.sc]) { machine.keyEvent(k.sc, false); g_sticky[k.sc] = false; }
+        if (k.sticky && g_sticky[k.sc]) { onScreenKey(machine, k.sc, false); g_sticky[k.sc] = false; }
 }
 } // namespace
 
 void keyboardWindowReleaseAll(Machine& machine) {
-    if (g_heldKey >= 0) { machine.keyEvent(kKeys[g_heldKey].sc, false); g_heldKey = -1; }
+    if (g_heldKey >= 0) { onScreenKey(machine, kKeys[g_heldKey].sc, false); g_heldKey = -1; }
     releaseSticky(machine);
 }
 
@@ -146,14 +146,14 @@ void drawKeyboardWindow(bool* open, Machine& machine, const std::string& imagePa
         if (ImGui::IsItemActivated()) {
             if (k.sticky) {
                 g_sticky[k.sc] = !g_sticky[k.sc];
-                machine.keyEvent(k.sc, g_sticky[k.sc]);
+                onScreenKey(machine, k.sc, g_sticky[k.sc]);
             } else {
-                machine.keyEvent(k.sc, true);
+                onScreenKey(machine, k.sc, true);
                 g_heldKey = i;
             }
         }
         if (ImGui::IsItemDeactivated() && !k.sticky && g_heldKey == i) {
-            machine.keyEvent(k.sc, false);
+            onScreenKey(machine, k.sc, false);
             g_heldKey = -1;
             releaseSticky(machine);                 // les modificateurs retombent après la touche
         }

@@ -119,6 +119,7 @@ MidiInHost::Device* MidiInHost::deviceForTest(int slot, int forceChannel,
     while (int(devices_.size()) <= slot) {
         auto d = std::make_unique<Device>();
         d->owner = this;
+        d->configIndex = devices_.size();
         d->name = "test:" + std::to_string(devices_.size());
         devices_.push_back(std::move(d));
     }
@@ -132,10 +133,10 @@ void MidiInHost::pushForTest(int slot, const uint8_t* data, std::size_t n, int f
     feed(*deviceForTest(slot, forceChannel, zones), data, n);
 }
 
-std::vector<neost::midi::Endpoint> MidiInHost::openEndpoints() const {
-    std::vector<neost::midi::Endpoint> out;
+std::vector<neost::midi::OpenEndpoint> MidiInHost::openEndpoints() const {
+    std::vector<neost::midi::OpenEndpoint> out;
     out.reserve(devices_.size());
-    for (const auto& d : devices_) out.push_back({d->name, d->uid});
+    for (const auto& d : devices_) out.push_back({d->name, d->uid, d->configIndex});
     return out;
 }
 
@@ -271,6 +272,7 @@ std::size_t MidiInHost::setDevices(const std::vector<Want>& want) {
         if (snd_seq_connect_from(seq, port, pt.client, pt.port) < 0) continue;
         auto d = std::make_unique<Device>();
         d->owner = this; d->name = pt.ep.name; d->uid = pt.ep.uid;
+        d->configIndex = wi;
         d->forceChannel = w.forceChannel; d->zones = w.zones;
         d->src = (uint32_t(pt.client) << 8 | uint32_t(pt.port)) + 1;
         devices_.push_back(std::move(d));
@@ -324,6 +326,7 @@ std::size_t MidiInHost::setDevices(const std::vector<Want>& want) {
         if (!found) continue;
         auto d = std::make_unique<Device>();
         d->owner = this; d->name = ep.name; d->uid = ep.uid;
+        d->configIndex = wi;
         d->forceChannel = w.forceChannel; d->zones = w.zones; d->src = found;
         Device* dp = d.get();
         // Dans la liste AVANT la connexion : le callback valide l'appartenance
@@ -379,6 +382,7 @@ std::size_t MidiInHost::setDevices(const std::vector<Want>& want) {
         }
         auto d = std::make_unique<Device>();
         d->owner = this; d->name = ep.name; d->uid = ep.uid;
+        d->configIndex = wi;
         d->forceChannel = w.forceChannel; d->zones = w.zones; d->src = reinterpret_cast<uintptr_t>(h);
         // Tampons SysEx armés AVANT le démarrage : un dump de patch envoyé dans la
         // seconde qui suit ne doit pas tomber faute de tampon libre.

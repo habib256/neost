@@ -6,8 +6,8 @@
 
 - **TODO — NeoST** (12 connections) — `TODO.md`
 - **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
-- **7. 📦 Livraison et interface** (5 connections) — `TODO.md`
 - **1. Feuille de route du TT030** (4 connections) — `TODO.md`
+- **Garde-fous (à NE PAS faire)** (4 connections) — `TODO.md`
 - **4. 🕹️ Logithèque — ce qui doit tourner comme sur la machine** (3 connections) — `TODO.md`
 - **5. 🪜 Harnais et preuve** (3 connections) — `TODO.md`
 - **6. 🔌 Extensions — matériel réel, OFF par défaut** (3 connections) — `TODO.md`
@@ -33,14 +33,13 @@
 
 ## Relationships
 
-- [Community 39](Community_39.md) (1 shared connections)
+- [Community 333](Community_333.md) (1 shared connections)
+- [Community 417](Community_417.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 - [Community 173](Community_173.md) (1 shared connections)
-- [Community 104](Community_104.md) (1 shared connections)
-- [Community 508](Community_508.md) (1 shared connections)
-- [Community 539](Community_539.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
 - [Community 30](Community_30.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
+- [Community 564](Community_564.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,7 +47,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 32 (86%)
+- EXTRACTED: 31 (86%)
 - INFERRED: 5 (14%)
 - AMBIGUOUS: 0 (0%)
 

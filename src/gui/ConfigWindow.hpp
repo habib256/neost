@@ -99,8 +99,8 @@ struct ConfigUi {
     // déroulants serait absurde, et un appareil branché à chaud n'a pas besoin
     // d'apparaître à la milliseconde (cf. le rafraîchissement 1 Hz de la boucle).
     std::vector<neost::midi::Endpoint> midiOutDevs, midiInDevs;   // lecture : ce qui est BRANCHÉ
-    std::vector<MidiOutHost::Dest> midiOutOpen;         // lecture : destinations OUVERTES
-    std::vector<std::string> midiInOpen;                // lecture : sources OUVERTES
+    std::vector<neost::midi::OpenEndpoint> midiOutOpen;         // lecture : destinations OUVERTES
+    std::vector<neost::midi::OpenEndpoint> midiInOpen;                // lecture : sources OUVERTES
     // Requête : l'ensemble voulu, appliqué et persisté d'un bloc (un clic dans la
     // matrice change une case, pas un appareil entier — on renvoie donc tout l'état).
     bool midiDevsDirty = false;

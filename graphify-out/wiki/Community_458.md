@@ -1,27 +1,29 @@
 # Community 458
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **QuartzInfo** (6 connections) — `src/core/Pacing.hpp`
-- **busHz** (1 connections) — `src/core/Pacing.hpp`
-- **cpuHz** (1 connections) — `src/core/Pacing.hpp`
-- **label** (1 connections) — `src/core/Pacing.hpp`
-- **mclkHz** (1 connections) — `src/core/Pacing.hpp`
-- **name** (1 connections) — `src/core/Pacing.hpp`
+- **Phase** (9 connections) — `src/io/TtScsi.hpp`
+- **Command** (1 connections) — `src/io/TtScsi.hpp`
+- **DataIn** (1 connections) — `src/io/TtScsi.hpp`
+- **DataOut** (1 connections) — `src/io/TtScsi.hpp`
+- **Free** (1 connections) — `src/io/TtScsi.hpp`
+- **MessageIn** (1 connections) — `src/io/TtScsi.hpp`
+- **MessageOut** (1 connections) — `src/io/TtScsi.hpp`
+- **Status** (1 connections) — `src/io/TtScsi.hpp`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 135](Community_135.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Pacing.hpp`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

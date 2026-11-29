@@ -37,7 +37,8 @@ public:
     // si possible, sinon lecture seule. Taille = multiple de 512. Renvoie true si OK.
     bool mount(int target, const std::string& path);
     bool replaceImage(int target, std::string path); // garde le support si le nouveau est refusé
-    void unmountAll();
+    bool unmountTarget(int target);
+    bool unmountAll();
 
     // --- Calque d'écriture (frontends à états fréquents : cœur libretro) ----------
     // Sans lui, un WRITE va droit au fichier hôte : un état repris ensuite (retour
@@ -206,8 +207,8 @@ private:
 
     bool overlayMode_ = false;
     bool overlayWriteBack_ = true;   // sans copie privée, calque éphémère du frontend
-    void flushOverlay(Dev& d);
-    void unmountTarget(int target);
+    bool flushOverlay(Dev& d);
+    void closeTarget(int target);
     void readBlocks(Dev& d, uint32_t lba, int count, uint8_t* out, bool& ok);
 
     // État du contrôleur (≈ SCSI_CTRLR).

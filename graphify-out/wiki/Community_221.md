@@ -1,47 +1,54 @@
 # Community 221
 
-> 16 nodes
+> 21 nodes
 
 ## Key Concepts
 
 - **HayesModem.cpp** (24 connections) — `src/net/HayesModem.cpp`
+- **.onTx()** (11 connections) — `src/net/HayesModem.hpp`
 - **.sendStr()** (10 connections) — `src/net/HayesModem.hpp`
 - **.hangup()** (9 connections) — `src/net/HayesModem.hpp`
 - **.execute()** (8 connections) — `src/net/HayesModem.hpp`
-- **.onTx()** (8 connections) — `src/net/HayesModem.hpp`
-- **.poll()** (7 connections) — `src/net/HayesModem.hpp`
-- **.out()** (7 connections) — `src/net/HayesModem.hpp`
+- **.onPortA()** (8 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::poll()** (7 connections) — `src/net/HayesModem.cpp`
 - **mtrace()** (7 connections) — `src/net/HayesModem.cpp`
-- **.onPortA()** (6 connections) — `src/net/HayesModem.hpp`
-- **.cancelDial()** (6 connections) — `src/net/HayesModem.hpp`
+- **.out()** (6 connections) — `src/net/HayesModem.hpp`
+- **.setAllowedDomains()** (6 connections) — `src/net/HayesModem.hpp`
 - **string** (6 connections)
-- **.resetProfile()** (5 connections) — `src/net/HayesModem.hpp`
 - **dial_** (5 connections) — `src/net/HayesModem.hpp`
-- **.flushPlus()** (4 connections) — `src/net/HayesModem.hpp`
-- **.setAllowedDomains()** (3 connections) — `src/net/HayesModem.hpp`
-- **Effets CRT : version GLSL choisie à l'exécution (débloque le Raspberry Pi) (2026-08-07)** (2 connections) — `CHANGELOG.md`
+- **App::modemApply()** (5 connections) — `src/gui/App.cpp`
+- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
+- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
+- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::resetProfile()** (3 connections) — `src/net/HayesModem.cpp`
+- **.setRs232LineSink()** (3 connections) — `src/core/Machine.hpp`
+- **HayesModem::~HayesModem()** (2 connections) — `src/net/HayesModem.cpp`
+- **function** (1 connections)
 
 ## Relationships
 
-- [Community 56](Community_56.md) (15 shared connections)
-- [Community 4](Community_4.md) (5 shared connections)
+- [Community 56](Community_56.md) (16 shared connections)
+- [Community 4](Community_4.md) (7 shared connections)
+- [Community 508](Community_508.md) (4 shared connections)
 - [Community 456](Community_456.md) (2 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
+- [Community 227](Community_227.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 - [Community 452](Community_452.md) (1 shared connections)
-- [Community 253](Community_253.md) (1 shared connections)
-- [Community 509](Community_509.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
+- `src/core/Machine.hpp`
+- `src/gui/App.cpp`
 - `src/net/HayesModem.cpp`
 - `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 48 (67%)
-- INFERRED: 24 (33%)
+- EXTRACTED: 57 (68%)
+- INFERRED: 27 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

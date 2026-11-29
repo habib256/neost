@@ -51,16 +51,22 @@ inline uint32_t rdInt32(const uint8_t* a, int i) {
 }
 } // namespace
 
-Acsi::~Acsi() { unmountAll(); }
+Acsi::~Acsi() {
+    for (int i = 0; i < MAX_DEVS; ++i) {
+        flushOverlay(devs_[i]);
+        closeTarget(i);
+    }
+}
 
 // -----------------------------------------------------------------------------
 //  Montage / cycle de vie
 // -----------------------------------------------------------------------------
 bool Acsi::mount(int target, const std::string& path) {
     if (target < 0 || target >= MAX_DEVS) return false;
-    if (replaceImage(target, path)) return true;
-    unmountTarget(target);   // montage classique : un fichier refusé laisse le slot vide
-    return false;
+    // path peut référencer mountedPath(target). Le montage classique retire le
+    // support précédent même si le candidat est invalide, après sauvegarde.
+    std::string candidate(path);
+    return unmountTarget(target) && replaceImage(target, std::move(candidate));
 }
 
 bool Acsi::replaceImage(int target, std::string path) {
@@ -84,7 +90,10 @@ bool Acsi::replaceImage(int target, std::string path) {
         neost::log::err("[acsi] cannot open: %s\n", path.c_str());
         return false;
     }
-    unmountTarget(target);
+    if (!unmountTarget(target)) {
+        fclose(fp);
+        return false;
+    }
     Dev& d = devs_[target];
     d.fp = fp;
     d.readOnly = ro;
@@ -100,18 +109,18 @@ bool Acsi::replaceImage(int target, std::string path) {
 }
 
 // Le calque rejoint le fichier hôte : seulement au démontage (cf. Acsi.hpp).
-void Acsi::flushOverlay(Dev& d) {
-    if (!overlayWriteBack_ || !d.fp || d.overlay.empty()) { d.overlay.clear(); return; }
-    std::size_t failed = 0;
+bool Acsi::flushOverlay(Dev& d) {
+    if (!overlayWriteBack_ || d.overlay.empty()) return true;
+    bool ok = d.fp && !d.readOnly;
+    if (ok) clearerr(d.fp); // permet de réessayer après une erreur du système hôte
     for (const auto& [lba, data] : d.overlay) {
-        if (d.readOnly || fseeko(d.fp, (off_t)lba * d.blockSize, SEEK_SET) != 0
-            || fwrite(data.data(), 1, data.size(), d.fp) != data.size())
-            ++failed;
+        if (!ok) break;
+        ok = fseeko(d.fp, (off_t)lba * d.blockSize, SEEK_SET) == 0
+             && fwrite(data.data(), 1, data.size(), d.fp) == data.size();
     }
-    fflush(d.fp);
-    if (failed)
-        neost::log::err("[acsi] %zu written sector(s) could not reach %s\n", failed, d.path.c_str());
-    d.overlay.clear();
+    if (ok) ok = fflush(d.fp) == 0;
+    if (!ok) neost::log::err("[acsi] could not save changed sectors to %s\n", d.path.c_str());
+    return ok;
 }
 
 std::size_t Acsi::overlayBytes() const {
@@ -166,18 +175,26 @@ void Acsi::readBlocks(Dev& d, uint32_t lba, int count, uint8_t* out, bool& ok) {
         std::memcpy(out + std::size_t(it->first - lba) * d.blockSize, it->second.data(), d.blockSize);
 }
 
-void Acsi::unmountTarget(int target) {
+void Acsi::closeTarget(int target) {
     Dev& d = devs_[target];
-    flushOverlay(d);
     if (d.fp) fclose(d.fp);
     d.fp = nullptr;
+    d.overlay.clear();
     d.path.clear();
     // Le slot UltraSatan répond encore lorsque la carte est absente.
     d.enabled = usatanSlot(target) >= 0;
 }
 
-void Acsi::unmountAll() {
-    for (int i = 0; i < MAX_DEVS; ++i) unmountTarget(i);
+bool Acsi::unmountTarget(int target) {
+    if (target < 0 || target >= MAX_DEVS || !flushOverlay(devs_[target])) return false;
+    closeTarget(target);
+    return true;
+}
+
+bool Acsi::unmountAll() {
+    for (Dev& d : devs_) if (!flushOverlay(d)) return false;
+    for (int i = 0; i < MAX_DEVS; ++i) closeTarget(i);
+    return true;
 }
 
 void Acsi::reset() {
@@ -414,7 +431,15 @@ void Acsi::cmdModeSense() {
     int responseLen = 0;
     switch (command_[2]) {
     case 0x00: responseLen = 16; buf = prepRespBuf(responseLen); page00(buf); break;
-    case 0x04: responseLen = 28; buf = prepRespBuf(responseLen); page04(buf + 4); buf[0] = 24; buf[1] = buf[2] = buf[3] = 0; break;
+    case 0x04:
+        responseLen = 28;
+        buf = prepRespBuf(responseLen);
+        // [B] Seagate SCSI Commands Reference Manual, rév. H, §4.3.3, table 292.
+        // Mode Data Length exclut le premier octet, même si l'allocation tronque la réponse.
+        buf[0] = uint8_t(responseLen - 1);
+        buf[1] = buf[2] = buf[3] = 0;
+        page04(buf + 4);
+        break;
     case 0x3f: responseLen = 44; buf = prepRespBuf(responseLen); page04(buf + 4); page00(buf + 28);
                buf[0] = 43; buf[1] = buf[2] = buf[3] = 0; break;
     default:   status_ = HD_STATUS_ERROR; dev.lastError = HD_REQSENS_INVARG; return;

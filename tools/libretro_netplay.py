@@ -73,6 +73,8 @@ def main():
     ap.add_argument("--blob")
     ap.add_argument("--out")
     a = ap.parse_args()
+    if not 1 <= a.join < a.frames:
+        ap.error("expected 1 <= --join < --frames (at least one frame to compare)")
     if a.role:
         Path(a.out).write_text(json.dumps(play(a.role, a.module, a.work, a.content, a.frames, a.join, a.blob)))
         return 0
@@ -97,6 +99,10 @@ def main():
                 # nomme pourtant SES copies privées ; l'invité doit trouver les siennes.
                 shutil.rmtree(tmp / "host")
         host, guest = res["host"], res["guest"]
+        expected = a.frames - a.join
+        if len(host) != expected or len(guest) != expected:
+            print(f"FAIL expected {expected} frames per peer: host {len(host)}, guest {len(guest)}")
+            return 1
         for h, g in zip(host, guest):
             if h != g:
                 print(f"FAIL diverged at frame {h[0]}: host {h[1:]} guest {g[1:]}")

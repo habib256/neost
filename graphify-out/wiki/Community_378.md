@@ -1,40 +1,43 @@
 # Community 378
 
-> 12 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **.mixSegment()** (7 connections) — `src/core/DmaSound.hpp`
-- **.mixStereo()** (7 connections) — `src/core/DmaSound.hpp`
-- **.mix()** (6 connections) — `src/core/DmaSound.hpp`
-- **.capPullLR()** (5 connections) — `src/core/DmaSound.hpp`
-- **.capPush()** (4 connections) — `src/core/DmaSound.hpp`
-- **.lmcYmFactor()** (4 connections) — `src/core/DmaSound.hpp`
-- **.capRenderAvail()** (4 connections) — `src/core/DmaSound.hpp`
-- **Son de la démo WASM : les samples redeviennent audibles (2026-08-11)** (4 connections) — `CHANGELOG.md`
-- **.syncAudioFromCpu()** (3 connections) — `src/core/DmaSound.hpp`
-- **.lowPassPull()** (3 connections) — `src/core/DmaSound.hpp`
-- **.capAvail()** (3 connections) — `src/core/DmaSound.hpp`
-- **fir121()** (2 connections) — `src/core/DmaSound.cpp`
+- **.loadTos()** (15 connections) — `src/core/Bus.hpp`
+- **.loadCart()** (6 connections) — `src/core/Bus.hpp`
+- **.loadCart()** (6 connections) — `src/core/Machine.hpp`
+- **tosImageBase()** (4 connections) — `src/core/MachineType.hpp`
+- **.seedResetVectors()** (2 connections) — `src/core/Bus.hpp`
+- **string** (2 connections)
+- **2026-11-18 — Web : save-states, TOS déposé, capture d'écran** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 258](Community_258.md) (11 shared connections)
-- [Community 13](Community_13.md) (10 shared connections)
+- [Community 508](Community_508.md) (7 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 207](Community_207.md) (2 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
+- [Community 131](Community_131.md) (2 shared connections)
+- [Community 417](Community_417.md) (1 shared connections)
+- [Community 173](Community_173.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 487](Community_487.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 140](Community_140.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/core/DmaSound.cpp`
-- `src/core/DmaSound.hpp`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (55%)
-- INFERRED: 17 (45%)
+- EXTRACTED: 13 (42%)
+- INFERRED: 18 (58%)
 - AMBIGUOUS: 0 (0%)
 
 ---

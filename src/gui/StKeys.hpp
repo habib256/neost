@@ -25,10 +25,58 @@
 // =============================================================================
 #pragma once
 
+#include <algorithm>
+#include <array>
 #include <cstdint>
 #include <vector>
 
 namespace neost::stkeys {
+
+// [interne] Conserve le scancode transmis par touche hôte. Deux touches
+// physiques (Alt gauche/droit, par exemple) peuvent piloter la même touche ST.
+template<std::size_t KeyCount>
+class HeldKeys {
+public:
+    bool press(int key, uint8_t sc) {
+        if (unsigned(key) >= KeyCount || !sc || held_[key]) return false;
+        const bool first = std::find(held_.begin(), held_.end(), sc) == held_.end();
+        held_[key] = sc;
+        return first;
+    }
+
+    uint8_t release(int key) {
+        if (unsigned(key) >= KeyCount || !held_[key]) return 0;
+        const uint8_t sc = held_[key];
+        held_[key] = 0;
+        return std::find(held_.begin(), held_.end(), sc) == held_.end() ? sc : 0;
+    }
+
+private:
+    std::array<uint8_t, KeyCount> held_{};
+};
+
+// Le bureau reçoit à la fois le clavier physique et les clics sur la photo du
+// clavier ST. Une touche de la photo a sa propre place, même quand son scancode
+// coïncide avec un numéro de touche hôte.
+template<std::size_t PhysicalKeyCount>
+class DesktopKeyboard {
+public:
+    uint8_t physical(int key, uint8_t sc, bool down) {
+        if (unsigned(key) >= PhysicalKeyCount) return 0;
+        return event(key, sc, down);
+    }
+
+    uint8_t onScreen(uint8_t sc, bool down) {
+        return event(int(PhysicalKeyCount) + sc, sc, down);
+    }
+
+private:
+    uint8_t event(int source, uint8_t sc, bool down) {
+        if (down) return held_.press(source, sc) ? sc : 0;
+        return held_.release(source);
+    }
+    HeldKeys<PhysicalKeyCount + 128> held_;
+};
 
 // Mapping POSITIONNEL seul : touche GLFW → scancode ST (0 = ignorée). Suppose
 // un hôte QWERTY US ; préférer scancodeFor() qui tente d'abord le symbolique.

@@ -1,19 +1,10 @@
 # Community 217
 
-> 29 nodes
+> 20 nodes
 
 ## Key Concepts
 
 - **MmuContext** (33 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **u32** (20 connections)
-- **.walk()** (13 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **.lookupLong()** (11 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **.lookupShort()** (10 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **.nextAddrBits()** (6 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **.peekAddrBits()** (5 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **.remainingAddrBits()** (5 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **.stop()** (5 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **.violation()** (4 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
 - **u64** (1 connections)
 - **addrBits** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
 - **ci** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
@@ -29,11 +20,14 @@
 - **modified** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
 - **ptest** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
 - **shiftCnt** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- *... and 4 more nodes in this community*
+- **su** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **super** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **upperLimit** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **wp** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
 
 ## Relationships
 
-- [Community 284](Community_284.md) (28 shared connections)
+- [Community 284](Community_284.md) (13 shared connections)
 - [Community 149](Community_149.md) (1 shared connections)
 
 ## Source Files
@@ -43,8 +37,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 76 (95%)
-- INFERRED: 4 (5%)
+- EXTRACTED: 33 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

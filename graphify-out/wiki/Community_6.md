@@ -1,53 +1,59 @@
 # Community 6
 
-> 122 nodes
+> 134 nodes
 
 ## Key Concepts
 
 - **Mfp** (206 connections) — `src/io/Mfp.hpp`
+- **.gpipSetLine()** (15 connections) — `src/io/Mfp.hpp`
+- **.mfpSelfTest()** (6 connections) — `src/io/Mfp.hpp`
 - **function** (5 connections)
+- **.setGpipReadHook()** (4 connections) — `src/io/Mfp.hpp`
+- **.setXsintLine()** (3 connections) — `src/io/Mfp.hpp`
 - **.setAciaLineKbd()** (3 connections) — `src/io/Mfp.hpp`
+- **.setBlitterLine()** (3 connections) — `src/io/Mfp.hpp`
+- **.timerBStartOfLine()** (3 connections) — `src/io/Mfp.hpp`
+- **Page « Dongles » et adaptateurs de port : `PortDongle` (2026-08-23)** (3 connections) — `CHANGELOG.md`
 - **.hostRxPending()** (2 connections) — `src/io/Mfp.hpp`
 - **.serialize()** (2 connections) — `src/io/Mfp.hpp`
 - **.setAciaLine()** (2 connections) — `src/io/Mfp.hpp`
-- **.setGpipReadHook()** (2 connections) — `src/io/Mfp.hpp`
+- **.setAciaLineMidi()** (2 connections) — `src/io/Mfp.hpp`
+- **.setBusyLine()** (2 connections) — `src/io/Mfp.hpp`
+- **.setFdcLine()** (2 connections) — `src/io/Mfp.hpp`
+- **.setMonitorButton()** (2 connections) — `src/io/Mfp.hpp`
+- **.setRs232Cts()** (2 connections) — `src/io/Mfp.hpp`
+- **.setRs232Dcd()** (2 connections) — `src/io/Mfp.hpp`
+- **.setRs232Ri()** (2 connections) — `src/io/Mfp.hpp`
 - **.setScheduler()** (2 connections) — `src/io/Mfp.hpp`
 - **.setSerialSink()** (2 connections) — `src/io/Mfp.hpp`
 - **.setTbiPulseSink()** (2 connections) — `src/io/Mfp.hpp`
 - **.setTimerBEdgeSink()** (2 connections) — `src/io/Mfp.hpp`
 - **Scheduler** (2 connections)
-- **size_t** (2 connections)
-- **.clockDen()** (1 connections) — `src/io/Mfp.hpp`
-- **.clockNum()** (1 connections) — `src/io/Mfp.hpp`
-- **.clockPhase64()** (1 connections) — `src/io/Mfp.hpp`
-- **.colorMonitor()** (1 connections) — `src/io/Mfp.hpp`
-- **.loopback()** (1 connections) — `src/io/Mfp.hpp`
-- **.setColorMonitor()** (1 connections) — `src/io/Mfp.hpp`
-- **.setHasBlitter()** (1 connections) — `src/io/Mfp.hpp`
-- **.setHasDmaSound()** (1 connections) — `src/io/Mfp.hpp`
-- **.setInDispatch()** (1 connections) — `src/io/Mfp.hpp`
-- **.setLoopback()** (1 connections) — `src/io/Mfp.hpp`
-- **.setTbiLevelQuiet()** (1 connections) — `src/io/Mfp.hpp`
-- **.tbiTracked()** (1 connections) — `src/io/Mfp.hpp`
-- *... and 97 more nodes in this community*
+- *... and 109 more nodes in this community*
 
 ## Relationships
 
-- [Community 215](Community_215.md) (36 shared connections)
-- [Community 595](Community_595.md) (24 shared connections)
-- [Community 314](Community_314.md) (20 shared connections)
-- [Community 464](Community_464.md) (3 shared connections)
-- [Community 77](Community_77.md) (3 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 215](Community_215.md) (55 shared connections)
+- [Community 430](Community_430.md) (7 shared connections)
+- [Community 333](Community_333.md) (7 shared connections)
+- [Community 464](Community_464.md) (5 shared connections)
+- [Community 532](Community_532.md) (5 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 60](Community_60.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 215 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 228 (96%)
+- INFERRED: 10 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

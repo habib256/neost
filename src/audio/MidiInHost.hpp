@@ -105,7 +105,7 @@ public:
     // Ce qui est réellement ouvert, identifiant compris : permet au frontend
     // d'APPRENDRE l'identifiant d'un appareil désigné par son seul nom (config
     // d'avant, ou choisie à la main) et de le mémoriser pour la suite.
-    std::vector<neost::midi::Endpoint> openEndpoints() const;
+    std::vector<neost::midi::OpenEndpoint> openEndpoints() const;
 
     // Rend le prochain octet du flux FUSIONNÉ, s'il y en a un. Appelé par l'ACIA
     // sur son horloge série (cf. MidiAcia::setRxSource) — jamais par le frontend.
@@ -125,6 +125,7 @@ private:
     static constexpr std::size_t kMaxJitter = 1024;
 
     struct Device {
+        std::size_t configIndex = 0;
         std::string name;
         std::string uid;
         int forceChannel = 0;              // 0 = tel quel, 1-16 = canalisé

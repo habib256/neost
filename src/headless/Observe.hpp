@@ -106,6 +106,10 @@ inline bool parseProbeSpec(const std::string& arg, ProbeSpec& p, std::string& er
 // Ajout dans un jeu de sondes : deux sondes de même nom rendraient deux clés
 // identiques sur la même ligne — un dictionnaire en perd une en silence.
 inline bool addProbe(ProbeSet& set, const ProbeSpec& p, std::string& err) {
+    if (p.name == "frame" || p.name == "screen" || p.name == "ram") {
+        err = "reserved probe name '" + p.name + "'";
+        return false;
+    }
     for (const auto& q : set.probes)
         if (q.name == p.name) { err = "duplicate probe name '" + p.name + "'"; return false; }
     set.probes.push_back(p);

@@ -773,8 +773,6 @@ bool Fdc::loadImage(const std::string& path, int drive) {
             return false;
         }
     }
-    dk.hostWriteBack = true;                     // réglage propre au montage précédent
-    touchMedia(dk);                         // même un échec peut avoir touché l'image
     const bool wasPresent = dk.present();   // disque déjà monté → échange à chaud
     std::ifstream f(path, std::ios::binary | std::ios::ate);
     if (!f) { neost::log::err("[FDC] image not found: %s\n", path.c_str()); return false; }
@@ -841,8 +839,9 @@ bool Fdc::loadImage(const std::string& path, int drive) {
     // PARSE (StxImage) et le FDC dispatche vers le chemin _STX (champ ID véritable,
     // statut par secteur, fuzzy/timing) au lieu du modèle .ST « secteur = offset ».
     // Une IPF arrive ici déjà convertie en STX.
+    std::unique_ptr<StxImage> stx;
     if (fmt) {
-        auto stx = std::make_unique<StxImage>();
+        stx = std::make_unique<StxImage>();
         if (!stx->parse(std::move(raw))) {
             neost::log::err("[FDC] unreadable %s image: %s — not mounted.\n", fmt, path.c_str());
             return false;
@@ -850,6 +849,12 @@ bool Fdc::loadImage(const std::string& path, int drive) {
         for (const ipf::TrackRev& r : ipfRevs)      // IPF : durée réelle de chaque tour
             if (StxImage::Track* t = stx->findTrack(r.cylinder, r.head))
                 t->revolutionBytes = uint16_t(r.bytes);
+    }
+
+    // Le montage est accepté : la persistance et la génération appartiennent au nouveau média.
+    dk.hostWriteBack = true;
+    touchMedia(dk);
+    if (stx) {
         dk.image.clear();
         dk.imgType = FloppyDisk::IMG_STX;
         dk.sides   = stx->sides();
@@ -3815,97 +3820,139 @@ bool Fdc::readLogicalSector(int drive, int lsn, uint8_t* out512) const {
 }
 
 bool Fdc::restoreMedia(int drive, const MediaCopy& copy) {
-    FloppyDisk& dk = drive_[drive & 1];
-    const bool foreign = copy.gen == kForeignGen;       // relue d'un état autonome
-    if (!foreign && dk.gen == copy.gen) return true;    // rien n'a bougé depuis la copie
-    // Génération posée en fin de remontée : celle de la copie dans la session, une
-    // neuve pour une copie étrangère (le lecteur a bien changé d'image).
-    auto settle = [&] { dk.gen = foreign ? ++mediaSerial_ : copy.gen; };
-    if (copy.path.empty()) {
-        if (dk.present()) eject(drive);
-        settle();
-        return true;
-    }
-    const bool isStx = dk.imgType == FloppyDisk::IMG_STX;
-    // Le chemin d'une copie ÉTRANGÈRE vient des octets d'un fichier d'état, que
-    // l'utilisateur a pu recevoir (netplay, état partagé) : monté tel quel, n'importe quel
-    // fichier hôte existant passait pour une .st brute et recevait l'image de l'état
-    // (writeBack ci-dessous). Avec un résolveur, il tranche donc TOUJOURS — le frontend
-    // ne rend que ses propres disquettes —, et un chemin qu'il ne reconnaît pas refuse
-    // l'état. Copie de la session (retour arrière) : le résolveur ne sert que si le
-    // fichier a disparu (setMediaPathResolver).
-    std::string path = copy.path;
-    if (mediaResolver_) {
+    return restoreMediaPair(drive & 1 ? nullptr : &copy, drive & 1 ? &copy : nullptr, {});
+}
+
+bool Fdc::restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
+                           const std::function<bool()>& loadState) {
+    struct Pending {
+        const MediaCopy* copy;
+        std::unique_ptr<FloppyDisk> mount;          // nouveau montage, y compris vide
+        std::unique_ptr<StxImage> overlay;
+        std::vector<uint8_t> image;
+        std::map<int, FloppyDisk::StOverrideTrack> overrides;
+        bool setImage = false;
+        std::size_t first = 0, end = 0;             // plage à persister
+    };
+    Pending pending[2]{};
+    pending[0].copy = a;
+    pending[1].copy = b;
+    for (int d = 0; d < 2; ++d) {
+        Pending& next = pending[d];
+        const MediaCopy* copy = next.copy;
+        const FloppyDisk* src = &drive_[d];
+        if (!copy || (copy->gen != kForeignGen && src->gen == copy->gen)) continue;
+        if (copy->path.empty()) {
+            if (src->present()) next.mount = std::make_unique<FloppyDisk>();
+            continue;
+        }
+        std::string path = copy->path;
         std::error_code ec;
-        if (foreign || !std::filesystem::exists(path, ec)) {
+        // Une copie étrangère doit passer par le résolveur du frontend même
+        // lorsque le fichier existe ; pour le rewind, seul un chemin disparu en a besoin.
+        if (mediaResolver_ && (copy->gen == kForeignGen || !std::filesystem::exists(path, ec))) {
             const std::string local = mediaResolver_(path);
             if (!local.empty()) path = local;
-            else if (foreign) return false;
+            else if (copy->gen == kForeignGen) return false;
         }
-    }
-    if (!dk.present() || dk.path != path || isStx != copy.stx) {
-        // Disquettes échangées entre A et B depuis la copie : l'image visée est dans
-        // l'AUTRE lecteur, et loadImage refuserait de la monter deux fois. On l'en sort ;
-        // le retour arrière restaure les deux lecteurs, l'autre récupère donc le sien
-        // juste après (sa génération a changé, au plus tard par cette éjection).
-        if (sameHostFile(path, drive_[(drive & 1) ^ 1].path)) eject((drive & 1) ^ 1);
-        if (!loadImage(path, drive)) return false;
-    }
-    // Remonté : garde sa protection. Une copie étrangère ne peut que la poser, jamais
-    // la lever sur une disquette déjà montée (loadImage remet le drapeau à vrai : sur
-    // une image remontée, c'est donc celui de la copie).
-    dk.hostWriteBack = foreign ? (dk.hostWriteBack && copy.hostWriteBack) : copy.hostWriteBack;
-    if (copy.stx) {
-        // Les écritures d'une STX/IPF : l'overlay de la copie remplace celui du lecteur
-        // (reprise d'un état, retour arrière, invité d'un jeu en réseau). Égaux — le cas
-        // de chaque trame d'anticipation — rien ne bouge.
-        if (copy.overlayKnown && dk.stx) {
-            const std::vector<uint8_t> cur = dk.stx->overlayBytes();
-            if (cur != copy.image) {
-                if (!dk.stx->resetOverlay()) return false;
-                if (!copy.image.empty()) dk.stx->loadOverlayBytes(copy.image, dk.path);
-                dk.sides = dk.stx->sides();
-                touchMedia(dk);
-                // Le fichier compagnon revient au même instant, comme writeBack pour une .st.
-                if (!dk.wd1772Path.empty() && hostWriteBack_ && dk.hostWriteBack) {
-                    std::error_code ec;
-                    if (copy.image.empty()) std::filesystem::remove(dk.wd1772Path, ec);
-                    else dk.stx->saveWd1772(dk.wd1772Path);
+        if (!src->present() || src->path != path || (src->stx != nullptr) != copy->stx) {
+            // Le montage peut échouer après la lecture de l'en-tête. Le contrôleur
+            // temporaire décode le fichier sans toucher aux lecteurs ni à leurs signaux.
+            Fdc reader(bus_, psg_, mfp_);
+            if (!reader.loadImage(path, d)) return false;
+            next.mount = std::make_unique<FloppyDisk>(std::move(reader.drive_[d]));
+            src = next.mount.get();
+            if ((src->stx != nullptr) != copy->stx) return false;
+        }
+        if (copy->stx) {
+            if (copy->overlayKnown && src->stx->overlayBytes() != copy->image) {
+                next.overlay = std::make_unique<StxImage>();
+                if (!src->stx->copyBaseTo(*next.overlay)
+                    || (!copy->image.empty() && !next.overlay->loadOverlayBytes(copy->image, path)))
+                    return false;
+            }
+        } else {
+            const std::size_t n = copy->image.size();
+            const bool sameBytes = src->image.size() == n && src->image == copy->image;
+            if (sameBytes && src->stOverride.empty() && copy->stOverride.empty()) continue;
+            next.setImage = true;
+            next.image = copy->image;
+            next.overrides = copy->stOverride;
+            if (!sameBytes) {
+                next.end = n;
+                if (src->image.size() == n) {
+                    while (src->image[next.first] == next.image[next.first]) ++next.first;
+                    while (src->image[next.end - 1] == next.image[next.end - 1]) --next.end;
                 }
             }
         }
-    } else {
-        // Le fichier hôte ne se réécrit que là où son contenu DIFFÈRE de la copie. Tant
-        // que la recopie est active, dk.image est le fichier (relu par loadImage, ou tenu
-        // à jour par writeBack à chaque écriture) : comparer à dk.image, c'est comparer
-        // au fichier. Tout réécrire à chaque retour arrière ré-encodait un .msa que le
-        // programme n'avait jamais touché (simple éjection, échange de disquette) — un
-        // fichier de l'utilisateur rebâti par notre encodeur, sans écriture invitée. Sur
-        // une .st, seule la plage modifiée repart.
-        const std::size_t n = copy.image.size();
-        std::size_t lo = 0, hi = 0;
-        const bool sameSize = dk.image.size() == n;
-        // Cas courant d'une reprise par trame (exécution anticipée) : rien n'a été écrit.
-        // memcmp d'abord — la recherche octet par octet ci-dessous n'est utile qu'à
-        // borner la plage à réécrire.
-        if (sameSize && dk.stOverride.size() == copy.stOverride.size()
-            && (n == 0 || std::memcmp(dk.image.data(), copy.image.data(), n) == 0)
-            && dk.stOverride.empty()) {
-            settle();
-            return true;
-        }
-        if (sameSize) {
-            while (lo < n && dk.image[lo] == copy.image[lo]) ++lo;
-            hi = n;
-            while (hi > lo && dk.image[hi - 1] == copy.image[hi - 1]) --hi;
-        }
-        dk.image      = copy.image;
-        dk.stOverride = copy.stOverride;
-        refreshImageGeometry(dk);
-        if (!sameSize)  writeBack(dk, 0, dk.image.size());   // le fichier hôte revient au même instant
-        else if (lo < hi) writeBack(dk, lo, hi - lo);
     }
-    settle();
+
+    if (pending[0].mount || pending[1].mount) {
+        const auto& x = pending[0].mount ? *pending[0].mount : drive_[0];
+        const auto& y = pending[1].mount ? *pending[1].mount : drive_[1];
+        if (x.present() && y.present()) {
+            if (sameHostFile(x.path, y.path)) {
+                // Restauration d'un seul lecteur : la disquette peut se trouver dans l'autre.
+                if (a && b) return false;
+                pending[a ? 1 : 0].mount = std::make_unique<FloppyDisk>();
+            } else if (x.stx && y.stx && sameHostFile(x.wd1772Path, y.wd1772Path)) {
+                return false;
+            }
+        }
+    }
+
+    // Le chargement du corps peut encore refuser un périphérique. Jusqu'ici,
+    // aucun secteur, compagnon STX ou lecteur de la session n'a été modifié.
+    if (loadState && !loadState()) return false;
+    for (int d = 0; d < 2; ++d) {
+        Pending& next = pending[d];
+        FloppyDisk& dk = drive_[d];
+        if (next.mount) {
+            const bool wasPresent = dk.present();
+            if (!next.mount->present()) next.mount->hostWriteBack = dk.hostWriteBack;
+            next.mount->headTrack = dk.headTrack;
+            next.mount->transitionPhase = dk.transitionPhase;
+            next.mount->transitionPhase2 = dk.transitionPhase2;
+            next.mount->transitionEndVbl = dk.transitionEndVbl;
+            next.mount->transitionEndVbl2 = dk.transitionEndVbl2;
+            dk = std::move(*next.mount);
+            if (!loadState) {
+                // Appel isolé : signaux du montage à chaud. Avec un état machine,
+                // les transitions et la phase d'index viennent déjà du corps restauré.
+                if (sched_ && wasPresent) transitionSetState(d, FloppyDisk::TRANS_EJECT);
+                if (sched_ && dk.present()) transitionSetState(d, FloppyDisk::TRANS_INSERT);
+                if (d == driveSel_) {
+                    indexTime_ = 0;
+                    if (dk.present() && (str_ & STR_MOTOR)) indexInit();
+                }
+            }
+            touchMedia(dk);
+        }
+        if (!next.copy) continue;
+        const MediaCopy& copy = *next.copy;
+        if (copy.gen != kForeignGen && copy.gen == dk.gen && !next.mount) continue;
+        if (!copy.path.empty())
+            dk.hostWriteBack = copy.gen == kForeignGen ? dk.hostWriteBack && copy.hostWriteBack
+                                                       : copy.hostWriteBack;
+        if (next.overlay) {
+            dk.stx = std::move(next.overlay);
+            dk.sides = dk.stx->sides();
+            if (!dk.wd1772Path.empty() && hostWriteBack_ && dk.hostWriteBack) {
+                std::error_code ec;
+                if (copy.image.empty()) std::filesystem::remove(dk.wd1772Path, ec);
+                else dk.stx->saveWd1772(dk.wd1772Path);
+            }
+        }
+        if (next.setImage) {
+            dk.image = std::move(next.image);
+            dk.stOverride = std::move(next.overrides);
+            refreshImageGeometry(dk);
+            if (next.first < next.end) writeBack(dk, next.first, next.end - next.first);
+        }
+        if (next.mount || next.setImage || copy.stx) updateFloppyDensity(d);
+        dk.gen = copy.gen == kForeignGen ? ++mediaSerial_ : copy.gen;
+    }
     return true;
 }
 
@@ -3999,12 +4046,12 @@ std::shared_ptr<const Fdc::MediaCopy> Fdc::readMediaCopy(StateArchive& ar, bool 
     return copy;
 }
 
-bool Fdc::recreateMediaIfAllowed(const MediaCopy& copy) const {
+bool Fdc::recreateMediaIfAllowed(const MediaCopy& copy, std::string* created) const {
     if (recreateFilter_ && !copy.path.empty() && !recreateFilter_(copy.path)) return true;
-    return recreateMediaFile(copy);
+    return recreateMediaFile(copy, created);
 }
 
-bool Fdc::recreateMediaFile(const MediaCopy& copy) {
+bool Fdc::recreateMediaFile(const MediaCopy& copy, std::string* created) {
     namespace fs = std::filesystem;
     if (copy.path.empty()) return true;                 // lecteur vide : rien à recréer
     std::error_code ec;
@@ -4039,11 +4086,16 @@ bool Fdc::recreateMediaFile(const MediaCopy& copy) {
         file = img;
     }
     fs::create_directories(p.parent_path(), ec);
-    std::ofstream o(p, std::ios::binary | std::ios::trunc);
-    if (!o) return false;
-    o.write(reinterpret_cast<const char*>(file.data()), std::streamsize(file.size()));
-    if (!o) return false;
-    o.close();
+    // Un fichier apparu depuis exists() appartient à son créateur. Il ne doit
+    // être ni écrasé ici, ni effacé si le deuxième lecteur refuse l'état.
+    FILE* out = std::fopen(copy.path.c_str(), "wbx");
+    if (!out) return fs::exists(p, ec);
+    const bool written = std::fwrite(file.data(), 1, file.size(), out) == file.size();
+    if (std::fclose(out) != 0 || !written) {
+        fs::remove(p, ec);
+        return false;
+    }
+    if (created) *created = copy.path;
     neost::log::err("[FDC] %s recreated from the state (%zu KB)\n",
                     copy.path.c_str(), copy.image.size() / 1024);
     return true;

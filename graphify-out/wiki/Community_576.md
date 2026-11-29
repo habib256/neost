@@ -4,19 +4,18 @@
 
 ## Key Concepts
 
-- **11. FPU MC68881 (Mega STE) — `Fpu.cpp`, `SoftFloatX80.hpp`, `SoftFloatFpsp.hpp`, `SoftFloatDecimal.hpp` ↔ `fpp.c`, `softfloat/`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **TTResult** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **MATCH** (1 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **NO_MATCH** (1 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **NO_WRITE** (1 connections) — `extern/moira/Moira/MMU/MMU040.h`
 
 ## Relationships
 
-- [Community 15](Community_15.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
+- [Community 229](Community_229.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
+- `extern/moira/Moira/MMU/MMU040.h`
 
 ## Audit Trail
 

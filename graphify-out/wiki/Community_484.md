@@ -1,30 +1,35 @@
 # Community 484
 
-> 6 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **FPUModel** (7 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **.setModel()** (3 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **.getModel()** (2 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **M68040** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **M68881** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **M68882** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **Validation sur matériel réel — registre par cible** (11 connections) — `docs/HW_VALIDATION.md`
+- **Ce qui se vérifie STATIQUEMENT, sans la cible (2026-09-01)** (2 connections) — `docs/HW_VALIDATION.md`
+- **Raspberry Pi (borne) — ⭘ aucun budget temps réel mesuré** (2 connections) — `docs/HW_VALIDATION.md`
+- **Android arm64 — ◐ émulateur arm64 API 36, jamais posé sur un appareil** (1 connections) — `docs/HW_VALIDATION.md`
+- **La mesure de débit : `--budget`** (1 connections) — `docs/HW_VALIDATION.md`
+- **Le protocole d'une passe** (1 connections) — `docs/HW_VALIDATION.md`
+- **⚠ Le trou structurel que cette passe a mis au jour** (1 connections) — `docs/HW_VALIDATION.md`
+- **Linux x86_64 — ⭘ non consigné** (1 connections) — `docs/HW_VALIDATION.md`
+- **Pas 1 et 2 — passés sur les HUIT paquets (2026-09-01)** (1 connections) — `docs/HW_VALIDATION.md`
+- **Pourquoi ce fichier** (1 connections) — `docs/HW_VALIDATION.md`
+- **Windows x64 — ⭘ jamais lancé hors CI** (1 connections) — `docs/HW_VALIDATION.md`
 
 ## Relationships
 
-- [Community 63](Community_63.md) (3 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
+- [Community 301](Community_301.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 288](Community_288.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.h`
+- `docs/HW_VALIDATION.md`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

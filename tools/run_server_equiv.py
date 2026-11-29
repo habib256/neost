@@ -231,6 +231,21 @@ def main():
     check("erreurs signalées sans casser la session",
           sum(1 for l in rsp if l.startswith("err ")), 4)
 
+    # Une faute sur « quit » ou « exit » doit aussi laisser les emplacements accessibles.
+    no_args = ["hello", "observe", "slots", "exit", "quit"]
+    rsp = run_server(["save 0"] + [cmd + " extra" for cmd in no_args] + ["load 0"])
+    check("commandes sans argument : rejet et session conservée",
+          [line.split()[0] for line in rsp], ["ok"] + ["err"] * len(no_args) + ["ok", "ok"])
+
+    for name in ("frame", "screen", "ram"):
+        spec = name + "=0:1"
+        result = subprocess.run([HEADLESS, ROM, "--frames", "1", "--probe", spec],
+                                capture_output=True, text=True)
+        check("CLI refuse la sonde " + name,
+              result.returncode == 2 and "reserved probe name" in result.stderr, True)
+        check("serveur refuse la sonde " + name,
+              "err reserved probe name '" + name + "'" in run_server(["probe " + spec]), True)
+
     print("[server-equiv] %d OK, %d FAIL" % (ok, fail))
     # Ménage sur SUCCÈS seulement : chaque exécution laissait 2 Mo d'états dans
     # /tmp, et ce verdict tourne au palier `fast`, donc à chaque push. En échec on

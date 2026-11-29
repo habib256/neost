@@ -1,47 +1,44 @@
 # Community 298
 
-> 27 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **Acsi.cpp** (48 connections) — `src/io/Acsi.cpp`
-- **.emulateCommand()** (16 connections) — `src/io/Acsi.hpp`
+- **Acsi.cpp** (49 connections) — `src/io/Acsi.cpp`
 - **.prepRespBuf()** (10 connections) — `src/io/Acsi.hpp`
-- **.feedByte()** (10 connections) — `src/io/Acsi.hpp`
 - **.usatanSlot()** (10 connections) — `src/io/Acsi.hpp`
-- **.lba()** (8 connections) — `src/io/Acsi.hpp`
-- **.cmdReadSector()** (8 connections) — `src/io/Acsi.hpp`
-- **.count()** (7 connections) — `src/io/Acsi.hpp`
-- **.cmdInquiry()** (7 connections) — `src/io/Acsi.hpp`
-- **.cmdWriteSector()** (7 connections) — `src/io/Acsi.hpp`
-- **.cmdRequestSense()** (6 connections) — `src/io/Acsi.hpp`
-- **.writeToDisk()** (6 connections) — `src/io/Acsi.hpp`
+- **Acsi::cmdReadSector()** (7 connections) — `src/io/Acsi.cpp`
+- **.count()** (6 connections) — `src/io/Acsi.hpp`
+- **Acsi::cmdInquiry()** (6 connections) — `src/io/Acsi.cpp`
+- **Acsi::cmdWriteSector()** (6 connections) — `src/io/Acsi.cpp`
+- **.lba()** (5 connections) — `src/io/Acsi.hpp`
 - **.readBlocks()** (5 connections) — `src/io/Acsi.hpp`
-- **.executeUltraSatan()** (5 connections) — `src/io/Acsi.hpp`
-- **.cmdReadCapacity()** (5 connections) — `src/io/Acsi.hpp`
-- **.cmdTestUnitReady()** (4 connections) — `src/io/Acsi.hpp`
-- **.cmdModeSense()** (4 connections) — `src/io/Acsi.hpp`
-- **.cmdSeek()** (4 connections) — `src/io/Acsi.hpp`
-- **.cmdReportLuns()** (4 connections) — `src/io/Acsi.hpp`
-- **.cmdFormatDrive()** (3 connections) — `src/io/Acsi.hpp`
+- **Acsi::cmdReadCapacity()** (4 connections) — `src/io/Acsi.cpp`
+- **Acsi::cmdRequestSense()** (4 connections) — `src/io/Acsi.cpp`
+- **Acsi::lba()** (4 connections) — `src/io/Acsi.cpp`
+- **Acsi::cmdModeSense()** (3 connections) — `src/io/Acsi.cpp`
+- **Acsi::cmdReportLuns()** (3 connections) — `src/io/Acsi.cpp`
+- **Acsi::cmdSeek()** (3 connections) — `src/io/Acsi.cpp`
+- **Acsi::cmdTestUnitReady()** (3 connections) — `src/io/Acsi.cpp`
+- **Acsi::executeUltraSatan()** (3 connections) — `src/io/Acsi.cpp`
 - **.lun()** (3 connections) — `src/io/Acsi.hpp`
-- **.reset()** (2 connections) — `src/io/Acsi.hpp`
-- **.anyEnabled()** (2 connections) — `src/io/Acsi.hpp`
-- **.anyImage()** (2 connections) — `src/io/Acsi.hpp`
-- **.imageFingerprint()** (2 connections) — `src/io/Acsi.hpp`
-- *... and 2 more nodes in this community*
+- **Acsi::overlayBytes()** (3 connections) — `src/io/Acsi.cpp`
+- **Acsi::partitionCount()** (3 connections) — `src/io/Acsi.cpp`
+- **partitionCountOne()** (3 connections) — `src/io/Acsi.cpp`
+- **Acsi::anyEnabled()** (2 connections) — `src/io/Acsi.cpp`
+- **Acsi::anyImage()** (2 connections) — `src/io/Acsi.cpp`
+- **Acsi::cmdFormatDrive()** (2 connections) — `src/io/Acsi.cpp`
+- **Acsi::count()** (2 connections) — `src/io/Acsi.cpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
 - [Community 103](Community_103.md) (29 shared connections)
-- [Community 392](Community_392.md) (11 shared connections)
-- [Community 122](Community_122.md) (6 shared connections)
-- [Community 175](Community_175.md) (3 shared connections)
-- [Community 102](Community_102.md) (3 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 188](Community_188.md) (1 shared connections)
-- [Community 253](Community_253.md) (1 shared connections)
+- [Community 122](Community_122.md) (11 shared connections)
+- [Community 392](Community_392.md) (6 shared connections)
+- [Community 548](Community_548.md) (5 shared connections)
+- [Community 452](Community_452.md) (4 shared connections)
+- [Community 4](Community_4.md) (4 shared connections)
 
 ## Source Files
 
@@ -50,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 76 (61%)
-- INFERRED: 49 (39%)
+- EXTRACTED: 106 (95%)
+- INFERRED: 5 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

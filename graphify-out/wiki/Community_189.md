@@ -1,53 +1,47 @@
 # Community 189
 
-> 19 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **UInt32** (30 connections) — `extern/moira/Moira/StrWriter.h`
-- **7zCrc.c** (12 connections) — `extern/lzma/7zCrc.c`
-- **Z7_FASTCALL()** (6 connections) — `extern/lzma/7zCrc.c`
-- **CrcCalc()** (4 connections) — `extern/lzma/7zCrc.c`
-- **CrcUpdate()** (4 connections) — `extern/lzma/7zCrc.c`
-- **Z7_BRANCH_CONV_ST()** (4 connections) — `extern/lzma/Bra86.c`
-- **Z7_BRANCH_CONV_ENC()** (4 connections) — `extern/lzma/Bra.c`
-- **void()** (3 connections) — `extern/lzma/7zCrc.c`
-- **Z7_CRC_UPDATE_T1_FUNC_NAME()** (3 connections) — `extern/lzma/7zCrc.c`
-- **z7_GetFunc_CrcUpdate()** (2 connections) — `extern/lzma/7zCrc.c`
-- **CrcGenerateTable** (1 connections)
-- **Byte** (1 connections)
-- **SizeT** (1 connections)
-- **Byte** (1 connections)
-- **SizeT** (1 connections)
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **Z7_CRC_UPDATE_FUNC** (1 connections)
-- **7zcrcemu** (1 connections)
-- **intrin** (1 connections)
+- **Fpu.cpp** (36 connections) — `src/io/Fpu.cpp`
+- **.decodeFmt()** (9 connections) — `src/io/Fpu.hpp`
+- **.setIdle()** (9 connections) — `src/io/Fpu.hpp`
+- **.completeInput()** (9 connections) — `src/io/Fpu.hpp`
+- **.sfFold()** (7 connections) — `src/io/Fpu.hpp`
+- **.checkException()** (7 connections) — `src/io/Fpu.hpp`
+- **.write8()** (7 connections) — `src/io/Fpu.hpp`
+- **.read8()** (5 connections) — `src/io/Fpu.hpp`
+- **.restoreHeader()** (5 connections) — `src/io/Fpu.hpp`
+- **.dToExt()** (5 connections) — `src/io/Fpu.hpp`
+- **.condition()** (4 connections) — `src/io/Fpu.hpp`
+- **get32()** (4 connections) — `src/io/Fpu.cpp`
+- **.reset()** (3 connections) — `src/io/Fpu.hpp`
+- **get64()** (3 connections) — `src/io/Fpu.cpp`
+- **.roundMode()** (2 connections) — `src/io/Fpu.hpp`
+- **.trace()** (2 connections) — `src/io/Fpu.hpp`
 
 ## Relationships
 
-- [Community 285](Community_285.md) (9 shared connections)
-- [Community 263](Community_263.md) (8 shared connections)
-- [Community 245](Community_245.md) (5 shared connections)
-- [Community 353](Community_353.md) (3 shared connections)
-- [Community 169](Community_169.md) (2 shared connections)
-- [Community 305](Community_305.md) (2 shared connections)
-- [Community 213](Community_213.md) (1 shared connections)
-- [Community 506](Community_506.md) (1 shared connections)
-- [Community 109](Community_109.md) (1 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
+- [Community 224](Community_224.md) (16 shared connections)
+- [Community 20](Community_20.md) (13 shared connections)
+- [Community 306](Community_306.md) (10 shared connections)
+- [Community 15](Community_15.md) (3 shared connections)
+- [Community 4](Community_4.md) (3 shared connections)
+- [Community 330](Community_330.md) (2 shared connections)
+- [Community 452](Community_452.md) (2 shared connections)
+- [Community 352](Community_352.md) (1 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zCrc.c`
-- `extern/lzma/Bra.c`
-- `extern/lzma/Bra86.c`
-- `extern/moira/Moira/StrWriter.h`
+- `src/io/Fpu.cpp`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 55 (65%)
+- INFERRED: 29 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

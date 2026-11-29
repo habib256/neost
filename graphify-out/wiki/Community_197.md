@@ -1,6 +1,6 @@
 # Community 197
 
-> 73 nodes
+> 72 nodes
 
 ## Key Concepts
 
@@ -23,28 +23,27 @@
 - **.invalidOperation()** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **.toInteger()** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **.isInf()** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **.le()** (7 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **.fromFloat()** (7 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **.fromDouble()** (7 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **compare()** (7 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
 - **pack()** (7 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
 - **.lt()** (6 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- *... and 48 more nodes in this community*
+- **.le()** (6 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- *... and 47 more nodes in this community*
 
 ## Relationships
 
 - [Community 63](Community_63.md) (48 shared connections)
 - [Community 202](Community_202.md) (28 shared connections)
-- [Community 183](Community_183.md) (16 shared connections)
-- [Community 238](Community_238.md) (13 shared connections)
-- [Community 264](Community_264.md) (5 shared connections)
+- [Community 183](Community_183.md) (26 shared connections)
+- [Community 264](Community_264.md) (9 shared connections)
 - [Community 41](Community_41.md) (5 shared connections)
 - [Community 58](Community_58.md) (2 shared connections)
 - [Community 155](Community_155.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 - [Community 555](Community_555.md) (1 shared connections)
-- [Community 104](Community_104.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 406](Community_406.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,7 +54,7 @@
 ## Audit Trail
 
 - EXTRACTED: 263 (85%)
-- INFERRED: 47 (15%)
+- INFERRED: 46 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

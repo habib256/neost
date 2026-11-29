@@ -1,12 +1,16 @@
 # Community 130
 
-> 287 nodes
+> 293 nodes
 
 ## Key Concepts
 
-- **Changelog — NeoST** (399 connections) — `CHANGELOG.md`
-- **2026-11-27 — Fuzz du chargement des états (A44) ; le web ne recrée plus hors de ses dossiers** (2 connections) — `CHANGELOG.md`
-- **Bug hunt passes 1-3 + CI de release (2026-07-31)** (2 connections) — `CHANGELOG.md`
+- **Changelog — NeoST** (403 connections) — `CHANGELOG.md`
+- **2026-11-26 — GUI et borne : disquettes en archive** (2 connections) — `CHANGELOG.md`
+- **Bug hunt : les 67 disques du dépôt passés au headless (2026-08-25)** (2 connections) — `CHANGELOG.md`
+- **Headless : disquette A montée d'office, smoke des paquets (2026-11-12)** (2 connections) — `CHANGELOG.md`
+- **Images IPF (SPS/CAPS) dans les lecteurs A et B, sans libcapsimage (2026-10-22)** (2 connections) — `CHANGELOG.md`
+- **LE MEGASTE AU BANC FIELD SERVICE — suite Q 12/12, l'objectif de tête du TODO est ATTEINT (2026-08-27)** (2 connections) — `CHANGELOG.md`
+- **Paquet Android : premier APK qui tourne (2026-08-11)** (2 connections) — `CHANGELOG.md`
 - **Porte d'échange élargie : parcours, collection, Mega STE à 16 MHz (2026-11-10)** (2 connections) — `CHANGELOG.md`
 - **0.5.1 — Windows, et le vrai paquet Pi 400 (2026-08-10)** (1 connections) — `CHANGELOG.md`
 - **0.5.2 — la 0.5.1, mais réellement livrée (2026-08-10)** (1 connections) — `CHANGELOG.md`
@@ -23,28 +27,24 @@
 - **2026-11-15 — shforstv : flash de reprise STF** (1 connections) — `CHANGELOG.md`
 - **2026-11-15 — shforstv STE : réveil STOP/HBL** (1 connections) — `CHANGELOG.md`
 - **2026-11-16 — Fuzz côté invité : registres d'E/S, NAT et modem** (1 connections) — `CHANGELOG.md`
-- **2026-11-18 — Haute résolution sur moniteur couleur : trame noire** (1 connections) — `CHANGELOG.md`
 - **2026-11-18 — Icône : le logo de la page web** (1 connections) — `CHANGELOG.md`
 - **2026-11-18 — Plein écran : le retrait gauche standard sortait 4 px à gauche** (1 connections) — `CHANGELOG.md`
-- **2026-11-18 — Web : huit démos, chacune dans sa configuration** (1 connections) — `CHANGELOG.md`
-- **2026-11-18 — Web : save-states, TOS déposé, capture d'écran** (1 connections) — `CHANGELOG.md`
-- **2026-11-24 — CI Windows : migration vers UCRT64** (1 connections) — `CHANGELOG.md`
-- *... and 262 more nodes in this community*
+- *... and 268 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (7 shared connections)
-- [Community 101](Community_101.md) (5 shared connections)
-- [Community 91](Community_91.md) (5 shared connections)
-- [Community 88](Community_88.md) (4 shared connections)
+- [Community 291](Community_291.md) (6 shared connections)
+- [Community 101](Community_101.md) (6 shared connections)
+- [Community 25](Community_25.md) (5 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
 - [Community 68](Community_68.md) (4 shared connections)
-- [Community 449](Community_449.md) (4 shared connections)
-- [Community 39](Community_39.md) (4 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 430](Community_430.md) (4 shared connections)
+- [Community 95](Community_95.md) (4 shared connections)
+- [Community 61](Community_61.md) (3 shared connections)
+- [Community 455](Community_455.md) (3 shared connections)
+- [Community 508](Community_508.md) (3 shared connections)
 - [Community 218](Community_218.md) (3 shared connections)
-- [Community 152](Community_152.md) (3 shared connections)
-- [Community 131](Community_131.md) (3 shared connections)
-- [Community 396](Community_396.md) (3 shared connections)
-- [Community 42](Community_42.md) (3 shared connections)
 
 ## Source Files
 
@@ -52,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 399 (99%)
-- INFERRED: 3 (1%)
+- EXTRACTED: 403 (98%)
+- INFERRED: 7 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

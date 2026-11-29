@@ -1,6 +1,6 @@
 # Community 33
 
-> 43 nodes
+> 42 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **Moira::readRteFrame68020()** (5 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
 - **supportsFrameFormat()** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **Moira::execSccEa()** (4 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::execTrapv()** (4 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
 - **Moira::readRteFrame68010()** (4 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
 - **u32** (4 connections)
 - **.setSR()** (3 connections) — `extern/moira/Moira/Moira.h`
@@ -29,17 +28,17 @@
 - **Moira::execCinv()** (2 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
 - **Moira::execCpRestore()** (2 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
 - **Moira::execCpRestoreInvalid()** (2 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- *... and 18 more nodes in this community*
+- **Moira::execCpSave()** (2 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 112](Community_112.md) (7 shared connections)
-- [Community 16](Community_16.md) (3 shared connections)
-- [Community 57](Community_57.md) (2 shared connections)
+- [Community 112](Community_112.md) (6 shared connections)
+- [Community 16](Community_16.md) (4 shared connections)
+- [Community 57](Community_57.md) (3 shared connections)
 - [Community 64](Community_64.md) (2 shared connections)
 - [Community 113](Community_113.md) (1 shared connections)
 - [Community 281](Community_281.md) (1 shared connections)
-- [Community 253](Community_253.md) (1 shared connections)
 - [Community 155](Community_155.md) (1 shared connections)
 
 ## Source Files
@@ -50,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 88 (87%)
-- INFERRED: 13 (13%)
+- EXTRACTED: 88 (89%)
+- INFERRED: 11 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,10 +1,12 @@
 # Community 427
 
-> 13 nodes
+> 14 nodes
 
 ## Key Concepts
 
 - **BitmapExplorerState** (14 connections) — `src/gui/DebugWindows.cpp`
+- **vector** (1 connections)
+- **GlScreen** (1 connections)
 - **addr** (1 connections) — `src/gui/DebugWindows.cpp`
 - **argb** (1 connections) — `src/gui/DebugWindows.cpp`
 - **bytes** (1 connections) — `src/gui/DebugWindows.cpp`
@@ -16,12 +18,10 @@
 - **tex** (1 connections) — `src/gui/DebugWindows.cpp`
 - **valid** (1 connections) — `src/gui/DebugWindows.cpp`
 - **zoom** (1 connections) — `src/gui/DebugWindows.cpp`
-- **GlScreen** (1 connections)
 
 ## Relationships
 
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 224](Community_224.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 
 ## Source Files
 

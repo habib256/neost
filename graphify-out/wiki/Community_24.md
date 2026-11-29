@@ -1,63 +1,60 @@
 # Community 24
 
-> 47 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **Passes d'audit et chasses aux bugs** (18 connections) — `docs/IMPLEMENTED.md`
-- **.executeCommand()** (13 connections) — `src/io/Fdc.hpp`
-- **.nowCyc()** (13 connections) — `src/io/Fdc.hpp`
-- **.read8()** (12 connections) — `src/io/Fdc.hpp`
-- **.write8()** (12 connections) — `src/io/Fdc.hpp`
-- **.acsiDmaTransfer()** (12 connections) — `src/io/Fdc.hpp`
-- **.refreshDriveSide()** (11 connections) — `src/io/Fdc.hpp`
-- **.indexCheckUpdate()** (11 connections) — `src/io/Fdc.hpp`
-- **.cyclesPerRev()** (10 connections) — `src/io/Fdc.hpp`
-- **.fifoPush()** (10 connections) — `src/io/Fdc.hpp`
-- **.writeAcsi()** (10 connections) — `src/io/Fdc.hpp`
-- **.indexInit()** (9 connections) — `src/io/Fdc.hpp`
+- **.writeAcsi()** (16 connections) — `src/io/Fdc.hpp`
+- **Fdc::acsiDmaTransfer()** (16 connections) — `src/io/Fdc.cpp`
+- **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
+- **.dmaRead8()** (10 connections) — `src/core/Bus.hpp`
+- **.dmaWrite8()** (9 connections) — `src/core/Bus.hpp`
 - **.fdcSetIrq()** (9 connections) — `src/io/Fdc.hpp`
+- **.dataLen()** (9 connections) — `src/io/Acsi.hpp`
 - **dmaAddressMask()** (9 connections) — `src/io/Fdc.cpp`
-- **.updateTtDiskChange()** (7 connections) — `src/io/Fdc.hpp`
-- **.setIntrqLine()** (7 connections) — `src/io/Fdc.hpp`
-- **.fifoPull()** (7 connections) — `src/io/Fdc.hpp`
-- **.emitSound()** (7 connections) — `src/io/Fdc.hpp`
-- **.reset()** (6 connections) — `src/io/Fdc.hpp`
-- **.clearHdcIrq()** (6 connections) — `src/io/Fdc.hpp`
-- **.dmaResetFifo()** (6 connections) — `src/io/Fdc.hpp`
+- **.dmaFixtureTransfer()** (8 connections) — `src/io/Fdc.hpp`
+- **.megaSteCacheFlushIfEnabled()** (7 connections) — `src/core/Bus.hpp`
+- **Fdc::fifoPull()** (7 connections) — `src/io/Fdc.cpp`
+- **.billDmaCycles()** (6 connections) — `src/io/Fdc.hpp`
 - **.mediaCopyBytes()** (6 connections) — `src/io/Fdc.hpp`
-- **Refermés** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.fdcToBusCycles()** (5 connections) — `src/io/Fdc.hpp`
-- **.indexIncrease()** (5 connections) — `src/io/Fdc.hpp`
-- *... and 22 more nodes in this community*
+- **.clearHdcIrq()** (4 connections) — `src/io/Fdc.hpp`
+- **.writeDmaAddressByte()** (4 connections) — `src/io/Fdc.hpp`
+- **FDC WD1772 et DMA** (4 connections) — `docs/MAME_DIVERGENCES.md`
+- **.acsiDmaTransfer()** (3 connections) — `src/io/Fdc.hpp`
+- **.noteFifoFlush()** (3 connections) — `src/io/Fdc.hpp`
+- **.dmaError()** (3 connections) — `src/io/Acsi.hpp`
+- **Fdc::onAcsiIrq()** (3 connections) — `src/io/Fdc.cpp`
+- **dmaMaskAddressHigh()** (3 connections) — `src/io/Fdc.cpp`
+- **size_t** (3 connections)
+- **.onAcsiIrq()** (2 connections) — `src/io/Fdc.hpp`
 
 ## Relationships
 
-- [Community 95](Community_95.md) (44 shared connections)
-- [Community 12](Community_12.md) (37 shared connections)
-- [Community 170](Community_170.md) (21 shared connections)
-- [Community 173](Community_173.md) (8 shared connections)
-- [Community 419](Community_419.md) (3 shared connections)
-- [Community 88](Community_88.md) (3 shared connections)
-- [Community 397](Community_397.md) (2 shared connections)
-- [Community 396](Community_396.md) (2 shared connections)
-- [Community 218](Community_218.md) (2 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
+- [Community 12](Community_12.md) (17 shared connections)
+- [Community 95](Community_95.md) (13 shared connections)
+- [Community 122](Community_122.md) (7 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 103](Community_103.md) (6 shared connections)
+- [Community 138](Community_138.md) (5 shared connections)
+- [Community 170](Community_170.md) (4 shared connections)
+- [Community 548](Community_548.md) (4 shared connections)
+- [Community 131](Community_131.md) (3 shared connections)
+- [Community 207](Community_207.md) (2 shared connections)
+- [Community 399](Community_399.md) (2 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
 - `docs/MAME_DIVERGENCES.md`
+- `src/core/Bus.hpp`
+- `src/io/Acsi.hpp`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 97 (44%)
-- INFERRED: 123 (56%)
+- EXTRACTED: 57 (49%)
+- INFERRED: 60 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

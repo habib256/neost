@@ -4,10 +4,10 @@
 
 ## Key Concepts
 
-- **Registers** (26 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Registers** (27 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **Restart** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **StatusRegister** (14 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **PrefetchQueue** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **PrefetchQueue** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **u16** (4 connections)
 - **Moira::disassembleSR()** (2 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
 - **Moira::restoreRegisters()** (2 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
@@ -36,6 +36,7 @@
 - [Community 64](Community_64.md) (7 shared connections)
 - [Community 16](Community_16.md) (4 shared connections)
 - [Community 57](Community_57.md) (4 shared connections)
+- [Community 415](Community_415.md) (2 shared connections)
 - [Community 58](Community_58.md) (2 shared connections)
 - [Community 134](Community_134.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
@@ -50,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 63 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 63 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

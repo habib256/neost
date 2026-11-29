@@ -1,6 +1,6 @@
 # Fdc
 
-> God node · 214 connections · `src/io/Fdc.hpp`
+> God node · 263 connections · `src/io/Fdc.hpp`
 
 **Community:** [Community 12](Community_12.md)
 
@@ -35,35 +35,38 @@
 
 ### method
 - .loadImage() `EXTRACTED`
-- .updateReadTrack() `EXTRACTED`
-- .onFdcEvent() `EXTRACTED`
-- .updateReadSectors() `EXTRACTED`
-- .updateReadAddress() `EXTRACTED`
-- .updateWriteTrack() `EXTRACTED`
-- .restoreMedia() `EXTRACTED`
+- .write8() `EXTRACTED`
+- .read8() `EXTRACTED`
+- Fdc::updateReadTrack() `EXTRACTED`
+- Fdc::acsiDmaTransfer() `EXTRACTED`
+- .writeAcsi() `EXTRACTED`
+- Fdc::updateReadSectors() `EXTRACTED`
+- Fdc::updateReadAddress() `EXTRACTED`
+- Fdc::updateWriteTrack() `EXTRACTED`
+- Fdc::onFdcEvent() `EXTRACTED`
+- .restoreMediaPair() `EXTRACTED`
 - .nextSectorID() `EXTRACTED`
+- .mountedPath() `EXTRACTED`
 - .updateStr() `EXTRACTED`
-- .updateWriteSectors() `EXTRACTED`
-- .readTrackStx() `EXTRACTED`
+- Fdc::updateWriteSectors() `EXTRACTED`
 - .transferDelay() `EXTRACTED`
 - .executeCommand() `EXTRACTED`
 - .setMotorOn() `EXTRACTED`
 - .cmdComplete() `EXTRACTED`
-- .writeBack() `EXTRACTED`
 - .nowCyc() `EXTRACTED`
-- .mediaSelfTest() `EXTRACTED`
-- .read8() `EXTRACTED`
-- .write8() `EXTRACTED`
-- *…and 129 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 175 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
-- [vector](vector.md) `EXTRACTED`
 - Acsi `EXTRACTED`
+- Machine::installSchedulerCallbacks() `INFERRED`
 - string `EXTRACTED`
+- vector `EXTRACTED`
+- .Rig() `INFERRED`
 - function `EXTRACTED`
-- [Bus](Bus.md) `EXTRACTED`
+- .FdcRig() `INFERRED`
+- Bus `EXTRACTED`
 - YM2149 `EXTRACTED`
-- [Mfp](Mfp.md) `EXTRACTED`
+- Mfp `EXTRACTED`
 - Scheduler `EXTRACTED`
 
 ---

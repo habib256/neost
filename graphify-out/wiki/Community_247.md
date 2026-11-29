@@ -1,58 +1,62 @@
 # Community 247
 
-> 42 nodes
+> 154 nodes
 
 ## Key Concepts
 
-- **run_libretro.py** (60 connections) — `tools/run_libretro.py`
-- **core()** (41 connections) — `tools/run_libretro.py`
-- **case_touch_pointer()** (4 connections) — `tools/run_libretro.py`
-- **case_boot_ntsc()** (3 connections) — `tools/run_libretro.py`
-- **case_boot_pal()** (3 connections) — `tools/run_libretro.py`
-- **case_drive_sound()** (3 connections) — `tools/run_libretro.py`
-- **case_floppy_private_copy()** (3 connections) — `tools/run_libretro.py`
-- **case_framing()** (3 connections) — `tools/run_libretro.py`
-- **case_gzip()** (3 connections) — `tools/run_libretro.py`
-- **case_mono()** (3 connections) — `tools/run_libretro.py`
-- **case_options_french()** (3 connections) — `tools/run_libretro.py`
-- **case_playlist()** (3 connections) — `tools/run_libretro.py`
-- **case_program()** (3 connections) — `tools/run_libretro.py`
-- **case_runahead_hidden()** (3 connections) — `tools/run_libretro.py`
-- **case_sevenzip_disk()** (3 connections) — `tools/run_libretro.py`
-- **case_sibling_disks()** (3 connections) — `tools/run_libretro.py`
-- **case_ste_name()** (3 connections) — `tools/run_libretro.py`
-- **case_zip_disks()** (3 connections) — `tools/run_libretro.py`
-- **case_zip_program()** (3 connections) — `tools/run_libretro.py`
-- **main()** (3 connections) — `tools/run_libretro.py`
-- **sandbox()** (2 connections) — `tools/run_libretro.py`
-- **_worker()** (2 connections) — `tools/run_libretro.py`
-- **white()** (1 connections) — `tools/run_libretro.py`
-- **Sans contenu : EmuTOS PAL choisi, 50 Hz annoncés d'emblée, aucune réannonce.** (1 connections) — `tools/run_libretro.py`
-- **TOS US choisi par l'option : 60 Hz annoncés d'emblée, sans réinitialisation. Le…** (1 connections) — `tools/run_libretro.py`
-- *... and 17 more nodes in this community*
+- **run_libretro.py** (67 connections) — `tools/run_libretro.py`
+- **core()** (46 connections) — `tools/run_libretro.py`
+- **write_prg()** (24 connections) — `tools/run_libretro.py`
+- **compare_screenshot.py** (22 connections) — `tools/compare_screenshot.py`
+- **run_tt_boot.py** (19 connections) — `tools/run_tt_boot.py`
+- **libretro_netplay.py** (14 connections) — `tools/libretro_netplay.py`
+- **run_falcon_boot.py** (14 connections) — `tools/run_falcon_boot.py`
+- **write_floppy()** (12 connections) — `tools/run_libretro.py`
+- **main()** (9 connections) — `tools/run_tt_boot.py`
+- **_load_image()** (8 connections) — `tools/compare_screenshot.py`
+- **_read_ppm()** (8 connections) — `tools/compare_screenshot.py`
+- **main()** (8 connections) — `tools/libretro_netplay.py`
+- **fat12_volume()** (8 connections) — `tools/run_libretro.py`
+- **compare()** (7 connections) — `tools/compare_screenshot.py`
+- **main()** (7 connections) — `tools/run_falcon_boot.py`
+- **case_hard_disk_state()** (7 connections) — `tools/run_libretro.py`
+- **check_emutos()** (7 connections) — `tools/run_tt_boot.py`
+- **write_hard_disk()** (6 connections) — `tools/run_libretro.py`
+- **parse_p6()** (5 connections) — `tools/check_ppm_nonuniform.py`
+- **_align_buffer()** (5 connections) — `tools/compare_screenshot.py`
+- **main()** (5 connections) — `tools/compare_screenshot.py`
+- **play()** (5 connections) — `tools/libretro_netplay.py`
+- **case_autorun()** (5 connections) — `tools/run_libretro.py`
+- **case_hard_disk()** (5 connections) — `tools/run_libretro.py`
+- **case_media_namesakes()** (5 connections) — `tools/run_libretro.py`
+- *... and 129 more nodes in this community*
 
 ## Relationships
 
-- [Community 321](Community_321.md) (21 shared connections)
-- [Community 18](Community_18.md) (10 shared connections)
-- [Community 369](Community_369.md) (8 shared connections)
-- [Community 393](Community_393.md) (8 shared connections)
-- [Community 545](Community_545.md) (5 shared connections)
-- [Community 618](Community_618.md) (2 shared connections)
-- [Community 200](Community_200.md) (2 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
+- [Community 18](Community_18.md) (26 shared connections)
+- [Community 200](Community_200.md) (9 shared connections)
+- [Community 30](Community_30.md) (9 shared connections)
+- [Community 26](Community_26.md) (9 shared connections)
+- [Community 151](Community_151.md) (7 shared connections)
+- [Community 100](Community_100.md) (6 shared connections)
+- [Community 301](Community_301.md) (3 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 218](Community_218.md) (1 shared connections)
 
 ## Source Files
 
+- `tools/check_ppm_nonuniform.py`
+- `tools/compare_screenshot.py`
+- `tools/libretro_frontend.py`
+- `tools/libretro_netplay.py`
+- `tools/run_falcon_boot.py`
 - `tools/run_libretro.py`
+- `tools/run_tt_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 119 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 340 (99%)
+- INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

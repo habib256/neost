@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include <cctype>
+#include <charconv>
 #include <cstdio>
 #include <cstring>
 #include <fstream>
@@ -28,7 +29,7 @@ void SymbolTable::finalize() {
     for (const auto& s : syms_) byName_.emplace(lower(s.name), s.addr);   // 1er gagne
 }
 
-bool SymbolTable::load(const std::string& path, uint32_t baseOffset) {
+bool SymbolTable::load(const std::string& path, uint32_t baseOffset, uint32_t addressMask) {
     std::ifstream f(path, std::ios::binary);
     if (!f) return false;
     // ⚠ On ne vide PAS ici : un parsing qui échoue détruirait une table valide sans que
@@ -40,6 +41,7 @@ bool SymbolTable::load(const std::string& path, uint32_t baseOffset) {
     f.close();
     // $601A = branche courte de tête d'un exécutable TOS → symboles DRI/GST embarqués.
     SymbolTable tmp;
+    tmp.addressMask_ = addressMask;
     const bool ok = (magic[0] == 0x60 && magic[1] == 0x1A)
                   ? tmp.loadTosProgram(path, baseOffset)
                   : tmp.loadSymText(path);
@@ -68,10 +70,11 @@ bool SymbolTable::loadSymText(const std::string& path) {
         if (tok.size() < 2) continue;                 // besoin adresse + nom
         const char* as = tok[0].c_str();
         if (as[0] == '0' && (as[1] == 'x' || as[1] == 'X')) as += 2;
-        char* end = nullptr;
-        const unsigned long v = std::strtoul(as, &end, 16);
-        if (end == as) continue;                      // 1er token pas hexadécimal → saute
-        syms_.push_back({ tok.back(), uint32_t(v) & 0xFFFFFFu });
+        const char* end = tok[0].data() + tok[0].size();
+        uint32_t v;
+        const auto parsed = std::from_chars(as, end, v, 16);
+        if (parsed.ec != std::errc{} || parsed.ptr != end) continue;
+        syms_.push_back({ tok.back(), v & addressMask_ });
         ++added;
     }
     finalize();
@@ -102,10 +105,10 @@ bool SymbolTable::loadTosProgram(const std::string& path, uint32_t base) {
     const uint32_t textSize = be32(&hdr[2]);
     const uint32_t dataSize = be32(&hdr[6]);
     const uint32_t symSize  = be32(&hdr[14]);
-    if (symSize == 0) return true;                    // pas de symboles : succès « à vide »
-
     const uint64_t symStart = uint64_t(28) + textSize + dataSize;
     if (symStart + symSize > uint64_t(sz)) return false;   // en-tête incohérent
+    if (symSize == 0) return true;                    // pas de symboles : succès « à vide »
+    if (symSize % 14 != 0) return false;
     // Plafond de bon sens : 14 octets par symbole, donc 64 Mo ≈ 4,8 millions de symboles.
     // Au-delà, l'en-tête est fantaisiste — on refuse plutôt que d'allouer sur sa parole.
     static constexpr uint32_t kMaxSymTable = 64u * 1024u * 1024u;
@@ -116,6 +119,25 @@ bool SymbolTable::loadTosProgram(const std::string& path, uint32_t base) {
     f.read(reinterpret_cast<char*>(sym_.data()), static_cast<std::streamsize>(symSize));
     if (static_cast<uint64_t>(f.gcount()) != symSize) return false;   // lecture courte
     const uint8_t* const symBase = sym_.data();
+
+    // vlink écrit DATA/BSS relativement à leur section, Devpac et vlink
+    // -tos-textbased les rapportent à TEXT. Le format ne distingue pas les deux.
+    // Une valeur en amont de sa section révèle la première convention pour toute
+    // la table. Pour une table ambiguë, conserver la convention historique TEXT.
+    constexpr uint16_t sectionMask = 0x0F00, data = 0x0400, bss = 0x0100, text = 0x0200;
+    const uint64_t bssStart = uint64_t(textSize) + dataSize;
+    bool sectionRelative = false;
+    for (uint32_t off = 0; off < symSize; off += 14) {
+        const uint16_t type = be16(symBase + off + 8);
+        const uint32_t val = be32(symBase + off + 10);
+        const uint16_t section = type & sectionMask;
+        if ((section == data && val < textSize) || (section == bss && val < bssStart))
+            sectionRelative = true;
+        if ((type & 0x0048) == 0x0048) {
+            off += 14;
+            if (off == symSize) return false;
+        }
+    }
 
     size_t added = 0;
     for (uint32_t off = 0; off + 14 <= symSize; off += 14) {
@@ -128,7 +150,7 @@ bool SymbolTable::loadTosProgram(const std::string& path, uint32_t base) {
         for (int i = 7; i >= 0 && (name[i] == ' ' || name[i] == '\0'); --i) name[i] = '\0';
         std::string sym(name);
         // Nom étendu GST : l'entrée suivante (14 o) donne 14 caractères de plus.
-        if ((type & 0x0048) == 0x0048 && off + 28 <= symSize) {
+        if ((type & 0x0048) == 0x0048) {
             const uint8_t* n2 = symBase + off + 14;
             char ext[15] = {0};
             std::memcpy(ext, n2, 14);
@@ -137,7 +159,17 @@ bool SymbolTable::loadTosProgram(const std::string& path, uint32_t base) {
             off += 14;                                // consomme l'entrée de continuation
         }
         if (sym.empty()) continue;
-        syms_.push_back({ sym, (val + base) & 0xFFFFFFu });
+        uint32_t addr = val;
+        switch (type & sectionMask) {
+        case text: addr += base; break;
+        case data: addr += base + (sectionRelative ? textSize : 0); break;
+        case bss:  addr += base + (sectionRelative ? uint32_t(bssStart) : 0); break;
+        case 0:
+            if (!(type & 0x4000)) continue;            // registre ou entrée sans adresse
+            break;                                     // valeur absolue (EQU)
+        default: continue;                             // externe ou type inconnu
+        }
+        syms_.push_back({ std::move(sym), addr & addressMask_ });
         ++added;
     }
     finalize();
@@ -153,7 +185,7 @@ bool SymbolTable::lookup(const std::string& name, uint32_t& outAddr) const {
 
 std::string SymbolTable::nameFor(uint32_t addr, uint32_t* outOffset) const {
     if (syms_.empty()) return {};
-    addr &= 0xFFFFFFu;
+    addr &= addressMask_;
     // Dernier symbole d'adresse ≤ addr (syms_ trié par adresse).
     auto it = std::upper_bound(syms_.begin(), syms_.end(), addr,
                                [](uint32_t a, const Sym& s) { return a < s.addr; });

@@ -37,6 +37,14 @@ public:
     // sur sched.now() + le delta intra-quantum du CPU (cf. Cpu68k::cyclesRunInQuantum)
     // pour un cycle exact même au milieu d'une lecture MMIO.
     void setClock(std::function<int64_t()> now) { now_ = std::move(now); }
+    // Le Dallas du Falcon partage la date de session. Son décompte est
+    // indépendant de TIMER EN et de la retenue du Ricoh du profil Mega.
+    void setFalconCalendar(bool active) {
+        if (active != falconCalendar_) {
+            catchUp();  // attribuer les secondes déjà écoulées à l'ancien profil
+            falconCalendar_ = active;
+        }
+    }
     // Changement de profil : terminer le décompte de l'ancien pilote du
     // calendrier, puis dater le prochain top dans le repère du nouveau.
     void rebaseClock(int64_t newCycle) {
@@ -92,6 +100,7 @@ private:
     // vidéo courante (trame × Hz). Config dérivée → hors save-state.
     int64_t secondCycles_ = neost::pacing::cpuHzInt();
     bool    timerCarry_ = false; // carry sous-seconde retenu pendant TIMER EN=0
+    bool    falconCalendar_ = false; // dérivé du profil de la machine, hors état
     bool    primed_    = false;  // baseCycle_ calé sur le 1er accès (évite un rattrapage géant au boot)
 
     // 13 chiffres BCD : sec.u sec.t min.u min.t h.u h.t weekday j.u j.t mois.u mois.t an.u an.t

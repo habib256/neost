@@ -102,9 +102,8 @@ void drawFloppyPage(const std::string& disksDir,
                 } else if (!archiveCache.empty() && neost::archive::isFloppyArchiveName(e.path().string())) {
                     // Archive : ses disquettes une fois extraites (« Jeu.zip > DISK2.ST »,
                     // chacune montable dans l'un ou l'autre lecteur), sinon l'archive
-                    // elle-même, que le montage extrait. Aucune n'est ouverte ici : le
-                    // dossier d'extraction se déduit du nom et de la taille.
-                    const std::string dir = neost::archive::unpackDirFor(e.path().string(), archiveCache);
+                    // elle-même, que le montage extrait.
+                    const std::string dir = neost::archive::cachedUnpackDir(e.path().string(), archiveCache);
                     const std::vector<std::string> disks = neost::archive::unpackedFloppies(dir);
                     for (const std::string& d : disks)
                         add(d, rel + " > " + fs::path(d).lexically_relative(dir).generic_string());

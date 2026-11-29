@@ -165,7 +165,7 @@ void Bus::peripheralReset() {
     if (fdc)     fdc->reset(/*cold=*/false);   // FDC_Reset(false)
 }
 
-bool Bus::loadTos(const std::string& path) {
+bool Bus::loadTos(const std::string& path, MachineType targetMachine) {
     std::ifstream f(path, std::ios::binary | std::ios::ate);
     if (!f) {
         neost::log::err("[Bus] TOS not found: %s\n", path.c_str());
@@ -189,17 +189,17 @@ bool Bus::loadTos(const std::string& path) {
 
     const uint16_t ver = tosHeaderVersion(img.data(), img.size());
     if (const char* target = tosUnsupportedMachine(ver, tosHeaderIsEmuTos(img.data(), img.size()),
-                                                   img.size(), machine)) {
-        neost::log::err("[Bus] TOS %X.%02X requires %s hardware, current profile is %s: %s\n",
-                        ver >> 8, ver & 0xFF, target, machineName(machine), path.c_str());
+                                                   img.size(), targetMachine)) {
+        neost::log::err("[Bus] TOS %X.%02X requires %s hardware, selected profile is %s: %s\n",
+                        ver >> 8, ver & 0xFF, target, machineName(targetMachine), path.c_str());
         return false;
     }
 
     bool baseFromHeader = false;
     const uint32_t base = tosImageBase(img.data(), img.size(), &baseFromHeader);
-    if (machineHas68030(machine) &&
+    if (machineHas68030(targetMachine) &&
         (!baseFromHeader || base != stmap::ROM_E00000 || img.size() != 512u * 1024u)) {
-        neost::log::err("[Bus] %s requires a 512 KB TOS image linked at $E00000: %s\n", machineName(machine), path.c_str());
+        neost::log::err("[Bus] %s requires a 512 KB TOS image linked at $E00000: %s\n", machineName(targetMachine), path.c_str());
         return false;
     }
     rom = std::move(img);

@@ -4,32 +4,34 @@
 
 ## Key Concepts
 
-- **opendst_memdiff.py** (9 connections) — `tools/opendst_memdiff.py`
-- **main()** (7 connections) — `tools/opendst_memdiff.py`
-- **Server** (6 connections) — `tools/opendst_memdiff.py`
-- **runs()** (3 connections) — `tools/opendst_memdiff.py`
-- **.cmd()** (3 connections) — `tools/opendst_memdiff.py`
-- **.dump()** (3 connections) — `tools/opendst_memdiff.py`
-- **parse_hex()** (2 connections) — `tools/opendst_memdiff.py`
-- **read_word()** (2 connections) — `tools/opendst_memdiff.py`
-- **.close()** (2 connections) — `tools/opendst_memdiff.py`
-- **.__init__()** (1 connections) — `tools/opendst_memdiff.py`
-- **Image mémoire [start, start+length) par tranches de 4 Ko.** (1 connections) — `tools/opendst_memdiff.py`
-- **Adresses triées → plages contiguës [(début, fin)].** (1 connections) — `tools/opendst_memdiff.py`
+- **isize** (13 connections)
+- **.guardNr()** (9 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **.dumpLogBuffer()** (7 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **.disassembleRange()** (7 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **.isDisabled()** (5 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **.disassembleRecorded()** (5 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **.isEnabled()** (4 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **.ignore()** (4 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **.loggedInstructions()** (4 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **string** (4 connections)
+- **ostream** (2 connections)
+- **pair** (1 connections)
 
 ## Relationships
 
-- [Community 18](Community_18.md) (4 shared connections)
-- [Community 3](Community_3.md) (2 shared connections)
+- [Community 121](Community_121.md) (13 shared connections)
+- [Community 133](Community_133.md) (8 shared connections)
+- [Community 134](Community_134.md) (5 shared connections)
+- [Community 302](Community_302.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/opendst_memdiff.py`
+- `extern/moira/Moira/MoiraDebugger.h`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 40 (87%)
+- INFERRED: 6 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

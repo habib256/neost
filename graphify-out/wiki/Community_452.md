@@ -1,78 +1,78 @@
 # Community 452
 
-> 125 nodes
+> 186 nodes
 
 ## Key Concepts
 
-- **vector** (444 connections) — `src/core/Cpu68k.hpp`
-- **cstdio** (229 connections)
-- **cstring** (64 connections)
-- **Machine.hpp** (62 connections) — `src/core/Machine.hpp`
-- **Pacing.hpp** (55 connections) — `src/core/Pacing.hpp`
-- **Scc.hpp** (45 connections) — `src/io/Scc.hpp`
+- **vector** (327 connections) — `src/core/Cpu68k.hpp`
+- **cstdio** (230 connections)
+- **algorithm** (105 connections)
+- **Mfp.hpp** (103 connections) — `src/io/Mfp.hpp`
+- **Bus.hpp** (92 connections) — `src/core/Bus.hpp`
+- **filesystem** (63 connections)
+- **Scheduler.hpp** (51 connections) — `src/core/Scheduler.hpp`
+- **Fdc.hpp** (48 connections) — `src/io/Fdc.hpp`
+- **YM2149.hpp** (45 connections) — `src/core/YM2149.hpp`
+- **StateArchive.hpp** (44 connections) — `src/core/StateArchive.hpp`
+- **fstream** (37 connections)
+- **Cpu68k.hpp** (34 connections) — `src/core/Cpu68k.hpp`
 - **Ikbd.hpp** (31 connections) — `src/io/Ikbd.hpp`
-- **memory** (27 connections)
+- **ipf_image_logic.cpp** (26 connections) — `tests/ipf_image_logic.cpp`
+- **functional** (26 connections)
+- **TtScsi.cpp** (23 connections) — `src/io/TtScsi.cpp`
+- **stx_absent_track_logic.cpp** (23 connections) — `tests/stx_absent_track_logic.cpp`
+- **Shifter.hpp** (22 connections) — `src/core/Shifter.hpp`
+- **stx_raw_track_overlay_logic.cpp** (22 connections) — `tests/stx_raw_track_overlay_logic.cpp`
 - **MidiAcia.hpp** (21 connections) — `src/io/MidiAcia.hpp`
-- **Acsi.hpp** (15 connections) — `src/io/Acsi.hpp`
-- **utility** (14 connections)
-- **KeyboardWindow.cpp** (13 connections) — `src/gui/KeyboardWindow.cpp`
-- **acsi_capacity_limit_logic.cpp** (12 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **acsi_large_bounds_logic.cpp** (12 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **ikbd_monitor_logic.cpp** (12 connections) — `tests/ikbd_monitor_logic.cpp`
-- **gemdos_snapshot_logic.cpp** (10 connections) — `tests/gemdos_snapshot_logic.cpp`
-- **ikbd_response_logic.cpp** (10 connections) — `tests/ikbd_response_logic.cpp`
-- **ikbd_sci_framing_logic.cpp** (10 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **Isp1160.hpp** (9 connections) — `src/io/Isp1160.hpp`
-- **ikbd_output_capacity_logic.cpp** (9 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **machine_fdc_media_vbl_logic.cpp** (9 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **machine_timer_b_aer_logic.cpp** (9 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **rtc_long_phase_logic.cpp** (9 connections) — `tests/rtc_long_phase_logic.cpp`
-- **selftest_scc.cpp** (9 connections) — `tests/selftest_scc.cpp`
-- **moira_bare_bench.cpp** (9 connections) — `tools/moira_bare_bench.cpp`
-- *... and 100 more nodes in this community*
+- **stx_read_address_crc_logic.cpp** (21 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **DmaSound.hpp** (18 connections) — `src/core/DmaSound.hpp`
+- **GemdosHd.hpp** (18 connections) — `src/io/GemdosHd.hpp`
+- **stx_sector_dam_logic.cpp** (18 connections) — `tests/stx_sector_dam_logic.cpp`
+- **Blitter.hpp** (17 connections) — `src/core/Blitter.hpp`
+- *... and 161 more nodes in this community*
 
 ## Relationships
 
-- [Community 102](Community_102.md) (206 shared connections)
-- [Community 4](Community_4.md) (112 shared connections)
-- [Community 41](Community_41.md) (78 shared connections)
-- [Community 253](Community_253.md) (24 shared connections)
-- [Community 172](Community_172.md) (20 shared connections)
-- [Community 23](Community_23.md) (18 shared connections)
-- [Community 31](Community_31.md) (16 shared connections)
-- [Community 213](Community_213.md) (14 shared connections)
-- [Community 95](Community_95.md) (13 shared connections)
-- [Community 171](Community_171.md) (12 shared connections)
-- [Community 145](Community_145.md) (12 shared connections)
-- [Community 220](Community_220.md) (11 shared connections)
+- [Community 4](Community_4.md) (213 shared connections)
+- [Community 41](Community_41.md) (100 shared connections)
+- [Community 23](Community_23.md) (33 shared connections)
+- [Community 172](Community_172.md) (29 shared connections)
+- [Community 253](Community_253.md) (19 shared connections)
+- [Community 31](Community_31.md) (18 shared connections)
+- [Community 207](Community_207.md) (18 shared connections)
+- [Community 70](Community_70.md) (18 shared connections)
+- [Community 14](Community_14.md) (15 shared connections)
+- [Community 122](Community_122.md) (14 shared connections)
+- [Community 145](Community_145.md) (13 shared connections)
+- [Community 466](Community_466.md) (13 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiZones.hpp`
+- `docs/IMPLEMENTED.md`
+- `src/core/AudioMix.cpp`
+- `src/core/Blitter.hpp`
+- `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
-- `src/core/Machine.hpp`
-- `src/core/MmuGlue.hpp`
-- `src/core/Pacing.hpp`
+- `src/core/DmaSound.hpp`
+- `src/core/Scheduler.hpp`
+- `src/core/Shifter.hpp`
 - `src/core/StateArchive.hpp`
-- `src/gui/App.hpp`
-- `src/gui/KeyboardWindow.cpp`
+- `src/core/YM2149.hpp`
 - `src/io/Acsi.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Fpu.hpp`
+- `src/io/GemdosHd.hpp`
 - `src/io/Ikbd.hpp`
 - `src/io/Isp1160.hpp`
+- `src/io/Mfp.hpp`
 - `src/io/MidiAcia.hpp`
 - `src/io/Ne2000.hpp`
-- `src/io/Scc.hpp`
-- `src/io/UsbDevice.hpp`
-- `tests/acsi_capacity_limit_logic.cpp`
-- `tests/acsi_large_bounds_logic.cpp`
-- `tests/acsi_partitions_logic.cpp`
-- `tests/desktop_mouse_logic.cpp`
-- `tests/dmasound_mmio_state_logic.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1329 (99%)
-- INFERRED: 8 (1%)
+- EXTRACTED: 1831 (99%)
+- INFERRED: 23 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

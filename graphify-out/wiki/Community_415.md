@@ -1,35 +1,40 @@
 # Community 415
 
-> 12 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **check_hog_park.py** (10 connections) — `tools/check_hog_park.py`
-- **hog_prg()** (8 connections) — `tools/check_hog_park.py`
-- **main()** (7 connections) — `tools/check_hog_park.py`
-- **run()** (5 connections) — `tools/check_hog_park.py`
-- **hashes()** (2 connections) — `tools/check_hog_park.py`
-- **Path** (2 connections)
-- **mvb()** (1 connections) — `tools/check_hog_park.py`
-- **mvl()** (1 connections) — `tools/check_hog_park.py`
-- **mvw()** (1 connections) — `tools/check_hog_park.py`
-- **check()** (1 connections) — `tools/check_hog_park.py`
-- **CompletedProcess** (1 connections)
-- **PRG superviseur : blit HOG xcount×ycount mots, puis compteur en $600.** (1 connections) — `tools/check_hog_park.py`
+- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
+- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
+- **fixBools()** (3 connections) — `src/core/StateArchive.hpp`
+- **tag** (1 connections) — `src/core/Bus.hpp`
+- **valid** (1 connections) — `src/core/Bus.hpp`
+- **value** (1 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 18](Community_18.md) (7 shared connections)
-- [Community 3](Community_3.md) (3 shared connections)
+- [Community 281](Community_281.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 122](Community_122.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
+- [Community 53](Community_53.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 106](Community_106.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_hog_park.py`
+- `CHANGELOG.md`
+- `src/core/Bus.hpp`
+- `src/core/StateArchive.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (35%)
+- INFERRED: 11 (65%)
 - AMBIGUOUS: 0 (0%)
 
 ---

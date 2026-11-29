@@ -37,22 +37,22 @@
 - .raiseAt() `EXTRACTED`
 - .gpipSetLine() `EXTRACTED`
 - .writeTimerCtrl() `EXTRACTED`
-- .scheduleTimerAt() `EXTRACTED`
 - .gpipInput() `EXTRACTED`
 - .timerCtrl() `EXTRACTED`
+- .read8() `EXTRACTED`
 - .advanceSerialTx() `EXTRACTED`
-- .readTimerData() `EXTRACTED`
-- .storeStoppedCounter() `EXTRACTED`
+- .scheduleTimerAt() `EXTRACTED`
 - .updatePulseGate() `EXTRACTED`
+- .readTimerData() `EXTRACTED`
 - .timerPeriodSubCycles() `EXTRACTED`
 - .timerPulseMode() `EXTRACTED`
+- .storeStoppedCounter() `EXTRACTED`
 - .timerA_setLineInput() `EXTRACTED`
-- .read8() `EXTRACTED`
 - .gpipEdges() `EXTRACTED`
 - .timerSource() `EXTRACTED`
 - .setTbiLine() `EXTRACTED`
-- .startSerialTx() `EXTRACTED`
-- .updateTbiTracking() `EXTRACTED`
+- .reset() `EXTRACTED`
+- .updateTimers() `EXTRACTED`
 - *…and 82 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references

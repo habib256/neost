@@ -16,7 +16,9 @@ from pathlib import Path
 
 
 def parse_p6(data: bytes) -> tuple[int, int, bytes]:
-    """(largeur, hauteur, pixels) d'un PPM P6 à maxval <= 255, commentaires « # » tolérés."""
+    """Décode une image P6 à composantes d'un octet et ramène les couleurs à 0…255."""
+    if data[:2] != b"P6" or not data[2:3].isspace():
+        raise ValueError("PPM P6 attendu")
     fields, pos = [], 2
     while len(fields) < 3:
         while pos < len(data) and data[pos:pos + 1].isspace():
@@ -32,9 +34,23 @@ def parse_p6(data: bytes) -> tuple[int, int, bytes]:
         fields.append(int(data[pos:end]))
         pos = end
     width, height, maxval = fields
-    if maxval > 255:
-        raise ValueError(f"maxval {maxval} (16 bits) non géré")
-    return width, height, data[pos + 1:]                # un seul blanc avant les pixels
+    if not 1 <= maxval <= 255 or not data[pos:pos + 1].isspace():
+        raise ValueError(f"maxval P6 invalide ou non géré ({maxval})")
+    size = 3 * width * height
+    # Garder un premier pixel qui vaudrait 10 ou 32. Certains outils écrivent
+    # l'en-tête avec CRLF : si le raster tient après, consommer la ligne entière.
+    start = pos + 1
+    if data[pos:pos + 2] == b"\r\n" and len(data) >= start + 1 + size:
+        start += 1
+    body = data[start:start + size]
+    if not size or len(body) != size:
+        raise ValueError(f"raster tronqué ou vide ({len(body)} octets pour {width}x{height})")
+    if maxval < 255:
+        if max(body) > maxval:
+            raise ValueError(f"composante supérieure au maxval {maxval}")
+        scale = bytes((v * 255 + maxval // 2) // maxval for v in range(maxval + 1))
+        body = body.translate(scale.ljust(256, b"\0"))
+    return width, height, body
 
 
 def main() -> int:
@@ -46,18 +62,11 @@ def main() -> int:
         print(f"ERREUR : {path} absent", file=sys.stderr)
         return 1
     data = path.read_bytes()
-    if not data.startswith(b"P6"):
-        print(f"ERREUR : {path} n'est pas un PPM binaire (P6)", file=sys.stderr)
-        return 1
     try:
         width, height, body = parse_p6(data)
     except ValueError as e:
-        print(f"ERREUR : {path} : en-tête PPM illisible ({e})", file=sys.stderr)
+        print(f"ERREUR : {path} : {e}", file=sys.stderr)
         return 1
-    if width * height == 0 or len(body) < 3 * width * height:
-        print(f"ERREUR : {path} tronqué ({len(body)} octets pour {width}x{height})", file=sys.stderr)
-        return 1
-    body = body[:3 * width * height]
     # Des COULEURS distinctes, pas des octets : un écran uni #006000 a deux valeurs d'octet
     # (0x00 et 0x60) mais une seule couleur.
     first = body[:3]

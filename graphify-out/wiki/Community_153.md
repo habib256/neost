@@ -1,6 +1,6 @@
 # Community 153
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
@@ -10,15 +10,14 @@
 - **crc32Bytewise()** (3 connections) — `src/util/Crc32.cpp`
 - **size_t** (3 connections)
 - **Tables** (2 connections) — `src/util/Crc32.cpp`
-- **arm_acle** (2 connections)
 - **crc32Hardware()** (1 connections) — `src/util/Crc32.cpp`
 - **t** (1 connections) — `src/util/Crc32.cpp`
 
 ## Relationships
 
+- [Community 145](Community_145.md) (1 shared connections)
+- [Community 119](Community_119.md) (1 shared connections)
 - [Community 4](Community_4.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
 
 ## Source Files
 
@@ -26,7 +25,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

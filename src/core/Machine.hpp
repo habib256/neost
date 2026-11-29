@@ -55,7 +55,7 @@ public:
                      MachineType machine = MachineType::Ste);
     ~Machine() {
         abortParked_();   // déroule une instruction garée tant que tout est vivant
-        if (printerFile_) std::fclose(printerFile_);
+        closePrinterFile();
     }
 
     MachineType machineType() const { return machineType_; }
@@ -132,13 +132,10 @@ public:
     }
     // Imprimante Centronics : capture les octets du port parallèle (PSG port B, émis sur
     // FRONT de strobe) dans un fichier hôte (ajout binaire). Chemin vide = désactive.
-    // Active aussi le handshake BUSY (GPIP0) à la Hatari (cf. ctor). Renvoie false si l'ouverture échoue.
-    bool setPrinterFile(const std::string& path) {
-        if (printerFile_) { std::fclose(printerFile_); printerFile_ = nullptr; }
-        if (path.empty()) return true;
-        printerFile_ = std::fopen(path.c_str(), "ab");
-        return printerFile_ != nullptr;
-    }
+    // Active aussi le handshake BUSY (GPIP0) à la Hatari (cf. ctor). Un refus
+    // d'ouverture conserve la capture courante. La fermeture vérifie les écritures.
+    bool setPrinterFile(const std::string& path);
+    bool closePrinterFile();
     // À chaud : LMC1992 préservé. Mega STE : $FF8E21 → 0 (8 MHz, cache invalidé,
     // port de Hatari MegaSTE_CPU_Cache_Reset) + FPU au repos. Couverture calquée
     // sur Hatari reset.c : Video_Reset, FDC_Reset, Blitter_Reset (annule un blit
@@ -227,6 +224,7 @@ public:
         abortParked_();
         ramBytes = machineRamBytes(machine, ramBytes);
         bus.ram.assign(ramBytes, 0);
+        rtc.setFalconCalendar(machine == MachineType::Falcon);
         if ((machineType_ == MachineType::Tt) != (machine == MachineType::Tt))
             rtc.rebaseClock(machine == MachineType::Tt ? 0 : sched.liveNow());
         if (machineType_ == MachineType::Tt) {
@@ -366,9 +364,8 @@ public:
     //     CRC), puis les deux lecteurs (Fdc::writeMedia) et un CRC-32 de cette partie.
     //     Des octets AU-DELÀ de la longueur totale sont ignorés à la reprise : un
     //     frontend à taille d'état fixe (libretro) complète par des zéros.
-    //   · Reprise : l'en-tête de l'état est validé AVANT de toucher aux lecteurs, puis
-    //     les disquettes sont remontées (fichier hôte réécrit là où il diffère, comme le
-    //     retour arrière), puis l'état est chargé.
+    //   · Reprise : validation de l’en-tête, préparation des deux disquettes, puis
+    //     chargement du corps. Les médias et leurs fichiers sont rétablis après acceptation.
     //   · Hors du blob, comme dans le .state : le contenu des disques durs (GEMDOS, ACSI,
     //     UltraSatan, USB) et les écritures d'une image STX (fichier .wd1772).
     //   · Taille constante tant que les médias ne changent pas, SAUF avec un disque dur

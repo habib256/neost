@@ -4,33 +4,32 @@
 
 ## Key Concepts
 
-- **run_server_equiv.py** (13 connections) — `tools/run_server_equiv.py`
-- **main()** (6 connections) — `tools/run_server_equiv.py`
-- **EmulatorFailed** (5 connections) — `tools/run_server_equiv.py`
-- **run_bin()** (5 connections) — `tools/run_server_equiv.py`
-- **run_cli()** (5 connections) — `tools/run_server_equiv.py`
-- **run_server()** (4 connections) — `tools/run_server_equiv.py`
-- **check()** (2 connections) — `tools/run_server_equiv.py`
-- **md5()** (2 connections) — `tools/run_server_equiv.py`
-- **Exception** (1 connections)
-- **Session serveur : rend la liste des réponses.** (1 connections) — `tools/run_server_equiv.py`
-- **Le binaire est sorti ≠ 0 : le message du binaire DOIT remonter, sinon le…** (1 connections) — `tools/run_server_equiv.py`
-- **Boucle --frames : la référence.** (1 connections) — `tools/run_server_equiv.py`
+- **opendst_memdiff.py** (9 connections) — `tools/opendst_memdiff.py`
+- **main()** (7 connections) — `tools/opendst_memdiff.py`
+- **Server** (6 connections) — `tools/opendst_memdiff.py`
+- **runs()** (3 connections) — `tools/opendst_memdiff.py`
+- **.cmd()** (3 connections) — `tools/opendst_memdiff.py`
+- **.dump()** (3 connections) — `tools/opendst_memdiff.py`
+- **parse_hex()** (2 connections) — `tools/opendst_memdiff.py`
+- **read_word()** (2 connections) — `tools/opendst_memdiff.py`
+- **.close()** (2 connections) — `tools/opendst_memdiff.py`
+- **.__init__()** (1 connections) — `tools/opendst_memdiff.py`
+- **Image mémoire [start, start+length) par tranches de 4 Ko.** (1 connections) — `tools/opendst_memdiff.py`
+- **Adresses triées → plages contiguës [(début, fin)].** (1 connections) — `tools/opendst_memdiff.py`
 
 ## Relationships
 
-- [Community 18](Community_18.md) (3 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
+- [Community 30](Community_30.md) (3 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_server_equiv.py`
+- `tools/opendst_memdiff.py`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (100%)
+- EXTRACTED: 23 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

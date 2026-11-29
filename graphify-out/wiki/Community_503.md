@@ -1,33 +1,25 @@
 # Community 503
 
-> 10 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **FoundSector** (14 connections) — `src/io/IpfImage.cpp`
-- **bitPos** (1 connections) — `src/io/IpfImage.cpp`
-- **fuzzy** (1 connections) — `src/io/IpfImage.cpp`
-- **hasFuzzy** (1 connections) — `src/io/IpfImage.cpp`
-- **hasTiming** (1 connections) — `src/io/IpfImage.cpp`
-- **id** (1 connections) — `src/io/IpfImage.cpp`
-- **idCrc** (1 connections) — `src/io/IpfImage.cpp`
-- **readTimeUs** (1 connections) — `src/io/IpfImage.cpp`
-- **status** (1 connections) — `src/io/IpfImage.cpp`
-- **timing** (1 connections) — `src/io/IpfImage.cpp`
+- **** (4 connections) — `src/io/IpfImage.hpp`
+- **CELL_0** (1 connections) — `src/io/IpfImage.hpp`
+- **CELL_1** (1 connections) — `src/io/IpfImage.hpp`
+- **CELL_WEAK** (1 connections) — `src/io/IpfImage.hpp`
 
 ## Relationships
 
-- [Community 143](Community_143.md) (3 shared connections)
-- [Community 361](Community_361.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/IpfImage.cpp`
+- `src/io/IpfImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

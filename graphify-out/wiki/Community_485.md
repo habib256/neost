@@ -1,33 +1,49 @@
 # Community 485
 
-> 7 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **testRtcElapsedDifferential()** (8 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **rtc_elapsed_differential_logic.cpp** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **configure()** (5 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **address()** (3 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **DateTime** (1 connections)
-- **Rtc** (1 connections)
+- **DEV.md — Guide développeur NeoST** (12 connections) — `DEV.md`
+- **Architecture** (8 connections) — `DEV.md`
+- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
+- **Framing** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **.read8()** (1 connections) — `src/core/MmuGlue.hpp`
+- **.write8()** (1 connections) — `src/core/MmuGlue.hpp`
+- **memConfig_** (1 connections) — `src/core/MmuGlue.hpp`
+- **Active** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Adaptive** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Full** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Ajouter / modifier un composant** (1 connections) — `DEV.md`
+- **Builds spécialisés** (1 connections) — `DEV.md`
+- **Chaîne d'interruption (subtile)** (1 connections) — `DEV.md`
+- **Pièges matériels (vérifiés en debug)** (1 connections) — `DEV.md`
 
 ## Relationships
 
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 578](Community_578.md) (1 shared connections)
+- [Community 396](Community_396.md) (1 shared connections)
+- [Community 597](Community_597.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 393](Community_393.md) (1 shared connections)
+- [Community 395](Community_395.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/rtc_elapsed_differential_logic.cpp`
+- `DEV.md`
+- `src/core/MmuGlue.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (88%)
-- INFERRED: 2 (12%)
+- EXTRACTED: 22 (76%)
+- INFERRED: 7 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

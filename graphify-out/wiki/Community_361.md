@@ -14,8 +14,8 @@
 - **be32()** (7 connections) — `src/io/IpfImage.cpp`
 - **.gapFromDescription()** (7 connections) — `src/io/IpfImage.cpp`
 - **.fail()** (6 connections) — `src/io/IpfImage.cpp`
-- **.gap3()** (6 connections) — `src/io/IpfImage.cpp`
 - **.timings()** (6 connections) — `src/io/IpfImage.cpp`
+- **.gap3()** (5 connections) — `src/io/IpfImage.cpp`
 - **.writeMfm()** (5 connections) — `src/io/IpfImage.cpp`
 - **.gap0()** (4 connections) — `src/io/IpfImage.cpp`
 - **.gapReservedSize()** (4 connections) — `src/io/IpfImage.cpp`
@@ -35,12 +35,11 @@
 
 - [Community 143](Community_143.md) (8 shared connections)
 - [Community 452](Community_452.md) (6 shared connections)
-- [Community 459](Community_459.md) (4 shared connections)
-- [Community 561](Community_561.md) (2 shared connections)
-- [Community 583](Community_583.md) (2 shared connections)
-- [Community 150](Community_150.md) (1 shared connections)
+- [Community 238](Community_238.md) (4 shared connections)
+- [Community 444](Community_444.md) (2 shared connections)
+- [Community 426](Community_426.md) (2 shared connections)
 - [Community 220](Community_220.md) (1 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
+- [Community 366](Community_366.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 90 (98%)
-- INFERRED: 2 (2%)
+- EXTRACTED: 90 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

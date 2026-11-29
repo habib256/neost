@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Direction** (4 connections) — `src/io/TtScsi.hpp`
-- **None** (1 connections) — `src/io/TtScsi.hpp`
-- **Receive** (1 connections) — `src/io/TtScsi.hpp`
-- **Send** (1 connections) — `src/io/TtScsi.hpp`
+- **retro_system_content_info_override** (4 connections) — `src/libretro/libretro.h`
+- **extensions** (1 connections) — `src/libretro/libretro.h`
+- **need_fullpath** (1 connections) — `src/libretro/libretro.h`
+- **persistent_data** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 135](Community_135.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/TtScsi.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 

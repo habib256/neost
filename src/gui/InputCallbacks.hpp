@@ -9,7 +9,10 @@
 // =============================================================================
 #pragma once
 
+#include <cstdint>
 #include <GLFW/glfw3.h>
+
+class Machine;
 
 // Signe des deltas souris → IKBD. Vérifié en headless (injection contrôlée) :
 // paquet +dx = curseur à droite, paquet +dy = curseur vers le bas. GLFW donne
@@ -23,6 +26,7 @@ constexpr int MOUSE_Y_SIGN = +1;
 // traverser un port 0 occupé par un joystick.
 bool mouseReachesSt();
 
+void onScreenKey(Machine& machine, uint8_t scancode, bool down);
 void onGlfwError(int code, const char* desc);
 void onKey(GLFWwindow*, int key, int scancode, int action, int mods);
 void onMouseButton(GLFWwindow* w, int button, int action, int mods);

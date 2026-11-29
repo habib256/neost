@@ -1,31 +1,26 @@
 # Community 546
 
-> 9 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **StxStats** (12 connections) — `src/io/IpfImage.hpp`
-- **dataCrcErrors** (1 connections) — `src/io/IpfImage.hpp`
-- **deleted** (1 connections) — `src/io/IpfImage.hpp`
-- **fuzzySectors** (1 connections) — `src/io/IpfImage.hpp`
-- **idCrcErrors** (1 connections) — `src/io/IpfImage.hpp`
-- **noData** (1 connections) — `src/io/IpfImage.hpp`
-- **sectors** (1 connections) — `src/io/IpfImage.hpp`
-- **timedSectors** (1 connections) — `src/io/IpfImage.hpp`
-- **tracks** (1 connections) — `src/io/IpfImage.hpp`
+- **Banc du blitter — NeoST contre `stBlitter.sv` et fx68k** (5 connections) — `docs/STBLITTER_BENCH.md`
+- **Ce que le banc a trouvé (2026-11-04)** (1 connections) — `docs/STBLITTER_BENCH.md`
+- **Ce qui manque** (1 connections) — `docs/STBLITTER_BENCH.md`
+- **Comment** (1 connections) — `docs/STBLITTER_BENCH.md`
+- **Pourquoi** (1 connections) — `docs/STBLITTER_BENCH.md`
 
 ## Relationships
 
-- [Community 143](Community_143.md) (3 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/IpfImage.hpp`
+- `docs/STBLITTER_BENCH.md`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

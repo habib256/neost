@@ -180,18 +180,21 @@ private:
         switch (b) {
         case 0xFA:                                          // Start : position 0
             hist_.clear(); nextClock_ = 0; armed_ = true; running_ = false;
+            lastClockCycle_ = -1;
             locate(0.0, cycle, emit);
             break;
         case 0xFB:                                          // Continue
             armed_ = true; running_ = false;
-            locate(songTimeForClock(nextClock_), cycle, emit);
+            lastClockCycle_ = -1;   // le silence du transport ne mesure pas le tempo
+            locate(songAtStop_, cycle, emit);
             break;
         case 0xFC:                                          // Stop
             if (running_) {
                 // La prochaine horloge sera la position suivante de la dernière reçue.
                 nextClock_ = clocks_ + 1;
-                songAtStop_ = songTimeForClock(nextClock_);
+                songAtStop_ = songAt(lastClockCycle_) + clockSeconds();
             }
+            lastClockCycle_ = -1;
             running_ = armed_ = false;
             break;
         case 0xF8:                                          // Timing Clock
@@ -202,7 +205,7 @@ private:
                 // Le départ est À CETTE HORLOGE (cf. l'en-tête).
                 armed_ = false; running_ = true;
                 clocks_ = nextClock_;
-                refSong_ = songTimeForClock(clocks_);
+                refSong_ = songAtStop_;   // position déjà annoncée par le Full Frame
                 refCycle_ = cycle;
                 startSchedule(cycle);
             } else if (running_) {

@@ -788,6 +788,17 @@ async function main() {
       check(/^Not a TOS image: junk\.rom/.test(await status()) &&
             (await cdp.ev("document.getElementById('romSel').value")) === '/userroms/MyTos.img',
             'dropped junk ROM: refused, previous ROM kept');
+      // Même nom, image destinée au Sparrow (TOS 2.07) : le menu doit pouvoir
+      // recharger la première ROM après le refus du cœur.
+      await cdp.ev(`(() => { const b = Module.FS.readFile('/roms/etos256fr.img');
+        b[2] = 2; b[3] = 7; __drop('MyTos.IMG', b); return 1; })()`);
+      const refusedSameName = await waitFor(`/Not a usable TOS image: MyTos/.test(document.getElementById('status').textContent)`);
+      const reselected = await cdp.ev(`(() => { const sel = document.getElementById('romSel');
+        sel.value = '/roms/etos192us.img'; sel.dispatchEvent(new Event('change'));
+        sel.value = '/userroms/MyTos.img'; sel.dispatchEvent(new Event('change'));
+        return document.getElementById('status').textContent; })()`);
+      check(refusedSameName && reselected === 'ROM: MyTos.img',
+            'rejected same-name TOS: original still boots from the ROM menu');
       await cdp.ev("__drop('slot.state', __sv.saved[0])");
       await waitFor(`/refused/.test(document.getElementById('status').textContent)`);
       const st4 = await status();
@@ -934,10 +945,10 @@ async function main() {
         const s = window.neostOnStateSaved, l = window.neostOnStateLoaded;
         window.neostOnStateSaved = (b) => { __sv.saved.push(b); s(b); };
         window.neostOnStateLoaded = (ok, why) => { __sv.loaded.push([ok, why]); l(ok, why); };
-        window.__drop = (name, bytes) => {
+        window.__drop = (name, bytes, shiftKey = false) => {
           const dt = new DataTransfer(); dt.items.add(new File([bytes], name));
           document.getElementById('bezel').dispatchEvent(
-            new DragEvent('drop', { dataTransfer: dt, bubbles: true, cancelable: true }));
+            new DragEvent('drop', { dataTransfer: dt, shiftKey, bubbles: true, cancelable: true }));
         };
         window.__b64 = (u) => { let s = ''; for (let i = 0; i < u.length; i += 0x8000)
           s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
@@ -952,9 +963,29 @@ async function main() {
       await loadPage(cdp, base, '?machine=st&mem=1m', {});
       await sleep(1500);
       await helpers();
+      const mountBundledInB = () => cdp.ev(`(() => {
+        document.getElementById('diskSel').value = '/disks/diskA.st';
+        document.getElementById('btnMountB').click();
+        return document.getElementById('status').textContent;
+      })()`);
+      check(await mountBundledInB() === 'Cannot mount diskA.st in drive B.',
+            'drive B reports the refusal while the selected disk is in A');
+      // Simule un paquet qui propose un TOS pour les jeux, avec la ROM libre du
+      // test. Un mauvais Shift+dépôt doit échouer avant le changement de ROM.
+      await cdp.ev(`(() => { const rom = document.getElementById('romSel');
+        window.__initialRom = rom.value;
+        Module.FS.writeFile('/roms/test-tos102.img', Module.FS.readFile(rom.value));
+        rom.add(new Option('tos102.img', '/roms/test-tos102.img'));
+        __drop('Empty.st', new Uint8Array(0), true); return 1; })()`);
+      await waitFor("document.getElementById('status').textContent.includes('Cannot mount Empty.st')");
+      check(await cdp.ev(`document.getElementById('romSel').value === __initialRom && !session.userDisk &&
+        !Module.FS.analyzePath('/uploads/Empty.st').exists`),
+            'a refused boot floppy keeps the active ROM and discards the failed import');
       await cdp.ev(`(() => { const d = Module.FS.readFile('/disks/diskA.st').slice();
         d[0x3000] = 0xA5; __drop('Mine.st', d); return 1; })()`);
       await waitFor("driveA === '/uploads/Mine.st'");
+      check(await mountBundledInB() === 'Drive B: diskA.st',
+            'drive B accepts the same image after it leaves A');
       await cdp.ev("document.getElementById('btnSaveState').click()");
       await waitFor('__sv.saved.length >= 1');
       const saved = await cdp.ev('__b64(__sv.saved[0])');
@@ -984,6 +1015,33 @@ async function main() {
       await cdp.ev(`__drop('plain.state', __unb64('${plain}'))`);
       await waitFor('__sv.loaded.length >= 2');
       check((await cdp.ev('__sv.loaded[1][0]')) === 1, 'plain .state still restores');
+      await cdp.ev("__drop('Mine.st', new Uint8Array(0))");
+      await waitFor("document.getElementById('status').textContent.includes('Cannot mount')");
+      check(await cdp.ev("driveA === '/uploads/Mine.st' && Module.FS.readFile(driveA)[0x3000] === 0xA5"),
+            'a refused same-name upload preserves the mounted file used by Download A');
+      await cdp.ev(`(() => { const d = Module.FS.readFile('/disks/diskA.st').slice();
+        d[0x3000] = 0xB6; __drop('Mine.st', d); return 1; })()`);
+      await waitFor("document.getElementById('status').textContent.includes('Inserted in A: Mine.st')");
+      check(await cdp.ev(`driveA !== '/uploads/Mine.st' && Module.FS.readFile(driveA)[0x3000] === 0xB6 &&
+        Module.FS.readFile('/uploads/Mine.st')[0x3000] === 0xA5 && uploadNames[driveA] === 'Mine.st'`),
+            'two valid same-name uploads retain both images and the original download name');
+      check(await cdp.ev(`(() => { const sel = document.getElementById('diskSel');
+        sel.value = '/uploads/Mine.st'; document.getElementById('btnMountB').click();
+        return document.getElementById('status').textContent === 'Drive B: Mine.st' &&
+               !callMount('/uploads/Mine.st', false); })()`),
+            'the restored original can be mounted in B while its namesake remains in A');
+      await cdp.ev("document.getElementById('btnSaveState').click()");
+      await waitFor('__sv.saved.length >= 1');
+      const pair = await cdp.ev('__b64(__sv.saved[0])');
+      await loadPage(cdp, base, '?machine=st&mem=1m', {});
+      await sleep(1500);
+      await helpers();
+      await cdp.ev(`__drop('pair.state', __unb64('${pair}'))`);
+      await waitFor('__sv.loaded.length >= 1');
+      check(await cdp.ev(`__sv.loaded[0][0] === 1 && driveA !== '/uploads/Mine.st' &&
+        Module.FS.readFile(driveA)[0x3000] === 0xB6 && Module.FS.readFile('/uploads/Mine.st')[0x3000] === 0xA5 &&
+        Array.from(document.getElementById('diskSel').options).some(o => o.value === '/uploads/Mine.st')`),
+            'reload restores both namesakes and keeps the B image available in the floppy menu');
       if (verbose) console.log(cdp.logs.join('\n'));
     }
     if (want('demos')) {
@@ -1074,6 +1132,8 @@ async function main() {
           __lit.push(best); };
         return 1; })()`);
       const calls = async (name) => cdp.ev(`__tc.filter((c) => c[0] === '${name}').map((c) => c.slice(1))`);
+      const keyTrace = async () => (await calls('neost_key_event'))
+        .map((c) => `${c[0].toString(16)}${c[1] ? '+' : '-'}`).join(' ');
       const clear = () => cdp.ev('(__tc.length = 0, 1)');
       const touch = (type, pts) => cdp.send('Input.dispatchTouchEvent',
         { type, touchPoints: pts.map(([x, y], i) => ({ x, y, id: i + 1 })) });
@@ -1166,10 +1226,41 @@ async function main() {
       const sh = await keyRect(0x2A), a = await keyRect(0x1E), iso = await keyRect(0x60);
       await touch('touchStart', [[sh[0], sh[1]]]); await touch('touchEnd', []);
       await touch('touchStart', [[a[0], a[1]]]); await touch('touchEnd', []);
-      const ks = (await calls('neost_key_event')).map((c) => `${c[0].toString(16)}${c[1] ? '+' : '-'}`);
-      console.log(`[web-jspi] touch: keys ${ks.join(' ')}; label of $1E "${a[2]}", ISO key ${iso[3]}`);
-      check(ks.join(' ') === '2a+ 1e+ 1e- 2a-' && a[2] === 'A' && iso[3] === 'none',
+      const ks = await keyTrace();
+      console.log(`[web-jspi] touch: keys ${ks}; label of $1E "${a[2]}", ISO key ${iso[3]}`);
+      check(ks === '2a+ 1e+ 1e- 2a-' && a[2] === 'A' && iso[3] === 'none',
             'ST keyboard: sticky Shift released after the next key; US TOS labels, no ISO key');
+      await clear();
+      await touch('touchStart', [[a[0], a[1]]]);
+      await cdp.ev('neostSetKbd(false)');
+      const onClose = await keyTrace();
+      await touch('touchEnd', []);
+      check(onClose === '1e+ 1e-' && await keyTrace() === onClose,
+            'closing the keyboard releases the held key immediately and exactly once');
+      const [sl, st, sw, shgt] = await rect('joySpace');
+      await clear();
+      await touch('touchStart', [[sl + sw / 2, st + shgt / 2]]);
+      await cdp.ev('neostSetTouchJoy(false)');
+      const onJoyClose = await keyTrace();
+      await touch('touchEnd', []);
+      check(onJoyClose === '39+ 39-' && await keyTrace() === onJoyClose,
+            'closing the joystick releases its held Space key immediately and exactly once');
+      await cdp.ev('neostSetKbd(true)');
+      await clear();
+      await touch('touchStart', [[sh[0], sh[1]]]); await touch('touchEnd', []);
+      await cdp.ev("window.dispatchEvent(new Event('blur'))");
+      check(await keyTrace() === '2a+ 2a-',
+            'losing window focus releases the sticky Shift key');
+      await cdp.ev('neostSetTouchJoy(true)');
+      const [jl, jt, jw, jh] = await rect('joySpace');
+      const space = await keyRect(0x39);
+      await clear();
+      await touch('touchStart', [[space[0], space[1]], [jl + jw / 2, jt + jh / 2]]);
+      await cdp.ev('neostSetTouchJoy(false)');
+      const heldSpace = await keyTrace();
+      await touch('touchEnd', []);
+      check(heldSpace === '39+' && await keyTrace() === '39+ 39-',
+            'keyboard and joystick share Space until the last finger releases');
       await loadTos(cdp, '/roms/etos256fr.img');
       await cdp.ev("neostKbdRelabel()");             // ce que fait callLoadTos sur la page
       const fr = [await keyRect(0x10), await keyRect(0x1E), await keyRect(0x60)];

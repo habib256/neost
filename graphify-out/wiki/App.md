@@ -1,12 +1,13 @@
 # App
 
-> God node · 190 connections · `src/gui/App.hpp`
+> God node · 216 connections · `src/gui/App.hpp`
 
 **Community:** [Community 1](Community_1.md)
 
 ## Connections by Relation
 
 ### contains
+- App.cpp `EXTRACTED`
 - App.hpp `EXTRACTED`
 
 ### defines
@@ -30,49 +31,53 @@
 - kioskInjectHold `EXTRACTED`
 - kioskRomDirs `EXTRACTED`
 - romDirSel `EXTRACTED`
-- *…and 122 more `defines` connection(s) not listed (lowest-degree first to go)*
+- *…and 123 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
-- .applyConfig() `EXTRACTED`
-- .midiOutApply() `EXTRACTED`
-- .midiLearnUids() `EXTRACTED`
+- App::applyConfig() `EXTRACTED`
+- App::midiOutApply() `EXTRACTED`
 - .switchKioskMode() `EXTRACTED`
-- .loadDongleTable() `EXTRACTED`
-- .neBackend() `EXTRACTED`
+- App::applyPeripherals() `EXTRACTED`
 - .netUsbeeApply() `EXTRACTED`
-- .applyPeripherals() `EXTRACTED`
+- App::usatanApply() `EXTRACTED`
 - .resolvePath() `EXTRACTED`
-- .midiInApply() `EXTRACTED`
-- .usatanApply() `EXTRACTED`
-- .natApply() `EXTRACTED`
 - .etherApply() `EXTRACTED`
-- .midiRingApply() `EXTRACTED`
-- .toggleFullscreen() `EXTRACTED`
-- .App() `EXTRACTED`
+- App::midiInApply() `EXTRACTED`
+- App::loadDongleTable() `EXTRACTED`
+- App::midiLearnUids() `EXTRACTED`
+- App::toggleFullscreen() `EXTRACTED`
 - .cancelKioskInject() `EXTRACTED`
+- .natApply() `EXTRACTED`
+- App::neBackend() `EXTRACTED`
+- .midiLearnUids() `EXTRACTED`
+- App::midiRingApply() `EXTRACTED`
+- .usatanApply() `EXTRACTED`
+- .neBackend() `EXTRACTED`
+- .App() `EXTRACTED`
+- *…and 8 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
-- [vector](vector.md) `EXTRACTED`
 - Config `EXTRACTED`
 - CrtEffectStack `EXTRACTED`
+- saveConfig() `EXTRACTED`
 - DesktopPointer `EXTRACTED`
 - Rewind `EXTRACTED`
 - CrtParams `EXTRACTED`
-- Model `EXTRACTED`
-- CompDiskCatalog `EXTRACTED`
 - SymbolTable `EXTRACTED`
-- map `EXTRACTED`
+- consumeProfileRequests() `INFERRED`
+- CompDiskCatalog `EXTRACTED`
+- Model `EXTRACTED`
+- drawMenuBar() `INFERRED`
+- applyRequests() `INFERRED`
+- consumeStorageRequests() `INFERRED`
+- pollMidiDevices() `INFERRED`
 - EnvOverrides `EXTRACTED`
-- [Ikbd](Ikbd.md) `EXTRACTED`
-- GLFWwindow `EXTRACTED`
-- Machine `EXTRACTED`
-- HayesModem `EXTRACTED`
-- MidiRing `EXTRACTED`
-- NetBackendNull `EXTRACTED`
-- NatBackend `EXTRACTED`
-- MidiOutHost `EXTRACTED`
-- MidiInHost `EXTRACTED`
-- *…and 10 more `references` connection(s) not listed (lowest-degree first to go)*
+- autoDongleSync() `EXTRACTED`
+- consumeMixMidiRequests() `INFERRED`
+- consumeSynthRequests() `INFERRED`
+- archiveFloppies() `EXTRACTED`
+- applyHostRequests() `INFERRED`
+- *…and 23 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

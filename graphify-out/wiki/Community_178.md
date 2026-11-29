@@ -1,11 +1,12 @@
 # Community 178
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
 - **Rig** (12 connections) — `tests/ikbd_acia_init_logic.cpp`
 - **testIkbdAciaInit()** (8 connections) — `tests/ikbd_acia_init_logic.cpp`
+- **ikbd_acia_init_logic.cpp** (6 connections) — `tests/ikbd_acia_init_logic.cpp`
 - **main()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
 - **.advance()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
 - **.data()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
@@ -31,8 +32,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 20 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 23 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -10,6 +10,13 @@
 #include <filesystem>
 #include <fstream>
 #include <string>
+#if defined(__APPLE__) || defined(__linux__)
+#include <cerrno>
+#include <csignal>
+#include <sys/resource.h>
+#include <sys/wait.h>
+#include <unistd.h>
+#endif
 
 namespace {
 constexpr uint32_t ACT_PD = 0x2200, PARENT = 0x2400, CHILD = 0x2600;
@@ -218,6 +225,36 @@ int testGemdosProcess() {
     equal("date gardée",rig.bus.read16(0x4000+24),0x1421);
     equal("heure gardée",rig.bus.read16(0x4000+22),0x6000);
 
+#if defined(__APPLE__) || defined(__linux__)
+    // L'hôte accepte seulement les trois premiers octets. La limite de taille et
+    // le signal concernent exclusivement le fils, même si l'auto-test cède la main.
+    {
+        const int h = rig.named(0x3C, "LIMIT.TXT");
+        equal("création du fichier limité", h >= 64, true);
+        const pid_t child = fork();
+        if (child == 0) {
+            struct rlimit limit;
+            if (getrlimit(RLIMIT_FSIZE, &limit) != 0 || std::signal(SIGXFSZ, SIG_IGN) == SIG_ERR)
+                _exit(2);
+            limit.rlim_cur = 3;
+            if (setrlimit(RLIMIT_FSIZE, &limit) != 0) _exit(2);
+            const int result = rig.write(uint16_t(h), "123456789");
+            _exit(result < 0 ? 0 : 1);
+        }
+        int status = 0;
+        pid_t waited = -1;
+        if (child > 0)
+            do { waited = waitpid(child, &status, 0); } while (waited < 0 && errno == EINTR);
+        equal("Fwrite signale le refus des octets tamponnés",
+              waited > 0 && WIFEXITED(status) && WEXITSTATUS(status) == 0, true);
+        rig.handleOp(0x3E, uint16_t(h));
+        std::ifstream file(work/"LIMIT.TXT");
+        std::string partial;
+        std::getline(file, partial);
+        same("seuls les trois premiers octets existent", partial, "123");
+    }
+#endif
+
     // Attributs : archive au Fcreate, caché et système retenus.
     equal("archive après Fcreate",rig.named(0x43,"D.TXT",0,0),0x20);
     equal("Fattrib caché",rig.named(0x43,"D.TXT",1,0x02),0x02);
@@ -285,6 +322,29 @@ int testGemdosProcess() {
     equal("Fcreate remplace le fichier ouvert",again>=64,true);
     equal("ancien handle : EINTRN",rig.handleOp(0x3E,uint16_t(keep)),-65);
     rig.handleOp(0x3E,uint16_t(again));
+    // [C] TOS 1.04 sur disquette : après Frename d'un ancêtre, Dgetpath rend
+    // le nouveau chemin et un Fopen relatif retrouve le fichier.
+    {
+        std::filesystem::create_directories(work/"OLD"/"INNER");
+        std::ofstream(work/"OLD"/"INNER"/"A.TXT") << "a";
+        std::ofstream(work/"OLD"/"INNER"/"B.TXT") << "b";
+        equal("dossier du parent avant Frename", rig.dsetpath("C:\\OLD\\INNER"), 0);
+        equal("recherche avant Frename", rig.named(0x4E, "*.TXT"), 0);
+        rig.run(CHILD);
+        equal("dossier de l'enfant avant Frename", rig.dsetpath("C:\\OLD"), 0);
+        equal("l'enfant renomme le dossier", rig.frename("C:\\OLD", "C:\\NEW"), 0);
+        same("dossier renommé de l'enfant", rig.dgetpath(), "\\NEW");
+        rig.trap(0x00);
+        rig.run(PARENT);
+        same("descendant renommé du parent", rig.dgetpath(), "\\NEW\\INNER");
+        equal("Fsnext dans le dossier déplacé", rig.trap(0x4F), 0);
+        same("deuxième entrée après Frename", rig.dtaName(), "B.TXT");
+        const int h = rig.named(0x3D, "A.TXT");
+        equal("Fopen relatif après Frename", h >= 64, true);
+        equal("contenu par chemin relatif", rig.readByte(uint16_t(h)), 'a');
+        rig.handleOp(0x3E, uint16_t(h));
+        rig.dsetpath("C:\\");
+    }
     // Frename entre deux lecteurs : ENSAME, jamais de copie.
     rig.str("C:\\KEEP.TXT");
     for(uint32_t i=0;i<12;++i) rig.bus.write8(NAME+0x80+i,uint8_t("A:\\KEEP.TXT"[i]));

@@ -24,5 +24,5 @@ int main(int argc, char** argv) {
     if (const int rc = appInit(A, argc, argv); rc >= 0) return rc;
     appLoop(A);
     appShutdown(A);
-    return 0;
+    return A.captureFailed ? 1 : 0;
 }

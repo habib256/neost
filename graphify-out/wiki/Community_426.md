@@ -1,25 +1,35 @@
 # Community 426
 
-> 2 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Mt32Synth** (3 connections) — `src/audio/Audio.hpp`
-- **.setMt32()** (2 connections) — `src/audio/Audio.hpp`
+- **CellTrack** (14 connections) — `src/io/IpfImage.hpp`
+- **.totalNs()** (3 connections) — `src/io/IpfImage.hpp`
+- **.Stream()** (2 connections) — `src/io/IpfImage.cpp`
+- **cells** (1 connections) — `src/io/IpfImage.hpp`
+- **cylinder** (1 connections) — `src/io/IpfImage.hpp`
+- **head** (1 connections) — `src/io/IpfImage.hpp`
+- **noise** (1 connections) — `src/io/IpfImage.hpp`
+- **timeNs** (1 connections) — `src/io/IpfImage.hpp`
 
 ## Relationships
 
-- [Community 61](Community_61.md) (2 shared connections)
+- [Community 143](Community_143.md) (4 shared connections)
+- [Community 361](Community_361.md) (2 shared connections)
+- [Community 472](Community_472.md) (2 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
 - [Community 4](Community_4.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.hpp`
+- `src/io/IpfImage.cpp`
+- `src/io/IpfImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 15 (88%)
+- INFERRED: 2 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

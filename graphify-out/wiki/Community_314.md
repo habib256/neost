@@ -1,55 +1,55 @@
 # Community 314
 
-> 21 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **Audit Hatari, 5ᵉ passe : statuts remis en phase, chantiers Super Hang-On et Rick Dangerous (2026-07-07, complétée le 2026-07-08)** (25 connections) — `CHANGELOG.md`
-- **.gpipSetLine()** (16 connections) — `src/io/Mfp.hpp`
-- **.gpipInput()** (13 connections) — `src/io/Mfp.hpp`
-- **.gpipUpdateInterrupt()** (7 connections) — `src/io/Mfp.hpp`
-- **.gpipUpdateInterruptAt()** (7 connections) — `src/io/Mfp.hpp`
-- **.mfpSelfTest()** (6 connections) — `src/io/Mfp.hpp`
-- **.flushIrqUpdate()** (5 connections) — `src/io/Mfp.hpp`
-- **.setXsintLine()** (3 connections) — `src/io/Mfp.hpp`
-- **.setTtGpipLine()** (3 connections) — `src/io/Mfp.hpp`
-- **.setAciaLineKbdAt()** (3 connections) — `src/io/Mfp.hpp`
-- **.setAciaLineMidiAt()** (3 connections) — `src/io/Mfp.hpp`
-- **.setBlitterLine()** (3 connections) — `src/io/Mfp.hpp`
-- **.setFdcLine()** (3 connections) — `src/io/Mfp.hpp`
-- **.setMonitorButton()** (3 connections) — `src/io/Mfp.hpp`
-- **.timerBStartOfLine()** (3 connections) — `src/io/Mfp.hpp`
-- **.setAciaLineMidi()** (2 connections) — `src/io/Mfp.hpp`
-- **.setBusyLine()** (2 connections) — `src/io/Mfp.hpp`
-- **.setRs232Cts()** (2 connections) — `src/io/Mfp.hpp`
-- **.setRs232Dcd()** (2 connections) — `src/io/Mfp.hpp`
-- **.setRs232Ri()** (2 connections) — `src/io/Mfp.hpp`
-- **Page « Dongles » et adaptateurs de port : `PortDongle` (2026-08-23)** (2 connections) — `CHANGELOG.md`
+- **Device** (15 connections) — `src/audio/MidiInHost.hpp`
+- **Parser** (14 connections) — `src/audio/MidiMessageParser.hpp`
+- **KeyZone** (14 connections) — `src/audio/MidiZones.hpp`
+- **Want** (9 connections) — `src/audio/MidiInHost.hpp`
+- **vector** (3 connections)
+- **string** (2 connections)
+- **.reset()** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **.operator==()** (1 connections) — `src/audio/MidiZones.hpp`
+- **configIndex** (1 connections) — `src/audio/MidiInHost.hpp`
+- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
+- **hdrs** (1 connections) — `src/audio/MidiInHost.hpp`
+- **name** (1 connections) — `src/audio/MidiInHost.hpp`
+- **owner** (1 connections) — `src/audio/MidiInHost.hpp`
+- **parser** (1 connections) — `src/audio/MidiInHost.hpp`
+- **src** (1 connections) — `src/audio/MidiInHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
+- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
+- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
+- **name** (1 connections) — `src/audio/MidiInHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
+- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
+- **size_t** (1 connections)
+- **data_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **got_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **inSysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (20 shared connections)
-- [Community 215](Community_215.md) (16 shared connections)
-- [Community 595](Community_595.md) (4 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 258](Community_258.md) (3 shared connections)
-- [Community 39](Community_39.md) (3 shared connections)
-- [Community 275](Community_275.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 131](Community_131.md) (2 shared connections)
-- [Community 291](Community_291.md) (2 shared connections)
-- [Community 396](Community_396.md) (2 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 220](Community_220.md) (7 shared connections)
+- [Community 4](Community_4.md) (5 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 21](Community_21.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Mfp.hpp`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiMessageParser.hpp`
+- `src/audio/MidiZones.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (48%)
-- INFERRED: 46 (52%)
+- EXTRACTED: 50 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

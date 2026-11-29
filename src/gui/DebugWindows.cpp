@@ -275,7 +275,7 @@ void drawDebugger(App& A, Machine& machine) {
     ImGui::SameLine();
     if (ImGui::Button("Load") && symPath[0]) {
         const uint32_t base = (uint32_t)std::strtoul(symBaseBuf, nullptr, 16);
-        A.symbols.load(symPath, base);   // auto-détecte nm-style vs exécutable TOS
+        A.symbols.load(symPath, base, machine.bus.addressMask());
     }
     // Breakpoint par symbole (nom → adresse via la table).
     static char symBp[64] = "";

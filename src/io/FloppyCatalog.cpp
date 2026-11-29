@@ -71,6 +71,7 @@ bool readFloppyCatalog(const SectorReader& read, FloppyCatalog& out) {
     const int rootSectors = (rootEntries * 32 + 511) / 512;
     const int dataStart = rootStart + rootSectors;
 
+    std::vector<std::pair<std::string, int>> dirs;
     uint8_t sec[512];
     for (int s = 0; s < rootSectors; ++s) {
         if (!read(rootStart + s, sec)) break;
@@ -78,20 +79,9 @@ bool readFloppyCatalog(const SectorReader& read, FloppyCatalog& out) {
         for (int i = 0; i < 512; i += 32) {
             if (sec[i] == 0x00) { end = true; break; }
             FloppyEntry e;
-            if (parseEntry(sec + i, e)) out.root.push_back(e);
-        }
-        if (end) break;
-    }
-
-    // Dossiers de la racine : suivre la chaîne FAT12 de leur premier cluster (bornée).
-    std::vector<std::pair<std::string, int>> dirs;
-    for (int s = 0; s < rootSectors && dirs.size() < 17; ++s) {
-        if (!read(rootStart + s, sec)) break;
-        bool end = false;
-        for (int i = 0; i < 512 && dirs.size() < 17; i += 32) {
-            if (sec[i] == 0x00) { end = true; break; }
-            FloppyEntry e;
-            if (parseEntry(sec + i, e) && (e.attr & 0x10)) dirs.push_back({e.name, le16(sec + i + 26)});
+            if (!parseEntry(sec + i, e)) continue;
+            if (e.attr & 0x10) dirs.push_back({e.name, le16(sec + i + 26)});
+            out.root.push_back(std::move(e));
         }
         if (end) break;
     }
@@ -106,6 +96,11 @@ bool readFloppyCatalog(const SectorReader& read, FloppyCatalog& out) {
         return (c & 1) ? (v >> 4) : (v & 0xFFF);
     };
     for (const auto& [name, first] : dirs) {
+        const bool isAuto = upper(name) == "AUTO";
+        if (!isAuto && out.folders.size() >= 16) {
+            out.foldersTruncated = true;
+            continue;
+        }
         std::vector<FloppyEntry> entries;
         bool done = false;
         for (int hops = 0, cluster = first; !done && cluster >= 2 && cluster < 0xFF0 && hops < 32;
@@ -119,8 +114,8 @@ bool readFloppyCatalog(const SectorReader& read, FloppyCatalog& out) {
                 }
             }
         }
-        if (upper(name) == "AUTO") out.autoFolder = std::move(entries);
-        else if (out.folders.size() < 16) out.folders.push_back({name, std::move(entries)});
+        if (isAuto) out.autoFolder = std::move(entries);
+        else out.folders.push_back({name, std::move(entries)});
     }
     return true;
 }
@@ -147,7 +142,7 @@ std::string pickAutoStartProgram(const FloppyCatalog& cat, const std::string& hi
         }
         if (bestLen >= 3 && ties == 1) return "A:\\" + best;
     }
-    if (!progs.empty()) return std::string();
+    if (!progs.empty() || cat.foldersTruncated) return std::string();
     // Aucun programme à la racine : l'unique programme d'un unique dossier qui en porte.
     std::string only;
     int folders = 0;

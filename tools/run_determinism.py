@@ -33,15 +33,31 @@ ROOT = Path(__file__).resolve().parent.parent
 HEADLESS = ROOT / "build" / ("neost-headless.exe" if sys.platform == "win32" else "neost-headless")
 
 
-def hashes(cmd: list[str]) -> dict[int, str]:
-    out = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=600, check=True).stdout
-    return {int(f): h for f, h in re.findall(r"state-hash frame=(\d+) (\w+)", out)}
+def parse_hashes(output: str, frames: int, every: int) -> dict[int, str]:
+    result = {}
+    for line in output.splitlines():
+        if not line.startswith("state-hash "):
+            continue
+        expected = (len(result) + 1) * every
+        match = re.fullmatch(r"state-hash frame=(\d+) ([0-9a-fA-F]{16})", line)
+        if not match or int(match[1]) != expected or expected > frames:
+            raise ValueError(f"empreinte attendue à la trame {expected}, reçu {line!r}")
+        result[expected] = match[2].lower()
+    if len(result) != frames // every:
+        raise ValueError(f"empreinte absente à la trame {(len(result) + 1) * every}")
+    return result
+
+
+def hashes(cmd: list[str], frames: int, every: int) -> dict[int, str]:
+    proc = subprocess.run(cmd + ["--frames", str(frames), "--state-hash-every", str(every)],
+                          cwd=ROOT, capture_output=True, text=True, timeout=600, check=True)
+    return parse_hashes(proc.stdout, frames, every)
 
 
 def first_gap(a: dict[int, str], b: dict[int, str], offset: int = 0) -> int | None:
-    for frame in sorted(b):
-        if a.get(frame + offset) != b[frame]:
-            return frame + offset
+    for frame, expected in a.items():
+        if frame > offset and b.get(frame - offset) != expected:
+            return frame
     return None
 
 
@@ -52,6 +68,8 @@ def main() -> int:
     ap.add_argument("--frames", type=int, default=800)
     ap.add_argument("--every", type=int, default=50)
     a = ap.parse_args()
+    if a.every < 1 or a.frames < 2 * a.every:
+        ap.error("il faut au moins deux périodes complètes et --every > 0")
     # Binaire ou ROM EmuTOS (versionnée) absents : dépôt cassé, pas un saut légitime.
     # Seul un TOS Atari passé par --rom, non redistribuable, se saute (77).
     if not HEADLESS.exists():
@@ -63,17 +81,15 @@ def main() -> int:
             return 2
         print(f"SKIP — déterminisme : ROM propriétaire {a.rom} absente")
         return 77
-    base = [str(HEADLESS), a.rom, "--machine", a.machine, "--state-hash-every", str(a.every)]
-    split = a.frames // 2
+    base = [str(HEADLESS), a.rom, "--machine", a.machine]
+    # Le headless recommence à numéroter ses trames à zéro après la reprise.
+    split = (a.frames // a.every // 2) * a.every
     start = split + 100                 # les entrées commencent après la reprise
     script = "F*10 .*20 R*30 U*30 .*10 "
     joy = ["--joy-script", str(start), script * 8]
-    full = base + ["--frames", str(a.frames), *joy, "--scancode-at", str(start + 40), "39"]
-    first = hashes(full)
-    if len(first) < 2:
-        print("ÉCHEC — aucune empreinte relevée")
-        return 1
-    gap = first_gap(first, hashes(full))
+    full = base + [*joy, "--scancode-at", str(start + 40), "39"]
+    first = hashes(full, a.frames, a.every)
+    gap = first_gap(first, hashes(full, a.frames, a.every))
     if gap is not None:
         print(f"ÉCHEC — deux passes identiques divergent à la trame {gap}")
         return 1
@@ -81,9 +97,8 @@ def main() -> int:
         state = str(Path(tmp) / "mid.state")
         subprocess.run(base + ["--frames", str(split), "--save-state", state], cwd=ROOT, capture_output=True,
                        timeout=600, check=True)
-        resumed = hashes(base + ["--load-state", state, "--frames", str(a.frames - split),
-                                 "--joy-script", str(start - split), script * 8,
-                                 "--scancode-at", str(start + 40 - split), "39"])
+        resumed = hashes(base + ["--load-state", state, "--joy-script", str(start - split), script * 8,
+                                 "--scancode-at", str(start + 40 - split), "39"], a.frames - split, a.every)
         # C : l'en-tête porte magic(4) puis la version (2 octets, petit-boutiste).
         data = bytearray(Path(state).read_bytes())
         version = int.from_bytes(data[4:6], "little")
@@ -93,7 +108,7 @@ def main() -> int:
         r = subprocess.run(base + ["--load-state", str(older), "--frames", "1"], cwd=ROOT,
                            capture_output=True, text=True, timeout=600)
     gap = first_gap(first, resumed, split)
-    if gap is not None or not resumed:
+    if gap is not None:
         print(f"ÉCHEC — la reprise depuis le save-state diverge à la trame {gap}")
         return 1
     if r.returncode in (0, None) or r.returncode < 0 or "unsupported format" not in r.stderr + r.stdout:
@@ -105,4 +120,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except ValueError as exc:
+        sys.exit(f"ÉCHEC — {exc}")

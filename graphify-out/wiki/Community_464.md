@@ -1,33 +1,37 @@
 # Community 464
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **.iack()** (4 connections) — `src/io/Mfp.hpp`
-- **Interruptions (MFP 68901)** (4 connections) — `docs/IMPLEMENTED.md`
-- **.serialBaud()** (2 connections) — `src/io/Mfp.hpp`
-- **.serialUcr()** (2 connections) — `src/io/Mfp.hpp`
-- **Interruptions et horloge** (2 connections) — `docs/TT_BRINGUP.md`
-- **Stimuli de mesure pour vidéo, DMA et interruptions** (2 connections) — `docs/TT_BRINGUP.md`
+- **.receiveByte()** (6 connections) — `src/io/Mfp.hpp`
+- **.scheduleSerialRx()** (5 connections) — `src/io/Mfp.hpp`
+- **.onSerialRxEvent()** (4 connections) — `src/io/Mfp.hpp`
+- **.internalSerialLoopback()** (4 connections) — `src/io/Mfp.hpp`
+- **.rxSource()** (4 connections) — `src/io/Mfp.hpp`
+- **Réseau : FujiNet + modem Hayes + EtherNEC + anneau MIDI (2026-08-12)** (2 connections) — `CHANGELOG.md`
+- **Modem Hayes sur RS-232 (`--modem`, GUI Network)** (2 connections) — `docs/EXTENSIONS.md`
 
 ## Relationships
 
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 215](Community_215.md) (1 shared connections)
-- [Community 60](Community_60.md) (1 shared connections)
-- [Community 522](Community_522.md) (1 shared connections)
+- [Community 215](Community_215.md) (5 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 77](Community_77.md) (1 shared connections)
+- [Community 333](Community_333.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 416](Community_416.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/IMPLEMENTED.md`
-- `docs/TT_BRINGUP.md`
+- `CHANGELOG.md`
+- `docs/EXTENSIONS.md`
 - `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (64%)
-- INFERRED: 4 (36%)
+- EXTRACTED: 11 (52%)
+- INFERRED: 10 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Bus
 
-> God node · 237 connections · `src/core/Bus.hpp`
+> God node · 254 connections · `src/core/Bus.hpp`
 
 **Community:** [Community 14](Community_14.md)
 
@@ -9,9 +9,9 @@
 ### contains
 - Bus.hpp `EXTRACTED`
 - MmioSlot `EXTRACTED`
-- MegaSteCache `EXTRACTED`
 
 ### defines
+- MegaSteCache `EXTRACTED`
 - watchHook `EXTRACTED`
 - ttScsi `EXTRACTED`
 - gameCart `EXTRACTED`
@@ -31,54 +31,53 @@
 - rtc `EXTRACTED`
 - midi `EXTRACTED`
 - cpu `EXTRACTED`
-- watchBase_ `EXTRACTED`
-- *…and 49 more `defines` connection(s) not listed (lowest-degree first to go)*
+- *…and 47 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
 - .mmuTranslate() `EXTRACTED`
+- .loadTos() `EXTRACTED`
+- .busFault() `EXTRACTED`
 - .peek8() `EXTRACTED`
 - .read8Slow() `EXTRACTED`
-- .busFault() `EXTRACTED`
 - .normalizeAddress() `EXTRACTED`
-- .busFaultN() `EXTRACTED`
 - .mmioWrite8() `EXTRACTED`
-- .loadTos() `EXTRACTED`
-- .stRamWindowEnd() `EXTRACTED`
-- .romWindowSize() `EXTRACTED`
-- .busFaultNSlow() `EXTRACTED`
-- .buildIoFault() `EXTRACTED`
-- .steCartWindow() `EXTRACTED`
-- .protectedBusCycle() `EXTRACTED`
 - .hostRamPtr() `EXTRACTED`
-- .write8Slow() `EXTRACTED`
-- .mmioRead8() `EXTRACTED`
-- .runTtSccDma() `EXTRACTED`
+- .read16() `EXTRACTED`
+- .write16() `EXTRACTED`
+- .dmaRead8() `EXTRACTED`
+- .romWindowSize() `EXTRACTED`
+- .ttRtc() `EXTRACTED`
+- .stRamWindowEnd() `EXTRACTED`
+- .read8() `EXTRACTED`
+- .dmaWrite8() `EXTRACTED`
 - .peekMapped8() `EXTRACTED`
-- .mmioTable() `EXTRACTED`
-- *…and 117 more `method` connection(s) not listed (lowest-degree first to go)*
+- .mmioRead8() `EXTRACTED`
+- .write8() `EXTRACTED`
+- .steCartWindow() `EXTRACTED`
+- *…and 132 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
-- [vector](vector.md) `EXTRACTED`
+- TtScsi `EXTRACTED`
 - Fpu `EXTRACTED`
 - MachineType `EXTRACTED`
-- TtScsi `EXTRACTED`
 - TtRtc `EXTRACTED`
 - StePads `EXTRACTED`
+- testTosImageLoad() `INFERRED`
+- .reconfigure() `INFERRED`
 - Scu `EXTRACTED`
-- array `EXTRACTED`
 - FalconNvram `EXTRACTED`
+- .hardReset() `INFERRED`
+- .reset() `INFERRED`
 - CartDevice `EXTRACTED`
 - MmuGlue `EXTRACTED`
-- [Shifter](Shifter.md) `EXTRACTED`
+- .ejectCart() `INFERRED`
+- Mfp `EXTRACTED`
+- Shifter `EXTRACTED`
 - YM2149 `EXTRACTED`
-- [Mfp](Mfp.md) `EXTRACTED`
-- [Ikbd](Ikbd.md) `EXTRACTED`
-- [Fdc](Fdc.md) `EXTRACTED`
+- Ikbd `EXTRACTED`
+- Fdc `EXTRACTED`
 - DmaSound `EXTRACTED`
-- Blitter `EXTRACTED`
-- Rtc `EXTRACTED`
-- MidiAcia `EXTRACTED`
-- *…and 8 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 13 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

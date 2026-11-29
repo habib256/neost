@@ -104,6 +104,9 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
 - **Les options en français** (`SET_CORE_OPTIONS_V2_INTL`) quand RetroArch l'est.
 - **Les ports du netplay** : port 3 « Keyboard (for netplay) », clavier relu à chaque trame
   et rappels ignorés ; port 4 « Mouse (for netplay) ».
+- Le menu des disquettes retrouve le support monté après une reprise. Les nouveaux états
+  gardent aussi la position du tiroir et la sélection en attente. Pour un ancien état
+  dont le lecteur est vide, le menu reprend tiroir ouvert et sans sélection.
 - **Un invité rejoint l'hôte** : un état nomme ses disquettes par leur chemin absolu, celui
   des copies privées de l'hôte. `Fdc::setMediaPathResolver` laisse le module retrouver la
   sienne par son chemin relatif sous le dossier des copies ou des archives.
@@ -121,7 +124,7 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
 - **Les écritures des disquettes protégées dans l'état** (état autonome v2) : une STX/IPF y
   porte son overlay d'écriture au format `.wd1772` (`StxImage::overlayBytes`) ; à la
   reprise, s'il diffère de celui du lecteur, l'image revient à l'origine
-  (`StxImage::resetOverlay`, durées de tour d'une IPF gardées) et l'overlay de l'état est
+  (`StxImage::copyBaseTo`, durées de tour d'une IPF gardées) et l'overlay de l'état est
   rejoué, fichier compagnon compris. Un état v1 se relit (overlay laissé tel quel). Les
   sauvegardes d'un jeu protégé ne divergent plus entre joueurs ni sous l'anticipation.
 - **Les disques durs** `.hd`/`.vhd` en ACSI 0 (copie privée) : EmuTOS monte la partition
@@ -246,7 +249,11 @@ présente sur ce qu'il fait le jour où il paraît.
    le drainage exigé par `armAudioClocks`), `AvTracker::onFrame`.
 3. **États** : `saveStateWithMedia`, complété par des zéros jusqu'à la borne annoncée par
    `retro_serialize_size` (la taille d'un premier état plus une marge pour GEMDOS) ;
-   `loadStateWithMedia` ignore le remplissage. Couper `fdc.setHostWriteBack(false)` si les
+   `loadStateWithMedia` ignore le remplissage. Le module utilise sa fin pour
+   enregistrer la fraction d’échantillon audio à reporter sur la prochaine
+   trame ainsi que la position du tiroir. À la lecture d’un état antérieur
+   au marqueur audio, la fraction repart de zéro.
+   Couper `fdc.setHostWriteBack(false)` si les
    écritures disquette doivent aller ailleurs que dans le fichier du contenu (dossier de
    sauvegardes du frontend).
 4. **Journaux** : `neost::log::setSink` vers `retro_log_printf` avant de construire la

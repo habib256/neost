@@ -1,30 +1,24 @@
 # Community 561
 
-> 8 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Info** (10 connections) — `src/io/IpfImage.hpp`
-- **encoder** (1 connections) — `src/io/IpfImage.hpp`
-- **maxCylinder** (1 connections) — `src/io/IpfImage.hpp`
-- **maxHead** (1 connections) — `src/io/IpfImage.hpp`
-- **minCylinder** (1 connections) — `src/io/IpfImage.hpp`
-- **minHead** (1 connections) — `src/io/IpfImage.hpp`
-- **release** (1 connections) — `src/io/IpfImage.hpp`
-- **revision** (1 connections) — `src/io/IpfImage.hpp`
+- **Dn** (3 connections) — `extern/moira/Moira/StrWriter.h`
+- **.Dn()** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
 
 ## Relationships
 
-- [Community 361](Community_361.md) (2 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
+- [Community 109](Community_109.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/IpfImage.hpp`
+- `extern/moira/Moira/StrWriter.h`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

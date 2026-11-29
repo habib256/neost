@@ -1,39 +1,26 @@
 # Community 480
 
-> 11 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.command()** (17 connections) — `src/io/Fpu.hpp`
-- **.encodeFmt()** (11 connections) — `src/io/Fpu.hpp`
-- **.sfStatus()** (7 connections) — `src/io/Fpu.hpp`
-- **.startMoveOut()** (7 connections) — `src/io/Fpu.hpp`
-- **.setCC()** (6 connections) — `src/io/Fpu.hpp`
-- **.armOut()** (6 connections) — `src/io/Fpu.hpp`
-- **.romConstant()** (5 connections) — `src/io/Fpu.hpp`
-- **.fmtLen()** (4 connections) — `src/io/Fpu.hpp`
-- **put32()** (4 connections) — `src/io/Fpu.cpp`
-- **put64()** (3 connections) — `src/io/Fpu.cpp`
-- **Status** (1 connections)
+- **MenuKey** (4 connections) — `src/android/AndroidMenu.hpp`
+- **click** (1 connections) — `src/android/AndroidMenu.hpp`
+- **label** (1 connections) — `src/android/AndroidMenu.hpp`
+- **scancode** (1 connections) — `src/android/AndroidMenu.hpp`
 
 ## Relationships
 
-- [Community 437](Community_437.md) (17 shared connections)
-- [Community 477](Community_477.md) (8 shared connections)
-- [Community 20](Community_20.md) (8 shared connections)
-- [Community 507](Community_507.md) (2 shared connections)
-- [Community 60](Community_60.md) (1 shared connections)
-- [Community 15](Community_15.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.cpp`
-- `src/io/Fpu.hpp`
+- `src/android/AndroidMenu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (50%)
-- INFERRED: 27 (50%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

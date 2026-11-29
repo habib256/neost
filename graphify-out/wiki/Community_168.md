@@ -1,35 +1,37 @@
 # Community 168
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Device** (15 connections) — `src/io/PortDevices.hpp`
-- **Bat2** (1 connections) — `src/io/PortDevices.hpp`
-- **Count** (1 connections) — `src/io/PortDevices.hpp`
-- **Cricket** (1 connections) — `src/io/PortDevices.hpp`
-- **JeanneDArc** (1 connections) — `src/io/PortDevices.hpp`
-- **LeaderBoard** (1 connections) — `src/io/PortDevices.hpp`
-- **Multiface** (1 connections) — `src/io/PortDevices.hpp`
-- **MusicMaster** (1 connections) — `src/io/PortDevices.hpp`
-- **None** (1 connections) — `src/io/PortDevices.hpp`
-- **ProSound** (1 connections) — `src/io/PortDevices.hpp`
-- **Rugby** (1 connections) — `src/io/PortDevices.hpp`
-- **Soccer** (1 connections) — `src/io/PortDevices.hpp`
-- **TenthFrame** (1 connections) — `src/io/PortDevices.hpp`
-- **Urc** (1 connections) — `src/io/PortDevices.hpp`
+- **Rig** (15 connections) — `tests/gemdos_dta_reuse_logic.cpp`
+- **.first()** (5 connections) — `tests/gemdos_dta_reuse_logic.cpp`
+- **.dta()** (3 connections) — `tests/gemdos_dta_reuse_logic.cpp`
+- **.name()** (3 connections) — `tests/gemdos_dta_reuse_logic.cpp`
+- **.next()** (3 connections) — `tests/gemdos_dta_reuse_logic.cpp`
+- **.trap()** (3 connections) — `tests/gemdos_dta_reuse_logic.cpp`
+- **string** (3 connections)
+- **.Rig()** (2 connections) — `tests/gemdos_dta_reuse_logic.cpp`
+- **Bus** (1 connections)
+- **Cpu68k** (1 connections)
+- **GemdosHd** (1 connections)
+- **bus** (1 connections) — `tests/gemdos_dta_reuse_logic.cpp`
+- **cpu** (1 connections) — `tests/gemdos_dta_reuse_logic.cpp`
+- **gemdos** (1 connections) — `tests/gemdos_dta_reuse_logic.cpp`
+- **intercepted** (1 connections) — `tests/gemdos_dta_reuse_logic.cpp`
 
 ## Relationships
 
-- [Community 51](Community_51.md) (2 shared connections)
+- [Community 41](Community_41.md) (3 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/PortDevices.hpp`
+- `tests/gemdos_dta_reuse_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
+- EXTRACTED: 24 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

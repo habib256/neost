@@ -1,33 +1,25 @@
 # Community 585
 
-> 5 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Log.cpp** (7 connections) — `src/util/Log.cpp`
-- **cstdarg** (5 connections)
-- **err()** (3 connections) — `src/util/Log.cpp`
-- **verr()** (3 connections) — `src/util/Log.cpp`
-- **va_list** (1 connections)
+- **retro_memory_map** (3 connections) — `src/libretro/libretro.h`
+- **descriptors** (1 connections) — `src/libretro/libretro.h`
+- **num_descriptors** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 579](Community_579.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 483](Community_483.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Log.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 3 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

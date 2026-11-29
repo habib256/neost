@@ -1,18 +1,16 @@
 # Community 21
 
-> 98 nodes
+> 100 nodes
 
 ## Key Concepts
 
-- **Config** (111 connections) — `src/gui/AppConfig.hpp`
-- **MidiInDev** (11 connections) — `src/gui/AppConfig.hpp`
-- **Mega ST / Mega STE — RTC, SCU, cache, SCC** (7 connections) — `docs/IMPLEMENTED.md`
+- **Config** (103 connections) — `src/gui/AppConfig.hpp`
+- **EnvOverrides** (9 connections) — `src/gui/AppConfig.hpp`
+- **MidiInDev** (9 connections) — `src/gui/AppConfig.hpp`
 - **MidiOutDev** (6 connections) — `src/gui/AppConfig.hpp`
-- **loadRtcFromConfig()** (5 connections) — `src/gui/App.cpp`
-- **snapshotRtc()** (5 connections) — `src/gui/App.cpp`
-- **Machine** (4 connections)
 - **string** (4 connections)
-- **.gatedLevel()** (2 connections) — `src/io/Scu.hpp`
+- **vector** (2 connections)
+- **time_t** (1 connections)
 - **acsi** (1 connections) — `src/gui/AppConfig.hpp`
 - **audioLatencyMs** (1 connections) — `src/gui/AppConfig.hpp`
 - **autoDongle** (1 connections) — `src/gui/AppConfig.hpp`
@@ -29,34 +27,29 @@
 - **dongle** (1 connections) — `src/gui/AppConfig.hpp`
 - **driveSound** (1 connections) — `src/gui/AppConfig.hpp`
 - **ethernec** (1 connections) — `src/gui/AppConfig.hpp`
-- *... and 73 more nodes in this community*
+- **falconNvram** (1 connections) — `src/gui/AppConfig.hpp`
+- **fastfdc** (1 connections) — `src/gui/AppConfig.hpp`
+- *... and 75 more nodes in this community*
 
 ## Relationships
 
-- [Community 101](Community_101.md) (12 shared connections)
-- [Community 214](Community_214.md) (4 shared connections)
+- [Community 101](Community_101.md) (10 shared connections)
 - [Community 11](Community_11.md) (3 shared connections)
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 23](Community_23.md) (3 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 51](Community_51.md) (2 shared connections)
-- [Community 508](Community_508.md) (2 shared connections)
-- [Community 104](Community_104.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
+- [Community 449](Community_449.md) (3 shared connections)
+- [Community 1](Community_1.md) (2 shared connections)
+- [Community 4](Community_4.md) (2 shared connections)
 - [Community 129](Community_129.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 314](Community_314.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/IMPLEMENTED.md`
-- `src/gui/App.cpp`
 - `src/gui/AppConfig.hpp`
-- `src/io/Scu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 124 (86%)
-- INFERRED: 20 (14%)
+- EXTRACTED: 123 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

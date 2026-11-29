@@ -1,33 +1,24 @@
 # Community 227
 
-> 20 nodes
+> 9 nodes
 
 ## Key Concepts
 
 - **Rig** (9 connections) — `tests/hayes_modem_logic.cpp`
-- **Listener** (7 connections) — `tests/hayes_modem_logic.cpp`
-- **main()** (7 connections) — `tests/hayes_modem_logic.cpp`
 - **string** (4 connections)
-- **dialCmd()** (3 connections) — `tests/hayes_modem_logic.cpp`
-- **.accept()** (3 connections) — `tests/hayes_modem_logic.cpp`
-- **peerSeesEof()** (3 connections) — `tests/hayes_modem_logic.cpp`
+- **.type()** (3 connections) — `tests/hayes_modem_logic.cpp`
 - **.waitFor()** (3 connections) — `tests/hayes_modem_logic.cpp`
-- **SocketHandle** (3 connections)
-- **expect()** (2 connections) — `tests/hayes_modem_logic.cpp`
-- **.open()** (2 connections) — `tests/hayes_modem_logic.cpp`
-- **.type()** (2 connections) — `tests/hayes_modem_logic.cpp`
-- **.~Listener()** (1 connections) — `tests/hayes_modem_logic.cpp`
 - **HayesModem** (1 connections)
 - **Mfp** (1 connections)
-- **fd** (1 connections) — `tests/hayes_modem_logic.cpp`
-- **port** (1 connections) — `tests/hayes_modem_logic.cpp`
 - **mfp** (1 connections) — `tests/hayes_modem_logic.cpp`
 - **modem** (1 connections) — `tests/hayes_modem_logic.cpp`
 - **out** (1 connections) — `tests/hayes_modem_logic.cpp`
 
 ## Relationships
 
-- [Community 253](Community_253.md) (6 shared connections)
+- [Community 253](Community_253.md) (2 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
+- [Community 56](Community_56.md) (1 shared connections)
 
 ## Source Files
 
@@ -35,8 +26,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 30 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 12 (86%)
+- INFERRED: 2 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

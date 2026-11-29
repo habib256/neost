@@ -1,11 +1,12 @@
 # Community 115
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
 - **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
 - **testSccRxStop()** (9 connections) — `tests/scc_rx_stop_logic.cpp`
+- **scc_rx_stop_logic.cpp** (6 connections) — `tests/scc_rx_stop_logic.cpp`
 - **.write()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
 - **main()** (2 connections) — `tests/scc_rx_stop_logic.cpp`
 - **.pop()** (2 connections) — `tests/scc_rx_stop_logic.cpp`
@@ -21,8 +22,8 @@
 
 ## Relationships
 
-- [Community 452](Community_452.md) (4 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
+- [Community 41](Community_41.md) (3 shared connections)
 - [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
@@ -31,7 +32,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 23 (96%)
+- EXTRACTED: 26 (96%)
 - INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
