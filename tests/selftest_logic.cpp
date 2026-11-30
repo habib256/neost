@@ -4587,11 +4587,12 @@ static void testDataCycle030() {
 
 // -----------------------------------------------------------------------------
 //  68030 : fautes de donnée imbriquées, trames abandonnées ou recopiées, CAS/CAS2/TAS
-//  (pile DataCycle de Moira, patch NeoST du 2026-11-30). [B] MC68030UM 3e éd. § 8.2.1
-//  p. 8-28 et § 8.2.2 p. 8-29/8-30 : DF effacé, le cycle n'est pas rejoué (lecture
-//  prise dans le DIB, écriture tenue pour faite) ; avec RM, l'instruction ENTIÈRE est
-//  réputée faite. Avant le patch : 17 fautes externes au lieu d'une (imbriquée), 2 au
-//  lieu d'une (trame recopiée), boucle sans fin (CAS égal, TAS).
+//  (trame autoportante, patch NeoST du 2026-11-30 proposé à l'amont). [B] MC68030UM
+//  3e éd. § 8.1.13 p. 8-26 : le RTE relit la trame entière ; § 8.2.1 p. 8-29 : DF
+//  effacé, le cycle n'est pas rejoué (lecture prise dans le DIB, écriture tenue pour
+//  faite) ; § 8.2.2 p. 8-30 : avec RM, l'instruction ENTIÈRE est réputée faite. Avant
+//  le patch : 17 fautes externes au lieu d'une (imbriquée), 2 au lieu d'une (trame
+//  recopiée), boucle sans fin (CAS égal, TAS).
 //  Mémoire de sortie : $900 D2, $904 D5 (fautes vues par le gestionnaire externe),
 //  $908 D6 (gestionnaire interne), $90C D3, $910 D4.
 // -----------------------------------------------------------------------------
@@ -4725,22 +4726,6 @@ static void testDataCycleNested030() {
                run(rom(cat(m, store), cat(cat(outerHead, clearDf(0xCAFEBABE)), rte), {0x60FE}, abandon)),
                0xCAFEBABE, 2, 1, 0xCAFEBABE, 0x77777777);
     }
-    // 40 trames abandonnées à des piles distinctes (plus que la pile n'en retient), puis
-    // la faute imbriquée : la pile bornée oublie les plus anciennes sans perdre la vivante.
-    {
-        W m = cat(setup, {0x23FC, 0x00E0, 0x0380, 0x0000, 0x0008, 0x7E27});   // MOVEQ #39,D7
-        const std::size_t loop = m.size();
-        m = cat(m, {0x2C4F, 0x2A7C, 0x00E0, 0x0000});
-        const std::size_t patch = m.size() - 1;
-        m = cat(m, {0x2639, 0x0100, 0x0800});
-        m[patch] = uint16_t(0x30 + 2 * m.size());
-        m = cat(m, {0x4FEF, 0xFF80});                   // LEA -128(A7),A7
-        m = cat(m, {0x51CF, uint16_t(-int(2 * (m.size() + 1 - loop)))});    // DBRA D7
-        m = cat(cat(m, toOuter), {0x2439, 0x0100, 0x0800});
-        expect("40 trames abandonnées, puis imbriquée",
-               run(rom(cat(m, store), outerCleared, innerCleared, {0x2E4E, 0x4ED5})),
-               0xCAFEBABE, 1, 1, 0x12345678, 0);
-    }
     // 4. Trame recopiée sur une autre pile (plus bas, plus haut) avant le RTE.
     for (uint32_t dst : {0x1FD000u, 0x1FF800u}) {
         const W outer = cat(cat(outerHead,
@@ -4775,9 +4760,29 @@ static void testDataCycleNested030() {
         expect("TAS sur page PMMU invalide, RM",
                run(rom(cat(cat(cat(setup, pmmu), {0x4AF9, 0x2000, 0x0800, 0x7842}), store), outer, {0x60FE})),
                0x11111111, 1, 0, 0, 0x42);
+        // Écriture fautive d'un TAS (lecture de la ROM servie, écriture refusée) :
+        // trame COURTE ($A), RM posé, adresse de reprise dans le mot interne SP+$14.
+        // Le gestionnaire relève format/vecteur ($914), SSW ($916) et ce mot ($918).
+        const W tas = {0x4AF9, 0x00E0, 0x0380};         // TAS $E00380
+        const W main_ = cat(cat(cat(setup, tas), {0x7842}), store);
+        const uint32_t behind = 0xE00030u + 2u * uint32_t(setup.size() + tas.size());
+        const W probe = {0x33EF, 0x0006, 0x0000, 0x0914,     // MOVE.W 6(A7),$914
+                         0x33EF, 0x000A, 0x0000, 0x0916,     // MOVE.W $A(A7),$916
+                         0x23EF, 0x0014, 0x0000, 0x0918};    // MOVE.L $14(A7),$918
+        Machine tt(2u << 20, CpuCore::Moira, MachineType::Tt);
+        boot(tt, rom(main_, cat(cat(cat(outerHead, probe), clearDf(0)), rte), {0x60FE}));
+        tt.cpu.run(400000);
+        expect("TAS à écriture fautive, RM", result(tt), 0x11111111, 1, 0, 0, 0x42);
+        checkHex("TAS à écriture fautive : trame courte, vecteur 2", tt.bus.read16(0x914), 0xA008u);
+        checkBool("TAS à écriture fautive : SSW écriture avec RM, sans RW",
+                  (tt.bus.read16(0x916) & 0x01C0) == 0x0180, true);
+        checkHex("TAS à écriture fautive : reprise derrière l'instruction (SP+$14)",
+                 tt.bus.read32(0x918), behind);
     }
     // 6. État sauvegardé au milieu de la faute imbriquée (première instruction du
-    //    gestionnaire interne) : même issue que l'exécution continue (format v71).
+    //    gestionnaire interne) : même issue que l'exécution continue (format v71 :
+    //    les deux trames sont en mémoire, seule la complétion en attente est dans
+    //    le bloc `dataCycle`).
     {
         const Out ref = run(romNested);
         Machine m(2u << 20, CpuCore::Moira, MachineType::Tt);

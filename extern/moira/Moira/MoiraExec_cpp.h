@@ -1635,7 +1635,7 @@ Moira::execCas(u16 opcode)
 
     u32 ea, data;
 
-    // NEOST : cycles de l'opérande verrouillés (RM dans le SSW du 68030)
+    // The operand is accessed in a read-modify-write cycle
     RmwGuard rmw(rmwCycle);
 
     readExt<C>();
@@ -1689,7 +1689,7 @@ Moira::execCas2(u16 opcode)
     int du1 = _______xxx______(queue.irc);
     int rn1 = xxxx____________(queue.irc);
 
-    // NEOST : cycles de l'opérande verrouillés (RM dans le SSW du 68030)
+    // The operands are accessed in a read-modify-write cycle
     RmwGuard rmw(rmwCycle);
 
     readExt<C>();
@@ -5111,7 +5111,9 @@ Moira::readRteFrame68020(u16 &newsr, u32 &newpc)
         // Like UAE, read the status register, the program counter and the format word, in this order
         newsr = (u16)read<C, AddrSpace::DATA, Word>(frameBase);
         newpc = read<C, AddrSpace::DATA, Long>(frameBase + 2);
-        u16 format = (u16)(read<C, AddrSpace::DATA, Word>(frameBase + 6) >> 12);
+        u16 word = (u16)read<C, AddrSpace::DATA, Word>(frameBase + 6);
+        u16 format = word >> 12;
+        u16 offset = word & 0xFFF;
 
         if (!supportsFrameFormat(cpuModel, format)) {
 
@@ -5136,63 +5138,37 @@ Moira::readRteFrame68020(u16 &newsr, u32 &newpc)
             case 0b1011: size = 92; break;  // Long bus fault frame
         }
 
-        // Check whether the handler has completed a faulted data cycle (68030)
-        // NEOST : la trame se retrouve dans la pile des fautes de donnée (DataCycle),
-        // par son emplacement et son PC empilé ; à défaut, par son contenu (trame
-        // recopiée sur une autre pile avant le RTE) : PC, adresse de faute et SSW
-        // hors des bits que le gestionnaire peut modifier (DF, RB, RC — [B] MC68030UM
-        // 3e éd. § 8.2.2 p. 8-30). Les trames sous celle-ci sont oubliées.
-        if (dataCycle.count && (format == 0b1010 || format == 0b1011)) {
+        // Check whether the handler has completed a faulted data cycle (68030).
+        // A bus fault frame without a pending data fault and without a faulted
+        // pipe stage belongs to a data cycle that needs no rerun: "it assumes
+        // that the data input buffer value on the stack is valid for a read or
+        // that the data has been correctly written to memory for a write (or
+        // that no data fault occurred)" (MC68030UM 8.2.1).
+        // NEOST : trame autoportante, comme le processeur et UAE (cf. DataCycle).
+        bool busFault = (format == 0b1010 || format == 0b1011) && offset == 2 * 4;
 
-            constexpr u16 mutableBits = SSW030::DF | SSW030::RB | SSW030::RC;
-            int match = -1;
-            u16 ssw = 0;
+        if (busFault && cpuModel >= CPUModel::M68EC030) {
 
-            for (int i = dataCycle.count - 1; i >= 0 && match < 0; i--) {
-                auto &f = dataCycle.frames[i];
-                if (f.frameSp == frameBase && f.pc == newpc) {
-                    ssw = (u16)read<C, AddrSpace::DATA, Word>(frameBase + 0x0A);
-                    match = i;
-                }
-            }
-            for (int i = dataCycle.count - 1; i >= 0 && match < 0; i--) {
-                auto &f = dataCycle.frames[i];
-                if (f.pc == newpc && bool(f.ssw & SSW030::RW) == (format == 0b1011)) {
-                    u16 s = (u16)read<C, AddrSpace::DATA, Word>(frameBase + 0x0A);
-                    u32 a = read<C, AddrSpace::DATA, Long>(frameBase + 0x10);
-                    if (a == f.addr && (s & ~mutableBits) == (f.ssw & ~mutableBits)) { ssw = s; match = i; }
-                }
-            }
+            u16 ssw = (u16)read<C, AddrSpace::DATA, Word>(frameBase + 0x0A);
 
-            if (match >= 0) {
+            if (!(ssw & (SSW030::DF | SSW030::FB | SSW030::FC))) {
 
-                auto f = dataCycle.take(match);
+                if (ssw & SSW030::RM) {
 
-                // The DF bit is cleared if the processor must not rerun the cycle
-                if (!(ssw & SSW030::DF)) {
+                    // The handler has emulated the entire instruction (CAS, CAS2, TAS)
+                    if (u32 next = read<C, AddrSpace::DATA, Long>(frameBase + 0x14); next) newpc = next;
 
-                    if (f.ssw & SSW030::RM) {
+                } else if (bool write = !(ssw & SSW030::RW); write || format == 0b1011) {
 
-                        // The handler has emulated the entire instruction (CAS, CAS2, TAS)
-                        newpc = f.next;
-
-                    } else {
-
-                        // A read takes its value from the data input buffer (long format only)
-                        bool write = !(f.ssw & SSW030::RW);
-                        if (write || format == 0b1011) {
-
-                            dataCycle.data = write ? 0 : read<C, AddrSpace::DATA, Long>(frameBase + 0x2C);
-                            dataCycle.pc = newpc;
-                            dataCycle.addr = f.addr;
-                            dataCycle.ssw = f.ssw;
-                            dataCycle.completed = true;
-                        }
-                    }
+                    // A read takes its value from the data input buffer (long format only)
+                    dataCycle.data = write ? 0 : read<C, AddrSpace::DATA, Long>(frameBase + 0x2C);
+                    dataCycle.addr = read<C, AddrSpace::DATA, Long>(frameBase + 0x10);
+                    dataCycle.ssw = ssw;
+                    dataCycle.pc = newpc;
+                    dataCycle.completed = true;
                 }
             }
         }
-        if (dataCycle.count) dataCycle.discardBelow(frameBase + size);
 
         // Like UAE, skip the rest of the frame without reading it
         reg.sp = frameBase + size;
@@ -5552,7 +5528,7 @@ Moira::execTasEa(u16 opcode)
         constexpr int delay = M == Mode::PI ? 4 : (M == Mode::AI || M == Mode::PD || M == Mode::IX) ? 2 : 0;
         if constexpr (delay) SYNC(delay);
 
-        // NEOST : cycles de l'opérande verrouillés (RM dans le SSW du 68030)
+        // The operand is accessed in a read-modify-write cycle
         RmwGuard rmw(rmwCycle);
 
         readOp<C, M, Byte>(dst, &ea, &data);

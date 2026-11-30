@@ -231,7 +231,7 @@ Moira::writeStackFrame1001(u16 sr, u32 pc, u32 ia, u16 nr)
 }
 
 template <Core C> void
-Moira::writeStackFrame1010(u16 sr, u32 pc, u16 nr, u16 ssw, u32 addr, u32 dataOut, u16 stageC, u16 stageB)
+Moira::writeStackFrame1010(u16 sr, u32 pc, u16 nr, u16 ssw, u32 addr, u32 dataOut, u16 stageC, u16 stageB, u32 internal)
 {
     // Internal registers
     push<C, Word>(0);
@@ -240,9 +240,9 @@ Moira::writeStackFrame1010(u16 sr, u32 pc, u16 nr, u16 ssw, u32 addr, u32 dataOu
     // Data output buffer
     push<C, Long>(dataOut);
 
-    // Internal registers
-    push<C, Word>(0);
-    push<C, Word>(0);
+    // Internal registers (see DataCycle)
+    push<C, Word>(u16(internal));
+    push<C, Word>(u16(internal >> 16));
 
     // Data cycle fault address
     push<C, Long>(addr);
@@ -270,7 +270,7 @@ Moira::writeStackFrame1010(u16 sr, u32 pc, u16 nr, u16 ssw, u32 addr, u32 dataOu
 }
 
 template <Core C> void
-Moira::writeStackFrame1011(u16 sr, u32 pc, u32 ia, u16 nr, u16 ssw, u32 addr, u32 dataOut, u16 stageC, u16 stageB)
+Moira::writeStackFrame1011(u16 sr, u32 pc, u32 ia, u16 nr, u16 ssw, u32 addr, u32 dataOut, u16 stageC, u16 stageB, u32 internal)
 {
     // Internal registers
     push<C, Long>(0);
@@ -306,9 +306,9 @@ Moira::writeStackFrame1011(u16 sr, u32 pc, u32 ia, u16 nr, u16 ssw, u32 addr, u3
     // Data output buffer
     push<C, Long>(dataOut);
 
-    // Internal registers
-    push<C, Word>(0);
-    push<C, Word>(0);
+    // Internal registers (see DataCycle)
+    push<C, Word>(u16(internal));
+    push<C, Word>(u16(internal >> 16));
 
     // Data cycle fault address
     push<C, Long>(addr);
@@ -439,9 +439,6 @@ Moira::execAddressError(StackFrame frame, int delay)
         if (op == 0x4E75) ssw |= 0x40;
         if (op == 0x4E77) ssw |= 0x60;
         writeStackFrame1011<C>(status, 0, pc0Now, 3, ssw, frame.addr, 0, stageC, stageB);
-
-        // NEOST : comme une bus error, la trame efface les fautes de donnée qu'elle recouvre
-        dataCycle.discardBelow(reg.sp + 0x5C);
     }
 
     // Jump to exception vector
@@ -519,24 +516,19 @@ Moira::execBusError(StackFrame frame, int delay, const Registers *saved)
         bool write = !(frame.ssw & SSW030::RW) && (frame.ssw & SSW030::DF);
         u32 dataOut = write ? frame.data : 0;
 
+        // A read-modify-write instruction is skipped by RTE if the handler has
+        // emulated it. The address behind the instruction is kept in the frame.
+        // NEOST : mot interne à SP+$14 (cf. DataCycle, MoiraTypes.h).
+        u32 next = (frame.ssw & SSW030::RM) ? frame.pc : 0;
+
         if (write) {
-            writeStackFrame1010<C>(status, reg.pc0, 2, frame.ssw, frame.addr, dataOut, stageC, stageB);
+            writeStackFrame1010<C>(status, reg.pc0, 2, frame.ssw, frame.addr, dataOut, stageC, stageB, next);
         } else {
-            writeStackFrame1011<C>(status, frame.pc, reg.pc0, 2, frame.ssw, frame.addr, dataOut, stageC, stageB);
+            writeStackFrame1011<C>(status, frame.pc, reg.pc0, 2, frame.ssw, frame.addr, dataOut, stageC, stageB, next);
         }
 
-        // Remember a faulted data cycle. The handler may complete it (see DataCycle).
-        // NEOST : une pile de trames au lieu d'une case (fautes imbriquées). Les
-        // trames sous la pile d'entrée ont été abandonnées sans RTE : oubliées.
-        // [B] MC68030UM 3e éd. § 8.2.2 p. 8-30 : avec RM, l'instruction entière est
-        // réputée faite quand DF est effacé ; `next` désigne la suivante (frame.pc =
-        // reg.pc au moment de la faute : tous les mots d'extension sont consommés,
-        // reg.pc désigne le mot qui suit, l'instruction suivante).
+        // A pending completion belongs to the instruction that has just faulted
         dataCycle.completed = false;
-        dataCycle.discardBelow(entrySsp);
-        if (frame.ssw & SSW030::DF) {
-            dataCycle.push({ reg.sp, reg.pc0, (frame.ssw & SSW030::RM) ? frame.pc : 0, frame.addr, frame.ssw });
-        }
 
     } else {
 

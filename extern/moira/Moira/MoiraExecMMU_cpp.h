@@ -189,8 +189,6 @@ Moira::translate(u32 addr, u8 fc, bool *ci)
 
                 frame.ssw = (prog ? SSW030::FB | SSW030::RB : SSW030::DF) | size | (fc & 7);
                 if (!write) frame.ssw |= SSW030::RW;
-
-                // NEOST : cycle verrouillé de CAS, CAS2, TAS (cf. completeBusError)
                 if (rmwCycle && !prog) frame.ssw |= SSW030::RM;
             }
 

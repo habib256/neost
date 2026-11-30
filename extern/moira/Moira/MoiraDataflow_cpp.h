@@ -252,10 +252,7 @@ Moira::computeEAfull(u32 an)
     // Check if index is present
     if (!is) xn = (lw ? readR(rn) : SEXT<Word>(readR(rn))) << scale;
 
-    // Compute effective address
-    // NEOST : la lecture du pointeur d'indirection n'est pas un cycle de l'opérande
-    // verrouillé (RM) d'un CAS ou d'un TAS. Une faute la laisse à faux ; le garde de
-    // l'instruction la remet à faux de toute façon.
+    // Compute effective address (fetching the indirect address is no read-modify-write cycle)
     bool rmw = rmwCycle;
     rmwCycle = false;
     if (iis & 0b100) {
@@ -1297,10 +1294,9 @@ Moira::completeBusError(BusError &e, u32 addr, bool instructionFetch)
         e.stackFrame.ssw = (prog ? SSW030::FB | SSW030::RB : SSW030::DF) | size | (fc & 7);
         if (!W) e.stackFrame.ssw |= SSW030::RW;
 
-        // NEOST : cycle verrouillé de CAS, CAS2, TAS (68030). Le PC du moment
-        // (mot qui suit le dernier mot d'extension) sert au RTE à sauter l'instruction
-        // entière quand le gestionnaire efface DF ; makeFrame le pose de même
-        // pour une faute de la PMMU. [B] MC68030UM 3e éd. § 8.2.1-8.2.2 p. 8-28/8-30.
+        // A read-modify-write cycle (CAS, CAS2, TAS) is marked by RM. The program
+        // counter points behind the instruction, as all extension words have been
+        // consumed. It is stacked to let RTE skip the instruction (see DataCycle).
         if (rmwCycle && !prog && cpuModel >= CPUModel::M68EC030) {
             e.stackFrame.ssw |= SSW030::RM;
             e.stackFrame.pc = reg.pc;
