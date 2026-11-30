@@ -1,5 +1,24 @@
 # Changelog — NeoST
 
+## 2026-11-30 — MC68030 : fautes de donnée imbriquées et CAS/TAS
+
+- Une bus error de donnée survenue dans le gestionnaire d'une autre ne fait plus
+  perdre la complétion de la première : le RTE du gestionnaire externe rejouait
+  le cycle, qui refautait (17 fautes au lieu d'une, sans fin). Comme le 68030 et
+  UAE, le RTE relit désormais tout dans la trame (SSW, adresse de faute, tampon
+  d'entrée) : les fautes s'imbriquent et une trame recopiée ailleurs se complète.
+  Moira ne retient plus que la complétion en attente. Une première version, qui
+  gardait une pile de trames, est remplacée par cette conception plus simple,
+  proposée à l'amont.
+- CAS, CAS2 et TAS fautifs posent le bit RM ; si le gestionnaire efface DF, le
+  RTE reprend après l'instruction, comme le décrit le manuel du 68030. Le CAS égal
+  et le TAS bouclaient sans fin.
+- Format d'état v71 ; les états v70 sont refusés. Contre main, empreintes
+  `machine` et `cpu` identiques sur ST, STE, Mega STE et TT, sondes du Falcon
+  identiques ; seul le bloc `dataCycle` change de taille. Le mot interne de la
+  trame s'écrit en deux mots : une écriture longue changeait l'historique du bus
+  de données sérialisé. Détail → `extern/moira/NEOST_VENDOR.md`.
+
 ## 2026-11-30 — libretro : reprise d'état sous Windows
 
 - Le job `libretro-windows` échouait depuis `929c7675` sur `state_audio_phase` et

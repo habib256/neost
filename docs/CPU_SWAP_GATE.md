@@ -34,7 +34,9 @@ PMMU, 68882, `restart` et `dataCycle` sont dans la section CPU exclue de `machin
 absents de `archState()`. Un import qui les touche se vérifie par
 `--state-hash-every` (état complet) avant/après, et par la reprise d'un état pris au
 milieu d'un gestionnaire de bus error (`neost-selftest`, « 68030 — cycle de donnée
-fautif complété »).
+fautif complété » et « 68030 — fautes de donnée imbriquées, abandonnées, recopiées,
+RM »). Une forme d'accès changée dans l'écriture d'une trame (un long au lieu de deux
+mots) se voit, elle, dans `machine` : l'historique du bus de données est sérialisé.
 
 ```sh
 # 1. Sur la base immédiate du portage, avec l'ancien cœur et le palier full vert :
@@ -116,8 +118,10 @@ renommage dans l'amont se reporte ici, une disparition demande un équivalent.
 Sur 68030 (`serialize030`) : `budget`, `iCache`, `dCache`, `mmu.mmu030` (CRP, SRP, TC,
 TT0/1, MMUSR, ATC), `fpu` (registres, FPCR/FPSR/FPIAR, environnement), `restart`
 (reprise d'instruction après bus error) et `dataCycle` (cycle de donnée complété par
-le gestionnaire, format v70). Un champ d'état ajouté par l'amont à l'un d'eux entre
-dans `serialize030`, avec une nouvelle version de format.
+le gestionnaire, format v70 ; v71 : `completed`, `pc`, `addr`, `ssw`, `data` seulement,
+la trame de bus error étant relue au RTE). `rmwCycle` (vrai pendant CAS/CAS2/TAS,
+garde `RmwGuard`) est transitoire, remis à faux au reset, hors état. Un champ d'état ajouté par
+l'amont à l'un d'eux entre dans `serialize030`, avec une nouvelle version de format.
 La carte de chaleur et les plages surveillées lisent `instrStreamRead()` (patch NeoST :
 `getFC()`, `fcSource` et le drapeau `pcRelData`) pour séparer le flux d'instructions des
 lectures de données ; rien de cela n'entre dans l'état. La carte mesure la longueur d'une
@@ -165,5 +169,6 @@ Détail et preuves → `extern/moira/NEOST_VENDOR.md`. Origine des adaptations �
 | 2026-11-30 | MC68030 : adresse LOGIQUE du cycle fautif dans la trame de faute de donnée (`completeBusError`, branche 030) — à reporter en amont |
 | 2026-11-30 | `pcRelData` aussi sur le mot lu en trop par MOVEM (68000) en mode relatif au PC |
 | 2026-11-30 | délégué `watchAddress` (comparaison des watchpoints sur adresse normalisée) ; `instrStreamRead()` : MOVES en espace programme = donnée ; doc de `WatchAccess::FETCH` corrigée |
+| 2026-11-30 | MC68030 : trame de bus error autoportante (RTE relit SSW, adresse de faute et DIB ; `DataCycle` réduit à la complétion en attente) ; bit RM de CAS/CAS2/TAS (`rmwCycle`, `RmwGuard`), adresse de reprise au mot interne SP+$14 (`writeStackFrame1010/1011`, argument `internal`, écrit en deux mots), instruction entière faite si DF effacé — proposé à l'amont (branche `68030-data-fault-completion`) |
 
 Le moyen le plus sûr : un `diff` de `extern/moira/Moira` contre le pin officiel, en mode 68000.

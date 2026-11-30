@@ -65,13 +65,9 @@ Suites de la mise à jour (chasse du 2026-11-30) :
   dans un cas de ses tests unitaires (`Tests/Unit/MmuExecTests.cpp`, « The 68030
   frame keeps the address the host has signaled ») : `tools/run_moira_runner.sh`
   y attend l'adresse logique pour la copie vendorisée, et le dit.
-- **À signaler à l'amont, non corrigé ici.** `dataCycle` n'a qu'une case : une
-  faute de donnée DANS le gestionnaire d'une autre écrase la première, dont la
-  complétion est perdue (reproduction : une faute imbriquée, le gestionnaire
-  interne efface DF puis RTE, l'externe aussi). Soupçons notés : CAS/CAS2/TAS avec
-  DF effacé (MC68030UM § 8.2.2 : l'instruction ENTIÈRE est alors réputée faite,
-  Moira ne complète que le cycle) ; trame recopiée sur une autre pile avant le RTE
-  (`frameBase == dataCycle.frameSp` échoue). Suivi : `TODO.md` § 9.
+- **Fautes de donnée imbriquées, trames recopiées, CAS/CAS2/TAS** — correction
+  proposée à l'amont (format v71) : section *MC68030 : trame de bus error
+  autoportante et bit RM* ci-dessous.
 
 | Domaine | Traitement pour NeoST |
 |---|---|
@@ -79,11 +75,106 @@ Suites de la mise à jour (chasse du 2026-11-30) :
 | Horloge et arbitrage | Délégués avant/après chaque cycle physique du 68000, verrou TAS, position des accès longs, broches et acquittement d'interruption datés. |
 | STOP, exceptions et débogage | Échantillon IPL différé en option, délai après STOP, observation des fautes, halt au reset, délégué des opcodes GEMDOS, watchpoints sur adresse de bus. |
 | Prélecture et accès | Examiner les verdicts du banc fx68k et les tests SR/CCR pour le mot réellement chargé en IRD. La file amont comporte désormais EDB ; la valeur architecturale du PC passe par les accesseurs amont. |
-| État machine | Format v70 : registres et file du 68000 par champ (v69), cycle de donnée fautif du 68030 (`dataCycle`, v70). Les options de processus se réappliquent au chargement. Un état d'une autre version est refusé à l'en-tête (message « unsupported format ») : il exige le binaire qui l'a écrit. |
+| État machine | Format v71 : registres et file du 68000 par champ (v69), cycle de donnée fautif du 68030 (`dataCycle`, v70), réduit à la complétion en attente (5 champs, v71 : trame autoportante). Les options de processus se réappliquent au chargement. Un état d'une autre version est refusé à l'en-tête (message « unsupported format ») : il exige le binaire qui l'a écrit. |
 
 Les sections datées qui suivent décrivent la provenance des adaptations et le
 pin de départ de la **première** vendorisation. Le plan de vérification du
 présent import est dans [MIGRATION_MOIRA_070.md](../../docs/MIGRATION_MOIRA_070.md).
+
+## MC68030 : trame de bus error autoportante et bit RM (2026-11-30)
+
+Défaut de l'amont `67e7a468`, constaté par exécution (TT, gestionnaires qui
+effacent DF dans la trame puis font RTE). `DataCycle` retenait UNE trame, par son
+emplacement (`stacked`, `frameSp`), et le RTE ne la complétait qu'à cet endroit :
+
+- **Faute imbriquée.** Le gestionnaire d'une faute de donnée sonde lui-même une
+  adresse fautive : la faute interne écrasait la case, son RTE la consommait, et
+  le RTE externe rejouait le cycle. 17 fautes externes et 16 internes (plafond du
+  test) au lieu de 1 et 1 ; 2 externes au lieu d'une quand l'interne est rejouée
+  (DF laissé à 1, page PMMU validée).
+- **Trame recopiée** sur une autre pile avant le RTE (plus bas ou plus haut) :
+  `frameBase == frameSp` échouait, le cycle était rejoué (2 fautes au lieu d'une).
+- **CAS, CAS2, TAS.** Moira ne posait pas le bit RM et ne connaissait que la
+  complétion du seul cycle : le CAS égal et le TAS redémarrés écrivaient pour de
+  bon à l'adresse fautive, nouvelle faute d'écriture, dont la complétion ne
+  valait que pour l'écriture : la lecture refautait, **boucle sans fin**.
+- `restart` n'est pas en cause sur 68030 : les registres y sont restaurés à la
+  faute et la trame porte le PC de l'instruction ; une faute imbriquée rejouée
+  deux fois (DF à 1 partout, postincrément compris) donne le bon résultat. Sur
+  68020 (mode UAE, hors NeoST), la même faiblesse existe : constatée sur l'amont,
+  `MOVE.L (A0)+,(A1)+` à écriture fautive avec une sonde fautive dans le
+  gestionnaire laisse A0 incrémenté deux fois ($3108 au lieu de $3104). Non corrigé.
+
+[B] Motorola, MC68030 User's Manual, 3e éd. (1990), `extern/datasheets/MC68030_UM_3ed_1990.pdf`
+(sha256 `ec2a2e6c…f08d185d`) : § 8.1.13 p. 8-26, au RTE « the processor reads the
+entire frame into the proper internal registers » ; § 8.2.1 p. 8-29, DF effacé, le
+processeur « assumes that the data input buffer value on the stack is valid for a
+read or that the data has been correctly written to memory for a write (or that no
+data fault occurred) » ; § 8.2.2 p. 8-30, avec RM, le RTE tient l'instruction ENTIÈRE
+pour faite, « even if the fault occurred on the first read cycle », et le
+gestionnaire ne modifie de la trame que le DIB, la copie du SR et, dans le SSW, DF,
+RB et RC. [D] WinUAE 6.1.0, `cpummu30.cpp:2892-2990` (`m68k_do_rte_mmu030`, copie de
+l'amont Moira @ 67e7a468 dans `Tests/ThirdParty/UAE/src`) : le RTE relit SSW,
+adresse de faute, DIB et le mot interne SP+$14 dans la trame, rien d'ailleurs.
+
+Correction, conception de la branche amont `68030-data-fault-completion`, proposée
+à l'amont avec l'adresse de faute logique ([issue
+#54](https://github.com/dirkwhoffmann/Moira/issues/54)) ; la copie vendorisée en
+est identique, aux commentaires `NEOST :` près (`MoiraTypes.h`,
+`MoiraExceptions.h`, `MoiraExceptions_cpp.h`, `MoiraExec_cpp.h`,
+`MoiraDataflow_cpp.h`, `MoiraExecMMU_cpp.h`, `Moira.h`, `Moira.cpp`) :
+
+- **Trame autoportante.** `DataCycle` ne garde que la complétion en attente pour
+  l'instruction redémarrée (`completed`, `pc`, `addr`, `ssw`, `data`) ; plus de
+  `stacked` ni de `frameSp`. Au RTE (`readRteFrame68020`), une trame de bus error
+  (format $A/$B, décalage de vecteur 2*4) sur 68030 dont le SSW n'a ni DF, ni FB,
+  ni FC appartient à un cycle de donnée sans reprise : SSW, adresse de faute
+  (SP+$10) et DIB (SP+$2C, format long) sont relus dans la trame. Les fautes
+  s'imbriquent, et une trame recopiée ailleurs se complète de même.
+- **RM.** `rmwCycle` (garde `RmwGuard` dans `execCas`, `execCas2`, `execTasEa` du
+  cœur 68020+), suspendu pendant la lecture du pointeur d'une indirection mémoire
+  (`computeEAfull`) : une faute de donnée du 68030 y pose RM (`completeBusError`,
+  branche 030, et faute PMMU). `completeBusError` range alors dans la trame le PC
+  du moment (`reg.pc` : tous les mots d'extension consommés, l'instruction
+  suivante) ; `execBusError` l'écrit dans le mot interne SP+$14 (nouveau dernier
+  argument `internal` de `writeStackFrame1010/1011`). DF effacé + RM : le RTE
+  reprend à cette adresse avec le SR de la trame (le gestionnaire a émulé
+  l'instruction), sans complétion ni redémarrage. DF à 1 : instruction rejouée
+  entière, comme avant.
+- `execBusError` ne fait plus que `dataCycle.completed = false` : une complétion
+  en attente appartient à l'instruction qui vient de fauter.
+- **Piège.** Le mot interne SP+$14 s'écrit en DEUX mots de 16 bits, comme les deux
+  `push<C, Word>(0)` d'avant : une écriture longue à la place de deux mots retire
+  un mot de l'historique du bus de données que NeoST sérialise
+  (`Bus::videoBusClock/videoBusWord`), et l'empreinte `machine` du TT divergeait
+  dès la première bus error du boot (sonde de taille RAM de TOS 3.06, $E00170).
+
+`rmwCycle` est transitoire : faux entre deux instructions (garde RAII, déroulée
+aussi par l'abandon d'une instruction garée), remis à faux au reset, hors état ; un
+état ne se prend ni ne se charge pendant une instruction garée
+(`Machine::parkedInInstruction`).
+
+Grades restants. [F] RM posé sur le cycle de l'opérande seul, pas sur la lecture du
+pointeur d'une indirection mémoire ; registres vus par le gestionnaire = ceux
+d'avant l'instruction (restaurés par Moira) — ce que le silicium montre d'un
+(An)+ au moment de la faute n'est pas tranché. Tranché par : un CAS (An)+ fautif
+sur un vrai 68030. [F] Le MMU du 68030 traite tout cycle RMC comme une écriture
+pour la protection (§ 8.2.3 p. 8-31) : non modélisé. [F] Le RTE relit le SSW de
+toute trame de bus error du 68030, y compris d'une faute du flux d'instructions
+(un accès de plus qu'avant) ; le vrai processeur relit la trame entière.
+
+Effet mesuré contre main (`32f61a93`), à options égales : `--arch-hash-every 10`
+identique, empreintes `machine` ET `cpu`, sur 600 trames (EmuTOS 192 et 256 Ko,
+TOS 1.04 FR, TOS 2.06 Mega STE) et sur 3 000 trames (TT, TOS 3.06 UK et DE) ;
+sondes RAM du Falcon (TOS 4.04, `--mem 4m`, 3 000 trames) et captures finales
+identiques. États `--save-state` du TT à 3 000 trames identiques à l'octet hors de
+l'en-tête (version, CRC) et du bloc `dataCycle` (20 → 15 octets). Gardes :
+`neost-selftest`, « 68030 — fautes de donnée imbriquées, abandonnées, recopiées, RM »
+(imbriquées dans les quatre combinaisons de DF, abandon puis faute, accès légitime
+et nouvelle faute, trame recopiée plus bas et plus haut, CAS.L abs, CAS.W d16, CAS2,
+TAS (An), TAS d16, CAS ([A2]), TAS sur page PMMU, TAS à écriture fautive en trame
+courte avec RM et adresse de reprise, état pris dans le gestionnaire interne puis
+rechargé) ; `tools/run_moira_runner.sh` vert sans adaptation nouvelle.
 
 ## En-têtes standard explicites (2026-11-09)
 

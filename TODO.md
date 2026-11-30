@@ -681,14 +681,14 @@ partagent leurs sources. La chaîne MFP→IPL de NeoST ajoute ses propres délai
   prêt de 32 cycles pendant un MULU ne le retarde pas du tout. NeoST facture 32 cycles par rafale
   sans condition (`Fdc::billDmaCycles`). À éprouver dans l'arbitrage du bus de NeoST. → `docs/FX68K_BENCH.md` § *Bus prêté à un DMA*
 
-- **MC68030 : faute de donnée imbriquée et complétions partielles** · P3 ⏸ amont · [B] — `dataCycle`
-  (Moira amont `67e7a468`) n'a qu'une case : une faute de donnée dans le gestionnaire d'une autre
-  écrase la première, dont la complétion par DF effacé est perdue (la faute externe est rejouée).
-  Soupçons du même mécanisme : CAS/CAS2/TAS avec DF effacé, que le MC68030 User's Manual (3e éd.,
-  § 8.2.2 p. 8-30) tient pour l'instruction entière faite ; trame recopiée sur une autre pile avant
-  le RTE. Limite de conception de l'amont : à lui signaler avec la reproduction (deux bus errors
-  imbriquées sur TT-RAM absente, gestionnaires qui effacent DF), pas à corriger dans NeoST.
-  → `extern/moira/NEOST_VENDOR.md` § *Mise à jour amont du 2026-11-30*
+- **MC68030 : cycles RMC et registres à la faute** · P3 ⭘ · [F] — fautes imbriquées, trames
+  recopiées et CAS/CAS2/TAS à DF effacé sont corrigés (trame autoportante du 2026-11-30, proposée
+  à l'amont). Restent : le MMU du 68030 traite tout cycle RMC comme une écriture pour la protection
+  (MC68030 User's Manual, 3e éd., § 8.2.3 p. 8-31), non modélisé ; RM n'est pas posé sur la lecture
+  du pointeur d'une indirection mémoire ; un (An)+ ou -(An) d'un CAS fautif est vu par le gestionnaire
+  avant modification. Tranché par : un CAS (An)+ fautif sur un vrai 68030. Sur 68020 (mode UAE, hors
+  NeoST), `restart` retient une seule trame, comme l'ancien `dataCycle` : à signaler à l'amont.
+  → `extern/moira/NEOST_VENDOR.md` § *MC68030 : trame de bus error autoportante et bit RM*
 
 ### Dette de l'adaptateur CPU
 

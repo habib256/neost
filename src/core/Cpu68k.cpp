@@ -865,7 +865,11 @@ public:
         // v70 : cycle de donnée fautif que le gestionnaire peut compléter (DataCycle de
         // Moira, MC68030UM § 8.2.1). Sans lui, un état pris entre la faute et le RTE
         // rejouait le cycle au lieu de le compléter : une bus error de trop.
-        ar(dataCycle.stacked); ar(dataCycle.completed); ar(dataCycle.frameSp);
+        // v71 : la trame est autoportante (le RTE y relit SSW, adresse de faute et DIB,
+        // comme le processeur) : il ne reste que la complétion en attente pour
+        // l'instruction redémarrée. `rmwCycle` (CAS/CAS2/TAS) est transitoire, faux
+        // entre deux instructions (garde RAII, remis à faux au reset) : hors état.
+        ar(dataCycle.completed);
         ar(dataCycle.pc); ar(dataCycle.addr); ar(dataCycle.ssw); ar(dataCycle.data);
     }
 
