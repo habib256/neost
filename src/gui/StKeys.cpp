@@ -90,6 +90,23 @@ uint8_t positionalScancode(int key) {
 // (écran figé sur le démarrage EmuTOS). Le port GLFW web dérive la touche de
 // KeyboardEvent.keyCode, qui pour les LETTRES suit déjà la disposition hôte
 // (A d'un AZERTY = 65) : on en tire le caractère ; le reste passe en positionnel.
+namespace {
+KeyNameHook g_keyNameHook = nullptr;
+}
+
+void setKeyNameHook(KeyNameHook hook) { g_keyNameHook = hook; }
+
+const char* hostKeyName(int key, int scancode) {
+    if (g_keyNameHook) return g_keyNameHook(key, scancode);
+#ifdef __EMSCRIPTEN__
+    (void)key; (void)scancode;
+    return nullptr;                // stub qui abort() : cf. scancodeFor
+#else
+    if (key < GLFW_KEY_SPACE || key >= GLFW_KEY_ESCAPE) return nullptr;   // non imprimable
+    return glfwGetKeyName(key, scancode);
+#endif
+}
+
 uint8_t scancodeFor(int key, int scancode) {
 #ifdef __EMSCRIPTEN__
     (void)scancode;
@@ -99,7 +116,7 @@ uint8_t scancodeFor(int key, int scancode) {
     }
 #else
     if (key >= GLFW_KEY_SPACE && key < GLFW_KEY_ESCAPE) {        // plage « imprimable »
-        const char* name = glfwGetKeyName(key, scancode);
+        const char* name = hostKeyName(key, scancode);
         if (name && name[0]) {
             const uint8_t sc = symbolicForCountry(utf8First(name));
             if (sc != 0xFF) return sc;

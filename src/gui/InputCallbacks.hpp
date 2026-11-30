@@ -26,6 +26,15 @@ constexpr int MOUSE_Y_SIGN = +1;
 // traverser un port 0 occupé par un joystick.
 bool mouseReachesSt();
 
+// État hôte lu directement (hors rappels) : la vraie souris, ou, pendant un run piloté
+// par --heat-at (App::heatHarness), l'état injecté — un mouvement de la vraie souris
+// ne doit rien changer au run. hostSetCursorMode ne capture pas le vrai pointeur
+// pendant un run piloté (l'émulation de la capture reste, l'OS n'en voit rien).
+void hostCursorPos(GLFWwindow* w, double* x, double* y);
+bool hostButtonDown(GLFWwindow* w, int button);
+bool hostWindowFocused(GLFWwindow* w);
+void hostSetCursorMode(GLFWwindow* w, bool captured);
+
 void onScreenKey(Machine& machine, uint8_t scancode, bool down);
 void onGlfwError(int code, const char* desc);
 void onKey(GLFWwindow*, int key, int scancode, int action, int mods);

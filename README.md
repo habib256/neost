@@ -113,8 +113,10 @@ are still pending.
 
 🐞 **A debugger that earns its keep.** Breakpoints, memory watchpoints, cycle-accurate
 single-stepping, symbols (`.sym` or straight out of a TOS executable), annotated
-disassembly, live hex and registers. All of it also available **headless and
-deterministic** — which is how you find out why that one demo hangs.
+disassembly, live hex and registers, and a **memory heatmap** of what the CPU reads,
+writes and runs and what the blitter and DMA touch, zoomable down to the values. All of
+it also available **headless and deterministic** — which is how you find out why that
+one demo hangs.
 
 💾 **Save-states that really restore.** The complete machine — CPU, RAM, every chip — to
 the byte. <kbd>F5</kbd> saves, <kbd>F7</kbd> loads, and the restored run is

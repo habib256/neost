@@ -12,6 +12,7 @@
 
 #include "core/Machine.hpp"
 #include "gui/App.hpp"
+#include "gui/HeatMapWindow.hpp"
 #include "gui/StKeys.hpp"
 #include "io/JoystickInput.hpp"
 
@@ -26,6 +27,27 @@ void onScreenKey(Machine& machine, uint8_t scancode, bool down) {
 
 bool mouseReachesSt() { return !A.port0Joystick && !A.kioskDiskMenu; }
 
+void hostCursorPos(GLFWwindow* w, double* x, double* y) {
+    if (A.heatHarness) { *x = A.harnessCursorX; *y = A.harnessCursorY; return; }
+    glfwGetCursorPos(w, x, y);
+}
+
+bool hostButtonDown(GLFWwindow* w, int button) {
+    if (A.heatHarness) return button >= 0 && button < 8 && (A.harnessButtons >> button) & 1;
+    return glfwGetMouseButton(w, button) == GLFW_PRESS;
+}
+
+bool hostWindowFocused(GLFWwindow* w) {
+    return A.heatHarness || glfwGetWindowAttrib(w, GLFW_FOCUSED) != 0;
+}
+
+void hostSetCursorMode(GLFWwindow* w, bool captured) {
+    if (A.heatHarness) return;
+    glfwSetInputMode(w, GLFW_CURSOR, captured ? GLFW_CURSOR_DISABLED : GLFW_CURSOR_NORMAL);
+    if (glfwRawMouseMotionSupported())
+        glfwSetInputMode(w, GLFW_RAW_MOUSE_MOTION, captured ? GLFW_TRUE : GLFW_FALSE);
+}
+
 void onGlfwError(int code, const char* desc) {
     std::fprintf(stderr, "GLFW error %d: %s\n", code, desc);
 }
@@ -36,21 +58,26 @@ void onGlfwError(int code, const char* desc) {
 void onMouseButton(GLFWwindow* w, int button, int action, int /*mods*/) {
     // Le bouton central est un interrupteur hôte : il accroche/décroche la souris
     // sans envoyer de clic à l'Atari. La borne conserve son invariant de capture.
+    // Hors capture, seulement au-dessus de l'écran ST ou hors de toute fenêtre
+    // d'interface : le bouton central sert aussi à faire glisser la carte de chaleur,
+    // et un glisser au milieu d'une fenêtre du débogueur capturait la souris dans le
+    // ST (trouvé par le harnais --heat-at, 2026-11-29).
     if (button == GLFW_MOUSE_BUTTON_MIDDLE) {
-        if (action == GLFW_PRESS && !A.kiosk) A.mouseCaptureToggleReq = true;
+        const bool overUi = ImGui::GetIO().WantCaptureMouse && !A.desktopPointer.hovered;
+        if (action == GLFW_PRESS && !A.kiosk && (A.mouseCaptured || !overUi)) A.mouseCaptureToggleReq = true;
         return;
     }
     if (!A.ikbd || !mouseReachesSt()) return;
     if (A.desktopMouse && !A.mouseCaptured && !A.kiosk) {
         if (button == GLFW_MOUSE_BUTTON_LEFT || button == GLFW_MOUSE_BUTTON_RIGHT) {
-            double mx, my; glfwGetCursorPos(w, &mx, &my);
+            double mx, my; hostCursorPos(w, &mx, &my);
             A.desktopPointer.button(button == GLFW_MOUSE_BUTTON_RIGHT, action == GLFW_PRESS, mx, my);
         }
         return;
     }
     if (!A.mouseCaptured) return;
-    const bool l = glfwGetMouseButton(w, GLFW_MOUSE_BUTTON_LEFT)  == GLFW_PRESS;
-    const bool r = glfwGetMouseButton(w, GLFW_MOUSE_BUTTON_RIGHT) == GLFW_PRESS;
+    const bool l = hostButtonDown(w, GLFW_MOUSE_BUTTON_LEFT);
+    const bool r = hostButtonDown(w, GLFW_MOUSE_BUTTON_RIGHT);
     if (A.dbgMouse) std::fprintf(stderr, "[mouse] button  L=%d R=%d\n", l, r);
     A.machine->mouseEvent(0, 0, l, r);
 }
@@ -77,6 +104,10 @@ void onKey(GLFWwindow*, int key, int scancode, int action, int mods) {
         A.rewindReq = true;
         return;
     }
+    // Raccourcis de la carte de chaleur (pointeur sur la carte, ou Ctrl+G fenêtre
+    // focalisée) : la touche est à elle SEULE, jamais aussi au ST. Pas pendant une
+    // saisie ImGui (le champ la reçoit), ni souris capturée (on « est dans » le ST).
+    if (!A.mouseCaptured && !ImGui::GetIO().WantCaptureKeyboard && heatMapClaimsKey(A, key, scancode, action, mods)) return;
     if (action != GLFW_PRESS) return;   // TOS gère la répétition des touches invitées.
     if ((key == GLFW_KEY_ENTER || key == GLFW_KEY_KP_ENTER) && (mods & GLFW_MOD_ALT)) {
         if (A.kiosk && A.kioskDiskMenu) A.resumeAtariReq = true;
@@ -112,5 +143,9 @@ void onKey(GLFWwindow*, int key, int scancode, int action, int mods) {
     // touches déjà tenues sont gérés plus haut → pas de touche « collée ».
     if (A.kioskDiskMenu) return;
     const uint8_t sc = neost::stkeys::scancodeFor(key, scancode);
-    if (keyboard.physical(key, sc, true)) A.machine->keyEvent(sc, true);
+    if (keyboard.physical(key, sc, true)) {
+        A.machine->keyEvent(sc, true);
+        ++A.stKeyMakes;
+        A.stLastScancode = sc;
+    }
 }

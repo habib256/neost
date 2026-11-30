@@ -98,7 +98,41 @@ void applyDockLayout(App& A) {
     ImGui::DockBuilderDockWindow("Joystick",      rlow);
     ImGui::DockBuilderDockWindow("CRT Effects",    rlow);
     ImGui::DockBuilderDockWindow(ICON_FA_BUG " Debugger",      bottom);
+    // Carte de chaleur : large plutôt que haute, à côté du débogueur.
+    ImGui::DockBuilderDockWindow(ICON_FA_FIRE " Memory Heatmap", bottom);
     ImGui::DockBuilderFinish(A.dockId);
+    A.dockBottomId = bottom;
+#endif
+}
+
+// Le nœud « bas » n'abrite que le débogueur et la carte de chaleur. Quand la seule de
+// ces fenêtres ouverte en sort (carte détachée à la souris ou par le harnais), le nœud
+// vide est FUSIONNÉ par ImGui dans son voisin, et la fenêtre qui y était promise hérite
+// de l'identifiant fusionné : ouverte ensuite (« Show in disassembly » depuis la carte),
+// le débogueur s'ancrait EN GRAND dans le nœud central, en onglet par-dessus l'écran ST
+// (trouvé par le harnais --heat-at, 2026-11-30 ; c'était la « fenêtre ré-ancrée en grand »
+// d'une capture). On recrée alors le nœud bas sous l'écran ST et la fenêtre s'y pose.
+// Seulement à sa (ré)apparition, seulement si la disposition a été semée cette session
+// et que son nœud bas a disparu : un ancrage choisi par l'utilisateur n'est pas touché.
+void keepOffStScreen(App& A, const char* title) {
+#ifdef IMGUI_HAS_DOCK
+    if (!A.dockId || !A.dockBottomId || !(ImGui::GetIO().ConfigFlags & ImGuiConfigFlags_DockingEnable)) return;
+    if (ImGui::DockBuilderGetNode(A.dockBottomId)) return;          // le nœud bas existe
+    ImGuiWindow* w = ImGui::FindWindowByName(title);
+    if (w && w->WasActive) return;                                  // déjà affichée
+    ImGuiDockNode* central = ImGui::DockBuilderGetCentralNode(A.dockId);
+    if (!central) return;
+    ImGuiID target = w ? w->DockId : 0;
+    if (!w)
+        if (ImGuiWindowSettings* s = ImGui::FindWindowSettingsByID(ImHashStr(title))) target = s->DockId;
+    const bool lost = target != 0 && !ImGui::DockBuilderGetNode(target);
+    if (target != central->ID && !lost) return;
+    ImGuiID rest = 0;
+    A.dockBottomId = ImGui::DockBuilderSplitNode(central->ID, ImGuiDir_Down, 0.32f, nullptr, &rest);
+    ImGui::DockBuilderDockWindow(title, A.dockBottomId);
+    ImGui::DockBuilderFinish(A.dockId);
+#else
+    (void)A; (void)title;
 #endif
 }
 
@@ -127,6 +161,10 @@ void renderDockSpace(App& A, bool visible) {
     // sa vacuité ne distingue pas « installation neuve » de « tout désancré exprès ».
     if (!A.dockSeeded) { A.dockSeeded = true; A.dockReset = true; ImGui::MarkIniSettingsDirty(); }
     if (A.dockReset)   { A.dockReset = false; applyDockLayout(A); }
+    // Avant toute fenêtre : une fenêtre du nœud bas qui va apparaître n'atterrit pas
+    // sur l'écran ST (cf. keepOffStScreen).
+    if (A.showDbg) keepOffStScreen(A, ICON_FA_BUG " Debugger");
+    if (A.showHeat) keepOffStScreen(A, ICON_FA_FIRE " Memory Heatmap");
 #else
     (void)visible;
 #endif

@@ -145,7 +145,7 @@ static void applyHostRequests(App& A) {
         A.kioskZone = KIOSK_ZONE_LIST;
         A.desktopPointer.reset();
         machine.mouseEvent(0, 0, false, false);
-        glfwGetCursorPos(window, &lastMx, &lastMy);
+        hostCursorPos(window, &lastMx, &lastMy);
         emuNext = clock::now();
     }
 
@@ -162,15 +162,8 @@ static void applyHostRequests(App& A) {
         A.mouseCaptured = !A.mouseCaptured;
         A.desktopPointer.reset();
         machine.mouseEvent(0, 0, false, false);
-        glfwSetInputMode(window, GLFW_CURSOR,
-                         A.mouseCaptured ? GLFW_CURSOR_DISABLED : GLFW_CURSOR_NORMAL);
-        if (A.mouseCaptured) {
-            glfwGetCursorPos(window, &lastMx, &lastMy);
-            if (glfwRawMouseMotionSupported())
-                glfwSetInputMode(window, GLFW_RAW_MOUSE_MOTION, GLFW_TRUE);
-        }
-        else if (glfwRawMouseMotionSupported())
-            glfwSetInputMode(window, GLFW_RAW_MOUSE_MOTION, GLFW_FALSE);
+        hostSetCursorMode(window, A.mouseCaptured);
+        if (A.mouseCaptured) hostCursorPos(window, &lastMx, &lastMy);
     }
 
     // Bascule GUI ⇄ kiosk demandée (Ctrl+Alt+F / menus) : appliquée ICI, en tête de tour,
@@ -191,7 +184,7 @@ static void feedMouse(App& A) {
     double& lastMy = A.lastMy;
     if (A.desktopMouse && !A.mouseCaptured && !A.kiosk) {
         auto& pointer = A.desktopPointer;
-        if (!mouseReachesSt() || !glfwGetWindowAttrib(window, GLFW_FOCUSED)) {
+        if (!mouseReachesSt() || !hostWindowFocused(window)) {
             if (pointer.leftHeld || pointer.rightHeld || !pointer.clicks.empty())
                 machine.mouseEvent(0, 0, false, false);
             pointer.reset();
@@ -200,7 +193,7 @@ static void feedMouse(App& A) {
             if (machine.desktopMouseMove(action.x, action.y, action.left, action.right))
                 pointer.clicks.pop_front();
         } else if (pointer.hovered || pointer.leftHeld || pointer.rightHeld) {
-            double mx, my; glfwGetCursorPos(window, &mx, &my);
+            double mx, my; hostCursorPos(window, &mx, &my);
             int x, y;
             if (pointer.point(mx, my, x, y, pointer.leftHeld || pointer.rightHeld))
                 machine.desktopMouseMove(x, y, pointer.leftHeld, pointer.rightHeld);
@@ -208,7 +201,7 @@ static void feedMouse(App& A) {
     }
 
     if (A.mouseCaptured) {                  // mouvement relatif → paquet IKBD (boutons inclus)
-        double mx, my; glfwGetCursorPos(window, &mx, &my);
+        double mx, my; hostCursorPos(window, &mx, &my);
         // Sensibilité (A.mouseSpeed, page Input) : le delta HÔTE est mis à l'échelle
         // AVANT d'atteindre l'IKBD. Le brut est consommé en entier et c'est le delta
         // MIS À L'ÉCHELLE qui garde son reste fractionnaire — sinon un facteur < 1
@@ -222,8 +215,8 @@ static void feedMouse(App& A) {
             // ouvert) : on CONSOMME quand même le delta, sinon il s'accumule et
             // part en un saut géant au retour.
             if (mouseReachesSt()) {
-                const bool l = glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_LEFT)  == GLFW_PRESS;
-                const bool r = glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_RIGHT) == GLFW_PRESS;
+                const bool l = hostButtonDown(window, GLFW_MOUSE_BUTTON_LEFT);
+                const bool r = hostButtonDown(window, GLFW_MOUSE_BUTTON_RIGHT);
                 if (A.dbgMouse) std::fprintf(stderr, "[mouse] move dx=%d dy=%d L=%d R=%d\n", dx, dy, l, r);
                 machine.mouseEvent(dx * MOUSE_X_SIGN, dy * MOUSE_Y_SIGN, l, r);
             }
@@ -292,6 +285,9 @@ static void feedJoysticks(App& A) {
     {
         bool kbd = A.kbdJoy;
         if (!A.mouseCaptured && ImGui::GetIO().WantCaptureKeyboard) kbd = false;
+        // Pointeur sur la carte de chaleur : ses flèches déplacent la sélection, pas
+        // le joystick émulé (heatMapClaimsKey les retient déjà hors du clavier ST).
+        if (!A.mouseCaptured && A.heatKeys.mapHovered) kbd = false;
         uint8_t joy0 = 0, joy1 = 0;
         int8_t joyRoles[GLFW_JOYSTICK_LAST + 1];
         joyResolveRoles(A, joyRoles);   // affectation par GUID (menu kiosk « Joysticks »)
@@ -795,6 +791,7 @@ static void drawMenuBar(App& A, Frame& F) {
             ImGui::MenuItem(ICON_FA_KEYBOARD " Keyboard",     nullptr, &A.showKbd);
             ImGui::MenuItem(ICON_FA_BUG " Debugger",        nullptr, &A.showDbg);
             ImGui::MenuItem(ICON_FA_PALETTE " Bitmap explorer", nullptr, &A.showBitmap);
+            ImGui::MenuItem(ICON_FA_FIRE " Memory Heatmap", nullptr, &A.showHeat);
             ImGui::EndMenu();
         }
         if (ImGui::BeginMenu("Help")) {
@@ -1649,6 +1646,7 @@ static void drawSideWindows(App& A, Frame& F) {
     else            keyboardWindowReleaseAll(machine);   // fenêtre masquée : rien d'enfoncé
     if (A.showDbg)  drawDebugger(A, machine);
     if (A.showBitmap) drawBitmapExplorer(A, machine);
+    drawHeatMapWindow(A, machine);       // rend la main aussitôt si fermée (cf. heatMapWindowSync)
     if (A.showCrt) {                     // fenêtre de réglages CRT
         bool crtChanged = false;
         drawCrtSettings(A, crtChanged);
@@ -2711,6 +2709,10 @@ void appLoop(App& A) {
         if (A.kiosk) runKioskMenu(A, F);
 
         drawOverlays(A);
+        // Carte de chaleur : attachée seulement si sa fenêtre vient d'être dessinée —
+        // ici, quel que soit le mode (bureau, borne, plein écran), on constate le
+        // contraire et on la détache.
+        heatMapWindowSync(A);
 
         renderImGui(A, F);
 
@@ -2739,9 +2741,12 @@ void appShutdown(App& A) {
     cfg.cart = machine.bus.mountedCartPath();
     cfg.mono = !machine.mfp.colorMonitor();
     cfg.showHex = A.showHex; cfg.showCpu = A.showCpu; cfg.showBitmap = A.showBitmap;
+    cfg.showHeat = A.showHeat; cfg.heatOpts = A.heatOpts;
     cfg.showJoy = A.showJoy; cfg.showCfg = A.showCfg; cfg.showFloppy = A.showFloppy;
     cfg.showKbd = A.showKbd;
     saveConfig(A, exeDir, cfg, &machine);
+    // Carte de chaleur : détachée et ses textures libérées tant que GL est vivant.
+    heatMapWindowShutdown(A);
 
     // Écrit imgui.ini avant l'arrêt → garantit la sauvegarde de la taille de fenêtre
     // (et des positions de sous-fenêtres) même si rien d'autre n'a marqué les réglages.

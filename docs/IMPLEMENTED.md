@@ -2470,6 +2470,18 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
 
 - **Explorateur de bitmaps** (2026-11-12, débogueur, `core/BitmapView`) : RAM en 1/2/4 plans, palette
   courante ou gris, zoom ×1-×8, suit l'écran (base vidéo, résolution, largeur STE) ; lecture sans effet de bord.
+- **Carte de chaleur des accès mémoire** (2026-11-29, débogueur et headless, `core/HeatMap`,
+  `core/HeatMapView`) : lectures, écritures et exécution du CPU et accès des autres maîtres (blitter,
+  DMA disque, son DMA, transferts hôte) par mot de ST-RAM, TT-RAM, ROM, cartouche et E/S ; fraîcheur
+  ou cumul, zoom jusqu'aux valeurs, régions et variables système nommées, repère vidéo, gel, minicarte,
+  inspecteur (dernier lecteur/écrivain, les plus sollicitées), plage, sauts vers la vue mémoire et le
+  désassembleur, export PNG (encodeur du cœur, `util/Png`) ou PPM, surveillance d'une cellule ou
+  d'une plage par watchpoint de plage. Branchée seulement tant que sa fenêtre est affichée ; ne change
+  pas la trajectoire de la machine. `neost-headless --heatmap`, `--heatmap-top`. → `DEV.md` § Carte de chaleur.
+- **Watchpoints de plage typés** (2026-11-30, débogueur et headless, patch Moira `WatchRanges`) :
+  `[lo, hi]` de taille quelconque, arrêt après une lecture, une écriture ou les deux, un test
+  d'intervalle par accès ; mot ou long à cheval sur une borne compris, flux d'instructions exclu.
+  Liste du débogueur et `neost-headless --watch LO-HI[:r|w|rw]`. → `DEV.md` § Carte de chaleur.
 - **Web : démos embarquées** (2026-11-18) : sept démos (Blue Period retirée le 2026-11-25), chacune lancée dans la configuration où elle
   a été jouée sous EmuTOS FR (machine, RAM, 50 Hz) par `?demo=` + argv ; écartées celles qui n'y
   tournent pas. Banc `check_web_jspi.mjs --only demos`.

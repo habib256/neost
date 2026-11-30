@@ -164,6 +164,8 @@ void TtScsi::runDma(Bus& bus) {
         dmaControl_ |= kDmaBusError;
         return;
     }
+    // Carte de chaleur : transfert par pointeur du DMA SCSI → Master/disque.
+    if (bus.heatSink()) bus.heatNoteHostRange(pointer_, length, receive, HeatMap::Source::Disk);
 
     // [B] Atari TT030 Computer Field Service Manual, C302483-001 rev. B, §2.2.7.1 : assemble des longs, avec voie byte.
     // [C] Linux v6.1, atari_scsi_fetch_restbytes : octets partiels repris par le pilote.

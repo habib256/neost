@@ -49,6 +49,53 @@ branchement du DBcc expiré (`execDbcc`) ; lecture en plus de MOVEM après le de
 (`execMovemEaRg`) ; préfetch de la cible avant l'empilement de JSR (`execJsr`) ; ordre de la trame de groupe 0
 (`writeStackFrameAEBE`) ; 2 cycles de plus au reset. Une évolution de l'amont sur ces sites se compare au banc.
 
+## Donnée relative au PC distinguée du flux d'instructions (2026-11-29)
+
+- `Moira.h` : membre `bool pcRelData`, faux par défaut. `MoiraDataflow_cpp.h`,
+  `readM` : la branche des modes `DIPC`/`IXPC` le met à vrai le temps de la lecture ;
+  un garde local le remet à faux à la sortie, faute comprise.
+- Usage : la carte de chaleur de NeoST (`src/core/HeatMap.hpp`) sépare les
+  lectures de données du flux d'instructions par le code de fonction (`getFC()`).
+  Les données relatives au PC portent pourtant le FC programme, comme les
+  prélectures. Le drapeau seul les distingue. Un drapeau posé dans `readInstr` ne
+  suffisait pas : la première prélecture d'un gestionnaire (`jumpToVector`), la
+  cible d'un `JSR`, la lecture de cible d'un `DBcc` expiré et `readStatusRefill`
+  passent par `read<PROG>` sans `readInstr`.
+- Limite assumée : le mot lu en trop par `MOVEM` en mode relatif au PC
+  (`execMovemEaRg`) appelle `read<PROG>` directement ; il est vu comme une prélecture.
+- Aucun cycle, aucun accès ni état sérialisé ne change : le membre est transitoire
+  (faux entre deux instructions) et hors des sauvegardes. Garde : `neost-selftest`
+  (`tests/heatmap_logic.cpp`, table lue en `d16(PC)`, état sauvegardé identique avec
+  et sans carte) et l'égalité des empreintes `--arch-hash-every`/`--state-hash-every`
+  avec et sans `--heatmap`.
+
+## Watchpoints de plage typés (2026-11-30)
+
+- `MoiraDebugger.h/.cpp` : classe `WatchRanges` (liste de `WatchRange {lo, hi,
+  access}`, bornes incluses, bits `WatchAccess::READ/WRITE/FETCH`) et membre
+  `Debugger::watchRanges`. `Debugger::watchpointMatches(addr, S, access)` prend le
+  type de l'accès : les gardes d'un octet (`watchpoints`) l'ignorent et observent
+  tout accès comme avant ; les plages ne déclenchent que pour leur type, dès que les
+  octets touchés `[addr, addr + S − 1]` chevauchent `[lo, hi]` (un mot ou un long à
+  cheval sur une borne déclenche). `watchRanges.hit` désigne la plage du déclenchement
+  en cours (vidé à chaque évaluation, donc vide quand c'est une garde), `hitAccess`
+  le type de l'accès.
+- Drapeau partagé : `Watchpoints::setNeedsCheck` arme `CHECK_WP` tant que l'une des
+  deux listes a un élément (vider l'une ne désarme plus l'autre ; `Debugger::reset`
+  passe par là). Sans garde ni plage, aucun test : le chemin de données ne paie que
+  le test de drapeau qui existait déjà.
+- `MoiraDataflow_cpp.h` : les cinq sites passent le type — `readBus` :
+  `watchAccessRead()` (`Moira.h` : `FETCH` si le FC est programme hors `pcRelData`,
+  sinon `READ`) ; `readInstr` (deux sites) : `FETCH` ; `writeBus` : `WRITE` ;
+  `readDataCache` : `READ`.
+- Coût d'un accès quand une plage est posée : une comparaison d'intervalle par plage,
+  quelle que soit sa taille (contre une garde par octet auparavant).
+- Aucun cycle, accès ni état sérialisé ne change ; `CHECK_WP` reste un drapeau hôte
+  écrit à 0 dans les sauvegardes. Garde : `neost-selftest` (`tests/watchrange_logic.cpp` :
+  types, bornes, accès à cheval, donnée relative au PC contre prélectures, 13,75 Mo au
+  coût de 2 octets, coexistence avec les gardes, reset, sauvegarde identique) et
+  l'égalité des empreintes `--arch-hash-every` sans watchpoint avant et après le patch.
+
 ## MC68030 : cycles physiques du parcours PMMU (2026-11-28)
 
 - `MMU/MMU030.cpp`, `Moira.h`, `Moira.cpp` : `getFC()` expose temporairement

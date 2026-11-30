@@ -39,6 +39,7 @@
 #define ICON_FA_COMPACT_DISC  "\xef\x94\x9f"
 #define ICON_FA_MEMORY        "\xef\x94\xb8"
 #define ICON_FA_PALETTE       "\xef\x94\xbf"
+#define ICON_FA_FIRE          "\xef\x81\xad"   // U+F06D fire — carte de chaleur des accès mémoire
 #define ICON_FA_TIMES         "\xef\x80\x8d"
 #define ICON_FA_PLUS          "\xef\x81\xa7"
 #define ICON_FA_BUG           "\xef\x86\x88"

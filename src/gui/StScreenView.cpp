@@ -177,7 +177,9 @@ void drawStScreen(App& A, const GlScreen& s, bool captured, float topOffset,
     // Souris capturée → tout le mouvement va au ST (curseur verrouillé) : on FIGE la
     // fenêtre (pas de glissé). Une fois libérée (molette/Ctrl+Alt+G), elle redevient déplaçable.
     if (captured || (A.desktopMouse && A.desktopPointer.hovered)) flags |= ImGuiWindowFlags_NoMove;
-    ImGui::Begin("Atari ST Screen", nullptr, flags);
+    // Onglet caché derrière une autre fenêtre ancrée : rien n'est dessiné, et le
+    // rectangle de l'image ne doit pas survivre (il désignait l'onglet, pas l'image).
+    const bool screenShown = ImGui::Begin("Atari ST Screen", nullptr, flags);
 #ifdef IMGUI_HAS_DOCK
     s_docked = ImGui::IsWindowDocked();   // pour la trame SUIVANTE (cf. plus haut)
 #endif
@@ -255,7 +257,7 @@ void drawStScreen(App& A, const GlScreen& s, bool captured, float topOffset,
     // parlent de la machine se centrent dessus, pas sur la fenêtre entière.
     { const ImVec2 a = ImGui::GetItemRectMin(), b = ImGui::GetItemRectMax();
       A.stRectX0 = a.x; A.stRectY0 = a.y; A.stRectX1 = b.x; A.stRectY1 = b.y;
-      A.stRectValid = (b.x > a.x && b.y > a.y); }
+      A.stRectValid = screenShown && (b.x > a.x && b.y > a.y); }
     auto& pointer = A.desktopPointer;
     pointer.x0 = A.stRectX0; pointer.y0 = A.stRectY0;
     pointer.x1 = A.stRectX1; pointer.y1 = A.stRectY1;
@@ -264,6 +266,6 @@ void drawStScreen(App& A, const GlScreen& s, bool captured, float topOffset,
     pointer.bufferW = s.w; pointer.bufferH = s.h;
     pointer.left = A.machine->shifter.activeLeft(); pointer.top = A.machine->shifter.activeTop();
     pointer.width = A.machine->shifter.activeWidth(); pointer.height = A.machine->shifter.activeHeight();
-    pointer.hovered = ImGui::IsItemHovered();
+    pointer.hovered = screenShown && ImGui::IsItemHovered();
     ImGui::End();
 }

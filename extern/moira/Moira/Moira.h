@@ -160,7 +160,20 @@ protected:
     
     // Value on the lower two function code pins (FC1|FC0)
     u8 fcl {2};
-    
+
+    // NEOST : vrai pendant une lecture de DONNÉE en mode relatif au PC (readM,
+    // modes DIPC/IXPC). Ces lectures portent le FC programme, comme les prélectures :
+    // la carte de chaleur de NeoST s'en sert pour les distinguer. Transitoire (faux
+    // entre deux instructions), hors état sérialisé, sans effet sur les cycles.
+    bool pcRelData {};
+
+    // NEOST : type d'une lecture pour les plages surveillées (WatchRanges) : FC
+    // programme = flux d'instructions, sauf une donnée relative au PC (pcRelData).
+    // N'est évalué que si CHECK_WP est armé.
+    u8 watchAccessRead() const {
+        return (getFC() & 3) == 2 && !pcRelData ? WatchAccess::FETCH : WatchAccess::READ;
+    }
+
     // Source of the function code pins
     static constexpr u8 FC_SOURCE_TABLE_SEARCH = 3;
     u8 fcSource {};

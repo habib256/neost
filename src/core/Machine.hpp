@@ -438,6 +438,16 @@ public:
     }
     void disableEtherNec() { bus.ne2000 = nullptr; ne2000.setEnabled(false); }
 
+    // Carte de chaleur des accès mémoire (core/HeatMap.hpp) : outil d'observation,
+    // hors état et sans effet sur l'émulation. Branche l'horloge du faisceau, les
+    // accès du Bus et la retraite des instructions ; nullptr détache (l'instruction
+    // en attente est d'abord validée). La carte appartient à l'appelant.
+    void attachHeatMap(HeatMap* h) {
+        if (h) h->setScheduler(&sched);
+        cpu.setHeatMap(h);
+        bus.setHeatSink(h);
+    }
+
     // Active le NetUSBee : la NE2000 (exactement l'EtherNEC) + l'ISP1160 USB, sur
     // le port cartouche. Même exclusivité qu'EtherNEC vis-à-vis d'une cartouche.
     bool enableNetUsbee() {

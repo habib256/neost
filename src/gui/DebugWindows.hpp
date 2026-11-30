@@ -17,7 +17,14 @@ class Bus;
 class Cpu68k;
 class Machine;
 
+// Vue mémoire : 16 lignes de 16 octets à partir d'une adresse CPU quelconque, lues
+// SANS effet de bord (Bus::peekMapped8 : RAM, ROM, cartouche, TT-RAM) ; un trou ou
+// un registre d'E/S s'affiche « -- », jamais lu.
 void drawHexViewer(App& A, Bus& bus);
+// Sauts depuis une autre fenêtre (carte de chaleur) : ouvrent la vue mémoire ou le
+// désassembleur s'ils sont fermés, et les placent sur l'adresse CPU donnée.
+void requestMemoryView(App& A, uint32_t addr);
+void requestDisassembly(App& A, uint32_t addr);
 // reqReset passe à true si le bouton RESET est cliqué.
 void drawCpuState(App& A, Cpu68k& cpu, bool& reqReset);
 void drawJoystickWindow(App& A, GLFWwindow* win, uint8_t lastJoy0, uint8_t lastJoy1);

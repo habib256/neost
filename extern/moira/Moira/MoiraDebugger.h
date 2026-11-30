@@ -12,6 +12,7 @@
 #include <unordered_map>
 #include <ostream>
 #include <utility>
+#include <vector>
 
 namespace MOIRA_NAMESPACE {
 
@@ -257,6 +258,64 @@ public:
     void setNeedsCheck(bool value) override;
 };
 
+// NEOST — watchpoints de PLAGE typés (cf. la note de vendorisation de Moira, extern/moira).
+// Une garde observe UNE adresse, en lecture comme en écriture ; une plage observe
+// [lo, hi] (bornes incluses) pour les accès choisis, à coût constant par accès
+// quelle que soit sa taille. Elle partage le drapeau CHECK_WP et le délégué
+// didReachWatchpoint avec les watchpoints : sans plage ni garde, aucun test.
+
+/// @brief Kinds of CPU access a watched range observes (bit mask)
+namespace WatchAccess {
+    constexpr u8 READ  = 1;     ///< Data read (PC-relative data included)
+    constexpr u8 WRITE = 2;     ///< Data write
+    constexpr u8 FETCH = 4;     ///< Instruction stream (prefetch, vector fetch)
+}
+
+/// @brief A watched address range
+struct WatchRange {
+    u32 lo = 0;                 ///< First observed address
+    u32 hi = 0;                 ///< Last observed address (inclusive)
+    u8  access = 0;             ///< WatchAccess bits
+};
+
+/** @brief The list of watched ranges
+ *
+ * An access hits when the accessed bytes [addr, addr + size - 1] overlap the
+ * range and the access kind is observed. A word or long access that straddles
+ * a bound therefore hits.
+ */
+class WatchRanges {
+
+    class Moira &moira;
+    std::vector<WatchRange> ranges;
+
+public:
+
+    /// @brief A copy of the range that hit most recently
+    std::optional<WatchRange> hit;
+    /// @brief The kind of the access that hit (WatchAccess bit)
+    u8 hitAccess = 0;
+
+    WatchRanges(Moira& ref) : moira(ref) { }
+
+    isize elements() const { return isize(ranges.size()); }
+    /// @brief The range with the given index, or nullptr
+    const WatchRange *rangeNr(isize nr) const;
+    /// @brief The kinds observed on exactly [lo, hi], 0 if no such range
+    u8 accessAt(u32 lo, u32 hi) const;
+    /// @brief Adds a range, or changes the kinds of the range [lo, hi]
+    void set(u32 lo, u32 hi, u8 access);
+    /// @brief Removes the range [lo, hi] (no effect if it does not exist)
+    void removeAt(u32 lo, u32 hi);
+    void removeAll();
+    /// @brief Evaluates all ranges against an access
+    bool eval(u32 addr, Size S, u8 access);
+
+private:
+
+    void update();
+};
+
 /** @brief The list of catchpoints
  *
  * A catchpoint observes an exception vector number instead of a memory
@@ -363,6 +422,9 @@ public:
     /// @brief The catchpoint list
     Catchpoints catchpoints = Catchpoints(moira);
 
+    /// @brief NEOST: the watched ranges (typed, any size)
+    WatchRanges watchRanges = WatchRanges(moira);
+
     /// @brief The software traps
     SoftwareTraps swTraps;
 
@@ -451,8 +513,11 @@ public:
     /// @brief Checks whether a breakpoint is set at the given address
     bool breakpointMatches(u32 addr);
 
-    /// @brief Checks whether a watchpoint observes an access of the given size
-    bool watchpointMatches(u32 addr, Size S);
+    /** @brief Checks whether a watchpoint observes an access of the given size
+     * NEOST: `access` (WatchAccess bit) is the kind of the access. Guards ignore
+     * it (they observe every access); watched ranges filter on it.
+     */
+    bool watchpointMatches(u32 addr, Size S, u8 access);
 
     /// @brief Checks whether a catchpoint is set for the given exception vector
     bool catchpointMatches(u32 vectorNr);

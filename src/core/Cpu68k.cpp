@@ -48,13 +48,34 @@ class NeostMoira;   // défini plus bas (le cœur Moira dérivé, avec nos hooks
 //  Cpu68k et `g_st` un pointeur vers l'instance ACTIVE, posé à l'entrée de run()
 //  — les callbacks Moira ne tournent que dedans.
 // =============================================================================
+// Carte de chaleur, côté CPU : l'instruction annoncée par willExecute attend sa
+// retraite (l'annonce de la suivante) pour être marquée Exec. Sa longueur vient du
+// désassembleur de Moira (lecture sans effet de bord), mémorisée dans un petit cache
+// direct indexé par le PC et validé par l'opcode. Hors état, alloué à l'attache.
+struct HeatExecState {
+    static constexpr uint32_t kLenSlots = 4096;
+    bool     pending = false;
+    uint32_t pc = 0, len = 0;
+    uint64_t epoch = 0;                 // HeatMap::epoch() à l'annonce
+    uint32_t slotPc[kLenSlots] = {};
+    uint16_t slotOp[kLenSlots] = {};
+    uint8_t  slotLen[kLenSlots] = {};   // 0 = vide
+};
+
 struct CpuState {
     Bus*        bus          = nullptr;   // bus actif vu par les callbacks CPU
     Scheduler*  sched        = nullptr;   // ordonnanceur piloté par sync() (cf. NeostMoira::sync)
     Cpu68k*     cpuSelf      = nullptr;   // instance courante (rebase de quantum depuis les hooks)
     NeostMoira* moira        = nullptr;   // cœur Moira actif
     Tracer*     tracer       = nullptr;   // traceur optionnel (nullptr = désactivé)
+    // Vrai si le Tracer OU la carte de chaleur écoute les instructions : c'est le
+    // SEUL test que willExecute paie à chaque instruction (cf. NeostMoira).
+    bool        execHooks    = false;
+    // L'instruction de cet execute() a déjà été annoncée (une seule fois par
+    // execute, même si un gestionnaire en appelle un autre).
     bool        traceEmitted = false;
+    HeatMap*    heat         = nullptr;   // carte de chaleur (nullptr = détachée)
+    std::unique_ptr<HeatExecState> heatExec;
     bool        megaSteAccessHit = false; // valeur choisie avant le cycle et la DMA
     uint16_t    megaSteAccessValue = 0;
     bool        blitterRmw   = false;     // verrou transitoire TAS mémoire
@@ -87,6 +108,10 @@ struct CpuState {
     bool        bpHit        = false;     // un breakpoint/watchpoint a stoppé le dernier run()
     uint32_t    bpAddr       = 0;         // adresse atteinte (PC du BP, ou adresse DONNÉE du WP)
     bool        bpWatch      = false;     // true = WATCHPOINT (accès mémoire), pas un breakpoint PC
+    bool        bpRange      = false;     // watchpoint de PLAGE (bpRangeLo..Hi, bpRangeKind)
+    uint32_t    bpRangeLo    = 0, bpRangeHi = 0;
+    uint8_t     bpRangeKind  = 0;
+    uint8_t     bpRangeAccess = 0;        // type de l'accès qui a déclenché (WatchRead/WatchWrite)
     uint32_t    bpSkipPc     = 0xFFFFFFFFu;  // adresse à ignorer UNE fois (reprise propre)
     int         cpuMul       = 1;         // 68000 8/16 MHz, 68030 32 MHz
     int64_t     cpuBias      = 0;         // biais de conversion (0 tant qu'on reste à 8 MHz)
@@ -340,12 +365,49 @@ public:
     // MoiraConfig.h, permet d'y brancher la broche /RESET des périphériques — ce que
     // fait customreset() chez Hatari (cpu/hatari-glue.c:54), appelé depuis cpureset().
     // On ne touche NI au CPU NI à l'ordonnanceur : seule la ligne /RESET est assertée.
-    void willExecute(const char*, moira::Instr, moira::Mode, moira::Size, moira::u16) override {
-        if (g_cur->tracer && !g_cur->traceEmitted) {
-            g_cur->traceEmitted = true;
-            g_cur->tracer->onInstruction(getPC0());
-        }
+    // Un SEUL test par instruction pour le Tracer et la carte de chaleur réunis
+    // (CpuState::execHooks) ; tout le reste est hors ligne.
+    void willExecute(const char*, moira::Instr, moira::Mode, moira::Size, moira::u16 opcode) override {
+        if (g_cur->execHooks) announceInstruction(opcode);
     }
+    void announceInstruction(moira::u16 opcode) {
+        if (g_cur->traceEmitted) return;
+        g_cur->traceEmitted = true;
+        if (g_cur->tracer) g_cur->tracer->onInstruction(getPC0());
+        if (g_cur->heat) heatAnnounce(getPC0(), opcode);
+    }
+    // Retraite : l'annonce de N+1 valide N (sauf effacement de la carte entre les
+    // deux). Une instruction arrêtée sur un point d'arrêt n'est pas annoncée (le
+    // test précède execute(), cf. run) : reprise, elle ne l'est qu'une fois.
+    void heatAnnounce(moira::u32 pc0, moira::u16 opcode) {
+        HeatExecState& h = *g_cur->heatExec;
+        HeatMap& map = *g_cur->heat;
+        map.syncClock();                               // recul d'horloge → nouvelle époque
+        if (h.pending && h.epoch == map.epoch()) g_cur->bus->heatNoteExec(h.pc, h.len);
+        h.pending = true;
+        h.pc = pc0;
+        h.len = heatInstrLength(pc0, opcode);
+        h.epoch = map.epoch();
+    }
+    // Longueur en octets de l'instruction à `pc` : désassembleur de Moira (lecture
+    // sans effet de bord, peek16), mémorisé par PC et validé par l'opcode exécuté.
+    // [F] 68030 : la longueur peut dépendre d'un mot d'extension (format complet
+    //     d'index) que la clé ne contient pas ; un code qui réécrit ce seul mot
+    //     garderait l'ancienne longueur. Tranché par : la longueur rendue par le cœur
+    //     lui-même à la fin de l'instruction.
+    moira::u32 heatInstrLength(moira::u32 pc, moira::u16 opcode) const {
+        HeatExecState& h = *g_cur->heatExec;
+        const uint32_t slot = (pc >> 1) & (HeatExecState::kLenSlots - 1);
+        if (h.slotLen[slot] && h.slotPc[slot] == pc && h.slotOp[slot] == opcode) return h.slotLen[slot];
+        int len = 0;
+        (void)disassemble("", pc, &len);
+        if (len < 2 || len > 22 || (len & 1)) len = 2;   // garde-fou : 2..22 octets, pair
+        h.slotPc[slot] = pc; h.slotOp[slot] = opcode; h.slotLen[slot] = uint8_t(len);
+        return moira::u32(len);
+    }
+    // Nature de l'accès en cours (cf. Cpu68k::heatAccess). FC programme = flux
+    // d'instructions, SAUF une donnée relative au PC (même FC, cf. pcRelData).
+    bool heatFetching() const { return (getFC() & 3) == 2 && !pcRelData; }
     void didExecute(const char* /*func*/, moira::Instr I, moira::Mode, moira::Size,
                     moira::u16) override {
         if (I != moira::Instr::RESET || !g_cur->bus) return;
@@ -372,6 +434,8 @@ public:
             return false;
         const moira::u32 pc0 = g_cur->bus->normalizeAddress(getPC0());
         if (pc0 < 0xFA0000 || pc0 >= 0xFC0000) return false;
+        // Les accès bus du pilote hôte sortent en Master/hôte dans la carte de chaleur.
+        Bus::HeatHostScope hostActor(*g_cur->bus);
         // Filet : les primitives de GemdosHd sont non-fautives (checkArea) ; une
         // BusError qui s'échapperait (régression future) abandonne l'appel au lieu
         // de devenir une bus error invitée sur un opcode de cartouche.
@@ -392,7 +456,11 @@ public:
     void willExecute(moira::M68kException exc, moira::u16 vector) override {
         if (exc == moira::M68kException::TRAP && g_cur->trapObserver) g_cur->trapObserver(vector);
         if (exc == moira::M68kException::BUS_ERROR ||
-            exc == moira::M68kException::ADDRESS_ERROR) g_cur->grp0Vector = int(vector);
+            exc == moira::M68kException::ADDRESS_ERROR) {
+            g_cur->grp0Vector = int(vector);
+            // Carte de chaleur : l'instruction fautive n'est pas marquée Exec.
+            if (g_cur->heatExec) g_cur->heatExec->pending = false;
+        }
     }
     void didExecute(moira::M68kException exc, moira::u16) override {
         if (exc == moira::M68kException::BUS_ERROR ||
@@ -503,7 +571,12 @@ public:
     // assère /HALT au deuxième échec et ne fait plus un seul cycle. Le throw remonte
     // jusqu'au catch(DoubleFault) de Moira::processException, qui appelle le vrai
     // halt(), qui conserve PC0, remet le PC interne à PC0 + 2 et appelle didHaltCPU().
-    bool faultOrHalt(moira::u32 a, bool write, bool external = false) const {
+    // `size` (1/2/4) : largeur de l'accès CPU refusé par busFaultN ; 0 pour une faute
+    // levée par un périphérique, déjà notée par le chemin lent du Bus.
+    bool faultOrHalt(moira::u32 a, bool write, bool external = false, unsigned size = 0) const {
+        // Carte de chaleur : l'accès qui faute (écriture en ROM, E/S absente,
+        // protection superviseur) est enregistré à l'adresse visée. Chemin froid.
+        if (size && g_cur->bus->heatSink()) g_cur->bus->heatNoteAccess(a, size, write, true);
         // [B] Atari TT030 Field Service Manual §2.2.5.3 et schéma
         // C301762-001 rév. G feuille 6 : TTSCU, CLK16E, /BERR après 16 µs
         // sans terminaison. 256 cycles SCU = 128 cycles du bus d'émulation.
@@ -549,7 +622,12 @@ public:
         a &= 0x00FFFFFF;
         if (g_busDiagPage >= 0) busDiag(g_cur->megaSteAccessHit ? 'h' : 'R', a, getClock());
         uint16_t v;
-        if (g_cur->megaSteAccessHit) return g_cur->megaSteAccessValue;
+        if (g_cur->megaSteAccessHit) {
+            // Carte de chaleur : un hit du cache ne touche pas le Bus, on note l'accès
+            // ici. Ni le cache ni le timing ne changent.
+            if (g_cur->bus->heatSink()) g_cur->bus->heatNoteAccess(a, unsigned(size), false, true);
+            return g_cur->megaSteAccessValue;
+        }
         if (a >= 0x400000) {                 // ROM/cartouche/IO : « FAST », plein 16 MHz
             v = size == 2 ? g_cur->bus->read16(a) : g_cur->bus->read8(a);
             if (g_cur->bus->megaSteCacheEnabled())
@@ -562,8 +640,13 @@ public:
             if (size == 2) g_cur->bus->megaSteCacheUpdate(a, 2, v, false, super);
             // Lecture octet : le bus porte le MOT entier à cette adresse → la ligne
             // est remplie avec le mot pair complet (si cachable sans bus error).
-            else if (g_cur->bus->megaSteCacheable(a & ~1u, 2, false, super))
-                g_cur->bus->megaSteCacheUpdate(a & ~1u, 2, g_cur->bus->read16(a & ~1u), false, super);
+            else if (g_cur->bus->megaSteCacheable(a & ~1u, 2, false, super)) {
+                // Relecture interne du mot, pas un second cycle bus : la carte de
+                // chaleur ne la compte pas (l'octet lu l'a déjà été).
+                uint16_t line;
+                { Bus::HeatPause pause(*g_cur->bus); line = g_cur->bus->read16(a & ~1u); }
+                g_cur->bus->megaSteCacheUpdate(a & ~1u, 2, line, false, super);
+            }
         }
         // Le cycle RAM dure huit cycles CPU, contre quatre pour un hit/FAST.
         // Le préalignement a déjà eu lieu avant SYNC(2) ; ces quatre cycles
@@ -618,13 +701,13 @@ public:
     // C'est l'horloge de la clé Cubase 2 (PAL16R8), qui voit CHAQUE cycle du CPU —
     // fetchs compris. Un seul test de bool quand aucune clé noire n'est branchée.
     void udsDone(moira::u32 a, int size) const { if (g_cur->bus->udsObserved && (size == 2 || !(a & 1))) g_cur->bus->udsCycle(a); }
-    moira::u8  read8 (moira::u32 a) const override { if (g_cur->bus->busFaultN(a, 1, false) && faultOrHalt(a, false)) return 0; moira::u8 v; if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) v = moira::u8(readMste16Mhz(a, 1)); else { if (g_busDiagPage >= 0) busDiag('r', a, getClock()); v = g_cur->bus->read8(a); } latchDb8(v); udsDone(a, 1); return v; }
-    moira::u16 read16(moira::u32 a) const override { if (g_cur->bus->busFaultN(a, 2, false) && faultOrHalt(a, false)) return 0; moira::u16 v; if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) v = readMste16Mhz(a, 2); else { if (g_busDiagPage >= 0) busDiag('R', a, getClock()); v = g_cur->bus->read16(a); } latchDb(v); udsDone(a, 2); return v; }
-    void write8 (moira::u32 a, moira::u8  v) const override { if (g_cur->bus->busFaultN(a, 1, true)) { if (faultOrHalt(a, true)) return; } latchDb8(v); if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) { writeMste16Mhz(a, 1, v); udsDone(a, 1); return; } g_cur->bus->write8(a, v); udsDone(a, 1); }
-    void write16(moira::u32 a, moira::u16 v) const override { if (g_cur->bus->busFaultN(a, 2, true)) { if (faultOrHalt(a, true)) return; } latchDb(v); if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) { writeMste16Mhz(a, 2, v); udsDone(a, 2); return; } g_cur->bus->write16(a, v); udsDone(a, 2); }
+    moira::u8  read8 (moira::u32 a) const override { if (g_cur->bus->busFaultN(a, 1, false) && faultOrHalt(a, false, false, 1)) return 0; moira::u8 v; if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) v = moira::u8(readMste16Mhz(a, 1)); else { if (g_busDiagPage >= 0) busDiag('r', a, getClock()); v = g_cur->bus->read8(a); } latchDb8(v); udsDone(a, 1); return v; }
+    moira::u16 read16(moira::u32 a) const override { if (g_cur->bus->busFaultN(a, 2, false) && faultOrHalt(a, false, false, 2)) return 0; moira::u16 v; if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) v = readMste16Mhz(a, 2); else { if (g_busDiagPage >= 0) busDiag('R', a, getClock()); v = g_cur->bus->read16(a); } latchDb(v); udsDone(a, 2); return v; }
+    void write8 (moira::u32 a, moira::u8  v) const override { if (g_cur->bus->busFaultN(a, 1, true)) { if (faultOrHalt(a, true, false, 1)) return; } latchDb8(v); if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) { writeMste16Mhz(a, 1, v); udsDone(a, 1); return; } g_cur->bus->write8(a, v); udsDone(a, 1); }
+    void write16(moira::u32 a, moira::u16 v) const override { if (g_cur->bus->busFaultN(a, 2, true)) { if (faultOrHalt(a, true, false, 2)) return; } latchDb(v); if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) { writeMste16Mhz(a, 2, v); udsDone(a, 2); return; } g_cur->bus->write16(a, v); udsDone(a, 2); }
     moira::u32 read32(moira::u32 addr) const override {
         if (getModel() == moira::CPUModel::M68030) {
-            if (g_cur->bus->busFaultN(addr, 4, false) && faultOrHalt(addr, false)) return 0;
+            if (g_cur->bus->busFaultN(addr, 4, false) && faultOrHalt(addr, false, false, 4)) return 0;
             const auto value = g_cur->bus->read32(addr);
             latchDb(moira::u16(value));
             return value;
@@ -634,7 +717,7 @@ public:
     }
     void write32(moira::u32 addr, moira::u32 value) const override {
         if (getModel() == moira::CPUModel::M68030) {
-            if (g_cur->bus->busFaultN(addr, 4, true) && faultOrHalt(addr, true)) return;
+            if (g_cur->bus->busFaultN(addr, 4, true) && faultOrHalt(addr, true, false, 4)) return;
             latchDb(moira::u16(value));
             g_cur->bus->write32(addr, value);
             return;
@@ -673,6 +756,14 @@ public:
 
     void didReachWatchpoint(moira::u32 addr) override {
         g_cur->bpHit = true; g_cur->bpAddr = addr & g_cur->bus->addressMask(); g_cur->bpWatch = true; g_cur->endSlice = true;
+        // Plage ou garde d'un octet : Debugger::watchpointMatches vide watchRanges.hit
+        // avant chaque évaluation (note de vendorisation de Moira, plages typées).
+        const auto& r = debugger.watchRanges.hit;
+        g_cur->bpRange = r.has_value();
+        if (r) {
+            g_cur->bpRangeLo = r->lo; g_cur->bpRangeHi = r->hi; g_cur->bpRangeKind = r->access;
+            g_cur->bpRangeAccess = debugger.watchRanges.hitAccess;
+        }
     }
 
     // Format v69. Le PC interne désigne le mot IRC. EDB et NMI font partie de
@@ -1219,7 +1310,37 @@ void Cpu68k::setCore(CpuCore core) {
 
 void Cpu68k::setTracer(Tracer* t) {
     state_->tracer = t;
+    state_->execHooks = state_->tracer || state_->heat;
     if (t) t->setCpu(this);    // le Tracer lit les registres via ce CPU
+}
+
+void Cpu68k::setHeatMap(HeatMap* h) {
+    if (!h) heatFlush();
+    state_->heat = h;
+    if (h && !state_->heatExec) state_->heatExec = std::make_unique<HeatExecState>();
+    if (!h) state_->heatExec.reset();
+    else    state_->heatExec->pending = false;
+    state_->execHooks = state_->tracer || state_->heat;
+}
+
+void Cpu68k::heatFlush() {
+    HeatExecState* h = state_->heatExec.get();
+    if (!h || !h->pending || !state_->heat) return;
+    state_->heat->syncClock();
+    if (h->epoch == state_->heat->epoch()) state_->bus->heatNoteExec(h->pc, h->len);
+    h->pending = false;
+}
+
+// [F] Limites connues sur 68030 (TT, Falcon) : une lecture servie par le cache de
+//     données du 68030 ne fait pas de cycle bus, elle n'est donc pas vue (seuls
+//     les remplissages de ligne le sont) ; et l'Exec est daté à l'adresse
+//     LOGIQUE du PC, juste tant que la PMMU traduit à l'identité. Tranché par :
+//     un crochet sur les accès servis par Moira::DCache/ICache et la traduction du
+//     PC par la PMMU.
+Cpu68k::HeatAccess Cpu68k::heatAccess(uint32_t& pc) const {
+    if (!state_->inExecute && !state_->inReset) return HeatAccess::Outside;
+    pc = state_->moira->getPC0() & state_->bus->addressMask();
+    return state_->moira->heatFetching() ? HeatAccess::Fetch : HeatAccess::Data;
 }
 
 void Cpu68k::setScheduler(Scheduler* s) {
@@ -1344,7 +1465,7 @@ int Cpu68k::run(int cycles) {
                 state_->bpHit = true; state_->bpAddr = pc; state_->endSlice = true; break;
             }
         }
-        if (state_->tracer) state_->traceEmitted = false;
+        if (state_->execHooks) state_->traceEmitted = false;   // Tracer et carte de chaleur
         {
             state_->inExecute = true;
             struct ExecGuard { bool& f; ~ExecGuard() { f = false; } } execGuard{state_->inExecute};
@@ -1516,7 +1637,7 @@ void Cpu68k::clearBreakpointHit() {
     if (state_->bpHit && !state_->bpWatch
         && (state_->moira->getPC() & state_->bus->addressMask()) == state_->bpAddr)
         state_->bpSkipPc = state_->bpAddr;
-    state_->bpHit = false; state_->bpWatch = false;
+    state_->bpHit = false; state_->bpWatch = false; state_->bpRange = false;
 }
 
 // --- Débogueur : watchpoints mémoire (accès lecture/écriture d'une adresse) ------
@@ -1530,6 +1651,7 @@ void Cpu68k::clearWatchpoint(uint32_t addr) {
 }
 void Cpu68k::clearAllWatchpoints() {
     state_->moira->debugger.watchpoints.removeAll();
+    state_->moira->debugger.watchRanges.removeAll();
 }
 bool Cpu68k::hasWatchpoint(uint32_t addr) const {
     return state_->moira->debugger.watchpoints.isSetAt(addr & state_->bus->addressMask());
@@ -1541,6 +1663,42 @@ bool Cpu68k::watchpointByIndex(int nr, uint32_t& outAddr) const {
     const auto a = state_->moira->debugger.watchpoints.guardAddr(nr);
     if (!a) return false;
     outAddr = *a & state_->bus->addressMask();
+    return true;
+}
+
+// --- Débogueur : watchpoints de plage (liste WatchRanges du patch Moira) ----------
+// La liste partage CHECK_WP avec les gardes : sans plage ni garde, la couche dataflow
+// ne teste rien. Le test d'une plage est une comparaison d'intervalles, quelle que soit
+// sa taille. Les bits WatchRead/WatchWrite valent WatchAccess::READ/WRITE.
+static_assert(Cpu68k::WatchRead == moira::WatchAccess::READ && Cpu68k::WatchWrite == moira::WatchAccess::WRITE,
+              "WatchKind = bits WatchAccess");
+void Cpu68k::setWatchRange(uint32_t lo, uint32_t hi, uint8_t kind) {
+    const uint32_t m = state_->bus->addressMask();
+    state_->moira->debugger.watchRanges.set(lo & m, hi & m, kind & WatchReadWrite);
+}
+void Cpu68k::clearWatchRange(uint32_t lo, uint32_t hi) {
+    const uint32_t m = state_->bus->addressMask();
+    state_->moira->debugger.watchRanges.removeAt(lo & m, hi & m);
+}
+uint8_t Cpu68k::watchRangeKind(uint32_t lo, uint32_t hi) const {
+    const uint32_t m = state_->bus->addressMask();
+    lo &= m; hi &= m;
+    if (lo > hi) std::swap(lo, hi);
+    return state_->moira->debugger.watchRanges.accessAt(lo, hi);
+}
+int Cpu68k::watchRangeCount() const {
+    return static_cast<int>(state_->moira->debugger.watchRanges.elements());
+}
+bool Cpu68k::watchRangeByIndex(int nr, uint32_t& lo, uint32_t& hi, uint8_t& kind) const {
+    const moira::WatchRange* r = state_->moira->debugger.watchRanges.rangeNr(nr);
+    if (!r) return false;
+    lo = r->lo; hi = r->hi; kind = r->access;
+    return true;
+}
+bool Cpu68k::watchRangeHit(uint32_t& lo, uint32_t& hi, uint8_t& kind, uint8_t* access) const {
+    if (!state_->bpHit || !state_->bpWatch || !state_->bpRange) return false;
+    lo = state_->bpRangeLo; hi = state_->bpRangeHi; kind = state_->bpRangeKind;
+    if (access) *access = state_->bpRangeAccess;
     return true;
 }
 

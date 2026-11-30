@@ -16,6 +16,7 @@
 
 class Bus;
 class Tracer;
+class HeatMap;
 class Scheduler;
 class StateArchive;
 
@@ -52,6 +53,20 @@ public:
     // Branche (ou détache avec nullptr) le traceur : journalise chaque
     // instruction et chaque interruption prise. Utilisé surtout en headless.
     void setTracer(Tracer* t);
+
+    // Carte de chaleur (core/HeatMap.hpp, outil d'observation hors état). Branche le
+    // marquage Exec à la RETRAITE de chaque instruction : l'instruction N est marquée
+    // à l'arrivée de N+1, sur toutes ses cellules ; une instruction qui part en
+    // exception de groupe 0 (bus/adresse) ne l'est pas. Partage avec le Tracer
+    // l'unique test par instruction du hook willExecute. nullptr détache.
+    void setHeatMap(HeatMap* h);
+    // Valide l'instruction en attente de retraite (fin de run, avant de lire la carte).
+    void heatFlush();
+    // Nature de l'accès bus en cours, pour la carte : Outside = hors instruction
+    // (accès de l'hôte), Fetch = flux d'instructions (FC programme hors donnée
+    // relative au PC), Data = donnée ; `pc` reçoit le début de l'instruction.
+    enum class HeatAccess : uint8_t { Outside, Data, Fetch };
+    HeatAccess heatAccess(uint32_t& pc) const;
 
     // Branche l'ordonnanceur que le cœur pilote DEPUIS son hook cycle (sync) : à
     // chaque pas, sync() avance l'horloge puis dispatche les événements échus, de
@@ -288,6 +303,25 @@ public:
     bool hasWatchpoint(uint32_t addr) const;
     int  watchpointCount() const;
     bool watchpointByIndex(int nr, uint32_t& outAddr) const;
+
+    // --- Débogueur : watchpoints de PLAGE typés -------------------------------------
+    // [lo, hi] (bornes incluses, masquées comme le bus, remises dans l'ordre), arrêt à
+    // la lecture, à l'écriture ou aux deux (WatchRead | WatchWrite) ; même sémantique
+    // « break-after-access » que les watchpoints d'un octet, coût constant par accès
+    // quelle que soit la taille (une liste courte de plages, pas une garde par octet).
+    // Un accès mot ou long qui chevauche une borne déclenche. Le flux d'instructions
+    // (prélectures) ne déclenche pas : c'est l'affaire des breakpoints. Une plage
+    // identique déjà posée change de type ; kind = 0 la retire. clearAllWatchpoints
+    // retire aussi les plages.
+    enum WatchKind : uint8_t { WatchRead = 1, WatchWrite = 2, WatchReadWrite = 3 };
+    void    setWatchRange(uint32_t lo, uint32_t hi, uint8_t kind);
+    void    clearWatchRange(uint32_t lo, uint32_t hi);
+    uint8_t watchRangeKind(uint32_t lo, uint32_t hi) const;   // 0 = pas posée
+    int     watchRangeCount() const;
+    bool    watchRangeByIndex(int nr, uint32_t& lo, uint32_t& hi, uint8_t& kind) const;
+    // La plage du dernier arrêt sur watchpoint de plage (faux : garde d'un octet) ;
+    // `access` : type de l'accès qui l'a déclenché (WatchRead ou WatchWrite).
+    bool    watchRangeHit(uint32_t& lo, uint32_t& hi, uint8_t& kind, uint8_t* access = nullptr) const;
 
     // Un breakpoint OU watchpoint a-t-il stoppé le dernier run() ? (à consulter par la
     // boucle de trame et le frontend pour passer en pause.) breakpointHitAddr() = adresse
