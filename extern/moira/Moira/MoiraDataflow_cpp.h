@@ -1263,9 +1263,8 @@ Moira::completeBusError(BusError &e, u32 addr, bool instructionFetch)
     /* A host that throws BusError(addr) only provides the address of the failed
      * bus cycle. The 68020 and later processors report the cause of the fault in
      * the special status word, which is built here like for a fault detected by
-     * the MMU. The 68040 stacks the logical address of the access as the fault
-     * address. Faults detected by the MMU and frames supplied by the host are
-     * left untouched.
+     * the MMU. The 68030 and the 68040 stack a logical fault address. Faults
+     * detected by the MMU and frames supplied by the host are left untouched.
      */
     if (e.complete || cpuModel < CPUModel::M68EC020) return;
 
@@ -1302,17 +1301,13 @@ Moira::completeBusError(BusError &e, u32 addr, bool instructionFetch)
             e.stackFrame.pc = reg.pc;
         }
 
-        // NEOST : sur 68030, la faute de DONNÉE empile l'adresse LOGIQUE du cycle
-        // fautif, comme la branche 040. [B] Motorola, MC68030 User's Manual, 3e éd.
-        // (1990), § 8.2.2 p. 8-30 : le gestionnaire transfère la donnée « to the
-        // location indicated by the data fault address in the address space defined
-        // by the SSW », un espace d'adressage logique (traduit par la PMMU). L'hôte ne
-        // donne que l'adresse PHYSIQUE du cycle refusé : le décalage du cycle dans
-        // l'accès se retrouve dans les bits bas, qu'une page (256 octets au moins)
-        // ne traduit pas. À reporter en amont.
+        // The 68030 stacks the logical address of the faulted data cycle. A
+        // handler accesses "the location indicated by the data fault address in
+        // the address space defined by the SSW" (MC68030UM 8.2.2). The host has
+        // signaled the physical address of the failed bus cycle, which shares
+        // the offset inside the page with the logical address.
         if (!prog && cpuModel >= CPUModel::M68EC030) {
-            i32 offset = i8(u8(e.stackFrame.addr - addr));
-            e.stackFrame.addr = addr + u32(offset);
+            e.stackFrame.addr = addr + u32(i32(i8(u8(e.stackFrame.addr - addr))));
         }
     }
 
@@ -1479,6 +1474,7 @@ Moira::fetchFirstAt(u32 newpc, u32 framePc)
 {
     reg.pc = newpc;
     iCache.flushLatch();
+    if constexpr (MOIRA_NOTIFY_PC) didChangePC(reg.pc);
 
     try { queue.irc = readInstr<C>(reg.pc); }
     catch (BusError &e) { if constexpr (C == Core::C68000) e.stackFrame.pc = framePc; throw; }
@@ -1497,6 +1493,7 @@ Moira::fullPrefetch()
     assert(!misaligned<C>(reg.pc));
 
     iCache.flushLatch();
+    if constexpr (MOIRA_NOTIFY_PC) didChangePC(reg.pc);
     queue.irc = readInstr<C>(reg.pc);
     if (delay) SYNC(delay);
     prefetch<C, F>();
@@ -1605,6 +1602,8 @@ Moira::jumpToVector(int nr)
         }
         return;
     }
+
+    if constexpr (MOIRA_NOTIFY_PC) didChangePC(reg.pc);
 
     // Update the prefetch queue
     if constexpr (C == Core::C68000) {

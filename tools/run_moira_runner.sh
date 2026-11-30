@@ -9,10 +9,12 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 UP="${NEOST_MOIRA_UPSTREAM:-$ROOT/extern/moira-upstream}"
 OUT="$ROOT/build-moira-runner"
 JOBS="${NEOST_MOIRA_JOBS:-4}"
-PIN=67e7a468b2b63ab66fcd85a89672f00b8766021e
+PIN=57a7035fe345e4d4397d7650d0569900fd513efc
 URL=https://github.com/dirkwhoffmann/Moira.git
-TEST_DIRS=(Tests/Common Tests/Random Tests/Sequence Tests/Smoke Tests/SST
-           Tests/ThirdParty Tests/Unit)
+# Musashi/ (façade Musashi de l'amont) et Tests/Facade : requis par le CMakeLists
+# racine et par Tests/CMakeLists depuis b4ef10cb (épingle 57a7035f).
+TEST_DIRS=(Musashi Tests/Common Tests/Facade Tests/Random Tests/Sequence Tests/Smoke
+           Tests/SST Tests/ThirdParty Tests/Unit)
 
 variants=(vendored)
 case "${1:-}" in
@@ -62,16 +64,6 @@ target_compile_definitions(moira PUBLIC
     MOIRA_EMULATE_ADDRESS_ERROR=true
     MOIRA_WILL_EXECUTE=true)
 CMAKE
-    # Écart VOULU de NeoST (extern/moira/NEOST_VENDOR.md, « adresse de faute logique
-    # sur 68030 ») : la trame de faute de donnée du 68030 porte l'adresse LOGIQUE
-    # ($2100), pas celle que l'hôte signale ($5100). [B] MC68030 User's Manual, 3e éd.,
-    # § 8.2.2 p. 8-30. Le seul cas de l'amont qui fixe l'ancien contrat suit NeoST.
-    local mmu="$dir/Tests/Unit/MmuExecTests.cpp"
-    local pinned='CHECK(cpu.read32(sp + 0x10) == 0x5100);     // Fault address'
-    if grep -qF "$pinned" "$mmu"; then
-      perl -0pi -e 's/CHECK\(cpu\.read32\(sp \+ 0x10\) == 0x5100\);     \/\/ Fault address/CHECK(cpu.read32(sp + 0x10) == 0x2100);     \/\/ Fault address (NeoST: logical)/' "$mmu"
-      echo "→ MmuExecTests « 68030 » : adresse de faute logique attendue (écart NeoST)"
-    fi
   fi
 }
 

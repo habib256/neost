@@ -518,7 +518,6 @@ Moira::execBusError(StackFrame frame, int delay, const Registers *saved)
 
         // A read-modify-write instruction is skipped by RTE if the handler has
         // emulated it. The address behind the instruction is kept in the frame.
-        // NEOST : mot interne à SP+$14 (cf. DataCycle, MoiraTypes.h).
         u32 next = (frame.ssw & SSW030::RM) ? frame.pc : 0;
 
         if (write) {

@@ -86,6 +86,14 @@ Moira::execIllegal(u16 opcode)
         return;
     }
 
+    // Let the host handle the instruction
+    if (u32 pc = reg.pc; handleIllegal(opcode, pc)) {
+
+        if (pc == reg.pc) prefetch<C, POLL>(); else fullPrefetchAt<C, POLL>(pc & ~1);
+        FINALIZE
+        return;
+    }
+
     execException<C>(M68kException::ILLEGAL);
 
     CYCLES_68000(34)
@@ -1505,6 +1513,14 @@ Moira::execBkpt(u16 opcode)
     willExecute(CpuSpaceType::BREAKPOINT, opcode & 7);
     didExecute(CpuSpaceType::BREAKPOINT, opcode & 7);
 
+    // Without a breakpoint handler, BKPT raises an illegal instruction exception. Let the host handle it.
+    if (u32 pc = reg.pc; handleIllegal(opcode, pc)) {
+
+        if (pc == reg.pc) prefetch<C, POLL>(); else fullPrefetchAt<C, POLL>(pc & ~1);
+        FINALIZE
+        return;
+    }
+
     execException<C>(M68kException::BKPT);
 
     //           00  10  20        00  10  20        00  10  20
@@ -2665,6 +2681,7 @@ Moira::execJsr(u16 opcode)
         // Fetch the first word of the subroutine before pushing
         u32 ret = reg.pc;
         reg.pc = ea;
+        if constexpr (MOIRA_NOTIFY_PC) didChangePC(ea);
         bool pushing = false;
         try {
             queue.irc = (u16)read<C, AddrSpace::PROG, Word>(ea);
@@ -5144,7 +5161,6 @@ Moira::readRteFrame68020(u16 &newsr, u32 &newpc)
         // that the data input buffer value on the stack is valid for a read or
         // that the data has been correctly written to memory for a write (or
         // that no data fault occurred)" (MC68030UM 8.2.1).
-        // NEOST : trame autoportante, comme le processeur et UAE (cf. DataCycle).
         bool busFault = (format == 0b1010 || format == 0b1011) && offset == 2 * 4;
 
         if (busFault && cpuModel >= CPUModel::M68EC030) {
@@ -5515,7 +5531,9 @@ Moira::execTasEa(u16 opcode)
             data |= 0x80;
 
             if (!isRegMode(M)) SYNC(2);
-            writeOp<C, M, S, tas>(dst, ea, data);
+
+            // The host may reject the write cycle (the bus cycle still takes place)
+            if (acceptsTasWrite(ea)) writeOp<C, M, S, tas>(dst, ea, data); else SYNC(4);
         } catch (...) {
             setBusLock(false);
             throw;
@@ -5536,7 +5554,8 @@ Moira::execTasEa(u16 opcode)
         setMoveFlags<Byte>(data);
         data |= 0x80;
 
-        writeOp<C, M, S>(dst, ea, data);
+        // The host may reject the write cycle (the bus cycle still takes place)
+        if (acceptsTasWrite(ea)) writeOp<C, M, S>(dst, ea, data); else SYNC(4);
         prefetch<C, POLL>();
         SYNC(2);
     }
@@ -5560,6 +5579,14 @@ Moira::execTrap(u16 opcode)
     AVAILABILITY(Core::C68000)
 
     int nr = ____________xxxx(opcode);
+
+    // Let the host handle the instruction
+    if (u32 pc = reg.pc; handleTrap(u8(nr), pc)) {
+
+        if (pc == reg.pc) prefetch<C, POLL>(); else fullPrefetchAt<C, POLL>(pc & ~1);
+        FINALIZE
+        return;
+    }
 
     SYNC(4);
     execException<C>(M68kException::TRAP, nr);

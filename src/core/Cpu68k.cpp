@@ -2016,6 +2016,14 @@ Cpu68k::ArchState Cpu68k::archState() const {
     return s;
 }
 
+// Témoin de couverture : Moira::checksum (amont b4ef10cb, MoiraSerialize_cpp.h) hache
+// tout ce que le sérialiseur AMONT transfère. NeoST garde son propre format
+// (serializeState/serialize030) ; deux machines dont la seconde a rechargé l'état de la
+// première doivent rendre le même checksum, sinon un champ du cœur manque au format.
+uint64_t Cpu68k::coreChecksum() const {
+    return state_->moira->checksum();
+}
+
 void Cpu68k::setReg(int idx, uint32_t v) {
     if (idx < 8) state_->moira->setD(idx, v); else state_->moira->setA(idx - 8, v);
 }
