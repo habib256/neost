@@ -15,6 +15,35 @@
   STE, Mega STE et Falcon, rien d'autre ne change (états et empreintes identiques).
   Détail → `extern/moira/NEOST_VENDOR.md`.
 
+## 2026-11-30 — libretro : reprise d'état sous Windows
+
+- Le job `libretro-windows` échouait depuis `929c7675` sur `state_audio_phase` et
+  `disk_control_state`. Cause : le dossier des sauvegardes arrive du frontend en
+  `D:/…/saves`, le cœur y ajoutait `\neost\disks\…`, et `resolveForeignDisk` rendait
+  à la reprise la forme normale `D:\…`. Le FDC compare les chemins chaîne contre
+  chaîne : chaque chargement d'état remontait la disquette, et la liste du frontend
+  gagnait une entrée, d'où un autre index dans l'état suivant. Le journal de CI montre
+  le remontage ; reproduit sous macOS avec un dossier `…/saves/.`.
+- `neostSaveDir()` rend désormais la forme normale. Le banc nomme ce qui diffère
+  entre deux états (NSTM, tiroir, fraction d'échantillon) et gagne
+  `state_save_dir_form`, qui garde la régression sur tous les hôtes (42/42).
+
+## 2026-11-30 — Cartouche STE relogée : un seul décodage du port
+
+- Bit « gamecart » posé (`$FF9000`), une lecture de l'hôte à `$FA0000-$FBFFFF`
+  (débogueur, `--dump`, sondes) rendait encore l'octet de cartouche, et consultait
+  NE2000, ISP1160 et clés avec leurs effets de bord, là où le CPU et le blitter
+  prennent une bus error. Elle rend maintenant `$FF` sans dispatch. Relu sur le
+  schéma ST4081S, page 2 : IROM3 et IROM4 sont gardés par GCB, aucune sélection ni
+  DTACK à `$FA0000` ; ROM n'est vrai qu'en lecture, l'écriture faute partout.
+- `Bus::cartPortSelect` est désormais le seul décodage du port pour `read8Slow`,
+  `peek8`, `peekMapped8`, `busFault` et la carte de chaleur. Les extensions du
+  port (NE2000, ISP1160, clés) suivent la fenêtre relogée en `$D80000-$DFFFFF` et y
+  reçoivent l'adresse `$FAxxxx`/`$FBxxxx` que voit la cartouche.
+- Tests : `[mmu]` (deux états du bit, ST, périphérique espion du port) et la carte
+  de chaleur. Empreintes `--arch-hash-every 10` sur 600 trames identiques (EmuTOS
+  192/256 Ko, TOS 2.06 Mega STE, TOS 1.62 STE).
+
 ## 2026-11-30 — Chasse : carte de chaleur, watchpoints et harnais
 
 - Le plein écran et la borne ne restent plus noirs après une ouverture de la

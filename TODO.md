@@ -281,11 +281,6 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   après le NUL d'un nom. Les E/S sur un fichier détruit encore ouvert rendent EINTRN [F].
 - **Tailles de RAM sans source** · P3 ⏸ source · [E] — 256k et 2176k sur STE/Mega STE, Mega STE
   sous 1 Mo : acceptées sans document (barrettes 30 broches, banque minimale probable de 512 Ko).
-- **Cartouche STE relogée : `read8Slow` sert encore $FA0000** · P3 ⭘ · [B] — bit « gamecart »
-  posé, le CPU et le blitter fautent à $FA0000 (`busFault`, netlist 4081P10) et `peekMapped8` n'y
-  voit rien, mais `Bus::read8Slow` y rend toujours la cartouche à une lecture hors CPU (hôte).
-  Sans effet sur l'émulation (aucun maître émulé n'y arrive) ; la carte de chaleur suit le
-  décodage du CPU et ne note rien là. Aligner `read8Slow` sur `busFault` (bus ouvert $FF).
 
 ---
 

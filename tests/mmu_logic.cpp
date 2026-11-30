@@ -1,9 +1,11 @@
 // Régressions MMU : cpu/memory.c memory_map_Standard_RAM/VoidMem_* et
 // stMemory.c STMemory_Reset, oracle Hatari f0736b24. Aucune ROM externe requise.
 #include "core/Machine.hpp"
+#include "core/CartDevice.hpp"
 #include <algorithm>
 #include <cstdio>
 #include <memory>
+#include <vector>
 
 int testMmuMapping() {
     int checks = 0, failures = 0;
@@ -162,6 +164,64 @@ int testMmuMapping() {
         bus.latchCpuDb(0x4321, 0);
         check(bus.videoRead16At(0x2F0000,0)==0x4321 && bus.videoBusCount==1,
               "CPU clock reset discards stale history");
+    }
+
+    // Cartouche STE relogée par le bit « gamecart » ($FF9000) : un seul décodage
+    // du port pour le CPU (busFault), les lectures de l'hôte (read8 hors CPU, peek8,
+    // peekMapped8) et les périphériques du port, dans les deux états du bit.
+    // [B] ST4081S page 2 (IROM3/IROM4 gardés par GCB / GAMECART), cf. Bus::cartPortSelect.
+    {
+        struct PortSpy : CartDevice {
+            std::vector<uint32_t> rom3, rom4;
+            bool rom3Read(uint32_t a, bool, uint8_t&) override { rom3.push_back(a); return false; }
+            bool rom4Read(uint32_t a, bool, uint8_t&) override { rom4.push_back(a); return false; }
+        };
+        Bus bus(512u * 1024u, MachineType::Ste);
+        bus.cart.resize(0x20000);
+        for (std::size_t i = 0; i < bus.cart.size(); ++i) bus.cart[i] = uint8_t(i * 7 + (i >> 16));
+        PortSpy spy;
+        bus.addCartDevice(&spy);
+        auto peeked = [&](uint32_t a) -> int { uint8_t v; return bus.peekMapped8(a, v) ? v : -1; };
+
+        // Bit à 0 : port en $FA0000-$FBFFFF, rien en $D80000.
+        check(bus.read8(0xFA0010) == bus.cart[0x10] && bus.peek8(0xFA0010) == bus.cart[0x10]
+              && peeked(0xFA0010) == bus.cart[0x10], "gamecart off: cartridge at $FA0000");
+        check(bus.read8(0xFB0010) == bus.cart[0x10010], "gamecart off: /ROM3 at $FB0000");
+        check(!bus.busFaultN(0xFA0000, 2, false) && bus.busFaultN(0xFA0000, 2, true)
+              && bus.busFaultN(0xD80000, 2, false), "gamecart off: $FA0000 readable, $D80000 faults");
+        check(bus.read8(0xD80010) == 0xFF && bus.peek8(0xD80010) == 0xFF && peeked(0xD80010) < 0,
+              "gamecart off: nothing at $D80000");
+        check(spy.rom4 == std::vector<uint32_t>{0xFA0010u} && spy.rom3 == std::vector<uint32_t>{0xFB0010u},
+              "gamecart off: port devices see the $FA/$FB cycles only");
+
+        // Bit à 1 : port en $D80000-$DFFFFF, $FA0000-$FBFFFF faute et ne rend rien.
+        spy.rom3.clear(); spy.rom4.clear();
+        bus.gameCart = true;
+        check(bus.busFaultN(0xFA0000, 2, false) && bus.busFaultN(0xFB0000, 1, false)
+              && bus.busFaultN(0xFA0000, 2, true), "gamecart on: $FA0000-$FBFFFF faults (read and write)");
+        check(bus.read8(0xFA0010) == 0xFF && bus.read16(0xFB0010) == 0xFFFF
+              && bus.peek8(0xFA0010) == 0xFF && peeked(0xFA0010) < 0,
+              "gamecart on: host reads at $FA0000 return no cartridge byte");
+        check(spy.rom3.empty() && spy.rom4.empty(), "gamecart on: no port cycle at $FA0000 (no side effect)");
+        check(!bus.busFaultN(0xD80000, 2, false) && !bus.busFaultN(0xDFFFFE, 2, false)
+              && bus.busFaultN(0xD80000, 2, true),
+              "gamecart on: $D80000-$DFFFFF readable, writes fault");
+        check(bus.read8(0xD80010) == bus.cart[0x10] && bus.read8(0xDB0010) == bus.cart[0x10]
+              && bus.read8(0xDC0010) == bus.cart[0x10010] && bus.read8(0xDFFFFF) == bus.cart[0x1FFFF],
+              "gamecart on: /ROM4 at $D80000, /ROM3 at $DC0000, 64 KB repeated");
+        check(bus.peek8(0xDC0010) == bus.cart[0x10010] && peeked(0xD90010) == bus.cart[0x10],
+              "gamecart on: peek8 / peekMapped8 follow the relocated window");
+        check(spy.rom4.size() == 2 && spy.rom4[0] == 0xFA0010u && spy.rom4[1] == 0xFA0010u
+              && spy.rom3.size() == 2 && spy.rom3[0] == 0xFB0010u && spy.rom3[1] == 0xFBFFFFu,
+              "gamecart on: port devices see /ROM4 and /ROM3 with A1-A15 only");
+
+        // Le bit n'a aucun effet sur un ST.
+        Bus st(512u * 1024u, MachineType::St);
+        st.cart = bus.cart;
+        st.gameCart = true;
+        check(st.read8(0xFA0010) == st.cart[0x10] && !st.busFaultN(0xFA0000, 2, false)
+              && st.busFaultN(0xD80000, 2, false), "gamecart bit ignored on ST");
+        bus.removeCartDevice(&spy);
     }
 
     std::printf("[mmu] %d checks, %d FAIL\n", checks, failures);

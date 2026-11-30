@@ -16,6 +16,7 @@ import hashlib
 import json
 import multiprocessing as mp
 import shutil
+import struct
 import sys
 import tempfile
 import traceback
@@ -52,10 +53,11 @@ def sandbox(work):
     return work / "system", work / "saves", media
 
 
-def core(module, work, options=None, av_enable=3, language=0):
+def core(module, work, options=None, av_enable=3, language=0, saves_as=str):
+    """`saves_as` : forme sous laquelle le frontend donne le dossier des sauvegardes."""
     from libretro_frontend import Core
     system, saves, media = sandbox(work)
-    return Core(module, system, saves, options or {}, av_enable, language), media
+    return Core(module, system, saves_as(saves), options or {}, av_enable, language), media
 
 
 def write_prg(path, words):
@@ -370,6 +372,42 @@ def case_state_replay(module, work):
     return f"state {len(blob)} bytes, 120 frames replayed identically"
 
 
+# Fin du tampon de retro_serialize (src/libretro/neost_libretro.cpp, kPacerTag puis
+# kTrayTag) : « LRPACE1\0 » + double (fraction d'échantillon), puis « LRTRAY1 » +
+# octet tiroir ouvert + uint32 index du disque, en petit-boutiste sur les hôtes livrés.
+TRAY_BYTES, PACER_BYTES = 12, 16
+
+
+def state_tail(blob):
+    """Tiroir et fraction d'échantillon portés en fin d'état."""
+    tray = blob[-TRAY_BYTES:]
+    pacer = blob[-TRAY_BYTES - PACER_BYTES:-TRAY_BYTES]
+    out = {}
+    if tray[:7] == b"LRTRAY1":
+        out["tray"] = ("open" if tray[7] else "closed", int.from_bytes(tray[8:12], "little"))
+    if pacer[:8] == b"LRPACE1\0":
+        out["carry"] = struct.unpack("<d", pacer[8:16])[0]
+    return out
+
+
+def state_diff(a, b):
+    """Ce qui diffère entre deux états : la machine (NSTM) ou la fin du tampon."""
+    if a == b:
+        return "identical"
+    if len(a) != len(b):
+        return f"size {len(a)} -> {len(b)}"
+    end = min(int.from_bytes(a[10:14], "little"), len(a))   # taille du NSTM (cf. legacy)
+    chunk = 4096
+    diff = [o for o in range(0, end, chunk) if a[o:min(o + chunk, end)] != b[o:min(o + chunk, end)]]
+    parts = []
+    if diff:
+        first = next(i for i in range(diff[0], min(diff[0] + chunk, end)) if a[i] != b[i])
+        parts.append(f"NSTM [0, {end}) differs in {len(diff)} block(s) of {chunk}, first byte at {first}")
+    if a[end:] != b[end:]:
+        parts.append(f"tail {state_tail(a)} -> {state_tail(b)}")
+    return "; ".join(parts)
+
+
 def case_state_audio_phase(module, work):
     """La fraction d'échantillon au moment de la sauvegarde survit au retour arrière."""
     c, media = core(module, work, {"neost_fast_floppy": "disabled"})
@@ -388,10 +426,11 @@ def case_state_audio_phase(module, work):
 
     direct = next_blocks()
     assert len(set(direct[0])) > 1, "fixture did not exercise the fractional sample count"
-    for _ in range(2):
+    for n in range(2):
         assert c.load_state(state)
         replay = next_blocks()
-        assert replay == direct, f"audio/state changed after load: {direct[0]} -> {replay[0]}"
+        assert replay[0] == direct[0], f"audio blocks changed after load {n + 1}: {direct[0]} -> {replay[0]}"
+        assert replay[1] == direct[1], f"state changed after load {n + 1}: {state_diff(direct[1], replay[1])}"
 
     # Format précédent : le NSTM et les 12 octets du tiroir, séparés par du remplissage nul.
     end = int.from_bytes(state[10:14], "little")
@@ -401,6 +440,26 @@ def case_state_audio_phase(module, work):
     c.run(3)
     assert c.load_state(legacy) and next_blocks() == first, "legacy state depends on the previous audio phase"
     return f"audio blocks {direct[0]} and machine state replayed, legacy tray states supported"
+
+
+def case_state_save_dir_form(module, work):
+    """Dossier des sauvegardes sous une forme non normale (« …/saves/. » ici ; sous
+    Windows, « D:/…/saves » que le cœur complète de « \\ ») : une reprise d'état ne
+    remonte pas la disquette sous un autre nom et rend le même état."""
+    c, media = core(module, work, {"neost_fast_floppy": "disabled"}, saves_as=lambda p: f"{p}/.")
+    assert c.load(media / "diskA.st")
+    c.run(2)
+    state = c.save_state()
+    c.run(3)
+    direct = c.save_state()
+    assert state and direct and c.load_state(state)
+    c.run(3)
+    replay = c.save_state()
+    d = c.disk
+    assert d.get_num_images() == 1 and d.get_image_index() == 0, \
+        f"playlist changed by the load: index {d.get_image_index()}/{d.get_num_images()}"
+    assert replay == direct, f"state changed after load: {state_diff(direct, replay)}"
+    return "same disk, same state after a load with a non-normal save directory"
 
 
 def case_disk_control_state(module, work):
@@ -420,14 +479,18 @@ def case_disk_control_state(module, work):
     empty = c.save_state()
     assert empty
 
+    def tray():   # c est relu à l'appel : vaut aussi pour le second poste
+        d = c.disk
+        return f"eject={d.get_eject_state()} index={d.get_image_index()}/{d.get_num_images()}"
+
     assert c.load_state(first)
-    assert not disk.get_eject_state() and disk.get_image_index() == 0
+    assert not disk.get_eject_state() and disk.get_image_index() == 0, f"first state: {tray()}"
     assert disk.set_eject_state(True) and b"diskA.st" not in c.save_state()
     assert c.load_state(pending)
-    assert disk.get_eject_state() and disk.get_image_index() == 1
+    assert disk.get_eject_state() and disk.get_image_index() == 1, f"pending state: {tray()}"
     assert disk.set_eject_state(False) and b"PDATS295.msa" in c.save_state()
     assert c.load_state(empty)
-    assert not disk.get_eject_state() and disk.get_image_index() >= disk.get_num_images()
+    assert not disk.get_eject_state() and disk.get_image_index() >= disk.get_num_images(), f"empty state: {tray()}"
 
     # Les anciens états contenaient seulement le NSTM, complété de zéros.
     def legacy(blob):
@@ -435,16 +498,16 @@ def case_disk_control_state(module, work):
         return blob[:size] + bytes(len(blob) - size)
 
     assert c.load_state(legacy(pending))
-    assert disk.get_eject_state() and disk.get_image_index() >= disk.get_num_images()
+    assert disk.get_eject_state() and disk.get_image_index() >= disk.get_num_images(), f"legacy pending: {tray()}"
     c.close()
     # Un autre poste range les disques de la même liste dans l'ordre inverse.
     # Sa copie privée du second support existe après résolution par le FDC.
     c, media = core(module, work / "peer")
     (media / "reverse.m3u").write_text("PDATS295.msa|Data\ndiskA.st|Boot\n")
     assert c.load(media / "reverse.m3u") and c.load_state(first)
-    assert c.disk.get_num_images() == 2 and c.disk.get_image_index() == 1
+    assert c.disk.get_num_images() == 2 and c.disk.get_image_index() == 1, f"peer, first state: {tray()}"
     assert c.load_state(legacy(second))
-    assert not c.disk.get_eject_state() and c.disk.get_image_index() == 0
+    assert not c.disk.get_eject_state() and c.disk.get_image_index() == 0, f"peer, legacy second: {tray()}"
     c.close()
     return "mounted, pending and empty trays restored; legacy states and reordered peer playlist"
 
