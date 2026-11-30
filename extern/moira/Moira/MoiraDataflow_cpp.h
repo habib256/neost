@@ -792,6 +792,11 @@ Moira::read(u32 addr)
         throw AddressError(makeFrame<F>(addr));
     }
 
+    // Skip a read that the bus error handler has completed (68030)
+    if constexpr (C == Core::C68020) {
+        if (dataCycle.completed) { u32 val; if (completesDataCycle<S, false>(addr, val)) return val; }
+    }
+
     // Route data accesses through the data cache (68030)
     if constexpr (C == Core::C68020 && AS == AddrSpace::DATA) {
         if (dCache.active) return readDataCache<C, S, F>(addr);
@@ -815,15 +820,15 @@ Moira::read(u32 addr)
 }
 
 template <Core C, Size S, Flags F> u32
-Moira::readBus(u32 addr)
+Moira::readBus(u32 logical)
 try
 {
-    if constexpr (MOIRA_REPORT_BUS_ACCESS) willAccessBus(addr, S, false);
+    if constexpr (MOIRA_REPORT_BUS_ACCESS) willAccessBus(logical, S, false);
 
     u32 result;
 
     // Derive the physical address
-    addr = translate<C, false, S>(addr, getFC());
+    u32 addr = translate<C, false, S>(logical, getFC());
 
     if constexpr (C == Core::C68000) addr &= addrMask<C>();
 
@@ -880,7 +885,7 @@ try
 catch (BusError &e)
 {
     // Tell the fault handler whether the access was a read or a write (68030 and UAE bus error frames)
-    if constexpr (C == Core::C68020) { e.stackFrame.write = false; completeBusError<S, false>(e); }
+    if constexpr (C == Core::C68020) { e.stackFrame.write = false; completeBusError<S, false>(e, logical); }
     throw;
 }
 
@@ -922,6 +927,7 @@ Moira::readInstr(u32 addr)
         if constexpr (F & POLL) POLL_IPL;
 
         bool busAccess = true;
+        bool fill;
         u32 phys;
         u16 result;
 
@@ -930,26 +936,27 @@ Moira::readInstr(u32 addr)
             if (iCache.emulated) {
 
                 result = iCache.fetch(addr & addrMask<C>(), busAccess, phys);
+                fill = busAccess;
 
             } else {
 
-                // Without a cache, every fetch is a bus access
+                // Without a cache, every fetch is a bus access. The 68020 and 68030 fetch longwords.
                 phys = translate<C, false, Word>(addr & addrMask<C>(), getFC()) & addrMask<C>();
                 result = read16(phys);
+                fill = cpuModel < CPUModel::M68EC040 && iCache.trackFetch(addr & addrMask<C>());
             }
 
         } catch (BusError &e) {
 
             e.stackFrame.write = false;
-            completeBusError<Word, false>(e, true);
+            completeBusError<Word, false>(e, addr, true);
             throw;
         }
         // The 020/030 instruction timings already include a cached fetch.
-        // Charge the cache fill on a miss, plus the existing narrow-port penalty.
-        if (busAccess) {
-            if (iCache.emulated) budget.penalty += 2;
-            if (portSize(dsack(phys)) != 4) budget.penalty += 4;
-        }
+        // Charge the fill of a longword that misses the cache, plus the narrow-port penalty.
+        // Without cache emulation, every new longword is a miss.
+        if (fill) budget.penalty += 2;
+        if (busAccess && portSize(dsack(phys)) != 4) budget.penalty += 4;
 
         return result;
 
@@ -1014,6 +1021,11 @@ Moira::write(u32 addr, u32 val)
         throw AddressError(makeFrame<F|AE_WRITE>(addr));
     }
 
+    // Skip a write that the bus error handler has completed (68030)
+    if constexpr (C == Core::C68020) {
+        if (dataCycle.completed) { u32 unused; if (completesDataCycle<S, true>(addr, unused)) return; }
+    }
+
     // Keep the data cache coherent (68030)
     if constexpr (C == Core::C68020 && AS == AddrSpace::DATA) {
         if (dCache.active) { writeDataCache<C, S, F>(addr, val); return; }
@@ -1032,13 +1044,13 @@ Moira::write(u32 addr, u32 val)
 }
 
 template <Core C, Size S, Flags F> void
-Moira::writeBus(u32 addr, u32 val, bool *ci)
+Moira::writeBus(u32 logical, u32 val, bool *ci)
 try
 {
-    if constexpr (MOIRA_REPORT_BUS_ACCESS) willAccessBus(addr, S, true);
+    if constexpr (MOIRA_REPORT_BUS_ACCESS) willAccessBus(logical, S, true);
 
     // Derive the physical address
-    addr = translate<C, true, S>(addr, getFC(), ci);
+    u32 addr = translate<C, true, S>(logical, getFC(), ci);
 
     if constexpr (C == Core::C68000) addr &= addrMask<C>();
 
@@ -1097,7 +1109,7 @@ try
 catch (BusError &e)
 {
     // Tell the fault handler whether the access was a read or a write and what data it carried
-    if constexpr (C == Core::C68020) { e.stackFrame.write = true; e.stackFrame.data = val; completeBusError<S, true>(e); }
+    if constexpr (C == Core::C68020) { e.stackFrame.write = true; e.stackFrame.data = val; completeBusError<S, true>(e, logical); }
     throw;
 }
 
@@ -1122,7 +1134,7 @@ Moira::readDataCache(u32 addr)
     } catch (BusError &e) {
         // The line fill has failed
         e.stackFrame.write = false;
-        completeBusError<S, false>(e);
+        completeBusError<S, false>(e, addr);
         throw;
     }
 
@@ -1243,12 +1255,14 @@ Moira::misaligned(u32 addr)
 }
 
 template <Size S, bool W> void
-Moira::completeBusError(BusError &e, bool instructionFetch)
+Moira::completeBusError(BusError &e, u32 addr, bool instructionFetch)
 {
-    /* A host that throws BusError(addr) only provides the fault address. The
-     * 68020 and later processors report the cause of the fault in the special status
-     * word, which is built here like for a fault detected by the MMU. Faults
-     * detected by the MMU and frames supplied by the host are left untouched.
+    /* A host that throws BusError(addr) only provides the address of the failed
+     * bus cycle. The 68020 and later processors report the cause of the fault in
+     * the special status word, which is built here like for a fault detected by
+     * the MMU. The 68040 stacks the logical address of the access as the fault
+     * address. Faults detected by the MMU and frames supplied by the host are
+     * left untouched.
      */
     if (e.complete || cpuModel < CPUModel::M68EC020) return;
 
@@ -1261,6 +1275,11 @@ Moira::completeBusError(BusError &e, bool instructionFetch)
 
         e.stackFrame.ssw = size | (fc & 7);
         if (!W) e.stackFrame.ssw |= SSW040::RW;
+
+        // "The fault address (FA) is the initial address for the access that
+        // faulted." It is a logical address, and the address of the first byte
+        // whichever of the bus cycles has failed (MC68040UM 8.4.6.4)
+        e.stackFrame.addr = addr;
 
     } else {
 
@@ -1275,6 +1294,28 @@ Moira::completeBusError(BusError &e, bool instructionFetch)
 
     e.stackFrame.fc = fc;
     e.complete = true;
+}
+
+template <Size S, bool W> bool
+Moira::completesDataCycle(u32 addr, u32 &val)
+{
+    // A completed cycle belongs to the restarted instruction, only
+    if (reg.pc0 != dataCycle.pc) { dataCycle.completed = false; return false; }
+
+    // The access must match the faulted cycle
+    u16 ssw = dataCycle.ssw;
+    u16 size = S == Byte ? SSW030::SIZ_B : S == Word ? SSW030::SIZ_W : SSW030::SIZ_L;
+    bool write = !(ssw & SSW030::RW);
+
+    if (addr != dataCycle.addr) return false;
+    if (write != W) return false;
+    if ((ssw & (SSW030::SIZ_B | SSW030::SIZ_W)) != size) return false;
+    if ((ssw & 7) != getFC()) return false;
+
+    // A read returns the value of the data input buffer (right-justified, like UAE)
+    dataCycle.completed = false;
+    val = CLIP<S>(dataCycle.data);
+    return true;
 }
 
 template <Flags F> StackFrame

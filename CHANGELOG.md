@@ -1,5 +1,14 @@
 # Changelog — NeoST
 
+## 2026-11-30 — Moira amont : `c6fbb4ea` → `67e7a468`
+
+- Sept commits de l'amont intégrés par fusion à trois voies : adresse de faute
+  logique du 68040, cycle de donnée fautif complété par le gestionnaire sur
+  68030 (`completesDataCycle`), fusion depuis vAmiga.
+- Un conflit, dans le MOVEM long : le 68000 garde la lecture excédentaire après
+  les transferts. Détail → `extern/moira/NEOST_VENDOR.md`.
+- Empreintes identiques avant/après sur ST, STE, Mega STE, TT et Falcon.
+
 ## 2026-11-29 — Carte de chaleur des accès mémoire
 
 - Une fenêtre « Memory Heatmap » du débogueur montre, mot par mot, ce que le

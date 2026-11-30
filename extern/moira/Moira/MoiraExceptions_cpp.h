@@ -339,7 +339,7 @@ Moira::writeStackFrame1011(u16 sr, u32 pc, u32 ia, u16 nr, u16 ssw, u32 addr, u3
  * UAE reports the stacked PC, the SSW and the pipe stages by simple rules. Many internal
  * words are not modeled. All frames use the long format ($B).
  */
-static bool hasIndexedOperand(u16 ird)
+static inline bool hasIndexedOperand(u16 ird)
 {
     auto indexed = [](u16 m, u16 r) { return m == 6 || (m == 7 && r == 3); };
 
@@ -521,6 +521,13 @@ Moira::execBusError(StackFrame frame, int delay, const Registers *saved)
         } else {
             writeStackFrame1011<C>(status, frame.pc, reg.pc0, 2, frame.ssw, frame.addr, dataOut, stageC, stageB);
         }
+
+        // Remember a faulted data cycle. The handler may complete it (see DataCycle).
+        dataCycle.stacked = frame.ssw & SSW030::DF;
+        dataCycle.completed = false;
+        dataCycle.frameSp = reg.sp;
+        dataCycle.addr = frame.addr;
+        dataCycle.ssw = frame.ssw;
 
     } else {
 

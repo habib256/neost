@@ -3,7 +3,8 @@
 Le profil TT expérimental amorce TOS 3.06 UK et DE jusqu’au bureau GEM
 sur moniteur VGA ou ECL. Le choix du modèle et de la mémoire est aussi disponible
 dans la configuration graphique et dans les options du cœur libretro.
-Le cœur CPU est le Moira officiel 6.0b1, épinglé à `c6fbb4ea`. Le 68030 et
+Le cœur CPU est le Moira officiel 6.0b1, épinglé à `67e7a468` (import 0.7.0 à `c6fbb4ea`,
+mis à jour le 2026-11-30). Le 68030 et
 la carte mère TT doivent être vérifiés ensemble. Les bancs autonomes de
 Moira couvrent le cœur CPU et sa MMU sans exercer la carte mère.
 
