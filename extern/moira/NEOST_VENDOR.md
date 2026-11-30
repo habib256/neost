@@ -12,9 +12,86 @@ Hoffmann](https://github.com/dirkwhoffmann/Moira/tree/c6fbb4eaaaf831ce1f4b11a7b1
 commit `c6fbb4eaaaf831ce1f4b11a7b13442e67fa42d00`. Le dépôt contient le cœur
 et sa licence MIT. Les bancs tiers de l'amont se construisent séparément.
 
-### Mise à jour amont du 2026-11-30 : `c6fbb4ea` → `67e7a468`
+### Mise à jour amont du 2026-11-30 (2) : `67e7a468` → `57a7035f`
 
 Épingle courante : master amont
+`57a7035fe345e4d4397d7650d0569900fd513efc` (« Merge pull request #56 »). Quatorze
+commits, 22 fichiers de `Moira/` dont deux nouveaux :
+
+- sérialiseurs du FPU, de la PMMU et des caches (`1713d64`) ; interface d'états
+  amont (`1805397`) : `Moira::serialize(A&)`, `copyState`, `checksum`, `clearState`,
+  nouveaux `MoiraSerialization.h` (archives `ByteWriter`, `ByteReader`,
+  `Checksummer`) et `MoiraSerialize_cpp.h`, inclus en fin de `Moira.h` ;
+  `Cache::copyContents`/`serializeContents` remplacés par `clear`/`serialize` ;
+- délégués par défaut `acceptsTasWrite` (`df622d4`), `handleIllegal`, `handleTrap`
+  (`633eb51`), `ciin` (entrée CIIN du 68030, consultée sur un défaut de cache), et
+  `didChangePC` sous l'option `MOIRA_NOTIFY_PC` (`a29c093`, faux par défaut) ;
+- 68EC030 : instructions PMMU décodées sans traduction, comme UAE ;
+- **[PR #55](https://github.com/dirkwhoffmann/Moira/pull/55)** (`92abcb4`, fusion
+  `b4ef10c`) : adresse de faute LOGIQUE du 68030 ;
+- **[PR #56](https://github.com/dirkwhoffmann/Moira/pull/56)** (`bd510e0`, fusion
+  `57a7035`) : trame de bus error autoportante du 68030 et bit RM ;
+- façade Musashi (`Musashi/`, `Tests/Facade/`, hors de `Moira/`, non vendorisée),
+  documentation, cible Xcode, nettoyage (`39a1d61` : un commentaire de
+  `MoiraInterface.h` dans `Moira/`).
+
+Méthode, celle de la mise à jour précédente : fusion à trois voies fichier par
+fichier par `git merge-file` (base = amont à `67e7a468`, leur = amont à `57a7035f`,
+nôtre = cette copie) ; les deux fichiers nouveaux sont ajoutés tels quels. Quatorze
+fichiers sans conflit, six avec conflit (neuf blocs) :
+
+| Fichier | Conflit | Résolution |
+|---|---|---|
+| `MoiraTypes.h`, `Moira.h`, `MoiraExceptions_cpp.h`, `MoiraExec_cpp.h` (RTE, deux blocs) | commentaires `NEOST :` du patch de la trame autoportante contre le texte de la PR #56 | texte amont |
+| `MoiraDataflow_cpp.h`, `completeBusError` | patch NeoST de l'adresse logique contre le texte de la PR #55 (même calcul) | texte amont |
+| `Moira.cpp`, `reset<C>()` | reset gardé (`try` → `halt()`, `SYNC(C == Core::C68000 ? 4 : 2)`) contre l'appel `didChangePC` ajouté avant le remplissage de la file | forme NeoST, l'appel amont ajouté dans le `try` |
+| `MoiraExec_cpp.h`, `execIllegal` | `illegalOpcodeHook` (GEMDOS hôte) contre `handleIllegal` au même endroit | les deux, NeoST d'abord : `illegalOpcodeHook` consomme l'opcode comme un NOP, puis le délégué amont (défaut `false`, non surchargé) |
+| `MoiraExec_cpp.h`, `execTasEa` (68000) | verrou TAS (`setBusLock` et `try`/`catch`) contre `acceptsTasWrite` | les deux : l'écriture filtrée par `acceptsTasWrite` (défaut `true`, non surchargé) reste sous le verrou |
+
+**Patches locaux disparus, intégrés par l'amont** (PR #55 et #56 fusionnées le
+2026-11-30) : l'adresse de faute logique du 68030 et la trame de bus error
+autoportante avec le bit RM (`DataCycle` réduit, `rmwCycle`/`RmwGuard`, mot interne
+SP+$14 en deux mots, `writeStackFrame1010/1011(…, internal)`, `rmwCycle = false` au
+reset et dans `clearState()`). `MoiraExceptions.h`, `MoiraExecMMU_cpp.h` et
+`MoiraTypes.h` redeviennent identiques à l'amont ; les commentaires `NEOST :` de ces
+deux patches sont partis avec eux.
+
+Fidélité. `diff -ru` amont `57a7035f` → cette copie : 13 fichiers, +573/−86
+(contre 16 fichiers, +672/−114 pour l'ancienne copie face à `67e7a468`). Comparé
+ligne à ligne, le second diff ne perd que les lignes des PR #55 et #56 ; il ne gagne
+que deux déplacements, l'appel `didChangePC` entré dans le `try` du reset gardé et
+le test `acceptsTasWrite` entré sous le verrou TAS. Tous les autres hunks, donc tous
+les patches documentés plus bas, sont repris à l'identique. Le staging CMake
+(`build/generated/moira`, `GLOB_RECURSE`) recopie les deux nouveaux en-têtes
+(`diff -r` : ne diffèrent que les fichiers non `.h`/`.cpp`).
+
+Nouvel état interne de l'amont. Seul champ ajouté : `rmwCycle` (PR #56), transitoire
+(faux entre deux instructions, garde RAII), hors état NeoST comme avant. Le
+sérialiseur amont, pris pour témoin, transfère : horloge, registres, file (EDB, IRC,
+IRD), budget, IPL, NMI, FC, tampons, drapeaux hors débogueur, `restart`, `dataCycle`,
+caches, PMMU 030 et 040, 68882. Le format NeoST v71 couvre tout cela sauf trois
+champs, antérieurs à `67e7a468` et inertes sur les modèles de NeoST : `loopModeDelay`
+(mode boucle du 68010), `fpu.unimp` (trame FPSP du 68040) et la PMMU du 68040. Le
+format reste v71. Garde : `Cpu68k::coreChecksum()` (= `Moira::checksum`) et le test
+« Moira amont — checksum témoin » de `neost-selftest` : une machine qui a divergé
+puis rechargé l'état d'une autre rend le même checksum (ST ; TT à l'entrée du
+gestionnaire de bus error et avec une complétion en attente, caches, PMMU et 68882
+actifs). NeoST garde sa propre sérialisation (`TODO.md` § 9).
+
+Contrôle, binaire de `e0182bbb` contre binaire fusionné, mêmes options :
+`--arch-hash-every 10` identique (`machine` et `cpu`) sur 600 trames (EmuTOS 192 et
+256 Ko, TOS 1.04 FR, TOS 2.06 Mega STE) et 3 000 trames (TT, TOS 3.06 UK et DE) ;
+sondes `--probe-every 10 --hash-ram 0:400000` identiques sur Falcon (TOS 4.04,
+`--mem 4m`, 3 000 trames) ; `--state-hash-every` identique sur TT (TOS 3.06 UK,
+3 000 trames) et ST (TOS 1.04, 600 trames) ; `--save-state-test` et `--rewind-test`
+verts sur TT et ST. `tools/run_moira_runner.sh` à la nouvelle épingle, sans
+adaptation : Unit (184 cas, dont `BusErrorTests` et `MmuExecTests` des PR #55 et
+#56, `HookTests`, `SerializationTests`), UnitFast, Smoke, SequenceUAE020/030,
+RetryMoira030/040 verts.
+
+### Mise à jour amont du 2026-11-30 : `c6fbb4ea` → `67e7a468`
+
+Épingle d'alors : master amont
 `67e7a468b2b63ab66fcd85a89672f00b8766021e`. Sept commits, dix fichiers de
 `Moira/` : adresse de faute logique du 68040 (PR #53), fusion depuis vAmiga,
 cycle de donnée fautif complété par le gestionnaire sur 68030
@@ -47,7 +124,9 @@ Suites de la mise à jour (chasse du 2026-11-30) :
   machine neuve).
 - **Adresse de faute logique sur 68030** (`MoiraDataflow_cpp.h`,
   `completeBusError`, branche 030) — patch NeoST, **signalé à l'amont** le
-  2026-11-30 ([issue #54](https://github.com/dirkwhoffmann/Moira/issues/54)). La
+  2026-11-30 ([issue #54](https://github.com/dirkwhoffmann/Moira/issues/54)),
+  **intégré par l'amont** le même jour (PR #55, épingle `57a7035f` : le patch
+  local a disparu). La
   branche 030 laissait dans la trame l'adresse que l'hôte passe à `BusError(addr)`,
   physique ; `completesDataCycle` compare l'adresse logique de l'accès : sous
   traduction PMMU, la complétion par DF effacé n'avait jamais lieu (17 bus errors
@@ -61,13 +140,13 @@ Suites de la mise à jour (chasse du 2026-11-30) :
   empilée change quand le TOS sonde une E/S par son adresse haute ($FFFFFA40 au
   lieu de $00FFFA40 sur TT, $FFFF8E09 au lieu de $00FF8E09 sur Falcon) ; aucun
   gestionnaire ne la relit (registres, écran et état identiques ensuite). Garde :
-  `neost-selftest`, cas PMMU du même test. L'amont au pin fixe l'ancien contrat
-  dans un cas de ses tests unitaires (`Tests/Unit/MmuExecTests.cpp`, « The 68030
-  frame keeps the address the host has signaled ») : `tools/run_moira_runner.sh`
-  y attend l'adresse logique pour la copie vendorisée, et le dit.
+  `neost-selftest`, cas PMMU du même test. L'amont à `67e7a468` fixait l'ancien
+  contrat dans un cas de ses tests unitaires (`Tests/Unit/MmuExecTests.cpp`) ;
+  `tools/run_moira_runner.sh` l'adaptait à la volée jusqu'à l'épingle `57a7035f`,
+  dont les tests attendent l'adresse logique.
 - **Fautes de donnée imbriquées, trames recopiées, CAS/CAS2/TAS** — correction
-  proposée à l'amont (format v71) : section *MC68030 : trame de bus error
-  autoportante et bit RM* ci-dessous.
+  NeoST (format v71), intégrée par l'amont (PR #56, épingle `57a7035f`) : section
+  *MC68030 : trame de bus error autoportante et bit RM* ci-dessous.
 
 | Domaine | Traitement pour NeoST |
 |---|---|
@@ -119,10 +198,11 @@ adresse de faute, DIB et le mot interne SP+$14 dans la trame, rien d'ailleurs.
 
 Correction, conception de la branche amont `68030-data-fault-completion`, proposée
 à l'amont avec l'adresse de faute logique ([issue
-#54](https://github.com/dirkwhoffmann/Moira/issues/54)) ; la copie vendorisée en
-est identique, aux commentaires `NEOST :` près (`MoiraTypes.h`,
-`MoiraExceptions.h`, `MoiraExceptions_cpp.h`, `MoiraExec_cpp.h`,
-`MoiraDataflow_cpp.h`, `MoiraExecMMU_cpp.h`, `Moira.h`, `Moira.cpp`) :
+#54](https://github.com/dirkwhoffmann/Moira/issues/54)), puis en [PR
+#56](https://github.com/dirkwhoffmann/Moira/pull/56), **fusionnée le 2026-11-30**
+(`57a7035f`). Depuis la mise à jour (2) ci-dessus, la copie vendorisée porte le
+texte amont : ce n'est plus un patch local. La description reste ici pour ses
+mesures et ses grades :
 
 - **Trame autoportante.** `DataCycle` ne garde que la complétion en attente pour
   l'instruction redémarrée (`completed`, `pc`, `addr`, `ssw`, `data`) ; plus de
@@ -585,6 +665,12 @@ NeoST la surcharge dans `NeostMoira` (`src/core/Cpu68k.cpp`). Garde : auto-test 
 `gemdos_irq` (`tools/make_gemdos_irq_test.py`), dont le verdict `gdforced` rend l'IRQ
 prenable pile à la frontière de $0008.
 
+Depuis l'épingle `57a7035f`, l'amont appelle au même endroit son délégué
+`handleIllegal(opcode, pc)` ; un `true` avec `pc` inchangé y fait le même
+`prefetch<C, POLL>()`. Les deux coexistent (`illegalOpcodeHook` d'abord, délégué amont
+non surchargé) ; le remplacement du patch par une surcharge de `handleIllegal` est
+ouvert au `TODO.md` § 9 (*Crochets amont à la place de patches locaux*).
+
 ## Patch local : diagnostic d'exception (`NEOST_EXC_DIAG`)
 
 Instrumentation OFF par défaut (`std::getenv`, `static const` → évaluée une fois) qui date
@@ -608,3 +694,8 @@ sous Linux). Les valeurs absolues sont désormais calculées en non signé ; |�
 et le dernier mot lu par le cache d’instructions. La restauration recalcule
 les indicateurs d’activation et de gel depuis CACR. Le TT garde
 ainsi le contenu vu par le processeur, même quand il diffère de la RAM.
+
+`serializeStorage` (patch NeoST, `Cache.h`) transfère les mêmes champs que
+`Cache::serialize`/`ICache::serialize` de l'amont depuis `57a7035f` (archive à
+`operator<<`), dans un autre ordre (tableau par tableau, l'amont entrée par entrée) ; il reste tant que `StateArchive` ne parle pas ce protocole
+(`TODO.md` § 9, *Sérialisation amont du cœur*).

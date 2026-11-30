@@ -4586,6 +4586,110 @@ static void testDataCycle030() {
 }
 
 // -----------------------------------------------------------------------------
+//  Témoin de couverture de l'état du cœur (mise à jour amont du 2026-11-30, b4ef10cb).
+//  Moira::checksum hache tout ce que le sérialiseur AMONT transfère (registres, file,
+//  budget, IPL, drapeaux, restart, dataCycle, caches, PMMU, 68882). NeoST garde son
+//  format (Cpu68k::serialize) : une machine qui a divergé puis rechargé l'état d'une
+//  autre doit rendre le même checksum, sinon un champ manque au format NeoST. Limite :
+//  un champ resté à sa valeur de départ des deux côtés (boucle du 68010, trame FPSP du
+//  68040, PMMU du 68040) ne se voit pas ; il est inerte sur M68000 et M68030.
+// -----------------------------------------------------------------------------
+static void testCoreChecksumWitness() {
+    std::printf("Moira amont — checksum témoin de la couverture de l'état du cœur\n");
+    auto image = [](std::size_t size, std::vector<uint16_t> header, const std::vector<uint16_t>& main_,
+                    const std::vector<uint16_t>& handler, const std::vector<uint16_t>& data) {
+        std::vector<uint8_t> d(size, 0xFF);
+        auto put = [&](std::size_t o, const std::vector<uint16_t>& ws) {
+            for (uint16_t w : ws) { d[o++] = uint8_t(w >> 8); d[o++] = uint8_t(w); }
+        };
+        put(0, header); put(0x30, main_); put(0x200, handler); put(0x300, data);
+        return d;
+    };
+    auto boot = [](Machine& m, const std::vector<uint8_t>& r, uint32_t base) {
+        m.bus.rom = r; m.bus.romBase = base;
+        m.freezeHostClocks();
+        m.reset();
+    };
+    // Machine de référence arrêtée à un point donné : son état est rechargé dans une
+    // machine qui a tourné moins longtemps (état différent avant la reprise).
+    auto witness = [&](const char* what, Machine& m, MachineType type, uint32_t ram,
+                       const std::vector<uint8_t>& r, uint32_t base, int cycles) {
+        const uint64_t want = m.cpu.coreChecksum();
+        std::vector<uint8_t> st;
+        if (!m.saveState(st)) { checkBool(what, false, true); return; }
+        Machine fresh(ram, CpuCore::Moira, type);
+        boot(fresh, r, base);
+        fresh.cpu.run(cycles);
+        char line[200];
+        std::snprintf(line, sizeof line, "%s : témoin discriminant (état différent avant reprise)", what);
+        checkBool(line, fresh.cpu.coreChecksum() != want, true);
+        std::snprintf(line, sizeof line, "%s : checksum amont identique après reprise", what);
+        checkBool(line, fresh.loadState(st.data(), st.size()) && fresh.cpu.coreChecksum() == want, true);
+    };
+
+    // 68000 (ST) : registres, file de prélecture, horloge.
+    {
+        const auto r = image(192 * 1024, {0x602E, 0x0104, 0x00FC, 0x0030, 0x00FC, 0x0000}, {
+            0x2E7C, 0x0007, 0xF000,             // MOVEA.L #$7F000,A7
+            0x223C, 0x1234, 0x5678,             // MOVE.L #$12345678,D1
+            0x5281,                             // ADDQ.L #1,D1
+            0x23C1, 0x0000, 0x0900,             // MOVE.L D1,$900
+            0x60F6,                             // BRA.S (ADDQ)
+        }, {}, {});
+        Machine st(512u << 10, CpuCore::Moira, MachineType::St);
+        boot(st, r, 0xFC0000);
+        st.cpu.run(3000);
+        witness("ST (68000)", st, MachineType::St, 512u << 10, r, 0xFC0000, 1000);
+    }
+
+    // 68030 (TT) : caches actifs, 68882 chargé, PMMU active ; lecture fautive sous
+    // traduction ($11000800 → $01000800, TT-RAM absente), gestionnaire qui efface DF.
+    {
+        const std::vector<uint16_t> handler = {
+            0x5285,                             // ADDQ.L #1,D5
+            0x026F, 0xFEFF, 0x000A,             // ANDI.W #$FEFF,10(A7) : DF := 0
+            0x2F7C, 0xCAFE, 0xBABE, 0x002C,     // MOVE.L #$CAFEBABE,$2C(A7)
+            0x4E73,                             // RTE
+        };
+        const auto r = image(512 * 1024, {0x602E, 0x0306, 0x00E0, 0x0030, 0x00E0, 0x0000}, {
+            0x2E7C, 0x001F, 0xF000,                 // E00030 MOVEA.L #$1FF000,A7
+            0x203C, 0x0000, 0x0101,                 // E00036 MOVE.L #$101,D0
+            0x4E7B, 0x0002,                         // E0003C MOVEC D0,CACR (EI, ED)
+            0x702A,                                 // E00040 MOVEQ #42,D0
+            0xF200, 0x4000,                         // E00042 FMOVE.L D0,FP0
+            0x23FC, 0x00E0, 0x0200, 0x0000, 0x0008, // E00046 MOVE.L #$E00200,$8
+            0x23FC, 0x0000, 0x0001, 0x0000, 0x0700, // E00050 $700 : page identité
+            0x23FC, 0x0000, 0x0001, 0x0000, 0x0704, // E0005A $704 : $1xxxxxxx -> $0xxxxxxx
+            0xF039, 0x4C00, 0x00E0, 0x0300,         // E00064 PMOVE $E00300,CRP
+            0xF039, 0x4000, 0x00E0, 0x0308,         // E0006C PMOVE $E00308,TC
+            0x7A00,                                 // E00074 MOVEQ #0,D5
+            0x243C, 0x1111, 0x1111,                 // E00076 MOVE.L #$11111111,D2
+            0x2439, 0x1100, 0x0800,                 // E0007C MOVE.L $11000800,D2 (fautive)
+            0x23C2, 0x0000, 0x0900,                 // MOVE.L D2,$900
+            0x60FE,
+        }, handler, {0x8000, 0x0002, 0x0000, 0x0700, 0x80F0, 0x4445});
+        auto runTo = [](Machine& m, uint32_t pc) {
+            m.cpu.setBreakpoint(pc);
+            for (int i = 0; i < 40 && !m.cpu.breakpointHit(); ++i) m.cpu.run(100);
+            const bool hit = m.cpu.breakpointHit();
+            m.cpu.clearAllBreakpoints();
+            m.cpu.clearBreakpointHit();
+            return hit;
+        };
+        Machine tt(2u << 20, CpuCore::Moira, MachineType::Tt);
+        boot(tt, r, 0xE00000);
+        // Entrée du gestionnaire : trame empilée, reprise d'instruction en attente.
+        checkBool("TT : arrêt à l'entrée du gestionnaire de bus error", runTo(tt, 0xE00200), true);
+        witness("TT, gestionnaire de bus error", tt, MachineType::Tt, 2u << 20, r, 0xE00000, 300);
+        // Après le RTE : instruction redémarrée, complétion du cycle en attente.
+        checkBool("TT : retour sur l'instruction fautive", runTo(tt, 0xE0007C), true);
+        witness("TT, complétion en attente", tt, MachineType::Tt, 2u << 20, r, 0xE00000, 300);
+        tt.cpu.run(2000);
+        checkHex("TT : la reprise lit le tampon d'entrée", tt.bus.read32(0x900), 0xCAFEBABEu);
+    }
+}
+
+// -----------------------------------------------------------------------------
 //  68030 : fautes de donnée imbriquées, trames abandonnées ou recopiées, CAS/CAS2/TAS
 //  (trame autoportante, patch NeoST du 2026-11-30 proposé à l'amont). [B] MC68030UM
 //  3e éd. § 8.1.13 p. 8-26 : le RTE relit la trame entière ; § 8.2.1 p. 8-29 : DF
@@ -5756,6 +5860,7 @@ int main() {
     testTwoCpus();
     testDataCycle030();
     testDataCycleNested030();
+    testCoreChecksumWitness();
     testJoyScript();
     testWindowsPaths();
     testPosixPaths();

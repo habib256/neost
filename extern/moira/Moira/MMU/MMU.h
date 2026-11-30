@@ -56,6 +56,13 @@ public:
     /// Initializes all registers and invalidates the ATC
     void reset() { mmu030.reset(); mmu040.reset(); }
 
+    /// Passes the state to an archive. The model is derived from the CPU model.
+    template <class A> void serialize(A &ar)
+    {
+        mmu030.serialize(ar);
+        mmu040.serialize(ar);
+    }
+
 
     //
     // Configuring

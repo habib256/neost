@@ -69,6 +69,20 @@ class FpuEnv {
 public:
 
     //
+    // Serializing
+    //
+
+    /// Passes the state to an archive (see MoiraSerialization.h)
+    template <class A> void serialize(A &ar)
+    {
+        auto m = u8(mode), p = u8(prec);
+        ar << m << p << limitExponent << exceptions;
+        mode = RoundingMode(m);
+        prec = Precision(p);
+    }
+
+
+    //
     // Configuration
     //
 

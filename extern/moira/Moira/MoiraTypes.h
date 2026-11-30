@@ -520,12 +520,6 @@ struct Restart {
 /// Like the processor, RTE takes everything it needs from the frame: the
 /// special status word, the fault address, and the data input buffer. Hence,
 /// faults may nest, and a handler may move a frame to another location.
-///
-/// NEOST : correction proposée à l'amont (issue #54). [B] MC68030UM 3e éd.
-/// § 8.1.13 p. 8-26, § 8.2.1 p. 8-29, § 8.2.2 p. 8-30. [D] WinUAE 6.1.0
-/// cpummu30.cpp:2892-2990 (m68k_do_rte_mmu030 : SSW, adresse de faute, DIB et
-/// mot interne SP+$14 relus dans la trame), copie de l'amont Moira @ 67e7a468,
-/// Tests/ThirdParty/UAE. Détail : extern/moira/NEOST_VENDOR.md.
 struct DataCycle {
 
     bool completed;             ///< The handler has completed the cycle
@@ -805,7 +799,7 @@ struct AddressError : public std::exception {
  * completes the stack frame itself. This is the preferred way, because the
  * frame content (stacked PC, instruction register, status register and access
  * information) depends on the executed instruction and its addressing mode.
- * On the 68040, Moira stacks the logical address of the access as the fault
+ * On the 68030 and the 68040, Moira stacks a logical address as the fault
  * address, not the address the exception carries.
  * Alternatively, the host can create the complete stack frame and pass it to
  * the constructor that takes a StackFrame.

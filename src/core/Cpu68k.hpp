@@ -268,6 +268,11 @@ public:
     };
     ArchState archState() const;
 
+    // Empreinte de l'état du cœur selon le sérialiseur AMONT de Moira (Moira::checksum) :
+    // témoin que Cpu68k::serialize n'oublie aucun champ (tests/selftest_logic.cpp).
+    // Hors format d'état et hors empreintes de la porte.
+    uint64_t coreChecksum() const;
+
     // --- Accès écriture aux registres pour l'émulation GEMDOS HD --------------------
     // L'interception d'un appel GEMDOS (trap #1 redirigé via la cartouche système)
     // lit/modifie les registres et le SR du 68000 directement, comme le fait Hatari

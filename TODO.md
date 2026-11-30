@@ -682,13 +682,41 @@ partagent leurs sources. La chaîne MFP→IPL de NeoST ajoute ses propres délai
   sans condition (`Fdc::billDmaCycles`). À éprouver dans l'arbitrage du bus de NeoST. → `docs/FX68K_BENCH.md` § *Bus prêté à un DMA*
 
 - **MC68030 : cycles RMC et registres à la faute** · P3 ⭘ · [F] — fautes imbriquées, trames
-  recopiées et CAS/CAS2/TAS à DF effacé sont corrigés (trame autoportante du 2026-11-30, proposée
-  à l'amont). Restent : le MMU du 68030 traite tout cycle RMC comme une écriture pour la protection
+  recopiées et CAS/CAS2/TAS à DF effacé sont corrigés (trame autoportante du 2026-11-30, intégrée
+  par l'amont : PR #56, épingle `57a7035f`). Restent : le MMU du 68030 traite tout cycle RMC comme une écriture pour la protection
   (MC68030 User's Manual, 3e éd., § 8.2.3 p. 8-31), non modélisé ; RM n'est pas posé sur la lecture
   du pointeur d'une indirection mémoire ; un (An)+ ou -(An) d'un CAS fautif est vu par le gestionnaire
   avant modification. Tranché par : un CAS (An)+ fautif sur un vrai 68030. Sur 68020 (mode UAE, hors
   NeoST), `restart` retient une seule trame, comme l'ancien `dataCycle` : à signaler à l'amont.
   → `extern/moira/NEOST_VENDOR.md` § *MC68030 : trame de bus error autoportante et bit RM*
+
+- **Crochets amont à la place de patches locaux** · P3 ⭘ · cœur — l'épingle `57a7035f`
+  ajoute des délégués que NeoST ne surcharge pas encore (mise à jour sans refonte de
+  l'adaptateur). Remplaçable : `illegalOpcodeHook` (patch `Moira.h` + `execIllegal`) par une
+  surcharge de `handleIllegal(opcode, pc)`, appelé au même point, qui fait le même
+  `prefetch<C, POLL>()` quand `pc` ne change pas (l'amont l'appelle aussi pour BKPT
+  sur 68010 et suivants : $4848-$484F n'est pas un opcode GEMDOS, la surcharge y rendrait `false`).
+  Observateur de TRAP (`willExecute(TRAP)`, délégué amont, pas un patch) : `handleTrap`
+  rendant `false` le servirait 4 cycles plus tôt, sans gain. Non remplaçables :
+  le verrou TAS (`setBusLock`, arbitrage du blitter) — `acceptsTasWrite` supprime l'écriture
+  (Mega Drive), il ne tient pas le bus ; `MOIRA_NOTIFY_PC`/`didChangePC` ne recoupe aucun
+  patch (ni `pcRelData`, ni la carte de chaleur). Nouveau, sans patch à retirer : `ciin`
+  (entrée CIIN du 68030) pour les E/S du TT et du Falcon, aujourd'hui cachables sauf
+  TT0/TT1 ou page PMMU à CI ; brochage à prendre dans les schémas TT/Falcon
+  (`tools/setup_silicon_refs.sh`), [F] tant qu'il n'est pas lu. Chaque bascule passe par
+  la porte (§ 2) et `tools/run_moira_runner.sh`. → `extern/moira/NEOST_VENDOR.md` § *Mise à
+  jour amont du 2026-11-30 (2)*
+- **Sérialisation amont du cœur** · P3 ⭘ · cœur — `Moira::serialize(A&)` (épingle
+  `57a7035f`) transfère tout l'état du cœur ; NeoST garde son format par champ
+  (`serializeState`/`serialize030`, v71) et le patch `Cache::serializeStorage`. Aujourd'hui
+  témoin seulement : `Cpu68k::coreChecksum()` et le test « Moira amont — checksum témoin »
+  (`neost-selftest`) vérifient qu'un rechargement rend le même checksum. Le témoin ne voit
+  pas un champ resté à sa valeur de départ des deux côtés (`loopModeDelay`, `fpu.unimp`,
+  PMMU 040 : inertes sur M68000/M68030). À décider : faire parler `StateArchive` le
+  protocole `operator<<` de l'amont (retire `serializeStorage`, suit l'amont sans
+  relecture champ par champ), en gardant les contrôles de domaine de NeoST (`ar.check`) et
+  le refus d'une autre version (nouveau format, v72). L'amont rejette aussi un état d'une
+  autre version de Moira (`SnapshotError`).
 
 ### Dette de l'adaptateur CPU
 

@@ -157,6 +157,22 @@ public:
     /// Initializes all registers with their reset values
     void reset();
 
+    /// Passes the state to an archive (see MoiraSerialization.h).
+    /// The model is not included. It is derived from the configuration of the CPU.
+    template <class A> void serialize(A &ar)
+    {
+        env.serialize(ar);
+        for (auto &r : fpr) {
+
+            u16 se = r.signExp(); u64 man = r.mantissa();
+            ar << se << man;
+            r = MFloat80(se, man);
+        }
+        ar << fpcr << fpsr << fpiar << resetState << pendingTrap;
+        ar << unimp.valid;
+        for (auto &w : unimp.frame) ar << w;
+    }
+
     /// Indicates whether the FPU is in reset state (used by FSAVE)
     bool inResetState() const { return resetState; }
 

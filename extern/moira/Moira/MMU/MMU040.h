@@ -109,6 +109,18 @@ public:
     /// Initializes all registers and invalidates the ATCs
     void reset();
 
+    /// Passes the state to an archive (see MoiraSerialization.h)
+    template <class A> void serialize(A &ar)
+    {
+        ar << urp << srp << tc << itt0 << itt1 << dtt0 << dtt1 << mmusr;
+        for (auto *atc : { iatc, datc }) {
+            for (int i = 0; i < ATC040_ENTRIES; i++) {
+                auto &e = atc[i];
+                ar << e.logical << e.physical << e.super << e.valid << e.status << e.history;
+            }
+        }
+    }
+
 
     //
     // Configuring
