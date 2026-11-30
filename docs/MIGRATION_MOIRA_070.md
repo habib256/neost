@@ -89,6 +89,8 @@ Contrats détaillés et hiérarchie des témoins dans [CPU_SWAP_GATE.md](CPU_SWA
 ## Actualisation du pin au 28 novembre 2026
 
 Le passage de `bf98107f` à `c6fbb4ea` intègre trois corrections amont.
+La mise à jour du 2026-11-30 vers `67e7a468` est décrite dans
+`extern/moira/NEOST_VENDOR.md` (un conflit, dans le MOVEM long).
 
 - Une faute de bus sur un descripteur est consignée dans l’ATC. À la reprise,
   la faute porte sur l’adresse logique de l’accès. Vérifier les tests MMU

@@ -2343,7 +2343,7 @@ Moira::execDbcc(u16 opcode)
             if (!cond<I>()) {
 
                 int dn = _____________xxx(opcode);
-                u32 newpc = U32_ADD(reg.pc, -4);
+                u32 newpc = U32_ADD(reg.pc, -2);
                 bool takeBranch = readD<Word>(dn) != 0;
 
                 if (misalignedPC<C>(newpc)) {
@@ -3591,11 +3591,12 @@ Moira::execMovemEaRg(u16 opcode)
         throw earlyAddressError<C>(makeFrame<flags>(ea));
     }
 
-    // [D] fx68k @ 0602ee46 : sur 68000 la lecture excédentaire suit les transferts.
-    if constexpr (C != Core::C68000 && S == Long &&
-                  compat != Compatibility::MAME && compat != Compatibility::UAE) {
-        (void)read<C, AddrSpace::DATA, Word>(ea);
-    }
+    // MAME does not read ahead, it reads one word too many at the end. UAE neither reads ahead nor too far.
+    // NEOST [D] fx68k @ 0602ee46 : sur 68000 la lecture excédentaire SUIT les transferts ;
+    // le 68000 n'anticipe donc jamais (readAhead faux), et la lecture de fin ci-dessous a lieu.
+    constexpr bool readAhead = C != Core::C68000 && S == Long &&
+                               compat != Compatibility::MAME && compat != Compatibility::UAE;
+    if constexpr (readAhead) (void)read<C, AddrSpace::DATA, Word>(ea);
 
     if constexpr (C == Core::C68000) {
 
@@ -3618,8 +3619,8 @@ Moira::execMovemEaRg(u16 opcode)
             ea += S;
         }
 
-        // The 68000 reads one word too many
-        (void)read<C, isPrgMode(M) ? AddrSpace::PROG : AddrSpace::DATA, Word, AE_INC_PC>(ea);
+        // The 68000 reads one word too many (unless it has read ahead)
+        if constexpr (!readAhead) (void)read<C, isPrgMode(M) ? AddrSpace::PROG : AddrSpace::DATA, Word, AE_INC_PC>(ea);
         
         if constexpr (M == Mode::PI) writeA(src, ea);
 
@@ -3671,7 +3672,7 @@ Moira::execMovemRgEa(u16 opcode)
 
         // MAME does not decrement the stacked PC if the mask refill fails
         if constexpr (C == Core::C68000) {
-            e.stackFrame.pc += M == Mode::IX ? -2 : (M == Mode::AI || M == Mode::PI || M == Mode::PD) ? 2 : 0;
+            e.stackFrame.pc = U32_ADD(e.stackFrame.pc, M == Mode::IX ? -2 : (M == Mode::AI || M == Mode::PI || M == Mode::PD) ? 2 : 0);
         }
         throw;
     }
@@ -5119,6 +5120,26 @@ Moira::readRteFrame68020(u16 &newsr, u32 &newpc)
             case 0b1001: size = 20; break;  // Coprocessor mid-instruction frame
             case 0b1010: size = 32; break;  // Short bus fault frame
             case 0b1011: size = 92; break;  // Long bus fault frame
+        }
+
+        // Check whether the handler has completed a faulted data cycle (68030)
+        if ((format == 0b1010 || format == 0b1011) && dataCycle.stacked && frameBase == dataCycle.frameSp) {
+
+            dataCycle.stacked = false;
+
+            // The DF bit is cleared if the processor must not rerun the cycle
+            u16 ssw = (u16)read<C, AddrSpace::DATA, Word>(frameBase + 0x0A);
+            if (!(ssw & SSW030::DF)) {
+
+                // A read takes its value from the data input buffer (long format only)
+                bool write = !(dataCycle.ssw & SSW030::RW);
+                if (write || format == 0b1011) {
+
+                    dataCycle.data = write ? 0 : read<C, AddrSpace::DATA, Long>(frameBase + 0x2C);
+                    dataCycle.pc = newpc;
+                    dataCycle.completed = true;
+                }
+            }
         }
 
         // Like UAE, skip the rest of the frame without reading it

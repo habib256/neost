@@ -12,6 +12,27 @@ Hoffmann](https://github.com/dirkwhoffmann/Moira/tree/c6fbb4eaaaf831ce1f4b11a7b1
 commit `c6fbb4eaaaf831ce1f4b11a7b13442e67fa42d00`. Le dépôt contient le cœur
 et sa licence MIT. Les bancs tiers de l'amont se construisent séparément.
 
+### Mise à jour amont du 2026-11-30 : `c6fbb4ea` → `67e7a468`
+
+Épingle courante : master amont
+`67e7a468b2b63ab66fcd85a89672f00b8766021e`. Sept commits, dix fichiers de
+`Moira/` : adresse de faute logique du 68040 (PR #53), fusion depuis vAmiga,
+cycle de donnée fautif complété par le gestionnaire sur 68030
+(`DataCycle`, `completesDataCycle`, MC68030UM § 8.2.1), nettoyages.
+
+Méthode : fusion à trois voies fichier par fichier (base = amont au pin,
+leur = amont à `67e7a468`, nôtre = cette copie). Neuf fichiers sans conflit.
+Un conflit, dans `execMovemEaRg` (`MoiraExec_cpp.h`) : l'amont nomme désormais
+`readAhead` la lecture anticipée du MOVEM long et supprime, quand elle a lieu,
+la lecture excédentaire de fin. NeoST garde sur 68000 la lecture excédentaire
+APRÈS les transferts ([D] fx68k @ 0602ee46) : `readAhead` exclut `Core::C68000`,
+ce qui laisse le 68000 identique à l'import 0.7.0 et applique la forme amont
+aux autres cœurs.
+
+Contrôle : `--arch-hash-every 10` identique avant/après sur ST (EmuTOS 192,
+TOS 1.04), STE (EmuTOS 256), Mega STE (TOS 2.06) et TT (TOS 3.06), sondes RAM
+identiques sur Falcon (TOS 4.04) ; porte `tools/cpu_swap_gate.py` rejouée.
+
 | Domaine | Traitement pour NeoST |
 |---|---|
 | Modèles, caches, FPU et MMU | Sources amont compilées. L'adaptateur des ST sélectionne M68000, bus physique 16 bits, syntaxe de trace Musashi. |

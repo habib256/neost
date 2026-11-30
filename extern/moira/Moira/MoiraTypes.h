@@ -508,6 +508,23 @@ struct Restart {
     u32 entryUsp;               ///< User stack pointer (while in supervisor mode)
 };
 
+/// A data cycle that faulted on the 68030
+/// If the bus error handler clears the DF bit in the special status word, the
+/// processor does not rerun the faulted data cycle when the handler returns.
+/// Instead, a read takes its value from the data input buffer of the frame,
+/// and a write is regarded as done (MC68030UM 8.2.1). Moira restarts the
+/// instruction and completes the matching access without a bus cycle.
+struct DataCycle {
+
+    bool stacked;               ///< A frame of a data fault has been stacked
+    bool completed;             ///< The handler has completed the cycle
+    u32 frameSp;                ///< Location of the stacked frame
+    u32 pc;                     ///< Start of the faulted instruction
+    u32 addr;                   ///< Logical fault address
+    u16 ssw;                    ///< Special status word of the fault
+    u32 data;                   ///< Value of a completed read
+};
+
 /// Bookkeeping of the cycle penalty (68020 only)
 struct CycleBudget {
 
@@ -778,6 +795,8 @@ struct AddressError : public std::exception {
  * completes the stack frame itself. This is the preferred way, because the
  * frame content (stacked PC, instruction register, status register and access
  * information) depends on the executed instruction and its addressing mode.
+ * On the 68040, Moira stacks the logical address of the access as the fault
+ * address, not the address the exception carries.
  * Alternatively, the host can create the complete stack frame and pass it to
  * the constructor that takes a StackFrame.
  */
