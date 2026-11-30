@@ -1,5 +1,35 @@
 # Changelog — NeoST
 
+## 2026-11-30 — Chasse : carte de chaleur, watchpoints et harnais
+
+- Le plein écran et la borne ne restent plus noirs après une ouverture de la
+  carte avec la lueur : son rappel de dessin empilait les matrices GL à chaque
+  trame. Le blit plein écran pose lui-même les matrices qu'il suppose.
+- Le bouton central capture de nouveau la souris dans les marges de l'écran ST
+  (bandes et ligne d'aide), jamais au-dessus de la carte. Une flèche tenue pour
+  le ST ne déplace plus la carte quand le pointeur y entre.
+- Débogueur : « show code at » lit un symbole chargé avant l'hexadécimal, et
+  l'hexadécimal strictement (`start` n'est plus $0) ; la molette de la vue
+  mémoire garde les petits deltas du trackpad ; la taille d'une plage ne
+  déborde plus ; l'instruction en attente est validée à chaque arrêt.
+- Watchpoints : adresses normalisées comme le bus les décode (TT et Falcon :
+  $FFFF8240 = $00FF8240 ; image ST du TT), plage qui reboucle refusée, lecture
+  MOVES en espace programme vue en lecture. Les accès du blitter et des DMA ne
+  les déclenchent pas (documenté).
+- Enregistreur : longueur Exec prise sur l'opcode exécuté (code réécrit derrière
+  la prélecture), lectures d'observation de l'hôte hors carte, carte effacée au
+  reset et à tout chargement d'état, mot désaligné du 68030 compté, mot lu en
+  trop par MOVEM d16(PC) noté en lecture. Vue : recomposition cumulée sans accès
+  manqué, horizon et transformation bornés contre les valeurs aberrantes,
+  registre « gamecart » du STE nommé, repère vidéo borné à la RAM.
+- Export : `.png` ou `.ppm` (« .png » ajouté), autre extension refusée,
+  écrasement confirmé. `--heatmap-mode/-fade` exigent `--heatmap` ; `--heatmap`
+  est refusé avec les bancs d'état.
+- Harnais `--heat-at` : arguments invalides en échec, répétitions bornées,
+  clavier physique, manettes, configuration et `imgui.ini` coupés pendant le run ;
+  nouvelles gardes (piles GL, plein écran non noir, marges, touche tenue) dans
+  `tools/run_heatmap_gestures.py`.
+
 ## 2026-11-30 — Moira amont : `c6fbb4ea` → `67e7a468`
 
 - Sept commits de l'amont intégrés par fusion à trois voies : adresse de faute

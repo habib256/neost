@@ -11,15 +11,18 @@
 #  et vérifie chaque geste, y compris la règle clavier : pointeur hors de la carte,
 #  une touche arrive au ST ; sur la carte, « C » efface la carte sans y arriver.
 #
-#  HORS PALIER : il ouvre une vraie fenêtre et tourne en temps réel (~20 s), et
-#  un mouvement de la vraie souris au-dessus de la fenêtre pendant le run
-#  s'ajoute aux événements injectés. À lancer à la main après un changement de
-#  la fenêtre ou de InputCallbacks.cpp :
+#  HORS PALIER : il ouvre une vraie fenêtre, passe un instant en plein écran et
+#  tourne en temps réel (~40 s). Les entrées physiques sont coupées pendant le run
+#  (HeatMapHarness.cpp) : la vraie souris et le clavier n'y changent rien, ce que
+#  la commande « noise » vérifie. À lancer à la main après un changement de la
+#  fenêtre ou de InputCallbacks.cpp :
 #
 #    python3 tools/run_heatmap_gestures.py [--gui build/neost] [--shots DOSSIER]
 #
-#  Config isolée (XDG_CONFIG_HOME temporaire) ; --run-frames gèle neost.cfg et
-#  imgui.ini. Code de sortie 0 si toutes les vérifications passent.
+#  Config isolée (XDG_CONFIG_HOME temporaire) ; --heat-at gèle neost.cfg et
+#  imgui.ini. Code de sortie 0 si toutes les vérifications passent, 1 si l'une
+#  échoue, 2 si le GUI est absent (un binaire de build/ manquant est une casse,
+#  pas un saut : cf. EXIT_SKIPPED dans run_all.py).
 #
 #  (c) 2026 VERHILLE Arnaud — projet NeoST.
 # =============================================================================
@@ -36,6 +39,8 @@ START = 300          # bureau EmuTOS atteint
 
 STATE_RE = re.compile(r"\[heatmap\] state (\S+): (.*)$")
 TIP_RE = re.compile(r"\[heatmap\] tip (\S+): age=(-?\d+) text=(.*)$")
+GL_RE = re.compile(r"\[heatmap\] gl (\S+): projdepth=(-?\d+) mvdepth=(-?\d+) glerrors=(\d+)")
+LIT_RE = re.compile(r"\[heatmap\] lit (\S+): (\d+)/(\d+) fullscreen=(\d)")
 
 
 def scenario(shots: str | None, export: str) -> list[str]:
@@ -179,6 +184,14 @@ def more(shots: str | None, export: str) -> list[str]:
     # Export → Save, par la saisie du chemin.
     item("Export"); click(4); st("BE0"); item("##heatexportpath"); click()
     s += ["key primary+a", f"type {export}"]; w(2); item("Save"); click(4); st("BE1")
+    # Même nom : le popup demande d'abord l'écrasement (second clic sur Overwrite).
+    item("Export"); click(4); item("##heatexportpath"); click()
+    s += ["key primary+a", f"type {export}"]; w(2); item("Save"); click(4); st("BE2")
+    item("Overwrite"); click(4); st("BE3")
+    # Extension inconnue : refusée, rien n'est écrit, le popup reste ouvert.
+    item("Export"); click(4); item("##heatexportpath"); click()
+    s += ["key primary+a", f"type {export[:-4]}.jpg"]; w(2); item("Save"); click(4); st("BE4")
+    item("Cancel"); click(4); st("BE5")
     # Infobulles : présence et texte.
     for label, tag in [("Recent", "TR"), ("M##kindchip", "TM"), ("Clear", "TX"), ("Export", "TE"), ("Fade", "TF"),
                        ("Row", "TW")]:
@@ -199,7 +212,9 @@ def more(shots: str | None, export: str) -> list[str]:
     s += ["out"]; w(3); s += ["click middle"]; w(4); st("MC1"); s += ["click middle"]; w(4); st("MC2")
     s += ["at 0.5 0.5"]; w(3); s += ["click middle"]; w(4); st("MC3")
     # 15. Entrées physiques : une rafale par les rappels GLFW installés ne change rien.
-    s += ["select $4C4", "zoom 6"]; w(3); s += ["at 0.4 0.4"]; w(3); st("NZ0"); s += ["noise"]; w(5); st("NZ1")
+    # La note de l'export (6 s à l'écran) doit être partie : sa ligne en moins change la
+    # hauteur de la vue, donc le cadrage, entre les deux états comparés.
+    s += ["select $4C4", "zoom 6"]; w(370); s += ["at 0.4 0.4"]; w(3); st("NZ0"); s += ["noise"]; w(5); st("NZ1")
     # 16. Ancrage, onglet caché, désancrage, redimensionnement.
     s += ["dock Configuration"]; w(6); st("DK1")
     s += ["tab Configuration"]; w(2); click(6); st("DK2")
@@ -212,6 +227,24 @@ def more(shots: str | None, export: str) -> list[str]:
                                   (700, 160), (700, 800)]):
         s += [f"resize {ww} {hh}"]; w(4); st(f"RZ{i + 1}")
     s += ["resize 300 480"]; w(4); shot("narrow-float"); s += ["resize 700 800"]; w(4)
+    # 17. Bouton central dans les MARGES de l'écran ST (hors de l'image, ligne d'aide
+    #     comprise) : il capture la souris, comme sur l'image.
+    s += ["stmargin"]; w(3); st("SM0"); s += ["click middle"]; w(4); st("SM1"); s += ["click middle"]; w(4); st("SM2")
+    # 18. Touche tenue : l'appui décide. Une flèche tenue pour le ST ne déplace pas la
+    #     sélection quand le pointeur entre dans la carte ; tenue pour la carte, elle
+    #     n'arrive pas au ST quand le pointeur en sort.
+    s += ["select $4C4", "zoom 8"]; w(3); s += ["out"]; w(3); st("KR0")
+    s += ["keydown right"]; w(2); st("KR1"); s += ["at 0.5 0.5"]; w(3)
+    s += ["keyrep right", "keyrep right", "keyrep right"]; w(2); st("KR2"); s += ["keyup right"]; w(2)
+    s += ["at 0.5 0.5"]; w(3); st("KM0"); s += ["keydown right"]; w(2); st("KM1")
+    s += ["keyrep right"]; w(2); st("KM2"); s += ["out"]; w(3)
+    s += ["keyrep right", "keyrep right"]; w(2); st("KM3"); s += ["keyup right"]; w(3); st("KM4")
+    # 19. Lueur : rien ne reste empilé sur les piles de matrices GL, aucune erreur ;
+    #     puis plein écran (Alt+Entrée) : l'image n'est pas noire.
+    s += ["mode recent", "opts glow=1 fill=1", "fit"]; w(4); s += ["at 0.5 0.5"]; w(2)
+    s += ["gl GL0"]; w(60); s += ["gl GL1"]; w(60); s += ["gl GL2"]
+    s += ["out"]; w(2); s += ["key alt+enter"]; w(40); s += ["lit FS"]; w(4)
+    s += ["key alt+enter"]; w(40); s += ["lit BACK"]; w(4); s += ["gl GL3"]
     return s
 
 
@@ -366,15 +399,20 @@ def checks_more(S, T, D) -> list[tuple[str, bool]]:
     add("View menu: Symbols greyed without a symbol table", opt(S, "BVS")["symbols"] == 1)
     add("View menu: Whole memory", S["BVH"]["fit"] == "1")
     add("Go to field: typed address, Enter", S["BG"]["sel"] == "$FC0030")
-    add("Export popup opened", S["BE0"]["wantkbd"] in ("0", "1"))
-    add("Export -> Save wrote a PNG", D.get("png_ok", False))
+    add("Export popup opened", S["BE0"]["popup"] == "1")
+    add("Export -> Save wrote a PNG and closed the popup", D.get("png_ok", False) and S["BE1"]["popup"] == "0")
+    add("Export onto an existing file: Save asks first (popup stays open)", S["BE2"]["popup"] == "1")
+    add("... Overwrite replaces it", S["BE3"]["popup"] == "0" and D.get("png_overwritten", False))
+    add("Export with an unknown extension (.jpg): refused, nothing written",
+        S["BE4"]["popup"] == "1" and not D.get("jpg_written", True) and S["BE5"]["popup"] == "0")
     for tag, want in [("TR", "Brightness = how recently"), ("TM", "Bus master"), ("TX", "Forget every recorded access"),
                       ("TE", "PNG image"), ("TF", "Recent mode"), ("TW", "Words per row")]:
         t = T.get(tag, (99, ""))
         add(f"tooltip {tag}: shown on hover ('{want}')", t[0] <= 3 and want in t[1])
     add("inspector Memory view", S["IM"]["mark"].startswith("$0004BA"))
     add("inspector Disassembly", S["ID"]["dbg"] == "addr" and S["ID"]["view"] == "$0004BA")
-    add("inspector tabs clicked", all(f"IT{t}" in S for t in ["Write", "Exec", "Master", "Read"]))
+    add("inspector tabs clicked: each one opens its list",
+        all(S[f"IT{t}"]["hottab"] == str(k) for k, t in enumerate(["Read", "Write", "Exec", "Master"])))
     add("inspector Most accessed row: jumps there", S["IH"]["sel"] != "-")
     add("inspector code button: disassembly at the reader", S["IC"]["dbg"] == "addr")
     add("inspector close button", opt(S, "IX")["insp"] == 0)
@@ -382,9 +420,10 @@ def checks_more(S, T, D) -> list[tuple[str, bool]]:
     add("middle button over the ST screen: capture on, then off", S["MC1"]["captured"] == "1" and S["MC2"]["captured"] == "0")
     add("middle button over the map: no capture", S["MC3"]["captured"] == "0")
     # Entrées physiques.
-    keys = ["zoom", "pan", "sel", "hover", "stkeys", "captured", "epoch", "ptr"]
-    add("physical noise through the installed GLFW callbacks changes nothing",
-        all(S["NZ0"][k] == S["NZ1"][k] for k in keys) and D.get("noise") == "dropped")
+    keys = ["zoom", "pan", "sel", "hover", "stkeys", "captured", "epoch", "ptr", "viewsz"]
+    moved = [f"{k}: {S['NZ0'][k]} -> {S['NZ1'][k]}" for k in keys if S["NZ0"][k] != S["NZ1"][k]]
+    add("physical noise through the installed GLFW callbacks changes nothing"
+        + (f" ({'; '.join(moved)})" if moved else ""), not moved and D.get("noise") == "dropped")
     # Ancrage.
     add("dock with Configuration: docked", S["DK1"]["docked"] == "1")
     add("tab hidden behind Configuration: not drawn, recorder detached",
@@ -403,6 +442,28 @@ def checks_more(S, T, D) -> list[tuple[str, bool]]:
     add("docked in a narrow node, app window shrunk: drawn, attached, toolbar clean",
         S["DN2"]["docked"] == "1" and S["DN2"]["drawn"] == "1" and S["DN2"]["attached"] == "1"
         and S["DN2"]["tbover"] == "0" and S["DN2"]["tbclip"] == "0")
+    # Marges de l'écran ST.
+    add("middle button in the ST screen margins (outside the image): capture on, then off",
+        S["SM0"]["stwin"] == "1" and S["SM0"]["captured"] == "0" and S["SM1"]["captured"] == "1"
+        and S["SM2"]["captured"] == "0")
+    # Touche tenue.
+    add("arrow held for the ST: its repeats never move the map selection",
+        S["KR1"]["stkeys"] == str(int(S["KR0"]["stkeys"]) + 1) and S["KR2"]["sel"] == S["KR0"]["sel"])
+    add("arrow held for the map: moves, repeats move, nothing reaches the ST",
+        S["KM1"]["sel"] != S["KM0"]["sel"] and S["KM2"]["sel"] != S["KM1"]["sel"]
+        and S["KM4"]["stkeys"] == S["KM0"]["stkeys"])
+    add("arrow held for the map, pointer gone: repeats neither move it nor reach the ST",
+        S["KM3"]["sel"] == S["KM2"]["sel"] and S["KM3"]["stkeys"] == S["KM2"]["stkeys"])
+    # Lueur, piles GL, plein écran.
+    gl = D.get("gl", {})
+    add("glow: GL matrix stacks stay at depth 1, no GL error (GL0..GL3)",
+        all(t in gl for t in ("GL0", "GL1", "GL2", "GL3"))
+        and all(gl[t] == (1, 1, 0) for t in ("GL0", "GL1", "GL2", "GL3")))
+    lit = D.get("lit", {})
+    add(f"full screen after the map (Alt+Enter): the image is not black {lit.get('FS')}",
+        "FS" in lit and lit["FS"][2] == 1 and lit["FS"][0] > 0.05 * lit["FS"][1])
+    add("back from full screen: windowed again, image drawn",
+        "BACK" in lit and lit["BACK"][2] == 0 and lit["BACK"][0] > 0.05 * lit["BACK"][1])
     return r
 
 
@@ -412,10 +473,11 @@ def main() -> int:
     ap.add_argument("--rom", default="roms/etos192us.img")
     ap.add_argument("--shots", default=None, help="dossier des captures (PPM) des étapes clés")
     ap.add_argument("--dock-log", action="store_true", help="imprime chaque changement d'ancrage (dockwatch)")
+    ap.add_argument("--log", default=None, help="copie du journal brut du GUI (stderr) dans ce fichier")
     a = ap.parse_args()
     if not Path(a.gui).is_file():
-        print(f"SKIP: {a.gui} absent")
-        return 0
+        print(f"ÉCHEC : {a.gui} absent (construire la cible neost)")
+        return 2
     if a.shots:
         Path(a.shots).mkdir(parents=True, exist_ok=True)
     tmp = tempfile.TemporaryDirectory(prefix="neost-heat-export-")
@@ -431,17 +493,29 @@ def main() -> int:
     diag: dict[str, object] = {}
     docks: list[str] = []
     failures: list[str] = []
+    notes: list[str] = []
     with tempfile.TemporaryDirectory(prefix="neost-heat-gestures-") as cfg:
         env = dict(os.environ, XDG_CONFIG_HOME=cfg)
         p = subprocess.Popen(args, cwd=ROOT, env=env, stderr=subprocess.PIPE, stdout=subprocess.DEVNULL, text=True)
         assert p.stderr is not None
+        raw = open(a.log, "w") if a.log else None
         for line in p.stderr:
+            if raw:
+                raw.write(line)
             line = line.rstrip("\n")
             if "script FAILED" in line:
                 failures.append(line)
+            if line.startswith("[heatmap] Map "):
+                notes.append(line)
             mt = TIP_RE.search(line)
             if mt:
                 tips[mt.group(1)] = (int(mt.group(2)), mt.group(3))
+            mg = GL_RE.search(line)
+            if mg:
+                diag.setdefault("gl", {})[mg.group(1)] = (int(mg.group(2)), int(mg.group(3)), int(mg.group(4)))
+            ml = LIT_RE.search(line)
+            if ml:
+                diag.setdefault("lit", {})[ml.group(1)] = (int(ml.group(2)), int(ml.group(3)), int(ml.group(4)))
             if "[heatmap] noise:" in line:
                 diag["noise"] = "dropped" if "dropped" in line else "delivered"
             if "[heatmap] dock frame=" in line:
@@ -452,6 +526,8 @@ def main() -> int:
                 if m.group(1) == "END":
                     p.terminate()
                     break
+        if raw:
+            raw.close()
         try:
             p.wait(timeout=60)
         except subprocess.TimeoutExpired:
@@ -461,6 +537,8 @@ def main() -> int:
         diag["png_ok"] = data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) > 1000
     except OSError:
         diag["png_ok"] = False
+    diag["png_overwritten"] = bool(diag["png_ok"]) and any("Map overwritten:" in x for x in notes)
+    diag["jpg_written"] = Path(export[:-4] + ".jpg").exists()
     tmp.cleanup()
     if a.dock_log:
         for d in docks:

@@ -27,6 +27,7 @@
 #include "audio/Mt32Synth.hpp"
 #include "audio/GmSynth.hpp"
 #include "core/Machine.hpp"
+#include "gui/InputCallbacks.hpp"
 #include "gui/KeyboardWindow.hpp"
 #include "gui/StKeys.hpp"
 #include "gui/StScreenView.hpp"
@@ -884,13 +885,11 @@ void App::toggleFullscreen() {
         fullscreen = false;
     }
     mouseCaptured = fullscreen;
-    if (glfwRawMouseMotionSupported())
-        glfwSetInputMode(window, GLFW_RAW_MOUSE_MOTION, fullscreen ? GLFW_TRUE : GLFW_FALSE);
-    glfwSetInputMode(window, GLFW_CURSOR, fullscreen ? GLFW_CURSOR_DISABLED : GLFW_CURSOR_NORMAL);
+    hostSetCursorMode(window, fullscreen);   // run piloté : le vrai pointeur reste libre
     if (machine) machine->mouseEvent(0, 0, false, false);
     desktopPointer.reset();
     mouseAccX = mouseAccY = 0;
-    glfwGetCursorPos(window, &lastMx, &lastMy);
+    hostCursorPos(window, &lastMx, &lastMy);
     emuNext = std::chrono::steady_clock::now();
 }
 

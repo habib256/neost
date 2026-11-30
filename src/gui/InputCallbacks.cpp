@@ -37,6 +37,12 @@ bool hostButtonDown(GLFWwindow* w, int button) {
     return glfwGetMouseButton(w, button) == GLFW_PRESS;
 }
 
+bool hostKeyDown(GLFWwindow* w, int key) {
+    // Run piloté : clavier physique coupé ; les touches injectées passent par onKey.
+    if (A.heatHarness) return false;
+    return glfwGetKey(w, key) == GLFW_PRESS;
+}
+
 bool hostWindowFocused(GLFWwindow* w) {
     return A.heatHarness || glfwGetWindowAttrib(w, GLFW_FOCUSED) != 0;
 }
@@ -61,9 +67,11 @@ void onMouseButton(GLFWwindow* w, int button, int action, int /*mods*/) {
     // Hors capture, seulement au-dessus de l'écran ST ou hors de toute fenêtre
     // d'interface : le bouton central sert aussi à faire glisser la carte de chaleur,
     // et un glisser au milieu d'une fenêtre du débogueur capturait la souris dans le
-    // ST (trouvé par le harnais --heat-at, 2026-11-29).
+    // ST (trouvé par le harnais --heat-at, 2026-11-29). « Au-dessus de l'écran ST » =
+    // toute la fenêtre de l'écran, marges et ligne d'aide comprises (stWindowHovered),
+    // pas seulement l'image : les bandes autour de l'image ne capturaient plus.
     if (button == GLFW_MOUSE_BUTTON_MIDDLE) {
-        const bool overUi = ImGui::GetIO().WantCaptureMouse && !A.desktopPointer.hovered;
+        const bool overUi = ImGui::GetIO().WantCaptureMouse && !A.desktopPointer.hovered && !A.stWindowHovered;
         if (action == GLFW_PRESS && !A.kiosk && (A.mouseCaptured || !overUi)) A.mouseCaptureToggleReq = true;
         return;
     }
@@ -95,6 +103,7 @@ void onKey(GLFWwindow*, int key, int scancode, int action, int mods) {
     // le menu, le focus ou la disposition du clavier ont changé depuis l'appui.
     if (action == GLFW_RELEASE) {
         if (key == GLFW_KEY_R) rewindChordHeld = false;
+        if (key >= 0 && key < int(sizeof A.heatKeyPressOwned)) A.heatKeyPressOwned[key] = 0;   // cf. heatMapClaimsKey
         if (const uint8_t sc = keyboard.physical(key, 0, false)) A.machine->keyEvent(sc, false);
         return;
     }

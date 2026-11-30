@@ -167,6 +167,8 @@ struct HeatWindow {
     bool     miniDrag = false;
     bool     exportOpen = false;
     char     exportBuf[512] = "";
+    std::string exportConfirm;          // nom existant dont l'écrasement attend un second Save
+    std::string exportProblem;          // refus affiché dans le popup
     std::string note;                // message transitoire de la ligne d'état
     int      noteFrames = 0;
     bool     noteError = false;
@@ -176,6 +178,7 @@ struct HeatWindow {
     // Clavier et harnais.
     bool     mapHovered = false;     // le pointeur survole la carte (dernière trame)
     bool     popupOpen = false;      // un menu de la fenêtre est ouvert
+    int      hotTab = -1;            // onglet ouvert du classement de l'inspecteur (harnais)
     // Échap avec un menu ouvert : ses menus se ferment jusqu'à cette trame ImGui. La
     // navigation clavier d'ImGui est coupée dans NeoST (le clavier va au ST) : Échap ne
     // ferme rien de lui-même, la fenêtre le fait (heatCloseMenus).

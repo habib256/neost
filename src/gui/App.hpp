@@ -248,6 +248,10 @@ struct App {
     bool  mouseCaptured = false;           // souris capturée → entrées dirigées vers le ST
     bool desktopMouse = false;            // position hôte absolue pour GEM, sans capture
     neost::DesktopPointer desktopPointer;
+    // Pointeur au-dessus de la fenêtre « Atari ST Screen » (image, marges, ligne d'aide
+    // et titre) et d'aucune fenêtre posée par-dessus : le bouton central y capture la
+    // souris (onMouseButton). desktopPointer.hovered ne couvre que l'image.
+    bool  stWindowHovered = false;
     bool  mouseCaptureToggleReq = false;   // molette / Ctrl+Alt+G → bascule dans la boucle
     bool  dbgMouse = false;                // NEOST_DEBUG_MOUSE=1 → trace les paquets souris
     bool  dbgJoy   = false;                // NEOST_DEBUG_JOY=1 → trace l'état brut des manettes
@@ -296,6 +300,10 @@ struct App {
         bool popupOpen = false;            // un menu de la fenêtre est ouvert (Échap le ferme)
     } heatKeys;
     std::vector<std::pair<int, int>> heatKeyQueue;   // (touche GLFW, modificateurs) prises par la carte
+    // Par touche GLFW : son dernier APPUI a-t-il été pris par la carte ? Une répétition
+    // (GLFW_REPEAT) suit son appui : jamais prise si l'appui est parti au ST.
+    uint8_t heatKeyPressOwned[512] = {};
+    std::string litProbeTag;               // harnais « lit » : compter les pixels allumés de l'image rendue
     // Touches réellement transmises au ST par onKey (harnais : preuve qu'une touche
     // arrive, ou n'arrive pas, à la machine).
     long    stKeyMakes = 0;

@@ -44,12 +44,16 @@ constexpr ImU32 kRange      = IM_COL32(110, 255, 200, 235);
 constexpr double kMiniFrac = 0.24, kMiniMaxPx = 300.0, kMiniMargin = 10.0;
 constexpr float  kMiniButton = 18.0f;
 
-// Lueur : mélange ADDITIF le temps d'une image, puis l'état du moteur de rendu
-// est rétabli par son propre rappel (DrawCallback_ResetRenderState). Le moteur
-// OpenGL2 d'ImGui appelle ces rappels entre deux commandes de dessin, avec son
-// état posé (glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA)) ; il le rétablit
-// sur le rappel de remise à zéro, et glPopAttrib le restaure en fin de rendu.
+// Lueur : mélange ADDITIF le temps d'une image, puis retour au mélange que le
+// moteur OpenGL2 d'ImGui pose pour tout son rendu (glBlendFunc(GL_SRC_ALPHA,
+// GL_ONE_MINUS_SRC_ALPHA), imgui_impl_opengl2.cpp, SetupRenderState). Ces rappels ne
+// touchent QUE le mélange. ⚠ Pas de DrawCallback_ResetRenderState : dans ce moteur,
+// il rappelle SetupRenderState, qui EMPILE les matrices de projection et de vue
+// (glPushMatrix) qu'un seul dépilement par rendu ne compense pas — les piles
+// débordaient (GL_STACK_OVERFLOW) et le plein écran comme la borne restaient noirs
+// pour toute la session. glPopAttrib restaure le mélange en fin de rendu.
 void glowBlendOn(const ImDrawList*, const ImDrawCmd*) { glBlendFunc(GL_SRC_ALPHA, GL_ONE); }
+void glowBlendOff(const ImDrawList*, const ImDrawCmd*) { glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA); }
 
 // `need` (facultatif) : rangées réellement recomposées — seules leurs suites
 // contiguës sont téléversées, pas toute la bande [row0, row1).
@@ -449,8 +453,7 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
     // Échelle du framebuffer (Retina : 2). Le harnais peut la forcer (commande hidpi).
     const double fbs = S.hidpi == 0 ? 1.0 : std::clamp(double(io.DisplayFramebufferScale.x), 1.0, 4.0);
     S.fbScale = fbs;
-    const bool wantGlow = !cumulative && S.opt.glow && std::min(S.t.sx, S.t.sy) < 6.0
-                       && ImGui::GetPlatformIO().DrawCallback_ResetRenderState != nullptr;
+    const bool wantGlow = !cumulative && S.opt.glow && std::min(S.t.sx, S.t.sy) < 6.0;
     uint64_t rows = composeSet(S, S.cols, heat, mem, hv::scaledTransform(S.t, fbs), w * fbs, h * fbs, now, clockMoved,
                                refresh, wantGlow);
     if (S.mini.shown) {
@@ -490,7 +493,7 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
                 dl->AddImage((ImTextureID)(intptr_t)C.glowTex, ImVec2(o.x + float(gx0) * inv, o.y + float(gy0) * inv),
                              ImVec2(o.x + float(gx1) * inv, o.y + float(gy1) * inv));
             }
-            dl->AddCallback(ImGui::GetPlatformIO().DrawCallback_ResetRenderState, nullptr);
+            dl->AddCallback(glowBlendOff, nullptr);
         }
     }
 
@@ -539,7 +542,7 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
         const int mode = sh.mode == Shifter::Mode::High ? 2 : sh.mode == Shifter::Mode::Medium ? 1 : 0;
         const hv::ScreenGeometry g = hv::stScreenGeometry(sh.videoBase, mode, sh.lineWidth, sh.hwScrollCount,
                                                           sh.hwScrollPrefetch);
-        const hv::CellSpan span = hv::screenCells(g);
+        const hv::CellSpan span = hv::screenCells(g, m.bus.ram.size());
         int ci = -1;
         const hv::Segment* seg = segmentOf(L, Region::StRam, &ci);
         if (seg && span.end > span.first && span.first < seg->cells) {
