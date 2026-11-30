@@ -309,13 +309,39 @@ public:
     }
     // Registre « gamecart » du GST MCU ($FF9000, bit 0 de l'octet pair ; netlist
     // 4081P10 : bascule GAMECART, D = ID8, effacée au reset RESB/PORB). À 1, le
-    // port cartouche quitte $FA0000-$FBFFFF (bus error) pour $D80000-$DFFFFF.
+    // port cartouche quitte $FA0000-$FBFFFF (bus error) pour $D80000-$DFFFFF
+    // (cf. cartPortSelect).
     bool gameCart = false;
     // La cartouche SYSTÈME du HD GEMDOS (invention de NeoST, absente d'un vrai STE)
     // ne déménage pas : son trap #1 vit en $FA002A et doit rester joignable.
     bool steCartRelocated() const { return machine == MachineType::Ste && gameCart && !gemdos; }
     bool steCartWindow(uint32_t addr) const {
         return steCartRelocated() && addr >= 0xD80000u && addr < 0xE00000u;
+    }
+    // Port cartouche sélectionné par `addr` (normalisée) : vrai si le décodeur
+    // abaisse /ROM4 ou /ROM3, et `port` reçoit l'adresse telle que la cartouche la
+    // voit — $FA0000 ou $FB0000 selon la sélection, plus A1-A15 (le port n'a pas
+    // d'autres lignes d'adresse). Seul décodage du port pour read8Slow, peek8,
+    // peekMapped8, busFault et heatLocate.
+    // [B] Schéma Atari ST4081S (archive ASIC de C. Zietz, ASICs-new.zip sha256
+    //     89512ee7…, 4081_COMBO/4081/DWG/pdf/ST4081S.PDF, page 2) : IROM4BA = NA5
+    //     P2022 (XAXXXX, FXXXXX, GCB, ROM, IAS) et IROM3BA = NA5 P2031 (FXXXXX,
+    //     XBXXXX, GCB…) sont gardés par GCB, GAMECART inversé (I1 P2017) ; IROM4BB
+    //     (P2029 : DXXXXX, MIXED28, GAMECART…) et IROM3BB (P2036 : MIXED2C) les
+    //     remplacent. Bit posé, $FA0000-$FBFFFF n'abaisse ni /ROM4 ni /ROM3 : la
+    //     cartouche n'y voit aucun cycle, rien n'y rend DTACK (porte AF8 P2057),
+    //     d'où la bus error du compteur BERR. ROM n'est vrai qu'en lecture (NA3
+    //     P2021 sur IRWZ) : une écriture faute dans les deux fenêtres.
+    // [D] gstmcu.v:197-198 @ 4a6db7cc (MiSTery a00deb5b) — irom3/irom4, idem.
+    bool cartPortSelect(uint32_t addr, uint32_t& port) const {
+        if (steCartRelocated()) {
+            if (addr < 0xD80000u || addr >= 0xE00000u) return false;
+            port = stmap::CART_BASE | (addr >= 0xDC0000u ? 0x10000u : 0u) | (addr & 0xFFFFu);
+            return true;
+        }
+        if (addr < stmap::CART_BASE || addr >= stmap::CART_END) return false;
+        port = addr;
+        return true;
     }
 
     // Vrai si un accès OCTET à `addr` provoque une bus error sur le 68000 (aucun

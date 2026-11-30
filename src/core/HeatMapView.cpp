@@ -104,8 +104,9 @@ MemoryMap describeBus(const Bus& bus) {
     rom.dataBytes = rom.bytes;
     // Port cartouche : les 128 Ko décodés, avec ou sans cartouche (le TOS y lit le
     // mot magique à chaque démarrage). Adresses de stmap ; la fenêtre relogée du
-    // registre « gamecart » STE ($D80000) est notée aux mêmes décalages, mais
-    // affichée à l'adresse $FA0000 + décalage.
+    // registre « gamecart » STE ($D80000) est notée aux mêmes décalages et affichée
+    // à ses propres adresses ; $FA0000 n'y est plus montré (bus error, cf.
+    // Bus::cartPortSelect).
     RegionSpan& cart = m[Region::Cart];
     cart.bytes = stmap::CART_END - stmap::CART_BASE;
     cart.base = stmap::CART_BASE;
@@ -114,7 +115,8 @@ MemoryMap describeBus(const Bus& bus) {
         // $DC0000-$DFFFFF, 64 Ko répétés dans chaque fenêtre de 256 Ko — le
         // décalage que Bus::heatLocate note (bit 16 = /ROM3, puis A15-A0).
         // [B] netlist Atari du 4081 (archive ASIC de C. Zietz, 4081P10, bascule
-        //     GAMECART), telle que Bus.hpp (gameCart, steRomSelectVoid) la cite.
+        //     GAMECART ; page 2, sélections IROM3/IROM4), telle que Bus.hpp
+        //     (gameCart, cartPortSelect) la cite.
         cart.base = 0xD80000u;
         cart.half = 0x10000u;
         cart.base2 = 0xDC0000u;
