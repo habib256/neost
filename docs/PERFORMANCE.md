@@ -233,9 +233,9 @@ pour `Cpu68k`, `Bus`, `Shifter` et `Moira`.
 
 ## 6. Ce qui reste sur la table
 
-> **Gelé jusqu'à l'échange du cœur** (`TODO.md` § 9) : trois de ces quatre postes sont dans
-> Moira ou dans son enveloppe, que le cœur de POM68K et son JIT remplacent. Refaire le
-> profil (§ 1) après l'échange avant d'optimiser quoi que ce soit ici.
+> **Mesuré avant la 0.7.0** : trois de ces quatre postes sont dans Moira ou dans son
+> enveloppe, que le cœur officiel a remplacés. Refaire le profil (§ 1) sur ce cœur
+> (`TODO.md` § 9) avant d'optimiser quoi que ce soit ici.
 
 Par ordre de poids dans le profil final, avec la raison de ne pas y avoir touché :
 

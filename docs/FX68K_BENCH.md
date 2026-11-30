@@ -8,7 +8,7 @@ cycle-exact, accès bus par accès bus.** Posé le 2026-11-03. Instrument : `too
 - Ce que le banc ne voit pas : la carte mère. Créneaux RAM, états d'attente, E-clock, bus
   errors du GLUE sont hors du modèle (RAM plate, DTACK immédiat). C'est voulu : un écart
   ici est un écart **de cœur**, pas de Bus.
-- Les questions ouvertes qui en sortent vivent dans [`../TODO.md`](../TODO.md) § 9 (gelées jusqu'à l'échange du cœur).
+- Les questions ouvertes qui en sortent vivent dans [`../TODO.md`](../TODO.md) § 9.
 
 ## Pourquoi
 
@@ -155,9 +155,9 @@ indépendant de fx68k : deux témoins de grade D qui s'accordent contre Moira p�
 | Entrée de l'exception | 14 cycles de l'AS fautif à la première écriture de trame, puis 4 avant le vecteur | 10, puis 6 : 2 cycles de moins au total | Non confronté. Moira abandonne le `SYNC(2)` de fin du cycle fautif (`MoiraDataflow_cpp.h`). Dans NeoST sur STE, le chien de garde du GSTMCU (60 cycles) précède de toute façon la faute. TAS : 15 contre 10. |
 | SP de la trame de bus error quand l'empilement d'un TRAP faute | SP d'avant le TRAP (première écriture à `$E000FE`) | SP déjà décrémenté de 6 (`$E000F8`) | Hatari comme Moira (`m68k_areg(7) -= 3*2` avant les écritures). Sans effet visible : la machine s'arrête. |
 
-**Rien n'est porté** : le cœur est gelé jusqu'à l'échange (`TODO.md` § 9). Aucun titre connu ne
-dépend de ces cas ; ce sont des **questions à requalifier sur POM68K**, que le banc rejouera
-telles quelles. Un titre qui récupère d'une bus error en relisant An ou le PC empilé (protection,
+**Rien n'est porté** : un écart soutenu par le seul RTL ne suffit pas à patcher le cœur
+(`TODO.md` § 9). Aucun titre connu ne dépend de ces cas ; ce sont des **questions ouvertes
+sur le cœur de la 0.7.0**, que le banc rejoue telles quelles. Un titre qui récupère d'une bus error en relisant An ou le PC empilé (protection,
 sondage de mémoire) serait le premier à les révéler.
 
 ## Migration vers Moira 6 : fautes de groupe 0
@@ -287,8 +287,8 @@ Le 68000 ne s'arrête pas : il rend le bus et ne bloque qu'au prochain accès do
 facture au CPU 32 cycles à chaque vidage de FIFO du DMA disque, sans condition (`Fdc::billDmaCycles`
 → `Bus::stealBusCycles`, port d'`M68000_AddCycles_CE` d'Hatari). Le blitter, lui, partage déjà le bus
 de cette façon (crédit de recouvrement dans l'enveloppe `NeostMoira::sync`). Grade D (RTL) sur un
-point que la fiche ne dit pas. Rien n'est porté : l'arbitrage vit dans l'enveloppe du cœur, gelée
-jusqu'à l'échange (`TODO.md` § 9).
+point que la fiche ne dit pas. Rien n'est porté : l'arbitrage vit dans l'enveloppe du cœur, et le RTL
+seul ne tranche pas (`TODO.md` § 9).
 
 ```sh
 python3 -c "import sys; sys.path.insert(0,'tools'); import make_fx68k_programs as m; open('/tmp/mulu.bin','wb').write(m.build('irq_mulu'))"

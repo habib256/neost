@@ -172,7 +172,7 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
 
 - **Fiche contre code, restes de l'audit** · P2 ⏸ source · [B] contre [D] — marqués `⚠` dans `src/io/Mfp.cpp` et `Mfp.hpp`. TxDR : la fiche fixe la règle (« captured on the last low-to-high transition of the DS pin », MC68901 § 5.2.1 p. 5-5, relu le 2026-11-11) mais pas la date de ce front face à l'horloge où NeoST lit (`liveNow`), qui dépend du placement des états d'attente du MFP dans le cycle : 2 à 6 cycles, de sens non établi, et `mfp_poll` concorde aujourd'hui à l'octet avec Hatari. Prescaler changé en marche : MC68901 (1 à 200 cycles) contre MK68901 (jusqu'à 200 fois la donnée). Tranche : la datation des états S d'un accès MFP sur le fer, ou un relevé de tiers. UE corrigé (`0ce2471`).
 - **Jitter des périodes Timer B** · P2 ⏸ cœur · [F] — sonde Super Hang-On : NeoST {512, 516, 508,
-  520}, Hatari {512, 520, 504}. Dépend de la prise d'IPL (§ 9) : à rejouer après l'échange.
+  520}, Hatari {512, 520, 504}. Dépend de la prise d'IPL (§ 9) : à rejouer sur le cœur de la 0.7.0.
 - **Tolérance du quartz MFP** · P3 ⭘ · [F] — la phase au reset est posée en option (`--mfp-phase-seed`, pas
   d'1/64 de cycle MFP) et ne change rien à la course de TOS 2.06 UK (3/256 sous 7 phases) : elle décale un
   timer d'au plus 3,26 cycles CPU. Ce qui fige le réseau de trajectoires, c'est le rapport exact CPU/MFP ; un
@@ -502,13 +502,13 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   `neost_core` dans le cadre de BMAtariST : sa frontière matérielle tient dans `src/host.h` (image RGB565,
   son 16 bits, touches USB, souris, manettes), Hatari s'y branche par `src/port/`. À lever : `EmuFiber`
   (mode sans fibre du web), `std::filesystem` absent de newlib, et d'abord la VITESSE de NeoST sur un
-  Pi 4/5 (A12). Leur simulateur PC permet de mettre la couche au point sur Mac. Après l'échange du cœur.
+  Pi 4/5 (A12). Leur simulateur PC permet de mettre la couche au point sur Mac.
   Même frontière que le cœur libretro (ci-dessous) : son démarrage partagé et ses entrées neutres servent les deux.
 - **A12 — validation des paquets sur machines hôtes** · P1 ⏸ matériel — macOS arm64 passé (sauf
   le pas visuel en session graphique). Restent les pas 3 à 5 pour **Raspberry Pi** (aucun
   budget temps réel mesuré), **Windows** (jamais lancé hors CI), **APK** (QEMU seul) et
-  **Linux**. Ne dit rien de la fidélité. Le budget temps réel sera à remesurer après
-  l'échange (§ 9). → [`docs/HW_VALIDATION.md`](docs/HW_VALIDATION.md)
+  **Linux**. Ne dit rien de la fidélité. Le budget temps réel est à remesurer sur
+  le cœur de la 0.7.0 (§ 9). → [`docs/HW_VALIDATION.md`](docs/HW_VALIDATION.md)
 - **Passe d'usage interactif du GUI** · P2 ⏸ session humaine — le GUI n'est couvert que par une
   capture au boot et trois assertions d'arguments. Même famille qu'A12.
 - **Notarisation macOS** · P2 ⏸ décision (99 $/an) — `.app` scellé ad hoc ; manque Developer ID.
@@ -525,7 +525,6 @@ disquettes sœurs, ports clavier et souris du netplay, shaders slang, archives `
 macOS universel. Jugé par `tools/run_libretro.py` et `tools/check_slang.py`, en CI (job
 « Cœur libretro ») ; un zip par hôte sort de `release.yml` (jobs `libretro*`). État et
 règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libretro/README.md`.
-Rien ici ne touche l'intérieur du cœur 68000 : faisable avant l'échange.
 
 - **Le module dans un vrai RetroArch : Pi, Android, Windows, Linux** · P1 ⭘ — passé le 2026-11-25
   sur **macOS** (RetroArch 1.22.2 Metal, M1, `tools/retroarch_try.sh`) : chargement natif,
@@ -604,8 +603,9 @@ Le suivi de `src/core/Cpu68k.cpp` figure au § 9.
   explicitement entre « ouvrir » et « fermer » à chaque session.
 - **Combiner A9 + A32 (ou tout chantier structurel) en un « grand refactor »** : un à la fois,
   filet de test posé AVANT.
-- **Refactorer `Cpu68k.cpp` ou patcher `extern/moira` avant l'échange** : c'est le fichier que
-  l'échange réécrit et le code qu'il remplace.
+- **Patcher `extern/moira` sans le consigner** : le cœur officiel est en place depuis la 0.7.0
+  et se patche quand un correctif l'exige ; chaque patch ajoute sa ligne dans
+  `docs/CPU_SWAP_GATE.md` et `extern/moira/NEOST_VENDOR.md`, et rejoue la porte (§ 2).
 - **Supprimer une branche d'exécution sur une intuition** : précédent A34, tranché par la mesure.
 - **Compenser pour égaler un oracle** : ni les délais du blitter pour absorber le résidu IACK,
   ni les bords STOP_MIDDLE, ni `closure` passé en `hatari` (A41), **ni Moira ajusté pour égaler
