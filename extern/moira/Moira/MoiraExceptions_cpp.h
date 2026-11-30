@@ -439,6 +439,9 @@ Moira::execAddressError(StackFrame frame, int delay)
         if (op == 0x4E75) ssw |= 0x40;
         if (op == 0x4E77) ssw |= 0x60;
         writeStackFrame1011<C>(status, 0, pc0Now, 3, ssw, frame.addr, 0, stageC, stageB);
+
+        // NEOST : comme une bus error, la trame efface les fautes de donnée qu'elle recouvre
+        dataCycle.discardBelow(reg.sp + 0x5C);
     }
 
     // Jump to exception vector
@@ -523,11 +526,17 @@ Moira::execBusError(StackFrame frame, int delay, const Registers *saved)
         }
 
         // Remember a faulted data cycle. The handler may complete it (see DataCycle).
-        dataCycle.stacked = frame.ssw & SSW030::DF;
+        // NEOST : une pile de trames au lieu d'une case (fautes imbriquées). Les
+        // trames sous la pile d'entrée ont été abandonnées sans RTE : oubliées.
+        // [B] MC68030UM 3e éd. § 8.2.2 p. 8-30 : avec RM, l'instruction entière est
+        // réputée faite quand DF est effacé ; `next` désigne la suivante (frame.pc =
+        // reg.pc au moment de la faute : tous les mots d'extension sont consommés,
+        // reg.pc désigne le mot qui suit, l'instruction suivante).
         dataCycle.completed = false;
-        dataCycle.frameSp = reg.sp;
-        dataCycle.addr = frame.addr;
-        dataCycle.ssw = frame.ssw;
+        dataCycle.discardBelow(entrySsp);
+        if (frame.ssw & SSW030::DF) {
+            dataCycle.push({ reg.sp, reg.pc0, (frame.ssw & SSW030::RM) ? frame.pc : 0, frame.addr, frame.ssw });
+        }
 
     } else {
 

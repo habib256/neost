@@ -865,7 +865,15 @@ public:
         // v70 : cycle de donnée fautif que le gestionnaire peut compléter (DataCycle de
         // Moira, MC68030UM § 8.2.1). Sans lui, un état pris entre la faute et le RTE
         // rejouait le cycle au lieu de le compléter : une bus error de trop.
-        ar(dataCycle.stacked); ar(dataCycle.completed); ar(dataCycle.frameSp);
+        // v71 : pile des trames de fautes de donnée (fautes imbriquées) au lieu d'une
+        // case ; `next` pour CAS/CAS2/TAS (instruction entière faite, bit RM).
+        ar(dataCycle.count);
+        ar.check(dataCycle.count <= moira::DataCycle::capacity, "68030 data fault frames");
+        for (int i = 0; i < moira::DataCycle::capacity; i++) {
+            auto& f = dataCycle.frames[i];
+            ar(f.frameSp); ar(f.pc); ar(f.next); ar(f.addr); ar(f.ssw);
+        }
+        ar(dataCycle.completed);
         ar(dataCycle.pc); ar(dataCycle.addr); ar(dataCycle.ssw); ar(dataCycle.data);
     }
 

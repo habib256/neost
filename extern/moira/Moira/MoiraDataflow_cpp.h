@@ -253,6 +253,11 @@ Moira::computeEAfull(u32 an)
     if (!is) xn = (lw ? readR(rn) : SEXT<Word>(readR(rn))) << scale;
 
     // Compute effective address
+    // NEOST : la lecture du pointeur d'indirection n'est pas un cycle de l'opérande
+    // verrouillé (RM) d'un CAS ou d'un TAS. Une faute la laisse à faux ; le garde de
+    // l'instruction la remet à faux de toute façon.
+    bool rmw = rmwCycle;
+    rmwCycle = false;
     if (iis & 0b100) {
         result = readM<C, M, Long>(an + bd) + xn + od;
     } else if (iis & 0b011) {
@@ -260,6 +265,7 @@ Moira::computeEAfull(u32 an)
     } else {
         result = an + bd + xn;
     }
+    rmwCycle = rmw;
 
     // Add the number of extra cycles consumed in this addressing mode
     budget.penalty += penaltyCycles<C, M, S>(ext);
@@ -1290,6 +1296,15 @@ Moira::completeBusError(BusError &e, u32 addr, bool instructionFetch)
 
         e.stackFrame.ssw = (prog ? SSW030::FB | SSW030::RB : SSW030::DF) | size | (fc & 7);
         if (!W) e.stackFrame.ssw |= SSW030::RW;
+
+        // NEOST : cycle verrouillé de CAS, CAS2, TAS (68030). Le PC du moment
+        // (mot qui suit le dernier mot d'extension) sert au RTE à sauter l'instruction
+        // entière quand le gestionnaire efface DF ; makeFrame le pose de même
+        // pour une faute de la PMMU. [B] MC68030UM 3e éd. § 8.2.1-8.2.2 p. 8-28/8-30.
+        if (rmwCycle && !prog && cpuModel >= CPUModel::M68EC030) {
+            e.stackFrame.ssw |= SSW030::RM;
+            e.stackFrame.pc = reg.pc;
+        }
 
         // NEOST : sur 68030, la faute de DONNÉE empile l'adresse LOGIQUE du cycle
         // fautif, comme la branche 040. [B] Motorola, MC68030 User's Manual, 3e éd.

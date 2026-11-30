@@ -4586,6 +4586,230 @@ static void testDataCycle030() {
 }
 
 // -----------------------------------------------------------------------------
+//  68030 : fautes de donnée imbriquées, trames abandonnées ou recopiées, CAS/CAS2/TAS
+//  (pile DataCycle de Moira, patch NeoST du 2026-11-30). [B] MC68030UM 3e éd. § 8.2.1
+//  p. 8-28 et § 8.2.2 p. 8-29/8-30 : DF effacé, le cycle n'est pas rejoué (lecture
+//  prise dans le DIB, écriture tenue pour faite) ; avec RM, l'instruction ENTIÈRE est
+//  réputée faite. Avant le patch : 17 fautes externes au lieu d'une (imbriquée), 2 au
+//  lieu d'une (trame recopiée), boucle sans fin (CAS égal, TAS).
+//  Mémoire de sortie : $900 D2, $904 D5 (fautes vues par le gestionnaire externe),
+//  $908 D6 (gestionnaire interne), $90C D3, $910 D4.
+// -----------------------------------------------------------------------------
+static void testDataCycleNested030() {
+    std::printf("68030 — fautes de donnée imbriquées, abandonnées, recopiées, RM (DataCycle)\n");
+    using W = std::vector<uint16_t>;
+    auto cat = [](W a, const W& b) { a.insert(a.end(), b.begin(), b.end()); return a; };
+    // ROM : main en $E00030, gestionnaire externe $E00200, interne $E00280,
+    // CRP/TC en $E00300, gestionnaire d'abandon en $E00380.
+    auto rom = [](const W& main_, const W& outer, const W& inner, const W& extra = {}) {
+        std::vector<uint8_t> d(512 * 1024, 0xFF);
+        auto put = [&](std::size_t o, const W& ws) {
+            for (uint16_t w : ws) { d[o++] = uint8_t(w >> 8); d[o++] = uint8_t(w); }
+        };
+        put(0, {0x602E, 0x0306, 0x00E0, 0x0030, 0x00E0, 0x0000});
+        put(0x30, main_); put(0x200, outer); put(0x280, inner);
+        put(0x300, {0x8000, 0x0002, 0x0000, 0x0700, 0x80F0, 0x4445});
+        put(0x380, extra);
+        return d;
+    };
+    auto boot = [](Machine& m, const std::vector<uint8_t>& r) {
+        m.bus.rom = r; m.bus.romBase = 0xE00000;
+        m.freezeHostClocks();
+        m.reset();
+    };
+    const W setup = {
+        0x2E7C, 0x001F, 0xF000,                 // MOVEA.L #$1FF000,A7
+        0x23FC, 0x00E0, 0x0200, 0x0000, 0x0008, // MOVE.L #$E00200,$8
+        0x7A00, 0x7C00, 0x7600, 0x7800,         // MOVEQ #0,D5/D6/D3/D4
+        0x243C, 0x1111, 0x1111,                 // MOVE.L #$11111111,D2
+    };
+    // PMMU : $0xxxxxxx et $1xxxxxxx -> $0xxxxxxx ; $2xxxxxxx et $3xxxxxxx invalides
+    // (faute réparable : le gestionnaire valide la page, laisse DF à 1, le RTE rejoue).
+    const W pmmu = {
+        0x23FC, 0x0000, 0x0001, 0x0000, 0x0700,
+        0x23FC, 0x0000, 0x0001, 0x0000, 0x0704,
+        0x42B9, 0x0000, 0x0708, 0x42B9, 0x0000, 0x070C,
+        0x23FC, 0x7777, 0x7777, 0x0000, 0x0800, // ($800) = $77777777
+        0x23FC, 0x5A5A, 0x5A5A, 0x0000, 0x0C00, // ($C00) = $5A5A5A5A
+        0xF039, 0x4C00, 0x00E0, 0x0300,         // PMOVE CRP
+        0xF039, 0x4000, 0x00E0, 0x0308,         // PMOVE TC
+    };
+    const W store = {
+        0x23C2, 0x0000, 0x0900, 0x23C5, 0x0000, 0x0904, 0x23C6, 0x0000, 0x0908,
+        0x23C3, 0x0000, 0x090C, 0x23C4, 0x0000, 0x0910, 0x60FE,
+    };
+    // Têtes des gestionnaires : compte, arrêt au-delà de 16 fautes.
+    const W outerHead = {0x5285, 0x0C85, 0x0000, 0x0010, 0x6F02, 0x60FE};
+    const W innerHead = {0x5286, 0x0C86, 0x0000, 0x0010, 0x6F02, 0x60FE};
+    const W toInner = {0x23FC, 0x00E0, 0x0280, 0x0000, 0x0008};
+    const W toOuter = {0x23FC, 0x00E0, 0x0200, 0x0000, 0x0008};
+    const W rte = {0x4E73};
+    auto clearDf = [](uint32_t dib) {                // ANDI.W #$FEFF,10(A7) ; DIB := dib
+        return W{0x026F, 0xFEFF, 0x000A, 0x2F7C, uint16_t(dib >> 16), uint16_t(dib), 0x002C};
+    };
+    auto mapPage = [](uint16_t entry) {              // descripteur valide ; PFLUSHA
+        return W{0x23FC, 0x0000, 0x0001, 0x0000, entry, 0xF000, 0x2400};
+    };
+    struct Out { uint32_t d2, outer, inner, d3, d4; };
+    auto result = [](Machine& m) {
+        return Out{m.bus.read32(0x900), m.bus.read32(0x904), m.bus.read32(0x908),
+                   m.bus.read32(0x90C), m.bus.read32(0x910)};
+    };
+    auto run = [&](const std::vector<uint8_t>& r) {
+        Machine tt(2u << 20, CpuCore::Moira, MachineType::Tt);
+        boot(tt, r);
+        tt.cpu.run(400000);
+        return result(tt);
+    };
+    char what[200];
+    auto expect = [&](const char* name, Out o, uint32_t d2, uint32_t outer, uint32_t inner,
+                      uint32_t d3, uint32_t d4) {
+        std::snprintf(what, sizeof what, "%s : D2=$%08X, %u+%u fautes, D3=$%08X, D4=$%08X",
+                      name, d2, outer, inner, d3, d4);
+        const bool ok = o.d2 == d2 && o.outer == outer && o.inner == inner && o.d3 == d3 && o.d4 == d4;
+        if (!ok) std::printf("  (obtenu D2=$%08X, %u+%u fautes, D3=$%08X, D4=$%08X)\n",
+                             o.d2, o.outer, o.inner, o.d3, o.d4);
+        checkBool(what, ok, true);
+    };
+
+    // 1. Imbriquée, DF effacé dans les deux gestionnaires (TT-RAM absente) : la sonde
+    //    interne ne doit pas effacer la faute externe.
+    const W probeInner = cat(cat(toInner, {0x2639, 0x0100, 0x0C00}), toOuter);  // MOVE.L $01000C00,D3
+    const W outerCleared = cat(cat(cat(outerHead, probeInner), clearDf(0xCAFEBABE)), rte);
+    const W innerCleared = cat(cat(innerHead, clearDf(0x12345678)), rte);
+    const auto romNested = rom(cat(cat(setup, {0x2439, 0x0100, 0x0800}), store), outerCleared, innerCleared);
+    expect("imbriquée, DF effacé deux fois (lecture)", run(romNested),
+           0xCAFEBABE, 1, 1, 0x12345678, 0);
+    expect("imbriquée, DF effacé deux fois (écriture externe)",
+           run(rom(cat(cat(setup, {0x23C2, 0x0100, 0x0800}), store), outerCleared, innerCleared)),
+           0x11111111, 1, 1, 0x12345678, 0);
+    // 2. DF laissé à 1 dans l'un, l'autre ou les deux (faute PMMU réparée, rejouée).
+    {
+        const W innerRerun = cat(cat(innerHead, mapPage(0x0708)), rte);
+        const W outer = cat(cat(cat(cat(outerHead, toInner), {0x2639, 0x2000, 0x0C00}), toOuter),
+                            cat(clearDf(0xCAFEBABE), rte));
+        expect("imbriquée, externe DF effacé, interne rejouée",
+               run(rom(cat(cat(cat(setup, pmmu), {0x2439, 0x0100, 0x0800}), store), outer, innerRerun)),
+               0xCAFEBABE, 1, 1, 0x5A5A5A5A, 0);
+    }
+    {
+        const W outer = cat(cat(cat(outerHead, probeInner), mapPage(0x0708)), rte);
+        expect("imbriquée, externe rejouée, interne DF effacé",
+               run(rom(cat(cat(cat(setup, pmmu), {0x2439, 0x2000, 0x0800}), store), outer, innerCleared)),
+               0x77777777, 1, 1, 0x12345678, 0);
+    }
+    {
+        const W outer = cat(cat(cat(cat(outerHead, toInner), {0x2C7C, 0x3000, 0x0C00, 0x261E}), toOuter),
+                            cat(mapPage(0x0708), rte));          // MOVEA.L #$30000C00,A6 ; MOVE.L (A6)+,D3
+        const W inner = cat(cat(innerHead, mapPage(0x070C)), rte);
+        // MOVEA.L #$20000800,A3 ; MOVE.L (A3)+,D2 ; MOVE.L A3,D4 : postincrément une seule fois
+        expect("imbriquée, rejouées toutes deux (redémarrage, (An)+)",
+               run(rom(cat(cat(cat(setup, pmmu), {0x267C, 0x2000, 0x0800, 0x241B, 0x280B}), store), outer, inner)),
+               0x77777777, 1, 1, 0x5A5A5A5A, 0x20000804);
+    }
+    // 3. Trame abandonnée (le gestionnaire restaure SP et saute, comme les sondes du
+    //    TOS), puis faute à la même adresse, accès légitime à l'adresse abandonnée
+    //    (page validée entre-temps), nouvelle faute : aucune fausse complétion.
+    {
+        W m = cat(setup, pmmu);
+        m = cat(m, {0x2C4F, 0x23FC, 0x00E0, 0x0380, 0x0000, 0x0008, 0x2A7C, 0x00E0, 0x0000});
+        const std::size_t patch = m.size() - 1;        // MOVEA.L A7,A6 ; vecteur ; MOVEA.L #suite,A5
+        m = cat(m, {0x2639, 0x2000, 0x0800});           // MOVE.L $20000800,D3 : abandonnée
+        m[patch] = uint16_t(0x30 + 2 * m.size());
+        m = cat(cat(m, mapPage(0x0708)), toOuter);
+        m = cat(m, {0x2439, 0x0100, 0x0800,             // MOVE.L $01000800,D2 : complétée
+                    0x2839, 0x2000, 0x0800,             // MOVE.L $20000800,D4 : légitime
+                    0x2639, 0x0100, 0x0800});           // MOVE.L $01000800,D3 : refaute
+        const W abandon = {0x5286, 0x2E4E, 0x4ED5};     // ADDQ.L #1,D6 ; MOVEA.L A6,A7 ; JMP (A5)
+        expect("abandon, faute, accès légitime, faute",
+               run(rom(cat(m, store), cat(cat(outerHead, clearDf(0xCAFEBABE)), rte), {0x60FE}, abandon)),
+               0xCAFEBABE, 2, 1, 0xCAFEBABE, 0x77777777);
+    }
+    // 40 trames abandonnées à des piles distinctes (plus que la pile n'en retient), puis
+    // la faute imbriquée : la pile bornée oublie les plus anciennes sans perdre la vivante.
+    {
+        W m = cat(setup, {0x23FC, 0x00E0, 0x0380, 0x0000, 0x0008, 0x7E27});   // MOVEQ #39,D7
+        const std::size_t loop = m.size();
+        m = cat(m, {0x2C4F, 0x2A7C, 0x00E0, 0x0000});
+        const std::size_t patch = m.size() - 1;
+        m = cat(m, {0x2639, 0x0100, 0x0800});
+        m[patch] = uint16_t(0x30 + 2 * m.size());
+        m = cat(m, {0x4FEF, 0xFF80});                   // LEA -128(A7),A7
+        m = cat(m, {0x51CF, uint16_t(-int(2 * (m.size() + 1 - loop)))});    // DBRA D7
+        m = cat(cat(m, toOuter), {0x2439, 0x0100, 0x0800});
+        expect("40 trames abandonnées, puis imbriquée",
+               run(rom(cat(m, store), outerCleared, innerCleared, {0x2E4E, 0x4ED5})),
+               0xCAFEBABE, 1, 1, 0x12345678, 0);
+    }
+    // 4. Trame recopiée sur une autre pile (plus bas, plus haut) avant le RTE.
+    for (uint32_t dst : {0x1FD000u, 0x1FF800u}) {
+        const W outer = cat(cat(outerHead,
+            {0x204F, 0x227C, uint16_t(dst >> 16), uint16_t(dst), 0x7016, 0x22D8, 0x51C8, 0xFFFC,
+             0x2E7C, uint16_t(dst >> 16), uint16_t(dst)}), cat(clearDf(0xCAFEBABE), rte));
+        std::snprintf(what, sizeof what, "trame recopiée en $%06X", dst);
+        const std::string name = what;
+        expect(name.c_str(), run(rom(cat(cat(setup, {0x2439, 0x0100, 0x0800}), store), outer, {0x60FE})),
+               0xCAFEBABE, 1, 0, 0, 0);
+    }
+    // 5. CAS, CAS2, TAS : RM posé, DF effacé = instruction entière faite (pas
+    //    d'écriture rejouée, reprise à l'instruction suivante, marqueur D4 = $42).
+    //    Le pointeur d'une indirection mémoire n'est pas un cycle RM : il se complète.
+    {
+        const W regs = {0x203C, 0xCAFE, 0xBABE, 0x223C, 0x5555, 0x5555,           // D0, D1
+                        0x247C, 0x0100, 0x0800, 0x267C, 0x0000, 0x0C00,           // A2, A3
+                        0x23FC, 0xCAFE, 0xBABE, 0x0000, 0x0C00};                  // ($C00)
+        auto rm = [&](const char* name, const W& instr, uint32_t dib, const W& after, uint32_t d4) {
+            const W outer = cat(cat(outerHead, clearDf(dib)), rte);
+            expect(name, run(rom(cat(cat(cat(cat(setup, regs), instr), after), store), outer, {0x60FE})),
+                   0x11111111, 1, 0, 0, d4);
+        };
+        rm("CAS.L abs.l, RM",        {0x0EF9, 0x0040, 0x0100, 0x0800}, 0xCAFEBABE, {0x7842}, 0x42);
+        rm("CAS.W d16(A2), RM",      {0x0CEA, 0x0040, 0xFFF8}, 0xCAFEBABE, {0x7842}, 0x42);
+        rm("CAS2.L (A2):(A3), RM",   {0x0EFC, 0xA040, 0xB0C2}, 0xCAFEBABE, {0x7842}, 0x42);
+        rm("TAS (A2), RM",           {0x4AD2}, 0x80, {0x7842}, 0x42);
+        rm("TAS -8+8(A2), RM",       {0x518A, 0x4AEA, 0x0008}, 0x80, {0x7842}, 0x42);
+        rm("CAS.L ([A2]) : pointeur complété, opérande écrit",
+           {0x0EF2, 0x0040, 0x0151}, 0x00000C00, {0x2839, 0x0000, 0x0C00}, 0x55555555);
+        // Faute de la PMMU (page invalide) au lieu d'une bus error de l'hôte.
+        const W outer = cat(cat(outerHead, clearDf(0)), rte);
+        expect("TAS sur page PMMU invalide, RM",
+               run(rom(cat(cat(cat(setup, pmmu), {0x4AF9, 0x2000, 0x0800, 0x7842}), store), outer, {0x60FE})),
+               0x11111111, 1, 0, 0, 0x42);
+    }
+    // 6. État sauvegardé au milieu de la faute imbriquée (première instruction du
+    //    gestionnaire interne) : même issue que l'exécution continue (format v71).
+    {
+        const Out ref = run(romNested);
+        Machine m(2u << 20, CpuCore::Moira, MachineType::Tt);
+        boot(m, romNested);
+        m.cpu.setBreakpoint(0xE00280);
+        for (int i = 0; i < 40 && !m.cpu.breakpointHit(); ++i) m.cpu.run(200);
+        m.cpu.clearAllBreakpoints();
+        m.cpu.clearBreakpointHit();
+        std::vector<uint8_t> st;
+        checkBool("imbriquée : état pris dans le gestionnaire interne", m.saveState(st), true);
+        auto same = [&](Machine& x) {
+            const Out o = result(x);
+            return o.d2 == ref.d2 && o.outer == ref.outer && o.inner == ref.inner && o.d3 == ref.d3;
+        };
+        m.cpu.run(400000);
+        checkBool("imbriquée : la reprise directe rejoint l'exécution continue", same(m), true);
+        m.hardReset();
+        checkBool("imbriquée : rechargée après un reset", m.loadState(st.data(), st.size()), true);
+        m.cpu.run(400000);
+        checkBool("imbriquée : après reset, même issue", same(m), true);
+        Machine fresh(2u << 20, CpuCore::Moira, MachineType::Tt);
+        boot(fresh, romNested);
+        checkBool("imbriquée : rechargée dans une machine neuve", fresh.loadState(st.data(), st.size()), true);
+        fresh.cpu.run(400000);
+        checkBool("imbriquée : machine neuve, même issue", same(fresh), true);
+        std::vector<uint8_t> a, b;
+        m.saveState(a); fresh.saveState(b);
+        checkBool("imbriquée : états finaux identiques (reset / neuve)", a == b, true);
+    }
+}
+
+// -----------------------------------------------------------------------------
 //  A33 — DEUX CPU vivants dans le même processus.
 //
 //  `Cpu68k` jetait sur une seconde instance :
@@ -5526,6 +5750,7 @@ int main() {
     testMmioTable();
     testTwoCpus();
     testDataCycle030();
+    testDataCycleNested030();
     testJoyScript();
     testWindowsPaths();
     testPosixPaths();

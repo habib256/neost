@@ -514,15 +514,59 @@ struct Restart {
 /// Instead, a read takes its value from the data input buffer of the frame,
 /// and a write is regarded as done (MC68030UM 8.2.1). Moira restarts the
 /// instruction and completes the matching access without a bus cycle.
+/// If the faulted cycle belongs to a read-modify-write instruction (CAS, CAS2,
+/// TAS), RTE regards the entire instruction as done (MC68030UM 8.2.2).
+///
+/// NEOST : une faute peut survenir DANS le gestionnaire d'une autre (sonde
+/// imbriquée). Chaque trame de faute de donnée est retenue jusqu'à ce que le
+/// RTE la dépile, ou que la pile soit remontée au-dessus d'elle (gestionnaire
+/// qui ne revient pas par RTE : il restaure SP et saute). Une seule case
+/// perdait la faute externe, rejouée au RTE de son gestionnaire.
+struct DataFault {
+
+    u32 frameSp;                ///< Location of the stacked frame
+    u32 pc;                     ///< Stacked program counter (start of the instruction)
+    u32 next;                   ///< Start of the next instruction (read-modify-write)
+    u32 addr;                   ///< Logical fault address
+    u16 ssw;                    ///< Special status word of the fault
+};
+
 struct DataCycle {
 
-    bool stacked;               ///< A frame of a data fault has been stacked
+    static constexpr int capacity = 8;
+
+    DataFault frames[capacity]; ///< Stacked frames of data faults, innermost last
+    u8 count;                   ///< Number of valid entries in frames
     bool completed;             ///< The handler has completed the cycle
-    u32 frameSp;                ///< Location of the stacked frame
     u32 pc;                     ///< Start of the faulted instruction
     u32 addr;                   ///< Logical fault address
     u16 ssw;                    ///< Special status word of the fault
     u32 data;                   ///< Value of a completed read
+
+    // Forgets the frames below a stack location (they have been abandoned or popped)
+    void discardBelow(u32 sp) {
+
+        int j = 0;
+        for (int i = 0; i < count; i++) if (frames[i].frameSp >= sp) frames[j++] = frames[i];
+        for (int i = j; i < count; i++) frames[i] = { };
+        count = u8(j);
+    }
+
+    // Remembers a frame (if the list is full, the outermost frame is forgotten)
+    void push(const DataFault &f) {
+
+        if (count == capacity) { for (int i = 1; i < capacity; i++) frames[i - 1] = frames[i]; count--; }
+        frames[count++] = f;
+    }
+
+    // Removes and returns entry i
+    DataFault take(int i) {
+
+        DataFault f = frames[i];
+        for (int j = i + 1; j < count; j++) frames[j - 1] = frames[j];
+        frames[--count] = { };
+        return f;
+    }
 };
 
 /// Bookkeeping of the cycle penalty (68020 only)

@@ -1635,6 +1635,9 @@ Moira::execCas(u16 opcode)
 
     u32 ea, data;
 
+    // NEOST : cycles de l'opérande verrouillés (RM dans le SSW du 68030)
+    RmwGuard rmw(rmwCycle);
+
     readExt<C>();
     readOp<C, M, S, STD_AE_FRAME>(dst, &ea, &data);
 
@@ -1685,6 +1688,9 @@ Moira::execCas2(u16 opcode)
     int dc1 = _____________xxx(queue.irc);
     int du1 = _______xxx______(queue.irc);
     int rn1 = xxxx____________(queue.irc);
+
+    // NEOST : cycles de l'opérande verrouillés (RM dans le SSW du 68030)
+    RmwGuard rmw(rmwCycle);
 
     readExt<C>();
 
@@ -5131,24 +5137,62 @@ Moira::readRteFrame68020(u16 &newsr, u32 &newpc)
         }
 
         // Check whether the handler has completed a faulted data cycle (68030)
-        if ((format == 0b1010 || format == 0b1011) && dataCycle.stacked && frameBase == dataCycle.frameSp) {
+        // NEOST : la trame se retrouve dans la pile des fautes de donnée (DataCycle),
+        // par son emplacement et son PC empilé ; à défaut, par son contenu (trame
+        // recopiée sur une autre pile avant le RTE) : PC, adresse de faute et SSW
+        // hors des bits que le gestionnaire peut modifier (DF, RB, RC — [B] MC68030UM
+        // 3e éd. § 8.2.2 p. 8-30). Les trames sous celle-ci sont oubliées.
+        if (dataCycle.count && (format == 0b1010 || format == 0b1011)) {
 
-            dataCycle.stacked = false;
+            constexpr u16 mutableBits = SSW030::DF | SSW030::RB | SSW030::RC;
+            int match = -1;
+            u16 ssw = 0;
 
-            // The DF bit is cleared if the processor must not rerun the cycle
-            u16 ssw = (u16)read<C, AddrSpace::DATA, Word>(frameBase + 0x0A);
-            if (!(ssw & SSW030::DF)) {
+            for (int i = dataCycle.count - 1; i >= 0 && match < 0; i--) {
+                auto &f = dataCycle.frames[i];
+                if (f.frameSp == frameBase && f.pc == newpc) {
+                    ssw = (u16)read<C, AddrSpace::DATA, Word>(frameBase + 0x0A);
+                    match = i;
+                }
+            }
+            for (int i = dataCycle.count - 1; i >= 0 && match < 0; i--) {
+                auto &f = dataCycle.frames[i];
+                if (f.pc == newpc && bool(f.ssw & SSW030::RW) == (format == 0b1011)) {
+                    u16 s = (u16)read<C, AddrSpace::DATA, Word>(frameBase + 0x0A);
+                    u32 a = read<C, AddrSpace::DATA, Long>(frameBase + 0x10);
+                    if (a == f.addr && (s & ~mutableBits) == (f.ssw & ~mutableBits)) { ssw = s; match = i; }
+                }
+            }
 
-                // A read takes its value from the data input buffer (long format only)
-                bool write = !(dataCycle.ssw & SSW030::RW);
-                if (write || format == 0b1011) {
+            if (match >= 0) {
 
-                    dataCycle.data = write ? 0 : read<C, AddrSpace::DATA, Long>(frameBase + 0x2C);
-                    dataCycle.pc = newpc;
-                    dataCycle.completed = true;
+                auto f = dataCycle.take(match);
+
+                // The DF bit is cleared if the processor must not rerun the cycle
+                if (!(ssw & SSW030::DF)) {
+
+                    if (f.ssw & SSW030::RM) {
+
+                        // The handler has emulated the entire instruction (CAS, CAS2, TAS)
+                        newpc = f.next;
+
+                    } else {
+
+                        // A read takes its value from the data input buffer (long format only)
+                        bool write = !(f.ssw & SSW030::RW);
+                        if (write || format == 0b1011) {
+
+                            dataCycle.data = write ? 0 : read<C, AddrSpace::DATA, Long>(frameBase + 0x2C);
+                            dataCycle.pc = newpc;
+                            dataCycle.addr = f.addr;
+                            dataCycle.ssw = f.ssw;
+                            dataCycle.completed = true;
+                        }
+                    }
                 }
             }
         }
+        if (dataCycle.count) dataCycle.discardBelow(frameBase + size);
 
         // Like UAE, skip the rest of the frame without reading it
         reg.sp = frameBase + size;
@@ -5507,6 +5551,9 @@ Moira::execTasEa(u16 opcode)
 
         constexpr int delay = M == Mode::PI ? 4 : (M == Mode::AI || M == Mode::PD || M == Mode::IX) ? 2 : 0;
         if constexpr (delay) SYNC(delay);
+
+        // NEOST : cycles de l'opérande verrouillés (RM dans le SSW du 68030)
+        RmwGuard rmw(rmwCycle);
 
         readOp<C, M, Byte>(dst, &ea, &data);
 

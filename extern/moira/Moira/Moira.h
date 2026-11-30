@@ -167,6 +167,17 @@ protected:
     // entre deux instructions), hors état sérialisé, sans effet sur les cycles.
     bool pcRelData {};
 
+    // NEOST : vrai pendant CAS, CAS2 et TAS (cœur 68020+) : les cycles de l'opérande
+    // sont verrouillés (read-modify-write). Sur 68030, une faute de donnée y pose le
+    // bit RM du SSW. [B] MC68030UM 3e éd. § 8.2.1 p. 8-28. Transitoire (faux entre
+    // deux instructions), hors état sérialisé, sans effet sur les cycles.
+    bool rmwCycle {};
+    struct RmwGuard {
+        bool &flag;
+        explicit RmwGuard(bool &f) : flag(f) { flag = true; }
+        ~RmwGuard() { flag = false; }
+    };
+
     // NEOST : vrai si la lecture en cours appartient au flux d'instructions : FC
     // programme tiré du SR (fcSource 0, ni MOVES par SFC/DFC ni parcours PMMU) et pas
     // une donnée relative au PC (pcRelData). Une lecture MOVES en espace programme
