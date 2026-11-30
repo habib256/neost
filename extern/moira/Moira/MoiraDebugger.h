@@ -266,9 +266,9 @@ public:
 
 /// @brief Kinds of CPU access a watched range observes (bit mask)
 namespace WatchAccess {
-    constexpr u8 READ  = 1;     ///< Data read (PC-relative data included)
+    constexpr u8 READ  = 1;     ///< Data read (PC-relative data, MOVES and exception vector reads included)
     constexpr u8 WRITE = 2;     ///< Data write
-    constexpr u8 FETCH = 4;     ///< Instruction stream (prefetch, vector fetch)
+    constexpr u8 FETCH = 4;     ///< Instruction stream only (prefetches, program-space reads taken from the SR)
 }
 
 /// @brief A watched address range
@@ -515,7 +515,9 @@ public:
 
     /** @brief Checks whether a watchpoint observes an access of the given size
      * NEOST: `access` (WatchAccess bit) is the kind of the access. Guards ignore
-     * it (they observe every access); watched ranges filter on it.
+     * it (they observe every access); watched ranges filter on it. The address
+     * is first mapped by Moira::watchAddress (an application's canonical address
+     * of the byte); guards and ranges hold canonical addresses.
      */
     bool watchpointMatches(u32 addr, Size S, u8 access);
 

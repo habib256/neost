@@ -1736,6 +1736,7 @@ int main(int argc, char** argv) {
     std::string heatmapPath;          // --heatmap FICHIER (.png ou PPM)
     int         heatmapTop = 0;       // --heatmap-top N (active la couche détail)
     neost::heatview::Options heatmapOpt;  // --heatmap-mode / --heatmap-fade
+    bool        heatmapShaped = false; // --heatmap-mode ou --heatmap-fade donné
     // --server : la même machine, conduite au tuyau au lieu d'être rejouée en entier
     // à chaque itération. Cf. headless/Server.cpp et docs/OPENDST.md.
     bool        serverMode  = false;
@@ -1805,8 +1806,9 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--screenshot")) shotPath  = next(a);
         else if (!std::strcmp(a, "--heatmap"))    heatmapPath = next(a);
         else if (!std::strcmp(a, "--heatmap-top")) heatmapTop = int(argInt(a, next(a), 1, 1000000LL));
-        else if (!std::strcmp(a, "--heatmap-fade")) heatmapOpt.fadeFrames = int(argInt(a, next(a), 1, 1500LL));
+        else if (!std::strcmp(a, "--heatmap-fade")) { heatmapOpt.fadeFrames = int(argInt(a, next(a), 1, 1500LL)); heatmapShaped = true; }
         else if (!std::strcmp(a, "--heatmap-mode")) {
+            heatmapShaped = true;
             const char* m = next(a);
             if (!std::strcmp(m, "recent")) heatmapOpt.cumulative = false;
             else if (!std::strcmp(m, "cumulative")) heatmapOpt.cumulative = true;
@@ -2383,6 +2385,22 @@ int main(int argc, char** argv) {
                                  "commands)\n", refused.c_str());
             return 2;
         }
+    }
+
+    // Carte de chaleur : --heatmap-mode et --heatmap-fade ne règlent que l'image de
+    // --heatmap ; sans elle, ils étaient ignorés en silence. Les bancs d'état
+    // (--save-state-test, --rewind-test) sortent avant la boucle de trames qui écrit
+    // la carte : la combinaison rendait 0 sans fichier.
+    if (heatmapShaped && heatmapPath.empty()) {
+        std::fprintf(stderr, "[headless] --heatmap-mode/--heatmap-fade shape the --heatmap image: "
+                             "give --heatmap FILE\n");
+        return 2;
+    }
+    if ((!heatmapPath.empty() || heatmapTop > 0) && (saveStateTest || rewindTest)) {
+        std::fprintf(stderr, "[headless] --heatmap/--heatmap-top: not supported with %s (the state "
+                             "test ends before the frame loop that writes the map)\n",
+                     saveStateTest ? "--save-state-test" : "--rewind-test");
+        return 2;
     }
 
     // --joy-script-compile : écrit le script COMPILÉ (un masque par trame) et sort.
@@ -3112,8 +3130,14 @@ int main(int argc, char** argv) {
     }
     for (uint32_t a : breakAddrs) machine.cpu.setBreakpoint(a);   // débogueur : breakpoints PC
     for (const auto& w : watchSpecs) {                            // débogueur : watchpoints mémoire
-        if (w.range) machine.cpu.setWatchRange(w.lo, w.hi, w.kind);
-        else machine.cpu.setWatchpoint(w.lo);
+        if (!w.range) { machine.cpu.setWatchpoint(w.lo); continue; }
+        // Une plage qui reboucle ou sort de l'espace d'adressage de la machine est
+        // refusée (Cpu68k::normalizeWatchRange) : même règle que le débogueur du GUI.
+        if (!machine.cpu.setWatchRange(w.lo, w.hi, w.kind)) {
+            std::fprintf(stderr, "[headless] --watch: range $%X-$%X wraps around or leaves the "
+                         "machine's address space; split it\n", w.lo, w.hi);
+            return finishPrinter(2);
+        }
     }
     for (const std::string& s : breakSyms) {
         uint32_t a = 0;
@@ -3388,6 +3412,7 @@ int main(int argc, char** argv) {
                 // $FF9200) ne lance plus moira::BusError : Cpu68k::triggerBusError
                 // l'abandonne hors de execute() (bug hunt 11).
                 uint32_t written = 0;
+                Bus::HeatPause heatPause(machine.bus);   // observation : hors carte de chaleur
                 for (uint32_t k = 0; k < dumpLen; ++k) {
                     const uint8_t b = machine.bus.read8(dumpAddr + k);
                     written += uint32_t(std::fwrite(&b, 1, 1, df));

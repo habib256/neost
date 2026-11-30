@@ -21,8 +21,9 @@
 //  Horloge : celle du faisceau (Scheduler::liveNow, cycles du bus à 8 MHz, la
 //  même sur un Mega STE à 16 MHz). Unité ≈ une ligne (cycles >> 9), +1 pour que
 //  0 signifie « jamais ». Pas de décroissance : l'intensité se calcule à
-//  l'affichage depuis l'âge. Si l'horloge recule (chargement d'état, rewind,
-//  reset), la carte s'efface.
+//  l'affichage depuis l'âge. Reset, reconfiguration et TOUT chargement d'état
+//  (retour arrière compris, plus tôt ou plus tard) effacent la carte
+//  (Cpu68k::heatNewEpoch) ; une horloge qui recule l'efface aussi (syncClock).
 //
 //  Granularité : la cellule est le MOT de 16 bits (kCellShift = 1). L'API prend
 //  des adresses d'octet et une longueur ; passer à l'octet ne change que

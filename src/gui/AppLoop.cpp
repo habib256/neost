@@ -236,23 +236,23 @@ static void pollHotkeys(App& A) {
     // Le WM (Alt+F4 « normal », bouton fermer) reste actif aussi : on ne bloque
     // jamais glfwWindowShouldClose.
     if (A.kiosk) {
-        const bool alt = glfwGetKey(window, GLFW_KEY_LEFT_ALT)  == GLFW_PRESS ||
-                         glfwGetKey(window, GLFW_KEY_RIGHT_ALT) == GLFW_PRESS;
-        if (alt && glfwGetKey(window, GLFW_KEY_F4) == GLFW_PRESS)
+        const bool alt = hostKeyDown(window, GLFW_KEY_LEFT_ALT) ||
+                         hostKeyDown(window, GLFW_KEY_RIGHT_ALT);
+        if (alt && hostKeyDown(window, GLFW_KEY_F4))
             glfwSetWindowShouldClose(window, GLFW_TRUE);
 
-        const bool ctrl  = glfwGetKey(window, GLFW_KEY_LEFT_CONTROL)  == GLFW_PRESS ||
-                           glfwGetKey(window, GLFW_KEY_RIGHT_CONTROL) == GLFW_PRESS;
-        const bool shift = glfwGetKey(window, GLFW_KEY_LEFT_SHIFT)  == GLFW_PRESS ||
-                           glfwGetKey(window, GLFW_KEY_RIGHT_SHIFT) == GLFW_PRESS;
-        const bool q     = glfwGetKey(window, GLFW_KEY_Q) == GLFW_PRESS;
+        const bool ctrl  = hostKeyDown(window, GLFW_KEY_LEFT_CONTROL) ||
+                           hostKeyDown(window, GLFW_KEY_RIGHT_CONTROL);
+        const bool shift = hostKeyDown(window, GLFW_KEY_LEFT_SHIFT) ||
+                           hostKeyDown(window, GLFW_KEY_RIGHT_SHIFT);
+        const bool q     = hostKeyDown(window, GLFW_KEY_Q);
         static int quitHold = 0;
         quitHold = (ctrl && shift && q) ? quitHold + 1 : 0;
         if (quitHold >= 35) glfwSetWindowShouldClose(window, GLFW_TRUE);   // ~0,7 s @ 50 Hz
 
         // F10 (front montant) : (dés)active le zoom adaptatif → cadre complet fixe.
         static bool f10Prev = false;
-        const bool f10 = glfwGetKey(window, GLFW_KEY_F10) == GLFW_PRESS;
+        const bool f10 = hostKeyDown(window, GLFW_KEY_F10);
         if (f10 && !f10Prev) {
             A.autoZoom = !A.autoZoom;
             cfg.autoZoom = A.autoZoom;   // sinon un retour au bureau resauverait l'ANCIENNE valeur
@@ -265,7 +265,7 @@ static void pollHotkeys(App& A) {
     // surtout sans ImGui (pas de menu) ; mémorisé en config en fin de boucle.
     {
         static bool f11Prev = false;
-        const bool f11 = glfwGetKey(window, GLFW_KEY_F11) == GLFW_PRESS;
+        const bool f11 = hostKeyDown(window, GLFW_KEY_F11);
         if (f11 && !f11Prev) {
             A.kbdJoy = !A.kbdJoy;   // bascule de session (jamais persistée)
             std::fprintf(stderr, "[joystick] keyboard emulation %s (port %d)\n",
@@ -288,6 +288,9 @@ static void feedJoysticks(App& A) {
         // Pointeur sur la carte de chaleur : ses flèches déplacent la sélection, pas
         // le joystick émulé (heatMapClaimsKey les retient déjà hors du clavier ST).
         if (!A.mouseCaptured && A.heatKeys.mapHovered) kbd = false;
+        // Run piloté (--heat-at) : le clavier physique est coupé, l'émulation joystick
+        // au clavier aussi (elle lit les touches par glfwGetKey, hors de onKey).
+        if (A.heatHarness) kbd = false;
         uint8_t joy0 = 0, joy1 = 0;
         int8_t joyRoles[GLFW_JOYSTICK_LAST + 1];
         joyResolveRoles(A, joyRoles);   // affectation par GUID (menu kiosk « Joysticks »)
@@ -420,6 +423,11 @@ static void runDueFrames(App& A) {
                 machine.dmasnd.clearEvents();
             }
         }
+        // Carte de chaleur : l'émulation est arrêtée (pause, pas, point d'arrêt ou
+        // watchpoint) — la dernière instruction exécutée attendait sa retraite (l'annonce
+        // de la suivante) pour être marquée Exec. Validée ici, une fois : heatFlush
+        // l'oublie ensuite, la reprise ne la compte pas deux fois.
+        machine.cpu.heatFlush();
     } else {
         // 6 trames max ≈ 120 ms de retard résorbable d'un coup : un stall GUI
         // ponctuel (drag de fenêtre, rafale disque) plus court que ça se rattrape
@@ -1988,6 +1996,7 @@ static void runKioskMenu(App& A, Frame& F) {
     // JOYSTICKS — page dont c'est précisément la fonction — perdait TOUT contrôle,
     // et le réglage étant persisté, la borne redémarrait verrouillée.
     auto padBtn = [&](int b) {
+        if (A.heatHarness) return false;   // run piloté : manettes physiques coupées
         for (int j = GLFW_JOYSTICK_1; j <= GLFW_JOYSTICK_LAST; ++j) {
             GLFWgamepadstate gs;
             if (glfwJoystickPresent(j) && glfwGetGamepadState(j, &gs) && gs.buttons[b])
@@ -2000,7 +2009,7 @@ static void runKioskMenu(App& A, Frame& F) {
     // cours arrivent en tête, et la sélection démarre sur le disque monté.
     static bool pOpen = false;
     const bool openNow = padBtn(GLFW_GAMEPAD_BUTTON_START) ||
-                         glfwGetKey(window, GLFW_KEY_F9) == GLFW_PRESS;
+                         hostKeyDown(window, GLFW_KEY_F9);
     if (openNow && !pOpen) {
         A.kioskDiskMenu = !A.kioskDiskMenu;
         A.kioskPage = KIOSK_PAGE_LIST;   // ré-ouverture : toujours sur la liste
@@ -2023,7 +2032,7 @@ static void runKioskMenu(App& A, Frame& F) {
     // dessous → la touche envoyée agit tout de suite.
     static bool pSelect = false;
     const bool selNow = padBtn(GLFW_GAMEPAD_BUTTON_BACK) ||
-                        glfwGetKey(window, GLFW_KEY_F12) == GLFW_PRESS;   // F12, pas K (cf. onKey)
+                        hostKeyDown(window, GLFW_KEY_F12);   // F12, pas K (cf. onKey)
     if (selNow && !pSelect) {
         if (A.kioskDiskMenu && A.kioskPage == KIOSK_PAGE_KEYS) {
             A.kioskDiskMenu = false;               // referme le clavier → reprise
@@ -2039,9 +2048,9 @@ static void runKioskMenu(App& A, Frame& F) {
         // Fronts partagés (A / B) : lus une fois, réutilisés selon la page.
         static bool pOk = false, pCancel = false;
         const bool okNow = padBtn(GLFW_GAMEPAD_BUTTON_A) ||
-                           glfwGetKey(window, GLFW_KEY_ENTER) == GLFW_PRESS;
+                           hostKeyDown(window, GLFW_KEY_ENTER);
         const bool caNow = padBtn(GLFW_GAMEPAD_BUTTON_B) ||
-                           glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS;
+                           hostKeyDown(window, GLFW_KEY_ESCAPE);
 
         // Directions (D-pad / stick / flèches) avec répétition sur maintien,
         // partagées par toutes les pages (la liste n'utilise que haut/bas).
@@ -2056,19 +2065,19 @@ static void runKioskMenu(App& A, Frame& F) {
                                                   gs.axes[GLFW_GAMEPAD_AXIS_LEFT_Y], A.joyDeadzone);
         }
         const bool up    = padBtn(GLFW_GAMEPAD_BUTTON_DPAD_UP)    ||
-                           glfwGetKey(window, GLFW_KEY_UP)    == GLFW_PRESS || (analog & stjoy::UP);
+                           hostKeyDown(window, GLFW_KEY_UP) || (analog & stjoy::UP);
         const bool down  = padBtn(GLFW_GAMEPAD_BUTTON_DPAD_DOWN)  ||
-                           glfwGetKey(window, GLFW_KEY_DOWN)  == GLFW_PRESS || (analog & stjoy::DOWN);
+                           hostKeyDown(window, GLFW_KEY_DOWN) || (analog & stjoy::DOWN);
         const bool left  = padBtn(GLFW_GAMEPAD_BUTTON_DPAD_LEFT)  ||
-                           glfwGetKey(window, GLFW_KEY_LEFT)  == GLFW_PRESS || (analog & stjoy::LEFT);
+                           hostKeyDown(window, GLFW_KEY_LEFT) || (analog & stjoy::LEFT);
         const bool right = padBtn(GLFW_GAMEPAD_BUTTON_DPAD_RIGHT) ||
-                           glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS || (analog & stjoy::RIGHT);
+                           hostKeyDown(window, GLFW_KEY_RIGHT) || (analog & stjoy::RIGHT);
         // L1 / R1 (gâchettes hautes) ou Page↑/Page↓ : saut de PAGE dans la liste des
         // jeux (défilement rapide). Traités comme des directions (même répétition).
         const bool pgUp = padBtn(GLFW_GAMEPAD_BUTTON_LEFT_BUMPER)  ||
-                          glfwGetKey(window, GLFW_KEY_PAGE_UP)   == GLFW_PRESS;
+                          hostKeyDown(window, GLFW_KEY_PAGE_UP);
         const bool pgDn = padBtn(GLFW_GAMEPAD_BUTTON_RIGHT_BUMPER) ||
-                          glfwGetKey(window, GLFW_KEY_PAGE_DOWN) == GLFW_PRESS;
+                          hostKeyDown(window, GLFW_KEY_PAGE_DOWN);
         // Répétition TEMPORELLE (pas au nombre d'itérations) : la boucle tourne
         // sans vsync et à vide quand le jeu est en pause → un compteur de trames
         // défilerait à des centaines de pas/s (impossible de viser un item). On
@@ -2621,6 +2630,23 @@ static void diagWideBands(App& A) {
 // Présentation : capture de la fenêtre composée (--shot-window).
 static void captureWindow(App& A) {
     GLFWwindow* const window = A.window;
+    // Harnais « lit » : part des pixels non noirs de l'image composée (un plein écran ou
+    // une borne restés noirs, cf. le rappel de lueur de la carte de chaleur).
+    if (!A.litProbeTag.empty()) {
+        int ww = 0, wh = 0;
+        glfwGetFramebufferSize(window, &ww, &wh);
+        long lit = 0, total = 0;
+        if (ww > 0 && wh > 0) {
+            std::vector<unsigned char> buf(size_t(ww) * wh * 3);
+            glPixelStorei(GL_PACK_ALIGNMENT, 1);
+            glReadPixels(0, 0, ww, wh, GL_RGB, GL_UNSIGNED_BYTE, buf.data());
+            for (size_t i = 0; i + 2 < buf.size(); i += 3 * 7, ++total)
+                lit += (buf[i] > 24 || buf[i + 1] > 24 || buf[i + 2] > 24) ? 1 : 0;
+        }
+        std::fprintf(stderr, "[heatmap] lit %s: %ld/%ld fullscreen=%d kiosk=%d size=%dx%d\n", A.litProbeTag.c_str(),
+                     lit, total, A.fullscreen ? 1 : 0, A.kiosk ? 1 : 0, ww, wh);
+        A.litProbeTag.clear();
+    }
     // Capture de la FENÊTRE (cf. App::shotWinPrefix) — AVANT le swap, donc sur
     // l'image réellement composée : échelle, filtrage et passe CRT compris.
     if (!A.shotWinPrefix.empty() && A.shotWinDone < A.shotWinMax

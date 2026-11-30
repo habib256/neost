@@ -336,12 +336,279 @@ void testCpuProgram() {
     check(a.size() == b.size() && std::equal(a.begin(), a.end(), b.begin()),
           "full save-state identical with and without the map");
 }
+
+// ---- Chasse du 2026-11-30 : défauts de l'enregistreur, chacun reproduit ici -----------
+struct Asm {
+    std::vector<uint8_t> b; uint32_t base;
+    explicit Asm(uint32_t base_) : base(base_) {}
+    void w(uint16_t v) { b.push_back(uint8_t(v >> 8)); b.push_back(uint8_t(v)); }
+    void l(uint32_t v) { w(uint16_t(v >> 16)); w(uint16_t(v)); }
+    uint32_t here() const { return base + uint32_t(b.size()); }
+    void patchLong(std::size_t at, uint32_t v) {
+        b[at] = uint8_t(v >> 24); b[at + 1] = uint8_t(v >> 16); b[at + 2] = uint8_t(v >> 8); b[at + 3] = uint8_t(v);
+    }
+};
+
+std::unique_ptr<Machine> bootAsm(const Asm& p, MachineType mt = MachineType::Ste) {
+    auto m = std::make_unique<Machine>(4 * 1024 * 1024, CpuCore::Moira, mt);
+    m->bus.rom = bootRom(); m->bus.romBase = 0xE00000;
+    m->freezeHostClocks();
+    std::copy(p.b.begin(), p.b.end(), m->bus.ram.begin() + p.base);
+    m->reset();
+    return m;
+}
+
+void testHuntFixes() {
+    // C1 — code réécrit derrière la file de prélecture : l'instruction N écrit un NOP
+    // sur l'opcode de N+1, déjà prélu ; le CPU exécute l'ANCIEN opcode (move.l #imm, 6
+    // octets). La longueur vient de l'opcode exécuté, pas du mot en mémoire.
+    {
+        Asm a(0x10000);
+        a.w(0x41F9); a.l(0); const std::size_t fix = a.b.size() - 4;   // lea next,a0
+        a.w(0x323C); a.w(0x4E71);                                      // move.w #$4E71,d1
+        a.w(0x3081);                                                   // move.w d1,(a0)
+        const uint32_t next = a.here();
+        a.w(0x203C); a.l(0x12345678);                                  // move.l #$12345678,d0 (prélu)
+        const uint32_t after = a.here();
+        a.w(0x4E71);                                                   // nop
+        a.w(0x60FE);                                                   // bra.s *
+        a.patchLong(fix, next);
+        auto m = bootAsm(a);
+        HeatMap heat; heat.setDetail(true);
+        m->attachHeatMap(&heat);
+        m->runFrame();
+        m->cpu.heatFlush();
+        check(m->cpu.reg(0) == 0x12345678, "C1: the prefetched old opcode is what runs");
+        check(lit(heat, HeatMap::Exec, R::StRam, next + 2) && lit(heat, HeatMap::Exec, R::StRam, next + 4),
+              "C1: rewritten-after-prefetch instruction lights its extension words");
+        check(lit(heat, HeatMap::Exec, R::StRam, after), "C1: the instruction after it is Exec");
+        m->attachHeatMap(nullptr);
+    }
+    // C1 — et la mauvaise longueur ne reste pas en cache : restauré, le move.l est
+    // retiré sur ses trois cellules à chaque tour.
+    {
+        Asm b(0x10000);
+        b.w(0x41F9); b.l(0); const std::size_t fix = b.b.size() - 4;   // lea next,a0
+        b.w(0x323C); b.w(0x4E71);                                      // move.w #$4E71,d1
+        b.w(0x3081);                                                   // move.w d1,(a0)
+        const uint32_t next = b.here();
+        b.w(0x203C); b.l(0x12345678);                                  // move.l #$12345678,d0
+        b.w(0x30BC); b.w(0x203C);                                      // move.w #$203C,(a0) (restaure)
+        b.w(0x60F4);                                                   // bra.s next
+        b.patchLong(fix, next);
+        auto m = bootAsm(b);
+        HeatMap heat; heat.setDetail(true);
+        m->attachHeatMap(&heat);
+        m->runFrame();
+        m->cpu.heatFlush();
+        const uint32_t op = heat.count(HeatMap::Exec, R::StRam, next);
+        check(op > 100 && heat.count(HeatMap::Exec, R::StRam, next + 2) == op
+              && heat.count(HeatMap::Exec, R::StRam, next + 4) == op,
+              "C1: no length cached from a rewritten word survives the restore");
+        m->attachHeatMap(nullptr);
+    }
+    // C6 — le mot lu en trop par MOVEM (68000) : Read en (An) comme en d16(PC).
+    {
+        Asm a(0x10000);
+        const std::size_t d = a.b.size() + 4;
+        a.w(0x4CBA); a.w(0x0003); a.w(0);                              // movem.w table(pc),d0-d1
+        a.w(0x43F9); a.l(0x20000);                                     // lea $20000,a1
+        a.w(0x4C91); a.w(0x000C);                                      // movem.w (a1),d2-d3
+        a.w(0x60FE);
+        const uint32_t table = a.here();
+        a.w(0x1111); a.w(0x2222); a.w(0x3333); a.w(0x4444);
+        const int16_t disp = int16_t(int(table) - int(0x10000 + 4));
+        a.b[d] = uint8_t(uint16_t(disp) >> 8); a.b[d + 1] = uint8_t(disp);
+        auto m = bootAsm(a);
+        HeatMap heat; heat.setDetail(true);
+        m->attachHeatMap(&heat);
+        m->runFrame();
+        m->cpu.heatFlush();
+        check((m->cpu.reg(0) & 0xFFFF) == 0x1111 && (m->cpu.reg(1) & 0xFFFF) == 0x2222, "C6: movem d16(PC) loads");
+        check(lit(heat, HeatMap::Read, R::StRam, 0x20004), "C6: extra MOVEM word noted in (An) form");
+        check(lit(heat, HeatMap::Read, R::StRam, table + 4) && !lit(heat, HeatMap::Read, R::StRam, table + 6),
+              "C6: extra MOVEM word noted in d16(PC) form too, nothing beyond");
+        m->attachHeatMap(nullptr);
+    }
+    // C5 — 68030 : mot et long désalignés comptent la cellule de leur premier octet.
+    {
+        Bus bus(4 * 1024 * 1024, MachineType::Falcon);
+        bus.bootOverlay = false;
+        HeatMap heat; heat.setDetail(true); heat.setManualClock(1000);
+        bus.setHeatSink(&heat);
+        (void)bus.read16(0x1001);
+        check(heat.count(HeatMap::Read, R::StRam, 0x1000) == 1 && heat.count(HeatMap::Read, R::StRam, 0x1002) == 1,
+              "C5: misaligned word counts both cells once");
+        (void)bus.read32(0x2001);
+        check(heat.count(HeatMap::Read, R::StRam, 0x2000) == 1 && heat.count(HeatMap::Read, R::StRam, 0x2002) == 1
+              && heat.count(HeatMap::Read, R::StRam, 0x2004) == 1, "C5: misaligned long counts its three cells once");
+        bus.write32(0x3003, 0x11223344);
+        check(heat.count(HeatMap::Write, R::StRam, 0x3002) == 1 && heat.count(HeatMap::Write, R::StRam, 0x3004) == 1
+              && heat.count(HeatMap::Write, R::StRam, 0x3006) == 1, "C5: misaligned long write counts its cells once");
+        (void)bus.read16(0x4000);
+        check(heat.count(HeatMap::Read, R::StRam, 0x4000) == 1, "C5: aligned word still counts once");
+        bus.setHeatSink(nullptr);
+    }
+    // Mega STE 16 MHz + cache : un hit compte comme une lecture (garde du chasseur).
+    {
+        Asm a(0x10000);
+        a.w(0x13FC); a.w(0x0003); a.l(0xFF8E21);                       // 16 MHz + cache
+        a.w(0x3039); a.l(0x20000);                                     // miss
+        a.w(0x3239); a.l(0x20000);                                     // hit
+        a.w(0x60FE);
+        auto m = bootAsm(a, MachineType::MegaSte);
+        HeatMap heat; heat.setDetail(true);
+        m->attachHeatMap(&heat);
+        m->runFrame();
+        m->cpu.heatFlush();
+        check(heat.count(HeatMap::Read, R::StRam, 0x20000) == 2, "Mega STE: cache hit counted like a read");
+        m->attachHeatMap(nullptr);
+    }
+    // C4 — reset et chargement d'état, plus tôt OU plus tard : nouvelle époque.
+    {
+        Asm a(0x10000);
+        a.w(0x52B9); a.l(0x20000);                                     // addq.l #1,$20000
+        a.w(0x60F8);                                                   // bra.s
+        auto m = bootAsm(a);
+        HeatMap heat; heat.setDetail(true);
+        m->attachHeatMap(&heat);
+        for (int i = 0; i < 3; ++i) m->runFrame();
+        uint64_t e = heat.epoch();
+        m->reset();
+        check(heat.epoch() != e && !lit(heat, HeatMap::Write, R::StRam, 0x20000), "C4: reset clears the map");
+        m->runFrame();
+        std::vector<uint8_t> s3; m->saveState(s3);
+        for (int i = 0; i < 2; ++i) m->runFrame();
+        std::vector<uint8_t> s5; m->saveState(s5);
+        e = heat.epoch();
+        check(m->loadState(s3.data(), s3.size()) && heat.epoch() != e, "C4: loading an earlier state clears");
+        m->bus.write16(0x30000, 0x1234);                               // l'hôte, chronologie abandonnée
+        e = heat.epoch();
+        check(m->loadState(s5.data(), s5.size()) && heat.epoch() != e
+              && !lit(heat, HeatMap::Master, R::StRam, 0x30000), "C4: loading a LATER state clears too");
+        e = heat.epoch();
+        m->reconfigure(4 * 1024 * 1024, CpuCore::Moira, MachineType::Ste);
+        check(heat.epoch() != e, "C4: reconfigure clears the map");
+        m->attachHeatMap(nullptr);
+    }
+    // C2 — l'observateur de TRAP (--console-log) lit la pile sans que la carte le voie.
+    {
+        Asm a(0x10000);
+        a.w(0x4E4D);                                                   // trap #13
+        a.w(0x60FE);
+        const uint32_t handler = a.here();
+        a.w(0x60FE);
+        auto m = bootAsm(a);
+        m->bus.ram[0xB4] = uint8_t(handler >> 24); m->bus.ram[0xB5] = uint8_t(handler >> 16);
+        m->bus.ram[0xB6] = uint8_t(handler >> 8); m->bus.ram[0xB7] = uint8_t(handler);
+        uint32_t observedSp = 0;
+        m->cpu.setTrapObserver([&](uint16_t) {
+            observedSp = m->cpu.reg(15);
+            for (uint32_t o = 0; o < 16; o += 2) (void)m->bus.read16(observedSp + 0x40 + o);
+        });
+        HeatMap heat; heat.setDetail(true);
+        m->attachHeatMap(&heat);
+        m->runFrame();
+        m->cpu.heatFlush();
+        bool quiet = observedSp != 0;
+        for (uint32_t o = 0; o < 16; o += 2) quiet = quiet && !lit(heat, HeatMap::Read, R::StRam, observedSp + 0x40 + o);
+        check(quiet, "C2: the TRAP observer's reads are not noted");
+        check(lit(heat, HeatMap::Read, R::StRam, 0xB4), "C2: the CPU's own vector read still is");
+        m->cpu.setTrapObserver(nullptr);
+        m->attachHeatMap(nullptr);
+    }
+    // C2 — instruction garée par un blit HOG à cheval sur la fin de trame : un accès
+    // de l'hôte pendant ce temps est un maître hôte, pas une écriture du CPU.
+    {
+        Asm a(0x10000);
+        a.w(0x33FC); a.w(2);      a.l(0xFF8A20);                       // src x inc
+        a.w(0x33FC); a.w(2);      a.l(0xFF8A22);                       // src y inc
+        a.w(0x23FC); a.l(0x100000); a.l(0xFF8A24);                     // src
+        a.w(0x33FC); a.w(0xFFFF); a.l(0xFF8A28);                       // masques
+        a.w(0x33FC); a.w(0xFFFF); a.l(0xFF8A2A);
+        a.w(0x33FC); a.w(0xFFFF); a.l(0xFF8A2C);
+        a.w(0x33FC); a.w(2);      a.l(0xFF8A2E);                       // dst x inc
+        a.w(0x33FC); a.w(2);      a.l(0xFF8A30);                       // dst y inc
+        a.w(0x23FC); a.l(0x200000); a.l(0xFF8A32);                     // dst
+        a.w(0x33FC); a.w(0);      a.l(0xFF8A36);                       // x count 65536
+        a.w(0x33FC); a.w(1);      a.l(0xFF8A38);                       // y count
+        a.w(0x33FC); a.w(0x0203); a.l(0xFF8A3A);                       // HOP source, OP source
+        a.w(0x33FC); a.w(0xC000); a.l(0xFF8A3C);                       // BUSY | HOG
+        a.w(0x60FE);
+        auto m = bootAsm(a);
+        HeatMap heat; heat.setDetail(true);
+        m->attachHeatMap(&heat);
+        bool parked = false;
+        for (int i = 0; i < 4 && !parked; ++i) { m->runFrame(); parked = m->parkedInInstruction(); }
+        if (parked) {
+            m->bus.write16(0x30000, 0x1234);
+            check(lit(heat, HeatMap::Master, R::StRam, 0x30000) && !lit(heat, HeatMap::Write, R::StRam, 0x30000),
+                  "C2: host access while an instruction is parked is Master/host");
+            check(heat.masterSource(R::StRam, 0x30000) == HeatMap::Source::Host, "C2: parked host access source");
+            for (int i = 0; i < 8 && m->parkedInInstruction(); ++i) m->runFrame();
+            check(!m->parkedInInstruction(), "C2: the parked blit completes");
+        }
+        m->attachHeatMap(nullptr);
+    }
+    // A6 — arrêt du débogueur (watchpoint, break-after) : la dernière instruction
+    // exécutée attend sa retraite ; heatFlush (appelé par la boucle du GUI à l'arrêt)
+    // la valide, et la reprise ne la compte pas deux fois.
+    {
+        Asm a(0x10000);
+        a.w(0x33C0); a.l(0x20000);                                     // move.w d0,$20000
+        a.w(0x4E71);                                                   // nop
+        a.w(0x60FE);
+        auto m = bootAsm(a);
+        HeatMap heat; heat.setDetail(true);
+        m->attachHeatMap(&heat);
+        m->cpu.setWatchRange(0x20000, 0x20001, Cpu68k::WatchWrite);
+        for (int i = 0; i < 4 && !m->cpu.breakpointHit(); ++i) m->runFrame();
+        check(m->cpu.breakpointHit(), "A6: the watchpoint stops");
+        check(!lit(heat, HeatMap::Exec, R::StRam, 0x10000), "A6: before the flush, the writer is still pending");
+        m->cpu.heatFlush();
+        check(heat.count(HeatMap::Exec, R::StRam, 0x10000) == 1, "A6: flushed at the stop");
+        m->cpu.heatFlush();
+        m->cpu.clearAllWatchpoints();
+        m->cpu.clearBreakpointHit();
+        m->runFrame();
+        m->cpu.heatFlush();
+        check(heat.count(HeatMap::Exec, R::StRam, 0x10000) == 1 && heat.count(HeatMap::Exec, R::StRam, 0x10006) == 1,
+              "A6: resuming does not count it twice");
+        m->attachHeatMap(nullptr);
+    }
+    // C3 — cartouche STE relogée : $FA0000 faute pour le CPU (rien n'est lu sur la
+    // cartouche) ; $D80000 la lit et la note au décalage de la cartouche.
+    {
+        Asm a(0x10000);
+        a.w(0x13FC); a.w(0x0001); a.l(0xFF9000);                       // gamecart = 1
+        a.w(0x1239); a.l(0xD80010);                                    // move.b $D80010,d1
+        a.w(0x1039); a.l(0xFA0012);                                    // move.b $FA0012,d0 → bus error
+        a.w(0x60FE);
+        const uint32_t handler = a.here();
+        a.w(0x60FE);
+        auto m = bootAsm(a);
+        m->bus.cart.assign(0x20000, 0x5A);
+        m->bus.cart[0x10] = 0xC3;
+        m->bus.ram[8] = uint8_t(handler >> 24); m->bus.ram[9] = uint8_t(handler >> 16);
+        m->bus.ram[10] = uint8_t(handler >> 8); m->bus.ram[11] = uint8_t(handler);
+        HeatMap heat; heat.setDetail(true);
+        m->attachHeatMap(&heat);
+        m->runFrame();
+        m->cpu.heatFlush();
+        check(m->bus.steCartRelocated() && (m->cpu.reg(1) & 0xFF) == 0xC3, "C3: relocated cartridge read at $D80010");
+        check(heat.count(HeatMap::Read, R::Cart, 0x10) == 1, "C3: $D80010 noted at cartridge offset $10");
+        check(!lit(heat, HeatMap::Read, R::Cart, 0x12), "C3: the faulting $FA0012 is not a cartridge read");
+        check(m->cpu.archState().pc0 == handler, "C3: $FA0012 takes a bus error when relocated");
+        m->attachHeatMap(nullptr);
+    }
+}
 }
 
 int testHeatMap() {
     g_checks = g_failures = 0;
     testBareBus();
     testCpuProgram();
+    testHuntFixes();
     std::printf("[heatmap] %d checks, %d FAIL\n", g_checks, g_failures);
     return g_failures;
 }

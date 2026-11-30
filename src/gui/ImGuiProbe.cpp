@@ -46,6 +46,8 @@ const Item* find(const std::string& spec, const char* prefer) {
         win = spec.substr(0, p);
         lab = spec.substr(p + 1);
     }
+    // Libellé vide (ou « * » seul) : il désignait n'importe quel élément sans libellé.
+    if (lab.empty() || lab == "*" || lab == "@") return nullptr;
     // « @a/b/c » : chemin d'identifiants depuis la base de la fenêtre (onglets d'une
     // barre, éléments sous un PushID(chaîne)) — pour un élément sans libellé déclaré.
     if (!lab.empty() && lab[0] == '@') {

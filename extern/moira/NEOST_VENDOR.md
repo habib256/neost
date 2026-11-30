@@ -46,7 +46,8 @@ Suites de la mise à jour (chasse du 2026-11-30) :
   (lecture et écriture, rechargé après reset, dans la machine vivante, dans une
   machine neuve).
 - **Adresse de faute logique sur 68030** (`MoiraDataflow_cpp.h`,
-  `completeBusError`, branche 030) — patch NeoST, **à reporter en amont**. La
+  `completeBusError`, branche 030) — patch NeoST, **signalé à l'amont** le
+  2026-11-30 ([issue #54](https://github.com/dirkwhoffmann/Moira/issues/54)). La
   branche 030 laissait dans la trame l'adresse que l'hôte passe à `BusError(addr)`,
   physique ; `completesDataCycle` compare l'adresse logique de l'accès : sous
   traduction PMMU, la complétion par DF effacé n'avait jamais lieu (17 bus errors
@@ -121,8 +122,11 @@ branchement du DBcc expiré (`execDbcc`) ; lecture en plus de MOVEM après le de
   suffisait pas : la première prélecture d'un gestionnaire (`jumpToVector`), la
   cible d'un `JSR`, la lecture de cible d'un `DBcc` expiré et `readStatusRefill`
   passent par `read<PROG>` sans `readInstr`.
-- Limite assumée : le mot lu en trop par `MOVEM` en mode relatif au PC
-  (`execMovemEaRg`) appelle `read<PROG>` directement ; il est vu comme une prélecture.
+- Le mot lu en trop par `MOVEM` du 68000 en mode relatif au PC (`execMovemEaRg`,
+  `read<PROG>` direct) pose aussi `pcRelData` depuis le 2026-11-30 (chasse) : il est une
+  donnée comme en `(An)`, pour la carte de chaleur et pour une plage en lecture. Même
+  garde ; ni l'espace, ni l'ordre, ni la date de l'accès ne changent. Garde :
+  `tests/heatmap_logic.cpp` (C6) et `tests/watchrange_logic.cpp`.
 - Aucun cycle, aucun accès ni état sérialisé ne change : le membre est transitoire
   (faux entre deux instructions) et hors des sauvegardes. Garde : `neost-selftest`
   (`tests/heatmap_logic.cpp`, table lue en `d16(PC)`, état sauvegardé identique avec
@@ -145,8 +149,8 @@ branchement du DBcc expiré (`execDbcc`) ; lecture en plus de MOVEM après le de
   passe par là). Sans garde ni plage, aucun test : le chemin de données ne paie que
   le test de drapeau qui existait déjà.
 - `MoiraDataflow_cpp.h` : les cinq sites passent le type — `readBus` :
-  `watchAccessRead()` (`Moira.h` : `FETCH` si le FC est programme hors `pcRelData`,
-  sinon `READ`) ; `readInstr` (deux sites) : `FETCH` ; `writeBus` : `WRITE` ;
+  `watchAccessRead()` (`Moira.h` : `FETCH` pour le seul flux d'instructions,
+  `instrStreamRead()`, sinon `READ` — cf. la section du 2026-11-30 ci-dessus) ; `readInstr` (deux sites) : `FETCH` ; `writeBus` : `WRITE` ;
   `readDataCache` : `READ`.
 - Coût d'un accès quand une plage est posée : une comparaison d'intervalle par plage,
   quelle que soit sa taille (contre une garde par octet auparavant).
@@ -155,6 +159,26 @@ branchement du DBcc expiré (`execDbcc`) ; lecture en plus de MOVEM après le de
   types, bornes, accès à cheval, donnée relative au PC contre prélectures, 13,75 Mo au
   coût de 2 octets, coexistence avec les gardes, reset, sauvegarde identique) et
   l'égalité des empreintes `--arch-hash-every` sans watchpoint avant et après le patch.
+
+## Watchpoints sur adresses normalisées, flux d'instructions strict (2026-11-30, chasse)
+
+- `MoiraInterface.h` : délégué `watchAddress(addr)` (défaut : l'adresse), et
+  `MoiraDebugger.cpp`, `Debugger::watchpointMatches` : l'adresse d'un accès y passe
+  avant la comparaison aux gardes et aux plages. NeoST rend `Bus::normalizeAddress` :
+  sur TT et Falcon, $FFFF8240 et $00FF8240 désignent le même registre (le watchpoint
+  n'en voyait qu'un), sur TT l'image ST en $FF000000 la même RAM. `didReachWatchpoint`
+  reçoit toujours l'adresse émise par le CPU. Appelé seulement si `CHECK_WP` est armé :
+  aucun coût sans watchpoint.
+- `Moira.h` : `instrStreamRead()` — flux d'instructions = FC programme **tiré du SR**
+  (`fcSource == 0`) hors `pcRelData`. `watchAccessRead()` s'en sert : une lecture MOVES
+  en espace programme (SFC = 2 ou 6, `fcSource == 1`) est un `READ`, plus un `FETCH`
+  qu'aucune plage ne voyait. La carte de chaleur (`NeostMoira::heatFetching`) prend la
+  même règle.
+- `MoiraDebugger.h` : la doc de `WatchAccess` disait que `FETCH` couvrait la lecture
+  du vecteur d'exception ; `jumpToVector` la fait par `read<DATA>`, un `READ`. Texte
+  corrigé, aucun code changé.
+- Aucun cycle, accès ni état sérialisé ne change. Garde : `tests/watchrange_logic.cpp`
+  (TT et Falcon dans les deux écritures, image ST du TT, MOVES, plage refusée).
 
 ## MC68030 : cycles physiques du parcours PMMU (2026-11-28)
 

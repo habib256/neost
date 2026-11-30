@@ -62,11 +62,21 @@ public:
     void setHeatMap(HeatMap* h);
     // Valide l'instruction en attente de retraite (fin de run, avant de lire la carte).
     void heatFlush();
+    // Nouvelle chronologie (reset, reconfiguration, chargement d'état) : efface la
+    // carte attachée (nouvelle époque) et oublie l'instruction en attente.
+    void heatNewEpoch();
     // Nature de l'accès bus en cours, pour la carte : Outside = hors instruction
     // (accès de l'hôte), Fetch = flux d'instructions (FC programme hors donnée
     // relative au PC), Data = donnée ; `pc` reçoit le début de l'instruction.
     enum class HeatAccess : uint8_t { Outside, Data, Fetch };
     HeatAccess heatAccess(uint32_t& pc) const;
+    // Instruction GARÉE (Machine::rollFrameInInstruction_, blit à cheval sur la fin de
+    // trame) : l'hôte reprend la main au milieu de execute(). yieldToHost marque « hors
+    // instruction » le temps de son tour (rend l'ancien drapeau), resumeFromHost le
+    // remet à la reprise. Hors état ; n'influe que sur la carte de chaleur et le refus
+    // d'une bus error levée par un accès de l'hôte (triggerBusError).
+    bool yieldToHost();
+    void resumeFromHost(bool inExecute);
 
     // Branche l'ordonnanceur que le cœur pilote DEPUIS son hook cycle (sync) : à
     // chaque pas, sync() avance l'horloge puis dispatche les événements échus, de
@@ -296,7 +306,9 @@ public:
 
     // --- Débogueur : watchpoints mémoire (arrêt à l'accès lecture OU écriture) -------
     // Sémantique « break-after-access » : l'exécution s'arrête APRÈS l'instruction qui a
-    // accédé à l'adresse. Testés par la couche dataflow de Moira (pas de coût côté Bus).
+    // accédé à l'adresse. Testés par la couche dataflow de Moira (pas de coût côté Bus),
+    // sur les seuls accès du CPU : le blitter et les DMA ne les déclenchent pas. Adresse
+    // normalisée comme le Bus la décode (cf. les plages ci-dessous).
     void setWatchpoint(uint32_t addr);
     void clearWatchpoint(uint32_t addr);
     void clearAllWatchpoints();
@@ -305,7 +317,7 @@ public:
     bool watchpointByIndex(int nr, uint32_t& outAddr) const;
 
     // --- Débogueur : watchpoints de PLAGE typés -------------------------------------
-    // [lo, hi] (bornes incluses, masquées comme le bus, remises dans l'ordre), arrêt à
+    // [lo, hi] (bornes incluses, normalisées comme le bus, remises dans l'ordre), arrêt à
     // la lecture, à l'écriture ou aux deux (WatchRead | WatchWrite) ; même sémantique
     // « break-after-access » que les watchpoints d'un octet, coût constant par accès
     // quelle que soit la taille (une liste courte de plages, pas une garde par octet).
@@ -313,8 +325,13 @@ public:
     // (prélectures) ne déclenche pas : c'est l'affaire des breakpoints. Une plage
     // identique déjà posée change de type ; kind = 0 la retire. clearAllWatchpoints
     // retire aussi les plages.
+    // Adresses NORMALISÉES comme le Bus les décode (Bus::normalizeAddress) : sur TT et
+    // Falcon, $FFFF8240 et $00FF8240 désignent la même plage. Une plage qui ne reste pas
+    // d'un seul tenant une fois normalisée (au-delà de $FFFFFF sur un bus de 24 bits, à
+    // cheval sur $FF000000 sur TT) est refusée : setWatchRange rend faux, rien n'est posé.
     enum WatchKind : uint8_t { WatchRead = 1, WatchWrite = 2, WatchReadWrite = 3 };
-    void    setWatchRange(uint32_t lo, uint32_t hi, uint8_t kind);
+    bool    normalizeWatchRange(uint32_t& lo, uint32_t& hi) const;   // faux : plage refusée
+    bool    setWatchRange(uint32_t lo, uint32_t hi, uint8_t kind);
     void    clearWatchRange(uint32_t lo, uint32_t hi);
     uint8_t watchRangeKind(uint32_t lo, uint32_t hi) const;   // 0 = pas posée
     int     watchRangeCount() const;

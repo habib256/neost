@@ -257,6 +257,10 @@ static int parseCommandLine(App& A, int argc, char** argv, std::vector<std::stri
                 return 2;
             }
             A.heatAt.emplace_back(f, cmd);
+            // Run piloté : neost.cfg et imgui.ini restent figés, avec ou sans --run-frames
+            // (sans lui, les ancrages et la configuration du script étaient écrits à la
+            // sortie, par-dessus ceux de l'utilisateur).
+            A.harnessRun = true;
         }
         else if (a == "--kiosk-monitor" && i + 1 < argc) A.kioskMonitor = std::atoi(argv[++i]);
         //   --audio-latency MS : coussin audio visé (défaut 85, borné [20,250] par Audio).

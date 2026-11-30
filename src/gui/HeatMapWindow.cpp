@@ -145,10 +145,23 @@ std::string defaultExportPath() {
     const std::filesystem::path dir = std::filesystem::current_path(ec);
     return ec ? std::string(name) : (dir / name).string();
 }
-bool exportMap(HeatWindow& S, Machine& m, const HeatMap* heat, const std::string& path) {
+// `overwrite` : écraser un fichier existant (le popup le demande d'abord ; la commande
+// `export` du harnais l'accepte et le dit). Extension inconnue : refus (hv::exportType).
+bool exportMap(HeatWindow& S, Machine& m, const HeatMap* heat, std::string path, bool overwrite) {
     if (!heat || path.empty()) return false;
+    if (hv::exportType(path) == hv::ExportType::Unknown) {
+        heatNote(S, "Not written: use a .png or .ppm name (" + path + ")", true);
+        return false;
+    }
+    std::error_code ec;
+    const bool existed = std::filesystem::exists(path, ec);
+    if (existed && !overwrite) {
+        heatNote(S, "Not written: " + path + " already exists", true);
+        return false;
+    }
     const bool ok = neost::heatreport::writeHeatImage(*heat, m, path.c_str(), S.opt, m.frameCycles(), 1024);
-    heatNote(S, ok ? "Map written to " + path : "Could not write " + path, !ok);
+    heatNote(S, ok ? std::string(existed ? "Map overwritten: " : "Map written to ") + path : "Could not write " + path,
+             !ok);
     return ok;
 }
 
@@ -320,6 +333,7 @@ void toolbar(App& A, HeatWindow& S, Machine& m) {
     if (ImGui::Button("Export")) {
         S.exportOpen = true;
         std::snprintf(S.exportBuf, sizeof S.exportBuf, "%s", defaultExportPath().c_str());
+        S.exportConfirm.clear();
         ImGui::OpenPopup("##heatexport");
     }
     if (ImGui::IsItemHovered())
@@ -332,13 +346,32 @@ void toolbar(App& A, HeatWindow& S, Machine& m) {
         ImGui::SetNextItemWidth(420.0f);
         const bool enter = ImGui::InputText("##heatexportpath", S.exportBuf, sizeof S.exportBuf,
                                             ImGuiInputTextFlags_EnterReturnsTrue);
-        if (ImGui::Button("Save") || enter) {
-            const HeatMap* shown = S.frozen ? S.frozenMap.get() : S.session.map();
-            exportMap(S, m, shown, S.exportBuf);
-            ImGui::CloseCurrentPopup();
+        // Nom vérifié avant d'écrire : extension inconnue refusée, fichier existant
+        // écrasé seulement après un second « Save » sur le même nom.
+        std::string path = S.exportBuf;
+        const hv::ExportType type = path.empty() ? hv::ExportType::Unknown : hv::exportType(path);
+        std::error_code ec;
+        const bool exists = type != hv::ExportType::Unknown && std::filesystem::exists(path, ec);
+        const bool confirming = exists && S.exportConfirm == path;
+        if (ImGui::Button(confirming ? "Overwrite" : "Save") || enter) {
+            if (type == hv::ExportType::Unknown) {
+                S.exportConfirm.clear();
+                S.exportProblem = "Use a .png or .ppm name.";
+            } else if (exists && !confirming) {
+                S.exportConfirm = path;
+                S.exportProblem = "This file exists: press Overwrite to replace it.";
+            } else {
+                const HeatMap* shown = S.frozen ? S.frozenMap.get() : S.session.map();
+                exportMap(S, m, shown, path, true);
+                S.exportConfirm.clear();
+                S.exportProblem.clear();
+                ImGui::CloseCurrentPopup();
+            }
         }
+        if (S.exportConfirm != path && !S.exportConfirm.empty()) S.exportConfirm.clear();   // nom changé
         ImGui::SameLine();
-        if (ImGui::Button("Cancel")) ImGui::CloseCurrentPopup();
+        if (ImGui::Button("Cancel")) { S.exportConfirm.clear(); S.exportProblem.clear(); ImGui::CloseCurrentPopup(); }
+        if (!S.exportProblem.empty()) ImGui::TextColored(ImVec4(1.0f, 0.6f, 0.4f, 1.0f), "%s", S.exportProblem.c_str());
         if (S.frozen)
             ImGui::TextDisabled("Frozen view: only the pages kept by Freeze are in the image.");
         ImGui::EndPopup();
@@ -633,6 +666,18 @@ bool heatMapClaimsKey(App& A, int glfwKey, int scancode, int action, int mods) {
                 break;
         }
     }
+    // Une répétition appartient à qui a pris l'appui : une flèche tenue pour le ST ne
+    // fait pas défiler la carte quand le pointeur y entre ; tenue pour la carte, elle
+    // reste à la carte (avalée hors de la carte, jamais transmise au ST — dont le TOS
+    // répète lui-même ses touches).
+    const bool tracked = glfwKey >= 0 && glfwKey < int(sizeof A.heatKeyPressOwned);
+    if (action == GLFW_PRESS) {
+        if (tracked) A.heatKeyPressOwned[glfwKey] = claim ? 1 : 0;
+    } else if (!tracked || !A.heatKeyPressOwned[glfwKey]) {
+        return false;                          // répétition d'un appui parti au ST
+    } else if (!claim) {
+        return true;                           // appui pris, pointeur sorti : avalée
+    }
     if (claim && (action == GLFW_PRESS || repeatable)) A.heatKeyQueue.emplace_back(key, mods);
     return claim;
 }
@@ -884,6 +929,7 @@ void inspector(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t 
             ImGui::GetWindowDrawList()->AddRectFilled(ImVec2(t0.x + 3, t1.y - 3), ImVec2(t1.x - 3, t1.y - 1), kindU32(k));
             if (ImGui::IsItemHovered()) heatTip("%s", kKindTip[k]);
             if (!open) continue;
+            S.hotTab = k;
             const auto& list = S.hot.top(k);
             if (list.empty()) ImGui::TextDisabled("Nothing counted.");
             for (std::size_t i = 0; i < list.size(); ++i) {
@@ -920,26 +966,56 @@ void heatRunCommand(App& A, HeatWindow& S, const std::string& cmd) {
     std::string word = cmd.substr(0, cmd.find(' '));
     const std::string arg = cmd.size() > word.size() ? cmd.substr(word.size() + 1) : std::string();
     std::fprintf(stderr, "[heatmap] script: %s\n", cmd.c_str());
+    // Argument invalide : échec explicite (même ligne que les gestes, que
+    // run_heatmap_gestures.py relève), jamais une commande ignorée en silence.
+    auto fail = [&](const char* why) {
+        std::fprintf(stderr, "[heatmap] script FAILED: %s: %s\n", why, cmd.c_str());
+    };
+    auto number = [](const std::string& t, double& out) {
+        char* end = nullptr;
+        out = std::strtod(t.c_str(), &end);
+        return !t.empty() && end && *end == '\0' && std::isfinite(out);
+    };
+    static const char* const kBare[] = {"open", "close", "collapse", "expand", "fit", "freeze", "unfreeze", "clear",
+                                        "jump", "memview", "disasm", "back", "forward", "hot", "stats"};
+    for (const char* b : kBare)
+        if (word == b && !arg.empty()) return fail("takes no argument");
     if (word == "open") A.showHeat = true;
     else if (word == "close") A.showHeat = false;
     else if (word == "collapse") S.pend.collapse = 1;
     else if (word == "expand") S.pend.collapse = 0;
     else if (word == "float") {
         float x = 0, y = 0, w = 0, h = 0;
-        if (std::sscanf(arg.c_str(), "%f %f %f %f", &x, &y, &w, &h) == 4) {
-            S.pend.floatWin = true;
-            S.pend.fx = x; S.pend.fy = y; S.pend.fw = w; S.pend.fh = h;
-        }
+        char extra = 0;
+        if (std::sscanf(arg.c_str(), "%f %f %f %f %c", &x, &y, &w, &h, &extra) != 4 || !std::isfinite(x) ||
+            !std::isfinite(y) || !(w > 0) || !(h > 0) || !std::isfinite(w) || !std::isfinite(h))
+            return fail("float expects X Y W H (W, H > 0)");
+        S.pend.floatWin = true;
+        S.pend.fx = x; S.pend.fy = y; S.pend.fw = w; S.pend.fh = h;
     }
     else if (word == "fit") S.pend.fit = true;
-    else if (word == "zoom") S.pend.zoom = std::atof(arg.c_str());
+    else if (word == "zoom") {
+        double z = 0;
+        if (!number(arg, z) || !(z > 0)) return fail("zoom expects a positive number");
+        S.pend.zoom = z;
+    }
     else if (word == "select") {
         uint32_t a = 0;
-        if (hv::parseHexAddress(arg, a)) { S.pend.haveSelect = true; S.pend.selectAddr = a; }
+        if (!hv::parseHexAddress(arg, a)) return fail("select expects a hex address");
+        S.pend.haveSelect = true; S.pend.selectAddr = a;
     }
-    else if (word == "goto") { S.pend.haveGoto = true; S.pend.gotoText = arg; }
-    else if (word == "mode") A.heatOpts = hv::optionsText(hv::parseOptions(S.optText + " mode=" + arg));
-    else if (word == "opts") A.heatOpts = hv::optionsText(hv::parseOptions(S.optText + " " + arg));
+    else if (word == "goto") {
+        if (arg.empty()) return fail("goto expects an address or a symbol");
+        S.pend.haveGoto = true; S.pend.gotoText = arg;
+    }
+    else if (word == "mode") {
+        if (arg != "recent" && arg != "cumulative") return fail("mode expects recent or cumulative");
+        A.heatOpts = hv::optionsText(hv::parseOptions(S.optText + " mode=" + arg));
+    }
+    else if (word == "opts") {
+        if (!hv::optionsWordsValid(arg)) return fail("opts expects KEY=VALUE words of known options");
+        A.heatOpts = hv::optionsText(hv::parseOptions(S.optText + " " + arg));
+    }
     else if (word == "freeze") S.pend.freeze = true;
     else if (word == "unfreeze") unfreeze(S);
     else if (word == "clear") S.pend.clear = true;
@@ -947,22 +1023,30 @@ void heatRunCommand(App& A, HeatWindow& S, const std::string& cmd) {
         uint32_t a = 0, b = 0;
         const std::string a1 = arg.substr(0, arg.find(' '));
         const std::string a2 = arg.size() > a1.size() ? arg.substr(a1.size() + 1) : a1;
-        if (hv::parseHexAddress(a1, a) && hv::parseHexAddress(a2, b)) {
-            S.pend.haveRange = true;
-            S.pend.rangeA = a;
-            S.pend.rangeB = b;
-        }
+        if (!hv::parseHexAddress(a1, a) || !hv::parseHexAddress(a2, b)) return fail("range expects LO [HI] in hex");
+        S.pend.haveRange = true;
+        S.pend.rangeA = a;
+        S.pend.rangeB = b;
     }
     else if (word == "jump") S.pend.open = 0;
     else if (word == "memview") S.pend.open = 1;
     else if (word == "disasm") S.pend.open = 2;
     else if (word == "back") S.pend.nav = -1;
     else if (word == "forward") S.pend.nav = 1;
-    else if (word == "export") { S.pend.haveExport = true; S.pend.exportPath = arg; }
-    else if (word == "watchrange")   // watchrange [r|w|rw|off] (défaut rw)
+    else if (word == "export") {
+        if (arg.empty()) return fail("export expects a file name");
+        S.pend.haveExport = true; S.pend.exportPath = arg;
+    }
+    else if (word == "watchrange") {  // watchrange [r|w|rw|off] (défaut rw)
+        if (!arg.empty() && arg != "r" && arg != "w" && arg != "rw" && arg != "off")
+            return fail("watchrange expects r, w, rw or off");
         S.pend.watchRange = arg == "r" ? Cpu68k::WatchRead : arg == "w" ? Cpu68k::WatchWrite
                           : arg == "off" ? 0 : Cpu68k::WatchReadWrite;
-    else if (word == "hidpi") S.hidpi = arg == "0" ? 0 : arg == "1" ? 1 : -1;
+    }
+    else if (word == "hidpi") {
+        if (arg != "0" && arg != "1" && arg != "auto") return fail("hidpi expects 0, 1 or auto");
+        S.hidpi = arg == "0" ? 0 : arg == "1" ? 1 : -1;
+    }
     else if (word == "hot") {
         // Les trois premières de chaque type, telles que l'inspecteur les publie.
         for (int k = 0; k < HeatMap::kKinds; ++k) {
@@ -1036,11 +1120,12 @@ void heatOpenCell(App& A, HeatWindow& S, const HeatMap* heat, hv::CellRef c, int
 
 bool heatSetWatch(Machine& m, const hv::MemoryMap& mem, const hv::CellRange& r, uint8_t kind) {
     const std::vector<hv::WatchSpan> spans = hv::watchSpans(mem, r);
+    bool ok = !spans.empty();
     for (const hv::WatchSpan& s : spans) {
-        if (kind) m.cpu.setWatchRange(s.lo, s.hi, kind);
+        if (kind) ok = m.cpu.setWatchRange(s.lo, s.hi, kind) && ok;   // plage d'un seul tenant
         else m.cpu.clearWatchRange(s.lo, s.hi);
     }
-    return !spans.empty();
+    return ok;
 }
 
 uint8_t heatWatchKind(Machine& m, const hv::MemoryMap& mem, const hv::CellRange& r) {
@@ -1213,7 +1298,7 @@ void drawHeatMapWindow(App& A, Machine& m) {
     }
     if (S.pend.haveExport) {
         S.pend.haveExport = false;
-        exportMap(S, m, shown, S.pend.exportPath);
+        exportMap(S, m, shown, S.pend.exportPath, true);   // commande explicite : écrase, et le dit
     }
     ImGui::BeginChild("##heatstatus", ImVec2(leftW, 0), ImGuiChildFlags_None,
                       ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);

@@ -18,6 +18,7 @@
 #include "core/Machine.hpp"
 #include <algorithm>
 #include <chrono>
+#include <cstdint>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -1510,6 +1511,120 @@ void benchMachine(const char* rom, std::size_t ramBytes) {
                         view ? 0.0 : glow / frames);
         }
 }
+// ---- Chasse du 2026-11-30 : règles de la vue -----------------------------------------
+void testHuntFixesView() {
+    // B1 — Cumulative : un accès noté dans la MÊME tranche que la composition précédente,
+    // après elle, est recomposé (partielle == complète).
+    {
+        const MemoryMap m = stOnly(512u << 10);
+        const Layout l = makeLayout(m, Options{});
+        const double w = 600, h = 400;
+        const Transform t = fit(l, w, h, true);
+        HeatMap heat;
+        heat.setDetail(true);
+        heat.setManualClock(100 * 512 + 10);
+        heat.note(HeatMap::Read, R::StRam, 0x1000, 2);
+        LevelTable lv;
+        lv.configure(25, kPalFrame, true);
+        ComposeParams p = params(heat, m, l, lv, t, w, h);
+        p.cumulative = true;
+        p.now = heat.syncClock();
+        p.maxCount = 8;
+        ColumnImage img;
+        composeColumn(p, 0, img);
+        const uint32_t since = p.now;
+        heat.setManualClock(100 * 512 + 110);                  // même tranche
+        heat.note(HeatMap::Write, R::StRam, 0x40000, 2);
+        heat.setManualClock(101 * 512 + 3);
+        ComposeParams q = p;
+        q.now = heat.syncClock();
+        std::vector<uint32_t> ch;
+        changedPages(heat, R::StRam, kShowAll, since, lv.horizon(), true, ch);
+        q.changed[int(R::StRam)] = &ch;
+        composeColumn(q, 0, img);
+        ComposeParams f = q;
+        f.changed[int(R::StRam)] = nullptr;
+        ColumnImage full;
+        composeColumn(f, 0, full);
+        check(std::find(ch.begin(), ch.end(), 0x40u) != ch.end(), "B1: same-slice access marks its page changed");
+        check(img.px == full.px, "B1: cumulative partial compose equals the full one");
+        check(pagesMaxCount(heat, R::StRam, kShowAll, ch) == 1, "B1: the max over changed pages sees it");
+    }
+    // B2 — horizon borné avant la conversion.
+    check(horizonStamps(1500, INT64_MAX) == horizonStamps(1500, int64_t(1) << 20) &&
+          horizonStamps(1500, INT64_MAX) > 0 && horizonStamps(1500, INT64_MAX) <= 1500u * 2048u,
+          "B2: huge frameCycles bounded, never 0, small table");
+    check(horizonStamps(1, 1) == 1, "B2: at least 1");
+    // B3 — valeurs non finies : la transformation reste saine.
+    {
+        const MemoryMap m = stOnly(1u << 20);
+        const Layout l = makeLayout(m, Options{});
+        const double nan = std::nan(""), inf = HUGE_VAL;
+        Transform t = fit(l, 500, 300, true);
+        const Transform t0 = t;
+        zoomAt(t, l, 500, 300, nan, 10, 2.0);
+        zoomAt(t, l, 500, 300, 10, 10, nan);
+        zoomAt(t, l, 500, 300, 10, 10, inf);
+        zoomAt(t, l, 500, 300, 10, 10, -1.0);
+        centreOn(t, l, 500, 300, nan, 0, 4.0);
+        check(t.zoom == t0.zoom && t.panX == t0.panX && t.panY == t0.panY, "B3: NaN/inf/negative inputs ignored");
+        centreOn(t, l, 500, 300, l.columns[0].x + 10, 20, nan);
+        check(std::isfinite(t.zoom) && std::isfinite(t.panX) && std::isfinite(t.panY), "B3: NaN zoom keeps the zoom");
+        const Transform tf = fit(l, nan, 300, true);
+        check(std::isfinite(tf.zoom), "B3: fit with a NaN view stays finite");
+        Transform bad = t;
+        bad.zoom = nan; bad.panX = inf;
+        clampPan(bad, l, 500, 300);
+        check(std::isfinite(bad.zoom) && bad.zoom > 0 && std::isfinite(bad.panX), "B3: a poisoned transform recovers");
+        check(!makeAxis(0, 512, nan, 1.0, 500).count() && !makeAxis(0, 512, 1e300, 1.0, 500).count()
+              && !makeAxis(0, 512, 0, inf, 500).count() && !makeAxis(0, 512, 0, 1e-300, 500).count(),
+              "B3: makeAxis refuses non-finite or huge values (no UB conversion)");
+        check(makeAxis(0, 512, 0, 1.0, 500).count() > 0, "B3: a sane axis still samples");
+    }
+    // B4 — registre « gamecart » du STE nommé ; pas sur ST.
+    {
+        Machine ste(1u << 20, CpuCore::Moira, MachineType::Ste);
+        Machine st(1u << 20, CpuCore::Moira, MachineType::St);
+        const auto ve = namedRanges(ste.bus), vs = namedRanges(st.bus);
+        const NamedRange* ne = rangeAt(ve, R::Io, 0x1000);
+        const NamedRange* ns = rangeAt(vs, R::Io, 0x1000);
+        check(ne && std::string(ne->tag) == "gamecart", "B4: STE $FF9000 named gamecart");
+        check(!ns || std::string(ns->tag) != "gamecart", "B4: not on ST");
+    }
+    // B5 — écran près de la fin de la RAM : borné à la RAM.
+    {
+        const ScreenGeometry g = stScreenGeometry(0x7F000, 0);
+        const CellSpan sp = screenCells(g, 512u << 10);
+        check(sp.first == (0x7F000u >> 1) && sp.end == ((512u << 10) >> 1), "B5: screen span stops at the end of RAM");
+        check(screenCells(stScreenGeometry(0x80000, 0), 512u << 10).end == 0, "B5: a screen beyond RAM covers nothing");
+        check(screenCells(g).end > ((512u << 10) >> 1), "B5: unbounded call unchanged");
+    }
+    // A5 — molette accumulée.
+    {
+        float rest = 0;
+        int64_t rows = 0;
+        for (int i = 0; i < 30; ++i) rows += wheelRows(0.15f, rest);
+        check(rows == 4, "A5: 30 trackpad deltas of 0.15 row scroll 4 rows (truncation lost them all)");
+        check(wheelRows(-0.5f, rest) == 0 && rest < 0, "A5: a change of direction drops the rest");
+        rest = 0;
+        check(wheelRows(std::nanf(""), rest) == 0 && rest == 0, "A5: NaN ignored");
+        check(wheelRows(-3.0f, rest) == -3, "A5: whole notches");
+    }
+    // A8 — nom d'export.
+    {
+        std::string a = "/tmp/map.png", b = "/tmp/MAP.PPM", c = "/tmp/map", d = "/tmp/map.jpg", e = "/tmp/x.d/map";
+        check(exportType(a) == ExportType::Png && a == "/tmp/map.png", "A8: .png");
+        check(exportType(b) == ExportType::Ppm, "A8: .PPM (case-insensitive)");
+        check(exportType(c) == ExportType::Png && c == "/tmp/map.png", "A8: no extension: .png appended");
+        check(exportType(d) == ExportType::Unknown && d == "/tmp/map.jpg", "A8: .jpg refused");
+        check(exportType(e) == ExportType::Png && e == "/tmp/x.d/map.png", "A8: a dot in the directory is not an extension");
+    }
+    // E1 — saisie stricte des options du harnais.
+    check(optionsWordsValid("glow=1 fill=0 mode=cumulative fade=30 show=1010 row=64") && !optionsWordsValid("")
+          && !optionsWordsValid("glow=2") && !optionsWordsValid("bogus=1") && !optionsWordsValid("glow")
+          && !optionsWordsValid("show=12") && !optionsWordsValid("mode=fast"), "E1: options words validated");
+}
+
 }  // namespace
 
 int testHeatMapView() {
@@ -1537,6 +1652,7 @@ int testHeatMapView() {
     testRangeAndHistory();
     testMinimap();
     testLabelsAndMinimap();
+    testHuntFixesView();
     std::printf("[heatview] %d checks, %d FAIL\n", g_checks, g_failures);
     if (const char* b = std::getenv("NEOST_HEATVIEW_BENCH"); b && *b == '1') {
         bench();

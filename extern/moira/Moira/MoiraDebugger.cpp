@@ -356,6 +356,9 @@ Debugger::watchpointMatches(u32 addr, Size S, u8 access)
     // NEOST : les gardes observent tout accès ; les plages, les types choisis.
     // `watchRanges.hit` ne désigne que le déclenchement en cours (vide si une garde).
     watchRanges.hit.reset();
+    // NEOST : comparaison sur l'adresse canonique de l'octet (Moira::watchAddress) :
+    // deux alias qu'un bus décode comme le même octet sont le même octet surveillé.
+    addr = moira.watchAddress(addr);
     if (watchpoints.eval(addr, S)) return true;
     return watchRanges.elements() && watchRanges.eval(addr, S, access);
 }

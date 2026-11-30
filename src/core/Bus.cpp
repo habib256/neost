@@ -595,8 +595,9 @@ uint8_t Bus::read8Slow(uint32_t addr) {
     // Carte de chaleur : seul site de la note côté lecture (CPU, blitter, hôte) —
     // attachée, elle ferme les raccourcis inline et tout arrive ici. Un accès mot
     // ou long y arrive octet par octet (read16Slow, read32) : les deux octets
-    // datent leur cellule, seul celui qui l'ouvre la compte.
-    if (heat_) heatNoteAccess(addr, 1, false, ioAccessWidth_ == 1 || !(addr & HeatMap::kCellMask));
+    // datent leur cellule, seul celui qui l'ouvre la compte — le premier octet de
+    // l'accès compte toujours (mot ou long désaligné du 68030, heatFirst_).
+    if (heat_) heatNoteAccess(addr, 1, false, heatCounts(addr));
     if (machine == MachineType::Tt && addr >= kTtRamBase) {
         const uint32_t off = addr - kTtRamBase;
         return off < ttRam.size() ? ttRam[off] : 0xFF;
@@ -707,7 +708,7 @@ uint8_t Bus::read8Slow(uint32_t addr) {
 
 void Bus::write8Slow(uint32_t addr, uint8_t v) {
     addr = normalizeAddress(addr);
-    if (heat_) heatNoteAccess(addr, 1, true, ioAccessWidth_ == 1 || !(addr & HeatMap::kCellMask));   // cf. read8Slow
+    if (heat_) heatNoteAccess(addr, 1, true, heatCounts(addr));   // cf. read8Slow
     if (machine == MachineType::Tt && addr >= kTtRamBase) {
         const uint32_t off = addr - kTtRamBase;
         if (off < ttRam.size()) ttRam[off] = v;
@@ -1255,6 +1256,7 @@ void Bus::seedResetVectors() {
 // --- Accès 16/32 bits : le 68000 est big-endian, on assemble octet par octet --
 uint16_t Bus::read16Slow(uint32_t addr) {
     const uint8_t saved = ioAccessWidth_;
+    if (heat_ && saved < 2) heatFirst_ = normalizeAddress(addr);   // cf. heatCounts
     ioAccessWidth_ = 2;
     // Séquencement EXPLICITE octet fort puis octet faible : les opérandes de « | »
     // ne sont pas ordonnés en C++, or la MMIO a des effets de bord — l'ordre des
@@ -1267,6 +1269,7 @@ uint16_t Bus::read16Slow(uint32_t addr) {
 }
 uint32_t Bus::read32(uint32_t addr) {
     const uint8_t saved = ioAccessWidth_;
+    if (heat_ && saved < 2) heatFirst_ = normalizeAddress(addr);   // cf. heatCounts
     ioAccessWidth_ = 4;
     const uint32_t hi = read16(addr);          // séquencé : mot fort d'abord (cf. read16)
     const uint32_t v  = (hi << 16) | read16(addr + 2);
@@ -1277,6 +1280,7 @@ void Bus::write16(uint32_t addr, uint16_t v) {
     // Le décodage 24 bits précède aussi le raccourci atomique du blitter.
     if (machine != MachineType::Tt) addr &= stmap::ADDR_MASK;
     const uint8_t saved = ioAccessWidth_;
+    if (heat_ && saved < 2) heatFirst_ = normalizeAddress(addr);   // cf. heatCounts
     ioAccessWidth_ = 2;
     // Blitter ($FF8A00-$FF8A3F) : écriture MOT atomique — le registre contrôle
     // (BUSY, $FF8A3C) et le skew ($FF8A3D) tiennent dans un même mot ; il faut poser
@@ -1296,6 +1300,7 @@ void Bus::write16(uint32_t addr, uint16_t v) {
 void Bus::write32(uint32_t addr, uint32_t v) {
     if (machine != MachineType::Tt) addr &= stmap::ADDR_MASK;
     const uint8_t saved = ioAccessWidth_;
+    if (heat_ && saved < 2) heatFirst_ = normalizeAddress(addr);   // cf. heatCounts
     ioAccessWidth_ = 4;
     if (addr >= 0xFF8A00 && addr + 3 <= 0xFF8A3F && blitter && machineHasBlitter(machine)) {
         if (heat_) heatNoteAccess(addr, 4, true, true);   // cf. write16
@@ -1845,6 +1850,10 @@ std::vector<Bus::IoBlock> Bus::machineIoBlocks() const {
         v.push_back({0xFF9800u, 0xFF9BFFu, "videl-palette", "Videl palette (256 colours)"});
         // Non décodés par NeoST, donc non nommés : DSP ($FFA200, simple absence de
         // bus error), IDE, matrice du Crossbar hors GPIO.
+    } else if (machine == MachineType::Ste) {
+        // [B] netlist Atari du 4081 (archive ASIC de C. Zietz, 4081P10, bascule
+        //     GAMECART) : bit 0 de l'octet pair, cf. gameCart et mmioRead8.
+        v.push_back({0xFF9000u, 0xFF9000u, "gamecart", "STE cartridge relocation (GAMECART)"});
     }
     return v;
 }

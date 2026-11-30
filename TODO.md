@@ -281,6 +281,11 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   après le NUL d'un nom. Les E/S sur un fichier détruit encore ouvert rendent EINTRN [F].
 - **Tailles de RAM sans source** · P3 ⏸ source · [E] — 256k et 2176k sur STE/Mega STE, Mega STE
   sous 1 Mo : acceptées sans document (barrettes 30 broches, banque minimale probable de 512 Ko).
+- **Cartouche STE relogée : `read8Slow` sert encore $FA0000** · P3 ⭘ · [B] — bit « gamecart »
+  posé, le CPU et le blitter fautent à $FA0000 (`busFault`, netlist 4081P10) et `peekMapped8` n'y
+  voit rien, mais `Bus::read8Slow` y rend toujours la cartouche à une lecture hors CPU (hôte).
+  Sans effet sur l'émulation (aucun maître émulé n'y arrive) ; la carte de chaleur suit le
+  décodage du CPU et ne note rien là. Aligner `read8Slow` sur `busFault` (bus ouvert $FF).
 
 ---
 
@@ -512,7 +517,7 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
 - **Passe d'usage interactif du GUI** · P2 ⏸ session humaine — le GUI n'est couvert que par une
   capture au boot et trois assertions d'arguments. Même famille qu'A12.
 - **Carte de chaleur : gestes hors de portée du harnais** · P3 ⏸ session humaine — le harnais
-  (`tools/run_heatmap_gestures.py`, 108 vérifications) pilote molette fractionnaire, rafale
+  (`tools/run_heatmap_gestures.py`, 118 vérifications) pilote molette fractionnaire, rafale
   inertielle, défilement horizontal, AZERTY simulé, ancrage, taille et chaque bouton cliqué à sa
   place. Restent pour une main : la cadence de double-clic du système (ImGui garde 0,30 s, GLFW
   ne lit pas le réglage de l'OS) ; les phases et le pincement d'un vrai trackpad (GLFW ne livre
@@ -523,11 +528,14 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   un accès octet allume le mot entier. Passer à l'octet double la mémoire des pages et le nombre
   de cellules des tests ; à décider sur un cas où le mot trompe.
 - **Carte de chaleur : 68030** · P3 ⭘ — les lectures servies par le cache de données du 68030
-  ne sont pas vues, et l'exécution est datée à l'adresse logique quand la PMMU traduit.
+  ne sont pas vues, et l'exécution est datée à l'adresse logique quand la PMMU traduit. Un mot
+  d'extension réécrit alors qu'il est déjà dans le cache d'instructions est mesuré tel qu'en
+  mémoire (longueur Exec, [F] dans `Cpu68k.cpp`).
 - **Carte de chaleur : DSP, IDE et Crossbar du Falcon** · P3 ⭘ — non décodés par le `Bus`, donc
   non nommés sur la carte (les accès s'y allument sans étiquette).
-- **Carte de chaleur à travers le retour arrière** · P3 ⭘ — une horloge qui recule efface la
-  carte ; la garder par instantané de l'anneau coûterait une copie par pas.
+- **Carte de chaleur à travers le retour arrière** · P3 ⭘ — reset, reconfiguration et tout
+  chargement d'état effacent la carte ; la garder par instantané de l'anneau coûterait une copie
+  par pas.
 - **Notarisation macOS** · P2 ⏸ décision (99 $/an) — `.app` scellé ad hoc ; manque Developer ID.
   Signature du `.zip` Windows écartée (token HSM, SmartScreen = un clic). Une future
   intégration JIT nécessitera de revoir le hardened runtime (`allow-jit`). → `docs/RELEASE.md`

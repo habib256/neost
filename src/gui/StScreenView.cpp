@@ -267,5 +267,6 @@ void drawStScreen(App& A, const GlScreen& s, bool captured, float topOffset,
     pointer.left = A.machine->shifter.activeLeft(); pointer.top = A.machine->shifter.activeTop();
     pointer.width = A.machine->shifter.activeWidth(); pointer.height = A.machine->shifter.activeHeight();
     pointer.hovered = screenShown && ImGui::IsItemHovered();
+    A.stWindowHovered = screenShown && ImGui::IsWindowHovered();
     ImGui::End();
 }

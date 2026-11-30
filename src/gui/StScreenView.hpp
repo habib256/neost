@@ -46,7 +46,21 @@ struct GlScreen {
 
     // Quad plein écran d'une texture arbitraire (V inversé : ligne 0 en haut).
     // Static pour être partagé par le blit brut et le blit post-CRT.
+    // Le quad est en coordonnées normalisées : il SUPPOSE des matrices identité. On les
+    // pose ici, puis on remet les matrices trouvées, par copie (glGetFloatv /
+    // glLoadMatrixf) et sans toucher aux piles — qui peuvent être pleines : une pile
+    // laissée décalée par un rappel de dessin d'ImGui rendait le plein écran et la
+    // borne noirs pour toute la session (cf. HeatMapCanvas.cpp, glowBlendOff).
     static void blitTexFullscreen(GLuint t) {
+        GLint mode = GL_MODELVIEW;
+        glGetIntegerv(GL_MATRIX_MODE, &mode);
+        GLfloat proj[16], view[16];
+        glGetFloatv(GL_PROJECTION_MATRIX, proj);
+        glGetFloatv(GL_MODELVIEW_MATRIX, view);
+        glMatrixMode(GL_PROJECTION);
+        glLoadIdentity();
+        glMatrixMode(GL_MODELVIEW);
+        glLoadIdentity();
         glBindTexture(GL_TEXTURE_2D, t);
         glEnable(GL_TEXTURE_2D);
         glBegin(GL_QUADS);
@@ -56,6 +70,10 @@ struct GlScreen {
             glTexCoord2f(0.f, 0.f); glVertex2f(-1.f,  1.f);
         glEnd();
         glDisable(GL_TEXTURE_2D);
+        glLoadMatrixf(view);
+        glMatrixMode(GL_PROJECTION);
+        glLoadMatrixf(proj);
+        glMatrixMode(GLenum(mode));
     }
 };
 

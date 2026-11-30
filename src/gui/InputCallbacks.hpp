@@ -32,6 +32,9 @@ bool mouseReachesSt();
 // pendant un run piloté (l'émulation de la capture reste, l'OS n'en voit rien).
 void hostCursorPos(GLFWwindow* w, double* x, double* y);
 bool hostButtonDown(GLFWwindow* w, int button);
+// Touche tenue sur le clavier hôte (lecture directe, hors de onKey) ; toujours faux
+// pendant un run piloté (--heat-at), dont les entrées physiques sont coupées.
+bool hostKeyDown(GLFWwindow* w, int key);
 bool hostWindowFocused(GLFWwindow* w);
 void hostSetCursorMode(GLFWwindow* w, bool captured);
 

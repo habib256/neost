@@ -38,6 +38,7 @@
 //          placer le pointeur : centre de la cellule d'ADDR, fraction de la carte,
 //          fraction de la minicarte, son bouton, coordonnées de la fenêtre GLFW,
 //          ou hors de la fenêtre (sur l'écran ST si une partie en est visible)
+//    stmargin                    dans la fenêtre de l'écran ST, hors de l'image (marge)
 //    item [FENÊTRE>]LIBELLÉ      pointeur au centre de l'élément ImGui de ce libellé
 //                                (libellé visible, ou complet s'il contient « ## »)
 //    tab NOM                     pointeur sur l'onglet d'ancrage de la fenêtre NOM
@@ -66,6 +67,12 @@
 //    state [ÉTIQUETTE]           une ligne d'état sur stderr ([heatmap] state …)
 //    tip ÉTIQUETTE               la dernière infobulle de la fenêtre et son âge
 //    shot PRÉFIXE                capture de la fenêtre rendue (PRÉFIXE00000.ppm…)
+//    keydown|keyup|keyrep [MODS+]NOM   appui, relâche ou répétition (GLFW_REPEAT) seuls :
+//                                une touche tenue pendant que le pointeur bouge
+//    gl ÉTIQUETTE                profondeur des piles de matrices GL, erreurs en attente
+//    lit ÉTIQUETTE               pixels allumés de la prochaine image rendue (noir ?)
+//  Un argument invalide (nombre, bouton, libellé vide…) est un échec (« script
+//  FAILED »), jamais un geste par défaut ; les répétitions sont bornées (3 600 étapes).
 //    + les commandes d'état de heatRunCommand (open, float, select, opts…)
 //  MODS : ctrl, shift, alt, super, primary (Cmd sur macOS, Ctrl ailleurs), joints par
 //  « + » (ex. shift+left, ctrl+g, primary+a).
@@ -76,6 +83,7 @@
 #include "gui/HeatMapWindowState.hpp"
 
 #include <algorithm>
+#include <cerrno>
 #include <cfloat>
 #include <cmath>
 #include <memory>
@@ -100,8 +108,9 @@ using Step = HeatWindow::HarnessStep;
 const char* const kStateWords[] = {"open", "close", "collapse", "expand", "float", "fit", "zoom", "select", "goto",
                                    "mode", "opts", "freeze", "unfreeze", "clear", "stats", "range", "jump",
                                    "memview", "disasm", "back", "forward", "export", "watchrange", "hidpi", "hot"};
-const char* const kGestureWords[] = {"point", "at", "mini", "minibutton", "win", "out", "item", "tab", "inwin", "reveal", "wheel",
-                                     "burst", "click", "dclick", "drag", "menu", "key", "layout", "type", "dock",
+const char* const kGestureWords[] = {"point", "at", "mini", "minibutton", "win", "out", "stmargin", "item", "tab", "inwin", "reveal", "wheel",
+                                     "burst", "click", "dclick", "drag", "menu", "key", "keydown", "keyup", "keyrep",
+                                     "gl", "lit", "layout", "type", "dock",
                                      "resize", "appsize", "noise", "dockwatch", "wait", "state", "tip", "shot", "dump"};
 
 // ---- Disposition simulée -------------------------------------------------------------------
@@ -279,11 +288,27 @@ void injModKeys(App& A, HeatWindow& S, int mods, bool down) {
     }
 }
 
+// -1 : nom inconnu (« click bogus » devenait un clic gauche).
 int buttonByName(const std::string& n) {
+    if (n == "left") return GLFW_MOUSE_BUTTON_LEFT;
     if (n == "right") return GLFW_MOUSE_BUTTON_RIGHT;
     if (n == "middle") return GLFW_MOUSE_BUTTON_MIDDLE;
-    return GLFW_MOUSE_BUTTON_LEFT;
+    return -1;
 }
+
+// Entier strict dans [lo, hi] (atoi lisait n'importe quoi, et un N démesuré empilait
+// autant d'étapes).
+bool intArg(const std::string& t, long lo, long hi, long& out) {
+    if (t.empty()) return false;
+    char* end = nullptr;
+    errno = 0;
+    const long v = std::strtol(t.c_str(), &end, 10);
+    if (errno || !end || *end != '\0' || v < lo || v > hi) return false;
+    out = v;
+    return true;
+}
+// Bornes des répétitions d'un geste : de quoi tenir une minute de trames, pas plus.
+constexpr long kMaxSteps = 3600;
 
 // « Bruit » physique : ce que l'OS ferait arriver par les rappels GLFW INSTALLÉS (lus
 // en les reposant aussitôt). Run piloté : ils ne mènent nulle part, rien ne bouge.
@@ -448,7 +473,7 @@ void logState(App& A, HeatWindow& S, const std::string& tag) {
                  "insp=%d epoch=%llu frozen=%d pages=%zu maphover=%d wantkbd=%d stkeys=%ld stsc=$%02X acia=%u "
                  "hex=$%06X mark=$%06X/%u dbg=%s view=$%06X bp=%d wp=%d wr=%d wrkind=%d captured=%d shown=%d "
                  "clip=%s docked=%d node=%08X wpos=%.0f,%.0f wsize=%.0fx%.0f viewsz=%.0fx%.0f attached=%d drawn=%d "
-                 "tbover=%d tbclip=%d layout=%s opt=%s dbgcentral=%d\n",
+                 "tbover=%d tbclip=%d layout=%s opt=%s dbgcentral=%d popup=%d hottab=%d stwin=%d\n",
                  tag.c_str(), A.emuFrame, S.t.zoom, S.t.sx, S.t.sy, S.t.panX, S.t.panY, S.atFit ? 1 : 0,
                  cellText(S.sel).c_str(), cellText(S.hover).c_str(), mx, my, S.t.toCanvasX(mx), S.t.toCanvasY(my),
                  ccx, ccy, range.c_str(), S.nav.backSize(), S.nav.canForward() ? 1 : 0, S.mini.shown ? 1 : 0,
@@ -461,7 +486,8 @@ void logState(App& A, HeatWindow& S, const std::string& tag) {
                  wr, wwk, A.mouseCaptured ? 1 : 0, A.showHeat ? 1 : 0, clip.c_str(), S.dock.docked ? 1 : 0,
                  S.dock.node, S.dock.x, S.dock.y, S.dock.w, S.dock.h, S.viewW, S.viewH,
                  S.session.attached() ? 1 : 0, S.drawnFrame == ImGui::GetFrameCount() ? 1 : 0, tbOver, tbClip,
-                 g_layoutName.c_str(), optCode(S.opt).c_str(), dbgCentral(A));
+                 g_layoutName.c_str(), optCode(S.opt).c_str(), dbgCentral(A), S.popupOpen ? 1 : 0, S.hotTab,
+                 A.stWindowHovered ? 1 : 0);
 }
 
 // ---- Expansion d'une commande en étapes -------------------------------------------------------
@@ -524,6 +550,7 @@ void expand(App& A, HeatWindow& S, const std::string& cmd) {
     } else if (word == "item") {
         push(S, 0, [=]() {
             note();
+            if (arg.empty()) return fail("item expects a label");
             const imguiprobe::Item* it = imguiprobe::find(arg, "Memory Heatmap");
             if (!it) return fail("no visible ImGui item labelled '" + arg + "'");
             const ImVec2 c((it->min.x + it->max.x) * 0.5f, (it->min.y + it->max.y) * 0.5f);
@@ -535,6 +562,23 @@ void expand(App& A, HeatWindow& S, const std::string& cmd) {
                 && !std::strstr(top->Name, it->window.c_str()))
                 return fail("item '" + arg + "' is covered by window '" + std::string(top->Name) + "'");
             injPos(*pa, *ps, c.x, c.y);
+        });
+    } else if (word == "stmargin") {
+        // Pointeur dans la fenêtre « Atari ST Screen » HORS de l'image : la bande entre le
+        // haut du contenu (ligne d'aide comprise) et l'image, sinon celle du dessous.
+        push(S, 0, [=]() {
+            note();
+            ImGuiWindow* w = windowNamed("Atari ST Screen");
+            if (!w || !w->Active || !pa->stRectValid) return fail("no visible ST screen window");
+            const float top = w->Pos.y + w->TitleBarHeight, bottom = w->Pos.y + w->Size.y;
+            float y = -1;
+            if (pa->stRectY0 - top > 6.0f) y = (top + pa->stRectY0) * 0.5f;
+            else if (bottom - pa->stRectY1 > 6.0f) y = (pa->stRectY1 + bottom) * 0.5f;
+            if (y < 0) return fail("the ST image fills its window: no margin");
+            // Abscisse : dans la fenêtre, hors de la carte flottante.
+            const float x0 = std::max(w->Pos.x + 4.0f, ps->winMax.x + 4.0f), x1 = w->Pos.x + w->Size.x - 4.0f;
+            if (x1 <= x0) return fail("the ST screen window is covered by the heatmap");
+            injPos(*pa, *ps, (x0 + x1) * 0.5f, y);
         });
     } else if (word == "dump") {
         push(S, 0, [=]() {
@@ -605,14 +649,20 @@ void expand(App& A, HeatWindow& S, const std::string& cmd) {
         });
     } else if (word == "wheel") {
         double dy = 0, dx = 0;
-        std::sscanf(arg.c_str(), "%lf %lf", &dy, &dx);
+        char extra = 0;
+        const int got = std::sscanf(arg.c_str(), "%lf %lf %c", &dy, &dx, &extra);
+        if ((got != 1 && got != 2) || !std::isfinite(dy) || !std::isfinite(dx)) {
+            push(S, 0, [=]() { fail("wheel expects DY [DX]: " + cmd); });
+            return;
+        }
         push(S, 0, [=]() { note(); ImGui_ImplGlfw_ScrollCallback(pa->window, dx, dy); });
     } else if (word == "burst") {
         int n = 0, k = 1;
         double dy = 0, dx = 0;
         char tag[64] = "B";
-        if (std::sscanf(arg.c_str(), "%d %lf %lf %d %63s", &n, &dy, &dx, &k, tag) < 4 || n <= 0 || k <= 0) {
-            push(S, 0, [=]() { fail("burst expects N DY DX PERFRAME [TAG]"); });
+        if (std::sscanf(arg.c_str(), "%d %lf %lf %d %63s", &n, &dy, &dx, &k, tag) < 4 || n <= 0 || k <= 0
+            || n > kMaxSteps * 16 || k > n || !std::isfinite(dy) || !std::isfinite(dx)) {
+            push(S, 0, [=]() { fail("burst expects N DY DX PERFRAME [TAG] (N <= 57600, PERFRAME <= N)"); });
             return;
         }
         const std::string t = tag;
@@ -628,6 +678,10 @@ void expand(App& A, HeatWindow& S, const std::string& cmd) {
         std::string rest;
         const int mods = parseMods(arg.empty() ? std::string("left") : arg, rest);
         const int b = buttonByName(rest);
+        if (b < 0) {
+            push(S, 0, [=]() { fail("unknown mouse button: " + cmd); });
+            return;
+        }
         push(S, 0, [=]() { note(); injModKeys(*pa, *ps, mods, true); });
         const int clicks = word == "dclick" ? 2 : 1;
         for (int i = 0; i < clicks; ++i) {
@@ -640,14 +694,18 @@ void expand(App& A, HeatWindow& S, const std::string& cmd) {
         float dx = 0, dy = 0;
         int n = 8;
         char buf[64] = "";
-        if (std::sscanf(arg.c_str(), "%63s %f %f %d", buf, &dx, &dy, &n) < 3) {
-            push(S, 0, [=]() { fail("drag expects BUTTON DX DY [N]"); });
+        if (std::sscanf(arg.c_str(), "%63s %f %f %d", buf, &dx, &dy, &n) < 3 || n < 1 || n > kMaxSteps
+            || !std::isfinite(dx) || !std::isfinite(dy)) {
+            push(S, 0, [=]() { fail("drag expects BUTTON DX DY [N] (1 <= N <= 3600)"); });
             return;
         }
         spec = buf;
-        n = std::max(1, n);
         const int mods = parseMods(spec, rest);
         const int b = buttonByName(rest);
+        if (b < 0) {
+            push(S, 0, [=]() { fail("unknown mouse button: " + cmd); });
+            return;
+        }
         auto origin = std::make_shared<ImVec2>();
         push(S, 0, [=]() { note(); *origin = ImVec2(ps->injX, ps->injY); injModKeys(*pa, *ps, mods, true); });
         push(S, 1, [=]() { injButton(*pa, *ps, b, true); });
@@ -684,6 +742,46 @@ void expand(App& A, HeatWindow& S, const std::string& cmd) {
         push(S, 1, [=]() { injKey(*pa, *ps, key, ikey, true); });
         push(S, 1, [=]() { injKey(*pa, *ps, key, ikey, false); });
         push(S, 1, [=]() { injModKeys(*pa, *ps, mods, false); });
+    } else if (word == "keydown" || word == "keyup" || word == "keyrep") {
+        // Une touche TENUE : appui, répétitions (GLFW_REPEAT, comme l'OS en envoie) et
+        // relâche séparés, pour suivre à qui appartient une touche quand le pointeur
+        // entre dans la carte ou en sort (heatMapClaimsKey). Modificateurs : ceux de
+        // la touche seule, pas de touches de modificateur injectées.
+        std::string rest;
+        const int mods = parseMods(arg, rest);
+        int key = 0;
+        ImGuiKey ikey = ImGuiKey_None;
+        if (!keyByName(rest, key, ikey)) {
+            push(S, 0, [=]() { fail("unknown key: " + arg); });
+            return;
+        }
+        const int act = word == "keydown" ? GLFW_PRESS : word == "keyup" ? GLFW_RELEASE : GLFW_REPEAT;
+        push(S, 0, [=]() {
+            note();
+            const int saved = ps->injMods;
+            ps->injMods = mods;
+            onKey(pa->window, key, glfwGetKeyScancode(key), act, mods);
+            postMods(mods);
+            if (act != GLFW_REPEAT) ImGui::GetIO().AddKeyEvent(ikey, act == GLFW_PRESS);
+            ps->injMods = saved;
+        });
+    } else if (word == "gl") {
+        // Profondeur des piles de matrices et erreurs GL en attente (garde du rappel de
+        // lueur : rien ne doit rester empilé d'une trame à l'autre).
+        push(S, 0, [=]() {
+            GLint pd = -1, md = -1;
+            glGetIntegerv(GL_PROJECTION_STACK_DEPTH, &pd);
+            glGetIntegerv(GL_MODELVIEW_STACK_DEPTH, &md);
+            GLenum e, first = GL_NO_ERROR;
+            int n = 0;
+            while ((e = glGetError()) != GL_NO_ERROR && n < 64) { if (!n) first = e; ++n; }
+            std::fprintf(stderr, "[heatmap] gl %s: projdepth=%d mvdepth=%d glerrors=%d first=0x%X\n",
+                         arg.empty() ? "-" : arg.c_str(), pd, md, n, unsigned(first));
+        });
+    } else if (word == "lit") {
+        // Pixels allumés du dernier rendu (tampon arrière, avant présentation) : une
+        // image noire en plein écran ou en borne se voit ici.
+        push(S, 0, [=]() { pa->litProbeTag = arg.empty() ? std::string("-") : arg; });
     } else if (word == "layout") {
         push(S, 0, [=]() { note(); if (!setLayout(arg)) fail("unknown layout: " + arg); });
     } else if (word == "type") {
@@ -704,7 +802,9 @@ void expand(App& A, HeatWindow& S, const std::string& cmd) {
         });
     } else if (word == "resize" || word == "appsize") {
         float w = 0, h = 0;
-        std::sscanf(arg.c_str(), "%f %f", &w, &h);
+        char extra = 0;
+        if (std::sscanf(arg.c_str(), "%f %f %c", &w, &h, &extra) != 2 || !std::isfinite(w) || !std::isfinite(h)
+            || w > 16384 || h > 16384) w = h = 0;
         push(S, 0, [=]() {
             note();
             if (w <= 0 || h <= 0) return fail("expects W H: " + cmd);
@@ -716,9 +816,18 @@ void expand(App& A, HeatWindow& S, const std::string& cmd) {
     } else if (word == "noise") {
         push(S, 0, [=]() { note(); physicalNoise(*pa); });
     } else if (word == "dockwatch") {
+        if (arg != "on" && arg != "off") {
+            push(S, 0, [=]() { fail("dockwatch expects on or off"); });
+            return;
+        }
         push(S, 0, [=]() { note(); ps->dockWatch = arg != "off"; ps->dockLogged = HeatDockState{}; });
     } else if (word == "wait") {
-        push(S, std::max(0, std::atoi(arg.c_str())), []() {});
+        long n = 0;
+        if (!intArg(arg, 0, kMaxSteps, n)) {
+            push(S, 0, [=]() { fail("wait expects 0..3600: " + cmd); });
+            return;
+        }
+        push(S, int(n), []() {});
     } else if (word == "state") {
         push(S, 0, [=]() { logState(*pa, *ps, arg.empty() ? std::string("-") : arg); });
     } else if (word == "tip") {
@@ -732,6 +841,7 @@ void expand(App& A, HeatWindow& S, const std::string& cmd) {
     } else if (word == "shot") {
         push(S, 0, [=]() {
             note();
+            if (arg.empty()) return fail("shot expects a file prefix");
             // Même capture que --shot-window, à cette trame : la fenêtre rendue.
             pa->shotWinPrefix = arg;
             pa->shotWinFrom = 0;

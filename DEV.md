@@ -563,8 +563,18 @@ la même cellule), TT-RAM, ROM, cartouche ($FA0000 ou relogée), E/S ($FF8000). 
 4 Ko porte la date de chaque cellule par type et la date la plus récente de la page,
 ce qui laisse sauter les pages froides. **Horloge** : celle du faisceau
 (`Scheduler::liveNow`, cycles >> 9, environ une ligne) ; pas de décroissance stockée,
-l'intensité se calcule à l'affichage depuis l'âge ; une horloge qui recule (état
-chargé, retour arrière, reset) efface la carte. La **couche détail** (comptes, PC du
+l'intensité se calcule à l'affichage depuis l'âge. Reset, reconfiguration et **tout**
+chargement d'état (retour arrière compris, plus tôt ou plus tard) ouvrent une nouvelle
+époque et effacent la carte (`Cpu68k::heatNewEpoch`) ; une horloge qui recule aussi.
+**Exec** : la longueur d'une instruction vient du désassembleur appliqué à l'opcode
+EXÉCUTÉ (code réécrit après sa prélecture : l'opcode prélu remplace le mot en mémoire,
+rien n'est mis en cache) ; sur 68030 le cache des longueurs compare aussi les mots
+d'extension. Un mot ou un long désaligné du 68030 compte la cellule de son premier
+octet. Les **observations de l'hôte** ne sont pas des accès : l'observateur de TRAP et
+la capture de console de `--console-log`, `--dump-at` passent sous `Bus::HeatPause`
+(sondes, serveur et pointeur du bureau lisent par `peek`). Pendant qu'une instruction est
+garée par un blit (`Machine::rollFrameInInstruction_`), un accès de l'hôte est un maître
+hôte, pas une donnée du CPU (`Cpu68k::yieldToHost`). La **couche détail** (comptes, PC du
 dernier lecteur et du dernier écrivain, source du dernier maître) n'est allouée que
 sur demande : mode *Cumulative*, inspecteur ouvert, `--heatmap-top`.
 
@@ -574,9 +584,10 @@ du CPU (`cpuFastLimit` à 0, fenêtre ROM vide) : tout accès passe alors par
 aux chemins rapides. Les cycles vidéo et DMA gardent `mmuFastLimit`, jamais fermé ; le
 son DMA et les DMA disque se notent chez leur appelant. **Neutralité** : `neost-headless
 --arch-hash-every 10` sur 600 trames donne les mêmes 60 empreintes avec et sans
-`--heatmap`, EmuTOS 192 Ko (ST) et 256 Ko (STE), rejoué le 2026-11-30 ; sans
-watchpoint, mêmes empreintes et même débit (3 passes de 3 000 trames STE : 1,955 /
-1,961 / 1,967 s avant, 1,957 / 1,957 / 1,960 s après) qu'avant les plages typées.
+`--heatmap`, EmuTOS 192 Ko (ST) et 256 Ko (STE), TOS 1.04 (ST), TOS 2.06 (Mega STE),
+TOS 3.06 (TT), et mêmes sondes RAM sur Falcon (TOS 4.04), rejoué le 2026-11-30 après la
+chasse ; sans carte ni watchpoint, mêmes empreintes et même débit qu'avant elle (3 passes
+de 3 000 trames STE : 2,954 / 2,955 / 2,945 s avant, 2,921 / 2,934 / 2,955 s après).
 
 **Cycle de vie de la fenêtre** (`core/HeatSession.hpp`) : carte attachée tant que la
 fenêtre est réellement dessinée ; repliée, onglet caché, borne ou plein écran =
@@ -603,11 +614,21 @@ contextuel), et les boutons R / W / RW / Off de l'inspecteur, posent un
 **watchpoint de plage** du débogueur (`Cpu68k::setWatchRange`, liste `WatchRanges`
 du patch Moira, `extern/moira/NEOST_VENDOR.md`) : lecture, écriture ou les deux,
 taille quelconque, une comparaison d'intervalle par accès, arrêt après l'instruction
-comme les gardes d'un octet. Le flux d'instructions ne déclenche pas une plage (une
-donnée relative au PC, si). `hv::watchSpans` donne les intervalles CPU (deux quand la
-plage franchit la moitié de la cartouche relogée). La plage apparaît dans la liste
-du débogueur, qui accepte la même saisie que `--watch` (`core/WatchSpec.hpp` :
-`ADDR`, `LO-HI`, `LO-HI:r|w|rw`) et l'efface par sa croix.
+comme les gardes d'un octet. Le flux d'instructions ne déclenche pas une plage ; une
+donnée relative au PC, le mot lu en trop par MOVEM, une lecture MOVES en espace
+programme et la lecture d'un vecteur d'exception, si (`Moira::instrStreamRead`). Seuls
+les accès du **CPU** sont vus : le blitter et les DMA (disque, son, SCSI) ne déclenchent
+ni plage ni garde. Les adresses sont **normalisées** comme le Bus les décode
+(`Bus::normalizeAddress`, crochet `Moira::watchAddress`) : $FFFF8240 et $00FF8240 sont
+le même octet sur TT et Falcon, l'image ST du TT en $FF000000 la même RAM ; le message
+d'arrêt montre l'adresse réellement émise. Une plage qui reboucle ou sort de l'espace
+d'adressage (`FFFFF0-1000010` sur un bus de 24 bits, à cheval sur $FF000000 sur TT) est
+refusée, au GUI comme par `--watch` : la scinder. `hv::watchSpans` donne les
+intervalles CPU (deux quand la plage franchit la moitié de la cartouche relogée). La
+plage apparaît dans la liste du débogueur, qui accepte la même saisie que `--watch`
+(`core/WatchSpec.hpp` : `ADDR`, `LO-HI`, `LO-HI:r|w|rw`) et l'efface par sa croix.
+Débogueur arrêté (pause, pas, point d'arrêt, watchpoint) : la boucle du GUI valide
+l'instruction en attente de retraite (`heatFlush`), une seule fois.
 
 **Clavier.** Les autres fenêtres du débogueur ne retiennent une touche que pendant une
 saisie (`WantCaptureKeyboard`, consulté par `onKey`). La carte décide **par touche, dans
@@ -625,11 +646,17 @@ touches prises (`App::heatKeyQueue`) : jamais de double effet. Seule exception a
 la touche Ctrl de Ctrl+G part au ST à l'appui, avant qu'on sache qu'un G suivra. Souris
 capturée par le ST : tout au ST. L'émulation joystick au clavier se coupe aussi tant que
 le pointeur est sur la carte (elle lit les flèches par `glfwGetKey`, pas par `onKey`).
+Une **répétition** (touche tenue) appartient à qui a pris l'appui
+(`App::heatKeyPressOwned`) : une flèche tenue pour le ST ne déplace pas la sélection
+quand le pointeur entre dans la carte, une flèche prise par la carte n'agit plus hors
+d'elle et n'arrive jamais au ST.
 
 **Molette et trackpad.** Zoom continu `1,25^delta` autour du pointeur : les deltas
 fractionnaires d'un trackpad et leurs rafales inertielles zooment par petits pas,
 point sous le pointeur fixe. Le défilement **horizontal** fait un panoramique (48 px
-par cran), sans zoomer.
+par cran), sans zoomer. La vue mémoire accumule les fractions (`hv::wheelRows`). Une
+valeur non finie (NaN, infini) n'entre jamais dans la transformation (`zoomAt`,
+`centreOn`, `fit`, `makeAxis` l'ignorent ou repartent du cadrage).
 
 **Repères écrits.** `hv::axisLabels` place les étiquettes de l'axe des adresses :
 jamais coupées, jamais l'une sur l'autre (écart d'une ligne + 2 px), celle du repère
@@ -640,9 +667,13 @@ relève tout accès visible à un niveau lisible et éclaircit le fond
 
 **Headless.** `--heatmap FICHIER` (carte entière, même dessin que la fenêtre ; PNG si
 le nom finit par `.png`, sinon PPM), `--heatmap-mode recent|cumulative`,
-`--heatmap-fade N`, `--heatmap-top N` (les N plus sollicitées par type, même classement
-que l'inspecteur, `hv::hottest`). Le bouton *Export* de la fenêtre écrit la même image,
-en PNG par défaut (`heatreport::writeHeatImage`). L'encodeur PNG est dans le cœur
+`--heatmap-fade N` (ces deux-là exigent `--heatmap`), `--heatmap-top N` (les N plus
+sollicitées par type, même classement que l'inspecteur, `hv::hottest`) ; refusés avec
+`--save-state-test` et `--rewind-test`, qui sortent avant la boucle qui écrit la carte.
+Le bouton *Export* de la fenêtre écrit la même image, en PNG par défaut
+(`heatreport::writeHeatImage`) : `.png` ou `.ppm`, « .png » ajouté à un nom sans
+extension, toute autre extension refusée (`hv::exportType`) ; un fichier existant n'est
+écrasé qu'après un second clic (*Overwrite*). L'encodeur PNG est dans le cœur
 (`util/Png`, deflate à codes de Huffman fixes et LZ77, repli sur des blocs stockés,
 sans dépendance) ; le selftest le relit par le décodeur stb_image du dépôt.
 
@@ -656,15 +687,22 @@ horizontale, rafale inertielle (`burst`) ; clic, double-clic, glisser, Maj + gli
 entrée de menu et de sous-menu ; touches avec modificateurs (`primary` = Cmd sur macOS)
 et disposition simulée (`layout qwerty|azerty|azerty-pc`) ; saisie ; ancrage (`dock`),
 taille (`resize`, `appsize`) ; `state`, `tip` (dernière infobulle), `dockwatch`, `dump`,
-`shot`. Les gestes passent par les rappels GLFW d'ImGui et par `onKey`/`onMouseButton`,
+`shot` ; `keydown`/`keyup`/`keyrep` (touche tenue, répétitions de l'OS), `stmargin`
+(marge de l'écran ST, hors de l'image), `gl` (profondeur des piles de matrices GL et
+erreurs en attente), `lit` (pixels allumés de l'image rendue). Tout argument invalide est
+un « script FAILED », jamais un geste par défaut ; répétitions bornées à 3 600 étapes.
+Les gestes passent par les rappels GLFW d'ImGui et par `onKey`/`onMouseButton`,
 comme une vraie souris. **Run piloté = entrées physiques coupées** : rappels GLFW de
 l'OS vidés, pointeur « entré » une fois pour toutes, lectures directes de l'hôte
-(`hostCursorPos`, `hostButtonDown`, focus) rendues injectées, capture de la souris sans
-prise du vrai pointeur, presse-papiers en mémoire, disposition QWERTY simulée par défaut.
+(`hostCursorPos`, `hostButtonDown`, `hostKeyDown`, focus) rendues injectées, manettes et
+émulation joystick au clavier coupées, capture de la souris (plein écran compris) sans
+prise du vrai pointeur, presse-papiers en mémoire, disposition QWERTY simulée par défaut,
+`neost.cfg` et `imgui.ini` gelés même sans `--run-frames`.
 La commande `noise` appelle les rappels installés comme l'OS : rien ne bouge
 (`NEOST_HEAT_PHYSICAL=1` les laisse en place : le pointeur saute, une touche part au ST,
-C efface la carte). `tools/run_heatmap_gestures.py` joue 108 vérifications (hors palier :
-vraie fenêtre, temps réel ~30 s) — cinq runs de suite verts, même suite d'ancrages.
+C efface la carte). `tools/run_heatmap_gestures.py` joue 118 vérifications (hors palier :
+vraie fenêtre, plein écran un instant, temps réel ~45 s) — trois runs de suite verts le
+2026-11-30, même suite d'ancrages.
 
 **Coûts mesurés** (Apple M1, 2026-11-29, `NEOST_HEATVIEW_BENCH=1
 NEOST_HEATVIEW_ROM=roms/etos256us.img ./build/neost-selftest`) :
@@ -677,11 +715,22 @@ NEOST_HEATVIEW_ROM=roms/etos256us.img ./build/neost-selftest`) :
 - inspecteur : 0,2 ms par pas de 32 pages (comptes aléatoires), 3,0 ms au pire ;
 - fenêtre de 1 180 × 760 sur Retina, STE : 1,75 ms par trame au cadrage en pixels
   logiques, 2,45 ms au framebuffer (×2) ; zoomé à 2 px par cellule, 1,2 ms dans les
-  deux cas (commande `stats` du harnais, `hidpi 0|1`).
+  deux cas (commande `stats` du harnais, `hidpi 0|1`) ;
+- mémoire résidente, TT avec 16 Mo de TT-RAM, TOS 3.06 UK, 1 500 trames (le TOS teste
+  toute la TT-RAM : 5 252 pages de 4 Ko touchées), `/usr/bin/time -l` le 2026-11-30 :
+  55 Mo sans carte, 325 Mo avec la carte seule (`--heatmap`), 658 Mo avec la couche
+  détail (`--heatmap-top`, mode *Cumulative* ou inspecteur ouvert).
 
 **Pièges rencontrés.** Le bouton central accrochait la souris au ST même au-dessus d'une
 fenêtre du débogueur, donc à chaque panoramique de la carte : il ne bascule plus la
-capture qu'au-dessus de l'écran ST ou hors des fenêtres. Carte détachée de son nœud
+capture qu'au-dessus de la fenêtre de l'écran ST — marges et ligne d'aide comprises
+(`App::stWindowHovered`), pas seulement l'image — ou hors des fenêtres. La lueur se
+fermait par `DrawCallback_ResetRenderState`, qui dans le moteur OpenGL2 d'ImGui rappelle
+`SetupRenderState` et EMPILE projection et vue à chaque trame : piles pleines
+(GL_STACK_OVERFLOW), plein écran et borne noirs pour la session. Elle se ferme par un
+rappel qui ne rétablit que le mélange, et `GlScreen::blitTexFullscreen` pose lui-même les
+matrices identité qu'il suppose (copie, sans les piles) ; le harnais vérifie les piles
+(`gl`) et le plein écran (`lit`). Carte détachée de son nœud
 « bas » (seule fenêtre ouverte du nœud) : ImGui fusionne le nœud vide, et le débogueur
 qui y était promis s'ouvrait EN GRAND en onglet par-dessus l'écran ST (« Show in
 disassembly ») ; `keepOffStScreen` (DockLayout.cpp) recrée le nœud sous l'écran.

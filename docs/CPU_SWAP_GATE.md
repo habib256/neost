@@ -104,7 +104,8 @@ Aucun changement du cœur vendorisé ; ajout limité à l’adaptateur `latchDb`
 | `illegalOpcodeHook` | instruction illégale déléguée (GEMDOS HD) |
 | `didHaltCPU` | double faute → halt |
 | `willInterrupt`, `iackSyncBefore`, `iackSyncAfter`, `readIrqVector` | IACK : synchro E-clock, vecteur MFP/SCC |
-| `didReachWatchpoint` | débogueur (gardes d'un octet et plages typées : lit `debugger.watchRanges.hit`, patch NeoST) |
+| `didReachWatchpoint` | débogueur (gardes d'un octet et plages typées : lit `debugger.watchRanges.hit` et `debugger.watchRanges.hitAccess`, patch NeoST) |
+| `watchAddress` | débogueur : adresse normalisée comme le Bus la décode (`Bus::normalizeAddress`), patch NeoST |
 
 ### Membres internes touchés
 
@@ -117,9 +118,10 @@ TT0/1, MMUSR, ATC), `fpu` (registres, FPCR/FPSR/FPIAR, environnement), `restart`
 (reprise d'instruction après bus error) et `dataCycle` (cycle de donnée complété par
 le gestionnaire, format v70). Un champ d'état ajouté par l'amont à l'un d'eux entre
 dans `serialize030`, avec une nouvelle version de format.
-La carte de chaleur lit aussi `getFC()` et le drapeau `pcRelData` (patch NeoST) pour
-séparer le flux d'instructions des lectures de données ; ni l'un ni l'autre n'entre
-dans l'état.
+La carte de chaleur et les plages surveillées lisent `instrStreamRead()` (patch NeoST :
+`getFC()`, `fcSource` et le drapeau `pcRelData`) pour séparer le flux d'instructions des
+lectures de données ; rien de cela n'entre dans l'état. La carte mesure la longueur d'une
+instruction par `disassemble`, à travers `read16Dasm` (opcode exécuté substitué).
 
 ### Instruction garée (coroutine de `runFrame`)
 
@@ -161,5 +163,7 @@ Détail et preuves → `extern/moira/NEOST_VENDOR.md`. Origine des adaptations �
 | 2026-11-29 | drapeau `pcRelData` : lecture de donnée relative au PC (`readM`), pour la carte de chaleur |
 | 2026-11-30 | watchpoints de plage typés : `Debugger::watchRanges`, `watchpointMatches(addr, S, access)`, type passé par les cinq sites du chemin de données |
 | 2026-11-30 | MC68030 : adresse LOGIQUE du cycle fautif dans la trame de faute de donnée (`completeBusError`, branche 030) — à reporter en amont |
+| 2026-11-30 | `pcRelData` aussi sur le mot lu en trop par MOVEM (68000) en mode relatif au PC |
+| 2026-11-30 | délégué `watchAddress` (comparaison des watchpoints sur adresse normalisée) ; `instrStreamRead()` : MOVES en espace programme = donnée ; doc de `WatchAccess::FETCH` corrigée |
 
 Le moyen le plus sûr : un `diff` de `extern/moira/Moira` contre le pin officiel, en mode 68000.

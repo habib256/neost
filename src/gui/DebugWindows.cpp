@@ -15,6 +15,7 @@
 
 #include "imgui.h"
 
+#include "core/HeatMapView.hpp"
 #include "core/WatchSpec.hpp"
 #include "core/BitmapView.hpp"
 #include "core/Machine.hpp"
@@ -76,8 +77,11 @@ void drawHexViewer(App& A, Bus& bus) {
         ImGui::TextDisabled("marked $%0*X", digits, A.hexMark);
     }
     // Molette sur la fenêtre : trois lignes par cran.
+    // Les petits deltas d'un trackpad s'accumulent : tronqués un à un, ils ne
+    // faisaient jamais bouger la vue (hv::wheelRows).
+    static float wheelRest = 0.0f;
     if (ImGui::IsWindowHovered(ImGuiHoveredFlags_ChildWindows) && ImGui::GetIO().MouseWheel != 0.0f) {
-        const int64_t d = -int64_t(ImGui::GetIO().MouseWheel * 3.0f) * int64_t(kRowBytes);
+        const int64_t d = -neost::heatview::wheelRows(ImGui::GetIO().MouseWheel * 3.0f, wheelRest) * int64_t(kRowBytes);
         base = uint32_t(std::clamp<int64_t>(int64_t(base) + d, 0, int64_t(mask)));
     }
     // Borne haute : la dernière ligne ne déborde pas de l'espace d'adresses.
@@ -283,17 +287,12 @@ void drawJoystickWindow(App& A, GLFWwindow* win, uint8_t lastJoy0, uint8_t lastJ
 // Guards de Moira) ; ici on ne fait qu'AFFICHER/piloter. Le gel effectif de
 // l'émulation (A.dbgPaused) et le pas-à-pas trame (A.dbgStepFrame) sont traités
 // dans la boucle principale. Les registres/mémoire ont déjà leurs propres fenêtres.
-// Adresse hexadécimale saisie → valeur 32 bits. Plus de 8 chiffres est REFUSÉ : strtoul
-// les lisait sur 64 bits puis la conversion en uint32_t tronquait en silence, et le point
-// d'arrêt tombait sur une autre adresse que celle tapée.
+// Adresse hexadécimale saisie → valeur 32 bits. Analyse STRICTE (watchspec::parseHex) :
+// toute la saisie doit être hexadécimale, 8 chiffres au plus. strtoul lisait le préfixe
+// hexadécimal d'un mot (`fade1` → $FADE1, `start` → $0) et plus de 8 chiffres sur 64
+// bits, tronqués en silence : le point d'arrêt tombait ailleurs que là où on l'avait tapé.
 static bool parseBpAddr(const char* txt, uint32_t& out) {
-    while (*txt == ' ') ++txt;
-    if (*txt == '$') ++txt;
-    std::size_t n = 0;
-    while (txt[n] && txt[n] != ' ') ++n;
-    if (n == 0 || n > 8) return false;
-    out = (uint32_t)std::strtoul(txt, nullptr, 16);
-    return true;
+    return neost::watchspec::parseHex(txt, out);
 }
 
 void drawDebugger(App& A, Machine& machine) {
@@ -392,7 +391,7 @@ void drawDebugger(App& A, Machine& machine) {
     ImGui::SameLine();
     if (ImGui::Button("Clear all")) cpu.clearAllBreakpoints();
     if (addrTooLong == 1)
-        ImGui::TextColored(ImVec4(1.0f, 0.5f, 0.4f, 1.0f), "Address too long: 8 hex digits at most.");
+        ImGui::TextColored(ImVec4(1.0f, 0.5f, 0.4f, 1.0f), "Expected a hex address (8 digits at most).");
 
     if (ImGui::BeginChild("##bplist", ImVec2(0, 120), true)) {
         for (int i = 0; i < cpu.breakpointCount(); ++i) {
@@ -429,15 +428,18 @@ void drawDebugger(App& A, Machine& machine) {
         neost::watchspec::Spec s;
         addrTooLong = neost::watchspec::parse(wpBuf, s) ? 0 : 2;
         if (!addrTooLong) {
-            if (s.range) cpu.setWatchRange(s.lo, s.hi, s.kind);
-            else cpu.setWatchpoint(s.lo);
-            wpBuf[0] = '\0';
+            // Plage qui reboucle ou sort de l'espace d'adressage : refusée, comme --watch.
+            if (s.range && !cpu.setWatchRange(s.lo, s.hi, s.kind)) addrTooLong = 3;
+            else if (!s.range) cpu.setWatchpoint(s.lo);
+            if (!addrTooLong) wpBuf[0] = '\0';
         }
     }
     ImGui::SameLine();
     if (ImGui::Button("Clear all##wp")) cpu.clearAllWatchpoints();
     if (addrTooLong == 2)
         ImGui::TextColored(ImVec4(1.0f, 0.5f, 0.4f, 1.0f), "Expected addr, lo-hi or lo-hi:r|w|rw (8 hex digits at most).");
+    if (addrTooLong == 3)
+        ImGui::TextColored(ImVec4(1.0f, 0.5f, 0.4f, 1.0f), "This range wraps around the machine's address space: split it.");
     if (ImGui::BeginChild("##wplist", ImVec2(0, 80), true)) {
         for (int i = 0; i < cpu.watchpointCount(); ++i) {
             uint32_t a = 0;
@@ -455,8 +457,9 @@ void drawDebugger(App& A, Machine& machine) {
             ImGui::PushID(5000 + i);
             if (ImGui::SmallButton(ICON_FA_TIMES "##wrdel")) { cpu.clearWatchRange(lo, hi); ImGui::PopID(); break; }
             ImGui::SameLine();
-            ImGui::Text("$%06X-$%06X %-2s (%u bytes)%s", lo, hi, neost::watchspec::kindText(kind), hi - lo + 1,
-                        symLabel(lo).c_str());
+            // Taille sur 64 bits : 0-FFFFFFFF ferait 2³² octets, « 0 » sur 32 bits.
+            ImGui::Text("$%06X-$%06X %-2s (%llu bytes)%s", lo, hi, neost::watchspec::kindText(kind),
+                        static_cast<unsigned long long>(uint64_t(hi) - lo + 1), symLabel(lo).c_str());
             ImGui::PopID();
         }
     }
@@ -482,7 +485,9 @@ void drawDebugger(App& A, Machine& machine) {
     if (ImGui::InputTextWithHint("##dasmgoto", "show code at (hex/symbol)", viewBuf, sizeof viewBuf,
                                  ImGuiInputTextFlags_EnterReturnsTrue) && viewBuf[0]) {
         uint32_t a = 0;
-        if (parseBpAddr(viewBuf, a) || A.symbols.lookup(viewBuf, a)) {
+        // Symbole chargé d'abord, puis hexadécimal strict (watchspec::parseAddressOrSymbol).
+        if (neost::watchspec::parseAddressOrSymbol(
+                viewBuf, [&](const std::string& n, uint32_t& o) { return A.symbols.lookup(n, o); }, a)) {
             A.dbgFollowPc = false;
             A.dbgViewAddr = a & machine.bus.addressMask() & ~1u;
             viewBuf[0] = '\0';
