@@ -4478,6 +4478,114 @@ static void testConfigWriteCreatesDir() {
 }
 
 // -----------------------------------------------------------------------------
+//  68030 : cycle de donnée fautif complété par le gestionnaire (DataCycle de Moira,
+//  MC68030UM § 8.2.1-8.2.2). Le gestionnaire efface DF et remplit le tampon d'entrée :
+//  le RTE ne rejoue pas le cycle. Gardes de la chasse du 2026-11-30 : l'état sauvegardé
+//  entre la faute et le RTE se recharge sans bus error de plus (format v70), et sous
+//  PMMU la trame empile l'adresse LOGIQUE de la faute.
+// -----------------------------------------------------------------------------
+static void testDataCycle030() {
+    std::printf("68030 — cycle de donnée fautif complété (DataCycle)\n");
+    auto rom = [](const std::vector<uint16_t>& main_, const std::vector<uint16_t>& handler,
+                  const std::vector<uint16_t>& data = {}) {
+        std::vector<uint8_t> d(512 * 1024, 0xFF);
+        auto put = [&](std::size_t o, const std::vector<uint16_t>& ws) {
+            for (uint16_t w : ws) { d[o++] = uint8_t(w >> 8); d[o++] = uint8_t(w); }
+        };
+        put(0, {0x602E, 0x0306, 0x00E0, 0x0030, 0x00E0, 0x0000});
+        put(0x30, main_); put(0x200, handler); put(0x300, data);
+        return d;
+    };
+    auto boot = [](Machine& m, const std::vector<uint8_t>& r) {
+        m.bus.rom = r; m.bus.romBase = 0xE00000;
+        m.freezeHostClocks();
+        m.reset();
+    };
+    // Gestionnaire : compte (D5), efface DF, pose $CAFEBABE dans le tampon d'entrée, RTE.
+    const std::vector<uint16_t> handler = {
+        0x5285,                                 // ADDQ.L #1,D5
+        0x23EF, 0x0010, 0x0000, 0x0908,         // MOVE.L $10(A7),$908 (adresse de faute)
+        0x0C85, 0x0000, 0x0010,                 // CMPI.L #16,D5
+        0x6E00, 0x0012,                         // BGT.W (arrêt)
+        0x026F, 0xFEFF, 0x000A,                 // ANDI.W #$FEFF,10(A7) : DF := 0
+        0x2F7C, 0xCAFE, 0xBABE, 0x002C,         // MOVE.L #$CAFEBABE,$2C(A7)
+        0x4E73,                                 // RTE
+        0x60FE,
+    };
+    for (int write = 0; write < 2; ++write) {
+        std::vector<uint16_t> main_ = {
+            0x2E7C, 0x001F, 0xF000,             // MOVEA.L #$1FF000,A7
+            0x23FC, 0x00E0, 0x0200, 0x0000, 0x0008,   // MOVE.L #$E00200,$8
+            0x7A00,                             // MOVEQ #0,D5
+            0x243C, 0x1111, 0x1111,             // MOVE.L #$11111111,D2
+        };
+        if (write) main_.insert(main_.end(), {0x23C2, 0x0100, 0x0800});   // MOVE.L D2,$01000800
+        else       main_.insert(main_.end(), {0x2439, 0x0100, 0x0800});   // MOVE.L $01000800,D2
+        main_.insert(main_.end(), {0x23C2, 0x0000, 0x0900, 0x23C5, 0x0000, 0x0904, 0x60FE});
+        const auto r = rom(main_, handler);
+        const char* kind = write ? "écriture" : "lecture";
+        char what[160];
+        Machine ref(2u << 20, CpuCore::Moira, MachineType::Tt);
+        boot(ref, r);
+        ref.cpu.run(4000);
+        const uint32_t d2 = ref.bus.read32(0x900), berr = ref.bus.read32(0x904);
+        std::snprintf(what, sizeof what, "%s fautive : une seule bus error, cycle complété", kind);
+        checkBool(what, berr == 1 && d2 == (write ? 0x11111111u : 0xCAFEBABEu), true);
+        // Arrêt sur la première instruction du gestionnaire, sauvegarde, reprises.
+        Machine m(2u << 20, CpuCore::Moira, MachineType::Tt);
+        boot(m, r);
+        m.cpu.setBreakpoint(0xE00200);
+        for (int i = 0; i < 8 && !m.cpu.breakpointHit(); ++i) m.cpu.run(200);
+        m.cpu.clearAllBreakpoints();
+        m.cpu.clearBreakpointHit();
+        std::vector<uint8_t> st;
+        checkBool("état pris entre la faute et le RTE", m.saveState(st), true);
+        auto same = [&](Machine& x) { return x.bus.read32(0x900) == d2 && x.bus.read32(0x904) == berr; };
+        m.hardReset();
+        checkBool("rechargé après un reset", m.loadState(st.data(), st.size()), true);
+        m.cpu.run(4000);
+        std::snprintf(what, sizeof what, "%s : rechargé après reset, même issue", kind);
+        checkBool(what, same(m), true);
+        m.bus.write32(0x900, 0); m.bus.write32(0x904, 0);
+        checkBool("rechargé dans la machine vivante (retour arrière)", m.loadState(st.data(), st.size()), true);
+        m.cpu.run(4000);
+        std::snprintf(what, sizeof what, "%s : retour arrière, même issue", kind);
+        checkBool(what, same(m), true);
+        Machine fresh(2u << 20, CpuCore::Moira, MachineType::Tt);
+        boot(fresh, r);
+        checkBool("rechargé dans une machine neuve", fresh.loadState(st.data(), st.size()), true);
+        fresh.cpu.run(4000);
+        std::snprintf(what, sizeof what, "%s : machine neuve, même issue", kind);
+        checkBool(what, same(fresh), true);
+    }
+    // Sous PMMU : $1xxxxxxx traduit vers $0xxxxxxx ; la lecture de $11000800 faute sur
+    // $01000800 (TT-RAM absente). La trame empile l'adresse LOGIQUE, et la complétion
+    // par DF effacé a lieu (une seule bus error).
+    {
+        const std::vector<uint16_t> main_ = {
+            0x2E7C, 0x001F, 0xF000,                 // MOVEA.L #$1FF000,A7
+            0x23FC, 0x00E0, 0x0200, 0x0000, 0x0008, // MOVE.L #$E00200,$8
+            0x23FC, 0x0000, 0x0001, 0x0000, 0x0700, // $700 : page identité
+            0x23FC, 0x0000, 0x0001, 0x0000, 0x0704, // $704 : $1xxxxxxx -> $0xxxxxxx
+            0xF039, 0x4C00, 0x00E0, 0x0300,         // PMOVE $E00300,CRP
+            0xF039, 0x4000, 0x00E0, 0x0308,         // PMOVE $E00308,TC
+            0x7A00,                                 // MOVEQ #0,D5
+            0x243C, 0x1111, 0x1111,                 // MOVE.L #$11111111,D2
+            0x2439, 0x1100, 0x0800,                 // MOVE.L $11000800,D2
+            0x23C2, 0x0000, 0x0900,                 // MOVE.L D2,$900
+            0x23C5, 0x0000, 0x0904,                 // MOVE.L D5,$904
+            0x60FE,
+        };
+        Machine tt(2u << 20, CpuCore::Moira, MachineType::Tt);
+        boot(tt, rom(main_, handler, {0x8000, 0x0002, 0x0000, 0x0700, 0x80F0, 0x4445}));
+        tt.cpu.run(20000);
+        checkHex("PMMU : adresse de faute empilée = adresse logique", tt.bus.read32(0x908), 0x11000800u);
+        checkInt("PMMU : DF effacé complète le cycle (une bus error)", long(tt.bus.read32(0x904)), 1);
+        checkHex("PMMU : la lecture rend le tampon d'entrée", tt.bus.read32(0x900), 0xCAFEBABEu);
+    }
+}
+
+// -----------------------------------------------------------------------------
 //  A33 — DEUX CPU vivants dans le même processus.
 //
 //  `Cpu68k` jetait sur une seconde instance :
@@ -5417,6 +5525,7 @@ int main() {
     testNavRepeat();
     testMmioTable();
     testTwoCpus();
+    testDataCycle030();
     testJoyScript();
     testWindowsPaths();
     testPosixPaths();

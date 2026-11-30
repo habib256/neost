@@ -29,9 +29,48 @@ APRÈS les transferts ([D] fx68k @ 0602ee46) : `readAhead` exclut `Core::C68000`
 ce qui laisse le 68000 identique à l'import 0.7.0 et applique la forme amont
 aux autres cœurs.
 
-Contrôle : `--arch-hash-every 10` identique avant/après sur ST (EmuTOS 192,
-TOS 1.04), STE (EmuTOS 256), Mega STE (TOS 2.06) et TT (TOS 3.06), sondes RAM
-identiques sur Falcon (TOS 4.04) ; porte `tools/cpu_swap_gate.py` rejouée.
+Contrôle : `--state-hash-every` (état complet, internes du 68030 compris)
+identique avant/après sur TT (TOS 3.06 UK et DE, 5 000 trames), ST (EmuTOS 192,
+TOS 1.04), STE (EmuTOS 256) et Mega STE (TOS 2.06), sondes RAM identiques sur
+Falcon (TOS 4.04) ; porte `tools/cpu_swap_gate.py` rejouée. `--arch-hash-every`
+ne suffit pas sur 68030 : il ne contient ni caches, ni PMMU, ni `restart`, ni
+`dataCycle`.
+
+Suites de la mise à jour (chasse du 2026-11-30) :
+
+- **`dataCycle` sauvegardé (format v70).** Le nouvel état amont `DataCycle`
+  n'entrait pas dans l'état : une sauvegarde prise entre la bus error et le RTE
+  du gestionnaire se rechargeait avec une bus error de plus. `serialize030`
+  (`src/core/Cpu68k.cpp`) le sérialise ; un état v69 est refusé comme toute autre
+  version. Garde : `neost-selftest`, « 68030 — cycle de donnée fautif complété »
+  (lecture et écriture, rechargé après reset, dans la machine vivante, dans une
+  machine neuve).
+- **Adresse de faute logique sur 68030** (`MoiraDataflow_cpp.h`,
+  `completeBusError`, branche 030) — patch NeoST, **à reporter en amont**. La
+  branche 030 laissait dans la trame l'adresse que l'hôte passe à `BusError(addr)`,
+  physique ; `completesDataCycle` compare l'adresse logique de l'accès : sous
+  traduction PMMU, la complétion par DF effacé n'avait jamais lieu (17 bus errors
+  au lieu d'une) et la trame empilait $01000800 pour un accès à $11000800. La
+  trame porte désormais l'adresse logique, décalage du cycle fautif compris (les
+  bits bas, qu'une page de 256 octets au moins ne traduit pas). [B] Motorola,
+  MC68030 User's Manual, 3e éd. (1990), § 8.2.2 p. 8-30 (`extern/datasheets`,
+  sha256 `ec2a2e6c…f08d185d`) : le gestionnaire écrit la donnée « to the location
+  indicated by the data fault address in the address space defined by the SSW ».
+  Effet mesuré sans PMMU : seul l'octet de poids fort d'une adresse de faute
+  empilée change quand le TOS sonde une E/S par son adresse haute ($FFFFFA40 au
+  lieu de $00FFFA40 sur TT, $FFFF8E09 au lieu de $00FF8E09 sur Falcon) ; aucun
+  gestionnaire ne la relit (registres, écran et état identiques ensuite). Garde :
+  `neost-selftest`, cas PMMU du même test. L'amont au pin fixe l'ancien contrat
+  dans un cas de ses tests unitaires (`Tests/Unit/MmuExecTests.cpp`, « The 68030
+  frame keeps the address the host has signaled ») : `tools/run_moira_runner.sh`
+  y attend l'adresse logique pour la copie vendorisée, et le dit.
+- **À signaler à l'amont, non corrigé ici.** `dataCycle` n'a qu'une case : une
+  faute de donnée DANS le gestionnaire d'une autre écrase la première, dont la
+  complétion est perdue (reproduction : une faute imbriquée, le gestionnaire
+  interne efface DF puis RTE, l'externe aussi). Soupçons notés : CAS/CAS2/TAS avec
+  DF effacé (MC68030UM § 8.2.2 : l'instruction ENTIÈRE est alors réputée faite,
+  Moira ne complète que le cycle) ; trame recopiée sur une autre pile avant le RTE
+  (`frameBase == dataCycle.frameSp` échoue). Suivi : `TODO.md` § 9.
 
 | Domaine | Traitement pour NeoST |
 |---|---|
@@ -39,7 +78,7 @@ identiques sur Falcon (TOS 4.04) ; porte `tools/cpu_swap_gate.py` rejouée.
 | Horloge et arbitrage | Délégués avant/après chaque cycle physique du 68000, verrou TAS, position des accès longs, broches et acquittement d'interruption datés. |
 | STOP, exceptions et débogage | Échantillon IPL différé en option, délai après STOP, observation des fautes, halt au reset, délégué des opcodes GEMDOS, watchpoints sur adresse de bus. |
 | Prélecture et accès | Examiner les verdicts du banc fx68k et les tests SR/CCR pour le mot réellement chargé en IRD. La file amont comporte désormais EDB ; la valeur architecturale du PC passe par les accesseurs amont. |
-| État machine | Format v69 pour les registres et la file du 68000 par champ. Les options de processus se réappliquent au chargement. Le format v68 exige le binaire précédent. |
+| État machine | Format v70 : registres et file du 68000 par champ (v69), cycle de donnée fautif du 68030 (`dataCycle`, v70). Les options de processus se réappliquent au chargement. Un état d'une autre version est refusé à l'en-tête (message « unsupported format ») : il exige le binaire qui l'a écrit. |
 
 Les sections datées qui suivent décrivent la provenance des adaptations et le
 pin de départ de la **première** vendorisation. Le plan de vérification du

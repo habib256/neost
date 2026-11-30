@@ -29,6 +29,13 @@ internes :
 | `machine` | archive du save-state, **sans** l'en-tête (version de format) **ni** la section `Cpu68k::serialize` | un accès bus, sa date ou sa valeur |
 | `cpu` | `Cpu68k::archState()` : D0-D7, A0-A7, USP, SSP, PC, SR, IRC, IRD, horloge **bus**, halt, stop | le cœur lui-même |
 
+⚠ **Limite : la porte ne voit pas les internes du 68030.** Sur TT et Falcon, caches,
+PMMU, 68882, `restart` et `dataCycle` sont dans la section CPU exclue de `machine` et
+absents de `archState()`. Un import qui les touche se vérifie par
+`--state-hash-every` (état complet) avant/après, et par la reprise d'un état pris au
+milieu d'un gestionnaire de bus error (`neost-selftest`, « 68030 — cycle de donnée
+fautif complété »).
+
 ```sh
 # 1. Sur la base immédiate du portage, avec l'ancien cœur et le palier full vert :
 python3 tools/cpu_swap_gate.py --record /chemin/gate.json      # toutes les suites
@@ -105,6 +112,11 @@ Aucun changement du cœur vendorisé ; ajout limité à l’adaptateur `latchDb`
 `iplDeferred`, `stopGraceUntil`, `fcl`, `readBuffer`, `flags` ; méthodes `pollIpl`,
 `irqDeliverable`, `faultOrHalt`. Ils servent au save-state et à la prise d'IPL : un
 renommage dans l'amont se reporte ici, une disparition demande un équivalent.
+Sur 68030 (`serialize030`) : `budget`, `iCache`, `dCache`, `mmu.mmu030` (CRP, SRP, TC,
+TT0/1, MMUSR, ATC), `fpu` (registres, FPCR/FPSR/FPIAR, environnement), `restart`
+(reprise d'instruction après bus error) et `dataCycle` (cycle de donnée complété par
+le gestionnaire, format v70). Un champ d'état ajouté par l'amont à l'un d'eux entre
+dans `serialize030`, avec une nouvelle version de format.
 La carte de chaleur lit aussi `getFC()` et le drapeau `pcRelData` (patch NeoST) pour
 séparer le flux d'instructions des lectures de données ; ni l'un ni l'autre n'entre
 dans l'état.
@@ -148,5 +160,6 @@ Détail et preuves → `extern/moira/NEOST_VENDOR.md`. Origine des adaptations �
 | 2026-11-28 | MC68030 : invalidation D-cache sur une écriture partielle avec write allocation |
 | 2026-11-29 | drapeau `pcRelData` : lecture de donnée relative au PC (`readM`), pour la carte de chaleur |
 | 2026-11-30 | watchpoints de plage typés : `Debugger::watchRanges`, `watchpointMatches(addr, S, access)`, type passé par les cinq sites du chemin de données |
+| 2026-11-30 | MC68030 : adresse LOGIQUE du cycle fautif dans la trame de faute de donnée (`completeBusError`, branche 030) — à reporter en amont |
 
 Le moyen le plus sûr : un `diff` de `extern/moira/Moira` contre le pin officiel, en mode 68000.
