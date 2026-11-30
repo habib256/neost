@@ -418,7 +418,15 @@ constexpr int kTimingGraceFrames = 120;
 // dans le `.wd1772` voisin de la copie. Sans dossier de sauvegardes, l'original est
 // monté et la recopie vers le fichier hôte coupée.
 // Le dossier de NeoST dans les sauvegardes de RetroArch (vide sans dossier de sauvegardes).
-fs::path neostSaveDir() { return g_saveDir.empty() ? fs::path() : fs::path(g_saveDir) / "neost"; }
+// Forme normale : resolveForeignDisk rend lexically_normal, et le FDC compare ce
+// chemin au montage en cours CHAÎNE contre chaîne. Un dossier tel que le frontend
+// le donne (« D:/x/saves » sous Windows, mêlé ensuite de « \ » ; « …/saves/. »)
+// faisait de chaque reprise d'état un remontage du disque, sous un autre nom que
+// celui de la liste — index du disque et état suivant changés (CI libretro-windows,
+// state_audio_phase et disk_control_state).
+fs::path neostSaveDir() {
+    return g_saveDir.empty() ? fs::path() : (fs::path(g_saveDir) / "neost").lexically_normal();
+}
 
 bool insideSaveDir(const std::string& path) {
     if (g_saveDir.empty()) return false;

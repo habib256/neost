@@ -1,5 +1,18 @@
 # Changelog — NeoST
 
+## 2026-11-30 — libretro : reprise d'état sous Windows
+
+- Le job `libretro-windows` échouait depuis `929c7675` sur `state_audio_phase` et
+  `disk_control_state`. Cause : le dossier des sauvegardes arrive du frontend en
+  `D:/…/saves`, le cœur y ajoutait `\neost\disks\…`, et `resolveForeignDisk` rendait
+  à la reprise la forme normale `D:\…`. Le FDC compare les chemins chaîne contre
+  chaîne : chaque chargement d'état remontait la disquette, et la liste du frontend
+  gagnait une entrée, d'où un autre index dans l'état suivant. Le journal de CI montre
+  le remontage ; reproduit sous macOS avec un dossier `…/saves/.`.
+- `neostSaveDir()` rend désormais la forme normale. Le banc nomme ce qui diffère
+  entre deux états (NSTM, tiroir, fraction d'échantillon) et gagne
+  `state_save_dir_form`, qui garde la régression sur tous les hôtes (42/42).
+
 ## 2026-11-30 — Cartouche STE relogée : un seul décodage du port
 
 - Bit « gamecart » posé (`$FF9000`), une lecture de l'hôte à `$FA0000-$FBFFFF`
