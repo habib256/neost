@@ -824,6 +824,11 @@ public:
         serializeRegisters(ar, restart.fault);
         ar(restart.preSr); ar(restart.pc); ar(restart.frameSp); ar(restart.frameSr);
         ar(restart.framePC); ar(restart.entrySsp); ar(restart.entryUsp);
+        // v70 : cycle de donnée fautif que le gestionnaire peut compléter (DataCycle de
+        // Moira, MC68030UM § 8.2.1). Sans lui, un état pris entre la faute et le RTE
+        // rejouait le cycle au lieu de le compléter : une bus error de trop.
+        ar(dataCycle.stacked); ar(dataCycle.completed); ar(dataCycle.frameSp);
+        ar(dataCycle.pc); ar(dataCycle.addr); ar(dataCycle.ssw); ar(dataCycle.data);
     }
 
     void serializeState(StateArchive& ar) {

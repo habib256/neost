@@ -7,7 +7,15 @@
   68030 (`completesDataCycle`), fusion depuis vAmiga.
 - Un conflit, dans le MOVEM long : le 68000 garde la lecture excédentaire après
   les transferts. Détail → `extern/moira/NEOST_VENDOR.md`.
-- Empreintes identiques avant/après sur ST, STE, Mega STE, TT et Falcon.
+- Empreintes de l'état complet (`--state-hash-every`) identiques avant/après sur
+  ST, STE, Mega STE et TT, sondes RAM identiques sur Falcon.
+- Chasse sur la mise à jour : le cycle de donnée fautif du 68030 entre dans les
+  sauvegardes (format v70 ; un état pris entre la faute et le RTE se rechargeait
+  avec une bus error de plus, les états v69 sont refusés) ; la trame de faute de
+  donnée du 68030 porte l'adresse logique de l'accès (sous PMMU, la complétion par
+  le gestionnaire n'avait jamais lieu) ; `tools/run_moira_runner.sh` suit la
+  nouvelle épingle. La faute de donnée imbriquée reste une limite de l'amont
+  (`TODO.md` § 9).
 
 ## 2026-11-29 — Carte de chaleur des accès mémoire
 

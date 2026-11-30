@@ -1290,6 +1290,19 @@ Moira::completeBusError(BusError &e, u32 addr, bool instructionFetch)
 
         e.stackFrame.ssw = (prog ? SSW030::FB | SSW030::RB : SSW030::DF) | size | (fc & 7);
         if (!W) e.stackFrame.ssw |= SSW030::RW;
+
+        // NEOST : sur 68030, la faute de DONNÉE empile l'adresse LOGIQUE du cycle
+        // fautif, comme la branche 040. [B] Motorola, MC68030 User's Manual, 3e éd.
+        // (1990), § 8.2.2 p. 8-30 : le gestionnaire transfère la donnée « to the
+        // location indicated by the data fault address in the address space defined
+        // by the SSW », un espace d'adressage logique (traduit par la PMMU). L'hôte ne
+        // donne que l'adresse PHYSIQUE du cycle refusé : le décalage du cycle dans
+        // l'accès se retrouve dans les bits bas, qu'une page (256 octets au moins)
+        // ne traduit pas. À reporter en amont.
+        if (!prog && cpuModel >= CPUModel::M68EC030) {
+            i32 offset = i8(u8(e.stackFrame.addr - addr));
+            e.stackFrame.addr = addr + u32(offset);
+        }
     }
 
     e.stackFrame.fc = fc;
