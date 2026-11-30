@@ -682,13 +682,13 @@ partagent leurs sources. La chaîne MFP→IPL de NeoST ajoute ses propres délai
   sans condition (`Fdc::billDmaCycles`). À éprouver dans l'arbitrage du bus de NeoST. → `docs/FX68K_BENCH.md` § *Bus prêté à un DMA*
 
 - **MC68030 : cycles RMC et registres à la faute** · P3 ⭘ · [F] — fautes imbriquées, trames
-  recopiées et CAS/CAS2/TAS à DF effacé sont corrigés (patch NeoST du 2026-11-30, à signaler à
-  l'amont). Restent : le MMU du 68030 traite tout cycle RMC comme une écriture pour la protection
+  recopiées et CAS/CAS2/TAS à DF effacé sont corrigés (trame autoportante du 2026-11-30, proposée
+  à l'amont). Restent : le MMU du 68030 traite tout cycle RMC comme une écriture pour la protection
   (MC68030 User's Manual, 3e éd., § 8.2.3 p. 8-31), non modélisé ; RM n'est pas posé sur la lecture
   du pointeur d'une indirection mémoire ; un (An)+ ou -(An) d'un CAS fautif est vu par le gestionnaire
   avant modification. Tranché par : un CAS (An)+ fautif sur un vrai 68030. Sur 68020 (mode UAE, hors
-  NeoST), `restart` a la même case unique que l'ancien `dataCycle` : à signaler avec le reste.
-  → `extern/moira/NEOST_VENDOR.md` § *MC68030 : pile des fautes de donnée et bit RM*
+  NeoST), `restart` retient une seule trame, comme l'ancien `dataCycle` : à signaler à l'amont.
+  → `extern/moira/NEOST_VENDOR.md` § *MC68030 : trame de bus error autoportante et bit RM*
 
 ### Dette de l'adaptateur CPU
 
