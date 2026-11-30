@@ -167,11 +167,19 @@ protected:
     // entre deux instructions), hors état sérialisé, sans effet sur les cycles.
     bool pcRelData {};
 
-    // NEOST : type d'une lecture pour les plages surveillées (WatchRanges) : FC
-    // programme = flux d'instructions, sauf une donnée relative au PC (pcRelData).
+    // NEOST : vrai si la lecture en cours appartient au flux d'instructions : FC
+    // programme tiré du SR (fcSource 0, ni MOVES par SFC/DFC ni parcours PMMU) et pas
+    // une donnée relative au PC (pcRelData). Une lecture MOVES en espace programme
+    // (SFC = 2 ou 6) porte le FC programme mais reste une DONNÉE.
+    // [B] Motorola, M68000 Family Programmer's Reference Manual (1992), MOVES : la
+    //     lecture se fait dans l'espace désigné par SFC, comme un transfert d'opérande.
+    bool instrStreamRead() const {
+        return fcSource == 0 && (getFC() & 3) == 2 && !pcRelData;
+    }
+    // NEOST : type d'une lecture pour les plages surveillées (WatchRanges).
     // N'est évalué que si CHECK_WP est armé.
     u8 watchAccessRead() const {
-        return (getFC() & 3) == 2 && !pcRelData ? WatchAccess::FETCH : WatchAccess::READ;
+        return instrStreamRead() ? WatchAccess::FETCH : WatchAccess::READ;
     }
 
     // Source of the function code pins

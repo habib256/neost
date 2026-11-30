@@ -143,6 +143,7 @@ public:
     // IKBD_Reset (→ $F1 différé) et recopie des vecteurs reset $0-$7 en RAM.
     void reset() {
         abortParked_();   // une instruction garée (blit HOG) est coupée par le reset
+        cpu.heatNewEpoch();   // carte de chaleur : une nouvelle chronologie commence
         desktopLineA_ = 0;
         if (machineType_ == MachineType::Falcon) bus.resetFalconIo();
         if (machineType_ == MachineType::Tt) {
@@ -178,6 +179,7 @@ public:
     // re-init OS) au lieu du boot à chaud d'un simple reset. Puis reset matériel.
     void hardReset() {
         abortParked_();
+        cpu.heatNewEpoch();
         desktopLineA_ = 0;
         bus.ram.assign(bus.ram.size(), 0);
         if (machineType_ == MachineType::Falcon) bus.resetFalconIo();
@@ -222,6 +224,7 @@ public:
     bool setTtRamSize(std::size_t bytes);
     void reconfigure(std::size_t ramBytes, CpuCore cpuCore, MachineType machine) {
         abortParked_();
+        cpu.heatNewEpoch();
         ramBytes = machineRamBytes(machine, ramBytes);
         bus.ram.assign(ramBytes, 0);
         rtc.setFalconCalendar(machine == MachineType::Falcon);

@@ -3105,7 +3105,9 @@ int GemdosHd::trap() {
     uint16_t call = readWord(params);
     params += 2;
     reapDead();                      // avant tout : redirections et fichiers des morts
-    if (consoleSink_) captureConsole(call, params);
+    // Observation (--console-log) : hors carte de chaleur, sinon la carte dépendrait
+    // de l'option. Les lectures du pilote lui-même restent notées (Master/hôte).
+    if (consoleSink_) { Bus::HeatPause pause(bus_); captureConsole(call, params); }
 
     // Trace (NEOST_GEMDOS_TRACE) des appels « fichier » (≥ Dfree) : nom de l'appel, handle
     // quand l'appel en prend un, puis QUI l'a traité et D0 — c'est ce qui manquait à un

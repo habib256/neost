@@ -3620,8 +3620,16 @@ Moira::execMovemEaRg(u16 opcode)
         }
 
         // The 68000 reads one word too many (unless it has read ahead)
-        if constexpr (!readAhead) (void)read<C, isPrgMode(M) ? AddrSpace::PROG : AddrSpace::DATA, Word, AE_INC_PC>(ea);
-        
+        if constexpr (!readAhead) {
+            // NEOST : en mode relatif au PC, ce mot est une donnée comme ceux de la
+            // boucle (pcRelData, cf. Moira.h), pas une prélecture. Le drapeau ne change
+            // ni l'espace, ni l'ordre, ni la date de l'accès ; le garde le remet à faux,
+            // faute comprise.
+            struct Guard { bool &f; ~Guard() { f = false; } } guard {pcRelData};
+            pcRelData = isPrgMode(M);
+            (void)read<C, isPrgMode(M) ? AddrSpace::PROG : AddrSpace::DATA, Word, AE_INC_PC>(ea);
+        }
+
         if constexpr (M == Mode::PI) writeA(src, ea);
 
     } else {

@@ -51,7 +51,8 @@ class NeostMoira;   // défini plus bas (le cœur Moira dérivé, avec nos hooks
 // Carte de chaleur, côté CPU : l'instruction annoncée par willExecute attend sa
 // retraite (l'annonce de la suivante) pour être marquée Exec. Sa longueur vient du
 // désassembleur de Moira (lecture sans effet de bord), mémorisée dans un petit cache
-// direct indexé par le PC et validé par l'opcode. Hors état, alloué à l'attache.
+// direct indexé par le PC et validé par l'opcode (et, sur 68020+, par l'empreinte
+// des mots d'extension). Hors état, alloué à l'attache.
 struct HeatExecState {
     static constexpr uint32_t kLenSlots = 4096;
     bool     pending = false;
@@ -60,6 +61,7 @@ struct HeatExecState {
     uint32_t slotPc[kLenSlots] = {};
     uint16_t slotOp[kLenSlots] = {};
     uint8_t  slotLen[kLenSlots] = {};   // 0 = vide
+    uint32_t slotExt[kLenSlots] = {};   // 68020+ : empreinte des mots d'extension
 };
 
 struct CpuState {
@@ -390,24 +392,47 @@ public:
         h.epoch = map.epoch();
     }
     // Longueur en octets de l'instruction à `pc` : désassembleur de Moira (lecture
-    // sans effet de bord, peek16), mémorisé par PC et validé par l'opcode exécuté.
-    // [F] 68030 : la longueur peut dépendre d'un mot d'extension (format complet
-    //     d'index) que la clé ne contient pas ; un code qui réécrit ce seul mot
-    //     garderait l'ancienne longueur. Tranché par : la longueur rendue par le cœur
-    //     lui-même à la fin de l'instruction.
+    // sans effet de bord, peek16) appliqué à l'opcode EXÉCUTÉ, mémorisée par PC.
+    // Code réécrit après sa prélecture (le mot en mémoire n'est plus l'opcode que le
+    // CPU a chargé : protections, démos) : l'opcode exécuté remplace le mot lu le temps
+    // de la mesure, les mots d'extension sont ceux de la mémoire — ceux que le 68000
+    // lit pendant l'instruction —, et rien n'est mis en cache.
+    // [B] Motorola, M68000 Family Programmer's Reference Manual (1992), § 2.1 et
+    //     tableau 2-4 : sur 68000 seul le format bref d'extension existe, la longueur
+    //     ne dépend que de l'opcode — la clé (pc, opcode) suffit. Sur 68020+ le format
+    //     complet d'index place la taille des déplacements dans un mot d'extension : la
+    //     clé y compare aussi l'empreinte des mots d'extension.
+    // [F] 68030 : un mot d'extension réécrit alors qu'il est déjà dans le cache
+    //     d'instructions est mesuré tel qu'en mémoire, pas tel qu'exécuté. Tranché par :
+    //     la longueur rendue par le cœur lui-même à la fin de l'instruction.
+    moira::u32 heatExtHash(moira::u32 pc, moira::u32 len) const {
+        moira::u32 hsh = 2166136261u;
+        for (moira::u32 o = 2; o < len; o += 2) hsh = (hsh ^ g_cur->bus->peek16(pc + o)) * 16777619u;
+        return hsh;
+    }
     moira::u32 heatInstrLength(moira::u32 pc, moira::u16 opcode) const {
         HeatExecState& h = *g_cur->heatExec;
         const uint32_t slot = (pc >> 1) & (HeatExecState::kLenSlots - 1);
-        if (h.slotLen[slot] && h.slotPc[slot] == pc && h.slotOp[slot] == opcode) return h.slotLen[slot];
+        const bool rewritten = g_cur->bus->peek16(pc) != opcode;
+        const bool extKeyed = getModel() != moira::CPUModel::M68000;
+        if (!rewritten && h.slotLen[slot] && h.slotPc[slot] == pc && h.slotOp[slot] == opcode &&
+            (!extKeyed || h.slotExt[slot] == heatExtHash(pc, h.slotLen[slot])))
+            return h.slotLen[slot];
         int len = 0;
+        dasmPatchAddr_ = pc; dasmPatchWord_ = opcode;
         (void)disassemble("", pc, &len);
+        dasmPatchAddr_ = kNoDasmPatch;
         if (len < 2 || len > 22 || (len & 1)) len = 2;   // garde-fou : 2..22 octets, pair
-        h.slotPc[slot] = pc; h.slotOp[slot] = opcode; h.slotLen[slot] = uint8_t(len);
+        if (!rewritten) {
+            h.slotPc[slot] = pc; h.slotOp[slot] = opcode; h.slotLen[slot] = uint8_t(len);
+            h.slotExt[slot] = extKeyed ? heatExtHash(pc, moira::u32(len)) : 0;
+        }
         return moira::u32(len);
     }
     // Nature de l'accès en cours (cf. Cpu68k::heatAccess). FC programme = flux
     // d'instructions, SAUF une donnée relative au PC (même FC, cf. pcRelData).
-    bool heatFetching() const { return (getFC() & 3) == 2 && !pcRelData; }
+    // MOVES (SFC/DFC) et parcours PMMU exclus : cf. Moira::instrStreamRead.
+    bool heatFetching() const { return instrStreamRead(); }
     void didExecute(const char* /*func*/, moira::Instr I, moira::Mode, moira::Size,
                     moira::u16) override {
         if (I != moira::Instr::RESET || !g_cur->bus) return;
@@ -454,7 +479,12 @@ public:
     // Moira encadre la construction de la trame de groupe 0 par ces deux
     // délégués. didHaltCPU peut ainsi nommer le vecteur dont la prise a échoué.
     void willExecute(moira::M68kException exc, moira::u16 vector) override {
-        if (exc == moira::M68kException::TRAP && g_cur->trapObserver) g_cur->trapObserver(vector);
+        // Observation de l'hôte (--console-log) : ses lectures de pile ne sont pas des
+        // accès du CPU émulé, la carte de chaleur ne les voit pas.
+        if (exc == moira::M68kException::TRAP && g_cur->trapObserver) {
+            Bus::HeatPause pause(*g_cur->bus);
+            g_cur->trapObserver(vector);
+        }
         if (exc == moira::M68kException::BUS_ERROR ||
             exc == moira::M68kException::ADDRESS_ERROR) {
             g_cur->grp0Vector = int(vector);
@@ -754,8 +784,16 @@ public:
         }
     }
 
+    // Les watchpoints comparent l'adresse que le Bus décode (Bus::normalizeAddress) :
+    // $FFFF8240 et $00FF8240 sont le même registre sur TT et Falcon, l'image ST du TT
+    // en $FF000000 est la mémoire de $000000. Appelé seulement si CHECK_WP est armé.
+    moira::u32 watchAddress(moira::u32 addr) const override {
+        return g_cur->bus->normalizeAddress(addr);
+    }
+    // `addr` est l'adresse que le CPU a émise (24 bits sur 68000, 32 sur 68030) : le
+    // message d'arrêt montre l'accès réel, pas sa forme normalisée.
     void didReachWatchpoint(moira::u32 addr) override {
-        g_cur->bpHit = true; g_cur->bpAddr = addr & g_cur->bus->addressMask(); g_cur->bpWatch = true; g_cur->endSlice = true;
+        g_cur->bpHit = true; g_cur->bpAddr = addr; g_cur->bpWatch = true; g_cur->endSlice = true;
         // Plage ou garde d'un octet : Debugger::watchpointMatches vide watchRanges.hit
         // avant chaque évaluation (note de vendorisation de Moira, plages typées).
         const auto& r = debugger.watchRanges.hit;
@@ -896,7 +934,18 @@ public:
     // Lecture pour le désassembleur : pas d'effet de bord MMIO ni de bus error
     // (équivaut aux anciens m68k_read_disassembler_* de Musashi). peek16 lit la
     // RAM/ROM sans dispatcher vers les puces ni avancer l'horloge (get_iword_debug).
-    moira::u16 read16Dasm(moira::u32 a) const override { return g_cur->bus->peek16(a); }
+    // Carte de chaleur : `dasmPatchAddr_` substitue l'opcode EXÉCUTÉ au mot en mémoire le
+    // temps d'une mesure de longueur (heatInstrLength), quand le code a été réécrit
+    // après sa prélecture. Hors de cette mesure, l'adresse vaut kNoDasmPatch.
+    static constexpr moira::u32 kNoDasmPatch = 1u;   // impaire : jamais une adresse d'opcode
+    mutable moira::u32 dasmPatchAddr_ = kNoDasmPatch;
+    mutable moira::u16 dasmPatchWord_ = 0;
+    moira::u16 read16Dasm(moira::u32 a) const override {
+        if (dasmPatchAddr_ != kNoDasmPatch &&
+            g_cur->bus->normalizeAddress(a) == g_cur->bus->normalizeAddress(dasmPatchAddr_))
+            return dasmPatchWord_;
+        return g_cur->bus->peek16(a);
+    }
 
     // Le 68000 est-il en attente (instruction STOP) ? Permet à la boucle d'horloge
     // de SAUTER l'attente au lieu de la simuler cycle par cycle (cf. run()).
@@ -1328,6 +1377,12 @@ void Cpu68k::setHeatMap(HeatMap* h) {
     state_->execHooks = state_->tracer || state_->heat;
 }
 
+void Cpu68k::heatNewEpoch() {
+    if (!state_->heat) return;
+    if (state_->heatExec) state_->heatExec->pending = false;
+    state_->heat->clear();
+}
+
 void Cpu68k::heatFlush() {
     HeatExecState* h = state_->heatExec.get();
     if (!h || !h->pending || !state_->heat) return;
@@ -1335,6 +1390,13 @@ void Cpu68k::heatFlush() {
     if (h->epoch == state_->heat->epoch()) state_->bus->heatNoteExec(h->pc, h->len);
     h->pending = false;
 }
+
+bool Cpu68k::yieldToHost() {
+    const bool was = state_->inExecute;
+    state_->inExecute = false;
+    return was;
+}
+void Cpu68k::resumeFromHost(bool inExecute) { state_->inExecute = inExecute; }
 
 // [F] Limites connues sur 68030 (TT, Falcon) : une lecture servie par le cache de
 //     données du 68030 ne fait pas de cycle bus, elle n'est donc pas vue (seuls
@@ -1648,18 +1710,19 @@ void Cpu68k::clearBreakpointHit() {
 // --- Débogueur : watchpoints mémoire (accès lecture/écriture d'une adresse) ------
 // Délègue au conteneur Guards de Moira (debugger.watchpoints) ; la couche dataflow de
 // Moira teste l'accès et appelle NeostMoira::didReachWatchpoint. setAt arme CHECK_WP.
+// Adresses normalisées comme le Bus les décode (cf. NeostMoira::watchAddress).
 void Cpu68k::setWatchpoint(uint32_t addr) {
-    state_->moira->debugger.watchpoints.setAt(addr & state_->bus->addressMask());
+    state_->moira->debugger.watchpoints.setAt(state_->bus->normalizeAddress(addr));
 }
 void Cpu68k::clearWatchpoint(uint32_t addr) {
-    state_->moira->debugger.watchpoints.removeAt(addr & state_->bus->addressMask());
+    state_->moira->debugger.watchpoints.removeAt(state_->bus->normalizeAddress(addr));
 }
 void Cpu68k::clearAllWatchpoints() {
     state_->moira->debugger.watchpoints.removeAll();
     state_->moira->debugger.watchRanges.removeAll();
 }
 bool Cpu68k::hasWatchpoint(uint32_t addr) const {
-    return state_->moira->debugger.watchpoints.isSetAt(addr & state_->bus->addressMask());
+    return state_->moira->debugger.watchpoints.isSetAt(state_->bus->normalizeAddress(addr));
 }
 int Cpu68k::watchpointCount() const {
     return static_cast<int>(state_->moira->debugger.watchpoints.elements());
@@ -1677,18 +1740,27 @@ bool Cpu68k::watchpointByIndex(int nr, uint32_t& outAddr) const {
 // sa taille. Les bits WatchRead/WatchWrite valent WatchAccess::READ/WRITE.
 static_assert(Cpu68k::WatchRead == moira::WatchAccess::READ && Cpu68k::WatchWrite == moira::WatchAccess::WRITE,
               "WatchKind = bits WatchAccess");
-void Cpu68k::setWatchRange(uint32_t lo, uint32_t hi, uint8_t kind) {
-    const uint32_t m = state_->bus->addressMask();
-    state_->moira->debugger.watchRanges.set(lo & m, hi & m, kind & WatchReadWrite);
+// Une plage se pose en adresses normalisées (cf. NeostMoira::watchAddress). Elle doit
+// rester d'un seul tenant une fois normalisée : sinon (au-delà de $FFFFFF sur un bus de
+// 24 bits, à cheval sur l'image ST du TT en $FF000000) ses deux bornes normalisées
+// couvriraient autre chose que la saisie — elle est refusée.
+bool Cpu68k::normalizeWatchRange(uint32_t& lo, uint32_t& hi) const {
+    if (lo > hi) std::swap(lo, hi);
+    const uint32_t nlo = state_->bus->normalizeAddress(lo), nhi = state_->bus->normalizeAddress(hi);
+    if (nhi < nlo || nhi - nlo != hi - lo) return false;
+    lo = nlo; hi = nhi;
+    return true;
+}
+bool Cpu68k::setWatchRange(uint32_t lo, uint32_t hi, uint8_t kind) {
+    if (!normalizeWatchRange(lo, hi)) return false;
+    state_->moira->debugger.watchRanges.set(lo, hi, kind & WatchReadWrite);
+    return true;
 }
 void Cpu68k::clearWatchRange(uint32_t lo, uint32_t hi) {
-    const uint32_t m = state_->bus->addressMask();
-    state_->moira->debugger.watchRanges.removeAt(lo & m, hi & m);
+    if (normalizeWatchRange(lo, hi)) state_->moira->debugger.watchRanges.removeAt(lo, hi);
 }
 uint8_t Cpu68k::watchRangeKind(uint32_t lo, uint32_t hi) const {
-    const uint32_t m = state_->bus->addressMask();
-    lo &= m; hi &= m;
-    if (lo > hi) std::swap(lo, hi);
+    if (!normalizeWatchRange(lo, hi)) return 0;
     return state_->moira->debugger.watchRanges.accessAt(lo, hi);
 }
 int Cpu68k::watchRangeCount() const {

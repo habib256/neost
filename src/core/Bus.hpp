@@ -737,8 +737,9 @@ public:
     struct MmioRange { uint32_t lo, hi; const char* name; };
     static std::vector<MmioRange> mmioRanges();
     // Blocs que mmioRead8/mmioWrite8 décodent HORS de la table pour la machine
-    // courante (TT, Falcon) : palette et mode vidéo TT, SCSI et son DMA, DMA SCC,
-    // RTC, Videl, NVRAM… Vide sur ST/STE/Mega. Pour l'affichage seulement (carte de
+    // courante : palette et mode vidéo TT, SCSI et son DMA, DMA SCC, RTC, Videl,
+    // NVRAM…, et le registre « gamecart » du STE ($FF9000). Vide sur ST, Mega ST et
+    // Mega STE. Pour l'affichage seulement (carte de
     // chaleur) ; tenue à jour avec le décodage qu'elle décrit (Bus.cpp, juste avant
     // mmioRead8). `name` court, `longName` pour l'interface.
     struct IoBlock { uint32_t lo, hi; const char* name; const char* longName; };
@@ -822,6 +823,15 @@ private:
     mutable uint32_t cpuFastLimit_ = 0;
     uint32_t fastMask_ = 0xFFFFFFFFu;
     HeatMap* heat_ = nullptr;
+    // Premier octet de l'accès mot/long le plus extérieur en cours (posé par
+    // read16Slow, read32, write16, write32, carte attachée seulement). Un octet compte
+    // sa cellule s'il l'ouvre (adresse paire), s'il est seul (accès octet) ou s'il est
+    // le premier de l'accès : un mot ou un long DÉSALIGNÉ du 68030 compte aussi la
+    // cellule de son premier octet impair, qu'il datait sans la compter.
+    uint32_t heatFirst_ = 0;
+    bool heatCounts(uint32_t addr) const {
+        return ioAccessWidth_ == 1 || !(addr & HeatMap::kCellMask) || addr == heatFirst_;
+    }
     // Région et décalage physiques d'une adresse CPU (cf. HeatMap) ; false hors
     // de toute région (trou, banque vide).
     bool heatLocate(uint32_t addr, bool write, HeatMap::Region& r, uint32_t& off) const;

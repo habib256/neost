@@ -986,7 +986,13 @@ void Machine::rollFrameInInstruction_() {
         // lève EmuFiber::Abort depuis yield.
         frameInProgress_ = false;
         lastRunFrames_ = 1;
+        // Pendant que l'instruction est garée, c'est l'hôte qui tourne : un accès de sa
+        // part (débogueur, sonde, transfert) n'est pas un accès du CPU (carte de
+        // chaleur, bus error hors instruction). Un abandon (Abort) laisse le garde
+        // d'exécution de Cpu68k::run remettre le drapeau.
+        const bool cpuTurn = cpu.yieldToHost();
         fiber_->yield();
+        cpu.resumeFromHost(cpuTurn);
         beginFrame_();
         return;
     }
@@ -1684,6 +1690,9 @@ bool Machine::loadState(const uint8_t* data, std::size_t n) {
 // — la refaire doublait le CRC de l'état à chaque reprise.
 bool Machine::loadStateBody_(const uint8_t* data, std::size_t n) {
     desktopLineA_ = 0;
+    // Carte de chaleur : tout chargement (plus tôt OU plus tard, retour arrière compris)
+    // quitte la chronologie dont la carte gardait les accès.
+    cpu.heatNewEpoch();
     // Filet de sécurité : un load qui échoue à MI-restauration (ok_=false — champ
     // hors bornes détecté par un ar.check(), taille incohérente — ou exception
     // d'allocation) laisserait la machine à moitié mutée. On fige l'état courant

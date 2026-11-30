@@ -288,6 +288,137 @@ void testSpec() {
           "malformed input refused, output untouched");
 }
 
+// ---- Chasse du 2026-11-30 ------------------------------------------------------------
+// Machine à 68030 (TT, Falcon) sur ROM synthétique : le programme part de la ROM
+// ($E00030), en superviseur, caches éteints au reset.
+std::unique_ptr<Machine> boot030(MachineType mt, const std::vector<uint16_t>& code) {
+    auto m = std::make_unique<Machine>(4 * 1024 * 1024, CpuCore::Moira, mt);
+    std::vector<uint8_t> rom(512 * 1024, 0xFF);
+    std::size_t at = 0;
+    auto word = [&](uint16_t v) { rom[at++] = uint8_t(v >> 8); rom[at++] = uint8_t(v); };
+    word(0x0000); word(0x8000); word(0x00E0); word(0x0030);      // SSP $8000, PC $E00030
+    at = 0x30;
+    for (uint16_t w : code) word(w);
+    m->bus.rom = rom; m->bus.romBase = 0xE00000;
+    m->freezeHostClocks();
+    m->reset();
+    return m;
+}
+
+// D1 — sur TT et Falcon, un même octet a plusieurs adresses CPU ($FFFF8240 et
+// $00FF8240 ; sur TT l'image ST en $FF000000). Le watchpoint les voit toutes, posé
+// dans l'une ou l'autre écriture, et rapporte l'adresse réellement accédée.
+void testAliases030() {
+    using C = Cpu68k;
+    const std::vector<uint16_t> code = {
+        0x303C, 0x0777,                         // move.w #$777,d0
+        0x33C0, 0xFFFF, 0x8240,                 // move.w d0,$FFFF8240
+        0x33C0, 0x00FF, 0x8240,                 // move.w d0,$00FF8240
+        0x3239, 0xFFFF, 0x8240,                 // move.w $FFFF8240,d1
+        0x3439, 0x00FF, 0x8240,                 // move.w $00FF8240,d2
+        0x33C0, 0xFF02, 0x0000,                 // move.w d0,$FF020000 (TT : image ST)
+        0x33C0, 0x0002, 0x0000,                 // move.w d0,$00020000
+        0x60FE,                                 // bra.s *
+    };
+    for (MachineType mt : {MachineType::Tt, MachineType::Falcon}) {
+        const bool tt = mt == MachineType::Tt;
+        const char* name = tt ? "TT" : "Falcon";
+        char label[160];
+        for (uint32_t base : {0x00FF8240u, 0xFFFF8240u}) {
+            auto m = boot030(mt, code);
+            check(m->cpu.setWatchRange(base, base + 1, C::WatchWrite), "D1: palette range accepted");
+            const auto v = runStops(*m);
+            std::snprintf(label, sizeof label, "D1 %s: range $%08X:w sees both writes, at the accessed address",
+                          name, base);
+            check(stopsAt(v, {0xFFFF8240u, 0x00FF8240u}), label);
+        }
+        {
+            auto m = boot030(mt, code);
+            m->cpu.setWatchpoint(0xFFFF8241u);
+            const auto v = runStops(*m);
+            std::snprintf(label, sizeof label, "D1 %s: one-byte guard sees the four accesses of both aliases", name);
+            check(v.size() == 4, label);
+        }
+        if (tt) {
+            auto m = boot030(mt, code);
+            m->cpu.setWatchRange(0xFF020000u, 0xFF020001u, C::WatchWrite);
+            check(stopsAt(runStops(*m), {0xFF020000u, 0x00020000u}), "D1 TT: the ST image at $FF000000 is the same RAM");
+            uint32_t lo = 0, hi = 0; uint8_t k = 0;
+            check(m->cpu.watchRangeByIndex(0, lo, hi, k) && lo == 0x20000 && hi == 0x20001,
+                  "D1 TT: the range is held at its normalized address");
+        }
+    }
+    // D3 — MOVES en espace programme (SFC = 2 ou 6) : une DONNÉE, vue par une plage
+    // en lecture ; le flux d'instructions ne déclenche toujours pas.
+    {
+        const std::vector<uint16_t> moves = {
+            0x7006,                             // moveq #6,d0 (programme superviseur)
+            0x4E7B, 0x0000,                     // movec d0,sfc
+            0x41F9, 0x0003, 0x0000,             // lea $30000,a0
+            0x0E50, 0x1000,                     // moves.w (a0),d1
+            0x60FE,
+        };
+        auto m = boot030(MachineType::Tt, moves);
+        m->bus.write16(0x30000, 0xBEEF);
+        m->cpu.setWatchRange(0x30000, 0x30001, C::WatchRead);
+        const auto v = runStops(*m);
+        check(stopsAt(v, {0x30000}) && (m->cpu.reg(1) & 0xFFFF) == 0xBEEF, "D3: MOVES program-space read is a READ");
+        auto f = boot030(MachineType::Tt, moves);
+        f->cpu.setWatchRange(0xE00030, 0xE0003F, C::WatchReadWrite);
+        check(runStops(*f).empty(), "D3: the instruction stream still never hits a range");
+    }
+}
+
+// D2 — une plage qui reboucle ou sort de l'espace d'adressage est refusée.
+void testWrapRefused() {
+    using C = Cpu68k;
+    auto st = boot(accessProgram());
+    check(!st->cpu.setWatchRange(0xFFFFF0, 0x1000010, C::WatchRead) && st->cpu.watchRangeCount() == 0,
+          "D2 ST: a range across $FFFFFF is refused, nothing set");
+    check(!st->cpu.setWatchRange(0, 0xFFFFFFFFu, C::WatchRead), "D2 ST: 0-FFFFFFFF exceeds the 24-bit space");
+    check(st->cpu.setWatchRange(0xFFFF8240u, 0xFFFF8241u, C::WatchRead) && st->cpu.watchRangeKind(0xFF8240, 0xFF8241),
+          "D2 ST: an 8-digit alias of one block is accepted and normalized");
+    auto tt = boot030(MachineType::Tt, {0x60FE});
+    check(!tt->cpu.setWatchRange(0xFEFFFFF0u, 0xFF000010u, C::WatchRead), "D2 TT: a range across $FF000000 is refused");
+    check(tt->cpu.setWatchRange(0x00F00000u, 0x00FFFFFFu, C::WatchRead), "D2 TT: a plain 32-bit range is accepted");
+}
+
+// C6 — le mot que MOVEM (68000) lit en trop est une donnée en d16(PC) comme en (An).
+void testMovemExtraRead() {
+    Prog p;
+    auto& b = p.bytes;
+    auto word = [&](uint16_t v) { b.push_back(uint8_t(v >> 8)); b.push_back(uint8_t(v)); };
+    word(0x4CBA); word(0x0003); word(0x0006);   // movem.w table(pc),d0-d1  (table = $1000A)
+    word(0x60FE);                               // bra.s *
+    word(0x4E71);                               // (bourrage)
+    word(0x1111); word(0x2222); word(0x3333);   // table à $1000A : 2 mots + le mot lu en trop
+    auto m = boot(p);
+    m->cpu.setWatchRange(0x1000E, 0x1000F, Cpu68k::WatchRead);
+    check(stopsAt(runStops(*m), {0x1000E}), "C6: extra MOVEM word in d16(PC) form is a READ");
+}
+
+// A3 — « show code at » : symbole chargé d'abord, sinon hexadécimal STRICT.
+void testAddressOrSymbol() {
+    namespace ws = neost::watchspec;
+    auto syms = [](const std::string& n, uint32_t& o) {
+        if (n == "fade") { o = 0x12340; return true; }
+        if (n == "start") { o = 0x20000; return true; }
+        return false;
+    };
+    auto none = [](const std::string&, uint32_t&) { return false; };
+    uint32_t a = 7;
+    check(ws::parseAddressOrSymbol("fade", syms, a) && a == 0x12340, "A3: a loaded symbol beats the hex reading");
+    check(ws::parseAddressOrSymbol("start", syms, a) && a == 0x20000, "A3: a symbol name is a symbol");
+    a = 7;
+    check(!ws::parseAddressOrSymbol("start", none, a) && a == 7, "A3: unknown name is not hex $0");
+    check(!ws::parseAddressOrSymbol("fadeIn", none, a) && a == 7, "A3: unknown name is not its hex prefix $FADE");
+    check(ws::parseAddressOrSymbol("fade1", syms, a) && a == 0xFADE1, "A3: all-hex text with no such symbol is hex");
+    check(ws::parseAddressOrSymbol("fade", none, a) && a == 0xFADE, "A3: without such a symbol, all-hex text is hex");
+    check(ws::parseAddressOrSymbol(" $fc0000 ", none, a) && a == 0xFC0000, "A3: $ prefix and spaces");
+    check(!ws::parseAddressOrSymbol("123456789", none, a), "A3: nine digits refused");
+    check(ws::parseHex("00E00000", a) && a == 0xE00000 && !ws::parseHex("12z", a), "A3: strict hex for breakpoints");
+}
+
 }  // namespace
 
 int testWatchRanges() {
@@ -297,6 +428,10 @@ int testWatchRanges() {
     testBounds();
     testStreams();
     testListAndGuards();
+    testAliases030();
+    testWrapRefused();
+    testMovemExtraRead();
+    testAddressOrSymbol();
     testCost();
     std::printf("[watchrange] %d checks, %d FAIL\n", g_checks, g_failures);
     return g_failures;

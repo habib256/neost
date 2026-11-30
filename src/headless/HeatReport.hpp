@@ -120,7 +120,7 @@ inline bool writeHeatImage(const HeatMap& heat, const Machine& machine, const ch
         const int mode = sh.mode == Shifter::Mode::High ? 2 : sh.mode == Shifter::Mode::Medium ? 1 : 0;
         const hv::ScreenGeometry g = hv::stScreenGeometry(sh.videoBase, mode, sh.lineWidth,
                                                           sh.hwScrollCount, sh.hwScrollPrefetch);
-        const hv::CellSpan s = hv::screenCells(g);
+        const hv::CellSpan s = hv::screenCells(g, bus.ram.size());
         const hv::Column& col = layout.columns[0];
         double y0 = 0, y1 = 0;
         if (s.end > s.first && rowsSpan(col, hv::Region::StRam, s.first << HeatMap::kCellShift,

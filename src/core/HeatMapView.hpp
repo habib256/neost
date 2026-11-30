@@ -106,6 +106,9 @@ int  normalizeRowCells(int cells);
 std::string optionsText(const Options& o);
 // Mots inconnus ignorés, absents = défaut, valeurs hors bornes ramenées.
 Options parseOptions(std::string_view text);
+// Saisie stricte (harnais) : chaque mot est « clé=valeur » d'une clé connue, valeur
+// valide (0/1, recent/cumulative, nombre, quatre 0/1 pour show). Faux sinon, ou si vide.
+bool optionsWordsValid(std::string_view text);
 
 // =============================================================================
 //  Niveaux
@@ -352,7 +355,8 @@ void composeColumn(const ComposeParams& p, int column, ColumnImage& out, Compose
 // Une page a-t-elle pu changer d'aspect depuis une composition faite à `since` ?
 // Recent : vrai si l'un des types affichés a une date dans l'horizon à `since`
 // (le fondu l'a fait bouger) ou plus récente (touchée depuis). Cumulative : vrai si
-// touchée depuis — un changement du max de la région impose de tout recomposer.
+// touchée depuis, date de la composition comprise (un accès de la même tranche a pu
+// suivre la composition) — un changement du max de la région impose de tout recomposer.
 bool pageChanged(const HeatMap::Page* page, uint8_t show, uint32_t since, uint32_t horizon,
                  bool cumulative);
 // Index des pages d'une région qui ont pu changer depuis `since`.
@@ -400,9 +404,10 @@ struct ScreenGeometry {
 // Écran ST ou STE : mode 0 basse, 1 moyenne, 2 haute résolution.
 ScreenGeometry stScreenGeometry(uint32_t base, int mode, int lineWidthWords = 0,
                               int hscroll = 0, bool prefetch = false);
-// Cellules de la ST-RAM couvertes par l'image : [first, end).
+// Cellules de la ST-RAM couvertes par l'image : [first, end), bornées aux `ramBytes`
+// octets de la ST-RAM (un écran posé près de la fin de la RAM s'y arrête).
 struct CellSpan { uint32_t first = 0, end = 0; };
-CellSpan screenCells(const ScreenGeometry& g);
+CellSpan screenCells(const ScreenGeometry& g, uint64_t ramBytes = uint64_t(1) << 32);
 // Où une cellule apparaît : ligne d'écran, groupe de 16 pixels, plan, et premier
 // pixel du groupe (scroll fin déduit). `skipped` : mot sauté (LINEWID).
 struct ScreenSpot {
@@ -434,6 +439,16 @@ std::string ageText(uint32_t stamp, uint32_t now, int64_t frameCycles, int64_t c
 // Adresse hexadécimale saisie : "$FC0000", "0xfc0000", "fc0000", espaces autour
 // tolérés ; 1 à 8 chiffres. Faux sinon (out inchangé).
 bool parseHexAddress(std::string_view text, uint32_t& out);
+// Molette en lignes entières, sans perdre les fractions : `rest` (gardé par
+// l'appelant) accumule ce que la troncature laisse, si bien que les petits deltas
+// d'un trackpad finissent par faire défiler. Changement de sens : le reste repart de
+// zéro. Valeur non finie ignorée.
+int64_t wheelRows(float delta, float& rest);
+// Nom d'un fichier d'export : .png ou .ppm (casse indifférente) ; sans extension,
+// « .png » est ajouté (`path` modifié) ; toute autre extension (.jpg…) est refusée
+// — l'export écrivait du PPM sous ce nom, en silence.
+enum class ExportType : uint8_t { Png, Ppm, Unknown };
+ExportType exportType(std::string& path);
 // Déplacement d'une sélection au clavier, dans sa région : dx = ±1 cellule ;
 // dy = ±1 ligne À L'ÉCRAN (−1 = vers le haut), donc vers les adresses hautes quand
 // l'adresse basse est en bas. Hors de la région : la sélection ne bouge pas.

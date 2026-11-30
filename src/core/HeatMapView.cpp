@@ -6,6 +6,7 @@
 #include "core/HeatMapView.hpp"
 #include "core/Bus.hpp"
 #include <algorithm>
+#include <cctype>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -170,6 +171,37 @@ std::string optionsText(const Options& o) {
     return t;
 }
 
+bool optionsWordsValid(std::string_view text) {
+    bool any = false;
+    auto digits = [](std::string_view v) {
+        if (v.empty() || v.size() > 9) return false;
+        for (char ch : v) if (ch < '0' || ch > '9') return false;
+        return true;
+    };
+    while (!text.empty()) {
+        const std::size_t sp = text.find_first_of(" \t");
+        const std::string_view word = text.substr(0, sp);
+        text = sp == std::string_view::npos ? std::string_view{} : text.substr(sp + 1);
+        if (word.empty()) continue;
+        const std::size_t eq = word.find('=');
+        if (eq == std::string_view::npos) return false;
+        const std::string_view k = word.substr(0, eq), v = word.substr(eq + 1);
+        if (k == "mode") { if (v != "recent" && v != "cumulative") return false; }
+        else if (k == "fade") { if (!digits(v)) return false; }
+        else if (k == "row") { if (!digits(v)) return false; }
+        else if (k == "show") {
+            if (v.size() != std::size_t(kKinds)) return false;
+            for (char ch : v) if (ch != '0' && ch != '1') return false;
+        }
+        else if (k == "trail" || k == "bottomup" || k == "fill" || k == "glow" || k == "ttram" || k == "rom" ||
+                 k == "cartio" || k == "regions" || k == "video" || k == "symbols" || k == "inspector" ||
+                 k == "minimap") { if (v != "0" && v != "1") return false; }
+        else return false;
+        any = true;
+    }
+    return any;
+}
+
 Options parseOptions(std::string_view text) {
     Options o;
     auto number = [](std::string_view v, int lo, int hi, int& out) {
@@ -219,9 +251,13 @@ Options parseOptions(std::string_view text) {
 uint32_t horizonStamps(int fadeFrames, int64_t frameCycles) {
     fadeFrames = std::clamp(fadeFrames, 1, 1500);
     if (frameCycles <= 0) frameCycles = 313 * 512;
+    // Une trame réelle fait au plus ~160 000 cycles du bus : 1 << 20 borne la table des
+    // niveaux (1 500 trames × 2 048 dates ≈ 3 Mo) contre une valeur aberrante, et le
+    // résultat tient dans 32 bits AVANT la conversion (au moins 1).
+    frameCycles = std::min<int64_t>(frameCycles, int64_t(1) << 20);
     const uint64_t cycles = uint64_t(fadeFrames) * uint64_t(frameCycles);
     const uint64_t unit = uint64_t(1) << HeatMap::kClockShift;
-    return uint32_t(std::max<uint64_t>(1, (cycles + unit - 1) / unit));
+    return uint32_t(std::clamp<uint64_t>((cycles + unit - 1) / unit, 1, 0xFFFFFFFFu));
 }
 
 bool LevelTable::configure(int fadeFrames, int64_t frameCycles, bool trail) {
@@ -551,8 +587,15 @@ CellRef locateAddress(const Layout& l, const MemoryMap& map, uint32_t addr) {
 // =============================================================================
 //  Transformation
 // =============================================================================
+namespace {
+// Une vue ou un point non fini (NaN, infini) ne doit jamais entrer dans la
+// transformation : il l'empoisonnerait pour toutes les trames suivantes.
+bool finite(double v) { return std::isfinite(v); }
+}  // namespace
+
 double fitZoom(const Layout& l, double w, double h) {
-    if (l.width <= 0 || l.height <= 0 || w <= 0 || h <= 0) return 1.0;
+    if (!(l.width > 0) || !(l.height > 0) || !(w > 0) || !(h > 0) ||
+        !finite(l.width) || !finite(l.height) || !finite(w) || !finite(h)) return 1.0;
     return std::min(w / l.width, h / l.height);
 }
 
@@ -566,6 +609,12 @@ void applyAspect(Transform& t, const Layout& l, double w, double h) {
 }
 
 void clampPan(Transform& t, const Layout& l, double w, double h) {
+    if (!finite(w) || !finite(h)) return;
+    // Transformation déjà empoisonnée (valeur non finie venue d'ailleurs) : on repart
+    // du cadrage plutôt que de propager le NaN.
+    if (!finite(t.zoom) || !(t.zoom > 0)) t.zoom = fitZoom(l, w, h);
+    if (!finite(t.panX)) t.panX = 0;
+    if (!finite(t.panY)) t.panY = 0;
     applyAspect(t, l, w, h);
     auto axis = [](double& pan, double extent, double view) {
         if (view >= extent) pan = (extent - view) * 0.5;      // centré
@@ -585,6 +634,8 @@ Transform fit(const Layout& l, double w, double h, bool fill) {
 
 void zoomAt(Transform& t, const Layout& l, double w, double h, double px, double py,
             double factor, double maxPx) {
+    if (!finite(px) || !finite(py) || !finite(factor) || !(factor > 0) || !finite(maxPx) ||
+        !finite(w) || !finite(h)) return;
     const double cx = t.toCanvasX(px), cy = t.toCanvasY(py);
     const double least = fitZoom(l, w, h);
     t.zoom = std::clamp(t.zoom * factor, least, std::max(least, maxPx));
@@ -595,6 +646,8 @@ void zoomAt(Transform& t, const Layout& l, double w, double h, double px, double
 }
 
 void centreOn(Transform& t, const Layout& l, double w, double h, double cx, double cy, double zoom) {
+    if (!finite(cx) || !finite(cy) || !finite(w) || !finite(h)) return;
+    if (!finite(zoom)) zoom = t.zoom;
     t.zoom = std::clamp(zoom, fitZoom(l, w, h), std::max(fitZoom(l, w, h), kMaxPixelsPerCell));
     applyAspect(t, l, w, h);
     t.panX = cx - w * 0.5 / t.sx;
@@ -612,6 +665,13 @@ CellRef hitScreen(const Layout& l, const Transform& t, double px, double py) {
 Axis makeAxis(double e0, double e1, double pan, double scale, double view) {
     Axis a;
     if (!(scale > 0) || !(view > 0) || !(e1 > e0)) return a;
+    // Valeurs non finies ou démesurées : aucune conversion double → int64 hors plage
+    // (comportement indéfini), aucune table géante. 2⁴⁰ dépasse de loin tout canevas
+    // (16 Mo de cellules) et toute vue.
+    constexpr double kLimit = 1099511627776.0;   // 2⁴⁰
+    for (double v : {e0, e1, pan, scale, view})
+        if (!finite(v) || std::fabs(v) > kLimit) return a;
+    if (view * scale > kLimit || view / scale > kLimit) return a;
     const double vis0 = std::max(e0, pan), vis1 = std::min(e1, pan + view / scale);
     if (!(vis1 > vis0)) return a;
     if (scale >= 1.0) {
@@ -1017,7 +1077,10 @@ bool pageChanged(const HeatMap::Page* page, uint8_t show, uint32_t since, uint32
     for (int k = 0; k < kKinds; ++k) {
         if (!shows(show, k) || !page->last[k]) continue;
         const uint64_t last = page->last[k];
-        if (last > since) return true;                               // touchée depuis
+        // Cumulative : un accès daté de la tranche même de la composition précédente
+        // (last == since) a pu tomber APRÈS elle — il compte comme touché depuis.
+        // Recent : le second test couvre déjà ce cas (horizon ≥ 1).
+        if (last > since || (cumulative && last == since)) return true;   // touchée depuis
         if (!cumulative && last + horizon > since) return true;      // fondait encore
     }
     return false;
@@ -1266,10 +1329,11 @@ ScreenGeometry stScreenGeometry(uint32_t base, int mode, int lineWidthWords, int
     return g;
 }
 
-CellSpan screenCells(const ScreenGeometry& g) {
+CellSpan screenCells(const ScreenGeometry& g, uint64_t ramBytes) {
     CellSpan s;
-    if (g.lines <= 0 || !g.fetchBytes) return s;
-    const uint64_t endByte = uint64_t(g.base) + uint64_t(g.lines - 1) * g.strideBytes + g.fetchBytes;
+    if (g.lines <= 0 || !g.fetchBytes || g.base >= ramBytes) return s;
+    const uint64_t endByte = std::min<uint64_t>(
+        ramBytes, uint64_t(g.base) + uint64_t(g.lines - 1) * g.strideBytes + g.fetchBytes);
     s.first = g.base >> HeatMap::kCellShift;
     s.end = uint32_t(std::min<uint64_t>(0xFFFFFFFFu, (endByte + HeatMap::kCellMask) >> HeatMap::kCellShift));
     return s;
@@ -1356,6 +1420,31 @@ bool parseHexAddress(std::string_view text, uint32_t& out) {
     }
     out = v;
     return true;
+}
+
+ExportType exportType(std::string& path) {
+    const std::size_t slash = path.find_last_of("/\\");
+    const std::size_t dot = path.find_last_of('.');
+    if (path.empty()) return ExportType::Unknown;
+    if (dot == std::string::npos || (slash != std::string::npos && dot < slash) ||
+        dot == (slash == std::string::npos ? 0 : slash + 1)) {   // pas d'extension (« .bashrc » non plus)
+        path += ".png";
+        return ExportType::Png;
+    }
+    std::string ext = path.substr(dot + 1);
+    for (char& c : ext) c = char(std::tolower(static_cast<unsigned char>(c)));
+    if (ext == "png") return ExportType::Png;
+    if (ext == "ppm") return ExportType::Ppm;
+    return ExportType::Unknown;
+}
+
+int64_t wheelRows(float delta, float& rest) {
+    if (!std::isfinite(delta) || !std::isfinite(rest)) { rest = 0.0f; return 0; }
+    if ((delta > 0.0f && rest < 0.0f) || (delta < 0.0f && rest > 0.0f)) rest = 0.0f;
+    const double total = std::clamp(double(rest) + double(delta), -1.0e6, 1.0e6);
+    const int64_t rows = int64_t(total);            // vers zéro
+    rest = float(total - double(rows));
+    return rows;
 }
 
 namespace {

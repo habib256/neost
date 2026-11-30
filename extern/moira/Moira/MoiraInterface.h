@@ -345,6 +345,19 @@ MOIRA_DELEGATE(void didReachBreakpoint(u32 addr))
  */
 MOIRA_DELEGATE(void didReachWatchpoint(u32 addr))
 
+/** @brief NEOST: the key under which watchpoints compare an access
+ *
+ * Called by Debugger::watchpointMatches only, i.e. only while a watchpoint or
+ * a watched range is set. An application whose bus decodes several CPU
+ * addresses as the same byte (address lines it ignores, mirrored images)
+ * returns one canonical address per byte, and sets its watchpoints with the
+ * same canonical addresses. didReachWatchpoint still receives the address
+ * the CPU accessed.
+ *
+ * @param addr  The accessed (physical) address
+ */
+MOIRA_DEFAULT(u32 watchAddress(u32 addr) const, return addr;)
+
 /** @brief Called when a catchpoint is hit
  *
  * The delegate is called when the CPU takes an exception for which a
