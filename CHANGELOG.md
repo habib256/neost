@@ -1,5 +1,20 @@
 # Changelog — NeoST
 
+## 2026-11-30 — MC68030 : fautes de donnée imbriquées et CAS/TAS
+
+- Une bus error de donnée survenue dans le gestionnaire d'une autre ne fait plus
+  perdre la complétion de la première : le RTE du gestionnaire externe rejouait
+  le cycle, qui refautait (17 fautes au lieu d'une, sans fin). Moira retient
+  désormais chaque trame de faute de donnée, l'oublie quand la pile remonte
+  au-dessus d'elle (sondes du TOS qui ne reviennent pas par RTE) et la retrouve
+  aussi recopiée sur une autre pile.
+- CAS, CAS2 et TAS fautifs posent le bit RM ; si le gestionnaire efface DF, le
+  RTE reprend après l'instruction, comme le décrit le manuel du 68030. Le CAS égal
+  et le TAS bouclaient sans fin.
+- Format d'état v71 (pile des fautes) ; les états v70 sont refusés. Sur TT, ST,
+  STE, Mega STE et Falcon, rien d'autre ne change (états et empreintes identiques).
+  Détail → `extern/moira/NEOST_VENDOR.md`.
+
 ## 2026-11-30 — Chasse : carte de chaleur, watchpoints et harnais
 
 - Le plein écran et la borne ne restent plus noirs après une ouverture de la
