@@ -1,5 +1,27 @@
 # Changelog — NeoST
 
+## 2026-11-30 — Moira amont : `67e7a468` → `57a7035f`
+
+- Quatorze commits de l'amont intégrés par fusion à trois voies : interface
+  d'états de Moira (`serialize`, `checksum`, `copyState`, `clearState`),
+  sérialiseurs des caches, du FPU et de la PMMU, délégués `acceptsTasWrite`,
+  `handleIllegal`, `handleTrap`, `ciin` et `didChangePC` (option
+  `MOIRA_NOTIFY_PC`), décodage PMMU du 68EC030.
+- Les deux corrections 68030 de NeoST sont désormais dans l'amont : adresse de
+  faute logique (PR #55) et trame de bus error autoportante avec le bit RM
+  (PR #56). Elles ne sont plus des patches locaux.
+- Six fichiers en conflit : texte amont pour les deux PR ; le reset gardé, le
+  verrou TAS et le délégué GEMDOS de NeoST gardent leur forme, avec les appels
+  amont ajoutés. Les nouveaux délégués ne sont pas surchargés : comportement
+  inchangé.
+- Format d'état inchangé (v71). `Cpu68k::coreChecksum()` expose le checksum de
+  l'amont : un test vérifie qu'un état rechargé le reproduit, sur ST et sur TT au
+  milieu d'un gestionnaire de bus error.
+- Empreintes `--arch-hash-every` identiques avant/après (ST, STE, Mega STE, TT),
+  état complet identique sur TT et ST, sondes Falcon identiques ;
+  `tools/run_moira_runner.sh` passe à la nouvelle épingle sans adaptation, tests
+  des deux PR compris. Détail → `extern/moira/NEOST_VENDOR.md`.
+
 ## 2026-11-30 — MC68030 : fautes de donnée imbriquées et CAS/TAS
 
 - Une bus error de donnée survenue dans le gestionnaire d'une autre ne fait plus
