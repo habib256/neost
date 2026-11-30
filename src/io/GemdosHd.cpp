@@ -1951,6 +1951,10 @@ bool GemdosHd::gemRead(uint32_t p) {
     uint8_t* dst = bus_.hostRamPtr(addr, size);
     if (dst) {
         nread = (long)fread(dst, 1, size, fp);
+        // Carte de chaleur : transfert par pointeur → Master/hôte (le repli octet
+        // par octet ci-dessous passe par writeByte, noté par le Bus).
+        if (nread > 0 && bus_.heatSink())
+            bus_.heatNoteHostRange(addr, uint32_t(nread), true, HeatMap::Source::Host);
     } else {
         std::vector<uint8_t> tmp(size);
         nread = (long)fread(tmp.data(), 1, size, fp);
@@ -1978,6 +1982,8 @@ bool GemdosHd::gemWrite(uint32_t p) {
     if (!checkArea(addr, size, /*allowRom=*/true)) { setD0(cpu_, GEMDOS_ERANGE); return true; }
 
     const uint8_t* src = bus_.hostRamPtr(addr, size);
+    if (src && size > 0 && bus_.heatSink())   // carte de chaleur, cf. gemRead
+        bus_.heatNoteHostRange(addr, uint32_t(size), false, HeatMap::Source::Host);
     std::vector<uint8_t> tmp;
     if (!src && size > 0) {
         tmp.resize(size);

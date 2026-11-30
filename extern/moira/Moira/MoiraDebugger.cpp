@@ -198,11 +198,78 @@ Breakpoints::setNeedsCheck(bool value)
 void
 Watchpoints::setNeedsCheck(bool value)
 {
-    if (value) {
+    // NEOST : les plages typées partagent CHECK_WP (cf. WatchRanges).
+    if (value || moira.debugger.watchRanges.elements()) {
         moira.flags |= State::CHECK_WP;
     } else {
         moira.flags &= ~State::CHECK_WP;
     }
+}
+
+// NEOST — watchpoints de plage typés (cf. MoiraDebugger.h et la note de vendorisation).
+const WatchRange *
+WatchRanges::rangeNr(isize nr) const
+{
+    return nr >= 0 && nr < isize(ranges.size()) ? &ranges[size_t(nr)] : nullptr;
+}
+
+u8
+WatchRanges::accessAt(u32 lo, u32 hi) const
+{
+    for (const auto &r : ranges) if (r.lo == lo && r.hi == hi) return r.access;
+    return 0;
+}
+
+void
+WatchRanges::set(u32 lo, u32 hi, u8 access)
+{
+    if (lo > hi) std::swap(lo, hi);
+    access &= WatchAccess::READ | WatchAccess::WRITE | WatchAccess::FETCH;
+    if (!access) { removeAt(lo, hi); return; }
+    for (auto &r : ranges) {
+        if (r.lo == lo && r.hi == hi) { r.access = access; update(); return; }
+    }
+    ranges.push_back(WatchRange { lo, hi, access });
+    update();
+}
+
+void
+WatchRanges::removeAt(u32 lo, u32 hi)
+{
+    if (lo > hi) std::swap(lo, hi);
+    for (size_t i = 0; i < ranges.size(); i++) {
+        if (ranges[i].lo == lo && ranges[i].hi == hi) { ranges.erase(ranges.begin() + long(i)); break; }
+    }
+    update();
+}
+
+void
+WatchRanges::removeAll()
+{
+    ranges.clear();
+    update();
+}
+
+bool
+WatchRanges::eval(u32 addr, Size S, u8 access)
+{
+    // Octets touchés [addr, addr + S - 1] ; 64 bits : pas de repli à $FFFFFFFF.
+    const u64 first = addr, last = u64(addr) + u64(S) - 1;
+    for (const auto &r : ranges) {
+        if ((r.access & access) && first <= r.hi && last >= r.lo) {
+            hit = r;
+            hitAccess = access;
+            return true;
+        }
+    }
+    return false;
+}
+
+void
+WatchRanges::update()
+{
+    // Même drapeau que les gardes : armé tant que l'une des deux listes a un élément.
+    moira.debugger.watchpoints.setNeedsCheck(moira.debugger.watchpoints.elements() != 0);
 }
 
 void
@@ -284,9 +351,13 @@ Debugger::breakpointMatches(u32 addr)
 }
 
 bool
-Debugger::watchpointMatches(u32 addr, Size S)
+Debugger::watchpointMatches(u32 addr, Size S, u8 access)
 {
-    return watchpoints.eval(addr, S);
+    // NEOST : les gardes observent tout accès ; les plages, les types choisis.
+    // `watchRanges.hit` ne désigne que le déclenchement en cours (vide si une garde).
+    watchRanges.hit.reset();
+    if (watchpoints.eval(addr, S)) return true;
+    return watchRanges.elements() && watchRanges.eval(addr, S, access);
 }
 
 bool

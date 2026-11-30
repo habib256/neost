@@ -550,6 +550,10 @@ template <Core C, Mode M, Size S, Flags F> u32
 Moira::readM(u32 addr)
 {
     if constexpr (isPrgMode(M)) {
+        // NEOST : donnée relative au PC, cf. pcRelData (Moira.h). Le garde remet le
+        // drapeau à faux même si la lecture lève une faute.
+        struct Guard { bool &f; ~Guard() { f = false; } } guard {pcRelData};
+        pcRelData = true;
         return read<C, AddrSpace::PROG, S, F>(addr);
     } else {
         return read<C, AddrSpace::DATA, S, F>(addr);
@@ -823,8 +827,9 @@ try
 
     if constexpr (C == Core::C68000) addr &= addrMask<C>();
 
+    // NEOST : le type d'accès sert aux plages surveillées (WatchRanges).
     // Check if a watchpoint has been reached
-    if ((flags & State::CHECK_WP) && debugger.watchpointMatches(addr, S)) {
+    if ((flags & State::CHECK_WP) && debugger.watchpointMatches(addr, S, watchAccessRead())) {
         didReachWatchpoint(addr);
     }
 
@@ -911,7 +916,7 @@ Moira::readInstr(u32 addr)
     if constexpr (C == Core::C68020) {
 
         // The caches are addressed logically. The MMU is only involved on a miss.
-        if ((flags & State::CHECK_WP) && debugger.watchpointMatches(addr, Word)) {
+        if ((flags & State::CHECK_WP) && debugger.watchpointMatches(addr, Word, WatchAccess::FETCH)) {
             didReachWatchpoint(addr);
         }
         if constexpr (F & POLL) POLL_IPL;
@@ -954,7 +959,7 @@ Moira::readInstr(u32 addr)
         addr = translate<C, false, Word>(addr, getFC()) & addrMask<C>();
 
         // Check if a watchpoint has been reached
-        if ((flags & State::CHECK_WP) && debugger.watchpointMatches(addr, Word)) {
+        if ((flags & State::CHECK_WP) && debugger.watchpointMatches(addr, Word, WatchAccess::FETCH)) {
             didReachWatchpoint(addr);
         }
 
@@ -1038,7 +1043,7 @@ try
     if constexpr (C == Core::C68000) addr &= addrMask<C>();
 
     // Check if a watchpoint has been reached
-    if ((flags & State::CHECK_WP) && debugger.watchpointMatches(addr, S)) {
+    if ((flags & State::CHECK_WP) && debugger.watchpointMatches(addr, S, WatchAccess::WRITE)) {
         didReachWatchpoint(addr);
     }
 
@@ -1125,7 +1130,7 @@ Moira::readDataCache(u32 addr)
     if (!cached) return readBus<C, S, F>(addr);
 
     // Check if a watchpoint has been reached
-    if ((flags & State::CHECK_WP) && debugger.watchpointMatches(addr, S)) {
+    if ((flags & State::CHECK_WP) && debugger.watchpointMatches(addr, S, WatchAccess::READ)) {
         didReachWatchpoint(addr);
     }
 

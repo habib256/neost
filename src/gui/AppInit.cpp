@@ -172,6 +172,21 @@ static int parseCommandLine(App& A, int argc, char** argv, std::vector<std::stri
                 "                        (bits: up$01 down$02 left$04 right$08 fire$80)\n"
                 "  --mouse-at N S        mouse script from frame N: L/R/U/D = +/-8 px,\n"
                 "                        1/2 = left/right click, . = idle (1 frame each)\n"
+                "  --heat-at N CMD       Memory Heatmap window command at frame N (repeatable):\n"
+                "                        open, close, collapse, expand, float X Y W H, fit,\n"
+                "                        zoom PX, select ADDR, goto ADDR|SYMBOL, mode recent|\n"
+                "                        cumulative, opts K=V... (inspector=1, minimap=0...),\n"
+                "                        freeze, unfreeze, clear, range A B, jump|memview|\n"
+                "                        disasm (open the selection in another view), back,\n"
+                "                        forward, watchrange [r|w|rw|off], export PATH.png|.ppm,\n"
+                "                        hidpi 0|1|auto, stats (compose time), hot (inspector list);\n"
+                "                        gestures: point ADDR, at FX FY, item LABEL, tab NAME,\n"
+                "                        inwin NAME, reveal WIN, wheel DY [DX], burst N DY DX K TAG,\n"
+                "                        click|dclick [MODS+]BUTTON, drag, menu LABEL[/ENTRY],\n"
+                "                        key [MODS+]KEY, layout qwerty|azerty|azerty-pc, type TEXT,\n"
+                "                        dock NAME|central, resize W H, appsize W H, noise, wait N,\n"
+                "                        state TAG, tip TAG, dockwatch on|off, dump, shot PREFIX.\n"
+                "                        A driven run ignores the physical mouse and keyboard.\n"
                 "\n"
                 "Without a positional argument, the last ROM from neost.cfg is reloaded\n"
                 "(or EmuTOS US). A first argument that is a floppy image (not a TOS ROM)\n"
@@ -232,6 +247,16 @@ static int parseCommandLine(App& A, int argc, char** argv, std::vector<std::stri
         else if (a == "--mouse-at" && i + 2 < argc) {
             const long f = std::atol(argv[++i]);
             A.mouseAt.emplace_back(f, argv[++i]);
+        }
+        else if (a == "--heat-at" && i + 2 < argc) {
+            // Pilotage de la fenêtre Memory Heatmap (harnais, captures --shot-window).
+            const long f = std::atol(argv[++i]);
+            const char* cmd = argv[++i];
+            if (!heatMapScriptCommandValid(cmd)) {
+                std::fprintf(stderr, "[main] --heat-at: unknown command '%s'\n", cmd);
+                return 2;
+            }
+            A.heatAt.emplace_back(f, cmd);
         }
         else if (a == "--kiosk-monitor" && i + 1 < argc) A.kioskMonitor = std::atoi(argv[++i]);
         //   --audio-latency MS : coussin audio visé (défaut 85, borné [20,250] par Audio).
@@ -332,6 +357,7 @@ int appInit(App& A, int argc, char** argv) {
     Config& cfg = A.cfg;
     A.cfgPristine = cfg;      // référence figée pour le mode borne (cf. saveConfig)
     A.showHex = cfg.showHex; A.showCpu = cfg.showCpu; A.showBitmap = cfg.showBitmap;
+    A.showHeat = cfg.showHeat; A.heatOpts = cfg.heatOpts;
     A.showJoy = cfg.showJoy; A.showCfg = cfg.showCfg; A.showFloppy = cfg.showFloppy;
     A.showKbd = cfg.showKbd;
     // Disposition ancrée : un imgui.ini écrit par une version antérieure garde des
@@ -797,6 +823,8 @@ int appInit(App& A, int argc, char** argv) {
     }
     ImGui::StyleColorsDark();
     ImGui_ImplGlfw_InitForOpenGL(window, true);
+    // Harnais --heat-at : entrées physiques coupées dès maintenant (rappels d'ImGui posés).
+    if (!A.heatAt.empty()) heatHarnessInstall(A);
     // Disposition d'une version antérieure → on la resème une fois (cf. kUiVersion).
     if (uiLayoutOutdated) A.dockReset = true;
     ImGui_ImplOpenGL2_Init();

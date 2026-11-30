@@ -13,6 +13,7 @@
 // puisse lire `glue->memConfig_` en ligne — cf. mmuFastLimit(). C'est un en-tête
 // autonome de 30 lignes sans dépendance : aucun cycle d'inclusion possible.
 #include "core/MmuGlue.hpp"
+#include "core/HeatMap.hpp"
 #include "io/Fpu.hpp"
 #include "io/FalconNvram.hpp"
 #include "io/TtRtc.hpp"
@@ -160,18 +161,21 @@ public:
     //  CHEMIN CHAUD. Le décodage complet (overlay de boot, banques MMU, ROM,
     //  cartouche, MMIO) vit dans les variantes *Slow, hors ligne. Ici on ne traite
     //  que le cas ultra-majoritaire — RAM ordinaire en traduction identité — pour
-    //  qu'il s'inline chez l'appelant (Moira, blitter, DMA). Cf. mmuFastLimit().
+    //  qu'il s'inline chez l'appelant (Moira, blitter, DMA). Cf. cpuFastLimit().
+    //  Carte de chaleur attachée (setHeatSink) : les deux raccourcis sont FERMÉS
+    //  (limite RAM nulle, fenêtre ROM vide) et tout passe par les variantes *Slow,
+    //  seules à porter le test de la carte. Détachée, aucun test n'est ajouté ici.
     uint8_t read8(uint32_t addr) {
         addr = normalizeAddress(addr);
         // $0-$7 : la GLUE y sert la ROM à TOUTE lecture CPU (cf. read8Slow, rvec) —
         // exclus du chemin rapide, la copie RAM n'est pas ce que lit le 68000.
-        if (addr < mmuFastLimit() && addr >= 8) return ram[addr];
+        if (addr < cpuFastLimit() && addr >= 8) return ram[addr];
         // ROM TOS : deuxième source d'accès en volume — le code du TOS (et du GEM)
         // s'EXÉCUTE depuis la ROM, chaque mot d'opcode passe donc ici. `addr-romBase`
         // en arithmétique non signée : sous romBase le décalage déborde et le test
         // échoue, pas besoin d'une seconde comparaison.
         const uint32_t off = addr - romBase;
-        if (off < rom.size()) return rom[off];
+        if (off < romFastSize()) return rom[off];
         return read8Slow(addr);
     }
     void write8(uint32_t addr, uint8_t v) {
@@ -182,7 +186,7 @@ public:
         // [watchBase_, watchBase_+0x300) — l'équivalent du breakpoint tracking
         // Hatari « b ($addr).w ! ($addr).w :trace ». Désarmé : un test de bool.
         if (watchHook && addr - watchBase_ < 0x300u) watchHook(addr, v);
-        if (addr < mmuFastLimit()) { ram[addr] = v; return; }
+        if (addr < cpuFastLimit()) { ram[addr] = v; return; }
         write8Slow(addr, v);
     }
     // read16 a son propre chemin rapide plutôt que deux read8 : c'est l'accès le
@@ -193,14 +197,14 @@ public:
     // ne peut pas atteindre par construction.
     uint16_t read16(uint32_t address) {
         const uint32_t addr = normalizeAddress(address);
-        if (addr + 1 < mmuFastLimit() && addr >= 8)       // $0-$7 : ROM, cf. read8
+        if (addr + 1 < cpuFastLimit() && addr >= 8)       // $0-$7 : ROM, cf. read8
             return uint16_t((ram[addr] << 8) | ram[addr + 1]);
         const uint32_t off = addr - romBase;             // cf. read8 : non signé
         // ⚠ `off + 1` seul déborderait à 0 quand off == 0xFFFFFFFF (addr == romBase-1,
         // p.ex. $DFFFFF sous un TOS 256 Ko) → `0 < rom.size()` vrai → rom[0xFFFFFFFF]
         // (lecture hôte hors bornes). Le premier test `off < rom.size()` coupe ce cas
         // AVANT l'addition ; le second gère le mot à cheval sur la fin de ROM.
-        if (off < rom.size() && off + 1 < rom.size())
+        if (off < romFastSize() && off + 1 < romFastSize())
             return uint16_t((rom[off] << 8) | rom[off + 1]);
         return read16Slow(address);
     }
@@ -213,6 +217,10 @@ public:
     // vecteurs $0-$7 sur la ROM (réservé aux lectures CPU).
     // [D] gstmcu.v:132-138 @ 4a6db7cc (MiSTery a00deb5b) — mux ADDR : vidéo et son
     //     posent { 2'b0, snd } / vid_reg, toujours en cycle RAM (addrselb = 1).
+    // ⚠ Ces cycles n'enregistrent RIEN dans la carte de chaleur et gardent
+    // mmuFastLimit(), jamais fermé : la vidéo y passe à chaque mot affiché et
+    // n'est pas enregistrée. Le son DMA et les DMA disque se notent chez leur
+    // appelant (DmaSound::fifoRefill, dmaRead8/dmaWrite8).
     uint8_t ramCycleRead8(uint32_t addr) {
         addr &= ramCycleMask();
         if (addr < mmuFastLimit()) return ram[addr];
@@ -422,6 +430,45 @@ public:
     // Watch d'écriture (debug, cf. write8) : hook posé par Machine si NEOST_WATCH.
     uint32_t watchBase_ = 0xFF000000u;
     std::function<void(uint32_t, uint8_t)> watchHook;
+
+    // ---- Carte de chaleur (core/HeatMap.hpp) — outil d'observation, hors état ----
+    // Attacher ferme les chemins rapides inline (cpuFastLimit, romFastSize) : tout
+    // accès CPU, blitter ou hôte tombe alors dans read8Slow/write8Slow, qui sont
+    // strictement équivalents pour la RAM et la ROM et seuls à tester `heat_`.
+    // nullptr détache et rouvre les raccourcis. Machine::attachHeatMap branche aussi
+    // le CPU (exécution, fautes) et l'horloge.
+    void setHeatSink(HeatMap* h);
+    HeatMap* heatSink() const { return heat_; }
+    // Limites courantes des raccourcis, pour les tests : celle des chemins CPU
+    // inline (0 carte attachée) et celle des cycles RAM vidéo/DMA (jamais fermée).
+    uint32_t cpuFastLimitNow() const { return cpuFastLimit(); }
+    uint32_t mmuFastLimitNow() const { return mmuFastLimit(); }
+    // Accès vu par le CPU (ou par le blitter, ou par l'hôte — cf. heatHostActor),
+    // adresse logique telle que read8/write8 la reçoivent. `count` : cf. HeatMap::note.
+    void heatNoteAccess(uint32_t addr, unsigned n, bool write, bool count);
+    // Instruction retirée de `len` octets à `pc` (Cpu68k, à la retraite).
+    void heatNoteExec(uint32_t pc, uint32_t len);
+    // Cycle RAM d'un maître DMA (adresse posée sur le bus RAM, MMU seul).
+    void heatNoteRamCycle(uint32_t addr, unsigned n, bool write, HeatMap::Source src, bool count);
+    // Transfert par pointeur hôte (hostRamPtr) : plage RAM contiguë.
+    void heatNoteHostRange(uint32_t addr, uint32_t len, bool write, HeatMap::Source src);
+    // Posé autour des accès bus faits PAR L'HÔTE pendant une instruction (pilote
+    // GEMDOS servi dans le gestionnaire de l'opcode magique) : ils sortent en
+    // Master/hôte et non en lecture/écriture du CPU. Sans effet sur l'émulation.
+    bool heatHostActor = false;
+    struct HeatHostScope {
+        Bus& bus; bool saved;
+        explicit HeatHostScope(Bus& b) : bus(b), saved(b.heatHostActor) { b.heatHostActor = true; }
+        ~HeatHostScope() { bus.heatHostActor = saved; }
+    };
+    // Suspend l'enregistrement le temps d'une relecture interne qui n'est pas un
+    // cycle bus (remplissage de ligne du cache Mega STE). Les raccourcis restent
+    // fermés : la relecture prend le même chemin, seule la note est omise.
+    struct HeatPause {
+        Bus& bus; HeatMap* saved;
+        explicit HeatPause(Bus& b) : bus(b), saved(b.heat_) { b.heat_ = nullptr; }
+        ~HeatPause() { bus.heat_ = saved; }
+    };
     // Émulation disque dur GEMDOS (redirection des appels GEMDOS vers un dossier
     // hôte, port de Hatari gemdos.c). Non nul = HD GEMDOS actif : le CPU intercepte
     // alors les opcodes magiques de la cartouche système (cf. Cpu68k::run). Posé par
@@ -685,6 +732,23 @@ public:
     // Nombre de plages décrites — pour qu'un test puisse dire « la table n'est pas
     // vide » plutôt que de valider le vide.
     static std::size_t mmioTableSize();
+    // Plages et noms de la table, pour l'affichage (régions nommées de la carte de
+    // chaleur, core/HeatMapView) : rien d'autre que ce que la table déclare.
+    struct MmioRange { uint32_t lo, hi; const char* name; };
+    static std::vector<MmioRange> mmioRanges();
+    // Blocs que mmioRead8/mmioWrite8 décodent HORS de la table pour la machine
+    // courante (TT, Falcon) : palette et mode vidéo TT, SCSI et son DMA, DMA SCC,
+    // RTC, Videl, NVRAM… Vide sur ST/STE/Mega. Pour l'affichage seulement (carte de
+    // chaleur) ; tenue à jour avec le décodage qu'elle décrit (Bus.cpp, juste avant
+    // mmioRead8). `name` court, `longName` pour l'interface.
+    struct IoBlock { uint32_t lo, hi; const char* name; const char* longName; };
+    std::vector<IoBlock> machineIoBlocks() const;
+    // Nom de la puce qui répond à `addr` sur CETTE machine (porte claims comprise),
+    // nullptr si l'accès retomberait sur la GLUE. Aucun accès, aucun effet.
+    const char* mmioChipAt(uint32_t addr) const {
+        const MmioSlot* s = mmioSlotFor(addr);
+        return s ? s->name : nullptr;
+    }
 private:
 
     // Décodage de banques MMU ($FF8001) : adresse logique RAM (<4Mo) → index
@@ -739,6 +803,28 @@ private:
             rebuildMmuCache(conf);
         return mmuFastLimit_;
     }
+
+    // Raccourcis des SEULS chemins inline du CPU (read8/read16/write8). mmuFastLimit()
+    // garde son sens — la vidéo et les DMA (ramCycle*, videoRead16At) le lisent et ne
+    // doivent pas être ralentis par la carte de chaleur —, d'où ce membre dédié :
+    // cpuFastLimit_ = mmuFastLimit_, ou 0 carte attachée, recalculé par
+    // rebuildMmuCache et setHeatSink. Même revalidation, même coût qu'avant : la
+    // fermeture ne coûte AUCUN test. 68030 et fenêtre ROM : un ET avec fastMask_
+    // (tous bits à 1, ou 0 carte attachée), pas de branchement.
+    uint32_t cpuFastLimit() const {
+        if (machineHas68030(machine)) return static_cast<uint32_t>(ram.size()) & fastMask_;
+        const uint8_t conf = mmuConfNow();
+        if (conf != mmuCacheConf_ || ram.size() != mmuCacheRam_ || machine != mmuCacheMachine_)
+            rebuildMmuCache(conf);
+        return cpuFastLimit_;
+    }
+    std::size_t romFastSize() const { return rom.size() & fastMask_; }
+    mutable uint32_t cpuFastLimit_ = 0;
+    uint32_t fastMask_ = 0xFFFFFFFFu;
+    HeatMap* heat_ = nullptr;
+    // Région et décalage physiques d'une adresse CPU (cf. HeatMap) ; false hors
+    // de toute région (trou, banque vide).
+    bool heatLocate(uint32_t addr, bool write, HeatMap::Region& r, uint32_t& off) const;
 
     // Carte de bus error de l'espace IO ($FF8000-$FFFFFF), 1 octet par adresse
     // (1 = bus error, 0 = registre câblé ou « void »). Construite à la demande

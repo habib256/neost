@@ -436,6 +436,7 @@ void Bus::rebuildMmuCache(uint8_t conf) const {
     mmuCacheRam_     = ram.size();
     mmuCacheMachine_ = machine;         // cf. clé de revalidation (Bus.hpp)
     mmuFastLimit_ = 0;
+    cpuFastLimit_ = 0;                  // raccourci CPU (cf. cpuFastLimit)
 
     const uint32_t mmuB0 = mmuBank0Size(conf, machine);
     // Même règle que mmuTranslate : seuls ST / Mega ST utilisent les bits 0-1 pour
@@ -450,6 +451,7 @@ void Bus::rebuildMmuCache(uint8_t conf) const {
     if (mmuB1 == ramB1 && ramB1 != 0) lim += ramB1;     // banque 1 aussi
     lim = std::min<uint64_t>(lim, ram.size());
     mmuFastLimit_ = static_cast<uint32_t>(std::min<uint64_t>(lim, 0x400000u));
+    cpuFastLimit_ = mmuFastLimit_ & fastMask_;    // carte de chaleur attachée : 0, chemin lent
 
     // Garde-fou de développement : le raccourci DOIT rendre exactement ce que rend
     // le décodage complet, aux bornes comme au milieu. Une divergence ici serait une
@@ -488,6 +490,101 @@ uint8_t* Bus::hostRamPtr(uint32_t addr, uint32_t len) {
 }
 
 // -----------------------------------------------------------------------------
+//  Carte de chaleur (core/HeatMap.hpp). Tout ce qui suit n'est appelé QUE carte
+//  attachée : ni wait state, ni sync, ni lecture à effet de bord, ni cpuDb, ni
+//  ioAccessWidth_ — la trajectoire de la machine ne dépend pas de la carte.
+// -----------------------------------------------------------------------------
+void Bus::setHeatSink(HeatMap* h) {
+    heat_ = h;
+    fastMask_ = h ? 0u : 0xFFFFFFFFu;
+    // Clés de revalidation périmées : le prochain cpuFastLimit() reconstruit tout,
+    // rebuildMmuCache recopiant alors la même règle.
+    cpuFastLimit_ = mmuFastLimit_ & fastMask_;
+}
+
+// Décodage du point de vue d'un accès CPU, dans le MÊME ordre que read8Slow et
+// write8Slow pour les zones indexées. Une écriture en ROM ou dans les E/S (qui
+// faute ou non) garde sa région : elle est enregistrée à l'adresse visée.
+bool Bus::heatLocate(uint32_t addr, bool write, HeatMap::Region& r, uint32_t& off) const {
+    addr = normalizeAddress(addr);
+    if (machine == MachineType::Tt && addr >= kTtRamBase) {
+        off = addr - kTtRamBase;
+        r = HeatMap::Region::TtRam;
+        return off < ttRam.size();
+    }
+    // $0-$7 : la GLUE sert la ROM aux lectures (cf. read8Slow) ; une écriture vise la RAM.
+    if (!write && addr < 8 && addr < rom.size()) { r = HeatMap::Region::Rom; off = addr; return true; }
+    if (addr < stRamWindowEnd()) {
+        const int64_t phys = mmuTranslate(addr);   // un miroir MMU allume la cellule physique
+        if (phys < 0) return false;                // banque vide : aucune cellule
+        r = HeatMap::Region::StRam; off = static_cast<uint32_t>(phys);
+        return true;
+    }
+    if (addr - romBase < romWindowSize()) { r = HeatMap::Region::Rom; off = addr - romBase; return true; }
+    if (steCartWindow(addr)) {
+        r = HeatMap::Region::Cart;
+        off = ((addr >= 0xDC0000u) ? 0x10000u : 0u) | (addr & 0xFFFFu);
+        return true;
+    }
+    if (!steCartRelocated() && addr >= stmap::CART_BASE && addr < stmap::CART_END) {
+        r = HeatMap::Region::Cart; off = addr - stmap::CART_BASE; return true;
+    }
+    if (addr >= stmap::MMIO_BASE && addr <= 0xFFFFFFu) {
+        r = HeatMap::Region::Io; off = addr - stmap::MMIO_BASE; return true;
+    }
+    return false;                                  // trou : ignoré dans ce lot
+}
+
+void Bus::heatNoteAccess(uint32_t addr, unsigned n, bool write, bool count) {
+    if (!heat_) return;
+    HeatMap::Region r; uint32_t off;
+    if (!heatLocate(addr, write, r, off)) return;
+    if (blitterMasterAccess) { heat_->note(HeatMap::Master, r, off, n, 0, HeatMap::Source::Blitter, count); return; }
+    if (heatHostActor)       { heat_->note(HeatMap::Master, r, off, n, 0, HeatMap::Source::Host, count); return; }
+    // Sans CPU branché (Bus seul des tests), l'accès est une donnée CPU sans PC.
+    uint32_t pc = 0;
+    const Cpu68k::HeatAccess kind = cpu ? cpu->heatAccess(pc) : Cpu68k::HeatAccess::Data;
+    switch (kind) {
+        case Cpu68k::HeatAccess::Fetch:   return;   // prélecture : vue en Exec à la retraite
+        case Cpu68k::HeatAccess::Outside:           // hors instruction : l'hôte (sonde, dump…)
+            heat_->note(HeatMap::Master, r, off, n, 0, HeatMap::Source::Host, count);
+            return;
+        case Cpu68k::HeatAccess::Data:
+            heat_->note(write ? HeatMap::Write : HeatMap::Read, r, off, n, pc, HeatMap::Source::None, count);
+            return;
+    }
+}
+
+void Bus::heatNoteExec(uint32_t pc, uint32_t len) {
+    if (!heat_) return;
+    HeatMap::Region r; uint32_t off;
+    if (heatLocate(pc, false, r, off)) heat_->note(HeatMap::Exec, r, off, len);
+}
+
+void Bus::heatNoteRamCycle(uint32_t addr, unsigned n, bool write, HeatMap::Source src, bool count) {
+    (void)write;   // Master ne distingue pas le sens dans ce lot
+    if (!heat_) return;
+    const int64_t phys = mmuTranslate(addr & ramCycleMask());
+    if (phys < 0) return;
+    heat_->note(HeatMap::Master, HeatMap::Region::StRam, static_cast<uint32_t>(phys), n, 0, src, count);
+}
+
+void Bus::heatNoteHostRange(uint32_t addr, uint32_t len, bool write, HeatMap::Source src) {
+    (void)write;
+    if (!heat_ || len == 0) return;
+    addr = normalizeAddress(addr);
+    // Même décodage que hostRamPtr : la plage est contiguë dans une seule RAM.
+    if (machine == MachineType::Tt && addr >= kTtRamBase) {
+        heat_->note(HeatMap::Master, HeatMap::Region::TtRam, addr - kTtRamBase, len, 0, src);
+        return;
+    }
+    if (addr >= stRamWindowEnd()) return;
+    const int64_t phys = mmuTranslate(addr);
+    if (phys >= 0)
+        heat_->note(HeatMap::Master, HeatMap::Region::StRam, static_cast<uint32_t>(phys), len, 0, src);
+}
+
+// -----------------------------------------------------------------------------
 //  Lecture / écriture 8 bits — point d'aiguillage central du bus.
 // -----------------------------------------------------------------------------
 // Décodage COMPLET. Le cas ultra-majoritaire (RAM ordinaire) est traité en ligne
@@ -495,6 +592,11 @@ uint8_t* Bus::hostRamPtr(uint32_t addr, uint32_t len) {
 // la RAM quand la config MMU n'est pas en traduction identité.
 uint8_t Bus::read8Slow(uint32_t addr) {
     addr = normalizeAddress(addr);
+    // Carte de chaleur : seul site de la note côté lecture (CPU, blitter, hôte) —
+    // attachée, elle ferme les raccourcis inline et tout arrive ici. Un accès mot
+    // ou long y arrive octet par octet (read16Slow, read32) : les deux octets
+    // datent leur cellule, seul celui qui l'ouvre la compte.
+    if (heat_) heatNoteAccess(addr, 1, false, ioAccessWidth_ == 1 || !(addr & HeatMap::kCellMask));
     if (machine == MachineType::Tt && addr >= kTtRamBase) {
         const uint32_t off = addr - kTtRamBase;
         return off < ttRam.size() ? ttRam[off] : 0xFF;
@@ -605,6 +707,7 @@ uint8_t Bus::read8Slow(uint32_t addr) {
 
 void Bus::write8Slow(uint32_t addr, uint8_t v) {
     addr = normalizeAddress(addr);
+    if (heat_) heatNoteAccess(addr, 1, true, ioAccessWidth_ == 1 || !(addr & HeatMap::kCellMask));   // cf. read8Slow
     if (machine == MachineType::Tt && addr >= kTtRamBase) {
         const uint32_t off = addr - kTtRamBase;
         if (off < ttRam.size()) ttRam[off] = v;
@@ -1011,6 +1114,9 @@ bool Bus::megaSteCacheUpdate(uint32_t addr, int size, uint16_t val, bool write, 
 uint8_t Bus::dmaRead8(uint32_t addr) {
     addr &= stmap::ADDR_MASK;
     if (addr >= stRamWindowEnd()) return 0x00;
+    // Carte de chaleur : Master/disque. Le flux arrive octet par octet : chaque
+    // octet date sa cellule, celui qui l'ouvre la compte.
+    if (heat_) heatNoteRamCycle(addr, 1, false, HeatMap::Source::Disk, !(addr & HeatMap::kCellMask));
     // Accès OCTET : une banque vide relit l'octet bas du bus ouvert (VoidMem_bget),
     // quelle que soit la largeur du dernier accès CPU.
     const uint8_t saved = ioAccessWidth_;
@@ -1028,6 +1134,7 @@ void Bus::dmaWrite8(uint32_t addr, uint8_t v) {
     // d'un pointeur DMA dégénéré à 0 ; ce n'est plus nécessaire, toute lecture CPU de
     // $0-$7 rend la ROM (read8, rvec).
     if (watchHook && addr - watchBase_ < 0x300u) watchHook(addr, v);   // NEOST_WATCH (cf. write8)
+    if (heat_) heatNoteRamCycle(addr, 1, true, HeatMap::Source::Disk, !(addr & HeatMap::kCellMask));   // cf. dmaRead8
     ramCycleWrite8(addr, v);
 }
 
@@ -1176,6 +1283,8 @@ void Bus::write16(uint32_t addr, uint16_t v) {
     // les DEUX octets avant que BUSY ne démarre run() (sinon skew périmé → plans
     // d'icône désalignés). Cf. Blitter::write16.
     if (addr >= 0xFF8A00 && addr + 1 <= 0xFF8A3F && blitter && machineHasBlitter(machine)) {
+        // Carte de chaleur : ce raccourci évite write8Slow, la note se fait ici.
+        if (heat_) heatNoteAccess(addr, 2, true, true);
         blitter->write16(addr, v);
         ioAccessWidth_ = saved;        // NE PAS fuiter la largeur (sinon les bus-errors octet restent désarmées)
         return;
@@ -1189,6 +1298,7 @@ void Bus::write32(uint32_t addr, uint32_t v) {
     const uint8_t saved = ioAccessWidth_;
     ioAccessWidth_ = 4;
     if (addr >= 0xFF8A00 && addr + 3 <= 0xFF8A3F && blitter && machineHasBlitter(machine)) {
+        if (heat_) heatNoteAccess(addr, 4, true, true);   // cf. write16
         blitter->write32(addr, v);    // écriture LONG atomique (idem write16)
         ioAccessWidth_ = saved;        // restaure la largeur (cf. write16)
         return;
@@ -1521,6 +1631,15 @@ const Bus::MmioSlot* Bus::mmioTable(std::size_t& count) {
 
 std::size_t Bus::mmioTableSize() { std::size_t n = 0; mmioTable(n); return n; }
 
+std::vector<Bus::MmioRange> Bus::mmioRanges() {
+    std::size_t n = 0;
+    const MmioSlot* t = mmioTable(n);
+    std::vector<MmioRange> v;
+    v.reserve(n);
+    for (std::size_t i = 0; i < n; ++i) v.push_back({t[i].lo, t[i].hi, t[i].name});
+    return v;
+}
+
 bool Bus::mmioTableDisjoint(const char** a, const char** b) {
     std::size_t n = 0;
     const MmioSlot* t = mmioTable(n);
@@ -1652,6 +1771,10 @@ void Bus::runTtSccDma() {
             ttSccDmaControl_ = (ttSccDmaControl_ & ~kSccDmaEnable) | kSccDmaError;
             break;
         }
+        // Carte de chaleur : transfert par pointeur → Master/hôte. En réception,
+        // l'octet n'atteint la RAM qu'au vidage du long mot (lane 3) ; on date
+        // l'octet visé, sens compris, à chaque service.
+        if (heat_) heatNoteHostRange(ttSccDmaAddress_, 1, !transmit, HeatMap::Source::Host);
         if (transmit) {
             scc->write8(0xFF8C83u, *byte);
         } else {
@@ -1677,6 +1800,53 @@ void Bus::syncTtPaletteToSt(unsigned index) {
     const unsigned bank = ttVideoMode() & 15;
     const uint16_t tt = ttVideoPalette(static_cast<uint8_t>(bank * 16 + index));
     shifter->palette[index] = uint16_t(((tt & 0xEEE) >> 1) | ((tt & 0x111) << 3));
+}
+
+// Blocs décodés ci-dessous hors de la table MMIO (cf. Bus.hpp machineIoBlocks).
+// Chaque ligne reprend une condition de mmioRead8/mmioWrite8 ; les grades sont
+// ceux des sources que ce décodage cite déjà.
+std::vector<Bus::IoBlock> Bus::machineIoBlocks() const {
+    std::vector<IoBlock> v;
+    if (machine == MachineType::Tt) {
+        // [B] Atari TT030 Hardware Reference Manual, juin 1990, §III.8.1 et §V :
+        //     registre de mode vidéo TT et 256 couleurs de la palette TT.
+        v.push_back({0xFF8262u, 0xFF8263u, "tt-video", "TT video mode (shift mode, bank)"});
+        v.push_back({0xFF8400u, 0xFF85FFu, "tt-palette", "TT palette (256 colours)"});
+        // [E] Adresses du DMA SCSI et du NCR 5380 telles que TtScsi les décode, non
+        //     relues ici dans le manuel TT (document scanné sans texte). Tranché par :
+        //     la carte des E/S du TT030 Hardware Reference Manual, §V.
+        v.push_back({0xFF8700u, 0xFF8715u, "scsi-dma", "TT SCSI DMA"});
+        v.push_back({0xFF8780u, 0xFF878Fu, "scsi", "TT SCSI NCR 5380"});
+        // [B] Atari TT030 Hardware Reference Manual, juin 1990, §II.7 et VI : MC146818A.
+        v.push_back({0xFF8961u, 0xFF8961u, "tt-rtc", "TT real-time clock (MC146818A) index"});
+        v.push_back({0xFF8963u, 0xFF8963u, "tt-rtc", "TT real-time clock (MC146818A) data"});
+        // [B] Atari TT030 Hardware Reference Manual, juin 1990, §V, « DMA SCC ».
+        v.push_back({0xFF8C00u, 0xFF8C15u, "scc-dma", "TT SCC DMA"});
+        // [B] Atari TT030/32 C301762-001 rév. G, feuille 2 : J203-7 vers D30 (cf. mmioRead8).
+        v.push_back({0xFF9200u, 0xFF9201u, "dip", "TT configuration switches"});
+    } else if (machine == MachineType::Falcon) {
+        // [D] Hatari src/stMemory.c:423-460 @ 36a8acf0 (straps RAM et moniteur) et
+        //     contrôle du bus (vitesse, mode compatible) en $FF8007.
+        v.push_back({0xFF8006u, 0xFF8007u, "falcon-cfg", "Falcon configuration and bus control"});
+        // [D] Hatari src/ioMemTabFalcon.c:243-291 @ 36a8acf0 : latches du Videl.
+        v.push_back({0xFF820Eu, 0xFF8211u, "videl", "Videl line offset and width"});
+        v.push_back({0xFF8266u, 0xFF8267u, "videl", "Videl shift mode (SPSHIFT)"});
+        v.push_back({0xFF8282u, 0xFF8291u, "videl", "Videl horizontal timing"});
+        v.push_back({0xFF82A2u, 0xFF82ADu, "videl", "Videl vertical timing"});
+        v.push_back({0xFF82C0u, 0xFF82C3u, "videl", "Videl clock and video mode"});
+        // [C] TOS 4.04 $E0003E initialise la direction GPIO du Crossbar.
+        v.push_back({0xFF8940u, 0xFF8943u, "gpio", "Crossbar GPIO"});
+        // [E] NVRAM du Falcon par index/donnée, comme FalconNvram la décode.
+        v.push_back({0xFF8961u, 0xFF8961u, "nvram", "NVRAM / clock index"});
+        v.push_back({0xFF8963u, 0xFF8963u, "nvram", "NVRAM / clock data"});
+        // [D] Hatari src/ioMemTabFalcon.c:171-174 @ 36a8acf0, DIP par défaut.
+        v.push_back({0xFF9200u, 0xFF9200u, "dip", "Falcon DIP switches"});
+        // [D] Hatari src/falcon/videl.c:255-260 @ 36a8acf0 : palette Videl R6 G6 00 B6.
+        v.push_back({0xFF9800u, 0xFF9BFFu, "videl-palette", "Videl palette (256 colours)"});
+        // Non décodés par NeoST, donc non nommés : DSP ($FFA200, simple absence de
+        // bus error), IDE, matrice du Crossbar hors GPIO.
+    }
+    return v;
 }
 
 uint8_t Bus::mmioRead8(uint32_t addr) {

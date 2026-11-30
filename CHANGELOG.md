@@ -1,5 +1,45 @@
 # Changelog — NeoST
 
+## 2026-11-29 — Carte de chaleur des accès mémoire
+
+- Une fenêtre « Memory Heatmap » du débogueur montre, mot par mot, ce que le
+  CPU lit, écrit et exécute et ce que touchent le blitter, les DMA disque et
+  son et les transferts de l’hôte, sur la ST-RAM, la TT-RAM, la ROM, la
+  cartouche et les registres d’E/S. Elle se zoome jusqu’aux valeurs, nomme les
+  régions et les variables système du TOS, marque la mémoire écran et peut se
+  figer. L’enregistreur n’est branché que tant que la fenêtre est affichée et
+  ne change pas la trajectoire de la machine.
+- Un inspecteur donne l’âge, le compte et l’instruction du dernier lecteur et
+  du dernier écrivain d’une cellule, ainsi que les cellules les plus
+  sollicitées. Une minicarte, une sélection de plage, un historique des sauts
+  et un export PPM complètent la fenêtre.
+- La vue mémoire affiche toute adresse lisible sans effet de bord, ROM,
+  cartouche et TT-RAM comprises. Le désassembleur montre une adresse choisie
+  et revient au PC à la demande. La carte ouvre l’une ou l’autre sur une
+  cellule.
+- Les raccourcis de la carte ne prennent une touche que lorsque le pointeur la
+  survole ; le reste du clavier va au ST, sans clic pour le lui rendre. Le
+  bouton central ne capture plus la souris au-dessus d’une fenêtre du
+  débogueur.
+- `neost-headless --heatmap` et `--heatmap-top` écrivent la carte et le
+  classement. Le harnais `--heat-at` du GUI injecte souris et clavier par les
+  chemins réels ; `tools/run_heatmap_gestures.py` en joue les gestes.
+- Le débogueur surveille une plage de taille quelconque, en lecture, en
+  écriture ou les deux, pour le coût d’un seul octet. La carte pose ces
+  surveillances sur une cellule ou une plage, la liste du débogueur les montre
+  et les retire, et `neost-headless --watch LO-HI:r|w|rw` les accepte.
+- L’export de la carte s’écrit en PNG, sans dépendance nouvelle ; `--heatmap`
+  choisit PNG ou PPM selon l’extension.
+- Les étiquettes de l’axe ne se chevauchent plus et ne sont plus coupées au bord
+  de la carte, ni les noms de région. La minicarte se lit d’un coup d’œil.
+- Les raccourcis + et − de la carte suivent la disposition du clavier : ils
+  marchent en AZERTY. Échap ferme les menus de la fenêtre. Le défilement
+  horizontal déplace la vue.
+- Le débogueur ouvert depuis la carte ne recouvre plus l’écran ST quand la carte
+  a quitté son emplacement d’ancrage ; il se place dessous.
+- Le harnais clique chaque bouton à sa place, joue trackpad, AZERTY, ancrage et
+  redimensionnement, et ignore la vraie souris et le vrai clavier pendant un run.
+
 ## 2026-11-29 — Changement de ROM, écritures disque et pilotage headless
 
 - Lors d’un changement de ROM, le cœur vérifie la compatibilité avec le

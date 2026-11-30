@@ -71,6 +71,8 @@
 #include "util/Unknowns.hpp"   // --unknowns : passages dans les chemins [F]
 #include "headless/Observe.hpp" // sondes, hachages de cellule, capture PPM
 #include "headless/Server.hpp"  // --server : boucle de commandes stdin/stdout
+#include "core/WatchSpec.hpp"   // --watch : octet ou plage typée
+#include "headless/HeatReport.hpp" // --heatmap / --heatmap-top : carte de chaleur
 
 // Machine et consorts vivent dans l'espace global ; l'outillage récent est rangé
 // sous neost::. Deux alias pour ne pas alourdir chaque appel.
@@ -95,7 +97,9 @@ void usage() {
         "  --symbols FILE    symbol table (nm-style .sym OR a TOS $601A executable)\n"
         "  --symbols-base HEX  relocation base added to the symbols of a TOS executable\n"
         "  --break-sym NAME  breakpoint on a symbol (requires --symbols; repeatable)\n"
-        "  --watch HEX       memory watchpoint (read/write access; break-after; repeatable)\n"
+        "  --watch SPEC      memory watchpoint, break-after, repeatable. HEX: any access to that\n"
+        "                    byte; LO-HI[:r|w|rw]: a read, a write or either (default) in the\n"
+        "                    range, bounds included, any size at the cost of one\n"
         "  --save-state FILE write the full state (save-state) at the end of the run\n"
         "                    (after --keys / --walk-mouse, like --screenshot)\n"
         "  --load-state FILE restore a state BEFORE running (same machine config required)\n"
@@ -288,6 +292,20 @@ void usage() {
         "                    slots, for an external driver (see docs/OPENDST.md)\n"
         "  --server-slots N  number of in-memory state slots (default 64, max 4096)\n"
         "  --screenshot PPM  dump the final framebuffer in PPM format\n"
+        "  --heatmap FILE    record memory accesses from the start and write a heat map of\n"
+        "                    all memory at the end, PNG if FILE ends in .png, else PPM\n"
+        "                    (1024 px wide): columns ST-RAM | TT-RAM |\n"
+        "                    ROM | cartridge + I/O, 16-bit cells, 512 per row, address 0 at\n"
+        "                    the bottom; red = written, blue = read, green = executed, amber\n"
+        "                    = other bus master (blitter, DMA), mixed when combined; grey\n"
+        "                    background = bits set in the word; left rails = named regions\n"
+        "                    and, white, the memory the video shows\n"
+        "  --heatmap-mode M  recent (default: fade over --heatmap-fade frames, dim trail of\n"
+        "                    everything touched) or cumulative (log of access counts)\n"
+        "  --heatmap-fade N  recent mode: fade horizon in frames, 1..1500 (default 25)\n"
+        "  --heatmap-top N   print, per access type, the N most used cells on stdout:\n"
+        "                    'heat: R|W|X|M $ADDR count=.. pc=$..|src=..' (implies a map;\n"
+        "                    same ranking as the GUI inspector: count, then address)\n"
         "  --unknowns JSON   write the [F] unknown sites reached (NEOST_F) and their hit counts\n"
         "  --shot-every N P  dump a PPM every N frames, named P<frame>.ppm (P00060.ppm,\n"
         "                    P00120.ppm... for N=60); P<F>.ppm shows the screen after F\n"
@@ -1616,7 +1634,7 @@ int main(int argc, char** argv) {
     bool        haveUntil  = false;
     uint32_t    untilPc    = 0;
     std::vector<uint32_t> breakAddrs;            // --break HEX : breakpoints PC (répétable)
-    std::vector<uint32_t> watchAddrs;            // --watch HEX : watchpoints mémoire (répétable)
+    std::vector<neost::watchspec::Spec> watchSpecs;   // --watch SPEC : octet ou plage typée (répétable)
     bool        saveStateTest = false;            // --save-state-test : run N → save → modif → load → re-save == save
     std::string saveStatePath;                    // --save-state FILE : écrit l'état à la fin de la boucle
     std::string loadStatePath;                    // --load-state FILE : restaure l'état AVANT de tourner
@@ -1713,6 +1731,11 @@ int main(int argc, char** argv) {
     int         probeEvery  = 0;      // 0 = pas d'échantillonnage
     int         archHashEvery = 0;    // --arch-hash-every : empreinte indépendante du cœur CPU
     int         stateHashEvery = 0;   // --state-hash-every : empreinte de l'état complet (StateArchive)
+    // Carte de chaleur des accès mémoire (core/HeatMap.hpp) : attachée dès le départ,
+    // rendue en fin de run. Observation pure, sans effet sur l'émulation.
+    std::string heatmapPath;          // --heatmap FICHIER (.png ou PPM)
+    int         heatmapTop = 0;       // --heatmap-top N (active la couche détail)
+    neost::heatview::Options heatmapOpt;  // --heatmap-mode / --heatmap-fade
     // --server : la même machine, conduite au tuyau au lieu d'être rejouée en entier
     // à chaque itération. Cf. headless/Server.cpp et docs/OPENDST.md.
     bool        serverMode  = false;
@@ -1780,6 +1803,18 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--regs"))       regs      = true;
         else if (!std::strcmp(a, "--irq"))        irq       = true;
         else if (!std::strcmp(a, "--screenshot")) shotPath  = next(a);
+        else if (!std::strcmp(a, "--heatmap"))    heatmapPath = next(a);
+        else if (!std::strcmp(a, "--heatmap-top")) heatmapTop = int(argInt(a, next(a), 1, 1000000LL));
+        else if (!std::strcmp(a, "--heatmap-fade")) heatmapOpt.fadeFrames = int(argInt(a, next(a), 1, 1500LL));
+        else if (!std::strcmp(a, "--heatmap-mode")) {
+            const char* m = next(a);
+            if (!std::strcmp(m, "recent")) heatmapOpt.cumulative = false;
+            else if (!std::strcmp(m, "cumulative")) heatmapOpt.cumulative = true;
+            else {
+                std::fprintf(stderr, "--heatmap-mode expects recent or cumulative (got '%s')\n", m);
+                return 2;
+            }
+        }
         else if (!std::strcmp(a, "--unknowns"))   unknownsPath = next(a);
         else if (!std::strcmp(a, "--disk"))       { diskPath  = next(a); diskRequested = true; }
         else if (!std::strcmp(a, "--no-disk"))    { diskPath.clear(); diskRequested = false; }
@@ -2248,7 +2283,12 @@ int main(int argc, char** argv) {
         }
         else if (!std::strcmp(a, "--until-pc"))   { untilPc = argHex(a, next(a)); haveUntil = true; }
         else if (!std::strcmp(a, "--break"))      breakAddrs.push_back(argHex(a, next(a)));
-        else if (!std::strcmp(a, "--watch"))      watchAddrs.push_back(argHex(a, next(a)));
+        else if (!std::strcmp(a, "--watch")) {
+            const char* t = next(a);
+            neost::watchspec::Spec s;
+            if (!neost::watchspec::parse(t, s)) badArg(a, t, "HEX, LO-HI or LO-HI:r|w|rw (hex addresses)");
+            watchSpecs.push_back(s);
+        }
         else if (!std::strcmp(a, "--save-state-test")) saveStateTest = true;
         else if (!std::strcmp(a, "--save-state")) saveStatePath = next(a);
         else if (!std::strcmp(a, "--load-state")) loadStatePath = next(a);
@@ -2301,7 +2341,7 @@ int main(int argc, char** argv) {
         // hit GELAIT le CPU et le protocole continuait de répondre « ok frame=… » sur
         // une machine figée — mesuré : compteur 200 Hz arrêté à la trame 10, RC=0.
         // --until-pc pose le même point d'arrêt temporaire.
-        if (!breakAddrs.empty() || !watchAddrs.empty() || !breakSyms.empty() || haveUntil) {
+        if (!breakAddrs.empty() || !watchSpecs.empty() || !breakSyms.empty() || haveUntil) {
             std::fprintf(stderr, "[server] --break/--watch/--break-sym/--until-pc are not "
                                  "supported in server mode (a hit would freeze the CPU "
                                  "silently); use the --frames loop\n");
@@ -2335,6 +2375,7 @@ int main(int argc, char** argv) {
         refuse(walkMouse, "--walk-mouse");
         refuse(stateHashEvery > 0, "--state-hash-every");
         refuse(archHashEvery > 0, "--arch-hash-every");
+        refuse(!heatmapPath.empty() || heatmapTop > 0, "--heatmap/--heatmap-top");
         refuse(traceFrom > 0, "--trace-from");
         if (!refused.empty()) {
             std::fprintf(stderr, "[server] %s: not supported in server mode — only the --frames "
@@ -2852,6 +2893,16 @@ int main(int argc, char** argv) {
         // --trace-from N > 0 : le hook n'est branché qu'à la trame N (boucle principale).
     }
 
+    // --heatmap / --heatmap-top : carte attachée avant le reset, pour voir le boot
+    // entier. Le garde la détache avant sa destruction (sorties anticipées comprises).
+    HeatMap heatMap;
+    struct HeatDetach { Machine& m; bool on; ~HeatDetach() { if (on) m.attachHeatMap(nullptr); } }
+        heatDetach{machine, !heatmapPath.empty() || heatmapTop > 0};
+    if (heatDetach.on) {
+        heatMap.setDetail(heatmapTop > 0 || heatmapOpt.cumulative);   // comptes : top N, mode cumulé
+        machine.attachHeatMap(&heatMap);
+    }
+
     // Mode déterministe absolu : les horloges de date (RTC Mega ST(E), IKBD, UltraSatan)
     // doivent être constantes. Sinon EmuTOS STE affiche l'heure système réelle sur le
     // bureau, ce qui casse la comparaison pixel au pixel (test `etos_ste_boot`).
@@ -3060,7 +3111,10 @@ int main(int argc, char** argv) {
         return finishPrinter((stateEq && screenEq) ? 0 : 1);
     }
     for (uint32_t a : breakAddrs) machine.cpu.setBreakpoint(a);   // débogueur : breakpoints PC
-    for (uint32_t a : watchAddrs) machine.cpu.setWatchpoint(a);   // débogueur : watchpoints mémoire
+    for (const auto& w : watchSpecs) {                            // débogueur : watchpoints mémoire
+        if (w.range) machine.cpu.setWatchRange(w.lo, w.hi, w.kind);
+        else machine.cpu.setWatchpoint(w.lo);
+    }
     for (const std::string& s : breakSyms) {
         uint32_t a = 0;
         if (symbols.lookup(s, a)) { machine.cpu.setBreakpoint(a);
@@ -3505,7 +3559,13 @@ int main(int argc, char** argv) {
             const std::string sym = symbols.nameFor(bpa, &off);
             char label[128] = "";
             if (!sym.empty()) std::snprintf(label, sizeof label, " <%s+%u>", sym.c_str(), off);
-            if (isW)   // break-after : bpa = adresse DONNÉE accédée, PC = instruction suivante
+            uint32_t wLo = 0, wHi = 0;
+            uint8_t wKind = 0, wAccess = 0;
+            if (isW && machine.cpu.watchRangeHit(wLo, wHi, wKind, &wAccess))   // plage typée
+                std::fprintf(stderr, "[headless] WATCH %s $%06X%s in $%06X-$%06X:%s (frame %d) \xe2\x80\x94 PC=$%06X: %s\n",
+                             wAccess == Cpu68k::WatchWrite ? "write" : "read", bpa, label, wLo, wHi,
+                             wKind == 1 ? "r" : wKind == 2 ? "w" : "rw", frame, pc, dis);
+            else if (isW)   // break-after : bpa = adresse DONNÉE accédée, PC = instruction suivante
                 std::fprintf(stderr, "[headless] WATCH access $%06X%s (frame %d) \xe2\x80\x94 PC=$%06X: %s\n",
                              bpa, label, frame, pc, dis);
             else
@@ -3654,6 +3714,22 @@ int main(int argc, char** argv) {
             std::fprintf(stderr, "[headless] FAILED screenshot %s\n", shotPath.c_str());
             outFail = true;
         }
+    }
+
+    if (heatDetach.on) {
+        machine.cpu.heatFlush();                 // dernière instruction retirée
+        std::fprintf(stderr, "[headless] heatmap: %zu page(s) of 4 KB touched, %llu clear(s)\n",
+                     heatMap.allocatedPages(), static_cast<unsigned long long>(heatMap.epoch()));
+        if (!heatmapPath.empty()) {
+            if (neost::heatreport::writeHeatImage(heatMap, machine, heatmapPath.c_str(), heatmapOpt,
+                                                machine.frameCycles()))
+                std::fprintf(stderr, "[headless] heatmap → %s\n", heatmapPath.c_str());
+            else {
+                std::fprintf(stderr, "[headless] FAILED heatmap %s\n", heatmapPath.c_str());
+                outFail = true;
+            }
+        }
+        if (heatmapTop > 0) neost::heatreport::printTop(heatMap, machine.bus, symbols, heatmapTop);
     }
 
     // --disasm ADDR,LEN : désassemble LEN octets à partir de ADDR (hexa) via Moira.

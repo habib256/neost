@@ -111,6 +111,8 @@ void DmaSound::fifoRefill() {
     // « DMA snd fifo refill » d'Hatari → diff direct des séquences adr/contenu.
     static const bool trace = std::getenv("NEOST_DMASND_TRACE") != nullptr;
     while (8 - fifoNb_ >= 2) {
+        // Carte de chaleur : Master/son (ramCycleRead8 n'enregistre rien lui-même).
+        if (bus_.heatSink()) bus_.heatNoteRamCycle(curAddr_, 2, false, HeatMap::Source::Sound, true);
         fifo_[(fifoPos_ + fifoNb_ + 0) & 7] = int8_t(bus_.ramCycleRead8(curAddr_));
         fifo_[(fifoPos_ + fifoNb_ + 1) & 7] = int8_t(bus_.ramCycleRead8(curAddr_ + 1));
         if (trace)

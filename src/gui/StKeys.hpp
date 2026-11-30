@@ -87,6 +87,15 @@ uint8_t positionalScancode(int glfwKey);
 // du callback clavier), transmis à glfwGetKeyName.
 uint8_t scancodeFor(int glfwKey, int glfwScancode);
 
+// Caractère que la disposition hôte donne à une touche imprimable (glfwGetKeyName,
+// sans modificateur), nullptr sinon. Seul point d'accès à la disposition : le
+// scancode ST (scancodeFor) et les raccourcis de la carte de chaleur passent par lui.
+// Un harnais peut le remplacer (setKeyNameHook) pour jouer une autre disposition
+// (AZERTY…) sans la poser sur l'hôte ; nullptr rétablit glfwGetKeyName.
+const char* hostKeyName(int glfwKey, int glfwScancode);
+using KeyNameHook = const char* (*)(int glfwKey, int glfwScancode);
+void setKeyNameHook(KeyNameHook hook);
+
 // Lit le pays du TOS chargé dans son en-tête ROM et arme les surcharges
 // symboliques. À rappeler à CHAQUE changement de ROM (le pays peut changer).
 void setCountryFromTos(const std::vector<uint8_t>& rom);

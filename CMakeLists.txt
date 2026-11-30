@@ -123,6 +123,8 @@ add_library(neost_core STATIC
     src/core/EmuFiber.cpp   # coroutine de runFrame (instruction garée, blit HOG)
     src/core/Rewind.cpp
     src/core/Tracer.cpp
+    src/core/HeatMap.cpp      # carte de chaleur des accès mémoire (observation, hors état)
+    src/core/HeatMapView.cpp  # carte de chaleur : dessin (niveaux, réduction, palette, disposition)
     src/core/Symbols.cpp
     src/io/Mfp.cpp
     src/io/Ikbd.cpp
@@ -153,6 +155,7 @@ add_library(neost_core STATIC
     src/core/BitmapView.cpp   # explorateur de bitmaps : RAM en plans ST → ARGB
     src/util/HostPath.cpp
     src/util/Crc32.cpp        # CRC des save-states (matériel ARMv8 ou découpage par 8)
+    src/util/Png.cpp          # encodeur PNG autonome (export de la carte de chaleur)
     src/util/Archive.cpp      # .zip, .7z et .gz lus sans bibliothèque système
     src/util/ArchiveDisks.cpp # leurs disquettes extraites une fois (GUI, borne)
     src/audio/DriveSoundMix.cpp  # bruits du lecteur en PCM (frontends à un seul flux)
@@ -261,7 +264,7 @@ set_source_files_properties(
     src/io/FalconNvram.cpp src/io/TtRtc.cpp
     src/core/VideoCounter.cpp src/core/YM2149.cpp src/core/DmaSound.cpp
     src/core/Blitter.cpp
-    src/core/Machine.cpp src/core/EmuFiber.cpp src/core/Rewind.cpp src/core/Tracer.cpp src/core/Symbols.cpp src/io/Mfp.cpp src/io/Ikbd.cpp src/io/Fdc.cpp src/io/StxImage.cpp src/io/WrittenTrack.cpp src/io/IpfImage.cpp src/io/Rtc.cpp src/io/MidiAcia.cpp src/io/Fpu.cpp src/io/GemdosHd.cpp src/io/Acsi.cpp src/io/TtScsi.cpp src/io/Scc.cpp src/io/MediaScan.cpp src/io/CompDisks.cpp src/io/FloppyCatalog.cpp src/audio/DriveSoundMix.cpp src/io/Ne2000.cpp src/io/UltraSatan.cpp src/io/Isp1160.cpp src/io/CartridgeKey.cpp src/io/PortDevices.cpp src/io/DongleTable.cpp src/core/Framing.cpp src/core/TosChoice.cpp src/core/BitmapView.cpp src/util/HostPath.cpp src/util/Crc32.cpp src/util/ArchiveDisks.cpp src/util/Log.cpp src/util/ConfigPath.cpp src/util/RomProbe.cpp src/gui/AppConfig.cpp
+    src/core/Machine.cpp src/core/EmuFiber.cpp src/core/Rewind.cpp src/core/Tracer.cpp src/core/Symbols.cpp src/io/Mfp.cpp src/io/Ikbd.cpp src/io/Fdc.cpp src/io/StxImage.cpp src/io/WrittenTrack.cpp src/io/IpfImage.cpp src/io/Rtc.cpp src/io/MidiAcia.cpp src/io/Fpu.cpp src/io/GemdosHd.cpp src/io/Acsi.cpp src/io/TtScsi.cpp src/io/Scc.cpp src/io/MediaScan.cpp src/io/CompDisks.cpp src/io/FloppyCatalog.cpp src/audio/DriveSoundMix.cpp src/io/Ne2000.cpp src/io/UltraSatan.cpp src/io/Isp1160.cpp src/io/CartridgeKey.cpp src/io/PortDevices.cpp src/io/DongleTable.cpp src/core/Framing.cpp src/core/TosChoice.cpp src/core/BitmapView.cpp src/core/HeatMapView.cpp src/util/HostPath.cpp src/util/Crc32.cpp src/util/Png.cpp src/util/ArchiveDisks.cpp src/util/Log.cpp src/util/ConfigPath.cpp src/util/RomProbe.cpp src/gui/AppConfig.cpp
     PROPERTIES COMPILE_OPTIONS "${NEOST_STRICT_OPTS}")
 
 # =============================================================================
@@ -514,14 +517,15 @@ add_executable(neost-selftest tests/selftest_logic.cpp tests/libretro_frontier_l
     tests/gemdos_process_logic.cpp
     tests/fdc_acsi_logic.cpp tests/fdc_register_logic.cpp tests/machine_scc_logic.cpp
     tests/cpu_stop_irq_logic.cpp
-    tests/mmu_logic.cpp tests/fdc_selection_logic.cpp tests/mmio_fidelity_logic.cpp
+    tests/mmu_logic.cpp tests/heatmap_logic.cpp tests/heatmapview_logic.cpp tests/watchrange_logic.cpp tests/png_logic.cpp tests/fdc_selection_logic.cpp tests/mmio_fidelity_logic.cpp
     tests/ikbd_response_logic.cpp tests/fdc_timing_logic.cpp tests/ikbd_monitor_logic.cpp
     tests/ikbd_keycode_logic.cpp tests/ikbd_sci_framing_logic.cpp tests/mfp_break_rx_logic.cpp
     tests/ikbd_monitor_machine_logic.cpp tests/ikbd_autosend_logic.cpp tests/dmasound_mono_logic.cpp tests/shifter_state_geometry_logic.cpp src/audio/MidiInHost.cpp
     src/audio/GmSynth.cpp src/gui/AppConfig.cpp src/gui/StKeysSymbolic.cpp)
 target_link_libraries(neost-selftest PRIVATE neost_core)
 target_include_directories(neost-selftest PRIVATE "${CMAKE_SOURCE_DIR}/src"
-    "${CMAKE_SOURCE_DIR}/extern/tsf")
+    "${CMAKE_SOURCE_DIR}/extern/tsf"
+    "${CMAKE_SOURCE_DIR}/extern/stb")   # tests/png_logic.cpp : relecture par stb_image
 if(APPLE)
     # Le backend CoreMIDI est compilé dans le fichier, donc ses symboles doivent se
     # résoudre. Pas d'ALSA ici À DESSEIN : le test ne vise que le tampon de gigue, qui
@@ -893,6 +897,10 @@ add_executable(neost
     src/gui/ConfigWindow.cpp
     src/gui/CrtUi.cpp
     src/gui/DebugWindows.cpp
+    src/gui/HeatMapWindow.cpp
+    src/gui/HeatMapCanvas.cpp
+    src/gui/HeatMapHarness.cpp
+    src/gui/ImGuiProbe.cpp
     src/gui/DockLayout.cpp
     src/gui/InputCallbacks.cpp
     src/gui/JoyMap.cpp
@@ -964,7 +972,9 @@ target_link_libraries(neost PRIVATE neost_build_info)
 set_source_files_properties(src/main.cpp src/audio/DriveSound.cpp
     src/gui/App.cpp src/gui/AppInit.cpp src/gui/AppLoop.cpp
     src/gui/ConfigWindow.cpp src/gui/CrtUi.cpp
-    src/gui/DebugWindows.cpp src/gui/DockLayout.cpp src/gui/InputCallbacks.cpp
+    src/gui/DebugWindows.cpp src/gui/HeatMapWindow.cpp src/gui/HeatMapCanvas.cpp
+    src/gui/HeatMapHarness.cpp src/gui/ImGuiProbe.cpp
+    src/gui/DockLayout.cpp src/gui/InputCallbacks.cpp
     src/gui/JoyMap.cpp src/gui/KioskMenu.cpp src/gui/StScreenView.cpp
     PROPERTIES COMPILE_OPTIONS "${NEOST_STRICT_OPTS}")
 
@@ -990,6 +1000,10 @@ if(EXISTS "${IMGUI_DIR}/imgui.cpp")
         "${IMGUI_DIR}/backends/imgui_impl_glfw.cpp"
         "${IMGUI_DIR}/backends/imgui_impl_opengl2.cpp")
     target_include_directories(neost PRIVATE "${IMGUI_DIR}" "${IMGUI_DIR}/backends")
+    # Crochets « test engine » d'ImGui : le harnais --heat-at trouve un bouton par son
+    # libellé (gui/ImGuiProbe). ImGui ne les appelle que si TestEngineHookItems est
+    # vrai, posé par le seul run piloté. Toute la cible voit la même définition.
+    target_compile_definitions(neost PRIVATE IMGUI_ENABLE_TEST_ENGINE=1)
 else()
     message(WARNING "extern/imgui absent : la cible neost ne compilera pas. git submodule update --init")
 endif()

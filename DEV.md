@@ -547,6 +547,152 @@ FC0030: bra     $fc004e
   Protocole, limites et génération → `docs/HATARI_AUTOMATION.md`, section
   « Comparaison temporelle des IRQ ».
 
+## Carte de chaleur des accès mémoire (`core/HeatMap`, `core/HeatMapView`, `gui/HeatMapWindow`)
+
+Outil d'observation : qui touche quelle cellule de la mémoire, comment et quand. Il n'est
+**pas** un état de la machine : aucune sérialisation, aucune lecture à effet de bord,
+aucun appel à l'émulation.
+
+**Modèle.** Une **cellule** est un mot de 16 bits (`HeatMap::kCellShift` = 1 ; l'API
+prend des octets, passer à l'octet ne change que cette constante et les tests qui
+comptent des cellules). Quatre **types** : lecture et écriture de données par le CPU,
+exécution (l'instruction retirée, datée de sa première adresse ; les prélectures ne
+sont pas des lectures), et **maître** (blitter, DMA disque, son DMA, transfert hôte par
+pointeur). **Régions** indexées physiquement : ST-RAM (`Bus::ram`, un miroir MMU allume
+la même cellule), TT-RAM, ROM, cartouche ($FA0000 ou relogée), E/S ($FF8000). Une page de
+4 Ko porte la date de chaque cellule par type et la date la plus récente de la page,
+ce qui laisse sauter les pages froides. **Horloge** : celle du faisceau
+(`Scheduler::liveNow`, cycles >> 9, environ une ligne) ; pas de décroissance stockée,
+l'intensité se calcule à l'affichage depuis l'âge ; une horloge qui recule (état
+chargé, retour arrière, reset) efface la carte. La **couche détail** (comptes, PC du
+dernier lecteur et du dernier écrivain, source du dernier maître) n'est allouée que
+sur demande : mode *Cumulative*, inspecteur ouvert, `--heatmap-top`.
+
+**Crochets et coût nul détachée.** `Bus::setHeatSink` ferme les chemins rapides inline
+du CPU (`cpuFastLimit` à 0, fenêtre ROM vide) : tout accès passe alors par
+`read8Slow`/`write8Slow`, seuls à tester la carte. Détachée, aucun test n'est ajouté
+aux chemins rapides. Les cycles vidéo et DMA gardent `mmuFastLimit`, jamais fermé ; le
+son DMA et les DMA disque se notent chez leur appelant. **Neutralité** : `neost-headless
+--arch-hash-every 10` sur 600 trames donne les mêmes 60 empreintes avec et sans
+`--heatmap`, EmuTOS 192 Ko (ST) et 256 Ko (STE), rejoué le 2026-11-30 ; sans
+watchpoint, mêmes empreintes et même débit (3 passes de 3 000 trames STE : 1,955 /
+1,961 / 1,967 s avant, 1,957 / 1,957 / 1,960 s après) qu'avant les plages typées.
+
+**Cycle de vie de la fenêtre** (`core/HeatSession.hpp`) : carte attachée tant que la
+fenêtre est réellement dessinée ; repliée, onglet caché, borne ou plein écran =
+détachée mais gardée, puis effacée au réaffichage (une carte trouée ne passe pas pour
+vivante) ; fermée = détachée et libérée. `heatMapWindowSync`, appelé à chaque tour de
+boucle, constate l'absence de dessin.
+
+**Dessin** (`core/HeatMapView`, testé par `tests/heatmapview_logic.cpp`) : niveaux par
+type depuis les dates (ou les comptes), réduction sur les dates quand une cellule fait
+moins d'un pixel, composition limitée à la partie visible et **incrémentale** (seules
+les rangées qui lisent une page changée), puis une composition complète toutes les
+~2 s pour le fond. À l'écran haute densité, composition à la résolution du framebuffer
+(`hv::scaledTransform`). Inspecteur : les plus sollicitées par `hv::HotList`, 32 pages
+par trame, liste publiée à la fin d'un parcours ; minicarte, historique et plages par
+`placeMinimap`, `NavHistory`, `spanCells`/`summarizeRange`.
+
+**Sauts.** Menu contextuel, double-clic, Entrée ou inspecteur posent `App::gotoMemReq`
+ou `App::gotoDisasmReq` ; la vue mémoire (`drawHexViewer`, toute adresse CPU lue par
+`Bus::peekMapped8`, E/S « -- ») et le débogueur (« Follow PC » pour revenir) les
+consomment et s'ouvrent si besoin.
+
+**Surveillance.** « Watchpoint on this word » et « Watch the range » (menu
+contextuel), et les boutons R / W / RW / Off de l'inspecteur, posent un
+**watchpoint de plage** du débogueur (`Cpu68k::setWatchRange`, liste `WatchRanges`
+du patch Moira, `extern/moira/NEOST_VENDOR.md`) : lecture, écriture ou les deux,
+taille quelconque, une comparaison d'intervalle par accès, arrêt après l'instruction
+comme les gardes d'un octet. Le flux d'instructions ne déclenche pas une plage (une
+donnée relative au PC, si). `hv::watchSpans` donne les intervalles CPU (deux quand la
+plage franchit la moitié de la cartouche relogée). La plage apparaît dans la liste
+du débogueur, qui accepte la même saisie que `--watch` (`core/WatchSpec.hpp` :
+`ADDR`, `LO-HI`, `LO-HI:r|w|rw`) et l'efface par sa croix.
+
+**Clavier.** Les autres fenêtres du débogueur ne retiennent une touche que pendant une
+saisie (`WantCaptureKeyboard`, consulté par `onKey`). La carte décide **par touche, dans
+`onKey`**, au moment où elle arrive (`heatMapClaimsKey`) : pointeur sur la carte → C,
+flèches (Alt+←/→ compris), + / =, −, Home, Échap, Entrée sont à elle ; Ctrl+G est à
+elle si la fenêtre est survolée ou focalisée ; Échap ferme un menu ouvert de la
+fenêtre sans rien d'autre (`heatCloseMenus` : la navigation clavier d'ImGui étant
+coupée, Échap ne fermait rien) ; tout le reste, et tout dès que le pointeur quitte la carte,
+va au ST sans clic. Les touches imprimables sont reconnues par le **caractère** que la
+disposition hôte leur donne (`stkeys::hostKeyName`, le `glfwGetKeyName` qui sert déjà
+au scancode ST ; `hv::mapKeyForChar`), pas par leur position QWERTY : « + » et « − »
+de l'AZERTY Mac (touches US `/` et `=`) ou PC (`=` et le 6) marchent ; le ST garde le
+scancode que `scancodeFor` donne à toute touche. Une touche prise ne part pas au ST et la fenêtre ne réagit qu'aux
+touches prises (`App::heatKeyQueue`) : jamais de double effet. Seule exception assumée :
+la touche Ctrl de Ctrl+G part au ST à l'appui, avant qu'on sache qu'un G suivra. Souris
+capturée par le ST : tout au ST. L'émulation joystick au clavier se coupe aussi tant que
+le pointeur est sur la carte (elle lit les flèches par `glfwGetKey`, pas par `onKey`).
+
+**Molette et trackpad.** Zoom continu `1,25^delta` autour du pointeur : les deltas
+fractionnaires d'un trackpad et leurs rafales inertielles zooment par petits pas,
+point sous le pointeur fixe. Le défilement **horizontal** fait un panoramique (48 px
+par cran), sans zoomer.
+
+**Repères écrits.** `hv::axisLabels` place les étiquettes de l'axe des adresses :
+jamais coupées, jamais l'une sur l'autre (écart d'une ligne + 2 px), celle du repère
+d'abord ; `hv::placeTag` rentre un nom de région entier dans la vue (« VEC » en bas de
+carte) ; la règle des décalages ne coupe pas ses étiquettes aux bords. La minicarte
+relève tout accès visible à un niveau lisible et éclaircit le fond
+(`hv::minimapColor`), sur un cadre gris clair, colonnes bordées, cadre de vue jaune.
+
+**Headless.** `--heatmap FICHIER` (carte entière, même dessin que la fenêtre ; PNG si
+le nom finit par `.png`, sinon PPM), `--heatmap-mode recent|cumulative`,
+`--heatmap-fade N`, `--heatmap-top N` (les N plus sollicitées par type, même classement
+que l'inspecteur, `hv::hottest`). Le bouton *Export* de la fenêtre écrit la même image,
+en PNG par défaut (`heatreport::writeHeatImage`). L'encodeur PNG est dans le cœur
+(`util/Png`, deflate à codes de Huffman fixes et LZ77, repli sur des blocs stockés,
+sans dépendance) ; le selftest le relit par le décodeur stb_image du dépôt.
+
+**Harnais `--heat-at N CMD`** (`gui/HeatMapHarness.cpp`, grammaire en tête du fichier) :
+commandes d'état (open, float, select, opts, freeze…) et **gestes injectés** — pointeur
+sur une adresse, une position, un élément ImGui par son libellé (`item`, `gui/ImGuiProbe` :
+crochets « test engine » d'ImGui, `IMGUI_ENABLE_TEST_ENGINE` sur la seule cible `neost`,
+appelés seulement pendant un run piloté), un onglet d'ancrage (`tab`), une fenêtre
+(`inwin`, `reveal` pour faire défiler jusqu'à une liste) ; molette fractionnaire et
+horizontale, rafale inertielle (`burst`) ; clic, double-clic, glisser, Maj + glisser,
+entrée de menu et de sous-menu ; touches avec modificateurs (`primary` = Cmd sur macOS)
+et disposition simulée (`layout qwerty|azerty|azerty-pc`) ; saisie ; ancrage (`dock`),
+taille (`resize`, `appsize`) ; `state`, `tip` (dernière infobulle), `dockwatch`, `dump`,
+`shot`. Les gestes passent par les rappels GLFW d'ImGui et par `onKey`/`onMouseButton`,
+comme une vraie souris. **Run piloté = entrées physiques coupées** : rappels GLFW de
+l'OS vidés, pointeur « entré » une fois pour toutes, lectures directes de l'hôte
+(`hostCursorPos`, `hostButtonDown`, focus) rendues injectées, capture de la souris sans
+prise du vrai pointeur, presse-papiers en mémoire, disposition QWERTY simulée par défaut.
+La commande `noise` appelle les rappels installés comme l'OS : rien ne bouge
+(`NEOST_HEAT_PHYSICAL=1` les laisse en place : le pointeur saute, une touche part au ST,
+C efface la carte). `tools/run_heatmap_gestures.py` joue 108 vérifications (hors palier :
+vraie fenêtre, temps réel ~30 s) — cinq runs de suite verts, même suite d'ancrages.
+
+**Coûts mesurés** (Apple M1, 2026-11-29, `NEOST_HEATVIEW_BENCH=1
+NEOST_HEATVIEW_ROM=roms/etos256us.img ./build/neost-selftest`) :
+- carte attachée, bureau EmuTOS STE : ×1,54 (1 Mo) et ×1,55 (4 Mo) sur le temps
+  d'émulation ; fermée : ×1,00 ;
+- composition par trame sur machine réelle : incrémentale 0,12 à 0,30 ms, complète 0,9
+  à 2,9 ms (1 et 4 Mo) ;
+- banc synthétique 14 Mo tout chaud au cadrage complet : 16,4 ms la composition
+  complète, d'où l'incrémentale ;
+- inspecteur : 0,2 ms par pas de 32 pages (comptes aléatoires), 3,0 ms au pire ;
+- fenêtre de 1 180 × 760 sur Retina, STE : 1,75 ms par trame au cadrage en pixels
+  logiques, 2,45 ms au framebuffer (×2) ; zoomé à 2 px par cellule, 1,2 ms dans les
+  deux cas (commande `stats` du harnais, `hidpi 0|1`).
+
+**Pièges rencontrés.** Le bouton central accrochait la souris au ST même au-dessus d'une
+fenêtre du débogueur, donc à chaque panoramique de la carte : il ne bascule plus la
+capture qu'au-dessus de l'écran ST ou hors des fenêtres. Carte détachée de son nœud
+« bas » (seule fenêtre ouverte du nœud) : ImGui fusionne le nœud vide, et le débogueur
+qui y était promis s'ouvrait EN GRAND en onglet par-dessus l'écran ST (« Show in
+disassembly ») ; `keepOffStScreen` (DockLayout.cpp) recrée le nœud sous l'écran.
+L'écran ST caché en onglet gardait le rectangle de son onglet comme rectangle d'image
+(`stRectValid`). Le moteur GLFW d'ImGui relit
+les modificateurs sur le clavier physique à chaque bouton ou touche : un harnais qui
+appelle ses rappels perd Maj et Ctrl. Le dernier PC d'une cellule touchée avant
+l'allocation de la couche détail est inconnu (pas `$000000`). La copie figée et la carte
+vivante partagent leur époque : la liste des plus sollicitées se remet à zéro au gel et
+au dégel. Ce qui reste ouvert : `TODO.md`, items « Carte de chaleur ».
+
 ## Référence d’implémentation : composant NeoST ↔ Hatari
 
 `extern/hatari/src` = une référence comparative (lue, pas compilée). Le

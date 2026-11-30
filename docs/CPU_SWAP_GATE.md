@@ -92,12 +92,12 @@ Aucun changement du cœur vendorisé ; ajout limité à l’adaptateur `latchDb`
 | `read16OnReset`, `read16Dasm` | vecteur de reset par l'overlay ROM ; désassembleur sans effet de bord |
 | `willAccessBus`, `didAccessBus`, `setBusLock` | arbitrage blitter sous l'instruction, verrou TAS |
 | `sync(int)` | cycles internes : blitter, broches HBL/VBL datées au cycle |
-| `willExecute` (instruction et exception), `didExecute` | trace, observateur de TRAP |
+| `willExecute` (instruction et exception), `didExecute` | trace, observateur de TRAP, carte de chaleur (retraite des instructions, abandon sur faute de groupe 0) |
 | `willProcessFault(StackFrame)` | dernière faute de groupe 0 (A42) |
 | `illegalOpcodeHook` | instruction illégale déléguée (GEMDOS HD) |
 | `didHaltCPU` | double faute → halt |
 | `willInterrupt`, `iackSyncBefore`, `iackSyncAfter`, `readIrqVector` | IACK : synchro E-clock, vecteur MFP/SCC |
-| `didReachWatchpoint` | débogueur |
+| `didReachWatchpoint` | débogueur (gardes d'un octet et plages typées : lit `debugger.watchRanges.hit`, patch NeoST) |
 
 ### Membres internes touchés
 
@@ -105,6 +105,9 @@ Aucun changement du cœur vendorisé ; ajout limité à l’adaptateur `latchDb`
 `iplDeferred`, `stopGraceUntil`, `fcl`, `readBuffer`, `flags` ; méthodes `pollIpl`,
 `irqDeliverable`, `faultOrHalt`. Ils servent au save-state et à la prise d'IPL : un
 renommage dans l'amont se reporte ici, une disparition demande un équivalent.
+La carte de chaleur lit aussi `getFC()` et le drapeau `pcRelData` (patch NeoST) pour
+séparer le flux d'instructions des lectures de données ; ni l'un ni l'autre n'entre
+dans l'état.
 
 ### Instruction garée (coroutine de `runFrame`)
 
@@ -143,5 +146,7 @@ Détail et preuves → `extern/moira/NEOST_VENDOR.md`. Origine des adaptations �
 | 2026-11-09 | `<cstdlib>` explicite (Emscripten 7) |
 | 2026-11-28 | MC68030 : code de fonction des cycles physiques du parcours PMMU (TT) |
 | 2026-11-28 | MC68030 : invalidation D-cache sur une écriture partielle avec write allocation |
+| 2026-11-29 | drapeau `pcRelData` : lecture de donnée relative au PC (`readM`), pour la carte de chaleur |
+| 2026-11-30 | watchpoints de plage typés : `Debugger::watchRanges`, `watchpointMatches(addr, S, access)`, type passé par les cinq sites du chemin de données |
 
 Le moyen le plus sûr : un `diff` de `extern/moira/Moira` contre le pin officiel, en mode 68000.

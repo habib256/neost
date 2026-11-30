@@ -38,6 +38,7 @@
 #include "core/Rewind.hpp"        // anneau du retour arrière
 #include "gui/AppConfig.hpp"      // Config (neost.cfg)
 #include "gui/CrtEffectStack.h"   // CrtEffectStack, CrtParams
+#include "gui/HeatMapWindow.hpp"   // HeatWindow (carte de chaleur, possédée ci-dessous)
 #include "io/CartridgeKey.hpp"    // CartridgeKey::Model (auto-plug)
 #include "io/DongleTable.hpp"     // neost::DongleRule (auto-plug par image)
 #include "io/PortDevices.hpp"     // PortDevices::Device/Port (auto-plug)
@@ -213,11 +214,26 @@ struct App {
     //   ⚠ Se SUPERPOSE aux événements de la vraie souris (le GUI reste vivant) : un run
     //   de harnais suppose qu'on ne touche pas la fenêtre pendant ce temps.
     std::vector<std::pair<long, std::string>> mouseAt;
+    //   --heat-at N CMD : commande de la fenêtre Memory Heatmap à la trame émulée N
+    //   (open, close, collapse, expand, float X Y W H, fit, zoom PX, select ADDR,
+    //   goto TEXT, mode M, opts TEXT, freeze, unfreeze, clear) — captures de la fenêtre.
+    std::vector<std::pair<long, std::string>> heatAt;
+    //   Run piloté par --heat-at : les entrées PHYSIQUES (souris, clavier, molette,
+    //   focus, presse-papiers) sont coupées pour tout le run (gui/HeatMapHarness.cpp) ;
+    //   seuls les événements injectés comptent. Les lectures directes de l'état hôte
+    //   (glfwGetCursorPos, glfwGetMouseButton, focus) passent par les fonctions host*
+    //   de InputCallbacks, qui rendent alors l'état injecté ci-dessous.
+    bool  heatHarness = false;
+    double harnessCursorX = -1e9, harnessCursorY = -1e9;
+    int   harnessButtons = 0;              // bit = bouton GLFW tenu (injecté)
 
     // ─── Géométrie de la fenêtre principale (persistée dans imgui.ini) ───────
     int  iniWinW = 0, iniWinH = 0;         // taille relue depuis imgui.ini
     bool iniWinValid = false;
     bool dockSeeded = false;
+    // Nœud « bas » de la disposition semée par applyDockLayout CETTE session (0 sinon) :
+    // cf. keepOffStScreen (DockLayout.cpp).
+    unsigned dockBottomId = 0;
     int  winX = 0, winY = 0, winW = 1280, winH = 860;
     // Lancé en --kiosk, on n'a JAMAIS été fenêtré : winX/winY resteraient à (0,0) et la
     // première sortie de borne collerait la fenêtre à l'origine de l'écran VIRTUEL
@@ -250,6 +266,40 @@ struct App {
     // ─── Fenêtres masquables ─────────────────────────────────────────────────
     bool showHex = true, showCpu = true;   // fenêtres d'inspection
     bool showBitmap = false;               // explorateur de bitmaps (RAM en plans ST)
+    // Carte de chaleur des accès mémoire (gui/HeatMapWindow) : fenêtre et options
+    // (une chaîne « clé=valeur », core/HeatMapView optionsText), persistées dans
+    // neost.cfg (showHeat=, heatmap=).
+    bool showHeat = false;
+    std::string heatOpts;
+    // Sauts vers la vue mémoire et le désassembleur (carte de chaleur, lot 4) : une
+    // fenêtre pose la requête et l'adresse CPU (cf. requestMemoryView et
+    // requestDisassembly, gui/DebugWindows.hpp) ; la fenêtre cible, ouverte si elle
+    // était fermée, la consomme à sa prochaine trame et prend le focus.
+    bool     gotoMemReq = false;
+    uint32_t gotoMemAddr = 0;
+    bool     gotoDisasmReq = false;
+    uint32_t gotoDisasmAddr = 0;
+    // Vue mémoire : adresse de la première ligne et octets marqués par le dernier saut.
+    uint32_t hexBase = 0;
+    uint32_t hexMark = 0, hexMarkLen = 0;
+    // Désassembleur : suit le PC, ou montre le code à partir de dbgViewAddr.
+    bool     dbgFollowPc = true;
+    uint32_t dbgViewAddr = 0;
+    // Raccourcis clavier de la carte de chaleur : la décision « cette touche est à la
+    // carte, pas au ST » se prend DANS onKey, au moment de la touche (heatMapClaimsKey),
+    // sur l'état de la dernière trame dessinée ; la fenêtre consomme ensuite la file.
+    // Une touche n'a donc jamais deux destinataires. Cf. DEV.md § Carte de chaleur.
+    struct HeatKeyOwner {
+        bool mapHovered = false;           // le pointeur survole la carte
+        bool windowHovered = false;        // ... ou la fenêtre (barre d'outils, inspecteur)
+        bool windowFocused = false;
+        bool popupOpen = false;            // un menu de la fenêtre est ouvert (Échap le ferme)
+    } heatKeys;
+    std::vector<std::pair<int, int>> heatKeyQueue;   // (touche GLFW, modificateurs) prises par la carte
+    // Touches réellement transmises au ST par onKey (harnais : preuve qu'une touche
+    // arrive, ou n'arrive pas, à la machine).
+    long    stKeyMakes = 0;
+    uint8_t stLastScancode = 0;
     bool showJoy = false;                  // fenêtre joystick (visualisation live)
     bool showKbd = false;                  // fenêtre clavier virtuel (photo pic/, touches cliquables)
     bool showCfg = true;                   // fenêtre Configuration
@@ -344,6 +394,9 @@ struct App {
     std::unique_ptr<DriveSound>     drive;
     std::unique_ptr<Audio>          audio;        // DERNIER des consommateurs : détruit en premier
     std::unique_ptr<GlScreen>       screen;
+    // Fenêtre Memory Heatmap : APRÈS `machine` (détruite avant elle) — sa session
+    // détache la carte de la machine en mourant (cf. core/HeatSession.hpp).
+    std::unique_ptr<HeatWindow, HeatWindowDeleter> heatWin;
     // Fréquence de sortie RÉELLE (le périphérique en négocie une — cf. Audio::rate()).
     uint32_t audioRate = 48000;
     bool driveSoundAvail = false;          // échantillons roms/drivesound/ chargés
