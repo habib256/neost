@@ -1788,7 +1788,8 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   contrairement au ST (`IoMem_FixVoidAccessForMegaST`).
 - **Décodage STE d'après la netlist Atari du GST MCU (4081)** (2026-10-22) : ROM $E00000-$EBFFFF,
   /ROM5-/ROM6 ($D00000-$D7FFFF) et /ROMP ($FE0000-$FE1FFF) en bus ouvert, registre
-  « gamecart » `$FF9000` (port cartouche déplacé en $D80000-$DFFFFF), `$FF8001` sur 4 bits,
+  « gamecart » `$FF9000` (port cartouche déplacé en $D80000-$DFFFFF ; $FA0000-$FBFFFF faute
+  et ne rend rien à l'hôte ; extensions du port relogées avec lui), `$FF8001` sur 4 bits,
   banque « 11 » = 2 Mo. Détail → `docs/HATARI_DIVERGENCES.md` § 7.
 - **STE (netlist 4081)** (2026-10-22) : délai de bus error, pads en lecture seule, `$FF8901`, fin du son
   DMA figée par trame.

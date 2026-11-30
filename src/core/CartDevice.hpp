@@ -10,6 +10,8 @@
 //  gagne, comme le premier qui répond sur un bus réel), et ne coûte un appel /UDS
 //  par cycle CPU QUE si l'un d'eux le demande (wantsUds). Plusieurs périphériques
 //  coexistent — un MIDEX ou un Combiner C-Lab empilaient plusieurs clés.
+//  Sur un STE dont le bit « gamecart » reloge le port en $D80000-$DFFFFF, le
+//  périphérique reçoit la même adresse $FAxxxx/$FBxxxx (cf. Bus::cartPortSelect).
 //
 //  NetUSBee (ISP1160) et EtherNEC (NE2000) gardent leur décodage dédié dans Bus
 //  (ils décodent des sous-fenêtres /ROM4 avec des verrous, cf. io/Isp1160.hpp) et

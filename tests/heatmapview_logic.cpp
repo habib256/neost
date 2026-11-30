@@ -947,7 +947,10 @@ void testRelocatedCartridge() {
     ste.attachHeatMap(&heat);
     heat.setManualClock(4096);
     ste.bus.heatNoteAccess(0xDC0002, 2, false, true);
+    ste.bus.heatNoteAccess(0xFA0010, 2, false, true);   // plus le port : rien à noter
     ste.attachHeatMap(nullptr);
+    check(heat.stamp(HeatMap::Master, R::Cart, uint32_t(a.cell) << HeatMap::kCellShift) == 0,
+          "gamecart: an access at $FA0000 is not recorded in the cartridge region");
     // (Hors instruction, l'accès est celui de l'hôte : noté Master.)
     check(heat.stamp(HeatMap::Master, R::Cart, uint32_t(b.cell) << HeatMap::kCellShift) != 0,
           "the cell the Bus records is the cell the map shows at that address");

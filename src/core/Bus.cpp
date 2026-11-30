@@ -521,14 +521,8 @@ bool Bus::heatLocate(uint32_t addr, bool write, HeatMap::Region& r, uint32_t& of
         return true;
     }
     if (addr - romBase < romWindowSize()) { r = HeatMap::Region::Rom; off = addr - romBase; return true; }
-    if (steCartWindow(addr)) {
-        r = HeatMap::Region::Cart;
-        off = ((addr >= 0xDC0000u) ? 0x10000u : 0u) | (addr & 0xFFFFu);
-        return true;
-    }
-    if (!steCartRelocated() && addr >= stmap::CART_BASE && addr < stmap::CART_END) {
-        r = HeatMap::Region::Cart; off = addr - stmap::CART_BASE; return true;
-    }
+    uint32_t port;
+    if (cartPortSelect(addr, port)) { r = HeatMap::Region::Cart; off = port - stmap::CART_BASE; return true; }
     if (addr >= stmap::MMIO_BASE && addr <= 0xFFFFFFu) {
         r = HeatMap::Region::Io; off = addr - stmap::MMIO_BASE; return true;
     }
@@ -635,62 +629,62 @@ uint8_t Bus::read8Slow(uint32_t addr) {
         return addr < romBase + rom.size() ? rom[addr - romBase] : 0x00;
     }
 
-    // Carte réseau NE2000 sur le port cartouche (EtherNEC — extension NeoST) :
-    // les lectures $FA0000-$FBFFFF encodent les accès registre (cf. Ne2000.hpp).
-    // Décodée AVANT la ROM cartouche ; les deux sont mutuellement exclusives
-    // (Machine::enableEtherNec refuse si une cartouche est montée).
-    // NetUSBee : l'ISP1160 partage la fenêtre. Il est décodé D'ABORD (effets de
-    // bord une fois par accès CPU : octet pair d'un mot, ou accès octet), puis la
-    // NE2000 voit l'accès à son tour : $FA0000 est une LECTURE du CR,
-    // sans effet sur sa valeur. [C] FreeMiNT 098f002a isp116x.h ; cf. Isp1160.hpp.
-    bool ispHit = false;
-    uint8_t ispVal = 0xFF;
-    const bool cartFirst = ioAccessWidth_ < 2 || (addr & 1) == 0;   // 1er octet du cycle bus
-    if (isp1160 && addr >= stmap::CART_BASE && addr < stmap::CART_END)
-        ispHit = isp1160->cartRead(addr, ispVal, cartFirst);
-    if (ne2000 && addr >= stmap::CART_BASE && addr < stmap::CART_END) {
-        uint8_t v;
-        // [B] NetUSBee program_spec.txt (archive 11/2007), Network Data Reads :
-        // A15=0, la RTL8019 pilote D8-D15. Le latch LSB USB ne pilote pas
-        // les données ; son accès fantôme ne doit pas masquer le CR par $FF.
-        // Un mot = UN cycle /ROM : l'effet de bord ne joue qu'au 1er octet, l'octet
-        // impair rend $FF (D0-D7 non pilotés) — cf. Ne2000::cartRead.
-        if (ne2000->cartRead(addr, v, cartFirst)) return v;
-    }
-    if (ispHit) return ispVal;
-
-    // Périphériques abonnés au port cartouche (clés de protection…) : /ROM3 pour
-    // $FBxxxx, /ROM4 pour $FAxxxx. Le premier qui pilote D0-D15 répond ; les autres
-    // voient tout de même le cycle (une clé Notator écoute /ROM4 sans y répondre).
-    if (!cartDevices.empty() && addr >= stmap::CART_BASE && addr < stmap::CART_END) {
-        const bool first = ioAccessWidth_ < 2 || (addr & 1) == 0;
-        const bool rom3  = addr >= 0xFB0000u;
-        bool hit = false; uint8_t out = 0xFF;
-        for (CartDevice* d : cartDevices) {
+    // Port cartouche : $FA0000-$FBFFFF, ou $D80000-$DFFFFF sur un STE dont le bit
+    // « gamecart » est posé (cf. cartPortSelect). Tout ce qui s'y branche ne voit
+    // que /ROM4, /ROM3 et A1-A15 : il reçoit l'adresse canonique `port`, quelle que
+    // soit la fenêtre. Bit posé, $FA0000 n'est plus le port et tombe dans le trou
+    // final : ni octet de cartouche ni effet de bord pour une lecture de l'hôte.
+    uint32_t port;
+    if (cartPortSelect(addr, port)) {
+        // Carte réseau NE2000 sur le port cartouche (EtherNEC — extension NeoST) :
+        // les lectures du port encodent les accès registre (cf. Ne2000.hpp).
+        // Décodée AVANT la ROM cartouche ; les deux sont mutuellement exclusives
+        // (Machine::enableEtherNec refuse si une cartouche est montée).
+        // NetUSBee : l'ISP1160 partage la fenêtre. Il est décodé D'ABORD (effets de
+        // bord une fois par accès CPU : octet pair d'un mot, ou accès octet), puis la
+        // NE2000 voit l'accès à son tour : $FA0000 est une LECTURE du CR,
+        // sans effet sur sa valeur. [C] FreeMiNT 098f002a isp116x.h ; cf. Isp1160.hpp.
+        bool ispHit = false;
+        uint8_t ispVal = 0xFF;
+        const bool cartFirst = ioAccessWidth_ < 2 || (addr & 1) == 0;   // 1er octet du cycle bus
+        if (isp1160) ispHit = isp1160->cartRead(port, ispVal, cartFirst);
+        if (ne2000) {
             uint8_t v;
-            const bool h = rom3 ? d->rom3Read(addr, first, v) : d->rom4Read(addr, first, v);
-            if (h && !hit) { hit = true; out = v; }
+            // [B] NetUSBee program_spec.txt (archive 11/2007), Network Data Reads :
+            // A15=0, la RTL8019 pilote D8-D15. Le latch LSB USB ne pilote pas
+            // les données ; son accès fantôme ne doit pas masquer le CR par $FF.
+            // Un mot = UN cycle /ROM : l'effet de bord ne joue qu'au 1er octet, l'octet
+            // impair rend $FF (D0-D7 non pilotés) — cf. Ne2000::cartRead.
+            if (ne2000->cartRead(port, v, cartFirst)) return v;
         }
-        if (hit) return out;
-    }
+        if (ispHit) return ispVal;
 
-    // Port cartouche ($FA0000-$FBFFFF) : si une cartouche est montée, on expose
-    // sa ROM ; le TOS lit le magic à $FA0000 et amorce (diagnostic/applicative).
-    // Hors cartouche, l'espace reste "ouvert" (octets hauts, cf. plus bas) et le
-    // magic ne correspond pas → boot normal.
-    if (!cart.empty() && addr >= stmap::CART_BASE && addr < stmap::CART_BASE + cart.size())
-        return cart[addr - stmap::CART_BASE];
+        // Périphériques abonnés au port cartouche (clés de protection…) : /ROM3 pour
+        // $FBxxxx, /ROM4 pour $FAxxxx. Le premier qui pilote D0-D15 répond ; les autres
+        // voient tout de même le cycle (une clé Notator écoute /ROM4 sans y répondre).
+        if (!cartDevices.empty()) {
+            const bool rom3 = port >= 0xFB0000u;
+            bool hit = false; uint8_t out = 0xFF;
+            for (CartDevice* d : cartDevices) {
+                uint8_t v;
+                const bool h = rom3 ? d->rom3Read(port, cartFirst, v) : d->rom4Read(port, cartFirst, v);
+                if (h && !hit) { hit = true; out = v; }
+            }
+            if (hit) return out;
+        }
+
+        // ROM de cartouche montée : le TOS lit le magic à $FA0000 et amorce
+        // (diagnostic/applicative). Relogée, chaque fenêtre de 64 Ko est répétée
+        // sur les 256 Ko de sa sélection (A1-A15 seulement).
+        if (port - stmap::CART_BASE < cart.size()) return cart[port - stmap::CART_BASE];
+        // Port vide : rien ne pilote le bus, le magic ne correspond pas → boot normal.
+        NEOST_F("bus.open_bus_cart_b");
+        return 0xFF;
+    }
 
     // Espace matériel.
     if (addr >= stmap::MMIO_BASE)
         return mmioRead8(addr);
-
-    // STE « gamecart » : /ROM4 en $D80000-$DBFFFF, /ROM3 en $DC0000-$DFFFFF (256 Ko
-    // chacun). La cartouche n'a que A1-A15 : chaque fenêtre de 64 Ko y est répétée.
-    if (steCartWindow(addr)) {
-        const uint32_t off = ((addr >= 0xDC0000u) ? 0x10000u : 0u) | (addr & 0xFFFFu);
-        return off < cart.size() ? cart[off] : 0xFF;
-    }
 
     // STE /ROM5, /ROM6 et /ROMP : sélection décodée, DTACK, mais aucune puce ne pilote
     // le bus de données → bus ouvert, comme une banque RAM vide ci-dessus.
@@ -700,9 +694,10 @@ uint8_t Bus::read8Slow(uint32_t addr) {
         return uint8_t(cpuDb);
     }
 
-    // Trou au-dessus de $400000 (sous la ROM/cartouche) → bus error sur vrai ST ;
-    // ici on renvoie $FF.
-    if (addr >= stmap::CART_BASE && addr < stmap::CART_END) NEOST_F("bus.open_bus_cart_b");
+    // Trou ($400000-$F9FFFF hors sélections, $FF0000-$FF7FFF, $FA0000-$FBFFFF d'une
+    // cartouche STE relogée) : le CPU et le blitter y prennent une bus error
+    // (busFault) avant d'arriver ici. Une lecture de l'hôte rend $FF, sans dispatch,
+    // comme peek8.
     return 0xFF;
 }
 
@@ -895,9 +890,10 @@ bool Bus::busFault(uint32_t addr) const {
 
     // Port cartouche ($FA0000-$FBFFFF) : banque ROM sur le vrai matériel ; lit $FF
     // si rien n'est branché → jamais de bus error (le TOS y lit le magic au reset).
-    // STE avec « gamecart » : la fenêtre a déménagé en $D80000, ici rien ne répond.
-    if (addr >= stmap::CART_BASE && addr < stmap::CART_END) return steCartRelocated();
-    if (steCartWindow(addr)) return false;
+    // STE avec « gamecart » : la fenêtre a déménagé en $D80000 ; $FA0000-$FBFFFF
+    // n'est plus sélectionné et tombe dans le trou final (cf. cartPortSelect).
+    uint32_t port;
+    if (cartPortSelect(addr, port)) return false;
 
     // Espace IO ($FF8000-$FFFFFF) : carte octet par octet (cf. buildIoFault).
     if (addr >= stmap::MMIO_BASE) {
@@ -1205,13 +1201,9 @@ uint8_t Bus::peek8(uint32_t addr) const {
     }
     if (addr >= romBase && addr < romBase + romWindowSize())
         return addr < romBase + rom.size() ? rom[addr - romBase] : 0x00;
-    if (steCartWindow(addr)) {               // même règle que read8Slow (gamecart)
-        const uint32_t off = ((addr >= 0xDC0000u) ? 0x10000u : 0u) | (addr & 0xFFFFu);
-        return off < cart.size() ? cart[off] : 0xFF;
-    }
-    if (!steCartRelocated() && !cart.empty()
-        && addr >= stmap::CART_BASE && addr < stmap::CART_BASE + cart.size())
-        return cart[addr - stmap::CART_BASE];
+    uint32_t port;                           // même décodage que read8Slow (gamecart)
+    if (cartPortSelect(addr, port))          // périphériques du port non consultés
+        return port - stmap::CART_BASE < cart.size() ? cart[port - stmap::CART_BASE] : 0xFF;
     return 0xFF;                             // MMIO / trous : neutre, sans dispatch
 }
 
@@ -1230,15 +1222,9 @@ bool Bus::peekMapped8(uint32_t addr, uint8_t& v) const {
         return true;
     }
     if (addr >= romBase && addr < romBase + rom.size()) { v = rom[addr - romBase]; return true; }
-    if (steCartWindow(addr)) {
-        const uint32_t off = ((addr >= 0xDC0000u) ? 0x10000u : 0u) | (addr & 0xFFFFu);
-        if (off >= cart.size()) return false;
-        v = cart[off];
-        return true;
-    }
-    if (!steCartRelocated() && !cart.empty()
-        && addr >= stmap::CART_BASE && addr < stmap::CART_BASE + cart.size()) {
-        v = cart[addr - stmap::CART_BASE];
+    uint32_t port;
+    if (cartPortSelect(addr, port) && port - stmap::CART_BASE < cart.size()) {
+        v = cart[port - stmap::CART_BASE];
         return true;
     }
     return false;

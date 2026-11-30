@@ -1383,10 +1383,12 @@ en `$E00000` (`memory.c:1784`, cas IK+ dans `docs/CASE_STUDIES.md`).
   - registre « gamecart » `$FF9000` (4081P10 : bascule `GAMECART`, D = ID8, effacée par
     RESB/PORB) : bit 0 de l'octet pair relu (bit 1 à 0, bits 2-7 flottants rendus à 1) ; à 1,
     /ROM4 et /ROM3 passent en `$D80000-$DBFFFF` et `$DC0000-$DFFFFF` (fenêtres de 64 Ko
-    répétées) et `$FA0000-$FBFFFF` faute. Les extensions NeoST du port cartouche (NE2000,
-    ISP1160, clés) ne suivent pas le déménagement, et la cartouche système du HD GEMDOS
-    (absente d'un vrai STE) ne déménage pas : son trap #1 reste en `$FA002A`
-    (`steCartRelocated`) ;
+    répétées) et `$FA0000-$FBFFFF` faute, en lecture comme en écriture (page 2 : IROM3BA et
+    IROM4BA gardés par GCB ; `Bus::cartPortSelect`, seul décodage du port pour le CPU,
+    l'hôte et la carte de chaleur). Les extensions NeoST du port cartouche (NE2000, ISP1160,
+    clés) suivent le déménagement et voient la même adresse `$FAxxxx`/`$FBxxxx` (le port
+    n'a que /ROM3, /ROM4 et A1-A15) ; la cartouche système du HD GEMDOS (absente d'un vrai
+    STE) ne déménage pas : son trap #1 reste en `$FA002A` (`steCartRelocated`) ;
   - `$FF8001` relu sur 4 bits (`REGISTER.PIN` : latches ID0-3, IDB4-7 à VSS) ; banque 0
     configurée « 11 » = 2 Mo (4081P18 : RS3 = 1 prend le chemin 2 Mo quel que soit RS2). Confirme
     le modèle Hatari « banque 1 calquée sur la banque 0 » : RS0/RS1 ne pilotent rien ;
