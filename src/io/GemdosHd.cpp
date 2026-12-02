@@ -2936,6 +2936,7 @@ bool GemdosHd::closeInfOverride(FILE* fp) {
     if (emuTos && infCloses_ < 2) { std::fseek(infFile_, 0, SEEK_SET); return true; }
     std::fclose(infFile_);
     infFile_ = nullptr;
+    infBytes_.clear();
     infCloses_ = 0;
     return true;
 }
@@ -2958,6 +2959,7 @@ void GemdosHd::clearInfOverride() {
         std::fclose(infFile_);
     }
     infFile_ = nullptr;
+    infBytes_.clear();
     infCloses_ = 0;
 }
 
@@ -3041,6 +3043,7 @@ void GemdosHd::createInfOverride() {
         neost::log::err("[gemdos] cannot create the virtual %s\n", infName_.c_str());
         return;
     }
+    infBytes_ = std::move(out);
     neost::log::err("[gemdos] autostart: virtual %s prepared for %s\n", infName_.c_str(), autoPrg_.c_str());
 }
 
@@ -3283,10 +3286,61 @@ void GemdosHd::serialize(StateArchive& ar) {
         return true;
     };
 
+    // v72 : l'INF virtuel du démarrage automatique (contenu, encore à servir ou non,
+    // fermetures comptées). Hors de l'état, sa vie était celle de la SESSION : une
+    // trame jouée puis reprise (anticipation, retour en arrière du netplay, rewind) le
+    // laissait lu et fermé, et l'état repris avant le Fopen ne démarrait plus le
+    // programme — la machine divergeait de celle qui n'avait rien repris (Bombjack sous
+    // TOS 1.04, campagne libretro du 2026-12-03). Avant le test du montage : l'INF sert
+    // aussi sans lecteur redirigé (interception seule, installSystemCart).
+    bool infPending = infFile_ != nullptr;
+    std::string infText = infPending ? infBytes_ : std::string();
+    int32_t infCloses = infCloses_;
+    if (!ar.loading() && infPending)
+        for (const auto& fh : fileHandles_)
+            if (fh.used && fh.fp == infFile_) {
+                ar.fail("GEMDOS state: the desktop is reading the virtual autostart INF; save again after boot");
+                return;
+            }
+    ar(infPending);
+    uint32_t infLen = uint32_t(infText.size());
+    ar(infLen);
+    if (!ar.ok() || infLen > 65536 || (!infPending && infLen)) { ar.fail("GEMDOS state: autostart INF invalid"); return; }
+    if (ar.loading()) infText.resize(infLen);
+    ar.raw(infText.data(), infLen);
+    ar(infCloses);
+    ar.check(infCloses >= 0 && infCloses <= 2, "GEMDOS state: autostart INF close count out of range");
+    // Appliqué au commit seulement (flux entier validé) : même INF, rembobiné ; sinon
+    // recréé, ou retiré si l'état l'avait déjà consommé. Aucun handle de l'état ne le
+    // lit (refusé à la sauvegarde) : ceux de la session qui le lisaient sont oubliés.
+    auto commitInf = [&] {
+        if (infPending && infFile_ && infBytes_ == infText) {
+            forgetInfHandles(infFile_);
+            std::fseek(infFile_, 0, SEEK_SET);
+        } else {
+            clearInfOverride();
+            if (infPending) {
+                infFile_ = std::tmpfile();
+                if (!infFile_ || std::fwrite(infText.data(), 1, infText.size(), infFile_) != infText.size()
+                    || std::fseek(infFile_, 0, SEEK_SET) != 0) {
+                    if (infFile_) std::fclose(infFile_);
+                    infFile_ = nullptr;
+                    neost::log::err("[gemdos] cannot recreate the virtual %s from the state\n", infName_.c_str());
+                } else {
+                    infBytes_ = std::move(infText);
+                }
+            }
+        }
+        infCloses_ = infFile_ ? infCloses : 0;
+    };
+
     bool enabled = active_;
     ar(enabled);
     if (enabled != active_) { ar.fail("GEMDOS state: mount configuration mismatch"); return; }
-    if (!enabled || !ar.ok()) return;
+    if (!enabled || !ar.ok()) {
+        if (ar.loading() && ar.ok()) commitInf();
+        return;
+    }
     // Sauvegarde : d'abord les morts sans Pterm (fermés et oubliés comme au prochain appel
     // GEMDOS, cf. reapDead — rien que l'invité puisse voir entre-temps). Leur dossier
     // courant détruit depuis refusait toute sauvegarde jusqu'à la fin de la session.
@@ -3508,6 +3562,7 @@ void GemdosHd::serialize(StateArchive& ar) {
     procPaths_ = std::move(procs); extraAttr_ = std::move(attrs);
     currentDrive_ = drive; actPd_ = pd; callingPC_ = pc; savedPexecParams_ = pexec;
     initGemdos_ = initialized; connectedDriveMask_ = mask; bootDrive_ = boot;
+    commitInf();
 }
 
 // =============================================================================

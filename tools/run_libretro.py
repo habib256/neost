@@ -725,6 +725,61 @@ def case_autorun(module, work):
     return c.messages[0]
 
 
+def case_autorun_runahead(module, work):
+    """Démarrage automatique sous anticipation : chaque trame jouée cachée, état pris, une
+    trame anticipée, état repris. L'INF virtuel que le TOS lit pour lancer le programme
+    est dans l'état (v72) : l'anticipation ne le consomme pas pour la trame réelle, et
+    la partie reste celle d'un jeu sans anticipation, trame après trame."""
+    import hashlib
+    results = {}
+    for tos in ("etos192us.img", "etos256us.img"):
+        c, media = core(module, work / tos, {"neost_tos": tos, "neost_clock": "fixed"})
+        prg = media / "RED.PRG"
+        write_prg(prg, SUPER + [0x31FC, 0x0700, 0x8240] + LOOP)
+        write_floppy(media / "Red game.st", {"README.TXT": b"hello\r\n", "RED.PRG": prg.read_bytes()})
+        assert c.load(media / "Red game.st")
+        plain, states = [], {}
+        for f in range(400):
+            c.run(1)
+            plain.append(hashlib.sha1(c.ram()).hexdigest())
+            if f % 10 == 0:
+                states[f] = c.save_state()
+        # Retour en arrière long : un état pris après que le TOS a préparé l'INF, repris
+        # une fois l'INF lu et refermé (programme lancé). Il doit relancer le programme.
+        for f in sorted(states):
+            if not states[f]:
+                continue
+            assert c.load_state(states[f]), f"{tos}: state of frame {f} refused"
+            for g in range(f + 1, 400):
+                c.run(1)
+                assert hashlib.sha1(c.ram()).hexdigest() == plain[g], \
+                    f"{tos}: rollback to frame {f} after the program started diverged at frame {g}"
+        c.lib.retro_unload_game()
+        assert c.load(media / "Red game.st")
+        refused = 0
+        for f in range(400):
+            c.av_enable = 0
+            c.run(1)
+            assert hashlib.sha1(c.ram()).hexdigest() == plain[f], f"{tos}: run-ahead diverged at frame {f}"
+            s = c.save_state()
+            if not s:
+                refused += 1               # le bureau lit l'INF : l'état attend la trame suivante
+                continue
+            c.av_enable = 3
+            c.run(1)
+            assert c.load_state(s), f"{tos}: own state refused at frame {f}"
+        c.av_enable = 3
+        w, h, raw = c.frame if c.frame else (1, 1, b"")
+        c.run(1100)
+        w, h, raw = c.frame
+        red = sum(1 for i in range(0, len(raw), 4) if raw[i + 2] > 200 and raw[i + 1] < 40 and raw[i] < 40)
+        assert red > w * h * 0.3, f"{tos}: the program did not start under run-ahead ({red} red pixels)"
+        results[tos] = refused
+        c.lib.retro_unload_game()
+    return "autostart under run-ahead identical to a plain run, frame by frame; states refused while the " \
+           f"desktop read the INF: {results}"
+
+
 def case_zip_program(module, work):
     """Un jeu GEMDOS zippé : l'arbre extrait une fois, le programme démarre sur C:."""
     c, media = core(module, work)
