@@ -382,6 +382,10 @@ public:
     // Le blob est-il un état autonome (magie "NSTM") ? Pour un frontend qui accepte les
     // deux formats (.state nu et autonome).
     static bool isStateWithMedia(const uint8_t* data, std::size_t n);
+    // Configuration qu'exige un état autonome (en-tête de l'état intérieur : machine, RAM,
+    // version du TOS), sans le valider. Faux si le blob n'en est pas un.
+    static bool stateWithMediaConfig(const uint8_t* data, std::size_t n, uint8_t& machine,
+                                     uint32_t& ram, uint16_t& tos);
     // L'en-tête de l'état intérieur serait-il accepté, et la partie lecteurs intacte
     // (CRC) ? Comme stateHeaderOk, ne touche pas à la session (ni aux lecteurs).
     bool stateWithMediaHeaderOk(const uint8_t* data, std::size_t n);

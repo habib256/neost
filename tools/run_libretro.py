@@ -599,6 +599,47 @@ def case_needs_ste(module, work):
     return c.messages[-1]
 
 
+def case_restart_runahead(module, work):
+    """Redémarrage automatique (autre machine, plus de RAM) sous anticipation : la trame
+    anticipée redémarre, le frontend reprend l'état de la machine d'avant ; la reprise
+    reconstruit cette machine, et la trame réelle redémarre à la même date qu'un jeu sans
+    anticipation. Avant le 2026-12-03, la reprise était refusée (l'anticipation s'arrêtait,
+    le netplay divergeait)."""
+    import hashlib
+    progs = {"NEEDSTE.PRG": SUPER + READ_DMA_SOUND + LOOP,
+             "BIGMEM.PRG": [0x23FC, 0x4E4F, 0x5354, 0x0018, 0x0000, 0x4AFC] + LOOP}
+    done = []
+    for name, words in progs.items():
+        c, media = core(module, work / name, {"neost_clock": "fixed"})
+        write_prg(media / name, words)
+
+        def play(ahead):
+            assert c.load(media / name)
+            seen = []
+            for f in range(700):
+                c.av_enable = 0 if ahead else 3
+                c.run(1)
+                seen.append((c.lib.retro_get_memory_size(2), hashlib.sha1(c.ram()).hexdigest()))
+                if ahead:
+                    s = c.save_state()
+                    assert s, f"{name}: serialize refused at frame {f}"
+                    c.av_enable = 3
+                    c.run(1)
+                    assert c.load_state(s), f"{name}: state of frame {f} refused after the run-ahead frame"
+            c.av_enable = 3
+            msgs = list(c.messages)
+            c.lib.retro_unload_game()
+            return seen, msgs
+
+        plain, msgs = play(False)
+        assert any("restarted" in m for m in msgs), msgs
+        ahead, _ = play(True)
+        bad = next((f for f in range(len(plain)) if plain[f] != ahead[f]), None)
+        assert bad is None, f"{name}: run-ahead diverged at frame {bad}: {plain[bad][0]} -> {ahead[bad][0]} bytes"
+        done.append(f"{name} ({plain[-1][0] >> 10} KB at the end)")
+    return "automatic restarts replayed under run-ahead: " + ", ".join(done)
+
+
 def case_blitter_ste(module, work):
     """Machine automatique : un programme qui touche au blitter sans gestionnaire redémarre
     en STE a priori (le plus répandu des ST à blitter, et sa palette de 4 bits)."""

@@ -434,9 +434,26 @@ struct Session {
     bool machineForced = false;
     MachineType forcedMachine = MachineType::St;
     std::size_t ramForced = 0;                     // mémoire automatique : RAM imposée, 0 sinon
+    // Dernier redémarrage automatique (autre machine, plus de RAM, autre TOS) : réglages
+    // d'avant, et la configuration de la Machine d'alors. Une reprise d'état de cette
+    // Machine-là le défait (cf. undoRestartFor).
+    struct RestartUndo {
+        bool valid = false;
+        bool machineForced = false;
+        MachineType forcedMachine = MachineType::St;
+        std::string tosOverride;
+        std::size_t ramForced = 0;
+        int restarts = 0;
+        std::vector<std::string> triedTos;
+        bool bootExpected = false;
+        uint8_t machine = 0;
+        uint32_t ram = 0;
+        uint16_t tos = 0;
+    } undo;
     std::vector<std::pair<uint8_t, int64_t>> midiOut;   // octets MIDI OUT de la trame, datés
     int64_t midiLastCycle = -1;                    // cycle du dernier octet envoyé
     std::vector<uint8_t> crashRecord;              // $380-$3CF à la 1re écriture perdue
+    uint32_t voidAddr = 0;                         // dernière écriture perdue (Bus::lastVoidWrite)
 } g_s;
 constexpr int kTimingGraceFrames = 120;
 
@@ -1209,6 +1226,59 @@ void presentMidi(bool heard) {
 // manquait (mmioNeedsBetterMachine) : on redémarre une fois sur la machine qui le porte.
 // Seulement sur un ARRÊT : un programme qui sonde le STE et rattrape la faute sur un ST
 // est dans son droit.
+// Redémarrage automatique et reprise d'état. Le redémarrage se décide dans la trame où
+// la machine se trahit (faute sur une puce absente, plantage après une écriture hors de
+// la RAM, bureau GEM au lieu du jeu) : sous anticipation ou retour en arrière du netplay,
+// cette trame peut être une trame anticipée, que le frontend défait aussitôt par une
+// reprise d'un état de la machine D'AVANT. Refusé (autre machine, autre RAM), il arrêtait
+// l'anticipation et désynchronisait le netplay (campagne du 2026-12-03 : Stardust, qui
+// redémarre en STE). La reprise reconstruit alors la machine d'avant (mêmes réglages,
+// même contenu) et y charge l'état ; la trame réelle redémarre à son tour, à la même date.
+Session::RestartUndo restartSnapshot() {
+    Session::RestartUndo u;
+    const Machine& m = *g_s.machine;
+    u.valid = true;
+    u.machineForced = g_s.machineForced;
+    u.forcedMachine = g_s.forcedMachine;
+    u.tosOverride = g_s.tosOverride;
+    u.ramForced = g_s.ramForced;
+    u.restarts = g_s.restarts;
+    u.triedTos = g_s.triedTos;
+    u.bootExpected = g_s.bootExpected;
+    u.machine = uint8_t(m.machineType());
+    u.ram = uint32_t(m.bus.ram.size());
+    u.tos = m.bus.tosVersion;
+    return u;
+}
+
+// L'état vient-il de la machine d'avant le dernier redémarrage ? Alors la reconstruire.
+// Faux si rien n'est à défaire ; vrai si la machine d'avant est en place (l'état reste à
+// charger, et peut encore être refusé pour une autre raison).
+bool undoRestartFor(const uint8_t* data, std::size_t size) {
+    uint8_t mt;
+    uint32_t ram;
+    uint16_t tos;
+    const Session::RestartUndo& u = g_s.undo;
+    if (!u.valid || !Machine::stateWithMediaConfig(data, size, mt, ram, tos)) return false;
+    const Machine& m = *g_s.machine;
+    if (mt == uint8_t(m.machineType()) && ram == m.bus.ram.size() && tos == m.bus.tosVersion) return false;
+    if (mt != u.machine || ram != u.ram || tos != u.tos) return false;
+    Session::RestartUndo back = u;
+    g_s.machineForced = back.machineForced;
+    g_s.forcedMachine = back.forcedMachine;
+    g_s.tosOverride = back.tosOverride;
+    g_s.ramForced = back.ramForced;
+    g_s.restarts = back.restarts;
+    g_s.triedTos = back.triedTos;
+    g_s.undo = {};
+    const std::string content = g_s.content;
+    logf(RETRO_LOG_INFO, "state of the machine before the automatic restart: rebuilding it\n");
+    if (!loadContent(content.empty() ? nullptr : content.c_str())) { g_s.machine.reset(); return false; }
+    g_s.bootExpected = back.bootExpected;
+    publishMemoryMap();
+    return true;
+}
+
 bool checkMissingHardware() {
     Machine& m = *g_s.machine;
     if (g_s.restarts >= 2) return false;
@@ -1257,6 +1327,7 @@ bool checkMissingHardware() {
     }
     logf(RETRO_LOG_INFO, "%s on the %s: restarting as %s\n",
          m.cpu.halted() ? "68000 halted" : "unhandled bus error", where, machineLabel(want));
+    g_s.undo = restartSnapshot();
     g_s.machineForced = true;
     g_s.forcedMachine = want;
     g_s.tosOverride.clear();          // le TOS d'un repli ne fait peut-être pas tourner `want`
@@ -1284,14 +1355,22 @@ bool checkMissingMemory() {
     // Appelé à chaque trame : les tests sur l'état d'abord, l'option (un appel au
     // frontend, une chaîne) seulement quand un programme a écrit au-delà de la RAM.
     if (g_s.ramForced) return false;
-    if (m.bus.voidWrites() == 0 || m.bus.ram.size() >= (4u << 20) || m.bus.ram.size() < 0x3D0) return false;
+    // Le compte et l'adresse des écritures perdues sont des diagnostics du Bus, hors de
+    // l'état : une Machine reconstruite (reprise d'un état d'avant un redémarrage, cf.
+    // undoRestartFor) les reprend à zéro. Le relevé et la dernière adresse voyagent donc
+    // dans le bloc LRHOST1 ; un relevé présent dit qu'une écriture perdue a eu lieu.
+    if ((m.bus.voidWrites() == 0 && g_s.crashRecord.empty()) || m.bus.ram.size() >= (4u << 20)
+        || m.bus.ram.size() < 0x3D0)
+        return false;
+    if (m.bus.voidWrites()) g_s.voidAddr = m.bus.lastVoidWrite();
     if (optionValue("neost_ram", "auto") != "auto") return false;
     const auto record = [&] { return std::vector<uint8_t>(m.bus.ram.begin() + 0x380, m.bus.ram.begin() + 0x3D0); };
     if (g_s.crashRecord.empty()) { g_s.crashRecord = record(); return false; }   // avant le plantage
     const std::vector<uint8_t> now = record();
     const bool lives = now[0] == 0x12 && now[1] == 0x34 && now[2] == 0x56 && now[3] == 0x78;
     if (!m.cpu.halted() && !(lives && now != g_s.crashRecord)) return false;
-    const uint32_t addr = m.bus.lastVoidWrite();
+    const uint32_t addr = g_s.voidAddr;
+    g_s.undo = restartSnapshot();
     g_s.ramForced = addr < 0x200000u ? (2u << 20) : (4u << 20);
     logf(RETRO_LOG_INFO, "crash after a write beyond RAM at $%06X (PC=$%06X): restarting with %zu MB\n",
          unsigned(addr), unsigned(m.bus.lastVoidWritePc()), g_s.ramForced >> 20);
@@ -1623,7 +1702,16 @@ bool loadContent(const char* path) {
     neost::pacing::setQuartzGlobal(quartz);
     g_s.machine = std::make_unique<Machine>(parseRam(optionValue("neost_ram", "auto")), CpuCore::Moira, machine);
     Machine& m = *g_s.machine;
+    // Trame d'un seul tenant, sans coroutine (comme Android, le web et les builds ASan) :
+    // un blit HOG à cheval sur la fin de trame finit son instruction avant que runFrame
+    // rende la main. Garée, l'instruction rendait l'état impossible à prendre : RetroArch
+    // arrête alors l'anticipation, et le netplay perd ses points de reprise (EmuTOS
+    // 256 Ko efface l'écran au blitter au démarrage d'un STE ; campagne du 2026-12-03).
+    // Même émulation (bd21ddba : empreintes identiques) ; seul un blit de plusieurs
+    // trames tient un retro_run plus longtemps.
+    m.setFrameFiber(false);
     g_s.crashRecord.clear();                       // mémoire automatique : relevé de CETTE Machine
+    g_s.voidAddr = 0;
     m.setClocks(quartz, 0);
     if (!m.switchTos(tos, machine)) {
         notify("Cannot load TOS " + fs::path(tos).filename().string(), 6000, RETRO_LOG_ERROR);
@@ -1702,14 +1790,6 @@ bool loadContent(const char* path) {
         }
         const std::string copy = privateCopy(content, true);
         const auto& path = copy.empty() ? content : copy;
-    // Trame d'un seul tenant, sans coroutine (comme Android, le web et les builds ASan) :
-    // un blit HOG à cheval sur la fin de trame finit son instruction avant que runFrame
-    // rende la main. Garée, l'instruction rendait l'état impossible à prendre : RetroArch
-    // arrête alors l'anticipation, et le netplay perd ses points de reprise (EmuTOS
-    // 256 Ko efface l'écran au blitter au démarrage d'un STE ; campagne du 2026-12-03).
-    // Même émulation (bd21ddba : empreintes identiques) ; seul un blit de plusieurs
-    // trames tient un retro_run plus longtemps.
-    m.setFrameFiber(false);
         const bool scsi = machine == MachineType::Tt && ext != ".acsi";
         // Écritures jetées (option « Disk writes ») : le calque reste en mémoire, la copie
         // privée ne le reçoit pas à la fin.
@@ -1862,8 +1942,10 @@ bool checkBootFailed() {
     neost::TosInfo cur;
     const bool haveCur = neost::readTosInfo(g_s.tosPath, cur);
     const int i = neost::pickTosForMachine(m.machineType(), haveCur ? &cur : nullptr, infos);
+    Session::RestartUndo undo = restartSnapshot();
     g_s.bootExpected = false;                   // une décision par chargement
     if (i < 0) return false;
+    g_s.undo = std::move(undo);
     const std::string before = tosLabel(g_s.tosPath, g_s.machine->machineType());
     g_s.tosOverride = files[std::size_t(i)];
     const std::string content = g_s.content;
@@ -1877,6 +1959,7 @@ bool checkBootFailed() {
 }
 
 bool loadContentOrDrop(const char* path) {
+    g_s.undo = {};
     g_s.content = path ? path : "";
     g_s.triedTos.clear();
     g_s.tosOverride.clear();
@@ -2132,6 +2215,7 @@ RETRO_API bool retro_load_game(const retro_game_info* game) {
 RETRO_API bool retro_load_game_special(unsigned, const retro_game_info*, size_t) { return false; }
 
 RETRO_API void retro_unload_game(void) {
+    g_s.undo = {};
     if (g_led) { g_led(0, 0); g_led(1, 0); }   // témoins éteints avec le contenu
     g_s.ledOn = false;
     g_s.ledBOn = false;
@@ -2241,10 +2325,15 @@ constexpr std::size_t kOskBytes = neost::lr::kOskStateBytes;
 // arrière du netplay, anticipation) rejouait la trame avec ce qu'avait laissé la
 // DERNIÈRE trame jouée — un appui perdu ou doublé, un nombre de trames accélérées
 // différent, et les deux joueurs divergeaient (tools/libretro_fuzz.py, étape rollback).
+// Il porte aussi le relevé de la mémoire automatique ($380-$3CF, cf. checkMissingMemory) :
+// hors état, une reprise le vidait, et le plantage rejoué n'était plus vu (pas de
+// redémarrage à 2 Mo sous anticipation).
 // « LRHOST1 » de taille fixe, avant le bloc d'InputMap ; un ancien état sans lui repart
 // de rien de tenu.
 constexpr char kHostTag[] = "LRHOST1";
-constexpr std::size_t kHostPayload = 128 / 8 + 4 + 2 * sizeof(double) + 4 * 4 + 4 + kPointerQueueMax * 12;
+constexpr std::size_t kCrashRecordBytes = 0x3D0 - 0x380;
+constexpr std::size_t kHostPayload = 128 / 8 + 4 + 2 * sizeof(double) + 4 * 4 + 4 + kPointerQueueMax * 12
+                                     + 8 + kCrashRecordBytes;
 constexpr std::size_t kHostBytes = sizeof(kHostTag) + kHostPayload;
 
 void put32le(uint8_t* p, uint32_t v) { for (int i = 0; i < 4; ++i) p[i] = uint8_t(v >> (8 * i)); }
@@ -2283,6 +2372,11 @@ void writeHostBlock(uint8_t* p) {
         put32le(p + 4, uint32_t(g_s.pointerQueue[i].y));
         p[8] = g_s.pointerQueue[i].left;
     }
+    p += (kPointerQueueMax - n) * 12;
+    const bool rec = g_s.crashRecord.size() == kCrashRecordBytes;
+    p[0] = rec;
+    put32le(p + 4, g_s.voidAddr);
+    if (rec) std::memcpy(p + 8, g_s.crashRecord.data(), kCrashRecordBytes);
 }
 
 void readHostBlock(const uint8_t* p) {
@@ -2296,6 +2390,8 @@ void readHostBlock(const uint8_t* p) {
     g_s.pointerX = g_s.pointerY = 0;
     g_s.framesSinceLoad = 0;
     g_s.desktopSeen = 0;
+    g_s.crashRecord.clear();
+    g_s.voidAddr = 0;
     if (!have) {
         if (polledKeyboard()) g_s.keyHeld = keys;
         return;   // ancien état : rien de tenu, comme au chargement du contenu
@@ -2325,6 +2421,9 @@ void readHostBlock(const uint8_t* p) {
     p += 4;
     for (std::size_t i = 0; i < n; ++i, p += 12)
         g_s.pointerQueue.push_back({int32_t(get32le(p)), int32_t(get32le(p + 4)), p[8] != 0});
+    p += (kPointerQueueMax - n) * 12;
+    g_s.voidAddr = get32le(p + 4);
+    if (p[0]) g_s.crashRecord.assign(p + 8, p + 8 + kCrashRecordBytes);
 }
 
 void restoreDiskControl(const uint8_t* data, std::size_t size) {
@@ -2416,8 +2515,10 @@ RETRO_API bool retro_serialize(void* data, size_t size) {
 
 RETRO_API bool retro_unserialize(const void* data, size_t size) {
     if (!g_s.machine) return false;
-    if (!g_s.machine->loadStateWithMedia(static_cast<const uint8_t*>(data), size)) {
-        logf(RETRO_LOG_WARN, "state refused: %s\n", g_s.machine->lastStateError().c_str());
+    const auto* raw = static_cast<const uint8_t*>(data);
+    if (!g_s.machine->loadStateWithMedia(raw, size)
+        && !(undoRestartFor(raw, size) && g_s.machine->loadStateWithMedia(raw, size))) {
+        if (g_s.machine) logf(RETRO_LOG_WARN, "state refused: %s\n", g_s.machine->lastStateError().c_str());
         return false;
     }
     const auto* bytes = static_cast<const uint8_t*>(data);

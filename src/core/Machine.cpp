@@ -1924,6 +1924,19 @@ bool Machine::isStateWithMedia(const uint8_t* data, std::size_t n) {
     return magic == kMediaStateMagic;
 }
 
+bool Machine::stateWithMediaConfig(const uint8_t* data, std::size_t n, uint8_t& machine,
+                                   uint32_t& ram, uint16_t& tos) {
+    const uint8_t* st; const uint8_t* media; uint32_t len; std::size_t mediaLen;
+    std::string why;
+    if (!splitMediaState(data, n, st, len, media, mediaLen, why) || len < kStateHeaderSize) return false;
+    uint32_t magic; std::memcpy(&magic, st, 4);
+    if (magic != 0x4E535453u) return false;
+    machine = st[6];
+    std::memcpy(&ram, st + 7, 4);
+    std::memcpy(&tos, st + 11, 2);
+    return true;
+}
+
 bool Machine::stateWithMediaHeaderOk(const uint8_t* data, std::size_t n) {
     lastStateError_.clear();
     const uint8_t* st; const uint8_t* media; uint32_t len; std::size_t mediaLen;
