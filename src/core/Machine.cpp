@@ -19,6 +19,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <array>
+#include <functional>
 #include <cstring>
 #include <filesystem>
 #include <fstream>
@@ -1097,7 +1098,7 @@ static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
 // A17 (2026-08-27) : le numéro de version vivait EN DUR à deux endroits (écriture ici,
 // contrôle dans loadStateFile) — et ils s'étaient déjà désynchronisés : le message de
 // rejet annonçait « writes v16 » alors que le build écrivait v17. Constante unique.
-static constexpr uint16_t kStateVersion = 71; // v71 : trame de bus error autoportante du 68030 (complétion seule, fautes imbriquées, RM) ; v70 : cycle de donnée fautif du 68030 (DataCycle) ; v69 : Moira 6, prélecture EDB et registres CPU par champ.
+static constexpr uint16_t kStateVersion = 72; // v72 : INF virtuel du démarrage automatique (GemdosHd) ; v71 : trame de bus error autoportante du 68030 (complétion seule, fautes imbriquées, RM) ; v70 : cycle de donnée fautif du 68030 (DataCycle) ; v69 : Moira 6, prélecture EDB et registres CPU par champ.
 // v68 : historique des mots CPU pour le busdisplay vidéo ; v67 : anti-rebond IKBD $19, liaison ACIA→SCI (trame, BREAK), BREAK reçu par le MFP ; v66 : Shifter::scrollWrites_ ($FF8264/65 en plein DE) ; v65 : RTL8019AS : CLDA, 9346CR, BPAGE, CONFIG0-3 (v64 : empreintes ACSI, NE2000 TSR/RSR/CNTR, GEMDOS ProcPaths::ran, Shifter noscroll ; v63 : 40 handles hôte en 88..127 ; v62 : Fforce par processus, handle détruit ; v61 : processus, attributs, alias 8.3)
 static uint32_t stateCrc32(const uint8_t* p, std::size_t n);   // défini plus bas
 bool Machine::setTtRamSize(std::size_t bytes) {
@@ -1401,14 +1402,15 @@ static uint32_t stateCrc32(const uint8_t* p, std::size_t n) {
     return neost::crc32(p, n);
 }
 
-// Line-A ABI : DEV_TAB=-692, GCURX/Y=-602/-600, MOUSE_BT=-596.
-// Primaire : EmuTOS bios/lineavars.S et vdi/vdi_asm.S. Lecture seule : les
-// mouvements passent toujours par l'IKBD et le pilote souris du TOS.
-bool Machine::desktopMousePosition(int& x, int& y, int& width, int& height) const {
-    // Le bureau intégré peut ne jamais exécuter A000. Repérer le tableau ABI
-    // complet, sans adresse propre à un TOS ni injection d'instructions.
-    // Aucun résultat ambigu n'est accepté ; le cache est revalidé (reset/load).
-    width = shifter.activeWidth(); height = shifter.activeHeight();
+// Le tableau Line-A du bureau : la base unique de la RAM qui le porte, 0 sinon. Une
+// fonction de la RAM seule, relue à chaque appel. Un cache de la base trouvée (avant le
+// 2026-12-03) faisait dépendre la réponse de l'histoire de la session : base en cache
+// encore valide, un second tableau apparu ailleurs ne rendait pas la réponse ambiguë,
+// alors qu'une recherche fraîche (après une reprise d'état, qui vidait le cache) la
+// refusait. Deux reprises du même état divergeaient (pointeur tactile du cœur libretro,
+// repli de TOS). Recherche rapide : les deux premiers mots (maxima X/Y) se cherchent en
+// octets bruts là où le MMU traduit à l'identité, puis `valid` décide de chaque candidat.
+uint32_t Machine::desktopLineABase_(int width, int height) const {
     auto valid = [&](uint32_t base) {
         if (base < 692 || base > bus.ram.size() - 4 || (base & 1)
             || bus.peek16(base - 692) != width - 1 || bus.peek16(base - 690) != height - 1)
@@ -1425,15 +1427,51 @@ bool Machine::desktopMousePosition(int& x, int& y, int& width, int& height) cons
             && bus.peek16(base + 2) == width * planes / 8
             && bus.peek16(base - 2) == width * planes / 8;
     };
-    if (!valid(desktopLineA_)) {
-        desktopLineA_ = 0;
-        for (uint32_t base = 692; base + 4 <= bus.ram.size(); base += 2) {
-            if (!valid(base)) continue;
-            if (desktopLineA_) { desktopLineA_ = 0; return false; }
-            desktopLineA_ = base;
+    const std::size_t ramSize = bus.ram.size();
+    if (ramSize < 696 || width < 1 || height < 1) return 0;
+    uint32_t found = 0;
+    bool ambiguous = false;
+    auto consider = [&](uint32_t base) {
+        if (!valid(base)) return;
+        if (found) ambiguous = true;
+        found = base;
+    };
+    // L = base - 692, l'adresse des maxima ; bases paires de 692 à ramSize - 4.
+    const uint32_t lastL = uint32_t(ramSize - 696) & ~1u;
+    // Bande lue en octets bruts : peek8 y rend ram[L] (MMU à l'identité, hors des huit
+    // octets des vecteurs reset que peek8 lit dans la ROM).
+    const uint32_t limit = uint32_t(std::min<std::size_t>(bus.mmuFastLimitNow(), ramSize));
+    const uint32_t rawBegin = 8, rawEnd = limit >= 4 ? std::min(limit - 4, lastL) & ~1u : 0;   // L inclus
+    for (uint32_t L = 0; L <= lastL && !ambiguous; L += 2) {
+        if (L >= rawBegin && L <= rawEnd) {
+            const uint8_t pat[4] = {uint8_t((width - 1) >> 8), uint8_t(width - 1),
+                                    uint8_t((height - 1) >> 8), uint8_t(height - 1)};
+            const uint8_t* ram = bus.ram.data();
+            const uint8_t* end = ram + rawEnd + 4;
+            const std::boyer_moore_horspool_searcher searcher(pat, pat + 4);
+            for (const uint8_t* p = ram + L; !ambiguous;) {
+                p = std::search(p, end, searcher);
+                if (p == end) break;
+                if (((p - ram) & 1) == 0) consider(uint32_t(p - ram) + 692);
+                ++p;
+            }
+            L = rawEnd;   // le pas suivant reprend après la bande
+            continue;
         }
+        consider(L + 692);
     }
-    const uint32_t base = desktopLineA_;
+    return ambiguous ? 0 : found;
+}
+
+// Line-A ABI : DEV_TAB=-692, GCURX/Y=-602/-600, MOUSE_BT=-596.
+// Primaire : EmuTOS bios/lineavars.S et vdi/vdi_asm.S. Lecture seule : les
+// mouvements passent toujours par l'IKBD et le pilote souris du TOS.
+bool Machine::desktopMouse_(uint32_t& base, int& x, int& y, int& width, int& height) const {
+    // Le bureau intégré peut ne jamais exécuter A000. Repérer le tableau ABI
+    // complet, sans adresse propre à un TOS ni injection d'instructions.
+    // Aucun résultat ambigu n'est accepté.
+    width = shifter.activeWidth(); height = shifter.activeHeight();
+    base = desktopLineABase_(width, height);
     if (!base) return false;
     x = bus.peek16(base - 602); y = bus.peek16(base - 600);
     width = int(bus.peek16(base - 692)) + 1;
@@ -1442,11 +1480,17 @@ bool Machine::desktopMousePosition(int& x, int& y, int& width, int& height) cons
         && x < width && y < height;
 }
 
+bool Machine::desktopMousePosition(int& x, int& y, int& width, int& height) const {
+    uint32_t base;
+    return desktopMouse_(base, x, y, width, height);
+}
+
 bool Machine::desktopMouseMove(int x, int y, bool left, bool right) {
     int currentX, currentY, width, height;
-    if (!desktopMousePosition(currentX, currentY, width, height) || !ikbd.desktopMouseReady()) return false;
+    uint32_t base;
+    if (!desktopMouse_(base, currentX, currentY, width, height) || !ikbd.desktopMouseReady()) return false;
     x = std::clamp(x, 0, width - 1); y = std::clamp(y, 0, height - 1);
-    const int buttons = bus.peek16(desktopLineA_ - 596) & 3;
+    const int buttons = bus.peek16(base - 596) & 3;
     if (x != currentX || y != currentY) {
         // Un seul paquet à la fois, puis retour du pilote avant la correction
         // suivante : ni dérive à la réentrée ni accumulation pendant une pause.
@@ -1712,16 +1756,28 @@ bool Machine::stateHeaderOk(const uint8_t* data, std::size_t n) {
 }
 
 bool Machine::loadState(const uint8_t* data, std::size_t n) {
-    if (parkedInInstruction()) { lastStateError_ = kParkedReason; return false; }
     if (!stateHeaderOk(data, n)) return false;
+    if (!dropParkedForLoad_()) return false;
     return loadStateBody_(data, n);
+}
+
+// Un état validé (en-tête, empreintes, CRC) remplace la machine entière : une instruction
+// garée (blit HOG à cheval sur la fin de trame) est abandonnée comme au reset, au lieu de
+// refuser la reprise. Refusée, la reprise arrêtait l'anticipation de RetroArch et
+// désynchronisait le netplay dès qu'une trame anticipée finissait garée (EmuTOS 256 Ko
+// sur STE efface l'écran au blitter ; campagne libretro du 2026-12-03). Sur le web
+// (JSPI), l'abandon attend la boucle de la page : la reprise reste refusée.
+bool Machine::dropParkedForLoad_() {
+    if (!parkedInInstruction()) return true;
+    if (!EmuFiber::synchronous()) { lastStateError_ = kParkedReason; return false; }
+    abortParked_();
+    return true;
 }
 
 // Restauration d'un état dont l'en-tête vient d'être validé (stateHeaderOk) : partagée
 // par loadState et loadStateWithMedia, qui la valide AVANT de remonter les disquettes
 // — la refaire doublait le CRC de l'état à chaque reprise.
 bool Machine::loadStateBody_(const uint8_t* data, std::size_t n) {
-    desktopLineA_ = 0;
     // Carte de chaleur : tout chargement (plus tôt OU plus tard, retour arrière compris)
     // quitte la chronologie dont la carte gardait les accès.
     cpu.heatNewEpoch();
@@ -1868,6 +1924,19 @@ bool Machine::isStateWithMedia(const uint8_t* data, std::size_t n) {
     return magic == kMediaStateMagic;
 }
 
+bool Machine::stateWithMediaConfig(const uint8_t* data, std::size_t n, uint8_t& machine,
+                                   uint32_t& ram, uint16_t& tos) {
+    const uint8_t* st; const uint8_t* media; uint32_t len; std::size_t mediaLen;
+    std::string why;
+    if (!splitMediaState(data, n, st, len, media, mediaLen, why) || len < kStateHeaderSize) return false;
+    uint32_t magic; std::memcpy(&magic, st, 4);
+    if (magic != 0x4E535453u) return false;
+    machine = st[6];
+    std::memcpy(&ram, st + 7, 4);
+    std::memcpy(&tos, st + 11, 2);
+    return true;
+}
+
 bool Machine::stateWithMediaHeaderOk(const uint8_t* data, std::size_t n) {
     lastStateError_.clear();
     const uint8_t* st; const uint8_t* media; uint32_t len; std::size_t mediaLen;
@@ -1883,7 +1952,6 @@ bool Machine::loadStateWithMedia(const uint8_t* data, std::size_t n, bool recrea
     const uint8_t* st; const uint8_t* media; uint32_t len; std::size_t mediaLen;
     uint16_t version = 0;
     if (!splitMediaState(data, n, st, len, media, mediaLen, lastStateError_, &version)) return false;
-    if (parkedInInstruction()) { lastStateError_ = kParkedReason; return false; }
     // L'en-tête AVANT les lecteurs : remonter une disquette réécrit son fichier hôte,
     // ce qu'un état refusé ensuite ne déferait pas (même ordre que Rewind::stepBack).
     if (!stateHeaderOk(st, len)) return false;
@@ -1900,6 +1968,7 @@ bool Machine::loadStateWithMedia(const uint8_t* data, std::size_t n, bool recrea
         lastStateError_ = "State file is inconsistent";
         return false;
     }
+    if (!dropParkedForLoad_()) return false;
     // Hors des dossiers que le frontend admet (setMediaRecreateFilter), rien n'est recréé :
     // le résolveur de restoreMedia cherche alors la disquette du même nom, ou refuse.
     std::string created[2];

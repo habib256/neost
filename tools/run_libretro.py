@@ -15,8 +15,10 @@ import argparse
 import hashlib
 import json
 import multiprocessing as mp
+import os
 import shutil
 import struct
+import subprocess
 import sys
 import tempfile
 import traceback
@@ -35,6 +37,32 @@ def default_module():
             if p.exists():
                 return p
     return ROOT / "build-libretro" / "neost_libretro.so"
+
+
+def asan_python():
+    """L'interpréteur à lancer sous ASan (module bâti avec -fsanitize=address). Sous
+    macOS, le python3 d'un framework (Homebrew, python.org) relance Python.app en
+    perdant DYLD_INSERT_LIBRARIES, et le runtime ASan arrive trop tard : on lance
+    Python.app directement."""
+    app = Path(sys.base_prefix) / "Resources" / "Python.app" / "Contents" / "MacOS" / "Python"
+    return str(app) if sys.platform == "darwin" and app.exists() else sys.executable
+
+
+def asan_env():
+    """L'environnement d'un enfant sous ASan : runtime du compilateur injecté au
+    lancement (un module bâti avec -fsanitize=address ne peut pas l'amener par dlopen)."""
+    env = dict(os.environ)
+    cxx = shutil.which("clang++") or shutil.which("c++") or "c++"
+    rt = subprocess.run([cxx, "-print-resource-dir"], capture_output=True, text=True).stdout.strip()
+    if sys.platform == "darwin":
+        lib = Path(rt) / "lib" / "darwin" / "libclang_rt.asan_osx_dynamic.dylib"
+        env["DYLD_INSERT_LIBRARIES"] = str(lib)
+    else:
+        lib = subprocess.run([cxx, "-print-file-name=libasan.so"], capture_output=True, text=True).stdout.strip()
+        env["LD_PRELOAD"] = lib
+    env.setdefault("ASAN_OPTIONS", "detect_leaks=0:abort_on_error=1:halt_on_error=1:detect_container_overflow=0")
+    env.setdefault("UBSAN_OPTIONS", "print_stacktrace=1:halt_on_error=1")
+    return env
 
 
 def sandbox(work):
@@ -410,9 +438,11 @@ def state_diff(a, b):
 
 def case_state_audio_phase(module, work):
     """La fraction d'échantillon au moment de la sauvegarde survit au retour arrière."""
-    c, media = core(module, work, {"neost_fast_floppy": "disabled", "neost_fast_boot": "disabled"})
+    # Démarrage et disquette accélérés (défauts) ; TOS américain, 60 Hz d'un bout à
+    # l'autre : 799 et 800 échantillons alternent (à 50 Hz, 959,9… : un 958 par minute).
+    c, media = core(module, work, {"neost_tos": "etos192us.img"})
     assert c.load(media / "diskA.st")
-    c.run(2)
+    c.run(150)
     state = c.save_state()
     assert state
 
@@ -440,6 +470,37 @@ def case_state_audio_phase(module, work):
     c.run(3)
     assert c.load_state(legacy) and next_blocks() == first, "legacy state depends on the previous audio phase"
     return f"audio blocks {direct[0]} and machine state replayed, legacy tray states supported"
+
+
+def case_state_input_edges(module, work):
+    """Les entrées passent au ST par leurs fronts : un état porte ceux que l'adaptateur a
+    déjà envoyés. Un retour en arrière du netplay qui rejoue une trame où Espace (Y),
+    Return (X), un bouton de souris et une touche du clavier relu s'enfoncent les renvoie,
+    quoi qu'ait tenu la trame prédite."""
+    c, media = core(module, work, {"neost_fast_floppy": "disabled"})
+    assert c.load(media / "diskA.st")
+    c.set_port(2, 3)                   # clavier du netplay : relu à chaque trame
+    c.run(300)
+    before = c.save_state()
+
+    def press():
+        c.pad[0] = {"Y", "X"}
+        c.mouse[2] = True
+        c.keys = {ord("a")}
+        c.run(4)
+        blob = c.save_state()
+        c.pad[0], c.mouse[2], c.keys = set(), False, set()
+        return blob
+
+    first = press()
+    # La trame prédite tenait les mêmes boutons : au retour en arrière, l'adaptateur doit
+    # retrouver « rien de tenu » dans l'état, pas « tout tenu » de la dernière trame.
+    c.pad[0], c.mouse[2], c.keys = {"Y", "X"}, True, {ord("a")}
+    c.run(2)
+    assert c.load_state(before)
+    replay = press()
+    assert replay == first, f"replayed presses differ: {state_diff(first, replay)}"
+    return "presses replayed after a rollback: same state"
 
 
 def case_state_save_dir_form(module, work):
@@ -536,6 +597,95 @@ def case_needs_ste(module, work):
     assert len(c.memory_maps) == 2, c.memory_maps
     assert c.memory_maps[-1] == (c.lib.retro_get_memory_data(2), c.lib.retro_get_memory_size(2)), c.memory_maps
     return c.messages[-1]
+
+
+def case_restart_runahead(module, work):
+    """Redémarrage automatique (autre machine, plus de RAM) sous anticipation : la trame
+    anticipée redémarre, le frontend reprend l'état de la machine d'avant ; la reprise
+    reconstruit cette machine, et la trame réelle redémarre à la même date qu'un jeu sans
+    anticipation. Avant le 2026-12-03, la reprise était refusée (l'anticipation s'arrêtait,
+    le netplay divergeait)."""
+    import hashlib
+    progs = {"NEEDSTE.PRG": SUPER + READ_DMA_SOUND + LOOP,
+             "BIGMEM.PRG": [0x23FC, 0x4E4F, 0x5354, 0x0018, 0x0000, 0x4AFC] + LOOP,
+             # Écriture perdue, puis ~20 trames d'attente avant le plantage (comme le
+             # dépaqueteur de New Zealand Story) : les trames anticipées voient l'écriture
+             # avant la trame réelle, et le compteur du Bus ne recule pas à la reprise.
+             # move.l #$4E4F5354,$180000 ; move.l #$30000,d0 ; subq.l #1,d0 ; bne.s * ; illegal
+             "LATEMEM.PRG": [0x23FC, 0x4E4F, 0x5354, 0x0018, 0x0000, 0x203C, 0x0003, 0x0000,
+                             0x5380, 0x66FC, 0x4AFC] + LOOP}
+    done = []
+    for name, words in progs.items():
+        c, media = core(module, work / name, {"neost_clock": "fixed"})
+        write_prg(media / name, words)
+
+        def play(ahead):
+            assert c.load(media / name)
+            seen = []
+            for f in range(700):
+                c.av_enable = 0 if ahead else 3
+                c.run(1)
+                seen.append((c.lib.retro_get_memory_size(2), hashlib.sha1(c.ram()).hexdigest()))
+                if ahead:
+                    s = c.save_state()
+                    assert s, f"{name}: serialize refused at frame {f}"
+                    for k in range(2):         # deux trames anticipées, la dernière montrée
+                        c.av_enable = 3 if k else 0
+                        c.run(1)
+                    assert c.load_state(s), f"{name}: state of frame {f} refused after the run-ahead frames"
+            c.av_enable = 3
+            msgs = list(c.messages)
+            c.lib.retro_unload_game()
+            return seen, msgs
+
+        plain, msgs = play(False)
+        assert any("restarted" in m for m in msgs), msgs
+        ahead, _ = play(True)
+        bad = next((f for f in range(len(plain)) if plain[f] != ahead[f]), None)
+        assert bad is None, f"{name}: run-ahead diverged at frame {bad}: {plain[bad][0]} -> {ahead[bad][0]} bytes"
+        done.append(f"{name} ({plain[-1][0] >> 10} KB at the end)")
+    return "automatic restarts replayed under run-ahead: " + ", ".join(done)
+
+
+def case_netplay_join_after_restart(module, work):
+    """Netplay : l'hôte a redémarré seul en STE ; un invité qui rejoint ensuite (contenu
+    chargé de neuf, donc ST) reçoit son état. En contexte netplay, l'invité reconstruit
+    la machine de l'hôte et le suit trame pour trame ; hors netplay, l'état étranger
+    reste refusé et la session de l'invité intacte."""
+    import hashlib
+    def floppy(media):
+        # Disquette à un programme (lancé seul) : pas de dossier GEMDOS, dont l'état nomme
+        # le chemin de l'hôte.
+        write_prg(media / "NEEDSTE.PRG", SUPER + READ_DMA_SOUND + LOOP)
+        write_floppy(media / "Sound game.st", {"NEEDSTE.PRG": (media / "NEEDSTE.PRG").read_bytes()})
+        return media / "Sound game.st"
+
+    host, media = core(module, work / "host", {"neost_clock": "fixed"})
+    assert host.load(floppy(media))
+    host.run(1500)
+    assert any("restarted as Atari STE" in m for m in host.messages), host.messages
+    blob = host.save_state()
+    assert blob
+    ahead = []
+    for _ in range(120):
+        host.run(1)
+        ahead.append(hashlib.sha1(host.ram()).hexdigest())
+    host.lib.retro_unload_game()
+    shutil.rmtree(work / "host" / "saves")   # deux machines : les copies de l'hôte ne sont pas chez l'invité
+
+    guest, gmedia = core(module, work / "guest", {"neost_clock": "fixed"})
+    assert guest.load(floppy(gmedia))
+    guest.run(30)
+    before = guest.save_state()
+    guest.savestate_context = 0                       # chargement ordinaire
+    assert not guest.load_state(blob), "a foreign state was accepted outside netplay"
+    assert guest.save_state() == before, "a refused state changed the guest's session"
+    guest.savestate_context = 3                       # RETRO_SAVESTATE_CONTEXT_ROLLBACK_NETPLAY
+    assert guest.load_state(blob), "the guest refused the host's state after its automatic restart"
+    for i, h in enumerate(ahead):
+        guest.run(1)
+        assert hashlib.sha1(guest.ram()).hexdigest() == h, f"guest diverged from the host at frame {i}"
+    return f"guest rebuilt the host's machine after its restart and matched it for {len(ahead)} frames"
 
 
 def case_blitter_ste(module, work):
@@ -662,6 +812,62 @@ def case_autorun(module, work):
     red = sum(1 for i in range(0, len(raw), 4) if raw[i + 2] > 200 and raw[i + 1] < 40 and raw[i] < 40)
     assert red > w * h * 0.3, f"{red} red pixels of {w * h}"
     return c.messages[0]
+
+
+def case_autorun_runahead(module, work):
+    """Démarrage automatique sous anticipation : chaque trame jouée cachée, état pris, une
+    trame anticipée, état repris. L'INF virtuel que le TOS lit pour lancer le programme
+    est dans l'état (v72) : l'anticipation ne le consomme pas pour la trame réelle, et
+    la partie reste celle d'un jeu sans anticipation, trame après trame."""
+    import hashlib
+    results = {}
+    for tos in ("etos192us.img", "etos256us.img"):
+        c, media = core(module, work / tos, {"neost_tos": tos, "neost_clock": "fixed"})
+        prg = media / "RED.PRG"
+        write_prg(prg, SUPER + [0x31FC, 0x0700, 0x8240] + LOOP)
+        write_floppy(media / "Red game.st", {"README.TXT": b"hello\r\n", "RED.PRG": prg.read_bytes()})
+        assert c.load(media / "Red game.st")
+        plain, states = [], {}
+        for f in range(400):
+            c.run(1)
+            plain.append(hashlib.sha1(c.ram()).hexdigest())
+            if 40 <= f <= 160 and f % 15 == 10:
+                states[f] = c.save_state()
+        # Retour en arrière long : un état pris après que le TOS a préparé l'INF (trame
+        # ~56), repris une fois l'INF lu et refermé (programme lancé vers la trame 260).
+        # Il doit relancer le programme ; sans l'INF dans l'état, il divergeait (263).
+        for f in sorted(states):
+            if not states[f]:
+                continue
+            assert c.load_state(states[f]), f"{tos}: state of frame {f} refused"
+            for g in range(f + 1, 320):
+                c.run(1)
+                assert hashlib.sha1(c.ram()).hexdigest() == plain[g], \
+                    f"{tos}: rollback to frame {f} after the program started diverged at frame {g}"
+        c.lib.retro_unload_game()
+        assert c.load(media / "Red game.st")
+        refused = 0
+        for f in range(400):
+            c.av_enable = 0
+            c.run(1)
+            assert hashlib.sha1(c.ram()).hexdigest() == plain[f], f"{tos}: run-ahead diverged at frame {f}"
+            s = c.save_state()
+            if not s:
+                refused += 1               # le bureau lit l'INF : l'état attend la trame suivante
+                continue
+            c.av_enable = 3
+            c.run(1)
+            assert c.load_state(s), f"{tos}: own state refused at frame {f}"
+        c.av_enable = 3
+        w, h, raw = c.frame if c.frame else (1, 1, b"")
+        c.run(1100)
+        w, h, raw = c.frame
+        red = sum(1 for i in range(0, len(raw), 4) if raw[i + 2] > 200 and raw[i + 1] < 40 and raw[i] < 40)
+        assert red > w * h * 0.3, f"{tos}: the program did not start under run-ahead ({red} red pixels)"
+        results[tos] = refused
+        c.lib.retro_unload_game()
+    return "autostart under run-ahead identical to a plain run, frame by frame; states refused while the " \
+           f"desktop read the INF: {results}"
 
 
 def case_zip_program(module, work):
@@ -850,10 +1056,73 @@ def case_touch_pointer(module, work):
     return f"double tap on drive A: {before} -> {after} white pixels (window open)"
 
 
+def case_state_touch_replay(module, work):
+    """Un toucher avant une reprise d'état ne change pas la trame rejouée : le pointeur
+    (appui, file d'actions) est dans l'état, et c'est lui qui décide des trames
+    accélérées. Options par défaut (démarrage et disquette accélérés), au démarrage puis
+    au bureau GEM."""
+    c, media = core(module, work, {"neost_pointer": "enabled"})
+    assert c.load(media / "diskA.st")
+    seen = []
+    for warmup in (1, 400):
+        c.run(warmup)
+        start = c.save_state()
+
+        def replay():
+            c.pointer = None
+            c.run(6)
+            return c.save_state()
+
+        direct = replay()
+        for tap in ((0, 0), (-20000, -20000)):
+            assert c.load_state(start)
+            c.pointer = tap
+            c.run(3)                       # trame prédite : le doigt est posé
+            assert c.load_state(start)
+            again = replay()
+            assert again == direct, f"after {warmup} runs, touch {tap}: {state_diff(direct, again)}"
+        seen.append(warmup)
+    return f"touch then rollback replays the same frames at runs {seen}"
+
+
+def case_state_line_a_lookup(module, work):
+    """Le tableau Line-A du bureau se cherche dans la RAM à chaque appel : une copie du
+    tableau apparue pendant un toucher rend la réponse ambiguë (pointeur ignoré) dans la
+    session comme après une reprise d'état. Un cache de la base (avant le 2026-12-03)
+    gardait l'ancienne réponse dans la session et pas après la reprise."""
+    import ctypes
+    c, media = core(module, work, {"neost_pointer": "enabled"})
+    assert c.load(media / "diskA.st")
+    c.run(700)
+    ram = c.ram()
+    marker = bytes.fromhex("013f 00c7")
+    pos = ram.find(marker)
+    while pos >= 0 and ram[pos + 692:pos + 696] != bytes.fromhex("0004 00a0"):
+        pos = ram.find(marker, pos + 1)
+    assert pos >= 0, "GEM desktop not initialized"
+    c.pointer = (-20000, -20000)
+    c.run(4)                               # le toucher a la main : base trouvée
+    table = c.ram()[pos:pos + 700]
+    copy = 0x80000                         # TPA libre au bureau (1 Mo)
+    ctypes.memmove(c.lib.retro_get_memory_data(2) + copy, table, len(table))
+    start = c.save_state()
+    c.pointer = (20000, 20000)
+    c.run(4)
+    direct = c.save_state()
+    assert c.load_state(start)
+    c.run(4)
+    again = c.save_state()
+    assert again == direct, f"duplicate Line-A table: {state_diff(direct, again)}"
+    return "duplicate Line-A table: same answer in the session and after a load"
+
+
 def case_touch_mouse_handoff(module, work):
     """La souris relative reste disponible avant GEM et reprend le bouton au changement d'option."""
-    c, media = core(module, work, {"neost_pointer": "enabled", "neost_fast_floppy": "disabled",
-                                   "neost_fast_boot": "disabled"})
+    # Démarrage accéléré coupé pour la fenêtre, pas pour le déterminisme : EmuTOS pose son
+    # tableau Line-A dès la 3ᵉ trame émulée, avant que l'IKBD prenne la souris ; à huit
+    # trames par retro_run, aucun retour à l'hôte ne tombe « avant GEM ». Les reprises
+    # d'état avec un toucher, démarrage accéléré compris, sont dans libretro_fuzz.py.
+    c, media = core(module, work, {"neost_pointer": "enabled", "neost_fast_boot": "disabled"})
     assert c.load(media / "diskA.st")
     c.run(2)
     initial = c.save_state()
@@ -1712,12 +1981,15 @@ def _worker(case, module, work):
     (work / "result.json").write_text(json.dumps(verdict), encoding="utf-8")
 
 
-def run_case(case, module, timeout=300):
+def run_case(case, module, timeout=300, asan=False):
     # Le parent possède le répertoire : il le nettoie aussi si le cœur plante
     # ou dépasse le délai avant d'avoir rendu son verdict.
     with tempfile.TemporaryDirectory(prefix=f"neost-lr-{case.__name__}-") as tmp:
         work = Path(tmp)
-        p = mp.get_context("spawn").Process(target=_worker, args=(case, module, work))
+        ctx = mp.get_context("spawn")
+        if asan:
+            ctx.set_executable(asan_python())
+        p = ctx.Process(target=_worker, args=(case, module, work))
         p.start()
         try:
             p.join(timeout)
@@ -1741,13 +2013,17 @@ def main():
     ap.add_argument("--module", type=Path, default=default_module())
     ap.add_argument("--only", choices=sorted(CASES))
     ap.add_argument("--json", type=Path)
+    ap.add_argument("--asan", action="store_true",
+                    help="module bâti avec -fsanitize=address : injecter le runtime ASan dans chaque cas")
     args = ap.parse_args()
     if not args.module.exists():
         print(f"module not found: {args.module} (cmake -DNEOST_PIC=ON -DNEOST_BUILD_LIBRETRO=ON)")
         return 2
+    if args.asan:
+        os.environ.update(asan_env())
     results, failed = {}, 0
     for name in ([args.only] if args.only else CASES):
-        ok, detail = run_case(CASES[name], args.module.resolve())
+        ok, detail = run_case(CASES[name], args.module.resolve(), asan=args.asan)
         results[name] = {"ok": ok, "detail": detail}
         failed += not ok
         print(f"{'OK  ' if ok else 'FAIL'} {name:24s} {detail}")

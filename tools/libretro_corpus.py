@@ -56,15 +56,15 @@ def classify(frame):
 
 
 def run_one(args):
-    module, image, tos, frames, workdir = args
+    module, image, tos, frames, workdir, roms = args
     from libretro_frontend import Core
     work = Path(tempfile.mkdtemp(prefix="neost-corpus-", dir=workdir))
     try:
         system = work / "system" / "neost"
         system.mkdir(parents=True)
         for t in EMUTOS + TOS_SETS[tos]:
-            if (ROOT / "roms" / t).exists():
-                shutil.copy(ROOT / "roms" / t, system / t)
+            if (roms / t).exists():
+                shutil.copy(roms / t, system / t)
         (work / "saves").mkdir()
         c = Core(module, work / "system", work / "saves", {"neost_drive_sound": "disabled"})
         ok = c.load(image)
@@ -112,6 +112,8 @@ def main():
     ap.add_argument("--jobs", type=int, default=max(1, (mp.cpu_count() or 2) - 1))
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--sheet", action="store_true")
+    ap.add_argument("--roms", type=Path, default=ROOT / "roms",
+                    help="dossier des TOS (un worktree n'a pas les TOS Atari privés)")
     a = ap.parse_args()
     from run_libretro import default_module
     module = (a.module or default_module()).resolve()
@@ -121,7 +123,7 @@ def main():
             if p.is_file() and p.suffix.lower() in EXTS:
                 images.append(p.resolve())
     a.out.mkdir(parents=True, exist_ok=True)
-    jobs = [(module, img, a.tos, a.frames, str(a.out)) for img in images]
+    jobs = [(module, img, a.tos, a.frames, str(a.out), a.roms.resolve()) for img in images]
     ctx = mp.get_context("spawn")
     with ctx.Pool(a.jobs, maxtasksperchild=1) as pool:
         results = pool.map(run_one, jobs, chunksize=1)

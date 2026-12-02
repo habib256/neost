@@ -144,7 +144,6 @@ public:
     void reset() {
         abortParked_();   // une instruction garée (blit HOG) est coupée par le reset
         cpu.heatNewEpoch();   // carte de chaleur : une nouvelle chronologie commence
-        desktopLineA_ = 0;
         if (machineType_ == MachineType::Falcon) bus.resetFalconIo();
         if (machineType_ == MachineType::Tt) {
             bus.resetTtIo();
@@ -180,7 +179,6 @@ public:
     void hardReset() {
         abortParked_();
         cpu.heatNewEpoch();
-        desktopLineA_ = 0;
         bus.ram.assign(bus.ram.size(), 0);
         if (machineType_ == MachineType::Falcon) bus.resetFalconIo();
         if (machineType_ == MachineType::Tt) {
@@ -302,9 +300,10 @@ public:
     // rend la main à l'hôte, l'instruction GARÉE ; l'appel suivant la reprend là où
     // elle était. Une trame par appel, comme d'habitude, même pendant un blit de
     // plusieurs secondes. Pendant qu'une instruction est garée, l'état de la machine
-    // est celui d'un 68000 au milieu d'un cycle : save-state, chargement, retour arrière
-    // et pas-à-pas sont refusés (lastStateError dit pourquoi) ; reset, reconfiguration
-    // et destruction abandonnent l'instruction.
+    // est celui d'un 68000 au milieu d'un cycle : save-state, retour arrière et
+    // pas-à-pas sont refusés (lastStateError dit pourquoi) ; reset, reconfiguration,
+    // destruction et chargement d'un état validé (loadState, loadStateWithMedia)
+    // abandonnent l'instruction.
     bool parkedInInstruction() const { return fiber_ && fiber_->parked(); }
     static constexpr const char* kParkedReason =
         "The CPU is halted by a blitter transfer that spans frames; try again when it ends";
@@ -383,6 +382,10 @@ public:
     // Le blob est-il un état autonome (magie "NSTM") ? Pour un frontend qui accepte les
     // deux formats (.state nu et autonome).
     static bool isStateWithMedia(const uint8_t* data, std::size_t n);
+    // Configuration qu'exige un état autonome (en-tête de l'état intérieur : machine, RAM,
+    // version du TOS), sans le valider. Faux si le blob n'en est pas un.
+    static bool stateWithMediaConfig(const uint8_t* data, std::size_t n, uint8_t& machine,
+                                     uint32_t& ram, uint16_t& tos);
     // L'en-tête de l'état intérieur serait-il accepté, et la partie lecteurs intacte
     // (CRC) ? Comme stateHeaderOk, ne touche pas à la session (ni aux lecteurs).
     bool stateWithMediaHeaderOk(const uint8_t* data, std::size_t n);
@@ -576,6 +579,7 @@ private:
     void rollFrameInInstruction_();  // fin de trame franchie en cours d'instruction (blit HOG)
     void runFrameBody_();            // corps de runFrame (sur la coroutine si elle existe)
     void abortParked_();             // abandonne une instruction garée (cf. parkedInInstruction)
+    bool dropParkedForLoad_();       // idem avant un chargement validé (cf. loadState)
     int  rolledFrames_  = 0;  // trames closes en cours d'instruction pendant ce runFrame (hors état)
     int  lastRunFrames_ = 0;  // cf. lastRunFrames() (hors état)
     void serializeState(StateArchive& ar, bool hostFiles = true);
@@ -586,7 +590,8 @@ private:
     std::size_t cpuSectionBegin_ = 0, cpuSectionEnd_ = 0;  // relevés au dernier save (archHash)
     std::size_t lastStateBytes_ = 0;      // taille du dernier saveState (réserve du suivant, hors état)
     std::vector<uint8_t> loadBackup_;     // filet de loadState, capacité réutilisée (hors état)
-    mutable uint32_t desktopLineA_ = 0; // cache hôte dérivé, validé avant chaque utilisation
+    uint32_t desktopLineABase_(int width, int height) const;   // cf. Machine.cpp
+    bool desktopMouse_(uint32_t& base, int& x, int& y, int& width, int& height) const;
     // Handlers des événements datés vidéo (positions au cycle dans la ligne).
     // Les Timers A/C/D (mode délai) sont datés par le MFP lui-même.
     void onRender();        // décode la scanline (≈ fin Display-Enable, cycle 376)
