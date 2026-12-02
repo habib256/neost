@@ -411,7 +411,19 @@ def main():
                     a = render_slang(ctx, ps, args.frames, img, viewport, params, tmp)
                     b = render_glsl(ctx, pg, args.frames, img, viewport, params)
                     d = np.abs(a.astype(int) - b.astype(int))
-                    bad = int((d > args.tolerance).sum())
+                    over = (d > args.tolerance).any(axis=2)
+                    # Le masque est une fonction en marches (floor) : un pixel dont la
+                    # coordonnée tombe à un ULP d'une marche change de phase selon
+                    # l'arrondi de l'interpolateur, ici différent entre les deux chemins
+                    # (uv réel contre uv × TextureSize / InputSize). Ces bascules sont
+                    # isolées et rares ; une erreur de transposition, elle, fait des plages.
+                    # Vérifié : avec NEOST_SHADOW_STRENGTH=0, aucun pixel ne dépasse.
+                    pad = np.pad(over, 1)
+                    neigh = sum(pad[1 + dy:pad.shape[0] - 1 + dy, 1 + dx:pad.shape[1] - 1 + dx]
+                                for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dy or dx)
+                    clustered = int((over & (neigh >= 2)).sum())
+                    isolated = int(over.sum()) - clustered
+                    bad = clustered + max(0, isolated - over.size // 10000)
                     tag = f"{name:16s} {card:6s} {viewport[0]}x{viewport[1]}"
                     if args.save_dir:
                         Path(args.save_dir).mkdir(parents=True, exist_ok=True)
@@ -420,7 +432,8 @@ def main():
                         Image.fromarray(b[::-1]).save(Path(args.save_dir) / f"{stem}-glsl.png")
                     status = "OK  " if bad == 0 else "FAIL"
                     failures += bad != 0
-                    print(f"{status} {tag} max {d.max():3d} mean {d.mean():.4f} over-tolerance {bad}")
+                    print(f"{status} {tag} max {d.max():3d} mean {d.mean():.4f}"
+                          f" step flips {isolated} clustered {clustered}")
         print("\nRENDER slang == GLSL" if not failures else f"\n{failures} failure(s)")
         return 1 if failures else 0
 

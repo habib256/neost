@@ -195,14 +195,21 @@ void main()
     // Masque, attaché au verre : NEOST_MASK_TRIADS triades sur la largeur de l'image.
     // [F] 420 triades : ordre de grandeur d'un 14 pouces couleur, pas une mesure du
     // SC1224 ; tranché par : sa fiche technique (pas du masque) et sa largeur utile.
+    // Les marches du masque sont décalées de 0,2 cellule. Sans décalage, le centre de
+    // l'écran (uv = 0,5, un entier de cellules) tombe pile sur une marche, et toute la
+    // colonne ou ligne centrale dépend du dernier bit de l'interpolateur, donc du pilote.
+    // 0,2 plutôt qu'une fraction simple : aux échelles entières ou demi-entières
+    // (400 lignes sur 800 px, 200 sur 800), les centres des pixels tombent sur les
+    // multiples de 1/8 d'une cellule ; 0,2 et 0,7 (rangée décalée de 1,5) les évitent.
     int maskType = mono ? 0 : int(params.NEOST_SHADOW_MASK + 0.5);
     if (maskType != 0 && params.NEOST_SHADOW_STRENGTH > 0.0) {
-        float oxBase = uv.x * params.NEOST_MASK_TRIADS * 3.0;
+        float oxBase = uv.x * params.NEOST_MASK_TRIADS * 3.0 + 0.2;
+        float maskRow = outRow + 0.2;
         float maskFw = max(fwidth(oxBase), 1e-4);
         float maskAA = clamp(1.0 - (maskFw - 1.0) / 2.0, 0.0, 1.0);
         float ox = oxBase;
         if (maskType == 3)
-            ox += (mod(floor(outRow * 0.5), 2.0) < 1.0) ? 0.0 : 1.5;
+            ox += (mod(floor(maskRow * 0.5), 2.0) < 1.0) ? 0.0 : 1.5;
         float strength = params.NEOST_SHADOW_STRENGTH * maskAA;
         int phase = int(mod(floor(ox), 3.0));
         const float maskDark = 0.5, maskLight = 1.5;
@@ -212,7 +219,7 @@ void main()
         else                 mask.b = maskLight;
         vec3 atten = mix(vec3(1.0), mask, strength);
         if (maskType == 1 || maskType == 3) {
-            float vrow = mod(floor(outRow), 3.0);
+            float vrow = mod(floor(maskRow), 3.0);
             if (vrow < 1.0) atten *= mix(1.0, 0.7, strength);
         }
         rgb *= atten;
