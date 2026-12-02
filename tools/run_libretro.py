@@ -442,6 +442,37 @@ def case_state_audio_phase(module, work):
     return f"audio blocks {direct[0]} and machine state replayed, legacy tray states supported"
 
 
+def case_state_input_edges(module, work):
+    """Les entrées passent au ST par leurs fronts : un état porte ceux que l'adaptateur a
+    déjà envoyés. Un retour en arrière du netplay qui rejoue une trame où Espace (Y),
+    Return (X), un bouton de souris et une touche du clavier relu s'enfoncent les renvoie,
+    quoi qu'ait tenu la trame prédite."""
+    c, media = core(module, work, {"neost_fast_floppy": "disabled"})
+    assert c.load(media / "diskA.st")
+    c.set_port(2, 3)                   # clavier du netplay : relu à chaque trame
+    c.run(300)
+    before = c.save_state()
+
+    def press():
+        c.pad[0] = {"Y", "X"}
+        c.mouse[2] = True
+        c.keys = {ord("a")}
+        c.run(4)
+        blob = c.save_state()
+        c.pad[0], c.mouse[2], c.keys = set(), False, set()
+        return blob
+
+    first = press()
+    # La trame prédite tenait les mêmes boutons : au retour en arrière, l'adaptateur doit
+    # retrouver « rien de tenu » dans l'état, pas « tout tenu » de la dernière trame.
+    c.pad[0], c.mouse[2], c.keys = {"Y", "X"}, True, {ord("a")}
+    c.run(2)
+    assert c.load_state(before)
+    replay = press()
+    assert replay == first, f"replayed presses differ: {state_diff(first, replay)}"
+    return "presses replayed after a rollback: same state"
+
+
 def case_state_save_dir_form(module, work):
     """Dossier des sauvegardes sous une forme non normale (« …/saves/. » ici ; sous
     Windows, « D:/…/saves » que le cœur complète de « \\ ») : une reprise d'état ne

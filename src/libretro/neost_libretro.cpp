@@ -2023,6 +2023,65 @@ constexpr std::size_t kTrayBytes = sizeof(kTrayTag) + sizeof(uint32_t);
 // du synthétiseur. Le bloc précède le tiroir pour que les anciens lecteurs le retrouvent.
 constexpr char kPacerTag[] = "LRPACE1";
 constexpr std::size_t kPacerBytes = sizeof(kPacerTag) + sizeof(double);
+// Ce que l'adaptateur a déjà dit au ST de ses entrées : boutons de la trame précédente
+// (fronts des touches tapées par la manette), touches tenues du clavier relu (port 3),
+// boutons et fraction de la souris. Les entrées ne passent à la Machine que par leurs
+// FRONTS : sans ce bloc, une reprise d'état (retour en arrière du netplay, anticipation)
+// rejouait la trame avec les fronts de la DERNIÈRE trame jouée, pas de celle de l'état —
+// un bouton tenu pendant la trame prédite n'était jamais appuyé à la trame rejouée,
+// ou relâché deux fois, et les deux joueurs divergeaient (tools/libretro_fuzz.py,
+// étape rollback). Il précède le bloc du son, que les lecteurs précédents retrouvent.
+constexpr char kInputTag[] = "LRINPT1";
+constexpr std::size_t kInputPayload = 2 * sizeof(uint32_t) + 128 / 8 + 2 + 2 * sizeof(double);
+constexpr std::size_t kInputBytes = sizeof(kInputTag) + kInputPayload;
+
+void writeInputBlock(uint8_t* p) {
+    std::memcpy(p, kInputTag, sizeof(kInputTag));
+    p += sizeof(kInputTag);
+    std::memcpy(p, g_s.padPrev, 2 * sizeof(uint32_t));
+    p += 2 * sizeof(uint32_t);
+    for (std::size_t i = 0; i < 128 / 8; ++i) {
+        uint8_t b = 0;
+        for (std::size_t k = 0; k < 8; ++k) b = uint8_t(b | (g_s.keyHeld[i * 8 + k] ? 1u << k : 0u));
+        *p++ = b;
+    }
+    *p++ = g_s.mouseL;
+    *p++ = g_s.mouseR;
+    std::memcpy(p, &g_s.mouseFracX, sizeof(double));
+    std::memcpy(p + sizeof(double), &g_s.mouseFracY, sizeof(double));
+}
+
+// Ancien état sans le bloc : rien de tenu, comme au chargement du contenu.
+void readInputBlock(const uint8_t* p) {
+    const bool have = p && std::memcmp(p, kInputTag, sizeof(kInputTag)) == 0;
+    std::array<bool, 128> keys{};
+    uint32_t pads[2] = {0, 0};
+    bool l = false, r = false;
+    double fx = 0, fy = 0;
+    if (have) {
+        p += sizeof(kInputTag);
+        std::memcpy(pads, p, sizeof pads);
+        p += sizeof pads;
+        for (std::size_t i = 0; i < 128 / 8; ++i)
+            for (std::size_t k = 0; k < 8; ++k) keys[i * 8 + k] = (p[i] >> k) & 1u;
+        p += 128 / 8;
+        l = p[0] != 0;
+        r = p[1] != 0;
+        std::memcpy(&fx, p + 2, sizeof(double));
+        std::memcpy(&fy, p + 2 + sizeof(double), sizeof(double));
+        if (!std::isfinite(fx) || std::fabs(fx) >= 1.0) fx = 0;   // état forgé : fraction bornée
+        if (!std::isfinite(fy) || std::fabs(fy) >= 1.0) fy = 0;
+    }
+    g_s.padPrev[0] = pads[0];
+    g_s.padPrev[1] = pads[1];
+    // Les touches du rappel clavier sont celles que l'hôte tient MAINTENANT : seules
+    // celles du clavier relu appartiennent à la partie.
+    if (polledKeyboard()) g_s.keyHeld = keys;
+    g_s.mouseL = l;
+    g_s.mouseR = r;
+    g_s.mouseFracX = fx;
+    g_s.mouseFracY = fy;
+}
 
 void restoreDiskControl(const uint8_t* data, std::size_t size) {
     const unsigned count = diskCount();
@@ -2074,7 +2133,7 @@ RETRO_API size_t retro_serialize_size(void) {
         // Avec un disque dur, la place du calque d'écriture : 4 Mo de secteurs écrits,
         // large pour des sauvegardes de jeu ; au-delà, l'état ne tient plus (dit une fois).
         const bool hardDisk = g_s.machine->fdc.acsiAnyImage() || !g_s.machine->bus.ttScsi.mountedPath().empty();
-        const std::size_t want = g_s.state.size() + kTrayBytes + 1024u * 1024u
+        const std::size_t want = g_s.state.size() + kInputBytes + kPacerBytes + kTrayBytes + 1024u * 1024u
                                  + (hardDisk ? kAcsiOverlayReserve : 0);
         if (want > g_s.stateBound) g_s.stateBound = want;
     }
@@ -2083,7 +2142,7 @@ RETRO_API size_t retro_serialize_size(void) {
 
 RETRO_API bool retro_serialize(void* data, size_t size) {
     if (!g_s.machine || !g_s.machine->saveStateWithMedia(g_s.state)) return false;   // blit HOG garé : trame sautée
-    if (g_s.state.size() + kPacerBytes + kTrayBytes > size) {
+    if (g_s.state.size() + kInputBytes + kPacerBytes + kTrayBytes > size) {
         logf(RETRO_LOG_WARN, "state of %zu bytes does not fit in %zu\n", g_s.state.size(), size);
         if (g_s.machine->fdc.acsiOverlayBytes() + g_s.machine->bus.ttScsi.overlayBytes() > kAcsiOverlayReserve && !g_s.overlayFullSaid) {
             g_s.overlayFullSaid = true;
@@ -2096,7 +2155,9 @@ RETRO_API bool retro_serialize(void* data, size_t size) {
     auto* bytes = static_cast<uint8_t*>(data);
     auto* tail = bytes + size - kTrayBytes;
     auto* pacer = tail - kPacerBytes;
-    std::memset(bytes + g_s.state.size(), 0, size - g_s.state.size() - kTrayBytes - kPacerBytes);
+    auto* input = pacer - kInputBytes;
+    std::memset(bytes + g_s.state.size(), 0, size - g_s.state.size() - kTrayBytes - kPacerBytes - kInputBytes);
+    writeInputBlock(input);
     const double carry = g_s.pacer.carry();
     std::memcpy(pacer, kPacerTag, sizeof(kPacerTag));
     std::memcpy(pacer + sizeof(kPacerTag), &carry, sizeof(carry));
@@ -2122,6 +2183,8 @@ RETRO_API bool retro_unserialize(const void* data, size_t size) {
             std::memcpy(&carry, pacer + sizeof(kPacerTag), sizeof(carry));
     }
     g_s.pacer.reset(carry);
+    readInputBlock(size >= kTrayBytes + kPacerBytes + kInputBytes ? bytes + size - kTrayBytes - kPacerBytes - kInputBytes
+                                                                  : nullptr);
     return true;
 }
 
