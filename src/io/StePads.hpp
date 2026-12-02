@@ -19,6 +19,13 @@
 //  Repère des octets ST d'une manette (cf. Hatari joy.h, ATARIJOY_BITMASK_*) :
 //    bit0 = HAUT, bit1 = BAS, bit2 = GAUCHE, bit3 = DROITE, bit7 = FEU.
 //
+//  Manette complète (Jagpad / PowerPad) : `readButtonsDip` et `readDirections`
+//  reçoivent en plus les boutons des deux pads (masque JAG_*, rangé comme le
+//  `Joy_GetFireButtons` d'Hatari). Ces boutons sont une ENTRÉE posée à chaque trame
+//  par le frontend (Bus::setStePadButtons), hors du bloc sérialisé ci-dessous : son
+//  format (28 octets) ne change pas. Sans frontend qui les pose, ils valent 0 et le
+//  comportement est celui d'un joystick simple.
+//
 //  Branchement de l'entrée : `setJoystick(joy0, joy1)` reçoit le MÊME état que
 //  l'IKBD (Ikbd::setJoystick) — pad A = port « jeux » (1), pad B = port 0 (souris).
 //  C'est exactement le mapping d'Hatari, qui alimente JOYID_JOYPADA/B depuis la
@@ -59,6 +66,26 @@ public:
     // Bits d'un octet joystick ST (cf. Hatari joy.h, ATARIJOY_BITMASK_*).
     enum : uint8_t { UP = 0x01, DOWN = 0x02, LEFT = 0x04, RIGHT = 0x08, FIRE = 0x80 };
 
+    // Boutons d'une manette complète (Jagpad), un bit chacun.
+    // [B] STE Developer Addendum, Atari, 25 mai 1989, p. 5 « Joy sticks » (sha256
+    //     e7797ba8…, extern/datasheets/STE_Developer_Addendum_1989.pdf) : $FF9200
+    //     (boutons) et $FF9202 (lignes) sont lus directement par le 68000, et les lignes
+    //     écrites en $FF9202 sont pilotées jusqu'à la lecture suivante. La fiche ne donne
+    //     pas la matrice de la manette Jaguar.
+    // [D] Hatari src/joy.c @ 36a8acf0 (Joy_KeyToButton, Joy_StePadButtons_DIPSwitches_
+    //     ReadWord, Joy_StePadMulti_ReadWord) : rangée 0 = Pause et A sur $FF9201,
+    //     directions sur $FF9202 ; rangée 1 = B, puis *, 7, 4, 1 ; rangée 2 = C, puis 0,
+    //     8, 5, 2 ; rangée 3 = Option, puis #, 9, 6, 3. L'ordre des bits ci-dessous est
+    //     celui d'Hatari, pour que les décalages (>> 13, >> 9, >> 5) restent les siens.
+    // [F] Matrice non relevée sur une vraie manette. Tranché par : un Jagpad branché sur
+    //     un STE et un programme qui affiche $FF9200/$FF9202 rangée par rangée.
+    enum : uint32_t {
+        JAG_A = 1u << 0, JAG_B = 1u << 1, JAG_C = 1u << 2, JAG_OPTION = 1u << 3, JAG_PAUSE = 1u << 4,
+        JAG_HASH = 1u << 5, JAG_9 = 1u << 6, JAG_6 = 1u << 7, JAG_3 = 1u << 8,
+        JAG_0 = 1u << 9, JAG_8 = 1u << 10, JAG_5 = 1u << 11, JAG_2 = 1u << 12,
+        JAG_STAR = 1u << 13, JAG_7 = 1u << 14, JAG_4 = 1u << 15, JAG_1 = 1u << 16,
+    };
+
     // Valeur des DIP switches Mega STE (octet haut de $FF9200). 0xBF = HD monté +
     // son DMA actif (logique inversée, switch 7/bit6 = 0 → HD ; switch 8/bit7 = 1
     // → son DMA actif). Fidèle à IoMemTabMegaSTE_DIPSwitches_Read d'Hatari.
@@ -87,24 +114,42 @@ public:
     // L'appelant (Bus) extrait l'octet voulu selon l'adresse (big-endian).
 
     // $FF9200.w : boutons feu (octet bas) + DIP switches Mega STE (octet haut).
-    uint16_t readButtonsDip() const {
+    // `btnA`/`btnB` : boutons JAG_* tenus sur les pads A et B (0 = joystick simple).
+    // Rangées examinées dans l'ordre 0, 1, 2, 3 et seule la PREMIÈRE sélectionnée compte,
+    // comme la chaîne else-if d'Hatari joy.c @ 36a8acf0.
+    // [F] Sur le fer, deux rangées sélectionnées ensemble devraient mettre leurs
+    //     interrupteurs en parallèle (ET des lignes actives basses). Tranché par la même
+    //     mesure que la matrice (cf. JAG_*).
+    uint16_t readButtonsDip(uint32_t btnA = 0, uint32_t btnB = 0) const {
         uint16_t nData = 0xFF;                       // boutons relâchés (actif bas)
 
         // Pad A (port 1). Une ligne est active quand son bit de sélection = 0.
         if ((sel() & 0x0F) != 0x0F) {
-            const int b = fireButtons(padA_);        // bit0 = bouton A (= FEU ST)
+            const uint32_t b = fireButtons(padA_) | btnA;   // bit0 = bouton A (= FEU ST)
             if (!(sel() & 0x1)) {                  // ligne « directions/A »
-                if (b & 0x01) nData &= ~2;           // bouton A pressé → bit1 bas
-                // PAUSE (b&0x10) : pas alimenté par un joystick simple.
+                if (b & JAG_A) nData &= ~2;          // bouton A pressé → bit1 bas
+                if (b & JAG_PAUSE) nData &= ~1;      // PAUSE → bit0 bas
+            } else if (!(sel() & 0x2)) {
+                if (b & JAG_B) nData &= ~2;
+            } else if (!(sel() & 0x4)) {
+                if (b & JAG_C) nData &= ~2;
+            } else if (!(sel() & 0x8)) {
+                if (b & JAG_OPTION) nData &= ~2;
             }
-            // Lignes B/C/OPTION : aucun bouton sur un joystick simple → rien.
         }
 
         // Pad B (port 0). Bits de sélection dans le nibble haut.
         if ((sel() & 0xF0) != 0xF0) {
-            const int b = fireButtons(padB_);
+            const uint32_t b = fireButtons(padB_) | btnB;
             if (!(sel() & 0x10)) {                 // ligne « directions/A »
-                if (b & 0x01) nData &= ~8;           // bouton A pad B → bit3 bas
+                if (b & JAG_A) nData &= ~8;          // bouton A pad B → bit3 bas
+                if (b & JAG_PAUSE) nData &= ~4;
+            } else if (!(sel() & 0x20)) {
+                if (b & JAG_B) nData &= ~8;
+            } else if (!(sel() & 0x40)) {
+                if (b & JAG_C) nData &= ~8;
+            } else if (!(sel() & 0x80)) {
+                if (b & JAG_OPTION) nData &= ~8;
             }
         }
 
@@ -116,7 +161,8 @@ public:
     // $FF9202.w : directions + boutons numérotés des deux pads (multiplexés).
     // Hatari renvoie (nData << 8) | 0x00FF : l'info utile est dans l'octet HAUT
     // ($FF9202), l'octet bas ($FF9203) reste à 0xFF.
-    uint16_t readDirections() const {
+    // Rangées 1-3 : le pavé de la manette (cf. JAG_*), un quartet par rangée.
+    uint16_t readDirections(uint32_t btnA = 0, uint32_t btnB = 0) const {
         uint16_t nData = 0xFF;
 
         // Pad A → nibble bas de nData (lignes sélectionnées par bits 0-3).
@@ -124,11 +170,9 @@ public:
             nData &= 0xF0;
             if (!(sel() & 0x1))                    // ligne « directions »
                 nData |= uint16_t(~stickData(padA_) & 0x0F);
-            // Lignes B/C/OPTION (pavé numérique) : non alimentées → nibble reste 0
-            // (équivaut à ~0 & 0x0F = 0x0F « relâché » seulement si bouton ; ici 0).
-            // Conforme à joy.c : aucun bouton pavé → Joy_GetFireButtons renvoie 0,
-            // ~(0)>>k & 0x0f = 0x0f. On reproduit ce 0x0f « relâché » :
-            else nData |= 0x0F;
+            else if (!(sel() & 0x2)) nData |= uint16_t(~(btnA >> 13) & 0x0F);   // *, 7, 4, 1
+            else if (!(sel() & 0x4)) nData |= uint16_t(~(btnA >> 9) & 0x0F);    // 0, 8, 5, 2
+            else                     nData |= uint16_t(~(btnA >> 5) & 0x0F);    // #, 9, 6, 3
         }
 
         // Pad B → nibble haut de nData.
@@ -136,7 +180,9 @@ public:
             nData &= 0x0F;
             if (!(sel() & 0x10))                   // ligne « directions »
                 nData |= uint16_t((~unsigned(stickData(padB_)) << 4) & 0xF0);   // unsigned : décaler un négatif est UB
-            else nData |= 0xF0;
+            else if (!(sel() & 0x20)) nData |= uint16_t(~(btnB >> (13 - 4)) & 0xF0);
+            else if (!(sel() & 0x40)) nData |= uint16_t(~(btnB >> (9 - 4)) & 0xF0);
+            else                      nData |= uint16_t(~(btnB >> (5 - 4)) & 0xF0);
         }
 
         return uint16_t((nData << 8) | 0x00FF);
@@ -188,7 +234,7 @@ private:
 
     // Boutons feu façon Joy_GetFireButtons : bit0 = bouton A (= FEU d'un joystick
     // simple). Les boutons B/C/OPTION/PAUSE n'existent pas sur un joystick simple.
-    static int fireButtons(uint8_t st) { return (st & FIRE) ? 0x01 : 0x00; }
+    static uint32_t fireButtons(uint8_t st) { return (st & FIRE) ? JAG_A : 0u; }
 
     uint16_t select_ = 0;        // latch $FF9202 (masque de sélection des lignes)
     uint8_t  padA_   = 0;        // pad A = port 1 (« jeux »)

@@ -1,0 +1,36 @@
+# Profils d'entrée par jeu du cœur libretro de NeoST (src/libretro/InputMap.cpp).
+#
+# Compilé dans le module. Un fichier du même format, posé dans le dossier système de
+# RetroArch sous neost/input_profiles.txt, est lu AVANT celui-ci : on y ajoute ses jeux,
+# ou l'on corrige une entrée d'ici. Une option réglée à la main l'emporte toujours sur
+# le profil ; l'option « Game input profiles » les coupe tous.
+#
+# Une section par titre :
+#   [Titre affiché]
+#   match   = motif, motif…   le nom du fichier chargé (image, archive, liste .m3u, ou
+#                             une disquette de la liste) CONTIENT le motif ; casse,
+#                             espaces et ponctuation ignorés ; le plus long motif gagne
+#   crc32   = 1a2b3c4d …      empreinte CRC-32 exacte d'un de ces fichiers (prioritaire)
+#   ports   = swapped         joueur 1 sur le port 0 du ST (normal : port 1)
+#   device1 = jagpad          périphérique d'un joueur quand le port est sur « Automatic » :
+#                             joueurs 1-2 : joystick, mouse, jagpad, paddles, none ;
+#                             joueurs 3-4 : parallel (adaptateur quatre joueurs), none
+#   p1.y    = key_space Bombe liaison d'un bouton (b a y x l r l2 r2 l3 r3 select start)
+#                             des joueurs 1-2 : valeur d'option (fire, autofire, up,
+#                             key_space, key_f1, mouse_l, jag_pause…), puis le libellé
+#                             que RetroArch affiche pour ce bouton
+#   source  = …               d'où vient l'entrée (obligatoire ici : grade et révision)
+#
+# Ne mettre ici que ce qu'une source établit. Un titre sans source reste dans le
+# fichier local de son joueur.
+
+[Gauntlet II]
+match = gauntlet ii, gauntlet 2
+device3 = parallel
+device4 = parallel
+source = [D] Hatari doc/manual.html @ 36a8acf0 (« The Joystick Dialog ») : les joysticks de l'adaptateur parallèle « were used in some few multi-player games like "Gauntlet 2" ».
+
+[R0X Zero]
+match = r0x zero, rox zero
+device1 = jagpad
+source = [D] Hatari doc/compatibility.html @ 36a8acf0 : « R0X Zero … Needs Joypad ».
