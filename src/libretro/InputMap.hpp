@@ -23,6 +23,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "libretro/libretro.h"
@@ -87,14 +88,6 @@ struct Frame {
     bool held = false;                   // une entrée de manette tenue (cf. chargement accéléré)
 };
 
-// --- Crochets fournis par d'autres modules (clavier virtuel, écran d'aide) ---------
-// Pointeurs nuls tant que l'intégrateur ne les a pas posés : l'action ne fait rien.
-struct Hooks {
-    void (*oskToggle)() = nullptr;
-    void (*helpToggle)() = nullptr;
-};
-void setHooks(const Hooks& hooks);
-
 // --- Options du cœur ---------------------------------------------------------------
 // Catégories « pad1 » et « pad2 » (boutons des joueurs 1 et 2) et options de la
 // catégorie « input ». Les chaînes vivent jusqu'à la fin du processus.
@@ -123,21 +116,36 @@ const std::string& profileTitle();
 // --- Trames ------------------------------------------------------------------------
 // Au chargement d'un contenu : compteurs et fronts à zéro, ports selon l'option/profil.
 void resetRuntime();
+// `pads[0].buttons` : ce que le clavier virtuel laisse au jeu (OskFilter::pad).
 Frame step(const PadState pads[kPorts]);
+// Bascules « clavier virtuel » et « aide » liées aux boutons du joueur 1, prises sur sa
+// manette BRUTE (le clavier ouvert ne laisse rien à step) : à appeler juste après
+// oskInput. `uiWasOpen` : clavier ou aide ouverts avant oskInput ; `uiChanged` : oskInput
+// les a ouverts ou fermés (le front était le sien). La manette de la trame précédente
+// voyage dans l'état sérialisé : la bascule se rejoue sous retour arrière et anticipation.
+void oskBindings(uint32_t raw0, bool uiWasOpen, bool uiChanged);
+// L3 du joueur 1 lié au clavier virtuel (défaut) : Osk.cpp garde alors sa liaison
+// (L3 bref : clavier, tenu : aide ; deux doigts : clavier).
+bool l3IsDefaultOsk();
+// Lignes « commande — effet » de l'écran d'aide pour le mappage et le profil en vigueur.
+std::vector<std::pair<std::string, std::string>> helpLines();
 bool portsSwapped();
 
 // SET_INPUT_DESCRIPTORS : chaque bouton nommé par ce qu'il fait (libellé du profil
-// d'abord). À republier quand une option, un périphérique ou le profil change.
+// d'abord). À republier quand une option, un périphérique ou le profil change ; pose
+// aussi la liaison L3 du clavier virtuel et les lignes de son écran d'aide.
 void publishDescriptors(retro_environment_t env);
 // SET_FASTFORWARDING_OVERRIDE quand l'avance rapide tenue change.
 void applyTurbo(retro_environment_t env, bool held);
 
 // --- État sérialisé (queue du tampon de retro_serialize) ---------------------------
 // « LRINPT1\0 », échange des ports, boutons de la trame précédente, compteurs du tir
-// automatique. Taille fixe.
-constexpr std::size_t kStateBytes = 8 + 4 + 4 * kPorts + 4 * kPorts;
+// automatique, manette brute du joueur 1. Taille fixe. Placé avant le bloc « LROSK1 » :
+// un lecteur qui ne connaît que celui-ci (et LRPACE1, LRTRAY1) l'ignore.
+constexpr std::size_t kStateBytes = 8 + 4 + 4 * kPorts + 4 * kPorts + 4;
 void saveState(uint8_t* out);
-// Faux si le bloc n'en est pas un (ancien état) : l'état d'entrée est alors remis à zéro.
+// Faux si le bloc n'en est pas un (ancien état, ou nul) : l'état d'entrée est remis à
+// zéro, sauf l'échange des ports.
 bool loadState(const uint8_t* in);
 
 // Touches que tiennent les boutons de la trame précédente (état restauré compris) :

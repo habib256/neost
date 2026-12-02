@@ -24,6 +24,7 @@
 
 #include "io/StJoyBits.hpp"
 #include "io/StePads.hpp"
+#include "libretro/Osk.hpp"
 
 namespace lrinput {
 namespace {
@@ -200,11 +201,11 @@ struct Runtime {
     bool swap = false;
     uint32_t prev[kPorts] = {0, 0, 0, 0};     // boutons de la trame précédente
     uint32_t autofire[kPorts] = {0, 0, 0, 0}; // trames depuis l'appui du tir automatique
+    uint32_t raw0 = 0;                        // manette brute du joueur 1 (bascules, oskBindings)
 };
 Runtime g_rt;
 bool g_lastPortsResolved = false;            // dernière valeur posée par option/profil
 bool g_turbo = false;
-Hooks g_hooks;
 
 const Profile* activeProfile() {
     return (g_opt.profiles && g_profile >= 0) ? &g_profiles[std::size_t(g_profile)] : nullptr;
@@ -443,7 +444,6 @@ constexpr char kStateTag[8] = {'L', 'R', 'I', 'N', 'P', 'T', '1', '\0'};
 // =============================================================================
 //  API
 // =============================================================================
-void setHooks(const Hooks& hooks) { g_hooks = hooks; }
 
 void appendOptions(std::vector<retro_core_option_v2_definition>& defs, bool fr) {
     auto T = [fr](const char* en, const char* f) { return fr ? f : en; };
@@ -687,8 +687,10 @@ Frame step(const PadState pads[kPorts]) {
         for (unsigned i = 0; i < kBindButtons; ++i) {
             if (!(pressed & (1u << kButtons[i].id))) continue;
             switch (resolvedBind(p, i).act) {
-            case Act::Osk: f.actions |= kActOsk; break;
-            case Act::Help: f.actions |= kActHelp; break;
+            // Joueur 1 : bascules prises sur la manette brute (oskBindings), le clavier
+            // ouvert ne lui laissant rien ; joueur 2 : ici, sur ses propres fronts.
+            case Act::Osk: if (p != 0) f.actions |= kActOsk; break;
+            case Act::Help: if (p != 0) f.actions |= kActHelp; break;
             case Act::NextDisk: f.actions |= kActNextDisk; break;
             case Act::PrevDisk: f.actions |= kActPrevDisk; break;
             case Act::SwapPorts: f.actions |= kActSwapPorts; break;
@@ -782,12 +784,102 @@ Frame step(const PadState pads[kPorts]) {
         f.mouseDx += stickToMouse(pads[0].rx);
         f.mouseDy += stickToMouse(pads[0].ry);
     }
-    if (f.actions & kActOsk && g_hooks.oskToggle) g_hooks.oskToggle();
-    if (f.actions & kActHelp && g_hooks.helpToggle) g_hooks.helpToggle();
+    if (f.actions & kActOsk) neost::lr::oskToggle();
+    if (f.actions & kActHelp) neost::lr::helpToggle();
     return f;
 }
 
+void oskBindings(uint32_t raw0, bool uiWasOpen, bool uiChanged) {
+    const uint32_t pressed = raw0 & ~g_rt.raw0;
+    g_rt.raw0 = raw0;
+    // oskInput vient d'ouvrir ou de fermer : ce front-là lui appartenait.
+    if (!pressed || uiChanged || !padDevice(effectiveDevice(0))) return;
+    // Clavier ou aide ouverts, ces boutons les pilotent (Osk.cpp, oskInput) : seuls les
+    // autres peuvent porter une bascule liée.
+    constexpr uint32_t kOwned = (1u << RETRO_DEVICE_ID_JOYPAD_A) | (1u << RETRO_DEVICE_ID_JOYPAD_B) |
+        (1u << RETRO_DEVICE_ID_JOYPAD_X) | (1u << RETRO_DEVICE_ID_JOYPAD_Y) | (1u << RETRO_DEVICE_ID_JOYPAD_L) |
+        (1u << RETRO_DEVICE_ID_JOYPAD_R) | (1u << RETRO_DEVICE_ID_JOYPAD_START) |
+        (1u << RETRO_DEVICE_ID_JOYPAD_SELECT) | (1u << RETRO_DEVICE_ID_JOYPAD_UP) |
+        (1u << RETRO_DEVICE_ID_JOYPAD_DOWN) | (1u << RETRO_DEVICE_ID_JOYPAD_LEFT) |
+        (1u << RETRO_DEVICE_ID_JOYPAD_RIGHT);
+    bool osk = false, help = false;
+    for (unsigned i = 0; i < kBindButtons; ++i) {
+        const uint32_t bit = 1u << kButtons[i].id;
+        if (!(pressed & bit) || (uiWasOpen && (kOwned & bit))) continue;
+        // L3 automatique : la liaison du clavier virtuel (bref : clavier, tenu : aide).
+        if (i == kL3 && l3IsDefaultOsk()) continue;
+        const Act a = resolvedBind(0, i).act;
+        osk ^= a == Act::Osk;
+        help ^= a == Act::Help;
+    }
+    if (osk) neost::lr::oskToggle();
+    if (help) neost::lr::helpToggle();
+}
+
+bool l3IsDefaultOsk() { return resolvedBind(0, kL3).act == Act::Osk; }
+
+std::vector<std::pair<std::string, std::string>> helpLines() {
+    std::vector<std::pair<std::string, std::string>> lines;
+    const Dev d = effectiveDevice(0);
+    const char* what = d == Dev::Mouse ? "Mouse" : d == Dev::Jagpad ? "Jagpad" : d == Dev::Paddles ? "Paddles"
+                     : "Joystick";
+    const bool db9 = d == Dev::Joystick;
+    std::string pad = std::string(what) + (db9 ? (g_rt.swap ? " (port 0)" : " (port 1)") : "");
+    if (!g_profileTitle.empty() && activeProfile()) pad += " - profile: " + g_profileTitle;
+    if (padDevice(d)) lines.push_back({"D-pad", pad});
+    // Boutons du joueur 1 regroupés par effet, dans l'ordre des options.
+    const Profile* prof = activeProfile();
+    std::vector<std::pair<std::string, std::string>> groups;   // effet → boutons
+    for (unsigned i = 0; i < kBindButtons && padDevice(d); ++i) {
+        const Bind b = resolvedBind(0, i);
+        if (b.act == Act::None || (b.act == Act::Jag && d != Dev::Jagpad)) continue;
+        if (i == kL3 && b.act == Act::Osk) continue;   // ligne à part, ci-dessous
+        std::string label = actionLabel(b);
+        if (b.act == Act::Fire && d == Dev::Jagpad) label = "Jagpad A (fire)";
+        if (prof && g_opt.binds[0][i].act == Act::Auto && prof->binds[0][i].act != Act::Auto &&
+            !prof->labels[0][i].empty())
+            label = prof->labels[0][i] + " (" + label + ")";
+        std::string key = kButtons[i].key;
+        for (char& c : key) c = char(std::toupper(static_cast<unsigned char>(c)));
+        if (key == "SELECT") key = "Select";
+        if (key == "START") key = "Start";
+        auto it = std::find_if(groups.begin(), groups.end(), [&](const auto& g) { return g.second == label; });
+        if (it != groups.end()) it->first += ", " + key;
+        else groups.push_back({key, label});
+    }
+    // Gâchettes par paires sur une ligne (« L / R — F1 / F2 ») quand chacune est seule.
+    for (const auto& pair : {std::pair<const char*, const char*>{"L", "R"}, {"L2", "R2"}}) {
+        const char* a = pair.first;
+        const char* b = pair.second;
+        auto ia = std::find_if(groups.begin(), groups.end(), [&](const auto& g) { return g.first == a; });
+        auto ib = std::find_if(groups.begin(), groups.end(), [&](const auto& g) { return g.first == b; });
+        if (ia == groups.end() || ib == groups.end()) continue;
+        const bool mouse = ia->second == "Mouse left button" && ib->second == "Mouse right button";
+        ia->first = std::string(a) + " / " + b;
+        ia->second = mouse ? "Mouse buttons" : ia->second + " / " + ib->second;
+        groups.erase(ib);
+    }
+    std::vector<std::pair<std::string, std::string>> tail;   // gardées quoi qu'il arrive
+    if (g_opt.mouseStick && padDevice(d)) tail.push_back({"Right stick", "Mouse"});
+    if (l3IsDefaultOsk()) tail.push_back({"L3 / hold L3", "On-screen keyboard / this help"});
+    // L'écran d'aide garde la place de douze lignes (Osk.cpp, drawHelp) : au-delà, les
+    // derniers boutons cèdent la place à un renvoi.
+    constexpr std::size_t kMaxLines = 12;
+    const std::size_t room = kMaxLines - lines.size() - tail.size();
+    if (groups.size() > room) {
+        groups.resize(room - 1);
+        groups.push_back({"...", "Quick Menu > Controls"});
+    }
+    for (const auto& g : groups) lines.push_back(g);
+    for (const auto& t : tail) lines.push_back(t);
+    return lines;
+}
+
 void publishDescriptors(retro_environment_t env) {
+    // Le clavier virtuel suit le mappage : L3 lui reste tant qu'il est lié au clavier,
+    // et l'écran d'aide montre les liaisons en vigueur.
+    neost::lr::oskUseDefaultBinding(l3IsDefaultOsk());
+    neost::lr::oskSetHelpControls(helpLines());
     if (!env) return;
     static std::vector<retro_input_descriptor> desc;
     static std::deque<std::string> text;
@@ -811,6 +903,7 @@ void publishDescriptors(retro_environment_t env) {
             const Bind b = resolvedBind(p, i);
             if (b.act == Act::None || (b.act == Act::Jag && d != Dev::Jagpad)) continue;
             std::string label = actionLabel(b);
+            if (p == 0 && i == kL3 && b.act == Act::Osk) label = "On-screen keyboard (hold: help)";
             if (b.act == Act::Fire && d == Dev::Jagpad) label = "Jagpad A (fire)";
             if (b.act == Act::Key) label = "Key " + label;
             // Le profil nomme le bouton par sa fonction dans le jeu, sauf option explicite.
@@ -852,10 +945,11 @@ void saveState(uint8_t* out) {
         put32(out + 12 + 4 * p, g_rt.prev[p]);
         put32(out + 12 + 4 * kPorts + 4 * p, g_rt.autofire[p]);
     }
+    put32(out + 12 + 8 * kPorts, g_rt.raw0);
 }
 
 bool loadState(const uint8_t* in) {
-    if (std::memcmp(in, kStateTag, sizeof kStateTag) != 0) {
+    if (!in || std::memcmp(in, kStateTag, sizeof kStateTag) != 0) {
         const bool swap = g_rt.swap;
         g_rt = Runtime{};
         g_rt.swap = swap;            // ancien état : l'échange des ports reste celui du joueur
@@ -866,6 +960,7 @@ bool loadState(const uint8_t* in) {
         g_rt.prev[p] = get32(in + 12 + 4 * p);
         g_rt.autofire[p] = get32(in + 12 + 4 * kPorts + 4 * p);
     }
+    g_rt.raw0 = get32(in + 12 + 8 * kPorts);
     return true;
 }
 

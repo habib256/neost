@@ -23,6 +23,7 @@
 // =============================================================================
 #include "libretro/libretro.h"
 #include "libretro/InputMap.hpp"
+#include "libretro/Osk.hpp"
 
 #include <algorithm>
 #include <array>
@@ -255,6 +256,10 @@ void buildOptions(int lang) {
         T("The right analog stick moves the Atari mouse; L2 and R2 are its buttons.",
           "Le stick analogique droit déplace la souris de l'Atari ; L2 et R2 sont ses boutons."),
         "input", {{"enabled", on}, {"disabled", off}}, "enabled"));
+    defs.push_back(def("neost_help_pause", T("Pause while help is shown", "Pause pendant l'aide"),
+        T("Hold L3 for the help screen: joypad controls, mounted media, machine and TOS.",
+          "Maintenir L3 pour l'écran d'aide : commandes de la manette, support monté, machine et TOS."),
+        "input", {{"enabled", on}, {"disabled", off}}, "enabled"));
     defs.push_back(def("neost_pointer", T("Touch moves the GEM pointer", "Le toucher déplace le pointeur GEM"),
         T("On the GEM desktop and in GEM programs, a touch (or a click on RetroArch's pointer) puts the "
           "mouse pointer there and clicks. Games keep the relative mouse.",
@@ -339,6 +344,7 @@ void readRuntimeOptions() {
     g_opt.midiIn = optionValue("neost_midi_in", "disabled") == "enabled";
     g_opt.driveSound = optionValue("neost_drive_sound", "enabled") != "disabled";
     g_opt.driveVolume = float(std::atoi(optionValue("neost_drive_volume", "75").c_str())) / 100.0f;
+    neost::lr::oskSetPauseOnHelp(optionValue("neost_help_pause", "enabled") != "disabled");
 }
 
 // =============================================================================
@@ -865,6 +871,20 @@ void fillAvInfo(retro_system_av_info* info, const Rect& r) {
     info->timing.sample_rate = double(kSampleRate);
 }
 
+// Sans copie : pointeur dans le tampon du Shifter, pitch du tampon entier. Clavier
+// virtuel ou aide ouverts : une copie du cadre avec eux par-dessus (Osk.hpp) ; le
+// tampon du Shifter, le cadrage et la géométrie annoncée n'en savent rien.
+void sendFrame(const Rect& r) {
+    const Shifter& sh = g_s.machine->shifter;
+    const uint32_t* px = sh.pixels() + std::size_t(r.y) * sh.width() + r.x;
+    std::size_t pitch = std::size_t(sh.width()) * 4;
+    if (const uint32_t* o = neost::lr::oskCompose(px, std::size_t(sh.width()), r.w, r.h)) {
+        px = o;
+        pitch = std::size_t(r.w) * 4;
+    }
+    g_video(px, unsigned(r.w), unsigned(r.h), pitch);
+}
+
 void presentVideo(bool shown) {
     Machine& m = *g_s.machine;
     const Rect r = frameRect(shown);
@@ -893,9 +913,17 @@ void presentVideo(bool shown) {
         g_s.aspect = g.aspect_ratio;
         g_env(RETRO_ENVIRONMENT_SET_GEOMETRY, &g);
     }
-    // Sans copie : pointeur dans le tampon du Shifter, pitch du tampon entier.
-    g_video(m.shifter.pixels() + std::size_t(r.y) * m.shifter.width() + r.x, unsigned(r.w), unsigned(r.h),
-            std::size_t(m.shifter.width()) * 4);
+    sendFrame(r);
+}
+
+// Pause de l'écran d'aide (Osk.hpp) : la trame précédente, aide par-dessus, sans rien
+// émuler ni annoncer ; frameRect(false) ne touche pas à l'hystérésis du cadrage.
+void presentPaused() {
+    int av = 3;
+    const Rect r = frameRect(false);
+    if (g_canDupe && g_env(RETRO_ENVIRONMENT_GET_AUDIO_VIDEO_ENABLE, &av) && !(av & 1))
+        g_video(nullptr, unsigned(r.w), unsigned(r.h), 0);
+    else sendFrame(r);
 }
 
 // =============================================================================
@@ -1201,10 +1229,20 @@ bool checkMissingMemory() {
 void applyInput() {
     Machine& m = *g_s.machine;
     if (g_inputPoll) g_inputPoll();
+    // Clavier virtuel et aide (Osk.hpp) : ils prennent la manette du joueur 1 quand ils
+    // sont ouverts, et le pointeur quand il les touche. Le mappage (InputMap) s'applique
+    // ensuite à ce qu'ils laissent au jeu ; ses bascules liées passent par oskBindings.
+    const uint32_t raw0 = lrinput::readsPad(0) ? readPad(0) : 0;
+    const bool kbdBefore = neost::lr::oskOpen(), helpBefore = neost::lr::helpOpen();
+    const bool uiBefore = kbdBefore || helpBefore;
+    const neost::lr::OskFilter osk = neost::lr::oskInput(raw0, g_inputState);
+    const bool uiChanged = kbdBefore != neost::lr::oskOpen() || helpBefore != neost::lr::helpOpen();
+    lrinput::oskBindings(raw0, uiBefore, uiChanged);
     lrinput::PadState pads[lrinput::kPorts];
     for (unsigned p = 0; p < lrinput::kPorts; ++p) {
         if (!lrinput::readsPad(p)) continue;
-        pads[p].buttons = readPad(p);
+        pads[p].buttons = p == 0 ? osk.pad : readPad(p);
+        if (p == 0 && (neost::lr::oskOpen() || neost::lr::helpOpen())) continue;   // sticks au clavier
         pads[p].lx = int16_t(g_inputState(p, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_LEFT, RETRO_DEVICE_ID_ANALOG_X));
         pads[p].ly = int16_t(g_inputState(p, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_LEFT, RETRO_DEVICE_ID_ANALOG_Y));
         pads[p].rx = int16_t(g_inputState(p, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_RIGHT, RETRO_DEVICE_ID_ANALOG_X));
@@ -1234,16 +1272,17 @@ void applyInput() {
     const unsigned mp = (g_portDevice[kMousePort] & RETRO_DEVICE_MASK) == RETRO_DEVICE_MOUSE ? kMousePort : 0;
     double dx = g_inputState(mp, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_X) + f.mouseDx;
     double dy = g_inputState(mp, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_Y) + f.mouseDy;
-    const bool l = g_inputState(mp, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_LEFT) != 0 || f.mouseL;
-    const bool r = g_inputState(mp, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_RIGHT) != 0 || f.mouseR;
+    bool l = g_inputState(mp, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_LEFT) != 0 || f.mouseL;
+    bool r = g_inputState(mp, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_RIGHT) != 0 || f.mouseR;
+    if (osk.pointerOwned) { l = r = false; dx = dy = 0; }
     const double k = g_opt.mouseSpeed / 100.0;
     g_s.mouseFracX += dx * k;
     g_s.mouseFracY += dy * k;
     const int ix = int(g_s.mouseFracX), iy = int(g_s.mouseFracY);
     g_s.mouseFracX -= ix;
     g_s.mouseFracY -= iy;
-    const bool pointerBusy = applyPointer(m, l, r);
-    g_s.inputHeld = f.held || l || r || pointerBusy ||
+    const bool pointerBusy = !osk.pointerOwned && applyPointer(m, l, r);
+    g_s.inputHeld = f.held || raw0 || l || r || pointerBusy || osk.busy ||
                     std::find(g_s.keyHeld.begin(), g_s.keyHeld.end(), true) != g_s.keyHeld.end();
     if (pointerBusy) return;   // le pointeur absolu a la souris cette trame
     if (ix || iy || l != g_s.mouseL || r != g_s.mouseR) {
@@ -1627,6 +1666,7 @@ bool loadContent(const char* path) {
     lrinput::resetRuntime();
     g_s.keyHeld.fill(false);
     g_s.callbackKeys = {};
+    neost::lr::oskReset(tos);
     g_s.mouseL = g_s.mouseR = false;
     g_s.mouseFracX = g_s.mouseFracY = 0;
     g_s.pointerQueue.clear();
@@ -1820,6 +1860,23 @@ RETRO_API void retro_init(void) {
         g_env(RETRO_ENVIRONMENT_SET_KEYBOARD_CALLBACK, &kb);
         registerDiskControl();
     }
+    // Clavier virtuel et aide (Osk.hpp) : les touches par le chemin du clavier hôte.
+    neost::lr::OskHost osk;
+    osk.key = [](uint8_t sc, bool down) { if (g_s.machine) g_s.machine->keyEvent(sc, down); };
+    osk.info = [] {
+        neost::lr::OskInfo i;
+        if (!g_s.machine) return i;
+        i.machine = machineLabel(g_s.machine->machineType());
+        i.tos = tosLabel(g_s.tosPath, g_s.machine->machineType());
+        if (!g_s.playlist.empty()) {
+            i.media = g_s.ejected || g_s.diskIndex >= g_s.playlist.size() ? std::string("A: empty") : "A: " + diskLabel(g_s.diskIndex);
+            if (g_s.playlist.size() > 1)
+                i.media += " (" + std::to_string(std::min<std::size_t>(g_s.diskIndex + 1, g_s.playlist.size())) + "/" +
+                           std::to_string(g_s.playlist.size()) + ")";
+        } else if (!g_s.content.empty()) i.media = fs::path(g_s.content).filename().string();
+        return i;
+    };
+    neost::lr::oskSetHost(osk);
 }
 
 RETRO_API void retro_deinit(void) {
@@ -1878,6 +1935,8 @@ RETRO_API void retro_reset(void) {
     // « Restart » de RetroArch : une remise sous tension, comme l'interrupteur.
     g_s.machine->hardReset();
     g_s.latch.reset();
+    neost::lr::oskForgetHeld();
+    g_s.padKeys.fill(false);   // l'IKBD a tout oublié : un bouton encore tenu retape sa touche
 }
 
 RETRO_API bool retro_load_game(const retro_game_info* game) {
@@ -1922,6 +1981,9 @@ RETRO_API void retro_run(void) {
     if (g_env(RETRO_ENVIRONMENT_GET_VARIABLE_UPDATE, &updated) && updated) readRuntimeOptions();
     Machine& m = *g_s.machine;
     applyInput();
+    // Aide ouverte avec l'option de pause : rien d'émulé, l'image précédente sous l'aide.
+    // L'état du clavier virtuel est dans l'état sérialisé : la pause se rejoue aussi.
+    if (neost::lr::oskPaused()) { presentPaused(); return; }
     // Règle 2 : une fois les entrées posées, l'IPL une fois, puis la trame.
     m.cpu.updateIpl();
     m.runFrame();
@@ -1980,6 +2042,10 @@ constexpr std::size_t kPacerBytes = sizeof(kPacerTag) + sizeof(double);
 // automatique), avant le bloc de la fraction d'échantillon : rejouées à l'identique sous
 // anticipation, retour arrière et netplay. Un ancien état sans ce bloc les remet à zéro.
 constexpr std::size_t kInputBytes = lrinput::kStateBytes;
+// Le clavier virtuel et l'aide (Osk.hpp, « Pourquoi l'état est sérialisé ») : un bloc
+// « LROSK1 » de 32 octets juste avant la fraction d'échantillon. Les lecteurs plus
+// anciens, qui ne cherchent que le tiroir et la fraction en fin de tampon, l'ignorent.
+constexpr std::size_t kOskBytes = neost::lr::kOskStateBytes;
 
 void restoreDiskControl(const uint8_t* data, std::size_t size) {
     const unsigned count = diskCount();
@@ -2031,7 +2097,7 @@ RETRO_API size_t retro_serialize_size(void) {
         // Avec un disque dur, la place du calque d'écriture : 4 Mo de secteurs écrits,
         // large pour des sauvegardes de jeu ; au-delà, l'état ne tient plus (dit une fois).
         const bool hardDisk = g_s.machine->fdc.acsiAnyImage() || !g_s.machine->bus.ttScsi.mountedPath().empty();
-        const std::size_t want = g_s.state.size() + kTrayBytes + kPacerBytes + kInputBytes + 1024u * 1024u
+        const std::size_t want = g_s.state.size() + kTrayBytes + kPacerBytes + kOskBytes + kInputBytes + 1024u * 1024u
                                  + (hardDisk ? kAcsiOverlayReserve : 0);
         if (want > g_s.stateBound) g_s.stateBound = want;
     }
@@ -2040,7 +2106,7 @@ RETRO_API size_t retro_serialize_size(void) {
 
 RETRO_API bool retro_serialize(void* data, size_t size) {
     if (!g_s.machine || !g_s.machine->saveStateWithMedia(g_s.state)) return false;   // blit HOG garé : trame sautée
-    if (g_s.state.size() + kInputBytes + kPacerBytes + kTrayBytes > size) {
+    if (g_s.state.size() + kInputBytes + kOskBytes + kPacerBytes + kTrayBytes > size) {
         logf(RETRO_LOG_WARN, "state of %zu bytes does not fit in %zu\n", g_s.state.size(), size);
         if (g_s.machine->fdc.acsiOverlayBytes() + g_s.machine->bus.ttScsi.overlayBytes() > kAcsiOverlayReserve && !g_s.overlayFullSaid) {
             g_s.overlayFullSaid = true;
@@ -2053,8 +2119,10 @@ RETRO_API bool retro_serialize(void* data, size_t size) {
     auto* bytes = static_cast<uint8_t*>(data);
     auto* tail = bytes + size - kTrayBytes;
     auto* pacer = tail - kPacerBytes;
-    std::memset(bytes + g_s.state.size(), 0, size - g_s.state.size() - kTrayBytes - kPacerBytes - kInputBytes);
-    lrinput::saveState(pacer - kInputBytes);
+    std::memset(bytes + g_s.state.size(), 0,
+                size - g_s.state.size() - kTrayBytes - kPacerBytes - kOskBytes - kInputBytes);
+    neost::lr::oskSave(pacer - kOskBytes);
+    lrinput::saveState(pacer - kOskBytes - kInputBytes);
     const double carry = g_s.pacer.carry();
     std::memcpy(pacer, kPacerTag, sizeof(kPacerTag));
     std::memcpy(pacer + sizeof(kPacerTag), &carry, sizeof(carry));
@@ -2080,10 +2148,13 @@ RETRO_API bool retro_unserialize(const void* data, size_t size) {
             std::memcpy(&carry, pacer + sizeof(kPacerTag), sizeof(carry));
     }
     g_s.pacer.reset(carry);
-    // Entrées : le bloc d'InputMap s'il est là ; les touches que tiennent les boutons
-    // restaurés sont déjà tenues dans l'IKBD restauré (pas de second appui).
-    if (size >= kTrayBytes + kPacerBytes + kInputBytes)
-        lrinput::loadState(bytes + size - kTrayBytes - kPacerBytes - kInputBytes);
+    neost::lr::oskLoad(size >= kTrayBytes + kPacerBytes + kOskBytes ? bytes + size - kTrayBytes - kPacerBytes - kOskBytes
+                                                                    : nullptr);
+    // Entrées : le bloc d'InputMap s'il est là (avant celui du clavier virtuel) ; les
+    // touches que tiennent les boutons restaurés sont déjà tenues dans l'IKBD restauré.
+    lrinput::loadState(size >= kTrayBytes + kPacerBytes + kOskBytes + kInputBytes
+                           ? bytes + size - kTrayBytes - kPacerBytes - kOskBytes - kInputBytes
+                           : nullptr);
     g_s.padKeys = lrinput::keysBefore();
     return true;
 }
