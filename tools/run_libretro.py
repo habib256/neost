@@ -831,15 +831,16 @@ def case_autorun_runahead(module, work):
         for f in range(400):
             c.run(1)
             plain.append(hashlib.sha1(c.ram()).hexdigest())
-            if f % 10 == 0:
+            if 40 <= f <= 160 and f % 15 == 10:
                 states[f] = c.save_state()
-        # Retour en arrière long : un état pris après que le TOS a préparé l'INF, repris
-        # une fois l'INF lu et refermé (programme lancé). Il doit relancer le programme.
+        # Retour en arrière long : un état pris après que le TOS a préparé l'INF (trame
+        # ~56), repris une fois l'INF lu et refermé (programme lancé vers la trame 260).
+        # Il doit relancer le programme ; sans l'INF dans l'état, il divergeait (263).
         for f in sorted(states):
             if not states[f]:
                 continue
             assert c.load_state(states[f]), f"{tos}: state of frame {f} refused"
-            for g in range(f + 1, 400):
+            for g in range(f + 1, 320):
                 c.run(1)
                 assert hashlib.sha1(c.ram()).hexdigest() == plain[g], \
                     f"{tos}: rollback to frame {f} after the program started diverged at frame {g}"
