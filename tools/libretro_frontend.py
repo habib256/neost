@@ -114,6 +114,7 @@ class Core:
         self.right_stick = [0, 0]
         self.keys = set()                  # RETROK tenus sur le port clavier (relu)
         self.pointer = None                # (x, y) en -0x7FFF..0x7FFF tant que « touché »
+        self.fingers = 1                   # doigts posés quand `pointer` est défini
         self.memory_maps = []              # (ptr, len) du 1er descripteur de chaque SET_MEMORY_MAPS
         self.keyboard = None
         self.disk = None
@@ -265,7 +266,9 @@ class Core:
                 return sum(1 << PAD[b] for b in held)
             return int(any(PAD[b] == ident for b in held))
         if device == 6 and port == 0:     # RETRO_DEVICE_POINTER : X, Y, PRESSED
-            if self.pointer is None:
+            # Doigts posés : `fingers` (1 par défaut) ; comme RetroArch au bureau, l'index 1
+            # ne répond pas pour une souris (le clavier virtuel ouvre sur deux doigts).
+            if self.pointer is None or index >= self.fingers:
                 return 0
             return [self.pointer[0], self.pointer[1], 1][ident] if ident < 3 else 0
         if device == 3:   # RETRO_DEVICE_KEYBOARD
