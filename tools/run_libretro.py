@@ -438,9 +438,11 @@ def state_diff(a, b):
 
 def case_state_audio_phase(module, work):
     """La fraction d'échantillon au moment de la sauvegarde survit au retour arrière."""
-    c, media = core(module, work, {"neost_fast_floppy": "disabled", "neost_fast_boot": "disabled"})
+    # Démarrage et disquette accélérés (défauts) ; TOS américain, 60 Hz d'un bout à
+    # l'autre : 799 et 800 échantillons alternent (à 50 Hz, 959,9… : un 958 par minute).
+    c, media = core(module, work, {"neost_tos": "etos192us.img"})
     assert c.load(media / "diskA.st")
-    c.run(2)
+    c.run(150)
     state = c.save_state()
     assert state
 
@@ -909,10 +911,73 @@ def case_touch_pointer(module, work):
     return f"double tap on drive A: {before} -> {after} white pixels (window open)"
 
 
+def case_state_touch_replay(module, work):
+    """Un toucher avant une reprise d'état ne change pas la trame rejouée : le pointeur
+    (appui, file d'actions) est dans l'état, et c'est lui qui décide des trames
+    accélérées. Options par défaut (démarrage et disquette accélérés), au démarrage puis
+    au bureau GEM."""
+    c, media = core(module, work, {"neost_pointer": "enabled"})
+    assert c.load(media / "diskA.st")
+    seen = []
+    for warmup in (1, 400):
+        c.run(warmup)
+        start = c.save_state()
+
+        def replay():
+            c.pointer = None
+            c.run(6)
+            return c.save_state()
+
+        direct = replay()
+        for tap in ((0, 0), (-20000, -20000)):
+            assert c.load_state(start)
+            c.pointer = tap
+            c.run(3)                       # trame prédite : le doigt est posé
+            assert c.load_state(start)
+            again = replay()
+            assert again == direct, f"after {warmup} runs, touch {tap}: {state_diff(direct, again)}"
+        seen.append(warmup)
+    return f"touch then rollback replays the same frames at runs {seen}"
+
+
+def case_state_line_a_lookup(module, work):
+    """Le tableau Line-A du bureau se cherche dans la RAM à chaque appel : une copie du
+    tableau apparue pendant un toucher rend la réponse ambiguë (pointeur ignoré) dans la
+    session comme après une reprise d'état. Un cache de la base (avant le 2026-12-03)
+    gardait l'ancienne réponse dans la session et pas après la reprise."""
+    import ctypes
+    c, media = core(module, work, {"neost_pointer": "enabled"})
+    assert c.load(media / "diskA.st")
+    c.run(700)
+    ram = c.ram()
+    marker = bytes.fromhex("013f 00c7")
+    pos = ram.find(marker)
+    while pos >= 0 and ram[pos + 692:pos + 696] != bytes.fromhex("0004 00a0"):
+        pos = ram.find(marker, pos + 1)
+    assert pos >= 0, "GEM desktop not initialized"
+    c.pointer = (-20000, -20000)
+    c.run(4)                               # le toucher a la main : base trouvée
+    table = c.ram()[pos:pos + 700]
+    copy = 0x80000                         # TPA libre au bureau (1 Mo)
+    ctypes.memmove(c.lib.retro_get_memory_data(2) + copy, table, len(table))
+    start = c.save_state()
+    c.pointer = (20000, 20000)
+    c.run(4)
+    direct = c.save_state()
+    assert c.load_state(start)
+    c.run(4)
+    again = c.save_state()
+    assert again == direct, f"duplicate Line-A table: {state_diff(direct, again)}"
+    return "duplicate Line-A table: same answer in the session and after a load"
+
+
 def case_touch_mouse_handoff(module, work):
     """La souris relative reste disponible avant GEM et reprend le bouton au changement d'option."""
-    c, media = core(module, work, {"neost_pointer": "enabled", "neost_fast_floppy": "disabled",
-                                   "neost_fast_boot": "disabled"})
+    # Démarrage accéléré coupé pour la fenêtre, pas pour le déterminisme : EmuTOS pose son
+    # tableau Line-A dès la 3ᵉ trame émulée, avant que l'IKBD prenne la souris ; à huit
+    # trames par retro_run, aucun retour à l'hôte ne tombe « avant GEM ». Les reprises
+    # d'état avec un toucher, démarrage accéléré compris, sont dans libretro_fuzz.py.
+    c, media = core(module, work, {"neost_pointer": "enabled", "neost_fast_boot": "disabled"})
     assert c.load(media / "diskA.st")
     c.run(2)
     initial = c.save_state()
