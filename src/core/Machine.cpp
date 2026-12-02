@@ -1756,9 +1756,22 @@ bool Machine::stateHeaderOk(const uint8_t* data, std::size_t n) {
 }
 
 bool Machine::loadState(const uint8_t* data, std::size_t n) {
-    if (parkedInInstruction()) { lastStateError_ = kParkedReason; return false; }
     if (!stateHeaderOk(data, n)) return false;
+    if (!dropParkedForLoad_()) return false;
     return loadStateBody_(data, n);
+}
+
+// Un état validé (en-tête, empreintes, CRC) remplace la machine entière : une instruction
+// garée (blit HOG à cheval sur la fin de trame) est abandonnée comme au reset, au lieu de
+// refuser la reprise. Refusée, la reprise arrêtait l'anticipation de RetroArch et
+// désynchronisait le netplay dès qu'une trame anticipée finissait garée (EmuTOS 256 Ko
+// sur STE efface l'écran au blitter ; campagne libretro du 2026-12-03). Sur le web
+// (JSPI), l'abandon attend la boucle de la page : la reprise reste refusée.
+bool Machine::dropParkedForLoad_() {
+    if (!parkedInInstruction()) return true;
+    if (!EmuFiber::synchronous()) { lastStateError_ = kParkedReason; return false; }
+    abortParked_();
+    return true;
 }
 
 // Restauration d'un état dont l'en-tête vient d'être validé (stateHeaderOk) : partagée
@@ -1926,7 +1939,6 @@ bool Machine::loadStateWithMedia(const uint8_t* data, std::size_t n, bool recrea
     const uint8_t* st; const uint8_t* media; uint32_t len; std::size_t mediaLen;
     uint16_t version = 0;
     if (!splitMediaState(data, n, st, len, media, mediaLen, lastStateError_, &version)) return false;
-    if (parkedInInstruction()) { lastStateError_ = kParkedReason; return false; }
     // L'en-tête AVANT les lecteurs : remonter une disquette réécrit son fichier hôte,
     // ce qu'un état refusé ensuite ne déferait pas (même ordre que Rewind::stepBack).
     if (!stateHeaderOk(st, len)) return false;
@@ -1943,6 +1955,7 @@ bool Machine::loadStateWithMedia(const uint8_t* data, std::size_t n, bool recrea
         lastStateError_ = "State file is inconsistent";
         return false;
     }
+    if (!dropParkedForLoad_()) return false;
     // Hors des dossiers que le frontend admet (setMediaRecreateFilter), rien n'est recréé :
     // le résolveur de restoreMedia cherche alors la disquette du même nom, ou refuse.
     std::string created[2];

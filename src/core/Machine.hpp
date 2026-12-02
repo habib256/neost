@@ -300,9 +300,10 @@ public:
     // rend la main à l'hôte, l'instruction GARÉE ; l'appel suivant la reprend là où
     // elle était. Une trame par appel, comme d'habitude, même pendant un blit de
     // plusieurs secondes. Pendant qu'une instruction est garée, l'état de la machine
-    // est celui d'un 68000 au milieu d'un cycle : save-state, chargement, retour arrière
-    // et pas-à-pas sont refusés (lastStateError dit pourquoi) ; reset, reconfiguration
-    // et destruction abandonnent l'instruction.
+    // est celui d'un 68000 au milieu d'un cycle : save-state, retour arrière et
+    // pas-à-pas sont refusés (lastStateError dit pourquoi) ; reset, reconfiguration,
+    // destruction et chargement d'un état validé (loadState, loadStateWithMedia)
+    // abandonnent l'instruction.
     bool parkedInInstruction() const { return fiber_ && fiber_->parked(); }
     static constexpr const char* kParkedReason =
         "The CPU is halted by a blitter transfer that spans frames; try again when it ends";
@@ -574,6 +575,7 @@ private:
     void rollFrameInInstruction_();  // fin de trame franchie en cours d'instruction (blit HOG)
     void runFrameBody_();            // corps de runFrame (sur la coroutine si elle existe)
     void abortParked_();             // abandonne une instruction garée (cf. parkedInInstruction)
+    bool dropParkedForLoad_();       // idem avant un chargement validé (cf. loadState)
     int  rolledFrames_  = 0;  // trames closes en cours d'instruction pendant ce runFrame (hors état)
     int  lastRunFrames_ = 0;  // cf. lastRunFrames() (hors état)
     void serializeState(StateArchive& ar, bool hostFiles = true);

@@ -86,6 +86,11 @@ public:
         ar(sliceBus_);          // accès bus consommés par la tranche en cours
         ar(cpuBusCnt_);         // accès bus CPU consommés (fenêtre COUNT_CPU_BUS)
         ar(busCountError_);     // accès CPU volé en PRE_START → tranche de 63
+        // Garde transitoire, hors flux : un état se charge hors de runSlice. Une
+        // instruction garée au milieu d'une tranche (blit HOG à cheval sur la fin de
+        // trame), abandonnée pour charger un état (Machine::dropParkedForLoad_), la
+        // laissait levée : plus aucun blit ne partait ensuite.
+        if (ar.loading()) inSlice_ = false;
     }
 
 private:
