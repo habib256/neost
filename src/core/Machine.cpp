@@ -336,6 +336,7 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     psg.setPortBSink([this](uint8_t b) {
         if (mfp.loopback()) { mfp.setBusyLine((b & 0x80) != 0); cpu.updateIpl(); }
     });
+    psg.setPortReadHook([this](uint8_t reg, uint8_t& v) { parallelPortRead(reg, v); });
     // Imprimante Centronics : sur chaque FRONT de strobe (R14 bit5), l'octet du port B
     // est capturé dans le fichier imprimante (si activé via setPrinterFile) et la ligne
     // BUSY (GPIP0) est assertée bas — port fidèle de [D] psg.c:388-390 @ f0736b24 (Printer_TransferByteTo
@@ -1453,6 +1454,26 @@ bool Machine::desktopMouseMove(int x, int y, bool left, bool right) {
     }
     if (buttons != ((left ? 1 : 0) | (right ? 2 : 0))) mouseEvent(0, 0, left, right);
     return true;
+}
+
+// Adaptateur joystick du port parallèle (cf. Machine::setParallelJoysticks).
+// [D] Hatari src/psg.c PSG_Get_DataRegister @ 36a8acf0 : directions actives basses,
+//     joueur 3 sur le quartet haut du port B, joueur 4 sur le quartet bas, feu du
+//     joueur 4 sur le bit 5 (STROBE) du port A.
+// Écart voulu avec Hatari : il réécrit PSGRegisters[] puis rend le verrou de lecture
+// pris à la SÉLECTION du registre, si bien que la lecture voit l'état de la lecture
+// précédente. Ici la lecture rend les lignes du moment.
+// [B] YM2149 (Yamaha, 1992, extern/datasheets/YM2149_199209.pdf) § (3) p. 6 : le bit 7
+//     de R7 à 0 met le port B en entrée ; seules ses lignes sont alors celles des joysticks.
+// [F] Le port A reste en sortie sur le ST : que relit le YM d'une sortie tirée à 0 de
+//     l'extérieur ? Hatari rend la ligne. Tranché par : une lecture de R14 sur un vrai
+//     ST, STROBE à 1 et la ligne tirée à la masse.
+void Machine::parallelPortRead(uint8_t reg, uint8_t& v) const {
+    if (!parJoyAttached_) return;
+    if (reg == 15 && !(psg.regs_[7] & 0x80))
+        v = uint8_t(((~parJoy_[0] & 0x0F) << 4) | (~parJoy_[1] & 0x0F));
+    else if (reg == 14 && (parJoy_[1] & 0x80))
+        v &= uint8_t(~0x20);
 }
 
 void Machine::keyEvent(uint8_t scancode, bool down) {

@@ -43,6 +43,7 @@ ENV = {
     "SET_DISK_CONTROL_EXT_INTERFACE": 58, "GET_MESSAGE_INTERFACE_VERSION": 59,
     "SET_MESSAGE_EXT": 60, "SET_CORE_OPTIONS_V2": 67, "GET_LANGUAGE": 39,
     "SET_CORE_OPTIONS_V2_INTL": 68, "SET_MEMORY_MAPS": 36 | EXP, "GET_MIDI_INTERFACE": 48 | EXP,
+    "SET_FASTFORWARDING_OVERRIDE": 64,
 }
 CMD = {v: k for k, v in ENV.items()}
 
@@ -112,8 +113,12 @@ class Core:
         self.pad = {0: set(), 1: set()}
         self.mouse = [0, 0, False, False]
         self.right_stick = [0, 0]
+        self.left_stick = {}               # port → [x, y] du stick gauche
+        self.descriptors = []              # dernier SET_INPUT_DESCRIPTORS : (port, device, index, id, texte)
+        self.fastforward = []              # SET_FASTFORWARDING_OVERRIDE reçus : (ratio, actif)
         self.keys = set()                  # RETROK tenus sur le port clavier (relu)
         self.pointer = None                # (x, y) en -0x7FFF..0x7FFF tant que « touché »
+        self.fingers = 1                   # doigts posés quand `pointer` est défini
         self.memory_maps = []              # (ptr, len) du 1er descripteur de chaque SET_MEMORY_MAPS
         self.keyboard = None
         self.disk = None
@@ -195,7 +200,22 @@ class Core:
             desc = C.cast(defs, C.POINTER(C.c_char_p))[1]             # 1re définition, champ desc
             self.option_labels = ("local" if local else "us", desc.decode("utf-8"))
             return True
-        if name in ("SET_CORE_OPTIONS_V2", "SET_SUPPORT_NO_GAME", "SET_INPUT_DESCRIPTORS",
+        if name == "SET_INPUT_DESCRIPTORS":
+            self.descriptors = []
+            words = C.cast(data, C.POINTER(C.c_uint))
+            ptrs = C.cast(data, C.POINTER(C.c_char_p))
+            i = 0
+            while ptrs[i * 3 + 2] is not None:                       # 4 × unsigned + const char*
+                w = words[i * 6:i * 6 + 4]
+                self.descriptors.append((w[0], w[1], w[2], w[3], ptrs[i * 3 + 2].decode("utf-8", "replace")))
+                i += 1
+            return True
+        if name == "SET_FASTFORWARDING_OVERRIDE":
+            ratio = C.cast(data, C.POINTER(C.c_float))[0]
+            flags = C.cast(data, C.POINTER(C.c_bool))
+            self.fastforward.append((ratio, bool(flags[4])))
+            return True
+        if name in ("SET_CORE_OPTIONS_V2", "SET_SUPPORT_NO_GAME",
                     "SET_CONTROLLER_INFO", "SET_VARIABLES"):
             return True
         if name == "GET_CAN_DUPE":
@@ -265,7 +285,9 @@ class Core:
                 return sum(1 << PAD[b] for b in held)
             return int(any(PAD[b] == ident for b in held))
         if device == 6 and port == 0:     # RETRO_DEVICE_POINTER : X, Y, PRESSED
-            if self.pointer is None:
+            # Doigts posés : `fingers` (1 par défaut) ; comme RetroArch au bureau, l'index 1
+            # ne répond pas pour une souris (le clavier virtuel ouvre sur deux doigts).
+            if self.pointer is None or index >= self.fingers:
                 return 0
             return [self.pointer[0], self.pointer[1], 1][ident] if ident < 3 else 0
         if device == 3:   # RETRO_DEVICE_KEYBOARD
@@ -274,6 +296,8 @@ class Core:
             return [self.mouse[0], self.mouse[1], int(self.mouse[2]), int(self.mouse[3])][ident] if ident < 4 else 0
         if device == DEVICE_ANALOG and port == 0 and index == 1:
             return self.right_stick[ident] if ident < 2 else 0
+        if device == DEVICE_ANALOG and index == 0:
+            return self.left_stick.get(port, [0, 0])[ident] if ident < 2 else 0
         return 0
 
     # --- Pilotage ---------------------------------------------------------------------
