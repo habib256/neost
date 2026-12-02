@@ -620,6 +620,18 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
 - **États : écrire dans le tampon du frontend** · P3 ⭘ *(proposé)* — un `StateArchive` sur
   tampon brut épargnerait le `memcpy` final, environ 20 % d'une sauvegarde (mesure du
   2026-12-03, `docs/LIBRETRO.md`).
+- **Module sans coroutine : confirmer le choix** · P2 ⏸ décision — depuis le 2026-12-03 le
+  module joue `runFrame` sans `EmuFiber` pour que `retro_serialize` ne soit jamais refusé ;
+  un blit HOG de plusieurs trames tient alors un seul `retro_run` plus longtemps. Mesurer
+  la pire trame sur les titres à longs blits et confirmer ou revenir à la coroutine.
+- **Netplay d'un contenu GEMDOS** · P2 ⭘ — l'état d'un programme ou d'un dossier monté en
+  C: porte des chemins et des dates de fichiers de l'hôte : l'invité le refuse.
+- **Cadrage d'un invité qui rejoint** · P3 ⭘ — l'invité cadre l'image autrement pendant
+  environ deux trames ; l'émulation est identique, mais le cadre sert aussi aux coordonnées
+  du toucher : un toucher juste après la jonction pourrait désynchroniser.
+- **État refusé pendant la lecture de l'INF** · P3 ⭘ — une sauvegarde est refusée durant la
+  trame où le bureau lit l'INF du démarrage automatique (disquette comme lecteur monté) ;
+  RetroArch coupe alors l'anticipation.
 - **Profils d'entrée relus à chaud** · P3 ⭘ *(proposé)* — `system/neost/input_profiles.txt`
   n'est lu qu'au chargement du cœur.
 - **Android : bits joystick nommés** · P3 ⭘ *(proposé)* — `readPad` (`main_android.cpp`) compose

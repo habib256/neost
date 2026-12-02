@@ -2,7 +2,7 @@
 
 ## 2026-12-03 — Cœur libretro : clavier virtuel, manettes, triches, options, shaders
 
-Branche `libretro-best`, cinq lots ; banc `tools/run_libretro.py` à 62 cas.
+Branche `libretro-best`, six lots ; banc `tools/run_libretro.py` à 68 cas.
 
 - **Clavier virtuel et aide** (`src/libretro/Osk.cpp`) : clavier du ST dessiné dans une
   copie de la trame, légendes lues dans la ROM du TOS, navigation à la manette, au toucher
@@ -27,6 +27,14 @@ Branche `libretro-best`, cinq lots ; banc `tools/run_libretro.py` à 62 cas.
   `tools/check_glsl.py`, `tools/render_shaders.py`) ; préréglage `neost-rf`, composite PAL
   (Rec. ITU-R BT.470-6). Le masque du verre est décalé de 0,2 cellule : le centre de
   l'écran tombait sur une de ses marches.
+- **Robustesse et déterminisme** : banc sous ASan+UBSan (`--asan`), fuzz de l'API
+  (`tools/libretro_fuzz.py`), anticipation et netplay sur 98 images de la collection
+  (`tools/libretro_sync_campaign.py`). Corrigés : INF du démarrage automatique GEMDOS mis
+  dans l'état (**format v72** ; les états v71 sont refusés), reprise d'état pendant une instruction garée par un blit
+  HOG (garde `inSlice_` du blitter remise à zéro), redémarrages automatiques sous
+  anticipation, jonction netplay après un redémarrage de l'hôte, état hôte du pointeur et
+  des touches sérialisé (bloc `LRHOST1`), `desktopMousePosition` sans cache. Le module
+  joue `runFrame` sans coroutine.
 - Non vérifié : un vrai RetroArch, un pilote GLES, Android. Détail et limites →
   `docs/LIBRETRO.md` ; restes → `TODO.md` § 7.
 

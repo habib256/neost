@@ -156,7 +156,7 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   compte : Stunt Car Racer tourne sous TOS 1.02 et 1.04 et retombe au bureau sous
   EmuTOS 192 Ko (vérifié au headless, même résultat).
 
-Lots du 2026-12-02 et du 2026-12-03 (banc `tools/run_libretro.py` : 62 cas) :
+Lots du 2026-12-02 et du 2026-12-03 (banc `tools/run_libretro.py` : 68 cas) :
 
 - **Le clavier virtuel et l'aide** (`src/libretro/Osk.cpp`) : le clavier du ST (F1-F10,
   bloc principal, Help/Undo et curseur, pavé à parenthèses) est dessiné dans une **copie**
@@ -210,8 +210,50 @@ Lots du 2026-12-02 et du 2026-12-03 (banc `tools/run_libretro.py` : 62 cas) :
   sélection du lecteur). Messages en français si RetroArch l'est. Cas `video_standard`,
   `aspect_tv`, `drive_b`, `floppy_write_options`, `fast_boot`, `drive_leds`,
   `french_messages`, `osd_errors_only`.
-- **La fin du blob d'état** : `[NSTM][zéros][LRINPT1][LROSK1][LRPACE1][LRTRAY1]`. Un état
-  sans `LRINPT1` ou `LROSK1` se reprend entrées à zéro et clavier fermé.
+- **La fin du blob d'état** : `[NSTM][zéros][LRHOST1][LRINPT1][LROSK1][LRPACE1][LRTRAY1]`.
+  `LRHOST1` porte ce que l'hôte tenait hors de l'état et qui décide d'une trame : touches
+  relues, boutons et fractions de souris, pointeur tactile (appui, file d'actions, dernière
+  position), compteurs du repli de TOS, relevé de plantage de la mémoire automatique. Un
+  état sans l'un de ces blocs se reprend avec ses valeurs à zéro (cas `state_touch_replay`,
+  étage `tails` du fuzz).
+- **Robustesse** (2026-12-03) : `tools/run_libretro.py --asan` passe les 68 cas sous
+  ASan+UBSan sans erreur (les fichiers C du SDK LZMA sont bâtis sans le contrôle
+  d'alignement : accès non alignés voulus par l'amont). `tools/libretro_fuzz.py` (graine
+  fixe, dix étages : charges et décharges répétées, options changées à chaud, états
+  tronqués ou corrompus, triches malformées, profils abîmés, clavier ouvert pendant un
+  chargement ou une reprise) ne trouve aucun plantage sur trois graines.
+- **Anticipation et netplay sur la collection** (`tools/libretro_sync_campaign.py`, médias
+  privés, local) : 98 images sur 98 (60 ST, 23 STX, démos ; aucune IPF), chargement et
+  démarrage accélérés actifs, chacune jouée simplement, sous anticipation simulée de deux
+  trames avec retours arrière, et par un invité qui rejoint à la trame 700 depuis un autre
+  processus. Clavier virtuel ouvert à la jonction : 23 STX sur 23. Ce que la campagne a
+  fait corriger :
+  - l'INF virtuel du démarrage automatique GEMDOS était hors de l'état : une trame
+    d'anticipation le consommait et la trame rejouée ne lançait plus le programme (Bombjack
+    sous TOS 1.04). Il est dans la section GEMDOS de l'état (**format v72**, cas
+    `autorun_runahead`) ;
+  - un état se charge désormais pendant qu'une instruction est garée par un blit HOG
+    (l'instruction est abandonnée une fois l'état validé, la garde `inSlice_` du blitter
+    remise à zéro) ;
+  - **le module joue `runFrame` sans coroutine**, comme Android, le web et les builds ASan :
+    chaque `retro_run` finit sur une frontière d'instruction et `retro_serialize` n'est plus
+    jamais refusé pour une instruction garée. Émulation identique ; un blit de plusieurs
+    trames tient un seul `retro_run` plus longtemps. Choix à confirmer par l'auteur (TODO) ;
+  - un redémarrage automatique (STE, 4 Mo) survenu dans une trame d'anticipation : l'état
+    d'avant le redémarrage, refusé par la nouvelle machine, reconstruit l'ancienne et s'y
+    charge (Stardust, New Zealand Story ; cas `restart_runahead`). Les compteurs du `Bus`
+    qui décident de ces redémarrages se comptent depuis un repère pris à chaque reprise ;
+  - un invité du netplay qui rejoint après le redémarrage de l'hôte reconstruit la machine
+    de l'hôte (contexte d'état netplay de RetroArch, machine, TOS et RAM automatiques
+    seulement ; cas `netplay_join_after_restart`) ;
+  - `Machine::desktopMousePosition` ne garde plus de cache : fonction pure de la RAM (cas
+    `state_line_a_lookup`) ;
+  - les octets bruts d'un catalogue non FAT n'entrent plus dans le journal du frontend.
+- **Campagne de compatibilité du 2026-12-03** : même score avant et après les lots (53
+  jeux, 13 autres, 8 bureaux, 7 noirs sur 81 sous TOS Atari). Chaque écran hors jeu a été
+  relu : trainers en attente d'une touche, disquettes de données, Epic qui demande son
+  disque 2 ; Great Giana Sisters, Shadow Warrior et Stardust (disque 1) donnent la même
+  image que Hatari. Aucun défaut de compatibilité confirmé.
 
 **Campagne de compatibilité** (`tools/libretro_corpus.py`, médias privés, local) : 81
 images de `disks/st` et `disks/stx`, 3 000 trames chacune avec Espace et un tir, écran final
@@ -278,7 +320,7 @@ présente sur ce qu'il fait le jour où il paraît.
 | `retro_serialize` rapide | `saveState` 0,41 ms, `loadState` 0,52 ms ; avec les disquettes 0,66 et 0,76 ms ; une trame ≈ 1 ms (mesures ci-dessous) | **Prêt** |
 | Le blob contient tout ce qui change | `Machine::saveStateWithMedia` / `loadStateWithMedia` : l'état `.state` intact, les deux lecteurs (et l'overlay d'écriture d'une STX/IPF depuis la v2, le calque d'écriture ACSI depuis la v3) et un CRC | **Fait** |
 | `retro_serialize_size` fixe | Conteneur à longueur inscrite, remplissage final ignoré ; taille constante tant que les médias ne changent pas, sauf GEMDOS (+322 octets au boot sous EmuTOS) | **Prêt** (borne à poser par l'adaptateur) |
-| État refusé pendant un blit HOG garé | `saveState` rend faux tant qu'une instruction est garée (`Machine::kParkedReason`) | **Fait** : `retro_serialize` rend faux, RetroArch saute la trame |
+| État pendant un blit HOG | `saveState` rend faux tant qu'une instruction est garée (`Machine::kParkedReason`) | **Fait** : le module joue `runFrame` sans coroutine depuis le 2026-12-03, aucune instruction n'est garée entre deux `retro_run` |
 | `retro_load_game` / `retro_unload_game` répétés | Machine reconstruite = même état (gardé par `neost-selftest`) ; restent process-globaux le quartz (`setClocks`), le pays clavier (`stkeys`) et `g_cur` du CPU (A33, § 9) | **Prêt** avec les règles ci-dessous |
 | Déterminisme (netplay, rejeu) | `Machine::freezeHostClocks()` : RTC, IKBD et UltraSatan au 1er janvier 2026, 12:00 | **Prêt** |
 | Journaux `retro_log_printf` | `neost::log::setSink` (`src/util/Log.hpp`) : tous les journaux du cœur | **Prêt** |
