@@ -410,7 +410,7 @@ def state_diff(a, b):
 
 def case_state_audio_phase(module, work):
     """La fraction d'échantillon au moment de la sauvegarde survit au retour arrière."""
-    c, media = core(module, work, {"neost_fast_floppy": "disabled"})
+    c, media = core(module, work, {"neost_fast_floppy": "disabled", "neost_fast_boot": "disabled"})
     assert c.load(media / "diskA.st")
     c.run(2)
     state = c.save_state()
@@ -852,7 +852,8 @@ def case_touch_pointer(module, work):
 
 def case_touch_mouse_handoff(module, work):
     """La souris relative reste disponible avant GEM et reprend le bouton au changement d'option."""
-    c, media = core(module, work, {"neost_pointer": "enabled", "neost_fast_floppy": "disabled"})
+    c, media = core(module, work, {"neost_pointer": "enabled", "neost_fast_floppy": "disabled",
+                                   "neost_fast_boot": "disabled"})
     assert c.load(media / "diskA.st")
     c.run(2)
     initial = c.save_state()

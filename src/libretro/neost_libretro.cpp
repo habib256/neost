@@ -21,6 +21,8 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "libretro/libretro.h"
+#include "libretro/Cheats.hpp"
+#include "libretro/PlayerOptions.hpp"
 
 #include <algorithm>
 #include <array>
@@ -103,7 +105,7 @@ void coreLogSink(const char* text, void*) {
 
 void notify(const std::string& msg, unsigned ms = 3000, retro_log_level lvl = RETRO_LOG_INFO) {
     logf(lvl, "%s\n", msg.c_str());
-    if (!g_env) return;
+    if (!g_env || !neost::lr::osdAllows(lvl)) return;   // option « On-screen messages »
     unsigned ver = 0;
     if (g_env(RETRO_ENVIRONMENT_GET_MESSAGE_INTERFACE_VERSION, &ver) && ver >= 1) {
         retro_message_ext m{};
@@ -162,10 +164,11 @@ void scanTosFiles() {
 // Deux jeux de libellés : l'anglais est la référence (interface en anglais, CLAUDE.md),
 // le français s'affiche quand RetroArch est en français (SET_CORE_OPTIONS_V2_INTL), comme
 // le cœur de POM2. Clés et valeurs ne changent pas avec la langue.
-retro_core_option_v2_category g_categories[2][5] = {
+retro_core_option_v2_category g_categories[2][6] = {
     {
         {"system", "System", "Machine, operating system and memory. Changes apply at the next restart."},
         {"video", "Video", "Framing of the Atari picture."},
+        {"audio", "Sound", "Volumes and stereo of the Atari sound."},
         {"input", "Input", "Joypad, mouse and keyboard."},
         {"media", "Media", "Floppy disks and archives."},
         {nullptr, nullptr, nullptr},
@@ -173,6 +176,7 @@ retro_core_option_v2_category g_categories[2][5] = {
     {
         {"system", "Système", "Machine, système d'exploitation et mémoire. Pris en compte au prochain redémarrage."},
         {"video", "Image", "Cadrage de l'image de l'Atari."},
+        {"audio", "Son", "Volumes et stéréo du son de l'Atari."},
         {"input", "Commandes", "Manette, souris et clavier."},
         {"media", "Supports", "Disquettes et archives."},
         {nullptr, nullptr, nullptr},
@@ -293,6 +297,7 @@ void buildOptions(int lang) {
           "Tant que le moteur du lecteur tourne, jusqu'à 8 trames de l'Atari par trame de l'ordinateur. "
           "L'émulation reste exacte : seule l'attente raccourcit."),
         "media", {{"enabled", on}, {"disabled", off}}, "enabled"));
+    neost::lr::appendPlayerOptions(defs, fr);   // image, son, système, disquettes (PlayerOptions)
     retro_core_option_v2_definition end{};
     defs.push_back(end);
 }
@@ -319,6 +324,18 @@ struct RuntimeOptions {
     float driveVolume = 0.75f;
 } g_opt;
 
+// Options appliquées à chaud (PlayerOptions) : aspect à réannoncer, protection et
+// écritures des disquettes. Définie après la session.
+bool g_aspectDirty = false;
+void applyLiveOptions();
+// Norme vidéo imposée au dernier chargement (option « Video standard », redémarrage).
+neost::lr::PlayerOptions::VideoStd g_videoStd = neost::lr::PlayerOptions::VideoStd::Auto;
+// 60 Hz attendus de ce TOS : son en-tête, sauf norme imposée.
+bool effectiveNtsc(const neost::TosInfo& t) {
+    using VStd = neost::lr::PlayerOptions::VideoStd;
+    return g_videoStd == VStd::Auto ? t.ntsc : g_videoStd == VStd::Ntsc;
+}
+
 void readRuntimeOptions() {
     const std::string f = optionValue("neost_framing", "adaptive");
     g_opt.framing = f == "active" ? RuntimeOptions::Framing::Active
@@ -339,6 +356,8 @@ void readRuntimeOptions() {
     g_opt.midiIn = optionValue("neost_midi_in", "disabled") == "enabled";
     g_opt.driveSound = optionValue("neost_drive_sound", "enabled") != "disabled";
     g_opt.driveVolume = float(std::atoi(optionValue("neost_drive_volume", "75").c_str())) / 100.0f;
+    if (neost::lr::readPlayerOptions(&optionValue)) g_aspectDirty = true;
+    applyLiveOptions();
 }
 
 // =============================================================================
@@ -370,7 +389,7 @@ struct Session {
     neost::stkeys::HeldKeys<RETROK_LAST> callbackKeys;  // touches physiques du rappel
     bool mouseL = false, mouseR = false;
     double mouseFracX = 0, mouseFracY = 0;
-    bool ledOn = false;
+    bool ledOn = false, ledBOn = false;          // témoins des lecteurs A et B
     bool inputHeld = false;                // une entrée tenue cette trame (cf. retro_run)
     // Pointeur absolu (toucher) : actions en file, servies quand le curseur GEM a atteint
     // leur position (Machine::desktopMouseMove) — un tap plus court que le trajet du
@@ -494,14 +513,47 @@ std::string privateCopy(const std::string& original, bool hardDisk = false) {
 bool mountDisk(Disk& disk) {
     Machine& m = *g_s.machine;
     const std::string copy = privateCopy(disk.path);
-    m.fdc.setHostWriteBack(!copy.empty());
+    m.fdc.setHostWriteBack(!copy.empty() && !neost::lr::g_player.discardWrites);
     const std::string& path = copy.empty() ? disk.path : copy;
+    // La disquette voulue est dans le lecteur B (option « Drive B ») : le FDC refuse une
+    // image montée deux fois. Elle passe de B en A, comme on la changerait de lecteur.
+    if (m.fdc.inserted(1) && Fdc::sameHostFile(m.fdc.mountedPath(1), path)) {
+        m.fdc.eject(1);
+        notify(neost::lr::L("Drive B: empty (its disk went to drive A)", "Lecteur B : vide (sa disquette est passée en A)"));
+    }
     if (!m.fdc.loadImage(path, 0)) {
         notify("Cannot open floppy " + fs::path(disk.path).filename().string(), 4000, RETRO_LOG_ERROR);
         return false;
     }
     disk.mountedPath = m.fdc.mountedPath(0);
     return true;
+}
+
+// Lecteur B (option « Drive B », au chargement) : débranché, ou la disquette qui suit
+// celle de A dans la liste, en copie privée comme A. Rend le libellé monté, vide sinon.
+std::string diskLabel(unsigned i);
+std::string setupDriveB(unsigned indexA) {
+    Machine& m = *g_s.machine;
+    const auto mode = neost::lr::g_player.driveB;
+    m.fdc.setDriveEnabled(1, mode != neost::lr::PlayerOptions::DriveB::Off);
+    if (mode != neost::lr::PlayerOptions::DriveB::Next || g_s.playlist.size() < 2) return {};
+    const unsigned i = (indexA + 1) % unsigned(g_s.playlist.size());
+    const Disk& d = g_s.playlist[i];
+    const std::string copy = privateCopy(d.path);
+    if (!m.fdc.loadImage(copy.empty() ? d.path : copy, 1)) return {};
+    m.fdc.setDiskHostWriteBack(1, !copy.empty() && !neost::lr::g_player.discardWrites);
+    return diskLabel(i);
+}
+
+// Options appliquées à chaud : languette de protection, écritures gardées ou jetées.
+// Le lecteur A garde sa règle (copie privée → recopie, original → jamais) ; jetées,
+// plus rien ne va au fichier hôte.
+void applyLiveOptions() {
+    if (!g_s.machine) return;
+    Fdc& f = g_s.machine->fdc;
+    f.setForceWriteProtect(neost::lr::g_player.writeProtect);
+    const std::string& a = f.mountedPath(0);
+    f.setHostWriteBack(!neost::lr::g_player.discardWrites && (a.empty() ? !g_saveDir.empty() : insideSaveDir(a)));
 }
 
 // Une reprise sur un autre poste retrouve la même copie à partir de sa position
@@ -796,7 +848,7 @@ std::string tosLabel(const std::string& path, MachineType machine) {
     }
     if (t.country >= 0 && t.country < int(sizeof kCountry / sizeof kCountry[0])) s += std::string(" ") + kCountry[t.country];
     if (machineHas68030(machine)) s += t.ntsc ? ", NTSC ROM" : ", PAL ROM";
-    else s += t.ntsc ? ", 60 Hz" : ", 50 Hz";
+    else s += effectiveNtsc(t) ? ", 60 Hz" : ", 50 Hz";
     return s;
 }
 
@@ -837,16 +889,24 @@ Rect frameRect(bool shown) {
     return r;
 }
 
-// Aspect « moniteur » du cadre, la règle du bureau (src/gui/StScreenView.cpp) : un
-// pixel de basse résolution vaut 2 × 2 pixels mono. Zone active basse, moyenne et mono
-// donnent alors le même 1,6 — un passage du bureau GEM à un jeu ne fait pas sauter
-// l'image. [F] Simplification : l'aspect d'un téléviseur diffère à 50 et 60 Hz
-// (TODO « Rapport d'aspect selon la cadence »).
+// Aspect du cadre (option « Aspect ratio », libretro/Aspect.hpp) : « moniteur », la règle
+// du bureau (src/gui/StScreenView.cpp, un pixel de basse résolution vaut 2 × 2 pixels
+// mono, zone active basse, moyenne et mono au même 1,6) ; « téléviseur », la géométrie
+// 4:3 de la norme PAL ou NTSC, qui suit la cadence (50 ou 60 Hz).
 float aspectFor(const Rect& r) {
     const Shifter& sh = g_s.machine->shifter;
-    const float sx = sh.width() <= 480 ? 2.0f : 1.0f;
-    const float sy = sh.height() <= 300 ? 2.0f : 1.0f;
-    return (float(r.w) * sx) / (float(r.h) * sy);
+    neost::lr::AspectInput in;
+    in.rectW = r.w;
+    in.rectH = r.h;
+    in.bufferW = sh.width();
+    in.bufferH = sh.height();
+    // La cadence ANNONCÉE (celle que le TOS établit), pas celle de la Glue à la mise sous
+    // tension : 263 lignes (60 Hz) contre 313 (50 Hz).
+    const int64_t fc = g_s.announcedFc > 0 ? g_s.announcedFc : g_s.machine->frameCycles();
+    in.sixtyHz = fc < 150000;
+    in.stFamily = !machineHas68030(g_s.machine->machineType());
+    in.cpuHz = neost::pacing::cpuHz();
+    return neost::lr::stAspect(in, neost::lr::g_player.aspect);
 }
 
 retro_game_geometry geometryFor(const Rect& r) {
@@ -883,12 +943,13 @@ void presentVideo(bool shown) {
     const int64_t settledFc = g_s.av.announced().frameCycles;
     if (g_s.timingGrace == 0 && settledFc > 0 && settledFc != g_s.announcedFc) {
         retro_system_av_info info{};
+        g_s.announcedFc = settledFc;           // avant fillAvInfo : l'aspect télé suit la cadence
         fillAvInfo(&info, r);
         info.timing.fps = neost::pacing::cpuHz() / double(settledFc);
         g_s.aspect = info.geometry.aspect_ratio;
-        g_s.announcedFc = settledFc;
         g_env(RETRO_ENVIRONMENT_SET_SYSTEM_AV_INFO, &info);
-    } else if (change & neost::pacing::AvTracker::Geometry) {
+    } else if ((change & neost::pacing::AvTracker::Geometry) || g_aspectDirty) {
+        g_aspectDirty = false;
         retro_game_geometry g = geometryFor(r);
         g_s.aspect = g.aspect_ratio;
         g_env(RETRO_ENVIRONMENT_SET_GEOMETRY, &g);
@@ -913,9 +974,11 @@ void presentAudio(bool heard) {
     // (docs/LIBRETRO.md : AudioPacer avec coussin et file à 0).
     const int n = g_s.pacer.samplesForFrame(fc, kSampleRate, 0, 0);
     if (n <= 0) { drainAudio(); return; }
+    const auto& po = neost::lr::g_player;   // volumes du mixeur (options « Sound »)
     float* st = neost::mixEmulatedFrame(m.psg, &m.dmasnd, machineHasDmaSound(m.bus.machine),
-                                        uint32_t(n), kSampleRate, fc, g_s.mix);
+                                        uint32_t(n), kSampleRate, fc, g_s.mix, po.ymGain, po.dmaGain);
     if (!st || !heard) return;
+    neost::lr::applyStereoSeparation(st, n, po.stereo);
     if (g_opt.driveSound && g_s.drive.loaded()) g_s.drive.mix(st, n, g_opt.driveVolume);
     g_s.pcm.resize(std::size_t(n) * 2);
     for (std::size_t i = 0; i < g_s.pcm.size(); ++i) {
@@ -1159,8 +1222,8 @@ bool checkMissingHardware() {
     char where[96];
     std::snprintf(where, sizeof where, "%s at $%06X", miss.chip, unsigned(addr));
     if (!autoMachine) {
-        notify(std::string("The program needs the ") + where + ". Set Machine to " + machineLabel(want),
-               10000, RETRO_LOG_WARN);
+        notify(neost::lr::L("The program needs the ", "Le programme a besoin de : ") + where +
+               neost::lr::L(". Set Machine to ", ". Réglez Machine sur ") + machineLabel(want), 10000, RETRO_LOG_WARN);
         g_s.restarts = 2;           // dit une fois
         return false;
     }
@@ -1172,7 +1235,8 @@ bool checkMissingHardware() {
     ++g_s.restarts;
     const std::string content = g_s.content;
     if (!loadContent(content.empty() ? nullptr : content.c_str())) { g_s.machine.reset(); return false; }
-    notify(std::string("This program needs the ") + miss.chip + ": restarted as " + machineLabel(want), 6000);
+    notify(neost::lr::L("This program needs the ", "Ce programme a besoin de : ") + miss.chip +
+           neost::lr::L(": restarted as ", " — redémarré en ") + machineLabel(want), 6000);
     publishMemoryMap();
     return true;
 }
@@ -1203,7 +1267,9 @@ bool checkMissingMemory() {
     g_s.crashRecord.clear();
     const std::string content = g_s.content;
     if (!loadContent(content.empty() ? nullptr : content.c_str())) { g_s.machine.reset(); return false; }
-    notify("This program needs more memory: restarted with " + std::to_string(g_s.ramForced >> 20) + " MB", 6000);
+    notify(neost::lr::L("This program needs more memory: restarted with ",
+                        "Ce programme a besoin de plus de mémoire : redémarré avec ") +
+           std::to_string(g_s.ramForced >> 20) + neost::lr::L(" MB", " Mo"), 6000);
     publishMemoryMap();
     return true;
 }
@@ -1385,7 +1451,7 @@ void insertNextDisk() {
     diskSetEject(true);
     g_s.diskIndex = next;
     if (diskSetEject(false))
-        notify("Drive A: " + diskLabel(next) + " (" + std::to_string(next + 1) + "/" +
+        notify(neost::lr::L("Drive A: ", "Lecteur A : ") + diskLabel(next) + " (" + std::to_string(next + 1) + "/" +
                std::to_string(g_s.playlist.size()) + ")");
 }
 
@@ -1541,6 +1607,14 @@ bool loadContent(const char* path) {
     // Règle 1 : quartz process-global AVANT la construction, puis horloges de session.
     neost::pacing::Quartz quartz = neost::pacing::Quartz::Pal;
     if (!Machine::resolveQuartz("auto", machine, tos, quartz)) quartz = neost::pacing::Quartz::Pal;
+    // Norme vidéo imposée (option « Video standard ») : la machine entière change de
+    // région — quartz de Machine::resolveQuartz pour cette région, et bit PAL de l'en-tête
+    // du TOS posé dans la ROM chargée (plus bas). ST, STE et Mega seulement.
+    using VStd = neost::lr::PlayerOptions::VideoStd;
+    g_videoStd = machineHas68030(machine) ? VStd::Auto : neost::lr::g_player.videoStd;
+    if (g_videoStd == VStd::Pal) quartz = neost::pacing::Quartz::Pal;
+    else if (g_videoStd == VStd::Ntsc)
+        quartz = machineIsSte(machine) ? neost::pacing::Quartz::Q32216 : neost::pacing::Quartz::Q32042;
     neost::pacing::setQuartzGlobal(quartz);
     g_s.machine = std::make_unique<Machine>(parseRam(optionValue("neost_ram", "auto")), CpuCore::Moira, machine);
     Machine& m = *g_s.machine;
@@ -1550,6 +1624,15 @@ bool loadContent(const char* path) {
         notify("Cannot load TOS " + fs::path(tos).filename().string(), 6000, RETRO_LOG_ERROR);
         g_s.machine.reset();
         return false;
+    }
+    // [C] En-tête du TOS, mot os_conf à $1C : bit 0 = PAL. Mesuré dans NeoST le
+    // 2026-12-02 : TOS 1.02 FR, 1.04 US et UK, 2.06 UK et EmuTOS 192 US établissent 50 Hz
+    // ou 60 Hz selon ce seul bit, sans autre contrôle de la ROM. La ROM ainsi modifiée
+    // entre dans l'empreinte des états (Machine::saveState) : un état ne se recharge que
+    // sous la norme où il a été pris.
+    if (g_videoStd != VStd::Auto && m.bus.rom.size() > 0x1D) {
+        if (g_videoStd == VStd::Pal) m.bus.rom[0x1D] |= 0x01;
+        else m.bus.rom[0x1D] &= uint8_t(~0x01);
     }
     if (machine == MachineType::Tt) {
         const auto fast = optionValue("neost_tt_ram", "0");
@@ -1562,6 +1645,8 @@ bool loadContent(const char* path) {
     // netplay), rendues à la copie privée quand la Machine est détruite (fin du contenu,
     // redémarrage sur une autre machine). Cf. Acsi::setWriteOverlay.
     m.fdc.setAcsiWriteOverlay(true);
+    m.fdc.setForceWriteProtect(neost::lr::g_player.writeProtect);
+    m.fdc.setDriveEnabled(1, neost::lr::g_player.driveB != neost::lr::PlayerOptions::DriveB::Off);
     // MIDI : la sortie, toujours branchée quand RetroArch a l'interface (sans périphérique
     // choisi, les octets se perdent, comme une prise MIDI OUT libre) ; l'entrée, sur option,
     // à la cadence d'un câble 31 250 bauds (MidiAcia::setRxSource).
@@ -1612,8 +1697,11 @@ bool loadContent(const char* path) {
         const std::string copy = privateCopy(content, true);
         const auto& path = copy.empty() ? content : copy;
         const bool scsi = machine == MachineType::Tt && ext != ".acsi";
-        if (scsi) m.bus.ttScsi.setWriteOverlay(true, !copy.empty());
-        else m.fdc.setAcsiWriteOverlay(true, !copy.empty());
+        // Écritures jetées (option « Disk writes ») : le calque reste en mémoire, la copie
+        // privée ne le reçoit pas à la fin.
+        const bool keep = !copy.empty() && !neost::lr::g_player.discardWrites;
+        if (scsi) m.bus.ttScsi.setWriteOverlay(true, keep);
+        else m.fdc.setAcsiWriteOverlay(true, keep);
         if (!(scsi ? m.bus.ttScsi.mount(path) : m.fdc.mountAcsi(path, 0))) {
             notify("Cannot mount the hard disk image", 5000, RETRO_LOG_ERROR);
             return false;
@@ -1635,8 +1723,10 @@ bool loadContent(const char* path) {
         if (!mountDisk(g_s.playlist[i])) return false;
         g_s.ejected = false;
         what = "A: " + diskLabel(i);
+        const std::string b = setupDriveB(i);
         if (g_s.playlist.size() > 1)
             what += " (" + std::to_string(i + 1) + "/" + std::to_string(g_s.playlist.size()) + ", R3: next)";
+        if (!b.empty()) what += " · B: " + b;
         // Disquette qui ne s'amorce pas mais porte UN programme de jeu : le lancer depuis
         // le bureau, comme un double-clic (io/FloppyCatalog). TOS ≥ 1.04 ou EmuTOS.
         if (optionValue("neost_autorun", "enabled") != "disabled") {
@@ -1763,7 +1853,8 @@ bool checkBootFailed() {
     logf(RETRO_LOG_INFO, "the disk left the machine at the desktop with %s: retrying with %s\n", before.c_str(),
          tosLabel(g_s.tosOverride, g_s.machine->machineType()).c_str());
     if (!loadContent(content.empty() ? nullptr : content.c_str())) { g_s.machine.reset(); return false; }
-    notify("The disk did not start with " + before + ": restarted with " + tosLabel(g_s.tosPath, g_s.machine->machineType()), 6000);
+    notify(neost::lr::L("The disk did not start with ", "La disquette n'a pas démarré avec ") + before +
+           neost::lr::L(": restarted with ", " : redémarré avec ") + tosLabel(g_s.tosPath, g_s.machine->machineType()), 6000);
     publishMemoryMap();
     return true;
 }
@@ -1776,6 +1867,56 @@ bool loadContentOrDrop(const char* path) {
     g_s.machine.reset();
     g_s.playlist.clear();
     return false;
+}
+
+// =============================================================================
+//  Triches, démarrage accéléré, témoins (lot « joueur »)
+// =============================================================================
+neost::lr::Cheats g_cheats;
+
+std::vector<neost::lr::CheatBank> cheatBanks() {
+    std::vector<neost::lr::CheatBank> banks;
+    if (!g_s.machine) return banks;
+    Bus& bus = g_s.machine->bus;
+    banks.push_back({bus.ram.data(), bus.ram.size(), 0});
+    if (!bus.ttRam.empty()) banks.push_back({bus.ttRam.data(), bus.ttRam.size(), uint32_t(Bus::kTtRamBase)});
+    return banks;
+}
+
+// Avant CHAQUE trame émulée, montrée ou non (anticipation, chargement accéléré) : le
+// résultat ne dépend que de la liste des triches et de l'état émulé.
+void applyCheats(Machine&) {
+    if (g_cheats.activeCount()) g_cheats.apply(cheatBanks());
+}
+
+// Le TOS n'a pas encore vu ses lecteurs : variable système _nflops ($4A6) encore nulle
+// (RAM effacée à la mise sous tension) et 68000 dans la ROM.
+// [C] Variables système du TOS : _nflops, mot à $4A6, nombre de lecteurs de disquette,
+//     posé par l'initialisation des lecteurs (ST/STE/Mega, TOS 1.0x à 2.06 et EmuTOS qui
+//     tient les mêmes adresses). Mesuré dans NeoST le 2026-12-02 : premier moteur à la
+//     trame 233 sous TOS 2.06 UK en STE 1 Mo (312 à 4 Mo), 36 sous TOS 1.04, 19 sous
+//     EmuTOS. Ne lit que l'état émulé : rejoué à l'identique (anticipation, netplay).
+bool bootPhase(Machine& m) {
+    if (m.cpu.halted() || m.bus.ram.size() < 0x4A8) return false;
+    if (m.bus.ram[0x4A6] | m.bus.ram[0x4A7]) return false;
+    const uint32_t pc = m.cpu.pc() & 0xFFFFFFu;
+    // Pas de Machine::desktopMousePosition ici : son cache (desktopLineA_) n'est pas dans
+    // l'état, et sa réponse dépendait de l'histoire de la session (relevé le 2026-12-02 :
+    // deux reprises du même état divergeaient). _nflops suffit : le bureau vient après.
+    return pc >= m.bus.romBase && pc < m.bus.romBase + m.bus.rom.size();
+}
+
+// Témoins des lecteurs (GET_LED_INTERFACE) : 0 = A, 1 = B, allumé quand le moteur tourne
+// et que le lecteur est sélectionné (port A du PSG, bits 1 et 2, actifs bas).
+// [E] Sur le fer, la diode du lecteur suit sa sélection : affirmé sans schéma relu.
+void updateDriveLeds(Machine& m) {
+    if (!g_led) return;
+    const uint8_t pa = m.psg.regs_[14];
+    const bool motor = m.fdc.motorOn();
+    const bool a = motor && !(pa & 0x02) && m.fdc.inserted(0);
+    const bool b = motor && (pa & 0x02) && !(pa & 0x04) && m.fdc.inserted(1);
+    if (a != g_s.ledOn) { g_led(0, a ? 1 : 0); g_s.ledOn = a; }
+    if (b != g_s.ledBOn) { g_led(1, b ? 1 : 0); g_s.ledBOn = b; }
 }
 
 }  // namespace
@@ -1796,6 +1937,7 @@ RETRO_API void retro_set_environment(retro_environment_t cb) {
     buildOptions(1);
     unsigned lang = RETRO_LANGUAGE_ENGLISH;
     cb(RETRO_ENVIRONMENT_GET_LANGUAGE, &lang);
+    neost::lr::setFrench(lang == RETRO_LANGUAGE_FRENCH);     // messages à l'écran
     unsigned ver = 0;
     static retro_core_options_v2 us, local;
     us.categories = g_categories[0];
@@ -1906,9 +2048,10 @@ RETRO_API void retro_get_system_av_info(retro_system_av_info* info) {
     int64_t fc = g_s.machine->frameCycles();
     neost::TosInfo t;
     if (!machineHas68030(g_s.machine->machineType()) && g_s.machine->mfp.colorMonitor() && neost::readTosInfo(g_s.tosPath, t))
-        fc = t.ntsc ? int64_t(263) * 508 : int64_t(313) * 512;
+        fc = effectiveNtsc(t) ? int64_t(263) * 508 : int64_t(313) * 512;
     info->timing.fps = neost::pacing::cpuHz() / double(fc);
     g_s.announcedFc = fc;
+    info->geometry = geometryFor(r);           // aspect « téléviseur » : celui de la cadence annoncée
     g_s.aspect = info->geometry.aspect_ratio;
     g_s.av.onFrame(r.w, r.h, g_s.machine->frameCycles());   // amorce : déjà annoncé
 }
@@ -1950,6 +2093,9 @@ RETRO_API bool retro_load_game(const retro_game_info* game) {
 RETRO_API bool retro_load_game_special(unsigned, const retro_game_info*, size_t) { return false; }
 
 RETRO_API void retro_unload_game(void) {
+    if (g_led) { g_led(0, 0); g_led(1, 0); }   // témoins éteints avec le contenu
+    g_s.ledOn = false;
+    g_s.ledBOn = false;
     g_s.machine.reset();
     g_s.machineForced = false;
     g_s.ramForced = 0;
@@ -1971,7 +2117,17 @@ RETRO_API void retro_run(void) {
     applyInput();
     // Règle 2 : une fois les entrées posées, l'IPL une fois, puis la trame.
     m.cpu.updateIpl();
+    applyCheats(m);
     m.runFrame();
+    // Démarrage accéléré : même principe que le chargement accéléré ci-dessous, tant que le
+    // TOS n'a pas encore vu ses lecteurs (bootPhase, lu dans l'état émulé seul).
+    if (neost::lr::g_player.fastBoot && !g_s.inputHeld) {
+        for (int i = 1; i < kFastFloppyFrames && bootPhase(m); ++i) {
+            drainAudio();
+            applyCheats(m);
+            m.runFrame();
+        }
+    }
     // Disquette en cours de lecture : des trames de plus, son drainé, image de la dernière
     // seule. Le nombre de trames dépend de l'état émulé et des entrées, donc se rejoue à
     // l'identique (anticipation, jeu en réseau).
@@ -1982,6 +2138,7 @@ RETRO_API void retro_run(void) {
     if (g_opt.fastFloppy && !g_s.inputHeld) {
         for (int i = 1; i < kFastFloppyFrames && m.fdc.floppyCommandActive(); ++i) {
             drainAudio();
+            applyCheats(m);
             m.runFrame();
         }
     }
@@ -2008,8 +2165,7 @@ RETRO_API void retro_run(void) {
     presentMidi(heard);
     presentVideo(shown);
     presentAudio(heard);
-    const bool led = g_s.machine->fdc.motorOn();
-    if (g_led && led != g_s.ledOn) { g_led(0, led ? 1 : 0); g_s.ledOn = led; }
+    updateDriveLeds(*g_s.machine);
 }
 
 // --- États (règle 3) -----------------------------------------------------------------
@@ -2125,8 +2281,17 @@ RETRO_API bool retro_unserialize(const void* data, size_t size) {
     return true;
 }
 
-RETRO_API void retro_cheat_reset(void) {}
-RETRO_API void retro_cheat_set(unsigned, bool, const char*) {}
+RETRO_API void retro_cheat_reset(void) { g_cheats.reset(); }
+
+RETRO_API void retro_cheat_set(unsigned index, bool enabled, const char* code) {
+    std::string err;
+    const std::string text = code ? code : "";
+    if (g_cheats.set(index, enabled, text, cheatBanks(), err)) {
+        if (enabled) logf(RETRO_LOG_INFO, "cheat %u on: %s\n", index, text.c_str());
+        return;
+    }
+    notify(neost::lr::L("Cheat refused: ", "Triche refusée : ") + err, 5000, RETRO_LOG_WARN);
+}
 
 RETRO_API void* retro_get_memory_data(unsigned id) {
     if (!g_s.machine || id != RETRO_MEMORY_SYSTEM_RAM) return nullptr;
