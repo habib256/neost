@@ -12,6 +12,7 @@
 //  Trois chemins, même résultat (gardé par neost-selftest) :
 //    · crc32()          — le meilleur disponible : instruction CRC32 d'ARMv8 quand le
 //                         compilateur l'annonce (__ARM_FEATURE_CRC32 : Apple Silicon),
+//                         en trois flux recollés au-delà de 48 Ko (3 fois plus vite),
 //                         sinon le découpage par 8 octets ;
 //    · crc32Sliced()    — découpage par 8 octets (« slicing-by-8 »), portable ;
 //    · crc32Bytewise()  — la table octet par octet d'origine : la RÉFÉRENCE.

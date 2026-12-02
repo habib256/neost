@@ -265,14 +265,17 @@ static void testCrc32Paths() {
     checkHex("crc32(\"123456789\") octet par octet", neost::crc32Bytewise(check, 9), 0xCBF43926u);
     checkHex("crc32(\"123456789\")", neost::crc32(check, 9), 0xCBF43926u);
     checkHex("crc32 de 0 octet", neost::crc32(check, 0), 0u);
-    std::vector<uint8_t> buf(4096 + 16);
+    // Jusqu'à 200 Ko : au-delà de 48 Ko, crc32() matériel entrelace trois flux.
+    std::vector<uint8_t> buf(200000 + 16);
     uint32_t x = 0x12345678u;
     for (auto& b : buf) { x = x * 1664525u + 1013904223u; b = uint8_t(x >> 24); }
     int bad = 0;
     for (std::size_t off = 0; off < 8; ++off)
         for (std::size_t n : {std::size_t(0), std::size_t(1), std::size_t(7), std::size_t(8),
                               std::size_t(9), std::size_t(63), std::size_t(64), std::size_t(65),
-                              std::size_t(1000), std::size_t(4096)}) {
+                              std::size_t(1000), std::size_t(4096), std::size_t(49151),
+                              std::size_t(49152), std::size_t(49153), std::size_t(65543),
+                              std::size_t(131077), std::size_t(200000)}) {
             const uint32_t ref = neost::crc32Bytewise(buf.data() + off, n);
             if (neost::crc32Sliced(buf.data() + off, n) != ref) ++bad;
             if (neost::crc32(buf.data() + off, n) != ref) ++bad;

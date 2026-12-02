@@ -481,6 +481,34 @@ public:
         ikbd.setJoystick(joy0, joy1);
         bus.setStePadInput(joy0, joy1);
     }
+    // Manettes complètes (Jagpad) sur les DB15 du STE, indépendamment des DB9 de l'IKBD :
+    // `padA` = port A (« joystick 1 »), `padB` = port B ; directions et feu en bits stjoy::,
+    // autres boutons en StePads::JAG_*. Branche les DB15 (bus.stePadsWired) tant que
+    // `wired` ; à appeler APRÈS setJoysticks, qui recopierait sinon les DB9 dans les pads.
+    void setStePads(bool wired, uint8_t padA, uint8_t padB, uint32_t btnA, uint32_t btnB) {
+        bus.stePadsWired = wired;
+        bus.setStePadInput(padB, padA);
+        bus.setStePadButtons(btnA, btnB);
+    }
+    // Adaptateur joystick du port parallèle (« 4 joueurs », Gauntlet II) : deux joysticks
+    // ST de plus, lus par le 68000 sur le port B du YM2149 et deux lignes de contrôle.
+    // `joyA` (joueur 3) : directions sur les bits 4-7 du port B, feu sur BUSY (GPIP0) ;
+    // `joyB` (joueur 4) : directions sur les bits 0-3, feu sur STROBE (port A, bit 5).
+    // [D] Hatari src/psg.c PSG_Get_DataRegister et src/mfp.c MFP_GPIP_Update_Lines
+    //     @ 36a8acf0 (JOYID_PARPORT1/2) ; doc/manual.html @ 36a8acf0 cite « Gauntlet 2 ».
+    // [F] Câblage de l'adaptateur non relevé sur un schéma ni un objet réel. Tranché par :
+    //     le schéma de l'adaptateur vendu avec Gauntlet II ou Leatherneck.
+    // ENTRÉE posée par le frontend à chaque trame, hors save-state (pas de format changé).
+    void setParallelJoysticks(bool attached, uint8_t joyA, uint8_t joyB) {
+        parJoy_[0] = joyA;
+        parJoy_[1] = joyB;
+        if (attached != parJoyAttached_) { parJoyAttached_ = attached; installGpipHook(); }
+    }
+    bool parallelJoysticksAttached() const { return parJoyAttached_; }
+    // Recouvrement des lectures du YM2149 (R14, R15) par l'adaptateur parallèle.
+    void parallelPortRead(uint8_t reg, uint8_t& v) const;
+    bool    parJoyAttached_ = false;
+    uint8_t parJoy_[2] = {0, 0};
     void mouseEvent(int dx, int dy, bool left, bool right);
     uint8_t keyRoute_[128] = {};           // destination du MAKE, pour router aussi son BREAK
 
@@ -507,10 +535,22 @@ public:
             // RI (GPIP6), DCD (Jeanne d'Arc — repos ACTIF, cf. Mfp::reset).
             mfp.setMonitorButton(false); mfp.setRs232Ri(false); mfp.setRs232Dcd(true);
         }
-        if (ports.hasSerial())
-            mfp.setGpipReadHook([this](uint8_t& v) { ports.gpipRead(v, sched.now()); });
-        else
-            mfp.setGpipReadHook(nullptr);
+        installGpipHook();
+    }
+    // Crochet de lecture du GPIP : clé série (PortDevices) et/ou feu du joueur 3 de
+    // l'adaptateur parallèle (BUSY, GPIP0). Aucun crochet quand rien n'est branché.
+    void installGpipHook() {
+        if (!ports.hasSerial() && !parJoyAttached_) { mfp.setGpipReadHook(nullptr); return; }
+        mfp.setGpipReadHook([this](uint8_t& v) {
+            if (ports.hasSerial()) ports.gpipRead(v, sched.now());
+            // [D] Hatari src/mfp.c MFP_GPIP_Update_Lines @ 36a8acf0 : BUSY relâché à 1,
+            //     tiré à 0 par le feu du joystick de l'adaptateur. Ligne en entrée seulement.
+            // [F] Lu seulement : pas de front sur le canal GPIP0 (le jeu sonde-t-il ou
+            //     arme-t-il l'interruption ?). Tranché par : le code de Gauntlet II.
+            if (parJoyAttached_ && !(mfp.ddr & 0x01)) {
+                if (parJoy_[0] & 0x80) v &= uint8_t(~0x01); else v |= 0x01;
+            }
+        });
     }
     // Bouton du Multiface / Ultimate Ripper (sans effet si aucun n'est branché).
     void pressPortButton() { ports.pressButton(mfp); cpu.updateIpl(); }
@@ -540,10 +580,12 @@ private:
     int  lastRunFrames_ = 0;  // cf. lastRunFrames() (hors état)
     void serializeState(StateArchive& ar, bool hostFiles = true);
     bool loadStateBody_(const uint8_t* data, std::size_t n);   // en-tête déjà validé
+    // saveState à la suite de `out` (offsets de l'état comptés depuis sa taille d'entrée) :
+    // saveStateWithMedia y écrit l'état intérieur en place, sans le recopier.
+    bool appendState_(std::vector<uint8_t>& out);
     std::size_t cpuSectionBegin_ = 0, cpuSectionEnd_ = 0;  // relevés au dernier save (archHash)
     std::size_t lastStateBytes_ = 0;      // taille du dernier saveState (réserve du suivant, hors état)
     std::vector<uint8_t> loadBackup_;     // filet de loadState, capacité réutilisée (hors état)
-    std::vector<uint8_t> mediaScratch_;   // état intérieur de saveStateWithMedia (hors état)
     mutable uint32_t desktopLineA_ = 0; // cache hôte dérivé, validé avant chaque utilisation
     // Handlers des événements datés vidéo (positions au cycle dans la ligne).
     // Les Timers A/C/D (mode délai) sont datés par le MFP lui-même.

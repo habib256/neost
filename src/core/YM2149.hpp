@@ -63,6 +63,12 @@ public:
                 // registre adressé, sans parler des bits « Not used » ni d'un latch. Tranché par : relire
                 // $FF8800 sur un vrai ST après avoir écrit $FF dans R1.
                 if (selected_ < 16 && regReadData_ != regs_[selected_]) NEOST_F("ym.read_latch_unmasked");
+                if ((selected_ == 14 || selected_ == 15) && portReadHook_) {
+                    // Lignes d'E/S tirées de l'extérieur (adaptateur joystick parallèle).
+                    uint8_t v = regReadData_;
+                    portReadHook_(selected_, v);
+                    return v;
+                }
                 return (selected_ < 16) ? regReadData_ : uint8_t(0xFF);
             default:       // $FF8802 : relecture du registre (⚠ déviation diagnostic NeoST, cf. en tête de read8)
                 return (selected_ < 16) ? regs_[selected_] : uint8_t(0xFF);
@@ -135,6 +141,9 @@ public:
     // un connecteur de bouclage (cf. Machine).
     void setPortASink(std::function<void(uint8_t)> s) { portAsink_ = std::move(s); }
     void setPortBSink(std::function<void(uint8_t)> s) { portBsink_ = std::move(s); }
+    // Lecture de R14/R15 par $FF8800 : un appareil branché sur les ports peut y imposer
+    // ses lignes (cf. Machine::parallelPortRead). Sans effet tant qu'il n'y touche pas.
+    void setPortReadHook(std::function<void(uint8_t, uint8_t&)> h) { portReadHook_ = std::move(h); }
     // Lignes du port A vues d'un appareil EXTERNE (modem sur la prise RS-232) : chaque
     // écriture de R14, et $FF au reset — lignes au repos, cf. reset(). Distinct de
     // portAsink_, que le reset ne notifie pas (lecteur, bouclage, adaptateurs : inchangés).
@@ -417,6 +426,7 @@ private:
 
     std::function<void(uint8_t)> portAsink_;  // abonné aux écritures du port A (R14)
     std::function<void(uint8_t)> portBsink_;  // abonné aux écritures du port B (R15)
+    std::function<void(uint8_t, uint8_t&)> portReadHook_;  // lecture R14/R15 (adaptateur parallèle)
     std::function<void(uint8_t)> portALineSink_; // appareil externe : écritures R14 + reset
     std::function<void(uint8_t)> printerSink_; // abonné « imprimante » (octet sur front strobe)
 
