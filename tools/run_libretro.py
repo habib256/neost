@@ -410,7 +410,7 @@ def state_diff(a, b):
 
 def case_state_audio_phase(module, work):
     """La fraction d'échantillon au moment de la sauvegarde survit au retour arrière."""
-    c, media = core(module, work, {"neost_fast_floppy": "disabled"})
+    c, media = core(module, work, {"neost_fast_floppy": "disabled", "neost_fast_boot": "disabled"})
     assert c.load(media / "diskA.st")
     c.run(2)
     state = c.save_state()
@@ -852,7 +852,8 @@ def case_touch_pointer(module, work):
 
 def case_touch_mouse_handoff(module, work):
     """La souris relative reste disponible avant GEM et reprend le bouton au changement d'option."""
-    c, media = core(module, work, {"neost_pointer": "enabled", "neost_fast_floppy": "disabled"})
+    c, media = core(module, work, {"neost_pointer": "enabled", "neost_fast_floppy": "disabled",
+                                   "neost_fast_boot": "disabled"})
     assert c.load(media / "diskA.st")
     c.run(2)
     initial = c.save_state()
@@ -1478,6 +1479,224 @@ def case_input_devices(module, work):
     assert [f for _, f in c.fastforward] == [True, False], c.fastforward
     return "mouse device moves no joystick; joystick back; held turbo toggles fast-forward"
 # --- fin du lot B ---------------------------------------------------------------------
+
+
+# --- Lot C : options du joueur, triches, lecteurs ---------------------------------------
+def _cheat(c, index, enabled, code):
+    import ctypes as C
+    c.lib.retro_cheat_set.argtypes = [C.c_uint, C.c_bool, C.c_char_p]
+    c.lib.retro_cheat_set(index, enabled, code.encode())
+
+
+def _be32(raw, at):
+    return int.from_bytes(raw[at:at + 4], "big")
+
+
+def case_cheats(module, work):
+    """Triches : écrites avant chaque trame émulée, conditionnelles, refusées si illisibles
+    ou hors RAM, rejouées à l'identique après une reprise d'état, retirées par reset."""
+    c, _ = core(module, work)
+    assert c.load(None)
+    c.run(300)
+    assert _be32(c.ram(), 0x466) > 250, "_frclock not running"
+    _cheat(c, 0, True, "$000466:00000000")          # _frclock remis à zéro avant chaque trame
+    _cheat(c, 1, True, "000600:1234+000602=5A")
+    cur = c.ram()[0x700]
+    _cheat(c, 2, True, f"000700?{cur:02X}:{(cur ^ 0xA5):02X}")
+    c.run(5)
+    ram = c.ram()
+    assert _be32(ram, 0x466) <= 2, f"_frclock {_be32(ram, 0x466)} despite the cheat"
+    assert ram[0x600:0x603] == b"\x12\x34\x5A", ram[0x600:0x603].hex()
+    assert ram[0x700] == cur ^ 0xA5, (ram[0x700], cur)
+    n = len(c.messages)
+    _cheat(c, 3, True, "zz:1")
+    _cheat(c, 4, True, "F00000:01")                 # au-delà de la ST-RAM
+    refused = [m for m in c.messages[n:] if "Cheat refused" in m]
+    assert len(refused) == 2, c.messages[n:]
+    state = c.save_state()
+    c.run(5)
+    after = c.save_state()
+    assert c.load_state(state)
+    c.run(5)
+    assert c.save_state() == after, "cheat replay differs after a state load"
+    c.lib.retro_cheat_reset()
+    c.run(50)
+    assert _be32(c.ram(), 0x466) > 40, "_frclock still held after retro_cheat_reset"
+    return f"byte/word/long and conditional codes held, 2 refused ({refused[0]}), replayed, reset"
+
+
+def case_french_messages(module, work):
+    """RetroArch en français : les messages à l'écran du cœur passent en français."""
+    c, _ = core(module, work, language=2)        # RETRO_LANGUAGE_FRENCH
+    assert c.load(None)
+    c.run(5)
+    _cheat(c, 0, True, "zz")
+    assert any("Triche refusée" in m for m in c.messages), c.messages
+    return c.messages[-1]
+
+
+def case_osd_errors_only(module, work):
+    """Option « On-screen messages » sur Erreurs : le résumé du démarrage ne s'affiche
+    plus, un avertissement si."""
+    c, _ = core(module, work, {"neost_osd": "errors"})
+    assert c.load(None)
+    c.run(5)
+    assert not c.messages, c.messages
+    _cheat(c, 0, True, "zz")
+    assert len(c.messages) == 1 and "Cheat refused" in c.messages[0], c.messages
+    return "start-up summary hidden, warning shown"
+
+
+def case_video_standard(module, work):
+    """Norme vidéo imposée : un TOS US en PAL tourne à 50 Hz (quartz PAL), un TOS européen
+    en NTSC à 60 Hz (quartz NTSC) ; la cadence annoncée tient (aucune réannonce)."""
+    out = []
+    for tos, std, fps, hz in (("etos192us.img", "pal", 50.0527, "50 Hz"),
+                              ("etos192fr.img", "ntsc", 59.9578, "60 Hz")):
+        c, _ = core(module, work / std, {"neost_tos": tos, "neost_video_standard": std})
+        assert c.load(None)
+        assert abs(c.av[3] - fps) < 0.01, (std, c.av[3])
+        c.run(300)
+        assert not c.av_infos, f"{std}: timing re-announced {c.av_infos}"
+        assert hz in c.messages[0], c.messages
+        assert c.lit_fraction() > 0.5, f"{std}: desktop not drawn"
+        out.append(f"{tos} {std} {c.av[3]} Hz")
+        c.close()
+    return ", ".join(out)
+
+
+def case_aspect_tv(module, work):
+    """Rapport d'aspect « Téléviseur » : 320 x 200 plus large à 50 Hz qu'à 60 Hz ;
+    retour au moniteur (1,6) à chaud, par SET_GEOMETRY."""
+    c, _ = core(module, work, {"neost_aspect": "tv"})
+    assert c.load(None)
+    pal = c.av[2]
+    assert 1.40 < pal < 1.55, pal
+    c.run(300)
+    c.set_option("neost_aspect", "monitor")
+    c.run(5)
+    assert c.geometries and abs(c.geometries[-1][2] - 1.6) < 1e-3, c.geometries
+    c.close()
+    c.set_option("neost_aspect", "tv")
+    c.set_option("neost_tos", "etos192us.img")
+    assert c.load(None)
+    ntsc = c.av[2]
+    assert 1.15 < ntsc < 1.30 and ntsc < pal, (pal, ntsc)
+    return f"TV 50 Hz {pal}, TV 60 Hz {ntsc}, monitor 1.6 live"
+
+
+def _nflops_after_boot(c, path, frames=600):
+    assert c.load(path), c.messages
+    c.run(frames)
+    return int.from_bytes(c.ram()[0x4A6:0x4A8], "big")
+
+
+def case_drive_b(module, work):
+    """Lecteur B : la deuxième disquette d'une liste y entre (« B: » au démarrage), et
+    le TOS compte deux lecteurs ; débranché, il n'en compte qu'un."""
+    c, media = core(module, work, {"neost_drive_b": "next"})
+    n = _nflops_after_boot(c, media / "two.m3u")
+    first = c.messages[0]
+    assert "B: Public domain" in first, c.messages
+    assert n == 2, f"_nflops {n} with drive B"
+    c.close()
+    c.set_option("neost_drive_b", "off")
+    n_off = _nflops_after_boot(c, media / "diskA.st")
+    assert n_off == 1, f"_nflops {n_off} with drive B disconnected"
+    return f"{first} | _nflops 2, then 1 disconnected"
+
+
+def _flopwr_prg(pattern):
+    """Super, puis Flopwr (XBIOS 9) du dernier secteur (piste 79, face 1, secteur 9) de A:,
+    d0 rangé à $600 et « DONE » à $604."""
+    head = SUPER + [0x3F3C, 0x0001, 0x3F3C, 0x0001, 0x3F3C, 79, 0x3F3C, 9, 0x3F3C, 0x0000, 0x42A7, 0x487A]
+    tail = [0x3F3C, 0x0009, 0x4E4E, 0x4FEF, 0x0014, 0x21C0, 0x0600, 0x21FC, 0x444F, 0x4E45, 0x0604] + LOOP
+    ext = len(head) * 2                             # position du déplacement de pea d16(pc)
+    data = (len(head) + 1 + len(tail)) * 2
+    words = head + [data - ext] + tail
+    words += [int.from_bytes(pattern[i:i + 2], "big") for i in range(0, 512, 2)]
+    return words
+
+
+def case_floppy_write_options(module, work):
+    """Languette de protection et écritures jetées : Flopwr réussit et atteint la copie
+    privée par défaut ; protégée, il rend -13 (EWRPRO) ; jetées, il réussit mais la copie
+    reste intacte à la fermeture. L'original n'est jamais écrit."""
+    c, media = core(module, work)
+    pattern = (b"NeoST-lot-C-" * 50)[:512]
+    prg = media / "WRITE.PRG"
+    write_prg(prg, _flopwr_prg(pattern))
+    last = 1439 * 512
+    out = []
+    for name, opts, want_d0, want_copy in (("Saved", {}, 0, True),
+                                          ("Protected", {"neost_write_protect": "enabled"}, 0xFFFFFFF3, False),
+                                          ("Discarded", {"neost_floppy_writes": "discard"}, 0, False)):
+        disk = media / f"{name}.st"
+        write_floppy(disk, {"WRITE.PRG": prg.read_bytes()})
+        original = disk.read_bytes()
+        c.set_option("neost_write_protect", "disabled")
+        c.set_option("neost_floppy_writes", "save")
+        for k, v in opts.items():
+            c.set_option(k, v)
+        assert c.load(disk), c.messages
+        for _ in range(60):
+            c.run(50)
+            if c.ram()[0x604:0x608] == b"DONE":
+                break
+        ram = c.ram()
+        assert ram[0x604:0x608] == b"DONE", f"{name}: program did not finish"
+        d0 = _be32(ram, 0x600)
+        c.close()
+        copy, = (work / "saves" / "neost" / "disks").glob(f"img-*/{name}.st")
+        written = copy.read_bytes()[last:last + 512] == pattern
+        assert d0 == want_d0, f"{name}: Flopwr returned {d0:#x}"
+        assert written == want_copy, f"{name}: private copy written={written}"
+        assert disk.read_bytes() == original, f"{name}: original written"
+        out.append(f"{name} d0={d0 - (1 << 32) if d0 >> 31 else d0} copy {'written' if written else 'intact'}")
+    return ", ".join(out)
+
+
+def case_fast_boot(module, work):
+    """Démarrage accéléré : le TOS atteint ses lecteurs en moins de trames de l'hôte, et
+    une reprise d'état pendant l'accélération se rejoue à l'identique."""
+    c, _ = core(module, work, {"neost_tos": "etos256us.img", "neost_fast_floppy": "disabled"})
+    runs = {}
+    for mode in ("disabled", "enabled"):
+        c.set_option("neost_fast_boot", mode)
+        assert c.load(None)
+        n = 0
+        while int.from_bytes(c.ram()[0x4A6:0x4A8], "big") == 0 and n < 2000:
+            c.run(1)
+            n += 1
+            if n == 2 and mode == "enabled":
+                state = c.save_state()
+                c.run(3)
+                after = c.save_state()
+                assert c.load_state(state)
+                c.run(3)
+                assert c.save_state() == after, "fast boot replay differs after a state load"
+                assert c.load_state(state)
+        runs[mode] = n
+        c.close()
+    assert runs["enabled"] < runs["disabled"], runs
+    return f"host frames to the drives: {runs['disabled']} -> {runs['enabled']}"
+
+
+def case_drive_leds(module, work):
+    """Témoins (GET_LED_INTERFACE) : A s'allume pendant la lecture, B jamais ; éteints à
+    la fermeture."""
+    c, media = core(module, work, {"neost_fast_floppy": "disabled"})
+    assert c.load(media / "diskA.st")
+    seen = {0: 0, 1: 0}
+    for _ in range(600):
+        c.run(1)
+        for k in seen:
+            seen[k] += c.led.get(k, 0)
+    assert seen[0] > 0 and seen[1] == 0, seen
+    c.close()
+    assert c.led.get(0) == 0 and c.led.get(1, 0) == 0, c.led
+    return f"drive A lit {seen[0]} frames, drive B never"
+# --- fin du lot C ---------------------------------------------------------------------
 
 
 CASES = {n[5:]: f for n, f in sorted(globals().items()) if n.startswith("case_")}

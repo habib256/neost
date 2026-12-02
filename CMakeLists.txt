@@ -225,7 +225,8 @@ if(NEOST_BUILD_LIBRETRO)
     if(NOT NEOST_PIC)
         message(FATAL_ERROR "NEOST_BUILD_LIBRETRO exige -DNEOST_PIC=ON")
     endif()
-    add_library(neost_libretro SHARED src/libretro/neost_libretro.cpp src/libretro/Osk.cpp src/libretro/InputMap.cpp)
+    add_library(neost_libretro SHARED src/libretro/neost_libretro.cpp src/libretro/Osk.cpp src/libretro/InputMap.cpp
+        src/libretro/Cheats.cpp src/libretro/Aspect.cpp src/libretro/PlayerOptions.cpp)
     target_link_libraries(neost_libretro PRIVATE neost_core)
     # Profils d'entrée par jeu (data/libretro/input_profiles.txt), compilés dans le module
     # en chaîne brute : le cœur n'a pas d'autre fichier à livrer. Réécrit seulement s'il
