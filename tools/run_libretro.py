@@ -15,8 +15,10 @@ import argparse
 import hashlib
 import json
 import multiprocessing as mp
+import os
 import shutil
 import struct
+import subprocess
 import sys
 import tempfile
 import traceback
@@ -35,6 +37,32 @@ def default_module():
             if p.exists():
                 return p
     return ROOT / "build-libretro" / "neost_libretro.so"
+
+
+def asan_python():
+    """L'interpréteur à lancer sous ASan (module bâti avec -fsanitize=address). Sous
+    macOS, le python3 d'un framework (Homebrew, python.org) relance Python.app en
+    perdant DYLD_INSERT_LIBRARIES, et le runtime ASan arrive trop tard : on lance
+    Python.app directement."""
+    app = Path(sys.base_prefix) / "Resources" / "Python.app" / "Contents" / "MacOS" / "Python"
+    return str(app) if sys.platform == "darwin" and app.exists() else sys.executable
+
+
+def asan_env():
+    """L'environnement d'un enfant sous ASan : runtime du compilateur injecté au
+    lancement (un module bâti avec -fsanitize=address ne peut pas l'amener par dlopen)."""
+    env = dict(os.environ)
+    cxx = shutil.which("clang++") or shutil.which("c++") or "c++"
+    rt = subprocess.run([cxx, "-print-resource-dir"], capture_output=True, text=True).stdout.strip()
+    if sys.platform == "darwin":
+        lib = Path(rt) / "lib" / "darwin" / "libclang_rt.asan_osx_dynamic.dylib"
+        env["DYLD_INSERT_LIBRARIES"] = str(lib)
+    else:
+        lib = subprocess.run([cxx, "-print-file-name=libasan.so"], capture_output=True, text=True).stdout.strip()
+        env["LD_PRELOAD"] = lib
+    env.setdefault("ASAN_OPTIONS", "detect_leaks=0:abort_on_error=1:halt_on_error=1:detect_container_overflow=0")
+    env.setdefault("UBSAN_OPTIONS", "print_stacktrace=1:halt_on_error=1")
+    return env
 
 
 def sandbox(work):
@@ -1093,12 +1121,15 @@ def _worker(case, module, work):
     (work / "result.json").write_text(json.dumps(verdict), encoding="utf-8")
 
 
-def run_case(case, module, timeout=300):
+def run_case(case, module, timeout=300, asan=False):
     # Le parent possède le répertoire : il le nettoie aussi si le cœur plante
     # ou dépasse le délai avant d'avoir rendu son verdict.
     with tempfile.TemporaryDirectory(prefix=f"neost-lr-{case.__name__}-") as tmp:
         work = Path(tmp)
-        p = mp.get_context("spawn").Process(target=_worker, args=(case, module, work))
+        ctx = mp.get_context("spawn")
+        if asan:
+            ctx.set_executable(asan_python())
+        p = ctx.Process(target=_worker, args=(case, module, work))
         p.start()
         try:
             p.join(timeout)
@@ -1122,13 +1153,17 @@ def main():
     ap.add_argument("--module", type=Path, default=default_module())
     ap.add_argument("--only", choices=sorted(CASES))
     ap.add_argument("--json", type=Path)
+    ap.add_argument("--asan", action="store_true",
+                    help="module bâti avec -fsanitize=address : injecter le runtime ASan dans chaque cas")
     args = ap.parse_args()
     if not args.module.exists():
         print(f"module not found: {args.module} (cmake -DNEOST_PIC=ON -DNEOST_BUILD_LIBRETRO=ON)")
         return 2
+    if args.asan:
+        os.environ.update(asan_env())
     results, failed = {}, 0
     for name in ([args.only] if args.only else CASES):
-        ok, detail = run_case(CASES[name], args.module.resolve())
+        ok, detail = run_case(CASES[name], args.module.resolve(), asan=args.asan)
         results[name] = {"ok": ok, "detail": detail}
         failed += not ok
         print(f"{'OK  ' if ok else 'FAIL'} {name:24s} {detail}")
