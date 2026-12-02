@@ -1269,8 +1269,11 @@ bool checkMissingHardware() {
 // Un seul redémarrage, à 2 Mo si l'écriture tombait sous $200000, sinon à 4 Mo.
 bool checkMissingMemory() {
     Machine& m = *g_s.machine;
-    if (g_s.ramForced || optionValue("neost_ram", "auto") != "auto") return false;
+    // Appelé à chaque trame : les tests sur l'état d'abord, l'option (un appel au
+    // frontend, une chaîne) seulement quand un programme a écrit au-delà de la RAM.
+    if (g_s.ramForced) return false;
     if (m.bus.voidWrites() == 0 || m.bus.ram.size() >= (4u << 20) || m.bus.ram.size() < 0x3D0) return false;
+    if (optionValue("neost_ram", "auto") != "auto") return false;
     const auto record = [&] { return std::vector<uint8_t>(m.bus.ram.begin() + 0x380, m.bus.ram.begin() + 0x3D0); };
     if (g_s.crashRecord.empty()) { g_s.crashRecord = record(); return false; }   // avant le plantage
     const std::vector<uint8_t> now = record();
