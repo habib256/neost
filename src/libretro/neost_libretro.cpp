@@ -1279,6 +1279,65 @@ bool undoRestartFor(const uint8_t* data, std::size_t size) {
     return true;
 }
 
+// Netplay : un invité qui rejoint APRÈS un redémarrage automatique de l'hôte reçoit un
+// état d'une autre machine que la sienne (contenu chargé de neuf). Dans ce contexte seul
+// (RETRO_SAVESTATE_CONTEXT_ROLLBACK_NETPLAY : l'état de l'invité va être remplacé de
+// toute façon), et avec machine, TOS et RAM automatiques, la machine de l'état est
+// reconstruite — type et RAM de son en-tête, un TOS de la même version — puis l'état
+// s'y charge. Aucun TOS ne convient : la machine d'avant est reconstruite (démarrage à
+// neuf) et la reprise refusée. Hors netplay, un état étranger reste refusé sans toucher
+// à la session.
+bool adoptStateMachine(const uint8_t* data, std::size_t size) {
+    unsigned ctx = RETRO_SAVESTATE_CONTEXT_UNKNOWN;
+    if (!g_env(RETRO_ENVIRONMENT_GET_SAVESTATE_CONTEXT, &ctx) || ctx != RETRO_SAVESTATE_CONTEXT_ROLLBACK_NETPLAY)
+        return false;
+    uint8_t mt;
+    uint32_t ram;
+    uint16_t tos;
+    if (!Machine::stateWithMediaConfig(data, size, mt, ram, tos)) return false;
+    const Machine& cur = *g_s.machine;
+    if (mt == uint8_t(cur.machineType()) && ram == cur.bus.ram.size() && tos == cur.bus.tosVersion) return false;
+    if (mt > uint8_t(MachineType::Falcon) || optionValue("neost_machine", "auto") != "auto"
+        || optionValue("neost_tos", "auto") != "auto" || optionValue("neost_ram", "auto") != "auto")
+        return false;
+    const MachineType want = MachineType(mt);
+    const std::string dir = systemNeostDir();
+    std::vector<std::string> candidates;
+    for (const auto& f : g_tosFiles) {
+        neost::TosInfo t;
+        const std::string path = (fs::path(dir) / f).string();
+        if (neost::readTosInfo(path, t) && t.ver == tos && neost::tosRunsMachine(t, want)) candidates.push_back(path);
+    }
+    if (candidates.empty()) return false;
+    struct Saved {
+        bool machineForced; MachineType forcedMachine; std::string tosOverride; std::size_t ramForced; int restarts;
+    } saved{g_s.machineForced, g_s.forcedMachine, g_s.tosOverride, g_s.ramForced, g_s.restarts};
+    const std::string content = g_s.content;
+    for (const auto& path : candidates) {
+        g_s.machineForced = true;
+        g_s.forcedMachine = want;
+        g_s.tosOverride = path;
+        g_s.ramForced = 0;
+        g_s.ramForced = ram != parseRam("auto") ? ram : 0;
+        g_s.restarts = std::max(saved.restarts, 1);
+        g_s.undo = {};
+        if (!loadContent(content.empty() ? nullptr : content.c_str())) continue;
+        publishMemoryMap();
+        if (g_s.machine->loadStateWithMedia(data, size)) {
+            logf(RETRO_LOG_INFO, "netplay: rebuilt the host's machine (%s, %u KB) for its state\n",
+                 machineLabel(want), unsigned(ram >> 10));
+            return true;
+        }
+    }
+    g_s.machineForced = saved.machineForced;
+    g_s.forcedMachine = saved.forcedMachine;
+    g_s.tosOverride = saved.tosOverride;
+    g_s.ramForced = saved.ramForced;
+    g_s.restarts = saved.restarts;
+    if (loadContent(content.empty() ? nullptr : content.c_str())) publishMemoryMap();
+    return false;
+}
+
 bool checkMissingHardware() {
     Machine& m = *g_s.machine;
     if (g_s.restarts >= 2) return false;
@@ -2517,7 +2576,8 @@ RETRO_API bool retro_unserialize(const void* data, size_t size) {
     if (!g_s.machine) return false;
     const auto* raw = static_cast<const uint8_t*>(data);
     if (!g_s.machine->loadStateWithMedia(raw, size)
-        && !(undoRestartFor(raw, size) && g_s.machine->loadStateWithMedia(raw, size))) {
+        && !(undoRestartFor(raw, size) && g_s.machine->loadStateWithMedia(raw, size))
+        && !adoptStateMachine(raw, size)) {
         if (g_s.machine) logf(RETRO_LOG_WARN, "state refused: %s\n", g_s.machine->lastStateError().c_str());
         return false;
     }

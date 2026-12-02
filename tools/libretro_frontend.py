@@ -41,7 +41,7 @@ ENV = {
     "GET_AUDIO_VIDEO_ENABLE": 47 | EXP, "GET_INPUT_BITMASKS": 51 | EXP,
     "GET_CORE_OPTIONS_VERSION": 52, "GET_DISK_CONTROL_INTERFACE_VERSION": 57,
     "SET_DISK_CONTROL_EXT_INTERFACE": 58, "GET_MESSAGE_INTERFACE_VERSION": 59,
-    "SET_MESSAGE_EXT": 60, "SET_CORE_OPTIONS_V2": 67, "GET_LANGUAGE": 39,
+    "SET_MESSAGE_EXT": 60, "SET_CORE_OPTIONS_V2": 67, "GET_LANGUAGE": 39, "GET_SAVESTATE_CONTEXT": 72 | EXP,
     "SET_CORE_OPTIONS_V2_INTL": 68, "SET_MEMORY_MAPS": 36 | EXP, "GET_MIDI_INTERFACE": 48 | EXP,
     "SET_FASTFORWARDING_OVERRIDE": 64,
 }
@@ -141,6 +141,7 @@ class Core:
         self.options_changed = False
         self.av_enable = av_enable
         self.language = language           # RETRO_LANGUAGE_* (0 anglais, 2 français)
+        self.savestate_context = None      # RETRO_SAVESTATE_CONTEXT_* rendu, None : non géré
         self.option_labels = None          # (langue, libellé de la 1re option) reçus
         self.option_defs = {}              # clé → valeurs proposées (définitions anglaises)
         self.controller_types = {}         # port → [(libellé, id)] de SET_CONTROLLER_INFO
@@ -228,6 +229,12 @@ class Core:
             descs = C.cast(data, C.POINTER(C.c_void_p))[0]            # retro_memory_map.descriptors
             words = C.cast(descs, C.POINTER(C.c_uint64))              # flags, ptr, offset, start, select, disconnect, len
             self.memory_maps.append((words[1], words[6]))
+            return True
+        if name == "GET_SAVESTATE_CONTEXT":
+            if self.savestate_context is None:
+                return False
+            if data:
+                C.cast(data, C.POINTER(C.c_int))[0] = self.savestate_context
             return True
         if name == "GET_LANGUAGE":
             C.cast(data, C.POINTER(C.c_uint))[0] = self.language

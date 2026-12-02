@@ -640,6 +640,47 @@ def case_restart_runahead(module, work):
     return "automatic restarts replayed under run-ahead: " + ", ".join(done)
 
 
+def case_netplay_join_after_restart(module, work):
+    """Netplay : l'hôte a redémarré seul en STE ; un invité qui rejoint ensuite (contenu
+    chargé de neuf, donc ST) reçoit son état. En contexte netplay, l'invité reconstruit
+    la machine de l'hôte et le suit trame pour trame ; hors netplay, l'état étranger
+    reste refusé et la session de l'invité intacte."""
+    import hashlib
+    def floppy(media):
+        # Disquette à un programme (lancé seul) : pas de dossier GEMDOS, dont l'état nomme
+        # le chemin de l'hôte.
+        write_prg(media / "NEEDSTE.PRG", SUPER + READ_DMA_SOUND + LOOP)
+        write_floppy(media / "Sound game.st", {"NEEDSTE.PRG": (media / "NEEDSTE.PRG").read_bytes()})
+        return media / "Sound game.st"
+
+    host, media = core(module, work / "host", {"neost_clock": "fixed"})
+    assert host.load(floppy(media))
+    host.run(1500)
+    assert any("restarted as Atari STE" in m for m in host.messages), host.messages
+    blob = host.save_state()
+    assert blob
+    ahead = []
+    for _ in range(120):
+        host.run(1)
+        ahead.append(hashlib.sha1(host.ram()).hexdigest())
+    host.lib.retro_unload_game()
+    shutil.rmtree(work / "host" / "saves")   # deux machines : les copies de l'hôte ne sont pas chez l'invité
+
+    guest, gmedia = core(module, work / "guest", {"neost_clock": "fixed"})
+    assert guest.load(floppy(gmedia))
+    guest.run(30)
+    before = guest.save_state()
+    guest.savestate_context = 0                       # chargement ordinaire
+    assert not guest.load_state(blob), "a foreign state was accepted outside netplay"
+    assert guest.save_state() == before, "a refused state changed the guest's session"
+    guest.savestate_context = 3                       # RETRO_SAVESTATE_CONTEXT_ROLLBACK_NETPLAY
+    assert guest.load_state(blob), "the guest refused the host's state after its automatic restart"
+    for i, h in enumerate(ahead):
+        guest.run(1)
+        assert hashlib.sha1(guest.ram()).hexdigest() == h, f"guest diverged from the host at frame {i}"
+    return f"guest rebuilt the host's machine after its restart and matched it for {len(ahead)} frames"
+
+
 def case_blitter_ste(module, work):
     """Machine automatique : un programme qui touche au blitter sans gestionnaire redémarre
     en STE a priori (le plus répandu des ST à blitter, et sa palette de 4 bits)."""
