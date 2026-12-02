@@ -95,6 +95,43 @@ class DiskControlExt(C.Structure):
                 ("get_image_label", C.CFUNCTYPE(C.c_bool, C.c_uint, C.c_char_p, C.c_size_t))]
 
 
+def read_option_defs(options_v2):
+    """retro_core_options_v2 → {clé: [valeurs]} (retro_core_option_v2_definition : six
+    pointeurs, 128 paires valeur/libellé, la valeur par défaut)."""
+    out = {}
+    if not options_v2:
+        return out
+    defs = C.cast(options_v2, C.POINTER(C.c_void_p))[1]
+    words = C.cast(defs, C.POINTER(C.c_char_p))
+    stride = 6 + 2 * 128 + 1
+    i = 0
+    while words[i * stride]:
+        key = words[i * stride].decode()
+        vals = []
+        for v in range(128):
+            val = words[i * stride + 6 + 2 * v]
+            if not val:
+                break
+            vals.append(val.decode())
+        out[key] = vals
+        i += 1
+    return out
+
+
+def read_controller_info(data):
+    """retro_controller_info[] (terminé par types NULL) → {port: [(libellé, id)]}."""
+    out = {}
+    info = C.cast(data, C.POINTER(C.c_void_p))
+    port = 0
+    while info[port * 2]:
+        n = C.cast(data, C.POINTER(C.c_uint))[port * 4 + 2]
+        descs = C.cast(info[port * 2], C.POINTER(C.c_void_p))
+        out[port] = [(C.cast(descs[k * 2], C.c_char_p).value.decode(),
+                      C.cast(descs, C.POINTER(C.c_uint))[k * 4 + 2]) for k in range(n)]
+        port += 1
+    return out
+
+
 class Core:
     def __init__(self, module, system_dir, save_dir, options=None, av_enable=3, language=0):
         self.lib = C.CDLL(str(module))
@@ -105,6 +142,8 @@ class Core:
         self.av_enable = av_enable
         self.language = language           # RETRO_LANGUAGE_* (0 anglais, 2 français)
         self.option_labels = None          # (langue, libellé de la 1re option) reçus
+        self.option_defs = {}              # clé → valeurs proposées (définitions anglaises)
+        self.controller_types = {}         # port → [(libellé, id)] de SET_CONTROLLER_INFO
         self.messages, self.geometries, self.av_infos = [], [], []
         self.frame = None            # (largeur, hauteur, octets XRGB8888 serrés)
         self.audio_frames = 0
@@ -196,6 +235,7 @@ class Core:
         if name == "SET_CORE_OPTIONS_V2_INTL":
             us, local = C.cast(data, C.POINTER(C.c_void_p))[0], C.cast(data, C.POINTER(C.c_void_p))[1]
             chosen = local or us
+            self.option_defs = read_option_defs(us)
             defs = C.cast(chosen, C.POINTER(C.c_void_p))[1]          # retro_core_options_v2.definitions
             desc = C.cast(defs, C.POINTER(C.c_char_p))[1]             # 1re définition, champ desc
             self.option_labels = ("local" if local else "us", desc.decode("utf-8"))
@@ -215,8 +255,10 @@ class Core:
             flags = C.cast(data, C.POINTER(C.c_bool))
             self.fastforward.append((ratio, bool(flags[4])))
             return True
-        if name in ("SET_CORE_OPTIONS_V2", "SET_SUPPORT_NO_GAME",
-                    "SET_CONTROLLER_INFO", "SET_VARIABLES"):
+        if name == "SET_CONTROLLER_INFO":
+            self.controller_types = read_controller_info(data)
+            return True
+        if name in ("SET_CORE_OPTIONS_V2", "SET_SUPPORT_NO_GAME", "SET_VARIABLES"):
             return True
         if name == "GET_CAN_DUPE":
             C.cast(data, C.POINTER(C.c_bool))[0] = True

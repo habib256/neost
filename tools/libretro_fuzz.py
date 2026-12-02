@@ -17,8 +17,18 @@ fuzz joue l'API comme un frontend maladroit, un réseau lent ou un fichier abîm
             lui-même, chemins absents ou unicode, retro_load_game(NULL)).
   disk      éjections, changements et ajouts de disquette en plein accès, états
             pris et repris au milieu.
-  chaos     options changées à chaud (valeurs absurdes comprises), entrées extrêmes,
-            ports et appareils au hasard, appels hors séquence.
+  chaos     options changées à chaud (toutes celles que le module déclare, plus des
+            valeurs absurdes), entrées extrêmes, périphériques par port (Jagpad,
+            palettes, adaptateur parallèle…), appels hors séquence.
+  tails     fin du tampon d'état écrite par l'adaptateur ([LRHOST1][LRINPT1][LROSK1]
+            [LRPACE1][LRTRAY1]) : blocs absents (anciens états), tronqués, corrompus,
+            valeurs absurdes. Un état accepté se rejoue à l'identique quelle que soit la
+            session qui le reprend (rien de l'hôte ne fuit dans la reprise).
+  cheats    triches malformées, hors RAM, conditionnelles, posées et retirées à chaud,
+            machine redémarrée avec moins de RAM.
+  profiles  fichier system/neost/input_profiles.txt abîmé : le contenu démarre.
+  osk       clavier virtuel et aide ouverts pendant load, unload, reset, unserialize ;
+            touchers à un et deux doigts ; retours en arrière au milieu.
 
 Chaque étape tourne dans son propre processus (un module par processus, ctypes) : un
 plantage dit l'étape et la dernière action journalisée. Médias libres du dépôt
@@ -46,7 +56,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-STAGES = ["reload", "rollback", "states", "content", "disk", "chaos"]
+STAGES = ["reload", "rollback", "states", "content", "disk", "chaos", "tails", "cheats", "profiles", "osk"]
 PADS = ["B", "Y", "SELECT", "START", "UP", "DOWN", "LEFT", "RIGHT", "A", "X", "L", "R", "L2", "R2", "L3"]
 # Options et valeurs : celles du module, plus des valeurs qu'aucun menu ne propose.
 OPTIONS = {
@@ -67,6 +77,8 @@ OPTIONS = {
     "neost_autorun": ["enabled", "disabled"],
     "neost_midi_in": ["enabled", "disabled"],
 }
+# Valeurs qu'aucun menu ne propose, essayées sur toutes les options déclarées.
+BOGUS = ["", "bogus", "-1", "99999999999", "nan", "enabled\0x", "../../etc/passwd", "é" * 300]
 STABLE = {"neost_clock": "fixed", "neost_drive_sound": "disabled", "neost_framing": "full"}
 
 
@@ -95,7 +107,7 @@ def snapshot(c):
     return digest(c.frame[2] if c.frame else None), digest(c.ram()), digest(c.save_state())
 
 
-def set_inputs(c, rng, extreme=False):
+def set_inputs(c, rng, extreme=False, touch=0.0):
     c.pad[0] = {p for p in PADS if rng.random() < 0.12}
     c.pad[1] = {p for p in PADS[:9] if rng.random() < 0.1}
     big = 32767 if extreme else 6
@@ -105,6 +117,10 @@ def set_inputs(c, rng, extreme=False):
     c.mouse[3] = rng.random() < 0.08
     c.right_stick = [rng.choice([0, rng.randint(-32768, 32767)]) for _ in range(2)]
     c.keys = {rng.choice([13, 32, 97, 273, 282]) for _ in range(rng.randint(0, 2))} if rng.random() < 0.3 else set()
+    if touch:
+        # Toucher : un doigt (pointeur GEM, touches du clavier virtuel), deux (bascule).
+        c.pointer = (rng.randint(-0x7FFF, 0x7FFF), rng.randint(-0x7FFF, 0x7FFF)) if rng.random() < touch else None
+        c.fingers = 2 if rng.random() < 0.1 else 1
 
 
 def clear_inputs(c):
@@ -113,6 +129,7 @@ def clear_inputs(c):
     c.right_stick = [0, 0]
     c.keys = set()
     c.pointer = None
+    c.fingers = 1
 
 
 def scripted(c, frames, seed):
@@ -209,21 +226,25 @@ def first_diff(a, b):
     return "same frames" if len(a) == len(b) else f"length {len(a)} vs {len(b)}"
 
 
-def stage_rollback(c, media, rng, steps, log, work, content="two.m3u", frames=None):
+def stage_rollback(c, media, rng, steps, log, work, content="two.m3u", frames=None, warmup=None, touch=0.15):
     """Netplay et anticipation : un état par trame, des retours en arrière au hasard ;
-    chaque trame rejouée avec les mêmes entrées rend la même image, RAM et état."""
+    chaque trame rejouée avec les mêmes entrées rend la même image, RAM et état.
+    Démarrage et disquette accélérés (défauts du module) : les trames en plus dépendent
+    des entrées tenues, toucher compris, et se rejouent à l'identique."""
     frames = frames or max(120, steps * 6)
+    c.set_option("neost_pointer", "enabled")
     assert c.load(media / content if content else None)
     c.set_port(2, 3)        # clavier du netplay : relu à chaque trame
-    c.run(rng.randint(30, 200))
+    c.run(rng.randint(30, 200) if warmup is None else warmup)
     inputs, states, after = [], [], []
     irng = random.Random(rng.random())
     for f in range(frames):
         blob = c.save_state()
         assert blob, f"serialize refused at frame {f}"
         states.append(blob)
-        set_inputs(c, irng)
-        inputs.append((dict((k, set(v)) for k, v in c.pad.items()), list(c.mouse), list(c.right_stick), set(c.keys)))
+        set_inputs(c, irng, touch=touch)
+        inputs.append((dict((k, set(v)) for k, v in c.pad.items()), list(c.mouse), list(c.right_stick), set(c.keys),
+                       c.pointer, c.fingers))
         c.run(1)
         after.append((digest(c.frame[2]), digest(c.ram())))
     states.append(c.save_state())
@@ -235,8 +256,8 @@ def stage_rollback(c, media, rng, steps, log, work, content="two.m3u", frames=No
         log(f"rollback {step}: to frame {k}, replay {n}, hidden={hidden}")
         assert c.load_state(states[k]), f"unserialize of frame {k} refused"
         for j in range(k, k + n):
-            pad, mouse, stick, keys = inputs[j]
-            c.pad, c.mouse, c.right_stick, c.keys = pad, mouse, stick, keys
+            pad, mouse, stick, keys, pointer, fingers = inputs[j]
+            c.pad, c.mouse, c.right_stick, c.keys, c.pointer, c.fingers = pad, mouse, stick, keys, pointer, fingers
             # Anticipation : la trame cachée ne montre rien ; la dernière est montrée.
             c.av_enable = 2 if (hidden and j < k + n - 1) else 3
             c.run(1)
@@ -256,9 +277,26 @@ def stage_rollback(c, media, rng, steps, log, work, content="two.m3u", frames=No
     return f"{frames} frames with a state each, {rollbacks} rollbacks replayed identically ({content})"
 
 
-# Fin du tampon d'état écrite par l'adaptateur (neost_libretro.cpp) : bloc des entrées
-# (« LRINPT1 », 50 octets), fraction d'échantillon (16), tiroir (12).
-TAIL = 50 + 16 + 12
+# Fin du tampon d'état écrite par l'adaptateur (neost_libretro.cpp), du premier bloc au
+# dernier : hôte (« LRHOST1 »), InputMap (« LRINPT1 »), clavier virtuel (« LROSK1 »),
+# fraction d'échantillon (« LRPACE1 »), tiroir (« LRTRAY1 », sans zéro final).
+TAGS = [b"LRHOST1\0", b"LRINPT1\0", b"LROSK1\0\0", b"LRPACE1\0", b"LRTRAY1"]
+
+
+def tail_blocks(blob):
+    """{étiquette: (début, fin)} des blocs de fin d'un état écrit par ce module."""
+    starts = []
+    for t in TAGS:
+        i = blob.rfind(t)
+        assert i >= 0, f"no {t!r} block in the state tail"
+        starts.append(i)
+    assert starts == sorted(starts), f"tail blocks out of order: {starts}"
+    ends = starts[1:] + [len(blob)]
+    return {t: (a, b) for t, a, b in zip(TAGS, starts, ends)}
+
+
+def tail(blob):
+    return blob[blob.rfind(TAGS[0]):] if blob and blob.rfind(TAGS[0]) >= 0 else blob[-12:]
 
 
 def state_report(a, b):
@@ -267,14 +305,14 @@ def state_report(a, b):
     from run_libretro import state_diff
     if a and b and len(a) != len(b):
         n = min(len(a), len(b))
-        a, b = state_core(a) + bytes(n - len(state_core(a)) - TAIL) + a[-TAIL:], \
-            state_core(b) + bytes(n - len(state_core(b)) - TAIL) + b[-TAIL:]
+        a, b = state_core(a) + bytes(n - len(state_core(a)) - len(tail(a))) + tail(a), \
+            state_core(b) + bytes(n - len(state_core(b)) - len(tail(b))) + tail(b)
     return state_diff(a, b)
 
 
 def same_state(a, b):
     """Égalité de deux états au remplissage près (borne qui a crû entre les deux)."""
-    return a is not None and b is not None and state_core(a) == state_core(b) and a[-TAIL:] == b[-TAIL:]
+    return a is not None and b is not None and state_core(a) == state_core(b) and tail(a) == tail(b)
 
 
 def stage_states(c, media, rng, steps, log, work):
@@ -498,14 +536,17 @@ def stage_chaos(c, media, rng, steps, log, work):
             log(f"chaos {step}: load {content}")
             c.load(content)
         elif op < 0.25:
-            k = rng.choice(list(OPTIONS))
-            v = rng.choice(OPTIONS[k])
-            log(f"chaos {step}: option {k}={v}")
+            defs = c.option_defs or OPTIONS
+            k = rng.choice(list(defs) + list(OPTIONS))
+            v = rng.choice((defs.get(k) or OPTIONS.get(k) or ["auto"]) + ([rng.choice(BOGUS)] if rng.random() < 0.15 else []))
+            log(f"chaos {step}: option {k}={v!r}")
             c.set_option(k, v)
         elif op < 0.30:
-            port, dev = rng.randrange(6), rng.choice([0, 1, 2, 3, 5, 6, 0x101, 0x203, 0xFFFFFFFF])
+            declared = [d for types in c.controller_types.values() for _, d in types]
+            port = rng.randrange(6)
+            dev = rng.choice(declared + [0, 1, 2, 3, 5, 6, 0x101, 0x203, 0x301, 0xFFFFFFFF])
             log(f"chaos {step}: port {port} device {dev:#x}")
-            L.retro_set_controller_port_device(port, dev)
+            c.set_port(port, dev) if port < 4 else L.retro_set_controller_port_device(port, dev)
         elif op < 0.36:
             kc = rng.choice([0, 1, 13, 32, 97, 273, 300, 323, 324, 400, 1 << 16, 0xFFFFFFFF])
             log(f"chaos {step}: key {kc:#x}")
@@ -514,8 +555,9 @@ def stage_chaos(c, media, rng, steps, log, work):
             log(f"chaos {step}: pointer")
             c.pointer = (rng.choice([-0x8000, -0x7FFF, 0, 0x7FFF, rng.randint(-0x8000, 0x7FFF)]),
                          rng.choice([-0x8000, -0x7FFF, 0, 0x7FFF, rng.randint(-0x8000, 0x7FFF)]))
+            c.fingers = rng.choice([1, 1, 2])
             c.run(rng.randint(1, 4))
-            c.pointer = None
+            c.pointer, c.fingers = None, 1
         elif op < 0.48:
             log(f"chaos {step}: serialize into a short buffer")
             n = L.retro_serialize_size()
@@ -545,6 +587,296 @@ def stage_chaos(c, media, rng, steps, log, work):
             c.av_enable = 3
     clear_inputs(c)
     return f"{steps} random calls (options, ports, keys, pointer, short buffers, resets)"
+
+
+def replay_from(c, blob, seed, frames=12, dirty=None):
+    """Reprend `blob` et rejoue un script fixé par `seed`. `dirty` : une session salie
+    avant (entrées tenues, touchers, clavier virtuel) — la reprise ne doit rien en garder."""
+    if dirty is not None:
+        rng = random.Random(dirty)
+        for _ in range(rng.randint(1, 20)):
+            set_inputs(c, rng, extreme=True, touch=0.5)
+            c.run(1)
+        # La trame prédite tenait ses entrées ; le script rejoué fixe les siennes, toutes.
+        clear_inputs(c)
+    ok = c.load_state(blob)
+    if not ok:
+        clear_inputs(c)
+        return None
+    trace = scripted(c, frames, seed)
+    end = c.save_state()
+    return trace, digest(state_core(end)), digest(tail(end))
+
+
+def stage_tails(c, media, rng, steps, log, work):
+    """Blocs de fin de l'état : absents, tronqués, corrompus, absurdes."""
+    import struct
+    c.set_option("neost_pointer", "enabled")
+    assert c.load(media / "diskA.st")
+    c.set_port(2, 3)
+    c.run(400)
+    # Un état « chargé » : bouton tenu, toucher en cours, clavier virtuel ouvert, tir
+    # automatique, ports échangés.
+    c.set_option("neost_p1_a", "autofire")
+    c.set_option("neost_ports", "swapped")
+    c.pad[0] = {"L3"}
+    c.run(1)
+    c.pad[0] = set()
+    c.run(1)                                # L3 bref : clavier virtuel ouvert
+    c.pad[0] = {"A", "RIGHT"}
+    c.mouse[2] = True
+    c.pointer = (-12000, 9000)
+    c.keys = {97}
+    c.run(3)
+    good = c.save_state()
+    assert good
+    blocks = tail_blocks(good)
+    clear_inputs(c)
+    variants = [("as saved", good)]
+    # Anciens états : un bloc remis à zéro (l'étiquette disparaît, comme un état écrit
+    # avant lui), puis tous les blocs à partir du premier.
+    for t, (a, b) in blocks.items():
+        variants.append((f"without {t[:7].decode()}", good[:a] + bytes(b - a) + good[b:]))
+    a0 = blocks[TAGS[0]][0]
+    variants.append(("NSTM only", good[:a0] + bytes(len(good) - a0)))
+    variants.append(("NSTM + tray only", good[:a0] + bytes(len(good) - a0 - 12) + good[-12:]))
+    # Tronqués dans la fin : l'ancrage par la fin du tampon tombe au milieu des blocs.
+    for k in sorted({1, 4, 11, 12, 13, 27, 28, 40, 60, 100, len(good) - a0 - 1, len(good) - a0}):
+        variants.append((f"cut {k} from the end", good[:len(good) - k]))
+    # Étiquettes gardées, contenu au hasard ; et des valeurs absurdes choisies.
+    for k in range(steps):
+        t = rng.choice(TAGS)
+        a, b = blocks[t]
+        blob = bytearray(good)
+        for _ in range(rng.randint(1, 12)):
+            pos = rng.randrange(a + len(t), b)
+            blob[pos] = rng.choice([0, 0xFF, 0x7F, 0x80, rng.randrange(256)])
+        variants.append((f"{t[:7].decode()} flipped #{k}", bytes(blob)))
+    h = blocks[TAGS[0]][0] + 8
+    absurd = bytearray(good)
+    absurd[h + 20:h + 36] = struct.pack("<dd", float("nan"), 1e308)            # fractions de la souris
+    absurd[h + 36:h + 44] = struct.pack("<ii", -2**31, 2**31 - 1)              # position du pointeur
+    absurd[h + 44:h + 52] = struct.pack("<ii", -1, 2**31 - 1)                  # compteurs du repli de TOS
+    absurd[h + 52:h + 56] = struct.pack("<I", 0xFFFFFFFF)                      # file du pointeur
+    variants.append(("LRHOST1 absurd", bytes(absurd)))
+    absurd = bytearray(good)
+    i0 = blocks[TAGS[1]][0]
+    absurd[i0 + 8:blocks[TAGS[1]][1]] = b"\xff" * (blocks[TAGS[1]][1] - i0 - 8)
+    variants.append(("LRINPT1 all ones", bytes(absurd)))
+    absurd = bytearray(good)
+    o0 = blocks[TAGS[2]][0]
+    absurd[o0 + 8:blocks[TAGS[2]][1]] = b"\xff" * (blocks[TAGS[2]][1] - o0 - 8)
+    variants.append(("LROSK1 all ones", bytes(absurd)))
+    absurd = bytearray(good)
+    p0 = blocks[TAGS[3]][0]
+    absurd[p0 + 8:p0 + 16] = struct.pack("<d", float("inf"))
+    variants.append(("LRPACE1 infinite", bytes(absurd)))
+    absurd = bytearray(good)
+    absurd[-4:] = struct.pack("<I", 0x7FFFFFFF)
+    variants.append(("LRTRAY1 index beyond", bytes(absurd)))
+
+    accepted = refused = 0
+    for label, blob in variants:
+        log(f"tail case {label} ({len(blob)} bytes)")
+        first = replay_from(c, blob, 11, dirty=1)
+        if first is None:
+            refused += 1
+            assert c.load_state(good), f"{label}: good state refused after"
+            continue
+        accepted += 1
+        second = replay_from(c, blob, 11, dirty=2)
+        assert second is not None, f"{label}: accepted once, refused the second time"
+        assert first == second, (f"{label}: replay depends on the session that loads it: "
+                                 f"{first_diff(first[0], second[0])}, state {first[1]} -> {second[1]}, "
+                                 f"tail {first[2]} -> {second[2]}")
+    clear_inputs(c)
+    c.set_port(2, 0)
+    return f"{len(variants)} tail variants: {accepted} accepted and replayed alike from two sessions, {refused} refused"
+
+
+CHEATS = [
+    "", " ", "+", ";;;", "0", ":", "=", "?", "000000:", ":00", "zz:12", "000400:zz", "000400:123456789",
+    "000400:12", "000400:1234", "000400:12345678", "$000400:$FF", "0x400=0x7f", "000400 12", "000401:1234",
+    "000400?00:12", "000400?0000:12", "FFFFFF:12", "FFFFFE:1234", "FFFFFD:12345678", "1000000:12",
+    "01000000:12", "0FFFFFFF:12", "FFFFFFFF:12345678", "100000000:12", "-1:12", "000400:-1",
+    "000400:12+000402:34;000404:56,000406:78\n000408:9A", "000400:12+bogus", "\n\n\n", "\xff\xfe",
+    "000400:" + "1" * 5000, "0" * 100000 + ":12", "+".join(f"{a:06X}:{a & 0xFF:02X}" for a in range(0x80000, 0x80000 + 4000, 2)),
+]
+
+
+def stage_cheats(c, media, rng, steps, log, work):
+    """Triches malformées, hors RAM, à chaud ; machine redémarrée avec moins de RAM."""
+    L = c.lib
+    c.set_option("neost_ram", "4m")
+    assert c.load(media / "diskA.st")
+    c.run(30)
+    set_ok = 0
+    for step in range(steps * 4):
+        op = rng.random()
+        if op < 0.6:
+            idx = rng.choice([0, 1, 2, 7, 63, 1000, 0xFFFFFFFF, rng.randrange(1 << 32)])
+            code = rng.choice(CHEATS) if rng.random() < 0.7 else \
+                f"{rng.choice([0x400, 0x3FFFFF, 0x400000, 0xFFFFF, 0x1000000, rng.randrange(1 << 24)]):06X}:" \
+                f"{rng.randrange(1 << 32):0{rng.choice([2, 4, 8])}X}"
+            on = rng.random() < 0.8
+            log(f"cheat step {step}: set {idx:#x} {on} {code[:40]!r} ({len(code)} chars)")
+            L.retro_cheat_set(idx, on, code.encode("utf-8", "surrogateescape"))
+            set_ok += 1
+        elif op < 0.65:
+            log(f"cheat step {step}: reset")
+            L.retro_cheat_reset()
+        elif op < 0.72:
+            v = rng.choice(["512k", "1m", "4m", "14m", "auto"])
+            log(f"cheat step {step}: ram {v}")
+            c.set_option("neost_ram", v)
+            c.run(2)
+        elif op < 0.76:
+            log(f"cheat step {step}: machine")
+            c.set_option("neost_machine", rng.choice(["st", "ste", "tt", "auto"]))
+            c.run(2)
+        elif op < 0.82:
+            blob = c.save_state()
+            log(f"cheat step {step}: state round trip")
+            if blob:
+                assert c.load_state(blob), "own state refused with cheats on"
+        elif op < 0.85:
+            log(f"cheat step {step}: unload/load")
+            L.retro_unload_game()
+            L.retro_cheat_set(3, True, b"000400:12")       # sans contenu : ni plantage ni effet
+            assert c.load(media / "diskA.st")
+        else:
+            n = rng.randint(1, 20)
+            log(f"cheat step {step}: run {n}")
+            for _ in range(n):
+                set_inputs(c, rng)
+                c.run(1)
+    # Une triche valable s'applique : un octet de RAM tenu à sa valeur.
+    L.retro_cheat_reset()
+    c.set_option("neost_ram", "auto")
+    c.set_option("neost_machine", "auto")
+    c.run(2)
+    L.retro_cheat_set(0, True, b"000600:5A")
+    c.run(3)
+    assert c.ram()[0x600] == 0x5A, f"valid cheat not applied: {c.ram()[0x600]:#x}"
+    clear_inputs(c)
+    return f"{set_ok} cheat codes set (malformed, out of RAM, huge), RAM and machine changed under them"
+
+
+PROFILE_LINES = [
+    "[", "]", "[]", "[[[x]]]", "[Diskette A]", "match", "match =", "match = ,,,,", "match = diska, ,diska",
+    "match = " + "a" * 10000, "crc32 = zzzz", "crc32 = ffffffffffffffffffff", "crc32 = -1 0 1",
+    "ports = swapped", "ports = ???", "device1 = jagpad", "device3 = jagpad", "device5 = parallel",
+    "device0 = mouse", "device4 = parallel", "device2 = paddles", "device1 =", "p1.a = autofire Feu",
+    "p1.a = key_space", "p2.start = jag_pause", "p3.a = fire", "p1. = fire", "p1.zz = fire",
+    "p1.a = nonexistent", "p1.a =", "p1.a = fire " + "é" * 5000, "= = =", "source = x", "note = y",
+    "unknown = 1", "# comment", "; comment", "\t  \t", "\x00\x01\x02", "p1.l3 = osk", "p1.select = help",
+    "p1.r3 = next_disk", "p1.l2 = turbo",
+]
+
+
+def stage_profiles(c, media, rng, steps, log, work):
+    """Fichier de profils abîmé dans le dossier système : le contenu démarre."""
+    path = work / "system" / "neost" / "input_profiles.txt"
+    loads = 0
+    for step in range(max(6, steps // 3)):
+        kind = rng.random()
+        if kind < 0.15:
+            data = rng.randbytes(rng.randint(0, 20000))
+        elif kind < 0.2:
+            data = b""
+        elif kind < 0.25:
+            data = b"[DiskA]\nmatch = diska\n" * 20000          # beaucoup de profils
+        else:
+            lines = [rng.choice(PROFILE_LINES) for _ in range(rng.randint(1, 80))]
+            if rng.random() < 0.7:
+                lines.insert(0, "[Disk A]\nmatch = diska, disk a, two")
+            sep = rng.choice(["\n", "\r\n", "\r"])
+            data = sep.join(lines).encode("utf-8", "surrogateescape")
+        path.write_bytes(data)
+        content = rng.choice([media / "diskA.st", media / "two.m3u", media / "CHUCHU_L.ZIP", None])
+        log(f"profiles step {step}: {len(data)} bytes, content {content}")
+        assert c.load(content), f"{content} refused with a damaged profile file"
+        loads += 1
+        for _ in range(rng.randint(5, 40)):
+            set_inputs(c, rng)
+            c.run(1)
+        clear_inputs(c)
+        blob = c.save_state()
+        assert blob and c.load_state(blob), "own state refused"
+        c.lib.retro_unload_game()
+    path.unlink()
+    return f"{loads} loads over damaged profile files"
+
+
+def stage_osk(c, media, rng, steps, log, work):
+    """Clavier virtuel et aide ouverts pendant load, unload, reset, unserialize."""
+    L = c.lib
+    c.set_option("neost_pointer", "enabled")
+    assert c.load(media / "diskA.st")
+    c.run(200)
+    saved = []
+
+    def toggle(kind):
+        if kind == "l3":                    # L3 bref : clavier virtuel
+            c.pad[0] = {"L3"}
+            c.run(1)
+            c.pad[0] = set()
+            c.run(1)
+        elif kind == "help":                # L3 tenu : aide
+            c.pad[0] = {"L3"}
+            c.run(rng.randint(30, 50))
+            c.pad[0] = set()
+            c.run(1)
+        else:                               # deux doigts
+            c.pointer, c.fingers = (0, 0), 2
+            c.run(1)
+            c.pointer, c.fingers = None, 1
+            c.run(1)
+
+    for step in range(steps * 2):
+        op = rng.random()
+        if op < 0.25:
+            kind = rng.choice(["l3", "help", "two"])
+            log(f"osk step {step}: toggle {kind}")
+            toggle(kind)
+        elif op < 0.32:
+            log(f"osk step {step}: reset")
+            L.retro_reset()
+        elif op < 0.38:
+            content = rng.choice([media / "diskA.st", media / "two.m3u", None])
+            log(f"osk step {step}: unload + load {content}")
+            L.retro_unload_game()
+            assert c.load(content)
+        elif op < 0.42:
+            content = rng.choice([media / "diskA.st", media / "PDATS295.msa"])
+            log(f"osk step {step}: load {content} over the current one")
+            assert c.load(content)
+        elif op < 0.52:
+            blob = c.save_state()
+            log(f"osk step {step}: save ({'ok' if blob else 'refused'})")
+            if blob:
+                saved.append(blob)
+        elif op < 0.62 and saved:
+            log(f"osk step {step}: unserialize")
+            c.load_state(rng.choice(saved))
+        elif op < 0.66:
+            log(f"osk step {step}: option change")
+            k = rng.choice(["neost_p1_l3", "neost_p1_select", "neost_help_pause", "neost_framing", "neost_aspect"])
+            c.set_option(k, rng.choice(c.option_defs.get(k, ["auto"])))
+        else:
+            n = rng.randint(1, 25)
+            log(f"osk step {step}: run {n}")
+            for _ in range(n):
+                set_inputs(c, rng, touch=0.3)
+                c.av_enable = rng.choice([2, 3, 3])
+                c.run(1)
+            c.av_enable = 3
+            clear_inputs(c)
+    clear_inputs(c)
+    c.run(3)
+    # Puis un retour en arrière, clavier virtuel ouvert, rejoué à l'identique.
+    detail = stage_rollback(c, media, rng, max(10, steps // 2), log, work, content="diskA.st", frames=80, touch=0.3)
+    return f"{steps * 2} OSK/help operations with load, unload, reset, unserialize; then {detail}"
 
 
 # --- Processus ----------------------------------------------------------------------------
