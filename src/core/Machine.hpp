@@ -580,10 +580,12 @@ private:
     int  lastRunFrames_ = 0;  // cf. lastRunFrames() (hors état)
     void serializeState(StateArchive& ar, bool hostFiles = true);
     bool loadStateBody_(const uint8_t* data, std::size_t n);   // en-tête déjà validé
+    // saveState à la suite de `out` (offsets de l'état comptés depuis sa taille d'entrée) :
+    // saveStateWithMedia y écrit l'état intérieur en place, sans le recopier.
+    bool appendState_(std::vector<uint8_t>& out);
     std::size_t cpuSectionBegin_ = 0, cpuSectionEnd_ = 0;  // relevés au dernier save (archHash)
     std::size_t lastStateBytes_ = 0;      // taille du dernier saveState (réserve du suivant, hors état)
     std::vector<uint8_t> loadBackup_;     // filet de loadState, capacité réutilisée (hors état)
-    std::vector<uint8_t> mediaScratch_;   // état intérieur de saveStateWithMedia (hors état)
     mutable uint32_t desktopLineA_ = 0; // cache hôte dérivé, validé avant chaque utilisation
     // Handlers des événements datés vidéo (positions au cycle dans la ligne).
     // Les Timers A/C/D (mode délai) sont datés par le MFP lui-même.
