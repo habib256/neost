@@ -421,6 +421,7 @@ struct Session {
     // un périphérique absent (cf. checkMissingHardware). Un seul redémarrage par contenu.
     std::string content;
     uint64_t ioFaultsSeen = 0;                     // Bus::missingIoFaults déjà examinées
+    uint64_t voidBase = 0;                         // Bus::voidWrites à la dernière reprise
     // Repli de TOS (cf. checkBootFailed) : la disquette devait démarrer seule, n'offre rien
     // à lancer, et la machine reste au bureau GEM. TOS déjà essayés pour ce contenu, et
     // celui imposé au prochain chargement.
@@ -1418,10 +1419,13 @@ bool checkMissingMemory() {
     // l'état : une Machine reconstruite (reprise d'un état d'avant un redémarrage, cf.
     // undoRestartFor) les reprend à zéro. Le relevé et la dernière adresse voyagent donc
     // dans le bloc LRHOST1 ; un relevé présent dit qu'une écriture perdue a eu lieu.
-    if ((m.bus.voidWrites() == 0 && g_s.crashRecord.empty()) || m.bus.ram.size() >= (4u << 20)
-        || m.bus.ram.size() < 0x3D0)
+    // Les compteurs du Bus ne reculent pas à une reprise d'état : ceux des trames
+    // anticipées défaites y restent. Seul compte ce qui suit la dernière reprise
+    // (voidBase), comme pour les fautes (ioFaultsSeen, cf. retro_unserialize).
+    const bool fresh = m.bus.voidWrites() > g_s.voidBase;
+    if ((!fresh && g_s.crashRecord.empty()) || m.bus.ram.size() >= (4u << 20) || m.bus.ram.size() < 0x3D0)
         return false;
-    if (m.bus.voidWrites()) g_s.voidAddr = m.bus.lastVoidWrite();
+    if (fresh) g_s.voidAddr = m.bus.lastVoidWrite();
     if (optionValue("neost_ram", "auto") != "auto") return false;
     const auto record = [&] { return std::vector<uint8_t>(m.bus.ram.begin() + 0x380, m.bus.ram.begin() + 0x3D0); };
     if (g_s.crashRecord.empty()) { g_s.crashRecord = record(); return false; }   // avant le plantage
@@ -1940,6 +1944,7 @@ bool loadContent(const char* path) {
     g_s.desktopSeen = 0;
     g_s.timingGrace = kTimingGraceFrames;
     g_s.ioFaultsSeen = 0;
+    g_s.voidBase = 0;
     g_s.loaded = true;
 
     if (!archiveNote.empty()) what += " (" + archiveNote + ")";
@@ -2590,6 +2595,11 @@ RETRO_API bool retro_unserialize(const void* data, size_t size) {
     }
     const auto* bytes = static_cast<const uint8_t*>(data);
     restoreDiskControl(bytes, size);
+    // Fautes et écritures perdues : diagnostics du Bus, hors état et cumulés. Celles des
+    // trames que la reprise défait (anticipation, retour en arrière) ne doivent pas
+    // décider d'un redémarrage dans la trame rejouée ; la base repart d'ici.
+    g_s.ioFaultsSeen = g_s.machine->bus.missingIoFaults();
+    g_s.voidBase = g_s.machine->bus.voidWrites();
     double carry = 0.0;  // anciens états : repartir de la même phase à chaque lecture
     if (size >= kTrayBytes + kPacerBytes) {
         const auto* pacer = bytes + size - kTrayBytes - kPacerBytes;

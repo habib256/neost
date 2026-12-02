@@ -607,7 +607,13 @@ def case_restart_runahead(module, work):
     le netplay divergeait)."""
     import hashlib
     progs = {"NEEDSTE.PRG": SUPER + READ_DMA_SOUND + LOOP,
-             "BIGMEM.PRG": [0x23FC, 0x4E4F, 0x5354, 0x0018, 0x0000, 0x4AFC] + LOOP}
+             "BIGMEM.PRG": [0x23FC, 0x4E4F, 0x5354, 0x0018, 0x0000, 0x4AFC] + LOOP,
+             # Écriture perdue, puis ~20 trames d'attente avant le plantage (comme le
+             # dépaqueteur de New Zealand Story) : les trames anticipées voient l'écriture
+             # avant la trame réelle, et le compteur du Bus ne recule pas à la reprise.
+             # move.l #$4E4F5354,$180000 ; move.l #$30000,d0 ; subq.l #1,d0 ; bne.s * ; illegal
+             "LATEMEM.PRG": [0x23FC, 0x4E4F, 0x5354, 0x0018, 0x0000, 0x203C, 0x0003, 0x0000,
+                             0x5380, 0x66FC, 0x4AFC] + LOOP}
     done = []
     for name, words in progs.items():
         c, media = core(module, work / name, {"neost_clock": "fixed"})
@@ -623,9 +629,10 @@ def case_restart_runahead(module, work):
                 if ahead:
                     s = c.save_state()
                     assert s, f"{name}: serialize refused at frame {f}"
-                    c.av_enable = 3
-                    c.run(1)
-                    assert c.load_state(s), f"{name}: state of frame {f} refused after the run-ahead frame"
+                    for k in range(2):         # deux trames anticipées, la dernière montrée
+                        c.av_enable = 3 if k else 0
+                        c.run(1)
+                    assert c.load_state(s), f"{name}: state of frame {f} refused after the run-ahead frames"
             c.av_enable = 3
             msgs = list(c.messages)
             c.lib.retro_unload_game()
