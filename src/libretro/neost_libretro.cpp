@@ -1702,6 +1702,14 @@ bool loadContent(const char* path) {
         }
         const std::string copy = privateCopy(content, true);
         const auto& path = copy.empty() ? content : copy;
+    // Trame d'un seul tenant, sans coroutine (comme Android, le web et les builds ASan) :
+    // un blit HOG à cheval sur la fin de trame finit son instruction avant que runFrame
+    // rende la main. Garée, l'instruction rendait l'état impossible à prendre : RetroArch
+    // arrête alors l'anticipation, et le netplay perd ses points de reprise (EmuTOS
+    // 256 Ko efface l'écran au blitter au démarrage d'un STE ; campagne du 2026-12-03).
+    // Même émulation (bd21ddba : empreintes identiques) ; seul un blit de plusieurs
+    // trames tient un retro_run plus longtemps.
+    m.setFrameFiber(false);
         const bool scsi = machine == MachineType::Tt && ext != ".acsi";
         // Écritures jetées (option « Disk writes ») : le calque reste en mémoire, la copie
         // privée ne le reçoit pas à la fin.
