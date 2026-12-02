@@ -653,6 +653,15 @@ public:
     void setStePadAnalog(int pad, float x, float y) {
         if (stePadsWired) stePads.setAnalog(pad, x, y);
     }
+    // Boutons d'une manette complète (Jagpad : B, C, Option, Pause, pavé 12 touches ;
+    // masque StePads::JAG_*) tenus sur les pads A (port 1) et B (port 0). ENTRÉE posée
+    // par le frontend avant chaque trame, comme setStePadInput, et HORS save-state : le
+    // bloc StePads garde son format, et l'entrée de la trame suivante la repose.
+    void setStePadButtons(uint32_t padA, uint32_t padB) {
+        stePadButtons_[0] = stePadsWired ? padA : 0;
+        stePadButtons_[1] = stePadsWired ? padB : 0;
+    }
+    uint32_t stePadButtons_[2] = {0, 0};
 
 private:
     uint8_t  read8Slow (uint32_t addr);          // décodage complet (cf. read8)

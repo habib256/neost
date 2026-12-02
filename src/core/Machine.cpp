@@ -336,6 +336,7 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     psg.setPortBSink([this](uint8_t b) {
         if (mfp.loopback()) { mfp.setBusyLine((b & 0x80) != 0); cpu.updateIpl(); }
     });
+    psg.setPortReadHook([this](uint8_t reg, uint8_t& v) { parallelPortRead(reg, v); });
     // Imprimante Centronics : sur chaque FRONT de strobe (R14 bit5), l'octet du port B
     // est capturé dans le fichier imprimante (si activé via setPrinterFile) et la ligne
     // BUSY (GPIP0) est assertée bas — port fidèle de [D] psg.c:388-390 @ f0736b24 (Printer_TransferByteTo
@@ -1194,11 +1195,13 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
                             | (isp1160.enabled() ? 8u : 0u)
                             | (dongle.attached() ? 16u : 0u)     // clé Cubase (v14)
                             | (fdc.acsiAnyImage() ? 32u : 0u));  // image(s) ACSI (v64)
-    uint32_t cartFp = cartFingerprint(bus.cart);
+    // Au chargement, ar() écrase les deux empreintes par celles du fichier (déjà
+    // confrontées par stateHeaderOk) : les calculer ne servait à rien.
+    uint32_t cartFp = ar.loading() ? 0u : cartFingerprint(bus.cart);
     // Empreinte de l'IMAGE ROM elle-même. `tosV` ci-dessus ne porte que les 2 octets de
     // version lus à l'offset 2 : il ne sépare pas deux ROM de même version, alors que la
     // ROM est précisément le composant que le state NE contient PAS.
-    uint32_t romFp = bus.rom.empty() ? 0u : stateCrc32(bus.rom.data(), bus.rom.size());
+    uint32_t romFp = ar.loading() || bus.rom.empty() ? 0u : stateCrc32(bus.rom.data(), bus.rom.size());
     ar(flags); ar(cartFp); ar(romFp);
     // v60 — configuration de SESSION que l'état écrasait en silence : modèle de clé
     // (le bit 16 de `flags` ne disait que « branchée »), périphérique de chaque port,
@@ -1455,6 +1458,26 @@ bool Machine::desktopMouseMove(int x, int y, bool left, bool right) {
     return true;
 }
 
+// Adaptateur joystick du port parallèle (cf. Machine::setParallelJoysticks).
+// [D] Hatari src/psg.c PSG_Get_DataRegister @ 36a8acf0 : directions actives basses,
+//     joueur 3 sur le quartet haut du port B, joueur 4 sur le quartet bas, feu du
+//     joueur 4 sur le bit 5 (STROBE) du port A.
+// Écart voulu avec Hatari : il réécrit PSGRegisters[] puis rend le verrou de lecture
+// pris à la SÉLECTION du registre, si bien que la lecture voit l'état de la lecture
+// précédente. Ici la lecture rend les lignes du moment.
+// [B] YM2149 (Yamaha, 1992, extern/datasheets/YM2149_199209.pdf) § (3) p. 6 : le bit 7
+//     de R7 à 0 met le port B en entrée ; seules ses lignes sont alors celles des joysticks.
+// [F] Le port A reste en sortie sur le ST : que relit le YM d'une sortie tirée à 0 de
+//     l'extérieur ? Hatari rend la ligne. Tranché par : une lecture de R14 sur un vrai
+//     ST, STROBE à 1 et la ligne tirée à la masse.
+void Machine::parallelPortRead(uint8_t reg, uint8_t& v) const {
+    if (!parJoyAttached_) return;
+    if (reg == 15 && !(psg.regs_[7] & 0x80))
+        v = uint8_t(((~parJoy_[0] & 0x0F) << 4) | (~parJoy_[1] & 0x0F));
+    else if (reg == 14 && (parJoy_[1] & 0x80))
+        v &= uint8_t(~0x20);
+}
+
 void Machine::keyEvent(uint8_t scancode, bool down) {
     const unsigned scan = scancode & 127;
     bool usb = isp1160.enabled() && (isp1160.device(0).kind() == UsbDevice::Kind::Keyboard ||
@@ -1487,24 +1510,33 @@ void Machine::mouseEvent(int dx, int dy, bool left, bool right) {
 
 bool Machine::saveState(std::vector<uint8_t>& out) {
     out.clear();
+    return appendState_(out);
+}
+
+bool Machine::appendState_(std::vector<uint8_t>& out) {
+    const std::size_t base = out.size();
     if (machineType_ == MachineType::Falcon) {
         lastStateError_ = "Falcon save states are not supported yet";
+        out.resize(base);
         return false;
     }
     // Taille du dernier état : un appelant qui passe un vecteur neuf à chaque trame
     // n'en paie qu'une allocation, au lieu d'une croissance géométrique sur ~1,9 Mo.
-    out.reserve(lastStateBytes_);
+    out.reserve(base + lastStateBytes_);
     if (parkedInInstruction()) { lastStateError_ = kParkedReason; return false; }
     StateArchive ar = StateArchive::saver(out);
     serializeState(ar);
-    if (!ar.ok()) { out.clear(); return false; }
+    if (!ar.ok()) { out.resize(base); return false; }
+    cpuSectionBegin_ -= base;   // relevés par serializeState sur la taille totale de `out`
+    cpuSectionEnd_ -= base;
     // Patch du CRC32 du payload à son offset fixe (le flux symétrique a écrit 0).
-    if (out.size() >= kStateHeaderSize) {
-        const uint32_t crc = stateCrc32(out.data() + kStateHeaderSize,
-                                        out.size() - kStateHeaderSize);
-        std::memcpy(out.data() + kStateCrcOffset, &crc, 4);
+    uint8_t* st = out.data() + base;
+    const std::size_t n = out.size() - base;
+    if (n >= kStateHeaderSize) {
+        const uint32_t crc = stateCrc32(st + kStateHeaderSize, n - kStateHeaderSize);
+        std::memcpy(st + kStateCrcOffset, &crc, 4);
     }
-    lastStateBytes_ = out.size();
+    lastStateBytes_ = n;
     return true;
 }
 
@@ -1780,15 +1812,15 @@ static constexpr std::size_t kMediaStateHead = 14;
 
 bool Machine::saveStateWithMedia(std::vector<uint8_t>& out) {
     out.clear();
-    std::vector<uint8_t>& st = mediaScratch_;
-    if (!saveState(st)) return false;
-    out.reserve(kMediaStateHead + st.size() + 2 * 1024 * 1024);
+    // L'état intérieur s'écrit directement à sa place, derrière l'en-tête : le recopier
+    // depuis un tampon à part coûtait ~7 % d'un retro_serialize (1,9 Mo, 2026-12-02).
+    out.reserve(kMediaStateHead + lastStateBytes_ + 2 * 1024 * 1024);
     out.resize(kMediaStateHead);
+    if (!appendState_(out)) { out.clear(); return false; }
     std::memcpy(out.data(), &kMediaStateMagic, 4);
     std::memcpy(out.data() + 4, &kMediaStateVersion, 2);
-    const uint32_t len = uint32_t(st.size());
+    const uint32_t len = uint32_t(out.size() - kMediaStateHead);
     std::memcpy(out.data() + 6, &len, 4);
-    out.insert(out.end(), st.begin(), st.end());
     const std::size_t mediaAt = out.size();
     StateArchive ar = StateArchive::saver(out);
     fdc.writeMedia(ar, 0);
