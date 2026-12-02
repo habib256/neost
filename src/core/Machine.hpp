@@ -144,7 +144,6 @@ public:
     void reset() {
         abortParked_();   // une instruction garée (blit HOG) est coupée par le reset
         cpu.heatNewEpoch();   // carte de chaleur : une nouvelle chronologie commence
-        desktopLineA_ = 0;
         if (machineType_ == MachineType::Falcon) bus.resetFalconIo();
         if (machineType_ == MachineType::Tt) {
             bus.resetTtIo();
@@ -180,7 +179,6 @@ public:
     void hardReset() {
         abortParked_();
         cpu.heatNewEpoch();
-        desktopLineA_ = 0;
         bus.ram.assign(bus.ram.size(), 0);
         if (machineType_ == MachineType::Falcon) bus.resetFalconIo();
         if (machineType_ == MachineType::Tt) {
@@ -586,7 +584,8 @@ private:
     std::size_t cpuSectionBegin_ = 0, cpuSectionEnd_ = 0;  // relevés au dernier save (archHash)
     std::size_t lastStateBytes_ = 0;      // taille du dernier saveState (réserve du suivant, hors état)
     std::vector<uint8_t> loadBackup_;     // filet de loadState, capacité réutilisée (hors état)
-    mutable uint32_t desktopLineA_ = 0; // cache hôte dérivé, validé avant chaque utilisation
+    uint32_t desktopLineABase_(int width, int height) const;   // cf. Machine.cpp
+    bool desktopMouse_(uint32_t& base, int& x, int& y, int& width, int& height) const;
     // Handlers des événements datés vidéo (positions au cycle dans la ligne).
     // Les Timers A/C/D (mode délai) sont datés par le MFP lui-même.
     void onRender();        // décode la scanline (≈ fin Display-Enable, cycle 376)

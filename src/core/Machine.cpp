@@ -19,6 +19,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <array>
+#include <functional>
 #include <cstring>
 #include <filesystem>
 #include <fstream>
@@ -1401,14 +1402,15 @@ static uint32_t stateCrc32(const uint8_t* p, std::size_t n) {
     return neost::crc32(p, n);
 }
 
-// Line-A ABI : DEV_TAB=-692, GCURX/Y=-602/-600, MOUSE_BT=-596.
-// Primaire : EmuTOS bios/lineavars.S et vdi/vdi_asm.S. Lecture seule : les
-// mouvements passent toujours par l'IKBD et le pilote souris du TOS.
-bool Machine::desktopMousePosition(int& x, int& y, int& width, int& height) const {
-    // Le bureau intégré peut ne jamais exécuter A000. Repérer le tableau ABI
-    // complet, sans adresse propre à un TOS ni injection d'instructions.
-    // Aucun résultat ambigu n'est accepté ; le cache est revalidé (reset/load).
-    width = shifter.activeWidth(); height = shifter.activeHeight();
+// Le tableau Line-A du bureau : la base unique de la RAM qui le porte, 0 sinon. Une
+// fonction de la RAM seule, relue à chaque appel. Un cache de la base trouvée (avant le
+// 2026-12-03) faisait dépendre la réponse de l'histoire de la session : base en cache
+// encore valide, un second tableau apparu ailleurs ne rendait pas la réponse ambiguë,
+// alors qu'une recherche fraîche (après une reprise d'état, qui vidait le cache) la
+// refusait. Deux reprises du même état divergeaient (pointeur tactile du cœur libretro,
+// repli de TOS). Recherche rapide : les deux premiers mots (maxima X/Y) se cherchent en
+// octets bruts là où le MMU traduit à l'identité, puis `valid` décide de chaque candidat.
+uint32_t Machine::desktopLineABase_(int width, int height) const {
     auto valid = [&](uint32_t base) {
         if (base < 692 || base > bus.ram.size() - 4 || (base & 1)
             || bus.peek16(base - 692) != width - 1 || bus.peek16(base - 690) != height - 1)
@@ -1425,15 +1427,51 @@ bool Machine::desktopMousePosition(int& x, int& y, int& width, int& height) cons
             && bus.peek16(base + 2) == width * planes / 8
             && bus.peek16(base - 2) == width * planes / 8;
     };
-    if (!valid(desktopLineA_)) {
-        desktopLineA_ = 0;
-        for (uint32_t base = 692; base + 4 <= bus.ram.size(); base += 2) {
-            if (!valid(base)) continue;
-            if (desktopLineA_) { desktopLineA_ = 0; return false; }
-            desktopLineA_ = base;
+    const std::size_t ramSize = bus.ram.size();
+    if (ramSize < 696 || width < 1 || height < 1) return 0;
+    uint32_t found = 0;
+    bool ambiguous = false;
+    auto consider = [&](uint32_t base) {
+        if (!valid(base)) return;
+        if (found) ambiguous = true;
+        found = base;
+    };
+    // L = base - 692, l'adresse des maxima ; bases paires de 692 à ramSize - 4.
+    const uint32_t lastL = uint32_t(ramSize - 696) & ~1u;
+    // Bande lue en octets bruts : peek8 y rend ram[L] (MMU à l'identité, hors des huit
+    // octets des vecteurs reset que peek8 lit dans la ROM).
+    const uint32_t limit = uint32_t(std::min<std::size_t>(bus.mmuFastLimitNow(), ramSize));
+    const uint32_t rawBegin = 8, rawEnd = limit >= 4 ? std::min(limit - 4, lastL) & ~1u : 0;   // L inclus
+    for (uint32_t L = 0; L <= lastL && !ambiguous; L += 2) {
+        if (L >= rawBegin && L <= rawEnd) {
+            const uint8_t pat[4] = {uint8_t((width - 1) >> 8), uint8_t(width - 1),
+                                    uint8_t((height - 1) >> 8), uint8_t(height - 1)};
+            const uint8_t* ram = bus.ram.data();
+            const uint8_t* end = ram + rawEnd + 4;
+            const std::boyer_moore_horspool_searcher searcher(pat, pat + 4);
+            for (const uint8_t* p = ram + L; !ambiguous;) {
+                p = std::search(p, end, searcher);
+                if (p == end) break;
+                if (((p - ram) & 1) == 0) consider(uint32_t(p - ram) + 692);
+                ++p;
+            }
+            L = rawEnd;   // le pas suivant reprend après la bande
+            continue;
         }
+        consider(L + 692);
     }
-    const uint32_t base = desktopLineA_;
+    return ambiguous ? 0 : found;
+}
+
+// Line-A ABI : DEV_TAB=-692, GCURX/Y=-602/-600, MOUSE_BT=-596.
+// Primaire : EmuTOS bios/lineavars.S et vdi/vdi_asm.S. Lecture seule : les
+// mouvements passent toujours par l'IKBD et le pilote souris du TOS.
+bool Machine::desktopMouse_(uint32_t& base, int& x, int& y, int& width, int& height) const {
+    // Le bureau intégré peut ne jamais exécuter A000. Repérer le tableau ABI
+    // complet, sans adresse propre à un TOS ni injection d'instructions.
+    // Aucun résultat ambigu n'est accepté.
+    width = shifter.activeWidth(); height = shifter.activeHeight();
+    base = desktopLineABase_(width, height);
     if (!base) return false;
     x = bus.peek16(base - 602); y = bus.peek16(base - 600);
     width = int(bus.peek16(base - 692)) + 1;
@@ -1442,11 +1480,17 @@ bool Machine::desktopMousePosition(int& x, int& y, int& width, int& height) cons
         && x < width && y < height;
 }
 
+bool Machine::desktopMousePosition(int& x, int& y, int& width, int& height) const {
+    uint32_t base;
+    return desktopMouse_(base, x, y, width, height);
+}
+
 bool Machine::desktopMouseMove(int x, int y, bool left, bool right) {
     int currentX, currentY, width, height;
-    if (!desktopMousePosition(currentX, currentY, width, height) || !ikbd.desktopMouseReady()) return false;
+    uint32_t base;
+    if (!desktopMouse_(base, currentX, currentY, width, height) || !ikbd.desktopMouseReady()) return false;
     x = std::clamp(x, 0, width - 1); y = std::clamp(y, 0, height - 1);
-    const int buttons = bus.peek16(desktopLineA_ - 596) & 3;
+    const int buttons = bus.peek16(base - 596) & 3;
     if (x != currentX || y != currentY) {
         // Un seul paquet à la fois, puis retour du pilote avant la correction
         // suivante : ni dérive à la réentrée ni accumulation pendant une pause.
@@ -1721,7 +1765,6 @@ bool Machine::loadState(const uint8_t* data, std::size_t n) {
 // par loadState et loadStateWithMedia, qui la valide AVANT de remonter les disquettes
 // — la refaire doublait le CRC de l'état à chaque reprise.
 bool Machine::loadStateBody_(const uint8_t* data, std::size_t n) {
-    desktopLineA_ = 0;
     // Carte de chaleur : tout chargement (plus tôt OU plus tard, retour arrière compris)
     // quitte la chronologie dont la carte gardait les accès.
     cpu.heatNewEpoch();
