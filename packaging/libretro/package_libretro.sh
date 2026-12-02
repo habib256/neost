@@ -55,7 +55,8 @@ esac
 # --- .info : la version du paquet, même si le module vient d'un build « dev » ----
 sed "s/^display_version = \".*\"/display_version = \"$VERSION\"/" "$INFO" > "$STAGE/info/neost_libretro.info"
 
-# --- Shaders slang (préréglage de cœur compris) -----------------------------
+# --- Shaders slang et GLSL (préréglages de cœur compris) ---------------------
+# shaders_glsl/ et NeoST.glslp sont générés du slang (tools/slang_to_glsl.py), versionnés.
 cp -R "$SRC/packaging/libretro/shaders" "$STAGE/shaders"
 
 # --- Dossier système : EmuTOS et bruits du lecteur ---------------------------
@@ -76,8 +77,12 @@ STRAY=$(find "$STAGE/system" -name '*.img' ! -name 'etos*')
 [ -z "$STRAY" ] || { echo "ERREUR : ROM non autorisée dans le paquet : $STRAY" >&2; exit 1; }
 grep -q "^display_version = \"$VERSION\"" "$STAGE/info/neost_libretro.info" \
     || { echo "ERREUR : version absente du .info" >&2; exit 1; }
-test -s "$STAGE/shaders/presets/NeoST/NeoST.slangp" \
-    || { echo "ERREUR : préréglage de cœur absent" >&2; exit 1; }
+for p in NeoST.slangp NeoST.glslp; do
+    test -s "$STAGE/shaders/presets/NeoST/$p" \
+        || { echo "ERREUR : préréglage de cœur $p absent" >&2; exit 1; }
+done
+test -s "$STAGE/shaders/shaders_glsl/neost/neost-auto.glslp" \
+    || { echo "ERREUR : shaders GLSL absents" >&2; exit 1; }
 
 # --- Zip ---------------------------------------------------------------------
 rm -f "$OUT/$NAME.zip"
