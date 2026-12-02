@@ -160,7 +160,7 @@ def worker(args):
                                 "--ref", str(work / "plain.json"), "--out", str(out), "--frames", str(frames),
                                 "--join", str(join), "--ahead", str(ahead), "--roms", str(roms)]
                                + (["--osk-join"] if osk_join else []),
-                               capture_output=True, text=True, timeout=1800)
+                               capture_output=True, text=True, errors="replace", timeout=1800)
             if r.returncode or not out.exists():
                 tail = [ln for ln in r.stderr.splitlines() if not ln.startswith("[")][-6:]
                 res[role] = f"process exit {r.returncode}: " + " | ".join(tail)
@@ -170,8 +170,13 @@ def worker(args):
         if isinstance(ref, dict) and isinstance(res.get("guest"), dict):
             g = res["guest"]["hashes"]
             p = ref["hashes"][join:]
-            bad = next((join + i for i, (a, b) in enumerate(zip(p, g)) if a != b), None)
+            # La RAM juge l'émulation. L'image peut différer un temps sans elle : le cadrage
+            # adaptatif compte son hystérésis en trames montrées (hors état), et un invité
+            # neuf n'a pas montré les mêmes.
+            bad = next((join + i for i, (a, b) in enumerate(zip(p, g)) if a[0] != b[0]), None)
             res["netplay"] = None if bad is None and len(g) == len(p) else f"diverged at frame {bad}"
+            img = [join + i for i, (a, b) in enumerate(zip(p, g)) if a[1] != b[1]]
+            res["netplay_image"] = f"{len(img)} frames framed differently, last {img[-1]}" if img else None
     except subprocess.TimeoutExpired:
         res["error"] = "timeout"
     except Exception as e:
@@ -264,8 +269,9 @@ def main():
                 elif isinstance(res.get("guest"), str):
                     problems.append(f"guest: {res['guest']}")
                 failed += bool(problems)
+                note = f"(netplay image: {res['netplay_image']})" if res.get("netplay_image") else ""
                 print(f"{'FAIL' if problems else 'OK  '} {Path(res['image']).name[:60]:60s} {res['seconds']:6.1f}s "
-                      + ("; ".join(problems) if problems else ""), flush=True)
+                      + ("; ".join(problems) if problems else note), flush=True)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     if a.json:
