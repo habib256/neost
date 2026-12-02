@@ -1264,6 +1264,222 @@ def case_osk_help_pause(module, work):
 # --- fin du lot A ---------------------------------------------------------------------
 
 
+# --- lot B --- mappage des manettes, tir automatique, profils (src/libretro/InputMap.cpp) ----
+# Programme témoin du joystick : passe en superviseur, met l'IKBD en mode événement
+# joystick ($14 : les deux ports rapportés, souris coupée), détourne joyvec (Kbdvbase) et
+# range chaque paquet après la signature JOYLOG : un octet de compte, puis par paquet
+# l'en-tête et les deux octets du tampon d'EmuTOS (joystick 0, joystick 1), 60 au plus.
+#   Super(0) ; Bconout(4, $14) ; Kbdvbase ; lea handler(pc),a1 ; move.l a1,24(a0) ; bra.s *
+#   handler: sauve a1/d0 ; idx < 180 : log[idx..idx+2] = 0(a0), 1(a0), 2(a0) ; idx += 3 ; rts
+JOY_LOG_PRG = [0x42A7, 0x3F3C, 0x0020, 0x4E41, 0x5C8F,
+               0x3F3C, 0x0014, 0x3F3C, 0x0004, 0x3F3C, 0x0003, 0x4E4D, 0x5C8F,
+               0x3F3C, 0x0022, 0x4E4E, 0x548F, 0x2040, 0x43FA, 0x0008, 0x2149, 0x0018, 0x60FE,
+               0x2F09, 0x2F00, 0x43FA, 0x002A, 0x7000, 0x1011, 0x0C00, 0x00B4, 0x6412,
+               0x5611, 0x1390, 0x0001, 0x13A8, 0x0001, 0x0002, 0x13A8, 0x0002, 0x0003,
+               0x201F, 0x225F, 0x4E75,
+               0x4A4F, 0x594C, 0x4F47] + [0] * 96
+INPUT_BLOCK = 48        # « LRINPT1\0 » + 40 octets, juste avant le bloc du clavier virtuel
+
+
+def joy_log(c):
+    """Paquets joystick reçus par le programme témoin : [(port du ST, octet)], dans l'ordre."""
+    ram = c.ram()
+    at = ram.find(b"\x4e\x75JOYLOG")          # après le rts : pas le nom 8.3 du fichier
+    assert at >= 0, "JOYLOG not in RAM"
+    at += 8
+    raw = ram[at + 1:at + 1 + ram[at]]
+    out = []
+    for k in range(0, len(raw), 3):
+        hdr, j0, j1 = raw[k:k + 3]
+        assert hdr in (0xFE, 0xFF), f"packet header {hdr:02x}"
+        out.append((0, j0) if hdr == 0xFE else (1, j1))
+    return out
+
+
+def joy_core(module, work, options=None, profile=None, name="JOYLOG.PRG", prg=None):
+    """EmuTOS US, programme témoin lancé depuis C:. `profile` : texte d'un
+    input_profiles.txt posé dans le dossier système AVANT le chargement du cœur."""
+    from libretro_frontend import Core
+    system, saves, media = sandbox(work)
+    if profile is not None:
+        (system / "neost" / "input_profiles.txt").write_text(profile)
+    opts = {"neost_tos": "etos192us.img", "neost_fast_floppy": "disabled", "neost_clock": "fixed", **(options or {})}
+    c = Core(module, system, str(saves), opts, 3, 0)
+    write_prg(media / name, prg or JOY_LOG_PRG)
+    assert c.load(media / name)
+    c.run(900)
+    return c
+
+
+def press(c, port, btns, hold=4, after=6):
+    c.pad[port] = set(btns)
+    c.run(hold)
+    c.pad[port] = set()
+    c.run(after)
+
+
+def fire(port):
+    return [(port, 0x80), (port, 0x00)]
+
+
+def case_input_ports(module, work):
+    """Joueur 1 → port 1 du ST (B tir, A haut), joueur 2 → port 0 ; l'option des ports
+    les échange ; un bouton lié à « swap_ports » les échange en partie, et l'état le garde."""
+    c = joy_core(module, work, {"neost_p1_select": "swap_ports"})
+    assert joy_log(c) == [], joy_log(c)
+    press(c, 0, {"B"})
+    press(c, 0, {"A"})
+    press(c, 1, {"B"})
+    log = joy_log(c)
+    assert log == fire(1) + [(1, 0x01), (1, 0x00)] + fire(0), f"normal ports: {log}"
+    c.set_option("neost_ports", "swapped")
+    c.run(1)
+    press(c, 0, {"B"})
+    press(c, 1, {"B"})
+    log = joy_log(c)[6:]
+    assert log == fire(0) + fire(1), f"swapped ports: {log}"
+    c.set_option("neost_ports", "auto")
+    c.run(1)
+    press(c, 0, {"SELECT"})                 # échange à chaud
+    assert any("swapped" in m for m in c.messages), c.messages[-3:]
+    blob = c.save_state()
+    tail = blob[-TRAY_BYTES - PACER_BYTES - OSK_BLOCK - INPUT_BLOCK:-TRAY_BYTES - PACER_BYTES - OSK_BLOCK]
+    assert tail[:8] == b"LRINPT1\0" and tail[8] == 1, f"input block {tail[:12]!r}"
+    press(c, 0, {"SELECT"})                 # retour à la normale…
+    assert c.load_state(blob)               # … que l'état défait
+    n = len(joy_log(c))
+    press(c, 0, {"B"})
+    log = joy_log(c)[n:]
+    assert log == fire(0), f"after reload, player 1 should be on port 0: {log}"
+    return "B fire / A up on port 1, player 2 on port 0; option and hot swap exchange them; the state keeps the swap"
+
+
+def case_input_autofire(module, work):
+    """Tir automatique : B tenu donne une alternance au rythme de l'option ; identique avec
+    anticipation et trames cachées (compteur en trames émulées, sérialisé)."""
+    c = joy_core(module, work, {"neost_p1_b": "autofire", "neost_autofire_rate": "4"})
+    start = c.save_state()
+    results = {}
+    script = [frozenset({"B"})] * 40 + [frozenset()] * 10
+    for mode in ("direct", "runahead", "hidden"):
+        assert c.load_state(start)
+        c.av_enable = 0 if mode == "hidden" else 3
+        play(c, script, runahead=mode == "runahead")
+        c.av_enable = 3
+        c.run(1)
+        blob = c.save_state()
+        end = int.from_bytes(blob[10:14], "little")
+        results[mode] = (joy_log(c), blob[:end], c.frame_hash())
+    d = results["direct"]
+    shots = d[0].count((1, 0x80))
+    assert d[0] == fire(1) * shots, f"not a clean alternation on port 1: {d[0]}"
+    assert 9 <= shots <= 11, f"{shots} shots in 40 frames at 1 per 4"
+    for mode in ("runahead", "hidden"):
+        r = results[mode]
+        assert r[0] == d[0], f"{mode}: {r[0]} vs {d[0]}"
+        assert r[1] == d[1], f"{mode}: state differs: {state_diff(d[1], r[1])}"
+        assert r[2] == d[2], f"{mode}: picture differs"
+    return f"{shots} shots in 40 frames held; identical with run-ahead and hidden frames"
+
+
+def osk_flags(c):
+    """(clavier ouvert, aide ouverte) lus dans le bloc LROSK1 d'un état."""
+    blob = c.save_state()
+    block = blob[-TRAY_BYTES - PACER_BYTES - OSK_BLOCK:-TRAY_BYTES - PACER_BYTES]
+    assert block[:6] == b"LROSK1"
+    return bool(block[8]), bool(block[9])
+
+
+def descriptor(c, port, ident):
+    from libretro_frontend import PAD
+    for p, dev, idx, i, text in c.descriptors:
+        if p == port and dev == 1 and i == PAD[ident]:
+            return text
+    return None
+
+
+def case_input_keys(module, work):
+    """Touches liées (Cconin du programme témoin) : Start = Espace par défaut, R réglé sur Q,
+    L3 réglé sur Z (le clavier virtuel lâche alors L3), Select réglé sur le clavier virtuel
+    (A y tape la touche du curseur, Select le referme sans Échap). Descripteurs à jour."""
+    c = joy_core(module, work, {"neost_p1_r": "key_q"}, name="OSKTYPE.PRG", prg=OSK_TYPE_PRG)
+    assert descriptor(c, 0, "R") == "Key Q", descriptor(c, 0, "R")
+    assert descriptor(c, 0, "L3") == "On-screen keyboard (hold: help)", descriptor(c, 0, "L3")
+    press(c, 0, {"START"})
+    press(c, 0, {"R"})
+    c.set_option("neost_p1_select", "osk")
+    c.run(1)
+    assert descriptor(c, 0, "SELECT") == "Virtual keyboard", descriptor(c, 0, "SELECT")
+    c.set_option("neost_p1_l3", "none")
+    c.run(1)
+    press(c, 0, {"L3"}, hold=40)            # tenu : ni clavier ni aide, L3 n'est plus à eux
+    assert osk_flags(c) == (False, False), f"L3 still opens the keyboard or the help: {osk_flags(c)}"
+    c.set_option("neost_p1_l3", "key_z")
+    c.run(1)
+    assert descriptor(c, 0, "L3") == "Key Z", descriptor(c, 0, "L3")
+    press(c, 0, {"L3"})
+    press(c, 0, {"SELECT"})
+    assert osk_flags(c) == (True, False), f"Select did not open the keyboard: {osk_flags(c)}"
+    press(c, 0, {"A"})
+    press(c, 0, {"SELECT"}, after=20)
+    assert osk_flags(c) == (False, False), f"Select did not close the keyboard: {osk_flags(c)}"
+    got = osk_typed(c)
+    assert got == b" qza", f"typed {got!r}"
+    return f"typed {got!r}: Start, R→Q, L3→Z, keyboard opened and closed by Select"
+
+
+PROFILE_TEST = """\
+[Witness]
+match = osk type
+p1.b = key_x Bomb
+ports = swapped
+source = bench
+"""
+
+
+def case_input_profile(module, work):
+    """Profil du dossier système reconnu au nom du contenu : annonce, ports échangés, B
+    tape X avec son libellé ; une option réglée à la main l'emporte ; l'option des
+    profils les coupe ; l'aide reprend le mappage."""
+    c = joy_core(module, work, profile=PROFILE_TEST, name="OSKTYPE.PRG", prg=OSK_TYPE_PRG)
+    assert any("Input profile: Witness" in m for m in c.messages), c.messages[-3:]
+    assert descriptor(c, 0, "B") == "Bomb (Key X)", descriptor(c, 0, "B")
+    press(c, 0, {"B"})
+    c.set_option("neost_p1_b", "key_c")
+    c.run(1)
+    assert descriptor(c, 0, "B") == "Key C", descriptor(c, 0, "B")
+    press(c, 0, {"B"})
+    c.set_option("neost_p1_b", "auto")
+    c.set_option("neost_input_profiles", "disabled")
+    c.run(1)
+    assert descriptor(c, 0, "B") == "Fire", descriptor(c, 0, "B")
+    press(c, 0, {"B"})
+    got = osk_typed(c)
+    assert got == b"xc", f"typed {got!r}"
+    return f"profile matched by name; typed {got!r}; option wins, profiles can be switched off"
+
+
+def case_input_devices(module, work):
+    """Périphériques par port : la souris Atari au joueur 1 déplace le pointeur (pas de
+    paquet joystick) ; le joystick revient ; « Turbo » tenu demande l'avance rapide."""
+    c = joy_core(module, work, {"neost_p1_r2": "turbo"})
+    from libretro_frontend import DEVICE_MOUSE
+    c.set_port(0, 1 << 8 | DEVICE_MOUSE)                 # RETRO_DEVICE_SUBCLASS(MOUSE, 0)
+    c.run(1)
+    assert descriptor(c, 0, "B") == "Mouse left button", descriptor(c, 0, "B")
+    press(c, 0, {"RIGHT", "UP"}, hold=10)
+    assert all(port == 0 for port, _ in joy_log(c)), f"mouse sent joystick packets: {joy_log(c)}"
+    n = len(joy_log(c))
+    c.set_port(0, 1)                                      # automatique : joystick
+    c.run(1)
+    press(c, 0, {"B"})
+    assert joy_log(c)[n:] == fire(1), joy_log(c)
+    press(c, 0, {"R2"})
+    assert [f for _, f in c.fastforward] == [True, False], c.fastforward
+    return "mouse device moves no joystick; joystick back; held turbo toggles fast-forward"
+# --- fin du lot B ---------------------------------------------------------------------
+
+
 CASES = {n[5:]: f for n, f in sorted(globals().items()) if n.startswith("case_")}
 
 
