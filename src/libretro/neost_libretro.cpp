@@ -2283,6 +2283,11 @@ void readHostBlock(const uint8_t* p) {
     g_s.mouseL = g_s.mouseR = g_s.pointerHeld = g_s.pointerSkip = false;
     g_s.mouseFracX = g_s.mouseFracY = 0;
     g_s.pointerQueue.clear();
+    // Rien de la session ne reste : deux sessions qui reprennent le même ancien état
+    // écrivent ensuite le même (le netplay compare les états des joueurs).
+    g_s.pointerX = g_s.pointerY = 0;
+    g_s.framesSinceLoad = 0;
+    g_s.desktopSeen = 0;
     if (!have) {
         if (polledKeyboard()) g_s.keyHeld = keys;
         return;   // ancien état : rien de tenu, comme au chargement du contenu
