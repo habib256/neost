@@ -1504,12 +1504,12 @@ uint8_t Bus::rdStePads(uint32_t a) {
     }
     switch (a) {
         // $FF9200.w : boutons feu (octet bas) + DIP Mega STE (octet haut).
-        case 0xFF9200: return uint8_t(stePads.readButtonsDip() >> 8);   // DIP
-        case 0xFF9201: return uint8_t(stePads.readButtonsDip() & 0xFF); // boutons
+        case 0xFF9200: return uint8_t(stePads.readButtonsDip(stePadButtons_[0], stePadButtons_[1]) >> 8);   // DIP
+        case 0xFF9201: return uint8_t(stePads.readButtonsDip(stePadButtons_[0], stePadButtons_[1]) & 0xFF); // boutons
         // $FF9202.w : directions + boutons (info utile dans l'octet HAUT $FF9202).
-        case 0xFF9202: return uint8_t(stePads.readDirections() >> 8);
+        case 0xFF9202: return uint8_t(stePads.readDirections(stePadButtons_[0], stePadButtons_[1]) >> 8);
         case 0xFF9203: {                     // lire l'octet bas invalide la sélection (JOYWE)
-            const uint8_t v = uint8_t(stePads.readDirections() & 0xFF);
+            const uint8_t v = uint8_t(stePads.readDirections(stePadButtons_[0], stePadButtons_[1]) & 0xFF);
             if (machine == MachineType::Ste) stePads.noteLowByteRead();
             return v;
         }

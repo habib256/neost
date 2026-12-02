@@ -12,7 +12,8 @@
 //   · un chargement de disquette accéléré tant que le moteur du lecteur tourne
 //     (trames émulées en plus, toutes fidèles : seul le temps de l'hôte change) ;
 //   · la souris du ST au stick droit, ses boutons sur L2/R2, la disquette suivante
-//     d'une liste sur R3 ;
+//     d'une liste sur R3 — liaisons, tir automatique, périphériques par port et
+//     profils par jeu dans InputMap ;
 //   · des disquettes jamais écrites à leur place : une copie privée par jeu dans le
 //     dossier des sauvegardes de RetroArch.
 //
@@ -21,6 +22,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "libretro/libretro.h"
+#include "libretro/InputMap.hpp"
 
 #include <algorithm>
 #include <array>
@@ -162,11 +164,13 @@ void scanTosFiles() {
 // Deux jeux de libellés : l'anglais est la référence (interface en anglais, CLAUDE.md),
 // le français s'affiche quand RetroArch est en français (SET_CORE_OPTIONS_V2_INTL), comme
 // le cœur de POM2. Clés et valeurs ne changent pas avec la langue.
-retro_core_option_v2_category g_categories[2][5] = {
+retro_core_option_v2_category g_categories[2][7] = {
     {
         {"system", "System", "Machine, operating system and memory. Changes apply at the next restart."},
         {"video", "Video", "Framing of the Atari picture."},
         {"input", "Input", "Joypad, mouse and keyboard."},
+        {"pad1", "Player 1 buttons", "What each button of player 1's pad does."},
+        {"pad2", "Player 2 buttons", "What each button of player 2's pad does."},
         {"media", "Media", "Floppy disks and archives."},
         {nullptr, nullptr, nullptr},
     },
@@ -174,6 +178,8 @@ retro_core_option_v2_category g_categories[2][5] = {
         {"system", "Système", "Machine, système d'exploitation et mémoire. Pris en compte au prochain redémarrage."},
         {"video", "Image", "Cadrage de l'image de l'Atari."},
         {"input", "Commandes", "Manette, souris et clavier."},
+        {"pad1", "Boutons du joueur 1", "Ce que fait chaque bouton de la manette du joueur 1."},
+        {"pad2", "Boutons du joueur 2", "Ce que fait chaque bouton de la manette du joueur 2."},
         {"media", "Supports", "Disquettes et archives."},
         {nullptr, nullptr, nullptr},
     },
@@ -245,10 +251,6 @@ void buildOptions(int lang) {
           "Zone active : jamais les bordures. Cadre entier : toujours les bordures."),
         "video", {{"adaptive", T("Adaptive", "Adaptatif")}, {"active", T("Active area", "Zone active")},
                   {"full", T("Full frame", "Cadre entier")}}, "adaptive"));
-    defs.push_back(def("neost_pad_a", T("Button A", "Bouton A"),
-        T("Many games jump with the joystick pushed up.", "Beaucoup de jeux sautent manche poussé vers le haut."),
-        "input", {{"up", T("Joystick up (jump)", "Manche vers le haut (saut)")}, {"space", T("Space", "Espace")},
-                  {"fire", T("Fire", "Tir")}}, "up"));
     defs.push_back(def("neost_mouse_stick", T("Mouse on the right stick", "Souris au stick droit"),
         T("The right analog stick moves the Atari mouse; L2 and R2 are its buttons.",
           "Le stick analogique droit déplace la souris de l'Atari ; L2 et R2 sont ses boutons."),
@@ -293,6 +295,7 @@ void buildOptions(int lang) {
           "Tant que le moteur du lecteur tourne, jusqu'à 8 trames de l'Atari par trame de l'ordinateur. "
           "L'émulation reste exacte : seule l'attente raccourcit."),
         "media", {{"enabled", on}, {"disabled", off}}, "enabled"));
+    lrinput::appendOptions(defs, fr);   // boutons des joueurs 1 et 2, ports, tir automatique…
     retro_core_option_v2_definition end{};
     defs.push_back(end);
 }
@@ -305,7 +308,6 @@ std::string optionValue(const char* key, const char* dflt) {
 
 struct RuntimeOptions {
     enum class Framing { Adaptive, Active, Full } framing = Framing::Adaptive;
-    enum class PadA { Up, Space, Fire } padA = PadA::Up;
     bool mouseStick = true;
 #if defined(__ANDROID__)
     bool pointer = true;
@@ -324,11 +326,9 @@ void readRuntimeOptions() {
     g_opt.framing = f == "active" ? RuntimeOptions::Framing::Active
                   : f == "full"   ? RuntimeOptions::Framing::Full
                                   : RuntimeOptions::Framing::Adaptive;
-    const std::string a = optionValue("neost_pad_a", "up");
-    g_opt.padA = a == "space" ? RuntimeOptions::PadA::Space
-               : a == "fire"  ? RuntimeOptions::PadA::Fire
-                              : RuntimeOptions::PadA::Up;
     g_opt.mouseStick = optionValue("neost_mouse_stick", "enabled") != "disabled";
+    lrinput::readOptions(optionValue, g_opt.mouseStick);
+    lrinput::publishDescriptors(g_env);
 #if defined(__ANDROID__)
     g_opt.pointer = optionValue("neost_pointer", "enabled") != "disabled";
 #else
@@ -365,7 +365,7 @@ struct Session {
     std::vector<uint8_t> state;            // tampon de sérialisation réutilisé
     std::size_t stateBound = 0;            // taille annoncée par retro_serialize_size
     bool overlayFullSaid = false;          // calque ACSI trop gros pour l'état : dit une fois
-    uint32_t padPrev[2] = {0, 0};          // boutons de la trame précédente (fronts)
+    std::array<bool, 128> padKeys{};       // scancodes tenus par les manettes (InputMap)
     std::array<bool, 128> keyHeld{};       // scancodes tenus par le mode clavier actif
     neost::stkeys::HeldKeys<RETROK_LAST> callbackKeys;  // touches physiques du rappel
     bool mouseL = false, mouseR = false;
@@ -1037,21 +1037,8 @@ uint32_t readPad(unsigned port) {
     return m;
 }
 
-uint8_t joyBits(uint32_t pad, bool aIsUp, bool aIsFire) {
-    uint8_t j = 0;
-    if (pad & bit(RETRO_DEVICE_ID_JOYPAD_UP)) j |= stjoy::UP;
-    if (pad & bit(RETRO_DEVICE_ID_JOYPAD_DOWN)) j |= stjoy::DOWN;
-    if (pad & bit(RETRO_DEVICE_ID_JOYPAD_LEFT)) j |= stjoy::LEFT;
-    if (pad & bit(RETRO_DEVICE_ID_JOYPAD_RIGHT)) j |= stjoy::RIGHT;
-    if (pad & bit(RETRO_DEVICE_ID_JOYPAD_B)) j |= stjoy::FIRE;
-    if ((pad & bit(RETRO_DEVICE_ID_JOYPAD_A)) && aIsUp) j |= stjoy::UP;
-    if ((pad & bit(RETRO_DEVICE_ID_JOYPAD_A)) && aIsFire) j |= stjoy::FIRE;
-    // Haut et bas ensemble n'existent pas sur un manche ST : le haut l'emporte.
-    if ((j & stjoy::UP) && (j & stjoy::DOWN)) j &= uint8_t(~stjoy::DOWN);
-    return j;
-}
-
 void insertNextDisk();
+void insertPrevDisk();
 
 // Toucher → pointeur GEM (option « Touch moves the GEM pointer »). Coordonnées
 // RETRO_DEVICE_POINTER (-0x7FFF..0x7FFF sur l'image montrée) → point du tampon dans le
@@ -1208,68 +1195,47 @@ bool checkMissingMemory() {
     return true;
 }
 
-// Boutons de la manette du joueur 1 qui tapent une touche du ST.
-struct PadKey { unsigned id; uint8_t scancode; };
-constexpr PadKey kPadKeys[] = {
-    {RETRO_DEVICE_ID_JOYPAD_Y, 0x39},        // Espace
-    {RETRO_DEVICE_ID_JOYPAD_X, 0x1C},        // Return
-    {RETRO_DEVICE_ID_JOYPAD_START, 0x39},    // Espace : « press space to start »
-    {RETRO_DEVICE_ID_JOYPAD_SELECT, 0x01},   // Esc
-    {RETRO_DEVICE_ID_JOYPAD_L, 0x3B},        // F1
-    {RETRO_DEVICE_ID_JOYPAD_R, 0x3C},        // F2
-};
-
+// Manettes → Machine (liaisons, périphériques, tir automatique : InputMap). Les touches
+// tapées par les manettes partent sur leurs fronts seulement, pour ne pas écraser le
+// clavier ; g_s.padKeys retient ce qui a été envoyé.
 void applyInput() {
     Machine& m = *g_s.machine;
     if (g_inputPoll) g_inputPoll();
-    const uint32_t p0 = readPad(0), p1 = readPad(1);
-    const bool aUp = g_opt.padA == RuntimeOptions::PadA::Up;
-    const bool aFire = g_opt.padA == RuntimeOptions::PadA::Fire;
-    // Joueur 1 → port 1 du ST (celui des jeux) ; joueur 2 → port 0 (celui de la souris).
-    m.setJoysticks(joyBits(p1, aUp, aFire), joyBits(p0, aUp, aFire));
-
-    // Touches tapées par la manette : fronts seulement, pour ne pas écraser le clavier.
-    const uint32_t changed = p0 ^ g_s.padPrev[0];
-    bool spaceWas = false, spaceNow = false;
-    for (const PadKey& k : kPadKeys) {
-        if (k.scancode == 0x39) {   // Espace a trois sources (Y, Start, A) : OU logique
-            spaceWas |= (g_s.padPrev[0] & bit(k.id)) != 0;
-            spaceNow |= (p0 & bit(k.id)) != 0;
-            continue;
-        }
-        if (changed & bit(k.id)) m.keyEvent(k.scancode, (p0 & bit(k.id)) != 0);
+    lrinput::PadState pads[lrinput::kPorts];
+    for (unsigned p = 0; p < lrinput::kPorts; ++p) {
+        if (!lrinput::readsPad(p)) continue;
+        pads[p].buttons = readPad(p);
+        pads[p].lx = int16_t(g_inputState(p, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_LEFT, RETRO_DEVICE_ID_ANALOG_X));
+        pads[p].ly = int16_t(g_inputState(p, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_LEFT, RETRO_DEVICE_ID_ANALOG_Y));
+        pads[p].rx = int16_t(g_inputState(p, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_RIGHT, RETRO_DEVICE_ID_ANALOG_X));
+        pads[p].ry = int16_t(g_inputState(p, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_RIGHT, RETRO_DEVICE_ID_ANALOG_Y));
     }
-    if (g_opt.padA == RuntimeOptions::PadA::Space) {
-        spaceWas |= (g_s.padPrev[0] & bit(RETRO_DEVICE_ID_JOYPAD_A)) != 0;
-        spaceNow |= (p0 & bit(RETRO_DEVICE_ID_JOYPAD_A)) != 0;
-    }
-    if (spaceWas != spaceNow) m.keyEvent(0x39, spaceNow);
-    if ((changed & bit(RETRO_DEVICE_ID_JOYPAD_R3)) && (p0 & bit(RETRO_DEVICE_ID_JOYPAD_R3))) insertNextDisk();
-    g_s.padPrev[0] = p0;
-    g_s.padPrev[1] = p1;
+    const lrinput::Frame f = lrinput::step(pads);
+    m.setJoysticks(f.ikbd[0], f.ikbd[1]);
+    // DB15 du STE : après setJoysticks, qui y recopierait les DB9.
+    m.setStePads(f.steWired, f.steDir[0], f.steDir[1], f.steBtn[0], f.steBtn[1]);
+    for (int pad = 0; pad < 2; ++pad)
+        if (f.steAnalog[pad]) m.bus.setStePadAnalog(pad, f.steAx[pad], f.steAy[pad]);
+    m.setParallelJoysticks(f.parallel, f.par[0], f.par[1]);
+    for (std::size_t sc = 1; sc < f.keys.size(); ++sc)
+        if (f.keys[sc] != g_s.padKeys[sc]) m.keyEvent(uint8_t(sc), f.keys[sc]);
+    g_s.padKeys = f.keys;
+    if (f.actions & lrinput::kActNextDisk) insertNextDisk();
+    if (f.actions & lrinput::kActPrevDisk) insertPrevDisk();
+    if (f.actions & lrinput::kActSwapPorts)
+        notify(lrinput::portsSwapped() ? "Joystick ports swapped: player 1 on port 0"
+                                       : "Joystick ports normal: player 1 on port 1", 2000);
+    lrinput::applyTurbo(g_env, f.turbo);
 
     if (polledKeyboard()) pollKeyboard(m);
 
-    // Souris : celle de l'hôte (ou du port 4 réglé pour le netplay), plus le stick droit,
-    // boutons gauche/droit ou L2/R2.
+    // Souris : celle de l'hôte (ou du port 4 réglé pour le netplay), plus les manettes
+    // (stick droit du joueur 1, périphérique « souris Atari », boutons liés).
     const unsigned mp = (g_portDevice[kMousePort] & RETRO_DEVICE_MASK) == RETRO_DEVICE_MOUSE ? kMousePort : 0;
-    double dx = g_inputState(mp, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_X);
-    double dy = g_inputState(mp, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_Y);
-    bool l = g_inputState(mp, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_LEFT) != 0;
-    bool r = g_inputState(mp, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_RIGHT) != 0;
-    if (g_opt.mouseStick) {
-        auto axis = [](int v) {
-            const double a = double(v) / 32768.0;
-            const double dead = 0.15;
-            if (std::fabs(a) < dead) return 0.0;
-            const double s = (std::fabs(a) - dead) / (1.0 - dead);
-            return (a < 0 ? -1.0 : 1.0) * s * s * 8.0;   // ≤ 8 px par trame, courbe douce
-        };
-        dx += axis(g_inputState(0, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_RIGHT, RETRO_DEVICE_ID_ANALOG_X));
-        dy += axis(g_inputState(0, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_RIGHT, RETRO_DEVICE_ID_ANALOG_Y));
-        l = l || (p0 & bit(RETRO_DEVICE_ID_JOYPAD_L2));
-        r = r || (p0 & bit(RETRO_DEVICE_ID_JOYPAD_R2));
-    }
+    double dx = g_inputState(mp, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_X) + f.mouseDx;
+    double dy = g_inputState(mp, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_Y) + f.mouseDy;
+    const bool l = g_inputState(mp, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_LEFT) != 0 || f.mouseL;
+    const bool r = g_inputState(mp, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_RIGHT) != 0 || f.mouseR;
     const double k = g_opt.mouseSpeed / 100.0;
     g_s.mouseFracX += dx * k;
     g_s.mouseFracY += dy * k;
@@ -1277,7 +1243,7 @@ void applyInput() {
     g_s.mouseFracX -= ix;
     g_s.mouseFracY -= iy;
     const bool pointerBusy = applyPointer(m, l, r);
-    g_s.inputHeld = p0 || p1 || l || r || pointerBusy ||
+    g_s.inputHeld = f.held || l || r || pointerBusy ||
                     std::find(g_s.keyHeld.begin(), g_s.keyHeld.end(), true) != g_s.keyHeld.end();
     if (pointerBusy) return;   // le pointeur absolu a la souris cette trame
     if (ix || iy || l != g_s.mouseL || r != g_s.mouseR) {
@@ -1287,34 +1253,7 @@ void applyInput() {
     }
 }
 
-void setInputDescriptors() {
-    static const retro_input_descriptor desc[] = {
-        {0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_LEFT, "Joystick left"},
-        {0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_UP, "Joystick up"},
-        {0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_DOWN, "Joystick down"},
-        {0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_RIGHT, "Joystick right"},
-        {0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_B, "Fire"},
-        {0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_A, "Jump (up) / option"},
-        {0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_Y, "Space"},
-        {0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_X, "Return"},
-        {0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_START, "Space"},
-        {0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_SELECT, "Esc"},
-        {0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_L, "F1"},
-        {0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_R, "F2"},
-        {0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_L2, "Mouse left button"},
-        {0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_R2, "Mouse right button"},
-        {0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_R3, "Next disk"},
-        {0, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_RIGHT, RETRO_DEVICE_ID_ANALOG_X, "Mouse X"},
-        {0, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_RIGHT, RETRO_DEVICE_ID_ANALOG_Y, "Mouse Y"},
-        {1, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_LEFT, "Joystick 0 left"},
-        {1, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_UP, "Joystick 0 up"},
-        {1, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_DOWN, "Joystick 0 down"},
-        {1, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_RIGHT, "Joystick 0 right"},
-        {1, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_B, "Joystick 0 fire"},
-        {0, 0, 0, 0, nullptr},
-    };
-    g_env(RETRO_ENVIRONMENT_SET_INPUT_DESCRIPTORS, const_cast<retro_input_descriptor*>(desc));
-}
+void setInputDescriptors() { lrinput::publishDescriptors(g_env); }
 
 // =============================================================================
 //  Disquettes : interface de changement (RETRO_ENVIRONMENT_SET_DISK_CONTROL_EXT)
@@ -1387,6 +1326,17 @@ void insertNextDisk() {
     if (diskSetEject(false))
         notify("Drive A: " + diskLabel(next) + " (" + std::to_string(next + 1) + "/" +
                std::to_string(g_s.playlist.size()) + ")");
+}
+
+// Disquette précédente de la liste (action liable, cf. InputMap).
+void insertPrevDisk() {
+    if (g_s.playlist.size() < 2) return;
+    const unsigned n = unsigned(g_s.playlist.size());
+    const unsigned prev = g_s.diskIndex >= n ? n - 1 : (g_s.diskIndex + n - 1) % n;
+    diskSetEject(true);
+    g_s.diskIndex = prev;
+    if (diskSetEject(false))
+        notify("Drive A: " + diskLabel(prev) + " (" + std::to_string(prev + 1) + "/" + std::to_string(n) + ")");
 }
 
 // =============================================================================
@@ -1673,7 +1623,8 @@ bool loadContent(const char* path) {
     g_s.av.reset();
     g_s.pacer.reset();
     g_s.rw = 0;
-    g_s.padPrev[0] = g_s.padPrev[1] = 0;
+    g_s.padKeys.fill(false);
+    lrinput::resetRuntime();
     g_s.keyHeld.fill(false);
     g_s.callbackKeys = {};
     g_s.mouseL = g_s.mouseR = false;
@@ -1772,7 +1723,18 @@ bool loadContentOrDrop(const char* path) {
     g_s.content = path ? path : "";
     g_s.triedTos.clear();
     g_s.tosOverride.clear();
-    if (loadContent(path)) { publishMemoryMap(); return true; }
+    if (loadContent(path)) {
+        publishMemoryMap();
+        // Profil d'entrée du titre (nom ou empreinte du contenu et de ses disquettes).
+        std::vector<std::string> names{g_s.content};
+        for (const Disk& d : g_s.playlist) names.push_back(d.path);
+        const std::string title = lrinput::selectProfile(names);
+        lrinput::readOptions(optionValue, g_opt.mouseStick);   // ports du profil
+        lrinput::resetRuntime();
+        lrinput::publishDescriptors(g_env);
+        if (!title.empty()) notify("Input profile: " + title, 3000);
+        return true;
+    }
     g_s.machine.reset();
     g_s.playlist.clear();
     return false;
@@ -1792,6 +1754,7 @@ RETRO_API void retro_set_environment(retro_environment_t cb) {
     const char* dir = nullptr;
     if (cb(RETRO_ENVIRONMENT_GET_SYSTEM_DIRECTORY, &dir) && dir) g_systemDir = dir;
     scanTosFiles();
+    lrinput::loadProfiles(systemNeostDir());
     buildOptions(0);
     buildOptions(1);
     unsigned lang = RETRO_LANGUAGE_ENGLISH;
@@ -1826,19 +1789,7 @@ RETRO_API void retro_set_environment(retro_environment_t cb) {
         vars.push_back({nullptr, nullptr});
         cb(RETRO_ENVIRONMENT_SET_VARIABLES, vars.data());
     }
-    static const retro_controller_description pads[] = {
-        {"Atari joystick", RETRO_DEVICE_JOYPAD},
-    };
-    static const retro_controller_description keyboards[] = {
-        {"None", RETRO_DEVICE_NONE}, {"Keyboard (for netplay)", RETRO_DEVICE_KEYBOARD},
-    };
-    static const retro_controller_description mice[] = {
-        {"None", RETRO_DEVICE_NONE}, {"Mouse (for netplay)", RETRO_DEVICE_MOUSE},
-    };
-    static const retro_controller_info ports[] = {
-        {pads, 1}, {pads, 1}, {keyboards, 2}, {mice, 2}, {nullptr, 0},
-    };
-    cb(RETRO_ENVIRONMENT_SET_CONTROLLER_INFO, const_cast<retro_controller_info*>(ports));
+    cb(RETRO_ENVIRONMENT_SET_CONTROLLER_INFO, const_cast<retro_controller_info*>(lrinput::controllerInfo()));
 }
 
 RETRO_API void retro_set_video_refresh(retro_video_refresh_t cb) { g_video = cb; }
@@ -1918,6 +1869,8 @@ RETRO_API void retro_set_controller_port_device(unsigned port, unsigned device) 
     // Le clavier change de main (relu ↔ rappels) : ce que l'autre mode tenait est relâché.
     if (port == kKeyboardPort) releaseKeyboard();
     g_portDevice[port] = device;
+    lrinput::setPortDevice(port, device);
+    if (g_s.machine) lrinput::publishDescriptors(g_env);
 }
 
 RETRO_API void retro_reset(void) {
@@ -2023,6 +1976,10 @@ constexpr std::size_t kTrayBytes = sizeof(kTrayTag) + sizeof(uint32_t);
 // du synthétiseur. Le bloc précède le tiroir pour que les anciens lecteurs le retrouvent.
 constexpr char kPacerTag[] = "LRPACE1";
 constexpr std::size_t kPacerBytes = sizeof(kPacerTag) + sizeof(double);
+// Entrées (InputMap : échange des ports, boutons de la trame précédente, compteurs du tir
+// automatique), avant le bloc de la fraction d'échantillon : rejouées à l'identique sous
+// anticipation, retour arrière et netplay. Un ancien état sans ce bloc les remet à zéro.
+constexpr std::size_t kInputBytes = lrinput::kStateBytes;
 
 void restoreDiskControl(const uint8_t* data, std::size_t size) {
     const unsigned count = diskCount();
@@ -2074,7 +2031,7 @@ RETRO_API size_t retro_serialize_size(void) {
         // Avec un disque dur, la place du calque d'écriture : 4 Mo de secteurs écrits,
         // large pour des sauvegardes de jeu ; au-delà, l'état ne tient plus (dit une fois).
         const bool hardDisk = g_s.machine->fdc.acsiAnyImage() || !g_s.machine->bus.ttScsi.mountedPath().empty();
-        const std::size_t want = g_s.state.size() + kTrayBytes + 1024u * 1024u
+        const std::size_t want = g_s.state.size() + kTrayBytes + kPacerBytes + kInputBytes + 1024u * 1024u
                                  + (hardDisk ? kAcsiOverlayReserve : 0);
         if (want > g_s.stateBound) g_s.stateBound = want;
     }
@@ -2083,7 +2040,7 @@ RETRO_API size_t retro_serialize_size(void) {
 
 RETRO_API bool retro_serialize(void* data, size_t size) {
     if (!g_s.machine || !g_s.machine->saveStateWithMedia(g_s.state)) return false;   // blit HOG garé : trame sautée
-    if (g_s.state.size() + kPacerBytes + kTrayBytes > size) {
+    if (g_s.state.size() + kInputBytes + kPacerBytes + kTrayBytes > size) {
         logf(RETRO_LOG_WARN, "state of %zu bytes does not fit in %zu\n", g_s.state.size(), size);
         if (g_s.machine->fdc.acsiOverlayBytes() + g_s.machine->bus.ttScsi.overlayBytes() > kAcsiOverlayReserve && !g_s.overlayFullSaid) {
             g_s.overlayFullSaid = true;
@@ -2096,7 +2053,8 @@ RETRO_API bool retro_serialize(void* data, size_t size) {
     auto* bytes = static_cast<uint8_t*>(data);
     auto* tail = bytes + size - kTrayBytes;
     auto* pacer = tail - kPacerBytes;
-    std::memset(bytes + g_s.state.size(), 0, size - g_s.state.size() - kTrayBytes - kPacerBytes);
+    std::memset(bytes + g_s.state.size(), 0, size - g_s.state.size() - kTrayBytes - kPacerBytes - kInputBytes);
+    lrinput::saveState(pacer - kInputBytes);
     const double carry = g_s.pacer.carry();
     std::memcpy(pacer, kPacerTag, sizeof(kPacerTag));
     std::memcpy(pacer + sizeof(kPacerTag), &carry, sizeof(carry));
@@ -2122,6 +2080,11 @@ RETRO_API bool retro_unserialize(const void* data, size_t size) {
             std::memcpy(&carry, pacer + sizeof(kPacerTag), sizeof(carry));
     }
     g_s.pacer.reset(carry);
+    // Entrées : le bloc d'InputMap s'il est là ; les touches que tiennent les boutons
+    // restaurés sont déjà tenues dans l'IKBD restauré (pas de second appui).
+    if (size >= kTrayBytes + kPacerBytes + kInputBytes)
+        lrinput::loadState(bytes + size - kTrayBytes - kPacerBytes - kInputBytes);
+    g_s.padKeys = lrinput::keysBefore();
     return true;
 }
 

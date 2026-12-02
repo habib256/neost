@@ -225,8 +225,18 @@ if(NEOST_BUILD_LIBRETRO)
     if(NOT NEOST_PIC)
         message(FATAL_ERROR "NEOST_BUILD_LIBRETRO exige -DNEOST_PIC=ON")
     endif()
-    add_library(neost_libretro SHARED src/libretro/neost_libretro.cpp)
+    add_library(neost_libretro SHARED src/libretro/neost_libretro.cpp src/libretro/InputMap.cpp)
     target_link_libraries(neost_libretro PRIVATE neost_core)
+    # Profils d'entrée par jeu (data/libretro/input_profiles.txt), compilés dans le module
+    # en chaîne brute : le cœur n'a pas d'autre fichier à livrer. Réécrit seulement s'il
+    # change (configure_file), pour ne pas recompiler InputMap.cpp à chaque configuration.
+    file(READ data/libretro/input_profiles.txt NEOST_INPUT_PROFILES)
+    file(WRITE "${CMAKE_BINARY_DIR}/generated/libretro_generated/InputProfiles.inc.tmp"
+        "R\"NEOSTPROFILES(${NEOST_INPUT_PROFILES})NEOSTPROFILES\"\n")
+    configure_file("${CMAKE_BINARY_DIR}/generated/libretro_generated/InputProfiles.inc.tmp"
+        "${CMAKE_BINARY_DIR}/generated/libretro_generated/InputProfiles.inc" COPYONLY)
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS data/libretro/input_profiles.txt)
+    target_include_directories(neost_libretro PRIVATE "${CMAKE_BINARY_DIR}/generated")
     target_compile_definitions(neost_libretro PRIVATE NEOST_VERSION_STR="${NEOST_VERSION_STR}")
     target_compile_options(neost_libretro PRIVATE ${NEOST_STRICT_OPTS})
     set_target_properties(neost_libretro PROPERTIES PREFIX "" OUTPUT_NAME neost_libretro
