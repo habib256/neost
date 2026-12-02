@@ -542,7 +542,8 @@ Le **cinquième frontend** existe depuis le 2026-11-25 : `src/libretro/neost_lib
 catégories (anglais, français), copies privées des disquettes, archives `.zip`/`.gz`,
 chargement accéléré, machine automatique, autorun des disquettes non amorçables,
 disquettes sœurs, ports clavier et souris du netplay, shaders slang, archives `.7z`, module
-macOS universel. Jugé par `tools/run_libretro.py` et `tools/check_slang.py`, en CI (job
+macOS universel ; depuis le 2026-12-03, clavier virtuel et aide, mappage des boutons et
+profils par jeu, triches, options du joueur, shaders GLSL et sortie RF. Jugé par `tools/run_libretro.py` et `tools/check_slang.py`, en CI (job
 « Cœur libretro ») ; un zip par hôte sort de `release.yml` (jobs `libretro*`). État et
 règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libretro/README.md`.
 
@@ -551,8 +552,9 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
   autorun de Bubble Ghost (STX), options en français, géométrie 320 × 200 à 1,6 annoncée
   d'emblée, préréglage `presets/NeoST/NeoST.slangp` chargé seul et ses 5 passes compilées
   sous Vulkan (MoltenVK) et Metal, captures F8 avec lignes de balayage et courbure. Restent
-  les autres hôtes, le pilote GLES (Pi, Android ; il ne lit que le GLSL), et l'anticipation
-  et le retour arrière joués à la main. Sous macOS, `--max-frames-ss` ne capture rien (Vulkan
+  les autres hôtes, le pilote GLES (Pi, Android ; les `.glslp` générés sont livrés depuis le
+  2026-12-03, jamais essayés sur l'appareil), et l'anticipation et le retour arrière joués
+  à la main. Sous macOS, `--max-frames-ss` ne capture rien (Vulkan
   comme Metal) : capturer par F8 en jeu. Le pilote **Metal** de RetroArch (1.22.2, macOS)
   ralentit tout, accélération du chargement coupée comprise, sauf bouton du touchpad tenu
   (Cocoa fait alors tourner sa boucle autrement) ; Vulkan charge seul. Défaut de RetroArch,
@@ -574,14 +576,6 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
 - **Shaders : le bureau rattrape le module** · P3 ⭘ — `CrtEffectStack` n'a ni la passe de
   câble ni le halo, que le slang a repris de POM2 ; et le choix automatique du moniteur
   (SC1224/SM124 selon la hauteur) n'existe qu'en slang. Une seule source pour les deux.
-- **Rapport d'aspect selon la cadence** · P3 ⭘ *(proposé)* — le bureau et le futur module
-  supposent qu'un pixel de basse résolution vaut 2 × 2 pixels mono. Sur un téléviseur, la
-  zone active ne garde pas le même aspect à 50 et à 60 Hz (lignes visibles et durée utile de
-  la ligne différentes) : poser l'aspect sur l'horloge pixel du ST et les normes PAL/NTSC,
-  avec leurs sources, en option *Aspect : moniteur / téléviseur*.
-- **Sortie RF : composite PAL** · P3 ⭘ *(proposé)* — codage et décodage composite PAL pour
-  le préréglage `neost-rf` (modulateur des STFM). N'existe ni dans NeoST ni dans POM2 (NTSC
-  Apple II seulement).
 - **Clavier : une table de position neutre** · P3 ⭘ *(proposé)* — GLFW (`StKeys.cpp`) et
   Android ont chacun leur table touche → scancode ST ; libretro en ajouterait une troisième
   (`RETROK_*`). Une table indexée par position (usage HID USB), chaque frontend n'y branchant
@@ -598,9 +592,36 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
 - **Campagne IPF** · P2 ⏸ médias — un seul titre IPF validé (*Hammerfist*). Passer un lot
   d'IPF fourni par l'auteur au boot et au premier écran de jeu, noter ce que l'absence de
   DPLL pendant l'émulation fait tomber. Préalable à toute annonce « IPF sans capsimg ».
-- **Mesure face à hatariB** · P3 ⭘ *(proposé)* — taille et coût d'un état, coût d'une trame
+- **Mesure face à hatariB** · P3 ⏸ décision — taille et coût d'un état, coût d'une trame
   d'anticipation, sur le même Mac et le même contenu, pour que l'argument « états bon
-  marché » porte des chiffres des deux côtés.
+  marché » porte des chiffres des deux côtés. Le banc existe (`tools/libretro_bench.py
+  --module <cœur>`, 2026-12-03) ; il manque le module hatariB, à fournir par l'auteur
+  (télécharger et exécuter un cœur tiers n'a pas été fait sans son accord).
+- **Module livré en PGO+LTO** · P3 ⏸ décision — `tools/build_libretro_pgo.sh` gagne 14 à
+  24 % par trame émulée (clang seulement, états identiques au module -O3) ; le brancher ou
+  non sur `package_libretro.sh` et `release.yml`, hôte par hôte (GCC et MinGW à écrire).
+- **Jagpad, palettes et adaptateur parallèle : témoins** · P2 ⭘ — les périphériques du lot
+  d'entrées (2026-12-02) compilent et se règlent, mais aucun programme ne les exerce ; la
+  matrice du Jagpad et le câblage de l'adaptateur sont de grade F (repris d'Hatari). Un
+  témoin 68000 par périphérique au banc, puis un titre réel par périphérique, et des
+  profils vérifiés sur les jeux (les deux livrés ne le sont pas).
+- **Clavier virtuel : essai dans RetroArch et sur Android** · P2 ⭘ — L3 long, deux doigts,
+  souris vue comme pointeur, lisibilité sur téléviseur, moyenne résolution (non capturée),
+  son pendant la pause de l'aide. Avec le Jagpad au joueur 1, L3 n'ouvre plus le clavier :
+  il faut lui lier un bouton ; la section « On-screen keyboard » de l'aide dit toujours
+  « Select, L3 : Close » quand L3 est relié à autre chose.
+- **Clavier virtuel : géométrie cotée et légendes** · P3 ⭘ — remplacer les largeurs de
+  mémoire (grade E) par une photo cotée du clavier ST ; lire la langue du clavier dans la
+  NVRAM pour les TOS multilingues au lieu de la première table de la ROM.
+- **Shaders GLSL et `neost-rf` sur un vrai pilote** · P2 ⭘ — la branche GLES 2 des `.glsl`
+  n'est que compilée par glslang ; le job CI « Rendu slang contre GLSL » n'a jamais tourné ;
+  `neost-rf` demande du `highp` en fragment (faux sur un Mali-400) et son coût sur un Pi
+  n'est pas mesuré. Ce qui trancherait ses grades F : le schéma du modulateur du STFM.
+- **États : écrire dans le tampon du frontend** · P3 ⭘ *(proposé)* — un `StateArchive` sur
+  tampon brut épargnerait le `memcpy` final, environ 20 % d'une sauvegarde (mesure du
+  2026-12-03, `docs/LIBRETRO.md`).
+- **Profils d'entrée relus à chaud** · P3 ⭘ *(proposé)* — `system/neost/input_profiles.txt`
+  n'est lu qu'au chargement du cœur.
 - **Android : bits joystick nommés** · P3 ⭘ *(proposé)* — `readPad` (`main_android.cpp`) compose
   l'octet en littéraux ; `io/StJoyBits.hpp` les nomme désormais sans GLFW.
 

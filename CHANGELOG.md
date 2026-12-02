@@ -1,5 +1,35 @@
 # Changelog — NeoST
 
+## 2026-12-03 — Cœur libretro : clavier virtuel, manettes, triches, options, shaders
+
+Branche `libretro-best`, cinq lots ; banc `tools/run_libretro.py` à 62 cas.
+
+- **Clavier virtuel et aide** (`src/libretro/Osk.cpp`) : clavier du ST dessiné dans une
+  copie de la trame, légendes lues dans la ROM du TOS, navigation à la manette, au toucher
+  et à la souris, écran d'aide avec pause. Son état d'entrée voyage dans l'état sérialisé
+  (bloc `LROSK1`) : anticipation, retour arrière et netplay tapent les mêmes touches.
+- **Manettes** (`src/libretro/InputMap.cpp`) : chaque bouton des joueurs 1 et 2 se lie à
+  un tir, un tir automatique, une touche du ST, un bouton de souris ou une action ;
+  échange des ports à chaud ; périphériques par port (souris, Jagpad, palettes, adaptateur
+  parallèle quatre joueurs — ces trois derniers sans programme témoin) ; profils par jeu
+  (`data/libretro/input_profiles.txt`). État d'entrée dans le bloc `LRINPT1`.
+- **Triches** (`retro_cheat_set`) : écritures octet, mot, long et conditionnelles, avant
+  chaque trame émulée, hors de l'état.
+- **Options du joueur** : aspect télévision (1,47 à 50 Hz, 1,23 à 60 Hz) ou moniteur,
+  volumes du YM2149 et du son DMA, séparation stéréo, norme vidéo imposée, démarrage
+  accéléré, lecteur B, protection en écriture (`Fdc::setForceWriteProtect`), écritures
+  jetées, témoins des lecteurs, messages en français.
+- **États deux fois plus rapides** : CRC-32 d'ARMv8 en trois flux (`src/util/Crc32.cpp`),
+  `saveStateWithMedia` sans tampon intermédiaire ; 0,26 ms par sauvegarde au bureau contre
+  0,52. Valeurs et format inchangés. Banc `tools/libretro_bench.py`, build PGO+LTO
+  `tools/build_libretro_pgo.sh` (non branché sur les paquets).
+- **Shaders** : GLSL généré depuis le slang pour le pilote « gl » (`tools/slang_to_glsl.py`,
+  `tools/check_glsl.py`, `tools/render_shaders.py`) ; préréglage `neost-rf`, composite PAL
+  (Rec. ITU-R BT.470-6). Le masque du verre est décalé de 0,2 cellule : le centre de
+  l'écran tombait sur une de ses marches.
+- Non vérifié : un vrai RetroArch, un pilote GLES, Android. Détail et limites →
+  `docs/LIBRETRO.md` ; restes → `TODO.md` § 7.
+
 ## 2026-11-30 — Moira amont : `67e7a468` → `57a7035f`
 
 - Quatorze commits de l'amont intégrés par fusion à trois voies : interface

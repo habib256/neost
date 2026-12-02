@@ -98,8 +98,29 @@ copy to start afresh from its original.
   and no key or button is held, NeoST runs up to eight Atari frames per host
   frame. The emulation stays exact; only the waiting is shorter (a 330 KB
   program loads about twice as fast).
+- **Fast boot.** From power-on until the TOS first looks at the floppy drives
+  (the memory test of TOS 2.06), NeoST also runs up to eight Atari frames per
+  host frame (**Media → Fast boot**).
 - **Cheats and memory tools** see the ST-RAM at address 0, big-endian as on the
-  68000, even after an automatic restart on another machine.
+  68000, even after an automatic restart on another machine. Cheat codes write
+  memory before every emulated frame: `AAAAAA:VV` (byte), `AAAAAA:VVVV` (word),
+  `AAAAAA:VVVVVVVV` (long), `AAAAAA?CC:VV` (only while the byte there is `CC`),
+  several codes joined by `+`, `;`, `,` or a new line. A refused code is named
+  in a notification.
+- **Drive B, write protection.** **Media → Drive B** leaves it empty, puts the
+  second disk of the list in it (a two-disk game then reads both without a
+  swap) or disconnects it. **Write-protect floppies** slides the tab of every
+  disk; **Disk writes → Discarded** lets a program write and forgets it at the
+  end. Your original files are never written either way.
+- **PAL or NTSC.** **System → Video standard** forces 50 or 60 Hz on an ST, STE
+  or Mega machine whatever the TOS says (after a restart; a state only loads
+  under the standard it was made with).
+- **A TV or a monitor.** **Video → Aspect ratio**: *Monitor* shows every
+  resolution at 16:10, as an Atari monitor is usually set; *Television* shows
+  the 4:3 picture of a TV set, wider pixels at 50 Hz than at 60 Hz.
+- **Sound.** **Audio** sets the volume of the YM2149 and of the STE's DMA sound
+  separately, and the stereo separation of the STE (lower it for headphones).
+- **Drive lights.** RetroArch's LED interface gets the lights of drives A and B.
 - **Exact states.** A save state weighs 2 to 4 MB with its floppies, takes
   under a millisecond on a recent computer, and replays exactly: run-ahead,
   rewind and netplay work. It also carries what a game wrote on a protected
@@ -111,7 +132,7 @@ copy to start afresh from its original.
 |---|---|
 | D-pad, left stick | Joystick (port 1) |
 | B | Fire |
-| A | Joystick up, to jump (**Input → Button A**: up, Space or Fire) |
+| A | Joystick up, to jump |
 | Y, Start | Space |
 | X | Return |
 | Select | Esc |
@@ -119,6 +140,36 @@ copy to start afresh from its original.
 | Right stick | Mouse |
 | L2, R2 | Mouse buttons |
 | R3 | Next disk of the playlist |
+| L3 | On-screen keyboard (hold: help) |
+
+**Every button can be changed** in the core options (**Player 1** and **Player
+2**): fire, autofire (**Input → Autofire rate**), joystick up, any useful ST
+key, a mouse button, the on-screen keyboard, the help screen, next or previous
+disk, swapping the joystick ports, or fast-forward while held. A button left on
+*Automatic* takes the game's profile if there is one, else the table above.
+
+**On-screen keyboard.** L3, or a two-finger tap on a touch screen, opens the
+ST keyboard over the picture, with the legends of your TOS's country. D-pad to
+move, A or B to type (hold to keep the key down), Y Space, X Return, L sticky
+Shift, R moves the keyboard to the top or the bottom, Start shows the help,
+Select or L3 closes. You can also touch or click a key. While it is open the
+first pad no longer moves the joystick. Holding L3 shows the help screen: the
+controls in force, the machine, the TOS and the disk; **Input → Pause while
+help is shown** freezes the Atari meanwhile. What you type replays exactly
+under run-ahead, rewind and netplay; touches are local, so use the pad to type
+in netplay.
+
+**Devices.** Each port can be set in **Quick Menu → Controls**: joystick, Atari
+mouse, the STE's enhanced joypad (Jaguar pad: A/B/C, Pause, Option and the
+keypad) or its paddles; players 3 and 4 can be the joysticks of the
+parallel-port adapter. **Input → Joystick ports** swaps ports 0 and 1, and a
+button can do it while playing. The enhanced joypad, the paddles and the
+adapter have not been checked against a game yet.
+
+**Game profiles.** A recognised game gets its own bindings and button names
+(`input_profiles.txt`, built into the core). Add yours, in the same format, in
+`system/neost/input_profiles.txt`; an option you set by hand always wins, and
+**Input → Game input profiles** turns them all off.
 
 The second RetroPad is joystick port 0. The keyboard and the host mouse work
 too; turn on **Game Focus** (Scroll Lock) if RetroArch's hotkeys take your keys.
@@ -139,7 +190,8 @@ by its name. Both need the same disk image under the same file name.
 on Android), a tap on the GEM desktop or in a GEM program puts the mouse pointer
 there and clicks; a double tap opens. Games keep the relative mouse.
 
-**Language.** The core options appear in French when RetroArch is in French.
+**Language.** The core options and the on-screen messages appear in French when
+RetroArch is in French. **Video → On-screen messages** keeps only the errors.
 
 ## Shaders
 
@@ -161,9 +213,22 @@ monochrome. Other presets in `shaders_slang/neost`:
 | `neost-sc1224.slangp` | SC1224 colour monitor, dot mask and scanlines |
 | `neost-sm124.slangp` | SM124 monochrome monitor, white text with a slight glow |
 | `neost-peritel.slangp` | A colour TV fed RGB through a Péritel (SCART) lead |
+| `neost-rf.slangp` | A PAL TV on the RF lead of an STFM: composite colour |
+
+**`neost-rf`** encodes the picture as PAL composite and decodes it again: luma
+and colour share one signal, so medium resolution goes soft, thin lines grow
+colour fringes and colour is averaged over two lines by the PAL delay line. Use
+it with **Aspect ratio: Television**. Settings: `NeoST RF luma bandwidth`
+(5 MHz, PAL B/G), `NeoST PAL chroma bandwidth` (1.3 MHz), `NeoST PAL delay
+line`. It needs a GPU with full-precision fragment shaders.
+
+**The "gl" driver (GLES on a Raspberry Pi or Android)** reads GLSL only: the
+same presets come as `shaders_glsl/neost/*.glslp`, with the core preset
+`presets/NeoST/NeoST.glslp`. They are generated from the slang passes and
+render the same picture; they have not been tried on a real GLES device yet.
 
 Every setting can be changed in **Quick Menu → Shaders → Shader Parameters**.
-The shaders need the Vulkan, Metal, Direct3D 11/12 or GL core video driver.
+The slang shaders need the Vulkan, Metal, Direct3D 11/12 or GL core video driver.
 On macOS, install RetroArch's Metal build (`brew install --cask retroarch-metal`:
 the plain `retroarch` cask is Intel-only and OpenGL-only, without slang shaders)
 and keep its default **Vulkan** video driver: with the **Metal** driver, RetroArch
