@@ -102,7 +102,7 @@ vec3 sampleSrc(vec2 uv)
         const int kBox = 8;
         float foot = (1.0 / mag2.x) / uSrcSize.x;
         vec3 acc = vec3(0.0);
-        for (int i = 0; i < kBox; ++i) {
+        for (int i = 0; i < kBox; i++) {
             float o = ((float(i) + 0.5) / float(kBox) - 0.5) * foot;
             acc += texture(NeoSTCable, vec2(clamp(uv.x + o, 0.0, 1.0), uv.y)).rgb;
         }
@@ -116,8 +116,8 @@ vec3 sampleSrc(vec2 uv)
     coord = floor(coord);
     vec3 col = vec3(0.0);
     float wsum = 0.0;
-    for (int j = -1; j <= 2; ++j) {
-        for (int i = -1; i <= 2; ++i) {
+    for (int j = -1; j <= 2; j++) {
+        for (int i = -1; i <= 2; i++) {
             vec2 offs = vec2(float(i), float(j));
             vec2 samp = (coord + offs + 0.5) / uSrcSize;
             float w = cubicWeight(offs.x - f.x) * cubicWeight(offs.y - f.y);
