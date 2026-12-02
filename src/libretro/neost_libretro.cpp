@@ -1887,9 +1887,16 @@ bool loadContent(const char* path) {
             neost::FloppyCatalog cat;
             const auto reader = [&m](int lsn, uint8_t* out) { return m.fdc.readLogicalSector(0, lsn, out); };
             const bool read = neost::readFloppyCatalog(reader, cat);
+            // Une disquette sans FAT (STX protégée, boot maison) donne des « noms » d'octets
+            // quelconques : ils allaient tels quels dans le journal du frontend.
+            const auto printable = [](std::string s) {
+                for (char& ch : s)
+                    if (static_cast<unsigned char>(ch) < 0x20 || static_cast<unsigned char>(ch) >= 0x7F) ch = '?';
+                return s;
+            };
             std::string list;
-            for (const auto& e : cat.root) list += " " + e.name + ((e.attr & 0x10) ? "\\" : "");
-            for (const auto& e : cat.autoFolder) list += " AUTO\\" + e.name;
+            for (const auto& e : cat.root) list += " " + printable(e.name) + ((e.attr & 0x10) ? "\\" : "");
+            for (const auto& e : cat.autoFolder) list += " AUTO\\" + printable(e.name);
             logf(RETRO_LOG_DEBUG, "A: %s, %s, root:%s, AUTO: %zu entries\n", read ? "catalogue read" : "no catalogue",
                  cat.bootable ? "boot sector executable" : "boot sector not executable", list.c_str(),
                  cat.autoFolder.size());
