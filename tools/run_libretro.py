@@ -1049,6 +1049,221 @@ def case_sibling_disks(module, work):
     return "Disk 1/2 paired; original and crack kept apart"
 
 
+# --- lot A --- clavier virtuel et écran d'aide (src/libretro/Osk.cpp) ----------------------
+# Programme témoin : Cconin en boucle, chaque caractère rangé après la signature OSKBUF.
+#   lea buf(pc),a3 ; loop: move.w #1,-(sp) ; trap #1 ; addq.l #2,sp ; move.b d0,(a3)+ ;
+#   bra.s loop ; « OSKBUF » ; buf: 64 octets nuls
+OSK_TYPE_PRG = [0x47FA, 0x0014, 0x3F3C, 0x0001, 0x4E41, 0x548F, 0x16C0, 0x60F4,
+                0x4F53, 0x4B42, 0x5546] + [0] * 32
+OSK_BLOCK = 32          # « LROSK1\0 » + 24 octets, juste avant la fraction d'échantillon
+
+
+def osk_typed(c):
+    """Caractères rangés par le programme témoin (la plus longue des copies en RAM)."""
+    ram, best, at = c.ram(), b"", 0
+    while (at := ram.find(b"OSKBUF", at)) >= 0:
+        at += 6
+        got = ram[at:at + 64].split(b"\0", 1)[0]
+        best = max(best, got, key=len)
+    return best
+
+
+def osk_parts(blob):
+    """Machine (NSTM, sa taille est en tête) et bloc du clavier virtuel d'un état."""
+    end = int.from_bytes(blob[10:14], "little")
+    return blob[:end], blob[-TRAY_BYTES - PACER_BYTES - OSK_BLOCK:-TRAY_BYTES - PACER_BYTES]
+
+
+def osk_core(module, work, options=None):
+    """EmuTOS US (légendes et codes QWERTY), programme témoin lancé depuis C:."""
+    c, media = core(module, work, {"neost_tos": "etos192us.img", "neost_fast_floppy": "disabled", "neost_clock": "fixed",
+                                   **(options or {})})
+    write_prg(media / "OSKTYPE.PRG", OSK_TYPE_PRG)
+    assert c.load(media / "OSKTYPE.PRG")
+    c.run(900)
+    assert osk_typed(c) == b"", osk_typed(c)
+    return c
+
+
+def osk_script():
+    """Entrées trame par trame : ouvrir (L3 bref), taper a, s, Shift collant + d, Espace,
+    croix tenue 30 trames (répétition) puis B, Return, fermer par Select."""
+    frames = []
+
+    def hold(btns, n):
+        frames.extend([frozenset(btns)] * n)
+    hold({"L3"}, 3); hold((), 3)
+    hold({"A"}, 3); hold((), 3)                                            # a (curseur initial)
+    hold({"RIGHT"}, 2); hold((), 2); hold({"A"}, 3); hold((), 3)           # s
+    hold({"L"}, 2); hold((), 2); hold({"RIGHT"}, 2); hold((), 2)
+    hold({"A"}, 3); hold((), 3)                                            # D (Shift retombe)
+    hold({"Y"}, 3); hold((), 3)                                            # Espace
+    hold({"RIGHT"}, 30); hold((), 2); hold({"B"}, 3); hold((), 3)          # d → f g h j : j
+    hold({"X"}, 3); hold((), 3)                                            # Return
+    hold({"SELECT"}, 3); hold((), 30)                                      # fermer : pas d'Échap
+    return frames
+
+
+OSK_EXPECTED = b"asD j\r"
+
+
+def play(c, frames, runahead=False):
+    """Joue les entrées ; `runahead` imite l'anticipation à une instance de RetroArch :
+    trame réelle cachée, état sauvé, trame d'avance montrée, état repris."""
+    for pad in frames:
+        c.pad[0] = set(pad)
+        if runahead:
+            c.av_enable = 0
+            c.run(1)
+            blob = c.save_state()
+            assert blob
+            c.av_enable = 3
+            c.run(1)
+            assert c.load_state(blob)
+        else:
+            c.run(1)
+    c.pad[0] = set()
+
+
+def case_osk_type(module, work):
+    """Clavier virtuel à la manette : les touches arrivent au ST (Cconin), la croix ne va
+    pas au joystick, Select referme sans taper Échap, le clavier est dessiné par-dessus."""
+    c = osk_core(module, work)
+    closed = c.frame
+    play(c, osk_script()[:6])
+    opened = c.frame
+    assert opened[:2] == closed[:2], f"geometry changed: {closed[:2]} -> {opened[:2]}"
+    assert opened[2] != closed[2], "keyboard not drawn"
+    play(c, osk_script()[6:])
+    got = osk_typed(c)
+    assert got == OSK_EXPECTED, f"typed {got!r}, expected {OSK_EXPECTED!r}"
+    return f"typed {got!r} through the IKBD; closed by Select without Esc"
+
+
+def case_osk_runahead(module, work):
+    """Anticipation (trames cachées puis reprise d'état à chaque trame) et trames toutes
+    cachées : mêmes touches, même état final que sans anticipation. Les trois parties
+    partent du même état, dans le même processus (l'état nomme les chemins du bac à sable)."""
+    c = osk_core(module, work)
+    start = c.save_state()
+    results = {}
+    for mode in ("direct", "runahead", "hidden"):
+        assert c.load_state(start)
+        c.av_enable = 0 if mode == "hidden" else 3
+        play(c, osk_script(), runahead=mode == "runahead")
+        c.av_enable = 3
+        c.run(1)
+        results[mode] = (osk_typed(c), osk_parts(c.save_state()), c.frame_hash())
+    d = results["direct"]
+    for mode in ("runahead", "hidden"):
+        r = results[mode]
+        assert r[0] == d[0] == OSK_EXPECTED, f"{mode}: typed {r[0]!r}, direct {d[0]!r}"
+        # La borne de retro_serialize_size ne fait que croître (plus d'appels sous
+        # anticipation) : comparer la machine (NSTM) et le bloc du clavier, pas la taille.
+        assert r[1] == d[1], f"{mode}: state differs: {state_diff(d[1][0], r[1][0])}, keyboard {d[1][1] == r[1][1]}"
+        assert r[2] == d[2], f"{mode}: picture differs"
+    return f"typed {d[0]!r} identically with run-ahead and with hidden frames; same final state and picture"
+
+
+def case_osk_state(module, work):
+    """État sauvé clavier ouvert, curseur déplacé, Shift armé : la reprise rejoue les mêmes
+    touches et les mêmes images ; le bloc LROSK1 est à sa place ; un état sans bloc se
+    reprend clavier fermé."""
+    c = osk_core(module, work)
+    play(c, osk_script()[:6])                                  # ouvert
+    c.pad[0] = {"RIGHT"}; c.run(2); c.pad[0] = set(); c.run(2)
+    c.pad[0] = {"L"}; c.run(2); c.pad[0] = set(); c.run(2)
+    blob = c.save_state()
+    assert blob
+    tail = blob[-TRAY_BYTES - PACER_BYTES - OSK_BLOCK:-TRAY_BYTES - PACER_BYTES]
+    assert tail[:7] == b"LROSK1\0"[:7] and tail[8] == 1, f"keyboard block {tail[:12]!r}"
+
+    def after():
+        hashes = []
+        for pad in [{"A"}] * 3 + [set()] * 3 + [{"RIGHT"}] * 2 + [set()] * 2 + [{"A"}] * 3 + [set()] * 20:
+            c.pad[0] = pad
+            c.run(1)
+            hashes.append(c.frame_hash())
+        return osk_typed(c), hashes
+    first = after()
+    assert first[0] == b"Sd", f"typed {first[0]!r}, expected b'Sd'"
+    assert c.load_state(blob)
+    second = after()
+    assert second == first, f"replay differs: {first[0]!r} vs {second[0]!r}"
+    # Ancien format : NSTM, zéros, fraction et tiroir — clavier fermé à la reprise.
+    end = int.from_bytes(blob[10:14], "little")
+    legacy = blob[:end] + bytes(len(blob) - end - TRAY_BYTES - PACER_BYTES) + blob[-TRAY_BYTES - PACER_BYTES:]
+    assert c.load_state(legacy)
+    c.run(1)
+    closed_hash = c.frame_hash()
+    assert c.load_state(blob)
+    c.run(1)
+    assert c.frame_hash() != closed_hash, "legacy state did not close the keyboard"
+    return f"open keyboard state replayed ({first[0]!r}, {len(first[1])} identical frames); legacy state closes it"
+
+
+def case_osk_closed_image(module, work):
+    """Clavier ouvert puis refermé sans rien taper : l'Atari n'a rien vu — même image, même
+    état, aucune annonce de géométrie ou de cadence de plus qu'en restant fermé."""
+    c = osk_core(module, work)
+    start = c.save_state()
+    g0, a0 = len(c.geometries), len(c.av_infos)
+    c.run(120)
+    ref = (c.frame_hash(), c.save_state(), len(c.geometries) - g0, len(c.av_infos) - a0)
+    assert c.load_state(start)
+    g0, a0 = len(c.geometries), len(c.av_infos)
+    play(c, [frozenset({"L3"})] * 3 + [frozenset()] * 40 + [frozenset({"L3"})] * 3 + [frozenset()] * 74)
+    got = (c.frame_hash(), c.save_state(), len(c.geometries) - g0, len(c.av_infos) - a0)
+    assert got[0] == ref[0], "picture differs after closing the keyboard"
+    assert got[1] == ref[1], f"state differs: {state_diff(ref[1], got[1])}"
+    assert got[2:] == ref[2:] == (0, 0), f"announcements {ref[2:]} vs {got[2:]}"
+    return "open/close without typing: same picture, same state, no announcement"
+
+
+def case_osk_pointer(module, work):
+    """Toucher : une touche du clavier (Q, géométrie de Osk.cpp en 320 × 200) est frappée,
+    le GEM ne reçoit ni déplacement ni clic ; deux doigts ouvrent et ferment le clavier."""
+    c = osk_core(module, work, {"neost_pointer": "enabled"})
+    c.fingers = 2
+    c.touch(0.5, 0.2, hold=3, after=3)                          # deux doigts : ouvert
+    c.fingers = 1
+    opened = c.frame_hash()
+    # Q : x = 2 + 6·316/94 .. 2 + 10·316/94 − 1 ; rangée 2 : y = 128 + 31 .. 128 + 40.
+    c.touch(28 / 320, 163.5 / 200, hold=3, after=10)
+    got = osk_typed(c)
+    assert got == b"q", f"touch typed {got!r}"
+    c.fingers = 2
+    c.touch(0.5, 0.2, hold=3, after=3)                          # deux doigts : fermé
+    c.fingers = 1
+    assert c.frame_hash() != opened
+    return "two-finger tap toggles the keyboard; touching Q typed 'q'"
+
+
+def case_osk_help_pause(module, work):
+    """Aide (L3 tenu) : l'émulation s'arrête (état, son) tant qu'elle est affichée, reprend
+    à B ; sans l'option de pause, l'émulation continue sous l'aide."""
+    c = osk_core(module, work)
+    play(c, [frozenset({"L3"})] * 40 + [frozenset()] * 2)
+    shot = c.frame_hash()
+    before, audio = c.save_state(), c.audio_frames
+    c.run(50)
+    assert c.audio_frames == audio, "audio produced while paused"
+    end = int.from_bytes(before[10:14], "little")
+    assert c.save_state()[:end] == before[:end], "machine advanced while paused"
+    assert c.frame_hash() == shot
+    play(c, [frozenset({"B"})] * 2 + [frozenset()] * 3)
+    c.run(20)
+    assert c.audio_frames > audio, "emulation did not resume"
+    assert osk_typed(c) == b"", f"help buttons reached the ST: {osk_typed(c)!r}"
+    c.set_option("neost_help_pause", "disabled")
+    play(c, [frozenset({"L3"})] * 40 + [frozenset()] * 2)
+    audio = c.audio_frames
+    c.run(20)
+    assert c.audio_frames > audio, "paused despite the option"
+    return "help pauses the machine and audio, B resumes; the option keeps it running"
+# --- fin du lot A ---------------------------------------------------------------------
+
+
 CASES = {n[5:]: f for n, f in sorted(globals().items()) if n.startswith("case_")}
 
 
