@@ -57,7 +57,8 @@ std::string safeMemberPath(const std::string& name);
 // bloc « solide » (plusieurs fichiers compressés d'un seul flux) : le lecteur garde le
 // dernier bloc décodé, si bien qu'extraire tous les membres dans l'ordre ne décode
 // chaque bloc qu'une fois. `data` doit survivre au lecteur. Un 7z chiffré, ou dont le
-// contenu dépasse kMaxUnpacked, est refusé à l'ouverture.
+// contenu dépasse kMaxUnpacked, est refusé à l'ouverture ; un zip aussi, quand ses
+// disquettes dépassent ensemble cette taille (membres 32 bits, au plus 65 534).
 struct Member {
     std::string name;            // chemin dans l'archive, séparateur '/'
     uint64_t    size = 0;

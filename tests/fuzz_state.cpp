@@ -182,7 +182,9 @@ std::size_t fuzzMedia(const fs::path& work, std::size_t iters, Rng& rng, uint64_
     const fs::path disks = work / "disks", victim = work / "victim.bin";
     fs::create_directories(disks, ec);
     writeAll(disks / "a.st", blankSt());
-    std::vector<uint8_t> victimBytes(8192);
+    // De la taille de la disquette : une autre taille suffirait à faire refuser l'état
+    // (Fdc::restoreMediaPair), et le témoin ne mordrait plus.
+    std::vector<uint8_t> victimBytes(blankSt().size());
     for (std::size_t i = 0; i < victimBytes.size(); ++i) victimBytes[i] = uint8_t('v' + i % 7);
     writeAll(victim, victimBytes);
 

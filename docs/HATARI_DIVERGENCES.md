@@ -780,11 +780,14 @@ Hatari (2 cycles bus), sans mesure physique.
   un SECT écrit sur une piste réécrite faisait rejeter tout le fichier. NeoST écrit ces secteurs
   en `NSCT`, qu'Hatari saute ; Hatari relit donc les secteurs d'origine de ces pistes :
   divergence de contenu assumée, plus de rejet. Test : `tests/stx_sector_dam_logic.cpp`.
+  Même étiquette pour les blocs qu'un montage ne sait pas rattacher (compagnon d'un autre dump
+  du même nom) : gardés et récrits, là où Hatari rejette le fichier. Test :
+  `tests/media_writeback_logic.cpp`.
 - **WRITE TRACK `.ST`, emplacement des ID** · voulu [B] · 2026-10-19, révisé le 2026-10-22 et
   le 2026-10-24 — un flux qui colle à la géométrie de l'image (C/H = tête et face, numéros
   1..spt uniques, 512 o) est écrit dans le `.st` ; un flux non représentable n'est plus rejeté
   par LOST DATA (LOST DATA = DRQ non servie, `fdc1772.v:885`) : la piste est gardée en mémoire
-  (`FloppyDisk::stOverride`, volatile, hors `.st` et hors save-state) et relue selon ses ID
+  (`FloppyDisk::stOverride`, volatile, hors `.st` ; portée par les seuls états avec médias) et relue selon ses ID
   (READ SECTOR/ADDRESS/TRACK, WRITE SECTOR, recherche d'ID) ; un WRITE TRACK standard la rend
   au `.st`. Hatari refuse tout WRITE TRACK ST (LOST DATA, TODO). Corrige le test F de
   STE_Test v1.9 (secteurs 10-18 sur la piste 79, « Disk A: DS / Disk B: DS », Pass). Les ID
@@ -2041,6 +2044,16 @@ Tranchés par le vrai TOS exécuté (banc `tools/run_gemdos_ab.py`, TOS 1.04, 2.
   le 2026-07-08 pour le bureau TOS 1.62 (`GemdosHd::gemChDir`, `GemdosHd.cpp:1607`) est retiré :
   le bureau ouvre sans alerte les dossiers de A: et, lancé d'un sous-dossier, passe
   `C:\SUBD\`.
+- **Séparateur final derrière un fichier (« F1.TXT\ », « F1.TXT\. »)** · voulu [C] · 2026-12-03 —
+  Fopen, Fattrib et Fdelete → EFILNF (Fattrib EPTHNF sous EmuTOS), Fcreate, Frename et Dcreate →
+  EPTHNF, rien n'est touché (TOS 1.04, 2.06 et EmuTOS, `run_gemdos_ab.py` cas 0x140-0x178).
+  Hatari perd le séparateur : Fcreate tronque le fichier, Fdelete le détruit. De même Fcreate
+  « SUBD\ », « . » ou « .. » → EPTHNF, Fsfirst « SUBD\ » → EFILNF, Frename vers un dossier
+  absent → EPTHNF. Tests : `tests/gemdos_names_logic.cpp`.
+- **Joker dans un nom à créer (Dcreate, Frename)** · voulu [C] · 2026-12-03 — EmuTOS refuse
+  toujours (EACCDN) ; Atari TOS cherche le nom comme un masque et refuse dès qu'une entrée y
+  répond, sinon crée ce nom (mêmes cas, 0x168-0x16F ; `GemdosHd::jokerTaken`). Hatari crée sans
+  regarder.
 - **Attributs caché, système, archive persistés** · extension — attributs natifs sous
   Windows, attribut étendu `user.neost.tosattr` sous macOS, Linux et Android, table de session
   sur le web. Hatari ne les garde pas.

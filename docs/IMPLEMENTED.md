@@ -1192,6 +1192,11 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   `copyBaseTo` (retour à l'image d'origine, durées de tour d'IPF conservées) ;
   `Fdc::copyMedia`/`writeMedia` portent l'overlay, `restoreMedia` le rejoue et réécrit ou
   efface le compagnon `.wd1772`. Un état v1 se relit, overlay du lecteur laissé tel quel.
+  Depuis le 2026-12-03, une image `.st`/`.msa`/`.dim` dont la TAILLE a changé depuis l'état est
+  refusée (elle finissait en mélange des deux). Le compagnon garde les blocs d'un autre dump du
+  même nom, et celui qui ne se relit pas en entier est copié en `.wd1772.bak` avant d'être
+  récrit. Réécritures entières (`.msa`, `.wd1772`) par `util/HostFile` : liens suivis, droits
+  gardés, lecture seule respectée. Tests : `tests/media_writeback_logic.cpp`.
   Test `stxOverlayStateCases` (`tests/fdc_mount_guard_logic.cpp`). Le retour arrière garde
   sa barrière `stxWrites` (TODO § 7).
 - **Archives `.zip` et `.gz`** (2026-11-25, `util/Archive.*`, test `testArchives` de
@@ -1431,6 +1436,9 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   Puis : Fforce par processus, fichier ouvert détruit (EACCDN / EINTRN), codes d'erreur du
   vrai TOS pour dossier, joker et lecteurs croisés, attributs persistés (natifs sous Windows,
   xattr `user.neost.tosattr` ailleurs) ; banc à 79 écarts, tous de montage ; save-state v62.
+  Puis (2026-12-03) : séparateur final derrière un fichier et joker dans un nom à créer jugés
+  comme le vrai GEMDOS (mêmes 79 écarts), et l'état se recharge après un Fsfirst refusé ou avec
+  un fichier ouvert passé en lecture seule. Tests : `tests/gemdos_names_logic.cpp`.
 - **Mécanisme d'interception fidèle à Hatari** : une CARTOUCHE système (octets
   assemblés de `cart_asm.s`/`cartData.c`) est exposée à `$FA0000` ; au boot le TOS
   exécute son C-INIT (`sys_init`) qui installe un nouveau vecteur GEMDOS (`$84`)

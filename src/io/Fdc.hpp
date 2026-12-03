@@ -374,6 +374,11 @@ public:
         ar.check(bufPos_ >= 0 && static_cast<std::size_t>(bufPos_) <= buf_.size());
         ar.check(driveSel_ >= -1 && driveSel_ <= 1);   // indexe drive_[2] (−1 = aucun)
 
+        // v73 : champ ID retenu sous la tête sur une piste réécrite en mémoire (stOverride),
+        // pendant de stxNextSector_. Les états avec médias portent ces pistes : sans lui, un
+        // READ SECTOR repris entre l'ID et ses données finissait en RNF.
+        ar(ovSecIdx_);
+
         // --- Contrôleur ACSI (état de commande ; config/images hors-snapshot) ---
         acsi_.serialize(ar);
 
@@ -640,7 +645,7 @@ private:
     FloppyDisk::StOverrideTrack* stOverrideHere();
     // Champ ID retenu par le dernier nextSectorID sur cette piste (nullptr = aucun).
     FloppyDisk::StOverrideSector* stOverrideFound(FloppyDisk::StOverrideTrack* ov);
-    int ovSecIdx_ = -1;      // indice dans StOverrideTrack::secs (volatile, comme stOverride)
+    int ovSecIdx_ = -1;      // indice dans StOverrideTrack::secs, borné à l'usage (stOverrideFound)
     uint64_t mediaSerial_ = 0;   // dernière génération distribuée (cf. mediaGeneration)
     uint64_t stxWrites_ = 0;     // écritures STX persistées depuis le lancement
     void touchMedia(FloppyDisk& dk) { dk.gen = ++mediaSerial_; }

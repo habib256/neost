@@ -1560,6 +1560,19 @@ void GemdosHd::createHostFileName(int drive, const std::string& gemNameIn, std::
     size_t minlen = d.hdEmuDir.size();
     cleanFileName(out);
 
+    // Nom fini par « \ » ou « \. » : son dernier composant doit être un dossier. Le
+    // séparateur perdu, Fcreate « F1.TXT\ » tronquait F1.TXT et Fdelete le détruisait. Le
+    // chemin hôte reçoit un composant de plus quand ce n'en est pas un : l'hôte refuse (ENOTDIR,
+    // ENOENT). Pas « . » : Windows l'efface du chemin et ouvrirait le fichier.
+    // [C] TOS 1.04, 2.06 et EmuTOS exécutés (banc A/B) : aucun appel ne trouve le fichier.
+    const size_t last = gemName.find_last_of('\\');
+    const bool wantsDir = last != std::string::npos
+        && (last + 1 == gemName.size() || gemName.compare(last + 1, std::string::npos, ".") == 0);
+    auto finish = [&] {
+        clampToSandbox(d, gemNameIn, out);
+        if (wantsDir && !dirExists(out)) { addSlash(out); out += '-'; }
+    };
+
     for (;;) {
         while (*filename == '\\') filename++;
         if (filename[0] == '.' && (filename[1] == '\\' || !filename[1])) { filename++; continue; }
@@ -1576,7 +1589,7 @@ void GemdosHd::createHostFileName(int drive, const std::string& gemNameIn, std::
             filename = s;
             if (!addPathComponent(out, dirname, true)) {
                 addRemainingPath(filename, out);
-                clampToSandbox(d, gemNameIn, out);   // le reste du chemin est recopié BRUT (« .. » compris)
+                finish();                            // le reste du chemin est recopié BRUT (« .. » compris)
                 return;
             }
             continue;
@@ -1590,11 +1603,11 @@ void GemdosHd::createHostFileName(int drive, const std::string& gemNameIn, std::
             out += filename;                       // (conversion charset off)
         } else if (!addPathComponent(out, filename, false)) {
             if (trace_) neost::log::err("[gemdos] not found: %s\n", out.c_str());
-            clampToSandbox(d, gemNameIn, out);
+            finish();
             return;
         }
     }
-    clampToSandbox(d, gemNameIn, out);
+    finish();
     if (trace_) neost::log::err("[gemdos] %s -> %s\n", gemNameIn.c_str(), out.c_str());
 }
 
@@ -1669,6 +1682,23 @@ bool GemdosHd::gemDFree(uint32_t p) {
     return true;
 }
 
+// Nom À CRÉER portant un joker. EmuTOS le refuse toujours ([C] exécuté, banc A/B $168-$16F) ;
+// Atari TOS cherche le nom comme un masque et le juge pris dès qu'une entrée y répond
+// (TOS 1.04 et 2.06 exécutés : Dcreate « SU* » à côté de SUBD, Frename vers « W?.TXT » à côté
+// de W1.TXT → EACCDN, rien ne change ; sans réponse, il crée bien ce nom). L'hôte, lui, prend
+// « SU* » pour un nom neuf : Frename « F1.TXT » → « F?.TXT » rendait F1.TXT inouvrable.
+bool GemdosHd::jokerTaken(const std::string& name, const std::string& host) {
+    if (name.find_first_of("*?") == std::string::npos) return false;
+    if (romIsEmuTos()) return true;
+    const size_t sep = host.rfind(PATHSEP);
+    if (sep == std::string::npos) return false;
+    const std::string mask = host.substr(sep + 1);
+    for (const auto& n : atariNames(host.substr(0, sep)))
+        if (fsfirst_match(mask.c_str(), n.first.c_str(), false) || fsfirst_match(mask.c_str(), n.second.c_str(), false))
+            return true;
+    return false;
+}
+
 bool GemdosHd::gemMkDir(uint32_t p) {
     std::string name;
     if (!getString(readLong(p), name) || name.empty()) return false;
@@ -1676,6 +1706,7 @@ bool GemdosHd::gemMkDir(uint32_t p) {
     if (drive == -1) return false;
     if (writeProtect_) { setD0(cpu_, GEMDOS_EWRPRO); return true; }
     std::string host; createHostFileName(drive, name, host);
+    if (jokerTaken(name, host)) { setD0(cpu_, GEMDOS_EACCDN); return true; }
     const ParentDirTime keep(host, !hostTime_);
     if (mkdir(host.c_str(), 0755) == 0) {
         // Date du dossier créé : l'heure GEMDOS de la machine émulée, comme un Fcreate
@@ -1767,6 +1798,12 @@ bool GemdosHd::gemCreate(uint32_t p) {
     if (drive == -1) return false;
     if (isVolumeLabel(mode)) { setD0(cpu_, GEMDOS_EFILNF); return true; }
     if (writeProtect_) { setD0(cpu_, GEMDOS_EWRPRO); return true; }
+    // Aucun nom à créer au bout du chemin (« SUBD\ », « . », « .. ») : EPTHNF, là où un
+    // dossier nommé rend EACCDN. [C] TOS 1.04, 2.06 et EmuTOS exécutés (banc A/B, $170-$173).
+    {
+        const std::string leaf = name.substr(name.find_last_of("\\/:") + 1);
+        if (leaf.empty() || leaf == "." || leaf == "..") { setD0(cpu_, GEMDOS_EPTHNF); return true; }
+    }
 
     std::string host; createHostFileName(drive, name, host);
     int idx = findFreeFileHandle();
@@ -2047,7 +2084,9 @@ bool GemdosHd::gemFDelete(uint32_t p) {
     if (gone) markDeleted(host);
 #endif
     if (gone) { setExtraAttr(host, 0); setD0(cpu_, GEMDOS_EOK); }
-    else setD0(cpu_, errno2gemdos(errno, false));
+    // Un fichier pris pour un dossier (« F1.TXT\X », « F1.TXT\ ») : introuvable, comme un
+    // dossier absent. [C] TOS 1.04, 2.06 et EmuTOS exécutés (banc A/B, $14F-$157).
+    else setD0(cpu_, errno == ENOTDIR ? GEMDOS_EFILNF : errno2gemdos(errno, false));
     return true;
 }
 
@@ -2344,6 +2383,12 @@ bool GemdosHd::gemSFirst(uint32_t p) {
         return true;
     }
 
+    // « SUBD\ » : un dossier et aucun nom à y chercher, EFILNF. [C] TOS 1.04, 2.06 et EmuTOS
+    // exécutés (banc A/B, $15D) ; on rendait SUBD lui-même.
+    if (!name.empty() && (name.back() == '\\' || name.back() == '/') && dirExists(host)) {
+        setD0(cpu_, GEMDOS_EFILNF); return true;
+    }
+
     // Dossier + masque : sépare le dossier hôte du masque de fichiers — SANS jamais
     // remonter au-dessus de la racine du lecteur (port de fsfirst_dirname,
     // [D] gemdos.c:493-524 @ f0736b24). Fsfirst("C:\") donne host == hdEmuDir sans composant final :
@@ -2441,11 +2486,16 @@ bool GemdosHd::gemRename(uint32_t p) {
     // EmuTOS teste la DESTINATION d'abord : existante → EACCDN, même si la source
     // manque ([C] EmuTOS fsdir.c xrename @ 5679730f ; exécuté). Atari TOS rend alors
     // EFILNF (TOS 1.04, 2.06 exécutés, banc A/B).
-    if (romIsEmuTos() && access(newHost.c_str(), F_OK) == 0) { setD0(cpu_, GEMDOS_EACCDN); return true; }
+    if (romIsEmuTos() && (access(newHost.c_str(), F_OK) == 0 || jokerTaken(newName, newHost))) {
+        setD0(cpu_, GEMDOS_EACCDN); return true;
+    }
     // Source en lecture seule : EACCDN, comme Fdelete (même source [C]).
     if (hostFileReadOnly(oldHost)) { setD0(cpu_, GEMDOS_EACCDN); return true; }
-    if (access(oldHost.c_str(), F_OK) == 0 && access(newHost.c_str(), F_OK) == 0)
+    const bool sourceExists = access(oldHost.c_str(), F_OK) == 0;
+    if (sourceExists && (access(newHost.c_str(), F_OK) == 0 || jokerTaken(newName, newHost)))
         setD0(cpu_, GEMDOS_EACCDN);
+    else if (sourceExists && filePathMissing(newHost))
+        setD0(cpu_, GEMDOS_EPTHNF);   // [C] TOS 1.04, 2.06 et EmuTOS (banc A/B, $162)
     else {
         struct stat src {};
         const bool isDir = stat(oldHost.c_str(), &src) == 0 && S_ISDIR(src.st_mode);
@@ -3245,8 +3295,32 @@ bool GemdosHd::handleOpcode(uint16_t opcode) {
     return true;
 }
 
-// État invité du disque hôte. Le contenu des fichiers ne remonte pas dans le
-// temps : une modification depuis la sauvegarde interdit la reprise.
+// Rouvre un fichier tenu par un handle de l'état. Un handle ouvert en écriture le reste
+// quand son fichier passe en lecture seule (Fcreate(…, 1), Fattrib) : sur l'hôte il faut le
+// droit d'écrire le temps de l'ouverture, rendu aussitôt. Sans cela l'état se sauvait et ne
+// se rechargeait jamais. Lecteur protégé (--gemdos-ro) : rien n'y sera écrit, lecture seule.
+FILE* GemdosHd::reopenForState(const std::string& host, bool write) const {
+    FILE* fp = fopen(host.c_str(), write ? "rb+" : "rb");
+    if (fp || !write || !hostFileReadOnly(host)) return fp;
+    if (writeProtect_) return fopen(host.c_str(), "rb");
+    namespace fs = std::filesystem;
+    std::error_code ec;
+    const fs::perms before = fs::status(host, ec).permissions();
+    if (ec) return nullptr;
+    fs::permissions(host, fs::perms::owner_write, fs::perm_options::add, ec);
+    if (ec) return nullptr;
+    fp = fopen(host.c_str(), "rb+");
+    fs::permissions(host, before, ec);
+    return fp;
+}
+
+// État invité du disque hôte. Le contenu des fichiers ne remonte pas dans le temps : un
+// fichier ouvert dont la taille ou la date a changé depuis la sauvegarde interdit la reprise.
+// Cela vise les changements faits HORS de l'invité. Son propre Fwrite rétablit la date (cf.
+// gemWrite) : réécrit en place sans changer de taille, le fichier garde son empreinte et
+// l'état se reprend avec le contenu nouveau. C'est voulu : comparer le contenu relirait tout
+// fichier ouvert à chaque sauvegarde (une par trame en exécution anticipée), et refuser
+// casserait le retour arrière d'un programme qui écrit.
 void GemdosHd::serialize(StateArchive& ar) {
     namespace fs = std::filesystem;
     auto text = [&](std::string& value) {
@@ -3434,7 +3508,7 @@ void GemdosHd::serialize(StateArchive& ar) {
         std::strcpy(h.mode, mode.c_str());
         if (ar.loading()) {
             // Fcreate utilise wb+ : rejouer ce mode détruirait le fichier !
-            File fp(fopen(h.actualName.c_str(), mode == "rb" ? "rb" : "rb+"), fclose);
+            File fp(reopenForState(h.actualName, mode != "rb"), fclose);
             int64_t actualSize = 0, actualStamp = 0;
             if (!fp || !fileInfo(fp.get(), h.actualName, actualSize, actualStamp)
                 || actualSize != size || actualStamp != stamp
@@ -3458,6 +3532,11 @@ void GemdosHd::serialize(StateArchive& ar) {
     for (auto& dta : dtas) {
         ar(dta.used);
         if (!dta.used) continue;
+        // Dossier devenu illisible depuis (droits retirés, lien refait) : sa recherche est
+        // sauvée finie. La garde stricte reste au chargement, comme pour les dossiers courants.
+        if (!ar.loading() && !dta.found.empty() && !allowed(dta.path, false)) {
+            dta.found.clear(); dta.atari.clear(); dta.centry = 0;
+        }
         ar(dta.addr); ar(dta.centry); ar(dta.dta_attrib); text(dta.path);
         uint32_t names = uint32_t(dta.found.size());
         ar(names);
@@ -3480,7 +3559,10 @@ void GemdosHd::serialize(StateArchive& ar) {
                 ar.fail("GEMDOS DTA parent outside mounted roots"); return;
             }
         }
-        ar.check(dta.centry >= 0 && uint32_t(dta.centry) <= names && allowed(dta.path, false),
+        // Recherche sans entrée (Fsfirst refusé ou sans résultat) : son dossier n'est plus
+        // jamais lu, et il peut être un chemin qu'aucun contrôle ne sait résoudre (celui du
+        // refus de clampToSandbox, un dossier sans droits).
+        ar.check(dta.centry >= 0 && uint32_t(dta.centry) <= names && (names == 0 || allowed(dta.path, false)),
                  "GEMDOS DTA cursor/path invalid");
         // v61 : nom 8.3 de chaque entrée (alias). Vide ou de même longueur que found.
         uint32_t aliases = uint32_t(dta.atari.size());
