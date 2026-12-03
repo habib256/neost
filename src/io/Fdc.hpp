@@ -131,6 +131,12 @@ public:
             touchMedia(disk);  // le retour arrière conserve ce réglage dans MediaCopy
         }
     }
+    bool diskHostWriteBack(int drive) const { return drive_[drive & 1].hostWriteBack; }
+    // Écrit la disquette entière dans son fichier hôte (compagnon .wd1772 pour une
+    // STX/IPF), si le réglage l'autorise : quand la recopie vient d'être rallumée, les
+    // secteurs écrits entre-temps ne sont qu'en mémoire, et la recopie au fil de l'eau
+    // n'en reprendrait que les suivants.
+    void persistDisk(int drive);
     bool fastFdc() const { return fastFloppy_; }
 
     // Monte/éjecte une image (.st, .msa, .dim, .stx, .ipf) dans le lecteur `drive`

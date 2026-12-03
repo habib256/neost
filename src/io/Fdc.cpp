@@ -2210,6 +2210,17 @@ uint8_t Fdc::writeTrackStx() {
     return 0;
 }
 
+void Fdc::persistDisk(int drive) {
+    FloppyDisk& dk = drive_[drive & 1];
+    if (!dk.present() || !hostWriteBack_ || !dk.hostWriteBack) return;
+    if (!dk.stx) { writeBack(dk, 0, dk.image.size()); return; }
+    if (dk.wd1772Path.empty()) return;
+    std::error_code ec;
+    if (dk.stx->overlayBytes().empty()) std::filesystem::remove(dk.wd1772Path, ec);
+    else if (!dk.stx->saveWd1772(dk.wd1772Path))
+        neost::log::err("[FDC] STX writes NOT persisted (%s unreachable)\n", dk.wd1772Path.c_str());
+}
+
 // Recopie les overlays d'écriture STX dans le fichier compagnon .wd1772 (écriture
 // au fil de l'eau, comme writeBack pour les .st — Hatari, lui, ne sauve qu'à
 // l'éjection/sortie ; même format de fichier).

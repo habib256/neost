@@ -568,19 +568,29 @@ std::string setupDriveB(unsigned indexA) {
     const Disk& d = g_s.playlist[i];
     const std::string copy = privateCopy(d.path);
     if (!m.fdc.loadImage(copy.empty() ? d.path : copy, 1)) return {};
-    m.fdc.setDiskHostWriteBack(1, !copy.empty() && !neost::lr::g_player.discardWrites);
+    m.fdc.setDiskHostWriteBack(1, !copy.empty());   // écritures jetées : réglage global (applyLiveOptions)
     return diskLabel(i);
 }
 
 // Options appliquées à chaud : languette de protection, écritures gardées ou jetées.
-// Le lecteur A garde sa règle (copie privée → recopie, original → jamais) ; jetées,
-// plus rien ne va au fichier hôte.
+// Chaque lecteur garde sa règle (copie privée → recopie, original → jamais) ; jetées,
+// plus rien ne va au fichier hôte. De nouveau gardées : la disquette entière est recopiée,
+// sans quoi la copie recevait les secteurs suivants mais jamais les précédents (FAT d'avant,
+// données d'après). Aussi après une reprise d'état : un état pris écritures jetées (ou
+// sans dossier de sauvegardes) porte ce réglage pour chaque disquette.
 void applyLiveOptions() {
     if (!g_s.machine) return;
     Fdc& f = g_s.machine->fdc;
     f.setForceWriteProtect(neost::lr::g_player.writeProtect);
+    bool before[2];
+    for (int d = 0; d < 2; ++d) before[d] = f.hostWriteBack() && f.diskHostWriteBack(d);
     const std::string& a = f.mountedPath(0);
     f.setHostWriteBack(!neost::lr::g_player.discardWrites && (a.empty() ? !g_saveDir.empty() : insideSaveDir(a)));
+    for (int d = 0; d < 2; ++d) {
+        if (!f.inserted(d)) continue;
+        f.setDiskHostWriteBack(d, insideSaveDir(f.mountedPath(d)));
+        if (!before[d] && f.hostWriteBack() && f.diskHostWriteBack(d)) f.persistDisk(d);
+    }
 }
 
 // Une reprise sur un autre poste retrouve la même copie à partir de sa position
@@ -2653,6 +2663,7 @@ RETRO_API bool retro_unserialize(const void* data, size_t size) {
     }
     const auto* bytes = static_cast<const uint8_t*>(data);
     restoreDiskControl(bytes, size);
+    applyLiveOptions();
     // Fautes et écritures perdues : diagnostics du Bus, hors état et cumulés. Celles des
     // trames que la reprise défait (anticipation, retour en arrière) ne doivent pas
     // décider d'un redémarrage dans la trame rejouée ; la base repart d'ici.

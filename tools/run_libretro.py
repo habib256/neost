@@ -2197,6 +2197,60 @@ def case_state_callback_key(module, work):
     return f"typed {out[0][0]!r} with and without run-ahead; nothing stuck after a load"
 
 
+def _flopwr_twice_prg(dev, first, second):
+    """Flopwr de `first` (piste 79, face 1, secteur 9) du lecteur `dev`, « ONE! » à $604,
+    attend $610 non nul, Flopwr de `second` (secteur 8), « TWO! » à $60C."""
+    flop = lambda sec: [0x3F3C, 1, 0x3F3C, 1, 0x3F3C, 79, 0x3F3C, sec, 0x3F3C, dev, 0x42A7, 0x487A]
+    tail = [0x3F3C, 9, 0x4E4E, 0x4FEF, 0x14]
+    words = SUPER + [0x42B8, 0x0610] + flop(9)
+    one = len(words)
+    words += [0] + tail + [0x21C0, 0x600, 0x21FC, 0x4F4E, 0x4521, 0x604, 0x4AB8, 0x0610, 0x67FA] + flop(8)
+    two = len(words)
+    words += [0] + tail + [0x21C0, 0x608, 0x21FC, 0x5457, 0x4F21, 0x60C] + LOOP
+    data = len(words) * 2
+    words[one], words[two] = data - one * 2, data + 512 - two * 2
+    for p in (first, second):
+        words += [int.from_bytes(p[i:i + 2], "big") for i in range(0, 512, 2)]
+    return words
+
+
+def case_floppy_writes_toggle(module, work):
+    """Écritures jetées puis gardées en cours de partie, en A puis en B : la copie privée
+    reçoit la disquette entière, pas les seuls secteurs écrits ensuite. Un état pris
+    écritures jetées ne coupe pas la recopie de la session qui le reprend."""
+    import ctypes as C
+    p1, p2 = (b"NeoST-toggle-1-" * 40)[:512], (b"neost-toggle-2-" * 40)[:512]
+    for dev in (0, 1):
+        w = work / str(dev)
+        c, media = core(module, w, {"neost_floppy_writes": "discard", "neost_drive_b": "next"})
+        write_prg(media / "W.PRG", _flopwr_twice_prg(dev, p1, p2))
+        write_floppy(media / "Dsk 1.st", {"W.PRG": (media / "W.PRG").read_bytes()})
+        write_floppy(media / "Dsk 2.st", {"X.TXT": b"hello"})
+        copy = lambda: next((w / "saves" / "neost" / "disks").glob(f"img-*/Dsk {dev + 1}.st")).read_bytes()
+
+        def until(tag, at):
+            for _ in range(60):
+                c.run(50)
+                if c.ram()[at:at + 4] == tag:
+                    return
+            raise AssertionError(f"drive {dev}: {tag!r} not reached")
+        assert c.load(media / "Dsk 1.st")
+        until(b"ONE!", 0x604)
+        assert copy()[1439 * 512:1440 * 512] == bytes(512), "discarded write reached the copy"
+        blob = c.save_state()
+        c.set_option("neost_floppy_writes", "save")
+        c.run(2)
+        assert copy()[1439 * 512:1440 * 512] == p1, f"drive {dev}: earlier write missing from the copy"
+        assert c.load_state(blob)
+        C.memmove(c.lib.retro_get_memory_data(2) + 0x613, b"\x01", 1)
+        until(b"TWO!", 0x60C)
+        c.close()
+        got = copy()
+        assert got[1439 * 512:1440 * 512] == p1 and got[1438 * 512:1439 * 512] == p2, f"drive {dev}: copy incomplete"
+        assert got[1440 * 512 - 512 * 3:1440 * 512 - 1024] == bytes(512)
+    return "discarded then saved: whole disk in the private copy, drives A and B"
+
+
 CASES = {n[5:]: f for n, f in sorted(globals().items()) if n.startswith("case_")}
 
 
