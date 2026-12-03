@@ -2015,6 +2015,64 @@ def case_cheats_unload(module, work):
     return "cheats dropped at unload and deinit"
 
 
+def case_siblings_many(module, work):
+    """Plus de disquettes sœurs que la liste n'en garde : celle qu'on demande est montée."""
+    import ctypes as C
+    c, media = core(module, work)
+    names = [f"Game {i}.{e}" for i in range(1, 10) for e in ("st", "msa", "dim")]
+    for n in names:
+        shutil.copy(media / "diskA.st", media / n)
+    for n in names:
+        assert c.load(media / n), n
+        buf = C.create_string_buffer(512)
+        assert c.disk.get_image_path(c.disk.get_image_index(), buf, 512)
+        assert Path(buf.value.decode()).name == n, f"{n} asked, {buf.value.decode()} mounted"
+        c.lib.retro_unload_game()
+    return f"{len(names)} siblings, each mounted as asked"
+
+
+def case_zip_odd_names(module, work):
+    """Archive de disquettes aux noms que la liste .m3u lirait de travers (« # », « | »)."""
+    import zipfile
+    c, media = core(module, work)
+    odd = [("#1 Game.st", "#2 Game.st")]
+    if os.name != "nt":                             # « | » interdit dans un nom Windows
+        odd.append(("Game|a.st", "Game|b.st"))
+    for names in odd:
+        with zipfile.ZipFile(media / "Multi.zip", "w") as z:
+            for n in names:
+                z.write(media / "diskA.st", n)
+        assert c.load(media / "Multi.zip"), f"{names}: {c.messages[-1:]}"
+        assert c.disk.get_num_images() == 2, names
+        c.lib.retro_unload_game()
+    return "names with # and | open"
+
+
+def case_zip_interrupted(module, work):
+    """Extraction d'archive interrompue (écriture refusée en cours de fichier) : rien de
+    tronqué n'est gardé, le chargement suivant extrait l'image entière."""
+    import zipfile
+    if os.name == "nt":
+        return "skipped on Windows (no RLIMIT_FSIZE)"
+    import resource
+    import signal
+    signal.signal(signal.SIGXFSZ, signal.SIG_IGN)
+    c, media = core(module, work)
+    with zipfile.ZipFile(media / "Game.zip", "w") as z:
+        z.write(media / "diskA.st", "Game.st")
+    soft, hard = resource.getrlimit(resource.RLIMIT_FSIZE)
+    resource.setrlimit(resource.RLIMIT_FSIZE, (300000, hard))
+    first = c.load(media / "Game.zip")
+    resource.setrlimit(resource.RLIMIT_FSIZE, (soft, hard))
+    assert not first, "a truncated extraction was loaded"
+    assert c.load(media / "Game.zip"), c.messages
+    got, = (work / "saves").rglob("Game.st")
+    want = (media / "diskA.st").stat().st_size
+    assert got.stat().st_size == want, f"cached image {got.stat().st_size} bytes, expected {want}"
+    assert not list((work / "saves").rglob("*.part-*"))
+    return "interrupted extraction leaves nothing; the next load unpacks the whole image"
+
+
 CASES = {n[5:]: f for n, f in sorted(globals().items()) if n.startswith("case_")}
 
 

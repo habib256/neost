@@ -690,13 +690,16 @@ std::vector<Disk> siblingDisks(const std::string& path, unsigned& index) {
     const fs::path p(path);
     const std::string self = lower(p.filename().string());
     std::error_code ec;
+    // La disquette demandée d'abord : la borne de la liste ne doit pas l'écarter (une
+    // autre était alors montée à sa place).
+    names.push_back(path);
     for (const auto& e : fs::directory_iterator(p.parent_path(), ec)) {
+        if (names.size() > 16) break;
         if (!e.is_regular_file(ec)) continue;
         const std::string n = lower(e.path().filename().string());
-        if (!isFloppyExt(extOf(n))) continue;
-        if (n == self || sameGameOtherDisk(fs::path(self).stem().string(), fs::path(n).stem().string()))
+        if (n == self || !isFloppyExt(extOf(n))) continue;
+        if (sameGameOtherDisk(fs::path(self).stem().string(), fs::path(n).stem().string()))
             names.push_back(e.path().string());
-        if (names.size() > 16) break;
     }
     std::sort(names.begin(), names.end(), [](const std::string& a, const std::string& b) {
         return lower(a) < lower(b);
@@ -704,10 +707,9 @@ std::vector<Disk> siblingDisks(const std::string& path, unsigned& index) {
     std::vector<Disk> out;
     index = 0;
     for (const auto& n : names) {
-        if (lower(fs::path(n).filename().string()) == self) index = unsigned(out.size());
+        if (n == path) index = unsigned(out.size());
         out.push_back(Disk{n, std::string()});
     }
-    if (out.empty()) out.push_back(Disk{path, std::string()});
     return out;
 }
 
@@ -725,7 +727,9 @@ std::vector<Disk> readM3u(const std::string& path) {
         const auto start = line.find_first_not_of(" \t");
         if (start == std::string::npos || line[start] == '#') continue;
         Disk d;
-        const auto bar = line.find('|');
+        // « | » sépare le libellé, sauf dans un nom de fichier qui existe tel quel.
+        std::error_code lookup;
+        const auto bar = fs::exists(base / line, lookup) ? std::string::npos : line.find('|');
         d.path = line.substr(0, bar);
         if (bar != std::string::npos) d.label = line.substr(bar + 1);
         fs::path p = base / d.path;
@@ -1629,10 +1633,25 @@ bool writeNew(const fs::path& path, const std::vector<uint8_t>& data) {
     std::error_code ec;
     if (fs::exists(path, ec)) return true;          // déjà là : on n'écrase jamais
     fs::create_directories(path.parent_path(), ec);
-    std::ofstream f(path, std::ios::binary);
+    // Publié par un renommage : une extraction interrompue (disque plein, processus tué)
+    // laissait un fichier tronqué, que « déjà là » gardait ensuite pour toujours.
+    // Nom de travail exclusif : deux instances peuvent extraire la même archive.
+    fs::path stage;
+    std::FILE* f = nullptr;
+    for (unsigned suffix = 0; !f && suffix < 100; ++suffix) {
+        stage = path;
+        stage += ".part-" + std::to_string(suffix);
+        f = std::fopen(stage.string().c_str(), "wbx");
+    }
     if (!f) return false;
-    f.write(reinterpret_cast<const char*>(data.data()), std::streamsize(data.size()));
-    return bool(f);
+    bool ok = std::fwrite(data.data(), 1, data.size(), f) == data.size();
+    ok = std::fclose(f) == 0 && ok;                 // l'erreur du dernier vidage sort ici
+    if (ok) {
+        fs::rename(stage, path, ec);
+        ok = !ec;
+    }
+    if (!ok) fs::remove(stage, ec);
+    return ok;
 }
 
 std::string archiveCacheName(const std::string& archive) {
@@ -1703,7 +1722,8 @@ std::string unpackArchive(const std::string& archive, std::string& note) {
         // (« Disk 1 of 3 » d'abord) ; réécrite à chaque fois, elle n'est pas une sauvegarde.
         const fs::path m3u = root / (archiveCacheName(archive) + ".m3u");
         std::ofstream f(m3u);
-        for (const auto& d : disks) f << d.first << "\n";
+        // « ./ » : un nom qui commence par « # » n'est pas un commentaire.
+        for (const auto& d : disks) f << "./" << d.first << "\n";
         return f ? m3u.string() : std::string();
     }
     if (progs.empty()) { notify("Nothing NeoST can open in this archive", 6000, RETRO_LOG_ERROR); return {}; }
