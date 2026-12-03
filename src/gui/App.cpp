@@ -1026,8 +1026,8 @@ void App::switchKioskMode(bool on) {
 
     // (3) Restaure l'instantané : le ST reprend EXACTEMENT où il en était.
     if (!snap.empty() && !machine.loadState(snap.data(), snap.size()))
-        std::fprintf(stderr, "[kiosk] WARNING state restore failed — "
-                             "the machine carries on as is\n");
+        std::fprintf(stderr, "[kiosk] WARNING state restore failed — %s\n",
+                     machine.lastLoadReset() ? "the machine was reset" : "the machine carries on as is");
     releaseHeldKeys();
     // Recale l'horloge et le delta souris : la bascule a pris du temps réel et
     // déplacé le curseur (changement de mode). Sans ça : rafale de rattrapage

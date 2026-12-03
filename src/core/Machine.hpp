@@ -355,6 +355,11 @@ public:
     // Motif (en anglais, pour l'interface) du dernier refus d'en-tête ; vide si accepté.
     const std::string& lastStateError() const { return lastStateError_; }
     std::string lastStateError_;
+    // Le dernier chargement refusé n'a pas pu rendre la session : machine remise sous tension.
+    bool lastLoadReset() const { return lastLoadReset_; }
+    // AUTO-TESTS seulement (nul en exploitation) : appelé entre deux composants du flux
+    // d'état, il peut lever ou mettre l'archive en échec pour provoquer une reprise ratée.
+    std::function<void(StateArchive&, const char* next)> stateProbe;
     static constexpr std::size_t kSessionCfgSize = 8;
     void sessionConfig(uint8_t out[kSessionCfgSize]) const;
     // Empreinte de l'image ACSI de chaque cible (en-tête des états, v64).
@@ -608,6 +613,10 @@ private:
     void rollFrameInInstruction_();  // fin de trame franchie en cours d'instruction (blit HOG)
     void runFrameBody_();            // corps de runFrame (sur la coroutine si elle existe)
     void abortParked_();             // abandonne une instruction garée (cf. parkedInInstruction)
+    struct SessionConfig { std::vector<uint8_t> cart; bool fpu = false, colorMonitor = true; std::string ttBattery; };
+    void restartLostSession_(const SessionConfig& keep);   // cf. loadStateBody_
+    bool lastLoadReset_ = false;
+    bool hostClocksFrozen_ = false;   // freezeHostClocks (hors état)
     bool canLoadNow_();              // faux : garée sans abandon sur place (web, cf. loadState)
     int  rolledFrames_  = 0;  // trames closes en cours d'instruction pendant ce runFrame (hors état)
     int  lastRunFrames_ = 0;  // cf. lastRunFrames() (hors état)

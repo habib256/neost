@@ -41,10 +41,20 @@ public:
         StateArchive a = loader(p, n); a.trial_ = true; return a;
     }
 
+    // État d'une machine neuve versé dans la session perdue (Machine::restartLostSession_) :
+    // sans contrôle, et sans l'identité des médias, qui restent ceux de la session.
+    static StateArchive blankSaver(std::vector<uint8_t>& out) {
+        StateArchive a = backupSaver(out); a.blank_ = true; return a;
+    }
+    static StateArchive blankLoader(const uint8_t* p, size_t n) {
+        StateArchive a = backupLoader(p, n); a.blank_ = true; return a;
+    }
+
     bool loading() const { return loading_; }
     bool ok()      const { return ok_; }
     bool trial()   const { return trial_; }
     bool backup()  const { return !checked_; }
+    bool blank()   const { return blank_; }
     bool consumed() const { return in_ == inEnd_; }
     // Étiquette du premier contrôle manqué (nullptr si aucun).
     const char* rejected() const { return rejected_; }
@@ -202,6 +212,7 @@ private:
     bool ok_      = true;
     bool checked_ = true;                    // faux : copie de secours, sans contrôle
     bool trial_   = false;                   // cf. trialLoader
+    bool blank_   = false;                   // cf. blankSaver
     const char* rejected_ = nullptr;
     std::vector<uint8_t>* out_ = nullptr;   // mode save
     const uint8_t* in_    = nullptr;         // mode load
