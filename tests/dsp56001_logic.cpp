@@ -8,6 +8,7 @@
 //  de valeur, l'attendu est calculé à la main depuis la description et le dit.
 // =============================================================================
 #include "io/Dsp56001Core.hpp"
+#include "core/Machine.hpp"
 #include "core/StateArchive.hpp"
 #include <cstdio>
 #include <initializer_list>
@@ -744,6 +745,33 @@ void testSpinSkip() {
     check("attente : jmp * sauté", fast.spinSkips() > skips, 1);
 }
 
+// Lot B2 : le DSP dans la machine Falcon. Reset par IOA4 du PSG ([B] schéma rév. A
+// feuilles 2 et 13), HREQ sur le niveau 6 et GPIP3 ([B] feuille 13 : XMFPINT ; Service
+// Guide § 2.3.3.2), port hôte par la table MMIO.
+void testFalconWiring() {
+    Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
+    m.hardReset();
+    check("Falcon : DSP tenu en reset (port A au repos)", uint64_t(m.dsp.runState()), uint64_t(Dsp56001::Run::Reset));
+    m.bus.write8(0xFF8800, 14); m.bus.write8(0xFF8802, 0xEF);          // IOA4 = 0
+    check("Falcon : IOA4 = 0 libère le DSP", uint64_t(m.dsp.runState()), uint64_t(Dsp56001::Run::Normal));
+    m.bus.write8(0xFFA203, 0x40);
+    check("Falcon : IVR par $FFA203", m.bus.read8(0xFFA203), 0x40);
+    check("Falcon : ISR au repos (TXDE, TRDY)", m.bus.read8(0xFFA202) & 0x87, 0x06);
+    check("Falcon : GPIP3 haut sans HREQ", m.bus.read8(0xFFFA01) & 0x08, 0x08);
+    m.bus.write8(0xFFA200, 0x02);                                      // ICR : TREQ
+    check("Falcon : HREQ (TXDE et TREQ)", m.dsp.hreq(), 1);
+    check("Falcon : HREQ tire GPIP3", m.bus.read8(0xFFFA01) & 0x08, 0);
+    m.cpu.updateIpl();
+    check("Falcon : HREQ demande le niveau 6", uint64_t(m.cpu.iplPin()), 6);
+    m.bus.write8(0xFFA200, 0x00);
+    m.cpu.updateIpl();
+    check("Falcon : HREQ relâchée", uint64_t(m.cpu.iplPin()) * 16 + (m.bus.read8(0xFFFA01) & 0x08), 0x08);
+    m.bus.write8(0xFF8800, 14); m.bus.write8(0xFF8802, 0xFF);          // IOA4 = 1
+    check("Falcon : IOA4 = 1 remet le DSP en reset", uint64_t(m.dsp.runState()), uint64_t(Dsp56001::Run::Reset));
+    Machine ste(512u * 1024, CpuCore::Moira, MachineType::Ste);
+    check("STE : pas de DSP", ste.bus.dsp == nullptr, 1);
+}
+
 }  // namespace
 
 int testDsp56001() {
@@ -764,5 +792,6 @@ int testDsp56001() {
     testDisasm();
     testSerialize();
     testSpinSkip();
+    testFalconWiring();
     return g_failures;
 }
