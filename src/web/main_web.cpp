@@ -322,6 +322,8 @@ void drawScreen(float u0, float v0, float u1, float v1, float viewAspect) {
 // QWERTY dans le navigateur.
 
 void setMouseCaptured(GLFWwindow* w, bool captured) {
+    // Rendre la souris relâche ses boutons : leur relâchement ne sera plus transmis.
+    if (g_mouseCaptured && !captured && g_machine) g_machine->mouseEvent(0, 0, false, false);
     g_mouseCaptured = captured;
     glfwSetInputMode(w, GLFW_CURSOR,
                      g_mouseCaptured ? GLFW_CURSOR_DISABLED : GLFW_CURSOR_NORMAL);
@@ -339,8 +341,7 @@ void setMouseCaptured(GLFWwindow* w, bool captured) {
 EM_BOOL onPointerLockChange(int /*eventType*/, const EmscriptenPointerlockChangeEvent* e,
                             void* /*userData*/) {
     if (e && !e->isActive && g_mouseCaptured && g_window) {
-        setMouseCaptured(g_window, false);
-        if (g_machine) g_machine->mouseEvent(0, 0, false, false);   // aucun bouton ne reste tenu
+        setMouseCaptured(g_window, false);   // aucun bouton ne reste tenu
     }
     return EM_FALSE;                   // ne rien consommer : d'autres peuvent écouter
 }
