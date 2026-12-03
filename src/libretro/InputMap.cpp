@@ -573,6 +573,7 @@ void setPortDevice(unsigned port, unsigned device) {
 Dev effectiveDevice(unsigned port) {
     if (port >= kPorts) return Dev::None;
     switch (g_device[port]) {
+    case RETRO_DEVICE_ANALOG:   // « RetroPad with analog » d'un frontend : la manette par défaut
     case kDevAuto: {
         const Profile* p = activeProfile();
         if (p && p->hasDevice[port]) return p->device[port];

@@ -1968,6 +1968,32 @@ def case_drive_leds(module, work):
 # --- fin du lot C ---------------------------------------------------------------------
 
 
+def case_osk_help_release(module, work):
+    """Aide ouverte pendant qu'un bouton tient une touche du clavier virtuel : relâcher le
+    bouton relâche la touche (avant le 2026-12-03 elle restait tenue, répétée par le TOS),
+    pause de l'aide ou non."""
+    hold = lambda btns, n: [frozenset(btns)] * n
+    for pause in ("enabled", "disabled"):
+        c = osk_core(module, work / pause, {"neost_help_pause": pause})
+        play(c, hold({"L3"}, 3) + hold((), 3) + hold({"A"}, 3) + hold({"A", "START"}, 3) + hold((), 5)
+             + hold({"B"}, 3) + hold((), 5))
+        c.run(200)
+        got = osk_typed(c)
+        assert 1 <= len(got) <= 2, f"help pause {pause}: key stuck, typed {got!r}"
+        c.close()
+    return "a key held when help opens is released with its button"
+
+
+def case_input_generic_analog(module, work):
+    """Un frontend qui pose le type générique RETRO_DEVICE_ANALOG garde la manette."""
+    c = joy_core(module, work)
+    c.set_port(0, 5)
+    press(c, 0, {"B"})
+    got = joy_log(c)
+    assert (1, 0x80) in got, f"fire lost with RETRO_DEVICE_ANALOG: {got}"
+    return "RETRO_DEVICE_ANALOG reads as the default joypad"
+
+
 CASES = {n[5:]: f for n, f in sorted(globals().items()) if n.startswith("case_")}
 
 
