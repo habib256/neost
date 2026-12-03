@@ -373,6 +373,8 @@ void readRuntimeOptions() {
 struct Disk {
     std::string path, label;
     std::string mountedPath{};   // chemin effectivement ouvert, copie privée comprise
+    std::string unpacked{};      // entrée d'archive : la disquette qui en sort, une fois extraite
+    bool noFloppy = false;       // archive sans disquette : ne pas la rouvrir à chaque reprise d'état
 };
 
 struct Session {
@@ -537,11 +539,40 @@ std::string privateCopy(const std::string& original, bool hardDisk = false) {
     return dst.string();
 }
 
+// Le fichier disquette d'une entrée de la liste : elle-même, ou celle d'une archive nommée
+// par une liste .m3u ou choisie dans Disc Control (la première, si elle en porte plusieurs).
+// Vide si l'archive n'a pas de disquette : montée telle quelle, elle passait pour une
+// disquette au contenu quelconque, sans erreur.
+std::string unpackArchive(const std::string& archive, std::string& note);
+std::vector<Disk> readM3u(const std::string& path);
+bool isFloppyExt(const std::string& e);
+bool isArchiveExt(const std::string& e) { return e == ".zip" || e == ".7z" || e == ".gz"; }
+std::string floppyFile(Disk& disk) {
+    if (!isArchiveExt(extOf(disk.path))) return disk.path;
+    std::error_code ec;
+    if (!disk.unpacked.empty() && fs::is_regular_file(disk.unpacked, ec)) return disk.unpacked;
+    if (disk.noFloppy) return {};
+    std::string note, file = unpackArchive(disk.path, note);
+    if (extOf(file) == ".m3u") {
+        const auto list = readM3u(file);
+        file = list.empty() ? std::string() : list.front().path;
+    }
+    disk.unpacked = isFloppyExt(extOf(file)) ? file : std::string();
+    disk.noFloppy = disk.unpacked.empty();
+    return disk.unpacked;
+}
+
 bool mountDisk(Disk& disk) {
     Machine& m = *g_s.machine;
-    const std::string copy = privateCopy(disk.path);
+    disk.noFloppy = false;
+    const std::string file = floppyFile(disk);
+    if (file.empty()) {
+        notify("No floppy in " + fs::path(disk.path).filename().string(), 4000, RETRO_LOG_ERROR);
+        return false;
+    }
+    const std::string copy = privateCopy(file);
     m.fdc.setHostWriteBack(!copy.empty() && !neost::lr::g_player.discardWrites);
-    const std::string& path = copy.empty() ? disk.path : copy;
+    const std::string& path = copy.empty() ? file : copy;
     // La disquette voulue est dans le lecteur B (option « Drive B ») : le FDC refuse une
     // image montée deux fois. Elle passe de B en A, comme on la changerait de lecteur.
     if (m.fdc.inserted(1) && Fdc::sameHostFile(m.fdc.mountedPath(1), path)) {
@@ -565,9 +596,9 @@ std::string setupDriveB(unsigned indexA) {
     m.fdc.setDriveEnabled(1, mode != neost::lr::PlayerOptions::DriveB::Off);
     if (mode != neost::lr::PlayerOptions::DriveB::Next || g_s.playlist.size() < 2) return {};
     const unsigned i = (indexA + 1) % unsigned(g_s.playlist.size());
-    const Disk& d = g_s.playlist[i];
-    const std::string copy = privateCopy(d.path);
-    if (!m.fdc.loadImage(copy.empty() ? d.path : copy, 1)) return {};
+    const std::string file = floppyFile(g_s.playlist[i]);
+    const std::string copy = file.empty() ? file : privateCopy(file);
+    if (file.empty() || !m.fdc.loadImage(copy.empty() ? file : copy, 1)) return {};
     m.fdc.setDiskHostWriteBack(1, !copy.empty());   // écritures jetées : réglage global (applyLiveOptions)
     return diskLabel(i);
 }
@@ -622,13 +653,14 @@ std::string resolveForeignDisk(const std::string& foreign) {
     if (dir != relative.end()) ++dir;
     const bool identified = dir != relative.end() && std::next(dir) != relative.end() && dir->string().rfind("img-", 0) == 0;
     std::string candidate;
-    for (const Disk& d : g_s.playlist) {
-        if (fs::path(d.path).filename() != name) continue;
-        const std::string copy = privateCopy(d.path);
-        const auto& path = copy.empty() ? d.path : copy;
+    for (Disk& d : g_s.playlist) {
+        const std::string file = floppyFile(d);
+        if (file.empty() || fs::path(file).filename() != name) continue;
+        const std::string copy = privateCopy(file);
+        const auto& path = copy.empty() ? file : copy;
         if (identified) {
             if (!copy.empty() && fs::path(copy).lexically_relative(neostSaveDir()) == relative) return copy;
-            if (copy.empty() && relative.begin()->string() == "disks" && fileImageKey(d.path) == dir->string()) return d.path;
+            if (copy.empty() && relative.begin()->string() == "disks" && fileImageKey(file) == dir->string()) return file;
         } else {
             if (!candidate.empty() && candidate != path) return {};
             candidate = path;
@@ -1802,7 +1834,7 @@ bool loadContent(const char* path) {
     std::string content = original;
     std::string ext = extOf(content);
     std::string archiveNote;
-    if (ext == ".zip" || ext == ".7z" || ext == ".gz") {
+    if (isArchiveExt(ext)) {
         content = unpackArchive(original, archiveNote);
         if (content.empty()) return false;
         ext = content.back() == '/' ? std::string("/") : extOf(content);
@@ -2589,12 +2621,14 @@ void restoreDiskControl(const uint8_t* data, std::size_t size) {
         if (d.mountedPath == mounted || d.path == mounted) return true;
         // État d'un autre poste : la disquette peut n'avoir jamais été montée
         // dans cette session. Deux originaux de même nom ont des copies distinctes.
-        if (!d.mountedPath.empty() || fs::path(d.path).filename() != fs::path(mounted).filename())
-            return false;
-        if (g_saveDir.empty() || !insideSaveDir(mounted)) return false;
-        const auto key = fileImageKey(d.path);
-        if (key.empty() || neostSaveDir() / "disks" / key / fs::path(d.path).filename() != fs::path(mounted))
-            return false;
+        if (!d.mountedPath.empty() || g_saveDir.empty() || !insideSaveDir(mounted)) return false;
+        const std::string file = floppyFile(d);
+        if (file.empty() || fs::path(file).filename() != fs::path(mounted).filename()) return false;
+        if (file != mounted) {
+            const auto key = fileImageKey(file);
+            if (key.empty() || neostSaveDir() / "disks" / key / fs::path(file).filename() != fs::path(mounted))
+                return false;
+        }
         d.mountedPath = mounted;
         return true;
     };

@@ -2251,6 +2251,51 @@ def case_floppy_writes_toggle(module, work):
     return "discarded then saved: whole disk in the private copy, drives A and B"
 
 
+def case_archive_as_disk(module, work):
+    """Archive dans une liste .m3u ou choisie dans Disc Control : sa disquette est montée,
+    pas les octets de l'archive ; sans disquette, l'insertion est refusée. L'état se
+    reprend ailleurs, où l'archive n'a pas encore été extraite."""
+    import ctypes as C
+    import zipfile
+    from libretro_frontend import Game
+
+    def setup(w):
+        c, media = core(module, w, {"neost_clock": "fixed"})
+        write_prg(media / "GAME.PRG", SUPER + [0x21FC, 0x4741, 0x4D45, 0x0604] + LOOP)
+        write_floppy(media / "Disk2.st", {"GAME.PRG": (media / "GAME.PRG").read_bytes()})
+        with zipfile.ZipFile(media / "Disk2.zip", "w") as z:
+            z.write(media / "Disk2.st", "Disk2.st")
+        (media / "Disk2.st").unlink()
+        with zipfile.ZipFile(media / "Text.zip", "w") as z:
+            z.writestr("README.TXT", "nothing")
+        (media / "z.m3u").write_text("Disk2.zip\ndiskA.st\n")
+        return c, media
+    c, media = setup(work / "a")
+    assert c.load(media / "z.m3u"), c.messages
+    for _ in range(40):
+        c.run(50)
+        if c.ram()[0x604:0x608] == b"GAME":
+            break
+    assert c.ram()[0x604:0x608] == b"GAME", "the zipped floppy of the playlist did not start"
+    blob = c.save_state()
+    assert blob and c.load_state(blob) and c.disk.get_image_index() == 0
+    c.lib.retro_unload_game()
+    assert c.load(media / "two.m3u")
+    c.run(5)
+    for name, want in (("Text.zip", False), ("Disk2.zip", True)):
+        g = Game(str(media / name).encode(), None, 0, None)
+        c.disk.set_eject_state(True)
+        assert c.disk.replace_image_index(1, C.byref(g)) and c.disk.set_image_index(1)
+        assert c.disk.set_eject_state(False) == want, f"{name}: insert returned {not want}"
+    shutil.rmtree(work / "a" / "saves")
+    guest, gmedia = setup(work / "b")
+    shutil.copy(media / "Disk2.zip", gmedia / "Disk2.zip")   # la même archive (dates comprises)
+    assert guest.load(gmedia / "z.m3u")
+    shutil.rmtree(work / "b" / "saves")
+    assert guest.load_state(blob), "state of a zipped floppy refused where it was not unpacked"
+    return "zipped floppies mounted from a playlist and from Disc Control; a zip without floppy refused"
+
+
 CASES = {n[5:]: f for n, f in sorted(globals().items()) if n.startswith("case_")}
 
 
