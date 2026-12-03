@@ -189,6 +189,7 @@ int testGemdosProcess(); // dossier/lecteur par processus, alias 8.3, Fdatime, a
 int testMfpUnderrunClear(); // délai matériel avant effacement UE
 int testMfpStateForgery(); // save-state : source pendante sans date rejetée
 int testStateRefusal();    // reprise refusée ou acceptée pendant une instruction garée
+int testStateLost();       // reprise refusée et session irrécupérable : mise sous tension
 int testCpuGlue();         // largeur d'accès, broches au reset, plusieurs machines, FMOVE 68881
 int testFdcLiveMedia(); // sélection live et validation CHS du nouveau média
 int testGemdosNames();    // noms à séparateur final ou joker, états après Fsfirst raté ou fichier en lecture seule
@@ -5871,6 +5872,7 @@ int main() {
     if (const int failures = testMfpUnderrunClear()) g_fail += failures; else ++g_ok;
     if (const int failures = testMfpStateForgery()) g_fail += failures; else ++g_ok;
     if (const int failures = testStateRefusal()) g_fail += failures; else ++g_ok;
+    if (const int failures = testStateLost()) g_fail += failures; else ++g_ok;
     if (const int failures = testCpuGlue()) g_fail += failures; else ++g_ok;
     if (const int failures = testFdcLiveMedia()) g_fail += failures; else ++g_ok;
     if (const int failures = testGemdosNames()) g_fail += failures; else ++g_ok;

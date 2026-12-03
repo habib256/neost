@@ -2740,6 +2740,8 @@ RETRO_API bool retro_unserialize(const void* data, size_t size) {
         && !(undoRestartFor(raw, size) && g_s.machine->loadStateWithMedia(raw, size))
         && !adoptStateMachine(raw, size)) {
         if (g_s.machine) logf(RETRO_LOG_WARN, "state refused: %s\n", g_s.machine->lastStateError().c_str());
+        if (g_s.machine && g_s.machine->lastLoadReset())
+            notify(neost::lr::L("State refused; the machine was reset", "État refusé ; la machine a redémarré"), 5000, RETRO_LOG_WARN);
         return false;
     }
     const auto* bytes = static_cast<const uint8_t*>(data);

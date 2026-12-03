@@ -990,7 +990,9 @@ void Machine::rollFrameInInstruction_() {
         // chaleur, bus error hors instruction). Un abandon (Abort) laisse le garde
         // d'exécution de Cpu68k::run remettre le drapeau.
         const bool cpuTurn = cpu.yieldToHost();
-        fiber_->yield();
+        // Abandonnée, l'instruction se déroule elle aussi sur l'état de SA machine : une
+        // autre a pu tourner, ou être détruite, pendant qu'elle était garée.
+        try { fiber_->yield(); } catch (...) { cpu.resumeFromHost(cpuTurn); throw; }
         cpu.resumeFromHost(cpuTurn);
         beginFrame_();
         return;
@@ -1231,7 +1233,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
         uint8_t hdFloppy = bus.ttHdFloppy();
         ar(hdFloppy);
         ar.check(hdFloppy == bus.ttHdFloppy(), "TT floppy drive density mismatch");
-        bus.ttScsi.serializeIdentity(ar);
+        if (!ar.blank()) bus.ttScsi.serializeIdentity(ar);
     }
     if (ar.loading()) machineType_ = static_cast<MachineType>(mt);
     // Config banques RAM du GLUE ($FF8001) : lue en LIVE par mmuTranslate à chaque
@@ -1301,6 +1303,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     // des divergences du test de déterminisme — l'offset fautif → la puce fautive).
     const bool mapDbg = !ar.loading() && std::getenv("NEOST_STATE_MAP");
     auto mapAt = [&](const char* who, size_t off) {
+        if (stateProbe) stateProbe(ar, who);
         if (mapDbg) neost::log::err("[state-map] %-8s @ %zu\n", who, off);
     };
     bus.serialize(ar);      mapAt("cpu",     ar.saveSize());
@@ -1799,19 +1802,30 @@ bool Machine::loadStateBody_(const uint8_t* data, std::size_t n) {
     // qu'une reprise par trame (retour arrière, exécution anticipée de libretro) ne
     // réalloue plus ~1,9 Mo à chaque appel.
     std::vector<uint8_t>& backup = loadBackup_;
-    backup.clear();
-    { StateArchive bar = StateArchive::backupSaver(backup); serializeState(bar, false);
-      if (!bar.ok()) { lastStateError_ = "The session cannot be set aside for the load"; return false; } }
+    lastLoadReset_ = false;
+    SessionConfig keep;
+    try {
+        keep = {bus.cart, bus.fpu.present, mfp.colorMonitor(),
+                machineType_ == MachineType::Tt ? bus.ttRtc().batteryImage() : std::string()};
+        backup.clear();
+        StateArchive bar = StateArchive::backupSaver(backup);
+        serializeState(bar, false);
+        if (!bar.ok()) { lastStateError_ = "The session cannot be set aside for the load"; return false; }
+    } catch (...) {   // mémoire épuisée : rien n'a été touché
+        lastStateError_ = "The session cannot be set aside for the load";
+        return false;
+    }
     // Relit l'en-tête (déjà validé) puis restaure le reste.
     auto read = [&](StateArchive ar) {
         try { serializeState(ar, true); return ar.ok(); } catch (...) { return false; }
     };
     // Échec sans retour (copie de secours illisible, mémoire épuisée) : jamais une machine
-    // à moitié restaurée, mais une machine remise à zéro, et dite telle.
+    // à moitié restaurée, mais une machine remise sous tension, et dite telle.
     auto lost = [&] {
-        hardReset();
+        restartLostSession_(keep);
         neost::log::err("[state] the state was refused and the session could not be restored — machine reset\n");
-        lastStateError_ = "State refused; the session could not be restored and the machine was reset";
+        lastStateError_ = "The session could not be restored and the machine was reset";
+        lastLoadReset_ = true;
         return false;
     };
     auto refuse = [&] {
@@ -1845,6 +1859,54 @@ bool Machine::loadStateBody_(const uint8_t* data, std::size_t n) {
     // quitte la chronologie dont la carte gardait les accès.
     cpu.heatNewEpoch();
     return true;
+}
+
+// Session perdue (chargement refusé ET copie de secours inapplicable). hardReset ne suffit
+// pas : il garde ce qu'une mise sous tension ordinaire garde (horloge maître, échéances,
+// géométrie de la trame, horloge du 68000), et ces champs sont ici ceux d'un état à
+// moitié lu — une horloge à 2^61 gelait la machine remise à zéro. On verse l'état d'une
+// machine NEUVE de même configuration, après son hardReset ; médias, disques durs et
+// périphériques hôtes restent branchés.
+void Machine::restartLostSession_(const SessionConfig& keep) {
+    auto fill = [&](const std::vector<uint8_t>& image) {
+        StateArchive ar = StateArchive::blankLoader(image.data(), image.size());
+        serializeState(ar, false);
+        return ar.ok() && ar.consumed();
+    };
+    try {
+        std::vector<uint8_t> image;
+        {
+            Machine blank(bus.ram.size(), cpu.core(), machineType_);
+            blank.bus.rom = bus.rom;
+            blank.bus.romBase = bus.romBase;
+            blank.bus.tosVersion = bus.tosVersion;
+            blank.bus.cart = keep.cart;
+            blank.bus.setFpuPresent(keep.fpu);
+            blank.bus.setTtHdFloppy(bus.ttHdFloppy());
+            blank.bus.ttRam.assign(bus.ttRam.size(), 0);
+            blank.mfp.setColorMonitor(keep.colorMonitor);
+            blank.mfp.setClock(neost::pacing::cpuHzInt(), mfp.clockPhase64());
+            blank.mfpTt.setClock(neost::pacing::cpuHzInt(), mfpTt.clockPhase64());
+            blank.fdc.setFastFdc(fdc.fastFdc());
+            blank.setDongle(dongle.model());         // branchée : le reset du CPU la fait évoluer
+            if (isp1160.enabled())     blank.enableNetUsbee();
+            else if (ne2000.enabled()) blank.enableEtherNec();
+            for (std::size_t p = 0; p < std::size_t(PortDevices::Port::Count); ++p)
+                blank.plugPort(PortDevices::Port(p), ports.at(PortDevices::Port(p)));
+            if (!keep.ttBattery.empty()) blank.bus.ttRtc().loadBatteryImage(keep.ttBattery);
+            if (hostClocksFrozen_) blank.freezeHostClocks();
+            blank.hardReset();
+            StateArchive ar = StateArchive::blankSaver(image);
+            blank.serializeState(ar, false);
+            if (!ar.ok()) image.clear();
+        }
+        // L'instruction garée se déroule sur un état sain, puis l'état est versé à nouveau :
+        // le déroulement touche l'ordonnanceur et le MFP.
+        bool ok = !image.empty() && fill(image);
+        if (ok && parkedInInstruction()) { abortParked_(); ok = fill(image); }
+        if (ok) { bus.setFpuPresent(keep.fpu); gemdos.reset(); cpu.heatNewEpoch(); return; }
+    } catch (...) {}
+    hardReset();   // dernier recours : mémoire épuisée pour de bon
 }
 
 bool Machine::closePrinterFile() {
@@ -1887,6 +1949,7 @@ void Machine::freezeHostClocks() {
     // L'horloge de l'UltraSatan aussi : éteinte, elle reste sérialisée, et
     // --state-hash-every la verrait.
     usatan.setDateTime(UltraSatan::DateTime{2026, 1, 1, 12, 0, 0});
+    hostClocksFrozen_ = true;
 }
 
 // --- États autonomes (cf. Machine.hpp) --------------------------------------------------
