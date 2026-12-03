@@ -780,6 +780,11 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
 - **Horloge et sauvegardes Falcon** · P2 ⭘ — compléter les interruptions et alarmes Dallas puis intégrer les périphériques Falcon à la sauvegarde d’état.
 - **Fiches Falcon** · P3 ⏸ source — compléter la carte des registres du VIDEL, les sources sur le Crossbar et la norme ATA. Les documents déjà archivés sont listés dans `tools/setup_silicon_refs.sh`.
 - **Interface vidéo commune** · P2 ⭘ — découpler les frontends de `Shifter&` lorsqu’un mode TT exige une information que l’interface actuelle ne fournit pas. [Hypothèses ST](docs/HYPOTHESES_ST.md)
+- **Jeux Falcon de référence** · P2 ⏸ média — à jouer pour éprouver le profil, dans l'ordre où DSP,
+  VIDEL et stockage avancent : Llamazap, Zero-5 (édition STE, annoncée compatible Falcon), Robinson's
+  Requiem (édition CD-ROM Falcon), Gravon, Running, BadMooD (moteur Doom, DSP). Hors jeu : Cubase Audio
+  Falcon (DSP, audio). Médias fournis par l'auteur, jamais téléchargés. Liste [E] :
+  <https://www.spritefountain.com/atari-falcon-computer-arrived-too-late/>.
 - **Suite AERA de yaary.music** · P2 ⏸ Falcon — <https://yaary.music/software/atari-st/>.
   Dix programmes GEM en C, sous GPL v2 : EWeb, EMail, ECal, EContact, EFTP, EPDF, EPlay,
   EHypView, EUpdate, ClaudeST. Sur Falcon, EWeb fait son TLS 1.2 et ses JPEG **sur le DSP**,
