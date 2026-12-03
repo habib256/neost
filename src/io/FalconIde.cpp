@@ -144,7 +144,8 @@ void FalconIde::setResetLine(bool asserted) {
 void FalconIde::signature(Unit& u) {
     // [B] ATA-1 § 8.1 p. 36-37 et § 9.7 p. 41-42 : après un reset ou un diagnostic,
     // Error = 01h, Sector Count = Sector Number = 01h, Cylinder = 0000h, Drive/Head = 00h.
-    // [D] Hatari ide.c (ide_set_signature) relit Drive/Head à A0h : écart, la norme prime.
+    // [D] Hatari ide.c:1120-1141 @ a03cd7c3 (ide_set_signature) n'efface que la tête : il
+    // relit A0h, posé par ide_reset. Écart, la norme prime.
     u.count = 0x01; u.sector = 0x01; u.cylLo = 0; u.cylHi = 0;
     u.head = 0x00;
     u.error = 0x01;

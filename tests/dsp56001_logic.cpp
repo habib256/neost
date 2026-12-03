@@ -766,6 +766,22 @@ void testFalconWiring() {
     m.bus.write8(0xFFA200, 0x00);
     m.cpu.updateIpl();
     check("Falcon : HREQ relâchée", uint64_t(m.cpu.iplPin()) * 16 + (m.bus.read8(0xFFFA01) & 0x08), 0x08);
+    // HREQ montée par le DSP seul : tranche Scheduler::DSP armée par ICR = RREQ.
+    // P:0 move #$123456,x0 ; P:2 move x0,x:$ffeb (HTX) ; P:4 jmp *.
+    m.dsp.skipBootstrap();
+    const uint32_t prog[] = { 0x44F400, 0x123456, 0x447000, 0x00FFEB, 0x0C0004 };
+    for (unsigned i = 0; i < 5; ++i) m.dsp.poke(Dsp56001::P, uint16_t(i), prog[i]);
+    m.dsp.setPc(0);
+    m.bus.write8(0xFFA200, 0x01);                                      // ICR : RREQ
+    check("Falcon : pas de HREQ avant l'exécution", m.dsp.hreq(), 0);
+    m.sched.syncTo(m.sched.now() + 4 * Machine::kDspSliceUnits);
+    check("Falcon : la tranche du Scheduler fait monter HREQ", m.dsp.hreq(), 1);
+    check("Falcon : GPIP3 suit HREQ sans accès hôte", m.bus.read8(0xFFFA01) & 0x08, 0);
+    const uint32_t rx = uint32_t(m.bus.read8(0xFFA205)) << 16 | uint32_t(m.bus.read8(0xFFA206)) << 8
+                      | m.bus.read8(0xFFA207);
+    check("Falcon : mot reçu du DSP", rx, 0x123456);
+    check("Falcon : HREQ retombe après lecture de RXL", m.dsp.hreq(), 0);
+    m.bus.write8(0xFFA200, 0x00);
     m.bus.write8(0xFF8800, 14); m.bus.write8(0xFF8802, 0xFF);          // IOA4 = 1
     check("Falcon : IOA4 = 1 remet le DSP en reset", uint64_t(m.dsp.runState()), uint64_t(Dsp56001::Run::Reset));
     Machine ste(512u * 1024, CpuCore::Moira, MachineType::Ste);

@@ -98,7 +98,8 @@
   "NEOST_DEBUG_JOY": 1,
   "NEOST_FAULT_TRACE": 1,
   "NEOST_YMEV_DIAG": "écritures de registre YM par trame. Trace pure.",
-  "NEOST_NO_FIBER": "=1 : runFrame tourne sur la pile de l'hôte, sans la coroutine qui gare une instruction au milieu d'un blit HOG à cheval sur la fin de trame (core/EmuFiber). N'altère ni un cycle ni un pixel (A/B d'empreintes identique) : seul change l'instant où l'hôte reprend la main — à la fin de l'instruction au lieu de chaque fin de trame (cf. Machine::lastRunFrames)."
+  "NEOST_NO_FIBER": "=1 : runFrame tourne sur la pile de l'hôte, sans la coroutine qui gare une instruction au milieu d'un blit HOG à cheval sur la fin de trame (core/EmuFiber). N'altère ni un cycle ni un pixel (A/B d'empreintes identique) : seul change l'instant où l'hôte reprend la main — à la fin de l'instruction au lieu de chaque fin de trame (cf. Machine::lastRunFrames).",
+  "NEOST_DSP_SPIN_SKIP": "=0 : le DSP56001 du Falcon s'exécute pas à pas au lieu de sauter ses boucles d'attente (Dsp56001::runUntil). Le saut rend un état et un compte de cycles identiques à l'exécution pas à pas (selftest testSpinSkip) : seul le coût change (A/B de performance)."
  },
  "removed": {
   "_comment": "Retirées du cœur — gardées ici pour qu'un vieux script qui les pose sache qu'elles ne font plus rien.",

@@ -134,6 +134,22 @@ doc NCR5380_53C80_Design_Manual_Mar86.pdf 8bf11ad5a6f25358917194b63f9c00d1f7ddaf
 # copie identique, même empreinte : web.eecs.umich.edu/~ryanph/jhu/cs318/fall22/project/specs/.
 doc MC146818A_RTC.pdf ab2a1a92080a6b1b5a66c24a25017a4bd6889a622993b695a79e95dfd88bbc7b \
     https://www.scs.stanford.edu/22wi-cs212/pintos/specs/mc146818a.pdf
+# Dallas, DS12887 Real Time Clock, rév. 022798 : description complète du DS1287 du Falcon
+# (sa fiche d'une page « 031794 » y renvoie) — registres A-D p. 8-10, DSE p. 9, RESET p. 4.
+# Copie de cours (USF), à défaut d'une archive constructeur.
+doc DS12887_Dallas_022798.pdf 3ace3b62ded780f331f8d11213e7a4b0f71e2fabfb3c9f06cf81bb7f2ddbda25 \
+    https://www.cs.usfca.edu/~cruse/cs635/ds12887.pdf
+# Brouillons ATA du comité T13 (t13.org les a retirés ; copies de web.archive.org, « id_ » =
+# fichier brut). IDE du Falcon : ATA-1 X3T10/791D rév. 4c (brouillon d'ANSI X3.221-1994, sans
+# numéros de page imprimés), puis ATA-2 X3T10/0948D rév. 4c et ATA-3 X3T13/2008D rév. 7b pour
+# ce qu'il laisse ouvert (esclave absent, ordre des chaînes d'IDENTIFY).
+WAYBACK=https://web.archive.org/web
+doc ATA1_X3T10_791D_r4c.pdf 29a1568ee9fe200407986adcee933717edec5cc86f66fd365e16a94ca9c3e6a5 \
+    "$WAYBACK/20200806032353id_/http://www.t13.org/documents/UploadedDocuments/project/d0791r4c-ATA-1.pdf"
+doc ATA2_X3T10_0948D_r4c.pdf dadf5ed0ea0d00e5b85c7c0cde06757d2c10be969d9fc53058197e10608ef141 \
+    "$WAYBACK/20061217005451id_/http://www.t13.org:80/Documents/UploadedDocuments/project/d0948r4c-ATA-2.pdf"
+doc ATA3_X3T13_2008D_r7b.pdf fc9d1c42b0b3ef916c790bafed05e96d9eba3b221c0e0d3e914e6f948ddd0237 \
+    "$WAYBACK/20061217005507id_/http://www.t13.org:80/Documents/UploadedDocuments/project/d2008r7b-ATA-3.pdf"
 # Documents Atari (scans sans couche texte), fichiers « original » d'archive.org : leurs
 # dérivés (OCR, _text.pdf) sont régénérés par le site et changeraient d'empreinte.
 ARCH=https://archive.org/download

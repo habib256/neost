@@ -787,9 +787,17 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
 - **SCSI du Falcon** · P2 ⭘ — le NCR 5380 n'est pas atteint par `$FF8604` en mode HDC. EmuTOS 512 Kio attend `wait_dma_complete` à chaque cible : écran blanc des trames ~300 à ~750 avant son bureau ([guide](docs/FALCON_BRINGUP.md#emutos-512-kio)). Points d'accroche : `Mfp::setScsiLine`, `Scheduler::SCSI_F`, `Bus::falconIde`.
 - **Câblage d'entrées Falcon restant** · P3 ⭘ — GPIP1 et GPIP2 sont donnés « Printer Acknowledge » et « MIDI » par le Service Guide § 2.3.3.2, contre DCD et CTS du ST : à confronter au schéma rév. A (feuille 2). Les bits 2-3 de `$FF8007` (blitter à 16 MHz) ne sont pas lus. Le TOS 2.07 Sparrow lit-il le moniteur sur GPIP7 ? Hatari le fait.
 - **Socle Falcon : états** · P2 ⭘ — les sections sont réservées dans `Machine::serializeState` (`falcon-dsp`, puis `falcon-bus`, `crossbar`, `falcon-ide`, `falcon-scsi`). Les lignes GPIP du MFP doivent être re-dérivées au chargement.
-- **Stockage Falcon** · P2 ⭘ — implémenter les transferts IDE et SCSI et valider la lecture et l’écriture sur image. Réutiliser les éléments du NCR5380 vérifiés sur TT lorsque le câblage le permet.
-- **Horloge et sauvegardes Falcon** · P2 ⭘ — compléter les interruptions et alarmes Dallas puis intégrer les périphériques Falcon à la sauvegarde d’état.
-- **Fiches Falcon** · P3 ⏸ source — compléter la carte des registres du VIDEL, les sources sur le Crossbar et la norme ATA. Les documents déjà archivés sont listés dans `tools/setup_silicon_refs.sh`.
+- **Stockage Falcon** · P2 ◐ — l'IDE est fait ([guide](docs/FALCON_BRINGUP.md#disque-ide), `run_falcon_ide.py`). Restent :
+  - le montage IDE dans le GUI et libretro (`Machine::ide.mount`, calques par `ide.disks()` comme `ttScsi.disks()`) et l'ajout de `run_falcon_ide.py` au palier `full` ;
+  - la section d'état `falcon-ide` (`FalconIde::serialize` et `serializeIdentity` sont prêts) ;
+  - les images au format du 68030 (IDE « retournée » de Hatari) : détection de la table de partitions ou option `swap`, comme `--ide-swap` chez Hatari ;
+  - ATAPI (CD-ROM, commandes A0h/A1h), hors périmètre de l'ATA-1 ;
+  - les valeurs [F] : délais de BSY, bus flottant sans disque (Hatari lit 00h), mode MULTIPLE après SRST. Une capture DIOR-/INTRQ sur un Falcon les trancherait. Le SCSI a son propre item.
+- **Horloge et sauvegardes Falcon** · P2 ◐ — le DS1287 rend ses drapeaux, alarmes et DSE ; son IRQ n'est pas câblée (schéma rév. A feuille 2). Restent :
+  - la première mise à jour 500 ms après DV = 010 ([B] DS12887 p. 8 ; ici une seconde) ;
+  - le sort de l'heure écrite sous SET : la puce Dallas continue de compter en interne (p. 7), NeoST fige le calendrier ([F]) ;
+  - la section d'état `falcon-bus` (`FalconNvram::serialize` est prêt) et les autres périphériques Falcon.
+- **Fiches Falcon** · P3 ⏸ source — compléter la carte des registres du VIDEL et les sources sur le Crossbar (ATA-1, ATA-2, ATA-3 et fiche DS12887 épinglés). Les documents déjà archivés sont listés dans `tools/setup_silicon_refs.sh`.
 - **Interface vidéo commune** · P2 ⭘ — découpler les frontends de `Shifter&` lorsqu’un mode TT exige une information que l’interface actuelle ne fournit pas. [Hypothèses ST](docs/HYPOTHESES_ST.md)
 - **Jeux Falcon de référence** · P2 ⏸ média — à jouer pour éprouver le profil, dans l'ordre où DSP,
   VIDEL et stockage avancent : Llamazap, Zero-5 (édition STE, annoncée compatible Falcon), Robinson's

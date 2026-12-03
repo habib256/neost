@@ -2345,6 +2345,42 @@ Détail et sources dans `src/core/Crossbar.cpp` ; banc `tools/crossbar_diff`.
 
 ---
 
+### Port IDE et horloge DS1287 — `FalconIde.cpp`, `FalconNvram.cpp` ↔ `ide.c`, `falcon/nvram.c` (ne pas réaligner)
+
+NeoST n'emprunte rien au code QEMU de `ide.c` : les unités sont écrites d'après le brouillon
+ATA-1 X3T10/791D rév. 4c (« ATA-1 », pages du PDF), ATA-2 et ATA-3 pour ce qu'il laisse ouvert.
+
+- **[FI1] Drive/Head relu `00h` après un reset ou un diagnostic** · voulu [B] — `FalconIde::signature`.
+  ATA-1 § 8.1 p. 36-37 et § 9.7 p. 41-42. Hatari relit `$A0` : `ide_reset` pose `$A0` et
+  `ide_set_signature` (`ide.c:1120-1141`) n'efface que la tête.
+- **[FI2] Lecture PIO avortée : DRQ montré jusqu'à la lecture de Status** · voulu [B] —
+  `FalconIde::complete`. ATA-1 § 10.1.2 p. 57 (« Although DRQ=1, there is no data »). Hatari
+  (`ide_abort_command`) laisse DRQ à 0.
+- **[FI3] Mode MULTIPLE désactivé à la mise sous tension et au reset matériel** · voulu [B] —
+  ATA-1 § 9.23 p. 52. Hatari démarre à 16 secteurs par bloc (`ide_reset`, `MAX_MULT_SECTORS`).
+- **[FI4] Commandes postérieures à l'ATA-1 refusées (ABRT)** · voulu [B] — LBA48, FLUSH CACHE,
+  ATAPI, DEVICE RESET. ATA-1 § 9.13 p. 48 (commande non reconnue). Hatari les exécute
+  (`ide.c:2140-2340`) : un disque d'époque ne les connaît pas.
+- **[FI5] INTRQ en ET câblé avec le FDC, pilotée par l'unité choisie, à haute impédance sous
+  nIEN** · voulu [B] — `Mfp::setIdeLine`, `FalconIde::intrq`. Schéma rév. A feuille 2 (U25,
+  U26) et ATA-1 § 6.3.10 p. 24. Hatari pose GPIP5 directement (`ide_set_irq`, `ide.c:1149-1156`)
+  et le relâche à toute lecture de Status, quelle que soit la ligne du FDC.
+- **[FI6] RESET- par IOA7 du PSG** · [B] — schéma rév. A feuilles 2 et 4 (IDERST → U25 →
+  broche 1 de P6). Hatari ne modélise pas cette ligne.
+- **[FI7] Accès octet aux adresses paires et cycles 16 bits** · [B] — une écriture octet est
+  recopiée sur les deux voies (MC68030 UM table 7-5 p. 7-10), une lecture paire rend DD15-8
+  et compte comme un cycle de données. Hatari ignore les adresses paires sauf `$F00000`
+  (`fcha2io`, `ide.c:121-150`) et rend `$FF` à un octet de données.
+- **[FI8] Sans disque, registres à `00h`** · [D] — comme Hatari ; [F] sur le fer (bus flottant).
+- **[FR1] DS1287 : IRQ non câblée** · [B] — schéma rév. A feuille 2, U64 : broches IRQ, SQW et
+  CKO sans fil. Confirme Hatari (`nvram.c:64-66`) contre le texte du Service Guide § 2.1.7.
+  Les drapeaux du registre C restent lisibles par scrutation, comme chez Hatari
+  (`nvram.c:360-435`, `619`, `754`).
+- **[FR2] RESET du DS1287 à la mise sous tension seulement** · [B] — même feuille, broche 18 sur
+  un RC d'alimentation. Le bouton reset ne touche pas PIE, AIE, UIE, SQWE.
+- **[FR3] DSE au premier dimanche d'avril** · [B] DS12887 rév. 022798 p. 9 — règle Dallas, et
+  non celle du MC146818A (dernier dimanche), que le TT garde.
+
 ## Annexe — où sont passées les anciennes sections
 
 Ce document était rangé par passe d'audit jusqu'au 2026-11-12. Les renvois d'autres documents

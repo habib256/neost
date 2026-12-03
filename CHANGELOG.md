@@ -1,5 +1,23 @@
 # Changelog — NeoST
 
+## 2026-12-04 — Falcon030 : port IDE et horloge DS1287
+
+- **Port IDE.** Deux unités ATA, maître et esclave, répondent sur `$F00000-$F0003F`
+  (`--ide`, `--ide2`). Le protocole est écrit d'après le brouillon ATA-1 X3T10/791D rév. 4c,
+  et l'esclave absent suit la méthode 1 d'ATA-2 et ATA-3. Le câblage est lu sur le schéma
+  rév. A (feuilles 2 et 4) : registres 8 bits aux adresses impaires, données en cycles
+  16 bits droits, INTRQ en ET avec le FDC sur GPIP5, RESET- tenu par IOA7 du PSG. Le port ne
+  fait plus d'erreur de bus, disque monté ou non. TOS 4.04 amorce le secteur racine du
+  maître, et ne l'amorce pas dans l'ordre du CPU. EmuTOS 512k monte C: et lance son dossier
+  AUTO (`tools/run_falcon_ide.py`). Écarts avec Hatari, la norme primant : Drive/Head relu
+  00h après reset, DRQ montré par une lecture avortée, mode MULTIPLE désactivé au reset,
+  commandes postérieures à l'ATA-1 refusées.
+- **Horloge DS1287.** Le registre C rend PF, AF, UF et IRQF par scrutation, les alarmes
+  prennent le code « indifférent » et DSE suit la règle Dallas (premier dimanche d'avril).
+  Le schéma montre IRQ, SQW et CKO sans fil et RESET sur le circuit de mise sous tension :
+  le bouton reset ne touche plus la puce. La table périodique et le test d'alarme sont
+  partagés avec le MC146818A du TT, dont le format d'état ne change pas.
+
 ## 2026-12-04 — Falcon030 : socle, disquette HD, COMBEL, DSP56001 et Crossbar dans la machine
 
 - **Socle.** La table MMIO du Bus porte un masque de profils, si bien que des lignes Falcon
