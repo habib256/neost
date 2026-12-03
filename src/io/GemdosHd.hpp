@@ -31,6 +31,7 @@
 #include <map>
 #include <string>
 #include <vector>
+#include "io/GemdosContent.hpp"
 
 class Bus;
 class Cpu68k;
@@ -287,6 +288,8 @@ private:
     // Options (défauts façon Hatari) : write-protect off, dates Atari, casse
     // préservée, pas de conversion de jeu de caractères. trace_ activé par la
     // variable d'environnement NEOST_GEMDOS_TRACE (débogage).
+    GemdosContent content_;       // contenu des fichiers ouverts (garde des états), hors de l'état
+
     bool writeProtect_ = false;
     bool hostTime_     = false;
     int  caseConv_     = 0;        // 0=normal, 1=majuscules, 2=minuscules
@@ -334,7 +337,7 @@ private:
 
     // ---- Conversion de chemins ST → hôte (port des helpers de gemdos.c) -------
     bool jokerTaken(const std::string& name, const std::string& host);
-    FILE* reopenForState(const std::string& host, bool write) const;
+    FILE* reopenForState(const std::string& host, bool write);
     void createHostFileName(int drive, const std::string& gemName, std::string& out);
     // Rabat un chemin hôte sous la racine du lecteur (cf. .cpp) — garde-fou de sécurité.
     void clampToSandbox(const EmuDrive& d, const std::string& gemName, std::string& out);

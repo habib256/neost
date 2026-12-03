@@ -476,6 +476,7 @@ void GemdosHd::unmount() {
     currentDrive_ = 0;
     procPaths_.clear();
     extraAttr_.clear();
+    content_.clear();
     bus_.gemdos = nullptr;
     // Ne retirer QUE la cartouche système GEMDOS — reconnaissable à son chemin VIDE
     // (elle est posée en mémoire par setDirectory, pas chargée d'un fichier). Vider
@@ -735,6 +736,7 @@ int GemdosHd::closeFileHandle(int i, bool guestClose) {
     }
     // L'INF virtuel appartient à l'override (fermé par closeInfOverride).
     const bool real = fh.used && fh.fp && fh.fp != infFile_;
+    const GemdosContent::GuestEdit edit(content_, fh.actualName);   // attributs et date, plus bas
     const int result = real && fclose(fh.fp) != 0 ? errno2gemdos(errno, false) : GEMDOS_EOK;
     if (real && !fh.actualName.empty()) {
         // Fermeture d'un fichier modifié : le TOS pose le bit archive et recopie dans
@@ -1826,6 +1828,7 @@ bool GemdosHd::gemCreate(uint32_t p) {
 
     fileHandles_[idx].fp = fopen(host.c_str(), "wb+");
     if (fileHandles_[idx].fp) {
+        content_.replaced(host);
 #if !defined(_WIN32)
         if (replaces) markDeleted(host);   // fileHandles_[idx] n'est pas encore « used »
 #endif
@@ -2044,7 +2047,14 @@ bool GemdosHd::gemWrite(uint32_t p) {
         clearerr(fp);
         return true;
     }
+    // Suivi du contenu (garde des états) : rien à payer tant qu'aucun état n'a été sauvé avec
+    // ce fichier ouvert.
+    const std::string& hostName = fileHandles_[fh].actualName;
+    const bool tracked = size > 0 && content_.tracked(hostName);
+    const GemdosContent::GuestEdit edit(content_, tracked ? hostName : std::string());
+    const off_t at = tracked ? ftello(fp) : 0;
     long nwritten = src ? (long)fwrite(src, 1, size, fp) : 0;
+    if (tracked && nwritten > 0) content_.wrote(hostName, int64_t(at), nwritten);
     // Un fwrite mis en tampon peut réussir même si l'hôte refuse ensuite les octets.
     if (ferror(fp) || fflush(fp) != 0) {
         setD0(cpu_, errno2gemdos(errno, false));
@@ -2083,7 +2093,7 @@ bool GemdosHd::gemFDelete(uint32_t p) {
     const bool gone = unlink(host.c_str()) == 0;
     if (gone) markDeleted(host);
 #endif
-    if (gone) { setExtraAttr(host, 0); setD0(cpu_, GEMDOS_EOK); }
+    if (gone) { content_.replaced(host); setExtraAttr(host, 0); setD0(cpu_, GEMDOS_EOK); }
     // Un fichier pris pour un dossier (« F1.TXT\X », « F1.TXT\ ») : introuvable, comme un
     // dossier absent. [C] TOS 1.04, 2.06 et EmuTOS exécutés (banc A/B, $14F-$157).
     else setD0(cpu_, errno == ENOTDIR ? GEMDOS_EFILNF : errno2gemdos(errno, false));
@@ -2148,6 +2158,7 @@ bool GemdosHd::gemFattrib(uint32_t p) {
     if (rwflag == 0) { setD0(cpu_, convertAttribute(mode, host.c_str()) | extraAttrOf(host)); return true; }
     if (writeProtect_) { setD0(cpu_, GEMDOS_EWRPRO); return true; }
 
+    const GemdosContent::GuestEdit edit(content_, host);
     if (attrib & FA_DIR) {
         if (!S_ISDIR(mode)) { setD0(cpu_, GEMDOS_EPTHNF); return true; }
     } else {
@@ -2502,6 +2513,7 @@ bool GemdosHd::gemRename(uint32_t p) {
         const uint8_t bits = isDir ? 0 : extraAttrOf(oldHost);   // avant que la source disparaisse
         const ParentDirTime keepOld(oldHost, !hostTime_), keepNew(newHost, !hostTime_);
         if (rename(oldHost.c_str(), newHost.c_str()) == 0) {
+            content_.replacedAll();
             renameHostEntry(oldHost, newHost, bits, isDir);
             setD0(cpu_, GEMDOS_EOK);
         } else {
@@ -2523,6 +2535,7 @@ bool GemdosHd::gemGSDToF(uint32_t p) {
         uint16_t tw = readWord(buffer), dw = readWord(buffer + 2);
         if (hostTime_) { setD0(cpu_, GEMDOS_EOK); return true; }
         struct stat fs; struct utimbuf tb;
+        const GemdosContent::GuestEdit edit(content_, fileHandles_[handle].actualName);
         fflush(fileHandles_[handle].fp);
         tb.modtime = tos2Time(tw, dw);
         if (stat(fileHandles_[handle].actualName.c_str(), &fs) != 0) { setD0(cpu_, GEMDOS_EACCDN); return true; }
@@ -3299,11 +3312,12 @@ bool GemdosHd::handleOpcode(uint16_t opcode) {
 // quand son fichier passe en lecture seule (Fcreate(…, 1), Fattrib) : sur l'hôte il faut le
 // droit d'écrire le temps de l'ouverture, rendu aussitôt. Sans cela l'état se sauvait et ne
 // se rechargeait jamais. Lecteur protégé (--gemdos-ro) : rien n'y sera écrit, lecture seule.
-FILE* GemdosHd::reopenForState(const std::string& host, bool write) const {
+FILE* GemdosHd::reopenForState(const std::string& host, bool write) {
     FILE* fp = fopen(host.c_str(), write ? "rb+" : "rb");
     if (fp || !write || !hostFileReadOnly(host)) return fp;
     if (writeProtect_) return fopen(host.c_str(), "rb");
     namespace fs = std::filesystem;
+    const GemdosContent::GuestEdit edit(content_, host);
     std::error_code ec;
     const fs::perms before = fs::status(host, ec).permissions();
     if (ec) return nullptr;
@@ -3315,12 +3329,12 @@ FILE* GemdosHd::reopenForState(const std::string& host, bool write) const {
 }
 
 // État invité du disque hôte. Le contenu des fichiers ne remonte pas dans le temps : un
-// fichier ouvert dont la taille ou la date a changé depuis la sauvegarde interdit la reprise.
-// Cela vise les changements faits HORS de l'invité. Son propre Fwrite rétablit la date (cf.
-// gemWrite) : réécrit en place sans changer de taille, le fichier garde son empreinte et
-// l'état se reprend avec le contenu nouveau. C'est voulu : comparer le contenu relirait tout
-// fichier ouvert à chaque sauvegarde (une par trame en exécution anticipée), et refuser
-// casserait le retour arrière d'un programme qui écrit.
+// fichier ouvert dont la taille, la date ou le contenu n'est plus celui de la sauvegarde
+// interdit la reprise. Seule exception, les écritures faites depuis par l'invité de CETTE
+// session (retour arrière, exécution anticipée) : elles gardent taille et date (cf. gemWrite),
+// et l'état se reprend avec le contenu nouveau quand la session est passée par celui qu'il
+// nomme. Un état d'une autre session, ou un fichier rétabli avec sa date, est refusé. Suivi
+// du contenu et coût : io/GemdosContent.hpp.
 void GemdosHd::serialize(StateArchive& ar) {
     namespace fs = std::filesystem;
     auto text = [&](std::string& value) {
@@ -3486,17 +3500,20 @@ void GemdosHd::serialize(StateArchive& ar) {
             continue;
         }
         int64_t position = 0, size = 0, stamp = 0;
+        uint64_t content = 0;                                               // v73
         if (!ar.loading()) {
             if (h.fp && h.fp == infFile_) {
                 ar.fail("GEMDOS state: the desktop is reading the virtual autostart INF; save again after boot");
                 return;
             }
             if (!h.fp || fseeko(h.fp, 0, SEEK_CUR)
-                || (position = ftello(h.fp)) < 0 || !fileInfo(h.fp, h.actualName, size, stamp)) {
+                || (position = ftello(h.fp)) < 0 || !fileInfo(h.fp, h.actualName, size, stamp)
+                || !content_.hash(h.actualName, h.fp, content)) {
                 ar.fail("GEMDOS state: cannot inspect open file"); return;
             }
+            content_.saw(h.actualName, content);
         }
-        ar(position); ar(size); ar(stamp);
+        ar(position); ar(size); ar(stamp); ar(content);
         if (!ar.ok()) return;
         if ((mode != "rb" && mode != "rb+" && mode != "wb+") || position < 0 || size < 0) {
             ar.fail("GEMDOS state: invalid file mode or position"); return;
@@ -3516,6 +3533,22 @@ void GemdosHd::serialize(StateArchive& ar) {
                 neost::log::err("[state] GEMDOS file missing, changed or inaccessible: %s\n", h.actualName.c_str());
                 ar.fail("GEMDOS file restore refused; current session preserved"); return;
             }
+            uint64_t actualContent = 0;
+            if (!content_.hash(h.actualName, fp.get(), actualContent)) {
+                neost::log::err("[state] GEMDOS file cannot be read: %s\n", h.actualName.c_str());
+                ar.fail("GEMDOS file restore refused; current session preserved"); return;
+            }
+            if (actualContent != content) {
+                if (!content_.seen(h.actualName, content)) {
+                    neost::log::err("[state] GEMDOS file rewritten since the state was saved (same size and date): %s\n",
+                                    h.actualName.c_str());
+                    ar.fail("GEMDOS file restore refused; current session preserved"); return;
+                }
+                if (content_.firstNotice(h.actualName))
+                    neost::log::err("[state] the program has written to %s since this state: its contents do not go back in time\n",
+                                    h.actualName.c_str());
+            }
+            content_.saw(h.actualName, actualContent);
             h.fp = fp.get();
             opened.push_back(std::move(fp));
         }
