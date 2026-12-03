@@ -1,0 +1,163 @@
+// =============================================================================
+//  Videl.hpp — Puce vidéo du Falcon030 (VIDEL) : registres, géométrie, cadence,
+//  rendu ligne par ligne, compteur vidéo.
+//
+//  Objet par instance, sans état global. Le Bus lui route $FF8200-$FF82FF et la
+//  palette $FF9800-$FF9BFF sur le profil Falcon ; le Shifter lui demande à chaque
+//  début de trame sa géométrie (cycles par ligne, lignes par trame, fenêtre d'affichage)
+//  et lui fait rendre chaque ligne affichée à la fin de son Display Enable.
+//
+//  Modèle, en bref (sources et grades dans Videl.cpp) :
+//   - compteurs en unités d'horloge de la base de temps (TGC) : une demi-ligne vaut
+//     HHT + 2 unités, une trame VFT + 1 demi-lignes ; registres verticaux en
+//     demi-lignes ;
+//   - horloge : 25,175 MHz (VCO bit 2) ou VID32MHZ, c'est-à-dire le quartz du bus ;
+//     diviseur 16 en mode compatible ST, sinon d'après VMD et le moniteur ;
+//   - bordures d'après HBE/HBB/HDB/HDE et VBE/VBB/VDB/VDE, aucune en monochrome ;
+//   - 1, 2, 4, 8 plans, 16 bits (RGB565, mode overlay RGB555 + X), palette ST
+//     (STE 12 bits) ou Falcon (RGB666), défilement fin $FF8264/65, doublage de ligne,
+//     entrelacé.
+//
+//  (c) 2026 VERHILLE Arnaud — projet NeoST. Les formules des décalages de bordure,
+//  la programmation par $FF8260 et la règle de profondeur reprennent Hatari
+//  src/falcon/videl.c (c) the Hatari developers, GPL v2 ou ultérieure : voir
+//  Videl.cpp et packaging/licenses/THIRD-PARTY.txt.
+// =============================================================================
+#pragma once
+#include <array>
+#include <cstddef>
+#include <cstdint>
+#include <functional>
+#include <vector>
+
+class StateArchive;
+
+class Videl {
+public:
+    // M1:M0 du connecteur vidéo, relus dans $FF8006 bits 7-6 ([B] Toolkit v1.1 Hardware.14-15).
+    enum class Monitor : uint8_t { Mono = 0, Rgb = 1, Vga = 2, Tv = 3 };
+
+    // Limite de PRÉSENTATION de l'image (bordures comprises), annoncée aux frontends.
+    static constexpr int kMaxWidth = 1024;
+    static constexpr int kMaxHeight = 1024;
+    static constexpr int64_t kOsc25Hz = 25175000;   // [B] Service Guide, nomenclature « OSC 25.175MHZ »
+
+    // Registres décodés par la puce : plage du Shifter et palette Falcon.
+    static bool decodes(uint32_t a) {
+        return (a >= 0xFF8200u && a <= 0xFF82FFu) || (a >= 0xFF9800u && a <= 0xFF9BFFu);
+    }
+
+    Videl() { reset(); }
+    void reset();                                       // /RESET système
+    void setMonitor(Monitor m) { monitor_ = m; }
+    Monitor monitor() const { return monitor_; }
+    // Horloge du faisceau : cycles du bus écoulés depuis le début de la trame (−1 : inconnue).
+    void setBeamClock(std::function<int64_t()> fn) { beam_ = std::move(fn); }
+
+    uint8_t read8(uint32_t a);
+    // `width` : taille de l'accès CPU (1 octet, 2 mot, 4 long), pour la réplication d'octet.
+    void write8(uint32_t a, uint8_t v, int width = 1);
+
+    // --- Mode courant, d'après les registres --------------------------------------
+    int bpp() const;                                    // 1, 2, 4, 8 ou 16
+    bool stCompatible() const { return stShifter_; }    // dernière écriture : $FF8260
+    uint32_t base() const;                              // $FF8201/03/0D, alignée
+    int cyclesPerPixel() const;                         // horloges de base par pixel (VMD)
+    int divider() const;                                // horloges de base par unité TGC
+    int64_t baseHz(int64_t busHz) const;                // 25,175 MHz ou VID32MHZ
+    uint16_t reg16(unsigned off) const;                 // registre mot à $FF82xx (off pair)
+
+    // Image : zone active et bordures, en pixels de l'image présentée.
+    struct Layout {
+        bool valid = false;
+        int bpp = 4;
+        int xsize = 0, ysize = 0;                       // zone affichée
+        int left = 0, right = 0, top = 0, bottom = 0;   // bordures
+        int width = 0, height = 0;                      // image présentée
+        int dbl = 1;                                    // lignes doublées (VMD bit 0)
+        bool interlace = false;                         // VMD bit 1
+    };
+    Layout layout() const;
+
+    // Cadence : géométrie de la trame en cycles du bus. Une « ligne » NeoST est une
+    // ligne SOURCE : deux lignes du moniteur en mode doublé.
+    struct Timing {
+        bool valid = false;
+        int cyclesPerLine = 0, linesPerFrame = 0;
+        int displayLines = 0, dispStartLine = 0;
+        int lineStartCycle = 0, lineEndCycle = 0;      // Display Enable dans la ligne
+        int dbl = 1;
+        bool interlace = false;
+        int unitsPerLine = 0;                           // 2 × (HHT + 2)
+        int halfLines = 0;                              // VFT + 1
+        double unitCycles = 0;                          // cycles du bus par unité TGC
+        double lineHz = 0, fieldHz = 0;
+    };
+    Timing timing(int64_t busHz, int field) const;
+
+    // --- Trame ----------------------------------------------------------------------
+    // Verrouille cadence, image et base ; `field` alterne d'une trame à l'autre.
+    void beginFrame(int64_t busHz);
+    const Timing& frameTiming() const { return frame_.timing; }
+    const Layout& frameLayout() const { return frame_.layout; }
+    int field() const { return field_; }
+    // Rend la ligne affichée `y` (0 … displayLines − 1) avec la palette COURANTE.
+    void renderLine(int y, const uint8_t* ram, std::size_t ramSize);
+    // Bordures haute et basse, à la fin de la trame.
+    void finishFrame();
+    bool hasPicture() const { return frame_.layout.valid && !picture_.empty(); }
+    const std::vector<uint32_t>& picture() const { return picture_; }
+    int pictureWidth() const { return picW_; }
+    int pictureHeight() const { return picH_; }
+    int activeLeft() const { return frame_.layout.left; }
+    int activeTop() const { return frame_.layout.top; }
+
+    uint32_t counter() const;                           // $FF8205/07/09 au faisceau courant
+
+    void serialize(StateArchive& ar);
+
+private:
+    struct Frame {
+        Timing timing;
+        Layout layout;
+        uint32_t base = 0;                              // base latchée au début de trame
+        uint32_t fieldOffset = 0;                       // entrelacé : ligne impaire
+        uint32_t advance = 0;                           // octets d'une ligne affichée à la suivante
+        uint32_t fetch = 0;                             // octets lus pendant le DE
+        int scroll = 0;                                 // décalage fin (0 … 15)
+        bool prefetch = false;                          // groupe supplémentaire lu
+    };
+    uint8_t read8Const(unsigned off) const;             // registres sans effet de bord
+    uint32_t lineAddress(int y) const;
+    uint32_t borderColor() const;
+    void stPaletteArgb(uint32_t* out) const;
+    uint32_t falconArgb(unsigned index) const;
+    void writeSt8260(uint8_t v);
+
+    Monitor monitor_ = Monitor::Vga;
+    std::function<int64_t()> beam_;
+
+    // Registres.
+    uint8_t baseHi_ = 0, baseMid_ = 0, baseLo_ = 0;
+    uint8_t sync_ = 0;                                  // $FF820A bits 1-0
+    uint16_t lof_ = 0;                                  // $FF820E, 9 bits
+    uint16_t lwd_ = 0;                                  // $FF8210
+    std::array<uint16_t, 16> stPal_{};                  // $FF8240-$FF825F, 12 bits
+    uint8_t stShift_ = 0;                               // $FF8260 bits 1-0
+    bool stShifter_ = false;                            // palette et timings compatibles ST
+    uint8_t scroll64_ = 0, scroll65_ = 0;               // $FF8264/65 relus
+    uint8_t scroll_ = 0;                                // décalage fin effectif
+    bool scrollPrefetch_ = false;
+    uint16_t spshift_ = 0;                              // $FF8266
+    std::array<uint16_t, 9> hreg_{};                    // $FF8280-$FF8290 (HHC lu en direct)
+    std::array<uint16_t, 7> vreg_{};                    // $FF82A0-$FF82AC (VFC lu en direct)
+    uint16_t vco_ = 0, vmd_ = 0;                        // $FF82C0, $FF82C2
+    std::array<uint8_t, 1024> falconPal_{};             // $FF9800-$FF9BFF, R G 0 B
+    int32_t counterAdjust_ = 0;                         // écritures $FF8205/07/09 de la trame
+
+    // Trame verrouillée et image.
+    Frame frame_;
+    int field_ = 0;
+    std::vector<uint32_t> picture_;
+    int picW_ = 0, picH_ = 0;
+};

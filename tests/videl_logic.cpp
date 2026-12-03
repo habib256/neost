@@ -1,0 +1,414 @@
+// =============================================================================
+//  videl_logic.cpp — VIDEL du Falcon030 nu (lot A) : modes de TOS 4.04, géométrie,
+//  bordures, cadence, compteur vidéo, palettes, rendu d'une ligne.
+//
+//  Les valeurs de registres viennent des tables d'EmuTOS bios/videl.c @ 05285e5
+//  (« tables that cover the same Falcon modes as TOS 4.04 », GPL v2 ou ultérieure,
+//  (c) The EmuTOS development team), programmées dans l'ordre de set_videl_vga. [C].
+//  Les attendus de largeur et de hauteur sont ceux d'EmuTOS (determine_width,
+//  vgetsize). Ceux des fréquences sont les standards visés (VGA 31,47 kHz et 60 Hz,
+//  télévision 15,6 kHz et 50 ou 60 Hz). La contrainte des bordures est interne : avec
+//  les décalages de pipeline de Hatari, bordures et zone active doivent remplir la
+//  fenêtre de blanking HBE…HBB, ce qui teste la conversion des unités en pixels.
+// =============================================================================
+#include "core/StateArchive.hpp"
+#include "core/Videl.hpp"
+
+#include <algorithm>
+#include <cmath>
+#include <cstdio>
+#include <vector>
+
+namespace {
+
+int g_failures = 0;
+
+void check(const char* label, int64_t got, int64_t expected) {
+    if (got == expected) return;
+    ++g_failures;
+    std::printf("  FAIL VIDEL %s : %lld attendu %lld\n", label, (long long)got, (long long)expected);
+}
+
+void checkRange(const char* label, double got, double lo, double hi) {
+    if (got >= lo && got <= hi) return;
+    ++g_failures;
+    std::printf("  FAIL VIDEL %s : %.3f hors de [%.3f, %.3f]\n", label, got, lo, hi);
+}
+
+constexpr int64_t kBusPal = 8021247;   // 32,084988 MHz / 4 (quartz PAL du schéma rév. A)
+
+// Bits de mode (EmuTOS include/biosdefs.h).
+constexpr int VERTICAL = 0x100, COMPAT = 0x80, OVERSCAN = 0x40, PAL = 0x20, VGA = 0x10, COL80 = 0x08;
+
+struct Entry { int mode, hht, hbb, hbe, hdb, hde, hss, vft, vbb, vbe, vdb, vde, vss; };
+
+// Extrait des tables d'EmuTOS : toutes les profondeurs, 40 et 80 colonnes, compatibles,
+// overscan, doublage et entrelacé.
+const Entry kVga[] = {
+    { 0x0010, 0x00c6, 0x008d, 0x0015, 0x022d, 0x0011, 0x0096, 0x0419, 0x03ff, 0x003f, 0x003f, 0x03ff, 0x0415 },
+    { 0x0011, 0x0017, 0x0012, 0x0001, 0x020a, 0x0009, 0x0011, 0x0419, 0x03ff, 0x003f, 0x003f, 0x03ff, 0x0415 },
+    { 0x0012, 0x00c6, 0x008d, 0x0015, 0x028a, 0x006b, 0x0096, 0x0419, 0x03ff, 0x003f, 0x003f, 0x03ff, 0x0415 },
+    { 0x0013, 0x00c6, 0x008d, 0x0015, 0x029a, 0x007b, 0x0096, 0x0419, 0x03ff, 0x003f, 0x003f, 0x03ff, 0x0415 },
+    { 0x0014, 0x00c6, 0x008d, 0x0015, 0x02ac, 0x0091, 0x0096, 0x0419, 0x03ff, 0x003f, 0x003f, 0x03ff, 0x0415 },
+    { 0x0018, 0x00c6, 0x008d, 0x0015, 0x0273, 0x0050, 0x0096, 0x0419, 0x03ff, 0x003f, 0x003f, 0x03ff, 0x0415 },
+    { 0x0019, 0x0017, 0x0012, 0x0001, 0x020e, 0x000d, 0x0011, 0x0419, 0x03ff, 0x003f, 0x003f, 0x03ff, 0x0415 },
+    { 0x001a, 0x00c6, 0x008d, 0x0015, 0x02a3, 0x007c, 0x0096, 0x0419, 0x03ff, 0x003f, 0x003f, 0x03ff, 0x0415 },
+    { 0x001b, 0x00c6, 0x008d, 0x0015, 0x02ab, 0x0084, 0x0096, 0x0419, 0x03ff, 0x003f, 0x003f, 0x03ff, 0x0415 },
+    { 0x0092, 0x0017, 0x0012, 0x0001, 0x020e, 0x000d, 0x0011, 0x0419, 0x03af, 0x008f, 0x008f, 0x03af, 0x0415 },
+    { 0x0098, 0x00c6, 0x008d, 0x0015, 0x0273, 0x0050, 0x0096, 0x0419, 0x03af, 0x008f, 0x008f, 0x03af, 0x0415 },
+    { 0x0099, 0x0017, 0x0012, 0x0001, 0x020e, 0x000d, 0x0011, 0x0419, 0x03af, 0x008f, 0x008f, 0x03af, 0x0415 },
+};
+const Entry kPal[] = {
+    { 0x0021, 0x003e, 0x0030, 0x0008, 0x0239, 0x0012, 0x0034, 0x0271, 0x0265, 0x002f, 0x007f, 0x020f, 0x026b },
+    { 0x0022, 0x00fe, 0x00cb, 0x0027, 0x000c, 0x006d, 0x00d8, 0x0271, 0x0265, 0x002f, 0x007f, 0x020f, 0x026b },
+    { 0x0023, 0x00fe, 0x00cb, 0x0027, 0x001c, 0x007d, 0x00d8, 0x0271, 0x0265, 0x002f, 0x007f, 0x020f, 0x026b },
+    { 0x0024, 0x00fe, 0x00cb, 0x0027, 0x002e, 0x008f, 0x00d8, 0x0271, 0x0265, 0x002f, 0x007f, 0x020f, 0x026b },
+    { 0x0028, 0x01fe, 0x0199, 0x0050, 0x03ef, 0x00a0, 0x01b2, 0x0271, 0x0265, 0x002f, 0x007f, 0x020f, 0x026b },
+    { 0x002a, 0x01fe, 0x0199, 0x0050, 0x004d, 0x00fe, 0x01b2, 0x0271, 0x0265, 0x002f, 0x007f, 0x020f, 0x026b },
+    { 0x002b, 0x01fe, 0x0199, 0x0050, 0x005d, 0x010e, 0x01b2, 0x0271, 0x0265, 0x002f, 0x007f, 0x020f, 0x026b },
+    { 0x0062, 0x00fe, 0x00cb, 0x0027, 0x02ec, 0x008d, 0x00d8, 0x0271, 0x0265, 0x002f, 0x0057, 0x0237, 0x026b },
+    { 0x0064, 0x00fe, 0x00cb, 0x0027, 0x000e, 0x00af, 0x00d8, 0x0271, 0x0265, 0x002f, 0x0057, 0x0237, 0x026b },
+    { 0x006a, 0x01fe, 0x0199, 0x0050, 0x000d, 0x013e, 0x01b2, 0x0271, 0x0265, 0x002f, 0x0057, 0x0237, 0x026b },
+    { 0x00a2, 0x003e, 0x0032, 0x0009, 0x023f, 0x001c, 0x0034, 0x0271, 0x0265, 0x002f, 0x006f, 0x01ff, 0x026b },
+    { 0x00a9, 0x003e, 0x0032, 0x0009, 0x023f, 0x001c, 0x0034, 0x0271, 0x0265, 0x002f, 0x006f, 0x01ff, 0x026b },
+    { 0x0122, 0x00fe, 0x00cb, 0x0027, 0x000c, 0x006d, 0x00d8, 0x0270, 0x0265, 0x002f, 0x007e, 0x020e, 0x026b },
+    { 0x0128, 0x01fe, 0x0199, 0x0050, 0x03ef, 0x00a0, 0x01b2, 0x0270, 0x0265, 0x002f, 0x007e, 0x020e, 0x026b },
+    { 0x012a, 0x01fe, 0x0199, 0x0050, 0x004d, 0x00fe, 0x01b2, 0x0270, 0x0265, 0x002f, 0x007e, 0x020e, 0x026b },
+    { 0x016a, 0x01fe, 0x0199, 0x0050, 0x000d, 0x013e, 0x01b2, 0x0270, 0x0265, 0x002f, 0x0056, 0x0236, 0x026b },
+};
+const Entry kNtsc[] = {
+    { 0x0001, 0x003e, 0x0030, 0x0008, 0x0239, 0x0012, 0x0034, 0x020d, 0x0201, 0x0016, 0x004d, 0x01dd, 0x0207 },
+    { 0x0002, 0x00fe, 0x00c9, 0x0027, 0x000c, 0x006d, 0x00d8, 0x020d, 0x0201, 0x0016, 0x004d, 0x01dd, 0x0207 },
+    { 0x0008, 0x01ff, 0x0197, 0x0050, 0x03f0, 0x009f, 0x01b4, 0x020d, 0x0201, 0x0016, 0x004d, 0x01dd, 0x0207 },
+    { 0x000a, 0x01ff, 0x0197, 0x0050, 0x004d, 0x00fd, 0x01b4, 0x020d, 0x0201, 0x0016, 0x004d, 0x01dd, 0x0207 },
+    { 0x0042, 0x00fe, 0x00c9, 0x0027, 0x02ec, 0x008d, 0x00d8, 0x020d, 0x0201, 0x0016, 0x0025, 0x0205, 0x0207 },
+    { 0x0082, 0x003e, 0x0032, 0x0009, 0x023f, 0x001c, 0x0034, 0x020d, 0x0201, 0x0016, 0x004d, 0x01dd, 0x0207 },
+    { 0x010a, 0x01ff, 0x0197, 0x0050, 0x004d, 0x00fd, 0x01b4, 0x020c, 0x0201, 0x0016, 0x004c, 0x01dc, 0x0207 },
+};
+const Entry kMono = { 0x0088, 0x001a, 0x0000, 0x0000, 0x020f, 0x000c, 0x0014, 0x03e9, 0x0000, 0x0000, 0x0043, 0x0363, 0x03e7 };
+
+void w8(Videl& v, unsigned off, uint8_t x) { v.write8(0xFF8200u + off, x, 1); }
+void w16(Videl& v, unsigned off, uint16_t x) {
+    v.write8(0xFF8200u + off, uint8_t(x >> 8), 2);
+    v.write8(0xFF8200u + off + 1, uint8_t(x), 2);
+}
+uint16_t r16(Videl& v, unsigned off) {
+    return uint16_t((v.read8(0xFF8200u + off) << 8) | v.read8(0xFF8200u + off + 1));
+}
+
+// EmuTOS determine_width, determine_vctl, determine_regc0.
+int widthWords(int mode) {
+    int w = (mode & COL80) ? 40 : 20;
+    w <<= (mode & 7);
+    if ((mode & (OVERSCAN | VGA)) == OVERSCAN) w = w * 12 / 10;
+    return w;
+}
+int vctl(int mode, Videl::Monitor mon) {
+    int v;
+    if (mode & VGA) { v = (mode & COL80) ? 0x08 : 0x04; if (mode & VERTICAL) v |= 1; }
+    else { v = (mode & COL80) ? 0x04 : 0x00; if (mode & VERTICAL) v |= 2; }
+    if (!(mode & COMPAT)) return v;
+    switch (mode & 7) {
+        case 0: if (!(mode & VGA) && mon == Videl::Monitor::Mono) v = 0x08; break;
+        case 1: v = (mode & VGA) ? 0x09 : 0x04; break;
+        case 2: v = (mode & VGA) ? 0x05 : 0x00; break;
+        default: v = 0x04;
+    }
+    return v;
+}
+int regc0(int mode, Videl::Monitor mon) {
+    if (mon == Videl::Monitor::Mono) return 0x80;
+    if (mode & VGA) return 0x186;
+    if ((mode & COMPAT) && (mode & 7) != 0) return mon == Videl::Monitor::Tv ? 0x83 : 0x81;
+    return mon == Videl::Monitor::Tv ? 0x183 : 0x181;
+}
+
+// set_videl_vga d'EmuTOS, sans la synchronisation sur la VBL.
+void program(Videl& v, const Entry& p, Videl::Monitor mon) {
+    v.setMonitor(mon);
+    const int mode = p.mode;
+    w8(v, 0x0A, (mode & PAL) ? 2 : 0);
+    w16(v, 0x82, uint16_t(p.hht)); w16(v, 0x84, uint16_t(p.hbb)); w16(v, 0x86, uint16_t(p.hbe));
+    w16(v, 0x88, uint16_t(p.hdb)); w16(v, 0x8A, uint16_t(p.hde)); w16(v, 0x8C, uint16_t(p.hss));
+    w16(v, 0xA2, uint16_t(p.vft)); w16(v, 0xA4, uint16_t(p.vbb)); w16(v, 0xA6, uint16_t(p.vbe));
+    w16(v, 0xA8, uint16_t(p.vdb)); w16(v, 0xAA, uint16_t(p.vde)); w16(v, 0xAC, uint16_t(p.vss));
+    w8(v, 0x60, 0);
+    w16(v, 0x0E, 0);
+    const int lw = widthWords(mode), vc = vctl(mode, mon);
+    w16(v, 0x10, uint16_t(lw)); w16(v, 0xC2, uint16_t(vc)); w16(v, 0xC0, uint16_t(regc0(mode, mon)));
+    w16(v, 0x66, 0);
+    switch (mode & 7) {
+        case 0: if (mon == Videl::Monitor::Mono) w8(v, 0x60, 2); else w16(v, 0x66, 0x400); break;
+        case 1: w8(v, 0x60, 1); w16(v, 0x10, uint16_t(lw)); w16(v, 0xC2, uint16_t(vc)); break;
+        case 2: if (mode & COMPAT) w8(v, 0x60, 0); break;
+        case 3: w16(v, 0x66, 0x10); break;
+        default: w16(v, 0x66, 0x100); break;
+    }
+}
+
+void checkMode(const Entry& p, Videl::Monitor mon) {
+    Videl v;
+    program(v, p, mon);
+    char label[96];
+    const int mode = p.mode;
+    const int bpps[] = {1, 2, 4, 8, 16};
+    const int bpp = bpps[mode & 7];
+    const auto L = v.layout();
+    std::snprintf(label, sizeof label, "mode $%04x bpp", mode);
+    check(label, L.bpp, bpp);
+    std::snprintf(label, sizeof label, "mode $%04x largeur", mode);
+    check(label, L.xsize, widthWords(mode) * 16 / bpp);
+    const int vc = vctl(mode, mon);
+    int h = p.vde - p.vdb;
+    if (!(vc & 2)) h >>= 1;
+    if (vc & 1) h >>= 1;
+    std::snprintf(label, sizeof label, "mode $%04x hauteur", mode);
+    check(label, L.ysize, h);
+    if (mon != Videl::Monitor::Mono) {
+        // Fenêtre visible HBE…HBB, en pixels de la zone active.
+        const int ppu = std::max(1, v.divider() / v.cyclesPerPixel());
+        const int window = ((p.hht & 0x1FF) + 2 + (p.hbb & 0x1FF) - (p.hbe & 0x1FF)) * ppu;
+        std::snprintf(label, sizeof label, "mode $%04x bordures + zone = fenêtre HBE-HBB", mode);
+        check(label, L.left + L.xsize + L.right, std::max(window, L.left + L.xsize));
+        // Bordure gauche (décalage de pipeline de Hatari) : jamais plus d'une unité au-delà
+        // de la fenêtre.
+        std::snprintf(label, sizeof label, "mode $%04x zone active dans la fenêtre", mode);
+        check(label, L.left + L.xsize <= window + 3 * ppu, 1);
+    }
+    const auto t = v.timing(kBusPal, 0);
+    std::snprintf(label, sizeof label, "mode $%04x cadence valide", mode);
+    check(label, t.valid, 1);
+    std::snprintf(label, sizeof label, "mode $%04x fréquence ligne (kHz)", mode);
+    if (mon == Videl::Monitor::Vga) checkRange(label, t.lineHz / 1000, 31.3, 31.6);
+    else if (mon == Videl::Monitor::Mono) checkRange(label, t.lineHz / 1000, 35.6, 35.9);
+    else checkRange(label, t.lineHz / 1000, 15.5, 15.8);
+    std::snprintf(label, sizeof label, "mode $%04x fréquence trame (Hz)", mode);
+    if (mon == Videl::Monitor::Vga) checkRange(label, t.fieldHz, 59.8, 60.1);
+    else if (mon == Videl::Monitor::Mono) checkRange(label, t.fieldHz, 71.0, 71.5);
+    else if (mode & PAL) checkRange(label, t.fieldHz, 49.9, 50.2);
+    else checkRange(label, t.fieldHz, 59.4, 60.0);
+    // Une ligne NeoST de la trame suivante a la même durée ; les deux trames d'une paire
+    // couvrent ensemble toutes les demi-lignes.
+    const auto t1 = v.timing(kBusPal, 1);
+    std::snprintf(label, sizeof label, "mode $%04x lignes sur deux trames", mode);
+    check(label, (t.linesPerFrame + t1.linesPerFrame) * 2 * t.dbl, ((p.vft & 0x7FF) + 1) * 2);
+    std::snprintf(label, sizeof label, "mode $%04x DE dans la ligne", mode);
+    check(label, t.lineStartCycle >= 0 && t.lineStartCycle < t.lineEndCycle &&
+                 t.lineEndCycle < t.cyclesPerLine, 1);
+    std::snprintf(label, sizeof label, "mode $%04x lignes affichées", mode);
+    check(label, t.displayLines * (t.interlace ? 2 : 1), h);
+}
+
+void testModes() {
+    for (const auto& p : kVga) checkMode(p, Videl::Monitor::Vga);
+    for (const auto& p : kPal) { checkMode(p, Videl::Monitor::Rgb); checkMode(p, Videl::Monitor::Tv); }
+    for (const auto& p : kNtsc) checkMode(p, Videl::Monitor::Rgb);
+    checkMode(kMono, Videl::Monitor::Mono);
+}
+
+// Géométries chiffrées, à la main.
+void testGeometry() {
+    {   // VGA 640 × 480 × 16 (mode $001A) : aucune bordure, 800 horloges à 25,175 MHz.
+        Videl v; program(v, kVga[7], Videl::Monitor::Vga);
+        const auto L = v.layout(); const auto t = v.timing(kBusPal, 0);
+        check("VGA 640x480 bordure gauche", L.left, 0);
+        check("VGA 640x480 bordure droite", L.right, 0);
+        check("VGA 640x480 hauteur", L.height, 480);
+        check("VGA 640x480 cycles par ligne", t.cyclesPerLine, 255);
+        check("VGA 640x480 lignes par trame", t.linesPerFrame, 525);
+        check("VGA 640x480 première ligne affichée", t.dispStartLine, 31);
+        check("VGA 640x480 lignes affichées", t.displayLines, 480);
+    }
+    {   // VGA, ST basse compatible (mode $0092, bureau de TOS 4.04).
+        Videl v; program(v, kVga[9], Videl::Monitor::Vga);
+        const auto L = v.layout(); const auto t0 = v.timing(kBusPal, 0), t1 = v.timing(kBusPal, 1);
+        check("VGA ST basse : palette ST", v.stCompatible(), 1);
+        check("VGA ST basse bordure gauche", L.left, 8);
+        check("VGA ST basse bordure droite", L.right, 8);
+        check("VGA ST basse image", L.width * 1000 + L.height, 336 * 1000 + 200);
+        check("VGA ST basse cycles par ligne doublée", t0.cyclesPerLine, 510);
+        check("VGA ST basse lignes, trame paire", t0.linesPerFrame, 262);
+        check("VGA ST basse lignes, trame impaire", t1.linesPerFrame, 263);
+        check("VGA ST basse lignes affichées", t0.displayLines, 200);
+    }
+    {   // RGB PAL 320 × 200 × 16 Falcon (mode $0022) : la trame 50 Hz du ST.
+        Videl v; program(v, kPal[1], Videl::Monitor::Rgb);
+        const auto L = v.layout(); const auto t = v.timing(kBusPal, 0);
+        check("RGB 320x200 bordures", L.left * 1000 + L.right, 40 * 1000 + 60);
+        check("RGB 320x200 bordures haut/bas", L.top * 1000 + L.bottom, 40 * 1000 + 43);
+        check("RGB 320x200 cycles par ligne", t.cyclesPerLine, 512);
+        check("RGB 320x200 lignes par trame", t.linesPerFrame, 313);
+        check("RGB 320x200 première ligne affichée", t.dispStartLine, 63);
+    }
+    {   // Moniteur mono (mode $0088) : la trame 71 Hz du ST, sans bordure.
+        Videl v; program(v, kMono, Videl::Monitor::Mono);
+        const auto L = v.layout(); const auto t = v.timing(kBusPal, 0);
+        check("mono 640x400", L.width * 1000 + L.height, 640 * 1000 + 400);
+        check("mono cycles par ligne", t.cyclesPerLine, 224);
+        check("mono lignes par trame", t.linesPerFrame, 501);
+    }
+    {   // RGB PAL entrelacé 640 × 400 (mode $012A) : 625 demi-lignes, 312 puis 313 lignes.
+        Videl v; program(v, kPal[14], Videl::Monitor::Rgb);
+        const auto L = v.layout();
+        check("entrelacé hauteur", L.ysize, 400);
+        check("entrelacé lignes, champ pair", v.timing(kBusPal, 0).linesPerFrame, 312);
+        check("entrelacé lignes, champ impair", v.timing(kBusPal, 1).linesPerFrame, 313);
+        check("entrelacé lignes affichées par champ", v.timing(kBusPal, 0).displayLines, 200);
+    }
+}
+
+// Registres : masques, $FF8260, palettes.
+void testRegisters() {
+    Videl v;
+    v.setMonitor(Videl::Monitor::Vga);
+    v.write8(0xFF9804, 0xFF, 4); v.write8(0xFF9805, 0xAA, 4); v.write8(0xFF9806, 0xBB, 4); v.write8(0xFF9807, 0xFF, 4);
+    check("palette Falcon R G 0 B", (uint32_t(v.read8(0xFF9804)) << 24) | (uint32_t(v.read8(0xFF9805)) << 16) |
+                                    (uint32_t(v.read8(0xFF9806)) << 8) | v.read8(0xFF9807), 0xFCA800FC);
+    w8(v, 0x40, 0x07);
+    check("palette ST, octet répliqué", r16(v, 0x40), 0x0707);
+    w16(v, 0x42, 0xFFFF);
+    check("palette ST sur 12 bits", r16(v, 0x42), 0x0FFF);
+    w8(v, 0x0A, 0xFE);
+    check("$FF820A bits 2-7 à 0", v.read8(0xFF820A), 0x02);
+    w16(v, 0x0E, 0xFFFF);
+    check("$FF820E sur 9 bits", r16(v, 0x0E), 0x01FF);
+    w8(v, 0x60, 1);
+    check("$FF8260 = 1 en VGA : LWD", r16(v, 0x10), 0x50);
+    check("$FF8260 = 1 en VGA : VMD", r16(v, 0xC2), 0x09);
+    check("$FF8260 = 1 : 2 plans", v.bpp(), 2);
+    v.setMonitor(Videl::Monitor::Rgb);
+    w8(v, 0x60, 2);
+    check("$FF8260 = 2 en RGB : LWD", r16(v, 0x10), 0x28);
+    check("$FF8260 = 2 en RGB : VMD entrelacé", r16(v, 0xC2), 0x06);
+    w16(v, 0x66, 0x0010);
+    check("SPSHIFT 256 couleurs", v.bpp(), 8);
+    check("SPSHIFT rend la palette Falcon", v.stCompatible(), 0);
+    w16(v, 0x66, 0x0500);
+    check("SPSHIFT 2 couleurs prioritaire", v.bpp(), 1);
+    w16(v, 0x66, 0x0010);
+    w8(v, 0x01, 0x12); w8(v, 0x03, 0x34); w8(v, 0x0D, 0x56);
+    check("base basse alignée sur 4", v.base(), 0x123454);
+    w8(v, 0x03, 0x35);
+    check("écrire l'octet moyen efface l'octet bas", v.read8(0xFF820D), 0);
+}
+
+// Compteur vidéo au faisceau, écriture, rendu à l'adresse écrite.
+void testCounter() {
+    Videl v;
+    program(v, kPal[1], Videl::Monitor::Rgb);    // RGB 320 × 200 × 16 : 160 octets par ligne
+    w8(v, 0x01, 0x01); w8(v, 0x03, 0x00);        // base $010000
+    int64_t beam = 0;
+    v.setBeamClock([&] { return beam; });
+    v.beginFrame(kBusPal);
+    const auto& t = v.frameTiming();
+    check("compteur avant l'affichage", v.counter(), 0x010000);
+    beam = int64_t(t.dispStartLine + 3) * t.cyclesPerLine + t.lineStartCycle - 1;
+    check("compteur au début de la ligne 3", v.counter(), 0x010000 + 3 * 160);
+    beam = int64_t(t.dispStartLine + 3) * t.cyclesPerLine + t.lineEndCycle;
+    check("compteur après le DE de la ligne 3", v.counter(), 0x010000 + 4 * 160);
+    beam = int64_t(t.dispStartLine + 3) * t.cyclesPerLine + (t.lineStartCycle + t.lineEndCycle) / 2;
+    const uint32_t mid = v.counter();
+    check("compteur au milieu du DE", mid > 0x010000 + 3 * 160 && mid < 0x010000 + 4 * 160 && !(mid & 3), 1);
+    beam = int64_t(t.dispStartLine + t.displayLines + 5) * t.cyclesPerLine;
+    check("compteur après la dernière ligne", v.counter(), 0x010000 + 200 * 160);
+    // Écriture de l'octet bas pendant la bordure haute, puis relecture et rendu.
+    beam = 0;
+    w8(v, 0x09, 0x40);
+    check("compteur écrit (octet bas)", v.counter(), 0x010040);
+    w8(v, 0x07, 0x20);
+    check("compteur écrit (octet moyen)", v.counter(), 0x012040);
+    std::vector<uint8_t> ram(0x20000, 0);
+    ram[0x012040] = 0x80;                         // pixel 0 de la ligne 0 = couleur 1
+    v.write8(0xFF9804, 0xFC, 4); v.write8(0xFF9805, 0x00, 4); v.write8(0xFF9807, 0x00, 4);
+    v.renderLine(0, ram.data(), ram.size());
+    const auto& L = v.frameLayout();
+    check("rendu à l'adresse écrite", v.picture()[size_t(L.top) * v.pictureWidth() + L.left], 0xFFFF0000u);
+    // Nouvelle trame : retour à la base.
+    v.beginFrame(kBusPal);
+    check("compteur rechargé au début de trame", v.counter(), 0x010000);
+}
+
+// Rendu d'une ligne : plans, défilement fin, 2 couleurs, 16 bits, overlay, mono.
+void testRender() {
+    std::vector<uint8_t> ram(0x10000, 0);
+    {   // 4 plans Falcon, VGA 640 × 480 (mode $001A), couleur 5 au pixel 3.
+        Videl v; program(v, kVga[7], Videl::Monitor::Vga);
+        for (unsigned i = 0; i < 16; ++i) { v.write8(0xFF9800 + 4 * i, uint8_t(i * 16), 4); }
+        ram[0] = 0x10; ram[4] = 0x10;              // plans 0 et 2, bit 12 → pixel 3
+        v.beginFrame(kBusPal);
+        v.renderLine(0, ram.data(), ram.size());
+        const auto& L = v.frameLayout();
+        const uint32_t* row = v.picture().data() + size_t(L.top) * v.pictureWidth() + L.left;
+        check("4 plans : pixel 3 = couleur 5", row[3], 0xFF000000u | (uint32_t(0x50 | (0x50 >> 6)) << 16));
+        check("4 plans : pixel 2 = couleur 0", row[2], 0xFF000000u);
+        // Défilement fin de 2 pixels avec lecture anticipée : le pixel 3 passe en 1, le pas
+        // de ligne gagne un groupe de 4 mots.
+        w8(v, 0x65, 2);
+        v.beginFrame(kBusPal);
+        v.renderLine(0, ram.data(), ram.size());
+        check("défilement fin : pixel 1", row[1], 0xFF000000u | (uint32_t(0x50 | (0x50 >> 6)) << 16));
+        ram[328] = 0x20;                           // ligne 1 à 2 × (160 + 4) octets, pixel 2
+        v.renderLine(1, ram.data(), ram.size());
+        const uint32_t* row1 = row + v.pictureWidth();
+        check("défilement fin : pas de ligne + 1 groupe", row1[0], 0xFF100000u);
+        ram[328] = 0;
+    }
+    {   // 16 bits, puis overlay : le bit 5 ne compte plus dans le vert.
+        Videl v; program(v, kVga[4], Videl::Monitor::Vga);    // $0014 : 320 × 480 16 bits
+        ram[0] = 0x00; ram[1] = 0x20;              // seul le bit 5
+        v.beginFrame(kBusPal);
+        v.renderLine(0, ram.data(), ram.size());
+        const auto& L = v.frameLayout();
+        const uint32_t* row = v.picture().data() + size_t(L.top) * v.pictureWidth() + L.left;
+        check("16 bits : bit 5 = vert faible", row[0], 0xFF000400u);
+        w16(v, 0x66, 0x0300);
+        v.beginFrame(kBusPal);
+        v.renderLine(0, ram.data(), ram.size());
+        check("overlay : bit 5 hors du vert", row[0], 0xFF000000u);
+        ram[0] = ram[1] = 0;
+    }
+    {   // Mono : polarité par la couleur ST 0.
+        Videl v; program(v, kMono, Videl::Monitor::Mono);
+        w16(v, 0x40, 0x0FFF);
+        ram[0] = 0x80;
+        v.beginFrame(kBusPal);
+        v.renderLine(0, ram.data(), ram.size());
+        check("mono : encre noire sur blanc", v.picture()[0], 0xFF000000u);
+        check("mono : fond blanc", v.picture()[1], 0xFFFFFFFFu);
+        ram[0] = 0;
+    }
+    {   // Bordure : couleur 0 de la palette ST en mode compatible.
+        Videl v; program(v, kVga[9], Videl::Monitor::Vga);
+        w16(v, 0x40, 0x0F00);
+        v.beginFrame(kBusPal);
+        v.renderLine(0, ram.data(), ram.size());
+        v.finishFrame();
+        check("bordure gauche = couleur ST 0", v.picture()[0], 0xFFFF0000u);
+    }
+}
+
+void testSerialize() {
+    Videl a; program(a, kPal[1], Videl::Monitor::Rgb);
+    std::vector<uint8_t> blob;
+    auto s = StateArchive::saver(blob);
+    a.serialize(s);
+    Videl b;
+    auto l = StateArchive::loader(blob.data(), blob.size());
+    b.serialize(l);
+    check("état rechargé", l.ok() && l.consumed(), 1);
+    check("état : HHT", r16(b, 0x82), 0x00fe);
+    check("état : géométrie", b.layout().width, a.layout().width);
+}
+
+}  // namespace
+
+int testVidel() {
+    g_failures = 0;
+    testModes();
+    testGeometry();
+    testRegisters();
+    testCounter();
+    testRender();
+    testSerialize();
+    return g_failures;
+}

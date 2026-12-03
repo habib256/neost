@@ -1,0 +1,613 @@
+// =============================================================================
+//  Videl.cpp — cf. Videl.hpp.
+//
+//  Sources, par ordre de grade (CLAUDE.md) :
+//   [B] Atari, « Falcon specification », 26 août 1992, § 4.4.1-4.4.2 (copie publiée par
+//       M. Kropáček, mikrosk.github.io/sparrow/falcon_specification_19920826.html, lue le
+//       2026-12-04). Spécification du générateur de timings (VTG) d'avant le VIDEL : les
+//       adresses $FF8280-$FF82AC et la sémantique des compteurs y sont celles du VIDEL
+//       livré ; les bits de $FF82C0/$FF82C2 et la palette, eux, ont changé (RAMDAC
+//       abandonné). N'en sont tirés que les compteurs.
+//   [B] Falcon030 Toolkit Developer Documentation v1.1 (1993-02-01), Hardware.12-15 et
+//       Video.1 (archive.org rear_atarifalcon030toolkitdeveloperdocumentationv1.1_19930201).
+//   [B] Schéma Falcon030 rév. A, feuilles 1 et 3 (sha256 4b376495…) : VID32MHZ = quartz
+//       du bus (32,084988 MHz PAL), cf. docs/FALCON_BRINGUP.md § Horloges.
+//   [B] MC68030 User's Manual, 3e éd. 1990, § 7.2.1, table 7-5 p. 7-11
+//       (extern/datasheets/MC68030_UM_3ed_1990.pdf, sha256 ec2a2e6c…) : un octet écrit est
+//       répliqué sur les quatre voies du bus de données.
+//   [C] EmuTOS bios/videl.c @ 05285e5 (tables des modes VGA/RGB/TV de TOS 4.04,
+//       set_videl_vga, determine_vctl, determine_regc0, vsetrgb).
+//   [D] Hatari src/falcon/videl.c @ a03cd7c3 (identique à 36a8acf0), GPL v2 ou ultérieure,
+//       (c) the Hatari developers, issu d'ARAnyM. Ses formules citent les documents
+//       d'Aura et d'Animal Mine sur le VIDEL ([E], non retrouvés).
+//   [D] RTL : apolkosnik/Falcon_MiSTer rtl/falcon/falcon_videl.sv @ 03d7ec28 (sans licence,
+//       lu seulement) et dave-1024/falconfpga Falcon030_rtl/hdl/video @ 0a325faf (GPL-3).
+// =============================================================================
+#include "core/Videl.hpp"
+
+#include <algorithm>
+#include <cmath>
+#include <cstring>
+
+#include "core/StateArchive.hpp"
+
+namespace {
+
+// Couleur STE 12 bits → ARGB8888 : même conversion que Shifter::stColorToArgb
+// ([D] Hatari conv_st.c, le bit 3 du quartet est la demi-marche du STE).
+uint32_t steToArgb(uint16_t c) {
+    auto ex = [](unsigned c4) -> uint32_t {
+        uint32_t v = ((c4 & 0x7u) << 1) | ((c4 & 0x8u) >> 3);
+        return v | (v << 4);
+    };
+    return 0xFF000000u | (ex((c >> 8) & 0xF) << 16) | (ex((c >> 4) & 0xF) << 8) | ex(c & 0xF);
+}
+
+void fill(uint32_t* p, int n, uint32_t c) {
+    for (int i = 0; i < n; ++i) p[i] = c;
+}
+
+}  // namespace
+
+void Videl::reset() {
+    // [D] Hatari VIDEL_reset @ a03cd7c3 : palette Falcon par défaut, $FF820E et $FF8264
+    // remis à 0 (« some are not initialized by TOS »). [F] Le reste des registres
+    // n'a pas de valeur de reset documentée ; on part de zéro, sans image ni cadence
+    // tant que TOS n'a rien programmé.
+    baseHi_ = baseMid_ = baseLo_ = 0;
+    sync_ = 0;
+    lof_ = 0;
+    lwd_ = 0;
+    stShift_ = 0;
+    stShifter_ = false;
+    scroll64_ = scroll65_ = scroll_ = 0;
+    scrollPrefetch_ = false;
+    spshift_ = 0;
+    hreg_.fill(0);
+    vreg_.fill(0);
+    vco_ = vmd_ = 0;
+    counterAdjust_ = 0;
+    frame_ = Frame{};
+    field_ = 0;
+    // La palette survit : comme sur ST, rien n'indique qu'un reset la touche ([F]).
+}
+
+// -----------------------------------------------------------------------------
+//  Décodage du mode
+// -----------------------------------------------------------------------------
+
+// [D] Hatari VIDEL_getScreenBpp @ a03cd7c3, même règle dans [C] EmuTOS get_videl_bpp :
+// SPSHIFT bit 10 (2 couleurs) > bit 8 (16 bits) > bit 4 (256 couleurs) ; sinon 4 plans
+// en mode Falcon, ou la résolution ST si $FF8260 a été écrit après $FF8266.
+int Videl::bpp() const {
+    if (spshift_ & 0x400) return 1;
+    if (spshift_ & 0x100) return 16;
+    if (spshift_ & 0x010) return 8;
+    if (!stShifter_) return 4;
+    return stShift_ == 0 ? 4 : stShift_ == 1 ? 2 : 1;
+}
+
+// Base vidéo. [D] Hatari Video_GetScreenBaseAddr @ a03cd7c3 : octet bas aligné sur 4
+// en mode plans, sur 2 en 16 bits. [F] Alignement réel non documenté.
+uint32_t Videl::base() const {
+    const uint32_t lo = (spshift_ & 0x100) ? (baseLo_ & ~1u) : (baseLo_ & ~3u);
+    return (uint32_t(baseHi_) << 16) | (uint32_t(baseMid_) << 8) | lo;
+}
+
+// VMD bits 3-2 : horloges de base par pixel, 4, 2 ou 1. [D] Hatari
+// Videl_GetPixelCyclesAndDivider @ a03cd7c3. [C] EmuTOS determine_vctl : 40 colonnes
+// $00/$04, 80 colonnes $04/$08 selon le moniteur, cohérent avec 320 ou 640 pixels.
+int Videl::cyclesPerPixel() const {
+    const unsigned v = vmd_ & 0xC;
+    return v == 0 ? 4 : v == 4 ? 2 : 1;
+}
+
+// Horloges de base par unité du compteur horizontal.
+// [C] Tables de TOS 4.04 reprises par EmuTOS : en mode compatible ST, HHT vaut $17 (VGA),
+// $3E (RGB/TV) ou $1A (moniteur mono), pour des lignes de 31,47 kHz, 15,6 kHz et
+// 35,7 kHz. Ces fréquences ne s'obtiennent qu'avec 16 horloges par unité : 2 × 25 × 16 =
+// 800 horloges à 25,175 MHz, 2 × 64 × 16 = 2 048 et 2 × 28 × 16 = 896 à 32 MHz.
+// ≠ [D] Hatari @ a03cd7c3, qui teste le VGA avant le mode ST et prend 2 : ses modes
+// compatibles VGA sortent alors à 480 Hz, ramenés par défaut à 50 Hz (video.c:4504-4521).
+// Hors mode ST : [D] Hatari, VGA 4 si VMD bits 3-2 = 0, sinon 2 ; RGB et TV : une unité par
+// pixel. Les tables de TOS le confirment : 2 × 200 × 2 = 800 horloges à 25,175 MHz en
+// VGA, 2 × 256 × 4 = 2 048 à 32 MHz en RGB 320 pixels.
+// [F] Le cas d'un $FF8260 écrit alors que les timings Falcon sont chargés n'est pas
+// documenté. Falcon_MiSTer garde alors l'unité Falcon (HHT ≥ $50) ; tranché par une
+// mesure de la fréquence ligne sur le fer.
+int Videl::divider() const {
+    if (stShifter_) return 16;
+    if (monitor_ == Monitor::Vga) return (vmd_ & 0xC) == 0 ? 4 : 2;
+    return cyclesPerPixel();
+}
+
+// [D] Hatari VIDEL_Get_VFreq @ a03cd7c3 : VCO bit 2 = 25,175 MHz, sinon 32 MHz. [C] EmuTOS
+// determine_regc0 : $186 sur VGA, $181/$183/$081/$083 sur RGB/TV, $080 en mono.
+// [B] Schéma rév. A feuilles 1 et 3 : l'horloge « 32 MHz » du VIDEL est VID32MHZ, issue du
+// quartz du bus (32,084988 MHz PAL, 32,215905 MHz NTSC) : quatre fois l'unité du Scheduler.
+int64_t Videl::baseHz(int64_t busHz) const {
+    return (vco_ & 4) ? kOsc25Hz : 4 * busHz;
+}
+
+uint16_t Videl::reg16(unsigned off) const {
+    return uint16_t((read8Const(off) << 8) | read8Const(off + 1));
+}
+
+// -----------------------------------------------------------------------------
+//  Image : zone active et bordures
+// -----------------------------------------------------------------------------
+Videl::Layout Videl::layout() const {
+    Layout L;
+    L.bpp = bpp();
+    L.dbl = (vmd_ & 1) ? 2 : 1;
+    L.interlace = (vmd_ & 2) != 0;
+    // [D] Hatari VIDEL_getScreenWidth @ a03cd7c3 : largeur = $FF8210 × 16 / bpp ; [C] EmuTOS
+    // get_videl_width, idem.
+    L.xsize = (lwd_ & 0x3FF) * 16 / L.bpp;
+    // [B] Spécification Falcon 1992 § 4.4.2 : registres verticaux en demi-lignes.
+    // [D] Hatari VIDEL_getScreenHeight et [C] EmuTOS get_videl_height : hauteur = VDE − VDB,
+    // divisée par 2 hors entrelacé (VMD bit 1) puis par 2 en lignes doublées (VMD bit 0).
+    const int vbb = vreg_[2] & 0x7FF, vbe = vreg_[3] & 0x7FF;
+    const int vdb = vreg_[4] & 0x7FF, vde = vreg_[5] & 0x7FF;
+    int ysize = vde > vdb ? vde - vdb : 0;
+    int top = std::max(0, vdb - vbe), bottom = std::max(0, vbb - vde);
+    if (!L.interlace) { ysize >>= 1; top >>= 1; bottom >>= 1; }
+    if (L.dbl == 2) { ysize >>= 1; top >>= 1; bottom >>= 1; }
+    L.ysize = ysize;
+
+    // Bordures latérales. [B] Spécification 1992 § 4.4.2 : HBE et HBB bornent le blanking
+    // dans la première et la seconde demi-ligne : la fenêtre visible du moniteur va de
+    // HBE à HHT + 2 + HBB unités. HDB et HDE bornent le Display Enable ; HDB porte un bit
+    // de demi-ligne (bit 9 sur le VIDEL). Bordure gauche : [D] Hatari VIDEL_getScreenWidth
+    // @ a03cd7c3, décalage du pipeline entre DE et premier pixel, en horloges de base
+    // divisées par le diviseur (formules des documents Aura et Animal Mine, [E]).
+    // ≠ Hatari : (1) Hatari divise des UNITÉS par les horloges par pixel ; une unité vaut
+    // diviseur / (horloges par pixel) pixels. (2) Bordure droite : le reste de la fenêtre
+    // visible après la zone active, et non la formule de Hatari tirée de HDE, qui laisse
+    // 16 pixels de trop ou de moins sur les modes compatibles RGB (tables de TOS 4.04,
+    // selftest tests/videl_logic.cpp). Résultats : VGA 640 × 480 0 + 640 + 0, RGB
+    // 320 × 200 40 + 320 + 60 = 420, le même 420 en overscan (8 + 384 + 28), VGA ST basse
+    // 8 + 320 + 8 = 336. [F] HDE n'agit pas sur l'image (Hatari et Falcon_MiSTer non plus) :
+    // un DE raccourci par HDE devrait laisser la couleur de bordure ; tranché par une capture.
+    // Monochrome : [D] Hatari, d'après Aura et Animal Mine ([E]) : HDB et HDE sans effet,
+    // aucune bordure.
+    if (monitor_ != Monitor::Mono) {
+        const int cyc = cyclesPerPixel(), div = divider();
+        const int ppu = std::max(1, div / cyc);
+        const int half = (hreg_[1] & 0x1FF) + 2;
+        const int hbb = hreg_[2] & 0x1FF, hbe = hreg_[3] & 0x1FF;
+        const int hdb = hreg_[4] & 0x1FF;
+        int hdbOff;
+        if (!stShifter_) hdbOff = L.bpp < 16 ? (64 + (128 / L.bpp + 16 + 2) * cyc) / div + 1
+                                             : (64 + 16 * cyc) / div + 1;
+        else hdbOff = (128 + (128 / L.bpp + 2) * cyc) / div + 1;
+        const int left = hdb - hbe + hdbOff - ((hreg_[4] & 0x200) ? half : 0);
+        const int window = (half + hbb - hbe) * ppu;
+        L.left = std::max(0, left) * ppu;
+        L.right = std::max(0, window - L.left - L.xsize);
+        L.top = top;
+        L.bottom = bottom;
+    }
+    // Limite de présentation : on rogne les bordures, puis la zone active.
+    L.xsize = std::min(L.xsize, kMaxWidth);
+    L.ysize = std::min(L.ysize, kMaxHeight);
+    if (int over = L.left + L.xsize + L.right - kMaxWidth; over > 0) {
+        const int r = std::min(over, L.right); L.right -= r; over -= r;
+        L.left -= std::min(over, L.left);
+    }
+    if (int over = L.top + L.ysize + L.bottom - kMaxHeight; over > 0) {
+        const int b = std::min(over, L.bottom); L.bottom -= b; over -= b;
+        L.top -= std::min(over, L.top);
+    }
+    L.width = L.left + L.xsize + L.right;
+    L.height = L.top + L.ysize + L.bottom;
+    // [D] Hatari VIDEL_renderScreen : rien n'est dessiné sous 32 × 32. Ici : au moins un
+    // groupe de 16 pixels et une ligne.
+    L.valid = L.xsize >= 16 && L.ysize >= 1;
+    return L;
+}
+
+// -----------------------------------------------------------------------------
+//  Cadence
+// -----------------------------------------------------------------------------
+// [B] Spécification Falcon 1992 § 4.4.2 : HHT = unités par demi-ligne (exemple VGA :
+// « HHT = 410/2 − 2 » : une demi-ligne dure HHT + 2 unités) ; VFT = demi-lignes par trame
+// ou par champ moins une, impaire hors entrelacé ; le compteur vertical compte les
+// demi-lignes et repart à VFT. [D] Hatari VIDEL_Get_VFreq @ a03cd7c3 : même 2 × (HHT + 2).
+// Contrôle sur les tables de TOS 4.04 ([C]) : VGA 2 × 200 unités × 2 horloges à
+// 25,175 MHz = 31,47 kHz, VFT $419 → 525 lignes, 59,94 Hz ; RGB PAL 2 × 256 × 4 à
+// 32,085 MHz = 15,67 kHz, VFT $271 → 313 lignes, 50,06 Hz, c'est-à-dire exactement la
+// trame 50 Hz du ST (512 cycles × 313).
+// Modèle NeoST : une ligne NeoST est une ligne SOURCE (deux lignes du moniteur en mode
+// doublé), afin que le Timer B compte les lignes de l'image comme sur ST. [D] Les deux
+// RTL lus font de même (falconfpga : un DE par ligne native ; Falcon_MiSTer : un tic
+// Timer B par ligne source). [F] Ligne du doublé qui porte le DE : la première ici
+// (falconfpga) ; Falcon_MiSTer prend la seconde. Tranché par une mesure du Timer B.
+// Les trames dont le nombre de lignes n'est pas entier (entrelacé : 312,5 ; doublé VGA :
+// 262,5) alternent l'arrondi inférieur et supérieur d'une trame à l'autre.
+// [F] Cycles par ligne arrondis au cycle du bus (VGA : 254,89 → 255, soit 0,04 %).
+// [F] Origine horizontale de la ligne NeoST, donc date du HBL : milieu de l'intervalle
+// hors DE. Aucune source ne date le HBL du VIDEL ; tranché par une mesure du HBL contre
+// HSYNC sur un Falcon.
+Videl::Timing Videl::timing(int64_t busHz, int field) const {
+    Timing t;
+    const int64_t bhz = baseHz(busHz);
+    const int div = divider();
+    const int half = (hreg_[1] & 0x1FF) + 2;
+    t.unitsPerLine = 2 * half;
+    t.halfLines = (vreg_[1] & 0x7FF) + 1;
+    t.dbl = (vmd_ & 1) ? 2 : 1;
+    t.interlace = (vmd_ & 2) != 0;
+    if (busHz <= 0 || bhz <= 0) return t;
+    t.unitCycles = double(div) * double(busHz) / double(bhz);
+    t.cyclesPerLine = int(std::llround(t.unitsPerLine * t.dbl * t.unitCycles));
+    const int per = 2 * t.dbl;                      // demi-lignes par ligne NeoST
+    t.linesPerFrame = (t.halfLines + ((field & 1) ? per - 1 : 0)) / per;
+    t.lineHz = double(bhz) / (double(div) * t.unitsPerLine);
+    t.fieldHz = 2.0 * t.lineHz / t.halfLines;
+    t.valid = t.unitsPerLine >= 8 && t.cyclesPerLine >= 32 && t.cyclesPerLine <= 4096 &&
+              t.linesPerFrame >= 32 && t.linesPerFrame <= 2048;
+    if (!t.valid) return t;
+
+    const int vdb = vreg_[4] & 0x7FF, vde = vreg_[5] & 0x7FF;
+    t.dispStartLine = std::min(vdb / per, t.linesPerFrame);
+    t.displayLines = vde > vdb ? (vde - vdb) / per : 0;
+    t.displayLines = std::min(t.displayLines, t.linesPerFrame - t.dispStartLine);
+
+    // DE horizontal, en unités depuis le début de la première demi-ligne. [B] Spécification
+    // 1992 : HDB = compte − 1 où l'affichage commence ; HDE = compte où il finit. [D] Hatari :
+    // HDE dans la seconde demi-ligne, HDB dans la première sauf bit 9 (seconde demi-ligne
+    // de la ligne précédente).
+    const int hdb = hreg_[4];
+    const int start = (hdb & 0x1FF) + 1 - ((hdb & 0x200) ? half : 0);
+    const int end = half + (hreg_[5] & 0x1FF);
+    int len = end - start;
+    if (len <= 0 || len >= t.unitsPerLine) len = t.unitsPerLine * 3 / 4;   // [F] DE incohérent
+    const int lineUnits = t.unitsPerLine * t.dbl;
+    const int margin = (lineUnits - len) / 2;
+    t.lineStartCycle = int(std::llround(margin * t.unitCycles));
+    t.lineEndCycle = std::min(t.cyclesPerLine - 1, int(std::llround((margin + len) * t.unitCycles)));
+    if (t.lineEndCycle <= t.lineStartCycle) t.lineEndCycle = t.lineStartCycle + 1;
+    return t;
+}
+
+// -----------------------------------------------------------------------------
+//  Trame et rendu
+// -----------------------------------------------------------------------------
+void Videl::beginFrame(int64_t busHz) {
+    field_ ^= 1;
+    frame_.timing = timing(busHz, field_);
+    frame_.layout = layout();
+    const Layout& L = frame_.layout;
+    // [D] Hatari VIDEL_RestartVideoCounter @ a03cd7c3 : le compteur repart de la base à la
+    // VBL. Ici au début de la trame (compteur vertical à 0, juste après la synchro
+    // verticale, [B] spécification 1992 : la synchro retombe quand le compteur atteint VFT).
+    frame_.base = base();
+    counterAdjust_ = 0;
+    // Pas d'une ligne. [D] Hatari ConvGen_ConvertWithoutZoom @ a03cd7c3 : LWD + LOF mots, plus
+    // un groupe de bpp mots si le défilement fin est actif (lecture anticipée, comme le STE).
+    const int words = lwd_ & 0x3FF, offset = lof_ & 0x1FF;
+    frame_.scroll = L.bpp < 16 ? (scroll_ & 15) : 0;
+    frame_.prefetch = frame_.scroll != 0 && scrollPrefetch_;
+    const int extra = frame_.prefetch ? L.bpp : 0;
+    const uint32_t stride = uint32_t(2 * (words + offset + extra));
+    frame_.fetch = uint32_t(2 * (words + extra));
+    // [F] Entrelacé : chaque champ lit une ligne sur deux (le champ impair commence à la
+    // seconde). Rendu de Hatari : toute l'image à chaque trame. Tranché par une capture.
+    frame_.fieldOffset = (L.interlace && field_) ? stride : 0;
+    frame_.advance = L.interlace ? 2 * stride : stride;
+    if (!L.valid) return;
+    if (L.width != picW_ || L.height != picH_) {
+        picW_ = L.width;
+        picH_ = L.height;
+        picture_.assign(size_t(picW_) * size_t(picH_), 0xFF000000u);
+    }
+}
+
+uint32_t Videl::lineAddress(int y) const {
+    return (frame_.base + frame_.fieldOffset + uint32_t(y) * frame_.advance + uint32_t(counterAdjust_)) &
+           0xFFFFFFu;
+}
+
+uint32_t Videl::falconArgb(unsigned index) const {
+    // [D] Hatari VIDEL_UpdateColors @ a03cd7c3 : R, G, (vide), B sur six bits hauts,
+    // étendus en recopiant les deux bits de poids fort. [C] EmuTOS vsetrgb : même ordre R G 0 B.
+    const uint8_t* rgb = falconPal_.data() + (index & 0xFF) * 4;
+    auto ex = [](uint8_t c) -> uint32_t { return uint32_t(c | (c >> 6)); };
+    return 0xFF000000u | (ex(rgb[0]) << 16) | (ex(rgb[1]) << 8) | ex(rgb[3]);
+}
+
+void Videl::stPaletteArgb(uint32_t* out) const {
+    for (int i = 0; i < 16; ++i) out[i] = steToArgb(stPal_[size_t(i)]);
+}
+
+// Couleur de bordure : la couleur 0 de la palette en service. [D] Hatari conv_gen.c
+// @ a03cd7c3 (palette.native[0], couleur Falcon 0 en 16 bits). [F] Banque Falcon : la
+// couleur 0 de la banque choisie, non vérifié.
+uint32_t Videl::borderColor() const {
+    const int b = bpp();
+    if (b == 16) return falconArgb(0);
+    if (stShifter_ && b <= 4) return steToArgb(stPal_[0]);
+    return falconArgb((b == 4 && !stShifter_) ? (spshift_ & 15u) * 16 : 0);
+}
+
+void Videl::renderLine(int y, const uint8_t* ram, std::size_t ramSize) {
+    const Layout& L = frame_.layout;
+    if (!L.valid || picture_.empty() || L.width != picW_ || L.height != picH_) return;
+    const int py = L.interlace ? 2 * y + field_ : y;
+    if (y < 0 || py < 0 || py >= L.ysize) return;
+    uint32_t* row = picture_.data() + size_t(L.top + py) * size_t(picW_);
+    uint32_t* dst = row + L.left;
+    const uint32_t bc = borderColor();
+    fill(row, L.left, bc);
+    fill(dst + L.xsize, L.right, bc);
+
+    const uint32_t addr = lineAddress(y);
+    if (size_t(addr) > ramSize || frame_.fetch > ramSize - addr) {
+        fill(dst, L.xsize, 0xFF000000u);
+        return;
+    }
+    const uint8_t* src = ram + addr;
+
+    if (L.bpp == 16) {
+        // [B] Toolkit v1.1 Video.1 : RRRRRGGGGGGBBBBB ; mode overlay (SPSHIFT bit 9, [D]
+        // Hatari) RRRRRGGGGGXBBBBB, X = bit d'incrustation sorti sur la broche 4
+        // (Hardware.12-13). [F] Le bit X n'atteint pas le CNA vert : vert sur 5 bits.
+        const bool overlay = (spshift_ & 0x200) != 0;
+        const int n = std::min<int>(L.xsize, int(frame_.fetch / 2));
+        for (int x = 0; x < n; ++x, src += 2) {
+            const unsigned p = (unsigned(src[0]) << 8) | src[1];
+            const unsigned r = p >> 11, b = p & 31;
+            unsigned g = (p >> 5) & 63;
+            if (overlay) g &= 0x3E;
+            dst[x] = 0xFF000000u | (((r << 3) | (r >> 2)) << 16) | (((g << 2) | (g >> 4)) << 8) |
+                     (b << 3) | (b >> 2);
+        }
+        fill(dst + n, L.xsize - n, bc);
+        return;
+    }
+
+    const int bpp = L.bpp;
+    std::array<uint32_t, 256> colors;
+    const bool mono = monitor_ == Monitor::Mono;
+    if (mono) {
+        // [B] Toolkit v1.1 Hardware.12 : la broche 4 porte la sortie monochrome 1 bit du
+        // mode haute résolution ST, aux niveaux du ST. Polarité : registre 0 de la palette
+        // ST comme sur ST ([D] Hatari conv_st.c, règle reprise par le Shifter).
+        // [F] Les autres profondeurs sur un moniteur mono : noir. Tranché par une capture.
+        if (bpp != 1) { fill(dst, L.xsize, 0xFF000000u); return; }
+        const bool inv = (stPal_[0] & 0x777) == 0;
+        colors[0] = inv ? 0xFF000000u : 0xFFFFFFFFu;
+        colors[1] = inv ? 0xFFFFFFFFu : 0xFF000000u;
+    } else if (stShifter_ && bpp <= 4) {
+        // [C] EmuTOS use_ste_palette : modes ST basse et 4 couleurs par la palette STE.
+        stPaletteArgb(colors.data());
+    } else {
+        // [D] Hatari @ a03cd7c3 (commentaire de VIDEL_Falcon_ShiftMode_WriteWord) : SPSHIFT
+        // bits 3-0 choisissent une banque de 16 couleurs. [F] Hatari ne l'applique pas ;
+        // Falcon_MiSTer l'applique en 4 plans. Gardé en 4 plans Falcon seulement.
+        const unsigned first = bpp == 4 ? (spshift_ & 15u) * 16 : 0;
+        for (int i = 0; i < (1 << bpp); ++i) colors[size_t(i)] = falconArgb(first + unsigned(i));
+    }
+
+    // Plans entrelacés par groupes de 16 pixels, bit 15 à gauche ([B] Toolkit v1.1
+    // Video.1 : « arranged as they are in an ST, STE or TT »).
+    const int groups = int(frame_.fetch) / (2 * bpp);
+    const int scroll = frame_.scroll;
+    int x = 0;
+    uint8_t idx[16];
+    for (int g = scroll / 16; x < L.xsize; ++g) {
+        if (g >= groups) { fill(dst + x, L.xsize - x, bc); break; }
+        const uint8_t* p = src + size_t(g) * size_t(2 * bpp);
+        uint16_t planes[8];
+        for (int k = 0; k < bpp; ++k) planes[k] = uint16_t((p[2 * k] << 8) | p[2 * k + 1]);
+        for (int bit = 0; bit < 16; ++bit) {
+            unsigned c = 0;
+            for (int k = 0; k < bpp; ++k) c |= ((planes[k] >> (15 - bit)) & 1u) << k;
+            idx[bit] = uint8_t(c);
+        }
+        const int first = (g == scroll / 16) ? (scroll & 15) : 0;
+        for (int b = first; b < 16 && x < L.xsize; ++b) dst[x++] = colors[idx[b]];
+    }
+}
+
+void Videl::finishFrame() {
+    const Layout& L = frame_.layout;
+    if (!L.valid || picture_.empty() || L.width != picW_ || L.height != picH_) return;
+    const uint32_t bc = monitor_ == Monitor::Mono ? 0xFF000000u : borderColor();
+    fill(picture_.data(), L.top * picW_, bc);
+    fill(picture_.data() + size_t(L.top + L.ysize) * size_t(picW_), L.bottom * picW_, bc);
+}
+
+// Compteur vidéo au faisceau courant. [D] Hatari VIDEL_ScreenCounter_ReadByte @ a03cd7c3
+// rend un compteur avancé à chaque HBL de LWD + LOF ajoutés à une adresse en OCTETS (il
+// additionne des mots) : défaut non porté. Ici : début de la ligne affichée, plus la
+// part lue du DE. [F] Avance uniforme pendant le DE par paquets de 4 octets (bus vidéo
+// de 32 bits, [B] Service Guide § 2.1.9, segment 2 du DIP U56) ; tranché par une lecture
+// au cycle sur le fer.
+uint32_t Videl::counter() const {
+    const Timing& t = frame_.timing;
+    const int64_t fc = beam_ ? beam_() : -1;
+    if (!t.valid || fc < 0 || t.cyclesPerLine <= 0) return lineAddress(0);
+    const int line = int(fc / t.cyclesPerLine);
+    const int cyc = int(fc % t.cyclesPerLine);
+    const int y = line - t.dispStartLine;
+    if (y < 0) return lineAddress(0);
+    if (y >= t.displayLines) return lineAddress(t.displayLines);
+    if (cyc < t.lineStartCycle) return lineAddress(y);
+    if (cyc >= t.lineEndCycle) return lineAddress(y + 1);
+    const int64_t done = int64_t(cyc - t.lineStartCycle) * frame_.fetch /
+                         (t.lineEndCycle - t.lineStartCycle);
+    return (lineAddress(y) + (uint32_t(done) & ~3u)) & 0xFFFFFFu;
+}
+
+// -----------------------------------------------------------------------------
+//  Registres
+// -----------------------------------------------------------------------------
+uint8_t Videl::read8Const(unsigned o) const {
+    switch (o) {
+        case 0x01: return baseHi_;
+        case 0x03: return baseMid_;
+        case 0x0A: return uint8_t(sync_ & 3);
+        case 0x0B: case 0x0C: return 0x00;     // [D] ioMemTabFalcon.c @ a03cd7c3 : 0, pas $FF
+        case 0x0D: return baseLo_;
+        case 0x0E: return uint8_t((lof_ >> 8) & 1);   // [D] VIDEL_LineOffset_ReadWord
+        case 0x0F: return uint8_t(lof_);
+        case 0x10: return uint8_t(lwd_ >> 8);
+        case 0x11: return uint8_t(lwd_);
+        case 0x60: return uint8_t(stShift_ & 3);       // [D] bits 2-7 à 0
+        case 0x61: case 0x62: case 0x63: return 0x00;  // [D] IoMem_VoidRead_00
+        case 0x64: return scroll64_;
+        case 0x65: return scroll65_;
+        case 0x66: return uint8_t(spshift_ >> 8);
+        case 0x67: return uint8_t(spshift_);
+        default: break;
+    }
+    if (o >= 0x40 && o < 0x60) {
+        const uint16_t c = stPal_[(o - 0x40) / 2];
+        return (o & 1) ? uint8_t(c) : uint8_t(c >> 8);
+    }
+    if (o >= 0x68 && o <= 0x7F) return 0x00;           // [D] IoMem_VoidRead_00
+    if (o >= 0x80 && o <= 0x91) {
+        const uint16_t w = hreg_[(o - 0x80) / 2];
+        return (o & 1) ? uint8_t(w) : uint8_t(w >> 8);
+    }
+    if (o >= 0xA0 && o <= 0xAD) {
+        const uint16_t w = vreg_[(o - 0xA0) / 2];
+        return (o & 1) ? uint8_t(w) : uint8_t(w >> 8);
+    }
+    if (o >= 0xC0 && o <= 0xC1) return (o & 1) ? uint8_t(vco_) : uint8_t(vco_ >> 8);
+    if (o >= 0xC2 && o <= 0xC3) return (o & 1) ? uint8_t(vmd_) : uint8_t(vmd_ >> 8);
+    return 0xFF;                                         // [D] IoMem_VoidRead
+}
+
+uint8_t Videl::read8(uint32_t a) {
+    if (a >= 0xFF9800u) return falconPal_[a - 0xFF9800u];
+    const unsigned o = a & 0xFF;
+    if (o == 0x05 || o == 0x07 || o == 0x09) {
+        const uint32_t c = counter();
+        return uint8_t(c >> (o == 0x05 ? 16 : o == 0x07 ? 8 : 0));
+    }
+    // Compteurs horizontal (HHC) et vertical (VFC). [B] Spécification 1992 § 4.4.2 : HC
+    // compte les unités de la demi-ligne, VC les demi-lignes de la trame. ≠ [D] Hatari
+    // @ a03cd7c3 : VFC incrémenté à chaque lecture, HHC relu tel qu'écrit. [F] Phase par
+    // rapport à la ligne NeoST (origine de ligne non mesurée).
+    if (o <= 0xA1 && (o == 0x80 || o == 0x81 || o == 0xA0 || o == 0xA1)) {
+        const Timing& t = frame_.timing;
+        const int64_t fc = beam_ ? beam_() : -1;
+        uint16_t v = 0;
+        if (t.valid && fc >= 0 && t.unitCycles > 0) {
+            const double halfCycles = double(t.cyclesPerLine) / (2.0 * t.dbl);
+            const int64_t hl = int64_t(double(fc) / halfCycles);
+            if (o >= 0xA0) v = uint16_t(std::min<int64_t>(hl, t.halfLines - 1) & 0x7FF);
+            else v = uint16_t(int64_t((double(fc) - double(hl) * halfCycles) / t.unitCycles) & 0x3FF);
+        }
+        return (o & 1) ? uint8_t(v) : uint8_t(v >> 8);
+    }
+    return read8Const(o);
+}
+
+void Videl::writeSt8260(uint8_t v) {
+    // [D] Hatari VIDEL_ST_ShiftModeWriteByte @ a03cd7c3 : l'écriture choisit la palette ST et
+    // programme $FF8210 et $FF82C2 selon le moniteur. [C] EmuTOS set_videl_vga (cas 4
+    // couleurs) réécrit $FF8210 et $FF82C2 après $FF8260 : « writing to the ST shifter has
+    // just overwritten these registers ». [B] La spécification 1992 § 4.4.1 décrivait déjà ce
+    // rechargement automatique (registres VC#) ; les valeurs livrées sont celles de Hatari,
+    // cohérentes avec determine_vctl d'EmuTOS sauf la haute résolution sur moniteur mono
+    // (EmuTOS écrit $08 que l'écriture de $FF8260 écrase ; Hatari 0). [F] Valeur exacte.
+    stShift_ = v & 3;
+    stShifter_ = true;
+    const bool vga = monitor_ == Monitor::Vga;
+    switch (stShift_) {
+        case 0: lwd_ = 0x50; vmd_ = vga ? 0x5 : 0x0; break;
+        case 1: lwd_ = 0x50; vmd_ = vga ? 0x9 : 0x4; break;
+        case 2: lwd_ = 0x28; vmd_ = monitor_ == Monitor::Mono ? 0x0 : vga ? 0x8 : 0x6; break;
+        default: lwd_ = 0x50; vmd_ = 0x0; break;
+    }
+}
+
+void Videl::write8(uint32_t a, uint8_t v, int width) {
+    if (a >= 0xFF9800u) {
+        // [D] Hatari VIDEL_FalconColorRegsWrite @ a03cd7c3 : masque $FCFC00FC.
+        const uint32_t i = a - 0xFF9800u;
+        falconPal_[i] = (i & 3) == 2 ? 0 : uint8_t(v & 0xFC);
+        return;
+    }
+    const unsigned o = a & 0xFF;
+    if (o >= 0x40 && o < 0x60) {
+        // [B] MC68030 UM table 7-5 : un octet écrit est présent sur toutes les voies ; le
+        // registre mot le prend en entier. [D] Hatari Videl_ColorReg_WriteWord @ a03cd7c3 :
+        // move.b #$07,$FF8240 donne $707. Stockée sur 12 bits (palette STE).
+        uint16_t& c = stPal_[(o - 0x40) / 2];
+        uint16_t col;
+        if (width == 1) col = uint16_t((v << 8) | v);
+        else col = (o & 1) ? uint16_t((c & 0xFF00) | v) : uint16_t((c & 0x00FF) | (v << 8));
+        c = col & 0x0FFF;
+        return;
+    }
+    switch (o) {
+        // [D] Hatari VIDEL_ScreenBase_WriteByte @ a03cd7c3 : écrire l'octet haut ou moyen
+        // remet l'octet bas à 0, comme sur STE.
+        case 0x01: baseHi_ = v; baseLo_ = 0; return;
+        case 0x03: baseMid_ = v; baseLo_ = 0; return;
+        case 0x0D: baseLo_ = v; return;
+        case 0x05: case 0x07: case 0x09: {
+            // [D] Hatari VIDEL_ScreenCounter_WriteByte @ a03cd7c3 : l'octet remplace celui du
+            // compteur. [F] Prise d'effet : à la ligne lue suivante.
+            const uint32_t cur = counter();
+            const int sh = o == 0x05 ? 16 : o == 0x07 ? 8 : 0;
+            const uint32_t nv = (cur & ~(0xFFu << sh)) | (uint32_t(v) << sh);
+            counterAdjust_ += int32_t(nv) - int32_t(cur);
+            return;
+        }
+        case 0x0A: sync_ = v & 3; return;              // [D] bits 2-7 câblés à 0
+        case 0x0E: lof_ = uint16_t((lof_ & 0xFF) | ((v & 1) << 8)); return;
+        case 0x0F: lof_ = uint16_t((lof_ & 0x100) | v); return;
+        case 0x10: lwd_ = uint16_t((lwd_ & 0x00FF) | (v << 8)); return;
+        case 0x11: lwd_ = uint16_t((lwd_ & 0xFF00) | v); return;
+        case 0x60: writeSt8260(v); return;
+        // Défilement fin. [B] DevDoc 1992 Hardware.4 (page 15 du PDF) : « Horizontal
+        // scrolling is supported, compatible with STE ». Comme sur STE (cf. Shifter) :
+        // $FF8265 pose le décalage avec lecture anticipée d'un groupe, $FF8264 seul le pose
+        // sans. [D] Hatari ne lit que $FF8265. [F] Prise d'effet : trame suivante.
+        case 0x64: scroll64_ = v; scroll_ = v & 15; scrollPrefetch_ = false; return;
+        case 0x65: scroll65_ = v; scroll_ = v & 15; scrollPrefetch_ = true; return;
+        // [D] Hatari VIDEL_Falcon_ShiftMode_WriteWord @ a03cd7c3 : palette Falcon.
+        case 0x66: spshift_ = uint16_t((spshift_ & 0x00FF) | (v << 8)); stShifter_ = false; return;
+        case 0x67: spshift_ = uint16_t((spshift_ & 0xFF00) | v); stShifter_ = false; return;
+        default: break;
+    }
+    // [B] Spécification 1992 § 4.4.2 : HC et VC inscriptibles « to facilitate testing ».
+    // [F] Écriture ignorée ici (compteurs dérivés du faisceau).
+    if (o >= 0x82 && o <= 0x91) {
+        uint16_t& w = hreg_[(o - 0x80) / 2];
+        w = (o & 1) ? uint16_t((w & 0xFF00) | v) : uint16_t((w & 0x00FF) | (v << 8));
+        return;
+    }
+    if (o >= 0xA2 && o <= 0xAD) {
+        uint16_t& w = vreg_[(o - 0xA0) / 2];
+        w = (o & 1) ? uint16_t((w & 0xFF00) | v) : uint16_t((w & 0x00FF) | (v << 8));
+        return;
+    }
+    if (o >= 0xC0 && o <= 0xC1) { vco_ = (o & 1) ? uint16_t((vco_ & 0xFF00) | v) : uint16_t((vco_ & 0xFF) | (v << 8)); return; }
+    if (o >= 0xC2 && o <= 0xC3) { vmd_ = (o & 1) ? uint16_t((vmd_ & 0xFF00) | v) : uint16_t((vmd_ & 0xFF) | (v << 8)); return; }
+}
+
+// -----------------------------------------------------------------------------
+//  État (section réservée au lot K des sauvegardes Falcon)
+// -----------------------------------------------------------------------------
+void Videl::serialize(StateArchive& ar) {
+    ar(baseHi_); ar(baseMid_); ar(baseLo_); ar(sync_);
+    ar(lof_); ar(lwd_); ar(stPal_); ar(stShift_); ar(stShifter_);
+    ar(scroll64_); ar(scroll65_); ar(scroll_); ar(scrollPrefetch_);
+    ar(spshift_); ar(hreg_); ar(vreg_); ar(vco_); ar(vmd_);
+    ar(falconPal_); ar(counterAdjust_); ar(field_);
+    ar.fixBools(stShifter_, scrollPrefetch_);
+    // La trame verrouillée et l'image se recalculent au prochain début de trame ; la
+    // trame en cours, elle, demande la géométrie : à rétablir avec la machine (lot K).
+    if (ar.loading()) {
+        ar.check(stShift_ <= 3 && scroll_ <= 15 && (field_ == 0 || field_ == 1),
+                 "VIDEL register state out of range");
+        frame_ = Frame{};
+    }
+}
