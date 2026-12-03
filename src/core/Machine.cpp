@@ -37,9 +37,24 @@
 // [D] Hatari clocks_timings.c:138,144 @ f0736b24 : STF NTSC à 32 042 400 Hz. [A] HWTST : des
 //     Mega ST4 et STF tournent à 8,0097-8,0101 MHz — y compris des machines PAL, que « auto »
 //     ne peut pas deviner : pour elles, choisir « 32042 » explicitement.
+// [B] Atari, schéma TT030/32 C301762-001 rév. G, feuille 2 : un seul oscillateur U203,
+//     « 32215905Hz », dont la sortie CLK32 entre dans TTVIDEO (U204), qui en tire CLK16,
+//     CLK8, CLK4 et CLK2 pour la carte. Le schéma n'a pas de variante régionale, et la liste
+//     de pièces du *TT030 Computer Field Service Manual* C302483-001 rév. B nomme toutes les
+//     cartes « ASSY PCB TT030 32MHZ », des États-Unis à l'Allemagne. Le TT ignore donc le bit
+//     PAL du TOS et l'option de quartz, qui décrit une variante des ST.
+//     Contrôle croisé [B] : 32 215 905 / 4 / 256 = 31,46 kHz, fréquence ligne de la fiche
+//     Atari PTC1426 ; 32 215 905 / 4 / (112 × 1004) = 71,624 Hz, trame ECL du manuel
+//     d'entretien du TTM195 § 3.
 bool Machine::resolveQuartz(const std::string& spec, MachineType machine,
                             const std::string& romPath, neost::pacing::Quartz& out) {
     using neost::pacing::Quartz;
+    if (machine == MachineType::Tt) {
+        Quartz parsed;
+        if (spec != "auto" && !neost::pacing::parseQuartz(spec.c_str(), parsed)) return false;
+        out = Quartz::Q32216;
+        return true;
+    }
     if (spec != "auto") return neost::pacing::parseQuartz(spec.c_str(), out);
     bool ntsc = false;
     if (std::ifstream f{romPath, std::ios::binary}) {

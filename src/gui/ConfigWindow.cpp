@@ -290,6 +290,12 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         // Quartz maître (core/Pacing.hpp) : change le rapport CPU/MFP, la cadence réelle et
         // l'audio, pas le compte des cycles. Défaut PAL : toutes les références y sont prises.
         ImGui::TextDisabled("Master quartz");
+        // Le TT n'a qu'un oscillateur de 32,215905 MHz (Machine::resolveQuartz) : le
+        // choix ne s'applique pas à ce profil.
+        if (ui.pendMachine == "tt") {
+            ImGui::TextWrapped("TT030: single 32.215905 MHz oscillator, whatever the "
+                               "ROM region. The choice below applies to ST models.");
+        }
         {
             static const char* qids[] = { "pal", "32042", "32216", "auto" };
             static const char* qlabels[] = { "32.084988 MHz (PAL, default)",

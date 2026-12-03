@@ -1881,7 +1881,8 @@ bool loadContent(const char* path) {
     if (!Machine::resolveQuartz("auto", machine, tos, quartz)) quartz = neost::pacing::Quartz::Pal;
     // Norme vidéo imposée (option « Video standard ») : la machine entière change de
     // région — quartz de Machine::resolveQuartz pour cette région, et bit PAL de l'en-tête
-    // du TOS posé dans la ROM chargée (plus bas). ST, STE et Mega seulement.
+    // du TOS posé dans la ROM chargée (plus bas). ST, STE et Mega seulement : le TT garde
+    // son oscillateur unique de 32,215905 MHz, que resolveQuartz rend sans lire la région.
     using VStd = neost::lr::PlayerOptions::VideoStd;
     g_videoStd = machineHas68030(machine) ? VStd::Auto : neost::lr::g_player.videoStd;
     if (g_videoStd == VStd::Pal) quartz = neost::pacing::Quartz::Pal;

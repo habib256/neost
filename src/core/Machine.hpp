@@ -70,7 +70,8 @@ public:
     static int mfpPhaseForSeed(uint32_t seed);
     // Option « quartz » : « pal » (défaut), « 32042 », « 32216 » (alias « ntsc-stf »,
     // « ntsc-ste »), ou « auto » = quartz de la machine et de la région de la ROM (en-tête
-    // TOS, cf. Machine.cpp). Faux si `spec` est inconnu (`out` intact).
+    // TOS, cf. Machine.cpp). Faux si `spec` est inconnu (`out` intact). Le TT a un seul
+    // oscillateur : toute valeur connue y donne « 32216 ».
     static bool resolveQuartz(const std::string& spec, MachineType machine,
                               const std::string& romPath, neost::pacing::Quartz& out);
 

@@ -173,8 +173,14 @@ TOS 3.06 UK atteint le bureau ECL à la trame 3 450. La capture contient
 
 [B] Le manuel d’entretien du TTM195 donne 1 792 points, 1 004 lignes, et
 71,624 Hz en ECL. La fiche Atari PTC1426 indique 31,46 kHz pour le VGA.
-[F] NeoST planifie le balayage sur sa grille à ~8 MHz, avec 112 cycles
-par ligne en ECL et 256 en VGA. Le modèle regroupe deux lignes
+[B] Le schéma C301762-001 rév. G, feuille 2, n’a qu’un oscillateur, U203
+à 32,215905 MHz, d’où TTVIDEO tire CLK16, CLK8, CLK4 et CLK2. NeoST donne
+ce quartz au TT quelle que soit la région du TOS et compte sa grille au
+quart, à 8 053 976 Hz. Les 256 cycles par ligne VGA donnent alors 31,46 kHz
+et 526 lignes 59,81 Hz ; les 112 cycles par ligne ECL et 1 004 lignes
+donnent 71,624 Hz, les valeurs des deux documents.
+[F] Le total de 526 lignes VGA et la phase des synchros restent à relever.
+Le modèle regroupe deux lignes
 physiques pour une ligne logique en ST-basse et ST-moyenne. La phase
 du DE, les créneaux exacts du FIFO, les écritures de mode en cours de
 balayage et la réinitialisation de sample-and-hold au retour horizontal

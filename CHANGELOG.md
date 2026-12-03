@@ -1,5 +1,14 @@
 # Changelog — NeoST
 
+## 2026-12-04 — TT030 : horloge, son, cache, SCSI et ports d'après le schéma
+
+- **Horloge du TT.** Un seul oscillateur de 32,215905 MHz (U203, schéma C301762-001
+  feuille 2), quelle que soit la région du TOS : `auto`, la GUI, le headless et libretro
+  donnent ce quartz au TT, qui ignore l'option. La ligne VGA tombe à 31,46 kHz (fiche
+  PTC1426), la trame à 59,81 Hz, et l'ECL à 71,624 Hz (manuel du TTM195). Les bureaux de
+  `run_tt_boot.py` gardent leurs empreintes. Un état TT pris avant ce changement est
+  refusé (quartz de l'en-tête).
+
 ## 2026-12-03 — Chasse aux bugs en cinq zones ; Moira `5011f37f` ; format d'état v73
 
 Cinq audits (libretro, CPU et états, stockage, puces, interfaces), 52 constats ; chaque

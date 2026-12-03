@@ -638,14 +638,14 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
 - **CPU et faisceau sur STE** (2026-11-04) : compteur vidéo lu en boucle, en HBL et en VBL, à l'octet près contre fx68k + GSTMCU, sauf une lecture sur 48 544. HBL et VBL échantillonnées par la broche. → `docs/STCPU_BENCH.md`
 - **GLUE du STE** (2026-11-04) : confrontée au modèle GSTMCU, impulsion par impulsion, à chaque phase de la ligne : 2546 sur 2560 en accord à 50 Hz, 2518 sur 2560 sur un écran entier à 60 Hz. → `docs/GLUE_SWEEP.md`
 
-- **TT030** (2026-11-28). Six résolutions, moniteurs VGA et ECL, palette en cours de ligne et compteur vidéo. La TT-RAM se règle dans le GUI, le headless et libretro. Le 68030, son ATC, ses caches et le 68882 se restaurent avec la machine. TOS 3.06 UK et DE et le rejeu des interruptions invitées sont exercés par le palier complet. [Configuration et validations](TT_BRINGUP.md)
+- **TT030** (2026-11-28). Six résolutions, moniteurs VGA et ECL, palette en cours de ligne et compteur vidéo. La TT-RAM se règle dans le GUI, le headless et libretro. Le 68030, son ATC, ses caches et le 68882 se restaurent avec la machine. TOS 3.06 UK et DE et le rejeu des interruptions invitées sont exercés par le palier complet. Horloge unique de 32,215905 MHz quelle que soit la région du TOS (2026-12-04, [B] schéma C301762-001 f. 2) : 31,46 kHz par ligne VGA, 71,624 Hz en ECL. [Configuration et validations](TT_BRINGUP.md)
 - **Périphériques TT** (2026-11-28). Deux MFP, SCC, SCU, calendrier MC146818A et NVRAM sur pile. Le NCR5380 amorce une image SCSI AHDI et transfère des secteurs en TT-RAM. Le SCC échange des trames SDLC entre deux invités. Le contrôleur AJAX lit les disquettes HD et le profil historique accepte les disquettes DD. [Preuves et bancs](TT_BRINGUP.md)
 - **TT-medium et TT-low** (2026-11-28). Le profil TT affiche les modes couleur natifs 640 × 480 à quatre plans et 320 × 480 à huit plans. TOS 3.06 UK atteint le bureau GEM dans chacun des deux modes. [Recette et comparaisons](TT_BRINGUP.md)
 
 ## Interruptions (MFP 68901)
 
 - **Quartz maître au choix** (2026-11-12, `--quartz`, `quartz=`, page Machine) : PAL 32,084988 MHz par
-  défaut, 32,0424 et 32,215905 MHz, `auto` selon la machine et la région de la ROM. Les horloges
+  défaut, 32,0424 et 32,215905 MHz, `auto` selon la machine et la région de la ROM. Le TT a toujours 32,215905 MHz. Les horloges
   indépendantes passent par `neost::pacing::cpuHzInt()/busHzExact()`. Phase de l'horloge des timers MFP
   réglable par graine (`--mfp-phase-seed`, pas de 1/64 de cycle MFP). Les deux sont portées par l'en-tête
   des états.
