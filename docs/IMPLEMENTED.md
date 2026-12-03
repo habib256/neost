@@ -219,6 +219,21 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   d'etos192 sur MegaSTE (SCU non programmé). Pour le STE/Mega STE : EmuTOS 256 Ko ou TOS 1.62/2.06.
 
 - **Falcon030** (2026-11-28). Profil 68030, ST-RAM de 1, 4 ou 14 Mio, straps et contrôle de bus. Quatre balayages de lectures MMIO confrontés aux relevés matériels. NVRAM conservée dans la configuration de bureau, RTC et rendu VIDEL depuis la ST-RAM. TOS 4.02 et 4.04 atteignent le bureau GEM sans disque et réagissent à la souris. [Configuration et relevés](FALCON_BRINGUP.md)
+- **Falcon030, socle matériel** (2026-12-04) :
+  - Interruptions : niveaux 6 (MFP et HREQ du DSP), 5 (SCC), 4 et 2 du COMBO ([B] Service Guide § 2.1.5.2). À l'IACK de niveau 6, le DSP passe avant le MFP ([D]).
+  - Entrées du MFP : HREQ sur GPIP3, FDC, IDE et SCSI sur GPIP5, SNDINT sur GPIP7, SOUNDINT sur TAI ([B] § 2.3.3.2 et schéma rév. A).
+  - SCC 8530 branché sur le Falcon.
+  - Table MMIO avec masque de profils.
+  - `$FF8007` à 8 MHz au reset ([B] DevDoc Hardware.10), bit de démarrage à chaud conservé au reset à chaud.
+  - `$FF8006` donne le moniteur mono, RGB, VGA ou TV (`--monitor`). MC68882 optionnelle (`--fpu`, cookie `_FPU`).
+  - Disquette : lecture octet du DMA sans bus error ([A] relevés `fal_*_b`), densité HD par `$FF860E`, horloge FCCLK.
+  - DSP56001 dans la machine :
+    - port hôte `$FFA200-$FFA207` ;
+    - reset par IOA4 du PSG ([B] schéma feuille 2), oscillateur propre de 32 MHz ;
+    - saut exact des boucles d'attente ;
+    - TOS 4.04 y charge son noyau au démarrage ; `Dsp_ExecBoot` et `Dsp_BlkUnpacked` sont vérifiés depuis un programme AUTO.
+  - Crossbar câblé : MMIO `$FF8900-$FF8943`, `Scheduler::XBAR`, SSI du DSP, son par `Crossbar::render` dans les frontends. Une rampe 16 bits du DMA son est vérifiée dans `--sound-dump`.
+  - [Détail](FALCON_BRINGUP.md#socle-matériel-2026-12-04)
 
 ## Vidéo (Shifter)
 
@@ -1316,7 +1331,8 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   `ff8604recent_` (pas `dmaSectorCount_`) ; bits statut DMA 3-15 depuis le dernier
   accès `$FF8604` (`FDC_DiskControllerStatus_ReadWord`, `FDC_DmaStatus_ReadWord`).
 - **Accès octet à `$FF8604/06` → bus error** (ST non-Falcon) : largeur d'accès
-  propagée par le bus, faute dans le handler FDC (`ioMemTabSTE.c`).
+  propagée par le bus, faute dans le handler FDC (`ioMemTabSTE.c`). Sur Falcon, la
+  lecture octet ne faute pas ([A] `fal_n_b`/`fal_c_b`), l'écriture octet si ([D]).
 - **Erreurs d'adresse 68000** (exception 3 sur accès mot/long impair ; Moira
   `MOIRA_EMULATE_ADDRESS_ERROR`, l'ancien `M68K_EMULATE_ADDRESS_ERROR` de Musashi étant retiré) — requises par les
   anti-debug de certaines protections. Boot EmuTOS byte-identique, batterie Z des

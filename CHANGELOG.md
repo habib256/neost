@@ -1,5 +1,38 @@
 # Changelog — NeoST
 
+## 2026-12-04 — Falcon030 : socle, disquette HD, COMBEL, DSP56001 et Crossbar dans la machine
+
+- **Socle.** La table MMIO du Bus porte un masque de profils, si bien que des lignes Falcon
+  recouvrent celles du STE sans que leur ordre compte. COMBEL, VIDEL, NVRAM, palette, DSP et
+  Crossbar y passent. Le Scheduler gagne les sources `DSP`, `XBAR`, `IDE` et `SCSI_F`, et le
+  format d'état du TT ne change pas. Le port IDE `$F00000-$F0003F` devient routable.
+- **Interruptions du Falcon.** Niveaux 6 (MFP et DSP), 5 (SCC), 4 et 2 ([B] Service Guide
+  § 2.1.5.2) ; à l'IACK de niveau 6, le DSP présente IVR avant le MFP. GPIP3 reçoit HREQ et
+  non plus le blitter, GPIP7 SNDINT et non plus le moniteur, GPIP5 le FDC, l'IDE et le SCSI
+  ([B] § 2.3.3.2 et schéma rév. A). Le SCC est branché.
+- **Disquette.** Lecture octet de `$FF8604-07` sans bus error ([A] relevés `fal_n_b`,
+  `fal_c_b`). Densité HD contrôlée par `$FF860E`, horloge FCCLK du COMBO.
+  `run_falcon_boot.py 404 --hd` lit un programme AUTO sur une disquette de 1,44 Mio.
+- **COMBEL.** 8 MHz au reset ([B] DevDoc Hardware.10), bit de démarrage à chaud gardé au
+  reset à chaud. `$FF8006` donne le moniteur mono, RGB, VGA ou TV (`--monitor`).
+  `--fpu` pose une MC68882 (TOS 4.04 : `_FPU = $00020000`). `$FF8961` est en écriture
+  seule et les bits 2-7 de `$FF820A` sont à 0.
+- **DSP56001 dans la machine.** Port hôte, reset par IOA4 du PSG ([B] schéma rév. A
+  feuille 2), oscillateur propre de 32 MHz (feuille 13), HREQ sur le niveau 6 et GPIP3.
+  Le DSP est rattrapé à chaque accès, à la VBL, et par tranches quand ICR autorise HREQ.
+  Les boucles d'attente sont sautées sans changer l'état. Au démarrage, TOS 4.04 charge
+  son noyau DSP. `run_falcon_dsp.py` vérifie `Dsp_ExecBoot` et `Dsp_BlkUnpacked`.
+  Coût mesuré : nul au bureau ; +30 % pour un DSP occupé en continu.
+- **Crossbar câblé.** Le Crossbar décode `$FF8900-$FF8943`. Il reçoit l'échéance
+  `Scheduler::XBAR`, sort SNDINT sur GPIP7 et SOUNDINT sur TAI, et commande le
+  haut-parleur par IOA6 ; le SSI le relie au DSP. Le son sort par `Crossbar::render` dans
+  les six frontends, et `run_falcon_sound.py` retrouve une rampe 16 bits dans `--sound-dump`.
+- **Horloges.** Le schéma rév. A donne un quartz de 32,084988 MHz en PAL (32,215905 MHz en
+  NTSC) pour le COMBEL et le VIDEL. Un oscillateur séparé de 32,000 MHz alimente le DSP. Le
+  profil garde donc le quartz de la région.
+- **EmuTOS 512 Kio.** Son écran blanc des trames ~300 à ~750 vient de l'attente
+  `wait_dma_complete` du SCSI Falcon, absent ; le bureau apparaît ensuite.
+
 ## 2026-12-04 — TT030 : horloge, son, cache, SCSI et ports d'après le schéma
 
 - **Horloge du TT.** Un seul oscillateur de 32,215905 MHz (U203, schéma C301762-001

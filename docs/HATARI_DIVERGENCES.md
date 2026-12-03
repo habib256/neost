@@ -89,6 +89,7 @@ comportements implémentés depuis ; ils ont été supprimés (verdicts repris e
 | 14 | TOS et configuration | `Machine.cpp` | `tos.c` | — | 0 / 1 |
 | 15 | E/S : imprimante, pads, joysticks | `Machine.cpp`, `StePads.hpp` | `psg.c`, `printer.c` | élevée | 0 / 0 |
 | 16 | Extensions NeoST | `UltraSatan.cpp`, `Isp1160.cpp` | — | hors fidélité | — |
+| 17 | Falcon030 (socle, DSP56001, Crossbar) | `Bus.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` | `ioMemTabFalcon.c`, `falcon/*.c` | expérimental | 2 / 0 |
 
 Les décomptes suivent les rubriques « Écarts ouverts » ci-dessous ; un écart voulu n'est pas
 compté. Aucune divergence connue ne casse un boot EmuTOS (ST, STE, Mega STE) ni un boot
@@ -2249,6 +2250,101 @@ Inactives par défaut et sans effet sur les étalons (réseau OFF pendant
 
 ---
 
+## 17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`
+
+Profil expérimental. Hatari se cite @ `a03cd7c3` (les fichiers Falcon y sont identiques à
+l'épingle locale `36a8acf0`). Récit : `CHANGELOG.md`, 2026-12-04 ; ouvert : `TODO.md` § 10.
+
+### Écarts voulus — socle, bus, FDC (ne pas réaligner)
+
+- **[FS1] CPU à 8 MHz au reset** · voulu [B] — `$FF8007` vaut `$20` au reset, TOS passe
+  ensuite à 16 MHz (`Bus::resetFalconIo`). [B] DevDoc 1992-10-01 Hardware.10 (PDF p. 21) et
+  Toolkit v1.1 Hardware.10 : « CPUCLK Set to 8MHz at reset, then set to 16MHz by TOS ».
+  Hatari relit le bit 0 d'après sa fréquence configurée (`ioMemTabFalcon.c:139-154`).
+- **[FS2] GPIP3 = /HREQ du DSP, sans le blitter ; GPIP7 = SNDINT** · voulu [B] —
+  `Mfp::setFalconWiring`. [B] Service Guide C303062-001 § 2.3.3.2 ; schéma rév. A feuille 2.
+  Hatari laisse GPIP3 à 1 avec un « TODO » (`mfp.c:2007-2008`) et fait passer l'IRQ du DSP
+  par un drapeau CPU à part (`dsp.c:76-100`). GPIP7 : même choix que Hatari, sauf TOS 2.07
+  (Sparrow) où Hatari XORe encore le moniteur (`mfp.c:1930-1932`) — non repris, [F].
+- **[FS3] HREQ sur le niveau 6, vecteur IVR, DSP avant MFP à l'IACK** · ordre [D] —
+  `Cpu68k.cpp` (IACK niveau 6). [B] schéma rév. A feuille 13 : HREQ sur le fil XMFPINT ; Service
+  Guide § 2.1.8.5 : U44 produit HACK et l'IEI du MFP. L'ordre DSP puis MFP est celui de
+  Hatari (`newcpu.c:2922-2931`) ; la DevDoc ne classe que le périphérique d'extension
+  (avant le MFP et le DSP), pas le DSP face au MFP. [F] jusqu'aux équations de U44.
+- **[FS4] Lecture octet de `$FF8604-$FF860F` sans faute, écriture octet fautive** · [A]/[D] —
+  `Fdc::read8`/`write8`. [A] `tests/buserror/results/fal_{n,c}_b.txt` pour la lecture ; Hatari
+  `fdc.c:4759`, `5008` pour l'écriture. Identique à Hatari ; consigné parce que NeoST fautait
+  aussi en lecture avant le 2026-12-04.
+- **[FS5] Horloge de l'AJAX = unité du Scheduler** · [B] — `Fdc::fdcToBusCycles`. [B] Service
+  Guide § 2.1.5.10, broche 112 FCCLK « 32 Mhz clock divided by 1, 2, or 4 as selected by the
+  floppy density select register ». Hatari prend FDC_Freq = 16 MHz « ? » et double ses
+  délais (`fdc.c:1012-1056`, `clocks_timings.c:352`) : même rythme effectif.
+- **[FS6] `$FF8961` en écriture seule (relu `$FF`)** · [B] sur le sens, [F] sur la valeur —
+  `Bus::rdFalconNvram`. [B] Service Guide § 2.1.7. Hatari relit l'index.
+- **[FS7] RESET du DSP = IOA4, haut-parleur = IOA6, RESET IDE = IOA7** · [B] — schéma rév. A
+  feuille 2 (U17 → U25 74HCT04 → XDSPRESET, XSPKON, IDERST). Hatari : même bit et même
+  sens pour le DSP, avec un « ? » (`psg.c:439-447`).
+- **[FS8] Le DSP tourne à 32,000 MHz, le COMBEL au quartz de la région** · [B] —
+  `Machine::kDspOscHz`. Schéma rév. A feuille 13 : U37 → DSP_32M → EXTAL ; feuilles 1 et 3 :
+  Y3 32,084988 MHz (PAL) ou U65 32,215905 MHz (NTSC) → CLK32 du COMBEL et VID32MHZ. Hatari
+  dérive le DSP de son MCLK de 32,084988 MHz (`clocks_timings.c:329-335`).
+
+### DSP56001 — écarts de `dsp_cpu.c`/`dsp_core.c` corrigés d'après le manuel
+
+Tous commentés dans `Dsp56001.cpp`/`Dsp56001Ops.cpp` avec la page du DSP56000/DSP56001
+User's Manual (Motorola 1990, « UM ») ou de la fiche DSP56001 (1991, « DS ») ; banc
+différentiel `tools/dsp_lockstep` (les écarts y sont neutralisés un par un).
+
+- **[DSP1] Mode 1 au reset et ROM de bootstrap exécutée** · [B] — SG § 2.3.11.1 (MODA tirée
+  haut, MODB sur RESET) et DS annexe A, fig. A-2 (bootcode, p. 66-68). Hatari : OMR = `$02`,
+  chargement simulé (`dsp_core.c:603`, `1084-1137`).
+- **[DSP2] Reset partiel** · [B] UM § 8.3 p. 8-27 — SR = `$0300`, Rn/Nn/ALU/LA/LC conservés.
+  Hatari efface tout et laisse SR = 0.
+- **[DSP3] SWI, WAIT, STOP** · [B] UM A-212, A-220, A-204 — SWI est une interruption, WAIT et
+  STOP des états. Hatari : NOP.
+- **[DSP4] Adressage bit-reverse** · [B] UM § 5.3.2.3 p. 5-17 — formule générale ; Hatari se
+  trompe pour N = 0, −Nn et N non puissance de deux.
+- **[DSP5] ENDDO** · [B] UM A-71 — `SR &= $7FFF` ; Hatari `&= $7F` efface I, S et T.
+- **[DSP6] Opcode indéfini → interruption « Illegal »** · [B] UM § 8.2.2 p. 8-11, ILLEGAL
+  A-75 (8 cycles). Hatari boucle 100 cycles ; ILLEGAL à 2 cycles.
+- **[DSP7] Limiteur** · [B] UM § 4.1.5.1 p. 4-6/4-7 — bit 47 testé à l'agrandissement,
+  L:A/L:B décalent le mot bas. Hatari prend A0 brut.
+- **[DSP8] SSI** · [B] UM § 11.3.2.2.12-13 p. 11-80, SHFD p. 11-79 — la synchro de trame lève
+  l'attente en mode normal, CRB réarme TE/RE, SHFD retourne les WL bits. Hatari n'émet
+  jamais en mode normal, lit un périphérique déjà écrasé et décale d'un 25ᵉ bit.
+- **[DSP9] Instruction RESET** · [B] UM A-190 — HSR, ports B et C, SSI SR = `$40`. Hatari
+  passe par TSR, ce qui vide TDE.
+- **[DSP10] ORI vers OMR masqué `$C7`** comme MOVEC ([B] UM, OMR). Hatari ne masque pas.
+
+### Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc
+
+Détail et sources dans `src/core/Crossbar.cpp` ; banc `tools/crossbar_diff`.
+
+- **[XB1] Cadences de compatibilité STE** (`$FF8935 = 0`) · [B] Toolkit Hardware.21, Sound.10 —
+  25,175 MHz / 256 / 16, 8, 4, 2 (6146 Hz muet, 12 292, 24 585, 49 170 Hz). Hatari :
+  6258/12517/25033/50066 Hz.
+- **[XB2] Mono 8 bits** · [B] SG § 2.2.2.2 « feed the same data to both channels ». Hatari
+  donne à la voie droite l'octet suivant.
+- **[XB3] Piste de moniteur `$FF8920` bits 5-4** · [B] setmontracks, [C] EmuTOS. Hatari masque
+  avec `0x1E` : pistes 2 et 3 mal lues.
+- **[XB4] Mots d'une trame bout à bout** · [B] Hardware.28-29. Hatari les étale sur la période.
+- **[XB5] FIFO de 32 octets par canal** · [B] Hardware.21-23, Sound.6 — compteur = adresse de
+  fetch ou d'écriture, vidange de la FIFO d'enregistrement à l'arrêt.
+- **[XB6] 8 bits dans l'octet haut du mot** · cadrage [F] — +12 dB par rapport à Hatari (×64).
+- **[XB7] Reset du codec par le bit 3 de `$FF8937`** · [C] TOS, [E] effets. Absent de Hatari.
+- **[XB8] Mono en boucle** · banc — Hatari teste la fin à chaque mot et relance la trame entre
+  L et R du dernier échantillon (perdu à chaque tour).
+- **[XB9] Deux canaux sur une même ligne d'interruption** · banc — Hatari suit le dernier qui
+  bouge ; `$FF8936` (pistes enregistrées) ignoré.
+
+### Écarts ouverts
+
+- **[FO1] SCSI du Falcon (NCR 5380 par le DMA)** · ouvert · moyenne — absent (lot E) : EmuTOS
+  512k attend `wait_dma_complete` à chaque cible (écran blanc de la trame ~300 à ~750).
+- **[FO2] VIDEL** · ouvert · moyenne — bordures, défilement fin, compteur, cadence (lot A).
+
+---
+
 ## Annexe — où sont passées les anciennes sections
 
 Ce document était rangé par passe d'audit jusqu'au 2026-11-12. Les renvois d'autres documents
@@ -2269,5 +2365,6 @@ et des messages de commit vers ses anciennes sections se lisent ainsi :
 | 10ᵉ passe (2026-08-06/07) | § 12 (IACK), § 5, § 2 ; banc et mesures : `CHANGELOG.md`, 2026-08-06/07 |
 | 11ᵉ passe (`trace_odd`, `overscan_top`) | § 2, « Lignes 60 Hz isolées (A40) » ; récit : `CHANGELOG.md`, 2026-08-29 |
 | Extensions NeoST sans équivalent Hatari | § 16 |
+| Falcon030 : socle, DSP56001, Crossbar | § 17 |
 | Sections datées du 2026-11-03 au 2026-11-12 (MFP, SCC, ACIA, WD1772, STE/DHS, TOS) | sous-système de la puce |
 | Documents internes périmés supprimés | en-tête |

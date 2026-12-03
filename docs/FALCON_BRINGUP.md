@@ -2,7 +2,9 @@
 
 Les ROM Atari TOS 4.02 et 4.04 démarrent jusqu’au bureau GEM sans disque
 sur le 68030 de Moira. La configuration disponible comprend 1, 4 ou 14 Mio de ST-RAM, un
-moniteur couleur VGA par défaut et un support FPU vide. Dans le GUI,
+moniteur VGA par défaut (`--monitor rgb|tv|mono` en headless) et un support FPU vide
+(`--fpu` y pose une MC68882). Le DSP56001 exécute les programmes que TOS lui charge, et le
+Crossbar joue le son DMA jusqu’au DAC. Dans le GUI,
 choisir **Falcon030 (experimental)** ou ouvrir une ROM TOS 4.x de 512 Kio
 liée à `$E00000`. Le headless accepte `--machine falcon`.
 
@@ -58,7 +60,14 @@ que les accès DMA en mémoire haute ne se replient pas sur les 4 premiers Mio.
 python3 tools/run_falcon_boot.py 402
 python3 tools/run_falcon_boot.py 404
 python3 tools/run_falcon_boot.py 404 --mem 14m
+python3 tools/run_falcon_boot.py 404 --hd      # disquette HD 1,44 Mo
+python3 tools/run_falcon_dsp.py                # programme DSP par le XBIOS
+python3 tools/run_falcon_sound.py              # rampe du DMA son jusqu'au DAC
 ```
+
+Avec `--hd`, le programme `AUTO` est lu sur une disquette HD de 1,44 Mio. TOS 4.04 écrit
+`$03` dans `$FF860F` avant de la lire. L’AJAX ne lit le média que si la densité
+programmée lui correspond.
 
 Les ROM Atari sont fournies par l’utilisateur. Un contrôle dont la ROM
 est absente rend le code 77. Les extensions matérielles au-delà de ce
@@ -72,6 +81,83 @@ moves=$(python3 -c 'print("U"*70 + "L"*90 + "."*8 + "R"*4)')
 ./build/neost-headless roms/tos404.img --machine falcon --mem 4m --no-disk \
   --frames 6500 --mouse-at 6200 "$moves" --screenshot /tmp/falcon-desk.ppm
 ```
+
+## Socle matériel (2026-12-04)
+
+Interruptions et entrées du MFP :
+
+- [B] Service Guide C303062-001 § 2.1.5.2 : le niveau 6 regroupe le MFP et le DSP, le
+  niveau 5 le SCC, le niveau 4 la VBL et le niveau 2 la HBL. Le COMBO code IPL0-2 sans SCU.
+- [B] Schéma rév. A, feuille 13 : HREQ du DSP rejoint le fil XMFPINT. À l’IACK, le
+  vecteur IVR du DSP passe avant celui du MFP. [D] Hatari `newcpu.c:2922-2931` @ a03cd7c3
+  donne cet ordre ; aucune source primaire lue ne le fixe ([F]).
+- [B] Service Guide § 2.3.3.2 : GPIP3 reçoit le DSP, et non le blitter. GPIP5 reçoit le
+  FDC, l’IDE et le SCSI en ET câblé. GPIP7 reçoit SNDINT, et non le moniteur. TAI reçoit
+  SOUNDINT.
+- Le SCC est branché avec les horloges du Mega STE ([B] § 2.3.4 : PCLK à 8 MHz, RTxC à
+  3,672 MHz, TRxCB à 2,4576 MHz).
+
+Registres du COMBEL :
+
+- `$FF8007` vaut `$20` au reset : CPU à 8 MHz, puis TOS passe à 16 MHz ([B] DevDoc
+  1992-10-01 Hardware.10, page 21 du PDF, lue sur l’image). Un reset à chaud conserve le
+  bit 6 ([F]).
+- `$FF8006` porte M1:M0 dans les bits 7-6 : mono, RGB, VGA ou TV ([B] Toolkit v1.1
+  Hardware.14-15). La signification des segments du DIP U56 vient de [B] § 2.1.9. Le
+  codage des bits reprend Hatari ([D]).
+- `$FF8961` est en écriture seule ([B] § 2.1.7) et relit `$FF` ([F]). Les bits 2-7 de
+  `$FF820A` sont à 0 ([D]).
+- [B] Service Guide § 1 : avec `--fpu`, TOS 4.04 pose le cookie `_FPU = $00020000`.
+  Sans FPU, il vaut 0.
+
+Décodage :
+
+- La table MMIO du Bus porte un masque de profils par ligne. Les lignes Falcon sont
+  `falcon-cfg`, `videl`, `crossbar`, `nvram`, `videl-palette` et `dsp`. Le port IDE
+  `$F00000-$F0003F` est routé vers `Bus::falconIde`.
+- Le Scheduler réserve les sources `DSP`, `XBAR`, `IDE` et `SCSI_F`. Ces ajouts ne
+  changent pas le format d’état du TT.
+
+Horloges :
+
+- [B] Schéma rév. A, feuilles 1 et 3 : un quartz Y3 de 32,084988 MHz (PAL) ou un
+  oscillateur U65 de 32,215905 MHz (NTSC) produit CLK32 pour le COMBEL et VID32MHZ pour
+  le VIDEL. L’horloge maîtresse du profil reste celle du quartz de la région.
+- [B] Feuille 13 : un oscillateur séparé U37 de 32,000 MHz attaque seulement EXTAL du DSP.
+- [B] Service Guide § 2.1.5.10 : FCCLK vaut 32 MHz divisé par 4 en DD, soit l’unité du
+  Scheduler. L’AJAX n’a donc pas de conversion d’horloge.
+
+## DSP56001 dans la machine
+
+- Le port hôte est à `$FFA200-$FFA207`. [B] Schéma rév. A feuille 2 : IOA4 du PSG passe
+  par l’inverseur U25 vers RESET du DSP. IOA4 à 1 tient le DSP en reset, comme au reset
+  du PSG.
+- Le DSP est rattrapé à chaque accès au port hôte et à chaque VBL. Tant qu’ICR autorise
+  HREQ, il avance aussi par tranches de 64 unités du Scheduler (8 µs, [F]).
+  `Dsp56001::runUntil` saute les boucles d’attente sans changer l’état ni les cycles
+  (selftest d’équivalence ; `NEOST_DSP_SPIN_SKIP=0` pour l’A/B).
+- Au démarrage, TOS 4.04 libère le DSP à `$E000DA`. Il le remet en reset, puis lui envoie
+  664 mots : 512 par la ROM de bootstrap, 152 au noyau chargé.
+- `run_falcon_dsp.py` lance un programme AUTO. Il appelle `Dsp_Lock`, puis
+  `Dsp_ExecBoot` avec 13 mots, puis `Dsp_BlkUnpacked` avec 3 mots.
+  Le programme DSP calcule 2x + 1 ; le relevé vaut `$00000B`, `$2468AD` et `$800001`.
+- Coût mesuré sur 3000 trames (50 s émulées) avec TOS 4.04, 4 Mio et sans disque, en
+  headless, sur un Mac 8 Go chargé par d’autres agents :
+
+  | Configuration | Durée |
+  | --- | ---: |
+  | Sans DSP | 9,7 à 10,8 s |
+  | DSP avec saut des attentes | 9,7 à 9,9 s |
+  | DSP pas à pas | 14,6 à 16,4 s |
+  | Programme DSP occupé en continu | 13,3 s (au lieu de 10,4 s) |
+
+## EmuTOS 512 Kio
+
+`etos512us.img` affiche un écran blanc des trames ~300 à ~750, puis le bureau en
+640 × 480. Ce délai ne vient pas du VIDEL. Pendant cette phase, EmuTOS attend dans
+`wait_dma_complete()` de `bios/scsi.c`, cible après cible : sur Falcon,
+`detect_scsi()` déclare un SCSI Falcon. Le NCR 5380 n’est pas émulé (lot E). Ses
+registres, atteints par `$FF8604`, retombent sur le chemin ACSI.
 
 ## Reproduire l’identification par TOS
 
@@ -125,16 +211,69 @@ et initialise ce pointeur à `$4D98`.
   Dans l’interface graphique, les octets de préférences et leur checksum
   sont conservés ensemble dans `falcon_nvram=` de `neost.cfg` (50 octets au total).
   Le headless les recharge avec `--from-cfg`. Sans configuration fournie,
-  il démarre avec les valeurs VGA d’origine. Les interruptions de l’horloge
+  il démarre avec les valeurs VGA d’origine. Le registre C rend les
+  drapeaux PF, AF et UF et IRQF par scrutation, les alarmes acceptent le
+  code « indifférent », DSE suit la règle du DS1287 (premier dimanche
+  d’avril). [B] Le schéma rév. A (feuille 2, U64) ne relie ni IRQ, ni SQW,
+  ni CKO, et branche RESET sur le circuit de mise sous tension : aucune
+  interruption n’est émise et le bouton reset ne touche pas la puce.
+- Le Crossbar (`core/Crossbar.cpp`) décode `$FF8900-$FF8943`, GPIO comprise. Son
+  échéance passe par `Scheduler::XBAR`, SNDINT arrive sur GPIP7, SOUNDINT sur TAI, et
+  IOA6 commande le haut-parleur. Le son sort par `Crossbar::render` dans les six
+  frontends. Les transferts SCSI et la sauvegarde de l’état complet de la machine
   restent à implémenter.
-- Le Crossbar expose les deux registres GPIO utilisés au démarrage.
-  L’exécution du DSP56001, les transferts audio du Crossbar, les transferts
-  IDE/SCSI et la sauvegarde de l’état complet de la machine restent à
-  implémenter.
 - Le selftest embarque une ROM synthétique qui exécute `MOVEC`, lit les
   straps et écrit le résultat en ST-RAM par un alias 24 bits. Il contrôle
   aussi les masques de palette, les deux cartes MMIO et le retour au mode
   natif après mise sous tension.
+
+## Disque IDE
+
+Le port `$F00000-$F0003F` porte deux unités ATA, maître et esclave, sur
+des images brutes : `--ide IMG` et `--ide2 IMG` dans le headless. Le
+contrôleur est présent sur tout Falcon, disque monté ou non : la plage ne
+fait plus d’erreur de bus.
+
+- [B] Câblage, schéma Falcon030 rév. A (archive.org
+  `Atari_Falcon030_Schematic_Rev_A_undated`, lu sur image) :
+  - feuille 4, connecteur P6 : DATA0-15 vont droit sur DD0-15. ADDR2-4
+    donnent le registre, IDECS0/1 le bloc ; IORDY, DMARQ, DMACK- et CSEL ne
+    sont pas câblés ;
+  - feuille 2 : INTRQ passe par un inverseur et un ET avec l’IRQ du FDC
+    vers I5 du MFP ; IOA7 du YM-3439 tient RESET- quand il vaut 1.
+  - Le port A du PSG vaut `$FF` au reset : les unités restent occupées
+    jusqu’à ce que TOS 4 ou EmuTOS écrive IOA7 à 0.
+- Les registres 8 bits sont aux adresses impaires. La donnée est un cycle
+  de 16 bits : l’octet pair du secteur, sur DD7-0, arrive dans l’octet
+  impair de la mémoire. L’image est donc le support physique. Un disque
+  formaté par un Falcon y apparaît retourné par paires d’octets, comme vu
+  d’un PC.
+- [B] Le protocole suit le brouillon ATA-1 X3T10/791D rév. 4c :
+  - commandes : IDENTIFY, READ/WRITE SECTORS et MULTIPLE, SET MULTIPLE,
+    READ VERIFY, SEEK, RECALIBRATE, INITIALIZE DRIVE PARAMETERS,
+    DIAGNOSTIC, READ/WRITE BUFFER, gestion d’énergie et SET FEATURES ;
+  - signaux : SRST et nIEN.
+  - L’esclave absent suit la méthode 1 d’ATA-2 et ATA-3 : le maître
+    répond, Status vaut `00h` et la commande est ignorée.
+  - Les commandes postérieures à l’ATA-1 (LBA48, FLUSH CACHE, ATAPI) sont
+    refusées par ABRT.
+- [F] Les délais de BSY sont de 20 µs par commande, 50 µs par bloc et
+  2 ms pour un reset. Sans disque, les registres lisent `00h`, comme dans
+  Hatari ; sur le fer, le bus flotte. Une mesure sur un Falcon trancherait.
+
+Recette : `python3 tools/run_falcon_ide.py`. Elle génère une image FAT16
+partitionnée et passe trois juges :
+
+1. une cartouche 68030 lit IDENTIFY en mots et en longs, attend
+   l’interruption sur GPIP5, puis écrit et relit un secteur ;
+2. TOS 4.04 exécute le secteur racine amorçable ; le même secteur dans
+   l’ordre du CPU n’est pas exécuté ;
+3. EmuTOS 512k monte C: et lance `AUTO\FIDE.PRG`.
+
+TOS 4.04 n’a pas de pilote de système de fichiers en ROM. Sans HDDRIVER
+ou AHDI, qui ne sont pas libres, C: ne peut être vérifié que sous EmuTOS.
+L’état complet du Falcon reste refusé : `FalconIde::serialize` et
+`serializeIdentity` attendent leur section (lot K).
 
 [B] Atari décrit le processeur, la FPU optionnelle et les capacités de
 mémoire aux §1.0–1.1 du manuel de maintenance. La description vidéo du

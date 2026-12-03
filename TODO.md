@@ -532,8 +532,6 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   ne sont pas vues, et l'exécution est datée à l'adresse logique quand la PMMU traduit. Un mot
   d'extension réécrit alors qu'il est déjà dans le cache d'instructions est mesuré tel qu'en
   mémoire (longueur Exec, [F] dans `Cpu68k.cpp`).
-- **Carte de chaleur : DSP, IDE et Crossbar du Falcon** · P3 ⭘ — non décodés par le `Bus`, donc
-  non nommés sur la carte (les accès s'y allument sans étiquette).
 - **Carte de chaleur à travers le retour arrière** · P3 ⭘ — reset, reconfiguration et tout
   chargement d'état effacent la carte ; la garder par instantané de l'anneau coûterait une copie
   par pas.
@@ -781,7 +779,14 @@ Le [guide Falcon](docs/FALCON_BRINGUP.md) fixe les configurations et les contrô
 du profil utilisable. Les extensions ci-dessous viennent après la feuille de route TT.
 
 - **Balayage VIDEL** · P2 ◐ — dater le compteur, le défilement fin et les changements de mode ou de palette pendant une ligne. Qualifier la sortie monochrome et les banques de palette sur matériel.
-- **DSP56001 et Crossbar** · P2 ⭘ — exécuter le code chargé par le TOS, vérifier les transferts entre le 68030 et le DSP puis le routage et les transferts audio.
+- **DSP56001 et Crossbar** · P2 ◐ — le DSP exécute le code chargé par TOS, et `Dsp_ExecBoot` et `Dsp_BlkUnpacked` sont vérifiés. Le Crossbar est câblé et joue une rampe DMA 16 bits jusqu'au DAC (`run_falcon_dsp.py`, `run_falcon_sound.py`). Restent :
+  - les interruptions hôte sous charge (tranche de 64 unités [F], à éprouver avec `Dsp_InStream` ou un programme à `Dsp_SetVectors`) ;
+  - le SSI entre DSP et matrice sous TOS (`Dsp_*` avec `devconnect`), et un dump sonore contre l'oracle Hatari a03cd7c3 ;
+  - la RAM externe du DSP : 8 K mots sur le schéma rév. A (3 × MCM6264, feuille 13), contre 32 K chez Hatari. À trancher sur une carte de série ;
+  - l'ordre DSP/MFP à l'IACK de niveau 6 (équations du GAL U44, [F]).
+- **SCSI du Falcon** · P2 ⭘ — le NCR 5380 n'est pas atteint par `$FF8604` en mode HDC. EmuTOS 512 Kio attend `wait_dma_complete` à chaque cible : écran blanc des trames ~300 à ~750 avant son bureau ([guide](docs/FALCON_BRINGUP.md#emutos-512-kio)). Points d'accroche : `Mfp::setScsiLine`, `Scheduler::SCSI_F`, `Bus::falconIde`.
+- **Câblage d'entrées Falcon restant** · P3 ⭘ — GPIP1 et GPIP2 sont donnés « Printer Acknowledge » et « MIDI » par le Service Guide § 2.3.3.2, contre DCD et CTS du ST : à confronter au schéma rév. A (feuille 2). Les bits 2-3 de `$FF8007` (blitter à 16 MHz) ne sont pas lus. Le TOS 2.07 Sparrow lit-il le moniteur sur GPIP7 ? Hatari le fait.
+- **Socle Falcon : états** · P2 ⭘ — les sections sont réservées dans `Machine::serializeState` (`falcon-dsp`, puis `falcon-bus`, `crossbar`, `falcon-ide`, `falcon-scsi`). Les lignes GPIP du MFP doivent être re-dérivées au chargement.
 - **Stockage Falcon** · P2 ⭘ — implémenter les transferts IDE et SCSI et valider la lecture et l’écriture sur image. Réutiliser les éléments du NCR5380 vérifiés sur TT lorsque le câblage le permet.
 - **Horloge et sauvegardes Falcon** · P2 ⭘ — compléter les interruptions et alarmes Dallas puis intégrer les périphériques Falcon à la sauvegarde d’état.
 - **Fiches Falcon** · P3 ⏸ source — compléter la carte des registres du VIDEL, les sources sur le Crossbar et la norme ATA. Les documents déjà archivés sont listés dans `tools/setup_silicon_refs.sh`.
