@@ -3678,7 +3678,7 @@ bool GemdosHd::sandboxSelfTest() {
         return false;
     }
     if (!setDirectory(root.string())) {
-        neost::log::err("[gemdos-selftest] FAIL: montage refusé (%s)\n", root.c_str());
+        neost::log::err("[gemdos-selftest] FAIL: montage refusé (%s)\n", root.string().c_str());
         return false;
     }
     // Racine CANONIQUE avec séparateur final : c'est le préfixe que tout chemin hôte
