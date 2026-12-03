@@ -5,7 +5,7 @@
 //  · .msa : un lien symbolique reste un lien, les droits sont gardés, un fichier en lecture
 //    seule n'est pas récrit par une reprise d'état (la .st l'a toujours été) ;
 //  · reprise d'état avec médias : image d'une autre taille refusée (elle laissait un mélange
-//    des deux).
+//    des deux), secteur en cours de lecture sur une piste réécrite en mémoire gardé.
 // Chaque cas échoue sans son correctif.
 #include "core/Machine.hpp"
 #include "io/StxImage.hpp"
@@ -243,6 +243,40 @@ void testStateSize(Checks& c, const fs::path& dir) {
     r.mount(dir / "s.st");
     c.equal("même taille : reprise", r.m.loadStateWithMedia(state.data(), state.size()), true);
 }
+
+// Piste 0 formatée en secteurs 10 à 18 : une .st ne sait pas la garder, elle vit en mémoire.
+// Un état pris à n'importe quel instant d'un READ SECTOR se reprend dans une session neuve
+// avec le même résultat.
+void testWrittenTrackState(Checks& c, const fs::path& dir) {
+    writeFile(dir / "a.st", stImage());
+    Rig r(dir / "a.st");
+    std::size_t p = 0x20000;
+    auto put = [&](uint8_t b, int n = 1) { while (n-- > 0) r.m.bus.ram[p++] = b; };
+    put(0x4E, 60);
+    for (uint8_t s = 10; s <= 18; ++s) {
+        put(0, 12); put(0xF5, 3); put(0xFE); put(0); put(0); put(s); put(2); put(0xF7);
+        put(0x4E, 22); put(0, 12); put(0xF5, 3); put(0xFB); put(s, 512); put(0xF7); put(0x4E, 40);
+    }
+    put(0x4E, 1000);
+    r.reg(6, 0);
+    r.dma(true, 14, 0x20000); r.mode(0x180); r.data(0xF0); r.frames(60);
+    c.equal("piste réécrite relue", r.readSector(14), 14);
+    Rig fresh(dir / "a.st");
+    int diverging = 0;
+    for (int k = 0; k < 60; ++k) {
+        r.frames(1 + k % 7);
+        r.startRead(uint8_t(10 + k % 9));
+        r.frames(k % 11);
+        Bytes state;
+        if (!r.m.saveStateWithMedia(state)) { ++diverging; continue; }
+        r.frames(40);
+        const int expected = r.finished();
+        if (!fresh.m.loadStateWithMedia(state.data(), state.size())) { ++diverging; continue; }
+        fresh.frames(40);
+        if (fresh.finished() != expected) ++diverging;
+    }
+    c.equal("reprise pendant un READ SECTOR sur piste réécrite", diverging, 0);
+}
 }  // namespace
 
 int testMediaWriteback() {
@@ -252,6 +286,7 @@ int testMediaWriteback() {
     testCompanion(c, tmp.path);
     testAtomicRewrite(c, tmp.path);
     testStateSize(c, tmp.path);
+    testWrittenTrackState(c, tmp.path);
     std::printf("[media-writeback] %d checks, %d FAIL\n", c.count, c.failures);
     return c.failures;
 }
