@@ -439,7 +439,7 @@ std::vector<neost::midi::Endpoint> MidiOutHost::destinations() {
     for (ItemCount i = 0; i < n; ++i) {
         const MIDIEndpointRef e = MIDIGetDestination(i);
         std::string nm = displayName(e);
-        if (!nm.empty()) out.push_back({std::move(nm), uniqueId(e)});
+        if (!nm.empty()) out.push_back({std::move(nm), uniqueId(e), std::uintptr_t(e)});
     }
 #elif defined(NEOST_MIDI_WINMM)
     // Tout ce que winmm expose, y compris « Microsoft GS Wavetable Synth » (le
@@ -533,8 +533,8 @@ std::size_t MidiOutHost::setDestinations(const std::vector<Dest>& want) {
         // pick[] indexe la liste rendue par destinations(), construite dans le MÊME
         // ordre que MIDIGetDestination — mais en sautant les noms vides. On retrouve
         // donc le point par son identifiant, seul lien fiable entre les deux listes.
-        // Une ligne GARDÉE relit aussi sa référence : elle ne coûte rien et un appareil
-        // rebranché entre deux relevés en a une neuve.
+        // Un appareil rebranché entre deux relevés a une référence neuve : sa ligne
+        // n'est pas gardée (cf. Endpoint::handle) et se rouvre ici.
         const auto& ep = have[std::size_t(pick[w])];
         MIDIEndpointRef found = 0;
         for (ItemCount i = 0; i < n; ++i) {
@@ -643,7 +643,13 @@ void MidiOutHost::closeDestinations() {
 std::vector<neost::midi::OpenEndpoint> MidiOutHost::openEndpoints() const {
     std::vector<neost::midi::OpenEndpoint> out;
     out.reserve(dests_.size());
-    for (const auto& d : dests_) out.push_back({d.name, d.uid, d.configIndex});
+    for (const auto& d : dests_) {
+#if defined(NEOST_MIDI_WINMM)
+        out.push_back({d.name, d.uid, d.configIndex});   // HMIDIOUT : rien à comparer à l'énumération
+#else
+        out.push_back({d.name, d.uid, d.configIndex, d.ep});
+#endif
+    }
     return out;
 }
 

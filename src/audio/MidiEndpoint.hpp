@@ -25,6 +25,7 @@
 #pragma once
 #include <algorithm>
 #include <cstddef>
+#include <cstdint>
 #include <string>
 #include <vector>
 
@@ -34,6 +35,10 @@ namespace neost::midi {
 struct Endpoint {
     std::string name;
     std::string uid;      // vide = l'hôte n'en fournit pas (ALSA)
+    // Référence VIVANTE (MIDIEndpointRef, client:port ALSA), 0 = inconnue (winmm) : un
+    // synthé logiciel relancé entre deux relevés garde nom et identifiant, mais sa
+    // référence est neuve et l'ancienne ne mène plus nulle part.
+    std::uintptr_t handle = 0;
 };
 
 // Ligne de configuration réellement ouverte par le backend (des lignes peuvent
@@ -41,7 +46,14 @@ struct Endpoint {
 struct OpenEndpoint {
     std::string name, uid;
     std::size_t configIndex;
+    std::uintptr_t handle = 0;   // cf. Endpoint::handle
 };
+
+// Le point ouvert est-il ENCORE celui que l'hôte énumère ?
+inline bool sameEndpoint(const OpenEndpoint& open, const Endpoint& ep) {
+    return open.name == ep.name && open.uid == ep.uid &&
+           (!open.handle || !ep.handle || open.handle == ep.handle);
+}
 
 // Un appareil VOULU par la configuration.
 struct Wanted {
@@ -85,7 +97,7 @@ inline bool needsReconnect(const std::vector<Wanted>& want, const std::vector<En
         if (pick[w] < 0) continue;
         const Endpoint& ep = have[std::size_t(pick[w])];
         if (n >= open.size() || open[n].configIndex != w ||
-            open[n].uid != ep.uid || open[n].name != ep.name) return true;
+            !sameEndpoint(open[n], ep)) return true;
         ++n;
     }
     return n != open.size();
@@ -107,7 +119,7 @@ inline std::vector<int> keepOpen(const std::vector<int>& pick, const std::vector
             if (pick[w] < 0 || out[w] >= 0) continue;
             const Endpoint& ep = have[std::size_t(pick[w])];
             for (std::size_t o = 0; o < open.size(); ++o) {
-                if (taken[o] || open[o].name != ep.name || open[o].uid != ep.uid) continue;
+                if (taken[o] || !sameEndpoint(open[o], ep)) continue;
                 if (sameLine && open[o].configIndex != w) continue;
                 out[w] = int(o); taken[o] = true;
                 break;

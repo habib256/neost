@@ -12,6 +12,7 @@
 #include "util/Log.hpp"
 #include "gui/MachineSummary.hpp"
 
+#include <algorithm>
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
@@ -560,6 +561,14 @@ void App::applyPeripherals() {
     machine.psg.setPortBDacGain(cfg.mixDac);
 }
 
+// Jusqu'au 2026-12-03 l'avis « MT-32: no ROM folder » (tout lancement sans ROM MT-32)
+// effaçait au démarrage celui d'une liste blanche illisible : réseau coupé sans un mot.
+void App::addStateMsg(const std::string& msg, int frames) {
+    if (stateMsgFrames <= 0) stateMsg.clear();
+    if (stateMsg.find(msg) == std::string::npos) stateMsg += (stateMsg.empty() ? "" : "\n") + msg;
+    stateMsgFrames = std::max(stateMsgFrames, frames);
+}
+
 void App::midiOutApply() {
     App& A = *this;
     Machine& machine = *A.machine;
@@ -574,7 +583,7 @@ void App::midiOutApply() {
     if (cfg.midiOutGm) {
         if (MidiOutHost::synthAvailable()) { if (!midiOut.openSynth()) cfg.midiOutGm = false; }
         else if (!gm.isOpen() && !gm.open(resolveData(cfg.gmSoundFont, exeDir), audioRate)) {
-            A.stateMsg = "GM synth: " + gm.lastError(); A.stateMsgFrames = 300;
+            A.addStateMsg("GM synth: " + gm.lastError(), 300);
             std::fprintf(stderr, "[gm] %s\n", gm.lastError().c_str());
             cfg.midiOutGm = false;
         }
@@ -582,8 +591,7 @@ void App::midiOutApply() {
     if (cfg.midiOutPort) {
         if (!midiOut.openVirtualPort()) {
             cfg.midiOutPort = false;
-            A.stateMsg = "MIDI OUT: cannot create the CoreMIDI port (see console)";
-            A.stateMsgFrames = 300;
+            A.addStateMsg("MIDI OUT: cannot create the CoreMIDI port (see console)", 300);
         }
     } else midiOut.closeVirtualPort();
     // Destinations MATÉRIELLES (aiguillage par canal). L'échec est SILENCIEUX à
@@ -598,7 +606,7 @@ void App::midiOutApply() {
     }
     if (cfg.midiOutMt32) {
         if (!mt32.isOpen() && !mt32.open(resolveData(cfg.mt32Roms, exeDir), audioRate, cfg.mt32Model)) {
-            A.stateMsg = "MT-32: " + mt32.lastError(); A.stateMsgFrames = 300;
+            A.addStateMsg("MT-32: " + mt32.lastError(), 300);
             std::fprintf(stderr, "[mt32] %s\n", mt32.lastError().c_str());
             cfg.midiOutMt32 = false;
         }

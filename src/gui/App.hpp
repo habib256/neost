@@ -102,6 +102,8 @@ struct App {
     Rewind rewind;                         // anneau du retour arrière (cf. core/Rewind.hpp)
     std::string stateMsg;                  // message transitoire affiché en overlay
     int         stateMsgFrames = 0;
+    // Avis qui ne doit pas masquer celui qui s'affiche : les deux, l'un sous l'autre.
+    void addStateMsg(const std::string& msg, int frames);
 
     // ─── Cadrage ─────────────────────────────────────────────────────────────
     // Zoom ADAPTATIF (cale le contenu réel sur la hauteur disponible) : ON par
