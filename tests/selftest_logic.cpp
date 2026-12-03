@@ -193,6 +193,7 @@ int testCpuGlue();         // largeur d'accès, broches au reset, plusieurs mach
 int testFdcLiveMedia(); // sélection live et validation CHS du nouveau média
 int testGemdosNames();    // noms à séparateur final ou joker, états après Fsfirst raté ou fichier en lecture seule
 int testMediaWriteback(); // réécriture des images et compagnons de l'utilisateur, reprise d'état avec médias
+int testTtScsiOverlay();   // calque et base des disques SCSI du TT dans l'état autonome
 int testArchiveTotal();   // taille totale des disquettes d'un zip
 int testFdcMountGuards(); // .dim lâche, une image un lecteur, écriture sans disque, ACSI des états
 int testMidiRxPhase(); // horloge MIDI RX continue
@@ -5875,6 +5876,7 @@ int main() {
     if (const int failures = testFdcLiveMedia()) g_fail += failures; else ++g_ok;
     if (const int failures = testGemdosNames()) g_fail += failures; else ++g_ok;
     if (const int failures = testMediaWriteback()) g_fail += failures; else ++g_ok;
+    if (const int failures = testTtScsiOverlay()) g_fail += failures; else ++g_ok;
     if (const int failures = testArchiveTotal()) g_fail += failures; else ++g_ok;
     if (const int failures = testFdcMountGuards()) g_fail += failures; else ++g_ok;
     if (const int failures = testMidiRxPhase()) g_fail += failures; else ++g_ok;
