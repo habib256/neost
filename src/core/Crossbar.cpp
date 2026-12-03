@@ -98,6 +98,7 @@ void Crossbar::reset() {
     if (!wasS && onSndint) onSndint(true, now_);
     if (!wasT && onSoundint) onSoundint(true, now_);
     reconfigure();
+    notifyNext();
 }
 
 void Crossbar::setUnitsPerSecond(int64_t ups) {
@@ -105,6 +106,7 @@ void Crossbar::setUnitsPerSecond(int64_t ups) {
     ups_ = ups;
     for (Domain& d : dom_) d.n = 0;   // le repère de chaque domaine est recalculé
     reconfigure();
+    notifyNext();
 }
 
 void Crossbar::setExternalClockHz(int64_t hz) {
@@ -113,6 +115,7 @@ void Crossbar::setExternalClockHz(int64_t hz) {
     extHz_ = hz;
     dom_[2].n = 0;
     reconfigure();
+    notifyNext();
 }
 
 void Crossbar::attachDsp(Dsp56001* dsp, std::function<void(int64_t)> sync) {
@@ -121,6 +124,7 @@ void Crossbar::attachDsp(Dsp56001* dsp, std::function<void(int64_t)> sync) {
     dspSync_ = std::move(sync);
     if (dsp_) dsp_->attachSsi(this);
     reconfigure();
+    notifyNext();
 }
 
 // ---- Horloges ------------------------------------------------------------------------
@@ -299,6 +303,14 @@ void Crossbar::runTo(int64_t date) {
         if (dirty_) reconfigure();
     }
     if (date > now_) now_ = date;
+    notifyNext();
+}
+
+void Crossbar::notifyNext() {
+    const int64_t n = nextEvent();
+    if (n == notified_) return;
+    notified_ = n;
+    if (onNextEvent) onNextEvent(n);
 }
 
 void Crossbar::processSlot(unsigned domain, unsigned slot, int64_t date) {
@@ -776,6 +788,7 @@ void Crossbar::write8(uint32_t addr, uint8_t v) {
         default: break;
     }
     if (dirty_) reconfigure();
+    notifyNext();
 }
 
 // ---- Rendu ----------------------------------------------------------------------------
@@ -879,9 +892,15 @@ void Crossbar::serialize(StateArchive& ar) {
     for (Domain& d : dom_) {
         ar(d.clock); ar(d.n); ar(d.words); ar(d.slot); ar(d.epoch); ar(d.ticks); ar(d.num); ar(d.den);
         ar.check(d.n <= 16 && d.words <= 8 && (d.words == 0 || d.slot < d.words)
-                 && d.num > 0 && d.den > 0 && d.ticks >= 0 && d.clock <= 2, "Crossbar domain");
+                 && d.num > 0 && d.den > 0 && d.ticks >= 0 && d.ticks < d.den + 256 * 17
+                 && d.clock <= 2, "Crossbar domain");
     }
     ar(now_); ar(ups_); ar(extHz_);
+    // Repère d'un domaine actif proche de la date courante : un repère forgé loin dans
+    // le passé ferait traiter des milliards de créneaux au premier runTo.
+    for (const Domain& d : dom_)
+        ar.check(!d.n || !d.words || (d.epoch <= now_ + (1LL << 32) && d.epoch >= now_ - (1LL << 32)),
+                 "Crossbar domain epoch");
     ar.check(ups_ > 0 && extHz_ >= 0, "Crossbar clocks");
     ar(sndint_); ar(soundint_);
     ar(playHsMaster_); ar(playHsFrame_); ar(recHsFrame_); ar(hsShift_);
@@ -897,5 +916,6 @@ void Crossbar::serialize(StateArchive& ar) {
         ringR_ = ringW_ = 0;
         for (const DacSample& e : pend) { ring_[ringW_ & (kDacRing - 1)] = e; ++ringW_; }
         dirty_ = false;
+        notified_ = INT64_MIN;
     }
 }

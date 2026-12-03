@@ -45,7 +45,9 @@ struct Bench {
         x.setClock([this] { return t; });
         x.onSndint = [this](bool l, int64_t d) { edges.push_back({true, l, d}); };
         x.onSoundint = [this](bool l, int64_t d) { edges.push_back({false, l, d}); };
+        x.onNextEvent = [this](int64_t n) { armed.push_back(n); };
     }
+    std::vector<int64_t> armed;
     void w8(uint32_t a, uint8_t v) { x.write8(0xff8900 | a, v); }
     void w16(uint32_t a, uint16_t v) { w8(a, uint8_t(v >> 8)); w8(a + 1, uint8_t(v)); }
     uint8_t r8(uint32_t a) { return x.read8(0xff8900 | a); }
@@ -152,6 +154,7 @@ void testPlay16() {
     check("16 bits : bit 0 de $8901 effacé", b.r8(0x01) & 1, 0);
     check("16 bits : compteur en fin", b.counter(), 0x10040);
     check("16 bits : plus d'événement", b.x.nextEvent() == INT64_MAX, 1);
+    check("16 bits : échéances annoncées", b.armed.size() >= 2 && b.armed.back() == INT64_MAX, 1);
 }
 
 void testPlay8() {

@@ -29,6 +29,7 @@
 // =============================================================================
 #pragma once
 #include <array>
+#include <climits>
 #include <cstdint>
 #include <functional>
 #include <vector>
@@ -82,6 +83,9 @@ public:
     int64_t nextEvent() const;
     // Traite, dans l'ordre, tous les événements de date ≤ `date`.
     void runTo(int64_t date);
+    // Rappelé quand nextEvent() change (après runTo, une écriture MMIO, un reset…) :
+    // le socle y réarme sa source du Scheduler (INT64_MAX = la désarmer).
+    std::function<void(int64_t next)> onNextEvent;
     int64_t now() const { return now_; }
 
     // ---- Mémoire (DMA, ST-RAM) -------------------------------------------------
@@ -225,6 +229,7 @@ private:
     void codecReset();
 
     int64_t liveDate() const;
+    void notifyNext();
     uint8_t regRead(uint32_t addr) const;
 
     // ---- État sérialisé ----
@@ -257,6 +262,7 @@ private:
 
     // ---- Non sérialisé ----
     bool dirty_ = false;                 // domaines à recalculer
+    int64_t notified_ = INT64_MIN;       // dernière échéance annoncée par onNextEvent
     std::function<int64_t()> clock_;
     Dsp56001* dsp_ = nullptr;
     std::function<void(int64_t)> dspSync_;
