@@ -383,9 +383,12 @@ public:
     // deux formats (.state nu et autonome).
     static bool isStateWithMedia(const uint8_t* data, std::size_t n);
     // Configuration qu'exige un état autonome (en-tête de l'état intérieur : machine, RAM,
-    // version du TOS), sans le valider. Faux si le blob n'en est pas un.
+    // version du TOS et empreinte de sa ROM), sans la comparer à la session. Faux si le
+    // blob n'en est pas un, est d'un autre format, ou abîmé (CRC de l'état et des lecteurs).
     static bool stateWithMediaConfig(const uint8_t* data, std::size_t n, uint8_t& machine,
-                                     uint32_t& ram, uint16_t& tos);
+                                     uint32_t& ram, uint16_t& tos, uint32_t& rom);
+    // Empreinte de la ROM en service, telle que l'en-tête d'un état la porte (0 sans ROM).
+    uint32_t romFingerprint() const;
     // L'en-tête de l'état intérieur serait-il accepté, et la partie lecteurs intacte
     // (CRC) ? Comme stateHeaderOk, ne touche pas à la session (ni aux lecteurs).
     bool stateWithMediaHeaderOk(const uint8_t* data, std::size_t n);

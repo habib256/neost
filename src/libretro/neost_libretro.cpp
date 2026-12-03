@@ -55,6 +55,7 @@
 #include "io/MediaScan.hpp"
 #include "util/Archive.hpp"
 #include "util/ArchiveDisks.hpp"
+#include "util/Crc32.hpp"
 #include "io/StJoyBits.hpp"
 #include "util/Log.hpp"
 #include "util/ImageKey.hpp"
@@ -449,7 +450,7 @@ struct Session {
         bool bootExpected = false;
         uint8_t machine = 0;
         uint32_t ram = 0;
-        uint16_t tos = 0;
+        uint32_t rom = 0;                          // empreinte de la ROM (Machine::romFingerprint)
     } undo;
     std::vector<std::pair<uint8_t, int64_t>> midiOut;   // octets MIDI OUT de la trame, datés
     int64_t midiLastCycle = -1;                    // cycle du dernier octet envoyé
@@ -1205,6 +1206,7 @@ bool applyPointer(Machine& m, bool physicalLeft, bool physicalRight) {
 
 bool loadContent(const char* path);
 void publishMemoryMap();
+bool readFile(const std::string& path, std::vector<uint8_t>& out);
 
 // MIDI OUT : les octets de la trame, envoyés seulement pour une trame entendue (une fois
 // sous anticipation, comme les bruits du lecteur), chacun avec son écart au précédent en
@@ -1252,7 +1254,7 @@ Session::RestartUndo restartSnapshot() {
     u.bootExpected = g_s.bootExpected;
     u.machine = uint8_t(m.machineType());
     u.ram = uint32_t(m.bus.ram.size());
-    u.tos = m.bus.tosVersion;
+    u.rom = m.romFingerprint();
     return u;
 }
 
@@ -1261,13 +1263,15 @@ Session::RestartUndo restartSnapshot() {
 // charger, et peut encore être refusé pour une autre raison).
 bool undoRestartFor(const uint8_t* data, std::size_t size) {
     uint8_t mt;
-    uint32_t ram;
+    uint32_t ram, rom;
     uint16_t tos;
     const Session::RestartUndo& u = g_s.undo;
-    if (!u.valid || !Machine::stateWithMediaConfig(data, size, mt, ram, tos)) return false;
+    if (!u.valid || !Machine::stateWithMediaConfig(data, size, mt, ram, tos, rom)) return false;
     const Machine& m = *g_s.machine;
-    if (mt == uint8_t(m.machineType()) && ram == m.bus.ram.size() && tos == m.bus.tosVersion) return false;
-    if (mt != u.machine || ram != u.ram || tos != u.tos) return false;
+    // La ROM par son empreinte, pas sa version : le repli de TOS passe d'EmuTOS FR à
+    // EmuTOS US, tous deux $0104.
+    if (mt == uint8_t(m.machineType()) && ram == m.bus.ram.size() && rom == m.romFingerprint()) return false;
+    if (mt != u.machine || ram != u.ram || rom != u.rom) return false;
     Session::RestartUndo back = u;
     g_s.machineForced = back.machineForced;
     g_s.forcedMachine = back.forcedMachine;
@@ -1288,7 +1292,7 @@ bool undoRestartFor(const uint8_t* data, std::size_t size) {
 // état d'une autre machine que la sienne (contenu chargé de neuf). Dans ce contexte seul
 // (RETRO_SAVESTATE_CONTEXT_ROLLBACK_NETPLAY : l'état de l'invité va être remplacé de
 // toute façon), et avec machine, TOS et RAM automatiques, la machine de l'état est
-// reconstruite — type et RAM de son en-tête, un TOS de la même version — puis l'état
+// reconstruite — type et RAM de son en-tête, la même ROM de TOS — puis l'état
 // s'y charge. Aucun TOS ne convient : la machine d'avant est reconstruite (démarrage à
 // neuf) et la reprise refusée. Hors netplay, un état étranger reste refusé sans toucher
 // à la session.
@@ -1297,12 +1301,16 @@ bool adoptStateMachine(const uint8_t* data, std::size_t size) {
     if (!g_env(RETRO_ENVIRONMENT_GET_SAVESTATE_CONTEXT, &ctx) || ctx != RETRO_SAVESTATE_CONTEXT_ROLLBACK_NETPLAY)
         return false;
     uint8_t mt;
-    uint32_t ram;
+    uint32_t ram, rom;
     uint16_t tos;
-    if (!Machine::stateWithMediaConfig(data, size, mt, ram, tos)) return false;
+    if (!Machine::stateWithMediaConfig(data, size, mt, ram, tos, rom)) return false;
     const Machine& cur = *g_s.machine;
-    if (mt == uint8_t(cur.machineType()) && ram == cur.bus.ram.size() && tos == cur.bus.tosVersion) return false;
-    if (mt > uint8_t(MachineType::Falcon) || optionValue("neost_machine", "auto") != "auto"
+    if (mt == uint8_t(cur.machineType()) && ram == cur.bus.ram.size() && rom == cur.romFingerprint()) return false;
+    // La RAM de l'en-tête vient du réseau, hors CRC : seulement une taille que ce module
+    // sait donner à une machine (parseRam).
+    if (ram != (512u << 10) && ram != (1u << 20) && ram != (2u << 20) && ram != (4u << 20) && ram != (10u << 20))
+        return false;
+    if (mt > uint8_t(MachineType::Falcon) || machineRamBytes(MachineType(mt), ram) != ram || optionValue("neost_machine", "auto") != "auto"
         || optionValue("neost_tos", "auto") != "auto" || optionValue("neost_ram", "auto") != "auto")
         return false;
     const MachineType want = MachineType(mt);
@@ -1311,7 +1319,14 @@ bool adoptStateMachine(const uint8_t* data, std::size_t size) {
     for (const auto& f : g_tosFiles) {
         neost::TosInfo t;
         const std::string path = (fs::path(dir) / f).string();
-        if (neost::readTosInfo(path, t) && t.ver == tos && neost::tosRunsMachine(t, want)) candidates.push_back(path);
+        if (!neost::readTosInfo(path, t) || t.ver != tos || !neost::tosRunsMachine(t, want)) continue;
+        // La ROM même de l'état (le Bus ne garde que les 192 Ko décodés en $FC0000) : une
+        // autre de même version serait refusée une fois la session perdue.
+        std::vector<uint8_t> image;
+        if (!readFile(path, image)) continue;
+        if (neost::crc32(image.data(), image.size()) == rom
+            || (image.size() > 0x30000u && neost::crc32(image.data(), 0x30000u) == rom))
+            candidates.push_back(path);
     }
     if (candidates.empty()) return false;
     struct Saved {

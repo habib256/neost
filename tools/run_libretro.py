@@ -2073,6 +2073,84 @@ def case_zip_interrupted(module, work):
     return "interrupted extraction leaves nothing; the next load unpacks the whole image"
 
 
+def boot_failure_floppy(media):
+    """Disquette qui devait démarrer seule (\\AUTO) et laisse la machine au bureau."""
+    write_prg(media / "QUIT.PRG", [0x4267, 0x4E41])          # clr.w -(sp) ; trap #1 : Pterm0
+    write_floppy(media / "Boots.st", {"AUTO/QUIT.PRG": (media / "QUIT.PRG").read_bytes(), "DATA.BIN": b"x" * 100})
+    return media / "Boots.st"
+
+
+def case_tos_fallback_runahead(module, work):
+    """Repli de TOS sous anticipation, entre deux ROM de même version (EmuTOS FR et US,
+    $0104) : l'état d'avant le redémarrage reconstruit l'ancienne machine et s'y charge."""
+    import hashlib
+    c, media = core(module, work, {"neost_clock": "fixed"})
+    disk = boot_failure_floppy(media)
+
+    def play(ahead):
+        assert c.load(disk)
+        seen, n = [], len(c.messages)
+        for f in range(800):
+            live = ahead and f >= 480                         # le repli vient vers la trame 550
+            c.av_enable = 0 if live else 3
+            c.run(1)
+            if f >= 480:
+                seen.append(hashlib.sha1(c.ram()).hexdigest())
+            if live:
+                s = c.save_state()
+                assert s, f"serialize refused at frame {f}"
+                for k in range(2):
+                    c.av_enable = 3 if k else 0
+                    c.run(1)
+                assert c.load_state(s), f"state of frame {f} refused after the run-ahead frames"
+        c.av_enable = 3
+        msgs = c.messages[n:]
+        c.lib.retro_unload_game()
+        return seen, msgs
+    plain, msgs = play(False)
+    assert any("restarted with EmuTOS US" in m for m in msgs), msgs
+    ahead, _ = play(True)
+    bad = next((i for i in range(len(plain)) if plain[i] != ahead[i]), None)
+    assert bad is None, f"run-ahead diverged at frame {480 + bad}"
+    return "TOS fallback (same version, other ROM) replayed under run-ahead"
+
+
+def case_netplay_join_after_tos_fallback(module, work):
+    """Invité qui rejoint après le repli de TOS de l'hôte : même version, autre ROM — il
+    prend la ROM de l'état. Un en-tête à la RAM absurde, ou un état abîmé, est refusé sans
+    toucher à sa session."""
+    import hashlib
+    host, media = core(module, work / "host", {"neost_clock": "fixed"})
+    assert host.load(boot_failure_floppy(media))
+    host.run(900)
+    assert any("restarted with EmuTOS US" in m for m in host.messages), host.messages
+    blob = host.save_state()
+    ahead = []
+    for _ in range(60):
+        host.run(1)
+        ahead.append(hashlib.sha1(host.ram()).hexdigest())
+    host.lib.retro_unload_game()
+    shutil.rmtree(work / "host" / "saves")
+    guest, gmedia = core(module, work / "guest", {"neost_clock": "fixed"})
+    assert guest.load(boot_failure_floppy(gmedia))
+    guest.run(30)
+    guest.savestate_context = 3
+    before = guest.save_state()
+    for ram in (0x10, 0x10001, 5000001, 3 << 20):
+        forged = bytearray(blob)
+        forged[14 + 7:14 + 11] = ram.to_bytes(4, "little")
+        assert not guest.load_state(bytes(forged)), f"RAM size {ram:#x} of a forged header accepted"
+        assert guest.save_state() == before, f"RAM size {ram:#x}: guest session changed"
+    broken = bytearray(blob)
+    broken[14 + 5000] ^= 0xFF
+    assert not guest.load_state(bytes(broken)) and guest.save_state() == before, "damaged state changed the session"
+    assert guest.load_state(blob), "the guest refused the host's state after its TOS fallback"
+    for i, h in enumerate(ahead):
+        guest.run(1)
+        assert hashlib.sha1(guest.ram()).hexdigest() == h, f"guest diverged from the host at frame {i}"
+    return "guest takes the host's ROM after its fallback; forged RAM sizes and damaged states refused untouched"
+
+
 CASES = {n[5:]: f for n, f in sorted(globals().items()) if n.startswith("case_")}
 
 
