@@ -277,6 +277,8 @@ FULL = FAST + [
      [sys.executable, str(TOOLS / "run_falcon_boot.py"), "404", "--hd"]),
     ("Falcon030 DSP56001 : Dsp_ExecBoot et Dsp_BlkUnpacked depuis un programme AUTO",
      [sys.executable, str(TOOLS / "run_falcon_dsp.py")]),
+    ("Falcon030 Crossbar : rampe 16 bits stéréo du DMA son vers le DAC",
+     [sys.executable, str(TOOLS / "run_falcon_sound.py")]),
     ("NetUSBee USB4TOS (clavier, souris, fichiers disque via les pilotes réels)",
      [sys.executable, str(TOOLS / "run_netusbee_boot.py")]),
     # Traces temporelles contre Hatari : références publiques, pas d'oracle local

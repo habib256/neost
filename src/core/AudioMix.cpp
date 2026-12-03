@@ -6,6 +6,7 @@
 // =============================================================================
 #include "core/AudioMix.hpp"
 
+#include "core/Crossbar.hpp"
 #include "core/DmaSound.hpp"
 #include "core/YM2149.hpp"
 
@@ -13,10 +14,12 @@ namespace neost {
 
 float* mixEmulatedFrame(YM2149& psg, DmaSound* dma, bool dmaOn,
                         uint32_t frames, uint32_t sampleRate, int64_t frameCycles,
-                        FrameMixBuffers& buf, float ymGain, float dmaGain) {
+                        FrameMixBuffers& buf, float ymGain, float dmaGain,
+                        const FalconAudio* falcon) {
     if (frames == 0) {                      // rien à rendre : on DRAINE quand même les
         psg.clearEvents();                  // horodatages, sinon ils s'empilent sans fin
         if (dma) dma->clearEvents();
+        if (falcon && falcon->crossbar) falcon->crossbar->discardAudio(falcon->t1);
         return nullptr;
     }
     if (buf.ym.size() < frames)         buf.ym.assign(frames, 0.0f);
@@ -30,7 +33,13 @@ float* mixEmulatedFrame(YM2149& psg, DmaSound* dma, bool dmaOn,
     psg.synthesizeFrame(ym, frames, sampleRate, frameCycles);
     if (ymGain != 1.0f) for (uint32_t i = 0; i < frames; ++i) ym[i] *= ymGain;   // fader YM
 
-    if (dmaOn && dma) {
+    if (falcon && falcon->crossbar) {
+        // Falcon : ADC (YM) + matrice → DAC, gain et atténuation du codec (Crossbar::render).
+        if (dma) dma->clearEvents();
+        // Le fader DMA de l'interface n'a pas d'équivalent ici : le DAC mêle déjà toutes
+        // les sources de la matrice.
+        falcon->crossbar->render(st, ym, frames, falcon->t0, falcon->t1);
+    } else if (dmaOn && dma) {
         // (2) DMA STE horodaté → L/R ; le fader DMA est appliqué DANS mixSegment, sur la
         //     seule voie DMA — le YM et le bit de mixage LMC (YM+DMA / DMA seul) restent
         //     fidèles (un « YM ajouté après coup » l'aurait réveillé quand le LMC le coupe).

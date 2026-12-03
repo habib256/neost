@@ -44,6 +44,7 @@ class Ne2000;
 class Isp1160;
 class Scheduler;
 class Dsp56001;
+class Crossbar;
 #include "core/CartDevice.hpp"
 
 // Contrôleur IDE du Falcon vu par le Bus ($F00000-$F0003F, lot D). Le Bus ne sait
@@ -522,6 +523,9 @@ public:
     // `dspHostChanged` est appelé après chaque accès hôte (HREQ, tranches du
     // Scheduler). Cf. io/Dsp56001.hpp.
     Dsp56001* dsp = nullptr;
+    // Crossbar, DMA son et codec du Falcon ($FF8900-$FF8943, GPIO comprise). Posé par
+    // Machine sur Falcon seulement. Cf. core/Crossbar.hpp.
+    Crossbar* crossbar = nullptr;
     std::function<void()> dspSync;
     std::function<void()> dspHostChanged;
     // Port IDE du Falcon ($F00000-$F0003F), hors de l'espace MMIO. Nul : la plage
@@ -765,6 +769,7 @@ private:
     bool claimsFalcon  (uint32_t) const { return machine == MachineType::Falcon; }
     bool claimsFalconNvram(uint32_t a) const { return machine == MachineType::Falcon && (a == 0xFF8961u || a == 0xFF8963u); }
     bool claimsDsp     (uint32_t) const { return dsp && machineHasDsp(machine); }
+    bool claimsCrossbar(uint32_t a) const;
 
     // Handlers : les CORPS des anciennes branches, déplacés tels quels.
     // $FF8007, contrôle du bus. [B] Falcon030 DevDoc 1992-10-01, Hardware.10 (PDF p. 21,
@@ -777,7 +782,6 @@ private:
     FalconNvram falconNvram_;
     bool falconStPalette_ = false;
     std::array<uint8_t, 0x100> falconVideo_{};
-    std::array<uint8_t, 4> falconGpio_{};
     std::array<uint8_t, 1024> falconPalette_{};
     void syncTtPaletteToSt(unsigned index);
     std::array<uint8_t, 512> ttPalette_{};
@@ -807,7 +811,7 @@ private:
     uint8_t rdScu    (uint32_t a);  void wrScu    (uint32_t a, uint8_t v);
     uint8_t rdScc    (uint32_t a);  void wrScc    (uint32_t a, uint8_t v);
     uint8_t rdFalconCfg(uint32_t a);    void wrFalconCfg(uint32_t a, uint8_t v);
-    uint8_t rdFalconGpio(uint32_t a);   void wrFalconGpio(uint32_t a, uint8_t v);
+    uint8_t rdCrossbar(uint32_t a);     void wrCrossbar(uint32_t a, uint8_t v);
     uint8_t rdFalconNvram(uint32_t a);  void wrFalconNvram(uint32_t a, uint8_t v);
     uint8_t rdVidel(uint32_t a);        void wrVidel(uint32_t a, uint8_t v);
     uint8_t rdVidelPalette(uint32_t a); void wrVidelPalette(uint32_t a, uint8_t v);

@@ -1092,7 +1092,8 @@ void presentPaused() {
 // =============================================================================
 void drainAudio() {
     Machine& m = *g_s.machine;
-    neost::mixEmulatedFrame(m.psg, &m.dmasnd, false, 0, 0, m.frameCycles(), g_s.mix);
+    neost::mixEmulatedFrame(m.psg, &m.dmasnd, false, 0, 0, m.frameCycles(), g_s.mix,
+                            1.0f, 1.0f, m.falconAudio());
 }
 
 void presentAudio(bool heard) {
@@ -1104,7 +1105,8 @@ void presentAudio(bool heard) {
     if (n <= 0) { drainAudio(); return; }
     const auto& po = neost::lr::g_player;   // volumes du mixeur (options « Sound »)
     float* st = neost::mixEmulatedFrame(m.psg, &m.dmasnd, machineHasDmaSound(m.bus.machine),
-                                        uint32_t(n), kSampleRate, fc, g_s.mix, po.ymGain, po.dmaGain);
+                                        uint32_t(n), kSampleRate, fc, g_s.mix, po.ymGain, po.dmaGain,
+                                        m.falconAudio());
     if (!st || !heard) return;
     neost::lr::applyStereoSeparation(st, n, po.stereo);
     if (g_opt.driveSound && g_s.drive.loaded()) g_s.drive.mix(st, n, g_opt.driveVolume);

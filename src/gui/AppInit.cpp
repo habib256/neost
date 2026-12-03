@@ -719,6 +719,7 @@ int appInit(App& A, int argc, char** argv) {
     // doublait le YM (clipping) et l'état microwire d'une session STE colorait le ST.
     // Prédicat DYNAMIQUE : suit les reconfigure à chaud (applyConfig).
     audio.setDmaGate([&machine] { return machineHasDmaSound(machine.machineType()); });
+    audio.setFalconSource([&machine] { return machine.falconAudio(); });
     // Modèle « push » (Phase C) : on ARME l'horodatage des écritures PSG et des transitions
     // PLAY/STOP du son DMA (cycle CPU dans la trame) ; produceFrame (après runFrame) les
     // rejoue au bon instant et draine chaque trame — contrat de Machine::armAudioClocks.

@@ -169,6 +169,7 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     // TRxCB 2,4576 MHz, TRxCA par le connecteur LAN — les horloges du Mega STE dans Scc.
     bus.scc     = machineHasScc(machine) ? &scc : nullptr;
     bus.dsp     = machineHasDsp(machine) ? &dsp : nullptr;
+    bus.crossbar = machineHasCrossbar(machine) ? &xbar : nullptr;
     bus.dspSync = [this] { syncDsp(); };
     bus.dspHostChanged = [this] { armDspSlice(); };
     dsp.setHreqListener(&Machine::onDspHreq, this);
@@ -298,7 +299,12 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
         // [B] Schéma Falcon030 rév. A feuille 2 : IOA7 → IDERST → inverseur U25 → RESET-
         // du connecteur IDE (feuille 4, broche 1). IOA7 = 1 tient les unités en reset.
         if (machineType_ == MachineType::Falcon) ide.setResetLine((psg.portALines() & 0x80) != 0);
-        if (machineType_ == MachineType::Falcon) applyDspReset();
+        if (machineType_ == MachineType::Falcon) {
+            applyDspReset();
+            // [B] Schéma rév. A feuille 2 : IOA6 → XSPKON ; feuille 10 : XSPKON = 1 coupe le
+            // haut-parleur interne (cf. Crossbar::setSpeakerGate).
+            xbar.setSpeakerGate((a & 0x40) != 0);
+        }
         if (ports.hasSerial()) { ports.onPortA(a, sched.now(), mfp); cpu.updateIpl(); }
         if (!mfp.loopback()) return;        // connecteur non branché → lignes inertes
         // ⚠ Le port A du PSG est ACTIF BAS : bit=0 → ligne ASSERTÉE. Convention établie
@@ -409,6 +415,7 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     applyAudioPath();
 
     installSchedulerCallbacks();
+    wireCrossbar();
     powerOnDsp();                  // Falcon : DSP sous tension, tenu en reset par le PSG
     // Coroutine de runFrame (cf. parkedInInstruction) : sa pile (16 Mio réservés, engagés
     // à l'usage) est prise ici. NEOST_NO_FIBER=1 rend le comportement d'un seul tenant.
@@ -475,6 +482,29 @@ void Machine::onDspHreq(void* ctx, bool level) {
     auto* m = static_cast<Machine*>(ctx);
     m->mfp.setDspLine(level);
     m->cpu.updateIpl();
+}
+
+// ---------------------------------------------------------------------------
+//  Crossbar du Falcon : horloge, mémoire, lignes du MFP, DSP (lot C câblé par le socle).
+// ---------------------------------------------------------------------------
+void Machine::armCrossbar(int64_t next) {
+    if (!bus.crossbar || next == INT64_MAX) { sched.cancel(Scheduler::XBAR); return; }
+    sched.schedule(Scheduler::XBAR, next);
+}
+
+void Machine::wireCrossbar() {
+    // Unité de temps : celle du Scheduler (MCLK / 4 du quartz de la région), et non
+    // 32 MHz / 4 : [B] schéma rév. A feuilles 1 et 3, cf. kDspOscHz.
+    xbar.setUnitsPerSecond(neost::pacing::busHzExact());
+    xbar.setClock([this] { return sched.liveNow(); });
+    xbar.onNextEvent = [this](int64_t next) { armCrossbar(next); };
+    xbar.readByte = [this](uint32_t a) { return bus.dmaRead8(a); };
+    xbar.writeByte = [this](uint32_t a, uint8_t v) { bus.dmaWrite8(a, v); };
+    // [B] Service Guide C303062-001 § 2.3.3.2 : I7 « Sound System », TAI « Sound
+    // Interrupt » ; schéma rév. A feuille 2 : SNDINT → I7, SOUNDINT → TAI du MC68901.
+    xbar.onSndint = [this](bool level, int64_t) { mfp.setSndintLevel(level); cpu.updateIpl(); };
+    xbar.onSoundint = [this](bool level, int64_t) { mfp.timerA_setLineInput(level); cpu.updateIpl(); };
+    xbar.attachDsp(&dsp, [this](int64_t date) { if (bus.dsp) dsp.runUntil(dspCycleAt(date)); });
 }
 
 void Machine::installSchedulerCallbacks() {
@@ -588,6 +618,12 @@ void Machine::installSchedulerCallbacks() {
     // peut lever l'IRQ GPIP3 (canal 3 MFP) → IPL recalculé.
     sched.setCallback(Scheduler::BLITTER, [this] { blitter.onSlice(); cpu.updateIpl(); });
     sched.setCallback(Scheduler::DSP, [this] { syncDsp(); armDspSlice(); cpu.updateIpl(); });
+    sched.setCallback(Scheduler::XBAR, [this] {
+        if (!bus.crossbar) return;
+        xbar.runTo(sched.liveNow());
+        armCrossbar(xbar.nextEvent());
+        cpu.updateIpl();
+    });
     // RESTART compteur vidéo fin de trame (Video_RestartVideoCounter) : la fréquence
     // du registre sync est relue À CET INSTANT (live, comme Hatari relit $FF820A) —
     // le restart n'a lieu que si elle correspond à la ligne (50 Hz↔310, 60 Hz↔260).
@@ -1143,6 +1179,14 @@ void Machine::beginFrame_() {
 // fois quand frameEnd_ est atteint (ou à la fin d'un pas qui franchit la frontière).
 void Machine::finalizeFrame_() {
     if (sched.now() < frameEnd_) sched.syncTo(frameEnd_);
+    if (bus.crossbar) {
+        // Trame audio du Falcon : contiguë à la précédente, jusqu'à la fin de celle-ci.
+        xbar.runTo(sched.now());
+        falconAudio_.crossbar = &xbar;
+        falconAudio_.t0 = falconAudio_.t1 && falconAudio_.t1 < sched.now() ? falconAudio_.t1
+                                                                             : sched.now() - static_cast<int64_t>(lpf_) * cpl_;
+        falconAudio_.t1 = sched.now();
+    }
     const int h = shifter.rasterLines();          // lignes ACTIVES (≠ buffer overscan)
     while (renderLine_ < h) shifter.renderLine(renderLine_++);
     shifter.finishFrame();
@@ -1456,6 +1500,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
         // Sections du Falcon, dans cet ordre (lot K ; l'état Falcon est encore refusé
         // par saveState/loadState, ce bloc n'est donc pas atteint) : « falcon-dsp » ici ;
         // réservées à sa suite : « falcon-bus » (VIDEL, palette, $FF8006/07, GPIO, NVRAM),
+        // « crossbar », « falcon-ide », « falcon-scsi ». Les lignes GPIP3/5/7 du MFP sont
         // re-dérivées de ces puces au chargement (Mfp::setFalconWiring).
         mapAt("falcon-dsp", ar.saveSize());
         ar(dspEpoch_);

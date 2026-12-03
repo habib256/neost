@@ -3171,7 +3171,8 @@ int main(int argc, char** argv) {
         if (n <= 0) return;
         float* st = neost::mixEmulatedFrame(machine.psg, &machine.dmasnd,
                                             machineHasDmaSound(machine.bus.machine),
-                                            uint32_t(n), kDumpRate, fc, dumpBuf);
+                                            uint32_t(n), kDumpRate, fc, dumpBuf,
+                                            1.0f, 1.0f, machine.falconAudio());
         if (!st) return;
         for (int i = 0; i < 2 * n; ++i) {         // clamp → s16 (comme l'anneau GUI)
             float s = st[i];

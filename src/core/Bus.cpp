@@ -23,6 +23,7 @@
 #include "io/Ne2000.hpp"
 #include "io/Isp1160.hpp"
 #include "io/Dsp56001.hpp"
+#include "core/Crossbar.hpp"
 
 #include <algorithm>
 #include <cassert>
@@ -1693,9 +1694,21 @@ void Bus::wrFalconCfg(uint32_t a, uint8_t v) {
     falconBusControl_ = v;
     if (cpu) cpu->setBusSpeed(v & 1);
 }
-// [C] TOS 4.04 $E0003E initialise la direction GPIO du Crossbar.
-uint8_t Bus::rdFalconGpio(uint32_t a) { return falconGpio_[a - 0xFF8940]; }
-void Bus::wrFalconGpio(uint32_t a, uint8_t v) { falconGpio_[a - 0xFF8940] = v; }
+// Crossbar : matrice, DMA son, codec et GPIO ([C] TOS 4.04 $E0003E initialise la
+// direction GPIO). Les octets que la puce ne décode pas (Crossbar::decodes) retombent
+// sur la GLUE ; la carte des bus errors (buildIoFault) les a déjà filtrés.
+bool Bus::claimsCrossbar(uint32_t a) const {
+    return crossbar && machineHasCrossbar(machine) && Crossbar::decodes(a);
+}
+uint8_t Bus::rdCrossbar(uint32_t a) {
+    const uint8_t v = crossbar->read8(a);
+    if (cpu) cpu->updateIpl();
+    return v;
+}
+void Bus::wrCrossbar(uint32_t a, uint8_t v) {
+    crossbar->write8(a, v);
+    if (cpu) cpu->updateIpl();
+}
 uint8_t Bus::rdFalconNvram(uint32_t a) {
     // [B] Service Guide C303062-001 § 2.1.7 : « The first word is a write-only port used to
     // set the real-time clock chip address ». [F] Valeur relue : $FF, comme le TT de NeoST
@@ -1765,7 +1778,7 @@ const Bus::MmioSlot* Bus::mmioTable(std::size_t& count) {
         { 0xFF8282,            0xFF8291,                    FALCON, &Bus::claimsFalcon, &Bus::rdVidel,     &Bus::wrVidel,     "videl"      },
         { 0xFF82A2,            0xFF82AD,                    FALCON, &Bus::claimsFalcon, &Bus::rdVidel,     &Bus::wrVidel,     "videl"      },
         { 0xFF82C0,            0xFF82C3,                    FALCON, &Bus::claimsFalcon, &Bus::rdVidel,     &Bus::wrVidel,     "videl"      },
-        { 0xFF8940,            0xFF8943,                    FALCON, &Bus::claimsFalcon, &Bus::rdFalconGpio, &Bus::wrFalconGpio, "gpio"     },
+        { 0xFF8900,            0xFF8943,                    FALCON, &Bus::claimsCrossbar, &Bus::rdCrossbar, &Bus::wrCrossbar, "crossbar" },
         { 0xFF8961,            0xFF8963,                    FALCON, &Bus::claimsFalconNvram, &Bus::rdFalconNvram, &Bus::wrFalconNvram, "nvram" },
         { 0xFF9800,            0xFF9BFF,                    FALCON, &Bus::claimsFalcon, &Bus::rdVidelPalette, &Bus::wrVidelPalette, "videl-palette" },
         { 0xFFA200,            0xFFA207,                    FALCON, &Bus::claimsDsp,    &Bus::rdDsp,       &Bus::wrDsp,       "dsp"        },
@@ -1830,7 +1843,6 @@ void Bus::resetFalconIo(bool cold) {
     falconBusControl_ = uint8_t(0x20 | (cold ? 0 : (falconBusControl_ & 0x40)));
     falconVideo_.fill(0);
     falconStPalette_ = false;
-    falconGpio_.fill(0);
     falconPalette_.fill(0);
 }
 

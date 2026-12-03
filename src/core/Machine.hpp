@@ -34,6 +34,8 @@
 #include "io/Scc.hpp"
 #include "io/FalconIde.hpp"
 #include "io/Dsp56001.hpp"
+#include "core/Crossbar.hpp"
+#include "core/AudioMix.hpp"
 #include "io/Ne2000.hpp"
 #include "io/UltraSatan.hpp"
 #include "io/Isp1160.hpp"
@@ -161,6 +163,7 @@ public:
         }
         psg.reset(); dmasnd.reset(/*cold=*/false); mfp.reset();
         applyDspReset();           // Falcon : port A du PSG au repos → DSP tenu en reset
+        if (bus.crossbar) { xbar.reset(); xbar.setSpeakerGate(true); }   // XSPKON = IOA6 au repos
         shifter.reset();           // Video_Reset : scroll/linewidth/offset différé STE, glue
         fdc.reset(/*cold=*/false); // FDC_Reset : commande/DMA en vol annulés
         blitter.reset();           // Blitter_Reset : blit en vol annulé, BUSY retombe
@@ -202,6 +205,7 @@ public:
         }
         psg.reset(); dmasnd.reset(/*cold=*/true); mfp.reset();
         powerOnDsp();              // Falcon : RAM du DSP effacée, puis reset par le PSG
+        if (bus.crossbar) { xbar.reset(); xbar.setSpeakerGate(true); }
         shifter.reset();           // cf. reset() : couverture Hatari reset.c
         fdc.reset(/*cold=*/true);
         blitter.reset(/*cold=*/true); // miroir MMIO brut effacé à la mise sous tension
@@ -263,6 +267,9 @@ public:
         bus.falconIde   = machineHasFalconIde(machine) ? &ide : nullptr;
         ide.powerOn();
         bus.dsp         = machineHasDsp(machine) ? &dsp : nullptr;
+        bus.crossbar    = machineHasCrossbar(machine) ? &xbar : nullptr;
+        if (!bus.crossbar) sched.cancel(Scheduler::XBAR);
+        xbar.reset();
         powerOnDsp();
         if (machine == MachineType::Tt) scc.setTtClock([this] { return mfpTt.timerCOutputDivider(); });
         else scc.setTtClock({});
@@ -464,6 +471,12 @@ public:
     Dsp56001  dsp;
     // Amène le DSP à l'instant présent (horloge live). Sans effet hors Falcon.
     void syncDsp();
+    // Crossbar du Falcon : matrice son, DMA lecture/enregistrement, codec, liaison SSI du
+    // DSP (bus.crossbar posé sur Falcon seulement). Cf. core/Crossbar.hpp.
+    Crossbar  xbar;
+    // Fenêtre audio de la dernière trame finalisée, pour neost::mixEmulatedFrame : nul
+    // hors Falcon (le chemin YM + DMA STE reste celui des autres profils).
+    const neost::FalconAudio* falconAudio() const { return bus.crossbar ? &falconAudio_ : nullptr; }
     // Oscillateur du DSP. [B] Schéma Falcon030 rév. A (Atari Microsystems Dallas,
     // 28-06-1992, sha256 4b376495…) feuille 13, lu sur image : U37 « OSC » → net DSP_32M →
     // EXTAL (broche 74) de U38, distinct de l'horloge 32MHZ de la région (feuille 1 : Y3
@@ -648,6 +661,9 @@ private:
     void installSchedulerCallbacks();
     // --- DSP56001 (Falcon) ---------------------------------------------------------
     int64_t dspEpoch_ = 0;            // date Scheduler du cycle DSP 0 (mise sous tension)
+    neost::FalconAudio falconAudio_;  // [t0, t1) de la dernière trame (hors état)
+    void wireCrossbar();              // rappels du Crossbar (ctor)
+    void armCrossbar(int64_t next);   // Scheduler::XBAR sur l'échéance annoncée
     uint64_t dspCycleAt(int64_t t) const;
     void powerOnDsp();                // mise sous tension : RAM effacée, horloge ancrée
     void applyDspReset();             // RESET du DSP = /IOA4 du PSG

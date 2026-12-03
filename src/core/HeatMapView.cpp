@@ -1119,7 +1119,7 @@ const char* chipLongName(const char* tag) {
         {"rtc",        "Real-time clock"},
         {"falcon-cfg", "Falcon configuration and bus control"},
         {"videl",      "Videl video timing and mode"},
-        {"gpio",       "Crossbar GPIO"},
+        {"crossbar",   "Crossbar, DMA sound and codec (Falcon)"},
         {"nvram",      "NVRAM / clock (Falcon)"},
         {"videl-palette", "Videl palette (256 colours)"},
         {"dsp",        "DSP56001 host port"},
