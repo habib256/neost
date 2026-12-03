@@ -184,9 +184,10 @@ const int registers_mask[64] = {
 };
 
 // Mode d'exploitation relu sur MODB:MODA à la sortie de reset.
-// [B] SG § 2.3.11.1 (broches 121-122) : MODA/IRQA « tied high », MODB/IRQB « tied to
-// reset ». [B] DS, caractéristiques AC du reset, lignes 14-15 : « Mode Select Setup
-// Time » 100 ns min. avant la remontée de RESET, « Mode Select Hold Time » 0 ns. MODB
+// [B] SG § 2.3.11.1 (broches 123 et 121) : MODA/IRQA « tied high », MODB/IRQB « tied
+// to reset ». [B] DS p. 24 du PDF, « AC Electrical Characteristics - Reset, Stop, Mode
+// Select and Interrupt Timing », lignes 14-15 : « Mode Select Setup Time » 100 ns min.
+// avant la remontée de RESET, « Mode Select Hold Time » 0 ns. MODB
 // suit donc RESET et vaut 0 pendant toute la fenêtre d'échantillonnage : MB:MA = 01,
 // mode 1 « Special Bootstrap » (UM tableau 3-2, p. 3-9).
 // [D] Hatari dsp_core.c:604 @ a03cd7c3 pose OMR = $02 (mode 2) et simule le
