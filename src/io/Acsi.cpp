@@ -371,6 +371,31 @@ void Acsi::readBlocks(Dev& d, uint32_t lba, int count, uint8_t* out, bool& ok) {
             std::memcpy(out + std::size_t(it->first - lba) * d.blockSize, it->second.data(), d.blockSize);
 }
 
+bool Acsi::readSectors(int target, uint32_t lba, uint32_t count, uint8_t* out) {
+    if (target < 0 || target >= MAX_DEVS) return false;
+    Dev& d = devs_[target];
+    if (!d.fp || lba >= d.hdSize || count > d.hdSize - lba) return false;
+    bool ok = count == 0;
+    if (count) readBlocks(d, lba, int(count), out, ok);
+    return ok;
+}
+
+// Même chemin que la fin de writeToDisk : calque secteur par secteur, ou fichier hôte.
+bool Acsi::writeSectors(int target, uint32_t lba, uint32_t count, const uint8_t* src) {
+    if (target < 0 || target >= MAX_DEVS) return false;
+    Dev& d = devs_[target];
+    if (!d.fp || d.readOnly || lba >= d.hdSize || count > d.hdSize - lba) return false;
+    if (overlayMode_) {
+        for (uint32_t i = 0; i < count; ++i)
+            d.overlay[lba + i].assign(src + std::size_t(i) * d.blockSize,
+                                      src + std::size_t(i + 1) * d.blockSize);
+        return true;
+    }
+    if (fseeko(d.fp, (off_t)lba * d.blockSize, SEEK_SET) != 0) return false;
+    const std::size_t n = fwrite(src, d.blockSize, count, d.fp);
+    return fflush(d.fp) == 0 && n == count;
+}
+
 void Acsi::closeTarget(int target) {
     Dev& d = devs_[target];
     if (d.fp) fclose(d.fp);

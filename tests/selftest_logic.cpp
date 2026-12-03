@@ -105,6 +105,7 @@ int testRtcBank(); // registres de banque indépendants du calendrier
 int testFalconNvram();
 int testDsp56001(); // DSP56001 du Falcon, cœur nu (tests/dsp56001_logic.cpp)
 int testCrossbar(); // Crossbar du Falcon, hors machine (tests/crossbar_logic.cpp)
+int testFalconIde(); // port IDE du Falcon, unités ATA (tests/falcon_ide_logic.cpp)
 int testRtcTimer(); // retenue du diviseur pendant arrêt TIMER EN
 int testRtcLongElapsed(); // rattrapage calendaire sans limite de durée
 int testRtcElapsedDifferential(); // comparaison avec les pas unitaires
@@ -1225,6 +1226,8 @@ static void testTosImageLoad() {
             checkStr("Falcon : palette VIDEL", chip(0xFF9BFF), "videl-palette");
             checkStr("STE : pas de palette VIDEL", std::string(Machine(512u * 1024, CpuCore::Moira, MachineType::Ste).bus.mmioChipAt(0xFF9800) ? "x" : "-"), "-");
             // Port IDE : bus error sans contrôleur, routé avec.
+            FalconIdePort* const fitted = falcon.bus.falconIde;   // posé par Machine (lot D)
+            falcon.bus.falconIde = nullptr;
             checkBool("Falcon : $F00000 sans IDE faute", falcon.bus.busFault(0xF00000), true);
             struct ProbeIde final : FalconIdePort {
                 uint32_t last = 0;
@@ -1235,7 +1238,7 @@ static void testTosImageLoad() {
             checkBool("Falcon : $F0003F routé vers l'IDE", falcon.bus.busFault(0xF0003F), false);
             checkHex("Falcon : lecture IDE", falcon.bus.read8(0xF0001D), 0x5A);
             checkBool("Falcon : $F00040 hors IDE", falcon.bus.busFault(0xF00040), true);
-            falcon.bus.falconIde = nullptr;
+            falcon.bus.falconIde = fitted;
         }
         // Lot H : $FF8007 et $FF8006. [B] DevDoc 1992-10-01 Hardware.10 : 8 MHz au reset.
         falcon.bus.write8(0xFF8007, 0x61);               // TOS : 16 MHz, bus natif, démarrage à chaud
@@ -5934,6 +5937,7 @@ int main() {
     if (const int failures = testFalconNvram()) g_fail += failures; else ++g_ok;
     if (const int failures = testDsp56001()) g_fail += failures; else ++g_ok;
     if (const int failures = testCrossbar()) g_fail += failures; else ++g_ok;
+    if (const int failures = testFalconIde()) g_fail += failures; else ++g_ok;
     if (const int failures = testRtcTimer()) g_fail += failures; else ++g_ok;
     if (const int failures = testRtcLongElapsed()) g_fail += failures; else ++g_ok;
     if (const int failures = testRtcElapsedDifferential()) g_fail += failures; else ++g_ok;

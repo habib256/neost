@@ -295,6 +295,9 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
         // Fdc.cpp) — l'appeler à chaque écriture du port A est donc sûr, et c'est
         // exactement ce que fait Hatari.
         fdc.refreshDriveSide();
+        // [B] Schéma Falcon030 rév. A feuille 2 : IOA7 → IDERST → inverseur U25 → RESET-
+        // du connecteur IDE (feuille 4, broche 1). IOA7 = 1 tient les unités en reset.
+        if (machineType_ == MachineType::Falcon) ide.setResetLine((psg.portALines() & 0x80) != 0);
         if (machineType_ == MachineType::Falcon) applyDspReset();
         if (ports.hasSerial()) { ports.onPortA(a, sched.now(), mfp); cpu.updateIpl(); }
         if (!mfp.loopback()) return;        // connecteur non branché → lignes inertes
@@ -317,6 +320,11 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     mfpTt.setClock(neost::pacing::cpuHzInt(), 0);
     bus.ttRtc().connect(rtc, sched, mfpTt);
     if (machine == MachineType::Tt) bus.ttRtc().powerOn();
+    // Port IDE du Falcon : INTRQ → I5 du MFP (ET câblé avec le FDC), largeur de l'accès
+    // CPU pour recomposer les cycles 16 bits, échéances sur Scheduler::IDE.
+    ide.connect(&sched, [this](bool line) { mfp.setIdeLine(line); cpu.updateIpl(); },
+                [this] { return bus.ioAccessWidth(); });
+    bus.falconIde = machineHasFalconIde(machine) ? &ide : nullptr;
 
     // A42 — L'ÉLECTION DE L'IRQ MFP EST SUSPENDUE PENDANT UN LOT DE DISPATCH, puis
     // tranchée UNE FOIS à la fin, avant que l'IPL ne soit relu. C'est l'ordre d'Hatari :
@@ -514,6 +522,7 @@ void Machine::installSchedulerCallbacks() {
         if (mfpTt.timerBEventCount() && tbiLevelAt(now) == high) mfpTt.hblankAt(now);
     });
     sched.setCallback(Scheduler::TT_RTC, [this] { bus.ttRtc().onEvent(); cpu.updateIpl(); });
+    sched.setCallback(Scheduler::IDE,    [this] { ide.onEvent(); cpu.updateIpl(); });
     sched.setCallback(Scheduler::TBI_EDGE, [this] { onTbiEdge(); });
     sched.setCallback(Scheduler::HBL,     [this] { onHbl(); });
     sched.setCallback(Scheduler::VBL,     [this] { onVbl(); });

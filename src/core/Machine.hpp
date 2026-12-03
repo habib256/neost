@@ -32,6 +32,7 @@
 #include "io/MidiAcia.hpp"
 #include "io/GemdosHd.hpp"
 #include "io/Scc.hpp"
+#include "io/FalconIde.hpp"
 #include "io/Dsp56001.hpp"
 #include "io/Ne2000.hpp"
 #include "io/UltraSatan.hpp"
@@ -165,6 +166,8 @@ public:
         blitter.reset();           // Blitter_Reset : blit en vol annulé, BUSY retombe
         ikbd.resetHw();            // IKBD_Reset (chaud) : SCI + modes aux défauts, $F1 différé
         bus.megaSteReset(); cpu.setMegaSteSpeed(false); bus.fpu.reset(); bus.scu.reset(/*cold=*/false, machineType_ == MachineType::Tt);
+        // Port A du PSG au repos ($FF) : IOA7 haut, RESET- des unités IDE tenue.
+        if (machineType_ == MachineType::Falcon) ide.setResetLine(true);
         gemdos.reset();    // ferme les fichiers HD GEMDOS ouverts (no-op si inactif)
         scc.reset();       // SCC série (Mega STE) au repos
         midi.warmReset();  // ACIA MIDI : pas de broche de reset ([B] MC6850 p. 1), cf. MidiAcia::warmReset
@@ -204,6 +207,7 @@ public:
         blitter.reset(/*cold=*/true); // miroir MMIO brut effacé à la mise sous tension
         ikbd.resetHw();
         bus.megaSteReset(); cpu.setMegaSteSpeed(false); bus.fpu.reset(); bus.scu.reset(/*cold=*/true, machineType_ == MachineType::Tt);
+        ide.powerOn();     // unités IDE : valeurs d'usine, RESET- tenue par le PSG au repos
         gemdos.reset();    // ferme les fichiers HD GEMDOS ouverts (no-op si inactif)
         scc.reset();       // SCC série (Mega STE) au repos
         midi.reset();      // ACIA MIDI ([D] reset.c:111 @ f0736b24 ACIA_Reset + :124 Midi_Reset)
@@ -256,6 +260,8 @@ public:
         mfp.setHasBlitter(machineHasBlitter(machine));   // GPIP3 : pull-up R4 sans blitter
         mfp.setFalconWiring(machine == MachineType::Falcon);
         bus.scc         = machineHasScc(machine) ? &scc : nullptr;
+        bus.falconIde   = machineHasFalconIde(machine) ? &ide : nullptr;
+        ide.powerOn();
         bus.dsp         = machineHasDsp(machine) ? &dsp : nullptr;
         powerOnDsp();
         if (machine == MachineType::Tt) scc.setTtClock([this] { return mfpTt.timerCOutputDivider(); });
@@ -485,6 +491,9 @@ public:
     // (Leader Board, B.A.T. II, Music Master, Pro Sound Designer, Multiface…) — OFF par
     // défaut, un par port, coexistants. Cf. io/PortDevices.hpp.
     PortDevices ports;
+    // Port IDE du Falcon030 ($F00000-$F0003F) : deux unités ATA sur images brutes,
+    // bus.falconIde posé sur Falcon seulement ; RESET- = IOA7 du PSG. Cf. io/FalconIde.hpp.
+    FalconIde ide;
     Scheduler sched;
 
     // Active la NE2000/EtherNEC. Refuse si une cartouche est montée (conflit de

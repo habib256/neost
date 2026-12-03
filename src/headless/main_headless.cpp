@@ -201,6 +201,9 @@ void usage() {
 #endif
         "  --scsi [N:]IMG    TT SCSI raw disk image on target N (0-6, default 0;\n"
         "                    ID 7 is the TT itself). Repeat for several targets\n"
+        "  --ide IMG         Falcon IDE master: raw ATA image, bytes in drive order (a\n"
+        "                    disk written by a Falcon is byte-swapped seen from a PC)\n"
+        "  --ide2 IMG        Falcon IDE slave (same format)\n"
         "  --acsi IMG        ACSI hard disk image (target 0): TOS reads the partition\n"
         "                    table and mounts C:/D:… (alias --hd; port of hdc.c)\n"
         "  --modem-port P    TT: port of the Hayes modem, st (MFP-ST USART, default)\n"
@@ -1636,6 +1639,7 @@ int main(int argc, char** argv) {
     std::array<std::string, 7> scsiMore;         // --scsi N:IMG, cibles 1 à 6 (scsiN= du cfg)
     std::array<std::string, 7> configuredScsiMore;
     std::string acsiImg;                         // --acsi IMG : image disque dur ACSI (cible 0)
+    std::array<std::string, 2> ideImg;           // --ide / --ide2 IMG : unités IDE du Falcon
     bool        modemFlag      = false;          // --modem : modem Hayes sur l'USART
     bool        ethernecFlag   = false;          // --ethernec : NE2000 port cartouche
     bool        netusbeeFlag   = false;          // --netusbee : NE2000 + ISP1160 port cartouche
@@ -1898,6 +1902,8 @@ int main(int argc, char** argv) {
             }
         }
         else if (!std::strcmp(a, "--acsi") || !std::strcmp(a, "--hd")) acsiImg = next(a);
+        else if (!std::strcmp(a, "--ide"))  ideImg[0] = next(a);
+        else if (!std::strcmp(a, "--ide2")) ideImg[1] = next(a);
         else if (!std::strcmp(a, "--modem"))           modemFlag = true;
         else if (!std::strcmp(a, "--ethernec"))        ethernecFlag = true;
         else if (!std::strcmp(a, "--netusbee"))        netusbeeFlag = true;
@@ -2784,6 +2790,19 @@ int main(int argc, char** argv) {
     if (scsiMounted)
         std::fprintf(stderr, "[headless] TT SCSI: %d partition(s) detected\n",
                      machine.bus.ttScsi.partitionCount());
+    // Unités IDE du Falcon (--ide maître, --ide2 esclave) : images brutes dans l'ordre des
+    // octets du disque (cf. io/FalconIde.hpp). Même règle que --disk si l'image manque.
+    for (int unit = 0; unit < FalconIde::kUnits; ++unit) {
+        if (ideImg[unit].empty()) continue;
+        const char* opt = unit ? "--ide2" : "--ide";
+        if (machine.bus.machine != MachineType::Falcon) {
+            std::fprintf(stderr, "[headless] %s requires --machine falcon\n", opt);
+            outFail = true;
+        } else if (!machine.ide.mount(unit, ideImg[unit])) {
+            std::fprintf(stderr, "[headless] %s: cannot mount %s\n", opt, ideImg[unit].c_str());
+            outFail = true;
+        }
+    }
     // Disque dur ACSI (--acsi/--hd) : le TOS détecte le périphérique, lit la table de
     // partitions et monte les partitions FAT (C:, D:…). Indépendant du GEMDOS HD.
     // Image introuvable : même règle que --disk — le run échoue au lieu de démarrer

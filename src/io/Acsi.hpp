@@ -175,6 +175,19 @@ public:
     // d'une nouvelle sélection ACSI pendant la phase DMA différée.
     void     writeToDisk(const uint8_t* src, int len);
 
+    // --- Accès secteur direct (contrôleur IDE du Falcon, cf. io/FalconIde.hpp) ----
+    // Sans paquet de commande ni sense : seule la couche image sert (fichier, base reprise,
+    // calque d'écriture). Faux si la cible n'a pas d'image, si [lba, lba+count) déborde,
+    // si l'image est en lecture seule (écriture) ou si l'hôte refuse l'accès.
+    uint32_t sectorCount(int target) const {
+        return (target >= 0 && target < MAX_DEVS && devs_[target].fp) ? devs_[target].hdSize : 0;
+    }
+    bool readOnlyImage(int target) const {
+        return target >= 0 && target < MAX_DEVS && devs_[target].fp && devs_[target].readOnly;
+    }
+    bool readSectors(int target, uint32_t lba, uint32_t count, uint8_t* out);
+    bool writeSectors(int target, uint32_t lba, uint32_t count, const uint8_t* src);
+
     // Sérialisation save-state (SYMÉTRIQUE). On sérialise UNIQUEMENT l'état mutable
     // de traitement de commande : la CONFIG des cibles (fp/enabled/hdSize/path…) est
     // re-établie par `mountAcsi` AVANT un load (« même config machine requise », VÉRIFIÉE
