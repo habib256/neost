@@ -1994,6 +1994,27 @@ def case_input_generic_analog(module, work):
     return "RETRO_DEVICE_ANALOG reads as the default joypad"
 
 
+def case_cheats_unload(module, work):
+    """Les triches d'un contenu ne survivent ni à son déchargement ni à retro_deinit."""
+    c, media = core(module, work)
+    assert c.load(media / "diskA.st")
+    c.run(5)
+    _cheat(c, 0, True, "07F000:DEADBEEF")
+    c.run(2)
+    assert _be32(c.ram(), 0x7F000) == 0xDEADBEEF
+    c.lib.retro_unload_game()
+    assert c.load(media / "PDATS295.msa")
+    c.run(5)
+    assert _be32(c.ram(), 0x7F000) != 0xDEADBEEF, "cheat of the previous game applied"
+    _cheat(c, 0, True, "07F000:DEADBEEF")
+    c.close()
+    c.lib.retro_init()
+    assert c.load(media / "PDATS295.msa")
+    c.run(5)
+    assert _be32(c.ram(), 0x7F000) != 0xDEADBEEF, "cheat survived retro_deinit"
+    return "cheats dropped at unload and deinit"
+
+
 CASES = {n[5:]: f for n, f in sorted(globals().items()) if n.startswith("case_")}
 
 

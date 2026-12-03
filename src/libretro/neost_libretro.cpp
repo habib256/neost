@@ -2195,7 +2195,7 @@ RETRO_API void retro_init(void) {
             if (g_s.playlist.size() > 1)
                 i.media += " (" + std::to_string(std::min<std::size_t>(g_s.diskIndex + 1, g_s.playlist.size())) + "/" +
                            std::to_string(g_s.playlist.size()) + ")";
-            if (!g_s.driveBLabel.empty()) i.media += " · B: " + g_s.driveBLabel;
+            if (!g_s.driveBLabel.empty() && g_s.machine->fdc.inserted(1)) i.media += " · B: " + g_s.driveBLabel;
         } else if (!g_s.content.empty()) i.media = fs::path(g_s.content).filename().string();
         return i;
     };
@@ -2280,6 +2280,7 @@ RETRO_API bool retro_load_game(const retro_game_info* game) {
     uint64_t quirks = RETRO_SERIALIZATION_QUIRK_CORE_VARIABLE_SIZE;
     g_env(RETRO_ENVIRONMENT_SET_SERIALIZATION_QUIRKS, &quirks);
     g_s.stateBound = 0;
+    g_cheats.reset();
     return loadContentOrDrop(game ? game->path : nullptr);
 }
 
@@ -2297,6 +2298,7 @@ RETRO_API void retro_unload_game(void) {
     g_s.restarts = 0;
     g_s.playlist.clear();
     g_s.loaded = false;
+    g_cheats.reset();   // les triches d'un jeu n'écrivent pas dans le suivant
 }
 
 RETRO_API unsigned retro_get_region(void) {
