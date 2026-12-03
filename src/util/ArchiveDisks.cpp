@@ -59,6 +59,9 @@ bool writeIfAbsent(const fs::path& path, const std::vector<uint8_t>& data) {
 
 }  // namespace
 
+// Borne de Fdc::loadImage (kMaxImage) : les plus grosses STX font environ 3 Mo.
+static constexpr uint64_t kMaxFloppyBytes = 8u << 20;
+
 bool isMacMetadata(const fs::path& rel) {
     return rel.filename().string().rfind("._", 0) == 0 ||
            std::find(rel.begin(), rel.end(), "__MACOSX") != rel.end();
@@ -126,6 +129,7 @@ bool unpackFloppies(const std::string& archive, const std::string& cacheRoot,
         if (m.directory) continue;
         const std::string rel = safeMemberPath(m.name);
         if (rel.empty() || isMacMetadata(rel) || !romprobe::isFloppyImageName(rel)) continue;
+        if (m.size > kMaxFloppyBytes) continue;          // Fdc::loadImage ne le monterait pas
         found.push_back({lowerOf(rel), rel, i});
     }
     if (found.empty()) return fail("no floppy image in the archive");

@@ -16,6 +16,7 @@
 #include <mutex>
 
 #include "util/Crc32.hpp"
+#include "util/RomProbe.hpp"
 
 // Décodeur 7z du SDK LZMA (C, domaine public), compilé dans neost_core.
 #include "7z.h"
@@ -253,7 +254,19 @@ bool Reader::open(const std::vector<uint8_t>& d, std::string* err) {
     sz_.reset();
     if (isZip(d)) {
         if (!listZip(d, zip_, err)) return false;
-        for (const auto& z : zip_) members_.push_back({z.name, z.size, z.directory()});
+        // Les DISQUETTES, que les frontaux extraient toutes : leurs membres peuvent partager
+        // un même flux compressé, et 33 Ko de zip en rendaient 402 Mo. Le reste (documents,
+        // image de disque dur) n'est pas extrait avec elles et ne compte pas.
+        uint64_t floppies = 0;
+        for (const auto& z : zip_) {
+            if (!z.directory() && romprobe::isFloppyImageName(z.name)) floppies += z.size;
+            members_.push_back({z.name, z.size, z.directory()});
+        }
+        if (floppies > kMaxUnpacked) {
+            members_.clear();
+            zip_.clear();
+            return fail(err, "too many floppy images in the zip archive");
+        }
         return true;
     }
     if (!is7z(d)) return fail(err, "not a zip or 7z archive");
