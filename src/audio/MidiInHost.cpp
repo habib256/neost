@@ -148,7 +148,13 @@ void MidiInHost::pushForTest(int slot, const uint8_t* data, std::size_t n, int f
 std::vector<neost::midi::OpenEndpoint> MidiInHost::openEndpoints() const {
     std::vector<neost::midi::OpenEndpoint> out;
     out.reserve(devices_.size());
-    for (const auto& d : devices_) out.push_back({d->name, d->uid, d->configIndex});
+    for (const auto& d : devices_) {
+#if defined(NEOST_MIDI_WINMM)
+        out.push_back({d->name, d->uid, d->configIndex});   // HMIDIIN : rien à comparer à l'énumération
+#else
+        out.push_back({d->name, d->uid, d->configIndex, d->src});
+#endif
+    }
     return out;
 }
 
@@ -198,7 +204,7 @@ std::vector<neost::midi::Endpoint> MidiInHost::sources() {
         // « NeoST MIDI OUT » est NOTRE propre source virtuelle : la proposer en entrée
         // offrirait un bouclage OUT→IN déguisé, avec le larsen que la fiche de bouclage
         // débranchée par défaut cherche précisément à éviter.
-        if (!nm.empty() && nm.rfind("NeoST", 0) != 0) out.push_back({std::move(nm), uniqueId(e)});
+        if (!nm.empty() && nm.rfind("NeoST", 0) != 0) out.push_back({std::move(nm), uniqueId(e), std::uintptr_t(e)});
     }
 #elif defined(NEOST_MIDI_WINMM)
     for (const auto& d : neost::midi::winmm::inputs()) out.push_back(d.ep);

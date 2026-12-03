@@ -71,6 +71,7 @@ inline std::vector<Port> enumerate(snd_seq_t* seq, unsigned caps) {
             Port p;
             p.client = cid;
             p.port   = snd_seq_port_info_get_port(pi);
+            p.ep.handle = (std::uintptr_t(p.client) << 8 | std::uintptr_t(p.port)) + 1;   // = OpenDest::ep
             p.ep.name = clientName + ": " + snd_seq_port_info_get_name(pi);
             if (card >= 0) p.ep.uid = alsaUid(longnames[card], p.port);
             out.push_back(std::move(p));

@@ -153,6 +153,15 @@ int testHostFrontend() {
         const std::vector<Endpoint> twins = {{"Pad", ""}, {"Pad", ""}};
         const auto k = keepOpen({0, 1}, twins, {{"Pad", "", 1}, {"Pad", "", 0}});
         eq("reconnect: twins keep their own line", k[0] == 1 && k[1] == 0, 1);
+        // Synthé logiciel relancé entre deux relevés : même nom, même identifiant, mais
+        // l'ancienne référence ne mène plus nulle part (vu avec un point virtuel CoreMIDI).
+        const std::vector<Endpoint> anew = {{"Synth", "1", 20}, {"Busy", "2", 30}};
+        const std::vector<OpenEndpoint> stale = {{"Synth", "1", 0, 10}, {"Busy", "2", 1, 30}};
+        eq("reconnect: a new handle behind the same id", needsReconnect(want, anew, stale), 1);
+        const auto r = keepOpen(matchEndpoints(want, anew), anew, stale);
+        eq("reconnect: the stale one reopens, the other is kept", r[0] == -1 && r[1] == 1, 1);
+        eq("reconnect: unknown handles (winmm) compare as before",
+           needsReconnect(want, have, {{"Synth", "1", 0, 10}, {"Busy", "2", 1}}), 0);
     }
 
     // ── Menu de la borne : ce qui est tenu avant l'ouverture n'est pas un appui ─
