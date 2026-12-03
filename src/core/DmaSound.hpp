@@ -18,6 +18,8 @@
 #include <functional>
 #include <vector>
 
+#include "core/Pacing.hpp"
+#include "core/Scheduler.hpp"
 #include "core/StateArchive.hpp"
 
 class Bus;
@@ -195,6 +197,15 @@ public:
         ar(tx1_); ar(tx2_); ar(ty1_); ar(ty2_);
         ar(bx1R_); ar(bx2R_); ar(by1R_); ar(by2R_);
         ar(tx1R_); ar(tx2R_); ar(ty1R_); ar(ty2R_);
+        // Dates forgées : updateDac tirait elapsed × cadence échantillons d'un coup (gel de plusieurs
+        // minutes) ou débordait en signé. DAC au repos, la date n'est plus tenue : elle peut être
+        // ancienne. Même marge de 2^32 cycles que Scheduler::serialize.
+        ar.check(dacRem_ >= 0 && dacRem_ < neost::pacing::cpuHzInt(), "DmaSound::dacRem_ hors bornes");
+        const int64_t now = sched_ ? sched_->now() : 0;
+        ar.check(dacLast_ >= 0 && dacLast_ <= (1LL << 61)
+                 && (!sched_ || dacLast_ <= now + (1LL << 32))
+                 && (!sched_ || !(playing_ || fifoNb_) || dacLast_ >= now - (1LL << 32)),
+                 "DmaSound::dacLast_ hors bornes");
     }
 
 private:

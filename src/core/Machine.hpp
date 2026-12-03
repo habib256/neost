@@ -254,18 +254,32 @@ public:
         // 0xFF sinon) — sans cette mise à jour, une bascule STE↔MegaSTE à chaud
         // exposait les DIP de l'ancienne machine (cf. ctor).
         bus.stePads.setMegaSte(machine == MachineType::MegaSte);
-        psg.setOutputScale(machineIsSte(machine) ? 0.5f : 1.0f);   // ½ ampli YM sur STE (cf. ctor)
-        psg.setStfLowPass(!machineIsSte(machine));                 // LPF_STF sur ST/Mega ST, PWM sur STE
-        // HPF sous-sonique : suit la machine comme au ctor — oublié, une bascule
-        // STE→ST à chaud laissait le YM SANS recentrage DC (hpfBypass_ resté vrai),
-        // et ST→STE filtrait le YM DEUX fois (chaîne YM + HPF du mix).
-        psg.setHpfBypass(machineIsSte(machine));
+        applyAudioPath();                  // suit le modèle : bascule STE↔ST à chaud comprise
         // Reconfigure = boot à FROID (la RAM est effacée) : le LMC1992/Microwire repart
         // aux défauts — le reset() chaud que l'appelant enchaîne les PRÉSERVE, et sans
         // ça l'état microwire d'une session STE (mixing/tonalité) colorait la suivante.
         dmasnd.reset(/*cold=*/true);
         blitter.reset(/*cold=*/true);
         wireDmaFetchWindow();              // suit le modèle, comme bus.machine
+    }
+    // Chaîne du YM2149, d'après le mélangeur de la machine. STE, Mega STE et TT envoient le PSG dans
+    // la puce de volume et de tonalité (LMC1992) avec le son DMA : YM à DEMI-amplitude (marge pour le
+    // DMA, rendue par le ×2 des gains LMC, cf. DmaSound.cpp kLmcMakeup), sans passe-haut propre (c'est
+    // le MÉLANGE qui est filtré, DmaSound::applyHpfStereo ; [D] dmaSnd.c:699,706 @ f0736b24) et avec le
+    // PWM au lieu du C10. ST et Mega ST : pleine amplitude, passe-bas C10 (LPF_STF) et passe-haut dans
+    // la chaîne ([D] sound.c:1744 @ f0736b24, Sound_Update_Filters). Le choix doit être celui de
+    // neost::mixEmulatedFrame (machineHasDmaSound) : séparés, le TT sortait le YM 6 dB trop fort.
+    // [B] Atari TT030 Hardware Reference Manual (sha256 93c17bee) § III.9.1 : « The three sound channel
+    //     outputs are mixed together and sent to the volume and tone control chip » ; § III.9.2 : « The
+    //     DMA sound subsystem is the same as the one in the STE ».
+    // [D] Hatari sound.c:1728-1739 @ 36a8acf0 : « If Ste or TT emulation, DmaSnd does mixing and filtering ».
+    // [F] Rapport YM/DMA et filtre du PSG propres au TT : pris du STE. Tranché par : les résistances du
+    //     PSG et du DAC au schéma TT030/32 C301762-001, ou un relevé des deux niveaux aux prises RCA.
+    void applyAudioPath() {
+        const bool lmc = machineHasDmaSound(machineType_);
+        psg.setOutputScale(lmc ? 0.5f : 1.0f);
+        psg.setStfLowPass(!lmc);
+        psg.setHpfBypass(lmc);
     }
     // Fenêtre de rechargement de la FIFO son DMA hors DE : netlist du STE seul. Posée au
     // ctor ET à reconfigure — sinon une bascule ST→STE par la config gardait le modèle

@@ -115,6 +115,12 @@ vecteur parasite `$60` qu'Hatari laisse en TODO.
 
 ### Écarts voulus — ne pas réaligner
 
+- **Compteur gardé en quittant le mode délai** · voulu [B] · basse · 2026-12-03 — passer un Timer A ou B
+  en marche du mode délai au comptage d'événements ou au mode pulse, ou l'inverse, garde le compteur
+  vivant (`Mfp::writeTimerCtrl` ; [B] MC68901 § 5.1.1 p. 5-1, § 5.2.1 p. 5-5 : seules l'expiration et
+  l'écriture de TxDR timer arrêté rechargent). Hatari ne le fige qu'à l'arrêt
+  (`MFP_TimerACtrl_WriteByte`, `mfp.c @ 36a8acf0`) : le compteur y revient à sa valeur de départ. Le
+  prescaler changé en marche, délai à délai, reste à part (TODO § 3.2). Test : `mfp_mode_change_logic.cpp`.
 - **TAI gardée par le /RESET** · voulu [B] · basse · 2026-11-27 — Hatari remet `TAI = 0` dans
   `MFP_Reset` (`mfp.c:565 @ 36a8acf0`). TAI est une broche ([B] MC68901 § 5.1.3 p. 5-4) : sur STE, la
   ligne XSINT du son DMA, qui joue à travers le /RESET. NeoST la garde (`Mfp::resetChip`) et ne la
@@ -1507,6 +1513,10 @@ devient interne à l'instruction).
 
 ### Écarts voulus — ne pas réaligner
 
+- **L'instruction RESET coupe un blit** · voulu [B] · basse · 2026-12-03 — la broche /RESET efface BUSY et
+  HOG (netlists 4051/ST-4082) : `Bus::peripheralReset` appelle `Blitter::reset(false)`, comptes et adresses
+  gardés. Hatari `customreset` (`hatari-glue.c:49-77 @ 36a8acf0`) laisse le blit continuer d'écrire la RAM.
+  Test : `blitter_reset_instruction_logic.cpp`.
 - **Registres d'après la netlist 4051/4082** · voulu [B] · 2026-10-22 — registre mot chargé
   sur écriture mot seule (strobe WW = UDS & LDS), chaque mot indépendamment (adresses : deux
   mots) ; lecture octet du registre VIVANT (`Blitter::read8`, `Blitter.cpp:179` ;
@@ -1654,6 +1664,10 @@ des adresses impaires. Référence matérielle : Zilog UM0109 (UM010902-0609) ; 
 
 ### Écarts voulus — ne pas réaligner
 
+- **TxIP sur le vidage du tampon** · voulu [B] · basse · 2026-12-03 — [B] UM0109 p. 49-50 (NMOS/CMOS) : TxIP
+  naît quand le tampon d'émission se vide, TxIE validé. Hatari `SCC_Update_RR3` (`scc.c @ 36a8acf0`) le
+  recalcule comme un niveau : valider TxIE longtemps après une émission scrutée lève une IRQ.
+  Test : `scc_tx_ip_edge_logic.cpp`.
 - **Caractère nul de fin de BREAK** · voulu [B] · basse · 2026-11-12 — à la fin d'un BREAK bouclé, un
   caractère nul entre dans la FIFO ([B] Zilog UM0109 p. 58 et 98) ; absent chez Hatari.
 

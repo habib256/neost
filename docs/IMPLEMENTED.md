@@ -433,7 +433,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   Display-Enable de la **résolution** (mono → 71 Hz, 501×224) et de **`$FF820A` bit1**
   (basse/moyenne → 50 Hz 313×512 ou 60 Hz 263×508), **verrouillée à `beginFrame`** (avec
   la fréquence). `Machine::runFrame` en découle (frameEnd, VBL, HBL = `cpl-4`, Timer B,
-  rendu, durée VBL IKBD `lignes×cycles/8` = 20032/16700/14028 µs). Le **mono décode ses
+  rendu, durée VBL IKBD `lignes×cycles/cpuHz` = 19979/16656/13991 µs au quartz PAL). Le **mono décode ses
   400 lignes** par créneaux datés (fin du hack « lignes restantes »), et le compteur
   `$FF8205/07/09` suit la fréquence verrouillée (512/56 n'étaient plus figés → correct en
   60 Hz). Validé : **50 Hz byte-identique** (EmuTOS fr + TOS 1.02, 2 cœurs ; IRQ inchangé) ;

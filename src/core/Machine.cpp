@@ -373,16 +373,7 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     dmasnd.setScheduler(&sched);   // le son DMA date sa consommation DAC (FIFO → Timer A)
     dmasnd.setMfp(&mfp);
     wireDmaFetchWindow();
-    // STE/Mega STE : le YM2149 est mixé à DEMI-amplitude (marge pour le son DMA, évite la
-    // saturation) ; ST/Mega ST : pleine amplitude. Cf. YM2149::setOutputScale.
-    psg.setOutputScale(machineIsSte(machineType_) ? 0.5f : 1.0f);
-    // Filtre de sortie YM (cf. Hatari Sound_Update_Filters) : ST/Mega ST utilisent le
-    // passe-bas analogique (C10, LPF_STF) ; STE/Mega STE le PWM (front montant passe-tout).
-    psg.setStfLowPass(!machineIsSte(machineType_));
-    // HPF sous-sonique : sur ST il est DANS la chaîne YM ([D] sound.c:1744 @ f0736b24) ; sur STE le YM
-    // entre BRUT dans le mix et c'est le MÉLANGE YM+DMA qui est filtré par la chaîne
-    // LMC ([D] dmaSnd.c:699,706 @ f0736b24 → DmaSound::applyHpfStereo, appelé par le rendu audio).
-    psg.setHpfBypass(machineIsSte(machineType_));
+    applyAudioPath();
 
     installSchedulerCallbacks();
     // Coroutine de runFrame (cf. parkedInInstruction) : sa pile (16 Mio réservés, engagés
@@ -842,12 +833,13 @@ void Machine::onVbl() {
                         static_cast<long long>(sched.now() - evt), static_cast<long long>(sched.now()));
     }
     cpu.raiseVbl();   // interruption trame (niveau 4) — une fois par trame
-    // Tic VBL de l'IKBD (horloge interne $1B/$1C et garde initiale). La durée
-    // d'une trame en µs se déduit de la géométrie COURANTE : (lignes × cycles/ligne)
-    // à 8 MHz (horloge bus du Shifter, indépendante du 8/16 MHz CPU MegaSTE).
-    // ≈ 20032 µs (50 Hz) / 16700 µs (60 Hz) / 14028 µs (71 Hz mono).
-    const int64_t kVblMicro = static_cast<int64_t>(lpf_) * cpl_ / 8;
-    ikbd.onVbl(kVblMicro);
+    // Tic VBL de l'IKBD (horloge interne $1B/$1C et garde initiale). La durée d'une trame en µs
+    // se déduit de la géométrie COURANTE (lignes × cycles/ligne) et du quartz en service : l'IKBD a
+    // le sien, sa seconde est une seconde réelle, comme ses autres délais (Ikbd.cpp). Diviser par
+    // 8 MHz la raccourcissait de 0,27 % au quartz PAL (l'horloge avançait de 3 min 50 s par jour).
+    // 19979 µs (50 Hz) / 16656 µs (60 Hz) / 13991 µs (71 Hz mono) à 8 021 248 Hz, au plus proche.
+    const int64_t hz = neost::pacing::cpuHzInt();
+    ikbd.onVbl((static_cast<int64_t>(lpf_) * cpl_ * 1000000 + hz / 2) / hz);
     ports.onVbl(mfp);   // relâche le bouton Multiface/URC enfoncé pendant la trame
 }
 
@@ -1378,6 +1370,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
         const int64_t rem = sched.rawCyclesUntil(Scheduler::TIMER_B);
         tbScheduledAt_ = (rem == INT64_MIN) ? 0 : sched.liveNow() + rem;
         bus.refreshUds();   // la clé noire a pu (dé)verrouiller son choix
+        applyAudioPath();   // propriété du modèle : un état TT d'avant le 2026-12-03 portait celle du ST
         portsApply(/*fromLoad=*/true);   // re-câble hooks/DAC SANS toucher aux lignes GPIP restaurées
     }
     // Toujours EN DERNIER : réouvertures préparées sans toucher aux handles
