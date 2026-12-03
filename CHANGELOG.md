@@ -42,6 +42,10 @@ Branche `libretro-best`, six lots ; banc `tools/run_libretro.py` à 68 cas.
   sourcés par le manuel de service 520ST/1040ST et par le schéma Atari C070231 (quartz PAL
   de 32,084988 et 4,433618 MHz, 283 périodes de sous-porteuse par ligne). Les paquets macOS sortent du build
   PGO+LTO (`release.yml`, job `libretro`).
+- **Mesure face à hatariB 1.1** (même Mac, réglages par défaut de hatariB) : reprise d'état
+  0,26 ms contre 5,85, trame affichée avec une trame d'anticipation 2,56 ms contre 7,99 au
+  bureau ; hatariB émule en revanche une trame nue plus vite (0,76 ms contre 1,00 au
+  bureau, 1,11 contre 2,01 sous un programme). Tableau → `docs/LIBRETRO.md`.
 - Non vérifié : un vrai RetroArch, un pilote GLES, Android. Détail et limites →
   `docs/LIBRETRO.md` ; restes → `TODO.md` § 7.
 

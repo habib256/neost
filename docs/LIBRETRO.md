@@ -304,7 +304,7 @@ hatariB les annonce déjà. Les arguments tiennent si chacun porte sa preuve :
 | **IPF sans bibliothèque à fournir** | Décodeur libre dans le cœur (`src/io/IpfImage.*`, adapté de MAME, BSD-3) : rien à déposer dans le dossier système, Android compris | **Un seul titre IPF validé** (*Hammerfist*) — « Campagne IPF » ; pas de DPLL pendant l'émulation (`docs/IMPLEMENTED.md`, « Images IPF ») |
 | **Netplay fiable sur IPF** | Les bits faibles tirent d'un générateur xorshift **sérialisé** (`Fdc::rng_`) : deux pairs relisent les mêmes octets ; les **écritures** sur IPF et STX voyagent dans l'état (v2, 2026-11-25) | — |
 | **Déterminisme démontré** | Contrat écrit (`docs/OPENDST.md` § 1), horloges hôte figées (`freezeHostClocks`), `--state-hash-every` et `tools/run_determinism.py` au palier `fast`, reprise d'état comprise | Le déclarer au frontend : `savestate_features = "deterministic"` dans le `.info` |
-| **États bon marché** | 0,41 / 0,52 ms par sauvegarde / reprise pour une trame ≈ 1 ms (mesures plus bas) : avec une trame d'anticipation, chaque trame affichée coûte deux trames émulées, une sauvegarde et une reprise, ≈ 2,9 ms | Aucun chiffre en face pour hatariB — « Mesure face à hatariB » |
+| **États bon marché** | 0,41 / 0,52 ms par sauvegarde / reprise pour une trame ≈ 1 ms (mesures plus bas) : avec une trame d'anticipation, chaque trame affichée coûte deux trames émulées, une sauvegarde et une reprise, ≈ 2,9 ms | Mesuré face à hatariB le 2026-12-03 (« Face à hatariB », plus bas) : la reprise et l'anticipation sont à NeoST, la trame émulée nue à hatariB |
 
 Rien de cette section ne parle du futur cœur 68000 ni du TT et du Falcon : le cœur libretro se
 présente sur ce qu'il fait le jour où il paraît.
@@ -525,6 +525,42 @@ Profil (`sample` macOS) avant correction : le CRC-32 pesait ~80 % des deux opér
 l'instruction CRC32 d'ARMv8 le calcule en 0,29 ms sur 1,87 Mo ; le chemin portable (x86,
 Linux arm64 générique) en 1,4 ms, contre 6,6 ms octet par octet. Les valeurs sont
 identiques : les `.state` déjà écrits restent lisibles.
+
+### Face à hatariB (2026-12-03)
+
+`tools/libretro_bench.py --module <cœur> --machines st --passes 3`, même Mac (Apple M1),
+mêmes contenus libres (EmuTOS 192 Ko FR en `system/tos.img`, `disks/diskA.st`, ChuChu
+Rocket sur C:), l'un après l'autre. NeoST : module PGO+LTO de la branche, ST 1 Mo.
+hatariB : v1.1 (`578dd54`, binaire macOS de sa page de releases), **options par défaut**,
+non alignées sur celles de NeoST (précision du 68000, RAM, bordures). La machine était
+chargée (charge moyenne 5 à 6) : ordres de grandeur, pas des écarts fins.
+
+| Grandeur | NeoST | hatariB 1.1 |
+|---|---|---|
+| Trame émulée, bureau au repos | 1,00 ms | **0,76 ms** |
+| Trame émulée, programme actif | 2,01 ms | **1,11 ms** |
+| `retro_serialize`, bureau | **0,26 ms** | 0,30 ms |
+| `retro_unserialize`, bureau | **0,26 ms** | 5,85 ms |
+| `retro_unserialize`, disquette montée | **0,40 ms** | 6,00 ms |
+| Trame affichée, 1 trame d'anticipation, bureau | **2,56 ms** | 7,99 ms |
+| Trame affichée, 2 trames d'anticipation, bureau | **3,50 ms** | 8,74 ms |
+| Trame affichée, 1 trame d'anticipation, programme | **5,04 ms** | 8,59 ms |
+| Trame affichée, 2 trames d'anticipation, programme | **6,98 ms** | 9,71 ms |
+| État, borne annoncée (bureau) | **2,9 Mo** | 8,0 Mo |
+| Trames jusqu'au bureau, lecteur vide | 875 | **280** |
+| Mémoire résidente due au module, bureau | **30 Mo** | 70 Mo |
+| Module | **15,8 Mo** (universel) | 32,8 Mo (universel) |
+| Rappels du frontend par trame | **21** | 87 |
+
+Ce que les chiffres disent : **hatariB émule une trame plus vite** (de 24 % au bureau à
+45 % sous un programme, à ses réglages par défaut) ; **NeoST reprend un état vingt fois
+plus vite**, si bien que chaque trame affichée sous anticipation lui coûte de 1,4 à 3 fois
+moins. hatariB atteint le bureau en trois fois moins de trames lecteur vide. Rien ici ne
+mesure la fidélité.
+
+Le cœur `hatari` de libretro (buildbot nightly, macOS arm64, sha256 `e4b7efa9…`) n'a pas
+pu être mesuré : dans ce frontend il échoue à capturer un état (« failed to capture save
+state », il passe par un fichier temporaire) et le banc s'arrête là.
 
 ## Ce qui ne change pas
 
