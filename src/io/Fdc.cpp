@@ -27,6 +27,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "io/Fdc.hpp"
+#include "util/HostFile.hpp"
 #include "util/Unknowns.hpp"   // NEOST_F : passages dans les chemins [F]
 #include "util/Log.hpp"
 #include "io/WrittenTrack.hpp"
@@ -445,14 +446,8 @@ static bool decodeDimUsed(const std::vector<uint8_t>& raw, std::vector<uint8_t>&
     return src == raw.size();
 }
 
-// Droit d'écriture du PROPRIÉTAIRE sur le fichier image (Hatari Floppy_IsWriteProtected,
-// mode automatique). Via std::filesystem : <sys/stat.h> manque hors POSIX, et sous
-// Windows l'implémentation reflète l'attribut « lecture seule » dans owner_write.
-static bool hostFileWritable(const std::string& path) {
-    std::error_code ec;
-    const std::filesystem::perms pm = std::filesystem::status(path, ec).permissions();
-    return !ec && (pm & std::filesystem::perms::owner_write) != std::filesystem::perms::none;
-}
+// Droit d'écriture du PROPRIÉTAIRE sur le fichier image : cf. util/HostFile.hpp.
+static bool hostFileWritable(const std::string& path) { return neost::hostfile::ownerWritable(path); }
 
 // Les QUATRE octets d'identité qu'Hatari teste ([D] floppies/dim.c:75 @ f0736b24) :
 // ID 'BB', non compressée (0x03 = 0), piste de début 0 (0x0A = 0).
@@ -1928,37 +1923,12 @@ void Fdc::writeBack(FloppyDisk& dk, uint64_t off, uint64_t len) {
         // Écriture ATOMIQUE (tmp + rename) : réécrire un .msa en place, c'est le
         // reconstruire ENTIÈREMENT. Une coupure à mi-course laisserait un fichier
         // tronqué — donc une disquette définitivement illisible, là où le .st ne
-        // perdrait qu'un secteur. Même précaution que l'écriture de neost.cfg.
-        const std::string tmp = dk.path + ".tmp";
-        {
-            std::ofstream o(tmp, std::ios::binary | std::ios::trunc);
-            if (!o) {                             // dossier non inscriptible : on renonce, EN LE DISANT
-                neost::log::err("[FDC] %s: cannot create tmp file — "
-                                        "write NOT persisted\n", dk.path.c_str());
-                return;
-            }
-            o.write(reinterpret_cast<const char*>(enc.data()),
-                    static_cast<std::streamsize>(enc.size()));
-            o.flush();
-            if (!o.good()) {
-                o.close(); std::remove(tmp.c_str());
-                neost::log::err("[FDC] %s: tmp write failed (disk full?) — "
-                                        "write NOT persisted\n", dk.path.c_str());
-                return;
-            }
-        }
-        // ⚠ std::filesystem::rename, PAS std::rename : le rename C de la CRT Windows
-        // ÉCHOUE si la destination existe — or elle existe toujours ici. Chaque
-        // write-back .msa échouait donc en silence sous Windows (sauvegardes de jeu
-        // perdues à l'éjection). fs::rename remplace atomiquement sur les deux OS
-        // (même raison que writeConfigAtomic, main.cpp).
-        std::error_code rnec;
-        std::filesystem::rename(tmp, dk.path, rnec);
-        if (rnec) {
-            std::remove(tmp.c_str());
-            neost::log::err("[FDC] %s: cannot replace (%s) — write NOT persisted\n",
-                            dk.path.c_str(), rnec.message().c_str());
-        }
+        // perdrait qu'un secteur. Même précaution que l'écriture de neost.cfg. Un fichier
+        // en lecture seule est refusé, comme l'ouverture d'une .st le serait : une reprise
+        // d'état arrive ici sans que WPRT ait été consulté.
+        std::string why;
+        if (!neost::hostfile::replaceContents(dk.path, enc.data(), enc.size(), why))
+            neost::log::err("[FDC] %s: %s — write NOT persisted\n", dk.path.c_str(), why.c_str());
         return;
     }
 
@@ -2219,12 +2189,13 @@ void Fdc::stxPersist(FloppyDisk& dk) {
     touchMedia(dk);
     if (dk.wd1772Path.empty()) return;
     if (!hostWriteBack_ || !dk.hostWriteBack) return;   // A14 (--disk-ro) : pas de fichier compagnon .wd1772
-    if (!dk.stx->saveWd1772(dk.wd1772Path)) {
+    std::string why;
+    if (!dk.stx->saveWd1772(dk.wd1772Path, &why)) {
         static bool warned = false;
         if (!warned) {
             warned = true;
-            neost::log::err("[FDC] STX writes NOT persisted (%s unreachable)\n",
-                            dk.wd1772Path.c_str());
+            neost::log::err("[FDC] STX writes NOT persisted (%s: %s)\n",
+                            dk.wd1772Path.c_str(), why.c_str());
         }
     }
 }
@@ -3873,17 +3844,23 @@ bool Fdc::restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
             }
         } else {
             const std::size_t n = copy->image.size();
-            const bool sameBytes = src->image.size() == n && src->image == copy->image;
+            // Une autre taille, c'est une autre disquette : l'écrire dans ce fichier en
+            // laisserait un mélange des deux (en-tête et géométrie de l'une, queue de
+            // l'autre). L'invité ne change jamais la taille d'une image montée.
+            if (src->image.size() != n) {
+                neost::log::err("[FDC] state refused: %s is now %zu KB, the state holds %zu KB\n",
+                                src->path.c_str(), src->image.size() / 1024, n / 1024);
+                return false;
+            }
+            const bool sameBytes = src->image == copy->image;
             if (sameBytes && src->stOverride.empty() && copy->stOverride.empty()) continue;
             next.setImage = true;
             next.image = copy->image;
             next.overrides = copy->stOverride;
             if (!sameBytes) {
                 next.end = n;
-                if (src->image.size() == n) {
-                    while (src->image[next.first] == next.image[next.first]) ++next.first;
-                    while (src->image[next.end - 1] == next.image[next.end - 1]) --next.end;
-                }
+                while (src->image[next.first] == next.image[next.first]) ++next.first;
+                while (src->image[next.end - 1] == next.image[next.end - 1]) --next.end;
             }
         }
     }
@@ -3936,12 +3913,15 @@ bool Fdc::restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
             dk.hostWriteBack = copy.gen == kForeignGen ? dk.hostWriteBack && copy.hostWriteBack
                                                        : copy.hostWriteBack;
         if (next.overlay) {
+            // L'état porte l'overlay de cette image ; ce que le compagnon tient d'autre reste.
+            next.overlay->adoptCompanion(*dk.stx);
             dk.stx = std::move(next.overlay);
             dk.sides = dk.stx->sides();
             if (!dk.wd1772Path.empty() && hostWriteBack_ && dk.hostWriteBack) {
-                std::error_code ec;
-                if (copy.image.empty()) std::filesystem::remove(dk.wd1772Path, ec);
-                else dk.stx->saveWd1772(dk.wd1772Path);
+                std::string why;
+                if (!dk.stx->replaceWd1772(dk.wd1772Path, &why))
+                    neost::log::err("[FDC] STX writes NOT persisted (%s: %s)\n",
+                                    dk.wd1772Path.c_str(), why.c_str());
             }
         }
         if (next.setImage) {

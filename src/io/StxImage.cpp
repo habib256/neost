@@ -7,6 +7,7 @@
 #include <filesystem>
 #include "io/StxImage.hpp"
 #include "util/Unknowns.hpp"   // NEOST_F : passages dans les chemins [F]
+#include "util/HostFile.hpp"
 #include "util/Log.hpp"
 #include "io/WrittenTrack.hpp"
 
@@ -14,6 +15,7 @@
 #include <cstdio>
 #include <cstring>
 #include <fstream>
+#include <string>
 
 // --- Lectures little-endian (le conteneur STX est LE ; seul l'ID_CRC est BE) ----
 static inline uint16_t rd16le(const uint8_t* p) { return uint16_t(p[0] | (p[1] << 8)); }
@@ -525,24 +527,57 @@ std::vector<uint8_t> StxImage::overlayBytes() const {
     return out;
 }
 
-bool StxImage::saveWd1772(const std::string& path) const {
-    const std::vector<uint8_t> out = overlayBytes();
-    if (out.empty()) return true;                         // rien à sauver → pas de fichier
+// Copie de sauvegarde d'un compagnon que ce montage n'a pas su relire en entier : ce qu'il
+// n'a pas lu, la réécriture le perdrait. Jamais par-dessus une copie précédente.
+bool StxImage::setCompanionAside(const std::string& path, std::string* err) {
+    if (!companionUnread_) return true;
+    namespace fs = std::filesystem;
+    std::error_code ec;
+    if (fs::exists(path, ec)) {
+        for (int n = 0;; ++n) {
+            const std::string bak = path + ".bak" + (n ? std::to_string(n) : std::string());
+            if (fs::exists(bak, ec)) continue;
+            fs::copy_file(path, bak, ec);
+            if (ec) { if (err) *err = "cannot back up the unreadable companion (" + ec.message() + ")"; return false; }
+            neost::log::err("[STX] %s could not be read completely, kept as %s\n", path.c_str(), bak.c_str());
+            break;
+        }
+    }
+    companionUnread_ = false;
+    return true;
+}
+
+bool StxImage::saveWd1772(const std::string& path, std::string* err) {
+    std::vector<uint8_t> out = overlayBytes();
+    if (out.empty() && keptBlocks_.empty()) return true;  // rien à sauver → pas de fichier
+    if (out.empty()) {                                    // en-tête seul : aucun SECT ni TRCK
+        out = {'W','D','1','7','7','2', 1, 0};
+        wr32be(out, 0); wr32be(out, 0);
+    }
+    // AVANT les nôtres : au rechargement, un bloc de cette image l'emporte.
+    out.insert(out.begin() + 16, keptBlocks_.begin(), keptBlocks_.end());
+    if (!setCompanionAside(path, err)) return false;
     // Atomique (tmp + rename), comme le .msa : le fichier porte TOUTES les écritures
     // faites sur la STX, et une erreur au milieu d'une réécriture en place (disque
     // plein, support retiré) les perdait d'un coup.
-    const std::string tmp = path + ".tmp";
-    {
-        std::ofstream f(tmp, std::ios::binary | std::ios::trunc);
-        if (!f) return false;                             // répertoire en lecture seule…
-        f.write(reinterpret_cast<const char*>(out.data()), std::streamsize(out.size()));
-        f.flush();
-        if (!f) { f.close(); std::remove(tmp.c_str()); return false; }
-    }
+    std::string why;
+    if (neost::hostfile::replaceContents(path, out.data(), out.size(), why)) return true;
+    if (err) *err = why;
+    return false;
+}
+
+void StxImage::adoptCompanion(const StxImage& current) {
+    keptBlocks_ = current.keptBlocks_;
+    companionUnread_ = current.companionUnread_;
+}
+
+bool StxImage::replaceWd1772(const std::string& path, std::string* err) {
+    if (!keptBlocks_.empty() || !overlayBytes().empty()) return saveWd1772(path, err);
+    if (!setCompanionAside(path, err)) return false;
     std::error_code ec;
-    std::filesystem::rename(tmp, path, ec);
-    if (ec) { std::remove(tmp.c_str()); return false; }
-    return true;
+    std::filesystem::remove(path, ec);
+    if (ec && err) *err = ec.message();
+    return !ec;
 }
 
 bool StxImage::loadWd1772(const std::string& path) {
@@ -554,21 +589,30 @@ bool StxImage::loadWd1772(const std::string& path) {
     //    mourait au simple montage de la disquette (Hatari, lui, refuse les répertoires
     //    dans File_Exists et se contente d'un message d'erreur) ;
     //  - borne HAUTE de taille : un .wd1772 creux de 200 Go faisait la même fin.
+    keptBlocks_.clear();
+    companionUnread_ = false;
     std::error_code fec;
-    if (!std::filesystem::is_regular_file(path, fec)) return false;
+    if (!std::filesystem::is_regular_file(path, fec)) return false;   // pas de compagnon : normal
+    companionUnread_ = true;                              // jusqu'à preuve de sa lecture entière
     std::ifstream f(path, std::ios::binary | std::ios::ate);
-    if (!f) return false;                                 // pas de fichier compagnon : normal
+    if (!f) return false;
     const std::streamsize n = f.tellg();
+    if (n == 0) { companionUnread_ = false; return false; }           // vide : rien à perdre
     constexpr std::streamsize kMaxWd1772 = 8 * 1024 * 1024;   // overlays d'écriture : quelques dizaines de Ko
     if (n < 16 || n > kMaxWd1772) return false;
     f.seekg(0);
     std::vector<uint8_t> in(static_cast<std::size_t>(n));
     f.read(reinterpret_cast<char*>(in.data()), n);
     if (!f || f.gcount() != n) return false;              // lecture courte : image douteuse
-    return loadOverlayBytes(in, path);
+    bool whole = false;
+    const bool loaded = loadOverlayBytes(in, path, &keptBlocks_, &whole);
+    companionUnread_ = !whole;
+    return loaded;
 }
 
-bool StxImage::loadOverlayBytes(const std::vector<uint8_t>& in, const std::string& path) {
+bool StxImage::loadOverlayBytes(const std::vector<uint8_t>& in, const std::string& path,
+                                std::vector<uint8_t>* kept, bool* whole) {
+    if (whole) *whole = false;
     if (in.size() < 16) return false;
     if (std::memcmp(in.data(), "WD1772", 6) != 0) return false;
     if (in[6] != 1 || in[7] != 0) {                       // version/révision inconnues
@@ -588,13 +632,23 @@ bool StxImage::loadOverlayBytes(const std::vector<uint8_t>& in, const std::strin
     // reconstruisait writeSectors avec saveIndex = -1. Résultat : la sauvegarde
     // écrite par un jeu sur une piste qu'il venait de formater disparaissait au
     // lancement suivant, sans un mot.
+    // Bloc que cette image ne sait pas rattacher : gardé pour la réécriture. Un SECT/TRCK
+    // repart en NSCT/NTRK, hors compteurs de l'en-tête, faute de quoi Hatari rejetterait le
+    // fichier entier (cf. l'en-tête de section) ; un bloc inconnu repart tel quel.
+    auto keep = [&](std::size_t at, std::size_t end, const char* tag) {
+        if (!kept) return;
+        const std::size_t base = kept->size();
+        kept->insert(kept->end(), in.begin() + std::ptrdiff_t(at), in.begin() + std::ptrdiff_t(end));
+        if (tag) std::copy_n(tag, 4, kept->begin() + std::ptrdiff_t(base));
+    };
+    bool complete = true;
     for (int pass = 0; pass < 2; ++pass) {
     const bool wantTrack = (pass == 0);
     std::size_t p = 16;
     while (p + 8 <= in.size()) {
         const uint32_t blockLen = rd32be(&in[p + 4]);
         const std::size_t next = p + 4 + blockLen;        // cf. Hatari : ID(4) + longueur
-        if (blockLen < 4 || next > in.size()) break;      // bloc tronqué → on s'arrête là
+        if (blockLen < 4 || next > in.size()) break;      // bloc tronqué → on s'arrête là (p ≠ fin)
 
         // NSCT/NTRK : mêmes dispositions que SECT/TRCK, pour une piste ajoutée.
         const bool isSect = std::memcmp(&in[p], "SECT", 4) == 0 || std::memcmp(&in[p], "NSCT", 4) == 0;
@@ -611,7 +665,7 @@ bool StxImage::loadOverlayBytes(const std::vector<uint8_t>& in, const std::strin
             ss.idSize   = q[7];
             ss.idCrc    = rd16be(q + 8);
             const uint16_t size = rd16be(q + 10);
-            if (std::size_t(16) + size > blockLen) break; // données tronquées
+            if (std::size_t(16) + size > blockLen) { complete = false; break; } // données tronquées
             ss.data.assign(q + 12, q + 12 + size);
             // Sans extension (anciens SECT), le WRITE SECTOR était normal.
             // Ignorer tout trailer inconnu, incomplet ou non FB/F8, sans lire
@@ -632,14 +686,16 @@ bool StxImage::loadOverlayBytes(const std::vector<uint8_t>& in, const std::strin
                 // Overlay d'une autre taille que le secteur : les lecteurs bouclent
                 // sur sec.sectorSize → un bloc plus court ferait lire hors du vector.
                 neost::log::err("[STX] %s: SECT block of %zu B for a %u B sector "
-                                "(track %d side %d) — ignored\n", path.c_str(),
+                                "(track %d side %d) — not applied\n", path.c_str(),
                                 ss.data.size(), sec->sectorSize, ss.track, ss.side);
+                keep(p, next, "NSCT");
             } else if (sec) {                             // associe l'overlay à son secteur
                 saveSectors.push_back(std::move(ss));
                 sec->saveIndex = int(saveSectors.size()) - 1;
             } else {
                 neost::log::err("[STX] %s: SECT block with no sector (track %d side %d "
-                                "bitpos %d) — ignored\n", path.c_str(), ss.track, ss.side, ss.bitPos);
+                                "bitpos %d) — not applied\n", path.c_str(), ss.track, ss.side, ss.bitPos);
+                keep(p, next, "NSCT");
             }
         } else if (isTrck && blockLen >= 8 && wantTrack) {
             SaveTrack st;
@@ -647,7 +703,7 @@ bool StxImage::loadOverlayBytes(const std::vector<uint8_t>& in, const std::strin
             st.track = q[0];
             st.side  = q[1];
             const uint16_t size = rd16be(q + 2);
-            if (std::size_t(8) + size > blockLen) break;
+            if (std::size_t(8) + size > blockLen) { complete = false; break; }
             st.data.assign(q + 4, q + 4 + size);
             // Piste absente de l'image : un WRITE TRACK l'avait créée (cf. addTrack),
             // on la recrée. Hors format (piste > 127, face > 1) : bloc ignoré.
@@ -658,15 +714,21 @@ bool StxImage::loadOverlayBytes(const std::vector<uint8_t>& in, const std::strin
                 reinterpretSaveTrack(*t);          // flux rechargé → secteurs lisibles
             } else {
                 neost::log::err("[STX] %s: %.4s block outside the STX format (track %d "
-                                "side %d) — ignored\n", path.c_str(),
+                                "side %d) — not applied\n", path.c_str(),
                                 reinterpret_cast<const char*>(&in[p]), st.track, st.side);
+                keep(p, next, "NTRK");
             }
         } else if (wantTrack && !isSect && !isTrck) {
-            neost::log::err("[STX] %s: unknown block \"%.4s\" — ignored\n",
+            neost::log::err("[STX] %s: unknown block \"%.4s\" — not applied\n",
                             path.c_str(), reinterpret_cast<const char*>(&in[p]));
+            keep(p, next, nullptr);
+        } else if ((isSect && blockLen < 16) || (isTrck && blockLen < 8)) {
+            complete = false;                             // bloc plus court que son propre en-tête
         }
         p = next;
     }
+    if (p != in.size()) complete = false;
     }
+    if (whole) *whole = complete;
     return !saveSectors.empty() || !saveTracks.empty();
 }

@@ -148,12 +148,23 @@ public:
     // Persistance .wd1772 (cf. Hatari STX_WriteDisk / STX_LoadSaveFile). save :
     // n'écrit RIEN s'il n'y a aucun overlay ; load : associe chaque bloc SECT à son
     // secteur (par piste/face/bitPosition) et chaque TRCK à sa piste.
-    bool saveWd1772(const std::string& path) const;
+    // Un compagnon peut porter des blocs que CETTE image ne sait pas rattacher (écritures
+    // d'un autre dump du même nom, « jeu.stx » et « jeu.ipf ») : loadWd1772 les garde et
+    // saveWd1772 les récrit. Un compagnon qui ne se relit pas en entier (autre version,
+    // tronqué) est copié en « .bak » avant d'être récrit.
+    bool saveWd1772(const std::string& path, std::string* err = nullptr);
     bool loadWd1772(const std::string& path);
+    // Reprise d'état : `this` prend la place de `current` devant le même compagnon, puis
+    // fait du fichier l'image exacte de son overlay (effacé quand il n'y a plus rien).
+    void adoptCompanion(const StxImage& current);
+    bool replaceWd1772(const std::string& path, std::string* err = nullptr);
     // Le même contenu en OCTETS (format .wd1772 ; vide : aucun overlay). Sert les états
     // autonomes et le retour arrière, qui portent ainsi les écritures d'une STX/IPF.
     std::vector<uint8_t> overlayBytes() const;
-    bool loadOverlayBytes(const std::vector<uint8_t>& in, const std::string& what);
+    // `kept` : reçoit les blocs non rattachés ; `whole` : faux si le flux n'a pas été lu
+    // jusqu'au bout.
+    bool loadOverlayBytes(const std::vector<uint8_t>& in, const std::string& what,
+                          std::vector<uint8_t>* kept = nullptr, bool* whole = nullptr);
     // Reconstitue dans out l'image d'origine, sans écriture et avec les durées de tour IPF.
     bool copyBaseTo(StxImage& out) const;
     Sector* findSectorByPosition(int track, int side, uint16_t bitPos);
@@ -171,6 +182,9 @@ private:
     uint16_t version_ = 0, imagingTool_ = 0;
     uint8_t  tracksCountHdr_ = 0, revision_ = 0;
     bool     valid_ = false;
+    std::vector<uint8_t> keptBlocks_;       // blocs du compagnon non rattachés à cette image
+    bool     companionUnread_ = false;      // compagnon présent mais pas relu en entier
+    bool setCompanionAside(const std::string& path, std::string* err);
 
     void buildSectorsSimple(Track& trk, const uint8_t* p);  // piste = N×512 o sans bloc secteur
 };

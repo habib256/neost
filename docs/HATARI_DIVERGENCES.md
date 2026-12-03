@@ -780,6 +780,9 @@ Hatari (2 cycles bus), sans mesure physique.
   un SECT écrit sur une piste réécrite faisait rejeter tout le fichier. NeoST écrit ces secteurs
   en `NSCT`, qu'Hatari saute ; Hatari relit donc les secteurs d'origine de ces pistes :
   divergence de contenu assumée, plus de rejet. Test : `tests/stx_sector_dam_logic.cpp`.
+  Même étiquette pour les blocs qu'un montage ne sait pas rattacher (compagnon d'un autre dump
+  du même nom) : gardés et récrits, là où Hatari rejette le fichier. Test :
+  `tests/media_writeback_logic.cpp`.
 - **WRITE TRACK `.ST`, emplacement des ID** · voulu [B] · 2026-10-19, révisé le 2026-10-22 et
   le 2026-10-24 — un flux qui colle à la géométrie de l'image (C/H = tête et face, numéros
   1..spt uniques, 512 o) est écrit dans le `.st` ; un flux non représentable n'est plus rejeté
