@@ -45,16 +45,33 @@ def cart():
             ncr(1, 0x11)
             ncr(1, 1)
 
-    def dma(pointer, count, to_disk):
+    def gpip5(high):
+        a.w(0x0838, 5, MFP)           # BTST #5,GPIP du MFP2 (actif bas)
+        a.branch(0x6700 if high else 0x6600, "halt")
+
+    def dma(pointer, count, to_disk, fault=None):
         ncr(1, int(to_disk))
         ncr(3, int(not to_disk))
         a.byte(DMA + 20, int(to_disk))
-        swizzle(DMA, pointer)
+        swizzle(DMA, fault if fault is not None else pointer)
         swizzle(DMA + 8, count)
         ncr(2, 0x0A)                  # DMA + IRQ EOP
         ncr(5 if to_disk else 7, 0)
+        if fault is not None:
+            # [B] Manuel TT § II.6.1 et § V : erreur de bus, DMA coupé, b effacé à la lecture.
+            a.byte(DMA + 20, 2 | int(to_disk))
+            gpip5(False)
+            check_byte(DMA + 20, 0x80 | int(to_disk))
+            check_byte(DMA + 20, int(to_disk))
+            gpip5(True)
+            check_byte(MFP + 12, 0x80)    # IPR B : GPIP5 est bien descendu
+            a.byte(MFP + 12, 0)
+            swizzle(DMA, pointer)
         a.byte(DMA + 20, 2 | int(to_disk))
-        check_byte(DMA + 20, 0x42 | int(to_disk))
+        # [B] Fin de compte : z posé, DMA coupé, z effacé par la lecture, GPIP5 relâché.
+        check_byte(DMA + 20, 0x40 | int(to_disk))
+        check_byte(DMA + 20, int(to_disk))
+        gpip5(True)
         check_byte(DMA + 14, 0)
         check_byte(DMA + 6, (pointer + count) & 255)
         check_byte(NCR + 10, 0x90)   # EOP et IRQ du NCR
@@ -97,7 +114,7 @@ def cart():
 
     a.address(MARKER, BAD | 2)
     command((8, 0, 0, 1, 1, 0))         # READ(6), LBA 1
-    dma(FAST_BUFFER, 512, False)
+    dma(FAST_BUFFER, 512, False, fault=0x00C00000)  # erreur de bus puis reprise
     check_long(FAST_BUFFER, 0x54415441)
     check_long(FAST_BUFFER + 508, 0x54415441)
     finish()
@@ -170,7 +187,8 @@ def main():
             raise SystemExit(f"TT SCSI guest did not finish: marker 0x{actual:08X}")
         if image.read_bytes() != bytes(512) + b"TATA" * 128 + b"NEOS" + b"TATA" * 127:
             raise SystemExit("TT SCSI WRITE(10) sector verification failed")
-        print("TT SCSI PASS: INQUIRY, READ(6), WRITE(10), IRQ NCR + DMAC and DMA to TT-RAM", flush=True)
+        print("TT SCSI PASS: INQUIRY, READ(6), WRITE(10), IRQ NCR + DMAC, DMA to TT-RAM, "
+              "DMAC status cleared on read and DMA disabled on bus error and terminal count", flush=True)
         native_boot(base, td)
     return 0
 

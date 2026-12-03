@@ -506,6 +506,16 @@ du disque. La cible reste connectée pendant les commandes. Le modèle transfèr
 les blocs immédiatement. Les délais d’arbitrage et les transitions électriques
 n’ont pas été mesurés. [Comparaison du DMAC et sources Atari](HATARI_DIVERGENCES.md#scsi-du-tt)
 
+### Registre de contrôle du DMAC et cibles multiples
+
+La lecture de `$FF8715` rend les bits b (erreur de bus) et z (compte nul),
+puis les efface ; GPIP5 du second MFP remonte avec eux. Une erreur de bus
+et la fin du compte coupent aussi le bit e. Le banc fait échouer un READ(6)
+vers `$C00000`, relit `$80` puis `$00`, et reprend le transfert en TT-RAM.
+[B] *TT030 Hardware Reference Manual*, § II.6.1 (p. 10-11 du PDF) et § V
+(p. 25). [F] Une écriture du registre efface encore b et z ; le manuel ne dit
+pas si un bit resté posé bloque un nouveau DMA.
+
 ## Sources
 
 - [B] Atari Corporation, *TT030 Hardware Reference Manual*, juin 1990.

@@ -14,6 +14,9 @@
 - **CIIN du 68030.** Les E/S de `$00F00000-$00FFFFFF` (cartouche comprise), le VME et les mêmes
   zones de l'image ST ne passent plus par le cache de données ([B] manuel § V p. 21-22), par le
   crochet `ciin` de Moira, TT seul. Le cache servait la valeur périmée d'un registre relu.
+- **DMAC SCSI.** La lecture de `$FF8715` efface b et z et relâche GPIP5 ; erreur de bus et fin
+  de compte coupent le DMA ([B] manuel § II.6.1 et § V p. 25). `run_tt_scsi.py` fait échouer
+  un READ(6) sur `$C00000`, puis le reprend.
 
 ## 2026-12-03 — Chasse aux bugs en cinq zones ; Moira `5011f37f` ; format d'état v73
 

@@ -161,7 +161,9 @@ void TtScsi::runDma(Bus& bus) {
     const uint32_t length = std::min(count_, uint32_t(disks_.dataLen()) - offset_);
     auto* ram = bus.hostRamPtr(pointer_, length);
     if (!ram) {
-        dmaControl_ |= kDmaBusError;
+        // [B] Atari, TT030 Hardware Reference Manual, juin 1990, § II.6.1, p. 11 du PDF :
+        //     « the DMA operation is immediately disabled and the bus error bit set ».
+        dmaControl_ = uint8_t((dmaControl_ | kDmaBusError) & ~kDmaEnable);
         return;
     }
     // Carte de chaleur : transfert par pointeur du DMA SCSI → Master/disque.
@@ -186,7 +188,9 @@ void TtScsi::runDma(Bus& bus) {
     pointer_ = end;
     count_ -= length;
     if (!count_) {
-        dmaControl_ |= kDmaComplete;
+        // [B] Même manuel, § II.6.1, p. 11 : « The DMA is automatically disabled by
+        //     reaching the terminal count. »
+        dmaControl_ = uint8_t((dmaControl_ | kDmaComplete) & ~kDmaEnable);
         endOfDma_ = true;
         if (mode_ & kModeEop) irq_ = true;
     }
@@ -201,7 +205,15 @@ uint8_t TtScsi::read(Bus& bus, uint32_t addr) {
             return uint8_t(value >> (24 - ((reg & 7) / 2) * 8));
         }
         if (reg < 20) return residue_[reg - 16];
-        return reg == 21 ? dmaControl_ : 0;
+        if (reg != 21) return 0;
+        // [B] Même manuel, § V, p. 25 du PDF, « 8714 RW ---- ---- bz00 00ed » : b (erreur de
+        //     bus) et z (compte nul) sont « read only, cleared by read » ; § II.6.1, p. 11 :
+        //     la lecture du registre de contrôle efface l'état d'erreur. GPIP5 du MFP2,
+        //     actif bas, remonte avec eux.
+        const uint8_t value = dmaControl_;
+        dmaControl_ &= uint8_t(~(kDmaComplete | kDmaBusError));
+        syncIrq(bus);
+        return value;
     }
     if (!(addr & 1)) return 0;
 
