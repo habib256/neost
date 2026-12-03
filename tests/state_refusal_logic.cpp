@@ -194,12 +194,15 @@ int testStateRefusal() {
         // Taille de la RAM : le flux n'a plus la même longueur, la garde est dans Bus.
         const std::size_t installed = m->bus.ram.size();
         std::vector<uint8_t> other;
-        m->bus.ram.resize(installed * 2);
-        const bool saved = m->saveState(other);
+        m->bus.ram.resize(installed / 2);
+        const bool saved = m->saveState(other) && other.size() > Machine::kStateHeaderSize;
         m->bus.ram.resize(installed);
-        std::copy(good.begin(), good.begin() + Machine::kStateHeaderSize, other.begin());
-        resign(other);
-        ok("forged RAM size refused", saved && !m->loadState(other.data(), other.size()));
+        ok("state with half the RAM saved", saved);
+        if (saved) {
+            std::copy(good.begin(), good.begin() + Machine::kStateHeaderSize, other.begin());
+            resign(other);
+            ok("forged RAM size refused", !m->loadState(other.data(), other.size()));
+        }
         ok("RAM size unchanged", m->bus.ram.size() == installed);
         ok("own state still loads after the RAM forgery", m->loadState(good.data(), good.size()));
     }
