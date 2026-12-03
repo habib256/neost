@@ -99,16 +99,39 @@ uint8_t TtScsi::data() const {
     switch (phase_) {
     case Phase::DataIn: return disks_.readBuffer()[offset_];
     case Phase::Status: return disks_.status();
-    case Phase::MessageIn: return 0; // COMMAND COMPLETE
+    // COMMAND COMPLETE (00h) après la commande ; MESSAGE REJECT (07h) quand la phase suit un
+    // message refusé, avant tout octet de commande (cf. transferByte).
+    case Phase::MessageIn: return commandBytes_ ? 0x00 : 0x07;
     default: return (icr_ & kIcrData) || arbitration_ ? output_ : 0;
     }
 }
 
 void TtScsi::transferByte(uint8_t value) {
     switch (phase_) {
-    case Phase::MessageOut:
-        // IDENTIFY LUN 0 sans déconnexion (la cible ne se déconnecte jamais).
-        changePhase(Phase::Command);
+    case Phase::MessageOut: {
+        // [B] SCSI-2, brouillon X3T9.2/375D rév. 10L (7 sept. 1993), § 6.5, table 9 : 01h
+        //     ouvre un message étendu (octet 1 = longueur, 00h vaut 256) ; § 6.1.9.2 : la cible
+        //     reçoit les octets tant qu'ATN est tenu, sauf pour rejeter un message ; § 6.6.14
+        //     et 6.6.21 : une cible asynchrone répond MESSAGE REJECT (07h) à un SDTR, et
+        //     revient en MESSAGE OUT si ATN est encore tenu.
+        // Pendant cette phase, offset_ compte les octets du message et opcode_ garde son
+        // premier octet, puis la longueur totale d'un message étendu (bornée à 255).
+        const uint32_t index = offset_++;
+        bool done = true, reject = false;
+        if (index == 0) {
+            opcode_ = value;
+            done = value != 0x01;                  // IDENTIFY et messages d'un octet : acceptés
+        } else if (index == 1) {
+            opcode_ = uint8_t(std::min(255u, (value ? value : 256u) + 2u));
+            done = false;
+        } else {
+            done = index + 1 >= opcode_;
+            reject = done;                         // aucun message étendu n'est géré
+        }
+        if (!done) break;
+        offset_ = 0;
+        if (reject) changePhase(Phase::MessageIn);
+        else if (!(icr_ & kIcrAtn)) changePhase(Phase::Command);
         break;
     case Phase::Command: {
         if (commandBytes_ == 0) opcode_ = value;
@@ -116,6 +139,7 @@ void TtScsi::transferByte(uint8_t value) {
         disks_.feedByte(value);
         if (commandBytes_ != commandLength(opcode_)) break;
         if (disks_.status() || !disks_.dataLen()) {
+    }
             changePhase(Phase::Status);
         } else {
             changePhase(disks_.isWrite() ? Phase::DataOut : Phase::DataIn);
@@ -137,7 +161,10 @@ void TtScsi::transferByte(uint8_t value) {
         }
         break;
     case Phase::Status: changePhase(Phase::MessageIn); break;
-    case Phase::MessageIn: changePhase(Phase::Free); break;
+    case Phase::MessageIn:
+        if (commandBytes_) changePhase(Phase::Free);
+        else changePhase(icr_ & kIcrAtn ? Phase::MessageOut : Phase::Command);   // après REJECT
+        break;
     case Phase::Free: break;
     }
 }

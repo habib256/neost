@@ -522,6 +522,21 @@ vers `$C00000`, relit `$80` puis `$00`, et reprend le transfert en TT-RAM.
 (p. 25). [F] Une écriture du registre efface encore b et z ; le manuel ne dit
 pas si un bit resté posé bloque un nouveau DMA.
 
+### Commandes et messages de la cible
+
+Sur le bus SCSI, la cible suit le brouillon SCSI-2 X3T9.2/375D rév. 10L
+(7 septembre 1993). START STOP UNIT rend GOOD, là où l’ACSI garde le SHIP
+d’Hatari. VERIFY(10) vérifie les bornes et, avec BytChk, compare les
+données reçues ; un écart donne MISCOMPARE (clé Eh, ASC 1Dh). MODE SENSE sert
+la page de format 03h et la page 3Fh, 68 octets, pages 3, 4 puis 0. READ(12)
+et WRITE(12) n’appartiennent pas aux disques en SCSI-2 (table 108) : la cible
+rend CHECK CONDITION, opcode invalide. Un message étendu, comme SDTR, est reçu
+en entier puis rejeté par MESSAGE REJECT ; la cible reste asynchrone et passe
+à la commande, ou repasse en MESSAGE OUT si ATN est tenu (§ 6.6.14 et 6.6.21).
+[SCSI-2, brouillon rév. 10L](https://www.staff.uni-mainz.de/tacke/scsi/SCSI2.html)
+[D] Hatari `hdc.c:341-481 @ a03cd7c3` pour la géométrie fictive de 128 têtes
+× 32 secteurs commune aux pages 3 et 4.
+
 ## Sources
 
 - [B] Atari Corporation, *TT030 Hardware Reference Manual*, juin 1990.

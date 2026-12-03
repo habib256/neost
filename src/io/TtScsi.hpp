@@ -11,6 +11,7 @@ class StateArchive;
 // Initiateur NCR5380, bus SCSI asynchrone et DMAC indépendant de l'ACSI.
 class TtScsi {
 public:
+    TtScsi() { disks_.setScsiBus(true); }
     bool mount(const std::string& path, int target = 0);
     bool unmount();
     const std::string& mountedPath(int target = 0) const { return disks_.mountedPath(target); }

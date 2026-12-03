@@ -128,6 +128,11 @@ def cart():
     a.address(MARKER, BAD | 4)
     command((0x2A, 0, 0, 0, 0, 1, 0, 0, 0, 0))  # zéro bloc, aucune phase DMA
     finish()
+    a.address(MARKER, BAD | 5)
+    command((0x1B, 0, 0, 0, 1, 0))      # START STOP UNIT : GOOD sur SCSI (SCSI-2 § 9.2.17)
+    finish()
+    command((0x2F, 0, 0, 0, 0, 1, 0, 0, 1, 0))  # VERIFY(10) sans comparaison (§ 9.2.19)
+    finish()
     a.address(MARKER, GOOD)
     a.label("halt"); a.w(0x4E72, 0x2700); a.branch(0x6000, "halt")
     return a.finish()[0]
@@ -188,7 +193,8 @@ def main():
         if image.read_bytes() != bytes(512) + b"TATA" * 128 + b"NEOS" + b"TATA" * 127:
             raise SystemExit("TT SCSI WRITE(10) sector verification failed")
         print("TT SCSI PASS: INQUIRY, READ(6), WRITE(10), IRQ NCR + DMAC, DMA to TT-RAM, "
-              "DMAC status cleared on read and DMA disabled on bus error and terminal count", flush=True)
+              "DMAC status cleared on read and DMA disabled on bus error and terminal count, "
+              "START STOP UNIT and VERIFY", flush=True)
         native_boot(base, td)
     return 0
 

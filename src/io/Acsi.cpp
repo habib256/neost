@@ -25,13 +25,16 @@ namespace {
 constexpr uint8_t HD_TEST_UNIT_RDY = 0x00, HD_REQ_SENSE = 0x03, HD_FORMAT_DRIVE = 0x04,
     HD_READ_SECTOR = 0x08, HD_WRITE_SECTOR = 0x0A, HD_SEEK = 0x0B, HD_INQUIRY = 0x12,
     HD_MODESELECT = 0x15, HD_MODESENSE = 0x1A, HD_SHIP = 0x1B, HD_READ_CAPACITY1 = 0x25,
-    HD_READ_SECTOR1 = 0x28, HD_WRITE_SECTOR1 = 0x2A, HD_REPORT_LUNS = 0xa0;
+    HD_READ_SECTOR1 = 0x28, HD_WRITE_SECTOR1 = 0x2A, HD_VERIFY = 0x2F, HD_REPORT_LUNS = 0xa0;
 // Statuts
 constexpr int HD_STATUS_OK = 0x00, HD_STATUS_ERROR = 0x02;
 // Codes REQUEST SENSE
 constexpr uint8_t HD_REQSENS_OK = 0x00, HD_REQSENS_NOSECTOR = 0x01, HD_REQSENS_WRITEERR = 0x03,
     HD_REQSENS_OPCODE = 0x20, HD_REQSENS_INVADDR = 0x21, HD_REQSENS_INVARG = 0x24,
     HD_REQSENS_INVLUN = 0x25;
+// [B] SCSI-2, brouillon X3T9.2/375D rév. 10L (7 sept. 1993), § 8.2.14, table 71 : ASC 1Dh
+//     « MISCOMPARE DURING VERIFY OPERATION », clé de sense Eh (MISCOMPARE).
+constexpr uint8_t HD_REQSENS_MISCOMPARE = 0x1D;
 // Hors Hatari : slot UltraSatan SANS carte — ASC $3A « medium not present »
 // (firmware ReturnStatusAccordingToIsInit), rendu avec la clé NOT READY (2).
 constexpr uint8_t HD_REQSENS_NOMEDIA = 0x3A;
@@ -593,6 +596,7 @@ void Acsi::cmdRequestSense() {
         case HD_REQSENS_INVARG:
         case HD_REQSENS_INVLUN: b[2] = 5; break;
         case HD_REQSENS_NOMEDIA: b[2] = 2; break;      // NOT READY (slot SD vide)
+        case HD_REQSENS_MISCOMPARE: b[2] = 0x0E; break; // [B] SCSI-2 § 8.2.14 : MISCOMPARE
         default:                b[2] = 4; break;
         }
         b[7] = 14;
@@ -604,41 +608,59 @@ void Acsi::cmdRequestSense() {
     status_ = HD_STATUS_OK;
 }
 
-// MODE SENSE — page 0x00 (vendor) et 0x04 (géométrie), suffisant pour HDX/ASV.
+// MODE SENSE(6) — pages 0x00 (vendeur), 0x03 (format), 0x04 (géométrie) et 0x3F (toutes).
+// [B] SCSI-2, brouillon X3T9.2/375D rév. 10L (7 sept. 1993) : § 8.2.10, table 56 (page 3Fh =
+//     toutes les pages, page 00h rendue en dernier, ordre croissant sinon) ; § 9.3.3.3, table
+//     163 (page 03h, longueur 16h) ; § 9.3.3.7 (page 04h, longueur 16h). En-tête de quatre
+//     octets, sans descripteur de bloc.
+// [D] Hatari hdc.c:341-481 @ a03cd7c3 : géométrie fictive de 128 têtes × 32 secteurs (cylindre
+//     de 4 096 blocs) partagée par les pages 3 et 4, contenu de la page 00h, page 3Fh de
+//     68 octets. [F] Aucun disque réel n'est imité : ces valeurs ne servent qu'aux outils
+//     de partitionnement (HDX, ASV) qui les relisent.
 void Acsi::cmdModeSense() {
     Dev& dev = devs_[target_];
     dev.setLastBlockAddr = false;
     if (command_[3]) { status_ = HD_STATUS_ERROR; dev.lastError = HD_REQSENS_INVARG; return; }
 
+    constexpr uint32_t kHeads = 128, kSectors = 32, kCylinder = kHeads * kSectors;
     auto page00 = [&](uint8_t* buf) {
         buf[0] = 0; buf[1] = 14; buf[2] = 0; buf[3] = 8; buf[4] = 0;
         buf[5] = dev.hdSize >> 16; buf[6] = dev.hdSize >> 8; buf[7] = dev.hdSize;
         buf[8] = 0; buf[9] = 0; buf[10] = 2; buf[11] = 0;
         buf[12] = buf[13] = buf[14] = buf[15] = 0;
     };
+    auto page03 = [&](uint8_t* buf) {
+        std::memset(buf, 0, 24);
+        buf[0] = 3; buf[1] = 22;
+        buf[2] = uint8_t(kHeads >> 8); buf[3] = uint8_t(kHeads);         // pistes par zone
+        buf[10] = uint8_t(kSectors >> 8); buf[11] = uint8_t(kSectors);   // secteurs par piste
+        buf[12] = uint8_t(dev.blockSize >> 8); buf[13] = uint8_t(dev.blockSize);
+        buf[15] = 1;                                                     // entrelacement
+        buf[20] = 0x40;                                                  // HSEC
+    };
     auto page04 = [&](uint8_t* buf) {
+        const uint32_t cyls = uint32_t((uint64_t(dev.hdSize) + kCylinder - 1) / kCylinder);
+        std::memset(buf, 0, 24);
         buf[0] = 4; buf[1] = 22;
-        buf[2] = dev.hdSize >> 23; buf[3] = dev.hdSize >> 15; buf[4] = dev.hdSize >> 7;
-        buf[5] = 128;
-        for (int i = 6; i <= 19; i++) buf[i] = 0;
+        buf[2] = uint8_t(cyls >> 16); buf[3] = uint8_t(cyls >> 8); buf[4] = uint8_t(cyls);
+        buf[5] = uint8_t(kHeads);
         buf[20] = 0x1c; buf[21] = 0x20;          // 7200 tr/min
-        buf[22] = buf[23] = 0;
+    };
+    auto header = [](uint8_t* buf, int len) {
+        // [B] Seagate SCSI Commands Reference Manual, rév. H, §4.3.3, table 292.
+        // Mode Data Length exclut le premier octet, même si l'allocation tronque la réponse.
+        buf[0] = uint8_t(len - 1); buf[1] = buf[2] = buf[3] = 0;
     };
     uint8_t* buf;
     int responseLen = 0;
     switch (command_[2]) {
     case 0x00: responseLen = 16; buf = prepRespBuf(responseLen); page00(buf); break;
-    case 0x04:
-        responseLen = 28;
-        buf = prepRespBuf(responseLen);
-        // [B] Seagate SCSI Commands Reference Manual, rév. H, §4.3.3, table 292.
-        // Mode Data Length exclut le premier octet, même si l'allocation tronque la réponse.
-        buf[0] = uint8_t(responseLen - 1);
-        buf[1] = buf[2] = buf[3] = 0;
-        page04(buf + 4);
+    case 0x03: responseLen = 28; buf = prepRespBuf(responseLen); header(buf, responseLen); page03(buf + 4); break;
+    case 0x04: responseLen = 28; buf = prepRespBuf(responseLen); header(buf, responseLen); page04(buf + 4); break;
+    case 0x3f:
+        responseLen = 68; buf = prepRespBuf(responseLen); header(buf, responseLen);
+        page03(buf + 4); page04(buf + 28); page00(buf + 52);
         break;
-    case 0x3f: responseLen = 44; buf = prepRespBuf(responseLen); page04(buf + 4); page00(buf + 28);
-               buf[0] = 43; buf[1] = buf[2] = buf[3] = 0; break;
     default:   status_ = HD_STATUS_ERROR; dev.lastError = HD_REQSENS_INVARG; return;
     }
     // MODE SENSE(6), octet 4 : le périphérique ne doit jamais transférer plus
@@ -729,6 +751,17 @@ void Acsi::writeToDisk(const uint8_t* src, int len) {
         dev.lastError = st ? HD_REQSENS_INVARG : HD_REQSENS_OK;
         return;
     }
+    if (opcode_ == HD_VERIFY) {                         // VERIFY BytChk : comparer, ne rien écrire
+        const uint64_t bs = dev.blockSize ? dev.blockSize : 512;
+        const int blocks = int((uint64_t(len > 0 ? len : 0) + bs - 1) / bs);
+        std::vector<uint8_t> medium(std::size_t(blocks) * bs);
+        bool ok = false;
+        readBlocks(dev, dmaBlockAddr_, blocks, medium.data(), ok);
+        const bool same = ok && len >= 0 && std::memcmp(medium.data(), src, std::size_t(len)) == 0;
+        status_ = same ? HD_STATUS_OK : HD_STATUS_ERROR;
+        dev.lastError = same ? HD_REQSENS_OK : ok ? HD_REQSENS_MISCOMPARE : HD_REQSENS_NOSECTOR;
+        return;
+    }
     if (!dev.fp || dev.readOnly) { status_ = HD_STATUS_ERROR; dev.lastError = HD_REQSENS_WRITEERR; return; }
     // La borne LBA + count a été vérifiée à la réception du CDB, mais l'image de la cible
     // a pu être remontée (SD UltraSatan à chaud) avant l'ouverture du DMA : sans ce
@@ -762,6 +795,31 @@ void Acsi::writeToDisk(const uint8_t* src, int len) {
     int n = (int)fwrite(src, 1, len, dev.fp);
     const int flush = fflush(dev.fp);
     if (n != len || flush != 0) { status_ = HD_STATUS_ERROR; dev.lastError = HD_REQSENS_WRITEERR; }
+}
+
+// VERIFY(10). [B] SCSI-2, brouillon X3T9.2/375D rév. 10L, § 9.2.19, table 143 : BytChk à 0,
+// vérification du support sans données ; BytChk à 1, comparaison octet à octet avec les
+// données envoyées par l'initiateur, MISCOMPARE en cas d'écart ; longueur nulle sans
+// erreur. RelAdr n'est pas géré (commandes liées absentes) : INVALID FIELD IN CDB.
+// Le contrôle de bornes est celui de READ(10). La comparaison passe par writeToDisk,
+// qui reconnaît l'opcode VERIFY encore en cours (opcode_ est dans l'état).
+void Acsi::cmdVerify() {
+    Dev& dev = devs_[target_];
+    dev.lastBlockAddr = lba();
+    dev.setLastBlockAddr = true;
+    if (command_[1] & 0x01) { status_ = HD_STATUS_ERROR; dev.lastError = HD_REQSENS_INVARG; return; }
+    if (!dev.fp) { status_ = HD_STATUS_ERROR; dev.lastError = HD_REQSENS_NOSECTOR; return; }
+    const uint32_t n = uint32_t(count());
+    if (n && (dev.lastBlockAddr >= dev.hdSize || n > dev.hdSize - dev.lastBlockAddr)) {
+        status_ = HD_STATUS_ERROR; dev.lastError = HD_REQSENS_INVADDR; return;
+    }
+    status_ = HD_STATUS_OK; dev.lastError = HD_REQSENS_OK;
+    if (!(command_[1] & 0x02) || !n) return;            // BytChk = 0 ou longueur nulle
+    dataLen_ = int(n * dev.blockSize);
+    prepRespBuf(dataLen_);
+    dmaWrite_ = true;                                   // données de l'initiateur à comparer
+    dmaTarget_ = target_;
+    dmaBlockAddr_ = dev.lastBlockAddr;
 }
 
 void Acsi::cmdSeek() {
@@ -813,7 +871,19 @@ void Acsi::emulateCommand() {
     case HD_WRITE_SECTOR1: cmdWriteSector(); break;
     case HD_INQUIRY:       cmdInquiry(); break;
     case HD_SEEK:          cmdSeek(); break;
-    case HD_SHIP:          status_ = 0xFF; break;
+    case HD_SHIP:
+        // [B] SCSI-2, brouillon X3T9.2/375D rév. 10L, § 9.2.17, table 141 : sur le bus SCSI,
+        //     1Bh est START STOP UNIT. Le disque virtuel est toujours prêt : démarrer,
+        //     arrêter ou éjecter rend GOOD sans changer l'accès au support. [F] Un vrai
+        //     disque arrêté refuserait ensuite les accès (NOT READY) jusqu'au démarrage.
+        // [D] Sur ACSI, Hatari hdc.c @ a03cd7c3 traite 1Bh en SHIP et rend le statut $FF.
+        if (scsiBus_) { status_ = HD_STATUS_OK; dev.lastError = HD_REQSENS_OK; dev.setLastBlockAddr = false; }
+        else status_ = 0xFF;
+        break;
+    case HD_VERIFY:                                     // SCSI seulement : ACSI comme Hatari
+        if (scsiBus_) cmdVerify();
+        else { status_ = HD_STATUS_ERROR; dev.lastError = HD_REQSENS_OPCODE; dev.setLastBlockAddr = false; }
+        break;
     case HD_REQ_SENSE:     cmdRequestSense(); break;
     case HD_MODESELECT:
         status_ = HD_STATUS_OK; dev.lastError = HD_REQSENS_OK; dev.setLastBlockAddr = false; break;

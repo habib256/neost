@@ -22,6 +22,11 @@
 - **Grades du TT.** Adresses du DMA SCSI, largeur des ports d'E/S, horloges et adresses du SCC,
   TAI du MFP2 à la masse, période ligne VGA : passés en [B] après relecture du manuel (OCR) et du
   schéma. Contradiction interne du manuel sur les GPR du SCU notée dans `Scu.hpp`.
+- **Cible SCSI-2.** START STOP UNIT rend GOOD sur le bus SCSI ; VERIFY(10) compare les données ;
+  MODE SENSE sert les pages 03h et 3Fh (68 octets) ; READ(12) est refusé comme opcode invalide ;
+  un message étendu (SDTR) est rejeté par MESSAGE REJECT ([B] brouillon SCSI-2 X3T9.2/375D
+  rév. 10L). La page 4 compte des cylindres de 4 096 blocs, comme la page 3 ([D] Hatari
+  `a03cd7c3`), sur ACSI aussi.
 
 ## 2026-12-03 — Chasse aux bugs en cinq zones ; Moira `5011f37f` ; format d'état v73
 

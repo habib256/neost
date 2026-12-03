@@ -290,4 +290,11 @@ private:
     void cmdSeek();
     void cmdFormatDrive();
     void cmdReportLuns();
+    void cmdVerify();
+
+    bool scsiBus_ = false;              // cibles du bus SCSI du TT (cf. setScsiBus)
+public:
+    // Configuration, hors état : les cibles sont-elles sur le bus SCSI (TT) et non ACSI ?
+    // Seul START STOP UNIT (1Bh, SHIP sur ACSI) en dépend.
+    void setScsiBus(bool scsi) { scsiBus_ = scsi; }
 };
