@@ -910,8 +910,9 @@ void testMachineIoBlocks() {
     check(tag(vf, 0xFF9800) == "videl-palette" && tag(vf, 0xFF8282) == "videl" && tag(vf, 0xFF82C2) == "videl"
           && tag(vf, 0xFF8963) == "nvram" && tag(vf, 0xFF8007) == "falcon-cfg" && tag(vf, 0xFF8941) == "gpio",
           "Falcon: Videl, NVRAM, configuration and GPIO named");
-    check(tag(vf, 0xFF8400) != "tt-palette" && tag(vt, 0xFF9800).empty() && tag(vf, 0xFFA200).empty(),
-          "a block is named only where this machine decodes it (no DSP: not decoded)");
+    check(tag(vf, 0xFF8400) != "tt-palette" && tag(vt, 0xFF9800).empty() && tag(vt, 0xFFA200).empty()
+          && tag(vf, 0xFFA200) == "dsp" && tag(vs, 0xFFA207).empty(),
+          "a block is named only where this machine decodes it (DSP host port on the Falcon only)");
     bool none = true;
     for (uint32_t a : {0xFF8400u, 0xFF8262u, 0xFF8781u, 0xFF8701u, 0xFF8963u, 0xFF8C01u, 0xFF9800u, 0xFF8282u,
                        0xFF8007u, 0xFF8941u}) {

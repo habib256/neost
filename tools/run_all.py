@@ -275,6 +275,8 @@ FULL = FAST + [
      [sys.executable, str(TOOLS / "run_falcon_boot.py"), "404", "--mem", "14m"]),
     ("Falcon030 TOS 4.04, disquette HD 1,44 Mo (densité $FF860E)",
      [sys.executable, str(TOOLS / "run_falcon_boot.py"), "404", "--hd"]),
+    ("Falcon030 DSP56001 : Dsp_ExecBoot et Dsp_BlkUnpacked depuis un programme AUTO",
+     [sys.executable, str(TOOLS / "run_falcon_dsp.py")]),
     ("NetUSBee USB4TOS (clavier, souris, fichiers disque via les pilotes réels)",
      [sys.executable, str(TOOLS / "run_netusbee_boot.py")]),
     # Traces temporelles contre Hatari : références publiques, pas d'oracle local

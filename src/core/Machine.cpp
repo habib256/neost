@@ -168,6 +168,12 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     // [B] Falcon030 Service Guide C303062-001 § 2.3.4 : PCLK 8 MHz, RTxCA/B 3,672 MHz,
     // TRxCB 2,4576 MHz, TRxCA par le connecteur LAN — les horloges du Mega STE dans Scc.
     bus.scc     = machineHasScc(machine) ? &scc : nullptr;
+    bus.dsp     = machineHasDsp(machine) ? &dsp : nullptr;
+    bus.dspSync = [this] { syncDsp(); };
+    bus.dspHostChanged = [this] { armDspSlice(); };
+    dsp.setHreqListener(&Machine::onDspHreq, this);
+    // A/B du saut des boucles d'attente du DSP (NEOST_DSP_SPIN_SKIP=0 : pas à pas).
+    if (const char* e = std::getenv("NEOST_DSP_SPIN_SKIP")) dsp.setSpinSkip(std::atoi(e) != 0);
     // Joypads STE ($FF9200/02) : seul le Mega STE expose les DIP switches motherboard
     // dans l'octet haut de $FF9200 (cf. StePads / IoMemTabMegaSTE_DIPSwitches_Read).
     bus.stePads.setMegaSte(machine == MachineType::MegaSte);
@@ -289,6 +295,7 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
         // Fdc.cpp) — l'appeler à chaque écriture du port A est donc sûr, et c'est
         // exactement ce que fait Hatari.
         fdc.refreshDriveSide();
+        if (machineType_ == MachineType::Falcon) applyDspReset();
         if (ports.hasSerial()) { ports.onPortA(a, sched.now(), mfp); cpu.updateIpl(); }
         if (!mfp.loopback()) return;        // connecteur non branché → lignes inertes
         // ⚠ Le port A du PSG est ACTIF BAS : bit=0 → ligne ASSERTÉE. Convention établie
@@ -394,6 +401,7 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     applyAudioPath();
 
     installSchedulerCallbacks();
+    powerOnDsp();                  // Falcon : DSP sous tension, tenu en reset par le PSG
     // Coroutine de runFrame (cf. parkedInInstruction) : sa pile (16 Mio réservés, engagés
     // à l'usage) est prise ici. NEOST_NO_FIBER=1 rend le comportement d'un seul tenant.
     const char* noFiber = std::getenv("NEOST_NO_FIBER");
@@ -403,6 +411,64 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
 // -----------------------------------------------------------------------------
 //  Ordonnanceur : câblage des handlers et programmation d'une trame.
 // -----------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
+//  DSP56001 du Falcon : horloge, reset par le PSG, port hôte, HREQ (lot B2).
+// ---------------------------------------------------------------------------
+uint64_t Machine::dspCycleAt(int64_t t) const {
+    // Unités du Scheduler (MCLK / 4, quartz de la région) → cycles de l'oscillateur
+    // 32 MHz du DSP (kDspOscHz), sans débordement ni dérive : quotient et reste.
+    const int64_t hz = neost::pacing::busHzExact();
+    const int64_t u = t > dspEpoch_ ? t - dspEpoch_ : 0;
+    return uint64_t(u / hz) * uint64_t(kDspOscHz) + uint64_t((u % hz) * kDspOscHz / hz);
+}
+
+void Machine::syncDsp() {
+    if (!bus.dsp) return;
+    dsp.runUntil(dspCycleAt(sched.liveNow()));
+}
+
+void Machine::powerOnDsp() {
+    if (!bus.dsp) return;
+    dsp.powerOn();
+    dspEpoch_ = sched.liveNow();
+    mfp.setDspLine(false);
+    applyDspReset();
+}
+
+// [B] Schéma Falcon030 rév. A feuille 2 (lu sur image) : IOA4 du YM-3439 (U17) → inverseur
+// U25 (74HCT04) → XDSPRESET → RESET (broche 75) du DSP56001 (feuille 13). IOA4 = 1 tient
+// le DSP en reset ; le port A vaut $FF au reset du PSG, d'où un DSP arrêté jusqu'à ce que
+// TOS abaisse IOA4. [B] Toolkit v1.1 (1993-02-01), schéma-bloc : « DSP Reset » sur le PSG.
+// [D] Hatari psg.c:439-447 @ a03cd7c3 : même bit, même sens (« DSP reset? »).
+void Machine::applyDspReset() {
+    if (!bus.dsp) return;
+    syncDsp();
+    dsp.setResetLine((psg.portALines() & 0x10) != 0);
+    armDspSlice();
+}
+
+void Machine::armDspSlice() {
+    if (!bus.dsp) return;
+    // HREQ ne peut monter du fait du DSP que si l'hôte l'a autorisée (ICR bits 0-1,
+    // [B] UM § 10.2.3.2 p. 10-18/10-19) et que le DSP exécute. Sinon : rattrapage à
+    // l'accès suivant ou à la VBL.
+    const Dsp56001::Run run = dsp.runState();
+    const bool need = (dsp.hostPeek8(Dsp56001::ICR) & 0x03) &&
+                      (run == Dsp56001::Run::Normal || run == Dsp56001::Run::Wait);
+    if (!need) { sched.cancel(Scheduler::DSP); return; }
+    if (sched.rawCyclesUntil(Scheduler::DSP) == INT64_MIN)
+        sched.schedule(Scheduler::DSP, sched.liveNow() + kDspSliceUnits);
+}
+
+// [B] Schéma rév. A feuille 13 : HREQ (broche 65) sur le fil XMFPINT, OU câblé de l'IRQ
+// niveau 6 du MFP (feuille 2, MC68901 U31) ; [B] Service Guide § 2.3.3.2 : GPIP3 =
+// « interrupt input for the DSP ». Le niveau 6 lit dsp.hreq() (Cpu68k), GPIP3 suit la ligne.
+void Machine::onDspHreq(void* ctx, bool level) {
+    auto* m = static_cast<Machine*>(ctx);
+    m->mfp.setDspLine(level);
+    m->cpu.updateIpl();
+}
+
 void Machine::installSchedulerCallbacks() {
     // Passage de trame pendant un blit HOG parti dans le quantum CPU (cf.
     // Scheduler::addStolenCycles et rollFrameInInstruction_).
@@ -512,6 +578,7 @@ void Machine::installSchedulerCallbacks() {
     // Tranche non-hog du blitter (64 accès bus / 64 accès CPU) : la fin de blit
     // peut lever l'IRQ GPIP3 (canal 3 MFP) → IPL recalculé.
     sched.setCallback(Scheduler::BLITTER, [this] { blitter.onSlice(); cpu.updateIpl(); });
+    sched.setCallback(Scheduler::DSP, [this] { syncDsp(); armDspSlice(); cpu.updateIpl(); });
     // RESTART compteur vidéo fin de trame (Video_RestartVideoCounter) : la fréquence
     // du registre sync est relue À CET INSTANT (live, comme Hatari relit $FF820A) —
     // le restart n'a lieu que si elle correspond à la ligne (50 Hz↔310, 60 Hz↔260).
@@ -844,6 +911,7 @@ void Machine::onVbl() {
         rtc.setSecondCycles(static_cast<int64_t>(lpf_) * cpl_ * shifter.refreshHz());
     }
     fdc.onVbl();    // Mediach : compter les VBL réels, même si la fréquence change
+    if (bus.dsp) syncDsp();   // DSP sans observateur : rattrapé une fois par trame
     // DIAG beam-sync : dépassement (carry) du service VBL vs cycle théorique 64/68
     // = équivalent du pending_cyc d'Hatari (video_vbl). Compare la phase CPU↔faisceau.
     static const bool vblTrace = std::getenv("NEOST_VBL_TRACE") != nullptr;
@@ -1375,6 +1443,15 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     mapAt("scc", ar.saveSize());   // inclut l'ACSI
     scc.serialize(ar);                                          // SCC Z85C30
     if (machineType_ == MachineType::Tt) bus.ttScsi.serialize(ar);
+    if (machineType_ == MachineType::Falcon) {
+        // Sections du Falcon, dans cet ordre (lot K ; l'état Falcon est encore refusé
+        // par saveState/loadState, ce bloc n'est donc pas atteint) : « falcon-dsp » ici ;
+        // réservées à sa suite : « falcon-bus » (VIDEL, palette, $FF8006/07, GPIO, NVRAM),
+        // re-dérivées de ces puces au chargement (Mfp::setFalconWiring).
+        mapAt("falcon-dsp", ar.saveSize());
+        ar(dspEpoch_);
+        dsp.serialize(ar);
+    }
     mapAt("ne2000", ar.saveSize());
     ne2000.serialize(ar);   mapAt("usatan",  ar.saveSize());   // NE2000/EtherNEC (v10)
     usatan.serialize(ar);   mapAt("isp1160", ar.saveSize());   // UltraSatan (v12)

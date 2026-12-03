@@ -32,6 +32,7 @@
 #include "io/MidiAcia.hpp"
 #include "io/GemdosHd.hpp"
 #include "io/Scc.hpp"
+#include "io/Dsp56001.hpp"
 #include "io/Ne2000.hpp"
 #include "io/UltraSatan.hpp"
 #include "io/Isp1160.hpp"
@@ -158,6 +159,7 @@ public:
             mfpTt.reset();
         }
         psg.reset(); dmasnd.reset(/*cold=*/false); mfp.reset();
+        applyDspReset();           // Falcon : port A du PSG au repos → DSP tenu en reset
         shifter.reset();           // Video_Reset : scroll/linewidth/offset différé STE, glue
         fdc.reset(/*cold=*/false); // FDC_Reset : commande/DMA en vol annulés
         blitter.reset();           // Blitter_Reset : blit en vol annulé, BUSY retombe
@@ -196,6 +198,7 @@ public:
             mfpTt.reset();
         }
         psg.reset(); dmasnd.reset(/*cold=*/true); mfp.reset();
+        powerOnDsp();              // Falcon : RAM du DSP effacée, puis reset par le PSG
         shifter.reset();           // cf. reset() : couverture Hatari reset.c
         fdc.reset(/*cold=*/true);
         blitter.reset(/*cold=*/true); // miroir MMIO brut effacé à la mise sous tension
@@ -253,6 +256,8 @@ public:
         mfp.setHasBlitter(machineHasBlitter(machine));   // GPIP3 : pull-up R4 sans blitter
         mfp.setFalconWiring(machine == MachineType::Falcon);
         bus.scc         = machineHasScc(machine) ? &scc : nullptr;
+        bus.dsp         = machineHasDsp(machine) ? &dsp : nullptr;
+        powerOnDsp();
         if (machine == MachineType::Tt) scc.setTtClock([this] { return mfpTt.timerCOutputDivider(); });
         else scc.setTtClock({});
         glue.memConfig_ = memConfigForBytes(ramBytes);
@@ -447,6 +452,23 @@ public:
     // que le frontend n'a pas appelé gemdos.setDirectory(...) — cf. io/GemdosHd.hpp.
     GemdosHd  gemdos{bus, cpu};
     Scc       scc;     // SCC série Z85C30 ($FF8C80) — Mega STE, TT et Falcon (cf. ctor/reconfigure)
+    // DSP56001 du Falcon (bus.dsp posé sur Falcon seulement). Il avance par rattrapage :
+    // à chaque accès au port hôte, à chaque VBL et, tant qu'une interruption hôte peut
+    // monter, par tranches de la source Scheduler::DSP (cf. Machine.cpp, syncDsp).
+    Dsp56001  dsp;
+    // Amène le DSP à l'instant présent (horloge live). Sans effet hors Falcon.
+    void syncDsp();
+    // Oscillateur du DSP. [B] Schéma Falcon030 rév. A (Atari Microsystems Dallas,
+    // 28-06-1992, sha256 4b376495…) feuille 13, lu sur image : U37 « OSC » → net DSP_32M →
+    // EXTAL (broche 74) de U38, distinct de l'horloge 32MHZ de la région (feuille 1 : Y3
+    // 32,084988 MHz en PAL, U65 32,215905 en NTSC) qui pilote le COMBEL (feuille 3, CLK32).
+    // [B] Service Guide C303062-001, nomenclature commune : « OSC 32MHZ 8P W/DIS » ;
+    // § 2.3.11.1 : EXTAL « External 32 MHz clock input ».
+    static constexpr int64_t kDspOscHz = 32000000;
+    // Tranche d'exécution du DSP quand HREQ peut monter (ICR : RREQ ou TREQ), en unités
+    // du Scheduler. [F] Choisie au coût mesuré (docs/FALCON_BRINGUP.md) : la date d'un
+    // front de HREQ peut retarder d'autant (8 µs) sur le fer.
+    static constexpr int64_t kDspSliceUnits = 64;
     // Carte réseau NE2000 sur le port cartouche (EtherNEC, extension NeoST,
     // INACTIVE par défaut). Le backend physique (NetBackend) est posé par le
     // frontend. Exclusive d'une cartouche montée (mêmes adresses $FA0000).
@@ -615,6 +637,13 @@ private:
     bool usatanOn_ = false;    // UltraSatan attaché (config, hors snapshot — cf. flags d'état)
     // Câble les callbacks de l'ordonnanceur (appelé une fois, au constructeur).
     void installSchedulerCallbacks();
+    // --- DSP56001 (Falcon) ---------------------------------------------------------
+    int64_t dspEpoch_ = 0;            // date Scheduler du cycle DSP 0 (mise sous tension)
+    uint64_t dspCycleAt(int64_t t) const;
+    void powerOnDsp();                // mise sous tension : RAM effacée, horloge ancrée
+    void applyDspReset();             // RESET du DSP = /IOA4 du PSG
+    void armDspSlice();               // (dés)arme Scheduler::DSP selon ICR et l'état du DSP
+    static void onDspHreq(void* ctx, bool level);
     // Arme le premier événement de chaque source pour la trame courante.
     void scheduleFrameEvents(bool scheduleVbl = true);
     void beginFrame_();     // amorce une trame (ancre + événements) — cf. runFrame/stepInstruction
