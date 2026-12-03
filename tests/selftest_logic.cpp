@@ -191,6 +191,7 @@ int testMfpStateForgery(); // save-state : source pendante sans date rejetée
 int testStateRefusal();    // reprise refusée ou acceptée pendant une instruction garée
 int testCpuGlue();         // largeur d'accès, broches au reset, plusieurs machines, FMOVE 68881
 int testFdcLiveMedia(); // sélection live et validation CHS du nouveau média
+int testGemdosContent(); // état et contenu des fichiers ouverts : autre session, retour arrière, anticipation, coût
 int testGemdosNames();    // noms à séparateur final ou joker, états après Fsfirst raté ou fichier en lecture seule
 int testMediaWriteback(); // réécriture des images et compagnons de l'utilisateur, reprise d'état avec médias
 int testArchiveTotal();   // taille totale des disquettes d'un zip
@@ -5873,6 +5874,7 @@ int main() {
     if (const int failures = testStateRefusal()) g_fail += failures; else ++g_ok;
     if (const int failures = testCpuGlue()) g_fail += failures; else ++g_ok;
     if (const int failures = testFdcLiveMedia()) g_fail += failures; else ++g_ok;
+    if (const int failures = testGemdosContent()) g_fail += failures; else ++g_ok;
     if (const int failures = testGemdosNames()) g_fail += failures; else ++g_ok;
     if (const int failures = testMediaWriteback()) g_fail += failures; else ++g_ok;
     if (const int failures = testArchiveTotal()) g_fail += failures; else ++g_ok;
