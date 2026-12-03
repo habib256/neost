@@ -1103,7 +1103,7 @@ static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
 // A17 (2026-08-27) : le numéro de version vivait EN DUR à deux endroits (écriture ici,
 // contrôle dans loadStateFile) — et ils s'étaient déjà désynchronisés : le message de
 // rejet annonçait « writes v16 » alors que le build écrivait v17. Constante unique.
-static constexpr uint16_t kStateVersion = 73; // v73 : champ ID d'une piste .st réécrite (Fdc) ; v72 : INF virtuel du démarrage automatique (GemdosHd) ; v71 : trame de bus error autoportante du 68030 (complétion seule, fautes imbriquées, RM) ; v70 : cycle de donnée fautif du 68030 (DataCycle) ; v69 : Moira 6, prélecture EDB et registres CPU par champ.
+static constexpr uint16_t kStateVersion = 73; // v73 : champ ID d'une piste .st réécrite (Fdc), calque ACSI absolu (Acsi::setOverlayOrigin) ; v72 : INF virtuel du démarrage automatique (GemdosHd) ; v71 : trame de bus error autoportante du 68030 (complétion seule, fautes imbriquées, RM) ; v70 : cycle de donnée fautif du 68030 (DataCycle) ; v69 : Moira 6, prélecture EDB et registres CPU par champ.
 // v68 : historique des mots CPU pour le busdisplay vidéo ; v67 : anti-rebond IKBD $19, liaison ACIA→SCI (trame, BREAK), BREAK reçu par le MFP ; v66 : Shifter::scrollWrites_ ($FF8264/65 en plein DE) ; v65 : RTL8019AS : CLDA, 9346CR, BPAGE, CONFIG0-3 (v64 : empreintes ACSI, NE2000 TSR/RSR/CNTR, GEMDOS ProcPaths::ran, Shifter noscroll ; v63 : 40 handles hôte en 88..127 ; v62 : Fforce par processus, handle détruit ; v61 : processus, attributs, alias 8.3)
 static uint32_t stateCrc32(const uint8_t* p, std::size_t n);   // défini plus bas
 bool Machine::setTtRamSize(std::size_t bytes) {
@@ -1685,8 +1685,7 @@ bool Machine::stateHeaderOk(const uint8_t* data, std::size_t n) {
     const uint8_t  flags  = data[13];
     uint32_t cartFp; std::memcpy(&cartFp, data + 14, 4);
     uint32_t romFp;  std::memcpy(&romFp,  data + 18, 4);
-    const uint32_t curRomFp = bus.rom.empty() ? 0u
-                                              : stateCrc32(bus.rom.data(), bus.rom.size());
+    const uint32_t curRomFp = romFingerprint();
     if (romFp != curRomFp) {
         // La version TOS contrôlée plus haut ne suffit PAS : tos104us/uk/fr/de/es portent
         // toutes $0104, tos106* toutes $0106, etos192us et etos192fr aussi $0104. Un état
@@ -1969,16 +1968,28 @@ bool Machine::isStateWithMedia(const uint8_t* data, std::size_t n) {
 }
 
 bool Machine::stateWithMediaConfig(const uint8_t* data, std::size_t n, uint8_t& machine,
-                                   uint32_t& ram, uint16_t& tos) {
+                                   uint32_t& ram, uint16_t& tos, uint32_t& rom) {
     const uint8_t* st; const uint8_t* media; uint32_t len; std::size_t mediaLen;
     std::string why;
     if (!splitMediaState(data, n, st, len, media, mediaLen, why) || len < kStateHeaderSize) return false;
     uint32_t magic; std::memcpy(&magic, st, 4);
-    if (magic != 0x4E535453u) return false;
+    uint16_t version; std::memcpy(&version, st + 4, 2);
+    if (magic != 0x4E535453u || version != kStateVersion) return false;
+    // L'appelant reconstruit une machine sur ces champs : pas pour un état abîmé.
+    uint32_t stCrc, mediaCrc;
+    std::memcpy(&stCrc, st + kStateCrcOffset, 4);
+    std::memcpy(&mediaCrc, media + mediaLen, 4);
+    if (stCrc != stateCrc32(st + kStateHeaderSize, len - kStateHeaderSize)
+        || mediaCrc != stateCrc32(media, mediaLen)) return false;
     machine = st[6];
     std::memcpy(&ram, st + 7, 4);
     std::memcpy(&tos, st + 11, 2);
+    std::memcpy(&rom, st + 18, 4);
     return true;
+}
+
+uint32_t Machine::romFingerprint() const {
+    return bus.rom.empty() ? 0u : stateCrc32(bus.rom.data(), bus.rom.size());
 }
 
 bool Machine::stateWithMediaHeaderOk(const uint8_t* data, std::size_t n) {

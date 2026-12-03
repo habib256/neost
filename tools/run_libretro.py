@@ -1968,6 +1968,412 @@ def case_drive_leds(module, work):
 # --- fin du lot C ---------------------------------------------------------------------
 
 
+def case_osk_help_release(module, work):
+    """Aide ouverte pendant qu'un bouton tient une touche du clavier virtuel : relâcher le
+    bouton relâche la touche (avant le 2026-12-03 elle restait tenue, répétée par le TOS),
+    pause de l'aide ou non."""
+    hold = lambda btns, n: [frozenset(btns)] * n
+    for pause in ("enabled", "disabled"):
+        c = osk_core(module, work / pause, {"neost_help_pause": pause})
+        play(c, hold({"L3"}, 3) + hold((), 3) + hold({"A"}, 3) + hold({"A", "START"}, 3) + hold((), 5)
+             + hold({"B"}, 3) + hold((), 5))
+        c.run(200)
+        got = osk_typed(c)
+        assert 1 <= len(got) <= 2, f"help pause {pause}: key stuck, typed {got!r}"
+        c.close()
+    return "a key held when help opens is released with its button"
+
+
+def case_input_generic_analog(module, work):
+    """Un frontend qui pose le type générique RETRO_DEVICE_ANALOG garde la manette."""
+    c = joy_core(module, work)
+    c.set_port(0, 5)
+    press(c, 0, {"B"})
+    got = joy_log(c)
+    assert (1, 0x80) in got, f"fire lost with RETRO_DEVICE_ANALOG: {got}"
+    return "RETRO_DEVICE_ANALOG reads as the default joypad"
+
+
+def case_cheats_unload(module, work):
+    """Les triches d'un contenu ne survivent ni à son déchargement ni à retro_deinit."""
+    c, media = core(module, work)
+    assert c.load(media / "diskA.st")
+    c.run(5)
+    _cheat(c, 0, True, "07F000:DEADBEEF")
+    c.run(2)
+    assert _be32(c.ram(), 0x7F000) == 0xDEADBEEF
+    c.lib.retro_unload_game()
+    assert c.load(media / "PDATS295.msa")
+    c.run(5)
+    assert _be32(c.ram(), 0x7F000) != 0xDEADBEEF, "cheat of the previous game applied"
+    _cheat(c, 0, True, "07F000:DEADBEEF")
+    c.close()
+    c.lib.retro_init()
+    assert c.load(media / "PDATS295.msa")
+    c.run(5)
+    assert _be32(c.ram(), 0x7F000) != 0xDEADBEEF, "cheat survived retro_deinit"
+    return "cheats dropped at unload and deinit"
+
+
+def case_siblings_many(module, work):
+    """Plus de disquettes sœurs que la liste n'en garde : celle qu'on demande est montée."""
+    import ctypes as C
+    c, media = core(module, work)
+    names = [f"Game {i}.{e}" for i in range(1, 10) for e in ("st", "msa", "dim")]
+    for n in names:
+        shutil.copy(media / "diskA.st", media / n)
+    for n in names:
+        assert c.load(media / n), n
+        buf = C.create_string_buffer(512)
+        assert c.disk.get_image_path(c.disk.get_image_index(), buf, 512)
+        assert Path(buf.value.decode()).name == n, f"{n} asked, {buf.value.decode()} mounted"
+        c.lib.retro_unload_game()
+    return f"{len(names)} siblings, each mounted as asked"
+
+
+def case_zip_odd_names(module, work):
+    """Archive de disquettes aux noms que la liste .m3u lirait de travers (« # », « | »)."""
+    import zipfile
+    c, media = core(module, work)
+    odd = [("#1 Game.st", "#2 Game.st")]
+    if os.name != "nt":                             # « | » interdit dans un nom Windows
+        odd.append(("Game|a.st", "Game|b.st"))
+    for names in odd:
+        with zipfile.ZipFile(media / "Multi.zip", "w") as z:
+            for n in names:
+                z.write(media / "diskA.st", n)
+        assert c.load(media / "Multi.zip"), f"{names}: {c.messages[-1:]}"
+        assert c.disk.get_num_images() == 2, names
+        c.lib.retro_unload_game()
+    return "names with # and | open"
+
+
+def case_zip_interrupted(module, work):
+    """Extraction d'archive interrompue (écriture refusée en cours de fichier) : rien de
+    tronqué n'est gardé, le chargement suivant extrait l'image entière."""
+    import zipfile
+    if os.name == "nt":
+        return "skipped on Windows (no RLIMIT_FSIZE)"
+    import resource
+    import signal
+    signal.signal(signal.SIGXFSZ, signal.SIG_IGN)
+    c, media = core(module, work)
+    with zipfile.ZipFile(media / "Game.zip", "w") as z:
+        z.write(media / "diskA.st", "Game.st")
+    soft, hard = resource.getrlimit(resource.RLIMIT_FSIZE)
+    resource.setrlimit(resource.RLIMIT_FSIZE, (300000, hard))
+    first = c.load(media / "Game.zip")
+    resource.setrlimit(resource.RLIMIT_FSIZE, (soft, hard))
+    assert not first, "a truncated extraction was loaded"
+    assert c.load(media / "Game.zip"), c.messages
+    got, = (work / "saves").rglob("Game.st")
+    want = (media / "diskA.st").stat().st_size
+    assert got.stat().st_size == want, f"cached image {got.stat().st_size} bytes, expected {want}"
+    assert not list((work / "saves").rglob("*.part-*"))
+    return "interrupted extraction leaves nothing; the next load unpacks the whole image"
+
+
+def boot_failure_floppy(media):
+    """Disquette qui devait démarrer seule (\\AUTO) et laisse la machine au bureau."""
+    write_prg(media / "QUIT.PRG", [0x4267, 0x4E41])          # clr.w -(sp) ; trap #1 : Pterm0
+    write_floppy(media / "Boots.st", {"AUTO/QUIT.PRG": (media / "QUIT.PRG").read_bytes(), "DATA.BIN": b"x" * 100})
+    return media / "Boots.st"
+
+
+def case_tos_fallback_runahead(module, work):
+    """Repli de TOS sous anticipation, entre deux ROM de même version (EmuTOS FR et US,
+    $0104) : l'état d'avant le redémarrage reconstruit l'ancienne machine et s'y charge."""
+    import hashlib
+    c, media = core(module, work, {"neost_clock": "fixed"})
+    disk = boot_failure_floppy(media)
+
+    def play(ahead):
+        assert c.load(disk)
+        seen, n = [], len(c.messages)
+        for f in range(800):
+            live = ahead and f >= 480                         # le repli vient vers la trame 550
+            c.av_enable = 0 if live else 3
+            c.run(1)
+            if f >= 480:
+                seen.append(hashlib.sha1(c.ram()).hexdigest())
+            if live:
+                s = c.save_state()
+                assert s, f"serialize refused at frame {f}"
+                for k in range(2):
+                    c.av_enable = 3 if k else 0
+                    c.run(1)
+                assert c.load_state(s), f"state of frame {f} refused after the run-ahead frames"
+        c.av_enable = 3
+        msgs = c.messages[n:]
+        c.lib.retro_unload_game()
+        return seen, msgs
+    plain, msgs = play(False)
+    assert any("restarted with EmuTOS US" in m for m in msgs), msgs
+    ahead, _ = play(True)
+    bad = next((i for i in range(len(plain)) if plain[i] != ahead[i]), None)
+    assert bad is None, f"run-ahead diverged at frame {480 + bad}"
+    return "TOS fallback (same version, other ROM) replayed under run-ahead"
+
+
+def case_netplay_join_after_tos_fallback(module, work):
+    """Invité qui rejoint après le repli de TOS de l'hôte : même version, autre ROM — il
+    prend la ROM de l'état. Un en-tête à la RAM absurde, ou un état abîmé, est refusé sans
+    toucher à sa session."""
+    import hashlib
+    host, media = core(module, work / "host", {"neost_clock": "fixed"})
+    assert host.load(boot_failure_floppy(media))
+    host.run(900)
+    assert any("restarted with EmuTOS US" in m for m in host.messages), host.messages
+    blob = host.save_state()
+    ahead = []
+    for _ in range(60):
+        host.run(1)
+        ahead.append(hashlib.sha1(host.ram()).hexdigest())
+    host.lib.retro_unload_game()
+    shutil.rmtree(work / "host" / "saves")
+    guest, gmedia = core(module, work / "guest", {"neost_clock": "fixed"})
+    assert guest.load(boot_failure_floppy(gmedia))
+    guest.run(30)
+    guest.savestate_context = 3
+    before = guest.save_state()
+    for ram in (0x10, 0x10001, 5000001, 3 << 20):
+        forged = bytearray(blob)
+        forged[14 + 7:14 + 11] = ram.to_bytes(4, "little")
+        assert not guest.load_state(bytes(forged)), f"RAM size {ram:#x} of a forged header accepted"
+        assert guest.save_state() == before, f"RAM size {ram:#x}: guest session changed"
+    broken = bytearray(blob)
+    broken[14 + 5000] ^= 0xFF
+    assert not guest.load_state(bytes(broken)) and guest.save_state() == before, "damaged state changed the session"
+    assert guest.load_state(blob), "the guest refused the host's state after its TOS fallback"
+    for i, h in enumerate(ahead):
+        guest.run(1)
+        assert hashlib.sha1(guest.ram()).hexdigest() == h, f"guest diverged from the host at frame {i}"
+    return "guest takes the host's ROM after its fallback; forged RAM sizes and damaged states refused untouched"
+
+
+def case_state_callback_key(module, work):
+    """Touche tenue par le rappel clavier au moment de la sauvegarde (F2 de la sauvegarde
+    rapide) : relâchée dans l'état repris si l'hôte ne la tient plus ; tenue encore, la
+    reprise n'envoie rien et une reprise par trame joue comme sans reprise ; un redémarrage
+    de la Machine pendant la tenue ne perd pas le relâchement."""
+    c = osk_core(module, work)
+    c.key("a", True)
+    c.run(3)
+    blob = c.save_state()
+    c.key("a", False)
+    c.run(100)
+    assert osk_typed(c) == b"a"
+    assert c.load_state(blob)
+    c.run(200)
+    got = osk_typed(c)
+    assert 1 <= len(got) <= 2, f"key stuck after the state was loaded: {got!r}"
+    c.tap("b")
+    c.run(20)
+    assert osk_typed(c) == got + b"b", osk_typed(c)
+
+    start = c.save_state()
+    script = [("c", True)] + [None] * 60 + [("c", False)] + [None] * 10 + [("LSHIFT", True), ("d", True)] + [None] * 4 \
+        + [("d", False), ("LSHIFT", False)] + [None] * 30
+    out = []
+    for ahead in (False, True):
+        assert c.load_state(start)
+        for ev in script:
+            if ev:
+                c.key(*ev)
+            c.av_enable = 0 if ahead else 3
+            c.run(1)
+            if ahead:
+                s = c.save_state()
+                for k in range(2):
+                    c.av_enable = 3 if k else 0
+                    c.run(1)
+                assert c.load_state(s)
+        c.av_enable = 3
+        c.run(1)
+        s = c.save_state()
+        out.append((osk_typed(c), osk_parts(s)[0]))
+    assert out[0][0] == out[1][0], (out[0][0], out[1][0])
+    assert out[0][1] == out[1][1], f"run-ahead state differs: {state_diff(out[0][1], out[1][1])}"
+    return f"typed {out[0][0]!r} with and without run-ahead; nothing stuck after a load"
+
+
+def _flopwr_twice_prg(dev, first, second):
+    """Flopwr de `first` (piste 79, face 1, secteur 9) du lecteur `dev`, « ONE! » à $604,
+    attend $610 non nul, Flopwr de `second` (secteur 8), « TWO! » à $60C."""
+    flop = lambda sec: [0x3F3C, 1, 0x3F3C, 1, 0x3F3C, 79, 0x3F3C, sec, 0x3F3C, dev, 0x42A7, 0x487A]
+    tail = [0x3F3C, 9, 0x4E4E, 0x4FEF, 0x14]
+    words = SUPER + [0x42B8, 0x0610] + flop(9)
+    one = len(words)
+    words += [0] + tail + [0x21C0, 0x600, 0x21FC, 0x4F4E, 0x4521, 0x604, 0x4AB8, 0x0610, 0x67FA] + flop(8)
+    two = len(words)
+    words += [0] + tail + [0x21C0, 0x608, 0x21FC, 0x5457, 0x4F21, 0x60C] + LOOP
+    data = len(words) * 2
+    words[one], words[two] = data - one * 2, data + 512 - two * 2
+    for p in (first, second):
+        words += [int.from_bytes(p[i:i + 2], "big") for i in range(0, 512, 2)]
+    return words
+
+
+def case_floppy_writes_toggle(module, work):
+    """Écritures jetées puis gardées en cours de partie, en A puis en B : la copie privée
+    reçoit la disquette entière, pas les seuls secteurs écrits ensuite. Un état pris
+    écritures jetées ne coupe pas la recopie de la session qui le reprend."""
+    import ctypes as C
+    p1, p2 = (b"NeoST-toggle-1-" * 40)[:512], (b"neost-toggle-2-" * 40)[:512]
+    for dev in (0, 1):
+        w = work / str(dev)
+        c, media = core(module, w, {"neost_floppy_writes": "discard", "neost_drive_b": "next"})
+        write_prg(media / "W.PRG", _flopwr_twice_prg(dev, p1, p2))
+        write_floppy(media / "Dsk 1.st", {"W.PRG": (media / "W.PRG").read_bytes()})
+        write_floppy(media / "Dsk 2.st", {"X.TXT": b"hello"})
+        copy = lambda: next((w / "saves" / "neost" / "disks").glob(f"img-*/Dsk {dev + 1}.st")).read_bytes()
+
+        def until(tag, at):
+            for _ in range(60):
+                c.run(50)
+                if c.ram()[at:at + 4] == tag:
+                    return
+            raise AssertionError(f"drive {dev}: {tag!r} not reached")
+        assert c.load(media / "Dsk 1.st")
+        until(b"ONE!", 0x604)
+        assert copy()[1439 * 512:1440 * 512] == bytes(512), "discarded write reached the copy"
+        blob = c.save_state()
+        c.set_option("neost_floppy_writes", "save")
+        c.run(2)
+        assert copy()[1439 * 512:1440 * 512] == p1, f"drive {dev}: earlier write missing from the copy"
+        assert c.load_state(blob)
+        C.memmove(c.lib.retro_get_memory_data(2) + 0x613, b"\x01", 1)
+        until(b"TWO!", 0x60C)
+        c.close()
+        got = copy()
+        assert got[1439 * 512:1440 * 512] == p1 and got[1438 * 512:1439 * 512] == p2, f"drive {dev}: copy incomplete"
+        assert got[1440 * 512 - 512 * 3:1440 * 512 - 1024] == bytes(512)
+    return "discarded then saved: whole disk in the private copy, drives A and B"
+
+
+def case_archive_as_disk(module, work):
+    """Archive dans une liste .m3u ou choisie dans Disc Control : sa disquette est montée,
+    pas les octets de l'archive ; sans disquette, l'insertion est refusée. L'état se
+    reprend ailleurs, où l'archive n'a pas encore été extraite."""
+    import ctypes as C
+    import zipfile
+    from libretro_frontend import Game
+
+    def setup(w):
+        c, media = core(module, w, {"neost_clock": "fixed"})
+        write_prg(media / "GAME.PRG", SUPER + [0x21FC, 0x4741, 0x4D45, 0x0604] + LOOP)
+        write_floppy(media / "Disk2.st", {"GAME.PRG": (media / "GAME.PRG").read_bytes()})
+        with zipfile.ZipFile(media / "Disk2.zip", "w") as z:
+            z.write(media / "Disk2.st", "Disk2.st")
+        (media / "Disk2.st").unlink()
+        with zipfile.ZipFile(media / "Text.zip", "w") as z:
+            z.writestr("README.TXT", "nothing")
+        (media / "z.m3u").write_text("Disk2.zip\ndiskA.st\n")
+        return c, media
+    c, media = setup(work / "a")
+    assert c.load(media / "z.m3u"), c.messages
+    for _ in range(40):
+        c.run(50)
+        if c.ram()[0x604:0x608] == b"GAME":
+            break
+    assert c.ram()[0x604:0x608] == b"GAME", "the zipped floppy of the playlist did not start"
+    blob = c.save_state()
+    assert blob and c.load_state(blob) and c.disk.get_image_index() == 0
+    c.lib.retro_unload_game()
+    assert c.load(media / "two.m3u")
+    c.run(5)
+    for name, want in (("Text.zip", False), ("Disk2.zip", True)):
+        g = Game(str(media / name).encode(), None, 0, None)
+        c.disk.set_eject_state(True)
+        assert c.disk.replace_image_index(1, C.byref(g)) and c.disk.set_image_index(1)
+        assert c.disk.set_eject_state(False) == want, f"{name}: insert returned {not want}"
+    shutil.rmtree(work / "a" / "saves")
+    guest, gmedia = setup(work / "b")
+    shutil.copy(media / "Disk2.zip", gmedia / "Disk2.zip")   # la même archive (dates comprises)
+    assert guest.load(gmedia / "z.m3u")
+    shutil.rmtree(work / "b" / "saves")
+    assert guest.load_state(blob), "state of a zipped floppy refused where it was not unpacked"
+    return "zipped floppies mounted from a playlist and from Disc Control; a zip without floppy refused"
+
+
+def case_autorun_other_disk(module, work):
+    """« Restart » avec une autre disquette dans A : le programme de la première n'y est pas,
+    le bureau s'ouvre (pas d'alerte « fichier introuvable ») ; la première remise, il repart."""
+    c, media = core(module, work, {"neost_tos": "etos192us.img"})
+    write_prg(media / "GAME.PRG", SUPER + [0x21FC, 0x4741, 0x4D45, 0x0604] + LOOP)
+    write_floppy(media / "Dsk 1.st", {"GAME.PRG": (media / "GAME.PRG").read_bytes()})
+    write_floppy(media / "Dsk 2.st", {"X.TXT": b"hello"})
+
+    def swap(i):
+        c.disk.set_eject_state(True)
+        assert c.disk.set_image_index(i) and c.disk.set_eject_state(False)
+        c.lib.retro_reset()
+        c.run(900)
+    assert c.load(media / "Dsk 1.st")
+    c.run(900)
+    assert c.ram()[0x604:0x608] == b"GAME"
+    swap(1)
+    with_disk2 = c.frame_hash()
+    swap(0)
+    assert c.ram()[0x604:0x608] == b"GAME", "disk 1 no longer starts its program"
+    c.close()
+    # Témoin : la même deuxième disquette chargée seule, qui n'a rien à lancer.
+    c.lib.retro_init()
+    shutil.copy(media / "Dsk 2.st", media / "Alone.st")
+    assert c.load(media / "Alone.st")
+    c.run(900)
+    c.lib.retro_reset()
+    c.run(900)
+    assert c.frame_hash() == with_disk2, "the desktop of disk 2 differs from a plain boot (alert?)"
+    return "autostart skipped on a disk without its program, back with the right one"
+
+
+def case_hard_disk_old_state(module, work):
+    """État de disque dur repris dans une AUTRE session, la copie privée écrite depuis : le
+    disque redevient celui de l'état (secteur écrit après défait, à la fermeture aussi), un
+    état d'après l'écriture le rend ; sauver, fermer et reprendre sans autre écriture joue."""
+    pattern = (b"NEOST-ACSI-OVERLAY" * 29)[:512]
+    sector = (2 + 1000) * 512
+
+    def disk_copy(w):
+        copy, = (w / "saves" / "neost" / "harddisks").glob("by-image/Games.hd/img-*/img-*.hd")
+        return copy.read_bytes()[sector:sector + 512]
+    c, media = core(module, work)
+    write_prg(media / "HDW.PRG", hd_writer_prg(pattern))
+    write_hard_disk(media / "Games.hd", {"AUTO/HDW.PRG": (media / "HDW.PRG").read_bytes()})
+    original = (media / "Games.hd").read_bytes()
+    assert c.load(media / "Games.hd")
+    c.run(100)
+    before = c.save_state()
+    c.run(1400)
+    assert pattern in c.ram(), "C:\\AUTO\\HDW.PRG did not run"
+    after = c.save_state()
+    c.lib.retro_unload_game()
+    assert disk_copy(work) == pattern
+
+    assert c.load(media / "Games.hd")                 # session 2 : fermée sur l'état d'après
+    assert c.load_state(after), "state refused in the next session"
+    c.run(60)
+    assert pattern in c.ram()
+    c.lib.retro_unload_game()
+    assert disk_copy(work) == pattern
+
+    assert c.load(media / "Games.hd")                 # session 3 : fermée sur l'état d'avant
+    assert c.load_state(before), "older state refused"
+    c.run(3)
+    c.lib.retro_unload_game()
+    assert disk_copy(work) == bytes(512), "the later write survived under an earlier state"
+
+    assert c.load(media / "Games.hd")                 # session 4 : l'état d'après, de nouveau
+    assert c.load_state(after)
+    c.run(60)
+    assert pattern in c.ram()
+    c.close()
+    assert disk_copy(work) == pattern
+    assert (media / "Games.hd").read_bytes() == original, "original image written"
+    return "states restore their own disk in later sessions; the private copy follows, the original is untouched"
+
+
 CASES = {n[5:]: f for n, f in sorted(globals().items()) if n.startswith("case_")}
 
 

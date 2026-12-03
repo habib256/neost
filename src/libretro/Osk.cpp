@@ -717,6 +717,12 @@ OskFilter oskInput(uint32_t pad, retro_input_state_t input) {
         out.pointerOwned = capture;
     }
 
+    // Bouton relâché : sa touche aussi, même aide ouverte (ouverte pendant une frappe,
+    // l'aide avalait le relâchement et la touche restait tenue).
+    if (g.padBtn && (released & bit(g.padBtn - 1u))) {
+        releaseHeld(g.padKey);
+        g.padBtn = 0;
+    }
     if (g.help) {
         constexpr uint32_t back = bit(RETRO_DEVICE_ID_JOYPAD_A) | bit(RETRO_DEVICE_ID_JOYPAD_B) |
                                   bit(RETRO_DEVICE_ID_JOYPAD_START) | bit(RETRO_DEVICE_ID_JOYPAD_SELECT);
@@ -734,10 +740,6 @@ OskFilter oskInput(uint32_t pad, retro_input_state_t input) {
             if (g.repCount >= kRepeatDelay && (g.repCount - kRepeatDelay) % kRepeatPeriod == 0) move(g.repDir - 1u);
         } else g.repDir = 0;
         // Frappe : A/B la touche du curseur, Y Espace, X Return ; tenue tant que le bouton l'est.
-        if (g.padBtn && (released & bit(g.padBtn - 1u))) {
-            releaseHeld(g.padKey);
-            g.padBtn = 0;
-        }
         for (unsigned b : {RETRO_DEVICE_ID_JOYPAD_A, RETRO_DEVICE_ID_JOYPAD_B, RETRO_DEVICE_ID_JOYPAD_Y,
                            RETRO_DEVICE_ID_JOYPAD_X}) {
             if (!(pressed & bit(b))) continue;

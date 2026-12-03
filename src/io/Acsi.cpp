@@ -108,16 +108,56 @@ bool Acsi::replaceImage(int target, std::string path) {
     return true;
 }
 
-// Le calque rejoint le fichier hôte : seulement au démontage (cf. Acsi.hpp).
-bool Acsi::flushOverlay(Dev& d) {
-    if (!overlayWriteBack_ || d.overlay.empty()) return true;
-    bool ok = d.fp && !d.readOnly;
-    if (ok) clearerr(d.fp); // permet de réessayer après une erreur du système hôte
-    for (const auto& [lba, data] : d.overlay) {
-        if (!ok) break;
-        ok = fseeko(d.fp, (off_t)lba * d.blockSize, SEEK_SET) == 0
-             && fwrite(data.data(), 1, data.size(), d.fp) == data.size();
+bool Acsi::setOverlayOrigin(int target, const std::string& origin) {
+    if (!overlayMode_ || target < 0 || target >= MAX_DEVS) return false;
+    Dev& d = devs_[target];
+    if (!d.fp || !d.overlay.empty()) return false;
+    std::error_code ec;
+    if (std::filesystem::file_size(origin, ec) != uint64_t(d.hdSize) * d.blockSize || ec) return false;
+    FILE* f = fopen(origin.c_str(), "rb");
+    if (!f) return false;
+    constexpr uint32_t kChunk = 2048;                        // secteurs : 1 Mo
+    std::vector<uint8_t> a(std::size_t(kChunk) * d.blockSize), b(a.size());
+    Overlay changed, original;
+    bool ok = fseeko(d.fp, 0, SEEK_SET) == 0;
+    for (uint64_t lba = 0; ok && lba < d.hdSize; lba += kChunk) {
+        const std::size_t n = std::size_t(std::min<uint64_t>(kChunk, d.hdSize - lba));
+        ok = fread(a.data(), d.blockSize, n, d.fp) == n && fread(b.data(), d.blockSize, n, f) == n;
+        if (!ok || std::memcmp(a.data(), b.data(), n * d.blockSize) == 0) continue;
+        for (std::size_t i = 0; i < n; ++i) {
+            const uint8_t *pa = a.data() + i * d.blockSize, *pb = b.data() + i * d.blockSize;
+            if (std::memcmp(pa, pb, d.blockSize) == 0) continue;
+            changed[uint32_t(lba + i)].assign(pa, pa + d.blockSize);
+            original[uint32_t(lba + i)].assign(pb, pb + d.blockSize);
+        }
     }
+    fclose(f);
+    if (!ok) { clearerr(d.fp); return false; }
+    d.overlay = std::move(changed);
+    d.origin = std::move(original);
+    return true;
+}
+
+// Le calque rejoint le fichier hôte : seulement au démontage (cf. Acsi.hpp). Un secteur
+// que le calque ne porte plus (état repris d'avant son écriture) revient à l'original.
+// Seuls les secteurs qui changent sont écrits.
+bool Acsi::flushOverlay(Dev& d) {
+    if (!overlayWriteBack_ || (d.overlay.empty() && d.origin.empty())) return true;
+    bool ok = d.fp != nullptr;
+    if (ok) clearerr(d.fp); // permet de réessayer après une erreur du système hôte
+    std::vector<uint8_t> now(d.blockSize);
+    const auto put = [&](uint32_t lba, const std::vector<uint8_t>& data) {
+        if (!ok) return;
+        const off_t at = (off_t)lba * d.blockSize;
+        ok = fseeko(d.fp, at, SEEK_SET) == 0;
+        if (ok && fread(now.data(), 1, now.size(), d.fp) == now.size() && now == data) return;
+        ok = ok && !d.readOnly;
+        if (ok) clearerr(d.fp);
+        ok = ok && fseeko(d.fp, at, SEEK_SET) == 0 && fwrite(data.data(), 1, data.size(), d.fp) == data.size();
+    };
+    for (const auto& [lba, data] : d.overlay) put(lba, data);
+    for (const auto& [lba, data] : d.origin)
+        if (!d.overlay.count(lba)) put(lba, data);
     if (ok) ok = fflush(d.fp) == 0;
     if (!ok) neost::log::err("[acsi] could not save changed sectors to %s\n", d.path.c_str());
     return ok;
@@ -166,13 +206,14 @@ void Acsi::setOverlays(std::vector<Overlay>&& in) {
         devs_[t].overlay = std::move(in[std::size_t(t)]);
 }
 
-// Secteurs [lba, lba+count) : le fichier, puis le calque par-dessus.
+// Secteurs [lba, lba+count) : le fichier (l'original là où il en diffère), puis le calque.
 void Acsi::readBlocks(Dev& d, uint32_t lba, int count, uint8_t* out, bool& ok) {
     ok = fseeko(d.fp, (off_t)lba * d.blockSize, SEEK_SET) == 0
          && int(fread(out, d.blockSize, std::size_t(count), d.fp)) == count;
     if (!ok) return;
-    for (auto it = d.overlay.lower_bound(lba); it != d.overlay.end() && it->first < lba + uint32_t(count); ++it)
-        std::memcpy(out + std::size_t(it->first - lba) * d.blockSize, it->second.data(), d.blockSize);
+    for (const auto* layer : {&d.origin, &d.overlay})
+        for (auto it = layer->lower_bound(lba); it != layer->end() && it->first < lba + uint32_t(count); ++it)
+            std::memcpy(out + std::size_t(it->first - lba) * d.blockSize, it->second.data(), d.blockSize);
 }
 
 void Acsi::closeTarget(int target) {
@@ -180,6 +221,7 @@ void Acsi::closeTarget(int target) {
     if (d.fp) fclose(d.fp);
     d.fp = nullptr;
     d.overlay.clear();
+    d.origin.clear();
     d.path.clear();
     // Le slot UltraSatan répond encore lorsque la carte est absente.
     d.enabled = usatanSlot(target) >= 0;

@@ -157,6 +157,15 @@ void testCompanion(Checks& c, const fs::path& dir) {
         c.equal("reprise : sauvegarde du premier dump gardée", s.readSector(5), 0x77);
         c.equal("reprise : écriture annulée", s.readSector(1), 0x11);
     }
+    // Écritures jetées puis gardées (Fdc::persistDisk, cœur libretro), overlay vide : le
+    // compagnon d'un autre dump du même nom reste.
+    {
+        writeFile(dir / "keep.stx", stxImage(9)); writeFile(dir / "keep.ipf", stxImage(3));
+        { Rig r(dir / "keep.stx"); r.writeSector(5, 0x77); }
+        { Rig r(dir / "keep.ipf"); r.m.fdc.persistDisk(0); }
+        Rig s(dir / "keep.stx");
+        c.equal("persistDisk : sauvegarde du premier dump gardée", s.readSector(5), 0x77);
+    }
     // Bloc d'identifiant inconnu : recopié tel quel.
     {
         writeFile(dir / "x.stx", stxImage(9));

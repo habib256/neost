@@ -17,6 +17,7 @@ public:
     uint32_t imageFingerprint(int target = 0) const { return disks_.imageFingerprint(target); }
     int partitionCount() const { return disks_.partitionCount(); }
     void setWriteOverlay(bool enabled, bool writeBack = true) { disks_.setWriteOverlay(enabled, writeBack); }
+    bool setOverlayOrigin(const std::string& origin, int target = 0) { return disks_.setOverlayOrigin(target, origin); }
     std::size_t overlayBytes() const { return disks_.overlayBytes(); }
     void reset();
     uint8_t read(Bus& bus, uint32_t addr);

@@ -79,6 +79,9 @@ public:
     // À appeler avant le boot. Retire la cartouche si elle servait uniquement l'INF.
     void clearAutoStart();
     const std::string& autoStartProgram() const { return autoPrg_; }
+    // Le programme de démarrage automatique est-il là ? Consulté au boot, quand l'INF se
+    // prépare ; faux : pas d'INF (le bureau afficherait une alerte). Absent : toujours oui.
+    void setAutoStartFilter(std::function<bool(const std::string&)> filter) { autoFilter_ = std::move(filter); }
     // Liaison moteur (comme setPartitionCountProvider) : disquette dans A: ? Sert à
     // ouvrir la fenêtre du lecteur de boot dans l'INF par défaut (get_builtin_inf).
     void setFloppyProvider(std::function<bool()> provider) { floppyProvider_ = std::move(provider); }
@@ -385,6 +388,7 @@ private:
     bool romGemdosClock(uint16_t& tw, uint16_t& dw);      // date/heure tenues par le GEMDOS de la ROM
     // INF virtuel d'autostart (TosOverride d'inffile.c).
     std::string autoPrg_;                                 // « A:\EMAIL.PRG » ; vide = inactif
+    std::function<bool(const std::string&)> autoFilter_;  // cf. setAutoStartFilter
     FILE*       infFile_   = nullptr;                     // contenu virtuel (fichier temporaire)
     std::string infBytes_;                                // son contenu, pour l'état (v72)
     std::string infName_;                                 // nom que le TOS ouvre (sans lecteur)

@@ -3015,7 +3015,7 @@ void GemdosHd::clearInfOverride() {
 
 void GemdosHd::createInfOverride() {
     clearInfOverride();
-    if (autoPrg_.empty()) return;
+    if (autoPrg_.empty() || (autoFilter_ && !autoFilter_(autoPrg_))) return;
     const uint16_t tos = bus_.tosVersion;
     const bool emuTos = romIsEmuTos();
     if (!emuTos && tos < 0x0104) {

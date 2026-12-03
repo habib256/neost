@@ -131,6 +131,12 @@ public:
             touchMedia(disk);  // le retour arrière conserve ce réglage dans MediaCopy
         }
     }
+    bool diskHostWriteBack(int drive) const { return drive_[drive & 1].hostWriteBack; }
+    // Écrit la disquette entière dans son fichier hôte (compagnon .wd1772 pour une
+    // STX/IPF), si le réglage l'autorise : quand la recopie vient d'être rallumée, les
+    // secteurs écrits entre-temps ne sont qu'en mémoire, et la recopie au fil de l'eau
+    // n'en reprendrait que les suivants.
+    void persistDisk(int drive);
     bool fastFdc() const { return fastFloppy_; }
 
     // Monte/éjecte une image (.st, .msa, .dim, .stx, .ipf) dans le lecteur `drive`
@@ -165,6 +171,7 @@ public:
     uint32_t acsiImageFingerprint(int target) const { return acsi_.imageFingerprint(target); }
     // Calque d'écriture ACSI (cf. Acsi::setWriteOverlay) : état autonome, cœur libretro.
     void setAcsiWriteOverlay(bool on, bool writeBack = true) { acsi_.setWriteOverlay(on, writeBack); }
+    bool setAcsiOverlayOrigin(int target, const std::string& origin) { return acsi_.setOverlayOrigin(target, origin); }
     std::size_t acsiOverlayBytes() const { return acsi_.overlayBytes(); }
     void acsiWriteOverlays(StateArchive& ar) const { acsi_.writeOverlays(ar); }
     bool acsiReadOverlays(StateArchive& ar, std::vector<Acsi::Overlay>& out) const { return acsi_.readOverlays(ar, out); }

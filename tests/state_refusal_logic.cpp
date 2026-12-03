@@ -191,6 +191,17 @@ int testStateRefusal() {
         tryFlip("forged fast FDC refused", [&] { m->fdc.setFastFdc(true); }, [&] { m->fdc.setFastFdc(false); });
         tryFlip("forged network card refused", [&] { m->ne2000.setEnabled(true); }, [&] { m->ne2000.setEnabled(false); });
         tryFlip("forged USB host refused", [&] { m->isp1160.setEnabled(true); }, [&] { m->isp1160.setEnabled(false); });
+        // Taille de la RAM : le flux n'a plus la même longueur, la garde est dans Bus.
+        const std::size_t installed = m->bus.ram.size();
+        std::vector<uint8_t> other;
+        m->bus.ram.resize(installed * 2);
+        const bool saved = m->saveState(other);
+        m->bus.ram.resize(installed);
+        std::copy(good.begin(), good.begin() + Machine::kStateHeaderSize, other.begin());
+        resign(other);
+        ok("forged RAM size refused", saved && !m->loadState(other.data(), other.size()));
+        ok("RAM size unchanged", m->bus.ram.size() == installed);
+        ok("own state still loads after the RAM forgery", m->loadState(good.data(), good.size()));
     }
     std::printf("[selftest-state-refusal] %d checks, %d FAIL\n", checks, failures);
     return failures;

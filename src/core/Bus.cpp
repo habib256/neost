@@ -53,7 +53,11 @@ void Bus::serialize(StateArchive& ar) {
         ar.check(installed == ram.size(), "TT ST-RAM size differs from header");
         ar.raw(ram.data(), ram.size());
     } else {
+        // L'en-tête a confronté la taille : le corps n'en change pas (un frontend tient un
+        // pointeur sur cette RAM, cf. retro_get_memory_data).
+        const std::size_t installed = ram.size();
         ar.vec(ram);
+        ar.check(ram.size() == installed, "ST-RAM size differs from header");
     }
     ar.vec(cart);   // cf. en-tête : porte le vecteur GEMDOS sauvegardé, pas qu'une image
     // La cartouche est décodée par read8Slow AVANT le MMIO, pour tout
