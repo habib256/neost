@@ -237,6 +237,7 @@ async function launchChrome(bin, profile) {
   const proc = spawn(bin, ['--headless=new', '--remote-debugging-port=0',
     `--user-data-dir=${profile}`, '--autoplay-policy=no-user-gesture-required',
     '--no-first-run', '--no-default-browser-check', '--mute-audio',
+    '--use-mock-keychain', '--password-store=basic',   // jamais le trousseau de l'utilisateur
     '--disable-background-timer-throttling', '--disable-renderer-backgrounding',
     'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
   let err = '';
