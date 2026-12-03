@@ -177,7 +177,7 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   compte : Stunt Car Racer tourne sous TOS 1.02 et 1.04 et retombe au bureau sous
   EmuTOS 192 Ko (vérifié au headless, même résultat).
 
-Lots du 2026-12-02 et du 2026-12-03 (banc `tools/run_libretro.py` : 68 cas) :
+Lots du 2026-12-02 et du 2026-12-03 (banc `tools/run_libretro.py` : 84 cas) :
 
 - **Le clavier virtuel et l'aide** (`src/libretro/Osk.cpp`) : le clavier du ST (F1-F10,
   bloc principal, Help/Undo et curseur, pavé à parenthèses) est dessiné dans une **copie**
@@ -244,7 +244,7 @@ Lots du 2026-12-02 et du 2026-12-03 (banc `tools/run_libretro.py` : 68 cas) :
   position), compteurs du repli de TOS, relevé de plantage de la mémoire automatique. Un
   état sans l'un de ces blocs se reprend avec ses valeurs à zéro (cas `state_touch_replay`,
   étage `tails` du fuzz).
-- **Robustesse** (2026-12-03) : `tools/run_libretro.py --asan` passe les 68 cas sous
+- **Robustesse** (2026-12-03) : `tools/run_libretro.py --asan` passe les 84 cas sous
   ASan+UBSan sans erreur (les fichiers C du SDK LZMA sont bâtis sans le contrôle
   d'alignement : accès non alignés voulus par l'amont). `tools/libretro_fuzz.py` (graine
   fixe, dix étages : charges et décharges répétées, options changées à chaud, états

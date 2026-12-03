@@ -34,8 +34,10 @@ diagnostic Mega STE) vient de TxIP.
   /RTxC. YM du TT : niveau et filtres du STE ([B] manuel TT § III.9 ; rapport YM/DMA [F]).
   Horloge de l'IKBD sur le quartz en service (elle avançait de 3 min 50 s par jour). Dates
   du son DMA bornées à la relecture.
-- **Cœur libretro.** Disques durs : un état porte tout ce qui distingue la copie privée de
-  l'original, et le remet entier. Repli de TOS entre deux ROM de même version sous
+- **Cœur libretro.** Disques durs (état autonome v4) : un état désigne le disque entier, la base
+  qu'il suppose et le calque de la session ; le reprendre remet aussi le disque dur comme il
+  était alors. La base est un bloc nommé par son empreinte : 0,95 ms par sauvegarde et 0,18 ms
+  par reprise à 20 Mio installés, rien de plus que sans rien d'installé sous anticipation. Repli de TOS entre deux ROM de même version sous
   anticipation et netplay. Touches coincées (rappel clavier, clavier virtuel). Écritures
   jetées puis gardées : disquettes A et B recopiées entières. Archives : extraction
   interrompue, `.zip` donné comme disquette, noms en « # » ou « | ». Triches oubliées au

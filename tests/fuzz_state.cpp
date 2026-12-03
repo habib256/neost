@@ -58,7 +58,8 @@ struct Rng {                                     // xorshift64*, cf. fuzz_diskim
 // En-tête d'un état (Machine.cpp, kStateHeaderSize) : magic(4) version(2) machine(1)
 // ram(4) tos(2) flags(1) cartFp(4) romFp(4) sessionCfg acsiFp crc32(4), le CRC du
 // payload en DERNIER. En-tête d'un état avec média (kMediaStateHead) : magic(4)
-// version(2) longueur de l'état intérieur(4) longueur totale(4).
+// version(2) longueur de l'état intérieur(4) longueur totale(4). À la fin (v4) : CRC des
+// lecteurs et calques(4), bases des disques durs, longueur des bases(4).
 constexpr std::size_t kHdr   = 22 + Machine::kSessionCfgSize + 4 * Machine::kAcsiTargets + 4;
 constexpr std::size_t kCrcAt = kHdr - 4;
 constexpr std::size_t kMediaHead = 14;
@@ -147,9 +148,15 @@ std::size_t fuzzBody(MachineType t, std::size_t iters, Rng& rng, uint64_t seed) 
 }
 
 // ---- Étage 2 : état avec média ---------------------------------------------------
+// Place du CRC des lecteurs : avant les bases et leur longueur (hors CRC, gardées par empreinte).
+std::size_t mediaCrcAt(const std::vector<uint8_t>& s, std::size_t m0) {
+    const std::size_t tail = s.size() >= m0 + 8 ? le32(s.data() + s.size() - 4) : 0;
+    return s.size() >= m0 + 8 + tail ? s.size() - 8 - tail : s.size() - 8;
+}
+
 // Remplace le chemin du lecteur A, recale longueurs et CRC du bloc des lecteurs.
 std::vector<uint8_t> withDriveAPath(const std::vector<uint8_t>& s, const std::string& path) {
-    const std::size_t m0 = kMediaHead + le32(s.data() + 6), end = s.size() - 4;
+    const std::size_t m0 = kMediaHead + le32(s.data() + 6), end = mediaCrcAt(s, m0);
     const uint32_t pl = le32(s.data() + m0 + 3);
     std::vector<uint8_t> out(s.begin(), s.begin() + std::ptrdiff_t(m0 + 3));
     out.resize(out.size() + 4);
@@ -158,14 +165,16 @@ std::vector<uint8_t> withDriveAPath(const std::vector<uint8_t>& s, const std::st
     out.insert(out.end(), s.begin() + std::ptrdiff_t(m0 + 7 + pl), s.begin() + std::ptrdiff_t(end));
     out.resize(out.size() + 4);
     set32(out.data() + out.size() - 4, neost::crc32(out.data() + m0, out.size() - 4 - m0));
+    out.insert(out.end(), s.begin() + std::ptrdiff_t(end + 4), s.end());
     set32(out.data() + 10, uint32_t(out.size()));
     return out;
 }
 
 void fixMediaCrc(std::vector<uint8_t>& s) {
     const std::size_t m0 = kMediaHead + le32(s.data() + 6);
-    if (m0 + 4 > s.size()) return;
-    set32(s.data() + s.size() - 4, neost::crc32(s.data() + m0, s.size() - 4 - m0));
+    if (m0 + 8 > s.size()) return;
+    const std::size_t at = mediaCrcAt(s, m0);
+    set32(s.data() + at, neost::crc32(s.data() + m0, at - m0));
 }
 
 bool onlyExpected(const fs::path& work) {
@@ -233,10 +242,12 @@ std::size_t fuzzMedia(const fs::path& work, std::size_t iters, Rng& rng, uint64_
             const std::size_t m0 = kMediaHead + le32(s.data() + 6);
             for (uint32_t k = 1 + rng.below(4); k; --k) {
                 // Les premiers octets (drapeaux, longueur et chemin) d'abord, l'image ensuite.
-                const std::size_t span = rng.below(2) ? std::min<std::size_t>(64, s.size() - 4 - m0) : s.size() - 4 - m0;
+                const std::size_t span = rng.below(2) ? std::min<std::size_t>(64, s.size() - 8 - m0) : s.size() - 8 - m0;
                 s[m0 + rng.below(uint32_t(span))] ^= uint8_t(1u << rng.below(8));
             }
             fixMediaCrc(s);
+            // Longueur des bases (hors CRC) : une queue qui déborde ou ne correspond à rien.
+            if (rng.below(8) == 0) set32(s.data() + s.size() - 4, rng.below(2) ? 1u << rng.below(32) : rng.below(64));
         }
         if (m->loadStateWithMedia(s.data(), s.size(), /*recreateMissing=*/rng.below(2) != 0)) {
             ++accepted;
