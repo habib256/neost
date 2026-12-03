@@ -833,12 +833,13 @@ void Machine::onVbl() {
                         static_cast<long long>(sched.now() - evt), static_cast<long long>(sched.now()));
     }
     cpu.raiseVbl();   // interruption trame (niveau 4) — une fois par trame
-    // Tic VBL de l'IKBD (horloge interne $1B/$1C et garde initiale). La durée
-    // d'une trame en µs se déduit de la géométrie COURANTE : (lignes × cycles/ligne)
-    // à 8 MHz (horloge bus du Shifter, indépendante du 8/16 MHz CPU MegaSTE).
-    // ≈ 20032 µs (50 Hz) / 16700 µs (60 Hz) / 14028 µs (71 Hz mono).
-    const int64_t kVblMicro = static_cast<int64_t>(lpf_) * cpl_ / 8;
-    ikbd.onVbl(kVblMicro);
+    // Tic VBL de l'IKBD (horloge interne $1B/$1C et garde initiale). La durée d'une trame en µs
+    // se déduit de la géométrie COURANTE (lignes × cycles/ligne) et du quartz en service : l'IKBD a
+    // le sien, sa seconde est une seconde réelle, comme ses autres délais (Ikbd.cpp). Diviser par
+    // 8 MHz la raccourcissait de 0,27 % au quartz PAL (l'horloge avançait de 3 min 50 s par jour).
+    // 19979 µs (50 Hz) / 16656 µs (60 Hz) / 13991 µs (71 Hz mono) à 8 021 248 Hz, au plus proche.
+    const int64_t hz = neost::pacing::cpuHzInt();
+    ikbd.onVbl((static_cast<int64_t>(lpf_) * cpl_ * 1000000 + hz / 2) / hz);
     ports.onVbl(mfp);   // relâche le bouton Multiface/URC enfoncé pendant la trame
 }
 
