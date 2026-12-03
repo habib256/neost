@@ -76,7 +76,9 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   écartés, le nom de l'image départage), à défaut l'unique programme d'un unique dossier
   → lancé par le démarrage automatique GEMDOS, sans rien écrire sur la disquette. Il part
   du bureau : un boot ou un `\AUTO` qui lance le jeu ne rend jamais la main, celui qui la
-  rend (boot de cracker) laisse le bureau lancer le jeu. Bubble Ghost, Pirates,
+  rend (boot de cracker) laisse le bureau lancer le jeu. Au boot, le programme doit être sur
+  la disquette de A : « Restart » avec une autre disquette ouvre le bureau, sans alerte
+  (cas `autorun_other_disk`). Bubble Ghost, Pirates,
   Stormlords, Simulcra, Rick Dangerous (`RICK_DAN.GER\RICKLOAD.TOS`) démarrent ainsi.
 - **Les disquettes sœurs** forment seules la liste : la face B de Rainbow Islands est à un
   R3. Sœurs au sens de `MediaScan::areSiblingImages`, ET différant par un indice de
@@ -101,6 +103,9 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   et `.gz` décompressés une fois dans `saves/neost/archives/<empreinte>/<nom>/`, jamais réécrits ; la liste `.m3u` de
   l'archive, sinon ses disquettes en liste, sinon son programme sur C: (jeu GEMDOS zippé),
   sinon son dossier en C:. `block_extract = true` : RetroArch n'en extrairait qu'un fichier.
+  Chaque fichier est publié par un renommage : une extraction interrompue ne laisse rien.
+  Une archive nommée par une liste `.m3u` ou choisie dans Disc Control donne sa (première)
+  disquette ; sans disquette, l'insertion est refusée (cas `archive_as_disk`).
 - **Les options en français** (`SET_CORE_OPTIONS_V2_INTL`) quand RetroArch l'est.
 - **Les ports du netplay** : port 3 « Keyboard (for netplay) », clavier relu à chaque trame
   et rappels ignorés ; port 4 « Mouse (for netplay) ».
@@ -200,7 +205,8 @@ Lots du 2026-12-02 et du 2026-12-03 (banc `tools/run_libretro.py` : 68 cas) :
   `:VVVVVVVV` (gros-boutiste), condition `?CC`, plusieurs codes séparés par `+ ; ,` ou un
   saut de ligne. Écrites dans la ST-RAM ou la TT-RAM avant chaque trame émulée, trames
   cachées comprises, hors de l'état : une reprise rend la RAM de l'état, la trame suivante
-  réécrit les triches. Rien pendant la pause de l'aide (machine figée). Cas `cheats`.
+  réécrit les triches. Rien pendant la pause de l'aide (machine figée). Oubliées au
+  déchargement du contenu. Cas `cheats`, `cheats_unload`.
 - **Les options du joueur** (`src/libretro/PlayerOptions.cpp`) : *Aspect ratio* (Monitor
   1,6 ; Television 4:3, soit 1,47 à 50 Hz et 1,23 à 60 Hz — `src/libretro/Aspect.cpp`, le
   1,6 du moniteur est de grade F), *On-screen messages*, volumes du YM2149 et du son DMA,
@@ -208,14 +214,17 @@ Lots du 2026-12-02 et du 2026-12-03 (banc `tools/run_libretro.py` : 68 cas) :
   TOS, au redémarrage, ST/STE/Mega seulement ; un état ne se recharge que sous sa norme),
   *Fast boot* (jusqu'à huit trames par trame de l'hôte tant que `_nflops` est nul et le PC
   en ROM), *Drive B* (vide, deuxième disquette de la liste, débranché), *Write-protect
-  floppies* (`Fdc::setForceWriteProtect`, à chaud), *Disk writes* (gardées ou jetées).
+  floppies* (`Fdc::setForceWriteProtect`, à chaud), *Disk writes* (gardées ou jetées ; à
+  chaud pour les disquettes A et B, la disquette entière recopiée quand les écritures sont de
+  nouveau gardées — cas `floppy_writes_toggle`).
   Témoins des lecteurs A et B par `GET_LED_INTERFACE` (grade E pour le témoin qui suit la
   sélection du lecteur). Messages en français si RetroArch l'est. Cas `video_standard`,
   `aspect_tv`, `drive_b`, `floppy_write_options`, `fast_boot`, `drive_leds`,
   `french_messages`, `osd_errors_only`.
 - **La fin du blob d'état** : `[NSTM][zéros][LRHOST1][LRINPT1][LROSK1][LRPACE1][LRTRAY1]`.
   `LRHOST1` porte ce que l'hôte tenait hors de l'état et qui décide d'une trame : touches
-  relues, boutons et fractions de souris, pointeur tactile (appui, file d'actions, dernière
+  relues (port 3) ou reçues par rappel (celles que l'hôte ne tient plus à la reprise sont
+  relâchées, les autres n'envoient rien ; cas `state_callback_key`), boutons et fractions de souris, pointeur tactile (appui, file d'actions, dernière
   position), compteurs du repli de TOS, relevé de plantage de la mémoire automatique. Un
   état sans l'un de ces blocs se reprend avec ses valeurs à zéro (cas `state_touch_replay`,
   étage `tails` du fuzz).
@@ -244,11 +253,15 @@ Lots du 2026-12-02 et du 2026-12-03 (banc `tools/run_libretro.py` : 68 cas) :
     trames tient un seul `retro_run` plus longtemps. Choix à confirmer par l'auteur (TODO) ;
   - un redémarrage automatique (STE, 4 Mo) survenu dans une trame d'anticipation : l'état
     d'avant le redémarrage, refusé par la nouvelle machine, reconstruit l'ancienne et s'y
-    charge (Stardust, New Zealand Story ; cas `restart_runahead`). Les compteurs du `Bus`
+    charge (Stardust, New Zealand Story ; cas `restart_runahead`). La ROM se compare par son
+    empreinte : le repli de TOS passe d'EmuTOS FR à EmuTOS US, de même version (cas
+    `tos_fallback_runahead`). Les compteurs du `Bus`
     qui décident de ces redémarrages se comptent depuis un repère pris à chaque reprise ;
   - un invité du netplay qui rejoint après le redémarrage de l'hôte reconstruit la machine
     de l'hôte (contexte d'état netplay de RetroArch, machine, TOS et RAM automatiques
-    seulement ; cas `netplay_join_after_restart`) ;
+    seulement ; cas `netplay_join_after_restart`, `netplay_join_after_tos_fallback`) —
+    après contrôle du CRC de l'état, de la taille de RAM et de la ROM, sans quoi rien n'est
+    touché ;
   - `Machine::desktopMousePosition` ne garde plus de cache : fonction pure de la RAM (cas
     `state_line_a_lookup`) ;
   - les octets bruts d'un catalogue non FAT n'entrent plus dans le journal du frontend.
