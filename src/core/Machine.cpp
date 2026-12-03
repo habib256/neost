@@ -373,16 +373,7 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     dmasnd.setScheduler(&sched);   // le son DMA date sa consommation DAC (FIFO → Timer A)
     dmasnd.setMfp(&mfp);
     wireDmaFetchWindow();
-    // STE/Mega STE : le YM2149 est mixé à DEMI-amplitude (marge pour le son DMA, évite la
-    // saturation) ; ST/Mega ST : pleine amplitude. Cf. YM2149::setOutputScale.
-    psg.setOutputScale(machineIsSte(machineType_) ? 0.5f : 1.0f);
-    // Filtre de sortie YM (cf. Hatari Sound_Update_Filters) : ST/Mega ST utilisent le
-    // passe-bas analogique (C10, LPF_STF) ; STE/Mega STE le PWM (front montant passe-tout).
-    psg.setStfLowPass(!machineIsSte(machineType_));
-    // HPF sous-sonique : sur ST il est DANS la chaîne YM ([D] sound.c:1744 @ f0736b24) ; sur STE le YM
-    // entre BRUT dans le mix et c'est le MÉLANGE YM+DMA qui est filtré par la chaîne
-    // LMC ([D] dmaSnd.c:699,706 @ f0736b24 → DmaSound::applyHpfStereo, appelé par le rendu audio).
-    psg.setHpfBypass(machineIsSte(machineType_));
+    applyAudioPath();
 
     installSchedulerCallbacks();
     // Coroutine de runFrame (cf. parkedInInstruction) : sa pile (16 Mio réservés, engagés
@@ -1373,6 +1364,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
         const int64_t rem = sched.rawCyclesUntil(Scheduler::TIMER_B);
         tbScheduledAt_ = (rem == INT64_MIN) ? 0 : sched.liveNow() + rem;
         bus.refreshUds();   // la clé noire a pu (dé)verrouiller son choix
+        applyAudioPath();   // propriété du modèle : un état TT d'avant le 2026-12-03 portait celle du ST
         portsApply(/*fromLoad=*/true);   // re-câble hooks/DAC SANS toucher aux lignes GPIP restaurées
     }
     // Toujours EN DERNIER : réouvertures préparées sans toucher aux handles
