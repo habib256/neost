@@ -597,26 +597,33 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
   marché » porte des chiffres des deux côtés. Le banc existe (`tools/libretro_bench.py
   --module <cœur>`, 2026-12-03) ; il manque le module hatariB, à fournir par l'auteur
   (télécharger et exécuter un cœur tiers n'a pas été fait sans son accord).
-- **Module livré en PGO+LTO** · P3 ⏸ décision — `tools/build_libretro_pgo.sh` gagne 14 à
-  24 % par trame émulée (clang seulement, états identiques au module -O3) ; le brancher ou
-  non sur `package_libretro.sh` et `release.yml`, hôte par hôte (GCC et MinGW à écrire).
+- **Module PGO+LTO : Linux et Windows** · P3 ⭘ — le paquet macOS sort de
+  `tools/build_libretro_pgo.sh` depuis le 2026-12-03 (14 à 24 % par trame émulée, états
+  identiques au module -O3 ; le job n'a pas encore tourné en CI). Linux (GCC :
+  `-fprofile-generate`/`-use`, ou passer le job à clang) et Windows (MinGW) restent en -O3.
 - **Jagpad, palettes et adaptateur parallèle : témoins** · P2 ⭘ — les périphériques du lot
-  d'entrées (2026-12-02) compilent et se règlent, mais aucun programme ne les exerce ; la
-  matrice du Jagpad et le câblage de l'adaptateur sont de grade F (repris d'Hatari). Un
-  témoin 68000 par périphérique au banc, puis un titre réel par périphérique, et des
-  profils vérifiés sur les jeux (les deux livrés ne le sont pas).
+  d'entrées (2026-12-02) compilent et se règlent, mais aucun programme ne les exerce. La
+  matrice du Jagpad (boutons, directions) et le câblage de l'adaptateur sont sourcés depuis
+  le 2026-12-03 par une mesure tierce sur vrai STE (JOYTEST) ; le pavé numérique et les
+  rangées en parallèle n'ont qu'un document tiers (FAQ des ports étendus, 1996) ; les
+  palettes restent sans source. À faire : jouer `JOYTEST.TOS` (MIT,
+  github.com/stephane-perez/joystick-tester) au banc et lire son écran, puis un titre réel
+  par périphérique et des profils vérifiés sur les jeux (les deux livrés ne le sont pas).
 - **Clavier virtuel : essai dans RetroArch et sur Android** · P2 ⭘ — L3 long, deux doigts,
   souris vue comme pointeur, lisibilité sur téléviseur, moyenne résolution (non capturée),
   son pendant la pause de l'aide. Avec le Jagpad au joueur 1, L3 n'ouvre plus le clavier :
   il faut lui lier un bouton ; la section « On-screen keyboard » de l'aide dit toujours
   « Select, L3 : Close » quand L3 est relié à autre chose.
 - **Clavier virtuel : géométrie cotée et légendes** · P3 ⭘ — remplacer les largeurs de
-  mémoire (grade E) par une photo cotée du clavier ST ; lire la langue du clavier dans la
+  mémoire (grade E) par une photo cotée du clavier ST (aucun dessin coté trouvé en ligne
+  le 2026-12-03) ; lire la langue du clavier dans la
   NVRAM pour les TOS multilingues au lieu de la première table de la ROM.
 - **Shaders GLSL et `neost-rf` sur un vrai pilote** · P2 ⭘ — la branche GLES 2 des `.glsl`
   n'est que compilée par glslang ; le job CI « Rendu slang contre GLSL » n'a jamais tourné ;
   `neost-rf` demande du `highp` en fragment (faux sur un Mali-400) et son coût sur un Pi
-  n'est pas mesuré. Ce qui trancherait ses grades F : le schéma du modulateur du STFM.
+  n'est pas mesuré. Le manuel de service du 520ST/1040ST établit le quartz couleur séparé
+  et sa boucle à phase asservie (2026-12-03) ; restent de grade F la valeur du quartz PAL
+  et le rapport de 283 périodes par ligne : le schéma du STFM PAL les trancherait.
 - **États : écrire dans le tampon du frontend** · P3 ⭘ *(proposé)* — un `StateArchive` sur
   tampon brut épargnerait le `memcpy` final, environ 20 % d'une sauvegarde (mesure du
   2026-12-03, `docs/LIBRETRO.md`).

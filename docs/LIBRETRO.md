@@ -185,8 +185,11 @@ Lots du 2026-12-02 et du 2026-12-03 (banc `tools/run_libretro.py` : 68 cas) :
 - **Les périphériques par port** (`SET_CONTROLLER_INFO`) : joystick, souris Atari, manette
   améliorée du STE (Jagpad), palettes du STE, joysticks de l'adaptateur parallèle pour les
   joueurs 3 et 4. ⚠ Jagpad, palettes et adaptateur compilent et se règlent, mais **aucun
-  programme témoin ne les exerce** ; la matrice du Jagpad et le câblage de l'adaptateur
-  sont de grade F (repris d'Hatari).
+  programme témoin ne les exerce**. Les boutons et les directions du Jagpad et le câblage de
+  l'adaptateur sont sourcés par une mesure tierce sur vrai STE (JOYTEST, cf.
+  `src/io/StePads.hpp`) ; le pavé numérique et la mise en parallèle des rangées
+  sélectionnées ensemble viennent de la FAQ des ports étendus de 1996, où NeoST s'écarte
+  d'Hatari (`docs/HATARI_DIVERGENCES.md` § 15).
 - **Les profils par jeu** : `data/libretro/input_profiles.txt`, compilé dans le module ; un
   fichier du même format dans `system/neost/input_profiles.txt` est lu avant lui.
   Reconnaissance par CRC-32 exact, puis par le plus long motif contenu dans le nom. Les
@@ -439,9 +442,11 @@ D'où le plan des shaders :
   moyenne résolution), et `neost-rf` (modulateur PAL des STFM, 2026-12-03). Sa passe
   `neost-composite.slang` code puis décode un composite PAL : matrice YUV, alternance de V
   et sous-porteuse de 4 433 618,75 Hz ([B] Rec. ITU-R BT.470-6, tableaux 1 et 2), 283
-  périodes de sous-porteuse par ligne de 512 cycles (franges fixes). Restent de grade F :
-  que le modulateur tire sa sous-porteuse du quartz du ST (tranché par le schéma du STFM),
-  les filtres d'un décodeur idéal, l'avance de phase à 60 Hz ; ni bruit ni porteuse son. Il
+  périodes de sous-porteuse par ligne de 512 cycles (franges fixes). Le codeur a son propre
+  quartz couleur, verrouillé sur la ligne par une boucle à phase asservie ([B] Atari
+  520ST/1040ST Service Manual, C026118-002 rév. B, § 2.7) : la phase fixe de ligne à ligne
+  est donc celle de la machine. Restent de grade F : la valeur du quartz PAL et le rapport
+  de 283 (la liste de pièces du manuel est NTSC), les filtres d'un décodeur idéal, l'avance de phase à 60 Hz ; ni bruit ni porteuse son. Il
   demande des flottants `highp` en fragment et va avec l'aspect *Television*.
 - **Le GLSL du pilote « gl »** (2026-12-03) : `tools/slang_to_glsl.py` génère
   `shaders_glsl/neost/` et `presets/NeoST/NeoST.glslp` depuis les passes slang, seule

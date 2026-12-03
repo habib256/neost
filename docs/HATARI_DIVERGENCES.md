@@ -87,7 +87,7 @@ comportements implémentés depuis ; ils ont été supprimés (verdicts repris e
 | 12 | CPU 68000 et intégration | `Cpu68k.cpp`, `extern/moira` | `cpu/newcpu.c`, `gencpu.c` | très élevée | 0 / 1 |
 | 13 | GEMDOS HD | `GemdosHd.cpp` | `gemdos.c`, `inffile.c` | élevée (écarts voulus nombreux) | 0 / 0 |
 | 14 | TOS et configuration | `Machine.cpp` | `tos.c` | — | 0 / 1 |
-| 15 | E/S : imprimante, pads, joysticks | `Machine.cpp`, `StePads.hpp` | `psg.c`, `printer.c` | élevée | 0 / 1 |
+| 15 | E/S : imprimante, pads, joysticks | `Machine.cpp`, `StePads.hpp` | `psg.c`, `printer.c` | élevée | 0 / 0 |
 | 16 | Extensions NeoST | `UltraSatan.cpp`, `Isp1160.cpp` | — | hors fidélité | — |
 
 Les décomptes suivent les rubriques « Écarts ouverts » ci-dessous ; un écart voulu n'est pas
@@ -2158,16 +2158,29 @@ du front de strobe Centronics.
 
 ### Écarts ouverts
 
-- **Joysticks « parallel port » sur les ports A/B du PSG** · ouvert · très basse — Hatari
-  recompose R14 bit 5 / R15 depuis ces joysticks à la lecture (`psg.c:289-312`) ;
-  périphérique de niche, non émulé.
+—
 
 ### Écarts voulus — ne pas réaligner
 
-—
+- **Rangées du pad sélectionnées ensemble** · 2026-12-03 — Hatari ne lit que la première
+  rangée sélectionnée (chaîne else-if de `joy.c` @ 36a8acf0) ; NeoST met les interrupteurs
+  des rangées en parallèle (`StePads::readButtonsDip`, `readDirections`), d'après « The
+  Atari Enhanced Joystick Ports FAQ » v0.90 du 24 septembre 1996 (« Xav's Hint #2 » :
+  `$FFF8` écrit, le bit 1 de `$FF9200` tombe pour A, B ou C). Document tiers, non mesuré.
+- **Port B du PSG en sortie : l'adaptateur parallèle ne se lit pas** · 2026-12-03 — Hatari
+  rend les joysticks de l'adaptateur quel que soit le bit 7 du registre 7 ; NeoST ne les
+  rend que port B en entrée (`Machine::parallelPortRead`), comme relevé sur machine réelle
+  par JOYTEST (github.com/stephane-perez/joystick-tester, `docs/fr/NOTES.md`).
+- **Lecture de `$FF9202` puis de `$FF9200`** — la bascule JOYWE (§ 7) masque les boutons
+  après une lecture de `$FF9202` ; le même relevé JOYTEST le constate sur un vrai STE,
+  Hatari ne le fait pas.
 
 ### Refermés
 
+- **Joysticks « parallel port » sur les ports A/B du PSG** · très basse · 2026-12-02 —
+  adaptateur quatre joueurs : directions sur le port B (joystick 3 = D4-D7, joystick 4 =
+  D0-D3), tirs sur BUSY et STROBE (`Machine::setParallelJoysticks`, `parallelPortRead`) ;
+  câblage confirmé sur machine réelle par JOYTEST. Aucun titre joué.
 - **Imprimante Centronics** · moyenne · 2026-06-15 — sur chaque front de strobe, l'octet du
   port B est capturé dans un fichier hôte (`Machine::setPrinterFile`, `Machine.hpp:95` ;
   `--printer FILE`) et BUSY (GPIP0) est asserté bas (≙ `psg.c:388-390`,

@@ -34,9 +34,17 @@
 // 63,830 µs, soit 283,000 périodes de sous-porteuse (fsc × 2048 / 32,084988 MHz =
 // 282,99999). Le quartz est un multiple de fsc par 2048/283 : la phase est la même au
 // début de chaque ligne et d'une trame à l'autre, le motif des franges ne défile pas.
-// [F] Que le codeur du modulateur tire sa sous-porteuse de ce quartz et non d'un
-//     quartz à lui n'est pas documenté ici ; tranché par : le schéma du STFM. Phase à
-//     l'origine de l'image : arbitraire (0).
+// [B] Atari 520ST/1040ST Service Manual, C026118-002 rév. B, janvier 1987, § 2.7 et
+//     glossaire (archive.org/details/atari520st1040stservicemanual) : le codeur a son
+//     propre quartz couleur (liste de pièces du 1040STFM NTSC : 3,579545 MHz, à côté du
+//     32,0424 MHz) et une boucle à phase asservie « locks the horizontal sync signal onto
+//     the color burst reference frequency » ; sans elle les couleurs dansent. La
+//     sous-porteuse n'est donc pas divisée du quartz du ST, mais elle lui est verrouillée :
+//     phase fixe d'une ligne à l'autre, comme ici.
+// [F] Le quartz couleur de la version PAL (attendu : 4,43361875 MHz) et le rapport tenu
+//     par la boucle (283 périodes par ligne, déduit ci-dessus) ne sont pas dans ce manuel,
+//     dont la liste est NTSC ; tranché par : le schéma du STFM PAL. Phase à l'origine de
+//     l'image : arbitraire (0).
 // La bascule de V suit la ligne ; 313 lignes par trame ([D] Shifter.hpp, linesPerFrame,
 // comme Hatari video.h SCANLINES_PER_FRAME_50HZ @ 36a8acf0) est impair : une même
 // ligne de l'écran change de signe à chaque trame. FrameCount compte les trames

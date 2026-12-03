@@ -77,8 +77,17 @@ public:
     //     directions sur $FF9202 ; rangée 1 = B, puis *, 7, 4, 1 ; rangée 2 = C, puis 0,
     //     8, 5, 2 ; rangée 3 = Option, puis #, 9, 6, 3. L'ordre des bits ci-dessous est
     //     celui d'Hatari, pour que les décalages (>> 13, >> 9, >> 5) restent les siens.
-    // [F] Matrice non relevée sur une vraie manette. Tranché par : un Jagpad branché sur
-    //     un STE et un programme qui affiche $FF9200/$FF9202 rangée par rangée.
+    // [A] Mesure tierce sur un vrai STE (JOYTEST, github.com/stephane-perez/
+    //     joystick-tester, docs/fr/NOTES.md, lu le 2026-12-03) : rangée 0 = directions en
+    //     bits 8-11 de $FF9202, Pause en bit 0 et A en bit 1 de $FF9200 ; rangées 1, 2, 3 =
+    //     B, C, Option en bit 1 ; tout actif à 0. Même relevé : une lecture de $FF9202
+    //     masque les boutons à la lecture suivante de $FF9200 (c'est la bascule JOYWE_N
+    //     ci-dessus ; Hatari ne le fait pas).
+    // [D] Document tiers, pas un émulateur : « The Atari Enhanced Joystick Ports FAQ »
+    //     v0.90, 24 septembre 1996 (gamesx.com/controldata/ejp_faq.htm), tableau des
+    //     groupes 4 à 1 : même matrice, pavé compris (*, 7, 4, 1 / 0, 8, 5, 2 / #, 9, 6, 3
+    //     sur les bits 8-11), port B sur les bits 2-3 et 12-15. Le pavé n'a que cette
+    //     source et Hatari : pas de mesure.
     enum : uint32_t {
         JAG_A = 1u << 0, JAG_B = 1u << 1, JAG_C = 1u << 2, JAG_OPTION = 1u << 3, JAG_PAUSE = 1u << 4,
         JAG_HASH = 1u << 5, JAG_9 = 1u << 6, JAG_6 = 1u << 7, JAG_3 = 1u << 8,
@@ -115,11 +124,12 @@ public:
 
     // $FF9200.w : boutons feu (octet bas) + DIP switches Mega STE (octet haut).
     // `btnA`/`btnB` : boutons JAG_* tenus sur les pads A et B (0 = joystick simple).
-    // Rangées examinées dans l'ordre 0, 1, 2, 3 et seule la PREMIÈRE sélectionnée compte,
-    // comme la chaîne else-if d'Hatari joy.c @ 36a8acf0.
-    // [F] Sur le fer, deux rangées sélectionnées ensemble devraient mettre leurs
-    //     interrupteurs en parallèle (ET des lignes actives basses). Tranché par la même
-    //     mesure que la matrice (cf. JAG_*).
+    // Plusieurs rangées sélectionnées ensemble mettent leurs interrupteurs en parallèle :
+    // un bit tombe si un bouton de l'UNE des rangées est tenu.
+    // [D] Document tiers : Enhanced Joystick Ports FAQ v0.90 (cf. JAG_*), « Xav's Hint
+    //     #2 » — écrire $FFF8 puis lire $FF9200 : le bit 1 tombe pour A, B OU C. Hatari
+    //     (joy.c @ 36a8acf0, chaîne else-if) ne garde que la première rangée : NeoST s'en
+    //     écarte ici, à dessein. Non mesuré ; faux avec un Team Tap, non émulé.
     uint16_t readButtonsDip(uint32_t btnA = 0, uint32_t btnB = 0) const {
         uint16_t nData = 0xFF;                       // boutons relâchés (actif bas)
 
@@ -129,13 +139,10 @@ public:
             if (!(sel() & 0x1)) {                  // ligne « directions/A »
                 if (b & JAG_A) nData &= ~2;          // bouton A pressé → bit1 bas
                 if (b & JAG_PAUSE) nData &= ~1;      // PAUSE → bit0 bas
-            } else if (!(sel() & 0x2)) {
-                if (b & JAG_B) nData &= ~2;
-            } else if (!(sel() & 0x4)) {
-                if (b & JAG_C) nData &= ~2;
-            } else if (!(sel() & 0x8)) {
-                if (b & JAG_OPTION) nData &= ~2;
             }
+            if (!(sel() & 0x2) && (b & JAG_B)) nData &= ~2;
+            if (!(sel() & 0x4) && (b & JAG_C)) nData &= ~2;
+            if (!(sel() & 0x8) && (b & JAG_OPTION)) nData &= ~2;
         }
 
         // Pad B (port 0). Bits de sélection dans le nibble haut.
@@ -144,13 +151,10 @@ public:
             if (!(sel() & 0x10)) {                 // ligne « directions/A »
                 if (b & JAG_A) nData &= ~8;          // bouton A pad B → bit3 bas
                 if (b & JAG_PAUSE) nData &= ~4;
-            } else if (!(sel() & 0x20)) {
-                if (b & JAG_B) nData &= ~8;
-            } else if (!(sel() & 0x40)) {
-                if (b & JAG_C) nData &= ~8;
-            } else if (!(sel() & 0x80)) {
-                if (b & JAG_OPTION) nData &= ~8;
             }
+            if (!(sel() & 0x20) && (b & JAG_B)) nData &= ~8;
+            if (!(sel() & 0x40) && (b & JAG_C)) nData &= ~8;
+            if (!(sel() & 0x80) && (b & JAG_OPTION)) nData &= ~8;
         }
 
         // Octet haut : DIP switches Mega STE, sinon 0xFF (STE simple, pas de DIP).
@@ -161,28 +165,29 @@ public:
     // $FF9202.w : directions + boutons numérotés des deux pads (multiplexés).
     // Hatari renvoie (nData << 8) | 0x00FF : l'info utile est dans l'octet HAUT
     // ($FF9202), l'octet bas ($FF9203) reste à 0xFF.
-    // Rangées 1-3 : le pavé de la manette (cf. JAG_*), un quartet par rangée.
+    // Rangées 1-3 : le pavé de la manette (cf. JAG_*), un quartet par rangée. Rangées
+    // sélectionnées ensemble : interrupteurs en parallèle (cf. readButtonsDip).
     uint16_t readDirections(uint32_t btnA = 0, uint32_t btnB = 0) const {
         uint16_t nData = 0xFF;
 
         // Pad A → nibble bas de nData (lignes sélectionnées par bits 0-3).
         if ((sel() & 0x0F) != 0x0F) {
-            nData &= 0xF0;
-            if (!(sel() & 0x1))                    // ligne « directions »
-                nData |= uint16_t(~stickData(padA_) & 0x0F);
-            else if (!(sel() & 0x2)) nData |= uint16_t(~(btnA >> 13) & 0x0F);   // *, 7, 4, 1
-            else if (!(sel() & 0x4)) nData |= uint16_t(~(btnA >> 9) & 0x0F);    // 0, 8, 5, 2
-            else                     nData |= uint16_t(~(btnA >> 5) & 0x0F);    // #, 9, 6, 3
+            unsigned held = 0;                     // interrupteurs fermés, actif haut
+            if (!(sel() & 0x1)) held |= stickData(padA_);   // ligne « directions »
+            if (!(sel() & 0x2)) held |= btnA >> 13;         // *, 7, 4, 1
+            if (!(sel() & 0x4)) held |= btnA >> 9;          // 0, 8, 5, 2
+            if (!(sel() & 0x8)) held |= btnA >> 5;          // #, 9, 6, 3
+            nData = uint16_t((nData & 0xF0) | (~held & 0x0F));
         }
 
         // Pad B → nibble haut de nData.
         if ((sel() & 0xF0) != 0xF0) {
-            nData &= 0x0F;
-            if (!(sel() & 0x10))                   // ligne « directions »
-                nData |= uint16_t((~unsigned(stickData(padB_)) << 4) & 0xF0);   // unsigned : décaler un négatif est UB
-            else if (!(sel() & 0x20)) nData |= uint16_t(~(btnB >> (13 - 4)) & 0xF0);
-            else if (!(sel() & 0x40)) nData |= uint16_t(~(btnB >> (9 - 4)) & 0xF0);
-            else                      nData |= uint16_t(~(btnB >> (5 - 4)) & 0xF0);
+            unsigned held = 0;
+            if (!(sel() & 0x10)) held |= stickData(padB_);  // ligne « directions »
+            if (!(sel() & 0x20)) held |= btnB >> 13;
+            if (!(sel() & 0x40)) held |= btnB >> 9;
+            if (!(sel() & 0x80)) held |= btnB >> 5;
+            nData = uint16_t((nData & 0x0F) | ((~held & 0x0F) << 4));
         }
 
         return uint16_t((nData << 8) | 0x00FF);

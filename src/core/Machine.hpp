@@ -499,8 +499,12 @@ public:
     // `joyB` (joueur 4) : directions sur les bits 0-3, feu sur STROBE (port A, bit 5).
     // [D] Hatari src/psg.c PSG_Get_DataRegister et src/mfp.c MFP_GPIP_Update_Lines
     //     @ 36a8acf0 (JOYID_PARPORT1/2) ; doc/manual.html @ 36a8acf0 cite « Gauntlet 2 ».
-    // [F] Câblage de l'adaptateur non relevé sur un schéma ni un objet réel. Tranché par :
-    //     le schéma de l'adaptateur vendu avec Gauntlet II ou Leatherneck.
+    // [A] Mesure tierce sur machine réelle, adaptateur du type Gauntlet II / Leatherneck
+    //     (JOYTEST, github.com/stephane-perez/joystick-tester, docs/fr/NOTES.md, lu le
+    //     2026-12-03) : joystick 3 = D4-D7 + BUSY, joystick 4 = D0-D3 + STROBE, lignes
+    //     actives à 0 ; le port B ne rend les joysticks que si le bit 7 du registre 7 est
+    //     à 0 (port B en entrée), sinon le verrou de sortie — Hatari ignore ce bit, pas
+    //     NeoST (parallelPortRead).
     // ENTRÉE posée par le frontend à chaque trame, hors save-state (pas de format changé).
     void setParallelJoysticks(bool attached, uint8_t joyA, uint8_t joyB) {
         parJoy_[0] = joyA;

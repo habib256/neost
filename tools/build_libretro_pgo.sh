@@ -3,17 +3,22 @@
 #  build_libretro_pgo.sh — Cœur libretro compilé avec profil (PGO) et LTO, clang.
 #
 #  Trois temps dans UN dossier de build : compteurs (-fprofile-instr-generate),
-#  entraînement sur le banc fonctionnel (tools/run_libretro.py, 62 cas : disquettes,
+#  entraînement sur le banc fonctionnel (tools/run_libretro.py, 68 cas : disquettes,
 #  programmes, états, anticipation, clavier virtuel…) et le banc de performances
 #  (tools/libretro_bench.py, ST et STE), puis recompilation avec le profil et
 #  -flto=thin. Le profil ne change que la disposition du code : états identiques à
-#  l'octet au module -O3 nu, run_libretro 62/62 (vérifié le 2026-12-03).
+#  l'octet au module -O3 nu (vérifié le 2026-12-03).
 #
 #  Mesuré le 2026-12-03, Apple M1, à code identique, médianes d'un retro_run :
 #  bureau 1,14-1,18 → 0,95-0,99 ms ; programme actif 2,20 → 1,86 ms (−14 à −16 %).
 #  LTO seul : −2 à −5 %.
 #
-#  Usage : tools/build_libretro_pgo.sh [dossier]   (défaut : build-libretro-pgo)
+#  Usage : tools/build_libretro_pgo.sh [dossier [options CMake…]]
+#          (défaut : build-libretro-pgo ; les options vont aux deux configurations,
+#          p. ex. -DNEOST_VERSION_STR=… ou "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" :
+#          l'entraînement joue la tranche de l'hôte, le profil sert aux deux.)
+#  C'est le module des paquets macOS (release.yml, job libretro) ; Linux (GCC) et
+#  Windows (MinGW) restent en -O3.
 #  Le module sort dans <dossier>/neost_libretro.<ext>. clang seulement (llvm-profdata,
 #  `xcrun` sous macOS) ; GCC demanderait -fprofile-generate/-use et ses .gcda.
 #
@@ -24,8 +29,9 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 BUILD="$(cd "$ROOT" && mkdir -p "${1:-build-libretro-pgo}" && cd "${1:-build-libretro-pgo}" && pwd)"
+EXTRA=("${@:2}")
 PROF="$BUILD/pgo-profiles"
-JOBS="$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)"
+JOBS="${NEOST_JOBS:-$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)}"
 
 if command -v xcrun >/dev/null 2>&1; then PROFDATA=(xcrun llvm-profdata)
 elif command -v llvm-profdata >/dev/null 2>&1; then PROFDATA=(llvm-profdata)
@@ -36,7 +42,8 @@ fi
 
 configure() {   # $1 = drapeaux de compilation et d'édition de liens
     cmake -B "$BUILD" -DCMAKE_BUILD_TYPE=Release -DNEOST_PIC=ON -DNEOST_BUILD_LIBRETRO=ON \
-          -DCMAKE_C_FLAGS="$1" -DCMAKE_CXX_FLAGS="$1" -DCMAKE_SHARED_LINKER_FLAGS="$1" >/dev/null
+          -DCMAKE_C_FLAGS="$1" -DCMAKE_CXX_FLAGS="$1" -DCMAKE_SHARED_LINKER_FLAGS="$1" \
+          ${EXTRA[@]+"${EXTRA[@]}"} >/dev/null
     cmake --build "$BUILD" -j "$JOBS" --target neost_libretro
 }
 module() { ls "$BUILD"/neost_libretro.{dylib,so,dll} 2>/dev/null | head -1; }
