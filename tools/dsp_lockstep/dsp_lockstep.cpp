@@ -298,7 +298,7 @@ void runSeed(int sd, const Options& opt, Stats& st) {
         const uint32_t w = dsp_core.pc < 0x200 ? dsp_core.ramint[2][dsp_core.pc] : dsp_core.ramext[dsp_core.pc & 0x7fff];
         if (w == 0x000006 || w == 0x000086 || w == 0x000087 || w == 0x000084) { ++st.stoppedSwiWaitStop; break; }
         const char* cls = hatariClass(w);
-        // Opcode indéfini : NeoST lève III (UM § 8.2.2), Hatari boucle. Fin d'exécution.
+        // Opcode indéfini : NeoST lève III (UM § 8.2.1.2), Hatari boucle. Fin d'exécution.
         const bool op8h0Defined = w == 0x000000 || w == 0x000004 || w == 0x000005 || w == 0x000006
                                || w == 0x00000c || w == 0x000084 || w == 0x000086 || w == 0x000087
                                || w == 0x00008c;

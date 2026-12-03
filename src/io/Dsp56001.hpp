@@ -25,7 +25,7 @@
 class StateArchive;
 
 // Côté Crossbar du lien SSI. Les deux signaux sont ceux que le DSP émet vers la
-// matrice en mode « handshake » du Falcon (Hatari dsp_core.c:672-691 @ a03cd7c3 :
+// matrice en mode « handshake » du Falcon (Hatari dsp_core.c:673, 688 et 708 @ a03cd7c3 :
 // DSP_SsiTransmit_SC1 et DSP_SsiTransmit_SC2). Le Crossbar (lot C) l'implémente.
 class DspSsiLink {
 public:

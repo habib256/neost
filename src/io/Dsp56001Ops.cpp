@@ -412,7 +412,7 @@ void Dsp56001::Core::opcode8h_0()
  *	Non-parallel moves instructions
  **********************************/
 
-// NeoST : [B] UM § 8.2.2 p. 8-11 : l'interruption d'instruction illégale (III, niveau
+// NeoST : [B] UM § 8.2.1.2 p. 8-11 : l'interruption d'instruction illégale (III, niveau
 // 3, vecteur P:$003E) suit « the attempted execution of an illegal instruction (any
 // undefined operation code) ». [D] Hatari dsp_cpu.c:1947-1962 @ a03cd7c3 reste sur
 // l'opcode et ajoute 100 cycles à chaque passage : le DSP boucle à jamais. Le grade B
@@ -2001,7 +2001,7 @@ void Dsp56001::Core::dsp_stop()
 }
 
 // NeoST : [B] UM annexe A, SWI p. A-212 : « Begin SWI exception processing », niveau
-// 3, vecteur P:$0006 (UM § 8.2.2). [D] Hatari dsp_cpu.c:3503-3507 @ a03cd7c3 n'en
+// 3, vecteur P:$0006 (UM § 8.2.1.2 p. 8-11). [D] Hatari dsp_cpu.c:3503-3507 @ a03cd7c3 n'en
 // compte que la durée : SWI y est un NOP de 8 cycles.
 void Dsp56001::Core::dsp_swi()
 {

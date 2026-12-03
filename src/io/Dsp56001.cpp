@@ -10,7 +10,7 @@
 //      Software Foundation; either version 2 of the License, or (at your option)
 //      any later version.
 //  Modifié pour NeoST (2026) : objet par instance, ROM de bootstrap du DSP56001
-//  réellement exécutée (au lieu du chargement simulé de dsp_core.c:1084-1137),
+//  réellement exécutée (au lieu du chargement simulé de dsp_core.c:1085-1090 et 1125-1141),
 //  états WAIT et STOP, et écarts au manuel corrigés. Chaque écart à Hatari porte
 //  son grade et sa source ; la liste est reprise dans docs (lot B1) et dans le
 //  banc tools/dsp_lockstep.cpp, qui les neutralise un par un.
@@ -34,7 +34,7 @@ using namespace dsp56k;
 namespace dsp56k {
 
 // [B] DS annexe C, fig. C-1 « Mu-Law/A-Law Expansion Table Contents » (X:$0100-$01FF)
-// et UM § 3.3.2 (p. 3-8). Valeurs calculées par la formule de décodage G.711
+// et UM § 3.3.1 (p. 3-7). Valeurs calculées par la formule de décodage G.711
 // (μ-law : ((m<<3)+0x84)<<e) − 0x84 ; A-law : (m<<4)+8, ou ((m<<4)+0x108)<<(e−1)),
 // décalées de 8 bits ; vérifiées contre la couche texte du DS (383 entrées sur 394
 // identiques, 11 dont seule l'étiquette est mal reconnue) et identiques, mot à mot,
@@ -189,7 +189,7 @@ const int registers_mask[64] = {
 // Time » 100 ns min. avant la remontée de RESET, « Mode Select Hold Time » 0 ns. MODB
 // suit donc RESET et vaut 0 pendant toute la fenêtre d'échantillonnage : MB:MA = 01,
 // mode 1 « Special Bootstrap » (UM tableau 3-2, p. 3-9).
-// [D] Hatari dsp_core.c:603 @ a03cd7c3 pose OMR = $02 (mode 2) et simule le
+// [D] Hatari dsp_core.c:604 @ a03cd7c3 pose OMR = $02 (mode 2) et simule le
 // chargement ; le grade B l'emporte.
 constexpr uint32_t kFalconResetMode = 1;
 
@@ -215,7 +215,7 @@ void Dsp56001::Core::powerOnClear() {
 // masque I1:I0 mis à 1, 7) DE, SD et le bit de strobe de l'OMR effacés. Les autres
 // registres (Rn, Nn, X, Y, A, B, LA, LC, contenu de la pile) ne sont pas cités : ils
 // gardent leur valeur.
-// [D] Hatari dsp_core_reset() (dsp_core.c:586-665 @ a03cd7c3) efface TOUS les
+// [D] Hatari dsp_core_reset() (dsp_core.c:586-660 @ a03cd7c3) efface TOUS les
 // registres et laisse SR = 0, donc les interruptions démasquées au niveau 0 : le
 // grade B l'emporte (un programme qui n'abaisse pas le masque ne doit pas être
 // interrompu).
@@ -297,7 +297,7 @@ void Dsp56001::Core::hardwareReset() {
 
 // Sortie de l'état reset : [B] UM § 8.3 p. 8-27, points 9 et 10 — MB:MA chargés depuis
 // les broches, exécution à $0000 (à $E000 en mode 2 seulement). En mode 1, [B] UM
-// § 3.3.5.2 p. 3-11 : la ROM de bootstrap est projetée sur P:$0000.
+// § 3.3.5.2 p. 3-10 : la ROM de bootstrap est projetée sur P:$0000.
 void Dsp56001::Core::leaveReset() {
     S.registers[DSP_REG_OMR] = (S.registers[DSP_REG_OMR] & ~3u) | kFalconResetMode;
     S.bootMapped = (kFalconResetMode == 1);
@@ -716,7 +716,7 @@ void Dsp56001::Core::dsp_postexecute_interrupts()
 // externe sans état d'attente ; P couvre les 32 Ki mots, X et Y en voient chacun 16 Ki,
 // X dans la moitié haute). Le schéma Falcon (rév. A) en ferait un B : non relu.
 //
-// NeoST : en mode 1, [B] UM § 3.3.5.2 p. 3-11, point 2 — les lectures de P:$0000-$01FF
+// NeoST : en mode 1, [B] UM § 3.3.5.2 p. 3-10, point 2 — les lectures de P:$0000-$01FF
 // viennent de la ROM de bootstrap (seuls les bits 4-0 de l'adresse comptent), les
 // écritures vont à la RAM programme.
 uint32_t Dsp56001::Core::read_memory_p(uint16_t address)
@@ -1020,7 +1020,7 @@ void Dsp56001::Core::dsp_write_reg(uint32_t numreg, uint32_t value)
 
 // NeoST : une écriture de l'OMR (MOVEC, ANDI, ORI) qui fait entrer en mode 1 ou en
 // sortir déplace la ROM de bootstrap après un délai. [B] UM § 3.3.5.2 p. 3-11 et
-// § 8.1 p. 8-3/8-4 (« Case 3 ») : en sortie, MOVEC #2,OMR ; ANDI #0,CCR ; JMP <$0 —
+// § 8.1.1 p. 8-3/8-4 (« Case 3 ») : en sortie, MOVEC #2,OMR ; ANDI #0,CCR ; JMP <$0 —
 // le JMP, déjà chargé depuis la ROM, va chercher sa cible dans la RAM ; en entrée,
 // MOVEC #1,OMR ; NOP ; JMP <$0 — le JMP vient encore de la RAM. Les deux instructions
 // qui suivent l'écriture voient l'ancienne carte, la troisième la nouvelle.
@@ -1245,7 +1245,7 @@ uint8_t Dsp56001::Core::dsp_core_read_host(int addr)
 	return value;
 }
 
-// NeoST : le chargement simulé de Hatari (dsp_core.c:1013-1020 et 1084-1101 @ a03cd7c3 :
+// NeoST : le chargement simulé de Hatari (dsp_core.c:1085-1090 et 1125-1141 @ a03cd7c3 :
 // mots écrits directement en P: tant que `running` vaut 0, démarrage sur HF0 ou au
 // 512ᵉ mot) est retiré. La ROM de bootstrap tourne vraiment et lit ces mots par HRX.
 void Dsp56001::Core::dsp_core_write_host(int addr, uint8_t value)
@@ -1400,7 +1400,7 @@ static uint32_t reverseBits(uint32_t value, unsigned bits)
 
 // NeoST : SHFD. [B] UM § 11.3.2.2.7 p. 11-79 : SHFD = 1 fait sortir et entrer les
 // bits poids faible d'abord. Vu du Crossbar, qui sérialise poids fort d'abord, le
-// mot de WL bits est retourné. [D] Hatari dsp_core.c:752-760 et 845-852 @ a03cd7c3
+// mot de WL bits est retourné. [D] Hatari dsp_core.c:751-759 et 845-852 @ a03cd7c3
 // retourne les WL bits de poids FAIBLE du mot déjà cadré à gauche en réception, et
 // décale une fois de trop (« temp <<= 1 » après le dernier bit) : un 25ᵉ bit peut
 // apparaître dans RX. Corrigé ; seul un programme qui pose SHFD le voit.
@@ -1436,7 +1436,7 @@ void Dsp56001::Core::dsp_core_ssi_Receive_SC0()
 
 // NeoST : [B] UM § 11.3.2.2.12-13 p. 11-80 : « When TE is set and a frame sync is
 // detected, the transmit portion of the SSI is enabled for that frame » — en mode
-// normal comme en mode réseau. [D] Hatari dsp_core.c:789-803 et 812-826 @ a03cd7c3
+// normal comme en mode réseau. [D] Hatari dsp_core.c:788-800 et 811-823 @ a03cd7c3
 // ne lève l'attente de trame qu'en mode réseau : en mode normal l'SSI n'émet ni ne
 // reçoit jamais. Corrigé : un début de trame lève l'attente dans les deux modes.
 void Dsp56001::Core::dsp_core_ssi_Receive_SC1(uint32_t value)
@@ -1545,8 +1545,8 @@ void Dsp56001::Core::dsp_core_ssi_configure(uint32_t address, uint32_t value)
 			break;
 		case DSP_SSI_CRB:
 			/* NeoST : l'ancien TE/RE est celui de l'état décodé. [D] Hatari
-			   dsp_core.c:910-911 @ a03cd7c3 relit periph[CRB], que write_memory_raw
-			   (dsp_cpu.c:1367) vient d'écraser : le front de TE/RE n'est jamais vu et
+			   dsp_core.c:909-910 @ a03cd7c3 relit periph[CRB], que write_memory_raw
+			   (dsp_cpu.c:1360) vient d'écraser : le front de TE/RE n'est jamais vu et
 			   l'attente de trame n'est pas réarmée. [B] UM § 11.3.2.2.12-13 p. 11-80 :
 			   TE (ou RE) remis à 1 attend le début de la trame suivante. */
 			crb_te = S.ssi.crb_te;

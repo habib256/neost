@@ -444,7 +444,7 @@ void testInterrupts() {
         check("ILLEGAL : fin", runToPc(d, 4), 1);
         check("ILLEGAL : routine exécutée", d.reg(Y1), 0x220000);
     }
-    {   // Opcode indéfini : III aussi (UM § 8.2.2 p. 8-11), au lieu de boucler.
+    {   // Opcode indéfini : III aussi (UM § 8.2.1.2 p. 8-11), au lieu de boucler.
         Fresh f; Dsp56001& d = f.d;
         load(d, {enc::alu(0x04), enc::NOP, enc::NOP, enc::NOP, enc::jmp(4)});
         load(d, {enc::imm8(Y1, 0x33), enc::NOP}, 0x3e);
