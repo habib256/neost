@@ -1830,6 +1830,9 @@ uint8_t Shifter::read8(uint32_t addr) {
     // écriture, sortie EXTS) relue sur ID8 par le tampon trois états PA037, à côté de PAL
     // (PA027 → PA030 sur ID9). [D] gstmcu.v:375-380 @ 4a6db7cc relit {pal, 0} : MiSTery n'a
     // pas de synchro externe, il omet EXTS — ne pas s'aligner sur lui. ST : pas de netlist.
+    // Falcon : [D] Hatari src/falcon/videl.c:283-291 @ a03cd7c3 — « Upper bits are
+    // hard-wired to 0 ».
+    if (addr == 0xFF820A && bus_.machine == MachineType::Falcon) return static_cast<uint8_t>(sync & 0x03);
     if (addr == 0xFF820A) return static_cast<uint8_t>((sync & 0x03) | 0xFC);
     // Largeur de ligne STE $FF820F : sur ST/MegaST le registre n'existe pas —
     // zone void → 0xFF (absent de ioMemTable_ST ; Video_LineWidth_ReadByte n'y

@@ -1237,8 +1237,27 @@ static void testTosImageLoad() {
             checkBool("Falcon : $F00040 hors IDE", falcon.bus.busFault(0xF00040), true);
             falcon.bus.falconIde = nullptr;
         }
+        // Lot H : $FF8007 et $FF8006. [B] DevDoc 1992-10-01 Hardware.10 : 8 MHz au reset.
+        falcon.bus.write8(0xFF8007, 0x61);               // TOS : 16 MHz, bus natif, démarrage à chaud
+        falcon.reset();
+        checkHex("Falcon : reset à chaud, 8 MHz et bit 6 gardé", falcon.bus.read8(0xFF8007), 0x60);
+        falcon.bus.write8(0xFF820A, 0xFF);
+        checkHex("Falcon : $FF820A bits 2-7 à 0", falcon.bus.read8(0xFF820A), 0x03);
+        {
+            using FM = Bus::FalconMonitor;
+            const struct { FM mon; bool color; unsigned want; } straps[] = {
+                {FM::Vga, true, 0x86}, {FM::Rgb, true, 0x46}, {FM::Tv, true, 0xC6}, {FM::Vga, false, 0x06},
+            };
+            for (const auto& t : straps) {
+                falcon.bus.falconMonitor = t.mon;
+                falcon.mfp.setColorMonitor(t.color);
+                checkHex("Falcon : straps $FF8006 (M1:M0, 1 Mio)", falcon.bus.read8(0xFF8006), t.want);
+            }
+            falcon.bus.falconMonitor = FM::Vga;
+            falcon.mfp.setColorMonitor(true);
+        }
         falcon.hardReset();
-        checkHex("Falcon : retour au bus natif après mise sous tension", falcon.bus.read8(0xFF8007), 0x21);
+        checkHex("Falcon : mise sous tension, 8 MHz et démarrage à froid", falcon.bus.read8(0xFF8007), 0x20);
         checkBool("Falcon : carte MMIO reconstruite", falcon.bus.busFault(0xFF8002), true);
         std::vector<uint8_t> state;
         checkBool("Falcon : sauvegarde refusée", falcon.saveState(state), false);
@@ -1273,6 +1292,36 @@ static void testTosImageLoad() {
         falcon.cpu.run(2000);
         checkHex(write ? "Falcon : écriture octet $FF8606 en bus error" : "Falcon : lecture octet $FF8606 sans bus error",
                  falcon.bus.read32(0x900), write ? 0xBAD : 0x600D);
+    }
+    // Lot H : MC68882 optionnelle. [B] Service Guide C303062-001 § 1. FNOP sans FPU =
+    // exception Line-F (vecteur 11, $2C) → $BAD ; avec FPU → $600D.
+    for (int fpu = 0; fpu < 2; ++fpu) {
+        Machine falcon(1u << 20, CpuCore::Moira, MachineType::Falcon);
+        const auto path = makeTos(fpu ? "falcon-fpu1.img" : "falcon-fpu0.img", 512 * 1024, 0x0404, 0xE00000);
+        const uint16_t program[] = {
+            0x4FF9, 0x0000, 0x8000,               // LEA $8000,A7
+            0x7000, 0x4E7B, 0x0801,               // MOVEQ #0,D0 ; MOVEC D0,VBR
+            0x41FA, 0x0014,                       // LEA handler(PC),A0
+            0x21C8, 0x002C,                       // MOVE.L A0,$2C.W (Line-F)
+            0xF280, 0x0000,                       // FNOP
+            0x21FC, 0x0000, 0x600D, 0x0900,       // MOVE.L #$600D,$900.W
+            0x60FE,
+            0x21FC, 0x0000, 0x0BAD, 0x0900,       // handler
+            0x60FE
+        };
+        std::fstream image(path, std::ios::binary | std::ios::in | std::ios::out);
+        image.seekp(0x30);
+        for (uint16_t word : program) {
+            image.put(static_cast<char>(word >> 8));
+            image.put(static_cast<char>(word));
+        }
+        image.close();
+        falcon.loadTos(path);
+        falcon.bus.setFpuPresent(fpu != 0);
+        falcon.reset();
+        falcon.cpu.run(2000);
+        checkHex(fpu ? "Falcon : FNOP avec MC68882" : "Falcon : FNOP sans FPU en Line-F",
+                 falcon.bus.read32(0x900), fpu ? 0x600D : 0xBAD);
     }
     {
         Bus bus14(14u << 20, MachineType::Falcon);

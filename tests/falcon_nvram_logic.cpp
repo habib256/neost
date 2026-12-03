@@ -54,7 +54,9 @@ int testFalconNvram() {
     check("reprise", read(0), 59);
     write(14, 0x53);
     write(15, 0xA1);
-    check("sélecteur relisible", bus.read8(0xFF8961), 15);
+    // [B] Service Guide C303062-001 § 2.1.7 : le port d'adresse est en écriture seule ;
+    // [F] la valeur relue ($FF) n'est pas documentée.
+    check("sélecteur en écriture seule", bus.read8(0xFF8961), 0xFF);
     bus.resetFalconIo();
     check("RAM après reset", read(14), 0x53);
     check("octets indépendants", read(15), 0xA1);

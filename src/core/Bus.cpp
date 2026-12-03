@@ -1363,15 +1363,19 @@ void Bus::wrShifter(uint32_t a, uint8_t v) {
         }
         // [D] Hatari src/falcon/videl.c:392-437 @ 36a8acf0 : STSHIFT sélectionne
         // aussi la palette STE et programme LINEWID et VMD selon le moniteur.
+        // [D] Même source @ a03cd7c3 : moniteur RGB ou TV → 0, 4, 6 (demi-pixels,
+        // entrelacé en 640 × 400) ; mono → 0 en haute résolution.
         if (a == 0xFF8260) {
             const unsigned mode = v & 3;
-            const bool vga = !mfp || mfp->colorMonitor();
+            const FalconMonitor mon = falconMonitorType();
             static constexpr uint8_t vgaMode[4] = {5, 9, 8, 0};
+            static constexpr uint8_t rgbMode[4] = {0, 4, 6, 0};
             falconStPalette_ = true;
             falconVideo_[0x10] = 0;
             falconVideo_[0x11] = mode == 2 ? 40 : 80;
             falconVideo_[0xC2] = 0;
-            falconVideo_[0xC3] = vga ? vgaMode[mode] : (mode == 1 ? 4 : 0);
+            falconVideo_[0xC3] = mon == FalconMonitor::Vga ? vgaMode[mode]
+                               : mon == FalconMonitor::Mono ? (mode == 1 ? 4 : 0) : rgbMode[mode];
         }
     }
     if (machine == MachineType::Tt && a >= 0xFF8240u && a < 0xFF8260u) {
@@ -1659,10 +1663,28 @@ void Bus::wrScc(uint32_t a, uint8_t v) {
 // --- Falcon030 : COMBEL, VIDEL, Crossbar (GPIO), NVRAM, DSP ----------------------
 // Corps des anciennes branches `if (machine == Falcon)` de mmioRead8/mmioWrite8,
 // déplacés tels quels dans la table (lot 0 du socle Falcon).
+Bus::FalconMonitor Bus::falconMonitorType() const {
+    // --mono et l'interface posent le moniteur mono par Mfp::colorMonitor ; le type
+    // couleur (RGB, VGA, TV) vient de falconMonitor.
+    if (mfp && !mfp->colorMonitor()) return FalconMonitor::Mono;
+    return falconMonitor == FalconMonitor::Mono ? FalconMonitor::Vga : falconMonitor;
+}
+
+// $FF8006 en lecture : straps du moniteur, de la mémoire et du DIP U56.
+//  · bits 7-6 = M1:M0 (cf. FalconMonitor, [B] Toolkit Hardware.14-15).
+//  · bits 5-4 et 1 = taille de la ST-RAM. [B] Service Guide C303062-001 § 2.1.5.1 : deux
+//    broches de configuration de la carte mémoire. [D] Codage : Hatari stMemory.c:440-451
+//    @ a03cd7c3 (« After some tests », relevé empirique de Hatari) : 1 Mio $06, 4 Mio $16,
+//    14 Mio $26 avec les bits 3-2.
+//  · bits 3-0 = DIP U56. [B] Service Guide § 2.1.9 : segment 1 états d'attente DRAM,
+//    segment 2 largeur du bus vidéo (16/32 bits), segments 3-4 états d'attente ROM.
+//    [D] Valeurs (1 attente DRAM, bus 32 bits, 2 attentes ROM) : Hatari stMemory.c:400-415
+//    @ a03cd7c3. [F] Correspondance segments ↔ bits et polarité (« On » = 0 ?) non
+//    documentées ; aucun état d'attente n'en dépend encore dans NeoST.
 uint8_t Bus::rdFalconCfg(uint32_t a) {
-    // [D] Hatari src/stMemory.c:423-460 @ 36a8acf0, straps RAM et moniteur.
-    if (a == 0xFF8006) return (mfp && !mfp->colorMonitor() ? 0 : 0x80) |
-                              (ram.size() == (14u << 20) ? 0x26 : ram.size() == (1u << 20) ? 0x06 : 0x16);
+    if (a == 0xFF8006)
+        return uint8_t((unsigned(falconMonitorType()) << 6) |
+                       (ram.size() == (14u << 20) ? 0x26 : ram.size() == (1u << 20) ? 0x06 : 0x16));
     return falconBusControl_;
 }
 void Bus::wrFalconCfg(uint32_t a, uint8_t v) {
@@ -1675,7 +1697,10 @@ void Bus::wrFalconCfg(uint32_t a, uint8_t v) {
 uint8_t Bus::rdFalconGpio(uint32_t a) { return falconGpio_[a - 0xFF8940]; }
 void Bus::wrFalconGpio(uint32_t a, uint8_t v) { falconGpio_[a - 0xFF8940] = v; }
 uint8_t Bus::rdFalconNvram(uint32_t a) {
-    return a == 0xFF8961 ? falconNvram_.index() : falconNvram_.read(rtc);
+    // [B] Service Guide C303062-001 § 2.1.7 : « The first word is a write-only port used to
+    // set the real-time clock chip address ». [F] Valeur relue : $FF, comme le TT de NeoST
+    // (bus non piloté). Tranché par : une lecture de $FF8961 sur le fer.
+    return a == 0xFF8961 ? 0xFF : falconNvram_.read(rtc);
 }
 void Bus::wrFalconNvram(uint32_t a, uint8_t v) {
     if (a == 0xFF8961) falconNvram_.select(v); else falconNvram_.write(v, rtc);
@@ -1794,10 +1819,15 @@ void Bus::steVpaVoidWait(uint32_t addr) {
     cpu->addAciaWaitCycles();
 }
 
-void Bus::resetFalconIo() {
+void Bus::resetFalconIo(bool cold) {
     falconNvram_.reset();
     ioFaultBuilt_ = false;
-    falconBusControl_ = 0x21;
+    // Bit 6 (démarrage à chaud) : TOS le pose une fois la mémoire validée et le relit
+    // au reset suivant pour sauter le test mémoire. [D] Hatari stMemory.c:291-296
+    // @ a03cd7c3 le pose pour simuler un démarrage à chaud. [F] Que le bouton reset le
+    // conserve et que la mise sous tension l'efface : déduit de son usage, non
+    // documenté. Tranché par : lecture de $FF8007 après un reset sur le fer.
+    falconBusControl_ = uint8_t(0x20 | (cold ? 0 : (falconBusControl_ & 0x40)));
     falconVideo_.fill(0);
     falconStPalette_ = false;
     falconGpio_.fill(0);

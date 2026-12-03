@@ -124,7 +124,9 @@ public:
     bool ttHdFloppy() const { return ttHdFloppy_; }
     void runTtSccDma();
     TtScsi ttScsi;
-    void resetFalconIo();
+    // Remise à zéro des registres du Falcon. `cold` : mise sous tension (le bit 6 de
+    // $FF8007, démarrage à chaud, retombe) ; sinon bouton reset (il est gardé).
+    void resetFalconIo(bool cold = true);
     TtRtc& ttRtc() { return ttRtc_; }
     FalconNvram& falconNvram() { return falconNvram_; }
     uint8_t falconBusControl() const { return falconBusControl_; }
@@ -528,6 +530,14 @@ public:
     bool falconIdeSelect(uint32_t addr) const {
         return falconIde && machine == MachineType::Falcon && addr >= 0xF00000u && addr <= 0xF0003Fu;
     }
+    // Moniteur branché sur le Falcon : champ M1:M0 de $FF8006. [B] Falcon030 Toolkit
+    // Developer Documentation v1.1 (1993-02-01), Hardware.14-15, et DevDoc 1992-10-01
+    // PDF p. 26 (Hardware.15) : 00 ST mono, 01 ST couleur, 10 VGA, 11 TV ; broches 18-19
+    // du port vidéo « internally pulled high ». Position en bits 7-6 de $FF8006 :
+    // [D] Hatari stMemory.c:405-409 @ a03cd7c3.
+    enum class FalconMonitor : uint8_t { Mono = 0, Rgb = 1, Vga = 2, Tv = 3 };
+    FalconMonitor falconMonitor = FalconMonitor::Vga;
+    FalconMonitor falconMonitorType() const;
     // Carte réseau NE2000 sur le port cartouche (EtherNEC — extension NeoST).
     // Non nul + activée = les lectures dans $FA0000-$FBFFFF sont décodées comme
     // accès EtherNEC AVANT la ROM cartouche. Posé par Machine. Cf. io/Ne2000.hpp.
@@ -757,9 +767,12 @@ private:
     bool claimsDsp     (uint32_t) const { return dsp && machineHasDsp(machine); }
 
     // Handlers : les CORPS des anciennes branches, déplacés tels quels.
-    // [D] Hatari src/ioMem.c:434 et src/ioMemTabFalcon.c:139-154 @ 36a8acf0.
-    // Amorçage à 16 MHz en mode de bus Falcon.
-    uint8_t falconBusControl_ = 0x21;
+    // $FF8007, contrôle du bus. [B] Falcon030 DevDoc 1992-10-01, Hardware.10 (PDF p. 21,
+    // lu sur l'image) et Toolkit v1.1 (1993-02-01) Hardware.10 : « CPUCLK Set to 8MHz at
+    // reset, then set to 16MHz by TOS » → bit 0 à 0 au reset. [D] Hatari
+    // src/ioMemTabFalcon.c:139-154 @ a03cd7c3 : bit 5 = 1 bus Falcon, bit 6 = démarrage à
+    // chaud. [F] Bit 5 au reset (bus natif) : non documenté.
+    uint8_t falconBusControl_ = 0x20;
     TtRtc ttRtc_;
     FalconNvram falconNvram_;
     bool falconStPalette_ = false;

@@ -152,7 +152,7 @@ public:
     void reset() {
         abortParked_();   // une instruction garée (blit HOG) est coupée par le reset
         cpu.heatNewEpoch();   // carte de chaleur : une nouvelle chronologie commence
-        if (machineType_ == MachineType::Falcon) bus.resetFalconIo();
+        if (machineType_ == MachineType::Falcon) bus.resetFalconIo(/*cold=*/false);
         if (machineType_ == MachineType::Tt) {
             bus.resetTtIo();
             mfpTt.reset();

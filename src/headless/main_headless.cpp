@@ -109,8 +109,10 @@ void usage() {
         "  --cpu CORE        68000 core: moira (the only one, cycle-exact)\n"
         "  --machine TYPE    profile: st, megast, ste (default), megaste, tt or falcon (experimental)\n"
         "  --mono            monochrome monitor (TT: 1280x960 ECL)\n"
+        "  --monitor TYPE    Falcon030 monitor: vga (default), rgb, tv or mono\n"
         "  --fpu             populate the Mega STE MC68881 socket ($FFFA40, functional\n"
         "                    emulation — absent by default: Hatari-faithful \"not found\")\n"
+        "                    or the Falcon030 MC68882 coprocessor socket\n"
         "  --tt-ram SIZE     TT fast RAM: 0 (default), 4m or 16m\n"
         "  --tt-floppy TYPE  TT floppy hardware: hd (default, AJAX) or dd\n"
         "  --mem SIZE        ST-RAM: 256k, 512k (default), 1m, 2m, 2176k, 2560k, 4m, 10m (TT), 14m (Falcon)\n"
@@ -1687,6 +1689,7 @@ int main(int argc, char** argv) {
     int         resetAt = -1;         // --reset-at N : reset à chaud (bouton) avant la trame N
     bool        dmaFixture = false;   // boîtier de test DMA du kit Field Service (test D)
     bool        machineMono = false;
+    int         falconMonitorArg = -1;  // --monitor (Falcon) : 0 mono, 1 RGB, 2 VGA, 3 TV
     bool        glueSelfTest = false; // auto-test déterministe de la machine Glue (bordures)
     bool        spec512SelfTest = false; // auto-test déterministe du re-rendu Spectrum 512
     bool        busSelfTest  = false;  // auto-test déterministe du modèle de bus error
@@ -1998,6 +2001,14 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--reset-at"))    resetAt = argFrame(a, next(a));
         else if (!std::strcmp(a, "--dma-fixture")) dmaFixture = true;
         else if (!std::strcmp(a, "--mono"))       machineMono = true;
+        else if (!std::strcmp(a, "--monitor")) {
+            const char* v = next(a);
+            if (!std::strcmp(v, "mono")) { machineMono = true; falconMonitorArg = 0; }
+            else if (!std::strcmp(v, "rgb")) falconMonitorArg = 1;
+            else if (!std::strcmp(v, "vga")) falconMonitorArg = 2;
+            else if (!std::strcmp(v, "tv"))  falconMonitorArg = 3;
+            else badArg(a, v, "mono, rgb, vga or tv");
+        }
         else if (!std::strcmp(a, "--glue-selftest")) glueSelfTest = true;
         else if (!std::strcmp(a, "--spec512-selftest")) spec512SelfTest = true;
         else if (!std::strcmp(a, "--bus-selftest")) busSelfTest = true;
@@ -2598,10 +2609,15 @@ int main(int argc, char** argv) {
                      neost::pacing::quartzInfo(quartz).name, neost::pacing::quartzInfo(quartz).label,
                      (long long)neost::pacing::cpuHzInt(), mfpPhase);
     if (fpuPresent) {
-        if (machType == MachineType::MegaSte) machine.bus.setFpuPresent(true);
-        else std::fprintf(stderr, "[headless] --fpu ignored: the 68881 socket only exists "
-                                  "on the Mega STE (--machine megaste)\n");
+        if (machType == MachineType::MegaSte || machType == MachineType::Falcon) machine.bus.setFpuPresent(true);
+        else std::fprintf(stderr, "[headless] --fpu ignored: the FPU socket only exists "
+                                  "on the Mega STE and the Falcon030\n");
     }
+    if (falconMonitorArg >= 0 && machType != MachineType::Falcon && falconMonitorArg != 0) {
+        std::fprintf(stderr, "[headless] --monitor rgb|vga|tv needs --machine falcon (use --mono elsewhere)\n");
+        return 2;
+    }
+    if (falconMonitorArg > 0) machine.bus.falconMonitor = Bus::FalconMonitor(falconMonitorArg);
     // Auto-test de la machine Glue (bordures) : pas besoin de ROM/boot, on teste
     // directement la logique du Shifter contre les valeurs documentées d'Hatari.
     if (glueSelfTest) return machine.shifter.glueSelfTest() ? 0 : 1;
@@ -2622,7 +2638,8 @@ int main(int argc, char** argv) {
     if (machType == MachineType::Tt)
         std::fprintf(stderr, "[headless] TT030: MC68030 + MC68882, %zu MiB TT-RAM (experimental)\n", ttRamBytes >> 20);
     if (machType == MachineType::Falcon)
-        std::fprintf(stderr, "[headless] Falcon030: MC68030, 16-bit data bus, no FPU (experimental)\n");
+        std::fprintf(stderr, "[headless] Falcon030: MC68030, 16-bit data bus, %s (experimental)\n",
+                     fpuPresent ? "MC68882" : "no FPU");
     if (!machine.loadTos(romPath)) {
         std::fprintf(stderr, "[headless] cannot load %s\n", romPath.c_str());
         return 1;
@@ -3361,12 +3378,16 @@ int main(int argc, char** argv) {
         // rejoue une archive compare cette ligne, et --mono/--fpu/--cart/--gemdos/
         // --acsi/--fdc-seed en étaient absents (deux sessions différentes, même hello).
         auto orDash = [](const std::string& s) { return s.empty() ? std::string("-") : s; };
-        const bool fpuOn = fpuPresent && machType == MachineType::MegaSte;
+        const bool fpuOn = fpuPresent && (machType == MachineType::MegaSte || machType == MachineType::Falcon);
         so.identityTail = std::string(" driveb=") + (driveB ? "on" : "off")
                       + " fastfdc=" + (fastFdc ? "1" : "0")    // plus de tampon fixe : un chemin
                                                               // long coupait la ligne au milieu
                       + " mono=" + (machineMono ? "1" : "0")
                       + " fpu=" + (fpuOn ? "1" : "0")
+                      + (machType == MachineType::Falcon
+                             ? std::string(" monitor=") + (machineMono ? "mono" : falconMonitorArg == 1 ? "rgb"
+                                                           : falconMonitorArg == 3 ? "tv" : "vga")
+                             : std::string())
                       + " cart=" + orDash(gemdosDir.empty() && autoStart.empty() ? cartPath : std::string())
                       + " gemdos=" + orDash(gemdosDir)
                       + " acsi=" + orDash(acsiImg)

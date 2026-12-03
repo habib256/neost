@@ -332,7 +332,10 @@ public:
         const bool tt = g_cur->bus->machine == MachineType::Tt;
         // [B] Atari TT030 Computer Field Service Manual C302483-001 rév. B,
         // §2.2.2 : coprocesseur MC68882 à 32 MHz, ID 1.
-        setCPModel(tt ? moira::CPModel::M68882 : moira::CPModel::NONE);
+        // [B] Atari Falcon030 Service Guide C303062-001 § 1 : « Optional MC68881/MC68882
+        // Coprocessor running at 16 MHz » ; peuplée sur demande (--fpu), MC68882 retenue.
+        const bool falconFpu = g_cur->bus->machine == MachineType::Falcon && g_cur->bus->fpu.present;
+        setCPModel(tt || falconFpu ? moira::CPModel::M68882 : moira::CPModel::NONE);
         setModel(machineHas68030(g_cur->bus->machine) ? moira::CPUModel::M68030 : moira::CPUModel::M68000);
         // [B] Atari TT030 Computer Field Service Manual C302483-001 rév. B, §2.2.1.
         // Le 68030 de production tourne à 32 MHz. L'ordonnanceur garde
