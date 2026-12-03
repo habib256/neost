@@ -523,6 +523,16 @@ def case_state_save_dir_form(module, work):
     return "same disk, same state after a load with a non-normal save directory"
 
 
+def case_disk_control_initial(module, work):
+    """set_initial_image n'est pas offert : un ST démarre sur sa première disquette. Offert et
+    refusant, il faisait afficher une erreur à RetroArch (« Failed to set initial disc index »)
+    au démarrage de tout contenu sans disquette."""
+    c, media = core(module, work)
+    assert c.load(media / "two.m3u")
+    assert not c.disk.set_initial_image, "set_initial_image offered"
+    return "no initial image offered to the frontend"
+
+
 def case_disk_control_state(module, work):
     """Les états rétablissent le disque monté, le tiroir et la sélection en attente."""
     c, media = core(module, work)
