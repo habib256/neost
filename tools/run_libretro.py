@@ -2371,7 +2371,190 @@ def case_hard_disk_old_state(module, work):
     c.close()
     assert disk_copy(work) == pattern
     assert (media / "Games.hd").read_bytes() == original, "original image written"
-    return "states restore their own disk in later sessions; the private copy follows, the original is untouched"
+
+    # Disque installé entre-temps (secteurs 1100 et 1101, sessions d'avant) : chaque état rend
+    # le disque entier de SA session, chez soi comme chez un joueur à l'autre disque installé.
+    path, = (work / "saves" / "neost" / "harddisks").glob("by-image/Games.hd/img-*/img-*.hd")
+
+    def install(p, lba, byte):
+        with open(p, "r+b") as f:
+            f.seek(lba * 512)
+            f.write(bytes([byte]) * 512)
+    install(path, 1100, 0x11)
+    install(path, 1101, 0x22)
+    installed = path.read_bytes()
+    c.lib.retro_init()
+    assert c.load(media / "Games.hd")
+    c.run(30)
+    full = c.save_state()
+    assert full and b"\x11" * 512 in full and b"\x22" * 512 in full, "state without the installed sectors"
+    assert c.load_state(before)
+    again = c.save_state()
+    assert b"\x11" * 512 not in again, "older state still carries the newer installation"
+    assert c.load_state(full)
+    c.lib.retro_unload_game()
+    assert path.read_bytes() == installed, "state of this session: the installed disk changed"
+    assert c.load(media / "Games.hd") and c.load_state(before)
+    c.close()
+    assert path.read_bytes() == original, "older state: the disk is not as it was then"
+
+    other = work / "player2"
+    other.mkdir()
+    g, gmedia = core(module, other)
+    shutil.copy(media / "Games.hd", gmedia / "Games.hd")
+    assert g.load(gmedia / "Games.hd")
+    g.lib.retro_unload_game()
+    gpath, = (other / "saves" / "neost" / "harddisks").glob("by-image/Games.hd/img-*/img-*.hd")
+    install(gpath, 1101, 0x33)
+    install(gpath, 1102, 0x44)
+    assert g.load(gmedia / "Games.hd")
+    g.run(10)
+    assert g.load_state(full), "a player with another installed disk refused the state"
+    assert osk_parts(g.save_state())[0][-600:] == osk_parts(full)[0][-600:], "the state's disk base is not taken over"
+    g.close()
+    assert gpath.read_bytes() == installed, "player 2 does not have the disk of the state"
+    return "states restore their own whole disk in later sessions and for another player; the original is untouched"
+
+
+def case_hard_disk_runahead(module, work):
+    """Disque dur installé par des sessions d'avant, sous anticipation à une instance : les
+    états n'en portent que le nom (petits), la partie joue comme sans anticipation à travers
+    une écriture, et un tel état est refusé une fois le disque changé (contenu fermé, rouvert),
+    jamais mêlé ; un état ordinaire, lui, se reprend."""
+    import hashlib
+    pattern = (b"NEOST-ACSI-OVERLAY" * 29)[:512]
+    c, media = core(module, work, {"neost_clock": "fixed"})
+    write_prg(media / "HDW.PRG", hd_writer_prg(pattern))
+    write_hard_disk(media / "Games.hd", {"AUTO/HDW.PRG": (media / "HDW.PRG").read_bytes()})
+    with open(media / "Games.hd", "r+b") as f:
+        f.truncate(16 << 20)
+    assert c.load(media / "Games.hd")
+    c.lib.retro_unload_game()
+    path, = (work / "saves" / "neost" / "harddisks").glob("by-image/Games.hd/img-*/img-*.hd")
+    data = os.urandom(4 << 20)
+    with open(path, "r+b") as f:
+        f.seek(8 << 20)
+        f.write(data)
+    installed = path.read_bytes()
+
+    def play(ahead):
+        path.write_bytes(installed)
+        assert c.load(media / "Games.hd")
+        seen, sizes = [], set()
+        for f in range(700):
+            live = ahead and f >= 100
+            c.av_enable = 0 if live else 3
+            c.run(1)
+            seen.append(hashlib.sha1(c.ram()).hexdigest())
+            if live:
+                c.savestate_context = 1
+                s = c.save_state()
+                assert s, f"serialize refused at frame {f}"
+                sizes.add(int.from_bytes(s[10:14], "little"))
+                for k in range(2):
+                    c.av_enable = 3 if k else 0
+                    c.run(1)
+                assert c.load_state(s), f"state of frame {f} refused"
+        c.av_enable, c.savestate_context = 3, None
+        assert pattern in c.ram(), "C:\\AUTO\\HDW.PRG did not run"
+        return seen, sizes
+    plain, _ = play(False)
+    c.lib.retro_unload_game()
+    after = path.read_bytes()
+    assert after != installed
+    ahead, sizes = play(True)
+    bad = next((i for i in range(len(plain)) if plain[i] != ahead[i]), None)
+    assert bad is None, f"run-ahead diverged at frame {bad}"
+    assert max(sizes) < 4 << 20, f"run-ahead state of {max(sizes)} bytes carries the installed disk"
+    c.savestate_context = 1
+    local = c.save_state()
+    c.savestate_context = None
+    full = c.save_state()
+    assert int.from_bytes(full[10:14], "little") > int.from_bytes(local[10:14], "little") + (4 << 20)
+    assert c.load_state(local) and c.load_state(full)
+    c.lib.retro_unload_game()
+    assert path.read_bytes() == after, "run-ahead left another disk"
+    assert c.load(media / "Games.hd")                  # le secteur écrit est passé dans la base
+    before = c.save_state()
+    assert not c.load_state(local), "run-ahead state accepted over another disk"
+    assert c.save_state() == before, "a refused state changed the session"
+    assert c.load_state(full), "ordinary state refused in the next session"
+    c.close()
+    assert path.read_bytes() == after
+    return f"run-ahead states of {max(sizes) >> 10} KB over a 4 MiB installation; same play, same disk; refused elsewhere"
+
+
+def case_hard_disk_restart_runahead(module, work):
+    """Écriture sur C: puis redémarrage automatique (plus de mémoire) sous anticipation : le
+    disque rendu par la Machine d'avant change la base du montage ; l'état par référence
+    retrouve la sienne, et la partie joue comme sans anticipation."""
+    import hashlib
+    pattern = (b"NEOST-ACSI-OVERLAY" * 29)[:512]
+    # hd_writer_prg, sa relecture (mot 23) remplacée par bra.w vers une écriture au-delà de
+    # 1 Mo puis un plantage : move.l #$4E4F5354,$180000 ; illegal.
+    prg = hd_writer_prg(pattern)
+    prg[23:25] = [0x6000, (len(prg) - 24) * 2]
+    prg += [0x23FC, 0x4E4F, 0x5354, 0x0018, 0x0000, 0x4AFC] + LOOP
+    c, media = core(module, work, {"neost_clock": "fixed"})
+    write_prg(media / "HDW.PRG", prg)
+    write_hard_disk(media / "Games.hd", {"AUTO/HDW.PRG": (media / "HDW.PRG").read_bytes()})
+    out = []
+    for ahead in (False, True):
+        assert c.load(media / "Games.hd")
+        path, = (work / "saves" / "neost" / "harddisks").glob("by-image/Games.hd/img-*/img-*.hd")
+        # Un secteur des sessions d'avant : la base n'est pas vide, son seul nom ne suffit pas.
+        c.lib.retro_unload_game()
+        disk = bytearray((media / "Games.hd").read_bytes())
+        disk[1100 * 512:1101 * 512] = bytes([0x11]) * 512
+        path.write_bytes(disk)
+        assert c.load(media / "Games.hd")
+        seen, n = [], len(c.messages)
+        for f in range(800):
+            c.av_enable = 0 if ahead else 3
+            c.run(1)
+            seen.append((c.lib.retro_get_memory_size(2), hashlib.sha1(c.ram()).hexdigest()))
+            if ahead:
+                c.savestate_context = 1
+                s = c.save_state()
+                assert s
+                for k in range(2):
+                    c.av_enable = 3 if k else 0
+                    c.run(1)
+                assert c.load_state(s), f"state of frame {f} refused"
+        c.av_enable, c.savestate_context = 3, None
+        assert any("more memory" in m for m in c.messages[n:]), c.messages[n:]
+        c.lib.retro_unload_game()
+        disk[1002 * 512:1003 * 512] = pattern
+        assert path.read_bytes() == disk, "another disk after the session"
+        out.append(seen)
+    bad = next((i for i in range(len(out[0])) if out[0][i] != out[1][i]), None)
+    assert bad is None, f"run-ahead diverged at frame {bad}: {out[0][bad]} -> {out[1][bad]}"
+    return "write then automatic restart replayed under run-ahead"
+
+
+def case_hard_disk_standalone(module, work):
+    """Copie privée ouverte elle-même (pas d'original à comparer) : un état se reprend tant
+    que le disque n'a pas changé, il est refusé ensuite, jamais mêlé."""
+    pattern = (b"NEOST-ACSI-OVERLAY" * 29)[:512]
+    c, media = core(module, work)
+    write_prg(media / "HDW.PRG", hd_writer_prg(pattern))
+    write_hard_disk(media / "Games.hd", {"AUTO/HDW.PRG": (media / "HDW.PRG").read_bytes()})
+    assert c.load(media / "Games.hd")
+    c.lib.retro_unload_game()
+    path, = (work / "saves" / "neost" / "harddisks").glob("by-image/Games.hd/img-*/img-*.hd")
+    assert c.load(path)
+    c.run(50)
+    blob = c.save_state()
+    assert c.load_state(blob)
+    c.lib.retro_unload_game()
+    assert c.load(path) and c.load_state(blob), "state refused over an unchanged disk"
+    c.run(1400)
+    assert pattern in c.ram()
+    c.lib.retro_unload_game()
+    assert c.load(path)
+    assert not c.load_state(blob), "state accepted over a changed disk"
+    c.run(1)
+    return "state accepted over the same disk only"
 
 
 CASES = {n[5:]: f for n, f in sorted(globals().items()) if n.startswith("case_")}

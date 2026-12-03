@@ -9,6 +9,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "io/Acsi.hpp"
+#include "util/ImageKey.hpp"
 #include "util/Log.hpp"
 
 #include <algorithm>
@@ -108,41 +109,107 @@ bool Acsi::replaceImage(int target, std::string path) {
     return true;
 }
 
+namespace {
+constexpr std::size_t kSector = 512, kBaseStride = 4 + kSector;   // cf. Acsi::DiskBase
+uint32_t baseLba(const uint8_t* p) {
+    return uint32_t(p[0]) | uint32_t(p[1]) << 8 | uint32_t(p[2]) << 16 | uint32_t(p[3]) << 24;
+}
+uint64_t baseId(const std::vector<uint8_t>& blob) {
+    return neost::hashImageBytes(neost::kImageHashSeed, blob.data(), blob.size());
+}
+}  // namespace
+
+const uint8_t* Acsi::findSector(const DiskBase& base, uint32_t lba) {
+    std::size_t lo = 0, hi = base.blob.size() / kBaseStride;
+    while (lo < hi) {
+        const std::size_t mid = (lo + hi) / 2;
+        const uint8_t* p = base.blob.data() + mid * kBaseStride;
+        const uint32_t at = baseLba(p);
+        if (at == lba) return p + 4;
+        if (at < lba) lo = mid + 1; else hi = mid;
+    }
+    return nullptr;
+}
+
 bool Acsi::setOverlayOrigin(int target, const std::string& origin) {
     if (!overlayMode_ || target < 0 || target >= MAX_DEVS) return false;
     Dev& d = devs_[target];
-    if (!d.fp || !d.overlay.empty()) return false;
-    std::error_code ec;
-    if (std::filesystem::file_size(origin, ec) != uint64_t(d.hdSize) * d.blockSize || ec) return false;
-    FILE* f = fopen(origin.c_str(), "rb");
-    if (!f) return false;
-    constexpr uint32_t kChunk = 2048;                        // secteurs : 1 Mo
-    std::vector<uint8_t> a(std::size_t(kChunk) * d.blockSize), b(a.size());
-    Overlay changed, original;
-    bool ok = fseeko(d.fp, 0, SEEK_SET) == 0;
-    for (uint64_t lba = 0; ok && lba < d.hdSize; lba += kChunk) {
-        const std::size_t n = std::size_t(std::min<uint64_t>(kChunk, d.hdSize - lba));
-        ok = fread(a.data(), d.blockSize, n, d.fp) == n && fread(b.data(), d.blockSize, n, f) == n;
-        if (!ok || std::memcmp(a.data(), b.data(), n * d.blockSize) == 0) continue;
-        for (std::size_t i = 0; i < n; ++i) {
-            const uint8_t *pa = a.data() + i * d.blockSize, *pb = b.data() + i * d.blockSize;
-            if (std::memcmp(pa, pb, d.blockSize) == 0) continue;
-            changed[uint32_t(lba + i)].assign(pa, pa + d.blockSize);
-            original[uint32_t(lba + i)].assign(pb, pb + d.blockSize);
+    if (!d.fp || !d.overlay.empty() || d.blockSize != kSector) return false;
+    DiskBase base;
+    std::vector<uint8_t> original;
+    if (origin != d.path) {
+        std::error_code ec;
+        if (std::filesystem::file_size(origin, ec) != uint64_t(d.hdSize) * kSector || ec) return false;
+        FILE* f = fopen(origin.c_str(), "rb");
+        if (!f) return false;
+        constexpr uint32_t kChunk = 2048;                        // secteurs : 1 Mo
+        std::vector<uint8_t> a(std::size_t(kChunk) * kSector), b(a.size());
+        bool ok = fseeko(d.fp, 0, SEEK_SET) == 0;
+        for (uint64_t lba = 0; ok && lba < d.hdSize; lba += kChunk) {
+            const std::size_t n = std::size_t(std::min<uint64_t>(kChunk, d.hdSize - lba));
+            ok = fread(a.data(), kSector, n, d.fp) == n && fread(b.data(), kSector, n, f) == n;
+            if (!ok || std::memcmp(a.data(), b.data(), n * kSector) == 0) continue;
+            for (std::size_t i = 0; i < n; ++i) {
+                const uint8_t *pa = a.data() + i * kSector, *pb = b.data() + i * kSector;
+                if (std::memcmp(pa, pb, kSector) == 0) continue;
+                const uint32_t at = uint32_t(lba + i);
+                for (int k = 0; k < 4; ++k) base.blob.push_back(uint8_t(at >> (8 * k)));
+                base.blob.insert(base.blob.end(), pa, pa + kSector);
+                original.insert(original.end(), pb, pb + kSector);
+            }
         }
+        fclose(f);
+        if (!ok) { clearerr(d.fp); return false; }
     }
-    fclose(f);
-    if (!ok) { clearerr(d.fp); return false; }
-    d.overlay = std::move(changed);
+    base.id = baseId(base.blob);
+    d.base = d.mountBase = std::make_shared<const DiskBase>(std::move(base));
     d.origin = std::move(original);
+    d.fix.clear();
+    d.standalone = false;
     return true;
 }
 
-// Le calque rejoint le fichier hôte : seulement au démontage (cf. Acsi.hpp). Un secteur
-// que le calque ne porte plus (état repris d'avant son écriture) revient à l'original.
-// Seuls les secteurs qui changent sont écrits.
+bool Acsi::setOverlayStandalone(int target) {
+    if (!overlayMode_ || target < 0 || target >= MAX_DEVS) return false;
+    Dev& d = devs_[target];
+    if (!d.fp || !d.overlay.empty() || fseeko(d.fp, 0, SEEK_SET) != 0) return false;
+    DiskBase base;
+    std::vector<uint8_t> a(1u << 20);
+    base.id = ~neost::kImageHashSeed;              // graine à part : jamais l'empreinte d'un bloc
+    for (std::size_t n; (n = fread(a.data(), 1, a.size(), d.fp)) > 0;)
+        base.id = neost::hashImageBytes(base.id, a.data(), n);
+    clearerr(d.fp);
+    d.base = d.mountBase = std::make_shared<const DiskBase>(std::move(base));
+    d.origin.clear();
+    d.fix.clear();
+    d.standalone = true;
+    return true;
+}
+
+// Le disque de base devient `base` (un état d'une autre session, d'un autre joueur) : `fix`
+// porte ce en quoi il diffère du fichier monté, qui reste tel quel jusqu'au démontage.
+void Acsi::rebase(Dev& d, BasePtr base) {
+    d.fix.clear();
+    const DiskBase& mount = *d.mountBase;
+    for (std::size_t i = 0; i < mount.blob.size() / kBaseStride; ++i) {
+        const uint32_t lba = baseLba(mount.blob.data() + i * kBaseStride);
+        if (findSector(*base, lba)) continue;      // sinon : le secteur de l'original
+        const uint8_t* p = d.origin.data() + i * kSector;
+        d.fix[lba].assign(p, p + kSector);
+    }
+    for (std::size_t i = 0; i < base->blob.size() / kBaseStride; ++i) {
+        const uint8_t* p = base->blob.data() + i * kBaseStride;
+        const uint8_t* now = findSector(mount, baseLba(p));
+        if (now && std::memcmp(now, p + 4, kSector) == 0) continue;
+        d.fix[baseLba(p)].assign(p + 4, p + kBaseStride);
+    }
+    d.base = std::move(base);
+}
+
+// Base reprise d'un état (fix) et calque rejoignent le fichier hôte : seulement au démontage
+// (cf. Acsi.hpp). Seuls les secteurs qui changent sont écrits.
 bool Acsi::flushOverlay(Dev& d) {
-    if (!overlayWriteBack_ || (d.overlay.empty() && d.origin.empty())) return true;
+    if (!overlayWriteBack_ || (d.overlay.empty() && d.fix.empty())) return true;
     bool ok = d.fp != nullptr;
     if (ok) clearerr(d.fp); // permet de réessayer après une erreur du système hôte
     std::vector<uint8_t> now(d.blockSize);
@@ -156,7 +223,7 @@ bool Acsi::flushOverlay(Dev& d) {
         ok = ok && fseeko(d.fp, at, SEEK_SET) == 0 && fwrite(data.data(), 1, data.size(), d.fp) == data.size();
     };
     for (const auto& [lba, data] : d.overlay) put(lba, data);
-    for (const auto& [lba, data] : d.origin)
+    for (const auto& [lba, data] : d.fix)
         if (!d.overlay.count(lba)) put(lba, data);
     if (ok) ok = fflush(d.fp) == 0;
     if (!ok) neost::log::err("[acsi] could not save changed sectors to %s\n", d.path.c_str());
@@ -171,6 +238,14 @@ std::size_t Acsi::overlayBytes() const {
 
 void Acsi::writeOverlays(StateArchive& ar) const {
     for (const Dev& d : devs_) {
+        uint8_t based = d.base ? 1 : 0;
+        ar(based);
+        if (d.base) {
+            uint64_t id = d.base->id;
+            uint32_t n = uint32_t(d.base->blob.size() / kBaseStride);
+            ar(id);
+            ar(n);
+        }
         uint32_t count = uint32_t(d.overlay.size());
         ar(count);
         for (const auto& [lba, data] : d.overlay) {
@@ -182,12 +257,22 @@ void Acsi::writeOverlays(StateArchive& ar) const {
     }
 }
 
-bool Acsi::readOverlays(StateArchive& ar, std::vector<Overlay>& got) const {
-    got.assign(MAX_DEVS, Overlay{});
+bool Acsi::readOverlays(StateArchive& ar, std::vector<OverlayState>& got) const {
+    got.assign(MAX_DEVS, OverlayState{});
     for (int t = 0; t < MAX_DEVS; ++t) {
+        OverlayState& s = got[std::size_t(t)];
+        const Dev& d = devs_[t];
+        uint8_t based = 0;
+        ar(based);
+        if (!ar.ok() || based > 1 || (based != 0) != (d.base != nullptr)) return false;
+        s.based = based != 0;
+        if (s.based) {
+            ar(s.baseId);
+            ar(s.baseCount);
+            if (!ar.ok() || s.baseCount > d.hdSize) return false;
+        }
         uint32_t count = 0;
         ar(count);
-        const Dev& d = devs_[t];
         if (!ar.ok() || (count && (!d.fp || count > d.hdSize))) return false;
         for (uint32_t i = 0; i < count; ++i) {
             uint32_t lba = 0;
@@ -195,23 +280,90 @@ bool Acsi::readOverlays(StateArchive& ar, std::vector<Overlay>& got) const {
             ar(lba);
             ar.vec(v);
             if (!ar.ok() || lba >= d.hdSize || v.size() != d.blockSize) return false;
-            got[std::size_t(t)][lba] = std::move(v);
+            s.overlay[lba] = std::move(v);
         }
     }
     return true;
 }
 
-void Acsi::setOverlays(std::vector<Overlay>&& in) {
-    for (int t = 0; t < MAX_DEVS && std::size_t(t) < in.size(); ++t)
-        devs_[t].overlay = std::move(in[std::size_t(t)]);
+bool Acsi::resolveBases(std::vector<OverlayState>& states, const uint8_t*& tail) const {
+    for (std::size_t t = 0; t < states.size() && t < MAX_DEVS; ++t) {
+        OverlayState& s = states[t];
+        const Dev& d = devs_[t];
+        if (!s.based) continue;
+        const std::size_t n = std::size_t(s.baseCount) * kBaseStride;
+        const uint8_t* blob = tail;
+        if (tail) tail += n;
+        const auto is = [&s, n](const BasePtr& b) { return b && b->id == s.baseId && b->blob.size() == n; };
+        if (is(d.base)) continue;
+        if (d.standalone) return false;
+        if (is(d.mountBase)) { s.base = d.mountBase; continue; }
+        const auto known = std::find_if(known_.begin(), known_.end(), is);
+        if (known != known_.end()) { s.base = *known; continue; }
+        DiskBase base;
+        if (n && !blob) return false;
+        if (n) base.blob.assign(blob, blob + n);
+        base.id = baseId(base.blob);
+        if (base.id != s.baseId) return false;
+        // L'empreinte ne protège pas d'un état forgé : les LBA servent à chercher et à écrire.
+        for (std::size_t i = 0; i < s.baseCount; ++i) {
+            const uint32_t lba = baseLba(base.blob.data() + i * kBaseStride);
+            if (lba >= d.hdSize || (i && lba <= baseLba(base.blob.data() + (i - 1) * kBaseStride))) return false;
+        }
+        s.base = std::make_shared<const DiskBase>(std::move(base));
+    }
+    return true;
 }
 
-// Secteurs [lba, lba+count) : le fichier (l'original là où il en diffère), puis le calque.
+void Acsi::setOverlays(std::vector<OverlayState>&& in) {
+    for (std::size_t t = 0; t < MAX_DEVS && t < in.size(); ++t) {
+        Dev& d = devs_[t];
+        if (in[t].base) {
+            // Les bases quittées restent à portée d'un état par référence (StateBases).
+            known_.push_back(d.base);
+            if (known_.size() > 4) known_.erase(known_.begin());
+            rebase(d, std::move(in[t].base));
+        }
+        d.overlay = std::move(in[t].overlay);
+    }
+}
+
+std::size_t Acsi::baseBytes() const {
+    std::size_t n = 0;
+    for (const Dev& d : devs_) if (d.base) n += d.base->blob.size();
+    return n;
+}
+
+std::size_t Acsi::baseBytes(const std::vector<OverlayState>& states) {
+    std::size_t n = 0;
+    for (const OverlayState& s : states) n += std::size_t(s.baseCount) * kBaseStride;
+    return n;
+}
+
+uint8_t* Acsi::writeBases(uint8_t* out) const {
+    for (const Dev& d : devs_) {
+        if (!d.base || d.base->blob.empty()) continue;
+        std::memcpy(out, d.base->blob.data(), d.base->blob.size());
+        out += d.base->blob.size();
+    }
+    return out;
+}
+
+std::vector<Acsi::BasePtr> Acsi::bases() const {
+    std::vector<BasePtr> out = known_;
+    for (const Dev& d : devs_)
+        for (const BasePtr& b : {d.mountBase, d.base})
+            if (b && std::find(out.begin(), out.end(), b) == out.end()) out.push_back(b);
+    if (out.size() > 4) out.erase(out.begin(), out.end() - 4);
+    return out;
+}
+
+// Secteurs [lba, lba+count) : le fichier, la base reprise d'un état, puis le calque.
 void Acsi::readBlocks(Dev& d, uint32_t lba, int count, uint8_t* out, bool& ok) {
     ok = fseeko(d.fp, (off_t)lba * d.blockSize, SEEK_SET) == 0
          && int(fread(out, d.blockSize, std::size_t(count), d.fp)) == count;
     if (!ok) return;
-    for (const auto* layer : {&d.origin, &d.overlay})
+    for (const auto* layer : {&d.fix, &d.overlay})
         for (auto it = layer->lower_bound(lba); it != layer->end() && it->first < lba + uint32_t(count); ++it)
             std::memcpy(out + std::size_t(it->first - lba) * d.blockSize, it->second.data(), d.blockSize);
 }
@@ -221,7 +373,10 @@ void Acsi::closeTarget(int target) {
     if (d.fp) fclose(d.fp);
     d.fp = nullptr;
     d.overlay.clear();
+    d.fix.clear();
+    d.base = d.mountBase = nullptr;
     d.origin.clear();
+    d.standalone = false;
     d.path.clear();
     // Le slot UltraSatan répond encore lorsque la carte est absente.
     d.enabled = usatanSlot(target) >= 0;

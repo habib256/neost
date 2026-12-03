@@ -383,8 +383,8 @@ public:
     //     frontend à taille d'état fixe (libretro) complète par des zéros.
     //   · Reprise : validation de l’en-tête, préparation des deux disquettes, puis
     //     chargement du corps. Les médias et leurs fichiers sont rétablis après acceptation.
-    //   · Hors du blob, comme dans le .state : le contenu des disques durs (GEMDOS, ACSI,
-    //     UltraSatan, USB) et les écritures d'une image STX (fichier .wd1772).
+    //   · Hors du blob, comme dans le .state : le contenu des disques durs (GEMDOS, ACSI
+    //     hors calque d'écriture, UltraSatan, USB) et les écritures d'une image STX (fichier .wd1772).
     //   · Taille constante tant que les médias ne changent pas, SAUF avec un disque dur
     //     GEMDOS, dont l'état grandit au boot (mesuré : +322 octets entre 200 et 400
     //     trames sous EmuTOS) — d'où le remplissage toléré.
@@ -392,7 +392,14 @@ public:
     //     le blob (Fdc::recreateMediaFile) au lieu de refuser — le web, où la disquette
     //     déposée disparaît avec la page. Faux par défaut : sur un bureau, l'état ne
     //     sème pas de fichiers chez l'utilisateur.
-    bool saveStateWithMedia(std::vector<uint8_t>& out);
+    // Bases des disques durs à calque (Acsi.hpp) : à la fin de l'état ; laissées à l'appelant
+    // (l'état en compte la place, à remplir par writeStateBases — une seule copie vers le
+    // tampon d'un frontend) ; ou par leur seul nom, pour un état qui ne quitte pas la session
+    // (refusé partout où la base nommée n'est plus connue).
+    enum class StateBases { Inline, Deferred, Reference };
+    bool saveStateWithMedia(std::vector<uint8_t>& out, StateBases bases = StateBases::Inline);
+    std::size_t stateBasesBytes() const;           // ce que writeStateBases écrit après `out`
+    void writeStateBases(uint8_t* out) const;
     bool loadStateWithMedia(const uint8_t* data, std::size_t n, bool recreateMissing = false);
     // Le blob est-il un état autonome (magie "NSTM") ? Pour un frontend qui accepte les
     // deux formats (.state nu et autonome).

@@ -338,16 +338,7 @@ void TtScsi::serializeIdentity(StateArchive& ar) const {
 }
 
 void TtScsi::serialize(StateArchive& ar) {
-    if (disks_.writeOverlay()) {
-        if (ar.loading()) {
-            std::vector<Acsi::Overlay> layers;
-            const bool valid = disks_.readOverlays(ar, layers);
-            ar.check(valid, "TT SCSI write overlay");
-            if (ar.ok() && valid) disks_.setOverlays(std::move(layers));
-        } else {
-            disks_.writeOverlays(ar);
-        }
-    }
+    // Le calque d'écriture est dans l'état autonome (Machine::saveStateWithMedia).
     disks_.serialize(ar);
     ar(phase_); ar(direction_); ar(output_); ar(input_); ar(icr_); ar(mode_); ar(tcr_); ar(selectEnable_);
     ar(opcode_); ar(commandBytes_); ar(target_); ar(initiatorMask_); ar(arbitration_); ar(selecting_); ar(acknowledged_);

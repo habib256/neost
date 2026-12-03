@@ -1095,7 +1095,7 @@ static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
 // A17 (2026-08-27) : le numéro de version vivait EN DUR à deux endroits (écriture ici,
 // contrôle dans loadStateFile) — et ils s'étaient déjà désynchronisés : le message de
 // rejet annonçait « writes v16 » alors que le build écrivait v17. Constante unique.
-static constexpr uint16_t kStateVersion = 73; // v73 : champ ID d'une piste .st réécrite (Fdc), calque ACSI absolu (Acsi::setOverlayOrigin) ; v72 : INF virtuel du démarrage automatique (GemdosHd) ; v71 : trame de bus error autoportante du 68030 (complétion seule, fautes imbriquées, RM) ; v70 : cycle de donnée fautif du 68030 (DataCycle) ; v69 : Moira 6, prélecture EDB et registres CPU par champ.
+static constexpr uint16_t kStateVersion = 73; // v73 : champ ID d'une piste .st réécrite (Fdc), disques durs à calque : le calque et sa base dans l'état autonome v4, ceux du TT compris (Acsi::DiskBase) ; v72 : INF virtuel du démarrage automatique (GemdosHd) ; v71 : trame de bus error autoportante du 68030 (complétion seule, fautes imbriquées, RM) ; v70 : cycle de donnée fautif du 68030 (DataCycle) ; v69 : Moira 6, prélecture EDB et registres CPU par champ.
 // v68 : historique des mots CPU pour le busdisplay vidéo ; v67 : anti-rebond IKBD $19, liaison ACIA→SCI (trame, BREAK), BREAK reçu par le MFP ; v66 : Shifter::scrollWrites_ ($FF8264/65 en plein DE) ; v65 : RTL8019AS : CLDA, 9346CR, BPAGE, CONFIG0-3 (v64 : empreintes ACSI, NE2000 TSR/RSR/CNTR, GEMDOS ProcPaths::ran, Shifter noscroll ; v63 : 40 handles hôte en 88..127 ; v62 : Fforce par processus, handle détruit ; v61 : processus, attributs, alias 8.3)
 static uint32_t stateCrc32(const uint8_t* p, std::size_t n);   // défini plus bas
 bool Machine::setTtRamSize(std::size_t bytes) {
@@ -1894,15 +1894,20 @@ static constexpr uint32_t kMediaStateMagic   = 0x4D54534Eu;   // "NSTM" en petit
 // v2 (2026-11-25) : une STX/IPF porte son overlay d'écriture. v1 se relit (overlay inconnu).
 // v3 (2026-11-26) : les calques d'écriture ACSI suivent les lecteurs (Acsi::writeOverlays,
 // vides hors calque). v1 et v2 se relisent, calques laissés tels quels.
-static constexpr uint16_t kMediaStateVersion = 3;
+static constexpr uint16_t kMediaStateVersion = 4;
+// v4 (2026-12-03) : calques ACSI et SCSI du TT, chacun avec la base qu'il suppose (Acsi.hpp,
+// « BASE »), et les bases à la fin. Les calques v3 étaient relatifs au fichier du jour : leurs
+// états (format ≤ v72) sont refusés par l'en-tête.
 // magic(4) version(2) longueur de l'état(4) longueur totale(4) | état | lecteurs A et B |
-// calques ACSI (v3) | CRC-32 des lecteurs et calques(4). La longueur totale permet un remplissage final, ignoré à la
+// calques (v4) | CRC-32 des lecteurs et calques(4) | bases (v4), gardées par leur empreinte,
+// non par le CRC : une reprise sur la même base ne les lit pas | longueur des bases(4, v4).
+// La longueur totale permet un remplissage final, ignoré à la
 // reprise : libretro veut une taille d'état FIXE sur la session (retro_serialize_size),
 // alors que l'état GEMDOS grandit au boot (processus, handles) — l'adaptateur annonce
 // une borne et complète par des zéros.
 static constexpr std::size_t kMediaStateHead = 14;
 
-bool Machine::saveStateWithMedia(std::vector<uint8_t>& out) {
+bool Machine::saveStateWithMedia(std::vector<uint8_t>& out, StateBases bases) {
     out.clear();
     // L'état intérieur s'écrit directement à sa place, derrière l'en-tête : le recopier
     // depuis un tampon à part coûtait ~7 % d'un retro_serialize (1,9 Mo, 2026-12-02).
@@ -1917,21 +1922,39 @@ bool Machine::saveStateWithMedia(std::vector<uint8_t>& out) {
     StateArchive ar = StateArchive::saver(out);
     fdc.writeMedia(ar, 0);
     fdc.writeMedia(ar, 1);
-    fdc.acsiWriteOverlays(ar);
+    fdc.acsi().writeOverlays(ar);
+    bus.ttScsi.disks().writeOverlays(ar);
     if (!ar.ok()) { out.clear(); return false; }
     const uint32_t crc = stateCrc32(out.data() + mediaAt, out.size() - mediaAt);
     const uint8_t* c = reinterpret_cast<const uint8_t*>(&crc);
     out.insert(out.end(), c, c + 4);
-    const uint32_t total = uint32_t(out.size());
+    const std::size_t end = out.size();
+    const std::size_t tail = bases == StateBases::Reference ? 4 : stateBasesBytes();
+    if (tail > (1u << 30)) { lastStateError_ = "Too much hard disk data for a save state"; out.clear(); return false; }
+    const uint32_t total = uint32_t(end + tail);
     std::memcpy(out.data() + 10, &total, 4);
+    if (bases == StateBases::Deferred) return true;
+    out.resize(end + tail, 0);
+    if (bases == StateBases::Inline) writeStateBases(out.data() + end);
     return true;
+}
+
+std::size_t Machine::stateBasesBytes() const {
+    return fdc.acsi().baseBytes() + bus.ttScsi.disks().baseBytes() + 4;
+}
+
+void Machine::writeStateBases(uint8_t* out) const {
+    uint8_t* end = bus.ttScsi.disks().writeBases(fdc.acsi().writeBases(out));
+    const uint32_t len = uint32_t(end - out);
+    std::memcpy(end, &len, 4);
 }
 
 // Découpe un état autonome : état intérieur [st, st+len) et lecteurs [media, media+mediaLen)
 // suivis de leur CRC. Faux (et motif) si le conteneur est invalide. Ne touche à rien.
 static bool splitMediaState(const uint8_t* data, std::size_t n, const uint8_t*& st,
                             uint32_t& len, const uint8_t*& media, std::size_t& mediaLen,
-                            std::string& why, uint16_t* versionOut = nullptr) {
+                            std::string& why, uint16_t* versionOut = nullptr,
+                            const uint8_t** bases = nullptr, std::size_t* basesLen = nullptr) {
     uint32_t magic = 0, total = 0; uint16_t version = 0;
     len = 0;
     if (n >= kMediaStateHead) {
@@ -1951,6 +1974,13 @@ static bool splitMediaState(const uint8_t* data, std::size_t n, const uint8_t*& 
     st = data + kMediaStateHead;
     media = st + len;
     mediaLen = n - kMediaStateHead - len - 4;
+    if (version < 4) return true;
+    uint32_t tail = 0;
+    if (mediaLen < 4) { why = "Not a NeoST state with floppy media"; return false; }
+    std::memcpy(&tail, data + n - 4, 4);
+    if (tail > mediaLen - 4) { why = "Not a NeoST state with floppy media"; return false; }
+    mediaLen -= tail + 4;
+    if (bases) { *bases = media + mediaLen + 4; *basesLen = tail; }
     return true;
 }
 
@@ -1999,7 +2029,8 @@ bool Machine::loadStateWithMedia(const uint8_t* data, std::size_t n, bool recrea
     lastStateError_.clear();
     const uint8_t* st; const uint8_t* media; uint32_t len; std::size_t mediaLen;
     uint16_t version = 0;
-    if (!splitMediaState(data, n, st, len, media, mediaLen, lastStateError_, &version)) return false;
+    const uint8_t* bases = nullptr; std::size_t basesLen = 0;
+    if (!splitMediaState(data, n, st, len, media, mediaLen, lastStateError_, &version, &bases, &basesLen)) return false;
     // L'en-tête AVANT les lecteurs : remonter une disquette réécrit son fichier hôte,
     // ce qu'un état refusé ensuite ne déferait pas (même ordre que Rewind::stepBack).
     if (!stateHeaderOk(st, len)) return false;
@@ -2011,10 +2042,22 @@ bool Machine::loadStateWithMedia(const uint8_t* data, std::size_t n, bool recrea
     StateArchive ar = StateArchive::loader(media, mediaLen);
     const auto a = Fdc::readMediaCopy(ar, version >= 2);
     const auto b = a ? Fdc::readMediaCopy(ar, version >= 2) : nullptr;
-    std::vector<Acsi::Overlay> overlays;
-    if (!a || !b || !ar.ok() || (version >= 3 && !fdc.acsiReadOverlays(ar, overlays))) {
+    std::vector<Acsi::OverlayState> acsi, scsi;
+    if (!a || !b || !ar.ok() || (version >= 4 && (!fdc.acsi().readOverlays(ar, acsi)
+                                                  || !bus.ttScsi.disks().readOverlays(ar, scsi)))) {
         lastStateError_ = "State file is inconsistent";
         return false;
+    }
+    if (version >= 4) {
+        if (basesLen && basesLen != Acsi::baseBytes(acsi) + Acsi::baseBytes(scsi)) {
+            lastStateError_ = "State file is inconsistent";
+            return false;
+        }
+        const uint8_t* tail = basesLen ? bases : nullptr;
+        if (!fdc.acsi().resolveBases(acsi, tail) || !bus.ttScsi.disks().resolveBases(scsi, tail)) {
+            lastStateError_ = "State needs the hard disk contents it was saved with";
+            return false;
+        }
     }
     if (!canLoadNow_()) return false;
     // Hors des dossiers que le frontend admet (setMediaRecreateFilter), rien n'est recréé :
@@ -2036,7 +2079,10 @@ bool Machine::loadStateWithMedia(const uint8_t* data, std::size_t n, bool recrea
             if (!path.empty()) std::filesystem::remove(path, ec);
         return false;
     }
-    if (version >= 3) fdc.acsiSetOverlays(std::move(overlays));
+    if (version >= 4) {
+        fdc.acsi().setOverlays(std::move(acsi));
+        bus.ttScsi.disks().setOverlays(std::move(scsi));
+    }
     return true;
 }
 

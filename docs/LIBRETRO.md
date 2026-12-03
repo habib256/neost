@@ -134,18 +134,28 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   sauvegardes d'un jeu protégé ne divergent plus entre joueurs ni sous l'anticipation.
 - **Les disques durs** `.hd`/`.vhd` en ACSI 0 (copie privée) : EmuTOS monte la partition
   et lance `C:\AUTO`. Depuis le 2026-11-26, leurs écritures vont à un **calque** en mémoire
-  (`Acsi::setWriteOverlay`) que l'état autonome porte (v3) : un retour arrière ou une trame
+  (`Acsi::setWriteOverlay`) que l'état autonome porte : un retour arrière ou une trame
   d'anticipation les défait, un invité du netplay les reçoit, et la copie privée ne les
   reçoit qu'à la destruction de la Machine (fin du contenu, redémarrage sur une autre
-  machine). Depuis le 2026-12-03 ce calque est **absolu** : il porte tout ce qui distingue
-  la copie privée de l'original (comparés au montage, `Acsi::setOverlayOrigin`), sessions
-  précédentes comprises. Un état se reprend donc entier dans une autre session ou chez un
-  autre joueur, quoi que la copie ait reçu depuis ; relatif à la copie du jour, il mêlait
-  la RAM d'hier aux secteurs d'aujourd'hui, et la fermeture gardait le mélange (cas
-  `hard_disk_old_state`, **format v73**). Un état pèse d'autant plus qu'on a installé de
-  choses sur C:. L'empreinte d'en-tête hache alors le nom de l'image, pas son chemin : chaque
+  machine). Depuis le 2026-12-03 (**format v73**, état autonome v4) l'état désigne le disque
+  **entier** : le calque de la session, et la *base* qu'il suppose, c'est-à-dire ce qui
+  distinguait la copie privée de l'original au montage (`Acsi::setOverlayOrigin`, sessions
+  précédentes comprises). **Reprendre un vieil état remet donc aussi le disque dur comme il
+  était alors** : ce qui y a été installé ou sauvé depuis disparaît du disque, et de la copie
+  privée à la fermeture, comme pour une disquette. Dans une autre session ou chez un autre
+  joueur, l'état rend le même disque. Avant, le calque seul se posait sur la copie du jour :
+  la RAM d'hier sur les secteurs d'aujourd'hui, et la fermeture gardait le mélange (cas
+  `hard_disk_old_state`). Coût : la base est un bloc immuable nommé par son empreinte, à la
+  fin de l'état, copié droit dans le tampon du frontend, et qu'une reprise sur la même base
+  ne lit pas. Sous anticipation à une instance (`GET_SAVESTATE_CONTEXT`), l'état n'en donne
+  que le nom ; un tel état est refusé là où la base n'est plus connue (cas
+  `hard_disk_runahead`). Mesuré le 2026-12-03 (M1, `-O3`, 20 Mio installés, état de 28 Mo) :
+  sauvegarde 0,98 ms et reprise 0,18 ms (anticipation 0,17 et 0,18), contre 0,21 et 0,18 ms
+  sans rien d'installé. Une image ouverte sans son original (la copie privée elle-même) ne
+  reprend que les états pris sur ce même contenu (cas `hard_disk_standalone`).
+  L'empreinte d'en-tête hache alors le nom de l'image, pas son chemin : chaque
   joueur monte sa copie. `retro_serialize_size` réserve 4 Mo au calque (au-delà, l'état ne
-  tient plus et le module le dit) ; sauvegarde 0,42 ms et reprise 0,38 ms avec un disque dur.
+  tient plus et le module le dit).
   Cas `hard_disk_state` (il échoue sur le module d'avant).
 - **La mémoire automatique** (2026-11-26, option Mémoire sur *Automatique*, défaut) : 1 Mo,
   et un programme qui écrit au-delà de la RAM depuis une instruction en RAM
@@ -340,7 +350,7 @@ présente sur ce qu'il fait le jour où il paraît.
 | Horodatage des écritures son | `Machine::armAudioClocks()`, contrat de drainage écrit dans `Machine.hpp` | **Prêt** |
 | Bruits du lecteur dans le même flux | `DriveSound` joue par son propre moteur miniaudio ; `audio/DriveSoundMix` rend du PCM | **Fait** pour libretro ; Android ouvert |
 | `retro_serialize` rapide | `saveState` 0,41 ms, `loadState` 0,52 ms ; avec les disquettes 0,66 et 0,76 ms ; une trame ≈ 1 ms (mesures ci-dessous) | **Prêt** |
-| Le blob contient tout ce qui change | `Machine::saveStateWithMedia` / `loadStateWithMedia` : l'état `.state` intact, les deux lecteurs (et l'overlay d'écriture d'une STX/IPF depuis la v2, le calque d'écriture ACSI depuis la v3) et un CRC | **Fait** |
+| Le blob contient tout ce qui change | `Machine::saveStateWithMedia` / `loadStateWithMedia` : l'état `.state` intact, les deux lecteurs (et l'overlay d'écriture d'une STX/IPF depuis la v2, le calque d'écriture des disques durs et sa base depuis la v4) et un CRC | **Fait** |
 | `retro_serialize_size` fixe | Conteneur à longueur inscrite, remplissage final ignoré ; taille constante tant que les médias ne changent pas, sauf GEMDOS (+322 octets au boot sous EmuTOS) | **Prêt** (borne à poser par l'adaptateur) |
 | État pendant un blit HOG | `saveState` rend faux tant qu'une instruction est garée (`Machine::kParkedReason`) | **Fait** : le module joue `runFrame` sans coroutine depuis le 2026-12-03, aucune instruction n'est garée entre deux `retro_run` |
 | `retro_load_game` / `retro_unload_game` répétés | Machine reconstruite = même état (gardé par `neost-selftest`) ; restent process-globaux le quartz (`setClocks`), le pays clavier (`stkeys`) et `g_cur` du CPU (A33, § 9) | **Prêt** avec les règles ci-dessous |
