@@ -20,6 +20,7 @@
 #include <cstdint>
 #include <cstdio>
 #include <map>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -47,11 +48,15 @@ public:
     // restent en mémoire, par-dessus l'image : les lectures les voient, l'état autonome
     // les porte (writeOverlays/readOverlays, Machine::saveStateWithMedia v3), et le
     // fichier n'est réécrit qu'au DÉMONTAGE (unmountAll, destruction de la Machine).
-    // Quand le fichier est la copie d'un original (setOverlayOrigin), le calque est ABSOLU :
-    // tout ce qui diffère de l'original, sessions précédentes comprises. Un état pris hier
-    // ou chez un autre joueur se reprend alors entier, quoi que la copie ait reçu depuis ;
-    // sans cela, il posait les secteurs de sa session sur une base déjà réécrite (FAT en
-    // RAM d'avant, secteurs d'après), et le démontage rendait ce mélange définitif.
+    // L'état désigne le disque ENTIER, par rapport à l'original dont le fichier est la copie
+    // (setOverlayOrigin) : une BASE, ce qui distinguait la copie de l'original au montage
+    // (sessions précédentes), et le calque, ce que cette session a écrit depuis. Un état pris
+    // hier ou chez un autre joueur se reprend alors entier, quoi que la copie ait reçu
+    // depuis ; avec le calque seul, il posait ses secteurs sur une base déjà réécrite (FAT
+    // en RAM d'avant, secteurs d'après), et le démontage rendait ce mélange définitif.
+    // La base est un bloc immuable, nommé par son empreinte : l'état la porte à sa toute fin
+    // (une copie mémoire) ou n'en donne que le nom (StateBases::Reference, états qui ne
+    // quittent pas la session) ; une reprise sur la même base ne la lit pas.
     // L'empreinte d'en-tête (imageFingerprint) hache alors le NOM du fichier et non son
     // chemin : chaque joueur monte SA copie privée, sous un dossier qui lui est propre.
     // À poser avant le premier montage ; désactivé par défaut (GUI, headless : écriture
@@ -61,10 +66,13 @@ public:
         overlayWriteBack_ = writeBack;
     }
     bool writeOverlay() const { return overlayMode_; }
-    // L'image montée sur `target` est une copie de `origin` : le calque part de ce qui les
-    // distingue (une lecture des deux fichiers, au montage). Faux, calque relatif au
-    // fichier monté, si l'original est illisible ou d'une autre taille.
+    // L'image montée sur `target` est une copie de `origin` (ou `origin` même) : la base est
+    // ce qui les distingue (une lecture des deux fichiers, au montage). Faux si l'original
+    // est illisible ou d'une autre taille.
     bool setOverlayOrigin(int target, const std::string& origin);
+    // Sans original : la base est le fichier entier, par sa seule empreinte. Un état ne se
+    // reprend que sur ce même contenu, refusé plutôt que mêlé.
+    bool setOverlayStandalone(int target);
     // Octets de secteurs dans les calques (borne de retro_serialize_size).
     std::size_t overlayBytes() const;
     // Calques des MAX_DEVS cibles dans un flux d'état : par cible, nombre de secteurs,
@@ -72,9 +80,29 @@ public:
     // secteur hors image ou d'une autre taille que celle de la cible) ; `setOverlays` les
     // pose ensuite, une fois l'état entier validé.
     using Overlay = std::map<uint32_t, std::vector<uint8_t>>;
+    // Secteurs (LBA u32 petit-boutiste, puis 512 octets), LBA croissants.
+    struct DiskBase { std::vector<uint8_t> blob; uint64_t id = 0; };
+    using BasePtr = std::shared_ptr<const DiskBase>;
+    struct OverlayState {
+        bool     based = false;        // la cible a une base (frontend qui a posé l'original)
+        uint64_t baseId = 0;
+        uint32_t baseCount = 0;        // secteurs de la base
+        Overlay  overlay;
+        BasePtr  base;                 // à mettre en place ; nul : celle du montage en cours
+    };
     void writeOverlays(StateArchive& ar) const;
-    bool readOverlays(StateArchive& ar, std::vector<Overlay>& out) const;
-    void setOverlays(std::vector<Overlay>&& in);
+    bool readOverlays(StateArchive& ar, std::vector<OverlayState>& out) const;
+    void setOverlays(std::vector<OverlayState>&& in);
+    // Bases que l'état désigne : celle en place, une autre de la session (rememberBases), ou
+    // lue en `tail`, avancé d'autant (nul : état par référence). Faux si l'une manque ou ne
+    // répond pas à son empreinte. Ne change rien.
+    bool resolveBases(std::vector<OverlayState>& states, const uint8_t*& tail) const;
+    std::size_t baseBytes() const;                 // à écrire par writeBases
+    uint8_t* writeBases(uint8_t* out) const;       // rend la fin écrite
+    static std::size_t baseBytes(const std::vector<OverlayState>& states);
+    // Les bases de la session survivent à une Machine reconstruite (redémarrage automatique).
+    std::vector<BasePtr> bases() const;
+    void rememberBases(const std::vector<BasePtr>& bases) { known_ = bases; }
 
     // --- UltraSatan (extension NeoST, cf. io/UltraSatan.hpp) -----------------
     // Attache l'interface SD UltraSatan : ses DEUX slots occupent les cibles
@@ -200,9 +228,11 @@ private:
     struct Dev {
         FILE*    fp = nullptr;
         std::map<uint32_t, std::vector<uint8_t>> overlay;   // LBA → secteur (calque)
-        // LBA → secteur de l'ORIGINAL, là où le fichier monté en différait au montage : ce
-        // que lit un secteur absent du calque (cf. setOverlayOrigin).
-        std::map<uint32_t, std::vector<uint8_t>> origin;
+        BasePtr  base;                  // en service : celle du montage, ou d'un état repris
+        BasePtr  mountBase;             // ce qui distingue le fichier monté de l'original
+        std::vector<uint8_t> origin;    // secteurs de l'original, aux LBA de mountBase
+        Overlay  fix;                   // là où `base` diffère du fichier (base d'un état repris)
+        bool     standalone = false;    // cf. setOverlayStandalone
         bool     enabled = false;
         bool     readOnly = false;
         uint32_t hdSize = 0;            // taille en secteurs
@@ -217,6 +247,9 @@ private:
 
     bool overlayMode_ = false;
     bool overlayWriteBack_ = true;   // sans copie privée, calque éphémère du frontend
+    std::vector<BasePtr> known_;     // cf. rememberBases
+    static const uint8_t* findSector(const DiskBase& base, uint32_t lba);
+    void rebase(Dev& d, BasePtr base);
     bool flushOverlay(Dev& d);
     void closeTarget(int target);
     void readBlocks(Dev& d, uint32_t lba, int count, uint8_t* out, bool& ok);

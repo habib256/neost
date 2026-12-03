@@ -458,6 +458,7 @@ struct Session {
     int64_t midiLastCycle = -1;                    // cycle du dernier octet envoyé
     std::vector<uint8_t> crashRecord;              // $380-$3CF à la 1re écriture perdue
     uint32_t voidAddr = 0;                         // dernière écriture perdue (Bus::lastVoidWrite)
+    std::vector<Acsi::BasePtr> hdBases;            // disque dur : bases de la session (Acsi::rememberBases)
 } g_s;
 constexpr int kTimingGraceFrames = 120;
 
@@ -1874,6 +1875,11 @@ bool loadContent(const char* path) {
     else if (g_videoStd == VStd::Ntsc)
         quartz = machineIsSte(machine) ? neost::pacing::Quartz::Q32216 : neost::pacing::Quartz::Q32042;
     neost::pacing::setQuartzGlobal(quartz);
+    // Redémarrage dans la session : un état par référence d'avant (anticipation) retrouve sa base.
+    if (g_s.machine) {
+        g_s.hdBases = g_s.machine->fdc.acsi().bases();
+        for (auto& b : g_s.machine->bus.ttScsi.disks().bases()) g_s.hdBases.push_back(std::move(b));
+    }
     g_s.machine = std::make_unique<Machine>(parseRam(optionValue("neost_ram", "auto")), CpuCore::Moira, machine);
     Machine& m = *g_s.machine;
     // Trame d'un seul tenant, sans coroutine (comme Android, le web et les builds ASan) :
@@ -1974,11 +1980,16 @@ bool loadContent(const char* path) {
             notify("Cannot mount the hard disk image", 5000, RETRO_LOG_ERROR);
             return false;
         }
-        // Calque absolu : ce qui distingue la copie de l'original, que les états portent.
-        if (!copy.empty() && copy != content
-            && !(scsi ? m.bus.ttScsi.setOverlayOrigin(content) : m.fdc.setAcsiOverlayOrigin(0, content)))
-            logf(RETRO_LOG_WARN, "the private hard disk image is not a copy of the original any more: "
-                 "save states only hold this session's writes\n");
+        // Ce qui distingue la copie de l'original, que les états portent (Acsi.hpp, « BASE »).
+        // Image déjà dans le dossier des sauvegardes (écrite à sa place), ou copie d'une autre
+        // taille : pas d'original, un état ne vaut que pour ce contenu.
+        if (copy == content
+            || !(scsi ? m.bus.ttScsi.setOverlayOrigin(content) : m.fdc.setAcsiOverlayOrigin(0, content))) {
+            logf(RETRO_LOG_WARN, "hard disk image without its original: save states need the disk unchanged\n");
+            if (scsi) m.bus.ttScsi.setOverlayStandalone();
+            else m.fdc.setAcsiOverlayStandalone(0);
+        }
+        (scsi ? m.bus.ttScsi.disks() : m.fdc.acsi()).rememberBases(g_s.hdBases);
         what = std::string(scsi ? "SCSI hard disk " : "ACSI hard disk ") + fs::path(content).filename().string();
     } else if (ext == "/") {
         // Un jeu GEMDOS sans programme évident : son dossier en C:, le bureau ouvert.
@@ -2151,6 +2162,8 @@ bool checkBootFailed() {
 
 bool loadContentOrDrop(const char* path) {
     g_s.undo = {};
+    g_s.machine.reset();   // la Machine d'un contenu précédent rend ses disques avant
+    g_s.hdBases.clear();
     g_s.callbackKeys = {};
     g_s.content = path ? path : "";
     g_s.triedTos.clear();
@@ -2667,13 +2680,13 @@ void restoreDiskControl(const uint8_t* data, std::size_t size) {
 
 RETRO_API size_t retro_serialize_size(void) {
     if (!g_s.machine) return 0;
-    if (g_s.machine->saveStateWithMedia(g_s.state)) {
+    if (g_s.machine->saveStateWithMedia(g_s.state, Machine::StateBases::Deferred)) {
         // Borne fixe pour la session : la taille d'un état plus une marge (GEMDOS grandit
         // au boot, une disquette plus grande peut être insérée). Ne fait que croître.
         // Avec un disque dur, la place du calque d'écriture : 4 Mo de secteurs écrits,
         // large pour des sauvegardes de jeu ; au-delà, l'état ne tient plus (dit une fois).
         const bool hardDisk = g_s.machine->fdc.acsiAnyImage() || !g_s.machine->bus.ttScsi.mountedPath().empty();
-        const std::size_t want = g_s.state.size() + kTrayBytes + kPacerBytes + kOskBytes + kInputBytes + kHostBytes
+        const std::size_t want = g_s.state.size() + g_s.machine->stateBasesBytes() + kTrayBytes + kPacerBytes + kOskBytes + kInputBytes + kHostBytes
                                  + 1024u * 1024u + (hardDisk ? kAcsiOverlayReserve : 0);
         if (want > g_s.stateBound) g_s.stateBound = want;
     }
@@ -2681,9 +2694,18 @@ RETRO_API size_t retro_serialize_size(void) {
 }
 
 RETRO_API bool retro_serialize(void* data, size_t size) {
-    if (!g_s.machine || !g_s.machine->saveStateWithMedia(g_s.state)) return false;   // blit HOG garé : trame sautée
-    if (g_s.state.size() + kHostBytes + kInputBytes + kOskBytes + kPacerBytes + kTrayBytes > size) {
-        logf(RETRO_LOG_WARN, "state of %zu bytes does not fit in %zu\n", g_s.state.size(), size);
+    if (!g_s.machine) return false;
+    // Anticipation à une instance : l'état ne quitte pas la session, la base du disque dur
+    // (ce que les sessions d'avant y ont installé) n'y est que nommée. Ailleurs (retour
+    // arrière, emplacements, netplay) elle suit, copiée droit dans le tampon du frontend.
+    unsigned ctx = RETRO_SAVESTATE_CONTEXT_UNKNOWN;
+    const bool local = g_env(RETRO_ENVIRONMENT_GET_SAVESTATE_CONTEXT, &ctx)
+                       && ctx == RETRO_SAVESTATE_CONTEXT_RUNAHEAD_SAME_INSTANCE;
+    if (!g_s.machine->saveStateWithMedia(g_s.state, local ? Machine::StateBases::Reference : Machine::StateBases::Deferred))
+        return false;   // blit HOG garé : trame sautée
+    const std::size_t total = g_s.state.size() + (local ? 0 : g_s.machine->stateBasesBytes());
+    if (total + kHostBytes + kInputBytes + kOskBytes + kPacerBytes + kTrayBytes > size) {
+        logf(RETRO_LOG_WARN, "state of %zu bytes does not fit in %zu\n", total, size);
         if (g_s.machine->fdc.acsiOverlayBytes() + g_s.machine->bus.ttScsi.overlayBytes() > kAcsiOverlayReserve && !g_s.overlayFullSaid) {
             g_s.overlayFullSaid = true;
             notify("Too much written to the hard disk for save states; close the content to keep the writes",
@@ -2695,8 +2717,9 @@ RETRO_API bool retro_serialize(void* data, size_t size) {
     auto* bytes = static_cast<uint8_t*>(data);
     auto* tail = bytes + size - kTrayBytes;
     auto* pacer = tail - kPacerBytes;
-    std::memset(bytes + g_s.state.size(), 0,
-                size - g_s.state.size() - kTrayBytes - kPacerBytes - kOskBytes - kInputBytes - kHostBytes);
+    if (!local) g_s.machine->writeStateBases(bytes + g_s.state.size());
+    // Remplissage déterministe, inutile à un état qu'on ne compare ni n'écrit.
+    if (!local) std::memset(bytes + total, 0, size - total - kTrayBytes - kPacerBytes - kOskBytes - kInputBytes - kHostBytes);
     neost::lr::oskSave(pacer - kOskBytes);
     lrinput::saveState(pacer - kOskBytes - kInputBytes);
     writeHostBlock(pacer - kOskBytes - kInputBytes - kHostBytes);

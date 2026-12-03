@@ -173,9 +173,10 @@ public:
     void setAcsiWriteOverlay(bool on, bool writeBack = true) { acsi_.setWriteOverlay(on, writeBack); }
     bool setAcsiOverlayOrigin(int target, const std::string& origin) { return acsi_.setOverlayOrigin(target, origin); }
     std::size_t acsiOverlayBytes() const { return acsi_.overlayBytes(); }
-    void acsiWriteOverlays(StateArchive& ar) const { acsi_.writeOverlays(ar); }
-    bool acsiReadOverlays(StateArchive& ar, std::vector<Acsi::Overlay>& out) const { return acsi_.readOverlays(ar, out); }
-    void acsiSetOverlays(std::vector<Acsi::Overlay>&& in) { acsi_.setOverlays(std::move(in)); }
+    bool setAcsiOverlayStandalone(int target) { return acsi_.setOverlayStandalone(target); }
+    // Le contrôleur ACSI, pour la partie disques durs d'un état autonome (Machine).
+    Acsi& acsi() { return acsi_; }
+    const Acsi& acsi() const { return acsi_; }
     bool acsiAnyImage() const { return acsi_.anyImage(); }
     const std::string& acsiMountedPath(int target = 0) const { return acsi_.mountedPath(target); }
     int  acsiPartitionCount() const { return acsi_.partitionCount(); }
