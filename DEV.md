@@ -81,7 +81,7 @@ src/
                             ImGui. Renvoie < 0 pour « boucler », sinon un code de sortie.
     AppLoop.cpp             La boucle (entrées → trames dues → dessin → requêtes → swap)
                             et l'arrêt, en phases `(App&, Frame&)` (A9). Le menu borne :
-                            `runKioskMenu` — 134 lignes de lecture des entrées, une
+                            `runKioskMenu` — 144 lignes de lecture des entrées, une
                             fonction par page (`kioskPage*`) ; les requêtes de la
                             Configuration : neuf groupes `consume*Requests`.
     ConfigWindow.{hpp,cpp}  Fenêtre « Configuration » (14 pages) + fenêtre Disquettes.
