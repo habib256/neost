@@ -43,7 +43,18 @@ class Scc;
 class Ne2000;
 class Isp1160;
 class Scheduler;
+class Dsp56001;
 #include "core/CartDevice.hpp"
+
+// Contrôleur IDE du Falcon vu par le Bus ($F00000-$F0003F, lot D). Le Bus ne sait
+// que router ; l'objet qui l'implémente répond aux octets de la plage.
+class FalconIdePort {
+public:
+    virtual uint8_t ideRead8(uint32_t addr) = 0;
+    virtual void ideWrite8(uint32_t addr, uint8_t v) = 0;
+protected:
+    ~FalconIdePort() = default;
+};
 // -----------------------------------------------------------------------------
 //  Plan mémoire de l'Atari ST (bus d'adresses 24 bits → 16 Mo adressables).
 //  Les constantes documentent le POURQUOI de chaque zone.
@@ -500,9 +511,23 @@ public:
     // alors les opcodes magiques de la cartouche système (cf. Cpu68k::run). Posé par
     // le frontend via GemdosHd::setDirectory. Cf. io/GemdosHd.hpp.
     GemdosHd* gemdos = nullptr;
-    // Contrôleur série SCC Z85C30 ($FF8C80-$FF8C87) — Mega STE uniquement. IRQ niv5
-    // vectorisée filtrée par le SCU. Posé par Machine (Mega STE et TT). Cf. io/Scc.hpp.
+    // Contrôleur série SCC Z85C30 ($FF8C80-$FF8C87) — Mega STE, TT et Falcon (cf.
+    // machineHasScc). IRQ niveau 5 vectorisée, filtrée par le SCU sur Mega STE et TT.
+    // Posé par Machine. Cf. io/Scc.hpp.
     Scc*     scc    = nullptr;
+    // DSP56001 du Falcon : port hôte $FFA200-$FFA207. Posé par Machine sur Falcon
+    // seulement. `dspSync` amène le DSP à l'instant de l'accès (Machine::syncDsp) ;
+    // `dspHostChanged` est appelé après chaque accès hôte (HREQ, tranches du
+    // Scheduler). Cf. io/Dsp56001.hpp.
+    Dsp56001* dsp = nullptr;
+    std::function<void()> dspSync;
+    std::function<void()> dspHostChanged;
+    // Port IDE du Falcon ($F00000-$F0003F), hors de l'espace MMIO. Nul : la plage
+    // fait une bus error, comme avant l'existence du contrôleur (lot D).
+    FalconIdePort* falconIde = nullptr;
+    bool falconIdeSelect(uint32_t addr) const {
+        return falconIde && machine == MachineType::Falcon && addr >= 0xF00000u && addr <= 0xF0003Fu;
+    }
     // Carte réseau NE2000 sur le port cartouche (EtherNEC — extension NeoST).
     // Non nul + activée = les lectures dans $FA0000-$FBFFFF sont décodées comme
     // accès EtherNEC AVANT la ROM cartouche. Posé par Machine. Cf. io/Ne2000.hpp.
@@ -688,8 +713,15 @@ private:
     //  c'est un bus partagé sans schéma connu. Le forcer dans une table de
     //  premier-match serait le décrire faux.
     // =========================================================================
+    // Masque des profils (un bit par MachineType) sur lesquels une ligne PEUT répondre.
+    // Deux lignes ne se recouvrent que si leurs masques sont disjoints : le Falcon
+    // remplace des puces du STE aux mêmes adresses (VIDEL, Crossbar), et l'ordre des
+    // lignes ne doit pas plus trancher pour lui que pour les autres.
+    static constexpr uint8_t mbit(MachineType t) { return uint8_t(1u << unsigned(t)); }
+    static constexpr uint8_t kAllMachines = 0x3F;
     struct MmioSlot {
         uint32_t lo, hi;                          // plage INCLUSIVE
+        uint8_t  machines;                        // profils possibles (cf. mbit) ; claims affine
         // Porte : puce câblée + modèle de machine + parité d'adresse quand elle
         // compte (le RTC ne décode que les adresses IMPAIRES). Rendre false =
         // l'accès retombe sur la GLUE, exactement comme avant.
@@ -718,7 +750,11 @@ private:
     bool claimsMsteCtrl(uint32_t) const { return machine == MachineType::MegaSte; }
     bool claimsFpu     (uint32_t) const { return machine == MachineType::MegaSte && fpu.present; }
     bool claimsScu     (uint32_t) const { return machine == MachineType::MegaSte || machine == MachineType::Tt; }
-    bool claimsScc     (uint32_t) const { return (machine == MachineType::MegaSte || machine == MachineType::Tt) && scc; }
+    bool claimsScc     (uint32_t) const { return machineHasScc(machine) && scc; }
+    // Falcon030 : registres décodés par le COMBEL et le VIDEL hors des puces ST.
+    bool claimsFalcon  (uint32_t) const { return machine == MachineType::Falcon; }
+    bool claimsFalconNvram(uint32_t a) const { return machine == MachineType::Falcon && (a == 0xFF8961u || a == 0xFF8963u); }
+    bool claimsDsp     (uint32_t) const { return dsp && machineHasDsp(machine); }
 
     // Handlers : les CORPS des anciennes branches, déplacés tels quels.
     // [D] Hatari src/ioMem.c:434 et src/ioMemTabFalcon.c:139-154 @ 36a8acf0.
@@ -757,6 +793,12 @@ private:
     uint8_t rdFpu    (uint32_t a);  void wrFpu    (uint32_t a, uint8_t v);
     uint8_t rdScu    (uint32_t a);  void wrScu    (uint32_t a, uint8_t v);
     uint8_t rdScc    (uint32_t a);  void wrScc    (uint32_t a, uint8_t v);
+    uint8_t rdFalconCfg(uint32_t a);    void wrFalconCfg(uint32_t a, uint8_t v);
+    uint8_t rdFalconGpio(uint32_t a);   void wrFalconGpio(uint32_t a, uint8_t v);
+    uint8_t rdFalconNvram(uint32_t a);  void wrFalconNvram(uint32_t a, uint8_t v);
+    uint8_t rdVidel(uint32_t a);        void wrVidel(uint32_t a, uint8_t v);
+    uint8_t rdVidelPalette(uint32_t a); void wrVidelPalette(uint32_t a, uint8_t v);
+    uint8_t rdDsp    (uint32_t a);  void wrDsp    (uint32_t a, uint8_t v);
 
 public:
     // Contrôle de COHÉRENCE de la table, appelable sans machine (cf.
@@ -772,8 +814,9 @@ public:
     struct MmioRange { uint32_t lo, hi; const char* name; };
     static std::vector<MmioRange> mmioRanges();
     // Blocs que mmioRead8/mmioWrite8 décodent HORS de la table pour la machine
-    // courante : palette et mode vidéo TT, SCSI et son DMA, DMA SCC, RTC, Videl,
-    // NVRAM…, et le registre « gamecart » du STE ($FF9000). Vide sur ST, Mega ST et
+    // courante : palette et mode vidéo TT, SCSI et son DMA, DMA SCC, RTC, latches du
+    // VIDEL dans la plage du Shifter et DIP du Falcon, et le registre « gamecart » du
+    // STE ($FF9000). Vide sur ST, Mega ST et
     // Mega STE. Pour l'affichage seulement (carte de
     // chaleur) ; tenue à jour avec le décodage qu'elle décrit (Bus.cpp, juste avant
     // mmioRead8). `name` court, `longName` pour l'interface.

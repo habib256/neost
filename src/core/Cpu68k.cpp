@@ -19,6 +19,7 @@
 #include "io/Mfp.hpp"
 #include "io/GemdosHd.hpp"
 #include "io/Scc.hpp"
+#include "io/Dsp56001.hpp"
 
 #include <cstdio>
 #include <cstdlib>      // getenv/strtol (diags sous variable d'environnement)
@@ -1189,6 +1190,25 @@ public:
         if (blitDiag)
             neost::log::err("[BLIRQ] iack level=%u clock=%lld\n", unsigned(level),
                             (long long)(g_cur->sched ? g_cur->sched->liveNow() : busOfClock(getClock())));
+        // Falcon030, niveau 6 : DSP puis MFP.
+        // [B] Atari Falcon030 Service Guide C303062-001 § 2.1.5.2 : le niveau 6
+        //     regroupe « MFP Interrupts and DSP » ; § 2.1.8.5 : le GAL U44 produit le
+        //     HACK du DSP (§ 2.3.11.1 : « interrupt acknowledge from the host ») et
+        //     « Mfp Interrupt Enable Out » (IEI du MFP) : c'est lui qui choisit qui
+        //     pose le vecteur. [B] DSP56000/DSP56001 User's Manual (Motorola 1990)
+        //     § 10.2.3.5 p. 10-25 et § 10.2.4.6 p. 10-27 : HACK avec HREQ assertée place
+        //     IVR sur le bus de données de l'hôte.
+        // [D] Ordre DSP avant MFP : Hatari newcpu.c:2922-2931 @ a03cd7c3. [F] L'ordre
+        //     réel du GAL U44 n'est pas écrit ; la DevDoc 1992-10-01 (Hardware.10, PDF
+        //     p. 21) ne classe que le périphérique d'extension, AVANT le MFP et le DSP.
+        //     Tranché par : les équations de U44, ou deux requêtes simultanées sur le fer.
+        if (level == 6 && g_cur->bus->dsp && g_cur->bus->dsp->hreq()) {
+            const int v = g_cur->bus->dsp->interruptVector();
+            if (g_cur->tracer) g_cur->tracer->onInterrupt(level, v);
+            neostUpdateIpl();
+            *vector = moira::u8(v);
+            return moira::IrqMode::USER;
+        }
         if (level == 6 && (g_cur->bus->mfp || g_cur->bus->mfpTt)) {
             // [B] TT030/32 C301762-001 rév. G feuille 6 : IEO du MFP-2
             // commande IEI du MFP-ST ; le MFP-2 a priorité à l'IACK.
@@ -1243,7 +1263,8 @@ void noteBlitterPreStart() {
     }
 }
 
-// Recalcule l'IPL présenté au CPU : MFP (6) > VBL (4) > HBL (2).
+// Recalcule l'IPL présenté au CPU : MFP (6) > VBL (4) > HBL (2) ; DSP (6) et SCC (5)
+// en plus sur Falcon, SCC (5) par le SCU sur Mega STE et TT.
 // `commit` (frontière d'instruction UNIQUEMENT) : pose aussi reg.ipl (valeur déjà
 // échantillonnée) pour que l'exception parte avant l'instruction suivante — cf.
 // NeostMoira::commitIpl.
@@ -1274,6 +1295,13 @@ void neostUpdateIpl(bool commit) {
         const bool tt = g_cur->bus->machine == MachineType::Tt;
         g_cur->bus->scu.syncState(mfp6, scc5, g_cur->vblPending, g_cur->hblPending, tt);
         lvl = g_cur->bus->scu.gatedLevel(tt);                            // plus haut niveau autorisé
+    } else if (g_cur->bus && g_cur->bus->machine == MachineType::Falcon) {
+        // [B] Atari Falcon030 Service Guide C303062-001 § 2.1.5.2 : 6 = MFP et DSP,
+        //     5 = SCC 85C30, 4 = VSYNC, 2 = HSYNC ; 7, 3 et 1 sur le bus d'extension.
+        //     Pas de SCU : le COMBO masque et code IPL0-2 lui-même.
+        if (g_cur->bus->dsp && g_cur->bus->dsp->hreq()) mfp6 = true;
+        const bool scc5 = g_cur->bus->scc && g_cur->bus->scc->irqActive();
+        lvl = mfp6 ? 6 : scc5 ? 5 : g_cur->vblPending ? 4 : g_cur->hblPending ? 2 : 0;
     } else {
         lvl = mfp6 ? 6 : g_cur->vblPending ? 4 : g_cur->hblPending ? 2 : 0;
     }
@@ -1898,6 +1926,8 @@ void Cpu68k::updateIpl() {
     activate();
     neostUpdateIpl();
 }
+
+int Cpu68k::iplPin() const { return state_->moira ? state_->moira->getIPL() : 0; }
 
 namespace { bool raiseWindowDefers(); }   // définie plus bas (fenêtre d'échantillonnage IPL)
 namespace {

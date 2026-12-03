@@ -1509,6 +1509,14 @@ uint8_t Mfp::gpipInput() const {
     if (ctsLine_)       v &= ~0x04;              // bit2 = RS232 CTS
     if (dcdLine_)       v &= ~0x02;              // bit1 = RS232 DCD
     if (busyLine_)      v &= ~0x01;              // bit0 = Centronics BUSY
+    if (falcon_) {
+        // Falcon030 (cf. Mfp.hpp, setFalconWiring) : I3 = /HREQ du DSP au lieu du
+        // blitter, I7 = SNDINT au lieu du moniteur, I5 = FDC, IDE ou SCSI.
+        v |= 0x88;
+        if (dspLine_)              v &= uint8_t(~0x08);
+        if (sndintLow_ || monButton_) v &= uint8_t(~0x80);
+        if (ideLine_ || scsiLine_) v &= uint8_t(~0x20);
+    }
     return v;
 }
 

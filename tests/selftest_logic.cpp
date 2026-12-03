@@ -1193,6 +1193,50 @@ static void testTosImageLoad() {
                 checkHex("Falcon : carte des bus errors conforme au relevé", hash, expected[mode][width-1]);
             }
         }
+        // Socle (lot 0) : entrées du MFP. [B] Service Guide C303062-001 § 2.3.3.2.
+        {
+            auto gpip = [&] { return unsigned(falcon.bus.read8(0xFFFA01)); };
+            checkHex("Falcon : GPIP3/5/7 hauts au repos", gpip() & 0xA8, 0xA8);
+            falcon.mfp.setBlitterLine(false);            // blit « en cours »
+            checkHex("Falcon : le blitter n'est pas câblé sur GPIP3", gpip() & 0x08, 0x08);
+            falcon.mfp.setBlitterLine(true);
+            falcon.mfp.setDspLine(true);
+            checkHex("Falcon : HREQ du DSP tire GPIP3", gpip() & 0x08, 0);
+            falcon.mfp.setDspLine(false);
+            falcon.mfp.setColorMonitor(false);
+            checkHex("Falcon : le moniteur n'est pas sur GPIP7", gpip() & 0x80, 0x80);
+            falcon.mfp.setColorMonitor(true);
+            falcon.mfp.setSndintLevel(false);
+            checkHex("Falcon : SNDINT bas tire GPIP7", gpip() & 0x80, 0);
+            falcon.mfp.setSndintLevel(true);
+            falcon.mfp.setIdeLine(true);
+            checkHex("Falcon : IRQ IDE tire GPIP5", gpip() & 0x20, 0);
+            falcon.mfp.setIdeLine(false);
+            falcon.mfp.setScsiLine(true);
+            checkHex("Falcon : IRQ SCSI tire GPIP5", gpip() & 0x20, 0);
+            falcon.mfp.setScsiLine(false);
+            checkHex("Falcon : GPIP3/5/7 rendus", gpip() & 0xA8, 0xA8);
+            // Table MMIO : COMBEL, VIDEL, GPIO, NVRAM, palette et SCC répondent par la table.
+            auto chip = [&](uint32_t a) { const char* n = falcon.bus.mmioChipAt(a); return std::string(n ? n : "-"); };
+            checkStr("Falcon : $FF8007 par la table", chip(0xFF8007), "falcon-cfg");
+            checkStr("Falcon : $FF8282 par la table", chip(0xFF8282), "videl");
+            checkStr("Falcon : $FF8962 hors NVRAM", chip(0xFF8962), "-");
+            checkStr("Falcon : SCC branché", chip(0xFF8C81), "scc");
+            checkStr("Falcon : palette VIDEL", chip(0xFF9BFF), "videl-palette");
+            checkStr("STE : pas de palette VIDEL", std::string(Machine(512u * 1024, CpuCore::Moira, MachineType::Ste).bus.mmioChipAt(0xFF9800) ? "x" : "-"), "-");
+            // Port IDE : bus error sans contrôleur, routé avec.
+            checkBool("Falcon : $F00000 sans IDE faute", falcon.bus.busFault(0xF00000), true);
+            struct ProbeIde final : FalconIdePort {
+                uint32_t last = 0;
+                uint8_t ideRead8(uint32_t a) override { last = a; return 0x5A; }
+                void ideWrite8(uint32_t a, uint8_t) override { last = a; }
+            } ide;
+            falcon.bus.falconIde = &ide;
+            checkBool("Falcon : $F0003F routé vers l'IDE", falcon.bus.busFault(0xF0003F), false);
+            checkHex("Falcon : lecture IDE", falcon.bus.read8(0xF0001D), 0x5A);
+            checkBool("Falcon : $F00040 hors IDE", falcon.bus.busFault(0xF00040), true);
+            falcon.bus.falconIde = nullptr;
+        }
         falcon.hardReset();
         checkHex("Falcon : retour au bus natif après mise sous tension", falcon.bus.read8(0xFF8007), 0x21);
         checkBool("Falcon : carte MMIO reconstruite", falcon.bus.busFault(0xFF8002), true);

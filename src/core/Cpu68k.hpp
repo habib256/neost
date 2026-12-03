@@ -214,6 +214,9 @@ public:
     // Recalcule l'IPL présenté au 68000 à partir de l'état des sources
     // (MFP niveau 6, VBL niveau 4). À appeler après tout changement d'IRQ.
     void updateIpl();
+    // Niveau présent sur la broche IPL du cœur (après le délai éventuel) : tests et
+    // débogueur.
+    int iplPin() const;
 
     // Comme updateIpl(), mais l'IPL est COMMITTÉ : la valeur est posée à la fois sur
     // la broche ET dans le registre échantillonné (reg.ipl), comme si le poll IPL de

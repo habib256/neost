@@ -231,3 +231,19 @@ inline bool machineIsSte(MachineType t) {
 inline bool machineIsMega(MachineType t) {
     return t == MachineType::MegaSt || t == MachineType::MegaSte;
 }
+
+// --- Matériel propre au Falcon030 ---------------------------------------------
+// Prédicats de capacité : le code teste « la machine a-t-elle un DSP ? » et non « est-ce
+// un Falcon ? », pour qu'un profil voisin n'ait qu'à répondre ici.
+// [B] Atari Falcon030 Service Guide C303062-001 (1er oct. 1992) § 2.3.11 : DSP56001 ;
+//     § 2.1.5.5 : le COMBO produit HIDECS0/HIDECS1 (port IDE) ; § 2.3.4 : SCC 8530
+//     (port série et LAN) ; § 2.3.2 : l'AJAX « modified slightly to accommodate a 5380
+//     SCSI controller », servi par le DMA du FDC. [B] Falcon030 Toolkit Developer
+//     Documentation v1.1 (1993-02-01), Hardware.19-33 : matrice de connexion du son.
+inline bool machineHasDsp(MachineType t) { return t == MachineType::Falcon; }
+inline bool machineHasCrossbar(MachineType t) { return t == MachineType::Falcon; }
+inline bool machineHasFalconIde(MachineType t) { return t == MachineType::Falcon; }
+inline bool machineHasDmaScsi(MachineType t) { return t == MachineType::Falcon; }   // NCR 5380 par le DMA ST
+inline bool machineHasScc(MachineType t) {
+    return t == MachineType::MegaSte || t == MachineType::Tt || t == MachineType::Falcon;
+}

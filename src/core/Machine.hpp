@@ -251,7 +251,8 @@ public:
         bus.machine     = machine;
         machineType_    = machine;
         mfp.setHasBlitter(machineHasBlitter(machine));   // GPIP3 : pull-up R4 sans blitter
-        bus.scc         = (machine == MachineType::MegaSte || machine == MachineType::Tt) ? &scc : nullptr;
+        mfp.setFalconWiring(machine == MachineType::Falcon);
+        bus.scc         = machineHasScc(machine) ? &scc : nullptr;
         if (machine == MachineType::Tt) scc.setTtClock([this] { return mfpTt.timerCOutputDivider(); });
         else scc.setTtClock({});
         glue.memConfig_ = memConfigForBytes(ramBytes);
@@ -445,7 +446,7 @@ public:
     // Émulation disque dur GEMDOS (redirection vers un dossier hôte). Inactive tant
     // que le frontend n'a pas appelé gemdos.setDirectory(...) — cf. io/GemdosHd.hpp.
     GemdosHd  gemdos{bus, cpu};
-    Scc       scc;     // SCC série Z85C30 ($FF8C80) — Mega STE et TT (cf. ctor/reconfigure)
+    Scc       scc;     // SCC série Z85C30 ($FF8C80) — Mega STE, TT et Falcon (cf. ctor/reconfigure)
     // Carte réseau NE2000 sur le port cartouche (EtherNEC, extension NeoST,
     // INACTIVE par défaut). Le backend physique (NetBackend) est posé par le
     // frontend. Exclusive d'une cartouche montée (mêmes adresses $FA0000).

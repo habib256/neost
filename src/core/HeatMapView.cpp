@@ -1117,6 +1117,12 @@ const char* chipLongName(const char* tag) {
         {"acia-ikbd",  "ACIA keyboard (IKBD)"},
         {"acia-midi",  "ACIA MIDI"},
         {"rtc",        "Real-time clock"},
+        {"falcon-cfg", "Falcon configuration and bus control"},
+        {"videl",      "Videl video timing and mode"},
+        {"gpio",       "Crossbar GPIO"},
+        {"nvram",      "NVRAM / clock (Falcon)"},
+        {"videl-palette", "Videl palette (256 colours)"},
+        {"dsp",        "DSP56001 host port"},
     };
     for (const auto& n : kNames)
         if (!std::strcmp(n.tag, tag)) return n.name;

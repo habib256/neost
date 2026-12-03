@@ -150,6 +150,7 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     machineType_ = machine;
     bus.machine  = machine;         // profil matériel (gating MMIO / bus errors)
     mfp.setHasBlitter(machineHasBlitter(machine));   // GPIP3 : pull-up R4 sans blitter
+    mfp.setFalconWiring(machine == MachineType::Falcon);   // GPIP3/5/7 du Falcon (cf. Mfp.hpp)
     glue.memConfig_ = memConfigForBytes(bus.ram.size());   // $FF8001 cohérent (EmuTOS recalcule)
     // Branchement des puces sur le bus (le bus ne possède pas les composants).
     bus.shifter = &shifter;
@@ -164,7 +165,9 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     bus.rtc     = &rtc;     // horloge RP5C15 (Mega ST / Mega STE)
     bus.midi    = &midi;    // ACIA MIDI ($FFFC04) — bouclage OUT→IN
     bus.cpu     = &cpu;     // pour rafraîchir l'IPL après chaque accès MMIO
-    bus.scc     = (machine == MachineType::MegaSte || machine == MachineType::Tt) ? &scc : nullptr;
+    // [B] Falcon030 Service Guide C303062-001 § 2.3.4 : PCLK 8 MHz, RTxCA/B 3,672 MHz,
+    // TRxCB 2,4576 MHz, TRxCA par le connecteur LAN — les horloges du Mega STE dans Scc.
+    bus.scc     = machineHasScc(machine) ? &scc : nullptr;
     // Joypads STE ($FF9200/02) : seul le Mega STE expose les DIP switches motherboard
     // dans l'octet haut de $FF9200 (cf. StePads / IoMemTabMegaSTE_DIPSwitches_Read).
     bus.stePads.setMegaSte(machine == MachineType::MegaSte);
