@@ -11,6 +11,9 @@
 - **Son DMA du TT.** Le shifter son U800 ne reçoit que CLK16F et CLK2 (schéma f. 2 et 8) :
   un échantillon à 50 kHz dure 160 cycles, soit 50 337 Hz, et non les 50 066 Hz du STE que
   recopie le manuel matériel p. 26. Diviseurs [D] Hatari `dmaSnd.c @ a03cd7c3`.
+- **CIIN du 68030.** Les E/S de `$00F00000-$00FFFFFF` (cartouche comprise), le VME et les mêmes
+  zones de l'image ST ne passent plus par le cache de données ([B] manuel § V p. 21-22), par le
+  crochet `ciin` de Moira, TT seul. Le cache servait la valeur périmée d'un registre relu.
 
 ## 2026-12-03 — Chasse aux bugs en cinq zones ; Moira `5011f37f` ; format d'état v73
 

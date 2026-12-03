@@ -770,6 +770,21 @@ public:
         return moira::DSACK_16;
     }
 
+    // Entrée CIIN du 68030 : le décodeur de la carte interdit le cache sur les E/S.
+    // [B] Atari, *TT030 Hardware Reference Manual*, juin 1990, § V « Memory, I/O, &
+    //     Interrupt Map », p. 21-22, colonne « cacheable » : oui pour la RAM ST, la ROM et
+    //     la TT-RAM ; non pour $00F00000-$00FFFFFF (E/S TT réservées, E/S ST et TT, dont la
+    //     cartouche en $FA0000-$FBFFFF), pour le VME en $FE000000-$FEFFFFFF et pour les mêmes
+    //     zones de l'image ST en $FF000000. [B] Schéma TT030/32 C301762-001 rév. G,
+    //     feuille 2 : XCIIN sort du MCU U206 vers le 68030 (feuille 1) et le VME (feuille 7).
+    // Le Falcon garde le défaut de Moira (aucun inhibit) : sa carte n'est pas relevée ici.
+    bool ciin(moira::u32 addr) const override {
+        if (g_cur->bus->machine != MachineType::Tt) return false;
+        const moira::u32 top = addr >> 24;
+        if (top == 0x00 || top == 0xFF) return (addr & 0xFFFFFFu) >= 0xF00000u;
+        return top == 0xFE;
+    }
+
     // Débogueur : watchpoint mémoire atteint (appelé par la couche dataflow de Moira
     // PENDANT l'accès, si CHECK_WP). Sémantique « break-after-access » : on note le hit
     // (adresse DONNÉE) et on préempte → le run() rend la main APRÈS l'instruction fautive.

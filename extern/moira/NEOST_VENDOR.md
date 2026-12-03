@@ -47,7 +47,8 @@ commits, 22 fichiers de `Moira/` dont deux nouveaux :
   `Checksummer`) et `MoiraSerialize_cpp.h`, inclus en fin de `Moira.h` ;
   `Cache::copyContents`/`serializeContents` remplacés par `clear`/`serialize` ;
 - délégués par défaut `acceptsTasWrite` (`df622d4`), `handleIllegal`, `handleTrap`
-  (`633eb51`), `ciin` (entrée CIIN du 68030, consultée sur un défaut de cache), et
+  (`633eb51`), `ciin` (entrée CIIN du 68030, consultée sur un défaut de cache ; surchargé
+  par NeoST pour le TT le 2026-12-04, sans patch du cœur), et
   `didChangePC` sous l'option `MOIRA_NOTIFY_PC` (`a29c093`, faux par défaut) ;
 - 68EC030 : instructions PMMU décodées sans traduction, comme UAE ;
 - **[PR #55](https://github.com/dirkwhoffmann/Moira/pull/55)** (`92abcb4`, fusion

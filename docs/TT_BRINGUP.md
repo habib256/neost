@@ -327,6 +327,13 @@ fréquences du STE, qu’aucune division entière de CLK16F ne donne.
 [D] Hatari `dmaSnd.c:219-222 @ a03cd7c3` pour les diviseurs, que le schéma ne
 montre pas.
 
+Le décodeur de la carte inhibe le cache du 68030 sur les E/S : $00F00000–$00FFFFFF
+(cartouche comprise), le VME en $FE000000 et les mêmes zones de l’image ST. La RAM
+et la ROM restent cachables. [B] Manuel matériel § V, p. 21-22, colonne
+« cacheable » ; schéma, feuille 2, sortie XCIIN du MCU. Le selftest lit deux fois
+le compteur du Timer A, cache de données actif, et vérifie qu’une lecture de
+ST-RAM reste servie par le cache.
+
 ### Stimuli de mesure pour vidéo, DMA et interruptions
 
 La commande suivante génère une image de cartouche de 64 Kio par essai.

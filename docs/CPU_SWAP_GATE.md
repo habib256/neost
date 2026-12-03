@@ -111,12 +111,14 @@ Aucun changement du cœur vendorisé ; ajout limité à l’adaptateur `latchDb`
 | `willInterrupt`, `iackSyncBefore`, `iackSyncAfter`, `readIrqVector` | IACK : synchro E-clock, vecteur MFP/SCC |
 | `didReachWatchpoint` | débogueur (gardes d'un octet et plages typées : lit `debugger.watchRanges.hit` et `debugger.watchRanges.hitAccess`, patch NeoST) |
 | `watchAddress` | débogueur : adresse normalisée comme le Bus la décode (`Bus::normalizeAddress`), patch NeoST |
+| `ciin` | TT seulement : E/S, cartouche et VME non cachables ([B] manuel TT § V p. 21-22), Falcon et ST au défaut |
 
 Délégués amont ajoutés à l'épingle `57a7035f`, **non surchargés** (comportement par
-défaut = celui d'avant) : `ciin` (jamais d'inhibition), `acceptsTasWrite` (toujours
+défaut = celui d'avant) : `acceptsTasWrite` (toujours
 accepté), `handleIllegal` et `handleTrap` (`false`), `didChangePC` (option
 `MOIRA_NOTIFY_PC` fausse). Une surcharge future change le comportement : elle passe
-par la porte.
+par la porte. `ciin` est surchargé depuis le 2026-12-04 pour le TT seul : la porte ne
+voit pas d'écart sur ST, STE et Falcon, où il rend toujours faux.
 
 ### Membres internes touchés
 
