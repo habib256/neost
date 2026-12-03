@@ -364,6 +364,50 @@ void testLoops() {
     check("ENDDO : SP", e.reg(SP), 0);
 }
 
+// ---- Tcc, BCLR, JSR/RTS, erreur de pile ----------------------------------------
+void testControl() {
+    {   // UM p. A-214 : CMP X0,A ; TGT X0,A R0,R1 — transfert si X0 < A.
+        Fresh f; Dsp56001& d = f.d;
+        setAcc(d, A, 0, 0x100000, 0); d.setReg(X0, 0x080000); d.setReg(R0, 0x1234);
+        load(d, {enc::alu(0x45), enc::tcc(7, 8) | 0x10000 | 0x0001});
+        d.step(); d.step();
+        check("TGT X0,A (UM A-214)", acc(d, A), 0x00080000000000);
+        check("TGT R0,R1 (UM A-214)", d.reg(DSP_REG_R1), 0x1234);
+        Fresh g; Dsp56001& e = g.d;
+        setAcc(e, A, 0, 0x040000, 0); e.setReg(X0, 0x080000); e.setReg(R0, 0x1234);
+        load(e, {enc::alu(0x45), enc::tcc(7, 8) | 0x10000 | 0x0001});
+        e.step(); e.step();
+        check("TGT faux : A inchangé", acc(e, A), 0x00040000000000);
+        check("TGT faux : R1 inchangé", e.reg(DSP_REG_R1), 0);
+    }
+    {   // UM p. A-37 : BCLR #$E,X:<<$FFE4 — $FFFFFF → $FFBFFF, C = ancien bit.
+        Fresh f; Dsp56001& d = f.d;
+        d.poke(Dsp56001::X, 0xffe4, 0xffffff);
+        load(d, {enc::bclrPp(0x24, 14)});
+        d.step();
+        check("BCLR (UM A-37)", d.peek(Dsp56001::X, 0xffe4), 0xffbfff);
+        check("BCLR : SR (UM A-37)", d.reg(SR), 0x301);
+    }
+    {   // JSR / RTS : la pile reprend SP = 0 et le PC suivant.
+        Fresh f; Dsp56001& d = f.d;
+        load(d, {0x0d0010 /* JSR $10 */, enc::jmp(1)});
+        load(d, {enc::imm8(Y1, 0x55), 0x00000c /* RTS */}, 0x10);
+        check("JSR : fin", runToPc(d, 1, 10), 1);
+        check("JSR : sous-programme", d.reg(Y1), 0x550000);
+        check("RTS : SP", d.reg(SP), 0);
+    }
+    {   // Débordement de pile : SE posé, interruption de niveau 3 au vecteur P:$0002.
+        Fresh f; Dsp56001& d = f.d;
+        d.setReg(SP, 15);
+        load(d, {0x0d0010 /* JSR $10 */, enc::jmp(1)});
+        load(d, {enc::imm8(Y1, 0x44), enc::NOP}, 0x02);
+        load(d, {enc::NOP, enc::NOP, enc::NOP, enc::jmp(0x13)}, 0x10);
+        check("pile pleine : fin", runToPc(d, 0x13, 20), 1);
+        check("pile pleine : SE", (d.reg(SP) >> 4) & 1, 1);
+        check("pile pleine : interruption prise", d.reg(Y1), 0x440000);
+    }
+}
+
 // ---- Durées (UM annexe A) ------------------------------------------------------
 void testTimings() {
     Fresh f; Dsp56001& d = f.d;
@@ -555,6 +599,19 @@ void testHostPort() {
     check("hôte : deux fronts", edges, 2);
     d.hostWrite8(Dsp56001::IVR, 0x40);
     check("hôte : IVR", d.interruptVector(), 0x40);
+
+    // Interruption de réception hôte (vecteur P:$0020), HRIE et IPR HPL = 3.
+    Fresh g; Dsp56001& e = g.d;
+    load(e, {enc::movepImm(0x3f), 0x000c00, enc::bsetPp(0x28, 0), enc::andi(0, 0xfc), enc::jmp(4)});
+    load(e, {enc::movepReg(false, X1, 0x2b), enc::NOP}, 0x20);
+    for (int i = 0; i < 6; ++i) e.step();
+    e.hostWrite8(Dsp56001::TXH, 0x00);
+    e.hostWrite8(Dsp56001::TXM, 0x12);
+    e.hostWrite8(Dsp56001::TXL, 0x34);
+    for (int i = 0; i < 8; ++i) e.step();
+    check("hôte : interruption de réception", e.reg(X1), 0x001234);
+    check("hôte : HRDF vidé par la lecture", e.peek(Dsp56001::X, 0xffe9) & 1, 0);
+    check("hôte : TXDE", (e.hostPeek8(Dsp56001::ISR) >> 1) & 1, 1);
 }
 
 // ---- SSI : mode normal ----------------------------------------------------------
@@ -635,6 +692,7 @@ int testDsp56001() {
     testLimiter();
     testAgu();
     testLoops();
+    testControl();
     testTimings();
     testInterrupts();
     testResetAndBootstrap();
