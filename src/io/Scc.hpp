@@ -121,9 +121,13 @@ public:
                      "Scc::invalid BRG source");
             ar.check(ch.brgSource ? ch.brgFraction < ch.brgSource : ch.brgFraction == 0,
                      "Scc::invalid BRG fraction");
+            // Une période de la source, arrondie au-dessus (cf. onBrgEvent) : 1 cycle CPU sur PCLK,
+            // 3 sur les 3,672 MHz, 4 sur les 2,4576 MHz de /RTxC B du TT.
+            const int64_t pulseMax = ch.brgSource
+                ? (neost::pacing::cpuHzInt() + ch.brgSource - 1) / ch.brgSource : 0;
             ar.check((ch.brgPulseStart == -1 && ch.brgPulseEnd == -1)
                      || (ch.brgPulseStart >= 0 && ch.brgPulseEnd > ch.brgPulseStart
-                         && ch.brgPulseEnd - ch.brgPulseStart <= 3), "Scc::invalid BRG pulse");
+                         && ch.brgPulseEnd - ch.brgPulseStart <= pulseMax), "Scc::invalid BRG pulse");
             for (int i = 0; i < 2; ++i) {
                 ar.check(ch.serialDivisor[i] == 0 || ch.serialDivisor[i] == 2*3672000
                          || ch.serialDivisor[i] == 2*2457600
