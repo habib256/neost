@@ -30,6 +30,7 @@ Bundled components
 | SDL2 2.30.9 (`lib/*/libSDL2.so`, **Android package only**) | window, GLES, audio, life cycle | zlib |
 | IPF decoder (`src/io/IpfImage.cpp`, in the binary) | reads SPS/CAPS floppy images | BSD-3-Clause — adapted from MAME, (c) Olivier Galibert |
 | DSP56001 core (`src/io/Dsp56001*.cpp`, in the binary) | Falcon030 DSP | **GPLv2 or later** — adapted from Hatari, (c) 2003-2008 ARAnyM developer team |
+| Falcon Crossbar parts (`src/core/Crossbar.cpp`, in the binary) | Falcon030 sound matrix | **GPLv2 or later** — adapted from Hatari `crossbar.c`, (c) the Hatari developers |
 | DejaVu Sans (`fonts/`)            | UI font                  | DejaVu / Bitstream Vera free licence |
 | Font Awesome Free (`fonts/`)      | UI icons                 | CC BY 4.0 + SIL OFL 1.1 |
 
@@ -133,7 +134,7 @@ Reference emulators
 -------------------
 Hatari (GPLv2+, https://framagit.org/hatari/hatari) and MAME are used as behavioural
 *references* — read as sources, and run as an oracle during development. Apart from the
-IPF decoder and the DSP56001 core below, no part of either is redistributed in this
+IPF decoder, the DSP56001 core and the Crossbar parts below, no part of either is redistributed in this
 package.
 
 DSP56001 core (Hatari / ARAnyM, GPLv2+)
@@ -154,6 +155,24 @@ notice is:
 NeoST changed it in 2026 (per-instance object, executed bootstrap ROM, corrections
 against the Motorola manual) and distributes the result under GPLv3, as the "or any
 later version" clause allows.
+
+Falcon Crossbar (Hatari, GPLv2+)
+--------------------------------
+Parts of `src/core/Crossbar.cpp` are adapted from Hatari's `src/falcon/crossbar.c`
+(revision a03cd7c3): the DMA/DSP handshake logic, the two-bit shift of DMA data sent to
+the DSP at 32 MHz in handshake mode, the ADC gain and DAC attenuation tables and the mute
+rules. Its notice is:
+
+    Hatari - Crossbar.c
+
+    This file is distributed under the GNU General Public License, version 2
+    or at your option any later version. Read the file gpl.txt for details.
+
+    Falcon Crossbar (Matrice) emulation.
+
+NeoST rewrote the model in 2026 (per-instance object, word slots and FIFOs after the
+Atari Falcon030 developer documentation) and distributes the result under GPLv3, as the
+"or any later version" clause allows.
 
 IPF decoder (MAME, BSD-3-Clause)
 --------------------------------
