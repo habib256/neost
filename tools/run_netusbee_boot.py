@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Banc [C] USB4TOS 098f002a : clavier, souris et fichiers disque, sans réseau.
 
-Code 77 sans archive officielle locale ou EmuTOS ; aucun téléchargement implicite.
+Code 77 sans archive officielle locale, 2 sans EmuTOS ou neost-headless ; aucun téléchargement implicite.
 """
 import argparse
 import hashlib
@@ -25,8 +25,11 @@ def main():
     args = ap.parse_args()
     headless = ROOT/'build'/('neost-headless.exe' if sys.platform == 'win32' else 'neost-headless')
     rom = ROOT/'roms/etos256us.img'
-    if not args.drivers.exists() or not rom.exists() or not headless.exists():
-        print('SKIP — NetUSBee USB4TOS : archive officielle locale, EmuTOS ou headless absent')
+    if not rom.exists() or not headless.exists():
+        print('ERREUR — NetUSBee USB4TOS : EmuTOS ou neost-headless absent', file=sys.stderr)
+        return 2
+    if not args.drivers.exists():
+        print('SKIP — NetUSBee USB4TOS : archive officielle locale absente')
         return 77
     if hashlib.sha256(args.drivers.read_bytes()).hexdigest() != SHA256:
         print('FAIL — archive USB4TOS différente de 098f002a'); return 1

@@ -88,9 +88,13 @@ def main() -> int:
     ap.add_argument("--rom", default=ROM, help="autre ROM (diagnostic ; la garde reste sur EmuTOS)")
     ap.add_argument("--fastfdc", action="store_true", help="FDC rapide (diagnostic)")
     args = ap.parse_args()
-    if not HEADLESS.exists():
-        print("SKIP : neost-headless non bâti", file=sys.stderr)
-        return EXIT_SKIPPED
+    # Binaire, ROM EmuTOS et disquette : bâtis ou versionnés, leur absence est une casse.
+    # Seul un TOS Atari passé par --rom se saute (77).
+    free = Path(args.rom).name.startswith("etos")
+    missing = [str(p) for p in (HEADLESS, ROOT / DISK, *([ROOT / args.rom] if free else [])) if not p.exists()]
+    if missing:
+        print("ERREUR : absent(s) : " + ", ".join(missing), file=sys.stderr)
+        return 2
     if not (ROOT / args.rom).exists():
         print(f"SKIP : {args.rom} absent", file=sys.stderr)
         return EXIT_SKIPPED

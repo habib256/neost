@@ -281,7 +281,8 @@ def main() -> int:
     if not all((FX / s).exists() for s in SOURCES + ROMS):
         return skip("extern/fx68k absent ou incomplet — tools/setup_silicon_refs.sh")
     if not MOIRA.exists():
-        return skip(f"{MOIRA.relative_to(ROOT)} absent — cmake --build build")
+        print(f"ERREUR — banc fx68k : {MOIRA.relative_to(ROOT)} absent — cmake --build build", file=sys.stderr)
+        return 2
 
     try:
         if args.rebuild or need_rebuild():

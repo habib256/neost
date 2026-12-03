@@ -360,6 +360,93 @@ def lot_2026_11_12() -> None:
               "le code de retour du headless était ignoré.", hs.stdout + hs.stderr[-200:])
 
 
+def lot_2026_12_03() -> None:
+    """Pannes silencieuses relevées le 2026-12-03. Chaque contrôle est ROUGE sur le binaire
+    d'avant (NEOST_HEADLESS=ancien binaire) ou, pour les outils, sur le script d'avant."""
+    rom = str(ROM)
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        # --server : sorties que seule la boucle --frames écrit.
+        for opt in ("--scc-dump", "--unknowns"):
+            rc, out = rc_of([rom, opt, tmp / "x", "--server"], stdin="quit\n")
+            check(f"12-03 --server refuse {opt}", rc == 2 and opt in out,
+                  "l'option était ignorée en silence : aucun fichier, code 0.", out[-300:])
+        # Bancs d'état : entrées datées et sorties de fin de run jamais appliquées.
+        for test in ("--save-state-test", "--rewind-test"):
+            for extra in (["--screenshot", tmp / "q.ppm"], ["--sound-dump", tmp / "q.wav"],
+                          ["--save-state", tmp / "q.state"], ["--dump-at", "1", "0", "4", tmp / "q.bin"],
+                          ["--keys-at", "2", "a"], ["--unknowns", tmp / "q.txt"]):
+                rc, out = rc_of([rom, "--frames", "5", test, *extra])
+                check(f"12-03 {test} refuse {extra[0]}", rc == 2 and extra[0] in out,
+                      "le banc sortait en 0 sans appliquer l'option.", out[-300:])
+        rc, out = rc_of([rom, "--frames", "2", "--unknowns", tmp / "absent" / "u.txt"])
+        check("12-03 --unknowns non écrit → code 1", rc == 1, "l'échec d'écriture rendait 0.", out[-300:])
+        # Un caractère sans touche ST était sauté, la recette tournait sans la frappe.
+        for extra in (["--keys", "a-b"], ["--keys-at", "2", "/"], ["--key-down", "2", ":"], ["--key-up", "2", ""]):
+            rc, out = rc_of([rom, "--frames", "3", *extra])
+            check(f"12-03 {extra[0]} refuse un caractère sans touche", rc == 2 and extra[0] in out,
+                  "la frappe demandée n'avait pas lieu, code 0.", out[-300:])
+        rc, out = rc_of([rom, "--frames", "3", "--ethernec", "--dongle", "cubase3"])
+        check("12-03 --dongle refusé par le port cartouche → code 1", rc == 1 and "--dongle refused" in out,
+              "le matériel demandé manquait, code 0.", out[-300:])
+        gem = tmp / "C"
+        gem.mkdir()
+        rc, out = rc_of([rom, "--frames", "3", "--gemdos", gem, "--ethernec"])
+        check("12-03 --ethernec refusé par le port cartouche → code 1", rc == 1 and "--ethernec refused" in out,
+              "le matériel demandé manquait, code 0.", out[-300:])
+        # Anneau MIDI : même grammaire que la page MIDI ; un anneau non ouvert fait échouer.
+        rc, out = rc_of([rom, "--frames", "3", "--midi-net", "nohost"])
+        if "no network backend" not in out:
+            check("12-03 --midi-net illisible → code 2", rc == 2, "le run partait sans anneau, code 0.", out[-300:])
+            import socket
+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as busy:
+                busy.bind(("0.0.0.0", 0))
+                rc, out = rc_of([rom, "--frames", "3", "--midi-net",
+                                 f"127.0.0.1:9:{busy.getsockname()[1]}"])
+            check("12-03 --midi-net, port occupé → code 1", rc == 1, "le run partait sans anneau, code 0.", out[-300:])
+            # Les trames qui suivent --keys collectent encore l'anneau : le test envoie un
+            # datagramme étranger (compté « malformed ») après le début de la séquence.
+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+                probe.bind(("127.0.0.1", 0))
+                port = probe.getsockname()[1]
+            proc = subprocess.Popen([str(HEADLESS), rom, "--no-disk", "--frames", "1", "--keys",
+                                     "a" * 400, "--midi-net", f"127.0.0.1:9:{port}"], cwd=ROOT,
+                                    stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as tx:
+                import time
+                while proc.poll() is None:
+                    try:
+                        tx.sendto(b"not a ring datagram", ("127.0.0.1", port))
+                    except OSError:
+                        pass
+                    time.sleep(0.02)
+            err = proc.stderr.read()
+            check("12-03 --keys : l'anneau MIDI reste servi", proc.returncode == 0 and
+                  "not ring format v1" in err,
+                  "les trames d'après --keys ne collectaient plus rien du réseau.", err[-300:])
+
+        # Outils : ROM ou binaire absents (versionnés, bâtis) = casse, jamais 0 ni 77.
+        tree = tmp / "tree"
+        for d in ("tools", "build", "roms", "disks"):
+            (tree / d).mkdir(parents=True)
+        import shutil
+        for tool in ("check_frame_grid.py", "run_wsdetect.py", "run_closure_intro_guard.py"):
+            shutil.copy(ROOT / "tools" / tool, tree / "tools" / tool)
+            cp = subprocess.run([sys.executable, str(tree / "tools" / tool)], capture_output=True, text=True)
+            check(f"12-03 {tool} sans binaire ni ROM → code 2", cp.returncode == 2,
+                  "un contrôle qui n'a rien exécuté rendait 0 ou 77.", cp.stdout + cp.stderr)
+        if os.name != "nt":
+            stub = tree / "build" / "neost-headless"
+            stub.write_text("#!/bin/sh\necho 'warm reset at frame' >&2\n")
+            stub.chmod(0o755)
+            (tree / "roms" / "etos192us.img").touch()
+            (tree / "disks" / "diskA.st").touch()
+            cp = subprocess.run([sys.executable, str(tree / "tools" / "check_frame_grid.py")],
+                                capture_output=True, text=True)
+            check("12-03 check_frame_grid sans trame relevée échoue", cp.returncode == 1,
+                  "« OK : 0 trames » : le contrôle ne vérifiait rien.", cp.stdout + cp.stderr)
+
+
 def main() -> int:
     if not HEADLESS.exists():
         print(f"neost-headless absent ({HEADLESS}) — bâtir d'abord.")
@@ -544,6 +631,7 @@ def main() -> int:
               "832 pixels faux ailleurs que dans la zone ne doivent pas passer pour l'écart connu.")
 
     lot_2026_11_12()
+    lot_2026_12_03()
 
     # --- GUI : la seule surface testable SANS ÉCRAN (chantier A8) --------------
     # Le GUI est un angle mort total — aucun test ne le couvrait, et c'est pourtant

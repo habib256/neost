@@ -32,14 +32,13 @@ FRM = re.compile(r"\[FRM\] start=(-?\d+) mod4=(\d+)")
 
 
 def main() -> int:
-    if not HEADLESS.exists():
-        print("SKIP : neost-headless non bâti", file=sys.stderr)
-        return 0
-    if not ROM.exists():
-        print(f"SKIP : {ROM.name} absent", file=sys.stderr)
-        return 0
+    # Binaire, ROM EmuTOS et disquette sont bâtis ou versionnés : leur absence est une casse.
+    missing = [str(p) for p in (HEADLESS, ROM, DISK) if not p.exists()]
+    if missing:
+        print("ERREUR : absent(s) : " + ", ".join(missing), file=sys.stderr)
+        return 2
     env = dict(os.environ, NEOST_FRAME_DIAG="1")
-    bad, frames, resets = [], 0, 0
+    bad, frames, resets, expected = [], 0, 0, 0
     for at in range(40, 52):   # douze resets : l'heure de fin de trame varie d'une trame à l'autre
         cmd = [str(HEADLESS), str(ROM), "--machine", "st", "--disk", str(DISK), "--disk-ro",
                "--frames", str(at + 6), "--reset-at", str(at)]
@@ -47,6 +46,7 @@ def main() -> int:
         if p.returncode != 0:
             print(f"ÉCHEC : neost-headless a rendu {p.returncode} (reset à {at})", file=sys.stderr)
             return 1
+        expected += at + 6                        # une ligne [FRM] par trame
         resets += "warm reset at frame" in p.stderr
         for m in FRM.finditer(p.stderr):
             frames += 1
@@ -54,6 +54,11 @@ def main() -> int:
                 bad.append((at, int(m.group(1)), int(m.group(2))))
     if resets != 12:
         print(f"ÉCHEC : {resets} reset(s) observé(s) sur 12", file=sys.stderr)
+        return 1
+    # Sans ce compte, un diagnostic muet ou renommé donnait « OK : 0 trames ».
+    if frames < expected:
+        print(f"ÉCHEC : {frames} trame(s) relevée(s), au moins {expected} attendues "
+              "(NEOST_FRAME_DIAG muet ?)", file=sys.stderr)
         return 1
     if bad:
         for at, start, mod in bad[:5]:
