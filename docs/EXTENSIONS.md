@@ -524,6 +524,10 @@ dans la livraison horodatée vers **toutes** les sorties hôtes (port virtuel co
   en arrière), au-delà par le dernier tempo mesuré (approché si le tempo change).
 - **Choix** : origine 00:00:00:00, pas de décalage ; rien n'entre dans la machine, rien
   ne sort si le programme ST n'émet pas d'horloge.
+- **Arrêts** : l'horloge qui se tait sans Stop arrête le MTC au bout d'une demi-seconde
+  (huit périodes d'horloge à tempo lent) ; si elle reprend, la position repart d'où elle
+  s'était tue, avec un Full Frame. Un reset, un état repris ou un retour arrière arrêtent
+  le MTC jusqu'au prochain Start ou Continue.
 
 Réglage : page MIDI, *MIDI Time Code out* (`midi_mtc=0|24|25|29|30`, 29 = 29,97 DF ;
 coupé par défaut). Code : `src/audio/MidiTimecode.hpp` (pur), injection dans
