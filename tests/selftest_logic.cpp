@@ -224,6 +224,7 @@ int testSccTxIpEdge(); // TxIP sur le vidage du tampon, TxIE validé
 int testTtAudioLevel(); // niveau du YM quand le mélange passe par le LMC1992
 int testBlitterResetInstruction(); // RESET du 68000 coupe un blit en cours
 int testIkbdClockRate(); // horloge IKBD en temps réel
+int testMfpModeChange(); // compteur vivant gardé hors du mode délai
 int testDmaSoundMono(); // précision du repli mono et drainage après STOP
 int testShifterStateGeometry(); // géométrie du save-state liée à la résolution (idx[660])
 int testIkbdAutoSend(); // autosend indépendant de la fréquence vidéo
@@ -5865,6 +5866,7 @@ int main() {
     if (const int failures = testTtAudioLevel()) g_fail += failures; else ++g_ok;
     if (const int failures = testBlitterResetInstruction()) g_fail += failures; else ++g_ok;
     if (const int failures = testIkbdClockRate()) g_fail += failures; else ++g_ok;
+    if (const int failures = testMfpModeChange()) g_fail += failures; else ++g_ok;
     if (const int failures = testShifterStateGeometry()) g_fail += failures; else ++g_ok;
     if (const int failures = testIkbdAutoSend()) g_fail += failures; else ++g_ok;
     testPacing();

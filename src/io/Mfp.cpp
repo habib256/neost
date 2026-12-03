@@ -901,8 +901,14 @@ void Mfp::writeTimerCtrl(int timer, uint8_t newCtrl) {
     // Un timer en mode pulse déjà arrêté par son entrée a son compteur à jour.
     const bool gatedOff = timer < 2 && isPulseCtrl(old) && !pulseGateActive(timer);
     const bool nowStopped = newCtrl == 0 || (timer < 2 && isPulseCtrl(newCtrl) && !pulseGateActive(timer));
-    if (nowStopped && !gatedOff && oldDelay >= 1 && oldDelay <= 7)
-        storeStoppedCounter(timer, sched_ ? sched_->liveNow() : 0);   // arrêt : fige le compteur
+    // [B] MC68901 § 5.1.1 p. 5-1, § 5.2.1 p. 5-5 : seules l'expiration et l'écriture de TxDR (timer
+    // arrêté) rechargent le compteur principal. Quitter le délai pour le comptage d'événements, ou
+    // passer entre délai et pulse actif, garde donc le compteur vivant. Divergence voulue avec
+    // [D] Hatari mfp.c MFP_TimerACtrl_WriteByte @ 36a8acf0, qui ne le fige qu'à l'arrêt : il y revient
+    // à sa valeur de départ. Délai → délai d'un autre prescaler : cf. l'en-tête, inchangé.
+    const bool modeChanged = timer < 2 && (newCtrl == 8 || isPulseCtrl(old) != isPulseCtrl(newCtrl));
+    if ((nowStopped || modeChanged) && !gatedOff && oldDelay >= 1 && oldDelay <= 7)
+        storeStoppedCounter(timer, sched_ ? sched_->liveNow() : 0);   // fige le compteur vivant
     switch (timer) {                                  // mémorise le nouveau contrôle
         case 0: timer_[0x19] = newCtrl; break;
         case 1: tbcr_ = newCtrl; break;

@@ -115,6 +115,12 @@ vecteur parasite `$60` qu'Hatari laisse en TODO.
 
 ### Écarts voulus — ne pas réaligner
 
+- **Compteur gardé en quittant le mode délai** · voulu [B] · basse · 2026-12-03 — passer un Timer A ou B
+  en marche du mode délai au comptage d'événements ou au mode pulse, ou l'inverse, garde le compteur
+  vivant (`Mfp::writeTimerCtrl` ; [B] MC68901 § 5.1.1 p. 5-1, § 5.2.1 p. 5-5 : seules l'expiration et
+  l'écriture de TxDR timer arrêté rechargent). Hatari ne le fige qu'à l'arrêt
+  (`MFP_TimerACtrl_WriteByte`, `mfp.c @ 36a8acf0`) : le compteur y revient à sa valeur de départ. Le
+  prescaler changé en marche, délai à délai, reste à part (TODO § 3.2). Test : `mfp_mode_change_logic.cpp`.
 - **TAI gardée par le /RESET** · voulu [B] · basse · 2026-11-27 — Hatari remet `TAI = 0` dans
   `MFP_Reset` (`mfp.c:565 @ 36a8acf0`). TAI est une broche ([B] MC68901 § 5.1.3 p. 5-4) : sur STE, la
   ligne XSINT du son DMA, qui joue à travers le /RESET. NeoST la garde (`Mfp::resetChip`) et ne la
