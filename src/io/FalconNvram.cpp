@@ -1,4 +1,7 @@
 #include "io/FalconNvram.hpp"
+#include "core/StateArchive.hpp"
+#include "io/Mc146818.hpp"
+#include <algorithm>
 #include <charconv>
 
 // Octets utilisateur du Dallas ($0E..$3F), checksum Atari compris. Le
@@ -43,37 +46,153 @@ FalconNvram::FalconNvram() {
     bytes_[63] = sum;
 }
 
+namespace {
+// Jours depuis le 1er janvier 1970 (calendrier grégorien proleptique), et retour.
+int64_t daysFromCivil(int64_t y, int m, int d) {
+    y -= m <= 2;
+    const int64_t era = (y >= 0 ? y : y - 399) / 400;
+    const int64_t yoe = y - era * 400;
+    const int64_t doy = (153 * (m + (m > 2 ? -3 : 9)) + 2) / 5 + d - 1;
+    const int64_t doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    return era * 146097 + doe - 719468;
+}
+void civilFromDays(int64_t z, int64_t& y, int& m, int& d) {
+    z += 719468;
+    const int64_t era = (z >= 0 ? z : z - 146096) / 146097;
+    const int64_t doe = z - era * 146097;
+    const int64_t yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+    const int64_t doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    const int64_t mp = (5 * doy + 2) / 153;
+    d = int(doy - (153 * mp + 2) / 5 + 1);
+    m = int(mp < 10 ? mp + 3 : mp - 9);
+    y = yoe + era * 400 + (m <= 2);
+}
+// Année du calendrier Rtc : 0-99 depuis 1980 (cf. Rtc::DateTime).
+int64_t linearSecond(const Rtc::DateTime& t) {
+    return daysFromCivil(1980 + t.year, t.month, t.day) * 86400 + t.hour * 3600 + t.min * 60 + t.sec;
+}
+Rtc::DateTime fromLinear(int64_t s) {
+    const int64_t days = s >= 0 ? s / 86400 : (s - 86399) / 86400;
+    const int64_t tod = s - days * 86400;
+    int64_t y; int m, d;
+    civilFromDays(days, y, m, d);
+    Rtc::DateTime t;
+    t.sec = int(tod % 60); t.min = int(tod / 60 % 60); t.hour = int(tod / 3600);
+    t.wday = int(((days % 7) + 11) % 7);   // 1er janvier 1970 = jeudi
+    t.day = d; t.month = m; t.year = int(((y - 1980) % 100 + 100) % 100);
+    return t;
+}
+// Jour du mois du n-ième dimanche (n > 0) ou du dernier (n = 0) d'un mois.
+int sunday(int64_t year, int month, int n) {
+    const int64_t first = daysFromCivil(year, month, 1);
+    const int wfirst = int(((first % 7) + 11) % 7);
+    const int firstSunday = 1 + (7 - wfirst) % 7;
+    if (n > 0) return firstSunday + 7 * (n - 1);
+    const int length = int(daysFromCivil(month == 12 ? year + 1 : year, month == 12 ? 1 : month + 1, 1) - first);
+    return firstSunday + 7 * ((length - firstSunday) / 7);
+}
+}  // namespace
+
 void FalconNvram::reset() {
+    // [B] DS12887 p. 4 (broche RESET) : efface PIE, AIE, UIE, SQWE et les drapeaux du
+    // registre C ; ni l'heure, ni la RAM, ni SET, DM, 24/12, DSE, RS, DV. Sur le Falcon
+    // elle ne bouge qu'à la mise sous tension (schéma, cf. en-tête).
     index_ = 0;
-    bytes_[11] &= 0x87; // RESET efface PIE, AIE, UIE et SQWE. La RAM est sur pile.
+    bytes_[11] &= 0x87;
+    flags_ = 0;
+    synced_ = false;
 }
 
 bool FalconNvram::running() const {
-    return (bytes_[10] & 0x70) == 0x20 && !(bytes_[11] & 0x80);
+    return dividerRunning() && !(bytes_[11] & mc146818::kSet);
 }
 
-uint8_t FalconNvram::encode(int number) const {
-    return uint8_t((bytes_[11] & 4) ? number : ((number / 10) << 4) | (number % 10));
-}
+uint8_t FalconNvram::encode(int number) const { return mc146818::encode(bytes_[11], number); }
 
 int FalconNvram::decode(uint8_t value) const {
     return (bytes_[11] & 4) ? value : 10 * (value >> 4) + (value & 15);
 }
 
-uint8_t FalconNvram::read(Rtc* clock) const {
+// [B] DS12887 p. 9 (DSE) : « On the first Sunday in April the time increments from
+// 1:59:59 AM to 3:00:00 AM. On the last Sunday in October when the time first reaches
+// 1:59:59 AM it changes to 1:00:00 AM. » (Le MC146818A du TT prend le DERNIER dimanche
+// d'avril : écart de la puce, cf. TtRtc.)
+void FalconNvram::daylightSaving(Rtc* clock, int64_t from, int64_t& to) {
+    int64_t y0; int m, d;
+    civilFromDays(from / 86400, y0, m, d);
+    for (int64_t y = y0; y <= y0 + 1; ++y) {
+        const int64_t spring = daysFromCivil(y, 4, sunday(y, 4, 1)) * 86400 + 2 * 3600;
+        if (from < spring && spring <= to) {
+            clock->advanceSeconds(3600);
+            to += 3600;
+        }
+        const int64_t autumn = daysFromCivil(y, 10, sunday(y, 10, 0)) * 86400 + 2 * 3600;
+        if (from < autumn && autumn <= to && fallBackYear_ != int32_t(y)) {
+            to -= 3600;
+            clock->setDateTime(fromLinear(to));
+            clock->getDateTime();   // origine de la seconde suivante
+            fallBackYear_ = int32_t(y);
+        }
+    }
+}
+
+void FalconNvram::catchUp(Rtc* clock) {
+    if (!clock || !dividerRunning()) { synced_ = false; return; }
+    const auto date = clock->getDateTime();
+    int64_t second = linearSecond(date);
+    if (synced_ && second > lastSecond_ && (bytes_[11] & mc146818::kDse))
+        daylightSaving(clock, lastSecond_, second);
+    const int64_t tick = second * int64_t(mc146818::kCrystalHz) + clock->subsecondTicks();
+    if (!synced_ || tick < lastTick_) {
+        synced_ = true;
+        lastSecond_ = second;
+        lastTick_ = tick;
+        return;
+    }
+    // [B] DS12887 p. 9-10 : PF à chaque front de la prise choisie du diviseur, AF quand
+    // l'heure égale l'alarme, UF après chaque mise à jour, posés quels que soient PIE,
+    // AIE et UIE. p. 7 : la mise à jour a lieu chaque seconde « regardless of the SET
+    // bit » (seule la copie utilisateur est figée) : UF et AF suivent donc SET aussi.
+    if (const unsigned period = mc146818::periodicTicks(bytes_[10]);
+        period && tick / period != lastTick_ / period)
+        flags_ |= mc146818::kPf;
+    if (second > lastSecond_) {
+        flags_ |= mc146818::kUf;
+        // Une seule seconde suffit ; un long silence est borné à un jour, période
+        // maximale d'une alarme (heures, minutes et secondes, p. 6).
+        for (int64_t s = second; s > lastSecond_ && s > second - 86400; --s) {
+            const int64_t tod = ((s % 86400) + 86400) % 86400;
+            if (mc146818::alarmMatches(bytes_[1], encode(int(tod % 60)))
+                && mc146818::alarmMatches(bytes_[3], encode(int(tod / 60 % 60)))
+                && mc146818::alarmMatches(bytes_[5], mc146818::encodeHour(bytes_[11], int(tod / 3600)))) {
+                flags_ |= mc146818::kAf;
+                break;
+            }
+        }
+    }
+    lastSecond_ = second;
+    lastTick_ = tick;
+}
+
+uint8_t FalconNvram::read(Rtc* clock) {
+    catchUp(clock);
     // [B] Dallas DS12887, figure 3 : UIP monte huit périodes de quartz
     // (244 µs) avant le transfert du calendrier. Transfert modélisé atomique.
     if (index_ == 10 && clock && running() && clock->subsecondTicks() >= 32768 - 8)
         return bytes_[10] | 0x80;
+    if (index_ == 12) {
+        // [B] DS12887 p. 9-10 : IRQF = PF·PIE + AF·AIE + UF·UIE ; lire C efface tout.
+        const uint8_t v = uint8_t(flags_ | ((flags_ & bytes_[11] & 0x70) ? mc146818::kIrqf : 0));
+        flags_ = 0;
+        return v;
+    }
     if (index_ >= 10 || index_ == 1 || index_ == 3 || index_ == 5)
         return bytes_[index_];
     const auto date = clock && running() ? clock->getDateTime() : held_;
     switch (index_) {
     case 0: return encode(date.sec);
     case 2: return encode(date.min);
-    case 4:
-        if (bytes_[11] & 2) return encode(date.hour);
-        return uint8_t(encode((date.hour + 11) % 12 + 1) | (date.hour >= 12 ? 0x80 : 0));
+    case 4: return mc146818::encodeHour(bytes_[11], date.hour);
     case 6: return encode(date.wday + 1);
     case 7: return encode(date.day);
     case 8: return encode(date.month);
@@ -83,16 +202,22 @@ uint8_t FalconNvram::read(Rtc* clock) const {
 }
 
 void FalconNvram::write(uint8_t value, Rtc* clock) {
+    catchUp(clock);
     if (index_ == 12 || index_ == 13) return;  // statuts en lecture seule
     if (index_ == 10 || index_ == 11) {
         const bool wasRunning = running();
         const auto date = clock && wasRunning ? clock->getDateTime() : held_;
-        if (index_ == 10) bytes_[10] = value & 0x7F; // UIP appartient au circuit
-        else bytes_[11] = (value & 0x80) ? value & 0xEF : value;
+        if (index_ == 10) {
+            if ((bytes_[10] ^ value) & 0x70) synced_ = false;   // diviseur arrêté ou relancé
+            bytes_[10] = value & 0x7F;                           // UIP appartient au circuit
+        } else {
+            bytes_[11] = (value & 0x80) ? value & 0xEF : value;  // SET efface UIE (p. 9)
+        }
         if (wasRunning && !running()) held_ = date;
         if (!wasRunning && running() && clock) {
             clock->setDateTime(held_);
             clock->getDateTime(); // origine de la prochaine seconde
+            synced_ = false;
         }
         return;
     }
@@ -123,4 +248,11 @@ void FalconNvram::write(uint8_t value, Rtc* clock) {
         clock->setDateTime(date);
         clock->getDateTime();
     }
+    synced_ = false;                              // heure réécrite : pas de seconde écoulée
+}
+
+void FalconNvram::serialize(StateArchive& ar) {
+    ar.raw(bytes_.data(), bytes_.size());
+    ar(index_); ar(held_); ar(flags_); ar(synced_); ar(lastSecond_); ar(lastTick_); ar(fallBackYear_);
+    ar.check(index_ < 64 && !(flags_ & 0x8F) && !(bytes_[10] & 0x80), "FalconNvram: registres invalides");
 }

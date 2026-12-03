@@ -1833,7 +1833,9 @@ void Bus::steVpaVoidWait(uint32_t addr) {
 }
 
 void Bus::resetFalconIo(bool cold) {
-    falconNvram_.reset();
+    // [B] Schéma Falcon030 rév. A feuille 2 : RESET du DS1287 (U64, broche 18) sur le RC
+    // de mise sous tension, pas sur le reset système ; le bouton reset n'y touche pas.
+    if (cold) falconNvram_.reset();
     ioFaultBuilt_ = false;
     // Bit 6 (démarrage à chaud) : TOS le pose une fois la mémoire validée et le relit
     // au reset suivant pour sauter le test mémoire. [D] Hatari stMemory.c:291-296
