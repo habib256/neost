@@ -1436,6 +1436,9 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   Puis : Fforce par processus, fichier ouvert détruit (EACCDN / EINTRN), codes d'erreur du
   vrai TOS pour dossier, joker et lecteurs croisés, attributs persistés (natifs sous Windows,
   xattr `user.neost.tosattr` ailleurs) ; banc à 79 écarts, tous de montage ; save-state v62.
+  Puis (2026-12-03) : séparateur final derrière un fichier et joker dans un nom à créer jugés
+  comme le vrai GEMDOS (mêmes 79 écarts), et l'état se recharge après un Fsfirst refusé ou avec
+  un fichier ouvert passé en lecture seule. Tests : `tests/gemdos_names_logic.cpp`.
 - **Mécanisme d'interception fidèle à Hatari** : une CARTOUCHE système (octets
   assemblés de `cart_asm.s`/`cartData.c`) est exposée à `$FA0000` ; au boot le TOS
   exécute son C-INIT (`sys_init`) qui installe un nouveau vecteur GEMDOS (`$84`)

@@ -264,6 +264,58 @@ def mk_main():
     t(0xC6, 0x4E, [A('h1'), W(0)])                             # masque 0 : système seul caché
     t(0xC7, 0x4E, [A('h1'), W(0x04)], dump=('a', 'dta1', 21, 1))
     t(0xCA, 0x41, [A('h1')])
+    # Séparateur final (ou « \. ») derrière un FICHIER, jokers dans un nom à créer
+    for n, v in [('w1', 'W1.TXT'), ('w2', 'W2.TXT'), ('w3', 'W3.TXT'), ('w9', 'W9.TXT'),
+                 ('w1s', 'W1.TXT\\'), ('w2s', 'W2.TXT\\'), ('w3s', 'W3.TXT\\.'), ('w8s', 'W8.TXT\\'),
+                 ('w1x', 'W1.TXT\\X.TXT'), ('subs', 'SUBD\\'), ('nods', 'NODIR\\'), ('newd', 'NEWD'),
+                 ('newds', 'NEWD\\'), ('wxs', 'WX*'), ('wqd', 'W?D'), ('wq', 'W?.TXT'), ('ws', 'W*.TXT'),
+                 ('sus', 'SU*')]:
+        d.s(n, v)
+    for i, f in enumerate(('w1', 'w2', 'w3')):
+        t(0x140 + 3 * i, 0x3C, [A(f), W(0)], save=14)
+        t(0x141 + 3 * i, 0x40, [SW(14), L(5), A('hello')])
+        t(0x142 + 3 * i, 0x3E, [SW(14)])
+    def kept(id, f):                                           # le fichier est-il intact ?
+        t(id, 0x3D, [A(f), W(0)], save=14)
+        t(id + 1, 0x3F, [SW(14), L(9), A('buf')])
+        t(id + 2, 0x3E, [SW(14)])
+    t(0x149, 0x3D, [A('w1s'), W(0)])                           # Fopen « W1.TXT\ »
+    t(0x14A, 0x43, [A('w1s'), W(0), W(0)])                     # Fattrib
+    t(0x14B, 0x3C, [A('w1s'), W(0)])                           # Fcreate
+    kept(0x14C, 'w1')
+    t(0x14F, 0x41, [A('w2s')])                                 # Fdelete
+    kept(0x150, 'w2')
+    t(0x153, 0x41, [A('w3s')])                                 # Fdelete « W3.TXT\. »
+    kept(0x154, 'w3')
+    t(0x157, 0x41, [A('w1x')])                                 # fichier pris pour un dossier
+    t(0x158, 0x3D, [A('w1x'), W(0)])
+    t(0x159, 0x3C, [A('w1x'), W(0)])
+    t(0x15A, 0x43, [A('w1x'), W(0), W(0)])
+    t(0x15B, 0x4E, [A('w1s'), W(0x10)])                        # Fsfirst
+    t(0x15C, 0x4E, [A('nods'), W(0x10)])
+    t(0x15D, 0x4E, [A('subs'), W(0x10)])
+    t(0x15E, 0x56, [W(0), A('w1s'), A('w9')])                  # Frename, source
+    kept(0x15F, 'w1')
+    t(0x162, 0x56, [W(0), A('w1'), A('w8s')])                  # Frename, destination
+    kept(0x163, 'w1')
+    t(0x166, 0x39, [A('newds')])                               # Dcreate « NEWD\ »
+    t(0x167, 0x3A, [A('newd')])
+    t(0x168, 0x39, [A('wxs')])                                 # Dcreate avec un joker
+    t(0x169, 0x39, [A('wqd')])
+    t(0x16A, 0x56, [W(0), A('w1'), A('wq')])                   # Frename vers un joker
+    kept(0x16B, 'w1')
+    t(0x16E, 0x56, [W(0), A('nofile'), A('ws')])
+    t(0x16F, 0x56, [W(0), A('subd'), A('sus')])
+    t(0x170, 0x3C, [A('subs'), W(0)])                          # nom final vide ou pointé
+    t(0x171, 0x3C, [A('dot'), W(0)])
+    t(0x172, 0x3C, [A('dotdot'), W(0)])
+    t(0x173, 0x3C, [A('back'), W(0)])
+    t(0x174, 0x3D, [A('subs'), W(0)])
+    t(0x175, 0x41, [A('subs')])
+    t(0x176, 0x43, [A('subs'), W(0), W(0)])
+    t(0x177, 0x39, [A('w1x')])
+    t(0x178, 0x3A, [A('w1s')])
+    for i, f in enumerate(('w1', 'w2', 'w3')): t(0x179 + i, 0x41, [A(f)])
     # Ddelete du dossier courant
     t(0xB0, 0x41, [A('f2')])
     t(0xB1, 0x3B, [A('subd')])

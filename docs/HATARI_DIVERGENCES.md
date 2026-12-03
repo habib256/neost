@@ -2044,6 +2044,16 @@ Tranchés par le vrai TOS exécuté (banc `tools/run_gemdos_ab.py`, TOS 1.04, 2.
   le 2026-07-08 pour le bureau TOS 1.62 (`GemdosHd::gemChDir`, `GemdosHd.cpp:1607`) est retiré :
   le bureau ouvre sans alerte les dossiers de A: et, lancé d'un sous-dossier, passe
   `C:\SUBD\`.
+- **Séparateur final derrière un fichier (« F1.TXT\ », « F1.TXT\. »)** · voulu [C] · 2026-12-03 —
+  Fopen, Fattrib et Fdelete → EFILNF (Fattrib EPTHNF sous EmuTOS), Fcreate, Frename et Dcreate →
+  EPTHNF, rien n'est touché (TOS 1.04, 2.06 et EmuTOS, `run_gemdos_ab.py` cas 0x140-0x178).
+  Hatari perd le séparateur : Fcreate tronque le fichier, Fdelete le détruit. De même Fcreate
+  « SUBD\ », « . » ou « .. » → EPTHNF, Fsfirst « SUBD\ » → EFILNF, Frename vers un dossier
+  absent → EPTHNF. Tests : `tests/gemdos_names_logic.cpp`.
+- **Joker dans un nom à créer (Dcreate, Frename)** · voulu [C] · 2026-12-03 — EmuTOS refuse
+  toujours (EACCDN) ; Atari TOS cherche le nom comme un masque et refuse dès qu'une entrée y
+  répond, sinon crée ce nom (mêmes cas, 0x168-0x16F ; `GemdosHd::jokerTaken`). Hatari crée sans
+  regarder.
 - **Attributs caché, système, archive persistés** · extension — attributs natifs sous
   Windows, attribut étendu `user.neost.tosattr` sous macOS, Linux et Android, table de session
   sur le web. Hatari ne les garde pas.

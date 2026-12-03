@@ -330,6 +330,8 @@ private:
     int  fileName2HardDriveID(const std::string& name);
 
     // ---- Conversion de chemins ST → hôte (port des helpers de gemdos.c) -------
+    bool jokerTaken(const std::string& name, const std::string& host);
+    FILE* reopenForState(const std::string& host, bool write) const;
     void createHostFileName(int drive, const std::string& gemName, std::string& out);
     // Rabat un chemin hôte sous la racine du lecteur (cf. .cpp) — garde-fou de sécurité.
     void clampToSandbox(const EmuDrive& d, const std::string& gemName, std::string& out);
