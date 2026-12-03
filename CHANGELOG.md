@@ -29,6 +29,8 @@
   `a03cd7c3`), sur ACSI aussi.
 - **Sept cibles SCSI.** `--scsi N:image`, clés `scsi1` à `scsi6`, « More SCSI targets » dans
   l'interface ; l'ID 7 du TT est refusé. TOS 3.06 amorce un disque placé en cible 3.
+- **Ports série du TT.** `--serial1-dump`, `--scc-a-dump` (prise Serial 2 seulement, selon PA7) et
+  `--modem-port serial1` ; banc `tools/run_tt_serial.py`.
 
 ## 2026-12-03 — Chasse aux bugs en cinq zones ; Moira `5011f37f` ; format d'état v73
 

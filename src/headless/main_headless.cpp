@@ -201,6 +201,8 @@ void usage() {
         "                    ID 7 is the TT itself). Repeat for several targets\n"
         "  --acsi IMG        ACSI hard disk image (target 0): TOS reads the partition\n"
         "                    table and mounts C:/D:… (alias --hd; port of hdc.c)\n"
+        "  --modem-port P    TT: port of the Hayes modem, st (MFP-ST USART, default)\n"
+        "                    or serial1 (USART of the second MFP, three wires)\n"
         "  --modem           Hayes modem on the MFP USART: AT commands bridge the\n"
         "                    serial port to real TCP (ATDT host:port -> CONNECT)\n"
         "  --ethernec        NE2000/EtherNEC on the cartridge port (loopback backend;\n"
@@ -275,7 +277,11 @@ void usage() {
         "                    outbound traffic needed (NEOST_SLIRP_ONLINE=1 adds a real DNS\n"
         "                    query; NEOST_SLIRP_DNS=a.b.c.d[:port] picks the resolver), then exit\n"
         "  --serial-dump F   write the raw RS-232 serial bytes into F (NEOST-TEST verdicts)\n"
-        "  --scc-dump F      write the raw bytes sent on SCC channel B into F (Mega STE)\n"
+        "  --scc-dump F      write the raw bytes sent on SCC channel B into F (Mega STE;\n"
+        "                    Modem 2 on the TT)\n"
+        "  --scc-a-dump F    TT: bytes sent by SCC channel A while PA7 selects the\n"
+        "                    Serial 2 connector (the LAN connector stays out)\n"
+        "  --serial1-dump F  TT: bytes sent by the USART of the second MFP (Serial 1)\n"
         "  --from-cfg F      replay the GUI config (neost.cfg); later options override it\n"
         "  --dump-at N A L F raw dump of L bytes of RAM from $A (hex) after frame N → F\n"
         "  --probe NAME=A:L  sample L bytes (1/2/4) at hex address A, repeatable.\n"
@@ -1654,6 +1660,9 @@ int main(int argc, char** argv) {
     std::string soundDumpPath;                   // --sound-dump F : WAV 48 kHz de la boucle --frames
     std::string serialDumpPath;                  // --serial-dump F : octets série RS-232 bruts (verdicts)
     std::string sccDumpPath;                     // --scc-dump F : octets émis sur le canal B du SCC
+    std::string sccADumpPath;                    // --scc-a-dump F : canal A sur la prise Serial 2 (TT)
+    std::string serial1DumpPath;                 // --serial1-dump F : USART du MFP2 (Serial 1, TT)
+    bool        modemSerial1 = false;            // --modem-port serial1 : modem sur le MFP2
     bool        outFail    = false;   // une SORTIE fichier a échoué → exit ≠ 0 (jamais silencieux)
     bool        regs       = false;
     bool        irq        = false;
@@ -1825,6 +1834,14 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--sound-dump")) soundDumpPath = next(a);
         else if (!std::strcmp(a, "--serial-dump")) serialDumpPath = next(a);
         else if (!std::strcmp(a, "--scc-dump")) sccDumpPath = next(a);
+        else if (!std::strcmp(a, "--scc-a-dump")) sccADumpPath = next(a);
+        else if (!std::strcmp(a, "--serial1-dump")) serial1DumpPath = next(a);
+        else if (!std::strcmp(a, "--modem-port")) {
+            const char* v = next(a);
+            if (!std::strcmp(v, "st")) modemSerial1 = false;
+            else if (!std::strcmp(v, "serial1")) modemSerial1 = true;
+            else badArg(a, v, "st or serial1");
+        }
         else if (!std::strcmp(a, "--trace"))      tracePath = next(a);
         else if (!std::strcmp(a, "--trace-from")) traceFrom = argFrame(a, next(a));
         else if (!std::strcmp(a, "--regs"))       regs      = true;
@@ -2424,6 +2441,8 @@ int main(int argc, char** argv) {
         refuse(!heatmapPath.empty() || heatmapTop > 0, "--heatmap/--heatmap-top");
         refuse(traceFrom > 0, "--trace-from");
         refuse(!sccDumpPath.empty(), "--scc-dump");
+        refuse(!sccADumpPath.empty(), "--scc-a-dump");
+        refuse(!serial1DumpPath.empty(), "--serial1-dump");
         refuse(!unknownsPath.empty(), "--unknowns");
         if (!refused.empty()) {
             std::fprintf(stderr, "[server] %s: not supported in server mode — only the --frames "
@@ -2462,6 +2481,8 @@ int main(int argc, char** argv) {
         refuse(!saveStatePath.empty(), "--save-state");
         refuse(!serialDumpPath.empty(), "--serial-dump");
         refuse(!sccDumpPath.empty(), "--scc-dump");
+        refuse(!sccADumpPath.empty(), "--scc-a-dump");
+        refuse(!serial1DumpPath.empty(), "--serial1-dump");
         refuse(!midiDumpPath.empty(), "--midi-dump");
         refuse(!unknownsPath.empty(), "--unknowns");
         refuse(dumpAtFrame >= 0, "--dump-at");
@@ -2789,9 +2810,27 @@ int main(int argc, char** argv) {
     struct ModemWiring {
         Machine& m;
         const std::unique_ptr<HayesModem>& modem;
-        ~ModemWiring() { if (modem) { m.setRs232LineSink({}); m.mfp.setSerialSink({}); } }
+        ~ModemWiring() { if (modem) { m.setRs232LineSink({}); m.mfp.setSerialSink({}); m.mfpTt.setSerialSink({}); } }
     } modemWiring{machine, modem};
-    if (modemFlag) {
+    if (modemFlag && modemSerial1 && machine.bus.machine != MachineType::Tt) {
+        std::fprintf(stderr, "[headless] --modem-port serial1 requires --machine tt\n");
+        return 2;
+    }
+    if (modemFlag && modemSerial1) {
+        // [B] Atari TT030 Hardware Reference Manual, juin 1990, § III.4 (p. 15 du PDF) :
+        //     Serial 1 est l'USART du MFP-2, en trois fils ; ni DTR ni DCD n'y sont câblés,
+        //     le modem ne voit donc pas le port A du PSG et ne pilote aucune ligne GPIP.
+        modem = std::make_unique<HayesModem>(machine.mfpTt);
+        HayesModem* m = modem.get();
+        machine.mfpTt.setSerialSink([m](uint8_t b) { m->onTx(b); });
+        if (!m->setAllowedDomains(netAllowDomains)) {
+            std::fprintf(stderr, "[headless] --net-allow-domains: invalid list '%s'\n",
+                         netAllowDomains.c_str());
+            return 1;
+        }
+        std::fprintf(stderr, "[headless] Hayes modem on TT Serial 1 (ATDT host:port)%s\n",
+                     netAllowDomains.empty() ? "" : ", domain allowlist on");
+    } else if (modemFlag) {
         modem = std::make_unique<HayesModem>(machine.mfp);
         HayesModem* m = modem.get();
         machine.mfp.setSerialSink([&serialOut, m](uint8_t b) {
@@ -2988,9 +3027,29 @@ int main(int argc, char** argv) {
     // que Cubase a réellement envoyé et QUAND — à comparer au morceau qu'on lui a donné.
     // Journal texte volontairement brut (un outil Python en fait un SMF) pour rester
     // lisible au `diff` et indépendant de tout parseur MIDI côté C++.
-    std::string sccDump;
-    if (!sccDumpPath.empty())
-        machine.scc.setSerialSink([&sccDump](int ch, uint8_t b) { if (ch == 1) sccDump.push_back(char(b)); });
+    std::string sccDump, sccADump, serial1Dump;
+    if (!sccDumpPath.empty() || !sccADumpPath.empty()) {
+        // [B] Atari TT030 Hardware Reference Manual, § III.3 (p. 13 du PDF) : PA7 du PSG à 0
+        //     route le canal A vers la prise LAN, les broches de la prise non choisie restent
+        //     inactives. La capture Serial 2 ne garde donc que ce qui sort avec PA7 haut.
+        const bool tt = machine.bus.machine == MachineType::Tt;
+        machine.scc.setSerialSink([&sccDump, &sccADump, &machine, tt](int ch, uint8_t b) {
+            if (ch == 1) sccDump.push_back(char(b));
+            else if (tt && !((machine.psg.regs_[7] & 0x40) && (machine.psg.portALines() & 0x80) == 0))
+                sccADump.push_back(char(b));
+        });
+    }
+    if (!serial1DumpPath.empty()) {
+        if (machine.bus.machine != MachineType::Tt) {
+            std::fprintf(stderr, "[headless] --serial1-dump requires --machine tt\n");
+            return 2;
+        }
+        if (modemFlag && modemSerial1) {
+            std::fprintf(stderr, "[headless] --serial1-dump and --modem-port serial1 share the port\n");
+            return 2;
+        }
+        machine.mfpTt.setSerialSink([&serial1Dump](uint8_t b) { serial1Dump.push_back(char(b)); });
+    }
     std::vector<std::pair<int64_t, uint8_t>> midiDump;
     if (!midiDumpPath.empty()) {
         // Le puits daté a priorité sur le puits simple (MidiAcia::write) : on relaie
@@ -3892,21 +3951,25 @@ int main(int argc, char** argv) {
     if (!serialOut.empty())
         std::fprintf(stderr, "[headless] RS-232 serial port (%zu bytes):\n%s\n",
                      serialOut.size(), serialOut.c_str());
-    if (!sccDumpPath.empty()) {
-        // Vérifiée comme --serial-dump : ouverture, écriture et fermeture étaient
-        // ignorées, et un dossier inexistant rendait 0 sans fichier.
-        if (FILE* sf = std::fopen(sccDumpPath.c_str(), "wb")) {
-            const size_t put = std::fwrite(sccDump.data(), 1, sccDump.size(), sf);
-            if (put != sccDump.size() || std::fclose(sf) != 0) {
-                std::fprintf(stderr, "[headless] FAILED SCC dump %s — %zu/%zu bytes "
-                             "written (disk full?)\n", sccDumpPath.c_str(), put, sccDump.size());
+    // Vérifiées comme --serial-dump : ouverture, écriture et fermeture étaient
+    // ignorées, et un dossier inexistant rendait 0 sans fichier.
+    auto writeDump = [&outFail](const std::string& path, const std::string& bytes, const char* what) {
+        if (path.empty()) return;
+        if (FILE* sf = std::fopen(path.c_str(), "wb")) {
+            const size_t put = std::fwrite(bytes.data(), 1, bytes.size(), sf);
+            if (put != bytes.size() || std::fclose(sf) != 0) {
+                std::fprintf(stderr, "[headless] FAILED %s dump %s — %zu/%zu bytes "
+                             "written (disk full?)\n", what, path.c_str(), put, bytes.size());
                 outFail = true;
             }
         } else {
-            std::fprintf(stderr, "[headless] cannot write the SCC dump %s\n", sccDumpPath.c_str());
+            std::fprintf(stderr, "[headless] cannot write the %s dump %s\n", what, path.c_str());
             outFail = true;
         }
-    }
+    };
+    writeDump(sccDumpPath, sccDump, "SCC");
+    writeDump(sccADumpPath, sccADump, "SCC A");
+    writeDump(serial1DumpPath, serial1Dump, "Serial 1");
     if (!midiDumpPath.empty()) {
         if (FILE* mf = std::fopen(midiDumpPath.c_str(), "w")) {
             // L'horloge vient de Pacing (A28) : cet en-tête est LU par

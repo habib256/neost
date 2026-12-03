@@ -438,11 +438,27 @@ d’arbitrage et la deuxième voie de tampon du DCU restent à mesurer.
 [Schéma Atari TT030/32](https://www.atariworld.org/files/docs/Atari_TT030_Schematic.pdf) ·
 [Manuel d’entretien Atari](https://www.atari-computermuseum.de/archiv/tech/sm_tt.pdf)
 
+## Ports série Serial 1, Serial 2 et Modem 2
+
+Le headless capture l’USART du second MFP (Serial 1) avec `--serial1-dump`,
+le canal A du SCC sorti sur la prise Serial 2 avec `--scc-a-dump`, et le canal B
+(Modem 2) avec `--scc-dump`. La capture du canal A ne garde que ce qui sort
+avec PA7 haut : PA7 bas route le canal vers la prise LAN. `--modem-port serial1`
+branche le modem Hayes sur Serial 1, en trois fils.
+[B] *TT030 Hardware Reference Manual*, § III.3 et III.4 (p. 13-15 du PDF).
+
 La ligne Ring Indicator du port Modem 2 entre sur GPIP3 du second MFP, active
 basse (`Machine::setTtRingIndicator`). [B] Manuel, p. 30 du PDF (« GPIP3 Ring
 Indicator (SCC B) ») ; schéma C301762-001 feuille 6, XBRIRQ sur IO3 de U607.
 La note du § III.3 (p. 14, « bit 6 of the MFP-2 ») contredit la table et le
 schéma, où IO6 porte XRTCIRQ. Aucun appareil hôte ne la pilote encore.
+
+```sh
+python3 tools/run_tt_serial.py
+```
+
+Le banc fait émettre par le 68030 trois octets sur Serial 1, puis sur le canal A
+avec PA7 haut, puis avec PA7 bas, et compare les captures.
 
 ## Trames SDLC sur le port LAN
 
