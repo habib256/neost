@@ -281,6 +281,19 @@ Lots du 2026-12-02 et du 2026-12-03 (banc `tools/run_libretro.py` : 84 cas) :
   - `Machine::desktopMousePosition` ne garde plus de cache : fonction pure de la RAM (cas
     `state_line_a_lookup`) ;
   - les octets bruts d'un catalogue non FAT n'entrent plus dans le journal du frontend.
+- **RetroArch 1.22.2 (macOS arm64, Vulkan), piloté sans main le 2026-12-03** (config et dossiers
+  jetables, commandes par l'entrée standard, EmuTOS) : chargement, image, son CoreAudio,
+  options, sauvegarde et reprise, état automatique à la fermeture et à l'ouverture avec un
+  disque dur, Disc Control, fichier de triches, anticipation à une et à deux instances, trames
+  préemptives, préréglage `neost-rf` en slang (glcore, Vulkan). Deux défauts du module corrigés :
+  - le **retour arrière** n'enregistrait rien : RetroArch prend la taille d'un état au
+    chargement et ignore les suivants si `retro_serialize_size` grandit, ce qu'elle faisait
+    au fil du démarrage. Elle est maintenant fixe (cas `state_size_fixed`) ;
+  - `set_initial_image`, offert et refusant, faisait afficher « Failed to set initial disc
+    index » au démarrage d'un contenu sans disquette (cas `disk_control_initial`).
+
+  Le pilote « gl » de macOS s'arrête à GLSL 1.20 et refuse les `.glslp` (`#version 130`) : il
+  retombe sur son shader de base. Sous macOS, `glcore`, Vulkan ou Metal lisent le slang.
 - **Campagne de compatibilité du 2026-12-03** : même score avant et après les lots (53
   jeux, 13 autres, 8 bureaux, 7 noirs sur 81 sous TOS Atari). Chaque écran hors jeu a été
   relu : trainers en attente d'une touche, disquettes de données, Epic qui demande son

@@ -2694,14 +2694,17 @@ void restoreDiskControl(const uint8_t* data, std::size_t size) {
 RETRO_API size_t retro_serialize_size(void) {
     if (!g_s.machine) return 0;
     if (g_s.machine->saveStateWithMedia(g_s.state, Machine::StateBases::Deferred)) {
-        // Borne fixe pour la session : la taille d'un état plus une marge (GEMDOS grandit
-        // au boot, une disquette plus grande peut être insérée). Ne fait que croître.
+        // Borne FIXE pour la session : la taille d'un premier état plus une marge (GEMDOS
+        // grandit au boot, une disquette plus grande peut être insérée). Relevée seulement
+        // quand un état ne tient plus. Mesuré dans RetroArch 1.22.2 le 2026-12-03 : le retour
+        // arrière prend la taille au chargement et n'enregistre plus rien si elle grandit ;
+        // une marge reprise à chaque appel sur l'état du moment le tuait dès le boot.
         // Avec un disque dur, la place du calque d'écriture : 4 Mo de secteurs écrits,
         // large pour des sauvegardes de jeu ; au-delà, l'état ne tient plus (dit une fois).
         const bool hardDisk = g_s.machine->fdc.acsiAnyImage() || !g_s.machine->bus.ttScsi.mountedPath().empty();
-        const std::size_t want = g_s.state.size() + g_s.machine->stateBasesBytes() + kTrayBytes + kPacerBytes + kOskBytes + kInputBytes + kHostBytes
-                                 + 1024u * 1024u + (hardDisk ? kAcsiOverlayReserve : 0);
-        if (want > g_s.stateBound) g_s.stateBound = want;
+        const std::size_t need = g_s.state.size() + g_s.machine->stateBasesBytes() + kTrayBytes + kPacerBytes + kOskBytes
+                                 + kInputBytes + kHostBytes;
+        if (need > g_s.stateBound) g_s.stateBound = need + 1024u * 1024u + (hardDisk ? kAcsiOverlayReserve : 0);
     }
     return g_s.stateBound;
 }
