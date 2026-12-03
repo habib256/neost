@@ -1240,9 +1240,20 @@ void Bus::seedResetVectors() {
 }
 
 // --- Accès 16/32 bits : le 68000 est big-endian, on assemble octet par octet --
+// Largeur de l'accès en cours, rendue à la sortie MÊME par exception : une bus error levée
+// par un périphérique au milieu d'un mot ($FF9200.w en écriture sur STE) laissait la
+// largeur à 2 pour toujours — ombre impaire du PSG muette, octet $FF8604 sans faute.
+namespace {
+struct AccessWidth {
+    uint8_t& width;
+    const uint8_t saved;
+    explicit AccessWidth(uint8_t& w) : width(w), saved(w) {}
+    ~AccessWidth() { width = saved; }
+};
+}
 uint16_t Bus::read16Slow(uint32_t addr) {
-    const uint8_t saved = ioAccessWidth_;
-    if (heat_ && saved < 2) heatFirst_ = normalizeAddress(addr);   // cf. heatCounts
+    AccessWidth width(ioAccessWidth_);
+    if (heat_ && width.saved < 2) heatFirst_ = normalizeAddress(addr);   // cf. heatCounts
     ioAccessWidth_ = 2;
     // Séquencement EXPLICITE octet fort puis octet faible : les opérandes de « | »
     // ne sont pas ordonnés en C++, or la MMIO a des effets de bord — l'ordre des
@@ -1250,23 +1261,21 @@ uint16_t Bus::read16Slow(uint32_t addr) {
     // du headless clang/gcc).
     const uint16_t hi = read8(addr);
     const uint16_t v  = static_cast<uint16_t>((hi << 8) | read8(addr + 1));
-    ioAccessWidth_ = saved;
     return v;
 }
 uint32_t Bus::read32(uint32_t addr) {
-    const uint8_t saved = ioAccessWidth_;
-    if (heat_ && saved < 2) heatFirst_ = normalizeAddress(addr);   // cf. heatCounts
+    AccessWidth width(ioAccessWidth_);
+    if (heat_ && width.saved < 2) heatFirst_ = normalizeAddress(addr);   // cf. heatCounts
     ioAccessWidth_ = 4;
     const uint32_t hi = read16(addr);          // séquencé : mot fort d'abord (cf. read16)
     const uint32_t v  = (hi << 16) | read16(addr + 2);
-    ioAccessWidth_ = saved;
     return v;
 }
 void Bus::write16(uint32_t addr, uint16_t v) {
     // Le décodage 24 bits précède aussi le raccourci atomique du blitter.
     if (machine != MachineType::Tt) addr &= stmap::ADDR_MASK;
-    const uint8_t saved = ioAccessWidth_;
-    if (heat_ && saved < 2) heatFirst_ = normalizeAddress(addr);   // cf. heatCounts
+    AccessWidth width(ioAccessWidth_);
+    if (heat_ && width.saved < 2) heatFirst_ = normalizeAddress(addr);   // cf. heatCounts
     ioAccessWidth_ = 2;
     // Blitter ($FF8A00-$FF8A3F) : écriture MOT atomique — le registre contrôle
     // (BUSY, $FF8A3C) et le skew ($FF8A3D) tiennent dans un même mot ; il faut poser
@@ -1276,27 +1285,23 @@ void Bus::write16(uint32_t addr, uint16_t v) {
         // Carte de chaleur : ce raccourci évite write8Slow, la note se fait ici.
         if (heat_) heatNoteAccess(addr, 2, true, true);
         blitter->write16(addr, v);
-        ioAccessWidth_ = saved;        // NE PAS fuiter la largeur (sinon les bus-errors octet restent désarmées)
         return;
     }
     write8(addr,     static_cast<uint8_t>(v >> 8));
     write8(addr + 1, static_cast<uint8_t>(v));
-    ioAccessWidth_ = saved;
 }
 void Bus::write32(uint32_t addr, uint32_t v) {
     if (machine != MachineType::Tt) addr &= stmap::ADDR_MASK;
-    const uint8_t saved = ioAccessWidth_;
-    if (heat_ && saved < 2) heatFirst_ = normalizeAddress(addr);   // cf. heatCounts
+    AccessWidth width(ioAccessWidth_);
+    if (heat_ && width.saved < 2) heatFirst_ = normalizeAddress(addr);   // cf. heatCounts
     ioAccessWidth_ = 4;
     if (addr >= 0xFF8A00 && addr + 3 <= 0xFF8A3F && blitter && machineHasBlitter(machine)) {
         if (heat_) heatNoteAccess(addr, 4, true, true);   // cf. write16
         blitter->write32(addr, v);    // écriture LONG atomique (idem write16)
-        ioAccessWidth_ = saved;        // restaure la largeur (cf. write16)
         return;
     }
     write16(addr,     static_cast<uint16_t>(v >> 16));
     write16(addr + 2, static_cast<uint16_t>(v));
-    ioAccessWidth_ = saved;
 }
 
 // -----------------------------------------------------------------------------

@@ -287,15 +287,16 @@ CpuState* g_cur = nullptr;
     // se réduit à la lecture d'un global et les sites d'appel peuvent l'éviter en amont.
     long    g_busDiagPage = []{ const char* s = std::getenv("NEOST_BUS_DIAG");
                                 return s ? std::strtol(s, nullptr, 16) : -1L; }();
-    inline void recomputePinNextDue() {
-        g_cur->pinNextDue = g_cur->hblPinDue;
-        if (g_cur->vblPinDue >= 0 && (g_cur->pinNextDue < 0 || g_cur->vblPinDue < g_cur->pinNextDue))
-            g_cur->pinNextDue = g_cur->vblPinDue;
+    inline void recomputePinNextDue(CpuState& s) {
+        s.pinNextDue = s.hblPinDue;
+        if (s.vblPinDue >= 0 && (s.pinNextDue < 0 || s.vblPinDue < s.pinNextDue))
+            s.pinNextDue = s.vblPinDue;
     }
-    inline int64_t busOfClock(int64_t c) {
-        const int64_t biased = c + g_cur->cpuBias;
-        return g_cur->cpuMul == 1 ? biased : biased >> (g_cur->cpuMul == 4 ? 2 : 1);
+    inline int64_t busOfClock(const CpuState& s, int64_t c) {
+        const int64_t biased = c + s.cpuBias;
+        return s.cpuMul == 1 ? biased : biased >> (s.cpuMul == 4 ? 2 : 1);
     }
+    inline int64_t busOfClock(int64_t c) { return busOfClock(*g_cur, c); }
     inline int64_t cpuClockForBus(int64_t b) {
         return b * g_cur->cpuMul - g_cur->cpuBias;
     }
@@ -1030,7 +1031,7 @@ public:
                 g_cur->vblPinDue = -1;
                 if (stoppedState()) { g_cur->vblPinFired = true; g_cur->vblPending = true; }
             }
-            recomputePinNextDue();
+            recomputePinNextDue(*g_cur);
             neostUpdateIpl();
         }
         // DEEP cpuipldelay : propage le niveau IPL désiré vers la broche une fois le délai de
@@ -1313,8 +1314,10 @@ Cpu68k::~Cpu68k() {
 }
 
 // Rend CETTE instance active : les callbacks Moira et les fonctions libres de ce
-// fichier — qui n'ont pas de `this` — passent par g_cur. Appelée au constructeur et
-// à l'entrée de run(), donc alterner deux CPU se fait sans cérémonie.
+// fichier — qui n'ont pas de `this` — passent par g_cur. Appelée au constructeur, à
+// l'entrée de run(), à la reprise d'une instruction garée et par les entrées qui
+// relisent l'IPL hors de run() (débuts de trame, entrées de l'hôte), donc alterner deux
+// CPU se fait sans cérémonie. Le reste de la façade lit *state_.
 void Cpu68k::activate() const { g_cur = state_.get(); }
 
 // Transfère à l'ordonnanceur le temps couru depuis le début du quantum, PUIS
@@ -1326,7 +1329,7 @@ void Cpu68k::activate() const { g_cur = state_.get(); }
 // Même raisonnement — et même ordre — que le saut d'attente STOP de run().
 void Cpu68k::rebaseQuantumAndSync(bool rollFrames) {
     if (!state_->sched || !state_->moira) return;
-    const int64_t busNow = busOfClock(static_cast<int64_t>(state_->moira->getClock()));
+    const int64_t busNow = busClockNow();
     quantumStartBus_   = busNow;
     quantumStartClock_ = static_cast<int64_t>(state_->moira->getClock());
     // DIAG (NEOST_IACK_DISP=1) : compte les IACK où un événement était RÉELLEMENT
@@ -1400,7 +1403,10 @@ bool Cpu68k::yieldToHost() {
     state_->inExecute = false;
     return was;
 }
-void Cpu68k::resumeFromHost(bool inExecute) { state_->inExecute = inExecute; }
+void Cpu68k::resumeFromHost(bool inExecute) {
+    activate();   // une autre machine a pu tourner pendant que celle-ci était garée
+    state_->inExecute = inExecute;
+}
 
 // [F] Limites connues sur 68030 (TT, Falcon) : une lecture servie par le cache de
 //     données du 68030 ne fait pas de cycle bus, elle n'est donc pas vue (seuls
@@ -1420,17 +1426,12 @@ void Cpu68k::setScheduler(Scheduler* s) {
 
 // Horloge BUS absolue live du cœur (cf. hpp). busOfClock intègre la bascule 8/16 MHz
 // du Mega STE. Valide hors run comme en plein milieu d'une instruction.
+// Sur l'état de CETTE instance, pas sur le global g_cur : appelable sur une machine
+// qui n'est pas la machine active (save/load d'une seconde Machine).
 int64_t Cpu68k::busClockNow() const {
-    return busOfClock(static_cast<int64_t>(state_->moira->getClock()));
+    return busOfClock(*state_, static_cast<int64_t>(state_->moira->getClock()));
 }
-
-// Même conversion, sur l'état de CETTE instance et non sur le global g_cur : appelable
-// sur une machine qui n'est pas la machine active (save/load d'une seconde Machine).
-int64_t Cpu68k::busClockOfInstance() const {
-    const int64_t c = static_cast<int64_t>(state_->moira->getClock());
-    const int64_t biased = c + state_->cpuBias;
-    return state_->cpuMul == 1 ? biased : biased >> (state_->cpuMul == 4 ? 2 : 1);
-}
+int64_t Cpu68k::busClockOfInstance() const { return busClockNow(); }
 
 // Pas-à-pas : l'instruction COURANTE doit s'exécuter même si un point d'arrêt est posé
 // dessus, qu'on y soit arrivé par un arrêt, par un pas précédent ou par une pause.
@@ -1448,6 +1449,11 @@ void Cpu68k::reset() {
     state_->faultValid = false;
     state_->grp0Vector = 0;
     state_->inBusError = false;
+    // VBL et HBL retenues par le masque : /RESET les efface, comme l'instruction RESET
+    // (didExecute). Gardées, une mise sous tension en prenait une dès le démasquage.
+    state_->vblPending = state_->hblPending = false;
+    state_->vblPinFired = state_->hblPinFired = false;
+    state_->hblPinDue = state_->vblPinDue = state_->pinNextDue = -1;
     state_->bus->bootOverlay = true;
     state_->bus->gameCart = false;             // RESB/PORB (netlist 4081P10)
     state_->bus->stePads.resetSelect();        // JOYWE (gstmcu.v:352)
@@ -1656,7 +1662,7 @@ void Cpu68k::addAciaWaitCycles() {
         // [D] Hatari m68000.c:810-822 @ f0736b24 lit l'horloge au début du cycle bus. Ici, ce rappel tombe 2 cycles
         // plus tard, après le SYNC(2) de Moira : sans ce retrait, l'attente sort décalée de 2 cycles face à celle de l'IACK,
         // et la VBL de l'intro de Vroom [cr Elite] entre trop tard sur STE, ce qui fige ce jeu.
-        int toNextE = 10 - static_cast<int>((busOfClock(state_->moira->getClock()) - 2 + 10) % 10);
+        int toNextE = 10 - static_cast<int>((busClockNow() - 2 + 10) % 10);
         if (toNextE == 10) toNextE = 0;                   // déjà aligné sur l'E-Clock
         cycles += toNextE;
     }
@@ -1667,7 +1673,7 @@ void Cpu68k::addAciaWaitCycles() {
 int64_t Cpu68k::cyclesRunInQuantum() const {
     if (!inRun_) return 0;     // hors run : l'horloge sched.now() est déjà à jour
     // En cycles BUS (8 MHz), domaine de l'ordonnanceur — d'où la conversion 16 MHz.
-    return busOfClock(static_cast<int64_t>(state_->moira->getClock())) - quantumStartBus_;
+    return busClockNow() - quantumStartBus_;
 }
 
 void Cpu68k::endTimeslice() {
@@ -1820,7 +1826,7 @@ void Cpu68k::serialize(StateArchive& ar) {
 // Cycles BUS écoulés depuis le début de l'instruction courante (cf. en-tête).
 int64_t Cpu68k::cyclesIntoInstr() const {
     if (instrStartClock_ < 0) return 0;
-    return busClockNow() - busOfClock(instrStartClock_);
+    return busClockNow() - busOfClock(*state_, instrStartClock_);
 }
 
 // Bascule 8/16 MHz du Mega STE — cf. Cpu68k.hpp. Le rebasage de g_cur->cpuBias garde
@@ -1871,6 +1877,7 @@ Cpu68k::Fault Cpu68k::lastFault() const {
 }
 
 void Cpu68k::updateIpl() {
+    activate();
     neostUpdateIpl();
 }
 
@@ -1886,10 +1893,11 @@ namespace {
 // broche au cycle, elle passe sous Hatari. Le logiciel réel l'emporte sur le modèle tant qu'aucun relevé ne dit le contraire.
 int g_pinArmMask = []{ const char* s = std::getenv("NEOST_PIN_ARM");
                        return s ? std::atoi(s) : 3; }();
-bool pinsAtCycle() { return g_cur->cpuMul == 1 && g_cur->bus && g_cur->bus->machine == MachineType::Ste; }
+bool pinsAtCycle(const CpuState& s) { return s.cpuMul == 1 && s.bus && s.bus->machine == MachineType::Ste; }
 }
 
 void Cpu68k::updateIplNow() {
+    activate();
     // Même fenêtre d'échantillonnage que raiseHbl/raiseVbl : un événement MFP dû
     // MOINS de K cycles avant la frontière n'a pas été vu par l'instruction en cours
     // (WinUAE ipl_fetch) → broche pollée, exception après l'instruction SUIVANTE.
@@ -1936,10 +1944,11 @@ bool raiseWindowDefers() {
     return defer;
 } }
 void Cpu68k::raiseVbl() {
+    activate();
     // Broche déjà montée au cycle exact : l'IACK a pu l'acquitter avant ce dispatch, ne pas relever.
     if (state_->vblPinFired) { state_->vblPinFired = false; neostUpdateIpl(false); return; }
     // Saut de STOP : la broche n'a pas monté, ce dispatch la remplace.
-    if (state_->vblPinDue >= 0) { state_->vblPinDue = -1; recomputePinNextDue(); }
+    if (state_->vblPinDue >= 0) { state_->vblPinDue = -1; recomputePinNextDue(*state_); }
     state_->vblPending = true;
     // COMMIT IMMÉDIAT (2026-07-02, mesuré à l'oracle instrumenté [HPIN]/[HEXC] :
     // chez Hatari CE, les événements vidéo sont traités À LA FRONTIÈRE d'instruction
@@ -1949,10 +1958,11 @@ void Cpu68k::raiseVbl() {
     // (neostUpdateIpl sans commit) faisait reconnaître UNE instruction plus tard.
     // Le callback d'événement EST une frontière d'instruction (modèle bloc) → commit sûr.
     neostUpdateIpl(/*commit=*/(g_raiseCommit & 2) != 0 && !raiseWindowDefers()
-                              && (!(g_pinArmMask & 2) || !pinsAtCycle() || !state_->moira->stoppedState()));
+                              && (!(g_pinArmMask & 2) || !pinsAtCycle(*state_) || !state_->moira->stoppedState()));
 }
 
 void Cpu68k::raiseHbl() {
+    activate();
     if (state_->hblPinFired) {
         state_->hblPinFired = false;
         // La broche peut monter dans le dernier SYNC(2) d'un STOP, avant son
@@ -1966,11 +1976,11 @@ void Cpu68k::raiseHbl() {
         neostUpdateIpl((g_raiseCommit & 1) != 0 && state_->moira->stoppedState());
         return;
     }
-    if (state_->hblPinDue >= 0) { state_->hblPinDue = -1; recomputePinNextDue(); }
+    if (state_->hblPinDue >= 0) { state_->hblPinDue = -1; recomputePinNextDue(*state_); }
     state_->hblPending = true;
     // même modèle que raiseVbl + fenêtre d'échantillonnage (cf. g_raiseWindow)
     neostUpdateIpl(/*commit=*/(g_raiseCommit & 1) != 0 && !raiseWindowDefers()
-                              && (!(g_pinArmMask & 1) || !pinsAtCycle() || state_->moira->stoppedState()));
+                              && (!(g_pinArmMask & 1) || !pinsAtCycle(*state_) || state_->moira->stoppedState()));
 }
 
 // Pré-armement des broches IRQ vidéo — cf. .hpp. Appelées par Machine au moment
@@ -1985,8 +1995,8 @@ void Cpu68k::raiseHbl() {
 // prise (l'exception part dans le bloc, l'IACK efface le pending, puis le
 // callback du dispatch re-lève → 2ᵉ HBL, période libre ~427 cyc mesurée au banc
 // poll-entry). Gardé en opt-in pour expériences uniquement.
-void Cpu68k::armHblPinAt(int64_t busCycle) { if ((g_pinArmMask & 1) && pinsAtCycle()) { state_->hblPinDue = busCycle; recomputePinNextDue(); } }
-void Cpu68k::armVblPinAt(int64_t busCycle) { if ((g_pinArmMask & 2) && pinsAtCycle()) { state_->vblPinDue = busCycle; recomputePinNextDue(); } }
+void Cpu68k::armHblPinAt(int64_t busCycle) { if ((g_pinArmMask & 1) && pinsAtCycle(*state_)) { state_->hblPinDue = busCycle; recomputePinNextDue(*state_); } }
+void Cpu68k::armVblPinAt(int64_t busCycle) { if ((g_pinArmMask & 2) && pinsAtCycle(*state_)) { state_->vblPinDue = busCycle; recomputePinNextDue(*state_); } }
 
 uint32_t Cpu68k::pc() const {
     return state_->moira->getPC0();
@@ -2051,6 +2061,7 @@ bool Cpu68k::triggerBusError(uint32_t addr, bool write) {
 }
 
 int Cpu68k::disassemble(char* str, uint32_t addr, size_t capacity) const {
+    activate();   // read16Dasm passe par g_cur
     int length;
     const auto text = state_->moira->disassemble("%i", addr, &length);
     std::snprintf(str, capacity, "%s", text.c_str());
