@@ -1,5 +1,56 @@
 # Changelog — NeoST
 
+## 2026-12-03 — Chasse aux bugs en cinq zones ; Moira `5011f37f` ; format d'état v73
+
+Cinq audits (libretro, CPU et états, stockage, puces, interfaces), 52 constats ; chaque
+correctif a son test ou sa raison de ne pas en avoir. Porte CPU contre le binaire d'avant,
+horloge IKBD et champ v73 mis à part : 433 scénarios sur 434 ; l'écart (suite Q du
+diagnostic Mega STE) vient de TxIP.
+
+- **Moira amont** `57a7035f` → `5011f37f` (PR #58) : un cycle RMC du 68030 est une écriture
+  pour le MMU. Sur Falcon (TOS 4.02 et 4.04), le bit M d'un descripteur de page ($7F8) est
+  désormais posé ; aucun autre octet de RAM ne change aux trames 60 et 390.
+- **Reprises d'état.** Une reprise refusée pendant une instruction garée (blit HOG) laisse la
+  session intacte. La copie de secours se relit sans contrôle ; si elle ne peut pas être
+  rendue, la machine est remise à zéro et le dit. `saveState` refuse, avec le motif, un état
+  que le chargement refuserait. Le corps d'un état ne change plus la taille de RAM, la base
+  ni la version du TOS, le FDC rapide, la présence EtherNEC/NetUSBee.
+- **Format v73** : champ ID d'une piste `.st` réécrite (un READ SECTOR repris au mauvais
+  instant finissait en RNF) ; calque ACSI absolu du cœur libretro.
+- **68030** : l'instruction reprise après un cycle complété par le gestionnaire finit avant
+  l'interruption en attente (patch Moira, `NEOST_VENDOR.md`). **68881** (Mega STE) : FMOVE
+  vers la mémoire laisse les codes condition. **STE** : une bus error au milieu d'un accès
+  mot ne laisse plus la largeur d'accès à 2 (ombre impaire du PSG muette). Un reset efface la
+  VBL et la HBL retenues. Plusieurs machines vivantes lisent leur propre instance.
+- **Stockage.** Compagnon `.wd1772` : les écritures d'un autre dump du même nom ne sont plus
+  perdues, un compagnon illisible est copié en `.wd1772.bak`. Réécritures `.msa` et `.wd1772`
+  (`util/HostFile`) : lien suivi, droits gardés, lecture seule refusée. Une image dont la
+  taille a changé refuse l'état. GEMDOS hôte : états sauvés puis refusés (Fsfirst raté,
+  fichier passé en lecture seule), séparateur final et jokers jugés comme la ROM [C].
+  Zip : total des disquettes borné à 256 Mo.
+- **Puces.** Instruction RESET : coupe un blit ([B] netlist 4051/ST-4082). MFP : un timer qui
+  quitte le délai garde son compteur ([B] MC68901 § 5.1.1, 5.2.1). SCC : TxIP sur le vidage du
+  tampon, TxIE validé ([B] UM0109 p. 49-50) ; état TT refusé quand le canal B tourne sur
+  /RTxC. YM du TT : niveau et filtres du STE ([B] manuel TT § III.9 ; rapport YM/DMA [F]).
+  Horloge de l'IKBD sur le quartz en service (elle avançait de 3 min 50 s par jour). Dates
+  du son DMA bornées à la relecture.
+- **Cœur libretro.** Disques durs : un état porte tout ce qui distingue la copie privée de
+  l'original, et le remet entier. Repli de TOS entre deux ROM de même version sous
+  anticipation et netplay. Touches coincées (rappel clavier, clavier virtuel). Écritures
+  jetées puis gardées : disquettes A et B recopiées entières. Archives : extraction
+  interrompue, `.zip` donné comme disquette, noms en « # » ou « | ». Triches oubliées au
+  déchargement.
+- **Interfaces et réseau.** Modem Hayes : une liste blanche illisible le coupe, au lieu de
+  lever toute limite. MIDI hôte : un appareil occupé se re-tente sans fermer les autres ;
+  statut rappelé en entrée ; le MTC s'arrête avec l'horloge du ST ; la panique ne perd plus de
+  messages. EtherNEC ou NetUSBee refusé : plus de reset. Borne, Retina, Web : entrées tenues
+  et bandeaux. macOS : une configuration neuve ne va plus dans `NeoST.app/Contents`.
+- **Harnais.** Options sans effet du headless refusées ; un binaire ou une ROM libre absents
+  rendent 2 ; `check_frame_grid` exige une trame relevée par trame jouée.
+- Laissé tel quel, documenté : une réécriture en place de même taille passe la garde de date
+  d'un fichier GEMDOS ouvert (`GemdosHd::serialize`).
+- Non vérifié : appareil MIDI réel, RetroArch, session graphique, Windows, Web, Android.
+
 ## 2026-12-03 — Cœur libretro : clavier virtuel, manettes, triches, options, shaders
 
 Branche `libretro-best`, six lots ; banc `tools/run_libretro.py` à 68 cas.
