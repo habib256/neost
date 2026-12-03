@@ -100,6 +100,16 @@ int testHostFrontend() {
             g.observe(0xF8, c - 200, emit);
             eq("mtc: a byte slightly before the frame anchor is not a reset", g.running(), 1);
         }
+        {   // Cadence coupée trois secondes en pleine lecture, puis rallumée.
+            Generator g(hz);
+            int64_t c = play(g);
+            g.setRate(0);
+            for (int i = 0; i < 144; ++i, c += clk) g.observe(0xF8, c, emit);
+            g.setRate(25); qf = 0;
+            for (int i = 0; i < 48; ++i, c += clk) { g.advance(c, emit); g.observe(0xF8, c, emit); }
+            eq("mtc: rate off then on keeps the running transport", g.running(), 1);
+            eq("mtc: rate back on resumes the Quarter Frames", qf >= 95 && qf <= 101, 1);
+        }
     }
 
     // ── MIDI IN : le statut tu est rappelé ──────────────────────────────────

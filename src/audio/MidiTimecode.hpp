@@ -44,6 +44,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #pragma once
+#include <algorithm>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
@@ -169,8 +170,11 @@ public:
     // fin, alors que rien ne sort si le programme ST n'émet pas d'horloge.
     template <typename Emit>
     void advance(int64_t cycle, const Emit& emit) {
+        // Le saut se juge aussi depuis le dernier octet vu : cadence coupée, observe()
+        // suit seul le transport, et la rallumer en pleine lecture part de sa position.
+        const int64_t seen = std::max(advancedCycle_, lastSeenCycle_);
         if (advancedCycle_ >= 0
-            && (cycle < advancedCycle_ - slack() || double(cycle - advancedCycle_) > hz_)) {
+            && (cycle < advancedCycle_ - slack() || double(cycle - seen) > hz_)) {
             reset();
             advancedCycle_ = lastSeenCycle_ = cycle;
         }
