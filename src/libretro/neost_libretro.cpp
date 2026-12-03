@@ -1114,7 +1114,8 @@ void RETRO_CALLCONV onKeyboard(bool down, unsigned keycode, uint32_t, uint16_t) 
         if (!g_s.callbackKeys.press(keycode, sc)) return;
     } else {
         sc = g_s.callbackKeys.release(keycode);
-        if (!sc) return;
+        // Déjà relâchée au ST par une reprise d'état (resyncKeyboard) : rien à relâcher.
+        if (!sc || !g_s.keyHeld[sc]) return;
     }
     g_s.keyHeld[sc] = down;
     g_s.machine->keyEvent(sc, down);
@@ -1139,6 +1140,23 @@ void releaseKeyboard() {
             if (g_s.keyHeld[sc]) g_s.machine->keyEvent(uint8_t(sc), false);
     g_s.keyHeld.fill(false);
     g_s.callbackKeys = {};
+}
+
+// Clavier par rappel, après une reprise d'état : `saved`, les touches que le ST de l'état
+// tient. Celles que l'hôte ne tient plus sont relâchées (leur relâchement ne viendra
+// jamais : touche F2 de la sauvegarde rapide, répétée sans fin par le TOS). Celles qu'il
+// tient encore n'envoient rien : une reprise par trame (anticipation) ne change pas la
+// partie. Une touche que l'hôte tient et que l'état ignore n'est pas tapée (F4 de la
+// reprise rapide).
+void resyncKeyboard(const std::array<bool, 128>& saved) {
+    std::array<bool, 128> host{};
+    for (unsigned k = 1; k < RETROK_LAST; ++k)
+        if (const uint8_t sc = g_s.callbackKeys.held(int(k))) host[sc & 127] = true;
+    for (std::size_t sc = 1; sc < saved.size(); ++sc) {
+        g_s.keyHeld[sc] = saved[sc] && host[sc];
+        if (saved[sc] && !host[sc] && !g_s.padKeys[sc]) g_s.machine->keyEvent(uint8_t(sc), false);
+    }
+    g_s.keyHeld[0] = false;
 }
 
 constexpr uint32_t bit(unsigned id) { return 1u << id; }
@@ -1965,8 +1983,9 @@ bool loadContent(const char* path) {
     g_s.rw = 0;
     g_s.padKeys.fill(false);
     lrinput::resetRuntime();
+    // callbackKeys reste : ce que l'hôte tient ne change pas avec la Machine (redémarrage
+    // automatique défait puis refait sous anticipation).
     g_s.keyHeld.fill(false);
-    g_s.callbackKeys = {};
     neost::lr::oskReset(tos);
     g_s.mouseL = g_s.mouseR = false;
     g_s.mouseFracX = g_s.mouseFracY = 0;
@@ -2066,6 +2085,7 @@ bool checkBootFailed() {
 
 bool loadContentOrDrop(const char* path) {
     g_s.undo = {};
+    g_s.callbackKeys = {};
     g_s.content = path ? path : "";
     g_s.triedTos.clear();
     g_s.tosOverride.clear();
@@ -2453,10 +2473,9 @@ void writeHostBlock(uint8_t* p) {
     p += sizeof(kHostTag);
     for (std::size_t i = 0; i < 128 / 8; ++i) {
         uint8_t b = 0;
-        // Le rappel clavier tient les touches que l'hôte tient MAINTENANT : seules celles
-        // du clavier relu appartiennent à la partie.
-        if (polledKeyboard())
-            for (std::size_t k = 0; k < 8; ++k) b = uint8_t(b | (g_s.keyHeld[i * 8 + k] ? 1u << k : 0u));
+        // Touches que le ST tient : clavier relu (port 3) ou rappel de l'hôte, celles-ci
+        // relâchées à la reprise si l'hôte ne les tient plus (resyncKeyboard).
+        for (std::size_t k = 0; k < 8; ++k) b = uint8_t(b | (g_s.keyHeld[i * 8 + k] ? 1u << k : 0u));
         *p++ = b;
     }
     p[0] = g_s.mouseL;
@@ -2502,6 +2521,7 @@ void readHostBlock(const uint8_t* p) {
     g_s.voidAddr = 0;
     if (!have) {
         if (polledKeyboard()) g_s.keyHeld = keys;
+        else resyncKeyboard(keys);
         return;   // ancien état : rien de tenu, comme au chargement du contenu
     }
     p += sizeof(kHostTag);
@@ -2509,6 +2529,7 @@ void readHostBlock(const uint8_t* p) {
         for (std::size_t k = 0; k < 8; ++k) keys[i * 8 + k] = (p[i] >> k) & 1u;
     p += 128 / 8;
     if (polledKeyboard()) g_s.keyHeld = keys;
+    else resyncKeyboard(keys);
     g_s.mouseL = p[0] != 0;
     g_s.mouseR = p[1] != 0;
     g_s.pointerHeld = p[2] != 0;

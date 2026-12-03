@@ -51,6 +51,9 @@ public:
         return std::find(held_.begin(), held_.end(), sc) == held_.end() ? sc : 0;
     }
 
+    // Scancode que tient cette touche, 0 sinon.
+    uint8_t held(int key) const { return unsigned(key) < KeyCount ? held_[std::size_t(key)] : uint8_t(0); }
+
 private:
     std::array<uint8_t, KeyCount> held_{};
 };

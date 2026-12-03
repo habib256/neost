@@ -2151,6 +2151,52 @@ def case_netplay_join_after_tos_fallback(module, work):
     return "guest takes the host's ROM after its fallback; forged RAM sizes and damaged states refused untouched"
 
 
+def case_state_callback_key(module, work):
+    """Touche tenue par le rappel clavier au moment de la sauvegarde (F2 de la sauvegarde
+    rapide) : relâchée dans l'état repris si l'hôte ne la tient plus ; tenue encore, la
+    reprise n'envoie rien et une reprise par trame joue comme sans reprise ; un redémarrage
+    de la Machine pendant la tenue ne perd pas le relâchement."""
+    c = osk_core(module, work)
+    c.key("a", True)
+    c.run(3)
+    blob = c.save_state()
+    c.key("a", False)
+    c.run(100)
+    assert osk_typed(c) == b"a"
+    assert c.load_state(blob)
+    c.run(200)
+    got = osk_typed(c)
+    assert 1 <= len(got) <= 2, f"key stuck after the state was loaded: {got!r}"
+    c.tap("b")
+    c.run(20)
+    assert osk_typed(c) == got + b"b", osk_typed(c)
+
+    start = c.save_state()
+    script = [("c", True)] + [None] * 60 + [("c", False)] + [None] * 10 + [("LSHIFT", True), ("d", True)] + [None] * 4 \
+        + [("d", False), ("LSHIFT", False)] + [None] * 30
+    out = []
+    for ahead in (False, True):
+        assert c.load_state(start)
+        for ev in script:
+            if ev:
+                c.key(*ev)
+            c.av_enable = 0 if ahead else 3
+            c.run(1)
+            if ahead:
+                s = c.save_state()
+                for k in range(2):
+                    c.av_enable = 3 if k else 0
+                    c.run(1)
+                assert c.load_state(s)
+        c.av_enable = 3
+        c.run(1)
+        s = c.save_state()
+        out.append((osk_typed(c), osk_parts(s)[0]))
+    assert out[0][0] == out[1][0], (out[0][0], out[1][0])
+    assert out[0][1] == out[1][1], f"run-ahead state differs: {state_diff(out[0][1], out[1][1])}"
+    return f"typed {out[0][0]!r} with and without run-ahead; nothing stuck after a load"
+
+
 CASES = {n[5:]: f for n, f in sorted(globals().items()) if n.startswith("case_")}
 
 
