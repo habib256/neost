@@ -17,6 +17,8 @@
 - **DMAC SCSI.** La lecture de `$FF8715` efface b et z et relâche GPIP5 ; erreur de bus et fin
   de compte coupent le DMA ([B] manuel § II.6.1 et § V p. 25). `run_tt_scsi.py` fait échouer
   un READ(6) sur `$C00000`, puis le reprend.
+- **Ring Indicator du TT.** GPIP3 du second MFP porte RI du port Modem 2, actif bas ([B] manuel
+  p. 30, schéma f. 6) ; la note « bit 6 » du § III.3 est une coquille.
 
 ## 2026-12-03 — Chasse aux bugs en cinq zones ; Moira `5011f37f` ; format d'état v73
 

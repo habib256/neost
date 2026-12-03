@@ -438,6 +438,12 @@ d’arbitrage et la deuxième voie de tampon du DCU restent à mesurer.
 [Schéma Atari TT030/32](https://www.atariworld.org/files/docs/Atari_TT030_Schematic.pdf) ·
 [Manuel d’entretien Atari](https://www.atari-computermuseum.de/archiv/tech/sm_tt.pdf)
 
+La ligne Ring Indicator du port Modem 2 entre sur GPIP3 du second MFP, active
+basse (`Machine::setTtRingIndicator`). [B] Manuel, p. 30 du PDF (« GPIP3 Ring
+Indicator (SCC B) ») ; schéma C301762-001 feuille 6, XBRIRQ sur IO3 de U607.
+La note du § III.3 (p. 14, « bit 6 of the MFP-2 ») contredit la table et le
+schéma, où IO6 porte XRTCIRQ. Aucun appareil hôte ne la pilote encore.
+
 ## Trames SDLC sur le port LAN
 
 Le canal A du SCC assemble et reçoit les trames SDLC par une interface de

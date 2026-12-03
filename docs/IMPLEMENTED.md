@@ -644,6 +644,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
 - **Son DMA du TT** (2026-12-04). Cadencé par le quartz maître : 50 337 Hz et ses divisions par 2, 4 et 8. [Preuves](TT_BRINGUP.md#son-dma-et-cache-des-es)
 - **CIIN du 68030 sur TT** (2026-12-04). E/S, cartouche et VME jamais servis par le cache de données. [Preuves](TT_BRINGUP.md#son-dma-et-cache-des-es)
 - **DMAC SCSI du TT** (2026-12-04). b et z effacés à la lecture, DMA coupé sur erreur de bus et en fin de compte. [Banc](TT_BRINGUP.md#registre-de-contrôle-du-dmac-et-cibles-multiples)
+- **Ring Indicator du TT** (2026-12-04). GPIP3 du second MFP, actif bas, par `Machine::setTtRingIndicator`. [Source](TT_BRINGUP.md#ports-série-serial-1-serial-2-et-modem-2)
 
 ## Interruptions (MFP 68901)
 

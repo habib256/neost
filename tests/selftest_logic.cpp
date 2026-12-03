@@ -235,6 +235,7 @@ int testTtAudioLevel(); // niveau du YM quand le mélange passe par le LMC1992
 int testTtDmaSoundClock(); // son DMA du TT cadencé par le quartz maître
 int testTtCiin(); // CIIN du 68030 : E/S jamais servies par le cache
 int testTtScsiDmac(); // DMAC SCSI : b et z effacés à la lecture, DMA coupé
+int testTtRingIndicator(); // RI du port Modem 2 sur GPIP3 du MFP2
 int testBlitterResetInstruction(); // RESET du 68000 coupe un blit en cours
 int testIkbdClockRate(); // horloge IKBD en temps réel
 int testMfpModeChange(); // compteur vivant gardé hors du mode délai
@@ -5941,6 +5942,7 @@ int main() {
     if (const int failures = testTtDmaSoundClock()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtCiin()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtScsiDmac()) g_fail += failures; else ++g_ok;
+    if (const int failures = testTtRingIndicator()) g_fail += failures; else ++g_ok;
     if (const int failures = testBlitterResetInstruction()) g_fail += failures; else ++g_ok;
     if (const int failures = testIkbdClockRate()) g_fail += failures; else ++g_ok;
     if (const int failures = testMfpModeChange()) g_fail += failures; else ++g_ok;

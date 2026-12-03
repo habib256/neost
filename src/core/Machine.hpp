@@ -131,6 +131,13 @@ public:
         psg.setPortALineSink(s);
         if (s) s(psg.portALines());
     }
+    // Ring Indicator du port Modem 2 (canal B du SCC) du TT, vu par GPIP3 du MFP2.
+    // [B] Atari, TT030 Hardware Reference Manual, juin 1990, § V p. 30 du PDF : « GPIP3 Ring
+    //     Indicator (SCC B) ». [B] Schéma TT030/32 C301762-001 rév. G, feuille 6 : XBRIRQ entre
+    //     sur IO3 de U607 (feuille 9 : récepteur 1489, inverseur) ; la sonnerie tire la ligne à 0.
+    //     La note du § III.4 (p. 14 du PDF, « bit 6 of the MFP-2 ») contredit la table et le
+    //     schéma : IO6 porte XRTCIRQ. Sans effet hors TT.
+    void setTtRingIndicator(bool ringing);
     // Imprimante Centronics : capture les octets du port parallèle (PSG port B, émis sur
     // FRONT de strobe) dans un fichier hôte (ajout binaire). Chemin vide = désactive.
     // Active aussi le handshake BUSY (GPIP0) à la Hatari (cf. ctor). Un refus

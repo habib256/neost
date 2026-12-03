@@ -1933,6 +1933,11 @@ bool Machine::closePrinterFile() {
     return written && closed;
 }
 
+void Machine::setTtRingIndicator(bool ringing) {
+    if (bus.machine != MachineType::Tt) return;
+    if (mfpTt.setTtGpipLine(3, !ringing)) cpu.updateIpl();
+}
+
 bool Machine::setPrinterFile(const std::string& path) {
     if (path.empty()) return closePrinterFile();
     std::FILE* next = std::fopen(path.c_str(), "ab");
