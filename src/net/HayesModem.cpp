@@ -89,7 +89,9 @@ void HayesModem::resetProfile() {                // ATZ / AT&F : profil d'usine
 }
 
 bool HayesModem::setAllowedDomains(const std::string& text) {
-    return nat::parseAllowedDomains(text, allowed_);
+    barred_ = !nat::parseAllowedDomains(text, allowed_);
+    if (barred_) hangup(true);
+    return !barred_;
 }
 
 void HayesModem::dial(const std::string& target) {
@@ -114,9 +116,10 @@ void HayesModem::dial(const std::string& target) {
     // liste ne part pas au résolveur de l'hôte. Le journal le dit toujours, pas
     // seulement sous NEOST_NET_TRACE ; l'ST lit un NO CARRIER ordinaire, que tous
     // les terminaux et scripts de numérotation connaissent.
-    if (!allowed_.empty() && !nat::domainAllowed(allowed_, host)) {
-        std::fprintf(stderr, "[WARN] Net: modem dial to %s refused — not in the domain "
-                             "allowlist (net_allow_domains)\n", host.c_str());
+    if (barred_ || (!allowed_.empty() && !nat::domainAllowed(allowed_, host))) {
+        std::fprintf(stderr, "[WARN] Net: modem dial to %s refused — %s "
+                             "allowlist (net_allow_domains)\n", host.c_str(),
+                     barred_ ? "invalid domain" : "not in the domain");
         sendStr("NO CARRIER");
         return;
     }

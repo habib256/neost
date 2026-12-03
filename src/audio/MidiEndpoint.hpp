@@ -91,6 +91,31 @@ inline bool needsReconnect(const std::vector<Wanted>& want, const std::vector<En
     return n != open.size();
 }
 
+// Reconnexion SANS rien couper. Pour chaque ligne voulue appariée (`pick`, rendu par
+// matchEndpoints), l'index dans `open` du point déjà ouvert qu'elle garde, ou -1 : il
+// faut l'ouvrir. Un point de `open` que personne ne garde est à fermer. Jusqu'au
+// 2026-12-03 toute reconnexion fermait TOUT, avec panique (All Notes Off) : un port
+// Windows tenu par un autre logiciel (MMSYSERR_ALLOCATED), énuméré mais impossible à
+// ouvrir, coupait donc les notes des autres appareils à chaque seconde.
+// Deux homonymes sans identifiant : chacun garde d'abord la connexion de sa ligne.
+inline std::vector<int> keepOpen(const std::vector<int>& pick, const std::vector<Endpoint>& have,
+                                 const std::vector<OpenEndpoint>& open) {
+    std::vector<int> out(pick.size(), -1);
+    std::vector<bool> taken(open.size(), false);
+    for (const bool sameLine : {true, false})
+        for (std::size_t w = 0; w < pick.size(); ++w) {
+            if (pick[w] < 0 || out[w] >= 0) continue;
+            const Endpoint& ep = have[std::size_t(pick[w])];
+            for (std::size_t o = 0; o < open.size(); ++o) {
+                if (taken[o] || open[o].name != ep.name || open[o].uid != ep.uid) continue;
+                if (sameLine && open[o].configIndex != w) continue;
+                out[w] = int(o); taken[o] = true;
+                break;
+            }
+        }
+    return out;
+}
+
 // Chaque identifiant appartient à la ligne effectivement ouverte, même si un
 // homonyme placé plus haut dans la configuration a échoué à l’ouverture.
 inline bool learnUids(std::vector<Wanted>& want, const std::vector<OpenEndpoint>& open) {

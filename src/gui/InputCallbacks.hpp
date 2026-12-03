@@ -39,6 +39,10 @@ bool hostWindowFocused(GLFWwindow* w);
 void hostSetCursorMode(GLFWwindow* w, bool captured);
 
 void onScreenKey(Machine& machine, uint8_t scancode, bool down);
+// Retient les touches pendant qu'un instantané est en attente de reprise, puis les
+// rend à la machine (bascule bureau ⇄ borne, cf. stkeys::KeyGate).
+void holdKeys();
+void releaseHeldKeys();
 void onGlfwError(int code, const char* desc);
 void onKey(GLFWwindow*, int key, int scancode, int action, int mods);
 void onMouseButton(GLFWwindow* w, int button, int action, int mods);

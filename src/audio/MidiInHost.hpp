@@ -93,7 +93,7 @@ public:
     // Appareils branchés MAINTENANT (à rappeler pour voir un branchement à chaud).
     static std::vector<neost::midi::Endpoint> sources();
 
-    // Ouvre EXACTEMENT cet ensemble (par NOM : les index se renumérotent au
+    // Ouvre EXACTEMENT cet ensemble, SANS couper ce qui en est déjà ouvert (par NOM : les index se renumérotent au
     // débranchement). Un appareil absent est ignoré SANS BRUIT — l'appelant garde
     // son nom en config et rappelle setDevices, ce qui rend le rebranchement à
     // chaud transparent. Rend le nombre d'appareils réellement ouverts.
@@ -139,6 +139,7 @@ private:
         // MM_MIM_DATA ne porte que les messages courts ; sans ces tampons armés, un
         // dump de patch entrant serait purement et simplement perdu.
         void* hdrs = nullptr;
+        bool closing = false;              // winmm : tampons rendus, ne plus ré-armer
     };
 
     void feed(Device& d, const uint8_t* data, std::size_t n);   // octets → décodeur
@@ -147,6 +148,12 @@ private:
     Device* deviceForTest(int slot, int forceChannel,
                           const std::vector<neost::midi::KeyZone>& zones);
     void closeBackend();                                        // ferme client/port/thread
+    void closeDevice(std::size_t index);                        // ferme UN appareil
+    void sortDevices();                                         // ordre des lignes de config
+#ifdef _WIN32
+    void closeWinmm_(Device& d);
+#endif
+    std::vector<std::string> failed_;      // « nom\nuid » des ouvertures refusées, déjà dites
 
 #ifdef __APPLE__
     // Callback CoreMIDI (thread temps réel du MIDIServer). Membre statique : c'est
@@ -163,13 +170,19 @@ private:
     // et close() le prend avant de libérer : un callback commencé se termine
     // AVANT la libération, un callback tardif échoue au test et repart. Ordre des
     // verrous : devMtx_ PUIS mtx_ (feed → emitMessage), jamais l'inverse.
-    // (Sous ALSA la discipline est ailleurs : le thread lecteur est JOINT avant
-    // toute mutation de devices_.)
+    // (Sous ALSA, le thread lecteur le prend pour chaque événement : setDevices ajoute
+    // et retire des appareils sans l'arrêter.)
     mutable std::mutex devMtx_;
     // Compte atomique du tampon : l'ACIA interroge tryPop() 3125 fois par seconde et
     // repart presque toujours les mains vides. Lui éviter le verrou pour ça.
     std::atomic<std::size_t> pending_{0};
     uint8_t lastStatus_ = 0;               // running status DU FLUX FUSIONNÉ
+    // Le statut tu est RAPPELÉ (cf. enqueue) : au bout de kStatusRefresh messages, et
+    // après kStatusIdleMs de silence.
+    static constexpr int     kStatusRefresh = 16;
+    static constexpr int64_t kStatusIdleMs  = 300;
+    int     omitted_ = 0;                  // messages sortis sans leur statut
+    int64_t lastEnqueueMs_ = 0;
     // Pointeurs STABLES : le refCon d'une connexion CoreMIDI pointe dessus, un
     // vector<Device> qui réalloue les rendrait pendants.
     std::vector<std::unique_ptr<Device>> devices_;

@@ -44,6 +44,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #pragma once
+#include <algorithm>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
@@ -137,6 +138,7 @@ public:
     // Un octet émis par le ST, au cycle `cycle` (croissant). Peut émettre un Full Frame.
     template <typename Emit>
     void observe(uint8_t b, int64_t cycle, const Emit& emit) {
+        if (cycle < lastSeenCycle_ - slack()) reset();   // l'horloge a reculé (cf. advance)
         lastSeenCycle_ = cycle;
         if (b >= 0xF8) { realtime(b, cycle, emit); return; }
         // Song Position Pointer : F2 lsb msb. Tout autre statut l'interrompt ; les
@@ -154,13 +156,34 @@ public:
         }
     }
 
-    // Émet les Quarter Frames dus jusqu'à `cycle` inclus.
+    // Émet les Quarter Frames dus jusqu'à `cycle` inclus. Appelé à chaque trame.
+    //
+    // DISCONTINUITÉ : l'horloge émulée recule (reset de la machine, retour arrière, état
+    // d'avant) ou saute de plus d'une seconde d'un appel au suivant (état d'après, sorties
+    // fermées entre-temps). Le transport d'avant ne dit plus rien de celui d'après : le
+    // générateur s'arrête jusqu'au prochain Start ou Continue. Sans cela le MTC repartait
+    // seul après un reset, et un état repris trente minutes plus loin vidait d'un coup
+    // 180 000 Quarter Frames (mesuré, 2026-12-03).
+    //
+    // SILENCE : les Quarter Frames ne courent pas plus de freewheel() au-delà de la
+    // dernière horloge reçue. Un programme planté sans Stop laissait tourner le MTC sans
+    // fin, alors que rien ne sort si le programme ST n'émet pas d'horloge.
     template <typename Emit>
     void advance(int64_t cycle, const Emit& emit) {
+        // Le saut se juge aussi depuis le dernier octet vu : cadence coupée, observe()
+        // suit seul le transport, et la rallumer en pleine lecture part de sa position.
+        const int64_t seen = std::max(advancedCycle_, lastSeenCycle_);
+        if (advancedCycle_ >= 0
+            && (cycle < advancedCycle_ - slack() || double(cycle - seen) > hz_)) {
+            reset();
+            advancedCycle_ = lastSeenCycle_ = cycle;
+        }
+        if (cycle > advancedCycle_) advancedCycle_ = cycle;
         if (!running_ || rate_ == 0) return;
+        const int64_t limit = lastClockCycle_ + freewheel();
         for (int guard = 0; guard < 4096; ++guard) {
             const int64_t due = qfCycle(qfIndex_);
-            if (due > cycle) break;
+            if (due > cycle || due > limit) break;
             const int piece = int(qfIndex_ & 7);
             const Timecode tc = fromFrames(qfBaseFrame_ + 2 * (qfIndex_ >> 3), rate_);
             const uint8_t msg[2] = {0xF1, quarterFrameData(tc, rate_, piece)};
@@ -172,6 +195,7 @@ public:
     void reset() {
         running_ = armed_ = false; clocks_ = -1; nextClock_ = 0; hist_.clear();
         songAtStop_ = 0.0; lastClockCycle_ = -1; clockPeriod_ = 0; sppNeed_ = 0;
+        lastSeenCycle_ = 0;
     }
 
 private:
@@ -198,8 +222,15 @@ private:
             running_ = armed_ = false;
             break;
         case 0xF8:                                          // Timing Clock
-            if (lastClockCycle_ >= 0 && cycle > lastClockCycle_)
+            if (running_ && cycle - lastClockCycle_ > freewheel()) {
+                // L'horloge reprend après un silence sans Stop : la chanson s'est arrêtée
+                // avec elle. Même reprise qu'après Stop puis Continue, à cette horloge.
+                nextClock_ = clocks_ + 1;
+                locate(songAt(lastClockCycle_) + clockSeconds(), cycle, emit);
+                armed_ = true; running_ = false;
+            } else if (lastClockCycle_ >= 0 && cycle > lastClockCycle_) {
                 clockPeriod_ = cycle - lastClockCycle_;
+            }
             lastClockCycle_ = cycle;
             if (armed_) {
                 // Le départ est À CETTE HORLOGE (cf. l'en-tête).
@@ -229,6 +260,17 @@ private:
     double clockSeconds() const {
         // 120 BPM faute de mesure : 48 horloges par seconde.
         return clockPeriod_ > 0 ? double(clockPeriod_) / hz_ : 1.0 / 48.0;
+    }
+
+    // Recul toléré : un octet daté un peu avant l'ancre de la trame n'est pas un reset.
+    int64_t slack() const { return int64_t(hz_ / 50.0); }
+
+    // Durée de course libre après une horloge, en cycles : huit périodes d'horloge, une
+    // demi-seconde au moins. [F] Choisie : assez pour la gigue d'un séquenceur qui charge,
+    // assez courte pour qu'un transport muet s'arrête. Tranché par : un convertisseur réel.
+    int64_t freewheel() const {
+        const int64_t half = int64_t(hz_ / 2.0);
+        return clockPeriod_ * 8 > half ? clockPeriod_ * 8 : half;
     }
 
     // Temps de la chanson à l'horloge n : la double-croche connue la plus proche en
@@ -282,6 +324,7 @@ private:
     double songAtStop_ = 0.0;
     std::vector<double> hist_;     // temps de chaque double-croche jouée (NaN = inconnue)
     int64_t lastClockCycle_ = -1, clockPeriod_ = 0, lastSeenCycle_ = 0;
+    int64_t advancedCycle_ = -1;   // dernier appel d'advance (discontinuité)
     int64_t qfIndex_ = 0, qfBaseFrame_ = 0;
     int sppNeed_ = 0;
     uint8_t sppLo_ = 0;

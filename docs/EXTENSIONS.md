@@ -107,7 +107,9 @@ Network. Elle vaut pour les deux backends sortants : le NAT et le modem Hayes.
 `L` liste des domaines ou des adresses IPv4, séparés par virgules, points-virgules ou
 blancs (64 au plus) ; `example.org` couvre `example.org` et `www.example.org`, pas
 `badexample.org` ; `*.example.org` s'écrit aussi. Une liste invalide fait échouer
-l'ouverture du NAT (et `neost-headless` sort en erreur), sans liste partielle.
+l'ouverture du NAT, laisse le modem coupé (tout appel en cours est raccroché) et fait
+sortir `neost-headless` en erreur, sans liste partielle. Le GUI ne l'écrit pas dans
+`neost.cfg` : la dernière liste valide y reste.
 
 - **NAT** : le DNS virtuel répond `REFUSED` (RCODE 5, [B] RFC 1035 § 4.1.1) à tout nom
   hors liste, en A comme en natif, sans interroger l'hôte. Le trafic TCP/UDP que l'invité
@@ -308,7 +310,8 @@ Deux différences de Windows méritent d'être connues avant de câbler un studi
   *Port virtuel sous Windows* ci-dessous).
 - **Un port MIDI est exclusif.** Là où ALSA et CoreMIDI multiplexent, un DAW ouvert sur
   le clavier empêche NeoST de l'ouvrir : `MMSYSERR_ALLOCATED`, journalisé en clair
-  (`device busy - another application holds it`).
+  (`device busy - another application holds it`), une fois. NeoST le re-tente à 1 Hz sans
+  toucher aux appareils déjà ouverts.
 
 L'**identifiant unique**, lui, existe : `DRV_QUERYDEVICEINTERFACE`
 rend le chemin d'interface du périphérique
@@ -360,7 +363,9 @@ appareils y sont réunis. Un tel boîtier ne mélange pas des octets, il entrela
 instant, et entrelacés octet par octet ils donneraient `90 90 3C 40 40 40`, du charabia.
 D'où un décodeur par source (`MidiMessageParser`, partagé avec la sortie). Le statut
 n'est ré-émis dans le flux fusionné que s'il a **changé** : une source seule garde son
-running status, deux sources qui alternent le voient correctement réinséré.
+running status, deux sources qui alternent le voient correctement réinséré. Il est
+pourtant rappelé tous les seize messages et après 300 ms de silence : le programme ST
+lancé (ou remis à zéro) après coup, ou qui a perdu l'octet, retrouve le fil.
 
 **Canalisation — sans elle, pas d'enregistrement multipiste.** Deux claviers émettent
 tous deux sur le canal 1 par défaut : un séquenceur ne peut alors pas les séparer et
@@ -420,7 +425,9 @@ Quatre choix de conception, chacun payé par un piège réel :
   configuration. (C'est la leçon du `midi_out_port` retombé à 0 sans un mot.)
 - **Panique avant de couper.** Un synthé ne relâche JAMAIS une note tout seul : fermer
   la destination en plein accord la laisserait tenue indéfiniment dans l'appareil.
-  `closeDestination()` envoie donc CC 120/121/123 sur les 16 canaux **avant** de fermer.
+  `closeDest_()` envoie donc CC 120/121/123 sur les 16 canaux **avant** de fermer, et au
+  seul appareil fermé : reconnecter un appareil ne coupe pas les autres (`keepOpen`,
+  `src/audio/MidiEndpoint.hpp`).
 - **C'est l'ACIA qui tire, à 31 250 bauds.** CoreMIDI livre ses paquets sur son propre
   thread quand ça lui chante ; `MidiInHost` accumule, et l'ACIA vient prendre un octet
   toutes les 2 560 cycles (`Scheduler::MIDI_RX`, le pendant de `MIDI_TX` et le même
@@ -517,6 +524,10 @@ dans la livraison horodatée vers **toutes** les sorties hôtes (port virtuel co
   en arrière), au-delà par le dernier tempo mesuré (approché si le tempo change).
 - **Choix** : origine 00:00:00:00, pas de décalage ; rien n'entre dans la machine, rien
   ne sort si le programme ST n'émet pas d'horloge.
+- **Arrêts** : l'horloge qui se tait sans Stop arrête le MTC au bout d'une demi-seconde
+  (huit périodes d'horloge à tempo lent) ; si elle reprend, la position repart d'où elle
+  s'était tue, avec un Full Frame. Un reset, un état repris ou un retour arrière arrêtent
+  le MTC jusqu'au prochain Start ou Continue.
 
 Réglage : page MIDI, *MIDI Time Code out* (`midi_mtc=0|24|25|29|30`, 29 = 29,97 DF ;
 coupé par défaut). Code : `src/audio/MidiTimecode.hpp` (pur), injection dans

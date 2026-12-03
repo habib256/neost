@@ -125,7 +125,9 @@ def main() -> int:
     if not RTL.exists() or not (FX / "fx68k.sv").exists():
         return skip("extern/fx68k ou extern/mistery absents (tools/setup_silicon_refs.sh)")
     if not BARE.exists():
-        return skip("build/neost-blitter-bare absent (cmake --build build --target neost-blitter-bare)")
+        print("ERREUR — banc stBlitter : build/neost-blitter-bare absent "
+              "(cmake --build build --target neost-blitter-bare)", file=sys.stderr)
+        return 2
     if a.rebuild or not RTLBIN.exists() or any(p.stat().st_mtime > RTLBIN.stat().st_mtime for p in (TOP, DRIVER, RTL)):
         build_rtl()
     OUT.mkdir(parents=True, exist_ok=True)

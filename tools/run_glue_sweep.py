@@ -200,8 +200,8 @@ def main() -> int:
         print("SKIP — balayage GLUE : Vste_tb absent (tools/run_gstmcu_bench.py le bâtit)")
         return 77
     if not BARE.exists():
-        print("SKIP — balayage GLUE : build/neost-glue-bare absent")
-        return 77
+        print("ERREUR — balayage GLUE : build/neost-glue-bare absent (cmake --build build)", file=sys.stderr)
+        return 2
     if a.kinds is not None:
         # Une forme inconnue viderait le balayage sans un mot.
         unknown = [k for k in a.kinds.split(",") if k not in {k for k, _w, _st in PLAN}]

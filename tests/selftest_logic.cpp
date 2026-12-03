@@ -76,6 +76,7 @@ using hostpath::Style;
 
 static int g_ok = 0, g_fail = 0;
 
+int testHostFrontend(); // MTC, MIDI IN, menu de la borne, touches, config hors paquet
 bool testSccBrg(); // banc SCC + ordonnanceur dans selftest_scc.cpp
 bool testSccSerial(); // cadence des caractères SCC, registres TDR/TSR et réception
 int testMfpTx(); // pipeline USART MFP
@@ -3013,13 +3014,14 @@ static void testMidiInJitter() {
         Rig r;
         // De VRAIS messages : les octets passent par un décodeur, qui jette à raison
         // les données orphelines. 66 note-on = 198 octets ; le running status du flux
-        // fusionné les compacte à 2 octets après le premier, d'où 134 octets attendus.
+        // fusionné les compacte à 2 octets après le premier, et rappelle le statut une
+        // fois toutes les seize notes tues, d'où 136 octets attendus.
         std::vector<uint8_t> flot;
         for (int i = 0; i < 66; ++i) {
             flot.push_back(0x90); flot.push_back(uint8_t(1 + i)); flot.push_back(0x40);
         }
         r.in.pushForTest(0, flot.data(), flot.size());
-        const std::size_t attendu = 3 + 65 * 2;   // 1er message entier, puis running status
+        const std::size_t attendu = 66 * 2 + 4;   // statut aux notes 1, 18, 35 et 52
         std::size_t lus = 0;
         const int64_t budget = 150 * kByte;               // le flux + marge
         while (r.sched.now() < budget) {
@@ -5900,6 +5902,7 @@ int main() {
     if (const int failures = testIkbdMonitorMachine()) g_fail += failures; else ++g_ok;
     if (const int failures = testDmaSoundMono()) g_fail += failures; else ++g_ok;
     if (const int failures = testShifterStateGeometry()) g_fail += failures; else ++g_ok;
+    if (const int failures = testHostFrontend()) g_fail += failures; else ++g_ok;
     if (const int failures = testIkbdAutoSend()) g_fail += failures; else ++g_ok;
     testPacing();
     testNavRepeat();

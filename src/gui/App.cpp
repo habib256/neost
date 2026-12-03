@@ -302,7 +302,11 @@ void saveConfig(App& A, const std::string& exeDir, Config& c, Machine* machine, 
     }
     // Surcharges d'environnement (NEOST_GEMDOS_DIR, NEOST_ACSI_IMG) : jamais écrites.
     // (La borne repart de cfgPristine, lu AVANT qu'elles ne s'appliquent.)
-    const Config envOut = persistableConfig(*src, A.envOverrides);
+    Config envOut = persistableConfig(*src, A.envOverrides);
+    // Liste blanche illisible : jamais écrite, la dernière acceptée (ou celle que le
+    // fichier portait déjà) reste. NAT et modem sont coupés tant qu'elle n'est pas
+    // corrigée ; la réécrire VIDE aurait levé toute limite au lancement suivant.
+    envOut.netAllowDomains = A.persistedDomains(envOut.netAllowDomains);
     const Config& w = envOut;
     std::string err;
     if (!writeConfigAtomic(cfgPath(exeDir), w, /*full=*/true, /*cwdFallback=*/true, err))
@@ -341,6 +345,11 @@ std::string App::resolvePath(const std::string& given) {
     return given;
 }
 
+std::string App::persistedDomains(const std::string& list) {
+    if (NatBackend::validDomains(list)) netDomainsSaved = list;
+    return netDomainsSaved;
+}
+
 // UltraSatan (ultrasatan=/sd2= dans neost.cfg) : interface SD sur les IDs 0-1 —
 // slot 1 = l'image acsi= (ID 0), slot 2 = sd2= (ID 1).
 void App::usatanApply() {
@@ -369,13 +378,20 @@ void App::modemApply(bool on) {
     App& A = *this;
     Machine& machine = *A.machine;
     auto& hayesModem = A.hayesModem;
+    // Liste blanche illisible : le modem reste COUPÉ, comme le NAT. Jusqu'au 2026-12-03
+    // il était branché quand même, sans aucune limite.
+    const bool listOk = NatBackend::validDomains(A.cfg.netAllowDomains);
+    if (on && !listOk) {
+        A.stateMsg = "Invalid domain allowlist: the modem stays off (Network page)";
+        A.stateMsgFrames = 300;
+        std::fprintf(stderr, "[modem] off: invalid net_allow_domains '%s'\n", A.cfg.netAllowDomains.c_str());
+        A.cfg.modem = on = false;
+    }
+    if (on && hayesModem) hayesModem->setAllowedDomains(A.cfg.netAllowDomains);   // profil : sa liste
     if (on && !hayesModem) {
         hayesModem = std::make_unique<HayesModem>(machine.mfp);
         HayesModem* m = hayesModem.get();
-        if (!m->setAllowedDomains(A.cfg.netAllowDomains)) {
-            A.stateMsg = "Modem: invalid domain allowlist";
-            A.stateMsgFrames = 150;
-        }
+        m->setAllowedDomains(A.cfg.netAllowDomains);
         machine.mfp.setSerialSink([m](uint8_t b) { m->onTx(b); });
         machine.setRs232LineSink([m](uint8_t a) { m->onPortA(a); });   // DTR, reset
     } else if (!on && hayesModem) {
@@ -406,8 +422,11 @@ void App::natApply(bool on) {
             cfg.slirp = false;
         } else if (!natNet.open(NatBackend::Options{cfg.natRestricted, cfg.natAllowLoopback,
                                                    cfg.natForwards, cfg.netAllowDomains})) {
-            A.stateMsg = "NAT: " + natNet.lastError();
-            A.stateMsgFrames = 150;
+            // Même cause, un seul message : il dit aussi que le modem reste coupé.
+            const bool list = !NatBackend::validDomains(cfg.netAllowDomains);
+            A.stateMsg = list ? "Invalid domain allowlist: NAT and modem stay off (Network page)"
+                              : "NAT: " + natNet.lastError();
+            A.stateMsgFrames = list ? 300 : 150;
             cfg.slirp = false;
         }
     } else if (!on) {
@@ -916,6 +935,9 @@ void App::switchKioskMode(bool on) {
         }
         return;
     }
+    // Touches reçues pendant le changement de fenêtre : rejouées APRÈS la reprise de
+    // l'instantané, qui les effacerait (cf. stkeys::KeyGate).
+    holdKeys();
 
     if (on) {
         // GUI → KIOSK. La config est GELÉE en kiosk : on persiste d'abord l'état
@@ -1006,6 +1028,7 @@ void App::switchKioskMode(bool on) {
     if (!snap.empty() && !machine.loadState(snap.data(), snap.size()))
         std::fprintf(stderr, "[kiosk] WARNING state restore failed — "
                              "the machine carries on as is\n");
+    releaseHeldKeys();
     // Recale l'horloge et le delta souris : la bascule a pris du temps réel et
     // déplacé le curseur (changement de mode). Sans ça : rafale de rattrapage
     // de trames + saut de souris d'un demi-écran à la reprise.

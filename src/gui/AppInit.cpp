@@ -359,6 +359,7 @@ int appInit(App& A, int argc, char** argv) {
     // Préférences mémorisées (dernier ROM + type de moniteur).
     A.cfg = loadConfig(exeDir);
     Config& cfg = A.cfg;
+    A.netDomainsSaved = cfg.netAllowDomains;
     A.cfgPristine = cfg;      // référence figée pour le mode borne (cf. saveConfig)
     A.showHex = cfg.showHex; A.showCpu = cfg.showCpu; A.showBitmap = cfg.showBitmap;
     A.showHeat = cfg.showHeat; A.heatOpts = cfg.heatOpts;

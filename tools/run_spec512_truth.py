@@ -192,8 +192,8 @@ def main() -> int:
     if len(skipped) == len(RUNS):
         return finish_results({}, skipped, a.write_refs)
     if not HEADLESS.exists():
-        print("SKIP — images Spectrum 512 : neost-headless absent")
-        return EXIT_SKIPPED
+        print("ERREUR — images Spectrum 512 : neost-headless absent (cmake --build build)", file=sys.stderr)
+        return 2
     fat = Fat(DISK.read_bytes())
     pictures = {}
     for path, c, z in fat.walk():

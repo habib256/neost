@@ -9,7 +9,7 @@
 #  fer, mais NeoST n'a pas de relevé de ce disque sur machine réelle.
 #
 #  COMMENT. Lance disks/wsdetect.st (CC0) sous EmuTOS, lit D4 dans la trace à la première comparaison du
-#  programme (cmp.w #54,d4), et arrête le run là. Sans ROM : SKIP (77).
+#  programme (cmp.w #54,d4), et arrête le run là. Sans binaire ni ROM EmuTOS : code 2.
 #
 #  Usage : run_wsdetect.py
 #
@@ -56,8 +56,8 @@ def measure(case) -> tuple[str, int, int | None]:
 
 def main() -> int:
     if not HEADLESS.exists() or not (ROOT / ST_ROM).exists() or not (ROOT / STE_ROM).exists():
-        print("SKIP — wsdetect : neost-headless ou ROM EmuTOS absents")
-        return 77
+        print("ERREUR — wsdetect : neost-headless ou ROM EmuTOS absents", file=sys.stderr)
+        return 2
     with ThreadPoolExecutor(4) as ex:
         rows = list(ex.map(measure, CASES))
     bad = 0

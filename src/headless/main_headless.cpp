@@ -1527,6 +1527,26 @@ uint8_t stScancode(char c) {
     }
 }
 
+// Texte à taper (--keys, --keys-at, --key-down, --key-up) : un caractère sans touche
+// était sauté en silence, et le run rendait 0 sans la frappe demandée.
+[[noreturn]] void badKeyChar(const char* opt, char c) {
+    std::fprintf(stderr, "%s: no ST key for character '%c' ($%02X); see --scancode-at for raw keys\n",
+                 opt, c >= 0x20 && c < 0x7F ? c : '?', static_cast<unsigned char>(c));
+    std::exit(2);
+}
+std::string argKeys(const char* opt, const char* txt) {
+    for (const char* t = txt; *t; ++t)
+        if (!stScancode(*t)) badKeyChar(opt, *t);
+    return txt;
+}
+char argKey(const char* opt, const char* txt) {
+    if (!*txt || txt[1]) {
+        std::fprintf(stderr, "%s expects exactly one character (got '%s')\n", opt, txt);
+        std::exit(2);
+    }
+    return argKeys(opt, txt)[0];
+}
+
 // --- Analyse STRICTE des valeurs d'options (2026-11-12) -----------------------
 // atoi rendait 0 pour « abc » et strtoul(…, 16) 0 pour « $FC0052 » : un --break posé
 // en $000000, un --reset-at à la trame 0, un --trace-from qui tracait tout — chacun
@@ -1906,14 +1926,19 @@ int main(int argc, char** argv) {
         }
         else if (!std::strcmp(a, "--midi-net")) {
             // "host:port" ou "host:port:listen" (le port d'écoute par défaut est 6820).
-            std::string s = next(a);
-            const auto p1 = s.find(':');
-            const auto p2 = (p1 == std::string::npos) ? std::string::npos : s.find(':', p1 + 1);
-            if (p2 != std::string::npos) { midiNetListen = int(argInt(a, s.c_str() + p2 + 1, 1, 65535)); s = s.substr(0, p2); }
-            midiNetPeer = s;
+            // Une seule analyse, celle de la page MIDI et de midi_net= (MidiRing::parseSpec).
+            midiNetPeer = next(a);
+#ifdef NEOST_WITH_NET
+            const std::string spec = midiNetPeer;
+            std::string why;
+            if (!MidiRing::parseSpec(spec, midiNetPeer, midiNetListen, &why)) {
+                std::fprintf(stderr, "--midi-net: %s (got '%s')\n", why.c_str(), spec.c_str());
+                return 2;
+            }
+#endif
         }
         else if (!std::strcmp(a, "--walk-mouse")) walkMouse = true;
-        else if (!std::strcmp(a, "--keys"))       keys      = next(a);
+        else if (!std::strcmp(a, "--keys"))       keys      = argKeys(a, next(a));
         else if (!std::strcmp(a, "--joy")) {      // état joystick maintenu : "P1" ou "P1,P0"
             // HEXA, comme l'aide l'écrit (« fire$80 ») et comme le serveur (« joy 80 ») :
             // strtoul en base 0 lisait « 80 » comme 80 DÉCIMAL ($50 : bas+droite) et « $80 »
@@ -1958,10 +1983,10 @@ int main(int argc, char** argv) {
                              "will be taken\n", shotEvery);
         }
         else if (!std::strcmp(a, "--shot-from"))   shotFrom = argFrame(a, next(a));
-        else if (!std::strcmp(a, "--keys-at"))     { const int f = argFrame(a, next(a)); keysAtList.emplace_back(f, next(a)); }
+        else if (!std::strcmp(a, "--keys-at"))     { const int f = argFrame(a, next(a)); keysAtList.emplace_back(f, argKeys(a, next(a))); }
         else if (!std::strcmp(a, "--disk-at"))     { const int f = argFrame(a, next(a)); diskAtList.emplace_back(f, next(a)); }
-        else if (!std::strcmp(a, "--key-down"))    { const int f = argFrame(a, next(a)); keyDownList.emplace_back(f, next(a)[0]); }
-        else if (!std::strcmp(a, "--key-up"))      { const int f = argFrame(a, next(a)); keyUpList.emplace_back(f, next(a)[0]); }
+        else if (!std::strcmp(a, "--key-down"))    { const int f = argFrame(a, next(a)); keyDownList.emplace_back(f, argKey(a, next(a))); }
+        else if (!std::strcmp(a, "--key-up"))      { const int f = argFrame(a, next(a)); keyUpList.emplace_back(f, argKey(a, next(a))); }
         // ⚠ --joy-at prend DEUX arguments : les temporaires sont OBLIGATOIRES. Un
         // emplace_back(next(a), next(a)) aurait un ordre d'évaluation NON SPÉCIFIÉ, et
         // inverserait la trame et la valeur au gré du compilateur.
@@ -2379,6 +2404,8 @@ int main(int argc, char** argv) {
         refuse(archHashEvery > 0, "--arch-hash-every");
         refuse(!heatmapPath.empty() || heatmapTop > 0, "--heatmap/--heatmap-top");
         refuse(traceFrom > 0, "--trace-from");
+        refuse(!sccDumpPath.empty(), "--scc-dump");
+        refuse(!unknownsPath.empty(), "--unknowns");
         if (!refused.empty()) {
             std::fprintf(stderr, "[server] %s: not supported in server mode — only the --frames "
                                  "loop applies them (use the joy/play/key/mouse/insert/observe "
@@ -2401,6 +2428,50 @@ int main(int argc, char** argv) {
                              "test ends before the frame loop that writes the map)\n",
                      saveStateTest ? "--save-state-test" : "--rewind-test");
         return 2;
+    }
+
+    // Les bancs d'état sortent avant la boucle de trames : entrées datées, arrêts,
+    // captures et sorties de fin de run y étaient ignorés en silence, code 0.
+    if (saveStateTest || rewindTest) {
+        std::string refused;
+        auto refuse = [&](bool used, const char* opt) { if (used) refused += refused.empty() ? opt : std::string(", ") + opt; };
+        refuse(serverMode, "--server");
+        refuse(saveStateTest && rewindTest, "the other state test");
+        refuse(!shotPath.empty(), "--screenshot");
+        refuse(shotEvery > 0, "--shot-every");
+        refuse(!soundDumpPath.empty(), "--sound-dump");
+        refuse(!saveStatePath.empty(), "--save-state");
+        refuse(!serialDumpPath.empty(), "--serial-dump");
+        refuse(!sccDumpPath.empty(), "--scc-dump");
+        refuse(!midiDumpPath.empty(), "--midi-dump");
+        refuse(!unknownsPath.empty(), "--unknowns");
+        refuse(dumpAtFrame >= 0, "--dump-at");
+        refuse(probeEvery > 0, "--probe-every");
+        refuse(stateHashEvery > 0, "--state-hash-every");
+        refuse(archHashEvery > 0, "--arch-hash-every");
+        refuse(!keys.empty(), "--keys");
+        refuse(!keysAtList.empty(), "--keys-at");
+        refuse(!scanAtList.empty(), "--scancode-at");
+        refuse(!keyDownList.empty(), "--key-down");
+        refuse(!keyUpList.empty(), "--key-up");
+        refuse(!joyAtList.empty(), "--joy-at");
+        refuse(!joyScrList.empty(), "--joy-script/--joy-script-file");
+        refuse(!mouseAtList.empty(), "--mouse-at");
+        refuse(!diskAtList.empty(), "--disk-at");
+        refuse(resetAt >= 0, "--reset-at");
+        refuse(buttonAtFrame >= 0, "--button-at");
+        refuse(loopback, "--loopback/--loopback-at");
+        refuse(walkMouse, "--walk-mouse");
+        refuse(traceFrom > 0, "--trace-from");
+        refuse(!breakAddrs.empty() || !breakSyms.empty() || !watchSpecs.empty() || haveUntil,
+               "--break/--break-sym/--watch/--until-pc");
+        refuse(modemFlag || !midiNetPeer.empty(), "--modem/--midi-net");
+        if (!refused.empty()) {
+            std::fprintf(stderr, "[headless] %s: not supported with %s (the state test ends before the "
+                                 "frame loop that applies them)\n", refused.c_str(),
+                         saveStateTest ? "--save-state-test" : "--rewind-test");
+            return 2;
+        }
     }
 
     // --joy-script-compile : écrit le script COMPILÉ (un masque par trame) et sort.
@@ -2731,9 +2802,12 @@ int main(int argc, char** argv) {
         if (ok)
             std::fprintf(stderr, "[headless] %s on the cartridge port\n",
                          netusbeeFlag ? "NetUSBee (NE2000 + ISP1160 USB)" : "EtherNEC (NE2000)");
-        else
+        else {
+            // Matériel demandé et absent : même règle qu'un média (--disk, --cart).
             std::fprintf(stderr, "[headless] --%s refused: the cartridge port is in use\n",
                          netusbeeFlag ? "netusbee" : "ethernec");
+            outFail = true;
+        }
     } else if (slirpFlag) {
         std::fprintf(stderr, "[headless] --nat ignored: needs --ethernec or --netusbee\n");
     }
@@ -2772,8 +2846,10 @@ int main(int argc, char** argv) {
         else { std::fprintf(stderr, "[headless] --dongle %s: unknown model (cubase2, cubase3, auto, notator)\n", dongleModel.c_str()); return 2; }
         if (machine.setDongle(m))
             std::fprintf(stderr, "[headless] cartridge key (%s) on /ROM3 $FB0000\n", dongleModel.c_str());
-        else
+        else {
             std::fprintf(stderr, "[headless] --dongle refused: EtherNEC/NetUSBee decode the whole cartridge window\n");
+            outFail = true;
+        }
     }
     // Oracle de rejeu (--key-replay) : la trace est confrontée à la machine d'état de
     // la clé, sans machine — on sort aussitôt. Cf. CartridgeKey::replay.
@@ -2868,8 +2944,10 @@ int main(int argc, char** argv) {
             std::fprintf(stderr, "[headless] MIDI ring: OUT->%s, IN<-udp:%d\n",
                          midiNetPeer.c_str(), midiNetListen);
         } else {
-            std::fprintf(stderr, "[headless] --midi-net: cannot open the UDP ring\n");
+            std::fprintf(stderr, "[headless] --midi-net: cannot open the UDP ring (unknown host or "
+                                 "port %d busy)\n", midiNetListen);
             midiRing.reset();
+            return 1;
         }
     }
 #else
@@ -3310,7 +3388,11 @@ int main(int argc, char** argv) {
     // Une trame des séquences post-boucle, avec les mêmes instruments que la boucle :
     // sonde avant, puis empreintes, son et capture périodique après.
     auto extraFrame = [&]() {
+        // Mêmes pompes hôte que la boucle : le réseau ne s'arrête pas aux touches.
+        if (machine.ne2000.enabled()) machine.ne2000.poll();
 #ifdef NEOST_WITH_NET
+        if (modem) modem->poll();
+        if (midiRing) midiRing->poll([](uint8_t) { return false; });
         if (ttLanLocal) { ttLan.poll(); machine.cpu.updateIpl(); }
 #endif
         if (probeEvery > 0 && (framesRun % probeEvery) == 0)
@@ -3724,8 +3806,10 @@ int main(int argc, char** argv) {
         if (neost::unknowns::writeReport(unknownsPath.c_str()))
             std::fprintf(stderr, "[headless] unknowns: %zu [F] site(s) reached → %s\n",
                          neost::unknowns::registry().size(), unknownsPath.c_str());
-        else
+        else {
             std::fprintf(stderr, "[headless] unknowns: cannot write %s\n", unknownsPath.c_str());
+            outFail = true;
+        }
     }
     std::fprintf(stderr, "[headless] video: %dx%d @ %d Hz\n",
                  machine.shifter.width(), machine.shifter.height(), machine.shifter.refreshHz());

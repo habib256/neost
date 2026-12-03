@@ -15,8 +15,8 @@
 //       (`$XDG_CONFIG_HOME/neost/neost.cfg`, défaut `~/.config/neost/` ;
 //        `%APPDATA%\neost\neost.cfg` sous Windows) ;
 //    3. sinon, on choisit où ÉCRIRE : à côté du binaire si ce dossier est
-//       inscriptible (installation portable neuve), sinon dans la config
-//       utilisateur (installation système).
+//       inscriptible (installation portable neuve) et hors d'un paquet macOS
+//       (X.app/Contents), sinon dans la config utilisateur (installation système).
 //
 //  POURQUOI UNE FONCTION PURE. La règle a quatre cas et deux plateformes ; la
 //  tester « pour de vrai » demanderait de simuler des installations. Elle prend

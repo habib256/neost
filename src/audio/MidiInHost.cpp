@@ -4,6 +4,8 @@
 // =============================================================================
 #include "audio/MidiInHost.hpp"
 
+#include <algorithm>
+#include <chrono>
 #include <cstdio>
 #include <cstring>
 
@@ -74,8 +76,17 @@ void MidiInHost::enqueue(const uint8_t* msg, int len) {
     // fusionné. Une source seule garde donc son running status (le flux ne
     // grossit pas) ; deux sources qui alternent le voient réinséré — sans quoi
     // les données de l'une seraient lues sous le statut de l'autre.
+    // Le statut tu est pourtant rappelé de loin en loin. Le ST qui n'a pas entendu le
+    // premier — reset de la machine, programme lancé après, octet perdu sur overrun —
+    // ne comprend plus AUCUN message : un clavier qui relâche en Note On vélocité 0
+    // n'en change jamais, il restait sourd pour de bon (800 octets, zéro statut, 2026-12-03).
+    // [E] Le rappel est l'usage des émetteurs MIDI ; seuils choisis : un octet de plus
+    // tous les seize messages (2 % du débit), et un statut entier après un silence.
     const bool voice = head >= 0x80 && head < 0xF0;
-    const bool omitStatus = voice && head == lastStatus_ && len > 1;
+    const int64_t nowMs = std::chrono::duration_cast<std::chrono::milliseconds>(
+        std::chrono::steady_clock::now().time_since_epoch()).count();
+    const bool refresh = omitted_ >= kStatusRefresh || nowMs - lastEnqueueMs_ >= kStatusIdleMs;
+    const bool omitStatus = voice && head == lastStatus_ && len > 1 && !refresh;
     const std::size_t need = omitStatus ? std::size_t(len - 1) : std::size_t(len);
 
     // Saturé : c'est le MESSAGE NEUF ENTIER qui tombe. Jeter un fragment
@@ -91,6 +102,7 @@ void MidiInHost::enqueue(const uint8_t* msg, int len) {
     }
     if (!omitStatus) jitter_.push_back(head);
     for (int i = 1; i < len; ++i) jitter_.push_back(msg[i]);
+    if (voice) { omitted_ = omitStatus ? omitted_ + 1 : 0; lastEnqueueMs_ = nowMs; }
 
     // Suivi du running status du flux : seuls les messages de VOIE l'établissent ;
     // le système commun ($F0-$F7) l'ANNULE ; le temps réel ($F8-$FF) le laisse
@@ -223,8 +235,7 @@ void MidiInHost::coreMidiRead(const ::MIDIPacketList* pkts, void* refCon, void* 
 #endif
 
 std::size_t MidiInHost::setDevices(const std::vector<Want>& want) {
-    close();
-    if (want.empty()) return 0;
+    if (want.empty()) { close(); failed_.clear(); return 0; }
 
     // Appariement AVANT ouverture : identifiant d'abord, nom ensuite, et jamais deux
     // fois le même point (cf. MidiEndpoint.hpp). Deux claviers du même modèle sont
@@ -234,29 +245,58 @@ std::size_t MidiInHost::setDevices(const std::vector<Want>& want) {
     keys.reserve(want.size());
     for (const Want& w : want) keys.push_back({w.name, w.uid});
     const std::vector<int> pick = neost::midi::matchEndpoints(keys, have);
+    const auto open = openEndpoints();
+    // Un échec d'ouverture se dit une fois, pas à chaque re-tentative (1 Hz).
+    std::vector<std::string> failed;
+    const auto firstFailure = [&](const neost::midi::Endpoint& ep) {
+        failed.push_back(ep.name + '\n' + ep.uid);
+        return std::find(failed_.begin(), failed_.end(), failed.back()) == failed_.end();
+    };
+    // Ce qui est déjà ouvert et toujours voulu RESTE ouvert (cf. keepOpen) : ni son
+    // décodeur, ni le tampon de gigue ne sont perdus. Seul le reste se ferme.
+    const auto settle = [&](const std::vector<int>& keep) {
+        std::vector<bool> kept(open.size(), false);
+        {
+            std::lock_guard<std::mutex> lk(devMtx_);
+            for (std::size_t w = 0; w < keep.size(); ++w)
+                if (keep[w] >= 0) {
+                    Device& d = *devices_[std::size_t(keep[w])];
+                    kept[std::size_t(keep[w])] = true;
+                    d.configIndex = w; d.forceChannel = want[w].forceChannel; d.zones = want[w].zones;
+                }
+        }
+        for (std::size_t o = open.size(); o-- > 0;)
+            if (!kept[o]) closeDevice(o);
+    };
 #if defined(NEOST_MIDI_ALSA)
-    snd_seq_t* seq = nullptr;
-    if (snd_seq_open(&seq, "default", SND_SEQ_OPEN_DUPLEX, 0) < 0) {
-        std::fprintf(stderr, "[midi-in] ALSA sequencer unavailable\n");
-        return 0;
+    (void)firstFailure;
+    // Session, port et thread lecteur : un seul pour toute la durée d'ouverture.
+    const bool fresh = !seq_;
+    snd_seq_t* seq = static_cast<snd_seq_t*>(seq_);
+    int port = int(port_) - 1;
+    snd_midi_event_t* dec = static_cast<snd_midi_event_t*>(dec_);
+    if (fresh) {
+        if (snd_seq_open(&seq, "default", SND_SEQ_OPEN_DUPLEX, 0) < 0) {
+            std::fprintf(stderr, "[midi-in] ALSA sequencer unavailable\n");
+            return 0;
+        }
+        snd_seq_set_client_name(seq, "NeoST");
+        // UN port d'écoute pour toutes les sources : la fusion se fait chez nous, et
+        // l'événement ALSA porte son adresse d'origine (ev->source) — de quoi retrouver
+        // le décodeur de chaque appareil.
+        port = snd_seq_create_simple_port(
+            seq, "NeoST MIDI IN",
+            SND_SEQ_PORT_CAP_WRITE | SND_SEQ_PORT_CAP_SUBS_WRITE,
+            SND_SEQ_PORT_TYPE_MIDI_GENERIC | SND_SEQ_PORT_TYPE_APPLICATION);
+        if (port < 0) { snd_seq_close(seq); return 0; }
+        if (snd_midi_event_new(1024, &dec) < 0) {
+            snd_seq_delete_simple_port(seq, port); snd_seq_close(seq);
+            return 0;
+        }
+        // no_status(1) : chaque message ressort avec son statut. La compaction du
+        // running status se fait ensuite, sur le flux FUSIONNÉ (cf. emitMessage).
+        snd_midi_event_no_status(dec, 1);
     }
-    snd_seq_set_client_name(seq, "NeoST");
-    // UN port d'écoute pour toutes les sources : la fusion se fait chez nous, et
-    // l'événement ALSA porte son adresse d'origine (ev->source) — de quoi retrouver
-    // le décodeur de chaque appareil.
-    const int port = snd_seq_create_simple_port(
-        seq, "NeoST MIDI IN",
-        SND_SEQ_PORT_CAP_WRITE | SND_SEQ_PORT_CAP_SUBS_WRITE,
-        SND_SEQ_PORT_TYPE_MIDI_GENERIC | SND_SEQ_PORT_TYPE_APPLICATION);
-    if (port < 0) { snd_seq_close(seq); return 0; }
-    snd_midi_event_t* dec = nullptr;
-    if (snd_midi_event_new(1024, &dec) < 0) {
-        snd_seq_delete_simple_port(seq, port); snd_seq_close(seq);
-        return 0;
-    }
-    // no_status(1) : chaque message ressort avec son statut. La compaction du
-    // running status se fait ensuite, sur le flux FUSIONNÉ (cf. emitMessage).
-    snd_midi_event_no_status(dec, 1);
 
     // Appariement refait sur CETTE session : l'index rendu désigne directement le
     // client et le port (l'ancienne version retrouvait le port par nom et rang parmi
@@ -264,9 +304,12 @@ std::size_t MidiInHost::setDevices(const std::vector<Want>& want) {
     // sources(), sert aux autres backends.
     const auto ports = neost::midi::alsa::enumerate(
         seq, SND_SEQ_PORT_CAP_READ | SND_SEQ_PORT_CAP_SUBS_READ);
-    const std::vector<int> pickA = neost::midi::matchEndpoints(keys, neost::midi::alsa::endpoints(ports));
+    const auto eps = neost::midi::alsa::endpoints(ports);
+    const std::vector<int> pickA = neost::midi::matchEndpoints(keys, eps);
+    const std::vector<int> keep = neost::midi::keepOpen(pickA, eps, open);
+    settle(keep);
     for (std::size_t wi = 0; wi < want.size(); ++wi) {
-        if (pickA[wi] < 0) continue;       // débranché : l'appelant re-tentera
+        if (pickA[wi] < 0 || keep[wi] >= 0) continue;   // débranché (l'appelant re-tentera), ou déjà ouvert
         const Want& w = want[wi];
         const auto& pt = ports[std::size_t(pickA[wi])];
         if (snd_seq_connect_from(seq, port, pt.client, pt.port) < 0) continue;
@@ -275,7 +318,10 @@ std::size_t MidiInHost::setDevices(const std::vector<Want>& want) {
         d->configIndex = wi;
         d->forceChannel = w.forceChannel; d->zones = w.zones;
         d->src = (uint32_t(pt.client) << 8 | uint32_t(pt.port)) + 1;
-        devices_.push_back(std::move(d));
+        {
+            std::lock_guard<std::mutex> lk(devMtx_);   // le thread lecteur peut déjà tourner
+            devices_.push_back(std::move(d));
+        }
         std::fprintf(stderr, "[midi-in] \"%s\" -> MIDI IN (ALSA %d:%d%s%s)%s%s\n",
                      pt.ep.name.c_str(), pt.client, pt.port,
                      pt.ep.uid.empty() ? "" : ", uid ", pt.ep.uid.c_str(),
@@ -288,32 +334,36 @@ std::size_t MidiInHost::setDevices(const std::vector<Want>& want) {
                          "same-model replacement?\n",
                          pt.ep.name.c_str(), w.uid.c_str(), pt.ep.uid.c_str());
     }
-    if (devices_.empty()) {
-        snd_midi_event_free(dec);
-        snd_seq_delete_simple_port(seq, port); snd_seq_close(seq);
-        return 0;
+    sortDevices();
+    if (fresh) {
+        seq_ = seq; dec_ = dec; port_ = uint32_t(port) + 1;
+        stop_ = false;
+        if (!devices_.empty()) reader_ = std::thread([this] { readerLoop(); });
     }
-    seq_ = seq; dec_ = dec; port_ = uint32_t(port) + 1;
-    stop_ = false;
-    reader_ = std::thread([this] { readerLoop(); });
+    if (devices_.empty()) { close(); return 0; }
     return devices_.size();
 #elif defined(__APPLE__)
-    MIDIClientRef client = 0;
-    if (const OSStatus st = MIDIClientCreate(CFSTR("NeoST IN"), nullptr, nullptr, &client); st != noErr) {
-        std::fprintf(stderr, "[midi-in] MIDIClientCreate failed (OSStatus %d): no CoreMIDI "
-                     "access from this process?\n", int(st));
-        return 0;
+    (void)firstFailure;
+    const std::vector<int> keep = neost::midi::keepOpen(pick, have, open);
+    settle(keep);
+    MIDIClientRef client = client_;
+    MIDIPortRef port = port_;
+    if (!client_) {
+        if (const OSStatus st = MIDIClientCreate(CFSTR("NeoST IN"), nullptr, nullptr, &client); st != noErr) {
+            std::fprintf(stderr, "[midi-in] MIDIClientCreate failed (OSStatus %d): no CoreMIDI "
+                         "access from this process?\n", int(st));
+            return 0;
+        }
+        if (MIDIInputPortCreate(client, CFSTR("NeoST IN"), &MidiInHost::coreMidiRead, this, &port) != noErr) {
+            MIDIClientDispose(client);
+            std::fprintf(stderr, "[midi-in] cannot create the CoreMIDI input port\n");
+            return 0;
+        }
+        client_ = client; port_ = port;
     }
-    MIDIPortRef port = 0;
-    if (MIDIInputPortCreate(client, CFSTR("NeoST IN"), &MidiInHost::coreMidiRead, this, &port) != noErr) {
-        MIDIClientDispose(client);
-        std::fprintf(stderr, "[midi-in] cannot create the CoreMIDI input port\n");
-        return 0;
-    }
-    client_ = client; port_ = port;
     const ItemCount nsrc = MIDIGetNumberOfSources();
     for (std::size_t wi = 0; wi < want.size(); ++wi) {
-        if (pick[wi] < 0) continue;        // débranché : l'appelant re-tentera
+        if (pick[wi] < 0 || keep[wi] >= 0) continue;   // débranché (l'appelant re-tentera), ou déjà ouvert
         const Want& w = want[wi];
         const auto& ep = have[std::size_t(pick[wi])];
         // Retrouvé par son IDENTIFIANT : c'est le seul lien fiable entre la liste
@@ -354,20 +404,23 @@ std::size_t MidiInHost::setDevices(const std::vector<Want>& want) {
                          "differs (configured %s, found %s): same-model replacement?\n",
                          ep.name.c_str(), w.uid.c_str(), ep.uid.c_str());
     }
-    if (devices_.empty()) { closeBackend(); return 0; }
+    sortDevices();
+    if (devices_.empty()) { close(); return 0; }
     return devices_.size();
 #elif defined(NEOST_MIDI_WINMM)
+    const std::vector<int> keep = neost::midi::keepOpen(pick, have, open);
+    settle(keep);
     // Le thread PORTE la file de messages, et midiInOpen en prend l'identifiant : il
     // doit donc exister, file créée, AVANT la première ouverture. On l'attend.
     stop_.store(false);
-    reader_ = std::thread([this] { readerLoop(); });
-    {
+    if (!reader_.joinable()) {
+        reader_ = std::thread([this] { readerLoop(); });
         std::unique_lock<std::mutex> lk(startMtx_);
         startCv_.wait(lk, [this] { return readerTid_.load() != 0; });
     }
     const auto devs = neost::midi::winmm::inputs();
     for (std::size_t wi = 0; wi < want.size(); ++wi) {
-        if (pick[wi] < 0) continue;            // débranché : l'appelant re-tentera
+        if (pick[wi] < 0 || keep[wi] >= 0) continue;   // débranché (l'appelant re-tentera), ou déjà ouvert
         const Want& w = want[wi];
         const auto& ep = have[std::size_t(pick[wi])];
         const int idx = neost::midi::winmm::reFind(devs, ep, pick[wi]);
@@ -376,8 +429,9 @@ std::size_t MidiInHost::setDevices(const std::vector<Want>& want) {
         const MMRESULT r = ::midiInOpen(&h, devs[std::size_t(idx)].id,
                                         DWORD_PTR(readerTid_.load()), 0, CALLBACK_THREAD);
         if (r != MMSYSERR_NOERROR || !h) {
-            std::fprintf(stderr, "[midi-in] cannot open \"%s\": %s\n",
-                         ep.name.c_str(), neost::midi::winmm::errorText(r));
+            if (firstFailure(ep))
+                std::fprintf(stderr, "[midi-in] cannot open \"%s\": %s\n",
+                             ep.name.c_str(), neost::midi::winmm::errorText(r));
             continue;
         }
         auto d = std::make_unique<Device>();
@@ -415,17 +469,66 @@ std::size_t MidiInHost::setDevices(const std::vector<Want>& want) {
                          "same-model replacement?\n",
                          ep.name.c_str(), w.uid.c_str(), ep.uid.c_str());
     }
-    if (devices_.empty()) { closeBackend(); return 0; }
+    sortDevices();
+    failed_ = std::move(failed);
+    if (devices_.empty()) { close(); return 0; }
     // Démarrage EN DERNIER : aucun MM_MIM_DATA ne peut donc arriver avant que la
     // liste des appareils soit complète, et le thread ne cherchera jamais un
-    // appareil qui n'y est pas encore.
+    // appareil qui n'y est pas encore. Sans effet sur un appareil déjà démarré.
     for (const auto& d : devices_) ::midiInStart(reinterpret_cast<HMIDIIN>(d->src));
     return devices_.size();
 #else
-    (void)want;
+    (void)pick; (void)open; (void)settle; (void)firstFailure;
     return 0;
 #endif
 }
+
+// Ordre des lignes de configuration : needsReconnect compare ligne à ligne.
+void MidiInHost::sortDevices() {
+    std::lock_guard<std::mutex> lk(devMtx_);
+    std::sort(devices_.begin(), devices_.end(),
+              [](const auto& a, const auto& b) { return a->configIndex < b->configIndex; });
+}
+
+// Ferme UN appareil, les autres restant ouverts. La connexion est coupée d'abord ; le
+// Device est ensuite retiré sous devMtx_, donc après tout paquet en cours de livraison.
+void MidiInHost::closeDevice(std::size_t index) {
+#if defined(NEOST_MIDI_ALSA)
+    if (seq_ && port_ && devices_[index]->src)
+        snd_seq_disconnect_from(static_cast<snd_seq_t*>(seq_), int(port_) - 1,
+                                int((devices_[index]->src - 1) >> 8), int((devices_[index]->src - 1) & 0xFF));
+#elif defined(__APPLE__)
+    if (port_ && devices_[index]->src) MIDIPortDisconnectSource(port_, MIDIEndpointRef(devices_[index]->src));
+#endif
+    std::lock_guard<std::mutex> lk(devMtx_);
+#if defined(NEOST_MIDI_WINMM)
+    closeWinmm_(*devices_[index]);
+#endif
+    devices_.erase(devices_.begin() + std::ptrdiff_t(index));
+}
+
+#if defined(NEOST_MIDI_WINMM)
+void MidiInHost::closeWinmm_(Device& d) {      // (devMtx_ DÉJÀ pris)
+    HMIDIIN h = reinterpret_cast<HMIDIIN>(d.src);
+    d.closing = true;           // interdit le ré-armement des tampons rendus
+    if (h) {
+        ::midiInStop(h);
+        ::midiInReset(h);       // rend TOUS les tampons, marqués MHDR_DONE
+    }
+    if (d.hdrs) {
+        auto* bufs = static_cast<InBuffers*>(d.hdrs);
+        for (auto& b : *bufs)
+            if (h) ::midiInUnprepareHeader(h, &b->hdr, sizeof(MIDIHDR));
+        delete bufs;
+        d.hdrs = nullptr;
+    }
+    if (h) ::midiInClose(h);
+    // Le thread ne retrouvera plus cet appareil : les MM_MIM_LONGDATA que
+    // midiInReset vient de poster tomberont dans le vide, ce qui est
+    // exactement ce qu'on veut (leurs tampons n'existent plus).
+    d.src = 0;
+}
+#endif
 
 void MidiInHost::closeBackend() {
 #if defined(NEOST_MIDI_ALSA)
@@ -456,25 +559,7 @@ void MidiInHost::closeBackend() {
         // ci-dessous ne rendrait jamais la main.
         std::lock_guard<std::mutex> lk(devMtx_);
         stop_.store(true);          // interdit le ré-armement des tampons rendus
-        for (const auto& d : devices_) {
-            HMIDIIN h = reinterpret_cast<HMIDIIN>(d->src);
-            if (h) {
-                ::midiInStop(h);
-                ::midiInReset(h);   // rend TOUS les tampons, marqués MHDR_DONE
-            }
-            if (d->hdrs) {
-                auto* bufs = static_cast<InBuffers*>(d->hdrs);
-                for (auto& b : *bufs)
-                    if (h) ::midiInUnprepareHeader(h, &b->hdr, sizeof(MIDIHDR));
-                delete bufs;
-                d->hdrs = nullptr;
-            }
-            if (h) ::midiInClose(h);
-            // Le thread ne retrouvera plus cet appareil : les MM_MIM_LONGDATA que
-            // midiInReset vient de poster tomberont dans le vide, ce qui est
-            // exactement ce qu'on veut (leurs tampons n'existent plus).
-            d->src = 0;
-        }
+        for (const auto& d : devices_) closeWinmm_(*d);
     }
     if (const uint32_t tid = readerTid_.load()) ::PostThreadMessageW(tid, WM_QUIT, 0, 0);
     if (reader_.joinable()) reader_.join();
@@ -516,6 +601,9 @@ void MidiInHost::readerLoop() {
             // Retrouve l'appareil par l'adresse d'origine de l'événement : chaque
             // source a son décodeur, sans quoi la fusion mélangerait des octets.
             const uint32_t key = (uint32_t(ev->source.client) << 8 | ev->source.port) + 1;
+            // Sous devMtx_ : un appareil peut être ajouté ou fermé pendant que ce thread
+            // tourne (setDevices garde ouvert ce qui l'est déjà).
+            std::lock_guard<std::mutex> lk(devMtx_);
             Device* dev = nullptr;
             for (const auto& d : devices_) if (d->src == key) { dev = d.get(); break; }
             if (dev) {
@@ -570,6 +658,12 @@ void MidiInHost::readerLoop() {
         } else {
             auto* hdr = reinterpret_cast<MIDIHDR*>(msg.lParam);
             if (!hdr) continue;
+            // Le tampon doit être À CET appareil : un message posté par un appareil fermé
+            // depuis désigne un en-tête libéré, et winmm peut rendre le même handle.
+            bool mine = false;
+            if (dev->hdrs)
+                for (const auto& b : *static_cast<InBuffers*>(dev->hdrs)) mine = mine || &b->hdr == hdr;
+            if (!mine) continue;
             if (hdr->dwBytesRecorded > 0)
                 feed(*dev, reinterpret_cast<const uint8_t*>(hdr->lpData),
                      std::size_t(hdr->dwBytesRecorded));
@@ -577,7 +671,7 @@ void MidiInHost::readerLoop() {
             // winmm — c'est toute la raison du CALLBACK_THREAD. Jamais pendant la
             // fermeture : midiInReset rend les tampons pour qu'on les libère, les
             // remettre en file les reprendrait au pilote.
-            if (!stop_.load())
+            if (!stop_.load() && !dev->closing)
                 ::midiInAddBuffer(reinterpret_cast<HMIDIIN>(dev->src), hdr, sizeof(MIDIHDR));
         }
     }

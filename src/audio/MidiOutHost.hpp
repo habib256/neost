@@ -98,7 +98,8 @@ public:
     };
     // Ce qui est branché MAINTENANT (à rappeler pour voir un branchement à chaud).
     static std::vector<neost::midi::Endpoint> destinations();
-    // Ouvre EXACTEMENT cet ensemble. Un appareil absent est ignoré SANS BRUIT :
+    // Ouvre EXACTEMENT cet ensemble, SANS couper ce qui en est déjà ouvert : seul ce qui
+    // n'est plus voulu se ferme (cf. keepOpen). Un appareil absent est ignoré SANS BRUIT :
     // l'appelant garde son nom en config et rappelle, ce qui rend le rebranchement
     // à chaud transparent. Rend le nombre réellement ouvert.
     std::size_t setDestinations(const std::vector<Dest>& want);
@@ -183,23 +184,22 @@ private:
     bool userPort_ = false;             // le port virtuel a-t-il été demandé POUR LUI-MÊME ?
     void sendTo(const OpenDest& d, const uint8_t* msg, int len);   // (verrou DÉJÀ pris)
     // winmm : un SysEx passe par midiOutLongMsg, donc par un tampon qui doit survivre
-    // à l'appel. `reapSysEx_(false)` récolte au passage ce que le pilote a fini de
-    // transmettre ; `reapSysEx_(true)` vide tout (après midiOutReset, qui marque
-    // d'office les tampons comme terminés). Sans backend, les deux ne font rien.
+    // à l'appel. `reapSysEx_(0)` récolte au passage ce que le pilote a fini de
+    // transmettre ; `reapSysEx_(h)` vide aussi tout ce qui concerne l'appareil h (après
+    // midiOutReset, qui marque d'office ses tampons comme terminés). Sans backend, les
+    // deux ne font rien.
     void sendSysEx_(uintptr_t handle, const uint8_t* msg, int len);
-    void reapSysEx_(bool all);
+    void reapSysEx_(uintptr_t closing);
+    void panicTo_(const OpenDest& d);   // panique vers UN appareil (verrou DÉJÀ pris)
+    void closeDest_(const OpenDest& d); // panique puis fermeture (verrou DÉJÀ pris)
+    std::vector<std::string> failed_;   // « nom\nuid » des ouvertures refusées, déjà dites
     bool ensurePort_();                 // crée client/port si besoin (partagé b + c)
     void releasePort_();                // détruit ce que plus personne n'utilise
 
     // Reconstitution des messages : partagée avec MidiInHost (cf. MidiMessageParser).
     neost::midi::Parser parser_;
-    // `parser_` n'appartient QU'AU THREAD DE LIVRAISON. panic() tourne sur le thread
-    // principal et faisait `parser_.reset()` pendant que le worker était dans
-    // `parser_.byte()` — course de données sur le `std::vector` de SysEx, et le
-    // chemin est AUTOMATIQUE (setDestinations → closeDestinations → panic, déclenché
-    // à 1 Hz par la boucle GUI). Il pose donc une demande, que le worker honore entre
-    // deux octets — l'endroit exact où une remise à zéro a un sens.
-    std::atomic<bool> parserResetReq_{false};
+    // `parser_` n'appartient QU'AU THREAD DE LIVRAISON : panic(), sur le thread
+    // principal, n'y touche pas (cf. panic() pour la raison).
 
     void emit(const uint8_t* msg, int len);     // message complet → synthé + port
     void parse(uint8_t b);                      // octet → parseur → emit (thread de livraison)

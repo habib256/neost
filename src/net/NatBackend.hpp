@@ -22,6 +22,9 @@ public:
     NatBackend(const NatBackend&) = delete;
     NatBackend& operator=(const NatBackend&) = delete;
     static bool available();
+    // La liste blanche de domaines (net_allow_domains) se lit-elle ? Même analyse que
+    // le NAT et le modem ; sans réseau hôte, rien ne s'en sert : toujours vrai.
+    static bool validDomains(const std::string& text);
     bool open(bool restricted = false);
     bool open(const Options& options);
     void close();
