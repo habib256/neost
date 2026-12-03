@@ -8,7 +8,7 @@ horloge IKBD et champ v73 mis à part : 433 scénarios sur 434 ; l'écart (suite
 diagnostic Mega STE) vient de TxIP.
 
 - **Moira amont** `57a7035f` → `5011f37f` (PR #58) : un cycle RMC du 68030 est une écriture
-  pour le MMU. Régression de cette PR corrigée ici et proposée à l'amont : les lectures
+  pour le MMU. Régression de cette PR corrigée ici (PR amont #59) : les lectures
   d'instruction de CAS, CAS2 et TAS étaient traduites comme des écritures ; sur Falcon, le bit M
   de la page de ROM ($7F8) était posé à tort. RAM du Falcon identique à celle d'avant (TOS 4.02
   et 4.04).
@@ -20,7 +20,7 @@ diagnostic Mega STE) vient de TxIP.
 - **Format v73** : champ ID d'une piste `.st` réécrite (un READ SECTOR repris au mauvais
   instant finissait en RNF) ; calque ACSI absolu du cœur libretro.
 - **68030** : l'instruction reprise après un cycle complété par le gestionnaire finit avant
-  l'interruption en attente (patch Moira, `NEOST_VENDOR.md`). **68881** (Mega STE) : FMOVE
+  l'interruption en attente et avant la trace d'un RTE tracé (patch Moira, PR amont #60). **68881** (Mega STE) : FMOVE
   vers la mémoire laisse les codes condition. **STE** : une bus error au milieu d'un accès
   mot ne laisse plus la largeur d'accès à 2 (ombre impaire du PSG muette). Un reset efface la
   VBL et la HBL retenues. Plusieurs machines vivantes lisent leur propre instance.

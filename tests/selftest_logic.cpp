@@ -4970,6 +4970,22 @@ static void testDataCycleNested030() {
         pending({0x23C2, 0x0100, 0x0800}, cat({0x2F7C, uint16_t(loop >> 16), uint16_t(loop), 0x0002}, rte), &taken);
         checkHex("VBL en attente, reprise détournée : interruption prise", taken, 1u);
     }
+    // 8. RTE tracé (T1 posé par le gestionnaire) : la trace aussi attend la fin de
+    //    l'instruction reprise. Prise avant, elle perdait la complétion, et l'instruction
+    //    refautait après chaque trace, sans fin. [B] MC68030UM 3e éd. § 12.7.1 p. 12-37.
+    {
+        const W traceSetup = {0x23FC, 0x00E0, 0x0280, 0x0000, 0x0024};    // vecteur 9 (trace)
+        const W trace = {0x5286, 0x2839, 0x0000, 0x0400, 0x4E73};         // D6 ; MOVE.L $400,D4 ; RTE
+        for (const bool write : {true, false}) {
+            Machine tt(2u << 20, CpuCore::Moira, MachineType::Tt);
+            boot(tt, rom(cat(cat(cat(setup, traceSetup), write ? W{0x23C2, 0x0100, 0x0800} : W{0x2439, 0x0100, 0x0800}), store),
+                         cat(cat(cat(outerHead, clearDf(0xCAFEBABE)), {0x007C, 0x8000}), rte), trace));
+            tt.cpu.run(400000);
+            checkHex("RTE tracé : une seule exception de trace", tt.cpu.reg(6), 1u);
+            expect(write ? "RTE tracé, écriture complétée" : "RTE tracé, lecture complétée", result(tt),
+                   write ? 0x11111111 : 0xCAFEBABE, 1, 1, 0, 0);
+        }
+    }
 }
 
 // -----------------------------------------------------------------------------

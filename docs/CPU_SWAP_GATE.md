@@ -181,7 +181,7 @@ Détail et preuves → `extern/moira/NEOST_VENDOR.md`. Origine des adaptations �
 | 2026-11-30 | ~~MC68030 : trame de bus error autoportante et bit RM de CAS/CAS2/TAS~~ — intégré par l'amont (PR #56), plus un patch depuis `57a7035f` |
 | 2026-11-30 | épingle `57a7035f` : appel amont `didChangePC` placé dans le `try` du reset gardé ; `acceptsTasWrite` sous le verrou TAS ; `illegalOpcodeHook` avant `handleIllegal` |
 | 2026-12-03 | épingle `5011f37f` (PR #58, cycles RMC du MMU 68030) : aucun patch ajouté ni retiré |
-| 2026-12-03 | MC68030 : les lectures d'instruction de CAS, CAS2 et TAS ne sont pas des cycles RMC pour le MMU (régression de la PR #58, proposée à l'amont) |
-| 2026-12-03 | MC68030 : l'instruction reprise après un cycle de donnée complété par le gestionnaire s'exécute avant l'interruption en attente (`Moira::execute`, sans champ nouveau) |
+| 2026-12-03 | MC68030 : les lectures d'instruction de CAS, CAS2 et TAS ne sont pas des cycles RMC pour le MMU (régression de la PR #58 ; PR amont #59) |
+| 2026-12-03 | MC68030 : l'instruction reprise après un cycle de donnée complété par le gestionnaire s'exécute avant l'interruption en attente et avant la trace d'un RTE tracé (`Moira::execute`, sans champ nouveau ; PR amont #60) |
 
 Le moyen le plus sûr : un `diff` de `extern/moira/Moira` contre le pin officiel, en mode 68000.

@@ -27,7 +27,7 @@ Fusion à trois voies par `git merge-file`, aucun conflit. `MMU.h`, `MMU030.h` e
 `rmwCycle` (PR #56) sert de paramètre à `MMU030::translate` et reste transitoire.
 
 **Régression de la PR #58, corrigée localement** (`Moira::translate`, `MoiraExecMMU_cpp.h`,
-proposée à l'amont). La marque RMC couvre toute l'instruction : les lectures
+[PR amont #59](https://github.com/dirkwhoffmann/Moira/pull/59)). La marque RMC couvre toute l'instruction : les lectures
 d'instruction de CAS, CAS2 et TAS étaient traduites comme des écritures (erreur de bus sur une
 page de code protégée, bit M de la page de code, registre TT sans RWM ignoré). Sur Falcon,
 `TAS (A5)` en $E12BCC (TOS 4.04) posait le bit M du descripteur de la page de ROM ($7F8).
@@ -300,8 +300,11 @@ is resumed and the instruction execution completes normally »).
 l'instruction finie, la complétion est close, servie ou non. Une complétion sans objet
 (gestionnaire qui change le PC ou l'adresse) ne retient donc l'interruption qu'une
 instruction. Aucun champ nouveau, `serialize030` et le témoin `coreChecksum` inchangés.
-[F] Le niveau 7 attend de même ; une trace prise par le RTE lui-même passe encore avant
-l'instruction reprise. Tranché par : un vrai 68030.
+La trace d'un RTE tracé attend de même (§ 12.7.1 p. 12-37 : « both trace and interrupt
+exceptions are processed only at instruction boundaries ») ; prise avant, l'instruction
+refautait après chaque trace, sans fin. Proposé à l'amont :
+[PR #60](https://github.com/dirkwhoffmann/Moira/pull/60). [F] Le niveau 7 attend de même ; DF
+laissé à 1, l'interruption passe encore avant l'instruction redémarrée. Tranché par : un vrai 68030.
 
 Garde : `neost-selftest`, « 68030 — fautes de donnée imbriquées… », cas 7 (écriture,
 lecture, reprise détournée sur une boucle sans accès).

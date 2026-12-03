@@ -252,10 +252,10 @@ Moira::execute()
         // Slow path: Process flags one by one
         //
 
-        // NEOST : After an RTE from a completed data fault, the 68030 resumes in the middle
-        // of the instruction. Interrupts wait for its end (MC68030UM 8.1.9, 8.2.1).
-        const u32 resumedPC = reg.pc0;
-        const bool resumes = dataCycle.completed && dataCycle.pc == resumedPC;
+        // NEOST : Check if an RTE has resumed an instruction in the middle of its execution (68030).
+        // "Both trace and interrupt exceptions are processed only at instruction boundaries"
+        // (MC68030UM 12.7.1). They have to wait until the resumed instruction has ended.
+        const bool resumes = dataCycle.completed && dataCycle.pc == reg.pc0;
 
         if (flags & (HALTED | TRACE_EXC | TRACING)) {
 
@@ -266,7 +266,7 @@ Moira::execute()
             }
 
             // Process pending trace exception (if any)
-            if (flags & TRACE_EXC) {
+            if ((flags & TRACE_EXC) && !resumes) {
                 try {
                     execException(M68kException::TRACE);
                 } catch (const std::exception &exc) {
@@ -373,8 +373,8 @@ Moira::execute()
 
     done:
 
-        // NEOST : The resumed instruction has ended (an RTE may have set up another completion)
-        if (resumes && dataCycle.pc == resumedPC) dataCycle.completed = false;
+        // NEOST : The resumed instruction has ended. A completion that it has not used is dropped.
+        if (resumes && dataCycle.pc == reg.pc0) dataCycle.completed = false;
 
         // The next instruction starts where the prefetch queue points to
         advancePC0();
