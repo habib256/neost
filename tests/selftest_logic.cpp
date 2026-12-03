@@ -1243,6 +1243,37 @@ static void testTosImageLoad() {
         std::vector<uint8_t> state;
         checkBool("Falcon : sauvegarde refusée", falcon.saveState(state), false);
     }
+    // Lot F : accès octet au DMA disquette. [A] fal_n_b.txt et fal_c_b.txt (Hatari
+    // a03cd7c3) : la LECTURE octet de $FF8606 ne faute pas sur Falcon ; l'écriture octet
+    // faute ([D] Hatari fdc.c:5008-5011 @ a03cd7c3). Un gestionnaire de bus error marque
+    // $BAD, le chemin normal $600D.
+    for (int write = 0; write < 2; ++write) {
+        Machine falcon(1u << 20, CpuCore::Moira, MachineType::Falcon);
+        const auto path = makeTos(write ? "falcon-fdcw.img" : "falcon-fdcr.img", 512 * 1024, 0x0404, 0xE00000);
+        const uint16_t program[] = {
+            0x4FF9, 0x0000, 0x8000,               // LEA $8000,A7
+            0x7000, 0x4E7B, 0x0801,               // MOVEQ #0,D0 ; MOVEC D0,VBR
+            0x41FA, 0x0014,                       // LEA handler(PC),A0
+            0x21C8, 0x0008,                       // MOVE.L A0,$8.W
+            uint16_t(write ? 0x11C1 : 0x1238), 0x8606,   // MOVE.B D1,$8606.W | MOVE.B $8606.W,D1
+            0x21FC, 0x0000, 0x600D, 0x0900,       // MOVE.L #$600D,$900.W
+            0x60FE,
+            0x21FC, 0x0000, 0x0BAD, 0x0900,       // handler : MOVE.L #$BAD,$900.W
+            0x60FE
+        };
+        std::fstream image(path, std::ios::binary | std::ios::in | std::ios::out);
+        image.seekp(0x30);
+        for (uint16_t word : program) {
+            image.put(static_cast<char>(word >> 8));
+            image.put(static_cast<char>(word));
+        }
+        image.close();
+        falcon.loadTos(path);
+        falcon.reset();
+        falcon.cpu.run(2000);
+        checkHex(write ? "Falcon : écriture octet $FF8606 en bus error" : "Falcon : lecture octet $FF8606 sans bus error",
+                 falcon.bus.read32(0x900), write ? 0xBAD : 0x600D);
+    }
     {
         Bus bus14(14u << 20, MachineType::Falcon);
         const uint32_t top = 0xE00000;

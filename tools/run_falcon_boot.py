@@ -42,6 +42,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("version", choices=RAM)
     parser.add_argument("--mem", choices=("1m", "4m", "14m"))
+    parser.add_argument("--hd", action="store_true",
+                        help="boot the AUTO probe from a 1.44 MB high-density floppy")
     args = parser.parse_args()
     mem = args.mem or RAM[args.version]
     rom = ROOT / "roms" / f"tos{args.version}.img"
@@ -55,14 +57,17 @@ def main() -> int:
         d = Path(work)
         moves = "U" * 70 + "L" * 90 + "." * 8 + "R" * 4
         media = ["--no-disk"]
-        if mem == "14m":
-            # Le TOS doit charger le PRG depuis A:\AUTO et accéder au-delà de 4 Mio.
-            # MOVE.L #'FALC',$800900 puis GEMDOS Pterm0.
+        marker = 0x800900 if mem == "14m" else 0x200000
+        if mem == "14m" or args.hd:
+            # Le TOS doit charger le PRG depuis A:\AUTO ; avec 14 Mio il écrit au-delà
+            # de 4 Mio. MOVE.L #'FALC',marker puis GEMDOS Pterm0. --hd : disquette HD
+            # 1,44 Mo, que l'AJAX ne lit que si TOS a réglé $FF860E sur la haute densité.
             prg = d / "CHECK.PRG"
             disk = d / "probe.st"
-            write_prg(prg, [0x23FC, 0x4641, 0x4C43, 0x0080, 0x0900, 0x4267, 0x4E41])
-            write_floppy(disk, {"AUTO/CHECK.PRG": prg.read_bytes()})
-            media = ["--disk", str(disk), "--disk-ro", "--probe", "auto_marker=800900:4", "--probe-every", "3000"]
+            write_prg(prg, [0x23FC, 0x4641, 0x4C43, marker >> 16, marker & 0xFFFF, 0x4267, 0x4E41])
+            write_floppy(disk, {"AUTO/CHECK.PRG": prg.read_bytes()}, high_density=args.hd)
+            media = ["--disk", str(disk), "--disk-ro", "--probe", f"auto_marker={marker:x}:4",
+                     "--probe-every", "3000"]
         run = subprocess.run([str(HEADLESS), str(rom), "--machine", "falcon",
                               "--mem", mem, *media, "--frames", "3250",
                               "--dump-at", "2999", "42e", "4", str(d / "phystop"),
@@ -76,8 +81,8 @@ def main() -> int:
             phystop = int.from_bytes((d / "phystop").read_bytes(), "big")
             if phystop != (int(mem[:-1]) << 20):
                 raise ValueError(f"TOS phystop is ${phystop:08x} for {mem} RAM")
-            if mem == "14m" and "auto_marker=0x46414c43" not in (run.stdout + run.stderr).lower():
-                raise ValueError("floppy AUTO program did not write the expected marker in high ST-RAM")
+            if (mem == "14m" or args.hd) and "auto_marker=0x46414c43" not in (run.stdout + run.stderr).lower():
+                raise ValueError("floppy AUTO program did not write the expected marker")
             if ink_hash(d / "desktop03000.ppm", 0, 0, 240, 8) != MENU_SHA256:
                 raise ValueError("desktop menu pixels differ at frame 3000")
             if ink_hash(d / "desk.ppm", 40, 11, 120, 8) != DESK_INFO_SHA256:
@@ -85,7 +90,8 @@ def main() -> int:
         except (OSError, ValueError) as exc:
             print(f"FAIL: {exc}", file=sys.stderr)
             return 1
-    print(f"PASS: {rom.name}, {mem} RAM identified by TOS, GEM desktop and Desk menu")
+    hd = ", AUTO program read from a 1.44 MB floppy" if args.hd else ""
+    print(f"PASS: {rom.name}, {mem} RAM identified by TOS, GEM desktop and Desk menu{hd}")
     return 0
 
 

@@ -273,6 +273,8 @@ FULL = FAST + [
      [sys.executable, str(TOOLS / "run_falcon_boot.py"), "404"]),
     ("Falcon030 TOS 4.04, 14 Mio (mémoire haute et menu Desk)",
      [sys.executable, str(TOOLS / "run_falcon_boot.py"), "404", "--mem", "14m"]),
+    ("Falcon030 TOS 4.04, disquette HD 1,44 Mo (densité $FF860E)",
+     [sys.executable, str(TOOLS / "run_falcon_boot.py"), "404", "--hd"]),
     ("NetUSBee USB4TOS (clavier, souris, fichiers disque via les pilotes réels)",
      [sys.executable, str(TOOLS / "run_netusbee_boot.py")]),
     # Traces temporelles contre Hatari : références publiques, pas d'oracle local

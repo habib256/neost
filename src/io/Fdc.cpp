@@ -1202,9 +1202,14 @@ void Fdc::bufferAdd(uint8_t b) {
 // FCCLK (entrée CLK de l'AJAX U409) et HD A SEL (J401 broche 2).
 // [C] TOS 3.06 bios/floppy.S : denselect $FF860E prend $0000 ou $0003 ;
 // go2trac2 alterne les deux valeurs si le contrôleur ne lit aucun ID.
+// Falcon : [B] Atari Falcon030 Service Guide C303062-001 § 2.1.5.10, broche 112 du
+// COMBO : « FCCLK — 32 Mhz clock divided by 1, 2, or 4 as selected by the floppy density
+// select register » ; § 2.3.2 : AJAX 1,44 Mo. [D] Hatari fdc.c:1968-1995 @ a03cd7c3 : même
+// règle que le Mega STE (DD ⇔ $FF860E & 3 = 0, HD et ED ⇔ 3). [F] Valeur de $FF860E qui
+// choisirait /1 (ED, U57 segment 5 « Quad Density ») : non documentée, ED traité comme HD.
 bool Fdc::canHandleDensity() const {
     const bool tt = bus_.machine == MachineType::Tt;
-    if (!tt && bus_.machine != MachineType::MegaSte) return true;
+    if (!tt && bus_.machine != MachineType::MegaSte && bus_.machine != MachineType::Falcon) return true;
     if (driveSel_ < 0) return true;
     if (tt && !bus_.ttHdFloppy()) return drive_[driveSel_].density == 1;
     if (drive_[driveSel_].density == 1) return (densityMode_ & 0x03) == 0x00;
@@ -1239,13 +1244,21 @@ int Fdc::bytesPerTrackStx(int track, int side) const {
 // Arrondi par événement comme FDC_FdcCyclesToCpuCycles (fdc.c:1009-1021).
 // Horloge bus : celle du quartz en service (neost::pacing::busHzExact, 8 021 247 au défaut) ;
 // SCLK, oscillateur à part, ne la suit pas.
+// Falcon : FCCLK = 32 MHz / 4 en DD ([B] SG C303062-001 § 2.1.5.10, cf. canHandleDensity),
+// du même oscillateur que l'unité du Scheduler (32 MHz / 4) : aucune conversion. En HD,
+// FCCLK / 2 double le débit, porté par densityFactor() comme sur TT. [D] Hatari
+// fdc.c:1012-1056 @ a03cd7c3 (FDC_Freq « 16 MHz ? » et délais × 2) revient au même
+// rythme de 8 MHz.
+static bool fdcClockIsBusClock(MachineType m) {
+    return m == MachineType::St || m == MachineType::MegaSt || m == MachineType::Falcon;
+}
 int64_t Fdc::fdcToBusCycles(int64_t cycles) const {
-    if (bus_.machine == MachineType::St || bus_.machine == MachineType::MegaSt) return cycles;
+    if (fdcClockIsBusClock(bus_.machine)) return cycles;
     const int64_t bus = neost::pacing::busHzExact();
     return (cycles * bus + 8010613 / 2) / 8010613;
 }
 int64_t Fdc::busToFdcCycles(int64_t cycles) const {
-    if (bus_.machine == MachineType::St || bus_.machine == MachineType::MegaSt) return cycles;
+    if (fdcClockIsBusClock(bus_.machine)) return cycles;
     const int64_t bus = neost::pacing::busHzExact();
     return (cycles * 8010613 + bus / 2) / bus;
 }
@@ -3409,7 +3422,11 @@ void Fdc::transitionSetState(int drive, int phase) {
 // =============================================================================
 uint8_t Fdc::read8(uint32_t addr) {
     // $FF8604/06 : accès octet → bus error sur ST (registres mot-seulement, cf. fdc.c).
-    if (bus_.ioAccessWidth() == 1) {
+    // Sauf sur Falcon : [A] relevés sur machine réelle tests/buserror/results/fal_n_b.txt et
+    // fal_c_b.txt (archivés dans Hatari @ a03cd7c3) — aucune faute en LECTURE octet de
+    // $FF8604 à $FF860F, en mode natif comme compatible. [D] Hatari fdc.c:4846 et 5058
+    // @ a03cd7c3 : même exception. (Sur TT la carte des bus errors faute avant d'arriver ici.)
+    if (bus_.ioAccessWidth() == 1 && bus_.machine != MachineType::Falcon) {
         const unsigned off = addr & 0xF;
         if (off >= 4 && off <= 7 && bus_.cpu) {
             if (bus_.cpu->triggerBusError(addr, false)) return 0;
@@ -3506,6 +3523,10 @@ uint8_t Fdc::read8(uint32_t addr) {
 }
 
 void Fdc::write8(uint32_t addr, uint8_t v) {
+    // Écriture octet de $FF8604-07 : bus error sur toutes les machines, Falcon compris.
+    // [D] Hatari fdc.c:4759-4762 et 5008-5011 @ a03cd7c3, sans exception Falcon.
+    // [F] Les relevés fal_*_b ne couvrent que les lectures. Tranché par : buserr_b.s
+    //     modifié pour écrire, exécuté sur un Falcon.
     if (bus_.ioAccessWidth() == 1) {
         const unsigned off = addr & 0xF;
         if (off >= 4 && off <= 7 && bus_.cpu) {
