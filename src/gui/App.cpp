@@ -853,7 +853,6 @@ void App::applyConfig() {
             const auto want = A.resolvePath(cfg.scsi);
             if (want != scsi.mountedPath() && !scsi.mount(want)) cfg.scsi = scsi.mountedPath();
         }
-    }
         for (int id = 1; id < TtScsi::kInitiatorId; ++id) {
             auto& key = cfg.scsiIds[size_t(id)];
             if (key.empty()) {
@@ -863,6 +862,7 @@ void App::applyConfig() {
                 if (want != scsi.mountedPath(id) && !scsi.mount(want, id)) key = scsi.mountedPath(id);
             }
         }
+    }
     A.usatanApply();
     machine.mfp.setColorMonitor(!cfg.mono);
     machine.fdc.setFastFdc(cfg.fastfdc);   // ré-applique le FDC rapide après reconfig

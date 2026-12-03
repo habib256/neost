@@ -80,9 +80,9 @@ struct ConfigUi {
     std::string reqMountA, reqMountB, reqMountCart, reqMountGemdos, reqMountAcsi, reqMountScsi;
     bool reqEjectA = false, reqEjectB = false, reqEjectCart = false;
     bool reqEjectGemdos = false, reqEjectAcsi = false, reqEjectScsi = false;
-    int  reqModem = -1;                   // modem Hayes RS-232 (0/1)
     std::array<std::string, 7> reqMountScsiIds;   // cibles SCSI 1 à 6 du TT ([0] inutilisé)
     std::array<bool, 7> reqEjectScsiIds{};
+    int  reqModem = -1;                   // modem Hayes RS-232 (0/1)
     int  reqEther = -1;                   // EtherNEC NE2000 (0/1)
     // Sorties MIDI (page Sound) : synthé GM, port CoreMIDI, MT-32 (0/1) ; modèle 0 auto/1 MT-32/2 CM-32L.
     int  reqMidiOutGm = -1, reqMidiOutPort = -1, reqMidiOutMt32 = -1, reqMt32Model = -1;

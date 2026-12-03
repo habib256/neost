@@ -602,11 +602,11 @@ int appInit(App& A, int argc, char** argv) {
             std::fprintf(stderr, "[main] SCSI: %d partition(s)\n", machine.bus.ttScsi.partitionCount());
         else cfg.scsi.clear();
     }
-    A.usatanApply();
     for (int id = 1; machine.machineType() == MachineType::Tt && id < TtScsi::kInitiatorId; ++id) {
         auto& key = cfg.scsiIds[size_t(id)];
         if (!key.empty() && !machine.bus.ttScsi.mount(A.resolvePath(key), id)) key.clear();
     }
+    A.usatanApply();
     // Modem Hayes (modem= dans neost.cfg) : commandes AT sur l'USART → pont TCP.
     // Branché, comme le reste du réseau, par applyPeripherals ci-dessous.
     // EtherNEC (ethernec= dans neost.cfg) : NE2000 sur le port cartouche. Backend

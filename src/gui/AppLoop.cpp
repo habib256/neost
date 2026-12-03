@@ -2559,7 +2559,6 @@ static void consumeMediaRequests(App& A, Frame& F) {
             A.stateMsg = "Could not save SCSI image"; A.stateMsgFrames = 120;
         }
     }
-}
     for (int id = 1; id < TtScsi::kInitiatorId; ++id) {
         auto& want = F.reqMountScsiIds[size_t(id)];
         if (!want.empty() && machine.machineType() == MachineType::Tt) {
@@ -2580,6 +2579,7 @@ static void consumeMediaRequests(App& A, Frame& F) {
             }
         }
     }
+}
 
 
 // Requêtes : moniteur, rebuild, resets (en fin de tour, hors rendu ImGui).

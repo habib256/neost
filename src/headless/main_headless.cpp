@@ -1625,14 +1625,14 @@ int main(int argc, char** argv) {
     bool        gemdosRo = false;                // --gemdos-ro : lecteur GEMDOS protégé en écriture
     std::string configuredScsi;                 // image mémorisée pour le profil TT
     std::string scsiImg;                         // --scsi IMG : image SCSI TT
+    std::array<std::string, 7> scsiMore;         // --scsi N:IMG, cibles 1 à 6 (scsiN= du cfg)
+    std::array<std::string, 7> configuredScsiMore;
     std::string acsiImg;                         // --acsi IMG : image disque dur ACSI (cible 0)
     bool        modemFlag      = false;          // --modem : modem Hayes sur l'USART
     bool        ethernecFlag   = false;          // --ethernec : NE2000 port cartouche
     bool        netusbeeFlag   = false;          // --netusbee : NE2000 + ISP1160 port cartouche
     std::string usbSpecs[2];
     bool        slirpFlag      = false;          // --slirp : NAT user-mode (Internet réel)
-    std::array<std::string, 7> scsiMore;         // --scsi N:IMG, cibles 1 à 6 (scsiN= du cfg)
-    std::array<std::string, 7> configuredScsiMore;
     bool        slirpRestricted = false;
     bool        natAllowLoopback = false;
     std::string natForwards;         // publications explicites de ports hôte
@@ -2232,6 +2232,8 @@ int main(int argc, char** argv) {
             if (fc.gemdosRo)        gemdosRo = true;
             if (!fc.acsi.empty())   acsiImg = resolve(fc.acsi);
             if (!fc.scsi.empty()) { configuredScsi = resolve(fc.scsi); scsiImg.clear(); }
+            for (int id = 1; id < TtScsi::kInitiatorId; ++id)
+                if (!fc.scsiIds[id].empty()) { configuredScsiMore[id] = resolve(fc.scsiIds[id]); scsiMore[id].clear(); }
             modemFlag    = fc.modem;
             ethernecFlag = fc.ethernec;
             netusbeeFlag = fc.netusbee;
@@ -2249,8 +2251,6 @@ int main(int argc, char** argv) {
             if (!fc.mem.empty()) { ramBytes = parseRamBytes(fc.mem); ramSpecified = true; }
             if (fc.ttRamMiB >= 0) ttRamBytes = std::size_t(fc.ttRamMiB) << 20;
             ttRamFromCfg = true;
-            for (int id = 1; id < TtScsi::kInitiatorId; ++id)
-                if (!fc.scsiIds[id].empty()) { configuredScsiMore[id] = resolve(fc.scsiIds[id]); scsiMore[id].clear(); }
             falconNvram = fc.falconNvram;
             ttNvram = fc.ttNvram;
             if (!fc.cpu.empty())     cpuCore  = Cpu68k::parseCore(fc.cpu.c_str());
@@ -2742,6 +2742,9 @@ int main(int argc, char** argv) {
             scsiMounted = true;
         }
     }
+    if (scsiMounted)
+        std::fprintf(stderr, "[headless] TT SCSI: %d partition(s) detected\n",
+                     machine.bus.ttScsi.partitionCount());
     // Disque dur ACSI (--acsi/--hd) : le TOS détecte le périphérique, lit la table de
     // partitions et monte les partitions FAT (C:, D:…). Indépendant du GEMDOS HD.
     // Image introuvable : même règle que --disk — le run échoue au lieu de démarrer
@@ -2764,9 +2767,6 @@ int main(int argc, char** argv) {
             std::fprintf(stderr, "[headless] --ultrasatan-id must be 0-6\n");
             return 2;
         }
-    if (scsiMounted)
-        std::fprintf(stderr, "[headless] TT SCSI: %d partition(s) detected\n",
-                     machine.bus.ttScsi.partitionCount());
         machine.enableUltraSatan(ultrasatanId);
         if (acsiMount(sd1Img, ultrasatanId, "--sd1"))
             std::fprintf(stderr, "[headless] UltraSatan slot 1: %s\n", sd1Img.c_str());
@@ -3311,6 +3311,12 @@ int main(int argc, char** argv) {
                       + " gemdos=" + orDash(gemdosDir)
                       + " acsi=" + orDash(acsiImg)
                       + (machType == MachineType::Tt ? " scsi=" + orDash(scsiImg) : std::string())
+                      + [&] {                              // cibles SCSI 1 à 6 montées
+                            std::string more;
+                            for (int id = 1; machType == MachineType::Tt && id < TtScsi::kInitiatorId; ++id)
+                                if (!scsiMore[id].empty()) more += " scsi" + std::to_string(id) + "=" + scsiMore[id];
+                            return more;
+                        }()
                       + (machType == MachineType::Tt ? (ttHdFloppy ? " ttfloppy=hd" : " ttfloppy=dd") : "")
                       + " fdcseed=" + (haveFdcSeed ? std::to_string(fdcSeed) : std::string("-"))
                       + " quartz=" + neost::pacing::quartzInfo(neost::pacing::quartz()).name
@@ -3371,12 +3377,6 @@ int main(int argc, char** argv) {
         if (buttonAtFrame >= 0) late("--button-at", buttonAtFrame);
         if (loopback && loopbackAtFrame >= frames)
             std::fprintf(stderr, "[headless] WARNING: --loopback would plug at frame %d, never "
-                      + [&] {                              // cibles SCSI 1 à 6 montées
-                            std::string more;
-                            for (int id = 1; machType == MachineType::Tt && id < TtScsi::kInitiatorId; ++id)
-                                if (!scsiMore[id].empty()) more += " scsi" + std::to_string(id) + "=" + scsiMore[id];
-                            return more;
-                        }()
                                  "reached (--frames %d)\n", loopbackAtFrame, frames);
     }
     int  framesRun = 0;           // trames RÉELLEMENT exécutées (un break peut écourter)
