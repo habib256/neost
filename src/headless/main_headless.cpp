@@ -1076,6 +1076,7 @@ int netusbeeSelfTest(Machine& machine) {
         StateArchive out = StateArchive::saver(blob);
         machine.isp1160.serialize(out);
         Isp1160 copy;
+        copy.setEnabled(true);   // même carte que la session : l'état ne change pas sa présence
         copy.attach(0,UsbDevice::Kind::Keyboard);
         copy.attach(1,UsbDevice::Kind::Storage,diskPath.string());
         StateArchive in = StateArchive::loader(blob.data(), blob.size());
