@@ -13,6 +13,12 @@ la TT-RAM, le SCSI et la reprise. Les extensions Falcon restent au § 10.
 
 | Priorité et état | Chantier | Critère de clôture |
 | --- | --- | --- |
+| **P2 ⭘** | **Cibles SCSI 1 à 6 dans libretro** | Le contenu libretro ne monte que la cible 0 (headless, `neost.cfg` et GUI en montent sept). Choisir un format de contenu (liste de disques durs ou sous-système) avant de porter copies privées et bases d’état des autres cibles. |
+| **P2 ⭘** | **Modem Hayes sur Modem 2** | Le modem ne parle qu’à un USART de MFP (`--modem-port st` ou `serial1`). Une interface de port commune au MFP et au SCC le brancherait sur le canal B, avec DCD et la sonnerie sur GPIP3 (`Machine::setTtRingIndicator`). |
+| **P3 ⭘** | **Option FPU 68881 du TT** | [B] Manuel matériel § II.2 : 68881 ou 68882 ; la production porte un 68882, seul modèle offert. |
+| **P3 ⭘** | **Octets vides des E/S du TT** | `$FF8716-871F`, `$FF8C16-8C1F`, `$FF8C88-8C8F`, `$FF820B/0C/8261/8266-827F` : Hatari rend `$00` [D], NeoST n’est pas relevé. Ne rien changer sans source ≥ D notée comme telle. |
+| **P2 ⏸ schéma** | **Retard XSINT → TAI sur TT** | [B] Schéma f. 3 : U309 (74LS164) cadencé par CLK2, QH sur TAI. Les entrées A/B et la seconde entrée de U907C ne se lisent pas sur le scan. Un scan plus fin ou une sonde sur TAI fixera la polarité et le sort d’une trame en boucle. |
+| **P2 ⏸ matériel** | **Diviseur du son DMA du TT** | Horloge CLK16F [B], diviseurs /640 [D] Hatari : mesurer 50 337 Hz contre 50 066 Hz à la sortie audio d’un TT. |
 | **P1 ⏸ pilote** | **Compatibilité LocalTalk** | Rejouer une session avec un pilote LocalTalk tiers. Les cartouches du banc échangent RTS, CTS et données LLAP après sélection du LAN. La réception d’une trame interrompue et les collisions restent à comparer au réseau physique. |
 | **P1 ⏸ matériel** | **Décodage de la ST-RAM** | Relever les alias à 4 Kio et à 8 Mio avant et après écriture de $FF8001 sur une carte 2 + 2 Mio. Le manuel ne précise pas le décodage de la dernière fenêtre sur cette variante. |
 | **P1 ⏸ matériel** | **Balayage couleur et ECL** | Dater DE, HBL, VBL, les lectures du FIFO et une écriture de mode en cours de ligne. Relever la couleur initiale du sample-and-hold après le retour horizontal. |

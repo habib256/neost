@@ -33,6 +33,10 @@
   `--modem-port serial1` ; banc `tools/run_tt_serial.py`.
 - **Frontends du TT.** NVRAM sur pile en `RETRO_MEMORY_SAVE_RAM` dans libretro ; lecteur DD ou
   HD dans l'interface, `neost.cfg` (`tt_floppy`) et libretro.
+- **68030 sous PMMU.** Selftests d'une lecture utilisateur de `$0` complétée par le gestionnaire
+  (DF effacé, RTE) et d'une sonde VME par page traduite suivie de PTESTR (cas des commits Hatari
+  ceb05b1d et 19c24878). Retard XSINT → TAI : l'horloge CLK2 de U309 est lue sur le schéma f. 3,
+  le reste ne l'est pas, modèle inchangé.
 
 ## 2026-12-03 — Chasse aux bugs en cinq zones ; Moira `5011f37f` ; format d'état v73
 

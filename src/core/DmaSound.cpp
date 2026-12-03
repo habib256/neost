@@ -89,6 +89,17 @@ void DmaSound::setMfp(Mfp* m) {
 // MFP — GPIP7 (XOR détection moniteur) ET TAI du Timer A (event-count) — donc chaque
 // transition pilote les deux. C'est la transition vers 0 (fin de trame, AER GPIP4=0 par
 // défaut) qui décompte le Timer A pour le double-buffering audio STE.
+// TT : le TAI du MFP-ST ne reçoit pas XSINT directement.
+// [B] Schéma TT030/32 C301762-001 rév. G, feuille 3 : registre à décalage U309 (74LS164),
+//     horloge (broche 8) = CLK2, la même ligne que l'horloge du YM, soit 32 215 905 / 16 Hz ;
+//     huit étages font 32 cycles de la grille. QH (broche 13) va au TAI (broche 22) du MFP-ST,
+//     CLR à la sortie de U907C (74LS86), dont une entrée est tirée à VCC. GPIP7 reçoit
+//     XMONO ⊕ la même sortie (U907D).
+// [D] Hatari dmaSnd.c:497-506 @ a03cd7c3 : huit décalages à 2 MHz, non modélisés.
+// [F] Les entrées A/B de U309 et la seconde entrée de U907C ne se lisent pas avec certitude
+//     sur le scan : la polarité de TAI et le sort d'une impulsion courte de XSINT (trame en
+//     boucle) restent ouverts. Le modèle garde TAI = XSINT sans retard. Tranché par : une
+//     lecture du schéma à meilleure résolution, ou la sonde de TAI sur la carte.
 void DmaSound::setXsint(bool level) {
     if (level == xsint_) return;                  // pas de transition → rien à faire
     xsint_ = level;

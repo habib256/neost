@@ -84,6 +84,11 @@ invalide le mot long concerné lorsqu’une écriture partielle rate le tag
 avec l’allocation sur écriture activée.
 [Détails et tests du cœur Moira](../extern/moira/NEOST_VENDOR.md)
 
+Le selftest `testTtMmu030` rejoue sur la carte TT deux cas relevés par Hatari
+(commits ceb05b1d et 19c24878). Une lecture utilisateur de `$0`, zone superviseur,
+est complétée par le gestionnaire qui efface DF et fournit la donnée. Une sonde
+du VME par une page traduite empile l’adresse logique, et PTESTR la retrouve.
+
 ## Amorçage avec EmuTOS
 
 La ROM libre EmuTOS 1.4 `etos512us.img` (512 Kio) atteint le bureau GEM
@@ -333,6 +338,13 @@ et la ROM restent cachables. [B] Manuel matériel § V, p. 21-22, colonne
 « cacheable » ; schéma, feuille 2, sortie XCIIN du MCU. Le selftest lit deux fois
 le compteur du Timer A, cache de données actif, et vérifie qu’une lecture de
 ST-RAM reste servie par le cache.
+
+Sur TT, XSINT n’atteint pas directement le TAI du MFP-ST. [B] Schéma, feuille 3 :
+le registre à décalage U309 (74LS164) est cadencé par CLK2, quartz divisé par 16,
+et sa sortie QH attaque TAI ; huit étages font 32 cycles de la grille. [F] Ses
+entrées A et B et la seconde entrée de la porte U907C ne se lisent pas sur le scan.
+NeoST garde donc TAI = XSINT sans retard, comme Hatari, qui décrit le même retard
+sans le modéliser.
 
 ### Stimuli de mesure pour vidéo, DMA et interruptions
 
