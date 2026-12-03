@@ -2267,6 +2267,7 @@ int main(int argc, char** argv) {
             if (!fc.machine.empty()) machType = parseMachine(fc.machine.c_str());
             if (!fc.mem.empty()) { ramBytes = parseRamBytes(fc.mem); ramSpecified = true; }
             if (fc.ttRamMiB >= 0) ttRamBytes = std::size_t(fc.ttRamMiB) << 20;
+            if (!ttFloppySpecified) ttHdFloppy = !fc.ttFloppyDd;
             ttRamFromCfg = true;
             falconNvram = fc.falconNvram;
             ttNvram = fc.ttNvram;

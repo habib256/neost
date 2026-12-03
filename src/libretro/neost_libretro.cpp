@@ -242,6 +242,10 @@ void buildOptions(int lang) {
     defs.push_back(def("neost_tt_ram", T("TT-RAM (restart)", "TT-RAM (redémarrage)"),
         T("Fast RAM installed on the TT030.", "Mémoire rapide installée sur le TT030."),
         "system", {{"0", off}, {"4m", "4 MiB"}, {"16m", "16 MiB"}}, "0"));
+    defs.push_back(def("neost_tt_floppy", T("TT floppy drive (restart)", "Lecteur de disquette du TT (redémarrage)"),
+        T("1.44 MB HD drive with the AJAX controller, or the 720 KB DD drive of the first TT030.",
+          "Lecteur HD 1,44 Mo avec le contrôleur AJAX, ou le lecteur DD 720 Ko des premiers TT030."),
+        "system", {{"hd", T("1.44 MB HD", "1,44 Mo HD")}, {"dd", T("720 KB DD", "720 Ko DD")}}, "hd"));
     defs.push_back(def("neost_monitor", T("Monitor (restart)", "Moniteur (redémarrage)"),
         T("Colour or monochrome. On the TT030, choose between VGA and 1280×960 ECL.",
           "Couleur ou monochrome. Sur TT030, choix entre VGA et ECL 1280×960."),
@@ -679,6 +683,28 @@ std::string diskLabel(unsigned i) {
 bool isFloppyExt(const std::string& e) {
     return e == ".st" || e == ".msa" || e == ".dim" || e == ".stx" || e == ".ipf";
 }
+// NVRAM du TT (50 octets sur pile du MC146818A) exposée comme RETRO_MEMORY_SAVE_RAM : le
+// frontend la lit et l'écrit dans son fichier de sauvegarde. Le tampon suit la RTC à la fin
+// de chaque trame ; ce que le frontend y dépose après le chargement entre dans la RTC à la
+// première trame, avant que le TOS ne la lise. Un redémarrage dans la session garde le contenu.
+std::array<uint8_t, 50> g_ttNvram{};
+bool g_ttNvramValid = false, g_ttNvramPending = false;
+void ttNvramFromMachine(Machine& m) {
+    const std::string hex = m.bus.ttRtc().batteryImage();
+    for (std::size_t i = 0; i < g_ttNvram.size() && 2 * i + 1 < hex.size(); ++i)
+        g_ttNvram[i] = uint8_t(std::stoi(hex.substr(2 * i, 2), nullptr, 16));
+}
+void ttNvramToMachine(Machine& m) {
+    static const char digits[] = "0123456789abcdef";
+    std::string hex;
+    for (uint8_t v : g_ttNvram) { hex.push_back(digits[v >> 4]); hex.push_back(digits[v & 15]); }
+    m.bus.ttRtc().loadBatteryImage(hex);
+}
+void ttNvramAttach(Machine& m) {
+    if (!g_ttNvramValid) { ttNvramFromMachine(m); g_ttNvramValid = true; }
+    g_ttNvramPending = true;
+}
+
 bool isHardDiskExt(const std::string& e) { return e == ".hd" || e == ".vhd" || e == ".raw" || e == ".acsi" || e == ".scsi"; }
 
 // Un programme quelconque (même ambigu ou utilitaire) à la racine ou dans un dossier :
@@ -1924,6 +1950,10 @@ bool loadContent(const char* path) {
     if (machine == MachineType::Tt) {
         const auto fast = optionValue("neost_tt_ram", "0");
         m.setTtRamSize(fast == "16m" ? 16u << 20 : fast == "4m" ? 4u << 20 : 0);
+        m.bus.setTtHdFloppy(optionValue("neost_tt_floppy", "hd") != "dd");
+        // NVRAM sur pile : le tampon de sauvegarde du frontend (RETRO_MEMORY_SAVE_RAM)
+        // passe dans la nouvelle machine à la première trame (cf. retro_run).
+        ttNvramAttach(m);
     }
     // Un état d'un autre joueur (jeu en réseau) nomme SES copies privées : chercher ici
     // la copie de même nom, sinon la disquette de même nom de la liste (copiée alors).
@@ -2447,6 +2477,7 @@ RETRO_API void retro_unload_game(void) {
     g_s.playlist.clear();
     g_s.loaded = false;
     g_cheats.reset();   // les triches d'un jeu n'écrivent pas dans le suivant
+    g_ttNvramValid = g_ttNvramPending = false;   // la NVRAM d'un contenu ne passe pas au suivant
 }
 
 RETRO_API unsigned retro_get_region(void) {
@@ -2458,6 +2489,7 @@ RETRO_API void retro_run(void) {
     bool updated = false;
     if (g_env(RETRO_ENVIRONMENT_GET_VARIABLE_UPDATE, &updated) && updated) readRuntimeOptions();
     Machine& m = *g_s.machine;
+    if (g_ttNvramPending && m.bus.machine == MachineType::Tt) { ttNvramToMachine(m); g_ttNvramPending = false; }
     applyInput();
     // Aide ouverte avec l'option de pause : rien d'émulé, l'image précédente sous l'aide.
     // L'état du clavier virtuel est dans l'état sérialisé : la pause se rejoue aussi.
@@ -2517,6 +2549,7 @@ RETRO_API void retro_run(void) {
     presentVideo(shown);
     presentAudio(heard);
     updateDriveLeds(*g_s.machine);
+    if (g_s.machine->bus.machine == MachineType::Tt && !g_ttNvramPending) ttNvramFromMachine(*g_s.machine);
 }
 
 // --- États (règle 3) -----------------------------------------------------------------
@@ -2803,11 +2836,17 @@ RETRO_API void retro_cheat_set(unsigned index, bool enabled, const char* code) {
 }
 
 RETRO_API void* retro_get_memory_data(unsigned id) {
-    if (!g_s.machine || id != RETRO_MEMORY_SYSTEM_RAM) return nullptr;
+    if (!g_s.machine) return nullptr;
+    if (id == RETRO_MEMORY_SAVE_RAM)
+        return g_s.machine->bus.machine == MachineType::Tt ? g_ttNvram.data() : nullptr;
+    if (id != RETRO_MEMORY_SYSTEM_RAM) return nullptr;
     return g_s.machine->bus.ram.data();
 }
 
 RETRO_API size_t retro_get_memory_size(unsigned id) {
-    if (!g_s.machine || id != RETRO_MEMORY_SYSTEM_RAM) return 0;
+    if (!g_s.machine) return 0;
+    if (id == RETRO_MEMORY_SAVE_RAM)
+        return g_s.machine->bus.machine == MachineType::Tt ? g_ttNvram.size() : 0;
+    if (id != RETRO_MEMORY_SYSTEM_RAM) return 0;
     return g_s.machine->bus.ram.size();
 }

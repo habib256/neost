@@ -177,6 +177,7 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         ui.pendMachine = cfg.machine; ui.pendMem = cfg.mem;
         ui.pendRom = cfg.rom;         ui.pendFpu = cfg.fpu;
         ui.pendTtRamMiB = cfg.ttRamMiB;
+        ui.pendTtFloppyDd = cfg.ttFloppyDd;
         ui.pendQuartz = cfg.quartz;
         ui.pendInit = true;
     }
@@ -333,6 +334,12 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
             ImGui::RadioButton("None", &ui.pendTtRamMiB, 0);
             ImGui::RadioButton("4 MB##tt", &ui.pendTtRamMiB, 4);
             ImGui::RadioButton("16 MB##tt", &ui.pendTtRamMiB, 16);
+            // Lecteur de disquette : HD 1,44 Mo avec l'AJAX (défaut) ou DD 720 Ko des
+            // premiers TT (docs/TT_BRINGUP.md, « Lecteur de disquette DD ou HD »).
+            ImGui::Separator();
+            ImGui::TextDisabled("Floppy drive");
+            if (ImGui::RadioButton("1.44 MB HD (AJAX)", !ui.pendTtFloppyDd)) ui.pendTtFloppyDd = false;
+            if (ImGui::RadioButton("720 KB DD (early TT)", ui.pendTtFloppyDd)) ui.pendTtFloppyDd = true;
             break;
         }
         ImGui::Separator();
@@ -1144,6 +1151,7 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
     if (ui.pendMachine != cfg.machine) ++pending;
     if (ui.pendMem     != cfg.mem)     ++pending;
     if (ui.pendTtRamMiB != cfg.ttRamMiB) ++pending;
+    if (ui.pendTtFloppyDd != cfg.ttFloppyDd) ++pending;
     if (ui.pendFpu     != cfg.fpu)     ++pending;
     if (ui.pendQuartz  != cfg.quartz)  ++pending;
     if (!sameRom(ui.pendRom, cfg.rom, A.exeDir)) ++pending;

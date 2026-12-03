@@ -365,7 +365,9 @@ libre et vérifie également le format des captures Centronics à 2, 4 et 10 Mio
 
 Le profil TT utilise par défaut le lecteur 1,44 Mo et le contrôleur
 AJAX. L’option headless `--tt-floppy dd` reproduit le lecteur 720 Kio
-des premiers TT. Un état sauvegardé exige le même type de lecteur.
+des premiers TT. La clé `tt_floppy=dd` de `neost.cfg`, le choix « Floppy
+drive » de la page Machine et l’option libretro « TT floppy drive » font
+de même. Un état sauvegardé exige le même type de lecteur.
 
 [B] Le kit Atari CA401220-001 demande un AJAX C302096-001, TOS 3.06 et
 le segment 7 de J203 sur ON. Sur le schéma TT030/32 C301762-001 rév. G

@@ -520,6 +520,7 @@ int appInit(App& A, int argc, char** argv) {
                                           machType0);   // RAM + cœur + modèle (cfg, ajusté au TOS)
     Machine& machine = *A.machine;
     if (machType0 == MachineType::Tt) machine.setTtRamSize(std::size_t(cfg.ttRamMiB) << 20);
+    machine.bus.setTtHdFloppy(!cfg.ttFloppyDd);
     A.rewind.setEnabled(cfg.rewind || A.rewindAt > 0);
     if (neost::log::verbose())
         std::fprintf(stderr, "[main] CPU core: %s | machine: %s | RAM: %s\n",

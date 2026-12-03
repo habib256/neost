@@ -330,6 +330,7 @@ void parseConfigLine(Config& c, std::string line) {
     else if (line.rfind("cpu=", 0)  == 0) c.cpu  = line.substr(4);
     else if (line.rfind("machine=", 0) == 0) c.machine = line.substr(8);
     else if (line.rfind("mem=", 0)  == 0) c.mem  = line.substr(4);
+    else if (line.rfind("tt_floppy=", 0) == 0) c.ttFloppyDd = line.substr(10) == "dd";
     else if (line.rfind("tt_ram=", 0) == 0) {
         const auto size = line.substr(7);
         c.ttRamMiB = size == "16m" ? 16 : size == "4m" ? 4 : 0;
@@ -475,6 +476,7 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
       << "\nmono=" << (w.mono ? 1 : 0)
       << "\ncpu=" << oneLine(w.cpu) << "\nmachine=" << oneLine(w.machine) << "\nmem=" << oneLine(w.mem)
       << "\ntt_ram=" << (w.ttRamMiB == 16 ? "16m" : w.ttRamMiB == 4 ? "4m" : "0")
+      << "\ntt_floppy=" << (w.ttFloppyDd ? "dd" : "hd")
       << "\nfpu=" << (w.fpu ? 1 : 0)
       << "\nquartz=" << oneLine(w.quartz)
       << "\njoyport=" << w.joyport

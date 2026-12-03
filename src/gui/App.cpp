@@ -793,6 +793,7 @@ void App::applyConfig() {
         romOk = machine.loadTos(romP);
     }
     if (machTypeR == MachineType::Tt) machine.setTtRamSize(std::size_t(cfg.ttRamMiB) << 20);
+    machine.bus.setTtHdFloppy(!cfg.ttFloppyDd);
     if (romOk) {
         A.hwTtRamMiB = cfg.ttRamMiB;
         A.hwRom = cfg.rom; A.hwMachine = cfg.machine; A.hwMem = cfg.mem; A.hwFpu = cfg.fpu;

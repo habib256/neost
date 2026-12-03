@@ -69,6 +69,7 @@ struct ConfigUi {
     // Réglages matériels EN ATTENTE (cf. « Appliquer et redémarrer »).
     std::string pendMachine, pendMem, pendRom;
     int pendTtRamMiB = 0;
+    bool pendTtFloppyDd = false;
     // Dernier changement de ROM fait par le choix de la machine (page Machine), à
     // afficher sous les boutons ; vide sinon. Cf. core/TosChoice.hpp.
     std::string romAutoNote;

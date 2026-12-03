@@ -648,6 +648,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
 - **Cible SCSI-2 du TT** (2026-12-04). START STOP UNIT, VERIFY(10), MODE SENSE 03h et 3Fh, MESSAGE REJECT des messages étendus. [Détail](TT_BRINGUP.md#commandes-et-messages-de-la-cible)
 - **Sept cibles SCSI** (2026-12-04). Headless, `neost.cfg` et interface ; pas encore libretro. [Détail](TT_BRINGUP.md#registre-de-contrôle-du-dmac-et-cibles-multiples)
 - **Ports série du TT** (2026-12-04). Captures de Serial 1 et Serial 2, modem Hayes sur Serial 1. [Banc](TT_BRINGUP.md#ports-série-serial-1-serial-2-et-modem-2)
+- **Frontends du TT** (2026-12-04). NVRAM dans libretro, lecteur DD ou HD dans l'interface, `neost.cfg` et libretro. [Détail](TT_BRINGUP.md#lecteur-de-disquette-dd-ou-hd)
 
 ## Interruptions (MFP 68901)
 

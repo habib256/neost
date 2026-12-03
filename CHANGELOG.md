@@ -31,6 +31,8 @@
   l'interface ; l'ID 7 du TT est refusé. TOS 3.06 amorce un disque placé en cible 3.
 - **Ports série du TT.** `--serial1-dump`, `--scc-a-dump` (prise Serial 2 seulement, selon PA7) et
   `--modem-port serial1` ; banc `tools/run_tt_serial.py`.
+- **Frontends du TT.** NVRAM sur pile en `RETRO_MEMORY_SAVE_RAM` dans libretro ; lecteur DD ou
+  HD dans l'interface, `neost.cfg` (`tt_floppy`) et libretro.
 
 ## 2026-12-03 — Chasse aux bugs en cinq zones ; Moira `5011f37f` ; format d'état v73
 

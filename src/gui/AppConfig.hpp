@@ -118,6 +118,7 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 std::string sd2;       // image SD du slot 2 de l'UltraSatan (cible 1 ; vide = slot vide)
                 std::string cpu = "moira"; std::string machine = "st";
                 int ttRamMiB = 0;
+                bool ttFloppyDd = false; // tt_floppy=dd : lecteur 720 Ko des premiers TT (défaut hd, AJAX)
                 std::string mem = "512k"; bool fpu = false;   // MC68881 Mega STE (cf. Fpu.hpp)
                 // Quartz maître (core/Pacing.hpp) : pal (défaut), 32042, 32216 ou auto.
                 std::string quartz = "pal";

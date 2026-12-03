@@ -1428,6 +1428,7 @@ static void consumeApplyRequests(App& A, Frame& F) {
             cfg.machine = cfgUi.pendMachine;
             cfg.mem     = cfgUi.pendMem;
             cfg.ttRamMiB = cfgUi.pendTtRamMiB;
+            cfg.ttFloppyDd = cfgUi.pendTtFloppyDd;
             cfg.fpu     = cfgUi.pendFpu;
             cfg.quartz  = cfgUi.pendQuartz;
             cfg.rom     = rom;
