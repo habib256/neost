@@ -236,8 +236,8 @@ Lots du 2026-12-02 et du 2026-12-03 (banc `tools/run_libretro.py` : 68 cas) :
     sous TOS 1.04). Il est dans la section GEMDOS de l'état (**format v72**, cas
     `autorun_runahead`) ;
   - un état se charge désormais pendant qu'une instruction est garée par un blit HOG
-    (l'instruction est abandonnée une fois l'état validé, la garde `inSlice_` du blitter
-    remise à zéro) ;
+    (l'instruction est abandonnée une fois l'état validé EN ENTIER, la garde `inSlice_` du
+    blitter baissée par l'abandon ; refusé, il la laisse garée et intacte) ;
   - **le module joue `runFrame` sans coroutine**, comme Android, le web et les builds ASan :
     chaque `retro_run` finit sur une frontière d'instruction et `retro_serialize` n'est plus
     jamais refusé pour une instruction garée. Émulation identique ; un blit de plusieurs

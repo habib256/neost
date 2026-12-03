@@ -326,18 +326,8 @@ int run(Machine& machine, const Options& opts) {
             if (!slots[s].used) { if (!reply("err slot " + a[0] + " is empty")) return 1; continue; }
             const std::vector<uint8_t>& st = slots[s].data;
             // Instruction garée (blit HOG à cheval sur la fin de trame) : « load » remplace
-            // TOUT l'état, comme un reset — l'instruction en cours n'a plus d'avenir. On
-            // valide d'abord l'en-tête (sans toucher la session : un état refusé ne doit
-            // pas couper le blit pour rien), puis on abandonne l'instruction et on charge.
-            // Avant, le refus de Machine::loadState (kParkedReason) remontait ici comme un
-            // « err » sans motif, et tools/opendst_explore.py s'arrête sur tout err.
-            if (machine.parkedInInstruction()) {
-                if (!machine.stateHeaderOk(st.data(), st.size())) {
-                    if (!reply("err load: " + machine.lastStateError())) return 1;
-                    continue;
-                }
-                machine.requestParkedAbort();   // headless : coroutine synchrone, abandon sur place
-            }
+            // TOUT l'état, l'instruction est abandonnée par loadState, une fois l'état
+            // accepté ; refusé, il laisse la session intacte.
             if (!machine.loadState(st.data(), st.size())) {
                 if (!reply("err load: " + (machine.lastStateError().empty()
                                            ? std::string("state rejected")

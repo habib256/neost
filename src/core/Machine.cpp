@@ -864,7 +864,11 @@ void Machine::runFrame() {
         // Web (JSPI) : l'instruction garée a été déroulée à sa reprise, après
         // requestParkedAbort — on remet ici ce qu'abortParked_ remet après un abandon
         // synchrone. L'appelant va remplacer l'état (reset, reconfiguration).
-        if (fiber_->takeAborted()) { sched.endRun(); frameInProgress_ = false; }
+        if (fiber_->takeAborted()) {
+            blitter.abandonSlice();
+            sched.endRun();
+            frameInProgress_ = false;
+        }
         return;
     }
     runFrameBody_();
@@ -891,8 +895,9 @@ void Machine::abortParked_() {
     // L'instruction coupée laisse le cœur au milieu d'un cycle : l'appelant (reset,
     // reconfiguration, destruction) remplace cet état. Les gardes RAII du chemin (cœur,
     // ordonnanceur) se sont restaurées au déroulement ; le reste est remis ici — le
-    // bloc CPU que runFrame n'a pas clos (endRun), la tranche du blitter (Blitter::reset
-    // baisse sa garde). La trame en cours est rouverte par le prochain runFrame.
+    // bloc CPU que runFrame n'a pas clos (endRun), la garde de tranche du blitter.
+    // La trame en cours est rouverte par le prochain runFrame.
+    blitter.abandonSlice();
     sched.endRun();
     frameInProgress_ = false;
 }
@@ -1570,7 +1575,18 @@ bool Machine::appendState_(std::vector<uint8_t>& out) {
     if (parkedInInstruction()) { lastStateError_ = kParkedReason; return false; }
     StateArchive ar = StateArchive::saver(out);
     serializeState(ar);
-    if (!ar.ok()) { out.resize(base); return false; }
+    if (!ar.ok()) {
+        out.resize(base);
+        if (const char* what = ar.rejected()) {
+            // Un état que le chargement refuserait n'est pas écrit. Le journal une fois
+            // par cause : l'anticipation et le retour arrière sauvent en continu.
+            lastStateError_ = std::string("This machine state cannot be saved (") + what + ")";
+            if (lastSaveReject_ != what) neost::log::err("[state] not saved: invariant %s\n", what);
+            lastSaveReject_ = what;
+        }
+        return false;
+    }
+    lastSaveReject_ = nullptr;
     cpuSectionBegin_ -= base;   // relevés par serializeState sur la taille totale de `out`
     cpuSectionEnd_ -= base;
     // Patch du CRC32 du payload à son offset fixe (le flux symétrique a écrit 0).
@@ -1757,57 +1773,85 @@ bool Machine::stateHeaderOk(const uint8_t* data, std::size_t n) {
 
 bool Machine::loadState(const uint8_t* data, std::size_t n) {
     if (!stateHeaderOk(data, n)) return false;
-    if (!dropParkedForLoad_()) return false;
+    if (!canLoadNow_()) return false;
     return loadStateBody_(data, n);
 }
 
-// Un état validé (en-tête, empreintes, CRC) remplace la machine entière : une instruction
-// garée (blit HOG à cheval sur la fin de trame) est abandonnée comme au reset, au lieu de
-// refuser la reprise. Refusée, la reprise arrêtait l'anticipation de RetroArch et
-// désynchronisait le netplay dès qu'une trame anticipée finissait garée (EmuTOS 256 Ko
-// sur STE efface l'écran au blitter ; campagne libretro du 2026-12-03). Sur le web
-// (JSPI), l'abandon attend la boucle de la page : la reprise reste refusée.
-bool Machine::dropParkedForLoad_() {
-    if (!parkedInInstruction()) return true;
-    if (!EmuFiber::synchronous()) { lastStateError_ = kParkedReason; return false; }
-    abortParked_();
-    return true;
+// Un état ACCEPTÉ remplace la machine entière : une instruction garée (blit HOG à cheval
+// sur la fin de trame) est abandonnée comme au reset, au lieu de refuser la reprise.
+// Refusée, la reprise arrêtait l'anticipation de RetroArch et désynchronisait le netplay
+// dès qu'une trame anticipée finissait garée (EmuTOS 256 Ko sur STE efface l'écran au
+// blitter ; campagne libretro du 2026-12-03). L'abandon n'a lieu qu'une fois le corps
+// accepté (loadStateBody_) : une reprise refusée laisse l'instruction garée, intacte.
+// Sur le web (JSPI), l'abandon attend la boucle de la page : la reprise reste refusée.
+bool Machine::canLoadNow_() {
+    if (!parkedInInstruction() || EmuFiber::synchronous()) return true;
+    lastStateError_ = kParkedReason;
+    return false;
 }
 
 // Restauration d'un état dont l'en-tête vient d'être validé (stateHeaderOk) : partagée
 // par loadState et loadStateWithMedia, qui la valide AVANT de remonter les disquettes
 // — la refaire doublait le CRC de l'état à chaque reprise.
 bool Machine::loadStateBody_(const uint8_t* data, std::size_t n) {
-    // Carte de chaleur : tout chargement (plus tôt OU plus tard, retour arrière compris)
-    // quitte la chronologie dont la carte gardait les accès.
-    cpu.heatNewEpoch();
     // Filet de sécurité : un load qui échoue à MI-restauration (ok_=false — champ
     // hors bornes détecté par un ar.check(), taille incohérente — ou exception
     // d'allocation) laisserait la machine à moitié mutée. On fige l'état courant
     // et on le rejoue (le backup vient d'être produit par ce même code → valide).
     // Ce tampon ne quitte JAMAIS la mémoire et son rejeu passe par StateArchive sans
     // repasser par l'en-tête : lui calculer un CRC ne protégeait rien et doublait
-    // presque le coût d'une reprise d'état. On sérialise donc à nu.
+    // presque le coût d'une reprise d'état. On sérialise donc à nu, et SANS contrôle
+    // (StateArchive::backupSaver) : la session se rend telle qu'elle était, y compris au
+    // milieu d'une instruction garée, dont la pile attend toujours.
     // Tampon MEMBRE, réutilisé : sa capacité survit d'un chargement à l'autre, si bien
     // qu'une reprise par trame (retour arrière, exécution anticipée de libretro) ne
     // réalloue plus ~1,9 Mo à chaque appel.
     std::vector<uint8_t>& backup = loadBackup_;
     backup.clear();
-    { StateArchive bar = StateArchive::saver(backup); serializeState(bar, false);
-      if (!bar.ok()) return false; }
-    bool ok = false;
-    try {
-        StateArchive ar = StateArchive::loader(data, n);
-        serializeState(ar);   // relit l'en-tête (déjà validé) puis restaure le reste
-        ok = ar.ok();
-    } catch (...) { ok = false; }
-    if (!ok) {
-        StateArchive rb = StateArchive::loader(backup.data(), backup.size());
-        serializeState(rb, false);
+    { StateArchive bar = StateArchive::backupSaver(backup); serializeState(bar, false);
+      if (!bar.ok()) { lastStateError_ = "The session cannot be set aside for the load"; return false; } }
+    // Relit l'en-tête (déjà validé) puis restaure le reste.
+    auto read = [&](StateArchive ar) {
+        try { serializeState(ar, true); return ar.ok(); } catch (...) { return false; }
+    };
+    // Échec sans retour (copie de secours illisible, mémoire épuisée) : jamais une machine
+    // à moitié restaurée, mais une machine remise à zéro, et dite telle.
+    auto lost = [&] {
+        hardReset();
+        neost::log::err("[state] the state was refused and the session could not be restored — machine reset\n");
+        lastStateError_ = "State refused; the session could not be restored and the machine was reset";
+        return false;
+    };
+    auto refuse = [&] {
+        bool back = false;
+        try {
+            StateArchive rb = StateArchive::backupLoader(backup.data(), backup.size());
+            serializeState(rb, false);
+            back = rb.ok() && rb.consumed();
+        } catch (...) { back = false; }
+        if (!back) return lost();
         neost::log::err("[state] truncated/inconsistent file — session state restored\n");
         lastStateError_ = "State file is inconsistent";
         return false;
+    };
+    if (parkedInInstruction()) {
+        // Le corps se valide d'abord À BLANC, l'instruction toujours garée : refusé, la
+        // session (pile garée comprise) reprend où elle était. Accepté, l'instruction est
+        // abandonnée — son déroulement touche l'état — puis l'état chargé pour de bon.
+        // Hors de cpu.run pour les lecteurs de l'horloge vivante, comme un chargement ordinaire.
+        const bool run = cpu.suspendRun();
+        const bool accepted = read(StateArchive::trialLoader(data, n));
+        if (!accepted) refuse();
+        if (parkedInInstruction()) cpu.resumeRun(run);   // refuse() a pu remettre à zéro
+        if (!accepted) return false;
+        abortParked_();
+        if (!read(StateArchive::loader(data, n))) return lost();
+    } else if (!read(StateArchive::loader(data, n))) {
+        return refuse();
     }
+    // Carte de chaleur : tout chargement (plus tôt OU plus tard, retour arrière compris)
+    // quitte la chronologie dont la carte gardait les accès.
+    cpu.heatNewEpoch();
     return true;
 }
 
@@ -1968,7 +2012,7 @@ bool Machine::loadStateWithMedia(const uint8_t* data, std::size_t n, bool recrea
         lastStateError_ = "State file is inconsistent";
         return false;
     }
-    if (!dropParkedForLoad_()) return false;
+    if (!canLoadNow_()) return false;
     // Hors des dossiers que le frontend admet (setMediaRecreateFilter), rien n'est recréé :
     // le résolveur de restoreMedia cherche alors la disquette du même nom, ou refuse.
     std::string created[2];

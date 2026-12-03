@@ -321,7 +321,8 @@ public:
         ar(commandState_);
         ar(commandType_);
         ar(replaceCommandPossible_);
-        ar(fastFloppy_);
+        // Option de session, confrontée par l'en-tête : le corps ne la change pas.
+        { bool fast = fastFloppy_; ar(fast); ar.check(fast == fastFloppy_, "Fdc::fastFloppy_ differs from the session"); }
         ar(delayIndexPaced_);
         ar(statusTypeI_);
         ar(statusTemp_);

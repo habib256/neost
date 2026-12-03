@@ -596,7 +596,8 @@ void Ne2000::poll() {
 //  Save-state (état RUNTIME ; le backend et le contenu réseau sont hors snapshot).
 // -----------------------------------------------------------------------------
 void Ne2000::serialize(StateArchive& ar) {
-    ar(enabled_); ar(irq_);
+    { bool on = enabled_; ar(on); ar.check(on == enabled_, "EtherNEC presence differs from the session"); }
+    ar(irq_);
     ar(cr_); ar(isr_); ar(imr_); ar(dcr_); ar(rcr_); ar(tcr_);
     ar(pstart_); ar(pstop_); ar(bnry_); ar(curr_); ar(tpsr_);
     ar(tbcr_); ar(rsar_); ar(rbcr_);

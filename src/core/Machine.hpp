@@ -326,8 +326,9 @@ public:
     void stepInstruction();
 
     // Save-states CPU/RAM/puces et contexte GEMDOS. saveState échoue sans produire
-    // de buffer si un fichier hôte n'est plus accessible. loadState refuse les
-    // fichiers modifiés, sans toucher à la session courante.
+    // de buffer si un fichier hôte n'est plus accessible, ou si l'état ne passerait pas
+    // les contrôles du chargement (lastStateError dit lequel). loadState refuse les
+    // fichiers modifiés, sans toucher à la session courante, instruction garée comprise.
     bool saveState(std::vector<uint8_t>& out);
     bool desktopMousePosition(int& x, int& y, int& width, int& height) const;
     bool desktopMouseMove(int x, int y, bool left, bool right);
@@ -583,7 +584,7 @@ private:
     void rollFrameInInstruction_();  // fin de trame franchie en cours d'instruction (blit HOG)
     void runFrameBody_();            // corps de runFrame (sur la coroutine si elle existe)
     void abortParked_();             // abandonne une instruction garée (cf. parkedInInstruction)
-    bool dropParkedForLoad_();       // idem avant un chargement validé (cf. loadState)
+    bool canLoadNow_();              // faux : garée sans abandon sur place (web, cf. loadState)
     int  rolledFrames_  = 0;  // trames closes en cours d'instruction pendant ce runFrame (hors état)
     int  lastRunFrames_ = 0;  // cf. lastRunFrames() (hors état)
     void serializeState(StateArchive& ar, bool hostFiles = true);
@@ -593,6 +594,7 @@ private:
     bool appendState_(std::vector<uint8_t>& out);
     std::size_t cpuSectionBegin_ = 0, cpuSectionEnd_ = 0;  // relevés au dernier save (archHash)
     std::size_t lastStateBytes_ = 0;      // taille du dernier saveState (réserve du suivant, hors état)
+    const char* lastSaveReject_ = nullptr;   // dernier contrôle qui a refusé une sauvegarde (hors état)
     std::vector<uint8_t> loadBackup_;     // filet de loadState, capacité réutilisée (hors état)
     uint32_t desktopLineABase_(int width, int height) const;   // cf. Machine.cpp
     bool desktopMouse_(uint32_t& base, int& x, int& y, int& width, int& height) const;

@@ -235,7 +235,7 @@ int testAcsiIrqTiming() {
     std::vector<uint8_t> state;
     auto save = StateArchive::saver(state);
     r.sched.serialize(save); r.mfp.serialize(save); r.fdc.serialize(save);
-    Rig restored;
+    Rig restored; restored.fdc.setFastFdc(true);   // même option : le corps ne la change pas
     c.expect("montage cible pour reprise", restored.fdc.mountAcsi(path.string()), true);
     auto load = StateArchive::loader(state.data(), state.size());
     restored.sched.serialize(load); restored.mfp.serialize(load); restored.fdc.serialize(load);

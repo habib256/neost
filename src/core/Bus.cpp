@@ -90,8 +90,10 @@ void Bus::serialize(StateArchive& ar) {
         ar.check((ttSccDmaControl_ & 0x3C) == 0 && ttSccDmaLanes_ < 8,
                  "TT SCC DMA control or residue lanes out of range");
     }
-    ar(romBase);
-    ar(tosVersion);
+    // La ROM n'est pas dans l'état : l'en-tête a confronté version et empreinte, le corps
+    // ne les change pas.
+    { uint32_t base = romBase; ar(base); ar.check(base == romBase, "TOS base differs from the session"); }
+    { uint16_t ver = tosVersion; ar(ver); ar.check(ver == tosVersion, "TOS version differs from the session"); }
 
     // Overlay de boot (route $0-$7 vers la ROM tant qu'actif).
     ar(bootOverlay);
@@ -120,8 +122,11 @@ void Bus::serialize(StateArchive& ar) {
     ar(stePads);
     stePads.fixSerializedBools(ar);   // idem
 
-    // Largeur d'accès MMIO en cours (transitoire, inoffensif).
+    // Largeur d'accès MMIO en cours : 1 entre deux accès. Les états écrits avant la garde
+    // AccessWidth peuvent porter un 2 resté après une bus error ; la copie de secours d'un
+    // chargement, elle, rend l'accès garé tel quel.
     ar(ioAccessWidth_);
+    if (ar.loading() && !ar.backup()) ioAccessWidth_ = 1;
 
     // ar(fpu) a restauré fpu.present en CONTOURNANT setFpuPresent (seul poseur de
     // ioFaultBuilt_=false) : si la session avait déjà bâti la carte de bus-errors

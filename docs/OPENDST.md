@@ -296,7 +296,7 @@ Arité stricte : un argument de trop est une erreur.
 | `peek ADR LEN` | `ok <2·LEN chiffres hexa>` | 1 ≤ LEN ≤ 4096 ; adresse 24 bits, reboucle ; **sans effet de bord**, l'espace I/O `$FF8000+` se lit `FF` |
 | `observe` | `ok <champs>` | sans avancer |
 | `save N` | `ok bytes=<taille>` | emplacement 0 ≤ N < `--server-slots` (64 par défaut, max 4096) ; mémorise l'état, la trame **et le joystick tenu**. `err save: <motif>` sinon — notamment pendant un blit HOG à cheval sur la fin de trame (instruction garée, `The CPU is halted by a blitter transfer…`) : réessayer après quelques `run` |
-| `load N` | `ok <champs>` | restaure les trois ; `err load: <motif>` si vide ou refusé (CRC, version, ROM, machine…) — la machine reste intacte. Pendant une instruction garée, l'en-tête est validé puis l'instruction est **abandonnée** (comme un reset) et l'état chargé |
+| `load N` | `ok <champs>` | restaure les trois ; `err load: <motif>` si vide ou refusé (CRC, version, ROM, machine…) — la machine reste intacte. Pendant une instruction garée, l'état entier est validé, puis l'instruction est **abandonnée** (comme un reset) et l'état chargé ; refusé, l'instruction continue |
 | `export N FICHIER` | `ok bytes=<taille>` | le fichier est relisible par `--load-state` et par `import` |
 | `import N FICHIER` | `ok bytes=<taille>` | magie vérifiée à l'import ; la trame de l'emplacement devient **0** (un fichier ne la porte pas). Le joystick tenu n'est pas remis à 0 : le `load` qui suit reprend celui que l'état porte, comme `--load-state FICHIER` (depuis le 2026-10-20) |
 | `probe NOM=ADR:LEN` | `ok` | ajoute une sonde (LEN 1, 2 ou 4) ; nom ≤ 64 caractères, unique |

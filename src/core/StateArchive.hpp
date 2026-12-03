@@ -25,8 +25,29 @@ public:
         StateArchive a; a.loading_ = true; a.in_ = p; a.inEnd_ = p + n; return a;
     }
 
+    // Copie de secours d'un chargement (Machine::loadStateBody_) : les octets viennent de
+    // la machine vivante, au besoin au milieu d'une instruction garée ou dans un état que
+    // les contrôles refuseraient. Ils sont rendus tels quels, sans contrôle : un contrôle
+    // qui refusait la copie laissait la machine à moitié restaurée.
+    static StateArchive backupSaver(std::vector<uint8_t>& out) {
+        StateArchive a = saver(out); a.checked_ = false; return a;
+    }
+    static StateArchive backupLoader(const uint8_t* p, size_t n) {
+        StateArchive a = loader(p, n); a.checked_ = false; return a;
+    }
+    // Essai : le flux entier se lit et se contrôle comme un chargement, mais ce qui ne
+    // se défait pas (handles de fichiers hôtes, GemdosHd) n'est pas engagé.
+    static StateArchive trialLoader(const uint8_t* p, size_t n) {
+        StateArchive a = loader(p, n); a.trial_ = true; return a;
+    }
+
     bool loading() const { return loading_; }
     bool ok()      const { return ok_; }
+    bool trial()   const { return trial_; }
+    bool backup()  const { return !checked_; }
+    bool consumed() const { return in_ == inEnd_; }
+    // Étiquette du premier contrôle manqué (nullptr si aucun).
+    const char* rejected() const { return rejected_; }
 
     // Échec d'I/O hôte également possible pendant une sauvegarde.
     void fail(const char* what) {
@@ -34,16 +55,20 @@ public:
         ok_ = false;
     }
 
-    // Valide un invariant AU CHARGEMENT (no-op en save) : un champ restauré hors
+    // Valide un invariant, dans les DEUX sens. Au chargement : un champ restauré hors
     // bornes (fichier forgé/corrompu passé le CRC) met l'archive en échec →
-    // Machine::loadState rejoue le backup au lieu de servir des index toxiques.
+    // Machine::loadState rejoue le backup au lieu de servir des index toxiques. À la
+    // sauvegarde : l'état que le chargement refuserait n'est pas écrit, saveState échoue
+    // et dit pourquoi (sans journal ici : l'anticipation sauve à chaque trame). Un
+    // contrôle placé sous `if (ar.loading())` reste propre au chargement.
     // `what` : étiquette de l'invariant, affichée sur stderr au premier échec —
     // sans elle, un save-state refusé ne dit RIEN sur la garde qui l'a rejeté
     // (et une garde trop stricte, qui refuse un état légitime, est indiscernable
     // d'un fichier réellement corrompu).
     void check(bool cond, const char* what = nullptr) {
-        if (!loading_ || cond) return;
-        if (ok_) neost::log::err("[save-state] invariant rejected: %s\n",
+        if (!checked_ || cond) return;
+        if (ok_) rejected_ = what ? what : "(unlabelled)";
+        if (ok_ && loading_) neost::log::err("[save-state] invariant rejected: %s\n",
                                  what ? what : "(unlabelled)");
         ok_ = false;
     }
@@ -175,6 +200,9 @@ public:
 private:
     bool loading_ = false;
     bool ok_      = true;
+    bool checked_ = true;                    // faux : copie de secours, sans contrôle
+    bool trial_   = false;                   // cf. trialLoader
+    const char* rejected_ = nullptr;
     std::vector<uint8_t>* out_ = nullptr;   // mode save
     const uint8_t* in_    = nullptr;         // mode load
     const uint8_t* inEnd_ = nullptr;

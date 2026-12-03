@@ -3338,7 +3338,7 @@ void GemdosHd::serialize(StateArchive& ar) {
     ar(enabled);
     if (enabled != active_) { ar.fail("GEMDOS state: mount configuration mismatch"); return; }
     if (!enabled || !ar.ok()) {
-        if (ar.loading() && ar.ok()) commitInf();
+        if (ar.loading() && ar.ok() && !ar.trial()) commitInf();
         return;
     }
     // Sauvegarde : d'abord les morts sans Pterm (fermés et oubliés comme au prochain appel
@@ -3550,7 +3550,7 @@ void GemdosHd::serialize(StateArchive& ar) {
             ar.fail("GEMDOS attribute entry invalid"); return;
         }
     }
-    if (!ar.loading() || !ar.ok()) return;
+    if (!ar.loading() || !ar.ok() || ar.trial()) return;   // essai : rien d'engagé
     // Dernier composant du flux Machine : tout est validé avant fermeture de
     // la session courante. Les échecs ci-dessus détruisent seulement les copies.
     clearAllFileHandles();
