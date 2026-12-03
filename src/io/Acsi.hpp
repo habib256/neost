@@ -46,9 +46,12 @@ public:
     // joueurs divergent dès qu'un programme écrit sur C:. Avec lui, les secteurs écrits
     // restent en mémoire, par-dessus l'image : les lectures les voient, l'état autonome
     // les porte (writeOverlays/readOverlays, Machine::saveStateWithMedia v3), et le
-    // fichier n'est réécrit qu'au DÉMONTAGE (unmountAll, destruction de la Machine),
-    // quand plus aucun état ne peut le contredire. Le fichier reste donc l'image du
-    // début de la session : c'est la base commune de deux joueurs.
+    // fichier n'est réécrit qu'au DÉMONTAGE (unmountAll, destruction de la Machine).
+    // Quand le fichier est la copie d'un original (setOverlayOrigin), le calque est ABSOLU :
+    // tout ce qui diffère de l'original, sessions précédentes comprises. Un état pris hier
+    // ou chez un autre joueur se reprend alors entier, quoi que la copie ait reçu depuis ;
+    // sans cela, il posait les secteurs de sa session sur une base déjà réécrite (FAT en
+    // RAM d'avant, secteurs d'après), et le démontage rendait ce mélange définitif.
     // L'empreinte d'en-tête (imageFingerprint) hache alors le NOM du fichier et non son
     // chemin : chaque joueur monte SA copie privée, sous un dossier qui lui est propre.
     // À poser avant le premier montage ; désactivé par défaut (GUI, headless : écriture
@@ -58,6 +61,10 @@ public:
         overlayWriteBack_ = writeBack;
     }
     bool writeOverlay() const { return overlayMode_; }
+    // L'image montée sur `target` est une copie de `origin` : le calque part de ce qui les
+    // distingue (une lecture des deux fichiers, au montage). Faux, calque relatif au
+    // fichier monté, si l'original est illisible ou d'une autre taille.
+    bool setOverlayOrigin(int target, const std::string& origin);
     // Octets de secteurs dans les calques (borne de retro_serialize_size).
     std::size_t overlayBytes() const;
     // Calques des MAX_DEVS cibles dans un flux d'état : par cible, nombre de secteurs,
@@ -193,6 +200,9 @@ private:
     struct Dev {
         FILE*    fp = nullptr;
         std::map<uint32_t, std::vector<uint8_t>> overlay;   // LBA → secteur (calque)
+        // LBA → secteur de l'ORIGINAL, là où le fichier monté en différait au montage : ce
+        // que lit un secteur absent du calque (cf. setOverlayOrigin).
+        std::map<uint32_t, std::vector<uint8_t>> origin;
         bool     enabled = false;
         bool     readOnly = false;
         uint32_t hdSize = 0;            // taille en secteurs

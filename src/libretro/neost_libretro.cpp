@@ -1974,6 +1974,11 @@ bool loadContent(const char* path) {
             notify("Cannot mount the hard disk image", 5000, RETRO_LOG_ERROR);
             return false;
         }
+        // Calque absolu : ce qui distingue la copie de l'original, que les états portent.
+        if (!copy.empty() && copy != content
+            && !(scsi ? m.bus.ttScsi.setOverlayOrigin(content) : m.fdc.setAcsiOverlayOrigin(0, content)))
+            logf(RETRO_LOG_WARN, "the private hard disk image is not a copy of the original any more: "
+                 "save states only hold this session's writes\n");
         what = std::string(scsi ? "SCSI hard disk " : "ACSI hard disk ") + fs::path(content).filename().string();
     } else if (ext == "/") {
         // Un jeu GEMDOS sans programme évident : son dossier en C:, le bureau ouvert.

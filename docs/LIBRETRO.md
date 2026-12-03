@@ -137,7 +137,13 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   (`Acsi::setWriteOverlay`) que l'état autonome porte (v3) : un retour arrière ou une trame
   d'anticipation les défait, un invité du netplay les reçoit, et la copie privée ne les
   reçoit qu'à la destruction de la Machine (fin du contenu, redémarrage sur une autre
-  machine). L'empreinte d'en-tête hache alors le nom de l'image, pas son chemin : chaque
+  machine). Depuis le 2026-12-03 ce calque est **absolu** : il porte tout ce qui distingue
+  la copie privée de l'original (comparés au montage, `Acsi::setOverlayOrigin`), sessions
+  précédentes comprises. Un état se reprend donc entier dans une autre session ou chez un
+  autre joueur, quoi que la copie ait reçu depuis ; relatif à la copie du jour, il mêlait
+  la RAM d'hier aux secteurs d'aujourd'hui, et la fermeture gardait le mélange (cas
+  `hard_disk_old_state`, **format v73**). Un état pèse d'autant plus qu'on a installé de
+  choses sur C:. L'empreinte d'en-tête hache alors le nom de l'image, pas son chemin : chaque
   joueur monte sa copie. `retro_serialize_size` réserve 4 Mo au calque (au-delà, l'état ne
   tient plus et le module le dit) ; sauvegarde 0,42 ms et reprise 0,38 ms avec un disque dur.
   Cas `hard_disk_state` (il échoue sur le module d'avant).

@@ -2328,6 +2328,52 @@ def case_autorun_other_disk(module, work):
     return "autostart skipped on a disk without its program, back with the right one"
 
 
+def case_hard_disk_old_state(module, work):
+    """État de disque dur repris dans une AUTRE session, la copie privée écrite depuis : le
+    disque redevient celui de l'état (secteur écrit après défait, à la fermeture aussi), un
+    état d'après l'écriture le rend ; sauver, fermer et reprendre sans autre écriture joue."""
+    pattern = (b"NEOST-ACSI-OVERLAY" * 29)[:512]
+    sector = (2 + 1000) * 512
+
+    def disk_copy(w):
+        copy, = (w / "saves" / "neost" / "harddisks").glob("by-image/Games.hd/img-*/img-*.hd")
+        return copy.read_bytes()[sector:sector + 512]
+    c, media = core(module, work)
+    write_prg(media / "HDW.PRG", hd_writer_prg(pattern))
+    write_hard_disk(media / "Games.hd", {"AUTO/HDW.PRG": (media / "HDW.PRG").read_bytes()})
+    original = (media / "Games.hd").read_bytes()
+    assert c.load(media / "Games.hd")
+    c.run(100)
+    before = c.save_state()
+    c.run(1400)
+    assert pattern in c.ram(), "C:\\AUTO\\HDW.PRG did not run"
+    after = c.save_state()
+    c.lib.retro_unload_game()
+    assert disk_copy(work) == pattern
+
+    assert c.load(media / "Games.hd")                 # session 2 : fermée sur l'état d'après
+    assert c.load_state(after), "state refused in the next session"
+    c.run(60)
+    assert pattern in c.ram()
+    c.lib.retro_unload_game()
+    assert disk_copy(work) == pattern
+
+    assert c.load(media / "Games.hd")                 # session 3 : fermée sur l'état d'avant
+    assert c.load_state(before), "older state refused"
+    c.run(3)
+    c.lib.retro_unload_game()
+    assert disk_copy(work) == bytes(512), "the later write survived under an earlier state"
+
+    assert c.load(media / "Games.hd")                 # session 4 : l'état d'après, de nouveau
+    assert c.load_state(after)
+    c.run(60)
+    assert pattern in c.ram()
+    c.close()
+    assert disk_copy(work) == pattern
+    assert (media / "Games.hd").read_bytes() == original, "original image written"
+    return "states restore their own disk in later sessions; the private copy follows, the original is untouched"
+
+
 CASES = {n[5:]: f for n, f in sorted(globals().items()) if n.startswith("case_")}
 
 
