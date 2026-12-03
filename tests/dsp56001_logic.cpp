@@ -11,6 +11,7 @@
 #include "core/StateArchive.hpp"
 #include <cstdio>
 #include <initializer_list>
+#include <string>
 #include <vector>
 
 using namespace dsp56k;
@@ -662,6 +663,29 @@ void testRoms() {
     check("ROM X $1D5 (A-law A_D5)", d.peek(Dsp56001::X, 0x1d5), 0x000800);
 }
 
+// ---- Désassembleur (porté de Hatari dsp_disasm.c) ------------------------------------
+void testDisasm() {
+    Dsp56001 d;                                                 // mode 1 : ROM de bootstrap
+    unsigned n = 0;
+    std::string t = d.disassemble(0x00, &n);
+    check("désassemblage : MOVE #$FFE9,R2 sur 2 mots", n, 2);
+    check("désassemblage : texte non vide", !t.empty(), 1);
+    if (t.find("ffe9") == std::string::npos || t.find("r2") == std::string::npos) {
+        ++g_failures;
+        std::printf("  FAIL DSP56001 désassemblage P:$0000 : « %s »\n", t.c_str());
+    }
+    t = d.disassemble(0x13, &n);
+    if (n != 2 || t.find("jclr") == std::string::npos) {
+        ++g_failures;
+        std::printf("  FAIL DSP56001 désassemblage P:$0013 : « %s » (%u mots)\n", t.c_str(), n);
+    }
+    t = d.disassemble(0x1c, &n);
+    if (n != 1 || t.find("omr") == std::string::npos) {
+        ++g_failures;
+        std::printf("  FAIL DSP56001 désassemblage P:$001C : « %s »\n", t.c_str());
+    }
+}
+
 // ---- Sérialisation et indépendance des instances -----------------------------------
 void testSerialize() {
     Fresh f; Dsp56001& d = f.d;
@@ -699,6 +723,7 @@ int testDsp56001() {
     testHostPort();
     testSsi();
     testRoms();
+    testDisasm();
     testSerialize();
     return g_failures;
 }

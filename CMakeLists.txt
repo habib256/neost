@@ -137,7 +137,7 @@ add_library(neost_core STATIC
     src/io/TtRtc.cpp
     src/io/MidiAcia.cpp
     src/io/Fpu.cpp
-    src/io/Dsp56001.cpp src/io/Dsp56001Ops.cpp  # DSP du Falcon (cœur hors machine, lot B1)
+    src/io/Dsp56001.cpp src/io/Dsp56001Ops.cpp src/io/Dsp56001Disasm.cpp  # DSP du Falcon (cœur hors machine, lot B1)
     src/io/GemdosHd.cpp
     src/io/GemdosContent.cpp # contenu des fichiers ouverts par l'invité (garde des états)
     src/io/Acsi.cpp

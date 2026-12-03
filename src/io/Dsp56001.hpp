@@ -20,6 +20,7 @@
 #pragma once
 #include <cstdint>
 #include <memory>
+#include <string>
 
 class StateArchive;
 
@@ -106,6 +107,9 @@ public:
     // port hôte.
     void skipBootstrap();
     unsigned warnings() const;                // avertissements journalisés
+    // Désassemble l'instruction en P:pc (syntaxe Motorola, minuscules) ; *words reçoit
+    // sa longueur (1 ou 2 mots). Sans effet de bord.
+    std::string disassemble(uint16_t pc, unsigned* words = nullptr) const;
 
     void serialize(StateArchive& ar);
 
