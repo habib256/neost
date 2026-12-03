@@ -641,6 +641,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
 - **TT030** (2026-11-28). Six résolutions, moniteurs VGA et ECL, palette en cours de ligne et compteur vidéo. La TT-RAM se règle dans le GUI, le headless et libretro. Le 68030, son ATC, ses caches et le 68882 se restaurent avec la machine. TOS 3.06 UK et DE et le rejeu des interruptions invitées sont exercés par le palier complet. Horloge unique de 32,215905 MHz quelle que soit la région du TOS (2026-12-04, [B] schéma C301762-001 f. 2) : 31,46 kHz par ligne VGA, 71,624 Hz en ECL. [Configuration et validations](TT_BRINGUP.md)
 - **Périphériques TT** (2026-11-28). Deux MFP, SCC, SCU, calendrier MC146818A et NVRAM sur pile. Le NCR5380 amorce une image SCSI AHDI et transfère des secteurs en TT-RAM. Le SCC échange des trames SDLC entre deux invités. Le contrôleur AJAX lit les disquettes HD et le profil historique accepte les disquettes DD. [Preuves et bancs](TT_BRINGUP.md)
 - **TT-medium et TT-low** (2026-11-28). Le profil TT affiche les modes couleur natifs 640 × 480 à quatre plans et 320 × 480 à huit plans. TOS 3.06 UK atteint le bureau GEM dans chacun des deux modes. [Recette et comparaisons](TT_BRINGUP.md)
+- **Son DMA du TT** (2026-12-04). Cadencé par le quartz maître : 50 337 Hz et ses divisions par 2, 4 et 8. [Preuves](TT_BRINGUP.md#son-dma-et-cache-des-es)
 
 ## Interruptions (MFP 68901)
 

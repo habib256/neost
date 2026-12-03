@@ -8,6 +8,9 @@
   PTC1426), la trame à 59,81 Hz, et l'ECL à 71,624 Hz (manuel du TTM195). Les bureaux de
   `run_tt_boot.py` gardent leurs empreintes. Un état TT pris avant ce changement est
   refusé (quartz de l'en-tête).
+- **Son DMA du TT.** Le shifter son U800 ne reçoit que CLK16F et CLK2 (schéma f. 2 et 8) :
+  un échantillon à 50 kHz dure 160 cycles, soit 50 337 Hz, et non les 50 066 Hz du STE que
+  recopie le manuel matériel p. 26. Diviseurs [D] Hatari `dmaSnd.c @ a03cd7c3`.
 
 ## 2026-12-03 — Chasse aux bugs en cinq zones ; Moira `5011f37f` ; format d'état v73
 

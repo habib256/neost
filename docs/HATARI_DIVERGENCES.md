@@ -1076,6 +1076,13 @@ resets, `Mfp::reset`) a été supprimé : tout y était implémenté.
 
 ### Refermés
 
+- **Fréquences du son DMA du TT** · moyenne · 2026-12-04 — NeoST jouait le TT aux fréquences du
+  STE (6258…50066 Hz, celles du *TT030 Hardware Reference Manual* p. 26). Le schéma C301762-001
+  ([B] feuilles 2 et 8) ne donne au shifter son U800 que CLK16F et CLK2, issus de l'oscillateur
+  unique de 32,215905 MHz ; aucune des fréquences du manuel n'en est une division entière.
+  NeoST cadence désormais un échantillon à 50 kHz sur 160 cycles du TT, comme Hatari
+  `dmaSnd.c:219-222 @ a03cd7c3` (32 215 905 / 640 = 50 337 Hz) ; le diviseur interne reste [D]
+  (`DmaSound.cpp`, `dacRatio`). Garde : `testTtDmaSoundClock`.
 - **[S1] Passe-bas STF jamais activé** · moyenne · 2026-06-15 — `setStfLowPass(!STE)` appelé
   par `Machine` ; ST et Mega ST passent par `YM2149::applyLpfStf250` (≙ `LowPassFilter`,
   `sound.c:1946-1951`) au lieu de rester en PWM.

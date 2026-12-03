@@ -314,6 +314,19 @@ Le fonctionnement de la RTC avec un sélecteur de diviseur destiné à un
 autre quartz reste à déterminer.
 `extern/datasheets/MC146818A_RTC.pdf`, tables 4 à 6, SHA-256 `ab2a1a92…`.
 
+### Son DMA et cache des E/S
+
+Le shifter son du TT tire sa cadence de CLK16F, donc du quartz maître : un
+échantillon à 50 kHz dure 160 cycles de la grille, soit 50 337 Hz, et les
+trois autres fréquences s’en déduisent par 2, 4 et 8. Le STE garde son
+oscillateur séparé et ses 50 066 Hz.
+
+[B] Schéma C301762-001 rév. G, feuilles 2 et 8 : le SNDSHIFTR U800 ne reçoit
+que CLK16F et CLK2. Le *TT030 Hardware Reference Manual* p. 26 recopie les
+fréquences du STE, qu’aucune division entière de CLK16F ne donne.
+[D] Hatari `dmaSnd.c:219-222 @ a03cd7c3` pour les diviseurs, que le schéma ne
+montre pas.
+
 ### Stimuli de mesure pour vidéo, DMA et interruptions
 
 La commande suivante génère une image de cartouche de 64 Kio par essai.
