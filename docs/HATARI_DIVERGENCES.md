@@ -1504,6 +1504,10 @@ devient interne à l'instruction).
 
 ### Écarts voulus — ne pas réaligner
 
+- **L'instruction RESET coupe un blit** · voulu [B] · basse · 2026-12-03 — la broche /RESET efface BUSY et
+  HOG (netlists 4051/ST-4082) : `Bus::peripheralReset` appelle `Blitter::reset(false)`, comptes et adresses
+  gardés. Hatari `customreset` (`hatari-glue.c:49-77 @ 36a8acf0`) laisse le blit continuer d'écrire la RAM.
+  Test : `blitter_reset_instruction_logic.cpp`.
 - **Registres d'après la netlist 4051/4082** · voulu [B] · 2026-10-22 — registre mot chargé
   sur écriture mot seule (strobe WW = UDS & LDS), chaque mot indépendamment (adresses : deux
   mots) ; lecture octet du registre VIVANT (`Blitter::read8`, `Blitter.cpp:179` ;

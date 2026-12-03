@@ -155,6 +155,11 @@ void Bus::peripheralReset() {
     if (dmasnd && machine == MachineType::Ste) dmasnd->resbReset();
     if (psg)     psg->reset();             // PSG_Reset
     if (mfp)     mfp->resetChip();         // MFP_Reset_All
+    // [B] Netlist 4051/ST-4082 : /RESET efface les verrous BUSY et HOG du blitter, donc un blit en
+    // cours (cf. Blitter::reset, qui garde registres et compteurs). Après le MFP : IER nul, le front
+    // de GPIP3 ne laisse pas de requête. Sinon le blit continuait d'écrire la RAM pendant l'amorçage.
+    // [D] Hatari customreset (cpu/hatari-glue.c:49-77 @ 36a8acf0) n'y touche pas : la netlist prime.
+    if (blitter) blitter->reset(/*cold=*/false);
     if (mfpTt) {
         mfpTt->resetChip();
         ttScsi.reset();
