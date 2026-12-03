@@ -763,10 +763,12 @@ uint32_t Dsp56001::Core::read_memory(int space, uint16_t address)
 		value = S.periph[space][address-0xffc0] & BITMASK(24);
 		if (space == DSP_SPACE_X) {
 			if (address == 0xffc0+DSP_HOST_HRX) {
+				++effects;
 				value = S.dsp_host_rtx;
 				dsp_core_hostport_dspread();
 			}
 			else if (address == 0xffc0+DSP_SSI_RX) {
+				++effects;
 				value = dsp_core_ssi_readRX();
 			}
 		}
@@ -823,6 +825,7 @@ uint32_t Dsp56001::Core::peek_memory(int space, uint16_t address) const
 
 void Dsp56001::Core::write_memory(int space, uint16_t address, uint32_t value)
 {
+	++effects;
 	value &= BITMASK(24);
 
 	/* Peripheral address ? */
@@ -1041,6 +1044,7 @@ void Dsp56001::Core::omrChanged()
 
 void Dsp56001::Core::dsp_stack_push(uint32_t curpc, uint32_t cursr, uint16_t sshOnly)
 {
+	++effects;
 	uint32_t stack_error, underflow, stack;
 
 	stack_error = S.registers[DSP_REG_SP] & (1<<DSP_SP_SE);
@@ -1604,9 +1608,69 @@ void Dsp56001::setResetLine(bool asserted) {
 
 Dsp56001::Run Dsp56001::runState() const { return Run(core_->S.run); }
 
+void Dsp56001::Core::spinKey(SpinKey& k) const {
+    std::memset(&k, 0, sizeof k);
+    std::memcpy(k.registers, S.registers, sizeof k.registers);
+    std::memcpy(k.periph, S.periph, sizeof k.periph);
+    k.loop_rep = S.loop_rep; k.pc_on_rep = S.pc_on_rep;
+    k.interrupt_status = S.interrupt_status; k.interrupt_enable = S.interrupt_enable;
+    k.interrupt_mask = S.interrupt_mask;
+    std::memcpy(k.interrupt_mask_level, S.interrupt_mask_level, sizeof k.interrupt_mask_level);
+    k.interrupt_edgetriggered_mask = S.interrupt_edgetriggered_mask;
+    k.pc = S.pc; k.interrupt_state = S.interrupt_state;
+    k.interrupt_instr_fetch = S.interrupt_instr_fetch; k.interrupt_save_pc = S.interrupt_save_pc;
+    k.interrupt_IplToRaise = S.interrupt_IplToRaise; k.interrupt_pipeline_count = S.interrupt_pipeline_count;
+    k.agu_move_indirect_instr = S.agu_move_indirect_instr;
+    std::memcpy(k.agu_pipeline_reg, S.agu_pipeline_reg, sizeof k.agu_pipeline_reg);
+    std::memcpy(k.agu_pipeline_val, S.agu_pipeline_val, sizeof k.agu_pipeline_val);
+    std::memcpy(k.hostport, S.hostport, sizeof k.hostport);
+    k.run = S.run; k.bootMapped = S.bootMapped; k.bootMapTarget = S.bootMapTarget;
+    k.bootMapDelay = S.bootMapDelay; k.hreqLine = S.hreqLine;
+}
+
+// Boucles d'attente. Dans runUntil, rien d'extérieur ne change : le port hôte côté
+// 68030 et le SSI ne bougent qu'entre deux appels (l'appelant synchronise le DSP avant
+// chaque échange). Si l'interpréteur repasse par le même PC avec le même état (SpinKey)
+// sans aucun effet entre-temps (Core::effects inchangé), il répétera exactement la même
+// séquence de période P cycles jusqu'au prochain événement extérieur : on avance donc
+// le compteur de k périodes entières d'un coup. Le résultat est identique, cycle et
+// état compris, à l'exécution pas à pas (vérifié par le selftest) ; c'est ce qui rend
+// gratuite l'attente de la ROM de bootstrap ou d'un `jclr #0,x:HSR,*`.
 void Dsp56001::runUntil(uint64_t dspCycle) {
     Core& c = *core_;
+    // Instructions entre deux instantanés : grand devant une boucle d'attente (2 à 6
+    // instructions), petit devant le coût d'un instantané (~900 octets copiés).
+    constexpr unsigned kProbeEvery = 64;
+    Core::SpinKey key;
+    bool haveKey = false;
+    uint64_t keyCycles = 0;
+    uint32_t keyEffects = 0;
+    unsigned countdown = kProbeEvery;
     while (c.S.cycles < dspCycle) {
+        if (c.spinSkip && c.S.run == uint8_t(Run::Normal)) {
+            if (haveKey) {
+                if (c.effects != keyEffects) {
+                    haveKey = false;
+                    countdown = kProbeEvery;
+                } else if (c.S.pc == key.pc && c.S.cycles > keyCycles) {
+                    Core::SpinKey now;
+                    c.spinKey(now);
+                    if (std::memcmp(&now, &key, sizeof now) == 0) {
+                        const uint64_t period = c.S.cycles - keyCycles;
+                        c.S.cycles += (dspCycle - c.S.cycles) / period * period;
+                        ++c.spinSkips;
+                    }
+                    haveKey = false;
+                    countdown = kProbeEvery;
+                    if (c.S.cycles >= dspCycle) break;
+                }
+            } else if (--countdown == 0) {
+                c.spinKey(key);
+                haveKey = true;
+                keyCycles = c.S.cycles;
+                keyEffects = c.effects;
+            }
+        }
         const unsigned n = c.stepOne();
         if (n == 0) {
             c.S.cycles = dspCycle;      // WAIT sans réveil, STOP, RESET : le temps passe
@@ -1723,6 +1787,8 @@ void Dsp56001::skipBootstrap() {
 }
 
 unsigned Dsp56001::warnings() const { return core_->warnings; }
+void Dsp56001::setSpinSkip(bool on) { core_->spinSkip = on; }
+uint64_t Dsp56001::spinSkips() const { return core_->spinSkips; }
 
 void Dsp56001::serialize(StateArchive& ar) {
     Core::State& s = core_->S;

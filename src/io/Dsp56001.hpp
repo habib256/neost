@@ -107,6 +107,10 @@ public:
     // port hôte.
     void skipBootstrap();
     unsigned warnings() const;                // avertissements journalisés
+    // Saut des boucles d'attente dans runUntil (défaut : actif ; cf. Dsp56001.cpp).
+    // Le résultat est identique à l'exécution pas à pas ; le coupure sert aux A/B.
+    void setSpinSkip(bool on);
+    uint64_t spinSkips() const;               // boucles sautées depuis la création
     // Désassemble l'instruction en P:pc (syntaxe Motorola, minuscules) ; *words reçoit
     // sa longueur (1 ou 2 mots). Sans effet de bord.
     std::string disassemble(uint16_t pc, unsigned* words = nullptr) const;

@@ -706,6 +706,44 @@ void testSerialize() {
     check("état : cycles identiques", e.cycles(), d.cycles());
 }
 
+// Saut des boucles d'attente (runUntil) : l'état final, cycles compris, doit être celui
+// de l'exécution pas à pas. Trois cas : la ROM de bootstrap qui attend le port hôte, un
+// `jmp *`, une boucle de calcul sans écriture (registres changeants : pas de saut).
+void testSpinSkip() {
+    Dsp56001 fast, slow;
+    slow.setSpinSkip(false);
+    auto both = [&](uint64_t to) { fast.runUntil(to); slow.runUntil(to); };
+    auto same = [&](const char* what) {
+        check(what, fast.cycles(), slow.cycles());
+        check(what, fast.pc(), slow.pc());
+        for (unsigned r = 0; r < 64; ++r) check(what, fast.reg(r), slow.reg(r));
+        for (unsigned i = 0; i < 8; ++i) check(what, fast.hostPeek8(i), slow.hostPeek8(i));
+    };
+    both(1000003);
+    same("attente : bootstrap");
+    check("attente : bootstrap sauté", fast.spinSkips() > 0, 1);
+    const uint32_t prog[] = { enc::alu(0x10), enc::jmp(0) };   // ADD B,A ; JMP 0
+    for (uint32_t w : prog) {
+        for (unsigned r = 5; r <= 7; ++r) {
+            const uint8_t b = uint8_t(w >> (8 * (7 - r)));
+            fast.hostWrite8(r, b); slow.hostWrite8(r, b);
+        }
+        both(fast.cycles() + 997);
+        same("attente : mot chargé");
+    }
+    setAcc(fast, B, 0, 0, 3); setAcc(slow, B, 0, 0, 3);
+    fast.hostWrite8(Dsp56001::ICR, 0x08); slow.hostWrite8(Dsp56001::ICR, 0x08);   // HF0 : fin
+    const uint64_t skips = fast.spinSkips();
+    both(fast.cycles() + 500001);
+    same("calcul : boucle à registres changeants");
+    check("calcul : aucune boucle sautée", fast.spinSkips(), skips);
+    // jmp * : P:0 remplacé par lui-même.
+    fast.poke(Dsp56001::P, 0, enc::jmp(0)); slow.poke(Dsp56001::P, 0, enc::jmp(0));
+    both(fast.cycles() + 2000017);
+    same("attente : jmp *");
+    check("attente : jmp * sauté", fast.spinSkips() > skips, 1);
+}
+
 }  // namespace
 
 int testDsp56001() {
@@ -725,5 +763,6 @@ int testDsp56001() {
     testRoms();
     testDisasm();
     testSerialize();
+    testSpinSkip();
     return g_failures;
 }

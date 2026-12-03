@@ -155,6 +155,27 @@ struct Dsp56001::Core {
     unsigned warnings = 0;
     static constexpr bool isDsp_in_disasm_mode = false;
 
+    // ---- Détection des boucles d'attente (Dsp56001::runUntil) ------------------
+    // `effects` compte tout ce qui modifie l'état hors registres : écriture mémoire
+    // (périphériques compris), empilement, lecture à effet de bord (HRX, RX du SSI).
+    // Hors état sérialisé : il ne sert qu'à comparer deux instants d'un même appel.
+    uint32_t effects = 0;
+    bool spinSkip = true;
+    uint64_t spinSkips = 0;
+    // Ce que l'interpréteur lit pour décider de la suite, hors mémoire (cf. effects).
+    struct SpinKey {
+        uint32_t registers[64];
+        uint32_t periph[2][64];
+        uint32_t loop_rep, pc_on_rep, interrupt_status, interrupt_enable, interrupt_mask;
+        uint32_t interrupt_mask_level[3], interrupt_edgetriggered_mask;
+        uint16_t pc, interrupt_state, interrupt_instr_fetch, interrupt_save_pc;
+        uint16_t interrupt_IplToRaise, interrupt_pipeline_count, agu_move_indirect_instr;
+        uint16_t agu_pipeline_reg[2], agu_pipeline_val[2];
+        uint8_t hostport[12];
+        uint8_t run, bootMapped, bootMapTarget, bootMapDelay, hreqLine;
+    };
+    void spinKey(SpinKey& k) const;
+
     // ---- Dsp56001.cpp : reset, mémoire, pile, interruptions, port hôte, SSI ----
     void powerOnClear();
     void hardwareReset();
