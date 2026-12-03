@@ -2296,6 +2296,38 @@ def case_archive_as_disk(module, work):
     return "zipped floppies mounted from a playlist and from Disc Control; a zip without floppy refused"
 
 
+def case_autorun_other_disk(module, work):
+    """« Restart » avec une autre disquette dans A : le programme de la première n'y est pas,
+    le bureau s'ouvre (pas d'alerte « fichier introuvable ») ; la première remise, il repart."""
+    c, media = core(module, work, {"neost_tos": "etos192us.img"})
+    write_prg(media / "GAME.PRG", SUPER + [0x21FC, 0x4741, 0x4D45, 0x0604] + LOOP)
+    write_floppy(media / "Dsk 1.st", {"GAME.PRG": (media / "GAME.PRG").read_bytes()})
+    write_floppy(media / "Dsk 2.st", {"X.TXT": b"hello"})
+
+    def swap(i):
+        c.disk.set_eject_state(True)
+        assert c.disk.set_image_index(i) and c.disk.set_eject_state(False)
+        c.lib.retro_reset()
+        c.run(900)
+    assert c.load(media / "Dsk 1.st")
+    c.run(900)
+    assert c.ram()[0x604:0x608] == b"GAME"
+    swap(1)
+    with_disk2 = c.frame_hash()
+    swap(0)
+    assert c.ram()[0x604:0x608] == b"GAME", "disk 1 no longer starts its program"
+    c.close()
+    # Témoin : la même deuxième disquette chargée seule, qui n'a rien à lancer.
+    c.lib.retro_init()
+    shutil.copy(media / "Dsk 2.st", media / "Alone.st")
+    assert c.load(media / "Alone.st")
+    c.run(900)
+    c.lib.retro_reset()
+    c.run(900)
+    assert c.frame_hash() == with_disk2, "the desktop of disk 2 differs from a plain boot (alert?)"
+    return "autostart skipped on a disk without its program, back with the right one"
+
+
 CASES = {n[5:]: f for n, f in sorted(globals().items()) if n.startswith("case_")}
 
 

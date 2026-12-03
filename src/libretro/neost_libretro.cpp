@@ -1828,6 +1828,22 @@ std::string unpackArchive(const std::string& archive, std::string& note) {
     return (root / fs::path(progs.front().first).parent_path()).string() + "/";
 }
 
+// Le fichier « A:\\NOM » ou « A:\\DOSSIER\\NOM » est-il sur la disquette du lecteur A ?
+bool floppyHasFile(Machine& m, const std::string& prg) {
+    neost::FloppyCatalog cat;
+    if (!neost::readFloppyCatalog([&m](int lsn, uint8_t* out) { return m.fdc.readLogicalSector(0, lsn, out); }, cat))
+        return false;
+    const auto in = [](const std::vector<neost::FloppyEntry>& dir, const std::string& name) {
+        return std::any_of(dir.begin(), dir.end(), [&](const auto& e) { return !(e.attr & 0x10) && e.name == name; });
+    };
+    const std::string rel = prg.rfind("A:\\", 0) == 0 ? prg.substr(3) : prg;
+    const auto slash = rel.find('\\');
+    if (slash == std::string::npos) return in(cat.root, rel);
+    for (const auto& [name, entries] : cat.folders)
+        if (name == rel.substr(0, slash) && in(entries, rel.substr(slash + 1))) return true;
+    return false;
+}
+
 bool loadContent(const char* path) {
     readRuntimeOptions();
     const std::string original = path ? path : "";
@@ -2003,6 +2019,9 @@ bool loadContent(const char* path) {
             if (read) {
                 prg = neost::pickAutoStartProgram(cat, fs::path(g_s.playlist[i].path).stem().string());
                 if (!prg.empty() && m.gemdos.setAutoStart(prg)) what += " · starts " + prg;
+                // « Restart » avec une autre disquette dans A : le programme choisi ici n'y
+                // est pas forcément. Le contenu du lecteur est dans l'état : le boot se rejoue.
+                m.gemdos.setAutoStartFilter([&m](const std::string& p) { return floppyHasFile(m, p); });
             }
             // Disquette qui devait démarrer seule (boot exécutable ou programme dans \AUTO)
             // et n'offre rien à lancer depuis le bureau : si le bureau apparaît, le
