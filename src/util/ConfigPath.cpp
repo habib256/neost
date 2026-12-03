@@ -63,6 +63,11 @@ std::string userConfigDir(const Probe& p, hostpath::Style style) {
     return {};
 }
 
+// Le binaire vit-il dans un paquet macOS (…/X.app/Contents/…) ?
+static bool insideAppBundle(const std::string& exeDir) {
+    return (exeDir + "/").find(".app/Contents/") != std::string::npos;
+}
+
 std::string resolve(const std::string& exeDir, const Probe& p, hostpath::Style style) {
     // 1. La config PORTABLE existante gagne toujours. C'est ce qui garantit qu'une
     //    mise à jour ne fait jamais « disparaître » les réglages d'un utilisateur
@@ -80,7 +85,11 @@ std::string resolve(const std::string& exeDir, const Probe& p, hostpath::Style s
     // 3. Aucune des deux : on choisit où ÉCRIRE. À côté du binaire si c'est
     //    possible (installation portable neuve — le comportement historique),
     //    sinon dans la config utilisateur (installation système : /usr/bin).
-    if (p.dirWritable(portableDir)) return portable;
+    //    Jamais DANS un paquet macOS (X.app/Contents) : glissé dans /Applications il
+    //    est inscriptible, et tout — réglages, état, disquettes extraites d'archives —
+    //    partait avec l'ancien paquet à la mise à jour, en descellant sa signature.
+    //    Une config déjà écrite là est toujours lue (règle 1).
+    if ((user.empty() || !insideAppBundle(exeDir)) && p.dirWritable(portableDir)) return portable;
     if (!user.empty()) return user;
     return portable;   // ni l'un ni l'autre : on rend le chemin historique, et
                        // l'écriture échouera EN LE DISANT plutôt qu'en silence

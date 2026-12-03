@@ -19,6 +19,16 @@
 namespace {
 App& A = app();          // les callbacks GLFW n'ont pas d'argument de contexte
 neost::stkeys::DesktopKeyboard<GLFW_KEY_LAST + 1> keyboard;
+neost::stkeys::KeyGate keyGate;
+
+void sendKey(uint8_t sc, bool down) {
+    if (!keyGate.keep(sc, down)) A.machine->keyEvent(sc, down);
+}
+}
+
+void holdKeys() { keyGate.hold(); }
+void releaseHeldKeys() {
+    keyGate.release([](uint8_t sc, bool down) { A.machine->keyEvent(sc, down); });
 }
 
 void onScreenKey(Machine& machine, uint8_t scancode, bool down) {
@@ -104,7 +114,7 @@ void onKey(GLFWwindow*, int key, int scancode, int action, int mods) {
     if (action == GLFW_RELEASE) {
         if (key == GLFW_KEY_R) rewindChordHeld = false;
         if (key >= 0 && key < int(sizeof A.heatKeyPressOwned)) A.heatKeyPressOwned[key] = 0;   // cf. heatMapClaimsKey
-        if (const uint8_t sc = keyboard.physical(key, 0, false)) A.machine->keyEvent(sc, false);
+        if (const uint8_t sc = keyboard.physical(key, 0, false)) sendKey(sc, false);
         return;
     }
     const bool ctrlAlt = (mods & GLFW_MOD_CONTROL) && (mods & GLFW_MOD_ALT);
@@ -153,7 +163,7 @@ void onKey(GLFWwindow*, int key, int scancode, int action, int mods) {
     if (A.kioskDiskMenu) return;
     const uint8_t sc = neost::stkeys::scancodeFor(key, scancode);
     if (keyboard.physical(key, sc, true)) {
-        A.machine->keyEvent(sc, true);
+        sendKey(sc, true);
         ++A.stKeyMakes;
         A.stLastScancode = sc;
     }

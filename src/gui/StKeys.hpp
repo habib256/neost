@@ -28,6 +28,7 @@
 #include <algorithm>
 #include <array>
 #include <cstdint>
+#include <utility>
 #include <vector>
 
 namespace neost::stkeys {
@@ -53,6 +54,31 @@ public:
 
 private:
     std::array<uint8_t, KeyCount> held_{};
+};
+
+// Retient les touches pendant qu'un instantané de la machine est en attente, puis les
+// rend dans l'ordre une fois l'état restauré. Bascule bureau ⇄ borne : GLFW pompe les
+// événements DANS glfwSetWindowMonitor sous macOS ([D] GLFW 3.4, src/cocoa_window.m,
+// _glfwSetWindowMonitorCocoa → _glfwPollEventsCocoa) ; le BREAK de Ctrl ou d'Alt livré là
+// atteignait l'IKBD, puis loadState l'effaçait — la touche restait collée côté ST.
+class KeyGate {
+public:
+    void hold() { holding_ = true; }
+    // Vrai si la touche est retenue (l'appelant ne l'envoie pas).
+    bool keep(uint8_t sc, bool down) {
+        if (holding_) kept_.emplace_back(sc, down);
+        return holding_;
+    }
+    template <typename Send>
+    void release(const Send& send) {
+        holding_ = false;
+        for (const auto& [sc, down] : kept_) send(sc, down);
+        kept_.clear();
+    }
+
+private:
+    bool holding_ = false;
+    std::vector<std::pair<uint8_t, bool>> kept_;
 };
 
 // Le bureau reçoit à la fois le clavier physique et les clics sur la photo du

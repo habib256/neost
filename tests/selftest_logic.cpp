@@ -76,6 +76,7 @@ using hostpath::Style;
 
 static int g_ok = 0, g_fail = 0;
 
+int testHostFrontend(); // MTC, MIDI IN, menu de la borne, touches, config hors paquet
 bool testSccBrg(); // banc SCC + ordonnanceur dans selftest_scc.cpp
 bool testSccSerial(); // cadence des caractères SCC, registres TDR/TSR et réception
 int testMfpTx(); // pipeline USART MFP
@@ -5857,6 +5858,7 @@ int main() {
     if (const int failures = testIkbdMonitorMachine()) g_fail += failures; else ++g_ok;
     if (const int failures = testDmaSoundMono()) g_fail += failures; else ++g_ok;
     if (const int failures = testShifterStateGeometry()) g_fail += failures; else ++g_ok;
+    if (const int failures = testHostFrontend()) g_fail += failures; else ++g_ok;
     if (const int failures = testIkbdAutoSend()) g_fail += failures; else ++g_ok;
     testPacing();
     testNavRepeat();

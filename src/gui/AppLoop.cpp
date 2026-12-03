@@ -1197,9 +1197,12 @@ static void consumeSerialNetRequests(App& A, Frame& F) {
     }
     if (cfgUi.reqEther >= 0) {
         cfg.ethernec = (cfgUi.reqEther == 1);
+        const bool before = machine.ne2000.enabled();
         A.etherApply(cfg.ethernec);        // etherApply peut refuser (cartouche)
         saveConfig(A, exeDir, cfg, &machine);
-        reqHardReset = true;             // le pilote sonde la carte au boot
+        // Le pilote sonde la carte au boot. Refus : rien n'a changé, pas de reset (la
+        // session était effacée quand même jusqu'au 2026-12-03).
+        if (machine.ne2000.enabled() != before) reqHardReset = true;
         cfgUi.reqEther = -1;
     }
 }
@@ -1329,9 +1332,10 @@ static void consumeUsbNatRequests(App& A, Frame& F) {
     ConfigUi& cfgUi = *F.cfgUi;
     if (cfgUi.reqNetUsbee >= 0) {
         cfg.netusbee = (cfgUi.reqNetUsbee == 1);
-        A.netUsbeeApply(cfg.netusbee);     // peut refuser (cartouche)
+        const bool before = machine.netUsbeeEnabled();
+        A.netUsbeeApply(cfg.netusbee);     // peut refuser (cartouche) : pas de reset alors
         saveConfig(A, exeDir, cfg, &machine);
-        reqHardReset = true;
+        if (machine.netUsbeeEnabled() != before) reqHardReset = true;
         cfgUi.reqNetUsbee = -1;
     }
     if (cfgUi.reqUsbPort >= 0) {
@@ -2044,12 +2048,14 @@ static void runKioskMenu(App& A, Frame& F) {
     }
     pSelect = selNow;
 
-    if (A.kioskDiskMenu) {
-        // Fronts partagés (A / B) : lus une fois, réutilisés selon la page.
+    {
+        // Fronts partagés (A / B) : lus une fois, réutilisés selon la page. Relevés à
+        // chaque tour, menu ouvert ou non (cf. MenuInputGate).
         static bool pOk = false, pCancel = false;
-        const bool okNow = padBtn(GLFW_GAMEPAD_BUTTON_A) ||
+        static neost::MenuInputGate gate;
+        const bool okRaw = padBtn(GLFW_GAMEPAD_BUTTON_A) ||
                            hostKeyDown(window, GLFW_KEY_ENTER);
-        const bool caNow = padBtn(GLFW_GAMEPAD_BUTTON_B) ||
+        const bool caRaw = padBtn(GLFW_GAMEPAD_BUTTON_B) ||
                            hostKeyDown(window, GLFW_KEY_ESCAPE);
 
         // Directions (D-pad / stick / flèches) avec répétition sur maintien,
@@ -2064,19 +2070,19 @@ static void runKioskMenu(App& A, Frame& F) {
                 analog |= stjoy::analogDirections(gs.axes[GLFW_GAMEPAD_AXIS_LEFT_X],
                                                   gs.axes[GLFW_GAMEPAD_AXIS_LEFT_Y], A.joyDeadzone);
         }
-        const bool up    = padBtn(GLFW_GAMEPAD_BUTTON_DPAD_UP)    ||
+        const bool upRaw    = padBtn(GLFW_GAMEPAD_BUTTON_DPAD_UP)    ||
                            hostKeyDown(window, GLFW_KEY_UP) || (analog & stjoy::UP);
-        const bool down  = padBtn(GLFW_GAMEPAD_BUTTON_DPAD_DOWN)  ||
+        const bool downRaw  = padBtn(GLFW_GAMEPAD_BUTTON_DPAD_DOWN)  ||
                            hostKeyDown(window, GLFW_KEY_DOWN) || (analog & stjoy::DOWN);
-        const bool left  = padBtn(GLFW_GAMEPAD_BUTTON_DPAD_LEFT)  ||
+        const bool leftRaw  = padBtn(GLFW_GAMEPAD_BUTTON_DPAD_LEFT)  ||
                            hostKeyDown(window, GLFW_KEY_LEFT) || (analog & stjoy::LEFT);
-        const bool right = padBtn(GLFW_GAMEPAD_BUTTON_DPAD_RIGHT) ||
+        const bool rightRaw = padBtn(GLFW_GAMEPAD_BUTTON_DPAD_RIGHT) ||
                            hostKeyDown(window, GLFW_KEY_RIGHT) || (analog & stjoy::RIGHT);
         // L1 / R1 (gâchettes hautes) ou Page↑/Page↓ : saut de PAGE dans la liste des
         // jeux (défilement rapide). Traités comme des directions (même répétition).
-        const bool pgUp = padBtn(GLFW_GAMEPAD_BUTTON_LEFT_BUMPER)  ||
+        const bool pgUpRaw = padBtn(GLFW_GAMEPAD_BUTTON_LEFT_BUMPER)  ||
                           hostKeyDown(window, GLFW_KEY_PAGE_UP);
-        const bool pgDn = padBtn(GLFW_GAMEPAD_BUTTON_RIGHT_BUMPER) ||
+        const bool pgDnRaw = padBtn(GLFW_GAMEPAD_BUTTON_RIGHT_BUMPER) ||
                           hostKeyDown(window, GLFW_KEY_PAGE_DOWN);
         // Répétition TEMPORELLE (pas au nombre d'itérations) : la boucle tourne
         // sans vsync et à vide quand le jeu est en pause → un compteur de trames
@@ -2084,8 +2090,13 @@ static void runKioskMenu(App& A, Frame& F) {
         // se cale donc sur l'horloge : 1 pas au front, puis délai avant répétition,
         // puis un pas toutes les ~150 ms tant que la direction est maintenue.
         static neost::NavRepeat navRepeat;
-        const uint32_t navHeld = (up ? 1u : 0u) | (down ? 2u : 0u) | (left ? 4u : 0u)
-                               | (right ? 8u : 0u) | (pgUp ? 16u : 0u) | (pgDn ? 32u : 0u);
+        const uint32_t seen = gate.filter(A.kioskDiskMenu,
+                                          (upRaw ? 1u : 0u) | (downRaw ? 2u : 0u) | (leftRaw ? 4u : 0u)
+                                          | (rightRaw ? 8u : 0u) | (pgUpRaw ? 16u : 0u) | (pgDnRaw ? 32u : 0u)
+                                          | (okRaw ? 64u : 0u) | (caRaw ? 128u : 0u));
+        const bool up = seen & 1u, down = seen & 2u, left = seen & 4u, right = seen & 8u;
+        const bool pgUp = seen & 16u, pgDn = seen & 32u, okNow = seen & 64u, caNow = seen & 128u;
+        const uint32_t navHeld = seen & 63u;
         const bool step = navRepeat.tick(navHeld, std::chrono::duration_cast<std::chrono::milliseconds>(
                                                       clock::now().time_since_epoch()).count());
 
@@ -2093,7 +2104,9 @@ static void runKioskMenu(App& A, Frame& F) {
         // lus ci-dessus. La chaîne reste exclusive : une page qui en ouvre une autre
         // ne la traite qu'au tour suivant, comme avant le découpage.
         const KioskNav nav{ okNow && !pOk, caNow && !pCancel, up, down, left, right, pgUp, pgDn, step };
-        if      (A.kioskPage == KIOSK_PAGE_QUIT)    kioskPageQuit(A, nav);
+        const bool open = A.kioskDiskMenu;
+        if      (!open)                             { /* fermé : relevé seulement */ }
+        else if (A.kioskPage == KIOSK_PAGE_QUIT)    kioskPageQuit(A, nav);
         else if (A.kioskPage == KIOSK_PAGE_KEYS)    kioskPageKeys(A, nav);
         else if (A.kioskPage == KIOSK_PAGE_BROWSE)  kioskPageBrowse(A, nav);
         else if (A.kioskPage == KIOSK_PAGE_JOY)     kioskPageJoy(A, nav);
@@ -2101,7 +2114,7 @@ static void runKioskMenu(App& A, Frame& F) {
         else                                        kioskPageList(A, F, nav);
         pOk = okNow; pCancel = caNow;
 
-        drawKioskDiskMenu(A, disksDir, machine.fdc.mountedPath());
+        if (open) drawKioskDiskMenu(A, disksDir, machine.fdc.mountedPath());
     }
 }
 

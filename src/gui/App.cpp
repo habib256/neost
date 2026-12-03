@@ -935,6 +935,9 @@ void App::switchKioskMode(bool on) {
         }
         return;
     }
+    // Touches reçues pendant le changement de fenêtre : rejouées APRÈS la reprise de
+    // l'instantané, qui les effacerait (cf. stkeys::KeyGate).
+    holdKeys();
 
     if (on) {
         // GUI → KIOSK. La config est GELÉE en kiosk : on persiste d'abord l'état
@@ -1025,6 +1028,7 @@ void App::switchKioskMode(bool on) {
     if (!snap.empty() && !machine.loadState(snap.data(), snap.size()))
         std::fprintf(stderr, "[kiosk] WARNING state restore failed — "
                              "the machine carries on as is\n");
+    releaseHeldKeys();
     // Recale l'horloge et le delta souris : la bascule a pris du temps réel et
     // déplacé le curseur (changement de mode). Sans ça : rafale de rattrapage
     // de trames + saut de souris d'un demi-écran à la reprise.

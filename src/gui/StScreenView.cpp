@@ -77,8 +77,11 @@ void drawStKiosk(App& A, GlScreen& s, int fbw, int fbh, int cTop, int cH, int cW
     if (s.w <= 0 || s.h <= 0 || fbw <= 0 || fbh <= 0 || cH <= 0) return;
     // En borne l'écran ST occupe tout le viewport : le rectangle de centrage des
     // bandeaux (cf. App::stRectValid) est donc la fenêtre entière.
+    // En POINTS ImGui, pas en pixels du framebuffer (Retina : le double) : les bandeaux
+    // se centraient sur le coin bas-droit de l'écran.
+    const ImVec2 disp = ImGui::GetIO().DisplaySize;
     A.stRectX0 = 0; A.stRectY0 = 0;
-    A.stRectX1 = (float)fbw; A.stRectY1 = (float)fbh; A.stRectValid = true;
+    A.stRectX1 = disp.x; A.stRectY1 = disp.y; A.stRectValid = true;
     // Effets CRT « cadre complet » (v1) : la passe traite tout le buffer ST à la
     // résolution écran (fbw×fbh, bornée), puis le zoom kiosk (viewport ci-dessous)
     // cadre/rogne le résultat comme pour la texture brute. Le cadrage du quad

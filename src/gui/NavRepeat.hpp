@@ -32,4 +32,20 @@ private:
     int64_t  next_ = 0;
 };
 
+// Entrées du menu de la borne. Ce qui était DÉJÀ tenu avant l'ouverture n'est pas un
+// appui : il ne compte qu'après avoir été lâché. Le feu tenu en jeu pendant START
+// insérait une disquette, pendant BACK il envoyait F1 au programme.
+class MenuInputGate {
+public:
+    // `held` : un bit par entrée tenue, relevé à CHAQUE tour, menu ouvert ou non.
+    // Rend ce que le menu doit voir.
+    uint32_t filter(bool open, uint32_t held) {
+        blocked_ = open ? (blocked_ & held) : held;
+        return open ? held & ~blocked_ : 0;
+    }
+
+private:
+    uint32_t blocked_ = 0;
+};
+
 }  // namespace neost
