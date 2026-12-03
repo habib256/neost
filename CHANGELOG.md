@@ -62,7 +62,13 @@ diagnostic Mega STE) vient de TxIP.
 - **Vu sur du réel** : CoreMIDI à points virtuels (un synthé relancé en moins d'une seconde
   restait muet), session graphique Retina (au démarrage, l'avis d'une liste blanche illisible
   était effacé par celui du MT-32), page web sous Chromium.
-- Non vérifié : appareil MIDI réel, RetroArch, session graphique, Windows, Web, Android.
+- **Cœur libretro dans RetroArch 1.22.2** (macOS, arm64) : le retour arrière n'enregistrait rien, la
+  taille d'un état grandissait pendant le démarrage ; elle est fixe (`state_size_fixed`). Plus
+  d'erreur « Failed to set initial disc index » (`disk_control_initial`). Anticipation, états,
+  triches, disquettes et options vus. Reste : `neost-rf` en GLSL 1.30 ne compile pas avec le
+  pilote `gl` de macOS (GLSL 1.20). SCSI du TT éprouvé dans l'état autonome ; noms accentués sous
+  Windows (compilé, non exécuté).
+- Non vérifié : appareil MIDI physique, manette réelle, Windows exécuté, Android.
 
 ## 2026-12-03 — Cœur libretro : clavier virtuel, manettes, triches, options, shaders
 

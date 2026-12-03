@@ -770,24 +770,30 @@ std::vector<Disk> readM3u(const std::string& path) {
         while (!line.empty() && std::strchr(" \t\r", line.back())) line.pop_back();
         const auto start = line.find_first_not_of(" \t");
         if (start == std::string::npos || line[start] == '#') continue;
-        Disk d;
-        // « | » sépare le libellé, sauf dans un nom de fichier qui existe tel quel.
-        std::error_code lookup;
-        const auto bar = fs::exists(base / line, lookup) ? std::string::npos : line.find('|');
-        d.path = line.substr(0, bar);
-        if (bar != std::string::npos) d.label = line.substr(bar + 1);
-        fs::path p = base / d.path;
-        // Une liste écrite sous Windows peut voyager avec ses disquettes. Sur Unix
-        // une barre inverse fait aussi partie d'un nom légal : essayer ce nom d'abord.
-        if (fs::path::preferred_separator != '\\' && d.path.find('\\') != std::string::npos) {
-            std::error_code ec;
-            if (!fs::exists(p, ec)) {
-                std::replace(d.path.begin(), d.path.end(), '\\', '/');
-                p = base / d.path;
+        // Sous Windows, un nom qui n'est pas de l'UTF-8 (liste écrite en Latin-1) lance une
+        // exception à la conversion en chemin : cette ligne seule est écartée.
+        try {
+            Disk d;
+            // « | » sépare le libellé, sauf dans un nom de fichier qui existe tel quel.
+            std::error_code lookup;
+            const auto bar = fs::exists(base / line, lookup) ? std::string::npos : line.find('|');
+            d.path = line.substr(0, bar);
+            if (bar != std::string::npos) d.label = line.substr(bar + 1);
+            fs::path p = base / d.path;
+            // Une liste écrite sous Windows peut voyager avec ses disquettes. Sur Unix
+            // une barre inverse fait aussi partie d'un nom légal : essayer ce nom d'abord.
+            if (fs::path::preferred_separator != '\\' && d.path.find('\\') != std::string::npos) {
+                std::error_code ec;
+                if (!fs::exists(p, ec)) {
+                    std::replace(d.path.begin(), d.path.end(), '\\', '/');
+                    p = base / d.path;
+                }
             }
+            d.path = p.lexically_normal().string();
+            out.push_back(d);
+        } catch (const std::system_error&) {
+            logf(RETRO_LOG_WARN, "playlist entry ignored: not a UTF-8 file name\n");
         }
-        d.path = p.lexically_normal().string();
-        out.push_back(d);
     }
     return out;
 }
@@ -1634,7 +1640,6 @@ bool RETRO_CALLCONV diskAdd() {
     g_s.playlist.push_back(Disk{});
     return true;
 }
-bool RETRO_CALLCONV diskSetInitial(unsigned, const char*) { return false; }
 bool RETRO_CALLCONV diskGetPath(unsigned i, char* out, size_t len) {
     if (i >= g_s.playlist.size() || !out || !len) return false;
     std::snprintf(out, len, "%s", g_s.playlist[i].path.c_str());
@@ -1647,8 +1652,11 @@ bool RETRO_CALLCONV diskGetLabel(unsigned i, char* out, size_t len) {
 }
 
 void registerDiskControl() {
+    // set_initial_image absent (« Optional, may be NULL ») : un ST démarre sur sa première
+    // disquette, pas sur la dernière montée. Présent et refusant, il faisait afficher une
+    // erreur à RetroArch au démarrage de tout contenu sans disquette.
     static retro_disk_control_ext_callback ext{diskSetEject, diskGetEject, diskGetIndex, diskSetIndex, diskCount,
-                                               diskReplace, diskAdd, diskSetInitial, diskGetPath, diskGetLabel};
+                                               diskReplace, diskAdd, nullptr, diskGetPath, diskGetLabel};
     unsigned ver = 0;
     if (g_env(RETRO_ENVIRONMENT_GET_DISK_CONTROL_INTERFACE_VERSION, &ver) && ver >= 1
         && g_env(RETRO_ENVIRONMENT_SET_DISK_CONTROL_EXT_INTERFACE, &ext))
@@ -1717,7 +1725,12 @@ bool writeNew(const fs::path& path, const std::vector<uint8_t>& data) {
     for (unsigned suffix = 0; !f && suffix < 100; ++suffix) {
         stage = path;
         stage += ".part-" + std::to_string(suffix);
-        f = std::fopen(stage.string().c_str(), "wbx");
+#ifdef _WIN32
+        // Chemin large : sans page de code UTF-8, fopen n'ouvrirait pas un dossier accentué.
+        f = _wfopen(stage.c_str(), L"wbx");
+#else
+        f = std::fopen(stage.c_str(), "wbx");
+#endif
     }
     if (!f) return false;
     bool ok = std::fwrite(data.data(), 1, data.size(), f) == data.size();
@@ -2681,14 +2694,17 @@ void restoreDiskControl(const uint8_t* data, std::size_t size) {
 RETRO_API size_t retro_serialize_size(void) {
     if (!g_s.machine) return 0;
     if (g_s.machine->saveStateWithMedia(g_s.state, Machine::StateBases::Deferred)) {
-        // Borne fixe pour la session : la taille d'un état plus une marge (GEMDOS grandit
-        // au boot, une disquette plus grande peut être insérée). Ne fait que croître.
+        // Borne FIXE pour la session : la taille d'un premier état plus une marge (GEMDOS
+        // grandit au boot, une disquette plus grande peut être insérée). Relevée seulement
+        // quand un état ne tient plus. Mesuré dans RetroArch 1.22.2 le 2026-12-03 : le retour
+        // arrière prend la taille au chargement et n'enregistre plus rien si elle grandit ;
+        // une marge reprise à chaque appel sur l'état du moment le tuait dès le boot.
         // Avec un disque dur, la place du calque d'écriture : 4 Mo de secteurs écrits,
         // large pour des sauvegardes de jeu ; au-delà, l'état ne tient plus (dit une fois).
         const bool hardDisk = g_s.machine->fdc.acsiAnyImage() || !g_s.machine->bus.ttScsi.mountedPath().empty();
-        const std::size_t want = g_s.state.size() + g_s.machine->stateBasesBytes() + kTrayBytes + kPacerBytes + kOskBytes + kInputBytes + kHostBytes
-                                 + 1024u * 1024u + (hardDisk ? kAcsiOverlayReserve : 0);
-        if (want > g_s.stateBound) g_s.stateBound = want;
+        const std::size_t need = g_s.state.size() + g_s.machine->stateBasesBytes() + kTrayBytes + kPacerBytes + kOskBytes
+                                 + kInputBytes + kHostBytes;
+        if (need > g_s.stateBound) g_s.stateBound = need + 1024u * 1024u + (hardDisk ? kAcsiOverlayReserve : 0);
     }
     return g_s.stateBound;
 }

@@ -523,6 +523,42 @@ def case_state_save_dir_form(module, work):
     return "same disk, same state after a load with a non-normal save directory"
 
 
+def case_state_size_fixed(module, work):
+    """retro_serialize_size ne change pas pendant la session : démarrage, programme, changement
+    de disquette, remise à zéro. RetroArch fixe la taille de son retour arrière au chargement
+    et n'enregistre plus rien si elle grandit."""
+    for name in ("two.m3u", "OSKTYPE.PRG"):
+        c, media = core(module, work / name.split(".")[0])
+        write_prg(media / "OSKTYPE.PRG", OSK_TYPE_PRG)
+        assert c.load(media / name)
+        first = c.lib.retro_serialize_size()
+        for f in range(90):
+            c.run(10)
+            assert c.lib.retro_serialize_size() == first, f"{name}: frame {f * 10}: {first} -> {c.lib.retro_serialize_size()}"
+        assert c.save_state()
+        if name == "two.m3u":
+            c.disk.set_eject_state(True)
+            assert c.lib.retro_serialize_size() == first
+            assert c.disk.set_image_index(1) and c.disk.set_eject_state(False)
+            c.run(50)
+        c.lib.retro_reset()
+        c.run(50)
+        assert c.lib.retro_serialize_size() == first, name
+        c.close()
+        c.lib.retro_init()
+    return f"state size fixed at {first} bytes through boot, program, disk change and reset"
+
+
+def case_disk_control_initial(module, work):
+    """set_initial_image n'est pas offert : un ST démarre sur sa première disquette. Offert et
+    refusant, il faisait afficher une erreur à RetroArch (« Failed to set initial disc index »)
+    au démarrage de tout contenu sans disquette."""
+    c, media = core(module, work)
+    assert c.load(media / "two.m3u")
+    assert not c.disk.set_initial_image, "set_initial_image offered"
+    return "no initial image offered to the frontend"
+
+
 def case_disk_control_state(module, work):
     """Les états rétablissent le disque monté, le tiroir et la sélection en attente."""
     c, media = core(module, work)

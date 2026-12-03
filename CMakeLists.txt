@@ -528,8 +528,7 @@ add_executable(neost-selftest tests/selftest_logic.cpp tests/libretro_frontier_l
     tests/psg_reset_logic.cpp tests/ym_c10_noise_logic.cpp tests/blitter_rmw_logic.cpp tests/blitter_share_gap_logic.cpp tests/ste_cmap_slot_logic.cpp tests/machine_fdc_media_vbl_logic.cpp
     tests/gemdos_drive_mapping_logic.cpp tests/acsi_partitions_logic.cpp
     tests/gemdos_directory_entries_logic.cpp tests/gemdos_dta_reuse_logic.cpp
-    tests/gemdos_process_logic.cpp tests/gemdos_names_logic.cpp tests/gemdos_content_logic.cpp tests/media_writeback_logic.cpp
-    tests/archive_total_logic.cpp
+    tests/gemdos_process_logic.cpp tests/gemdos_names_logic.cpp tests/gemdos_content_logic.cpp tests/media_writeback_logic.cpp tests/archive_total_logic.cpp tests/tt_scsi_overlay_logic.cpp
     tests/fdc_acsi_logic.cpp tests/fdc_register_logic.cpp tests/machine_scc_logic.cpp
     tests/cpu_stop_irq_logic.cpp
     tests/scc_state_pulse_logic.cpp
