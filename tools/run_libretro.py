@@ -15,8 +15,10 @@ import argparse
 import hashlib
 import json
 import multiprocessing as mp
+import os
 import shutil
 import struct
+import subprocess
 import sys
 import tempfile
 import traceback
@@ -35,6 +37,32 @@ def default_module():
             if p.exists():
                 return p
     return ROOT / "build-libretro" / "neost_libretro.so"
+
+
+def asan_python():
+    """L'interpréteur à lancer sous ASan (module bâti avec -fsanitize=address). Sous
+    macOS, le python3 d'un framework (Homebrew, python.org) relance Python.app en
+    perdant DYLD_INSERT_LIBRARIES, et le runtime ASan arrive trop tard : on lance
+    Python.app directement."""
+    app = Path(sys.base_prefix) / "Resources" / "Python.app" / "Contents" / "MacOS" / "Python"
+    return str(app) if sys.platform == "darwin" and app.exists() else sys.executable
+
+
+def asan_env():
+    """L'environnement d'un enfant sous ASan : runtime du compilateur injecté au
+    lancement (un module bâti avec -fsanitize=address ne peut pas l'amener par dlopen)."""
+    env = dict(os.environ)
+    cxx = shutil.which("clang++") or shutil.which("c++") or "c++"
+    rt = subprocess.run([cxx, "-print-resource-dir"], capture_output=True, text=True).stdout.strip()
+    if sys.platform == "darwin":
+        lib = Path(rt) / "lib" / "darwin" / "libclang_rt.asan_osx_dynamic.dylib"
+        env["DYLD_INSERT_LIBRARIES"] = str(lib)
+    else:
+        lib = subprocess.run([cxx, "-print-file-name=libasan.so"], capture_output=True, text=True).stdout.strip()
+        env["LD_PRELOAD"] = lib
+    env.setdefault("ASAN_OPTIONS", "detect_leaks=0:abort_on_error=1:halt_on_error=1:detect_container_overflow=0")
+    env.setdefault("UBSAN_OPTIONS", "print_stacktrace=1:halt_on_error=1")
+    return env
 
 
 def sandbox(work):
@@ -410,9 +438,11 @@ def state_diff(a, b):
 
 def case_state_audio_phase(module, work):
     """La fraction d'échantillon au moment de la sauvegarde survit au retour arrière."""
-    c, media = core(module, work, {"neost_fast_floppy": "disabled"})
+    # Démarrage et disquette accélérés (défauts) ; TOS américain, 60 Hz d'un bout à
+    # l'autre : 799 et 800 échantillons alternent (à 50 Hz, 959,9… : un 958 par minute).
+    c, media = core(module, work, {"neost_tos": "etos192us.img"})
     assert c.load(media / "diskA.st")
-    c.run(2)
+    c.run(150)
     state = c.save_state()
     assert state
 
@@ -440,6 +470,37 @@ def case_state_audio_phase(module, work):
     c.run(3)
     assert c.load_state(legacy) and next_blocks() == first, "legacy state depends on the previous audio phase"
     return f"audio blocks {direct[0]} and machine state replayed, legacy tray states supported"
+
+
+def case_state_input_edges(module, work):
+    """Les entrées passent au ST par leurs fronts : un état porte ceux que l'adaptateur a
+    déjà envoyés. Un retour en arrière du netplay qui rejoue une trame où Espace (Y),
+    Return (X), un bouton de souris et une touche du clavier relu s'enfoncent les renvoie,
+    quoi qu'ait tenu la trame prédite."""
+    c, media = core(module, work, {"neost_fast_floppy": "disabled"})
+    assert c.load(media / "diskA.st")
+    c.set_port(2, 3)                   # clavier du netplay : relu à chaque trame
+    c.run(300)
+    before = c.save_state()
+
+    def press():
+        c.pad[0] = {"Y", "X"}
+        c.mouse[2] = True
+        c.keys = {ord("a")}
+        c.run(4)
+        blob = c.save_state()
+        c.pad[0], c.mouse[2], c.keys = set(), False, set()
+        return blob
+
+    first = press()
+    # La trame prédite tenait les mêmes boutons : au retour en arrière, l'adaptateur doit
+    # retrouver « rien de tenu » dans l'état, pas « tout tenu » de la dernière trame.
+    c.pad[0], c.mouse[2], c.keys = {"Y", "X"}, True, {ord("a")}
+    c.run(2)
+    assert c.load_state(before)
+    replay = press()
+    assert replay == first, f"replayed presses differ: {state_diff(first, replay)}"
+    return "presses replayed after a rollback: same state"
 
 
 def case_state_save_dir_form(module, work):
@@ -536,6 +597,95 @@ def case_needs_ste(module, work):
     assert len(c.memory_maps) == 2, c.memory_maps
     assert c.memory_maps[-1] == (c.lib.retro_get_memory_data(2), c.lib.retro_get_memory_size(2)), c.memory_maps
     return c.messages[-1]
+
+
+def case_restart_runahead(module, work):
+    """Redémarrage automatique (autre machine, plus de RAM) sous anticipation : la trame
+    anticipée redémarre, le frontend reprend l'état de la machine d'avant ; la reprise
+    reconstruit cette machine, et la trame réelle redémarre à la même date qu'un jeu sans
+    anticipation. Avant le 2026-12-03, la reprise était refusée (l'anticipation s'arrêtait,
+    le netplay divergeait)."""
+    import hashlib
+    progs = {"NEEDSTE.PRG": SUPER + READ_DMA_SOUND + LOOP,
+             "BIGMEM.PRG": [0x23FC, 0x4E4F, 0x5354, 0x0018, 0x0000, 0x4AFC] + LOOP,
+             # Écriture perdue, puis ~20 trames d'attente avant le plantage (comme le
+             # dépaqueteur de New Zealand Story) : les trames anticipées voient l'écriture
+             # avant la trame réelle, et le compteur du Bus ne recule pas à la reprise.
+             # move.l #$4E4F5354,$180000 ; move.l #$30000,d0 ; subq.l #1,d0 ; bne.s * ; illegal
+             "LATEMEM.PRG": [0x23FC, 0x4E4F, 0x5354, 0x0018, 0x0000, 0x203C, 0x0003, 0x0000,
+                             0x5380, 0x66FC, 0x4AFC] + LOOP}
+    done = []
+    for name, words in progs.items():
+        c, media = core(module, work / name, {"neost_clock": "fixed"})
+        write_prg(media / name, words)
+
+        def play(ahead):
+            assert c.load(media / name)
+            seen = []
+            for f in range(700):
+                c.av_enable = 0 if ahead else 3
+                c.run(1)
+                seen.append((c.lib.retro_get_memory_size(2), hashlib.sha1(c.ram()).hexdigest()))
+                if ahead:
+                    s = c.save_state()
+                    assert s, f"{name}: serialize refused at frame {f}"
+                    for k in range(2):         # deux trames anticipées, la dernière montrée
+                        c.av_enable = 3 if k else 0
+                        c.run(1)
+                    assert c.load_state(s), f"{name}: state of frame {f} refused after the run-ahead frames"
+            c.av_enable = 3
+            msgs = list(c.messages)
+            c.lib.retro_unload_game()
+            return seen, msgs
+
+        plain, msgs = play(False)
+        assert any("restarted" in m for m in msgs), msgs
+        ahead, _ = play(True)
+        bad = next((f for f in range(len(plain)) if plain[f] != ahead[f]), None)
+        assert bad is None, f"{name}: run-ahead diverged at frame {bad}: {plain[bad][0]} -> {ahead[bad][0]} bytes"
+        done.append(f"{name} ({plain[-1][0] >> 10} KB at the end)")
+    return "automatic restarts replayed under run-ahead: " + ", ".join(done)
+
+
+def case_netplay_join_after_restart(module, work):
+    """Netplay : l'hôte a redémarré seul en STE ; un invité qui rejoint ensuite (contenu
+    chargé de neuf, donc ST) reçoit son état. En contexte netplay, l'invité reconstruit
+    la machine de l'hôte et le suit trame pour trame ; hors netplay, l'état étranger
+    reste refusé et la session de l'invité intacte."""
+    import hashlib
+    def floppy(media):
+        # Disquette à un programme (lancé seul) : pas de dossier GEMDOS, dont l'état nomme
+        # le chemin de l'hôte.
+        write_prg(media / "NEEDSTE.PRG", SUPER + READ_DMA_SOUND + LOOP)
+        write_floppy(media / "Sound game.st", {"NEEDSTE.PRG": (media / "NEEDSTE.PRG").read_bytes()})
+        return media / "Sound game.st"
+
+    host, media = core(module, work / "host", {"neost_clock": "fixed"})
+    assert host.load(floppy(media))
+    host.run(1500)
+    assert any("restarted as Atari STE" in m for m in host.messages), host.messages
+    blob = host.save_state()
+    assert blob
+    ahead = []
+    for _ in range(120):
+        host.run(1)
+        ahead.append(hashlib.sha1(host.ram()).hexdigest())
+    host.lib.retro_unload_game()
+    shutil.rmtree(work / "host" / "saves")   # deux machines : les copies de l'hôte ne sont pas chez l'invité
+
+    guest, gmedia = core(module, work / "guest", {"neost_clock": "fixed"})
+    assert guest.load(floppy(gmedia))
+    guest.run(30)
+    before = guest.save_state()
+    guest.savestate_context = 0                       # chargement ordinaire
+    assert not guest.load_state(blob), "a foreign state was accepted outside netplay"
+    assert guest.save_state() == before, "a refused state changed the guest's session"
+    guest.savestate_context = 3                       # RETRO_SAVESTATE_CONTEXT_ROLLBACK_NETPLAY
+    assert guest.load_state(blob), "the guest refused the host's state after its automatic restart"
+    for i, h in enumerate(ahead):
+        guest.run(1)
+        assert hashlib.sha1(guest.ram()).hexdigest() == h, f"guest diverged from the host at frame {i}"
+    return f"guest rebuilt the host's machine after its restart and matched it for {len(ahead)} frames"
 
 
 def case_blitter_ste(module, work):
@@ -662,6 +812,62 @@ def case_autorun(module, work):
     red = sum(1 for i in range(0, len(raw), 4) if raw[i + 2] > 200 and raw[i + 1] < 40 and raw[i] < 40)
     assert red > w * h * 0.3, f"{red} red pixels of {w * h}"
     return c.messages[0]
+
+
+def case_autorun_runahead(module, work):
+    """Démarrage automatique sous anticipation : chaque trame jouée cachée, état pris, une
+    trame anticipée, état repris. L'INF virtuel que le TOS lit pour lancer le programme
+    est dans l'état (v72) : l'anticipation ne le consomme pas pour la trame réelle, et
+    la partie reste celle d'un jeu sans anticipation, trame après trame."""
+    import hashlib
+    results = {}
+    for tos in ("etos192us.img", "etos256us.img"):
+        c, media = core(module, work / tos, {"neost_tos": tos, "neost_clock": "fixed"})
+        prg = media / "RED.PRG"
+        write_prg(prg, SUPER + [0x31FC, 0x0700, 0x8240] + LOOP)
+        write_floppy(media / "Red game.st", {"README.TXT": b"hello\r\n", "RED.PRG": prg.read_bytes()})
+        assert c.load(media / "Red game.st")
+        plain, states = [], {}
+        for f in range(400):
+            c.run(1)
+            plain.append(hashlib.sha1(c.ram()).hexdigest())
+            if 40 <= f <= 160 and f % 15 == 10:
+                states[f] = c.save_state()
+        # Retour en arrière long : un état pris après que le TOS a préparé l'INF (trame
+        # ~56), repris une fois l'INF lu et refermé (programme lancé vers la trame 260).
+        # Il doit relancer le programme ; sans l'INF dans l'état, il divergeait (263).
+        for f in sorted(states):
+            if not states[f]:
+                continue
+            assert c.load_state(states[f]), f"{tos}: state of frame {f} refused"
+            for g in range(f + 1, 320):
+                c.run(1)
+                assert hashlib.sha1(c.ram()).hexdigest() == plain[g], \
+                    f"{tos}: rollback to frame {f} after the program started diverged at frame {g}"
+        c.lib.retro_unload_game()
+        assert c.load(media / "Red game.st")
+        refused = 0
+        for f in range(400):
+            c.av_enable = 0
+            c.run(1)
+            assert hashlib.sha1(c.ram()).hexdigest() == plain[f], f"{tos}: run-ahead diverged at frame {f}"
+            s = c.save_state()
+            if not s:
+                refused += 1               # le bureau lit l'INF : l'état attend la trame suivante
+                continue
+            c.av_enable = 3
+            c.run(1)
+            assert c.load_state(s), f"{tos}: own state refused at frame {f}"
+        c.av_enable = 3
+        w, h, raw = c.frame if c.frame else (1, 1, b"")
+        c.run(1100)
+        w, h, raw = c.frame
+        red = sum(1 for i in range(0, len(raw), 4) if raw[i + 2] > 200 and raw[i + 1] < 40 and raw[i] < 40)
+        assert red > w * h * 0.3, f"{tos}: the program did not start under run-ahead ({red} red pixels)"
+        results[tos] = refused
+        c.lib.retro_unload_game()
+    return "autostart under run-ahead identical to a plain run, frame by frame; states refused while the " \
+           f"desktop read the INF: {results}"
 
 
 def case_zip_program(module, work):
@@ -850,9 +1056,73 @@ def case_touch_pointer(module, work):
     return f"double tap on drive A: {before} -> {after} white pixels (window open)"
 
 
+def case_state_touch_replay(module, work):
+    """Un toucher avant une reprise d'état ne change pas la trame rejouée : le pointeur
+    (appui, file d'actions) est dans l'état, et c'est lui qui décide des trames
+    accélérées. Options par défaut (démarrage et disquette accélérés), au démarrage puis
+    au bureau GEM."""
+    c, media = core(module, work, {"neost_pointer": "enabled"})
+    assert c.load(media / "diskA.st")
+    seen = []
+    for warmup in (1, 400):
+        c.run(warmup)
+        start = c.save_state()
+
+        def replay():
+            c.pointer = None
+            c.run(6)
+            return c.save_state()
+
+        direct = replay()
+        for tap in ((0, 0), (-20000, -20000)):
+            assert c.load_state(start)
+            c.pointer = tap
+            c.run(3)                       # trame prédite : le doigt est posé
+            assert c.load_state(start)
+            again = replay()
+            assert again == direct, f"after {warmup} runs, touch {tap}: {state_diff(direct, again)}"
+        seen.append(warmup)
+    return f"touch then rollback replays the same frames at runs {seen}"
+
+
+def case_state_line_a_lookup(module, work):
+    """Le tableau Line-A du bureau se cherche dans la RAM à chaque appel : une copie du
+    tableau apparue pendant un toucher rend la réponse ambiguë (pointeur ignoré) dans la
+    session comme après une reprise d'état. Un cache de la base (avant le 2026-12-03)
+    gardait l'ancienne réponse dans la session et pas après la reprise."""
+    import ctypes
+    c, media = core(module, work, {"neost_pointer": "enabled"})
+    assert c.load(media / "diskA.st")
+    c.run(700)
+    ram = c.ram()
+    marker = bytes.fromhex("013f 00c7")
+    pos = ram.find(marker)
+    while pos >= 0 and ram[pos + 692:pos + 696] != bytes.fromhex("0004 00a0"):
+        pos = ram.find(marker, pos + 1)
+    assert pos >= 0, "GEM desktop not initialized"
+    c.pointer = (-20000, -20000)
+    c.run(4)                               # le toucher a la main : base trouvée
+    table = c.ram()[pos:pos + 700]
+    copy = 0x80000                         # TPA libre au bureau (1 Mo)
+    ctypes.memmove(c.lib.retro_get_memory_data(2) + copy, table, len(table))
+    start = c.save_state()
+    c.pointer = (20000, 20000)
+    c.run(4)
+    direct = c.save_state()
+    assert c.load_state(start)
+    c.run(4)
+    again = c.save_state()
+    assert again == direct, f"duplicate Line-A table: {state_diff(direct, again)}"
+    return "duplicate Line-A table: same answer in the session and after a load"
+
+
 def case_touch_mouse_handoff(module, work):
     """La souris relative reste disponible avant GEM et reprend le bouton au changement d'option."""
-    c, media = core(module, work, {"neost_pointer": "enabled", "neost_fast_floppy": "disabled"})
+    # Démarrage accéléré coupé pour la fenêtre, pas pour le déterminisme : EmuTOS pose son
+    # tableau Line-A dès la 3ᵉ trame émulée, avant que l'IKBD prenne la souris ; à huit
+    # trames par retro_run, aucun retour à l'hôte ne tombe « avant GEM ». Les reprises
+    # d'état avec un toucher, démarrage accéléré compris, sont dans libretro_fuzz.py.
+    c, media = core(module, work, {"neost_pointer": "enabled", "neost_fast_boot": "disabled"})
     assert c.load(media / "diskA.st")
     c.run(2)
     initial = c.save_state()
@@ -1049,6 +1319,655 @@ def case_sibling_disks(module, work):
     return "Disk 1/2 paired; original and crack kept apart"
 
 
+# --- lot A --- clavier virtuel et écran d'aide (src/libretro/Osk.cpp) ----------------------
+# Programme témoin : Cconin en boucle, chaque caractère rangé après la signature OSKBUF.
+#   lea buf(pc),a3 ; loop: move.w #1,-(sp) ; trap #1 ; addq.l #2,sp ; move.b d0,(a3)+ ;
+#   bra.s loop ; « OSKBUF » ; buf: 64 octets nuls
+OSK_TYPE_PRG = [0x47FA, 0x0014, 0x3F3C, 0x0001, 0x4E41, 0x548F, 0x16C0, 0x60F4,
+                0x4F53, 0x4B42, 0x5546] + [0] * 32
+OSK_BLOCK = 32          # « LROSK1\0 » + 24 octets, juste avant la fraction d'échantillon
+
+
+def osk_typed(c):
+    """Caractères rangés par le programme témoin (la plus longue des copies en RAM)."""
+    ram, best, at = c.ram(), b"", 0
+    while (at := ram.find(b"OSKBUF", at)) >= 0:
+        at += 6
+        got = ram[at:at + 64].split(b"\0", 1)[0]
+        best = max(best, got, key=len)
+    return best
+
+
+def osk_parts(blob):
+    """Machine (NSTM, sa taille est en tête) et bloc du clavier virtuel d'un état."""
+    end = int.from_bytes(blob[10:14], "little")
+    return blob[:end], blob[-TRAY_BYTES - PACER_BYTES - OSK_BLOCK:-TRAY_BYTES - PACER_BYTES]
+
+
+def osk_core(module, work, options=None):
+    """EmuTOS US (légendes et codes QWERTY), programme témoin lancé depuis C:."""
+    c, media = core(module, work, {"neost_tos": "etos192us.img", "neost_fast_floppy": "disabled", "neost_clock": "fixed",
+                                   **(options or {})})
+    write_prg(media / "OSKTYPE.PRG", OSK_TYPE_PRG)
+    assert c.load(media / "OSKTYPE.PRG")
+    c.run(900)
+    assert osk_typed(c) == b"", osk_typed(c)
+    return c
+
+
+def osk_script():
+    """Entrées trame par trame : ouvrir (L3 bref), taper a, s, Shift collant + d, Espace,
+    croix tenue 30 trames (répétition) puis B, Return, fermer par Select."""
+    frames = []
+
+    def hold(btns, n):
+        frames.extend([frozenset(btns)] * n)
+    hold({"L3"}, 3); hold((), 3)
+    hold({"A"}, 3); hold((), 3)                                            # a (curseur initial)
+    hold({"RIGHT"}, 2); hold((), 2); hold({"A"}, 3); hold((), 3)           # s
+    hold({"L"}, 2); hold((), 2); hold({"RIGHT"}, 2); hold((), 2)
+    hold({"A"}, 3); hold((), 3)                                            # D (Shift retombe)
+    hold({"Y"}, 3); hold((), 3)                                            # Espace
+    hold({"RIGHT"}, 30); hold((), 2); hold({"B"}, 3); hold((), 3)          # d → f g h j : j
+    hold({"X"}, 3); hold((), 3)                                            # Return
+    hold({"SELECT"}, 3); hold((), 30)                                      # fermer : pas d'Échap
+    return frames
+
+
+OSK_EXPECTED = b"asD j\r"
+
+
+def play(c, frames, runahead=False):
+    """Joue les entrées ; `runahead` imite l'anticipation à une instance de RetroArch :
+    trame réelle cachée, état sauvé, trame d'avance montrée, état repris."""
+    for pad in frames:
+        c.pad[0] = set(pad)
+        if runahead:
+            c.av_enable = 0
+            c.run(1)
+            blob = c.save_state()
+            assert blob
+            c.av_enable = 3
+            c.run(1)
+            assert c.load_state(blob)
+        else:
+            c.run(1)
+    c.pad[0] = set()
+
+
+def case_osk_type(module, work):
+    """Clavier virtuel à la manette : les touches arrivent au ST (Cconin), la croix ne va
+    pas au joystick, Select referme sans taper Échap, le clavier est dessiné par-dessus."""
+    c = osk_core(module, work)
+    closed = c.frame
+    play(c, osk_script()[:6])
+    opened = c.frame
+    assert opened[:2] == closed[:2], f"geometry changed: {closed[:2]} -> {opened[:2]}"
+    assert opened[2] != closed[2], "keyboard not drawn"
+    play(c, osk_script()[6:])
+    got = osk_typed(c)
+    assert got == OSK_EXPECTED, f"typed {got!r}, expected {OSK_EXPECTED!r}"
+    return f"typed {got!r} through the IKBD; closed by Select without Esc"
+
+
+def case_osk_runahead(module, work):
+    """Anticipation (trames cachées puis reprise d'état à chaque trame) et trames toutes
+    cachées : mêmes touches, même état final que sans anticipation. Les trois parties
+    partent du même état, dans le même processus (l'état nomme les chemins du bac à sable)."""
+    c = osk_core(module, work)
+    start = c.save_state()
+    results = {}
+    for mode in ("direct", "runahead", "hidden"):
+        assert c.load_state(start)
+        c.av_enable = 0 if mode == "hidden" else 3
+        play(c, osk_script(), runahead=mode == "runahead")
+        c.av_enable = 3
+        c.run(1)
+        results[mode] = (osk_typed(c), osk_parts(c.save_state()), c.frame_hash())
+    d = results["direct"]
+    for mode in ("runahead", "hidden"):
+        r = results[mode]
+        assert r[0] == d[0] == OSK_EXPECTED, f"{mode}: typed {r[0]!r}, direct {d[0]!r}"
+        # La borne de retro_serialize_size ne fait que croître (plus d'appels sous
+        # anticipation) : comparer la machine (NSTM) et le bloc du clavier, pas la taille.
+        assert r[1] == d[1], f"{mode}: state differs: {state_diff(d[1][0], r[1][0])}, keyboard {d[1][1] == r[1][1]}"
+        assert r[2] == d[2], f"{mode}: picture differs"
+    return f"typed {d[0]!r} identically with run-ahead and with hidden frames; same final state and picture"
+
+
+def case_osk_state(module, work):
+    """État sauvé clavier ouvert, curseur déplacé, Shift armé : la reprise rejoue les mêmes
+    touches et les mêmes images ; le bloc LROSK1 est à sa place ; un état sans bloc se
+    reprend clavier fermé."""
+    c = osk_core(module, work)
+    play(c, osk_script()[:6])                                  # ouvert
+    c.pad[0] = {"RIGHT"}; c.run(2); c.pad[0] = set(); c.run(2)
+    c.pad[0] = {"L"}; c.run(2); c.pad[0] = set(); c.run(2)
+    blob = c.save_state()
+    assert blob
+    tail = blob[-TRAY_BYTES - PACER_BYTES - OSK_BLOCK:-TRAY_BYTES - PACER_BYTES]
+    assert tail[:7] == b"LROSK1\0"[:7] and tail[8] == 1, f"keyboard block {tail[:12]!r}"
+
+    def after():
+        hashes = []
+        for pad in [{"A"}] * 3 + [set()] * 3 + [{"RIGHT"}] * 2 + [set()] * 2 + [{"A"}] * 3 + [set()] * 20:
+            c.pad[0] = pad
+            c.run(1)
+            hashes.append(c.frame_hash())
+        return osk_typed(c), hashes
+    first = after()
+    assert first[0] == b"Sd", f"typed {first[0]!r}, expected b'Sd'"
+    assert c.load_state(blob)
+    second = after()
+    assert second == first, f"replay differs: {first[0]!r} vs {second[0]!r}"
+    # Ancien format : NSTM, zéros, fraction et tiroir — clavier fermé à la reprise.
+    end = int.from_bytes(blob[10:14], "little")
+    legacy = blob[:end] + bytes(len(blob) - end - TRAY_BYTES - PACER_BYTES) + blob[-TRAY_BYTES - PACER_BYTES:]
+    assert c.load_state(legacy)
+    c.run(1)
+    closed_hash = c.frame_hash()
+    assert c.load_state(blob)
+    c.run(1)
+    assert c.frame_hash() != closed_hash, "legacy state did not close the keyboard"
+    return f"open keyboard state replayed ({first[0]!r}, {len(first[1])} identical frames); legacy state closes it"
+
+
+def case_osk_closed_image(module, work):
+    """Clavier ouvert puis refermé sans rien taper : l'Atari n'a rien vu — même image, même
+    état, aucune annonce de géométrie ou de cadence de plus qu'en restant fermé."""
+    c = osk_core(module, work)
+    start = c.save_state()
+    g0, a0 = len(c.geometries), len(c.av_infos)
+    c.run(120)
+    ref = (c.frame_hash(), c.save_state(), len(c.geometries) - g0, len(c.av_infos) - a0)
+    assert c.load_state(start)
+    g0, a0 = len(c.geometries), len(c.av_infos)
+    play(c, [frozenset({"L3"})] * 3 + [frozenset()] * 40 + [frozenset({"L3"})] * 3 + [frozenset()] * 74)
+    got = (c.frame_hash(), c.save_state(), len(c.geometries) - g0, len(c.av_infos) - a0)
+    assert got[0] == ref[0], "picture differs after closing the keyboard"
+    assert got[1] == ref[1], f"state differs: {state_diff(ref[1], got[1])}"
+    assert got[2:] == ref[2:] == (0, 0), f"announcements {ref[2:]} vs {got[2:]}"
+    return "open/close without typing: same picture, same state, no announcement"
+
+
+def case_osk_pointer(module, work):
+    """Toucher : une touche du clavier (Q, géométrie de Osk.cpp en 320 × 200) est frappée,
+    le GEM ne reçoit ni déplacement ni clic ; deux doigts ouvrent et ferment le clavier."""
+    c = osk_core(module, work, {"neost_pointer": "enabled"})
+    c.fingers = 2
+    c.touch(0.5, 0.2, hold=3, after=3)                          # deux doigts : ouvert
+    c.fingers = 1
+    opened = c.frame_hash()
+    # Q : x = 2 + 6·316/94 .. 2 + 10·316/94 − 1 ; rangée 2 : y = 128 + 31 .. 128 + 40.
+    c.touch(28 / 320, 163.5 / 200, hold=3, after=10)
+    got = osk_typed(c)
+    assert got == b"q", f"touch typed {got!r}"
+    c.fingers = 2
+    c.touch(0.5, 0.2, hold=3, after=3)                          # deux doigts : fermé
+    c.fingers = 1
+    assert c.frame_hash() != opened
+    return "two-finger tap toggles the keyboard; touching Q typed 'q'"
+
+
+def case_osk_help_pause(module, work):
+    """Aide (L3 tenu) : l'émulation s'arrête (état, son) tant qu'elle est affichée, reprend
+    à B ; sans l'option de pause, l'émulation continue sous l'aide."""
+    c = osk_core(module, work)
+    play(c, [frozenset({"L3"})] * 40 + [frozenset()] * 2)
+    shot = c.frame_hash()
+    before, audio = c.save_state(), c.audio_frames
+    c.run(50)
+    assert c.audio_frames == audio, "audio produced while paused"
+    end = int.from_bytes(before[10:14], "little")
+    assert c.save_state()[:end] == before[:end], "machine advanced while paused"
+    assert c.frame_hash() == shot
+    play(c, [frozenset({"B"})] * 2 + [frozenset()] * 3)
+    c.run(20)
+    assert c.audio_frames > audio, "emulation did not resume"
+    assert osk_typed(c) == b"", f"help buttons reached the ST: {osk_typed(c)!r}"
+    c.set_option("neost_help_pause", "disabled")
+    play(c, [frozenset({"L3"})] * 40 + [frozenset()] * 2)
+    audio = c.audio_frames
+    c.run(20)
+    assert c.audio_frames > audio, "paused despite the option"
+    return "help pauses the machine and audio, B resumes; the option keeps it running"
+# --- fin du lot A ---------------------------------------------------------------------
+
+
+# --- lot B --- mappage des manettes, tir automatique, profils (src/libretro/InputMap.cpp) ----
+# Programme témoin du joystick : passe en superviseur, met l'IKBD en mode événement
+# joystick ($14 : les deux ports rapportés, souris coupée), détourne joyvec (Kbdvbase) et
+# range chaque paquet après la signature JOYLOG : un octet de compte, puis par paquet
+# l'en-tête et les deux octets du tampon d'EmuTOS (joystick 0, joystick 1), 60 au plus.
+#   Super(0) ; Bconout(4, $14) ; Kbdvbase ; lea handler(pc),a1 ; move.l a1,24(a0) ; bra.s *
+#   handler: sauve a1/d0 ; idx < 180 : log[idx..idx+2] = 0(a0), 1(a0), 2(a0) ; idx += 3 ; rts
+JOY_LOG_PRG = [0x42A7, 0x3F3C, 0x0020, 0x4E41, 0x5C8F,
+               0x3F3C, 0x0014, 0x3F3C, 0x0004, 0x3F3C, 0x0003, 0x4E4D, 0x5C8F,
+               0x3F3C, 0x0022, 0x4E4E, 0x548F, 0x2040, 0x43FA, 0x0008, 0x2149, 0x0018, 0x60FE,
+               0x2F09, 0x2F00, 0x43FA, 0x002A, 0x7000, 0x1011, 0x0C00, 0x00B4, 0x6412,
+               0x5611, 0x1390, 0x0001, 0x13A8, 0x0001, 0x0002, 0x13A8, 0x0002, 0x0003,
+               0x201F, 0x225F, 0x4E75,
+               0x4A4F, 0x594C, 0x4F47] + [0] * 96
+INPUT_BLOCK = 48        # « LRINPT1\0 » + 40 octets, juste avant le bloc du clavier virtuel
+
+
+def joy_log(c):
+    """Paquets joystick reçus par le programme témoin : [(port du ST, octet)], dans l'ordre."""
+    ram = c.ram()
+    at = ram.find(b"\x4e\x75JOYLOG")          # après le rts : pas le nom 8.3 du fichier
+    assert at >= 0, "JOYLOG not in RAM"
+    at += 8
+    raw = ram[at + 1:at + 1 + ram[at]]
+    out = []
+    for k in range(0, len(raw), 3):
+        hdr, j0, j1 = raw[k:k + 3]
+        assert hdr in (0xFE, 0xFF), f"packet header {hdr:02x}"
+        out.append((0, j0) if hdr == 0xFE else (1, j1))
+    return out
+
+
+def joy_core(module, work, options=None, profile=None, name="JOYLOG.PRG", prg=None):
+    """EmuTOS US, programme témoin lancé depuis C:. `profile` : texte d'un
+    input_profiles.txt posé dans le dossier système AVANT le chargement du cœur."""
+    from libretro_frontend import Core
+    system, saves, media = sandbox(work)
+    if profile is not None:
+        (system / "neost" / "input_profiles.txt").write_text(profile)
+    opts = {"neost_tos": "etos192us.img", "neost_fast_floppy": "disabled", "neost_clock": "fixed", **(options or {})}
+    c = Core(module, system, str(saves), opts, 3, 0)
+    write_prg(media / name, prg or JOY_LOG_PRG)
+    assert c.load(media / name)
+    c.run(900)
+    return c
+
+
+def press(c, port, btns, hold=4, after=6):
+    c.pad[port] = set(btns)
+    c.run(hold)
+    c.pad[port] = set()
+    c.run(after)
+
+
+def fire(port):
+    return [(port, 0x80), (port, 0x00)]
+
+
+def case_input_ports(module, work):
+    """Joueur 1 → port 1 du ST (B tir, A haut), joueur 2 → port 0 ; l'option des ports
+    les échange ; un bouton lié à « swap_ports » les échange en partie, et l'état le garde."""
+    c = joy_core(module, work, {"neost_p1_select": "swap_ports"})
+    assert joy_log(c) == [], joy_log(c)
+    press(c, 0, {"B"})
+    press(c, 0, {"A"})
+    press(c, 1, {"B"})
+    log = joy_log(c)
+    assert log == fire(1) + [(1, 0x01), (1, 0x00)] + fire(0), f"normal ports: {log}"
+    c.set_option("neost_ports", "swapped")
+    c.run(1)
+    press(c, 0, {"B"})
+    press(c, 1, {"B"})
+    log = joy_log(c)[6:]
+    assert log == fire(0) + fire(1), f"swapped ports: {log}"
+    c.set_option("neost_ports", "auto")
+    c.run(1)
+    press(c, 0, {"SELECT"})                 # échange à chaud
+    assert any("swapped" in m for m in c.messages), c.messages[-3:]
+    blob = c.save_state()
+    tail = blob[-TRAY_BYTES - PACER_BYTES - OSK_BLOCK - INPUT_BLOCK:-TRAY_BYTES - PACER_BYTES - OSK_BLOCK]
+    assert tail[:8] == b"LRINPT1\0" and tail[8] == 1, f"input block {tail[:12]!r}"
+    press(c, 0, {"SELECT"})                 # retour à la normale…
+    assert c.load_state(blob)               # … que l'état défait
+    n = len(joy_log(c))
+    press(c, 0, {"B"})
+    log = joy_log(c)[n:]
+    assert log == fire(0), f"after reload, player 1 should be on port 0: {log}"
+    return "B fire / A up on port 1, player 2 on port 0; option and hot swap exchange them; the state keeps the swap"
+
+
+def case_input_autofire(module, work):
+    """Tir automatique : B tenu donne une alternance au rythme de l'option ; identique avec
+    anticipation et trames cachées (compteur en trames émulées, sérialisé)."""
+    c = joy_core(module, work, {"neost_p1_b": "autofire", "neost_autofire_rate": "4"})
+    start = c.save_state()
+    results = {}
+    script = [frozenset({"B"})] * 40 + [frozenset()] * 10
+    for mode in ("direct", "runahead", "hidden"):
+        assert c.load_state(start)
+        c.av_enable = 0 if mode == "hidden" else 3
+        play(c, script, runahead=mode == "runahead")
+        c.av_enable = 3
+        c.run(1)
+        blob = c.save_state()
+        end = int.from_bytes(blob[10:14], "little")
+        results[mode] = (joy_log(c), blob[:end], c.frame_hash())
+    d = results["direct"]
+    shots = d[0].count((1, 0x80))
+    assert d[0] == fire(1) * shots, f"not a clean alternation on port 1: {d[0]}"
+    assert 9 <= shots <= 11, f"{shots} shots in 40 frames at 1 per 4"
+    for mode in ("runahead", "hidden"):
+        r = results[mode]
+        assert r[0] == d[0], f"{mode}: {r[0]} vs {d[0]}"
+        assert r[1] == d[1], f"{mode}: state differs: {state_diff(d[1], r[1])}"
+        assert r[2] == d[2], f"{mode}: picture differs"
+    return f"{shots} shots in 40 frames held; identical with run-ahead and hidden frames"
+
+
+def osk_flags(c):
+    """(clavier ouvert, aide ouverte) lus dans le bloc LROSK1 d'un état."""
+    blob = c.save_state()
+    block = blob[-TRAY_BYTES - PACER_BYTES - OSK_BLOCK:-TRAY_BYTES - PACER_BYTES]
+    assert block[:6] == b"LROSK1"
+    return bool(block[8]), bool(block[9])
+
+
+def descriptor(c, port, ident):
+    from libretro_frontend import PAD
+    for p, dev, idx, i, text in c.descriptors:
+        if p == port and dev == 1 and i == PAD[ident]:
+            return text
+    return None
+
+
+def case_input_keys(module, work):
+    """Touches liées (Cconin du programme témoin) : Start = Espace par défaut, R réglé sur Q,
+    L3 réglé sur Z (le clavier virtuel lâche alors L3), Select réglé sur le clavier virtuel
+    (A y tape la touche du curseur, Select le referme sans Échap). Descripteurs à jour."""
+    c = joy_core(module, work, {"neost_p1_r": "key_q"}, name="OSKTYPE.PRG", prg=OSK_TYPE_PRG)
+    assert descriptor(c, 0, "R") == "Key Q", descriptor(c, 0, "R")
+    assert descriptor(c, 0, "L3") == "On-screen keyboard (hold: help)", descriptor(c, 0, "L3")
+    press(c, 0, {"START"})
+    press(c, 0, {"R"})
+    c.set_option("neost_p1_select", "osk")
+    c.run(1)
+    assert descriptor(c, 0, "SELECT") == "Virtual keyboard", descriptor(c, 0, "SELECT")
+    c.set_option("neost_p1_l3", "none")
+    c.run(1)
+    press(c, 0, {"L3"}, hold=40)            # tenu : ni clavier ni aide, L3 n'est plus à eux
+    assert osk_flags(c) == (False, False), f"L3 still opens the keyboard or the help: {osk_flags(c)}"
+    c.set_option("neost_p1_l3", "key_z")
+    c.run(1)
+    assert descriptor(c, 0, "L3") == "Key Z", descriptor(c, 0, "L3")
+    press(c, 0, {"L3"})
+    press(c, 0, {"SELECT"})
+    assert osk_flags(c) == (True, False), f"Select did not open the keyboard: {osk_flags(c)}"
+    press(c, 0, {"A"})
+    press(c, 0, {"SELECT"}, after=20)
+    assert osk_flags(c) == (False, False), f"Select did not close the keyboard: {osk_flags(c)}"
+    got = osk_typed(c)
+    assert got == b" qza", f"typed {got!r}"
+    return f"typed {got!r}: Start, R→Q, L3→Z, keyboard opened and closed by Select"
+
+
+PROFILE_TEST = """\
+[Witness]
+match = osk type
+p1.b = key_x Bomb
+ports = swapped
+source = bench
+"""
+
+
+def case_input_profile(module, work):
+    """Profil du dossier système reconnu au nom du contenu : annonce, ports échangés, B
+    tape X avec son libellé ; une option réglée à la main l'emporte ; l'option des
+    profils les coupe ; l'aide reprend le mappage."""
+    c = joy_core(module, work, profile=PROFILE_TEST, name="OSKTYPE.PRG", prg=OSK_TYPE_PRG)
+    assert any("Input profile: Witness" in m for m in c.messages), c.messages[-3:]
+    assert descriptor(c, 0, "B") == "Bomb (Key X)", descriptor(c, 0, "B")
+    press(c, 0, {"B"})
+    c.set_option("neost_p1_b", "key_c")
+    c.run(1)
+    assert descriptor(c, 0, "B") == "Key C", descriptor(c, 0, "B")
+    press(c, 0, {"B"})
+    c.set_option("neost_p1_b", "auto")
+    c.set_option("neost_input_profiles", "disabled")
+    c.run(1)
+    assert descriptor(c, 0, "B") == "Fire", descriptor(c, 0, "B")
+    press(c, 0, {"B"})
+    got = osk_typed(c)
+    assert got == b"xc", f"typed {got!r}"
+    return f"profile matched by name; typed {got!r}; option wins, profiles can be switched off"
+
+
+def case_input_devices(module, work):
+    """Périphériques par port : la souris Atari au joueur 1 déplace le pointeur (pas de
+    paquet joystick) ; le joystick revient ; « Turbo » tenu demande l'avance rapide."""
+    c = joy_core(module, work, {"neost_p1_r2": "turbo"})
+    from libretro_frontend import DEVICE_MOUSE
+    c.set_port(0, 1 << 8 | DEVICE_MOUSE)                 # RETRO_DEVICE_SUBCLASS(MOUSE, 0)
+    c.run(1)
+    assert descriptor(c, 0, "B") == "Mouse left button", descriptor(c, 0, "B")
+    press(c, 0, {"RIGHT", "UP"}, hold=10)
+    assert all(port == 0 for port, _ in joy_log(c)), f"mouse sent joystick packets: {joy_log(c)}"
+    n = len(joy_log(c))
+    c.set_port(0, 1)                                      # automatique : joystick
+    c.run(1)
+    press(c, 0, {"B"})
+    assert joy_log(c)[n:] == fire(1), joy_log(c)
+    press(c, 0, {"R2"})
+    assert [f for _, f in c.fastforward] == [True, False], c.fastforward
+    return "mouse device moves no joystick; joystick back; held turbo toggles fast-forward"
+# --- fin du lot B ---------------------------------------------------------------------
+
+
+# --- Lot C : options du joueur, triches, lecteurs ---------------------------------------
+def _cheat(c, index, enabled, code):
+    import ctypes as C
+    c.lib.retro_cheat_set.argtypes = [C.c_uint, C.c_bool, C.c_char_p]
+    c.lib.retro_cheat_set(index, enabled, code.encode())
+
+
+def _be32(raw, at):
+    return int.from_bytes(raw[at:at + 4], "big")
+
+
+def case_cheats(module, work):
+    """Triches : écrites avant chaque trame émulée, conditionnelles, refusées si illisibles
+    ou hors RAM, rejouées à l'identique après une reprise d'état, retirées par reset."""
+    c, _ = core(module, work)
+    assert c.load(None)
+    c.run(300)
+    assert _be32(c.ram(), 0x466) > 250, "_frclock not running"
+    _cheat(c, 0, True, "$000466:00000000")          # _frclock remis à zéro avant chaque trame
+    _cheat(c, 1, True, "000600:1234+000602=5A")
+    cur = c.ram()[0x700]
+    _cheat(c, 2, True, f"000700?{cur:02X}:{(cur ^ 0xA5):02X}")
+    c.run(5)
+    ram = c.ram()
+    assert _be32(ram, 0x466) <= 2, f"_frclock {_be32(ram, 0x466)} despite the cheat"
+    assert ram[0x600:0x603] == b"\x12\x34\x5A", ram[0x600:0x603].hex()
+    assert ram[0x700] == cur ^ 0xA5, (ram[0x700], cur)
+    n = len(c.messages)
+    _cheat(c, 3, True, "zz:1")
+    _cheat(c, 4, True, "F00000:01")                 # au-delà de la ST-RAM
+    refused = [m for m in c.messages[n:] if "Cheat refused" in m]
+    assert len(refused) == 2, c.messages[n:]
+    state = c.save_state()
+    c.run(5)
+    after = c.save_state()
+    assert c.load_state(state)
+    c.run(5)
+    assert c.save_state() == after, "cheat replay differs after a state load"
+    c.lib.retro_cheat_reset()
+    c.run(50)
+    assert _be32(c.ram(), 0x466) > 40, "_frclock still held after retro_cheat_reset"
+    return f"byte/word/long and conditional codes held, 2 refused ({refused[0]}), replayed, reset"
+
+
+def case_french_messages(module, work):
+    """RetroArch en français : les messages à l'écran du cœur passent en français."""
+    c, _ = core(module, work, language=2)        # RETRO_LANGUAGE_FRENCH
+    assert c.load(None)
+    c.run(5)
+    _cheat(c, 0, True, "zz")
+    assert any("Triche refusée" in m for m in c.messages), c.messages
+    return c.messages[-1]
+
+
+def case_osd_errors_only(module, work):
+    """Option « On-screen messages » sur Erreurs : le résumé du démarrage ne s'affiche
+    plus, un avertissement si."""
+    c, _ = core(module, work, {"neost_osd": "errors"})
+    assert c.load(None)
+    c.run(5)
+    assert not c.messages, c.messages
+    _cheat(c, 0, True, "zz")
+    assert len(c.messages) == 1 and "Cheat refused" in c.messages[0], c.messages
+    return "start-up summary hidden, warning shown"
+
+
+def case_video_standard(module, work):
+    """Norme vidéo imposée : un TOS US en PAL tourne à 50 Hz (quartz PAL), un TOS européen
+    en NTSC à 60 Hz (quartz NTSC) ; la cadence annoncée tient (aucune réannonce)."""
+    out = []
+    for tos, std, fps, hz in (("etos192us.img", "pal", 50.0527, "50 Hz"),
+                              ("etos192fr.img", "ntsc", 59.9578, "60 Hz")):
+        c, _ = core(module, work / std, {"neost_tos": tos, "neost_video_standard": std})
+        assert c.load(None)
+        assert abs(c.av[3] - fps) < 0.01, (std, c.av[3])
+        c.run(300)
+        assert not c.av_infos, f"{std}: timing re-announced {c.av_infos}"
+        assert hz in c.messages[0], c.messages
+        assert c.lit_fraction() > 0.5, f"{std}: desktop not drawn"
+        out.append(f"{tos} {std} {c.av[3]} Hz")
+        c.close()
+    return ", ".join(out)
+
+
+def case_aspect_tv(module, work):
+    """Rapport d'aspect « Téléviseur » : 320 x 200 plus large à 50 Hz qu'à 60 Hz ;
+    retour au moniteur (1,6) à chaud, par SET_GEOMETRY."""
+    c, _ = core(module, work, {"neost_aspect": "tv"})
+    assert c.load(None)
+    pal = c.av[2]
+    assert 1.40 < pal < 1.55, pal
+    c.run(300)
+    c.set_option("neost_aspect", "monitor")
+    c.run(5)
+    assert c.geometries and abs(c.geometries[-1][2] - 1.6) < 1e-3, c.geometries
+    c.close()
+    c.set_option("neost_aspect", "tv")
+    c.set_option("neost_tos", "etos192us.img")
+    assert c.load(None)
+    ntsc = c.av[2]
+    assert 1.15 < ntsc < 1.30 and ntsc < pal, (pal, ntsc)
+    return f"TV 50 Hz {pal}, TV 60 Hz {ntsc}, monitor 1.6 live"
+
+
+def _nflops_after_boot(c, path, frames=600):
+    assert c.load(path), c.messages
+    c.run(frames)
+    return int.from_bytes(c.ram()[0x4A6:0x4A8], "big")
+
+
+def case_drive_b(module, work):
+    """Lecteur B : la deuxième disquette d'une liste y entre (« B: » au démarrage), et
+    le TOS compte deux lecteurs ; débranché, il n'en compte qu'un."""
+    c, media = core(module, work, {"neost_drive_b": "next"})
+    n = _nflops_after_boot(c, media / "two.m3u")
+    first = c.messages[0]
+    assert "B: Public domain" in first, c.messages
+    assert n == 2, f"_nflops {n} with drive B"
+    c.close()
+    c.set_option("neost_drive_b", "off")
+    n_off = _nflops_after_boot(c, media / "diskA.st")
+    assert n_off == 1, f"_nflops {n_off} with drive B disconnected"
+    return f"{first} | _nflops 2, then 1 disconnected"
+
+
+def _flopwr_prg(pattern):
+    """Super, puis Flopwr (XBIOS 9) du dernier secteur (piste 79, face 1, secteur 9) de A:,
+    d0 rangé à $600 et « DONE » à $604."""
+    head = SUPER + [0x3F3C, 0x0001, 0x3F3C, 0x0001, 0x3F3C, 79, 0x3F3C, 9, 0x3F3C, 0x0000, 0x42A7, 0x487A]
+    tail = [0x3F3C, 0x0009, 0x4E4E, 0x4FEF, 0x0014, 0x21C0, 0x0600, 0x21FC, 0x444F, 0x4E45, 0x0604] + LOOP
+    ext = len(head) * 2                             # position du déplacement de pea d16(pc)
+    data = (len(head) + 1 + len(tail)) * 2
+    words = head + [data - ext] + tail
+    words += [int.from_bytes(pattern[i:i + 2], "big") for i in range(0, 512, 2)]
+    return words
+
+
+def case_floppy_write_options(module, work):
+    """Languette de protection et écritures jetées : Flopwr réussit et atteint la copie
+    privée par défaut ; protégée, il rend -13 (EWRPRO) ; jetées, il réussit mais la copie
+    reste intacte à la fermeture. L'original n'est jamais écrit."""
+    c, media = core(module, work)
+    pattern = (b"NeoST-lot-C-" * 50)[:512]
+    prg = media / "WRITE.PRG"
+    write_prg(prg, _flopwr_prg(pattern))
+    last = 1439 * 512
+    out = []
+    for name, opts, want_d0, want_copy in (("Saved", {}, 0, True),
+                                          ("Protected", {"neost_write_protect": "enabled"}, 0xFFFFFFF3, False),
+                                          ("Discarded", {"neost_floppy_writes": "discard"}, 0, False)):
+        disk = media / f"{name}.st"
+        write_floppy(disk, {"WRITE.PRG": prg.read_bytes()})
+        original = disk.read_bytes()
+        c.set_option("neost_write_protect", "disabled")
+        c.set_option("neost_floppy_writes", "save")
+        for k, v in opts.items():
+            c.set_option(k, v)
+        assert c.load(disk), c.messages
+        for _ in range(60):
+            c.run(50)
+            if c.ram()[0x604:0x608] == b"DONE":
+                break
+        ram = c.ram()
+        assert ram[0x604:0x608] == b"DONE", f"{name}: program did not finish"
+        d0 = _be32(ram, 0x600)
+        c.close()
+        copy, = (work / "saves" / "neost" / "disks").glob(f"img-*/{name}.st")
+        written = copy.read_bytes()[last:last + 512] == pattern
+        assert d0 == want_d0, f"{name}: Flopwr returned {d0:#x}"
+        assert written == want_copy, f"{name}: private copy written={written}"
+        assert disk.read_bytes() == original, f"{name}: original written"
+        out.append(f"{name} d0={d0 - (1 << 32) if d0 >> 31 else d0} copy {'written' if written else 'intact'}")
+    return ", ".join(out)
+
+
+def case_fast_boot(module, work):
+    """Démarrage accéléré : le TOS atteint ses lecteurs en moins de trames de l'hôte, et
+    une reprise d'état pendant l'accélération se rejoue à l'identique."""
+    c, _ = core(module, work, {"neost_tos": "etos256us.img", "neost_fast_floppy": "disabled"})
+    runs = {}
+    for mode in ("disabled", "enabled"):
+        c.set_option("neost_fast_boot", mode)
+        assert c.load(None)
+        n = 0
+        while int.from_bytes(c.ram()[0x4A6:0x4A8], "big") == 0 and n < 2000:
+            c.run(1)
+            n += 1
+            if n == 2 and mode == "enabled":
+                state = c.save_state()
+                c.run(3)
+                after = c.save_state()
+                assert c.load_state(state)
+                c.run(3)
+                assert c.save_state() == after, "fast boot replay differs after a state load"
+                assert c.load_state(state)
+        runs[mode] = n
+        c.close()
+    assert runs["enabled"] < runs["disabled"], runs
+    return f"host frames to the drives: {runs['disabled']} -> {runs['enabled']}"
+
+
+def case_drive_leds(module, work):
+    """Témoins (GET_LED_INTERFACE) : A s'allume pendant la lecture, B jamais ; éteints à
+    la fermeture."""
+    c, media = core(module, work, {"neost_fast_floppy": "disabled"})
+    assert c.load(media / "diskA.st")
+    seen = {0: 0, 1: 0}
+    for _ in range(600):
+        c.run(1)
+        for k in seen:
+            seen[k] += c.led.get(k, 0)
+    assert seen[0] > 0 and seen[1] == 0, seen
+    c.close()
+    assert c.led.get(0) == 0 and c.led.get(1, 0) == 0, c.led
+    return f"drive A lit {seen[0]} frames, drive B never"
+# --- fin du lot C ---------------------------------------------------------------------
+
+
 CASES = {n[5:]: f for n, f in sorted(globals().items()) if n.startswith("case_")}
 
 
@@ -1062,12 +1981,15 @@ def _worker(case, module, work):
     (work / "result.json").write_text(json.dumps(verdict), encoding="utf-8")
 
 
-def run_case(case, module, timeout=300):
+def run_case(case, module, timeout=300, asan=False):
     # Le parent possède le répertoire : il le nettoie aussi si le cœur plante
     # ou dépasse le délai avant d'avoir rendu son verdict.
     with tempfile.TemporaryDirectory(prefix=f"neost-lr-{case.__name__}-") as tmp:
         work = Path(tmp)
-        p = mp.get_context("spawn").Process(target=_worker, args=(case, module, work))
+        ctx = mp.get_context("spawn")
+        if asan:
+            ctx.set_executable(asan_python())
+        p = ctx.Process(target=_worker, args=(case, module, work))
         p.start()
         try:
             p.join(timeout)
@@ -1091,13 +2013,17 @@ def main():
     ap.add_argument("--module", type=Path, default=default_module())
     ap.add_argument("--only", choices=sorted(CASES))
     ap.add_argument("--json", type=Path)
+    ap.add_argument("--asan", action="store_true",
+                    help="module bâti avec -fsanitize=address : injecter le runtime ASan dans chaque cas")
     args = ap.parse_args()
     if not args.module.exists():
         print(f"module not found: {args.module} (cmake -DNEOST_PIC=ON -DNEOST_BUILD_LIBRETRO=ON)")
         return 2
+    if args.asan:
+        os.environ.update(asan_env())
     results, failed = {}, 0
     for name in ([args.only] if args.only else CASES):
-        ok, detail = run_case(CASES[name], args.module.resolve())
+        ok, detail = run_case(CASES[name], args.module.resolve(), asan=args.asan)
         results[name] = {"ok": ok, "detail": detail}
         failed += not ok
         print(f"{'OK  ' if ok else 'FAIL'} {name:24s} {detail}")

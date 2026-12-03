@@ -1,0 +1,973 @@
+// =============================================================================
+//  InputMap.cpp — Les entrées du cœur libretro (cf. InputMap.hpp).
+//
+//  Une seule table d'actions (kActions) sert les vingt-quatre options de boutons,
+//  les profils par jeu et les descripteurs : ajouter une touche, c'est ajouter une
+//  ligne. Les défauts reproduisent le comportement d'avant ces options : B tire,
+//  A pousse le manche vers le haut (saut), Y et Start tapent Espace, X Return,
+//  Select Esc, L et R F1 et F2, L2 et R2 sont les boutons de la souris, R3 change
+//  de disquette — sur la manette du joueur 1 ; celle du joueur 2 tire et saute.
+//
+//  (c) 2026 VERHILLE Arnaud — projet NeoST.
+// =============================================================================
+#include "libretro/InputMap.hpp"
+
+#include <algorithm>
+#include <cctype>
+#include <cmath>
+#include <cstdio>
+#include <cstring>
+#include <deque>
+#include <fstream>
+#include <iterator>
+#include <sstream>
+
+#include "io/StJoyBits.hpp"
+#include "io/StePads.hpp"
+#include "libretro/Osk.hpp"
+
+namespace lrinput {
+namespace {
+
+// --- Table des boutons liables ------------------------------------------------------
+struct ButtonDef {
+    unsigned id;          // RETRO_DEVICE_ID_JOYPAD_*
+    const char* key;      // suffixe de l'option et nom dans les profils
+    const char* en;
+    const char* fr;
+};
+constexpr ButtonDef kButtons[kBindButtons] = {
+    {RETRO_DEVICE_ID_JOYPAD_B, "b", "B button", "Bouton B"},
+    {RETRO_DEVICE_ID_JOYPAD_A, "a", "A button", "Bouton A"},
+    {RETRO_DEVICE_ID_JOYPAD_Y, "y", "Y button", "Bouton Y"},
+    {RETRO_DEVICE_ID_JOYPAD_X, "x", "X button", "Bouton X"},
+    {RETRO_DEVICE_ID_JOYPAD_L, "l", "L button", "Bouton L"},
+    {RETRO_DEVICE_ID_JOYPAD_R, "r", "R button", "Bouton R"},
+    {RETRO_DEVICE_ID_JOYPAD_L2, "l2", "L2 button", "Bouton L2"},
+    {RETRO_DEVICE_ID_JOYPAD_R2, "r2", "R2 button", "Bouton R2"},
+    {RETRO_DEVICE_ID_JOYPAD_L3, "l3", "L3 (left stick click)", "L3 (clic du stick gauche)"},
+    {RETRO_DEVICE_ID_JOYPAD_R3, "r3", "R3 (right stick click)", "R3 (clic du stick droit)"},
+    {RETRO_DEVICE_ID_JOYPAD_SELECT, "select", "Select", "Select"},
+    {RETRO_DEVICE_ID_JOYPAD_START, "start", "Start", "Start"},
+};
+enum BtnIdx { kB, kA, kY, kX, kL, kR, kL2, kR2, kL3, kR3, kSelect, kStart };
+
+// --- Table des actions -----------------------------------------------------------
+// Valeur d'option, libellés, action. Les touches sont des scancodes ST : la position
+// sur le clavier, pas la lettre gravée (un TOS français lit « Q » sur la touche A).
+struct ActionDef {
+    const char* value;
+    const char* en;
+    const char* fr;
+    Act act;
+    uint32_t arg;
+};
+using J = StePads;
+const ActionDef kActions[] = {
+    {"auto", "Automatic", "Automatique", Act::Auto, 0},
+    {"none", "Nothing", "Rien", Act::None, 0},
+    {"fire", "Fire", "Tir", Act::Fire, 0},
+    {"autofire", "Autofire", "Tir automatique", Act::AutoFire, 0},
+    {"up", "Joystick up (jump)", "Manche vers le haut (saut)", Act::Up, 0},
+    {"down", "Joystick down", "Manche vers le bas", Act::Down, 0},
+    {"left", "Joystick left", "Manche à gauche", Act::Left, 0},
+    {"right", "Joystick right", "Manche à droite", Act::Right, 0},
+    {"mouse_l", "Mouse left button", "Bouton gauche de la souris", Act::MouseL, 0},
+    {"mouse_r", "Mouse right button", "Bouton droit de la souris", Act::MouseR, 0},
+    {"osk", "Virtual keyboard", "Clavier virtuel", Act::Osk, 0},
+    {"help", "Help screen", "Écran d'aide", Act::Help, 0},
+    {"next_disk", "Next disk", "Disquette suivante", Act::NextDisk, 0},
+    {"prev_disk", "Previous disk", "Disquette précédente", Act::PrevDisk, 0},
+    {"swap_ports", "Swap joystick ports", "Échanger les ports joystick", Act::SwapPorts, 0},
+    {"turbo", "Fast forward (hold)", "Avance rapide (tenir)", Act::Turbo, 0},
+    {"key_space", "Space", "Espace", Act::Key, 0x39},
+    {"key_return", "Return", "Retour", Act::Key, 0x1C},
+    {"key_esc", "Esc", "Échap", Act::Key, 0x01},
+    {"key_backspace", "Backspace", "Retour arrière", Act::Key, 0x0E},
+    {"key_tab", "Tab", "Tabulation", Act::Key, 0x0F},
+    {"key_delete", "Delete", "Delete", Act::Key, 0x53},
+    {"key_insert", "Insert", "Insert", Act::Key, 0x52},
+    {"key_home", "Clr/Home", "Clr/Home", Act::Key, 0x47},
+    {"key_help", "Help", "Help", Act::Key, 0x62},
+    {"key_undo", "Undo", "Undo", Act::Key, 0x61},
+    {"key_f1", "F1", "F1", Act::Key, 0x3B},
+    {"key_f2", "F2", "F2", Act::Key, 0x3C},
+    {"key_f3", "F3", "F3", Act::Key, 0x3D},
+    {"key_f4", "F4", "F4", Act::Key, 0x3E},
+    {"key_f5", "F5", "F5", Act::Key, 0x3F},
+    {"key_f6", "F6", "F6", Act::Key, 0x40},
+    {"key_f7", "F7", "F7", Act::Key, 0x41},
+    {"key_f8", "F8", "F8", Act::Key, 0x42},
+    {"key_f9", "F9", "F9", Act::Key, 0x43},
+    {"key_f10", "F10", "F10", Act::Key, 0x44},
+    {"key_up", "Cursor up", "Flèche haut", Act::Key, 0x48},
+    {"key_down", "Cursor down", "Flèche bas", Act::Key, 0x50},
+    {"key_left", "Cursor left", "Flèche gauche", Act::Key, 0x4B},
+    {"key_right", "Cursor right", "Flèche droite", Act::Key, 0x4D},
+    {"key_1", "1", "1", Act::Key, 0x02}, {"key_2", "2", "2", Act::Key, 0x03},
+    {"key_3", "3", "3", Act::Key, 0x04}, {"key_4", "4", "4", Act::Key, 0x05},
+    {"key_5", "5", "5", Act::Key, 0x06}, {"key_6", "6", "6", Act::Key, 0x07},
+    {"key_7", "7", "7", Act::Key, 0x08}, {"key_8", "8", "8", Act::Key, 0x09},
+    {"key_9", "9", "9", Act::Key, 0x0A}, {"key_0", "0", "0", Act::Key, 0x0B},
+    {"key_a", "A", "A", Act::Key, 0x1E}, {"key_b", "B", "B", Act::Key, 0x30},
+    {"key_c", "C", "C", Act::Key, 0x2E}, {"key_d", "D", "D", Act::Key, 0x20},
+    {"key_e", "E", "E", Act::Key, 0x12}, {"key_f", "F", "F", Act::Key, 0x21},
+    {"key_g", "G", "G", Act::Key, 0x22}, {"key_h", "H", "H", Act::Key, 0x23},
+    {"key_i", "I", "I", Act::Key, 0x17}, {"key_j", "J", "J", Act::Key, 0x24},
+    {"key_k", "K", "K", Act::Key, 0x25}, {"key_l", "L", "L", Act::Key, 0x26},
+    {"key_m", "M", "M", Act::Key, 0x32}, {"key_n", "N", "N", Act::Key, 0x31},
+    {"key_o", "O", "O", Act::Key, 0x18}, {"key_p", "P", "P", Act::Key, 0x19},
+    {"key_q", "Q", "Q", Act::Key, 0x10}, {"key_r", "R", "R", Act::Key, 0x13},
+    {"key_s", "S", "S", Act::Key, 0x1F}, {"key_t", "T", "T", Act::Key, 0x14},
+    {"key_u", "U", "U", Act::Key, 0x16}, {"key_v", "V", "V", Act::Key, 0x2F},
+    {"key_w", "W", "W", Act::Key, 0x11}, {"key_x", "X", "X", Act::Key, 0x2D},
+    {"key_y", "Y", "Y", Act::Key, 0x15}, {"key_z", "Z", "Z", Act::Key, 0x2C},
+    {"key_lshift", "Left Shift", "Maj gauche", Act::Key, 0x2A},
+    {"key_rshift", "Right Shift", "Maj droite", Act::Key, 0x36},
+    {"key_control", "Control", "Control", Act::Key, 0x1D},
+    {"key_alternate", "Alternate", "Alternate", Act::Key, 0x38},
+    {"key_capslock", "Caps Lock", "Verr. maj.", Act::Key, 0x3A},
+    {"key_kp_enter", "Keypad Enter", "Enter du pavé", Act::Key, 0x72},
+    {"key_kp_plus", "Keypad +", "+ du pavé", Act::Key, 0x4E},
+    {"key_kp_minus", "Keypad -", "- du pavé", Act::Key, 0x4A},
+    // Manette complète du STE (Jagpad). A est le tir (« fire »).
+    {"jag_b", "Jagpad B", "Jagpad B", Act::Jag, J::JAG_B},
+    {"jag_c", "Jagpad C", "Jagpad C", Act::Jag, J::JAG_C},
+    {"jag_option", "Jagpad Option", "Jagpad Option", Act::Jag, J::JAG_OPTION},
+    {"jag_pause", "Jagpad Pause", "Jagpad Pause", Act::Jag, J::JAG_PAUSE},
+    {"jag_1", "Jagpad 1", "Jagpad 1", Act::Jag, J::JAG_1}, {"jag_2", "Jagpad 2", "Jagpad 2", Act::Jag, J::JAG_2},
+    {"jag_3", "Jagpad 3", "Jagpad 3", Act::Jag, J::JAG_3}, {"jag_4", "Jagpad 4", "Jagpad 4", Act::Jag, J::JAG_4},
+    {"jag_5", "Jagpad 5", "Jagpad 5", Act::Jag, J::JAG_5}, {"jag_6", "Jagpad 6", "Jagpad 6", Act::Jag, J::JAG_6},
+    {"jag_7", "Jagpad 7", "Jagpad 7", Act::Jag, J::JAG_7}, {"jag_8", "Jagpad 8", "Jagpad 8", Act::Jag, J::JAG_8},
+    {"jag_9", "Jagpad 9", "Jagpad 9", Act::Jag, J::JAG_9}, {"jag_0", "Jagpad 0", "Jagpad 0", Act::Jag, J::JAG_0},
+    {"jag_star", "Jagpad *", "Jagpad *", Act::Jag, J::JAG_STAR},
+    {"jag_hash", "Jagpad #", "Jagpad #", Act::Jag, J::JAG_HASH},
+};
+constexpr std::size_t kActionCount = sizeof(kActions) / sizeof(kActions[0]);
+static_assert(kActionCount + 1 < RETRO_NUM_CORE_OPTION_VALUES_MAX, "too many actions for one option");
+
+const ActionDef* findAction(const std::string& value) {
+    for (const auto& a : kActions)
+        if (value == a.value) return &a;
+    return nullptr;
+}
+const ActionDef* findAction(const Bind& b) {
+    for (const auto& a : kActions)
+        if (a.act == b.act && a.arg == b.arg) return &a;
+    return nullptr;
+}
+Bind bindOf(Act act, uint32_t arg = 0) { return Bind{act, arg}; }
+Bind keyBind(uint8_t sc) { return Bind{Act::Key, sc}; }
+
+// --- Configuration (options, profil, périphériques) ---------------------------------
+struct Options {
+    Bind binds[kBindPorts][kBindButtons];     // Auto = non réglé
+    enum class Ports { Auto, Normal, Swapped } ports = Ports::Auto;
+    int autofirePeriod = 4;                   // trames par cycle (appuyé puis relâché)
+    bool leftStick = true;
+    double deadzone = 0.15;
+    int accel = 2;                            // exposant de la courbe stick → souris
+    bool profiles = true;
+    bool mouseStick = true;
+};
+Options g_opt;
+
+struct Profile {
+    std::string title;
+    std::vector<std::string> names;           // motifs normalisés (« contient »)
+    std::vector<uint32_t> crcs;               // CRC-32 exacts
+    Options::Ports ports = Options::Ports::Auto;
+    Dev device[kPorts] = {Dev::None, Dev::None, Dev::None, Dev::None};
+    bool hasDevice[kPorts] = {false, false, false, false};
+    Bind binds[kBindPorts][kBindButtons];
+    std::string labels[kBindPorts][kBindButtons];
+};
+std::vector<Profile> g_profiles;
+int g_profile = -1;
+std::string g_profileTitle;
+
+unsigned g_device[kPorts] = {RETRO_DEVICE_JOYPAD, RETRO_DEVICE_JOYPAD, RETRO_DEVICE_NONE, RETRO_DEVICE_NONE};
+
+// Identifiants libretro des périphériques (SET_CONTROLLER_INFO).
+constexpr unsigned kDevAuto = RETRO_DEVICE_JOYPAD;
+constexpr unsigned kDevJoystick = RETRO_DEVICE_SUBCLASS(RETRO_DEVICE_JOYPAD, 0);
+constexpr unsigned kDevJagpad = RETRO_DEVICE_SUBCLASS(RETRO_DEVICE_JOYPAD, 1);
+constexpr unsigned kDevParallel = RETRO_DEVICE_SUBCLASS(RETRO_DEVICE_JOYPAD, 2);
+constexpr unsigned kDevMouse = RETRO_DEVICE_SUBCLASS(RETRO_DEVICE_MOUSE, 0);
+constexpr unsigned kDevPaddles = RETRO_DEVICE_SUBCLASS(RETRO_DEVICE_ANALOG, 0);
+
+// --- État de la session, sérialisé ---------------------------------------------------
+struct Runtime {
+    bool swap = false;
+    uint32_t prev[kPorts] = {0, 0, 0, 0};     // boutons de la trame précédente
+    uint32_t autofire[kPorts] = {0, 0, 0, 0}; // trames depuis l'appui du tir automatique
+    uint32_t raw0 = 0;                        // manette brute du joueur 1 (bascules, oskBindings)
+};
+Runtime g_rt;
+bool g_lastPortsResolved = false;            // dernière valeur posée par option/profil
+bool g_turbo = false;
+
+const Profile* activeProfile() {
+    return (g_opt.profiles && g_profile >= 0) ? &g_profiles[std::size_t(g_profile)] : nullptr;
+}
+
+bool resolvedPortsSwapped() {
+    if (g_opt.ports != Options::Ports::Auto) return g_opt.ports == Options::Ports::Swapped;
+    const Profile* p = activeProfile();
+    return p && p->ports == Options::Ports::Swapped;
+}
+
+bool validOn(unsigned port, Dev d) {
+    switch (d) {
+    case Dev::Joystick: case Dev::Mouse: case Dev::Jagpad: case Dev::Paddles: return port < 2;
+    case Dev::Parallel: return port >= 2;
+    case Dev::None: return true;
+    default: return false;
+    }
+}
+
+// Défaut d'un bouton selon le périphérique (cf. en-tête du fichier).
+Bind defaultBind(unsigned port, unsigned btn, Dev dev) {
+    if (dev == Dev::Jagpad) {
+        static const Bind jag[kBindButtons] = {
+            bindOf(Act::Fire), bindOf(Act::Jag, J::JAG_B), bindOf(Act::Jag, J::JAG_C), bindOf(Act::Jag, J::JAG_0),
+            bindOf(Act::Jag, J::JAG_1), bindOf(Act::Jag, J::JAG_2), bindOf(Act::Jag, J::JAG_3), bindOf(Act::Jag, J::JAG_4),
+            bindOf(Act::Jag, J::JAG_STAR), bindOf(Act::Jag, J::JAG_HASH), bindOf(Act::Jag, J::JAG_OPTION),
+            bindOf(Act::Jag, J::JAG_PAUSE)};
+        return jag[btn];
+    }
+    if (dev == Dev::Mouse && btn == kB) return bindOf(Act::MouseL);
+    if (dev == Dev::Mouse && btn == kA) return bindOf(Act::MouseR);
+    // [B] STE Developer Addendum, 25 mai 1989, p. 5 « Paddles » : les gâchettes des
+    //     palettes se lisent sur les lignes gauche et droite du joystick.
+    // [F] La fiche dit « bits one and two of FF9202 » : bits gauche/droite de NeoST (2, 3)
+    //     ou bas/gauche (1, 2) ? Tranché par : une palette branchée sur un STE.
+    if (dev == Dev::Paddles && btn == kB) return bindOf(Act::Left);
+    if (dev == Dev::Paddles && btn == kA) return bindOf(Act::Right);
+    if (btn == kB) return bindOf(Act::Fire);
+    if (btn == kA) return bindOf(Act::Up);
+    if (port != 0) return bindOf(Act::None);
+    switch (btn) {
+    case kY: case kStart: return keyBind(0x39);          // Espace : « press space to start »
+    case kX: return keyBind(0x1C);                       // Return
+    case kSelect: return keyBind(0x01);                  // Esc
+    case kL: return keyBind(0x3B);                       // F1
+    case kR: return keyBind(0x3C);                       // F2
+    case kL2: return bindOf(g_opt.mouseStick ? Act::MouseL : Act::None);
+    case kR2: return bindOf(g_opt.mouseStick ? Act::MouseR : Act::None);
+    case kL3: return bindOf(Act::Osk);
+    case kR3: return bindOf(Act::NextDisk);
+    default: return bindOf(Act::None);
+    }
+}
+
+std::string normalizeName(const std::string& s) {
+    std::string out;
+    for (char c : s)
+        if (std::isalnum(static_cast<unsigned char>(c))) out += char(std::tolower(static_cast<unsigned char>(c)));
+    return out;
+}
+
+std::string trim(const std::string& s) {
+    const auto a = s.find_first_not_of(" \t\r\n");
+    if (a == std::string::npos) return {};
+    const auto b = s.find_last_not_of(" \t\r\n");
+    return s.substr(a, b - a + 1);
+}
+
+Dev devFromName(const std::string& v, bool& ok) {
+    ok = true;
+    if (v == "joystick") return Dev::Joystick;
+    if (v == "mouse") return Dev::Mouse;
+    if (v == "jagpad") return Dev::Jagpad;
+    if (v == "paddles") return Dev::Paddles;
+    if (v == "parallel") return Dev::Parallel;
+    if (v == "none") return Dev::None;
+    ok = false;
+    return Dev::None;
+}
+
+// Format (data/libretro/input_profiles.txt) : sections « [Titre] », lignes « clé = valeur »,
+// « # » en tête de ligne pour un commentaire. Une ligne mal formée est ignorée, journal
+// à l'appui : un profil abîmé ne doit pas empêcher le jeu de démarrer.
+void parseProfiles(const std::string& text, const char* origin, std::vector<Profile>& out) {
+    std::istringstream in(text);
+    std::string line;
+    Profile* cur = nullptr;
+    int n = 0;
+    while (std::getline(in, line)) {
+        ++n;
+        line = trim(line);
+        if (line.empty() || line[0] == '#' || line[0] == ';') continue;
+        if (line.front() == '[' && line.back() == ']') {
+            out.emplace_back();
+            cur = &out.back();
+            cur->title = trim(line.substr(1, line.size() - 2));
+            continue;
+        }
+        const auto eq = line.find('=');
+        if (!cur || eq == std::string::npos) {
+            std::fprintf(stderr, "[NeoST] %s:%d: ignored line\n", origin, n);
+            continue;
+        }
+        std::string key = trim(line.substr(0, eq)), val = trim(line.substr(eq + 1));
+        for (char& c : key) c = char(std::tolower(static_cast<unsigned char>(c)));
+        if (key == "match") {
+            std::stringstream ss(val);
+            std::string item;
+            while (std::getline(ss, item, ','))
+                if (!normalizeName(item).empty()) cur->names.push_back(normalizeName(item));
+        } else if (key == "crc32") {
+            std::stringstream ss(val);
+            std::string item;
+            while (ss >> item) cur->crcs.push_back(uint32_t(std::strtoul(item.c_str(), nullptr, 16)));
+        } else if (key == "ports") {
+            cur->ports = val == "swapped" ? Options::Ports::Swapped : val == "normal" ? Options::Ports::Normal
+                                                                      : Options::Ports::Auto;
+        } else if (key.size() == 7 && key.compare(0, 6, "device") == 0 && key[6] >= '1' && key[6] <= '4') {
+            bool ok = false;
+            const unsigned port = unsigned(key[6] - '1');
+            const Dev d = devFromName(val, ok);
+            if (ok && validOn(port, d)) { cur->device[port] = d; cur->hasDevice[port] = true; }
+            else std::fprintf(stderr, "[NeoST] %s:%d: device %s not available on player %u\n", origin, n, val.c_str(), port + 1);
+        } else if (key.size() > 3 && key[0] == 'p' && (key[1] == '1' || key[1] == '2') && key[2] == '.') {
+            const unsigned port = unsigned(key[1] - '1');
+            const std::string bname = key.substr(3);
+            unsigned btn = kBindButtons;
+            for (unsigned i = 0; i < kBindButtons; ++i)
+                if (bname == kButtons[i].key) btn = i;
+            const auto sp = val.find_first_of(" \t");
+            const std::string act = val.substr(0, sp);
+            const ActionDef* a = findAction(act);
+            if (btn == kBindButtons || !a) {
+                std::fprintf(stderr, "[NeoST] %s:%d: unknown binding %s = %s\n", origin, n, key.c_str(), act.c_str());
+                continue;
+            }
+            cur->binds[port][btn] = Bind{a->act, a->arg};
+            cur->labels[port][btn] = sp == std::string::npos ? std::string() : trim(val.substr(sp));
+        } else if (key != "source" && key != "note") {
+            std::fprintf(stderr, "[NeoST] %s:%d: unknown key %s\n", origin, n, key.c_str());
+        }
+    }
+}
+
+// CRC-32 (polynôme réfléchi EDB88320) : celui des fiches TOSEC et No-Intro.
+uint32_t crc32File(const std::string& path) {
+    static uint32_t table[256];
+    static bool ready = false;
+    if (!ready) {
+        for (uint32_t i = 0; i < 256; ++i) {
+            uint32_t c = i;
+            for (int k = 0; k < 8; ++k) c = (c & 1) ? 0xEDB88320u ^ (c >> 1) : c >> 1;
+            table[i] = c;
+        }
+        ready = true;
+    }
+    std::ifstream f(path, std::ios::binary);
+    if (!f) return 0;
+    uint32_t crc = 0xFFFFFFFFu;
+    char buf[65536];
+    std::size_t total = 0;
+    while (f) {
+        f.read(buf, sizeof buf);
+        const std::size_t got = std::size_t(f.gcount());
+        total += got;
+        if (total > (64u << 20)) return 0;            // pas une image de disquette
+        for (std::size_t i = 0; i < got; ++i) crc = table[(crc ^ uint8_t(buf[i])) & 0xFF] ^ (crc >> 8);
+    }
+    return crc ^ 0xFFFFFFFFu;
+}
+
+std::string stemOf(const std::string& path) {
+    std::size_t slash = path.find_last_of("/\\");
+    std::string name = slash == std::string::npos ? path : path.substr(slash + 1);
+    const auto dot = name.rfind('.');
+    if (dot != std::string::npos && dot > 0) name = name.substr(0, dot);
+    return name;
+}
+
+// Les chaînes des options et des descripteurs : l'API garde les pointeurs.
+std::deque<std::string> g_strings;
+const char* keep(std::string s) {
+    g_strings.push_back(std::move(s));
+    return g_strings.back().c_str();
+}
+
+const char* actionLabel(const Bind& b) {
+    const ActionDef* a = findAction(b);
+    return a ? a->en : "?";
+}
+
+uint8_t dpadBits(uint32_t b) {
+    uint8_t j = 0;
+    if (b & (1u << RETRO_DEVICE_ID_JOYPAD_UP)) j |= stjoy::UP;
+    if (b & (1u << RETRO_DEVICE_ID_JOYPAD_DOWN)) j |= stjoy::DOWN;
+    if (b & (1u << RETRO_DEVICE_ID_JOYPAD_LEFT)) j |= stjoy::LEFT;
+    if (b & (1u << RETRO_DEVICE_ID_JOYPAD_RIGHT)) j |= stjoy::RIGHT;
+    return j;
+}
+
+// Stick → déplacement de souris : zone morte, puis courbe |a|^accel, au plus 8 px par trame.
+double stickToMouse(int v) {
+    const double a = double(v) / 32768.0;
+    const double dead = g_opt.deadzone;
+    if (std::fabs(a) < dead) return 0.0;
+    const double s = std::min(1.0, (std::fabs(a) - dead) / (1.0 - dead));
+    return (a < 0 ? -1.0 : 1.0) * std::pow(s, double(g_opt.accel)) * 8.0;
+}
+
+bool padDevice(Dev d) {
+    return d == Dev::Joystick || d == Dev::Mouse || d == Dev::Jagpad || d == Dev::Paddles || d == Dev::Parallel;
+}
+
+// Touches tenues par un jeu de boutons (pour les fronts : avant et après la trame).
+void keysFor(const uint32_t buttons[kPorts], std::array<bool, 128>& keys) {
+    keys.fill(false);
+    for (unsigned p = 0; p < kPorts; ++p) {
+        if (!padDevice(effectiveDevice(p)) || !buttons[p]) continue;
+        for (unsigned i = 0; i < kBindButtons; ++i) {
+            if (!(buttons[p] & (1u << kButtons[i].id))) continue;
+            const Bind b = resolvedBind(p, i);
+            if (b.act == Act::Key && b.arg < keys.size()) keys[b.arg] = true;
+        }
+    }
+}
+
+void put32(uint8_t* p, uint32_t v) { for (int i = 0; i < 4; ++i) p[i] = uint8_t(v >> (8 * i)); }
+uint32_t get32(const uint8_t* p) {
+    return uint32_t(p[0]) | uint32_t(p[1]) << 8 | uint32_t(p[2]) << 16 | uint32_t(p[3]) << 24;
+}
+constexpr char kStateTag[8] = {'L', 'R', 'I', 'N', 'P', 'T', '1', '\0'};
+
+}  // namespace
+
+// =============================================================================
+//  API
+// =============================================================================
+
+void appendOptions(std::vector<retro_core_option_v2_definition>& defs, bool fr) {
+    auto T = [fr](const char* en, const char* f) { return fr ? f : en; };
+    // Valeurs communes à toutes les options de bouton (une table, une liste).
+    std::vector<retro_core_option_value> values;
+    for (const auto& a : kActions) values.push_back({a.value, fr ? a.fr : a.en});
+    auto def = [&](const char* key, const char* desc, const char* descCat, const char* info, const char* cat,
+                   const std::vector<retro_core_option_value>& vals, const char* dflt) {
+        retro_core_option_v2_definition d{};
+        d.key = key; d.desc = desc; d.desc_categorized = descCat;
+        d.info = info; d.info_categorized = nullptr; d.category_key = cat;
+        std::size_t i = 0;
+        for (const auto& v : vals) { if (i + 1 < RETRO_NUM_CORE_OPTION_VALUES_MAX) d.values[i++] = v; }
+        d.values[i] = {nullptr, nullptr};
+        d.default_value = dflt;
+        defs.push_back(d);
+    };
+    for (unsigned p = 0; p < kBindPorts; ++p) {
+        for (unsigned i = 0; i < kBindButtons; ++i) {
+            const Bind dj = defaultBind(p, i, Dev::Joystick);
+            const ActionDef* da = findAction(dj);
+            const char* dLabel = da ? (fr ? da->fr : da->en) : "?";
+            const char* key = keep("neost_p" + std::to_string(p + 1) + "_" + kButtons[i].key);
+            const char* desc = keep(std::string(fr ? "Joueur " : "Player ") + std::to_string(p + 1) + " : " +
+                                    (fr ? kButtons[i].fr : kButtons[i].en));
+            const char* info = keep(fr
+                ? std::string("Automatique : la liaison du profil du jeu s'il y en a un, sinon celle du "
+                              "périphérique choisi dans Commandes (manette Atari : « ") + dLabel + " »)."
+                : std::string("Automatic: the game profile's binding if there is one, otherwise the default "
+                              "of the device chosen in Controls (Atari joystick: \"") + dLabel + "\").");
+            def(key, desc, fr ? kButtons[i].fr : kButtons[i].en, info, p == 0 ? "pad1" : "pad2", values, "auto");
+        }
+    }
+    const char* on = T("Enabled", "Activé");
+    const char* off = T("Disabled", "Désactivé");
+    def("neost_ports", T("Joystick ports", "Ports joystick"), nullptr,
+        T("Normal: player 1 on port 1, the games port; player 2 on port 0, the mouse port. Swapped: the reverse, "
+          "for the games that read the joystick in port 0. Automatic: the game profile, otherwise normal. "
+          "A button set to \"Swap joystick ports\" swaps them while playing.",
+          "Normal : joueur 1 au port 1, celui des jeux ; joueur 2 au port 0, celui de la souris. Échangés : "
+          "l'inverse, pour les jeux qui lisent le joystick du port 0. Automatique : le profil du jeu, sinon "
+          "normal. Un bouton réglé sur « Échanger les ports joystick » les échange en cours de partie."),
+        "input", {{"auto", T("Automatic", "Automatique")}, {"normal", T("Normal", "Normal")},
+                  {"swapped", T("Swapped", "Échangés")}}, "auto");
+    def("neost_autofire_rate", T("Autofire rate", "Cadence du tir automatique"), nullptr,
+        T("Atari frames per shot for buttons set to Autofire: pressed half the time, released the other half. "
+          "Counted in emulated frames, so it replays the same under run-ahead, rewind and netplay.",
+          "Trames de l'Atari par tir pour les boutons réglés sur « Tir automatique » : enfoncé la moitié du "
+          "temps, relâché l'autre. Compté en trames émulées : identique sous anticipation, retour arrière et netplay."),
+        "input", {{"2", T("Every 2 frames", "Toutes les 2 trames")}, {"3", T("Every 3 frames", "Toutes les 3 trames")},
+                  {"4", T("Every 4 frames", "Toutes les 4 trames")}, {"6", T("Every 6 frames", "Toutes les 6 trames")},
+                  {"8", T("Every 8 frames", "Toutes les 8 trames")}, {"12", T("Every 12 frames", "Toutes les 12 trames")},
+                  {"16", T("Every 16 frames", "Toutes les 16 trames")}}, "4");
+    def("neost_left_stick", T("Left stick moves the joystick", "Le stick gauche dirige le joystick"), nullptr,
+        T("The left analog stick acts as the joystick directions, past the dead zone.",
+          "Le stick analogique gauche donne les directions du joystick, au-delà de la zone morte."),
+        "input", {{"enabled", on}, {"disabled", off}}, "enabled");
+    def("neost_deadzone", T("Analog dead zone", "Zone morte des sticks"), nullptr,
+        T("How far a stick must lean before it moves the joystick or the mouse.",
+          "Inclinaison d'un stick avant qu'il ne déplace le joystick ou la souris."),
+        "input", {{"5", "5 %"}, {"10", "10 %"}, {"15", "15 %"}, {"20", "20 %"}, {"25", "25 %"}, {"30", "30 %"},
+                  {"40", "40 %"}, {"50", "50 %"}}, "15");
+    def("neost_mouse_accel", T("Stick mouse acceleration", "Accélération de la souris au stick"), nullptr,
+        T("How the mouse speed grows with the stick: linear, soft (slow near the centre) or strong.",
+          "Comment la vitesse de la souris croît avec le stick : linéaire, douce (lente près du centre) ou forte."),
+        "input", {{"1", T("Linear", "Linéaire")}, {"2", T("Soft", "Douce")}, {"3", T("Strong", "Forte")}}, "2");
+    def("neost_input_profiles", T("Game input profiles", "Profils d'entrée par jeu"), nullptr,
+        T("A recognised game gets its controls without any setting: keys on buttons, joypad or 4-player "
+          "adapter, swapped ports. An option set by hand always wins.",
+          "Un jeu reconnu reçoit ses commandes sans réglage : touches sur les boutons, manette du STE ou "
+          "adaptateur quatre joueurs, ports échangés. Une option réglée à la main l'emporte toujours."),
+        "input", {{"enabled", on}, {"disabled", off}}, "enabled");
+}
+
+void readOptions(OptionGetter get, bool mouseStick) {
+    g_opt.mouseStick = mouseStick;
+    for (unsigned p = 0; p < kBindPorts; ++p)
+        for (unsigned i = 0; i < kBindButtons; ++i) {
+            const std::string key = "neost_p" + std::to_string(p + 1) + "_" + kButtons[i].key;
+            const ActionDef* a = findAction(get(key.c_str(), "auto"));
+            g_opt.binds[p][i] = a ? Bind{a->act, a->arg} : Bind{};
+        }
+    const std::string ports = get("neost_ports", "auto");
+    g_opt.ports = ports == "normal" ? Options::Ports::Normal : ports == "swapped" ? Options::Ports::Swapped
+                                                                                  : Options::Ports::Auto;
+    g_opt.autofirePeriod = std::max(2, std::min(60, std::atoi(get("neost_autofire_rate", "4").c_str())));
+    g_opt.leftStick = get("neost_left_stick", "enabled") != "disabled";
+    g_opt.deadzone = std::max(0.0, std::min(0.9, std::atoi(get("neost_deadzone", "15").c_str()) / 100.0));
+    g_opt.accel = std::max(1, std::min(3, std::atoi(get("neost_mouse_accel", "2").c_str())));
+    g_opt.profiles = get("neost_input_profiles", "enabled") != "disabled";
+    // L'option des ports (ou le profil) a changé : elle reprend la main sur l'échange à chaud.
+    const bool want = resolvedPortsSwapped();
+    if (want != g_lastPortsResolved) { g_rt.swap = want; g_lastPortsResolved = want; }
+}
+
+const retro_controller_info* controllerInfo() {
+    static const retro_controller_description pads[] = {
+        {"Automatic (Atari joystick, or the game's controller)", kDevAuto},
+        {"Atari joystick", kDevJoystick},
+        {"Atari mouse (pad moves the pointer)", kDevMouse},
+        {"STE enhanced joypad (Jagpad)", kDevJagpad},
+        {"STE paddles", kDevPaddles},
+        {"None", RETRO_DEVICE_NONE},
+    };
+    static const retro_controller_description port3[] = {
+        {"Automatic (4-player adapter if the game uses it)", kDevAuto},
+        {"None", RETRO_DEVICE_NONE},
+        {"Keyboard (for netplay)", RETRO_DEVICE_KEYBOARD},
+        {"Joystick on the 4-player adapter", kDevParallel},
+    };
+    static const retro_controller_description port4[] = {
+        {"Automatic (4-player adapter if the game uses it)", kDevAuto},
+        {"None", RETRO_DEVICE_NONE},
+        {"Mouse (for netplay)", RETRO_DEVICE_MOUSE},
+        {"Joystick on the 4-player adapter", kDevParallel},
+    };
+    static const retro_controller_info ports[] = {
+        {pads, 6}, {pads, 6}, {port3, 4}, {port4, 4}, {nullptr, 0},
+    };
+    return ports;
+}
+
+void setPortDevice(unsigned port, unsigned device) {
+    if (port < kPorts) g_device[port] = device;
+}
+
+Dev effectiveDevice(unsigned port) {
+    if (port >= kPorts) return Dev::None;
+    switch (g_device[port]) {
+    case kDevAuto: {
+        const Profile* p = activeProfile();
+        if (p && p->hasDevice[port]) return p->device[port];
+        return port < 2 ? Dev::Joystick : Dev::None;
+    }
+    case kDevJoystick: return port < 2 ? Dev::Joystick : Dev::None;
+    case kDevMouse: return port < 2 ? Dev::Mouse : Dev::None;
+    case kDevJagpad: return port < 2 ? Dev::Jagpad : Dev::None;
+    case kDevPaddles: return port < 2 ? Dev::Paddles : Dev::None;
+    case kDevParallel: return port >= 2 ? Dev::Parallel : Dev::None;
+    case RETRO_DEVICE_KEYBOARD: return Dev::Keyboard;
+    case RETRO_DEVICE_MOUSE: return Dev::NetMouse;
+    default: return Dev::None;
+    }
+}
+
+bool readsPad(unsigned port) { return padDevice(effectiveDevice(port)); }
+
+Bind resolvedBind(unsigned port, unsigned btn) {
+    if (btn >= kBindButtons || port >= kPorts) return Bind{Act::None, 0};
+    if (port < kBindPorts && g_opt.binds[port][btn].act != Act::Auto) return g_opt.binds[port][btn];
+    const Profile* p = activeProfile();
+    if (port < kBindPorts && p && p->binds[port][btn].act != Act::Auto) return p->binds[port][btn];
+    return defaultBind(port, btn, effectiveDevice(port));
+}
+
+const char* actionValue(const Bind& b) {
+    const ActionDef* a = findAction(b);
+    return a ? a->value : "?";
+}
+
+void loadProfiles(const std::string& systemNeostDir) {
+    g_profiles.clear();
+    g_profile = -1;
+    // Le fichier du dossier système passe d'abord : l'utilisateur corrige la table livrée.
+    if (!systemNeostDir.empty()) {
+        const std::string path = systemNeostDir + "/input_profiles.txt";
+        std::ifstream f(path);
+        if (f) {
+            const std::string text((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
+            parseProfiles(text, path.c_str(), g_profiles);
+        }
+    }
+    static const char kEmbedded[] =
+#if defined(__has_include)
+#if __has_include("libretro_generated/InputProfiles.inc")
+#include "libretro_generated/InputProfiles.inc"
+#else
+        ""
+#endif
+#else
+        ""
+#endif
+        ;
+    parseProfiles(kEmbedded, "input_profiles.txt", g_profiles);
+}
+
+std::string selectProfile(const std::vector<std::string>& contentPaths) {
+    g_profile = -1;
+    g_profileTitle.clear();
+    if (g_profiles.empty()) return {};
+    // Empreinte exacte d'abord, sur tous les fichiers ; puis le nom, motif le plus long.
+    bool wantCrc = false;
+    for (const auto& p : g_profiles) wantCrc |= !p.crcs.empty();
+    if (wantCrc) {
+        for (const auto& path : contentPaths) {
+            const uint32_t crc = crc32File(path);
+            if (!crc) continue;
+            for (std::size_t i = 0; i < g_profiles.size(); ++i)
+                if (std::find(g_profiles[i].crcs.begin(), g_profiles[i].crcs.end(), crc) != g_profiles[i].crcs.end()) {
+                    g_profile = int(i);
+                    g_profileTitle = g_profiles[i].title;
+                    return g_profileTitle;
+                }
+        }
+    }
+    std::size_t best = 0;
+    for (const auto& path : contentPaths) {
+        const std::string n = normalizeName(stemOf(path));
+        for (std::size_t i = 0; i < g_profiles.size(); ++i)
+            for (const auto& pat : g_profiles[i].names)
+                if (pat.size() > best && n.find(pat) != std::string::npos) {
+                    best = pat.size();
+                    g_profile = int(i);
+                }
+    }
+    if (g_profile >= 0) g_profileTitle = g_profiles[std::size_t(g_profile)].title;
+    return g_profileTitle;
+}
+
+const std::string& profileTitle() { return g_profileTitle; }
+
+void resetRuntime() {
+    g_rt = Runtime{};
+    g_rt.swap = g_lastPortsResolved = resolvedPortsSwapped();
+}
+
+bool portsSwapped() { return g_rt.swap; }
+
+Frame step(const PadState pads[kPorts]) {
+    Frame f;
+    uint32_t now[kPorts] = {0, 0, 0, 0};
+    Dev dev[kPorts];
+    for (unsigned p = 0; p < kPorts; ++p) {
+        dev[p] = effectiveDevice(p);
+        now[p] = padDevice(dev[p]) ? (pads[p].buttons & 0xFFFFu) : 0;
+    }
+    // Fronts d'abord : un échange des ports vaut dès cette trame.
+    for (unsigned p = 0; p < kPorts; ++p) {
+        const uint32_t pressed = now[p] & ~g_rt.prev[p];
+        if (!pressed) continue;
+        for (unsigned i = 0; i < kBindButtons; ++i) {
+            if (!(pressed & (1u << kButtons[i].id))) continue;
+            switch (resolvedBind(p, i).act) {
+            // Joueur 1 : bascules prises sur la manette brute (oskBindings), le clavier
+            // ouvert ne lui laissant rien ; joueur 2 : ici, sur ses propres fronts.
+            case Act::Osk: if (p != 0) f.actions |= kActOsk; break;
+            case Act::Help: if (p != 0) f.actions |= kActHelp; break;
+            case Act::NextDisk: f.actions |= kActNextDisk; break;
+            case Act::PrevDisk: f.actions |= kActPrevDisk; break;
+            case Act::SwapPorts: f.actions |= kActSwapPorts; break;
+            default: break;
+            }
+        }
+    }
+    if (f.actions & kActSwapPorts) g_rt.swap = !g_rt.swap;
+
+    for (unsigned p = 0; p < kPorts; ++p) {
+        if (!padDevice(dev[p])) { g_rt.prev[p] = 0; g_rt.autofire[p] = 0; continue; }
+        const uint32_t b = now[p];
+        const PadState& s = pads[p];
+        uint8_t dirs = dpadBits(b);
+        const bool stickJoy = g_opt.leftStick &&
+                              (dev[p] == Dev::Joystick || dev[p] == Dev::Jagpad || dev[p] == Dev::Parallel);
+        if (stickJoy)
+            dirs |= stjoy::analogDirections(float(s.lx) / 32768.0f, float(s.ly) / 32768.0f, float(g_opt.deadzone));
+        const double dz = g_opt.deadzone * 32768.0;
+        f.held |= b != 0 || std::abs(int(s.lx)) > dz || std::abs(int(s.ly)) > dz;
+        bool fire = false, autoHeld = false;
+        uint32_t jag = 0;
+        for (unsigned i = 0; i < kBindButtons; ++i) {
+            if (!(b & (1u << kButtons[i].id))) continue;
+            const Bind bd = resolvedBind(p, i);
+            switch (bd.act) {
+            case Act::Fire: fire = true; break;
+            case Act::AutoFire: autoHeld = true; break;
+            case Act::Up: dirs |= stjoy::UP; break;
+            case Act::Down: dirs |= stjoy::DOWN; break;
+            case Act::Left: dirs |= stjoy::LEFT; break;
+            case Act::Right: dirs |= stjoy::RIGHT; break;
+            case Act::Key: if (bd.arg < f.keys.size()) f.keys[bd.arg] = true; break;
+            case Act::MouseL: f.mouseL = true; break;
+            case Act::MouseR: f.mouseR = true; break;
+            case Act::Turbo: f.turbo = true; break;
+            case Act::Jag: jag |= bd.arg; break;
+            default: break;
+            }
+        }
+        // Tir automatique : compté depuis l'appui, en trames émulées (une par step).
+        if (autoHeld) {
+            const uint32_t period = uint32_t(g_opt.autofirePeriod);
+            fire |= (g_rt.autofire[p] % period) < (period + 1) / 2;
+            ++g_rt.autofire[p];
+        } else {
+            g_rt.autofire[p] = 0;
+        }
+        // Haut et bas ensemble n'existent pas sur un manche ST : le haut l'emporte.
+        if ((dirs & stjoy::UP) && (dirs & stjoy::DOWN)) dirs &= uint8_t(~stjoy::DOWN);
+        const uint8_t joy = uint8_t(dirs | (fire ? stjoy::FIRE : 0));
+        // Joueur 1 → port 1 du ST (celui des jeux), joueur 2 → port 0 ; l'inverse échangés.
+        // Pads du STE : joueur 1 → pad A (apparié au port 1, cf. StePads), joueur 2 → pad B.
+        const unsigned db9 = (p == 0) != g_rt.swap ? 1u : 0u;
+        const unsigned pad = (p == 0) != g_rt.swap ? 0u : 1u;
+        switch (dev[p]) {
+        case Dev::Joystick: f.ikbd[db9] |= joy; break;
+        case Dev::Jagpad:
+            f.steWired = true;
+            f.steDir[pad] |= joy;
+            f.steBtn[pad] |= jag;
+            break;
+        case Dev::Paddles:
+            f.steWired = true;
+            f.steDir[pad] |= joy;
+            f.steAnalog[pad] = true;
+            f.steAx[pad] = float(s.lx) / 32767.0f;
+            f.steAy[pad] = float(s.ly) / 32767.0f;
+            break;
+        case Dev::Mouse: {
+            constexpr double kDpadSpeed = 4.0;   // pixels par trame, croix tenue
+            if (dirs & stjoy::LEFT) f.mouseDx -= kDpadSpeed;
+            if (dirs & stjoy::RIGHT) f.mouseDx += kDpadSpeed;
+            if (dirs & stjoy::UP) f.mouseDy -= kDpadSpeed;
+            if (dirs & stjoy::DOWN) f.mouseDy += kDpadSpeed;
+            f.mouseDx += stickToMouse(s.lx);
+            f.mouseDy += stickToMouse(s.ly);
+            f.mouseL |= fire;
+            break;
+        }
+        case Dev::Parallel:
+            f.parallel = true;
+            f.par[p - 2] |= joy;
+            break;
+        default: break;
+        }
+        g_rt.prev[p] = b;
+    }
+    // Stick droit du joueur 1 : la souris du ST (option « Mouse on the right stick »).
+    if (g_opt.mouseStick && padDevice(dev[0])) {
+        f.mouseDx += stickToMouse(pads[0].rx);
+        f.mouseDy += stickToMouse(pads[0].ry);
+    }
+    if (f.actions & kActOsk) neost::lr::oskToggle();
+    if (f.actions & kActHelp) neost::lr::helpToggle();
+    return f;
+}
+
+void oskBindings(uint32_t raw0, bool uiWasOpen, bool uiChanged) {
+    const uint32_t pressed = raw0 & ~g_rt.raw0;
+    g_rt.raw0 = raw0;
+    // oskInput vient d'ouvrir ou de fermer : ce front-là lui appartenait.
+    if (!pressed || uiChanged || !padDevice(effectiveDevice(0))) return;
+    // Clavier ou aide ouverts, ces boutons les pilotent (Osk.cpp, oskInput) : seuls les
+    // autres peuvent porter une bascule liée.
+    constexpr uint32_t kOwned = (1u << RETRO_DEVICE_ID_JOYPAD_A) | (1u << RETRO_DEVICE_ID_JOYPAD_B) |
+        (1u << RETRO_DEVICE_ID_JOYPAD_X) | (1u << RETRO_DEVICE_ID_JOYPAD_Y) | (1u << RETRO_DEVICE_ID_JOYPAD_L) |
+        (1u << RETRO_DEVICE_ID_JOYPAD_R) | (1u << RETRO_DEVICE_ID_JOYPAD_START) |
+        (1u << RETRO_DEVICE_ID_JOYPAD_SELECT) | (1u << RETRO_DEVICE_ID_JOYPAD_UP) |
+        (1u << RETRO_DEVICE_ID_JOYPAD_DOWN) | (1u << RETRO_DEVICE_ID_JOYPAD_LEFT) |
+        (1u << RETRO_DEVICE_ID_JOYPAD_RIGHT);
+    bool osk = false, help = false;
+    for (unsigned i = 0; i < kBindButtons; ++i) {
+        const uint32_t bit = 1u << kButtons[i].id;
+        if (!(pressed & bit) || (uiWasOpen && (kOwned & bit))) continue;
+        // L3 automatique : la liaison du clavier virtuel (bref : clavier, tenu : aide).
+        if (i == kL3 && l3IsDefaultOsk()) continue;
+        const Act a = resolvedBind(0, i).act;
+        osk ^= a == Act::Osk;
+        help ^= a == Act::Help;
+    }
+    if (osk) neost::lr::oskToggle();
+    if (help) neost::lr::helpToggle();
+}
+
+bool l3IsDefaultOsk() { return resolvedBind(0, kL3).act == Act::Osk; }
+
+std::vector<std::pair<std::string, std::string>> helpLines() {
+    std::vector<std::pair<std::string, std::string>> lines;
+    const Dev d = effectiveDevice(0);
+    const char* what = d == Dev::Mouse ? "Mouse" : d == Dev::Jagpad ? "Jagpad" : d == Dev::Paddles ? "Paddles"
+                     : "Joystick";
+    const bool db9 = d == Dev::Joystick;
+    std::string pad = std::string(what) + (db9 ? (g_rt.swap ? " (port 0)" : " (port 1)") : "");
+    if (!g_profileTitle.empty() && activeProfile()) pad += " - profile: " + g_profileTitle;
+    if (padDevice(d)) lines.push_back({"D-pad", pad});
+    // Boutons du joueur 1 regroupés par effet, dans l'ordre des options.
+    const Profile* prof = activeProfile();
+    std::vector<std::pair<std::string, std::string>> groups;   // effet → boutons
+    for (unsigned i = 0; i < kBindButtons && padDevice(d); ++i) {
+        const Bind b = resolvedBind(0, i);
+        if (b.act == Act::None || (b.act == Act::Jag && d != Dev::Jagpad)) continue;
+        if (i == kL3 && b.act == Act::Osk) continue;   // ligne à part, ci-dessous
+        std::string label = actionLabel(b);
+        if (b.act == Act::Fire && d == Dev::Jagpad) label = "Jagpad A (fire)";
+        if (prof && g_opt.binds[0][i].act == Act::Auto && prof->binds[0][i].act != Act::Auto &&
+            !prof->labels[0][i].empty())
+            label = prof->labels[0][i] + " (" + label + ")";
+        std::string key = kButtons[i].key;
+        for (char& c : key) c = char(std::toupper(static_cast<unsigned char>(c)));
+        if (key == "SELECT") key = "Select";
+        if (key == "START") key = "Start";
+        auto it = std::find_if(groups.begin(), groups.end(), [&](const auto& g) { return g.second == label; });
+        if (it != groups.end()) it->first += ", " + key;
+        else groups.push_back({key, label});
+    }
+    // Gâchettes par paires sur une ligne (« L / R — F1 / F2 ») quand chacune est seule.
+    for (const auto& pair : {std::pair<const char*, const char*>{"L", "R"}, {"L2", "R2"}}) {
+        const char* a = pair.first;
+        const char* b = pair.second;
+        auto ia = std::find_if(groups.begin(), groups.end(), [&](const auto& g) { return g.first == a; });
+        auto ib = std::find_if(groups.begin(), groups.end(), [&](const auto& g) { return g.first == b; });
+        if (ia == groups.end() || ib == groups.end()) continue;
+        const bool mouse = ia->second == "Mouse left button" && ib->second == "Mouse right button";
+        ia->first = std::string(a) + " / " + b;
+        ia->second = mouse ? "Mouse buttons" : ia->second + " / " + ib->second;
+        groups.erase(ib);
+    }
+    std::vector<std::pair<std::string, std::string>> tail;   // gardées quoi qu'il arrive
+    if (g_opt.mouseStick && padDevice(d)) tail.push_back({"Right stick", "Mouse"});
+    if (l3IsDefaultOsk()) tail.push_back({"L3 / hold L3", "On-screen keyboard / this help"});
+    // L'écran d'aide garde la place de douze lignes (Osk.cpp, drawHelp) : au-delà, les
+    // derniers boutons cèdent la place à un renvoi.
+    constexpr std::size_t kMaxLines = 12;
+    const std::size_t room = kMaxLines - lines.size() - tail.size();
+    if (groups.size() > room) {
+        groups.resize(room - 1);
+        groups.push_back({"...", "Quick Menu > Controls"});
+    }
+    for (const auto& g : groups) lines.push_back(g);
+    for (const auto& t : tail) lines.push_back(t);
+    return lines;
+}
+
+void publishDescriptors(retro_environment_t env) {
+    // Le clavier virtuel suit le mappage : L3 lui reste tant qu'il est lié au clavier,
+    // et l'écran d'aide montre les liaisons en vigueur.
+    neost::lr::oskUseDefaultBinding(l3IsDefaultOsk());
+    neost::lr::oskSetHelpControls(helpLines());
+    if (!env) return;
+    static std::vector<retro_input_descriptor> desc;
+    static std::deque<std::string> text;
+    desc.clear();
+    text.clear();
+    auto add = [&](unsigned port, unsigned device, unsigned index, unsigned id, std::string s) {
+        text.push_back(std::move(s));
+        desc.push_back({port, device, index, id, text.back().c_str()});
+    };
+    const Profile* prof = activeProfile();
+    for (unsigned p = 0; p < kPorts; ++p) {
+        const Dev d = effectiveDevice(p);
+        if (!padDevice(d)) continue;
+        const char* what = d == Dev::Mouse ? "Mouse" : d == Dev::Jagpad ? "Jagpad" : d == Dev::Paddles ? "Paddles"
+                         : d == Dev::Parallel ? "Adapter joystick" : "Joystick";
+        add(p, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_LEFT, std::string(what) + " left");
+        add(p, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_UP, std::string(what) + " up");
+        add(p, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_DOWN, std::string(what) + " down");
+        add(p, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_RIGHT, std::string(what) + " right");
+        for (unsigned i = 0; i < kBindButtons; ++i) {
+            const Bind b = resolvedBind(p, i);
+            if (b.act == Act::None || (b.act == Act::Jag && d != Dev::Jagpad)) continue;
+            std::string label = actionLabel(b);
+            if (p == 0 && i == kL3 && b.act == Act::Osk) label = "On-screen keyboard (hold: help)";
+            if (b.act == Act::Fire && d == Dev::Jagpad) label = "Jagpad A (fire)";
+            if (b.act == Act::Key) label = "Key " + label;
+            // Le profil nomme le bouton par sa fonction dans le jeu, sauf option explicite.
+            if (p < kBindPorts && prof && g_opt.binds[p][i].act == Act::Auto && !prof->labels[p][i].empty()
+                && prof->binds[p][i].act != Act::Auto)
+                label = prof->labels[p][i] + " (" + label + ")";
+            add(p, RETRO_DEVICE_JOYPAD, 0, kButtons[i].id, label);
+        }
+        if (g_opt.leftStick || d == Dev::Mouse || d == Dev::Paddles) {
+            const std::string s = d == Dev::Mouse ? "Mouse" : d == Dev::Paddles ? "Paddle" : std::string(what);
+            add(p, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_LEFT, RETRO_DEVICE_ID_ANALOG_X, s + " X");
+            add(p, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_LEFT, RETRO_DEVICE_ID_ANALOG_Y, s + " Y");
+        }
+        if (p == 0 && g_opt.mouseStick) {
+            add(p, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_RIGHT, RETRO_DEVICE_ID_ANALOG_X, "Mouse X");
+            add(p, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_RIGHT, RETRO_DEVICE_ID_ANALOG_Y, "Mouse Y");
+        }
+    }
+    desc.push_back({0, 0, 0, 0, nullptr});
+    env(RETRO_ENVIRONMENT_SET_INPUT_DESCRIPTORS, desc.data());
+}
+
+void applyTurbo(retro_environment_t env, bool held) {
+    if (!env || held == g_turbo) return;
+    g_turbo = held;
+    retro_fastforwarding_override ff{};
+    ff.ratio = 0.0f;                 // aussi vite que l'hôte le peut
+    ff.fastforward = held;
+    ff.notification = true;
+    ff.inhibit_toggle = held;
+    env(RETRO_ENVIRONMENT_SET_FASTFORWARDING_OVERRIDE, &ff);
+}
+
+void saveState(uint8_t* out) {
+    std::memcpy(out, kStateTag, sizeof kStateTag);
+    out[8] = g_rt.swap ? 1 : 0;
+    out[9] = out[10] = out[11] = 0;
+    for (unsigned p = 0; p < kPorts; ++p) {
+        put32(out + 12 + 4 * p, g_rt.prev[p]);
+        put32(out + 12 + 4 * kPorts + 4 * p, g_rt.autofire[p]);
+    }
+    put32(out + 12 + 8 * kPorts, g_rt.raw0);
+}
+
+bool loadState(const uint8_t* in) {
+    if (!in || std::memcmp(in, kStateTag, sizeof kStateTag) != 0) {
+        const bool swap = g_rt.swap;
+        g_rt = Runtime{};
+        g_rt.swap = swap;            // ancien état : l'échange des ports reste celui du joueur
+        return false;
+    }
+    g_rt.swap = in[8] != 0;
+    for (unsigned p = 0; p < kPorts; ++p) {
+        g_rt.prev[p] = get32(in + 12 + 4 * p);
+        g_rt.autofire[p] = get32(in + 12 + 4 * kPorts + 4 * p);
+    }
+    g_rt.raw0 = get32(in + 12 + 8 * kPorts);
+    return true;
+}
+
+std::array<bool, 128> keysBefore() {
+    std::array<bool, 128> k;
+    keysFor(g_rt.prev, k);
+    return k;
+}
+
+}  // namespace lrinput

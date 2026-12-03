@@ -144,7 +144,6 @@ public:
     void reset() {
         abortParked_();   // une instruction garée (blit HOG) est coupée par le reset
         cpu.heatNewEpoch();   // carte de chaleur : une nouvelle chronologie commence
-        desktopLineA_ = 0;
         if (machineType_ == MachineType::Falcon) bus.resetFalconIo();
         if (machineType_ == MachineType::Tt) {
             bus.resetTtIo();
@@ -180,7 +179,6 @@ public:
     void hardReset() {
         abortParked_();
         cpu.heatNewEpoch();
-        desktopLineA_ = 0;
         bus.ram.assign(bus.ram.size(), 0);
         if (machineType_ == MachineType::Falcon) bus.resetFalconIo();
         if (machineType_ == MachineType::Tt) {
@@ -302,9 +300,10 @@ public:
     // rend la main à l'hôte, l'instruction GARÉE ; l'appel suivant la reprend là où
     // elle était. Une trame par appel, comme d'habitude, même pendant un blit de
     // plusieurs secondes. Pendant qu'une instruction est garée, l'état de la machine
-    // est celui d'un 68000 au milieu d'un cycle : save-state, chargement, retour arrière
-    // et pas-à-pas sont refusés (lastStateError dit pourquoi) ; reset, reconfiguration
-    // et destruction abandonnent l'instruction.
+    // est celui d'un 68000 au milieu d'un cycle : save-state, retour arrière et
+    // pas-à-pas sont refusés (lastStateError dit pourquoi) ; reset, reconfiguration,
+    // destruction et chargement d'un état validé (loadState, loadStateWithMedia)
+    // abandonnent l'instruction.
     bool parkedInInstruction() const { return fiber_ && fiber_->parked(); }
     static constexpr const char* kParkedReason =
         "The CPU is halted by a blitter transfer that spans frames; try again when it ends";
@@ -383,6 +382,10 @@ public:
     // Le blob est-il un état autonome (magie "NSTM") ? Pour un frontend qui accepte les
     // deux formats (.state nu et autonome).
     static bool isStateWithMedia(const uint8_t* data, std::size_t n);
+    // Configuration qu'exige un état autonome (en-tête de l'état intérieur : machine, RAM,
+    // version du TOS), sans le valider. Faux si le blob n'en est pas un.
+    static bool stateWithMediaConfig(const uint8_t* data, std::size_t n, uint8_t& machine,
+                                     uint32_t& ram, uint16_t& tos);
     // L'en-tête de l'état intérieur serait-il accepté, et la partie lecteurs intacte
     // (CRC) ? Comme stateHeaderOk, ne touche pas à la session (ni aux lecteurs).
     bool stateWithMediaHeaderOk(const uint8_t* data, std::size_t n);
@@ -481,6 +484,38 @@ public:
         ikbd.setJoystick(joy0, joy1);
         bus.setStePadInput(joy0, joy1);
     }
+    // Manettes complètes (Jagpad) sur les DB15 du STE, indépendamment des DB9 de l'IKBD :
+    // `padA` = port A (« joystick 1 »), `padB` = port B ; directions et feu en bits stjoy::,
+    // autres boutons en StePads::JAG_*. Branche les DB15 (bus.stePadsWired) tant que
+    // `wired` ; à appeler APRÈS setJoysticks, qui recopierait sinon les DB9 dans les pads.
+    void setStePads(bool wired, uint8_t padA, uint8_t padB, uint32_t btnA, uint32_t btnB) {
+        bus.stePadsWired = wired;
+        bus.setStePadInput(padB, padA);
+        bus.setStePadButtons(btnA, btnB);
+    }
+    // Adaptateur joystick du port parallèle (« 4 joueurs », Gauntlet II) : deux joysticks
+    // ST de plus, lus par le 68000 sur le port B du YM2149 et deux lignes de contrôle.
+    // `joyA` (joueur 3) : directions sur les bits 4-7 du port B, feu sur BUSY (GPIP0) ;
+    // `joyB` (joueur 4) : directions sur les bits 0-3, feu sur STROBE (port A, bit 5).
+    // [D] Hatari src/psg.c PSG_Get_DataRegister et src/mfp.c MFP_GPIP_Update_Lines
+    //     @ 36a8acf0 (JOYID_PARPORT1/2) ; doc/manual.html @ 36a8acf0 cite « Gauntlet 2 ».
+    // [A] Mesure tierce sur machine réelle, adaptateur du type Gauntlet II / Leatherneck
+    //     (JOYTEST, github.com/stephane-perez/joystick-tester, docs/fr/NOTES.md, lu le
+    //     2026-12-03) : joystick 3 = D4-D7 + BUSY, joystick 4 = D0-D3 + STROBE, lignes
+    //     actives à 0 ; le port B ne rend les joysticks que si le bit 7 du registre 7 est
+    //     à 0 (port B en entrée), sinon le verrou de sortie — Hatari ignore ce bit, pas
+    //     NeoST (parallelPortRead).
+    // ENTRÉE posée par le frontend à chaque trame, hors save-state (pas de format changé).
+    void setParallelJoysticks(bool attached, uint8_t joyA, uint8_t joyB) {
+        parJoy_[0] = joyA;
+        parJoy_[1] = joyB;
+        if (attached != parJoyAttached_) { parJoyAttached_ = attached; installGpipHook(); }
+    }
+    bool parallelJoysticksAttached() const { return parJoyAttached_; }
+    // Recouvrement des lectures du YM2149 (R14, R15) par l'adaptateur parallèle.
+    void parallelPortRead(uint8_t reg, uint8_t& v) const;
+    bool    parJoyAttached_ = false;
+    uint8_t parJoy_[2] = {0, 0};
     void mouseEvent(int dx, int dy, bool left, bool right);
     uint8_t keyRoute_[128] = {};           // destination du MAKE, pour router aussi son BREAK
 
@@ -507,10 +542,22 @@ public:
             // RI (GPIP6), DCD (Jeanne d'Arc — repos ACTIF, cf. Mfp::reset).
             mfp.setMonitorButton(false); mfp.setRs232Ri(false); mfp.setRs232Dcd(true);
         }
-        if (ports.hasSerial())
-            mfp.setGpipReadHook([this](uint8_t& v) { ports.gpipRead(v, sched.now()); });
-        else
-            mfp.setGpipReadHook(nullptr);
+        installGpipHook();
+    }
+    // Crochet de lecture du GPIP : clé série (PortDevices) et/ou feu du joueur 3 de
+    // l'adaptateur parallèle (BUSY, GPIP0). Aucun crochet quand rien n'est branché.
+    void installGpipHook() {
+        if (!ports.hasSerial() && !parJoyAttached_) { mfp.setGpipReadHook(nullptr); return; }
+        mfp.setGpipReadHook([this](uint8_t& v) {
+            if (ports.hasSerial()) ports.gpipRead(v, sched.now());
+            // [D] Hatari src/mfp.c MFP_GPIP_Update_Lines @ 36a8acf0 : BUSY relâché à 1,
+            //     tiré à 0 par le feu du joystick de l'adaptateur. Ligne en entrée seulement.
+            // [F] Lu seulement : pas de front sur le canal GPIP0 (le jeu sonde-t-il ou
+            //     arme-t-il l'interruption ?). Tranché par : le code de Gauntlet II.
+            if (parJoyAttached_ && !(mfp.ddr & 0x01)) {
+                if (parJoy_[0] & 0x80) v &= uint8_t(~0x01); else v |= 0x01;
+            }
+        });
     }
     // Bouton du Multiface / Ultimate Ripper (sans effet si aucun n'est branché).
     void pressPortButton() { ports.pressButton(mfp); cpu.updateIpl(); }
@@ -536,15 +583,19 @@ private:
     void rollFrameInInstruction_();  // fin de trame franchie en cours d'instruction (blit HOG)
     void runFrameBody_();            // corps de runFrame (sur la coroutine si elle existe)
     void abortParked_();             // abandonne une instruction garée (cf. parkedInInstruction)
+    bool dropParkedForLoad_();       // idem avant un chargement validé (cf. loadState)
     int  rolledFrames_  = 0;  // trames closes en cours d'instruction pendant ce runFrame (hors état)
     int  lastRunFrames_ = 0;  // cf. lastRunFrames() (hors état)
     void serializeState(StateArchive& ar, bool hostFiles = true);
     bool loadStateBody_(const uint8_t* data, std::size_t n);   // en-tête déjà validé
+    // saveState à la suite de `out` (offsets de l'état comptés depuis sa taille d'entrée) :
+    // saveStateWithMedia y écrit l'état intérieur en place, sans le recopier.
+    bool appendState_(std::vector<uint8_t>& out);
     std::size_t cpuSectionBegin_ = 0, cpuSectionEnd_ = 0;  // relevés au dernier save (archHash)
     std::size_t lastStateBytes_ = 0;      // taille du dernier saveState (réserve du suivant, hors état)
     std::vector<uint8_t> loadBackup_;     // filet de loadState, capacité réutilisée (hors état)
-    std::vector<uint8_t> mediaScratch_;   // état intérieur de saveStateWithMedia (hors état)
-    mutable uint32_t desktopLineA_ = 0; // cache hôte dérivé, validé avant chaque utilisation
+    uint32_t desktopLineABase_(int width, int height) const;   // cf. Machine.cpp
+    bool desktopMouse_(uint32_t& base, int& x, int& y, int& width, int& height) const;
     // Handlers des événements datés vidéo (positions au cycle dans la ligne).
     // Les Timers A/C/D (mode délai) sont datés par le MFP lui-même.
     void onRender();        // décode la scanline (≈ fin Display-Enable, cycle 376)

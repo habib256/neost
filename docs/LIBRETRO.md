@@ -156,6 +156,108 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   compte : Stunt Car Racer tourne sous TOS 1.02 et 1.04 et retombe au bureau sous
   EmuTOS 192 Ko (vérifié au headless, même résultat).
 
+Lots du 2026-12-02 et du 2026-12-03 (banc `tools/run_libretro.py` : 68 cas) :
+
+- **Le clavier virtuel et l'aide** (`src/libretro/Osk.cpp`) : le clavier du ST (F1-F10,
+  bloc principal, Help/Undo et curseur, pavé à parenthèses) est dessiné dans une **copie**
+  de la trame. Le tampon du Shifter, le cadrage et la géométrie annoncée n'en savent rien ;
+  fermé, la trame part sans copie. Les légendes viennent des tables Keytbl de la ROM du TOS
+  chargé (US, UK, DE, FR, ES vérifiés), avec une police 3×5 intégrée à l'échelle entière de
+  la trame. L3 bref ouvre le clavier, L3 tenu l'aide, deux doigts le clavier. Manette : croix
+  répétée, A/B tapent (touche tenue tant que le bouton l'est), Y Espace, X Return, L Shift
+  collant, R haut ou bas ; le toucher et la souris tapent aussi. Clavier ouvert, la manette
+  du joueur 1 ne va plus au joystick. L'aide donne les commandes en vigueur, la machine, le
+  TOS et les supports ; l'option « Pause while help is shown » suspend l'émulation.
+  **L'état qui décide d'une touche est sérialisé** (bloc `LROSK1`, 32 octets) :
+  l'anticipation à une ou deux instances, le retour arrière et le netplay tapent les mêmes
+  touches à la même trame. Seuls le dessin, le toucher et la souris restent locaux. La
+  géométrie du clavier est de grade E (dessinée de mémoire). Cas `osk_*`.
+- **Le mappage des manettes** (`src/libretro/InputMap.cpp`) : vingt-quatre options
+  « Player 1/2 : bouton », à *Automatic* par défaut. Priorité : option réglée à la main,
+  puis profil du jeu, puis défaut du périphérique (la liaison d'avant). Valeurs : tir, tir
+  automatique (cadence réglable, comptée en trames émulées), haut, touches du ST, boutons
+  de souris, clavier virtuel, aide, disquette suivante ou précédente, échange des ports,
+  avance rapide tenue (`SET_FASTFORWARDING_OVERRIDE`). Options « Joystick ports »,
+  « Autofire rate », « Left stick moves the joystick », « Analog dead zone », « Stick mouse
+  acceleration », « Game input profiles ». L'état d'entrée (échange des ports, boutons de
+  la trame précédente, compteurs du tir automatique) voyage dans le bloc `LRINPT1`
+  (48 octets). Cas `input_*`.
+- **Les périphériques par port** (`SET_CONTROLLER_INFO`) : joystick, souris Atari, manette
+  améliorée du STE (Jagpad), palettes du STE, joysticks de l'adaptateur parallèle pour les
+  joueurs 3 et 4. ⚠ Jagpad, palettes et adaptateur compilent et se règlent, mais **aucun
+  programme témoin ne les exerce**. Les boutons et les directions du Jagpad et le câblage de
+  l'adaptateur sont sourcés par une mesure tierce sur vrai STE (JOYTEST, cf.
+  `src/io/StePads.hpp`) ; le pavé numérique et la mise en parallèle des rangées
+  sélectionnées ensemble viennent de la FAQ des ports étendus de 1996, où NeoST s'écarte
+  d'Hatari (`docs/HATARI_DIVERGENCES.md` § 15).
+- **Les profils par jeu** : `data/libretro/input_profiles.txt`, compilé dans le module ; un
+  fichier du même format dans `system/neost/input_profiles.txt` est lu avant lui.
+  Reconnaissance par CRC-32 exact, puis par le plus long motif contenu dans le nom. Les
+  descripteurs d'entrées nomment alors les boutons par leur fonction dans le jeu. Deux
+  profils livrés (Gauntlet II, R0X Zero), sourcés par la documentation d'Hatari (grade D),
+  non essayés sur les jeux.
+- **Les triches** (`src/libretro/Cheats.cpp`, `cheats = "true"`) : `AAAAAA:VV`, `:VVVV`,
+  `:VVVVVVVV` (gros-boutiste), condition `?CC`, plusieurs codes séparés par `+ ; ,` ou un
+  saut de ligne. Écrites dans la ST-RAM ou la TT-RAM avant chaque trame émulée, trames
+  cachées comprises, hors de l'état : une reprise rend la RAM de l'état, la trame suivante
+  réécrit les triches. Rien pendant la pause de l'aide (machine figée). Cas `cheats`.
+- **Les options du joueur** (`src/libretro/PlayerOptions.cpp`) : *Aspect ratio* (Monitor
+  1,6 ; Television 4:3, soit 1,47 à 50 Hz et 1,23 à 60 Hz — `src/libretro/Aspect.cpp`, le
+  1,6 du moniteur est de grade F), *On-screen messages*, volumes du YM2149 et du son DMA,
+  séparation stéréo, *Video standard* (Auto, PAL, NTSC : quartz et bit PAL de l'en-tête du
+  TOS, au redémarrage, ST/STE/Mega seulement ; un état ne se recharge que sous sa norme),
+  *Fast boot* (jusqu'à huit trames par trame de l'hôte tant que `_nflops` est nul et le PC
+  en ROM), *Drive B* (vide, deuxième disquette de la liste, débranché), *Write-protect
+  floppies* (`Fdc::setForceWriteProtect`, à chaud), *Disk writes* (gardées ou jetées).
+  Témoins des lecteurs A et B par `GET_LED_INTERFACE` (grade E pour le témoin qui suit la
+  sélection du lecteur). Messages en français si RetroArch l'est. Cas `video_standard`,
+  `aspect_tv`, `drive_b`, `floppy_write_options`, `fast_boot`, `drive_leds`,
+  `french_messages`, `osd_errors_only`.
+- **La fin du blob d'état** : `[NSTM][zéros][LRHOST1][LRINPT1][LROSK1][LRPACE1][LRTRAY1]`.
+  `LRHOST1` porte ce que l'hôte tenait hors de l'état et qui décide d'une trame : touches
+  relues, boutons et fractions de souris, pointeur tactile (appui, file d'actions, dernière
+  position), compteurs du repli de TOS, relevé de plantage de la mémoire automatique. Un
+  état sans l'un de ces blocs se reprend avec ses valeurs à zéro (cas `state_touch_replay`,
+  étage `tails` du fuzz).
+- **Robustesse** (2026-12-03) : `tools/run_libretro.py --asan` passe les 68 cas sous
+  ASan+UBSan sans erreur (les fichiers C du SDK LZMA sont bâtis sans le contrôle
+  d'alignement : accès non alignés voulus par l'amont). `tools/libretro_fuzz.py` (graine
+  fixe, dix étages : charges et décharges répétées, options changées à chaud, états
+  tronqués ou corrompus, triches malformées, profils abîmés, clavier ouvert pendant un
+  chargement ou une reprise) ne trouve aucun plantage sur trois graines.
+- **Anticipation et netplay sur la collection** (`tools/libretro_sync_campaign.py`, médias
+  privés, local) : 98 images sur 98 (60 ST, 23 STX, démos ; aucune IPF), chargement et
+  démarrage accélérés actifs, chacune jouée simplement, sous anticipation simulée de deux
+  trames avec retours arrière, et par un invité qui rejoint à la trame 700 depuis un autre
+  processus. Clavier virtuel ouvert à la jonction : 23 STX sur 23. Ce que la campagne a
+  fait corriger :
+  - l'INF virtuel du démarrage automatique GEMDOS était hors de l'état : une trame
+    d'anticipation le consommait et la trame rejouée ne lançait plus le programme (Bombjack
+    sous TOS 1.04). Il est dans la section GEMDOS de l'état (**format v72**, cas
+    `autorun_runahead`) ;
+  - un état se charge désormais pendant qu'une instruction est garée par un blit HOG
+    (l'instruction est abandonnée une fois l'état validé, la garde `inSlice_` du blitter
+    remise à zéro) ;
+  - **le module joue `runFrame` sans coroutine**, comme Android, le web et les builds ASan :
+    chaque `retro_run` finit sur une frontière d'instruction et `retro_serialize` n'est plus
+    jamais refusé pour une instruction garée. Émulation identique ; un blit de plusieurs
+    trames tient un seul `retro_run` plus longtemps. Choix à confirmer par l'auteur (TODO) ;
+  - un redémarrage automatique (STE, 4 Mo) survenu dans une trame d'anticipation : l'état
+    d'avant le redémarrage, refusé par la nouvelle machine, reconstruit l'ancienne et s'y
+    charge (Stardust, New Zealand Story ; cas `restart_runahead`). Les compteurs du `Bus`
+    qui décident de ces redémarrages se comptent depuis un repère pris à chaque reprise ;
+  - un invité du netplay qui rejoint après le redémarrage de l'hôte reconstruit la machine
+    de l'hôte (contexte d'état netplay de RetroArch, machine, TOS et RAM automatiques
+    seulement ; cas `netplay_join_after_restart`) ;
+  - `Machine::desktopMousePosition` ne garde plus de cache : fonction pure de la RAM (cas
+    `state_line_a_lookup`) ;
+  - les octets bruts d'un catalogue non FAT n'entrent plus dans le journal du frontend.
+- **Campagne de compatibilité du 2026-12-03** : même score avant et après les lots (53
+  jeux, 13 autres, 8 bureaux, 7 noirs sur 81 sous TOS Atari). Chaque écran hors jeu a été
+  relu : trainers en attente d'une touche, disquettes de données, Epic qui demande son
+  disque 2 ; Great Giana Sisters, Shadow Warrior et Stardust (disque 1) donnent la même
+  image que Hatari. Aucun défaut de compatibilité confirmé.
+
 **Campagne de compatibilité** (`tools/libretro_corpus.py`, médias privés, local) : 81
 images de `disks/st` et `disks/stx`, 3 000 trames chacune avec Espace et un tir, écran final
 classé et planche contact. Le 2026-11-25 : **54 écrans de jeu sous TOS Atari** (TOS 1.04 UK
@@ -221,7 +323,7 @@ présente sur ce qu'il fait le jour où il paraît.
 | `retro_serialize` rapide | `saveState` 0,41 ms, `loadState` 0,52 ms ; avec les disquettes 0,66 et 0,76 ms ; une trame ≈ 1 ms (mesures ci-dessous) | **Prêt** |
 | Le blob contient tout ce qui change | `Machine::saveStateWithMedia` / `loadStateWithMedia` : l'état `.state` intact, les deux lecteurs (et l'overlay d'écriture d'une STX/IPF depuis la v2, le calque d'écriture ACSI depuis la v3) et un CRC | **Fait** |
 | `retro_serialize_size` fixe | Conteneur à longueur inscrite, remplissage final ignoré ; taille constante tant que les médias ne changent pas, sauf GEMDOS (+322 octets au boot sous EmuTOS) | **Prêt** (borne à poser par l'adaptateur) |
-| État refusé pendant un blit HOG garé | `saveState` rend faux tant qu'une instruction est garée (`Machine::kParkedReason`) | **Fait** : `retro_serialize` rend faux, RetroArch saute la trame |
+| État pendant un blit HOG | `saveState` rend faux tant qu'une instruction est garée (`Machine::kParkedReason`) | **Fait** : le module joue `runFrame` sans coroutine depuis le 2026-12-03, aucune instruction n'est garée entre deux `retro_run` |
 | `retro_load_game` / `retro_unload_game` répétés | Machine reconstruite = même état (gardé par `neost-selftest`) ; restent process-globaux le quartz (`setClocks`), le pays clavier (`stkeys`) et `g_cur` du CPU (A33, § 9) | **Prêt** avec les règles ci-dessous |
 | Déterminisme (netplay, rejeu) | `Machine::freezeHostClocks()` : RTC, IKBD et UltraSatan au 1er janvier 2026, 12:00 | **Prêt** |
 | Journaux `retro_log_printf` | `neost::log::setSink` (`src/util/Log.hpp`) : tous les journaux du cœur | **Prêt** |
@@ -337,9 +439,23 @@ D'où le plan des shaders :
   d'écran comme sur la machine, quand on rebranchait l'autre moniteur.
 - **Des préréglages par sortie** : `neost-sc1224`, `neost-sm124`, `neost-peritel` (RGB sur
   téléviseur Péritel, la sortie des STF en France : la bande passante du câble adoucit la
-  moyenne résolution), puis `neost-rf` (modulateur PAL des STFM). Ce dernier demande un codage
-  composite PAL qui n'existe nulle part dans le code, ni dans NeoST ni dans POM2 (POM2 code
-  du NTSC Apple II) : c'est un chantier à part.
+  moyenne résolution), et `neost-rf` (modulateur PAL des STFM, 2026-12-03). Sa passe
+  `neost-composite.slang` code puis décode un composite PAL : matrice YUV, alternance de V
+  et sous-porteuse de 4 433 618,75 Hz ([B] Rec. ITU-R BT.470-6, tableaux 1 et 2), 283
+  périodes de sous-porteuse par ligne de 512 cycles (franges fixes). Le codeur a son propre
+  quartz couleur, verrouillé sur la ligne par une boucle à phase asservie ([B] Atari
+  520ST/1040ST Service Manual, C026118-002 rév. B, § 2.7) : la phase fixe de ligne à ligne
+  est donc celle de la machine. Restent de grade F : la valeur du quartz PAL et le rapport
+  de 283 (la liste de pièces du manuel est NTSC), les filtres d'un décodeur idéal, l'avance de phase à 60 Hz ; ni bruit ni porteuse son. Il
+  demande des flottants `highp` en fragment et va avec l'aspect *Television*.
+- **Le GLSL du pilote « gl »** (2026-12-03) : `tools/slang_to_glsl.py` génère
+  `shaders_glsl/neost/` et `presets/NeoST/NeoST.glslp` depuis les passes slang, seule
+  source. `tools/check_glsl.py` contrôle que le généré est à jour et le compile (ES 1.00
+  avec les limites de son annexe A, ES 3.00, 1.20, 1.30) ; `tools/render_shaders.py
+  --compare` rend chaque préréglage hors écran par les deux chemins et compare les images
+  (seules des bascules isolées du masque sont admises, au plus 1 pixel pour 10 000). Non
+  vérifié : un vrai RetroArch, un vrai pilote GLES (la branche GLES 2 n'est que compilée),
+  le coût sur un Pi, et le job CI du rendu, qui n'a jamais tourné.
 - **Une seule source.** Les passes slang et `CrtEffectStack` partagent le même code et les
   mêmes défauts, comme dans POM2. Le bureau gagne au passage le câble et le bloom.
 - **Des réglages sourcés.** Chaque défaut d'un préréglage de moniteur porte son grade, comme le
@@ -351,7 +467,7 @@ D'où le plan des shaders :
   côté RetroArch (cadence exacte du contenu, VRR) ; la notice du cœur doit le dire.
 - **Les pilotes.** Le slang couvre Vulkan, Metal, D3D et GL core. Le Raspberry Pi et une
   partie des appareils Android tournent souvent sous le pilote GLES de RetroArch, qui ne lit
-  que le GLSL. Une borne Pi est un usage de NeoST : à vérifier, et sinon livrer des `.glslp`.
+  que le GLSL : les `.glslp` générés sont livrés, l'essai sur l'appareil reste à faire.
 
 ### Le reste du métier, à hauteur de POM2
 
@@ -381,6 +497,28 @@ de 1,87 Mo ; 2,61 Mo avec une disquette de 720 Ko).
 | `saveState` | 6,3 ms | 0,41 ms | 0,66 ms (`saveStateWithMedia`) |
 | `loadState` | 7,6 ms | 0,52 ms | 0,76 ms (`loadStateWithMedia`) |
 | Une trame émulée | ≈ 1 ms | ≈ 1 ms | — |
+
+Le 2026-12-03 (`tools/libretro_bench.py`, par le module, même Mac, 3 passes, ST 1 Mo ;
+d'autres compilations chargeaient la machine pendant les mesures) :
+
+| Grandeur | Avant | Après | Build PGO+LTO |
+|---|---|---|---|
+| `retro_serialize`, bureau | 0,524 ms | 0,257 ms | 0,239 ms |
+| `retro_serialize`, disquette | 0,679 ms | 0,351 ms | 0,341 ms |
+| `retro_unserialize`, disquette | 0,721 ms | 0,387 ms | 0,379 ms |
+| Trame émulée, bureau | 1,130 ms | 1,115 ms | 0,899 ms |
+| `retro_run` en chargement accéléré | 13,2 ms | 13,1 ms | 10,7 ms |
+| Trame affichée, 1 trame d'anticipation, bureau | 3,385 ms | 2,739 ms | 2,293 ms |
+| Trame affichée, 2 trames d'anticipation, programme | 7,68 ms | 7,01 ms | 5,80 ms |
+
+Le gain des états vient du CRC-32 d'ARMv8 mené en trois flux au-delà de 48 Ko
+(`src/util/Crc32.cpp`, valeurs identiques) et de `Machine::saveStateWithMedia`, qui écrit
+l'état à sa place sans tampon intermédiaire. États identiques à l'octet entre l'ancien et
+le nouveau module, reprises croisées comprises. `tools/build_libretro_pgo.sh` bâtit un
+module PGO+LTO (clang seulement, entraîné par le banc, états identiques au module -O3) ;
+il n'est pas branché sur les paquets. Une sauvegarde se partage aujourd'hui entre le CRC
+(47 %), la copie de la RAM et de la disquette (27 %) et le `memcpy` vers le tampon du
+frontend (20 %).
 
 Profil (`sample` macOS) avant correction : le CRC-32 pesait ~80 % des deux opérations. Après,
 l'instruction CRC32 d'ARMv8 le calcule en 0,29 ms sur 1,87 Mo ; le chemin portable (x86,

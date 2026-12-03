@@ -1,0 +1,51 @@
+# NeoST for RetroArch — colour TV fed through the RF lead (STFM modulator): PAL composite.
+# Luma and colour share one signal: soft medium resolution, colour fringes on fine detail,
+# colour averaged over two lines by the PAL delay line (shaders/neost-composite.slang).
+# Pair it with the core option "Aspect ratio: Television 4:3".
+# [B] Bandwidths from Rec. ITU-R BT.470-6: 5 MHz video (PAL B/G), 1.3 MHz chroma.
+# [F] Tube settings as for neost-peritel, set by eye, not measured on a TV.
+
+shaders = 5
+
+shader0 = shaders/neost-composite.slang
+alias0 = NeoSTCable
+filter_linear0 = false
+wrap_mode0 = clamp_to_edge
+scale_type0 = source
+scale_x0 = 2.0
+scale_y0 = 1.0
+
+shader1 = shaders/neost-bloom-h.slang
+filter_linear1 = true
+wrap_mode1 = clamp_to_edge
+scale_type1 = source
+scale1 = 1.0
+
+shader2 = shaders/neost-bloom-v.slang
+filter_linear2 = true
+wrap_mode2 = clamp_to_edge
+scale_type2 = source
+scale2 = 1.0
+
+shader3 = shaders/neost-glass.slang
+alias3 = NeoSTGlass
+filter_linear3 = true
+wrap_mode3 = clamp_to_edge
+scale_type3 = viewport
+scale3 = 1.0
+
+shader4 = shaders/neost-present.slang
+filter_linear4 = false
+scale_type4 = viewport
+scale4 = 1.0
+
+parameters = "NEOST_MONITOR;NEOST_RF_BANDWIDTH;NEOST_CHROMA_BANDWIDTH;NEOST_PAL_DELAY_LINE;NEOST_SCANLINES;NEOST_SHADOW_MASK;NEOST_SHADOW_STRENGTH;NEOST_BARREL;NEOST_LUMINANCE_GAIN"
+NEOST_MONITOR = 1.0
+NEOST_RF_BANDWIDTH = 5.0
+NEOST_CHROMA_BANDWIDTH = 1.3
+NEOST_PAL_DELAY_LINE = 1.0
+NEOST_SCANLINES = 0.40
+NEOST_SHADOW_MASK = 2.0
+NEOST_SHADOW_STRENGTH = 0.30
+NEOST_BARREL = 0.06
+NEOST_LUMINANCE_GAIN = 1.30

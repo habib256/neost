@@ -1018,10 +1018,20 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libarchive-tools
 
       - name: Compiler le module
+        if: runner.os != 'macOS'
         run: |
           cmake -B build-libretro -DCMAKE_BUILD_TYPE=Release -DNEOST_PIC=ON -DNEOST_BUILD_LIBRETRO=ON \
                 -DNEOST_VERSION_STR="$NEOST_VERSION" ${{ matrix.cmake }}
           cmake --build build-libretro -j4 --target neost_libretro
+
+      # macOS (clang) : module PGO+LTO, entraîné par le banc sur la tranche de l'hôte
+      # (tools/build_libretro_pgo.sh ; −14 à −24 % par trame émulée, états identiques).
+      # Le banc rejoue ensuite le module final, comme sur les autres hôtes.
+      - name: Compiler le module (PGO + LTO)
+        if: runner.os == 'macOS'
+        run: |
+          tools/build_libretro_pgo.sh build-libretro \
+              -DNEOST_VERSION_STR="$NEOST_VERSION" ${{ matrix.cmake }}
 
       - name: Exports — les 25 retro_* seuls (chaque tranche)
         run: |

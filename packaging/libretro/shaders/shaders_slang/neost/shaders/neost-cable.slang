@@ -55,7 +55,7 @@ void main()
     float fc2   = 2.0 * cutoff;
     vec3  acc  = texture(Source, vTexCoord).rgb * fc2;
     float wsum = fc2;
-    for (int k = 1; k <= kTaps; ++k) {
+    for (int k = 1; k <= kTaps; k++) {
         float x = fc2 * float(k);
         float h = fc2 * (sin(kPi * x) / (kPi * x))
                       * (0.5 + 0.5 * cos(kPi * float(k) / float(kTaps + 1)));

@@ -41,8 +41,9 @@ ENV = {
     "GET_AUDIO_VIDEO_ENABLE": 47 | EXP, "GET_INPUT_BITMASKS": 51 | EXP,
     "GET_CORE_OPTIONS_VERSION": 52, "GET_DISK_CONTROL_INTERFACE_VERSION": 57,
     "SET_DISK_CONTROL_EXT_INTERFACE": 58, "GET_MESSAGE_INTERFACE_VERSION": 59,
-    "SET_MESSAGE_EXT": 60, "SET_CORE_OPTIONS_V2": 67, "GET_LANGUAGE": 39,
+    "SET_MESSAGE_EXT": 60, "SET_CORE_OPTIONS_V2": 67, "GET_LANGUAGE": 39, "GET_SAVESTATE_CONTEXT": 72 | EXP,
     "SET_CORE_OPTIONS_V2_INTL": 68, "SET_MEMORY_MAPS": 36 | EXP, "GET_MIDI_INTERFACE": 48 | EXP,
+    "SET_FASTFORWARDING_OVERRIDE": 64,
 }
 CMD = {v: k for k, v in ENV.items()}
 
@@ -94,6 +95,43 @@ class DiskControlExt(C.Structure):
                 ("get_image_label", C.CFUNCTYPE(C.c_bool, C.c_uint, C.c_char_p, C.c_size_t))]
 
 
+def read_option_defs(options_v2):
+    """retro_core_options_v2 → {clé: [valeurs]} (retro_core_option_v2_definition : six
+    pointeurs, 128 paires valeur/libellé, la valeur par défaut)."""
+    out = {}
+    if not options_v2:
+        return out
+    defs = C.cast(options_v2, C.POINTER(C.c_void_p))[1]
+    words = C.cast(defs, C.POINTER(C.c_char_p))
+    stride = 6 + 2 * 128 + 1
+    i = 0
+    while words[i * stride]:
+        key = words[i * stride].decode()
+        vals = []
+        for v in range(128):
+            val = words[i * stride + 6 + 2 * v]
+            if not val:
+                break
+            vals.append(val.decode())
+        out[key] = vals
+        i += 1
+    return out
+
+
+def read_controller_info(data):
+    """retro_controller_info[] (terminé par types NULL) → {port: [(libellé, id)]}."""
+    out = {}
+    info = C.cast(data, C.POINTER(C.c_void_p))
+    port = 0
+    while info[port * 2]:
+        n = C.cast(data, C.POINTER(C.c_uint))[port * 4 + 2]
+        descs = C.cast(info[port * 2], C.POINTER(C.c_void_p))
+        out[port] = [(C.cast(descs[k * 2], C.c_char_p).value.decode(),
+                      C.cast(descs, C.POINTER(C.c_uint))[k * 4 + 2]) for k in range(n)]
+        port += 1
+    return out
+
+
 class Core:
     def __init__(self, module, system_dir, save_dir, options=None, av_enable=3, language=0):
         self.lib = C.CDLL(str(module))
@@ -103,7 +141,10 @@ class Core:
         self.options_changed = False
         self.av_enable = av_enable
         self.language = language           # RETRO_LANGUAGE_* (0 anglais, 2 français)
+        self.savestate_context = None      # RETRO_SAVESTATE_CONTEXT_* rendu, None : non géré
         self.option_labels = None          # (langue, libellé de la 1re option) reçus
+        self.option_defs = {}              # clé → valeurs proposées (définitions anglaises)
+        self.controller_types = {}         # port → [(libellé, id)] de SET_CONTROLLER_INFO
         self.messages, self.geometries, self.av_infos = [], [], []
         self.frame = None            # (largeur, hauteur, octets XRGB8888 serrés)
         self.audio_frames = 0
@@ -112,8 +153,12 @@ class Core:
         self.pad = {0: set(), 1: set()}
         self.mouse = [0, 0, False, False]
         self.right_stick = [0, 0]
+        self.left_stick = {}               # port → [x, y] du stick gauche
+        self.descriptors = []              # dernier SET_INPUT_DESCRIPTORS : (port, device, index, id, texte)
+        self.fastforward = []              # SET_FASTFORWARDING_OVERRIDE reçus : (ratio, actif)
         self.keys = set()                  # RETROK tenus sur le port clavier (relu)
         self.pointer = None                # (x, y) en -0x7FFF..0x7FFF tant que « touché »
+        self.fingers = 1                   # doigts posés quand `pointer` est défini
         self.memory_maps = []              # (ptr, len) du 1er descripteur de chaque SET_MEMORY_MAPS
         self.keyboard = None
         self.disk = None
@@ -185,18 +230,42 @@ class Core:
             words = C.cast(descs, C.POINTER(C.c_uint64))              # flags, ptr, offset, start, select, disconnect, len
             self.memory_maps.append((words[1], words[6]))
             return True
+        if name == "GET_SAVESTATE_CONTEXT":
+            if self.savestate_context is None:
+                return False
+            if data:
+                C.cast(data, C.POINTER(C.c_int))[0] = self.savestate_context
+            return True
         if name == "GET_LANGUAGE":
             C.cast(data, C.POINTER(C.c_uint))[0] = self.language
             return True
         if name == "SET_CORE_OPTIONS_V2_INTL":
             us, local = C.cast(data, C.POINTER(C.c_void_p))[0], C.cast(data, C.POINTER(C.c_void_p))[1]
             chosen = local or us
+            self.option_defs = read_option_defs(us)
             defs = C.cast(chosen, C.POINTER(C.c_void_p))[1]          # retro_core_options_v2.definitions
             desc = C.cast(defs, C.POINTER(C.c_char_p))[1]             # 1re définition, champ desc
             self.option_labels = ("local" if local else "us", desc.decode("utf-8"))
             return True
-        if name in ("SET_CORE_OPTIONS_V2", "SET_SUPPORT_NO_GAME", "SET_INPUT_DESCRIPTORS",
-                    "SET_CONTROLLER_INFO", "SET_VARIABLES"):
+        if name == "SET_INPUT_DESCRIPTORS":
+            self.descriptors = []
+            words = C.cast(data, C.POINTER(C.c_uint))
+            ptrs = C.cast(data, C.POINTER(C.c_char_p))
+            i = 0
+            while ptrs[i * 3 + 2] is not None:                       # 4 × unsigned + const char*
+                w = words[i * 6:i * 6 + 4]
+                self.descriptors.append((w[0], w[1], w[2], w[3], ptrs[i * 3 + 2].decode("utf-8", "replace")))
+                i += 1
+            return True
+        if name == "SET_FASTFORWARDING_OVERRIDE":
+            ratio = C.cast(data, C.POINTER(C.c_float))[0]
+            flags = C.cast(data, C.POINTER(C.c_bool))
+            self.fastforward.append((ratio, bool(flags[4])))
+            return True
+        if name == "SET_CONTROLLER_INFO":
+            self.controller_types = read_controller_info(data)
+            return True
+        if name in ("SET_CORE_OPTIONS_V2", "SET_SUPPORT_NO_GAME", "SET_VARIABLES"):
             return True
         if name == "GET_CAN_DUPE":
             C.cast(data, C.POINTER(C.c_bool))[0] = True
@@ -265,7 +334,9 @@ class Core:
                 return sum(1 << PAD[b] for b in held)
             return int(any(PAD[b] == ident for b in held))
         if device == 6 and port == 0:     # RETRO_DEVICE_POINTER : X, Y, PRESSED
-            if self.pointer is None:
+            # Doigts posés : `fingers` (1 par défaut) ; comme RetroArch au bureau, l'index 1
+            # ne répond pas pour une souris (le clavier virtuel ouvre sur deux doigts).
+            if self.pointer is None or index >= self.fingers:
                 return 0
             return [self.pointer[0], self.pointer[1], 1][ident] if ident < 3 else 0
         if device == 3:   # RETRO_DEVICE_KEYBOARD
@@ -274,6 +345,8 @@ class Core:
             return [self.mouse[0], self.mouse[1], int(self.mouse[2]), int(self.mouse[3])][ident] if ident < 4 else 0
         if device == DEVICE_ANALOG and port == 0 and index == 1:
             return self.right_stick[ident] if ident < 2 else 0
+        if device == DEVICE_ANALOG and index == 0:
+            return self.left_stick.get(port, [0, 0])[ident] if ident < 2 else 0
         return 0
 
     # --- Pilotage ---------------------------------------------------------------------

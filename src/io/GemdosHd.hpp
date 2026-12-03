@@ -384,6 +384,7 @@ private:
     // INF virtuel d'autostart (TosOverride d'inffile.c).
     std::string autoPrg_;                                 // « A:\EMAIL.PRG » ; vide = inactif
     FILE*       infFile_   = nullptr;                     // contenu virtuel (fichier temporaire)
+    std::string infBytes_;                                // son contenu, pour l'état (v72)
     std::string infName_;                                 // nom que le TOS ouvre (sans lecteur)
     int         infCloses_ = 0;
     void installSystemCart();

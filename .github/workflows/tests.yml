@@ -80,7 +80,7 @@ jobs:
   # ----------------------------------------------------------------- libretro --
   # Le cœur libretro (docs/LIBRETRO.md) : module bâti, n'exportant que les retro_*,
   # joué par le frontend ctypes de tools/run_libretro.py (médias libres seulement),
-  # et ses shaders slang compilés en SPIR-V comme RetroArch le fait.
+  # et ses shaders slang (SPIR-V, comme RetroArch) et GLSL (générés du slang, rendus et comparés).
   libretro:
     name: Cœur libretro (module, banc, shaders)
     runs-on: ubuntu-24.04
@@ -106,6 +106,16 @@ jobs:
         run: python3 tools/libretro_netplay.py --module build/neost_libretro.so
       - name: Shaders slang
         run: python3 tools/check_slang.py
+      # Le GLSL (pilote « gl » : GLES 2/3 du Pi et d'Android) est généré du slang :
+      # à jour, compilé pour ES 1.00 (limites de l'annexe A), ES 3.00, 1.30 et 1.20, lié.
+      - name: Shaders GLSL
+        run: python3 tools/check_glsl.py
+      # Les deux jeux rendus hors écran (Mesa llvmpipe sous Xvfb) et comparés image à image.
+      - name: Rendu slang contre GLSL
+        run: |
+          sudo apt-get install -y spirv-cross xvfb libgl1-mesa-dri
+          python3 -m venv /tmp/render && /tmp/render/bin/pip install -q moderngl numpy pillow
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a /tmp/render/bin/python tools/render_shaders.py --compare
 
   # -------------------------------------------------------------------- pixel --
   pixel:

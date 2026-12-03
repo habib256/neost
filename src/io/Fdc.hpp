@@ -112,6 +112,14 @@ public:
     // (dk.writeProtect), qui elle changerait ce que le programme observe.
     void setHostWriteBack(bool on) { hostWriteBack_ = on; }
     bool hostWriteBack() const { return hostWriteBack_; }
+    // Languette de protection forcée sur les DEUX lecteurs, quels que soient les droits du
+    // fichier image (option « Write-protect floppies » du cœur libretro). Contrairement à
+    // setHostWriteBack, le programme le VOIT : bit WPRT du WD1772, écritures refusées.
+    // Réglage, pas état (comme driveEnabled_) : non sérialisé, effet immédiat sur la
+    // prochaine commande ([B] WD177X-00 p. 1-4 : WPRT échantillonné au départ d'une
+    // commande d'écriture). Faux par défaut : aucun étalon ne change.
+    void setForceWriteProtect(bool on) { forceWriteProtect_ = on; }
+    bool forceWriteProtect() const { return forceWriteProtect_; }
     // Densité $FF860E posée par le dernier accès d'écriture (le registre est en écriture
     // seule sur Mega STE : cf. Fdc::read8) — pour les bancs.
     uint16_t densityMode() const { return densityMode_; }
@@ -668,6 +676,8 @@ private:
     int64_t  forceIntClock_ = INT64_MIN;
     int64_t  vblCounter_ = 0;                 // horloge Mediach, sauvegardée
     bool     driveEnabled_[2] = {true, true};   // cf. setDriveEnabled (config, pas d'état)
+    bool     forceWriteProtect_ = false;        // cf. setForceWriteProtect (config, pas d'état)
+    bool     wprt(const FloppyDisk& dk) const { return dk.writeProtect || forceWriteProtect_; }
     bool     fastFloppy_ = false;     // « FDC rapide » (cf. setFastFdc) : délais /N
     bool     hostWriteBack_ = true;   // écrire les secteurs dans le FICHIER (cf. setHostWriteBack)
     bool     delayIndexPaced_ = false;// le délai courant est cadencé sur la rotation (non accéléré)
