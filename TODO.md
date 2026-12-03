@@ -621,9 +621,10 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
 - **Shaders GLSL et `neost-rf` sur un vrai pilote** · P2 ⭘ — la branche GLES 2 des `.glsl`
   n'est que compilée par glslang ; le job CI « Rendu slang contre GLSL » n'a jamais tourné ;
   `neost-rf` demande du `highp` en fragment (faux sur un Mali-400) et son coût sur un Pi
-  n'est pas mesuré. Le manuel de service du 520ST/1040ST établit le quartz couleur séparé
-  et sa boucle à phase asservie (2026-12-03) ; restent de grade F la valeur du quartz PAL
-  et le rapport de 283 périodes par ligne : le schéma du STFM PAL les trancherait.
+  n'est pas mesuré. Le manuel de service du 520ST/1040ST et le schéma C070231 (feuille 3)
+  établissent le quartz couleur séparé (4,433618 MHz en PAL), sa boucle à phase asservie
+  et les 283 périodes par ligne (2026-12-03) ; restent de grade F les filtres du
+  téléviseur et l'avance de phase à 60 Hz.
 - **États : écrire dans le tampon du frontend** · P3 ⭘ *(proposé)* — un `StateArchive` sur
   tampon brut épargnerait le `memcpy` final, environ 20 % d'une sauvegarde (mesure du
   2026-12-03, `docs/LIBRETRO.md`).

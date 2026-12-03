@@ -38,10 +38,16 @@
 //     the color burst reference frequency » ; sans elle les couleurs dansent. La
 //     sous-porteuse n'est donc pas divisée du quartz du ST, mais elle lui est verrouillée :
 //     phase fixe d'une ligne à l'autre, comme ici.
-// [F] Le quartz couleur de la version PAL (attendu : 4,43361875 MHz) et le rapport tenu
-//     par la boucle (283 périodes par ligne, déduit ci-dessus) ne sont pas dans ce manuel,
-//     dont la liste est NTSC ; tranché par : le schéma du STFM PAL. Phase à l'origine de
-//     l'image : arbitraire (0).
+// [B] Atari, Schematic Diagram (520ST/260ST), dessin C070231 rév. M, feuille 3 sur 3,
+//     « WITH MODULATOR », table de référence (archive.org/details/
+//     Atari_520ST_Schematic_1985, PDF sha256 cabf194b…) : PAL (cartes -002, -003, -005)
+//     Y2 = 32,084988 MHz et Y3 = 4,433618 MHz ; NTSC (-001) Y2 = 32,0424 MHz et
+//     Y3 = 3,579545 MHz. Une bascule 74HC74 (U41) cadencée par HSYNC compare la ligne à
+//     Y3 et corrige l'oscillateur de Y2 : c'est la boucle du manuel de service. Les deux
+//     quartz PAL sont dans le rapport 2048/283 (4,43361875 × 2048 / 283 = 32,0849866),
+//     d'où 283 périodes par ligne de 512 cycles ; en NTSC, 227 par ligne de 508 cycles.
+// [F] Phase à l'origine de l'image : arbitraire (0). La lecture de la boucle (quelle
+//     entrée de la bascule, quel sens de correction) vient d'un scan à basse définition.
 // La bascule de V suit la ligne ; 313 lignes par trame ([D] Shifter.hpp, linesPerFrame,
 // comme Hatari video.h SCANLINES_PER_FRAME_50HZ @ 36a8acf0) est impair : une même
 // ligne de l'écran change de signe à chaque trame. FrameCount compte les trames

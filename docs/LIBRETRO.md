@@ -445,8 +445,9 @@ D'où le plan des shaders :
   périodes de sous-porteuse par ligne de 512 cycles (franges fixes). Le codeur a son propre
   quartz couleur, verrouillé sur la ligne par une boucle à phase asservie ([B] Atari
   520ST/1040ST Service Manual, C026118-002 rév. B, § 2.7) : la phase fixe de ligne à ligne
-  est donc celle de la machine. Restent de grade F : la valeur du quartz PAL et le rapport
-  de 283 (la liste de pièces du manuel est NTSC), les filtres d'un décodeur idéal, l'avance de phase à 60 Hz ; ni bruit ni porteuse son. Il
+  est donc celle de la machine. Le schéma C070231 (feuille 3, « WITH MODULATOR ») donne les
+  deux quartz PAL, 32,084988 MHz et 4,433618 MHz, dans le rapport 2048/283 : les 283
+  périodes par ligne sont de grade B. Restent de grade F : les filtres d'un décodeur idéal, l'avance de phase à 60 Hz ; ni bruit ni porteuse son. Il
   demande des flottants `highp` en fragment et va avec l'aspect *Television*.
 - **Le GLSL du pilote « gl »** (2026-12-03) : `tools/slang_to_glsl.py` génère
   `shaders_glsl/neost/` et `presets/NeoST/NeoST.glslp` depuis les passes slang, seule

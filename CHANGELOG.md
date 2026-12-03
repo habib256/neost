@@ -39,7 +39,8 @@ Branche `libretro-best`, six lots ; banc `tools/run_libretro.py` à 68 cas.
   passent du grade F à une mesure tierce sur vrai STE (JOYTEST) ; les rangées du pad
   sélectionnées ensemble se lisent en parallèle (FAQ des ports étendus, 1996), écart voulu
   avec Hatari ; le quartz couleur séparé et la boucle à phase asservie du modulateur sont
-  sourcés par le manuel de service 520ST/1040ST. Les paquets macOS sortent du build
+  sourcés par le manuel de service 520ST/1040ST et par le schéma Atari C070231 (quartz PAL
+  de 32,084988 et 4,433618 MHz, 283 périodes de sous-porteuse par ligne). Les paquets macOS sortent du build
   PGO+LTO (`release.yml`, job `libretro`).
 - Non vérifié : un vrai RetroArch, un pilote GLES, Android. Détail et limites →
   `docs/LIBRETRO.md` ; restes → `TODO.md` § 7.
