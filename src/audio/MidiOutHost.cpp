@@ -38,6 +38,8 @@ using SysExJobs = std::vector<std::unique_ptr<SysExJob>>;
 } // namespace
 #endif
 
+namespace { constexpr uint8_t kPanicCc[] = {120, 121, 123}; }   // cf. panic()
+
 MidiOutHost::MidiOutHost() {
     worker_ = std::thread([this] { workerLoop(); });
 }
@@ -449,8 +451,7 @@ std::vector<neost::midi::Endpoint> MidiOutHost::destinations() {
 }
 
 std::size_t MidiOutHost::setDestinations(const std::vector<Dest>& want) {
-    closeDestinations();
-    if (want.empty()) return 0;
+    if (want.empty()) { closeDestinations(); failed_.clear(); return 0; }
 
     // Appariement AVANT toute ouverture : identifiant d'abord, nom ensuite, et jamais
     // deux fois le même point de terminaison (cf. MidiEndpoint.hpp). C'est ce qui
@@ -460,20 +461,49 @@ std::size_t MidiOutHost::setDestinations(const std::vector<Dest>& want) {
     keys.reserve(want.size());
     for (const Dest& w : want) keys.push_back({w.name, w.uid});
     const std::vector<int> pick = neost::midi::matchEndpoints(keys, have);
+    const auto open = openEndpoints();
 
     std::lock_guard<std::mutex> lk(outMtx_);
-    if (!ensurePort_()) return 0;
+    if (!ensurePort_()) return dests_.size();
+
+    // Ce qui est déjà ouvert et toujours voulu RESTE ouvert (cf. keepOpen) ; seul le
+    // reste se ferme, et lui seul reçoit la panique.
+    std::vector<OpenDest> old;
+    old.swap(dests_);
+    const auto settle = [&](const std::vector<int>& keep) {
+        std::vector<bool> kept(old.size(), false);
+        for (std::size_t w = 0; w < keep.size(); ++w)
+            if (keep[w] >= 0) {
+                kept[std::size_t(keep[w])] = true;
+                // Canaux retirés à une ligne gardée : leurs notes tenues resteraient.
+                OpenDest& d = old[std::size_t(keep[w])];
+                if (d.channels != want[w].channels) panicTo_(d);
+            }
+        for (std::size_t o = 0; o < old.size(); ++o)
+            if (!kept[o]) closeDest_(old[o]);
+    };
+    // Un échec d'ouverture se dit une fois, pas à chaque re-tentative (1 Hz).
+    std::vector<std::string> failed;
+    const auto firstFailure = [&](const neost::midi::Endpoint& ep) {
+        failed.push_back(ep.name + '\n' + ep.uid);
+        return std::find(failed_.begin(), failed_.end(), failed.back()) == failed_.end();
+    };
 #if defined(NEOST_MIDI_ALSA)
     // Appariement refait sur la session du port : l'index rendu désigne directement
     // client et port (cf. MidiAlsa.hpp ; `pick` sert aux autres backends).
+    (void)firstFailure;
     const auto ports = neost::midi::alsa::enumerate(
         static_cast<snd_seq_t*>(seq_), SND_SEQ_PORT_CAP_WRITE | SND_SEQ_PORT_CAP_SUBS_WRITE);
-    const std::vector<int> pickA = neost::midi::matchEndpoints(keys, neost::midi::alsa::endpoints(ports));
+    const auto eps = neost::midi::alsa::endpoints(ports);
+    const std::vector<int> pickA = neost::midi::matchEndpoints(keys, eps);
+    const std::vector<int> keep = neost::midi::keepOpen(pickA, eps, open);
+    settle(keep);
     for (std::size_t w = 0; w < want.size(); ++w) {
         if (pickA[w] < 0) continue;               // absent : l'appelant re-tentera
         const auto& pt = ports[std::size_t(pickA[w])];
         dests_.push_back({pt.ep.name, want[w].channels,
                           (uint32_t(pt.client) << 8 | uint32_t(pt.port)) + 1, pt.ep.uid, w});
+        if (keep[w] >= 0) continue;               // déjà annoncé
         std::fprintf(stderr, "[midi-out] MIDI OUT -> \"%s\" (ALSA %d:%d%s%s) channels $%04X\n",
                      pt.ep.name.c_str(), pt.client, pt.port,
                      pt.ep.uid.empty() ? "" : ", uid ", pt.ep.uid.c_str(),
@@ -485,6 +515,9 @@ std::size_t MidiOutHost::setDestinations(const std::vector<Dest>& want) {
                          pt.ep.name.c_str(), want[w].uid.c_str(), pt.ep.uid.c_str());
     }
 #elif defined(__APPLE__)
+    (void)firstFailure;
+    const std::vector<int> keep = neost::midi::keepOpen(pick, have, open);
+    settle(keep);
     if (!outPort_) {
         MIDIPortRef port = 0;
         if (MIDIOutputPortCreate(client_, CFSTR("NeoST OUT"), &port) != noErr) {
@@ -500,6 +533,8 @@ std::size_t MidiOutHost::setDestinations(const std::vector<Dest>& want) {
         // pick[] indexe la liste rendue par destinations(), construite dans le MÊME
         // ordre que MIDIGetDestination — mais en sautant les noms vides. On retrouve
         // donc le point par son identifiant, seul lien fiable entre les deux listes.
+        // Une ligne GARDÉE relit aussi sa référence : elle ne coûte rien et un appareil
+        // rebranché entre deux relevés en a une neuve.
         const auto& ep = have[std::size_t(pick[w])];
         MIDIEndpointRef found = 0;
         for (ItemCount i = 0; i < n; ++i) {
@@ -508,6 +543,7 @@ std::size_t MidiOutHost::setDestinations(const std::vector<Dest>& want) {
         }
         if (!found) continue;
         dests_.push_back({ep.name, want[w].channels, found, ep.uid, w});
+        if (keep[w] >= 0) continue;               // déjà annoncé
         std::fprintf(stderr, "[midi-out] MIDI OUT -> \"%s\" (CoreMIDI uid %s) channels $%04X\n",
                      ep.name.c_str(), ep.uid.c_str(), unsigned(want[w].channels));
         // Repli par NOM assumé, mais plus en silence (cf. le même avis côté entrée) :
@@ -522,10 +558,16 @@ std::size_t MidiOutHost::setDestinations(const std::vector<Dest>& want) {
     // Ré-énumération : `have` a servi à l'appariement, mais un appareil a pu partir
     // depuis (branchement à chaud), et l'identifiant winmm n'est pas l'index de la
     // liste. reFind vérifie (identifiant, nom) avant d'ouvrir quoi que ce soit.
+    const std::vector<int> keep = neost::midi::keepOpen(pick, have, open);
+    settle(keep);
     const auto devs = neost::midi::winmm::outputs();
     for (std::size_t w = 0; w < want.size(); ++w) {
         if (pick[w] < 0) continue;                // absent : l'appelant re-tentera
         const auto& ep = have[std::size_t(pick[w])];
+        if (keep[w] >= 0) {                       // déjà ouvert : le handle reste
+            dests_.push_back({ep.name, want[w].channels, old[std::size_t(keep[w])].ep, ep.uid, w});
+            continue;
+        }
         const int idx = neost::midi::winmm::reFind(devs, ep, pick[w]);
         if (idx < 0) continue;
         HMIDIOUT h = nullptr;
@@ -534,8 +576,9 @@ std::size_t MidiOutHost::setDestinations(const std::vector<Dest>& want) {
             // Jamais en silence : sous Windows le port est EXCLUSIF, et l'échec le
             // plus fréquent (« un DAW le tient déjà ») est invisible autrement — la
             // case reste cochée dans l'interface et rien ne sort.
-            std::fprintf(stderr, "[midi-out] cannot open \"%s\": %s\n",
-                         ep.name.c_str(), neost::midi::winmm::errorText(r));
+            if (firstFailure(ep))
+                std::fprintf(stderr, "[midi-out] cannot open \"%s\": %s\n",
+                             ep.name.c_str(), neost::midi::winmm::errorText(r));
             continue;
         }
         dests_.push_back({ep.name, want[w].channels, reinterpret_cast<uintptr_t>(h), ep.uid, w});
@@ -553,30 +596,42 @@ std::size_t MidiOutHost::setDestinations(const std::vector<Dest>& want) {
                          ep.name.c_str(), want[w].uid.c_str(), ep.uid.c_str());
     }
 #else
-    (void)want;
+    (void)pick; (void)open; (void)settle; (void)firstFailure;
 #endif
+    failed_ = std::move(failed);
     if (dests_.empty()) releasePort_();
     updateTimerRes_();
     return dests_.size();
 }
 
-void MidiOutHost::closeDestinations() {
-    // Une note tenue au moment du débranchement resterait tenue POUR TOUJOURS dans un
-    // appareil matériel : il n'a aucune raison de la relâcher. On panique d'abord —
-    // hors verrou, panic() passant par emit() qui le prend.
-    if (!dests_.empty()) panic();
-    std::lock_guard<std::mutex> lk(outMtx_);
+// Une note tenue au moment de la coupure resterait tenue POUR TOUJOURS dans un appareil
+// matériel : il n'a aucune raison de la relâcher. La panique part vers LUI seul.
+void MidiOutHost::panicTo_(const OpenDest& d) {
+    for (int ch = 0; ch < 16; ++ch)
+        for (const uint8_t cc : kPanicCc) {
+            const uint8_t msg[3] = {uint8_t(0xB0 | ch), cc, 0};
+            sendTo(d, msg, 3);
+        }
+}
+
+void MidiOutHost::closeDest_(const OpenDest& d) {
+    panicTo_(d);
 #if defined(NEOST_MIDI_WINMM)
     // Ordre imposé par winmm : reset (coupe les notes tenues ET rend les tampons SysEx
     // en vol, marqués MHDR_DONE) → unprepare → close. Désarmer APRÈS la fermeture
     // échouerait sur un handle mort, et fermer AVANT le désarmement rendrait
-    // MIDIERR_STILLPLAYING. D'où les deux boucles.
-    for (const auto& d : dests_)
-        if (HMIDIOUT h = reinterpret_cast<HMIDIOUT>(d.ep)) ::midiOutReset(h);
-    reapSysEx_(true);
-    for (const auto& d : dests_)
-        if (HMIDIOUT h = reinterpret_cast<HMIDIOUT>(d.ep)) ::midiOutClose(h);
+    // MIDIERR_STILLPLAYING. Les SysEx en vol des AUTRES appareils ne sont pas touchés.
+    if (HMIDIOUT h = reinterpret_cast<HMIDIOUT>(d.ep)) {
+        ::midiOutReset(h);
+        reapSysEx_(d.ep);
+        ::midiOutClose(h);
+    }
 #endif
+}
+
+void MidiOutHost::closeDestinations() {
+    std::lock_guard<std::mutex> lk(outMtx_);
+    for (const auto& d : dests_) closeDest_(d);
     dests_.clear();
 #if defined(__APPLE__) && !defined(NEOST_MIDI_ALSA)
     if (outPort_) { MIDIPortDispose(outPort_); outPort_ = 0; }
@@ -613,9 +668,6 @@ void MidiOutHost::parse(uint8_t b) {
         std::fprintf(stderr, "[midi-out] %.1f %02X\n",
                      std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count(), b);
     }
-    // Demande de remise à zéro posée par panic() : honorée ICI, sur le thread qui
-    // possède le décodeur, et entre deux octets.
-    if (parserResetReq_.exchange(false, std::memory_order_acquire)) parser_.reset();
     parser_.byte(b, [this](const uint8_t* msg, int len) { emit(msg, len); });
 }
 
@@ -625,23 +677,22 @@ void MidiOutHost::parse(uint8_t b) {
 // Un synthé ne relâche JAMAIS une note de lui-même : si l'on coupe la sortie, qu'on
 // remet la machine à zéro ou que le programme ST plante pendant un accord, les notes
 // tiennent indéfiniment. On envoie donc la séquence standard sur les 16 canaux.
-// Ordre voulu : All Sound Off coupe même les résonances, Reset All Controllers remet
+// kPanicCc, ordre voulu : All Sound Off coupe même les résonances, Reset All Controllers remet
 // molette et pédale à zéro (une pédale de sustain restée enfoncée retiendrait les
 // notes malgré All Notes Off), All Notes Off termine.
 void MidiOutHost::panic() {
-    for (int ch = 0; ch < 16; ++ch) {
-        const uint8_t st = uint8_t(0xB0 | ch);
-        const uint8_t allSoundOff[3]   = {st, 120, 0};
-        const uint8_t resetCtrl[3]     = {st, 121, 0};
-        const uint8_t allNotesOff[3]   = {st, 123, 0};
-        emit(allSoundOff, 3);
-        emit(resetCtrl, 3);
-        emit(allNotesOff, 3);
-    }
-    // Le décodeur est repris à zéro : un SysEx interrompu par la panique laisserait
-    // sinon l'analyse au milieu d'un message. DEMANDÉ, pas fait ici : `parser_`
-    // appartient au thread de livraison (cf. MidiOutHost.hpp).
-    parserResetReq_.store(true, std::memory_order_release);
+    for (int ch = 0; ch < 16; ++ch)
+        for (const uint8_t cc : kPanicCc) {
+            const uint8_t msg[3] = {uint8_t(0xB0 | ch), cc, 0};
+            emit(msg, 3);
+        }
+    // Le décodeur du flux ST n'est PAS repris à zéro (jusqu'au 2026-12-03, il l'était, de
+    // crainte qu'un SysEx interrompu ne laisse l'analyse au milieu d'un message). La
+    // panique n'interrompt rien : chaque message passe par emit(), complet, sous outMtx_,
+    // et le décodeur n'émet lui aussi que des messages complets sous ce même verrou. Un
+    // SysEx en cours de réception n'a encore RIEN envoyé, il partira entier à son $F7. La
+    // remise à zéro, elle, perdait ce SysEx et le running status du programme : jusqu'à
+    // cinq messages de voix avalés à chaque panique, donc au besoin leurs Note Off.
 }
 
 // -----------------------------------------------------------------------------
@@ -651,7 +702,7 @@ void MidiOutHost::sendSysEx_(uintptr_t handle, const uint8_t* msg, int len) {
 #if defined(NEOST_MIDI_WINMM)
     if (!sysex_) sysex_ = new SysExJobs();
     auto* jobs = static_cast<SysExJobs*>(sysex_);
-    reapSysEx_(false);
+    reapSysEx_(0);
     // Garde-fou : un flux ST déréglé (ou un programme qui inonde de dumps) ne doit
     // pas faire grossir cette file sans fin. 32 messages en vol, c'est déjà bien
     // au-delà de ce qu'un câble MIDI peut porter — au-delà on jette, comme le
@@ -674,22 +725,23 @@ void MidiOutHost::sendSysEx_(uintptr_t handle, const uint8_t* msg, int len) {
 #endif
 }
 
-void MidiOutHost::reapSysEx_(bool all) {
+void MidiOutHost::reapSysEx_(uintptr_t closing) {
 #if defined(NEOST_MIDI_WINMM)
     if (!sysex_) return;
     auto* jobs = static_cast<SysExJobs*>(sysex_);
     for (std::size_t i = 0; i < jobs->size();) {
         SysExJob& j = *(*jobs)[i];
         // MHDR_DONE : le pilote a fini d'émettre, l'en-tête et le tampon nous
-        // reviennent. `all` sert la fermeture, où midiOutReset l'a déjà posé.
-        if (all || (j.hdr.dwFlags & MHDR_DONE)) {
+        // reviennent. `closing` sert la fermeture d'UN appareil, où midiOutReset l'a
+        // déjà posé.
+        if ((closing && j.h == reinterpret_cast<HMIDIOUT>(closing)) || (j.hdr.dwFlags & MHDR_DONE)) {
             ::midiOutUnprepareHeader(j.h, &j.hdr, sizeof(MIDIHDR));
             jobs->erase(jobs->begin() + std::ptrdiff_t(i));
         } else ++i;
     }
-    if (all) { delete jobs; sysex_ = nullptr; }
+    if (closing && jobs->empty()) { delete jobs; sysex_ = nullptr; }
 #else
-    (void)all;
+    (void)closing;
 #endif
 }
 
@@ -734,7 +786,7 @@ void MidiOutHost::emit(const uint8_t* msg, int len) {
     std::lock_guard<std::mutex> lk(outMtx_);
     // winmm : rendre au passage les tampons SysEx que le pilote a fini d'émettre —
     // un simple test de pointeur quand il n'y en a jamais eu.
-    if (sysex_) reapSysEx_(false);
+    if (sysex_) reapSysEx_(0);
 
     // AIGUILLAGE. Un message de VOIE ($80-$EF) porte son canal dans le quartet bas et
     // ne part que vers les destinations qui l'écoutent. Les messages SYSTÈME

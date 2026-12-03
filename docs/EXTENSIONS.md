@@ -310,7 +310,8 @@ Deux différences de Windows méritent d'être connues avant de câbler un studi
   *Port virtuel sous Windows* ci-dessous).
 - **Un port MIDI est exclusif.** Là où ALSA et CoreMIDI multiplexent, un DAW ouvert sur
   le clavier empêche NeoST de l'ouvrir : `MMSYSERR_ALLOCATED`, journalisé en clair
-  (`device busy - another application holds it`).
+  (`device busy - another application holds it`), une fois. NeoST le re-tente à 1 Hz sans
+  toucher aux appareils déjà ouverts.
 
 L'**identifiant unique**, lui, existe : `DRV_QUERYDEVICEINTERFACE`
 rend le chemin d'interface du périphérique
@@ -362,7 +363,9 @@ appareils y sont réunis. Un tel boîtier ne mélange pas des octets, il entrela
 instant, et entrelacés octet par octet ils donneraient `90 90 3C 40 40 40`, du charabia.
 D'où un décodeur par source (`MidiMessageParser`, partagé avec la sortie). Le statut
 n'est ré-émis dans le flux fusionné que s'il a **changé** : une source seule garde son
-running status, deux sources qui alternent le voient correctement réinséré.
+running status, deux sources qui alternent le voient correctement réinséré. Il est
+pourtant rappelé tous les seize messages et après 300 ms de silence : le programme ST
+lancé (ou remis à zéro) après coup, ou qui a perdu l'octet, retrouve le fil.
 
 **Canalisation — sans elle, pas d'enregistrement multipiste.** Deux claviers émettent
 tous deux sur le canal 1 par défaut : un séquenceur ne peut alors pas les séparer et
@@ -422,7 +425,9 @@ Quatre choix de conception, chacun payé par un piège réel :
   configuration. (C'est la leçon du `midi_out_port` retombé à 0 sans un mot.)
 - **Panique avant de couper.** Un synthé ne relâche JAMAIS une note tout seul : fermer
   la destination en plein accord la laisserait tenue indéfiniment dans l'appareil.
-  `closeDestination()` envoie donc CC 120/121/123 sur les 16 canaux **avant** de fermer.
+  `closeDest_()` envoie donc CC 120/121/123 sur les 16 canaux **avant** de fermer, et au
+  seul appareil fermé : reconnecter un appareil ne coupe pas les autres (`keepOpen`,
+  `src/audio/MidiEndpoint.hpp`).
 - **C'est l'ACIA qui tire, à 31 250 bauds.** CoreMIDI livre ses paquets sur son propre
   thread quand ça lui chante ; `MidiInHost` accumule, et l'ACIA vient prendre un octet
   toutes les 2 560 cycles (`Scheduler::MIDI_RX`, le pendant de `MIDI_TX` et le même
