@@ -522,6 +522,11 @@ vers `$C00000`, relit `$80` puis `$00`, et reprend le transfert en TT-RAM.
 (p. 25). [F] Une écriture du registre efface encore b et z ; le manuel ne dit
 pas si un bit resté posé bloque un nouveau DMA.
 
+Le headless monte jusqu’à six cibles de plus avec `--scsi N:image` (N de 1 à
+6), la configuration par les clés `scsi1` à `scsi6`, l’interface graphique
+dans « More SCSI targets ». L’ID 7 est celui du TT : il est refusé.
+[B] Manuel, § III.1 : sept périphériques « in addition to the TT itself ».
+
 ### Commandes et messages de la cible
 
 Sur le bus SCSI, la cible suit le brouillon SCSI-2 X3T9.2/375D rév. 10L

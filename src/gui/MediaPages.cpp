@@ -384,9 +384,9 @@ void drawHardDiskPage(ConfigUi& ui) {
     ImGui::Separator();
 
     auto diskRow = [&](const char* bus, const std::string& current, int parts,
-                       std::string& mount, bool& eject, char (&path)[512]) {
+                       std::string& mount, bool& eject, char (&path)[512], int target = 0) {
         ImGui::PushID(bus);
-        ImGui::TextDisabled(ICON_FA_HDD " %s — hard disk image (target 0)", bus);
+        ImGui::TextDisabled(ICON_FA_HDD " %s — hard disk image (target %d)", bus, target);
         if (current.empty()) ImGui::TextDisabled("(no disk image mounted)");
         else {
             if (IconButton(ICON_FA_EJECT, "Eject the hard disk image")) eject = true;
@@ -414,6 +414,17 @@ void drawHardDiskPage(ConfigUi& ui) {
         const int parts = scsi.partitionCount();
         diskParts += parts;
         diskRow("SCSI", scsi.mountedPath(), parts, ui.reqMountScsi, ui.reqEjectScsi, scsiPath);
+        // Cibles 1 à 6 : l'ID 7 est celui du TT (TtScsi::kInitiatorId).
+        if (ImGui::TreeNode("More SCSI targets (IDs 1-6; ID 7 is the TT)")) {
+            static char morePaths[TtScsi::kInitiatorId][512]{};
+            for (int id = 1; id < TtScsi::kInitiatorId; ++id) {
+                char label[16];
+                std::snprintf(label, sizeof label, "SCSI %d", id);
+                diskRow(label, scsi.mountedPath(id), parts, ui.reqMountScsiIds[size_t(id)],
+                        ui.reqEjectScsiIds[size_t(id)], morePaths[id], id);
+            }
+            ImGui::TreePop();
+        }
     }
 
     if (gemCands.empty() && acsiCands.empty())

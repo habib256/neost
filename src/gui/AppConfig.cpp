@@ -193,6 +193,8 @@ bool parseRtcConfig(const std::string& s, Rtc::DateTime& dt) {
 // Le '\r' reste retiré partout : aucun nom de fichier n'en finit par un, et
 // writeConfigKeys refuse d'écrire une valeur qui contient '\r' ou '\n'.
 static bool isPathKey(const std::string& line) {
+    if (line.size() > 6 && line.rfind("scsi", 0) == 0 && line[4] >= '1' && line[4] <= '6' && line[5] == '=')
+        return true;
     static const char* const keys[] = {
         "rom=", "disk=", "diskb=", "cart=", "gemdos=", "acsi=", "scsi=", "gm_soundfont=",
         "mt32_roms=", "usb1=", "usb2=", "sd2=", "kiosk_romdir=" };
@@ -216,6 +218,8 @@ void parseConfigLine(Config& c, std::string line) {
     else if (line.rfind("gemdos=", 0) == 0) c.gemdos = line.substr(7);
     else if (line.rfind("gemdos_ro=", 0) == 0) c.gemdosRo = (line.substr(10) == "1");
     else if (line.rfind("scsi=", 0) == 0) c.scsi = line.substr(5);
+    else if (line.size() >= 6 && line.rfind("scsi", 0) == 0 && line[4] >= '1' && line[4] <= '6' && line[5] == '=')
+        c.scsiIds[size_t(line[4] - '0')] = line.substr(6);
     else if (line.rfind("acsi=", 0) == 0) c.acsi = line.substr(5);
     else if (line.rfind("modem=", 0) == 0) c.modem = (line.substr(6) == "1");
     else if (line.rfind("midi_loopback=", 0) == 0) c.midiLoopback = (line.substr(14) == "1");
@@ -433,7 +437,11 @@ static std::string oneLine(const std::string& v) {
 void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
     f << "rom=" << oneLine(w.rom) << "\ndisk=" << oneLine(w.disk) << "\ndiskb=" << oneLine(w.diskb)
       << "\ncart=" << oneLine(w.cart)
-      << "\ngemdos=" << oneLine(w.gemdos) << "\ngemdos_ro=" << (w.gemdosRo ? 1 : 0) << "\nacsi=" << oneLine(w.acsi) << "\nscsi=" << oneLine(w.scsi)
+      << "\ngemdos=" << oneLine(w.gemdos) << "\ngemdos_ro=" << (w.gemdosRo ? 1 : 0) << "\nacsi=" << oneLine(w.acsi) << "\nscsi=" << oneLine(w.scsi);
+    // Cibles SCSI 1 à 6 : écrites seulement si montées (une clé absente vaut « vide »).
+    for (size_t id = 1; id < w.scsiIds.size(); ++id)
+        if (!w.scsiIds[id].empty()) f << "\nscsi" << id << "=" << oneLine(w.scsiIds[id]);
+    f
       << "\nmodem=" << (w.modem ? 1 : 0)
       << "\nmidi_loopback=" << (w.midiLoopback ? 1 : 0)
       << "\nmidi_net=" << oneLine(w.midiNet)

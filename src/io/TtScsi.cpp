@@ -22,7 +22,13 @@ unsigned commandLength(uint8_t opcode) {
 }
 
 bool TtScsi::mount(const std::string& path, int target) {
-    if (!disks_.replaceImage(target, path)) return false;
+    if (target < 0 || target >= kInitiatorId || !disks_.replaceImage(target, path)) return false;
+    reset();
+    return true;
+}
+
+bool TtScsi::unmount(int target) {
+    if (!disks_.unmountTarget(target)) return false;
     reset();
     return true;
 }
@@ -133,13 +139,13 @@ void TtScsi::transferByte(uint8_t value) {
         if (reject) changePhase(Phase::MessageIn);
         else if (!(icr_ & kIcrAtn)) changePhase(Phase::Command);
         break;
+    }
     case Phase::Command: {
         if (commandBytes_ == 0) opcode_ = value;
         ++commandBytes_;
         disks_.feedByte(value);
         if (commandBytes_ != commandLength(opcode_)) break;
         if (disks_.status() || !disks_.dataLen()) {
-    }
             changePhase(Phase::Status);
         } else {
             changePhase(disks_.isWrite() ? Phase::DataOut : Phase::DataIn);

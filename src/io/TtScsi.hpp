@@ -12,8 +12,13 @@ class StateArchive;
 class TtScsi {
 public:
     TtScsi() { disks_.setScsiBus(true); }
+    // [B] Atari TT030 Hardware Reference Manual, juin 1990, § III.1 (p. 13 du PDF) : sept
+    // périphériques au plus « in addition to the TT itself ». L'ID 7 est celui de
+    // l'initiateur (octet de sélection $8x du banc et des pilotes) : mount le refuse.
+    static constexpr int kInitiatorId = 7;
     bool mount(const std::string& path, int target = 0);
-    bool unmount();
+    bool unmount();                  // toutes les cibles
+    bool unmount(int target);
     const std::string& mountedPath(int target = 0) const { return disks_.mountedPath(target); }
     uint32_t imageFingerprint(int target = 0) const { return disks_.imageFingerprint(target); }
     int partitionCount() const { return disks_.partitionCount(); }

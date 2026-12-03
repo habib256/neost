@@ -157,6 +157,22 @@ def native_boot(base, td):
         raise SystemExit("TT SCSI boot sector was not executed by TOS")
     print("TT SCSI PASS: TOS executed the SCSI root sector", flush=True)
 
+    # Même secteur sur la cible 3 (clé scsi3 de neost.cfg), cible 0 sans pilote :
+    # TOS 3.06 parcourt les ID et amorce la cible 3. L'ID 7 du TT est refusé.
+    blank = td / "blank.raw"
+    blank.write_bytes(bytes(16 * 512))
+    cfg3 = td / "neost3.cfg"
+    cfg3.write_text(f"scsi={blank.name}\nscsi3={image.name}\n", encoding="utf-8")
+    marker.unlink()
+    subprocess.run([*base, "--from-cfg", cfg3, "--frames", "1200", "--key-hold", "5", "--scancode-at", "800", "39",
+                    "--dump-at", "1199", f"{MARKER:x}", "4", marker], check=True, timeout=120)
+    if marker.read_bytes() != b"TTSC":
+        raise SystemExit("TT SCSI boot sector on target 3 was not executed by TOS")
+    refused = subprocess.run([*base, "--scsi", f"7:{image}", "--frames", "1"], capture_output=True, text=True, timeout=30)
+    if refused.returncode == 0 or "7 is the TT initiator" not in refused.stderr:
+        raise SystemExit("TT SCSI target 7 should be refused")
+    print("TT SCSI PASS: TOS booted from target 3 (scsi3 key); target 7 refused", flush=True)
+
     restore = [*command, "--frames", "1", "--load-state", state]
     subprocess.run(restore, check=True, timeout=30)
     st = image.stat()

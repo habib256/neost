@@ -19,6 +19,7 @@
 // =============================================================================
 #pragma once
 
+#include <array>
 #include <cstdint>
 
 #include <ctime>
@@ -46,6 +47,7 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 std::string gemdos;   // HD GEMDOS : dossier hôte monté en C: (vide = off)
                 bool gemdosRo = false; // HD GEMDOS protégé en écriture (EWRPRO, hôte intact)
                 std::string scsi;     // image SCSI cible 0 du TT
+                std::array<std::string, 7> scsiIds; // scsi1= … scsi6= : cibles 1 à 6 ([0] inutilisé)
                 std::string acsi;     // image disque dur ACSI cible 0 (vide = off)
                 bool modem = false;   // modem Hayes sur l'USART (pont AT → TCP)
                 bool midiLoopback = false; // fiche de bouclage MIDI OUT→IN (diagnostics ; OFF = vrai ST)

@@ -27,6 +27,8 @@
   un message étendu (SDTR) est rejeté par MESSAGE REJECT ([B] brouillon SCSI-2 X3T9.2/375D
   rév. 10L). La page 4 compte des cylindres de 4 096 blocs, comme la page 3 ([D] Hatari
   `a03cd7c3`), sur ACSI aussi.
+- **Sept cibles SCSI.** `--scsi N:image`, clés `scsi1` à `scsi6`, « More SCSI targets » dans
+  l'interface ; l'ID 7 du TT est refusé. TOS 3.06 amorce un disque placé en cible 3.
 
 ## 2026-12-03 — Chasse aux bugs en cinq zones ; Moira `5011f37f` ; format d'état v73
 

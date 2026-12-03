@@ -17,6 +17,7 @@
 #include "BuildInfo.hpp"       // commit + horodatage de build (--version, hello)
 #include "core/Framing.hpp"   // stContentRegion (diagnostic NEOST_FRAMING_DIAG)
 #include <algorithm>
+#include <array>
 #include <cerrno>
 #include <chrono>
 #include <cstdio>
@@ -196,7 +197,8 @@ void usage() {
 #ifdef NEOST_WITH_NET
         "  --tt-lan LOCAL PEER  connect TT SDLC over UDP loopback ports LOCAL and PEER\n"
 #endif
-        "  --scsi IMG        TT SCSI raw disk image (target 0)\n"
+        "  --scsi [N:]IMG    TT SCSI raw disk image on target N (0-6, default 0;\n"
+        "                    ID 7 is the TT itself). Repeat for several targets\n"
         "  --acsi IMG        ACSI hard disk image (target 0): TOS reads the partition\n"
         "                    table and mounts C:/D:… (alias --hd; port of hdc.c)\n"
         "  --modem           Hayes modem on the MFP USART: AT commands bridge the\n"
@@ -1629,6 +1631,8 @@ int main(int argc, char** argv) {
     bool        netusbeeFlag   = false;          // --netusbee : NE2000 + ISP1160 port cartouche
     std::string usbSpecs[2];
     bool        slirpFlag      = false;          // --slirp : NAT user-mode (Internet réel)
+    std::array<std::string, 7> scsiMore;         // --scsi N:IMG, cibles 1 à 6 (scsiN= du cfg)
+    std::array<std::string, 7> configuredScsiMore;
     bool        slirpRestricted = false;
     bool        natAllowLoopback = false;
     std::string natForwards;         // publications explicites de ports hôte
@@ -1861,7 +1865,18 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--printer"))    printerPath = next(a);
         else if (!std::strcmp(a, "--console-log")) consoleLogPath = next(a);
         else if (!std::strcmp(a, "--auto"))       autoStart = next(a);
-        else if (!std::strcmp(a, "--scsi")) scsiImg = next(a);
+        else if (!std::strcmp(a, "--scsi")) {
+            // « N:chemin » choisit la cible ; un chemin Windows « C:\… » n'a pas de chiffre.
+            const std::string v = next(a);
+            if (v.size() > 2 && v[0] >= '0' && v[0] <= '9' && v[1] == ':') {
+                const int id = v[0] - '0';
+                if (id >= TtScsi::kInitiatorId) badArg(a, v.c_str(), "target 0-6 (7 is the TT initiator)");
+                else if (id == 0) scsiImg = v.substr(2);
+                else scsiMore[id] = v.substr(2);
+            } else {
+                scsiImg = v;
+            }
+        }
         else if (!std::strcmp(a, "--acsi") || !std::strcmp(a, "--hd")) acsiImg = next(a);
         else if (!std::strcmp(a, "--modem"))           modemFlag = true;
         else if (!std::strcmp(a, "--ethernec"))        ethernecFlag = true;
@@ -2234,6 +2249,8 @@ int main(int argc, char** argv) {
             if (!fc.mem.empty()) { ramBytes = parseRamBytes(fc.mem); ramSpecified = true; }
             if (fc.ttRamMiB >= 0) ttRamBytes = std::size_t(fc.ttRamMiB) << 20;
             ttRamFromCfg = true;
+            for (int id = 1; id < TtScsi::kInitiatorId; ++id)
+                if (!fc.scsiIds[id].empty()) { configuredScsiMore[id] = resolve(fc.scsiIds[id]); scsiMore[id].clear(); }
             falconNvram = fc.falconNvram;
             ttNvram = fc.ttNvram;
             if (!fc.cpu.empty())     cpuCore  = Cpu68k::parseCore(fc.cpu.c_str());
@@ -2706,16 +2723,23 @@ int main(int argc, char** argv) {
         return rc;
     };
     if (machine.machineType() == MachineType::Tt && scsiImg.empty()) scsiImg = configuredScsi;
-    if (!scsiImg.empty()) {
+    for (int id = 1; id < TtScsi::kInitiatorId; ++id)
+        if (machine.machineType() == MachineType::Tt && scsiMore[id].empty()) scsiMore[id] = configuredScsiMore[id];
+    scsiMore[0] = scsiImg;
+    bool scsiMounted = false;
+    for (int id = 0; id < TtScsi::kInitiatorId; ++id) {
+        if (scsiMore[id].empty()) continue;
         if (machine.bus.machine != MachineType::Tt) {
             std::fprintf(stderr, "[headless] --scsi requires --machine tt\n");
             outFail = true;
-        } else if (!machine.bus.ttScsi.mount(scsiImg)) {
-            std::fprintf(stderr, "[headless] --scsi: cannot mount %s on TT SCSI target 0\n", scsiImg.c_str());
+            break;
+        }
+        if (!machine.bus.ttScsi.mount(scsiMore[id], id)) {
+            std::fprintf(stderr, "[headless] --scsi: cannot mount %s on TT SCSI target %d\n",
+                         scsiMore[id].c_str(), id);
             outFail = true;
         } else {
-            std::fprintf(stderr, "[headless] TT SCSI: %d partition(s) detected\n",
-                         machine.bus.ttScsi.partitionCount());
+            scsiMounted = true;
         }
     }
     // Disque dur ACSI (--acsi/--hd) : le TOS détecte le périphérique, lit la table de
@@ -2740,6 +2764,9 @@ int main(int argc, char** argv) {
             std::fprintf(stderr, "[headless] --ultrasatan-id must be 0-6\n");
             return 2;
         }
+    if (scsiMounted)
+        std::fprintf(stderr, "[headless] TT SCSI: %d partition(s) detected\n",
+                     machine.bus.ttScsi.partitionCount());
         machine.enableUltraSatan(ultrasatanId);
         if (acsiMount(sd1Img, ultrasatanId, "--sd1"))
             std::fprintf(stderr, "[headless] UltraSatan slot 1: %s\n", sd1Img.c_str());
@@ -3344,6 +3371,12 @@ int main(int argc, char** argv) {
         if (buttonAtFrame >= 0) late("--button-at", buttonAtFrame);
         if (loopback && loopbackAtFrame >= frames)
             std::fprintf(stderr, "[headless] WARNING: --loopback would plug at frame %d, never "
+                      + [&] {                              // cibles SCSI 1 à 6 montées
+                            std::string more;
+                            for (int id = 1; machType == MachineType::Tt && id < TtScsi::kInitiatorId; ++id)
+                                if (!scsiMore[id].empty()) more += " scsi" + std::to_string(id) + "=" + scsiMore[id];
+                            return more;
+                        }()
                                  "reached (--frames %d)\n", loopbackAtFrame, frames);
     }
     int  framesRun = 0;           // trames RÉELLEMENT exécutées (un break peut écourter)

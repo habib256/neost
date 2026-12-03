@@ -123,6 +123,8 @@ struct Frame {
     std::string reqMountCart; bool reqEjectCart = false;
     std::string reqMountGemdos, reqMountAcsi, reqMountScsi;
     bool reqEjectGemdos = false, reqEjectAcsi = false, reqEjectScsi = false;
+    std::array<std::string, 7> reqMountScsiIds;   // cibles SCSI 1 à 6 du TT
+    std::array<bool, 7> reqEjectScsiIds{};
     // Chrome du bureau : posés par une barre, lus par la suivante.
     bool  color = false;
     float menuH = 0.0f, toolPadY = 0.0f, toolH = 0.0f;
@@ -1106,6 +1108,10 @@ static void consumeStorageRequests(App& A, Frame& F) {
     if (!cfgUi.reqMountAcsi.empty())   { reqMountAcsi   = cfgUi.reqMountAcsi;   cfgUi.reqMountAcsi.clear(); }
     if (!cfgUi.reqMountScsi.empty()) F.reqMountScsi.swap(cfgUi.reqMountScsi);
     if (cfgUi.reqEjectScsi) { F.reqEjectScsi = true; cfgUi.reqEjectScsi = false; }
+    for (size_t id = 1; id < F.reqMountScsiIds.size(); ++id) {
+        if (!cfgUi.reqMountScsiIds[id].empty()) F.reqMountScsiIds[id].swap(cfgUi.reqMountScsiIds[id]);
+        if (cfgUi.reqEjectScsiIds[id]) { F.reqEjectScsiIds[id] = true; cfgUi.reqEjectScsiIds[id] = false; }
+    }
     if (cfgUi.reqEjectCart)   { reqEjectCart   = true; cfgUi.reqEjectCart = false; }
     if (cfgUi.reqEjectGemdos) { reqEjectGemdos = true; cfgUi.reqEjectGemdos = false; }
     if (cfgUi.reqEjectAcsi)   { reqEjectAcsi   = true; cfgUi.reqEjectAcsi = false; }
@@ -2546,7 +2552,7 @@ static void consumeMediaRequests(App& A, Frame& F) {
         }
     }
     if (F.reqEjectScsi) {
-        if (machine.bus.ttScsi.unmount()) {
+        if (machine.bus.ttScsi.unmount(0)) {
             cfg.scsi.clear(); saveConfig(A, exeDir, cfg, &machine);
             reqHardReset = true;
         } else {
@@ -2554,6 +2560,26 @@ static void consumeMediaRequests(App& A, Frame& F) {
         }
     }
 }
+    for (int id = 1; id < TtScsi::kInitiatorId; ++id) {
+        auto& want = F.reqMountScsiIds[size_t(id)];
+        if (!want.empty() && machine.machineType() == MachineType::Tt) {
+            if (machine.bus.ttScsi.mount(A.resolvePath(want), id)) {
+                cfg.scsiIds[size_t(id)] = want;
+                saveConfig(A, exeDir, cfg, &machine);
+                reqHardReset = true;
+            } else {
+                A.stateMsg = "Unreadable SCSI image"; A.stateMsgFrames = 120;
+            }
+        }
+        if (F.reqEjectScsiIds[size_t(id)]) {
+            if (machine.bus.ttScsi.unmount(id)) {
+                cfg.scsiIds[size_t(id)].clear(); saveConfig(A, exeDir, cfg, &machine);
+                reqHardReset = true;
+            } else {
+                A.stateMsg = "Could not save SCSI image"; A.stateMsgFrames = 120;
+            }
+        }
+    }
 
 
 // Requêtes : moniteur, rebuild, resets (en fin de tour, hors rendu ImGui).
