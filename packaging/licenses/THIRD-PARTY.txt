@@ -29,6 +29,7 @@ Bundled components
 | TimGM6mb (`roms/gm/TimGM6mb.sf2`, data file, by Tim Brechbill) | General MIDI SoundFont for the built-in synth | GPLv2 — `GPL-2.0.txt` |
 | SDL2 2.30.9 (`lib/*/libSDL2.so`, **Android package only**) | window, GLES, audio, life cycle | zlib |
 | IPF decoder (`src/io/IpfImage.cpp`, in the binary) | reads SPS/CAPS floppy images | BSD-3-Clause — adapted from MAME, (c) Olivier Galibert |
+| DSP56001 core (`src/io/Dsp56001*.cpp`, in the binary) | Falcon030 DSP | **GPLv2 or later** — adapted from Hatari, (c) 2003-2008 ARAnyM developer team |
 | DejaVu Sans (`fonts/`)            | UI font                  | DejaVu / Bitstream Vera free licence |
 | Font Awesome Free (`fonts/`)      | UI icons                 | CC BY 4.0 + SIL OFL 1.1 |
 
@@ -132,7 +133,26 @@ Reference emulators
 -------------------
 Hatari (GPLv2+, https://framagit.org/hatari/hatari) and MAME are used as behavioural
 *references* — read as sources, and run as an oracle during development. Apart from the
-IPF decoder below, no part of either is redistributed in this package.
+IPF decoder and the DSP56001 core below, no part of either is redistributed in this
+package.
+
+DSP56001 core (Hatari / ARAnyM, GPLv2+)
+---------------------------------------
+`src/io/Dsp56001.cpp`, `src/io/Dsp56001Ops.cpp` and `src/io/Dsp56001Core.hpp` are a
+modified port of Hatari's `src/falcon/dsp_core.c`, `dsp_cpu.c`, `dsp_core.h` and
+`dsp_cpu.h` (revision a03cd7c3), whose notice is:
+
+    DSP M56001 emulation
+    (C) 2003-2008 ARAnyM developer team
+
+    This program is free software; you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation; either version 2 of the License, or
+    (at your option) any later version.
+
+NeoST changed it in 2026 (per-instance object, executed bootstrap ROM, corrections
+against the Motorola manual) and distributes the result under GPLv3, as the "or any
+later version" clause allows.
 
 IPF decoder (MAME, BSD-3-Clause)
 --------------------------------
