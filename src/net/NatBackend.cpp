@@ -98,6 +98,15 @@ bool NatBackend::available() {
     return false;
 #endif
 }
+bool NatBackend::validDomains(const std::string& text) {
+#ifdef NEOST_WITH_NET
+    std::vector<std::string> parsed;
+    return nat::parseAllowedDomains(text, parsed);
+#else
+    (void)text;
+    return true;
+#endif
+}
 bool NatBackend::open(bool restricted) {
     Options options;
     options.restricted = restricted;

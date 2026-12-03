@@ -271,11 +271,33 @@ int main() {
         neonet::sockClose(none);
         r.out.clear();
         expect(!r.modem.setAllowedDomains("bad..name"), "invalid allowlist rejected");
+        r.type(dialCmd(srv.port));
+        expect(!r.modem.dialing() && r.out.find("NO CARRIER") != std::string::npos,
+               "invalid allowlist: no dial at all");
+        r.out.clear();
         expect(r.modem.setAllowedDomains("bbs.example.org, 127.0.0.1"), "allowlist with an address");
         r.type(dialCmd(srv.port));
         expect(r.waitFor("CONNECT", 3000), "allowlist: a listed address connects");
         const neonet::SocketHandle peer = srv.accept(1000);
         expect(neonet::socketValid(peer), "allowlist: server accepted the listed dial");
+        neonet::sockClose(peer);
+    }
+
+    // 7) Liste INVALIDE (2026-12-03) : échec FERMÉ. Un modem neuf (liste vide = aucune
+    //    limite) à qui l'on donne une liste illisible ne compose plus rien ; un appel en
+    //    cours est raccroché.
+    {
+        Rig r;
+        expect(!r.modem.setAllowedDomains("bbs.example.org, bad..name"), "typo in the allowlist rejected");
+        r.type(dialCmd(srv.port));
+        expect(!r.modem.dialing() && !r.waitFor("CONNECT", 200), "fresh modem, invalid allowlist: no dial");
+        expect(r.modem.setAllowedDomains(""), "empty allowlist lifts the bar");
+        r.out.clear();
+        r.type(dialCmd(srv.port));
+        expect(r.waitFor("CONNECT", 3000), "valid allowlist: dials again");
+        const neonet::SocketHandle peer = srv.accept(1000);
+        expect(!r.modem.setAllowedDomains("bad..name") && !r.modem.connected(),
+               "invalid allowlist hangs up the call in progress");
         neonet::sockClose(peer);
     }
 

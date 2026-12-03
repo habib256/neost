@@ -54,7 +54,9 @@ public:
     void hangup(bool notify);
     // Liste blanche de domaines (net_allow_domains, syntaxe d'extern/nat/NatAllowlist.h) ;
     // vide = toute destination. Une numérotation hors liste répond NO CARRIER et le dit
-    // au journal, sans toucher au réseau. Liste invalide : false, l'ancienne reste.
+    // au journal, sans toucher au réseau. Liste invalide : false, l'appel en cours est
+    // raccroché et PLUS AUCUNE numérotation ne sort tant qu'une liste valide ne l'a pas
+    // remplacée (une faute de frappe ne doit pas valoir « aucune limite »).
     bool setAllowedDomains(const std::string& text);
 
     struct DialJob;             // numérotation en vol (partagée avec son fil hôte)
@@ -79,6 +81,7 @@ private:
     bool escArmed_ = false;          // trois '+' vus, en attente du silence final
     std::string cmd_;           // ligne AT en cours d'accumulation
     std::vector<std::string> allowed_;   // liste blanche de domaines (vide = OFF)
+    bool barred_ = false;                // liste invalide : toute numérotation refusée
 
     void out(uint8_t b);
     void sendStr(const std::string& s);       // → ST (ajoute CRLF)

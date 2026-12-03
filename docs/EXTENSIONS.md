@@ -107,7 +107,9 @@ Network. Elle vaut pour les deux backends sortants : le NAT et le modem Hayes.
 `L` liste des domaines ou des adresses IPv4, séparés par virgules, points-virgules ou
 blancs (64 au plus) ; `example.org` couvre `example.org` et `www.example.org`, pas
 `badexample.org` ; `*.example.org` s'écrit aussi. Une liste invalide fait échouer
-l'ouverture du NAT (et `neost-headless` sort en erreur), sans liste partielle.
+l'ouverture du NAT, laisse le modem coupé (tout appel en cours est raccroché) et fait
+sortir `neost-headless` en erreur, sans liste partielle. Le GUI ne l'écrit pas dans
+`neost.cfg` : la dernière liste valide y reste.
 
 - **NAT** : le DNS virtuel répond `REFUSED` (RCODE 5, [B] RFC 1035 § 4.1.1) à tout nom
   hors liste, en A comme en natif, sans interroger l'hôte. Le trafic TCP/UDP que l'invité

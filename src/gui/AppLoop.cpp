@@ -1351,11 +1351,9 @@ static void consumeUsbNatRequests(App& A, Frame& F) {
             cfg.natForwards = cfgUi.natForwards;
             cfg.netAllowDomains = cfgUi.netAllowDomains;
 #ifdef NEOST_WITH_NET
-            // Le modem suit la même liste, sans attendre de le rallumer.
-            if (A.hayesModem && !A.hayesModem->setAllowedDomains(cfg.netAllowDomains)) {
-                A.stateMsg = "Modem: invalid domain allowlist";
-                A.stateMsgFrames = 150;
-            }
+            // Le modem suit la même liste, sans attendre de le rallumer ; illisible,
+            // elle le coupe.
+            A.modemApply(cfg.modem);
 #endif
             cfgUi.reqNatOptions = false;
         }
@@ -1492,7 +1490,9 @@ static void consumeProfileRequests(App& A, Frame& F) {
         cfg.joymap   = joymapSerialize(A); cfg.port0 = A.port0Auto ? "auto" : "mouse";
         cfg.driveSound = driveSoundOn;
         std::string err;
-        if (saveProfile(cfgUi.profDir, cfgUi.reqSaveProfile, cfg, err)) {
+        Config snap = cfg;
+        snap.netAllowDomains = A.persistedDomains(cfg.netAllowDomains);   // cf. saveConfig
+        if (saveProfile(cfgUi.profDir, cfgUi.reqSaveProfile, snap, err)) {
             A.stateMsg = "\xef\x83\x87 Profile saved: " + cfgUi.reqSaveProfile;
         } else {
             A.stateMsg = "Profile NOT saved";

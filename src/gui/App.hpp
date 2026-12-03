@@ -185,6 +185,11 @@ struct App {
     // cart=, la cartouche système du HD occupant $FA0000). saveConfig écrit désormais
     // persistableConfig(cfg, envOverrides) : la surcharge ne quitte pas la séance.
     neost::appconfig::EnvOverrides envOverrides;
+    // Liste blanche de domaines à ÉCRIRE : la dernière qui se lisait, sinon celle du
+    // fichier au lancement (cf. saveConfig). Une liste illisible reste affichée, coupe
+    // NAT et modem, et ne se persiste pas.
+    std::string netDomainsSaved;
+    std::string persistedDomains(const std::string& list);
     // Mode HARNAIS (--run-frames, A9a 2026-08-27) : un run de test ne doit laisser
     // AUCUNE trace dans l'état utilisateur. Le gel est CENTRAL parce que saveConfig a
     // une demi-douzaine d'appelants — démarrage (rom=), résolution MIDI à la première
