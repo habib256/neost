@@ -8,8 +8,10 @@ horloge IKBD et champ v73 mis à part : 433 scénarios sur 434 ; l'écart (suite
 diagnostic Mega STE) vient de TxIP.
 
 - **Moira amont** `57a7035f` → `5011f37f` (PR #58) : un cycle RMC du 68030 est une écriture
-  pour le MMU. Sur Falcon (TOS 4.02 et 4.04), le bit M d'un descripteur de page ($7F8) est
-  désormais posé ; aucun autre octet de RAM ne change aux trames 60 et 390.
+  pour le MMU. Régression de cette PR corrigée ici et proposée à l'amont : les lectures
+  d'instruction de CAS, CAS2 et TAS étaient traduites comme des écritures ; sur Falcon, le bit M
+  de la page de ROM ($7F8) était posé à tort. RAM du Falcon identique à celle d'avant (TOS 4.02
+  et 4.04).
 - **Reprises d'état.** Une reprise refusée pendant une instruction garée (blit HOG) laisse la
   session intacte. La copie de secours se relit sans contrôle ; si elle ne peut pas être
   rendue, la machine est remise à zéro et le dit. `saveState` refuse, avec le motif, un état
@@ -49,8 +51,17 @@ diagnostic Mega STE) vient de TxIP.
   et bandeaux. macOS : une configuration neuve ne va plus dans `NeoST.app/Contents`.
 - **Harnais.** Options sans effet du headless refusées ; un binaire ou une ROM libre absents
   rendent 2 ; `check_frame_grid` exige une trame relevée par trame jouée.
-- Laissé tel quel, documenté : une réécriture en place de même taille passe la garde de date
-  d'un fichier GEMDOS ouvert (`GemdosHd::serialize`).
+- **GEMDOS hôte, état v73** : l'état porte l'empreinte du contenu de chaque fichier ouvert
+  (`io/GemdosContent`). Réécrit à taille égale, un fichier garde sa date, et l'état d'une autre
+  session s'y reprenait : il est refusé, le fichier nommé, la session intacte. La reprise dans la
+  même session (anticipation, états successifs) passe comme avant. Une lecture entière à la
+  première sauvegarde, puis environ 3 µs par fichier ouvert. Pas de date de changement sous Windows.
+- **Session perdue** (reprise refusée et copie de secours inapplicable) : la machine repart
+  comme neuve, dans sa configuration, médias et pile du TT gardés ; un simple hardReset gardait
+  l'horloge de l'état à moitié lu. L'interface, le retour arrière et le cœur libretro le disent.
+- **Vu sur du réel** : CoreMIDI à points virtuels (un synthé relancé en moins d'une seconde
+  restait muet), session graphique Retina (au démarrage, l'avis d'une liste blanche illisible
+  était effacé par celui du MT-32), page web sous Chromium.
 - Non vérifié : appareil MIDI réel, RetroArch, session graphique, Windows, Web, Android.
 
 ## 2026-12-03 — Cœur libretro : clavier virtuel, manettes, triches, options, shaders

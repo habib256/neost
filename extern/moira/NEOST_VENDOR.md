@@ -26,6 +26,15 @@ Fusion à trois voies par `git merge-file`, aucun conflit. `MMU.h`, `MMU030.h` e
 `MoiraExecMMU_cpp.h` restent identiques à l'amont. Aucun état interne nouveau :
 `rmwCycle` (PR #56) sert de paramètre à `MMU030::translate` et reste transitoire.
 
+**Régression de la PR #58, corrigée localement** (`Moira::translate`, `MoiraExecMMU_cpp.h`,
+proposée à l'amont). La marque RMC couvre toute l'instruction : les lectures
+d'instruction de CAS, CAS2 et TAS étaient traduites comme des écritures (erreur de bus sur une
+page de code protégée, bit M de la page de code, registre TT sans RWM ignoré). Sur Falcon,
+`TAS (A5)` en $E12BCC (TOS 4.04) posait le bit M du descripteur de la page de ROM ($7F8).
+[B] MC68030UM § 7.3.3 p. 7-43 : RMC couvre la séquence lecture-modification-écriture de
+l'opérande. La marque ne va au MMU que hors de l'espace programme ; la RAM du Falcon
+redevient celle d'avant la #58 (TOS 4.02 et 4.04, 400 trames).
+
 ### Mise à jour amont du 2026-11-30 (2) : `67e7a468` → `57a7035f`
 
 Épingle de cette mise à jour : master amont
