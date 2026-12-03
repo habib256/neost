@@ -103,6 +103,7 @@ bool testSccZeroCount(); // compteur BRG avant les diviseurs de sortie
 bool testSccRxParity(); // parité reçue visible en bouclage avec mots courts
 int testRtcBank(); // registres de banque indépendants du calendrier
 int testFalconNvram();
+int testDsp56001(); // DSP56001 du Falcon, cœur nu (tests/dsp56001_logic.cpp)
 int testRtcTimer(); // retenue du diviseur pendant arrêt TIMER EN
 int testRtcLongElapsed(); // rattrapage calendaire sans limite de durée
 int testRtcElapsedDifferential(); // comparaison avec les pas unitaires
@@ -5800,6 +5801,7 @@ int main() {
     if (testSccRxParity()) ++g_ok; else ++g_fail;
     if (const int failures = testRtcBank()) g_fail += failures; else ++g_ok;
     if (const int failures = testFalconNvram()) g_fail += failures; else ++g_ok;
+    if (const int failures = testDsp56001()) g_fail += failures; else ++g_ok;
     if (const int failures = testRtcTimer()) g_fail += failures; else ++g_ok;
     if (const int failures = testRtcLongElapsed()) g_fail += failures; else ++g_ok;
     if (const int failures = testRtcElapsedDifferential()) g_fail += failures; else ++g_ok;

@@ -137,6 +137,7 @@ add_library(neost_core STATIC
     src/io/TtRtc.cpp
     src/io/MidiAcia.cpp
     src/io/Fpu.cpp
+    src/io/Dsp56001.cpp src/io/Dsp56001Ops.cpp  # DSP du Falcon (cœur hors machine, lot B1)
     src/io/GemdosHd.cpp
     src/io/GemdosContent.cpp # contenu des fichiers ouverts par l'invité (garde des états)
     src/io/Acsi.cpp
@@ -491,6 +492,7 @@ add_executable(neost-selftest tests/selftest_logic.cpp tests/libretro_frontier_l
     tests/fdc_mount_guard_logic.cpp
     tests/scc_rx_parity_logic.cpp tests/rtc_bank_logic.cpp
     tests/falcon_nvram_logic.cpp
+    tests/dsp56001_logic.cpp
     tests/rtc_timer_logic.cpp tests/scc_ext_status_logic.cpp
     tests/rtc_long_elapsed_logic.cpp tests/rtc_elapsed_differential_logic.cpp tests/rtc_long_phase_logic.cpp
     tests/midi_tx_control_logic.cpp

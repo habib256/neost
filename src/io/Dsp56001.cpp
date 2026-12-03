@@ -1,0 +1,1764 @@
+// =============================================================================
+//  Dsp56001.cpp — DSP56001 : état, reset, mémoires, ROM internes, pile,
+//  interruptions, port hôte et SSI côté DSP, sérialisation.
+//
+//  Portage modifié de Hatari src/falcon/dsp_core.c et dsp_cpu.c @ a03cd7c3 :
+//      DSP M56001 emulation — Host/Emulator <-> DSP glue, Instructions interpreter
+//      (C) 2003-2008 ARAnyM developer team
+//      This program is free software; you can redistribute it and/or modify it
+//      under the terms of the GNU General Public License as published by the Free
+//      Software Foundation; either version 2 of the License, or (at your option)
+//      any later version.
+//  Modifié pour NeoST (2026) : objet par instance, ROM de bootstrap du DSP56001
+//  réellement exécutée (au lieu du chargement simulé de dsp_core.c:1084-1137),
+//  états WAIT et STOP, et écarts au manuel corrigés. Chaque écart à Hatari porte
+//  son grade et sa source ; la liste est reprise dans docs (lot B1) et dans le
+//  banc tools/dsp_lockstep.cpp, qui les neutralise un par un.
+//
+//  Références :
+//    UM  = DSP56000/DSP56001 Digital Signal Processor User's Manual, Motorola 1990
+//          (extern/datasheets/DSP56000_DSP56001_UM_1990.pdf, sha256 036102ba…).
+//    DS  = DSP56001 Technical Data (DSP56001/D), Motorola 1991
+//          (extern/datasheets/DSP56001_Data_Sheet_1991.pdf, sha256 34d3bb2e…).
+//    SG  = Atari Falcon030 Service Guide C303062-001, 1er oct. 1992.
+// =============================================================================
+#include "io/Dsp56001Core.hpp"
+#include "core/StateArchive.hpp"
+#include "util/Log.hpp"
+#include <cstdarg>
+#include <cstdio>
+#include <cstring>
+
+using namespace dsp56k;
+
+namespace dsp56k {
+
+// [B] DS annexe C, fig. C-1 « Mu-Law/A-Law Expansion Table Contents » (X:$0100-$01FF)
+// et UM § 3.3.2 (p. 3-8). Valeurs calculées par la formule de décodage G.711
+// (μ-law : ((m<<3)+0x84)<<e) − 0x84 ; A-law : (m<<4)+8, ou ((m<<4)+0x108)<<(e−1)),
+// décalées de 8 bits ; vérifiées contre la couche texte du DS (383 entrées sur 394
+// identiques, 11 dont seule l'étiquette est mal reconnue) et identiques, mot à mot,
+// à Hatari dsp_core.c:44-304 @ a03cd7c3.
+const uint32_t kXRom[256] = {
+    0x7D7C00, 0x797C00, 0x757C00, 0x717C00, 0x6D7C00, 0x697C00, 0x657C00, 0x617C00,  // $00
+    0x5D7C00, 0x597C00, 0x557C00, 0x517C00, 0x4D7C00, 0x497C00, 0x457C00, 0x417C00,  // $08
+    0x3E7C00, 0x3C7C00, 0x3A7C00, 0x387C00, 0x367C00, 0x347C00, 0x327C00, 0x307C00,  // $10
+    0x2E7C00, 0x2C7C00, 0x2A7C00, 0x287C00, 0x267C00, 0x247C00, 0x227C00, 0x207C00,  // $18
+    0x1EFC00, 0x1DFC00, 0x1CFC00, 0x1BFC00, 0x1AFC00, 0x19FC00, 0x18FC00, 0x17FC00,  // $20
+    0x16FC00, 0x15FC00, 0x14FC00, 0x13FC00, 0x12FC00, 0x11FC00, 0x10FC00, 0x0FFC00,  // $28
+    0x0F3C00, 0x0EBC00, 0x0E3C00, 0x0DBC00, 0x0D3C00, 0x0CBC00, 0x0C3C00, 0x0BBC00,  // $30
+    0x0B3C00, 0x0ABC00, 0x0A3C00, 0x09BC00, 0x093C00, 0x08BC00, 0x083C00, 0x07BC00,  // $38
+    0x075C00, 0x071C00, 0x06DC00, 0x069C00, 0x065C00, 0x061C00, 0x05DC00, 0x059C00,  // $40
+    0x055C00, 0x051C00, 0x04DC00, 0x049C00, 0x045C00, 0x041C00, 0x03DC00, 0x039C00,  // $48
+    0x036C00, 0x034C00, 0x032C00, 0x030C00, 0x02EC00, 0x02CC00, 0x02AC00, 0x028C00,  // $50
+    0x026C00, 0x024C00, 0x022C00, 0x020C00, 0x01EC00, 0x01CC00, 0x01AC00, 0x018C00,  // $58
+    0x017400, 0x016400, 0x015400, 0x014400, 0x013400, 0x012400, 0x011400, 0x010400,  // $60
+    0x00F400, 0x00E400, 0x00D400, 0x00C400, 0x00B400, 0x00A400, 0x009400, 0x008400,  // $68
+    0x007800, 0x007000, 0x006800, 0x006000, 0x005800, 0x005000, 0x004800, 0x004000,  // $70
+    0x003800, 0x003000, 0x002800, 0x002000, 0x001800, 0x001000, 0x000800, 0x000000,  // $78
+    0x158000, 0x148000, 0x178000, 0x168000, 0x118000, 0x108000, 0x138000, 0x128000,  // $80
+    0x1D8000, 0x1C8000, 0x1F8000, 0x1E8000, 0x198000, 0x188000, 0x1B8000, 0x1A8000,  // $88
+    0x0AC000, 0x0A4000, 0x0BC000, 0x0B4000, 0x08C000, 0x084000, 0x09C000, 0x094000,  // $90
+    0x0EC000, 0x0E4000, 0x0FC000, 0x0F4000, 0x0CC000, 0x0C4000, 0x0DC000, 0x0D4000,  // $98
+    0x560000, 0x520000, 0x5E0000, 0x5A0000, 0x460000, 0x420000, 0x4E0000, 0x4A0000,  // $A0
+    0x760000, 0x720000, 0x7E0000, 0x7A0000, 0x660000, 0x620000, 0x6E0000, 0x6A0000,  // $A8
+    0x2B0000, 0x290000, 0x2F0000, 0x2D0000, 0x230000, 0x210000, 0x270000, 0x250000,  // $B0
+    0x3B0000, 0x390000, 0x3F0000, 0x3D0000, 0x330000, 0x310000, 0x370000, 0x350000,  // $B8
+    0x015800, 0x014800, 0x017800, 0x016800, 0x011800, 0x010800, 0x013800, 0x012800,  // $C0
+    0x01D800, 0x01C800, 0x01F800, 0x01E800, 0x019800, 0x018800, 0x01B800, 0x01A800,  // $C8
+    0x005800, 0x004800, 0x007800, 0x006800, 0x001800, 0x000800, 0x003800, 0x002800,  // $D0
+    0x00D800, 0x00C800, 0x00F800, 0x00E800, 0x009800, 0x008800, 0x00B800, 0x00A800,  // $D8
+    0x056000, 0x052000, 0x05E000, 0x05A000, 0x046000, 0x042000, 0x04E000, 0x04A000,  // $E0
+    0x076000, 0x072000, 0x07E000, 0x07A000, 0x066000, 0x062000, 0x06E000, 0x06A000,  // $E8
+    0x02B000, 0x029000, 0x02F000, 0x02D000, 0x023000, 0x021000, 0x027000, 0x025000,  // $F0
+    0x03B000, 0x039000, 0x03F000, 0x03D000, 0x033000, 0x031000, 0x037000, 0x035000,  // $F8
+};
+
+// [B] DS annexe D, fig. D-1 « Sine Wave Table Contents » (Y:$0100-$01FF) et UM § 3.3.2
+// (p. 3-8) : sinus d'un tour en 256 points, round(sin(2πn/256) × 2^23), écrêté à
+// $7FFFFF pour n = 64. Même vérification : couche texte du DS et Hatari
+// dsp_core.c:307-564 @ a03cd7c3, identiques.
+const uint32_t kYRom[256] = {
+    0x000000, 0x03242B, 0x0647D9, 0x096A90, 0x0C8BD3, 0x0FAB27, 0x12C810, 0x15E214,  // $00
+    0x18F8B8, 0x1C0B82, 0x1F19F9, 0x2223A5, 0x25280C, 0x2826B9, 0x2B1F35, 0x2E110A,  // $08
+    0x30FBC5, 0x33DEF3, 0x36BA20, 0x398CDD, 0x3C56BA, 0x3F174A, 0x41CE1E, 0x447ACD,  // $10
+    0x471CED, 0x49B415, 0x4C3FE0, 0x4EBFE9, 0x5133CD, 0x539B2B, 0x55F5A5, 0x5842DD,  // $18
+    0x5A827A, 0x5CB421, 0x5ED77D, 0x60EC38, 0x62F202, 0x64E889, 0x66CF81, 0x68A69F,  // $20
+    0x6A6D99, 0x6C2429, 0x6DCA0D, 0x6F5F03, 0x70E2CC, 0x72552D, 0x73B5EC, 0x7504D3,  // $28
+    0x7641AF, 0x776C4F, 0x788484, 0x798A24, 0x7A7D05, 0x7B5D04, 0x7C29FC, 0x7CE3CF,  // $30
+    0x7D8A5F, 0x7E1D94, 0x7E9D56, 0x7F0992, 0x7F6237, 0x7FA737, 0x7FD888, 0x7FF622,  // $38
+    0x7FFFFF, 0x7FF622, 0x7FD888, 0x7FA737, 0x7F6237, 0x7F0992, 0x7E9D56, 0x7E1D94,  // $40
+    0x7D8A5F, 0x7CE3CF, 0x7C29FC, 0x7B5D04, 0x7A7D05, 0x798A24, 0x788484, 0x776C4F,  // $48
+    0x7641AF, 0x7504D3, 0x73B5EC, 0x72552D, 0x70E2CC, 0x6F5F03, 0x6DCA0D, 0x6C2429,  // $50
+    0x6A6D99, 0x68A69F, 0x66CF81, 0x64E889, 0x62F202, 0x60EC38, 0x5ED77D, 0x5CB421,  // $58
+    0x5A827A, 0x5842DD, 0x55F5A5, 0x539B2B, 0x5133CD, 0x4EBFE9, 0x4C3FE0, 0x49B415,  // $60
+    0x471CED, 0x447ACD, 0x41CE1E, 0x3F174A, 0x3C56BA, 0x398CDD, 0x36BA20, 0x33DEF3,  // $68
+    0x30FBC5, 0x2E110A, 0x2B1F35, 0x2826B9, 0x25280C, 0x2223A5, 0x1F19F9, 0x1C0B82,  // $70
+    0x18F8B8, 0x15E214, 0x12C810, 0x0FAB27, 0x0C8BD3, 0x096A90, 0x0647D9, 0x03242B,  // $78
+    0x000000, 0xFCDBD5, 0xF9B827, 0xF69570, 0xF3742D, 0xF054D9, 0xED37F0, 0xEA1DEC,  // $80
+    0xE70748, 0xE3F47E, 0xE0E607, 0xDDDC5B, 0xDAD7F4, 0xD7D947, 0xD4E0CB, 0xD1EEF6,  // $88
+    0xCF043B, 0xCC210D, 0xC945E0, 0xC67323, 0xC3A946, 0xC0E8B6, 0xBE31E2, 0xBB8533,  // $90
+    0xB8E313, 0xB64BEB, 0xB3C020, 0xB14017, 0xAECC33, 0xAC64D5, 0xAA0A5B, 0xA7BD23,  // $98
+    0xA57D86, 0xA34BDF, 0xA12883, 0x9F13C8, 0x9D0DFE, 0x9B1777, 0x99307F, 0x975961,  // $A0
+    0x959267, 0x93DBD7, 0x9235F3, 0x90A0FD, 0x8F1D34, 0x8DAAD3, 0x8C4A14, 0x8AFB2D,  // $A8
+    0x89BE51, 0x8893B1, 0x877B7C, 0x8675DC, 0x8582FB, 0x84A2FC, 0x83D604, 0x831C31,  // $B0
+    0x8275A1, 0x81E26C, 0x8162AA, 0x80F66E, 0x809DC9, 0x8058C9, 0x802778, 0x8009DE,  // $B8
+    0x800000, 0x8009DE, 0x802778, 0x8058C9, 0x809DC9, 0x80F66E, 0x8162AA, 0x81E26C,  // $C0
+    0x8275A1, 0x831C31, 0x83D604, 0x84A2FC, 0x8582FB, 0x8675DC, 0x877B7C, 0x8893B1,  // $C8
+    0x89BE51, 0x8AFB2D, 0x8C4A14, 0x8DAAD3, 0x8F1D34, 0x90A0FD, 0x9235F3, 0x93DBD7,  // $D0
+    0x959267, 0x975961, 0x99307F, 0x9B1777, 0x9D0DFE, 0x9F13C8, 0xA12883, 0xA34BDF,  // $D8
+    0xA57D86, 0xA7BD23, 0xAA0A5B, 0xAC64D5, 0xAECC33, 0xB14017, 0xB3C020, 0xB64BEB,  // $E0
+    0xB8E313, 0xBB8533, 0xBE31E2, 0xC0E8B6, 0xC3A946, 0xC67323, 0xC945E0, 0xCC210D,  // $E8
+    0xCF043B, 0xD1EEF6, 0xD4E0CB, 0xD7D947, 0xDAD7F4, 0xDDDC5B, 0xE0E607, 0xE3F47E,  // $F0
+    0xE70748, 0xEA1DEC, 0xED37F0, 0xF054D9, 0xF3742D, 0xF69570, 0xF9B827, 0xFCDBD5,  // $F8
+};
+
+// [B] DS annexe A, fig. A-2 « Assembler Listing for Bootstrap Program », bootcode.asm
+// (© 1986 Motorola), p. 66-68 du PDF : les 31 mots P:$0000-$001E, relus sur l'image
+// des pages (la couche texte donne « 000018 » pour $00001B et « 000099 » pour
+// $0000B9). [F] P:$001F n'est pas listé : NOP supposé ; le programme ne l'atteint
+// jamais.
+const uint32_t kBootRom[32] = {
+    0x62F400, 0x00FFE9,     // $00 START   MOVE #$FFE9,R2   adresse de HSR
+    0x61F400, 0x00C000,     // $02         MOVE #$C000,R1   EPROM externe
+    0x300000,               // $04         MOVE #0,R0
+    0x07E18C,               // $05         MOVE P:(R1),A1   lit P:$C000
+    0x200037,               // $06         ROL A            bit 23 → C
+    0x0E0009,               // $07         JCC <INLOOP      C=0 : port hôte
+    0x0040F9,               // $08         ORI #$40,CCR     L=1 : EPROM
+    0x060082, 0x00001B,     // $09 INLOOP  DO #512,_LOOP1
+    0x0E6012,               // $0B         JLC <_HOSTLD
+    0x060380, 0x000010,     // $0C         DO #3,_LOOP2
+    0x07D98A,               // $0E         MOVE P:(R1)+,A2
+    0x0608A0,               // $0F         REP #8
+    0x200022,               // $10         ASR A
+    0x0C001B,               // $11         JMP <_STORE
+    0x0AA020,               // $12 _HOSTLD BSET #0,X:$FFE0  PBC : port B = HI
+    0x0AA983, 0x000017,     // $13 _LBLA   JCLR #3,X:$FFE9,_LBLB  HF0 ?
+    0x00008C,               // $15         ENDDO
+    0x0C001C,               // $16         JMP <_BOOTEND
+    0x0A6280, 0x000013,     // $17 _LBLB   JCLR #0,X:(R2),_LBLA   HRDF ?
+    0x54F000, 0x00FFEB,     // $19         MOVE X:$FFEB,A1  HRX
+    0x07588C,               // $1B _STORE  MOVE A1,P:(R0)+
+    0x0502BA,               // $1C _BOOTEND MOVEC #2,OMR
+    0x0000B9,               // $1D         ANDI #$0,CCR
+    0x0C0000,               // $1E         JMP <$0
+    0x000000,               // $1F         [F] non listé
+};
+
+}  // namespace dsp56k
+
+namespace {
+
+const char dsp_inter_priority_list[32] = {
+	DSP_INTER_ILLEGAL, DSP_INTER_TRACE, DSP_INTER_SWI, DSP_INTER_IRQA,					/* 0 */
+	DSP_INTER_IRQB, DSP_INTER_HOST_COMMAND, DSP_INTER_SSI_TRX_DATA_E, DSP_INTER_SSI_RCV_DATA,		/* 4 */
+	DSP_INTER_SCI_RCV_DATA_E, DSP_INTER_SSI_TRX_DATA, DSP_INTER_SCI_TRX_DATA, DSP_INTER_SCI_RCV_DATA,	/* 8 */
+	DSP_INTER_SCI_IDLE_LINE, DSP_INTER_SCI_TIMER, DSP_PRIORITY_LIST_EXIT, DSP_INTER_STACK_ERROR,		/* 12 */
+	DSP_INTER_HOST_TRX_DATA, DSP_INTER_SSI_RCV_DATA_E, DSP_INTER_HOST_RCV_DATA, 0,				/* 16 */
+	0, 0, 0, 0,												/* 20 */
+	0, 0, 0, 0,												/* 24 */
+	0, 0, 0, DSP_INTER_NMI,											/* 28 */
+};
+
+const int registers_mask[64] = {
+	0, 0, 0, 0,
+	24, 24, 24, 24,
+	24, 24, 8, 8,
+	24, 24, 24, 24,
+
+	16, 16, 16, 16,
+	16, 16, 16, 16,
+	16, 16, 16, 16,
+	16, 16, 16, 16,
+
+	16, 16, 16, 16,
+	16, 16, 16, 16,
+	0, 0, 0, 0,
+	0, 0, 0, 0,
+
+	0, 0, 0, 0,
+	0, 0, 0, 0,
+	0, 16, 8, 6,
+	16, 16, 16, 16
+};
+
+// Mode d'exploitation relu sur MODB:MODA à la sortie de reset.
+// [B] SG § 2.3.11.1 (broches 121-122) : MODA/IRQA « tied high », MODB/IRQB « tied to
+// reset ». [B] DS, caractéristiques AC du reset, lignes 14-15 : « Mode Select Setup
+// Time » 100 ns min. avant la remontée de RESET, « Mode Select Hold Time » 0 ns. MODB
+// suit donc RESET et vaut 0 pendant toute la fenêtre d'échantillonnage : MB:MA = 01,
+// mode 1 « Special Bootstrap » (UM tableau 3-2, p. 3-9).
+// [D] Hatari dsp_core.c:603 @ a03cd7c3 pose OMR = $02 (mode 2) et simule le
+// chargement ; le grade B l'emporte.
+constexpr uint32_t kFalconResetMode = 1;
+
+}  // namespace
+
+// =============================================================================
+//  Reset
+// =============================================================================
+
+// [F] Contenu des RAM à la mise sous tension : indéterminé sur le silicium (SRAM).
+// Tout est mis à zéro pour le déterminisme. Conséquence visible : P:$C000 (= RAM
+// externe $4000 sur le Falcon) a son bit 23 à 0, d'où un bootstrap par le port hôte.
+// Tranché par : la feuille DSP du schéma Falcon rév. A (tirage de D23, décodage de
+// P:$8000-$FFFF), ou une lecture de P:$C000 sur un Falcon froid.
+void Dsp56001::Core::powerOnClear() {
+    S = State{};
+    S.run = uint8_t(Run::Reset);
+}
+
+// Entrée dans l'état reset (broche RESET active).
+// [B] UM § 8.3 « Reset Processing State », p. 8-27 : 1) périphériques remis à zéro,
+// 2) Mn = $FFFF, 3) IPR = 0, 4) BCR = $FFFF, 5) SP = 0, 6) S, T, LF et CCR effacés,
+// masque I1:I0 mis à 1, 7) DE, SD et le bit de strobe de l'OMR effacés. Les autres
+// registres (Rn, Nn, X, Y, A, B, LA, LC, contenu de la pile) ne sont pas cités : ils
+// gardent leur valeur.
+// [D] Hatari dsp_core_reset() (dsp_core.c:586-665 @ a03cd7c3) efface TOUS les
+// registres et laisse SR = 0, donc les interruptions démasquées au niveau 0 : le
+// grade B l'emporte (un programme qui n'abaisse pas le masque ne doit pas être
+// interrompu).
+void Dsp56001::Core::hardwareReset() {
+    int i;
+
+	/* Registers */
+	for (i=0;i<8;i++) {
+		S.registers[DSP_REG_M0+i]=0x00ffff;
+	}
+	S.registers[DSP_REG_SP] = 0;
+	dsp_compute_ssh_ssl();
+	S.registers[DSP_REG_SR] = (1<<DSP_SR_I0)|(1<<DSP_SR_I1);
+	S.registers[DSP_REG_OMR] = 0;
+	S.loop_rep = 0;
+	S.pc_on_rep = 0;
+
+	/* Interruptions */
+	S.interrupt_state = DSP_INTERRUPT_NONE;
+	S.interrupt_instr_fetch = -1;
+	S.interrupt_save_pc = -1;
+	S.interrupt_pipeline_count = 0;
+	S.interrupt_IplToRaise = 0;
+	memset(S.interrupt_mask_level, 0, sizeof(S.interrupt_mask_level));
+	S.interrupt_status = 0;
+	S.interrupt_mask = (DSP_INTER_IRQA_MASK|DSP_INTER_IRQB_MASK);
+	S.interrupt_enable = 0;
+	S.interrupt_edgetriggered_mask = DSP_INTER_EDGE_MASK;
+
+	/* Périphériques : registres de contrôle effacés ([B] UM tableaux 8-7 à 8-11,
+	   p. 8-32 à 8-35, colonne « HW Reset »). Les registres de données (HRX, HTX,
+	   RX, TX, RX/TX du port hôte côté 68030, PBD, PCD) ne changent pas. */
+	const uint32_t pbd = S.periph[DSP_SPACE_X][DSP_PBD];
+	const uint32_t pcd = S.periph[DSP_SPACE_X][DSP_PCD];
+	memset(S.periph, 0, sizeof(S.periph));
+	S.periph[DSP_SPACE_X][DSP_PBD] = pbd;
+	S.periph[DSP_SPACE_X][DSP_PCD] = pcd;
+
+	/* host port init, dsp side */
+	S.periph[DSP_SPACE_X][DSP_HOST_HSR]=(1<<DSP_HOST_HSR_HTDE);
+	dsp_set_interrupt(DSP_INTER_HOST_TRX_DATA, 1);
+
+	/* host port init, cpu side */
+	S.hostport[CPU_HOST_ICR] = 0x0;
+	S.hostport[CPU_HOST_CVR] = 0x12;
+	S.hostport[CPU_HOST_ISR] = (1<<CPU_HOST_ISR_TRDY)|(1<<CPU_HOST_ISR_TXDE);
+	S.hostport[CPU_HOST_IVR] = 0x0f;
+	S.hostport[CPU_HOST_RX0] = 0x0;
+
+	/* host port init, hreq */
+	dsp_host_interrupt(0);
+
+	/* SSI registers */
+	S.periph[DSP_SPACE_X][DSP_SSI_SR]=1<<DSP_SSI_SR_TDE;
+	S.ssi.waitFrameTX = 1;
+	S.ssi.waitFrameRX = 1;
+	S.ssi.dspPlay_handshakeMode_frame = 0;
+	dsp_core_ssi_configure(DSP_SSI_CRA, 0);
+	dsp_core_ssi_configure(DSP_SSI_CRB, 0);
+
+	/* SCI : SSR = $000003 (TRNE et TDRE), [B] UM tableau 8-10, p. 8-34. */
+	S.periph[DSP_SPACE_X][DSP_SCI_SSR] = 3;
+
+	/* Other hardware registers */
+	S.periph[DSP_SPACE_X][DSP_IPR]=0;
+	S.periph[DSP_SPACE_X][DSP_BCR]=0xffff;
+
+	/* AGU pipeline reset */
+	for (i=0; i<2; i++) {
+		S.agu_pipeline_reg[i] = 0;
+		S.agu_pipeline_val[i] = 0;
+	}
+
+	S.bootMapped = 0;
+	S.bootMapTarget = 0;
+	S.bootMapDelay = 0;
+	S.run = uint8_t(Run::Reset);
+}
+
+// Sortie de l'état reset : [B] UM § 8.3 p. 8-27, points 9 et 10 — MB:MA chargés depuis
+// les broches, exécution à $0000 (à $E000 en mode 2 seulement). En mode 1, [B] UM
+// § 3.3.5.2 p. 3-11 : la ROM de bootstrap est projetée sur P:$0000.
+void Dsp56001::Core::leaveReset() {
+    S.registers[DSP_REG_OMR] = (S.registers[DSP_REG_OMR] & ~3u) | kFalconResetMode;
+    S.bootMapped = (kFalconResetMode == 1);
+    S.bootMapTarget = S.bootMapped;
+    S.bootMapDelay = 0;
+    S.pc = (kFalconResetMode == 2) ? 0xe000 : 0x0000;
+    S.run = uint8_t(Run::Normal);
+}
+
+// =============================================================================
+//  Exécution
+// =============================================================================
+
+// Un pas : une instruction en état normal, le réveil d'un WAIT, sinon rien.
+// Rend les cycles consommés (0 = rien à exécuter).
+unsigned Dsp56001::Core::stepOne() {
+    switch (Run(S.run)) {
+    case Run::Normal:
+        dsp56k_execute_instruction();
+        return S.instr_cycle;
+    case Run::Wait:
+        // [B] UM § 8.4 p. 8-36/8-37, fig. 8-15 : une interruption démasquée fait
+        // sortir de WAIT ; ses deux mots de vecteur passent dans le pipeline, puis
+        // l'instruction qui suit WAIT. On arme l'interruption et on joue tout de suite
+        // les deux étapes de préchargement du modèle de Hatari.
+        if (!interruptPending()) return 0;
+        S.run = uint8_t(Run::Normal);
+        if (S.interrupt_state != DSP_INTERRUPT_DISABLED) {
+            dsp_postexecute_interrupts();               // arme (compte 5)
+        }
+        while (S.interrupt_state == DSP_INTERRUPT_DISABLED && S.interrupt_pipeline_count > 3) {
+            dsp_postexecute_interrupts();               // 5 → 4, puis saut au vecteur
+        }
+        // [F] Durée de la sortie de WAIT : la fig. 8-15 la dit variable ; deux cycles.
+        return 2;
+    case Run::Stop:
+    case Run::Reset:
+        return 0;
+    }
+    return 0;
+}
+
+// Une interruption serait-elle acceptée maintenant ? Même sélection que
+// dsp_postexecute_interrupts(), sans effet de bord.
+bool Dsp56001::Core::interruptPending() const {
+    if (S.interrupt_state == DSP_INTERRUPT_DISABLED) return true;
+    if (S.interrupt_status & DSP_INTER_NMI_MASK) return true;
+    const uint32_t inter = S.interrupt_status & S.interrupt_enable & S.interrupt_mask;
+    if (!inter) return false;
+    const int ipl_sr = (S.registers[DSP_REG_SR]>>DSP_SR_I0) & BITMASK(2);
+    for (int i = 2; i >= ipl_sr; i--) {
+        if (inter & S.interrupt_mask_level[i]) return true;
+    }
+    return false;
+}
+
+void Dsp56001::Core::dsp56k_execute_instruction()
+{
+	uint32_t value;
+
+	/* NeoST : remappage différé de la ROM de bootstrap après une écriture de
+	   l'OMR (voir omrChanged). */
+	if (S.bootMapDelay && --S.bootMapDelay == 0) {
+		S.bootMapped = S.bootMapTarget;
+	}
+
+	/* Initialise the number of access to the external memory for this instruction */
+	/* for cycles counting */
+	S.access_to_ext_memory = 0;
+
+	/* Init the indirect AGU move instruction flag */
+	S.agu_move_indirect_instr = 0;
+
+	/* Trace Interrupt at end of instruction? */
+	if (S.registers[DSP_REG_SR] & (1<<DSP_SR_T)) {
+		dsp_set_interrupt(DSP_INTER_TRACE, 1);
+	}
+
+	/* Decode and execute current instruction */
+	S.cur_inst = read_memory_p(S.pc);
+
+	/* Initialize instruction size and cycle counter */
+	S.cur_inst_len = 1;
+	S.instr_cycle = 2;
+
+	if (S.cur_inst < 0x100000) {
+		value = (S.cur_inst >> 11) & (BITMASK(6) << 3);
+		value += (S.cur_inst >> 5) & BITMASK(3);
+		(this->*opcodes8h[value])();
+	} else {
+		/* Do parallel move read */
+		(this->*opcodes_parmove[(S.cur_inst>>20) & BITMASK(4)])();
+	}
+
+	/* Add the waitstate due to external memory access */
+	/* (2 extra cycles per extra access to the external memory after the first one */
+	if (S.access_to_ext_memory != 0) {
+		value  = (S.access_to_ext_memory >> DSP_SPACE_X) & 1;
+		value += (S.access_to_ext_memory >> DSP_SPACE_Y) & 1;
+		value += (S.access_to_ext_memory >> DSP_SPACE_P) & 1;
+
+		if (value > 1)
+			S.instr_cycle += (value - 1) * 2;
+	}
+
+	/* Process the AGU pipeline */
+	S.agu_pipeline_reg[0] = 0;
+
+	if (S.agu_pipeline_reg[1] != 0 ) {
+		S.agu_pipeline_reg[0] = S.agu_pipeline_reg[1];
+		S.agu_pipeline_val[0] = S.agu_pipeline_val[1];
+		S.agu_pipeline_reg[1] = 0;
+	}
+
+	/* Process the PC */
+	dsp_postexecute_update_pc();
+
+	/* NeoST : après STOP ou WAIT, les interruptions sont prises au réveil
+	   (stepOne), pas ici. */
+	if (S.run != uint8_t(Run::Normal)) {
+		return;
+	}
+
+	/* Process Interrupts */
+	dsp_postexecute_interrupts();
+}
+
+/**********************************
+ *	Update the PC
+**********************************/
+
+void Dsp56001::Core::dsp_postexecute_update_pc()
+{
+	/* When running a REP, PC must stay on the current instruction */
+	if (S.loop_rep) {
+		/* Is PC on the instruction to repeat ? */
+		if (S.pc_on_rep==0) {
+			--S.registers[DSP_REG_LC];
+			S.registers[DSP_REG_LC] &= BITMASK(16);
+
+			if (S.registers[DSP_REG_LC] > 0) {
+				S.cur_inst_len = 0;	/* Stay on this instruction */
+			} else {
+				S.loop_rep = 0;
+				S.registers[DSP_REG_LC] = S.registers[DSP_REG_LCSAVE];
+			}
+		} else {
+			/* Init LC at right value */
+			if (S.registers[DSP_REG_LC] == 0) {
+				S.registers[DSP_REG_LC] = 0x010000;
+			}
+			S.pc_on_rep = 0;
+		}
+	}
+
+	/* Normal execution, go to next instruction */
+	S.pc += S.cur_inst_len;
+
+	/* When running a DO loop, we test the end of loop with the */
+	/* updated PC, pointing to last instruction of the loop */
+	if (S.registers[DSP_REG_SR] & (1<<DSP_SR_LF)) {
+
+		/* Did we execute the last instruction in loop ? */
+		if (S.pc == S.registers[DSP_REG_LA] + 1) {
+			if (S.registers[DSP_REG_LC] == 1) {
+				/* end of the loop */
+				uint32_t saved_pc, saved_sr;
+
+				dsp_stack_pop(&saved_pc, &saved_sr);
+				S.registers[DSP_REG_SR] &= 0x7fff;
+				S.registers[DSP_REG_SR] |= saved_sr & (1<<DSP_SR_LF);
+				dsp_stack_pop(&S.registers[DSP_REG_LA], &S.registers[DSP_REG_LC]);
+			} else {
+				/* Loop one more time */
+				--S.registers[DSP_REG_LC];
+				S.registers[DSP_REG_LC] &= BITMASK(16);
+				S.pc = S.registers[DSP_REG_SSH];
+			}
+		}
+	}
+}
+
+
+/**********************************
+ *	Interrupts
+**********************************/
+
+/* Set the status of an interrupt */
+void Dsp56001::Core::dsp_set_interrupt(uint32_t intr, uint32_t set)
+{
+	if (set)
+		S.interrupt_status |= (1u<<intr);
+	else
+		S.interrupt_status &= ~(1u<<intr);
+}
+
+/* Mask or unmask an interrupt */
+void Dsp56001::Core::dsp_set_interrupt_mask(uint32_t intr, uint32_t set)
+{
+	if (set)
+		S.interrupt_mask |= (1u<<intr);
+	else
+		S.interrupt_mask &= ~(1u<<intr);
+}
+
+void Dsp56001::Core::dsp_setInterruptIPL(uint32_t value)
+{
+	uint32_t ipl_irqa, ipl_irqb, ipl_hi, ipl_ssi, ipl_sci;
+
+	ipl_irqa = (value & 3);
+	ipl_irqb = ((value >> 3) & 3);
+	ipl_hi  = ((value >> 10) & 3);
+	ipl_ssi = ((value >> 12) & 3);
+	ipl_sci = ((value >> 14) & 3);
+
+	/* Reset all masks */
+	S.interrupt_enable = 0;
+	S.interrupt_mask_level[0] = 0;
+	S.interrupt_mask_level[1] = 0;
+	S.interrupt_mask_level[2] = 0;
+	S.interrupt_edgetriggered_mask = DSP_INTER_EDGE_MASK;
+
+    /* Set masks to programmed values */
+	if (ipl_irqa) {
+		S.interrupt_enable |= DSP_INTER_IRQA_MASK;
+		S.interrupt_mask_level[ipl_irqa-1] |= DSP_INTER_IRQA_MASK;
+	}
+	if (ipl_irqb) {
+		S.interrupt_enable |= DSP_INTER_IRQB_MASK;
+		S.interrupt_mask_level[ipl_irqb-1] |= DSP_INTER_IRQB_MASK;
+	}
+	if (ipl_hi) {
+		S.interrupt_enable |= DSP_INTER_HOST_MASK;
+		S.interrupt_mask_level[ipl_hi-1] |= DSP_INTER_HOST_MASK;
+	}
+	if (ipl_ssi) {
+		S.interrupt_enable |= DSP_INTER_SSI_MASK;
+		S.interrupt_mask_level[ipl_ssi-1] |= DSP_INTER_SSI_MASK;
+	}
+	if (ipl_sci) {
+		S.interrupt_enable |= DSP_INTER_SCI_MASK;
+		S.interrupt_mask_level[ipl_sci-1] |= DSP_INTER_SCI_MASK;
+	}
+
+	/* Add IRQA, IRQB as edge triggered, if configured */
+	if (value & 0x04) {
+		S.interrupt_edgetriggered_mask |= DSP_INTER_IRQA_MASK;
+	}
+	if (value & 0x20) {
+		S.interrupt_edgetriggered_mask |= DSP_INTER_IRQB_MASK;
+	}
+}
+
+static bool isJumpForLongInterrupt(uint32_t instr)
+{
+	return ((instr & 0xfff000) == 0x0d0000) || ((instr & 0xffc0ff) == 0x0bc080) ||		/* JSR pattern */
+	       ((instr & 0xfff000) == 0x0c0000) || ((instr & 0xffc0ff) == 0x0ac080);		/* JMP pattern */
+}
+
+void Dsp56001::Core::dsp_postexecute_interrupts()
+{
+	int i;
+	uint32_t interrupt, inter;
+	uint32_t priority_list_start;
+	uint32_t instr;
+	int32_t ipl_sr;
+
+
+	/* REP is not interruptible */
+	if (S.loop_rep) {
+		return;
+	}
+
+	/* A fast interrupt can not be interrupted. */
+	if (S.interrupt_state == DSP_INTERRUPT_DISABLED) {
+
+		switch (S.interrupt_pipeline_count) {
+			case 5:
+				S.interrupt_pipeline_count --;
+				return;
+			case 4:
+				/* Prefetch interrupt instruction 1 */
+				S.interrupt_save_pc = S.pc;
+				S.pc = S.interrupt_instr_fetch;
+
+				/* is it a LONG interrupt ? */
+
+				/* Extract from Motorola doc
+				   A long interrupt is formed if one of the interrupt instructions fetched is a JSR instruction.
+				   The PC is immediately released, the SR and the PC are saved in the stack, and the jump instruction
+				   controls where the next instruction is fetched from. While either an unconditional jump or
+				   conditional jump can be used to form a long interrupt, they do not store the PC on the stack;
+				   therefore, there is no return path.
+				*/
+
+				instr = read_memory_p(S.interrupt_instr_fetch);
+				// JSR or JMP ?
+				if (isJumpForLongInterrupt(instr)) {
+					S.interrupt_state = DSP_INTERRUPT_LONG;
+					dsp_stack_push(S.interrupt_save_pc, S.registers[DSP_REG_SR], 0);
+					S.registers[DSP_REG_SR] &= BITMASK(16)-((1<<DSP_SR_LF)|(1<<DSP_SR_T)  |
+											(1<<DSP_SR_S1)|(1<<DSP_SR_S0) |
+											(1<<DSP_SR_I0)|(1<<DSP_SR_I1));
+					S.registers[DSP_REG_SR] |= S.interrupt_IplToRaise<<DSP_SR_I0;
+				}
+				S.interrupt_pipeline_count --;
+				return;
+			case 3:
+				/* Prefetch interrupt instruction 2, if first one was single word */
+				if (S.pc == S.interrupt_instr_fetch+1) {
+					instr = read_memory_p(S.pc);
+					if (isJumpForLongInterrupt(instr)) {
+						S.interrupt_state = DSP_INTERRUPT_LONG;
+						dsp_stack_push(S.interrupt_save_pc, S.registers[DSP_REG_SR], 0);
+						S.registers[DSP_REG_SR] &= BITMASK(16)-((1<<DSP_SR_LF)|(1<<DSP_SR_T)  |
+												(1<<DSP_SR_S1)|(1<<DSP_SR_S0) |
+												(1<<DSP_SR_I0)|(1<<DSP_SR_I1));
+						S.registers[DSP_REG_SR] |= S.interrupt_IplToRaise<<DSP_SR_I0;
+					}
+					S.interrupt_pipeline_count --;
+					return;
+				}
+				S.interrupt_pipeline_count --;
+				/* First instruction was 2 word. Fall through */
+				[[fallthrough]];
+			case 2:
+				/* 1 instruction executed after interrupt */
+				/* before re enable interrupts */
+				/* Was it a FAST interrupt ? */
+				if (S.pc == S.interrupt_instr_fetch+2) {
+					S.pc = S.interrupt_save_pc;
+				}
+				S.interrupt_pipeline_count --;
+				return;
+			case 1:
+				/* Last instruction executed after interrupt */
+				/* before re enable interrupts */
+				S.interrupt_pipeline_count --;
+				return;
+			case 0:
+				/* Re enable interrupts */
+				/* All 6 instruction are done, Interrupts can be enabled again */
+				S.interrupt_save_pc = -1;
+				S.interrupt_instr_fetch = -1;
+				S.interrupt_state = DSP_INTERRUPT_NONE;
+				break;
+		}
+	}
+
+	/* See if there is an interrupt pending */
+	if (S.interrupt_status & DSP_INTER_NMI_MASK) {
+		interrupt = S.interrupt_status & DSP_INTER_NMI_MASK;
+		S.interrupt_IplToRaise = 3;
+		priority_list_start = DSP_INTER_RESET;
+	} else {
+		interrupt = 0;
+		inter = S.interrupt_status & S.interrupt_enable & S.interrupt_mask;
+
+		/* If there is no enabled interrupt, stop here */
+		if (!inter) {
+			return;
+		}
+
+		/* Find out the interrupt priority level */
+		ipl_sr = (S.registers[DSP_REG_SR]>>DSP_SR_I0) & BITMASK(2);
+		for (i = 2; i >= ipl_sr; i--) {
+			if (inter & S.interrupt_mask_level[i]) {
+				S.interrupt_IplToRaise = i+1;
+				interrupt = inter & S.interrupt_mask_level[i];
+				break;
+			}
+		}
+		priority_list_start = DSP_INTER_IRQA;
+	}
+
+	/* If there is no unmasked interrupt, stop here */
+	if (!interrupt) {
+		return;
+	}
+
+	/* Find out which interrupt is pending, using priorities */
+	for (i = priority_list_start; i != DSP_PRIORITY_LIST_EXIT; i = dsp_inter_priority_list[i]) {
+		if (interrupt & (1u<<i)) {
+			interrupt = i;
+			break;
+		}
+	}
+
+	/* Auto-release edge triggered interrupts (IRQB simplified for NeXT) */
+	if ((1u<<interrupt) & (S.interrupt_edgetriggered_mask|DSP_INTER_IRQB_MASK)) {
+		dsp_set_interrupt(interrupt, 0);
+	}
+
+	/* Host command interrupt */
+	if (interrupt == DSP_INTER_HOST_COMMAND) {
+		interrupt = S.hostport[CPU_HOST_CVR] & BITMASK(5);
+
+		/* Clear HC and HCP interrupt */
+		S.periph[DSP_SPACE_X][DSP_HOST_HSR] &= 0xff - (1<<DSP_HOST_HSR_HCP);
+		S.hostport[CPU_HOST_CVR] &= 0xff - (1<<CPU_HOST_CVR_HC);
+	}
+
+	/* Set variables for interrupt routine */
+	S.interrupt_pipeline_count = 5;
+	S.interrupt_state = DSP_INTERRUPT_DISABLED;
+
+	/* Set the interrupt vector */
+	S.interrupt_instr_fetch = interrupt * 2;
+}
+
+/**********************************
+ *	Read/Write memory functions
+ **********************************/
+
+// Plan mémoire du Falcon : [D] Hatari dsp_cpu.c:21-66 @ a03cd7c3 (32 Ki mots de RAM
+// externe sans état d'attente ; P couvre les 32 Ki mots, X et Y en voient chacun 16 Ki,
+// X dans la moitié haute). Le schéma Falcon (rév. A) en ferait un B : non relu.
+//
+// NeoST : en mode 1, [B] UM § 3.3.5.2 p. 3-11, point 2 — les lectures de P:$0000-$01FF
+// viennent de la ROM de bootstrap (seuls les bits 4-0 de l'adresse comptent), les
+// écritures vont à la RAM programme.
+uint32_t Dsp56001::Core::read_memory_p(uint16_t address)
+{
+	/* Internal RAM ? */
+	if (address < 0x200) {
+		if (S.bootMapped) {
+			return kBootRom[address & 0x1f];
+		}
+		return S.ramint[DSP_SPACE_P][address] & BITMASK(24);
+	}
+
+	/* Access to the external P memory */
+	S.access_to_ext_memory |= 1 << DSP_SPACE_P;
+
+	/* External RAM, mask address to available ram size */
+	return S.ramext[address & (DSP_RAMSIZE-1)] & BITMASK(24);
+}
+
+uint32_t Dsp56001::Core::read_memory(int space, uint16_t address)
+{
+	uint32_t value;
+
+	/* Program memory space ? */
+	if (space == DSP_SPACE_P) {
+		return read_memory_p(address);
+	}
+
+	/* Internal RAM ? */
+	if (address < 0x100) {
+		return S.ramint[space][address] & BITMASK(24);
+	}
+
+	/* Internal ROM ? */
+	if (address < 0x200) {
+		if (S.registers[DSP_REG_OMR] & (1<<DSP_OMR_DE)) {
+			return (space == DSP_SPACE_X ? kXRom : kYRom)[address - 0x100];
+		}
+	}
+
+	/* Peripheral address ? */
+	if (address >= 0xffc0) {
+		value = S.periph[space][address-0xffc0] & BITMASK(24);
+		if (space == DSP_SPACE_X) {
+			if (address == 0xffc0+DSP_HOST_HRX) {
+				value = S.dsp_host_rtx;
+				dsp_core_hostport_dspread();
+			}
+			else if (address == 0xffc0+DSP_SSI_RX) {
+				value = dsp_core_ssi_readRX();
+			}
+		}
+		return value;
+	}
+
+	/* Access to external memory */
+	S.access_to_ext_memory |= 1 << space;
+
+	/* Falcon: External X or Y RAM access */
+	address &= (DSP_RAMSIZE>>1) - 1;
+
+	if (space == DSP_SPACE_X) {
+		/* Map X to upper 16K of matching space in Y,P */
+		address |= DSP_RAMSIZE>>1;
+	}
+
+	/* Falcon: External RAM, finally map X,Y to P */
+	return S.ramext[address & (DSP_RAMSIZE-1)] & BITMASK(24);
+}
+
+// Lecture sans effet de bord (débogueur, tests) : reprend read_memory_disasm de
+// Hatari (dsp_cpu.c:1216-1253).
+uint32_t Dsp56001::Core::peek_memory(int space, uint16_t address) const
+{
+	if (space == DSP_SPACE_P) {
+		if (address < 0x200) {
+			return S.bootMapped ? kBootRom[address & 0x1f]
+			                    : S.ramint[DSP_SPACE_P][address] & BITMASK(24);
+		}
+		return S.ramext[address & (DSP_RAMSIZE-1)] & BITMASK(24);
+	}
+	if (address < 0x100) {
+		return S.ramint[space][address] & BITMASK(24);
+	}
+	if ((S.registers[DSP_REG_OMR] & (1<<DSP_OMR_DE)) && (address < 0x200)) {
+		return (space == DSP_SPACE_X ? kXRom : kYRom)[address - 0x100];
+	}
+	if (address >= 0xffc0) {
+		if ((space == DSP_SPACE_X) && (address == 0xffc0+DSP_HOST_HTX)) {
+			return S.dsp_host_htx;
+		}
+		if ((space == DSP_SPACE_X) && (address == 0xffc0+DSP_SSI_TX)) {
+			return S.ssi.transmit_value;
+		}
+		return S.periph[space][address-0xffc0] & BITMASK(24);
+	}
+	address &= (DSP_RAMSIZE>>1) - 1;
+	if (space == DSP_SPACE_X) {
+		address |= DSP_RAMSIZE>>1;
+	}
+	return S.ramext[address & (DSP_RAMSIZE-1)] & BITMASK(24);
+}
+
+void Dsp56001::Core::write_memory(int space, uint16_t address, uint32_t value)
+{
+	value &= BITMASK(24);
+
+	/* Peripheral address ? */
+	if (address >= 0xffc0) {
+		if (space == DSP_SPACE_X) {
+			switch(address-0xffc0) {
+				case DSP_HOST_HTX:
+					S.dsp_host_htx = value;
+					dsp_core_hostport_dspwrite();
+					break;
+				case DSP_HOST_HCR:
+					S.periph[DSP_SPACE_X][DSP_HOST_HCR] = value & 0x1f;
+					/* Set HF3 and HF2 accordingly on the host side */
+					S.hostport[CPU_HOST_ISR] &=
+						BITMASK(8)-((1<<CPU_HOST_ISR_HF3)|(1<<CPU_HOST_ISR_HF2));
+					S.hostport[CPU_HOST_ISR] |=
+						S.periph[DSP_SPACE_X][DSP_HOST_HCR] & ((1<<CPU_HOST_ISR_HF3)|(1<<CPU_HOST_ISR_HF2));
+					/* Handle interrupt mask */
+					dsp_set_interrupt_mask(DSP_INTER_HOST_RCV_DATA, S.periph[DSP_SPACE_X][DSP_HOST_HCR]&(1<<DSP_HOST_HCR_HRIE));
+					dsp_set_interrupt_mask(DSP_INTER_HOST_TRX_DATA, S.periph[DSP_SPACE_X][DSP_HOST_HCR]&(1<<DSP_HOST_HCR_HTIE));
+					dsp_set_interrupt_mask(DSP_INTER_HOST_COMMAND, S.periph[DSP_SPACE_X][DSP_HOST_HCR]&(1<<DSP_HOST_HCR_HCIE));
+					break;
+				case DSP_HOST_HSR:
+					/* Read only */
+					break;
+				case DSP_SSI_CRA:
+					S.periph[DSP_SPACE_X][address-0xffc0] = value;
+					dsp_core_ssi_configure(address-0xffc0, value);
+					break;
+				case DSP_SSI_CRB:
+					S.periph[DSP_SPACE_X][address-0xffc0] = value;
+					dsp_core_ssi_configure(address-0xffc0, value);
+					dsp_set_interrupt_mask(DSP_INTER_SSI_RCV_DATA_E, S.periph[DSP_SPACE_X][DSP_SSI_CRB]&(1<<DSP_SSI_CRB_RIE));
+					dsp_set_interrupt_mask(DSP_INTER_SSI_RCV_DATA, S.periph[DSP_SPACE_X][DSP_SSI_CRB]&(1<<DSP_SSI_CRB_RIE));
+					dsp_set_interrupt_mask(DSP_INTER_SSI_TRX_DATA_E, S.periph[DSP_SPACE_X][DSP_SSI_CRB]&(1<<DSP_SSI_CRB_TIE));
+					dsp_set_interrupt_mask(DSP_INTER_SSI_TRX_DATA, S.periph[DSP_SPACE_X][DSP_SSI_CRB]&(1<<DSP_SSI_CRB_TIE));
+					break;
+				case DSP_SSI_TSR:
+					dsp_core_ssi_writeTSR();
+					break;
+				case DSP_SSI_TX:
+					dsp_core_ssi_writeTX(value);
+					break;
+				case DSP_IPR:
+					S.periph[DSP_SPACE_X][DSP_IPR] = value;
+					dsp_setInterruptIPL(value);
+					break;
+				case DSP_PCD:
+					S.periph[DSP_SPACE_X][DSP_PCD] = value;
+					dsp_core_setPortCDataRegister(value);
+					break;
+				case DSP_PBC:
+					S.periph[DSP_SPACE_X][DSP_PBC] = value;
+					dsp_set_interrupt_mask(DSP_INTER_SCI_RCV_DATA_E, S.periph[DSP_SPACE_X][DSP_PBC]&(1<<11));
+					dsp_set_interrupt_mask(DSP_INTER_SCI_RCV_DATA, S.periph[DSP_SPACE_X][DSP_PBC]&(1<<11));
+					dsp_set_interrupt_mask(DSP_INTER_SCI_TRX_DATA, S.periph[DSP_SPACE_X][DSP_PBC]&(1<<12));
+					dsp_set_interrupt_mask(DSP_INTER_SCI_IDLE_LINE, S.periph[DSP_SPACE_X][DSP_PBC]&(1<<10));
+					dsp_set_interrupt_mask(DSP_INTER_SCI_TIMER, S.periph[DSP_SPACE_X][DSP_PBC]&(1<<13));
+					break;
+				default:
+					S.periph[DSP_SPACE_X][address-0xffc0] = value;
+					break;
+			}
+			return;
+		}
+		else if (space == DSP_SPACE_Y) {
+			S.periph[DSP_SPACE_Y][address-0xffc0] = value;
+			return;
+		}
+	}
+
+	/* Internal RAM ? */
+	if (address < 0x100) {
+		S.ramint[space][address] = value;
+		return;
+	}
+
+	/* Internal ROM ? */
+	if (address < 0x200) {
+		if (space != DSP_SPACE_P) {
+			if (S.registers[DSP_REG_OMR] & (1<<DSP_OMR_DE)) {
+				/* Can not write to ROM space */
+				return;
+			}
+		}
+		else {
+			/* Space P RAM */
+			S.ramint[DSP_SPACE_P][address] = value;
+			return;
+		}
+	}
+
+	/* Access to external memory */
+	S.access_to_ext_memory |= 1 << space;
+
+	/* Access to X, Y or P external RAM */
+
+	if (space != DSP_SPACE_P) {
+		address &= (DSP_RAMSIZE>>1) - 1;
+
+		if (space == DSP_SPACE_X) {
+			/* Access to the X external RAM */
+			/* map X to upper 16K of matching space in Y,P */
+			address |= DSP_RAMSIZE>>1;
+		}
+	}
+
+	/* Falcon: External RAM, map X,Y to P */
+	S.ramext[address & (DSP_RAMSIZE-1)] = value;
+}
+
+void Dsp56001::Core::dsp_write_reg(uint32_t numreg, uint32_t value)
+{
+	uint32_t stack_error;
+
+	switch (numreg) {
+		case DSP_REG_A:
+			S.registers[DSP_REG_A0] = 0;
+			S.registers[DSP_REG_A1] = value & BITMASK(24);
+			S.registers[DSP_REG_A2] = value & (1<<23) ? 0xff : 0x0;
+			break;
+		case DSP_REG_B:
+			S.registers[DSP_REG_B0] = 0;
+			S.registers[DSP_REG_B1] = value & BITMASK(24);
+			S.registers[DSP_REG_B2] = value & (1<<23) ? 0xff : 0x0;
+			break;
+		case DSP_REG_R0:
+		case DSP_REG_R1:
+		case DSP_REG_R2:
+		case DSP_REG_R3:
+		case DSP_REG_R4:
+		case DSP_REG_R5:
+		case DSP_REG_R6:
+		case DSP_REG_R7:
+		case DSP_REG_N0:
+		case DSP_REG_N1:
+		case DSP_REG_N2:
+		case DSP_REG_N3:
+		case DSP_REG_N4:
+		case DSP_REG_N5:
+		case DSP_REG_N6:
+		case DSP_REG_N7:
+		case DSP_REG_M0:
+		case DSP_REG_M1:
+		case DSP_REG_M2:
+		case DSP_REG_M3:
+		case DSP_REG_M4:
+		case DSP_REG_M5:
+		case DSP_REG_M6:
+		case DSP_REG_M7:
+			/* Indirect move instructions (LUA, MOVEC, MOVEP, Tcc, parallel moves)
+			   to registers Rn, Nn, or Mn are delayed by one instruction
+			*/
+			if (S.agu_move_indirect_instr == 1) {
+				S.agu_pipeline_reg[1] = numreg;
+				S.agu_pipeline_val[1] = S.registers[numreg];
+			}
+			S.registers[numreg] = value & BITMASK(16);
+			break;
+		case DSP_REG_OMR:
+			S.registers[DSP_REG_OMR] = value & 0xc7;
+			omrChanged();
+			break;
+		case DSP_REG_SR:
+			S.registers[DSP_REG_SR] = value & 0xaf7f;
+			break;
+		case DSP_REG_SP:
+			stack_error = S.registers[DSP_REG_SP] & (3<<DSP_SP_SE);
+			if ((stack_error==0) && (value & (3<<DSP_SP_SE))) {
+				/* Stack underflow or overflow detected, raise interrupt */
+				dsp_set_interrupt(DSP_INTER_STACK_ERROR, 1);
+				S.registers[DSP_REG_SP] = value & (3<<DSP_SP_SE);
+				logWarn("Dsp: Stack Overflow or Underflow\n");
+			}
+			else
+				S.registers[DSP_REG_SP] = value & BITMASK(6);
+			dsp_compute_ssh_ssl();
+			break;
+		case DSP_REG_SSH:
+			dsp_stack_push(value, 0, 1);
+			break;
+		case DSP_REG_SSL:
+			numreg = S.registers[DSP_REG_SP] & BITMASK(4);
+			if (numreg == 0) {
+				value = 0;
+			}
+			S.stack[1][numreg] = value & BITMASK(16);
+			S.registers[DSP_REG_SSL] = value & BITMASK(16);
+			break;
+		default:
+			S.registers[numreg] = value;
+			S.registers[numreg] &= BITMASK(registers_mask[numreg]);
+			break;
+	}
+}
+
+// NeoST : une écriture de l'OMR (MOVEC, ANDI, ORI) qui fait entrer en mode 1 ou en
+// sortir déplace la ROM de bootstrap après un délai. [B] UM § 3.3.5.2 p. 3-11 et
+// § 8.1 p. 8-3/8-4 (« Case 3 ») : en sortie, MOVEC #2,OMR ; ANDI #0,CCR ; JMP <$0 —
+// le JMP, déjà chargé depuis la ROM, va chercher sa cible dans la RAM ; en entrée,
+// MOVEC #1,OMR ; NOP ; JMP <$0 — le JMP vient encore de la RAM. Les deux instructions
+// qui suivent l'écriture voient l'ancienne carte, la troisième la nouvelle.
+void Dsp56001::Core::omrChanged()
+{
+	const uint8_t target = (S.registers[DSP_REG_OMR] & 3) == 1;
+	const uint8_t current = S.bootMapDelay ? S.bootMapTarget : S.bootMapped;
+	if (target != current) {
+		S.bootMapTarget = target;
+		S.bootMapDelay = 3;
+	}
+}
+
+/**********************************
+ *	Stack push/pop
+ **********************************/
+
+void Dsp56001::Core::dsp_stack_push(uint32_t curpc, uint32_t cursr, uint16_t sshOnly)
+{
+	uint32_t stack_error, underflow, stack;
+
+	stack_error = S.registers[DSP_REG_SP] & (1<<DSP_SP_SE);
+	underflow = S.registers[DSP_REG_SP] & (1<<DSP_SP_UF);
+	stack = (S.registers[DSP_REG_SP] & BITMASK(4)) + 1;
+
+
+	if ((stack_error==0) && (stack & (1<<DSP_SP_SE))) {
+		/* Stack full, raise interrupt */
+		dsp_set_interrupt(DSP_INTER_STACK_ERROR, 1);
+		logWarn("Dsp: Stack Overflow\n");
+	}
+
+	S.registers[DSP_REG_SP] = (underflow | stack_error | stack) & BITMASK(6);
+	stack &= BITMASK(4);
+
+	if (stack) {
+		/* SSH part */
+		S.stack[0][stack] = curpc & BITMASK(16);
+		/* SSL part, if instruction is not like "MOVEC xx, SSH"  */
+		if (sshOnly == 0) {
+			S.stack[1][stack] = cursr & BITMASK(16);
+		}
+	} else {
+		S.stack[0][0] = 0;
+		S.stack[1][0] = 0;
+	}
+
+	/* Update SSH and SSL registers */
+	S.registers[DSP_REG_SSH] = S.stack[0][stack];
+	S.registers[DSP_REG_SSL] = S.stack[1][stack];
+}
+
+void Dsp56001::Core::dsp_stack_pop(uint32_t *newpc, uint32_t *newsr)
+{
+	uint32_t stack_error, underflow, stack;
+
+	stack_error = S.registers[DSP_REG_SP] & (1<<DSP_SP_SE);
+	underflow = S.registers[DSP_REG_SP] & (1<<DSP_SP_UF);
+	stack = (S.registers[DSP_REG_SP] & BITMASK(4)) - 1;
+
+	if ((stack_error==0) && (stack & (1<<DSP_SP_SE))) {
+		/* Stack empty*/
+		dsp_set_interrupt(DSP_INTER_STACK_ERROR, 1);
+		logWarn("Dsp: Stack underflow\n");
+	}
+
+	S.registers[DSP_REG_SP] = (underflow | stack_error | stack) & BITMASK(6);
+	stack &= BITMASK(4);
+	*newpc = S.registers[DSP_REG_SSH];
+	*newsr = S.registers[DSP_REG_SSL];
+
+	S.registers[DSP_REG_SSH] = S.stack[0][stack];
+	S.registers[DSP_REG_SSL] = S.stack[1][stack];
+}
+
+void Dsp56001::Core::dsp_compute_ssh_ssl()
+{
+	uint32_t stack;
+
+	stack = S.registers[DSP_REG_SP];
+	stack &= BITMASK(4);
+	S.registers[DSP_REG_SSH] = S.stack[0][stack];
+	S.registers[DSP_REG_SSL] = S.stack[1][stack];
+}
+
+// Les avertissements du cœur (pile, adressage modulo, opcode illégal) sont comptés ;
+// seuls les premiers sont écrits, en mode verbeux, pour ne pas inonder le journal
+// quand un programme DSP boucle sur une faute.
+void Dsp56001::Core::logWarn(const char* fmt, ...)
+{
+	++warnings;
+	if (warnings > 16 || !neost::log::verbose()) return;
+	char line[160];
+	va_list ap;
+	va_start(ap, fmt);
+	std::vsnprintf(line, sizeof line, fmt, ap);
+	va_end(ap);
+	neost::log::err("%s", line);
+}
+
+/*
+	HOST INTERFACE processing
+*/
+
+void Dsp56001::Core::dsp_host_interrupt(int set)
+{
+	const uint8_t level = set ? 1 : 0;
+	if (level == S.hreqLine) return;
+	S.hreqLine = level;
+	if (hreqFn) hreqFn(hreqCtx, level != 0);
+}
+
+void Dsp56001::Core::dsp_core_hostport_update_trdy()
+{
+	int trdy;
+
+	/* Clear/set TRDY bit */
+	S.hostport[CPU_HOST_ISR] &= 0xff-(1<<CPU_HOST_ISR_TRDY);
+	trdy = (S.hostport[CPU_HOST_ISR]>>CPU_HOST_ISR_TXDE)
+		& ~(S.periph[DSP_SPACE_X][DSP_HOST_HSR]>>DSP_HOST_HSR_HRDF);
+	S.hostport[CPU_HOST_ISR] |= (trdy & 1)<< CPU_HOST_ISR_TRDY;
+}
+
+void Dsp56001::Core::dsp_core_hostport_update_hreq()
+{
+	/* Set HREQ bit in hostport and trigger host interrupt? */
+	if ((S.hostport[CPU_HOST_ICR] & S.hostport[CPU_HOST_ISR]) & 0x3) {
+		S.hostport[CPU_HOST_ISR] |= 1<<CPU_HOST_ISR_HREQ;
+		dsp_host_interrupt(1);
+	} else {
+		S.hostport[CPU_HOST_ISR] &= 0x7f;
+		dsp_host_interrupt(0);
+	}
+}
+
+
+/* Host port transfer ? (dsp->host) */
+void Dsp56001::Core::dsp_core_dsp2host()
+{
+	/* RXDF = 1 ==> host hasn't read the last value yet */
+	if (S.hostport[CPU_HOST_ISR] & (1<<CPU_HOST_ISR_RXDF)) {
+		return;
+	}
+
+	/* HTDE = 1 ==> nothing to tranfert from DSP port */
+	if (S.periph[DSP_SPACE_X][DSP_HOST_HSR] & (1<<DSP_HOST_HSR_HTDE)) {
+		return;
+	}
+
+	S.hostport[CPU_HOST_RXL] = S.dsp_host_htx;
+	S.hostport[CPU_HOST_RXM] = S.dsp_host_htx>>8;
+	S.hostport[CPU_HOST_RXH] = S.dsp_host_htx>>16;
+
+	/* Set HTDE bit to say that DSP can write */
+	S.periph[DSP_SPACE_X][DSP_HOST_HSR] |= 1<<DSP_HOST_HSR_HTDE;
+	dsp_set_interrupt(DSP_INTER_HOST_TRX_DATA, 1);
+
+	/* Set RXDF bit to say that host can read */
+	S.hostport[CPU_HOST_ISR] |= 1<<CPU_HOST_ISR_RXDF;
+	dsp_core_hostport_update_hreq();
+}
+
+/* Host port transfer ? (host->dsp) */
+void Dsp56001::Core::dsp_core_host2dsp()
+{
+	/* TXDE = 1 ==> nothing to tranfert from host port */
+	if (S.hostport[CPU_HOST_ISR] & (1<<CPU_HOST_ISR_TXDE)) {
+		return;
+	}
+
+	/* HRDF = 1 ==> DSP hasn't read the last value yet */
+	if (S.periph[DSP_SPACE_X][DSP_HOST_HSR] & (1<<DSP_HOST_HSR_HRDF)) {
+		return;
+	}
+
+	S.dsp_host_rtx = S.hostport[CPU_HOST_TXL];
+	S.dsp_host_rtx |= S.hostport[CPU_HOST_TXM]<<8;
+	S.dsp_host_rtx |= S.hostport[CPU_HOST_TXH]<<16;
+
+	/* Set HRDF bit to say that DSP can read */
+	S.periph[DSP_SPACE_X][DSP_HOST_HSR] |= 1<<DSP_HOST_HSR_HRDF;
+	dsp_set_interrupt(DSP_INTER_HOST_RCV_DATA, 1);
+
+	/* Set TXDE bit to say that host can write */
+	S.hostport[CPU_HOST_ISR] |= 1<<CPU_HOST_ISR_TXDE;
+	dsp_core_hostport_update_hreq();
+
+	dsp_core_hostport_update_trdy();
+}
+
+void Dsp56001::Core::dsp_core_hostport_dspread()
+{
+	/* Clear HRDF bit to say that DSP has read */
+	S.periph[DSP_SPACE_X][DSP_HOST_HSR] &= 0xff-(1<<DSP_HOST_HSR_HRDF);
+	dsp_set_interrupt(DSP_INTER_HOST_RCV_DATA, 0);
+
+	dsp_core_hostport_update_trdy();
+	dsp_core_host2dsp();
+}
+
+void Dsp56001::Core::dsp_core_hostport_dspwrite()
+{
+	/* Clear HTDE bit to say that DSP has written */
+	S.periph[DSP_SPACE_X][DSP_HOST_HSR] &= 0xff-(1<<DSP_HOST_HSR_HTDE);
+	dsp_set_interrupt(DSP_INTER_HOST_TRX_DATA, 0);
+
+	dsp_core_dsp2host();
+}
+
+/* Read/writes on host port */
+uint8_t Dsp56001::Core::dsp_core_read_host(int addr)
+{
+	uint8_t value;
+
+	value = S.hostport[addr];
+	if (addr == CPU_HOST_TRXL) {
+		/* Clear RXDF bit to say that CPU has read */
+		S.hostport[CPU_HOST_ISR] &= 0xff-(1<<CPU_HOST_ISR_RXDF);
+		dsp_core_dsp2host();
+		dsp_core_hostport_update_hreq();
+	}
+	return value;
+}
+
+// NeoST : le chargement simulé de Hatari (dsp_core.c:1013-1020 et 1084-1101 @ a03cd7c3 :
+// mots écrits directement en P: tant que `running` vaut 0, démarrage sur HF0 ou au
+// 512ᵉ mot) est retiré. La ROM de bootstrap tourne vraiment et lit ces mots par HRX.
+void Dsp56001::Core::dsp_core_write_host(int addr, uint8_t value)
+{
+	switch(addr) {
+		case CPU_HOST_ICR:
+			S.hostport[CPU_HOST_ICR]=value & 0xfb;
+			/* Set HF1 and HF0 accordingly on the host side */
+			S.periph[DSP_SPACE_X][DSP_HOST_HSR] &= 0xff-((1<<DSP_HOST_HSR_HF1)|(1<<DSP_HOST_HSR_HF0));
+			S.periph[DSP_SPACE_X][DSP_HOST_HSR] |= S.hostport[CPU_HOST_ICR] & ((1<<DSP_HOST_HSR_HF1)|(1<<DSP_HOST_HSR_HF0));
+			/* If requested, initialize host interface */
+			if (S.hostport[CPU_HOST_ICR] & (1<<CPU_HOST_ICR_INIT)) {
+				if (S.hostport[CPU_HOST_ICR] & (1<<CPU_HOST_ICR_RREQ)) {
+					S.hostport[CPU_HOST_ISR] &= ~(1<<CPU_HOST_ISR_RXDF);
+					S.periph[DSP_SPACE_X][DSP_HOST_HSR] |= (1<<DSP_HOST_HSR_HTDE);
+					dsp_set_interrupt(DSP_INTER_HOST_TRX_DATA, 1);
+				}
+				if (S.hostport[CPU_HOST_ICR] & (1<<CPU_HOST_ICR_TREQ)) {
+					S.hostport[CPU_HOST_ISR] |= (1<<CPU_HOST_ISR_TXDE);
+					S.periph[DSP_SPACE_X][DSP_HOST_HSR] &= ~(1<<DSP_HOST_HSR_HRDF);
+					dsp_set_interrupt(DSP_INTER_HOST_RCV_DATA, 0);
+				}
+				S.hostport[CPU_HOST_ICR] &= ~(1<<CPU_HOST_ICR_INIT);
+			}
+			dsp_core_hostport_update_hreq();
+			break;
+		case CPU_HOST_CVR:
+			S.hostport[CPU_HOST_CVR]=value & 0x9f;
+			/* if bit 7=1, host command . HSR(bit HCP) is set*/
+			if (value & (1<<7)) {
+				S.periph[DSP_SPACE_X][DSP_HOST_HSR] |= (1<<DSP_HOST_HSR_HCP);
+				/* Is there an interrupt to send ? */
+				dsp_set_interrupt(DSP_INTER_HOST_COMMAND, 1);
+			}
+			else{
+				S.periph[DSP_SPACE_X][DSP_HOST_HSR] &= 0xff - (1<<DSP_HOST_HSR_HCP);
+				dsp_set_interrupt(DSP_INTER_HOST_COMMAND, 0);
+			}
+			break;
+		case CPU_HOST_ISR:
+		case CPU_HOST_TRX0:
+			/* Read only */
+			break;
+		case CPU_HOST_IVR:
+			S.hostport[CPU_HOST_IVR]=value;
+			break;
+		case CPU_HOST_TRXH:
+			S.hostport[CPU_HOST_TXH]=value;
+			break;
+		case CPU_HOST_TRXM:
+			S.hostport[CPU_HOST_TXM]=value;
+			break;
+		case CPU_HOST_TRXL:
+			S.hostport[CPU_HOST_TXL]=value;
+
+			/* If TRDY is set, the tranfert is direct to DSP (Burst mode) */
+			if (S.hostport[CPU_HOST_ISR] & (1<<CPU_HOST_ISR_TRDY)){
+				S.dsp_host_rtx = S.hostport[CPU_HOST_TXL];
+				S.dsp_host_rtx |= S.hostport[CPU_HOST_TXM]<<8;
+				S.dsp_host_rtx |= S.hostport[CPU_HOST_TXH]<<16;
+
+				/* Set HRDF bit to say that DSP can read */
+				S.periph[DSP_SPACE_X][DSP_HOST_HSR] |= 1<<DSP_HOST_HSR_HRDF;
+				dsp_set_interrupt(DSP_INTER_HOST_RCV_DATA, 1);
+			}
+			else{
+				/* Clear TXDE to say that CPU has written */
+				S.hostport[CPU_HOST_ISR] &= 0xff-(1<<CPU_HOST_ISR_TXDE);
+				dsp_core_hostport_update_hreq();
+			}
+			dsp_core_hostport_update_trdy();
+			dsp_core_host2dsp();
+			break;
+	}
+}
+
+/*
+	SSI INTERFACE processing
+*/
+
+/* Set PortC data register : send a frame order to the DMA in handshake mode */
+void Dsp56001::Core::dsp_core_setPortCDataRegister(uint32_t value)
+{
+	/* if DSP Record is in handshake mode with DMA Play */
+	if ((S.periph[DSP_SPACE_X][DSP_PCDDR] & 0x10) == 0x10) {
+		if ((value & 0x10) == 0x10) {
+			S.ssi.waitFrameRX = 0;
+			if (ssiLink) ssiLink->dspSsiPlayRequest();
+		}
+	}
+
+	/* if DSP Play is in handshake mode with DMA Record, high or low frame sync */
+	/* to allow / disable transfer of the data */
+	if ((S.periph[DSP_SPACE_X][DSP_PCDDR] & 0x20) == 0x20) {
+		if ((value & 0x20) == 0x20) {
+			S.ssi.dspPlay_handshakeMode_frame = 1;
+			S.ssi.waitFrameTX = 0;
+		}
+		else {
+			S.ssi.dspPlay_handshakeMode_frame = 0;
+			if (ssiLink) ssiLink->dspSsiRecordFrame(false);
+		}
+	}
+}
+
+/* SSI set TX register */
+void Dsp56001::Core::dsp_core_ssi_writeTX(uint32_t value)
+{
+	/* Clear SSI TDE bit */
+	S.periph[DSP_SPACE_X][DSP_SSI_SR] &= 0xff-(1<<DSP_SSI_SR_TDE);
+	dsp_set_interrupt(DSP_INTER_SSI_TRX_DATA_E, 0);
+	dsp_set_interrupt(DSP_INTER_SSI_TRX_DATA, 0);
+
+	S.ssi.TX = value;
+
+	/* if DSP Play is in handshake mode with DMA Record, send frame sync */
+	/* to allow transfer of the data */
+	if (S.ssi.dspPlay_handshakeMode_frame) {
+		if (ssiLink) ssiLink->dspSsiRecordFrame(true);
+	}
+}
+
+/* SSI set TDE register (dummy write) */
+void Dsp56001::Core::dsp_core_ssi_writeTSR()
+{
+	/* Dummy write : Just clear SSI TDE bit */
+	S.periph[DSP_SPACE_X][DSP_SSI_SR] &= 0xff-(1<<DSP_SSI_SR_TDE);
+	dsp_set_interrupt(DSP_INTER_SSI_TRX_DATA_E, 0);
+	dsp_set_interrupt(DSP_INTER_SSI_TRX_DATA, 0);
+}
+
+/* SSI get RX register */
+uint32_t Dsp56001::Core::dsp_core_ssi_readRX()
+{
+	/* Clear SSI RDF bit */
+	S.periph[DSP_SPACE_X][DSP_SSI_SR] &= 0xff-(1<<DSP_SSI_SR_RDF);
+	dsp_set_interrupt(DSP_INTER_SSI_RCV_DATA_E, 0);
+	dsp_set_interrupt(DSP_INTER_SSI_RCV_DATA, 0);
+
+	return S.ssi.RX;
+}
+
+// Renverse l'ordre des `bits` bits de poids faible de `value`.
+static uint32_t reverseBits(uint32_t value, unsigned bits)
+{
+	uint32_t out = 0;
+	for (unsigned i = 0; i < bits; i++) {
+		out = (out << 1) | ((value >> i) & 1);
+	}
+	return out;
+}
+
+// NeoST : SHFD. [B] UM § 11.3.2.2.7 p. 11-79 : SHFD = 1 fait sortir et entrer les
+// bits poids faible d'abord. Vu du Crossbar, qui sérialise poids fort d'abord, le
+// mot de WL bits est retourné. [D] Hatari dsp_core.c:752-760 et 845-852 @ a03cd7c3
+// retourne les WL bits de poids FAIBLE du mot déjà cadré à gauche en réception, et
+// décale une fois de trop (« temp <<= 1 » après le dernier bit) : un 25ᵉ bit peut
+// apparaître dans RX. Corrigé ; seul un programme qui pose SHFD le voit.
+void Dsp56001::Core::dsp_core_ssi_Receive_SC0()
+{
+	uint32_t value;
+
+	/* Receive data from crossbar to SSI */
+	value = S.ssi.received_value & S.ssi.cra_word_mask;
+
+	/* if bit SHFD in CRB is set, swap received data */
+	if (S.ssi.crb_shifter) {
+		value = reverseBits(value, S.ssi.cra_word_length);
+	}
+
+	/* adjust value to receive size word */
+	value <<= (24 - S.ssi.cra_word_length);
+	value &= 0xffffff;
+
+	if (S.ssi.crb_re && S.ssi.waitFrameRX == 0) {
+		/* Send value to DSP receive */
+		S.ssi.RX = value;
+
+		/* generate interrupt (hack: DATA_E is replaced by DATA for now, else there's no sound */
+		dsp_set_interrupt(DSP_INTER_SSI_RCV_DATA, 1);
+	}
+	else
+		S.ssi.RX = 0;
+
+	/* set RDF */
+	S.periph[DSP_SPACE_X][DSP_SSI_SR] |= 1<<DSP_SSI_SR_RDF;
+}
+
+// NeoST : [B] UM § 11.3.2.2.12-13 p. 11-80 : « When TE is set and a frame sync is
+// detected, the transmit portion of the SSI is enabled for that frame » — en mode
+// normal comme en mode réseau. [D] Hatari dsp_core.c:789-803 et 812-826 @ a03cd7c3
+// ne lève l'attente de trame qu'en mode réseau : en mode normal l'SSI n'émet ni ne
+// reçoit jamais. Corrigé : un début de trame lève l'attente dans les deux modes.
+void Dsp56001::Core::dsp_core_ssi_Receive_SC1(uint32_t value)
+{
+	/* SSI runs in network mode ? */
+	if (S.ssi.crb_mode) {
+		if (value) {
+			/* Beginning of a new frame */
+			S.periph[DSP_SPACE_X][DSP_SSI_SR] |= (1<<DSP_SSI_SR_RFS);
+			S.ssi.waitFrameRX = 0;
+		}else{
+			S.periph[DSP_SPACE_X][DSP_SSI_SR] &= 0xff-(1<<DSP_SSI_SR_RFS);
+		}
+	}else{
+		/* SSI runs in normal mode */
+		S.periph[DSP_SPACE_X][DSP_SSI_SR] |= (1<<DSP_SSI_SR_RFS);
+		if (value) {
+			S.ssi.waitFrameRX = 0;
+		}
+	}
+}
+
+void Dsp56001::Core::dsp_core_ssi_Receive_SC2(uint32_t value)
+{
+	/* SSI runs in network mode ? */
+	if (S.ssi.crb_mode) {
+		if (value) {
+			/* Beginning of a new frame */
+			S.periph[DSP_SPACE_X][DSP_SSI_SR] |= (1<<DSP_SSI_SR_TFS);
+			S.ssi.waitFrameTX = 0;
+		}else{
+			S.periph[DSP_SPACE_X][DSP_SSI_SR] &= 0xff-(1<<DSP_SSI_SR_TFS);
+		}
+	}else{
+		/* SSI runs in normal mode */
+		S.periph[DSP_SPACE_X][DSP_SSI_SR] |= (1<<DSP_SSI_SR_TFS);
+		if (value) {
+			S.ssi.waitFrameTX = 0;
+		}
+	}
+}
+
+void Dsp56001::Core::dsp_core_ssi_Receive_SCK()
+{
+	uint32_t value;
+
+	value = S.ssi.TX;
+
+	/* Transfer data from SSI to crossbar*/
+
+	/* adjust value to transnmit size word */
+	value >>= (24 - S.ssi.cra_word_length);
+	value &= S.ssi.cra_word_mask;
+
+	/* if bit SHFD in CRB is set, swap data to transmit */
+	if (S.ssi.crb_shifter) {
+		value = reverseBits(value, S.ssi.cra_word_length);
+	}
+
+	/* Transmit the data */
+	if (S.ssi.crb_te && S.ssi.waitFrameTX == 0) {
+		/* Send value to crossbar */
+		S.ssi.transmit_value = value;
+
+		/* generate interrupt */
+		dsp_set_interrupt(DSP_INTER_SSI_TRX_DATA, 1);
+	}
+	else
+		S.ssi.transmit_value = 0;
+
+	/* set TDE */
+	S.periph[DSP_SPACE_X][DSP_SSI_SR] |= (1<<DSP_SSI_SR_TDE);
+}
+
+
+/* SSI initialisations and state management */
+void Dsp56001::Core::dsp_core_ssi_configure(uint32_t address, uint32_t value)
+{
+	uint32_t crb_te, crb_re;
+
+	switch (address) {
+		case DSP_SSI_CRA:
+			S.periph[DSP_SPACE_X][DSP_SSI_CRA] = value;
+			/* get word size for transfers */
+			switch ((value>>DSP_SSI_CRA_WL0) & 3) {
+				case 0:
+					S.ssi.cra_word_length = 8;
+					S.ssi.cra_word_mask = 0xff;
+					break;
+				case 1:
+					S.ssi.cra_word_length = 12;
+					S.ssi.cra_word_mask = 0xfff;
+					break;
+				case 2:
+					S.ssi.cra_word_length = 16;
+					S.ssi.cra_word_mask = 0xffff;
+					break;
+				case 3:
+					S.ssi.cra_word_length = 24;
+					S.ssi.cra_word_mask = 0xffffff;
+					break;
+			}
+
+			/* Get the Frame rate divider ( 2 < value <32) */
+			S.ssi.cra_frame_rate_divider = ((value >> DSP_SSI_CRA_DC0) & 0x1f)+1;
+			break;
+		case DSP_SSI_CRB:
+			/* NeoST : l'ancien TE/RE est celui de l'état décodé. [D] Hatari
+			   dsp_core.c:910-911 @ a03cd7c3 relit periph[CRB], que write_memory_raw
+			   (dsp_cpu.c:1367) vient d'écraser : le front de TE/RE n'est jamais vu et
+			   l'attente de trame n'est pas réarmée. [B] UM § 11.3.2.2.12-13 p. 11-80 :
+			   TE (ou RE) remis à 1 attend le début de la trame suivante. */
+			crb_te = S.ssi.crb_te;
+			crb_re = S.ssi.crb_re;
+			S.periph[DSP_SPACE_X][DSP_SSI_CRB] = value;
+
+			S.ssi.crb_src_clock = (value>>DSP_SSI_CRB_SCKD) & 1;
+			S.ssi.crb_shifter   = (value>>DSP_SSI_CRB_SHFD) & 1;
+			S.ssi.crb_synchro   = (value>>DSP_SSI_CRB_SYN) & 1;
+			S.ssi.crb_mode      = (value>>DSP_SSI_CRB_MOD) & 1;
+			S.ssi.crb_te        = (value>>DSP_SSI_CRB_TE) & 1;
+			S.ssi.crb_re        = (value>>DSP_SSI_CRB_RE) & 1;
+			S.ssi.crb_tie       = (value>>DSP_SSI_CRB_TIE) & 1;
+			S.ssi.crb_rie       = (value>>DSP_SSI_CRB_RIE) & 1;
+
+			if (crb_te == 0 && S.ssi.crb_te) {
+				S.ssi.waitFrameTX = 1;
+			}
+			if (crb_re == 0 && S.ssi.crb_re) {
+				S.ssi.waitFrameRX = 1;
+			}
+			break;
+	}
+}
+
+// =============================================================================
+//  Interface publique
+// =============================================================================
+
+Dsp56001::Dsp56001() : core_(std::make_unique<Core>()) {
+    powerOn();
+}
+
+Dsp56001::~Dsp56001() = default;
+
+void Dsp56001::powerOn() {
+    core_->powerOnClear();
+    reset();
+}
+
+void Dsp56001::reset() {
+    setResetLine(true);
+    setResetLine(false);
+}
+
+void Dsp56001::setResetLine(bool asserted) {
+    Core& c = *core_;
+    if (asserted) {
+        c.hardwareReset();
+    } else if (c.S.run == uint8_t(Run::Reset)) {
+        c.leaveReset();
+    }
+}
+
+Dsp56001::Run Dsp56001::runState() const { return Run(core_->S.run); }
+
+void Dsp56001::runUntil(uint64_t dspCycle) {
+    Core& c = *core_;
+    while (c.S.cycles < dspCycle) {
+        const unsigned n = c.stepOne();
+        if (n == 0) {
+            c.S.cycles = dspCycle;      // WAIT sans réveil, STOP, RESET : le temps passe
+            break;
+        }
+        c.S.cycles += n;
+    }
+}
+
+unsigned Dsp56001::step() {
+    Core& c = *core_;
+    const unsigned n = c.stepOne();
+    c.S.cycles += n;
+    return n;
+}
+
+uint64_t Dsp56001::cycles() const { return core_->S.cycles; }
+
+uint8_t Dsp56001::hostRead8(unsigned reg) { return core_->dsp_core_read_host(int(reg & 7)); }
+
+void Dsp56001::hostWrite8(unsigned reg, uint8_t v) {
+    // Vu du 68030, RXH/M/L et TXH/M/L partagent les index 5-7 ; Hatari range les
+    // registres d'émission à 9-11 de hostport[] (dsp_core.h:36-49).
+    core_->dsp_core_write_host(int(reg & 7), v);
+}
+
+uint8_t Dsp56001::hostPeek8(unsigned reg) const { return core_->S.hostport[reg & 7]; }
+
+bool Dsp56001::hreq() const {
+    return (core_->S.hostport[CPU_HOST_ISR] >> CPU_HOST_ISR_HREQ) & 1;
+}
+
+uint8_t Dsp56001::interruptVector() const { return core_->S.hostport[CPU_HOST_IVR]; }
+
+void Dsp56001::setHreqListener(void (*fn)(void*, bool), void* ctx) {
+    core_->hreqFn = fn;
+    core_->hreqCtx = ctx;
+}
+
+void Dsp56001::attachSsi(DspSsiLink* link) { core_->ssiLink = link; }
+void Dsp56001::ssiRxFrameSync(bool frame) { core_->dsp_core_ssi_Receive_SC1(frame ? 1 : 0); }
+void Dsp56001::ssiTxFrameSync(bool frame) { core_->dsp_core_ssi_Receive_SC2(frame ? 1 : 0); }
+
+void Dsp56001::ssiReceive(uint32_t word) {
+    core_->S.ssi.received_value = word & 0xffffff;
+    core_->dsp_core_ssi_Receive_SC0();
+}
+
+uint32_t Dsp56001::ssiTransmit() {
+    core_->dsp_core_ssi_Receive_SCK();
+    return core_->S.ssi.transmit_value;
+}
+
+uint32_t Dsp56001::reg(unsigned index) const { return core_->S.registers[index & 63]; }
+
+void Dsp56001::setReg(unsigned index, uint32_t value) {
+    Core& c = *core_;
+    index &= 63;
+    if (index == DSP_REG_SSH || index == DSP_REG_SSL) {
+        c.S.stack[index == DSP_REG_SSH ? 0 : 1][c.S.registers[DSP_REG_SP] & 15] = value & 0xffff;
+        c.dsp_compute_ssh_ssl();
+        return;
+    }
+    if (index == DSP_REG_SP) {
+        c.S.registers[DSP_REG_SP] = value & 63;
+        c.dsp_compute_ssh_ssl();
+        return;
+    }
+    c.S.registers[index] = index == DSP_REG_LCSAVE ? value & 0xffff
+                         : value & BITMASK(registers_mask[index] ? registers_mask[index] : 24);
+    if (index == DSP_REG_OMR) {
+        c.S.bootMapped = (value & 3) == 1;
+        c.S.bootMapTarget = c.S.bootMapped;
+        c.S.bootMapDelay = 0;
+    }
+}
+
+uint16_t Dsp56001::pc() const { return core_->S.pc; }
+void Dsp56001::setPc(uint16_t pc) { core_->S.pc = pc; }
+
+uint32_t Dsp56001::peek(Space space, uint16_t address) const {
+    return core_->peek_memory(int(space), address);
+}
+
+void Dsp56001::poke(Space space, uint16_t address, uint32_t value) {
+    Core& c = *core_;
+    value &= 0xffffff;
+    if (space == P) {
+        if (address < 0x200) c.S.ramint[DSP_SPACE_P][address] = value;
+        else c.S.ramext[address & (DSP_RAMSIZE - 1)] = value;
+        return;
+    }
+    if (address >= 0xffc0) {
+        c.S.periph[space][address - 0xffc0] = value;
+        return;
+    }
+    if (address < 0x100) {
+        c.S.ramint[space][address] = value;
+        return;
+    }
+    uint16_t a = address & ((DSP_RAMSIZE >> 1) - 1);
+    if (space == X) a |= DSP_RAMSIZE >> 1;
+    c.S.ramext[a] = value;
+}
+
+void Dsp56001::skipBootstrap() {
+    Core& c = *core_;
+    c.S.registers[DSP_REG_OMR] = (c.S.registers[DSP_REG_OMR] & ~3u) | 2;
+    c.S.bootMapped = 0;
+    c.S.bootMapTarget = 0;
+    c.S.bootMapDelay = 0;
+    c.S.pc = 0;
+    c.S.run = uint8_t(Run::Normal);
+}
+
+unsigned Dsp56001::warnings() const { return core_->warnings; }
+
+void Dsp56001::serialize(StateArchive& ar) {
+    Core::State& s = core_->S;
+    ar(s.instr_cycle); ar(s.pc);
+    ar.raw(s.registers, sizeof s.registers);
+    ar.raw(s.stack, sizeof s.stack);
+    ar.raw(s.ramext, sizeof s.ramext);
+    ar.raw(s.ramint, sizeof s.ramint);
+    ar.raw(s.periph, sizeof s.periph);
+    ar(s.dsp_host_htx); ar(s.dsp_host_rtx);
+    ar.raw(s.hostport, sizeof s.hostport);
+    Core::Ssi& q = s.ssi;
+    ar(q.cra_word_length); ar(q.cra_word_mask); ar(q.cra_frame_rate_divider);
+    ar(q.crb_src_clock); ar(q.crb_shifter); ar(q.crb_synchro); ar(q.crb_mode);
+    ar(q.crb_te); ar(q.crb_re); ar(q.crb_tie); ar(q.crb_rie);
+    ar(q.TX); ar(q.RX); ar(q.transmit_value); ar(q.received_value);
+    ar(q.waitFrameTX); ar(q.waitFrameRX); ar(q.dspPlay_handshakeMode_frame);
+    ar(s.loop_rep); ar(s.pc_on_rep);
+    ar(s.interrupt_state); ar(s.interrupt_instr_fetch); ar(s.interrupt_save_pc);
+    ar(s.interrupt_IplToRaise); ar(s.interrupt_pipeline_count);
+    ar(s.interrupt_status); ar(s.interrupt_enable); ar(s.interrupt_mask);
+    ar.raw(s.interrupt_mask_level, sizeof s.interrupt_mask_level);
+    ar(s.interrupt_edgetriggered_mask);
+    ar(s.agu_move_indirect_instr);
+    ar.raw(s.agu_pipeline_reg, sizeof s.agu_pipeline_reg);
+    ar.raw(s.agu_pipeline_val, sizeof s.agu_pipeline_val);
+    ar(s.cur_inst_len); ar(s.cur_inst); ar(s.access_to_ext_memory);
+    ar(s.run); ar(s.bootMapped); ar(s.bootMapTarget); ar(s.bootMapDelay); ar(s.hreqLine);
+    ar(s.cycles);
+    // Bornes de tout ce qui sert d'index ou de décalage.
+    ar.check(s.run <= uint8_t(Run::Reset), "Dsp56001: run state");
+    ar.check(s.bootMapped <= 1 && s.bootMapTarget <= 1 && s.bootMapDelay <= 3 && s.hreqLine <= 1,
+             "Dsp56001: bootstrap map");
+    ar.check(s.registers[DSP_REG_SP] < 64, "Dsp56001: SP");
+    ar.check(s.interrupt_state <= DSP_INTERRUPT_LONG && s.interrupt_pipeline_count <= 5
+             && s.interrupt_IplToRaise <= 3, "Dsp56001: interrupt state");
+    ar.check(q.cra_word_length == 8 || q.cra_word_length == 12 || q.cra_word_length == 16
+             || q.cra_word_length == 24, "Dsp56001: SSI word length");
+    ar.check(s.agu_pipeline_reg[0] < 64 && s.agu_pipeline_reg[1] < 64, "Dsp56001: AGU pipeline");
+}

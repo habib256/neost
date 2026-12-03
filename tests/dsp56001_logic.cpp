@@ -1,0 +1,646 @@
+// =============================================================================
+//  dsp56001_logic.cpp — DSP56001 nu (lot B1) : programmes courts en mots binaires,
+//  états attendus tirés du manuel quand il donne un exemple chiffré.
+//
+//  UM = DSP56000/DSP56001 User's Manual (Motorola 1990), annexe A : les exemples
+//  « Before Execution / After Execution » sont repris tels quels (grade B). Les
+//  encodages suivent les tables d'opcodes de l'annexe A. Là où le manuel ne donne pas
+//  de valeur, l'attendu est calculé à la main depuis la description et le dit.
+// =============================================================================
+#include "io/Dsp56001Core.hpp"
+#include "core/StateArchive.hpp"
+#include <cstdio>
+#include <initializer_list>
+#include <vector>
+
+using namespace dsp56k;
+
+namespace {
+
+int g_failures = 0;
+
+void check(const char* label, uint64_t got, uint64_t expected) {
+    if (got == expected) return;
+    ++g_failures;
+    std::printf("  FAIL DSP56001 %s : $%llx attendu $%llx\n", label,
+                (unsigned long long)got, (unsigned long long)expected);
+}
+
+// ---- encodeurs (UM annexe A) ------------------------------------------------
+namespace enc {
+constexpr uint32_t alu(uint32_t op) { return 0x200000 | (op & 0xff); }          // sans transfert
+constexpr uint32_t rr(int s, int d, uint32_t op) {                              // S,D registre
+    return 0x200000 | uint32_t(s & 31) << 13 | uint32_t(d & 31) << 8 | (op & 0xff);
+}
+constexpr uint32_t imm8(int d, uint32_t v, uint32_t op = 0) {                   // #xx,D
+    return 0x200000 | uint32_t(d & 31) << 16 | (v & 0xff) << 8 | (op & 0xff);
+}
+// X:/Y: ea ou aa <-> registre
+constexpr uint32_t xy(int sp, bool toReg, int d, bool useEa, int e, uint32_t op = 0) {
+    return 0x400000 | uint32_t((d >> 3) & 3) << 20 | uint32_t(sp & 1) << 19 | uint32_t(d & 7) << 16
+         | (toReg ? 0x8000u : 0u) | (useEa ? 0x4000u : 0u) | uint32_t(e & 0x3f) << 8 | (op & 0xff);
+}
+constexpr uint32_t movei(int d) { return xy(0, true, d, true, 0x34); }           // + mot immédiat
+constexpr uint32_t lmove(int l, bool toReg, bool useEa, int e) {
+    return 0x400000 | uint32_t((l >> 2) & 1) << 19 | uint32_t(l & 3) << 16 | (toReg ? 0x8000u : 0u)
+         | (useEa ? 0x4000u : 0u) | uint32_t(e & 0x3f) << 8;
+}
+constexpr uint32_t rupd(int ea5) { return 0x204000 | uint32_t(ea5 & 31) << 8; }   // mise à jour Rn
+constexpr uint32_t andi(int dst, uint32_t v) { return 0x0000b8 | (v & 0xff) << 8 | uint32_t(dst & 3); }
+constexpr uint32_t ori(int dst, uint32_t v) { return 0x0000f8 | (v & 0xff) << 8 | uint32_t(dst & 3); }
+constexpr uint32_t rep(int n) { return 0x0600a0 | uint32_t(n & 0xff) << 8 | uint32_t((n >> 8) & 15); }
+constexpr uint32_t doi(int n) { return 0x060080 | uint32_t(n & 0xff) << 8 | uint32_t((n >> 8) & 15); }
+constexpr uint32_t div(int src, int d) { return 0x018040 | uint32_t(src & 3) << 4 | uint32_t(d & 1) << 3; }
+constexpr uint32_t norm(int rn, int d) { return 0x01d815 | uint32_t(rn & 7) << 8 | uint32_t(d & 1) << 3; }
+constexpr uint32_t jmp(int a) { return 0x0c0000 | uint32_t(a & 0xfff); }
+constexpr uint32_t jcc(int cc, int a) { return 0x0e0000 | uint32_t(cc & 15) << 12 | uint32_t(a & 0xfff); }
+constexpr uint32_t jclrAa(int sp, int aa, int bit) { return 0x0a0080 | uint32_t(aa & 0x3f) << 8 | uint32_t(sp & 1) << 6 | uint32_t(bit & 31); }
+constexpr uint32_t jclrPp(int pp, int bit) { return 0x0a8080 | uint32_t(pp & 0x3f) << 8 | uint32_t(bit & 31); }
+constexpr uint32_t bclrPp(int pp, int bit) { return 0x0a8000 | uint32_t(pp & 0x3f) << 8 | uint32_t(bit & 31); }
+constexpr uint32_t bsetPp(int pp, int bit) { return 0x0a8020 | uint32_t(pp & 0x3f) << 8 | uint32_t(bit & 31); }
+constexpr uint32_t movepReg(bool toPp, int reg, int pp) {
+    return 0x084000 | (toPp ? 0x8000u : 0u) | uint32_t(reg & 0x3f) << 8 | uint32_t(pp & 0x3f);
+}
+constexpr uint32_t movepImm(int pp) { return 0x084080 | 0x8000 | 0x34 << 8 | uint32_t(pp & 0x3f); }
+constexpr uint32_t movecImm(uint32_t v, int c) { return 0x050080 | (v & 0xff) << 8 | uint32_t(c & 0x3f); }
+constexpr uint32_t lua(int ea5, bool toN, int dst) { return 0x044000 | uint32_t(ea5 & 31) << 8 | (toN ? 8u : 0u) | uint32_t(dst & 7); }
+constexpr uint32_t tcc(int cc, int idx) { return 0x020000 | uint32_t(cc & 15) << 12 | uint32_t(idx & 15) << 3; }
+constexpr uint32_t NOP = 0x000000, SWI = 0x000006, RTI = 0x000004, ILLEGAL = 0x000005,
+                   RESET = 0x000084, WAIT = 0x000086, STOP = 0x000087, ENDDO = 0x00008c;
+// Codes ALU (octet bas) : champs d'opcode de l'annexe A, mêmes index que Hatari opcodes_alu[].
+constexpr uint32_t TFR_A_B = 0x09, RND_A = 0x11, RND_B = 0x19, ADDL_A_B = 0x1a, SUBL_A_B = 0x1e,
+                   ADDR_B_A = 0x02, SUBR_B_A = 0x06, ADD_A_B = 0x18, ADD_X_A = 0x20, ADC_Y_B = 0x39,
+                   SUB_X_A = 0x24, SBC_Y_B = 0x3d, ASR_B = 0x2a, ASL_A = 0x32, LSL_B = 0x3b,
+                   ROL_A = 0x37, ABS_A = 0x26, ABS_B = 0x2e, NEG_B = 0x3e, ADD_X0_A = 0x40,
+                   TFR_X0_B = 0x49, EOR_X0_B = 0x4b, AND_X0_A = 0x46, EOR_Y1_B = 0x7b,
+                   CMP_Y0_B = 0x5d, MAC_X0X0_A = 0x82, MACR_Y0X0_B = 0xdb, MPY_M_Y1X1_A = 0xf4,
+                   MPYR_M_Y0Y0_B = 0x9d, CLR_A = 0x13;
+}  // namespace enc
+
+// Registres (numérotation Hatari = codes DDDDD du UM).
+constexpr int X0 = DSP_REG_X0, X1 = DSP_REG_X1, Y0 = DSP_REG_Y0, Y1 = DSP_REG_Y1, A = DSP_REG_A,
+              B = DSP_REG_B, A0 = DSP_REG_A0, A1 = DSP_REG_A1, A2 = DSP_REG_A2, B0 = DSP_REG_B0,
+              B1 = DSP_REG_B1, B2 = DSP_REG_B2, R0 = DSP_REG_R0, N0 = DSP_REG_N0, M0 = DSP_REG_M0,
+              SR = DSP_REG_SR, OMR = DSP_REG_OMR, SP = DSP_REG_SP, LA = DSP_REG_LA, LC = DSP_REG_LC;
+
+void load(Dsp56001& d, std::initializer_list<uint32_t> words, uint16_t at = 0) {
+    for (uint32_t w : words) d.poke(Dsp56001::P, at++, w);
+}
+
+void setAcc(Dsp56001& d, int acc, uint32_t e, uint32_t m, uint32_t l) {
+    d.setReg(acc == A ? A2 : B2, e);
+    d.setReg(acc == A ? A1 : B1, m);
+    d.setReg(acc == A ? A0 : B0, l);
+}
+
+uint64_t acc(const Dsp56001& d, int a) {
+    return uint64_t(d.reg(a == A ? A2 : B2)) << 48 | uint64_t(d.reg(a == A ? A1 : B1)) << 24
+         | d.reg(a == A ? A0 : B0);
+}
+
+// Exécute jusqu'à ce que le PC atteigne `pc` (borne de sécurité en pas).
+bool runToPc(Dsp56001& d, uint16_t pc, int maxSteps = 100000) {
+    for (int i = 0; i < maxSteps; ++i) {
+        if (d.pc() == pc && d.runState() == Dsp56001::Run::Normal) return true;
+        if (d.step() == 0) return false;
+    }
+    return false;
+}
+
+// Un DSP prêt à exécuter en P:$0000, mode 2, SR = $0300 (état de sortie du bootstrap).
+struct Fresh {
+    Dsp56001 d;
+    Fresh() { d.skipBootstrap(); }
+};
+
+// ---- ALU : exemples de l'annexe A -----------------------------------------
+void testAluExamples() {
+    struct Case { const char* name; uint32_t op; int dst;
+                  uint32_t a2, a1, a0, b2, b1, b0, x0, x1, y0, y1, sr;
+                  uint64_t expect; int64_t expectSr; };
+    // expectSr < 0 : SR non vérifié (le UM ne le donne pas pour cet exemple).
+    const Case cases[] = {
+        // UM p. A-15 ABS : $FF:FFFFFF:FFFFF2 → $00:000000:00000E
+        {"ABS A (UM A-15)", enc::ABS_A, A, 0xff,0xffffff,0xfffff2, 0,0,0, 0,0,0,0, 0x300, 0x0000000000000e, -1},
+        // UM p. A-18 ADD X0,A : X0=$FFFFFF, A=$00:000100:000000 → $00:0000FF:000000
+        {"ADD X0,A (UM A-18)", enc::ADD_X0_A, A, 0,0x000100,0, 0,0,0, 0xffffff,0,0,0, 0x300, 0x000000ff000000, -1},
+        // UM p. A-20 ADDL A,B : A=$00:000000:000123, B=$00:005000:000000 → B=$00:00A000:000123
+        {"ADDL A,B (UM A-20)", enc::ADDL_A_B, B, 0,0,0x000123, 0,0x005000,0, 0,0,0,0, 0x300, 0x00a000000123, -1},
+        // UM p. A-22 ADDR B,A : A=$80:000000:2468AC, B=$00:013570:000000 → A=$C0:013570:123456
+        {"ADDR B,A (UM A-22)", enc::ADDR_B_A, A, 0x80,0,0x2468ac, 0,0x013570,0, 0,0,0,0, 0x300, 0xc0013570123456, -1},
+        // UM p. A-24 AND X0,A : X0=$FF0000, A=$00:123456:789ABC → $00:120000:789ABC
+        {"AND X0,A (UM A-24)", enc::AND_X0_A, A, 0,0x123456,0x789abc, 0,0,0, 0xff0000,0,0,0, 0x300, 0x00120000789abc, -1},
+        // UM p. A-28 ASL A : $A5:012345:012345 → $4A:02468A:02468A, SR $0300 → $0373
+        {"ASL A (UM A-28)", enc::ASL_A, A, 0xa5,0x012345,0x012345, 0,0,0, 0,0,0,0, 0x300, 0x4a02468a02468a, 0x373},
+        // UM p. A-30 ASR B : $A8:A86420:A86421 → $D4:543210:543210, SR $0300 → $0329
+        {"ASR B (UM A-30)", enc::ASR_B, B, 0,0,0, 0xa8,0xa86420,0xa86421, 0,0,0,0, 0x300, 0xd4543210543210, 0x329},
+        // UM p. A-54 CMP Y0,B : B=$00:000020:000000, Y0=$000024 → SR $0319
+        {"CMP Y0,B (UM A-54)", enc::CMP_Y0_B, B, 0,0,0, 0,0x000020,0, 0,0,0x000024,0, 0x300, 0x00000020000000, 0x319},
+        // UM p. A-74 EOR Y1,B : Y1=$000003, B=$00:000005:000000 → $00:000006:000000
+        {"EOR Y1,B (UM A-74)", enc::EOR_Y1_B, B, 0,0,0, 0,0x000005,0, 0,0,0,0x000003, 0x300, 0x00000006000000, -1},
+        // UM p. A-106 LSL B : $00:F01234:135798 → $00:E02468:135798, SR $0300 → $0309
+        {"LSL B (UM A-106)", enc::LSL_B, B, 0,0,0, 0,0xf01234,0x135798, 0,0,0,0, 0x300, 0x00e02468135798, 0x309},
+        // UM p. A-112 MAC X0,X0,A : X0=$123456, A=$00:100000:000000 → $00:1296CD:9619C8
+        {"MAC X0,X0,A (UM A-112)", enc::MAC_X0X0_A, A, 0,0x100000,0, 0,0,0, 0x123456,0,0,0, 0x300, 0x001296cd9619c8, -1},
+        // UM p. A-114 MACR X0,Y0,B : X0=Y0=$123456, B=$00:100000:000000 → $00:1296CE:000000
+        {"MACR X0,Y0,B (UM A-114)", enc::MACR_Y0X0_B, B, 0,0,0, 0,0x100000,0, 0x123456,0,0x123456,0, 0x300, 0x001296ce000000, -1},
+        // UM p. A-170 MPY -X1,Y1,A : X1=$800000, Y1=$C00000 → A=$FF:C00000:000000
+        {"MPY -X1,Y1,A (UM A-170)", enc::MPY_M_Y1X1_A, A, 0,0,0, 0,0,0, 0,0x800000,0,0xc00000, 0x300, 0xffc00000000000, -1},
+        // UM p. A-172 MPYR -Y0,Y0,B : Y0=$654321 → B=$FF:AFE3ED:000000
+        {"MPYR -Y0,Y0,B (UM A-172)", enc::MPYR_M_Y0Y0_B, B, 0,0,0, 0,0,0, 0,0,0x654321,0, 0x300, 0xffafe3ed000000, -1},
+        // UM p. A-174 NEG B : $00:123456:789ABC → $FF:EDCBA9:876544
+        {"NEG B (UM A-174)", enc::NEG_B, B, 0,0,0, 0,0x123456,0x789abc, 0,0,0,0, 0x300, 0xffedcba9876544, -1},
+        // UM p. A-192 RND A, cas I, II, III (arrondi convergent)
+        {"RND A cas I (UM A-192)", enc::RND_A, A, 0,0x123456,0x789abc, 0,0,0, 0,0,0,0, 0x300, 0x00123456000000, -1},
+        {"RND A cas II (UM A-192)", enc::RND_A, A, 0,0x123456,0x800000, 0,0,0, 0,0,0,0, 0x300, 0x00123456000000, -1},
+        {"RND A cas III (UM A-192)", enc::RND_A, A, 0,0x123455,0x800000, 0,0,0, 0,0,0,0, 0x300, 0x00123456000000, -1},
+        // UM p. A-194 ROL A : A=0, C=1 → A=$00:000001:000000, SR $0301 → $0300
+        {"ROL A (UM A-194)", enc::ROL_A, A, 0,0,0, 0,0,0, 0,0,0,0, 0x301, 0x00000001000000, 0x300},
+        // UM p. A-209 SUBL A,B : A=$00:004000:000000, B=$00:005000:000000 → B=$00:006000:000000
+        {"SUBL A,B (UM A-209)", enc::SUBL_A_B, B, 0,0x004000,0, 0,0x005000,0, 0,0,0,0, 0x300, 0x00006000000000, -1},
+        // UM p. A-210 SUBR B,A : A=$80:000000:2468AC, B=$00:000000:123456 → A=$C0:000000:000000
+        {"SUBR B,A (UM A-210)", enc::SUBR_B_A, A, 0x80,0,0x2468ac, 0,0,0x123456, 0,0,0,0, 0x300, 0xc0000000000000, -1},
+        // UM p. A-216 TFR A,B : A=$01:234567:89ABCD → B identique
+        {"TFR A,B (UM A-216)", enc::TFR_A_B, B, 0x01,0x234567,0x89abcd, 0xff,0xffffff,0xffffff, 0,0,0,0, 0x300, 0x0123456789abcd, -1},
+        // Arrondi en réduction d'échelle (S1:S0 = 01) : position 24, demi exact → pair.
+        // Attendu calculé depuis UM p. A-191 (tableau des positions d'arrondi).
+        {"RND A, réduction, demi → pair", enc::RND_A, A, 0,0x123457,0, 0,0,0, 0,0,0,0, 0x700, 0x00123458000000, -1},
+        // Agrandissement (S1:S0 = 10) : position 22. Demi exact → bit 23 pair (0) ;
+        // au-dessus du demi → arrondi supérieur, bits 22-0 effacés.
+        {"RND A, agrandissement, demi → pair", enc::RND_A, A, 0,0x123456,0x400000, 0,0,0, 0,0,0,0, 0xb00, 0x00123456000000, -1},
+        {"RND A, agrandissement", enc::RND_A, A, 0,0x123456,0x400001, 0,0,0, 0,0,0,0, 0xb00, 0x00123456800000, -1},
+    };
+    for (const Case& c : cases) {
+        Fresh f;
+        Dsp56001& d = f.d;
+        setAcc(d, A, c.a2, c.a1, c.a0);
+        setAcc(d, B, c.b2, c.b1, c.b0);
+        d.setReg(X0, c.x0); d.setReg(X1, c.x1); d.setReg(Y0, c.y0); d.setReg(Y1, c.y1);
+        d.setReg(SR, c.sr);
+        load(d, {enc::alu(c.op)});
+        check(c.name, d.step(), 2);
+        check(c.name, acc(d, c.dst), c.expect);
+        if (c.expectSr >= 0) check(c.name, d.reg(SR), uint64_t(c.expectSr));
+    }
+
+    // UM p. A-16 (ADC) et A-202 (SBC) : retenue d'une addition 48 bits.
+    {
+        Fresh f; Dsp56001& d = f.d;
+        setAcc(d, A, 0xff, 0x800000, 0); d.setReg(X1, 0x800000); d.setReg(X0, 0);
+        setAcc(d, B, 0, 0, 1); d.setReg(Y1, 0); d.setReg(Y0, 1);
+        load(d, {enc::alu(enc::ADD_X_A), enc::alu(enc::ADC_Y_B)});
+        d.step(); d.step();
+        check("ADD X,A (UM A-16)", acc(d, A), 0xff000000000000);
+        check("ADC Y,B (UM A-16)", acc(d, B), 0x00000000000003);
+    }
+    {
+        Fresh f; Dsp56001& d = f.d;
+        setAcc(d, A, 0, 0, 0); d.setReg(X1, 0x800000); d.setReg(X0, 0);
+        setAcc(d, B, 0, 0, 3); d.setReg(Y1, 0); d.setReg(Y0, 1);
+        load(d, {enc::alu(enc::SUB_X_A), enc::alu(enc::SBC_Y_B)});
+        d.step(); d.step();
+        check("SUB X,A (UM A-202)", acc(d, A), 0x00800000000000);
+        check("SBC Y,B (UM A-202)", acc(d, B), 0x00000000000001);
+    }
+}
+
+// ---- DIV : programme 4 quadrants de l'UM p. A-58/A-59 ------------------------
+void testDivProgram() {
+    Fresh f; Dsp56001& d = f.d;
+    setAcc(d, A, 0x00, 0x0e66d7, 0xf2832c);
+    d.setReg(X0, 0x123456);
+    load(d, {
+        enc::rr(A, B, enc::ABS_A),                  // 0  ABS A        A,B
+        enc::xy(0, false, B, false, 0, enc::EOR_X0_B), // 1  EOR X0,B     B,X:$0
+        enc::andi(1, 0xfe),                         // 2  AND #$FE,CCR
+        enc::rep(0x18),                             // 3  REP #$18
+        enc::div(0, A),                             // 4  DIV X0,A
+        enc::alu(enc::TFR_A_B),                     // 5  TFR A,B
+        enc::jcc(3, 8),                             // 6  JPL SAVEQUO
+        enc::alu(enc::NEG_B),                       // 7  NEG B
+        enc::rr(B0, X1, enc::TFR_X0_B),             // 8  SAVEQUO TFR X0,B  B0,X1
+        enc::alu(enc::ABS_B),                       // 9  ABS B
+        enc::alu(enc::ADD_A_B),                     // 10 ADD A,B
+        enc::jclrAa(0, 0, 23), 15,                  // 11 JCLR #23,X:$0,DONE
+        enc::imm8(B0, 0),                           // 13 MOVE #$0,B0
+        enc::alu(enc::NEG_B),                       // 14 NEG B
+        enc::jmp(15),                               // 15 DONE
+    });
+    check("DIV : programme terminé", runToPc(d, 15), 1);
+    check("DIV : A (UM A-59)", acc(d, A), 0xffedccaa654321);
+    check("DIV : X1 = quotient (UM A-59)", d.reg(X1), 0x654321);
+    check("DIV : B = reste (UM A-59)", acc(d, B), 0x00000100654321);
+    check("DIV : X0 inchangé", d.reg(X0), 0x123456);
+}
+
+// ---- NORM, LUA ----------------------------------------------------------------
+void testNormLua() {
+    {   // UM p. A-178 : REP #$2F ; NORM R3,A — A=$00:000000:000001 → $00:400000:000000.
+        // R3 : 46 décalages à gauche, donc R3 − 46 (calculé ; le UM tronque la valeur).
+        Fresh f; Dsp56001& d = f.d;
+        setAcc(d, A, 0, 0, 1);
+        d.setReg(DSP_REG_R3, 0x40);
+        load(d, {enc::rep(0x2f), enc::norm(3, 0), enc::jmp(2)});
+        runToPc(d, 2);
+        check("NORM (UM A-178)", acc(d, A), 0x00400000000000);
+        check("NORM : R3", d.reg(DSP_REG_R3), 0x40 - 46);
+    }
+    {   // UM p. A-110 LUA (R0)+N0,R1 : R0=3, N0=5 → R1=8, R0 inchangé.
+        Fresh f; Dsp56001& d = f.d;
+        d.setReg(R0, 3); d.setReg(N0, 5);
+        load(d, {enc::lua(0x08 | 0, false, 1)});
+        check("LUA : durée", d.step(), 4);
+        check("LUA (UM A-110) R1", d.reg(DSP_REG_R1), 8);
+        check("LUA (UM A-110) R0", d.reg(R0), 3);
+    }
+}
+
+// ---- Limiteur et mise à l'échelle -------------------------------------------
+void testLimiter() {
+    struct Case { const char* name; uint32_t sr, a2, a1, a0, expect; bool limited; };
+    const Case cases[] = {
+        // UM § 4.1.5.1 p. 4-7 et tableau 4-1.
+        {"MOVE A,X0 sans limite", 0x300, 0x00, 0x123456, 0, 0x123456, false},
+        {"MOVE A,X0 positif limité", 0x300, 0x01, 0x000000, 0, 0x7fffff, true},
+        {"MOVE A,X0 négatif limité", 0x300, 0xfe, 0x000000, 0, 0x800000, true},
+        {"MOVE A,X0 réduction", 0x700, 0x00, 0xfffffe, 0, 0x7fffff, false},
+        {"MOVE A,X0 réduction limitée", 0x700, 0x01, 0x000000, 0, 0x7fffff, true},
+        // Agrandissement : partie entière = bits 55-46 (UM § 6.4.2.6 p. 6-10). Bit 47 à 1,
+        // A2 = 0 : extension utilisée, donc limitation. Hatari rend $000000 sans limiter.
+        {"MOVE A,X0 agrandissement bit 47", 0xb00, 0x00, 0x800000, 0, 0x7fffff, true},
+        {"MOVE A,X0 agrandissement", 0xb00, 0x00, 0x123456, 0x800000, 0x2468ad, false},
+    };
+    for (const Case& c : cases) {
+        Fresh f; Dsp56001& d = f.d;
+        d.setReg(SR, c.sr);
+        setAcc(d, A, c.a2, c.a1, c.a0);
+        load(d, {enc::rr(A, X0, 0)});
+        d.step();
+        check(c.name, d.reg(X0), c.expect);
+        check(c.name, (d.reg(SR) >> DSP_SR_L) & 1, c.limited);
+    }
+    {   // L:A sur 48 bits en réduction : mot bas décalé aussi (UM § 4.1.5.1).
+        Fresh f; Dsp56001& d = f.d;
+        d.setReg(SR, 0x700);
+        setAcc(d, A, 0x00, 0x123456, 0x789abc);
+        load(d, {enc::lmove(4, false, false, 0x10)});           // MOVE A,L:$10
+        d.step();
+        check("L:A réduction, X", d.peek(Dsp56001::X, 0x10), 0x091a2b);
+        check("L:A réduction, Y", d.peek(Dsp56001::Y, 0x10), 0x3c4d5e);
+    }
+    {   // L:A limité : $7FFFFF:FFFFFF (UM tableau 4-1).
+        Fresh f; Dsp56001& d = f.d;
+        setAcc(d, A, 0x02, 0, 0);
+        load(d, {enc::lmove(4, false, false, 0x10)});
+        d.step();
+        check("L:A limité, X", d.peek(Dsp56001::X, 0x10), 0x7fffff);
+        check("L:A limité, Y", d.peek(Dsp56001::Y, 0x10), 0xffffff);
+    }
+}
+
+// ---- AGU : modulo et inversion de retenue -----------------------------------
+void testAgu() {
+    {   // Modulo 5 (M0 = 4), tampon de base $20 : UM § 5.3.2.2. (R0)+ ×7 → $22.
+        Fresh f; Dsp56001& d = f.d;
+        d.setReg(M0, 4); d.setReg(R0, 0x20);
+        for (int i = 0; i < 7; ++i) d.poke(Dsp56001::P, uint16_t(i), enc::rupd(0x18 | 0));
+        for (int i = 0; i < 7; ++i) d.step();
+        check("modulo 5, (R0)+ ×7", d.reg(R0), 0x22);
+        load(d, {enc::rupd(0x10 | 0)}, 7);                      // (R0)-
+        d.setReg(R0, 0x20);
+        d.step();
+        check("modulo 5, (R0)- au bas du tampon", d.reg(R0), 0x24);
+    }
+    {   // Inversion de retenue, UM § 5.3.2.3 p. 5-17 : N0 = 2^(k-1) avec k = 4.
+        // (R0)+N0 depuis 0 parcourt 0, 8, 4, 12.
+        Fresh f; Dsp56001& d = f.d;
+        d.setReg(M0, 0); d.setReg(N0, 8); d.setReg(R0, 0);
+        for (int i = 0; i < 3; ++i) d.poke(Dsp56001::P, uint16_t(i), enc::rupd(0x08 | 0));
+        for (int i = 0; i < 3; ++i) d.step();
+        check("bit-reverse (R0)+N0 ×3", d.reg(R0), 12);
+        // N0 = 0 : addition de 0 à rebours, R0 inchangé (Hatari pose le bit 16).
+        d.setReg(N0, 0); d.setReg(R0, 0x1234);
+        load(d, {enc::rupd(0x08 | 0)}, 3);
+        d.step();
+        check("bit-reverse avec N0 = 0", d.reg(R0), 0x1234);
+        // (R0)-N0 : soustraction à rebours (déduit du § 5.3.2.3) : 12 → 4.
+        d.setReg(N0, 8); d.setReg(R0, 12);
+        load(d, {enc::rupd(0x00 | 0)}, 4);
+        d.step();
+        check("bit-reverse (R0)-N0", d.reg(R0), 4);
+    }
+}
+
+// ---- Boucles DO / REP imbriquées, ENDDO -------------------------------------
+void testLoops() {
+    Fresh f; Dsp56001& d = f.d;
+    d.setReg(SR, 0x0f00);                                       // I1:I0 = 11, S1:S0 = 11 (garde-témoin)
+    d.setReg(LA, 0x1111); d.setReg(LC, 0x2222);
+    load(d, {
+        enc::doi(3), 8,                 // 0  DO #3,L1 (dernière instruction en 8)
+        enc::rupd(0x18 | 1),            // 2  MOVE (R1)+
+        enc::doi(4), 6,                 // 3  DO #4,L2 (dernière en 6)
+        enc::rupd(0x18 | 0),            // 5  MOVE (R0)+
+        enc::NOP,                       // 6
+        enc::rep(5),                    // 7  REP #5
+        enc::rupd(0x18 | 2),            // 8  MOVE (R2)+
+        enc::jmp(9),                    // 9
+    });
+    check("DO/REP : fin", runToPc(d, 9), 1);
+    check("DO interne : R0 = 3 × 4", d.reg(R0), 12);
+    check("DO externe : R1 = 3", d.reg(DSP_REG_R1), 3);
+    check("REP #5 dans DO #3 : R2", d.reg(DSP_REG_R2), 15);
+    check("DO : SP rendu", d.reg(SP), 0);
+    check("DO : LA restauré", d.reg(LA), 0x1111);
+    check("DO : LC restauré", d.reg(LC), 0x2222);
+    check("DO : SR (LF effacé, reste gardé)", d.reg(SR), 0x0f00);
+
+    // ENDDO garde I1:I0 et S1:S0 (UM p. A-71 ; Hatari les efface).
+    Fresh g; Dsp56001& e = g.d;
+    e.setReg(SR, 0x0f00);
+    load(e, {enc::doi(10), 3, enc::ENDDO, enc::jmp(3)});
+    check("ENDDO : fin", runToPc(e, 3), 1);
+    check("ENDDO : SR", e.reg(SR), 0x0f00);
+    check("ENDDO : SP", e.reg(SP), 0);
+}
+
+// ---- Durées (UM annexe A) ------------------------------------------------------
+void testTimings() {
+    Fresh f; Dsp56001& d = f.d;
+    load(d, {enc::NOP, enc::doi(1), 3, enc::NOP, enc::rep(1), enc::NOP, enc::jmp(7),
+             enc::movei(X0), 0x123456, enc::RESET});
+    check("NOP : 2 cycles", d.step(), 2);
+    check("DO #n : 6 cycles", d.step(), 6);
+    d.step();                                                   // NOP, fin de boucle
+    check("REP #n : 4 cycles", d.step(), 4);
+    d.step();
+    check("JMP : 4 cycles", d.step(), 4);
+    check("MOVE #xxxxxx,X0 : 4 cycles", d.step(), 4);
+    check("RESET : 4 cycles (UM A-190)", d.step(), 4);
+}
+
+// ---- Interruptions : SWI, ILLEGAL, opcode indéfini, commande hôte -----------
+void testInterrupts() {
+    {   // SWI : niveau 3, vecteur P:$0006 (UM A-212). Interruption rapide.
+        Fresh f; Dsp56001& d = f.d;
+        load(d, {enc::jmp(0x40)});
+        load(d, {enc::imm8(Y1, 0x11), enc::NOP}, 0x06);
+        load(d, {enc::SWI, enc::NOP, enc::NOP, enc::NOP, enc::NOP, enc::jmp(0x45)}, 0x40);
+        d.step();
+        check("SWI : 8 cycles (UM A-212)", d.step(), 8);
+        check("SWI : fin", runToPc(d, 0x45), 1);
+        check("SWI : routine exécutée", d.reg(Y1), 0x110000);
+    }
+    {   // ILLEGAL : vecteur P:$003E, 8 cycles (UM A-75).
+        Fresh f; Dsp56001& d = f.d;
+        load(d, {enc::ILLEGAL, enc::NOP, enc::NOP, enc::NOP, enc::jmp(4)});
+        load(d, {enc::imm8(Y1, 0x22), enc::NOP}, 0x3e);
+        check("ILLEGAL : 8 cycles", d.step(), 8);
+        check("ILLEGAL : fin", runToPc(d, 4), 1);
+        check("ILLEGAL : routine exécutée", d.reg(Y1), 0x220000);
+    }
+    {   // Opcode indéfini : III aussi (UM § 8.2.2 p. 8-11), au lieu de boucler.
+        Fresh f; Dsp56001& d = f.d;
+        load(d, {enc::alu(0x04), enc::NOP, enc::NOP, enc::NOP, enc::jmp(4)});
+        load(d, {enc::imm8(Y1, 0x33), enc::NOP}, 0x3e);
+        check("opcode indéfini : fin", runToPc(d, 4, 100), 1);
+        check("opcode indéfini : III", d.reg(Y1), 0x330000);
+    }
+    {   // Commande hôte : vecteur $13 → P:$0026, IPR HPL = 3, masque abaissé.
+        Fresh f; Dsp56001& d = f.d;
+        load(d, {
+            enc::movepImm(0x3f), 0x000c00,  // 0 MOVEP #$C00,X:$FFFF (IPR)
+            enc::bsetPp(0x28, 2),           // 2 BSET #2,X:$FFE8 (HCIE)
+            enc::andi(0, 0xfc),             // 3 ANDI #$FC,MR
+            enc::jmp(4),                    // 4 boucle
+        });
+        load(d, {enc::imm8(X1, 0x5a), enc::NOP}, 0x26);
+        for (int i = 0; i < 8; ++i) d.step();
+        d.hostWrite8(Dsp56001::CVR, 0x80 | 0x13);
+        check("commande hôte : HC posé", d.hostPeek8(Dsp56001::CVR), 0x93);
+        for (int i = 0; i < 12; ++i) d.step();
+        check("commande hôte : routine exécutée", d.reg(X1), 0x5a0000);
+        check("commande hôte : HC effacé", d.hostPeek8(Dsp56001::CVR), 0x13);
+        check("commande hôte : retour à la boucle", d.pc(), 4);
+        check("commande hôte : HCP effacé", (d.peek(Dsp56001::X, 0xffe9) >> 2) & 1, 0);
+    }
+    {   // WAIT : rien ne s'exécute jusqu'à la commande hôte, puis reprise après WAIT.
+        Fresh f; Dsp56001& d = f.d;
+        load(d, {enc::movepImm(0x3f), 0x000c00, enc::bsetPp(0x28, 2), enc::andi(0, 0xfc),
+                 enc::WAIT, enc::imm8(Y0, 0x77), enc::jmp(6)});
+        load(d, {enc::imm8(X1, 0x5b), enc::NOP}, 0x26);
+        for (int i = 0; i < 4; ++i) d.step();
+        check("WAIT : état", int(d.runState()), int(Dsp56001::Run::Wait));
+        const uint64_t c0 = d.cycles();
+        d.runUntil(c0 + 1000);
+        check("WAIT : le temps passe", d.cycles(), c0 + 1000);
+        check("WAIT : rien d'exécuté", d.reg(Y0), 0);
+        d.hostWrite8(Dsp56001::CVR, 0x80 | 0x13);
+        check("WAIT : réveil", runToPc(d, 6, 50), 1);
+        check("WAIT : routine", d.reg(X1), 0x5b0000);
+        check("WAIT : suite après WAIT", d.reg(Y0), 0x770000);
+    }
+    {   // STOP : arrêt jusqu'au RESET (IRQA tirée haut sur Falcon, SG § 2.3.11.1).
+        Fresh f; Dsp56001& d = f.d;
+        load(d, {enc::STOP, enc::jmp(1)});
+        d.step();
+        check("STOP : état", int(d.runState()), int(Dsp56001::Run::Stop));
+        check("STOP : aucun pas", d.step(), 0);
+        d.reset();
+        check("STOP : relancé par RESET", int(d.runState()), int(Dsp56001::Run::Normal));
+        check("STOP : PC après RESET", d.pc(), 0);
+    }
+}
+
+// ---- Reset matériel et bootstrap par le port hôte ----------------------------
+void writeWord(Dsp56001& d, uint32_t w) {
+    // 68030 : un octet par accès ; on laisse 8 cycles DSP entre deux (≥ 4 horloges
+    // à 16 MHz). Aucune attente sur TXDE : le UM § 3.3.5.2 dit que le DSP suit.
+    d.hostWrite8(Dsp56001::TXH, uint8_t(w >> 16)); d.runUntil(d.cycles() + 8);
+    d.hostWrite8(Dsp56001::TXM, uint8_t(w >> 8));  d.runUntil(d.cycles() + 8);
+    d.hostWrite8(Dsp56001::TXL, uint8_t(w));       d.runUntil(d.cycles() + 8);
+}
+
+void testResetAndBootstrap() {
+    {   // État de reset : UM § 8.3 p. 8-27 ; mode 1 (SG § 2.3.11.1).
+        Dsp56001 d;
+        check("reset : OMR mode 1", d.reg(OMR), 1);
+        check("reset : SR = $0300", d.reg(SR), 0x300);
+        check("reset : SP", d.reg(SP), 0);
+        check("reset : M0", d.reg(M0), 0xffff);
+        check("reset : PC", d.pc(), 0);
+        check("reset : ROM de bootstrap en P:$0000", d.peek(Dsp56001::P, 0), 0x62f400);
+        check("reset : ROM de bootstrap en P:$001E", d.peek(Dsp56001::P, 0x1e), 0x0c0000);
+        check("reset : BCR", d.peek(Dsp56001::X, 0xfffe), 0xffff);
+        check("reset : ISR (TRDY, TXDE)", d.hostPeek8(Dsp56001::ISR), 0x06);
+        check("reset : CVR", d.hostPeek8(Dsp56001::CVR), 0x12);
+        check("reset : IVR", d.hostPeek8(Dsp56001::IVR), 0x0f);
+        check("reset : HSR (HTDE)", d.peek(Dsp56001::X, 0xffe9), 0x02);
+    }
+    {   // Bootstrap partiel + HF0 (UM § 3.3.5.2 p. 3-12) : 3 mots puis ICR.HF0.
+        Dsp56001 d;
+        d.runUntil(200);                                        // le DSP attend dans la ROM
+        writeWord(d, enc::movei(X0));
+        writeWord(d, 0xabcdef);
+        writeWord(d, enc::jmp(2));
+        d.runUntil(d.cycles() + 64);
+        d.hostWrite8(Dsp56001::ICR, 0x08);                      // HF0
+        d.runUntil(d.cycles() + 400);
+        check("bootstrap : X0 du programme chargé", d.reg(X0), 0xabcdef);
+        check("bootstrap : PC dans le programme", d.pc(), 2);
+        check("bootstrap : OMR mode 2", d.reg(OMR) & 3, 2);
+        check("bootstrap : R0 = mots chargés", d.reg(R0), 3);
+        check("bootstrap : SR = $0300 (ANDI #0,CCR)", d.reg(SR), 0x300);
+        check("bootstrap : SP", d.reg(SP), 0);
+        check("bootstrap : PBC (port B = HI)", d.peek(Dsp56001::X, 0xffe0), 1);
+        check("bootstrap : P:$0000 en RAM", d.peek(Dsp56001::P, 0), enc::movei(X0));
+    }
+    {   // Bootstrap complet de 512 mots, sortie sans HF0.
+        Dsp56001 d;
+        d.runUntil(100);
+        for (int i = 0; i < 512; ++i) {
+            uint32_t w = enc::NOP;
+            if (i == 0) w = enc::jmp(0x1f0);
+            if (i == 0x1f0) w = enc::imm8(X1, 0x42);
+            if (i == 0x1f1) w = enc::jmp(0x1f1);
+            writeWord(d, w);
+        }
+        d.runUntil(d.cycles() + 400);
+        check("bootstrap 512 : programme exécuté", d.reg(X1), 0x420000);
+        check("bootstrap 512 : R0", d.reg(R0), 0x200);
+        check("bootstrap 512 : PC", d.pc(), 0x1f1);
+    }
+    {   // Retour en mode 1 par logiciel (UM p. 3-11 : MOVEC #1,OMR ; NOP ; JMP <$0).
+        Fresh f; Dsp56001& d = f.d;
+        load(d, {enc::movepImm(0x3f), 0, enc::movecImm(1, OMR), enc::NOP, enc::jmp(0)});
+        for (int i = 0; i < 4; ++i) d.step();                   // MOVEP, MOVEC, NOP, JMP
+        check("re-bootstrap : PC", d.pc(), 0);
+        check("re-bootstrap : RAM encore visible après le JMP", d.peek(Dsp56001::P, 0), enc::movepImm(0x3f));
+        d.step();
+        check("re-bootstrap : R2 = $FFE9 (1re instruction de la ROM)", d.reg(DSP_REG_R2), 0xffe9);
+        check("re-bootstrap : ROM visible", d.peek(Dsp56001::P, 0), 0x62f400);
+    }
+}
+
+// ---- Port hôte : écho DSP, HREQ ------------------------------------------------
+void testHostPort() {
+    Fresh f; Dsp56001& d = f.d;
+    int edges = 0; bool level = false;
+    struct Ctx { int* edges; bool* level; } ctx{&edges, &level};
+    d.setHreqListener([](void* p, bool l) { auto* c = static_cast<Ctx*>(p); ++*c->edges; *c->level = l; }, &ctx);
+    d.setReg(X0, 1);
+    load(d, {
+        enc::jclrPp(0x29, 0), 0,            // 0 JCLR #0,X:$FFE9,0 (HRDF)
+        enc::movepReg(false, A, 0x2b),      // 2 MOVEP X:$FFEB,A
+        enc::alu(enc::ADD_X0_A),            // 3 ADD X0,A
+        enc::jclrPp(0x29, 1), 4,            // 4 JCLR #1,X:$FFE9,4 (HTDE)
+        enc::movepReg(true, A, 0x2b),       // 6 MOVEP A,X:$FFEB
+        enc::jmp(0),                        // 7
+    });
+    d.hostWrite8(Dsp56001::ICR, 0x01);                          // RREQ : HREQ sur RXDF
+    d.runUntil(100);
+    check("hôte : HREQ au repos", d.hreq(), 0);
+    d.hostWrite8(Dsp56001::TXH, 0x12);
+    d.hostWrite8(Dsp56001::TXM, 0x34);
+    d.hostWrite8(Dsp56001::TXL, 0x56);
+    d.runUntil(d.cycles() + 200);
+    check("hôte : RXDF", d.hostPeek8(Dsp56001::ISR) & 1, 1);
+    check("hôte : HREQ levé", d.hreq(), 1);
+    check("hôte : rappel HREQ", level, 1);
+    check("hôte : RXH", d.hostRead8(Dsp56001::RXH), 0x12);
+    check("hôte : RXM", d.hostRead8(Dsp56001::RXM), 0x34);
+    check("hôte : RXL (mot + 1)", d.hostRead8(Dsp56001::RXL), 0x57);
+    check("hôte : RXDF vidé", d.hostPeek8(Dsp56001::ISR) & 1, 0);
+    check("hôte : HREQ retombé", d.hreq(), 0);
+    check("hôte : deux fronts", edges, 2);
+    d.hostWrite8(Dsp56001::IVR, 0x40);
+    check("hôte : IVR", d.interruptVector(), 0x40);
+}
+
+// ---- SSI : mode normal ----------------------------------------------------------
+struct Link final : DspSsiLink {
+    int play = 0, frames = 0;
+    void dspSsiPlayRequest() override { ++play; }
+    void dspSsiRecordFrame(bool f) override { if (f) ++frames; }
+};
+
+void testSsi() {
+    Fresh f; Dsp56001& d = f.d;
+    Link link;
+    d.attachSsi(&link);
+    load(d, {
+        enc::movepImm(0x2c), 0x004000,      // CRA : WL = 16 bits
+        enc::movepImm(0x2d), 0x003000,      // CRB : TE, RE, mode normal
+        enc::movepImm(0x2f), 0x123400,      // TX
+        enc::jmp(6),
+    });
+    for (int i = 0; i < 4; ++i) d.step();
+    // [B] UM § 11.3.2.2.12 p. 11-80 : TE et une synchro de trame activent l'émission,
+    // en mode normal aussi (Hatari n'émet jamais dans ce mode).
+    d.ssiTxFrameSync(true);
+    check("SSI normal : mot émis", d.ssiTransmit(), 0x1234);
+    d.ssiRxFrameSync(true);
+    d.ssiReceive(0xabcd);
+    load(d, {enc::movepReg(false, X1, 0x2f), enc::jmp(7)}, 6);
+    d.step();
+    check("SSI normal : mot reçu", d.reg(X1), 0xabcd00);
+    check("SSI : RDF effacé par la lecture", (d.peek(Dsp56001::X, 0xffee) >> 7) & 1, 0);
+}
+
+// ---- ROM de données ----------------------------------------------------------------
+void testRoms() {
+    Fresh f; Dsp56001& d = f.d;
+    check("ROM X invisible sans DE", d.peek(Dsp56001::X, 0x100), 0);
+    load(d, {enc::ori(2, 0x04), enc::xy(0, true, X0, true, 0x30), 0x100,
+             enc::xy(1, true, Y0, true, 0x30), 0x140, enc::jmp(5)});
+    for (int i = 0; i < 3; ++i) d.step();
+    check("OMR : DE", (d.reg(OMR) >> 2) & 1, 1);
+    // DS annexe C/D.
+    check("ROM X $100 (μ-law M_00)", d.reg(X0), 0x7d7c00);
+    check("ROM Y $140 (sin 90°)", d.reg(Y0), 0x7fffff);
+    check("ROM Y $1C0 (sin 270°)", d.peek(Dsp56001::Y, 0x1c0), 0x800000);
+    check("ROM Y $101", d.peek(Dsp56001::Y, 0x101), 0x03242b);
+    check("ROM X $17F (μ-law M_7F)", d.peek(Dsp56001::X, 0x17f), 0);
+    check("ROM X $180 (A-law A_80)", d.peek(Dsp56001::X, 0x180), 0x158000);
+    check("ROM X $1D5 (A-law A_D5)", d.peek(Dsp56001::X, 0x1d5), 0x000800);
+}
+
+// ---- Sérialisation et indépendance des instances -----------------------------------
+void testSerialize() {
+    Fresh f; Dsp56001& d = f.d;
+    load(d, {enc::doi(100), 3, enc::alu(enc::MAC_X0X0_A), enc::rupd(0x18 | 0), enc::jmp(0)});
+    d.setReg(X0, 0x012345);
+    for (int i = 0; i < 37; ++i) d.step();
+    std::vector<uint8_t> blob;
+    StateArchive saver = StateArchive::saver(blob);
+    d.serialize(saver);
+    Dsp56001 e;
+    StateArchive loader = StateArchive::loader(blob.data(), blob.size());
+    e.serialize(loader);
+    check("état : relu", loader.ok() && loader.consumed(), 1);
+    for (int i = 0; i < 200; ++i) { d.step(); e.step(); }
+    check("état : A identique", acc(e, A), acc(d, A));
+    check("état : PC identique", e.pc(), d.pc());
+    check("état : LC identique", e.reg(LC), d.reg(LC));
+    check("état : cycles identiques", e.cycles(), d.cycles());
+}
+
+}  // namespace
+
+int testDsp56001() {
+    g_failures = 0;
+    testAluExamples();
+    testDivProgram();
+    testNormLua();
+    testLimiter();
+    testAgu();
+    testLoops();
+    testTimings();
+    testInterrupts();
+    testResetAndBootstrap();
+    testHostPort();
+    testSsi();
+    testRoms();
+    testSerialize();
+    return g_failures;
+}
