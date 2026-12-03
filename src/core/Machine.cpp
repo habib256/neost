@@ -437,6 +437,8 @@ void Machine::installSchedulerCallbacks() {
     mfp.setTbiPulseSink([this](bool on) { onTbiPulseMode(on); });
     // [B] TT030/32 C301762-001 rév. G feuille 6 : le signal ODE va
     // à TBI de MFP-2. [D] Hatari video.c:3680–3682 @ 36a8acf0.
+    // [B] Même feuille : TAI (broche 22) rejoint la masse des condensateurs C809-C811 ;
+    // la ligne TAI du MFP-2 reste donc à 0 (Mfp::tai_, jamais pilotée sur ce MFP).
     mfpTt.setTbiPulseSink([this](bool on) { onTbiPulseMode(on); });
     mfpTt.setTimerBEdgeSink([this](bool high) {
         const int64_t now = sched.liveNow();

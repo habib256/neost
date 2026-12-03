@@ -1822,9 +1822,9 @@ std::vector<Bus::IoBlock> Bus::machineIoBlocks() const {
         //     registre de mode vidéo TT et 256 couleurs de la palette TT.
         v.push_back({0xFF8262u, 0xFF8263u, "tt-video", "TT video mode (shift mode, bank)"});
         v.push_back({0xFF8400u, 0xFF85FFu, "tt-palette", "TT palette (256 colours)"});
-        // [E] Adresses du DMA SCSI et du NCR 5380 telles que TtScsi les décode, non
-        //     relues ici dans le manuel TT (document scanné sans texte). Tranché par :
-        //     la carte des E/S du TT030 Hardware Reference Manual, §V.
+        // [B] Atari TT030 Hardware Reference Manual, juin 1990, § V, p. 22 et 25 du PDF
+        //     (relu par OCR le 2026-12-04) : « 8700-8715 OB SCSI DMA control »,
+        //     « 8780-878F OB SCSI controller ».
         v.push_back({0xFF8700u, 0xFF8715u, "scsi-dma", "TT SCSI DMA"});
         v.push_back({0xFF8780u, 0xFF878Fu, "scsi", "TT SCSI NCR 5380"});
         // [B] Atari TT030 Hardware Reference Manual, juin 1990, §II.7 et VI : MC146818A.

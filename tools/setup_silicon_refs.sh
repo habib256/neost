@@ -144,6 +144,11 @@ doc Atari_TT030_HW_Reference_Manual.pdf 93c17beebfc42517f1df3318f1c55c9f0ac68aad
 # Atari Corp., TT030 Computer Field Service Manual C302483-001 rév. B, §2.2.7 et §3.
 doc Atari_TT030_Field_Service_Manual_RevB.pdf 242d88893112fc9c4f52f2962d1052db4da0447da4ec46cf82576ec41eefa55a \
     https://www.atariworld.org/files/docs/Atari_TT030_Service_Manual.pdf
+# Atari Corp., schéma TT030/32 C301762-001 rév. G, 12 feuilles (scan sans texte : lire par
+# recadrage, `pdftoppm -png -r 150 -f N -l N -x X -y Y -W L -H H`). Oscillateur U203 (f. 2),
+# shifter son U800 (f. 8), U309 et TAI (f. 3), GPIP du MFP2 (f. 6), SCC et DMAC (f. 9).
+doc Atari_TT030_Schematic.pdf e9c28f0e8e88f624be3fe558c396bd019393c2e1794993e49124c11588f48fa5 \
+    https://www.atariworld.org/files/docs/Atari_TT030_Schematic.pdf
 # Atari Corp., Falcon030 Developer Documentation, 1ᵉʳ oct. 1992 : guide matériel (DSP et
 # sous-système audio, matrice de connexion du Crossbar, ports), XBIOS son/vidéo/DSP.
 doc Atari_Falcon030_DevDoc_1992-10-01.pdf 035d6bac88dd659b73d01e77d2bd539930c71944d56b34670ad297f3ee227bc9 \

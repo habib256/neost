@@ -765,7 +765,10 @@ public:
             // ROM et RAM accessibles sur 32 bits depuis le MC68030.
             if (addr < bus.ram.size() || addr - Bus::kTtRamBase < bus.ttRam.size()
                 || addr - bus.romBase < bus.romWindowSize()) return moira::DSACK_32;
-            // [F] Largeur MMIO provisoire ; à préciser périphérique par périphérique.
+            // [B] Atari TT030 Hardware Reference Manual, juin 1990, § V, p. 21-22 du PDF,
+            //     colonne « size » : « DW » pour la RAM, la ROM et la TT-RAM, « W » pour les
+            //     E/S ST et TT, la cartouche et le VME ; les ports « OB »/« EB » sont des
+            //     octets sur un port mot. Le nombre d'états d'attente n'y figure pas.
         }
         return moira::DSACK_16;
     }

@@ -654,8 +654,10 @@ void Shifter::configureTtFrame() {
     // [F] Origine HDE (12), phases DE/HSYNC et temps de propagation du Timer B
     // à relever au connecteur et sur la carte mère avec un analyseur logique.
     if (ttResolution_ == 6) ttGeometry_ = {112, 1004, 960, 12, 92, 40};
-    // [B] Fiche Atari PTC1426 : 31,46 kHz sur l'entrée couleur.
-    // [F] Les modes ST à 200 lignes sont doublés sur le connecteur (FAQ TT,
+    // [B] Fiche Atari PTC1426 : 31,46 kHz sur l'entrée couleur. [B] Schéma TT030/32
+    // C301762-001 feuille 2 : oscillateur unique U203 de 32,215905 MHz, soit 8 053 976 Hz
+    // sur la grille (Machine::resolveQuartz) ; 256 cycles par ligne donnent 31,46 kHz.
+    // [F] Le total de 526 lignes (59,81 Hz) reste à relever. Les modes ST à 200 lignes sont doublés sur le connecteur (FAQ TT,
     // The Paranoid), ici modélisés par une ligne logique sur deux. Les phases
     // et le total de lignes VGA demandent un relevé de TTVIDEO.
     else if (ttResolution_ <= 1) ttGeometry_ = {512, 263, 200, 28, 188, 34};

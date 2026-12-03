@@ -19,6 +19,9 @@
   un READ(6) sur `$C00000`, puis le reprend.
 - **Ring Indicator du TT.** GPIP3 du second MFP porte RI du port Modem 2, actif bas ([B] manuel
   p. 30, schéma f. 6) ; la note « bit 6 » du § III.3 est une coquille.
+- **Grades du TT.** Adresses du DMA SCSI, largeur des ports d'E/S, horloges et adresses du SCC,
+  TAI du MFP2 à la masse, période ligne VGA : passés en [B] après relecture du manuel (OCR) et du
+  schéma. Contradiction interne du manuel sur les GPR du SCU notée dans `Scu.hpp`.
 
 ## 2026-12-03 — Chasse aux bugs en cinq zones ; Moira `5011f37f` ; format d'état v73
 
