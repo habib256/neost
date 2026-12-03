@@ -187,6 +187,8 @@ int testGemdosDtaReuse(); // recherches DTA indépendantes, réutilisation et er
 int testGemdosProcess(); // dossier/lecteur par processus, alias 8.3, Fdatime, attributs, Fforce
 int testMfpUnderrunClear(); // délai matériel avant effacement UE
 int testMfpStateForgery(); // save-state : source pendante sans date rejetée
+int testStateRefusal();    // reprise refusée ou acceptée pendant une instruction garée
+int testCpuGlue();         // largeur d'accès, broches au reset, plusieurs machines, FMOVE 68881
 int testFdcLiveMedia(); // sélection live et validation CHS du nouveau média
 int testFdcMountGuards(); // .dim lâche, une image un lecteur, écriture sans disque, ACSI des états
 int testMidiRxPhase(); // horloge MIDI RX continue
@@ -4919,6 +4921,40 @@ static void testDataCycleNested030() {
         m.saveState(a); fresh.saveState(b);
         checkBool("imbriquée : états finaux identiques (reset / neuve)", a == b, true);
     }
+    // 7. Interruption en attente au RTE (VBL levée gestionnaire masqué) : le RTE reprend
+    //    DANS l'instruction, l'interruption attend sa fin. Prise avant le redémarrage, sa
+    //    première lecture effaçait la complétion et le cycle refautait (2 fautes au lieu
+    //    d'une). [B] MC68030UM 3e éd. § 8.2.1 p. 8-29 et § 8.1.9 p. 8-17 (interruption reconnue
+    //    en fin d'instruction).
+    {
+        const W irqSetup = {0x23FC, 0x00E0, 0x0280, 0x0000, 0x0070,       // vecteur 28 (VBL)
+                            0x13FC, 0x0014, 0xFFFF, 0x8E01,               // SCU : HBL et VBL
+                            0x46FC, 0x2000};                              // MOVE.W #$2000,SR
+        const W irq = {0x5286, 0x2839, 0x0000, 0x0400, 0x4E73};           // D6 ; MOVE.L $400,D4 ; RTE
+        const W mask = {0x46FC, 0x2700};
+        auto pending = [&](const W& instr, const W& tail, uint32_t* d6 = nullptr) {
+            Machine tt(2u << 20, CpuCore::Moira, MachineType::Tt);
+            boot(tt, rom(cat(cat(cat(setup, irqSetup), instr), store), cat(cat(cat(mask, outerHead), clearDf(0xCAFEBABE)), tail), irq));
+            tt.cpu.setBreakpoint(0xE00204);             // gestionnaire, SR = $2700
+            for (int i = 0; i < 40 && !tt.cpu.breakpointHit(); ++i) tt.cpu.run(200);
+            tt.cpu.clearAllBreakpoints();
+            tt.cpu.clearBreakpointHit();
+            tt.cpu.raiseVbl();
+            tt.cpu.run(400000);
+            if (d6) *d6 = tt.cpu.reg(6);
+            return result(tt);
+        };
+        expect("VBL en attente au RTE, écriture complétée", pending({0x23C2, 0x0100, 0x0800}, rte),
+               0x11111111, 1, 1, 0, 0);
+        expect("VBL en attente au RTE, lecture complétée", pending({0x2439, 0x0100, 0x0800}, rte),
+               0xCAFEBABE, 1, 1, 0, 0);
+        // Le gestionnaire renvoie ailleurs, sur une boucle sans accès : la complétion sans
+        // objet ne doit pas retenir l'interruption.
+        const uint32_t loop = 0xE00030u + 2u * uint32_t(setup.size() + irqSetup.size() + 3 + store.size() - 1);
+        uint32_t taken = 0;
+        pending({0x23C2, 0x0100, 0x0800}, cat({0x2F7C, uint16_t(loop >> 16), uint16_t(loop), 0x0002}, rte), &taken);
+        checkHex("VBL en attente, reprise détournée : interruption prise", taken, 1u);
+    }
 }
 
 // -----------------------------------------------------------------------------
@@ -5822,6 +5858,8 @@ int main() {
     if (const int failures = testGemdosProcess()) g_fail += failures; else ++g_ok;
     if (const int failures = testMfpUnderrunClear()) g_fail += failures; else ++g_ok;
     if (const int failures = testMfpStateForgery()) g_fail += failures; else ++g_ok;
+    if (const int failures = testStateRefusal()) g_fail += failures; else ++g_ok;
+    if (const int failures = testCpuGlue()) g_fail += failures; else ++g_ok;
     if (const int failures = testFdcLiveMedia()) g_fail += failures; else ++g_ok;
     if (const int failures = testFdcMountGuards()) g_fail += failures; else ++g_ok;
     if (const int failures = testMidiRxPhase()) g_fail += failures; else ++g_ok;

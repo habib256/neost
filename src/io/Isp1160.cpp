@@ -409,7 +409,8 @@ void Isp1160::poll() {
 //  Save-state
 // -----------------------------------------------------------------------------
 void Isp1160::serialize(StateArchive& ar) {
-    ar(enabled_); ar(irq_);
+    { bool on = enabled_; ar(on); ar.check(on == enabled_, "NetUSBee presence differs from the session"); }
+    ar(irq_);
     ar(latch_); ar(cmd_); ar(cmdIsWrite_); ar(wordIdx_); ar(readLo_); ar(wdata_);
     ar(control_); ar(cmdstat_); ar(intstat_); ar(intenb_);
     ar(fmintvl_); ar(fmrem_); ar(fmnum_); ar(lsthresh_);

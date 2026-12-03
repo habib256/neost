@@ -567,8 +567,9 @@ void Fpu::startMoveOut(uint16_t cmd) {
     fpsr_ &= ~0x0000FF00u;                       // EXC effacé en début d'instruction
     // P à k-factor dynamique (fmt 111) : k vit dans un registre Dn du CPU,
     // inaccessible en mode périphérique → défaut 17 digits.
+    // [B] MC68881/MC68882 User's Manual (1987), FMOVE vers <ea> : « Condition Codes: Not
+    // affected ». [D] Hatari fpp.c:3562-3574 @ 36a8acf0, idem.
     encodeFmt(fmt, src, buf_, fmt == 7 ? 17 : cmd & 0x7F);
-    setCC(src);
     armOut(fmt == 7 ? 12 : fmtLen(fmt), After::MoveOutDone);
 }
 

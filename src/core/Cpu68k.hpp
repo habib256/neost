@@ -77,6 +77,10 @@ public:
     // d'une bus error levée par un accès de l'hôte (triggerBusError).
     bool yieldToHost();
     void resumeFromHost(bool inExecute);
+    // Instruction garée : le temps d'un chargement d'état, l'horloge vivante est celle
+    // d'une machine à l'arrêt (cyclesRunInQuantum nul), comme hors de run().
+    bool suspendRun() { const bool was = inRun_; inRun_ = false; return was; }
+    void resumeRun(bool was) { inRun_ = was; }
 
     // Branche l'ordonnanceur que le cœur pilote DEPUIS son hook cycle (sync) : à
     // chaque pas, sync() avance l'horloge puis dispatche les événements échus, de

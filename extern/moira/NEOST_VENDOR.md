@@ -270,6 +270,33 @@ TAS (An), TAS d16, CAS ([A2]), TAS sur page PMMU, TAS à écriture fautive en tr
 courte avec RM et adresse de reprise, état pris dans le gestionnaire interne puis
 rechargé) ; `tools/run_moira_runner.sh` vert sans adaptation nouvelle.
 
+## MC68030 : interruption en attente au RTE d'un cycle complété (2026-12-03)
+
+Défaut de l'amont `5011f37f` (PR #56), constaté par exécution (TT) : faute de donnée,
+gestionnaire à SR = $2700 qui efface DF, VBL devenue pendante, RTE vers SR = $2000.
+Moira redémarre l'instruction au lieu de la reprendre en son milieu ; l'interruption
+était prise à cette frontière, et la première lecture de son gestionnaire effaçait la
+complétion (`completesDataCycle`, autre PC) : le cycle refautait, l'accès émulé par le
+gestionnaire était fait deux fois (2 fautes au lieu d'une).
+
+[B] MC68030UM 3e éd. (`extern/datasheets/MC68030_UM_3ed_1990.pdf`, sha256
+`ec2a2e6c…f08d185d`) : § 8.2.1 p. 8-29, le RTE reprend l'instruction suspendue ;
+§ 8.1.9 p. 8-17, l'interruption est prise « at an upcoming instruction boundary »,
+et il n'y en a pas au milieu de l'instruction reprise ; même règle pour la trace,
+§ 8.1.7 p. 8-13 (« deferred until after the execution of the suspended instruction
+is resumed and the instruction execution completes normally »).
+
+`Moira::execute`, chemin lent : tant qu'une complétion attend l'instruction courante
+(`dataCycle.completed` et `dataCycle.pc == reg.pc0`), l'interruption n'est pas examinée ;
+l'instruction finie, la complétion est close, servie ou non. Une complétion sans objet
+(gestionnaire qui change le PC ou l'adresse) ne retient donc l'interruption qu'une
+instruction. Aucun champ nouveau, `serialize030` et le témoin `coreChecksum` inchangés.
+[F] Le niveau 7 attend de même ; une trace prise par le RTE lui-même passe encore avant
+l'instruction reprise. Tranché par : un vrai 68030.
+
+Garde : `neost-selftest`, « 68030 — fautes de donnée imbriquées… », cas 7 (écriture,
+lecture, reprise détournée sur une boucle sans accès).
+
 ## En-têtes standard explicites (2026-11-09)
 
 `Moira.cpp` inclut `<cstdlib>` pour les appels `std::getenv` du diagnostic

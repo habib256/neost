@@ -252,6 +252,11 @@ Moira::execute()
         // Slow path: Process flags one by one
         //
 
+        // NEOST : After an RTE from a completed data fault, the 68030 resumes in the middle
+        // of the instruction. Interrupts wait for its end (MC68030UM 8.1.9, 8.2.1).
+        const u32 resumedPC = reg.pc0;
+        const bool resumes = dataCycle.completed && dataCycle.pc == resumedPC;
+
         if (flags & (HALTED | TRACE_EXC | TRACING)) {
 
             // Only continue if the CPU is not halted
@@ -284,7 +289,7 @@ Moira::execute()
         // de la broche reste à chaque cycle ; seul l'instant de prise est quantifié : on
         // AVANCE jusqu'à la frontière (l'horloge peut sauter par créneaux bus, attendre
         // de la croiser exactement bloquait le CPU en STOP).
-        if ((flags & CHECK_IRQ) && !(stopGraceUntil >= 0 && (flags & STOPPED) && clock < stopGraceUntil)) {
+        if ((flags & CHECK_IRQ) && !resumes && !(stopGraceUntil >= 0 && (flags & STOPPED) && clock < stopGraceUntil)) {
 
             if (stopGraceUntil >= 0 && (flags & STOPPED)) {
                 const i64 mis = (clock - stopGraceUntil) & 3;
@@ -367,6 +372,9 @@ Moira::execute()
         }
 
     done:
+
+        // NEOST : The resumed instruction has ended (an RTE may have set up another completion)
+        if (resumes && dataCycle.pc == resumedPC) dataCycle.completed = false;
 
         // The next instruction starts where the prefetch queue points to
         advancePC0();
