@@ -1651,6 +1651,10 @@ des adresses impaires. Référence matérielle : Zilog UM0109 (UM010902-0609) ; 
 
 ### Écarts voulus — ne pas réaligner
 
+- **TxIP sur le vidage du tampon** · voulu [B] · basse · 2026-12-03 — [B] UM0109 p. 49-50 (NMOS/CMOS) : TxIP
+  naît quand le tampon d'émission se vide, TxIE validé. Hatari `SCC_Update_RR3` (`scc.c @ 36a8acf0`) le
+  recalcule comme un niveau : valider TxIE longtemps après une émission scrutée lève une IRQ.
+  Test : `scc_tx_ip_edge_logic.cpp`.
 - **Caractère nul de fin de BREAK** · voulu [B] · basse · 2026-11-12 — à la fin d'un BREAK bouclé, un
   caractère nul entre dans la FIFO ([B] Zilog UM0109 p. 58 et 98) ; absent chez Hatari.
 

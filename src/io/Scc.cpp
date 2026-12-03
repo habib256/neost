@@ -117,7 +117,7 @@ void Scc::resetChannel(int c, bool hw) {
     ch.serialFraction[0] = ch.serialFraction[1] = ch.serialDivisor[0] = ch.serialDivisor[1] = 0;
     ch.txRemaining = 0; ch.txInterrupted = false;
     ch.tsrBits = 8; ch.tsrParity = 2;
-    ch.txWritten = false; ch.tsrFull = false; ch.txActive = false; ch.rtsAsserted = false;
+    ch.txIpLatched = false; ch.tsrFull = false; ch.txActive = false; ch.rtsAsserted = false;
     ch.rxEchoStarted = ch.rxEchoEligible = ch.rxReceiveEligible = false;
     ch.rxHead = ch.rxCount = 0;
     ch.rxFifoHead = ch.rxFifoCount = 0;
@@ -398,9 +398,13 @@ void Scc::updateRR3(int c) {
     bool set = (intRx && ch.rxFifoCount) || (rxMode && ch.rxLocked);
     updateRR3Bit(set, c ? RR3_RX_IP_B : RR3_RX_IP_A);
 
-    // [B] UM0109 p.50 : TxIP suppose un premier caractère écrit ; WR0 p.142 : Reset Tx IP
-    // l'interdit jusqu'au caractère suivant. p.40 : sans IE, l'IP n'est jamais posé.
-    set = (ch.RR[0] & RR0_TX_BUFFER_EMPTY) && (ch.WR[1] & WR1_TX_INT_ENABLE) && ch.txWritten;
+    // [B] UM0109 p.49-50 (NMOS/CMOS) : « While transmit interrupts are enabled, the NMOS/CMOS version
+    // sets the TxIP bit whenever the transmit buffer becomes empty » : un front, pris dans
+    // copyTdrTsr ; écrire une donnée ou Reset Tx Int (p.50, p.142) l'efface.
+    // p.40 : sans IE, l'IP n'est jamais posé.
+    // [D] Hatari SCC_Update_RR3, scc.c:1491-1495 @ 36a8acf0 — un niveau (tampon vide, IE, donnée déjà
+    //     écrite) : valider TxIE longtemps après une émission scrutée lève une IRQ. Le manuel prime.
+    set = (ch.RR[0] & RR0_TX_BUFFER_EMPTY) && (ch.WR[1] & WR1_TX_INT_ENABLE) && ch.txIpLatched;
     updateRR3Bit(set, c ? RR3_TX_IP_B : RR3_TX_IP_A);
 }
 
@@ -490,6 +494,7 @@ void Scc::copyTdrTsr(int c, uint8_t tdr) {
     //     lu sur un vrai 85C30, le tranche.
     chn_[c].tsrFull = true;
     chn_[c].RR[1] &= ~RR1_ALL_SENT;
+    ch.txIpLatched = (ch.WR[1] & WR1_TX_INT_ENABLE) != 0;   // le tampon se vide (cf. updateRR3)
     updateRR0Set(c, RR0_TX_BUFFER_EMPTY);
     intSourcesSet(c, INT_TX_BUFFER_EMPTY);
 }
@@ -1048,7 +1053,7 @@ uint8_t Scc::readDataReg(int c) {
 
 void Scc::writeDataReg(int c, uint8_t v) {
     chn_[c].WR[8] = v;
-    chn_[c].txWritten = true;
+    chn_[c].txIpLatched = false;   // [B] UM0109 p.50 : écrire la donnée efface TxIP
     if ((!((chn_[c].WR[3] & WR3_AUTO_ENABLES)) || transmitAllowed(c)) &&
         !chn_[c].tsrFull) copyTdrTsr(c, v);
     else {
@@ -1173,7 +1178,7 @@ void Scc::writeControl(int c, uint8_t value) {
                 updateRR3(c);
                 updateIRQ();
             } else if (command == WR0_CMD_RESET_TX_IP) {
-                ch.txWritten = false;
+                ch.txIpLatched = false;
                 chn_[0].RR[3] &= ~(c ? RR3_TX_IP_B : RR3_TX_IP_A);
                 updateIRQ();
             } else if (command == 4) { // Enable Rx Interrupt on Next Character
@@ -1258,6 +1263,9 @@ void Scc::writeControl(int c, uint8_t value) {
         // WR1 D0 remis à 1 sous latch fermé sur un 85C30, puis RR3 lu.
         updateRR3Bit((value & WR1_EXT_INT_ENABLE) && ch.rr0Latched,
                      c ? RR3_EXT_IP_B : RR3_EXT_IP_A);
+        // [B] UM0109 p.50 : « when transmit interrupts are first enabled, the TxIP will not be set
+        // until after the first character is written » — rien n'est retenu d'avant TxIE.
+        if (!(oldWr1 & value & WR1_TX_INT_ENABLE)) ch.txIpLatched = false;
         if ((value & 0x18) != (oldWr1 & 0x18)) {
             const int oldMode = (oldWr1 >> 3) & 3, newMode = (value >> 3) & 3;
             // [B] UM0109 p.146 : changer entre First/Special et Special Only

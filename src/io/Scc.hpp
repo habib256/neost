@@ -109,7 +109,7 @@ public:
         // un octet valant 63 ferait prendre les deux branches — l'UB même que la
         // normalisation existe pour fermer.
         for (auto& ch : chn_) {
-            ar.fixBools(ch.rr0Latched, ch.breakRaw, ch.txWritten, ch.tsrFull, ch.txActive, ch.txInterrupted, ch.rtsAsserted, ch.rxFirstArmed, ch.rxFirstPending, ch.rxLocked, ch.rxEchoStarted, ch.rxEchoEligible, ch.rxReceiveEligible);
+            ar.fixBools(ch.rr0Latched, ch.breakRaw, ch.txIpLatched, ch.tsrFull, ch.txActive, ch.txInterrupted, ch.rtsAsserted, ch.rxFirstArmed, ch.rxFirstPending, ch.rxLocked, ch.rxEchoStarted, ch.rxEchoEligible, ch.rxReceiveEligible);
             ar.check(ch.txRemaining >= 0 && ch.txRemaining <= 64 * neost::pacing::cpuHzInt(),
                      "Scc::BREAK TX remainder out of range");
             ar.check(!ch.txInterrupted || ch.txActive, "Scc::interrupted TX without active frame");
@@ -164,7 +164,7 @@ private:
         bool     breakRaw = false;
         uint8_t  breakPending = 0; // D0=front montant, D1=descendant ; répétitions coalescées.
         uint8_t  rr0NoLatch = 0;
-        bool     txWritten  = false;
+        bool     txIpLatched = false; // [B] UM0109 p.49-50 : le tampon s'est vidé sous TxIE, ni donnée écrite ni Reset Tx Int depuis.
         uint8_t  tsr        = 0;
         uint8_t  tsrParity  = 2; // 0/1 = bit émis connu ; 2 = parité absente.
         uint8_t  tsrBits    = 8; // Format du caractère chargé, distinct du WR5 courant.
