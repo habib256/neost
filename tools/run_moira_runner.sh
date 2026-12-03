@@ -9,7 +9,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 UP="${NEOST_MOIRA_UPSTREAM:-$ROOT/extern/moira-upstream}"
 OUT="$ROOT/build-moira-runner"
 JOBS="${NEOST_MOIRA_JOBS:-4}"
-PIN=57a7035fe345e4d4397d7650d0569900fd513efc
+PIN=5011f37ff0208e9d067494648c702f2d50cda5f1
 URL=https://github.com/dirkwhoffmann/Moira.git
 # Musashi/ (façade Musashi de l'amont) et Tests/Facade : requis par le CMakeLists
 # racine et par Tests/CMakeLists depuis b4ef10cb (épingle 57a7035f).

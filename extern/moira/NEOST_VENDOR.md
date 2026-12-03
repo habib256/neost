@@ -12,9 +12,23 @@ Hoffmann](https://github.com/dirkwhoffmann/Moira/tree/c6fbb4eaaaf831ce1f4b11a7b1
 commit `c6fbb4eaaaf831ce1f4b11a7b13442e67fa42d00`. Le dépôt contient le cœur
 et sa licence MIT. Les bancs tiers de l'amont se construisent séparément.
 
-### Mise à jour amont du 2026-11-30 (2) : `67e7a468` → `57a7035f`
+### Mise à jour amont du 2026-12-03 : `57a7035f` → `5011f37f`
 
 Épingle courante : master amont
+`5011f37ff0208e9d067494648c702f2d50cda5f1` (« Merge pull request #58 »). Deux
+commits, cinq fichiers de `Moira/` : **[PR #58](https://github.com/dirkwhoffmann/Moira/pull/58)**
+(`22ab31b`). Le MMU du 68030 compte les deux cycles d'une lecture-modification-écriture
+(CAS, CAS2, TAS) comme une écriture, pour la protection et pour le bit M ([B] MC68030UM
+§ 9.5.1.1) ; un registre TT sans RWM ne les rend pas transparents ([B] § 9.3) ; la
+lecture d'un cycle RMC manque toujours le cache de données ([B] § 7.3.3).
+
+Fusion à trois voies par `git merge-file`, aucun conflit. `MMU.h`, `MMU030.h` et
+`MoiraExecMMU_cpp.h` restent identiques à l'amont. Aucun état interne nouveau :
+`rmwCycle` (PR #56) sert de paramètre à `MMU030::translate` et reste transitoire.
+
+### Mise à jour amont du 2026-11-30 (2) : `67e7a468` → `57a7035f`
+
+Épingle de cette mise à jour : master amont
 `57a7035fe345e4d4397d7650d0569900fd513efc` (« Merge pull request #56 »). Quatorze
 commits, 22 fichiers de `Moira/` dont deux nouveaux :
 
@@ -238,8 +252,8 @@ Grades restants. [F] RM posé sur le cycle de l'opérande seul, pas sur la lectu
 pointeur d'une indirection mémoire ; registres vus par le gestionnaire = ceux
 d'avant l'instruction (restaurés par Moira) — ce que le silicium montre d'un
 (An)+ au moment de la faute n'est pas tranché. Tranché par : un CAS (An)+ fautif
-sur un vrai 68030. [F] Le MMU du 68030 traite tout cycle RMC comme une écriture
-pour la protection (§ 8.2.3 p. 8-31) : non modélisé. [F] Le RTE relit le SSW de
+sur un vrai 68030. Le MMU du 68030 traite tout cycle RMC comme une écriture
+pour la protection (§ 8.2.3 p. 8-31) : modélisé depuis l'épingle `5011f37f` (PR #58). [F] Le RTE relit le SSW de
 toute trame de bus error du 68030, y compris d'une faute du flux d'instructions
 (un accès de plus qu'avant) ; le vrai processeur relit la trame entière.
 

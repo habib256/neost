@@ -726,8 +726,7 @@ partagent leurs sources. La chaîne MFP→IPL de NeoST ajoute ses propres délai
 
 - **MC68030 : cycles RMC et registres à la faute** · P3 ⭘ · [F] — fautes imbriquées, trames
   recopiées et CAS/CAS2/TAS à DF effacé sont corrigés (trame autoportante du 2026-11-30, intégrée
-  par l'amont : PR #56, épingle `57a7035f`). Restent : le MMU du 68030 traite tout cycle RMC comme une écriture pour la protection
-  (MC68030 User's Manual, 3e éd., § 8.2.3 p. 8-31), non modélisé ; RM n'est pas posé sur la lecture
+  par l'amont : PR #56, épingle `57a7035f`). Restent : RM n'est pas posé sur la lecture
   du pointeur d'une indirection mémoire ; un (An)+ ou -(An) d'un CAS fautif est vu par le gestionnaire
   avant modification. Tranché par : un CAS (An)+ fautif sur un vrai 68030. Sur 68020 (mode UAE, hors
   NeoST), `restart` retient une seule trame, comme l'ancien `dataCycle` : à signaler à l'amont.
