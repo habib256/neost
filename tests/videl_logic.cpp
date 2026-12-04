@@ -514,6 +514,102 @@ void testScan() {
         check("mode : LOF à la fin de la ligne", px(4), falconArgb(0, 8, 0));
         std::fill(ram.begin(), ram.begin() + 0x1000, 0);
     }
+    // Grille ligne à ligne : HHT et VMD écrits en cours de trame valent dès la ligne suivante
+    // (startLine, appelée par la Machine à chaque frontière de ligne). RGB 320 × 200 × 4 plans
+    // ($0022) : une ligne de 512 cycles, 4 horloges de 32 MHz par pixel, VMD = 0.
+    {
+        Videl v; program(v, kPal[1], Videl::Monitor::Rgb);
+        int64_t beam = 0;
+        v.setBeamClock([&] { return beam; });
+        for (unsigned i = 0; i < 16; ++i) setColor(v, i, int(i * 16), 0x80, 0);
+        for (int k = 0; k < 4; ++k) {                  // pixel i de chaque ligne : couleur i & 15
+            unsigned word = 0;
+            for (int bit = 0; bit < 16; ++bit)
+                if ((bit >> k) & 1) word |= 0x8000u >> bit;
+            for (int y = 0; y < 200; ++y)
+                for (int g = 0; g < 20; ++g) {
+                    ram[size_t(y * 160 + g * 8 + 2 * k)] = uint8_t(word >> 8);
+                    ram[size_t(y * 160 + g * 8 + 2 * k + 1)] = uint8_t(word);
+                }
+        }
+        v.beginFrame(kBusPal);
+        const auto t = v.frameTiming();
+        const auto& L = v.frameLayout();
+        const int d0 = t.dispStartLine;
+        const int H = d0 + 10, V = d0 + 20;            // HHT doublé, puis VMD $4
+        int line = 1;
+        auto runTo = [&](int last) {                   // lignes latchées jusqu'à `last`, rendues
+            for (; line <= last; ++line) {
+                v.startLine(line);
+                const auto lt = v.lineTiming(line);
+                if (line >= d0 && line < d0 + t.displayLines) {
+                    beam = lt.start + lt.deEnd;
+                    v.renderLine(line - d0, ram.data(), ram.size());
+                }
+            }
+        };
+        runTo(H - 1);
+        check("grille : ligne de la trame", v.lineTiming(H - 1).cycles, t.cyclesPerLine);
+        check("grille : début de ligne", v.lineTiming(H - 1).start, int64_t(H - 1) * t.cyclesPerLine);
+        w16(v, 0x82, 0x1FE);                           // HHT : demi-ligne de 512 unités
+        runTo(H + 1);
+        const auto h = v.lineTiming(H);
+        check("HHT : ligne suivante deux fois plus longue", h.cycles, 2 * t.cyclesPerLine);
+        check("HHT : DE inchangé (HDB dans la première demi-ligne)", h.deStart, t.lineStartCycle);
+        check("HHT : pixel inchangé", h.pixNum == h.pixDen, 1);
+        check("HHT : ligne d'après décalée", v.lineTiming(H + 1).start, h.start + h.cycles);
+        // Compteur vidéo et VFC au milieu du DE de la ligne H + 1, sur la grille latchée.
+        const auto h1 = v.lineTiming(H + 1);
+        beam = h1.start + (h1.deStart + h1.deEnd) / 2;
+        const uint32_t c = v.counter();
+        check("HHT : compteur dans la ligne H + 1", c > uint32_t(11 * 160) && c < uint32_t(12 * 160), 1);
+        beam = h1.start + 10;
+        check("HHT : VFC au début de la ligne H + 1", r16(v, 0xA0), 2 * (H + 1));
+        beam = h.start + h.cycles / 2 + 10;            // seconde demi-ligne de la ligne longue
+        check("HHT : VFC dans la seconde moitié de la ligne longue", r16(v, 0xA0), 2 * H + 1);
+        check("HHT : HHC compté dans la demi-ligne longue", r16(v, 0x80), 10);
+        // Image : la ligne longue garde ses pixels à leur place.
+        const uint32_t* rowH = v.picture().data() + size_t(L.top + 10) * v.pictureWidth();
+        const uint32_t* rowH0 = v.picture().data() + size_t(L.top + 9) * v.pictureWidth();
+        check("HHT : image de la ligne longue", std::equal(rowH + L.left, rowH + L.left + L.xsize, rowH0 + L.left), 1);
+        w16(v, 0x82, 0x0FE);
+        runTo(V - 1);
+        check("HHT : retour à la ligne de la trame", v.lineTiming(V - 1).cycles, t.cyclesPerLine);
+        // Reprise d'état en pleine trame, puis la suite identique des deux côtés.
+        std::vector<uint8_t> blob;
+        { auto sv = StateArchive::saver(blob); v.serialize(sv); }
+        Videl w; w.setMonitor(Videl::Monitor::Rgb);
+        { auto ld = StateArchive::loader(blob.data(), blob.size()); w.serialize(ld);
+          check("grille : état rechargé en pleine trame", ld.ok() && ld.consumed(), 1); }
+        w.setBeamClock([&] { return beam; });
+        w16(v, 0xC2, 0x0004);                          // VMD : 2 horloges par pixel
+        w16(w, 0xC2, 0x0004);
+        const int save = line;
+        runTo(V + 1);
+        std::swap(v, w);
+        line = save;
+        runTo(V + 1);
+        std::swap(v, w);
+        const auto vl = v.lineTiming(V);
+        check("VMD : ligne de moitié", vl.cycles, t.cyclesPerLine / 2);
+        check("VMD : pixel de moitié", vl.pixNum * 2 == vl.pixDen, 1);
+        check("VMD : reprise d'état, même ligne", w.lineTiming(V).cycles == vl.cycles
+              && w.lineTiming(V + 1).start == v.lineTiming(V + 1).start, 1);
+        v.finishFrame();
+        w.finishFrame();
+        // La ligne V montre ses pixels deux par pixel de l'image : l'indice avance de 2 d'un
+        // pixel au suivant ; elle déborde à gauche de la zone active (DE plus tôt) et laisse
+        // la bordure après sa moitié.
+        const uint32_t* row = v.picture().data() + size_t(L.top + 20) * v.pictureWidth();
+        auto idxOf = [&](uint32_t c) { return int((c >> 16) & 0xFF) / 16; };
+        bool step2 = true;
+        for (int x = L.left; x < L.left + 150; ++x) step2 = step2 && ((idxOf(row[x]) + 2) & 15) == idxOf(row[x + 1]);
+        check("VMD : deux pixels de la ligne par pixel de l'image", step2, 1);
+        check("VMD : DE avancé dans la bordure gauche", row[L.left - 1] != row[0], 1);
+        check("VMD : bordure après la moitié", row[L.left + 200], row[v.pictureWidth() - 1]);
+        check("VMD : reprise d'état, même image", w.picture() == v.picture(), 1);
+        std::fill(ram.begin(), ram.end(), 0);
+    }
 }
 
 // Bordures haute et basse ligne par ligne : une écriture de la couleur 0 dans la bordure

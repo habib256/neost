@@ -306,6 +306,124 @@ def check_raster(path):
     return False, "active area not found"
 
 
+# --- Grille ligne à ligne : HHT et VMD écrits en cours de trame -------------------------------
+# Mode RGB $0022 (320 × 200, 4 plans Falcon, une ligne de 64 µs). Le programme, en superviseur
+# et IPL 7, synchronisé sur le compteur vidéo comme le cas « raster », à chaque trame :
+#   a. bordure haute : couleur 0 = rouge ;
+#   b. fin du DE de la ligne S_HHT − 1 : HHT doublé (2 × HHT + 2 : demi-ligne deux fois plus
+#      longue), puis le Timer A du MFP en mode délai (prédiviseur 64, S_TIMER comptes de
+#      26,04 µs : 1 328 µs, horloge de 2,4576 MHz indépendante de la vidéo) ; à son échéance,
+#      couleur 0 = vert, HHT rendu ;
+#   c. fin du DE de la ligne S_VMD − 1 : VMD bit 2 (deux horloges par pixel au lieu de quatre) ;
+#   d. fin de la dernière ligne : VMD rendu.
+# Jugés : (1) la première rangée dont la bordure gauche est verte. Lignes doublées dès la
+# ligne S_HHT : l'échéance tombe dans la ligne S_HHT + 10 (1 318 µs / 127,7 µs), la rangée
+# S_HHT + 11 est la première verte ; un HHT pris à la trame suivante la mettrait en S_HHT + 21.
+# (2) Les lignes ≥ S_VMD montrent deux pixels de la ligne par pixel de l'image : les barres de
+# 8 pixels de l'image écrite y font 4 pixels, et la seconde moitié de la zone active est de la
+# bordure (verte). [D] Falcon_MiSTer rtl/falcon/falcon_videl.sv @ 03d7ec28 : registres
+# horizontaux et largeur de pixel latchés au début de chaque ligne ; Hatari, qui rend à la VBL,
+# n'est pas un juge de ce cas. [F] Aucune mesure sur un Falcon : vérité terrain du modèle.
+S_HHT, S_VMD, S_TIMER = 30, 120, 51
+
+
+def scan_program():
+    image = image_bytes(RASTER_W, RASTER_H, 4)
+    pal = b"".join(struct.pack(">I", (r << 24) | (g << 16) | b)
+                   for r, g, b in (RED if i == 0 else palette_rgb(i) for i in range(16)))
+    code = []
+    def w16(*ws):
+        code.extend(ws)
+    def falcon_long(rgb):
+        r, g, b = rgb
+        v = (r << 24) | (g << 16) | b
+        return v >> 16, v & 0xFFFF
+    def wait(target, op):
+        w16(0x0148, 0x0000, 0xB0BC, (target << 8) >> 16, (target << 8) & 0xFFFF, op)
+    w16(0x3F3C, RASTER_MODE, 0x3F3C, 3)               # Setscreen(ecran, ecran, 3, mode)
+    w16(0x2F3C, SCREEN >> 16, SCREEN & 0xFFFF, 0x2F3C, SCREEN >> 16, SCREEN & 0xFFFF)
+    w16(0x3F3C, 5, 0x4E4E, 0x4FEF, 14)
+    w16(0x42A7, 0x3F3C, 0x0020, 0x4E41, 0x5C8F)       # Super(0)
+    w16(0x46FC, 0x2700)                               # move.w #$2700,sr
+    pal_at = len(code)
+    w16(0x41FA, 0)                                    # lea palette(pc),a0
+    w16(0x43F8, 0x9800, 0x303C, 15, 0x22D8, 0x51C8, 0xFFFC)    # 16 couleurs Falcon
+    img_at = len(code)
+    w16(0x41FA, 0)                                    # lea image(pc),a0
+    w16(0x227C, SCREEN >> 16, SCREEN & 0xFFFF)
+    longs = len(image) // 4
+    w16(0x203C, longs >> 16, longs & 0xFFFF, 0x22D8, 0x5380, 0x66FA)
+    w16(0x3C38, 0x8282, 0x3E38, 0x82C2)               # move.w HHT,d6 ; move.w VMD,d7
+    w16(0x3A06, 0xDA45, 0x5445)                       # d5 = 2 × HHT + 2
+    w16(0x3807, 0x0044, 0x0004)                       # d4 = VMD | 4
+    w16(0x11FC, 0x0000, 0xFA19, 0x11FC, S_TIMER, 0xFA1F)   # Timer A arrêté, TADR
+    w16(0x08B8, 0x0005, 0xFA13, 0x08F8, 0x0005, 0xFA07)    # IMRA masqué, IERA validé
+    w16(0x23FC, 0x5649, 0x444C, MARK >> 16, MARK & 0xFFFF)   # témoin 'VIDL'
+    w16(0x41F8, 0x8205)                               # lea $FFFF8205.w,a0
+    top = len(code)
+    wait(SCREEN, 0x66F4)                              # a.
+    w16(0x21FC, *falcon_long(RED), 0x9800)
+    wait(SCREEN + S_HHT * 160, 0x65F4)                # b.
+    w16(0x31C5, 0x8282)                               # HHT doublé
+    w16(0x11FC, 0x00DF, 0xFA0B, 0x11FC, 0x0005, 0xFA19)    # IPRA bit 5 effacé ; délai /64
+    w16(0x0838, 0x0005, 0xFA0B, 0x67F8)               # attente de l'échéance
+    w16(0x21FC, *falcon_long(GREEN), 0x9800)
+    w16(0x11FC, 0x0000, 0xFA19, 0x11FC, S_TIMER, 0xFA1F)
+    w16(0x31C6, 0x8282)                               # HHT rendu
+    wait(SCREEN + S_VMD * 160, 0x65F4)                # c.
+    w16(0x31C4, 0x82C2)
+    wait(SCREEN + RASTER_H * 160, 0x65F4)             # d.
+    w16(0x31C7, 0x82C2)
+    w16(0x6000, (2 * (top - len(code) - 1)) & 0xFFFF) # bra top
+    text_len = 2 * len(code)
+    code[pal_at + 1] = (text_len - 2 * (pal_at + 1)) & 0xFFFF
+    code[img_at + 1] = (text_len + len(pal) - 2 * (img_at + 1)) & 0xFFFF
+    text = b"".join(struct.pack(">H", x & 0xFFFF) for x in code) + pal + image + bytes(4)
+    head = struct.pack(">HIIIIIIH", 0x601A, len(text), 0, 0, 0, 0, 0, 0)
+    return head + text + bytes(4)
+
+
+def check_scan(path):
+    """Rend (succès, description) : rangée de l'échéance du Timer A, barres des lignes VMD."""
+    W, H, px = _read_ppm(path)
+    def at(x, y):
+        i = (y * W + x) * 3
+        return tuple(px[i:i + 3])
+    red, green = raster_color(0, RED), raster_color(0, GREEN)
+    index = {raster_color(i, RED): i for i in range(1, 16)}
+    index[red] = index[green] = 0
+    probes = [(0, 0), (8, 0), (RASTER_W - 1, 0), (5, S_HHT - 1), (9, 3), (16, 7),
+              (RASTER_W - 1, S_HHT - 1), (100, 17)]
+    for oy in range(H - RASTER_H + 1):
+        for ox in range(1, W - RASTER_W + 1):
+            if not all(index.get(at(ox + x, oy + y), -1) == index_at(x, y, 4) for x, y in probes):
+                continue
+            first = next((y for y in range(RASTER_H) if at(0, oy + y) == green), None)
+            lo, hi = S_HHT + 9, S_HHT + 13
+            timer_ok = first is not None and lo <= first <= hi
+            # Barres : longueur des plages d'un même indice, hors première et dernière.
+            def runs(y, x0, x1):
+                seq = [index.get(at(ox + x, oy + y), -1) for x in range(x0, x1)]
+                out, n = [], 1
+                for a, b in zip(seq, seq[1:]):
+                    if a == b:
+                        n += 1
+                    else:
+                        out.append(n)
+                        n = 1
+                return out[1:]
+            before = {r for y in range(S_HHT - 8, S_HHT - 2) for r in runs(y, 0, 300)}
+            after = {r for y in range(S_VMD + 2, RASTER_H - 1) for r in runs(y, 0, 140)}
+            tail = all(at(ox + x, oy + y) == green
+                       for y in range(S_VMD + 2, RASTER_H - 1) for x in range(170, RASTER_W))
+            ok = timer_ok and before == {8} and after == {4} and tail
+            return ok, (f"active at ({ox},{oy}); first green left border at row {first} "
+                        f"(expected {lo + 2}, {lo}..{hi}; {S_HHT + 21} if HHT waited for the next "
+                        f"frame); bar runs before {sorted(before)}, after VMD {sorted(after)}, "
+                        f"second half of VMD lines {'border' if tail else 'NOT border'}")
+    return False, "active area not found"
+
+
 def find_active(path, w, h, bpp, ste, scales):
     """Cherche la zone active (origine, échelle) ; rend (x, y, sx, sy, accord) ou None."""
     W, H, px = _read_ppm(path)
@@ -440,6 +558,22 @@ def main():
             total_extra += 1
             print(f"{'PASS' if ok else 'FAIL'}: {rom.name} rgb mid-line palette and mode change "
                   f"between lines [{hz}], {desc}")
+            if not args.keep:
+                for f in d.iterdir():
+                    if f.is_file():
+                        f.unlink()
+            # Grille ligne à ligne : HHT et VMD en cours de trame.
+            d = work / f"{rom.stem}-scan"
+            d.mkdir(exist_ok=True)
+            disk = d / "scan.st"
+            write_floppy(disk, {"AUTO/SCAN.PRG": scan_program()})
+            shot = d / "neost.ppm"
+            ran, hz = run_neost(rom, disk, "rgb", frames, shot)
+            ok, desc = check_scan(shot) if ran and shot.is_file() else (False, "program did not run")
+            fails += not ok
+            total_extra += 1
+            print(f"{'PASS' if ok else 'FAIL'}: {rom.name} rgb HHT and VMD written mid-frame "
+                  f"[{hz}], {desc}")
             if not args.keep:
                 for f in d.iterdir():
                     if f.is_file():

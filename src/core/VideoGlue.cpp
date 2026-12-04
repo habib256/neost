@@ -71,6 +71,10 @@ int64_t Shifter::timerBFrameCycleForLine(int line, bool startOfLine) {
 // réel de la machine Glue compris — port de Video_TimerB_GetPosFromDE appliqué à
 // ShifterLines[n]. Hors trame à écritures freq/res : défaut global historique.
 int Shifter::timerBPosForLine(int line, bool startOfLine) {
+    if (videlGrid()) {   // Falcon : DE de la ligne latchée (Videl::startLine)
+        const Videl::LineTiming lt = videlLine(line);
+        return startOfLine ? lt.deStart : lt.deEnd;
+    }
     if (nativeTiming()) return timerBLinePos(startOfLine);
     if (frameMode_ != Mode::High && !glue_.syncWrites.empty()
         && line >= 0 && static_cast<std::size_t>(line) + 1 < glue_.lines.size()) {
