@@ -822,15 +822,18 @@ Une feuille `.cue` (CDRWIN) décrit un disque mixte : `FILE` BINARY, MOTOROLA ou
   volume par port, `20 log(niveau/256)` ; Immed vaut toujours 1.
 - [B] Lire des données dans une piste audio : BLANK CHECK / `64h` en SCSI (SCSI-2 § 14.1.7),
   ILLEGAL REQUEST / `64h` en ATAPI (MMC). READ CD sert les tranches du secteur brut de la
-  table 39 de MMC, le sous-canal Q formaté et des pointeurs C2 nuls ; l’EDC/ECC d’une image
-  de 2 048 octets n’est pas recalculé, la demande est refusée.
+  table 39 de MMC, des pointeurs C2 nuls puis le sous-canal Q formaté, seuls ou ensemble ;
+  l’EDC/ECC d’une image de 2 048 octets n’est pas recalculé, la demande est refusée.
 - La position avance de 75 secteurs par seconde de temps machine. Elle se calcule à la date
   de chaque commande et de chaque échantillon, sans événement du Scheduler.
 
-Le son sort par la prise analogique du lecteur. Le Falcon n’a ni baie de CD interne ni
-entrée auxiliaire. [B] Le Toolkit Falcon030, Hardware.33 (2/1/93), branche la sortie ligne
-d’un lecteur de CD sur la prise micro, à travers 200 kΩ. Le son passe alors par l’ADC du
-codec et `$FF8938` doit choisir le micro ; TOS choisit le PSG. Le TT n’a pas d’entrée audio.
+Le son sort par la prise analogique du lecteur. Le Falcon n’a pas de baie de CD interne.
+[B] Le Toolkit Falcon030, Hardware.33 (2/1/93), branche la sortie ligne d’un lecteur de CD
+sur la prise micro, à travers 200 kΩ. Le son passe alors par l’ADC du codec et `$FF8938`
+doit choisir le micro ; TOS choisit le PSG. Le Falcon a aussi une entrée « Audio In » sur la
+prise moniteur ([B] Service Guide § 2.2.1.7), mêlée au PSG avant le codec (§ 2.2.2.1) :
+elle n’est pas modélisée, et `line` en tient lieu, sans passer par le codec [F]. Le TT n’a
+pas d’entrée audio d’après la chaîne du FSM § 2.3.2 (PSG et son DMA vers le LMC1992).
 D’où trois réglages, hors état (`--cd-audio`, `cd_audio=`, liste *CD audio* du GUI, option
 `neost_cd_audio` de libretro) :
 

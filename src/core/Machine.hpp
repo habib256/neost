@@ -566,8 +566,12 @@ public:
     //          signal (such as the Line Out signals from a CD player) ». Le son passe alors par
     //          $FF8938 (voie micro), le gain de l'ADC et l'additionneur : TOS choisit le PSG
     //          sur les deux voies, le CD n'est entendu que si le logiciel choisit le micro.
-    //          Le Falcon n'a pas de baie de CD interne ni d'entrée auxiliaire ([B] Service
-    //          Guide C303062-001 § 1.2.2 : prises stéréo, SCSI II, pas d'autre entrée audio).
+    //          Le Falcon n'a pas de baie de CD interne. Il a en revanche une entrée « Audio In »
+    //          sur la prise moniteur ([B] Service Guide C303062-001 § 2.2.1.7, liste des
+    //          broches), mêlée au PSG avant le codec (§ 2.2.2.1 : « The three sound channel
+    //          outputs are mixed, along with Audio In, and sent to the CODEC IC »). Elle n'est
+    //          pas modélisée : un CD branché là passerait, mono, par la voie PSG de l'ADC
+    //          (entendu sous TOS, qui choisit le PSG) ; Line en est une approximation [F].
     //   Off  : non branchée.
     enum class CdAudioRoute : uint8_t { Line = 0, Mic = 1, Off = 2 };
     void setCdAudioRoute(CdAudioRoute r) { cdRoute_ = r; }
