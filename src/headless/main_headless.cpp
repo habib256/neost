@@ -110,7 +110,8 @@ void usage() {
         "                    the save, so that it falls inside a frame (and inside a transfer)\n"
         "  --state-test-when WHAT  Falcon030, with --save-state-test: then keep stepping (at most\n"
         "                    20 million instructions) until WHAT is in progress: ide, scsi,\n"
-        "                    sound or dsp. Fails if it never happens\n"
+        "                    sound, dsp or cdaudio (a CD drive playing audio; tt too).\n"
+        "                    Fails if it never happens\n"
         "  --cpu CORE        68000 core: moira (the only one, cycle-exact)\n"
         "  --machine TYPE    profile: st, megast, ste (default), megaste, tt or falcon (experimental)\n"
         "  --mono            monochrome monitor (TT: 1280x960 ECL; Falcon030: --monitor mono)\n"
@@ -222,11 +223,15 @@ void usage() {
         "  --ide-order ID=O  byte order of the IDE image ID (0 master, 1 slave): auto\n"
         "                    (default: 68030 order recognised by its AHDI table), ata\n"
         "                    (drive order) or cpu (68030 order, words swapped on access)\n"
-        "  --ide-cd ID=ISO   Falcon IDE unit ID (0 master, 1 slave) is an ATAPI CD-ROM\n"
-        "                    drive holding the ISO 9660 image (2048-byte blocks, read\n"
-        "                    only); ID= alone: drive without a disc\n"
-        "  --scsi-cd ID=ISO  TT or Falcon SCSI target ID (0-6) is a CD-ROM drive (same\n"
-        "                    image format); ID= alone: drive without a disc\n"
+        "  --ide-cd ID=IMG   Falcon IDE unit ID (0 master, 1 slave) is an ATAPI CD-ROM\n"
+        "                    drive holding the disc image: .iso (ISO 9660, 2048-byte\n"
+        "                    blocks) or .cue sheet (data and audio tracks, .bin/.wav),\n"
+        "                    read only; ID= alone: drive without a disc\n"
+        "  --scsi-cd ID=IMG  TT or Falcon SCSI target ID (0-6) is a CD-ROM drive (same\n"
+        "                    image formats); ID= alone: drive without a disc\n"
+        "  --cd-audio R      where the CD drives' analog audio goes: line (default; line\n"
+        "                    out mixed into the machine's line/headphone output), mic\n"
+        "                    (Falcon microphone jack, through the codec ADC), off\n"
         "  --acsi IMG        ACSI hard disk image (target 0): TOS reads the partition\n"
         "                    table and mounts C:/D:… (alias --hd; port of hdc.c).\n"
         "                    Not on the Falcon030, which has no ACSI port (--ide, --scsi)\n"
@@ -1676,6 +1681,7 @@ int main(int argc, char** argv) {
     std::array<bool, 2> ideCdSet{};
     int scsiCdId = -1;                           // --scsi-cd ID=ISO : lecteur SCSI (TT, Falcon)
     std::string scsiCdIso;
+    std::string cdAudioArg;                      // --cd-audio line|mic|off (cd_audio= du cfg)
     bool        modemFlag      = false;          // --modem : modem Hayes sur l'USART
     bool        ethernecFlag   = false;          // --ethernec : NE2000 port cartouche
     bool        netusbeeFlag   = false;          // --netusbee : NE2000 + ISP1160 port cartouche
@@ -1971,6 +1977,11 @@ int main(int argc, char** argv) {
                 badArg(a, v.c_str(), "0= to 6= then an ISO image (nothing: drive without a disc; 7 is the computer)");
             scsiCdId = v[0] - '0';
             scsiCdIso = v.substr(2);
+        }
+        else if (!std::strcmp(a, "--cd-audio")) {
+            cdAudioArg = next(a);
+            if (cdAudioArg != "line" && cdAudioArg != "mic" && cdAudioArg != "off")
+                badArg(a, cdAudioArg.c_str(), "line, mic or off");
         }
         else if (!std::strcmp(a, "--modem"))           modemFlag = true;
         else if (!std::strcmp(a, "--modem-listen"))    modemListen = next(a);
@@ -2429,6 +2440,7 @@ int main(int argc, char** argv) {
                 scsiCdId = fc.scsiCdId;
                 scsiCdIso = resolve(fc.scsiCdIso);
             }
+            if (cdAudioArg.empty()) cdAudioArg = fc.cdAudio;
             // Fiche MIDI OUT→IN du GUI (menu Machine) : branchée dès le boot, comme
             // App::applyConfig. Oubliée jusqu'au 2026-11-12 — un rejeu de séquenceur
             // configuré en boucle MIDI tournait câble débranché.
@@ -2515,8 +2527,9 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--state-test-steps")) stateTestSteps = long(argInt(a, next(a), 1, 100000000LL));
         else if (!std::strcmp(a, "--state-test-when")) {
             const char* v = next(a);
-            if (std::strcmp(v, "ide") && std::strcmp(v, "scsi") && std::strcmp(v, "sound") && std::strcmp(v, "dsp"))
-                badArg(a, v, "ide, scsi, sound or dsp");
+            if (std::strcmp(v, "ide") && std::strcmp(v, "scsi") && std::strcmp(v, "sound") && std::strcmp(v, "dsp")
+                && std::strcmp(v, "cdaudio"))
+                badArg(a, v, "ide, scsi, sound, dsp or cdaudio");
             stateTestWhen = v;
         }
         else if (!std::strcmp(a, "--save-state")) saveStatePath = next(a);
@@ -3061,6 +3074,16 @@ int main(int argc, char** argv) {
     }
     if (machine.bus.machine == MachineType::Falcon && (machine.ide.present(0) || machine.ide.present(1)))
         std::fprintf(stderr, "[headless] Falcon IDE: %d partition(s) detected\n", machine.ide.partitionCount());
+    // Son des lecteurs de CD (--cd-audio, cd_audio= du cfg) : configuration, hors état.
+    // Le cfg est commun aux machines : « mic » choisi sur le Falcon reste écrit pour le TT, où
+    // il ne mène nulle part (pas d'entrée audio) — un avertissement, pas un échec.
+    if (!cdAudioArg.empty()) {
+        if (cdAudioArg == "mic" && machine.bus.machine != MachineType::Falcon)
+            std::fprintf(stderr, "[headless] WARNING: CD drive audio on the microphone jack: this machine has "
+                                 "none (Falcon030 only), the CD is not heard\n");
+        machine.setCdAudioRoute(Machine::cdAudioRouteNamed(cdAudioArg));
+        std::fprintf(stderr, "[headless] CD drive audio: %s\n", cdAudioArg.c_str());
+    }
     // Disque dur ACSI (--acsi/--hd) : le TOS détecte le périphérique, lit la table de
     // partitions et monte les partitions FAT (C:, D:…). Indépendant du GEMDOS HD.
     // Image introuvable : même règle que --disk — le run échoue au lieu de démarrer
@@ -3656,11 +3679,13 @@ int main(int argc, char** argv) {
             if (stateTestWhen == "ide")   return machine.ide.transferring();
             if (stateTestWhen == "scsi")  return machine.bus.ttScsi.dmaBytesLeft() != 0;
             if (stateTestWhen == "sound") return machine.xbar.playing() || machine.xbar.recording();
+            if (stateTestWhen == "cdaudio") return machine.cdAudioPlaying();
             return machine.dsp.runState() == Dsp56001::Run::Normal;
         };
         if (!stateTestWhen.empty()) {
-            if (machType != MachineType::Falcon && !(machType == MachineType::Tt && stateTestWhen == "scsi")) {
-                std::fprintf(stderr, "[save-state-det] --state-test-when needs --machine falcon (scsi: tt too)\n");
+            if (machType != MachineType::Falcon
+                && !(machType == MachineType::Tt && (stateTestWhen == "scsi" || stateTestWhen == "cdaudio"))) {
+                std::fprintf(stderr, "[save-state-det] --state-test-when needs --machine falcon (scsi, cdaudio: tt too)\n");
                 return 2;
             }
             long n = 0;

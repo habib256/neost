@@ -120,10 +120,12 @@ Depuis le 2026-12-04, chaque frontend propose le TT030 avec l’EmuTOS 512 Kio e
 - **Paquets** macOS, AppImage, Windows et Raspberry Pi (`packaging/stage_free_data.sh`) et
   paquet libretro (`system/neost`, entrée `firmware2` du `.info`).
 - **Android** : entrées « EmuTOS 512K US/FR - TT030 (experimental) » de la page ROM ;
-  réglages RAM (2, 4, 10 Mio), moniteur (VGA couleur, mono 1280 × 960) et sortie écoutée
-  ([README du paquet](../packaging/android/README.md#réglages-du-tt030-et-du-falcon030)).
-- **Web** : `?machine=tt`, RAM 2, 4 ou 10 Mio (défaut 4), bouton *Screen* pour le
-  moniteur mono. Pas de TT-RAM ni de disque SCSI sur ces deux frontends.
+  réglages RAM (2, 4, 10 Mio), TT-RAM (aucune, 4, 16 Mio), moniteur (VGA couleur, mono
+  1280 × 960) et sortie écoutée ; page DRIVES : disque dur sur la cible SCSI 0, disque compact
+  sur la cible 6 ([README du paquet](../packaging/android/README.md#réglages-du-tt030-et-du-falcon030)).
+- **Web** : `?machine=tt`, RAM 2, 4 ou 10 Mio (défaut 4), TT-RAM `?ttram=4m|16m` (liste de la
+  page), bouton *Screen* pour le moniteur mono ; *Hard disk image…* (SCSI 0) et *CD image…*
+  (SCSI 6).
 - **Borne** : `machine=tt` dans `neost.cfg` ([KIOSK.md](KIOSK.md#tt030-et-falcon030)).
 
 Le quartz est partout celui du headless : `resolveQuartz` impose l’oscillateur unique de
@@ -629,8 +631,12 @@ en entier puis rejeté par MESSAGE REJECT ; la cible reste asynchrone et passe
 ### Lecteur de CD-ROM
 
 `--scsi-cd N=disque.iso` branche un lecteur de CD-ROM sur l’ID N (0 à 6) : une cible
-de type 5 à blocs de 2 048 octets, image ISO en lecture seule, sur le même jeu de
-commandes MMC que l’ATAPI du Falcon. Les commandes, les sources et les limites sont
+de type 5 à blocs de 2 048 octets, image ISO ou feuille `.cue` en lecture seule, sur le même
+jeu de commandes MMC que l’ATAPI du Falcon. Il joue les pistes audio d’une feuille `.cue`.
+Le TT n’a aucune entrée audio : la sortie ligne du lecteur est mêlée côté hôte à la sortie
+ligne du TT (`--cd-audio line`, défaut), ou n’est pas branchée (`off`). [B] TT030 Field
+Service Manual C302483-001 § 2.3.2 : seuls le PSG et le son DMA entrent dans le LMC1992.
+Le haut-parleur interne n’entend donc pas le CD. Les commandes, les sources et les limites sont
 décrites dans FALCON_BRINGUP.md, section « Lecteur de CD-ROM ». Le RST du bus SCSI
 lève l’unit attention et PREVENT ([B] SCSI-2 § 7.9 et § 9.2.4 c), comme la mise
 sous tension.

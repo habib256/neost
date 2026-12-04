@@ -21,6 +21,7 @@
 // =============================================================================
 #pragma once
 #include <cstdint>
+#include <functional>
 #include <vector>
 
 class YM2149;
@@ -41,6 +42,10 @@ struct FalconAudio {
     // 2 haut-parleur interne (mono, coupé par XSPKON). Hors état : choix de l'hôte.
     // Sur TT : 0 sortie ligne (prises RCA), 2 haut-parleur interne coupé par PA6 du PSG.
     uint8_t output = 0;
+    // Entrée ligne mêlée côté hôte (sortie ligne des lecteurs de CD, Machine::cdAnalogOut),
+    // échantillonnée à la date de chaque échantillon rendu ; ajoutée à la sortie ligne/casque
+    // seulement (output 0). Nulle : rien.
+    std::function<void(int64_t date, float& left, float& right)> lineIn;
 };
 
 // Tampons de travail, réutilisés d'une trame à l'autre (zéro allocation en régime

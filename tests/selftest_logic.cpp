@@ -1987,6 +1987,22 @@ static void testConfigParser() {
         writeConfigKeys(none, defaults, false);
         checkStr("cfg : aucune clé de CD-ROM sans lecteur",
                  none.str().find("_cd=") == std::string::npos ? "none" : "written", "none");
+        checkStr("cfg : cd_audio= absent par défaut (line)",
+                 none.str().find("cd_audio=") == std::string::npos ? defaults.cdAudio : "written", "line");
+        Config cue;
+        cue.scsiCdId = 4;
+        cue.scsiCdIso = "/cd/mixed mode.cue";
+        cue.cdAudio = "mic";
+        std::ostringstream cueOut;
+        writeConfigKeys(cueOut, cue, false);
+        std::istringstream cueIn(cueOut.str());
+        Config cueBack;
+        while (std::getline(cueIn, line)) parseConfigLine(cueBack, line);
+        checkStr("cfg : scsi_cd= avec une feuille .cue, cd_audio=mic relus",
+                 std::to_string(cueBack.scsiCdId) + "|" + cueBack.scsiCdIso + "|" + cueBack.cdAudio,
+                 "4|/cd/mixed mode.cue|mic");
+        parseConfigLine(cueBack, "cd_audio=loud");
+        checkStr("cfg : cd_audio= inconnu → line", cueBack.cdAudio, "line");
     }
     {
         // Port du modem et appels entrants (page Network) : modem_port= et modem_listen=.
@@ -4783,11 +4799,20 @@ static void testAndroidRoms() {
         const AndroidHw def;
         checkStr("machine.cfg : défauts", formatAndroidHw(def),
                  "tt_mem=4m\ntt_monitor=color\ntt_output=line\n"
-                 "falcon_mem=4m\nfalcon_monitor=vga\nfalcon_output=headphone\n");
+                 "falcon_mem=4m\nfalcon_monitor=vga\nfalcon_output=headphone\ntt_fast_ram=0\n");
         AndroidHw hw;
         hw.ttMem = 2; hw.ttMonitor = 1; hw.ttOutput = 1;
         hw.falconMem = 0; hw.falconMonitor = 3; hw.falconOutput = 2;
+        hw.ttFastRam = 2;
+        hw.ttHd = "/sdcard/Android/data/x/files/Boot Disk.scsi";
+        hw.falconHd = "/data/f.ide";
+        hw.cd = "/sdcard/Android/data/x/files/Game (CD).cue";
         checkBool("machine.cfg : aller-retour", parseAndroidHw(formatAndroidHw(hw)) == hw, true);
+        checkInt("TT-RAM de 16 Mio : acceptée par Machine::setTtRamSize (4 ou 16 Mio)",
+                 int(androidTtRamBytes(hw) >> 20), 16);
+        checkInt("pas de carte de TT-RAM par défaut", int(androidTtRamBytes(def)), 0);
+        checkBool("page DRIVES : .cue et .iso", androidCdExt(".cue") && androidCdExt(".iso"), true);
+        checkBool("page DRIVES : une ROM .img n'est pas un disque dur", androidHardDiskExt(".img"), false);
         checkBool("machine.cfg : vide -> défauts", parseAndroidHw("") == def, true);
         const AndroidHw bad = parseAndroidHw("tt_mem=3m\r\nfalcon_monitor=ecl\ngarbage\n falcon_mem = 14m \r\n");
         checkInt("machine.cfg : valeur inconnue ignorée", bad.ttMem, def.ttMem);

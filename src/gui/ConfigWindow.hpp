@@ -99,6 +99,7 @@ struct ConfigUi {
     std::array<std::string, 2> reqIdeOrder;      // Falcon : auto, ata ou cpu ("" = rien)
     std::array<CdRequest, 2> reqIdeCd;           // Falcon : lecteur ATAPI de l'unité IDE
     CdRequest reqScsiCd;                         // TT et Falcon : lecteur SCSI
+    std::string reqCdAudio;                      // son des lecteurs : line, mic, off ("" = rien)
     std::string reqFalconMonitor;        // Falcon : vga, rgb, tv ou mono ("" = rien)
     // Sortie écoutée (page Sound) : falcon_output= et tt_output= ("" = rien).
     std::string reqFalconOutput, reqTtOutput;
