@@ -338,6 +338,11 @@ void Crossbar::slotDmaPlay(unsigned slot, int64_t date) {
     // [D] Hatari crossbar.c:1662-1683 @ a03cd7c3 : handshake DMA → réception DSP. Une
     // fois que le DSP a demandé un mot (PC4, dspSsiPlayRequest), un mot ne passe que par
     // demande. Avant la première demande, le flux est continu.
+    // Le DSP est paresseux : il n'a peut-être pas encore exécuté, à cette date, l'écriture
+    // de PC4 qui réclame le mot. Le synchroniser AVANT de lire les drapeaux, sinon une
+    // demande faite depuis le dernier échange n'est vue qu'au prochain accès hôte ou à la
+    // VBL (relecture du 2026-12-04 : ~1 mot par trame au lieu d'un par créneau).
+    if (playHandshakeToDsp() && dspSync_) dspSync_(date);
     const bool hs = playHandshakeToDsp() && playHsMaster_;
     if (hs && !playHsFrame_) return;
 
@@ -388,8 +393,10 @@ void Crossbar::slotDspXmit(unsigned slot, int64_t date) {
     // [D] Hatari crossbar.c:1509-1563 et 1831-1853 @ a03cd7c3.
     if (recordHandshakeFromDsp()) {
         // DMA enregistrement maître, DSP esclave : un mot par synchro de trame (SC2/TX).
-        if (!rec_.running || !recHsFrame_) return;
+        // Synchronisé AVANT de lire recHsFrame_ (même raison que slotDmaPlay).
+        if (!rec_.running) return;
         if (dspSync_) dspSync_(date);
+        if (!recHsFrame_) return;
         const uint32_t data = dsp_->ssiTransmit();
         recHsFrame_ = false;
         recordWord(uint16_t(data), date);

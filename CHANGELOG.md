@@ -23,6 +23,12 @@
   d'accueil. Hatari a03cd7c3 arrive ~3 s plus tard : son octet IDE pair rend `$FF`, et
   EmuTOS attend 3 s une interface « câble croisé » qui semble occupée ; la valeur réelle est
   [F] (`docs/FALCON_BRINGUP.md` § EmuTOS 512 Kio).
+- **Handshake SSI avec un DSP paresseux.** Le Crossbar lisait les drapeaux de demande du DSP
+  (PC4 en lecture DMA → DSP, synchro de trame en enregistrement) avant de le synchroniser :
+  une demande faite depuis le dernier échange n'était vue qu'au prochain accès hôte ou à la
+  VBL, soit ~1 mot par trame vidéo. Le DSP est désormais synchronisé avant la lecture ;
+  `tests/crossbar_logic.cpp` le vérifie sans aucun appel manuel au DSP (120 mots en 10 000
+  unités contre 0 avant).
 
 ## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
 

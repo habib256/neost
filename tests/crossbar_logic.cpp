@@ -458,6 +458,49 @@ void testDspLink() {
     }
 }
 
+// Handshake sans aucun appel manuel au DSP : il n'avance que lorsque le Crossbar le
+// synchronise (comme dans la machine, hors accès hôte et VBL). Le programme réclame un mot
+// (PC4), attend RDF, lit RX, recommence. Chaque créneau doit synchroniser le DSP AVANT de
+// lire le drapeau de demande, sinon la demande suivante n'est jamais vue (relecture
+// 2026-12-04 : ~1 mot par trame vidéo dans la machine, ici 1 mot en tout).
+void testDspHandshakeLazy() {
+    Bench h;
+    Dsp56001 d;
+    d.skipBootstrap();
+    const uint32_t prog[] = {
+        enc::movepImm(0x2c), 0x004000,          // CRA : WL 16 bits
+        enc::movepImm(0x2d), 0x003000,          // CRB : TE + RE
+        enc::movepImm(0x23), 0x000010,          // PCDDR : PC4 en sortie (handshake)
+        enc::movepImm(0x25), 0x000010,          // 6 : PCD bit 4 = demande d'un mot
+        enc::jclrPp(0x2e, 7), 0x000008,         // 8 : attendre RDF
+        enc::movepReg(false, dsp56k::DSP_REG_A, 0x2f),   // 10 : lire RX
+        enc::jmp(6),
+    };
+    uint16_t at = 0;
+    for (uint32_t w : prog) d.poke(Dsp56001::P, at++, w);
+    int syncs = 0;
+    h.x.attachDsp(&d, [&](int64_t date) {
+        ++syncs;
+        d.runUntil(uint64_t(date) * Dsp56001::kCyclesPerBusUnit);
+    });
+    for (int i = 0; i < 0x400; ++i) h.ram[0x10000 + i] = uint8_t(i);
+    h.w8(0x35, 1);
+    h.w16(0x30, 0x0080);   // DSP connecté ; DMA 25 MHz, handshake
+    h.w16(0x32, 0x0080);   // réception DSP ← DMA, connectée, handshake
+    h.w8(0x21, 0x40);
+    h.setFrame(0x10000, 0x10400);
+    h.w8(0x01, 0x01);
+    h.run(2000);
+    const uint32_t c0 = h.counter();
+    h.run(12000);
+    const uint32_t c1 = h.counter();
+    // 25,175 MHz / 256 / 2 = 49,2 kHz stéréo : une trame de deux créneaux toutes les
+    // ~163 unités, donc ~122 créneaux en 10 000 unités, un mot de 16 bits par demande et
+    // par créneau (mesuré : 120 mots ; 0 avant la correction).
+    check("handshake paresseux : le DMA avance mot après mot", (c1 - c0) >= 2 * 100, 1);
+    check("handshake paresseux : pas plus d'un mot par créneau", (c1 - c0) <= 2 * 124, 1);
+}
+
 // ---- Registres, décodage, microwire, reset du codec ---------------------------------------
 void testRegisters() {
     Bench b;
@@ -583,6 +626,7 @@ int testCrossbar() {
     testLines();
     testRecord();
     testDspLink();
+    testDspHandshakeLazy();
     testRegisters();
     testRender();
     testSerialize();
