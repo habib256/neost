@@ -361,8 +361,11 @@ d'Entracte (EXA, 1996), qui exige 16 641 à 16 896 tours de `tst.w $468.w / bne.
   calcul d'adresse (tableau § 11.6.1) une horloge quand sa queue vaut 1 ou 2, rien quand
   elle vaut 0. Patch : `DCache::read` note `lastHit`, `readDataCache` pose
   `Moira::dataCacheHit` (lecture non à cheval), `readOp` retire une horloge de
-  `budget.penalty` pour tout mode mémoire sauf `(xxx).L`. Les modes indexés au format
-  complet (queue 0) reçoivent aussi la remise : leur format n'est pas distingué.
+  `budget.penalty` pour tout mode mémoire sauf `(xxx).L` et, depuis le 2026-12-05, sauf
+  les modes indexés au format complet (bit 8 de l'extension, lu avant le calcul d'adresse :
+  queue 0 pour toutes ses formes au tableau § 11.6.1 p. 11-27, doublement indirectes
+  comprises, règle 2 du § 11.4). Garde : `testFalconFullFormatCache`
+  (`tests/bus030_logic.cpp`).
 
 Calcul du § 11.3 pour la boucle d'Entracte : 3 (fea `(xxx).W` remisée) + 2 (TST) + 6 (Bcc.W
 non pris) + 2 (ADDQ) + 6 (BRA) = 19 horloges, contre 24 avant le patch. Aucun champ
@@ -371,6 +374,59 @@ sérialisé : les deux drapeaux sont transitoires, remis à faux avant chaque le
 Mesure : Entracte compte 16 792 tours (13 314 avant), dans sa fenêtre ; recette dans
 `docs/FALCON_BRINGUP.md` § Cycles de bus du 68030 (démo du corpus privé, jamais versionnée).
 Les machines 68000 n'utilisent pas ce chemin.
+
+## MC68030 : numéro du transfert d'opérande pour l'hôte (2026-12-05)
+
+Avant : l'adaptateur de NeoST (`NeostMoira::bus030Cycle`, `src/core/Cpu68k.cpp`) devinait
+la suite d'un opérande (second mot d'un mot long sur un port de 16 bits) à l'adresse
+suivante, dans la même instruction, le même sens et la même horloge. Deux opérandes
+consécutifs en mémoire (CMPM `(An)+,(An)+`, MOVEM) passaient pour un seul : 2 horloges de
+trop par opérande après le premier.
+
+[B] MC68030UM 3e éd. (sha256 `ec2a2e6c…`), § 7.2.3 tableau 7-6 : le nombre de cycles d'un
+transfert dépend de la taille de l'opérande et du port ; § 11.6 : la table compte deux
+horloges par lecture ou écriture d'opérande.
+
+Patch : `u32 Moira::operandSeq` (`Moira.h`), incrémenté à l'entrée de `read` et `write`
+(`MoiraDataflow_cpp.h`, cœur `C68020` seul, après la complétion d'un cycle par le
+gestionnaire de bus error, avant le cache de données et la découpe selon le port). Les cycles
+physiques qui portent le même numéro sont la suite d'un seul opérande ; l'hôte compare le
+numéro. Transitoire, hors état (`serialize030` et le témoin `coreChecksum` inchangés) ; le
+cœur n'en tire aucun cycle. Les machines 68000 n'y passent pas.
+
+Garde : `neost-selftest`, `testFalconOperands` (`tests/bus030_logic.cpp`) : deux CMPM.W
+`(A0)+,(A0)+` coûtent autant que deux CMPM.W `(A1)+,(A0)+` ; un registre de plus coûte 10
+horloges à MOVEM.L et 6 à MOVEM.W sur la ST-RAM du Falcon.
+
+## MC68030 : défaut à la cible de JSR, BSR, RTD et du gestionnaire d'exception ; étage B (2026-12-05)
+
+Suite de la section du 2026-12-04 (défaut de prefetch, adresse de l'étage B). Trois
+restes relevés à sa relecture :
+
+- JSR, BSR et RTD (cœur `C68020`) passent par `fullPrefetchAt` : un défaut sur les deux
+  premiers mots de la cible est pris après l'instruction (PC = cible, adresse de retour
+  empilée, `BusError::atTarget`), comme RTE, RTS, JMP, BRA, Bcc, DBcc. `jumpToVector`
+  (cœurs autres que 68000) pose `atTarget` quand le premier ou le second mot du
+  gestionnaire faute : la trame de l'exception reste sur la pile, le SR est celui du
+  superviseur, le PC empilé celui du gestionnaire. Avant : registres d'avant l'instruction
+  (JSR, BSR, RTD, TRAP refaits après le RTE) ou, pour une interruption, PC de l'instruction
+  interrompue avec le SR du superviseur (le gestionnaire d'interruption était sauté).
+- Adresse de l'étage B en SP + $24 : [B] § 8.2 p. 8-27, « the long word at SP + $24 contains
+  the address of the stage B word; the address of the stage C word is the address of the
+  stage B word minus two ». `execBusError` (68030) la pose toujours : PC + 4 sans défaut
+  d'instruction (défaut de donnée : 0 avant), l'adresse fautive pour un défaut d'étage B, et
+  l'adresse fautive + 2 avec FC + RC à la place de FB + RB quand le mot fautif est en PC + 2
+  (la branche FC était morte). Les images des étages C et B sont lues à ces deux adresses.
+  [C] NetBSD `sys/arch/atari/atari/locore.s` (netbsd-11), `Lbe4`, et Linux
+  `arch/m68k/kernel/traps.c:626-630` (`bus_error030`, master lu le 2026-12-05) : adresse de
+  la faute = étage B, moins 2 si FC (format $A : PC + 4, moins 2 si FC).
+  [F] Moira lève le défaut à la lecture du mot, pas à son usage : l'étage dit où le mot a été
+  lu, relativement au PC de la trame. Tranché par : la trame relevée sur un vrai 68030 (JMP
+  sur le dernier mot d'une page suivie d'une page invalide).
+
+Aucun état. Garde : `neost-selftest`, « 68030 sous PMMU » (`tests/tt_mmu030_logic.cpp`),
+cas 4 à 9 : JSR, BSR.L, RTD, TRAP vers une page absente, mot de l'étage C absent, défaut de
+donnée (étage B = PC + 4, image de l'étage C).
 
 ## En-têtes standard explicites (2026-11-09)
 
@@ -847,13 +903,10 @@ empilé pour choisir l'espace. Après le patch, `init` et l'installeur démarren
 [F] Avec la MMU active, un défaut de bus de l'hôte sur un prefetch porte l'adresse physique ;
 seule la MMU fournit ici l'adresse logique. [F] Le second mot à la cible (cible + 2) faute
 aussi avec PC = cible, sans attendre son usage.
-Portée (relecture du 2026-12-04) : seuls les appelants de `fullPrefetchAt` sont concernés
-(RTE, RTR, RTS, JMP, BRA, Bcc, DBcc). JSR, BSR et RTD passent par `fullPrefetch`, le saut au
-gestionnaire d'une exception aussi : une faute sur leur cible remet encore les registres
-d'avant l'instruction (PC empilé = l'instruction de saut). Sans effet pour un gestionnaire
-qui relance l'instruction (le SR ne change pas), mais la trame diffère. FC n'est jamais posé
-par Moira : la branche « FC » de `stageBAddr` est morte (pour une faute de l'étage C,
-NetBSD retranche 2 à l'adresse de l'étage B).
+Portée (relecture du 2026-12-04) : seuls les appelants de `fullPrefetchAt` étaient
+concernés (RTE, RTR, RTS, JMP, BRA, Bcc, DBcc) et la branche « FC » de `stageBAddr` était
+morte. Étendu le 2026-12-05 à JSR, BSR, RTD et au saut vers un gestionnaire d'exception,
+étage C compris (section « défaut à la cible de JSR, BSR, RTD… » plus haut).
 
 Garde : `neost-selftest`, « 68030 sous PMMU » (`tests/tt_mmu030_logic.cpp`), cas 3 : RTE vers
 une page utilisateur absente, trame relevée par le gestionnaire (SR utilisateur, PC = cible,

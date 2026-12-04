@@ -190,5 +190,7 @@ Détail et preuves → `extern/moira/NEOST_VENDOR.md`. Origine des adaptations �
 | 2026-12-04 | MC68030 : délégué `cback` (CBACK) consulté avant une rafale de remplissage des caches, défaut vrai ; surchargé pour le TT (TT-RAM seule) |
 | 2026-12-04 | MC68030 : adresse de l'étage B (SP + $24) dans la trame $B d'un défaut de prefetch ; défaut sur la cible d'un changement de flot pris après l'instruction (SR chargé, PC = cible), drapeau `BusError::atTarget` |
 | 2026-12-04 | MC68030 : BRA en 6 horloges (`execBra`, [B] MC68030 UM § 11.6.15), la colonne 68020 garde 10 ; opérande servi par le cache de données : calcul d'adresse d'une horloge plus court (`readOp`, sauf `(xxx).L`, [B] UM § 11.4 règles 1b-1c), drapeaux transitoires `Moira::dataCacheHit` et `DCache::lastHit` |
+| 2026-12-05 | MC68030 : `Moira::operandSeq`, numéro du transfert d'opérande incrémenté à l'entrée de `read`/`write` (`C68020`), lu par `bus030Cycle` pour séparer deux opérandes consécutifs ; remise du cache de données refusée au format complet de l'extension (`readOp`, [B] UM § 11.6.1 queue 0) |
+| 2026-12-05 | MC68030 : JSR, BSR, RTD par `fullPrefetchAt` et `jumpToVector` avec `atTarget` (défaut à la cible pris après l'instruction ou l'exception) ; trame $B : étage B en SP + $24 toujours posé (PC + 4 par défaut), FC + RC pour un mot fautif en PC + 2, images des étages relues à ces adresses |
 
 Le moyen le plus sûr : un `diff` de `extern/moira/Moira` contre le pin officiel, en mode 68000.
