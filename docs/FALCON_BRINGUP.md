@@ -200,6 +200,47 @@ Horloges :
   sans inversion sur 12 et 6 s, fréquences exactes à 0,002 Hz, amplitude et résidu égaux
   à ceux d'Hatari (MP3 : 1941 contre 1943, 28,2 contre 28,5 dB). Cas sans média :
   `testSsiTightSlot`, `testDspLink` (Crossbar) et `testFalconSsiOrder` (machine).
+- Quatrième cas de `run_falcon_dsp.py` (`DSPMISC.PRG`, 2026-12-04) : `Dsp_GetWordSize` (3),
+  `Dsp_GetProgAbility` (l'aptitude donnée à `Dsp_ExecProg`), `Dsp_Hf0`/`Dsp_Hf1` posés et
+  relus, `Dsp_Hf2`/`Dsp_Hf3` (recopiés par le programme DSP), `Dsp_HStat` (`$06`), deux
+  `Dsp_TriggerHC($13)` comptés par le vecteur P:$26, `Dsp_BlkWords` (extension de signe),
+  `Dsp_BlkBytes`, `Dsp_DoBlock` et `Dsp_MultBlocks` (structure `dspblock` de 10 octets) :
+  tout juste.
+- SCI (`Dsp56001Sci.cpp`, [B] UM § 11.2) : SCR, SSR, SCCR, STXA, STX/SRX, minuterie à
+  fosc / (64 · (7·SCP + 1) · (CD + 1)), émission (préambule, break, TDRE deux périodes 16×
+  après le premier bit de donnée), réception (OR, PE, FE, R8, IDLE, réveil), quatre resets.
+  [B] Toolkit Hardware.26 : « The 56001 three wire SCI port is not implemented in the
+  Atari Falcon030 » ; le connecteur DSP n'en porte pas les broches. Le silicium du DSP56001
+  l'a quand même : registres, minuterie et interruptions fonctionnent ; RXD est tenu au
+  repos et SCLK sans horloge ([F]). Les masques d'interruption sont lus dans SCR (Hatari
+  les lit dans PBC). `runUntil` s'arrête aux échéances du SCI : le saut des boucles
+  d'attente et WAIT restent exacts (selftest : même état et mêmes cycles pas à pas).
+- BCR : +wx, +wy, +wp cycles par accès externe (UM § 9.2.2, tableau A-14), `$FFFF` au reset.
+  Les chargeurs de TOS 4.04 le mettent à 0 (cinq `movep #0,x:$fffe` dans la ROM, à partir
+  de `$E4AA99`) : seuls `Dsp_ExecBoot` et les programmes qui écrivent BCR le voient.
+- ADC vers la matrice ([B] Toolkit Hardware.32, Sound.2-3) : le PSG (mono, les deux voies)
+  ou le micro, voie par voie selon `$FF8938`, avec le gain de `$FF8939`, pour le DMA
+  d'enregistrement, le DSP et la sortie externe. La saturation pose les bits 9-8 de
+  `$FF893C` ([C] EmuTOS sndstatus), effacés par le reset du codec. Le PSG est daté par une
+  sonde (`core/PsgAdcTap.hpp`) : le même générateur que la synthèse, sur la grille de
+  250 kHz, moyenné entre deux conversions, passe-haut de 20 Hz ([F]). Le micro est muet
+  (aucune capture de l'hôte) ; `--falcon-mic WAV` y joue un enregistrement depuis la mise
+  sous tension. Cas 4 de `run_falcon_sound.py` : sous TOS 4.04, `soundcmd(ADCINPUT)`,
+  `devconnect(ADC, DMAREC)` et `buffoper` enregistrent un carré du PSG de 1 958,3 Hz ;
+  relevé 1 956,7 Hz, voies égales, crête 9 133 au gain 8. Hatari a03cd7c3 n'envoie que le
+  micro de l'hôte dans la matrice : pas d'oracle sur ce chemin.
+- Mode réseau du SSI : l'émission du DSP sert max(2 × pistes de lecture, DC + 1) créneaux,
+  huit au plus ([B] UM § 11.3.2.3.7, TDE à chaque créneau ; Hardware.28, 128 périodes par
+  trame) ; l'enregistrement garde jusqu'à huit mots (`$FF8936`). `--falcon-ext-clock HZ`
+  branche une horloge sur EXCLK.
+- Juges de la scène (corpus de la 3ᵉ passe, démos libres) : Hmmm (Escape 2001) et Warum
+  (Lazer) bloquent, Hatari a03cd7c3 les joue. Cause trouvée par `NEOST_DSP_TRACE` : des
+  rafales d'écritures du 68030 au port hôte sans poignée de main vont plus vite que la
+  boucle de lecture du DSP. Hmmm envoie ses échantillons par `move.w (A1)+,(A3)` vers
+  `$FFA206`, à 4 ou 7 unités par mot, contre 20 cycles du DSP (5 unités) par lecture ; un
+  mot est écrasé dans TX, le protocole se décale et le 68030 attend HF2 sans fin. Warum
+  écrase 34 des 512 mots envoyés à la ROM de bootstrap. Le coût d'un accès du 68030 au
+  port hôte n'est pas sourcé (item du TODO « Port hôte du DSP : coût d'un accès du 68030 »).
 - Coût mesuré sur 3000 trames (50 s émulées) avec TOS 4.04, 4 Mio et sans disque, en
   headless, sur un Mac 8 Go chargé par d’autres agents :
 
