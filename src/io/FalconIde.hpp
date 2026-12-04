@@ -187,6 +187,7 @@ private:
     void abort(int unit, uint8_t error);
     void complete(int unit, uint8_t error = 0);
     void finishReset(int unit);
+    int64_t powerOnResetUs(int unit) const;   // durée de BSY après mise sous tension ou RESET-
     void signature(int unit, bool keepDev = false);
     uint8_t readyStatus(int unit) const;     // DRDY|DSC (ATA) ou DRDY (ATAPI : bit 4 = SERV)
     void startPacketCommand(int unit, uint8_t cmd);

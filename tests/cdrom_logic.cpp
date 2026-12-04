@@ -254,7 +254,7 @@ int testCdRom() {
         check("lecteur ATAPI branché", r.ide.mountCdRom(0, iso.string()), 1);
         check("unité présente", r.ide.present(0) && r.ide.isCdRom(0), 1);
         r.ide.setResetLine(false);
-        r.run(3000);
+        r.run(460000);
         // ATA/ATAPI-4 § 9.1, SFF-8020i § 6.1.1 : Status 00h, signature 14h/EBh.
         check("après reset : Status 00h", r.rd(IdeRig::CMD), 0x00);
         check("signature : 01h/01h", r.rd(IdeRig::CNT) << 8 | r.rd(IdeRig::SEC), 0x0101);

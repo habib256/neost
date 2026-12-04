@@ -49,7 +49,14 @@ constexpr uint8_t IR_COD = 0x01, IR_IO = 0x02;
 // d'époque sur le connecteur P6 d'un Falcon.
 constexpr int64_t kCommandUs = 20;     // commande sans données, IDENTIFY, erreurs
 constexpr int64_t kBlockUs   = 50;     // bloc lu ou écrit
-constexpr int64_t kResetUs   = 2000;   // reset matériel ou logiciel → signature
+constexpr int64_t kResetUs   = 2000;   // reset logiciel, diagnostic, DEVICE RESET → signature
+// [B] ATA-1 § 6.3.4 p. 23 : à la mise sous tension ou après RESET-, « Drive 0 shall allow up
+// to 450 msec for Drive 1 to assert DASP- » ; § 8.1 p. 36 (e, j) : au reset matériel, le
+// maître attend DASP- avant de lever BSY. Seul, il reste donc occupé au moins 450 ms ([B]
+// ATA-2 § 8.1.1 d p. 60 : « samples for at least 450 ms »). [F] Le reste d'un vrai reset
+// (rotation, diagnostic interne, attente de PDIAG- d'un esclave présent) : non modélisé, la
+// durée courte s'applique alors. Tranché par : une capture de BSY après IOA7 sur un Falcon.
+constexpr int64_t kLoneMasterResetUs = 450000;
 // [B] ATA/ATAPI-4 § 8.13.9 p. 99 : avec le mot 0 bits 6-5 = 10b, DRQ du paquet au plus 50 µs
 // après l'écriture de PACKET, sans INTRQ. [F] La durée elle-même (20 µs) sous cette borne.
 constexpr int64_t kPacketUs  = 20;
@@ -120,8 +127,12 @@ bool FalconIde::mount(int unit, const std::string& path) {
         neost::log::err("[ide] unit %d: image in 68030 byte order%s, words swapped on access\n", unit,
                         order == ByteOrder::Auto ? "" : " (forced)");
     powerOnUnit(unit);
-    if (!hardReset_) schedule(unit, Action::ResetDone, cycles(kResetUs));
+    if (!hardReset_) schedule(unit, Action::ResetDone, cycles(powerOnResetUs(unit)));
     return true;
+}
+
+int64_t FalconIde::powerOnResetUs(int unit) const {
+    return unit == 0 && !present(1) ? kLoneMasterResetUs : kResetUs;
 }
 
 void FalconIde::setByteOrder(int unit, ByteOrder order) {
@@ -167,7 +178,7 @@ bool FalconIde::mountCdRom(int unit, const std::string& iso) {
     else if (!cd_[unit].insert(iso)) { powerOnUnit(unit); updateIntrq(); return false; }
     atapi_[size_t(unit)] = true;
     powerOnUnit(unit);
-    if (!hardReset_) schedule(unit, Action::ResetDone, cycles(kResetUs));
+    if (!hardReset_) schedule(unit, Action::ResetDone, cycles(powerOnResetUs(unit)));
     updateIntrq();
     return true;
 }
@@ -245,7 +256,7 @@ void FalconIde::setResetLine(bool asserted) {
         if (sched_) sched_->cancel(Scheduler::IDE);
     } else {
         for (int i = 0; i < kUnits; ++i)
-            if (present(i)) schedule(i, Action::ResetDone, cycles(kResetUs));
+            if (present(i)) schedule(i, Action::ResetDone, cycles(powerOnResetUs(i)));
     }
     updateIntrq();
 }
@@ -1198,12 +1209,12 @@ void FalconIde::serialize(StateArchive& ar) {
         // block × 512 pour l'image) et de cible au transfert : jamais plus petit qu'un
         // secteur ni que le bloc dont l'écriture est attendue, jamais plus grand que
         // kMaxMultiple secteurs. L'échéance d'une action ne dépasse pas le plus long délai
-        // armé par schedule() (reset, kResetUs) : au-delà, l'IDE resterait figé.
+        // armé par schedule() (reset du maître seul, kLoneMasterResetUs) : au-delà, l'IDE resterait figé.
         ar.check(u.buf.size() >= 512 && u.buf.size() <= std::size_t(kMaxMultiple) * 512u
                      && (u.action != Action::BlockWritten
                          || (u.len == std::max<std::size_t>(512, std::size_t(u.block) * 512u)
                              && u.pos == u.len))
-                     && (u.action == Action::None || u.due <= now() + cycles(kResetUs)),
+                     && (u.action == Action::None || u.due <= now() + cycles(kLoneMasterResetUs)),
                  "Falcon IDE: invalid transfer buffer or deadline");
     }
     ar.check(drv_ <= 1, "Falcon IDE: invalid selection");

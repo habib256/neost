@@ -92,7 +92,7 @@ int testFalconIde() {
         // Aucune unité : bus non piloté, [D] Hatari rend 00h.
         Rig r;
         r.ide.setResetLine(false);
-        r.run(5000);
+        r.run(460000);
         check("sans unité : Status", r.rd(Rig::CMD), 0x00);
         check("sans unité : INTRQ", r.ide.intrq(), 0);
     }
@@ -104,7 +104,11 @@ int testFalconIde() {
     check("reset tenu : registre = Status", r.rd(Rig::CNT), 0x80);
     r.ide.setResetLine(false);
     check("sortie de reset : encore BSY", r.rd(Rig::CMD) & 0x80, 0x80);
+    // [B] ATA-1 § 6.3.4 : seul, le maître attend 450 ms le DASP- d'un esclave.
     r.run(3000);
+    check("maître seul : encore BSY 3 ms après RESET-", r.rd(Rig::CMD) & 0x80, 0x80);
+    r.run(447000);
+    check("maître seul : prêt après 450 ms", r.rd(Rig::CMD) & 0x80, 0);
     check("après reset : DRDY|DSC", r.rd(Rig::CMD), 0x50);
     check("signature : Sector Count", r.rd(Rig::CNT), 0x01);
     check("signature : Sector Number", r.rd(Rig::SEC), 0x01);
@@ -348,7 +352,7 @@ int testFalconIde() {
         Rig w;
         w.ide.mount(0, img.string());
         w.ide.setResetLine(false);                 // RESET- relâchée (PSG)
-        w.run(5000);
+        w.run(460000);
         w.wr(Rig::HEAD, 0xE0);
         w.wr(Rig::CMD, 0xE8);
         w.run(100);
@@ -403,7 +407,7 @@ int testFalconIde() {
         Rig c;
         c.ide.mount(0, cpu.string());
         c.ide.setResetLine(false);
-        c.run(5000);
+        c.run(460000);
         check("format 68030 reconnu", c.ide.cpuOrder(0), 1);
         c.wr(Rig::HEAD, 0xE0); c.wr(Rig::CYL_HI, 0); c.wr(Rig::CYL_LO, 0); c.wr(Rig::SEC, 1); c.wr(Rig::CNT, 1);
         c.wr(Rig::CMD, 0x20);
@@ -525,7 +529,7 @@ int testFalconIde() {
     r.ide.setResetLine(true);
     check("RESET- : INTRQ relâchée", r.ide.intrq(), 0);
     r.ide.setResetLine(false);
-    r.run(3000);
+    r.run(460000);
     r.wr(Rig::HEAD, 0xE0); r.wr(Rig::SEC, 0); r.wr(Rig::CNT, 1);
     r.wr(Rig::CMD, 0xC4);
     r.run(100);
