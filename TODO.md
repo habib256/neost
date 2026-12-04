@@ -514,10 +514,6 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   le cœur de la 0.7.0 (§ 9). → [`docs/HW_VALIDATION.md`](docs/HW_VALIDATION.md)
 - **Passe d'usage interactif du GUI** · P2 ⏸ session humaine — le GUI n'est couvert que par une
   capture au boot et trois assertions d'arguments. Même famille qu'A12.
-- **Page Hard disks : champ SCSI caché à la taille par défaut** · P3 ⭘ — sur TT, à la taille de
-  fenêtre par défaut, le champ de chemin SCSI tombe sous la barre de défilement horizontale de la
-  page ; il faut faire défiler pour l'atteindre (montage piloté par `--heat-at`, 2026-12-04).
-  Le placer avant l'ACSI sur TT, ou supprimer la barre horizontale.
 - **Carte de chaleur : gestes hors de portée du harnais** · P3 ⏸ session humaine — le harnais
   (`tools/run_heatmap_gestures.py`, 118 vérifications) pilote molette fractionnaire, rafale
   inertielle, défilement horizontal, AZERTY simulé, ancrage, taille et chaque bouton cliqué à sa

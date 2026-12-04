@@ -408,9 +408,36 @@ void drawHardDiskPage(ConfigUi& ui) {
     };
     // Le Falcon n'a pas de port ACSI (--acsi refusé par le headless) : IDE et SCSI.
     const bool falcon = machine.machineType() == MachineType::Falcon;
+    const bool tt = machine.machineType() == MachineType::Tt;
     int diskParts = falcon ? 0 : machine.fdc.acsiPartitionCount();
-    if (!falcon)
-        diskRow("ACSI", machine.fdc.acsiMountedPath(), diskParts, ui.reqMountAcsi, ui.reqEjectAcsi, g_hdBuf);
+    // SCSI (TT, et le 5380 du Falcon derrière le DMA ST). Sur TT il passe AVANT l'ACSI : c'est
+    // le port de disque dur de la machine, et à la taille de fenêtre par défaut son champ de
+    // chemin tombait sous la barre de défilement horizontale de la page (TODO, 2026-12-04).
+    auto scsiBlock = [&]() {
+        static char scsiPath[512]{};
+        const auto& scsi = machine.bus.ttScsi;
+        const int parts = scsi.partitionCount();
+        diskParts += parts;
+        diskRow("SCSI", scsi.mountedPath(), parts, ui.reqMountScsi, ui.reqEjectScsi, scsiPath);
+        // Cibles 1 à 6 : l'ID 7 est celui de l'hôte (TtScsi::kInitiatorId), TT comme Falcon.
+        if (ImGui::TreeNode(falcon ? "More SCSI targets (IDs 1-6; ID 7 is the Falcon)"
+                                   : "More SCSI targets (IDs 1-6; ID 7 is the TT)")) {
+            static char morePaths[TtScsi::kInitiatorId][512]{};
+            for (int id = 1; id < TtScsi::kInitiatorId; ++id) {
+                char label[16];
+                std::snprintf(label, sizeof label, "SCSI %d", id);
+                diskRow(label, scsi.mountedPath(id), parts, ui.reqMountScsiIds[size_t(id)],
+                        ui.reqEjectScsiIds[size_t(id)], morePaths[id], id);
+            }
+            ImGui::TreePop();
+        }
+    };
+    const int acsiParts = diskParts;
+    if (tt) scsiBlock();
+    if (!falcon) {
+        if (tt) ImGui::Separator();
+        diskRow("ACSI", machine.fdc.acsiMountedPath(), acsiParts, ui.reqMountAcsi, ui.reqEjectAcsi, g_hdBuf);
+    }
     if (falcon) {
         // Port IDE du Falcon : image brute, octets dans l'ordre du disque (io/FalconIde.hpp).
         static char idePaths[2][512]{};
@@ -439,26 +466,7 @@ void drawHardDiskPage(ConfigUi& ui) {
         diskRow("IDE slave", machine.ide.mountedPath(1), parts, ui.reqMountIde[1], ui.reqEjectIde[1], idePaths[1], 1);
         orderRow(1);
     }
-    if (machine.machineType() == MachineType::Tt || falcon) {
-        static char scsiPath[512]{};
-        const auto& scsi = machine.bus.ttScsi;
-        const int parts = scsi.partitionCount();
-        diskParts += parts;
-        diskRow("SCSI", scsi.mountedPath(), parts, ui.reqMountScsi, ui.reqEjectScsi, scsiPath);
-        // Cibles 1 à 6 : l'ID 7 est celui de l'hôte (TtScsi::kInitiatorId), TT comme Falcon.
-        if (ImGui::TreeNode(falcon ? "More SCSI targets (IDs 1-6; ID 7 is the Falcon)"
-                                   : "More SCSI targets (IDs 1-6; ID 7 is the TT)")) {
-            static char morePaths[TtScsi::kInitiatorId][512]{};
-            for (int id = 1; id < TtScsi::kInitiatorId; ++id) {
-                char label[16];
-                std::snprintf(label, sizeof label, "SCSI %d", id);
-                diskRow(label, scsi.mountedPath(id), parts, ui.reqMountScsiIds[size_t(id)],
-                        ui.reqEjectScsiIds[size_t(id)], morePaths[id], id);
-            }
-            ImGui::TreePop();
-        }
-    }
-
+    if (falcon) scsiBlock();
     if (gemCands.empty() && acsiCands.empty())
         ImGui::TextDisabled("(nothing in %s/ — drop a folder or an image there)", hdDir.c_str());
 

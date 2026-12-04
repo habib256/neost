@@ -2,6 +2,11 @@
 
 ## 2026-12-04 — GUI, configuration et paquets du TT et du Falcon
 
+- **Page Hard disks du TT : le SCSI avant l'ACSI.** À la taille de fenêtre par défaut, le
+  champ de chemin SCSI tombait sous la barre de défilement horizontale de la page. Le SCSI,
+  port de disque dur du TT, passe désormais en tête (après le GEMDOS), l'ACSI ensuite ; le
+  Falcon garde IDE puis SCSI. Vérifié dans le vrai GUI d'un TT, sans défilement : clic dans
+  le champ, chemin tapé, Entrée → « [disk] target 0 », barre d'état « SCSI: tt.scsi ».
 - **Port du modem et appels entrants dans le GUI.** Page Network : liste *Modem port*
   (USART du MFP, Serial 1 du TT, Modem 2 sur le canal B du SCC du Mega STE, du TT et du
   Falcon ; seuls les ports de la machine sont proposés) et champ *Answer calls*
