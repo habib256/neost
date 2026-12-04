@@ -207,6 +207,75 @@ int testFalconNvram() {
         check("mise sous tension : PIE effacé", rd(11), 0x06);
     }
 
+    // Copie interne et copie utilisateur : [B] DS12887 p. 7 (SET fige la copie utilisateur,
+    // le décompte continue) et p. 8 (première mise à jour 500 ms après DV = 010).
+    {
+        Bus b(1u << 20, MachineType::Falcon);
+        Rtc clk;
+        b.rtc = &clk;
+        int64_t t = 0;
+        clk.setClock([&] { return t; });
+        clk.setSecondCycles(32768);
+        clk.setDateTime({0, 0, 12, 3, 4, 12, 46});   // 12:00:00
+        const auto rd = [&](uint8_t i) { b.write8(0xFF8961, i); return b.read8(0xFF8963); };
+        const auto wr = [&](uint8_t i, uint8_t v) { b.write8(0xFF8961, i); b.write8(0xFF8963, v); };
+        wr(11, 0x06);                            // binaire, 24 h
+        check("DV : départ", rd(0), 0);
+        t += 8192;                               // 12:00:00,25
+        wr(10, 0x60);                            // DV = 110 : chaîne tenue en reset
+        t += 32768 * 5;
+        check("DV = 110 : heure figée", rd(0), 0);
+        wr(10, 0x20);                            // DV = 010
+        t += 16383;
+        check("DV = 010 : pas de mise à jour avant 500 ms", rd(0), 0);
+        t += 1;
+        check("DV = 010 : première mise à jour à 500 ms", rd(0), 1);
+        t += 32767;
+        check("DV = 010 : seconde suivante une seconde après", rd(0), 1);
+        t += 1;
+        check("DV = 010 : 12:00:02", rd(0), 2);
+        // SET sans écriture : la copie utilisateur est figée, le décompte continue.
+        wr(11, 0x86);
+        t += 32768 * 3;
+        check("SET : copie utilisateur figée", rd(0), 2);
+        wr(11, 0x06);
+        check("SET relâché sans écriture : aucune seconde perdue", rd(0), 5);
+        // SET avec écriture des secondes seules : l'heure écrite passe dans le décompte au
+        // retour de SET, sans toucher à la phase (prochaine seconde 0,5 s plus loin).
+        t += 16384;                              // 12:00:05,5
+        wr(11, 0x86);
+        wr(0, 30);
+        t += 32768 * 2;                          // 12:00:07,5 dans le décompte
+        check("SET : l'octet écrit se relit", rd(0), 30);
+        wr(11, 0x06);
+        check("SET relâché : heure écrite", rd(0), 30);
+        check("SET relâché : minutes de la copie figée", rd(2), 0);
+        t += 16383;
+        check("SET relâché : phase gardée (avant)", rd(0), 30);
+        t += 1;
+        check("SET relâché : phase gardée (seconde)", rd(0), 31);
+        // Écriture hors SET : droit dans le décompte, phase gardée.
+        t += 8192;
+        wr(2, 7);
+        t += 24575;
+        check("hors SET : minute écrite", rd(2), 7);
+        check("hors SET : phase gardée (avant)", rd(0), 31);
+        t += 1;
+        check("hors SET : phase gardée (seconde)", rd(0), 32);
+        // État : copie figée et drapeau d'écriture.
+        wr(11, 0x86);
+        wr(0, 45);
+        std::vector<uint8_t> blob;
+        { StateArchive ar = StateArchive::saver(blob); b.falconNvram().serialize(ar); }
+        FalconNvram copy;
+        { StateArchive ar = StateArchive::loader(blob.data(), blob.size()); copy.serialize(ar);
+          check("SET : état relu", ar.ok() && ar.consumed(), true); }
+        copy.select(11);
+        copy.write(0x06, &clk);
+        copy.select(0);
+        check("SET : écriture transférée après reprise d'état", copy.read(&clk), 45);
+    }
+
     // [interne] Le calendrier suit la session lors d'un changement de profil.
     // La retenue du Ricoh reste propre au Mega, y compris si le Falcon règle l'heure.
     for (bool pending : {false, true}) {

@@ -804,9 +804,6 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   - l'ordre des octets imposé (`--ide-order`) au GUI, à `neost.cfg` et au cœur libretro, où seule la détection existe ;
   - ATAPI (CD-ROM, commandes A0h/A1h), hors périmètre de l'ATA-1 ;
   - les valeurs [F] : délais de BSY, bus flottant sans disque (Hatari lit 00h aux registres et $FF à l'octet pair, ce qui retarde de 3 s le démarrage d'EmuTOS : [guide](docs/FALCON_BRINGUP.md#emutos-512-kio)), mode MULTIPLE après SRST. Une capture DIOR-/INTRQ sur un Falcon les trancherait. Le SCSI a son propre item.
-- **Horloge et sauvegardes Falcon** · P2 ◐ — le DS1287 rend ses drapeaux, alarmes et DSE ; son IRQ n'est pas câblée (schéma rév. A feuille 2). Restent :
-  - la première mise à jour 500 ms après DV = 010 ([B] DS12887 p. 8 ; ici une seconde) ;
-  - le sort de l'heure écrite sous SET : la puce Dallas continue de compter en interne (p. 7), NeoST fige le calendrier ([F]) ;
 - **Fiches Falcon** · P3 ⏸ source — compléter la carte des registres du VIDEL et les sources sur le Crossbar (ATA-1, ATA-2, ATA-3 et fiche DS12887 épinglés). Les documents déjà archivés sont listés dans `tools/setup_silicon_refs.sh`.
 - **Interface vidéo commune** · P2 ⭘ — découpler les frontends de `Shifter&` lorsqu’un mode TT exige une information que l’interface actuelle ne fournit pas. Sur Falcon, l'explorateur de bitmaps du GUI ne suit pas l'écran du VIDEL (base, profondeur, palette) : lecture manuelle en gris. [Hypothèses ST](docs/HYPOTHESES_ST.md)
 - **États Falcon : restes** · P3 ◐ — les états se sauvegardent et se rejouent à l'octet ([guide](docs/FALCON_BRINGUP.md#sauvegardes-détat), `run_falcon_state.py`). Restent :

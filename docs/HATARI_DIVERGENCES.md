@@ -2381,6 +2381,11 @@ ATA-1 X3T10/791D rév. 4c (« ATA-1 », pages du PDF), ATA-2 et ATA-3 pour ce qu
   un RC d'alimentation. Le bouton reset ne touche pas PIE, AIE, UIE, SQWE.
 - **[FR3] DSE au premier dimanche d'avril** · [B] DS12887 rév. 022798 p. 9 — règle Dallas, et
   non celle du MC146818A (dernier dimanche), que le TT garde.
+- **[FR4] SET ne suspend pas le décompte ; 500 ms après DV = 010** · [B] DS12887 rév. 022798
+  p. 7-8 — sous SET, seule la copie utilisateur est figée, le décompte interne continue ;
+  une heure écrite sous SET passe au retour de SET, phase du diviseur gardée. La première
+  mise à jour suit DV = 010 de 500 ms. Hatari (`nvram.c:627-629 @ 36a8acf0`) saute les
+  secondes sous SET, comme un MC146818A. Transfert octet par octet ou en bloc : [F].
 
 ### SCSI du Falcon — `Fdc.cpp` (mode HDC), `Ncr5380.cpp` ↔ `ncr5380.c`, `hdc.c`, `fdc.c` (ne pas réaligner)
 

@@ -366,7 +366,9 @@ et initialise ce pointeur à `$4D98`.
   il démarre avec les valeurs VGA d’origine. Le registre C rend les
   drapeaux PF, AF et UF et IRQF par scrutation, les alarmes acceptent le
   code « indifférent », DSE suit la règle du DS1287 (premier dimanche
-  d’avril). [B] Le schéma rév. A (feuille 2, U64) ne relie ni IRQ, ni SQW,
+  d’avril). SET fige la copie lue sans arrêter le décompte ; une heure écrite
+  sous SET passe au retour de SET, et la première seconde suit DV = 010 de
+  500 ms ([B] DS12887 p. 7-8). [B] Le schéma rév. A (feuille 2, U64) ne relie ni IRQ, ni SQW,
   ni CKO, et branche RESET sur le circuit de mise sous tension : aucune
   interruption n’est émise et le bouton reset ne touche pas la puce.
 - Le Crossbar (`core/Crossbar.cpp`) décode `$FF8900-$FF8943`, GPIO comprise. Son

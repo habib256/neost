@@ -132,6 +132,22 @@ bool FalconNvram::running() const {
     return dividerRunning() && !(bytes_[11] & mc146818::kSet);
 }
 
+Rtc::DateTime FalconNvram::internal(Rtc* clock) const {
+    return clock && dividerRunning() ? clock->getDateTime() : stopped_;
+}
+
+Rtc::DateTime FalconNvram::userCopy(Rtc* clock) const {
+    return (bytes_[11] & mc146818::kSet) ? held_ : internal(clock);
+}
+
+// Une date posée dans la copie interne garde la phase du diviseur : [B] DS12887 p. 8, seul
+// DV remet la chaîne de décompte à zéro.
+void FalconNvram::setInternal(Rtc* clock, const Rtc::DateTime& t) {
+    if (clock && dividerRunning()) clock->loadDateTime(t);
+    else stopped_ = t;
+    synced_ = false;                              // saut d'heure : pas de seconde écoulée
+}
+
 uint8_t FalconNvram::encode(int number) const { return mc146818::encode(bytes_[11], number); }
 
 int FalconNvram::decode(uint8_t value) const {
@@ -154,8 +170,7 @@ void FalconNvram::daylightSaving(Rtc* clock, int64_t from, int64_t& to) {
         const int64_t autumn = daysFromCivil(y, 10, sunday(y, 10, 0)) * 86400 + 2 * 3600;
         if (from < autumn && autumn <= to && fallBackYear_ != int32_t(y)) {
             to -= 3600;
-            clock->setDateTime(fromLinear(to));
-            clock->getDateTime();   // origine de la seconde suivante
+            clock->loadDateTime(fromLinear(to));   // la phase du diviseur continue
             fallBackYear_ = int32_t(y);
         }
     }
@@ -213,7 +228,7 @@ uint8_t FalconNvram::read(Rtc* clock) {
     }
     if (index_ >= 10 || index_ == 1 || index_ == 3 || index_ == 5)
         return bytes_[index_];
-    const auto date = clock && running() ? clock->getDateTime() : held_;
+    const auto date = userCopy(clock);
     switch (index_) {
     case 0: return encode(date.sec);
     case 2: return encode(date.min);
@@ -230,19 +245,39 @@ void FalconNvram::write(uint8_t value, Rtc* clock) {
     catchUp(clock);
     if (index_ == 12 || index_ == 13) return;  // statuts en lecture seule
     if (index_ == 10 || index_ == 11) {
-        const bool wasRunning = running();
-        const auto date = clock && wasRunning ? clock->getDateTime() : held_;
+        const bool wasDivider = dividerRunning();
+        const bool wasSet = (bytes_[11] & mc146818::kSet) != 0;
+        const auto inside = internal(clock);
         if (index_ == 10) {
             if ((bytes_[10] ^ value) & 0x70) synced_ = false;   // diviseur arrêté ou relancé
             bytes_[10] = value & 0x7F;                           // UIP appartient au circuit
         } else {
             bytes_[11] = (value & 0x80) ? value & 0xEF : value;  // SET efface UIE (p. 9)
         }
-        if (wasRunning && !running()) held_ = date;
-        if (!wasRunning && running() && clock) {
-            clock->setDateTime(held_);
-            clock->getDateTime(); // origine de la prochaine seconde
+        const bool divider = dividerRunning();
+        const bool set = (bytes_[11] & mc146818::kSet) != 0;
+        // Chaîne de décompte arrêtée (DV ≠ 010) : la copie interne se fige.
+        if (wasDivider && !divider) stopped_ = inside;
+        // [B] DS12887 p. 8 (DV) : « The next update will occur at 500 ms after a pattern of 010
+        // is written to DV0, DV1, and DV2. » Repartie de la date figée, une demi-seconde déjà
+        // écoulée.
+        if (!wasDivider && divider && clock) {
+            clock->setDateTime(stopped_);
+            clock->restartSecond(clock->secondCycles() / 2);
             synced_ = false;
+        }
+        // [B] DS12887 p. 7 (UPDATE CYCLE) : sous SET, la copie utilisateur est figée, mais
+        // « the time countdown chain continues to update the internal copy of the buffer ».
+        // p. 5 et p. 8 (SET) : SET sert à initialiser l'heure sans mise à jour au milieu.
+        // Au retour de SET à 0 : une heure écrite sous SET passe dans la copie interne (en
+        // gardant la phase) ; sans écriture, l'heure n'a rien perdu. [F] Prise en compte
+        // octet par octet ou en bloc, et instant du transfert (au retour de SET ou à la
+        // mise à jour suivante) : la fiche ne le dit pas ; tranché par une lecture sur un
+        // DS1287 (écrire les secondes seules sous SET, attendre, relâcher, relire).
+        if (!wasSet && set) { held_ = inside; userWritten_ = false; }
+        if (wasSet && !set) {
+            if (userWritten_) setInternal(clock, held_);
+            userWritten_ = false;
         }
         return;
     }
@@ -250,7 +285,7 @@ void FalconNvram::write(uint8_t value, Rtc* clock) {
         bytes_[index_] = value;
         return;
     }
-    auto date = clock && running() ? clock->getDateTime() : held_;
+    auto date = userCopy(clock);
     const int n = decode(value);
     switch (index_) {
     case 0: if (n < 60) date.sec = n; break;
@@ -268,17 +303,19 @@ void FalconNvram::write(uint8_t value, Rtc* clock) {
     case 8: if (n >= 1 && n <= 12) date.month = n; break;
     case 9: if (n < 100) date.year = (n + 88) % 100; break;
     }
-    held_ = date;
-    if (clock && running()) {
-        clock->setDateTime(date);
-        clock->getDateTime();
+    if (bytes_[11] & mc146818::kSet) {
+        held_ = date;
+        userWritten_ = true;
+        return;
     }
-    synced_ = false;                              // heure réécrite : pas de seconde écoulée
+    // Hors SET : l'octet écrit va droit dans le décompte, sans en toucher la phase.
+    setInternal(clock, date);
 }
 
 void FalconNvram::serialize(StateArchive& ar) {
     ar.raw(bytes_.data(), bytes_.size());
-    ar(index_); ar(held_); ar(flags_); ar(synced_); ar(lastSecond_); ar(lastTick_); ar(fallBackYear_);
+    ar(index_); ar(held_); ar(stopped_); ar(userWritten_);
+    ar(flags_); ar(synced_); ar(lastSecond_); ar(lastTick_); ar(fallBackYear_);
     ar.check(index_ < 64 && !(flags_ & 0x8F) && !(bytes_[10] & 0x80), "FalconNvram: registres invalides");
     // Seconde linéaire du calendrier (années à quatre chiffres) et son tic : un repère forgé
     // vers INT64_MIN faisait déborder daysFromCivil(...) × 86 400 dans daylightSaving.

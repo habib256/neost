@@ -2,6 +2,14 @@
 
 ## 2026-12-04 — TT030 et Falcon030 : restes des lots
 
+- **DS1287 du Falcon : copie interne et copie utilisateur.** [B] DS12887 rév. 022798 p. 7 :
+  sous SET, la copie lue est figée mais « the time countdown chain continues to update the
+  internal copy ». NeoST figeait le calendrier : relâcher SET sans rien écrire perdait les
+  secondes passées sous SET. Désormais l'heure n'en perd aucune ; une heure écrite sous SET
+  passe dans le décompte au retour de SET, sans toucher à la phase du diviseur (écritures
+  hors SET de même). p. 8 : après DV = 010, la première mise à jour tombe à 500 ms, non plus
+  à une seconde. Prise en compte octet par octet et instant du transfert : [F].
+  Contrôles dans `tests/falcon_nvram_logic.cpp` ; format d'état v75.
 - **DSP du Falcon par le XBIOS de TOS 4.04.** `run_falcon_dsp.py` lance un second
   programme AUTO qui passe par les appels d'un vrai programme : `Dsp_Available`,
   `Dsp_Reserve`, `Dsp_LoadProg` et `Dsp_LodToBinary` sur des fichiers `.LOD` ASCII, puis

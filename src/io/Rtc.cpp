@@ -31,6 +31,22 @@ uint16_t Rtc::subsecondTicks() {
 }
 
 void Rtc::setDateTime(const DateTime& dt) {
+    setDigits(dt);
+    primed_ = false;                             // recale la phase au prochain accès MMIO
+}
+
+void Rtc::loadDateTime(const DateTime& dt) {
+    catchUp();                                   // secondes écoulées attribuées à l'ancienne date
+    setDigits(dt);
+}
+
+void Rtc::restartSecond(int64_t elapsed) {
+    if (!now_) { primed_ = false; return; }
+    baseCycle_ = now_() - std::clamp<int64_t>(elapsed, 0, secondCycles_ - 1);
+    primed_ = true;
+}
+
+void Rtc::setDigits(const DateTime& dt) {
     auto set = [&](int u, int t, int v) {
         if (v < 0) v = 0;
         d_[u] = uint8_t(v % 10);
@@ -45,7 +61,6 @@ void Rtc::setDateTime(const DateTime& dt) {
     set(11, 12, dt.year);
     if (!falconCalendar_) timerCarry_ = false;
     bank1_[11] = uint8_t(dt.year & 3);
-    primed_ = false;                             // recale la phase au prochain accès MMIO
 }
 
 void Rtc::advanceSeconds(int64_t n) {
