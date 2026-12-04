@@ -50,6 +50,9 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 std::array<std::string, 7> scsiIds; // scsi1= … scsi6= : cibles 1 à 6 ([0] inutilisé)
                 std::string acsi;     // image disque dur ACSI cible 0 (vide = off)
                 std::string ide, ide2; // Falcon : images IDE maître et esclave (vide = absente)
+                // Ordre des octets de chaque image IDE : auto (reconnu à la table AHDI), ata
+                // (ordre du disque) ou cpu (format du 68030) — --ide-order du headless.
+                std::string ideOrder = "auto", ide2Order = "auto";
                 bool modem = false;   // modem Hayes sur l'USART (pont AT → TCP)
                 bool midiLoopback = false; // fiche de bouclage MIDI OUT→IN (diagnostics ; OFF = vrai ST)
                 // Anneau MIDI sur UDP (MIDI Maze en ligne) : "hôte:port[:écoute]" du pair

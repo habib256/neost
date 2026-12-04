@@ -86,6 +86,7 @@ struct ConfigUi {
     std::array<bool, 7> reqEjectScsiIds{};
     std::array<std::string, 2> reqMountIde;      // Falcon : IDE maître (0) et esclave (1)
     std::array<bool, 2> reqEjectIde{};
+    std::array<std::string, 2> reqIdeOrder;      // Falcon : auto, ata ou cpu ("" = rien)
     std::string reqFalconMonitor;        // Falcon : vga, rgb, tv ou mono ("" = rien)
     // Sortie écoutée (page Sound) : falcon_output= et tt_output= ("" = rien).
     std::string reqFalconOutput, reqTtOutput;

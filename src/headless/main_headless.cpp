@@ -307,7 +307,7 @@ void usage() {
         "  --serial1-dump F  TT: bytes sent by the USART of the second MFP (Serial 1)\n"
         "  --from-cfg F      replay the GUI config (neost.cfg); later options override it\n"
         "                    (Falcon030: falcon_monitor=, fpu=/fpu_model=, ide=, ide2=, scsi=,\n"
-        "                    falcon_output=; TT030: tt_output=)\n"
+        "                    ide_order=, ide2_order=, falcon_output=; TT030: tt_output=)\n"
         "  --dump-at N A L F raw dump of L bytes of RAM from $A (hex) after frame N → F\n"
         "  --probe NAME=A:L  sample L bytes (1/2/4) at hex address A, repeatable.\n"
         "                    Side-effect free (debugger read): I/O registers read $FF\n"
@@ -2355,6 +2355,12 @@ int main(int argc, char** argv) {
             ttSpeakerArg = fc.ttOutput == "speaker";
             if (!fc.ide.empty())  ideImg[0] = resolve(fc.ide);
             if (!fc.ide2.empty()) ideImg[1] = resolve(fc.ide2);
+            // ide_order= / ide2_order= (page Hard disks du GUI) : --ide-order placé après les remplace.
+            for (int unit = 0; unit < 2; ++unit) {
+                const std::string& o = unit ? fc.ide2Order : fc.ideOrder;
+                ideOrder[size_t(unit)] = o == "ata" ? FalconIde::ByteOrder::Ata
+                                       : o == "cpu" ? FalconIde::ByteOrder::Cpu : FalconIde::ByteOrder::Auto;
+            }
             // Fiche MIDI OUT→IN du GUI (menu Machine) : branchée dès le boot, comme
             // App::applyConfig. Oubliée jusqu'au 2026-11-12 — un rejeu de séquenceur
             // configuré en boucle MIDI tournait câble débranché.

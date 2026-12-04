@@ -474,7 +474,10 @@ fait plus d’erreur de bus.
   d’un disque PC) : une telle image reste dans l’ordre du disque.
   `--ide-order ID=auto|ata|cpu` impose l’ordre d’une unité (0 maître, 1
   esclave), comme `--ide-swap` chez Hatari ; le journal dit alors
-  « (forced) ». TOS 4.04 n’exécute plus un secteur racine retourné à
+  « (forced) ». Le GUI l’offre sur la page Hard disks (liste *Byte order*
+  sous chaque unité, clés `ide_order=` et `ide2_order=` relues par `--from-cfg`,
+  unité montée redémarrée), le cœur libretro par l’option `neost_ide_order`
+  (posée au montage ; l’annonce du montage dit « 68030 byte order »). TOS 4.04 n’exécute plus un secteur racine retourné à
   contresens ; EmuTOS 512k monte C: dans les deux ordres, car il reconnaît
   un câble croisé.
 - Le GEMDOS hôte place ses lecteurs après les partitions IDE, lues dans

@@ -1915,6 +1915,28 @@ static void testConfigParser() {
         checkStr("cfg : sortie Falcon par défaut", defaults.falconOutput, "headphone");
         checkStr("cfg : sortie TT par défaut", defaults.ttOutput, "line");
     }
+    {
+        // Ordre des octets des images IDE (page Hard disks) : ide_order= et ide2_order=.
+        Config cfg;
+        cfg.ideOrder = "cpu";
+        cfg.ide2Order = "ata";
+        std::ostringstream out;
+        writeConfigKeys(out, cfg, false);
+        std::istringstream saved(out.str());
+        Config restored;
+        std::string line;
+        while (std::getline(saved, line)) parseConfigLine(restored, line);
+        checkStr("cfg : ide_order=cpu relu", restored.ideOrder, "cpu");
+        checkStr("cfg : ide2_order=ata relu", restored.ide2Order, "ata");
+        Config odd;
+        parseConfigLine(odd, "ide_order=swap");
+        parseConfigLine(odd, "ide2_order=");
+        checkStr("cfg : ordre IDE inconnu → auto", odd.ideOrder, "auto");
+        checkStr("cfg : ordre IDE vide → auto", odd.ide2Order, "auto");
+        checkStr("cfg : ide= n'avale pas ide_order=", odd.ide, "");
+        Config defaults;
+        checkStr("cfg : ordre IDE par défaut", defaults.ideOrder, "auto");
+    }
 
     // --- Listes d'appareils MIDI : le piège des PROFILS ------------------------
     // parseConfigLine est partagé avec les profils nommés, qui s'appliquent PAR-DESSUS

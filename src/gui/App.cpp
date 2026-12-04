@@ -764,11 +764,20 @@ void App::soundOutputApply() {
     m.setTtSpeaker(cfg.ttOutput == "speaker");
 }
 
+// Clé ide_order= / ide2_order= → FalconIde::ByteOrder (--ide-order du headless).
+FalconIde::ByteOrder ideByteOrder(const std::string& v) {
+    return v == "ata" ? FalconIde::ByteOrder::Ata : v == "cpu" ? FalconIde::ByteOrder::Cpu
+                                                               : FalconIde::ByteOrder::Auto;
+}
+
 void App::falconIdeApply() {
     Machine& m = *machine;
     if (m.machineType() != MachineType::Falcon) return;
     for (int unit = 0; unit < 2; ++unit) {
         std::string& key = unit ? cfg.ide2 : cfg.ide;
+        // Ordre des octets AVANT le montage : il est pris au montage suivant, et aussitôt
+        // sur une unité déjà montée (FalconIde::setByteOrder, hors état).
+        m.ide.setByteOrder(unit, ideByteOrder(unit ? cfg.ide2Order : cfg.ideOrder));
         const std::string cur = m.ide.mountedPath(unit);
         if (key.empty()) {
             if (!cur.empty() && !m.ide.unmount(unit)) key = cur;

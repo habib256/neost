@@ -2,6 +2,15 @@
 
 ## 2026-12-04 — GUI, configuration et paquets du TT et du Falcon
 
+- **Ordre des octets IDE imposé depuis le GUI, `neost.cfg` et le cœur libretro.** Page
+  Hard disks du Falcon : une liste *Byte order* (Auto, Disk (ATA), 68030) sous chaque unité ;
+  clés `ide_order=` et `ide2_order=`, relues par `--from-cfg` ; un changement redémarre
+  l'unité montée. Option libretro `neost_ide_order` (redémarrage), posée au montage ;
+  l'annonce du montage ajoute « (68030 byte order) » quand l'image est lue dans cet ordre.
+  Vérifié : clic dans le vrai GUI (journal « [disk] IDE master byte order: ata »), lecture de
+  `ide_order=cpu` au démarrage (« (forced) ») ; `check_headless_options.py` (auto, cpu, ata
+  rejoués par `--from-cfg`) ; `run_libretro.py` cas `falcon_ide_order` (EmuTOS monte C: dans
+  les deux ordres, l'annonce change). Aller-retour des clés dans `neost-selftest`.
 - **Sortie écoutée dans le GUI, et trois retouches du Falcon vues en test réel.** La page
   Sound propose, sur Falcon et sur TT seulement, la prise écoutée : casque, moniteur ou
   haut-parleur interne pour le Falcon ; sortie ligne ou haut-parleur pour le TT. Les clés

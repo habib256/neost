@@ -416,8 +416,28 @@ void drawHardDiskPage(ConfigUi& ui) {
         static char idePaths[2][512]{};
         const int parts = machine.ide.partitionCount();
         diskParts += parts;
+        // Ordre des octets de l'image (ide_order=, --ide-order du headless) : reconnu à la
+        // table AHDI par défaut, ou imposé — un changement redémarre une unité montée.
+        auto orderRow = [&](int unit) {
+            if (!ui.cfg) return;
+            const std::string& cur = unit ? ui.cfg->ide2Order : ui.cfg->ideOrder;
+            static const char* const ids[] = { "auto", "ata", "cpu" };
+            static const char* const labels[] = { "Auto", "Disk (ATA)", "68030" };
+            int sel = cur == "ata" ? 1 : cur == "cpu" ? 2 : 0;
+            ImGui::PushID(unit);
+            // Liste déroulante étroite : trois boutons radio débordaient de la page ancrée.
+            ImGui::SetNextItemWidth(120.0f);
+            if (ImGui::Combo("Byte order", &sel, labels, 3) && cur != ids[sel])
+                ui.reqIdeOrder[size_t(unit)] = ids[sel];
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("Auto: an image whose AHDI table reads in 68030 order is swapped on access.\n"
+                                  "Disk (ATA): bytes as on the drive. 68030: words swapped on access.");
+            ImGui::PopID();
+        };
         diskRow("IDE master", machine.ide.mountedPath(0), parts, ui.reqMountIde[0], ui.reqEjectIde[0], idePaths[0], 0);
+        orderRow(0);
         diskRow("IDE slave", machine.ide.mountedPath(1), parts, ui.reqMountIde[1], ui.reqEjectIde[1], idePaths[1], 1);
+        orderRow(1);
     }
     if (machine.machineType() == MachineType::Tt || falcon) {
         static char scsiPath[512]{};

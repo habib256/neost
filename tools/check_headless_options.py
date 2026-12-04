@@ -286,6 +286,25 @@ def lot_2026_11_12() -> None:
                 check(f"--from-cfg rejoue {key}", rc == 0 and needle in out,
                       "la sortie choisie dans le GUI doit atteindre --falcon-output / --tt-output.", out[-300:])
 
+            # ide_order= (page Hard disks) : une table AHDI au format du 68030 est reconnue en
+            # « auto » ; « cpu » l'impose (forced) ; « ata » la laisse dans l'ordre du disque.
+            import struct
+            ide = tmp / "cpu-order.ide"
+            root = bytearray(512)
+            struct.pack_into(">I", root, 0x1C2, 2048)
+            root[0x1C6] = 0x01
+            root[0x1C7:0x1CA] = b"GEM"
+            struct.pack_into(">II", root, 0x1CA, 2, 2046)
+            ide.write_bytes(bytes(root) + bytes(2047 * 512))
+            for order, line in (("auto", "image in 68030 byte order, words swapped"),
+                                ("cpu", "image in 68030 byte order (forced)"),
+                                ("ata", None)):
+                cfg.write_text(f"rom={rom512}\nmachine=falcon\nmem=4m\nide={ide}\nide_order={order}\n")
+                rc, out = rc_of(["--from-cfg", cfg, "--frames", "2"])
+                ok = rc == 0 and (line in out if line else "68030 byte order" not in out)
+                check(f"--from-cfg rejoue ide_order={order}", ok,
+                      "l'ordre imposé dans le GUI doit atteindre --ide-order.", out[-300:])
+
         for name in ("side-a", "side-b"):
             with zipfile.ZipFile(tmp / f"{name}.zip", "w", zipfile.ZIP_DEFLATED) as z:
                 z.writestr("Set/__MACOSX/A.st", "metadata")

@@ -127,6 +127,7 @@ struct Frame {
     std::array<bool, 7> reqEjectScsiIds{};
     std::array<std::string, 2> reqMountIde;       // Falcon : IDE maître et esclave
     std::array<bool, 2> reqEjectIde{};
+    std::array<std::string, 2> reqIdeOrder;       // Falcon : ordre des octets imposé
     std::string reqFalconMonitor;                 // Falcon : vga, rgb, tv ou mono
     // Chrome du bureau : posés par une barre, lus par la suivante.
     bool  color = false;
@@ -1134,6 +1135,7 @@ static void consumeStorageRequests(App& A, Frame& F) {
     for (size_t unit = 0; unit < F.reqMountIde.size(); ++unit) {
         if (!cfgUi.reqMountIde[unit].empty()) F.reqMountIde[unit].swap(cfgUi.reqMountIde[unit]);
         if (cfgUi.reqEjectIde[unit]) { F.reqEjectIde[unit] = true; cfgUi.reqEjectIde[unit] = false; }
+        if (!cfgUi.reqIdeOrder[unit].empty()) F.reqIdeOrder[unit].swap(cfgUi.reqIdeOrder[unit]);
     }
     if (!cfgUi.reqFalconMonitor.empty()) F.reqFalconMonitor.swap(cfgUi.reqFalconMonitor);
     if (cfgUi.reqEjectCart)   { reqEjectCart   = true; cfgUi.reqEjectCart = false; }
@@ -2638,6 +2640,16 @@ static void consumeMediaRequests(App& A, Frame& F) {
             } else {
                 A.stateMsg = "Unreadable IDE image"; A.stateMsgFrames = 120;
             }
+        }
+        // Ordre des octets imposé (ide_order=) : aussitôt sur l'unité montée, qui est alors
+        // redémarrée comme un montage (le TOS ne lit la table qu'au démarrage).
+        if (auto& order = F.reqIdeOrder[size_t(unit)]; !order.empty()) {
+            (unit ? cfg.ide2Order : cfg.ideOrder) = order;
+            machine.ide.setByteOrder(unit, ideByteOrder(order));
+            std::fprintf(stderr, "[disk] IDE %s byte order: %s\n", unit ? "slave" : "master", order.c_str());
+            saveConfig(A, exeDir, cfg, &machine);
+            if (machine.ide.present(unit)) reqHardReset = true;
+            order.clear();
         }
         if (F.reqEjectIde[size_t(unit)]) {
             if (machine.ide.unmount(unit)) {

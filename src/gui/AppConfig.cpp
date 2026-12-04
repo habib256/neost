@@ -223,6 +223,11 @@ void parseConfigLine(Config& c, std::string line) {
     else if (line.rfind("acsi=", 0) == 0) c.acsi = line.substr(5);
     else if (line.rfind("ide=", 0) == 0) c.ide = line.substr(4);
     else if (line.rfind("ide2=", 0) == 0) c.ide2 = line.substr(5);
+    else if (line.rfind("ide_order=", 0) == 0 || line.rfind("ide2_order=", 0) == 0) {
+        const bool slave = line[3] == '2';
+        const auto v = line.substr(slave ? 11 : 10);
+        (slave ? c.ide2Order : c.ideOrder) = (v == "ata" || v == "cpu") ? v : "auto";
+    }
     else if (line.rfind("modem=", 0) == 0) c.modem = (line.substr(6) == "1");
     else if (line.rfind("midi_loopback=", 0) == 0) c.midiLoopback = (line.substr(14) == "1");
     else if (line.rfind("midi_net=", 0) == 0) c.midiNet = line.substr(9);
@@ -451,7 +456,8 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
     f << "rom=" << oneLine(w.rom) << "\ndisk=" << oneLine(w.disk) << "\ndiskb=" << oneLine(w.diskb)
       << "\ncart=" << oneLine(w.cart)
       << "\ngemdos=" << oneLine(w.gemdos) << "\ngemdos_ro=" << (w.gemdosRo ? 1 : 0) << "\nacsi=" << oneLine(w.acsi) << "\nscsi=" << oneLine(w.scsi)
-      << "\nide=" << oneLine(w.ide) << "\nide2=" << oneLine(w.ide2);
+      << "\nide=" << oneLine(w.ide) << "\nide2=" << oneLine(w.ide2)
+      << "\nide_order=" << oneLine(w.ideOrder) << "\nide2_order=" << oneLine(w.ide2Order);
     // Cibles SCSI 1 à 6 : écrites seulement si montées (une clé absente vaut « vide »).
     for (size_t id = 1; id < w.scsiIds.size(); ++id)
         if (!w.scsiIds[id].empty()) f << "\nscsi" << id << "=" << oneLine(w.scsiIds[id]);

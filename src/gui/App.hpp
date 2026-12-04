@@ -41,6 +41,7 @@
 #include "gui/HeatMapWindow.hpp"   // HeatWindow (carte de chaleur, possédée ci-dessous)
 #include "io/CartridgeKey.hpp"    // CartridgeKey::Model (auto-plug)
 #include "io/DongleTable.hpp"     // neost::DongleRule (auto-plug par image)
+#include "io/FalconIde.hpp"       // FalconIde::ByteOrder (ide_order=)
 #include "io/PortDevices.hpp"     // PortDevices::Device/Port (auto-plug)
 
 // Périphériques HÔTES : possédés par pointeur pour que cet en-tête n'entraîne pas
@@ -526,6 +527,8 @@ std::string mountableFloppy(App& A, const std::string& path);
 // ROM par défaut d'un modèle : EmuTOS 256 Ko pour STE/MegaSTE, 192 Ko sinon.
 std::string pickTosForMachine(const std::string& machine, const std::string& current,
                               const std::string& exeDir, const std::string& romsDir);
+// Clé ide_order= / ide2_order= → ordre des octets d'une unité IDE (auto si inconnue).
+FalconIde::ByteOrder ideByteOrder(const std::string& v);
 void loadRtcFromConfig(Machine& m, const neost::appconfig::Config& c);
 void snapshotRtc(Machine& m, neost::appconfig::Config& c);
 // force=true : écrit la config MÊME en kiosk (normalement figé) — cf. la définition.
