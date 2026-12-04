@@ -2397,6 +2397,23 @@ int main(int argc, char** argv) {
                 ideOrder[size_t(unit)] = o == "ata" ? FalconIde::ByteOrder::Ata
                                        : o == "cpu" ? FalconIde::ByteOrder::Cpu : FalconIde::ByteOrder::Auto;
             }
+            // Lecteurs de CD-ROM (page Hard disks) : ide_cd= / ide2_cd= → --ide-cd, scsi_cd= →
+            // --scsi-cd. Le GUI n'écrit pas un disque et un lecteur sur la même unité ; un cfg
+            // édité à la main qui le fait garde le lecteur, comme le GUI au démarrage.
+            for (int unit = 0; unit < 2; ++unit) {
+                if (!fc.ideCd[size_t(unit)]) continue;
+                ideCd[size_t(unit)] = resolve(fc.ideCdIso[size_t(unit)]);
+                ideCdSet[size_t(unit)] = true;
+                if (!ideImg[size_t(unit)].empty()) {
+                    std::fprintf(stderr, "[headless] %s: IDE %s holds a CD-ROM drive, disk %s ignored\n",
+                                 p, unit ? "slave" : "master", ideImg[size_t(unit)].c_str());
+                    ideImg[size_t(unit)].clear();
+                }
+            }
+            if (fc.scsiCdId >= 0) {
+                scsiCdId = fc.scsiCdId;
+                scsiCdIso = resolve(fc.scsiCdIso);
+            }
             // Fiche MIDI OUT→IN du GUI (menu Machine) : branchée dès le boot, comme
             // App::applyConfig. Oubliée jusqu'au 2026-11-12 — un rejeu de séquenceur
             // configuré en boucle MIDI tournait câble débranché.

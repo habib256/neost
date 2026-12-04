@@ -834,6 +834,47 @@ void App::falconIdeApply() {
     }
 }
 
+// Lecteurs de CD-ROM de la configuration, après les disques (falconIdeApply) : le lecteur
+// d'une unité IDE ou d'un ID SCSI prend la place d'un disque. Une ISO introuvable laisse le
+// lecteur branché, sans disque ; un lecteur impossible à brancher sort de `cfg`.
+void App::cdRomApply() {
+    Machine& m = *machine;
+    const MachineType mt = m.machineType();
+    for (int unit = 0; unit < 2 && mt == MachineType::Falcon; ++unit) {
+        const size_t u = size_t(unit);
+        if (!cfg.ideCd[u]) {
+            if (m.ide.isCdRom(unit)) m.ide.unmount(unit);
+            continue;
+        }
+        (unit ? cfg.ide2 : cfg.ide).clear();
+        const std::string iso = cfg.ideCdIso[u].empty() ? std::string() : resolvePath(cfg.ideCdIso[u]);
+        if (m.ide.isCdRom(unit) && m.ide.cdRom(unit).path() == iso) continue;
+        if (m.connectIdeCdRom(unit, iso)) continue;
+        std::fprintf(stderr, "[main] IDE %s CD-ROM: cannot open %s, drive left empty\n",
+                     unit ? "slave" : "master", iso.c_str());
+        cfg.ideCdIso[u].clear();
+        if (!m.connectIdeCdRom(unit, std::string())) cfg.ideCd[u] = false;
+    }
+    if (mt != MachineType::Tt && !machineHasDmaScsi(mt)) return;
+    auto& scsi = m.bus.ttScsi;
+    if (cfg.scsiCdId < 0) {
+        if (scsi.cdRomId() >= 0) m.disconnectScsiCdRom();
+        return;
+    }
+    const std::string iso = cfg.scsiCdIso.empty() ? std::string() : resolvePath(cfg.scsiCdIso);
+    if (scsi.cdRomId() == cfg.scsiCdId && scsi.cdRom().path() == iso) return;
+    if (!scsi.mountedPath(cfg.scsiCdId).empty()) {
+        std::fprintf(stderr, "[main] SCSI ID %d holds a hard disk: CD-ROM drive not connected\n", cfg.scsiCdId);
+        cfg.scsiCdId = -1; cfg.scsiCdIso.clear();
+        return;
+    }
+    if (scsi.cdRomId() >= 0) m.disconnectScsiCdRom();
+    if (m.connectScsiCdRom(cfg.scsiCdId, iso)) return;
+    std::fprintf(stderr, "[main] SCSI CD-ROM: cannot open %s, drive left empty\n", iso.c_str());
+    cfg.scsiCdIso.clear();
+    if (!m.connectScsiCdRom(cfg.scsiCdId, std::string())) cfg.scsiCdId = -1;
+}
+
 void App::applyConfig() {
     App& A = *this;
     A.desktopPointer.reset();
@@ -959,6 +1000,7 @@ void App::applyConfig() {
         }
     }
     A.falconIdeApply();
+    A.cdRomApply();
     A.usatanApply();
     machine.mfp.setColorMonitor(!cfg.mono);
     machine.fdc.setFastFdc(cfg.fastfdc);   // ré-applique le FDC rapide après reconfig

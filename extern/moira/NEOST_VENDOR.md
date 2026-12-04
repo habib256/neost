@@ -310,6 +310,40 @@ laissé à 1, l'interruption passe encore avant l'instruction redémarrée. Tran
 Garde : `neost-selftest`, « 68030 — fautes de donnée imbriquées… », cas 7 (écriture,
 lecture, reprise détournée sur une boucle sans accès).
 
+## MC68030 : délégué `cback`, rafale de remplissage acquittée par le système (2026-12-04)
+
+Avant : `ICache::burstEnabled` et `DCache::burstEnabled` (`Cache/Cache.cpp`) lançaient une
+rafale dès que IBE/DBE était posé et que le port faisait 32 bits. Toute mémoire 32 bits
+remplissait donc la ligne entière, même celle qui termine ses cycles par DSACKx.
+
+[B] MC68030UM 3e éd. (`extern/datasheets/MC68030_UM_3ed_1990.pdf`, sha256
+`ec2a2e6c…f08d185d`), § 6.1.3.2 p. 6-15 et 6-16 : la rafale exige un cycle synchrone de
+32 bits (STERM) et l'acquittement CBACK du système ; « the MC68030 ignores the assertion
+of CBACK during cycles terminated with DSACKx ». Sans CBACK, § 6.1.3.1 p. 6-10 : une seule
+entrée (un mot long) est chargée.
+
+Patch : nouveau délégué `MOIRA_DEFAULT(bool cback(u32 addr) const, return true;)`
+(`MoiraInterface.h`, après `ciin`), consulté par les deux `burstEnabled` après la largeur
+de port. Le défaut rend le comportement d'avant ; aucun état, `serialize030` inchangé.
+Documenté dans `Cache/Cache.h` (section « Misses and burst fills »).
+
+Surcharge NeoST (`Cpu68k.cpp`, `NeostMoira::cback`) : TT seul, vrai pour la TT-RAM, faux
+pour la ST-RAM et la ROM. [B] Schéma TT030/32 C301762-001 rév. G, feuilles 1 et 11 : XCBREQ
+va du 68030 au connecteur J801B de la carte « TT FAST RAM », XCBACK n'a pas d'autre source.
+[B] *TT030 Hardware Reference Manual* (juin 1990), § II.4 p. 7 du PDF : la RAM simple est en
+mode quartet pour la rafale. [D] Hatari `cpu/memory.c:1640,1762,1787 @ a03cd7c3` :
+`CACHE_ENABLE_BOTH` (sans rafale) pour la ST-RAM et la ROM, `CACHE_ENABLE_ALL` pour la
+TT-RAM. Le Falcon (port de 16 bits) ne consulte jamais le délégué.
+
+Effet observé : sous TOS 3.06 (CACR `$3919`), MetaDOS 2.60 (`CDARGEN.BOS`) et `FALCON.BOS`
+lisaient sur le CD-ROM SCSI un mot long du secteur précédent : la rafale avait chargé la
+ligne du tampon en ST-RAM, que le DMA SCSI réécrit sans que le 68030 le voie. Avec une
+seule entrée par défaut, le témoin est lu exact (`docs/CASE_STUDIES.md`).
+
+Garde : `neost-selftest`, `testTtCback` (`tests/tt_ciin_logic.cpp`) : défaut en ST-RAM
+rechargé après réécriture par l'hôte, ligne de TT-RAM servie par la rafale. À proposer à
+l'amont (délégué générique, défaut inchangé) ; rien n'est posté.
+
 ## En-têtes standard explicites (2026-11-09)
 
 `Moira.cpp` inclut `<cstdlib>` pour les appels `std::getenv` du diagnostic

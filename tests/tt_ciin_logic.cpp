@@ -59,3 +59,57 @@ int testTtCiin() {
           tt.bus.read32(0x904));
     return failures;
 }
+
+// Entrée CBACK du 68030 sur TT : seule la TT-RAM remplit une ligne du cache en rafale.
+// [B] Schéma TT030/32 C301762-001, feuilles 1 et 11 ; manuel TT § II.4 (cf. Cpu68k.cpp,
+//     NeostMoira::cback). Cache de données actif avec DBE, PMMU coupée. Le 68030 lit le
+//     premier mot long d'une ligne en ST-RAM puis en TT-RAM (lignes 1 et 0 du cache :
+//     deux lignes distinctes, sinon la seconde évince la première) ; l'hôte réécrit ensuite le
+//     deuxième mot long des deux lignes, comme un DMA. Sans rafale, la relecture en ST-RAM
+//     manque le cache et rend la valeur neuve ; en TT-RAM, la rafale avait rempli la ligne
+//     et la relecture rend l'ancienne. C'est le cas du tampon SCSI de MetaDOS sous TOS 3.06
+//     (docs/CASE_STUDIES.md, « MetaDOS sur le SCSI du TT »).
+int testTtCback() {
+    int failures = 0;
+    auto check = [&](bool ok, const char* label, unsigned got) {
+        if (!ok) { ++failures; std::fprintf(stderr, "[tt-cback] FAIL: %s (got $%X)\n", label, got); }
+    };
+    std::vector<uint8_t> rom(512 * 1024, 0xFF);
+    auto put = [&](std::size_t o, std::initializer_list<uint16_t> ws) {
+        for (uint16_t w : ws) { rom[o++] = uint8_t(w >> 8); rom[o++] = uint8_t(w); }
+    };
+    put(0, {0x602E, 0x0306, 0x00E0, 0x0030, 0x00E0, 0x0000});
+    put(0x30, {
+        0x2E7C, 0x001F, 0xF000,                 // E00030 MOVEA.L #$1FF000,A7
+        0x203C, 0x0000, 0x1100,                 // E00036 MOVE.L #$1100,D0
+        0x4E7B, 0x0002,                         // E0003C MOVEC D0,CACR (ED + DBE)
+        0x2839, 0x0000, 0x0810,                 // E00040 MOVE.L $810,D4 (ST-RAM, ligne 1)
+        0x2A39, 0x0100, 0x0000,                 // E00046 MOVE.L $1000000,D5 (TT-RAM, ligne 0)
+        0x4E71,                                 // E0004C NOP (l'hôte réécrit $814 et $1000004)
+        0x2C39, 0x0000, 0x0814,                 // E0004E MOVE.L $814,D6
+        0x2E39, 0x0100, 0x0004,                 // E00054 MOVE.L $1000004,D7
+        0x23C6, 0x0000, 0x0900,                 // E0005A MOVE.L D6,$900
+        0x23C7, 0x0000, 0x0904,                 // E00060 MOVE.L D7,$904
+        0x60FE,                                 // E00066 BRA.S *
+    });
+    Machine tt(2u << 20, CpuCore::Moira, MachineType::Tt);
+    tt.bus.rom = rom; tt.bus.romBase = 0xE00000;
+    check(tt.setTtRamSize(4u << 20), "TT-RAM can be installed", 0);
+    tt.freezeHostClocks();
+    tt.reset();
+    tt.bus.write32(0x814, 0x11111111u);
+    tt.bus.write32(0x1000004, 0x22222222u);
+    tt.cpu.setBreakpoint(0xE0004C);
+    for (int i = 0; i < 40 && !tt.cpu.breakpointHit(); ++i) tt.cpu.run(100);
+    check(tt.cpu.breakpointHit(), "program reaches the host write point", 0);
+    tt.cpu.clearAllBreakpoints();
+    tt.cpu.clearBreakpointHit();
+    tt.bus.write32(0x814, 0x33333333u);          // derrière le dos du CPU, comme un DMA
+    tt.bus.write32(0x1000004, 0x44444444u);
+    tt.cpu.run(2000);
+    check(tt.bus.read32(0x900) == 0x33333333u, "ST-RAM miss loads a single entry (no CBACK)",
+          tt.bus.read32(0x900));
+    check(tt.bus.read32(0x904) == 0x22222222u, "TT-RAM miss fills the line in a burst",
+          tt.bus.read32(0x904));
+    return failures;
+}

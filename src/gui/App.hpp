@@ -467,6 +467,7 @@ struct App {
     // Disques IDE du Falcon d'après ide= et ide2= : un chemin vide démonte ; un chemin
     // refusé laisse le montage courant, que la config reprend.
     void falconIdeApply();
+    void cdRomApply();       // lecteurs de CD-ROM de cfg (ide_cd=, ide2_cd=, scsi_cd=)
 #ifdef NEOST_WITH_NET
     void modemApply(bool on);
 #endif

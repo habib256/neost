@@ -24,6 +24,16 @@
 struct App;
 class Machine;
 
+// Requête de la page Hard disks pour un lecteur de CD-ROM. Brancher ou débrancher le lecteur
+// redémarre la machine, comme un disque ; changer de disque se fait à chaud.
+struct CdRequest {
+    int drive = -2;        // -2 : rien ; -1 : débrancher ; ≥ 0 : brancher (ID SCSI, ou unité IDE)
+    std::string insert;    // ISO à mettre dans le lecteur ("" = rien)
+    bool eject = false;
+    bool force = false;    // éjecter malgré PREVENT ALLOW MEDIUM REMOVAL
+    bool pending() const { return drive != -2 || !insert.empty() || eject; }
+};
+
 using neost::appconfig::Config;
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -87,6 +97,8 @@ struct ConfigUi {
     std::array<std::string, 2> reqMountIde;      // Falcon : IDE maître (0) et esclave (1)
     std::array<bool, 2> reqEjectIde{};
     std::array<std::string, 2> reqIdeOrder;      // Falcon : auto, ata ou cpu ("" = rien)
+    std::array<CdRequest, 2> reqIdeCd;           // Falcon : lecteur ATAPI de l'unité IDE
+    CdRequest reqScsiCd;                         // TT et Falcon : lecteur SCSI
     std::string reqFalconMonitor;        // Falcon : vga, rgb, tv ou mono ("" = rien)
     // Sortie écoutée (page Sound) : falcon_output= et tt_output= ("" = rien).
     std::string reqFalconOutput, reqTtOutput;

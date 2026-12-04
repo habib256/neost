@@ -240,6 +240,7 @@ int testSccTxIpEdge(); // TxIP sur le vidage du tampon, TxIE validé
 int testTtAudioLevel(); // niveau du YM quand le mélange passe par le LMC1992
 int testTtDmaSoundClock(); // son DMA du TT cadencé par le quartz maître
 int testTtCiin(); // CIIN du 68030 : E/S jamais servies par le cache
+int testTtCback(); // CBACK du 68030 : rafale de remplissage depuis la TT-RAM seule
 int testTtScsiDmac(); // DMAC SCSI : b et z effacés à la lecture, DMA coupé
 int testTtRingIndicator(); // RI du port Modem 2 sur GPIP3 du MFP2
 int testTtFpuModel(); // coprocesseur du TT : MC68882 ou MC68881 (tests/tt_fpu_model_logic.cpp)
@@ -1953,6 +1954,39 @@ static void testConfigParser() {
         checkStr("cfg : ide= n'avale pas ide_order=", odd.ide, "");
         Config defaults;
         checkStr("cfg : ordre IDE par défaut", defaults.ideOrder, "auto");
+    }
+    {
+        // Lecteurs de CD-ROM (page Hard disks) : ide_cd=, ide2_cd= et scsi_cd=ID:ISO, écrits
+        // seulement quand le lecteur est branché ; une ISO vide = lecteur sans disque.
+        Config cfg;
+        cfg.ideCd[1] = true;
+        cfg.ideCdIso[1] = "/cd/game disc.iso ";
+        cfg.scsiCdId = 6;
+        std::ostringstream out;
+        writeConfigKeys(out, cfg, false);
+        std::istringstream saved(out.str());
+        Config restored;
+        std::string line;
+        while (std::getline(saved, line)) parseConfigLine(restored, line);
+        checkStr("cfg : ide_cd= absent quand le maître n'est pas un lecteur",
+                 restored.ideCd[0] ? "drive" : "none", "none");
+        checkStr("cfg : ide2_cd= relu (lecteur esclave)", restored.ideCd[1] ? "drive" : "none", "drive");
+        checkStr("cfg : ISO de ide2_cd= relue, espace final gardé", restored.ideCdIso[1], "/cd/game disc.iso ");
+        checkStr("cfg : scsi_cd=6: relu (lecteur sans disque)",
+                 std::to_string(restored.scsiCdId) + "|" + restored.scsiCdIso, "6|");
+        checkStr("cfg : ide= n'avale pas ide_cd=", restored.ide + restored.ide2, "");
+        Config odd;
+        parseConfigLine(odd, "scsi_cd=7:/x.iso");
+        checkStr("cfg : scsi_cd= sur l'ID de l'ordinateur → pas de lecteur", std::to_string(odd.scsiCdId), "-1");
+        parseConfigLine(odd, "scsi_cd=3:/x.iso");
+        checkStr("cfg : scsi_cd=3:/x.iso relu", std::to_string(odd.scsiCdId) + "|" + odd.scsiCdIso, "3|/x.iso");
+        checkStr("cfg : scsi= n'avale pas scsi_cd=", odd.scsi, "");
+        Config defaults;
+        checkStr("cfg : pas de lecteur SCSI par défaut", std::to_string(defaults.scsiCdId), "-1");
+        std::ostringstream none;
+        writeConfigKeys(none, defaults, false);
+        checkStr("cfg : aucune clé de CD-ROM sans lecteur",
+                 none.str().find("_cd=") == std::string::npos ? "none" : "written", "none");
     }
     {
         // Port du modem et appels entrants (page Network) : modem_port= et modem_listen=.
@@ -6344,6 +6378,7 @@ int main() {
     if (const int failures = testTtAudioLevel()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtDmaSoundClock()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtCiin()) g_fail += failures; else ++g_ok;
+    if (const int failures = testTtCback()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtScsiDmac()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtRingIndicator()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtScsiTarget()) g_fail += failures; else ++g_ok;
