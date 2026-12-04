@@ -79,7 +79,67 @@ def case_relative_open(rom):
     return True, f"Fopen relative to C: -> handle {d0}"
 
 
-FORGED = [("tos4-relative-open", ("tos404.img", "tos402.img"), case_relative_open)]
+def fread_all_program():
+    """Super(0) ; pour A:\\DATA.BIN (GEMDOS du TOS, disquette) puis C:\\DATA.BIN (disque
+    GEMDOS hôte) : Fopen, Fread(handle, -1, $200000), D0 en $600 puis $604 ; « DONE » en $608."""
+    w = [0x42A7, 0x3F3C, 0x0020, 0x4E41, 0x5C8F]                     # Super(0)
+    fixups = []
+
+    def one(name_label, dest):
+        w.extend([0x4267, 0x487A, 0])                                  # clr.w -(sp) ; pea nom(pc)
+        fixups.append((len(w) - 1, name_label))
+        w.extend([0x3F3C, 0x003D, 0x4E41, 0x508F,                      # Fopen
+                  0x3E00,                                              # move.w d0,d7
+                  0x2F3C, 0x0020, 0x0000,                              # move.l #$200000,-(sp)
+                  0x2F3C, 0xFFFF, 0xFFFF,                              # move.l #-1,-(sp)
+                  0x3F07, 0x3F3C, 0x003F, 0x4E41, 0x4FEF, 0x000C,      # Fread, lea 12(sp),sp
+                  0x21C0, dest,                                        # move.l d0,dest.w
+                  0x3F07, 0x3F3C, 0x003E, 0x4E41, 0x588F])             # Fclose
+    one("a", 0x0600)
+    one("c", 0x0604)
+    w.extend([0x21FC, 0x444F, 0x4E45, 0x0608, 0x60FE])                 # « DONE », bra.s *
+    names = {"a": b"A:\\DATA.BIN\0\0", "c": b"C:\\DATA.BIN\0\0"}
+    at = {}
+    for label in ("a", "c"):
+        at[label] = len(w)
+        w.extend(int.from_bytes(names[label][i:i + 2], "big") for i in range(0, len(names[label]), 2))
+    for idx, label in fixups:
+        w[idx] = (2 * (at[label] - idx)) & 0xFFFF                      # d16(pc) depuis l'extension
+    return w
+
+
+def case_fread_all(rom):
+    """TOS 4.0x : Fread avec une longueur de -1 lit jusqu'à la fin du fichier.
+
+    [C] TOS 4.04 exécuté : son propre GEMDOS, sur la disquette (A:), rend la taille du
+    fichier ; le disque GEMDOS hôte (C:) doit rendre la même. NeoST y rendait 0 (lecture du
+    compte en signé, comme EmuTOS) : Delta (Lineout) charge ainsi ses modules (« fread … -1 »,
+    DEMO.S playMod) et rendait la main au bureau au choix d'une partie."""
+    from run_libretro import fat12_volume
+    data = bytes((i * 7 + 3) & 0xFF for i in range(3000))
+    with tempfile.TemporaryDirectory() as tmp:
+        d = Path(tmp)
+        write_prg(d / "FREAD.PRG", fread_all_program())
+        (d / "DATA.BIN").write_bytes(data)
+        disk = d / "a.st"
+        disk.write_bytes(fat12_volume({"DATA.BIN": data}))
+        rc, log = run([rom, "--machine", "falcon", "--mem", "4m", "--monitor", "rgb", "--disk", disk,
+                       "--gemdos", d, "--gemdos-ro", "--auto", "C:\\FREAD.PRG", "--frames", "2400",
+                       "--probe", "a=600:4", "--probe", "c=604:4", "--probe", "ok=608:4",
+                       "--probe-every", "2400"])
+    m = re.findall(r"probe frame=2400 .*a=0x([0-9A-Fa-f]+) c=0x([0-9A-Fa-f]+) ok=0x([0-9A-Fa-f]+)", log)
+    if rc or not m:
+        return False, f"run failed (rc={rc})\n{log[-2000:]}"
+    a, c, ok = (int(x, 16) for x in m[-1])
+    if ok != 0x444F4E45:
+        return False, f"program did not finish (A: D0=${a:08X}, C: D0=${c:08X})"
+    if a != len(data) or c != a:
+        return False, f"Fread(-1): TOS floppy D0={a}, host GEMDOS D0={c} (file {len(data)} bytes)"
+    return True, f"Fread(-1) reads to end of file: {a} bytes on A: (TOS) and C: (host)"
+
+
+FORGED = [("tos4-relative-open", ("tos404.img", "tos402.img"), case_relative_open),
+          ("tos4-fread-all", ("tos404.img", "tos402.img"), case_fread_all)]
 
 
 # -----------------------------------------------------------------------------

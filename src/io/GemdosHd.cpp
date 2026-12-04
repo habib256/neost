@@ -1984,7 +1984,12 @@ bool GemdosHd::gemRead(uint32_t p) {
 
     // Taille négative : −1 sous TOS 1.x-3.x (banc A/B), 0 sous EmuTOS, qui la compare
     // en signé au reste du fichier ([C] EmuTOS fsio.c ixread @ 5679730f ; exécuté).
+    // TOS 4.0x la lit NON signée : Fread(h, -1, buf) lit jusqu'à la fin du fichier ([C] TOS
+    // 4.04 exécuté sur une disquette, son propre GEMDOS rend la taille du fichier : banc
+    // run_falcon_demos.py, cas tos4-fread-all ; [D] Hatari gemdos.c:2369-2403 @ 36a8acf0,
+    // même lecture). Delta (Lineout) charge ainsi ses modules.
     if (bus_.tosVersion < 0x400 && (size & 0x80000000) && !romIsEmuTos()) { setD0(cpu_, -1); return true; }
+    const bool signedSize = romIsEmuTos();
 
     FILE* fp = fileHandles_[handle].fp;
     off_t cur = ftello(fp);
@@ -1992,7 +1997,7 @@ bool GemdosHd::gemRead(uint32_t p) {
     off_t fsize = ftello(fp);
     if (fsize == -1 || fseeko(fp, cur, SEEK_SET) != 0) { setD0(cpu_, GEMDOS_E_SEEK); return true; }
     off_t left = fsize - cur;
-    if ((int32_t)size <= 0 || left <= 0) { setD0(cpu_, 0); return true; }
+    if (size == 0 || (signedSize && (int32_t)size < 0) || left <= 0) { setD0(cpu_, 0); return true; }
     if (size > (uint32_t)left) size = (uint32_t)left;
     if (!checkArea(addr, size, false)) { setD0(cpu_, GEMDOS_ERANGE); return true; }
 
