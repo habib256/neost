@@ -1393,15 +1393,17 @@ Défauts corrigés sur la branche des démos :
    désassemblé (trace `NEOST_DSP_TRACE`) : minuterie du SCI (P:`$7AAE`), deux blocs par tick
    (gauche, droite), 64 mots par bloc (prédicteur, index 0-88, 62 mots de quatre quartets),
    décodeur P:`$0026-$005B` (pas et index IMA standard, prédicteur non borné). Le flux n'est
-   aligné qu'au 18ᵉ bit du fichier (index valide dans 100 % des blocs contre 53 % au mieux
-   ailleurs) : il est écrit pour le décalage de deux bits ([D] Hatari, lecteur MPEG de nocrew)
+   aligné qu'au 18ᵉ bit du fichier (index valide dans 100 % des 200 premiers blocs, contre
+   92,5 % au 19ᵉ bit, 53 % au 17ᵉ et 42,5 % au mieux ailleurs ; seul le décodage au 18ᵉ bit
+   est sans saturation) : il est écrit pour le décalage de deux bits ([D] Hatari, lecteur MPEG de nocrew)
    ET un premier mot absorbé. L'initialisation du DSP (P:`$7B42-$7B5C`) lit d'abord la durée
    du morceau en ticks : `$582F` = 22 575 = `(w0 << 2) | (w1 >> 14)`, et 22 575 × 256 octets
-   font la taille du fichier. NeoST livrait `$160B` (le 68030 réécrit la matrice après la
+   font la taille du fichier à 192 octets près (5 779 392). NeoST livrait `$160B` (le 68030 réécrit la matrice après la
    demande du DSP, si bien que le premier mot passait sans décalage), puis `$0003` : chaque
    bloc commençait un mot trop tôt (prédicteur pris pour l'index, saturation). Correctif
-   `Crossbar::slotDmaPlay`. Mesure, 45-60 s : avant 4,4 % d'échantillons saturés (pics de
-   17 % par 3 s), composante continue de -1 800 ; après 0,0 %, continue nulle, enveloppe RMS
+   `Crossbar::slotDmaPlay`. Mesure, 45-60 s (binaire `5bdd4d2d`, relecture du 2026-12-05) :
+   avant 11,4 % d'échantillons à ±32 000 et 17 % au-delà de 30 000, RMS ~19 700, composante
+   continue de -4 100 à -5 000 ; après 0,0 %, RMS ~2 850, continue nulle, enveloppe RMS
    égale au décodage hors ligne du fichier (617/1 911/3 092 contre 517/1 986/3 029 les trois
    premières secondes). Selftest crossbar « premier mot = (w0 << 2) | (w1 >> 14) ». Hatari ne
    joue pas la musique (pas de minuterie SCI) : pas d'oracle ; le verdict repose sur le code

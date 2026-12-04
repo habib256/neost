@@ -435,9 +435,10 @@ void Crossbar::slotDmaPlay(unsigned slot, int64_t date) {
     //  - le premier mot de la liaison ne fait que remplir le registre : le DSP ne reçoit
     //    rien avant les 2 bits hauts du second. Le premier mot que lit Lockup est la durée
     //    du morceau en ticks, $582F = 22 575, soit (mot 0 << 2) | (mot 1 >> 14) du fichier,
-    //    et 22 575 × 256 octets en font la taille ; ses blocs IMA ADPCM (prédicteur, index,
-    //    62 mots) ne tombent en place qu'au 18e bit du fichier (index 0 … 88 dans 100 % des
-    //    blocs, contre 2 % à tout autre décalage). Hatari livre (0 << 2) | (mot 0 >> 14)
+    //    et 22 575 × 256 octets en font la taille à 192 octets près (5 779 392 octets) ; ses
+    //    blocs IMA ADPCM (prédicteur, index, 62 mots) ne tombent en place qu'au 18e bit du
+    //    fichier (index 0 … 88 dans 100 % des 200 premiers blocs, contre 92,5 % au 19e bit,
+    //    53 % au 17e et 42,5 % au mieux ailleurs). Hatari livre (0 << 2) | (mot 0 >> 14)
     //    d'abord : le décodeur de Lockup lit alors le prédicteur à la place de l'index et
     //    sature. [F] Instant où la liaison reprend ce retard de deux bits (ici : remise à
     //    zéro du Crossbar et liaison qui s'établit, par la matrice ou l'horloge) ; tranché

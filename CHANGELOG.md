@@ -7,8 +7,8 @@
   en ticks, `$582F` = `(w0 << 2) | (w1 >> 14)` du fichier ; NeoST livrait d'abord le mot 0
   brut, et chaque bloc commençait un mot trop tôt. Le décalage de deux bits vaut désormais
   pour tout mot de la liaison et le premier mot ne fait que remplir le registre ([C] code et
-  données de la démo). 45-60 s : 4,4 % d'échantillons saturés et une composante continue de
-  -1 800 avant, 0,0 % et ~0 après. `dsp_lockstep` (55 740 instructions contre Hatari) :
+  données de la démo). 45-60 s : 11,4 % d'échantillons saturés et une composante continue de
+  -4 100 à -5 000 avant (binaire `5bdd4d2d`), 0,0 % et ~0 après. `dsp_lockstep` (55 740 instructions contre Hatari) :
   aucun écart de registre, l'ALU du DSP n'y était pour rien.
 - **VIDEL : registres verticaux comparés au compteur à chaque ligne** (VDB/VDE : ligne
   affichée, Timer B et compteur ; VBB/VBE : ligne effacée ; VFT : fin de trame) et HBE, HBB

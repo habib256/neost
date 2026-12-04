@@ -971,13 +971,14 @@ l’amplificateur U21. NeoST la modélise d’après le Service Guide, silencieu
 (`Machine::falconAudioIn`, `--falcon-audio-in WAV`, `--cd-audio audioin`, mono) ; `line`
 reste le défaut [F], tranché par le schéma d’une carte de série. Le TT n’a
 pas d’entrée audio d’après la chaîne du FSM § 2.3.2 (PSG et son DMA vers le LMC1992).
-D’où trois réglages, hors état (`--cd-audio`, `cd_audio=`, liste *CD audio* du GUI, option
-`neost_cd_audio` de libretro) :
+D’où quatre réglages, hors état (`--cd-audio`, `cd_audio=`, liste *CD audio* du GUI, option
+`neost_cd_audio` de libretro ; `audioin` n’est accepté que par `--cd-audio`) :
 
 - `line` (défaut) : la sortie ligne du lecteur est mêlée côté hôte à la sortie ligne du TT ou
   au casque du Falcon, comme un lecteur externe branché au même amplificateur ;
 - `mic` (Falcon) : la prise micro, par `Crossbar::micLevel` ; le Crossbar n’est pas modifié ;
-- `audioin` (Falcon, headless et `cd_audio=` seulement) : l’entrée « Audio In », les deux voies
+- `audioin` (Falcon, `--cd-audio` du headless seulement : `cd_audio=audioin` est relu
+  `line` par le chargeur de `neost.cfg`, le GUI et libretro ne le proposent pas) : l’entrée « Audio In », les deux voies
   du lecteur mêlées, par la voie PSG de l’ADC et l’additionneur ;
 - `off` : rien.
 
