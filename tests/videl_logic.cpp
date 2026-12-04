@@ -257,6 +257,31 @@ void testGeometry() {
         check("entrelacé lignes, champ impair", v.timing(kBusPal, 1).linesPerFrame, 313);
         check("entrelacé lignes affichées par champ", v.timing(kBusPal, 0).displayLines, 200);
     }
+    {   // « 1600 x 600 » (Archangel) : registres relevés sous NeoST, timings RGB compatibles
+        // ST, LWD = $190 (1 600 pixels en 4 plans), VMD = $A. La limite de présentation de
+        // 1 024 pixels en coupait la droite ; le dernier pixel de la ligne doit être rendu.
+        Videl v; v.setMonitor(Videl::Monitor::Rgb);
+        w8(v, 0x60, 0);
+        w16(v, 0x82, 0x03E); w16(v, 0x84, 0x032); w16(v, 0x86, 0x009); w16(v, 0x88, 0x23D);
+        w16(v, 0x8A, 0x02E); w16(v, 0x8C, 0x034); w16(v, 0xA2, 0x270); w16(v, 0xA4, 0x26C);
+        w16(v, 0xA6, 0x00F); w16(v, 0xA8, 0x00F); w16(v, 0xAA, 0x26A); w16(v, 0xAC, 0x26A);
+        w16(v, 0xC0, 0x081); w16(v, 0x10, 0x190); w16(v, 0xC2, 0x00A);
+        const auto L = v.layout();
+        check("1600x600 largeur", L.xsize, 1600);
+        check("1600x600 hauteur", L.ysize, 603);
+        std::vector<uint8_t> ram(0x1000, 0);
+        // Entrelacé : le champ rendu lit la ligne 0 ou la 1 (800 octets plus loin) et
+        // peint la rangée 0 ou 1 ; le pixel 1599 est posé sur les deux lignes.
+        ram[793] = 0x01; ram[800 + 793] = 0x01;        // groupe 99, plan 0, bit 0 → pixel 1599
+        w16(v, 0x42, 0x0F00);                          // couleur ST 1 : rouge
+        v.beginFrame(kBusPal);
+        v.renderLine(0, ram.data(), ram.size());
+        const auto& F = v.frameLayout();
+        const size_t w = size_t(v.pictureWidth());
+        const uint32_t p0 = v.picture()[size_t(F.top) * w + F.left + 1599];
+        const uint32_t p1 = v.picture()[size_t(F.top + 1) * w + F.left + 1599];
+        check("1600x600 pixel 1599 rendu", p0 == 0xFFFF0000u || p1 == 0xFFFF0000u, 1);
+    }
 }
 
 // Registres : masques, $FF8260, palettes.

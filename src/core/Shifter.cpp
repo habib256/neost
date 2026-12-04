@@ -823,8 +823,8 @@ void Shifter::serializeVidelFrame(StateArchive& ar) {
                               && videlHz_ > 0 && videlHz_ <= 20000),
              "VIDEL frame geometry out of range");
     if (own)
-        ar.check(nativeWidth_ > 0 && nativeHeight_ > 0 && nativeWidth_ <= kFalconMaxDimension
-                     && nativeHeight_ <= kFalconMaxDimension
+        ar.check(nativeWidth_ > 0 && nativeHeight_ > 0 && nativeWidth_ <= kFalconMaxWidth
+                     && nativeHeight_ <= kFalconMaxHeight
                      && nativeFrame_.size() == size_t(nativeWidth_) * size_t(nativeHeight_)
                      && nativeActiveX_ >= 0 && nativeActiveY_ >= 0 && nativeActiveW_ >= 0
                      && nativeActiveH_ >= 0 && int64_t(nativeActiveX_) + nativeActiveW_ <= nativeWidth_

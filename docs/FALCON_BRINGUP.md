@@ -431,7 +431,7 @@ Mega STE et TT ne change pas : les sections du Falcon ne s’écrivent que sur c
   celle du Scheduler, qui porte toutes ses sources sur ce profil.
 - Image du VIDEL : l’entrelacé ne rend qu’un champ par trame, l’autre persiste ; elle est
   donc dans l’état (1,23 Mo en VGA 640 × 480). Le cœur libretro réserve dans sa borne
-  l’image la plus grande que le VIDEL présente (1024 × 1024). En pleine trame, l’image
+  l’image la plus grande que le VIDEL présente (2048 × 1024). En pleine trame, l’image
   affichée (celle de la trame précédente, que le VIDEL redessine) l’accompagne quand elle
   en diffère, pour qu’une reprise montre ce que montrait la sauvegarde ; le tampon ARGB du
   Shifter ST, inutile au Falcon, n’y est plus (format v75).
@@ -454,7 +454,9 @@ DMA SCSI en cours.
 Mesures (TOS 4.04, 4 Mio, VGA, avant le format v75) : 6 317 348 octets, dont 4,19 Mo de
 ST-RAM, 1,23 Mo d’image du VIDEL, 138 Kio de DSP et 460 Kio de tampon du Shifter ST, retiré
 au format v75. Avec 14 Mio, il pesait 16 803 108 octets. Dans le cœur libretro, la borne d’un
-état Falcon de 4 Mio est d’environ 10,3 Mo (réserve de l’image du VIDEL comprise).
+état Falcon de 4 Mio était d’environ 10,3 Mo (réserve de l’image du VIDEL comprise) ; la
+largeur portée à 2 048 pixels (2026-12-04, démo « 1600 x 600 ») y ajoute 4 Mio (calcul,
+non remesuré).
 
 ## Interfaces
 

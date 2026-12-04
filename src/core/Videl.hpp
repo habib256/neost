@@ -38,7 +38,12 @@ public:
     enum class Monitor : uint8_t { Mono = 0, Rgb = 1, Vga = 2, Tv = 3 };
 
     // Limite de PRÉSENTATION de l'image (bordures comprises), annoncée aux frontends.
-    static constexpr int kMaxWidth = 1024;
+    // Largeur : 2048. [C] « 1600 x 600 » (Archangel, 1995) programme LWD = $190 (400 mots,
+    // 1 600 pixels en 4 plans), VMD = $A (une horloge par pixel, entrelacé) sur les timings
+    // RGB de TOS ; le texte de la démo dit l'avoir vue sur un SC1224. La limite de 1 024 en
+    // coupait les 576 derniers pixels. [F] Largeur la plus grande que le VIDEL sert
+    // vraiment : bornée par sa ligne (HHT), non relevée.
+    static constexpr int kMaxWidth = 2048;
     static constexpr int kMaxHeight = 1024;
     static constexpr int64_t kOsc25Hz = 25175000;   // [B] Service Guide, nomenclature « OSC 25.175MHZ »
 
