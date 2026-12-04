@@ -335,8 +335,11 @@ Lots du 2026-12-02 et du 2026-12-03 (banc `tools/run_libretro.py` : 86 cas) :
   Le pilote « gl » de macOS s'arrête à GLSL 1.20 et refusait les `.glslp` (`#version 130`) : il
   retombait sur son shader de base (revu le 2026-12-05, RetroArch 1.22.2). Les passes n'ont
   plus de ligne `#version` : RetroArch n'en pose aucune en contexte ancien (GLSL 1.10), celle
-  du contexte en profil core ; effet à l'écran pas encore revu. Sous macOS, `glcore`, Vulkan
-  ou Metal lisent le slang.
+  du contexte en profil core ; effet à l'écran pas encore revu. Contrepartie : sous GLES, même
+  GLES 3, les passes compilent désormais en ES 1.00 (sans `#version`, `gl_glsl_compile_shader`
+  ne pose rien ; avec `#version 130`, il posait `300 es`) ; `fwidth` y dépend alors de
+  `GL_OES_standard_derivatives`, sans quoi l'anticrénelage des bords, des lignes et du masque
+  tombe. Sous macOS, `glcore`, Vulkan ou Metal lisent le slang.
 - **Campagne de compatibilité du 2026-12-03** : même score avant et après les lots (53
   jeux, 13 autres, 8 bureaux, 7 noirs sur 81 sous TOS Atari). Chaque écran hors jeu a été
   relu : trainers en attente d'une touche, disquettes de données, Epic qui demande son

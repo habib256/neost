@@ -638,7 +638,8 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
   le 2026-12-03) ; lire la langue du clavier dans la
   NVRAM pour les TOS multilingues au lieu de la première table de la ROM.
 - **Shaders GLSL et `neost-rf` sur un vrai pilote** · P2 ⭘ — la branche GLES 2 des `.glsl`
-  n'est que compilée par glslang ; le job CI « Rendu slang contre GLSL » n'a jamais tourné ;
+  (la seule que RetroArch prend sous GLES, GLES 3 compris, depuis le retrait de `#version` le
+  2026-12-05) n'est que compilée par glslang ; le job CI « Rendu slang contre GLSL » n'a jamais tourné ;
   `neost-rf` demande du `highp` en fragment (faux sur un Mali-400) et son coût sur un Pi
   n'est pas mesuré. Le manuel de service du 520ST/1040ST et le schéma C070231 (feuille 3)
   établissent le quartz couleur séparé (4,433618 MHz en PAL), sa boucle à phase asservie
