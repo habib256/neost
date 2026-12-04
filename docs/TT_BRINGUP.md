@@ -2,7 +2,8 @@
 
 Le profil TT expérimental amorce TOS 3.06 UK et DE jusqu’au bureau GEM
 sur moniteur VGA ou ECL. Le choix du modèle et de la mémoire est aussi disponible
-dans la configuration graphique et dans les options du cœur libretro.
+dans la configuration graphique, dans les options du cœur libretro, dans la page ROM
+du menu Android et dans la page web (§ [Frontends et paquets](#frontends-et-paquets)).
 Le cœur CPU est le Moira officiel 6.0b1, épinglé à `57a7035f` (import 0.7.0 à `c6fbb4ea`,
 mis à jour deux fois le 2026-11-30). Le 68030 et
 la carte mère TT doivent être vérifiés ensemble. Les bancs autonomes de
@@ -93,13 +94,14 @@ du VME par une page traduite empile l’adresse logique, et PTESTR la retrouve.
 
 La ROM libre EmuTOS 1.4 `etos512us.img` (512 Kio) atteint le bureau GEM
 en TT-medium à la trame 3 300, avec 4 Mio de ST-RAM et 4 Mio de TT-RAM.
-Extraire cette ROM de l’archive 512 Kio publiée par EmuTOS.
+Elle est versionnée dans `roms/`, avec `etos512fr.img`, tirées de l’archive 512 Kio
+publiée par EmuTOS.
 [EmuTOS 1.4, archive 512 Kio](https://sourceforge.net/projects/emutos/files/emutos/1.4/emutos-512k-1.4.zip/download)
 
 ```sh
-./build/neost-headless /tmp/etos512us.img --machine tt --mem 4m --tt-ram 4m \
+./build/neost-headless roms/etos512us.img --machine tt --mem 4m --tt-ram 4m \
   --no-disk --frames 3300 --screenshot /tmp/neost-tt-emutos.ppm
-python3 tools/run_tt_boot.py emutos --rom /tmp/etos512us.img
+python3 tools/run_tt_boot.py emutos
 ```
 
 Le second essai génère une disquette FAT12 de 720 Kio. EmuTOS charge
@@ -107,6 +109,23 @@ et exécute `AUTO/PROBE.PRG` depuis A:, puis affiche le bureau à
 640 × 480. Le banc contrôle le témoin `EMUT` en ST-RAM et la bande
 des menus. SHA-256 de la ROM testée
 `167f5f148419a684a3646519ef12cd7be00e1a35e10040358184f4d471e27da9`.
+
+### Frontends et paquets
+
+Depuis le 2026-12-04, chaque frontend propose le TT030 avec l’EmuTOS 512 Kio embarqué
+(`etos512us.img`, `etos512fr.img`, GPL) :
+
+- **Paquets** macOS, AppImage, Windows et Raspberry Pi (`packaging/stage_free_data.sh`) et
+  paquet libretro (`system/neost`, entrée `firmware2` du `.info`).
+- **Android** : entrées « EmuTOS 512K US/FR - TT030 (experimental) » de la page ROM ;
+  réglages RAM (2, 4, 10 Mio), moniteur (VGA couleur, mono 1280 × 960) et sortie écoutée
+  ([README du paquet](../packaging/android/README.md#réglages-du-tt030-et-du-falcon030)).
+- **Web** : `?machine=tt`, RAM 2, 4 ou 10 Mio (défaut 4), bouton *Screen* pour le
+  moniteur mono. Pas de TT-RAM ni de disque SCSI sur ces deux frontends.
+- **Borne** : `machine=tt` dans `neost.cfg` ([KIOSK.md](KIOSK.md#tt030-et-falcon030)).
+
+Le quartz est partout celui du headless : `resolveQuartz` impose l’oscillateur unique de
+32,215905 MHz.
 
 ## Sauvegarde et vérification de la reprise
 

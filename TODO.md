@@ -781,7 +781,9 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   - la tranche de 64 unités du rattrapage du DSP ([F]) : juste au banc, non mesurée contre un Falcon ; `Dsp_InStream` et `Dsp_OutStream` seuls ne sont pas encore éprouvés ;
   - un dump sonore du SSI contre l'oracle Hatari a03cd7c3 ;
   - l'ordre DSP/MFP à l'IACK de niveau 6 (équations du GAL U44, [F]) ;
-- **EmuTOS 512 Kio sur Android et le web** · P3 ⏸ décision — les paquets de bureau et celui du cœur libretro embarquent `etos512us.img` et `etos512fr.img` (2026-12-04). L'APK et le paquet web ne proposent ni le TT ni le Falcon ([guide](docs/FALCON_BRINGUP.md#interfaces)) : y embarquer ces ROM n'aurait de sens qu'avec des entrées de menu (`src/android/AndroidRoms.hpp`, `NEOST_WEB_PRELOAD`), à décider avec la sortie de ces profils du statut expérimental. Même décision pour les entrées `firmware` du `.info` libretro et la ligne du README du paquet libretro.
+- **TT030 et Falcon030 hors du bureau : essais réels** · P3 ⭘ — proposés depuis le 2026-12-04 par l'APK, la page web, la borne et tous les paquets, avec l'EmuTOS 512 Kio ([guide](docs/FALCON_BRINGUP.md#interfaces)). Restent :
+  - la cadence sur un téléphone, un Pi et sous Windows : le 68030 coûte ~3,5 fois un ST au headless (700 trames en ~9 s contre 2,5 s, Mac chargé) ; la page web tient à peu près le temps réel dans Chrome sur ce Mac. Jamais lancés sur un appareil Android réel, un Pi ou Windows ;
+  - un disque dur (SCSI, IDE) et la TT-RAM sur Android et le web, dont les menus ne montent aucun disque dur, pour aucune machine ;
 - **SCSI du Falcon** · P2 ◐ — le 5380 répond par le DMA ST ([guide](docs/FALCON_BRINGUP.md#disque-scsi), `run_falcon_scsi.py`). Restent :
   - les valeurs [F] : débit de 2 Mo/s (plafond du Service Guide), rafales du SDMA, adresse de fin +16 reprise de Hatari, bits d'état de `$FF860E/F` (DISKCHNG, MDET1/2) ;
   - un pilote réel (HDDRIVER, AHDI) sur une image de travail, dès qu'un média privé est fourni : non essayé, ni sur le SCSI du Falcon, ni sur l'IDE, ni sur le SCSI du TT (pilotes non libres ; seul le pilote intégré d'EmuTOS est couvert).
