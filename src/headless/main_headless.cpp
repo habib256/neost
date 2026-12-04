@@ -63,6 +63,7 @@
 #include "headless/TtLan.hpp"
 #endif
 #include "core/Tracer.hpp"
+#include "core/DebugReport.hpp"
 #include "io/CartridgeKey.hpp"
 #include "io/PortDevices.hpp"
 #include "io/DongleTable.hpp"
@@ -325,6 +326,16 @@ void usage() {
         "                    ide_order=, ide2_order=, falcon_output=; TT030: tt_output=;\n"
         "                    modem: modem_port=, modem_listen=)\n"
         "  --dump-at N A L F raw dump of L bytes of RAM from $A (hex) after frame N → F\n"
+        "  --inspect-at N V  after frame N, print debugger views to stdout (repeatable).\n"
+        "                    V = comma list or 'all': cpu, mmu, fpu (68030), dsp, videl,\n"
+        "                    crossbar, ide (Falcon), mfp, mfp2 (TT), scu, scc, scsi, rtc.\n"
+        "                    Side-effect free, same text as the GUI 'Chips' window\n"
+        "  --translate HEX   with --inspect-at ...mmu: translate this logical address\n"
+        "                    through the 68030 PMMU (repeatable)\n"
+        "  --dsp-break HEX   Falcon: DSP56001 breakpoint at P:HEX (repeatable): the DSP\n"
+        "                    stops BEFORE that instruction, the 68030 where the DSP was\n"
+        "                    last caught up (host port access, DSP slice or VBL: up to a\n"
+        "                    frame later); dumps both and exits\n"
         "  --probe NAME=A:L  sample L bytes (1/2/4) at hex address A, repeatable.\n"
         "                    Side-effect free (debugger read): I/O registers read $FF\n"
         "  --rewind-test     rewind self-test: floppy media, snapshot ring, identical replay\n"
@@ -1719,6 +1730,13 @@ int main(int argc, char** argv) {
     bool        haveUntil  = false;
     uint32_t    untilPc    = 0;
     std::vector<uint32_t> breakAddrs;            // --break HEX : breakpoints PC (répétable)
+    // --inspect-at N VUES : vues du débogueur (core/DebugReport) après la trame N ;
+    // --translate HEX : adresses logiques traduites dans la vue mmu ; --dsp-break HEX :
+    // points d'arrêt du DSP56001 (Falcon).
+    std::vector<std::pair<int, std::vector<std::string>>> inspectAt;
+    std::vector<bool> inspectDone;
+    std::vector<uint32_t> inspectTranslate;
+    std::vector<uint16_t> dspBreaks;
     std::vector<neost::watchspec::Spec> watchSpecs;   // --watch SPEC : octet ou plage typée (répétable)
     long        stateTestSteps = 0;               // --state-test-steps : instructions après --frames, avant la sauvegarde
     std::string stateTestWhen;                    // --state-test-when : activité Falcon attendue au pas près
@@ -2517,6 +2535,23 @@ int main(int argc, char** argv) {
         }
         else if (!std::strcmp(a, "--until-pc"))   { untilPc = argHex(a, next(a)); haveUntil = true; }
         else if (!std::strcmp(a, "--break"))      breakAddrs.push_back(argHex(a, next(a)));
+        else if (!std::strcmp(a, "--inspect-at")) {
+            const int f = argFrame(a, next(a));
+            std::vector<std::string> list;
+            std::string item;
+            for (const char* p = next(a);; ++p) {
+                if (*p == ',' || *p == '\0') { if (!item.empty()) list.push_back(item); item.clear(); if (!*p) break; }
+                else item.push_back(*p);
+            }
+            if (list.empty()) { std::fprintf(stderr, "--inspect-at: empty view list\n"); return 2; }
+            inspectAt.emplace_back(f, list);
+        }
+        else if (!std::strcmp(a, "--translate"))  inspectTranslate.push_back(argHex(a, next(a)));
+        else if (!std::strcmp(a, "--dsp-break")) {
+            const uint32_t v = argHex(a, next(a));
+            if (v > 0xFFFF) { std::fprintf(stderr, "--dsp-break: P: address must be at most $FFFF\n"); return 2; }
+            dspBreaks.push_back(uint16_t(v));
+        }
         else if (!std::strcmp(a, "--watch")) {
             const char* t = next(a);
             neost::watchspec::Spec s;
@@ -2583,8 +2618,9 @@ int main(int argc, char** argv) {
         // hit GELAIT le CPU et le protocole continuait de répondre « ok frame=… » sur
         // une machine figée — mesuré : compteur 200 Hz arrêté à la trame 10, RC=0.
         // --until-pc pose le même point d'arrêt temporaire.
-        if (!breakAddrs.empty() || !watchSpecs.empty() || !breakSyms.empty() || haveUntil) {
-            std::fprintf(stderr, "[server] --break/--watch/--break-sym/--until-pc are not "
+        if (!breakAddrs.empty() || !watchSpecs.empty() || !breakSyms.empty() || haveUntil || !dspBreaks.empty()
+            || !inspectAt.empty()) {
+            std::fprintf(stderr, "[server] --break/--watch/--break-sym/--until-pc/--dsp-break/--inspect-at are not "
                                  "supported in server mode (a hit would freeze the CPU "
                                  "silently); use the --frames loop\n");
             return 2;
@@ -2667,6 +2703,8 @@ int main(int argc, char** argv) {
         refuse(!midiDumpPath.empty(), "--midi-dump");
         refuse(!unknownsPath.empty(), "--unknowns");
         refuse(dumpAtFrame >= 0, "--dump-at");
+        refuse(!inspectAt.empty(), "--inspect-at");
+        refuse(!dspBreaks.empty(), "--dsp-break");
         refuse(probeEvery > 0, "--probe-every");
         refuse(stateHashEvery > 0, "--state-hash-every");
         refuse(archHashEvery > 0, "--arch-hash-every");
@@ -3747,6 +3785,12 @@ int main(int argc, char** argv) {
         return finishPrinter((stateEq && screenEq && resumeEq) ? 0 : 1);
     }
     for (uint32_t a : breakAddrs) machine.cpu.setBreakpoint(a);   // débogueur : breakpoints PC
+    if (!dspBreaks.empty() && !machine.bus.dsp) {
+        std::fprintf(stderr, "--dsp-break: this machine has no DSP56001 (Falcon030 only)\n");
+        return 2;
+    }
+    for (uint16_t a : dspBreaks) machine.dsp.setBreakpoint(a, true);
+    inspectDone.assign(inspectAt.size(), false);
     for (const auto& w : watchSpecs) {                            // débogueur : watchpoints mémoire
         if (!w.range) { machine.cpu.setWatchpoint(w.lo); continue; }
         // Une plage qui reboucle ou sort de l'espace d'adressage de la machine est
@@ -4063,6 +4107,23 @@ int main(int argc, char** argv) {
                 outFail = true;
             }
         }
+        for (size_t k = 0; k < inspectAt.size(); ++k) {
+            if (inspectAt[k].first != frame) continue;
+            inspectDone[k] = true;
+            std::vector<std::string> list = inspectAt[k].second;
+            if (list.size() == 1 && list[0] == "all") list = neost::debugreport::views(machine);
+            for (const auto& v : list) {
+                if (!neost::debugreport::available(machine, v)) {
+                    std::fprintf(stderr, "[headless] --inspect-at: no '%s' view on the %s\n", v.c_str(),
+                                 machineName(machine.machineType()));
+                    outFail = true;
+                    continue;
+                }
+                std::printf("=== %s (frame %d) ===\n%s", v.c_str(), frame,
+                            neost::debugreport::report(machine, v, inspectTranslate).c_str());
+            }
+            std::fflush(stdout);
+        }
         if (buttonAtFrame >= 0 && frame == buttonAtFrame) {
             machine.pressPortButton();
             std::fprintf(stderr, "[headless] cartridge button pressed at frame %d\n", frame);
@@ -4201,6 +4262,15 @@ int main(int argc, char** argv) {
         // s'arrêtant une trame avant l'arrêt annoncé.
         if (soundDump) dumpFrame(); else drainFalconAudio();
         periodicShot(frame + 1);
+        // Point d'arrêt du DSP56001 (--dsp-break) : le DSP est figé AVANT l'instruction, le
+        // 68030 là où le DSP a été rattrapé (cf. Dsp56001.hpp). Les deux états, puis sortie.
+        if (machine.bus.dsp && machine.dsp.breakHit() && !machine.cpu.breakpointHit()) {
+            stoppedEarly = true;
+            std::fprintf(stderr, "[headless] DSP BREAK P:%04X (frame %d)\n%s", machine.dsp.breakHitPc(), frame,
+                         neost::debugreport::report(machine, "dsp").c_str());
+            std::fprintf(stderr, "68030:\n%s", neost::debugreport::report(machine, "cpu").c_str());
+            break;
+        }
         if (machine.cpu.breakpointHit()) {
             const uint32_t bpa = machine.cpu.breakpointHitAddr();
             const bool     isW = machine.cpu.breakpointHitIsWatch();
@@ -4230,6 +4300,15 @@ int main(int argc, char** argv) {
             std::fprintf(stderr, "  PC=%06X SR=%04X\n", pc, machine.cpu.sr());
             for (int r = 0; r < 8; ++r) std::fprintf(stderr, "  D%d=%08X A%d=%08X\n",
                                                      r, machine.cpu.reg(r), r, machine.cpu.reg(8 + r));
+            // 68030 : piles, registres de contrôle et PMMU (le détail : --inspect-at N cpu,mmu,fpu).
+            if (const Cpu68k::Regs030 r3 = machine.cpu.regs030(); r3.cpu030) {
+                std::fprintf(stderr, "  USP=%08X ISP=%08X MSP=%08X VBR=%08X CACR=%08X SFC=%u DFC=%u\n",
+                             r3.usp, r3.isp, r3.msp, r3.vbr, r3.cacr, r3.sfc, r3.dfc);
+                std::fprintf(stderr, "  TC=%08X TT0=%08X TT1=%08X MMUSR=%04X%s\n", r3.tc, r3.tt0, r3.tt1,
+                             r3.mmusr & 0xFFFF, r3.fpu ? "" : " (no FPU)");
+                if (r3.fpu)
+                    std::fprintf(stderr, "  FPCR=%08X FPSR=%08X FPIAR=%08X\n", r3.fpcr, r3.fpsr, r3.fpiar);
+            }
             // Falcon : où en est le DSP à l'arrêt (attente d'un drapeau hôte côté 68030).
             if (machine.bus.dsp) {
                 const Dsp56001& d = *machine.bus.dsp;
@@ -4495,6 +4574,11 @@ int main(int argc, char** argv) {
     // --dump-at demandé mais jamais atteint (N >= --frames, ou boucle sortie plus tôt
     // sur --break/--until-pc, ou LEN=0) : sans ce contrôle, aucun fichier n'était écrit,
     // rien n'était dit, et le runner diffiait un dump PÉRIMÉ en croyant l'avoir refait.
+    for (size_t k = 0; k < inspectAt.size(); ++k)
+        if (!inspectDone[k]) {
+            std::fprintf(stderr, "[headless] --inspect-at frame %d never reached\n", inspectAt[k].first);
+            outFail = true;
+        }
     if (dumpAtFrame >= 0 && !dumpDone) {
         std::fprintf(stderr, "[headless] --dump-at frame %d never reached (LEN=%u) — "
                      "no dump written\n", dumpAtFrame, dumpLen);

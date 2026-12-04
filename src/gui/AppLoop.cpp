@@ -398,6 +398,7 @@ static void runDueFrames(App& A) {
     // posée au bureau puis emportée par Ctrl+Alt+F gèlerait la borne pour de bon.
     if (A.kiosk && A.dbgPaused) {
         machine.cpu.clearBreakpointHit();   // skip-once : l'instruction du point d'arrêt passe
+        if (machine.bus.dsp) machine.dsp.resumeFromBreak();
         A.dbgPaused = false;
         A.dbgStepFrame = A.dbgStepInstr = false;
     }
@@ -408,6 +409,7 @@ static void runDueFrames(App& A) {
         if (A.dbgPaused && A.dbgStepFrame) {
             A.dbgStepFrame = false;
             machine.cpu.clearBreakpointHit();
+            if (machine.bus.dsp) machine.dsp.resumeFromBreak();
             machine.runFrame();
             audio.produceFrame(machine.frameCycles(), machine.sched.now());
         }
@@ -545,17 +547,19 @@ static void runDueFrames(App& A) {
             emuNext += std::chrono::nanoseconds(
                 neost::pacing::frameNanos(machine.frameCycles()));   // A28 : Pacing.hpp
             ++ran;
-            if (machine.cpu.breakpointHit()) {
+            if (machine.debugBreakHit()) {   // 68000/68030, ou DSP56001 (Falcon)
                 if (A.kiosk) {
                     // Borne : les points d'arrêt sont ignorés (cf. ci-dessus) — on
                     // repart aussitôt, la trame interrompue reprend à l'appel suivant.
                     machine.cpu.clearBreakpointHit();
+                    if (machine.bus.dsp) machine.dsp.resumeFromBreak();
                 } else {
                     // Débogueur : auto-pause, et la fenêtre qui permet de reprendre
                     // revient au premier plan — fermée, la pause était un écran figé
                     // et muet sans explication.
                     A.dbgPaused = true;
                     A.showDbg = true;
+                    if (machine.bus.dsp && machine.dsp.breakHit()) A.showChips = true;   // onglet DSP56001
                     break;
                 }
             }
@@ -810,6 +814,7 @@ static void drawMenuBar(App& A, Frame& F) {
             ImGui::MenuItem(ICON_FA_KEYBOARD " Keyboard",     nullptr, &A.showKbd);
             ImGui::MenuItem(ICON_FA_BUG " Debugger",        nullptr, &A.showDbg);
             ImGui::MenuItem(ICON_FA_PALETTE " Bitmap explorer", nullptr, &A.showBitmap);
+            ImGui::MenuItem(ICON_FA_MICROCHIP " Chips", nullptr, &A.showChips);
             ImGui::MenuItem(ICON_FA_FIRE " Memory Heatmap", nullptr, &A.showHeat);
             ImGui::EndMenu();
         }
@@ -1740,6 +1745,7 @@ static void drawSideWindows(App& A, Frame& F) {
     else            keyboardWindowReleaseAll(machine);   // fenêtre masquée : rien d'enfoncé
     if (A.showDbg)  drawDebugger(A, machine);
     if (A.showBitmap) drawBitmapExplorer(A, machine);
+    if (A.showChips) drawChipsWindow(A, machine);
     drawHeatMapWindow(A, machine);       // rend la main aussitôt si fermée (cf. heatMapWindowSync)
     if (A.showCrt) {                     // fenêtre de réglages CRT
         bool crtChanged = false;
@@ -3015,7 +3021,7 @@ void appShutdown(App& A) {
     cfg.diskb = machine.fdc.mountedPath(1);   // le lecteur B se resynchronise comme le A
     cfg.cart = machine.bus.mountedCartPath();
     cfg.mono = !machine.mfp.colorMonitor();
-    cfg.showHex = A.showHex; cfg.showCpu = A.showCpu; cfg.showBitmap = A.showBitmap;
+    cfg.showHex = A.showHex; cfg.showCpu = A.showCpu; cfg.showBitmap = A.showBitmap; cfg.showChips = A.showChips;
     cfg.showHeat = A.showHeat; cfg.heatOpts = A.heatOpts;
     cfg.showJoy = A.showJoy; cfg.showCfg = A.showCfg; cfg.showFloppy = A.showFloppy;
     cfg.showKbd = A.showKbd;

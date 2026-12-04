@@ -1714,6 +1714,7 @@ void Dsp56001::runUntil(uint64_t dspCycle) {
     uint64_t keyCycles = 0;
     uint32_t keyEffects = 0;
     unsigned countdown = kProbeEvery;
+    if (c.bpHit) return;   // arrêt du débogueur : le DSP reste figé (cf. resumeFromBreak)
     while (c.S.cycles < dspCycle) {
         // SCI : échéances (minuterie, émission, ligne au repos) atteintes avant l'instruction.
         if (c.S.cycles >= c.S.sci.next) c.sciRun();
@@ -1743,6 +1744,19 @@ void Dsp56001::runUntil(uint64_t dspCycle) {
                 haveKey = true;
                 keyCycles = c.S.cycles;
                 keyEffects = c.effects;
+            }
+        }
+        // Point d'arrêt du débogueur (hors état) : un test par instruction, seulement si
+        // un point est posé. En WAIT/STOP le PC ne bouge pas : pas de test.
+        // La reprise laisse passer l'instruction de l'arrêt une fois (bpSkip), pas une autre
+        // (le pas à pas du débogueur a pu déplacer le PC entre-temps).
+        if (c.bpCount && c.S.run == uint8_t(Run::Normal)) {
+            const bool skip = c.bpSkip && c.S.pc == c.bpHitPc;
+            c.bpSkip = false;
+            if (!skip && ((c.bpMap[c.S.pc >> 6] >> (c.S.pc & 63)) & 1)) {
+                c.bpHit = true;
+                c.bpHitPc = uint16_t(c.S.pc);
+                return;
             }
         }
         const unsigned n = c.stepOne();
@@ -1887,6 +1901,42 @@ void Dsp56001::skipBootstrap() {
 
 unsigned Dsp56001::warnings() const { return core_->warnings; }
 void Dsp56001::setSpinSkip(bool on) { core_->spinSkip = on; }
+
+void Dsp56001::setBreakpoint(uint16_t pc, bool on) {
+    Core& c = *core_;
+    if (c.bpMap.empty()) c.bpMap.assign(65536 / 64, 0);
+    uint64_t& w = c.bpMap[pc >> 6];
+    const uint64_t bit = uint64_t{1} << (pc & 63);
+    if (bool(w & bit) == on) return;
+    w ^= bit;
+    if (on) ++c.bpCount; else --c.bpCount;
+}
+bool Dsp56001::hasBreakpoint(uint16_t pc) const {
+    const Core& c = *core_;
+    return c.bpCount && ((c.bpMap[pc >> 6] >> (pc & 63)) & 1);
+}
+void Dsp56001::clearBreakpoints() {
+    Core& c = *core_;
+    c.bpMap.assign(65536 / 64, 0);
+    c.bpCount = 0;
+    c.bpHit = c.bpSkip = false;
+}
+std::vector<uint16_t> Dsp56001::breakpoints() const {
+    std::vector<uint16_t> out;
+    const Core& c = *core_;
+    for (size_t w = 0; w < c.bpMap.size() && out.size() < c.bpCount; ++w)
+        for (int b = 0; b < 64; ++b)
+            if ((c.bpMap[w] >> b) & 1) out.push_back(uint16_t(w * 64 + size_t(b)));
+    return out;
+}
+bool Dsp56001::breakHit() const { return core_->bpHit; }
+uint16_t Dsp56001::breakHitPc() const { return core_->bpHitPc; }
+void Dsp56001::resumeFromBreak() {
+    Core& c = *core_;
+    if (!c.bpHit) return;
+    c.bpHit = false;
+    c.bpSkip = true;
+}
 uint64_t Dsp56001::spinSkips() const { return core_->spinSkips; }
 
 void Dsp56001::serialize(StateArchive& ar) {

@@ -92,6 +92,18 @@ LOADS = [
       "--disk", "disks/etalons/mfp_poll.st"]),
 ]
 
+# Charges du seul mode `--budget` (2026-12-04) : les profils 68030, sous l'EmuTOS 512 Ko
+# libre. Hors du banc de ratios (dont l'étalonnage reste celui du ST) ; un TT ou un Falcon
+# coûte 5 à 9 fois un ST au headless (docs/PERFORMANCE.md § 7) : c'est lui qui décide du
+# temps réel d'une cible pour ces machines.
+BUDGET_LOADS = [
+    ("tt", "TT030 EmuTOS 512 (bureau, 4 Mio)",
+     ["roms/etos512us.img", "--machine", "tt", "--disk", "disks/diskA.st", "--disk-ro"]),
+    ("falcon", "Falcon030 EmuTOS 512 (bureau VGA, 4 Mio)",
+     ["roms/etos512us.img", "--machine", "falcon", "--mem", "4m", "--disk", "disks/diskA.st",
+      "--disk-ro"]),
+]
+
 # Tolérance sur les ratios. Large À DESSEIN : ce banc n'est pas là pour détecter
 # 5 % de mieux ou de moins — il est là pour attraper un chemin qui devient DEUX
 # FOIS plus cher sans que personne ne le remarque. Un seuil serré serait désarmé
@@ -276,7 +288,7 @@ def budget(as_json: bool) -> int:
         print(f"\nBudget temps réel ({FRAMES} trames, meilleur de {REPS}) :")
 
     rows, worst = [], None
-    for key, label, args in LOADS:
+    for key, label, args in LOADS + BUDGET_LOADS:
         fps, hz = measure_load(args)
         if not hz:
             print(f"  ✗ {key} : aucun « @ NN Hz » sur la sortie — cible non mesurable.",

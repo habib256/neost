@@ -453,6 +453,7 @@ void Machine::syncDsp() {
     const int64_t now = sched.liveNow();
     if (bus.crossbar) xbar.runTo(now);
     dsp.runUntil(dspCycleAt(now));
+    if (dsp.breakHit() && cpu.inRun()) cpu.endTimeslice();   // point d'arrêt DSP (débogueur)
 }
 
 void Machine::powerOnDsp() {
@@ -517,7 +518,11 @@ void Machine::wireCrossbar() {
     // Interrupt » ; schéma rév. A feuille 2 : SNDINT → I7, SOUNDINT → TAI du MC68901.
     xbar.onSndint = [this](bool level, int64_t) { mfp.setSndintLevel(level); cpu.updateIpl(); };
     xbar.onSoundint = [this](bool level, int64_t) { mfp.timerA_setLineInput(level); cpu.updateIpl(); };
-    xbar.attachDsp(&dsp, [this](int64_t date) { if (bus.dsp) dsp.runUntil(dspCycleAt(date)); });
+    xbar.attachDsp(&dsp, [this](int64_t date) {
+        if (!bus.dsp) return;
+        dsp.runUntil(dspCycleAt(date));
+        if (dsp.breakHit() && cpu.inRun()) cpu.endTimeslice();   // point d'arrêt DSP (débogueur)
+    });
     // Entrées de l'ADC du codec ([B] Toolkit Hardware.32 et Sound.3, cf. Crossbar::adcConvert) :
     // le PSG, daté par sa sonde ; le micro, silencieux sauf enregistrement injecté.
     xbar.psgLevel = [this](int64_t date) { return psgTap_.sample(date); };
@@ -1174,7 +1179,7 @@ void Machine::runFrameBody_() {
         const int ran = cpu.run(static_cast<int>(want > 0 ? want : 1));
         sched.endRun();
         sched.runTo(sched.now() + ran);
-        if (cpu.breakpointHit()) { lastRunFrames_ = rolledFrames_; return; }  // débogueur : rend la main SANS finaliser (résumable)
+        if (debugBreakHit()) { lastRunFrames_ = rolledFrames_; return; }  // débogueur : rend la main SANS finaliser (résumable)
     }
     // Trame(s) close(s) en cours d'instruction (blit HOG) : la suivante est déjà amorcée
     // et entamée — on rend la main sans la finaliser, le prochain appel la reprend (même

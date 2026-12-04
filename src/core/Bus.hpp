@@ -385,7 +385,24 @@ public:
     //  espace IO, étage 3 = busFault(), dont la toute première ligne renvoie false
     //  pour tout `addr < $400000`). On court-circuite donc l'appel hors ligne.
     bool busFaultN(uint32_t addr, unsigned n, bool write) const {
-        if (machineHas68030(machine)) return busFaultNSlow(addr, n, write);
+        if (machineHas68030(machine)) {
+            // 68030 (TT, Falcon) : même raccourci, déduit de busFaultNSlow pour un accès
+            // dont le premier ET le dernier octet tombent dans la ST-RAM peuplée au-dessus
+            // de $800 (ni écriture interdite, ni protection superviseur, ni trou), en
+            // TT-RAM, ou, en lecture, dans la fenêtre ROM. Adresses brutes < $01000000 :
+            // normalizeAddress y est l'identité sur les deux machines. Le reste — $0-$7FF,
+            // espace d'E/S, image $FFxxxxxx du TT, débordements — prend le chemin complet.
+            // Gain mesuré : docs/PERFORMANCE.md § 7.
+            const uint32_t last = addr + n - 1;
+            if (last >= addr) {
+                const uint32_t stEnd = std::min<uint32_t>(uint32_t(ram.size()), stRamWindowEnd());
+                if (addr >= stmap::VECTORS_END && last < stEnd) return false;
+                if (machine == MachineType::Tt && addr >= kTtRamBase && last - kTtRamBase < ttRam.size())
+                    return false;
+                if (!write && addr >= romBase && last < romBase + romWindowSize()) return false;
+            }
+            return busFaultNSlow(addr, n, write);
+        }
         addr &= stmap::ADDR_MASK;
         if (addr >= stmap::VECTORS_END && addr < 0x400000) return false;
         // LECTURE en ROM TOS : jamais fautive sur toute la fenêtre décodée (étage 3
@@ -903,6 +920,11 @@ private:
     // rebuildMmuCache et setHeatSink. Même revalidation, même coût qu'avant : la
     // fermeture ne coûte AUCUN test. 68030 et fenêtre ROM : un ET avec fastMask_
     // (tous bits à 1, ou 0 carte attachée), pas de branchement.
+    // Toujours en ligne : le profil du TT (sample, 2026-12-04) le montrait appelé hors ligne
+    // depuis write8/read16 — 2 à 4 % du temps d'un 68030 pour un ET (docs/PERFORMANCE.md § 7).
+#if defined(__GNUC__) || defined(__clang__)
+    __attribute__((always_inline))
+#endif
     uint32_t cpuFastLimit() const {
         if (machineHas68030(machine)) return static_cast<uint32_t>(ram.size()) & fastMask_;
         const uint8_t conf = mmuConfNow();

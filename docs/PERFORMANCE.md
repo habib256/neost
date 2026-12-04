@@ -250,3 +250,60 @@ Une piste mesurable sans risque sémantique : convertir l'échéance de broche I
 (`pinNextDue`, champ de l'état CPU lu par `g_cur->pinNextDue` dans `Cpu68k.cpp`) en horloge cœur pour que `sync()` ne fasse plus qu'une
 comparaison — à valider contre le changement de vitesse Mega STE, qui déplace la
 conversion.
+
+---
+
+## 7. Le 68030 du TT et du Falcon (2026-12-04)
+
+**Mesure.** Sous charge variable (4 à 16 pendant la session), le temps mural ne vaut rien :
+les A/B se font en **instructions retirées** de l'hôte (`/usr/bin/time -l`, Apple Silicon),
+binaire de référence contre binaire modifié, sur les mêmes charges. Débit absolu au départ,
+temps CPU utilisateur, charge ~4 : ST EmuTOS 192 600 trames 0,53 s (1 132 tr/s) ; TT
+TOS 3.06 600 trames 4,62 s (130 tr/s) ; Falcon TOS 4.04 600 trames 2,93 s (205 tr/s) ; EPlay
+(MP3 décodé par le DSP, 2 400 trames) 22,9 s (105 tr/s). Le 68030 coûte donc 5 à 9 fois un ST
+au headless, et non ~3,5 comme estimé avant ce profil.
+
+**Profil** (`sample` de macOS, 6 s de démarrage TT) : la boucle de trame et `Scheduler::runTo`
+≈ 29 % (dont `Shifter::renderTtLine` 6 %, `neostUpdateIpl`), le cœur 64 % — PMMU
+(`MMU030::translate`, `atcFind`, `atcTouch`) ≈ 7 %, caches (`ICache::fetch/fill`, `DCache`)
+≈ 9 %, et **`Bus::busFault`/`busFaultNSlow`/`protectedBusCycle`/`cpuFastLimit` ≈ 9 %**. Le TT
+tire ~18 000 événements par trame : Timer D des deux MFP (horloge des USART, ~4 650 chacun)
+et générateurs de débit du SCC (~5 000 par canal). Les rendre paresseux changerait les
+échéances sérialisées, donc l'état : écarté. Lecture d'EPlay : l'interpréteur du DSP
+(`dsp56k_execute_instruction`, `dsp_calc_ea`, `dsp_ccr_update_e_u_n_z`, `postexecute_*`)
+fait environ un tiers du temps ; non touché.
+
+**Changements** (aucun octet d'état ni pixel : `--state-hash-every` sur ST, TT couleur et
+mono, Falcon et EPlay, captures et WAV identiques avant/après ; `run_falcon_state.py --quick`,
+`run_falcon_video.py --quick`) :
+
+- `Bus::busFaultN` : sur 68030 il passait TOUJOURS par `busFaultNSlow`. Le raccourci du ST,
+  étendu : ST-RAM peuplée au-dessus de `$800`, TT-RAM, lecture de la fenêtre ROM — premier
+  et dernier octet compris, adresses brutes sous `$01000000` (normalisation identité).
+- `Bus::cpuFastLimit` forcé en ligne (le profil le montrait appelé hors ligne).
+- `Shifter::renderTtLine` : curseur, couleur tenue et profondeur en variables locales,
+  boucle sans « hold » à part ; mêmes valeurs finales des membres sérialisés.
+
+| Charge (instructions retirées) | Référence | Après | Écart |
+|---|---|---|---|
+| ST EmuTOS 192, 300 trames | 3,90 G | 3,91 G | +0,3 % |
+| TT TOS 3.06, 300 trames | 27,54 G | 26,13 G | −5,1 % |
+| Falcon TOS 4.04, 300 trames | 16,62 G | 16,03 G | −3,5 % |
+| Falcon EPlay MP3, 2 400 trames | 214,08 G | 206,01 G | −3,8 % |
+
+**En trames par seconde** (`run_perfbench.py --budget`, qui mesure aussi le TT et le Falcon
+sous EmuTOS 512 Ko depuis ce jour ; 600 trames, meilleur de 3 ; Mac M-série, charge 8 à 11
+pendant les quatre passes alternées) : TT 65 et 68 tr/s avant, 64 et 67 après (×1,07 à
+×1,13 du temps réel à 60 Hz) ; Falcon 93 et 94 avant, 87 et 110 après (×1,45 à ×1,84) ; ST
+270 à 316. Sous cette charge l'écart de 4 à 5 % ne sort pas du bruit : seul le compte
+d'instructions le montre. La marge du TT sur ce Mac chargé est sous ×2 (« tenu sans marge »).
+
+**Essayé et retiré** : sortie anticipée de `Scheduler::runTo` (une passe de moins quand une
+seule source tire et que son rappel n'arme que des échéances futures). Exacte — contrôle
+`nextDue_ == scanNextDue()` en dur pendant trois bancs, empreintes identiques — mais −0,8
+point d'Ir sur le TT et +0,3 sur le ST : le suivi des modifications coûte presque ce qu'il
+économise.
+
+**Reste** : l'interpréteur du DSP (un tiers d'EPlay), la PMMU et les caches de Moira (code
+tiers, `TODO.md` § 9), `neostUpdateIpl` et `NeostMoira::dsack/read32` (adaptateur
+`Cpu68k.cpp`, chantier du comptage de cycles du 68030).

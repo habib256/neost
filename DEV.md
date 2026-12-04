@@ -375,8 +375,24 @@ longue : `ASAN_OPTIONS=detect_leaks=0 ./build-asan/neost-fuzz-disk --iters 50000
 le blit non-hog ne démarre pas et le test mesure du vide (erreur commise en écrivant la
 table du blitter).
 
+**TT030 et Falcon030.** Le désassembleur est celui de Moira au modèle de la machine :
+`movec`, `pmove`, champs de bits, FPU 68881/2 sortent en clair dans `--trace`. Les registres
+propres au 68030 et les puces se lisent par `--inspect-at N VUES` (après la trame N, sur
+stdout ; `all` ou une liste de `cpu mmu fpu dsp videl crossbar ide mfp mfp2 scu scc scsi
+rtc`) — le même texte que la fenêtre *Chips* du GUI (`core/DebugReport`), lu sans effet de
+bord. `--translate HEX` traduit une adresse logique dans la vue `mmu` (TT0/TT1, ATC, puis
+parcours des tables comme PTEST, sans toucher l'ATC ni les bits U/M). `--dsp-break HEX` arrête
+le DSP56001 avant P:HEX, puis donne les deux états ; le 68030 s'arrête là où le DSP a été
+rattrapé (accès au port hôte, tranche du DSP, VBL), jusqu'à une trame plus tard que la date
+de l'arrêt quand le port hôte n'a pas d'interruption (TOS 4.04 au démarrage : ~2,9 ms).
+⚠ À la reprise d'un arrêt du DSP (GUI), le DSP rattrape son retard au rendez-vous suivant :
+la datation relative 68030/DSP n'est fidèle qu'en l'absence d'arrêt. Le désassemblage lit les
+adresses PHYSIQUES : sous une PMMU qui ne traduit pas à l'identité, le code montré au PC
+logique peut être faux (TOS 3 et 4 traduisent à l'identité).
+
 ```sh
 ./build/neost-headless <rom> --frames N --trace t.txt --regs --irq
+./build/neost-headless roms/tos404.img --machine falcon --frames 400 --inspect-at 399 dsp,videl
 tail t.txt                                   # localiser la boucle d'attente (PC qui tourne)
 ./build/neost-headless <rom> --frames N --screenshot s.ppm   # sips -s format png s.ppm --out s.png
 ./build/neost-headless <rom> --frames N --sound-dump s.wav   # WAV 48 kHz (YM+DMA+LMC, chaîne GUI)

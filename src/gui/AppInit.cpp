@@ -361,7 +361,7 @@ int appInit(App& A, int argc, char** argv) {
     Config& cfg = A.cfg;
     A.netDomainsSaved = cfg.netAllowDomains;
     A.cfgPristine = cfg;      // référence figée pour le mode borne (cf. saveConfig)
-    A.showHex = cfg.showHex; A.showCpu = cfg.showCpu; A.showBitmap = cfg.showBitmap;
+    A.showHex = cfg.showHex; A.showCpu = cfg.showCpu; A.showBitmap = cfg.showBitmap; A.showChips = cfg.showChips;
     A.showHeat = cfg.showHeat; A.heatOpts = cfg.heatOpts;
     A.showJoy = cfg.showJoy; A.showCfg = cfg.showCfg; A.showFloppy = cfg.showFloppy;
     A.showKbd = cfg.showKbd;

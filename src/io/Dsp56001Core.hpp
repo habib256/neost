@@ -204,6 +204,14 @@ struct Dsp56001::Core {
     uint32_t effects = 0;
     bool spinSkip = true;
     uint64_t spinSkips = 0;
+    // Points d'arrêt du débogueur sur P: (hors état) : un bit par adresse, testés avant
+    // chaque instruction de runUntil tant que bpCount > 0. bpHit fige le DSP (runUntil
+    // rend la main aussitôt) jusqu'à resumeFromBreak, qui laisse passer l'instruction
+    // courante une fois (bpSkip).
+    std::vector<uint64_t> bpMap;
+    unsigned bpCount = 0;
+    bool bpHit = false, bpSkip = false;
+    uint16_t bpHitPc = 0;
     // Ce que l'interpréteur lit pour décider de la suite, hors mémoire (cf. effects).
     struct SpinKey {
         uint32_t registers[64];

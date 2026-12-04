@@ -707,19 +707,33 @@ void Shifter::renderTtLine(int y, int endPixel) {
 
     const uint8_t* line = bus_.ram.data() + ttFrameBase_ + size_t(y) * ttPitch_;
     uint32_t* dst = ttRaster_.data() + size_t(y) * ttWidth_;
-    while (ttDrawPixel_ < endPixel) {
-        const uint8_t* src = line + (ttDrawPixel_ / 16) * ttDepth_ * 2 + ((ttDrawPixel_ >> 3) & 1);
+    // Curseur, couleur tenue et profondeur en variables locales : membres, ils étaient
+    // relus après chaque écriture de `dst` (un uint32_t peut les désigner, l'optimiseur
+    // doit le supposer). Mêmes pixels, mêmes valeurs finales de ttDrawPixel_ et
+    // ttHeldColor_ (état sérialisé) : docs/PERFORMANCE.md § 7.
+    int px = ttDrawPixel_;
+    uint32_t held = ttHeldColor_;
+    const int depth = ttDepth_;
+    while (px < endPixel) {
+        const uint8_t* src = line + (px / 16) * depth * 2 + ((px >> 3) & 1);
         uint64_t packed = 0;
-        for (int p = 0; p < ttDepth_; ++p) packed |= kSpread[src[2 * p]] << p;
+        for (int p = 0; p < depth; ++p) packed |= kSpread[src[2 * p]] << p;
         uint8_t indices[8];
         std::memcpy(indices, &packed, sizeof(indices));
-        const int end = std::min((ttDrawPixel_ | 7) + 1, endPixel);
-        for (; ttDrawPixel_ < end; ++ttDrawPixel_) {
-            const uint8_t index = indices[ttDrawPixel_ & 7];
-            if (!hold || index) ttHeldColor_ = colors[index];
-            dst[ttDrawPixel_] = ttHeldColor_;
+        const int end = std::min((px | 7) + 1, endPixel);
+        if (hold) {
+            for (; px < end; ++px) {
+                const uint8_t index = indices[px & 7];
+                if (index) held = colors[index];
+                dst[px] = held;
+            }
+        } else {
+            for (; px < end; ++px) dst[px] = colors[indices[px & 7]];
+            held = colors[indices[(end - 1) & 7]];
         }
     }
+    ttDrawPixel_ = px;
+    ttHeldColor_ = held;
 }
 
 void Shifter::beforeTtPaletteChange() {

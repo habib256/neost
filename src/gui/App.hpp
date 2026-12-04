@@ -278,6 +278,7 @@ struct App {
     // ─── Fenêtres masquables ─────────────────────────────────────────────────
     bool showHex = true, showCpu = true;   // fenêtres d'inspection
     bool showBitmap = false;               // explorateur de bitmaps (RAM en plans ST)
+    bool showChips = false;                // fenêtre Chips : vues des puces (cf. ChipWindows.cpp)
     // Carte de chaleur des accès mémoire (gui/HeatMapWindow) : fenêtre et options
     // (une chaîne « clé=valeur », core/HeatMapView optionsText), persistées dans
     // neost.cfg (showHeat=, heatmap=).

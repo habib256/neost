@@ -2220,3 +2220,53 @@ int Cpu68k::disassemble(char* str, uint32_t addr, size_t capacity) const {
     std::snprintf(str, capacity, "%s", text.c_str());
     return length;
 }
+
+// --- Débogueur : état du 68030 (lecture seule, cf. Cpu68k.hpp) ---------------------
+// Accesseurs sans effet de bord : ils lisent les membres publics de Moira (reg, mmu.mmu030,
+// fpu) et ne passent ni par le bus ni par l'horloge. Ajoutés pour les vues du débogueur
+// (GUI, --inspect-at du headless) ; aucun n'entre dans l'état ni dans une empreinte.
+Cpu68k::Regs030 Cpu68k::regs030() const {
+    Regs030 r;
+    const auto& m = *state_->moira;
+    r.cpu030 = m.getModel() == moira::CPUModel::M68030;
+    if (!r.cpu030) return r;
+    r.usp = m.getUSP(); r.isp = m.getISP(); r.msp = m.getMSP();
+    r.vbr = m.getVBR(); r.cacr = m.getCACR(); r.caar = m.getCAAR();
+    r.sfc = m.getSFC(); r.dfc = m.getDFC(); r.fc = m.getFC();
+    const auto& mmu = m.mmu.mmu030;
+    r.crp = mmu.crp; r.srp = mmu.srp; r.tc = mmu.tc; r.tt0 = mmu.tt0; r.tt1 = mmu.tt1;
+    r.mmusr = mmu.mmusr; r.mmuEnabled = mmu.isEnabled();
+    r.fpu = m.getCPModel() != moira::CPModel::NONE;
+    r.fpu68881 = m.getCPModel() == moira::CPModel::M68881;
+    if (r.fpu) {
+        r.fpcr = m.fpu.getFPCR(); r.fpsr = m.fpu.getFPSR(); r.fpiar = m.fpu.getFPIAR();
+        for (int i = 0; i < 8; ++i) {
+            r.fpSignExp[i] = m.fpu.fpr[i].signExp();
+            r.fpMantissa[i] = m.fpu.fpr[i].mantissa();
+            r.fpValue[i] = m.fpu.fpr[i].toLongDouble();
+        }
+    }
+    return r;
+}
+
+int Cpu68k::atcLines(AtcLine* out, int max) const {
+    const auto& m = *state_->moira;
+    if (m.getModel() != moira::CPUModel::M68030) return 0;
+    int n = 0;
+    for (const auto& e : m.mmu.mmu030.atc) {
+        if (!e.valid) continue;
+        if (n < max && out) out[n] = AtcLine{e.logical, e.physical, e.fc, e.busError, e.wp, e.modified, e.ci};
+        ++n;
+    }
+    return n;
+}
+
+bool Cpu68k::translate(uint32_t logical, uint8_t fc, bool write, uint32_t& physical) const {
+    const auto& m = *state_->moira;
+    if (m.getModel() != moira::CPUModel::M68030) { physical = logical; return true; }
+    activate();   // le parcours des tables lit les descripteurs par read16Dasm (g_cur)
+    const auto p = m.mmu.mmu030.peek(logical, fc, write);
+    if (!p) return false;
+    physical = *p;
+    return true;
+}

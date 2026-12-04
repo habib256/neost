@@ -19,6 +19,7 @@
 #include "core/HeatMapView.hpp"
 #include "core/WatchSpec.hpp"
 #include "core/BitmapView.hpp"
+#include "core/DebugReport.hpp"
 #include "core/Machine.hpp"
 #include "gui/App.hpp"
 #include "gui/JoyMap.hpp"
@@ -162,6 +163,31 @@ void drawCpuState(App& A, Cpu68k& cpu, bool& reqReset) {
     ImGui::Separator();
     for (int i = 0; i < 8; ++i)
         ImGui::Text("D%d=%08X   A%d=%08X", i, cpu.reg(i), i, cpu.reg(i + 8));
+    // 68030 (TT, Falcon) : piles, registres de contrôle (MOVEC), PMMU et coprocesseur. Le
+    // texte est celui de --inspect-at du headless (core/DebugReport), lu sans effet de bord.
+    const Cpu68k::Regs030 r = cpu.regs030();
+    if (r.cpu030) {
+        ImGui::Separator();
+        ImGui::Text("USP=%08X  ISP=%08X  MSP=%08X", r.usp, r.isp, r.msp);
+        ImGui::Text("VBR=%08X  SFC=%u  DFC=%u", r.vbr, r.sfc, r.dfc);
+        ImGui::Text("CACR=%08X  CAAR=%08X", r.cacr, r.caar);
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("CACR: I-cache %s, D-cache %s", (r.cacr & 1) ? "on" : "off", (r.cacr & 0x100) ? "on" : "off");
+        if (ImGui::CollapsingHeader("PMMU")) {
+            static uint32_t logical = 0;
+            ImGui::SetNextItemWidth(ImGui::CalcTextSize("00000000").x + 24.0f);
+            ImGui::InputScalar("Translate", ImGuiDataType_U32, &logical, nullptr, nullptr, "%08X",
+                               ImGuiInputTextFlags_CharsHexadecimal);
+            if (ImGui::IsItemDeactivated()) ImGui::SetWindowFocus(nullptr);   // rend le clavier au ST
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("Logical address translated by the PMMU without side effect\n"
+                                  "(TT0/TT1, ATC, then a PTEST-like table walk) for user/supervisor\n"
+                                  "data (UD/SD) and program (UP/SP) function codes.");
+            ImGui::TextUnformatted(neost::debugreport::report(*A.machine, "mmu", {logical}).c_str());
+        }
+        if (r.fpu && ImGui::CollapsingHeader("FPU"))
+            ImGui::TextUnformatted(neost::debugreport::report(*A.machine, "fpu").c_str());
+    }
     ImGui::End();
 }
 
@@ -302,6 +328,8 @@ static bool parseBpAddr(const char* txt, uint32_t& out) {
 
 void drawDebugger(App& A, Machine& machine) {
     Cpu68k& cpu = machine.cpu;
+    // TT : bus de 32 bits (TT-RAM en $01000000+) → adresses sur 8 chiffres.
+    const int aw = machine.bus.addressMask() > 0xFFFFFFu ? 8 : 6;
     static int addrTooLong = 0;               // dernier ajout refusé (> 8 chiffres) : 1 = bp, 2 = wp
     // Étiquette symbolique « <nom+off> » d'une adresse (vide si aucun symbole).
     auto symLabel = [&A](uint32_t a) -> std::string {
@@ -326,21 +354,26 @@ void drawDebugger(App& A, Machine& machine) {
     // --- État + transport -----------------------------------------------------
     if (A.dbgPaused) {
         ImGui::TextColored(ImVec4(1.0f, 0.6f, 0.2f, 1.0f),
-                           ICON_FA_PAUSE " PAUSED  \xe2\x80\x94  PC=$%06X%s",
-                           cpu.pc(), symLabel(cpu.pc()).c_str());
+                           ICON_FA_PAUSE " PAUSED  \xe2\x80\x94  PC=$%0*X%s",
+                           aw, cpu.pc(), symLabel(cpu.pc()).c_str());
         if (cpu.breakpointHit() && cpu.breakpointHitIsWatch()) {
             uint32_t lo = 0, hi = 0;
             uint8_t kind = 0, access = 0;
             if (cpu.watchRangeHit(lo, hi, kind, &access))
-                ImGui::TextColored(ImVec4(0.55f, 0.85f, 1.0f, 1.0f), "  watchpoint: %s $%06X%s in $%06X-$%06X",
-                                   access == Cpu68k::WatchWrite ? "write" : "read", cpu.breakpointHitAddr(),
-                                   symLabel(cpu.breakpointHitAddr()).c_str(), lo, hi);
+                ImGui::TextColored(ImVec4(0.55f, 0.85f, 1.0f, 1.0f), "  watchpoint: %s $%0*X%s in $%0*X-$%0*X",
+                                   access == Cpu68k::WatchWrite ? "write" : "read", aw, cpu.breakpointHitAddr(),
+                                   symLabel(cpu.breakpointHitAddr()).c_str(), aw, lo, aw, hi);
             else
-                ImGui::TextColored(ImVec4(0.55f, 0.85f, 1.0f, 1.0f), "  watchpoint: access $%06X%s",
-                                   cpu.breakpointHitAddr(), symLabel(cpu.breakpointHitAddr()).c_str());
+                ImGui::TextColored(ImVec4(0.55f, 0.85f, 1.0f, 1.0f), "  watchpoint: access $%0*X%s",
+                                   aw, cpu.breakpointHitAddr(), symLabel(cpu.breakpointHitAddr()).c_str());
         }
+        // Falcon : arrêt sur un point d'arrêt du DSP56001 (fenêtre Chips, onglet dsp).
+        if (machine.bus.dsp && machine.dsp.breakHit())
+            ImGui::TextColored(ImVec4(0.55f, 0.85f, 1.0f, 1.0f), "  DSP breakpoint at P:%04X (see Chips > dsp)",
+                               machine.dsp.breakHitPc());
         if (ImGui::Button(ICON_FA_PLAY " Continue")) {
             cpu.clearBreakpointHit();   // arme le skip-once de l'adresse courante
+            if (machine.bus.dsp) machine.dsp.resumeFromBreak();
             A.dbgPaused = false;
         }
         ImGui::SameLine();
@@ -410,7 +443,7 @@ void drawDebugger(App& A, Machine& machine) {
             }
             ImGui::SameLine();
             char dis[256]; cpu.disassemble(dis, a);
-            ImGui::Text("$%06X%s  %s", a, symLabel(a).c_str(), dis);
+            ImGui::Text("$%0*X%s  %s", aw, a, symLabel(a).c_str(), dis);
             ImGui::PopID();
         }
     }
@@ -452,7 +485,7 @@ void drawDebugger(App& A, Machine& machine) {
             ImGui::PushID(1000 + i);
             if (ImGui::SmallButton(ICON_FA_TIMES)) { cpu.clearWatchpoint(a); ImGui::PopID(); break; }
             ImGui::SameLine();
-            ImGui::Text("$%06X%s", a, symLabel(a).c_str());
+            ImGui::Text("$%0*X%s", aw, a, symLabel(a).c_str());
             ImGui::PopID();
         }
         for (int i = 0; i < cpu.watchRangeCount(); ++i) {
@@ -463,7 +496,7 @@ void drawDebugger(App& A, Machine& machine) {
             if (ImGui::SmallButton(ICON_FA_TIMES "##wrdel")) { cpu.clearWatchRange(lo, hi); ImGui::PopID(); break; }
             ImGui::SameLine();
             // Taille sur 64 bits : 0-FFFFFFFF ferait 2³² octets, « 0 » sur 32 bits.
-            ImGui::Text("$%06X-$%06X %-2s (%llu bytes)%s", lo, hi, neost::watchspec::kindText(kind),
+            ImGui::Text("$%0*X-$%0*X %-2s (%llu bytes)%s", aw, lo, aw, hi, neost::watchspec::kindText(kind),
                         static_cast<unsigned long long>(uint64_t(hi) - lo + 1), symLabel(lo).c_str());
             ImGui::PopID();
         }
@@ -479,7 +512,7 @@ void drawDebugger(App& A, Machine& machine) {
     if (A.dbgFollowPc) {
         ImGui::TextDisabled("Disassembly at PC (click = toggle a breakpoint)");
     } else {
-        ImGui::TextColored(ImVec4(1.0f, 0.85f, 0.35f, 1.0f), "Disassembly at $%06X%s", A.dbgViewAddr,
+        ImGui::TextColored(ImVec4(1.0f, 0.85f, 0.35f, 1.0f), "Disassembly at $%0*X%s", aw, A.dbgViewAddr,
                            symLabel(A.dbgViewAddr).c_str());
         ImGui::SameLine();
         if (ImGui::SmallButton("Follow PC")) A.dbgFollowPc = true;
@@ -510,8 +543,8 @@ void drawDebugger(App& A, Machine& machine) {
             const bool isView = !A.dbgFollowPc && addr == A.dbgViewAddr;
             const bool hasBp = cpu.hasBreakpoint(addr);
             char line[300];
-            std::snprintf(line, sizeof line, "%s %s $%06X%s  %s",
-                          hasBp ? ICON_FA_TIMES : "  ", isPc ? ">" : isView ? "*" : " ", addr,
+            std::snprintf(line, sizeof line, "%s %s $%0*X%s  %s",
+                          hasBp ? ICON_FA_TIMES : "  ", isPc ? ">" : isView ? "*" : " ", aw, addr,
                           symLabel(addr).c_str(), dis);
             const bool colored = hasBp || isPc || isView;
             if (hasBp) ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.0f, 0.5f, 0.4f, 1.0f));
@@ -548,7 +581,7 @@ void drawDebugger(App& A, Machine& machine) {
 // =============================================================================
 namespace {
 struct BitmapExplorerState {
-    int  addr    = 0;           // adresse de départ (24 bits)
+    uint32_t addr = 0;          // adresse de départ (24 bits, 32 sur TT : TT-RAM en $01000000)
     int  planes  = 4;           // 1, 2, 4, 8 ou 16 (true colour du Falcon)
     int  stride  = 160;         // largeur d'une ligne en octets
     int  height  = 200;         // lignes affichées
@@ -586,7 +619,7 @@ void drawBitmapExplorer(App& A, Machine& machine) {
     if (!falcon && S.planes == 16) S.planes = 4;
     if (S.follow && videl) {
         const auto layout = neost::videlBitmapLayout(*videl);
-        S.addr   = int(videl->base() & 0xFFFFFEu);
+        S.addr   = videl->base() & 0xFFFFFEu;
         S.planes = layout.planes;
         S.stride = layout.strideBytes;
         S.height = std::max(1, layout.height);
@@ -597,20 +630,22 @@ void drawBitmapExplorer(App& A, Machine& machine) {
             ImGui::End();
             return;
         }
-        S.addr   = int(sh.videoBase & 0xFFFFFEu);
+        S.addr   = sh.videoBase & 0xFFFFFEu;
         S.planes = layout.planes;
         S.stride = layout.strideBytes;
         S.height = layout.height;
     }
 
     // --- Géométrie -----------------------------------------------------------
+    // Espace d'adresses de la machine : 24 bits, 32 sur TT (la TT-RAM ne s'affiche pas
+    // à l'écran — la vidéo ne lit que la ST-RAM — mais s'explore).
+    const uint32_t amask = machine.bus.addressMask();
+    const int aw = amask > 0xFFFFFFu ? 8 : 6;
     ImGui::BeginDisabled(S.follow);
     ImGui::SetNextItemWidth(140.0f);
-    ImGui::InputInt("Address", &S.addr, 0, 0,
-                    ImGuiInputTextFlags_CharsHexadecimal | ImGuiInputTextFlags_EnterReturnsTrue);
+    ImGui::InputScalar("Address", ImGuiDataType_U32, &S.addr, nullptr, nullptr, aw == 8 ? "%08X" : "%06X",
+                       ImGuiInputTextFlags_CharsHexadecimal | ImGuiInputTextFlags_EnterReturnsTrue);
     if (ImGui::IsItemDeactivated()) ImGui::SetWindowFocus(nullptr);   // rend le clavier au ST
-    ImGui::SameLine();
-    ImGui::TextDisabled("$%06X", unsigned(S.addr) & 0xFFFFFFu);
     ImGui::TextUnformatted("Planes:"); ImGui::SameLine();
     if (ImGui::RadioButton("1 (high)", S.planes == 1))   S.planes = 1;
     ImGui::SameLine();
@@ -651,12 +686,12 @@ void drawBitmapExplorer(App& A, Machine& machine) {
     ImGui::TextUnformatted("Scroll:");
     auto nudge = [&](const char* label, int delta) {
         ImGui::SameLine();
-        if (ImGui::Button(label)) S.addr += delta;
+        if (ImGui::Button(label)) S.addr = uint32_t(std::clamp<int64_t>(int64_t(S.addr) + delta, 0, int64_t(amask)));
     };
     nudge("-page", -page); nudge("-line", -S.stride); nudge("-word", -2);
     nudge("+word", 2);     nudge("+line", S.stride);  nudge("+page", page);
     ImGui::EndDisabled();
-    S.addr = std::clamp(S.addr, 0, 0xFFFFFF);
+    S.addr &= amask;
 
     // --- Lecture sans effet de bord, puis décodage dans le cœur ---------------
     neost::BitmapLayout lay;
@@ -666,7 +701,7 @@ void drawBitmapExplorer(App& A, Machine& machine) {
     S.bytes.assign(n, 0);
     S.valid.assign(n, 0);
     for (std::size_t i = 0; i < n; ++i) {
-        const uint32_t a = (uint32_t(S.addr) + uint32_t(i)) & 0xFFFFFFu;
+        const uint32_t a = (S.addr + uint32_t(i)) & amask;
         uint8_t v = 0;
         if (machine.bus.peekMapped8(a, v)) { S.bytes[i] = v; S.valid[i] = 1; }
     }
@@ -684,8 +719,8 @@ void drawBitmapExplorer(App& A, Machine& machine) {
     // Trou du plan mémoire (banque vide, MMIO) : une teinte sombre distincte du noir.
     neost::decodeBitmap(lay, S.bytes.data(), S.valid.data(), pal, 0xFF402040u, S.argb.data(), hold);
 
-    const uint32_t endAddr = (uint32_t(S.addr) + uint32_t(n) - 1u) & 0xFFFFFFu;
-    ImGui::Text("$%06X-$%06X  %d x %d px", unsigned(S.addr), unsigned(endAddr), w, S.height);
+    const uint32_t endAddr = (S.addr + uint32_t(n) - 1u) & amask;
+    ImGui::Text("$%0*X-$%0*X  %d x %d px", aw, unsigned(S.addr), aw, unsigned(endAddr), w, S.height);
 
     // --- Palette appliquée (pastilles) ----------------------------------------
     const int colors = S.planes == 16 ? 0 : 1 << S.planes;
@@ -721,21 +756,21 @@ void drawBitmapExplorer(App& A, Machine& machine) {
         if (x >= 0 && x < w && y >= 0 && y < S.height) {
             const std::size_t off = std::size_t(y) * std::size_t(S.stride)
                                   + (S.planes == 16 ? std::size_t(2 * x) : std::size_t((x >> 4) * 2 * S.planes));
-            const unsigned group = (unsigned(S.addr) + unsigned(off)) & 0xFFFFFFu;
+            const unsigned group = (S.addr + unsigned(off)) & amask;
             const unsigned value = neost::bitmapPixelIndex(S.bytes.data() + std::size_t(y) * std::size_t(S.stride),
                                                            S.planes, x);
             if (S.valid[off] && S.planes == 16)
-                ImGui::SetTooltip("x %d  y %d\nword $%06X\nRGB565 $%04X", x, y, group, value);
+                ImGui::SetTooltip("x %d  y %d\nword $%0*X\nRGB565 $%04X", x, y, aw, group, value);
             else if (S.valid[off])
-                ImGui::SetTooltip("x %d  y %d\nword group $%06X\ncolor %u", x, y, group, value);
+                ImGui::SetTooltip("x %d  y %d\nword group $%0*X\ncolor %u", x, y, aw, group, value);
             else
-                ImGui::SetTooltip("x %d  y %d\n$%06X: unmapped", x, y, group);
+                ImGui::SetTooltip("x %d  y %d\n$%0*X: unmapped", x, y, aw, group);
         }
         // Molette : 8 lignes, une page avec Maj. Seulement hors suivi de l'écran.
         const float wheel = ImGui::GetIO().MouseWheel;
         if (!S.follow && wheel != 0.0f) {
             const int step = ImGui::GetIO().KeyShift ? page : 8 * S.stride;
-            S.addr = std::clamp(S.addr - int(wheel) * step, 0, 0xFFFFFF);
+            S.addr = uint32_t(std::clamp<int64_t>(int64_t(S.addr) - int64_t(wheel) * step, 0, int64_t(amask)));
         }
     }
     ImGui::EndChild();
