@@ -946,6 +946,7 @@ add_executable(neost
     src/gui/ConfigWindow.cpp
     src/gui/CrtUi.cpp
     src/gui/DebugWindows.cpp
+    src/gui/ChipWindows.cpp   # fenêtre Chips : vues des puces (DSP, VIDEL, PMMU, NVRAM…)
     src/gui/HeatMapWindow.cpp
     src/gui/HeatMapCanvas.cpp
     src/gui/HeatMapHarness.cpp
@@ -1021,7 +1022,7 @@ target_link_libraries(neost PRIVATE neost_build_info)
 set_source_files_properties(src/main.cpp src/audio/DriveSound.cpp
     src/gui/App.cpp src/gui/AppInit.cpp src/gui/AppLoop.cpp
     src/gui/ConfigWindow.cpp src/gui/CrtUi.cpp
-    src/gui/DebugWindows.cpp src/gui/HeatMapWindow.cpp src/gui/HeatMapCanvas.cpp
+    src/gui/DebugWindows.cpp src/gui/ChipWindows.cpp src/gui/HeatMapWindow.cpp src/gui/HeatMapCanvas.cpp
     src/gui/HeatMapHarness.cpp src/gui/ImGuiProbe.cpp
     src/gui/DockLayout.cpp src/gui/InputCallbacks.cpp
     src/gui/JoyMap.cpp src/gui/KioskMenu.cpp src/gui/StScreenView.cpp

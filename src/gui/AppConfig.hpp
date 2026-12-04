@@ -165,6 +165,7 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 bool rewind = false;     // retour arrière : anneau d'états en mémoire (cf. core/Rewind.hpp)
                 bool showHex = true, showCpu = true;
                 bool showBitmap = false;       // explorateur de bitmaps (débogueur)
+                bool showChips = false;        // fenêtre Chips (vues des puces, débogueur)
                 bool showHeat = false;         // carte de chaleur des accès mémoire (débogueur)
                 std::string heatOpts;          // ses options (core/HeatMapView optionsText), vide = défaut
                 bool showJoy = false;
