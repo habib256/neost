@@ -382,7 +382,9 @@ stdout ; `all` ou une liste de `cpu mmu fpu dsp videl crossbar ide mfp mfp2 scu 
 rtc`) — le même texte que la fenêtre *Chips* du GUI (`core/DebugReport`), lu sans effet de
 bord. `--translate HEX` traduit une adresse logique dans la vue `mmu` (TT0/TT1, ATC, puis
 parcours des tables comme PTEST, sans toucher l'ATC ni les bits U/M). `--dsp-break HEX` arrête
-le DSP56001 avant P:HEX et le 68030 à la fin de son instruction, puis donne les deux états.
+le DSP56001 avant P:HEX, puis donne les deux états ; le 68030 s'arrête là où le DSP a été
+rattrapé (accès au port hôte, tranche du DSP, VBL), jusqu'à une trame plus tard que la date
+de l'arrêt quand le port hôte n'a pas d'interruption (TOS 4.04 au démarrage : ~2,9 ms).
 ⚠ À la reprise d'un arrêt du DSP (GUI), le DSP rattrape son retard au rendez-vous suivant :
 la datation relative 68030/DSP n'est fidèle qu'en l'absence d'arrêt. Le désassemblage lit les
 adresses PHYSIQUES : sous une PMMU qui ne traduit pas à l'identité, le code montré au PC

@@ -9,7 +9,8 @@
   d'état est la même avec et sans vues (cas de `check_headless_options.py`).
 - **DSP56001 au débogueur** : désassemblage de P:, mémoires X/Y/P, pas à pas, points d'arrêt
   (clic dans le GUI, `--dsp-break` au headless ; hors état, testés seulement s'il en existe).
-  Un arrêt fige le DSP avant l'instruction et le 68030 à la fin de la sienne.
+  Un arrêt fige le DSP avant l'instruction ; le 68030 s'arrête là où le DSP a été rattrapé
+  (port hôte, tranche du DSP ou VBL), donc jusqu'à une trame plus tard.
 - **Éditeur de la NVRAM** (TT, Falcon) : langue, clavier, format de date, délai, mode vidéo
   de démarrage du Falcon, ID SCSI ; somme de contrôle refaite à l'écriture.
 - **Adresses 32 bits** au TT dans le débogueur et l'explorateur de bitmaps ; fenêtre CPU 68030

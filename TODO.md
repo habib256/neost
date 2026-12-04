@@ -534,7 +534,8 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   LOGIQUE à travers la PMMU (le désassembleur lit l'adresse physique ; juste tant que la
   traduction est l'identité, ce que font TOS 3 et 4) ; `--regs` de `--trace` sans les
   registres du 68030 (format comparé à MAME gardé) ; reprise d'un arrêt du DSP qui ne
-  perturbe pas la datation 68030/DSP ; vue mémoire de la palette du VIDEL et des FIFO du
+  perturbe pas la datation 68030/DSP, et 68030 arrêté à la date de l'arrêt du DSP (il s'arrête
+  aujourd'hui là où le DSP est rattrapé, jusqu'à une trame plus tard) ; vue mémoire de la palette du VIDEL et des FIFO du
   Crossbar ; le harnais `--heat-at` ne vise pas un `InputScalar` ni un `CollapsingHeader` par
   `item` (clic sur le libellé), recours à `win X Y`.
 - **Carte de chaleur à travers le retour arrière** · P3 ⭘ — reset, reconfiguration et tout

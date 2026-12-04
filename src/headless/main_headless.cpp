@@ -327,8 +327,9 @@ void usage() {
         "  --translate HEX   with --inspect-at ...mmu: translate this logical address\n"
         "                    through the 68030 PMMU (repeatable)\n"
         "  --dsp-break HEX   Falcon: DSP56001 breakpoint at P:HEX (repeatable): the DSP\n"
-        "                    stops BEFORE that instruction, the 68030 at the end of its\n"
-        "                    current one; dumps both and exits"
+        "                    stops BEFORE that instruction, the 68030 where the DSP was\n"
+        "                    last caught up (host port access, DSP slice or VBL: up to a\n"
+        "                    frame later); dumps both and exits\n"
         "  --probe NAME=A:L  sample L bytes (1/2/4) at hex address A, repeatable.\n"
         "                    Side-effect free (debugger read): I/O registers read $FF\n"
         "  --rewind-test     rewind self-test: floppy media, snapshot ring, identical replay\n"
@@ -4231,7 +4232,7 @@ int main(int argc, char** argv) {
         if (soundDump) dumpFrame(); else drainFalconAudio();
         periodicShot(frame + 1);
         // Point d'arrêt du DSP56001 (--dsp-break) : le DSP est figé AVANT l'instruction, le
-        // 68030 à la fin de la sienne. Les deux états, puis sortie, comme --break.
+        // 68030 là où le DSP a été rattrapé (cf. Dsp56001.hpp). Les deux états, puis sortie.
         if (machine.bus.dsp && machine.dsp.breakHit() && !machine.cpu.breakpointHit()) {
             stoppedEarly = true;
             std::fprintf(stderr, "[headless] DSP BREAK P:%04X (frame %d)\n%s", machine.dsp.breakHitPc(), frame,
