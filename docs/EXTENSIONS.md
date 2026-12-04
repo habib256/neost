@@ -54,7 +54,7 @@ modem utilisable. **Échappement `+++` avec temps de garde** (2026-11-12) : sile
 `+++` d'un transfert binaire (ZMODEM, archive) avalait ses trois octets et passait en mode
 commande au milieu du flux. Les `+` d'un échappement avorté repartent comme données, dans
 l'ordre. Les lignes `AT` enchaînent plusieurs commandes (`AT&FE0&D2`) ; `Sn?`
-répond `000`. Les espaces sont admis dans les commandes de base. `ATE` accepte
+répond `000` (sauf `S0`, cf. appel entrant). Les espaces sont admis dans les commandes de base. `ATE` accepte
 0 ou 1. Au-delà de 200 caractères (préfixe compris), le modem répond `ERROR` au
 retour chariot et écarte la ligne entière. NeoST fixe la limite à 200 ; les espaces,
 la commande d’écho et le traitement du dépassement sont de grade [B].
@@ -62,6 +62,21 @@ la commande d’écho et le traitement du dépassement sont de grade [B].
 Les autres comportements Hayes ci-dessus sont de grade [E], le défaut `&D2`
 de grade [F]. Contrôle local : `tests/hayes_modem_logic.cpp`
 (cible `neost-modem-test`, palier `fast`, écouteur TCP sur 127.0.0.1).
+
+**Ports** (2026-12-04, headless) : `--modem-port st` (USART du MFP, défaut), `serial1`
+(USART du second MFP du TT, trois fils) ou `modem2` (canal B du SCC du Mega STE, du TT
+et du Falcon). Sur `modem2`, la porteuse pose l'entrée /DCD du canal (RR0 D3), DTR se lit
+dans WR5 D7 à chaque trame et le flux entrant s'arrête à la file de 256 octets du canal
+(4 096 côté MFP). RI n'est câblée que sur le TT (GPIP3 du MFP2) ; la broche du Mega STE
+et du Falcon reste [F]. Le GUI et `neost.cfg` branchent toujours le port du MFP.
+
+**Appel entrant** (2026-12-04, `--modem-listen [127.0.0.1:|0.0.0.0:]PORT`, local par
+défaut) : une connexion TCP au port fait sonner le modem — `RING`, et RI assertée pendant
+100 trames sur 300 (2 s sur 6 à 50 Hz, cadence nord-américaine, [E]) ; `ATA` décroche,
+`ATS0=n` décroche seul à la n-ième sonnerie, `ATS0?` relit le registre. Un appel
+non décroché au bout de dix sonneries est rejeté. Un appel en cours laisse le suivant en
+file d'attente TCP. La liste blanche de domaines ne filtre que les appels sortants.
+Banc : `tools/run_tt_serial.py` (TT, Modem 2).
 
 ```sh
 python3 tools/make_net_test.py /tmp/nettest.st theoldnet.com /

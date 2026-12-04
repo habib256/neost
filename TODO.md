@@ -14,7 +14,6 @@ la TT-RAM, le SCSI et la reprise. Les extensions Falcon restent au § 10.
 | Priorité et état | Chantier | Critère de clôture |
 | --- | --- | --- |
 | **P2 ⭘** | **Cibles SCSI 1 à 6 dans libretro** | Le contenu libretro ne monte que la cible 0 (headless, `neost.cfg` et GUI en montent sept). Choisir un format de contenu (liste de disques durs ou sous-système) avant de porter copies privées et bases d’état des autres cibles. |
-| **P2 ⭘** | **Modem Hayes sur Modem 2** | Le modem ne parle qu’à un USART de MFP (`--modem-port st` ou `serial1`). Il manque trois choses : une interface de port commune au MFP et au SCC (octets, débit, file de réception de 256 octets côté SCC contre 3 500 côté MFP) ; une entrée /DCD pilotable du SCC, qui force aujourd’hui DCD présent sans bouclage (`Scc::getDCD`) ; l’appel entrant (`ATA`, socket d’écoute), sans lequel RI sur GPIP3 (`Machine::setTtRingIndicator`) n’a rien à signaler. Banc : un serveur TCP local dans `run_tt_serial.py`. |
 | **P3 ⭘** | **Haut-parleur interne du TT** | [B] Manuel matériel p. 25 : PA6 du PSG à 0 coupe le haut-parleur interne. Le mélange de l'hôte ne rend que la sortie ligne ; il manque une sortie « haut-parleur » choisissable, comme `--falcon-output` sur Falcon. |
 | **P3 ⭘** | **Octets vides des E/S du TT** | `$FF8716-871F`, `$FF8C16-8C1F`, `$FF8C88-8C8F`, `$FF820B/0C/8261/8266-827F` : Hatari rend `$00` [D], NeoST n’est pas relevé. Ne rien changer sans source ≥ D notée comme telle. |
 | **P2 ⏸ schéma** | **Retard XSINT → TAI sur TT** | [B] Schéma f. 3 : U309 (74LS164) cadencé par CLK2, QH sur TAI. Les entrées A/B et la seconde entrée de U907C ne se lisent pas sur le scan. Un scan plus fin ou une sonde sur TAI fixera la polarité et le sort d’une trame en boucle. |
@@ -442,6 +441,10 @@ le cœur. → [`docs/REFERENCE_LADDER.md`](docs/REFERENCE_LADDER.md)
 - **Modem / STinG** · P3 ◐ — installation documentée (`docs/TEST_SOFTWARE.md` § 4 quater). Banc SLIP de bout
   en bout bloqué : `SERIAL.STX` absent (archive STinG 1.26), pas de pair SLIP côté hôte (piste : un numéro
   réservé du modem vers le NAT intégré), composeur de STinG.
+- **Port du modem et appel entrant dans le GUI** · P3 ⭘ — `--modem-port modem2|serial1` et
+  `--modem-listen` n'existent qu'au headless : le GUI et `neost.cfg` branchent le modem sur
+  l'USART du MFP et sans écoute. Une clé `modem_port=`, une clé d'écoute et leurs réglages sur
+  la page Network. → [`docs/EXTENSIONS.md`](docs/EXTENSIONS.md)
 - **Banc STinG → theoldnet.com** · P3 ⭘ — le site répond 403 à une requête sans User-Agent depuis 2026-11 :
   ajouter un User-Agent à STGTEST ou changer de cible ; les docs qui attendent « 200 » sont à revoir.
 - **Passerelle intégrée au NAT** · P3 ⏸ décision — relais TLS côté hôte pour HTTP, IMAP, SMTP et

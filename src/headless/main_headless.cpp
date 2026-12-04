@@ -215,10 +215,14 @@ void usage() {
         "  --acsi IMG        ACSI hard disk image (target 0): TOS reads the partition\n"
         "                    table and mounts C:/D:… (alias --hd; port of hdc.c).\n"
         "                    Not on the Falcon030, which has no ACSI port (--ide, --scsi)\n"
-        "  --modem-port P    TT: port of the Hayes modem, st (MFP-ST USART, default)\n"
-        "                    or serial1 (USART of the second MFP, three wires)\n"
+        "  --modem-port P    port of the Hayes modem: st (MFP USART, default), serial1\n"
+        "                    (TT: USART of the second MFP, three wires) or modem2 (SCC\n"
+        "                    channel B: Mega STE, TT, Falcon; DCD, DTR, and RI on the TT)\n"
         "  --modem           Hayes modem on the MFP USART: AT commands bridge the\n"
         "                    serial port to real TCP (ATDT host:port -> CONNECT)\n"
+        "  --modem-listen [ADDR:]PORT  incoming calls: a TCP connection to PORT rings the\n"
+        "                    modem (RING, RI); ATA or ATS0=n answers. ADDR 127.0.0.1\n"
+        "                    (default) or 0.0.0.0; PORT 0 picks a free port\n"
         "  --ethernec        NE2000/EtherNEC on the cartridge port (loopback backend;\n"
         "                    for STinG/MiNTnet drivers — exclusive with --cart)\n"
         "  --netusbee        NetUSBee on the cartridge port: NE2000 (as EtherNEC) +\n"
@@ -1679,6 +1683,8 @@ int main(int argc, char** argv) {
     std::string sccADumpPath;                    // --scc-a-dump F : canal A sur la prise Serial 2 (TT)
     std::string serial1DumpPath;                 // --serial1-dump F : USART du MFP2 (Serial 1, TT)
     bool        modemSerial1 = false;            // --modem-port serial1 : modem sur le MFP2
+    bool        modemScc     = false;            // --modem-port modem2 : canal B du SCC
+    std::string modemListen;                     // --modem-listen [ADDR:]PORT : appels entrants
     bool        outFail    = false;   // une SORTIE fichier a échoué → exit ≠ 0 (jamais silencieux)
     bool        regs       = false;
     bool        irq        = false;
@@ -1860,9 +1866,9 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--serial1-dump")) serial1DumpPath = next(a);
         else if (!std::strcmp(a, "--modem-port")) {
             const char* v = next(a);
-            if (!std::strcmp(v, "st")) modemSerial1 = false;
-            else if (!std::strcmp(v, "serial1")) modemSerial1 = true;
-            else badArg(a, v, "st or serial1");
+            modemSerial1 = !std::strcmp(v, "serial1");
+            modemScc = !std::strcmp(v, "modem2");
+            if (!modemSerial1 && !modemScc && std::strcmp(v, "st")) badArg(a, v, "st, serial1 or modem2");
         }
         else if (!std::strcmp(a, "--trace"))      tracePath = next(a);
         else if (!std::strcmp(a, "--trace-from")) traceFrom = argFrame(a, next(a));
@@ -1920,6 +1926,7 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--ide"))  ideImg[0] = next(a);
         else if (!std::strcmp(a, "--ide2")) ideImg[1] = next(a);
         else if (!std::strcmp(a, "--modem"))           modemFlag = true;
+        else if (!std::strcmp(a, "--modem-listen"))    modemListen = next(a);
         else if (!std::strcmp(a, "--ethernec"))        ethernecFlag = true;
         else if (!std::strcmp(a, "--netusbee"))        netusbeeFlag = true;
         else if ((!std::strcmp(a, "--usb1") || !std::strcmp(a, "--usb2")) && i + 1 < argc) {
@@ -2908,17 +2915,48 @@ int main(int argc, char** argv) {
     struct ModemWiring {
         Machine& m;
         const std::unique_ptr<HayesModem>& modem;
-        ~ModemWiring() { if (modem) { m.setRs232LineSink({}); m.mfp.setSerialSink({}); m.mfpTt.setSerialSink({}); } }
+        ~ModemWiring() {
+            if (modem) { m.setRs232LineSink({}); m.mfp.setSerialSink({}); m.mfpTt.setSerialSink({}); m.scc.setSerialSink({}); }
+        }
     } modemWiring{machine, modem};
+    if (!modemListen.empty() && !modemFlag) {
+        std::fprintf(stderr, "[headless] --modem-listen requires --modem\n");
+        return 2;
+    }
+    if (modemFlag && modemScc && machine.bus.machine != MachineType::MegaSte
+        && machine.bus.machine != MachineType::Tt && machine.bus.machine != MachineType::Falcon) {
+        std::fprintf(stderr, "[headless] --modem-port modem2 requires a machine with an SCC "
+                             "(Mega STE, TT or Falcon)\n");
+        return 2;
+    }
     if (modemFlag && modemSerial1 && machine.bus.machine != MachineType::Tt) {
         std::fprintf(stderr, "[headless] --modem-port serial1 requires --machine tt\n");
         return 2;
     }
-    if (modemFlag && modemSerial1) {
+    if (modemFlag && modemScc) {
+        // [B] Atari TT030 Hardware Reference Manual, juin 1990, § III.3, p. 13 du PDF : le
+        //     canal B du SCC est le port RS-232 « Modem 2 ». RI n'entre qu'au MFP2 du TT
+        //     (Machine::setTtRingIndicator) ; [F] sur Mega STE et Falcon, la broche RI de ce
+        //     connecteur n'est pas suivie ici. Tranché par : leurs schémas.
+        std::function<void(bool)> ring;
+        if (machine.bus.machine == MachineType::Tt)
+            ring = [&machine](bool on) { machine.setTtRingIndicator(on); };
+        modem = std::make_unique<HayesModem>(makeSccModemPort(machine.scc, 1, std::move(ring)));
+        HayesModem* m = modem.get();
+        // Le puits du SCC chaîne les captures --scc-dump/--scc-a-dump (posées plus bas).
+        machine.scc.setSerialSink([m](int ch, uint8_t b) { if (ch == 1) m->onTx(b); });
+        if (!m->setAllowedDomains(netAllowDomains)) {
+            std::fprintf(stderr, "[headless] --net-allow-domains: invalid list '%s'\n",
+                         netAllowDomains.c_str());
+            return 1;
+        }
+        std::fprintf(stderr, "[headless] Hayes modem on Modem 2 (SCC channel B, ATDT host:port)%s\n",
+                     netAllowDomains.empty() ? "" : ", domain allowlist on");
+    } else if (modemFlag && modemSerial1) {
         // [B] Atari TT030 Hardware Reference Manual, juin 1990, § III.4 (p. 15 du PDF) :
         //     Serial 1 est l'USART du MFP-2, en trois fils ; ni DTR ni DCD n'y sont câblés,
         //     le modem ne voit donc pas le port A du PSG et ne pilote aucune ligne GPIP.
-        modem = std::make_unique<HayesModem>(machine.mfpTt);
+        modem = std::make_unique<HayesModem>(makeMfpModemPort(machine.mfpTt, false));
         HayesModem* m = modem.get();
         machine.mfpTt.setSerialSink([m](uint8_t b) { m->onTx(b); });
         if (!m->setAllowedDomains(netAllowDomains)) {
@@ -2943,6 +2981,30 @@ int main(int argc, char** argv) {
         }
         std::fprintf(stderr, "[headless] Hayes modem on RS-232 (ATDT host:port)%s\n",
                      netAllowDomains.empty() ? "" : ", domain allowlist on");
+    }
+    if (modem && !modemListen.empty()) {
+        // Écoute locale par défaut : 0.0.0.0 doit être demandé, l'émulateur n'ouvre pas
+        // de port au réseau sans qu'on le lui dise.
+        std::string addr = "127.0.0.1", portText = modemListen;
+        if (const auto colon = modemListen.rfind(':'); colon != std::string::npos) {
+            addr = modemListen.substr(0, colon);
+            portText = modemListen.substr(colon + 1);
+        }
+        const bool portOk = !portText.empty() && portText.size() <= 5
+            && portText.find_first_not_of("0123456789") == std::string::npos
+            && std::stoi(portText) <= 65535;
+        if (!portOk || (addr != "127.0.0.1" && addr != "0.0.0.0")) {
+            std::fprintf(stderr, "[headless] --modem-listen: expected [127.0.0.1:|0.0.0.0:]PORT, got '%s'\n",
+                         modemListen.c_str());
+            return 2;
+        }
+        std::string err;
+        if (!modem->listen(std::stoi(portText), addr == "127.0.0.1", err)) {
+            std::fprintf(stderr, "[headless] --modem-listen: %s\n", err.c_str());
+            return 1;
+        }
+        std::fprintf(stderr, "[headless] Hayes modem answers calls on %s:%d\n", addr.c_str(),
+                     modem->listenPort());
     }
 #else
     if (modemFlag)
@@ -3131,8 +3193,13 @@ int main(int argc, char** argv) {
         //     route le canal A vers la prise LAN, les broches de la prise non choisie restent
         //     inactives. La capture Serial 2 ne garde donc que ce qui sort avec PA7 haut.
         const bool tt = machine.bus.machine == MachineType::Tt;
-        machine.scc.setSerialSink([&sccDump, &sccADump, &machine, tt](int ch, uint8_t b) {
+        HayesModem* sccModem = nullptr;
+#ifdef NEOST_WITH_NET
+        if (modemFlag && modemScc) sccModem = modem.get();
+#endif
+        machine.scc.setSerialSink([&sccDump, &sccADump, &machine, tt, sccModem](int ch, uint8_t b) {
             if (ch == 1) sccDump.push_back(char(b));
+            if (ch == 1 && sccModem) sccModem->onTx(b);
             else if (tt && !((machine.psg.regs_[7] & 0x40) && (machine.psg.portALines() & 0x80) == 0))
                 sccADump.push_back(char(b));
         });
@@ -3644,7 +3711,7 @@ int main(int argc, char** argv) {
         // Mêmes pompes hôte que la boucle : le réseau ne s'arrête pas aux touches.
         if (machine.ne2000.enabled()) machine.ne2000.poll();
 #ifdef NEOST_WITH_NET
-        if (modem) modem->poll();
+        if (modem) { modem->poll(); machine.cpu.updateIpl(); }
         if (midiRing) midiRing->poll([](uint8_t) { return false; });
         if (ttLanLocal) { ttLan.poll(); machine.cpu.updateIpl(); }
 #endif
@@ -3682,7 +3749,7 @@ int main(int argc, char** argv) {
             traceAttached = true;
         }
 #ifdef NEOST_WITH_NET
-        if (modem) modem->poll();   // pompe le TCP entrant vers la file RX du MFP
+        if (modem) { modem->poll(); machine.cpu.updateIpl(); }   // TCP entrant, DCD, RI
 #endif
         if (machine.ne2000.enabled()) machine.ne2000.poll();   // trames RX → anneau
 #ifdef NEOST_WITH_NET

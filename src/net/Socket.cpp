@@ -11,6 +11,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <string>
 
 #ifdef _WIN32
 #include <winsock2.h>
@@ -187,6 +188,48 @@ bool sockHasData(SocketHandle fd) {
     FD_SET(SOCKET(fd), &fds);
     timeval tv{0, 0};
     return select(0, &fds, nullptr, nullptr, &tv) == 1;
+#endif
+}
+
+SocketHandle tcpListen(int port, bool loopbackOnly, int& boundPort, std::string& err) {
+    netInitOnce();
+    boundPort = 0;
+    if (port < 0 || port > 65535) { err = "invalid port"; return kInvalidSocket; }
+    SocketHandle fd = static_cast<SocketHandle>(socket(AF_INET, SOCK_STREAM, 0));
+    if (!socketValid(fd)) { err = "cannot create socket"; return kInvalidSocket; }
+    int one = 1;
+    setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, reinterpret_cast<const char*>(&one), sizeof one);
+    sockaddr_in a{};
+    a.sin_family = AF_INET;
+    a.sin_addr.s_addr = htonl(loopbackOnly ? INADDR_LOOPBACK : INADDR_ANY);
+    a.sin_port = htons(uint16_t(port));
+#ifdef _WIN32
+    int len = sizeof a;
+    const bool ok = bind(SOCKET(fd), reinterpret_cast<sockaddr*>(&a), sizeof a) == 0
+        && listen(SOCKET(fd), 1) == 0
+        && getsockname(SOCKET(fd), reinterpret_cast<sockaddr*>(&a), &len) == 0;
+#else
+    socklen_t len = sizeof a;
+    const bool ok = bind(fd, reinterpret_cast<sockaddr*>(&a), sizeof a) == 0
+        && listen(fd, 1) == 0
+        && getsockname(fd, reinterpret_cast<sockaddr*>(&a), &len) == 0;
+#endif
+    if (!ok) {
+        err = "cannot listen on port " + std::to_string(port);
+        sockClose(fd);
+        return kInvalidSocket;
+    }
+    boundPort = ntohs(a.sin_port);
+    return fd;
+}
+
+SocketHandle sockAcceptPending(SocketHandle listenFd) {
+    if (!socketValid(listenFd) || !sockHasData(listenFd)) return kInvalidSocket;
+#ifdef _WIN32
+    const SOCKET s = ::accept(SOCKET(listenFd), nullptr, nullptr);
+    return s == INVALID_SOCKET ? kInvalidSocket : static_cast<SocketHandle>(s);
+#else
+    return ::accept(listenFd, nullptr, nullptr);
 #endif
 }
 

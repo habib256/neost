@@ -100,6 +100,21 @@ public:
     // Débranché par défaut, comme le MFP (--loopback en headless).
     // Propriété de banc (pas de l'état machine) : non sérialisée, comme Mfp::loopback_.
     void setLoopback(bool plugged);
+    // Appareil branché sur le connecteur du canal (modem Hayes sur Modem 2) : entrée /DCD
+    // pilotée de l'extérieur, sortie DTR (WR5 D7) relevée, débit asynchrone estimé.
+    // Propriété du câble, comme extLoopback_ : non sérialisée ; l'appareil la repose à chaque
+    // trame. Sans appareil, DCD reste présente (cf. getDCD).
+    void setDcdInput(int chn, bool asserted);
+    // [B] UM0109 WR5 D7 p.152 : bit à 1 → /DTR bas (assertée) ; ignoré quand WR14 D2 fait de
+    // la broche une /REQ de DMA. [F] Le niveau de /REQ vu par un modem n'est pas modélisé :
+    // la ligne compte alors pour retombée.
+    bool dtrAsserted(int chn) const {
+        return chn >= 0 && chn < 2 && (chn_[chn].WR[5] & 0x80) && !(chn_[chn].WR[14] & 0x04);
+    }
+    // Bauds du récepteur asynchrone (BRG ou /RTxC) ; 0 = horloge non choisie ou synchrone.
+    int  asyncBaud(int chn) const;
+    // Place libre dans la file d'octets hôtes du canal (256 octets).
+    int  hostRxRoom(int chn) const { return chn >= 0 && chn < 2 ? 256 - chn_[chn].rxCount : 0; }
 
     // Sérialisation save-state (SYMÉTRIQUE). `Chn` est POD (trivially-copyable) →
     // copie brute. On saute `sink_` (callback re-lié à la construction) et `trace_`
@@ -198,6 +213,7 @@ private:
     std::function<void(int, uint8_t)> sink_;
     bool    trace_ = false;
     bool    extLoopback_ = false;   // prises de bouclage Field Service branchées (cf. setLoopback)
+    bool    dcdIn_[2] = {true, true};   // /DCD du connecteur (cf. setDcdInput), câblage hôte
 
     // --- Cœur (port des SCC_*) -------------------------------------------------
     uint8_t handleRead(uint32_t addr);

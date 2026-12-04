@@ -460,23 +460,36 @@ Le headless capture l’USART du second MFP (Serial 1) avec `--serial1-dump`,
 le canal A du SCC sorti sur la prise Serial 2 avec `--scc-a-dump`, et le canal B
 (Modem 2) avec `--scc-dump`. La capture du canal A ne garde que ce qui sort
 avec PA7 haut : PA7 bas route le canal vers la prise LAN. `--modem-port serial1`
-branche le modem Hayes sur Serial 1, en trois fils.
+branche le modem Hayes sur Serial 1, en trois fils ; `--modem-port modem2` le branche
+sur le canal B du SCC, avec DCD, DTR et RI.
 [B] *TT030 Hardware Reference Manual*, § III.3 et III.4 (p. 13-15 du PDF).
 
 La ligne Ring Indicator du port Modem 2 entre sur GPIP3 du second MFP, active
 basse (`Machine::setTtRingIndicator`). [B] Manuel, p. 30 du PDF (« GPIP3 Ring
 Indicator (SCC B) ») ; schéma C301762-001 feuille 6, XBRIRQ sur IO3 de U607.
 La note du § III.3 (p. 14, « bit 6 of the MFP-2 ») contredit la table et le
-schéma, où IO6 porte XRTCIRQ. Aucun appareil hôte ne la pilote encore. Le modem
-Hayes ne parle qu’à un MFP et ne connaît pas l’appel entrant : on ne peut pas encore
-le brancher sur Modem 2 ni lui faire piloter RI.
+schéma, où IO6 porte XRTCIRQ. Le modem Hayes branché sur Modem 2 la pilote : un
+appel entrant (`--modem-listen PORT`) l’asserte pendant chaque sonnerie.
+
+Sur Modem 2, le modem pose l’entrée /DCD du canal B : RR0 D3 suit la porteuse
+([B] Zilog UM010902-0609, RR0 p. 176-177 ; latch de WR15 rouvert par « Reset
+Ext/Status »). DTR se lit dans WR5 D7 ([B] même manuel, p. 152) à chaque trame :
+sa chute raccroche sous `&D2`. Le flux entrant ne dépasse jamais la file de
+256 octets du canal. Débrancher le modem rend au connecteur son repos (DCD
+présente, pas de sonnerie).
 
 ```sh
 python3 tools/run_tt_serial.py
 ```
 
 Le banc fait émettre par le 68030 trois octets sur Serial 1, puis sur le canal A
-avec PA7 haut, puis avec PA7 bas, et compare les captures.
+avec PA7 haut, puis avec PA7 bas, et compare les captures. Un second cas joue le
+modem sur Modem 2 contre un serveur TCP local : `ATDT`, `CONNECT` et données
+du serveur, DCD absente puis présente dans RR0, émission vers le serveur, chute
+de DTR et `NO CARRIER`, puis rappel du serveur sur le port d’écoute : `RING`,
+GPIP3 du MFP2 bas, `ATA`, `CONNECT`, données de l’appelant et RI relâchée.
+Le cas sert de contrôle du câblage et du protocole, pas de preuve de fidélité :
+la cadence de sonnerie et le profil du modem sont de grade [E].
 
 ## Trames SDLC sur le port LAN
 

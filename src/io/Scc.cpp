@@ -233,7 +233,37 @@ void Scc::onBrgEvent(int c) {
 // suit la sortie /RTS réelle et DCD suit DTR (WR5 bit7) du MÊME canal — c'est ce que le
 // test « I SCC » du diagnostic MegaSTE bascule pour détecter la prise. Cf. Scc.hpp.
 uint16_t Scc::getCTS(int c) const { return extLoopback_ ? (chn_[c].rtsAsserted ? 1 : 0) : 1; }
-uint16_t Scc::getDCD(int c) const { return extLoopback_ ? ((chn_[c].WR[5] & 0x80) ? 1 : 0) : 1; }
+uint16_t Scc::getDCD(int c) const { return extLoopback_ ? ((chn_[c].WR[5] & 0x80) ? 1 : 0) : (dcdIn_[c] ? 1 : 0); }
+
+// [B] UM0109 RR0 D3 p.176-177 : D3 suit /DCD, verrouillée si WR15 D3 en fait une source
+// External/Status. Même recalcul que setLoopback, pour un seul canal.
+void Scc::setDcdInput(int c, bool asserted) {
+    if (c < 0 || c > 1 || dcdIn_[c] == asserted) return;
+    dcdIn_[c] = asserted;
+    if (extLoopback_) return;                    // la prise de bouclage tient la ligne
+    updateRR0(c);
+    updateSerial(c);
+    updateIRQ();
+}
+
+// Débit du récepteur, pour l'affichage (« CONNECT 9600 » du modem) : même choix d'horloge
+// que serialPeriod, sans DPLL ni mode synchrone.
+// [B] UM0109 WR4 p.150-152 (multiplicateur), WR11 p.165-167, WR12/13 p.168 (BRG).
+int Scc::asyncBaud(int c) const {
+    if (c < 0 || c > 1) return 0;
+    const auto& ch = chn_[c];
+    if (!(ch.WR[4] & 0x0c)) return 0;            // synchrone : pas de débit asynchrone
+    static constexpr int mults[] = {1, 16, 32, 64};
+    const int mult = mults[ch.WR[4] >> 6];
+    const int source = (ch.WR[11] >> 5) & 3;
+    int64_t freq = 0, divider = 1;
+    if (source == 0) freq = externalRtxc(c);
+    else if (source == 2 && (ch.WR[14] & 1)) {
+        freq = (ch.WR[14] & 2) ? neost::pacing::cpuHzInt() : externalRtxc(c);
+        divider = 2 * (((int(ch.WR[13]) << 8) | ch.WR[12]) + 2);
+    } else return 0;
+    return int(freq / (divider * mult));
+}
 
 // Branche/débranche les prises de bouclage : synchronise /SYNC (DSR de la prise,
 // suit DTR) puis recalcule RR0 des deux canaux (fronts CTS/DCD → ext-status IRQ

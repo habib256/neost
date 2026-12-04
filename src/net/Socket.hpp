@@ -33,6 +33,11 @@ void sockShutdown(SocketHandle fd);                               // débloque r
 int  sockSend(SocketHandle fd, const uint8_t* p, int n);          // -1 = erreur
 int  sockRecv(SocketHandle fd, uint8_t* p, int n, int timeoutMs); // 0 = fermé, -1 = erreur, -2 = timeout
 bool sockHasData(SocketHandle fd);                                // données prêtes (poll 0 ms)
+// Écoute TCP sur 127.0.0.1 (loopbackOnly) ou sur toutes les interfaces ; port 0 = choisi
+// par le système, relu dans `boundPort`. kInvalidSocket et `err` en cas d'échec.
+SocketHandle tcpListen(int port, bool loopbackOnly, int& boundPort, std::string& err);
+// Accepte une connexion EN ATTENTE sans bloquer (poll 0 ms) ; kInvalidSocket sinon.
+SocketHandle sockAcceptPending(SocketHandle listenFd);
 void netInitOnce();                                               // WSAStartup sous Windows
 
 } // namespace neonet

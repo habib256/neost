@@ -11,6 +11,7 @@
 // =============================================================================
 #include "net/HayesModem.hpp"
 
+#include <algorithm>
 #include <cctype>
 #include <cstdio>
 #include <cstdlib>
@@ -18,6 +19,7 @@
 #include <system_error>
 #include <thread>
 
+#include "io/Scc.hpp"
 #include "net/Socket.hpp"
 #include "NatAllowlist.h"   // nat::domainAllowed (extern/nat, même règle que le NAT)
 
@@ -26,7 +28,55 @@ void mtrace(const char* what, const std::string& detail) {
     static const bool on = std::getenv("NEOST_NET_TRACE") != nullptr;
     if (on) std::fprintf(stderr, "[modem] %s %s\n", what, detail.c_str());
 }
+
+// USART d'un MFP. [D] Hatari rs232.c / mfp.c @ f0736b24 (cf. Mfp.hpp) : CTS, DCD, RI sur
+// GPIP2, 1 et 6, actives bas ; Serial 1 du TT n'en câble aucune (main_headless.cpp,
+// § III.4 du manuel matériel).
+class MfpModemPort final : public ModemPort {
+public:
+    MfpModemPort(Mfp& mfp, bool lines) : mfp_(mfp), lines_(lines) {}
+    void toSt(uint8_t b) override { mfp_.receiveByte(b); }
+    // File hôte du MFP : 4 096 octets (Mfp::kHostRxMax) ; la marge garde la place des
+    // réponses du modem (NO CARRIER) derrière un flux entrant.
+    int  rxRoom() const override { return std::max(0, 3500 - int(mfp_.hostRxPending())); }
+    int  baud() const override { return mfp_.serialBaud(); }
+    void setDcd(bool on) override { if (lines_) mfp_.setRs232Dcd(on); }
+    void setRi(bool on) override { if (lines_) mfp_.setRs232Ri(on); }
+private:
+    Mfp& mfp_;
+    bool lines_;
+};
+
+// Canal du SCC. File hôte de 256 octets (Scc::receiveByte) ; DCD par Scc::setDcdInput ;
+// DTR relevée dans WR5. Débrancher le modem rend au connecteur son repos (DCD présente,
+// pas de sonnerie : cf. Scc::getDCD).
+class SccModemPort final : public ModemPort {
+public:
+    SccModemPort(Scc& scc, int ch, std::function<void(bool)> ring)
+        : scc_(scc), ch_(ch), ring_(std::move(ring)) {}
+    ~SccModemPort() override {
+        scc_.setDcdInput(ch_, true);
+        if (ring_) ring_(false);
+    }
+    void toSt(uint8_t b) override { scc_.receiveByte(ch_, b); }
+    int  rxRoom() const override { return std::max(0, scc_.hostRxRoom(ch_) - 16); }
+    int  baud() const override { return scc_.asyncBaud(ch_); }
+    void setDcd(bool on) override { scc_.setDcdInput(ch_, on); }
+    void setRi(bool on) override { if (ring_) ring_(on); }
+    int  dtr() const override { return scc_.dtrAsserted(ch_) ? 1 : 0; }
+private:
+    Scc& scc_;
+    int ch_;
+    std::function<void(bool)> ring_;
+};
 } // namespace
+
+std::unique_ptr<ModemPort> makeMfpModemPort(Mfp& mfp, bool controlLines) {
+    return std::make_unique<MfpModemPort>(mfp, controlLines);
+}
+std::unique_ptr<ModemPort> makeSccModemPort(Scc& scc, int channel, std::function<void(bool)> ring) {
+    return std::make_unique<SccModemPort>(scc, channel, std::move(ring));
+}
 
 // Numérotation en vol. Le fil hôte détient sa propre référence : s'il finit après
 // un abandon (ou après la destruction du modem), il ferme lui-même son socket.
@@ -41,11 +91,66 @@ struct HayesModem::DialJob {
 HayesModem::~HayesModem() {
     cancelDial();
     if (neonet::socketValid(fd_)) neonet::sockClose(fd_);
+    dropIncoming();
+    neonet::sockClose(listen_);
+}
+
+bool HayesModem::listen(int port, bool loopbackOnly, std::string& err) {
+    dropIncoming();
+    neonet::sockClose(listen_);
+    listen_ = neonet::tcpListen(port, loopbackOnly, listenPort_, err);
+    return neonet::socketValid(listen_);
+}
+
+void HayesModem::dropIncoming() {
+    if (neonet::socketValid(incoming_)) {
+        neonet::sockClose(incoming_);
+        incoming_ = neonet::kInvalidSocket;
+    }
+    if (port_ && (rings_ || ringPolls_)) port_->setRi(false);
+    ringPolls_ = rings_ = 0;
+}
+
+// [E] Jeu de commandes Hayes (commande A, registre S0 ; V.250 non relue ici) : la ligne sonne,
+// le modem rend RING à chaque sonnerie, ATA décroche ; S0 ≠ 0 décroche à la S0-ième.
+void HayesModem::answer() {
+    const neonet::SocketHandle fd = incoming_;
+    incoming_ = neonet::kInvalidSocket;
+    dropIncoming();
+    if (neonet::socketValid(fd_)) neonet::sockClose(fd_);
+    fd_ = fd;
+    dataMode_ = true;
+    plusCount_ = 0; escArmed_ = false;
+    mtrace("answered", "incoming call");
+    const int baud = port_->baud() > 0 ? port_->baud() : 9600;
+    sendStr("CONNECT " + std::to_string(baud));
+    port_->setDcd(true);
+}
+
+void HayesModem::pollRing() {
+    // Un appel en cours, ou une numérotation, laisse le suivant en file d'attente TCP.
+    if (!neonet::socketValid(incoming_)) {
+        if (neonet::socketValid(fd_) || dial_ || !neonet::socketValid(listen_)) return;
+        incoming_ = neonet::sockAcceptPending(listen_);
+        if (!neonet::socketValid(incoming_)) return;
+        mtrace("incoming call on port", std::to_string(listenPort_));
+        ringPolls_ = 0; rings_ = 0;
+    }
+    if (ringPolls_ == 0) {
+        if (rings_ == kMaxRings) { mtrace("incoming call", "not answered"); dropIncoming(); return; }
+        ++rings_;
+        port_->setRi(true);
+        sendStr("RING");
+        if (s0_ > 0 && rings_ >= s0_) { answer(); return; }
+    } else if (ringPolls_ == kRingOnPolls) {
+        port_->setRi(false);
+    }
+    ringPolls_ = (ringPolls_ + 1) % kRingCyclePolls;
 }
 
 void HayesModem::out(uint8_t b) {
     if (toSt_) toSt_(b);
-    else mfp_.receiveByte(b);
+    else port_->toSt(b);
 }
 
 void HayesModem::sendStr(const std::string& s) {
@@ -78,7 +183,7 @@ void HayesModem::hangup(bool notify) {
     }
     dataMode_ = false;
     plusCount_ = 0; escArmed_ = false;
-    mfp_.setRs232Dcd(false);                     // porteuse tombée
+    port_->setDcd(false);                        // porteuse tombée
     if (notify && hadCall) sendStr("NO CARRIER");
 }
 
@@ -86,6 +191,7 @@ void HayesModem::resetProfile() {                // ATZ / AT&F : profil d'usine
     hangup(false);
     echo_ = true;
     dtrMode_ = 2;
+    s0_ = 0;
 }
 
 bool HayesModem::setAllowedDomains(const std::string& text) {
@@ -179,8 +285,9 @@ void HayesModem::execute(const std::string& line) {
         case 'D':                                // ATD… : numérotation, fin de ligne
             dial(body.substr(i));
             return;
-        case 'A':                                // ATA : pas d'appels entrants v1
-            sendStr("NO CARRIER");
+        case 'A':                                // ATA : décroche l'appel qui sonne
+            if (neonet::socketValid(incoming_)) answer();
+            else sendStr("NO CARRIER");
             return;
         case 'O':                                // ATO : retour en ligne
             digits(0);
@@ -205,10 +312,21 @@ void HayesModem::execute(const std::string& line) {
             digits(0);
             sendStr("NeoST virtual Hayes modem (TCP bridge)");
             break;
-        case 'S': {                              // Sn=v / Sn? : registres tolérés
-            digits(0);
-            if (i < body.size() && body[i] == '=') { ++i; digits(0); }
-            else if (i < body.size() && body[i] == '?') { ++i; sendStr("000"); }
+        case 'S': {                              // Sn=v / Sn? : S0 tenu, les autres tolérés
+            const int reg = digits(0);
+            if (i < body.size() && body[i] == '=') {
+                ++i;
+                const int v = digits(0);
+                if (reg == 0) {
+                    if (v > 255) { sendStr("ERROR"); return; }
+                    s0_ = v;
+                }
+            } else if (i < body.size() && body[i] == '?') {
+                ++i;
+                char buf[8];
+                std::snprintf(buf, sizeof buf, "%03d", reg == 0 ? s0_ : 0);
+                sendStr(buf);
+            }
             break;
         }
         case '&': {                              // &Dn, &F ; le reste est toléré
@@ -238,7 +356,10 @@ void HayesModem::execute(const std::string& line) {
 }
 
 void HayesModem::onPortA(uint8_t a) {
-    const bool dtr = (a & 0x10) == 0;            // bit4 = 0 → DTR assertée (actif bas)
+    onDtr((a & 0x10) == 0);                      // bit4 = 0 → DTR assertée (actif bas)
+}
+
+void HayesModem::onDtr(bool dtr) {
     const bool fell = dtrKnown_ && dtrOn_ && !dtr;
     dtrOn_ = dtr;
     dtrKnown_ = true;
@@ -343,6 +464,8 @@ void HayesModem::flushPlus() {
 }
 
 void HayesModem::poll() {
+    // DTR relevée par le port (canal du SCC) : un front par trame au plus.
+    if (const int d = port_->dtr(); d >= 0) onDtr(d != 0);
     // Temps de garde de « +++ » (cf. onTx) : une trame de plus sans octet émis.
     if (idlePolls_ < kGuardPolls) ++idlePolls_;
     if (dataMode_ && plusCount_ > 0 && idlePolls_ >= kGuardPolls) {
@@ -381,7 +504,7 @@ void HayesModem::poll() {
                 dataMode_ = true;
                 plusCount_ = 0; escArmed_ = false;
                 mtrace("connected to", dialLabel_);
-                const int baud = mfp_.serialBaud() > 0 ? mfp_.serialBaud() : 9600;
+                const int baud = port_->baud() > 0 ? port_->baud() : 9600;
                 sendStr("CONNECT " + std::to_string(baud));
             }
         }
@@ -389,17 +512,20 @@ void HayesModem::poll() {
     // DCD suit la porteuse (&C1) EN PERMANENCE : le reset du MFP et le branchement d'un
     // adaptateur de port la remettaient « présente » sans connexion, alors qu'elle
     // retombait après ATH — deux états de repos différents selon l'historique.
-    mfp_.setRs232Dcd(neonet::socketValid(fd_));
+    port_->setDcd(neonet::socketValid(fd_));
+    pollRing();
     if (!neonet::socketValid(fd_)) return;
     // Mode commande (après « +++ ») : un modem retient les données distantes. Les lire
     // les mêlait à l'écho et aux réponses OK/CONNECT des commandes AT ; elles restent
     // dans le socket jusqu'à ATO.
     if (!dataMode_) return;
-    // Pompe le TCP entrant tant que la file RX du MFP a de la place — la
-    // livraison à l'ST reste cadencée au débit série par le MFP lui-même.
-    while (mfp_.hostRxPending() < 3500 && neonet::sockHasData(fd_)) {
+    // La livraison à l'ordinateur reste cadencée au débit série par la puce.
+    // Pompe le TCP entrant tant que la file du port a de la place, sans jamais lire
+    // plus qu'elle ne peut prendre : la file du SCC ne tient que 256 octets.
+    while (port_->rxRoom() > 0 && neonet::sockHasData(fd_)) {
         uint8_t tmp[512];
-        const int rc = neonet::sockRecv(fd_, tmp, int(sizeof tmp), 0);
+        const int want = std::min(int(sizeof tmp), port_->rxRoom());
+        const int rc = neonet::sockRecv(fd_, tmp, want, 0);
         if (rc <= 0) {                           // fermé ou erreur
             hangup(true);
             return;

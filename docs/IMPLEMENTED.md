@@ -691,7 +691,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
 - **Cible SCSI-2 du TT** (2026-12-04). START STOP UNIT, VERIFY(10), MODE SENSE 03h et 3Fh, MESSAGE REJECT des messages étendus. [Détail](TT_BRINGUP.md#commandes-et-messages-de-la-cible)
 - **Sept cibles SCSI** (2026-12-04). Headless, `neost.cfg` et interface ; pas encore libretro. [Détail](TT_BRINGUP.md#registre-de-contrôle-du-dmac-et-cibles-multiples)
 - **MC68881 sur demande** (2026-12-04). `--fpu 68881` sur TT et Falcon ; MC68882 par défaut. Cadre FSAVE de 24 ou 56 octets. [Source](TT_BRINGUP.md#coprocesseur)
-- **Ports série du TT** (2026-12-04). Captures de Serial 1 et Serial 2, modem Hayes sur Serial 1. [Banc](TT_BRINGUP.md#ports-série-serial-1-serial-2-et-modem-2)
+- **Ports série du TT** (2026-12-04). Captures de Serial 1 et Serial 2, modem Hayes sur Serial 1 ou sur Modem 2 (DCD, DTR, appel entrant sur RI). [Banc](TT_BRINGUP.md#ports-série-serial-1-serial-2-et-modem-2)
 - **Frontends du TT** (2026-12-04). NVRAM dans libretro, lecteur DD ou HD dans l'interface, `neost.cfg` et libretro. [Détail](TT_BRINGUP.md#lecteur-de-disquette-dd-ou-hd)
 
 ## Interruptions (MFP 68901)
@@ -2499,7 +2499,9 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   porteuse). Débloque STiK/STinG (SLIP/PPP), terminaux, BBS. Depuis le 2026-11-11 :
   `ATDT` asynchrone (résultat à la trame suivante, tout caractère pendant la numérotation
   l'annule), chute de DTR selon `AT&D0-3` (défaut `&D2`), reset du ST = DTR au repos =
-  raccroché, lignes AT à commandes multiples (`neost-modem-test`). S'appuie sur
+  raccroché, lignes AT à commandes multiples (`neost-modem-test`). Depuis le 2026-12-04 :
+  canal B du SCC (`--modem-port modem2`, DCD dans RR0, DTR de WR5) et appel entrant
+  (`--modem-listen`, `RING`, RI, `ATA`, `ATS0`). Sur le MFP, s'appuie sur
   **`Mfp::receiveByte`** — injection RX **cadencée** au débit série (`Scheduler::SERIAL_RX`,
   IRQ RxFull par octet). Vérifié `MODMTEST.TOS` ↔ serveur TCP local.
 - **EtherNEC — NE2000 sur le port cartouche** (`io/Ne2000`, `--ethernec`) : carte réseau

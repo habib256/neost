@@ -2,6 +2,17 @@
 
 ## 2026-12-04 — TT030 et Falcon030 : restes des lots
 
+- **Modem Hayes sur Modem 2.** Le modem parle désormais à un port (`ModemPort`) : l'USART
+  d'un MFP ou un canal du SCC. `--modem-port modem2` le branche sur le canal B du SCC du
+  Mega STE, du TT et du Falcon. La porteuse pose l'entrée /DCD du canal, que le SCC forçait
+  présente (`Scc::setDcdInput`, RR0 D3, [B] Zilog UM010902-0609 p. 176-177) ; DTR se relève
+  dans WR5 D7 à chaque trame ; le flux entrant ne lit jamais plus que la file de 256 octets
+  du canal n'en prend. L'appel entrant existe : `--modem-listen PORT` (127.0.0.1 par défaut)
+  fait sonner le modem (`RING`, RI sur GPIP3 du MFP2 du TT), `ATA` ou `ATS0=n` décrochent.
+  Le modem fait retomber DCD dès son branchement, plus au premier `poll()`. Bancs :
+  `tools/run_tt_serial.py` (TOS absent, le 68030 compose, reçoit, raccroche par DTR puis
+  répond à l'appel du serveur) et `neost-modem-test` (cas 8 à 10). Le GUI et `neost.cfg`
+  gardent le port du MFP.
 - **Retour arrière refusé avec un disque SCSI monté sur TT.** Le Falcon le refusait déjà avec
   l'IDE et le 5380, comme l'ACSI ; le TT, dont le 5380 est le même objet, le laissait faire
   alors que l'état ne revient pas sur les secteurs écrits dans l'image (`Rewind::blocker`,
