@@ -418,6 +418,71 @@ Blue Period contre Hatari `f0736b24`, `Fopen A:\EMUDESK.INF` sans démarrage con
 `Fopen C:\EMUDESK.INF` puis `Pexec C:\BLUE_PRD.PRG`. Cela corrige le protocole
 de comparaison ; aucune modification de l'émulation matérielle n'en découle.
 
+## Démos Falcon et TT (2026-12-04)
+
+Corpus réuni pour le critère de l'auteur : « le TT et le Falcon lancent sans erreurs des
+démos rasters complexes ». Freeware de la scène, jamais versionné : téléchargé dans un
+dossier de travail, une archive par sous-dossier (`unzip` dans `falcon/<nom>` ou
+`tt/<nom>`). Rejeu : `tools/run_falcon_demos.py --corpus DIR` (ou `NEOST_DEMO_CORPUS`).
+Lancement par le disque GEMDOS hôte et `--auto` (Hatari : `--harddrive` et `--auto`).
+Falcon : TOS 4.04, 4 Mio, RGB. TT : TOS 3.06 UK, 4 + 4 Mio, VGA (ECL pour Monscape),
+Espace à la trame 800. URL relevées sur pouet.net le 2026-12-04. La table de compatibilité
+de Hatari (`extern/hatari/doc/compatibility.html`) a désigné les titres dont le VIDEL y est
+faux. Verdicts titre par titre : `docs/CASE_STUDIES.md` § *Démos Falcon et TT*.
+
+| Titre | Groupe, année | Configuration exigée | Archive | SHA-256 |
+|---|---|---|---|---|
+| Chipo Django 1 | Rabenauge, 2021 | STE ou Falcon, RGB | <https://files.scene.org/get/parties/2021/deadline21/wild/django01-final.zip> | `7b80fe6819f99e0388b2a7f5d4fc0add7e82f24964a57c3a1f1b4827d6c0539c` |
+| Are You Experienced? | EKO, 1994 | Falcon RGB | <http://falcdemos.atari.org/archive/extremly_kriminal_organisation/1994.are_you_experienced/r_u_exp.zip> | `40fb02d796c6d0b5d5420a07681b707d2e0869c32850c90abb3d7c86a3ea057f` |
+| Electric Night | Dune, 2016 | Falcon 4 Mio, DSP, RGB ou VGA | <https://ftp.untergrund.net/users/ltk_tscc/fujiology/FALCON/DUNE/ELECTRIC.ZIP> | `e74a0daaafb7abc4df1d0fe2c2cf7d9f2b56649fc0ebf6e0d7560e9820274b1a` |
+| in2ition | Mystic Bytes, 2013 | Falcon 4 Mio, FPU, RGB | <http://files.dhs.nu/party/sillyventure2013/in2ition.zip> | `6691a592e38660abfef3d2bc2cac1f76d9c65ae91c7895f0d8482e9abae014aa` |
+| Joy 1.1 | New Beat, 2019 | Falcon 4 Mio, DSP, RGB ou VGA 50 Hz | <http://nb.atari.org/productions/JOY11.ZIP> | `72f5f7e039600308e1fb3ccb2cdb7a19ed9f91f5301256d554d872ec76b32f08` |
+| 1600 x 600 | Archangel, 1995 | Falcon RGB, deux touches | <http://no-fragments.atari.org/no_fragments_04/archive/demos/arch/1600x600.zip> | `8d29c72908bf1d2ae665ff3cc7ded93e6bf120f3eb5991e15ec89b7b954a9645` |
+| E.K.O System | EKO, 1995 | Falcon, 3,5 Mio libres, DSP | <http://no-fragments.atari.org/no_fragments_04/archive/demos/eko/exosys.zip> | `1d09c50f38be60ecd6621cfe53a5f174f41d68cec3f04aaf36268b1838da9fcc` |
+| Hmmm | Escape, 2001 | Falcon 4 Mio 16 MHz, RGB (VGA 100 Hz) | <http://no-fragments.atari.org/no_fragments_04/archive/demos/escape/hmmm.zip> | `33f58c6f69ea1e785f6a661c5878f9dfc580ddb90fcee4643cfe6873c56ddf86` |
+| Sonolumineszenz 1.2 | Avena, 1997 | Falcon, DSP, RGB ; Espace | <http://no-fragments.atari.org/no_fragments_04/archive/demos/avena/sono1_2.zip> | `46553d544df743be2bb6b5cd471a03c6bb5ba270888d11f4e1ea3dab0480b4f8` |
+| Lost Blubb | Lazer, 1995 | Falcon, 3,6 Mio libres, RGB seulement, menu à la souris | <https://ftp.untergrund.net/users/ltk_tscc/fujiology/FALCON/LAZER/BLUBB.ZIP> | `90c1ed85cd9a2345384aee705164643eb727f63542d0bbcfb1b34efc379ec242` |
+| Papa Was A Bladerunner | EKO, 1994 | Falcon RGB (pas VGA) | <http://no-fragments.atari.org/no_fragments_04/archive/demos/eko/bladerun.zip> | `248353d735004ecad1d8dfc7b802b7603b06630079961940d9da389a999d2c71` |
+| Warum | Lazer, 1993 | Falcon | <http://no-fragments.atari.org/no_fragments_04/archive/demos/lazer/warum.zip> | `0a59b93cf118c1b01849063027532ac7a85f1630b0af9d2238452f75d40455c0` |
+| Autowaschen Verboten | Lazer, 1994 | Falcon | <http://falcdemos.atari.org/archive/lazer/1994.autowashen_verboten/autoverb.zip> | `6071c1a8e7910f9b26ba91de1eb46536a006ecdbce2847ebd59cdb77addb4cb6` |
+| Obnoxious | Inter, 1995 | Falcon RGB/TV PAL, 3,6 Mio | <http://falcdemos.atari.org/archive/inter/1995.obnoxious/obnox.zip> | `285985e8147cc4602b8b02e181d427f064a97b9bf307ee6995d1af0b399b46aa` |
+| Enraged | Avena & Digital Chaos, 1995 | Falcon ; Espace | <https://ftp.untergrund.net/users/ltk_tscc/fujiology/FALCON/AVENA/ENRAGE.ZIP> | `8e8f556e43e6cb0b1486021fd442cd9fcce58117a51b634fe69064c976be4967` |
+| Lockup 1.3 | Mystic Bytes, 2018 | Falcon 4 Mio (14 Mio selon Hatari) | <http://files.dhs.nu/files_demo/Lockup_v13.zip> | `27fb4a54c12f33eadef553ce146574358ec847bbe7bb0823af7e171c56b3fe58` |
+| Beams | tSCc, 2005 | Falcon 4 Mio, RGB ou VGA | <https://ftp.untergrund.net/users/ltk_tscc/fujiology/FALCON/TSCC/BEAMS_V01.ZIP> | `80b7a9c063b06f11bc4a21bc1e7b97f2f6ee9136a57b42831bf567bd90e857f8` |
+| Delta | Lineout, 2003 | Falcon 3,4 Mio, menu au clavier | <http://files.dhs.nu/files_demo/delta.zip> | `a2b86bf34ef20edc7e458027f66d2d41c5d164455db346362050989be0f3348c` |
+| Yepyha | Toons, 1996 | Falcon | <https://ftp.untergrund.net/users/ltk_tscc/fujiology/FALCON/TOONS/YEPYHA.ZIP> | `450ebde719ea08c50b2d4e1fa0a55f80429c604fb0f4e1f12f9c066a4efd66d2` |
+| X-tasie | Trio | Falcon, MMU, souris | <http://pmandin.atari.org/download/bin/xtasie.zip> | `30d75fec3eea19702d8ddfa68c6cb8b0bed8ba05889add0c10664574f8d0bd58` |
+| Whirlpool 128k | Extream | Falcon | <http://no-fragments.atari.org/no_fragments_04/archive/demos/xtream/whirl.zip> | `52f83db26fba48417729ae102cfd89c82c67ce2ba457ebe980e157a76995f7a8` |
+| 124 Beers Later | Trio, 1994 | Falcon VGA, DSP | <http://pmandin.atari.org/download/bin/124beers.zip> | `01ca95fd656c241105eb3ee3075f93bab0787b48aed09b226de13aa73ce7c29d` |
+| Chaos A.D. | DNT Crew, 1994 | Falcon ; touche | <http://no-fragments.atari.org/no_fragments_04/archive/demos/dnt_crew/chaosad.zip> | `2d817dcefb26d38e6e9e9016ac1264802f0d377671e1a2888b8bd70cf546b29d` |
+| Agony | DNT Crew, 1994 | Falcon ; nom de module à taper | <http://falcdemos.atari.org/archive/dnt_crew/1994.agony/agony.zip> | `3a855ea717cbc028fbecb414effc4e95812451f2b2c1b3a73d9122f18b62f11e` |
+| TT-Highres | tSCc, 2008 | TT 4 + 4 Mio, VGA | <http://files.dhs.nu/files_demo/tt_hires.zip> | `514921f633dbaac72c589f73c89c6b273e3c87e32eeec91ccb4a1e99dc4ffc0f` |
+| Dynamite | Unit 17, 1992 | STE, Mega STE ou TT, 2 Mio | <http://files.dhs.nu/files_demo/dynamite.zip> | `a1acf940f30c04bb1c97c642245aa4428bc4d966a5eefe49efe510c34e8439ba` |
+| Glasstro (512 o) | tSCc, 2002 | TT ou Falcon | <https://ftp.untergrund.net/users/ltk_tscc/fujiology/TT/TSCC/GLASSTRO.ZIP> | `a37517d4a490937139111e97fbb53008043267c7fd2910b16c9f969db9a3fdb2` |
+| 256MBROT (256 o) | tSCc, 2001 | TT ou Falcon (ST basse) | <https://ftp.untergrund.net/users/ltk_tscc/fujiology/TT/TSCC/MANDEL.ZIP> | `fa3146f976dea1b83c3ffdd5e1a3da190dcfed2f1761d72e3d2675644a248673` |
+| TT-Noise (128 o) | KÜA, 2010 | TT | <https://www.fujiology.org/TT/KUA/TTNOISE.ZIP> | `d8592fc1eef76ac7374ce05b3df4769c10fed11fba7c4abf53d147a16466d01c` |
+| Monscape | Escape, 2022 | TT 4 Mio, moniteur ECL | <http://files.dhs.nu/party/sommarhack2022/demo/monscape.zip> | `d8511d8d84a7d72393e024b383151e8ef2c19a856935594bb65a2f954d44ea5b` |
+| Elegant Machinery | Evolution, 2019 | TT | <http://files.dhs.nu/files_demo/elegant.zip> | `3287f3a211b0bba7efc3dbe5d3134b9e70076a5a8a4dc2a726df0b083a52cfda` |
+
+## Falcon — DSP56001 et Crossbar
+
+Juges réels libres du DSP, jamais versionnés (dossier neuf du scratch à chaque essai).
+
+| Logiciel | Source, licence, empreinte | Résultat (2026-12-04, TOS 4.04, 4 Mio, VGA 640 × 480) |
+|---|---|---|
+| EPlay 1.69 (AERA, Erez Yaary) | <https://github.com/whomper/EPlay/releases/download/v1.69/eplay-1.69.zip> ; GPL v2 (dépôt `whomper/EPlay`) ; SHA-256 `634a3a234004129ef5439039151f900136dca5b6d46c09b2b117f2346b25931a` | MP3 (décodé sur le DSP) et WAV 44,1 kHz (rééchantillonné sur le DSP, entrée par le DMA et le SSI) : tons exacts, sans inversion des voies, égaux à l'oracle Hatari a03cd7c3 après deux corrections ([guide Falcon](FALCON_BRINGUP.md#dsp56001-dans-la-machine)). Non essayés : VGM/OPL sur le DSP, radio, sortie FDI. |
+
+Recette (scratch) : un dossier GEMDOS C: avec `EPLAY\` (contenu du zip), un fichier
+son forgé par `ffmpeg` (sinusoïdes de fréquences distinctes par voie), et un lanceur
+`RUN.PRG` qui fait `Pexec(0, "C:\EPLAY\EPLAY.PRG", fichier)` comme un dépôt sur le
+programme. Depuis le 2026-12-04 l'INF virtuel de `--auto` prend le mode de démarrage de la
+NVRAM (640 × 480 en VGA) : `neost-headless roms/tos404.img --machine falcon --mem 4m
+--gemdos C --gemdos-ro --auto 'C:\RUN.PRG' --frames 3400 --sound-dump x.wav` (MP3 : 12 s
+de ton sans inversion). Avant, il imposait la basse résolution ST, et EPlay exige 640
+points : une disquette A: portait un `NEWDESK.INF` (`#Z 01 C:\RUN.PRG@`, `#E 18 04 00 06
+00 1A …`). Hatari : `--harddrive C --disk-a inf.st --sound 48000`, piste son de l'AVI. Le son
+commence vers 26 s chez NeoST, 48 s chez Hatari.
+
 ## Suite headless NeoST (`tools/run_etalons.py`)
 
 Infra de non-régression par captures PPM (déterministe, sans GUI) :

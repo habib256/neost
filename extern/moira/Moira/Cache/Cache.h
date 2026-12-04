@@ -85,6 +85,8 @@ namespace MOIRA_NAMESPACE {
  * line are fetched right behind it (in wrap-around order). A burst fill is
  * only started if the missed longword is the line's only valid entry. A narrower
  * port needs two or four smaller transactions per longword and doesn't burst.
+ * The device must acknowledge the burst, too (see Moira::cback). Otherwise, the
+ * miss loads a single longword entry.
  *
  * Data cache
  *
@@ -179,7 +181,8 @@ public:
     virtual void refresh() = 0;
 
     // Indicates whether a miss at a physical address is served by a burst fill.
-    // This requires the 68030 layout, the burst bit in the CACR and a 32 bit port.
+    // This requires the 68030 layout, the burst bit in the CACR, a 32 bit port
+    // and a device that acknowledges the burst (CBACK).
     virtual bool burstEnabled(u32 phys) const = 0;
 
     //

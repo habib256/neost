@@ -197,10 +197,26 @@ static bool isPathKey(const std::string& line) {
         return true;
     static const char* const keys[] = {
         "rom=", "disk=", "diskb=", "cart=", "gemdos=", "acsi=", "scsi=", "ide=", "ide2=", "gm_soundfont=",
+        "ide_cd=", "ide2_cd=", "scsi_cd=",
         "mt32_roms=", "usb1=", "usb2=", "sd2=", "kiosk_romdir=" };
     for (const char* k : keys)
         if (line.rfind(k, 0) == 0) return true;
     return false;
+}
+
+bool parseModemListen(const std::string& spec, int& port, bool& loopbackOnly) {
+    std::string addr = "127.0.0.1", text = spec;
+    if (const auto colon = spec.rfind(':'); colon != std::string::npos) {
+        addr = spec.substr(0, colon);
+        text = spec.substr(colon + 1);
+    }
+    if (text.empty() || text.size() > 5 || text.find_first_not_of("0123456789") != std::string::npos)
+        return false;
+    const int p = std::atoi(text.c_str());
+    if (p > 65535 || (addr != "127.0.0.1" && addr != "0.0.0.0")) return false;
+    port = p;
+    loopbackOnly = addr == "127.0.0.1";
+    return true;
 }
 
 void trimConfigLine(std::string& line) {
@@ -223,7 +239,33 @@ void parseConfigLine(Config& c, std::string line) {
     else if (line.rfind("acsi=", 0) == 0) c.acsi = line.substr(5);
     else if (line.rfind("ide=", 0) == 0) c.ide = line.substr(4);
     else if (line.rfind("ide2=", 0) == 0) c.ide2 = line.substr(5);
+    else if (line.rfind("ide_order=", 0) == 0 || line.rfind("ide2_order=", 0) == 0) {
+        const bool slave = line[3] == '2';
+        const auto v = line.substr(slave ? 11 : 10);
+        (slave ? c.ide2Order : c.ideOrder) = (v == "ata" || v == "cpu") ? v : "auto";
+    }
+    else if (line.rfind("ide_cd=", 0) == 0 || line.rfind("ide2_cd=", 0) == 0) {
+        const size_t unit = line[3] == '2' ? 1 : 0;
+        c.ideCd[unit] = true;
+        c.ideCdIso[unit] = line.substr(unit ? 8 : 7);
+    }
+    else if (line.rfind("scsi_cd=", 0) == 0) {
+        // « ID:ISO » ; un ID hors de 0-6 débranche le lecteur (7 est l'ordinateur).
+        const auto v = line.substr(8);
+        const bool ok = v.size() >= 2 && v[0] >= '0' && v[0] <= '6' && v[1] == ':';
+        c.scsiCdId = ok ? v[0] - '0' : -1;
+        c.scsiCdIso = ok ? v.substr(2) : std::string();
+    }
     else if (line.rfind("modem=", 0) == 0) c.modem = (line.substr(6) == "1");
+    else if (line.rfind("modem_port=", 0) == 0) {
+        const auto v = line.substr(11);
+        c.modemPort = (v == "serial1" || v == "modem2") ? v : "st";
+    }
+    else if (line.rfind("modem_listen=", 0) == 0) {
+        int port = 0; bool lo = true;
+        const auto v = line.substr(13);
+        c.modemListen = parseModemListen(v, port, lo) ? v : std::string();
+    }
     else if (line.rfind("midi_loopback=", 0) == 0) c.midiLoopback = (line.substr(14) == "1");
     else if (line.rfind("midi_net=", 0) == 0) c.midiNet = line.substr(9);
     else if (line.rfind("midi_out_gm=", 0) == 0) c.midiOutGm = (line.substr(12) == "1");
@@ -343,6 +385,11 @@ void parseConfigLine(Config& c, std::string line) {
         const auto v = line.substr(15);
         c.falconMonitor = (v == "rgb" || v == "tv") ? v : "vga";
     }
+    else if (line.rfind("falcon_output=", 0) == 0) {
+        const auto v = line.substr(14);
+        c.falconOutput = (v == "monitor" || v == "speaker") ? v : "headphone";
+    }
+    else if (line.rfind("tt_output=", 0) == 0) c.ttOutput = line.substr(10) == "speaker" ? "speaker" : "line";
     else if (line.rfind("quartz=", 0) == 0) c.quartz = line.substr(7);
     else if (line.rfind("joyport=", 0) == 0) c.joyport = (line.substr(8) == "0") ? 0 : 1;
     else if (line.rfind("joymap=", 0) == 0) c.joymap = line.substr(7);
@@ -446,12 +493,19 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
     f << "rom=" << oneLine(w.rom) << "\ndisk=" << oneLine(w.disk) << "\ndiskb=" << oneLine(w.diskb)
       << "\ncart=" << oneLine(w.cart)
       << "\ngemdos=" << oneLine(w.gemdos) << "\ngemdos_ro=" << (w.gemdosRo ? 1 : 0) << "\nacsi=" << oneLine(w.acsi) << "\nscsi=" << oneLine(w.scsi)
-      << "\nide=" << oneLine(w.ide) << "\nide2=" << oneLine(w.ide2);
+      << "\nide=" << oneLine(w.ide) << "\nide2=" << oneLine(w.ide2)
+      << "\nide_order=" << oneLine(w.ideOrder) << "\nide2_order=" << oneLine(w.ide2Order);
     // Cibles SCSI 1 à 6 : écrites seulement si montées (une clé absente vaut « vide »).
     for (size_t id = 1; id < w.scsiIds.size(); ++id)
         if (!w.scsiIds[id].empty()) f << "\nscsi" << id << "=" << oneLine(w.scsiIds[id]);
+    // Lecteurs de CD-ROM : écrits seulement s'ils sont branchés (clé absente = pas de lecteur).
+    for (size_t unit = 0; unit < w.ideCd.size(); ++unit)
+        if (w.ideCd[unit]) f << (unit ? "\nide2_cd=" : "\nide_cd=") << oneLine(w.ideCdIso[unit]);
+    if (w.scsiCdId >= 0 && w.scsiCdId <= 6) f << "\nscsi_cd=" << w.scsiCdId << ":" << oneLine(w.scsiCdIso);
     f
       << "\nmodem=" << (w.modem ? 1 : 0)
+      << "\nmodem_port=" << oneLine(w.modemPort)
+      << "\nmodem_listen=" << oneLine(w.modemListen)
       << "\nmidi_loopback=" << (w.midiLoopback ? 1 : 0)
       << "\nmidi_net=" << oneLine(w.midiNet)
       << "\nmidi_out_gm=" << (w.midiOutGm ? 1 : 0)
@@ -488,6 +542,8 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
       << "\nfpu=" << (w.fpu ? 1 : 0)
       << "\nfpu_model=" << (w.fpuModel == "68881" ? "68881" : "68882")
       << "\nfalcon_monitor=" << oneLine(w.falconMonitor)
+      << "\nfalcon_output=" << oneLine(w.falconOutput)
+      << "\ntt_output=" << oneLine(w.ttOutput)
       << "\nquartz=" << oneLine(w.quartz)
       << "\njoyport=" << w.joyport
       << "\njoymap=" << oneLine(w.joymap)

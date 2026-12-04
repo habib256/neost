@@ -10,6 +10,23 @@ Le dump --sound-dump doit contenir la rampe : voies opposées et des milliers de
 
 Registres : [B] Atari Falcon030 Toolkit Developer Documentation v1.1 (1993-02-01),
 Hardware.19-33 ; [C] EmuTOS bios/dmasound.c. Rendu : core/Crossbar.cpp (render).
+
+Second cas, sous TOS 4.04 seulement : le DSP joue par son SSI à travers la matrice. Le
+programme A:\\AUTO\\SSI.PRG appelle Dsp_Lock, locksnd, Dsp_LodToBinary et Dsp_ExecProg
+(A:\\SSI.LOD), dsptristate(1, 1) et devconnect(DSPXMIT, DAC, 25,175 MHz, prescale 1, sans
+handshake) ([B] Toolkit Sound.6-8, opcodes 128, 137, 139). Le programme DSP règle le SSI
+(CRA : mots de 16 bits ; CRB : émission), puis, à chaque TDE, émet une rampe et son opposé.
+Le dump doit montrer deux voies opposées, et la dent de scie tourner à 25,175 MHz / 256 / 2.
+
+Quatrième cas, sous TOS 4.04 : le PSG enregistré par l'ADC du codec et le DMA
+d'enregistrement (A:\\AUTO\\ADC.PRG). Le programme règle la voie A du YM2149 en carré
+(Giaccess, période 64 : 1 958 Hz), appelle locksnd, soundcmd(ADCINPUT, PSG à gauche et à
+droite) et les gains, setmode(16 bits stéréo), devconnect(ADC, DMAREC, 25,175 MHz,
+prescale 1, sans handshake), setbuffer et buffoper(enregistrement), attend la fin du tampon
+puis pose « ADC! ». Le tampon relu doit porter le carré sur les deux voies, à la fréquence
+du PSG. [B] Toolkit Sound.2-8 (opcodes 128-139), Hardware.32 ; XBIOS 28 (Giaccess).
+Hatari a03cd7c3 ne passe que le micro de l'hôte dans l'ADC vers la matrice
+(crossbar.c:1896-1931) : pas d'oracle pour ce chemin.
 """
 import struct
 import subprocess
@@ -18,6 +35,8 @@ import tempfile
 import wave
 from pathlib import Path
 
+from run_falcon_dsp import (BUFB, D56, M68, RES, lod, m68_epilogue, m68_exec_lod, m68_name,
+                            m68_prologue, m68_wait_until)
 from run_libretro import write_floppy, write_prg
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -37,6 +56,130 @@ PROGRAM = [
     0x23FC, 0x534E, 0x4421, 0x0020, 0x0000,            # move.l #'SND!',$200000
     0x4267, 0x4E41,                                    # Pterm0
 ]
+
+
+SSI_INC = 0x2000                     # pas de la rampe par trame (16 bits hauts : +$20)
+SSI_RATE = 25175000 / 256 / 2        # devconnect prescale 1 → diviseur 2
+
+
+def dsp_ssi(network=False):
+    """Programme DSP : SSI en émission 16 bits, rampe a1 et son opposé à chaque trame.
+    [B] DSP56000 UM 1990 § 11 : CRA ($FFEC) WL = 16 bits (bits 14-13 = 10) ; CRB ($FFED) TE
+    (bit 12) ; SSISR ($FFEE) bit 6 = TDE ; TX = $FFEF ; PCC ($FFE1) : broches du SSI.
+    `network` : mode réseau (CRB MOD, bit 11) à deux créneaux par trame (CRA DC = 1,
+    bits 12-8), la forme des lecteurs du Falcon ; sinon mode normal."""
+    d = D56()
+    d.movep_imm(0x2C, 0x004100 if network else 0x004000)   # CRA
+    d.movep_imm(0x2D, 0x001800 if network else 0x001000)   # CRB : TE (+ MOD)
+    d.movep_imm(0x21, 0x0001F8)                       # PCC : SSI (et SCI)
+    d.movei(d.X0, SSI_INC)
+    d.alu(d.CLR_A)
+    d.label("loop")
+    d.wait_pp(0x2E, 6); d.movep_to(d.A1, 0x2F)        # gauche = rampe
+    d.alu(d.TFR_A_B); d.alu(d.NEG_B)
+    d.wait_pp(0x2E, 6); d.movep_to(d.B1, 0x2F)        # droite = -rampe
+    d.alu(d.ADD_X0_A); d.jmp("loop")
+    return d.code()
+
+
+def program_ssi(text_bytes=0):
+    m = M68()
+    m68_prologue(m, text_bytes)
+    m.xbios(104, 0)                                   # Dsp_Lock
+    m.xbios(128, 0)                                   # locksnd
+    m68_exec_lod(m, "name", 16)
+    m.emit(0x3F3C, 1, 0x3F3C, 1)                      # dsptristate(1, 1)
+    m.xbios(137, 4)
+    m.emit(0x3F3C, 1, 0x3F3C, 1, 0x3F3C, 0, 0x3F3C, 8, 0x3F3C, 1)   # protocole, prescale, horloge, DAC, DSPXMIT
+    m.xbios(139, 10)                                  # devconnect
+    m.emit(0x2740, 4)                                 # move.l d0,4(a3)
+    m.emit(0x26BC, 0x5353, 0x4921)                    # move.l #'SSI!',(a3)
+    m.label("halt"); m.rel(0x6000, "halt")
+    m68_name(m, "name", "A:\\SSI.LOD")
+    words = m68_epilogue(m)
+    return words if text_bytes == 2 * len(words) else program_ssi(2 * len(words))
+
+
+ADC_BUF, ADC_LEN = RES + 0x100, 0x4000        # 4 096 paires de 16 bits, derrière le témoin
+PSG_TP = 64                                   # période de ton : 250 663 / (2 × 64) Hz
+
+
+def program_adc(text_bytes=0):
+    m = M68()
+    m68_prologue(m, text_bytes)
+    m.xbios(128, 0)                                   # locksnd
+    # Voie A : ton seul ; port A et port B gardés en sortie (R7 bits 7-6 : IOA4 tient le
+    # reset du DSP, IOA7 celui de l'IDE). Giaccess(donnée, registre | $80).
+    for reg, val in ((0, PSG_TP), (1, 0), (7, 0xFE), (8, 15)):
+        m.emit(0x3F3C, reg | 0x80, 0x3F3C, val)
+        m.xbios(28, 4)
+    m.emit(0x3F3C, 3, 0x3F3C, 5); m.xbios(130, 4)     # soundcmd(ADCINPUT, PSG G et D)
+    m.emit(0x3F3C, 0x80, 0x3F3C, 2); m.xbios(130, 4)  # soundcmd(LTGAIN, 8)
+    m.emit(0x3F3C, 0x80, 0x3F3C, 3); m.xbios(130, 4)  # soundcmd(RTGAIN, 8)
+    m.emit(0x3F3C, 1); m.xbios(132, 2)                # setmode(16 bits stéréo)
+    m.emit(0x3F3C, 0, 0x3F3C, 0); m.xbios(133, 4)     # settracks(0, 0)
+    m.emit(0x3F3C, 1, 0x3F3C, 1, 0x3F3C, 0, 0x3F3C, 1, 0x3F3C, 3)   # protocole, prescale, horloge, DMAREC, ADC
+    m.xbios(139, 10)                                  # devconnect
+    m.push_l(ADC_BUF + ADC_LEN); m.push_l(ADC_BUF); m.emit(0x3F3C, 1)
+    m.xbios(131, 10)                                  # setbuffer(enregistrement, début, fin)
+    m.emit(0x3F3C, 4); m.xbios(136, 2)                # buffoper(RECORD_ENABLE)
+
+    def done():
+        m.emit(0x3F3C, 0xFFFF); m.xbios(136, 2)      # buffoper(-1) : état
+        m.emit(0x0800, 2)                             # btst #2,d0
+        m.rel(0x6700, "adc_done")                     # beq.w : enregistrement fini
+    m68_wait_until(m, done, "adc_done")
+    m.emit(0x26BC, 0x4144, 0x4321)                    # move.l #'ADC!',(a3)
+    m.label("halt"); m.rel(0x6000, "halt")
+    words = m68_epilogue(m)
+    return words if text_bytes == 2 * len(words) else program_adc(2 * len(words))
+
+
+def judge_adc(raw):
+    """Carré du PSG sur les deux voies du tampon enregistré : rend (erreur, résumé)."""
+    s = struct.unpack(f">{len(raw) // 2}h", raw)
+    left, right = s[0::2], s[1::2]
+    first = next((i for i, v in enumerate(left) if v), None)
+    if first is None:
+        return "recorded PSG buffer is silent", ""
+    tail = list(range(first + 200, len(left)))
+    if any(left[i] != right[i] for i in tail):
+        return "left and right differ (the PSG is mono)", ""
+    cross = sum(1 for i in tail[1:] if (left[i] >= 0) != (left[i - 1] >= 0))
+    peak = max(abs(left[i]) for i in tail)
+    hz = cross / 2 / (len(tail) / (25175000 / 512))
+    want = 250663 / (2 * PSG_TP)
+    if abs(hz / want - 1) > 0.02 or peak < 1000:
+        return f"PSG square not recognised ({hz:.1f} Hz for {want:.1f}, peak {peak})", ""
+    return None, f"{hz:.1f} Hz for {want:.1f}, peak {peak}, {len(tail)} pairs"
+
+
+def judge_ramp(left, right, period, label):
+    """Rampe en dent de scie sur une voie, l'opposé sur l'autre ; `period` en échantillons du
+    dump. Rend un message d'échec ou None, et le résumé."""
+    first = next((i for i, (a, b) in enumerate(zip(left, right)) if a or b), None)
+    if first is None:
+        return f"{label} is silent", ""
+    tail = list(zip(left[first:], right[first:]))
+    opposite = sum(1 for a, b in tail if abs(a + b) <= 2) / len(tail)
+    rising = left if sum(1 for i in range(first + 1, len(left)) if left[i] > left[i - 1]) \
+        > (len(left) - first) // 2 else right
+    levels = len({a for a, _ in tail})
+    if opposite < 0.95 or levels < 1000:
+        return f"{label} not recognised (L = -R on {opposite:.3f}, {levels} levels)", ""
+    # Un repli peut s'étaler sur deux échantillons du dump (rééchantillonnage) : une chute ne
+    # compte qu'à plus de 8 échantillons de la précédente.
+    wraps = []
+    for i in range(first + 1, len(rising)):
+        if rising[i - 1] - rising[i] > 16384 and (not wraps or i - wraps[-1] > 8):
+            wraps.append(i)
+    if len(wraps) < 10:
+        return f"{label} does not loop ({len(wraps)} wraps)", ""
+    got = (wraps[-1] - wraps[0]) / (len(wraps) - 1)
+    if abs(got / period - 1) > 0.002:
+        return f"{label} period {got:.2f} samples, expected {period:.2f}", ""
+    return None, (f"L = -R on {opposite:.1%}, {levels} levels, {len(tail)} samples, "
+                  f"period {got:.2f} for {period:.2f}")
 
 
 def main() -> int:
@@ -65,38 +208,85 @@ def main() -> int:
         with wave.open(str(wav)) as w:
             raw = w.readframes(w.getnframes())
         s = struct.unpack(f"<{len(raw) // 2}h", raw)
-        left, right = s[0::2], s[1::2]
-        first = next((i for i, x in enumerate(left) if x), None)
-        if first is None:
-            print("FAIL: the DMA ramp is silent", file=sys.stderr)
-            return 1
-        tail = list(zip(left[first:], right[first:]))
-        opposite = sum(1 for a, b in tail if abs(a + b) <= 2) / len(tail)
-        levels = len({a for a, _ in tail})
-        if opposite < 0.95 or levels < 1000:
-            print(f"FAIL: ramp not recognised (L = -R on {opposite:.3f}, {levels} levels)", file=sys.stderr)
-            return 1
         # Cadence : la rampe de N échantillons tourne en boucle à 25,175 MHz / 512
         # ([B] Toolkit Hardware.21, compatibilité STE 50 kHz) ; dans le dump à 48 kHz, une
         # chute de la voie gauche (repli de la rampe) toutes les 48000·N/49169,92 trames.
-        # Un repli peut s'étaler sur deux échantillons du dump (rééchantillonnage) : une chute
-        # ne compte qu'à plus de 8 échantillons de la précédente.
-        wraps = []
-        for i in range(first + 1, len(left)):
-            if left[i - 1] - left[i] > 16384 and (not wraps or i - wraps[-1] > 8):
-                wraps.append(i)
-        if len(wraps) < 10:
-            print(f"FAIL: ramp does not loop ({len(wraps)} wraps)", file=sys.stderr)
+        err, info = judge_ramp(s[0::2], s[1::2], 48000 * N / (25175000 / 512), "DMA ramp")
+        if err:
+            print(f"FAIL: {err}", file=sys.stderr)
             return 1
-        period = (wraps[-1] - wraps[0]) / (len(wraps) - 1)
-        want = 48000 * N / (25175000 / 512)
-        if abs(period / want - 1) > 0.002:
-            print(f"FAIL: ramp period {period:.2f} samples, expected {want:.2f} "
-                  f"(DMA rate {48000 * N / period:.1f} Hz)", file=sys.stderr)
+        print(f"PASS: Falcon DMA sound ramp through the Crossbar DAC ({info})")
+
+        # DSP → SSI → matrice → DAC, réglés par le XBIOS de TOS 4.04.
+        prg, disk = d / "SSI.PRG", d / "ssi.st"
+        write_prg(prg, program_ssi())
+        write_floppy(disk, {"AUTO/SSI.PRG": prg.read_bytes(), "SSI.LOD": lod("SSI", dsp_ssi())})
+        run = subprocess.run([str(HEADLESS), str(rom), "--machine", "falcon", "--mem", "4m",
+                              "--disk", str(disk), "--disk-ro", "--frames", "2400",
+                              "--sound-dump", str(wav), "--dump-at", "2399", f"{RES:x}", "8", str(mark)],
+                             capture_output=True, text=True, timeout=600)
+        if run.returncode or "CPU halted" in run.stderr:
+            print(run.stderr, file=sys.stderr)
             return 1
-    print(f"PASS: Falcon DMA sound ramp through the Crossbar DAC "
-          f"(L = -R on {opposite:.1%}, {levels} levels, {len(tail)} samples, "
-          f"rate {48000 * N / period:.1f} Hz for {25175000 / 512:.1f})")
+        res = mark.read_bytes()
+        # [C] Le D0 rendu par devconnect sous TOS 4.04 n'est pas le 0 documenté ($00002000
+        # au banc) : seul le témoin est jugé.
+        if res[:4] != b"SSI!":
+            print(f"FAIL: SSI program did not finish (marker {res[:4]!r})", file=sys.stderr)
+            return 1
+        with wave.open(str(wav)) as w:
+            raw = w.readframes(w.getnframes())
+        s = struct.unpack(f"<{len(raw) // 2}h", raw)
+        period = 48000 * (65536 / (SSI_INC >> 8)) / SSI_RATE
+        err, info = judge_ramp(s[0::2], s[1::2], period, "DSP SSI ramp")
+        if err:
+            print(f"FAIL: {err}", file=sys.stderr)
+            return 1
+        print(f"PASS: TOS 4.04 devconnect: DSP SSI ramp through the matrix to the DAC ({info})")
+
+        # Même chemin, SSI en mode réseau (deux créneaux par trame) : la forme comparée à
+        # l'oracle Hatari a03cd7c3, qui n'émet rien en mode normal (cf. docs/FALCON_BRINGUP.md).
+        write_floppy(disk, {"AUTO/SSI.PRG": prg.read_bytes(),
+                            "SSI.LOD": lod("SSI", dsp_ssi(network=True))})
+        run = subprocess.run([str(HEADLESS), str(rom), "--machine", "falcon", "--mem", "4m",
+                              "--disk", str(disk), "--disk-ro", "--frames", "2400",
+                              "--sound-dump", str(wav), "--dump-at", "2399", f"{RES:x}", "8", str(mark)],
+                             capture_output=True, text=True, timeout=600)
+        if run.returncode or "CPU halted" in run.stderr:
+            print(run.stderr, file=sys.stderr)
+            return 1
+        if mark.read_bytes()[:4] != b"SSI!":
+            print("FAIL: SSI program (network mode) did not finish", file=sys.stderr)
+            return 1
+        with wave.open(str(wav)) as w:
+            raw = w.readframes(w.getnframes())
+        s = struct.unpack(f"<{len(raw) // 2}h", raw)
+        err, info = judge_ramp(s[0::2], s[1::2], period, "DSP SSI ramp (network mode)")
+        if err:
+            print(f"FAIL: {err}", file=sys.stderr)
+            return 1
+        print(f"PASS: DSP SSI in network mode, two slots per frame, to the DAC ({info})")
+
+        # PSG → ADC → DMA d'enregistrement, réglés par le XBIOS de TOS 4.04.
+        prg, disk, buf = d / "ADC.PRG", d / "adc.st", d / "adc.bin"
+        write_prg(prg, program_adc())
+        write_floppy(disk, {"AUTO/ADC.PRG": prg.read_bytes()})
+        run = subprocess.run([str(HEADLESS), str(rom), "--machine", "falcon", "--mem", "4m",
+                              "--disk", str(disk), "--disk-ro", "--frames", "1800",
+                              "--dump-at", "1799", f"{RES:x}", str(0x100 + ADC_LEN), str(buf)],
+                             capture_output=True, text=True, timeout=600)
+        if run.returncode or "CPU halted" in run.stderr:
+            print(run.stderr, file=sys.stderr)
+            return 1
+        dump = buf.read_bytes()
+        if dump[:4] != b"ADC!":
+            print(f"FAIL: ADC program did not finish (marker {dump[:4]!r})", file=sys.stderr)
+            return 1
+        err, info = judge_adc(dump[0x100:])
+        if err:
+            print(f"FAIL: {err}", file=sys.stderr)
+            return 1
+        print(f"PASS: TOS 4.04 devconnect: PSG through the codec ADC recorded by DMA ({info})")
     return 0
 
 

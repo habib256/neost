@@ -388,17 +388,60 @@ void App::modemApply(bool on) {
         std::fprintf(stderr, "[modem] off: invalid net_allow_domains '%s'\n", A.cfg.netAllowDomains.c_str());
         A.cfg.modem = on = false;
     }
-    if (on && hayesModem) hayesModem->setAllowedDomains(A.cfg.netAllowDomains);   // profil : sa liste
-    if (on && !hayesModem) {
-        hayesModem = std::make_unique<HayesModem>(machine.mfp);
-        HayesModem* m = hayesModem.get();
-        m->setAllowedDomains(A.cfg.netAllowDomains);
-        machine.mfp.setSerialSink([m](uint8_t b) { m->onTx(b); });
-        machine.setRs232LineSink([m](uint8_t a) { m->onPortA(a); });   // DTR, reset
-    } else if (!on && hayesModem) {
+    // Port effectif (modem_port=, --modem-port du headless) : la machine doit l'avoir. Sinon
+    // l'USART du MFP, sans changer la clé : revenir au TT ou au Falcon retrouve le choix.
+    const MachineType t = machine.machineType();
+    const std::string port = A.cfg.modemPort == "serial1" && t == MachineType::Tt ? "serial1"
+                           : A.cfg.modemPort == "modem2" && machineHasScc(t)    ? "modem2" : "st";
+    // Un autre port ou une autre écoute : on débranche, puis on rebranche ci-dessous.
+    if (hayesModem && (!on || port != A.modemPortBuilt || A.cfg.modemListen != A.modemListenBuilt)) {
         machine.mfp.setSerialSink({});
+        machine.mfpTt.setSerialSink({});
+        machine.scc.setSerialSink({});
         machine.setRs232LineSink({});
         hayesModem.reset();
+    }
+    if (on && hayesModem) hayesModem->setAllowedDomains(A.cfg.netAllowDomains);   // profil : sa liste
+    if (!on || hayesModem) return;
+    if (port == "modem2") {
+        // [B] Atari TT030 Hardware Reference Manual, juin 1990, § III.3 : le canal B du SCC
+        // est le port « Modem 2 ». RI n'entre qu'au MFP2 du TT (même câblage que le headless).
+        std::function<void(bool)> ring;
+        if (t == MachineType::Tt) ring = [&machine](bool r) { machine.setTtRingIndicator(r); };
+        hayesModem = std::make_unique<HayesModem>(makeSccModemPort(machine.scc, 1, std::move(ring)));
+        HayesModem* m = hayesModem.get();
+        machine.scc.setSerialSink([m](int ch, uint8_t b) { if (ch == 1) m->onTx(b); });
+    } else if (port == "serial1") {
+        // [B] même manuel, § III.4 : Serial 1 = USART du MFP-2, trois fils (ni DTR ni DCD).
+        hayesModem = std::make_unique<HayesModem>(makeMfpModemPort(machine.mfpTt, false));
+        HayesModem* m = hayesModem.get();
+        machine.mfpTt.setSerialSink([m](uint8_t b) { m->onTx(b); });
+    } else {
+        hayesModem = std::make_unique<HayesModem>(machine.mfp);
+        HayesModem* m = hayesModem.get();
+        machine.mfp.setSerialSink([m](uint8_t b) { m->onTx(b); });
+        machine.setRs232LineSink([m](uint8_t a) { m->onPortA(a); });   // DTR, reset
+    }
+    hayesModem->setAllowedDomains(A.cfg.netAllowDomains);
+    A.modemPortBuilt = port;
+    A.modemListenBuilt = A.cfg.modemListen;
+    if (port != A.cfg.modemPort)
+        A.addStateMsg("Modem port " + A.cfg.modemPort + " is not on this machine: modem on the MFP serial port", 300);
+    std::fprintf(stderr, "[modem] Hayes modem on %s\n", port == "modem2" ? "Modem 2 (SCC channel B)"
+                                                         : port == "serial1" ? "TT Serial 1" : "RS-232 (MFP USART)");
+    // Appels entrants (modem_listen=) : une connexion TCP fait sonner le modem (RING, RI).
+    int listenPort = 0;
+    bool loopbackOnly = true;
+    if (!A.cfg.modemListen.empty()) {
+        std::string err;
+        if (!neost::appconfig::parseModemListen(A.cfg.modemListen, listenPort, loopbackOnly)
+            || !hayesModem->listen(listenPort, loopbackOnly, err)) {
+            A.addStateMsg("Modem: cannot answer calls on " + A.cfg.modemListen + (err.empty() ? "" : " (" + err + ")"), 300);
+            std::fprintf(stderr, "[modem] listen %s failed: %s\n", A.cfg.modemListen.c_str(), err.c_str());
+        } else {
+            std::fprintf(stderr, "[modem] answers calls on %s:%d\n", loopbackOnly ? "127.0.0.1" : "0.0.0.0",
+                         hayesModem->listenPort());
+        }
     }
 }
 #endif
@@ -751,6 +794,23 @@ void App::hardwareOptionsApply() {
     m.bus.falconMonitor = cfg.falconMonitor == "rgb" ? Bus::FalconMonitor::Rgb
                         : cfg.falconMonitor == "tv"  ? Bus::FalconMonitor::Tv
                                                      : Bus::FalconMonitor::Vga;
+    soundOutputApply();
+}
+
+void App::soundOutputApply() {
+    Machine& m = *machine;
+    // Sortie écoutée (page Sound) : hors état, posée à chaud ; sans effet hors Falcon et TT
+    // (Machine::falconAudio() est nul ailleurs).
+    m.setFalconOutput(cfg.falconOutput == "monitor" ? Crossbar::Output::Monitor
+                      : cfg.falconOutput == "speaker" ? Crossbar::Output::Speaker
+                                                      : Crossbar::Output::Headphone);
+    m.setTtSpeaker(cfg.ttOutput == "speaker");
+}
+
+// Clé ide_order= / ide2_order= → FalconIde::ByteOrder (--ide-order du headless).
+FalconIde::ByteOrder ideByteOrder(const std::string& v) {
+    return v == "ata" ? FalconIde::ByteOrder::Ata : v == "cpu" ? FalconIde::ByteOrder::Cpu
+                                                               : FalconIde::ByteOrder::Auto;
 }
 
 void App::falconIdeApply() {
@@ -758,6 +818,9 @@ void App::falconIdeApply() {
     if (m.machineType() != MachineType::Falcon) return;
     for (int unit = 0; unit < 2; ++unit) {
         std::string& key = unit ? cfg.ide2 : cfg.ide;
+        // Ordre des octets AVANT le montage : il est pris au montage suivant, et aussitôt
+        // sur une unité déjà montée (FalconIde::setByteOrder, hors état).
+        m.ide.setByteOrder(unit, ideByteOrder(unit ? cfg.ide2Order : cfg.ideOrder));
         const std::string cur = m.ide.mountedPath(unit);
         if (key.empty()) {
             if (!cur.empty() && !m.ide.unmount(unit)) key = cur;
@@ -769,6 +832,47 @@ void App::falconIdeApply() {
             key = cur;
         }
     }
+}
+
+// Lecteurs de CD-ROM de la configuration, après les disques (falconIdeApply) : le lecteur
+// d'une unité IDE ou d'un ID SCSI prend la place d'un disque. Une ISO introuvable laisse le
+// lecteur branché, sans disque ; un lecteur impossible à brancher sort de `cfg`.
+void App::cdRomApply() {
+    Machine& m = *machine;
+    const MachineType mt = m.machineType();
+    for (int unit = 0; unit < 2 && mt == MachineType::Falcon; ++unit) {
+        const size_t u = size_t(unit);
+        if (!cfg.ideCd[u]) {
+            if (m.ide.isCdRom(unit)) m.ide.unmount(unit);
+            continue;
+        }
+        (unit ? cfg.ide2 : cfg.ide).clear();
+        const std::string iso = cfg.ideCdIso[u].empty() ? std::string() : resolvePath(cfg.ideCdIso[u]);
+        if (m.ide.isCdRom(unit) && m.ide.cdRom(unit).path() == iso) continue;
+        if (m.connectIdeCdRom(unit, iso)) continue;
+        std::fprintf(stderr, "[main] IDE %s CD-ROM: cannot open %s, drive left empty\n",
+                     unit ? "slave" : "master", iso.c_str());
+        cfg.ideCdIso[u].clear();
+        if (!m.connectIdeCdRom(unit, std::string())) cfg.ideCd[u] = false;
+    }
+    if (mt != MachineType::Tt && !machineHasDmaScsi(mt)) return;
+    auto& scsi = m.bus.ttScsi;
+    if (cfg.scsiCdId < 0) {
+        if (scsi.cdRomId() >= 0) m.disconnectScsiCdRom();
+        return;
+    }
+    const std::string iso = cfg.scsiCdIso.empty() ? std::string() : resolvePath(cfg.scsiCdIso);
+    if (scsi.cdRomId() == cfg.scsiCdId && scsi.cdRom().path() == iso) return;
+    if (!scsi.mountedPath(cfg.scsiCdId).empty()) {
+        std::fprintf(stderr, "[main] SCSI ID %d holds a hard disk: CD-ROM drive not connected\n", cfg.scsiCdId);
+        cfg.scsiCdId = -1; cfg.scsiCdIso.clear();
+        return;
+    }
+    if (scsi.cdRomId() >= 0) m.disconnectScsiCdRom();
+    if (m.connectScsiCdRom(cfg.scsiCdId, iso)) return;
+    std::fprintf(stderr, "[main] SCSI CD-ROM: cannot open %s, drive left empty\n", iso.c_str());
+    cfg.scsiCdIso.clear();
+    if (!m.connectScsiCdRom(cfg.scsiCdId, std::string())) cfg.scsiCdId = -1;
 }
 
 void App::applyConfig() {
@@ -896,6 +1000,7 @@ void App::applyConfig() {
         }
     }
     A.falconIdeApply();
+    A.cdRomApply();
     A.usatanApply();
     machine.mfp.setColorMonitor(!cfg.mono);
     machine.fdc.setFastFdc(cfg.fastfdc);   // ré-applique le FDC rapide après reconfig

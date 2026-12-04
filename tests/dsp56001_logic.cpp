@@ -868,7 +868,268 @@ void testFalconWiring() {
     check("STE : pas de DSP", ste.bus.dsp == nullptr, 1);
 }
 
+// Ordre DSP ↔ Crossbar dans la machine. Le 68030 lit le port hôte en cours d'instruction :
+// le DSP est rattrapé à `liveNow`, au-delà d'un créneau du Crossbar que le Scheduler n'a
+// pas encore servi. Le DSP voyait alors le chargement de l'émission (TDE, TFS) en retard,
+// ne répondait au mot 0 qu'après la date du mot 1, et l'émission répétait un mot. Constat
+// logiciel : EPlay 1.69 (MP3 sur le DSP, voies inversées un paquet durant). Machine::syncDsp
+// mène désormais le Crossbar à `liveNow` avant le DSP. Programme : mode réseau à deux mots,
+// interruption rapide d'émission (`movep r7,x:TX` puis `move (r7)+n7`) ; émission du DSP →
+// DMA enregistrement ; le flux enregistré doit compter sans répétition.
+void testFalconSsiOrder() {
+    Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
+    m.hardReset();
+    m.bus.write8(0xFF8800, 14); m.bus.write8(0xFF8802, 0xEF);          // IOA4 = 0 : DSP libéré
+    m.dsp.skipBootstrap();
+    auto put = [&](uint16_t at, std::initializer_list<uint32_t> ws) {
+        for (uint32_t w : ws) m.dsp.poke(Dsp56001::P, at++, w);
+    };
+    put(0x00, {enc::jmp(0x50)});
+    put(0x10, {enc::movepReg(true, DSP_REG_R7, 0x2f), enc::rupd(0x0f)});   // TX ; (r7)+n7
+    put(0x50, {enc::movei(DSP_REG_N7), 0x000100, enc::movei(DSP_REG_R7), 0x000100,
+               enc::movepImm(0x21), 0x0001f8,          // PCC : SSI
+               enc::movepImm(0x2c), 0x004100,          // CRA : 16 bits, deux mots par trame
+               enc::movepImm(0x2d), 0x005800,          // CRB : TIE, TE, mode réseau
+               enc::movepImm(0x3f), 0x003000,          // IPR : SSI au niveau 2
+               enc::andi(0, 0xfc), enc::jmp(0x5d)});
+    m.dsp.setPc(0);
+    // Liaison : émission DSP (25,175 MHz, sans handshake) → DMA enregistrement, 16 bits.
+    auto w8 = [&](uint32_t a, uint8_t v) { m.bus.write8(0xFF8900 | a, v); };
+    w8(0x35, 1); w8(0x30, 0x00); w8(0x31, 0x90); w8(0x32, 0x00); w8(0x33, 0x0b); w8(0x21, 0x40);
+    w8(0x01, 0x80);                                                    // registres d'enregistrement
+    w8(0x03, 0x01); w8(0x05, 0x00); w8(0x07, 0x00);
+    w8(0x0f, 0x01); w8(0x11, 0x01); w8(0x13, 0x00);
+    w8(0x01, 0x90);                                                    // enregistrement
+    // Le 68030 lit l'ISR toutes les 30 unités (120 cycles du DSP, plus d'un mot de 81),
+    // à une date que le Scheduler n'a pas encore servie.
+    int64_t live = -1;
+    m.sched.setLiveClock([&] { return live >= 0 ? live : m.sched.now(); });
+    int64_t t = m.sched.now();
+    for (int i = 0; i < 400; ++i) {
+        t += 30;
+        live = t;
+        (void)m.bus.read8(0xFFA202);
+        live = -1;
+        m.sched.syncTo(t);
+    }
+    auto rec = [&](int i) { return int(m.bus.read8(0x10000 + 2 * i)) << 8 | m.bus.read8(0x10001 + 2 * i); };
+    int i0 = 0;
+    while (i0 < 64 && rec(i0) == 0) ++i0;
+    bool ok = i0 < 16;
+    int bad = -1;
+    for (int i = i0 + 1; i < 96 && ok; ++i)
+        if (rec(i) != rec(i - 1) + 1) { ok = false; bad = i; }
+    check("Falcon : émission du SSI sans mot répété quand le 68030 rattrape le DSP", ok, 1);
+    if (!ok) std::printf("    i0 = %d, premier écart à %d : $%04x après $%04x ; rec %d, pc $%04x, cnt $%02x%02x%02x, now %lld\n", i0, bad,
+                         bad > 0 ? rec(bad) : 0, bad > 0 ? rec(bad - 1) : 0, int(m.xbar.recording()), m.dsp.pc(),
+                         m.bus.read8(0xFF8909), m.bus.read8(0xFF890B), m.bus.read8(0xFF890D), (long long)m.sched.now());
+}
+
 }  // namespace
+
+// ---- SCI ([B] UM § 11.2) ------------------------------------------------------
+// Registres X:$FFF0 SCR, $FFF1 SSR, $FFF2 SCCR, $FFF3 STXA, $FFF4-$FFF6 STX/SRX ; port C
+// X:$FFE1 (PCC, bits 0-2 = broches du SCI). Accès par le cœur (write_memory/read_memory,
+// mêmes chemins que MOVEP), le DSP tournant sur `jmp *`.
+namespace sci {
+constexpr uint16_t SCR = 0xfff0, SSR = 0xfff1, SCCR = 0xfff2, STXA = 0xfff3, STX = 0xfff4, PCC = 0xffe1,
+                   IPR = 0xffff, PBC = 0xffe0;
+void w(Dsp56001& d, uint16_t a, uint32_t v) { d.core().write_memory(DSP_SPACE_X, a, v); }
+uint32_t r(Dsp56001& d, uint16_t a) { return d.core().read_memory(DSP_SPACE_X, a); }
+}  // namespace sci
+
+void testSciRegisters() {
+    using namespace sci;
+    Fresh f; Dsp56001& d = f.d;
+    load(d, {enc::jmp(0)});
+    // [B] UM tableau 11-1 p. 11-27 : SCR = SCCR = 0, SSR = $03 (TDRE, TRNE) après le reset.
+    check("SCI : SCR au reset", d.peek(Dsp56001::X, SCR), 0);
+    check("SCI : SSR au reset", d.peek(Dsp56001::X, SSR), 3);
+    check("SCI : SCCR au reset", d.peek(Dsp56001::X, SCCR), 0);
+    w(d, SCR, 0xffffff);
+    check("SCI : SCR sur 16 bits, bit 14 lu à 0 (§ 11.2.2.1.13)", r(d, SCR), 0xbfff);
+    w(d, SSR, 0);
+    check("SCI : SSR en lecture seule", r(d, SSR), 3);
+    w(d, SCCR, 0x12345);
+    check("SCI : SCCR sur 16 bits", r(d, SCCR), 0x2345);
+    // Masques d'interruption pris dans SCR (bits 10-13), pas dans PBC (défaut de Hatari
+    // dsp_cpu.c:1381-1388 @ a03cd7c3).
+    w(d, SCR, 0);
+    w(d, PBC, 0x3c01);
+    check("SCI : PBC ne valide aucune interruption du SCI", d.core().S.interrupt_mask & DSP_INTER_SCI_MASK, 0);
+    w(d, SCR, 0x3c00);
+    check("SCI : SCR valide les quatre sources (RIE ×2, TIE, ILIE, TMIE)",
+          d.core().S.interrupt_mask & DSP_INTER_SCI_MASK, DSP_INTER_SCI_MASK);
+    // Reset individuel (PCC bits 0-2 à 0) : TIE et TDRE → demande d'émission continue
+    // (§ 11.2.9) ; écrire STX efface TDRE sans transfert (§ 11.2.1 : une seule demande).
+    check("SCI : demande d'émission en reset individuel", (d.core().S.interrupt_status >> DSP_INTER_SCI_TRX_DATA) & 1, 1);
+    w(d, STX, 0x41);
+    check("SCI : STX efface TDRE et TRNE", r(d, SSR) & 3, 0);
+    check("SCI : demande d'émission retombée", (d.core().S.interrupt_status >> DSP_INTER_SCI_TRX_DATA) & 1, 0);
+    d.runUntil(d.cycles() + 100000);
+    check("SCI : rien n'est émis en reset individuel", r(d, SSR) & 3, 0);
+    // Instruction RESET : SCR, SCCR à 0, SSR à $03.
+    Fresh g; Dsp56001& e = g.d;
+    load(e, {enc::RESET, enc::jmp(1)});
+    w(e, SCR, 0x3fff); w(e, SCCR, 0x0123); w(e, STX, 0x55);
+    e.step();
+    check("SCI : RESET logiciel, SCR", e.peek(Dsp56001::X, SCR), 0);
+    check("SCI : RESET logiciel, SCCR", e.peek(Dsp56001::X, SCCR), 0);
+    check("SCI : RESET logiciel, SSR", e.peek(Dsp56001::X, SSR), 3);
+}
+
+// Minuterie : [B] UM § 11.2.9 et fig. 11-37 : interruption rapide P:$001C `move (r0)+`,
+// période fosc / (64·(7·SCP+1)·(CD+1)) en cycles de l'oscillateur : 64·(CD+1) Tc (SCP = 0),
+// 512·(CD+1) Tc (SCP = 1). Sans aucune broche du SCI (« does not require that any SCI pins be
+// configured »). Boucle d'attente `jmp *` (sautée par runUntil) puis WAIT : même compte.
+void testSciTimer() {
+    using namespace sci;
+    for (int variant = 0; variant < 4; ++variant) {
+        const bool scp = variant & 1, useWait = variant & 2;
+        Fresh f; Dsp56001& d = f.d;
+        load(d, {enc::jmp(0x40)});
+        load(d, {enc::rupd(0x18 | 0), enc::NOP}, 0x1c);                  // move (r0)+ ; nop
+        load(d, {enc::movepImm(0x3f), 0x00c000,                           // IPR : SCI niveau 2
+                 enc::movepImm(0x32), uint32_t(scp ? 0x2000 + 9 : 0x13f), // SCCR
+                 enc::movepImm(0x30), 0x002000,                           // SCR : TMIE
+                 enc::andi(0, 0xfc),
+                 useWait ? enc::WAIT : enc::NOP, enc::jmp(0x47)}, 0x40);
+        // Date de l'écriture de SCCR : début de l'instruction en P:$42.
+        check("SCI minuterie : P:$42", runToPc(d, 0x42), 1);
+        const uint64_t a = d.cycles();
+        const uint64_t period = scp ? 512 * 10 : 64 * 320;
+        d.runUntil(a + 7 * period + period / 2);
+        check(useWait ? "SCI minuterie (WAIT) : 7 échéances" : "SCI minuterie : 7 échéances",
+              d.reg(R0), 7);
+        // Saut des boucles : même état que pas à pas.
+        if (!useWait) {
+            Fresh g; Dsp56001& e = g.d;
+            e.setSpinSkip(false);
+            load(e, {enc::jmp(0x40)});
+            load(e, {enc::rupd(0x18 | 0), enc::NOP}, 0x1c);
+            load(e, {enc::movepImm(0x3f), 0x00c000, enc::movepImm(0x32), uint32_t(scp ? 0x2000 + 9 : 0x13f),
+                     enc::movepImm(0x30), 0x002000, enc::andi(0, 0xfc), enc::NOP, enc::jmp(0x47)}, 0x40);
+            e.runUntil(d.cycles());
+            check("SCI minuterie : saut de boucle = pas à pas (R0)", e.reg(R0), d.reg(R0));
+            check("SCI minuterie : saut de boucle = pas à pas (cycles)", e.cycles(), d.cycles());
+            check("SCI minuterie : saut de boucle = pas à pas (PC)", e.pc(), d.pc());
+            check("SCI minuterie : sauts effectués", d.spinSkips() > 0, 1);
+        }
+    }
+    // TMIE à 0 : aucune interruption.
+    Fresh f; Dsp56001& d = f.d;
+    load(d, {enc::jmp(0)});
+    load(d, {enc::rupd(0x18 | 0), enc::NOP}, 0x1c);
+    w(d, IPR, 0xc000); w(d, SCCR, 0); w(d, SCR, 0);
+    d.setReg(SR, 0x0000);
+    d.runUntil(d.cycles() + 10000);
+    check("SCI minuterie : TMIE à 0, rien", d.reg(R0), 0);
+}
+
+// Émission et réception, asynchrone 10 bits, CD = 0 : un bit = 64 Tc, une trame = 640 Tc.
+// [B] § 11.2.2.1.8 (préambule à TE), § 11.2.2.2.1-2 (TRNE, TDRE deux périodes 16× après le
+// début du premier bit de donnée), § 11.2.2.2.3-5 (RDRF, OR), § 11.2.2.2.4 (IDLE).
+void testSciTransfer() {
+    using namespace sci;
+    Fresh f; Dsp56001& d = f.d;
+    load(d, {enc::jmp(0)});
+    d.core().sciLoopback = true;
+    w(d, SCCR, 0);
+    w(d, SCR, 0x0302);                                   // 10 bits, RE, TE
+    w(d, PCC, 0x003);                                    // RXD et TXD en SCI : en service
+    const uint64_t t0 = d.cycles();
+    check("SCI : préambule en cours, TRNE à 0", r(d, SSR) & 3, 2);
+    w(d, STX + 2, 0x5a0000);                             // $FFF6 : octet haut
+    check("SCI : STX écrit, TDRE et TRNE à 0", r(d, SSR) & 3, 0);
+    // Préambule : 640 Tc ; la donnée part à t0 + 640 (alignée sur le bit), TDRE à +64+8.
+    d.runUntil(t0 + 640 + 64 + 8 - 1);
+    check("SCI : TDRE pas encore", r(d, SSR) & 2, 0);
+    d.runUntil(t0 + 640 + 64 + 8 + 8);
+    check("SCI : TDRE monté pendant la trame, TRNE à 0", r(d, SSR) & 3, 2);
+    d.runUntil(t0 + 1280 + 16);
+    check("SCI : trame finie, TRNE", r(d, SSR) & 1, 1);
+    check("SCI : bouclage, RDRF", (r(d, SSR) >> 2) & 1, 1);
+    check("SCI : SRX en $FFF5 (octet moyen)", d.peek(Dsp56001::X, 0xfff5), 0x5a00);
+    check("SCI : SRX en $FFF4", r(d, STX), 0x5a);
+    check("SCI : lecture de SRX efface RDRF", (r(d, SSR) >> 2) & 1, 0);
+    // Débordement : deux octets sans lecture.
+    w(d, STX, 0x11);
+    d.runUntil(d.cycles() + 700);
+    w(d, STX, 0x22);
+    d.runUntil(d.cycles() + 1400);
+    check("SCI : OR posé, premier octet gardé", (r(d, SSR) & 0x14) == 0x14 && d.peek(Dsp56001::X, STX) == 0x11, 1);
+    (void)r(d, SSR); (void)r(d, STX);
+    check("SCI : OR effacé par SSR puis SRX", r(d, SSR) & 0x10, 0);
+    // Ligne au repos depuis la dernière trame : IDLE au bout de 10 bits.
+    check("SCI : IDLE après 10 bits de repos", (r(d, SSR) >> 3) & 1, 1);
+    // Interruption de réception (RIE) au niveau 2 ; avec débordement : exception (vecteur $16).
+    w(d, IPR, 0xc000);
+    w(d, SCR, 0x0b02);                                   // RIE, RE, TE
+    w(d, STX, 0x33);
+    d.runUntil(d.cycles() + 1400);
+    check("SCI : demande de réception sans erreur",
+          (d.core().S.interrupt_status >> DSP_INTER_SCI_RCV_DATA) & 1, 1);
+    w(d, STX, 0x44);
+    d.runUntil(d.cycles() + 1400);
+    check("SCI : avec OR, demande de réception avec exception",
+          ((d.core().S.interrupt_status >> DSP_INTER_SCI_RCV_DATA_E) & 3), 1);
+    // Reset individuel : SSR à $03, plus de trame.
+    w(d, PCC, 0);
+    check("SCI : reset individuel, SSR", r(d, SSR), 3);
+    // Reprise d'état en pleine trame.
+    w(d, PCC, 3); w(d, SCR, 0x0302);
+    w(d, STX, 0x77);
+    d.runUntil(d.cycles() + 900);
+    std::vector<uint8_t> blob;
+    StateArchive saver = StateArchive::saver(blob);
+    d.serialize(saver);
+    Dsp56001 e;
+    StateArchive loader = StateArchive::loader(blob.data(), blob.size());
+    e.serialize(loader);
+    e.core().sciLoopback = true;
+    check("SCI : état relu", loader.ok() && loader.consumed(), 1);
+    d.runUntil(d.cycles() + 2000); e.runUntil(e.cycles() + 2000);
+    check("SCI : reprise, SSR", e.peek(Dsp56001::X, SSR), d.peek(Dsp56001::X, SSR));
+    check("SCI : reprise, SRX", e.peek(Dsp56001::X, STX), d.peek(Dsp56001::X, STX));
+    check("SCI : reprise, octet reçu", d.peek(Dsp56001::X, STX), 0x77);
+}
+
+// BCR ([B] UM § 9.2.2, fig. 9-10, tableau A-14) : $FFFF au reset ; un accès externe à X prend
+// les états d'attente des bits 15-12, un par cycle de l'oscillateur.
+void testBcr() {
+    Fresh f; Dsp56001& d = f.d;
+    check("BCR : $FFFF au reset", d.peek(Dsp56001::X, 0xfffe), 0xffff);
+    // move x:$4000,x0 (adresse absolue, mémoire externe), trois fois.
+    const uint32_t mv = enc::xy(0, true, X0, true, 0x30);
+    load(d, {mv, 0x4000, mv, 0x4000, mv, 0x4000, enc::jmp(6)});
+    sci::w(d, 0xfffe, 0);
+    const unsigned c0 = d.step();
+    sci::w(d, 0xfffe, 0x123f000);
+    check("BCR : 16 bits", d.peek(Dsp56001::X, 0xfffe), 0xf000);
+    const unsigned c15 = d.step();
+    check("BCR : 15 états d'attente sur X externe", c15 - c0, 15);
+    sci::w(d, 0xfffe, 0x0f00);                          // Y seulement : rien sur X
+    check("BCR : Y n'affecte pas X", d.step(), c0);
+}
+
+// Falcon : broches non reliées ([B] Toolkit Hardware.26). Sans bouclage, rien n'arrive ;
+// [F] RXD au repos → IDLE et une interruption de ligne au repos, une seule.
+void testSciIdleLine() {
+    using namespace sci;
+    Fresh f; Dsp56001& d = f.d;
+    load(d, {enc::jmp(0x40)});
+    load(d, {enc::rupd(0x18 | 1), enc::NOP}, 0x1a);       // vecteur IDLE : move (r1)+
+    load(d, {enc::jmp(0x40)}, 0x40);
+    w(d, IPR, 0xc000);
+    w(d, SCCR, 0);
+    w(d, SCR, 0x0502);                                   // ILIE, RE, 10 bits
+    w(d, PCC, 0x001);                                    // RXD seule
+    d.setReg(SR, 0x0000);
+    d.runUntil(d.cycles() + 5000);
+    check("SCI repos : IDLE", (d.peek(Dsp56001::X, SSR) >> 3) & 1, 1);
+    check("SCI repos : rien de reçu", (d.peek(Dsp56001::X, SSR) >> 2) & 1, 0);
+    check("SCI repos : une interruption IDLE", d.reg(DSP_REG_R1), 1);
+}
 
 // États hostiles (relecture du 2026-12-04) : sources d'interruption hors domaine, horloge
 // du DSP très en avance dans un état de machine, repère du DS1287 forgé.
@@ -930,6 +1191,55 @@ void testHostileStates() {
     }
 }
 
+// Port hôte du Falcon vu du 68030 (Cpu68k : DSACK_8, kDspHostBusCycle) : chaque octet est
+// un cycle de bus de 4 horloges ([B] MC68030 UM § 7.2.1 et § 7.2.8, schéma rév. A feuilles
+// 11 et 13 ; [F] une attente), la table de Moira en compte déjà 2 par opérande. Le DSP est
+// rattrapé à la fin du cycle de CHAQUE octet, pas au début de l'instruction : TXL d'un
+// `move.l` arrive 14 horloges après le début de l'instruction, l'octet seul d'un `tst.b` 2.
+// Les mêmes instructions vers la RAM servent d'étalon (Moira y compte la seule table). CPU à
+// 8 MHz ($FF8007 bit 0 à 0 au reset) : une horloge = une unité du Scheduler. Les dates
+// sont relevées par le rappel Bus::dspSync, celui qui amène le DSP à l'accès.
+void testFalconHostBusCycles() {
+    std::vector<uint8_t> rom(512 * 1024, 0xFF);
+    std::size_t at = 0;
+    auto word = [&](uint16_t v) { rom[at++] = uint8_t(v >> 8); rom[at++] = uint8_t(v); };
+    word(0x0000); word(0x8000); word(0x00E0); word(0x0030);   // SSP = $8000, PC = $E00030
+    while (at < 0x30) word(0);
+    word(0x46FC); word(0x2700);                                // move #$2700,sr
+    word(0x4A38); word(0x1000);                                // tst.b $1000.w
+    word(0x21C0); word(0x1004);                                // move.l d0,$1004.w
+    word(0x31C0); word(0x1008);                                // move.w d0,$1008.w
+    word(0x4A38); word(0xA202);                                // tst.b $ffffa202.w (ISR)
+    word(0x21C0); word(0xA204);                                // move.l d0,$ffffa204.w
+    word(0x31C0); word(0xA206);                                // move.w d0,$ffffa206.w
+    word(0x60FE);                                              // bra *
+    Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
+    m.bus.rom = rom; m.bus.romBase = 0xE00000;
+    m.reset();                                                 // vecteurs relus : PC = $E00030
+    m.bus.write8(0xFF8800, 14); m.bus.write8(0xFF8802, 0xEF);  // IOA4 = 0 : DSP libéré
+    m.stepInstruction();                                       // move #$2700,sr
+    std::vector<int64_t> syncs;
+    auto sync = m.bus.dspSync;
+    m.bus.dspSync = [&] { syncs.push_back(m.sched.liveNow()); sync(); };
+    int64_t t[7];
+    for (int i = 0; i < 7; ++i) {
+        t[i] = m.sched.now();
+        if (i < 6) m.stepInstruction();
+    }
+    m.bus.dspSync = sync;
+    check("hôte 68030 : PC au bout du programme", m.cpu.pc() & 0xFFFFFF, 0xE0004C);
+    check("hôte 68030 : CPU à 8 MHz au reset", m.bus.falconBusControl() & 1, 0);
+    check("hôte 68030 : octet du port, 4 horloges (+2 sur la table)", uint64_t((t[4] - t[3]) - (t[1] - t[0])), 2);
+    check("hôte 68030 : mot long, 4 octets × 4 horloges (+14)", uint64_t((t[5] - t[4]) - (t[2] - t[1])), 14);
+    check("hôte 68030 : mot, 2 octets × 4 horloges (+6)", uint64_t((t[6] - t[5]) - (t[3] - t[2])), 6);
+    // Une synchronisation par octet, datée à la fin de son cycle depuis le début de
+    // l'instruction : ISR +2 ; $A204, TXH, TXM, TXL +2, +6, +10, +14 ; TXM, TXL +2, +6.
+    const int64_t want[] = { t[3] + 2, t[4] + 2, t[4] + 6, t[4] + 10, t[4] + 14, t[5] + 2, t[5] + 6 };
+    check("hôte 68030 : un rattrapage du DSP par octet", syncs.size(), 7);
+    for (std::size_t i = 0; i < 7 && i < syncs.size(); ++i)
+        check("hôte 68030 : DSP rattrapé à la fin du cycle de l'octet", uint64_t(syncs[i]), uint64_t(want[i]));
+}
+
 int testDsp56001() {
     g_failures = 0;
     testAluExamples();
@@ -949,6 +1259,13 @@ int testDsp56001() {
     testSerialize();
     testSpinSkip();
     testFalconWiring();
+    testFalconHostBusCycles();
+    testFalconSsiOrder();
+    testSciRegisters();
+    testSciTimer();
+    testSciTransfer();
+    testSciIdleLine();
+    testBcr();
     testHostileStates();
     return g_failures;
 }

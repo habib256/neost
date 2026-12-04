@@ -777,16 +777,40 @@ void Shifter::serializeTtVideo(StateArchive& ar) {
 
 // État du Falcon (lot K). Appelé par Machine après Bus::serializeFalcon : le VIDEL est déjà
 // rechargé. La géométrie se sérialise telle quelle et non re-dérivée des registres : ceux-ci
-// ont pu changer depuis le début de la trame. L'image affichée (nativeFrame_) n'est pas
-// dans l'état : à une frontière de trame, c'est l'image du VIDEL, qu'elle recopie. [F] En
-// pleine trame (débogueur), elle montre l'image en cours, en partie redessinée, jusqu'à la
-// fin de la trame ; l'émulation, elle, ne la lit jamais.
+// ont pu changer depuis le début de la trame. L'image affichée (nativeFrame_) : à une
+// frontière de trame, c'est l'image du VIDEL, qu'elle recopie à la reprise ; en pleine
+// trame (débogueur), c'est celle de la trame précédente, que le VIDEL redessine déjà : elle
+// voyage alors dans l'état (format v75), sans quoi la reprise montrerait l'image en cours
+// jusqu'à la fin de la trame.
+bool Shifter::videlFrameShown() {
+    Videl& v = bus_.videl();
+    if (!videlFrame_) return nativeFrame_.empty() && nativeWidth_ == 0 && nativeHeight_ == 0;
+    if (!v.hasPicture()) {
+        constexpr int w = 640, h = 480;      // cf. blankVidelFrame
+        return nativeWidth_ == w && nativeHeight_ == h && nativeActiveX_ == 0 && nativeActiveY_ == 0
+            && nativeActiveW_ == w && nativeActiveH_ == h && nativeFrame_.size() == size_t(w) * h
+            && std::all_of(nativeFrame_.begin(), nativeFrame_.end(),
+                           [](uint32_t c) { return c == 0xFF000000u; });
+    }
+    const Videl::Layout& L = v.frameLayout();
+    return nativeWidth_ == v.pictureWidth() && nativeHeight_ == v.pictureHeight()
+        && nativeActiveX_ == L.left && nativeActiveY_ == L.top && nativeActiveW_ == L.xsize
+        && nativeActiveH_ == L.ysize && nativeFrame_ == v.picture();
+}
+
 void Shifter::serializeVidelFrame(StateArchive& ar) {
     if (bus_.machine != MachineType::Falcon) return;
     ar(videlFrame_); ar(videlCadence_); ar(videlHz_);
     Geometry& g = ttGeometry_;
     ar(g.cyclesPerLine); ar(g.linesPerFrame); ar(g.displayLines);
     ar(g.lineStartCycle); ar(g.lineEndCycle); ar(g.dispStartLine);
+    bool own = ar.loading() ? false : !videlFrameShown();   // image affichée propre
+    ar(own);
+    if (own) {
+        ar(nativeWidth_); ar(nativeHeight_);
+        ar(nativeActiveX_); ar(nativeActiveY_); ar(nativeActiveW_); ar(nativeActiveH_);
+        ar.podVec(nativeFrame_);
+    }
     if (!ar.loading()) return;
     // Bornes des boucles de rendu (Machine::finalizeFrame_ jusqu'à displayLines) et des
     // divisions du compteur vidéo. Fréquence : un mode que Videl::timing déclare valide
@@ -798,8 +822,19 @@ void Shifter::serializeVidelFrame(StateArchive& ar) {
                               && g.lineEndCycle > g.lineStartCycle && g.lineEndCycle <= 8192
                               && videlHz_ > 0 && videlHz_ <= 20000),
              "VIDEL frame geometry out of range");
+    // Avant la première trame du VIDEL (état pris dès la sortie du reset), l'image affichée
+    // est encore vide : largeur et hauteur nulles, tampon vide. C'est un état légitime.
+    if (own)
+        ar.check(nativeWidth_ >= 0 && nativeHeight_ >= 0 && nativeWidth_ <= kFalconMaxWidth
+                     && nativeHeight_ <= kFalconMaxHeight
+                     && nativeFrame_.size() == size_t(nativeWidth_) * size_t(nativeHeight_)
+                     && nativeActiveX_ >= 0 && nativeActiveY_ >= 0 && nativeActiveW_ >= 0
+                     && nativeActiveH_ >= 0 && int64_t(nativeActiveX_) + nativeActiveW_ <= nativeWidth_
+                     && int64_t(nativeActiveY_) + nativeActiveH_ <= nativeHeight_,
+                 "VIDEL displayed picture out of range");
     if (!ar.ok()) return;
     ttFrame_ = false;
+    if (own) return;
     Videl& v = bus_.videl();
     const Videl::Layout& L = v.frameLayout();
     if (!videlFrame_) {

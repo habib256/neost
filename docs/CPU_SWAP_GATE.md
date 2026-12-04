@@ -112,6 +112,7 @@ Aucun changement du cœur vendorisé ; ajout limité à l’adaptateur `latchDb`
 | `didReachWatchpoint` | débogueur (gardes d'un octet et plages typées : lit `debugger.watchRanges.hit` et `debugger.watchRanges.hitAccess`, patch NeoST) |
 | `watchAddress` | débogueur : adresse normalisée comme le Bus la décode (`Bus::normalizeAddress`), patch NeoST |
 | `ciin` | TT seulement : E/S, cartouche et VME non cachables ([B] manuel TT § V p. 21-22), Falcon et ST au défaut |
+| `cback` | TT seulement : rafale de remplissage des caches depuis la TT-RAM seule ([B] schéma C301762-001 f. 1 et 11), Falcon et ST au défaut (patch NeoST du délégué) |
 
 Délégués amont ajoutés à l'épingle `57a7035f`, **non surchargés** (comportement par
 défaut = celui d'avant) : `acceptsTasWrite` (toujours
@@ -185,5 +186,6 @@ Détail et preuves → `extern/moira/NEOST_VENDOR.md`. Origine des adaptations �
 | 2026-12-03 | épingle `5011f37f` (PR #58, cycles RMC du MMU 68030) : aucun patch ajouté ni retiré |
 | 2026-12-03 | MC68030 : les lectures d'instruction de CAS, CAS2 et TAS ne sont pas des cycles RMC pour le MMU (régression de la PR #58 ; PR amont #59) |
 | 2026-12-03 | MC68030 : l'instruction reprise après un cycle de donnée complété par le gestionnaire s'exécute avant l'interruption en attente et avant la trace d'un RTE tracé (`Moira::execute`, sans champ nouveau ; PR amont #60) |
+| 2026-12-04 | MC68030 : délégué `cback` (CBACK) consulté avant une rafale de remplissage des caches, défaut vrai ; surchargé pour le TT (TT-RAM seule) |
 
 Le moyen le plus sûr : un `diff` de `extern/moira/Moira` contre le pin officiel, en mode 68000.

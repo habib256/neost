@@ -257,6 +257,31 @@ void testGeometry() {
         check("entrelacé lignes, champ impair", v.timing(kBusPal, 1).linesPerFrame, 313);
         check("entrelacé lignes affichées par champ", v.timing(kBusPal, 0).displayLines, 200);
     }
+    {   // « 1600 x 600 » (Archangel) : registres relevés sous NeoST, timings RGB compatibles
+        // ST, LWD = $190 (1 600 pixels en 4 plans), VMD = $A. La limite de présentation de
+        // 1 024 pixels en coupait la droite ; le dernier pixel de la ligne doit être rendu.
+        Videl v; v.setMonitor(Videl::Monitor::Rgb);
+        w8(v, 0x60, 0);
+        w16(v, 0x82, 0x03E); w16(v, 0x84, 0x032); w16(v, 0x86, 0x009); w16(v, 0x88, 0x23D);
+        w16(v, 0x8A, 0x02E); w16(v, 0x8C, 0x034); w16(v, 0xA2, 0x270); w16(v, 0xA4, 0x26C);
+        w16(v, 0xA6, 0x00F); w16(v, 0xA8, 0x00F); w16(v, 0xAA, 0x26A); w16(v, 0xAC, 0x26A);
+        w16(v, 0xC0, 0x081); w16(v, 0x10, 0x190); w16(v, 0xC2, 0x00A);
+        const auto L = v.layout();
+        check("1600x600 largeur", L.xsize, 1600);
+        check("1600x600 hauteur", L.ysize, 603);
+        std::vector<uint8_t> ram(0x1000, 0);
+        // Entrelacé : le champ rendu lit la ligne 0 ou la 1 (800 octets plus loin) et
+        // peint la rangée 0 ou 1 ; le pixel 1599 est posé sur les deux lignes.
+        ram[793] = 0x01; ram[800 + 793] = 0x01;        // groupe 99, plan 0, bit 0 → pixel 1599
+        w16(v, 0x42, 0x0F00);                          // couleur ST 1 : rouge
+        v.beginFrame(kBusPal);
+        v.renderLine(0, ram.data(), ram.size());
+        const auto& F = v.frameLayout();
+        const size_t w = size_t(v.pictureWidth());
+        const uint32_t p0 = v.picture()[size_t(F.top) * w + F.left + 1599];
+        const uint32_t p1 = v.picture()[size_t(F.top + 1) * w + F.left + 1599];
+        check("1600x600 pixel 1599 rendu", p0 == 0xFFFF0000u || p1 == 0xFFFF0000u, 1);
+    }
 }
 
 // Registres : masques, $FF8260, palettes.
@@ -389,6 +414,224 @@ void testRender() {
     }
 }
 
+// Balayage : palette rejouée au pixel pendant le DE, mode latché au début du DE, pas de ligne
+// selon le mode de chaque ligne. Vérité terrain : le faisceau est posé à la main au milieu du
+// DE ; la position du changement est celle du compteur vidéo au même instant.
+uint32_t falconArgb(int r, int g, int b) {
+    auto ex = [](int c) { return uint32_t(c | (c >> 6)); };
+    return 0xFF000000u | (ex(r) << 16) | (ex(g) << 8) | ex(b);
+}
+void setColor(Videl& v, unsigned i, int r, int g, int b) {
+    v.write8(0xFF9800 + 4 * i, uint8_t(r), 4); v.write8(0xFF9801 + 4 * i, uint8_t(g), 4);
+    v.write8(0xFF9803 + 4 * i, uint8_t(b), 4);
+}
+
+void testScan() {
+    std::vector<uint8_t> ram(0x10000, 0);
+    {   // Palette au milieu du DE : RGB 320 × 200 × 4 plans Falcon, RAM nulle (couleur 0).
+        Videl v; program(v, kPal[1], Videl::Monitor::Rgb);
+        int64_t beam = 0;
+        v.setBeamClock([&] { return beam; });
+        setColor(v, 0, 0xFC, 0, 0);
+        v.beginFrame(kBusPal);
+        const auto& t = v.frameTiming();
+        const auto& L = v.frameLayout();
+        auto at = [&](int y, int cyc) { return int64_t(t.dispStartLine + y) * t.cyclesPerLine + cyc; };
+        beam = at(0, t.lineEndCycle); v.renderLine(0, ram.data(), ram.size());
+        beam = at(1, t.lineEndCycle); v.renderLine(1, ram.data(), ram.size());
+        beam = at(2, (t.lineStartCycle + t.lineEndCycle) / 2);
+        const int cut = int(v.counter() - 2 * 160) * 2;       // pixel lu par le compteur (4 plans : 2 px/octet)
+        setColor(v, 0, 0, 0xFC, 0);
+        // Reprise d'état au milieu de la ligne : le journal voyage avec l'état.
+        std::vector<uint8_t> blob;
+        { auto sv = StateArchive::saver(blob); v.serialize(sv); }
+        Videl w; w.setMonitor(Videl::Monitor::Rgb);
+        { auto ld = StateArchive::loader(blob.data(), blob.size()); w.serialize(ld);
+          check("balayage : état rechargé en pleine ligne", ld.ok() && ld.consumed(), 1); }
+        beam = at(2, t.lineEndCycle);
+        v.renderLine(2, ram.data(), ram.size());
+        w.renderLine(2, ram.data(), ram.size());
+        const uint32_t* row = v.picture().data() + size_t(L.top + 2) * v.pictureWidth();
+        const uint32_t red = falconArgb(0xFC, 0, 0), green = falconArgb(0, 0xFC, 0);
+        check("palette : coupure au pixel du compteur", cut > 100 && cut < 220, 1);
+        int first = -1;
+        for (int x = 0; x < L.xsize; ++x)
+            if (row[L.left + x] == green) { first = x; break; }
+        // Le compteur avance par paquets de 4 octets (8 pixels en 4 plans).
+        check("palette : premier pixel vert, dans le paquet du compteur", first >= cut && first < cut + 8, 1);
+        check("palette : pixel avant la coupure rouge", row[L.left + cut - 1], red);
+        check("palette : dernier pixel vert", row[L.left + L.xsize - 1], green);
+        check("palette : ligne précédente intacte",
+              v.picture()[size_t(L.top + 1) * v.pictureWidth() + L.left + L.xsize - 1], red);
+        check("palette : reprise d'état, même ligne", w.picture() == v.picture(), 1);
+        // Bordures latérales peintes à la fin de la trame, au pixel daté : la gauche de la
+        // ligne 2 précède l'écriture, la droite la suit. Le journal voyage avec l'état.
+        v.finishFrame();
+        w.finishFrame();
+        check("palette : bordure gauche, avant l'écriture", row[0], red);
+        check("palette : bordure droite, après l'écriture", row[v.pictureWidth() - 1], green);
+        check("palette : bordure droite de la ligne 1, avant", row[-1], red);
+        check("palette : bordures, reprise d'état", w.picture() == v.picture(), 1);
+        // Écriture avant le DE de la ligne 3 : toute la ligne.
+        beam = at(3, t.lineStartCycle - 1);
+        setColor(v, 0, 0, 0, 0xFC);
+        beam = at(3, t.lineEndCycle); v.renderLine(3, ram.data(), ram.size());
+        check("palette : écriture avant le DE, toute la ligne",
+              v.picture()[size_t(L.top + 3) * v.pictureWidth() + L.left], falconArgb(0, 0, 0xFC));
+    }
+    {   // Mode entre deux lignes : VGA 640 × 480 4 plans ($001A), passage en 8 plans au milieu
+        // du DE de la ligne 1 : la ligne 1 reste en 4 plans, la 2 est en 8 plans, et son
+        // adresse suit le pas de la ligne 1 (320 octets) ; la 3, celui de la 2 (640).
+        Videl v; program(v, kVga[7], Videl::Monitor::Vga);
+        int64_t beam = 0;
+        v.setBeamClock([&] { return beam; });
+        for (unsigned i = 0; i < 256; ++i) setColor(v, i, int(i & 0xFC), int((i << 2) & 0xFC), 0);
+        ram[320] = 0x80;                               // ligne 1, 4 plans : pixel 0 = couleur 1
+        ram[640] = 0x80; ram[640 + 14] = 0x80;         // ligne 2, 8 plans : pixel 0 = $81
+        ram[1280 + 2] = 0x80;                          // ligne 3, 8 plans : pixel 0 = 2
+        v.beginFrame(kBusPal);
+        const auto& t = v.frameTiming();
+        const auto& L = v.frameLayout();
+        auto at = [&](int y, int cyc) { return int64_t(t.dispStartLine + y) * t.cyclesPerLine + cyc; };
+        beam = at(0, t.lineEndCycle); v.renderLine(0, ram.data(), ram.size());
+        beam = at(1, (t.lineStartCycle + t.lineEndCycle) / 2);
+        w16(v, 0x66, 0x0010);
+        w16(v, 0x10, 320);
+        check("mode : compteur de la ligne en cours, mode latché",
+              v.counter() > 320 && v.counter() < 640, 1);
+        beam = at(1, t.lineEndCycle); v.renderLine(1, ram.data(), ram.size());
+        check("mode : compteur après la ligne 1", v.counter(), 640);
+        beam = at(2, t.lineEndCycle); v.renderLine(2, ram.data(), ram.size());
+        w16(v, 0x0E, 16);                              // LOF pris à la fin de la ligne 3
+        beam = at(3, t.lineEndCycle); v.renderLine(3, ram.data(), ram.size());
+        auto px = [&](int y) { return v.picture()[size_t(L.top + y) * v.pictureWidth() + L.left]; };
+        check("mode : ligne 1 en 4 plans", px(1), falconArgb(0, 4, 0));
+        check("mode : ligne 2 en 8 plans", px(2), falconArgb(0x80, 4, 0));
+        check("mode : ligne 3 au pas du mode 8 plans", px(3), falconArgb(0, 8, 0));
+        // 16 mots de LOF ajoutés après la ligne 3.
+        ram[1280 + 640 + 32 + 2] = 0x80;
+        beam = at(4, t.lineEndCycle); v.renderLine(4, ram.data(), ram.size());
+        check("mode : LOF à la fin de la ligne", px(4), falconArgb(0, 8, 0));
+        std::fill(ram.begin(), ram.begin() + 0x1000, 0);
+    }
+}
+
+// Bordures haute et basse ligne par ligne : une écriture de la couleur 0 dans la bordure
+// haute coupe la bordure à son pixel ; la bordure basse prend les écritures suivantes.
+void testBorders() {
+    std::vector<uint8_t> ram(0x10000, 0);
+    const uint32_t red = falconArgb(0xFC, 0, 0), green = falconArgb(0, 0xFC, 0),
+                   blue = falconArgb(0, 0, 0xFC);
+    {   // RGB 320 × 200 × 4 plans Falcon ($0022) : 40 lignes de bordure haute.
+        Videl v; program(v, kPal[1], Videl::Monitor::Rgb);
+        int64_t beam = 0;
+        v.setBeamClock([&] { return beam; });
+        setColor(v, 0, 0xFC, 0, 0);
+        v.beginFrame(kBusPal);
+        const auto& t = v.frameTiming();
+        const auto& L = v.frameLayout();
+        const int W = v.pictureWidth();
+        auto at = [&](int line, int cyc) { return int64_t(line) * t.cyclesPerLine + cyc; };
+        // Au milieu de la 20e ligne avant le DE, à la position du pixel 160 de la zone.
+        const int cutLine = t.dispStartLine - 20;
+        beam = at(cutLine, (t.lineStartCycle + t.lineEndCycle) / 2);
+        setColor(v, 0, 0, 0xFC, 0);
+        for (int y = 0; y < t.displayLines; ++y) {
+            beam = at(t.dispStartLine + y, t.lineEndCycle);
+            v.renderLine(y, ram.data(), ram.size());
+        }
+        beam = at(t.dispStartLine + t.displayLines + 10, 0);    // bordure basse, rangée 10
+        setColor(v, 0, 0, 0, 0xFC);
+        v.finishFrame();
+        const auto px = [&](int r, int x) { return v.picture()[size_t(r) * W + x]; };
+        const int cutRow = L.top - 20;
+        check("bordure haute : avant l'écriture", px(cutRow - 1, W - 1), red);
+        check("bordure haute : rangée coupée, gauche", px(cutRow, 0), red);
+        check("bordure haute : rangée coupée, droite", px(cutRow, W - 1), green);
+        int cut = -1;
+        for (int x = 0; x < W; ++x) if (px(cutRow, x) == green) { cut = x; break; }
+        check("bordure haute : coupure au pixel du faisceau", cut, L.left + L.xsize / 2);
+        check("bordure haute : après l'écriture", px(cutRow + 1, 0), green);
+        check("zone active : couleur 0 du DE", px(L.top, L.left), green);
+        check("bordure gauche, zone active", px(L.top + 5, 0), green);
+        check("bordure basse : avant l'écriture", px(L.top + L.ysize + 9, W - 1), green);
+        check("bordure basse : rangée de l'écriture, fin", px(L.top + L.ysize + 10, W - 1), blue);
+        check("bordure basse : après l'écriture", px(L.top + L.ysize + 11, 0), blue);
+        // Trame suivante : la couleur de départ est la dernière écrite.
+        v.beginFrame(kBusPal);
+        v.finishFrame();
+        check("trame suivante : bordure haute", px(0, 0), blue);
+    }
+    {   // Banque Falcon (SPSHIFT bits 3-0) : pixels dans la banque 2, bordure à l'entrée 0.
+        Videl v; program(v, kPal[1], Videl::Monitor::Rgb);
+        setColor(v, 0, 0xFC, 0, 0);
+        setColor(v, 32, 0, 0xFC, 0);
+        setColor(v, 33, 0, 0, 0xFC);
+        w16(v, 0x66, 0x0002);
+        ram[0] = 0x80;                                          // pixel 0 = indice 1
+        v.beginFrame(kBusPal);
+        v.renderLine(0, ram.data(), ram.size());
+        v.finishFrame();
+        const auto& L = v.frameLayout();
+        const uint32_t* row = v.picture().data() + size_t(L.top) * v.pictureWidth();
+        check("banque 2 : indice 1 = entrée 33", row[L.left], blue);
+        check("banque 2 : indice 0 = entrée 32", row[L.left + 1], green);
+        check("banque 2 : bordure = entrée 0", row[0], red);
+        ram[0] = 0;
+    }
+    {   // Moniteur mono en true color : la broche 4 porte le bit 5 de chaque pixel.
+        Videl v; program(v, kMono, Videl::Monitor::Mono);
+        w16(v, 0x66, 0x0100);
+        ram[0] = 0x00; ram[1] = 0x20;                           // pixel 0 : bit 5
+        ram[2] = 0xFF; ram[3] = 0xDF;                           // pixel 1 : tout sauf le bit 5
+        v.beginFrame(kBusPal);
+        v.renderLine(0, ram.data(), ram.size());
+        check("mono true color : bit 5 = blanc", v.picture()[0], 0xFFFFFFFFu);
+        check("mono true color : sans bit 5 = noir", v.picture()[1], 0xFF000000u);
+        ram[0] = ram[1] = ram[2] = ram[3] = 0;
+    }
+    {   // Synchro externe : registres relus ; horloge externe sans genlock = image noire.
+        Videl v; program(v, kPal[1], Videl::Monitor::Rgb);
+        w16(v, 0x66, 0x0060);
+        check("SPSHIFT bits 5-6 relus", r16(v, 0x66), 0x0060);
+        check("SPSHIFT bits 5-6 : 4 plans Falcon", v.bpp(), 4);
+        setColor(v, 0, 0xFC, 0, 0);
+        w8(v, 0x0A, 0x03);
+        check("$FF820A bit 0 relu", v.read8(0xFF820A), 0x03);
+        v.beginFrame(kBusPal);
+        v.renderLine(0, ram.data(), ram.size());
+        v.finishFrame();
+        const auto& pic = v.picture();
+        check("horloge externe absente : image noire",
+              std::all_of(pic.begin(), pic.end(), [](uint32_t c) { return c == 0xFF000000u; }), 1);
+        w8(v, 0x0A, 0x02);
+        v.beginFrame(kBusPal);
+        v.finishFrame();
+        check("horloge interne : bordure revenue", v.picture()[0], red);
+    }
+    {   // True color sur VGA avec VMD bits 3-2 = 00 (« 124 Beers Later ») : pixels de deux
+        // horloges, ligne VGA de 31,5 kHz ; VMD bit 3 : une horloge, 640 pixels.
+        Videl v; program(v, kVga[4], Videl::Monitor::Vga);    // $0014, VMD $4
+        const double tos = v.timing(kBusPal, 0).lineHz;
+        w16(v, 0xC2, 0x0001);
+        check("VGA true color VMD $1 : 2 horloges par pixel", v.cyclesPerPixel(), 2);
+        checkRange("VGA true color VMD $1 : ligne (kHz)", v.timing(kBusPal, 0).lineHz / 1000, 31.3, 31.6);
+        check("VGA true color VMD $1 : même ligne que TOS", int(v.timing(kBusPal, 0).lineHz), int(tos));
+        w16(v, 0xC2, 0x0009);
+        w16(v, 0x82, 0x018E);                                  // HHT de « 124 Beers Later »
+        check("VGA true color VMD $9 : 1 horloge par pixel", v.cyclesPerPixel(), 1);
+        checkRange("VGA true color VMD $9, HHT $18E : ligne (kHz)", v.timing(kBusPal, 0).lineHz / 1000, 31.3, 31.6);
+    }
+    {   // VCO bit 8 à 0 (modes compatibles ST sur RGB, $0A2) : bordure gauche + 64 horloges.
+        Videl v; program(v, kPal[10], Videl::Monitor::Rgb);
+        const auto L = v.layout();
+        check("VCO bit 8 à 0 : bordures ST basse RGB", L.left * 1000 + L.right, 44 * 1000 + 56);
+        w16(v, 0xC0, 0x0181);
+        const auto L8 = v.layout();
+        check("VCO bit 8 à 1 : bordures", L8.left * 1000 + L8.right, 28 * 1000 + 72);
+    }
+}
+
 void testSerialize() {
     Videl a; program(a, kPal[1], Videl::Monitor::Rgb);
     std::vector<uint8_t> blob;
@@ -438,6 +681,8 @@ int testVidel() {
     testRegisters();
     testCounter();
     testRender();
+    testScan();
+    testBorders();
     testSerialize();
     return g_failures;
 }

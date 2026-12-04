@@ -7,6 +7,7 @@
 
 #include "core/Shifter.hpp"
 #include "core/Bus.hpp"
+#include "core/Videl.hpp"
 
 namespace neost {
 
@@ -49,13 +50,48 @@ void ttBitmapPalette(const Bus& bus, unsigned resolution, int planes, uint32_t* 
     }
 }
 
+BitmapLayout videlBitmapLayout(const Videl& videl) {
+    BitmapLayout l;
+    l.planes = bitmapPlanes(videl.bpp());
+    const int words = (videl.reg16(0x10) & 0x3FF) + (videl.reg16(0x0E) & 0x1FF);
+    l.strideBytes = 2 * words;
+    l.height = videl.layout().ysize;
+    return l;
+}
+
+void videlBitmapPalette(const Videl& videl, int planes, uint32_t* out) {
+    planes = bitmapPlanes(planes);
+    if (planes > 8) return;
+    const int colors = 1 << planes;
+    const uint16_t spshift = videl.reg16(0x66);
+    if (videl.monitor() == Videl::Monitor::Mono && planes == 1) {
+        const bool inv = (videl.reg16(0x40) & 0x777) == 0;
+        out[0] = inv ? 0xFF000000u : 0xFFFFFFFFu;
+        out[1] = inv ? 0xFFFFFFFFu : 0xFF000000u;
+        return;
+    }
+    if (videl.stCompatible() && planes <= 4) {
+        for (int i = 0; i < colors; ++i) out[i] = Shifter::stColorToArgb(videl.reg16(0x40 + 2u * unsigned(i)));
+        return;
+    }
+    // Palette Falcon : R, G, (vide), B sur six bits hauts, étendus comme Videl::falconArgb.
+    const unsigned first = (planes == 4 && !videl.stCompatible()) ? (spshift & 15u) * 16u : 0u;
+    auto ex = [](uint8_t c) -> uint32_t { return uint32_t(c | (c >> 6)); };
+    for (int i = 0; i < colors; ++i) {
+        const unsigned at = ((first + unsigned(i)) & 0xFFu) * 4u;
+        out[i] = 0xFF000000u | (ex(videl.falconPaletteByte(at)) << 16) |
+                 (ex(videl.falconPaletteByte(at + 1)) << 8) | ex(videl.falconPaletteByte(at + 3));
+    }
+}
+
 int bitmapPlanes(int planes) {
-    return (planes == 1 || planes == 2 || planes == 8) ? planes : 4;
+    return (planes == 1 || planes == 2 || planes == 8 || planes == 16) ? planes : 4;
 }
 
 int bitmapWidthPx(const BitmapLayout& l) {
-    const int groupBytes = 2 * bitmapPlanes(l.planes);
     if (l.strideBytes <= 0) return 0;
+    if (bitmapPlanes(l.planes) == 16) return l.strideBytes / 2;
+    const int groupBytes = 2 * bitmapPlanes(l.planes);
     return (l.strideBytes / groupBytes) * 16;
 }
 
@@ -65,6 +101,7 @@ std::size_t bitmapBytes(const BitmapLayout& l) {
 }
 
 void bitmapGrayPalette(int planes, uint32_t* out) {
+    if (bitmapPlanes(planes) > 8) return;                  // 16 bits : pas de palette
     const int colors = 1 << bitmapPlanes(planes);
     for (int i = 0; i < colors; ++i)
         out[i] = 0xFF000000u | uint32_t(i * 255 / (colors - 1)) * 0x010101u;
@@ -72,7 +109,7 @@ void bitmapGrayPalette(int planes, uint32_t* out) {
 
 void bitmapPalette(const uint16_t stPal[16], int planes, bool mono, bool gray,
                    uint32_t out[16]) {
-    planes = planes == 8 ? 4 : bitmapPlanes(planes);
+    planes = planes >= 8 ? 4 : bitmapPlanes(planes);
     if (gray) {
         bitmapGrayPalette(planes, out);
         for (int i = 1 << planes; i < 16; ++i) out[i] = 0xFFFFFFFFu;
@@ -91,8 +128,9 @@ void bitmapPalette(const uint16_t stPal[16], int planes, bool mono, bool gray,
     for (int i = 0; i < 16; ++i) out[i] = Shifter::stColorToArgb(stPal[i]);
 }
 
-uint8_t bitmapPixelIndex(const uint8_t* row, int planes, int x) {
+uint16_t bitmapPixelIndex(const uint8_t* row, int planes, int x) {
     planes = bitmapPlanes(planes);
+    if (planes == 16) return uint16_t((row[2 * x] << 8) | row[2 * x + 1]);
     const uint8_t* g = row + (x >> 4) * 2 * planes;
     const int bit = 15 - (x & 15);
     uint8_t idx = 0;
@@ -107,6 +145,23 @@ void decodeBitmap(const BitmapLayout& l, const uint8_t* src, const uint8_t* vali
                   const uint32_t* pal, uint32_t voidColor, uint32_t* out, bool sampleHold) {
     const int planes = bitmapPlanes(l.planes);
     const int w = bitmapWidthPx(l);
+    if (planes == 16) {
+        // [B] Falcon030 Toolkit v1.1, Video.1 : RRRRRGGGGGGBBBBB, grand-boutiste. Le mode
+        // overlay (bit X du vert) n'est pas distingué : la vue montre la mémoire.
+        for (int y = 0; y < l.height; ++y) {
+            const std::size_t rowOff = static_cast<std::size_t>(y) * static_cast<std::size_t>(l.strideBytes);
+            uint32_t* dst = out + static_cast<std::size_t>(y) * static_cast<std::size_t>(w);
+            for (int x = 0; x < w; ++x) {
+                const std::size_t o = rowOff + 2u * static_cast<std::size_t>(x);
+                if (valid && !(valid[o] && valid[o + 1])) { dst[x] = voidColor; continue; }
+                const unsigned p = (unsigned(src[o]) << 8) | src[o + 1];
+                const unsigned r = p >> 11, g = (p >> 5) & 63, b = p & 31;
+                dst[x] = 0xFF000000u | (((r << 3) | (r >> 2)) << 16) | (((g << 2) | (g >> 4)) << 8) |
+                         (b << 3) | (b >> 2);
+            }
+        }
+        return;
+    }
     const int groupBytes = 2 * planes;
     for (int y = 0; y < l.height; ++y) {
         const std::size_t rowOff = static_cast<std::size_t>(y) * static_cast<std::size_t>(l.strideBytes);
@@ -122,7 +177,7 @@ void decodeBitmap(const BitmapLayout& l, const uint8_t* src, const uint8_t* vali
             for (int px = 0; px < 16; ++px) {
                 const int x = g * 16 + px;
                 if (ok) {
-                    const uint8_t index = bitmapPixelIndex(row, planes, x);
+                    const uint8_t index = uint8_t(bitmapPixelIndex(row, planes, x));
                     if (index || !sampleHold) held = pal[index];
                 }
                 dst[x] = ok ? held : voidColor;

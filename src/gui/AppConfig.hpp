@@ -50,7 +50,23 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 std::array<std::string, 7> scsiIds; // scsi1= … scsi6= : cibles 1 à 6 ([0] inutilisé)
                 std::string acsi;     // image disque dur ACSI cible 0 (vide = off)
                 std::string ide, ide2; // Falcon : images IDE maître et esclave (vide = absente)
+                // Ordre des octets de chaque image IDE : auto (reconnu à la table AHDI), ata
+                // (ordre du disque) ou cpu (format du 68030) — --ide-order du headless.
+                std::string ideOrder = "auto", ide2Order = "auto";
+                // Lecteurs de CD-ROM (--ide-cd / --scsi-cd du headless). ide_cd= / ide2_cd= :
+                // l'unité IDE du Falcon est un lecteur ATAPI, à la place de son disque ;
+                // scsi_cd=ID:ISO : lecteur sur la cible SCSI ID (0-6) du TT ou du Falcon.
+                // Clés écrites seulement quand le lecteur est branché ; ISO vide = sans disque.
+                std::array<bool, 2> ideCd{};
+                std::array<std::string, 2> ideCdIso;
+                int scsiCdId = -1;     // -1 : pas de lecteur SCSI
+                std::string scsiCdIso;
                 bool modem = false;   // modem Hayes sur l'USART (pont AT → TCP)
+                // Port du modem (--modem-port du headless) : st (USART du MFP, défaut),
+                // serial1 (TT : USART du second MFP) ou modem2 (canal B du SCC : Mega STE, TT,
+                // Falcon). Appels entrants (--modem-listen) : « [ADDR:]PORT », vide = sans écoute.
+                std::string modemPort = "st";
+                std::string modemListen;
                 bool midiLoopback = false; // fiche de bouclage MIDI OUT→IN (diagnostics ; OFF = vrai ST)
                 // Anneau MIDI sur UDP (MIDI Maze en ligne) : "hôte:port[:écoute]" du pair
                 // aval, comme --midi-net du headless ; vide = anneau débranché.
@@ -125,6 +141,11 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 std::string fpuModel = "68882";
                 // Moniteur du Falcon (straps M1:M0) quand mono=0 : vga (défaut), rgb ou tv.
                 std::string falconMonitor = "vga";
+                // Sortie écoutée (page Sound) : Falcon headphone (défaut), monitor ou speaker ;
+                // TT line (défaut) ou speaker. Hors état de la machine, comme --falcon-output
+                // et --tt-output du headless (Machine::setFalconOutput, setTtSpeaker).
+                std::string falconOutput = "headphone";
+                std::string ttOutput = "line";
                 // Quartz maître (core/Pacing.hpp) : pal (défaut), 32042, 32216 ou auto.
                 std::string quartz = "pal";
                 int joyport = 1;
@@ -186,6 +207,11 @@ void trimConfigLine(std::string& line);
 
 // Applique UNE ligne « clé=valeur » à `c` (partagé par neost.cfg et les profils).
 void parseConfigLine(Config& c, std::string line);
+
+// modem_listen= : « [127.0.0.1:|0.0.0.0:]PORT » (PORT 0 = port libre choisi par l'hôte), la
+// grammaire de --modem-listen. false si la valeur est illisible ; `loopbackOnly` vaut faux
+// seulement pour 0.0.0.0, qu'il faut demander.
+bool parseModemListen(const std::string& spec, int& port, bool& loopbackOnly);
 
 // Coussin audio borné comme Audio::setLatencyMs : [20, 250] ms.
 constexpr int kAudioLatencyMinMs = 20, kAudioLatencyMaxMs = 250;

@@ -24,6 +24,16 @@
 struct App;
 class Machine;
 
+// Requête de la page Hard disks pour un lecteur de CD-ROM. Brancher ou débrancher le lecteur
+// redémarre la machine, comme un disque ; changer de disque se fait à chaud.
+struct CdRequest {
+    int drive = -2;        // -2 : rien ; -1 : débrancher ; ≥ 0 : brancher (ID SCSI, ou unité IDE)
+    std::string insert;    // ISO à mettre dans le lecteur ("" = rien)
+    bool eject = false;
+    bool force = false;    // éjecter malgré PREVENT ALLOW MEDIUM REMOVAL
+    bool pending() const { return drive != -2 || !insert.empty() || eject; }
+};
+
 using neost::appconfig::Config;
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -86,8 +96,19 @@ struct ConfigUi {
     std::array<bool, 7> reqEjectScsiIds{};
     std::array<std::string, 2> reqMountIde;      // Falcon : IDE maître (0) et esclave (1)
     std::array<bool, 2> reqEjectIde{};
+    std::array<std::string, 2> reqIdeOrder;      // Falcon : auto, ata ou cpu ("" = rien)
+    std::array<CdRequest, 2> reqIdeCd;           // Falcon : lecteur ATAPI de l'unité IDE
+    CdRequest reqScsiCd;                         // TT et Falcon : lecteur SCSI
     std::string reqFalconMonitor;        // Falcon : vga, rgb, tv ou mono ("" = rien)
+    // Sortie écoutée (page Sound) : falcon_output= et tt_output= ("" = rien).
+    std::string reqFalconOutput, reqTtOutput;
     int  reqModem = -1;                   // modem Hayes RS-232 (0/1)
+    std::string reqModemPort;             // st, serial1 ou modem2 ("" = rien)
+    // Appels entrants : champ « [ADDR:]PORT » semé une fois depuis cfg.modemListen ;
+    // requête d'application ; port réellement écouté (lecture, 0 = aucun).
+    char modemListenEdit[64] = "";
+    bool modemListenInit = false, reqModemListen = false;
+    int  modemListenPort = 0;
     int  reqEther = -1;                   // EtherNEC NE2000 (0/1)
     // Sorties MIDI (page Sound) : synthé GM, port CoreMIDI, MT-32 (0/1) ; modèle 0 auto/1 MT-32/2 CM-32L.
     int  reqMidiOutGm = -1, reqMidiOutPort = -1, reqMidiOutMt32 = -1, reqMt32Model = -1;

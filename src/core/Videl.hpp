@@ -38,7 +38,12 @@ public:
     enum class Monitor : uint8_t { Mono = 0, Rgb = 1, Vga = 2, Tv = 3 };
 
     // Limite de PRÉSENTATION de l'image (bordures comprises), annoncée aux frontends.
-    static constexpr int kMaxWidth = 1024;
+    // Largeur : 2048. [C] « 1600 x 600 » (Archangel, 1995) programme LWD = $190 (400 mots,
+    // 1 600 pixels en 4 plans), VMD = $A (une horloge par pixel, entrelacé) sur les timings
+    // RGB de TOS ; le texte de la démo dit l'avoir vue sur un SC1224. La limite de 1 024 en
+    // coupait les 576 derniers pixels. [F] Largeur la plus grande que le VIDEL sert
+    // vraiment : bornée par sa ligne (HHT), non relevée.
+    static constexpr int kMaxWidth = 2048;
     static constexpr int kMaxHeight = 1024;
     static constexpr int64_t kOsc25Hz = 25175000;   // [B] Service Guide, nomenclature « OSC 25.175MHZ »
 
@@ -66,6 +71,8 @@ public:
     int divider() const;                                // horloges de base par unité TGC
     int64_t baseHz(int64_t busHz) const;                // 25,175 MHz ou VID32MHZ
     uint16_t reg16(unsigned off) const;                 // registre mot à $FF82xx (off pair)
+    // Palette Falcon $FF9800-$FF9BFF (R G 0 B), lue sans effet de bord (débogueur).
+    uint8_t falconPaletteByte(unsigned i) const { return falconPal_[i & 1023u]; }
 
     // Image : zone active et bordures, en pixels de l'image présentée.
     struct Layout {
@@ -101,11 +108,13 @@ public:
     const Timing& frameTiming() const { return frame_.timing; }
     const Layout& frameLayout() const { return frame_.layout; }
     int field() const { return field_; }
-    // Rend la ligne affichée `y` (0 … displayLines − 1) avec la palette COURANTE.
+    // Rend la ligne affichée `y` (0 … displayLines − 1), à la fin de son DE : mode latché
+    // au début du DE, palette rejouée au pixel (écritures datées pendant le DE).
     void renderLine(int y, const uint8_t* ram, std::size_t ramSize);
     // Toute l'image d'un bloc, entrelacé compris (repli sans cadence VIDEL).
     void renderAll(const uint8_t* ram, std::size_t ramSize);
-    // Bordures haute et basse, à la fin de la trame.
+    // Bordures (haute, basse, gauche, droite), à la fin de la trame, chaque pixel avec la
+    // couleur de bordure de son instant.
     void finishFrame();
     bool hasPicture() const { return frame_.layout.valid && !picture_.empty(); }
     const std::vector<uint32_t>& picture() const { return picture_; }
@@ -119,6 +128,26 @@ public:
     void serialize(StateArchive& ar);
 
 private:
+    // Mode d'une ligne : ce que le VIDEL prend au début du DE de chaque ligne (cf. Videl.cpp,
+    // « Balayage »). Profondeur, palette ST ou Falcon, banque, largeur lue, défilement fin.
+    struct LineMode {
+        uint8_t stShift = 0;
+        bool stShifter = false;
+        uint16_t spshift = 0;
+        uint16_t lwd = 0;
+        uint8_t scroll = 0;
+        bool prefetch = false;
+    };
+    // Écriture de palette tombée dans le DE de la ligne en cours, rejouée au pixel `x`.
+    // `slot` < 16 : registre ST ; sinon octet `slot − 0x100` de la palette Falcon. Sans
+    // bourrage (4 × 16 bits) : sérialisé par podVec.
+    struct PalWrite {
+        int16_t x = 0;
+        uint16_t slot = 0;
+        uint16_t before = 0, after = 0;
+    };
+    static constexpr std::size_t kMaxPalWrites = 4096;   // borne par ligne (au-delà : perdues)
+
     struct Frame {
         Timing timing;
         Layout layout;
@@ -129,13 +158,31 @@ private:
         uint32_t fetch = 0;                             // octets lus pendant le DE
         int scroll = 0;                                 // décalage fin (0 … 15)
         bool prefetch = false;                          // groupe supplémentaire lu
+        bool noSignal = false;                          // horloge externe choisie, absente
     };
+    // Couleur de bordure datée dans la trame (cycle du faisceau depuis le début de la
+    // trame). Sans bourrage (2 × 32 bits) : sérialisé par podVec.
+    struct BorderChange {
+        int32_t t = 0;
+        uint32_t argb = 0;
+    };
+    static constexpr std::size_t kMaxBorderChanges = 65536;   // borne par trame
     uint8_t read8Const(unsigned off) const;             // registres sans effet de bord
     uint32_t lineAddress(int y) const;
-    void renderRow(int py, uint32_t addr, const uint8_t* ram, std::size_t ramSize);
-    uint32_t borderColor() const;
-    void stPaletteArgb(uint32_t* out) const;
-    uint32_t falconArgb(unsigned index) const;
+    LineMode currentMode() const;
+    static int bppOf(const LineMode& m);
+    uint32_t lineFetch(const LineMode& m) const;        // octets lus pendant le DE
+    uint32_t lineAdvance(const LineMode& m) const;      // octets d'une ligne affichée à la suivante
+    bool beamInDe(int& y, int& x) const;                // faisceau dans le DE de la ligne à rendre
+    void latchMode();                                   // avant une écriture de registre de mode
+    void logPalette(uint16_t slot, uint16_t before, uint16_t after);
+    void renderRow(int py, uint32_t addr, const LineMode& m, bool replay, const uint8_t* ram,
+                   std::size_t ramSize);
+    uint32_t borderColor(const LineMode& m, const uint16_t* stp, const uint8_t* fp) const;
+    void logBorder();                                   // après une écriture de palette ou de mode
+    void paintBorders();
+    void paintBorderSpan(uint32_t* row, int x0, int x1, int64_t t0) const;
+    static uint32_t falconArgb(const uint8_t* fp, unsigned index);
     void writeSt8260(uint8_t v);
 
     Monitor monitor_ = Monitor::Vga;
@@ -158,6 +205,20 @@ private:
     uint16_t vco_ = 0, vmd_ = 0;                        // $FF82C0, $FF82C2
     std::array<uint8_t, 1024> falconPal_{};             // $FF9800-$FF9BFF, R G 0 B
     int32_t counterAdjust_ = 0;                         // écritures $FF8205/07/09 de la trame
+
+    // Balayage en cours de trame : lignes déjà rendues et octets qu'elles ont parcourus,
+    // mode latché au début du DE de la ligne `latchLine_`, écritures de palette de son DE.
+    int linesDone_ = 0;
+    uint32_t lineOffset_ = 0;
+    bool latched_ = false;
+    int latchLine_ = -1;
+    LineMode latch_;
+    int palLine_ = -1;
+    std::vector<PalWrite> palLog_;
+    // Couleur de bordure au début de la trame, la dernière journalisée, et ses changements.
+    uint32_t borderStart_ = 0xFF000000u;
+    uint32_t borderNow_ = 0xFF000000u;
+    std::vector<BorderChange> borderLog_;
 
     // Trame verrouillée et image.
     Frame frame_;

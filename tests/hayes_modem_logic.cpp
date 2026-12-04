@@ -4,11 +4,13 @@
 //   cmake --build build --target neost-modem-test && ./build/neost-modem-test
 // Vérifie : chaîne AT multiple, ATDT asynchrone (le fil d'émulation ne bloque pas),
 // raccroché sur chute de DTR (&D2) et non (&D0), abandon d'une numérotation par un
-// caractère, raccroché au reset du PSG (lignes du port A au repos) et liste blanche
-// de domaines (numérotation hors liste refusée sans toucher au réseau).
+// caractère, raccroché au reset du PSG (lignes du port A au repos), liste blanche
+// de domaines (numérotation hors liste refusée sans toucher au réseau), appel entrant
+// (RING, RI, ATA, ATS0) et port SCC (DCD, DTR de WR5, file de 256 octets jamais débordée).
 #include "net/HayesModem.hpp"
 #include "core/YM2149.hpp"
 #include "io/Mfp.hpp"
+#include "io/Scc.hpp"
 
 #include <chrono>
 #include <cstdio>
@@ -301,8 +303,125 @@ int main() {
         neonet::sockClose(peer);
     }
 
+    // 8) Appel entrant : RING et RI à chaque sonnerie, ATA décroche, le flux passe.
+    {
+        struct Lines : ModemPort {
+            std::string& out; bool ri = false, dcd = true; int riRises = 0;
+            explicit Lines(std::string& o) : out(o) {}
+            void toSt(uint8_t b) override { out.push_back(char(b)); }
+            int  rxRoom() const override { return 4096; }
+            int  baud() const override { return 19200; }
+            void setDcd(bool on) override { dcd = on; }
+            void setRi(bool on) override { if (on && !ri) ++riRises; ri = on; }
+        };
+        std::string out;
+        auto owned = std::make_unique<Lines>(out);
+        Lines* lines = owned.get();
+        HayesModem modem{std::move(owned)};
+        std::string err;
+        expect(modem.listen(0, true, err) && modem.listenPort() > 0, "listen on a free local port");
+        std::string cerr;
+        const neonet::SocketHandle caller = neonet::tcpConnect("127.0.0.1", modem.listenPort(), 1000, cerr);
+        expect(neonet::socketValid(caller), "caller connects to the listening modem");
+        for (int i = 0; i < 20 && !modem.ringing(); ++i) {
+            modem.poll();
+            std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        }
+        expect(modem.ringing() && out == "RING\r\n" && lines->ri, "first ring: RING and RI asserted");
+        for (int i = 0; i < 100; ++i) modem.poll();
+        expect(!lines->ri, "RI released after the two-second ring");
+        for (int i = 0; i < 200; ++i) modem.poll();
+        expect(lines->riRises == 2 && out == "RING\r\nRING\r\n", "second ring six seconds later");
+        out.clear();
+        for (char c : std::string("ATA\r")) modem.onTx(uint8_t(c));
+        expect(out == "ATA\rCONNECT 19200\r\n" && modem.connected() && modem.dataMode() && !lines->ri,
+               "ATA answers with CONNECT at the port rate");
+        modem.poll();
+        expect(lines->dcd, "DCD asserted while the call is up");
+        out.clear();
+        const uint8_t hello[] = {'h', 'i'};
+        neonet::sockSend(caller, hello, 2);
+        const auto end = Clock::now() + std::chrono::milliseconds(1000);
+        while (out.size() < 2 && Clock::now() < end) {
+            modem.poll();
+            std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        }
+        expect(out == "hi", "caller data reaches the computer");
+        neonet::sockClose(caller);
+        const auto end2 = Clock::now() + std::chrono::milliseconds(1000);
+        while (modem.connected() && Clock::now() < end2) {
+            modem.poll();
+            std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        }
+        expect(!modem.connected() && out.find("NO CARRIER") != std::string::npos && !lines->dcd,
+               "caller hang-up: NO CARRIER, DCD dropped");
+    }
+
+    // 9) ATS0=2 : décroché automatique à la deuxième sonnerie ; S0? relit le registre.
+    {
+        Rig r;
+        r.type("ATE0S0=2\r");
+        r.out.clear();
+        r.type("ATS0?\r");
+        expect(r.out == "002\r\nOK\r\n", "S0? reads back the auto-answer count");
+        r.type("ATS0=256\r");
+        expect(r.out.find("ERROR") != std::string::npos, "S0 above 255 rejected");
+        std::string err, cerr;
+        expect(r.modem.listen(0, true, err), "listen for the auto-answer test");
+        const neonet::SocketHandle caller = neonet::tcpConnect("127.0.0.1", r.modem.listenPort(), 1000, cerr);
+        r.out.clear();
+        for (int i = 0; i < 20 && !r.modem.ringing(); ++i) {
+            r.modem.poll();
+            std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        }
+        for (int i = 0; i < 299; ++i) r.modem.poll();
+        expect(r.modem.ringing() && !r.modem.connected(), "still ringing before the second ring");
+        r.modem.poll();
+        expect(r.modem.connected() && r.out.find("RING\r\nRING\r\nCONNECT") == 0,
+               "ATS0=2 answers on the second ring");
+        neonet::sockClose(caller);
+    }
+
+    // 10) Port SCC (Modem 2) : DCD suit la porteuse dans RR0, DTR se lit dans WR5, et la
+    //     file de 256 octets du canal n'est jamais débordée par un flux entrant.
+    {
+        Scc scc;                                  // sans ordonnanceur : livraison immédiate
+        auto writeReg = [&](int reg, uint8_t v) { scc.write8(0xFF8C85, uint8_t(reg)); scc.write8(0xFF8C85, v); };
+        // [B] UM0109 p.56 : WR15 tient DCD en latch ; « Reset Ext/Status » (WR0 = $10) le
+        // rouvre pour relire la broche courante.
+        auto rr0 = [&] { scc.write8(0xFF8C85, 0x10); scc.write8(0xFF8C85, 0x10); return scc.read8(0xFF8C85); };
+        expect(rr0() & 0x08, "SCC B: DCD present with nothing plugged");
+        {
+            HayesModem modem{makeSccModemPort(scc, 1, {})};
+            modem.poll();
+            expect(!(rr0() & 0x08), "SCC B: no carrier, DCD dropped in RR0");
+            writeReg(5, 0x80);                    // DTR assertée
+            modem.poll();
+            writeReg(4, 0x44); writeReg(3, 0xC1); // x16, 1 stop, 8 bits, récepteur actif
+            for (char c : dialCmd(srv.port)) modem.onTx(uint8_t(c));
+            const auto end = Clock::now() + std::chrono::milliseconds(3000);
+            while (!modem.connected() && Clock::now() < end) {
+                modem.poll();
+                std::this_thread::sleep_for(std::chrono::milliseconds(5));
+            }
+            const neonet::SocketHandle peer = srv.accept(1000);
+            modem.poll();
+            expect(modem.connected() && (rr0() & 0x08), "SCC B: carrier raises DCD");
+            std::string blob(1000, 'x');
+            neonet::sockSend(peer, reinterpret_cast<const uint8_t*>(blob.data()), int(blob.size()));
+            std::this_thread::sleep_for(std::chrono::milliseconds(100));
+            modem.poll();
+            expect(scc.hostRxRoom(1) >= 0 && modem.connected(), "SCC B: queue bounded, call kept");
+            writeReg(5, 0x00);                    // DTR retombe : &D2 raccroche
+            modem.poll();
+            expect(!modem.connected() && !(rr0() & 0x08), "SCC B: DTR drop in WR5 hangs up");
+            neonet::sockClose(peer);
+        }
+        expect(rr0() & 0x08, "SCC B: unplugging the modem restores DCD");
+    }
+
     if (fails) return 1;
     std::fprintf(stderr, "[modem-test] AT chain, async dial, DTR &D2/&D0, dial abort, "
-                         "PSG reset, domain allowlist: OK\n");
+                         "PSG reset, domain allowlist, incoming call, ATS0, SCC port: OK\n");
     return 0;
 }

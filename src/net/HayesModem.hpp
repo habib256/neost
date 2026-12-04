@@ -20,6 +20,16 @@
 //  la première trame qui suit l'issue — date hôte, comme tout le trafic réel, hors
 //  du contrat de déterminisme.
 //
+//  Ports (depuis le 2026-12-04) : le modem parle à un ModemPort — l'USART d'un MFP
+//  (port RS-232 du ST, Serial 1 du TT) ou un canal du SCC (Modem 2 du Mega STE, du TT
+//  et du Falcon). Le port porte la file de réception (4 096 octets côté MFP, 256 côté
+//  SCC), le débit annoncé par CONNECT et les lignes DCD, RI et DTR quand elles sont
+//  câblées. Sur le SCC, DTR (WR5 D7) est relevée à chaque poll().
+//
+//  Appel entrant : listen() ouvre un port TCP d'écoute. Une connexion en attente fait
+//  sonner le modem (RING, RI assertée pendant la sonnerie) ; ATA décroche, ou S0=n
+//  décroche seul à la n-ième sonnerie.
+//
 //  Échappement « +++ » : avec temps de garde (depuis le 2026-11-12) — silence,
 //  trois '+', silence, comptés en trames (kGuardPolls appels de poll()). Un « +++ »
 //  au milieu d'un transfert binaire reste donc une donnée.
@@ -36,18 +46,45 @@
 #include "io/Mfp.hpp"
 #include "net/Socket.hpp"
 
+class Scc;
+
+// Port série sur lequel le modem est branché (cf. en-tête).
+class ModemPort {
+public:
+    virtual ~ModemPort() = default;
+    virtual void toSt(uint8_t b) = 0;            // octet reçu par l'ordinateur
+    virtual int  rxRoom() const = 0;             // place libre dans la file de réception
+    virtual int  baud() const = 0;               // débit programmé ; 0 = inconnu
+    virtual void setDcd(bool) {}                 // porteuse (&C1) ; sans effet si non câblée
+    virtual void setRi(bool) {}                  // sonnerie ; sans effet si non câblée
+    virtual int  dtr() const { return -1; }      // DTR relevée par le port, -1 = autre chemin
+};
+// USART d'un MFP ; `controlLines` = DCD (GPIP1) et RI (GPIP6) câblées (port RS-232 du ST).
+std::unique_ptr<ModemPort> makeMfpModemPort(Mfp& mfp, bool controlLines);
+// Canal `channel` du SCC ; `ring` reçoit RI (vide = non câblée).
+std::unique_ptr<ModemPort> makeSccModemPort(Scc& scc, int channel, std::function<void(bool)> ring);
+
 class HayesModem {
 public:
     // `toSt` remplace Mfp::receiveByte comme sortie vers l'ST (tests) ; vide = MFP.
     explicit HayesModem(Mfp& mfp, std::function<void(uint8_t)> toSt = {})
-        : mfp_(mfp), toSt_(std::move(toSt)) {}
+        : HayesModem(makeMfpModemPort(mfp, true), std::move(toSt)) {}
+    // Branché sans appel en cours : DCD retombe dès le branchement, pas au premier poll().
+    explicit HayesModem(std::unique_ptr<ModemPort> port, std::function<void(uint8_t)> toSt = {})
+        : port_(std::move(port)), toSt_(std::move(toSt)) { port_->setDcd(false); }
     ~HayesModem();
     HayesModem(const HayesModem&) = delete;
     HayesModem& operator=(const HayesModem&) = delete;
 
     void onTx(uint8_t b);       // octet écrit par l'ST dans l'UDR
     void onPortA(uint8_t a);    // lignes du port A du PSG (DTR = bit4, actif bas)
+    void onDtr(bool asserted);  // DTR vue par le modem (port A du PSG ou WR5 du SCC)
     void poll();                // une fois par trame : issue du dial + TCP entrant
+    // Appels entrants : écoute TCP sur `port` (0 = choisi par le système, relu par
+    // listenPort()), sur 127.0.0.1 seulement si `loopbackOnly`. false + `err` en cas d'échec.
+    bool listen(int port, bool loopbackOnly, std::string& err);
+    int  listenPort() const { return listenPort_; }
+    bool ringing() const { return neonet::socketValid(incoming_); }
     bool connected() const { return neonet::socketValid(fd_); }
     bool dialing() const { return dial_ != nullptr; }
     bool dataMode() const { return dataMode_; }
@@ -62,8 +99,18 @@ public:
     struct DialJob;             // numérotation en vol (partagée avec son fil hôte)
 
 private:
-    Mfp& mfp_;
+    std::unique_ptr<ModemPort> port_;
     std::function<void(uint8_t)> toSt_;
+    neonet::SocketHandle listen_ = neonet::kInvalidSocket;     // écoute des appels entrants
+    neonet::SocketHandle incoming_ = neonet::kInvalidSocket;   // appel qui sonne
+    int  listenPort_ = 0;
+    int  ringPolls_ = 0;        // trames écoulées depuis le début de la sonnerie
+    int  rings_ = 0;            // sonneries déjà émises pour cet appel
+    int  s0_ = 0;               // ATS0 : décroché automatique après n sonneries (0 = jamais)
+    // [E] Cadence de sonnerie nord-américaine (2 s de sonnerie, 4 s de silence), comptée en
+    // trames (poll) comme le temps de garde de « +++ ». Un appel qui sonne dix fois sans
+    // réponse est rejeté.
+    static constexpr int kRingOnPolls = 100, kRingCyclePolls = 300, kMaxRings = 10;
     neonet::SocketHandle fd_ = neonet::kInvalidSocket;
     std::shared_ptr<DialJob> dial_;
     std::string dialLabel_;     // « hôte:port » de la numérotation en vol (journal)
@@ -90,4 +137,7 @@ private:
     void cancelDial();
     void resetProfile();
     void flushPlus();
+    void answer();
+    void pollRing();
+    void dropIncoming();
 };

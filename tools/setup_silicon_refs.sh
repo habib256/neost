@@ -150,6 +150,17 @@ doc ATA2_X3T10_0948D_r4c.pdf dadf5ed0ea0d00e5b85c7c0cde06757d2c10be969d9fc530581
     "$WAYBACK/20061217005451id_/http://www.t13.org:80/Documents/UploadedDocuments/project/d0948r4c-ATA-2.pdf"
 doc ATA3_X3T13_2008D_r7b.pdf fc9d1c42b0b3ef916c790bafed05e96d9eba3b221c0e0d3e914e6f948ddd0237 \
     "$WAYBACK/20061217005507id_/http://www.t13.org:80/Documents/UploadedDocuments/project/d2008r7b-ATA-3.pdf"
+# Lecteur de CD-ROM (io/CdRom, ATAPI de l'IDE du Falcon, cible SCSI) : ATA/ATAPI-4 T13/1153D
+# rév. 18 (jeu PACKET, signature, protocole du paquet), SFF-8020i rév. 2.6 (ATAPI des lecteurs de
+# CD-ROM : INQUIRY, READ TOC, resets) et MMC X3T10/1048D rév. 10A (READ TOC/PMA/ATIP, page 2Ah,
+# annexe B). Les chapitres 7, 8, 9 et 14 de SCSI-2 rév. 10L se lisent en HTML :
+# https://www.staff.uni-mainz.de/tacke/scsi/SCSI2-14.html (et -07, -08, -09).
+doc ATA_ATAPI4_T13_1153D_r18.pdf 7511f308566f5a4b5aa350186390e2ac978490b5f88bb37a03c2a455b0b13e6b \
+    "$WAYBACK/2006id_/http://www.t13.org:80/Documents/UploadedDocuments/project/d1153r18-ATA-ATAPI-4.pdf"
+doc SFF-8020i_r2.6.pdf 2f3133574e7f9150510a8cd5a09a4ed440b7020a2f3fa95084a3149fc3d448e4 \
+    "$WAYBACK/2010id_/http://www.bswd.com/sff8020i.pdf"
+doc MMC_X3T10_1048D_r10a.pdf d93ab0a2c93c22f448c2e4a725598db5dd469be6a839511e9bb19210b45b6540 \
+    "$WAYBACK/2005id_/http://www.t10.org:80/ftp/t10/drafts/mmc/mmc-r10a.pdf"
 # Documents Atari (scans sans couche texte), fichiers « original » d'archive.org : leurs
 # dérivés (OCR, _text.pdf) sont régénérés par le site et changeraient d'empreinte.
 ARCH=https://archive.org/download

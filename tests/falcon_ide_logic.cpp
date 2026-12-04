@@ -92,7 +92,7 @@ int testFalconIde() {
         // Aucune unité : bus non piloté, [D] Hatari rend 00h.
         Rig r;
         r.ide.setResetLine(false);
-        r.run(5000);
+        r.run(460000);
         check("sans unité : Status", r.rd(Rig::CMD), 0x00);
         check("sans unité : INTRQ", r.ide.intrq(), 0);
     }
@@ -104,7 +104,11 @@ int testFalconIde() {
     check("reset tenu : registre = Status", r.rd(Rig::CNT), 0x80);
     r.ide.setResetLine(false);
     check("sortie de reset : encore BSY", r.rd(Rig::CMD) & 0x80, 0x80);
+    // [B] ATA-1 § 6.3.4 : seul, le maître attend 450 ms le DASP- d'un esclave.
     r.run(3000);
+    check("maître seul : encore BSY 3 ms après RESET-", r.rd(Rig::CMD) & 0x80, 0x80);
+    r.run(447000);
+    check("maître seul : prêt après 450 ms", r.rd(Rig::CMD) & 0x80, 0);
     check("après reset : DRDY|DSC", r.rd(Rig::CMD), 0x50);
     check("signature : Sector Count", r.rd(Rig::CNT), 0x01);
     check("signature : Sector Number", r.rd(Rig::SEC), 0x01);
@@ -332,8 +336,9 @@ int testFalconIde() {
     std::vector<uint8_t> bad = blob;
     {
         // Phase de l'unité 0 hors domaine : refusée. Octets : contrôle, DRV, RESET-,
-        // INTRQ, paire (1 + 4 + 2), puis 8 registres, irq, traduction (2), MULTIPLE, commande.
-        bad[11 + 8 + 1 + 2 + 1 + 1] = 9;
+        // INTRQ, paire (1 + 4 + 2), puis 8 registres, irq, traduction (2), MULTIPLE, réglages
+        // gardés (SET FEATURES 66h), commande.
+        bad[11 + 8 + 1 + 2 + 1 + 1 + 1] = 9;
         StateArchive ar = StateArchive::loader(bad.data(), bad.size());
         Rig z;
         z.ide.serialize(ar);
@@ -347,7 +352,7 @@ int testFalconIde() {
         Rig w;
         w.ide.mount(0, img.string());
         w.ide.setResetLine(false);                 // RESET- relâchée (PSG)
-        w.run(5000);
+        w.run(460000);
         w.wr(Rig::HEAD, 0xE0);
         w.wr(Rig::CMD, 0xE8);
         w.run(100);
@@ -396,12 +401,13 @@ int testFalconIde() {
             std::vector<uint8_t> data(64 * 512);
             for (std::size_t i = 0; i < data.size(); ++i) data[i] = uint8_t(i * 5 + 1);
             data[0x1C6] = 0x01; data[0x1C7] = 'G'; data[0x1C8] = 'E'; data[0x1C9] = 'M';
+            std::fill(data.begin() + 0x1D2, data.begin() + 0x200, uint8_t(0));   // trois entrées vides
             std::ofstream(cpu, std::ios::binary).write(reinterpret_cast<const char*>(data.data()), std::streamsize(data.size()));
         }
         Rig c;
         c.ide.mount(0, cpu.string());
         c.ide.setResetLine(false);
-        c.run(5000);
+        c.run(460000);
         check("format 68030 reconnu", c.ide.cpuOrder(0), 1);
         c.wr(Rig::HEAD, 0xE0); c.wr(Rig::CYL_HI, 0); c.wr(Rig::CYL_LO, 0); c.wr(Rig::SEC, 1); c.wr(Rig::CNT, 1);
         c.wr(Rig::CMD, 0x20);
@@ -421,6 +427,34 @@ int testFalconIde() {
         Rig n;
         n.ide.mount(0, img.string());
         check("ordre ATA : pas de retournement", n.ide.cpuOrder(0), 0);
+
+        // Partitions vues du 68030 (GEMDOS hôte) et ordre imposé (--ide-order).
+        // Image au format du 68030 : la table se lit telle quelle.
+        Rig p;
+        p.ide.mount(0, cpu.string());
+        check("partitions : image au format du 68030", p.ide.partitionCount(), 1);
+        // La même table dans l'ordre du disque (paires retournées) : comptée aussi.
+        const fs::path ata = dir / "ide-ata.raw";
+        {
+            std::ifstream in(cpu, std::ios::binary);
+            std::vector<uint8_t> data((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+            for (std::size_t i = 0; i + 1 < data.size(); i += 2) std::swap(data[i], data[i + 1]);
+            std::ofstream(ata, std::ios::binary).write(reinterpret_cast<const char*>(data.data()), std::streamsize(data.size()));
+        }
+        p.ide.mount(1, ata.string());
+        check("ordre ATA reconnu", p.ide.cpuOrder(1), 0);
+        check("partitions : maître au format du 68030 + esclave dans l'ordre du disque", p.ide.partitionCount(), 2);
+        // Ordre imposé à contresens : le retournement suit le choix, pas le contenu.
+        p.ide.setByteOrder(0, FalconIde::ByteOrder::Ata);
+        check("ordre imposé ATA sur une image au format du 68030", p.ide.cpuOrder(0), 0);
+        p.ide.setByteOrder(1, FalconIde::ByteOrder::Cpu);
+        check("ordre imposé 68030 sur une image ATA", p.ide.cpuOrder(1), 1);
+        p.ide.setByteOrder(0, FalconIde::ByteOrder::Auto);
+        check("retour à l'ordre reconnu", p.ide.cpuOrder(0), 1);
+        Rig q2;
+        q2.ide.setByteOrder(0, FalconIde::ByteOrder::Cpu);
+        q2.ide.mount(0, ata.string());
+        check("ordre imposé avant le montage", q2.ide.cpuOrder(0), 1);
     }
 
     // SRST : BSY, puis signature, sans interruption ; DIAGNOSTIC : code 01h et INTRQ.
@@ -431,6 +465,42 @@ int testFalconIde() {
     check("SRST : prêt", r.rd(Rig::CMD), 0x50);
     check("SRST : signature", r.rd(Rig::CNT) << 8 | r.rd(Rig::SEC), 0x0101);
     check("SRST : pas d'INTRQ", r.ide.intrq(), 0);
+    // [B] ATA-1 § 8.1 p. 36 (b) : le reset logiciel efface la traduction d'INITIALIZE (4 × 17
+    // posée plus haut) ; § 9.23 p. 52 : il désactive le mode MULTIPLE (4, posé plus haut).
+    r.wr(Rig::HEAD, 0xA0); r.wr(Rig::CMD, 0xEC);
+    r.run(100);
+    r.rd(Rig::CMD);
+    {
+        std::vector<uint16_t> w(256);
+        for (auto& v : w) v = r.rdw(Rig::DATA);
+        check("après SRST : traduction par défaut (mot 55)", w[55], 16);
+        check("après SRST : MULTIPLE désactivé (mot 59)", w[59], 0);
+    }
+    const auto readMultiple = [&] {
+        r.wr(Rig::HEAD, 0xE0); r.wr(Rig::CYL_HI, 0); r.wr(Rig::CYL_LO, 0); r.wr(Rig::SEC, 0);
+        r.wr(Rig::CNT, 1);
+        r.wr(Rig::CMD, 0xC4);
+        r.run(100);
+        const int st = r.rd(Rig::CMD);
+        if (!(st & 0x01) && (st & 0x08)) { for (int i = 0; i < 256; ++i) r.rdw(Rig::DATA); }
+        return st;
+    };
+    // Refus d'une lecture : DRQ avec ERR jusqu'à la lecture de Status (ATA-1 § 10.1.2).
+    check("après SRST : READ MULTIPLE refusé", readMultiple(), 0x59);
+    const auto command = [&](uint8_t feature, uint8_t count, uint8_t cmd) {
+        r.wr(Rig::ERR, feature); r.wr(Rig::CNT, count); r.wr(Rig::CMD, cmd);
+        r.run(100);
+        return r.rd(Rig::CMD);
+    };
+    const auto srst = [&] { r.wr(Rig::CTL, 0x04); r.wr(Rig::CTL, 0x00); r.run(3000); };
+    check("SET MULTIPLE 4", command(0, 4, 0xC6), 0x50);
+    check("SET FEATURES 66h", command(0x66, 0, 0xEF), 0x50);
+    srst();
+    check("SET FEATURES 66h : MULTIPLE gardé au SRST", readMultiple(), 0x58);
+    check("SET FEATURES CCh", command(0xCC, 0, 0xEF), 0x50);
+    srst();
+    check("SET FEATURES CCh : MULTIPLE de nouveau oublié au SRST", readMultiple(), 0x59);
+    r.wr(Rig::HEAD, 0xA0);
     r.wr(Rig::CMD, 0x90);
     r.run(100);
     check("DIAGNOSTIC : INTRQ du maître", r.ide.intrq(), 1);
@@ -459,7 +529,7 @@ int testFalconIde() {
     r.ide.setResetLine(true);
     check("RESET- : INTRQ relâchée", r.ide.intrq(), 0);
     r.ide.setResetLine(false);
-    r.run(3000);
+    r.run(460000);
     r.wr(Rig::HEAD, 0xE0); r.wr(Rig::SEC, 0); r.wr(Rig::CNT, 1);
     r.wr(Rig::CMD, 0xC4);
     r.run(100);

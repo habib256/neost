@@ -139,13 +139,14 @@ add_library(neost_core STATIC
     src/io/TtRtc.cpp
     src/io/MidiAcia.cpp
     src/io/Fpu.cpp
-    src/io/Dsp56001.cpp src/io/Dsp56001Ops.cpp src/io/Dsp56001Disasm.cpp  # DSP du Falcon (cœur hors machine, lot B1)
+    src/io/Dsp56001.cpp src/io/Dsp56001Ops.cpp src/io/Dsp56001Disasm.cpp src/io/Dsp56001Sci.cpp  # DSP du Falcon (cœur hors machine, lot B1)
     src/io/GemdosHd.cpp
     src/io/GemdosContent.cpp # contenu des fichiers ouverts par l'invité (garde des états)
     src/io/Acsi.cpp
     src/io/Ncr5380.cpp
     src/io/TtScsi.cpp
     src/io/FalconIde.cpp     # port IDE du Falcon030 (unités ATA, lot D)
+    src/io/CdRom.cpp         # lecteur de CD-ROM MMC (ATAPI de l'IDE, cible SCSI)
     src/io/Scc.cpp
     src/io/MediaScan.cpp src/io/CompDisks.cpp
     src/io/FloppyCatalog.cpp  # catalogue d'une disquette, programme à lancer
@@ -282,7 +283,7 @@ set_source_files_properties(
     src/io/FalconNvram.cpp src/io/TtRtc.cpp
     src/core/VideoCounter.cpp src/core/YM2149.cpp src/core/DmaSound.cpp src/core/Crossbar.cpp src/core/Videl.cpp
     src/core/Blitter.cpp
-    src/core/Machine.cpp src/core/EmuFiber.cpp src/core/Rewind.cpp src/core/Tracer.cpp src/core/Symbols.cpp src/io/Mfp.cpp src/io/Ikbd.cpp src/io/Fdc.cpp src/io/StxImage.cpp src/io/WrittenTrack.cpp src/io/IpfImage.cpp src/io/Rtc.cpp src/io/MidiAcia.cpp src/io/Fpu.cpp src/io/GemdosHd.cpp src/io/GemdosContent.cpp src/io/Acsi.cpp src/io/Ncr5380.cpp src/io/TtScsi.cpp src/io/FalconIde.cpp src/io/Scc.cpp src/io/MediaScan.cpp src/io/CompDisks.cpp src/io/FloppyCatalog.cpp src/audio/DriveSoundMix.cpp src/io/Ne2000.cpp src/io/UltraSatan.cpp src/io/Isp1160.cpp src/io/CartridgeKey.cpp src/io/PortDevices.cpp src/io/DongleTable.cpp src/core/Framing.cpp src/core/TosChoice.cpp src/core/BitmapView.cpp src/core/HeatMapView.cpp src/util/HostPath.cpp src/util/HostFile.cpp src/util/Crc32.cpp src/util/Png.cpp src/util/ArchiveDisks.cpp src/util/Log.cpp src/util/ConfigPath.cpp src/util/RomProbe.cpp src/gui/AppConfig.cpp
+    src/core/Machine.cpp src/core/EmuFiber.cpp src/core/Rewind.cpp src/core/Tracer.cpp src/core/Symbols.cpp src/io/Mfp.cpp src/io/Ikbd.cpp src/io/Fdc.cpp src/io/StxImage.cpp src/io/WrittenTrack.cpp src/io/IpfImage.cpp src/io/Rtc.cpp src/io/MidiAcia.cpp src/io/Fpu.cpp src/io/GemdosHd.cpp src/io/GemdosContent.cpp src/io/Acsi.cpp src/io/Ncr5380.cpp src/io/TtScsi.cpp src/io/FalconIde.cpp src/io/CdRom.cpp src/io/Scc.cpp src/io/MediaScan.cpp src/io/CompDisks.cpp src/io/FloppyCatalog.cpp src/audio/DriveSoundMix.cpp src/io/Ne2000.cpp src/io/UltraSatan.cpp src/io/Isp1160.cpp src/io/CartridgeKey.cpp src/io/PortDevices.cpp src/io/DongleTable.cpp src/core/Framing.cpp src/core/TosChoice.cpp src/core/BitmapView.cpp src/core/HeatMapView.cpp src/util/HostPath.cpp src/util/HostFile.cpp src/util/Crc32.cpp src/util/Png.cpp src/util/ArchiveDisks.cpp src/util/Log.cpp src/util/ConfigPath.cpp src/util/RomProbe.cpp src/gui/AppConfig.cpp
     PROPERTIES COMPILE_OPTIONS "${NEOST_STRICT_OPTS}")
 
 # =============================================================================
@@ -498,6 +499,7 @@ add_executable(neost-selftest tests/selftest_logic.cpp tests/libretro_frontier_l
     tests/falcon_nvram_logic.cpp
     tests/falcon_ide_logic.cpp
     tests/falcon_scsi_logic.cpp
+    tests/cdrom_logic.cpp
     tests/tt_fpu_model_logic.cpp
     tests/dsp56001_logic.cpp
     tests/crossbar_logic.cpp
@@ -793,6 +795,12 @@ if(EMSCRIPTEN)
         # entre les deux listes qui était le bug. Coût : +512 Ko sur 40 Mo de marge.
         roms/etos256us.img
         roms/etos256fr.img
+        # EmuTOS 512 Ko (GPL) : le TOS des profils TT030 et Falcon030, proposés sur
+        # toutes les plateformes depuis le 2026-12-04 (décision de l'auteur). Le Bus
+        # refuse sur ces profils toute image qui n'est pas une ROM 512 Ko liée en
+        # $E00000 : sans elles, ?machine=tt|falcon ne démarrerait sur rien. +1 Mo.
+        roms/etos512us.img
+        roms/etos512fr.img
         roms/drivesound
         disks/diskA.st)
     if(NOT NEOST_PACKAGE_NO_ATARI_TOS)

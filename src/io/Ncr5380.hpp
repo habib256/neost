@@ -1,6 +1,9 @@
 #pragma once
 
 #include "io/Acsi.hpp"
+#include "io/CdRom.hpp"
+
+#include <array>
 
 #include <cstdint>
 #include <string>
@@ -24,6 +27,7 @@ public:
     // l'initiateur (octet de sélection $8x du banc et des pilotes) : mount le refuse.
     // Même règle sur Falcon : EmuTOS et TOS 4 prennent l'ID 7 par défaut (NVRAM).
     static constexpr int kInitiatorId = 7;
+    // Un disque monté sur l'ID du lecteur de CD-ROM le remplace (le lecteur est débranché).
     bool mount(const std::string& path, int target = 0);
     bool unmount();                  // toutes les cibles
     bool unmount(int target);
@@ -38,6 +42,21 @@ public:
     Acsi& disks() { return disks_; }
     const Acsi& disks() const { return disks_; }
     std::size_t overlayBytes() const { return disks_.overlayBytes(); }
+
+    // --- Lecteur de CD-ROM SCSI (une cible de type 5, cf. io/CdRom.hpp) ---------------------
+    // Branche le lecteur sur l'ID `id` (0-6), à la place d'un disque, et le met sous tension
+    // (unit attention) ; `iso` vide : lecteur sans disque. Faux : ID invalide, ISO refusée.
+    bool mountCdRom(int id, const std::string& iso);
+    bool unmountCdRom();
+    // Change le disque (`iso` vide : éjection) ; faux si l'invité empêche le retrait et que
+    // `force` est faux, si l'ISO est refusée ou sans lecteur branché.
+    bool changeCdRom(const std::string& iso, bool force = false);
+    int cdRomId() const { return cdId_; }
+    CdRom& cdRom() { return cd_; }
+    const CdRom& cdRom() const { return cd_; }
+    // Mise sous tension de la machine : les cibles reprennent leur état d'usine. Seul le
+    // lecteur de CD-ROM en a un (unit attention, PREVENT levé) ; le disque n'en garde pas.
+    void powerOnTargets() { cd_.powerOn(); }
 
     // RESET de la puce : registres effacés, sans RST sur le bus ([B] Design Manual § 5,
     // broche RESET). Les cibles reprennent aussi au repos (choix historique du TT, [F] :
@@ -83,12 +102,15 @@ private:
     };
     enum class Direction : uint8_t { None, Send, Receive };
 
+    bool isCd() const { return cdId_ >= 0 && target_ == uint8_t(cdId_); }
+    bool targetPresent(int id) const { return id == cdId_ || !disks_.mountedPath(id).empty(); }
+    uint32_t dataLength() const { return isCd() ? cd_.dataLength() : uint32_t(disks_.dataLen()); }
     void select();
     void transferByte(uint8_t value);
     void checkPhaseInterrupt();
     void changePhase(Phase phase);
     bool phaseMatch() const;
-    uint8_t data() const;
+    uint8_t data();
 
     Acsi disks_;
     Phase phase_ = Phase::Free;
@@ -98,4 +120,9 @@ private:
     bool arbitration_ = false, selecting_ = false, acknowledged_ = false;
     bool irq_ = false, busyError_ = false, endOfDma_ = false;
     uint32_t offset_ = 0;
+    // Lecteur de CD-ROM : ID de branchement (configuration de l'hôte, hors état, vérifiée par
+    // l'identité de l'en-tête), lecteur et CDB reçu (sérialisés).
+    int8_t cdId_ = -1;
+    CdRom cd_{CdRom::Transport::Scsi};
+    std::array<uint8_t, 16> cdb_{};
 };

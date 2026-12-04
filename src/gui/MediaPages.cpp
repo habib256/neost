@@ -299,13 +299,13 @@ void drawHardDiskPage(ConfigUi& ui) {
     // et un parcours de dossier par trame coûte le budget PAL entier sur une grosse
     // ludothèque (cf. la note de drawFloppyPage).
     struct Cand { std::string path, label; };
-    static std::vector<Cand> gemCands, acsiCands;
+    static std::vector<Cand> gemCands, acsiCands, isoCands;
     static std::string cacheDir;
     static double      cacheTime = -1.0;
     const double now = ImGui::GetTime();
     bool refresh = (cacheDir != hdDir) || cacheTime < 0.0 || (now - cacheTime) > 2.0;
     if (refresh) {
-        gemCands.clear(); acsiCands.clear();
+        gemCands.clear(); acsiCands.clear(); isoCands.clear();
         cacheDir = hdDir; cacheTime = now;
         std::error_code ec;
         // Le gemdos/ du dépôt est un lecteur à part entière : le proposer en tête.
@@ -329,6 +329,9 @@ void drawHardDiskPage(ConfigUi& ui) {
                         acsiCands.push_back({ e.path().string(),
                                               e.path().filename().string() });
                     }
+                    // Images de CD-ROM, pour les lecteurs du TT et du Falcon.
+                    if (ext == ".iso")
+                        isoCands.push_back({ e.path().string(), e.path().filename().string() });
                 }
                 it.increment(ec);
             }
@@ -336,6 +339,7 @@ void drawHardDiskPage(ConfigUi& ui) {
         auto byLabel = [](const Cand& a, const Cand& b) { return a.label < b.label; };
         std::sort(gemCands.begin(),  gemCands.end(),  byLabel);
         std::sort(acsiCands.begin(), acsiCands.end(), byLabel);
+        std::sort(isoCands.begin(), isoCands.end(), byLabel);
     }
 
     // Le chemin monté vient de la config (« gemdos ») et le candidat du scan
@@ -406,20 +410,43 @@ void drawHardDiskPage(ConfigUi& ui) {
             mount = path;
         ImGui::PopID();
     };
+    // Lecteur de CD-ROM branché (io/CdRom.hpp) : image ISO 9660 en lecture seule, changée à
+    // chaud. Le système de l'Atari a besoin d'un pilote (MetaDOS et son BOS) pour la lire.
+    auto cdRow = [&](const char* id, const CdRom& cd, CdRequest& req, char (&path)[512]) {
+        ImGui::PushID(id);
+        ImGui::TextDisabled(ICON_FA_COMPACT_DISC " %s — CD-ROM drive (ISO 9660 image, read only)", id);
+        if (!cd.hasImage()) ImGui::TextDisabled("(no disc)");
+        else {
+            const bool locked = cd.removalPrevented();
+            if (IconButton(ICON_FA_EJECT, locked ? "Force eject (the Atari has locked the disc)"
+                                                 : "Eject the disc")) {
+                req.eject = true;
+                req.force = locked;
+            }
+            ImGui::SameLine();
+            ImGui::Text("disc: %s%s", fs::path(cd.path()).filename().string().c_str(),
+                        locked ? " (locked by the Atari)" : "");
+        }
+        for (const auto& c : isoCands) {
+            ImGui::PushID(c.path.c_str());
+            if (samePath(c.path, cd.path())) ImGui::TextDisabled("●");
+            else if (ImGui::SmallButton("Insert")) req.insert = c.path;
+            ImGui::SameLine();
+            ImGui::TextUnformatted(c.label.c_str());
+            ImGui::PopID();
+        }
+        if (pathEntryRow("##isoPath", "path to an ISO image…", path, sizeof path, false))
+            req.insert = path;
+        ImGui::PopID();
+    };
     // Le Falcon n'a pas de port ACSI (--acsi refusé par le headless) : IDE et SCSI.
     const bool falcon = machine.machineType() == MachineType::Falcon;
+    const bool tt = machine.machineType() == MachineType::Tt;
     int diskParts = falcon ? 0 : machine.fdc.acsiPartitionCount();
-    if (!falcon)
-        diskRow("ACSI", machine.fdc.acsiMountedPath(), diskParts, ui.reqMountAcsi, ui.reqEjectAcsi, g_hdBuf);
-    if (falcon) {
-        // Port IDE du Falcon : image brute, octets dans l'ordre du disque (io/FalconIde.hpp).
-        static char idePaths[2][512]{};
-        const int parts = machine.ide.partitionCount();
-        diskParts += parts;
-        diskRow("IDE master", machine.ide.mountedPath(0), parts, ui.reqMountIde[0], ui.reqEjectIde[0], idePaths[0], 0);
-        diskRow("IDE slave", machine.ide.mountedPath(1), parts, ui.reqMountIde[1], ui.reqEjectIde[1], idePaths[1], 1);
-    }
-    if (machine.machineType() == MachineType::Tt || falcon) {
+    // SCSI (TT, et le 5380 du Falcon derrière le DMA ST). Sur TT il passe AVANT l'ACSI : c'est
+    // le port de disque dur de la machine, et à la taille de fenêtre par défaut son champ de
+    // chemin tombait sous la barre de défilement horizontale de la page (TODO, 2026-12-04).
+    auto scsiBlock = [&]() {
         static char scsiPath[512]{};
         const auto& scsi = machine.bus.ttScsi;
         const int parts = scsi.partitionCount();
@@ -437,9 +464,77 @@ void drawHardDiskPage(ConfigUi& ui) {
             }
             ImGui::TreePop();
         }
+        // Lecteur de CD-ROM SCSI (scsi_cd=ID:ISO) : un seul, sur un ID sans disque. Le
+        // brancher, le déplacer ou le débrancher redémarre la machine.
+        static const char* const cdIds[] = { "None", "ID 0", "ID 1", "ID 2", "ID 3", "ID 4", "ID 5", "ID 6" };
+        int sel = scsi.cdRomId() + 1;
+        ImGui::SetNextItemWidth(120.0f);
+        if (ImGui::Combo("SCSI CD-ROM drive", &sel, cdIds, 8) && sel - 1 != scsi.cdRomId())
+            ui.reqScsiCd.drive = sel - 1;
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("Connects a CD-ROM drive on a free SCSI ID and restarts the machine.\n"
+                              "The Atari needs a driver: MetaDOS with CDARGEN.BOS (TT) or a\n"
+                              "SCSI BOS for the Falcon, set to the same ID.");
+        static char scsiIsoPath[512]{};
+        if (scsi.cdRomId() >= 0) {
+            char label[16];
+            std::snprintf(label, sizeof label, "SCSI %d", scsi.cdRomId());
+            cdRow(label, scsi.cdRom(), ui.reqScsiCd, scsiIsoPath);
+        }
+    };
+    const int acsiParts = diskParts;
+    if (tt) scsiBlock();
+    if (!falcon) {
+        if (tt) ImGui::Separator();
+        diskRow("ACSI", machine.fdc.acsiMountedPath(), acsiParts, ui.reqMountAcsi, ui.reqEjectAcsi, g_hdBuf);
     }
-
-    if (gemCands.empty() && acsiCands.empty())
+    if (falcon) {
+        // Port IDE du Falcon : image brute, octets dans l'ordre du disque (io/FalconIde.hpp).
+        static char idePaths[2][512]{};
+        const int parts = machine.ide.partitionCount();
+        diskParts += parts;
+        // Ordre des octets de l'image (ide_order=, --ide-order du headless) : reconnu à la
+        // table AHDI par défaut, ou imposé — un changement redémarre une unité montée.
+        auto orderRow = [&](int unit) {
+            if (!ui.cfg) return;
+            const std::string& cur = unit ? ui.cfg->ide2Order : ui.cfg->ideOrder;
+            static const char* const ids[] = { "auto", "ata", "cpu" };
+            static const char* const labels[] = { "Auto", "Disk (ATA)", "68030" };
+            int sel = cur == "ata" ? 1 : cur == "cpu" ? 2 : 0;
+            ImGui::PushID(unit);
+            // Liste déroulante étroite : trois boutons radio débordaient de la page ancrée.
+            ImGui::SetNextItemWidth(120.0f);
+            if (ImGui::Combo("Byte order", &sel, labels, 3) && cur != ids[sel])
+                ui.reqIdeOrder[size_t(unit)] = ids[sel];
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("Auto: an image whose AHDI table reads in 68030 order is swapped on access.\n"
+                                  "Disk (ATA): bytes as on the drive. 68030: words swapped on access.");
+            ImGui::PopID();
+        };
+        // Une unité est un disque ou un lecteur de CD-ROM ATAPI (ide_cd=, ide2_cd=) : la case
+        // remplace l'un par l'autre et redémarre la machine.
+        static char ideIsoPaths[2][512]{};
+        for (int unit = 0; unit < 2; ++unit) {
+            const char* name = unit ? "IDE slave" : "IDE master";
+            const bool isCd = machine.ide.isCdRom(unit);
+            if (isCd) {
+                cdRow(name, machine.ide.cdRom(unit), ui.reqIdeCd[size_t(unit)], ideIsoPaths[unit]);
+            } else {
+                diskRow(name, machine.ide.mountedPath(unit), parts, ui.reqMountIde[size_t(unit)],
+                        ui.reqEjectIde[size_t(unit)], idePaths[unit], unit);
+                orderRow(unit);
+            }
+            bool box = isCd;
+            ImGui::PushID(unit);
+            if (ImGui::Checkbox("ATAPI CD-ROM drive", &box)) ui.reqIdeCd[size_t(unit)].drive = box ? unit : -1;
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("This IDE unit becomes a CD-ROM drive instead of a hard disk.\n"
+                                  "Restarts the machine. The Atari needs an ATAPI CD-ROM driver.");
+            ImGui::PopID();
+        }
+    }
+    if (falcon) scsiBlock();
+    if (gemCands.empty() && acsiCands.empty() && isoCands.empty())
         ImGui::TextDisabled("(nothing in %s/ — drop a folder or an image there)", hdDir.c_str());
 
     // UltraSatan (extension NeoST) : l'interface SD de Jookie sur les IDs 0-1. Le
@@ -504,8 +599,41 @@ void drawNetworkPage(bool modemOn, bool etherOn,
     // Modem Hayes : le logiciel d'époque — terminaux, BBS, STinG/STiK en SLIP —
     // parle à « un modem sur le port série ».
     bool mdm = modemOn;
-    if (ImGui::Checkbox("Hayes modem on RS-232 (AT commands \xe2\x86\x92 TCP bridge)", &mdm))
+    if (ImGui::Checkbox("Hayes modem (AT commands \xe2\x86\x92 TCP bridge)", &mdm))
         reqModem = mdm ? 1 : 0;
+    if (ui.cfg && ui.machine) {
+        // Port du modem (modem_port=, --modem-port) : les ports série de la machine. Un port
+        // absent n'est pas proposé ; la clé le garde pour la machine qui l'a.
+        const MachineType t = ui.machine->machineType();
+        static const char* const ids[] = { "st", "serial1", "modem2" };
+        static const char* const labels[] = { "Modem 1 / RS-232 (MFP)", "Serial 1 (TT, second MFP)",
+                                              "Modem 2 (SCC channel B)" };
+        const bool has[] = { true, t == MachineType::Tt, machineHasScc(t) };
+        if (has[1] || has[2]) {
+            int sel = 0;
+            for (int i = 1; i < 3; ++i) if (has[i] && ui.cfg->modemPort == ids[i]) sel = i;
+            ImGui::SetNextItemWidth(230.0f);
+            if (ImGui::BeginCombo("Modem port", labels[sel])) {
+                for (int i = 0; i < 3; ++i)
+                    if (has[i] && ImGui::Selectable(labels[i], sel == i) && sel != i) ui.reqModemPort = ids[i];
+                ImGui::EndCombo();
+            }
+        }
+        // Appels entrants (modem_listen=, --modem-listen) : une connexion TCP fait sonner le
+        // modem ; ATA ou ATS0=n répond. Vide = pas d'écoute.
+        if (!ui.modemListenInit) {
+            std::snprintf(ui.modemListenEdit, sizeof ui.modemListenEdit, "%s", ui.cfg->modemListen.c_str());
+            ui.modemListenInit = true;
+        }
+        ImGui::SetNextItemWidth(110.0f);
+        ImGui::InputTextWithHint("##modemListen", "[0.0.0.0:]port", ui.modemListenEdit, sizeof ui.modemListenEdit);
+        ImGui::SameLine();
+        if (ImGui::Button("Answer calls")) ui.reqModemListen = true;
+        if (ui.modemListenPort > 0)
+            ImGui::TextDisabled("Answering on port %d (ATA or ATS0=n answers)", ui.modemListenPort);
+        else
+            ImGui::TextDisabled("Incoming calls: a TCP connection rings the modem. Empty = off.");
+    }
 
     // EtherNEC : NE2000 sur le port cartouche → pilotes STinG/MiNTnet historiques.
     // NetUSBee : la MÊME NE2000 + un hôte USB ISP1160 — les deux sont exclusifs

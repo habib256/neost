@@ -127,6 +127,16 @@ bool initGl() {
 }
 
 void uploadFrame(const uint32_t* px, int w, int h) {
+    // Le plus grand tampon est le 1280×960 du TT en monochrome. GLES2 ne garantit
+    // que 64 texels par côté ; les GPU de téléphone en donnent 4096 ou plus, mais un
+    // dépassement rendrait un écran noir muet : on le dit dans le logcat.
+    static GLint maxTex = 0;
+    if (maxTex == 0) glGetIntegerv(GL_MAX_TEXTURE_SIZE, &maxTex);
+    if (maxTex > 0 && (w > maxTex || h > maxTex)) {
+        static bool told = false;
+        if (!told) { NEOERR("frame %dx%d exceeds GL_MAX_TEXTURE_SIZE %d", w, h, int(maxTex)); told = true; }
+        return;
+    }
     glBindTexture(GL_TEXTURE_2D, g_tex);
     if (w != g_texW || h != g_texH) {       // (ré)allocation au changement de résolution ST
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, px);
@@ -134,6 +144,18 @@ void uploadFrame(const uint32_t* px, int w, int h) {
     } else {
         glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, w, h, GL_RGBA, GL_UNSIGNED_BYTE, px);
     }
+}
+
+// Taille d'AFFICHAGE d'un tampon, aspect pixel compris — même règle que le web
+// (main_web.cpp, displaySize) et que la borne (StScreenView.cpp, drawStKiosk) :
+// ≤ 480 px de large = pixels doublés en largeur, ≤ 300 lignes = doublés en hauteur.
+// 320×200, 640×200 et 640×400 couvrent donc la même surface ; le 320×480 du VIDEL
+// et du TT-low s'affiche en 4:3, comme le 640×480 et le 1280×960 du TT.
+// Avant le 2026-12-04 l'aspect était celui du tampon brut : la moyenne résolution
+// (640×200) sortait deux fois trop large, et un 320×480 l'aurait été deux fois trop peu.
+void displaySize(int w, int h, int& dw, int& dh) {
+    dw = w * ((w <= 480) ? 2 : 1);
+    dh = h * ((h <= 300) ? 2 : 1);
 }
 
 // Dessine l'écran ST CENTRÉ, ratio conservé (letterbox) : un téléphone est bien
@@ -144,7 +166,9 @@ void drawScreen() {
     glClear(GL_COLOR_BUFFER_BIT);
     if (g_texW <= 0 || g_texH <= 0 || fbw <= 0 || fbh <= 0) return;
 
-    const float srcAspect = float(g_texW) / float(g_texH);
+    int dispW = 0, dispH = 0;
+    displaySize(g_texW, g_texH, dispW, dispH);
+    const float srcAspect = float(dispW) / float(dispH);
     const float dstAspect = float(fbw) / float(fbh);
     int vpW = fbw, vpH = fbh;
     if (dstAspect > srcAspect) vpW = int(float(fbh) * srcAspect);   // barres verticales
@@ -360,9 +384,11 @@ std::string prepareData() {
     //     doit pouvoir les remplacer ;
     //   · ÉCRITE PAR L'UTILISATEUR — diskA.st : le FDC y recopie chaque secteur écrit
     //     (write-through), c'est donc SA disquette dès le premier lancement.
-    // Les ROM : la table de AndroidRoms.hpp, la même que la page ROM du menu.
+    // Les ROM : la table de AndroidRoms.hpp, la même que la page ROM du menu. Un
+    // fichier qui sert deux profils (EmuTOS 512 Ko : TT et Falcon) n'est pris qu'une fois.
     std::vector<const char*> kRomAssets;
-    for (const neost::AndroidRom& r : neost::kAndroidRoms) kRomAssets.push_back(r.file);
+    for (int i = 0; i < neost::kAndroidRomCount; ++i)
+        if (neost::androidRomFirstOfFile(i)) kRomAssets.push_back(neost::kAndroidRoms[i].file);
     static const char* kUserAssets[] = { "diskA.st" };
     std::vector<const char*> kAssets(kRomAssets);   // tous, pour la purge des reliques
     for (const char* a : kUserAssets) kAssets.push_back(a);
@@ -384,7 +410,8 @@ std::string prepareData() {
     // et non l'identité de build (src/BuildInfo.hpp) : neost_build_info n'est pas
     // lié à la bibliothèque Android (CMakeLists.txt, branche if(ANDROID)), et
     // l'empreinte change exactement quand les octets changent, ni plus ni moins.
-    // Coût : relire ~900 Ko d'assets à chaque lancement, quelques millisecondes.
+    // Coût : relire ~1,9 Mo d'assets à chaque lancement (six EmuTOS depuis le
+    // 2026-12-04), quelques millisecondes.
     const std::string stampPath = dir + "/.assets-stamp";
     std::vector<std::vector<uint8_t>> roms(kRomAssets.size());
     uint64_t h = 0xCBF29CE484222325ull;
@@ -761,24 +788,60 @@ void loadDongles(const std::string& dataDir, Machine& m) {
     if (!txt.empty()) NEOLOG("dongles: %s", txt.c_str());
 }
 
+// --- Réglages TT et Falcon : choix persistant (page ROM du menu) -------------
+// <données>/machine.cfg, format de AndroidRoms.hpp (parseAndroidHw) ; absent ou abîmé :
+// les défauts (4 Mio, VGA, sortie ligne ou casque), jamais d'erreur.
+neost::AndroidHw g_hw;
+
+void saveHw(const std::string& dataDir) {
+    const std::string s = neost::formatAndroidHw(g_hw);
+    const std::vector<uint8_t> buf(s.begin(), s.end());
+    if (!writeFileAtomic(dataDir + "/" + neost::kAndroidHwFile, buf)) NEOERR("machine settings not saved");
+}
+
+// Sortie écoutée : hors état, elle se pose à chaud (comme la page Sound du bureau).
+void applyOutput(Machine& m) {
+    if (m.machineType() == MachineType::Falcon)
+        m.setFalconOutput(Crossbar::Output(g_hw.falconOutput % 3));
+    else if (m.machineType() == MachineType::Tt)
+        m.setTtSpeaker(g_hw.ttOutput % 2 == 1);
+}
+
 // Charge la ROM `index` et démarre la machine À FROID sur le profil qu'elle exige.
 // Même recette que le changement de ROM du web (neost_load_tos) et du bureau :
 //  · charger D'ABORD — Bus::loadTos refuse un fichier absent ou de taille invalide
 //    AVANT de toucher à la ROM courante ; en cas d'échec la machine reste INTACTE ;
 //  · profil : la machine de la table, passée par adjustMachineForTos comme
 //    partout (un TOS <= 1.04 sur STE halterait le CPU) ;
+//  · RAM du profil (1 Mio sur la famille ST, réglage du menu sur TT et Falcon) :
+//    switchTos garde la taille courante, qu'un passage par le TT aurait laissée à
+//    4 Mio sur le ST suivant ;
+//  · quartz du profil : celui du headless par défaut (--quartz pal), que
+//    resolveQuartz remplace sur le TT par son oscillateur unique de 32,215905 MHz ;
 //  · pays du clavier physique relu dans la nouvelle ROM ;
-//  · reconfigure() efface la RAM mais ne repose pas le moniteur : on le repose ;
+//  · reconfigure() efface la RAM mais ne repose pas le moniteur : on le repose, avec
+//    le type de moniteur du Falcon et la sortie écoutée ;
 //  · hardReset : un reset à chaud garderait la RAM et le « memvalid » de l'ancien OS.
 bool switchRom(Machine& m, const std::string& dataDir, int index) {
     if (index < 0 || index >= neost::kAndroidRomCount) return false;
     const neost::AndroidRom& r = neost::kAndroidRoms[index];
     const std::string path = dataDir + "/" + r.file;
     if (!m.switchTos(path, r.machine)) { NEOERR("ROM not loadable: %s - previous ROM kept", path.c_str()); return false; }
+    const MachineType t = m.machineType();
+    const std::size_t ram = neost::androidRamBytes(t, g_hw);
+    if (m.bus.ram.size() != ram) m.reconfigure(ram, CpuCore::Moira, t);
+    neost::pacing::Quartz q = neost::pacing::Quartz::Pal;
+    Machine::resolveQuartz("pal", t, path, q);
+    m.setClocks(q, 0);
     neost::stkeys::setCountryFromTos(m.bus.rom);   // pays du TOS → clavier physique
-    m.mfp.setColorMonitor(true);
+    m.mfp.setColorMonitor(neost::androidColorMonitor(t, g_hw));
+    if (t == MachineType::Falcon && g_hw.falconMonitor % 4 < 3)
+        m.bus.falconMonitor = g_hw.falconMonitor == 1 ? Bus::FalconMonitor::Rgb
+                            : g_hw.falconMonitor == 2 ? Bus::FalconMonitor::Tv : Bus::FalconMonitor::Vga;
+    applyOutput(m);
     m.hardReset();
-    NEOLOG("ROM: %s (%s)", r.file, machineName(m.machineType()));
+    NEOLOG("ROM: %s (%s, %zu KB%s)", r.file, machineName(t), m.bus.ram.size() / 1024,
+           m.mfp.colorMonitor() ? "" : ", mono");
     return true;
 }
 
@@ -811,6 +874,7 @@ void resetSessionGlobals() {
     g_masterVol     = 1.0f;
     g_touch   = Touch{};
     g_menu    = neost::AndroidMenu{};
+    g_hw      = neost::AndroidHw{};      // relu de machine.cfg avant la ROM
     g_uiScale = 1.0f;
     cancelPendingInput();
 }
@@ -882,6 +946,9 @@ int main(int argc, char* argv[]) {
     // La ROM est celle du dernier choix (page ROM du menu, rom.cfg), sinon celle-là.
     static Machine machine(1024u * 1024u, CpuCore::Moira, MachineType::St);
     g_machine = &machine;
+    // Réglages du TT et du Falcon (machine.cfg) : lus AVANT la ROM, qui en dépend.
+    g_hw = neost::parseAndroidHw(readSmallFile(dataDir + "/" + neost::kAndroidHwFile));
+    g_menu.hw = g_hw;
     int romIdx = neost::parseAndroidRomChoice(
         readSmallFile(dataDir + "/" + neost::kAndroidRomChoiceFile));
     // switchRom fait déjà un hardReset ; celui d'après la pose des horloges
@@ -1069,6 +1136,30 @@ int main(int argc, char* argv[]) {
                 g_menu.status = "ROM not loadable";
             }
         }
+        // Réglages TT/Falcon : enregistrés, puis appliqués. La sortie écoutée change à
+        // chaud ; la RAM et le moniteur de la machine COURANTE la redémarrent à froid
+        // (ils sont lus par le TOS au démarrage, comme sur le fer). Un réglage de
+        // l'autre profil attend son prochain démarrage.
+        if (g_menu.reqHw) {
+            g_menu.reqHw = false;
+            const neost::AndroidHw old = g_hw;
+            g_hw = g_menu.hw;
+            saveHw(dataDir);
+            const MachineType t = machine.machineType();
+            const bool cold = (t == MachineType::Tt && (old.ttMem != g_hw.ttMem || old.ttMonitor != g_hw.ttMonitor))
+                || (t == MachineType::Falcon && (old.falconMem != g_hw.falconMem || old.falconMonitor != g_hw.falconMonitor));
+            if (cold) {
+                if (switchRom(machine, dataDir, g_menu.romCur)) {
+                    rewind.clear();
+                    cancelPendingInput();
+                    framePacer.resync(double(SDL_GetTicks64()));
+                } else {
+                    g_menu.status = "ROM not loadable";
+                }
+            } else {
+                applyOutput(machine);
+            }
+        }
         // Page DONGLES : brancher ne redémarre rien (le logiciel sonde quand il veut).
         if (g_menu.reqCartKey >= 0) {
             machine.setDongle(CartridgeKey::Model(std::min(g_menu.reqCartKey, neost::kCartKeyModelCount - 1)));
@@ -1152,6 +1243,7 @@ int main(int argc, char* argv[]) {
         else             ImGui::GetIO().ConfigFlags &= ~ImGuiConfigFlags_NavEnableGamepad;
         // Ce qui est branché (page DONGLES) : le menu ne voit pas la machine. Relu
         // à chaque rendu — un retour arrière restaure aussi les ports.
+        g_menu.hw = g_hw;
         g_menu.cartKey = int(machine.dongle.model());
         for (int p = 0; p < int(PortDevices::Port::Count); ++p)
             g_menu.portDev[p] = int(machine.ports.at(PortDevices::Port(p)));

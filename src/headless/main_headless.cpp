@@ -117,6 +117,12 @@ void usage() {
         "  --monitor TYPE    Falcon030 monitor: vga (default), rgb, tv or mono\n"
         "  --falcon-output O Falcon030 sound heard: headphone (stereo, default), monitor\n"
         "                    or speaker (mono internal speaker, muted by PSG port A bit 6)\n"
+        "  --falcon-ext-clock HZ  Falcon030: master clock on the DSP connector (EXCLK), in Hz\n"
+        "                    (e.g. 22579200 for 44.1 kHz; default: nothing plugged)\n"
+        "  --falcon-mic WAV  Falcon030: play a PCM WAV (8/16-bit, mono or stereo) into the\n"
+        "                    microphone jack, from power-on (default: nothing plugged, silence)\n"
+        "  --tt-output O     TT030 sound heard: line (RCA jacks, stereo, default) or\n"
+        "                    speaker (mono internal speaker, muted by PSG port A bit 6)\n"
         "  --fpu [MODEL]     populate the Mega STE MC68881 socket ($FFFA40, functional\n"
         "                    emulation — absent by default: Hatari-faithful \"not found\")\n"
         "                    or the Falcon030 coprocessor socket. MODEL 68881 or 68882\n"
@@ -212,13 +218,25 @@ void usage() {
         "  --ide IMG         Falcon IDE master: raw ATA image, bytes in drive order (a\n"
         "                    disk written by a Falcon is byte-swapped seen from a PC)\n"
         "  --ide2 IMG        Falcon IDE slave (same format)\n"
+        "  --ide-order ID=O  byte order of the IDE image ID (0 master, 1 slave): auto\n"
+        "                    (default: 68030 order recognised by its AHDI table), ata\n"
+        "                    (drive order) or cpu (68030 order, words swapped on access)\n"
+        "  --ide-cd ID=ISO   Falcon IDE unit ID (0 master, 1 slave) is an ATAPI CD-ROM\n"
+        "                    drive holding the ISO 9660 image (2048-byte blocks, read\n"
+        "                    only); ID= alone: drive without a disc\n"
+        "  --scsi-cd ID=ISO  TT or Falcon SCSI target ID (0-6) is a CD-ROM drive (same\n"
+        "                    image format); ID= alone: drive without a disc\n"
         "  --acsi IMG        ACSI hard disk image (target 0): TOS reads the partition\n"
         "                    table and mounts C:/D:… (alias --hd; port of hdc.c).\n"
         "                    Not on the Falcon030, which has no ACSI port (--ide, --scsi)\n"
-        "  --modem-port P    TT: port of the Hayes modem, st (MFP-ST USART, default)\n"
-        "                    or serial1 (USART of the second MFP, three wires)\n"
+        "  --modem-port P    port of the Hayes modem: st (MFP USART, default), serial1\n"
+        "                    (TT: USART of the second MFP, three wires) or modem2 (SCC\n"
+        "                    channel B: Mega STE, TT, Falcon; DCD, DTR, and RI on the TT)\n"
         "  --modem           Hayes modem on the MFP USART: AT commands bridge the\n"
         "                    serial port to real TCP (ATDT host:port -> CONNECT)\n"
+        "  --modem-listen [ADDR:]PORT  incoming calls: a TCP connection to PORT rings the\n"
+        "                    modem (RING, RI); ATA or ATS0=n answers. ADDR 127.0.0.1\n"
+        "                    (default) or 0.0.0.0; PORT 0 picks a free port\n"
         "  --ethernec        NE2000/EtherNEC on the cartridge port (loopback backend;\n"
         "                    for STinG/MiNTnet drivers — exclusive with --cart)\n"
         "  --netusbee        NetUSBee on the cartridge port: NE2000 (as EtherNEC) +\n"
@@ -297,7 +315,9 @@ void usage() {
         "                    Serial 2 connector (the LAN connector stays out)\n"
         "  --serial1-dump F  TT: bytes sent by the USART of the second MFP (Serial 1)\n"
         "  --from-cfg F      replay the GUI config (neost.cfg); later options override it\n"
-        "                    (Falcon030: falcon_monitor=, fpu=/fpu_model=, ide=, ide2=, scsi=)\n"
+        "                    (Falcon030: falcon_monitor=, fpu=/fpu_model=, ide=, ide2=, scsi=,\n"
+        "                    ide_order=, ide2_order=, falcon_output=; TT030: tt_output=;\n"
+        "                    modem: modem_port=, modem_listen=)\n"
         "  --dump-at N A L F raw dump of L bytes of RAM from $A (hex) after frame N → F\n"
         "  --probe NAME=A:L  sample L bytes (1/2/4) at hex address A, repeatable.\n"
         "                    Side-effect free (debugger read): I/O registers read $FF\n"
@@ -1650,6 +1670,11 @@ int main(int argc, char** argv) {
     std::array<std::string, 7> configuredScsiMore;
     std::string acsiImg;                         // --acsi IMG : image disque dur ACSI (cible 0)
     std::array<std::string, 2> ideImg;           // --ide / --ide2 IMG : unités IDE du Falcon
+    std::array<FalconIde::ByteOrder, 2> ideOrder{};   // --ide-order ID=auto|ata|cpu
+    std::array<std::string, 2> ideCd;            // --ide-cd ID=ISO : lecteur ATAPI du Falcon
+    std::array<bool, 2> ideCdSet{};
+    int scsiCdId = -1;                           // --scsi-cd ID=ISO : lecteur SCSI (TT, Falcon)
+    std::string scsiCdIso;
     bool        modemFlag      = false;          // --modem : modem Hayes sur l'USART
     bool        ethernecFlag   = false;          // --ethernec : NE2000 port cartouche
     bool        netusbeeFlag   = false;          // --netusbee : NE2000 + ISP1160 port cartouche
@@ -1679,6 +1704,8 @@ int main(int argc, char** argv) {
     std::string sccADumpPath;                    // --scc-a-dump F : canal A sur la prise Serial 2 (TT)
     std::string serial1DumpPath;                 // --serial1-dump F : USART du MFP2 (Serial 1, TT)
     bool        modemSerial1 = false;            // --modem-port serial1 : modem sur le MFP2
+    bool        modemScc     = false;            // --modem-port modem2 : canal B du SCC
+    std::string modemListen;                     // --modem-listen [ADDR:]PORT : appels entrants
     bool        outFail    = false;   // une SORTIE fichier a échoué → exit ≠ 0 (jamais silencieux)
     bool        regs       = false;
     bool        irq        = false;
@@ -1707,6 +1734,9 @@ int main(int argc, char** argv) {
     bool        machineMono = false;
     int         falconMonitorArg = -1;  // --monitor (Falcon) : 0 mono, 1 RGB, 2 VGA, 3 TV
     int         falconOutputArg = 0;   // --falcon-output : casque, moniteur, haut-parleur
+    std::string falconMicWav;          // --falcon-mic : enregistrement injecté au micro
+    long long   falconExtClock = 0;    // --falcon-ext-clock : horloge du connecteur DSP (Hz)
+    bool        ttSpeakerArg = false;  // --tt-output speaker : haut-parleur interne du TT
     int         cfgFalconMonitor = -1;  // falcon_monitor= de --from-cfg (Falcon seulement, cède à --monitor)
     bool        glueSelfTest = false; // auto-test déterministe de la machine Glue (bordures)
     bool        spec512SelfTest = false; // auto-test déterministe du re-rendu Spectrum 512
@@ -1860,9 +1890,9 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--serial1-dump")) serial1DumpPath = next(a);
         else if (!std::strcmp(a, "--modem-port")) {
             const char* v = next(a);
-            if (!std::strcmp(v, "st")) modemSerial1 = false;
-            else if (!std::strcmp(v, "serial1")) modemSerial1 = true;
-            else badArg(a, v, "st or serial1");
+            modemSerial1 = !std::strcmp(v, "serial1");
+            modemScc = !std::strcmp(v, "modem2");
+            if (!modemSerial1 && !modemScc && std::strcmp(v, "st")) badArg(a, v, "st, serial1 or modem2");
         }
         else if (!std::strcmp(a, "--trace"))      tracePath = next(a);
         else if (!std::strcmp(a, "--trace-from")) traceFrom = argFrame(a, next(a));
@@ -1919,7 +1949,30 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--acsi") || !std::strcmp(a, "--hd")) acsiImg = next(a);
         else if (!std::strcmp(a, "--ide"))  ideImg[0] = next(a);
         else if (!std::strcmp(a, "--ide2")) ideImg[1] = next(a);
+        else if (!std::strcmp(a, "--ide-order")) {
+            const std::string v = next(a);
+            const bool idOk = v.size() > 2 && (v[0] == '0' || v[0] == '1') && v[1] == '=';
+            const std::string o = idOk ? v.substr(2) : std::string();
+            if (!idOk || (o != "auto" && o != "ata" && o != "cpu")) badArg(a, v.c_str(), "0=|1= then auto, ata or cpu");
+            ideOrder[size_t(v[0] - '0')] = o == "ata" ? FalconIde::ByteOrder::Ata
+                                         : o == "cpu" ? FalconIde::ByteOrder::Cpu : FalconIde::ByteOrder::Auto;
+        }
+        else if (!std::strcmp(a, "--ide-cd")) {
+            const std::string v = next(a);
+            if (v.size() < 2 || (v[0] != '0' && v[0] != '1') || v[1] != '=')
+                badArg(a, v.c_str(), "0= or 1= then an ISO image (nothing: drive without a disc)");
+            ideCd[size_t(v[0] - '0')] = v.substr(2);
+            ideCdSet[size_t(v[0] - '0')] = true;
+        }
+        else if (!std::strcmp(a, "--scsi-cd")) {
+            const std::string v = next(a);
+            if (v.size() < 2 || v[0] < '0' || v[0] >= char('0' + TtScsi::kInitiatorId) || v[1] != '=')
+                badArg(a, v.c_str(), "0= to 6= then an ISO image (nothing: drive without a disc; 7 is the computer)");
+            scsiCdId = v[0] - '0';
+            scsiCdIso = v.substr(2);
+        }
         else if (!std::strcmp(a, "--modem"))           modemFlag = true;
+        else if (!std::strcmp(a, "--modem-listen"))    modemListen = next(a);
         else if (!std::strcmp(a, "--ethernec"))        ethernecFlag = true;
         else if (!std::strcmp(a, "--netusbee"))        netusbeeFlag = true;
         else if ((!std::strcmp(a, "--usb1") || !std::strcmp(a, "--usb2")) && i + 1 < argc) {
@@ -2036,6 +2089,20 @@ int main(int argc, char** argv) {
             else if (!std::strcmp(v, "monitor")) falconOutputArg = 1;
             else if (!std::strcmp(v, "speaker")) falconOutputArg = 2;
             else badArg(a, v, "headphone, monitor or speaker");
+        }
+        else if (!std::strcmp(a, "--falcon-mic")) falconMicWav = next(a);
+        else if (!std::strcmp(a, "--falcon-ext-clock")) {
+            const char* v = next(a);
+            char* end = nullptr;
+            falconExtClock = std::strtoll(v, &end, 10);
+            if (!end || *end || falconExtClock <= 0 || falconExtClock > 100000000)
+                badArg(a, v, "a frequency in Hz, 1 to 100000000");
+        }
+        else if (!std::strcmp(a, "--tt-output")) {
+            const char* v = next(a);
+            if (!std::strcmp(v, "line")) ttSpeakerArg = false;
+            else if (!std::strcmp(v, "speaker")) ttSpeakerArg = true;
+            else badArg(a, v, "line or speaker");
         }
         else if (!std::strcmp(a, "--glue-selftest")) glueSelfTest = true;
         else if (!std::strcmp(a, "--spec512-selftest")) spec512SelfTest = true;
@@ -2291,6 +2358,18 @@ int main(int argc, char** argv) {
             for (int id = 1; id < TtScsi::kInitiatorId; ++id)
                 if (!fc.scsiIds[id].empty()) { configuredScsiMore[id] = resolve(fc.scsiIds[id]); scsiMore[id].clear(); }
             modemFlag    = fc.modem;
+            // Port et écoute du modem (page Network du GUI, App::modemApply). Le GUI branche
+            // l'USART du MFP quand la machine n'a pas le port choisi ; ici aussi, avec un
+            // avertissement, au lieu du refus de --modem-port (code 2).
+            if (fc.modem) {
+                const MachineType cm = fc.machine.empty() ? machType : parseMachine(fc.machine.c_str());
+                modemSerial1 = fc.modemPort == "serial1" && cm == MachineType::Tt;
+                modemScc = fc.modemPort == "modem2" && machineHasScc(cm);
+                if (fc.modemPort != "st" && !modemSerial1 && !modemScc)
+                    std::fprintf(stderr, "[headless] %s: modem_port=%s not on this machine, MFP USART used\n",
+                                 p, fc.modemPort.c_str());
+                modemListen = fc.modemListen;
+            }
             ethernecFlag = fc.ethernec;
             netusbeeFlag = fc.netusbee;
             usbSpecs[0] = fc.usb1; usbSpecs[1] = fc.usb2;
@@ -2320,8 +2399,35 @@ int main(int argc, char** argv) {
             // les mêmes clés que le GUI (App::hardwareOptionsApply, falconIdeApply).
             if (fc.fpuModel == "68881") fpuModel = "68881";
             cfgFalconMonitor = fc.falconMonitor == "rgb" ? 1 : fc.falconMonitor == "tv" ? 3 : 2;
+            // Sortie écoutée (page Sound du GUI, App::soundOutputApply) : --falcon-output et
+            // --tt-output placés après --from-cfg la remplacent.
+            falconOutputArg = fc.falconOutput == "monitor" ? 1 : fc.falconOutput == "speaker" ? 2 : 0;
+            ttSpeakerArg = fc.ttOutput == "speaker";
             if (!fc.ide.empty())  ideImg[0] = resolve(fc.ide);
             if (!fc.ide2.empty()) ideImg[1] = resolve(fc.ide2);
+            // ide_order= / ide2_order= (page Hard disks du GUI) : --ide-order placé après les remplace.
+            for (int unit = 0; unit < 2; ++unit) {
+                const std::string& o = unit ? fc.ide2Order : fc.ideOrder;
+                ideOrder[size_t(unit)] = o == "ata" ? FalconIde::ByteOrder::Ata
+                                       : o == "cpu" ? FalconIde::ByteOrder::Cpu : FalconIde::ByteOrder::Auto;
+            }
+            // Lecteurs de CD-ROM (page Hard disks) : ide_cd= / ide2_cd= → --ide-cd, scsi_cd= →
+            // --scsi-cd. Le GUI n'écrit pas un disque et un lecteur sur la même unité ; un cfg
+            // édité à la main qui le fait garde le lecteur, comme le GUI au démarrage.
+            for (int unit = 0; unit < 2; ++unit) {
+                if (!fc.ideCd[size_t(unit)]) continue;
+                ideCd[size_t(unit)] = resolve(fc.ideCdIso[size_t(unit)]);
+                ideCdSet[size_t(unit)] = true;
+                if (!ideImg[size_t(unit)].empty()) {
+                    std::fprintf(stderr, "[headless] %s: IDE %s holds a CD-ROM drive, disk %s ignored\n",
+                                 p, unit ? "slave" : "master", ideImg[size_t(unit)].c_str());
+                    ideImg[size_t(unit)].clear();
+                }
+            }
+            if (fc.scsiCdId >= 0) {
+                scsiCdId = fc.scsiCdId;
+                scsiCdIso = resolve(fc.scsiCdIso);
+            }
             // Fiche MIDI OUT→IN du GUI (menu Machine) : branchée dès le boot, comme
             // App::applyConfig. Oubliée jusqu'au 2026-11-12 — un rejeu de séquenceur
             // configuré en boucle MIDI tournait câble débranché.
@@ -2674,6 +2780,65 @@ int main(int argc, char** argv) {
     if (falconMonitorArg < 0 && machType == MachineType::Falcon && !machineMono) falconMonitorArg = cfgFalconMonitor;
     if (falconMonitorArg > 0) machine.bus.falconMonitor = Bus::FalconMonitor(falconMonitorArg);
     machine.setFalconOutput(Crossbar::Output(falconOutputArg));
+    machine.setTtSpeaker(ttSpeakerArg);
+    if (falconExtClock) {
+        // [B] Toolkit Hardware.21 et Hardware.26 : EXCLK, « External master clock », broche 26
+        // du connecteur DSP ; 22,5792 MHz donne les 44,1 kHz du CD.
+        if (machType != MachineType::Falcon) {
+            std::fprintf(stderr, "[headless] --falcon-ext-clock needs --machine falcon\n");
+            return 2;
+        }
+        machine.xbar.setExternalClockHz(falconExtClock);
+        std::fprintf(stderr, "[headless] Falcon030 external clock: %lld Hz\n", falconExtClock);
+    }
+    if (!falconMicWav.empty()) {
+        // Prise micro du Falcon : un enregistrement lu à la date d'émulation (aucune capture
+        // de l'hôte). [B] RIFF WAVE (Microsoft, Multimedia Programming Interface and Data
+        // Specifications 1.0) : bloc « fmt » PCM, bloc « data » ; 8 bits non signé, 16 bits
+        // signé petit-boutiste. Mono : la même voie à gauche et à droite.
+        if (machType != MachineType::Falcon) {
+            std::fprintf(stderr, "[headless] --falcon-mic needs --machine falcon\n");
+            return 2;
+        }
+        std::ifstream f(falconMicWav, std::ios::binary);
+        const std::vector<uint8_t> d((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
+        auto le16 = [&](size_t p) { return uint32_t(d[p] | d[p + 1] << 8); };
+        auto le32 = [&](size_t p) { return le16(p) | le16(p + 2) << 16; };
+        uint32_t fmt = 0, ch = 0, rate = 0, bits = 0;
+        size_t data = 0, len = 0;
+        if (d.size() >= 12 && !std::memcmp(d.data(), "RIFF", 4) && !std::memcmp(d.data() + 8, "WAVE", 4)) {
+            for (size_t p = 12; p + 8 <= d.size();) {
+                const uint32_t n = le32(p + 4);
+                if (p + 8 + n > d.size()) break;
+                if (!std::memcmp(d.data() + p, "fmt ", 4) && n >= 16) {
+                    fmt = le16(p + 8); ch = le16(p + 10); rate = le32(p + 12); bits = le16(p + 22);
+                } else if (!std::memcmp(d.data() + p, "data", 4)) { data = p + 8; len = n; }
+                p += 8 + n + (n & 1);
+            }
+        }
+        if (fmt != 1 || !data || ch < 1 || ch > 2 || (bits != 8 && bits != 16) || !rate) {
+            std::fprintf(stderr, "[headless] --falcon-mic: %s is not a PCM WAV (8/16-bit, mono/stereo)\n",
+                         falconMicWav.c_str());
+            return 2;
+        }
+        const size_t frame = ch * bits / 8, frames = len / frame;
+        std::vector<int16_t> lr(2 * frames);
+        for (size_t i = 0; i < frames; ++i)
+            for (uint32_t c = 0; c < 2; ++c) {
+                const size_t at = data + i * frame + (ch == 2 ? c : 0) * (bits / 8);
+                lr[2 * i + c] = bits == 8 ? int16_t((int(d[at]) - 128) << 8) : int16_t(le16(at));
+            }
+        machine.setFalconMic(std::move(lr), rate);
+        std::fprintf(stderr, "[headless] Falcon030 microphone: %s (%zu frames at %u Hz)\n",
+                     falconMicWav.c_str(), frames, rate);
+    }
+    // Une sortie autre que celle par défaut se dit : le rejeu d'un neost.cfg (--from-cfg) se
+    // vérifie ainsi (tools/check_headless_options.py).
+    if (machType == MachineType::Falcon && falconOutputArg)
+        std::fprintf(stderr, "[headless] Falcon030 sound heard: %s\n",
+                     falconOutputArg == 1 ? "monitor" : "internal speaker");
+    if (machType == MachineType::Tt && ttSpeakerArg)
+        std::fprintf(stderr, "[headless] TT030 sound heard: internal speaker\n");
     // Auto-test de la machine Glue (bordures) : pas besoin de ROM/boot, on teste
     // directement la logique du Shifter contre les valeurs documentées d'Hatari.
     if (glueSelfTest) return machine.shifter.glueSelfTest() ? 0 : 1;
@@ -2840,6 +3005,23 @@ int main(int argc, char** argv) {
             scsiMounted = true;
         }
     }
+    // Lecteur de CD-ROM SCSI (--scsi-cd) : une cible de plus, jamais sur l'ID d'un disque.
+    if (scsiCdId >= 0) {
+        if (machine.bus.machine != MachineType::Tt && !machineHasDmaScsi(machine.bus.machine)) {
+            std::fprintf(stderr, "[headless] --scsi-cd requires --machine tt or falcon\n");
+            outFail = true;
+        } else if (!scsiMore[size_t(scsiCdId)].empty()) {
+            std::fprintf(stderr, "[headless] --scsi-cd: SCSI target %d already holds a hard disk\n", scsiCdId);
+            outFail = true;
+        } else if (!machine.connectScsiCdRom(scsiCdId, scsiCdIso)) {
+            std::fprintf(stderr, "[headless] --scsi-cd: cannot connect a CD-ROM drive on SCSI target %d%s%s\n",
+                         scsiCdId, scsiCdIso.empty() ? "" : " with ", scsiCdIso.c_str());
+            outFail = true;
+        } else {
+            std::fprintf(stderr, "[headless] SCSI target %d: CD-ROM drive%s\n", scsiCdId,
+                         scsiCdIso.empty() ? " without a disc" : "");
+        }
+    }
     if (scsiMounted)
         std::fprintf(stderr, "[headless] %s SCSI: %d partition(s) detected\n",
                      machine.bus.machine == MachineType::Tt ? "TT" : "Falcon",
@@ -2852,11 +3034,30 @@ int main(int argc, char** argv) {
         if (machine.bus.machine != MachineType::Falcon) {
             std::fprintf(stderr, "[headless] %s requires --machine falcon\n", opt);
             outFail = true;
-        } else if (!machine.ide.mount(unit, ideImg[unit])) {
+        } else if (machine.ide.setByteOrder(unit, ideOrder[unit]), !machine.ide.mount(unit, ideImg[unit])) {
             std::fprintf(stderr, "[headless] %s: cannot mount %s\n", opt, ideImg[unit].c_str());
             outFail = true;
         }
     }
+    // Lecteurs de CD-ROM ATAPI (--ide-cd), à la place d'un disque de la même unité.
+    for (int unit = 0; unit < FalconIde::kUnits; ++unit) {
+        if (!ideCdSet[size_t(unit)]) continue;
+        if (machine.bus.machine != MachineType::Falcon) {
+            std::fprintf(stderr, "[headless] --ide-cd requires --machine falcon\n");
+            outFail = true;
+        } else if (!ideImg[size_t(unit)].empty()) {
+            std::fprintf(stderr, "[headless] --ide-cd: IDE unit %d already holds a hard disk\n", unit);
+            outFail = true;
+        } else if (!machine.connectIdeCdRom(unit, ideCd[size_t(unit)])) {
+            std::fprintf(stderr, "[headless] --ide-cd: cannot connect a CD-ROM drive on IDE unit %d\n", unit);
+            outFail = true;
+        } else {
+            std::fprintf(stderr, "[headless] Falcon IDE unit %d: ATAPI CD-ROM drive%s\n", unit,
+                         ideCd[size_t(unit)].empty() ? " without a disc" : "");
+        }
+    }
+    if (machine.bus.machine == MachineType::Falcon && (machine.ide.present(0) || machine.ide.present(1)))
+        std::fprintf(stderr, "[headless] Falcon IDE: %d partition(s) detected\n", machine.ide.partitionCount());
     // Disque dur ACSI (--acsi/--hd) : le TOS détecte le périphérique, lit la table de
     // partitions et monte les partitions FAT (C:, D:…). Indépendant du GEMDOS HD.
     // Image introuvable : même règle que --disk — le run échoue au lieu de démarrer
@@ -2908,17 +3109,48 @@ int main(int argc, char** argv) {
     struct ModemWiring {
         Machine& m;
         const std::unique_ptr<HayesModem>& modem;
-        ~ModemWiring() { if (modem) { m.setRs232LineSink({}); m.mfp.setSerialSink({}); m.mfpTt.setSerialSink({}); } }
+        ~ModemWiring() {
+            if (modem) { m.setRs232LineSink({}); m.mfp.setSerialSink({}); m.mfpTt.setSerialSink({}); m.scc.setSerialSink({}); }
+        }
     } modemWiring{machine, modem};
+    if (!modemListen.empty() && !modemFlag) {
+        std::fprintf(stderr, "[headless] --modem-listen requires --modem\n");
+        return 2;
+    }
+    if (modemFlag && modemScc && machine.bus.machine != MachineType::MegaSte
+        && machine.bus.machine != MachineType::Tt && machine.bus.machine != MachineType::Falcon) {
+        std::fprintf(stderr, "[headless] --modem-port modem2 requires a machine with an SCC "
+                             "(Mega STE, TT or Falcon)\n");
+        return 2;
+    }
     if (modemFlag && modemSerial1 && machine.bus.machine != MachineType::Tt) {
         std::fprintf(stderr, "[headless] --modem-port serial1 requires --machine tt\n");
         return 2;
     }
-    if (modemFlag && modemSerial1) {
+    if (modemFlag && modemScc) {
+        // [B] Atari TT030 Hardware Reference Manual, juin 1990, § III.3, p. 13 du PDF : le
+        //     canal B du SCC est le port RS-232 « Modem 2 ». RI n'entre qu'au MFP2 du TT
+        //     (Machine::setTtRingIndicator) ; [F] sur Mega STE et Falcon, la broche RI de ce
+        //     connecteur n'est pas suivie ici. Tranché par : leurs schémas.
+        std::function<void(bool)> ring;
+        if (machine.bus.machine == MachineType::Tt)
+            ring = [&machine](bool on) { machine.setTtRingIndicator(on); };
+        modem = std::make_unique<HayesModem>(makeSccModemPort(machine.scc, 1, std::move(ring)));
+        HayesModem* m = modem.get();
+        // Le puits du SCC chaîne les captures --scc-dump/--scc-a-dump (posées plus bas).
+        machine.scc.setSerialSink([m](int ch, uint8_t b) { if (ch == 1) m->onTx(b); });
+        if (!m->setAllowedDomains(netAllowDomains)) {
+            std::fprintf(stderr, "[headless] --net-allow-domains: invalid list '%s'\n",
+                         netAllowDomains.c_str());
+            return 1;
+        }
+        std::fprintf(stderr, "[headless] Hayes modem on Modem 2 (SCC channel B, ATDT host:port)%s\n",
+                     netAllowDomains.empty() ? "" : ", domain allowlist on");
+    } else if (modemFlag && modemSerial1) {
         // [B] Atari TT030 Hardware Reference Manual, juin 1990, § III.4 (p. 15 du PDF) :
         //     Serial 1 est l'USART du MFP-2, en trois fils ; ni DTR ni DCD n'y sont câblés,
         //     le modem ne voit donc pas le port A du PSG et ne pilote aucune ligne GPIP.
-        modem = std::make_unique<HayesModem>(machine.mfpTt);
+        modem = std::make_unique<HayesModem>(makeMfpModemPort(machine.mfpTt, false));
         HayesModem* m = modem.get();
         machine.mfpTt.setSerialSink([m](uint8_t b) { m->onTx(b); });
         if (!m->setAllowedDomains(netAllowDomains)) {
@@ -2943,6 +3175,30 @@ int main(int argc, char** argv) {
         }
         std::fprintf(stderr, "[headless] Hayes modem on RS-232 (ATDT host:port)%s\n",
                      netAllowDomains.empty() ? "" : ", domain allowlist on");
+    }
+    if (modem && !modemListen.empty()) {
+        // Écoute locale par défaut : 0.0.0.0 doit être demandé, l'émulateur n'ouvre pas
+        // de port au réseau sans qu'on le lui dise.
+        std::string addr = "127.0.0.1", portText = modemListen;
+        if (const auto colon = modemListen.rfind(':'); colon != std::string::npos) {
+            addr = modemListen.substr(0, colon);
+            portText = modemListen.substr(colon + 1);
+        }
+        const bool portOk = !portText.empty() && portText.size() <= 5
+            && portText.find_first_not_of("0123456789") == std::string::npos
+            && std::stoi(portText) <= 65535;
+        if (!portOk || (addr != "127.0.0.1" && addr != "0.0.0.0")) {
+            std::fprintf(stderr, "[headless] --modem-listen: expected [127.0.0.1:|0.0.0.0:]PORT, got '%s'\n",
+                         modemListen.c_str());
+            return 2;
+        }
+        std::string err;
+        if (!modem->listen(std::stoi(portText), addr == "127.0.0.1", err)) {
+            std::fprintf(stderr, "[headless] --modem-listen: %s\n", err.c_str());
+            return 1;
+        }
+        std::fprintf(stderr, "[headless] Hayes modem answers calls on %s:%d\n", addr.c_str(),
+                     modem->listenPort());
     }
 #else
     if (modemFlag)
@@ -3131,8 +3387,13 @@ int main(int argc, char** argv) {
         //     route le canal A vers la prise LAN, les broches de la prise non choisie restent
         //     inactives. La capture Serial 2 ne garde donc que ce qui sort avec PA7 haut.
         const bool tt = machine.bus.machine == MachineType::Tt;
-        machine.scc.setSerialSink([&sccDump, &sccADump, &machine, tt](int ch, uint8_t b) {
+        HayesModem* sccModem = nullptr;
+#ifdef NEOST_WITH_NET
+        if (modemFlag && modemScc) sccModem = modem.get();
+#endif
+        machine.scc.setSerialSink([&sccDump, &sccADump, &machine, tt, sccModem](int ch, uint8_t b) {
             if (ch == 1) sccDump.push_back(char(b));
+            if (ch == 1 && sccModem) sccModem->onTx(b);
             else if (tt && !((machine.psg.regs_[7] & 0x40) && (machine.psg.portALines() & 0x80) == 0))
                 sccADump.push_back(char(b));
         });
@@ -3248,7 +3509,7 @@ int main(int argc, char** argv) {
     // voyage dans chaque état (196 Ko ; relecture du 2026-12-04). Le PSG et le son DMA du
     // ST gardent leur chemin d'avant.
     auto drainFalconAudio = [&]() {
-        if (const neost::FalconAudio* fa = machine.falconAudio()) fa->crossbar->discardAudio(fa->t1);
+        if (const neost::FalconAudio* fa = machine.falconAudio(); fa && fa->crossbar) fa->crossbar->discardAudio(fa->t1);
     };
 
     // Exécution déterministe : nombre fixe de trames (pas de Date/random/sleep).
@@ -3392,8 +3653,8 @@ int main(int argc, char** argv) {
             return machine.dsp.runState() == Dsp56001::Run::Normal;
         };
         if (!stateTestWhen.empty()) {
-            if (machType != MachineType::Falcon) {
-                std::fprintf(stderr, "[save-state-det] --state-test-when needs --machine falcon\n");
+            if (machType != MachineType::Falcon && !(machType == MachineType::Tt && stateTestWhen == "scsi")) {
+                std::fprintf(stderr, "[save-state-det] --state-test-when needs --machine falcon (scsi: tt too)\n");
                 return 2;
             }
             long n = 0;
@@ -3424,6 +3685,9 @@ int main(int argc, char** argv) {
             std::fprintf(stderr, "[save-state-det] FAIL: saveState: %s\n", machine.lastStateError().c_str());
             return 1;
         }
+        // Image affichée au point de sauvegarde : la reprise doit montrer la même, même en
+        // pleine trame (débogueur).
+        const uint64_t hS = screenHash();
         for (int i = 0; i < runLen; ++i) machine.runFrame();       // passe DIRECTE
         std::vector<uint8_t> stD;
         if (!machine.saveState(stD)) return 1;
@@ -3432,6 +3696,7 @@ int main(int argc, char** argv) {
             std::fprintf(stderr, "[save-state-det] FAIL: loadState failed\n");
             return 1;
         }
+        const bool resumeEq = screenHash() == hS;
         for (int i = 0; i < runLen; ++i) machine.runFrame();       // RE-JOUE depuis A
         std::vector<uint8_t> stR;
         if (!machine.saveState(stR)) return 1;
@@ -3445,9 +3710,10 @@ int main(int argc, char** argv) {
                          "(dir[%zu]=%02X res=%02X)\n", off, stD.size(), off,
                          off < m ? stD[off] : 0, off < m ? stR[off] : 0);
         }
-        std::fprintf(stderr, "[save-state-det] screen %s | re-serialized state %s\n",
+        std::fprintf(stderr, "[save-state-det] screen at resume %s | screen %s | re-serialized state %s\n",
+                     resumeEq ? "OK (identical)" : "DIFF",
                      screenEq ? "OK (identical)" : "DIFF", stateEq ? "OK (identical)" : "DIFF");
-        return finishPrinter((stateEq && screenEq) ? 0 : 1);
+        return finishPrinter((stateEq && screenEq && resumeEq) ? 0 : 1);
     }
     for (uint32_t a : breakAddrs) machine.cpu.setBreakpoint(a);   // débogueur : breakpoints PC
     for (const auto& w : watchSpecs) {                            // débogueur : watchpoints mémoire
@@ -3644,7 +3910,7 @@ int main(int argc, char** argv) {
         // Mêmes pompes hôte que la boucle : le réseau ne s'arrête pas aux touches.
         if (machine.ne2000.enabled()) machine.ne2000.poll();
 #ifdef NEOST_WITH_NET
-        if (modem) modem->poll();
+        if (modem) { modem->poll(); machine.cpu.updateIpl(); }
         if (midiRing) midiRing->poll([](uint8_t) { return false; });
         if (ttLanLocal) { ttLan.poll(); machine.cpu.updateIpl(); }
 #endif
@@ -3682,7 +3948,7 @@ int main(int argc, char** argv) {
             traceAttached = true;
         }
 #ifdef NEOST_WITH_NET
-        if (modem) modem->poll();   // pompe le TCP entrant vers la file RX du MFP
+        if (modem) { modem->poll(); machine.cpu.updateIpl(); }   // TCP entrant, DCD, RI
 #endif
         if (machine.ne2000.enabled()) machine.ne2000.poll();   // trames RX → anneau
 #ifdef NEOST_WITH_NET
@@ -3933,6 +4199,20 @@ int main(int argc, char** argv) {
             std::fprintf(stderr, "  PC=%06X SR=%04X\n", pc, machine.cpu.sr());
             for (int r = 0; r < 8; ++r) std::fprintf(stderr, "  D%d=%08X A%d=%08X\n",
                                                      r, machine.cpu.reg(r), r, machine.cpu.reg(8 + r));
+            // Falcon : où en est le DSP à l'arrêt (attente d'un drapeau hôte côté 68030).
+            if (machine.bus.dsp) {
+                const Dsp56001& d = *machine.bus.dsp;
+                std::fprintf(stderr, "  DSP run=%d PC=%04X SR=%06X HCR=%02X HSR=%02X cycles=%llu warnings=%u\n",
+                             int(d.runState()), d.pc(), d.reg(0x39), d.peek(Dsp56001::X, 0xFFE8) & 0xFF,
+                             d.peek(Dsp56001::X, 0xFFE9) & 0xFF, (unsigned long long)d.cycles(), d.warnings());
+                uint16_t p = d.pc();
+                for (int i = 0; i < 8; ++i) {
+                    unsigned w = 1;
+                    const std::string s = d.disassemble(p, &w);
+                    std::fprintf(stderr, "    p:%04X  %s\n", p, s.c_str());
+                    p = uint16_t(p + w);
+                }
+            }
             break;
         }
     }

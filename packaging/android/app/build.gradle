@@ -30,6 +30,15 @@ android {
                 // refuse le dlopen — l'application meurt au lancement. Sans effet sur
                 // les appareils à pages de 4 Ko. Contrôle : packaging/android/README.md.
                 arguments '-DANDROID_STL=c++_shared', '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'
+                // -PneostJobs=N : plafond de compilations natives simultanées. AGP lance
+                // ninja sans -j (un job par cœur, plus deux) ; un pool CMake le borne.
+                // Sur un poste de 8 Go chaque clang du cœur prend plusieurs centaines de
+                // Mo : `NEOST_GRADLE_JOBS=3 ./build_apk.sh` (README § Construire).
+                def neostJobs = project.findProperty('neostJobs')
+                if (neostJobs) {
+                    arguments "-DCMAKE_JOB_POOLS=neost=${neostJobs}",
+                              '-DCMAKE_JOB_POOL_COMPILE=neost', '-DCMAKE_JOB_POOL_LINK=neost'
+                }
             }
         }
         // arm64 uniquement : c'est ce que Google Play exige depuis 2019, et

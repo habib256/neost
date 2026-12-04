@@ -18,7 +18,8 @@
 // bien que sa hauteur dit le moniteur (docs/LIBRETRO.md, « Shaders : ce qu'un shader
 // slang peut savoir ») :
 //  · plus de 300 lignes → SM124 monochrome (640 × 400 à 71 Hz) : pas de lignes de
-//    balayage visibles, pas de masque, un blanc légèrement froid ;
+//    balayage visibles, pas de masque, un blanc légèrement froid ; un point coloré y
+//    garde sa couleur (VGA du Falcon, modes couleur du TT) ;
 //  · sinon → SC1224 couleur (200 lignes, avec ou sans bordures, zoom compris).
 // NEOST_MONITOR force l'un ou l'autre.
 
@@ -325,7 +326,13 @@ void neost_main()
     // mesure du phosphore du SM124 ; tranché par : une photo calibrée d'un SM124.
     if (mono) {
         float y = dot(rgb, vec3(0.299, 0.587, 0.114));
-        rgb = y * mix(vec3(1.0), vec3(0.92, 0.97, 1.0), NEOST_MONO_TINT);
+        vec3 white = y * mix(vec3(1.0), vec3(0.92, 0.97, 1.0), NEOST_MONO_TINT);
+        // En automatique, la hauteur ne suffit plus : le VGA du Falcon (480 lignes) et les
+        // modes couleur du TT dépassent aussi 300 lignes. Un point coloré garde sa couleur
+        // (moniteur VGA : ni lignes de balayage ni masque visibles, comme le SM124) ; une
+        // image sans chroma sort comme avant. NEOST_MONITOR = 2 force le blanc du SM124.
+        float chroma = max(rgb.r, max(rgb.g, rgb.b)) - min(rgb.r, min(rgb.g, rgb.b));
+        rgb = mix(white, rgb, monitor == 2 ? 0.0 : smoothstep(0.02, 0.10, chroma));
     }
 
     if (NEOST_PHOSPHOR_GAMMA != 1.0)

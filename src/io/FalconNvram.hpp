@@ -35,6 +35,8 @@ public:
     // sous tension tant que la RAM porte encore l'une des images d'usine (aucune image de
     // pile chargée, aucun Setprefs du système). Vrai si l'image a changé.
     bool applyFactoryVideo(bool vga, bool pal);
+    // Octet de la RAM sans effet de bord (l'index sélectionné ne bouge pas).
+    uint8_t byte(unsigned i) const { return bytes_[i & 63]; }
 
 private:
     static std::array<uint8_t, 64> factoryImage(bool vga, bool pal);
@@ -44,9 +46,18 @@ private:
     int decode(uint8_t value) const;
     void catchUp(Rtc* clock);
     void daylightSaving(Rtc* clock, int64_t from, int64_t& to);
+    // Copie interne (le décompte) et copie utilisateur (ce que lit le logiciel) : [B] DS12887
+    // p. 7, « UPDATE CYCLE ». Copie interne : le calendrier Rtc tant que DV = 010, `stopped_`
+    // quand la chaîne est arrêtée. Copie utilisateur : l'interne, sauf sous SET où elle est
+    // figée dans `held_` et reçoit les écritures (`userWritten_`).
+    Rtc::DateTime internal(Rtc* clock) const;
+    Rtc::DateTime userCopy(Rtc* clock) const;
+    void setInternal(Rtc* clock, const Rtc::DateTime& t);
     std::array<uint8_t, 64> bytes_{};
     uint8_t index_ = 0;
     Rtc::DateTime held_{};
+    Rtc::DateTime stopped_{};
+    bool userWritten_ = false;
     // Drapeaux du registre C et repères du dernier rattrapage : secondes linéaires du
     // calendrier et tic du quartz 32 768 Hz. Sans repère (synced_ faux), le rattrapage
     // suivant pose les repères sans lever de drapeau.

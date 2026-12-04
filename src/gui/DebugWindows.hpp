@@ -25,6 +25,10 @@ void drawHexViewer(App& A, Bus& bus);
 // désassembleur s'ils sont fermés, et les placent sur l'adresse CPU donnée.
 void requestMemoryView(App& A, uint32_t addr);
 void requestDisassembly(App& A, uint32_t addr);
+// Titre de la fenêtre du CPU, nommée d'après le cœur : « CPU 68000 » ou, sur TT et
+// Falcon, « CPU 68030###CPU 68000 ». ImHashStr repart à zéro au « ### » et ne hache que
+// la suite : l'identifiant reste celui de « CPU 68000 » (ancrage, imgui.ini, DockLayout).
+const char* cpuWindowTitle(const Machine& m);
 // reqReset passe à true si le bouton RESET est cliqué.
 void drawCpuState(App& A, Cpu68k& cpu, bool& reqReset);
 void drawJoystickWindow(App& A, GLFWwindow* win, uint8_t lastJoy0, uint8_t lastJoy1);

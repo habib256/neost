@@ -253,6 +253,22 @@ void buildOptions(int lang) {
     defs.push_back(def("neost_falcon_fpu", T("Falcon030 FPU (restart)", "FPU du Falcon030 (redémarrage)"),
         T("The optional coprocessor socket of the Falcon030.", "Le support de coprocesseur facultatif du Falcon030."),
         "system", {{"off", off}, {"68882", "MC68882"}, {"68881", "MC68881"}}, "off"));
+    defs.push_back(def("neost_falcon_output", T("Falcon030 sound heard", "Son écouté du Falcon030"),
+        T("Headphone jack (stereo), the monitor's speaker, or the internal speaker (mono, muted by PSG port A bit 6).",
+          "Prise casque (stéréo), haut-parleur du moniteur, ou haut-parleur interne (mono, coupé par le bit 6 du port A du PSG)."),
+        "system", {{"headphone", T("Headphone", "Casque")}, {"monitor", T("Monitor", "Moniteur")},
+                   {"speaker", T("Internal speaker", "Haut-parleur interne")}}, "headphone"));
+    defs.push_back(def("neost_ide_order", T("Falcon030 IDE byte order (restart)", "Ordre des octets IDE du Falcon030 (redémarrage)"),
+        T("Byte order of the .ide images. Automatic: an image whose partition table reads in 68030 order is "
+          "swapped on access, otherwise the bytes are as on the drive.",
+          "Ordre des octets des images .ide. Automatique : une image dont la table de partitions se lit dans "
+          "l'ordre du 68030 est retournée à l'accès, sinon les octets sont ceux du disque."),
+        "system", {{"auto", T("Automatic", "Automatique")}, {"ata", T("Drive (ATA)", "Disque (ATA)")},
+                   {"cpu", T("68030", "68030")}}, "auto"));
+    defs.push_back(def("neost_tt_output", T("TT030 sound heard", "Son écouté du TT030"),
+        T("The RCA line jacks (stereo) or the internal speaker (mono, muted by PSG port A bit 6).",
+          "Les prises ligne RCA (stéréo) ou le haut-parleur interne (mono, coupé par le bit 6 du port A du PSG)."),
+        "system", {{"line", T("Line out", "Sortie ligne")}, {"speaker", T("Internal speaker", "Haut-parleur interne")}}, "line"));
     defs.push_back(def("neost_monitor", T("Monitor (restart)", "Moniteur (redémarrage)"),
         T("Colour or monochrome. On the TT030, choose between VGA and 1280×960 ECL.",
           "Couleur ou monochrome. Sur TT030, choix entre VGA et ECL 1280×960."),
@@ -621,8 +637,17 @@ std::string setupDriveB(unsigned indexA) {
 // sans quoi la copie recevait les secteurs suivants mais jamais les précédents (FAT d'avant,
 // données d'après). Aussi après une reprise d'état : un état pris écritures jetées (ou
 // sans dossier de sauvegardes) porte ce réglage pour chaque disquette.
+// Sortie écoutée du Falcon (--falcon-output du headless) : hors état, elle change à chaud.
+Crossbar::Output falconOutputOption() {
+    const std::string out = optionValue("neost_falcon_output", "headphone");
+    return out == "monitor" ? Crossbar::Output::Monitor
+         : out == "speaker" ? Crossbar::Output::Speaker : Crossbar::Output::Headphone;
+}
+
 void applyLiveOptions() {
     if (!g_s.machine) return;
+    g_s.machine->setFalconOutput(falconOutputOption());
+    g_s.machine->setTtSpeaker(optionValue("neost_tt_output", "line") == "speaker");
     Fdc& f = g_s.machine->fdc;
     f.setForceWriteProtect(neost::lr::g_player.writeProtect);
     bool before[2];
@@ -721,7 +746,11 @@ void ttNvramAttach(Machine& m) {
     g_ttNvramPending = true;
 }
 
-bool isHardDiskExt(const std::string& e) { return e == ".hd" || e == ".vhd" || e == ".raw" || e == ".acsi" || e == ".scsi"; }
+// `.ide` : port IDE du Falcon, octets dans l'ordre du disque (ou du 68030, reconnu à sa table
+// de partitions : io/FalconIde.hpp). Les autres vont à l'ACSI sur ST, au 5380 sur TT et Falcon.
+bool isHardDiskExt(const std::string& e) {
+    return e == ".hd" || e == ".vhd" || e == ".raw" || e == ".acsi" || e == ".scsi" || e == ".ide";
+}
 
 // Un programme quelconque (même ambigu ou utilitaire) à la racine ou dans un dossier :
 // l'utilisateur a alors de quoi faire au bureau, ce n'est pas un démarrage raté.
@@ -901,8 +930,21 @@ bool chooseTos(const std::string& contentPath, std::string& tosPath, MachineType
     }
     const std::string mOpt = optionValue("neost_machine", "auto");
     const std::string tOpt = optionValue("neost_tos", "auto");
-    const bool scsi = extOf(contentPath) == ".scsi";
-    const auto preferred = scsi ? MachineType::Tt : contentWantsSte(contentPath) ? MachineType::Ste : MachineType::St;
+    // Un disque `.scsi` demande le TT, un disque `.ide` le Falcon, seuls ou dans une liste .m3u.
+    // Un disque compact `.iso` va au lecteur SCSI de l'une ou l'autre (mountCd) : avec un
+    // disque dur, la machine de ce disque ; seul, le Falcon030, pour qui les titres sur CD-ROM
+    // ont été faits (le TT n'a guère que les utilitaires de MetaDOS).
+    bool scsiDisk = false, ideDisk = false, cdDisc = false;
+    const auto look = [&](const std::string& e) {
+        scsiDisk |= e == ".scsi"; ideDisk |= e == ".ide"; cdDisc |= e == ".iso";
+    };
+    look(extOf(contentPath));
+    if (extOf(contentPath) == ".m3u")
+        for (const auto& d : readM3u(contentPath)) look(extOf(d.path));
+    const bool scsi = scsiDisk || ideDisk || cdDisc;   // pas de repli sur un ST
+    const auto preferred = ideDisk ? MachineType::Falcon : scsiDisk ? MachineType::Tt
+                         : cdDisc ? MachineType::Falcon
+                         : contentWantsSte(contentPath) ? MachineType::Ste : MachineType::St;
     if (tOpt == "auto" && !g_s.tosOverride.empty()) {
         // Repli de TOS en cours (checkBootFailed) : la machine reste celle de l'essai
         // précédent, ou celle que la machine automatique a imposée.
@@ -1036,8 +1078,8 @@ retro_game_geometry geometryFor(const Rect& r) {
     const auto model = g_s.machine->machineType();
     const bool falcon = model == MachineType::Falcon;
     const bool tt = model == MachineType::Tt;
-    const unsigned maxWidth = falcon ? Shifter::kFalconMaxDimension : tt ? 1280u : kMaxWidth;
-    const unsigned maxHeight = falcon ? Shifter::kFalconMaxDimension : tt ? 960u : kMaxHeight;
+    const unsigned maxWidth = falcon ? Shifter::kFalconMaxWidth : tt ? 1280u : kMaxWidth;
+    const unsigned maxHeight = falcon ? Shifter::kFalconMaxHeight : tt ? 960u : kMaxHeight;
     return {unsigned(r.w), unsigned(r.h), maxWidth, maxHeight, aspectFor(r)};
 }
 
@@ -1903,6 +1945,106 @@ bool floppyHasFile(Machine& m, const std::string& prg) {
     return false;
 }
 
+// Prochaine cible libre de chaque port pour les disques durs d'un contenu (.m3u).
+struct HardDiskSlots { int acsi = 0, scsi = 0, ide = 0; };
+
+// Monte un disque dur sur le port que son extension et la machine désignent : `.ide` au port
+// IDE du Falcon (maître puis esclave), `.acsi` à l'ACSI, les autres au 5380 sur TT et Falcon,
+// à l'ACSI ailleurs. Cibles 0 à 6 en SCSI (7 est l'initiateur), 0 à 7 en ACSI, dans l'ordre.
+// EmuTOS le monte seul ; un TOS Atari exige un pilote sur le disque (secteur racine
+// amorçable). Copie privée, comme une disquette : l'image d'origine n'est jamais écrite.
+bool mountHardDisk(Machine& m, MachineType machine, const std::string& content, HardDiskSlots& slots,
+                   std::string& what) {
+    const std::string ext = extOf(content);
+    const bool falcon = machine == MachineType::Falcon;
+    if (ext == ".scsi" && machine != MachineType::Tt && !falcon) {
+        notify("SCSI disks require an Atari TT030 or Falcon030", 4000, RETRO_LOG_ERROR);
+        return false;
+    }
+    if (ext == ".acsi" && falcon) {
+        notify("The Falcon030 has no ACSI port", 4000, RETRO_LOG_ERROR);
+        return false;
+    }
+    if (ext == ".ide" && !falcon) {
+        notify("IDE disks require an Atari Falcon030", 4000, RETRO_LOG_ERROR);
+        return false;
+    }
+    enum class Port { Acsi, Scsi, Ide };
+    const Port port = ext == ".ide" ? Port::Ide
+                    : (machine == MachineType::Tt || falcon) && ext != ".acsi" ? Port::Scsi : Port::Acsi;
+    int& next = port == Port::Ide ? slots.ide : port == Port::Scsi ? slots.scsi : slots.acsi;
+    const int limit = port == Port::Ide ? FalconIde::kUnits : port == Port::Scsi ? TtScsi::kInitiatorId : 8;
+    if (next >= limit) {
+        notify(std::string("Too many hard disks for the ") + (port == Port::Ide ? "IDE" : port == Port::Scsi ? "SCSI" : "ACSI")
+               + " port", 5000, RETRO_LOG_ERROR);
+        return false;
+    }
+    const int target = next++;
+    const std::string copy = privateCopy(content, true);
+    const auto& path = copy.empty() ? content : copy;
+    // Écritures jetées (option « Disk writes ») : le calque reste en mémoire, la copie
+    // privée ne le reçoit pas à la fin.
+    const bool keep = !copy.empty() && !neost::lr::g_player.discardWrites;
+    Acsi& disks = port == Port::Ide ? m.ide.disks() : port == Port::Scsi ? m.bus.ttScsi.disks() : m.fdc.acsi();
+    if (port == Port::Ide) {
+        m.ide.setWriteOverlay(true, keep);
+        // Ordre des octets (--ide-order du headless, ide_order= du GUI), posé au montage
+        // seulement : changé à chaud, il retournerait le disque sous le système en marche.
+        const std::string order = optionValue("neost_ide_order", "auto");
+        m.ide.setByteOrder(target, order == "ata" ? FalconIde::ByteOrder::Ata
+                                   : order == "cpu" ? FalconIde::ByteOrder::Cpu : FalconIde::ByteOrder::Auto);
+    }
+    else if (port == Port::Scsi) m.bus.ttScsi.setWriteOverlay(true, keep);
+    else m.fdc.setAcsiWriteOverlay(true, keep);
+    const bool mounted = port == Port::Ide ? m.ide.mount(target, path)
+                       : port == Port::Scsi ? m.bus.ttScsi.mount(path, target) : m.fdc.mountAcsi(path, target);
+    if (!mounted) {
+        notify("Cannot mount the hard disk image " + fs::path(content).filename().string(), 5000, RETRO_LOG_ERROR);
+        return false;
+    }
+    // Ce qui distingue la copie de l'original, que les états portent (Acsi.hpp, « BASE »).
+    // Image déjà dans le dossier des sauvegardes (écrite à sa place), ou copie d'une autre
+    // taille : pas d'original, un état ne vaut que pour ce contenu.
+    if (copy == content || !disks.setOverlayOrigin(target, content)) {
+        logf(RETRO_LOG_WARN, "hard disk image without its original: save states need the disk unchanged\n");
+        disks.setOverlayStandalone(target);
+    }
+    disks.rememberBases(g_s.hdBases);
+    const char* label = port == Port::Ide ? (target ? "IDE slave " : "IDE master ")
+                      : port == Port::Scsi ? "SCSI hard disk " : "ACSI hard disk ";
+    what = label + fs::path(content).filename().string();
+    if (port != Port::Ide && target) what += " (ID " + std::to_string(target) + ")";
+    // Ordre retenu (reconnu ou imposé par neost_ide_order) : dit, puisqu'il ne se voit pas.
+    if (port == Port::Ide && m.ide.cpuOrder(target)) what += " (68030 byte order)";
+    return true;
+}
+
+// Lecteur de CD-ROM SCSI (io/CdRom.hpp) avec l'image `.iso` : ISO 9660 à blocs de 2 048
+// octets, lue sans copie (le lecteur n'écrit jamais). ID 6, celui que les CONFIG.SYS de
+// MetaDOS donnent en exemple (« Y:14 » = SCSI 6), sauf s'il porte un disque dur.
+constexpr int kCdScsiId = 6;
+bool mountCd(Machine& m, MachineType machine, const std::string& iso, std::string& what) {
+    if (machine != MachineType::Tt && machine != MachineType::Falcon) {
+        notify("CD-ROM images require an Atari TT030 or Falcon030", 5000, RETRO_LOG_ERROR);
+        return false;
+    }
+    if (m.bus.ttScsi.cdRomId() >= 0) {
+        notify("One CD-ROM drive: " + fs::path(iso).filename().string() + " left out", 5000, RETRO_LOG_WARN);
+        return true;
+    }
+    if (!m.bus.ttScsi.mountedPath(kCdScsiId).empty()) {
+        notify("SCSI ID 6 holds a hard disk: no room for the CD-ROM drive", 5000, RETRO_LOG_ERROR);
+        return false;
+    }
+    if (!m.connectScsiCdRom(kCdScsiId, iso)) {
+        notify("Cannot open the CD-ROM image " + fs::path(iso).filename().string()
+               + " (ISO 9660, 2048-byte blocks)", 5000, RETRO_LOG_ERROR);
+        return false;
+    }
+    what = "CD-ROM " + fs::path(iso).filename().string() + " (SCSI ID " + std::to_string(kCdScsiId) + ")";
+    return true;
+}
+
 bool loadContent(const char* path) {
     readRuntimeOptions();
     const std::string original = path ? path : "";
@@ -1938,6 +2080,7 @@ bool loadContent(const char* path) {
     if (g_s.machine) {
         g_s.hdBases = g_s.machine->fdc.acsi().bases();
         for (auto& b : g_s.machine->bus.ttScsi.disks().bases()) g_s.hdBases.push_back(std::move(b));
+        for (auto& b : g_s.machine->ide.disks().bases()) g_s.hdBases.push_back(std::move(b));
     }
     g_s.machine = std::make_unique<Machine>(parseRam(optionValue("neost_ram", "auto")), CpuCore::Moira, machine);
     Machine& m = *g_s.machine;
@@ -1970,6 +2113,7 @@ bool loadContent(const char* path) {
         const auto fast = optionValue("neost_tt_ram", "0");
         m.setTtRamSize(fast == "16m" ? 16u << 20 : fast == "4m" ? 4u << 20 : 0);
         m.bus.setTtHdFloppy(optionValue("neost_tt_floppy", "hd") != "dd");
+        m.setTtSpeaker(optionValue("neost_tt_output", "line") == "speaker");
         // NVRAM sur pile : le tampon de sauvegarde du frontend (RETRO_MEMORY_SAVE_RAM)
         // passe dans la nouvelle machine à la première trame (cf. retro_run).
         ttNvramAttach(m);
@@ -1983,6 +2127,7 @@ bool loadContent(const char* path) {
         const std::string fpu = optionValue("neost_falcon_fpu", "off");
         m.bus.setFpuPresent(fpu != "off");
         m.cpu.setFpu68881(fpu == "68881");
+        m.setFalconOutput(falconOutputOption());
         ttNvramAttach(m);   // DS1287 sur pile, comme la NVRAM du TT
     }
     // Un état d'un autre joueur (jeu en réseau) nomme SES copies privées : chercher ici
@@ -2021,9 +2166,34 @@ bool loadContent(const char* path) {
     g_s.bootExpected = false;
     g_s.driveBLabel.clear();
     std::string what;
+    HardDiskSlots slots;
+    std::string hdWhat;                    // disques durs d'une liste .m3u
     if (ext == ".m3u") {
-        g_s.playlist = readM3u(content);
-        if (g_s.playlist.empty()) { notify("Empty playlist", 4000, RETRO_LOG_ERROR); return false; }
+        // Les disques durs d'une liste vont aux cibles, dans l'ordre (mountHardDisk) ; le
+        // reste est la liste des disquettes (Disc Control).
+        std::vector<Disk> floppies;
+        std::vector<std::string> disks, discs;
+        for (auto& d : readM3u(content)) {
+            if (isHardDiskExt(extOf(d.path))) disks.push_back(d.path);
+            else if (extOf(d.path) == ".iso") discs.push_back(d.path);
+            else floppies.push_back(std::move(d));
+        }
+        if (floppies.empty() && disks.empty() && discs.empty()) {
+            notify("Empty playlist", 4000, RETRO_LOG_ERROR);
+            return false;
+        }
+        for (const auto& d : disks) {
+            std::string one;
+            if (!mountHardDisk(m, machine, d, slots, one)) return false;
+            hdWhat += (hdWhat.empty() ? "" : " · ") + one;
+        }
+        // Les disques durs d'abord (cibles 0, 1…), le lecteur de CD-ROM ensuite (ID 6).
+        for (const auto& d : discs) {
+            std::string one;
+            if (!mountCd(m, machine, d, one)) return false;
+            if (!one.empty()) hdWhat += (hdWhat.empty() ? "" : " · ") + one;
+        }
+        g_s.playlist = std::move(floppies);
     } else if (isFloppyExt(ext)) {
         g_s.playlist = siblingDisks(content, g_s.diskIndex);
     } else if (isProgramExt(ext)) {
@@ -2035,43 +2205,9 @@ bool loadContent(const char* path) {
         }
         what = p.filename().string() + " on C:";
     } else if (isHardDiskExt(ext)) {
-        // Disque dur SCSI sur TT et Falcon, ACSI sur ST, cible 0 : EmuTOS le monte seul ; un TOS
-        // Atari exige un pilote sur le disque (secteur racine amorçable). Copie privée, comme une
-        // disquette : l'image d'origine n'est jamais écrite. Le Falcon n'a pas de port ACSI : ses
-        // images vont à son 5380, dans l'ordre du 68030 comme sur le TT. Son port IDE (octets dans
-        // l'ordre du disque, cf. io/FalconIde.hpp) n'a pas encore d'extension de contenu.
-        const bool falcon = machine == MachineType::Falcon;
-        if (ext == ".scsi" && machine != MachineType::Tt && !falcon) {
-            notify("SCSI disks require an Atari TT030 or Falcon030", 4000, RETRO_LOG_ERROR);
-            return false;
-        }
-        if (ext == ".acsi" && falcon) {
-            notify("The Falcon030 has no ACSI port", 4000, RETRO_LOG_ERROR);
-            return false;
-        }
-        const std::string copy = privateCopy(content, true);
-        const auto& path = copy.empty() ? content : copy;
-        const bool scsi = (machine == MachineType::Tt || falcon) && ext != ".acsi";
-        // Écritures jetées (option « Disk writes ») : le calque reste en mémoire, la copie
-        // privée ne le reçoit pas à la fin.
-        const bool keep = !copy.empty() && !neost::lr::g_player.discardWrites;
-        if (scsi) m.bus.ttScsi.setWriteOverlay(true, keep);
-        else m.fdc.setAcsiWriteOverlay(true, keep);
-        if (!(scsi ? m.bus.ttScsi.mount(path) : m.fdc.mountAcsi(path, 0))) {
-            notify("Cannot mount the hard disk image", 5000, RETRO_LOG_ERROR);
-            return false;
-        }
-        // Ce qui distingue la copie de l'original, que les états portent (Acsi.hpp, « BASE »).
-        // Image déjà dans le dossier des sauvegardes (écrite à sa place), ou copie d'une autre
-        // taille : pas d'original, un état ne vaut que pour ce contenu.
-        if (copy == content
-            || !(scsi ? m.bus.ttScsi.setOverlayOrigin(content) : m.fdc.setAcsiOverlayOrigin(0, content))) {
-            logf(RETRO_LOG_WARN, "hard disk image without its original: save states need the disk unchanged\n");
-            if (scsi) m.bus.ttScsi.setOverlayStandalone();
-            else m.fdc.setAcsiOverlayStandalone(0);
-        }
-        (scsi ? m.bus.ttScsi.disks() : m.fdc.acsi()).rememberBases(g_s.hdBases);
-        what = std::string(scsi ? "SCSI hard disk " : "ACSI hard disk ") + fs::path(content).filename().string();
+        if (!mountHardDisk(m, machine, content, slots, what)) return false;
+    } else if (ext == ".iso") {
+        if (!mountCd(m, machine, content, what)) return false;
     } else if (ext == "/") {
         // Un jeu GEMDOS sans programme évident : son dossier en C:, le bureau ouvert.
         if (!m.gemdos.setDirectory(content)) { notify("Cannot mount the archive as C:", 5000, RETRO_LOG_ERROR); return false; }
@@ -2134,6 +2270,7 @@ bool loadContent(const char* path) {
         }
     }
 
+    if (!hdWhat.empty()) what += (what.empty() ? "" : " · ") + hdWhat;
     m.reset();
     g_s.latch.reset();
     g_s.av.reset();
@@ -2429,7 +2566,7 @@ RETRO_API void retro_get_system_info(retro_system_info* info) {
     std::memset(info, 0, sizeof *info);
     info->library_name = "NeoST";
     info->library_version = NEOST_VERSION_STR;
-    info->valid_extensions = "st|msa|dim|stx|ipf|m3u|prg|tos|ttp|app|gtp|stc|hd|vhd|raw|acsi|scsi|zip|7z|gz";
+    info->valid_extensions = "st|msa|dim|stx|ipf|m3u|prg|tos|ttp|app|gtp|stc|hd|vhd|raw|acsi|scsi|ide|iso|zip|7z|gz";
     info->need_fullpath = true;
     // Les archives sont à nous (util/Archive) : RetroArch n'en extrairait qu'un fichier,
     // et les autres disquettes d'un jeu, ou les données d'un programme, seraient perdues.
@@ -2772,7 +2909,8 @@ RETRO_API size_t retro_serialize_size(void) {
         // une marge reprise à chaque appel sur l'état du moment le tuait dès le boot.
         // Avec un disque dur, la place du calque d'écriture : 4 Mo de secteurs écrits,
         // large pour des sauvegardes de jeu ; au-delà, l'état ne tient plus (dit une fois).
-        const bool hardDisk = g_s.machine->fdc.acsiAnyImage() || !g_s.machine->bus.ttScsi.mountedPath().empty();
+        const bool hardDisk = g_s.machine->fdc.acsiAnyImage() || g_s.machine->bus.ttScsi.disks().anyImage()
+                              || g_s.machine->ide.disks().anyImage();
         std::size_t need = g_s.state.size() + g_s.machine->stateBasesBytes() + kTrayBytes + kPacerBytes + kOskBytes
                            + kInputBytes + kHostBytes;
         // Falcon : l'image du VIDEL est dans l'état (Videl::serialize) et sa taille suit le
@@ -2806,7 +2944,8 @@ RETRO_API bool retro_serialize(void* data, size_t size) {
     const std::size_t total = g_s.state.size() + (local ? 0 : g_s.machine->stateBasesBytes());
     if (total + kHostBytes + kInputBytes + kOskBytes + kPacerBytes + kTrayBytes > size) {
         logf(RETRO_LOG_WARN, "state of %zu bytes does not fit in %zu\n", total, size);
-        if (g_s.machine->fdc.acsiOverlayBytes() + g_s.machine->bus.ttScsi.overlayBytes() > kAcsiOverlayReserve && !g_s.overlayFullSaid) {
+        if (g_s.machine->fdc.acsiOverlayBytes() + g_s.machine->bus.ttScsi.overlayBytes()
+                + g_s.machine->ide.disks().overlayBytes() > kAcsiOverlayReserve && !g_s.overlayFullSaid) {
             g_s.overlayFullSaid = true;
             notify("Too much written to the hard disk for save states; close the content to keep the writes",
                    8000, RETRO_LOG_WARN);

@@ -30,14 +30,40 @@ Trois contraintes libretro sont plus dures que celles des frontends existants :
 
 Sur TT030, le module expose la ST-RAM et la TT-RAM à leurs adresses physiques,
 le moniteur ECL en 1280 × 960 et le bus SCSI. Une image `.scsi` sélectionne
-le TT en mode automatique. Les états comprennent la MMU, les caches, le 68882
+le TT en mode automatique. L'option *TT030 sound heard* fait entendre le haut-parleur
+interne (mono, coupé par le bit 6 du port A du PSG) au lieu des prises ligne ; hors état. Les états comprennent la MMU, les caches, le 68882
 et les secteurs modifiés dans le calque du disque. [Guide TT030](TT_BRINGUP.md)
 
-Le Falcon030 se choisit par l'option de machine. Ses options propres sont le moniteur
-couleur et le coprocesseur ; la NVRAM de son DS1287 sort en `RETRO_MEMORY_SAVE_RAM`, comme
-celle du TT. Une image de disque dur va à son 5380 ; son port IDE n'a pas encore d'extension
-de contenu. L'état comprend le DSP, le Crossbar et l'image du VIDEL, dont la taille suit le
-mode vidéo : la borne de `retro_serialize_size` réserve l'image la plus grande (1024 × 1024).
+**Plusieurs disques durs : une liste `.m3u`** (2026-12-04). Les images de disque dur d'une
+liste vont, dans l'ordre, aux cibles 0, 1, 2… de leur bus : SCSI 0 à 6 sur TT et Falcon
+(7 est l'initiateur), ACSI 0 à 7 ailleurs (`.acsi` force l'ACSI, sur le TT aussi), IDE
+maître puis esclave pour `.ide`. Le reste de la liste forme la liste des disquettes de Disc
+Control. Chaque disque a sa copie privée, son calque et sa base dans l'état, comme la cible
+0 avant lui. Format retenu plutôt qu'un sous-système libretro (`SET_SUBSYSTEM_INFO`) : une
+liste se charge comme un contenu ordinaire, se partage telle quelle au netplay et décrit en
+un fichier la machine entière (disquettes et disques durs). Une liste qui ne contient que des
+disques durs est admise ; `.scsi` y demande le TT et `.ide` le Falcon en machine automatique.
+Cas `scsi_targets` et `falcon_ide` de `tools/run_libretro.py` (EmuTOS 512 Kio,
+`roms/etos512us.img`, versionnée).
+
+**Disque compact : `.iso`** (2026-12-04). Une image ISO 9660 (blocs de 2 048 octets) va au
+lecteur de CD-ROM SCSI, sur l'ID 6 que les `CONFIG.SYS` de MetaDOS donnent en exemple
+(`Y:14`) ; elle se lit sans copie, le lecteur n'écrivant jamais. Seule, elle demande le
+Falcon030 en machine automatique, la machine des titres sur CD-ROM ; dans une liste `.m3u`,
+la machine suit les disques durs (`.scsi` : TT, `.ide` : Falcon), montés avant le lecteur.
+Un seul lecteur : une seconde image de la liste est laissée de côté, avec un message ; Disc
+Control ne change pas encore de disque compact (TODO). Un ST imposé refuse l'image. L'état
+porte l'identité du disque du lecteur. Cas `cdrom_iso` de `tools/run_libretro.py`.
+
+Le Falcon030 se choisit par l'option de machine, ou par un contenu `.ide`. Ses options
+propres sont le moniteur couleur, le coprocesseur et la sortie écoutée (*Falcon030 sound
+heard* : casque, moniteur ou haut-parleur interne, que le bit 6 du port A du PSG coupe ; hors
+état, elle change à chaud, comme `--falcon-output` du headless) ; la NVRAM de son DS1287 sort
+en `RETRO_MEMORY_SAVE_RAM`, comme celle du TT. Une image `.ide` va à son port IDE, dans
+l'ordre du disque ou au format du 68030 (reconnu à sa table de partitions,
+`io/FalconIde.hpp`) ; les autres images de disque dur vont à son 5380. L'état comprend le
+DSP, le Crossbar et l'image du VIDEL, dont la taille suit le mode vidéo : la borne de
+`retro_serialize_size` réserve l'image la plus grande (2048 × 1024).
 [Guide Falcon030](FALCON_BRINGUP.md#interfaces)
 
 Le 2026-11-25, le module existe : `src/libretro/neost_libretro.cpp`, bâti par
@@ -478,6 +504,10 @@ Aucun canal ne lui dit « mode mono » ou « 50 Hz ». Le tampon de NeoST le dit
 taille, parce qu'il garde une ligne par ligne de balayage. Au-delà de 300 lignes, c'est la
 mono à 71 Hz ; en deçà, la couleur à 200 lignes, avec ou sans bordures, zoom compris. Le seuil
 est celui du bureau.
+
+La hauteur ne dit plus tout depuis le TT et le Falcon : leur VGA dépasse 300 lignes en
+couleur. La passe « verre » garde donc, en automatique, la couleur de tout point coloré et
+ne blanchit que les points sans chroma (essai dans RetroArch du 2026-12-04).
 
 D'où le plan des shaders :
 

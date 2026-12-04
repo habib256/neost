@@ -66,6 +66,11 @@ public:
     // Phase du quartz 32 768 Hz dans la seconde émulée, de 0 à 32 767.
     uint16_t subsecondTicks();
     void     setDateTime(const DateTime& dt);
+    // Pose la date SANS toucher à la phase du diviseur : la prochaine seconde tombe où elle
+    // serait tombée (DS1287 du Falcon : seul DV remet la chaîne de décompte à zéro).
+    void     loadDateTime(const DateTime& dt);
+    // Recale la phase : `elapsed` cycles de la seconde en cours sont déjà écoulés.
+    void     restartSecond(int64_t elapsed);
     void     advanceSeconds(int64_t n);      // pont horloge hôte entre deux sessions, sans perte
 
     // Save-state : phase du diviseur 1 Hz + chiffres BCD + registres de banque. La
@@ -84,6 +89,7 @@ public:
 private:
     int hour24() const;
     void setHour24(int hour);
+    void setDigits(const DateTime& dt);
     void initFromHostTime(); // initialise la date comme Hatari (année GEMDOS depuis 1980)
     void catchUp();          // applique les secondes entières écoulées depuis baseCycle_
     void advanceWholeSeconds(uint64_t seconds); // cascade arithmétique, n=1 reste scalaire

@@ -32,11 +32,14 @@ namespace neost {
 // Falcon030 : le YM entre dans le codec par l'ADC et ressort par le DAC du Crossbar,
 // avec le DMA son et le DSP ([B] Falcon030 Service Guide C303062-001 § 2.2.2). La trame
 // rendue couvre [t0, t1) en unités du Scheduler (Machine::falconAudio).
+// TT030 : même structure, sans Crossbar (crossbar nul) ; seule `output` y sert, pour le
+// haut-parleur interne (cf. mixEmulatedFrame).
 struct FalconAudio {
     Crossbar* crossbar = nullptr;
     int64_t t0 = 0, t1 = 0;
     // Sortie analogique écoutée (Crossbar::Output) : 0 casque (stéréo, défaut), 1 moniteur,
     // 2 haut-parleur interne (mono, coupé par XSPKON). Hors état : choix de l'hôte.
+    // Sur TT : 0 sortie ligne (prises RCA), 2 haut-parleur interne coupé par PA6 du PSG.
     uint8_t output = 0;
 };
 

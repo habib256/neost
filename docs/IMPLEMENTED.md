@@ -221,8 +221,9 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
 - **Falcon030** (2026-11-28). Profil 68030, ST-RAM de 1, 4 ou 14 Mio, straps et contrôle de bus. Quatre balayages de lectures MMIO confrontés aux relevés matériels. NVRAM conservée dans la configuration de bureau, RTC et VIDEL. TOS 4.02 et 4.04 atteignent le bureau GEM sans disque et réagissent à la souris. [Configuration et relevés](FALCON_BRINGUP.md)
 - **Falcon030, VIDEL** (2026-12-04) :
   - Puce par instance (`core/Videl.cpp`) sur toute la plage `$FF8200-$FF82FF` et la palette `$FF9800` : base et compteur vidéo lisible et inscriptible, `$FF820A`, LOF, LWD, palette ST 12 bits (octet répliqué, [B] MC68030 UM table 7-5), `$FF8260` qui recharge LWD et VMD, défilement fin `$FF8264/65`, SPSHIFT, HHT…HEE, VFT…VSS, VCO, VMD, HHC et VFC suivant le faisceau.
-  - Image : 1, 2, 4, 8 plans, 16 bits RGB565 et overlay RGB555 + X ([B] Toolkit Video.1), palette ST ou Falcon selon le dernier registre écrit, banque de 16 couleurs [F], lignes doublées, entrelacé, bordures d'après HBE/HBB/HDB et VBE/VBB/VDB (aucune en mono), moniteurs VGA, RGB, TV et mono.
+  - Image : 1, 2, 4, 8 plans, 16 bits RGB565 et overlay RGB555 + X ([B] Toolkit Video.1), palette ST ou Falcon selon le dernier registre écrit, banque de 16 couleurs (bordure à l'entrée 0, [D] Falcon_MiSTer), lignes doublées, entrelacé, bordures d'après HBE/HBB/HDB, VCO bit 8 et VBE/VBB/VDB (aucune en mono), moniteurs VGA, RGB, TV et mono (bit 5 d'overlay en true color, [B] Toolkit Hardware.12) ; synchro externe relue (`$FF820A` bit 0, SPSHIFT bits 5-6), horloge externe sans genlock = image noire. True color sur VGA : pixel de 2 horloges, 1 si VMD bit 3 ([D] Falcon_MiSTer, « 124 Beers Later »).
   - Cadence : cycles par ligne et lignes par trame tirés de HHT, VFT, VCO et de l'horloge (25,175 MHz ou quartz du bus) ; HBL, Timer B (DE) et VBL suivent les lignes du VIDEL ; chaque ligne est rendue à la fin de son DE.
+  - Balayage : palette rejouée au pixel pendant le DE, mode de ligne (profondeur, palette ST ou Falcon, banque, LWD, défilement fin) latché au début du DE, pas de ligne selon le mode de chaque ligne et LOF pris en fin de ligne ; bordures haute, basse et latérales peintes à la fin de la trame au pixel daté (cas « raster » de `run_falcon_video.py`). Timings H et V et VMD verrouillés à la trame [F].
   - Selftest par table sur les modes de TOS 4.04 (`tests/videl_logic.cpp`) ; banc `tools/run_falcon_video.py` (modes posés par Setscreen, image comparée à la vérité terrain) ; [écarts avec Hatari](HATARI_DIVERGENCES.md).
 - **Falcon030, sauvegardes d'état** (2026-12-04) :
   - Sauvegarde, reprise, retour arrière et états autonomes libretro du Falcon ; formats ST, STE, Mega STE et TT inchangés.
@@ -231,14 +232,14 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   - Lignes GPIP3/5/7 re-dérivées au chargement, sans front ; calques IDE dans les états autonomes ; retour arrière refusé avec un disque IDE ou SCSI monté.
   - Juges : `tools/run_falcon_state.py` (empreintes après reprise identiques à l'exécution continue ; reprises au pas près dans une commande IDE, un DMA SCSI, un DMA son, le DSP en exécution), `--state-test-steps` et `--state-test-when` du headless, `neost-fuzz-state` (étage Falcon), selftest.
   - [Détail](FALCON_BRINGUP.md#sauvegardes-détat)
-- **Falcon030, interfaces** (2026-12-04) : GUI (coprocesseur et modèle, moniteur, IDE maître et esclave, SCSI, clés `falcon_monitor=`, `fpu_model=`, `ide=`, `ide2=` relues par `--from-cfg`) ; cœur libretro (machine Falcon030, moniteur, coprocesseur, NVRAM en SAVE_RAM, disque dur sur le 5380). [Détail](FALCON_BRINGUP.md#interfaces)
+- **Falcon030, interfaces** (2026-12-04) : GUI (coprocesseur et modèle, moniteur, IDE maître et esclave, SCSI, clés `falcon_monitor=`, `fpu_model=`, `ide=`, `ide2=` relues par `--from-cfg`) ; cœur libretro (machine Falcon030, moniteur, coprocesseur, sortie écoutée, NVRAM en SAVE_RAM, disque dur sur le 5380, `.ide` au port IDE, disques multiples par liste `.m3u`). [Détail](FALCON_BRINGUP.md#interfaces)
 - **Falcon030, port IDE et horloge** (2026-12-04) :
   - IDE `$F00000-$F0003F` : maître et esclave ATA sur images brutes (`--ide`, `--ide2`), d'après le brouillon ATA-1 X3T10/791D rév. 4c [B]. IDENTIFY, READ/WRITE SECTORS et MULTIPLE, SET MULTIPLE, VERIFY, SEEK, RECALIBRATE, INITIALIZE, DIAGNOSTIC, READ/WRITE BUFFER, énergie, SET FEATURES ; SRST, nIEN ; esclave absent selon la méthode 1 d'ATA-2/3.
   - Câblage [B] du schéma rév. A : registre sur A4-A2, CS1 sur A5, registres 8 bits aux adresses impaires, données en cycles 16 bits sans croisement (le support est retourné par paires vu du 68030), INTRQ en ET avec le FDC sur GPIP5, RESET- tenu par IOA7 du PSG.
   - TOS 4.04 amorce le secteur racine du maître ; EmuTOS 512k monte C: et lance son dossier AUTO (`tools/run_falcon_ide.py`).
-  - DS1287 : registre C (PF, AF, UF, IRQF) par scrutation, alarmes avec code indifférent, DSE au premier dimanche d'avril [B] DS12887 ; IRQ non câblée et RESET à la mise sous tension seulement [B] schéma feuille 2.
-  - Images IDE au format du 68030 reconnues à leur table AHDI, mots retournés à l'accès. NVRAM d'usine selon le moniteur et le bit PAL de la ROM (RGB/TV `$010A` + PAL, VGA `$001A`) ; seconde du DS1287 sur l'horloge exacte du bus.
-  - Sortie son écoutée au choix (casque, moniteur, haut-parleur coupé par XSPKON ; headless `--falcon-output`).
+  - DS1287 : registre C (PF, AF, UF, IRQF) par scrutation, alarmes avec code indifférent, DSE au premier dimanche d'avril [B] DS12887 ; copie interne et copie utilisateur (SET fige la seconde, le décompte continue, l'heure écrite sous SET passe au retour de SET), première mise à jour 500 ms après DV = 010 [B] DS12887 p. 7-8 ; IRQ non câblée et RESET à la mise sous tension seulement [B] schéma feuille 2.
+  - Images IDE au format du 68030 reconnues à leur table AHDI, mots retournés à l'accès ; ordre imposable (`--ide-order`, page Hard disks du GUI et clés `ide_order=`/`ide2_order=`, option libretro `neost_ide_order`) ; partitions IDE comptées pour le GEMDOS hôte. NVRAM d'usine selon le moniteur et le bit PAL de la ROM (RGB/TV `$010A` + PAL, VGA `$001A`) ; seconde du DS1287 sur l'horloge exacte du bus.
+  - Sortie son écoutée au choix (casque, moniteur, haut-parleur coupé par XSPKON ; headless `--falcon-output`, page Sound du GUI et clé `falcon_output=` relue par `--from-cfg`).
 - **Falcon030, SCSI** (2026-12-04) :
   - Le 53C80 sert de port disque dur par le DMA ST en mode HDC. Le registre vient des bits 2-0 de `$FF8606` ([B] schéma rév. A, feuille 7). Sept cibles sur images brutes (`--scsi [N:]IMG` en headless).
   - DMA par l'adresse et le compteur du DMA disquette, sur 14 bits ([C] EmuTOS), débit plafonné à 2 Mo/s ([B] SG § 2.3.1). IRQ de phase vers GPIP5 en ET avec le FDC et l'IDE, EOP inactif, reset par XRESET. Adresse de fin +16 quand DATA IN est coupée ([D] Hatari).
@@ -247,6 +248,13 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   - Section d'état `falcon-scsi` (5380 et protocole), identité des médias dans l'en-tête.
   - GPIP1 et GPIP2 ne suivent plus DCD et CTS ([B] SG § 2.3.3.2 : ACK de l'imprimante, « MIDI »). Repos haut, [F].
   - [Détail](FALCON_BRINGUP.md#disque-scsi)
+- **Lecteur de CD-ROM, TT et Falcon** (2026-12-04) :
+  - Jeu de commandes MMC commun (`io/CdRom`) sur image ISO 9660 en lecture seule : TEST UNIT READY, REQUEST SENSE, INQUIRY, READ CAPACITY, READ(10/12), READ CD, SEEK, READ TOC (formats 0, 1, 2), READ SUB-CHANNEL, READ HEADER, MODE SENSE/SELECT, PREVENT, START STOP, MECHANISM STATUS ; unit attention à la mise sous tension, au RST du bus SCSI et au changement de disque ([B] SCSI-2 10L, SFF-8020i 2.6, MMC 10A). Pas d'audio.
+  - ATAPI sur l'IDE du Falcon (`--ide-cd ID=ISO`) : signature 14h/EBh, IDENTIFY PACKET DEVICE, PACKET et blocs DRQ bornés par le compte d'octets, raison d'interruption, DEVICE RESET ([B] ATA/ATAPI-4 r18).
+  - Cible SCSI de type 5 sur le 5380 du TT et du Falcon (`--scsi-cd ID=ISO`), formes de 6 octets et descripteur de bloc en plus.
+  - Juges : `tools/run_cdrom.py` (ISO forgée parcourue par une cartouche 68030 sur les quatre branchements, reprise d'état en pleine commande), `tests/cdrom_logic.cpp`. Pilotes réels : MetaDOS 2.3 + `FALCON.BOS` (Falcon, TOS 4.04 et EmuTOS) et MetaDOS 2.60 + `CDARGEN.BOS` (TT, EmuTOS) lisent le fichier témoin à l'octet.
+  - Setters `Machine::connectIdeCdRom`, `changeIdeCdRom`, `connectScsiCdRom`, `changeScsiCdRom`, `disconnectScsiCdRom`. Page Hard disks du GUI (brancher, insérer, éjecter, forcer), clés `ide_cd=`, `ide2_cd=`, `scsi_cd=ID:ISO` relues par `--from-cfg`, contenu `.iso` du cœur libretro (SCSI ID 6). MetaDOS 2.60 + `CDARGEN.BOS` lit aussi le témoin exact sous TOS 3.06 depuis la rafale de cache réservée à la TT-RAM. [Détail](FALCON_BRINGUP.md#lecteur-de-cd-rom)
+- **IDE du Falcon, resets** (2026-12-04) : le reset logiciel efface la traduction et le mode MULTIPLE, sauf SET FEATURES 66h pour ce dernier ([B] ATA-1 § 8.1 et § 9.23) ; un maître seul reste occupé 450 ms après RESET- ([B] ATA-1 § 6.3.4).
 - **Falcon030, socle matériel** (2026-12-04) :
   - Interruptions : niveaux 6 (MFP et HREQ du DSP), 5 (SCC), 4 et 2 du COMBO ([B] Service Guide § 2.1.5.2). À l'IACK de niveau 6, le DSP passe avant le MFP ([D]).
   - Entrées du MFP : HREQ sur GPIP3, FDC, IDE et SCSI sur GPIP5, SNDINT sur GPIP7, SOUNDINT sur TAI ([B] § 2.3.3.2 et schéma rév. A).
@@ -256,11 +264,13 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   - `$FF8006` donne le moniteur mono, RGB, VGA ou TV (`--monitor`). MC68882 optionnelle (`--fpu`, cookie `_FPU`).
   - Disquette : lecture octet du DMA sans bus error ([A] relevés `fal_*_b`), densité HD par `$FF860E`, horloge FCCLK.
   - DSP56001 dans la machine :
-    - port hôte `$FFA200-$FFA207` ;
+    - port hôte `$FFA200-$FFA207`, port de 8 bits pour le 68030 (DSACK0, [B] schéma feuilles 11 et 13), quatre horloges par octet ([B] MC68030 UM § 7.2.8 + [F] une attente) et DSP rattrapé à la fin du cycle de chaque octet ; rafales sans poignée de main vérifiées (cas 5 de `run_falcon_dsp.py`, sous TOS 4.04 ou EmuTOS 512 Kio) ;
     - reset par IOA4 du PSG ([B] schéma feuille 2), oscillateur propre de 32 MHz ;
     - saut exact des boucles d'attente ;
-    - TOS 4.04 y charge son noyau au démarrage ; `Dsp_ExecBoot` et `Dsp_BlkUnpacked` sont vérifiés depuis un programme AUTO.
-  - Crossbar câblé : MMIO `$FF8900-$FF8943`, `Scheduler::XBAR`, SSI du DSP, son par `Crossbar::render` dans les frontends. Une rampe 16 bits du DMA son est vérifiée dans `--sound-dump`.
+    - TOS 4.04 y charge son noyau au démarrage. Sont vérifiés depuis des programmes AUTO : `Dsp_ExecBoot`, `Dsp_BlkUnpacked`, `Dsp_LoadProg` et `Dsp_LodToBinary` sur des `.LOD`, `Dsp_ExecProg`, `Dsp_SetVectors` sous charge (1000 mots reçus, 500 envoyés), `Dsp_IOStream`, `Dsp_BlkHandShake` (`run_falcon_dsp.py`).
+  - DSP56001, périphériques (2026-12-04) : SCI complet ([B] UM § 11.2 ; broches non reliées sur le Falcon, [B] Toolkit Hardware.26), états d'attente du BCR, mode réseau du SSI à huit créneaux. `Dsp_GetWordSize`, `Dsp_GetProgAbility`, `Dsp_Hf0`-`Dsp_Hf3`, `Dsp_HStat`, `Dsp_TriggerHC`, `Dsp_BlkWords`, `Dsp_BlkBytes`, `Dsp_DoBlock`, `Dsp_MultBlocks` vérifiés sous TOS 4.04 (cas 4 de `run_falcon_dsp.py`).
+  - ADC du codec vers la matrice (2026-12-04) : PSG daté (sonde `PsgAdcTap`) ou micro selon `$FF8938`, gain `$FF8939`, saturation dans `$FF893C` ; enregistrement du PSG par `devconnect` vérifié sous TOS 4.04 (cas 4 de `run_falcon_sound.py`). Micro injectable (`--falcon-mic`), horloge externe (`--falcon-ext-clock`).
+  - Crossbar câblé : MMIO `$FF8900-$FF8943`, `Scheduler::XBAR`, SSI du DSP, son par `Crossbar::render` dans les frontends. Une rampe 16 bits du DMA son est vérifiée dans `--sound-dump`, de même qu'une rampe du DSP par le SSI, reliée au DAC par `devconnect` sous TOS 4.04 (`run_falcon_sound.py`), en mode normal et en mode réseau. L'émission du SSI se charge au début de son créneau et le DSP ne dépasse jamais un créneau non servi (EPlay 1.69 : MP3 et WAV sur le DSP égaux à l'oracle Hatari).
   - [Détail](FALCON_BRINGUP.md#socle-matériel-2026-12-04)
 
 ## Vidéo (Shifter)
@@ -685,13 +695,14 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
 - **Périphériques TT** (2026-11-28). Deux MFP, SCC, SCU, calendrier MC146818A et NVRAM sur pile. Le NCR5380 amorce une image SCSI AHDI et transfère des secteurs en TT-RAM. Le SCC échange des trames SDLC entre deux invités. Le contrôleur AJAX lit les disquettes HD et le profil historique accepte les disquettes DD. [Preuves et bancs](TT_BRINGUP.md)
 - **TT-medium et TT-low** (2026-11-28). Le profil TT affiche les modes couleur natifs 640 × 480 à quatre plans et 320 × 480 à huit plans. TOS 3.06 UK atteint le bureau GEM dans chacun des deux modes. [Recette et comparaisons](TT_BRINGUP.md)
 - **Son DMA du TT** (2026-12-04). Cadencé par le quartz maître : 50 337 Hz et ses divisions par 2, 4 et 8. [Preuves](TT_BRINGUP.md#son-dma-et-cache-des-es)
+- **Haut-parleur interne du TT** (2026-12-04). Sortie mono choisissable (`--tt-output speaker`, libretro, page Sound du GUI et clé `tt_output=`), coupée par PA6 du PSG. [Source](TT_BRINGUP.md#son-dma-et-cache-des-es)
 - **CIIN du 68030 sur TT** (2026-12-04). E/S, cartouche et VME jamais servis par le cache de données. [Preuves](TT_BRINGUP.md#son-dma-et-cache-des-es)
 - **DMAC SCSI du TT** (2026-12-04). b et z effacés à la lecture, DMA coupé sur erreur de bus et en fin de compte. [Banc](TT_BRINGUP.md#registre-de-contrôle-du-dmac-et-cibles-multiples)
 - **Ring Indicator du TT** (2026-12-04). GPIP3 du second MFP, actif bas, par `Machine::setTtRingIndicator`. [Source](TT_BRINGUP.md#ports-série-serial-1-serial-2-et-modem-2)
 - **Cible SCSI-2 du TT** (2026-12-04). START STOP UNIT, VERIFY(10), MODE SENSE 03h et 3Fh, MESSAGE REJECT des messages étendus. [Détail](TT_BRINGUP.md#commandes-et-messages-de-la-cible)
-- **Sept cibles SCSI** (2026-12-04). Headless, `neost.cfg` et interface ; pas encore libretro. [Détail](TT_BRINGUP.md#registre-de-contrôle-du-dmac-et-cibles-multiples)
+- **Sept cibles SCSI** (2026-12-04). Headless, `neost.cfg`, interface et libretro (liste `.m3u`). [Détail](TT_BRINGUP.md#registre-de-contrôle-du-dmac-et-cibles-multiples)
 - **MC68881 sur demande** (2026-12-04). `--fpu 68881` sur TT et Falcon ; MC68882 par défaut. Cadre FSAVE de 24 ou 56 octets. [Source](TT_BRINGUP.md#coprocesseur)
-- **Ports série du TT** (2026-12-04). Captures de Serial 1 et Serial 2, modem Hayes sur Serial 1. [Banc](TT_BRINGUP.md#ports-série-serial-1-serial-2-et-modem-2)
+- **Ports série du TT** (2026-12-04). Captures de Serial 1 et Serial 2, modem Hayes sur Serial 1 ou sur Modem 2 (DCD, DTR, appel entrant sur RI). [Banc](TT_BRINGUP.md#ports-série-serial-1-serial-2-et-modem-2)
 - **Frontends du TT** (2026-12-04). NVRAM dans libretro, lecteur DD ou HD dans l'interface, `neost.cfg` et libretro. [Détail](TT_BRINGUP.md#lecteur-de-disquette-dd-ou-hd)
 
 ## Interruptions (MFP 68901)
@@ -1514,6 +1525,9 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   n'importe quel lecteur (A: compris, rien n'est écrit sur la disquette). Sans
   `--gemdos`, la cartouche système est posée sans lecteur. TOS ≥ 1.04 et EmuTOS ;
   vérifié sous TOS 1.04, 2.06 et EmuTOS 192 (EMail 1.56 lancé depuis A:).
+  Falcon sous TOS 4 (2026-12-04) : la résolution du `#E` de l'INF intégré est le mode de
+  démarrage de la NVRAM, et non plus la basse résolution ST (EPlay 1.69 démarre en
+  640 × 480).
   Sur le web, `neost_set_autostart` prépare la configuration du prochain
   démarrage à froid. Le TOS exécute le C-INIT de la cartouche système, puis
   le bureau lit l'INF virtuel. Le montage et le démarrage attendent la fin
@@ -2499,7 +2513,10 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   porteuse). Débloque STiK/STinG (SLIP/PPP), terminaux, BBS. Depuis le 2026-11-11 :
   `ATDT` asynchrone (résultat à la trame suivante, tout caractère pendant la numérotation
   l'annule), chute de DTR selon `AT&D0-3` (défaut `&D2`), reset du ST = DTR au repos =
-  raccroché, lignes AT à commandes multiples (`neost-modem-test`). S'appuie sur
+  raccroché, lignes AT à commandes multiples (`neost-modem-test`). Depuis le 2026-12-04 :
+  canal B du SCC (`--modem-port modem2`, DCD dans RR0, DTR de WR5) et appel entrant
+  (`--modem-listen`, `RING`, RI, `ATA`, `ATS0`), aussi dans le GUI (page Network, clés
+  `modem_port=` et `modem_listen=`). Sur le MFP, s'appuie sur
   **`Mfp::receiveByte`** — injection RX **cadencée** au débit série (`Scheduler::SERIAL_RX`,
   IRQ RxFull par octet). Vérifié `MODMTEST.TOS` ↔ serveur TCP local.
 - **EtherNEC — NE2000 sur le port cartouche** (`io/Ne2000`, `--ethernec`) : carte réseau
@@ -2540,6 +2557,7 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
 
 - **Explorateur de bitmaps** (2026-11-12, débogueur, `core/BitmapView`) : RAM en 1/2/4 plans, palette
   courante ou gris, zoom ×1-×8, suit l'écran (base vidéo, résolution, largeur STE) ; lecture sans effet de bord.
+  Sur Falcon (2026-12-04), suit le VIDEL : 1/2/4/8 plans ou 16 bits RGB565, pas LWD + LOF, palette STE ou Falcon.
 - **Carte de chaleur des accès mémoire** (2026-11-29, débogueur et headless, `core/HeatMap`,
   `core/HeatMapView`) : lectures, écritures et exécution du CPU et accès des autres maîtres (blitter,
   DMA disque, son DMA, transferts hôte) par mot de ST-RAM, TT-RAM, ROM, cartouche et E/S ; fraîcheur
@@ -2552,6 +2570,13 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   `[lo, hi]` de taille quelconque, arrêt après une lecture, une écriture ou les deux, un test
   d'intervalle par accès ; mot ou long à cheval sur une borne compris, flux d'instructions exclu.
   Liste du débogueur et `neost-headless --watch LO-HI[:r|w|rw]`. → `DEV.md` § Carte de chaleur.
+- **TT030 et Falcon030 sur tous les frontends** (2026-12-04, profils expérimentaux) : EmuTOS
+  512 Ko (`etos512us`, `etos512fr`) embarqué dans les paquets de bureau, le paquet libretro
+  (`firmware2` du `.info`), l'APK et le paquet web. Android : entrées TT030 et Falcon030 de la
+  page ROM, réglages RAM, moniteur et sortie écoutée (`machine.cfg`). Web : `?machine=tt|falcon`,
+  RAM du modèle, `?monitor=vga|rgb|tv`. Borne : `machine=` de `neost.cfg`. Image du VIDEL et du
+  TT à taille variable sur GLES2, aspect commun au bureau, au web et à la borne. Bancs :
+  `check_web_jspi.mjs --only machines`, `smoke_package.sh` (phase 2b), étape CI du job `pixel`.
 - **Web : démos embarquées** (2026-11-18) : sept démos (Blue Period retirée le 2026-11-25), chacune lancée dans la configuration où elle
   a été jouée sous EmuTOS FR (machine, RAM, 50 Hz) par `?demo=` + argv ; écartées celles qui n'y
   tournent pas. Banc `check_web_jspi.mjs --only demos`.

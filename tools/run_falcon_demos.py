@@ -1,0 +1,287 @@
+#!/usr/bin/env python3
+"""Démos de la scène sur le Falcon030 et le TT030 : lancement par le disque GEMDOS hôte,
+empreintes d'images à des trames fixes, et cas forgés qui ne dépendent d'aucun média.
+
+Deux parties :
+  1. Cas forgés (toujours joués quand la ROM est là) : ce que les démos du corpus ont
+     révélé, réduit à un programme généré ici. Code 77 si aucune ROM privée n'est présente.
+  2. Corpus (facultatif) : les démos téléchargées (freeware, jamais versionnées ; URL,
+     auteurs et SHA-256 dans docs/TEST_SOFTWARE.md § Démos Falcon et TT). Le dossier est
+     donné par --corpus ou NEOST_DEMO_CORPUS ; sans lui, la partie se saute en le disant.
+     Chaque titre est lancé par --gemdos/--auto comme sous Hatari (--harddrive/--auto), et
+     l'empreinte de chaque capture est comparée à celle relevée (échelon `snapshot` de
+     docs/REFERENCE_LADDER.md : « n'a pas bougé », pas « fidèle »). Les verdicts de
+     fidélité sont dans docs/CASE_STUDIES.md, titre par titre.
+
+  python3 tools/run_falcon_demos.py                       # cas forgés (+ corpus s'il existe)
+  python3 tools/run_falcon_demos.py --corpus DIR --record # relève les empreintes du corpus
+"""
+import argparse
+import hashlib
+import math
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from run_libretro import write_prg
+
+ROOT = Path(__file__).resolve().parent.parent
+HEADLESS = ROOT / "build" / ("neost-headless.exe" if sys.platform == "win32" else "neost-headless")
+ROMS = ROOT / "roms"
+
+
+def run(args, timeout=600):
+    r = subprocess.run([str(HEADLESS), *map(str, args)], capture_output=True, text=True,
+                       timeout=timeout)
+    return r.returncode, r.stdout + r.stderr
+
+
+# -----------------------------------------------------------------------------
+#  Cas forgés
+# -----------------------------------------------------------------------------
+def relative_open_program():
+    """Super(0), Fopen("DRVT.DAT", 0) SANS lecteur, D0 en $600, témoin « DRVO » en $604 si
+    le fichier s'ouvre. Lancé de C: par le bureau, il exige que le lecteur courant soit C:."""
+    words = [0x42A7, 0x3F3C, 0x0020, 0x4E41, 0x5C8F,      # Super(0)
+             0x4267, 0x487A, 0x001C,                        # clr.w -(sp) ; pea name(pc)
+             0x3F3C, 0x003D, 0x4E41, 0x508F,                # Fopen
+             0x21C0, 0x0600,                                # move.l d0,$600.w
+             0x4A80, 0x6B08,                                # tst.l d0 ; bmi.s fin
+             0x21FC, 0x4452, 0x564F, 0x0604,                # move.l #'DRVO',$604.w
+             0x60FE]                                        # bra.s *
+    name = b"DRVT.DAT\0\0"
+    words += [int.from_bytes(name[i:i + 2], "big") for i in range(0, len(name), 2)]
+    return words
+
+
+def case_relative_open(rom):
+    """TOS 4.0x : un programme lancé de C: ouvre un fichier relatif sur C:.
+
+    [C] TOS 4.02/4.04 exécutés : Dgetdrv rend 2, mais l'octet $37 (p_curdrv) de la basepage
+    reste 0 ; GemdosHd le lisait et envoyait la requête à A: (EPTHNF, la démo rendait la
+    main au bureau : EKO System, Electric Night, in2ition…)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        d = Path(tmp)
+        write_prg(d / "DRV.PRG", relative_open_program())
+        (d / "DRVT.DAT").write_bytes(b"NEOST")
+        rc, log = run([rom, "--machine", "falcon", "--mem", "4m", "--monitor", "rgb", "--no-disk",
+                       "--gemdos", d, "--gemdos-ro", "--auto", "C:\\DRV.PRG", "--frames", "2400",
+                       "--probe", "d0=600:4", "--probe", "ok=604:4", "--probe-every", "2400"])
+    m = re.findall(r"probe frame=2400 .*d0=0x([0-9A-Fa-f]+) ok=0x([0-9A-Fa-f]+)", log)
+    if rc or not m:
+        return False, f"run failed (rc={rc})\n{log[-2000:]}"
+    d0, ok = int(m[-1][0], 16), int(m[-1][1], 16)
+    if ok != 0x4452564F:
+        return False, f"Fopen(\"DRVT.DAT\") from C: returned D0=${d0:08X} (expected a handle)"
+    return True, f"Fopen relative to C: -> handle {d0}"
+
+
+FORGED = [("tos4-relative-open", ("tos404.img", "tos402.img"), case_relative_open)]
+
+
+# -----------------------------------------------------------------------------
+#  Corpus
+# -----------------------------------------------------------------------------
+# Archives du corpus (docs/TEST_SOFTWARE.md § Démos Falcon et TT) : dossier d'extraction
+# relatif au corpus et SHA-256 de l'archive, vérifié quand l'archive est posée à côté
+# (DIR/archives/<nom>), sinon seulement le dossier extrait.
+ARCHIVES = {
+    "django01-final.zip": "7b80fe6819f99e0388b2a7f5d4fc0add7e82f24964a57c3a1f1b4827d6c0539c",
+    "r_u_exp.zip": "40fb02d796c6d0b5d5420a07681b707d2e0869c32850c90abb3d7c86a3ea057f",
+    "ELECTRIC.ZIP": "e74a0daaafb7abc4df1d0fe2c2cf7d9f2b56649fc0ebf6e0d7560e9820274b1a",
+    "in2ition.zip": "6691a592e38660abfef3d2bc2cac1f76d9c65ae91c7895f0d8482e9abae014aa",
+    "JOY11.ZIP": "72f5f7e039600308e1fb3ccb2cdb7a19ed9f91f5301256d554d872ec76b32f08",
+    "1600x600.zip": "8d29c72908bf1d2ae665ff3cc7ded93e6bf120f3eb5991e15ec89b7b954a9645",
+    "exosys.zip": "1d09c50f38be60ecd6621cfe53a5f174f41d68cec3f04aaf36268b1838da9fcc",
+    "hmmm.zip": "33f58c6f69ea1e785f6a661c5878f9dfc580ddb90fcee4643cfe6873c56ddf86",
+    "sono1_2.zip": "46553d544df743be2bb6b5cd471a03c6bb5ba270888d11f4e1ea3dab0480b4f8",
+    "BLUBB.ZIP": "90c1ed85cd9a2345384aee705164643eb727f63542d0bbcfb1b34efc379ec242",
+    "bladerun.zip": "248353d735004ecad1d8dfc7b802b7603b06630079961940d9da389a999d2c71",
+    "warum.zip": "0a59b93cf118c1b01849063027532ac7a85f1630b0af9d2238452f75d40455c0",
+    "autoverb.zip": "6071c1a8e7910f9b26ba91de1eb46536a006ecdbce2847ebd59cdb77addb4cb6",
+    "obnox.zip": "285985e8147cc4602b8b02e181d427f064a97b9bf307ee6995d1af0b399b46aa",
+    "ENRAGE.ZIP": "8e8f556e43e6cb0b1486021fd442cd9fcce58117a51b634fe69064c976be4967",
+    "Lockup_v13.zip": "27fb4a54c12f33eadef553ce146574358ec847bbe7bb0823af7e171c56b3fe58",
+    "BEAMS_V01.ZIP": "80b7a9c063b06f11bc4a21bc1e7b97f2f6ee9136a57b42831bf567bd90e857f8",
+    "delta.zip": "a2b86bf34ef20edc7e458027f66d2d41c5d164455db346362050989be0f3348c",
+    "YEPYHA.ZIP": "450ebde719ea08c50b2d4e1fa0a55f80429c604fb0f4e1f12f9c066a4efd66d2",
+    "xtasie.zip": "30d75fec3eea19702d8ddfa68c6cb8b0bed8ba05889add0c10664574f8d0bd58",
+    "whirl.zip": "52f83db26fba48417729ae102cfd89c82c67ce2ba457ebe980e157a76995f7a8",
+    "124beers.zip": "01ca95fd656c241105eb3ee3075f93bab0787b48aed09b226de13aa73ce7c29d",
+    "chaosad.zip": "2d817dcefb26d38e6e9e9016ac1264802f0d377671e1a2888b8bd70cf546b29d",
+    "agony.zip": "3a855ea717cbc028fbecb414effc4e95812451f2b2c1b3a73d9122f18b62f11e",
+    "tt_hires.zip": "514921f633dbaac72c589f73c89c6b273e3c87e32eeec91ccb4a1e99dc4ffc0f",
+    "dynamite.zip": "a1acf940f30c04bb1c97c642245aa4428bc4d966a5eefe49efe510c34e8439ba",
+    "GLASSTRO.ZIP": "a37517d4a490937139111e97fbb53008043267c7fd2910b16c9f969db9a3fdb2",
+    "MANDEL.ZIP": "fa3146f976dea1b83c3ffdd5e1a3da190dcfed2f1761d72e3d2675644a248673",
+    "TTNOISE.ZIP": "d8592fc1eef76ac7374ce05b3df4769c10fed11fba7c4abf53d147a16466d01c",
+    "monscape.zip": "d8511d8d84a7d72393e024b383151e8ef2c19a856935594bb65a2f954d44ea5b",
+    "elegant.zip": "3287f3a211b0bba7efc3dbe5d3134b9e70076a5a8a4dc2a726df0b083a52cfda",
+}
+
+# Titres rejoués. Champs : machine, rom, moniteur (Falcon), options du headless, dossier
+# dans le corpus, programme lancé de C:, empreintes {trame: sha256[:16] de la capture PPM}.
+# Les empreintes sont un échelon `snapshot` ; le verdict de fidélité est dans
+# docs/CASE_STUDIES.md. --record les réimprime.
+TITLES = {
+    # Falcon030, TOS 4.04, RGB
+    "django":   dict(machine="falcon", rom="tos404.img", dir="falcon/django01-final", prg="DJANGO01.PRG",
+                     frames={2400: "f939eedd3e668b1c", 3600: "02e0e1518e38b5f1"}),
+    "ruexp":    dict(machine="falcon", rom="tos404.img", dir="falcon/r_u_exp/r_u_exp", prg="R_U_EXP.TOS",
+                     frames={2400: "f97e4bd8f6a0773d", 3000: "e2d08da4f00e8020", 4200: "e5ffa2a627bc8f32"}),
+    "electric": dict(machine="falcon", rom="tos404.img", dir="falcon/electric/ELECTRIC.NGT", prg="ELECTRIC.PRG",
+                     frames={1800: "6465fec24ab90f45", 3000: "477a822d330350a1", 4800: "ca60705e2a3d721d", 6000: "766aee4f996d9d6d"}),
+    "w1600":    dict(machine="falcon", rom="tos404.img", dir="falcon/1600x600/1600X600", prg="1600X600.PRG",
+                     opts=["--key-hold", "10", "--keys-at", "2000", " ", "--keys-at", "2300", " "],
+                     frames={3000: "874efcdcc07ab9bc"}),
+    "obnox":    dict(machine="falcon", rom="tos404.img", dir="falcon/obnox/obnox", prg="OBNOXI.PRG",
+                     frames={2400: "08b0afd9fa3f8702", 3600: "caef9ba72d7f018e"}),
+    "beams":    dict(machine="falcon", rom="tos404.img", dir="tt/beams_v01/beams", prg="BEAMS.PRG",
+                     frames={3000: "24b22f5e01e67853", 4200: "8abd97e3b088d628"}),
+    "yepyha":   dict(machine="falcon", rom="tos404.img", dir="falcon/yepyha/YEPYHA", prg="YEPYHA.TOS",
+                     frames={3000: "ad6e83345dca9513", 4800: "81870e10e4370090"}),
+    "hmmm":     dict(machine="falcon", rom="tos404.img", dir="falcon/hmmm/HMMM/HMMM", prg="HMMM.TOS",
+                     frames={3000: "54cc854ed2a80e03", 4200: "1789c7bea867b405"}),
+    "ekosys":   dict(machine="falcon", rom="tos404.img", dir="falcon/exosys/EKOSYS", prg="SYSTEM.PRG",
+                     frames={3600: "f34c616e71da35f2", 5400: "9789b1deeaec7d43"}),
+    "enrage":   dict(machine="falcon", rom="tos404.img", dir="falcon/enrage/ENRAGE", prg="AVENA_DC.PRG",
+                     opts=["--key-hold", "10", "--keys-at", "2000", " "], frames={3600: "85ff2875977750b2", 6000: "a7b79cec05130aaa"}),
+    "whirl":    dict(machine="falcon", rom="tos404.img", dir="falcon/whirl/XTREAM", prg="WHIRPOOL.PRG",
+                     frames={4000: "320b34c6b77266fd", 6000: "4e9721a99fbaf5b9"}),
+    # TT030, TOS 3.06 UK, VGA
+    "tthires":  dict(machine="tt", rom="tos306uk.img", dir="tt/tt_hires", prg="TT_HIRES.PRG",
+                     frames={2500: "611c6c7c83e6c57f", 4500: "2f19a246acc24530"}),
+    "dynamite": dict(machine="tt", rom="tos306uk.img", dir="tt/dynamite/dynamite", prg="DYNAMITE.PRG",
+                     frames={2500: "f5f9b656690ec6a7", 4000: "44f03a1851c1cdc6"}),
+    "glasstro": dict(machine="tt", rom="tos306uk.img", dir="tt/glasstro/GLASSTRO", prg="GLASSTRO.PRG",
+                     frames={2500: "9cc7a4e9f4e33a03"}),
+    "mandel":   dict(machine="tt", rom="tos306uk.img", dir="tt/mandel/MANDTSCC", prg="256MBROT.PRG",
+                     frames={2500: "d8f22e18468c8ab5"}),
+}
+
+
+def frame_hash(ppm: Path) -> str:
+    """Empreinte de la capture entière (en-tête PPM compris : la taille compte)."""
+    return hashlib.sha256(ppm.read_bytes()).hexdigest()[:16]
+
+
+def run_title(corpus, tid, spec, keep):
+    romp = ROMS / spec["rom"]
+    if not romp.exists():
+        return None, f"ROM {spec['rom']} absent"
+    d = corpus / spec["dir"]
+    if not d.is_dir():
+        return None, f"{spec['dir']} absent from corpus"
+    machine = spec["machine"]
+    args = [romp, "--machine", machine, "--mem", "4m", "--no-disk", *spec.get("opts", [])]
+    with tempfile.TemporaryDirectory() as tmp:
+        if machine == "falcon":
+            # Bureau de départ en ST basse, comme l'INF intégré de Hatari : depuis 1ee68297,
+            # le #E de l'INF virtuel suit le mode de démarrage de la NVRAM ($010A sur RGB,
+            # 640 × 400 entrelacé), où Are You Experienced? rend aussitôt la main.
+            cfg = Path(tmp) / "stlow.cfg"
+            cfg.write_text(f"falcon_nvram={falcon_nvram_hex(0x00A2)}\n")
+            args = [romp, "--from-cfg", cfg, *args[1:], "--monitor", spec.get("monitor", "rgb")]
+        return run_title_args(corpus, tid, spec, keep, d, args, machine)
+
+
+def falcon_nvram_hex(boot_mode):
+    """Image NVRAM (octets 14-63) d'usine de NeoST, mode de démarrage `boot_mode` (mot
+    Vsetmode, octets 28-29), checksum Atari ([C] TOS 4.02 $E021F8 : somme de $0E..$3D)."""
+    b = [0] * 64
+    b[22], b[23], b[30] = 0x11, ord("."), 0x87
+    b[28], b[29] = boot_mode >> 8, boot_mode & 0xFF
+    total = sum(b[14:62]) & 0xFF
+    b[62], b[63] = (~total) & 0xFF, total
+    return "".join(f"{x:02X}" for x in b[14:64])
+
+
+def run_title_args(corpus, tid, spec, keep, d, args, machine):
+    if machine != "falcon":
+        # TOS 3.06 : Espace saute le test de la TT-RAM (cf. run_tt_boot.py).
+        args += ["--tt-ram", "4m", "--scancode-at", "800", "39"]   # $39 = Espace
+    frames = sorted(spec["frames"])
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(keep) if keep else Path(tmp)
+        out.mkdir(parents=True, exist_ok=True)
+        # --shot-every N P : une capture toutes les N trames ; N = PGCD des trames voulues.
+        step = 0
+        for f in frames:
+            step = math.gcd(step, f)
+        prefix = out / f"{tid}-"
+        rc, log = run([*args, "--gemdos", d, "--gemdos-ro", "--auto", "C:\\" + spec["prg"],
+                       "--frames", frames[-1], "--shot-every", step, prefix,
+                       "--shot-from", frames[0]], timeout=1200)
+        if rc:
+            return False, f"rc={rc}\n{log[-1500:]}"
+        got = {}
+        for f in frames:
+            p = Path(f"{prefix}{f:05d}.ppm")
+            if not p.exists():
+                return False, f"no capture at frame {f}"
+            got[f] = frame_hash(p)
+        if not keep:
+            for p in out.glob(f"{tid}-*.ppm"):
+                p.unlink()
+    return True, got
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--corpus", type=Path, default=os.environ.get("NEOST_DEMO_CORPUS"),
+                    help="dossier du corpus de démos (défaut : $NEOST_DEMO_CORPUS)")
+    ap.add_argument("--only", action="append", help="cas forgé ou titre")
+    ap.add_argument("--record", action="store_true", help="imprime les empreintes du corpus")
+    ap.add_argument("--keep", type=Path, help="garder les captures du corpus dans ce dossier")
+    a = ap.parse_args()
+    if not HEADLESS.exists():
+        print(f"missing {HEADLESS}")
+        return 2
+    failures = 0
+    ran = 0
+    for name, roms, fn in FORGED:
+        if a.only and name not in a.only:
+            continue
+        rom = next((ROMS / r for r in roms if (ROMS / r).exists()), None)
+        if not rom:
+            print(f"SKIP {name}: no {' / '.join(roms)}")
+            continue
+        ok, msg = fn(rom)
+        ran += 1
+        failures += not ok
+        print(f"{'PASS' if ok else 'FAIL'} {name} ({rom.name}): {msg}")
+
+    if not a.corpus or not Path(a.corpus).is_dir():
+        print("corpus: skipped (no --corpus / NEOST_DEMO_CORPUS directory)")
+    else:
+        for tid, spec in TITLES.items():
+            if a.only and tid not in a.only:
+                continue
+            ok, res = run_title(Path(a.corpus), tid, spec, a.keep)
+            if ok is None:
+                print(f"SKIP {tid}: {res}")
+                continue
+            ran += 1
+            if not ok:
+                failures += 1
+                print(f"FAIL {tid}: {res}")
+                continue
+            if a.record:
+                print(f"    {tid!r}: {res!r},")
+                continue
+            want = spec["frames"]
+            bad = [f for f in sorted(want) if want[f] != res[f]]
+            failures += bool(bad)
+            print(f"{'FAIL' if bad else 'PASS'} {tid}"
+                  + (f": frames {bad} changed ({', '.join(res[f] for f in bad)})" if bad else ""))
+    if ran == 0:
+        return 77
+    print("ALL OK" if not failures else f"{failures} FAILURE(S)")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

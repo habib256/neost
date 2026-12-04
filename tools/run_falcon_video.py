@@ -62,13 +62,15 @@ QUICK = {0x001A, 0x0014, 0x0119, 0x0192, 0x0022, 0x0064, 0x012A, 0x0028}
 # recopie du mode courant ([C] EmuTOS vfixmode).
 BORDERS = {("vga", 0x001A): (0, 0), ("vga", 0x0119): (16, 16), ("vga", 0x0192): (8, 8),
            ("rgb", 0x0022): (40, 58), ("rgb", 0x002A): (80, 120), ("rgb", 0x0064): (8, 26),
-           ("rgb", 0x006B): (16, 56), ("rgb", 0x00A2): (28, 72), ("rgb", 0x0028): (82, 118),
+           ("rgb", 0x006B): (16, 56), ("rgb", 0x00A2): (44, 56), ("rgb", 0x0028): (82, 118),
            ("tv", 0x0022): (40, 58)}
 # 59 : NTSC à 59,94 Hz arrondi par défaut dans « @ NN Hz » selon le mode.
 # Tables PAL de TOS 4.04 (RGB et TV à 50 Hz, NVRAM d'usine PAL) : HBB de la seconde
 # demi-ligne différent, bordure droite plus large de 1 à 2 pixels (relevé du 2026-12-04).
+# $00A2 (ST basse compatible, VCO $081, bit 8 à 0) : 44 + 320 + 56 depuis le terme du bit 8
+# de VCO ([D] Falcon_MiSTer @ 03d7ec28, cf. Videl::layout) ; 28 + 320 + 72 avant.
 BORDERS_PAL = {("rgb", 0x0022): (40, 60), ("rgb", 0x002A): (80, 121), ("rgb", 0x0064): (8, 28),
-               ("rgb", 0x006B): (16, 57), ("rgb", 0x00A2): (28, 72), ("rgb", 0x0028): (82, 119),
+               ("rgb", 0x006B): (16, 57), ("rgb", 0x00A2): (44, 56), ("rgb", 0x0028): (82, 119),
                ("tv", 0x0022): (40, 60)}
 RATES = {"vga": {60}, "rgb": {50, 59, 60}, "tv": {50, 59, 60}}
 
@@ -164,6 +166,146 @@ def program(mode, w, h, bpp):
     return head + text + bytes(4)
 
 
+# --- Balayage : palette au milieu d'une ligne, mode changé entre deux lignes ----------------
+# Mode RGB $0022 (320 × 200, 4 plans Falcon). Le programme, en superviseur et IPL 7, se
+# synchronise sur le compteur vidéo $FF8205/07/09 ([B] Toolkit v1.1 Hardware : compteur
+# lisible ; lu par movep.l, octet haut d'abord). À chaque trame :
+#   a. attend le compteur = base (bordure haute), pose la couleur Falcon 0 = rouge ;
+#   b. attend base + R_LINE × 160 + R_BYTE (milieu de la ligne R_LINE), pose la couleur 0 =
+#      vert : la ligne R_LINE change de couleur au pixel 2 × R_BYTE (4 plans : 2 pixels par
+#      octet), au retard de la boucle près ;
+#   c. attend base + M_LINE × 160 (fin du DE de la ligne M_LINE − 1, compteur sur la ligne
+#      suivante), passe en 8 plans (SPSHIFT $0010, LWD 160 mots) : les lignes ≥ M_LINE sont
+#      lues en 8 plans, au pas de 320 octets ;
+#   d. attend la fin de la dernière ligne, revient en 4 plans (LWD 80) dans la bordure basse.
+# Bordures, peintes au pixel daté : la haute est rouge (écrite en a., avant elle), la basse
+# verte ; sur la ligne R_LINE, la bordure gauche est rouge et la droite verte.
+# Vérité terrain : l'image écrite (4 plans puis 8 plans), la palette, et la coupure de la
+# ligne R_LINE. [F] Tolérance de la coupure : RASTER_TOL pixels après le pixel du compteur
+# (latence de la boucle d'attente ; le retard du pipeline du VIDEL n'est pas mesuré).
+RASTER_MODE, RASTER_W, RASTER_H = 0x0022, 320, 200
+R_LINE, R_BYTE, M_LINE = 50, 80, 120
+RASTER_TOL = 48
+RED, GREEN = (0xFC, 0, 0), (0, 0xFC, 0)
+
+
+def raster_index(x, y):
+    """Indice attendu : 4 plans au-dessus de M_LINE (ligne R_LINE nulle), 8 plans dessous."""
+    if y == R_LINE:
+        return 0
+    if y < M_LINE:
+        return ((x >> 3) + (y >> 3)) % 16
+    return ((x >> 2) * 7 + y) % 256
+
+
+def raster_image():
+    out = bytearray()
+    for y in range(RASTER_H):
+        bpp = 4 if y < M_LINE else 8
+        for g in range(0, RASTER_W, 16):
+            planes = [0] * bpp
+            for bit in range(16):
+                c = raster_index(g + bit, y)
+                for k in range(bpp):
+                    if (c >> k) & 1:
+                        planes[k] |= 0x8000 >> bit
+            out += b"".join(struct.pack(">H", q) for q in planes)
+    return bytes(out)
+
+
+def raster_color(i, color0):
+    rgb = color0 if i == 0 else palette_rgb(i)
+    return tuple(expand6(c) for c in rgb)
+
+
+def raster_program():
+    image = raster_image()
+    pal = b"".join(struct.pack(">I", (r << 24) | (g << 16) | b)
+                   for r, g, b in (RED if i == 0 else palette_rgb(i) for i in range(256)))
+    code = []
+    def w16(*ws):
+        code.extend(ws)
+    def falcon_long(rgb):
+        r, g, b = rgb
+        v = (r << 24) | (g << 16) | b
+        return v >> 16, v & 0xFFFF
+    def wait(target, op):
+        # movep.l 0(a0),d0 ; cmp.l #cible,d0 ; b<op>.s boucle (octets du compteur dans d0[31:8])
+        w16(0x0148, 0x0000, 0xB0BC, (target << 8) >> 16, (target << 8) & 0xFFFF, op)
+    w16(0x3F3C, RASTER_MODE, 0x3F3C, 3)               # Setscreen(ecran, ecran, 3, mode)
+    w16(0x2F3C, SCREEN >> 16, SCREEN & 0xFFFF, 0x2F3C, SCREEN >> 16, SCREEN & 0xFFFF)
+    w16(0x3F3C, 5, 0x4E4E, 0x4FEF, 14)
+    w16(0x42A7, 0x3F3C, 0x0020, 0x4E41, 0x5C8F)       # Super(0)
+    w16(0x46FC, 0x2700)                               # move.w #$2700,sr
+    pal_at = len(code)
+    w16(0x41FA, 0)                                    # lea palette(pc),a0
+    w16(0x43F8, 0x9800, 0x303C, 255, 0x22D8, 0x51C8, 0xFFFC)   # 256 couleurs Falcon
+    img_at = len(code)
+    w16(0x41FA, 0)                                    # lea image(pc),a0
+    w16(0x227C, SCREEN >> 16, SCREEN & 0xFFFF)        # movea.l #ecran,a1
+    longs = len(image) // 4
+    w16(0x203C, longs >> 16, longs & 0xFFFF, 0x22D8, 0x5380, 0x66FA)
+    w16(0x23FC, 0x5649, 0x444C, MARK >> 16, MARK & 0xFFFF)   # témoin 'VIDL'
+    w16(0x41F8, 0x8205)                               # lea $FFFF8205.w,a0
+    top = len(code)
+    wait(SCREEN, 0x66F4)                              # a. compteur = base (bne)
+    w16(0x21FC, *falcon_long(RED), 0x9800)
+    wait(SCREEN + R_LINE * 160 + R_BYTE, 0x65F4)      # b. (bcs)
+    w16(0x21FC, *falcon_long(GREEN), 0x9800)
+    wait(SCREEN + M_LINE * 160, 0x65F4)               # c.
+    w16(0x31FC, 0x0010, 0x8266, 0x31FC, 160, 0x8210)
+    wait(SCREEN + M_LINE * 160 + (RASTER_H - M_LINE) * 320, 0x65F4)   # d.
+    w16(0x31FC, 0x0000, 0x8266, 0x31FC, 80, 0x8210)
+    w16(0x6000, (2 * (top - len(code) - 1)) & 0xFFFF) # bra top
+    text_len = 2 * len(code)
+    code[pal_at + 1] = (text_len - 2 * (pal_at + 1)) & 0xFFFF
+    code[img_at + 1] = (text_len + len(pal) - 2 * (img_at + 1)) & 0xFFFF
+    text = b"".join(struct.pack(">H", x & 0xFFFF) for x in code) + pal + image + bytes(4)
+    head = struct.pack(">HIIIIIIH", 0x601A, len(text), 0, 0, 0, 0, 0, 0)
+    return head + text + bytes(4)
+
+
+def check_raster(path):
+    """Rend (succès, description) : zone active, lignes hors R_LINE au pixel, coupure."""
+    W, H, px = _read_ppm(path)
+    def at(x, y):
+        i = (y * W + x) * 3
+        return tuple(px[i:i + 3])
+    def want(x, y):
+        return raster_color(raster_index(x, y), RED if y < R_LINE else GREEN)
+    probes = [(0, 0), (RASTER_W - 1, 0), (5, R_LINE - 1), (9, R_LINE + 1), (0, M_LINE),
+              (RASTER_W - 1, M_LINE), (17, RASTER_H - 1)]
+    for oy in range(H - RASTER_H + 1):
+        for ox in range(W - RASTER_W + 1):
+            if all(at(ox + x, oy + y) == want(x, y) for x, y in probes):
+                bad = sum(at(ox + x, oy + y) != want(x, y)
+                          for y in range(RASTER_H) if y != R_LINE for x in range(RASTER_W))
+                row = [at(ox + x, oy + R_LINE) for x in range(RASTER_W)]
+                red, green = raster_color(0, RED), raster_color(0, GREEN)
+                cut = next((x for x, c in enumerate(row) if c != red), RASTER_W)
+                clean = all(c == red for c in row[:cut]) and all(c == green for c in row[cut:])
+                lo = 2 * R_BYTE
+                ok = bad == 0 and clean and lo <= cut <= lo + RASTER_TOL
+                # Bordures : (rangée, x, couleur attendue) ; présentes seulement si l'image en a.
+                border = []
+                if oy > 0:
+                    border += [("top", at(0, 0) == red), ("top", at(W - 1, oy - 1) == red)]
+                if oy + RASTER_H < H:
+                    border += [("bottom", at(0, oy + RASTER_H) == green),
+                               ("bottom", at(W - 1, H - 1) == green)]
+                if ox > 0:
+                    border += [(f"left of line {R_LINE}", at(0, oy + R_LINE) == red)]
+                if ox + RASTER_W < W:
+                    border += [(f"right of line {R_LINE}", at(W - 1, oy + R_LINE) == green)]
+                wrong = sorted({name for name, good in border if not good})
+                ok = ok and not wrong and len(border) > 0
+                return ok, (f"active at ({ox},{oy}), {bad} wrong pixels outside line {R_LINE}, "
+                            f"line {R_LINE} red->green at x={cut} (counter pixel {lo}, "
+                            f"tolerance +{RASTER_TOL}){'' if clean else ', not a single cut'}, "
+                            f"borders {'ok' if not wrong else 'wrong: ' + ', '.join(wrong)}")
+    return False, "active area not found"
+
+
 def find_active(path, w, h, bpp, ste, scales):
     """Cherche la zone active (origine, échelle) ; rend (x, y, sx, sy, accord) ou None."""
     W, H, px = _read_ppm(path)
@@ -237,6 +379,7 @@ def main():
         return 77
     modes = [m for m in MODES if (not args.only or m[0] in args.only) and (not args.quick or m[0] in QUICK)]
     fails = 0
+    total_extra = 0
     with tempfile.TemporaryDirectory(prefix="neost-videl-") as tmp:
         work = (args.keep or Path(tmp)).resolve()
         work.mkdir(parents=True, exist_ok=True)
@@ -283,7 +426,26 @@ def main():
                     for f in d.iterdir():
                         if f.is_file():
                             f.unlink()
-    print(f"{'PASS' if not fails else 'FAIL'}: {len(modes) * len(roms) - fails}/{len(modes) * len(roms)} VIDEL modes")
+        # Balayage : palette au milieu d'une ligne, mode changé entre deux lignes.
+        for rom in roms if not args.only else []:
+            frames = args.frames or (2400 if "etos" in rom.name else 4000)
+            d = work / f"{rom.stem}-raster"
+            d.mkdir(exist_ok=True)
+            disk = d / "raster.st"
+            write_floppy(disk, {"AUTO/RASTER.PRG": raster_program()})
+            shot = d / "neost.ppm"
+            ran, hz = run_neost(rom, disk, "rgb", frames, shot)
+            ok, desc = check_raster(shot) if ran and shot.is_file() else (False, "program did not run")
+            fails += not ok
+            total_extra += 1
+            print(f"{'PASS' if ok else 'FAIL'}: {rom.name} rgb mid-line palette and mode change "
+                  f"between lines [{hz}], {desc}")
+            if not args.keep:
+                for f in d.iterdir():
+                    if f.is_file():
+                        f.unlink()
+    total = len(modes) * len(roms) + total_extra
+    print(f"{'PASS' if not fails else 'FAIL'}: {total - fails}/{total} VIDEL cases")
     return 1 if fails else 0
 
 

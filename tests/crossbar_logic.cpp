@@ -9,13 +9,17 @@
 //  des mots bout à bout (Hardware.28). Tout le reste est calculé à la main ici.
 // =============================================================================
 #include "core/AudioMix.hpp"
+#include "core/Machine.hpp"
 #include "core/Crossbar.hpp"
 #include "core/YM2149.hpp"
 #include "core/StateArchive.hpp"
 #include "io/Dsp56001Core.hpp"
 
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <cstdlib>
+#include <utility>
 #include <cstring>
 #include <vector>
 
@@ -403,13 +407,19 @@ void testDspLink() {
     b.setFrame(0x10000, 0x10040, false);
     b.w8(0x01, 0x11);
     b.run(30 * 128);
-    // Le mot émis au créneau k est celui reçu au créneau k-1 (l'émission précède la
-    // réception à date égale) ; le premier est le TX initial, nul.
-    bool ok = b.ram[0x10100] == 0 && b.ram[0x10101] == 0;
-    for (int i = 1; i < 32; ++i)
-        ok = ok && b.ram[0x10100 + 2 * i] == b.ram[0x10000 + 2 * (i - 1)]
-                && b.ram[0x10101 + 2 * i] == b.ram[0x10001 + 2 * (i - 1)];
-    check("SSI : DMA → DSP → DMA, mot pour mot", ok, 1);
+    // [B] UM § 11.3.2.3.7 : l'émission se charge au DÉBUT de son créneau, la réception
+    // n'est complète qu'à la fin. Avec deux mots bout à bout, le chargement du mot 1 tombe
+    // avec la réception du mot 0 : le programme de recopie n'a pas encore vu ce mot. Le
+    // mot émis à chaque créneau est donc le dernier mot reçu AVANT le début du créneau :
+    // le mot 1 de la trame précédente, deux fois (0 au départ, TX initial).
+    auto recWord = [&](int i) { return b.ram[0x10100 + 2 * i] << 8 | b.ram[0x10101 + 2 * i]; };
+    auto playWord = [&](int i) { return i < 0 ? 0 : b.ram[0x10000 + 2 * i] << 8 | b.ram[0x10001 + 2 * i]; };
+    bool ok = true;
+    for (int i = 0; i < 32; ++i) ok = ok && recWord(i) == playWord(2 * (i / 2) - 1);
+    check("SSI : DMA → DSP → DMA, émission chargée au début du créneau", ok, 1);
+    if (!ok)
+        for (int i = 0; i < 8; ++i)
+            std::printf("    rec[%d] = $%04x, play[%d] = $%04x\n", i, recWord(i), i, playWord(i));
     check("SSI : enregistrement fini", b.x.recording(), 0);
 
     // Handshake DMA lecture → DSP : après une demande (PC4), un seul mot passe par demande.
@@ -502,6 +512,113 @@ void testDspHandshakeLazy() {
     // par créneau (mesuré : 120 mots ; 0 avant la correction).
     check("handshake paresseux : le DMA avance mot après mot", (c1 - c0) >= 2 * 100, 1);
     check("handshake paresseux : pas plus d'un mot par créneau", (c1 - c0) <= 2 * 124, 1);
+}
+
+// Émission chargée au début du créneau, sous une longue interruption de réception. Mode
+// réseau à deux mots (la forme des lecteurs du Falcon : EPlay 1.69, dsp/mp3.a56) : TX par
+// une interruption rapide (`movep r7,x:TX` puis `move (r7)+n7`), RX par une longue
+// interruption de plus d'un mot (REP de 60 NOP). [B] UM § 11.3.2.3.7 et fig. 11-86 : TX
+// passe dans le registre à décalage au début du créneau. Le chargement du mot 0 tombe donc
+// seul en début de trame, celui du mot 1 avec la fin de réception du mot 0 ; l'émission du
+// mot 0 de la trame suivante a toute la trame. Chargée à la fin du mot (avant le
+// 2026-12-04), l'émission tombait avec chaque réception et manquait le mot 1 à chaque
+// trame (mot répété). Le flux émis doit compter sans trou ni répétition.
+void testSsiTightSlot() {
+    Bench b;
+    Dsp56001 d;
+    d.skipBootstrap();
+    auto movei = [](int reg, uint32_t v, std::vector<uint32_t>& p) {
+        p.push_back(0x400000u | uint32_t((reg >> 3) & 3) << 20 | uint32_t(reg & 7) << 16 | 0xf400u);
+        p.push_back(v & 0xffffff);
+    };
+    auto put = [&](uint16_t at, std::initializer_list<uint32_t> ws) {
+        for (uint32_t w : ws) d.poke(Dsp56001::P, at++, w);
+    };
+    put(0x00, {0x0c0050});                                   // jmp $50
+    put(0x0c, {0x0d0040, 0x000000});                         // RX : jsr $40 (longue)
+    put(0x10, {enc::movepReg(true, 0x17, 0x2f), 0x204f00});  // TX : movep r7,x:TX ; move (r7)+n7
+    put(0x40, {0x063ca0, 0x000000,                           // rep #60 ; nop
+               enc::movepReg(false, dsp56k::DSP_REG_A, 0x2f), 0x000004});   // movep x:RX,a ; rti
+    std::vector<uint32_t> m;
+    movei(0x1f, 0x000100, m);                                // n7 = $100 : un pas par mot de 16 bits
+    movei(0x17, 0x000100, m);                                // r7 = $100
+    for (uint32_t w : {enc::movepImm(0x21), 0x0001f8u,       // PCC : SSI
+                       enc::movepImm(0x2c), 0x004100u,       // CRA : 16 bits, 2 mots par trame
+                       enc::movepImm(0x2d), 0x00f800u,       // CRB : RIE TIE RE TE, mode réseau
+                       enc::movepImm(0x3f), 0x003000u,       // IPR : SSI au niveau 2
+                       0x00fcb8u})                           // andi #$fc,mr
+        m.push_back(w);
+    const uint16_t loop = uint16_t(0x50 + m.size());
+    m.push_back(enc::jmp(loop));
+    uint16_t at = 0x50;
+    for (uint32_t w : m) d.poke(Dsp56001::P, at++, w);
+    b.x.attachDsp(&d, [&](int64_t date) { d.runUntil(uint64_t(date) * Dsp56001::kCyclesPerBusUnit); });
+    for (int i = 0; i < 0x100; ++i) b.ram[0x10000 + i] = uint8_t(0x5a ^ i);
+    b.w8(0x35, 1);
+    b.w16(0x30, 0x00d5);   // DSP : connecté, 32 MHz ; DMA : 32 MHz ; sans handshake
+    b.w16(0x32, 0x009b);   // réception DSP ← DMA ; DMA enregistrement ← DSP
+    b.w8(0x21, 0x40);
+    b.setFrame(0x10100, 0x10180, true);
+    b.setFrame(0x10000, 0x10100, false);
+    b.w8(0x01, 0x13);      // lecture en boucle, enregistrement
+    b.run(80 * 128);
+    auto rec = [&](int i) { return b.ram[0x10100 + 2 * i] << 8 | b.ram[0x10101 + 2 * i]; };
+    int i0 = 0;
+    while (i0 < 64 && rec(i0) == 0) ++i0;
+    bool ok = i0 < 8;
+    for (int i = i0 + 1; i < 64; ++i) ok = ok && rec(i) == rec(i - 1) + 1;
+    check("SSI : émission au début du créneau, sous une longue interruption RX", ok, 1);
+    if (!ok)
+        for (int i = 0; i < 12; ++i) std::printf("    rec[%d] = $%04x\n", i, rec(i));
+}
+
+// Mode réseau à huit créneaux (CRA DC = 7) : le DSP voit TDE à chaque créneau ([B] UM
+// § 11.3.2.3.7) et la matrice prend ses huit mots ; l'enregistrement sur quatre pistes
+// stéréo ($8936 = 3, [B] Toolkit Sound.4 settracks) les garde tous. Une seule piste de
+// lecture ($8920 = 0) : avant le 2026-12-04, deux créneaux seulement passaient.
+void testSsiEightSlots() {
+    Bench b;
+    Dsp56001 d;
+    d.skipBootstrap();
+    auto put = [&](uint16_t at, std::initializer_list<uint32_t> ws) {
+        for (uint32_t w : ws) d.poke(Dsp56001::P, at++, w);
+    };
+    put(0x00, {0x0c0050});
+    put(0x10, {enc::movepReg(true, 0x17, 0x2f), 0x204f00});  // TX : movep r7,x:TX ; move (r7)+n7
+    put(0x50, {0x77f400, 0x000100,                           // move #$100,n7
+               0x67f400, 0x000100,                           // move #$100,r7
+               enc::movepImm(0x21), 0x0001f8,                // PCC : SSI
+               enc::movepImm(0x2c), 0x004700,                // CRA : 16 bits, 8 créneaux
+               enc::movepImm(0x2d), 0x005800,                // CRB : TIE, TE, mode réseau
+               enc::movepImm(0x3f), 0x003000,                // IPR : SSI au niveau 2
+               0x00fcb8, enc::jmp(0x5d)});
+    b.x.attachDsp(&d, [&](int64_t date) { d.runUntil(uint64_t(date) * Dsp56001::kCyclesPerBusUnit); });
+    b.w8(0x35, 1);
+    b.w16(0x30, 0x00d0);   // DSP : connecté, 32 MHz, sans handshake
+    b.w16(0x32, 0x0003);   // DMA enregistrement ← DSP, sans handshake
+    b.w8(0x21, 0x40);
+    b.w8(0x20, 0x00);      // une piste de lecture
+    b.w8(0x36, 0x03);      // quatre pistes enregistrées : huit mots
+    b.setFrame(0x10000, 0x10400, true);
+    b.w8(0x01, 0x90);                                    // jeu de registres d'enregistrement
+    // Trame : 512 périodes de 32 MHz = 128 unités. 40 trames.
+    b.run(1000);
+    const uint32_t c0 = b.counter();
+    b.run(1000 + 40 * 128);
+    const uint32_t c1 = b.counter();
+    check("SSI réseau 8 créneaux : huit mots enregistrés par trame", (c1 - c0) / 2 >= 8 * 39 && (c1 - c0) / 2 <= 8 * 41, 1);
+    auto rec = [&](int i) { return b.ram[0x10000 + 2 * i] << 8 | b.ram[0x10001 + 2 * i]; };
+    int i0 = 0;
+    while (i0 < 64 && rec(i0) == 0) ++i0;
+    bool ok = i0 < 16;
+    int bad = -1;
+    for (int i = i0 + 1; i < 300 && ok; ++i) if (!(ok = rec(i) == ((rec(i - 1) + 1) & 0xff))) bad = i;   // r7 sur 16 bits : $00xx
+    check("SSI réseau 8 créneaux : un mot neuf par créneau, sans trou", ok, 1);
+    if (!ok || (c1 - c0) / 2 < 8 * 39) {
+        std::printf("    mots %u, i0 %d, écart %d, ssiNetworkSlots %u :", (c1 - c0) / 2, i0, bad, d.ssiNetworkSlots());
+        for (int i = std::max(0, bad - 10); i < std::max(20, bad + 10); ++i) std::printf(" %04x", rec(i));
+        std::printf("\n");
+    }
 }
 
 // ---- Registres, décodage, microwire, reset du codec ---------------------------------------
@@ -664,6 +781,104 @@ void testSerialize() {
     }
 }
 
+// ---- ADC : entrées analogiques, choix des voies, gain, saturation ---------------------
+// [B] Toolkit Sound.3 (ADCINPUT : bit 1 gauche, bit 0 droite, 1 = PSG) et Sound.2 (gain par
+// pas de 1,5 dB) ; mot = niveau × gain × 32768 arrondi (cf. Crossbar::adcConvert).
+void testAdcInputs() {
+    Bench b;
+    float psg = 0.25f, micL = -0.5f, micR = 0.125f;
+    b.x.psgLevel = [&](int64_t) { return psg; };
+    b.x.micLevel = [&](int64_t, float& l, float& r) { l = micL; r = micR; };
+    b.w8(0x35, 1); b.w16(0x32, 0x0007); b.w8(0x21, 0x40);
+    auto record = [&](uint8_t adc, uint8_t gain, uint32_t at) {
+        b.w8(0x38, adc); b.w8(0x39, gain);
+        b.setFrame(at, at + 16, true);
+        b.w8(0x01, 0x90);
+        b.run(b.t + int64_t(5) * 512 * 320 / 1007 + 1);
+        b.w8(0x01, 0x80);
+        auto w = [&](unsigned i) { return int16_t(b.ram[at + i] << 8 | b.ram[at + i + 1]); };
+        return std::make_pair(w(0), w(2));
+    };
+    auto expect = [](float v, int g) {
+        static const int kG[16] = {3276, 3894, 4628, 5500, 6537, 7769, 9234, 10975,
+                                   13043, 15502, 18424, 21897, 26025, 30931, 36761, 43691};
+        const float s = std::floor(v * (kG[g] / 16384.0f) * 32768.0f + 0.5f);
+        return int16_t(std::clamp(s, -32768.0f, 32767.0f));
+    };
+    auto p = record(0x03, 0x00, 0x10100);                 // PSG à gauche et à droite, gain 0
+    check("ADC : PSG à gauche", p.first, expect(psg, 0));
+    check("ADC : PSG à droite", p.second, expect(psg, 0));
+    check("ADC : pas de saturation", b.r8(0x3c) & 0x03, 0);
+    p = record(0x00, 0xF5, 0x10200);                      // micro des deux côtés, gains 15 et 5
+    check("ADC : micro à gauche, gain 15", p.first, expect(micL, 15));
+    check("ADC : micro à droite, gain 5", p.second, expect(micR, 5));
+    p = record(0x02, 0x88, 0x10300);                      // PSG à gauche, micro à droite
+    check("ADC : PSG à gauche seul", p.first, expect(psg, 8));
+    check("ADC : micro à droite seul", p.second, expect(micR, 8));
+    b.w8(0x37, 0x08); b.w8(0x37, 0x00);                   // efface la saturation du micro à gain 15
+    check("ADC : reset du codec, saturation effacée", b.r8(0x3c) & 0x03, 0);
+    b.w8(0x35, 1); b.w16(0x32, 0x0007); b.w8(0x21, 0x40); // matrice remise après le reset
+    micL = -0.9f; psg = 0.0f;                             // -0,9 × 2,67 : saturation à gauche
+    p = record(0x00, 0xF0, 0x10400);
+    check("ADC : saturé à -32768", p.first, -32768);
+    check("ADC : bit L de saturation ($893C bit 9)", b.r8(0x3c) & 0x03, 0x02);
+    b.w8(0x37, 0x08); b.w8(0x37, 0x00);                   // reset du codec (sndstatus(1))
+    check("ADC : saturation effacée par le reset du codec", b.r8(0x3c) & 0x03, 0);
+}
+
+// Machine Falcon : le PSG enregistré par le DMA à travers l'ADC. Voie A en carré
+// (TP = 64 : une bascule tous les 64 pas de 250 kHz, 1 958 Hz), volume 15 ; ADC sur les deux
+// voies, 49 170 Hz, 16 bits stéréo. Le flux enregistré doit porter le carré : voies égales,
+// ~25 échantillons par demi-période, amplitude franche ; voie coupée, plus rien.
+void testAdcPsgRecord() {
+    Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
+    m.hardReset();
+    auto psgw = [&](uint8_t r, uint8_t v) { m.bus.write8(0xFF8800, r); m.bus.write8(0xFF8802, v); };
+    auto w8 = [&](uint32_t a, uint8_t v) { m.bus.write8(0xFF8900 | a, v); };
+    psgw(0, 64); psgw(1, 0); psgw(7, 0x3e); psgw(8, 15);
+    w8(0x35, 1); w8(0x32, 0x00); w8(0x33, 0x07); w8(0x21, 0x40); w8(0x38, 0x03); w8(0x39, 0x00);
+    w8(0x01, 0x80);
+    w8(0x03, 0x01); w8(0x05, 0x00); w8(0x07, 0x00);
+    w8(0x0f, 0x01); w8(0x11, 0x40); w8(0x13, 0x00);       // 16 Kio = 4 096 paires
+    w8(0x01, 0x90);
+    const int64_t ups = neost::pacing::busHzExact();
+    m.sched.syncTo(m.sched.now() + ups / 20);             // 50 ms ≈ 2 458 paires
+    psgw(7, 0x3f);                                        // voie coupée
+    m.sched.syncTo(m.sched.now() + ups / 20);
+    auto smp = [&](int i, int c) { return int16_t(m.bus.read8(0x10000 + 4 * i + 2 * c) << 8
+                                                  | m.bus.read8(0x10001 + 4 * i + 2 * c)); };
+    bool same = true;
+    int crossings = 0, peak = 0;
+    for (int i = 200; i < 2200; ++i) {
+        same = same && smp(i, 0) == smp(i, 1);
+        if ((smp(i, 0) >= 0) != (smp(i - 1, 0) >= 0)) ++crossings;
+        peak = std::max(peak, std::abs(int(smp(i, 0))));
+    }
+    check("ADC machine : voies égales (PSG mono)", same, 1);
+    // 2 000 paires à 49 170 Hz = 40,7 ms : 2 × 1 958 × 0,0407 ≈ 159 passages par zéro.
+    check("ADC machine : carré de 1 958 Hz (passages par zéro)", crossings >= 150 && crossings <= 168, 1);
+    if (!(crossings >= 150 && crossings <= 168)) std::printf("    passages %d\n", crossings);
+    check("ADC machine : amplitude franche", peak > 1000, 1);
+    int tail = 0;
+    for (int i = 4000; i < 4096; ++i) tail = std::max(tail, std::abs(int(smp(i, 0))));
+    check("ADC machine : voie coupée, signal retombé", tail < peak / 4, 1);
+    // Reprise d'état en plein enregistrement : même suite à l'octet.
+    psgw(7, 0x3e);
+    w8(0x01, 0x80); w8(0x01, 0x90);
+    m.sched.syncTo(m.sched.now() + ups / 100);
+    std::vector<uint8_t> st;
+    check("ADC machine : sauvegarde", m.saveState(st), 1);
+    Machine n(1u << 20, CpuCore::Moira, MachineType::Falcon);
+    check("ADC machine : chargement", n.loadState(st.data(), st.size()), 1);
+    psgw(0, 90);
+    n.bus.write8(0xFF8800, 0); n.bus.write8(0xFF8802, 90);
+    m.sched.syncTo(m.sched.now() + ups / 50);
+    n.sched.syncTo(n.sched.now() + ups / 50);
+    bool same2 = true;
+    for (uint32_t a = 0x10000; a < 0x14000; ++a) same2 = same2 && m.bus.read8(a) == n.bus.read8(a);
+    check("ADC machine : reprise d'état identique", same2, 1);
+}
+
 }  // namespace
 
 int testCrossbar() {
@@ -675,8 +890,12 @@ int testCrossbar() {
     testRecord();
     testDspLink();
     testDspHandshakeLazy();
+    testSsiTightSlot();
+    testSsiEightSlots();
     testRegisters();
     testRender();
     testSerialize();
+    testAdcInputs();
+    testAdcPsgRecord();
     return g_failures;
 }

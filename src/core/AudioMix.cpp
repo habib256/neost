@@ -54,6 +54,21 @@ float* mixEmulatedFrame(YM2149& psg, DmaSound* dma, bool dmaOn,
         if (dma) dma->clearEvents();        // machine sans DMA : drainer quand même
         for (uint32_t i = 0; i < frames; ++i) { st[2 * i] = ym[i]; st[2 * i + 1] = ym[i]; }
     }
+    if (falcon && !falcon->crossbar && falcon->output == 2) {
+        // TT030, haut-parleur interne écouté.
+        // [B] Atari TT030 Field Service Manual C302483-001 rév. B, § 2.3.2 et 2.3.2.2 : le PSG
+        //     et le son DMA, mêlés, passent par le LMC1992 vers les deux prises RCA « as well as
+        //     the internal speaker ». [B] TT030 Hardware Reference Manual, juin 1990, p. 25 du
+        //     PDF : bit 6 du port A du PSG, « *Speaker Disable (0 disables internal speaker) ».
+        // [F] Un haut-parleur : la moyenne des deux voies ; le niveau du port A est pris à la
+        //     fin de la trame, pas à la date de l'écriture. Tranché par : le schéma de l'étage
+        //     du haut-parleur (C301762-001) et un relevé du basculement en cours de son.
+        const bool on = (psg.portALines() & 0x40) != 0;
+        for (uint32_t i = 0; i < frames; ++i) {
+            const float m = on ? 0.5f * (st[2 * i] + st[2 * i + 1]) : 0.0f;
+            st[2 * i] = st[2 * i + 1] = m;
+        }
+    }
     return st;
 }
 

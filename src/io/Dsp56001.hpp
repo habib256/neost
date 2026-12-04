@@ -104,6 +104,9 @@ public:
     void ssiTxFrameSync(bool frame);          // SC2 entrant (synchro trame émission)
     void ssiReceive(uint32_t word);           // horloge réception : un mot arrive
     uint32_t ssiTransmit();                   // horloge émission : rend le mot émis
+    // Créneaux par trame du SSI en mode réseau (CRB MOD = 1) : DC + 1 de CRA ; 0 en mode
+    // normal. Le Crossbar y lit combien de créneaux d'émission le DSP voit passer.
+    unsigned ssiNetworkSlots() const;
 
     // ---- Accès débogueur et tests ----------------------------------------------
     // Index de registre : numérotation Hatari (dsp_cpu.h), voir Dsp56001Core.hpp.

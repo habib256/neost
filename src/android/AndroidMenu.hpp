@@ -28,6 +28,8 @@
 #include <string>
 #include <vector>
 
+#include "android/AndroidRoms.hpp"
+
 namespace neost {
 
 struct AndroidMenu {
@@ -36,6 +38,11 @@ struct AndroidMenu {
     bool keysPage  = false;    // page clavier (machine qui TOURNE)
     bool romPage   = false;    // page ROM système (dans le menu : machine en pause)
     int  romCur    = 0;        // index de la ROM chargée dans kAndroidRoms (AndroidRoms.hpp)
+    // Réglages du TT et du Falcon (bas de la page ROM), recopiés par la boucle AVANT
+    // draw. `hwSlot` = -1 pour la liste, sinon le réglage ouvert (0-2 TT : RAM,
+    // moniteur, sortie ; 3-5 Falcon : idem), dont on choisit la valeur.
+    AndroidHw hw;
+    int  hwSlot    = -1;
     // Page DONGLES (dans le menu : machine en pause) : clé du port cartouche et un
     // périphérique par port, comme la page Dongles du bureau. `dongleSlot` = -1 pour
     // la vue d'ensemble, 0 pour la clé cartouche, 1 + index de PortDevices::Port pour
@@ -66,6 +73,8 @@ struct AndroidMenu {
     int  reqKeyPress = -1;     // index dans kKeys : touche à envoyer au ST
     int  reqClick    = 0;      // 1 = clic gauche, 2 = clic droit
     int  reqRom      = -1;     // index dans kAndroidRoms : changer de ROM (boot À FROID)
+    bool reqHw       = false;  // `hw` modifié : la boucle l'enregistre, et redémarre À FROID
+                               // si la RAM ou le moniteur de la machine courante a changé
     int  reqCartKey  = -1;     // CartridgeKey::Model à brancher sur le port cartouche
     int  reqPlugPort = -1;     // PortDevices::Port …
     int  reqPlugDev  = -1;     // … et le PortDevices::Device à y brancher
