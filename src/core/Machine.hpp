@@ -386,10 +386,10 @@ public:
     // de chaque port, FDC rapide. Un état pris sous une autre configuration est refusé.
     // Motif (en anglais, pour l'interface) du dernier refus d'en-tête ; vide si accepté.
     const std::string& lastStateError() const { return lastStateError_; }
-    bool frameInProgress() const { return frameInProgress_; }
+    bool frameInProgress() const { return frameInProgress_; }   // trame commencée et pas finie (débogueur)
     // Arrêt du débogueur : point d'arrêt ou de surveillance du 68000/68030, ou point
     // d'arrêt du DSP56001 (Falcon). La trame en cours reste résumable dans les deux cas.
-    bool debugBreakHit() const { return cpu.breakpointHit() || (bus.dsp && dsp.breakHit()); }   // trame commencée et pas finie (débogueur)
+    bool debugBreakHit() const { return cpu.breakpointHit() || (bus.dsp && dsp.breakHit()); }
     std::string lastStateError_;
     // Le dernier chargement refusé n'a pas pu rendre la session : machine remise sous tension.
     bool lastLoadReset() const { return lastLoadReset_; }
