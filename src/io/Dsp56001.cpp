@@ -993,6 +993,9 @@ void Dsp56001::Core::dsp_write_reg(uint32_t numreg, uint32_t value)
 			S.registers[DSP_REG_SR] = value & 0xaf7f;
 			break;
 		case DSP_REG_SP:
+			// NeoST : la pile n'est pas dans SpinKey ; changer SP change la case de la
+			// pile que SSH/SSL montrent. Compté comme un effet (saut des boucles).
+			++effects;
 			stack_error = S.registers[DSP_REG_SP] & (3<<DSP_SP_SE);
 			if ((stack_error==0) && (value & (3<<DSP_SP_SE))) {
 				/* Stack underflow or overflow detected, raise interrupt */
@@ -1008,6 +1011,7 @@ void Dsp56001::Core::dsp_write_reg(uint32_t numreg, uint32_t value)
 			dsp_stack_push(value, 0, 1);
 			break;
 		case DSP_REG_SSL:
+			++effects;	/* NeoST : écrit la pile, hors SpinKey (saut des boucles) */
 			numreg = S.registers[DSP_REG_SP] & BITMASK(4);
 			if (numreg == 0) {
 				value = 0;

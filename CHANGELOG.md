@@ -57,6 +57,10 @@
   et l'inversion de retenue, que le banc ne compare qu'à eux-mêmes, ont au selftest les
   valeurs chiffrées du manuel (UM tableau 4-1 en négatif, tableau 5-5 de la FFT de 1 024
   points).
+- **Saut des boucles du DSP et pile système.** Une écriture de SSL ou de SP ne comptait
+  pas comme un effet alors que la pile n'est pas dans la clé de comparaison : une boucle
+  dont le compteur vivait dans la pile passait pour une attente, et le saut avançait le
+  temps sans l'incrémenter (10 tours contre 12 500 au pas à pas, `tests/dsp56001_logic.cpp`).
 
 ## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
 

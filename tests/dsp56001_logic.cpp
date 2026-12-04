@@ -774,6 +774,37 @@ void testSpinSkip() {
     both(fast.cycles() + 2000017);
     same("attente : jmp *");
     check("attente : jmp * sauté", fast.spinSkips() > skips, 1);
+
+    // Compteur dans la pile système (relecture du 2026-12-04) : SP et SSL reviennent à
+    // leur valeur à chaque tour, seul stack[1][1] change. Une écriture de SSL ou de SP
+    // compte comme un effet ; sinon la boucle passait pour une attente et le saut avançait
+    // le temps sans incrémenter le compteur.
+    auto movecReg = [](bool toCtrl, int reg, int ctrl) {
+        return 0x044080u | (toCtrl ? 0x8000u : 0u) | uint32_t(reg & 0x3f) << 8 | uint32_t(ctrl & 0x3f);
+    };
+    Dsp56001 f2, s2;
+    s2.setSpinSkip(false);
+    const uint32_t counter[] = {
+        enc::movecImm(1, DSP_REG_SP),             // 0 : SP = 1
+        movecReg(false, A, DSP_REG_SSL),          // 1 : A = SSL (stack[1][1])
+        enc::alu(enc::ADD_X0_A),                  // 2 : A1 += X0 (= 1)
+        movecReg(true, DSP_REG_A1, DSP_REG_SSL),  // 3 : stack[1][1] = A1
+        enc::alu(enc::CLR_A),                     // 4
+        enc::movecImm(0, DSP_REG_SP),             // 5 : SP = 0
+        enc::jmp(0),
+    };
+    for (Dsp56001* d : {&f2, &s2}) {
+        d->skipBootstrap();
+        for (unsigned i = 0; i < 7; ++i) d->poke(Dsp56001::P, uint16_t(i), counter[i]);
+        d->setPc(0);
+        d->setReg(X0, 1);
+        d->runUntil(200003);
+    }
+    check("pile : même PC", f2.pc(), s2.pc());
+    // Lire le compteur : SP = 1 à l'instruction suivante des deux côtés.
+    for (Dsp56001* d : {&f2, &s2}) { d->poke(Dsp56001::P, uint16_t(d->pc()), enc::movecImm(1, DSP_REG_SP)); d->step(); }
+    check("pile : compteur en SSL identique au pas à pas", f2.reg(DSP_REG_SSL), s2.reg(DSP_REG_SSL));
+    check("pile : le compteur a tourné", s2.reg(DSP_REG_SSL) > 100, 1);
 }
 
 // Lot B2 : le DSP dans la machine Falcon. Reset par IOA4 du PSG ([B] schéma rév. A
