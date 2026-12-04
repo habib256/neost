@@ -1191,6 +1191,55 @@ void testHostileStates() {
     }
 }
 
+// Port hôte du Falcon vu du 68030 (Cpu68k : DSACK_8, kDspHostBusCycle) : chaque octet est
+// un cycle de bus de 4 horloges ([B] MC68030 UM § 7.2.1 et § 7.2.8, schéma rév. A feuilles
+// 11 et 13 ; [F] une attente), la table de Moira en compte déjà 2 par opérande. Le DSP est
+// rattrapé à la fin du cycle de CHAQUE octet, pas au début de l'instruction : TXL d'un
+// `move.l` arrive 14 horloges après le début de l'instruction, l'octet seul d'un `tst.b` 2.
+// Les mêmes instructions vers la RAM servent d'étalon (Moira y compte la seule table). CPU à
+// 8 MHz ($FF8007 bit 0 à 0 au reset) : une horloge = une unité du Scheduler. Les dates
+// sont relevées par le rappel Bus::dspSync, celui qui amène le DSP à l'accès.
+void testFalconHostBusCycles() {
+    std::vector<uint8_t> rom(512 * 1024, 0xFF);
+    std::size_t at = 0;
+    auto word = [&](uint16_t v) { rom[at++] = uint8_t(v >> 8); rom[at++] = uint8_t(v); };
+    word(0x0000); word(0x8000); word(0x00E0); word(0x0030);   // SSP = $8000, PC = $E00030
+    while (at < 0x30) word(0);
+    word(0x46FC); word(0x2700);                                // move #$2700,sr
+    word(0x4A38); word(0x1000);                                // tst.b $1000.w
+    word(0x21C0); word(0x1004);                                // move.l d0,$1004.w
+    word(0x31C0); word(0x1008);                                // move.w d0,$1008.w
+    word(0x4A38); word(0xA202);                                // tst.b $ffffa202.w (ISR)
+    word(0x21C0); word(0xA204);                                // move.l d0,$ffffa204.w
+    word(0x31C0); word(0xA206);                                // move.w d0,$ffffa206.w
+    word(0x60FE);                                              // bra *
+    Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
+    m.bus.rom = rom; m.bus.romBase = 0xE00000;
+    m.reset();                                                 // vecteurs relus : PC = $E00030
+    m.bus.write8(0xFF8800, 14); m.bus.write8(0xFF8802, 0xEF);  // IOA4 = 0 : DSP libéré
+    m.stepInstruction();                                       // move #$2700,sr
+    std::vector<int64_t> syncs;
+    auto sync = m.bus.dspSync;
+    m.bus.dspSync = [&] { syncs.push_back(m.sched.liveNow()); sync(); };
+    int64_t t[7];
+    for (int i = 0; i < 7; ++i) {
+        t[i] = m.sched.now();
+        if (i < 6) m.stepInstruction();
+    }
+    m.bus.dspSync = sync;
+    check("hôte 68030 : PC au bout du programme", m.cpu.pc() & 0xFFFFFF, 0xE0004C);
+    check("hôte 68030 : CPU à 8 MHz au reset", m.bus.falconBusControl() & 1, 0);
+    check("hôte 68030 : octet du port, 4 horloges (+2 sur la table)", uint64_t((t[4] - t[3]) - (t[1] - t[0])), 2);
+    check("hôte 68030 : mot long, 4 octets × 4 horloges (+14)", uint64_t((t[5] - t[4]) - (t[2] - t[1])), 14);
+    check("hôte 68030 : mot, 2 octets × 4 horloges (+6)", uint64_t((t[6] - t[5]) - (t[3] - t[2])), 6);
+    // Une synchronisation par octet, datée à la fin de son cycle depuis le début de
+    // l'instruction : ISR +2 ; $A204, TXH, TXM, TXL +2, +6, +10, +14 ; TXM, TXL +2, +6.
+    const int64_t want[] = { t[3] + 2, t[4] + 2, t[4] + 6, t[4] + 10, t[4] + 14, t[5] + 2, t[5] + 6 };
+    check("hôte 68030 : un rattrapage du DSP par octet", syncs.size(), 7);
+    for (std::size_t i = 0; i < 7 && i < syncs.size(); ++i)
+        check("hôte 68030 : DSP rattrapé à la fin du cycle de l'octet", uint64_t(syncs[i]), uint64_t(want[i]));
+}
+
 int testDsp56001() {
     g_failures = 0;
     testAluExamples();
@@ -1210,6 +1259,7 @@ int testDsp56001() {
     testSerialize();
     testSpinSkip();
     testFalconWiring();
+    testFalconHostBusCycles();
     testFalconSsiOrder();
     testSciRegisters();
     testSciTimer();
