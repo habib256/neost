@@ -38,6 +38,12 @@ float* mixEmulatedFrame(YM2149& psg, DmaSound* dma, bool dmaOn,
         if (dma) dma->clearEvents();
         // Le fader DMA de l'interface n'a pas d'équivalent ici : le DAC mêle déjà toutes
         // les sources de la matrice.
+        if (falcon->audioIn && falcon->t1 > falcon->t0) {
+            // Entrée « Audio In », mêlée au PSG avant le codec (Machine::falconAudioIn).
+            const int64_t span = falcon->t1 - falcon->t0;
+            for (uint32_t i = 0; i < frames; ++i)
+                ym[i] += falcon->audioIn(falcon->t0 + span * int64_t(i) / int64_t(frames));
+        }
         falcon->crossbar->render(st, ym, frames, falcon->t0, falcon->t1,
                                  Crossbar::Output(falcon->output <= 2 ? falcon->output : 0));
     } else if (dmaOn && dma) {

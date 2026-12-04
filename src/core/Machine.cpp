@@ -528,7 +528,7 @@ void Machine::wireCrossbar() {
     });
     // Entrées de l'ADC du codec ([B] Toolkit Hardware.32 et Sound.3, cf. Crossbar::adcConvert) :
     // le PSG, daté par sa sonde ; le micro, silencieux sauf enregistrement injecté.
-    xbar.psgLevel = [this](int64_t date) { return psgTap_.sample(date); };
+    xbar.psgLevel = [this](int64_t date) { return psgTap_.sample(date) + falconAudioIn(date); };
     xbar.micLevel = [this](int64_t date, float& l, float& r) {
         l = r = 0.0f;
         if (cdRoute_ == CdAudioRoute::Mic) {
@@ -557,6 +557,35 @@ void Machine::wireCrossbar() {
     });
 }
 
+// Entrée « Audio In » du Falcon. [B] Falcon030 Service Guide C303062-001 (1er oct. 1992)
+// § 2.2.2.1 : « The three sound channel outputs are mixed, along with Audio In, and sent to the
+// CODEC IC » ; § 2.2.1.7 nomme « Audio In » la broche 9 de la prise vidéo à 19 broches. Le
+// mélange se fait donc là où le PSG entre dans le codec : la voie PSG de l'ADC (Crossbar::
+// adcConvert, par la sonde datée) et l'additionneur ADC → DAC au rendu (AudioMix,
+// FalconAudio::audioIn), mono, à la même échelle que le PSG.
+// ≠ [B] Schéma Falcon030 rév. A (non daté, archive.org Atari_Falcon030_Schematic_Rev_A_undated,
+// SHA-256 4b376495…eb67) : f. 2, le net AUDIOS ne relie que les sorties ACA/ACB/ACC du YM-3439
+// (U17), chargées par R144 (1 kΩ) ; f. 8, AUDIOS passe par R155 (5,1 kΩ), R156 (1 kΩ), R154
+// (150 Ω) et C140, puis C133 et C139 vers LIN2 et RIN2 du codec U28 ; f. 3, la broche 9 de J5
+// reçoit le net AUDIO, sortie de l'amplificateur U21 (somme de HLT et HRT, R109 1 kΩ, C54
+// 47 µF) : un signal envoyé au moniteur, pas une entrée. Aucune broche ne mène à AUDIOS.
+// [F] Entrée modélisée d'après le Service Guide, silencieuse par défaut ; échelle : pleine
+// échelle injectée = trois voies du PSG à fond. Tranché par : le schéma d'une carte de série
+// (rév. C ou D) ou un relevé sur un Falcon.
+float Machine::falconAudioIn(int64_t date) {
+    float v = 0.0f;
+    if (cdRoute_ == CdAudioRoute::AudioIn) {
+        float l = 0.0f, r = 0.0f;
+        cdAnalogOut(date, l, r);
+        v += 0.5f * (l + r);   // une seule broche : les deux voies du lecteur mêlées [F]
+    }
+    if (audioIn_.empty() || audioInRate_ == 0 || date < 0) return v;
+    const int64_t ups = neost::pacing::busHzExact();
+    const uint64_t i = uint64_t(date / ups) * audioInRate_ + uint64_t((date % ups) * audioInRate_ / ups);
+    if (i < audioIn_.size()) v += audioIn_[i] / 32768.0f;
+    return v;
+}
+
 void Machine::wireCdRoms() {
     // Les lecteurs de CD datent leur lecture audio en unités du Scheduler (cf. CdRom.hpp).
     const auto now = [this] { return sched.liveNow(); };
@@ -571,6 +600,7 @@ void Machine::wireCdRoms() {
     };
     falconAudio_.lineIn = line;
     ttAudio_.lineIn = line;
+    falconAudio_.audioIn = [this](int64_t date) { return falconAudioIn(date); };
 }
 
 bool Machine::cdAudioPlaying() const {

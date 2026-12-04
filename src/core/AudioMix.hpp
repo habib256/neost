@@ -46,6 +46,9 @@ struct FalconAudio {
     // échantillonnée à la date de chaque échantillon rendu ; ajoutée à la sortie ligne/casque
     // seulement (output 0). Nulle : rien.
     std::function<void(int64_t date, float& left, float& right)> lineIn;
+    // Falcon : entrée « Audio In » mêlée au PSG avant le codec (Machine::falconAudioIn),
+    // échantillonnée à la date de chaque échantillon rendu. Nulle : rien.
+    std::function<float(int64_t date)> audioIn;
 };
 
 // Tampons de travail, réutilisés d'une trame à l'autre (zéro allocation en régime

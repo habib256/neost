@@ -27,6 +27,13 @@ puis pose « ADC! ». Le tampon relu doit porter le carré sur les deux voies, �
 du PSG. [B] Toolkit Sound.2-8 (opcodes 128-139), Hardware.32 ; XBIOS 28 (Giaccess).
 Hatari a03cd7c3 ne passe que le micro de l'hôte dans l'ADC vers la matrice
 (crossbar.c:1896-1931) : pas d'oracle pour ce chemin.
+
+Cinquième et sixième cas : l'entrée « Audio In », mêlée au PSG avant le codec ([B] Service
+Guide C303062-001 § 2.2.2.1 ; Machine::falconAudioIn), injectée par --falcon-audio-in (un
+sinus de 1 kHz à mi-échelle, WAV mono à 48 kHz). Le même ADC.PRG, voie A du PSG muette :
+le tampon enregistré porte le sinus sur les deux voies, et rien sans injection. Puis le
+bureau de TOS 4.04 seul (additionneur ADC + matrice, ADC sur le PSG) : le sinus s'entend
+dans le dump du casque.
 """
 import struct
 import subprocess
@@ -104,13 +111,13 @@ ADC_BUF, ADC_LEN = RES + 0x100, 0x4000        # 4 096 paires de 16 bits, derriè
 PSG_TP = 64                                   # période de ton : 250 663 / (2 × 64) Hz
 
 
-def program_adc(text_bytes=0):
+def program_adc(text_bytes=0, volume=15):
     m = M68()
     m68_prologue(m, text_bytes)
     m.xbios(128, 0)                                   # locksnd
     # Voie A : ton seul ; port A et port B gardés en sortie (R7 bits 7-6 : IOA4 tient le
     # reset du DSP, IOA7 celui de l'IDE). Giaccess(donnée, registre | $80).
-    for reg, val in ((0, PSG_TP), (1, 0), (7, 0xFE), (8, 15)):
+    for reg, val in ((0, PSG_TP), (1, 0), (7, 0xFE), (8, volume)):
         m.emit(0x3F3C, reg | 0x80, 0x3F3C, val)
         m.xbios(28, 4)
     m.emit(0x3F3C, 3, 0x3F3C, 5); m.xbios(130, 4)     # soundcmd(ADCINPUT, PSG G et D)
@@ -132,7 +139,25 @@ def program_adc(text_bytes=0):
     m.emit(0x26BC, 0x4144, 0x4321)                    # move.l #'ADC!',(a3)
     m.label("halt"); m.rel(0x6000, "halt")
     words = m68_epilogue(m)
-    return words if text_bytes == 2 * len(words) else program_adc(2 * len(words))
+    return words if text_bytes == 2 * len(words) else program_adc(2 * len(words), volume)
+
+
+AIN_HZ, AIN_RATE = 1000.0, 48000
+
+
+def write_audio_in(path, seconds=40):
+    """Sinus de AIN_HZ à mi-échelle, WAV mono 16 bits à AIN_RATE Hz."""
+    import math
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(AIN_RATE)
+        w.writeframes(b"".join(struct.pack("<h", int(16384 * math.sin(2 * math.pi * AIN_HZ * i / AIN_RATE)))
+                               for i in range(int(seconds * AIN_RATE))))
+
+
+def sine_hz(x, rate):
+    """Fréquence par passages à zéro (montants) et crête d'une voie."""
+    up = sum(1 for a, b in zip(x, x[1:]) if a < 0 <= b)
+    return up / (len(x) / rate), max(abs(v) for v in x)
 
 
 def judge_adc(raw):
@@ -287,6 +312,65 @@ def main() -> int:
             print(f"FAIL: {err}", file=sys.stderr)
             return 1
         print(f"PASS: TOS 4.04 devconnect: PSG through the codec ADC recorded by DMA ({info})")
+
+        # Entrée « Audio In » : enregistrée par l'ADC (voie PSG), PSG muet ; sans injection, rien.
+        ain = d / "ain.wav"
+        write_audio_in(ain)
+        write_prg(prg, program_adc(volume=0))
+        write_floppy(disk, {"AUTO/ADC.PRG": prg.read_bytes()})
+        got = {}
+        for inject in (True, False):
+            run = subprocess.run([str(HEADLESS), str(rom), "--machine", "falcon", "--mem", "4m",
+                                  "--disk", str(disk), "--disk-ro", "--frames", "1800",
+                                  *(["--falcon-audio-in", str(ain)] if inject else []),
+                                  "--dump-at", "1799", f"{RES:x}", str(0x100 + ADC_LEN), str(buf)],
+                                 capture_output=True, text=True, timeout=600)
+            if run.returncode or "CPU halted" in run.stderr:
+                print(run.stderr, file=sys.stderr)
+                return 1
+            dump = buf.read_bytes()
+            if dump[:4] != b"ADC!":
+                print(f"FAIL: ADC program did not finish (marker {dump[:4]!r})", file=sys.stderr)
+                return 1
+            v = struct.unpack(f">{ADC_LEN // 2}h", dump[0x100:0x100 + ADC_LEN])
+            got[inject] = (v[0::2], v[1::2])
+        left, right = got[True]
+        tail = slice(400, None)
+        hz, peak = sine_hz(left[tail], 25175000 / 512)
+        mono = list(left[tail]) == list(right[tail])
+        silent = max(abs(x) for x in got[False][0] + got[False][1]) == 0
+        if abs(hz / AIN_HZ - 1) > 0.02 or peak < 1000 or not mono or not silent:
+            print(f"FAIL: Audio In through the codec ADC: {hz:.1f} Hz for {AIN_HZ:.0f}, peak {peak}, "
+                  f"{'mono' if mono else 'L != R'}, {'silent' if silent else 'NOT silent'} without injection",
+                  file=sys.stderr)
+            return 1
+        print(f"PASS: Falcon Audio In mixed with the PSG into the codec ADC, recorded by DMA "
+              f"({hz:.1f} Hz for {AIN_HZ:.0f}, peak {peak}, L = R, silent without injection)")
+
+        # Entrée « Audio In » entendue au casque sous le bureau de TOS 4.04 (ADC sur le PSG,
+        # additionneur ADC + matrice) ; sans injection, silence.
+        levels = {}
+        for inject in (True, False):
+            out = d / f"ain-{int(inject)}.wav"
+            run = subprocess.run([str(HEADLESS), str(rom), "--machine", "falcon", "--mem", "4m",
+                                  "--no-disk", "--frames", "900", "--sound-dump", str(out),
+                                  *(["--falcon-audio-in", str(ain)] if inject else [])],
+                                 capture_output=True, text=True, timeout=600)
+            if run.returncode:
+                print(run.stderr, file=sys.stderr)
+                return 1
+            with wave.open(str(out)) as w:
+                raw = w.readframes(w.getnframes())
+            s2 = struct.unpack(f"<{len(raw) // 2}h", raw)
+            last = s2[-2 * 48000 * 4:]                    # quatre dernières secondes
+            levels[inject] = (sine_hz(last[0::2], 48000), max(abs(x) for x in last))
+        (hz, peak), _ = levels[True]
+        if abs(hz / AIN_HZ - 1) > 0.02 or peak < 1000 or levels[False][1] > 64:
+            print(f"FAIL: Audio In at the headphone output: {hz:.1f} Hz, peak {peak}; "
+                  f"without injection peak {levels[False][1]}", file=sys.stderr)
+            return 1
+        print(f"PASS: Falcon Audio In heard at the headphone output under TOS 4.04 "
+              f"({hz:.1f} Hz, peak {peak}; {levels[False][1]} without injection)")
     return 0
 
 
