@@ -163,6 +163,22 @@ jobs:
       - name: Contrôle de provenance des références
         run: python3 tools/run_etalons.py --verify-refs
 
+      # TT030 et Falcon030 sur leur TOS LIBRE (EmuTOS 512 Ko versionné), celui que tous les
+      # frontends embarquent depuis le 2026-12-04. Le palier full n'exerce le TT qu'avec
+      # TOS 3.06 (privé, SKIP ici) ; le Falcon y passe déjà sous EmuTOS 512 Ko par
+      # run_falcon_video.py. Ici : le TT exécute AUTO/PROBE.PRG depuis A: et affiche son
+      # bureau TT-medium (~45 s), puis les deux machines atteignent le bureau avec diskA en A:.
+      - name: TT030 et Falcon030 sous EmuTOS 512 Ko
+        run: |
+          set -eu
+          python3 tools/run_tt_boot.py emutos
+          cp disks/diskA.st /tmp/diskA-512.st     # copie : le FDC écrit l'image montée
+          for m in tt falcon; do
+            ./build/neost-headless roms/etos512us.img --machine "$m" --disk /tmp/diskA-512.st \
+              --frames 700 --screenshot "/tmp/etos512-$m.ppm"
+            python3 tools/check_ppm_nonuniform.py "/tmp/etos512-$m.ppm"
+          done
+
       - name: Capture des écarts en cas d'échec
         if: failure()
         uses: actions/upload-artifact@v4
