@@ -4799,11 +4799,20 @@ static void testAndroidRoms() {
         const AndroidHw def;
         checkStr("machine.cfg : défauts", formatAndroidHw(def),
                  "tt_mem=4m\ntt_monitor=color\ntt_output=line\n"
-                 "falcon_mem=4m\nfalcon_monitor=vga\nfalcon_output=headphone\n");
+                 "falcon_mem=4m\nfalcon_monitor=vga\nfalcon_output=headphone\ntt_fast_ram=0\n");
         AndroidHw hw;
         hw.ttMem = 2; hw.ttMonitor = 1; hw.ttOutput = 1;
         hw.falconMem = 0; hw.falconMonitor = 3; hw.falconOutput = 2;
+        hw.ttFastRam = 2;
+        hw.ttHd = "/sdcard/Android/data/x/files/Boot Disk.scsi";
+        hw.falconHd = "/data/f.ide";
+        hw.cd = "/sdcard/Android/data/x/files/Game (CD).cue";
         checkBool("machine.cfg : aller-retour", parseAndroidHw(formatAndroidHw(hw)) == hw, true);
+        checkInt("TT-RAM de 16 Mio : acceptée par Machine::setTtRamSize (4 ou 16 Mio)",
+                 int(androidTtRamBytes(hw) >> 20), 16);
+        checkInt("pas de carte de TT-RAM par défaut", int(androidTtRamBytes(def)), 0);
+        checkBool("page DRIVES : .cue et .iso", androidCdExt(".cue") && androidCdExt(".iso"), true);
+        checkBool("page DRIVES : une ROM .img n'est pas un disque dur", androidHardDiskExt(".img"), false);
         checkBool("machine.cfg : vide -> défauts", parseAndroidHw("") == def, true);
         const AndroidHw bad = parseAndroidHw("tt_mem=3m\r\nfalcon_monitor=ecl\ngarbage\n falcon_mem = 14m \r\n");
         checkInt("machine.cfg : valeur inconnue ignorée", bad.ttMem, def.ttMem);
