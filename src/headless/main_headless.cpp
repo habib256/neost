@@ -3072,12 +3072,14 @@ int main(int argc, char** argv) {
     if (machine.bus.machine == MachineType::Falcon && (machine.ide.present(0) || machine.ide.present(1)))
         std::fprintf(stderr, "[headless] Falcon IDE: %d partition(s) detected\n", machine.ide.partitionCount());
     // Son des lecteurs de CD (--cd-audio, cd_audio= du cfg) : configuration, hors état.
+    // Le cfg est commun aux machines : « mic » choisi sur le Falcon reste écrit pour le TT, où
+    // il ne mène nulle part (pas d'entrée audio) — un avertissement, pas un échec.
     if (!cdAudioArg.empty()) {
-        if (cdAudioArg == "mic" && machine.bus.machine != MachineType::Falcon) {
-            std::fprintf(stderr, "[headless] --cd-audio mic needs --machine falcon (the TT has no audio input)\n");
-            outFail = true;
-        }
+        if (cdAudioArg == "mic" && machine.bus.machine != MachineType::Falcon)
+            std::fprintf(stderr, "[headless] WARNING: CD drive audio on the microphone jack: this machine has "
+                                 "none (Falcon030 only), the CD is not heard\n");
         machine.setCdAudioRoute(Machine::cdAudioRouteNamed(cdAudioArg));
+        std::fprintf(stderr, "[headless] CD drive audio: %s\n", cdAudioArg.c_str());
     }
     // Disque dur ACSI (--acsi/--hd) : le TOS détecte le périphérique, lit la table de
     // partitions et monte les partitions FAT (C:, D:…). Indépendant du GEMDOS HD.

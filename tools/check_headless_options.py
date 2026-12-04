@@ -333,6 +333,14 @@ def lot_2026_11_12() -> None:
                       "le lecteur de CD-ROM du GUI doit atteindre --ide-cd / --scsi-cd.",
                       "; ".join(errors) + " | " + out[-300:])
 
+            # cd_audio= (liste « CD audio » de la page Hard disks) : la voie du son des lecteurs.
+            for machine, key, needle in (("tt", "cd_audio=off", "CD drive audio: off"),
+                                         ("falcon", "cd_audio=mic", "CD drive audio: mic")):
+                cfg.write_text(f"rom={rom512}\nmachine={machine}\nmem=4m\n{key}\n")
+                rc, out = rc_of(["--from-cfg", cfg, "--frames", "2"])
+                check(f"--from-cfg rejoue {key} ({machine})", rc == 0 and needle in out,
+                      "le son des lecteurs choisi dans le GUI doit atteindre --cd-audio.", out[-300:])
+
             # modem_port= et modem_listen= (page Network) : le port du TT et l'écoute ; un port
             # absent de la machine retombe sur l'USART du MFP, avec un avertissement.
             for machine, extra, needles in (
