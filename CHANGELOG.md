@@ -61,6 +61,12 @@
   pas comme un effet alors que la pile n'est pas dans la clé de comparaison : une boucle
   dont le compteur vivait dans la pile passait pour une attente, et le saut avançait le
   temps sans l'incrémenter (10 tours contre 12 500 au pas à pas, `tests/dsp56001_logic.cpp`).
+- **IDE : diagnostic, SEEK, IDENTIFY.** EXECUTE DRIVE DIAGNOSTIC écrit avec DRV = 1 laisse
+  le maître choisi (ATA-1 § 9.7 et § 8.1 : Drive/Head = 00h) : son INTRQ et son Status ne
+  sont plus masqués. SEEK ne contrôle que l'adresse visée (§ 9.21), plus le Sector Count
+  résiduel : un SEEK vers les 255 derniers secteurs ne rend plus IDNF. Les mots 60-61
+  d'IDENTIFY plafonnent à $0FFFFFFF (LBA sur 28 bits, § 7.2.8) ; ce dernier point n'est pas
+  testé, faute d'image de plus de 128 Gio (le montage lit l'image entière).
 
 ## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
 

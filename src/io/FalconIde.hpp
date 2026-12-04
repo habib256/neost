@@ -152,7 +152,7 @@ private:
     void signature(Unit& u);
     void powerOnUnit(int unit);
     void beginSrst();
-    bool target(int unit, uint32_t& lba, uint32_t& count);
+    bool target(int unit, uint32_t& lba, uint32_t& count, bool wholeRange = true);  // faux : IDNF
     void defaultGeometry(int unit, uint16_t& cyls, uint8_t& heads, uint8_t& sectors) const;
     void currentGeometry(int unit, uint16_t& cyls, uint8_t& heads, uint8_t& sectors) const;
     void setAddress(int unit, uint32_t lba);

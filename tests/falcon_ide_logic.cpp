@@ -387,6 +387,26 @@ int testFalconIde() {
     r.run(100);
     check("DIAGNOSTIC : INTRQ du maître", r.ide.intrq(), 1);
     check("DIAGNOSTIC : code 01h", r.rd(Rig::ERR), 0x01);
+    // Diagnostic écrit avec DRV = 1 (esclave absent) : ATA-1 § 9.7, le maître est choisi à
+    // la fin et son INTRQ se voit (relecture du 2026-12-04 : DRV restait à 1).
+    r.rd(Rig::CMD);
+    r.wr(Rig::HEAD, 0xB0);
+    r.wr(Rig::CMD, 0x90);
+    r.run(100);
+    check("DIAGNOSTIC avec DRV = 1 : INTRQ du maître", r.ide.intrq(), 1);
+    check("DIAGNOSTIC avec DRV = 1 : Drive/Head = 00h", r.rd(Rig::HEAD), 0x00);
+    check("DIAGNOSTIC avec DRV = 1 : Status du maître", r.rd(Rig::CMD), 0x50);
+    // SEEK vers le dernier secteur avec un Sector Count résiduel de 0 (256) : ATA-1 § 9.21,
+    // seule l'adresse compte.
+    r.wr(Rig::HEAD, 0xE0); r.wr(Rig::CYL_HI, 0); r.wr(Rig::CYL_LO, (kSectors - 1) >> 8);
+    r.wr(Rig::SEC, uint8_t(kSectors - 1)); r.wr(Rig::CNT, 0);
+    r.wr(Rig::CMD, 0x70);
+    r.run(100);
+    check("SEEK au dernier secteur, compte résiduel 256 : sans erreur", r.rd(Rig::CMD), 0x50);
+    r.wr(Rig::CYL_LO, kSectors >> 8); r.wr(Rig::SEC, 0);
+    r.wr(Rig::CMD, 0x70);
+    r.run(100);
+    check("SEEK hors du disque : IDNF", r.rd(Rig::CMD) << 8 | r.rd(Rig::ERR), 0x5110);
     // Reset matériel : SET MULTIPLE oublié.
     r.ide.setResetLine(true);
     check("RESET- : INTRQ relâchée", r.ide.intrq(), 0);

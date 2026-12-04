@@ -211,6 +211,11 @@ void FalconIde::onEvent() {
             // [B] ATA-1 § 9.7 p. 41-42 : au terme du diagnostic, le maître « clears BSY, and
             // generates an interrupt ».
             if (u.command == 0x90 && i == 0) u.irq = true;
+            // [B] ATA-1 § 9.7 p. 41-42 : « Drive 1 status is obtained by setting the DRV
+            // bit » ; § 8.1 p. 36 : Drive/Head = 00h après le diagnostic. Le maître est donc
+            // choisi, même si la commande a été écrite avec DRV = 1 (sinon son INTRQ restait
+            // masquée et Status lisait l'esclave).
+            if (u.command == 0x90) drv_ = 0;
             u.command = 0;
             break;
         case Action::Complete:
@@ -316,7 +321,7 @@ void FalconIde::currentGeometry(int unit, uint16_t& cyls, uint8_t& heads, uint8_
     cyls = uint16_t(std::min<uint32_t>(65535, disks_.sectorCount(unit) / (uint32_t(heads) * sectors)));
 }
 
-bool FalconIde::target(int unit, uint32_t& lba, uint32_t& count) {
+bool FalconIde::target(int unit, uint32_t& lba, uint32_t& count, bool wholeRange) {
     const Unit& u = dev_[unit];
     // [B] ATA-1 § 7.2.11 p. 33 : Sector Count à 0 demande 256 secteurs.
     count = u.count ? u.count : 256;
@@ -333,7 +338,7 @@ bool FalconIde::target(int unit, uint32_t& lba, uint32_t& count) {
         lba = (cyl * heads + head) * sectors + u.sector - 1u;
     }
     const uint32_t total = disks_.sectorCount(unit);
-    return lba < total && count <= total - lba;
+    return lba < total && (!wholeRange || count <= total - lba);
 }
 
 void FalconIde::setAddress(int unit, uint32_t lba) {
@@ -391,8 +396,11 @@ void FalconIde::buildIdentify(int unit) {
     putWord(b, 57, uint16_t(chs));
     putWord(b, 58, uint16_t(chs >> 16));
     putWord(b, 59, uint16_t(u.multiple ? 0x0100 | u.multiple : 0));
-    putWord(b, 60, uint16_t(total));             // secteurs adressables en LBA
-    putWord(b, 61, uint16_t(total >> 16));
+    // [B] ATA-1 § 7.2.8 p. 32 et § 7.2.3-7.2.4 : l'adresse LBA tient sur 28 bits ; une image
+    // plus grande n'annonce que ce qu'elle peut adresser.
+    const uint32_t lbaTotal = std::min<uint32_t>(total, 0x0FFFFFFFu);
+    putWord(b, 60, uint16_t(lbaTotal));          // secteurs adressables en LBA
+    putWord(b, 61, uint16_t(lbaTotal >> 16));
 }
 
 void FalconIde::loadBlock(int unit) {
@@ -523,7 +531,12 @@ void FalconIde::startCommand(int unit, uint8_t cmd) {
         break;
     default:
         if ((cmd & 0xF0) == 0x10 || (cmd & 0xF0) == 0x70) {   // RECALIBRATE, SEEK
-            if ((cmd & 0xF0) == 0x70 && !target(unit, lba, count)) { abort(unit, ER_IDNF); break; }
+            // [B] ATA-1 § 9.21 p. 51 : SEEK ne vise qu'une adresse ; le Sector Count résiduel
+            // (0 = 256) n'y entre pas. Seule l'adresse doit exister.
+            if ((cmd & 0xF0) == 0x70 && !target(unit, lba, count, /*wholeRange=*/false)) {
+                abort(unit, ER_IDNF);
+                break;
+            }
             schedule(unit, Action::Complete, cycles(kCommandUs));
             break;
         }
