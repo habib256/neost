@@ -12,6 +12,13 @@
 #include <memory>
 #include <string>
 #include <vector>
+#include <chrono>
+
+// Dossier de travail propre au processus : deux arbres de travail qui lancent le selftest
+// en même temps ne se marchent plus dessus (relecture du 2026-12-04).
+static std::string uniqueTag() {
+    return std::to_string(std::chrono::steady_clock::now().time_since_epoch().count());
+}
 
 namespace fs = std::filesystem;
 
@@ -21,7 +28,7 @@ int testTtScsiDmac() {
         if (!ok) { ++failures; std::fprintf(stderr, "[tt-scsi-dmac] FAIL %s (got $%02X)\n", what, got); }
     };
     std::error_code ec;
-    const fs::path root = fs::temp_directory_path(ec) / "neost-tt-scsi-dmac";
+    const fs::path root = fs::temp_directory_path(ec) / ("neost-tt-scsi-dmac-" + uniqueTag());
     fs::create_directories(root, ec);
     struct Cleanup { fs::path p; ~Cleanup() { std::error_code e; fs::remove_all(p, e); } } cleanup{root};
     const fs::path image = root / "disk.scsi";

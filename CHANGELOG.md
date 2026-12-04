@@ -114,6 +114,10 @@
   sans son ; la borne ne grandit plus en cours de session. Cas `falcon_state` de
   `run_libretro.py` : 10 528 564 octets (10 331 956 avant), 87/87. Le calque IDE n'a pas à
   être réservé : le cœur libretro ne monte pas l'IDE.
+- **Dossiers temporaires des tests TT et Falcon.** `falcon_scsi`, `falcon_ide`,
+  `tt_scsi_target` et `tt_scsi_dmac` prennent un nom propre au processus : deux arbres de
+  travail lancés ensemble ne suppriment plus le dossier de l'autre. Les noms fixes plus
+  anciens (selftest ST) ne sont pas touchés.
 
 ## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
 

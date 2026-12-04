@@ -13,6 +13,13 @@
 #include <memory>
 #include <string>
 #include <vector>
+#include <chrono>
+
+// Dossier de travail propre au processus : deux arbres de travail qui lancent le selftest
+// en même temps ne se marchent plus dessus (relecture du 2026-12-04).
+static std::string uniqueTag() {
+    return std::to_string(std::chrono::steady_clock::now().time_since_epoch().count());
+}
 
 namespace {
 struct Rig {
@@ -65,7 +72,7 @@ int testFalconIde() {
     };
 
     namespace fs = std::filesystem;
-    const fs::path dir = fs::temp_directory_path() / ("neost-ide-" + std::to_string(std::rand()));
+    const fs::path dir = fs::temp_directory_path() / ("neost-ide-" + uniqueTag());
     fs::create_directories(dir);
     const fs::path img = dir / "ide0.raw";
     constexpr uint32_t kSectors = 2048;
