@@ -794,7 +794,7 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   - le contenu IDE du cœur libretro : une extension dont les octets sont dans l'ordre du disque (le GUI et le headless montent déjà l'IDE ; libretro envoie les images de disque dur au 5380) ;
   - les images au format du 68030 (IDE « retournée » de Hatari) : détection de la table de partitions ou option `swap`, comme `--ide-swap` chez Hatari ;
   - ATAPI (CD-ROM, commandes A0h/A1h), hors périmètre de l'ATA-1 ;
-  - les valeurs [F] : délais de BSY, bus flottant sans disque (Hatari lit 00h), mode MULTIPLE après SRST. Une capture DIOR-/INTRQ sur un Falcon les trancherait. Le SCSI a son propre item.
+  - les valeurs [F] : délais de BSY, bus flottant sans disque (Hatari lit 00h aux registres et $FF à l'octet pair, ce qui retarde de 3 s le démarrage d'EmuTOS : [guide](docs/FALCON_BRINGUP.md#emutos-512-kio)), mode MULTIPLE après SRST. Une capture DIOR-/INTRQ sur un Falcon les trancherait. Le SCSI a son propre item.
 - **Horloge et sauvegardes Falcon** · P2 ◐ — le DS1287 rend ses drapeaux, alarmes et DSE ; son IRQ n'est pas câblée (schéma rév. A feuille 2). Restent :
   - la première mise à jour 500 ms après DV = 010 ([B] DS12887 p. 8 ; ici une seconde) ;
   - le sort de l'heure écrite sous SET : la puce Dallas continue de compter en interne (p. 7), NeoST fige le calendrier ([F]) ;

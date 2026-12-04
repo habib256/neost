@@ -7,14 +7,22 @@
   alors que l'état ne revient pas sur les secteurs écrits dans l'image (`Rewind::blocker`,
   contrôle dans `tests/tt_scsi_dmac_logic.cpp`).
 - **Pas-à-pas en STOP.** `Machine::stepInstruction` avançait bien le temps, mais d'un seul
-  tour d'attente de Moira par pas quand le 68030 dormait en STOP : sous EmuTOS 512 Kio au
-  repos (trame 700, Falcon sans disque), 17 000 pas pour une trame contre 2 500 instructions
-  réellement exécutées. Les « 20 millions de pas en 2 s sans activité » de `--state-test-when
+  tour d'attente de Moira par pas quand le 68030 dormait en STOP : sous EmuTOS 512 Kio
+  (Falcon sans disque, trames 650 à 720), ~119 000 pas par trame pour 2 500 instructions
+  réellement exécutées ; ~17 000 après correction (un pas par instruction ou par événement). Les « 20 millions de pas en 2 s sans activité » de `--state-test-when
   scsi` couvraient ainsi ~200 trames, sans disque SCSI à lire de toute façon. Un pas en STOP
   sans IRQ livrable va désormais jusqu'au prochain événement, par le même saut que
   `runFrame` (`Cpu68k::sleeping`) ; les empreintes d'état après 1 000 à 15 000 pas puis
   `runFrame` sont celles de l'exécution continue. Le headless dit le temps émulé couvert par
   `--state-test-steps` et par un `--state-test-when` sans succès.
+- **Trames du bureau d'EmuTOS 512 Kio sur Falcon, chiffrées.** Sans disque, fond vert à la
+  trame 1062 et icônes à 1270 ; avec une disquette, 621 et 650. Les relevés antérieurs (838,
+  1067, 1275-1300) mesuraient tantôt le fond vert, tantôt les icônes : pas de régression. Le
+  reste est fait d'attentes du pilote disquette sur un lecteur vide (3 s chacune, sans
+  impulsion d'index : [B] WD177X p. 1-7), du balayage SCSI (16 × 250 ms) et de l'écran
+  d'accueil. Hatari a03cd7c3 arrive ~3 s plus tard : son octet IDE pair rend `$FF`, et
+  EmuTOS attend 3 s une interface « câble croisé » qui semble occupée ; la valeur réelle est
+  [F] (`docs/FALCON_BRINGUP.md` § EmuTOS 512 Kio).
 
 ## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
 

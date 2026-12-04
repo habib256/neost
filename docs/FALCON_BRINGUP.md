@@ -227,27 +227,47 @@ bordure haute et basse diffèrent donc (27 et 18 contre 40 et 43).
 
 ## EmuTOS 512 Kio
 
-Sans disque, `etos512us.img` (1.4, 4 Mio, 60 Hz) reste blanc pendant environ
-525 trames avant le bureau en 640 × 480. Ce délai ne vient ni du VIDEL ni du SCSI.
-La boucle `$E0EDFA-$E0EE0C` est `timeout_gpip()`, appelée par le pilote disquette :
-`$FF8606 = $80`, commande `$80` (READ SECTOR) au WD1772, puis 600 tics (3 s) d’attente.
-Le lecteur A est vide : sans impulsion d’index, la commande ne finit pas
-([B] WD177X-00 p. 1-7), et le pilote abandonne puis recommence.
+Sans disque (`etos512us.img` 1.4, 4 Mio, VGA 60 Hz, `--no-disk`), le fond vert du
+bureau paraît à la trame 1062 et les icônes à la trame 1270. Avec une disquette dans A,
+ce sont les trames 621 et 650. Les phases, datées par `hz_200` (`--probe hz=4BA:4
+--probe-every 1`) et par l'adresse des boucles chaudes (`--trace-from N`), mesurées le
+2026-12-04 sur `e1b1c722` :
 
-Le balayage SCSI précède cette phase. Il est fidèle depuis le lot E : aucune cible
-ne rend BSY, et EmuTOS abandonne chaque sélection après 250 ms
-([C] `SELECTION_TIMEOUT`). Les trames ~45 à ~295 font environ seize sélections de
-50 tics chacune. La première trame où le bureau apparaît, mesurée avec la même ROM et
-la même configuration :
+| Trames | `hz_200` | Boucle | Phase |
+| --- | --- | --- | --- |
+| 0-20 | 0-52 | `$E0D05A`, `$E14CE0` | Initialisation ; la détection IDE sort au premier tour (aucune unité) |
+| 21-262 | 52-856 | `$E15720-$E15744` | Balayage SCSI : 16 sélections de 250 ms ([C] `SELECTION_TIMEOUT`) |
+| 262-315 | 856-1034 | `$E0EDFA-$E0EE0C` | Première attente disquette (`timeout_gpip`) |
+| 315-513 | 1034-1695 | `$E1FE06` (STOP) | Écran d'accueil d'EmuTOS, 3,3 s |
+| 513-1062 | 1695-3527 | `$E0EDFA-$E0EE0C` | Attentes disquette : amorçage depuis A (9 s) |
+| 1062-1073 | 3527-3564 | | Fond vert et sablier |
+| 1073-1270 | 3564-4222 | `$E0EDFA-$E0EE0C` | Attente disquette du bureau (3,3 s), puis icônes |
 
-| Version | Trame |
-| --- | ---: |
-| Avant le lot E (`0f49d055`) | 838 |
-| Après le lot E | 1067 |
+`timeout_gpip()` est appelée par le pilote disquette : `$FF8606 = $80`, commande `$80`
+(READ SECTOR) au WD1772, puis 600 tics (3 s) d'attente. Le lecteur A est vide : sans
+impulsion d'index, la commande ne finit pas ([B] WD177X-00 p. 1-7), et le pilote
+abandonne puis recommence. Ces attentes ne sont pas un défaut d'émulation : le délai est
+celui du pilote, et un vrai lecteur sans disquette ne fournit pas d'index.
 
-Avant, les registres du 5380 tombaient sur l’ACSI. [F] Le balayage échouait sans doute
-dès l’arbitrage (bit AIP jamais vu), en 10 ms par cible. C’est une hypothèse tirée de
-`scsi_arbitrate()` d’EmuTOS, non tracée.
+Les mesures publiées plus tôt ne se contredisent pas. 838 (avant le lot E) et 1067 (après)
+datent le fond vert ; l'écart de 229 trames est le balayage SCSI devenu fidèle : aucune
+cible ne rend BSY, et EmuTOS abandonne chaque sélection après 250 ms. Avant, les
+registres du 5380 tombaient sur l'ACSI. [F] Le balayage échouait sans doute dès
+l'arbitrage (bit AIP jamais vu), en 10 ms par cible ; hypothèse tirée de
+`scsi_arbitrate()` d'EmuTOS, non tracée. Les trames 1275-1300 relevées au lot A datent les
+icônes, pas le fond vert. Le VIDEL n'y est pour rien (`NEOST_VIDEL_CADENCE=0` donne les
+mêmes trames).
+
+[D] Hatari a03cd7c3 (binaire local construit sur 36a8acf0), même ROM, `--monitor vga
+--memsize 4`, sans disquette : fond vert vers la VBL 1225-1250 et icônes vers 1450. Après
+l'écran d'accueil, les durées coïncident à 0,1 s près (attentes disquette de 7,6 s, puis
+1,3 s et 3,3 s). L'écart de ~3 s précède l'écran d'accueil : Hatari reste dans
+`ide_interface_exists()` d'EmuTOS (`$E0B014-$E0B134`, `D2 = hz_200 + $258`) jusqu'au
+délai `LONG_TIMEOUT`. Son `Ide_Mem_bget` rend `$FF` à une adresse IDE paire
+(`src/ide.c` @ a03cd7c3, branche finale), si bien que l'interface « câble croisé »
+(`base - 1`, octet pair) semble BSY pendant 3 s. NeoST rend `$00` sans unité et sort au
+premier tour. Sur un Falcon sans disque, l'octet lu est inconnu ([F], item « Stockage
+Falcon » du TODO) : une lecture de `$FFF00038` sur la machine trancherait ces 3 s.
 
 ## Reproduire l’identification par TOS
 
