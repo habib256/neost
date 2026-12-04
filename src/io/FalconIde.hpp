@@ -26,7 +26,8 @@
 //    - un mot lu à $F00000 est UN cycle 16 bits : DD15-0 tel quel. L'octet 2k du secteur
 //      (DD7-0, convention ATA) arrive donc sur l'octet IMPAIR en mémoire : un disque
 //      écrit par un Falcon est « retourné » par paires d'octets vu d'un PC. L'image hôte
-//      est le support PHYSIQUE (ordre ATA) : aucun retournement n'est fait ici.
+//      est le support PHYSIQUE (ordre ATA) ; seule une image au format du 68030, reconnue
+//      à sa table de partitions (cpuOrderImage), est retournée à chaque accès.
 //    - [B] MC68030 UM 3ᵉ éd. 1990, table 7-5 p. 7-10 : une écriture OCTET recopie
 //      l'opérande sur les quatre voies ; l'unité reçoit donc le même octet sur DD7-0 que
 //      l'adresse soit paire ou impaire.
@@ -70,6 +71,7 @@ public:
     bool mount(int unit, const std::string& path);
     bool unmount(int unit);
     bool unmountAll();
+    bool cpuOrder(int unit) const { return unit >= 0 && unit < kUnits && cpuOrder_[size_t(unit)]; }
     bool present(int unit) const { return unit >= 0 && unit < kUnits && disks_.sectorCount(unit) != 0; }
     const std::string& mountedPath(int unit) const { return disks_.mountedPath(unit); }
     uint32_t imageFingerprint(int unit) const { return disks_.imageFingerprint(unit); }
@@ -167,6 +169,11 @@ private:
     std::function<void(bool)> intrqSink_;
     std::function<uint8_t()> width_;
     std::array<Unit, kUnits> dev_{};
+    // Image au format du 68030 (cf. cpuOrderImage) : mots échangés à chaque accès. Dérivé
+    // du contenu de l'image au montage, hors état (l'identité des disques y est vérifiée).
+    std::array<bool, kUnits> cpuOrder_{};
+    static bool cpuOrderImage(const uint8_t* rootSector);
+    static void swapWords(uint8_t* p, std::size_t n);
     uint8_t control_ = 0;                   // nIEN (bit 1), SRST (bit 2) — dans les deux unités
     uint8_t drv_ = 0;                       // bit DRV du dernier Drive/Head écrit : unité choisie
     bool hardReset_ = true;                 // RESET- assertée

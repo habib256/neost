@@ -17,10 +17,13 @@
 #include "core/Pacing.hpp"
 #include "core/Scheduler.hpp"
 #include "core/StateArchive.hpp"
+#include "util/Log.hpp"
 
 #include <algorithm>
 #include <cstring>
 #include <filesystem>
+#include <utility>
+#include <vector>
 
 namespace {
 // [B] ATA-1 § 7.2.13 p. 33-35 (Status) et § 7.2.9 p. 32-33 (Error).
@@ -73,8 +76,32 @@ void FalconIde::connect(Scheduler* sched, std::function<void(bool)> intrq, std::
 
 int64_t FalconIde::now() const { return sched_ ? sched_->liveNow() : 0; }
 
+// Image au format du 68030 : chaque mot y est dans l'ordre où le 68030 le voit, et non dans
+// l'ordre ATA du disque (cf. FalconIde.hpp, câblage). Reconnue à la table de partitions AHDI
+// du secteur racine : identifiant (GEM, BGM, XGM, LNX, RAW, F32, UNX, MIX, SWP) lisible tel
+// quel en $1C7-$1C9, là où TOS le lit en mémoire. Un disque écrit par un Falcon et copié
+// dans l'ordre du disque le montre croisé ('G' en $1C6, 'M' en $1C8, 'E' en $1C9) : c'est la
+// condition de [D] Hatari hdc.c:806-816 @ a03cd7c3 (HDC_PartitionCount, `pIsByteSwapped`),
+// dont NeoST prend le contraire, son ordre natif étant celui du disque. La signature MBR
+// ne tranche pas : 55 AA est l'ordre d'un disque PC comme l'ordre 68030 d'un disque Falcon.
+bool FalconIde::cpuOrderImage(const uint8_t* b) {
+    static const char* const ids[] = {"GEM", "BGM", "XGM", "LNX", "RAW", "F32", "UNX", "MIX", "SWP"};
+    for (const char* id : ids)
+        if (b[0x1C7] == uint8_t(id[0]) && b[0x1C8] == uint8_t(id[1]) && b[0x1C9] == uint8_t(id[2]))
+            return true;
+    return false;
+}
+
+void FalconIde::swapWords(uint8_t* p, std::size_t n) {
+    for (std::size_t i = 0; i + 1 < n; i += 2) std::swap(p[i], p[i + 1]);
+}
+
 bool FalconIde::mount(int unit, const std::string& path) {
     if (unit < 0 || unit >= kUnits || !disks_.replaceImage(unit, path)) return false;
+    std::array<uint8_t, 512> root{};
+    cpuOrder_[size_t(unit)] = disks_.readSectors(unit, 0, 1, root.data()) && cpuOrderImage(root.data());
+    if (cpuOrder_[size_t(unit)])
+        neost::log::err("[ide] unit %d: image in 68030 byte order, words swapped on access\n", unit);
     powerOnUnit(unit);
     if (!hardReset_) schedule(unit, Action::ResetDone, cycles(kResetUs));
     return true;
@@ -82,6 +109,7 @@ bool FalconIde::mount(int unit, const std::string& path) {
 
 bool FalconIde::unmount(int unit) {
     if (unit < 0 || unit >= kUnits || !disks_.unmountTarget(unit)) return false;
+    cpuOrder_[size_t(unit)] = false;
     powerOnUnit(unit);
     updateIntrq();
     return true;
@@ -89,6 +117,7 @@ bool FalconIde::unmount(int unit) {
 
 bool FalconIde::unmountAll() {
     if (!disks_.unmountAll()) return false;
+    cpuOrder_.fill(false);
     for (int i = 0; i < kUnits; ++i) powerOnUnit(i);
     updateIntrq();
     return true;
@@ -239,7 +268,13 @@ void FalconIde::onEvent() {
             if (u.command == 0xE8) {
                 std::memcpy(u.sectorBuffer.data(), u.buf.data(), 512);
             } else if (u.command != 0x50) {   // FORMAT TRACK : données jetées
-                ok = disks_.writeSectors(i, u.lba, u.block, u.buf.data());
+                if (cpuOrder_[size_t(i)]) {
+                    std::vector<uint8_t> tmp(u.buf.begin(), u.buf.begin() + std::ptrdiff_t(u.block) * 512);
+                    swapWords(tmp.data(), tmp.size());
+                    ok = disks_.writeSectors(i, u.lba, u.block, tmp.data());
+                } else {
+                    ok = disks_.writeSectors(i, u.lba, u.block, u.buf.data());
+                }
             }
             if (!ok) {
                 // [F] Image refusée par l'hôte (lecture seule, disque plein) : erreur
@@ -414,7 +449,9 @@ void FalconIde::loadBlock(int unit) {
         u.len = 512;
     } else {
         u.buf.resize(std::size_t(u.block) * 512u);
-        if (!disks_.readSectors(unit, u.lba, u.block, u.buf.data())) {
+        const bool read = disks_.readSectors(unit, u.lba, u.block, u.buf.data());
+        if (read && cpuOrder_[size_t(unit)]) swapWords(u.buf.data(), std::size_t(u.block) * 512u);
+        if (!read) {
             setAddress(unit, u.lba);
             complete(unit, ER_UNC);
             return;

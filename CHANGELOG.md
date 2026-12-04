@@ -136,6 +136,11 @@
   fréquence de trame (VGA 60 Hz ; RGB et TV 50, 59 ou 60 Hz) et, pour dix modes, les
   bordures horizontales relevées au lot A (échelon snapshot, pas une mesure). 36/36 en
   complet sur EmuTOS 512 Kio et TOS 4.04.
+- **Images IDE au format du 68030.** Reconnues au montage à leur table de partitions AHDI
+  (identifiant lisible tel quel en `$1C7` ; [D] Hatari `HDC_PartitionCount` @ a03cd7c3 teste
+  la condition inverse, son ordre natif étant l'inverse de celui de NeoST) ; leurs mots sont
+  échangés à la lecture comme à l'écriture. Test : lecture
+  et écriture d'un secteur d'une telle image (`tests/falcon_ide_logic.cpp`).
 
 ## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
 

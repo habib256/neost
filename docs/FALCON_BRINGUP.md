@@ -416,6 +416,15 @@ fait plus d’erreur de bus.
   impair de la mémoire. L’image est donc le support physique. Un disque
   formaté par un Falcon y apparaît retourné par paires d’octets, comme vu
   d’un PC.
+- Une image au format du 68030 est reconnue au montage à sa table de
+  partitions AHDI : identifiant (`GEM`, `BGM`, `XGM`…) lisible tel quel en
+  `$1C7`, là où TOS le lit en mémoire. Un disque Falcon copié dans l’ordre
+  du disque le montre croisé, condition que [D] Hatari `HDC_PartitionCount`
+  @ a03cd7c3 teste dans l’autre sens. Les mots sont alors échangés à chaque
+  lecture et écriture ; le journal le dit (`[ide] unit N: image in 68030
+  byte order`). Une signature MBR ne tranche pas (55 AA est aussi l’ordre
+  d’un disque PC) : une telle image reste dans l’ordre du disque. Le
+  décompte des partitions pour GEMDOS ne lit pas encore une image retournée.
 - [B] Le protocole suit le brouillon ATA-1 X3T10/791D rév. 4c :
   - commandes : IDENTIFY, READ/WRITE SECTORS et MULTIPLE, SET MULTIPLE,
     READ VERIFY, SEEK, RECALIBRATE, INITIALIZE DRIVE PARAMETERS,

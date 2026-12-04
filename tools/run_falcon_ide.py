@@ -272,19 +272,20 @@ def main() -> int:
                 failures += 1
             else:
                 print("FALCON IDE PASS: TOS 4.04 executed the bootable IDE root sector", flush=True)
-            # Même disque dans l'ordre du 68030 (non retourné) : la somme $1234 lue par TOS
-            # change, le secteur ne doit PAS s'exécuter. Juge le câblage DD0-15 ↔ D0-15.
+            # Même disque dans l'ordre du 68030 (non retourné). Sans détection, la somme $1234
+            # lue par TOS changerait (câblage DD0-15 ↔ D0-15, jugé par le cas précédent) ;
+            # l'identifiant AHDI lisible en $1C7 le fait reconnaître et retourner à l'accès.
             disk.write_bytes(swap_pairs(disk.read_bytes()))
             r = run([*base(args.tos), "--ide", disk, "--frames", "1500",
                      "--probe", f"root={MARKER + 4:x}:4", "--probe-every", "100"])
             got = probed(r.stdout + r.stderr, "root")
-            if r.returncode or got == 0x524F4F54:
-                print("FALCON IDE FAIL: TOS 4.04 executed a root sector stored in CPU byte order",
-                      file=sys.stderr)
+            if r.returncode or got != 0x524F4F54 or "68030 byte order" not in r.stderr:
+                print("FALCON IDE FAIL: an image in 68030 byte order was not recognised by its "
+                      f"AHDI table (marker {got if got is None else hex(got)})", file=sys.stderr)
                 failures += 1
             else:
-                print("FALCON IDE PASS: the same sector in CPU byte order is not executed "
-                      "(bytes reach the 68030 swapped, as on the Falcon bus)", flush=True)
+                print("FALCON IDE PASS: the same disk in 68030 byte order is recognised by its "
+                      "AHDI table and boots", flush=True)
         else:
             print(f"FALCON IDE SKIP: {args.tos.name} missing (TOS boot sector case)")
 

@@ -387,6 +387,42 @@ int testFalconIde() {
         }
     }
 
+    {
+        // Image au format du 68030 (identifiant AHDI « GEM » lisible tel quel en $1C7) :
+        // reconnue au montage, mots échangés à la lecture comme à l'écriture. Le 68030 lit
+        // alors les octets dans l'ordre du fichier.
+        const fs::path cpu = dir / "ide-cpu.raw";
+        {
+            std::vector<uint8_t> data(64 * 512);
+            for (std::size_t i = 0; i < data.size(); ++i) data[i] = uint8_t(i * 5 + 1);
+            data[0x1C6] = 0x01; data[0x1C7] = 'G'; data[0x1C8] = 'E'; data[0x1C9] = 'M';
+            std::ofstream(cpu, std::ios::binary).write(reinterpret_cast<const char*>(data.data()), std::streamsize(data.size()));
+        }
+        Rig c;
+        c.ide.mount(0, cpu.string());
+        c.ide.setResetLine(false);
+        c.run(5000);
+        check("format 68030 reconnu", c.ide.cpuOrder(0), 1);
+        c.wr(Rig::HEAD, 0xE0); c.wr(Rig::CYL_HI, 0); c.wr(Rig::CYL_LO, 0); c.wr(Rig::SEC, 1); c.wr(Rig::CNT, 1);
+        c.wr(Rig::CMD, 0x20);
+        c.run(100);
+        c.rd(Rig::CMD);
+        check("format 68030 : octets dans l'ordre du fichier", c.rdw(Rig::DATA), uint16_t((uint8_t(512 * 5 + 1) << 8) | uint8_t(513 * 5 + 1)));
+        for (int i = 1; i < 256; ++i) c.rdw(Rig::DATA);
+        c.wr(Rig::HEAD, 0xE0); c.wr(Rig::SEC, 2); c.wr(Rig::CNT, 1);
+        c.wr(Rig::CMD, 0x30);
+        c.run(100);
+        for (int i = 0; i < 256; ++i) c.wrw(Rig::DATA, 0x1234);
+        c.run(100);
+        std::ifstream f(cpu, std::ios::binary);
+        f.seekg(2 * 512);
+        const int b0 = f.get(), b1 = f.get();
+        check("format 68030 : écriture dans l'ordre du 68030", b0 << 8 | b1, 0x1234);
+        Rig n;
+        n.ide.mount(0, img.string());
+        check("ordre ATA : pas de retournement", n.ide.cpuOrder(0), 0);
+    }
+
     // SRST : BSY, puis signature, sans interruption ; DIAGNOSTIC : code 01h et INTRQ.
     r.wr(Rig::CTL, 0x04);
     check("SRST : BSY", r.rd(Rig::CTL), 0x80);
