@@ -148,6 +148,12 @@
   4.04 sur RGB : 50 Hz (841 × 566) ; EmuTOS US : 60 Hz ; EmuTOS FR sur TV : 50 Hz. Les
   bordures PAL ont leur table dans `run_falcon_video.py` (droite plus large de 1 à 2
   pixels) ; test dans `tests/falcon_nvram_logic.cpp`.
+- **Démarrage silencieux de TOS 4.04 : fidèle.** Sur 600 trames sans disque, TOS 4.04
+  n'écrit au PSG que le registre 14 (port A, sélection de lecteur : `$E045A2-$E045BE`, 51
+  fois) et son initialisation par `movep.l` (`$E025E2-$E0263C`) ; au Crossbar, `$FF8938`
+  et l'horloge `$FF8960`, jamais `$FF8901` (aucune lecture DMA). Le dump son est nul à
+  l'échantillon près. Pas de son de démarrage à rendre ([C] trace de la ROM ; l'oracle
+  Hatari n'a pas été écouté).
 
 ## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
 
