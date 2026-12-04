@@ -194,7 +194,8 @@ private:
     // Bloc de la phase DATA IN : 2 048 (READ) ou tranche choisie par READ CD.
     uint16_t streamBlock_ = kBlock;
     uint16_t rawFrom_ = 16, rawTo_ = 16 + kBlock;   // tranche du secteur de 2 352 octets
-    uint8_t streamTail_ = 0;            // READ CD : 0 rien, 1 Q (16), 2 C2 (294), 3 C2+bloc (296)
+    // READ CD : 0 rien, 1 Q (16), 2 C2 (294), 3 C2+bloc (296), 4 C2 puis Q, 5 C2+bloc puis Q.
+    uint8_t streamTail_ = 0;
     bool rawStream_ = false;            // vrai : READ CD (tranche du secteur brut)
     std::vector<uint8_t> resp_;         // réponse (ou paramètres reçus), dataLen_ octets
     // Lecture audio.
@@ -209,7 +210,7 @@ private:
     std::array<uint8_t, 4> portVol_{{0xFF, 0xFF, 0, 0}};
 
     // Bloc courant de la lecture (dérivé de l'image, hors état).
-    std::array<uint8_t, CdImage::kRaw + 296> cache_{};
+    std::array<uint8_t, CdImage::kRaw + 296 + 16> cache_{};
     int64_t cacheLba_ = -1;
     // Secteur audio du rendu (hors état).
     std::array<uint8_t, CdImage::kRaw> audioCache_{};

@@ -199,6 +199,11 @@ bool CdImage::openCue(const std::string& path) {
             uint32_t pos;
             if (n < 0 || n > 99 || !parseMsf(w[2], pos)) return bad("bad INDEX");
             PTrack& t = ptracks.back();
+            // FILE entre TRACK et son premier INDEX : la piste est dans le nouveau fichier.
+            if (t.idx.empty() && t.file != int(pfiles.size()) - 1) {
+                t.file = int(pfiles.size()) - 1;
+                if (pfiles.back().wave && t.mode != Mode::Audio) return bad("a WAVE file holds audio tracks only");
+            }
             if (!t.idx.empty() && (n != t.idx.back().first + 1 || pos < t.idx.back().second))
                 return bad("indexes must ascend");
             if (t.idx.empty() && n > 1) return bad("a track starts with INDEX 00 or 01");

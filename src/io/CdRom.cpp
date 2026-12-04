@@ -43,6 +43,13 @@ void putText(uint8_t* p, std::size_t n, const char* s) {
 uint32_t msfToFrames(const uint8_t* p) { return (uint32_t(p[0]) * 60 + p[1]) * 75 + p[2]; }
 // [B] SFF § 10.8.6.1, table 62 : atténuation 20 log(niveau / 256), FFh = 0 dB, 00h muet.
 float volumeGain(uint8_t v) { return v == 0xFF ? 1.0f : float(v) / 256.0f; }
+// Octets ajoutés à chaque bloc de READ CD selon CdRom::streamTail_ : [B] MMC tables 36-37,
+// pointeurs C2 (294), C2 et octet d'erreur de bloc avec son octet de bourrage (296), puis le
+// sous-canal Q formaté (16).
+uint32_t tailBytes(uint8_t t) {
+    static constexpr uint16_t n[6] = {0, 16, 294, 296, 294 + 16, 296 + 16};
+    return t < 6 ? n[t] : 0;
+}
 }  // namespace
 
 void CdRom::resetAudioPage() {
@@ -298,7 +305,8 @@ void CdRom::cmdPlayTrackIndex(const uint8_t* c) {
     const CdImage::Track* b = t2 > last->number ? last : disc_.trackByNumber(t2);
     if (!b) { fail(kIllegalRequest, ASC_INVALID_FIELD_CDB); return; }
     uint32_t end = b->end;                               // jusqu'au dernier bloc de l'index i2
-    if (t2 <= last->number && i2 >= 1 && i2 - 1 < b->indexes.size()) end = b->indexes[i2 - 1];
+    if (t2 <= last->number && i2 == 0) end = b->start;   // index 0 : fin du pré-gap
+    else if (t2 <= last->number && i2 - 1 < b->indexes.size()) end = b->indexes[i2 - 1];
     if (end <= start) return;
     cmdPlay(start, end - start);
 }
@@ -343,6 +351,11 @@ void CdRom::executeCommand(const uint8_t* cdb, unsigned len) {
     dataOut_ = false;
     streaming_ = false;
     rawStream_ = false;
+    // Tranche de READ CD remise au bloc de 2 048 octets : l'état d'un lecteur hors READ CD
+    // ne dépend pas de la commande précédente (l'invariant de serialize l'exige).
+    streamBlock_ = kBlock;
+    rawFrom_ = 16; rawTo_ = 16 + kBlock;
+    streamTail_ = 0;
     resp_.clear();
     const bool scsi = transport_ == Transport::Scsi;
     if (opcode_ == 0x03) { cmdRequestSense(c.data()); return; }
@@ -943,8 +956,9 @@ void CdRom::cmdReadCd(const uint8_t* c, bool msf) {
             to = (E || (U && m == CdImage::Mode::Mode2)) ? CdImage::kRaw : U ? 16 + kBlock : 16;
         }
     }
-    const uint8_t tail = sub == 2 ? 1 : err == 1 ? 2 : err == 2 ? 3 : 0;
-    const uint32_t block = uint32_t(to - from) + (tail == 1 ? 16 : tail == 2 ? 294 : tail == 3 ? 296 : 0);
+    const bool q = sub == 2;
+    const uint8_t tail = err == 0 ? (q ? 1 : 0) : uint8_t(err + 1 + (q ? 2 : 0));
+    const uint32_t block = uint32_t(to - from) + tailBytes(tail);
     if (!block) return;                                    // [B] MMC § 5.1.8 : rien de demandé
     advanceAudio();
     if (audio_ == kAudioPlaying || audio_ == kAudioPaused) stopAudio();
@@ -980,10 +994,13 @@ void CdRom::buildStreamBlock(uint32_t lba) {
     const uint32_t n = uint32_t(rawTo_ - rawFrom_);
     std::memcpy(cache_.data(), raw + rawFrom_, n);
     uint8_t* tail = cache_.data() + n;
-    if (streamTail_ == 1) putQ(tail, lba);
-    // [B] MMC table 36 : sans pointeurs C2 (page 2Ah octet 5 bit 4 à 0), zéros.
-    else if (streamTail_ == 2) std::memset(tail, 0, 294);
-    else if (streamTail_ == 3) std::memset(tail, 0, 296);
+    if (streamTail_ == 1) { putQ(tail, lba); return; }
+    if (streamTail_ < 2) return;
+    // [B] MMC table 36 : sans pointeurs C2 (page 2Ah octet 5 bit 4 à 0), zéros ; le sous-canal
+    // Q suit le champ d'erreur.
+    const uint32_t c2 = (streamTail_ == 2 || streamTail_ == 4) ? 294 : 296;
+    std::memset(tail, 0, c2);
+    if (streamTail_ >= 4) putQ(tail + c2, lba);
 }
 
 uint8_t CdRom::dataIn(uint32_t offset) {
@@ -1033,9 +1050,8 @@ void CdRom::serialize(StateArchive& ar) {
     ar.arr(*reinterpret_cast<uint8_t(*)[4]>(portVol_.data()));
     // Une lecture en cours ne déborde pas de l'image (l'identité du support a été vérifiée
     // par l'en-tête) ; une réponse ou des paramètres reçus tiennent dans resp_.
-    const uint32_t tailBytes = streamTail_ == 1 ? 16 : streamTail_ == 2 ? 294 : streamTail_ == 3 ? 296 : 0;
-    const bool rawOk = !rawStream_ || (rawFrom_ <= rawTo_ && rawTo_ <= CdImage::kRaw && streamTail_ <= 3
-                                       && streamBlock_ == rawTo_ - rawFrom_ + tailBytes);
+    const bool rawOk = !rawStream_ || (rawFrom_ <= rawTo_ && rawTo_ <= CdImage::kRaw && streamTail_ <= 5
+                                       && streamBlock_ == rawTo_ - rawFrom_ + tailBytes(streamTail_));
     const bool audioOk = (audio_ >= kAudioPlaying && audio_ <= kAudioNone)
                          && (audio_ != kAudioPlaying && audio_ != kAudioPaused
                              ? true

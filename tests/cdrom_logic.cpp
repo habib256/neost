@@ -443,6 +443,24 @@ int testCdRom() {
         check("READ CD B0h sur MODE1/2048 : synchro, en-tête reconstruits", cd.size() == 2064 && cd[15] == 1 && cd[14] == 0x03 && cd[16] == pat(3, 0), 1);
         run(atapi, {0xBE, 0x08, 0, 0, 0, 3, 0, 0, 1, 0xF8, 0, 0});
         check("READ CD EDC/ECC d'une image 2048 : refusé", sense(atapi), 0x052400);
+        // Relecture : C2 et sous-canal Q demandés ensemble, [B] MMC tables 36-37 : 2 352 + 294 + 16.
+        cd = run(atapi, {0xBE, 0x04, 0, 0, 0, 21, 0, 0, 1, 0x12, 0x02, 0});
+        check("READ CD audio + C2 + Q : 2662 octets", cd.size(), 2662);
+        check("READ CD C2 + Q : Q après les 294 octets de C2",
+              cd.size() == 2662 ? (cd[2646] << 16 | cd[2647] << 8 | cd[2648]) : -1, 0x010201);
+        {
+            // Relecture : un READ CD de 2 064 octets suivi d'une autre commande laisse un état
+            // légitime, que la reprise doit accepter.
+            run(atapi, {0xBE, 0x08, 0, 0, 0, 3, 0, 0, 1, 0xB0, 0, 0});
+            run(atapi, {0x00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0});
+            std::vector<uint8_t> b2;
+            { StateArchive ar = StateArchive::saver(b2); atapi.serialize(ar); }
+            CdRom again(CdRom::Transport::Atapi);
+            again.insert((dir / "mixed.cue").string());
+            StateArchive ar = StateArchive::loader(b2.data(), b2.size());
+            again.serialize(ar);
+            check("état après READ CD puis TEST UNIT READY : relu", ar.ok(), 1);
+        }
         // État en pleine lecture audio : statut et son identiques après reprise.
         run(scsi, {0x45, 0, 0, 0, 0, 30, 0, 0, 100, 0});
         now += 1234;
@@ -477,6 +495,22 @@ int testCdRom() {
         check("multisession : lecture dans la 2e session", rd.size() == 2048 && rd[5] == pat(1000, 5), 1);
         run(msd, {0x28, 0, 0, 0, 0, 30, 0, 0, 1, 0, 0, 0});
         check("multisession : intervalle entre sessions illisible", sense(msd), 0x056400);
+        // Relecture : PLAY AUDIO TRACK INDEX jusqu'à l'index 0 de la piste 3 s'arrête au dernier
+        // bloc de cet index (LBA 179), [B] SCSI-2 § 14.2.5.
+        scsi.powerOn();
+        sense(scsi);
+        run(scsi, {0x48, 0, 0, 0, 2, 1, 0, 3, 0, 0});
+        now += 4 * kUps;
+        sub = run(scsi, {0x42, 0, 0x40, 0x01, 0, 0, 0, 0, 16, 0});
+        check("PLAY AUDIO TRACK INDEX jusqu'à l'index 0 : 13h au LBA 179", sub[1] << 16 | sub[10] << 8 | sub[11], 0x1300B3);
+        // Relecture : FILE entre TRACK et son INDEX 01 ; la piste est lue dans le nouveau fichier.
+        std::ofstream(dir / "late.cue") << "FILE \"data.iso\" BINARY\n  TRACK 01 MODE1/2048\n    INDEX 01 00:00:00\n"
+                                        << "  TRACK 02 MODE1/2352\nFILE \"c.bin\" BINARY\n    INDEX 01 00:00:00\n";
+        CdRom late(CdRom::Transport::Atapi);
+        check("FILE avant l'INDEX 01 : accepté", late.insert((dir / "late.cue").string()), 1);
+        sense(late);
+        rd = run(late, {0x28, 0, 0, 0, 0, 21, 0, 0, 1, 0, 0, 0});
+        check("FILE avant l'INDEX 01 : bloc lu dans le second fichier", rd.size() == 2048 && rd[7] == pat(1001, 7), 1);
     }
 
     // --- ATAPI sur le port IDE du Falcon --------------------------------------------------
