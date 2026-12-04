@@ -1205,8 +1205,23 @@ async function main() {
       await pick('fileCd', [['Second.iso', 30 * 2048, 0]]);
       check(await waitLog(/\[cdrom\] \/cdrom\/2\/Second\.iso \(30 blocks/), 'drives: second disc read');
       check(/^CD inserted: Second\.iso/.test(await status()), 'drives: second disc inserted at once');
+      // Le MEMFS ne garde que le disque présent : le premier dossier part au changement,
+      // une image refusée ne laisse rien, l'éjection vide /cdrom (fuite de la page, 2026-12-05).
+      const cdDirs = () => cdp.ev("JSON.stringify(Module.FS.readdir('/cdrom').filter(n => n !== '.' && n !== '..'))");
+      check(await cdDirs() === '["2"]', 'drives: the replaced disc leaves the page memory');
+      await pick('fileCd', [['Bad.iso', 1000, 0]]);
+      let refused = false;
+      for (let t0 = Date.now(); !refused && Date.now() - t0 < 8000; await sleep(100))
+        refused = /^CD refused: Bad\.iso/.test(await status());
+      check(refused, 'drives: an unreadable image is refused');
+      check(await cdDirs() === '["2"]', 'drives: a refused disc leaves nothing behind');
       await cdp.ev("document.getElementById('btnCdEject').click(); 1");
       check(/^CD ejected/.test(await status()), 'drives: CD ejected');
+      check(await cdDirs() === '[]', 'drives: the ejected disc leaves the page memory');
+      await pick('fileHdImg', [['Other.scsi', 65536, 0]]);
+      check(await waitLog(/hard disk mounted: \/hdimg\/Other\.scsi/), 'drives: second hard disk image mounted');
+      check(await cdp.ev("JSON.stringify(Module.FS.readdir('/hdimg').filter(n => n !== '.' && n !== '..'))") === '["Other.scsi"]',
+            'drives: the replaced hard disk image leaves the page memory');
       await loadPage(cdp, base, '?machine=falcon', {});
       const fui = await cdp.ev(`[document.getElementById('drivesBox').hidden, document.getElementById('ttRamSel').hidden]`);
       check(JSON.stringify(fui) === '[false,true]', 'drives: Falcon shows the drives block, not the TT-RAM list');
