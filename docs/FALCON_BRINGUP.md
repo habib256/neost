@@ -188,6 +188,9 @@ Compteurs et cadence :
   Display Enable, avec un bit de demi-ligne.
 - Horloge : 25,175 MHz si VCO bit 2 ([D] Hatari, [C] TOS : `$186` en VGA), sinon
   VID32MHZ, issu du quartz du bus ([B] schéma rév. A feuilles 1 et 3).
+- True color sur VGA : pixel de 2 horloges, 1 si VMD bit 3, et une unité par pixel
+  ([D] Falcon_MiSTer, d’après un logiciel réel, « 124 Beers Later », qui pose VMD = 1 avec
+  les timings VGA de TOS) ; les modes true color VGA de TOS donnent la même chose qu’avant.
 - Une unité vaut 16 horloges en mode compatible ST ([C] : c’est la seule valeur qui
   donne 31,47, 15,6 et 35,7 kHz avec les HHT de TOS 4.04). Hors mode ST, elle vaut 4 ou
   2 en VGA, et les horloges par pixel en RGB et TV ([D] Hatari, confirmé par les tables).
@@ -205,11 +208,25 @@ Image :
 - 1, 2, 4, 8 plans et 16 bits. Le mode overlay ([B] Toolkit Video.1,
   RRRRRGGGGGXBBBBB) retire le bit X du vert. Palette ST (12 bits) après une écriture de
   `$FF8260`, palette Falcon après `$FF8266` ([D] Hatari, [C] EmuTOS `use_ste_palette`).
+  Banque de 16 couleurs (SPSHIFT bits 3-0) en 4 plans Falcon ; la bordure prend l’entrée 0
+  de la palette, pas celle de la banque ([D] Falcon_MiSTer `03d7ec28`, [F]).
 - Bordures : la fenêtre visible va de HBE à HHT + 2 + HBB unités. La gauche suit HDB et
-  le décalage du pipeline de Hatari ([D], d’après les documents Aura et Animal Mine [E]).
+  le décalage du pipeline de Hatari ([D], d’après les documents Aura et Animal Mine [E]),
+  plus 64 horloges quand le bit 8 de VCO est à 0 ([D] Falcon_MiSTer, d’après
+  l’« Authoritative guide to the Falcon video hardware » [E]) : seuls les modes
+  compatibles ST sur RGB et TV (VCO `$081/$083`) en dépendent.
   La droite est le reste de la fenêtre. Une unité vaut diviseur / (horloges par pixel)
-  pixels. Bureau ST basse en VGA : 8 + 320 + 8 ; RGB 320 × 200 : 40 + 320 + 60 ; VGA
-  640 × 480 sans bordure. Aucune bordure en mono ([D]).
+  pixels. Bureau ST basse en VGA : 8 + 320 + 8 ; RGB 320 × 200 : 40 + 320 + 60 ; ST
+  basse sur RGB : 44 + 320 + 56 ; VGA 640 × 480 sans bordure. Aucune bordure en mono ([D]).
+- Moniteur mono : la broche 4 sort le mono en ST haute et le bit 5 (overlay) de chaque
+  pixel en true color ([B] Toolkit Hardware.12) ; NeoST montre ce bit en blanc. Les
+  autres profondeurs sortent noires ([F], la fiche ne dit rien).
+- Synchro externe : `$FF820A` bit 0 (horloge externe) et SPSHIFT bits 5-6 (VSYNC et
+  HSYNC externes) se relisent ([C] EmuTOS `vsetsync`, [B] Toolkit Video.5). Sans genlock,
+  la broche 15 tirée au +5 V ne donne aucune horloge ([B] Hardware.14) : image noire, prise
+  à la trame suivante. [F] Le générateur devrait aussi s’arrêter (plus de HBL ni de VBL) :
+  NeoST garde la cadence. VSYNC et HSYNC externes : aucun effet ([F], niveau de la broche
+  14 en entrée inconnu).
 - Compteur `$FF8205/07/09` : début de la ligne affichée plus la part lue du DE
   ([F] paquets de 4 octets), inscriptible ; rechargé depuis la base au début de trame.
   VFC et HHC suivent le faisceau.
@@ -228,15 +245,27 @@ Balayage (écritures en cours de trame) :
   latché au début du DE ; une écriture pendant le DE vaut pour la ligne suivante. Le pas
   d’une ligne à la suivante est celui de son propre mode, plus LOF pris à la fin de la
   ligne. [D] Falcon_MiSTer latche le mode au début de chaque ligne ; [F] instant exact.
-- Restent verrouillés à la trame : timings, VCO, VMD (largeur de pixel, doublage,
+- Bordures (haute, basse, gauche, droite) : peintes à la fin de la trame, chaque pixel avec
+  la couleur de bordure de son instant. Toute écriture qui change cette couleur (palette,
+  `$FF8260`, SPSHIFT) est datée au faisceau. Le temps d’un pixel de bordure prolonge
+  celui de la zone active, si bien qu’une écriture de la couleur 0 dans la bordure haute
+  coupe sa rangée au pixel du faisceau.
+- Restent verrouillés à la trame : timings H et V, VCO, VMD (largeur de pixel, doublage,
   entrelacé), donc la géométrie de l’image. Une ligne d’une autre profondeur garde la
-  largeur de la zone active.
+  largeur de la zone active. Modèle retenu : [D] Falcon_MiSTer `03d7ec28` latche registres
+  horizontaux et VMD au début de chaque ligne et compare les registres verticaux au
+  compteur en direct ; la grille de lignes de NeoST (Scheduler) est, elle, fixée pour la
+  trame. Aucun logiciel connu ne change HHT ou VMD en cours de trame ; [F] un tel
+  changement prend effet à la trame suivante. Tranché par une capture sur un Falcon (ou un
+  logiciel qui le fait).
 - Banc : `run_falcon_video.py` ajoute un cas « mid-line palette and mode change between
   lines » (RGB `$0022`). Le programme se cale sur le compteur vidéo. Il change la couleur 0
   au milieu de la ligne 50, puis passe en 8 plans à la ligne 120. L’image hors de la
   ligne 50 doit être exacte. La coupure de la ligne 50 doit tomber entre le pixel du
   compteur et 48 pixels plus loin. Le 2026-12-04, elle tombe au pixel 174 sous EmuTOS
-  512 Kio et au pixel 184 sous TOS 4.04, pour un pixel de compteur à 160.
+  512 Kio et au pixel 184 sous TOS 4.04, pour un pixel de compteur à 160. Les bordures
+  sont jugées aussi : la haute rouge (écrite avant elle), la basse verte, et sur la ligne
+  50 la gauche rouge et la droite verte.
 
 Banc `tools/run_falcon_video.py` (palier `full`) : pour chaque mode, un programme AUTO
 appelle `Setscreen(écran, écran, 3, mode)` ([B] Toolkit Video.2), puis `VsetRGB`, et
@@ -257,7 +286,7 @@ bordures diffèrent ([VD2] et [VD3] de `HATARI_DIVERGENCES.md`) :
 | `$0022` RGB, 320 × 200 × 16 | 40 + 320 + 58 | 10 + 320 + 15 |
 | `$002A` RGB, 640 × 200 × 16 | 80 + 640 + 120 | 40 + 640 + 60 |
 | `$0064` RGB, overscan 16 bits | 8 + 384 + 26 | 2 + 384 + 7 |
-| `$00A2` RGB, ST basse | 28 + 320 + 72 | 1 + 320 + 3 |
+| `$00A2` RGB, ST basse | 44 + 320 + 56 (28 + 320 + 72 avant le terme du bit 8 de VCO) | 1 + 320 + 3 |
 
 En RGB, la fenêtre de NeoST couvre 840 pixels à 16 MHz, soit 52,4 µs, la partie visible
 d’une ligne de télévision ; celle de Hatari 46 µs.
@@ -371,7 +400,9 @@ et initialise ce pointeur à `$4D98`.
   il démarre avec les valeurs VGA d’origine. Le registre C rend les
   drapeaux PF, AF et UF et IRQF par scrutation, les alarmes acceptent le
   code « indifférent », DSE suit la règle du DS1287 (premier dimanche
-  d’avril). [B] Le schéma rév. A (feuille 2, U64) ne relie ni IRQ, ni SQW,
+  d’avril). SET fige la copie lue sans arrêter le décompte ; une heure écrite
+  sous SET passe au retour de SET, et la première seconde suit DV = 010 de
+  500 ms ([B] DS12887 p. 7-8). [B] Le schéma rév. A (feuille 2, U64) ne relie ni IRQ, ni SQW,
   ni CKO, et branche RESET sur le circuit de mise sous tension : aucune
   interruption n’est émise et le bouton reset ne touche pas la puce.
 - Le Crossbar (`core/Crossbar.cpp`) décode `$FF8900-$FF8943`, GPIO comprise. Son
@@ -400,7 +431,10 @@ Mega STE et TT ne change pas : les sections du Falcon ne s’écrivent que sur c
   celle du Scheduler, qui porte toutes ses sources sur ce profil.
 - Image du VIDEL : l’entrelacé ne rend qu’un champ par trame, l’autre persiste ; elle est
   donc dans l’état (1,23 Mo en VGA 640 × 480). Le cœur libretro réserve dans sa borne
-  l’image la plus grande que le VIDEL présente (1024 × 1024).
+  l’image la plus grande que le VIDEL présente (1024 × 1024). En pleine trame, l’image
+  affichée (celle de la trame précédente, que le VIDEL redessine) l’accompagne quand elle
+  en diffère, pour qu’une reprise montre ce que montrait la sauvegarde ; le tampon ARGB du
+  Shifter ST, inutile au Falcon, n’y est plus (format v75).
 - Au chargement, les lignes GPIP3 (HREQ), GPIP5 (IDE, SCSI) et GPIP7 (SNDINT) sont
   re-dérivées des puces, au dernier niveau qu’elles ont signalé, et posées sans front
   (`Mfp::restoreFalconLines`) : un front déjà vu est dans l’IPR restauré. TAI et l’IPL
@@ -417,9 +451,9 @@ placée en pleine trame par `--state-test-steps`, et chaque scénario exige qu�
 tombe dans son activité : DSP en exécution, son DMA en lecture, commande IDE en cours,
 DMA SCSI en cours.
 
-Mesures (TOS 4.04, 4 Mio, VGA) : 6 317 348 octets, dont 4,19 Mo de ST-RAM, 1,23 Mo d’image
-du VIDEL, 138 Kio de DSP et 460 Kio de tampon du Shifter ST, inutile au Falcon mais commun au
-format. Avec 14 Mio, il pèse 16 803 108 octets. Dans le cœur libretro, la borne d’un
+Mesures (TOS 4.04, 4 Mio, VGA, avant le format v75) : 6 317 348 octets, dont 4,19 Mo de
+ST-RAM, 1,23 Mo d’image du VIDEL, 138 Kio de DSP et 460 Kio de tampon du Shifter ST, retiré
+au format v75. Avec 14 Mio, il pesait 16 803 108 octets. Dans le cœur libretro, la borne d’un
 état Falcon de 4 Mio est d’environ 10,3 Mo (réserve de l’image du VIDEL comprise).
 
 ## Interfaces

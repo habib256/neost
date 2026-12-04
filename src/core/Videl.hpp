@@ -108,7 +108,8 @@ public:
     void renderLine(int y, const uint8_t* ram, std::size_t ramSize);
     // Toute l'image d'un bloc, entrelacé compris (repli sans cadence VIDEL).
     void renderAll(const uint8_t* ram, std::size_t ramSize);
-    // Bordures haute et basse, à la fin de la trame.
+    // Bordures (haute, basse, gauche, droite), à la fin de la trame, chaque pixel avec la
+    // couleur de bordure de son instant.
     void finishFrame();
     bool hasPicture() const { return frame_.layout.valid && !picture_.empty(); }
     const std::vector<uint32_t>& picture() const { return picture_; }
@@ -152,7 +153,15 @@ private:
         uint32_t fetch = 0;                             // octets lus pendant le DE
         int scroll = 0;                                 // décalage fin (0 … 15)
         bool prefetch = false;                          // groupe supplémentaire lu
+        bool noSignal = false;                          // horloge externe choisie, absente
     };
+    // Couleur de bordure datée dans la trame (cycle du faisceau depuis le début de la
+    // trame). Sans bourrage (2 × 32 bits) : sérialisé par podVec.
+    struct BorderChange {
+        int32_t t = 0;
+        uint32_t argb = 0;
+    };
+    static constexpr std::size_t kMaxBorderChanges = 65536;   // borne par trame
     uint8_t read8Const(unsigned off) const;             // registres sans effet de bord
     uint32_t lineAddress(int y) const;
     LineMode currentMode() const;
@@ -165,6 +174,9 @@ private:
     void renderRow(int py, uint32_t addr, const LineMode& m, bool replay, const uint8_t* ram,
                    std::size_t ramSize);
     uint32_t borderColor(const LineMode& m, const uint16_t* stp, const uint8_t* fp) const;
+    void logBorder();                                   // après une écriture de palette ou de mode
+    void paintBorders();
+    void paintBorderSpan(uint32_t* row, int x0, int x1, int64_t t0) const;
     static uint32_t falconArgb(const uint8_t* fp, unsigned index);
     void writeSt8260(uint8_t v);
 
@@ -198,6 +210,10 @@ private:
     LineMode latch_;
     int palLine_ = -1;
     std::vector<PalWrite> palLog_;
+    // Couleur de bordure au début de la trame, la dernière journalisée, et ses changements.
+    uint32_t borderStart_ = 0xFF000000u;
+    uint32_t borderNow_ = 0xFF000000u;
+    std::vector<BorderChange> borderLog_;
 
     // Trame verrouillée et image.
     Frame frame_;

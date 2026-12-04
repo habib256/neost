@@ -79,6 +79,33 @@
   du Falcon et les modes couleur du TT. La passe « verre » garde désormais la couleur d'un
   point coloré ; une image sans chroma (ST haute résolution) sort comme avant, et
   `NEOST_MONITOR` = 2 force toujours le blanc du SM124.
+- **VIDEL : bordures au pixel daté, mono, banque, synchro externe.** Les bordures haute et
+  basse étaient peintes à la fin de la trame avec la couleur 0 du moment. Toute écriture qui
+  change la couleur de bordure (palette, `$FF8260`, SPSHIFT) est désormais datée au faisceau,
+  et chaque pixel de bordure, latérales comprises, prend la couleur de son instant : une
+  écriture dans la bordure haute s'y voit là où elle tombe. Le cas « raster » de
+  `run_falcon_video.py` juge les bordures (haute rouge, basse verte). La bordure prend
+  l'entrée 0 de la palette, pas celle de la banque ([D] Falcon_MiSTer `03d7ec28`). Moniteur
+  mono en true color : bit 5 de chaque pixel ([B] Toolkit Hardware.12). `$FF820A` bit 0 et
+  SPSHIFT bits 5-6 (synchro externe, [C] EmuTOS `vsetsync`) : relus ; horloge externe sans
+  genlock = image noire ([B] Hardware.14). Terme du bit 8 de VCO dans la bordure gauche
+  ([D] Falcon_MiSTer, [E]) : ST basse sur RGB 44 + 320 + 56. Timings et VMD restent
+  verrouillés à la trame (modèle décidé, [F]). True color sur VGA avec VMD bits 3-2 = 00 ou
+  bit 3 : pixel de 2 ou 1 horloge ([D] Falcon_MiSTer, « 124 Beers Later ») au lieu de la
+  ligne à 15,7 kHz de Hatari. Format d'état v75.
+- **États du Falcon : image affichée, tampon ST.** Une reprise en pleine trame rend l'image
+  affichée au moment de la sauvegarde (celle de la trame précédente), qui voyage dans l'état
+  quand elle diffère de celle du VIDEL ; `--save-state-test` compare aussi l'écran juste
+  après la reprise. Le tampon ARGB du Shifter ST (460 Kio), inutile sur Falcon, sort de
+  l'état du Falcon ; ceux des autres machines ne changent pas.
+- **DS1287 du Falcon : copie interne et copie utilisateur.** [B] DS12887 rév. 022798 p. 7 :
+  sous SET, la copie lue est figée mais « the time countdown chain continues to update the
+  internal copy ». NeoST figeait le calendrier : relâcher SET sans rien écrire perdait les
+  secondes passées sous SET. Désormais l'heure n'en perd aucune ; une heure écrite sous SET
+  passe dans le décompte au retour de SET, sans toucher à la phase du diviseur (écritures
+  hors SET de même). p. 8 : après DV = 010, la première mise à jour tombe à 500 ms, non plus
+  à une seconde. Prise en compte octet par octet et instant du transfert : [F].
+  Contrôles dans `tests/falcon_nvram_logic.cpp` ; format d'état v75.
 - **DSP du Falcon par le XBIOS de TOS 4.04.** `run_falcon_dsp.py` lance un second
   programme AUTO qui passe par les appels d'un vrai programme : `Dsp_Available`,
   `Dsp_Reserve`, `Dsp_LoadProg` et `Dsp_LodToBinary` sur des fichiers `.LOD` ASCII, puis

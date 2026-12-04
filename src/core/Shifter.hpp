@@ -419,6 +419,7 @@ public:
     // État du Falcon (lot K) : trame du VIDEL côté Shifter (géométrie verrouillée, cadence),
     // après le VIDEL lui-même (Bus::serializeFalcon), dont l'image redevient celle affichée.
     void serializeVidelFrame(StateArchive& ar);
+    bool videlFrameShown();          // l'image affichée est celle que la reprise re-dériverait
     // La trame COURANTE retire-t-elle une bordure (overscan démo : haut/bas via
     // glue_.vOverscan, gauche/droite via glue_.bordersTrick) ? Signal MATÉRIEL de la Glue,
     // STABLE — PAS une détection au pixel. Le zoom kiosk s'en sert : cadre FIXE sur la
@@ -1070,7 +1071,13 @@ public:
         ar(activeY_);
         ar(frameMode_);
         ar(frameSync_);
-        ar.podVec(frame_);          // std::vector<uint32_t> — framebuffer ARGB décodé
+        // Framebuffer ARGB décodé. Sur Falcon, le Shifter ST ne décode rien (le VIDEL rend
+        // l'image, nativeFrame_) : le tampon, inutile, reste hors de l'état (format v75),
+        // et repart noir à la géométrie verrouillée. Les états ST, STE, Mega et TT ne
+        // changent pas d'un octet.
+        if (bus_.machine != MachineType::Falcon) ar.podVec(frame_);
+        else if (ar.loading() && curW_ > 0 && curH_ > 0 && int64_t(curW_) * curH_ <= (int64_t(1) << 20))
+            frame_.assign(static_cast<std::size_t>(curW_) * static_cast<std::size_t>(curH_), 0xFF000000u);
         // Invariant : le framebuffer est indexé par la géométrie VERROUILLÉE ci-dessus
         // (renderLine écrit à frame_ + (activeY_+y)*curW_ + activeX_). Un fichier forgé
         // qui grossit curW_/curH_ sans grossir frame_ ferait écrire hors du tas — et
