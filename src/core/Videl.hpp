@@ -66,6 +66,8 @@ public:
     int divider() const;                                // horloges de base par unité TGC
     int64_t baseHz(int64_t busHz) const;                // 25,175 MHz ou VID32MHZ
     uint16_t reg16(unsigned off) const;                 // registre mot à $FF82xx (off pair)
+    // Palette Falcon $FF9800-$FF9BFF (R G 0 B), lue sans effet de bord (débogueur).
+    uint8_t falconPaletteByte(unsigned i) const { return falconPal_[i & 1023u]; }
 
     // Image : zone active et bordures, en pixels de l'image présentée.
     struct Layout {

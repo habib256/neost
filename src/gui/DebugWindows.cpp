@@ -7,6 +7,7 @@
 #include "gui/DebugWindows.hpp"
 
 #include <algorithm>
+#include <iterator>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -548,7 +549,7 @@ void drawDebugger(App& A, Machine& machine) {
 namespace {
 struct BitmapExplorerState {
     int  addr    = 0;           // adresse de départ (24 bits)
-    int  planes  = 4;           // 1, 2, 4 ou 8
+    int  planes  = 4;           // 1, 2, 4, 8 ou 16 (true colour du Falcon)
     int  stride  = 160;         // largeur d'une ligne en octets
     int  height  = 200;         // lignes affichées
     int  zoom    = 2;
@@ -562,31 +563,34 @@ struct BitmapExplorerState {
 
 void drawBitmapExplorer(App& A, Machine& machine) {
     static BitmapExplorerState S;
-    constexpr int kMaxStride = 1024, kMaxHeight = 1024;
+    // Largeur : jusqu'au plus grand pas du VIDEL (LWD 1023 mots + LOF 511 mots).
+    constexpr int kMaxStride = 4096, kMaxHeight = 1024;
     Shifter& sh = machine.shifter;
 
     ImGui::SetNextWindowSize(ImVec2(560, 600), ImGuiCond_FirstUseEver);
     if (!ImGui::Begin(ICON_FA_PALETTE " Bitmap explorer", &A.showBitmap)) { ImGui::End(); return; }
 
     // --- Suivi de l'écran : base vidéo, plans selon la résolution, ligne STE ------
-    // Falcon : la base, la profondeur et la palette sont dans le VIDEL, que ce suivi ne
-    // lit pas (TODO « Interface vidéo commune ») ; lecture manuelle, palette en gris, plutôt
-    // qu'une image fausse tirée des registres du Shifter ST.
+    // Falcon : la base, la profondeur, le pas et la palette viennent du VIDEL, lus par ses
+    // accesseurs sans effet de bord (core/BitmapView, videlBitmapLayout/videlBitmapPalette).
     const bool falcon = machine.machineType() == MachineType::Falcon;
-    if (falcon) { S.follow = false; if (S.palette == 0) S.palette = 1; }
-    ImGui::BeginDisabled(falcon);
+    Videl* videl = falcon ? &machine.bus.videl() : nullptr;
     ImGui::Checkbox("Follow screen", &S.follow);
-    ImGui::EndDisabled();
-    if (falcon) {
-        ImGui::SameLine();
-        ImGui::TextDisabled("(not on the Falcon030: VIDEL)");
-    }
     if (ImGui::IsItemHovered())
-        ImGui::SetTooltip("Track the video base address, resolution and STE line width.\n"
-                          "Shows the screen RAM - no border, fine scroll or raster.");
+        ImGui::SetTooltip(falcon ? "Track the VIDEL base address, depth and line width (LWD + LOF).\n"
+                                   "Shows the screen RAM - no border, fine scroll or raster."
+                                 : "Track the video base address, resolution and STE line width.\n"
+                                   "Shows the screen RAM - no border, fine scroll or raster.");
     const bool tt = machine.machineType() == MachineType::Tt;
-    if (!tt && S.planes == 8) S.planes = 4;
-    if (S.follow) {
+    if (!tt && !falcon && S.planes == 8) S.planes = 4;
+    if (!falcon && S.planes == 16) S.planes = 4;
+    if (S.follow && videl) {
+        const auto layout = neost::videlBitmapLayout(*videl);
+        S.addr   = int(videl->base() & 0xFFFFFEu);
+        S.planes = layout.planes;
+        S.stride = layout.strideBytes;
+        S.height = std::max(1, layout.height);
+    } else if (S.follow) {
         const auto layout = neost::screenBitmapLayout(machine.bus, sh);
         if (layout.planes == 0) {
             ImGui::TextDisabled("Reserved TT video mode");
@@ -613,9 +617,13 @@ void drawBitmapExplorer(App& A, Machine& machine) {
     if (ImGui::RadioButton("2 (medium)", S.planes == 2)) S.planes = 2;
     ImGui::SameLine();
     if (ImGui::RadioButton("4 (low)", S.planes == 4))    S.planes = 4;
-    if (tt) {
+    if (tt || falcon) {
         ImGui::SameLine();
-        if (ImGui::RadioButton("8 (TT low)", S.planes == 8)) S.planes = 8;
+        if (ImGui::RadioButton(tt ? "8 (TT low)" : "8", S.planes == 8)) S.planes = 8;
+    }
+    if (falcon) {
+        ImGui::SameLine();
+        if (ImGui::RadioButton("16 (true colour)", S.planes == 16)) S.planes = 16;
     }
     ImGui::SetNextItemWidth(140.0f);
     ImGui::InputInt("Width (bytes)", &S.stride, 2 * S.planes, 16 * S.planes);
@@ -626,12 +634,12 @@ void drawBitmapExplorer(App& A, Machine& machine) {
     ImGui::EndDisabled();
 
     S.planes = neost::bitmapPlanes(S.planes);
-    S.stride = std::clamp(S.stride, 2 * S.planes, kMaxStride);
+    S.stride = std::clamp(S.stride, S.planes == 16 ? 2 : 2 * S.planes, kMaxStride);
     S.height = std::clamp(S.height, 1, kMaxHeight);
 
     ImGui::SetNextItemWidth(140.0f);
-    ImGui::BeginDisabled(falcon);
-    ImGui::Combo("Palette", &S.palette, "Current (shifter)\0Grayscale\0");
+    ImGui::BeginDisabled(S.planes == 16);                  // true colour : pas de palette
+    ImGui::Combo("Palette", &S.palette, falcon ? "Current (VIDEL)\0Grayscale\0" : "Current (shifter)\0Grayscale\0");
     ImGui::EndDisabled();
     ImGui::SameLine();
     ImGui::SetNextItemWidth(120.0f);
@@ -663,8 +671,11 @@ void drawBitmapExplorer(App& A, Machine& machine) {
         if (machine.bus.peekMapped8(a, v)) { S.bytes[i] = v; S.valid[i] = 1; }
     }
     uint32_t pal[256];
+    std::fill(std::begin(pal), std::end(pal), 0xFF000000u);
     const unsigned ttResolution = (machine.bus.ttVideoMode() >> 8) & 7u;
-    if (S.palette == 1) neost::bitmapGrayPalette(S.planes, pal);
+    if (S.planes == 16) { /* true colour : décodé sans palette */ }
+    else if (S.palette == 1) neost::bitmapGrayPalette(S.planes, pal);
+    else if (videl) neost::videlBitmapPalette(*videl, S.planes, pal);
     else if (tt) neost::ttBitmapPalette(machine.bus, ttResolution, S.planes, pal);
     else neost::bitmapPalette(sh.palette.data(), S.planes, sh.mode == Shifter::Mode::High,
                               false, pal);
@@ -677,7 +688,8 @@ void drawBitmapExplorer(App& A, Machine& machine) {
     ImGui::Text("$%06X-$%06X  %d x %d px", unsigned(S.addr), unsigned(endAddr), w, S.height);
 
     // --- Palette appliquée (pastilles) ----------------------------------------
-    const int colors = 1 << S.planes;
+    const int colors = S.planes == 16 ? 0 : 1 << S.planes;
+    if (S.planes == 16) ImGui::TextDisabled("True colour: RRRRRGGGGGGBBBBB words, no palette");
     for (int i = 0; i < colors; ++i) {
         const uint32_t c = pal[i];
         const ImVec4 col(float((c >> 16) & 0xFF) / 255.0f, float((c >> 8) & 0xFF) / 255.0f,
@@ -708,12 +720,14 @@ void drawBitmapExplorer(App& A, Machine& machine) {
         const int y = int((m.y - origin.y) / float(S.zoom));
         if (x >= 0 && x < w && y >= 0 && y < S.height) {
             const std::size_t off = std::size_t(y) * std::size_t(S.stride)
-                                  + std::size_t((x >> 4) * 2 * S.planes);
+                                  + (S.planes == 16 ? std::size_t(2 * x) : std::size_t((x >> 4) * 2 * S.planes));
             const unsigned group = (unsigned(S.addr) + unsigned(off)) & 0xFFFFFFu;
-            if (S.valid[off])
-                ImGui::SetTooltip("x %d  y %d\nword group $%06X\ncolor %d", x, y, group,
-                                  neost::bitmapPixelIndex(S.bytes.data() + std::size_t(y) * std::size_t(S.stride),
-                                                          S.planes, x));
+            const unsigned value = neost::bitmapPixelIndex(S.bytes.data() + std::size_t(y) * std::size_t(S.stride),
+                                                           S.planes, x);
+            if (S.valid[off] && S.planes == 16)
+                ImGui::SetTooltip("x %d  y %d\nword $%06X\nRGB565 $%04X", x, y, group, value);
+            else if (S.valid[off])
+                ImGui::SetTooltip("x %d  y %d\nword group $%06X\ncolor %u", x, y, group, value);
             else
                 ImGui::SetTooltip("x %d  y %d\n$%06X: unmapped", x, y, group);
         }

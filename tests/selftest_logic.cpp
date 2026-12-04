@@ -2369,6 +2369,34 @@ static void testBitmapView() {
     checkInt("2 plans px19 = 2", neost::bitmapPixelIndex(g4, 2, 19), 2);
     checkInt("2 plans px31 = 2", neost::bitmapPixelIndex(g4, 2, 31), 2);
 
+    // Falcon : la vue suit le VIDEL (registres lus par ses accesseurs, sans effet de bord).
+    {
+        Videl v;
+        v.write8(0xFF8266, 0x01, 1); v.write8(0xFF8267, 0x00, 1);   // SPSHIFT bit 8 : 16 bits
+        v.write8(0xFF8210, 0x02, 1); v.write8(0xFF8211, 0x80, 1);   // LWD = 640 mots
+        v.write8(0xFF820E, 0x00, 1); v.write8(0xFF820F, 0x10, 1);   // LOF = 16 mots
+        const neost::BitmapLayout vl = neost::videlBitmapLayout(v);
+        checkInt("VIDEL true colour : 16 bits", vl.planes, 16);
+        checkInt("VIDEL : pas = 2 × (LWD + LOF)", vl.strideBytes, 2 * (640 + 16));
+        checkInt("VIDEL 16 bits : 656 px par ligne lue", neost::bitmapWidthPx(vl), 656);
+        // RGB565 $F81F = magenta plein ; un octet absent rend la couleur du vide.
+        const uint8_t px[4] = {0xF8, 0x1F, 0x07, 0xE0};
+        const uint8_t ok[4] = {1, 1, 1, 0};
+        neost::BitmapLayout two; two.planes = 16; two.strideBytes = 4; two.height = 1;
+        uint32_t out2[2] = {};
+        neost::decodeBitmap(two, px, ok, nullptr, 0xFF402040u, out2);
+        checkHex("16 bits : $F81F → magenta", out2[0], 0xFFFF00FFu);
+        checkHex("16 bits : mot incomplet → vide", out2[1], 0xFF402040u);
+        checkInt("16 bits : valeur du pixel", neost::bitmapPixelIndex(px, 16, 1), 0x07E0);
+        v.write8(0xFF8266, 0x00, 1); v.write8(0xFF8267, 0x10, 1);   // SPSHIFT bit 4 : 8 plans
+        v.write8(0xFF9800 + 5 * 4, 0xFC, 1);                         // couleur 5 : R
+        v.write8(0xFF9800 + 5 * 4 + 3, 0x80, 1);                     //             B
+        checkInt("VIDEL 256 couleurs : 8 plans", neost::videlBitmapLayout(v).planes, 8);
+        uint32_t vp[256] = {};
+        neost::videlBitmapPalette(v, 8, vp);
+        checkHex("VIDEL : couleur 5 de la palette Falcon", vp[5], 0xFFFF0082u);
+    }
+
     Bus bus;
     Shifter shifter(bus);
     shifter.mode = Shifter::Mode::High;

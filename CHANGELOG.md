@@ -2,6 +2,16 @@
 
 ## 2026-12-04 — GUI, configuration et paquets du TT et du Falcon
 
+- **L'explorateur de bitmaps suit l'écran du VIDEL.** Sur Falcon, « Follow screen » lisait
+  le Shifter ST ; il était désactivé, la lecture restait manuelle et en gris. Il suit désormais
+  la base du VIDEL, sa profondeur (1, 2, 4, 8 plans, ou 16 bits RGB565 décodés sans palette),
+  le pas d'une ligne (LWD + LOF) et la palette (STE en mode compatible jusqu'à 4 plans,
+  Falcon sinon, banque de SPSHIFT en 4 plans), par des accesseurs en lecture
+  (`videlBitmapLayout`, `videlBitmapPalette`, `Videl::falconPaletteByte`) ; le modèle du
+  VIDEL n'est pas touché. Vérifié dans le vrai GUI sous EmuTOS 512 Kio : bureau VGA
+  640 × 480 en 4 plans à ses couleurs ; le programme de `run_falcon_video.py` en
+  320 × 480 true colour à `$300000` et en 256 couleurs, l'image du ST reproduite. Contrôles
+  dans `neost-selftest` (pas, 16 bits, palette Falcon).
 - **Page Hard disks du TT : le SCSI avant l'ACSI.** À la taille de fenêtre par défaut, le
   champ de chemin SCSI tombait sous la barre de défilement horizontale de la page. Le SCSI,
   port de disque dur du TT, passe désormais en tête (après le GEMDOS), l'ACSI ensuite ; le

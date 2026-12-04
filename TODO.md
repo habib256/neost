@@ -797,7 +797,7 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   - la première mise à jour 500 ms après DV = 010 ([B] DS12887 p. 8 ; ici une seconde) ;
   - le sort de l'heure écrite sous SET : la puce Dallas continue de compter en interne (p. 7), NeoST fige le calendrier ([F]) ;
 - **Fiches Falcon** · P3 ⏸ source — compléter la carte des registres du VIDEL et les sources sur le Crossbar (ATA-1, ATA-2, ATA-3 et fiche DS12887 épinglés). Les documents déjà archivés sont listés dans `tools/setup_silicon_refs.sh`.
-- **Interface vidéo commune** · P2 ⭘ — découpler les frontends de `Shifter&` lorsqu’un mode TT exige une information que l’interface actuelle ne fournit pas. Sur Falcon, l'explorateur de bitmaps du GUI ne suit pas l'écran du VIDEL (base, profondeur, palette) : lecture manuelle en gris. [Hypothèses ST](docs/HYPOTHESES_ST.md)
+- **Interface vidéo commune** · P2 ⭘ — découpler les frontends de `Shifter&` lorsqu’un mode TT exige une information que l’interface actuelle ne fournit pas. [Hypothèses ST](docs/HYPOTHESES_ST.md)
 - **États Falcon : restes** · P3 ◐ — les états se sauvegardent et se rejouent à l'octet ([guide](docs/FALCON_BRINGUP.md#sauvegardes-détat), `run_falcon_state.py`). Restent :
   - le tampon ST du Shifter (460 Kio) voyage dans l'état du Falcon sans lui servir ; l'en retirer change le format commun ;
   - l'image affichée après une reprise en pleine trame (débogueur) est celle du VIDEL en cours de dessin jusqu'à la fin de la trame ([F], l'émulation ne la lit pas) ;

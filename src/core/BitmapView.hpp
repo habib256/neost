@@ -23,12 +23,14 @@
 
 class Bus;
 class Shifter;
+class Videl;
 
 namespace neost {
 
 // Géométrie d'une vue : `strideBytes` est la largeur d'une ligne en octets (ce
 // que l'ASE appelle « width in bytes ») ; la largeur en pixels s'en déduit
-// (bitmapWidthPx). `planes` ∈ {1, 2, 4, 8}.
+// (bitmapWidthPx). `planes` ∈ {1, 2, 4, 8}, ou 16 : pixels de 16 bits RGB565 consécutifs
+// (true colour du Falcon), sans palette.
 struct BitmapLayout {
     int planes      = 4;
     int strideBytes = 160;
@@ -41,9 +43,19 @@ BitmapLayout screenBitmapLayout(const Bus& bus, const Shifter& shifter);
 
 // Couleurs TT effectives (1 << planes entrées) : banque, duochrome, ECL et HyperMono.
 void ttBitmapPalette(const Bus& bus, unsigned resolution, int planes, uint32_t* out);
+
+// Falcon : l'écran que le VIDEL lit, d'après ses registres courants — profondeur (règle de
+// Videl::bpp), largeur d'une ligne (LWD + LOF mots, $FF8210 et $FF820E, sans le groupe lu
+// d'avance du défilement fin), lignes de la zone active (Videl::layout). La base est
+// Videl::base(). Une vue de la mémoire, comme pour le ST : ni bordure, ni défilement fin.
+BitmapLayout videlBitmapLayout(const Videl& videl);
+// Couleurs du VIDEL pour `planes` ≤ 8 (1 << planes entrées) : palette STE en mode compatible
+// ST jusqu'à 4 plans, palette Falcon sinon (banque de SPSHIFT en 4 plans Falcon), polarité
+// du registre 0 sur moniteur mono — la règle de Videl::renderRow.
+void videlBitmapPalette(const Videl& videl, int planes, uint32_t* out);
 void bitmapGrayPalette(int planes, uint32_t* out);
 
-// Nombre de plans accepté (1, 2, 4 ou 8) ; toute autre valeur retombe sur 4.
+// Nombre de plans accepté (1, 2, 4, 8 ou 16) ; toute autre valeur retombe sur 4.
 int bitmapPlanes(int planes);
 
 // Largeur en pixels d'une ligne : un groupe de 16 pixels par tranche complète de
@@ -64,9 +76,10 @@ std::size_t bitmapBytes(const BitmapLayout& l);
 void bitmapPalette(const uint16_t stPal[16], int planes, bool mono, bool gray,
                    uint32_t out[16]);
 
-// Index de couleur du pixel x de la ligne commençant à `row` (octets bruts).
+// Index de couleur du pixel x de la ligne commençant à `row` (octets bruts). En 16 bits : la
+// valeur RGB565 du pixel.
 // Aucune vérification : l'appelant garantit (x / 16 + 1) × 2 × plans ≤ taille.
-uint8_t bitmapPixelIndex(const uint8_t* row, int planes, int x);
+uint16_t bitmapPixelIndex(const uint8_t* row, int planes, int x);
 
 // Décode `src` (bitmapBytes(l) octets lus depuis l'adresse de départ) en ARGB
 // dans `out` (bitmapWidthPx(l) × height). `valid` (même taille que `src`, ou

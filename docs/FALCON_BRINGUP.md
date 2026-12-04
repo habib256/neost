@@ -429,9 +429,10 @@ format. Avec 14 Mio, il pèse 16 803 108 octets. Dans le cœur libretro, la born
   Sound : sortie écoutée (casque, moniteur, haut-parleur interne), clé `falcon_output=`,
   appliquée à chaud. La barre d’état nomme le disque IDE ou SCSI monté, la cadence de trame
   du VIDEL et le moniteur (« 60 Hz VGA »). La fenêtre du CPU s’intitule « CPU 68030 », la
-  page Memory a son aide propre (1, 4 ou 14 Mio, pas de TT-RAM). L’explorateur de bitmaps ne suit pas
-  l’écran du VIDEL : lecture manuelle en gris, plutôt qu’une image fausse tirée du
-  Shifter ST (TODO « Interface vidéo commune »).
+  page Memory a son aide propre (1, 4 ou 14 Mio, pas de TT-RAM). L’explorateur de bitmaps suit l’écran du
+  VIDEL : base, profondeur (1, 2, 4, 8 plans ou 16 bits RGB565), pas d’une ligne (LWD + LOF)
+  et palette (STE en mode compatible, Falcon sinon, banque de SPSHIFT), lus par des
+  accesseurs sans effet de bord (`videlBitmapLayout`, `videlBitmapPalette`).
 - **Cœur libretro.** Machine `Falcon030`, options `neost_falcon_monitor` (VGA, RGB, TV) et
   `neost_falcon_fpu` (aucun, MC68882, MC68881) ; le monochrome reste `neost_monitor`. La
   NVRAM du DS1287 sort en `RETRO_MEMORY_SAVE_RAM` (50 octets, comme celle du TT). Une image
