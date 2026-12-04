@@ -1166,7 +1166,10 @@ std::vector<NamedRange> namedRanges(const Bus& bus) {
     v.push_back({Region::Io, stmap::MMU_CONFIG - stmap::MMIO_BASE, stmap::MMU_CONFIG - stmap::MMIO_BASE,
                  "MMU", "Memory configuration"});
     for (const Bus::MmioRange& r : Bus::mmioRanges()) {
-        if (!bus.mmioChipAt(r.lo) && !bus.mmioChipAt(r.lo | 1u)) continue;
+        // La ligne elle-même doit répondre ici : deux lignes de profils différents peuvent
+        // couvrir la même plage (Shifter et VIDEL en $FF8200).
+        auto decodes = [&](uint32_t a) { const char* c = bus.mmioChipAt(a); return c && !std::strcmp(c, r.name); };
+        if (!decodes(r.lo) && !decodes(r.lo | 1u)) continue;
         v.push_back({Region::Io, r.lo - stmap::MMIO_BASE, r.hi - stmap::MMIO_BASE, r.name,
                      chipLongName(r.name)});
     }

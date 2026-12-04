@@ -12,6 +12,8 @@
 #include "core/Bus.hpp"
 #include "core/Cpu68k.hpp"
 #include "io/Mfp.hpp"
+#include "core/Pacing.hpp"
+#include <cmath>
 #include <algorithm>
 #include <cstdio>
 #include <cstring>
@@ -164,6 +166,8 @@ void Shifter::reset() {
     nativeFrame_.clear();
     nativeWidth_ = nativeHeight_ = 0;
     ttFrame_ = false;
+    videlFrame_ = videlCadence_ = false;
+    nativeActiveX_ = nativeActiveY_ = nativeActiveW_ = nativeActiveH_ = 0;
     ttResolution_ = 0;
     ttFrameBase_ = ttHeldColor_ = 0;
     ttDrawLine_ = -1;
@@ -343,6 +347,8 @@ void Shifter::resetGlue(bool mono) {
 void Shifter::beginFrame() {
     ttFrame_ = bus_.machine == MachineType::Tt;
     if (ttFrame_) { beginTtFrame(); return; }
+    videlFrame_ = bus_.machine == MachineType::Falcon;
+    if (videlFrame_) { beginVidelFrame(); return; }
     // État de LIGNE de la Glue, hors save-state : remis à zéro à chaque trame pour que
     // le direct, le rejeu de fin de trame et une reprise d'état partent du même point.
     glue_.lateHiOn = false;
@@ -564,6 +570,10 @@ int Shifter::scrollCounterAdvance(int scanline) const {
 // (palette, base vidéo) et la place à l'offset bordure dans le buffer overscan.
 void Shifter::renderLine(int y) {
     if (ttFrame_) { renderTtLine(y, ttWidth_); return; }
+    if (videlFrame_) {
+        if (videlCadence_) bus_.videl().renderLine(y, bus_.ram.data(), bus_.ram.size());
+        return;
+    }
     if (y < 0 || y >= curAH_) return;
     // Commit PARESSEUX du compteur matérialisé (2026-07-02, fidèle Video_EndHBL) :
     // les lignes < y sont committées ICI (au rendu de la ligne y = cycle
@@ -639,7 +649,7 @@ void Shifter::renderLine(int y) {
 }
 
 Shifter::Geometry Shifter::geometry() const {
-    return ttFrame_ ? ttGeometry_ : geometryFor(frameMode_, frameSync_);
+    return nativeTiming() ? ttGeometry_ : geometryFor(frameMode_, frameSync_);
 }
 
 void Shifter::configureTtFrame() {
@@ -725,6 +735,9 @@ void Shifter::finishTtFrame() {
     if (ttRaster_.empty() && ttWidth_ != 0) return;
     nativeWidth_ = ttWidth_;
     nativeHeight_ = ttWidth_ == 0 ? 0 : ttGeometry_.displayLines;
+    nativeActiveX_ = nativeActiveY_ = 0;
+    nativeActiveW_ = nativeWidth_;
+    nativeActiveH_ = nativeHeight_;
     nativeFrame_.swap(ttRaster_);
     ttRaster_.clear();
 }
@@ -762,89 +775,49 @@ void Shifter::serializeTtVideo(StateArchive& ar) {
                  "TT scanout lies outside ST-RAM");
 }
 
-void Shifter::updateNativeFrame() {
-    if (bus_.machine == MachineType::Falcon) updateFalconFrame();
-    else nativeFrame_.clear();
-}
-
-void Shifter::updateFalconFrame() {
-    // [B] Atari Falcon030 Developer Documentation, 25-01-1993, Intro p.3-4.
-    // [D] Hatari src/falcon/videl.c:713-766,848-901 @ 36a8acf0.
-    const uint16_t shift = bus_.falconVideoWord(0x66);
-    const bool stPalette = bus_.falconUsesStPalette();
-    int depth = 4;
-    if (shift & 0x400) depth = 1;
-    else if (shift & 0x100) depth = 16;
-    else if (shift & 0x10) depth = 8;
-    else if (stPalette) depth = shifterRes_ == 0 ? 4 : (shifterRes_ == 1 ? 2 : 1);
-
-    const int words = bus_.falconVideoWord(0x10) & 0x3FF;
-    const int skip = bus_.falconVideoWord(0x0E) & 0x1FF;
-    const uint16_t vmode = bus_.falconVideoWord(0xC2);
-    const int start = bus_.falconVideoWord(0xA8) & 0x7FF;
-    const int end = bus_.falconVideoWord(0xAA) & 0x7FF;
-    int height = end - start;
-    if (!(vmode & 2)) height /= 2; // compteurs en demi-lignes en progressif
-    if (vmode & 1) height /= 2;    // une ligne mémoire affichée deux fois
-    const int width = words * 16 / depth;
-    // Le jalon présente les modes TOS et leur overscan. Une programmation
-    // transitoire/incomplète ne doit pas allouer une image arbitrairement large.
-    if (width == 0 || width > kFalconMaxDimension || height <= 0 || height > kFalconMaxDimension ||
-        (depth != 16 && words % depth != 0)) {
-        nativeFrame_.clear();
+// --- Falcon : trame du VIDEL (lot A) -----------------------------------------------
+// La cadence (cycles par ligne, lignes par trame, fenêtre d'affichage, Display Enable du
+// Timer B) vient des registres du VIDEL, verrouillés au début de trame : cf.
+// Videl::timing pour les sources et les [F]. Chaque ligne affichée est rendue à la fin de
+// son DE par Machine::onRender, avec la palette du moment (rasters par Timer B).
+// Repli [F] tant que les registres ne décrivent pas une trame plausible (mise sous
+// tension, programmation en cours) ou avec NEOST_VIDEL_CADENCE=0 (A/B) : trame ST tirée
+// de $FF8260/$FF820A, comme avant le lot A, et image rendue d'un bloc en fin de trame.
+void Shifter::beginVidelFrame() {
+    Videl& v = bus_.videl();
+    v.beginFrame(neost::pacing::busHzExact());
+    const Videl::Timing& t = v.frameTiming();
+    static const bool cadence = [] {
+        const char* s = std::getenv("NEOST_VIDEL_CADENCE");
+        return !s || std::atoi(s) != 0;
+    }();
+    videlCadence_ = cadence && t.valid;
+    if (videlCadence_) {
+        ttGeometry_ = {t.cyclesPerLine, t.linesPerFrame, t.displayLines,
+                       t.lineStartCycle, t.lineEndCycle, t.dispStartLine};
+        videlHz_ = int(std::lround(t.fieldHz));
         return;
     }
-    std::array<uint32_t, 256> colors;
-    if (depth <= 8) {
-        // [F] Banque non nulle en 4 plans : interprétation des bits 3..0 de
-        // SPSHIFT décrits dans videl.c:497 @ 36a8acf0, à mesurer sur Falcon.
-        // TOS 4.02/4.04 sélectionne la banque 0 pendant le démarrage VGA.
-        const unsigned first = (depth == 4 && !stPalette) ? (shift & 15) * 16 : 0;
-        for (int i = 0; i < (1 << depth); ++i) {
-            colors[i] = stPalette && depth <= 4 ? stColorToArgb(palette[i])
-                                                 : bus_.falconPaletteArgb(uint8_t(first + i));
-        }
-    }
-    renderNativeFrame(width, height, depth, (words + skip) * 2, colors);
+    const unsigned st = v.read8(0xFF8260) & 3;
+    const Mode m = st == 2 ? Mode::High : st == 1 ? Mode::Medium : Mode::Low;
+    const uint8_t sy = v.read8(0xFF820A);
+    ttGeometry_ = geometryFor(m, sy);
+    videlHz_ = m == Mode::High ? 71 : (sy & 2) ? 50 : 60;
 }
 
-void Shifter::renderNativeFrame(int width, int height, int depth, int pitch,
-                                const std::array<uint32_t, 256>& colors) {
-    nativeWidth_ = width;
-    nativeHeight_ = height;
-    nativeFrame_.resize(size_t(width) * height);
-    const size_t span = size_t(height - 1) * pitch + size_t(width) * depth / 8;
-    if (videoBase > bus_.ram.size() || span > bus_.ram.size() - videoBase) {
-        std::fill(nativeFrame_.begin(), nativeFrame_.end(), 0xFF000000u);
-        return;
-    }
-
-    uint32_t* dst = nativeFrame_.data();
-    for (int y = 0; y < height; ++y) {
-        const uint8_t* src = bus_.ram.data() + videoBase + size_t(y) * pitch;
-        if (depth == 16) {
-            for (int x = 0; x < width; ++x, src += 2) {
-                const unsigned pixel = (unsigned(src[0]) << 8) | src[1];
-                const unsigned r = pixel >> 11, g = (pixel >> 5) & 63, b = pixel & 31;
-                *dst++ = 0xFF000000u | (((r << 3) | (r >> 2)) << 16) |
-                         (((g << 2) | (g >> 4)) << 8) | (b << 3) | (b >> 2);
-            }
-            continue;
-        }
-        // [B] TT Hardware Reference § III.8.2, Falcon Service Guide §2.2.1.1 :
-        // mots entrelacés par groupes de 16 pixels, bit 15 affiché à gauche.
-        for (int x = 0; x < width; x += 16) {
-            uint16_t planes[8];
-            for (int p = 0; p < depth; ++p, src += 2)
-                planes[p] = uint16_t((unsigned(src[0]) << 8) | src[1]);
-            for (int bit = 15; bit >= 0; --bit) {
-                unsigned color = 0;
-                for (int p = 0; p < depth; ++p)
-                    color |= ((planes[p] >> bit) & 1u) << p;
-                *dst++ = colors[color];
-            }
-        }
-    }
+void Shifter::finishVidelFrame() {
+    Videl& v = bus_.videl();
+    const Videl::Layout& L = v.frameLayout();
+    if (!videlCadence_) v.renderAll(bus_.ram.data(), bus_.ram.size());
+    v.finishFrame();
+    if (!v.hasPicture()) { nativeFrame_.clear(); nativeWidth_ = nativeHeight_ = 0; return; }
+    nativeFrame_ = v.picture();
+    nativeWidth_ = v.pictureWidth();
+    nativeHeight_ = v.pictureHeight();
+    nativeActiveX_ = L.left;
+    nativeActiveY_ = L.top;
+    nativeActiveW_ = L.xsize;
+    nativeActiveH_ = L.ysize;
 }
 
 // Fin de trame : re-rendu spec512 (palette intra-ligne) si détecté. Port du
@@ -855,7 +828,8 @@ void Shifter::renderNativeFrame(int width, int height, int depth, int pitch,
 // tous les 4 pixels en basse résolution → jusqu'à 512 couleurs à l'écran.
 void Shifter::finishFrame() {
     if (ttFrame_) { finishTtFrame(); return; }
-    updateNativeFrame();
+    if (videlFrame_) { finishVidelFrame(); return; }
+    nativeFrame_.clear();
     // Commit de la DERNIÈRE ligne active : le commit paresseux de renderLine(y) ne
     // pousse dans endVideoLine que les lignes < y — la ligne curAH_−1 n'était donc
     // JAMAIS committée (pas de capture lineSnap_ pour elle → l'artefact « sprite en
@@ -1748,8 +1722,13 @@ void Shifter::renderFrame() {
         finishTtFrame();
         return;
     }
-    updateNativeFrame();
-    if (hasNativeFrame()) return;
+    if (bus_.machine == MachineType::Falcon) {
+        beginFrame();
+        for (int y = 0; y < rasterLines(); ++y) renderLine(y);
+        finishVidelFrame();
+        return;
+    }
+    nativeFrame_.clear();
     beginFrame();
     for (int y = 0; y < curAH_; ++y) renderLine(y);   // lignes ACTIVES (bordures déjà posées)
 }
@@ -1830,9 +1809,7 @@ uint8_t Shifter::read8(uint32_t addr) {
     // écriture, sortie EXTS) relue sur ID8 par le tampon trois états PA037, à côté de PAL
     // (PA027 → PA030 sur ID9). [D] gstmcu.v:375-380 @ 4a6db7cc relit {pal, 0} : MiSTery n'a
     // pas de synchro externe, il omet EXTS — ne pas s'aligner sur lui. ST : pas de netlist.
-    // Falcon : [D] Hatari src/falcon/videl.c:283-291 @ a03cd7c3 — « Upper bits are
-    // hard-wired to 0 ».
-    if (addr == 0xFF820A && bus_.machine == MachineType::Falcon) return static_cast<uint8_t>(sync & 0x03);
+    // (Falcon : le VIDEL répond à sa place, cf. Videl.cpp.)
     if (addr == 0xFF820A) return static_cast<uint8_t>((sync & 0x03) | 0xFC);
     // Largeur de ligne STE $FF820F : sur ST/MegaST le registre n'existe pas —
     // zone void → 0xFF (absent de ioMemTable_ST ; Video_LineWidth_ReadByte n'y
@@ -2062,7 +2039,7 @@ void Shifter::write8(uint32_t addr, uint8_t v) {
         }
         // La couleur est STOCKÉE masquée — palette ST 512 couleurs ($777) ou STE
         // 4096 ($FFF) : des jeux écrivent $FFFF et RELISENT pour détecter le STE.
-        palette[i] = col & ((ste || bus_.machine == MachineType::Falcon) ? 0x0FFF : 0x0777);
+        palette[i] = col & (ste ? 0x0FFF : 0x0777);
         recordColorWrite(i);   // spec512 : date l'écriture au cycle ALIGNÉ (palette intra-ligne)
     }
     // Tout autre registre nouvellement routé mais non géré ($FF8266-$FF827F) :

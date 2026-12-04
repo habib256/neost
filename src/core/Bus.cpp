@@ -1340,45 +1340,8 @@ void Bus::write32(uint32_t addr, uint32_t v) {
 //  déplacées TELLES QUELLES : mêmes wait states, mêmes updateIpl(), mêmes octets
 //  « void », même ordre d'effets. Le seul changement est QUI les appelle.
 // =============================================================================
-// [D] Hatari src/ioMemTabFalcon.c:243-291 @ 36a8acf0. Latches de programmation
-// du VIDEL, distincts des compteurs de balayage qui évoluent à chaque ligne.
-static bool falconVideoLatch(uint32_t addr) {
-    return (addr >= 0xFF820E && addr <= 0xFF8211) ||
-           (addr >= 0xFF8266 && addr <= 0xFF8267) ||
-           (addr >= 0xFF8282 && addr <= 0xFF8291) ||
-           (addr >= 0xFF82A2 && addr <= 0xFF82AD) ||
-           (addr >= 0xFF82C0 && addr <= 0xFF82C3);
-}
-
-uint8_t Bus::rdShifter(uint32_t a) {
-    // Falcon : le VIDEL occupe la plage du Shifter et y garde ses latches.
-    if (machine == MachineType::Falcon && falconVideoLatch(a)) return falconVideo_[a & 0xFF];
-    return shifter->read8(a);
-}
+uint8_t Bus::rdShifter(uint32_t a) { return shifter->read8(a); }
 void Bus::wrShifter(uint32_t a, uint8_t v) {
-    if (machine == MachineType::Falcon) {
-        if (falconVideoLatch(a)) {
-            falconVideo_[a & 0xFF] = v;
-            if (a == 0xFF8266 || a == 0xFF8267) falconStPalette_ = false;
-            return;
-        }
-        // [D] Hatari src/falcon/videl.c:392-437 @ 36a8acf0 : STSHIFT sélectionne
-        // aussi la palette STE et programme LINEWID et VMD selon le moniteur.
-        // [D] Même source @ a03cd7c3 : moniteur RGB ou TV → 0, 4, 6 (demi-pixels,
-        // entrelacé en 640 × 400) ; mono → 0 en haute résolution.
-        if (a == 0xFF8260) {
-            const unsigned mode = v & 3;
-            const FalconMonitor mon = falconMonitorType();
-            static constexpr uint8_t vgaMode[4] = {5, 9, 8, 0};
-            static constexpr uint8_t rgbMode[4] = {0, 4, 6, 0};
-            falconStPalette_ = true;
-            falconVideo_[0x10] = 0;
-            falconVideo_[0x11] = mode == 2 ? 40 : 80;
-            falconVideo_[0xC2] = 0;
-            falconVideo_[0xC3] = mon == FalconMonitor::Vga ? vgaMode[mode]
-                               : mon == FalconMonitor::Mono ? (mode == 1 ? 4 : 0) : rgbMode[mode];
-        }
-    }
     if (machine == MachineType::Tt && a >= 0xFF8240u && a < 0xFF8260u) {
         // [B] Atari TT030 Hardware Reference Manual, §V : format ST Rrrr,
         // format TT rrrR et sélection de banque ST sur $FF8263.
@@ -1718,13 +1681,10 @@ uint8_t Bus::rdFalconNvram(uint32_t a) {
 void Bus::wrFalconNvram(uint32_t a, uint8_t v) {
     if (a == 0xFF8961) falconNvram_.select(v); else falconNvram_.write(v, rtc);
 }
-uint8_t Bus::rdVidel(uint32_t a) { return falconVideo_[a & 0xFF]; }
-void Bus::wrVidel(uint32_t a, uint8_t v) { falconVideo_[a & 0xFF] = v; }
-uint8_t Bus::rdVidelPalette(uint32_t a) { return falconPalette_[a - 0xFF9800]; }
-void Bus::wrVidelPalette(uint32_t a, uint8_t v) {
-    // [D] Hatari src/falcon/videl.c:255-260 @ 36a8acf0, R6 G6 00 B6.
-    falconPalette_[a - 0xFF9800] = (a & 3) == 2 ? 0 : v & 0xFC;
-}
+// VIDEL : toute la plage du Shifter et la palette Falcon (lot A, core/Videl.cpp). La
+// taille de l'accès sert à la réplication des écritures d'octet dans la palette ST.
+uint8_t Bus::rdVidel(uint32_t a) { return videl().read8(a); }
+void Bus::wrVidel(uint32_t a, uint8_t v) { videl().write8(a, v, ioAccessWidth_); }
 // Port hôte du DSP56001 : un octet par registre (lot B2, Machine::syncDsp).
 uint8_t Bus::rdDsp(uint32_t a) {
     if (dspSync) dspSync();
@@ -1751,7 +1711,8 @@ const Bus::MmioSlot* Bus::mmioTable(std::size_t& count) {
     constexpr uint8_t ALL = kAllMachines;
     constexpr uint8_t FALCON = mbit(M::Falcon);
     static const MmioSlot kSlots[] = {
-        { stmap::SHIFTER_BASE, stmap::SHIFTER_END,          ALL, &Bus::claimsShifter,  &Bus::rdShifter, &Bus::wrShifter, "shifter"   },
+        { stmap::SHIFTER_BASE, stmap::SHIFTER_END,          uint8_t(ALL & ~FALCON),
+                                                                 &Bus::claimsShifter,  &Bus::rdShifter, &Bus::wrShifter, "shifter"   },
         { stmap::PSG_BASE,     stmap::PSG_BASE + 0xFF,      ALL, &Bus::claimsPsg,      &Bus::rdPsg,     &Bus::wrPsg,     "ym2149"    },
         { stmap::DMA_FDC_BASE, stmap::DMA_FDC_BASE + 0x0F,  ALL, &Bus::claimsFdc,      &Bus::rdFdc,     &Bus::wrFdc,     "fdc/dma"   },
         { stmap::DMASND_BASE,  stmap::DMASND_END - 1,       uint8_t(mbit(M::Ste) | mbit(M::MegaSte) | mbit(M::Tt)),
@@ -1772,15 +1733,13 @@ const Bus::MmioSlot* Bus::mmioTable(std::size_t& count) {
         { 0xFFFC04,            0xFFFC07,                    ALL, &Bus::claimsMidi,     &Bus::rdMidi,    &Bus::wrMidi,    "acia-midi" },
         { 0xFFFC21,            0xFFFC3F,                    uint8_t(mbit(M::MegaSt) | mbit(M::MegaSte)),
                                                                  &Bus::claimsRtc,      &Bus::rdRtc,     &Bus::wrRtc,     "rtc"       },
-        // Falcon030. Les latches du VIDEL dans $FF8200-$FF827F passent par la ligne
-        // « shifter » (rdShifter/wrShifter) : le VIDEL y remplace le Shifter.
+        // Falcon030. Le VIDEL remplace le Shifter sur toute sa plage, compteurs et
+        // registres de timing compris ($FF8200-$FF82FF), et porte la palette Falcon.
         { 0xFF8006,            0xFF8007,                    FALCON, &Bus::claimsFalcon, &Bus::rdFalconCfg, &Bus::wrFalconCfg, "falcon-cfg" },
-        { 0xFF8282,            0xFF8291,                    FALCON, &Bus::claimsFalcon, &Bus::rdVidel,     &Bus::wrVidel,     "videl"      },
-        { 0xFF82A2,            0xFF82AD,                    FALCON, &Bus::claimsFalcon, &Bus::rdVidel,     &Bus::wrVidel,     "videl"      },
-        { 0xFF82C0,            0xFF82C3,                    FALCON, &Bus::claimsFalcon, &Bus::rdVidel,     &Bus::wrVidel,     "videl"      },
+        { 0xFF8200,            0xFF82FF,                    FALCON, &Bus::claimsFalcon, &Bus::rdVidel,     &Bus::wrVidel,     "videl"      },
         { 0xFF8900,            0xFF8943,                    FALCON, &Bus::claimsCrossbar, &Bus::rdCrossbar, &Bus::wrCrossbar, "crossbar" },
         { 0xFF8961,            0xFF8963,                    FALCON, &Bus::claimsFalconNvram, &Bus::rdFalconNvram, &Bus::wrFalconNvram, "nvram" },
-        { 0xFF9800,            0xFF9BFF,                    FALCON, &Bus::claimsFalcon, &Bus::rdVidelPalette, &Bus::wrVidelPalette, "videl-palette" },
+        { 0xFF9800,            0xFF9BFF,                    FALCON, &Bus::claimsFalcon, &Bus::rdVidel,     &Bus::wrVidel,     "videl-palette" },
         { 0xFFA200,            0xFFA207,                    FALCON, &Bus::claimsDsp,    &Bus::rdDsp,       &Bus::wrDsp,       "dsp"        },
     };
     count = sizeof(kSlots) / sizeof(kSlots[0]);
@@ -1843,9 +1802,8 @@ void Bus::resetFalconIo(bool cold) {
     // conserve et que la mise sous tension l'efface : déduit de son usage, non
     // documenté. Tranché par : lecture de $FF8007 après un reset sur le fer.
     falconBusControl_ = uint8_t(0x20 | (cold ? 0 : (falconBusControl_ & 0x40)));
-    falconVideo_.fill(0);
-    falconStPalette_ = false;
-    falconPalette_.fill(0);
+    // [F] /RESET remet les registres du VIDEL à zéro ; la palette survit (cf. Videl::reset).
+    videl_.reset();
 }
 
 
@@ -1981,12 +1939,8 @@ std::vector<Bus::IoBlock> Bus::machineIoBlocks() const {
         // [B] Atari TT030/32 C301762-001 rév. G, feuille 2 : J203-7 vers D30 (cf. mmioRead8).
         v.push_back({0xFF9200u, 0xFF9201u, "dip", "TT configuration switches"});
     } else if (machine == MachineType::Falcon) {
-        // Le reste du Falcon (configuration, VIDEL hors Shifter, GPIO, NVRAM, palette,
-        // DSP) est dans la table. Restent ici les latches du VIDEL logés dans la
-        // plage du Shifter et les DIP lus dans celle des pads.
-        // [D] Hatari src/ioMemTabFalcon.c:243-291 @ 36a8acf0 : latches du Videl.
-        v.push_back({0xFF820Eu, 0xFF8211u, "videl", "Videl line offset and width"});
-        v.push_back({0xFF8266u, 0xFF8267u, "videl", "Videl shift mode (SPSHIFT)"});
+        // Le reste du Falcon (configuration, VIDEL, GPIO, NVRAM, palette, DSP) est dans
+        // la table. Restent ici les DIP lus dans la plage des pads.
         // [D] Hatari src/ioMemTabFalcon.c:171-174 @ 36a8acf0, DIP par défaut.
         v.push_back({0xFF9200u, 0xFF9200u, "dip", "Falcon DIP switches"});
     } else if (machine == MachineType::Ste) {

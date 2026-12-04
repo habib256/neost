@@ -28,8 +28,11 @@ DESK_INFO_SHA256 = "baca404954494a15f04d6269ac4bec2d07b64f4d67430e531bdfa74c099e
 
 def ink_hash(shot, x, y, width, height):
     w, h, pixels = _read_ppm(shot)
-    if (w, h) != (320, 200):
-        raise ValueError(f"expected 320x200, got {w}x{h}")
+    # Bureau ST basse sur VGA : 320 × 200 actifs, bordures de 8 pixels du VIDEL
+    # (fenêtre HBE…HBB de TOS 4.04, cf. core/Videl.cpp). Seule la zone active est hachée.
+    if (w, h) != (336, 200):
+        raise ValueError(f"expected 336x200 (320x200 + VIDEL borders), got {w}x{h}")
+    x += 8
     ink = bytearray()
     for row in range(y, y + height):
         first = (row * w + x) * 3

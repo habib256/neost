@@ -103,6 +103,8 @@ public:
     int field() const { return field_; }
     // Rend la ligne affichée `y` (0 … displayLines − 1) avec la palette COURANTE.
     void renderLine(int y, const uint8_t* ram, std::size_t ramSize);
+    // Toute l'image d'un bloc, entrelacé compris (repli sans cadence VIDEL).
+    void renderAll(const uint8_t* ram, std::size_t ramSize);
     // Bordures haute et basse, à la fin de la trame.
     void finishFrame();
     bool hasPicture() const { return frame_.layout.valid && !picture_.empty(); }
@@ -122,6 +124,7 @@ private:
         Layout layout;
         uint32_t base = 0;                              // base latchée au début de trame
         uint32_t fieldOffset = 0;                       // entrelacé : ligne impaire
+        uint32_t stride = 0;                            // octets d'une ligne de l'image à la suivante
         uint32_t advance = 0;                           // octets d'une ligne affichée à la suivante
         uint32_t fetch = 0;                             // octets lus pendant le DE
         int scroll = 0;                                 // décalage fin (0 … 15)
@@ -129,6 +132,7 @@ private:
     };
     uint8_t read8Const(unsigned off) const;             // registres sans effet de bord
     uint32_t lineAddress(int y) const;
+    void renderRow(int py, uint32_t addr, const uint8_t* ram, std::size_t ramSize);
     uint32_t borderColor() const;
     void stPaletteArgb(uint32_t* out) const;
     uint32_t falconArgb(unsigned index) const;

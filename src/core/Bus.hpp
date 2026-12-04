@@ -16,6 +16,7 @@
 #include "core/HeatMap.hpp"
 #include "io/Fpu.hpp"
 #include "io/FalconNvram.hpp"
+#include "core/Videl.hpp"
 #include "io/TtRtc.hpp"
 #include "io/Scu.hpp"
 #include "io/StePads.hpp"
@@ -133,15 +134,9 @@ public:
     TtRtc& ttRtc() { return ttRtc_; }
     FalconNvram& falconNvram() { return falconNvram_; }
     uint8_t falconBusControl() const { return falconBusControl_; }
-    uint16_t falconVideoWord(uint8_t offset) const {
-        return uint16_t(falconVideo_[offset] << 8) | falconVideo_[uint8_t(offset + 1)];
-    }
-    bool falconUsesStPalette() const { return falconStPalette_; }
-    uint32_t falconPaletteArgb(uint8_t index) const {
-        const uint8_t* rgb = falconPalette_.data() + index * 4;
-        auto expand = [](uint8_t component) -> uint32_t { return component | (component >> 6); };
-        return 0xFF000000u | (expand(rgb[0]) << 16) | (expand(rgb[1]) << 8) | expand(rgb[3]);
-    }
+    // VIDEL du Falcon : registres $FF8200-$FF82FF et palette $FF9800 (lot A, core/Videl.hpp).
+    // Le moniteur suit $FF8006 (falconMonitorType) avant chaque usage.
+    Videl& videl() { videl_.setMonitor(Videl::Monitor(falconMonitorType())); return videl_; }
     uint16_t ttVideoMode() const { return uint16_t((ttVideoMode_[0] << 8) | ttVideoMode_[1]); }
     uint16_t ttVideoPalette(uint8_t index) const {
         const std::size_t off = std::size_t(index) * 2;
@@ -782,9 +777,7 @@ private:
     uint8_t falconBusControl_ = 0x20;
     TtRtc ttRtc_;
     FalconNvram falconNvram_;
-    bool falconStPalette_ = false;
-    std::array<uint8_t, 0x100> falconVideo_{};
-    std::array<uint8_t, 1024> falconPalette_{};
+    Videl videl_;
     void syncTtPaletteToSt(unsigned index);
     std::array<uint8_t, 512> ttPalette_{};
     std::array<uint8_t, 2> ttVideoMode_{};
@@ -816,7 +809,6 @@ private:
     uint8_t rdCrossbar(uint32_t a);     void wrCrossbar(uint32_t a, uint8_t v);
     uint8_t rdFalconNvram(uint32_t a);  void wrFalconNvram(uint32_t a, uint8_t v);
     uint8_t rdVidel(uint32_t a);        void wrVidel(uint32_t a, uint8_t v);
-    uint8_t rdVidelPalette(uint32_t a); void wrVidelPalette(uint32_t a, uint8_t v);
     uint8_t rdDsp    (uint32_t a);  void wrDsp    (uint32_t a, uint8_t v);
 
 public:
@@ -833,8 +825,8 @@ public:
     struct MmioRange { uint32_t lo, hi; const char* name; };
     static std::vector<MmioRange> mmioRanges();
     // Blocs que mmioRead8/mmioWrite8 décodent HORS de la table pour la machine
-    // courante : palette et mode vidéo TT, SCSI et son DMA, DMA SCC, RTC, latches du
-    // VIDEL dans la plage du Shifter et DIP du Falcon, et le registre « gamecart » du
+    // courante : palette et mode vidéo TT, SCSI et son DMA, DMA SCC, RTC, DIP du
+    // Falcon, et le registre « gamecart » du
     // STE ($FF9000). Vide sur ST, Mega ST et
     // Mega STE. Pour l'affichage seulement (carte de
     // chaleur) ; tenue à jour avec le décodage qu'elle décrit (Bus.cpp, juste avant

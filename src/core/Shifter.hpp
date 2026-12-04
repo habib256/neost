@@ -287,7 +287,7 @@ struct VideoCounter {
 
 class Shifter : private GlueView {
 public:
-    static constexpr int kFalconMaxDimension = 1024; // limite de présentation du VIDEL
+    static constexpr int kFalconMaxDimension = Videl::kMaxWidth; // limite de présentation du VIDEL
     // Résolutions ST, sélectionnées par le registre $FF8260 :
     //   0 = basse  (320x200, 16 couleurs, 4 plans)
     //   1 = moyenne(640x200,  4 couleurs, 2 plans)
@@ -394,11 +394,11 @@ public:
     // trame (frameMode_ : trame mono = 224) ; les lignes 224 isolées restent décidées par
     // les Freq_match 71 Hz du Glue (re-pose du HBL) et setHblShorten.
     int liveLineLength() const {
-        if (ttFrame_) return geometry().cyclesPerLine;
+        if (nativeTiming()) return geometry().cyclesPerLine;
         return ((static_cast<int>(frameMode_) & 3) == 2) ? 224 : (sync & 0x02) ? 512 : 508;
     }
     bool frameTimingChanged() const {
-        if (ttFrame_) return false;
+        if (nativeTiming()) return false;
         const Geometry current = geometryFor(mode, sync);
         const Geometry latched = geometry();
         return current.cyclesPerLine != latched.cyclesPerLine
@@ -410,12 +410,12 @@ public:
     const uint32_t* pixels() const { return hasNativeFrame() ? nativeFrame_.data() : frame_.data(); }
     int width()  const { return hasNativeFrame() ? nativeWidth_ : curW_; }
     int height() const { return hasNativeFrame() ? nativeHeight_ : curH_; }
-    int activeHeight() const { return hasNativeFrame() ? nativeHeight_ : curAH_; }
-    int activeWidth() const { return hasNativeFrame() ? nativeWidth_ : rasterWidth(); }
-    int activeLeft() const { return hasNativeFrame() ? 0 : activeX_; }
-    int activeTop()  const { return hasNativeFrame() ? 0 : activeY_; }
+    int activeHeight() const { return hasNativeFrame() ? nativeActiveH_ : curAH_; }
+    int activeWidth() const { return hasNativeFrame() ? nativeActiveW_ : rasterWidth(); }
+    int activeLeft() const { return hasNativeFrame() ? nativeActiveX_ : activeX_; }
+    int activeTop()  const { return hasNativeFrame() ? nativeActiveY_ : activeY_; }
     // Lignes rendues par le chemin raster programmé par Machine.
-    int rasterLines() const { return ttFrame_ ? ttGeometry_.displayLines : curAH_; }
+    int rasterLines() const { return nativeTiming() ? ttGeometry_.displayLines : curAH_; }
     // La trame COURANTE retire-t-elle une bordure (overscan démo : haut/bas via
     // glue_.vOverscan, gauche/droite via glue_.bordersTrick) ? Signal MATÉRIEL de la Glue,
     // STABLE — PAS une détection au pixel. Le zoom kiosk s'en sert : cadre FIXE sur la
@@ -465,6 +465,7 @@ public:
     // ne transforme pas l'affichage couleur en écran mono dans le frontend.
     int refreshHz() const {
         if (ttFrame_) return ttResolution_ == 6 ? 72 : 60;
+        if (videlFrame_) return videlHz_;
         if (frameMode_ == Mode::High) return 71;
         return (frameSync_ & 0x02) ? 50 : 60;
     }
@@ -489,7 +490,7 @@ public:
     // Constantes de `extern/hatari/src/includes/video.h` (LINE_START/END_CYCLE_*).
     // Remplace l'ancienne position figée au cycle 400 (≙ 50 Hz / fin de ligne seule).
     int timerBLinePos(bool startOfLine) const {
-        if (ttFrame_) return startOfLine ? ttGeometry_.lineStartCycle : ttGeometry_.lineEndCycle;
+        if (nativeTiming()) return startOfLine ? ttGeometry_.lineStartCycle : ttGeometry_.lineEndCycle;
         constexpr int kOffset = 24;          // TIMERB_VIDEO_CYCLE_OFFSET
         int de;
         if (mode == Mode::High)   de = startOfLine ? 0  : 160;   // 71 Hz mono
@@ -647,7 +648,7 @@ public:
     // Pilote les tics Timer B event-count (Machine::onTimerB), comme Hatari
     // Video_AddInterruptTimerB recalculé par ligne.
     bool liveLineDisplayed(int line) {
-        return ttFrame_ ? line >= ttGeometry_.dispStartLine &&
+        return nativeTiming() ? line >= ttGeometry_.dispStartLine &&
                           line < ttGeometry_.dispStartLine + ttGeometry_.displayLines
                         : glue_.liveLineDisplayed(line);
     }
@@ -850,6 +851,15 @@ private:
     void serializeTtVideo(StateArchive& ar);
     uint32_t ttVideoCounter(int64_t frameCycle) const;
     bool ttFrame_ = false;
+    // Falcon : trame du VIDEL (lot A). La géométrie (ttGeometry_, partagée avec le TT) vient
+    // des registres du VIDEL ; videlCadence_ faux = registres incohérents, repli sur une
+    // trame ST et image rendue en fin de trame.
+    bool videlFrame_ = false;
+    bool videlCadence_ = false;
+    int  videlHz_ = 60;
+    bool nativeTiming() const { return ttFrame_ || videlFrame_; }
+    void beginVidelFrame();
+    void finishVidelFrame();
     Geometry ttGeometry_{};
     unsigned ttResolution_ = 0;
     int ttWidth_ = 0, ttDepth_ = 0, ttPitch_ = 0;
@@ -858,10 +868,8 @@ private:
     bool ttScreenReadable_ = false;
     std::vector<uint32_t> ttRaster_;
     int nativeWidth_ = 0, nativeHeight_ = 0;
-    void updateNativeFrame();
-    void updateFalconFrame();
-    void renderNativeFrame(int width, int height, int depth, int pitch,
-                           const std::array<uint32_t, 256>& colors);
+    // Zone active dans l'image native (bordures du VIDEL ; 0 et toute l'image sur TT).
+    int nativeActiveX_ = 0, nativeActiveY_ = 0, nativeActiveW_ = 0, nativeActiveH_ = 0;
 
     Bus&          bus_;
     int           curW_ = 0, curH_ = 0;     // dimensions du buffer (overscan inclus)

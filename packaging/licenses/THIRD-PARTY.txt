@@ -31,6 +31,7 @@ Bundled components
 | IPF decoder (`src/io/IpfImage.cpp`, in the binary) | reads SPS/CAPS floppy images | BSD-3-Clause — adapted from MAME, (c) Olivier Galibert |
 | DSP56001 core (`src/io/Dsp56001*.cpp`, in the binary) | Falcon030 DSP | **GPLv2 or later** — adapted from Hatari, (c) 2003-2008 ARAnyM developer team |
 | Falcon Crossbar parts (`src/core/Crossbar.cpp`, in the binary) | Falcon030 sound matrix | **GPLv2 or later** — adapted from Hatari `crossbar.c`, (c) the Hatari developers |
+| Falcon VIDEL parts (`src/core/Videl.cpp`, in the binary) | Falcon030 video | **GPLv2 or later** — adapted from Hatari `videl.c`, (c) the Hatari developers |
 | DejaVu Sans (`fonts/`)            | UI font                  | DejaVu / Bitstream Vera free licence |
 | Font Awesome Free (`fonts/`)      | UI icons                 | CC BY 4.0 + SIL OFL 1.1 |
 
@@ -173,6 +174,25 @@ rules. Its notice is:
 NeoST rewrote the model in 2026 (per-instance object, word slots and FIFOs after the
 Atari Falcon030 developer documentation) and distributes the result under GPLv3, as the
 "or any later version" clause allows.
+
+Falcon VIDEL (Hatari, GPLv2+)
+-----------------------------
+Parts of `src/core/Videl.cpp` are adapted from Hatari's `src/falcon/videl.c` (revision
+a03cd7c3, itself derived from ARAnyM): the pipeline offsets between display enable and
+the first pixel used for the left border, the line width and video mode programmed by a
+write to the ST shift mode register, the bit-depth priority rule and the Falcon palette
+mask. Its notice is:
+
+    Hatari - videl.c
+
+    This file is distributed under the GNU General Public License, version 2
+    or at your option any later version. Read the file gpl.txt for details.
+
+    Falcon Videl emulation. The Videl is the graphics shifter chip of the Falcon.
+
+NeoST rewrote the model in 2026 (per-instance object, unit conversion, frame timing
+from the VIDEL counters, line-by-line rendering) and distributes the result under GPLv3,
+as the "or any later version" clause allows.
 
 IPF decoder (MAME, BSD-3-Clause)
 --------------------------------

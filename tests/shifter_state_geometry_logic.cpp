@@ -236,8 +236,12 @@ int testShifterStateGeometry() {
     bus.shifter = &sh;
     bus.resetFalconIo();
     sh.reset();
-    sh.videoBase = 0x20000;
-    std::fill_n(bus.ram.begin() + sh.videoBase, 1024, uint8_t(0));
+    // Base par le VIDEL ($FF8201/03) ; registres de timing non programmés : repli sur une
+    // trame ST et image rendue d'un bloc, sans bordure (cf. Videl::layout).
+    const uint32_t vbase = 0x20000;
+    bus.write8(0xFF8201, 0x02);
+    bus.write8(0xFF8203, 0x00);
+    std::fill_n(bus.ram.begin() + vbase, 1024, uint8_t(0));
     bus.write16(0xFF8210, 4);
     bus.write16(0xFF820E, 1);
     bus.write16(0xFF82A8, 30);
@@ -246,25 +250,25 @@ int testShifterStateGeometry() {
     bus.write16(0xFF8266, 3); // banque 3, quatre plans, palette Falcon
     bus.write32(0xFF98C4, 0xFC000000);
     bus.write32(0xFF98C8, 0x00800000);
-    bus.ram[sh.videoBase] = 0x80;
-    bus.ram[sh.videoBase + 12] = 0x80;
-    sh.finishFrame();
+    bus.ram[vbase] = 0x80;
+    bus.ram[vbase + 12] = 0x80;
+    sh.renderFrame();
     check(sh.width() == 16 && sh.snapLiveHeight() == 2 &&
           sh.pixels()[0] == 0xFFFF0000u && sh.pixels()[16] == 0xFF008200u,
           "Falcon planar words, palette bank, RGB666, line offset and double line mode");
     bus.write16(0xFF8266, 0x10);
     bus.write16(0xFF8210, 8);
     bus.write32(0xFF9A04, 0x000000FC);  // indice 129
-    bus.ram[sh.videoBase + 12] = 0;
-    bus.ram[sh.videoBase + 14] = 0x80;
+    bus.ram[vbase + 12] = 0;
+    bus.ram[vbase + 14] = 0x80;
     sh.renderFrame();
     check(sh.width() == 16 && sh.height() == 2 && sh.pixels()[0] == 0xFF0000FFu,
           "Falcon eight-plane pixel uses the full 256-color palette");
     bus.write16(0xFF8266, 0x100);
     bus.write16(0xFF8210, 2);
-    bus.ram[sh.videoBase] = 0x07;
-    bus.ram[sh.videoBase + 1] = 0xE0;
-    bus.ram[sh.videoBase + 3] = 0x1F;
+    bus.ram[vbase] = 0x07;
+    bus.ram[vbase + 1] = 0xE0;
+    bus.ram[vbase + 3] = 0x1F;
     sh.renderFrame();
     check(sh.width() == 2 && sh.height() == 2 &&
           sh.pixels()[0] == 0xFF00FF00u && sh.pixels()[1] == 0xFF0000FFu,
@@ -272,8 +276,8 @@ int testShifterStateGeometry() {
     bus.write16(0xFF8266, 0);
     bus.write8(0xFF8260, 1);
     bus.write16(0xFF8242, 0x0F00);
-    bus.ram[sh.videoBase] = 0x80;
-    bus.ram[sh.videoBase + 2] = 0;
+    bus.ram[vbase] = 0x80;
+    bus.ram[vbase + 2] = 0;
     sh.renderFrame();
     check(bus.read8(0xFF8260) == 1 && sh.width() == 640 && sh.height() == 2 &&
           sh.pixels()[0] == 0xFFFF0000u,
@@ -285,7 +289,8 @@ int testShifterStateGeometry() {
     sh.renderFrame();
     check(sh.width() == 16 && sh.height() == 8 && sh.pixels()[0] == 0xFF0000FFu,
           "Falcon SPSHIFT restores the native palette in one-plane interlaced mode");
-    sh.videoBase = uint32_t(bus.ram.size() - 2);
+    bus.write8(0xFF8201, uint8_t(bus.ram.size() >> 16));   // base juste après la ST-RAM
+    bus.write8(0xFF8203, uint8_t(bus.ram.size() >> 8));
     sh.renderFrame();
     check(sh.width() == 16 && sh.height() == 8 && sh.pixels()[0] == 0xFF000000u,
           "Falcon line pitch extending past ST RAM produces a black frame");

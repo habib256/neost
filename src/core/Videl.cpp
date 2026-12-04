@@ -183,10 +183,16 @@ Videl::Layout Videl::layout() const {
         else hdbOff = (128 + (128 / L.bpp + 2) * cyc) / div + 1;
         const int left = hdb - hbe + hdbOff - ((hreg_[4] & 0x200) ? half : 0);
         const int window = (half + hbb - hbe) * ppu;
-        L.left = std::max(0, left) * ppu;
-        L.right = std::max(0, window - L.left - L.xsize);
-        L.top = top;
-        L.bottom = bottom;
+        // [F] HHT non programmé (moins de 8 unités, mise sous tension) ou fenêtre plus étroite
+        // que la zone active : pas de bordure plutôt qu'une marge arbitraire.
+        if (half >= 10 && window >= L.xsize) {
+            L.left = std::max(0, left) * ppu;
+            L.right = std::max(0, window - L.left - L.xsize);
+        }
+        if (vbb - vbe >= vde - vdb) {
+            L.top = top;
+            L.bottom = bottom;
+        }
     }
     // Limite de présentation : on rogne les bordures, puis la zone active.
     L.xsize = std::min(L.xsize, kMaxWidth);
@@ -201,9 +207,8 @@ Videl::Layout Videl::layout() const {
     }
     L.width = L.left + L.xsize + L.right;
     L.height = L.top + L.ysize + L.bottom;
-    // [D] Hatari VIDEL_renderScreen : rien n'est dessiné sous 32 × 32. Ici : au moins un
-    // groupe de 16 pixels et une ligne.
-    L.valid = L.xsize >= 16 && L.ysize >= 1;
+    // [D] Hatari VIDEL_renderScreen ne dessine rien sous 32 × 32. Ici : au moins un pixel.
+    L.valid = L.xsize >= 1 && L.ysize >= 1;
     return L;
 }
 
@@ -294,6 +299,7 @@ void Videl::beginFrame(int64_t busHz) {
     frame_.fetch = uint32_t(2 * (words + extra));
     // [F] Entrelacé : chaque champ lit une ligne sur deux (le champ impair commence à la
     // seconde). Rendu de Hatari : toute l'image à chaque trame. Tranché par une capture.
+    frame_.stride = stride;
     frame_.fieldOffset = (L.interlace && field_) ? stride : 0;
     frame_.advance = L.interlace ? 2 * stride : stride;
     if (!L.valid) return;
@@ -333,16 +339,27 @@ uint32_t Videl::borderColor() const {
 
 void Videl::renderLine(int y, const uint8_t* ram, std::size_t ramSize) {
     const Layout& L = frame_.layout;
-    if (!L.valid || picture_.empty() || L.width != picW_ || L.height != picH_) return;
     const int py = L.interlace ? 2 * y + field_ : y;
-    if (y < 0 || py < 0 || py >= L.ysize) return;
+    if (y < 0) return;
+    renderRow(py, lineAddress(y), ram, ramSize);
+}
+
+void Videl::renderAll(const uint8_t* ram, std::size_t ramSize) {
+    for (int py = 0; py < frame_.layout.ysize; ++py)
+        renderRow(py, (frame_.base + uint32_t(py) * frame_.stride + uint32_t(counterAdjust_)) & 0xFFFFFFu,
+                  ram, ramSize);
+}
+
+void Videl::renderRow(int py, uint32_t addr, const uint8_t* ram, std::size_t ramSize) {
+    const Layout& L = frame_.layout;
+    if (!L.valid || picture_.empty() || L.width != picW_ || L.height != picH_) return;
+    if (py < 0 || py >= L.ysize) return;
     uint32_t* row = picture_.data() + size_t(L.top + py) * size_t(picW_);
     uint32_t* dst = row + L.left;
     const uint32_t bc = borderColor();
     fill(row, L.left, bc);
     fill(dst + L.xsize, L.right, bc);
 
-    const uint32_t addr = lineAddress(y);
     if (size_t(addr) > ramSize || frame_.fetch > ramSize - addr) {
         fill(dst, L.xsize, 0xFF000000u);
         return;
