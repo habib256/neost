@@ -2,6 +2,17 @@
 
 ## 2026-12-04 — TT030 et Falcon030 : restes des lots
 
+- **Montage d'un disque dur depuis le GUI réel, TT et Falcon.** Piloté par le harnais
+  (`--heat-at`, configuration isolée par `XDG_CONFIG_HOME`, EmuTOS 512 Kio) : onglet
+  Configuration, page Hard disks, chemin tapé dans le champ, bouton Mount. Sur TT, l'image
+  va au SCSI 0 ; après le redémarrage, le bureau montre DISK C et la barre d'état
+  « SCSI: … ». Sur Falcon, l'image (ordre du disque) va à l'IDE maître ; même résultat, barre
+  « IDE: … ». Constat d'usage : à la taille par défaut de la fenêtre, le champ SCSI du TT est
+  sous la barre de défilement horizontale de la page ; il faut faire défiler la page pour
+  l'atteindre. Le cœur dans un vrai RetroArch n'a pas été essayé pour ce lot (essai
+  interrompu : l'installation de RetroArch de l'utilisateur est hors du périmètre de test).
+  Pilote réel (HDDRIVER, AHDI) : non essayé, ces pilotes ne sont pas libres et aucun média
+  privé n'a été fourni.
 - **Ordre des octets d'une image IDE, imposé ; partitions IDE comptées.** `--ide-order
   ID=auto|ata|cpu` impose l'ordre d'une unité du Falcon (équivalent de `--ide-swap` chez
   Hatari), au montage suivant ou aussitôt. Le GEMDOS hôte ne comptait pas les partitions
