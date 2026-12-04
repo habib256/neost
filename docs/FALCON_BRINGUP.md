@@ -307,11 +307,73 @@ et initialise ce pointeur à `$4D98`.
 - Le Crossbar (`core/Crossbar.cpp`) décode `$FF8900-$FF8943`, GPIO comprise. Son
   échéance passe par `Scheduler::XBAR`, SNDINT arrive sur GPIP7, SOUNDINT sur TAI, et
   IOA6 commande le haut-parleur. Le son sort par `Crossbar::render` dans les six
-  frontends. La sauvegarde de l’état complet de la machine reste à implémenter.
+  frontends. L’état complet de la machine se sauvegarde ([Sauvegardes d’état](#sauvegardes-détat)).
 - Le selftest embarque une ROM synthétique qui exécute `MOVEC`, lit les
   straps et écrit le résultat en ST-RAM par un alias 24 bits. Il contrôle
   aussi les masques de palette, les deux cartes MMIO et le retour au mode
   natif après mise sous tension.
+
+## Sauvegardes d’état
+
+L’état du Falcon se sauvegarde, se recharge et se rembobine comme celui des autres
+profils : `--save-state`, `--load-state`, `--save-state-test`, `--state-hash-every`,
+retour arrière, états autonomes du cœur libretro. Le format des profils ST, STE,
+Mega STE et TT ne change pas : les sections du Falcon ne s’écrivent que sur ce profil.
+
+- En-tête : après l’en-tête commun (machine, RAM, TOS, empreinte de la ROM), le moniteur
+  branché (straps M1:M0 de `$FF8006`), le coprocesseur (aucun, MC68881, MC68882), puis
+  l’identité des disques IDE et SCSI (empreinte, date et taille des images). Un écart est
+  refusé avant toute restauration, avec sa cause.
+- Sections, dans l’ordre : `falcon-dsp` (repère d’horloge et cœur du DSP), `falcon-bus`
+  (`$FF8007`, DS1287, VIDEL et sa trame verrouillée côté Shifter), `crossbar`,
+  `falcon-ide`, `falcon-scsi`. Les échéances `DSP`, `XBAR`, `IDE` et `SCSI_F` sont dans
+  celle du Scheduler, qui porte toutes ses sources sur ce profil.
+- Image du VIDEL : l’entrelacé ne rend qu’un champ par trame, l’autre persiste ; elle est
+  donc dans l’état (1,23 Mo en VGA 640 × 480). Le cœur libretro réserve dans sa borne
+  l’image la plus grande que le VIDEL présente (1024 × 1024).
+- Au chargement, les lignes GPIP3 (HREQ), GPIP5 (IDE, SCSI) et GPIP7 (SNDINT) sont
+  re-dérivées des puces, au dernier niveau qu’elles ont signalé, et posées sans front
+  (`Mfp::restoreFalconLines`) : un front déjà vu est dans l’IPR restauré. TAI et l’IPL
+  sont dans les états du MFP et du CPU. Le repère d’horloge du DSP est borné : un retard de
+  plus de 2^26 cycles DSP sur l’horloge du bus est refusé.
+- États autonomes : les calques d’écriture des unités IDE suivent ceux du SCSI, sur le
+  Falcon seulement. Le retour arrière est refusé quand un disque IDE ou SCSI est monté,
+  comme avec un disque ACSI.
+
+Recette : `python3 tools/run_falcon_state.py` (`--quick` au palier complet). Pour chaque
+scénario, l’exécution continue imprime l’empreinte de l’état complet ; une reprise à la
+trame M doit rendre les mêmes empreintes. `--save-state-test` complète, la sauvegarde
+placée en pleine trame par `--state-test-steps`, et chaque scénario exige qu’un point
+tombe dans son activité : DSP en exécution, son DMA en lecture, commande IDE en cours,
+DMA SCSI en cours.
+
+Mesures (TOS 4.04, 4 Mio, VGA) : 6 317 348 octets, dont 4,19 Mo de ST-RAM, 1,23 Mo d’image
+du VIDEL, 138 Kio de DSP et 460 Kio de tampon du Shifter ST, inutile au Falcon mais commun au
+format. Avec 14 Mio, il pèse 16 803 108 octets. Dans le cœur libretro, la borne d’un
+état Falcon de 4 Mio est d’environ 10,3 Mo (réserve de l’image du VIDEL comprise).
+
+## Interfaces
+
+- **Headless.** `--monitor`, `--fpu [68881|68882]`, `--ide`, `--ide2`, `--scsi` ; `--acsi`
+  est refusé. `--from-cfg` relit les clés du GUI : `falcon_monitor=`, `fpu=`,
+  `fpu_model=`, `ide=`, `ide2=`, `scsi=` et `scsi1=` à `scsi6=`.
+- **GUI.** Page Machine : support du coprocesseur (Mega STE, Falcon) et modèle MC68881 ou
+  MC68882 (TT, Falcon). Page Memory : 1, 4 ou 14 Mio. Page Screen : moniteur VGA, RGB, TV
+  ou mono, avec redémarrage. Page Hard disks : IDE maître et esclave, SCSI cibles 0 à 6,
+  pas d’ACSI. Une image de disque dur déposée va au maître IDE, un `.scsi` au 5380. La
+  barre d’état nomme le disque IDE ou SCSI monté. L’explorateur de bitmaps ne suit pas
+  l’écran du VIDEL : lecture manuelle en gris, plutôt qu’une image fausse tirée du
+  Shifter ST (TODO « Interface vidéo commune »).
+- **Cœur libretro.** Machine `Falcon030`, options `neost_falcon_monitor` (VGA, RGB, TV) et
+  `neost_falcon_fpu` (aucun, MC68882, MC68881) ; le monochrome reste `neost_monitor`. La
+  NVRAM du DS1287 sort en `RETRO_MEMORY_SAVE_RAM` (50 octets, comme celle du TT). Une image
+  de disque dur va au 5380, dans l’ordre du 68030 comme sur le TT ; `.acsi` est refusé. Le
+  port IDE n’a pas encore d’extension de contenu (ses octets sont dans l’ordre du disque).
+  Géométrie et cadence du VIDEL sont annoncées par `SET_GEOMETRY` et
+  `SET_SYSTEM_AV_INFO`, comme pour les autres profils ; le son vient du Crossbar.
+  `tools/run_libretro.py` (cas `falcon_state`) le démarre sous EmuTOS 512 Kio.
+- **Android et web** : le TT n’y est pas proposé, le Falcon non plus. Leur chemin audio
+  (`neost::FalconAudio`) passe `-fsyntax-only` (NDK 27, emcc).
 
 ## Disque IDE
 
@@ -358,8 +420,8 @@ partitionnée et passe trois juges :
 
 TOS 4.04 n’a pas de pilote de système de fichiers en ROM. Sans HDDRIVER
 ou AHDI, qui ne sont pas libres, C: ne peut être vérifié que sous EmuTOS.
-L’état complet du Falcon reste refusé : `FalconIde::serialize` et
-`serializeIdentity` attendent leur section (lot K).
+L’état du contrôleur est dans la section `falcon-ide`, l’identité des images dans
+l’en-tête ([Sauvegardes d’état](#sauvegardes-détat)).
 
 ## Disque SCSI
 
@@ -412,8 +474,8 @@ Recette : `python3 tools/run_falcon_scsi.py`, au palier complet. Elle passe troi
 - la coupure de DATA IN, le sens contraire et le compteur `$100` ;
 - le reset et l’aller-retour de la section d’état `falcon-scsi`.
 
-Celle-ci est prête, avec l’identité des médias, mais l’état Falcon reste refusé. Une
-échéance `SCSI_F` en vol n’est pas portée (lot K).
+Elle est la dernière section du Falcon ; l’identité des médias est dans l’en-tête et
+l’échéance `SCSI_F` en vol dans celle du Scheduler ([Sauvegardes d’état](#sauvegardes-détat)).
 
 [B] Atari décrit le processeur, la FPU optionnelle et les capacités de
 mémoire aux §1.0–1.1 du manuel de maintenance. La description vidéo du

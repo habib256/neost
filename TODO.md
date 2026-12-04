@@ -550,6 +550,7 @@ profils par jeu, triches, options du joueur, shaders GLSL et sortie RF. Jugé pa
 « Cœur libretro ») ; un zip par hôte sort de `release.yml` (jobs `libretro*`). État et
 règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libretro/README.md`.
 
+- **Falcon030 dans RetroArch** · P2 ⭘ — le cœur démarre le Falcon et rejoue ses états à l'identique (`run_libretro.py`, cas `falcon_state`), mais rien n'a tourné dans un vrai RetroArch. Un état Falcon pèse ~10 Mo avec la réserve de l'image du VIDEL (contre ~2 Mo sur ST) : coût de l'anticipation et du retour arrière à mesurer (`--budget`, mesures de `docs/LIBRETRO.md`). Le contenu IDE attend une extension (§ 10, « Stockage Falcon »).
 - **Le module dans un vrai RetroArch : Pi, Android, Windows, Linux** · P1 ⭘ — passé le 2026-11-25
   sur **macOS** (RetroArch 1.22.2 Metal, M1, `tools/retroarch_try.sh`) : chargement natif,
   autorun de Bubble Ghost (STX), options en français, géométrie 320 × 200 à 1,6 annoncée
@@ -781,30 +782,29 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   - les changements de palette, de mode et de défilement pendant une ligne (palette lue à la fin du DE) ;
   - les [F] du modèle, à trancher sur un Falcon : date du HBL dans la ligne, ligne du doublé qui porte le DE du Timer B, avance du compteur pendant le DE, champs de l'entrelacé, effet de HDE sur l'image, diviseur après un `$FF8260` écrit avec des timings Falcon chargés ;
   - la sortie mono hors haute résolution, les banques de palette, l'overlay et la synchro externe (genlock, SPSHIFT bits 5-6, `$FF820A` bit 0) ;
-  - l'état : `Videl::serialize` est prêt, à appeler depuis la section `falcon-bus` ; la trame en cours (géométrie verrouillée, champ) devra être rétablie avec la machine.
 - **DSP56001 et Crossbar** · P2 ◐ — le DSP exécute le code chargé par TOS, et `Dsp_ExecBoot` et `Dsp_BlkUnpacked` sont vérifiés. Le Crossbar est câblé et joue une rampe DMA 16 bits jusqu'au DAC (`run_falcon_dsp.py`, `run_falcon_sound.py`). Restent :
   - les interruptions hôte sous charge (tranche de 64 unités [F], à éprouver avec `Dsp_InStream` ou un programme à `Dsp_SetVectors`) ;
   - le SSI entre DSP et matrice sous TOS (`Dsp_*` avec `devconnect`), et un dump sonore contre l'oracle Hatari a03cd7c3 ;
   - l'ordre DSP/MFP à l'IACK de niveau 6 (équations du GAL U44, [F]).
 - **SCSI du Falcon** · P2 ◐ — le 5380 répond par le DMA ST ([guide](docs/FALCON_BRINGUP.md#disque-scsi), `run_falcon_scsi.py`). Restent :
-  - le montage dans le GUI et libretro : accroches `bus.ttScsi.mount` et calques par `ttScsi.disks()`, comme sur TT. libretro refuse encore un `.scsi` hors TT ;
-  - la section `falcon-scsi` est prête (`Ncr5380::serializeFalcon`, identité des médias). Le lot K doit fixer son ordre, porter l'échéance `Scheduler::SCSI_F` et sans doute remonter l'identité dans l'en-tête, comme le TT ;
   - les valeurs [F] : débit de 2 Mo/s (plafond du Service Guide), rafales du SDMA, adresse de fin +16 reprise de Hatari, bits d'état de `$FF860E/F` (DISKCHNG, MDET1/2) ;
   - un pilote réel (HDDRIVER, AHDI) sur une image de travail, dès qu'un média privé est fourni.
 - **Câblage d'entrées Falcon restant** · P3 ◐ — GPIP1 est détaché de DCD et vaut l'ACK de l'imprimante ([B] schéma rév. A feuille 2, IO1 sur PRTACK), au repos haut faute de modèle. Il reste à suivre jusqu'à sa source le fil d'IO2 (« MIDI » selon le Service Guide § 2.3.3.2). Les bits 2-3 de `$FF8007` (blitter à 16 MHz) ne sont pas lus. Le TOS 2.07 Sparrow lit-il le moniteur sur GPIP7 ? Hatari le fait.
-- **Socle Falcon : états** · P2 ⭘ — les sections sont réservées dans `Machine::serializeState` (`falcon-dsp`, puis `falcon-bus`, `crossbar`, `falcon-ide`, `falcon-scsi`). Les lignes GPIP du MFP doivent être re-dérivées au chargement.
 - **Stockage Falcon** · P2 ◐ — l'IDE est fait ([guide](docs/FALCON_BRINGUP.md#disque-ide), `run_falcon_ide.py`). Restent :
-  - le montage IDE dans le GUI et libretro (`Machine::ide.mount`, calques par `ide.disks()` comme `ttScsi.disks()`) ;
-  - la section d'état `falcon-ide` (`FalconIde::serialize` et `serializeIdentity` sont prêts) ;
+  - le contenu IDE du cœur libretro : une extension dont les octets sont dans l'ordre du disque (le GUI et le headless montent déjà l'IDE ; libretro envoie les images de disque dur au 5380) ;
   - les images au format du 68030 (IDE « retournée » de Hatari) : détection de la table de partitions ou option `swap`, comme `--ide-swap` chez Hatari ;
   - ATAPI (CD-ROM, commandes A0h/A1h), hors périmètre de l'ATA-1 ;
   - les valeurs [F] : délais de BSY, bus flottant sans disque (Hatari lit 00h), mode MULTIPLE après SRST. Une capture DIOR-/INTRQ sur un Falcon les trancherait. Le SCSI a son propre item.
 - **Horloge et sauvegardes Falcon** · P2 ◐ — le DS1287 rend ses drapeaux, alarmes et DSE ; son IRQ n'est pas câblée (schéma rév. A feuille 2). Restent :
   - la première mise à jour 500 ms après DV = 010 ([B] DS12887 p. 8 ; ici une seconde) ;
   - le sort de l'heure écrite sous SET : la puce Dallas continue de compter en interne (p. 7), NeoST fige le calendrier ([F]) ;
-  - la section d'état `falcon-bus` (`FalconNvram::serialize` est prêt) et les autres périphériques Falcon.
 - **Fiches Falcon** · P3 ⏸ source — compléter la carte des registres du VIDEL et les sources sur le Crossbar (ATA-1, ATA-2, ATA-3 et fiche DS12887 épinglés). Les documents déjà archivés sont listés dans `tools/setup_silicon_refs.sh`.
-- **Interface vidéo commune** · P2 ⭘ — découpler les frontends de `Shifter&` lorsqu’un mode TT exige une information que l’interface actuelle ne fournit pas. [Hypothèses ST](docs/HYPOTHESES_ST.md)
+- **Interface vidéo commune** · P2 ⭘ — découpler les frontends de `Shifter&` lorsqu’un mode TT exige une information que l’interface actuelle ne fournit pas. Sur Falcon, l'explorateur de bitmaps du GUI ne suit pas l'écran du VIDEL (base, profondeur, palette) : lecture manuelle en gris. [Hypothèses ST](docs/HYPOTHESES_ST.md)
+- **États Falcon : restes** · P3 ◐ — les états se sauvegardent et se rejouent à l'octet ([guide](docs/FALCON_BRINGUP.md#sauvegardes-détat), `run_falcon_state.py`). Restent :
+  - le tampon ST du Shifter (460 Kio) voyage dans l'état du Falcon sans lui servir ; l'en retirer change le format commun ;
+  - l'image affichée après une reprise en pleine trame (débogueur) est celle du VIDEL en cours de dessin jusqu'à la fin de la trame ([F], l'émulation ne la lit pas) ;
+  - le retour arrière est refusé avec un disque IDE ou SCSI monté sur Falcon, comme l'ACSI ; le TT, lui, ne le refuse pas avec son SCSI, alors que l'état ne revient pas sur les secteurs écrits ;
+  - `stepInstruction` semble ne plus avancer le temps dans certaines attentes d'EmuTOS sans disque (vu par `--state-test-when scsi` après la trame 600 : 20 millions de pas en 2 s) ; à confirmer.
 - **Jeux Falcon de référence** · P2 ⏸ média — à jouer pour éprouver le profil, dans l'ordre où DSP,
   VIDEL et stockage avancent : Llamazap, Zero-5 (édition STE, annoncée compatible Falcon), Robinson's
   Requiem (édition CD-ROM Falcon), Gravon, Running, BadMooD (moteur Doom, DSP). Hors jeu : Cubase Audio

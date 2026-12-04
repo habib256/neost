@@ -33,6 +33,13 @@ le moniteur ECL en 1280 × 960 et le bus SCSI. Une image `.scsi` sélectionne
 le TT en mode automatique. Les états comprennent la MMU, les caches, le 68882
 et les secteurs modifiés dans le calque du disque. [Guide TT030](TT_BRINGUP.md)
 
+Le Falcon030 se choisit par l'option de machine. Ses options propres sont le moniteur
+couleur et le coprocesseur ; la NVRAM de son DS1287 sort en `RETRO_MEMORY_SAVE_RAM`, comme
+celle du TT. Une image de disque dur va à son 5380 ; son port IDE n'a pas encore d'extension
+de contenu. L'état comprend le DSP, le Crossbar et l'image du VIDEL, dont la taille suit le
+mode vidéo : la borne de `retro_serialize_size` réserve l'image la plus grande (1024 × 1024).
+[Guide Falcon030](FALCON_BRINGUP.md#interfaces)
+
 Le 2026-11-25, le module existe : `src/libretro/neost_libretro.cpp`, bâti par
 `-DNEOST_PIC=ON -DNEOST_BUILD_LIBRETRO=ON` (cible `neost_libretro`), n'exportant que les 25
 `retro_*`. Son guide d'utilisation est `packaging/libretro/README.md` ; ses shaders sont

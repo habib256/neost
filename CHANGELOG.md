@@ -1,5 +1,33 @@
 # Changelog — NeoST
 
+## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
+
+- **L'état du Falcon se sauvegarde.** Le refus « Falcon save states are not supported yet »
+  disparaît du cœur et du headless. Après l'en-tête commun viennent le moniteur, le
+  coprocesseur et l'identité des disques IDE et SCSI, refusés proprement s'ils diffèrent ;
+  puis les sections `falcon-dsp`, `falcon-bus` ($FF8007, DS1287, VIDEL avec sa trame
+  verrouillée et son image), `crossbar`, `falcon-ide`, `falcon-scsi`. Le Scheduler porte
+  toutes ses sources sur ce profil : une échéance DSP, XBAR, IDE ou SCSI_F en vol n'est plus
+  perdue. Les formats ST, STE, Mega STE et TT ne bougent pas (version d'état inchangée).
+- **Ce qui se re-dérive.** Les lignes GPIP3 (HREQ), GPIP5 (IDE, SCSI) et GPIP7 (SNDINT) sont
+  reprises au dernier niveau signalé par leur puce, sans front : un front de la session
+  d'avant la reprise aurait levé un canal que l'exécution continue n'a jamais vu. Le repère
+  d'horloge du DSP est borné, l'image du VIDEL aussi.
+- **Juges.** `tools/run_falcon_state.py` (palier complet, `--quick`) : sept scénarios (TOS 4.04
+  sans disque, DSP occupé, son DMA, IDE et SCSI sous EmuTOS 512 Kio, modes VIDEL entrelacé et
+  16 bits) ; les empreintes après une reprise sont celles de l'exécution continue, et des
+  reprises au pas d'instruction près tombent dans une commande IDE, un DMA SCSI, un DMA son
+  et le DSP en exécution (`--state-test-steps`, `--state-test-when` du headless).
+  `neost-fuzz-state` mute aussi un état Falcon, en visant ses sections. États autonomes :
+  calques IDE ; retour arrière refusé avec un disque IDE ou SCSI monté, comme l'ACSI.
+  Taille : 6,3 Mo avec 4 Mio, 16,8 Mo avec 14 Mio.
+- **Interfaces.** GUI : coprocesseur et modèle, moniteur VGA/RGB/TV/mono, IDE maître et
+  esclave, SCSI, pas d'ACSI ; clés `falcon_monitor=`, `fpu_model=`, `ide=`, `ide2=`, relues
+  par `--from-cfg` (qui monte aussi `scsi=` sur Falcon). Cœur libretro : machine Falcon030,
+  options de moniteur et de coprocesseur, NVRAM en SAVE_RAM, disque dur sur le 5380, borne
+  d'état qui réserve l'image du VIDEL la plus grande (cas `falcon_state` de
+  `run_libretro.py`).
+
 ## 2026-12-04 — Falcon030 : le VIDEL
 
 - **Une puce à part entière.** `core/Videl.cpp` prend toute la plage `$FF8200-$FF82FF` et la

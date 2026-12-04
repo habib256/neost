@@ -224,6 +224,14 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   - Image : 1, 2, 4, 8 plans, 16 bits RGB565 et overlay RGB555 + X ([B] Toolkit Video.1), palette ST ou Falcon selon le dernier registre écrit, banque de 16 couleurs [F], lignes doublées, entrelacé, bordures d'après HBE/HBB/HDB et VBE/VBB/VDB (aucune en mono), moniteurs VGA, RGB, TV et mono.
   - Cadence : cycles par ligne et lignes par trame tirés de HHT, VFT, VCO et de l'horloge (25,175 MHz ou quartz du bus) ; HBL, Timer B (DE) et VBL suivent les lignes du VIDEL ; chaque ligne est rendue à la fin de son DE.
   - Selftest par table sur les modes de TOS 4.04 (`tests/videl_logic.cpp`) ; banc `tools/run_falcon_video.py` (modes posés par Setscreen, image comparée à la vérité terrain) ; [écarts avec Hatari](HATARI_DIVERGENCES.md).
+- **Falcon030, sauvegardes d'état** (2026-12-04) :
+  - Sauvegarde, reprise, retour arrière et états autonomes libretro du Falcon ; formats ST, STE, Mega STE et TT inchangés.
+  - En-tête : moniteur, coprocesseur, identité des disques IDE et SCSI ; un écart est refusé avant toute restauration.
+  - Sections `falcon-dsp`, `falcon-bus` ($FF8007, DS1287, VIDEL avec sa trame verrouillée et son image), `crossbar`, `falcon-ide`, `falcon-scsi` ; toutes les sources du Scheduler (DSP, XBAR, IDE, SCSI_F).
+  - Lignes GPIP3/5/7 re-dérivées au chargement, sans front ; calques IDE dans les états autonomes ; retour arrière refusé avec un disque IDE ou SCSI monté.
+  - Juges : `tools/run_falcon_state.py` (empreintes après reprise identiques à l'exécution continue ; reprises au pas près dans une commande IDE, un DMA SCSI, un DMA son, le DSP en exécution), `--state-test-steps` et `--state-test-when` du headless, `neost-fuzz-state` (étage Falcon), selftest.
+  - [Détail](FALCON_BRINGUP.md#sauvegardes-détat)
+- **Falcon030, interfaces** (2026-12-04) : GUI (coprocesseur et modèle, moniteur, IDE maître et esclave, SCSI, clés `falcon_monitor=`, `fpu_model=`, `ide=`, `ide2=` relues par `--from-cfg`) ; cœur libretro (machine Falcon030, moniteur, coprocesseur, NVRAM en SAVE_RAM, disque dur sur le 5380). [Détail](FALCON_BRINGUP.md#interfaces)
 - **Falcon030, port IDE et horloge** (2026-12-04) :
   - IDE `$F00000-$F0003F` : maître et esclave ATA sur images brutes (`--ide`, `--ide2`), d'après le brouillon ATA-1 X3T10/791D rév. 4c [B]. IDENTIFY, READ/WRITE SECTORS et MULTIPLE, SET MULTIPLE, VERIFY, SEEK, RECALIBRATE, INITIALIZE, DIAGNOSTIC, READ/WRITE BUFFER, énergie, SET FEATURES ; SRST, nIEN ; esclave absent selon la méthode 1 d'ATA-2/3.
   - Câblage [B] du schéma rév. A : registre sur A4-A2, CS1 sur A5, registres 8 bits aux adresses impaires, données en cycles 16 bits sans croisement (le support est retourné par paires vu du 68030), INTRQ en ET avec le FDC sur GPIP5, RESET- tenu par IOA7 du PSG.
@@ -234,7 +242,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   - DMA par l'adresse et le compteur du DMA disquette, sur 14 bits ([C] EmuTOS), débit plafonné à 2 Mo/s ([B] SG § 2.3.1). IRQ de phase vers GPIP5 en ET avec le FDC et l'IDE, EOP inactif, reset par XRESET. Adresse de fin +16 quand DATA IN est coupée ([D] Hatari).
   - `$FF860E/F` relisible, bit 3 à 0 : TOS 4 et EmuTOS y bouclent avant un DMA SCSI ou une écriture disquette ([C]).
   - TOS 4.04 amorce le secteur racine de la cible 0 ; EmuTOS 512k monte C: et lance son dossier AUTO (`tools/run_falcon_scsi.py`).
-  - Section d'état `falcon-scsi` prête ; l'état Falcon reste refusé.
+  - Section d'état `falcon-scsi` (5380 et protocole), identité des médias dans l'en-tête.
   - GPIP1 et GPIP2 ne suivent plus DCD et CTS ([B] SG § 2.3.3.2 : ACK de l'imprimante, « MIDI »). Repos haut, [F].
   - [Détail](FALCON_BRINGUP.md#disque-scsi)
 - **Falcon030, socle matériel** (2026-12-04) :
