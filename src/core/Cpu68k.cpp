@@ -854,6 +854,26 @@ public:
     //   (addMfpWaitCycles…, dspHostCycles) ; la contention vidéo de la ST-RAM du Falcon n'est
     //   pas modélisée ([B] Service Guide § 2.1.8 : la vidéo insère des attentes en tenant
     //   DTACK ; leur nombre dépend du débit du VIDEL, [F]).
+    // Qui termine le cycle d'une puce 68000 sur TT et Falcon (2026-12-05) :
+    //   [B] Falcon030 Service Guide C303062-001 § 2.1.5.5 : le COMBO décode les sélections des
+    //   6850, du MFP, du PSG ; § 2.1.8.1-2.1.8.5 : ces « 68000 type devices » sont sur un bus
+    //   68000 (UDS, LDS et VMA par la PAL U62), BMODE par U68 (« typically require an extra
+    //   clock cycle »), DTACK et DSACK1 par la PAL U63, DSACK0 par la GAL U44 ; tableau des
+    //   broches du 68901 : DTACK est une sortie du MFP. [B] TT030 Field Service Manual rév. B
+    //   § 2.2.8.5 : le MCU sélectionne 6850, 68901 et PSG et « receives signals from the MFP,
+    //   DMA, and Memory Controller to synchronize data transfers ». Le cycle d'E/S du 68030
+    //   attend donc l'acquittement de la puce elle-même, comme sur le ST : l'attente propre
+    //   s'AJOUTE au cycle de 4 horloges, elle ne le remplace pas.
+    //   [B] MC68901 Data Sheet (jan. 1984) § 7.7, lignes 4, 5 et 21 : le DTACK du MFP suit le
+    //   front descendant de son horloge (CS 50 ns avant, DTACK au plus 220 ns après), horloge
+    //   de 250 ns au moins ; l'attente tient donc entre ~50 et ~520 ns selon la phase, en
+    //   temps, quel que soit le processeur. [D] Hatari src/mfp.c:2149 @ a03cd7c3
+    //   (M68000_WaitState(4), ST) : 500 ns, gardés tels quels (4 cycles de 8 MHz, ×cpuMul).
+    //   [F] La valeur pour TT et Falcon (500 ns fixes au lieu de la phase de l'horloge du
+    //   MFP), celle du PSG (décodé par le COMBO ou le MCU, équations absentes) et la
+    //   synchronisation de l'ACIA sur l'horloge E (VMA du Falcon : structure [B], phase [F]).
+    //   Tranché par : les équations de U62/U63/U68 ou du MCU, ou une boucle
+    //   `move.b $fffffa01.w,d0` chronométrée sur un vrai TT ou Falcon.
     enum class Bus030Region : uint8_t { StRam, TtRam, Rom, Io };
     Bus030Region bus030Region(moira::u32 a) const {
         const auto& bus = *g_cur->bus;
