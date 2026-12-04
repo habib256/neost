@@ -1696,6 +1696,13 @@ uint64_t Dsp56001::cycles() const { return core_->S.cycles; }
 uint8_t Dsp56001::hostRead8(unsigned reg) { return core_->dsp_core_read_host(int(reg & 7)); }
 
 void Dsp56001::hostWrite8(unsigned reg, uint8_t v) {
+    // [B] DSP56000/DSP56001 UM (1990) § 8.3 p. 8-27 : RESET tenu, les périphériques internes
+    // sont remis à zéro et leurs broches repassent en E/S générales ; § 10.1 p. 10-1 : le
+    // reset matériel met PBC à 0, port B en entrées. Le port hôte n'est donc pas en service :
+    // une écriture du 68030 ne l'atteint pas (sans quoi elle survivait ou non au reset selon
+    // qu'une écriture du port A du PSG le rejouait). [F] Lecture pendant le reset : bus non
+    // piloté sur le vrai Falcon ; NeoST rend les valeurs de reset du tableau 8-8.
+    if (core_->S.run == uint8_t(Run::Reset)) return;
     // Vu du 68030, RXH/M/L et TXH/M/L partagent les index 5-7 ; Hatari range les
     // registres d'émission à 9-11 de hostport[] (dsp_core.h:36-49).
     core_->dsp_core_write_host(int(reg & 7), v);

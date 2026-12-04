@@ -817,6 +817,14 @@ void testFalconWiring() {
     Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
     m.hardReset();
     check("Falcon : DSP tenu en reset (port A au repos)", uint64_t(m.dsp.runState()), uint64_t(Dsp56001::Run::Reset));
+    // [B] UM § 8.3 et § 10.1 : RESET tenu, le port B repasse en E/S générales (PBC à 0) ;
+    // le port hôte n'est pas en service, les écritures du 68030 ne l'atteignent pas.
+    m.bus.write8(0xFFA203, 0x40);                                      // IVR
+    m.bus.write8(0xFFA207, 0x55);                                      // TXL
+    m.bus.write8(0xFFA200, 0x02);                                      // ICR : TREQ
+    check("Falcon : IVR ignoré pendant le reset", m.dsp.hostPeek8(3), 0x0F);
+    check("Falcon : TXL ignoré pendant le reset (TXDE, TRDY)", m.dsp.hostPeek8(2) & 0x87, 0x06);
+    check("Falcon : ICR ignoré pendant le reset", m.dsp.hostPeek8(0), 0x00);
     m.bus.write8(0xFF8800, 14); m.bus.write8(0xFF8802, 0xEF);          // IOA4 = 0
     check("Falcon : IOA4 = 0 libère le DSP", uint64_t(m.dsp.runState()), uint64_t(Dsp56001::Run::Normal));
     m.bus.write8(0xFFA203, 0x40);

@@ -72,6 +72,12 @@
   du DSP au plus 2^20 cycles en avance (un compteur forgé le figeait), repère de seconde du
   DS1287 borné (débordement signé dans le changement d'heure). Trois états forgés refusés
   (`tests/dsp56001_logic.cpp`).
+- **Port hôte du DSP hors service pendant le reset.** [B] UM § 8.3 et § 10.1 : RESET tenu,
+  le port B repasse en E/S générales (PBC à 0). Une écriture du 68030 ($FFA200-$FFA207)
+  pendant le reset est ignorée ; elle survivait auparavant, ou non, selon qu'une écriture du
+  port A du PSG rejouait le reset, et un TXL écrit en reset posait un mot fantôme pour la ROM
+  de bootstrap. La lecture rend toujours les valeurs de reset (bus non piloté sur le
+  Falcon : [F]).
 
 ## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
 
