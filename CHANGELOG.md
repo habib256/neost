@@ -16,10 +16,12 @@
   taille lue dans `neost.cfg`. La barre d'état du TT dit « 2 MB + 32 MB TT ».
 - **Page web** : les fichiers d'un CD remplacé, refusé ou éjecté, et d'un disque dur
   remplacé, quittent le système de fichiers de la page (ils y restaient jusqu'à sa fermeture).
-  `check_web_jspi.mjs` complet vert, quatre contrôles de plus.
+  `check_web_jspi.mjs` complet vert, six contrôles de plus, dont quatre sur le
+  système de fichiers (en échec sur la page d'avant).
 - **Shaders GLSL de libretro sans `#version`.** Dans RetroArch 1.22.2 (pilote gl, macOS), le
   contexte GL 2.1 refusait `#version 130` et RetroArch retombait sur son shader de base.
-  `check_glsl.py` compile aussi en GLSL 1.10 et 1.50. Le Falcon y a démarré sur une liste
+  `check_glsl.py` compile aussi en GLSL 1.10 et 1.50. Contrepartie : sous GLES 3, RetroArch
+  ne pose plus `300 es` et les passes compilent en ES 1.00 (LIBRETRO.md). Le Falcon y a démarré sur une liste
   `.m3u` (`.ide` + `.cue`) ; la fenêtre gl s'est figée avant le bureau complet.
 - **Non fait** : APK Android (pas de JDK 17 sur ce Mac, téléchargement refusé) ; émulateur
   Android ; capture du bureau Falcon avec le shader GLSL corrigé.
