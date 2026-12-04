@@ -923,7 +923,9 @@ void Crossbar::serialize(StateArchive& ar) {
         // au plus par tour, et les créneaux sont servis à leur date. Un repère légitime est
         // donc au plus à deux périodes du maître (2·num) avant now_, jamais après. Un
         // repère forgé loin dans le passé ferait traiter des millions de créneaux au
-        // premier runTo.
+        // premier runTo. Le contrôle ne se calcule que sur une fraction validée : un num
+        // forgé de 2^62 ferait déborder 2·num (comportement indéfini, vu par UBSan).
+        if (!ar.ok()) break;
         ar.check(!d.words || (d.epoch <= now_ + 65536 && d.epoch >= now_ - 2 * d.num - 65536),
                  "Crossbar domain epoch");
     }
