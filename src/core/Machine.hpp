@@ -481,6 +481,10 @@ public:
     // Fenêtre audio de la dernière trame finalisée, pour neost::mixEmulatedFrame : nul
     // hors Falcon (le chemin YM + DMA STE reste celui des autres profils).
     const neost::FalconAudio* falconAudio() const { return bus.crossbar ? &falconAudio_ : nullptr; }
+    // Sortie du Falcon rendue vers l'hôte : casque (défaut), moniteur ou haut-parleur interne,
+    // que coupe XSPKON (IOA6 du PSG). Sans cela, la coupure du haut-parleur n'était jamais
+    // audible (relecture du 2026-12-04).
+    void setFalconOutput(Crossbar::Output o) { falconAudio_.output = uint8_t(o); }
     // Oscillateur du DSP. [B] Schéma Falcon030 rév. A (Atari Microsystems Dallas,
     // 28-06-1992, sha256 4b376495…) feuille 13, lu sur image : U37 « OSC » → net DSP_32M →
     // EXTAL (broche 74) de U38, distinct de l'horloge 32MHZ de la région (feuille 1 : Y3

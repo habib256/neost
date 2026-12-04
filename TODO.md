@@ -786,6 +786,7 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   - les interruptions hôte sous charge (tranche de 64 unités [F], à éprouver avec `Dsp_InStream` ou un programme à `Dsp_SetVectors`) ;
   - le SSI entre DSP et matrice sous TOS (`Dsp_*` avec `devconnect`), et un dump sonore contre l'oracle Hatari a03cd7c3 ;
   - l'ordre DSP/MFP à l'IACK de niveau 6 (équations du GAL U44, [F]).
+  - le choix de la sortie écoutée (casque, moniteur, haut-parleur coupé par XSPKON) dans le GUI, `neost.cfg` et le cœur libretro ; seul le headless l'offre (`--falcon-output`).
 - **SCSI du Falcon** · P2 ◐ — le 5380 répond par le DMA ST ([guide](docs/FALCON_BRINGUP.md#disque-scsi), `run_falcon_scsi.py`). Restent :
   - les valeurs [F] : débit de 2 Mo/s (plafond du Service Guide), rafales du SDMA, adresse de fin +16 reprise de Hatari, bits d'état de `$FF860E/F` (DISKCHNG, MDET1/2) ;
   - un pilote réel (HDDRIVER, AHDI) sur une image de travail, dès qu'un média privé est fourni.

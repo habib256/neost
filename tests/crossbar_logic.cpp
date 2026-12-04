@@ -8,7 +8,9 @@
 //  (Sound.7-10, Hardware.20-29) ; les dates découlent de la trame de 256·N périodes et
 //  des mots bout à bout (Hardware.28). Tout le reste est calculé à la main ici.
 // =============================================================================
+#include "core/AudioMix.hpp"
 #include "core/Crossbar.hpp"
+#include "core/YM2149.hpp"
 #include "core/StateArchive.hpp"
 #include "io/Dsp56001Core.hpp"
 
@@ -574,6 +576,30 @@ void testRender() {
     checkNear("haut-parleur coupé", st2[0], 0.0, 1e-9);
     b.x.render(st2.data(), ym, 4, 2816, 3072, Crossbar::Output::Headphone);
     check("casque : non coupé", st2[0] != 0.0f, 1);
+    // Chemin de production (neost::mixEmulatedFrame) : la sortie choisie par l'hôte est
+    // celle rendue ; haut-parleur coupé par XSPKON, casque intact (relecture du 2026-12-04).
+    {
+        Bench p;                                   // DAC tenu à (+0,5, +0,5)
+        for (int i = 0; i < 8; ++i) { p.ram[0x10000 + 4 * i] = 0x40; p.ram[0x10002 + 4 * i] = 0x40; }
+        p.w8(0x35, 1); p.w16(0x30, 0x0005); p.w8(0x21, 0x40);
+        p.w8(0x37, 0x02);
+        p.setFrame(0x10000, 0x10020);
+        p.w8(0x01, 0x03);
+        p.run(2048);
+        YM2149 psg;
+        neost::FrameMixBuffers mb;
+        neost::FalconAudio fa;
+        fa.crossbar = &p.x; fa.t0 = 1024; fa.t1 = 1024 + 256;
+        auto mix = [&](Crossbar::Output o) {
+            fa.output = uint8_t(o);
+            return neost::mixEmulatedFrame(psg, nullptr, false, 4, 48000, 256, mb, 1.0f, 1.0f, &fa)[0];
+        };
+        p.x.setSpeakerGate(false);
+        checkNear("production : haut-parleur ouvert", mix(Crossbar::Output::Speaker), 0.5, 1e-4);
+        p.x.setSpeakerGate(true);
+        checkNear("production : haut-parleur coupé par XSPKON", mix(Crossbar::Output::Speaker), 0.0, 1e-9);
+        checkNear("production : casque non coupé", mix(Crossbar::Output::Headphone), 0.5, 1e-4);
+    }
     // Codec muet (p = 6) : tout est silencieux, PSG compris.
     b.w8(0x35, 6);
     b.x.render(st2.data(), ym, 4, 3072, 3328);

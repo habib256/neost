@@ -35,6 +35,9 @@ namespace neost {
 struct FalconAudio {
     Crossbar* crossbar = nullptr;
     int64_t t0 = 0, t1 = 0;
+    // Sortie analogique écoutée (Crossbar::Output) : 0 casque (stéréo, défaut), 1 moniteur,
+    // 2 haut-parleur interne (mono, coupé par XSPKON). Hors état : choix de l'hôte.
+    uint8_t output = 0;
 };
 
 // Tampons de travail, réutilisés d'une trame à l'autre (zéro allocation en régime

@@ -99,6 +99,11 @@
   8 032 500 unités en VGA au lieu de 8 021 247 : horloge 0,14 % lente. Le DS1287 compte sur
   son propre quartz ; sa seconde vaut désormais les unités du bus par seconde. Les profils
   ST, STE, Mega STE et TT ne changent pas.
+- **Haut-parleur interne du Falcon audible.** XSPKON (IOA6 du PSG) coupait la sortie
+  « haut-parleur » du Crossbar, mais le mélange de l'hôte rendait toujours le casque : la
+  coupure n'était jamais entendue. La sortie écoutée se choisit désormais
+  (`Machine::setFalconOutput`, headless `--falcon-output headphone|monitor|speaker`, casque
+  par défaut) ; test sur le chemin de production (`neost::mixEmulatedFrame`).
 
 ## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
 

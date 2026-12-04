@@ -38,7 +38,8 @@ float* mixEmulatedFrame(YM2149& psg, DmaSound* dma, bool dmaOn,
         if (dma) dma->clearEvents();
         // Le fader DMA de l'interface n'a pas d'équivalent ici : le DAC mêle déjà toutes
         // les sources de la matrice.
-        falcon->crossbar->render(st, ym, frames, falcon->t0, falcon->t1);
+        falcon->crossbar->render(st, ym, frames, falcon->t0, falcon->t1,
+                                 Crossbar::Output(falcon->output <= 2 ? falcon->output : 0));
     } else if (dmaOn && dma) {
         // (2) DMA STE horodaté → L/R ; le fader DMA est appliqué DANS mixSegment, sur la
         //     seule voie DMA — le YM et le bit de mixage LMC (YM+DMA / DMA seul) restent
