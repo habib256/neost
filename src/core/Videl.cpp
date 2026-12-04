@@ -492,8 +492,9 @@ Videl::LineTiming Videl::lineTiming(int line) const {
 // HSS, HDB et LWD latchés au début de chaque ligne, l'effacement coupant aussi les pixels du
 // DE hors de [HBE, HHT + 2 + HBB). [B] Atari, « Sparrow video chip specification » rév. A5
 // (19-12-91) § 1 : le VIDEL reprend du COMBO du STE les « Horizontal DE/Blank counter » et
-// « Vertical DE/Blank counter », compteurs comparés aux registres ; ni elle ni le VTG Cook
-// Book rév. A2 (12-12-91) ne parlent d'un registre tampon ni d'une prise d'effet différée.
+// « Vertical DE/Blank counter » ; ni elle ni le VTG Cook Book rév. A2 (12-12-91) ne parlent
+// d'un registre tampon ni d'une prise d'effet différée. Ce silence ne prouve pas la
+// comparaison en direct : la date de prise d'effet reste [D] (FPGA), [F] sur le fer.
 // [D] Hatari @ a03cd7c3 prend tout à la VBL. Modèle NeoST, à la granularité de la ligne :
 //  - ligne affichée : VDB ≤ compteur < VDE pris au début de chaque ligne, en lignes NeoST
 //    (vdb / (2 × doublage) comme Videl::timing). Pilote le Timer B (Shifter::

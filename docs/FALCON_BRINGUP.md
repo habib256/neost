@@ -463,8 +463,8 @@ Balayage (écritures en cours de trame) :
   une ligne d’autre cadence y est posée au temps (une ligne de pixels deux fois plus
   courts tient dans la moitié gauche de la zone active, la bordure remplit le reste).
 - Registres verticaux et fenêtre de chaque ligne (2026-12-05, `Videl::verticalFlags`,
-  [D] Falcon_MiSTer ; [B] spécification A5 : compteurs DE/Blank comparés, sans registre
-  tampon) : au début de chaque ligne, VDB/VDE disent si elle est affichée (Timer B, rendu ;
+  [D] Falcon_MiSTer ; la spécification A5, [B], nomme des compteurs DE/Blank et ne parle
+  d’aucun registre tampon, ce qui ne date pas la prise d’effet) : au début de chaque ligne, VDB/VDE disent si elle est affichée (Timer B, rendu ;
   une ligne qui ne l’est plus prend la bordure et le compteur vidéo s’arrête), VBB/VBE si
   elle est effacée (noire), VFT si la trame finit (`Machine::onHbl`). HBE et HBB (fenêtre
   visible, noire au-dehors dans la durée de la ligne, DE compris) et LWD (durée du DE)

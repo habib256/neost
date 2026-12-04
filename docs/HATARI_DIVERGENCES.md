@@ -2525,8 +2525,8 @@ carte, [B]) ; les valeurs des modes, des tables de TOS 4.04 reprises par EmuTOS 
   § 4.1.1) et latche le mode de chaque ligne au début de son DE ([D] Falcon_MiSTer, [F]
   instant exact). HHT, HDB, horloge et largeur de pixel sont pris au début de chaque
   ligne (2026-12-04, [D] Falcon_MiSTer) ; HBE, HBB et LWD latchés à chaque ligne, VFT, VDB,
-  VDE, VBB et VBE comparés au début de chaque ligne (2026-12-05, [D] Falcon_MiSTer, [B]
-  compteurs comparés de la spécification A5) : Hatari les prend tous à la VBL. Les bordures se peignent à la fin de la trame, chaque pixel avec la couleur
+  VDE, VBB et VBE comparés au début de chaque ligne (2026-12-05, [D] Falcon_MiSTer ; la
+  spécification A5, [B], nomme les compteurs sans dater la prise d'effet) : Hatari les prend tous à la VBL. Les bordures se peignent à la fin de la trame, chaque pixel avec la couleur
   de bordure de son instant (écritures datées au faisceau) : une écriture de la couleur 0 dans
   la bordure haute s'y voit là où elle tombe.
 - **[VD12] Terme du bit 8 de VCO dans la bordure gauche** · [B]/[C]/[E] — `Videl::layout`.

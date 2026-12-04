@@ -12,7 +12,8 @@
   aucun écart de registre, l'ALU du DSP n'y était pour rien.
 - **VIDEL : registres verticaux comparés au compteur à chaque ligne** (VDB/VDE : ligne
   affichée, Timer B et compteur ; VBB/VBE : ligne effacée ; VFT : fin de trame) et HBE, HBB
-  et LWD latchés à chaque ligne ([D] Falcon_MiSTer `03d7ec28`, [B] spécification VIDEL A5).
+  et LWD latchés à chaque ligne ([D] Falcon_MiSTer `03d7ec28` ; la spécification VIDEL A5 nomme les compteurs DE/Blank
+  sans dater la prise d'effet).
   `paintBorders` ne repeint plus une trame sans bordure dont les lignes sont celles de la
   trame. Selftest `testVerticalLive`, cas « vscan » de `run_falcon_video.py`.
 - **DSP56001** : un créneau du SSI désactivé par TSR arrive à la matrice à zéro ([B] UM
