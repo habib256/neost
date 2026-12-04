@@ -462,7 +462,15 @@ faux. Verdicts titre par titre : `docs/CASE_STUDIES.md` § *Démos Falcon et TT*
 | 256MBROT (256 o) | tSCc, 2001 | TT ou Falcon (ST basse) | <https://ftp.untergrund.net/users/ltk_tscc/fujiology/TT/TSCC/MANDEL.ZIP> | `fa3146f976dea1b83c3ffdd5e1a3da190dcfed2f1761d72e3d2675644a248673` |
 | TT-Noise (128 o) | KÜA, 2010 | TT | <https://www.fujiology.org/TT/KUA/TTNOISE.ZIP> | `d8592fc1eef76ac7374ce05b3df4769c10fed11fba7c4abf53d147a16466d01c` |
 | Monscape | Escape, 2022 | TT 4 Mio, moniteur ECL | <http://files.dhs.nu/party/sommarhack2022/demo/monscape.zip> | `d8511d8d84a7d72393e024b383151e8ef2c19a856935594bb65a2f954d44ea5b` |
-| Elegant Machinery | Evolution, 2019 | TT | <http://files.dhs.nu/files_demo/elegant.zip> | `3287f3a211b0bba7efc3dbe5d3134b9e70076a5a8a4dc2a726df0b083a52cfda` |
+| Elegant Machinery | Evolution, 2019 | TT, plus de 16 Mio de TT-RAM (32 Mio essayés) | <http://files.dhs.nu/files_demo/elegant.zip> | `3287f3a211b0bba7efc3dbe5d3134b9e70076a5a8a4dc2a726df0b083a52cfda` |
+| Entracte | EXA, 1996 | Falcon RGB ; compte les cycles du 68030 au départ | <http://falcdemos.atari.org/archive/exa/1996.entracte.96k/entracte.zip> | `21a79d1adb68601f18eb5ce90392783ebd9d8234ade93ea68b027865acfda87d` |
+| Cycedelic Knockout | Mugwumps, 1994 | Falcon, bureau en mode Falcon | <http://falcdemos.atari.org/archive/mugwumps/cycedelic_knockout/knockout.zip> | `57bb67a77f54372dca9ff8b86a86a8edc5cf5f2e566e7d127ff8324c7aa10146` |
+| Silly Venture 2k19 invitro | Mystic Bytes, 2019 | Falcon, 14 Mio | <http://files.dhs.nu/files_demo/sv2019inv.zip> | `17f4259ecfdefc2479f4ee968d34389945117e0e8cf7dcb2e26e8d2ddae1b892` |
+| Bound 4 | Crac, 1994 | Falcon | <http://falcdemos.atari.org/archive/crac/1994.bound4/bound4.zip> | `4818be8c8478f7fdbb6bdb44541bec3f403fce1bf50c2272a2af35130451527b` |
+| Stocasto | NoCrew | Falcon | <http://files.dhs.nu/files_demo/stocasto.zip> | `6e4bc549d77ac4f03408ee7f2246f1c1c32763db7c8fab9e464225507bd1f21d` |
+| Atari UK demos (PLASMA50) | Black Scorpion Software, 1993 | Falcon RGB/TV | <https://ftp.untergrund.net/users/ltk_tscc/fujiology/FALCON/BSS/UKDEMOS.ZIP> | `e533a6900c80d78b547ee319c4b70f36ab2a5ce78517a0a0272b02d722b60fc5` |
+| Time Out | Mystic Bytes, 1998 | Falcon | <http://falcdemos.atari.org/archive/mystic_bytes/1998.time_out/time_out.zip> | `a6fc5aa28ad17fefee5a07a7266b727e1a2b58718363b5b3cead49455c1c05ee` |
+| Terrorise Your Soul | tSCc | Falcon (MMU selon Hatari) | <https://ftp.untergrund.net/users/ltk_tscc/fujiology/FALCON/TSCC/TERRORF.ZIP> | `0bc2e09265df9828196829ca204f178a3264c6fa546daf4a62ee09cdfcbe0c13` |
 
 ## Falcon — DSP56001 et Crossbar
 

@@ -28,7 +28,9 @@ de base de 2 Mio (§ II.4).
 Le headless accepte les tailles de ST-RAM `2m`, `4m` et `10m`. La carte
 de 8 Mio complète les 2 Mio de la carte mère (§ 2.2.4 du manuel de maintenance).
 La clé de configuration `tt_ram` et l’option `--tt-ram` acceptent
-`0`, `4m` ou `16m`. Pour diagnostiquer un arrêt, borner la trace à une
+`0`, `4m` ou `16m` (cartes d’Atari), et `32m`, `64m`, `128m` ou `256m` : cartes de tiers,
+jusqu’aux 256 Mio de la carte Storm (notice « Storm & Thunder info », deux barrettes EDO de
+128 Mio). Elegant Machinery (Evolution) en exige plus de 16. Le GUI n’en propose que 4 et 16. Pour diagnostiquer un arrêt, borner la trace à une
 trame.
 
 ```sh
