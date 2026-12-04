@@ -1937,6 +1937,34 @@ static void testConfigParser() {
         checkStr("cfg : sortie TT par défaut", defaults.ttOutput, "line");
     }
     {
+        // TT-RAM (page Memory) : tout multiple de 4 Mio jusqu'à 1 024, comme --tt-ram ;
+        // aller-retour par writeConfigKeys ; une valeur invalide retombe sur 0.
+        for (int mib : { 0, 4, 16, 48, 256, 1024 }) {
+            Config cfg;
+            cfg.ttRamMiB = mib;
+            std::ostringstream out;
+            writeConfigKeys(out, cfg, true);
+            std::istringstream saved(out.str());
+            Config restored;
+            restored.ttRamMiB = 99;
+            std::string line;
+            while (std::getline(saved, line)) parseConfigLine(restored, line);
+            char what[64];
+            std::snprintf(what, sizeof what, "cfg : tt_ram=%dm relu", mib);
+            checkInt(what, restored.ttRamMiB, mib);
+        }
+        for (const char* bad : { "tt_ram=6m", "tt_ram=1028m", "tt_ram=-4m", "tt_ram=16", "tt_ram=m", "tt_ram=+8m" }) {
+            Config odd;
+            odd.ttRamMiB = 99;
+            parseConfigLine(odd, bad);
+            char what[64];
+            std::snprintf(what, sizeof what, "cfg : %s refusé → 0", bad);
+            checkInt(what, odd.ttRamMiB, 0);
+        }
+        checkInt("parseTtRamMiB 1024M", parseTtRamMiB("1024M"), 1024);
+        checkInt("parseTtRamMiB 99999999992m", parseTtRamMiB("99999999992m"), -1);
+    }
+    {
         // Ordre des octets des images IDE (page Hard disks) : ide_order= et ide2_order=.
         Config cfg;
         cfg.ideOrder = "cpu";

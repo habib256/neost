@@ -159,6 +159,20 @@ inline std::size_t parseRamBytes(const std::string& s) {
         neost::log::err("[config] unknown mem \"%s\" → 512k (valid: 256k, 512k, 1m, 2m, 2176k, 2560k, 4m, 10m, 14m)\n", s.c_str());
     return 512u * 1024;                          // défaut : 512 Ko
 }
+// --- TT-RAM du TT030 (Mio) --------------------------------------------------
+// « 0 », ou « Nm » avec N multiple de 4 de 4 à 1 024 : cartes d'Atari de 4 ou 16 Mio,
+// au-delà cartes de tiers (bornes et sources dans Machine::setTtRamSize). Une seule
+// grammaire pour neost.cfg, --tt-ram et le cœur libretro. Rend -1 si la valeur est invalide.
+inline int parseTtRamMiB(const std::string& s) {
+    if (s == "0") return 0;
+    if (s.size() < 2 || (s.back() != 'm' && s.back() != 'M')) return -1;
+    int mib = 0;
+    for (std::size_t i = 0; i + 1 < s.size(); ++i) {
+        if (s[i] < '0' || s[i] > '9' || mib > 1024) return -1;
+        mib = mib * 10 + (s[i] - '0');
+    }
+    return (mib > 0 && mib <= 1024 && mib % 4 == 0) ? mib : -1;
+}
 inline const char* ramLabel(std::size_t bytes) {
     switch (bytes / 1024) {
         case 256:  return "256k";
