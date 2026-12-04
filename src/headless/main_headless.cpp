@@ -91,6 +91,9 @@ void usage() {
         "  --trace FILE      write the instruction trace ('-' = stdout)\n"
         "  --trace-from N    only enable the trace from frame N onwards\n"
         "  --regs            append the register state to every instruction\n"
+        "  --regs030         --regs, plus the 68030 control registers at the END of the\n"
+        "                    line (USP ISP MSP VBR CACR SFC DFC TC MMUSR; TT and Falcon only):\n"
+        "                    the MAME-comparable prefix is unchanged\n"
         "  --irq             also trace the interrupts taken\n"
         "  --until-pc HEX    stop as soon as PC reaches this address (hex; instruction-exact,\n"
         "                    BEFORE executing it - a temporary --break without the dump)\n"
@@ -1730,6 +1733,7 @@ int main(int argc, char** argv) {
     std::string modemListen;                     // --modem-listen [ADDR:]PORT : appels entrants
     bool        outFail    = false;   // une SORTIE fichier a échoué → exit ≠ 0 (jamais silencieux)
     bool        regs       = false;
+    bool        regs030    = false;
     bool        irq        = false;
     bool        haveUntil  = false;
     uint32_t    untilPc    = 0;
@@ -1926,6 +1930,7 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--trace"))      tracePath = next(a);
         else if (!std::strcmp(a, "--trace-from")) traceFrom = argFrame(a, next(a));
         else if (!std::strcmp(a, "--regs"))       regs      = true;
+        else if (!std::strcmp(a, "--regs030"))    regs      = regs030 = true;
         else if (!std::strcmp(a, "--irq"))        irq       = true;
         else if (!std::strcmp(a, "--screenshot")) shotPath  = next(a);
         else if (!std::strcmp(a, "--heatmap"))    heatmapPath = next(a);
@@ -3524,6 +3529,7 @@ int main(int argc, char** argv) {
             return 1;
         }
         tracer.setLogRegs(regs);
+        tracer.setLogRegs030(regs030);
         tracer.setLogInterrupts(irq);
         if (traceFrom <= 0)
             machine.cpu.setTracer(&tracer);    // active le hook d'instruction

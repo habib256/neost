@@ -1211,10 +1211,25 @@ public:
     static constexpr moira::u32 kNoDasmPatch = 1u;   // impaire : jamais une adresse d'opcode
     mutable moira::u32 dasmPatchAddr_ = kNoDasmPatch;
     mutable moira::u16 dasmPatchWord_ = 0;
+    // Désassembleur du débogueur et de --trace (Cpu68k::disassemble) : `dasmLogical_` fait lire
+    // les mots d'instruction par leur adresse LOGIQUE. Sur 68030, la PMMU les traduit sans
+    // effet de bord (MMU030::peek : ATC et descripteurs intacts, parcours relu par cette même
+    // fonction, d'où le garde `dasmWalking_`), dans l'espace programme du mode courant (FC 6
+    // ou 2) ; une page absente ou protégée se lit 0. Ailleurs (heatInstrLength, images des
+    // étages dans une trame de faute), l'adresse reçue est déjà physique : pas de traduction.
+    mutable bool dasmLogical_ = false;
+    mutable bool dasmWalking_ = false;
     moira::u16 read16Dasm(moira::u32 a) const override {
         if (dasmPatchAddr_ != kNoDasmPatch &&
             g_cur->bus->normalizeAddress(a) == g_cur->bus->normalizeAddress(dasmPatchAddr_))
             return dasmPatchWord_;
+        if (dasmLogical_ && !dasmWalking_ && getModel() == moira::CPUModel::M68030) {
+            dasmWalking_ = true;
+            const auto p = mmu.mmu030.peek(a, reg.sr.s ? moira::FC::SUPERVISOR_PROG : moira::FC::USER_PROG, false);
+            dasmWalking_ = false;
+            if (!p) return 0;
+            a = *p;
+        }
         return g_cur->bus->peek16(a);
     }
 
@@ -2366,7 +2381,10 @@ bool Cpu68k::triggerBusError(uint32_t addr, bool write) {
 int Cpu68k::disassemble(char* str, uint32_t addr, size_t capacity) const {
     activate();   // read16Dasm passe par g_cur
     int length;
+    // `addr` est logique (PC, adresse du débogueur) : read16Dasm la traduit (68030 sous PMMU).
+    state_->moira->dasmLogical_ = true;
     const auto text = state_->moira->disassemble("%i", addr, &length);
+    state_->moira->dasmLogical_ = false;
     std::snprintf(str, capacity, "%s", text.c_str());
     return length;
 }

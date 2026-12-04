@@ -11,6 +11,7 @@
 //     carte TT (protection et absence de carte VME).
 #include "core/Machine.hpp"
 #include <cstdio>
+#include <cstring>
 #include <memory>
 #include <initializer_list>
 #include <vector>
@@ -326,6 +327,15 @@ int testTtMmu030() {
               m->bus.read32(0x92C));
         check(m->bus.read32(0x910) == 0xC0DE0001u, "user code runs once the page is mapped",
               m->bus.read32(0x910));
+        // Désassembleur (débogueur, --trace) : le PC est logique, $1000100A -> $100A (BRA *).
+        // Lu sans traduction, $1000100A n'est pas de la RAM.
+        char dis[256];
+        m->cpu.disassemble(dis, 0x1000100Au);
+        check(std::strncmp(dis, "bra", 3) == 0, "disassembler reads the logical address through the PMMU",
+              uint32_t(uint8_t(dis[0])) << 16 | uint8_t(dis[1]) << 8 | uint8_t(dis[2]));
+        uint32_t phys = 0;
+        check(m->cpu.translate(0x1000100Au, 2, false, phys) && phys == 0x100Au,
+              "translate() agrees", phys);
     }
     failures += testTtMmu030Targets();
     return failures;
