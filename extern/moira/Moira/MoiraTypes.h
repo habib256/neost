@@ -817,6 +817,12 @@ struct BusError : public std::exception {
     /// Indicates which half of a word-split long access has failed (true = upper word at ea, false = lower word at ea + 2)
     bool upperWord = false;
 
+    /// NeoST (68030): the fault hit the prefetch of a new instruction stream at 'target'. The
+    /// 68030 processes such a fault when the word is used, i.e. after the instruction that has
+    /// changed the flow has completed (MC68030UM 8.2).
+    bool atTarget = false;
+    u32 target = 0;
+
     /// Creates a bus error with a complete stack frame (supplied by the host unless 'custom' is false)
     BusError(const StackFrame frame, bool custom = true) { stackFrame = frame; this->custom = custom; }
 

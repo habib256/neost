@@ -787,3 +787,33 @@ ainsi le contenu vu par le processeur, même quand il diffère de la RAM.
 `Cache::serialize`/`ICache::serialize` de l'amont depuis `57a7035f` (archive à
 `operator<<`), dans un autre ordre (tableau par tableau, l'amont entrée par entrée) ; il reste tant que `StateArchive` ne parle pas ce protocole
 (`TODO.md` § 9, *Sérialisation amont du cœur*).
+
+## MC68030 : défaut de prefetch, adresse de l'étage B et cible d'un changement de flot (2026-12-04)
+
+Avant : la trame $B d'un défaut sur le flot d'instructions (SSW FB + RB) portait 0 à
+SP + $24. Et un défaut au rechargement de la cible d'un RTE, RTS, JMP… remettait les
+registres d'avant l'instruction : la trame portait le SR et le PC de l'instruction de saut.
+
+[B] MC68030UM 3e éd. (sha256 `ec2a2e6c…`), § 8.2 p. 8-27 : « A bus error occurring during an
+instruction stream access is not processed until the processor attempts to use the
+information » ; « For the long format, the long word at SP + $24 contains the address of
+the stage B word ». [D] Hatari `cpu/cpummu030.c:1879 @ 36a8acf0` : `mm030_stageb_address`
+reçoit l'adresse de la faute, écrite par `newcpu_common.c:1578-1580`.
+
+Patch : `writeStackFrame1011` reçoit `stageBAddr` ; `execBusError` (68030) y met l'adresse
+logique du prefetch fautif quand FB ou FC est posé, 0 sinon. `fullPrefetchAt` (68030 seul)
+marque `BusError::atTarget` et la cible ; `processException` ne restaure alors pas les
+registres : PC et PC0 = cible, SR celui que l'instruction a chargé, trame $B ordinaire,
+et le RTE du gestionnaire reprend à la cible. Aucun état, `serialize030` inchangé.
+
+Effet observé : NetBSD 11.1/atari (noyau ATARITT, `loadbsd.ttp`) paniquait « MMU fault » au
+premier `init` : `vm_fault(kernel_map, 0)`, PC $25AE (RTE de `rei`). Son gestionnaire
+(`atari/locore.s`, `Lbe4`) prend l'adresse de l'étage B comme adresse de la faute et le SR
+empilé pour choisir l'espace. Après le patch, `init` et l'installeur démarrent.
+[F] Avec la MMU active, un défaut de bus de l'hôte sur un prefetch porte l'adresse physique ;
+seule la MMU fournit ici l'adresse logique. [F] Le second mot à la cible (cible + 2) faute
+aussi avec PC = cible, sans attendre son usage.
+
+Garde : `neost-selftest`, « 68030 sous PMMU » (`tests/tt_mmu030_logic.cpp`), cas 3 : RTE vers
+une page utilisateur absente, trame relevée par le gestionnaire (SR utilisateur, PC = cible,
+FB + RB, étage B = cible), page validée, code utilisateur exécuté.
