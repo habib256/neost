@@ -12,6 +12,7 @@
 
 #include "android/AndroidRoms.hpp"
 #include "imgui.h"
+#include "imgui_internal.h"   // ClearActiveID : un glissé ne choisit pas la rangée pressée
 #include "io/DongleTable.hpp"
 #include "io/MediaScan.hpp"
 #include "io/PortDevices.hpp"
@@ -58,6 +59,23 @@ bool actionRow(const char* label, const ImVec4& col, const ImVec2& size) {
     const bool hit = ImGui::Button(label, size);
     ImGui::PopStyleColor();
     return hit;
+}
+
+// Défilement AU DOIGT d'une liste (fenêtre enfant courante). ImGui ne fait défiler
+// qu'à la molette ou par la barre : sur l'émulateur Android (2026-12-04), un glissé
+// dans la page ROM ne bougeait rien, et les réglages du TT et du Falcon, sous les huit
+// ROM, n'étaient atteignables qu'en visant la barre de 8 px. Seuil d'une demi-ligne :
+// un tap qui tremble reste un tap. Une fois le glissé commencé, la rangée pressée est
+// relâchée (ClearActiveID) : le contenu suivant le doigt, elle resterait sous lui, et
+// son relâchement la choisirait.
+void dragScroll() {
+    if (!ImGui::IsWindowHovered(ImGuiHoveredFlags_AllowWhenBlockedByActiveItem)) return;
+    if (!ImGui::IsMouseDragging(ImGuiMouseButton_Left, ImGui::GetTextLineHeight() * 0.5f)) return;
+    // Un glissé parti de la barre de défilement reste à la barre.
+    const ImGuiWindow* w = ImGui::GetCurrentWindow();
+    if (ImGui::GetIO().MouseClickedPos[0].x >= w->Pos.x + w->Size.x - w->ScrollbarSizes.x) return;
+    if (ImGui::IsAnyItemActive()) ImGui::ClearActiveID();
+    ImGui::SetScrollY(ImGui::GetScrollY() - ImGui::GetIO().MouseDelta.y);
 }
 
 }  // namespace
@@ -162,17 +180,72 @@ void AndroidMenu::draw(float uiScale) {
     // Grammaire de la ludothèque : rangées énormes et tapables, la ROM chargée en
     // vert. Choisir redémarre À FROID (une autre ROM, c'est un autre OS : rien de
     // la session ne lui survit) — le libellé le dit avant qu'on tape.
+    // Réglages du TT et du Falcon : six emplacements, chacun sa liste de valeurs.
+    struct HwSlot {
+        const char* name;
+        MachineType machine;
+        const char* const* labels;
+        int count;
+        uint8_t AndroidHw::*field;
+        bool cold;            // changer la valeur redémarre la machine (si c'est ce profil)
+    };
+    static const HwSlot kHwSlots[] = {
+        {"TT030 RAM",           MachineType::Tt,     kTtMemLabels,         3, &AndroidHw::ttMem,         true},
+        {"TT030 MONITOR",       MachineType::Tt,     kTtMonitorLabels,     2, &AndroidHw::ttMonitor,     true},
+        {"TT030 SOUND",         MachineType::Tt,     kTtOutputLabels,      2, &AndroidHw::ttOutput,      false},
+        {"FALCON030 RAM",       MachineType::Falcon, kFalconMemLabels,     3, &AndroidHw::falconMem,     true},
+        {"FALCON030 MONITOR",   MachineType::Falcon, kFalconMonitorLabels, 4, &AndroidHw::falconMonitor, true},
+        {"FALCON030 SOUND",     MachineType::Falcon, kFalconOutputLabels,  3, &AndroidHw::falconOutput,  false},
+    };
+    constexpr int kHwSlotCount = int(sizeof kHwSlots / sizeof kHwSlots[0]);
+    if (!romPage) hwSlot = -1;
+
     if (romPage) {
+        const MachineType curMachine = kAndroidRoms[romCur].machine;
         ImGui::TextColored(kYellow, "SYSTEM ROM");
         ImGui::SameLine();
-        ImGui::TextDisabled("  tap to switch  ·  cold restart");
+        if (hwSlot < 0)
+            ImGui::TextDisabled("  tap to switch  ·  cold restart");
+        else
+            ImGui::TextDisabled("  %s  ·  %s", kHwSlots[hwSlot].name,
+                                kHwSlots[hwSlot].cold && kHwSlots[hwSlot].machine == curMachine
+                                    ? "cold restart" : "kept for next start");
         {
             const float bw = line * 6.0f;
             ImGui::SameLine(ImGui::GetContentRegionAvail().x - bw + ImGui::GetCursorPosX());
-            if (ImGui::Button("BACK", ImVec2(bw, rowH * 0.8f))) romPage = false;
+            if (ImGui::Button("BACK", ImVec2(bw, rowH * 0.8f))) {
+                if (hwSlot >= 0) hwSlot = -1; else romPage = false;
+            }
         }
         ImGui::Separator();
         ImGui::BeginChild("##roms", ImVec2(0, 0), true);
+        dragScroll();
+        if (hwSlot >= 0) {
+            // Liste des valeurs d'un réglage, grammaire de la page DONGLES.
+            const HwSlot& s = kHwSlots[hwSlot];
+            const int cur = int(hw.*(s.field));
+            for (int v = 0; v < s.count; ++v) {
+                const bool on = v == cur;
+                if (on) ImGui::PushStyleColor(ImGuiCol_Text, kGreen);
+                ImGui::PushID(v);
+                char lab[96];
+                std::snprintf(lab, sizeof lab, "%s%s", on ? "> " : "  ", s.labels[v]);
+                if (ImGui::Selectable(lab, on, 0, ImVec2(0, rowH))) {
+                    if (!on) {
+                        hw.*(s.field) = uint8_t(v);
+                        reqHw = true;
+                        // Redémarrage de la machine courante : on referme le menu pour le voir.
+                        if (s.cold && s.machine == curMachine) { open = false; romPage = false; }
+                    }
+                    hwSlot = -1;
+                }
+                ImGui::PopID();
+                if (on) ImGui::PopStyleColor();
+            }
+            ImGui::EndChild();
+            ImGui::End();
+            return;
+        }
         for (int i = 0; i < kAndroidRomCount; ++i) {
             const bool cur = (i == romCur);
             if (cur) ImGui::PushStyleColor(ImGuiCol_Text, kGreen);
@@ -188,8 +261,27 @@ void AndroidMenu::draw(float uiScale) {
             if (cur) ImGui::PopStyleColor();
         }
         ImGui::Spacing();
-        ImGui::TextDisabled("192K = Atari ST, 256K = STE. US = 60 Hz, FR = 50 Hz and French keyboard.");
+        ImGui::TextDisabled("192K = Atari ST, 256K = STE, 512K = TT030 or Falcon030 (experimental).");
+        ImGui::TextDisabled("US = US keyboard, FR = French keyboard. On ST and STE, US = 60 Hz and FR = 50 Hz.");
         ImGui::TextDisabled("The choice is kept for the next launch.");
+        // Réglages des profils 68030 : une rangée « nom ... valeur », tapable.
+        ImGui::Spacing();
+        ImGui::Separator();
+        ImGui::TextColored(kYellow, "TT030 AND FALCON030 SETTINGS");
+        for (int k = 0; k < kHwSlotCount; ++k) {
+            const HwSlot& s = kHwSlots[k];
+            ImGui::PushID(100 + k);
+            const ImVec2 p0 = ImGui::GetCursorPos();
+            if (ImGui::Selectable("##hw", false, 0, ImVec2(0, rowH))) hwSlot = k;
+            ImGui::SetCursorPos(ImVec2(p0.x, p0.y + (rowH - line) * 0.5f));
+            ImGui::TextUnformatted(s.name);
+            ImGui::SameLine(p0.x + line * 14.0f);
+            ImGui::TextColored(s.machine == kAndroidRoms[romCur].machine ? kGreen : kDim, "%s",
+                               s.labels[int(hw.*(s.field)) % s.count]);
+            ImGui::SetCursorPos(ImVec2(p0.x, p0.y + rowH + ImGui::GetStyle().ItemSpacing.y));
+            ImGui::PopID();
+        }
+        ImGui::TextDisabled("RAM and monitor restart the machine they belong to. Sound changes at once.");
         ImGui::EndChild();
         ImGui::End();
         return;
@@ -224,6 +316,7 @@ void AndroidMenu::draw(float uiScale) {
         }
         ImGui::Separator();
         ImGui::BeginChild("##dongles", ImVec2(0, 0), true);
+        dragScroll();
         // Une rangée tapable « libellé ... valeur », la valeur en vert si branchée.
         auto slotRow = [&](int id, const char* name, const char* value, bool plugged) {
             ImGui::PushID(id);
@@ -328,6 +421,7 @@ void AndroidMenu::draw(float uiScale) {
 
     ImGui::TextColored(kGreen, "GAMES");
     ImGui::BeginChild("##list", ImVec2(0, ImGui::GetContentRegionAvail().y - footer), true);
+    dragScroll();
     if (disks.empty()) ImGui::TextDisabled("(no floppy image found)");
     const std::string mrefL = lowerOf(fs::path(mounted).filename().string());
     for (int i = 0; i < int(disks.size()); ++i) {

@@ -13,7 +13,11 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 DEST="packaging/android/app/src/main/assets"
 mkdir -p "$DEST"
-for f in roms/etos192us.img roms/etos192fr.img roms/etos256us.img roms/etos256fr.img; do
+# Six EmuTOS : 192 Ko (ST), 256 Ko (STE), 512 Ko (TT030 et Falcon030, depuis le
+# 2026-12-04). MÊME liste que src/android/AndroidRoms.hpp (kAndroidRoms) : un fichier
+# de la table absent des assets se signale au lancement (« asset absent »).
+for f in roms/etos192us.img roms/etos192fr.img roms/etos256us.img roms/etos256fr.img \
+         roms/etos512us.img roms/etos512fr.img; do
     cp "$f" "$DEST/$(basename "$f")"
 done
 cp disks/diskA.st "$DEST/diskA.st"
