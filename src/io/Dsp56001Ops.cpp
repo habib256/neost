@@ -1947,14 +1947,9 @@ void Dsp56001::Core::dsp_reset()
 	   l'adresse de TSR : l'écriture vide TDE au lieu de poser SR = $40. */
 	S.periph[DSP_SPACE_X][DSP_SSI_SR] = 1<<DSP_SSI_SR_TDE;
 
-	/* SCI_SCR x:$FFF0 : clear the full register (not used in the Falcon) */
-	write_memory(DSP_SPACE_X, 0xffc0 + DSP_SCI_SCR, 0);
-
-	/* SCI_SSR x:$FFF1 : clear the register to $3 (not used in the Falcon) */
-	write_memory(DSP_SPACE_X, 0xffc0 + DSP_SCI_SSR, 3);
-
-	/* SCI_SCCR x:$FFF2 : clear the full register (not used in the Falcon) */
-	write_memory(DSP_SPACE_X, 0xffc0 + DSP_SCI_SCCR, 0);
+	/* SCI : SCR et SCCR à 0, SSR à $03 ([B] UM tableau 11-1 p. 11-27, colonne SW).
+	   NeoST : SSR est en lecture seule, l'écriture de Hatari ne le poserait plus. */
+	sciReset(true);
 
 	S.instr_cycle += 2;
 }
@@ -2001,6 +1996,8 @@ void Dsp56001::Core::dsp_stop()
 	/* SSI : [B] UM tableau 8-9 p. 8-33, colonne ST : SR = TDE seul. */
 	S.periph[DSP_SPACE_X][DSP_SSI_SR] = 1<<DSP_SSI_SR_TDE;
 	S.run = uint8_t(Dsp56001::Run::Stop);
+	/* SCI : SSR remis à $03 et arrêt ([B] UM § 11.2.3 et tableau 11-1, colonne ST). */
+	sciStop();
 }
 
 // NeoST : [B] UM annexe A, SWI p. A-212 : « Begin SWI exception processing », niveau
