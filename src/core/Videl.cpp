@@ -1224,7 +1224,8 @@ void Videl::serialize(StateArchive& ar) {
     // Lignes : bornes des divisions (locate, linePixel, lineSpan) et des boucles de rendu.
     ar.check(frame_.busHz >= 0 && frame_.busHz <= 100000000 && frame_.refCpp >= 1
                  && frame_.refCpp <= 4 && lines_.size() <= kMaxLines
-                 && (lines_.empty() || t.valid),
+                 // busHz nul et VCO bit 2 à 0 : 0/0 dans l'unité de HHC (read8).
+                 && (lines_.empty() || (t.valid && frame_.busHz > 0)),
              "VIDEL line grid out of range");
     int64_t prevEnd = 0;
     for (const LineTiming& l : lines_) {
