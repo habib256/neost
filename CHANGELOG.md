@@ -1,5 +1,29 @@
 # Changelog — NeoST
 
+## 2026-12-04 — Audio CD, et lecteurs de CD et disques durs dans tous les frontends
+
+- **Feuilles `.cue` et audio CD.** Le lecteur de CD-ROM du TT et du Falcon lit les feuilles
+  CDRWIN (`io/CdImage` : pistes audio et données, MODE1/2048, MODE1/2352, MODE2, index,
+  pré-gap, sessions, MCN, ISRC). Il joue les pistes audio : PLAY AUDIO(10)/(12)/MSF, PLAY
+  AUDIO TRACK INDEX en SCSI, PAUSE/RESUME, STOP. READ SUB-CHANNEL rend le statut audio, la
+  position et l'index. READ TOC sert plusieurs pistes et sessions, READ CD les tranches du
+  secteur brut ; la page `0Eh` règle les voies et le volume ([B] SCSI-2 § 14, SFF-8020i,
+  MMC). Format d'état v79.
+- **Où va le son.** Par défaut, la sortie ligne du lecteur est mêlée côté hôte ; c'est le
+  seul chemin du TT, qui n'a pas d'entrée audio. Sur le Falcon, `--cd-audio mic` la branche
+  sur la prise micro, par l'ADC du codec ([B] Toolkit Falcon030 Hardware.33). Clé
+  `cd_audio=`, liste *CD audio* du GUI, option `neost_cd_audio` de libretro.
+- **Banc.** `tools/run_cdrom.py` forge un disque mixte avec une piste sinusoïdale. Il le joue
+  depuis le 68030 et juge le sous-canal (11h, 13h, 15h) et le dump son : sortie ligne,
+  prise micro, silence. Il juge aussi la reprise d'état en pleine lecture.
+- **libretro.** Contenus `.cue`. Les disques compacts d'une liste vont dans Disc Control, après
+  les disquettes : le tiroir se referme sur un autre disque, et un état pris avec un autre
+  disque de la liste se reprend. Option `neost_cd_drive` : lecteur ATAPI sur l'IDE du Falcon.
+- **Android et web.** Page DRIVES de l'APK : disque dur (SCSI 0 du TT, IDE maître du Falcon)
+  et disque compact (SCSI ID 6). La TT-RAM se règle dans la page ROM (`machine.cfg`). La
+  page web offre *Hard disk image…*, *CD image…* (`.iso`, ou `.cue` avec ses fichiers) et
+  une liste TT-RAM (`?ttram=`).
+
 ## 2026-12-04 — Démos de la scène sur le Falcon et le TT
 
 - **Corpus de démos et banc `tools/run_falcon_demos.py`.** Trente et une productions

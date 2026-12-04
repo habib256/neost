@@ -603,12 +603,15 @@ non remesuré).
   page ROM, réglages RAM (1, 4, 14 Mio), moniteur (VGA, RGB, TV, mono) et sortie écoutée
   dans `files/data/machine.cfg` ([README du paquet](../packaging/android/README.md#réglages-du-tt030-et-du-falcon030)).
   L’image du VIDEL passe par la texture GLES2, réallouée à chaque changement de taille,
-  avec la règle d’aspect du web (320 × 480 et 640 × 480 en 4:3). Ni coprocesseur ni disque
-  IDE ou SCSI : le menu ne monte de disque dur pour aucune machine.
+  avec la règle d’aspect du web (320 × 480 et 640 × 480 en 4:3). Page DRIVES : disque dur
+  sur l’IDE maître (démarrage à froid), disque compact `.iso` ou `.cue` sur la cible SCSI 6.
+  Pas de coprocesseur.
 - **Web** (2026-12-04) : `?machine=falcon`, `?mem=1m|4m|14m` (défaut 4), `?monitor=vga|rgb|tv`
   et le bouton *Screen* pour le mono ; la page ne propose que les tailles du modèle et
   montre le choix du moniteur sur le Falcon seul. EmuTOS 512 Kio préchargé
-  (`NEOST_WEB_PRELOAD`). Banc : `node tools/check_web_jspi.mjs --only machines`.
+  (`NEOST_WEB_PRELOAD`). *Hard disk image…* monte une image sur l’IDE maître et *CD
+  image…* une `.iso` ou une `.cue` avec ses fichiers sur la cible SCSI 6, fournies par
+  l’utilisateur. Banc : `node tools/check_web_jspi.mjs --only machines,drives`.
 - **Borne** : `machine=falcon` dans `neost.cfg` ([KIOSK.md](KIOSK.md#tt030-et-falcon030)).
 
 ## Disque IDE
@@ -744,7 +747,8 @@ l’échéance `SCSI_F` en vol dans celle du Scheduler ([Sauvegardes d’état](
 
 ## Lecteur de CD-ROM
 
-Un lecteur de CD-ROM lit une image ISO 9660 (blocs de 2 048 octets, lecture seule).
+Un lecteur de CD-ROM lit une image ISO 9660 (blocs de 2 048 octets) ou une feuille `.cue`
+(pistes de données et audio, voir [Audio CD](#audio-cd)), en lecture seule.
 Il se branche de deux façons, sur le même jeu de commandes MMC (`io/CdRom`) :
 
 - en ATAPI sur le port IDE : `--ide-cd 0=disque.iso` (maître) ou `1=` (esclave),
@@ -760,10 +764,10 @@ forcée.
 Dans le GUI, page Hard disks : la case *ATAPI CD-ROM drive* fait d’une unité IDE du
 Falcon un lecteur, la liste *SCSI CD-ROM drive* en branche un sur un ID SCSI libre du TT
 ou du Falcon ; les deux redémarrent la machine. Le disque se change à chaud (images
-`.iso` déposées dans `hd/`, ou chemin tapé) ; quand l’invité a verrouillé le tiroir,
+`.iso` ou `.cue` déposées dans `hd/`, ou chemin tapé) ; quand l’invité a verrouillé le tiroir,
 l’éjection devient forcée. Clés `neost.cfg` : `ide_cd=ISO`, `ide2_cd=ISO` et
 `scsi_cd=ID:ISO`, écrites seulement quand le lecteur est branché (ISO vide : lecteur sans
-disque), relues par `--from-cfg`. Le cœur libretro prend un contenu `.iso` : voir
+disque), relues par `--from-cfg`. Le cœur libretro prend un contenu `.iso` ou `.cue` : voir
 LIBRETRO.md, « Disque compact ».
 
 - [B] Protocole ATAPI, ATA/ATAPI-4 rév. 18 et SFF-8020i rév. 2.6 :
@@ -784,8 +788,8 @@ LIBRETRO.md, « Disque compact ».
   MODE SENSE(10) et MODE SELECT(10) (pages 01h, 0Dh, 2Ah ; sans descripteur
   de bloc), PREVENT, START STOP, MECHANISM STATUS, STOP PLAY/SCAN, SET CD
   SPEED. Le SCSI ajoute READ(6), SEEK(6), MODE SENSE(6) et MODE SELECT(6),
-  avec un descripteur de bloc, et le LUN. Pas d’audio : les PLAY AUDIO
-  rendent ILLEGAL REQUEST (§ 14.1.6).
+  avec un descripteur de bloc, et le LUN. Les commandes audio sont décrites
+  sous [Audio CD](#audio-cd).
 - [D] Hatari `ide.c @ a03cd7c3` ne sert pas les formats 0 et 2 de READ TOC
   (`FIXME`, l. 1796 et 1812) et ne pose jamais ABRT : écarts.
 - [F] Le lecteur répond sans temps d’accès ni rotation (délais IDE ci-dessus) ;
@@ -799,6 +803,57 @@ vidée en fin de course : signature, IDENTIFY, sense, TOC, données, PREVENT et
 TT et celui du Falcon. Il rejoue aussi un état pris en pleine commande ATAPI ou SCSI
 (`--state-test-when ide|scsi`). `tests/cdrom_logic.cpp` donne les tables de vérité du
 lecteur nu, de l’ATAPI et de la cible SCSI.
+
+### Audio CD
+
+Une feuille `.cue` (CDRWIN) décrit un disque mixte : `FILE` BINARY, MOTOROLA ou WAVE (PCM
+16 bits stéréo à 44 100 Hz), pistes `AUDIO`, `MODE1/2048`, `MODE1/2352`, `MODE2/2336` et
+`MODE2/2352`, `INDEX` 00 à 99, `PREGAP`, `POSTGAP`, `FLAGS`, `CATALOG`, `ISRC` et sessions
+(`REM SESSION nn`, `io/CdImage`). Le lecteur joue les pistes audio :
+
+- [B] SCSI-2 rév. 10L § 14.2 et MMC rév. 10A : PLAY AUDIO(10), PLAY AUDIO(12), PLAY AUDIO
+  MSF (départ `FF:FF:FF` = position courante), PAUSE/RESUME, STOP PLAY/SCAN ; PLAY AUDIO
+  TRACK INDEX en SCSI seulement ([B] SFF-8020i table 37 ne l’a pas). READ SUB-CHANNEL rend
+  le statut audio (`11h` en lecture, `12h` en pause, `13h` et `14h` une seule fois puis
+  `15h`, [B] MMC § 5.1.12.1), la piste, l’index, l’adresse relative (négative dans le
+  pré-gap), le MCN et l’ISRC. READ TOC sert toutes les pistes, et les formats 1 et 2
+  plusieurs sessions (point B0h entre deux sessions).
+- [B] Page `0Eh` (SCSI-2 § 14.3.3.1, SFF-8020i tables 60-62) : SOTC, choix des voies et
+  volume par port, `20 log(niveau/256)` ; Immed vaut toujours 1.
+- [B] Lire des données dans une piste audio : BLANK CHECK / `64h` en SCSI (SCSI-2 § 14.1.7),
+  ILLEGAL REQUEST / `64h` en ATAPI (MMC). READ CD sert les tranches du secteur brut de la
+  table 39 de MMC, le sous-canal Q formaté et des pointeurs C2 nuls ; l’EDC/ECC d’une image
+  de 2 048 octets n’est pas recalculé, la demande est refusée.
+- La position avance de 75 secteurs par seconde de temps machine. Elle se calcule à la date
+  de chaque commande et de chaque échantillon, sans événement du Scheduler.
+
+Le son sort par la prise analogique du lecteur. Le Falcon n’a ni baie de CD interne ni
+entrée auxiliaire. [B] Le Toolkit Falcon030, Hardware.33 (2/1/93), branche la sortie ligne
+d’un lecteur de CD sur la prise micro, à travers 200 kΩ. Le son passe alors par l’ADC du
+codec et `$FF8938` doit choisir le micro ; TOS choisit le PSG. Le TT n’a pas d’entrée audio.
+D’où trois réglages, hors état (`--cd-audio`, `cd_audio=`, liste *CD audio* du GUI, option
+`neost_cd_audio` de libretro) :
+
+- `line` (défaut) : la sortie ligne du lecteur est mêlée côté hôte à la sortie ligne du TT ou
+  au casque du Falcon, comme un lecteur externe branché au même amplificateur ;
+- `mic` (Falcon) : la prise micro, par `Crossbar::micLevel` ; le Crossbar n’est pas modifié ;
+- `off` : rien.
+
+Valeurs [F] : pleine échelle du CD égale à celle de la machine en sortie ligne, et à celle de
+l’ADC au gain 0 sur la prise micro ; la formule VMAX du Toolkit et une mesure les
+trancheraient. Pas de temps d’accès : la lecture part à la date de la commande. READ, SEEK et
+READ CD arrêtent la lecture audio, puisqu’un lecteur n’a qu’une tête. Une pause coupe le son à
+la date de la commande, et non à la fin du bloc. Entre deux sessions, l’intervalle est de
+11 400 blocs puis 6 900. Ces nombres viennent du Livre Orange, qui n’est pas archivé ici.
+
+Recette : `python3 tools/run_cdrom.py`. Le banc forge un disque mixte : l’ISO du banc, puis
+un sinus de 441 Hz dont la voie droite est l’opposée de la gauche. Une cartouche joue
+150 secteurs par PLAY AUDIO(10) et interroge le sous-canal jusqu’à `13h`, puis `15h`. Le dump
+son doit porter 2 s de sinus : 0,345 FS RMS en sortie ligne, sur le TT comme sur le Falcon,
+et 0,069 FS RMS par la prise micro. Il reste muet avec `off` et quand l’ADC écoute le PSG.
+Un état pris en pleine lecture se relit à l’octet (`--state-test-when cdaudio`). Une course
+reprise d’un état de la trame 60 finit avec la même mémoire 68030 que la course entière ; la
+fin du sinus tombe à un échantillon près.
 
 Essai d’un pilote réel (2026-12-04, médias freeware d’atarimania) : le paquet
 « Falcon CD-ROM Treiberpaket » de Peter Hilbring (MetaDOS 2.3, `FALCON.BOS` 3.00,
