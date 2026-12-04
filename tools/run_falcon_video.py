@@ -56,6 +56,16 @@ MODES = [
     (0x0022, "tv", 320, 200, 4, False),
 ]
 QUICK = {0x001A, 0x0014, 0x0119, 0x0192, 0x0022, 0x0064, 0x012A, 0x0028}
+# Bordures horizontales (gauche, droite) relevées au lot A le 2026-12-04 (échelon snapshot :
+# ce que le modèle rendait, pas une mesure sur un Falcon) ; les deux ROM donnent les mêmes.
+# Fréquence de trame : VGA 60 Hz ; RGB et TV 50 ou 60 Hz selon le bit PAL que Vsetmode
+# recopie du mode courant ([C] EmuTOS vfixmode).
+BORDERS = {("vga", 0x001A): (0, 0), ("vga", 0x0119): (16, 16), ("vga", 0x0192): (8, 8),
+           ("rgb", 0x0022): (40, 58), ("rgb", 0x002A): (80, 120), ("rgb", 0x0064): (8, 26),
+           ("rgb", 0x006B): (16, 56), ("rgb", 0x00A2): (28, 72), ("rgb", 0x0028): (82, 118),
+           ("tv", 0x0022): (40, 58)}
+# 59 : NTSC à 59,94 Hz arrondi par défaut dans « @ NN Hz » selon le mode.
+RATES = {"vga": {60}, "rgb": {50, 59, 60}, "tv": {50, 59, 60}}
 
 
 def palette_rgb(i):
@@ -238,9 +248,19 @@ def main():
                 found = find_active(shot, w, h, bpp, ste, [(1, 1)]) if ran and shot.is_file() else None
                 W, H, _ = _read_ppm(shot) if shot.is_file() else (0, 0, b"")
                 ok = found is not None and found[4] == 1.0
-                fails += not ok
                 desc = (f"active {w}x{h} at ({found[0]},{found[1]}), match {100 * found[4]:.2f}%"
                         if found else "active area not found")
+                # Jugés aussi : bordures horizontales et fréquence de trame.
+                rate = int(hz.rsplit("@", 1)[1].split()[0]) if "@" in hz else 0
+                if rate not in RATES[monitor]:
+                    ok = False
+                    desc += f"; {rate} Hz not in {sorted(RATES[monitor])}"
+                if found and (monitor, mode) in BORDERS:
+                    seen = (found[0], W - found[0] - w)
+                    if seen != BORDERS[(monitor, mode)]:
+                        ok = False
+                        desc += f"; borders {seen} instead of {BORDERS[(monitor, mode)]}"
+                fails += not ok
                 print(f"{'PASS' if ok else 'FAIL'}: {rom.name} {monitor} mode ${mode:04X} "
                       f"({w}x{h}, {bpp} bpp) -> {W}x{H} [{hz}], {desc}")
                 if args.hatari and HATARI.is_file():
