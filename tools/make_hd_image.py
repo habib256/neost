@@ -136,8 +136,8 @@ def _cmd_str(cmd) -> str:
     return f"{' '.join(cmd[:8])} … (+{len(cmd) - 9} arguments) {cmd[-1]}"
 
 
-def run(cmd, check=True):
-    r = subprocess.run(cmd, capture_output=True, text=True)
+def run(cmd, check=True, env=None):
+    r = subprocess.run(cmd, capture_output=True, text=True, env=env)
     if check and r.returncode != 0:
         sys.stderr.write(f"ERREUR: {_cmd_str(cmd)}\n{r.stdout}{r.stderr}")
         _discard_partial()
@@ -192,15 +192,67 @@ def root_sector(total: int, part_start: int, part_size: int, code: bytes = b'') 
 
 
 def first_partition_offset(disk: str):
-    """Offset en octets de la 1re partition d'un disque Atari, ou None."""
+    """Offset en octets de la partition d'amorçage d'un disque Atari, ou None.
+
+    Les quatre entrées de $1C6 sont lues : la première qui porte le bit d'amorçage
+    (bit 7) l'emporte, sinon la première qui existe. Les images de démonstration de
+    HDDRIVER 13 (hddriver.net) sont des disques hybrides : un MBR DOS en $1BE et la
+    partition Atari dans la TROISIÈME entrée ($1DE, drapeau $81) ; seule la première
+    entrée était lue avant le 2026-12-04."""
     with open(disk, 'rb') as f:
         s = f.read(SECT)
     if len(s) < SECT:
         return None
-    e = 0x1C6
-    if not (s[e] & 0x01) or s[e + 1:e + 4] not in (b'GEM', b'BGM', b'BGM'):
-        return None
-    return struct.unpack_from('>I', s, e + 4)[0] * SECT
+    found = None
+    for e in range(0x1C6, 0x1F6, 12):
+        if not (s[e] & 0x01) or s[e + 1:e + 4] not in (b'GEM', b'BGM'):
+            continue
+        off = struct.unpack_from('>I', s, e + 4)[0] * SECT
+        if s[e] & 0x80:
+            return off
+        if found is None:
+            found = off
+    return found
+
+
+# mtools refuse la petite partition de démonstration de HDDRIVER (« Bad FAT entry 1 ») ;
+# la lecture du DONNEUR seulement se fait sans ce contrôle.
+DONOR_ENV = dict(os.environ, MTOOLS_SKIP_CHECK='1')
+
+
+def read_fat16_file(disk: str, off: int, name: str) -> bytes | None:
+    """Fichier `name` (8.3) de la racine d'une partition lue en FAT16, ou None.
+
+    [C] Le GEMDOS de TOS lit tout disque dur en FAT16, quel que soit le nombre de
+    clusters ; mtools applique la règle Microsoft (moins de 4085 clusters : FAT12) et
+    déraille sur la partition de 599 clusters de l'image de démonstration HDDRIVER 13."""
+    with open(disk, 'rb') as f:
+        f.seek(off)
+        boot = f.read(SECT)
+        bps, spc, res, nfat, nroot = struct.unpack_from('<HBHBH', boot, 11)
+        spf = struct.unpack_from('<H', boot, 22)[0]
+        f.seek(off + res * bps)
+        fat = f.read(spf * bps)
+        root = off + (res + nfat * spf) * bps
+        data = root + nroot * 32
+        f.seek(root)
+        entries = f.read(nroot * 32)
+        base, ext = (name.upper().split('.') + [''])[:2]
+        want = base.ljust(8).encode() + ext.ljust(3).encode()
+        for i in range(0, len(entries), 32):
+            e = entries[i:i + 32]
+            if e[0] == 0:
+                break
+            if e[0:11] != want or e[11] & 0x18:
+                continue
+            cluster, size = struct.unpack_from('<H', e, 26)[0], struct.unpack_from('<I', e, 28)[0]
+            out = bytearray()
+            while 2 <= cluster < 0xFFF0 and len(out) < size:
+                f.seek(data + (cluster - 2) * spc * bps)
+                out += f.read(spc * bps)
+                cluster = struct.unpack_from('<H', fat, cluster * 2)[0]
+            return bytes(out[:size]) if len(out) >= size else None
+    return None
 
 
 def probe_donor(disk: str):
@@ -224,7 +276,8 @@ def probe_donor(disk: str):
     if len(sec2) < SECT or word_sum(sec2) != BOOT_MAGIC:
         return None                              # étage 2 absent ou non exécutable
     for name in DRIVER_NAMES:
-        if run(['mdir', '-i', f'{disk}@@{off}', f'::{name}'], check=False).returncode == 0:
+        if run(['mdir', '-i', f'{disk}@@{off}', f'::{name}'], check=False,
+               env=DONOR_ENV).returncode == 0:
             return sec0[:CODE_END], sec2, name, off
     return None
 
@@ -336,8 +389,12 @@ def main() -> int:
     if len(args.label) > label_max:
         sys.stderr.write(f"ATTENTION: nom de volume tronqué à {label_max} caractères "
                          f"« {label} » (le code d'amorçage occupe la fin du champ).\n")
+    # ⚠ `-r` de mformat compte des SECTEURS de racine, pas des entrées (mformat(1),
+    # mtools 4.0.49). Avant le 2026-12-04, `-r 512` donnait 8 192 entrées (256 Kio) :
+    # EmuTOS les acceptait, mais HDDRIVER 13.02 démo sous TOS 3.06 et 4.04 ne montait
+    # plus C: (ni AUTO ni NEWDESK.INF lus ; Hatari a03cd7c3 idem).
     run(['mformat', '-i', at, '-T', str(part_size), '-c', str(SPC),
-         '-r', str(NROOT), '-R', str(RES), '-M', str(SECT),
+         '-r', str(NROOT * 32 // SECT), '-R', str(RES), '-M', str(SECT),
          '-N', '4e454f53', '-v', label, '::'])
 
     # 3) Le pilote À LA RACINE — le code d'amorçage l'y cherche par son nom.
@@ -347,7 +404,15 @@ def main() -> int:
         # deux exécutions ne rendent plus la même image (constaté : premier écart à
         # l'octet 67087, dans le répertoire racine).
         tmp = work + '.drv.tmp'
-        run(['mcopy', '-i', f'{donor_path}@@{doff}', '-m', '-o', f'::{drv}', tmp])
+        if run(['mcopy', '-i', f'{donor_path}@@{doff}', '-m', '-o', f'::{drv}', tmp],
+               check=False, env=DONOR_ENV).returncode != 0:
+            blob = read_fat16_file(donor_path, doff, drv)
+            if blob is None:
+                sys.stderr.write(f"ERREUR: {drv} illisible sur le donneur {donor_path}\n")
+                _discard_partial()
+                return 1
+            with open(tmp, 'wb') as f:
+                f.write(blob)
         run(['mcopy', '-i', at, '-m', '-o', tmp, f'::{drv}'])
         os.remove(tmp)
 
