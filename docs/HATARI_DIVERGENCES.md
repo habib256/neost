@@ -2336,6 +2336,10 @@ Détail et sources dans `src/core/Crossbar.cpp` ; banc `tools/crossbar_diff`.
 - **[XB7] Reset du codec par le bit 3 de `$FF8937`** · [C] TOS, [E] effets. Absent de Hatari.
 - **[XB8] Mono en boucle** · banc — Hatari teste la fin à chaque mot et relance la trame entre
   L et R du dernier échantillon (perdu à chaque tour).
+- **[XB10] Émission du SSI chargée au début du créneau** · [B] UM § 11.3.2.3.7, fig. 11-86 —
+  TDE et TFS au début du mot, mot livré à la fin ; avec les mots bout à bout de [XB4], le
+  DSP a un mot (81 cycles à 49 170 Hz) pour écrire le suivant. Hatari étale les mots sur la
+  période et charge à l'échange : fenêtre de 162 cycles. Vu sur EPlay 1.69 (2026-12-04).
 - **[XB9] Deux canaux sur une même ligne d'interruption** · banc — Hatari suit le dernier qui
   bouge ; `$FF8936` (pistes enregistrées) ignoré.
 

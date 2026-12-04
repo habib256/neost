@@ -2,6 +2,17 @@
 
 ## 2026-12-04 — TT030 et Falcon030 : restes des lots
 
+- **EPlay 1.69 juge le DSP : deux défauts de synchronisation du SSI corrigés.** Le
+  lecteur libre d'AERA décode le MP3 sur le DSP et rééchantillonne le WAV en recevant le
+  DMA par le SSI. Sur le WAV, NeoST inversait les voies pendant 12,7 ms toutes les 0,2 à
+  1 s : l'émission du SSI se chargeait à la fin de son mot, en même temps que la longue
+  interruption de réception, et le mot suivant était manqué. Elle se charge désormais au
+  début du créneau ([B] DSP56000 UM § 11.3.2.3.7, fig. 11-86), le mot étant livré à la
+  fin. Sur le MP3, une inversion restait : un accès du 68030 au port hôte menait le DSP
+  au-delà d'un créneau du Crossbar non servi ; `Machine::syncDsp` mène d'abord le
+  Crossbar. Après correction, tons exacts et sans inversion, égaux à l'oracle Hatari.
+  Cas sans média au selftest (`testSsiTightSlot`, `testDspLink`, `testFalconSsiOrder`),
+  chacun en échec sur l'ancien code. Format d'état v75.
 - **Flux du DSP à sens unique et oracle sonore du SSI.** `run_falcon_dsp.py` éprouve
   `Dsp_InStream` (32 blocs de 4 mots) et `Dsp_OutStream` (40 blocs de 3 mots), chacun
   seul, sous TOS 4.04 ; TOS coupe TREQ et RREQ en fin de flux. `run_falcon_sound.py`

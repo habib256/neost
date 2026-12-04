@@ -418,6 +418,24 @@ Blue Period contre Hatari `f0736b24`, `Fopen A:\EMUDESK.INF` sans démarrage con
 `Fopen C:\EMUDESK.INF` puis `Pexec C:\BLUE_PRD.PRG`. Cela corrige le protocole
 de comparaison ; aucune modification de l'émulation matérielle n'en découle.
 
+## Falcon — DSP56001 et Crossbar
+
+Juges réels libres du DSP, jamais versionnés (dossier neuf du scratch à chaque essai).
+
+| Logiciel | Source, licence, empreinte | Résultat (2026-12-04, TOS 4.04, 4 Mio, VGA 640 × 480) |
+|---|---|---|
+| EPlay 1.69 (AERA, Erez Yaary) | <https://github.com/whomper/EPlay/releases/download/v1.69/eplay-1.69.zip> ; GPL v2 (dépôt `whomper/EPlay`) ; SHA-256 `634a3a234004129ef5439039151f900136dca5b6d46c09b2b117f2346b25931a` | MP3 (décodé sur le DSP) et WAV 44,1 kHz (rééchantillonné sur le DSP, entrée par le DMA et le SSI) : tons exacts, sans inversion des voies, égaux à l'oracle Hatari a03cd7c3 après deux corrections ([guide Falcon](FALCON_BRINGUP.md#dsp56001-dans-la-machine)). Non essayés : VGM/OPL sur le DSP, radio, sortie FDI. |
+
+Recette (scratch) : un dossier GEMDOS C: avec `EPLAY\` (contenu du zip), un fichier
+son forgé par `ffmpeg` (sinusoïdes de fréquences distinctes par voie), et un lanceur
+`RUN.PRG` qui fait `Pexec(0, "C:\EPLAY\EPLAY.PRG", fichier)` comme un dépôt sur le
+programme. La disquette A: ne porte qu'un `NEWDESK.INF` (copie de l'INF TOS 4 de
+`GemdosHd.cpp` avec `#Z 01 C:\RUN.PRG@` et `#E 18 04 00 06 00 1A …`, 640 × 480 VGA) :
+l'INF virtuel de `--auto` impose la basse résolution ST et EPlay exige 640 points.
+`neost-headless roms/tos404.img --machine falcon --mem 4m --gemdos C --disk inf.st
+--frames 2500 --sound-dump x.wav` ; Hatari : `--harddrive C --disk-a inf.st --sound
+48000`, piste son de l'AVI. Le son commence vers 26 s chez NeoST, 48 s chez Hatari.
+
 ## Suite headless NeoST (`tools/run_etalons.py`)
 
 Infra de non-régression par captures PPM (déterministe, sans GUI) :

@@ -183,6 +183,23 @@ Horloges :
   d’Hatari. Le reste concorde à moins de 0,01 %. Le son d’Hatari commence vers la VBL 2750
   au lieu de 1500 (écran de test mémoire encore affiché à la VBL 1590) : cause non
   cherchée, hors du DSP.
+- Juge réel : EPlay 1.69 (AERA, GPL v2, [logithèque](TEST_SOFTWARE.md#falcon--dsp56001-et-crossbar))
+  décode le MP3 sur le DSP et rééchantillonne un WAV de 44,1 kHz à 49 170 Hz en recevant
+  le DMA par le SSI (émission et réception actives, mode réseau à deux mots). Deux défauts
+  de NeoST, trouvés sur le WAV puis sur le MP3, sont corrigés ; Hatari a03cd7c3 n'avait ni
+  l'un ni l'autre :
+  - l'émission du SSI se chargeait à la FIN de son mot, avec la longue interruption de
+    réception du même mot ; le mot suivant, à 81 cycles, était manqué (voies inversées
+    jusqu'au réalignement d'EPlay, au paquet suivant). [B] UM § 11.3.2.3.7 et fig. 11-86 :
+    TX passe au registre à décalage au DÉBUT du créneau. Le Crossbar sert désormais des
+    frontières de mots : chargement de l'émission au début, livraison à la fin ;
+  - un accès du 68030 au port hôte en cours d'instruction menait le DSP au-delà d'un
+    créneau du Crossbar encore en attente ; le chargement de l'émission arrivait en retard
+    dans le temps du DSP. `Machine::syncDsp` mène d'abord le Crossbar à la même date.
+  Après correction (2026-12-04), tons de 1 000/1 500 Hz (MP3) et de 700/1 100 Hz (WAV)
+  sans inversion sur 12 et 6 s, fréquences exactes à 0,002 Hz, amplitude et résidu égaux
+  à ceux d'Hatari (MP3 : 1941 contre 1943, 28,2 contre 28,5 dB). Cas sans média :
+  `testSsiTightSlot`, `testDspLink` (Crossbar) et `testFalconSsiOrder` (machine).
 - Coût mesuré sur 3000 trames (50 s émulées) avec TOS 4.04, 4 Mio et sans disque, en
   headless, sur un Mac 8 Go chargé par d’autres agents :
 

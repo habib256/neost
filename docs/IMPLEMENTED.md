@@ -261,7 +261,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
     - reset par IOA4 du PSG ([B] schéma feuille 2), oscillateur propre de 32 MHz ;
     - saut exact des boucles d'attente ;
     - TOS 4.04 y charge son noyau au démarrage. Sont vérifiés depuis des programmes AUTO : `Dsp_ExecBoot`, `Dsp_BlkUnpacked`, `Dsp_LoadProg` et `Dsp_LodToBinary` sur des `.LOD`, `Dsp_ExecProg`, `Dsp_SetVectors` sous charge (1000 mots reçus, 500 envoyés), `Dsp_IOStream`, `Dsp_BlkHandShake` (`run_falcon_dsp.py`).
-  - Crossbar câblé : MMIO `$FF8900-$FF8943`, `Scheduler::XBAR`, SSI du DSP, son par `Crossbar::render` dans les frontends. Une rampe 16 bits du DMA son est vérifiée dans `--sound-dump`, de même qu'une rampe du DSP par le SSI, reliée au DAC par `devconnect` sous TOS 4.04 (`run_falcon_sound.py`).
+  - Crossbar câblé : MMIO `$FF8900-$FF8943`, `Scheduler::XBAR`, SSI du DSP, son par `Crossbar::render` dans les frontends. Une rampe 16 bits du DMA son est vérifiée dans `--sound-dump`, de même qu'une rampe du DSP par le SSI, reliée au DAC par `devconnect` sous TOS 4.04 (`run_falcon_sound.py`), en mode normal et en mode réseau. L'émission du SSI se charge au début de son créneau et le DSP ne dépasse jamais un créneau non servi (EPlay 1.69 : MP3 et WAV sur le DSP égaux à l'oracle Hatari).
   - [Détail](FALCON_BRINGUP.md#socle-matériel-2026-12-04)
 
 ## Vidéo (Shifter)
