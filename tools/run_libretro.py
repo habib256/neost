@@ -1278,6 +1278,48 @@ def case_cdrom_iso(module, work):
     return " | ".join(seen)
 
 
+def case_cdrom_disc_control(module, work):
+    """Disques compacts dans Disc Control : une liste .m3u de deux disques (`.cue` mixte, puis
+    `.iso`) charge le Falcon030 avec le premier dans le lecteur SCSI ID 6 ; les deux sont des
+    entrées « CD-ROM: » de Disc Control. Ouvrir, choisir le second, refermer le change ; un état
+    pris avec le premier se reprend (le core remet le disque de l'état). Option neost_cd_drive
+    « ide » : le lecteur est en ATAPI sur l'IDE maître."""
+    import ctypes as C
+    from run_cdrom import iso_image, audio_track, WITNESS
+    iso, _ = iso_image(WITNESS + bytes(2000))
+    seen = []
+    for name, opts in (("scsi", {}), ("ide", {"neost_cd_drive": "ide"})):
+        w = work / name
+        w.mkdir()
+        c, media = emutos512_core(module, w, "auto", opts)
+        if c is None:
+            return "skipped: roms/etos512us.img absent"
+        (media / "data.iso").write_bytes(iso)
+        (media / "audio.bin").write_bytes(audio_track())
+        (media / "Disc1.cue").write_text('FILE "data.iso" BINARY\n  TRACK 01 MODE1/2048\n    INDEX 01 00:00:00\n'
+                                         'FILE "audio.bin" BINARY\n  TRACK 02 AUDIO\n    INDEX 01 00:00:00\n')
+        (media / "Disc2.iso").write_bytes(iso)
+        (media / "game.m3u").write_text("Disc1.cue\nDisc2.iso\n")
+        assert c.load(media / "game.m3u"), c.messages
+        msg = c.messages[0]
+        where = "(IDE master, ATAPI)" if name == "ide" else "(SCSI ID 6)"
+        assert "Falcon030" in msg and f"CD-ROM Disc1.cue {where}" in msg, msg
+        d = c.disk
+        assert d.get_num_images() == 2 and d.get_image_index() == 0 and not d.get_eject_state(), \
+            f"{d.get_num_images()} images, index {d.get_image_index()}, ejected {d.get_eject_state()}"
+        out = C.create_string_buffer(64)
+        assert d.get_image_label(1, out, 64) and out.value == b"CD-ROM: Disc2.iso", out.value
+        c.run(200)
+        first = c.save_state()
+        assert d.set_eject_state(True) and d.set_image_index(1) and d.set_eject_state(False), "disc change refused"
+        c.run(20)
+        assert c.load_state(first), "state taken with the first disc refused after the change"
+        assert d.get_image_index() == 0, f"index {d.get_image_index()} after the reload"
+        c.close()
+        seen.append(f"{name}: {msg}")
+    return " | ".join(seen) + " | disc changed, earlier state reloaded with its disc"
+
+
 def case_touch_pointer(module, work):
     """Option « Touch moves the GEM pointer » : un double tap sur l'icône du lecteur A du
     bureau EmuTOS ouvre sa fenêtre (zone blanche unie au milieu de l'écran)."""
