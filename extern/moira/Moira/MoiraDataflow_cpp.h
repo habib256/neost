@@ -352,6 +352,10 @@ Moira::readOp(int n, u32 *ea, u32 *result)
                 // d'adresse quand sa queue (tableau § 11.6.1, p. 11-26 et 11-27) vaut 1 ou 2,
                 // rien quand elle vaut 0 : (xxx).L et tous les modes au format complet de
                 // l'extension (bit 8), doublement indirects compris (règle 2).
+                // Reste à tort remisé (relecture du 2026-12-05) : (An)+, de queue 0 au même
+                // tableau, et les formes à queue 0 du tableau fiea (§ 11.6.2, p. 11-27 et
+                // 11-28 : #.W/#.L,(d16,An), #.L,(An), #.L,-(An)…), dont la queue dépend de
+                // l'immédiat qui précède ; readOp ne distingue pas fea de fiea.
                 dataCacheHit = false;
                 *result = readM<C, M, S, F>(*ea);
                 if constexpr (C == Core::C68020 && M != Mode::AL) {

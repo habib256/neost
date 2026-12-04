@@ -859,7 +859,9 @@ public:
     //   6850, du MFP, du PSG ; § 2.1.8.1-2.1.8.5 : ces « 68000 type devices » sont sur un bus
     //   68000 (UDS, LDS et VMA par la PAL U62), BMODE par U68 (« typically require an extra
     //   clock cycle »), DTACK et DSACK1 par la PAL U63, DSACK0 par la GAL U44 ; tableau des
-    //   broches du 68901 : DTACK est une sortie du MFP. [B] TT030 Field Service Manual rév. B
+    //   broches du 68901 : DTACK est une sortie du MFP ; § 3 (dépannage du port série, p. 67) :
+    //   « If DS and CS […] are active and DTACK is not being asserted, the MFP could be bad »
+    //   (la PAL U63 relaie donc le DTACK du MFP). [B] TT030 Field Service Manual rév. B
     //   § 2.2.8.5 : le MCU sélectionne 6850, 68901 et PSG et « receives signals from the MFP,
     //   DMA, and Memory Controller to synchronize data transfers ». Le cycle d'E/S du 68030
     //   attend donc l'acquittement de la puce elle-même, comme sur le ST : l'attente propre

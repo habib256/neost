@@ -365,7 +365,10 @@ d'Entracte (EXA, 1996), qui exige 16 641 à 16 896 tours de `tst.w $468.w / bne.
   les modes indexés au format complet (bit 8 de l'extension, lu avant le calcul d'adresse :
   queue 0 pour toutes ses formes au tableau § 11.6.1 p. 11-27, doublement indirectes
   comprises, règle 2 du § 11.4). Garde : `testFalconFullFormatCache`
-  (`tests/bus030_logic.cpp`).
+  (`tests/bus030_logic.cpp`). Reste remisé à tort (relecture du 2026-12-05) : `(An)+`, de
+  queue 0 au tableau fea, et les formes à queue 0 du tableau fiea (§ 11.6.2 :
+  `#.W/#.L,(d16,An)`, `#.L,(An)`, `#.L,-(An)`…) : `readOp` ne sait pas si un immédiat
+  précède. TODO « Cycles de bus du 68030 ».
 
 Calcul du § 11.3 pour la boucle d'Entracte : 3 (fea `(xxx).W` remisée) + 2 (TST) + 6 (Bcc.W
 non pris) + 2 (ADDQ) + 6 (BRA) = 19 horloges, contre 24 avant le patch. Aucun champ
