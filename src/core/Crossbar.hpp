@@ -205,6 +205,9 @@ private:
     bool dspXmitConnected() const { return (src_ & 0x0080) != 0; }
     bool dspRecvConnected() const { return (dst_ & 0x0080) != 0; }
     bool playHandshakeToDsp() const { return ((dst_ >> 4) & 7) == 0; }
+    // Liaison DMA lecture → réception DSP en handshake, horloge de la lecture à 32 MHz : le
+    // DSP reçoit les mots décalés de deux bits (cf. Crossbar::slotDmaPlay).
+    bool hsDspShift() const { return playHandshakeToDsp() && dspRecvConnected() && ((src_ >> 1) & 3) == 2; }
     bool recordHandshakeFromDsp() const { return (dst_ & 0x0f) == 2; }
     unsigned divisorFor(Clock c) const;
 
@@ -264,6 +267,7 @@ private:
     // Handshake (noms Hatari : dmaPlay.handshakeMode_masterClk / _Frame, dmaRecord.…).
     bool playHsMaster_ = false, playHsFrame_ = false, recHsFrame_ = false;
     uint16_t hsShift_ = 0;               // save_special_transfer de Hatari
+    bool hsPrimed_ = false;              // premier mot de la liaison reçu (cf. slotDmaPlay)
     uint8_t monoByte_ = 0;               // octet mono servi aux deux créneaux
     uint16_t xmitWord_ = 0;              // mot du DSP chargé au début du créneau en cours
     bool xmitLoaded_ = false;            // … et pas encore livré

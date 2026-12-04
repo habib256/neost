@@ -279,6 +279,7 @@ void Dsp56001::Core::hardwareReset() {
 	S.ssi.waitFrameTX = 1;
 	S.ssi.waitFrameRX = 1;
 	S.ssi.dspPlay_handshakeMode_frame = 0;
+	S.ssi.tsrSlot = 0;
 	dsp_core_ssi_configure(DSP_SSI_CRA, 0);
 	dsp_core_ssi_configure(DSP_SSI_CRB, 0);
 
@@ -415,6 +416,7 @@ void Dsp56001::Core::dsp56k_execute_instruction()
 		value  = (S.access_to_ext_memory >> DSP_SPACE_X) & 1;
 		value += (S.access_to_ext_memory >> DSP_SPACE_Y) & 1;
 		value += (S.access_to_ext_memory >> DSP_SPACE_P) & 1;
+		value += (S.access_to_ext_memory & kExtIo) ? 1 : 0;
 
 		if (value > 1)
 			S.instr_cycle += (value - 1) * 2;
@@ -426,7 +428,15 @@ void Dsp56001::Core::dsp56k_execute_instruction()
 		   l'oscillateur ; « On processor RESET, the BCR is preset to all ones ».
 		   [B] annexe A, tableau A-14 p. A-232 : +wx, +wy, +wp par accès externe.
 		   [F] Un accès compté par espace et par instruction (access_to_ext_memory ne
-		   compte pas les accès) ; les E/S externes (wio) ne sont pas suivies. TOS 4.04
+		   compte pas les accès). E/S externes (wio, bits 3-0) : [B] UM § 3.2.2 p. 3-2, « The
+		   off-chip peripheral registers should be mapped into the top 64 locations
+		   ($FFC0-$FFFF) » de Y, X:$FFC0-$FFFF étant interne (§ 3.2.1, fig. 3-1 « NOT available
+		   externally ») ; tableau A-14 note 1, « wio = external I/O memory access wait
+		   states » : un accès à Y:$FFC0-$FFFF paie wio et compte comme un accès externe.
+		   [F] Le Falcon n'a aucun périphérique à cet endroit : ce que décode alors le port A
+		   (sa SRAM, repliée ?) n'est pas relevé ; NeoST garde le tableau de registres de
+		   Hatari (periph[Y]). Tranché par les équations de décodage du port A du DSP sur le
+		   schéma (feuille 13) ou une lecture sur un Falcon. TOS 4.04
 		   met BCR à 0 dans ses chargeurs ([C] cinq « movep #0,x:$fffe », 08F4BE 000000,
 		   de $E4AA99 à $E4ABC5) : seul un programme qui écrit BCR, ou qui tourne avant ce
 		   chargeur (Dsp_ExecBoot), le voit. Hatari n'en tient pas compte. */
@@ -435,6 +445,7 @@ void Dsp56001::Core::dsp56k_execute_instruction()
 			if (S.access_to_ext_memory & (1 << DSP_SPACE_X)) S.instr_cycle += (bcr >> 12) & 15;
 			if (S.access_to_ext_memory & (1 << DSP_SPACE_Y)) S.instr_cycle += (bcr >> 8) & 15;
 			if (S.access_to_ext_memory & (1 << DSP_SPACE_P)) S.instr_cycle += (bcr >> 4) & 15;
+			if (S.access_to_ext_memory & kExtIo) S.instr_cycle += bcr & 15;
 		}
 	}
 
@@ -795,6 +806,9 @@ uint32_t Dsp56001::Core::read_memory(int space, uint16_t address)
 	/* Peripheral address ? */
 	if (address >= 0xffc0) {
 		value = S.periph[space][address-0xffc0] & BITMASK(24);
+		if (space == DSP_SPACE_Y) {
+			S.access_to_ext_memory |= kExtIo;   /* NeoST : E/S externes (wio) */
+		}
 		if (space == DSP_SPACE_X) {
 			if (address == 0xffc0+DSP_HOST_HRX) {
 				++effects;
@@ -849,7 +863,7 @@ uint32_t Dsp56001::Core::peek_memory(int space, uint16_t address) const
 			return S.dsp_host_htx;
 		}
 		if ((space == DSP_SPACE_X) && (address == 0xffc0+DSP_SSI_TX)) {
-			return S.ssi.transmit_value;
+			return S.ssi.transmit_value & 0xffffff;
 		}
 		if ((space == DSP_SPACE_X) && (address == 0xffc0+DSP_SCI_SSR || (address >= 0xfff3 && address <= 0xfff6))) {
 			return sciPeek(address - 0xffc0);
@@ -947,6 +961,7 @@ void Dsp56001::Core::write_memory(int space, uint16_t address, uint32_t value)
 		}
 		else if (space == DSP_SPACE_Y) {
 			S.periph[DSP_SPACE_Y][address-0xffc0] = value;
+			S.access_to_ext_memory |= kExtIo;   /* NeoST : E/S externes (wio) */
 			return;
 		}
 	}
@@ -1428,6 +1443,7 @@ void Dsp56001::Core::dsp_core_ssi_writeTX(uint32_t value)
 	dsp_set_interrupt(DSP_INTER_SSI_TRX_DATA, 0);
 
 	S.ssi.TX = value;
+	S.ssi.tsrSlot = 0;
 
 	/* if DSP Play is in handshake mode with DMA Record, send frame sync */
 	/* to allow transfer of the data */
@@ -1443,6 +1459,11 @@ void Dsp56001::Core::dsp_core_ssi_writeTSR()
 	S.periph[DSP_SPACE_X][DSP_SSI_SR] &= 0xff-(1<<DSP_SSI_SR_TDE);
 	dsp_set_interrupt(DSP_INTER_SSI_TRX_DATA_E, 0);
 	dsp_set_interrupt(DSP_INTER_SSI_TRX_DATA, 0);
+	/* NeoST : [B] UM § 11.3.2.3.13 p. 11-84 : TSR « behaves like an alternative transmit
+	   data register, except that, rather than transmitting data, the transmit data pin is in
+	   the high-impedance state for that time slot ». Hatari ne fait qu'effacer TDE : le
+	   créneau réémettait TX. Consommé par le créneau suivant (dsp_core_ssi_Receive_SCK). */
+	S.ssi.tsrSlot = 1;
 }
 
 /* SSI get RX register */
@@ -1566,8 +1587,12 @@ void Dsp56001::Core::dsp_core_ssi_Receive_SCK()
 
 	/* Transmit the data */
 	if (S.ssi.crb_te && S.ssi.waitFrameTX == 0) {
-		/* Send value to crossbar */
-		S.ssi.transmit_value = value;
+		/* Send value to crossbar ; NeoST : créneau désactivé par TSR, STD en haute impédance
+		   (kSsiHighZ). Sinon TX, ou le mot précédent s'il n'a pas été réécrit ([B] UM
+		   § 11.3.2.3.5 : « the previous data (which is still present in the TX) will be
+		   retransmitted »). */
+		S.ssi.transmit_value = S.ssi.tsrSlot ? kSsiHighZ : value;
+		S.ssi.tsrSlot = 0;
 
 		/* generate interrupt */
 		dsp_set_interrupt(DSP_INTER_SSI_TRX_DATA, 1);
@@ -1955,6 +1980,8 @@ void Dsp56001::serialize(StateArchive& ar) {
     ar(q.crb_te); ar(q.crb_re); ar(q.crb_tie); ar(q.crb_rie);
     ar(q.TX); ar(q.RX); ar(q.transmit_value); ar(q.received_value);
     ar(q.waitFrameTX); ar(q.waitFrameRX); ar(q.dspPlay_handshakeMode_frame);
+    ar(q.tsrSlot);                       // v81
+    ar.check(q.tsrSlot <= 1, "Dsp56001: SSI TSR slot");
     // SCI (v78), placé avant les champs de fin dont les bancs connaissent la position.
     Core::State::Sci& k = s.sci;
     ar(k.anchor); ar(k.timerNext); ar(k.txTdreAt); ar(k.txEndAt); ar(k.rxIdleAt); ar(k.rxQuietFrom);
