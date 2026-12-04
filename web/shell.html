@@ -2002,7 +2002,13 @@
       var box = document.getElementById('drivesBox');
       box.hidden = !is68030;
       if (!is68030) return;
-      var hdName = '', cdName = '', upload = 0;
+      // hdPathCur / cdDirCur : fichiers du MEMFS que le cœur tient ouverts (disque dur monté,
+      // dossier du disque compact dans le lecteur). Le reste se libère aussitôt : une image
+      // refusée, le disque remplacé ou éjecté ne garde pas sa copie en mémoire (chaque CD
+      // laissait sinon son dossier /cdrom/N jusqu'à la fermeture de la page). Une sauvegarde
+      // d'état ne relit que le disque présent (identité et date de son fichier, CdRom).
+      var hdName = '', cdName = '', upload = 0, hdPathCur = '', cdDirCur = '';
+      function dropFile(p) { if (p && fsExists(p)) Module.FS.unlink(p); }
       function show() {
         document.getElementById('drivesInfo').textContent =
           (hdName ? 'disk: ' + hdName : 'no hard disk') + ' · ' + (cdName ? 'CD: ' + cdName : 'no CD');
@@ -2030,11 +2036,16 @@
             try { Module.FS.mkdir('/hdimg'); } catch (e) { /* déjà là */ }
             var path = '/hdimg/' + safe(f.name);
             Module.FS.writeFile(path, data[0]);
-            if (Module.ccall('neost_mount_hd', 'number', ['string'], [path]) === 1) {
-              hdName = f.name;
+            // neost_mount_hd démonte l'ancien disque avant de monter le nouveau : succès ou
+            // refus, l'ancien fichier n'est plus tenu (sauf s'il porte le même nom, réécrit).
+            var ok = Module.ccall('neost_mount_hd', 'number', ['string'], [path]) === 1;
+            if (hdPathCur !== path) dropFile(hdPathCur);
+            if (ok) {
+              hdName = f.name; hdPathCur = path;
               Module.setStatus('Hard disk ' + f.name + ' mounted, cold boot');
             } else {
-              Module.FS.unlink(path);
+              dropFile(path);
+              hdName = ''; hdPathCur = '';
               Module.setStatus('Hard disk image refused: ' + f.name);
             }
           } catch (e) { Module.setStatus('Cannot store the image (' + e + ')'); }
@@ -2045,7 +2056,8 @@
       document.getElementById('btnHdImgOff').addEventListener('click', function () {
         if (!ready) return;
         Module.ccall('neost_eject_hd');
-        hdName = '';
+        dropFile(hdPathCur);
+        hdName = ''; hdPathCur = '';
         show();
         focusScreen();
       });
@@ -2067,20 +2079,30 @@
             files.forEach(function (f, i) { Module.FS.writeFile(dir + '/' + f.name.replace(/[\/\\]/g, '_'), data[i]); });
             var rc = Module.ccall('neost_insert_cd', 'number', ['string'], [dir + '/' + main.name.replace(/[\/\\]/g, '_')]);
             if (rc) {
-              cdName = main.name;
+              fsRemoveTree(cdDirCur);            // l'ancien disque a quitté le lecteur
+              cdName = main.name; cdDirCur = dir;
               Module.setStatus(rc === 2 ? 'CD-ROM drive connected (SCSI ID 6), cold boot: ' + main.name
                                         : 'CD inserted: ' + main.name);
             } else {
+              fsRemoveTree(dir);                 // refusé : le disque en place reste
               Module.setStatus('CD refused: ' + main.name + ' (unreadable image, or the Atari locks the tray)');
             }
-          } catch (e) { Module.setStatus('Cannot store the CD (' + e + ')'); }
+          } catch (e) {
+            // Écriture interrompue (mémoire pleine) : rien de ce dossier n'est monté.
+            if (dir !== cdDirCur) { try { fsRemoveTree(dir); } catch (e2) { /* déjà parti */ } }
+            Module.setStatus('Cannot store the CD (' + e + ')');
+          }
           show();
           focusScreen();
         });
       });
       document.getElementById('btnCdEject').addEventListener('click', function () {
         if (!ready) return;
-        if (Module.ccall('neost_eject_cd', 'number', [], []) === 1) { cdName = ''; Module.setStatus('CD ejected'); }
+        if (Module.ccall('neost_eject_cd', 'number', [], []) === 1) {
+          fsRemoveTree(cdDirCur);
+          cdName = ''; cdDirCur = '';
+          Module.setStatus('CD ejected');
+        }
         else Module.setStatus('The Atari locks the CD tray');
         show();
         focusScreen();

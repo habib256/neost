@@ -2,15 +2,15 @@
 """Vérifie les shaders GLSL de NeoST sans RetroArch (packaging/libretro/shaders/shaders_glsl).
 
 Le pilote « gl » de RetroArch compile chaque passe deux fois (vertex, fragment)
-après avoir remplacé la ligne #version et inséré ses #define
-(gfx/drivers_shader/shader_glsl.c, gl_glsl_compile_shader @ master 2026-12) :
-  · GLES 2 : toute version devient « #version 100 » ;
-  · GLES 3 : « #version 130 » devient « #version 300 es » ;
-  · GL de bureau : la version du fichier (130) est gardée ;
-puis « #define VERTEX|FRAGMENT », « #define PARAMETER_UNIFORM » et un
-« #define <alias>_ALIAS » par alias du préréglage. Ce script rejoue exactement
-cela avec glslangValidator, pour ES 1.00, ES 3.00, GLSL 1.30 et 1.20 (le bureau
-GL 2.1 d'un Pi 3 sous Mesa), avec et sans PARAMETER_UNIFORM, avec et sans
+(gfx/drivers_shader/shader_glsl.c, gl_glsl_compile_shader @ v1.22.2). Une ligne
+#version du fichier serait gardée en GL de bureau (130 : refusé par le contexte GL 2.1
+de macOS, vu le 2026-12-05) et réécrite en GLES ; les passes générées n'en ont plus,
+et RetroArch n'en pose alors aucune en contexte ancien ou GLES (défaut du pilote :
+GLSL 1.10, ES 1.00), celle du contexte en profil core (1.40, 1.50, 3.30…). Puis
+« #define VERTEX|FRAGMENT », « #define PARAMETER_UNIFORM » et un
+« #define <alias>_ALIAS » par alias du préréglage. Ce script rejoue cela avec
+glslangValidator, pour ES 1.00, ES 3.00, GLSL 1.10, 1.20 (le bureau GL 2.1 d'un Pi 3
+sous Mesa), 1.30 et 1.50 (profil core), avec et sans PARAMETER_UNIFORM, avec et sans
 alias, puis lie vertex et fragment (accord des varyings et des précisions).
 Pour ES 1.00, les limites minimales de l'annexe A (boucles inductives à bornes
 constantes, indexation par constantes) sont imposées par un fichier de
@@ -39,8 +39,8 @@ sys.path.insert(0, str(HERE))
 import slang_to_glsl as gen  # noqa: E402
 
 ROOT = gen.ROOT
-TARGETS = [("es100", "#version 100\n"), ("es300", "#version 300 es\n"),
-           ("gl130", "#version 130\n"), ("gl120", "#version 120\n")]
+TARGETS = [("es100", "#version 100\n"), ("es300", "#version 300 es\n"), ("gl110", "#version 110\n"),
+           ("gl120", "#version 120\n"), ("gl130", "#version 130\n"), ("gl150", "#version 150\n")]
 
 
 def params_of(text):
@@ -74,9 +74,9 @@ def es100_config(glslang, tmp):
 def compile_pass(glslang, glsl, tmp, aliases, es100_conf):
     """Compile et lie une passe GLSL dans chaque configuration. Renvoie les échecs."""
     text = glsl.read_text()
-    if not text.startswith("#version 130\n"):
-        return [f"{glsl.name}: first line must be '#version 130' (RetroArch rewrites it)"]
-    program = text[len("#version 130"):]
+    if re.search(r"^\s*#\s*version", text, re.M):
+        return [f"{glsl.name}: no #version line expected (RetroArch picks the context's)"]
+    program = "\n" + text
     failures = []
     for target, version in TARGETS:
         for with_params in (True, False):

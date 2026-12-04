@@ -1,5 +1,31 @@
 # Changelog — NeoST
 
+## 2026-12-05 — Frontends du TT et du Falcon essayés pour de vrai
+
+- **Vrai GUI, piloté par `--heat-at`** (configuration isolée) : fenêtre *Chips* du TT (SCC,
+  SCSI, second MFP, SCU, NVRAM) et du Falcon (IDE, VIDEL, DSP56001 : pause, *Step DSP*,
+  point d'arrêt posé d'un clic puis retiré, reprise) ; NVRAM du Falcon écrite sous TOS 4.04 :
+  langue France → bureau en français au reset, mode `$001A` → démarrage en 640 × 480. Page
+  Hard disks d'un TT dont une cartouche forgée verrouille le tiroir (PREVENT) : `.cue` refusée,
+  éjection forcée, `.cue` insérée, liste *CD audio*. Page Memory : TT-RAM de 32 Mio sous TOS
+  3.06 (« TT RAM 32768 KB », `ramtop` = `$03000000` dans la vue mémoire, qui lit aussi la
+  TT-RAM à `$01000000`, comme l'explorateur de bitmaps).
+- **TT-RAM jusqu'à 1 024 Mio partout** : `tt_ram=` de `neost.cfg` et `neost_tt_ram` de
+  libretro acceptent, comme `--tt-ram`, tout multiple de 4 Mio jusqu'à 1 024 (une grammaire,
+  `parseTtRamMiB`) ; la page Memory propose 512 et 1 024 Mio et garde un bouton pour une autre
+  taille lue dans `neost.cfg`. La barre d'état du TT dit « 2 MB + 32 MB TT ».
+- **Page web** : les fichiers d'un CD remplacé, refusé ou éjecté, et d'un disque dur
+  remplacé, quittent le système de fichiers de la page (ils y restaient jusqu'à sa fermeture).
+  `check_web_jspi.mjs` complet vert, six contrôles de plus, dont quatre sur le
+  système de fichiers (en échec sur la page d'avant).
+- **Shaders GLSL de libretro sans `#version`.** Dans RetroArch 1.22.2 (pilote gl, macOS), le
+  contexte GL 2.1 refusait `#version 130` et RetroArch retombait sur son shader de base.
+  `check_glsl.py` compile aussi en GLSL 1.10 et 1.50. Contrepartie : sous GLES 3, RetroArch
+  ne pose plus `300 es` et les passes compilent en ES 1.00 (LIBRETRO.md). Le Falcon y a démarré sur une liste
+  `.m3u` (`.ide` + `.cue`) ; la fenêtre gl s'est figée avant le bureau complet.
+- **Non fait** : APK Android (pas de JDK 17 sur ce Mac, téléchargement refusé) ; émulateur
+  Android ; capture du bureau Falcon avec le shader GLSL corrigé.
+
 ## 2026-12-04 — Cycles de bus du 68030 sur le Falcon et le TT
 
 - **Chaque cycle physique du 68030 paie sa durée.** Moira comptait un cycle de deux

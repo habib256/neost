@@ -2,6 +2,7 @@
 //  AppConfig.cpp — implémentation. Voir AppConfig.hpp pour la raison d'être.
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
+#include "core/MachineType.hpp"  // parseTtRamMiB
 #include "util/ConfigPath.hpp"
 #include "util/Log.hpp"
 #include "util/MouseScale.hpp"   // bornes partagées avec le curseur
@@ -380,12 +381,13 @@ void parseConfigLine(Config& c, std::string line) {
     else if (line.rfind("mem=", 0)  == 0) c.mem  = line.substr(4);
     else if (line.rfind("tt_floppy=", 0) == 0) c.ttFloppyDd = line.substr(10) == "dd";
     else if (line.rfind("tt_ram=", 0) == 0) {
-        const auto size = line.substr(7);
-        // 4m, 16m (cartes d'Atari) ; 32m à 256m (cartes de tiers, cf. Machine::setTtRamSize).
-        int mib = 0;
-        for (int v : {4, 16, 32, 64, 128, 256})
-            if (size == std::to_string(v) + "m") mib = v;
-        c.ttRamMiB = mib;
+        // 4m, 16m (cartes d'Atari) ; tout multiple de 4 Mio jusqu'à 1024m (cartes de tiers,
+        // cf. Machine::setTtRamSize), comme --tt-ram. Valeur invalide → pas de TT-RAM, annoncé.
+        const int mib = parseTtRamMiB(line.substr(7));
+        if (mib < 0)
+            neost::log::err("[config] unknown tt_ram \"%s\" → 0 (valid: 0, or a multiple of 4m up to 1024m)\n",
+                            line.substr(7).c_str());
+        c.ttRamMiB = mib < 0 ? 0 : mib;
     }
     else if (line.rfind("fpu=", 0)  == 0) c.fpu  = (line.substr(4) == "1");
     else if (line.rfind("fpu_model=", 0) == 0) c.fpuModel = line.substr(10) == "68881" ? "68881" : "68882";

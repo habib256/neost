@@ -967,9 +967,12 @@ static void drawStatusBar(App& A, Frame& F) {
             : std::string("Emulated machine model");
         // RAM : la taille RÉELLEMENT installée (pas une liste de noms de cfg.mem,
         // qui retombait sur « 4 MB » pour toute valeur inconnue — 2176k, 2560k).
-        const std::string ram = ramDisplayName(machine.bus.ram.size());
+        // TT : la TT-RAM s'y ajoute (« 2 MB + 32 MB TT ») ; la barre ne disait que la ST-RAM.
+        std::string ram = ramDisplayName(machine.bus.ram.size());
+        if (!machine.bus.ttRam.empty())
+            ram += " + " + std::to_string(machine.bus.ttRam.size() >> 20) + " MB TT";
         seg(mdl, kCfgMachine, mdlTip.c_str(), mdlForced);
-        seg(ram, kCfgMem,     "Installed ST-RAM");
+        seg(ram, kCfgMem,     machine.bus.ttRam.empty() ? "Installed ST-RAM" : "Installed ST-RAM + TT-RAM");
         seg(fs::path(cfg.rom).stem().string(), kCfgRom, "TOS image in ROM");
         // Le balayage est DÉDUIT de la ROM ; on le signale en orange en 60 Hz, la
         // configuration qui déchire les démos européennes.

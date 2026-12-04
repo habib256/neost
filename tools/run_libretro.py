@@ -1144,6 +1144,23 @@ def swap_pairs(data):
     return bytes(out)
 
 
+def case_tt_ram_option(module, work):
+    """TT : neost_tt_ram propose les tailles du headless jusqu'à 1 024 Mio (cartes de tiers) ;
+    64 Mio posés, EmuTOS 512 Kio voit la TT-RAM ($5A4 = fin de la TT-RAM, $5A8 = $1357BD13)."""
+    c, media = emutos512_core(module, work, "tt", {"neost_tt_ram": "64m"})
+    if c is None:
+        return "skipped: roms/etos512us.img absent"
+    assert c.load(None), c.messages
+    values = c.option_defs.get("neost_tt_ram", [])
+    assert values[-2:] == ["512m", "1024m"], values
+    c.run(600)
+    ram = c.ram()
+    ramtop, valid = int.from_bytes(ram[0x5A4:0x5A8], "big"), int.from_bytes(ram[0x5A8:0x5AC], "big")
+    assert (ramtop, valid) == (0x01000000 + (64 << 20), 0x1357BD13), f"ramtop ${ramtop:08X} ramvalid ${valid:08X}"
+    c.close()
+    return f"options up to {values[-1]}; 64m: ramtop ${ramtop:08X}, ramvalid ${valid:08X}"
+
+
 def case_scsi_targets(module, work):
     """TT : une liste .m3u de deux disques SCSI monte les cibles 0 et 1 (copie privée
     chacune) ; EmuTOS en fait C: et D:. L'état se reprend avec les deux calques."""

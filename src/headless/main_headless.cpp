@@ -2534,13 +2534,9 @@ int main(int argc, char** argv) {
             const char* v = next(a);
             ttRamFromCfg = false;
             // Atari : 4m ou 16m ; cartes tierces : tout multiple de 4 Mio jusqu'à 1024m
-            // (cf. Machine::setTtRamSize).
-            char* end = nullptr;
-            const long mb = std::strtol(v, &end, 10);
-            if (!std::strcmp(v, "0")) ttRamBytes = 0;
-            else if (end && end != v && (*end == 'm' || *end == 'M') && end[1] == 0
-                     && mb > 0 && mb <= 1024 && mb % 4 == 0)
-                ttRamBytes = std::size_t(mb) << 20;
+            // (cf. Machine::setTtRamSize) ; grammaire commune avec neost.cfg (parseTtRamMiB).
+            const int mb = parseTtRamMiB(v);
+            if (mb >= 0) ttRamBytes = std::size_t(mb) << 20;
             else badArg(a, v, "0, 4m, 16m, or a multiple of 4m up to 1024m (third-party cards)");
         }
         else if (!std::strcmp(a, "--tt-floppy")) {
