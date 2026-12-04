@@ -863,6 +863,7 @@ private:
     bool nativeTiming() const { return ttFrame_ || videlFrame_; }
     void beginVidelFrame();
     void finishVidelFrame();
+    void blankVidelFrame();
     Geometry ttGeometry_{};
     unsigned ttResolution_ = 0;
     int ttWidth_ = 0, ttDepth_ = 0, ttPitch_ = 0;

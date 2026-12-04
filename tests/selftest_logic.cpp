@@ -1278,6 +1278,22 @@ static void testTosImageLoad() {
         checkBool("Falcon : autre coprocesseur refusé", falcon.loadState(state.data(), state.size()), false);
         falcon.bus.setFpuPresent(false);
         checkBool("Falcon : même configuration acceptée", falcon.loadState(state.data(), state.size()), true);
+        // Couche invalide (LWD = 0) sous une cadence valide : écran noir, pas l'image ST du
+        // Shifter, jamais rendue sur Falcon (relecture du 2026-12-04).
+        {
+            auto w16 = [&](uint32_t a, uint16_t v) {
+                falcon.bus.write8(a, uint8_t(v >> 8)); falcon.bus.write8(a + 1, uint8_t(v));
+            };
+            w16(0xFF82C0, 0x0186); w16(0xFF82C2, 0x0008);
+            w16(0xFF8282, 0x00C6); w16(0xFF82A2, 0x0419);   // VGA 640 × 480 (TOS 4.04)
+            w16(0xFF8210, 0x0000);                           // LWD = 0
+            falcon.runFrame(); falcon.runFrame();
+            const bool cadence = falcon.bus.videl().frameTiming().valid;
+            const uint32_t* px = falcon.shifter.pixels();
+            bool black = falcon.shifter.hasNativeFrame();
+            for (int i = 0; black && i < 640 * 480; i += 997) black = px[i] == 0xFF000000u;
+            checkBool("Falcon : LWD = 0 sous une cadence valide, écran noir", cadence && black, true);
+        }
         // Le Crossbar suit le quartz choisi après la construction (headless --quartz, GUI).
         falcon.setClocks(neost::pacing::Quartz::Q32216, 0);
         checkBool("Falcon : Crossbar au quartz NTSC", falcon.xbar.unitsPerSecond() == neost::pacing::busHzExact(), true);

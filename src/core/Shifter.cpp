@@ -802,11 +802,12 @@ void Shifter::serializeVidelFrame(StateArchive& ar) {
     ttFrame_ = false;
     Videl& v = bus_.videl();
     const Videl::Layout& L = v.frameLayout();
-    if (!videlFrame_ || !v.hasPicture()) {
+    if (!videlFrame_) {
         nativeFrame_.clear();
         nativeWidth_ = nativeHeight_ = 0;
         return;
     }
+    if (!v.hasPicture()) { blankVidelFrame(); return; }
     nativeFrame_ = v.picture();
     nativeWidth_ = v.pictureWidth();
     nativeHeight_ = v.pictureHeight();
@@ -846,12 +847,27 @@ void Shifter::beginVidelFrame() {
     videlHz_ = m == Mode::High ? 71 : (sy & 2) ? 50 : 60;
 }
 
+// Couche du VIDEL invalide (LWD = 0, largeur nulle) avec une cadence valide : aucune
+// donnée lue. L'image ST du Shifter, jamais rendue sur Falcon, ne doit pas réapparaître
+// (relecture du 2026-12-04). [F] Écran noir de 640 × 480 : la couleur réelle de la bordure
+// dans ce cas n'est pas relevée. Taille fixe, pour qu'une reprise d'état (l'image n'est
+// pas dans l'état) rende la même chose que l'exécution continue.
+void Shifter::blankVidelFrame() {
+    constexpr int w = 640, h = 480;
+    nativeFrame_.assign(std::size_t(w) * std::size_t(h), 0xFF000000u);
+    nativeWidth_ = w;
+    nativeHeight_ = h;
+    nativeActiveX_ = nativeActiveY_ = 0;
+    nativeActiveW_ = w;
+    nativeActiveH_ = h;
+}
+
 void Shifter::finishVidelFrame() {
     Videl& v = bus_.videl();
     const Videl::Layout& L = v.frameLayout();
     if (!videlCadence_) v.renderAll(bus_.ram.data(), bus_.ram.size());
     v.finishFrame();
-    if (!v.hasPicture()) { nativeFrame_.clear(); nativeWidth_ = nativeHeight_ = 0; return; }
+    if (!v.hasPicture()) { blankVidelFrame(); return; }
     nativeFrame_ = v.picture();
     nativeWidth_ = v.pictureWidth();
     nativeHeight_ = v.pictureHeight();

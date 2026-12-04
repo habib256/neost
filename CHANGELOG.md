@@ -91,6 +91,10 @@
 - **Reconfiguration Falcon → autre machine.** L'échéance `Scheduler::DSP` d'une tranche en
   vol est annulée comme celle du Crossbar ; elle tirait une fois après la bascule
   (`tests/dsp56001_logic.cpp`).
+- **VIDEL sans couche lisible.** Une largeur de ligne nulle (LWD = 0) sous une cadence
+  valide vidait l'image du VIDEL, et l'interface retombait sur l'image ST du Shifter, jamais
+  rendue sur Falcon. L'écran est désormais noir, en 640 × 480 ([F] couleur de bordure non
+  relevée) ; la reprise d'un état rend la même image (`tests/selftest_logic.cpp`).
 
 ## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
 
