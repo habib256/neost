@@ -95,14 +95,48 @@ void testTt() {
     int64_t st = 0, fast = 0;
     for (int i = 0; i < 8; i += 2) { st += d[i]; fast += d[8 + i]; }
     // 32 MHz, 4 horloges par cycle d'ordonnanceur. TT-RAM : 4 horloges. ST-RAM : attente
-    // du créneau puis 8 horloges, soit 2 à 6 cycles d'ordonnanceur de plus par lecture.
+    // du créneau (0 à 15 horloges) puis 8 horloges, soit 4 à 19 horloges de plus par lecture.
+    // Les phases des quatre lectures sont fixées par le programme : l'encadrement 8-24 n'en
+    // admet qu'une partie, et rejette le modèle sans créneau (différence nulle).
     expect(st - fast >= 4 * 2 && st - fast <= 4 * 6, "TT : 4 lectures en ST-RAM coûtent 8 à 24 cycles de bus de plus", st - fast);
 }
+}
+
+void testFalconCacheCase() {
+    // Patch NeoST de Moira (extern/moira/NEOST_VENDOR.md, 2026-12-04), caches actifs, second
+    // tour d'une boucle : aucun cycle de bus, seule la table compte.
+    // [B] MC68030 UM 3e éd. § 11.6.15 : BRA (Bcc pris) 6 horloges, cas cache.
+    // [B] UM § 11.4 règle 1c : fea (xxx).W (queue 2) servi par le cache de données, une
+    //   horloge de moins. Moira compte TST.W (xxx).W 6 : 5 avec la remise.
+    Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
+    m.bus.rom = romWith({
+        0x46FC, 0x2700,                     // E00030 move #$2700,sr
+        0x11FC, 0x0021, 0x8007,             // E00034 move.b #$21,$ffff8007.w (16 MHz)
+        0x203C, 0x0000, 0x0101,             // E0003A move.l #$0101,d0 (EI + ED)
+        0x4E7B, 0x0002,                     // E00040 movec d0,cacr
+        0x7201,                             // E00044 moveq #1,d1
+        0x4A78, 0x1000,                     // E00046 tst.w $1000.w
+        0x4A78, 0x1000,                     // E0004A tst.w $1000.w
+        0x6002,                             // E0004E bra.b E00052
+        0x4E71,                             // E00050 nop (sauté)
+        0x51C9, 0xFFF2,                     // E00052 dbf d1,E00046
+        0x60FE,                             // E00056 bra *
+    });
+    m.bus.romBase = 0xE00000;
+    m.freezeHostClocks();
+    m.reset();
+    stepTimes(m, 5 + 4);                     // préparation et premier tour (remplissage)
+    const auto d = stepTimes(m, 4);
+    expect(m.cpu.pc() == 0xE00056, "Falcon caches : sortie de boucle", m.cpu.pc());
+    // 16 MHz : 2 horloges par cycle d'ordonnanceur. Sans le patch : 6 + 6 et 10 horloges.
+    expect(d[0] + d[1] == 5, "Falcon caches : 2 x TST.W (xxx).W servis par le cache = 10 horloges", d[0] + d[1]);
+    expect(d[2] == 3, "Falcon caches : BRA.B = 6 horloges", d[2]);
 }
 
 int testBus030Cycles() {
     g_fail = 0;
     testFalcon();
+    testFalconCacheCase();
     testTt();
     return g_fail;
 }

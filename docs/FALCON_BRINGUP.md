@@ -329,7 +329,7 @@ NVRAM partagée) :
 
 | Boucle (+ `addq.l`/`cmp.l $466.w`/`bne`) | NeoST avant | NeoST après | Écart attendu | Hatari |
 | --- | ---: | ---: | ---: | ---: |
-| vide (tout en cache) | 14,07 | 14,09 | 0 | 8,03 |
+| vide (tout en cache) | 14,07 | 14,09 | 0 (`$466` mal aligné : à cheval sur deux mots longs, pas de remise) | 8,03 |
 | `move.l (a0),(a1)` en ST-RAM | 22,12 | 27,18 | +6 écriture, −1 remise | 10,04 |
 | 4 × `move.w (a0),d2`, cache de données coupé | 38,20 | 52,37 | 4 × 2 + 6 (`cmp.l`) | 26,47 |
 | 4 × `move.l (a0),d2`, cache de données coupé | 38,20 | 68,48 | 4 × 6 + 6 | 40,18 |
@@ -339,9 +339,13 @@ NVRAM partagée) :
 | `move.b $fffffa01.w,d2` | 28,15 | 30,21 | +2 | 12,05 |
 | vide, sans aucun cache | 32,20 | 44,38 | 4 mots × 1 + 6 + prélecture | 40,23 |
 
+Le générateur de `BUS030.PRG` n'est pas versionné : le tableau se relit, il ne se rejoue
+pas depuis le dépôt.
+
 Gardes : `testBus030Cycles` (`tests/bus030_logic.cpp`, différences mot/mot long à 8 et
-16 MHz, ST-RAM contre TT-RAM du TT) et `testFalconHostBusCycles` (le port hôte comparé à la
-ST-RAM).
+16 MHz ; BRA et remise du cache de données au second tour d'une boucle, caches actifs ;
+ST-RAM contre TT-RAM du TT) et `testFalconHostBusCycles` (le port hôte comparé à la
+ST-RAM). Entracte, média privé, reste le seul juge chiffré venu du fer.
 
 ## VIDEL
 
