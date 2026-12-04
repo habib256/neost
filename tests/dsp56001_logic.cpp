@@ -857,6 +857,13 @@ void testFalconWiring() {
     m.bus.write8(0xFFA200, 0x00);
     m.bus.write8(0xFF8800, 14); m.bus.write8(0xFF8802, 0xFF);          // IOA4 = 1
     check("Falcon : IOA4 = 1 remet le DSP en reset", uint64_t(m.dsp.runState()), uint64_t(Dsp56001::Run::Reset));
+    // Reconfiguration Falcon → STE avec une tranche DSP en vol : l'échéance est annulée
+    // (relecture du 2026-12-04 : elle tirait une fois après la bascule).
+    m.bus.write8(0xFF8800, 14); m.bus.write8(0xFF8802, 0xEF);          // IOA4 = 0
+    m.bus.write8(0xFFA200, 0x01);                                      // ICR : RREQ → tranche armée
+    check("Falcon : tranche DSP armée", m.sched.rawCyclesUntil(Scheduler::DSP) != INT64_MIN, 1);
+    m.reconfigure(512u * 1024, CpuCore::Moira, MachineType::Ste);
+    check("Falcon → STE : tranche DSP annulée", m.sched.rawCyclesUntil(Scheduler::DSP) == INT64_MIN, 1);
     Machine ste(512u * 1024, CpuCore::Moira, MachineType::Ste);
     check("STE : pas de DSP", ste.bus.dsp == nullptr, 1);
 }

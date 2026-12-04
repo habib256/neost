@@ -270,6 +270,7 @@ public:
         bus.dsp         = machineHasDsp(machine) ? &dsp : nullptr;
         bus.crossbar    = machineHasCrossbar(machine) ? &xbar : nullptr;
         if (!bus.crossbar) sched.cancel(Scheduler::XBAR);
+        if (!bus.dsp) sched.cancel(Scheduler::DSP);   // tranche du DSP d'un Falcon quitté
         xbar.reset();
         xbar.setUnitsPerSecond(neost::pacing::busHzExact());   // quartz courant (cf. setClocks)
         powerOnDsp();

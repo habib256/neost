@@ -88,6 +88,9 @@
   octets) ; aucune source primaire ne décrit le MODE SENSE d'un disque ACSI. La comparaison
   de VERIFY ne se déclenche plus que sur le bus SCSI. Test du contenu de la page 04h sur les
   deux bus (`tests/acsi_transfer_logic.cpp`).
+- **Reconfiguration Falcon → autre machine.** L'échéance `Scheduler::DSP` d'une tranche en
+  vol est annulée comme celle du Crossbar ; elle tirait une fois après la bascule
+  (`tests/dsp56001_logic.cpp`).
 
 ## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
 
