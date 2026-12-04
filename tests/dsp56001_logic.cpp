@@ -868,6 +868,63 @@ void testFalconWiring() {
     check("STE : pas de DSP", ste.bus.dsp == nullptr, 1);
 }
 
+// Ordre DSP ↔ Crossbar dans la machine. Le 68030 lit le port hôte en cours d'instruction :
+// le DSP est rattrapé à `liveNow`, au-delà d'un créneau du Crossbar que le Scheduler n'a
+// pas encore servi. Le DSP voyait alors le chargement de l'émission (TDE, TFS) en retard,
+// ne répondait au mot 0 qu'après la date du mot 1, et l'émission répétait un mot. Constat
+// logiciel : EPlay 1.69 (MP3 sur le DSP, voies inversées un paquet durant). Machine::syncDsp
+// mène désormais le Crossbar à `liveNow` avant le DSP. Programme : mode réseau à deux mots,
+// interruption rapide d'émission (`movep r7,x:TX` puis `move (r7)+n7`) ; émission du DSP →
+// DMA enregistrement ; le flux enregistré doit compter sans répétition.
+void testFalconSsiOrder() {
+    Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
+    m.hardReset();
+    m.bus.write8(0xFF8800, 14); m.bus.write8(0xFF8802, 0xEF);          // IOA4 = 0 : DSP libéré
+    m.dsp.skipBootstrap();
+    auto put = [&](uint16_t at, std::initializer_list<uint32_t> ws) {
+        for (uint32_t w : ws) m.dsp.poke(Dsp56001::P, at++, w);
+    };
+    put(0x00, {enc::jmp(0x50)});
+    put(0x10, {enc::movepReg(true, DSP_REG_R7, 0x2f), enc::rupd(0x0f)});   // TX ; (r7)+n7
+    put(0x50, {enc::movei(DSP_REG_N7), 0x000100, enc::movei(DSP_REG_R7), 0x000100,
+               enc::movepImm(0x21), 0x0001f8,          // PCC : SSI
+               enc::movepImm(0x2c), 0x004100,          // CRA : 16 bits, deux mots par trame
+               enc::movepImm(0x2d), 0x005800,          // CRB : TIE, TE, mode réseau
+               enc::movepImm(0x3f), 0x003000,          // IPR : SSI au niveau 2
+               enc::andi(0, 0xfc), enc::jmp(0x5d)});
+    m.dsp.setPc(0);
+    // Liaison : émission DSP (25,175 MHz, sans handshake) → DMA enregistrement, 16 bits.
+    auto w8 = [&](uint32_t a, uint8_t v) { m.bus.write8(0xFF8900 | a, v); };
+    w8(0x35, 1); w8(0x30, 0x00); w8(0x31, 0x90); w8(0x32, 0x00); w8(0x33, 0x0b); w8(0x21, 0x40);
+    w8(0x01, 0x80);                                                    // registres d'enregistrement
+    w8(0x03, 0x01); w8(0x05, 0x00); w8(0x07, 0x00);
+    w8(0x0f, 0x01); w8(0x11, 0x01); w8(0x13, 0x00);
+    w8(0x01, 0x90);                                                    // enregistrement
+    // Le 68030 lit l'ISR toutes les 30 unités (120 cycles du DSP, plus d'un mot de 81),
+    // à une date que le Scheduler n'a pas encore servie.
+    int64_t live = -1;
+    m.sched.setLiveClock([&] { return live >= 0 ? live : m.sched.now(); });
+    int64_t t = m.sched.now();
+    for (int i = 0; i < 400; ++i) {
+        t += 30;
+        live = t;
+        (void)m.bus.read8(0xFFA202);
+        live = -1;
+        m.sched.syncTo(t);
+    }
+    auto rec = [&](int i) { return int(m.bus.read8(0x10000 + 2 * i)) << 8 | m.bus.read8(0x10001 + 2 * i); };
+    int i0 = 0;
+    while (i0 < 64 && rec(i0) == 0) ++i0;
+    bool ok = i0 < 16;
+    int bad = -1;
+    for (int i = i0 + 1; i < 96 && ok; ++i)
+        if (rec(i) != rec(i - 1) + 1) { ok = false; bad = i; }
+    check("Falcon : émission du SSI sans mot répété quand le 68030 rattrape le DSP", ok, 1);
+    if (!ok) std::printf("    i0 = %d, premier écart à %d : $%04x après $%04x ; rec %d, pc $%04x, cnt $%02x%02x%02x, now %lld\n", i0, bad,
+                         bad > 0 ? rec(bad) : 0, bad > 0 ? rec(bad - 1) : 0, int(m.xbar.recording()), m.dsp.pc(),
+                         m.bus.read8(0xFF8909), m.bus.read8(0xFF890B), m.bus.read8(0xFF890D), (long long)m.sched.now());
+}
+
 }  // namespace
 
 // États hostiles (relecture du 2026-12-04) : sources d'interruption hors domaine, horloge
@@ -949,6 +1006,7 @@ int testDsp56001() {
     testSerialize();
     testSpinSkip();
     testFalconWiring();
+    testFalconSsiOrder();
     testHostileStates();
     return g_failures;
 }
