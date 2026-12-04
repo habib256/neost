@@ -464,6 +464,25 @@ faux. Verdicts titre par titre : `docs/CASE_STUDIES.md` § *Démos Falcon et TT*
 | Monscape | Escape, 2022 | TT 4 Mio, moniteur ECL | <http://files.dhs.nu/party/sommarhack2022/demo/monscape.zip> | `d8511d8d84a7d72393e024b383151e8ef2c19a856935594bb65a2f954d44ea5b` |
 | Elegant Machinery | Evolution, 2019 | TT | <http://files.dhs.nu/files_demo/elegant.zip> | `3287f3a211b0bba7efc3dbe5d3134b9e70076a5a8a4dc2a726df0b083a52cfda` |
 
+## Falcon — DSP56001 et Crossbar
+
+Juges réels libres du DSP, jamais versionnés (dossier neuf du scratch à chaque essai).
+
+| Logiciel | Source, licence, empreinte | Résultat (2026-12-04, TOS 4.04, 4 Mio, VGA 640 × 480) |
+|---|---|---|
+| EPlay 1.69 (AERA, Erez Yaary) | <https://github.com/whomper/EPlay/releases/download/v1.69/eplay-1.69.zip> ; GPL v2 (dépôt `whomper/EPlay`) ; SHA-256 `634a3a234004129ef5439039151f900136dca5b6d46c09b2b117f2346b25931a` | MP3 (décodé sur le DSP) et WAV 44,1 kHz (rééchantillonné sur le DSP, entrée par le DMA et le SSI) : tons exacts, sans inversion des voies, égaux à l'oracle Hatari a03cd7c3 après deux corrections ([guide Falcon](FALCON_BRINGUP.md#dsp56001-dans-la-machine)). Non essayés : VGM/OPL sur le DSP, radio, sortie FDI. |
+
+Recette (scratch) : un dossier GEMDOS C: avec `EPLAY\` (contenu du zip), un fichier
+son forgé par `ffmpeg` (sinusoïdes de fréquences distinctes par voie), et un lanceur
+`RUN.PRG` qui fait `Pexec(0, "C:\EPLAY\EPLAY.PRG", fichier)` comme un dépôt sur le
+programme. Depuis le 2026-12-04 l'INF virtuel de `--auto` prend le mode de démarrage de la
+NVRAM (640 × 480 en VGA) : `neost-headless roms/tos404.img --machine falcon --mem 4m
+--gemdos C --gemdos-ro --auto 'C:\RUN.PRG' --frames 3400 --sound-dump x.wav` (MP3 : 12 s
+de ton sans inversion). Avant, il imposait la basse résolution ST, et EPlay exige 640
+points : une disquette A: portait un `NEWDESK.INF` (`#Z 01 C:\RUN.PRG@`, `#E 18 04 00 06
+00 1A …`). Hatari : `--harddrive C --disk-a inf.st --sound 48000`, piste son de l'AVI. Le son
+commence vers 26 s chez NeoST, 48 s chez Hatari.
+
 ## Suite headless NeoST (`tools/run_etalons.py`)
 
 Infra de non-régression par captures PPM (déterministe, sans GUI) :

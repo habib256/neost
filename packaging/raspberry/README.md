@@ -212,6 +212,14 @@ NEOST_EXTRA_ARGS=               # ex. --kiosk-monitor 1
 
 Après modification : `sudo systemctl restart neost-kiosk@pi`.
 
+**Borne TT030 ou Falcon030** (profils expérimentaux) : `NEOST_ROM=roms/etos512fr.img` (ou
+`etos512us.img`, ou un TOS 3.06 / 4.04 personnel) et `machine=tt` ou `machine=falcon` dans
+`/opt/neost/neost.cfg`, avec `mem=4m` (TT : 2m, 4m, 10m ; Falcon : 1m, 4m, 14m). Les clés et
+le menu sont ceux de [docs/KIOSK.md](../../docs/KIOSK.md#tt030-et-falcon030). ⚠ Jamais
+essayé sur un Pi : le 68030 et le DSP du Falcon coûtent bien plus cher qu'un ST, et la
+cadence n'y est pas mesurée (item TODO « TT030 et Falcon030 hors du bureau :
+essais réels »).
+
 **`NEOST_AUDIO_LATENCY`** correspond à l'option `--audio-latency` de NeoST
 (défaut 85 ms, borné `[20, 250]` dans `Audio::setLatencyMs`). C'est le coussin
 que le thread d'émulation doit maintenir dans l'anneau. Un underrun coûte un

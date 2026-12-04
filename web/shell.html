@@ -265,6 +265,8 @@
           <option value="megast">Atari Mega ST</option>
           <option value="ste">Atari STE</option>
           <option value="megaste">Atari Mega STE</option>
+          <option value="tt">Atari TT030 (experimental)</option>
+          <option value="falcon">Atari Falcon030 (experimental)</option>
         </select>
         <select id="memSel" title="ST-RAM size (reloads the page)">
           <option value="256k">256 KB</option>
@@ -274,6 +276,13 @@
           <option value="2176k">2176 KB</option>
           <option value="2560k">2.5 MB</option>
           <option value="4m">4 MB</option>
+          <option value="10m">10 MB</option>
+          <option value="14m">14 MB</option>
+        </select>
+        <select id="monitorSel" hidden title="Falcon030 colour monitor (reloads the page). Monochrome is the Screen button.">
+          <option value="vga">VGA monitor</option>
+          <option value="rgb">RGB monitor</option>
+          <option value="tv">TV</option>
         </select>
         <select id="romSel" title="ROM / TOS (swap + reset)"></select>
         <button id="btnReset" title="Cold reset: wipes ST-RAM, so TOS boots from scratch (power-cycle)">Reset</button>
@@ -414,7 +423,7 @@
       <li><b>Drag and drop</b>: drop a <code>.st</code> / <code>.msa</code> / <code>.dim</code> / <code>.stx</code> / <code>.ipf</code> image onto the screen to <b>insert</b> it in A: without a reset — that is how you swap to "disk 2" mid-game. Hold <kbd>Shift</kbd> while dropping to mount it <b>and reboot</b>.</li>
       <li><b>Your floppies live in this page only</b>: what the ST writes to them (saved games…) is lost when the page is closed or reloaded. <b>⤓ Download A:</b> saves the floppy in A: with its writes (for <code>.stx</code>/<code>.ipf</code>, which are never rewritten, it saves the <code>.wd1772</code> file that holds the writes — Hatari reads it too).</li>
       <li><b>Hard disk (GEMDOS)</b>: <b>Folder as C:…</b> and <b>Folder as D:…</b> copy a folder of your computer into the page and show it to the ST as a hard disk — tools on C:, your work on D:, for example. <b>Empty D:</b> gives a blank D:. <b>Start at boot</b> names a program the desktop launches at each boot (<code>C:\DEVPAC\DEVPAC.PRG</code>). Each change reboots the ST. Nothing is uploaded, and <b>the files live in this page only</b>: <b>⤓ Download C:/D: (.zip)</b> saves them, with what the ST wrote, before you close or reload it; <b>Load .zip…</b> brings such an archive back next time. A teacher can also give a link that sets everything up: <code>index.html?machine=st&amp;mem=1m&amp;mono=1&amp;hd=course.zip&amp;boot=C:\DEVPAC\DEVPAC.PRG</code> loads <code>course.zip</code> (served next to the page, with <code>C/</code> and <code>D/</code> folders) and starts the program. Pages that embed NeoST can do the same from JavaScript (README, "GEMDOS drives for pages embedding NeoST").</li>
-      <li><b>Machine &amp; RAM</b>: fixed when the machine is built → changing them reloads the page (URL parameters <code>?machine=</code> and <code>?mem=</code>, shareable). You are asked first when a floppy of yours is in use.</li>
+      <li><b>Machine &amp; RAM</b>: fixed when the machine is built → changing them reloads the page (URL parameters <code>?machine=</code> and <code>?mem=</code>, shareable). The TT030 and the Falcon030 are experimental; they start on EmuTOS 512 KB, and the Falcon030 has a monitor choice (<code>?monitor=vga|rgb|tv</code>; monochrome is the Screen button). You are asked first when a floppy of yours is in use.</li>
       <li><b>Sound</b>: browsers require a user gesture — the first click or key press anywhere on the page unlocks audio (YM2149 + STE DMA + drive noises).</li>
     </ul>
   </details>
@@ -498,7 +507,20 @@
     // dans le badge sous l'écran et utilisés pour préselectionner la bonne ROM.
     var urlParams = new URLSearchParams(location.search);
     var machineParam = urlParams.get('machine') || 'st';
-    var memParam = urlParams.get('mem') || '1m';
+    var memParam = urlParams.get('mem') || '';
+    // TT030 et Falcon030 (profils expérimentaux, 2026-12-04) : leurs tailles de RAM ne
+    // sont pas celles du ST. [B] TT030 Field Service Manual § 2.2.4 : 2, 4 ou 10 Mo de
+    // ST-RAM ; [B] Falcon030 Service Guide C303062-001 § 1.0-1.1 : 1, 4 ou 14 Mo. Une
+    // taille hors liste (lien d'un ST, ?mem absent) prend 4 Mo, comme le cœur
+    // (machineRamBytes) et le headless : le badge dit alors la vraie taille.
+    var MEM_BY_MACHINE = { tt: ['2m', '4m', '10m'], falcon: ['1m', '4m', '14m'] };
+    var MEM_ST = ['256k', '512k', '1m', '2m', '2176k', '2560k', '4m'];
+    var is68030 = (machineParam === 'tt' || machineParam === 'falcon');
+    var memAllowed = MEM_BY_MACHINE[machineParam] || MEM_ST;
+    if (!memParam) memParam = is68030 ? '4m' : '1m';     // ?mem absent : défaut du cœur
+    if (memAllowed.indexOf(memParam) < 0) memParam = is68030 ? '4m' : memParam;
+    // Moniteur couleur du Falcon (straps de $FF8006, lus par le TOS) : ?monitor=vga|rgb|tv.
+    var monitorParam = urlParams.get('monitor') || 'vga';
 
     // ===== Démos embarquées ======================================================
     // Chacune démarre dans la configuration où elle a été JOUÉE sous EmuTOS (le seul TOS
@@ -552,9 +574,11 @@
     }
     var isSteFamily = (machineParam === 'ste' || machineParam === 'megaste');
 
-    var MACHINE_LABELS = { st: 'ST', megast: 'Mega ST', ste: 'STE', megaste: 'Mega STE' };
+    var MACHINE_LABELS = { st: 'ST', megast: 'Mega ST', ste: 'STE', megaste: 'Mega STE',
+                           tt: 'TT030 (experimental)', falcon: 'Falcon030 (experimental)' };
     var MEM_LABELS = { '256k': '256 KB', '512k': '512 KB', '1m': '1 MB', '2m': '2 MB',
-                       '2176k': '2176 KB', '2560k': '2.5 MB', '4m': '4 MB' };
+                       '2176k': '2176 KB', '2560k': '2.5 MB', '4m': '4 MB',
+                       '10m': '10 MB', '14m': '14 MB' };
     document.getElementById('machineBadge').textContent =
       'Atari ' + (MACHINE_LABELS[machineParam] || machineParam) + ' · ' + (MEM_LABELS[memParam] || memParam);
 
@@ -646,7 +670,8 @@
       // présélectionnée suit la machine : EmuTOS 256 Ko (STE/Mega STE) ou 192 Ko.
       populateSelect('diskSel', '/disks', /\.(st|msa|dim|stx|ipf)$/i, demo ? demo.file : '/disks/diskA.st');
       populateSelect('romSel', '/roms', /\.(img|rom|tos|bin)$/i,
-                     demo ? demo.rom : isSteFamily ? '/roms/etos256us.img' : '/roms/etos192us.img');
+                     demo ? demo.rom : is68030 ? '/roms/etos512us.img'
+                                     : isSteFamily ? '/roms/etos256us.img' : '/roms/etos192us.img');
       romPrev = document.getElementById('romSel').value;
       if (demo) {
         // La ROM de la démo est un choix : « Mount A: + Reset » ne doit pas la remplacer.
@@ -1063,6 +1088,10 @@
         var p = new URLSearchParams(location.search);
         p.delete('demo');                 // un choix à la main quitte la config de la démo
         p.set('machine', sel.value);
+        // Passage vers ou depuis un 68030 : la RAM courante n'a plus de sens (1 Mo
+        // d'un ST sur un Falcon, 14 Mo d'un Falcon sur un ST) → la taille usuelle.
+        var to68030 = (sel.value === 'tt' || sel.value === 'falcon');
+        if (to68030 !== is68030) p.set('mem', to68030 ? '4m' : '1m');
         location.search = p.toString();   // recharge avec le modèle choisi
       });
     })();
@@ -1070,6 +1099,9 @@
     // Sélecteur de mémoire : taille figée à la construction → recharge avec ?mem=
     (function () {
       var sel = document.getElementById('memSel');
+      // Seules les tailles du modèle construit sont proposées (cf. MEM_BY_MACHINE).
+      for (var i = sel.options.length - 1; i >= 0; i--)
+        if (memAllowed.indexOf(sel.options[i].value) < 0) sel.remove(i);
       sel.value = memParam;
       sel.addEventListener('change', function () {
         if (!confirmReload('RAM size')) { sel.value = memParam; focusScreen(); return; }
@@ -1077,6 +1109,20 @@
         p.delete('demo');                 // un choix à la main quitte la config de la démo
         p.set('mem', sel.value);
         location.search = p.toString();   // recharge avec la taille choisie
+      });
+    })();
+
+    // Moniteur du Falcon : lu par le TOS au démarrage → recharge avec ?monitor=.
+    (function () {
+      var sel = document.getElementById('monitorSel');
+      sel.hidden = machineParam !== 'falcon';
+      sel.value = monitorParam;
+      sel.addEventListener('change', function () {
+        if (!confirmReload('monitor')) { sel.value = monitorParam; focusScreen(); return; }
+        var p = new URLSearchParams(location.search);
+        p.delete('demo');
+        p.set('monitor', sel.value);
+        location.search = p.toString();
       });
     })();
 
@@ -1149,7 +1195,9 @@
     // Cherche un vrai TOS adapté à la machine (pour booter les jeux) : TOS 2.06
     // puis 1.62 sur STE/Mega STE (qui exigent un TOS ≥ 1.06), TOS 1.0x sur ST.
     function findRealTos() {
-      var prefs = isSteFamily
+      var prefs = machineParam === 'tt' ? [/tos30[56]/i, /tos3/i]
+        : machineParam === 'falcon' ? [/tos40[42]/i, /tos4/i]
+        : isSteFamily
         ? [/tos2?06us/i, /tos2?06uk/i, /tos2?06/i, /tos162us/i, /tos162/i]
         : [/tos.*10[024]us/i, /tos.*10[024]uk/i, /tos.*1\.0|mega tos/i, /tos10/i];
       var opts = document.getElementById('romSel').options;

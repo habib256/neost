@@ -3522,12 +3522,15 @@ uint8_t Fdc::read8(uint32_t addr) {
         //   comme les octets non pilotés de ce bloc. Tranché par : une lecture sur le fer.
         // Falcon : registre « mode/control » relisible. [B] SG C303062-001 p. 24 : le SDMA
         // y reçoit DISKCHNG et MDET1/2 (« status inputs for the floppy density select
-        // register ») et en sort MODE1/2. [C] TOS 4 et EmuTOS (bios/floppy.c
-        // fdc_start_dma_write, bios/scsi.c setup_falcon_dma) bouclent tant que le bit 3 de
-        // $FF860F est à 1 avant une écriture disquette ou un DMA SCSI : au repos il se lit 0.
+        // register ») et en sort MODE1/2. [B] Source du TOS d'Atari, bios/sparrow/flop.s
+        // (github.com/th-otto/tos3x @ c84ed76a, l. 670-674 et 956-960, sous SPARROW) : le
+        // bit 3 de $FF860F est l'état du DMA (« test DMA status »), attendu nul avant
+        // l'écriture d'un secteur ; [C] EmuTOS (bios/floppy.c fdc_start_dma_write,
+        // bios/scsi.c setup_falcon_dma) fait de même avant un DMA SCSI. Il se lit 0 ici :
+        // [F] la durée pendant laquelle le SDMA le tient à 1 n'est pas modélisée.
         // [D] Hatari FDC_DensityMode_ReadWord (fdc.c:5617-5630 @ a03cd7c3) relit le mot
-        // écrit. [F] Place et sens des bits d'état : non publiés ; le latch écrit est rendu,
-        // bit 3 à 0. Tranché par : une lecture de $FF860E sur un Falcon, disquette HD et DD.
+        // écrit. [F] Place et sens de DISKCHNG et MDET1/2 : non publiés ; le latch écrit est
+        // rendu. Tranché par : une lecture de $FF860E sur un Falcon, disquette HD et DD.
         case 0xE:
             if (bus_.machine == MachineType::Falcon) {
                 if (bus_.ioAccessWidth() == 1) registerWait();

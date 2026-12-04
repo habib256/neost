@@ -74,6 +74,19 @@ say "2/5 boot EmuTOS (500 trames)"
 "./$EXE" "$ROM" --frames 500 --screenshot smoke_boot.ppm
 python3 "$REPO/tools/check_ppm_nonuniform.py" smoke_boot.ppm
 
+# --- 2b) TT030 et Falcon030 sur l'EmuTOS 512 Ko LIVRÉ (2026-12-04) ------------
+# Les profils 68030 refusent toute ROM qui n'est pas une image 512 Ko liée en $E00000 :
+# sans etos512 dans le paquet, ces machines n'y auraient aucun TOS libre. Avec diskA
+# dans A:, le bureau d'EmuTOS est là à la trame 700 sur les deux machines (mesuré le
+# 2026-12-04 : 640 × 480, VGA 60 Hz).
+say "2b/5 TT030 et Falcon030 sous EmuTOS 512 Ko (700 trames chacun)"
+[ -f roms/etos512us.img ] || { echo "ERREUR : $PKG/roms/etos512us.img absent du paquet" >&2; exit 1; }
+for m in tt falcon; do
+    "./$EXE" roms/etos512us.img --machine "$m" --disk "$DISK" --frames 700 \
+        --screenshot smoke_boot.ppm
+    python3 "$REPO/tools/check_ppm_nonuniform.py" smoke_boot.ppm
+done
+
 # --- 3) DISQUETTE LIVRÉE : montée, et réellement formatée (issue #38) -------
 say "3/5 disquette livrée ($DISK)"
 [ -f "$DISK" ] || { echo "ERREUR : $PKG/$DISK absent du paquet" >&2; exit 1; }

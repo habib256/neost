@@ -444,7 +444,14 @@ uint64_t Machine::dspCycleAt(int64_t t) const {
 
 void Machine::syncDsp() {
     if (!bus.dsp) return;
-    dsp.runUntil(dspCycleAt(sched.liveNow()));
+    // Le Crossbar d'abord : ses créneaux échus avant `now` synchronisent le DSP à leur date
+    // et lui livrent le SSI (TDE, TFS, RX) dans l'ordre du temps. Rattrapé directement à
+    // `now` (accès hôte du 68030 en cours d'instruction, tranche, VBL), le DSP dépassait
+    // un créneau encore en attente et le voyait arriver en retard : EPlay 1.69 perdait
+    // alors un mot d'émission (voies inversées un paquet durant).
+    const int64_t now = sched.liveNow();
+    if (bus.crossbar) xbar.runTo(now);
+    dsp.runUntil(dspCycleAt(now));
 }
 
 void Machine::powerOnDsp() {
@@ -510,6 +517,28 @@ void Machine::wireCrossbar() {
     xbar.onSndint = [this](bool level, int64_t) { mfp.setSndintLevel(level); cpu.updateIpl(); };
     xbar.onSoundint = [this](bool level, int64_t) { mfp.timerA_setLineInput(level); cpu.updateIpl(); };
     xbar.attachDsp(&dsp, [this](int64_t date) { if (bus.dsp) dsp.runUntil(dspCycleAt(date)); });
+    // Entrées de l'ADC du codec ([B] Toolkit Hardware.32 et Sound.3, cf. Crossbar::adcConvert) :
+    // le PSG, daté par sa sonde ; le micro, silencieux sauf enregistrement injecté.
+    xbar.psgLevel = [this](int64_t date) { return psgTap_.sample(date); };
+    xbar.micLevel = [this](int64_t date, float& l, float& r) {
+        l = r = 0.0f;
+        if (micLr_.empty() || micRate_ == 0 || date < 0) return;
+        const int64_t ups = neost::pacing::busHzExact();
+        const uint64_t i = uint64_t(date / ups) * micRate_ + uint64_t((date % ups) * micRate_ / ups);
+        if (2 * i + 1 >= micLr_.size()) return;
+        l = micLr_[2 * i] / 32768.0f;
+        r = micLr_[2 * i + 1] / 32768.0f;
+    };
+    // Chaque écriture d'un registre sonore du PSG va aussi à la sonde, à sa date. Si l'ADC
+    // numérise le PSG, le Crossbar est d'abord amené à cette date : ses conversions
+    // antérieures voient l'ancien état.
+    psg.setRegWriteHook([this](uint8_t reg, uint8_t v) {
+        if (!bus.crossbar) return;
+        const int64_t now = sched.liveNow();
+        const bool live = xbar.adcSamplesPsg();
+        if (live) xbar.runTo(now);
+        psgTap_.write(now, reg, v, live);
+    });
 }
 
 void Machine::installSchedulerCallbacks() {
@@ -1262,7 +1291,7 @@ static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
 // A17 (2026-08-27) : le numéro de version vivait EN DUR à deux endroits (écriture ici,
 // contrôle dans loadStateFile) — et ils s'étaient déjà désynchronisés : le message de
 // rejet annonçait « writes v16 » alors que le build écrivait v17. Constante unique.
-static constexpr uint16_t kStateVersion = 75; // v75 : DS1287 du Falcon, copie interne arrêtée et heure écrite sous SET (FalconNvram) ; bordures datées du VIDEL et horloge externe, image affichée en pleine trame, tampon ST du Shifter hors de l'état du Falcon ; v74 : balayage du VIDEL en cours de trame (lignes rendues, mode latché, palette datée du DE) ; v73 : champ ID d'une piste .st réécrite (Fdc), disques durs à calque : le calque et sa base dans l'état autonome v4, ceux du TT compris (Acsi::DiskBase) ; v72 : INF virtuel du démarrage automatique (GemdosHd) ; v71 : trame de bus error autoportante du 68030 (complétion seule, fautes imbriquées, RM) ; v70 : cycle de donnée fautif du 68030 (DataCycle) ; v69 : Moira 6, prélecture EDB et registres CPU par champ.
+static constexpr uint16_t kStateVersion = 78; // v78 : sonde du PSG pour l'ADC du codec du Falcon (PsgAdcTap), SCI du DSP56001 ; v77 : émission du SSI chargée au début du créneau (Crossbar : frontières de mots, mot émis en attente) ; v76 : lecteurs de CD-ROM (ATAPI de l'IDE du Falcon, cible SCSI du 5380 du TT et du Falcon : identité et état), réglages gardés par SET FEATURES 66h (IDE) ; v75 : DS1287 du Falcon, copie interne arrêtée et heure écrite sous SET (FalconNvram) ; bordures datées du VIDEL et horloge externe, image affichée en pleine trame, tampon ST du Shifter hors de l'état du Falcon ; v74 : balayage du VIDEL en cours de trame (lignes rendues, mode latché, palette datée du DE) ; v73 : champ ID d'une piste .st réécrite (Fdc), disques durs à calque : le calque et sa base dans l'état autonome v4, ceux du TT compris (Acsi::DiskBase) ; v72 : INF virtuel du démarrage automatique (GemdosHd) ; v71 : trame de bus error autoportante du 68030 (complétion seule, fautes imbriquées, RM) ; v70 : cycle de donnée fautif du 68030 (DataCycle) ; v69 : Moira 6, prélecture EDB et registres CPU par champ.
 // v68 : historique des mots CPU pour le busdisplay vidéo ; v67 : anti-rebond IKBD $19, liaison ACIA→SCI (trame, BREAK), BREAK reçu par le MFP ; v66 : Shifter::scrollWrites_ ($FF8264/65 en plein DE) ; v65 : RTL8019AS : CLDA, 9346CR, BPAGE, CONFIG0-3 (v64 : empreintes ACSI, NE2000 TSR/RSR/CNTR, GEMDOS ProcPaths::ran, Shifter noscroll ; v63 : 40 handles hôte en 88..127 ; v62 : Fforce par processus, handle détruit ; v61 : processus, attributs, alias 8.3)
 static uint32_t stateCrc32(const uint8_t* p, std::size_t n);   // défini plus bas
 bool Machine::setTtRamSize(std::size_t bytes) {
@@ -1568,6 +1597,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
         shifter.serializeVidelFrame(ar);
         mapAt("crossbar", ar.saveSize());
         xbar.serialize(ar);
+        psgTap_.serialize(ar);            // v78 : PSG daté de l'ADC du codec
         mapAt("falcon-ide", ar.saveSize());
         ide.serialize(ar);
         // Le 5380 et le protocole ; l'identité des disques est dans l'en-tête.

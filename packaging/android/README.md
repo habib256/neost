@@ -20,8 +20,9 @@ commité** (`extern/SDL2`, comme Hatari) — `fetch_sdl.sh` le récupère.
 
 **État actuel** : la machine démarre sur EmuTOS, l'image et le son sont là, la souris
 se pilote au doigt, une manette physique tient le port joystick 1, et un **menu**
-permet de changer de disquette et de **ROM système**, de redémarrer et d'envoyer des
-touches. Pas encore de stick virtuel ni de réglages machine. Un clavier physique
+permet de changer de disquette et de **ROM système** — donc de machine : ST, STE, et
+depuis le 2026-12-04 **TT030** et **Falcon030** (expérimentaux) —, de redémarrer et
+d'envoyer des touches. Pas encore de stick virtuel. Un clavier physique
 (Bluetooth, USB) est relayé au ST menu fermé : symbolique d'abord, selon le pays du TOS
 (`gui/StKeysSymbolic`, tables partagées avec le bureau), positionnel sinon. Clavier,
 tactile et changement de ROM ont été **exécutés sur l'émulateur Android arm64 (API 36)**
@@ -30,22 +31,54 @@ réel.
 
 ## La ROM système
 
-La page **ROM** du menu propose les quatre EmuTOS embarquées (`src/android/AndroidRoms.hpp`,
-liste unique que parcourent aussi le déballage et la lecture du choix) :
+La page **ROM** du menu propose les six EmuTOS embarquées, en huit entrées
+(`src/android/AndroidRoms.hpp`, liste unique que parcourent aussi le déballage et la
+lecture du choix) — l'EmuTOS 512 Ko sert deux machines :
 
 | ROM | Machine | Balayage | Clavier |
 |---|---|---|---|
-| `etos192us` (défaut) | ST | 60 Hz | US |
-| `etos192fr` | ST | 50 Hz | FR (AZERTY) |
-| `etos256us` | STE | 60 Hz | US |
-| `etos256fr` | STE | 50 Hz | FR (AZERTY) |
+| `etos192us` (défaut) | ST, 1 Mo | 60 Hz | US |
+| `etos192fr` | ST, 1 Mo | 50 Hz | FR (AZERTY) |
+| `etos256us` | STE, 1 Mo | 60 Hz | US |
+| `etos256fr` | STE, 1 Mo | 50 Hz | FR (AZERTY) |
+| `etos512us` | TT030 ou Falcon030 (experimental) | moniteur | US |
+| `etos512fr` | TT030 ou Falcon030 (experimental) | moniteur | FR (AZERTY) |
 
 Choisir une ROM **redémarre à froid** (autre OS : RAM, retour arrière et touches tenues
-sont vidés) ; la disquette reste dans le lecteur. Le profil suit la ROM (192 Ko = ST,
-256 Ko = STE, puis `adjustMachineForTos` comme les autres frontends), et le **pays du
-clavier physique** est relu dans l'en-tête de la nouvelle ROM. Le choix est gardé dans
-`files/data/rom.cfg` (un nom de fichier de la table ; tout autre contenu ramène
-`etos192us`) et repris au lancement suivant.
+sont vidés) ; la disquette reste dans le lecteur. Le profil est celui de l'entrée (puis
+`adjustMachineForTos` comme les autres frontends), la RAM celle du profil, le quartz
+celui du headless (`resolveQuartz` : l'oscillateur de 32,215905 MHz sur le TT), et le
+**pays du clavier physique** est relu dans l'en-tête de la nouvelle ROM. Le choix est
+gardé dans `files/data/rom.cfg` (« `etos512fr.img falcon` » : le fichier et la machine ;
+un nom seul, écrit par un APK antérieur, désigne la première entrée de ce fichier ; tout
+autre contenu ramène `etos192us`) et repris au lancement suivant.
+
+### Réglages du TT030 et du Falcon030
+
+Sous la liste des ROM, six rangées : **RAM**, **MONITOR** et **SOUND** de chaque
+profil. Taper une rangée ouvre la liste de ses valeurs, comme la page DONGLES.
+
+| Réglage | TT030 | Falcon030 |
+|---|---|---|
+| RAM | 2, **4**, 10 Mo de ST-RAM | 1, **4**, 14 Mo |
+| MONITOR | **VGA couleur**, mono 1280 × 960 | **VGA**, RGB, TV, mono (SM124) |
+| SOUND | **sortie ligne**, haut-parleur interne | **casque**, moniteur, haut-parleur interne |
+
+La RAM et le moniteur sont lus par le TOS au démarrage : changer l'un d'eux sur la
+machine en marche la **redémarre à froid**, et sur l'autre profil le réglage attend son
+prochain démarrage. La sortie écoutée change à chaud. Les valeurs vivent dans
+`files/data/machine.cfg`, avec les identifiants de `neost.cfg` préfixés par le profil
+(`tt_mem=4m`, `falcon_monitor=rgb`, `falcon_output=speaker`…) ; une clé ou une valeur
+inconnue est ignorée. Pas de TT-RAM ni de coprocesseur, pas de disque dur : le menu ne
+monte de disque dur pour aucune machine (item TODO « TT030 et Falcon030 hors du bureau : essais réels »).
+
+**Image.** Le tampon du VIDEL et du TT change de taille avec le mode (320 × 200 à
+1280 × 960, couleurs vraies comprises) ; la texture GLES2 est réallouée à chaque
+changement, et l'aspect suit la règle du web et de la borne (≤ 480 px de large ou
+≤ 300 lignes : pixels doublés) — 320 × 480 et 640 × 480 sortent en 4:3. Avant le
+2026-12-04, l'aspect était celui du tampon brut, et la moyenne résolution du ST
+(640 × 200) sortait deux fois trop large. Un tampon plus grand que
+`GL_MAX_TEXTURE_SIZE` est signalé dans le logcat au lieu d'un écran noir muet.
 
 Le **bouton Retour** d'Android (et le geste de bord, le clic droit sous DeX/ChromeOS)
 est piégé (`SDL_HINT_ANDROID_TRAP_BACK_BUTTON`) : il **ouvre et ferme le menu**, il ne
@@ -103,6 +136,11 @@ exactement la contrainte d'un téléphone :
   se rebranche au lancement. La table `disks/dongles.txt` du bureau (branchement
   automatique selon le nom de l'image) n'est pas reprise.
 
+Les listes (ludothèque, ROM, dongles) défilent **au doigt** depuis le 2026-12-04 : ImGui ne
+fait défiler qu'à la molette ou par sa barre, et les réglages du TT et du Falcon, sous les huit
+ROM, n'étaient atteignables qu'en visant la barre. Au-delà d'une demi-ligne de glissé, la
+rangée pressée est relâchée sans être choisie.
+
 Le tri de la ludothèque n'est pas réécrit : `io/MediaScan` est **partagé** avec la
 borne (scan borné, détection des suites, ordre de proximité).
 
@@ -135,6 +173,7 @@ sdkmanager --install "platforms;android-34" "build-tools;34.0.0" \
 export ANDROID_HOME=~/android-sdk
 export JAVA_HOME=~/jdk17          # cf. le piège jlink ci-dessous
 ./build_apk.sh debug              # → app/build/outputs/apk/debug/app-debug.apk
+NEOST_GRADLE_JOBS=3 ./build_apk.sh debug   # poste de 8 Go : 3 compilations natives au plus
 ```
 
 Sur le Mac de développement (2026-11-12), le SDK d'Android Studio
@@ -224,6 +263,17 @@ a pris le relais (en positionnel pur, ce serait `QAZW,`). Relance de l'applicati
 la ROM FR est reprise (`rom.cfg`). `etos256fr` démarre en STE (bureau à l'icône
 IMPRIMANTE), et le retour à `etos192us` repasse en ST. Captures : non versionnées.
 
+**Recette jouée le 2026-12-04** (APK debug construit sur ce poste, `NEOST_GRADLE_JOBS=3`,
+JDK 17) : au premier lancement, les six EmuTOS se déballent et l'ancien `rom.cfg`
+(`etos192us.img` seul) redémarre le ST. Page ROM → « EmuTOS 512K US - Falcon030 » : bureau VGA
+640 × 480 en 4:3 ; réglage FALCON030 MONITOR → RGB : redémarrage à froid, bureau 840 × 491 avec
+ses bordures, `machine.cfg` écrit ; TT030 MONITOR → mono (le Falcon continue), puis « EmuTOS
+512K US - TT030 » : bureau 1280 × 960 ; relance de l'application : `rom.cfg` = `etos512us.img tt`,
+le TT repart en mono ; retour au ST : 1 Mo. L'APK debug est compilé en -O0 : le Falcon y met
+de 40 s à 2 min pour atteindre son bureau, selon la charge du Mac — aucune mesure de cadence
+n'en sort. Le défilement au doigt des listes du menu a été ajouté APRÈS cette séance : il est
+compilé (NDK, aperçu de bureau), pas rejoué sur l'émulateur.
+
 Ce que l'émulateur **ne** prouve pas : la couche `.kl`/`.kcm` d'un vrai clavier
 (disposition choisie dans les réglages Android, AZERTY physique), que `input` court-circuite.
 
@@ -247,8 +297,8 @@ temps réel très confortable sur du silicium ARM réel. À re-mesurer sur appar
 
 ## Données embarquées, et la licence
 
-`stage_assets.sh` ne copie que **EmuTOS** (GPL), `disks/diskA.st` et les textes de
-licence — ~1 Mo, avec un garde-fou qui refuse tout autre fichier. **Aucun TOS Atari**, aucun jeu : la politique
+`stage_assets.sh` ne copie que **EmuTOS** (GPL, six images dont les deux 512 Ko du TT
+et du Falcon), `disks/diskA.st` et les textes de licence — ~3 Mo, avec un garde-fou qui refuse tout autre fichier. **Aucun TOS Atari**, aucun jeu : la politique
 du Play Store est plus stricte que celle des paquets de bureau, qui redistribuent
 `tos102uk`/`tos162uk`. L'utilisateur importera ses propres images quand le sélecteur
 de fichiers existera.
@@ -268,5 +318,6 @@ directement (`adb install -r app-debug.apk`) mais ne se publie pas.
 ## Reste à faire
 
 Stick et boutons virtuels · import de disquettes (SAF) · import de ROM utilisateur ·
-réglages (RAM, volume, zoom) · sauvegarde d'état · bruits de lecteur · effets CRT
+réglages restants (RAM de la famille ST, volume, zoom ; TT-RAM, coprocesseur et disque
+dur du TT et du Falcon) · sauvegarde d'état · bruits de lecteur · effets CRT
 (portage du GLSL de bureau vers ES 3) · **mesures et essais sur appareil réel**.

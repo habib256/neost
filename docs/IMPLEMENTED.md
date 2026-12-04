@@ -248,6 +248,13 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   - Section d'état `falcon-scsi` (5380 et protocole), identité des médias dans l'en-tête.
   - GPIP1 et GPIP2 ne suivent plus DCD et CTS ([B] SG § 2.3.3.2 : ACK de l'imprimante, « MIDI »). Repos haut, [F].
   - [Détail](FALCON_BRINGUP.md#disque-scsi)
+- **Lecteur de CD-ROM, TT et Falcon** (2026-12-04) :
+  - Jeu de commandes MMC commun (`io/CdRom`) sur image ISO 9660 en lecture seule : TEST UNIT READY, REQUEST SENSE, INQUIRY, READ CAPACITY, READ(10/12), READ CD, SEEK, READ TOC (formats 0, 1, 2), READ SUB-CHANNEL, READ HEADER, MODE SENSE/SELECT, PREVENT, START STOP, MECHANISM STATUS ; unit attention à la mise sous tension, au RST du bus SCSI et au changement de disque ([B] SCSI-2 10L, SFF-8020i 2.6, MMC 10A). Pas d'audio.
+  - ATAPI sur l'IDE du Falcon (`--ide-cd ID=ISO`) : signature 14h/EBh, IDENTIFY PACKET DEVICE, PACKET et blocs DRQ bornés par le compte d'octets, raison d'interruption, DEVICE RESET ([B] ATA/ATAPI-4 r18).
+  - Cible SCSI de type 5 sur le 5380 du TT et du Falcon (`--scsi-cd ID=ISO`), formes de 6 octets et descripteur de bloc en plus.
+  - Juges : `tools/run_cdrom.py` (ISO forgée parcourue par une cartouche 68030 sur les quatre branchements, reprise d'état en pleine commande), `tests/cdrom_logic.cpp`. Pilotes réels : MetaDOS 2.3 + `FALCON.BOS` (Falcon, TOS 4.04 et EmuTOS) et MetaDOS 2.60 + `CDARGEN.BOS` (TT, EmuTOS) lisent le fichier témoin à l'octet.
+  - Setters `Machine::connectIdeCdRom`, `changeIdeCdRom`, `connectScsiCdRom`, `changeScsiCdRom`, `disconnectScsiCdRom`. Page Hard disks du GUI (brancher, insérer, éjecter, forcer), clés `ide_cd=`, `ide2_cd=`, `scsi_cd=ID:ISO` relues par `--from-cfg`, contenu `.iso` du cœur libretro (SCSI ID 6). MetaDOS 2.60 + `CDARGEN.BOS` lit aussi le témoin exact sous TOS 3.06 depuis la rafale de cache réservée à la TT-RAM. [Détail](FALCON_BRINGUP.md#lecteur-de-cd-rom)
+- **IDE du Falcon, resets** (2026-12-04) : le reset logiciel efface la traduction et le mode MULTIPLE, sauf SET FEATURES 66h pour ce dernier ([B] ATA-1 § 8.1 et § 9.23) ; un maître seul reste occupé 450 ms après RESET- ([B] ATA-1 § 6.3.4).
 - **Falcon030, socle matériel** (2026-12-04) :
   - Interruptions : niveaux 6 (MFP et HREQ du DSP), 5 (SCC), 4 et 2 du COMBO ([B] Service Guide § 2.1.5.2). À l'IACK de niveau 6, le DSP passe avant le MFP ([D]).
   - Entrées du MFP : HREQ sur GPIP3, FDC, IDE et SCSI sur GPIP5, SNDINT sur GPIP7, SOUNDINT sur TAI ([B] § 2.3.3.2 et schéma rév. A).
@@ -261,7 +268,9 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
     - reset par IOA4 du PSG ([B] schéma feuille 2), oscillateur propre de 32 MHz ;
     - saut exact des boucles d'attente ;
     - TOS 4.04 y charge son noyau au démarrage. Sont vérifiés depuis des programmes AUTO : `Dsp_ExecBoot`, `Dsp_BlkUnpacked`, `Dsp_LoadProg` et `Dsp_LodToBinary` sur des `.LOD`, `Dsp_ExecProg`, `Dsp_SetVectors` sous charge (1000 mots reçus, 500 envoyés), `Dsp_IOStream`, `Dsp_BlkHandShake` (`run_falcon_dsp.py`).
-  - Crossbar câblé : MMIO `$FF8900-$FF8943`, `Scheduler::XBAR`, SSI du DSP, son par `Crossbar::render` dans les frontends. Une rampe 16 bits du DMA son est vérifiée dans `--sound-dump`, de même qu'une rampe du DSP par le SSI, reliée au DAC par `devconnect` sous TOS 4.04 (`run_falcon_sound.py`).
+  - DSP56001, périphériques (2026-12-04) : SCI complet ([B] UM § 11.2 ; broches non reliées sur le Falcon, [B] Toolkit Hardware.26), états d'attente du BCR, mode réseau du SSI à huit créneaux. `Dsp_GetWordSize`, `Dsp_GetProgAbility`, `Dsp_Hf0`-`Dsp_Hf3`, `Dsp_HStat`, `Dsp_TriggerHC`, `Dsp_BlkWords`, `Dsp_BlkBytes`, `Dsp_DoBlock`, `Dsp_MultBlocks` vérifiés sous TOS 4.04 (cas 4 de `run_falcon_dsp.py`).
+  - ADC du codec vers la matrice (2026-12-04) : PSG daté (sonde `PsgAdcTap`) ou micro selon `$FF8938`, gain `$FF8939`, saturation dans `$FF893C` ; enregistrement du PSG par `devconnect` vérifié sous TOS 4.04 (cas 4 de `run_falcon_sound.py`). Micro injectable (`--falcon-mic`), horloge externe (`--falcon-ext-clock`).
+  - Crossbar câblé : MMIO `$FF8900-$FF8943`, `Scheduler::XBAR`, SSI du DSP, son par `Crossbar::render` dans les frontends. Une rampe 16 bits du DMA son est vérifiée dans `--sound-dump`, de même qu'une rampe du DSP par le SSI, reliée au DAC par `devconnect` sous TOS 4.04 (`run_falcon_sound.py`), en mode normal et en mode réseau. L'émission du SSI se charge au début de son créneau et le DSP ne dépasse jamais un créneau non servi (EPlay 1.69 : MP3 et WAV sur le DSP égaux à l'oracle Hatari).
   - [Détail](FALCON_BRINGUP.md#socle-matériel-2026-12-04)
 
 ## Vidéo (Shifter)
@@ -1516,6 +1525,9 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   n'importe quel lecteur (A: compris, rien n'est écrit sur la disquette). Sans
   `--gemdos`, la cartouche système est posée sans lecteur. TOS ≥ 1.04 et EmuTOS ;
   vérifié sous TOS 1.04, 2.06 et EmuTOS 192 (EMail 1.56 lancé depuis A:).
+  Falcon sous TOS 4 (2026-12-04) : la résolution du `#E` de l'INF intégré est le mode de
+  démarrage de la NVRAM, et non plus la basse résolution ST (EPlay 1.69 démarre en
+  640 × 480).
   Sur le web, `neost_set_autostart` prépare la configuration du prochain
   démarrage à froid. Le TOS exécute le C-INIT de la cartouche système, puis
   le bureau lit l'INF virtuel. Le montage et le démarrage attendent la fin
@@ -2558,6 +2570,13 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   `[lo, hi]` de taille quelconque, arrêt après une lecture, une écriture ou les deux, un test
   d'intervalle par accès ; mot ou long à cheval sur une borne compris, flux d'instructions exclu.
   Liste du débogueur et `neost-headless --watch LO-HI[:r|w|rw]`. → `DEV.md` § Carte de chaleur.
+- **TT030 et Falcon030 sur tous les frontends** (2026-12-04, profils expérimentaux) : EmuTOS
+  512 Ko (`etos512us`, `etos512fr`) embarqué dans les paquets de bureau, le paquet libretro
+  (`firmware2` du `.info`), l'APK et le paquet web. Android : entrées TT030 et Falcon030 de la
+  page ROM, réglages RAM, moniteur et sortie écoutée (`machine.cfg`). Web : `?machine=tt|falcon`,
+  RAM du modèle, `?monitor=vga|rgb|tv`. Borne : `machine=` de `neost.cfg`. Image du VIDEL et du
+  TT à taille variable sur GLES2, aspect commun au bureau, au web et à la borne. Bancs :
+  `check_web_jspi.mjs --only machines`, `smoke_package.sh` (phase 2b), étape CI du job `pixel`.
 - **Web : démos embarquées** (2026-11-18) : sept démos (Blue Period retirée le 2026-11-25), chacune lancée dans la configuration où elle
   a été jouée sous EmuTOS FR (machine, RAM, 50 Hz) par `?demo=` + argv ; écartées celles qui n'y
   tournent pas. Banc `check_web_jspi.mjs --only demos`.

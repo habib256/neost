@@ -1236,6 +1236,48 @@ def case_falcon_ide_order(module, work):
     return "auto: 68030 order recognised; ata: drive order forced; C:\\AUTO ran in both"
 
 
+def case_cdrom_iso(module, work):
+    """`.iso` : lecteur de CD-ROM SCSI sur l'ID 6. Seule, l'image demande le Falcon030 ; dans
+    une liste .m3u avec un disque `.scsi`, la machine est celle du disque (TT030), le disque
+    dur sur l'ID 0. L'état se reprend avec le lecteur. Un ST imposé refuse l'image."""
+    from run_cdrom import iso_image, WITNESS
+    iso, _ = iso_image(WITNESS + bytes(2000))
+    seen = []
+    for name, machine in (("alone", "auto"), ("list", "auto"), ("st", "st")):
+        w = work / name
+        w.mkdir()
+        if machine == "st":
+            c, media = core(module, w, {"neost_machine": "st"})
+        else:
+            c, media = emutos512_core(module, w, machine)
+        if c is None:
+            return "skipped: roms/etos512us.img absent"
+        (media / "Disc.iso").write_bytes(iso)
+        content = media / "Disc.iso"
+        if name == "list":
+            write_hard_disk(media / "Boot.scsi", {"DATA.TXT": b"data\r\n"})
+            content = media / "tt.m3u"
+            content.write_text("Boot.scsi\nDisc.iso\n")
+        if name == "st":
+            assert not c.load(content), "an Atari ST accepted a CD-ROM image"
+            assert any("TT030 or Falcon030" in m for m in c.messages), c.messages
+            c.close()
+            seen.append("ST refused")
+            continue
+        assert c.load(content), c.messages
+        msg = c.messages[0]
+        want = "Falcon030" if name == "alone" else "TT030"
+        assert want in msg and "CD-ROM Disc.iso (SCSI ID 6)" in msg, msg
+        if name == "list":
+            assert "SCSI hard disk Boot.scsi" in msg, msg
+        c.run(300)
+        blob = c.save_state()
+        assert blob and c.load_state(blob), "state with a CD-ROM drive refused"
+        c.close()
+        seen.append(msg)
+    return " | ".join(seen)
+
+
 def case_touch_pointer(module, work):
     """Option « Touch moves the GEM pointer » : un double tap sur l'icône du lecteur A du
     bureau EmuTOS ouvre sa fenêtre (zone blanche unie au milieu de l'écran)."""

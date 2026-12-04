@@ -1,0 +1,543 @@
+#!/usr/bin/env python3
+"""Lecteur de CD-ROM : ATAPI sur l'IDE du Falcon030, cible SCSI du TT030 et du Falcon030.
+
+Aucun pilote CD libre n'est garanti : le banc forge lui-même une ISO 9660 minimale (un fichier
+témoin) et une cartouche de diagnostic 68030 qui fait le travail d'un pilote, registre par
+registre :
+  ATAPI (Falcon, maître puis esclave derrière un disque ATA) : sortie de reset par IOA7 du PSG,
+     signature 14h/EBh, IDENTIFY DEVICE refusé, IDENTIFY PACKET DEVICE, puis des commandes
+     PACKET (paquet de 12 octets, DRQ sans INTRQ, blocs DRQ bornés par le compte d'octets,
+     INTRQ sur GPIP5) : unit attention, REQUEST SENSE, INQUIRY, READ CAPACITY, READ TOC (LBA et
+     MSF), MODE SENSE(10) page 2Ah, READ(10) du descripteur de volume, du répertoire racine et
+     du fichier témoin (ses adresses lues dans l'ISO par le 68030), READ SUB-CHANNEL, PREVENT
+     puis éjection refusée, éjection, NOT READY, rechargement, LBA hors disque, DEVICE RESET ;
+  SCSI (TT par ses registres $FF8781, Falcon par $FF8604/06) : les mêmes commandes en PIO.
+Le bus IDE porte DD7-0 en octet pair du flux : le 68030 retourne chaque mot (ROL.W #8), comme
+le ferait un pilote ATAPI du Falcon. La mémoire vidée en fin de course est jugée ici.
+"""
+import argparse
+import struct
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from timing_extended import Assembler
+
+ROOT = Path(__file__).resolve().parent.parent
+HEADLESS = ROOT / "build" / ("neost-headless.exe" if sys.platform == "win32" else "neost-headless")
+BASE = 0x100000
+MARKER, SIG, RES, ID, PKTS = BASE, BASE + 0x10, BASE + 0x100, BASE + 0x400, BASE + 0x600
+SENSE1, SENSE2, SENSE3 = BASE + 0x800, BASE + 0x820, BASE + 0x840
+INQ, CAP, SUB, MODE = BASE + 0x880, BASE + 0x8C0, BASE + 0x8D0, BASE + 0x900
+TOC, TOCMSF, FILELEN = BASE + 0x940, BASE + 0x960, BASE + 0x980
+PVD, DIR, FILE, BAD = BASE + 0x1000, BASE + 0x1800, BASE + 0x2000, BASE + 0x4000
+DUMP = 0x4800
+GOOD = 0x43444F4B        # « CDOK »
+BAD_MARK = 0xBAD00000
+WITNESS = b"NEOST CD WITNESS"
+
+
+# --- ISO 9660 minimale ([B] ECMA-119, 2e éd. 1987, § 8.4 et § 9.1) ---------------------------
+
+def both16(v):
+    return struct.pack("<H", v) + struct.pack(">H", v)
+
+
+def both32(v):
+    return struct.pack("<I", v) + struct.pack(">I", v)
+
+
+def dir_record(name: bytes, extent: int, size: int, flags: int) -> bytes:
+    rec = bytearray(33 + len(name))
+    rec[1] = 0
+    rec[2:10] = both32(extent)
+    rec[10:18] = both32(size)
+    rec[18:25] = bytes([126, 12, 4, 12, 0, 0, 0])        # 2026-12-04 12:00:00 UTC
+    rec[25] = flags
+    rec[28:32] = both16(1)
+    rec[32] = len(name)
+    rec[33:] = name
+    if len(rec) % 2:
+        rec += b"\0"
+    rec[0] = len(rec)
+    return bytes(rec)
+
+
+def iso_image(witness: bytes) -> tuple:
+    """Rend (image, LBA du fichier témoin). Racine au bloc 20, fichier au bloc 21."""
+    file_blocks = (len(witness) + 2047) // 2048
+    total = 21 + file_blocks + 3                         # quelques blocs de marge en fin
+    img = bytearray(total * 2048)
+
+    def put(lba, data):
+        img[lba * 2048:lba * 2048 + len(data)] = data
+
+    root = dir_record(b"\0", 20, 2048, 2)
+    pvd = bytearray(2048)
+    pvd[0] = 1
+    pvd[1:6] = b"CD001"
+    pvd[6] = 1
+    pvd[8:40] = b"NEOST".ljust(32)
+    pvd[40:72] = b"NEOST_CD".ljust(32)
+    pvd[80:88] = both32(total)
+    pvd[120:124] = both16(1)
+    pvd[124:128] = both16(1)
+    pvd[128:132] = both16(2048)
+    pvd[132:140] = both32(10)
+    pvd[140:144] = struct.pack("<I", 18)
+    pvd[148:152] = struct.pack(">I", 19)
+    pvd[156:190] = root
+    pvd[190:813] = b" " * (813 - 190)
+    for at in (813, 830, 847, 864):
+        pvd[at:at + 17] = b"0" * 16 + b"\0"
+    pvd[881] = 1
+    put(16, pvd)
+    put(17, bytes([255]) + b"CD001" + bytes([1]))
+    put(18, bytes([1, 0]) + struct.pack("<I", 20) + struct.pack("<H", 1) + b"\0\0")
+    put(19, bytes([1, 0]) + struct.pack(">I", 20) + struct.pack(">H", 1) + b"\0\0")
+    put(20, dir_record(b"\0", 20, 2048, 2) + dir_record(b"\1", 20, 2048, 2)
+        + dir_record(b"WITNESS.TXT;1", 21, len(witness), 0))
+    put(21, witness)
+    return bytes(img), 21
+
+
+# --- Cartouche --------------------------------------------------------------------------------
+
+class Cart(Assembler):
+    def mark(self, step):
+        self.w(0x23FC); self.long(BAD_MARK | step); self.long(MARKER)   # MOVE.L #,abs.L
+
+    def lea(self, an, addr):
+        self.w(0x41F9 | an << 9); self.long(addr)                      # LEA abs.L,An
+
+    def copy(self, src_label, dst, n):
+        """Recopie n octets de la cartouche (label) en RAM."""
+        self.w(0x43F9); self.fixups.append((len(self.code), src_label, 4)); self.long(0)   # LEA src,A1
+        self.lea(2, dst)
+        self.w(0x323C, n - 1)                                           # MOVE.W #n-1,D1
+        top = f"cp{len(self.code)}"
+        self.label(top)
+        self.w(0x14D9)                                                  # MOVE.B (A1)+,(A2)+
+        self.branch(0x51C9, top)                                        # DBRA D1,top
+
+    def data(self, label, blob):
+        self.label(label)
+        self.code.extend(blob)
+        if len(self.code) % 2:
+            self.code.append(0)
+
+
+def iso_walk(a: Cart, send, file_pkt: int):
+    """Le 68030 suit l'ISO : racine lue dans le PVD, troisième entrée du répertoire."""
+    a.w(0x2039); a.long(PVD + 156 + 6)                  # MOVE.L PVD+162,D0 : racine (BE)
+    a.w(0x23C0); a.long(PKTS + 12 * 9 + 2)              # MOVE.L D0,LBA du paquet 9
+    send(9, DIR)
+    a.lea(4, DIR)
+    a.w(0x7200)                                         # MOVEQ #0,D1
+    a.w(0x1214); a.w(0xD8C1)                            # MOVE.B (A4),D1 ; ADDA.W D1,A4 (« . »)
+    a.w(0x1214); a.w(0xD8C1)                            # (« .. »)
+    a.w(0x202C, 6)                                      # MOVE.L 6(A4),D0 : étendue (BE)
+    a.w(0x23C0); a.long(PKTS + 12 * file_pkt + 2)
+    a.w(0x242C, 14)                                     # MOVE.L 14(A4),D2 : taille (BE)
+    a.w(0x23C2); a.long(FILELEN)                        # MOVE.L D2,FILELEN
+    a.w(0x0682); a.long(2047)                           # ADDI.L #2047,D2
+    a.w(0x720B); a.w(0xE2AA)                            # MOVEQ #11,D1 ; LSR.L D1,D2
+    a.w(0x13C2); a.long(PKTS + 12 * file_pkt + 8)       # MOVE.B D2,octet 8
+    a.w(0xE04A)                                         # LSR.W #8,D2
+    a.w(0x13C2); a.long(PKTS + 12 * file_pkt + 7)       # MOVE.B D2,octet 7
+    send(file_pkt, FILE)
+    a.w(0x0CB9); a.long(struct.unpack(">I", WITNESS[:4])[0]); a.long(FILE)   # CMPI.L #'NEOS',FILE
+    a.branch(0x6600, "halt")
+    a.w(0x0CB9); a.long(struct.unpack(">I", WITNESS[4:8])[0]); a.long(FILE + 4)
+    a.branch(0x6600, "halt")
+
+
+# Commandes du banc : (CDB, tampon de destination). Les indices 9 et 10 sont complétés par le
+# 68030 (LBA du répertoire, puis LBA et longueur du fichier).
+def commands(last_lba_plus: int):
+    return [
+        (bytes([0x00]), BAD),                               # 0 TEST UNIT READY : unit attention
+        (bytes([0x03, 0, 0, 0, 18]), SENSE1),               # 1 REQUEST SENSE
+        (bytes([0x00]), BAD),                               # 2 TEST UNIT READY : prêt
+        (bytes([0x12, 0, 0, 0, 36]), INQ),                  # 3 INQUIRY
+        (bytes([0x25, 0, 0, 0, 0, 0, 0, 0, 0, 0]), CAP),    # 4 READ CAPACITY
+        (bytes([0x43, 0, 0, 0, 0, 0, 0, 0, 32, 0]), TOC),   # 5 READ TOC, LBA
+        (bytes([0x43, 2, 0, 0, 0, 0, 0, 0, 32, 0]), TOCMSF),   # 6 READ TOC, MSF
+        (bytes([0x5A, 0, 0x2A, 0, 0, 0, 0, 0, 64, 0]), MODE),  # 7 MODE SENSE(10) 2Ah
+        (bytes([0x28, 0, 0, 0, 0, 16, 0, 0, 1, 0]), PVD),   # 8 READ(10) LBA 16 : PVD
+        (bytes([0x28, 0, 0, 0, 0, 0, 0, 0, 1, 0]), DIR),    # 9 READ(10) racine (LBA posé)
+        (bytes([0x28, 0, 0, 0, 0, 0, 0, 0, 0, 0]), FILE),   # 10 READ(10) témoin (LBA, longueur)
+        (bytes([0x42, 0, 0x40, 1, 0, 0, 0, 0, 16, 0]), SUB),   # 11 READ SUB-CHANNEL, position
+        (bytes([0x1E, 0, 0, 0, 1, 0]), BAD),                # 12 PREVENT
+        (bytes([0x1B, 0, 0, 0, 2, 0]), BAD),                # 13 éjection : refusée
+        (bytes([0x03, 0, 0, 0, 18]), SENSE2),               # 14 REQUEST SENSE
+        (bytes([0x1E, 0, 0, 0, 0, 0]), BAD),                # 15 ALLOW
+        (bytes([0x1B, 0, 0, 0, 2, 0]), BAD),                # 16 éjection
+        (bytes([0x00]), BAD),                               # 17 TEST UNIT READY : pas de disque
+        (bytes([0x03, 0, 0, 0, 18]), SENSE3),               # 18 REQUEST SENSE
+        (bytes([0x1B, 0, 0, 0, 3, 0]), BAD),                # 19 chargement
+        (bytes([0x00]), BAD),                               # 20 TEST UNIT READY : prêt
+        (bytes([0x28, 0, 0, 0, 0, last_lba_plus, 0, 0, 1, 0]), BAD),   # 21 READ hors disque
+    ]
+
+
+def scsi_length(op):
+    return (6, 10, 10, 6, 16, 12, 6, 6)[op >> 5]
+
+
+def atapi_cart(cmds, head: int) -> bytes:
+    """Pilote ATAPI minimal : A0 = $FFF00000 (base du port IDE), A3 = résultats."""
+    a = Cart()
+    a.w(0x46FC, 0x2700)                                  # MOVE #$2700,SR
+    a.mark(1)
+    a.copy("packets", PKTS, 12 * len(cmds))
+    a.lea(0, 0xFFF00000)
+    a.lea(3, RES)
+    # [B] Schéma rév. A feuille 2 : IOA7 → RESET- ; port A en sortie, IOA7 à 0.
+    a.byte(0x8800, 7); a.byte(0x8802, 0xC0)
+    a.byte(0x8800, 14); a.byte(0x8802, 0x07)
+    a.w(0x117C, head, 0x19)                              # Drive/Head
+    a.label("rst"); a.w(0x0828, 7, 0x39); a.branch(0x6600, "rst")   # BTST #7,Alt ; BNE
+    a.mark(2)
+    a.lea(4, SIG)
+    for reg in (0x1D, 0x05, 0x09, 0x0D, 0x11, 0x15, 0x19):
+        a.w(0x18E8, reg)                                 # MOVE.B d16(A0),(A4)+
+    a.w(0x117C, 0x00, 0x39)                              # nIEN = 0
+    # IDENTIFY DEVICE : refusé avec la signature.
+    a.w(0x117C, 0, 0x11); a.w(0x117C, 0, 0x15)
+    a.w(0x117C, 0xEC, 0x1D)
+    a.label("ec"); a.w(0x0828, 7, 0x39); a.branch(0x6600, "ec")
+    for reg in (0x1D, 0x05, 0x11, 0x15):
+        a.w(0x18E8, reg)
+    # IDENTIFY PACKET DEVICE : 256 mots en valeur (sans retournement).
+    a.w(0x117C, 0xA1, 0x1D)
+    a.label("a1"); a.w(0x0828, 7, 0x39); a.branch(0x6600, "a1")
+    a.w(0x0838, 5, 0xFA01); a.w(0x57DC)                  # BTST #5,GPIP ; SEQ (A4)+ : INTRQ ?
+    a.w(0x18E8, 0x1D)                                    # Status (acquitte)
+    a.lea(2, ID)
+    a.w(0x323C, 255)
+    a.label("idw"); a.w(0x34D0); a.branch(0x51C9, "idw")  # MOVE.W (A0),(A2)+ ; DBRA
+    a.w(0x18E8, 0x1D)
+    a.mark(3)
+
+    def send(i, dest, limit=0x0800):
+        a.lea(1, PKTS + 12 * i)
+        a.lea(2, dest)
+        a.w(0x3E3C, limit)                               # MOVE.W #limit,D7
+        a.branch(0x6100, "atapi")                        # BSR atapi
+
+    for i in range(9):
+        send(i, cmds[i][1])
+    iso_walk(a, send, 10)
+    a.mark(4)
+    for i in range(11, len(cmds)):
+        send(i, cmds[i][1])
+    a.mark(5)
+    # DEVICE RESET : signature, Status 00h.
+    a.lea(4, SIG + 14)
+    a.w(0x117C, 0x08, 0x1D)
+    a.label("dr"); a.w(0x0828, 7, 0x39); a.branch(0x6600, "dr")
+    for reg in (0x1D, 0x11, 0x15):
+        a.w(0x18E8, reg)
+    a.w(0x23FC); a.long(GOOD); a.long(MARKER)
+    a.label("halt"); a.w(0x4E72, 0x2700); a.branch(0x6000, "halt")
+
+    # --- Sous-programme : une commande PACKET (A1 paquet, A2 tampon, D7 limite) ----------
+    a.label("atapi")
+    a.w(0x7A00); a.w(0x7C00); a.w(0x7600)               # MOVEQ #0,D5/D6/D3
+    a.label("w0"); a.w(0x0828, 7, 0x39); a.branch(0x6600, "w0")
+    a.w(0x117C, head, 0x19)
+    a.w(0x117C, 0, 0x05)                                 # Features : PIO
+    a.w(0x1147, 0x11)                                    # MOVE.B D7,$11(A0) : limite, octet bas
+    a.w(0x3007); a.w(0xE048); a.w(0x1140, 0x15)          # MOVE.W D7,D0 ; LSR.W #8,D0 ; MOVE.B D0,$15(A0)
+    a.w(0x117C, 0xA0, 0x1D)                              # PACKET
+    a.label("w1"); a.w(0x0828, 7, 0x39); a.branch(0x6600, "w1")
+    a.w(0x1028, 0x39)                                    # MOVE.B $39(A0),D0 : Alt Status
+    a.w(0x1740, 12)                                      # MOVE.B D0,12(A3)
+    a.w(0x1768, 0x09, 13)                                # MOVE.B $09(A0),13(A3) : raison
+    a.w(0x0838, 5, 0xFA01); a.w(0x57EB, 14)              # BTST #5,GPIP ; SEQ 14(A3) : INTRQ ?
+    a.w(0x0800, 3); a.branch(0x6700, "done")             # BTST #3,D0 ; BEQ done (refusé)
+    a.w(0x7205)                                          # MOVEQ #5,D1
+    a.label("pk"); a.w(0x3019); a.w(0xE158); a.w(0x3080); a.branch(0x51C9, "pk")   # paquet retourné
+    a.label("loop")
+    a.label("w2"); a.w(0x0828, 7, 0x39); a.branch(0x6600, "w2")
+    a.w(0x0838, 5, 0xFA01); a.branch(0x6600, "noirq"); a.w(0x5246)   # INTRQ → ADDQ.W #1,D6
+    a.label("noirq")
+    a.w(0x1028, 0x1D)                                    # MOVE.B $1D(A0),D0 : Status
+    a.w(0x0800, 3); a.branch(0x6700, "done2")
+    a.w(0x5243)                                          # ADDQ.W #1,D3 : un bloc DRQ
+    a.w(0x7200); a.w(0x1228, 0x15); a.w(0xE149); a.w(0x1228, 0x11)   # D1 = compte d'octets
+    a.w(0xDA81)                                          # ADD.L D1,D5
+    a.w(0x5241); a.w(0xE249); a.w(0x5341)                # mots − 1
+    a.label("rd"); a.w(0x3010); a.w(0xE158); a.w(0x34C0); a.branch(0x51C9, "rd")   # données retournées
+    a.branch(0x6000, "loop")
+    a.label("done"); a.w(0x1028, 0x1D)
+    a.label("done2")
+    a.w(0x1680)                                          # MOVE.B D0,(A3) : statut final
+    a.w(0x1768, 0x05, 1)                                 # Error
+    a.w(0x1768, 0x09, 2)                                 # raison
+    a.w(0x3743, 4); a.w(0x3746, 6); a.w(0x2745, 8)       # blocs, INTRQ, octets
+    a.w(0x47EB, 16)                                      # LEA 16(A3),A3
+    a.w(0x4E75)
+    pkts = b"".join(c.ljust(12, b"\0") for c, _ in cmds)
+    a.data("packets", pkts)
+    return a.finish()[0]
+
+
+def scsi_cart(cmds, target: int, falcon: bool) -> bytes:
+    """Pilote SCSI minimal en PIO. TT : registres du 5380 en $FF8781 + 2n ; Falcon : $FF8606
+    choisit le registre ($88 + n, bit HDC), $FF8604 le lit ou l'écrit, comme bios/scsi.c
+    d'EmuTOS."""
+    a = Cart()
+    ncr = lambda n: 0x8781 + 2 * n
+
+    def wr(n, v):
+        if falcon:
+            a.w(0x31FC, 0x88 | n, 0x8606); a.w(0x31FC, v, 0x8604)
+        else:
+            a.byte(ncr(n), v)
+
+    def rd_d0(n):
+        if falcon:
+            a.w(0x31FC, 0x88 | n, 0x8606); a.w(0x3038, 0x8604)       # MOVE.W $8604,D0
+        else:
+            a.w(0x1038, ncr(n))                                      # MOVE.B ncr,D0
+
+    a.w(0x46FC, 0x2700)
+    a.mark(1)
+    a.copy("packets", PKTS, 12 * len(cmds))
+    a.lea(3, RES)
+    wr(1, 0x80); wr(1, 0x00)                             # RST du bus SCSI
+    rd_d0(7)
+    a.mark(3)
+
+    def send(i, dest):
+        a.lea(1, PKTS + 12 * i)
+        a.lea(2, dest)
+        a.w(0x7C00 | (scsi_length(cmds[i][0][0]) - 1))   # MOVEQ #len-1,D6
+        a.branch(0x6100, "scsi")
+
+    for i in range(9):
+        send(i, cmds[i][1])
+    iso_walk(a, send, 10)
+    a.mark(4)
+    for i in range(11, len(cmds)):
+        send(i, cmds[i][1])
+    if falcon:
+        a.w(0x31FC, 0x0080, 0x8606)                      # registre de la disquette
+    a.w(0x23FC); a.long(GOOD); a.long(MARKER)
+    a.label("halt"); a.w(0x4E72, 0x2700); a.branch(0x6000, "halt")
+
+    # --- Sous-programme : une commande (A1 CDB, D6 longueur − 1, A2 tampon) ----------------
+    a.label("scsi")
+    a.w(0x7A00)                                          # MOVEQ #0,D5 : octets reçus
+    wr(3, 0); wr(4, 0); wr(2, 0)
+    wr(0, 0x80 | (1 << target)); wr(1, 0x05)             # sélection sans arbitrage
+    a.label("bsy"); rd_d0(4); a.w(0x0800, 6); a.branch(0x6700, "bsy")
+    wr(1, 0x01)
+    wr(3, 0x02)                                          # TCR : COMMAND
+    a.label("cmd")
+    a.label("creq"); rd_d0(4); a.w(0x0800, 5); a.branch(0x6700, "creq")
+    if falcon:
+        a.w(0x31FC, 0x88, 0x8606); a.w(0x7000); a.w(0x1019); a.w(0x31C0, 0x8604)   # (A1)+ → reg 0
+    else:
+        a.w(0x11D9, ncr(0))                              # MOVE.B (A1)+,ncr0
+    wr(1, 0x11); wr(1, 0x01)
+    a.branch(0x51CE, "cmd")                              # DBRA D6,cmd
+    wr(1, 0x00)
+    a.label("ph")
+    rd_d0(4)
+    a.w(0x0800, 6); a.branch(0x6700, "free")             # BSY retombé : bus libre
+    a.w(0x0800, 5); a.branch(0x6700, "ph")               # attendre REQ
+    a.w(0xE408); a.w(0x0200, 7)                          # LSR.B #2,D0 ; ANDI.B #7,D0
+    a.w(0x1200)                                          # MOVE.B D0,D1 : phase
+    if falcon:
+        a.w(0x31FC, 0x8B, 0x8606); a.w(0x3001); a.w(0x31C0, 0x8604)   # TCR = phase
+    else:
+        a.w(0x11C1, ncr(3))                              # MOVE.B D1,ncr3
+    rd_d0(0)                                             # octet de la phase
+    a.w(0x0C01, 1); a.branch(0x6600, "nd")               # CMPI.B #1,D1 : DATA IN ?
+    a.w(0x14C0); a.w(0x5285)                             # MOVE.B D0,(A2)+ ; ADDQ.L #1,D5
+    a.branch(0x6000, "ack")
+    a.label("nd")
+    a.w(0x0C01, 3); a.branch(0x6600, "nm")               # STATUS
+    a.w(0x1680)                                          # MOVE.B D0,(A3)
+    a.branch(0x6000, "ack")
+    a.label("nm")
+    a.w(0x1740, 1)                                       # MESSAGE IN : MOVE.B D0,1(A3)
+    a.label("ack")
+    wr(1, 0x10); wr(1, 0x00)
+    a.branch(0x6000, "ph")
+    a.label("free")
+    a.w(0x2745, 8)                                       # MOVE.L D5,8(A3)
+    a.w(0x47EB, 16)
+    a.w(0x4E75)
+    pkts = b"".join(c.ljust(12, b"\0") for c, _ in cmds)
+    a.data("packets", pkts)
+    return a.finish()[0]
+
+
+# --- Jugement ---------------------------------------------------------------------------------
+
+def judge(mem: bytes, iso: bytes, witness: bytes, blocks: int, atapi: bool) -> list:
+    """Rend la liste des écarts (vide : tout est conforme)."""
+    at = lambda addr, n=1: mem[addr - BASE:addr - BASE + n]
+    u32 = lambda addr: struct.unpack(">I", at(addr, 4))[0]
+    errors = []
+
+    def want(label, got, expected):
+        if got != expected:
+            errors.append(f"{label}: got {got!r}, expected {expected!r}")
+
+    want("marker", u32(MARKER), GOOD)
+    res = lambda i: at(RES + 16 * i, 16)
+    status = (lambda i: res(i)[0]) if atapi else (lambda i: res(i)[0])
+    # ATAPI : Status final (DRDY 40h, CHK 01h) ; SCSI : octet de statut (00h GOOD, 02h CHECK).
+    good, check = (0x40, 0x41) if atapi else (0x00, 0x02)
+    if atapi:
+        sig = at(SIG, 7)
+        want("signature after reset (Status, Error, count, sector, cyl lo/hi, head)",
+             sig, bytes([0x00, 0x01, 0x01, 0x01, 0x14, 0xEB, sig[6]]))
+        ec = at(SIG + 7, 4)
+        want("IDENTIFY DEVICE refused with the signature", ec, bytes([0x41, 0x04, 0x14, 0xEB]))
+        ident = at(SIG + 11, 3)
+        want("IDENTIFY PACKET DEVICE: INTRQ, DRQ, end", ident, bytes([0xFF, 0x48, 0x40]))
+        word0 = struct.unpack(">H", at(ID, 2))[0]
+        want("IDENTIFY PACKET word 0", hex(word0), hex(0x85C0))
+        for i in range(len(commands(0))):
+            r = res(i)
+            if r[12] & 0x01:
+                continue                                  # refusé avant le paquet : aucun ici
+            want(f"command {i}: packet request DRQ, C/D=1 I/O=0, no INTRQ",
+                 (r[12] & 0x88, r[13] & 3, r[14]), (0x08, 1, 0))
+    want("0 TEST UNIT READY: unit attention", status(0), check)
+    if atapi:
+        want("0: sense key UNIT ATTENTION in Error, I/O=C/D=1", (res(0)[1], res(0)[2] & 3), (0x60, 3))
+    s1 = at(SENSE1, 18)
+    want("1 REQUEST SENSE: 70h, key 6, ASC 29h", (s1[0] & 0x7F, s1[2], s1[12]), (0x70, 6, 0x29))
+    want("2 TEST UNIT READY: ready", status(2), good)
+    inq = at(INQ, 36)
+    want("3 INQUIRY: CD-ROM, removable", inq[:2], bytes([5, 0x80]))
+    want("3 INQUIRY: versions", inq[2:4], bytes([0, 0x21]) if atapi else bytes([2, 2]))
+    want("4 READ CAPACITY", at(CAP, 8), struct.pack(">II", blocks - 1, 2048))
+    toc = at(TOC, 20)
+    want("5 READ TOC (LBA)", toc, struct.pack(">HBB", 18, 1, 1) + bytes([0, 0x14, 1, 0]) + struct.pack(">I", 0)
+         + bytes([0, 0x14, 0xAA, 0]) + struct.pack(">I", blocks))
+    msf = lambda lba: bytes([0, (lba + 150) // 4500, (lba + 150) // 75 % 60, (lba + 150) % 75])
+    want("6 READ TOC (MSF)", at(TOCMSF + 8, 4) + at(TOCMSF + 16, 4), msf(0) + msf(blocks))
+    mode = at(MODE, 30)
+    want("7 MODE SENSE(10) 2Ah: header and page", (mode[0:2], mode[6:8], mode[8:10]),
+         (struct.pack(">H", 28 if atapi else 36), bytes([0, 0 if atapi else 8]),
+          bytes([0x2A, 0x14]) if atapi else mode[8:10]))
+    want("8 READ(10) PVD", at(PVD, 2048), iso[16 * 2048:17 * 2048])
+    want("9 READ(10) root directory (LBA from the PVD)", at(DIR, 2048), iso[20 * 2048:21 * 2048])
+    want("10 witness length from the directory", u32(FILELEN), len(witness))
+    want("10 READ(10) witness file", at(FILE, len(witness)), witness)
+    file_blocks = (len(witness) + 2047) // 2048
+    want("10 bytes transferred", struct.unpack(">I", res(10)[8:12])[0], file_blocks * 2048)
+    if atapi:
+        want("10 one DRQ block per 2048 bytes (limit 0800h), one INTRQ each plus status",
+             struct.unpack(">HH", res(10)[4:8]), (file_blocks, file_blocks + 1))
+    sub = at(SUB, 16)
+    want("11 READ SUB-CHANNEL: current position (last block read)", (sub[3], sub[4], sub[5], sub[6], sub[8:12]),
+         (12, 1, 0x14, 1, struct.pack(">I", 21 + file_blocks - 1)))
+    want("12 PREVENT", status(12), good)
+    want("13 eject while prevented: refused", status(13), check)
+    s2 = at(SENSE2, 18)
+    want("14 sense: ILLEGAL REQUEST, MEDIUM REMOVAL PREVENTED", (s2[2], s2[12], s2[13]), (5, 0x53, 0x02))
+    want("15-16 ALLOW then eject", (status(15), status(16)), (good, good))
+    want("17 TEST UNIT READY without a disc", status(17), check)
+    s3 = at(SENSE3, 18)
+    want("18 sense: NOT READY, MEDIUM NOT PRESENT", (s3[2], s3[12]), (2, 0x3A))
+    want("19-20 load then ready", (status(19), status(20)), (good, good))
+    want("21 READ beyond the disc", status(21), check)
+    if atapi:
+        want("21 Error: ILLEGAL REQUEST and ABRT", res(21)[1], 0x54)
+        want("DEVICE RESET: Status 00h, signature", at(SIG + 14, 3), bytes([0x00, 0x14, 0xEB]))
+    return errors
+
+
+def run(cmd, timeout=300):
+    return subprocess.run([str(c) for c in cmd], capture_output=True, text=True, timeout=timeout)
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--binary", type=Path, default=HEADLESS)
+    p.add_argument("--rom", type=Path, default=ROOT / "roms" / "etos512us.img")
+    args = p.parse_args()
+    if not args.binary.is_file():
+        print(f"Build required: {args.binary}", file=sys.stderr)
+        return 2
+    if not args.rom.is_file():
+        print(f"CD-ROM SKIP: {args.rom} missing")
+        return 77
+    witness = WITNESS + bytes((i * 37 + 11) & 0xFF for i in range(3000 - len(WITNESS)))
+    iso, _ = iso_image(witness)
+    blocks = len(iso) // 2048
+    cmds = commands(blocks)
+    failures = 0
+    with tempfile.TemporaryDirectory(prefix="neost-cdrom-") as work:
+        d = Path(work)
+        image = d / "disc.iso"
+        image.write_bytes(iso)
+        hd = d / "master.raw"
+        hd.write_bytes(bytes(64 * 512))
+        cases = [
+            ("Falcon ATAPI master", ["--machine", "falcon", "--mem", "4m", "--ide-cd", f"0={image}"],
+             atapi_cart(cmds, 0xA0), True),
+            ("Falcon ATAPI slave behind an ATA disk",
+             ["--machine", "falcon", "--mem", "4m", "--ide", hd, "--ide-cd", f"1={image}"],
+             atapi_cart(cmds, 0xB0), True),
+            ("TT SCSI target 3", ["--machine", "tt", "--mem", "2m", "--scsi-cd", f"3={image}"],
+             scsi_cart(cmds, 3, False), False),
+            ("Falcon SCSI target 5", ["--machine", "falcon", "--mem", "4m", "--scsi-cd", f"5={image}"],
+             scsi_cart(cmds, 5, True), False),
+        ]
+        for name, opts, cart, atapi in cases:
+            cart_path, dump = d / "probe.cart", d / "mem.bin"
+            cart_path.write_bytes(cart)
+            if dump.exists():
+                dump.unlink()
+            r = run([args.binary, args.rom, *opts, "--no-disk", "--cart", cart_path, "--frames", "40",
+                     "--dump-at", "39", f"{BASE:x}", str(DUMP), dump])
+            if r.returncode or not dump.exists():
+                print(f"CD-ROM FAIL: {name}: headless rc={r.returncode}\n{r.stderr[-2000:]}", file=sys.stderr)
+                failures += 1
+                continue
+            errors = judge(dump.read_bytes(), iso, witness, blocks, atapi)
+            if errors:
+                print(f"CD-ROM FAIL: {name}:\n  " + "\n  ".join(errors), file=sys.stderr)
+                failures += 1
+            else:
+                print(f"CD-ROM PASS: {name} — unit attention, sense, INQUIRY, capacity, TOC (LBA, MSF), "
+                      "mode page, ISO 9660 walked by the 68030 (PVD, root, witness file), sub-channel, "
+                      "PREVENT/eject/load, out-of-range read"
+                      + (", PACKET protocol, IDENTIFY PACKET DEVICE, DEVICE RESET" if atapi else ""), flush=True)
+        # Reprise d'état en pleine commande, à l'octet (--save-state-test et --state-test-when :
+        # au pas d'instruction près, dès qu'une commande IDE ou une phase de données SCSI est en
+        # cours ; l'état relu puis réécrit doit être identique).
+        state_cases = [
+            ("ATAPI", ["--machine", "falcon", "--mem", "4m", "--ide-cd", f"0={image}"],
+             atapi_cart(cmds, 0xA0), "ide"),
+            ("TT SCSI", ["--machine", "tt", "--mem", "2m", "--scsi-cd", f"3={image}"],
+             scsi_cart(cmds, 3, False), "scsi"),
+        ]
+        for name, opts, cart, when in state_cases:
+            cart_path = d / "state.cart"
+            cart_path.write_bytes(cart)
+            r = run([args.binary, args.rom, *opts, "--no-disk", "--cart", cart_path, "--frames", "0",
+                     "--save-state-test", "--state-test-when", when])
+            verdict = next((l for l in r.stderr.splitlines() if "re-serialized state" in l), "")
+            if r.returncode or "OK (identical)" not in verdict:
+                print(f"CD-ROM FAIL: {name} state saved in mid-command (rc {r.returncode})\n{r.stderr[-2000:]}",
+                      file=sys.stderr)
+                failures += 1
+            else:
+                print(f"CD-ROM PASS: {name} state saved in mid-command reloads byte for byte", flush=True)
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

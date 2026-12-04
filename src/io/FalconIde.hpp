@@ -37,6 +37,9 @@
 //  Protocole ATA : [B] ANSI X3.221-1994 (ATA-1), brouillon X3T10/791D rév. 4c ; sections
 //  et pages dans FalconIde.cpp.
 //
+//  Une unité peut aussi être un lecteur de CD-ROM ATAPI (jeu de commandes PACKET) : protocole
+//  [B] ATA/ATAPI-4 (T13/1153D rév. 18) et SFF-8020i rév. 2.6, commandes MMC dans io/CdRom.
+//
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #pragma once
@@ -48,6 +51,7 @@
 
 #include "core/Bus.hpp"          // FalconIdePort
 #include "io/Acsi.hpp"
+#include "io/CdRom.hpp"
 
 class Scheduler;
 class StateArchive;
@@ -79,7 +83,21 @@ public:
     // 1910-1926 @ a03cd7c3).
     enum class ByteOrder : uint8_t { Auto, Ata, Cpu };
     void setByteOrder(int unit, ByteOrder order);
-    bool present(int unit) const { return unit >= 0 && unit < kUnits && disks_.sectorCount(unit) != 0; }
+    // Une unité branchée : disque ATA avec son image, ou lecteur de CD-ROM (avec ou sans disque).
+    bool present(int unit) const {
+        return unit >= 0 && unit < kUnits && (disks_.sectorCount(unit) != 0 || atapi_[size_t(unit)]);
+    }
+
+    // --- Lecteur de CD-ROM ATAPI (unité 0 ou 1) -------------------------------------
+    // Branche un lecteur à la place du disque de l'unité (démonté), comme à la mise sous
+    // tension ; `iso` vide : lecteur sans disque. Faux si l'unité est invalide ou l'ISO refusée.
+    bool mountCdRom(int unit, const std::string& iso);
+    // Change le disque du lecteur branché (`iso` vide : éjection). Faux si l'invité a empêché
+    // le retrait (PREVENT ALLOW MEDIUM REMOVAL) et que `force` est faux, ou si l'ISO est refusée.
+    bool changeCdRom(int unit, const std::string& iso, bool force = false);
+    bool isCdRom(int unit) const { return unit >= 0 && unit < kUnits && atapi_[size_t(unit)]; }
+    CdRom& cdRom(int unit) { return cd_[unit & 1]; }
+    const CdRom& cdRom(int unit) const { return cd_[unit & 1]; }
     const std::string& mountedPath(int unit) const { return disks_.mountedPath(unit); }
     uint32_t imageFingerprint(int unit) const { return disks_.imageFingerprint(unit); }
     // Partitions que TOS voit sur les unités montées, table lue dans l'ordre du 68030 (une
@@ -126,8 +144,10 @@ public:
     uint8_t peekStatus(int unit) const { return dev_[unit & 1].status; }
 
 private:
-    enum class Phase : uint8_t { Idle, Busy, DataIn, DataOut };
-    enum class Action : uint8_t { None, ResetDone, Complete, BlockIn, BlockOut, BlockWritten };
+    // Packet : DRQ du paquet de commande ATAPI (12 octets).
+    enum class Phase : uint8_t { Idle, Busy, DataIn, DataOut, Packet };
+    enum class Action : uint8_t { None, ResetDone, Complete, BlockIn, BlockOut, BlockWritten,
+                                  PacketReady, PacketExec, PacketChunk, PacketDone };
     struct Unit {
         // Registres de commande : chaque unité garde sa copie, les écritures vont aux deux.
         uint8_t error = 0x01, feature = 0, count = 0x01, sector = 0x01;
@@ -136,6 +156,7 @@ private:
         // Traduction courante (INITIALIZE DEVICE PARAMETERS) ; 0 = traduction par défaut.
         uint8_t curHeads = 0, curSectors = 0;
         uint8_t multiple = 0;               // secteurs par bloc ; 0 = mode MULTIPLE désactivé
+        bool keepSettings = false;          // SET FEATURES 66h : réglages gardés au reset logiciel
         uint8_t command = 0;
         Phase phase = Phase::Idle;
         Action action = Action::None;       // ce que l'échéance `due` fera
@@ -148,6 +169,11 @@ private:
         uint16_t pos = 0, len = 0;          // octet suivant et taille du bloc dans buf
         std::vector<uint8_t> buf;           // bloc courant (≤ kMaxMultiple secteurs)
         std::array<uint8_t, 512> sectorBuffer{};   // READ/WRITE BUFFER
+        // ATAPI : paquet reçu, limite de compte d'octets (Cylinder Low/High à l'écriture de A0h)
+        // et octets de la phase de données déjà transférés (pos/len : le bloc DRQ courant).
+        std::array<uint8_t, 12> packet{};
+        uint16_t limit = 0;
+        uint32_t xfer = 0;
     };
 
     int selectedIndex() const { return drv_; }
@@ -161,7 +187,13 @@ private:
     void abort(int unit, uint8_t error);
     void complete(int unit, uint8_t error = 0);
     void finishReset(int unit);
-    void signature(Unit& u);
+    int64_t powerOnResetUs(int unit) const;   // durée de BSY après mise sous tension ou RESET-
+    void signature(int unit, bool keepDev = false);
+    uint8_t readyStatus(int unit) const;     // DRDY|DSC (ATA) ou DRDY (ATAPI : bit 4 = SERV)
+    void startPacketCommand(int unit, uint8_t cmd);
+    void packetChunk(int unit);
+    void packetComplete(int unit);
+    void buildIdentifyPacket(int unit);
     void powerOnUnit(int unit);
     void beginSrst();
     bool target(int unit, uint32_t& lba, uint32_t& count, bool wholeRange = true);  // faux : IDNF
@@ -183,6 +215,10 @@ private:
     // du contenu de l'image au montage, hors état (l'identité des disques y est vérifiée).
     std::array<bool, kUnits> cpuOrder_{};
     std::array<ByteOrder, kUnits> order_{};   // choix de l'hôte (setByteOrder)
+    // Lecteurs de CD-ROM : branchement (configuration de l'hôte, hors état, vérifié par
+    // l'identité de l'en-tête) et lecteurs eux-mêmes (état sérialisé).
+    std::array<bool, kUnits> atapi_{};
+    CdRom cd_[kUnits] = {CdRom(CdRom::Transport::Atapi), CdRom(CdRom::Transport::Atapi)};
     static bool cpuOrderImage(const uint8_t* rootSector);
     static void swapWords(uint8_t* p, std::size_t n);
     uint8_t control_ = 0;                   // nIEN (bit 1), SRST (bit 2) — dans les deux unités

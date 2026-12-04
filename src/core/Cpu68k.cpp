@@ -804,6 +804,25 @@ public:
         return top == 0xFE;
     }
 
+    // Entrée CBACK du 68030 : seule la TT-RAM accepte une rafale de remplissage du cache.
+    // [B] Schéma TT030/32 C301762-001, feuilles 1 et 11 (lues sur image) : XCBREQ part du
+    //     68030 U100 vers le connecteur J801B de la carte « TT FAST RAM », et XCBACK n'a pas
+    //     d'autre source que ce connecteur. [B] Atari, *TT030 Hardware Reference Manual*,
+    //     juin 1990, § II.4 « RAM », p. 7 du PDF : la RAM simple (TT-RAM) est en mode
+    //     quartet « pour faciliter le remplissage en rafale des caches du 68030 » ; rien de
+    //     tel pour la RAM ST, partagée avec la vidéo, ni pour la ROM. [B] MC68030 User's
+    //     Manual, 3e éd., § 6.1.3.1-6.1.3.2 : sans CBACK, un défaut charge une seule entrée.
+    // [D] Hatari cpu/memory.c:1640,1762,1787 @ a03cd7c3 : ST-RAM et ROM sans rafale
+    //     (CACHE_ENABLE_BOTH), TT-RAM avec (CACHE_ENABLE_ALL). D'accord.
+    // Une rafale depuis la ST-RAM gardait en cache toute la ligne d'un tampon que le DMA
+    // SCSI réécrit ensuite : MetaDOS lisait sur le CD un mot long périmé sous TOS 3.06.
+    // Falcon : port de 16 bits (dsack), jamais de rafale ; le délégué n'y est pas consulté.
+    bool cback(moira::u32 addr) const override {
+        const auto& bus = *g_cur->bus;
+        if (bus.machine != MachineType::Tt) return true;
+        return addr - Bus::kTtRamBase < bus.ttRam.size();
+    }
+
     // Débogueur : watchpoint mémoire atteint (appelé par la couche dataflow de Moira
     // PENDANT l'accès, si CHECK_WP). Sémantique « break-after-access » : on note le hit
     // (adresse DONNÉE) et on préempte → le run() rend la main APRÈS l'instruction fautive.

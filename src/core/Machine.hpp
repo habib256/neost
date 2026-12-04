@@ -35,6 +35,7 @@
 #include "io/FalconIde.hpp"
 #include "io/Dsp56001.hpp"
 #include "core/Crossbar.hpp"
+#include "core/PsgAdcTap.hpp"
 #include "core/AudioMix.hpp"
 #include "io/Ne2000.hpp"
 #include "io/UltraSatan.hpp"
@@ -163,7 +164,7 @@ public:
         }
         psg.reset(); dmasnd.reset(/*cold=*/false); mfp.reset();
         applyDspReset();           // Falcon : port A du PSG au repos → DSP tenu en reset
-        if (bus.crossbar) { xbar.reset(); xbar.setSpeakerGate(true); }   // XSPKON = IOA6 au repos
+        if (bus.crossbar) { xbar.reset(); xbar.setSpeakerGate(true); psgTap_.reset(sched.liveNow()); }   // XSPKON = IOA6 au repos
         shifter.reset();           // Video_Reset : scroll/linewidth/offset différé STE, glue
         fdc.reset(/*cold=*/false); // FDC_Reset : commande/DMA en vol annulés
         blitter.reset();           // Blitter_Reset : blit en vol annulé, BUSY retombe
@@ -205,13 +206,14 @@ public:
         }
         psg.reset(); dmasnd.reset(/*cold=*/true); mfp.reset();
         powerOnDsp();              // Falcon : RAM du DSP effacée, puis reset par le PSG
-        if (bus.crossbar) { xbar.reset(); xbar.setSpeakerGate(true); }
+        if (bus.crossbar) { xbar.reset(); xbar.setSpeakerGate(true); psgTap_.reset(sched.liveNow()); }
         shifter.reset();           // cf. reset() : couverture Hatari reset.c
         fdc.reset(/*cold=*/true);
         blitter.reset(/*cold=*/true); // miroir MMIO brut effacé à la mise sous tension
         ikbd.resetHw();
         bus.megaSteReset(); cpu.setMegaSteSpeed(false); bus.fpu.reset(); bus.scu.reset(/*cold=*/true, machineType_ == MachineType::Tt);
         ide.powerOn();     // unités IDE : valeurs d'usine, RESET- tenue par le PSG au repos
+        bus.ttScsi.powerOnTargets();   // lecteur de CD-ROM SCSI : unit attention de mise sous tension
         gemdos.reset();    // ferme les fichiers HD GEMDOS ouverts (no-op si inactif)
         scc.reset();       // SCC série (Mega STE) au repos
         midi.reset();      // ACIA MIDI ([D] reset.c:111 @ f0736b24 ACIA_Reset + :124 Midi_Reset)
@@ -478,6 +480,13 @@ public:
     // Crossbar du Falcon : matrice son, DMA lecture/enregistrement, codec, liaison SSI du
     // DSP (bus.crossbar posé sur Falcon seulement). Cf. core/Crossbar.hpp.
     Crossbar  xbar;
+    // Prise micro du Falcon : rien de branché par défaut (silence ; aucune capture de
+    // l'hôte). Le headless y injecte un enregistrement (--falcon-mic) : paires G/D de
+    // 16 bits à `rate` Hz, lues à la date d'émulation depuis la mise sous tension,
+    // silence après la fin. Configuration, hors état.
+    void setFalconMic(std::vector<int16_t> lr, uint32_t rate) {
+        micLr_ = std::move(lr); micRate_ = rate;
+    }
     // Fenêtre audio de la dernière trame finalisée, pour neost::mixEmulatedFrame : nul
     // hors Falcon (le chemin YM + DMA STE reste celui des autres profils).
     // Sur TT, une fenêtre sans Crossbar qui porte le choix du haut-parleur (setTtSpeaker).
@@ -522,6 +531,28 @@ public:
     // bus.falconIde posé sur Falcon seulement ; RESET- = IOA7 du PSG. Cf. io/FalconIde.hpp.
     FalconIde ide;
     Scheduler sched;
+
+    // --- Lecteur de CD-ROM (image ISO 9660, blocs de 2 048 octets, lecture seule) ----------
+    // Deux branchements, le même jeu de commandes MMC (io/CdRom.hpp) :
+    //   - ATAPI, unité 0 (maître) ou 1 (esclave) du port IDE du Falcon030 ;
+    //   - SCSI, ID 0 à 6 du 5380 du TT030 ou du Falcon030 (bus.ttScsi).
+    // Brancher (connect…) met le lecteur sous tension à la place d'un disque de même unité ou
+    // ID : à faire machine arrêtée, puis reset, comme un disque dur. `iso` vide : lecteur sans
+    // disque. Changer de disque (change…) se fait à chaud ; `iso` vide éjecte, ce que l'invité
+    // peut refuser (PREVENT ALLOW MEDIUM REMOVAL) sauf `force`. Les images ne sont jamais
+    // écrites. Faux : machine sans ce port, unité ou ID invalide, image refusée.
+    bool connectIdeCdRom(int unit, const std::string& iso) {
+        return machineType_ == MachineType::Falcon && ide.mountCdRom(unit, iso);
+    }
+    bool changeIdeCdRom(int unit, const std::string& iso, bool force = false) {
+        return machineType_ == MachineType::Falcon && ide.changeCdRom(unit, iso, force);
+    }
+    bool connectScsiCdRom(int id, const std::string& iso) {
+        return (machineType_ == MachineType::Tt || machineType_ == MachineType::Falcon)
+               && bus.ttScsi.mountCdRom(id, iso);
+    }
+    bool changeScsiCdRom(const std::string& iso, bool force = false) { return bus.ttScsi.changeCdRom(iso, force); }
+    bool disconnectScsiCdRom() { return bus.ttScsi.unmountCdRom(); }
 
     // Active la NE2000/EtherNEC. Refuse si une cartouche est montée (conflit de
     // fenêtre $FA0000) — renvoie false et n'active rien. N'est PAS remise à zéro
@@ -676,6 +707,9 @@ private:
     // --- DSP56001 (Falcon) ---------------------------------------------------------
     int64_t dspEpoch_ = 0;            // date Scheduler du cycle DSP 0 (mise sous tension)
     neost::FalconAudio falconAudio_;  // [t0, t1) de la dernière trame (hors état)
+    PsgAdcTap psgTap_;                // Falcon : PSG daté pour l'ADC du codec (dans l'état)
+    std::vector<int16_t> micLr_;      // Falcon : enregistrement injecté au micro (hors état)
+    uint32_t micRate_ = 0;
     neost::FalconAudio ttAudio_;      // TT : choix du haut-parleur seul (hors état)
     // Coprocesseur du Falcon pour l'en-tête d'état : 0 aucun, 1 MC68881, 2 MC68882.
     uint8_t falconFpuCode_() const { return bus.fpu.present ? (cpu.fpu68881() ? 1 : 2) : 0; }

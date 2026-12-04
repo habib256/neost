@@ -13,7 +13,8 @@
 #      « system modules » : le build échoue alors sur un message qui ne dit pas
 #      qu'il manque un paquet. Un JDK Temurin déballé dans $HOME suffit.
 #
-#  Variables : ANDROID_HOME (obligatoire), JAVA_HOME (sinon JDK par défaut).
+#  Variables : ANDROID_HOME (obligatoire), JAVA_HOME (sinon JDK par défaut),
+#              NEOST_GRADLE_JOBS (plafond de compilations natives simultanées).
 #  Argument  : « debug » (défaut, signé avec la clé de debug → installable) ou
 #              « release » (NON signé — cf. § Signature du README).
 # =============================================================================
@@ -31,6 +32,11 @@ fi
 
 GRADLE_ARGS=()
 [ -n "${JAVA_HOME:-}" ] && GRADLE_ARGS+=("-Dorg.gradle.java.home=$JAVA_HOME")
+# NEOST_GRADLE_JOBS=N : au plus N compilations natives à la fois (app/build.gradle,
+# neostJobs) et N ouvriers Gradle. Sans lui, ninja prend tous les cœurs.
+if [ -n "${NEOST_GRADLE_JOBS:-}" ]; then
+    GRADLE_ARGS+=("-PneostJobs=$NEOST_GRADLE_JOBS" "--max-workers=$NEOST_GRADLE_JOBS")
+fi
 
 case "$VARIANT" in
     debug)   ./gradlew "${GRADLE_ARGS[@]}" assembleDebug ;;
@@ -48,7 +54,8 @@ APK=$(find app/build/outputs/apk -name '*.apk' -newer gradlew | head -1)
 # SIGPIPE et le tube rendait faux (vu le 2026-11-12 : « libneost.so absent » d'un APK
 # qui le contenait).
 LISTING=$(unzip -l "$APK")
-for entry in lib/arm64-v8a/libneost.so lib/arm64-v8a/libSDL2.so assets/etos192us.img; do
+for entry in lib/arm64-v8a/libneost.so lib/arm64-v8a/libSDL2.so assets/etos192us.img \
+             assets/etos256us.img assets/etos512us.img assets/etos512fr.img; do
     if ! grep -q "$entry" <<<"$LISTING"; then
         echo "ERREUR : $entry absent de $APK" >&2
         exit 1

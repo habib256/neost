@@ -2,7 +2,8 @@
 
 Le profil TT expérimental amorce TOS 3.06 UK et DE jusqu’au bureau GEM
 sur moniteur VGA ou ECL. Le choix du modèle et de la mémoire est aussi disponible
-dans la configuration graphique et dans les options du cœur libretro.
+dans la configuration graphique, dans les options du cœur libretro, dans la page ROM
+du menu Android et dans la page web (§ [Frontends et paquets](#frontends-et-paquets)).
 Le cœur CPU est le Moira officiel 6.0b1, épinglé à `57a7035f` (import 0.7.0 à `c6fbb4ea`,
 mis à jour deux fois le 2026-11-30). Le 68030 et
 la carte mère TT doivent être vérifiés ensemble. Les bancs autonomes de
@@ -93,13 +94,14 @@ du VME par une page traduite empile l’adresse logique, et PTESTR la retrouve.
 
 La ROM libre EmuTOS 1.4 `etos512us.img` (512 Kio) atteint le bureau GEM
 en TT-medium à la trame 3 300, avec 4 Mio de ST-RAM et 4 Mio de TT-RAM.
-Extraire cette ROM de l’archive 512 Kio publiée par EmuTOS.
+Elle est versionnée dans `roms/`, avec `etos512fr.img`, tirées de l’archive 512 Kio
+publiée par EmuTOS.
 [EmuTOS 1.4, archive 512 Kio](https://sourceforge.net/projects/emutos/files/emutos/1.4/emutos-512k-1.4.zip/download)
 
 ```sh
-./build/neost-headless /tmp/etos512us.img --machine tt --mem 4m --tt-ram 4m \
+./build/neost-headless roms/etos512us.img --machine tt --mem 4m --tt-ram 4m \
   --no-disk --frames 3300 --screenshot /tmp/neost-tt-emutos.ppm
-python3 tools/run_tt_boot.py emutos --rom /tmp/etos512us.img
+python3 tools/run_tt_boot.py emutos
 ```
 
 Le second essai génère une disquette FAT12 de 720 Kio. EmuTOS charge
@@ -107,6 +109,23 @@ et exécute `AUTO/PROBE.PRG` depuis A:, puis affiche le bureau à
 640 × 480. Le banc contrôle le témoin `EMUT` en ST-RAM et la bande
 des menus. SHA-256 de la ROM testée
 `167f5f148419a684a3646519ef12cd7be00e1a35e10040358184f4d471e27da9`.
+
+### Frontends et paquets
+
+Depuis le 2026-12-04, chaque frontend propose le TT030 avec l’EmuTOS 512 Kio embarqué
+(`etos512us.img`, `etos512fr.img`, GPL) :
+
+- **Paquets** macOS, AppImage, Windows et Raspberry Pi (`packaging/stage_free_data.sh`) et
+  paquet libretro (`system/neost`, entrée `firmware2` du `.info`).
+- **Android** : entrées « EmuTOS 512K US/FR - TT030 (experimental) » de la page ROM ;
+  réglages RAM (2, 4, 10 Mio), moniteur (VGA couleur, mono 1280 × 960) et sortie écoutée
+  ([README du paquet](../packaging/android/README.md#réglages-du-tt030-et-du-falcon030)).
+- **Web** : `?machine=tt`, RAM 2, 4 ou 10 Mio (défaut 4), bouton *Screen* pour le
+  moniteur mono. Pas de TT-RAM ni de disque SCSI sur ces deux frontends.
+- **Borne** : `machine=tt` dans `neost.cfg` ([KIOSK.md](KIOSK.md#tt030-et-falcon030)).
+
+Le quartz est partout celui du headless : `resolveQuartz` impose l’oscillateur unique de
+32,215905 MHz.
 
 ## Sauvegarde et vérification de la reprise
 
@@ -604,6 +623,42 @@ en entier puis rejeté par MESSAGE REJECT ; la cible reste asynchrone et passe
 [SCSI-2, brouillon rév. 10L](https://www.staff.uni-mainz.de/tacke/scsi/SCSI2.html)
 [D] Hatari `hdc.c:341-481 @ a03cd7c3` pour la géométrie fictive de 128 têtes
 × 32 secteurs commune aux pages 3 et 4.
+
+### Lecteur de CD-ROM
+
+`--scsi-cd N=disque.iso` branche un lecteur de CD-ROM sur l’ID N (0 à 6) : une cible
+de type 5 à blocs de 2 048 octets, image ISO en lecture seule, sur le même jeu de
+commandes MMC que l’ATAPI du Falcon. Les commandes, les sources et les limites sont
+décrites dans FALCON_BRINGUP.md, section « Lecteur de CD-ROM ». Le RST du bus SCSI
+lève l’unit attention et PREVENT ([B] SCSI-2 § 7.9 et § 9.2.4 c), comme la mise
+sous tension.
+
+```sh
+python3 tools/run_cdrom.py
+```
+
+Le cas « TT SCSI target 3 » fait parcourir l’ISO au 68030 en PIO par `$FF8781`,
+jusqu’au fichier témoin. Un état pris pendant la phase de données se recharge
+identique à l’octet.
+
+Essai du pilote d’Atari (2026-12-04) : MetaDOS 2.60 avec `CDARGEN.BOS` et
+`ISO9660F.DOS`, disquette freeware d’atarimania, monte le lecteur SCSI ID 6 en R:.
+Sous EmuTOS 512k, `Fopen` et `Fread` de `R:\WITNESS.TXT` rendent le fichier témoin à
+l’octet. Sous TOS 3.06 aussi, depuis la correction du 2026-12-04 ; `FALCON.BOS` de
+P. Hilbring de même, avec ou sans TT-RAM.
+
+Avant elle, les 16 octets lus sous TOS 3.06 portaient un mot long périmé, celui du
+répertoire racine lu avant dans le même tampon. TOS 3.06 active le cache de données
+avec rafale (CACR `$3919`), et le chemin SCSI de `CDARGEN.BOS` ne vide jamais ce cache
+après un DMA ; seul son chemin ACSI le fait. Le 68030 ne surveille pas le bus, et la
+ST-RAM est cachable ([B] manuel § V). Mais NeoST remplissait en rafale la ligne entière
+depuis la ST-RAM, alors que seule la TT-RAM acquitte une rafale : [B] schéma
+C301762-001, feuilles 1 et 11, CBACK ne vient que de la carte « TT FAST RAM » ; [B]
+manuel § II.4, p. 7 ; [B] MC68030 UM § 6.1.3. Sans CBACK, un défaut ne charge qu’un mot
+long, et le mot du tampon n’est plus en cache. Délégué `cback` de Moira, surchargé pour
+le TT ; détail et recette dans CASE_STUDIES.md. [F] Le pilote reste non cohérent : un
+mot long lu par le CPU puis réécrit par le DMA serait périmé sur le fer aussi. Ce qui le
+trancherait : la même lecture sur un vrai TT, cache actif.
 
 ## Coprocesseur
 

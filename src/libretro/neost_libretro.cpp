@@ -931,13 +931,19 @@ bool chooseTos(const std::string& contentPath, std::string& tosPath, MachineType
     const std::string mOpt = optionValue("neost_machine", "auto");
     const std::string tOpt = optionValue("neost_tos", "auto");
     // Un disque `.scsi` demande le TT, un disque `.ide` le Falcon, seuls ou dans une liste .m3u.
-    bool scsiDisk = false, ideDisk = false;
-    const auto look = [&](const std::string& e) { scsiDisk |= e == ".scsi"; ideDisk |= e == ".ide"; };
+    // Un disque compact `.iso` va au lecteur SCSI de l'une ou l'autre (mountCd) : avec un
+    // disque dur, la machine de ce disque ; seul, le Falcon030, pour qui les titres sur CD-ROM
+    // ont été faits (le TT n'a guère que les utilitaires de MetaDOS).
+    bool scsiDisk = false, ideDisk = false, cdDisc = false;
+    const auto look = [&](const std::string& e) {
+        scsiDisk |= e == ".scsi"; ideDisk |= e == ".ide"; cdDisc |= e == ".iso";
+    };
     look(extOf(contentPath));
     if (extOf(contentPath) == ".m3u")
         for (const auto& d : readM3u(contentPath)) look(extOf(d.path));
-    const bool scsi = scsiDisk || ideDisk;   // pas de repli sur un ST
+    const bool scsi = scsiDisk || ideDisk || cdDisc;   // pas de repli sur un ST
     const auto preferred = ideDisk ? MachineType::Falcon : scsiDisk ? MachineType::Tt
+                         : cdDisc ? MachineType::Falcon
                          : contentWantsSte(contentPath) ? MachineType::Ste : MachineType::St;
     if (tOpt == "auto" && !g_s.tosOverride.empty()) {
         // Repli de TOS en cours (checkBootFailed) : la machine reste celle de l'essai
@@ -2013,6 +2019,32 @@ bool mountHardDisk(Machine& m, MachineType machine, const std::string& content, 
     return true;
 }
 
+// Lecteur de CD-ROM SCSI (io/CdRom.hpp) avec l'image `.iso` : ISO 9660 à blocs de 2 048
+// octets, lue sans copie (le lecteur n'écrit jamais). ID 6, celui que les CONFIG.SYS de
+// MetaDOS donnent en exemple (« Y:14 » = SCSI 6), sauf s'il porte un disque dur.
+constexpr int kCdScsiId = 6;
+bool mountCd(Machine& m, MachineType machine, const std::string& iso, std::string& what) {
+    if (machine != MachineType::Tt && machine != MachineType::Falcon) {
+        notify("CD-ROM images require an Atari TT030 or Falcon030", 5000, RETRO_LOG_ERROR);
+        return false;
+    }
+    if (m.bus.ttScsi.cdRomId() >= 0) {
+        notify("One CD-ROM drive: " + fs::path(iso).filename().string() + " left out", 5000, RETRO_LOG_WARN);
+        return true;
+    }
+    if (!m.bus.ttScsi.mountedPath(kCdScsiId).empty()) {
+        notify("SCSI ID 6 holds a hard disk: no room for the CD-ROM drive", 5000, RETRO_LOG_ERROR);
+        return false;
+    }
+    if (!m.connectScsiCdRom(kCdScsiId, iso)) {
+        notify("Cannot open the CD-ROM image " + fs::path(iso).filename().string()
+               + " (ISO 9660, 2048-byte blocks)", 5000, RETRO_LOG_ERROR);
+        return false;
+    }
+    what = "CD-ROM " + fs::path(iso).filename().string() + " (SCSI ID " + std::to_string(kCdScsiId) + ")";
+    return true;
+}
+
 bool loadContent(const char* path) {
     readRuntimeOptions();
     const std::string original = path ? path : "";
@@ -2140,16 +2172,26 @@ bool loadContent(const char* path) {
         // Les disques durs d'une liste vont aux cibles, dans l'ordre (mountHardDisk) ; le
         // reste est la liste des disquettes (Disc Control).
         std::vector<Disk> floppies;
-        std::vector<std::string> disks;
+        std::vector<std::string> disks, discs;
         for (auto& d : readM3u(content)) {
             if (isHardDiskExt(extOf(d.path))) disks.push_back(d.path);
+            else if (extOf(d.path) == ".iso") discs.push_back(d.path);
             else floppies.push_back(std::move(d));
         }
-        if (floppies.empty() && disks.empty()) { notify("Empty playlist", 4000, RETRO_LOG_ERROR); return false; }
+        if (floppies.empty() && disks.empty() && discs.empty()) {
+            notify("Empty playlist", 4000, RETRO_LOG_ERROR);
+            return false;
+        }
         for (const auto& d : disks) {
             std::string one;
             if (!mountHardDisk(m, machine, d, slots, one)) return false;
             hdWhat += (hdWhat.empty() ? "" : " · ") + one;
+        }
+        // Les disques durs d'abord (cibles 0, 1…), le lecteur de CD-ROM ensuite (ID 6).
+        for (const auto& d : discs) {
+            std::string one;
+            if (!mountCd(m, machine, d, one)) return false;
+            if (!one.empty()) hdWhat += (hdWhat.empty() ? "" : " · ") + one;
         }
         g_s.playlist = std::move(floppies);
     } else if (isFloppyExt(ext)) {
@@ -2164,6 +2206,8 @@ bool loadContent(const char* path) {
         what = p.filename().string() + " on C:";
     } else if (isHardDiskExt(ext)) {
         if (!mountHardDisk(m, machine, content, slots, what)) return false;
+    } else if (ext == ".iso") {
+        if (!mountCd(m, machine, content, what)) return false;
     } else if (ext == "/") {
         // Un jeu GEMDOS sans programme évident : son dossier en C:, le bureau ouvert.
         if (!m.gemdos.setDirectory(content)) { notify("Cannot mount the archive as C:", 5000, RETRO_LOG_ERROR); return false; }
@@ -2522,7 +2566,7 @@ RETRO_API void retro_get_system_info(retro_system_info* info) {
     std::memset(info, 0, sizeof *info);
     info->library_name = "NeoST";
     info->library_version = NEOST_VERSION_STR;
-    info->valid_extensions = "st|msa|dim|stx|ipf|m3u|prg|tos|ttp|app|gtp|stc|hd|vhd|raw|acsi|scsi|ide|zip|7z|gz";
+    info->valid_extensions = "st|msa|dim|stx|ipf|m3u|prg|tos|ttp|app|gtp|stc|hd|vhd|raw|acsi|scsi|ide|iso|zip|7z|gz";
     info->need_fullpath = true;
     // Les archives sont à nous (util/Archive) : RetroArch n'en extrairait qu'un fichier,
     // et les autres disquettes d'un jeu, ou les données d'un programme, seraient perdues.

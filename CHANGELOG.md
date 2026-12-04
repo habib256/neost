@@ -1,5 +1,82 @@
 # Changelog — NeoST
 
+## 2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants
+
+- **SCI du DSP56001** (`Dsp56001Sci.cpp`, [B] DSP56000 UM § 11.2) : registres, minuterie
+  périodique, émission et réception, resets ; masques d'interruption lus dans SCR et non
+  plus dans PBC (défaut repris d'Hatari). Sur le Falcon les broches ne sortent pas ([B]
+  Toolkit Hardware.26) : RXD au repos, SCLK sans horloge ([F]). Le saut des boucles
+  d'attente et WAIT s'arrêtent aux échéances du SCI.
+- **BCR** : états d'attente des accès externes (UM § 9.2.2, tableau A-14) ; les chargeurs
+  de TOS 4.04 le mettent à 0.
+- **ADC vers la matrice** : le PSG (sonde datée `PsgAdcTap`, second générateur YM2149) ou le
+  micro, voie par voie, avec gain et saturation (`$FF893C`). `--falcon-mic WAV` injecte un
+  enregistrement au micro, `--falcon-ext-clock` une horloge sur EXCLK. Sous TOS 4.04, un
+  carré du PSG de 1 958,3 Hz est enregistré par `devconnect` à 1 956,7 Hz
+  (`run_falcon_sound.py`, cas 4).
+- **Mode réseau du SSI** : jusqu'à huit créneaux par trame, TDE à chaque créneau ;
+  enregistrement de quatre pistes stéréo depuis le DSP.
+- **Appels DSP de TOS 4.04** : `Dsp_GetWordSize`, `Dsp_GetProgAbility`, `Dsp_Hf0`-`Dsp_Hf3`,
+  `Dsp_HStat`, `Dsp_TriggerHC`, `Dsp_BlkWords`, `Dsp_BlkBytes`, `Dsp_DoBlock` et
+  `Dsp_MultBlocks` vérifiés (`run_falcon_dsp.py`, cas 4).
+- **`--auto` sur Falcon** : l'INF virtuel de TOS 4 prend le mode de démarrage de la NVRAM ;
+  EPlay 1.69 démarre sans disquette d'INF.
+- **Juges de la scène** : Hmmm (Escape) et Warum (Lazer) bloquent sur des rafales
+  d'écritures au port hôte plus rapides que le DSP (mots écrasés dans TX, signalés par
+  `NEOST_DSP_TRACE`) ; le coût d'un accès du 68030 au port hôte reste à sourcer (TODO).
+- Format d'état v78 (SCI, sonde du PSG).
+
+## 2026-12-04 — Cache du TT après un DMA SCSI, CD-ROM dans le GUI et libretro
+
+- **Rafale de remplissage des caches réservée à la TT-RAM.** Sous TOS 3.06, MetaDOS 2.60
+  (`CDARGEN.BOS`) et `FALCON.BOS` lisaient sur le CD-ROM SCSI un mot long du secteur
+  précédent. TOS pose CACR `$3919` ; le chemin SCSI du pilote ne vide pas le cache après un
+  DMA (seul son chemin ACSI le fait), mais la ligne périmée venait d'une rafale que Moira
+  lançait depuis toute mémoire de 32 bits. [B] Schéma C301762-001 f. 1 et 11 : CBACK ne
+  vient que de la carte TT FAST RAM ; [B] MC68030 UM § 6.1.3 : sans CBACK, une seule entrée ;
+  [D] Hatari `memory.c @ a03cd7c3` d'accord. Nouveau délégué `cback` de Moira (défaut =
+  comportement amont), surchargé pour le TT ; consigné dans `NEOST_VENDOR.md` et
+  `CPU_SWAP_GATE.md`. Les deux pilotes lisent le témoin exact sous TOS 3.06, avec ou sans
+  TT-RAM. Garde `testTtCback` ; cas dans `CASE_STUDIES.md`. Le pilote reste non cohérent
+  ([F] sur le fer, tranché par un vrai TT).
+- **Lecteurs de CD-ROM dans le GUI, `neost.cfg` et libretro.** Page Hard disks : case
+  *ATAPI CD-ROM drive* par unité IDE du Falcon, liste *SCSI CD-ROM drive* (ID 0 à 6) sur le
+  TT et le Falcon, insertion à chaud (ISO de `hd/` ou chemin), éjection, forcée quand
+  l'Atari a verrouillé le tiroir. Clés `ide_cd=`, `ide2_cd=`, `scsi_cd=ID:ISO`, relues par
+  `--from-cfg`. Cœur libretro : contenu `.iso` (seul ou dans une `.m3u`) sur le SCSI ID 6,
+  Falcon030 en machine automatique sauf disque `.scsi` (TT) ; extension déclarée dans
+  `neost_libretro.info`.
+
+## 2026-12-04 — TT030 et Falcon030 sur Android, le web, la borne et tous les paquets
+
+Décision de l'auteur : les deux profils (toujours « experimental ») sont proposés partout,
+avec l'EmuTOS 512 Ko (`etos512us.img`, `etos512fr.img`, GPL) embarqué.
+
+- **Android.** La page ROM a huit entrées : l'EmuTOS 512 Ko y figure pour le TT030 et pour
+  le Falcon030 (`AndroidRoms.hpp` ; `rom.cfg` nomme le fichier et la machine, l'ancien format
+  se relit). Sous la liste, six rangées règlent la RAM, le moniteur et la sortie écoutée des
+  deux profils (`machine.cfg`) ; RAM et moniteur redémarrent à froid la machine en marche, la
+  sortie change à chaud. Le changement de ROM pose la RAM du profil (1 Mo sur la famille ST,
+  qu'un passage par le TT laissait à 4 Mo), le quartz de `resolveQuartz` et le moniteur.
+  L'aspect suit la règle du web et de la borne : la moyenne résolution du ST sortait deux fois
+  trop large, et un 320 × 480 l'aurait été deux fois trop peu. Les listes du menu défilent au
+  doigt (elles ne défilaient qu'à la barre ; ajouté après la séance d'émulateur, compilé mais
+  pas rejoué). `stage_assets.sh` embarque les six EmuTOS ;
+  `NEOST_GRADLE_JOBS` borne les compilations natives de Gradle (poste de 8 Go). Joué sur
+  l'émulateur Android arm64 API 36, APK debug : Falcon VGA, Falcon RGB (840 × 491) et TT mono
+  (1280 × 960) jusqu'au bureau, choix repris à la relance, retour au ST en 1 Mo. L'APK debug
+  (-O0) y amorce le Falcon en 40 s à 2 min selon la charge du Mac ; jamais lancé sur un appareil.
+- **Web.** `?machine=tt|falcon` démarre sur l'EmuTOS 512 Ko préchargé ; la page ne propose que
+  les tailles de RAM du modèle (défaut 4 Mo), `?monitor=vga|rgb|tv` pose le moniteur du Falcon,
+  le bouton *Screen* le mono (TT 1280 × 960, Falcon 640 × 400 vus dans Chrome for Testing).
+  Scénario `machines` de `check_web_jspi.mjs` : bureau en 15 s (TT), 12 s (Falcon) et 12 s
+  (Falcon 14 Mo en RGB). Bundle de ~16 Mo.
+- **Borne et Pi.** Rien à changer au menu manette, qui ne choisit pas la machine : la recette
+  (`machine=` de `neost.cfg`, `etos512*.img`) est dans `docs/KIOSK.md` et le README du Pi.
+- **Paquets et CI.** `tools/smoke_package.sh` amorce le TT et le Falcon sur l'EmuTOS 512 Ko du
+  paquet (phase 2b) ; le job `pixel` lance `run_tt_boot.py emutos` et les deux bureaux. Le
+  `.info` libretro déclare `etos512us.img` (`firmware2`), son README décrit le Falcon030.
+
 ## 2026-12-04 — GUI, configuration et paquets du TT et du Falcon
 
 - **Bisect à travers `tt-falcon`.** `tools/bisect_build.sh`, pour `git bisect run`,
@@ -106,6 +183,42 @@
   hors SET de même). p. 8 : après DV = 010, la première mise à jour tombe à 500 ms, non plus
   à une seconde. Prise en compte octet par octet et instant du transfert : [F].
   Contrôles dans `tests/falcon_nvram_logic.cpp` ; format d'état v75.
+- **Lecteur de CD-ROM, ATAPI et SCSI.** Le TODO demandait l'ATAPI au port IDE du Falcon
+  (§ 10, « Stockage Falcon »). Un même lecteur MMC (`io/CdRom`) se branche en ATAPI sur
+  l'IDE (`--ide-cd ID=ISO`) ou comme cible SCSI de type 5 sur le 5380 du TT et du Falcon
+  (`--scsi-cd ID=ISO`) ; image ISO en lecture seule. Sources rapatriées et épinglées :
+  ATA/ATAPI-4 r18, SFF-8020i 2.6, MMC 10A, chapitres de SCSI-2 10L [B]. Hatari @ a03cd7c3
+  n'a pas de READ TOC et ne pose pas ABRT : écarts consignés. `tools/run_cdrom.py` fait
+  parcourir une ISO forgée à une cartouche 68030, sur l'ATAPI maître et esclave, le SCSI du
+  TT et celui du Falcon, et rejoue un état pris en pleine commande. Pilotes réels freeware :
+  MetaDOS 2.3 et `FALCON.BOS` de P. Hilbring lisent le fichier témoin sous TOS 4.04 et
+  EmuTOS (Falcon) ; MetaDOS 2.60 et `CDARGEN.BOS` d'Atari le lisent sous EmuTOS (TT). Sous
+  TOS 3.06, les deux pilotes lisent un mot long périmé du cache de données après le DMA
+  (item ouvert). Format d'état 75.
+- **IDE du Falcon : resets d'après ATA-1.** Deux [F] tranchés par la norme. Le reset
+  logiciel efface la traduction d'INITIALIZE (§ 8.1 b) et le mode MULTIPLE, sauf après SET
+  FEATURES 66h (§ 9.23). Un maître sans esclave reste occupé 450 ms après RESET-, le temps
+  d'attendre son DASP- (§ 6.3.4). `$FF860F` bit 3 : l'état du DMA, d'après la source du TOS
+  d'Atari (`bios/sparrow/flop.s`). DISKCHNG et MDET restent [F].
+
+- **EPlay 1.69 juge le DSP : deux défauts de synchronisation du SSI corrigés.** Le
+  lecteur libre d'AERA décode le MP3 sur le DSP et rééchantillonne le WAV en recevant le
+  DMA par le SSI. Sur le WAV, NeoST inversait les voies pendant 12,7 ms toutes les 0,2 à
+  1 s : l'émission du SSI se chargeait à la fin de son mot, en même temps que la longue
+  interruption de réception, et le mot suivant était manqué. Elle se charge désormais au
+  début du créneau ([B] DSP56000 UM § 11.3.2.3.7, fig. 11-86), le mot étant livré à la
+  fin. Sur le MP3, une inversion restait : un accès du 68030 au port hôte menait le DSP
+  au-delà d'un créneau du Crossbar non servi ; `Machine::syncDsp` mène d'abord le
+  Crossbar. Après correction, tons exacts et sans inversion, égaux à l'oracle Hatari.
+  Cas sans média au selftest (`testSsiTightSlot`, `testDspLink`, `testFalconSsiOrder`),
+  chacun en échec sur l'ancien code. Format d'état v75.
+- **Flux du DSP à sens unique et oracle sonore du SSI.** `run_falcon_dsp.py` éprouve
+  `Dsp_InStream` (32 blocs de 4 mots) et `Dsp_OutStream` (40 blocs de 3 mots), chacun
+  seul, sous TOS 4.04 ; TOS coupe TREQ et RREQ en fin de flux. `run_falcon_sound.py`
+  joue la rampe du SSI aussi en mode réseau. Contre l'oracle Hatari a03cd7c3, même
+  disquette : période 1999,27 échantillons à 48 kHz des deux côtés (49 170 Hz), même
+  pente, crête pleine, voies opposées. Hatari se tait en mode normal (attente de trame
+  jamais levée, défaut connu) et joue le DMA STE à 50 066 Hz au lieu de 49 170 Hz.
 - **DSP du Falcon par le XBIOS de TOS 4.04.** `run_falcon_dsp.py` lance un second
   programme AUTO qui passe par les appels d'un vrai programme : `Dsp_Available`,
   `Dsp_Reserve`, `Dsp_LoadProg` et `Dsp_LodToBinary` sur des fichiers `.LOD` ASCII, puis

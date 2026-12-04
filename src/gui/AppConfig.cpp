@@ -197,6 +197,7 @@ static bool isPathKey(const std::string& line) {
         return true;
     static const char* const keys[] = {
         "rom=", "disk=", "diskb=", "cart=", "gemdos=", "acsi=", "scsi=", "ide=", "ide2=", "gm_soundfont=",
+        "ide_cd=", "ide2_cd=", "scsi_cd=",
         "mt32_roms=", "usb1=", "usb2=", "sd2=", "kiosk_romdir=" };
     for (const char* k : keys)
         if (line.rfind(k, 0) == 0) return true;
@@ -242,6 +243,18 @@ void parseConfigLine(Config& c, std::string line) {
         const bool slave = line[3] == '2';
         const auto v = line.substr(slave ? 11 : 10);
         (slave ? c.ide2Order : c.ideOrder) = (v == "ata" || v == "cpu") ? v : "auto";
+    }
+    else if (line.rfind("ide_cd=", 0) == 0 || line.rfind("ide2_cd=", 0) == 0) {
+        const size_t unit = line[3] == '2' ? 1 : 0;
+        c.ideCd[unit] = true;
+        c.ideCdIso[unit] = line.substr(unit ? 8 : 7);
+    }
+    else if (line.rfind("scsi_cd=", 0) == 0) {
+        // « ID:ISO » ; un ID hors de 0-6 débranche le lecteur (7 est l'ordinateur).
+        const auto v = line.substr(8);
+        const bool ok = v.size() >= 2 && v[0] >= '0' && v[0] <= '6' && v[1] == ':';
+        c.scsiCdId = ok ? v[0] - '0' : -1;
+        c.scsiCdIso = ok ? v.substr(2) : std::string();
     }
     else if (line.rfind("modem=", 0) == 0) c.modem = (line.substr(6) == "1");
     else if (line.rfind("modem_port=", 0) == 0) {
@@ -485,6 +498,10 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
     // Cibles SCSI 1 à 6 : écrites seulement si montées (une clé absente vaut « vide »).
     for (size_t id = 1; id < w.scsiIds.size(); ++id)
         if (!w.scsiIds[id].empty()) f << "\nscsi" << id << "=" << oneLine(w.scsiIds[id]);
+    // Lecteurs de CD-ROM : écrits seulement s'ils sont branchés (clé absente = pas de lecteur).
+    for (size_t unit = 0; unit < w.ideCd.size(); ++unit)
+        if (w.ideCd[unit]) f << (unit ? "\nide2_cd=" : "\nide_cd=") << oneLine(w.ideCdIso[unit]);
+    if (w.scsiCdId >= 0 && w.scsiCdId <= 6) f << "\nscsi_cd=" << w.scsiCdId << ":" << oneLine(w.scsiCdIso);
     f
       << "\nmodem=" << (w.modem ? 1 : 0)
       << "\nmodem_port=" << oneLine(w.modemPort)

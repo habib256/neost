@@ -272,10 +272,33 @@ float YM2149::applyLpfStf250(float x0) {
 
 void YM2149::doSamples250(int n) {
     const auto& dac  = dacTable();
-    const auto& envW = envWaves();
     int pos = buf250Wr_;
 
     for (int i = 0; i < n; ++i) {
+        const uint16_t tone3 = tick250();
+        float s = useStfLpf_ ? applyLpfStf250(dac[tone3]) : applyPwm250(dac[tone3]);
+        buf250_[pos] = s;
+        pos = (pos + 1) & YM_BUF_250_MASK;
+    }
+    buf250Wr_ = pos;
+}
+
+// Somme brute (table du DAC, sans filtre) de `n` pas 250 kHz depuis l'état courant :
+// sonde d'émulation du PSG (Falcon, entrée PSG de l'ADC du codec, cf. core/PsgAdcTap.hpp).
+// Même générateur que doSamples250, à l'octet près.
+double YM2149::tapRaw(int n) {
+    const auto& dac = dacTable();
+    double sum = 0.0;
+    for (int i = 0; i < n; ++i) sum += dac[tick250()];
+    return sum;
+}
+
+void YM2149::tapApplyRegs() { applyRegs(regs_.data()); }
+
+// Un pas 250 kHz du générateur (bruit, tons, enveloppe) ; rend l'index 3 × 5 bits du DAC.
+uint16_t YM2149::tick250() {
+    const auto& envW = envWaves();
+    {
         // Bruit : compteur incrémenté à 125 kHz (moitié de la cadence interne) mais
         // COMPARAISON à 250 kHz, HORS du bloc 125 kHz — port exact de Hatari
         // ([D] sound.c:1050-1058 @ f0736b24).
@@ -322,12 +345,8 @@ void YM2149::doSamples250(int n) {
             tone3 |= uint16_t(bt & 0x1f) << (5 * ch);
         }
         tone3 &= uint16_t(env3 | vol3_);
-
-        float s = useStfLpf_ ? applyLpfStf250(dac[tone3]) : applyPwm250(dac[tone3]);
-        buf250_[pos] = s;
-        pos = (pos + 1) & YM_BUF_250_MASK;
+        return tone3;
     }
-    buf250Wr_ = pos;
 }
 
 void YM2149::ensureMargin(uint32_t sampleRate) {

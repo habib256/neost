@@ -159,9 +159,88 @@ Horloges :
     l’émetteur rend 0. TXDE reste posé et l’interruption revient dès le RTE : le
     programme principal ne reprend jamais la main. L’émetteur du banc coupe donc TREQ
     lui-même. De même, un flux que le DSP ne termine pas affame le programme principal.
+- Le troisième cas (`DSPSTRM.PRG`) éprouve `Dsp_InStream` (32 blocs de 4 mots, somme
+  relue) et `Dsp_OutStream` (40 blocs de 3 mots), chacun seul. À la fin de chaque flux,
+  TOS a coupé TREQ puis RREQ (ICR = `$00`), comme le dit la Toolkit (DSP.8). Le témoin
+  tombe entre les trames 1500 et 1700 ; la reprise d’état en plein flux est identique
+  (trames 1540 à 1660, 1000 et 20 000 pas).
 - `run_falcon_sound.py` joue aussi par le SSI. Sous TOS 4.04, `devconnect(DSPXMIT, DAC,
   25,175 MHz, prescale 1, sans handshake)` et `dsptristate(1, 1)` relient le DSP au DAC.
   La rampe du DSP sort en stéréo opposée, à 49 170 Hz, à la période près (2026-12-04).
+  Le cas est joué deux fois : SSI en mode normal, puis en mode réseau à deux créneaux.
+- Oracle Hatari a03cd7c3 (2026-12-04, même disquette, `--sound 48000`, piste son de
+  l’AVI) :
+
+  | Programme | NeoST | Hatari |
+  | --- | --- | --- |
+  | SSI, mode réseau | période 1999,273 éch. (49 169,9 Hz), pente 32,78/éch., crête +32 734/−32 766, L = −R | période 1999,267 (49 170,0 Hz), pente 32,77, +32 735/−32 768, L = −R |
+  | SSI, mode normal | rampe, mêmes chiffres | silence |
+  | DMA 16 bits, `$FF8921` = `$43` | 49 170,2 Hz, crête pleine | 50 065,9 Hz, crête pleine |
+
+  Le silence d’Hatari en mode normal est son défaut connu : `waitFrameTX` n’est levé qu’en
+  mode réseau (`dsp_core.c:809-823`), contre [B] DSP56000 UM § 11.3.2.2.12-13. La
+  cadence du DMA suit la Toolkit (25,175 MHz / 256 / 2, Hardware.21), pas la table STE
+  d’Hatari. Le reste concorde à moins de 0,01 %. Le son d’Hatari commence vers la VBL 2750
+  au lieu de 1500 (écran de test mémoire encore affiché à la VBL 1590) : cause non
+  cherchée, hors du DSP.
+- Juge réel : EPlay 1.69 (AERA, GPL v2, [logithèque](TEST_SOFTWARE.md#falcon--dsp56001-et-crossbar))
+  décode le MP3 sur le DSP et rééchantillonne un WAV de 44,1 kHz à 49 170 Hz en recevant
+  le DMA par le SSI (émission et réception actives, mode réseau à deux mots). Deux défauts
+  de NeoST, trouvés sur le WAV puis sur le MP3, sont corrigés ; Hatari a03cd7c3 n'avait ni
+  l'un ni l'autre :
+  - l'émission du SSI se chargeait à la FIN de son mot, avec la longue interruption de
+    réception du même mot ; le mot suivant, à 81 cycles, était manqué (voies inversées
+    jusqu'au réalignement d'EPlay, au paquet suivant). [B] UM § 11.3.2.3.7 et fig. 11-86 :
+    TX passe au registre à décalage au DÉBUT du créneau. Le Crossbar sert désormais des
+    frontières de mots : chargement de l'émission au début, livraison à la fin ;
+  - un accès du 68030 au port hôte en cours d'instruction menait le DSP au-delà d'un
+    créneau du Crossbar encore en attente ; le chargement de l'émission arrivait en retard
+    dans le temps du DSP. `Machine::syncDsp` mène d'abord le Crossbar à la même date.
+  Après correction (2026-12-04), tons de 1 000/1 500 Hz (MP3) et de 700/1 100 Hz (WAV)
+  sans inversion sur 12 et 6 s, fréquences exactes à 0,002 Hz, amplitude et résidu égaux
+  à ceux d'Hatari (MP3 : 1941 contre 1943, 28,2 contre 28,5 dB). Cas sans média :
+  `testSsiTightSlot`, `testDspLink` (Crossbar) et `testFalconSsiOrder` (machine).
+- Quatrième cas de `run_falcon_dsp.py` (`DSPMISC.PRG`, 2026-12-04) : `Dsp_GetWordSize` (3),
+  `Dsp_GetProgAbility` (l'aptitude donnée à `Dsp_ExecProg`), `Dsp_Hf0`/`Dsp_Hf1` posés et
+  relus, `Dsp_Hf2`/`Dsp_Hf3` (recopiés par le programme DSP), `Dsp_HStat` (`$06`), deux
+  `Dsp_TriggerHC($13)` comptés par le vecteur P:$26, `Dsp_BlkWords` (extension de signe),
+  `Dsp_BlkBytes`, `Dsp_DoBlock` et `Dsp_MultBlocks` (structure `dspblock` de 10 octets) :
+  tout juste.
+- SCI (`Dsp56001Sci.cpp`, [B] UM § 11.2) : SCR, SSR, SCCR, STXA, STX/SRX, minuterie à
+  fosc / (64 · (7·SCP + 1) · (CD + 1)), émission (préambule, break, TDRE deux périodes 16×
+  après le premier bit de donnée), réception (OR, PE, FE, R8, IDLE, réveil), quatre resets.
+  [B] Toolkit Hardware.26 : « The 56001 three wire SCI port is not implemented in the
+  Atari Falcon030 » ; le connecteur DSP n'en porte pas les broches. Le silicium du DSP56001
+  l'a quand même : registres, minuterie et interruptions fonctionnent ; RXD est tenu au
+  repos et SCLK sans horloge ([F]). Les masques d'interruption sont lus dans SCR (Hatari
+  les lit dans PBC). `runUntil` s'arrête aux échéances du SCI : le saut des boucles
+  d'attente et WAIT restent exacts (selftest : même état et mêmes cycles pas à pas).
+- BCR : +wx, +wy, +wp cycles par accès externe (UM § 9.2.2, tableau A-14), `$FFFF` au reset.
+  Les chargeurs de TOS 4.04 le mettent à 0 (cinq `movep #0,x:$fffe` dans la ROM, à partir
+  de `$E4AA99`) : seuls `Dsp_ExecBoot` et les programmes qui écrivent BCR le voient.
+- ADC vers la matrice ([B] Toolkit Hardware.32, Sound.2-3) : le PSG (mono, les deux voies)
+  ou le micro, voie par voie selon `$FF8938`, avec le gain de `$FF8939`, pour le DMA
+  d'enregistrement, le DSP et la sortie externe. La saturation pose les bits 9-8 de
+  `$FF893C` ([C] EmuTOS sndstatus), effacés par le reset du codec. Le PSG est daté par une
+  sonde (`core/PsgAdcTap.hpp`) : le même générateur que la synthèse, sur la grille de
+  250 kHz, moyenné entre deux conversions, passe-haut de 20 Hz ([F]). Le micro est muet
+  (aucune capture de l'hôte) ; `--falcon-mic WAV` y joue un enregistrement depuis la mise
+  sous tension. Cas 4 de `run_falcon_sound.py` : sous TOS 4.04, `soundcmd(ADCINPUT)`,
+  `devconnect(ADC, DMAREC)` et `buffoper` enregistrent un carré du PSG de 1 958,3 Hz ;
+  relevé 1 956,7 Hz, voies égales, crête 9 133 au gain 8. Hatari a03cd7c3 n'envoie que le
+  micro de l'hôte dans la matrice : pas d'oracle sur ce chemin.
+- Mode réseau du SSI : l'émission du DSP sert max(2 × pistes de lecture, DC + 1) créneaux,
+  huit au plus ([B] UM § 11.3.2.3.7, TDE à chaque créneau ; Hardware.28, 128 périodes par
+  trame) ; l'enregistrement garde jusqu'à huit mots (`$FF8936`). `--falcon-ext-clock HZ`
+  branche une horloge sur EXCLK.
+- Juges de la scène (corpus de la 3ᵉ passe, démos libres) : Hmmm (Escape 2001) et Warum
+  (Lazer) bloquent, Hatari a03cd7c3 les joue. Cause trouvée par `NEOST_DSP_TRACE` : des
+  rafales d'écritures du 68030 au port hôte sans poignée de main vont plus vite que la
+  boucle de lecture du DSP. Hmmm envoie ses échantillons par `move.w (A1)+,(A3)` vers
+  `$FFA206`, à 4 ou 7 unités par mot, contre 20 cycles du DSP (5 unités) par lecture ; un
+  mot est écrasé dans TX, le protocole se décale et le 68030 attend HF2 sans fin. Warum
+  écrase 34 des 512 mots envoyés à la ROM de bootstrap. Le coût d'un accès du 68030 au
+  port hôte n'est pas sourcé (item du TODO « Port hôte du DSP : coût d'un accès du 68030 »).
 - Coût mesuré sur 3000 trames (50 s émulées) avec TOS 4.04, 4 Mio et sans disque, en
   headless, sur un Mac 8 Go chargé par d’autres agents :
 
@@ -302,7 +381,9 @@ sortie d’usine n’est pas relevé.
 ## EmuTOS 512 Kio
 
 `etos512us.img` et `etos512fr.img` sont versionnées et embarquées dans les paquets de bureau
-(`packaging/stage_free_data.sh`) et dans celui du cœur libretro (dossier `system/neost`).
+(`packaging/stage_free_data.sh`), dans celui du cœur libretro (dossier `system/neost`, entrée
+`firmware2` du `.info`), dans l’APK Android (`stage_assets.sh`) et dans le paquet web
+(`NEOST_WEB_PRELOAD`).
 La page Machine du GUI les choisit pour le TT et le Falcon quand on part d'un EmuTOS ; un
 `neost.cfg` sans `rom=` qui demande l'une de ces machines démarre sur `etos512us.img`.
 
@@ -482,8 +563,17 @@ non remesuré).
   Géométrie et cadence du VIDEL sont annoncées par `SET_GEOMETRY` et
   `SET_SYSTEM_AV_INFO`, comme pour les autres profils ; le son vient du Crossbar.
   `tools/run_libretro.py` (cas `falcon_state`) le démarre sous EmuTOS 512 Kio.
-- **Android et web** : le TT n’y est pas proposé, le Falcon non plus. Leur chemin audio
-  (`neost::FalconAudio`) passe `-fsyntax-only` (NDK 27, emcc).
+- **Android** (2026-12-04) : entrées « EmuTOS 512K US/FR - Falcon030 (experimental) » de la
+  page ROM, réglages RAM (1, 4, 14 Mio), moniteur (VGA, RGB, TV, mono) et sortie écoutée
+  dans `files/data/machine.cfg` ([README du paquet](../packaging/android/README.md#réglages-du-tt030-et-du-falcon030)).
+  L’image du VIDEL passe par la texture GLES2, réallouée à chaque changement de taille,
+  avec la règle d’aspect du web (320 × 480 et 640 × 480 en 4:3). Ni coprocesseur ni disque
+  IDE ou SCSI : le menu ne monte de disque dur pour aucune machine.
+- **Web** (2026-12-04) : `?machine=falcon`, `?mem=1m|4m|14m` (défaut 4), `?monitor=vga|rgb|tv`
+  et le bouton *Screen* pour le mono ; la page ne propose que les tailles du modèle et
+  montre le choix du moniteur sur le Falcon seul. EmuTOS 512 Kio préchargé
+  (`NEOST_WEB_PRELOAD`). Banc : `node tools/check_web_jspi.mjs --only machines`.
+- **Borne** : `machine=falcon` dans `neost.cfg` ([KIOSK.md](KIOSK.md#tt030-et-falcon030)).
 
 ## Disque IDE
 
@@ -533,11 +623,20 @@ fait plus d’erreur de bus.
   - signaux : SRST et nIEN.
   - L’esclave absent suit la méthode 1 d’ATA-2 et ATA-3 : le maître
     répond, Status vaut `00h` et la commande est ignorée.
-  - Les commandes postérieures à l’ATA-1 (LBA48, FLUSH CACHE, ATAPI) sont
-    refusées par ABRT.
-- [F] Les délais de BSY sont de 20 µs par commande, 50 µs par bloc et
-  2 ms pour un reset. Sans disque, les registres lisent `00h`, comme dans
-  Hatari ; sur le fer, le bus flotte. Une mesure sur un Falcon trancherait.
+  - Les commandes postérieures à l’ATA-1 (LBA48, FLUSH CACHE) sont
+    refusées par ABRT. Une unité peut aussi être un lecteur de CD-ROM ATAPI :
+    voir [Lecteur de CD-ROM](#lecteur-de-cd-rom).
+  - Le reset logiciel efface la traduction d’INITIALIZE (§ 8.1 b, p. 36) et
+    désactive le mode MULTIPLE, sauf après SET FEATURES 66h (§ 9.23, p. 52) ;
+    CCh rétablit le retour aux valeurs d’usine. ATA-2 et ATA-3 laissent ce
+    choix au disque, ATA-1 le tranche.
+- [B] Seul, le maître reste occupé 450 ms après RESET- ou la mise sous
+  tension : il attend le DASP- d’un esclave (ATA-1 § 6.3.4, p. 23 ; ATA-2
+  § 8.1.1 d). [F] Les autres délais de BSY sont de 20 µs par commande, 50 µs
+  par bloc et 2 ms pour un reset logiciel ou avec un esclave ; la rotation du
+  disque n’est pas modélisée. Sans disque, les registres lisent `00h`, comme
+  dans Hatari ; sur le fer, le bus flotte. Une mesure sur un Falcon
+  trancherait.
 
 Recette : `python3 tools/run_falcon_ide.py`. Elle génère une image FAT16
 partitionnée et passe trois juges :
@@ -606,6 +705,70 @@ Recette : `python3 tools/run_falcon_scsi.py`, au palier complet. Elle passe troi
 
 Elle est la dernière section du Falcon ; l’identité des médias est dans l’en-tête et
 l’échéance `SCSI_F` en vol dans celle du Scheduler ([Sauvegardes d’état](#sauvegardes-détat)).
+
+## Lecteur de CD-ROM
+
+Un lecteur de CD-ROM lit une image ISO 9660 (blocs de 2 048 octets, lecture seule).
+Il se branche de deux façons, sur le même jeu de commandes MMC (`io/CdRom`) :
+
+- en ATAPI sur le port IDE : `--ide-cd 0=disque.iso` (maître) ou `1=` (esclave),
+  à la place d’un disque de la même unité ; `--ide-cd 1=` seul branche un
+  lecteur vide ;
+- en SCSI sur le 5380 : `--scsi-cd N=disque.iso`, N de 0 à 6, sur un ID libre.
+
+`Machine` offre `connectIdeCdRom`, `changeIdeCdRom`, `connectScsiCdRom`,
+`changeScsiCdRom` et `disconnectScsiCdRom`. Changer de disque se fait à chaud et lève
+l’unit attention ; l’éjection est refusée si l’invité a posé PREVENT, sauf si elle est
+forcée.
+
+Dans le GUI, page Hard disks : la case *ATAPI CD-ROM drive* fait d’une unité IDE du
+Falcon un lecteur, la liste *SCSI CD-ROM drive* en branche un sur un ID SCSI libre du TT
+ou du Falcon ; les deux redémarrent la machine. Le disque se change à chaud (images
+`.iso` déposées dans `hd/`, ou chemin tapé) ; quand l’invité a verrouillé le tiroir,
+l’éjection devient forcée. Clés `neost.cfg` : `ide_cd=ISO`, `ide2_cd=ISO` et
+`scsi_cd=ID:ISO`, écrites seulement quand le lecteur est branché (ISO vide : lecteur sans
+disque), relues par `--from-cfg`. Le cœur libretro prend un contenu `.iso` : voir
+LIBRETRO.md, « Disque compact ».
+
+- [B] Protocole ATAPI, ATA/ATAPI-4 rév. 18 et SFF-8020i rév. 2.6 :
+  - signature `14h/EBh` et Status `00h` après tout reset ; IDENTIFY DEVICE
+    et READ SECTOR(S) refusés avec la signature ;
+  - IDENTIFY PACKET DEVICE : mot 0 = `85C0h`, sans DMA, puisque DMARQ n’est
+    pas câblé ;
+  - PACKET : DRQ du paquet sans INTRQ, en 50 µs au plus ; blocs DRQ bornés par
+    le compte d’octets, pair sauf le dernier, avec la raison d’interruption ;
+    statut final avec CHK et la clé de sense dans Error, plus ABRT pour
+    ILLEGAL REQUEST ;
+  - DEVICE RESET acceptée même BSY, sans unit attention ; SRST pose la
+    signature.
+- [B] Commandes, SCSI-2 rév. 10L § 7-9 et 14, MMC rév. 10A : TEST UNIT READY,
+  REQUEST SENSE, INQUIRY (ATAPI : versions `00h/21h` de SFF-8020i), READ
+  CAPACITY, READ(10), READ(12), READ CD et READ CD MSF (données seules), SEEK,
+  READ TOC (formats 0, 1 et 2, LBA ou MSF), READ SUB-CHANNEL, READ HEADER,
+  MODE SENSE(10) et MODE SELECT(10) (pages 01h, 0Dh, 2Ah ; sans descripteur
+  de bloc), PREVENT, START STOP, MECHANISM STATUS, STOP PLAY/SCAN, SET CD
+  SPEED. Le SCSI ajoute READ(6), SEEK(6), MODE SENSE(6) et MODE SELECT(6),
+  avec un descripteur de bloc, et le LUN. Pas d’audio : les PLAY AUDIO
+  rendent ILLEGAL REQUEST (§ 14.1.6).
+- [D] Hatari `ide.c @ a03cd7c3` ne sert pas les formats 0 et 2 de READ TOC
+  (`FIXME`, l. 1796 et 1812) et ne pose jamais ABRT : écarts.
+- [F] Le lecteur répond sans temps d’accès ni rotation (délais IDE ci-dessus) ;
+  les débits annoncés par la page 2Ah sont ceux d’un double vitesse.
+
+Recette : `python3 tools/run_cdrom.py`, au palier complet. Une cartouche 68030
+joue le pilote, registre par registre, sur une ISO forgée par le banc. Elle suit le
+PVD jusqu’au répertoire racine, puis jusqu’au fichier témoin. Le banc juge la mémoire
+vidée en fin de course : signature, IDENTIFY, sense, TOC, données, PREVENT et
+éjection. Il couvre l’ATAPI maître, l’ATAPI esclave derrière un disque ATA, le SCSI du
+TT et celui du Falcon. Il rejoue aussi un état pris en pleine commande ATAPI ou SCSI
+(`--state-test-when ide|scsi`). `tests/cdrom_logic.cpp` donne les tables de vérité du
+lecteur nu, de l’ATAPI et de la cible SCSI.
+
+Essai d’un pilote réel (2026-12-04, médias freeware d’atarimania) : le paquet
+« Falcon CD-ROM Treiberpaket » de Peter Hilbring (MetaDOS 2.3, `FALCON.BOS` 3.00,
+`ISO9660F.DOS`) monte le lecteur SCSI ID 6 en R:. Sous TOS 4.04 et EmuTOS 512k,
+`Fopen` et `Fread` de `R:\WITNESS.TXT` rendent le fichier témoin à l’octet. Aucun
+pilote ATAPI libre pour l’IDE du Falcon n’a été trouvé : ExtenDOS est commercial.
 
 [B] Atari décrit le processeur, la FPU optionnelle et les capacités de
 mémoire aux §1.0–1.1 du manuel de maintenance. La description vidéo du

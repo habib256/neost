@@ -109,6 +109,7 @@ int testCrossbar(); // Crossbar du Falcon, hors machine (tests/crossbar_logic.cp
 int testVidel();    // VIDEL du Falcon, hors machine (tests/videl_logic.cpp)
 int testFalconIde(); // port IDE du Falcon, unités ATA (tests/falcon_ide_logic.cpp)
 int testFalconScsi(); // 5380 du Falcon par le DMA ST (tests/falcon_scsi_logic.cpp)
+int testCdRom(); // lecteur de CD-ROM MMC, ATAPI (IDE du Falcon) et SCSI (tests/cdrom_logic.cpp)
 int testRtcTimer(); // retenue du diviseur pendant arrêt TIMER EN
 int testRtcLongElapsed(); // rattrapage calendaire sans limite de durée
 int testRtcElapsedDifferential(); // comparaison avec les pas unitaires
@@ -239,6 +240,7 @@ int testSccTxIpEdge(); // TxIP sur le vidage du tampon, TxIE validé
 int testTtAudioLevel(); // niveau du YM quand le mélange passe par le LMC1992
 int testTtDmaSoundClock(); // son DMA du TT cadencé par le quartz maître
 int testTtCiin(); // CIIN du 68030 : E/S jamais servies par le cache
+int testTtCback(); // CBACK du 68030 : rafale de remplissage depuis la TT-RAM seule
 int testTtScsiDmac(); // DMAC SCSI : b et z effacés à la lecture, DMA coupé
 int testTtRingIndicator(); // RI du port Modem 2 sur GPIP3 du MFP2
 int testTtFpuModel(); // coprocesseur du TT : MC68882 ou MC68881 (tests/tt_fpu_model_logic.cpp)
@@ -1952,6 +1954,39 @@ static void testConfigParser() {
         checkStr("cfg : ide= n'avale pas ide_order=", odd.ide, "");
         Config defaults;
         checkStr("cfg : ordre IDE par défaut", defaults.ideOrder, "auto");
+    }
+    {
+        // Lecteurs de CD-ROM (page Hard disks) : ide_cd=, ide2_cd= et scsi_cd=ID:ISO, écrits
+        // seulement quand le lecteur est branché ; une ISO vide = lecteur sans disque.
+        Config cfg;
+        cfg.ideCd[1] = true;
+        cfg.ideCdIso[1] = "/cd/game disc.iso ";
+        cfg.scsiCdId = 6;
+        std::ostringstream out;
+        writeConfigKeys(out, cfg, false);
+        std::istringstream saved(out.str());
+        Config restored;
+        std::string line;
+        while (std::getline(saved, line)) parseConfigLine(restored, line);
+        checkStr("cfg : ide_cd= absent quand le maître n'est pas un lecteur",
+                 restored.ideCd[0] ? "drive" : "none", "none");
+        checkStr("cfg : ide2_cd= relu (lecteur esclave)", restored.ideCd[1] ? "drive" : "none", "drive");
+        checkStr("cfg : ISO de ide2_cd= relue, espace final gardé", restored.ideCdIso[1], "/cd/game disc.iso ");
+        checkStr("cfg : scsi_cd=6: relu (lecteur sans disque)",
+                 std::to_string(restored.scsiCdId) + "|" + restored.scsiCdIso, "6|");
+        checkStr("cfg : ide= n'avale pas ide_cd=", restored.ide + restored.ide2, "");
+        Config odd;
+        parseConfigLine(odd, "scsi_cd=7:/x.iso");
+        checkStr("cfg : scsi_cd= sur l'ID de l'ordinateur → pas de lecteur", std::to_string(odd.scsiCdId), "-1");
+        parseConfigLine(odd, "scsi_cd=3:/x.iso");
+        checkStr("cfg : scsi_cd=3:/x.iso relu", std::to_string(odd.scsiCdId) + "|" + odd.scsiCdIso, "3|/x.iso");
+        checkStr("cfg : scsi= n'avale pas scsi_cd=", odd.scsi, "");
+        Config defaults;
+        checkStr("cfg : pas de lecteur SCSI par défaut", std::to_string(defaults.scsiCdId), "-1");
+        std::ostringstream none;
+        writeConfigKeys(none, defaults, false);
+        checkStr("cfg : aucune clé de CD-ROM sans lecteur",
+                 none.str().find("_cd=") == std::string::npos ? "none" : "written", "none");
     }
     {
         // Port du modem et appels entrants (page Network) : modem_port= et modem_listen=.
@@ -4731,6 +4766,48 @@ static void testAndroidRoms() {
         checkInt("rom.cfg : aller-retour", parseAndroidRomChoice(formatAndroidRomChoice(i)), i);
     checkInt("rom.cfg absent/vide -> défaut", parseAndroidRomChoice(""), kAndroidRomDefault);
     checkInt("rom.cfg CRLF + blancs", parseAndroidRomChoice("  etos256fr.img\r\n"), 3);
+    // Une même ROM sert deux profils (512 Ko : TT et Falcon) : le choix nomme la machine.
+    checkInt("rom.cfg 512 Ko + falcon", parseAndroidRomChoice("etos512fr.img falcon\n"), 7);
+    checkInt("rom.cfg 512 Ko + tt", parseAndroidRomChoice("etos512us.img tt\r\n"), 4);
+    checkInt("rom.cfg ancien format (fichier seul)", parseAndroidRomChoice("etos192fr.img\n"), 1);
+    checkInt("rom.cfg couple absent de la table -> défaut",
+             parseAndroidRomChoice("etos192us.img falcon\n"), kAndroidRomDefault);
+    {
+        // Chaque fichier n'est déballé qu'une fois : 6 fichiers pour 8 entrées.
+        int files = 0;
+        for (int i = 0; i < kAndroidRomCount; ++i) files += androidRomFirstOfFile(i) ? 1 : 0;
+        checkInt("déballage : un fichier par ROM distincte", files, 6);
+    }
+    // --- Réglages TT et Falcon (machine.cfg) -----------------------------------
+    {
+        const AndroidHw def;
+        checkStr("machine.cfg : défauts", formatAndroidHw(def),
+                 "tt_mem=4m\ntt_monitor=color\ntt_output=line\n"
+                 "falcon_mem=4m\nfalcon_monitor=vga\nfalcon_output=headphone\n");
+        AndroidHw hw;
+        hw.ttMem = 2; hw.ttMonitor = 1; hw.ttOutput = 1;
+        hw.falconMem = 0; hw.falconMonitor = 3; hw.falconOutput = 2;
+        checkBool("machine.cfg : aller-retour", parseAndroidHw(formatAndroidHw(hw)) == hw, true);
+        checkBool("machine.cfg : vide -> défauts", parseAndroidHw("") == def, true);
+        const AndroidHw bad = parseAndroidHw("tt_mem=3m\r\nfalcon_monitor=ecl\ngarbage\n falcon_mem = 14m \r\n");
+        checkInt("machine.cfg : valeur inconnue ignorée", bad.ttMem, def.ttMem);
+        checkInt("machine.cfg : moniteur inconnu ignoré", bad.falconMonitor, def.falconMonitor);
+        checkInt("machine.cfg : blancs et CRLF", bad.falconMem, 2);
+        // Toute taille offerte passe machineRamBytes sans être retouchée.
+        for (uint8_t i = 0; i < 3; ++i) {
+            AndroidHw h; h.ttMem = i; h.falconMem = i;
+            checkInt("RAM du TT gardée par machineRamBytes",
+                     int(machineRamBytes(MachineType::Tt, androidRamBytes(MachineType::Tt, h)) >> 20),
+                     int(kTtMemMiB[i]));
+            checkInt("RAM du Falcon gardée par machineRamBytes",
+                     int(machineRamBytes(MachineType::Falcon, androidRamBytes(MachineType::Falcon, h)) >> 20),
+                     int(kFalconMemMiB[i]));
+        }
+        checkInt("famille ST : 1 Mio", int(androidRamBytes(MachineType::Ste, hw) >> 20), 1);
+        checkBool("TT mono", androidColorMonitor(MachineType::Tt, hw), false);
+        checkBool("Falcon mono", androidColorMonitor(MachineType::Falcon, hw), false);
+        checkBool("ST toujours couleur", androidColorMonitor(MachineType::St, hw), true);
+    }
     checkInt("rom.cfg inconnu -> défaut", parseAndroidRomChoice("tos206fr.img\n"), kAndroidRomDefault);
     checkInt("rom.cfg chemin -> défaut (jamais un chemin arbitraire)",
              parseAndroidRomChoice("/sdcard/evil/etos192fr.img"), kAndroidRomDefault);
@@ -4749,10 +4826,15 @@ static void testAndroidRoms() {
         std::snprintf(what, sizeof what, "%s : présente dans roms/", r.file);
         checkBool(what, rom.size() >= 0x40, true);
         if (rom.size() < 0x40) continue;
-        // 192 Ko = build « Atari ST », 256 Ko = STE (programme le SCU).
-        const MachineType bySize = rom.size() == 192u * 1024u ? MachineType::St : MachineType::Ste;
+        // 192 Ko = build « Atari ST », 256 Ko = STE (programme le SCU), 512 Ko = 68030
+        // (TT ou Falcon : la taille ne tranche pas entre les deux).
         std::snprintf(what, sizeof what, "%s : profil de la table = profil de sa taille", r.file);
-        checkInt(what, int(r.machine), int(bySize));
+        if (rom.size() == 512u * 1024u) {
+            checkBool(what, machineHas68030(r.machine), true);
+        } else {
+            const MachineType bySize = rom.size() == 192u * 1024u ? MachineType::St : MachineType::Ste;
+            checkInt(what, int(r.machine), int(bySize));
+        }
         // Le garde des autres frontends ne doit RIEN changer au profil de la table.
         std::snprintf(what, sizeof what, "%s : adjustMachineForTos garde le profil", r.file);
         checkInt(what, int(Machine::adjustMachineForTos(r.machine, path)), int(r.machine));
@@ -4762,6 +4844,14 @@ static void testAndroidRoms() {
         stkeys::setCountryFromTos(rom);
         std::snprintf(what, sizeof what, "%s : 'a' -> scancode du pays", r.file);
         checkHex(what, stkeys::symbolicForCountry('a'), fr ? 0x10u : 0x1Eu);
+        // TT et Falcon : le balayage suit le moniteur ; le libellé nomme la machine et
+        // garde la mention « experimental » du bureau.
+        if (machineHas68030(r.machine)) {
+            std::snprintf(what, sizeof what, "%s : libellé = machine + experimental", r.file);
+            checkBool(what, std::strstr(r.label, r.machine == MachineType::Tt ? "TT030" : "Falcon030") != nullptr
+                            && std::strstr(r.label, "(experimental)") != nullptr, true);
+            continue;
+        }
         // Le libellé du menu annonce le balayage que la ROM impose (os_conf bit 0).
         const bool pal = (rom[0x1D] & 1) != 0;
         std::snprintf(what, sizeof what, "%s : libellé « %s » = os_conf PAL", r.file,
@@ -6152,6 +6242,7 @@ int main() {
     if (const int failures = testVidel()) g_fail += failures; else ++g_ok;
     if (const int failures = testFalconIde()) g_fail += failures; else ++g_ok;
     if (const int failures = testFalconScsi()) g_fail += failures; else ++g_ok;
+    if (const int failures = testCdRom()) g_fail += failures; else ++g_ok;
     if (const int failures = testRtcTimer()) g_fail += failures; else ++g_ok;
     if (const int failures = testRtcLongElapsed()) g_fail += failures; else ++g_ok;
     if (const int failures = testRtcElapsedDifferential()) g_fail += failures; else ++g_ok;
@@ -6287,6 +6378,7 @@ int main() {
     if (const int failures = testTtAudioLevel()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtDmaSoundClock()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtCiin()) g_fail += failures; else ++g_ok;
+    if (const int failures = testTtCback()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtScsiDmac()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtRingIndicator()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtScsiTarget()) g_fail += failures; else ++g_ok;

@@ -28,7 +28,9 @@
 #include "io/Dsp56001Core.hpp"
 #include "core/StateArchive.hpp"
 #include "util/Log.hpp"
+#include <algorithm>
 #include <cstdarg>
+#include <cstdlib>
 #include <cstdio>
 #include <cstring>
 
@@ -280,8 +282,9 @@ void Dsp56001::Core::hardwareReset() {
 	dsp_core_ssi_configure(DSP_SSI_CRA, 0);
 	dsp_core_ssi_configure(DSP_SSI_CRB, 0);
 
-	/* SCI : SSR = $000003 (TRNE et TDRE), [B] UM tableau 8-10, p. 8-34. */
-	S.periph[DSP_SPACE_X][DSP_SCI_SSR] = 3;
+	/* SCI : SCR et SCCR à 0, SSR = $000003 (TRNE et TDRE), [B] UM tableau 8-10, p. 8-34,
+	   et tableau 11-1 p. 11-27 (Dsp56001Sci.cpp). */
+	sciReset(true);
 
 	/* Other hardware registers */
 	S.periph[DSP_SPACE_X][DSP_IPR]=0;
@@ -320,6 +323,16 @@ void Dsp56001::Core::leaveReset() {
 unsigned Dsp56001::Core::stepOne() {
     switch (Run(S.run)) {
     case Run::Normal:
+        if (traceLeft && S.cycles >= traceFrom) {
+            --traceLeft;
+            std::fprintf(stderr, "DSP %llu P:%04X %06X %06X SR=%04X HSR=%02X ISR=%02X A=%02X:%06X:%06X B=%02X:%06X:%06X X0=%06X R0=%04X\n",
+                         (unsigned long long)S.cycles, S.pc, peek_memory(DSP_SPACE_P, S.pc),
+                         peek_memory(DSP_SPACE_P, uint16_t(S.pc + 1)), S.registers[DSP_REG_SR],
+                         S.periph[DSP_SPACE_X][DSP_HOST_HSR], S.hostport[CPU_HOST_ISR],
+                         S.registers[DSP_REG_A2], S.registers[DSP_REG_A1], S.registers[DSP_REG_A0],
+                         S.registers[DSP_REG_B2], S.registers[DSP_REG_B1], S.registers[DSP_REG_B0],
+                         S.registers[DSP_REG_X0], S.registers[DSP_REG_R0]);
+        }
         dsp56k_execute_instruction();
         return S.instr_cycle;
     case Run::Wait:
@@ -405,6 +418,24 @@ void Dsp56001::Core::dsp56k_execute_instruction()
 
 		if (value > 1)
 			S.instr_cycle += (value - 1) * 2;
+
+		/* NeoST : états d'attente programmés dans le BCR (X:$FFFE). [B] UM § 9.2.2
+		   p. 9-12 et fig. 9-10 : quatre champs de 4 bits, X externe (bits 15-12),
+		   Y externe (11-8), P externe (7-4), E/S externes (3-0) ; « each wait state adds
+		   one-half instruction cycle to each memory access », soit un cycle de
+		   l'oscillateur ; « On processor RESET, the BCR is preset to all ones ».
+		   [B] annexe A, tableau A-14 p. A-232 : +wx, +wy, +wp par accès externe.
+		   [F] Un accès compté par espace et par instruction (access_to_ext_memory ne
+		   compte pas les accès) ; les E/S externes (wio) ne sont pas suivies. TOS 4.04
+		   met BCR à 0 dans ses chargeurs ([C] cinq « movep #0,x:$fffe », 08F4BE 000000,
+		   de $E4AA99 à $E4ABC5) : seul un programme qui écrit BCR, ou qui tourne avant ce
+		   chargeur (Dsp_ExecBoot), le voit. Hatari n'en tient pas compte. */
+		const uint32_t bcr = S.periph[DSP_SPACE_X][DSP_BCR];
+		if (bcr) {
+			if (S.access_to_ext_memory & (1 << DSP_SPACE_X)) S.instr_cycle += (bcr >> 12) & 15;
+			if (S.access_to_ext_memory & (1 << DSP_SPACE_Y)) S.instr_cycle += (bcr >> 8) & 15;
+			if (S.access_to_ext_memory & (1 << DSP_SPACE_P)) S.instr_cycle += (bcr >> 4) & 15;
+		}
 	}
 
 	/* Process the AGU pipeline */
@@ -774,6 +805,9 @@ uint32_t Dsp56001::Core::read_memory(int space, uint16_t address)
 				++effects;
 				value = dsp_core_ssi_readRX();
 			}
+			else if (address == 0xffc0+DSP_SCI_SSR || (address >= 0xfff3 && address <= 0xfff6)) {
+				value = sciRead(address - 0xffc0);
+			}
 		}
 		return value;
 	}
@@ -816,6 +850,9 @@ uint32_t Dsp56001::Core::peek_memory(int space, uint16_t address) const
 		}
 		if ((space == DSP_SPACE_X) && (address == 0xffc0+DSP_SSI_TX)) {
 			return S.ssi.transmit_value;
+		}
+		if ((space == DSP_SPACE_X) && (address == 0xffc0+DSP_SCI_SSR || (address >= 0xfff3 && address <= 0xfff6))) {
+			return sciPeek(address - 0xffc0);
 		}
 		return S.periph[space][address-0xffc0] & BITMASK(24);
 	}
@@ -881,12 +918,26 @@ void Dsp56001::Core::write_memory(int space, uint16_t address, uint32_t value)
 					dsp_core_setPortCDataRegister(value);
 					break;
 				case DSP_PBC:
+					/* NeoST : [D] Hatari dsp_cpu.c:1381-1388 @ a03cd7c3 prend ici les masques
+					   d'interruption du SCI dans PBC ; ils sont dans SCR, bits 10-13 ([B] UM
+					   § 11.2.2.1.9-12). Corrigé : cf. Dsp56001Sci.cpp, sciIrq. */
 					S.periph[DSP_SPACE_X][DSP_PBC] = value;
-					dsp_set_interrupt_mask(DSP_INTER_SCI_RCV_DATA_E, S.periph[DSP_SPACE_X][DSP_PBC]&(1<<11));
-					dsp_set_interrupt_mask(DSP_INTER_SCI_RCV_DATA, S.periph[DSP_SPACE_X][DSP_PBC]&(1<<11));
-					dsp_set_interrupt_mask(DSP_INTER_SCI_TRX_DATA, S.periph[DSP_SPACE_X][DSP_PBC]&(1<<12));
-					dsp_set_interrupt_mask(DSP_INTER_SCI_IDLE_LINE, S.periph[DSP_SPACE_X][DSP_PBC]&(1<<10));
-					dsp_set_interrupt_mask(DSP_INTER_SCI_TIMER, S.periph[DSP_SPACE_X][DSP_PBC]&(1<<13));
+					break;
+				case DSP_PCC: {
+					/* Bits 0-2 : broches du SCI ; tous à 0, reset individuel ([B] UM
+					   § 11.2.3 p. 11-25). */
+					const uint32_t old = S.periph[DSP_SPACE_X][DSP_PCC];
+					S.periph[DSP_SPACE_X][DSP_PCC] = value;
+					sciPccChanged(old);
+					break;
+				}
+				case DSP_BCR:
+					/* [B] UM fig. 9-10 : registre de 16 bits. */
+					S.periph[DSP_SPACE_X][DSP_BCR] = value & 0xffff;
+					break;
+				case DSP_SCI_SCR: case DSP_SCI_SSR: case DSP_SCI_SCCR:
+				case 0x33: case 0x34: case 0x35: case 0x36:
+					sciWrite(int(address - 0xffc0), value);
 					break;
 				default:
 					S.periph[DSP_SPACE_X][address-0xffc0] = value;
@@ -1311,6 +1362,11 @@ void Dsp56001::Core::dsp_core_write_host(int addr, uint8_t value)
 			S.hostport[CPU_HOST_TXM]=value;
 			break;
 		case CPU_HOST_TRXL:
+			/* NeoST, trace : TX encore plein (TXDE à 0) et HRX plein : le mot précédent est
+			   écrasé (l'hôte va plus vite que le DSP ne lit). */
+			if (traceFrom != ~uint64_t(0) && !(S.hostport[CPU_HOST_ISR] & (1<<CPU_HOST_ISR_TXDE))
+			    && (S.periph[DSP_SPACE_X][DSP_HOST_HSR] & (1<<DSP_HOST_HSR_HRDF)))
+				std::fprintf(stderr, "DSP %llu host TX overrun at P:%04X\n", (unsigned long long)S.cycles, S.pc);
 			S.hostport[CPU_HOST_TXL]=value;
 
 			/* If TRDY is set, the tranfert is direct to DSP (Burst mode) */
@@ -1589,6 +1645,11 @@ void Dsp56001::Core::dsp_core_ssi_configure(uint32_t address, uint32_t value)
 // =============================================================================
 
 Dsp56001::Dsp56001() : core_(std::make_unique<Core>()) {
+    if (const char* e = std::getenv("NEOST_DSP_TRACE")) {
+        char* end = nullptr;
+        core_->traceFrom = std::strtoull(e, &end, 10);
+        core_->traceLeft = (end && *end == ':') ? std::strtoull(end + 1, nullptr, 10) : 100000;
+    }
     powerOn();
 }
 
@@ -1654,6 +1715,10 @@ void Dsp56001::runUntil(uint64_t dspCycle) {
     uint32_t keyEffects = 0;
     unsigned countdown = kProbeEvery;
     while (c.S.cycles < dspCycle) {
+        // SCI : échéances (minuterie, émission, ligne au repos) atteintes avant l'instruction.
+        if (c.S.cycles >= c.S.sci.next) c.sciRun();
+        // Un saut de boucle d'attente s'arrête à la prochaine échéance du SCI.
+        const uint64_t bound = std::min<uint64_t>(dspCycle, c.S.sci.next);
         if (c.spinSkip && c.S.run == uint8_t(Run::Normal)) {
             if (haveKey) {
                 if (c.effects != keyEffects) {
@@ -1664,8 +1729,10 @@ void Dsp56001::runUntil(uint64_t dspCycle) {
                     c.spinKey(now);
                     if (std::memcmp(&now, &key, sizeof now) == 0) {
                         const uint64_t period = c.S.cycles - keyCycles;
-                        c.S.cycles += (dspCycle - c.S.cycles) / period * period;
-                        ++c.spinSkips;
+                        if (bound > c.S.cycles) {
+                            c.S.cycles += (bound - c.S.cycles) / period * period;
+                            ++c.spinSkips;
+                        }
                     }
                     haveKey = false;
                     countdown = kProbeEvery;
@@ -1680,7 +1747,13 @@ void Dsp56001::runUntil(uint64_t dspCycle) {
         }
         const unsigned n = c.stepOne();
         if (n == 0) {
-            c.S.cycles = dspCycle;      // WAIT sans réveil, STOP, RESET : le temps passe
+            // WAIT sans réveil : le temps passe jusqu'à la prochaine échéance du SCI (sa
+            // minuterie peut réveiller le cœur). STOP, RESET : jusqu'à la date demandée.
+            if (c.S.run == uint8_t(Run::Wait) && c.S.sci.next < dspCycle) {
+                if (c.S.sci.next > c.S.cycles) c.S.cycles = c.S.sci.next;
+                continue;
+            }
+            c.S.cycles = dspCycle;
             break;
         }
         c.S.cycles += n;
@@ -1689,6 +1762,7 @@ void Dsp56001::runUntil(uint64_t dspCycle) {
 
 unsigned Dsp56001::step() {
     Core& c = *core_;
+    if (c.S.cycles >= c.S.sci.next) c.sciRun();
     const unsigned n = c.stepOne();
     c.S.cycles += n;
     return n;
@@ -1733,6 +1807,10 @@ void Dsp56001::ssiTxFrameSync(bool frame) { core_->dsp_core_ssi_Receive_SC2(fram
 void Dsp56001::ssiReceive(uint32_t word) {
     core_->S.ssi.received_value = word & 0xffffff;
     core_->dsp_core_ssi_Receive_SC0();
+}
+
+unsigned Dsp56001::ssiNetworkSlots() const {
+    return core_->S.ssi.crb_mode ? core_->S.ssi.cra_frame_rate_divider : 0u;
 }
 
 uint32_t Dsp56001::ssiTransmit() {
@@ -1822,6 +1900,14 @@ void Dsp56001::serialize(StateArchive& ar) {
     ar(q.crb_te); ar(q.crb_re); ar(q.crb_tie); ar(q.crb_rie);
     ar(q.TX); ar(q.RX); ar(q.transmit_value); ar(q.received_value);
     ar(q.waitFrameTX); ar(q.waitFrameRX); ar(q.dspPlay_handshakeMode_frame);
+    // SCI (v78), placé avant les champs de fin dont les bancs connaissent la position.
+    Core::State::Sci& k = s.sci;
+    ar(k.anchor); ar(k.timerNext); ar(k.txTdreAt); ar(k.txEndAt); ar(k.rxIdleAt); ar(k.rxQuietFrom);
+    ar(k.next);
+    ar(k.stx); ar(k.stxAddr); ar(k.srx); ar(k.txKind); ar(k.txShift); ar(k.txShiftAddr);
+    ar(k.preamble); ar(k.ssrRead); ar(k.idleArmed);
+    ar.check(k.txKind <= 3 && k.stxAddr <= 1 && k.txShiftAddr <= 1 && k.preamble <= 1
+             && k.ssrRead <= 1 && k.idleArmed <= 1, "Dsp56001: SCI flags");
     ar(s.loop_rep); ar(s.pc_on_rep);
     ar(s.interrupt_state); ar(s.interrupt_instr_fetch); ar(s.interrupt_save_pc);
     ar(s.interrupt_IplToRaise); ar(s.interrupt_pipeline_count);
@@ -1834,6 +1920,18 @@ void Dsp56001::serialize(StateArchive& ar) {
     ar(s.cur_inst_len); ar(s.cur_inst); ar(s.access_to_ext_memory);
     ar(s.run); ar(s.bootMapped); ar(s.bootMapTarget); ar(s.bootMapDelay); ar(s.hreqLine);
     ar(s.cycles);
+    {
+        // Échéances : absentes, ou à moins de 2^32 cycles devant (la plus longue trame du
+        // SCI : 11 bits × 64 × 8 × 4096 Tc), et jamais plus d'une instruction derrière (elles
+        // sont servies avant chaque instruction) : une échéance forgée très ancienne ferait
+        // rejouer des millions de trames. L'origine du générateur n'est jamais devant.
+        constexpr uint64_t never = Core::kSciNever, far = uint64_t(1) << 32;
+        auto ok = [&](uint64_t t) { return t == never || (t <= s.cycles + far && t + 65536 >= s.cycles); };
+        ar.check(k.anchor <= s.cycles && ok(k.timerNext) && ok(k.txTdreAt) && ok(k.txEndAt)
+                 && ok(k.rxIdleAt) && k.rxQuietFrom <= s.cycles + far
+                 && k.next == std::min({k.timerNext, k.txTdreAt, k.txEndAt, k.rxIdleAt}),
+                 "Dsp56001: SCI schedule");
+    }
     // Bornes de tout ce qui sert d'index ou de décalage.
     ar.check(s.run <= uint8_t(Run::Reset), "Dsp56001: run state");
     ar.check(s.bootMapped <= 1 && s.bootMapTarget <= 1 && s.bootMapDelay <= 3 && s.hreqLine <= 1,

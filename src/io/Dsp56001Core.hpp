@@ -77,7 +77,10 @@ constexpr int DSP_INTER_RESET = 0, DSP_INTER_STACK_ERROR = 1, DSP_INTER_TRACE = 
 constexpr uint32_t DSP_INTER_NMI_MASK = 0x8000800F, DSP_INTER_IRQA_MASK = 0x00000010,
                    DSP_INTER_IRQB_MASK = 0x00000020, DSP_INTER_SSI_MASK = 0x000003C0,
                    DSP_INTER_SCI_MASK = 0x00007C00, DSP_INTER_HOST_MASK = 0x00070000,
-                   DSP_INTER_EDGE_MASK = 0x8004C00E;
+                   DSP_INTER_EDGE_MASK = 0x8004E00E;   // NeoST : + IDLE du SCI (bit 13), « latched and then
+                                                       // automatically reset when the interrupt is
+                                                       // accepted » ([B] UM § 11.2.5 p. 11-28) ;
+                                                       // Hatari : 0x8004C00E
 constexpr int DSP_PRIORITY_LIST_EXIT = 32;
 
 constexpr int DSP_OMR_MA = 0, DSP_OMR_MB = 1, DSP_OMR_DE = 2, DSP_OMR_SD = 6, DSP_OMR_EA = 7;
@@ -162,12 +165,35 @@ struct Dsp56001::Core {
         uint8_t bootMapDelay;               // instructions restantes avant remappage
         uint8_t hreqLine;                   // dernier niveau signalé de HREQ
         uint64_t cycles;                    // cycles DSP écoulés
+        // SCI (Dsp56001Sci.cpp). Dates en cycles DSP ; kSciNever = pas d'échéance.
+        struct Sci {
+            uint64_t anchor;                // origine du générateur de bauds
+            uint64_t timerNext;             // prochaine échéance de la minuterie (TMIE)
+            uint64_t txTdreAt;              // STX passé au registre à décalage : TDRE monte
+            uint64_t txEndAt;               // fin de la trame en cours d'émission
+            uint64_t rxIdleAt;              // ligne de réception au repos depuis une trame : IDLE
+            uint64_t rxQuietFrom;           // dernière activité de la ligne de réception
+            uint64_t next;                  // min des échéances ci-dessus
+            uint8_t stx, stxAddr;           // registre d'émission, écrit par STXA
+            uint8_t srx;                    // registre de réception
+            uint8_t txKind;                 // trame en cours : 0 aucune, 1 donnée, 2 préambule, 3 break
+            uint8_t txShift, txShiftAddr;   // octet en cours d'émission
+            uint8_t preamble;               // préambule en attente (TE posé)
+            uint8_t ssrRead;                // SSR lu depuis la dernière lecture de SRX
+            uint8_t idleArmed;              // un caractère reçu depuis la dernière IDLE signalée
+        } sci;
     };
 
     State S{};
     void (*hreqFn)(void*, bool) = nullptr;
     void* hreqCtx = nullptr;
     DspSsiLink* ssiLink = nullptr;
+    // Banc seulement : TXD du SCI relié à RXD (bouchon de bouclage). Sur le Falcon les
+    // broches du SCI ne sortent nulle part (Dsp56001Sci.cpp) ; hors état.
+    bool sciLoopback = false;
+    // Trace de mise au point (NEOST_DSP_TRACE=début[:nombre], en cycles DSP) : une ligne par
+    // instruction sur stderr. Hors état.
+    uint64_t traceFrom = ~uint64_t(0), traceLeft = 0;
     unsigned warnings = 0;
     static constexpr bool isDsp_in_disasm_mode = false;
 
@@ -234,6 +260,26 @@ struct Dsp56001::Core {
     void dsp_core_ssi_Receive_SC2(uint32_t value);
     void dsp_core_ssi_Receive_SCK();
     void dsp_core_ssi_configure(uint32_t address, uint32_t value);
+
+    // ---- Dsp56001Sci.cpp : SCI (UM § 11.2) ----
+    static constexpr uint64_t kSciNever = ~uint64_t(0);
+    void sciReset(bool controlToo);
+    void sciIndividualReset();
+    void sciWrite(int reg, uint32_t value);
+    uint32_t sciRead(int reg);
+    uint32_t sciPeek(int reg) const;
+    void sciPccChanged(uint32_t oldPcc);
+    void sciStop();
+    void sciRun();
+    void sciIrq();
+    void sciSchedule();
+    bool sciActive() const;
+    uint64_t sciClock() const;
+    uint64_t sciBit() const;
+    unsigned sciFrameBits() const;
+    uint64_t sciAlign(uint64_t t, uint64_t period) const;
+    void sciTxNext(uint64_t t);
+    void sciRxFrame(uint8_t kind, uint8_t data, uint8_t addr, uint64_t end);
 
     // ---- Dsp56001Ops.cpp : interpréteur (porté de dsp_cpu.c) ----
     void dsp_ccr_update_e_u_n_z(uint32_t reg0, uint32_t reg1, uint32_t reg2);
