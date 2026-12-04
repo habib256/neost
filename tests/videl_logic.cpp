@@ -651,6 +651,106 @@ void testScan() {
     }
 }
 
+// Registres verticaux comparés au compteur, fenêtre visible et largeur lue de chaque ligne
+// (Videl.cpp, « Registres verticaux ») : RGB 320 × 200 × 4 plans ($0022), RAM à $FF
+// (couleur 15 partout), couleur 0 (bordure) rouge. VDE baissé puis rétabli en cours de
+// trame, HBE et HBB d'une ligne, LWD d'une ligne, VBB baissé, VFT ; reprise d'état en
+// pleine trame identique.
+void testVerticalLive() {
+    std::vector<uint8_t> ram(0x10000, 0xFF);
+    Videl v; program(v, kPal[1], Videl::Monitor::Rgb);
+    int64_t beam = 0;
+    v.setBeamClock([&] { return beam; });
+    setColor(v, 0, 0xFC, 0, 0);
+    setColor(v, 15, 0, 0, 0xFC);
+    v.beginFrame(kBusPal);
+    const auto t = v.frameTiming();
+    const auto L = v.frameLayout();
+    const int d0 = t.dispStartLine;
+    const uint32_t red = falconArgb(0xFC, 0, 0), blue = falconArgb(0, 0, 0xFC), black = 0xFF000000u;
+    int line = 1;
+    auto runTo = [&](Videl& x, int& ln, int last) {
+        for (; ln <= last; ++ln) {
+            x.startLine(ln);
+            const auto lt = x.lineTiming(ln);
+            if (ln >= d0 && ln < d0 + t.displayLines) {
+                beam = lt.start + lt.deEnd;
+                x.renderLine(ln - d0, ram.data(), ram.size());
+            }
+        }
+    };
+    runTo(v, line, d0 + 4);
+    check("vertical : ligne affichée avant l'écriture", v.lineDisplayed(d0 + 4), 1);
+    w16(v, 0xAA, uint16_t(kPal[1].vdb + 2 * 10));       // VDE : fin après 10 lignes
+    runTo(v, line, d0 + 14);
+    check("VDE : ligne 9 affichée", v.lineDisplayed(d0 + 9), 1);
+    check("VDE : ligne 10 plus affichée", v.lineDisplayed(d0 + 10), 0);
+    check("VDE : ligne 13 plus affichée", v.lineDisplayed(d0 + 13), 0);
+    {   const auto lt = v.lineTiming(d0 + 14);
+        beam = lt.start + (lt.deStart + lt.deEnd) / 2;
+        check("VDE : compteur arrêté après la ligne 10", v.counter(), 10 * 160); }
+    w16(v, 0xAA, uint16_t(kPal[1].vde));                // VDE rétabli
+    // Ligne 30 : HBE + 8 unités ; ligne 31 : HBB − 8 ; ligne 32 : LWD de moitié.
+    runTo(v, line, d0 + 29);
+    check("VDE : affichage repris à la ligne 15", v.lineDisplayed(d0 + 15), 1);
+    w16(v, 0x86, uint16_t(kPal[1].hbe + 8));
+    runTo(v, line, d0 + 30);
+    w16(v, 0x86, uint16_t(kPal[1].hbe));
+    w16(v, 0x84, uint16_t(kPal[1].hbb - 8));
+    runTo(v, line, d0 + 31);
+    w16(v, 0x84, uint16_t(kPal[1].hbb));
+    w16(v, 0x10, 40);
+    runTo(v, line, d0 + 32);
+    w16(v, 0x10, 80);
+    check("LWD : pixels de la ligne", v.lineTiming(d0 + 32).pixels, 160);
+    {   const auto a = v.lineTiming(d0 + 32);
+        check("LWD : DE de moitié", std::abs(2 * (a.deEnd - a.deStart) - (t.lineEndCycle - t.lineStartCycle)) <= 2, 1); }
+    runTo(v, line, d0 + 99);
+    // VFT : trame de 250 lignes au lieu de 313 ; écrit trop bas, la trame finit avec la ligne.
+    w16(v, 0xA2, 2 * 250 - 1);
+    check("VFT : lignes de la trame en direct", v.liveLinesPerFrame(d0 + 99), 250);
+    w16(v, 0xA2, 0x0001);
+    check("VFT : trame finie avec la ligne en cours", v.liveLinesPerFrame(d0 + 99), d0 + 100);
+    w16(v, 0xA2, uint16_t(kPal[1].vft));
+    check("VFT : rétabli", v.liveLinesPerFrame(d0 + 99), t.linesPerFrame);
+    // Reprise d'état en pleine trame, puis VBB baissé à la ligne 150 des deux côtés.
+    std::vector<uint8_t> blob;
+    { auto sv = StateArchive::saver(blob); v.serialize(sv); }
+    Videl w; w.setMonitor(Videl::Monitor::Rgb);
+    { auto ld = StateArchive::loader(blob.data(), blob.size()); w.serialize(ld);
+      check("vertical : état rechargé en pleine trame", ld.ok() && ld.consumed(), 1); }
+    w.setBeamClock([&] { return beam; });
+    for (Videl* x : {&v, &w}) {
+        int ln = line;
+        w16(*x, 0xA4, uint16_t(2 * (d0 + 150)));
+        runTo(*x, ln, t.linesPerFrame - 1);
+        x->finishFrame();
+    }
+    check("vertical : reprise d'état, même image", w.picture() == v.picture(), 1);
+    auto row = [&](int y) { return v.picture().data() + size_t(L.top + y) * v.pictureWidth(); };
+    check("VDE : ligne 9 dessinée", row(9)[L.left + 10], blue);
+    check("VDE : ligne 10 en bordure", row(10)[L.left + 10], red);
+    check("VDE : ligne 14 en bordure", row(14)[L.left + L.xsize - 1], red);
+    // Le compteur s'est arrêté : la ligne 15 lit ce qu'aurait lu la ligne 10.
+    check("VDE : ligne 15 dessinée", row(15)[L.left + 10], blue);
+    {   const uint32_t* r = row(30);
+        int x = 0;
+        while (x < L.width && r[x] == black) ++x;
+        check("HBE : bord gauche de la ligne noirci", x > 0 && x < L.left, 1);
+        check("HBE : ligne voisine intacte", row(29)[0], red); }
+    {   const uint32_t* r = row(31);
+        int x = L.width;
+        while (x > 0 && r[x - 1] == black) --x;
+        check("HBB : bord droit de la ligne noirci", x < L.width && x > L.left + L.xsize, 1);
+        check("HBB : ligne voisine intacte", row(32)[L.width - 1], red); }
+    check("LWD : première moitié dessinée", row(32)[L.left + 150], blue);
+    check("LWD : seconde moitié en bordure", row(32)[L.left + 170], red);
+    check("LWD : ligne suivante entière", row(33)[L.left + 300], blue);
+    check("VBB : ligne 149 dessinée", row(149)[L.left + 10], blue);
+    check("VBB : ligne 150 effacée", row(150)[L.left + 10], black);
+    check("VBB : bordure basse effacée", v.picture()[size_t(L.height - 1) * v.pictureWidth()], black);
+}
+
 // Bordures haute et basse ligne par ligne : une écriture de la couleur 0 dans la bordure
 // haute coupe la bordure à son pixel ; la bordure basse prend les écritures suivantes.
 void testBorders() {
@@ -817,6 +917,7 @@ int testVidel() {
     testCounter();
     testRender();
     testScan();
+    testVerticalLive();
     testBorders();
     testSerialize();
     return g_failures;

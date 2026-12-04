@@ -1044,7 +1044,13 @@ void Machine::onHbl() {
         // Un « Freq_match » de la ligne (setLineGeom) reste prioritaire et re-pose les deux.
         // Falcon : le VIDEL latche la ligne qui commence (registres horizontaux, horloge,
         // largeur de pixel : Videl::startLine) et en donne la longueur.
-        if (videlGrid) { curLineLen_ = shifter.videlStartLine(hblLine_); syncFrameEnd_(); }
+        if (videlGrid) {
+            curLineLen_ = shifter.videlStartLine(hblLine_);
+            // VFT comparé en direct au compteur vertical (Videl, « Registres verticaux ») :
+            // la trame s'allonge ou finit avec la ligne en cours.
+            lpf_ = shifter.videlLiveLines(hblLine_);
+            syncFrameEnd_();
+        }
         else if (lineLenOn_) { curLineLen_ = shifter.liveLineLength(); syncFrameEnd_(); }
         const int64_t next = frameStart_ + static_cast<int64_t>(hblLine_) * cpl_
                            + (curLineLen_ + kHblOff(machineIsSte(machineType_))) - lineCarry_;
