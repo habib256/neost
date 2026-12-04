@@ -196,7 +196,7 @@ static bool isPathKey(const std::string& line) {
     if (line.size() > 6 && line.rfind("scsi", 0) == 0 && line[4] >= '1' && line[4] <= '6' && line[5] == '=')
         return true;
     static const char* const keys[] = {
-        "rom=", "disk=", "diskb=", "cart=", "gemdos=", "acsi=", "scsi=", "gm_soundfont=",
+        "rom=", "disk=", "diskb=", "cart=", "gemdos=", "acsi=", "scsi=", "ide=", "ide2=", "gm_soundfont=",
         "mt32_roms=", "usb1=", "usb2=", "sd2=", "kiosk_romdir=" };
     for (const char* k : keys)
         if (line.rfind(k, 0) == 0) return true;
@@ -221,6 +221,8 @@ void parseConfigLine(Config& c, std::string line) {
     else if (line.size() >= 6 && line.rfind("scsi", 0) == 0 && line[4] >= '1' && line[4] <= '6' && line[5] == '=')
         c.scsiIds[size_t(line[4] - '0')] = line.substr(6);
     else if (line.rfind("acsi=", 0) == 0) c.acsi = line.substr(5);
+    else if (line.rfind("ide=", 0) == 0) c.ide = line.substr(4);
+    else if (line.rfind("ide2=", 0) == 0) c.ide2 = line.substr(5);
     else if (line.rfind("modem=", 0) == 0) c.modem = (line.substr(6) == "1");
     else if (line.rfind("midi_loopback=", 0) == 0) c.midiLoopback = (line.substr(14) == "1");
     else if (line.rfind("midi_net=", 0) == 0) c.midiNet = line.substr(9);
@@ -336,6 +338,11 @@ void parseConfigLine(Config& c, std::string line) {
         c.ttRamMiB = size == "16m" ? 16 : size == "4m" ? 4 : 0;
     }
     else if (line.rfind("fpu=", 0)  == 0) c.fpu  = (line.substr(4) == "1");
+    else if (line.rfind("fpu_model=", 0) == 0) c.fpuModel = line.substr(10) == "68881" ? "68881" : "68882";
+    else if (line.rfind("falcon_monitor=", 0) == 0) {
+        const auto v = line.substr(15);
+        c.falconMonitor = (v == "rgb" || v == "tv") ? v : "vga";
+    }
     else if (line.rfind("quartz=", 0) == 0) c.quartz = line.substr(7);
     else if (line.rfind("joyport=", 0) == 0) c.joyport = (line.substr(8) == "0") ? 0 : 1;
     else if (line.rfind("joymap=", 0) == 0) c.joymap = line.substr(7);
@@ -438,7 +445,8 @@ static std::string oneLine(const std::string& v) {
 void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
     f << "rom=" << oneLine(w.rom) << "\ndisk=" << oneLine(w.disk) << "\ndiskb=" << oneLine(w.diskb)
       << "\ncart=" << oneLine(w.cart)
-      << "\ngemdos=" << oneLine(w.gemdos) << "\ngemdos_ro=" << (w.gemdosRo ? 1 : 0) << "\nacsi=" << oneLine(w.acsi) << "\nscsi=" << oneLine(w.scsi);
+      << "\ngemdos=" << oneLine(w.gemdos) << "\ngemdos_ro=" << (w.gemdosRo ? 1 : 0) << "\nacsi=" << oneLine(w.acsi) << "\nscsi=" << oneLine(w.scsi)
+      << "\nide=" << oneLine(w.ide) << "\nide2=" << oneLine(w.ide2);
     // Cibles SCSI 1 à 6 : écrites seulement si montées (une clé absente vaut « vide »).
     for (size_t id = 1; id < w.scsiIds.size(); ++id)
         if (!w.scsiIds[id].empty()) f << "\nscsi" << id << "=" << oneLine(w.scsiIds[id]);
@@ -478,6 +486,8 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
       << "\ntt_ram=" << (w.ttRamMiB == 16 ? "16m" : w.ttRamMiB == 4 ? "4m" : "0")
       << "\ntt_floppy=" << (w.ttFloppyDd ? "dd" : "hd")
       << "\nfpu=" << (w.fpu ? 1 : 0)
+      << "\nfpu_model=" << (w.fpuModel == "68881" ? "68881" : "68882")
+      << "\nfalcon_monitor=" << oneLine(w.falconMonitor)
       << "\nquartz=" << oneLine(w.quartz)
       << "\njoyport=" << w.joyport
       << "\njoymap=" << oneLine(w.joymap)

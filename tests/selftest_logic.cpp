@@ -1808,6 +1808,33 @@ static void testConfigParser() {
         checkStr("cfg : image de pile Falcon restaurée", restored.falconNvram, cfg.falconNvram);
         checkBool("profil : la NVRAM appartient à la machine", profile.str().find("falcon_nvram=") == std::string::npos, true);
     }
+    {
+        // Falcon (lot L) : moniteur, coprocesseur et disques IDE survivent à l'écriture ;
+        // un chemin garde ses espaces de fin (clé de chemin), une valeur inconnue retombe
+        // sur le défaut.
+        Config cfg;
+        cfg.falconMonitor = "rgb";
+        cfg.fpuModel = "68881";
+        cfg.ide = "disks/hd/falcon master.raw ";
+        cfg.ide2 = "disks/hd/slave.raw";
+        std::ostringstream out;
+        writeConfigKeys(out, cfg, true);
+        std::istringstream saved(out.str());
+        Config restored;
+        std::string line;
+        while (std::getline(saved, line)) parseConfigLine(restored, line);
+        checkStr("cfg : moniteur du Falcon", restored.falconMonitor, "rgb");
+        checkStr("cfg : modèle du coprocesseur", restored.fpuModel, "68881");
+        checkStr("cfg : IDE maître (espace de fin gardé)", restored.ide, cfg.ide);
+        checkStr("cfg : IDE esclave", restored.ide2, cfg.ide2);
+        Config odd;
+        parseConfigLine(odd, "falcon_monitor=ecl");
+        parseConfigLine(odd, "fpu_model=68040");
+        checkStr("cfg : moniteur inconnu → vga", odd.falconMonitor, "vga");
+        checkStr("cfg : modèle inconnu → 68882", odd.fpuModel, "68882");
+        Config defaults;
+        checkStr("cfg : moniteur par défaut", defaults.falconMonitor, "vga");
+    }
 
     // --- Listes d'appareils MIDI : le piège des PROFILS ------------------------
     // parseConfigLine est partagé avec les profils nommés, qui s'appliquent PAR-DESSUS

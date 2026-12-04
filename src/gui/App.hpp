@@ -457,6 +457,12 @@ struct App {
     std::vector<neost::DongleRule> loadDongleTable();
     std::string resolvePath(const std::string& given);
     void usatanApply();
+    // Coprocesseur (socket du Mega STE, coprocesseur facultatif du Falcon, modèle MC68881 ou
+    // MC68882 du TT et du Falcon) et moniteur du Falcon, d'après la config. Avant un reset.
+    void hardwareOptionsApply();
+    // Disques IDE du Falcon d'après ide= et ide2= : un chemin vide démonte ; un chemin
+    // refusé laisse le montage courant, que la config reprend.
+    void falconIdeApply();
 #ifdef NEOST_WITH_NET
     void modemApply(bool on);
 #endif

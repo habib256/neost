@@ -49,6 +49,7 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 std::string scsi;     // image SCSI cible 0 du TT
                 std::array<std::string, 7> scsiIds; // scsi1= … scsi6= : cibles 1 à 6 ([0] inutilisé)
                 std::string acsi;     // image disque dur ACSI cible 0 (vide = off)
+                std::string ide, ide2; // Falcon : images IDE maître et esclave (vide = absente)
                 bool modem = false;   // modem Hayes sur l'USART (pont AT → TCP)
                 bool midiLoopback = false; // fiche de bouclage MIDI OUT→IN (diagnostics ; OFF = vrai ST)
                 // Anneau MIDI sur UDP (MIDI Maze en ligne) : "hôte:port[:écoute]" du pair
@@ -119,7 +120,11 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 std::string cpu = "moira"; std::string machine = "st";
                 int ttRamMiB = 0;
                 bool ttFloppyDd = false; // tt_floppy=dd : lecteur 720 Ko des premiers TT (défaut hd, AJAX)
-                std::string mem = "512k"; bool fpu = false;   // MC68881 Mega STE (cf. Fpu.hpp)
+                std::string mem = "512k"; bool fpu = false;   // MC68881 Mega STE, coprocesseur du Falcon
+                // Modèle du coprocesseur du TT et du Falcon : "68882" (défaut) ou "68881".
+                std::string fpuModel = "68882";
+                // Moniteur du Falcon (straps M1:M0) quand mono=0 : vga (défaut), rgb ou tv.
+                std::string falconMonitor = "vga";
                 // Quartz maître (core/Pacing.hpp) : pal (défaut), 32042, 32216 ou auto.
                 std::string quartz = "pal";
                 int joyport = 1;

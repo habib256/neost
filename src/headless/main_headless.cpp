@@ -211,7 +211,8 @@ void usage() {
         "                    disk written by a Falcon is byte-swapped seen from a PC)\n"
         "  --ide2 IMG        Falcon IDE slave (same format)\n"
         "  --acsi IMG        ACSI hard disk image (target 0): TOS reads the partition\n"
-        "                    table and mounts C:/D:… (alias --hd; port of hdc.c)\n"
+        "                    table and mounts C:/D:… (alias --hd; port of hdc.c).\n"
+        "                    Not on the Falcon030, which has no ACSI port (--ide, --scsi)\n"
         "  --modem-port P    TT: port of the Hayes modem, st (MFP-ST USART, default)\n"
         "                    or serial1 (USART of the second MFP, three wires)\n"
         "  --modem           Hayes modem on the MFP USART: AT commands bridge the\n"
@@ -294,6 +295,7 @@ void usage() {
         "                    Serial 2 connector (the LAN connector stays out)\n"
         "  --serial1-dump F  TT: bytes sent by the USART of the second MFP (Serial 1)\n"
         "  --from-cfg F      replay the GUI config (neost.cfg); later options override it\n"
+        "                    (Falcon030: falcon_monitor=, fpu=/fpu_model=, ide=, ide2=, scsi=)\n"
         "  --dump-at N A L F raw dump of L bytes of RAM from $A (hex) after frame N → F\n"
         "  --probe NAME=A:L  sample L bytes (1/2/4) at hex address A, repeatable.\n"
         "                    Side-effect free (debugger read): I/O registers read $FF\n"
@@ -1640,7 +1642,7 @@ int main(int argc, char** argv) {
     std::string printerPath;                     // --printer FILE : capture Centronics (port parallèle)
     std::string gemdosDir;                       // --gemdos DIR : disque dur GEMDOS (dossier hôte)
     bool        gemdosRo = false;                // --gemdos-ro : lecteur GEMDOS protégé en écriture
-    std::string configuredScsi;                 // image mémorisée pour le profil TT
+    std::string configuredScsi;                 // image mémorisée pour le profil TT ou Falcon
     std::string scsiImg;                         // --scsi IMG : image SCSI TT
     std::array<std::string, 7> scsiMore;         // --scsi N:IMG, cibles 1 à 6 (scsiN= du cfg)
     std::array<std::string, 7> configuredScsiMore;
@@ -1702,6 +1704,7 @@ int main(int argc, char** argv) {
     bool        dmaFixture = false;   // boîtier de test DMA du kit Field Service (test D)
     bool        machineMono = false;
     int         falconMonitorArg = -1;  // --monitor (Falcon) : 0 mono, 1 RGB, 2 VGA, 3 TV
+    int         cfgFalconMonitor = -1;  // falcon_monitor= de --from-cfg (Falcon seulement, cède à --monitor)
     bool        glueSelfTest = false; // auto-test déterministe de la machine Glue (bordures)
     bool        spec512SelfTest = false; // auto-test déterministe du re-rendu Spectrum 512
     bool        busSelfTest  = false;  // auto-test déterministe du modèle de bus error
@@ -2303,6 +2306,12 @@ int main(int argc, char** argv) {
             fastFdc      = fc.fastfdc;
             stePads      = fc.stePads;
             fpuPresent   = fc.fpu;
+            // Coprocesseur du TT et du Falcon, moniteur et disques IDE du Falcon (lot L) :
+            // les mêmes clés que le GUI (App::hardwareOptionsApply, falconIdeApply).
+            if (fc.fpuModel == "68881") fpuModel = "68881";
+            cfgFalconMonitor = fc.falconMonitor == "rgb" ? 1 : fc.falconMonitor == "tv" ? 3 : 2;
+            if (!fc.ide.empty())  ideImg[0] = resolve(fc.ide);
+            if (!fc.ide2.empty()) ideImg[1] = resolve(fc.ide2);
             // Fiche MIDI OUT→IN du GUI (menu Machine) : branchée dès le boot, comme
             // App::applyConfig. Oubliée jusqu'au 2026-11-12 — un rejeu de séquenceur
             // configuré en boucle MIDI tournait câble débranché.
@@ -2636,20 +2645,23 @@ int main(int argc, char** argv) {
         else if (machType != MachineType::Tt)
             std::fprintf(stderr, "[headless] --fpu ignored: the FPU socket only exists "
                                  "on the Mega STE and the Falcon030\n");
-        if (!fpuModel.empty()) {
-            if (machType == MachineType::Tt || machType == MachineType::Falcon) {
-                machine.cpu.setFpu68881(fpuModel == "68881");
-                std::fprintf(stderr, "[headless] coprocessor: MC%s\n", fpuModel.c_str());
-            } else {
-                std::fprintf(stderr, "[headless] --fpu %s ignored: the model applies to the TT and "
-                                     "the Falcon030 coprocessor\n", fpuModel.c_str());
-            }
+    }
+    // Modèle du coprocesseur : celui du TT est toujours là ; celui du Falcon seulement
+    // avec --fpu (ou fpu=1 dans neost.cfg).
+    if (!fpuModel.empty()) {
+        if (machType == MachineType::Tt || (machType == MachineType::Falcon && fpuPresent)) {
+            machine.cpu.setFpu68881(fpuModel == "68881");
+            std::fprintf(stderr, "[headless] coprocessor: MC%s\n", fpuModel.c_str());
+        } else if (machType != MachineType::Falcon) {
+            std::fprintf(stderr, "[headless] --fpu %s ignored: the model applies to the TT and "
+                                 "the Falcon030 coprocessor\n", fpuModel.c_str());
         }
     }
     if (falconMonitorArg >= 0 && machType != MachineType::Falcon && falconMonitorArg != 0) {
         std::fprintf(stderr, "[headless] --monitor rgb|vga|tv needs --machine falcon (use --mono elsewhere)\n");
         return 2;
     }
+    if (falconMonitorArg < 0 && machType == MachineType::Falcon && !machineMono) falconMonitorArg = cfgFalconMonitor;
     if (falconMonitorArg > 0) machine.bus.falconMonitor = Bus::FalconMonitor(falconMonitorArg);
     // Auto-test de la machine Glue (bordures) : pas besoin de ROM/boot, on teste
     // directement la logique du Shifter contre les valeurs documentées d'Hatari.
@@ -2669,10 +2681,11 @@ int main(int argc, char** argv) {
     std::fprintf(stderr, "[headless] CPU core: %s | machine: %s | RAM: %s\n",
                  Cpu68k::coreName(machine.cpu.core()), machineName(machType), ramLabel(ramBytes));
     if (machType == MachineType::Tt)
-        std::fprintf(stderr, "[headless] TT030: MC68030 + MC68882, %zu MiB TT-RAM (experimental)\n", ttRamBytes >> 20);
+        std::fprintf(stderr, "[headless] TT030: MC68030 + %s, %zu MiB TT-RAM (experimental)\n",
+                     machine.cpu.fpu68881() ? "MC68881" : "MC68882", ttRamBytes >> 20);
     if (machType == MachineType::Falcon)
         std::fprintf(stderr, "[headless] Falcon030: MC68030, 16-bit data bus, %s (experimental)\n",
-                     fpuPresent ? "MC68882" : "no FPU");
+                     !fpuPresent ? "no FPU" : machine.cpu.fpu68881() ? "MC68881" : "MC68882");
     if (!machine.loadTos(romPath)) {
         std::fprintf(stderr, "[headless] cannot load %s\n", romPath.c_str());
         return 1;
@@ -2794,9 +2807,11 @@ int main(int argc, char** argv) {
         }
         return rc;
     };
-    if (machine.machineType() == MachineType::Tt && scsiImg.empty()) scsiImg = configuredScsi;
+    // Le 5380 du TT ou celui du Falcon : mêmes clés scsi= que le GUI (App::applyConfig).
+    const bool scsiPort = machine.machineType() == MachineType::Tt || machineHasDmaScsi(machine.machineType());
+    if (scsiPort && scsiImg.empty()) scsiImg = configuredScsi;
     for (int id = 1; id < TtScsi::kInitiatorId; ++id)
-        if (machine.machineType() == MachineType::Tt && scsiMore[id].empty()) scsiMore[id] = configuredScsiMore[id];
+        if (scsiPort && scsiMore[id].empty()) scsiMore[id] = configuredScsiMore[id];
     scsiMore[0] = scsiImg;
     bool scsiMounted = false;
     for (int id = 0; id < TtScsi::kInitiatorId; ++id) {

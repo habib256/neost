@@ -218,7 +218,7 @@ void buildOptions(int lang) {
           "Un programme qui a besoin du matériel du STE ou du Mega STE redémarre dessus."),
         "system",
         {{"auto", T("Automatic", "Automatique")}, {"st", "520/1040 ST"}, {"megast", "Mega ST"},
-         {"ste", "STE"}, {"megaste", "Mega STE"}, {"tt", "TT030"}}, "auto"));
+         {"ste", "STE"}, {"megaste", "Mega STE"}, {"tt", "TT030"}, {"falcon", "Falcon030"}}, "auto"));
     {
         retro_core_option_v2_definition d = def("neost_tos", T("TOS (restart)", "TOS (redémarrage)"),
             T("Images found in the system folder, subfolder neost. Automatic: the TOS the machine shipped with when "
@@ -246,6 +246,13 @@ void buildOptions(int lang) {
         T("1.44 MB HD drive with the AJAX controller, or the 720 KB DD drive of the first TT030.",
           "Lecteur HD 1,44 Mo avec le contrôleur AJAX, ou le lecteur DD 720 Ko des premiers TT030."),
         "system", {{"hd", T("1.44 MB HD", "1,44 Mo HD")}, {"dd", T("720 KB DD", "720 Ko DD")}}, "hd"));
+    defs.push_back(def("neost_falcon_monitor", T("Falcon030 colour monitor (restart)", "Moniteur couleur du Falcon030 (redémarrage)"),
+        T("The colour monitor TOS reads on the Falcon030 video connector. Monochrome is the Monitor option.",
+          "Le moniteur couleur que TOS lit sur la prise vidéo du Falcon030. Le monochrome est l'option Moniteur."),
+        "system", {{"vga", "VGA"}, {"rgb", T("RGB (SC1224 type)", "RVB (type SC1224)")}, {"tv", T("TV", "Téléviseur")}}, "vga"));
+    defs.push_back(def("neost_falcon_fpu", T("Falcon030 FPU (restart)", "FPU du Falcon030 (redémarrage)"),
+        T("The optional coprocessor socket of the Falcon030.", "Le support de coprocesseur facultatif du Falcon030."),
+        "system", {{"off", off}, {"68882", "MC68882"}, {"68881", "MC68881"}}, "off"));
     defs.push_back(def("neost_monitor", T("Monitor (restart)", "Moniteur (redémarrage)"),
         T("Colour or monochrome. On the TT030, choose between VGA and 1280×960 ECL.",
           "Couleur ou monochrome. Sur TT030, choix entre VGA et ECL 1280×960."),
@@ -683,14 +690,21 @@ std::string diskLabel(unsigned i) {
 bool isFloppyExt(const std::string& e) {
     return e == ".st" || e == ".msa" || e == ".dim" || e == ".stx" || e == ".ipf";
 }
-// NVRAM du TT (50 octets sur pile du MC146818A) exposée comme RETRO_MEMORY_SAVE_RAM : le
-// frontend la lit et l'écrit dans son fichier de sauvegarde. Le tampon suit la RTC à la fin
-// de chaque trame ; ce que le frontend y dépose après le chargement entre dans la RTC à la
-// première trame, avant que le TOS ne la lise. Un redémarrage dans la session garde le contenu.
+// NVRAM sur pile exposée comme RETRO_MEMORY_SAVE_RAM : les 50 octets du MC146818A du TT, ou
+// ceux du DS1287 du Falcon (octets 14 à 63 de l'une comme de l'autre). Le frontend la lit et
+// l'écrit dans son fichier de sauvegarde. Le tampon suit la puce à la fin de chaque trame ; ce
+// que le frontend y dépose après le chargement entre dans la puce à la première trame, avant
+// que le TOS ne la lise. Un redémarrage dans la session garde le contenu, sauf sur un autre
+// modèle : l'image d'un TT ne se charge pas dans un Falcon.
 std::array<uint8_t, 50> g_ttNvram{};
 bool g_ttNvramValid = false, g_ttNvramPending = false;
+MachineType g_nvramMachine = MachineType::St;
+bool hasBatteryNvram(const Machine& m) {
+    return m.bus.machine == MachineType::Tt || m.bus.machine == MachineType::Falcon;
+}
 void ttNvramFromMachine(Machine& m) {
-    const std::string hex = m.bus.ttRtc().batteryImage();
+    const std::string hex = m.bus.machine == MachineType::Falcon ? m.bus.falconNvram().batteryImage()
+                                                                 : m.bus.ttRtc().batteryImage();
     for (std::size_t i = 0; i < g_ttNvram.size() && 2 * i + 1 < hex.size(); ++i)
         g_ttNvram[i] = uint8_t(std::stoi(hex.substr(2 * i, 2), nullptr, 16));
 }
@@ -698,10 +712,12 @@ void ttNvramToMachine(Machine& m) {
     static const char digits[] = "0123456789abcdef";
     std::string hex;
     for (uint8_t v : g_ttNvram) { hex.push_back(digits[v >> 4]); hex.push_back(digits[v & 15]); }
-    m.bus.ttRtc().loadBatteryImage(hex);
+    if (m.bus.machine == MachineType::Falcon) m.bus.falconNvram().loadBatteryImage(hex);
+    else m.bus.ttRtc().loadBatteryImage(hex);
 }
 void ttNvramAttach(Machine& m) {
-    if (!g_ttNvramValid) { ttNvramFromMachine(m); g_ttNvramValid = true; }
+    if (!g_ttNvramValid || g_nvramMachine != m.bus.machine) { ttNvramFromMachine(m); g_ttNvramValid = true; }
+    g_nvramMachine = m.bus.machine;
     g_ttNvramPending = true;
 }
 
@@ -832,6 +848,7 @@ bool parseMachine(const std::string& v, MachineType& out) {
     if (v == "ste") { out = MachineType::Ste; return true; }
     if (v == "tt") { out = MachineType::Tt; return true; }
     if (v == "megaste") { out = MachineType::MegaSte; return true; }
+    if (v == "falcon") { out = MachineType::Falcon; return true; }
     return false;
 }
 
@@ -1957,6 +1974,17 @@ bool loadContent(const char* path) {
         // passe dans la nouvelle machine à la première trame (cf. retro_run).
         ttNvramAttach(m);
     }
+    if (machine == MachineType::Falcon) {
+        // Moniteur (straps M1:M0 de $FF8006, relus par TOS) et coprocesseur facultatif :
+        // les --monitor et --fpu du headless. Le monochrome reste l'option neost_monitor.
+        const std::string mon = optionValue("neost_falcon_monitor", "vga");
+        m.bus.falconMonitor = mon == "rgb" ? Bus::FalconMonitor::Rgb
+                            : mon == "tv" ? Bus::FalconMonitor::Tv : Bus::FalconMonitor::Vga;
+        const std::string fpu = optionValue("neost_falcon_fpu", "off");
+        m.bus.setFpuPresent(fpu != "off");
+        m.cpu.setFpu68881(fpu == "68881");
+        ttNvramAttach(m);   // DS1287 sur pile, comme la NVRAM du TT
+    }
     // Un état d'un autre joueur (jeu en réseau) nomme SES copies privées : chercher ici
     // la copie de même nom, sinon la disquette de même nom de la liste (copiée alors).
     m.fdc.setMediaPathResolver([](const std::string& foreign) { return resolveForeignDisk(foreign); });
@@ -2007,16 +2035,23 @@ bool loadContent(const char* path) {
         }
         what = p.filename().string() + " on C:";
     } else if (isHardDiskExt(ext)) {
-        // Disque dur SCSI sur TT, ACSI sur ST, cible 0 : EmuTOS le monte seul ; un TOS Atari exige un pilote
-        // sur le disque (secteur racine amorçable). Copie privée, comme une disquette :
-        // l'image d'origine n'est jamais écrite.
-        if (ext == ".scsi" && machine != MachineType::Tt) {
-            notify("SCSI disks require an Atari TT030", 4000, RETRO_LOG_ERROR);
+        // Disque dur SCSI sur TT et Falcon, ACSI sur ST, cible 0 : EmuTOS le monte seul ; un TOS
+        // Atari exige un pilote sur le disque (secteur racine amorçable). Copie privée, comme une
+        // disquette : l'image d'origine n'est jamais écrite. Le Falcon n'a pas de port ACSI : ses
+        // images vont à son 5380, dans l'ordre du 68030 comme sur le TT. Son port IDE (octets dans
+        // l'ordre du disque, cf. io/FalconIde.hpp) n'a pas encore d'extension de contenu.
+        const bool falcon = machine == MachineType::Falcon;
+        if (ext == ".scsi" && machine != MachineType::Tt && !falcon) {
+            notify("SCSI disks require an Atari TT030 or Falcon030", 4000, RETRO_LOG_ERROR);
+            return false;
+        }
+        if (ext == ".acsi" && falcon) {
+            notify("The Falcon030 has no ACSI port", 4000, RETRO_LOG_ERROR);
             return false;
         }
         const std::string copy = privateCopy(content, true);
         const auto& path = copy.empty() ? content : copy;
-        const bool scsi = machine == MachineType::Tt && ext != ".acsi";
+        const bool scsi = (machine == MachineType::Tt || falcon) && ext != ".acsi";
         // Écritures jetées (option « Disk writes ») : le calque reste en mémoire, la copie
         // privée ne le reçoit pas à la fin.
         const bool keep = !copy.empty() && !neost::lr::g_player.discardWrites;
@@ -2491,7 +2526,7 @@ RETRO_API void retro_run(void) {
     bool updated = false;
     if (g_env(RETRO_ENVIRONMENT_GET_VARIABLE_UPDATE, &updated) && updated) readRuntimeOptions();
     Machine& m = *g_s.machine;
-    if (g_ttNvramPending && m.bus.machine == MachineType::Tt) { ttNvramToMachine(m); g_ttNvramPending = false; }
+    if (g_ttNvramPending && hasBatteryNvram(m)) { ttNvramToMachine(m); g_ttNvramPending = false; }
     applyInput();
     // Aide ouverte avec l'option de pause : rien d'émulé, l'image précédente sous l'aide.
     // L'état du clavier virtuel est dans l'état sérialisé : la pause se rejoue aussi.
@@ -2551,7 +2586,7 @@ RETRO_API void retro_run(void) {
     presentVideo(shown);
     presentAudio(heard);
     updateDriveLeds(*g_s.machine);
-    if (g_s.machine->bus.machine == MachineType::Tt && !g_ttNvramPending) ttNvramFromMachine(*g_s.machine);
+    if (hasBatteryNvram(*g_s.machine) && !g_ttNvramPending) ttNvramFromMachine(*g_s.machine);
 }
 
 // --- États (règle 3) -----------------------------------------------------------------
@@ -2738,8 +2773,17 @@ RETRO_API size_t retro_serialize_size(void) {
         // Avec un disque dur, la place du calque d'écriture : 4 Mo de secteurs écrits,
         // large pour des sauvegardes de jeu ; au-delà, l'état ne tient plus (dit une fois).
         const bool hardDisk = g_s.machine->fdc.acsiAnyImage() || !g_s.machine->bus.ttScsi.mountedPath().empty();
-        const std::size_t need = g_s.state.size() + g_s.machine->stateBasesBytes() + kTrayBytes + kPacerBytes + kOskBytes
-                                 + kInputBytes + kHostBytes;
+        std::size_t need = g_s.state.size() + g_s.machine->stateBasesBytes() + kTrayBytes + kPacerBytes + kOskBytes
+                           + kInputBytes + kHostBytes;
+        // Falcon : l'image du VIDEL est dans l'état (Videl::serialize) et sa taille suit le
+        // mode vidéo ; un programme qui passe de 640×480 à un mode RGB avec bordures la fait
+        // grandir. La borne réserve donc l'image la plus grande que le VIDEL présente.
+        if (g_s.machine->machineType() == MachineType::Falcon) {
+            Videl& v = g_s.machine->bus.videl();
+            const std::size_t now = std::size_t(v.pictureWidth()) * std::size_t(v.pictureHeight()) * 4;
+            const std::size_t most = std::size_t(Videl::kMaxWidth) * Videl::kMaxHeight * 4;
+            if (most > now) need += most - now;
+        }
         if (need > g_s.stateBound) g_s.stateBound = need + 1024u * 1024u + (hardDisk ? kAcsiOverlayReserve : 0);
     }
     return g_s.stateBound;
@@ -2840,7 +2884,7 @@ RETRO_API void retro_cheat_set(unsigned index, bool enabled, const char* code) {
 RETRO_API void* retro_get_memory_data(unsigned id) {
     if (!g_s.machine) return nullptr;
     if (id == RETRO_MEMORY_SAVE_RAM)
-        return g_s.machine->bus.machine == MachineType::Tt ? g_ttNvram.data() : nullptr;
+        return hasBatteryNvram(*g_s.machine) ? g_ttNvram.data() : nullptr;
     if (id != RETRO_MEMORY_SYSTEM_RAM) return nullptr;
     return g_s.machine->bus.ram.data();
 }
@@ -2848,7 +2892,7 @@ RETRO_API void* retro_get_memory_data(unsigned id) {
 RETRO_API size_t retro_get_memory_size(unsigned id) {
     if (!g_s.machine) return 0;
     if (id == RETRO_MEMORY_SAVE_RAM)
-        return g_s.machine->bus.machine == MachineType::Tt ? g_ttNvram.size() : 0;
+        return hasBatteryNvram(*g_s.machine) ? g_ttNvram.size() : 0;
     if (id != RETRO_MEMORY_SYSTEM_RAM) return 0;
     return g_s.machine->bus.ram.size();
 }

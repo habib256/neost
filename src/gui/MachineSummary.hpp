@@ -49,7 +49,16 @@ inline std::string machineSummary(const Machine& m, const std::string& romPath) 
                                ver >> 8, ver & 0xFF, standard);
         tos = t;
     }
-    return std::string("[NeoST] ") + model + " | " + ram + " | " + tos;
+    std::string extra;
+    // Falcon : moniteur (straps M1:M0) et coprocesseur ; TT : modèle du coprocesseur.
+    if (m.machineType() == MachineType::Falcon) {
+        static const char* const monitors[] = {"mono", "RGB", "VGA", "TV"};
+        extra = std::string(" | ") + monitors[unsigned(m.bus.falconMonitorType()) & 3] + " monitor | "
+              + (!m.bus.fpu.present ? "no FPU" : m.cpu.fpu68881() ? "MC68881" : "MC68882");
+    } else if (m.machineType() == MachineType::Tt) {
+        extra = m.cpu.fpu68881() ? " | MC68881" : " | MC68882";
+    }
+    return std::string("[NeoST] ") + model + " | " + ram + " | " + tos + extra;
 }
 
 }  // namespace neost

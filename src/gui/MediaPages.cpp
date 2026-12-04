@@ -406,16 +406,28 @@ void drawHardDiskPage(ConfigUi& ui) {
             mount = path;
         ImGui::PopID();
     };
-    int diskParts = machine.fdc.acsiPartitionCount();
-    diskRow("ACSI", machine.fdc.acsiMountedPath(), diskParts, ui.reqMountAcsi, ui.reqEjectAcsi, g_hdBuf);
-    if (machine.machineType() == MachineType::Tt) {
+    // Le Falcon n'a pas de port ACSI (--acsi refusé par le headless) : IDE et SCSI.
+    const bool falcon = machine.machineType() == MachineType::Falcon;
+    int diskParts = falcon ? 0 : machine.fdc.acsiPartitionCount();
+    if (!falcon)
+        diskRow("ACSI", machine.fdc.acsiMountedPath(), diskParts, ui.reqMountAcsi, ui.reqEjectAcsi, g_hdBuf);
+    if (falcon) {
+        // Port IDE du Falcon : image brute, octets dans l'ordre du disque (io/FalconIde.hpp).
+        static char idePaths[2][512]{};
+        const int parts = machine.ide.partitionCount();
+        diskParts += parts;
+        diskRow("IDE master", machine.ide.mountedPath(0), parts, ui.reqMountIde[0], ui.reqEjectIde[0], idePaths[0], 0);
+        diskRow("IDE slave", machine.ide.mountedPath(1), parts, ui.reqMountIde[1], ui.reqEjectIde[1], idePaths[1], 1);
+    }
+    if (machine.machineType() == MachineType::Tt || falcon) {
         static char scsiPath[512]{};
         const auto& scsi = machine.bus.ttScsi;
         const int parts = scsi.partitionCount();
         diskParts += parts;
         diskRow("SCSI", scsi.mountedPath(), parts, ui.reqMountScsi, ui.reqEjectScsi, scsiPath);
-        // Cibles 1 à 6 : l'ID 7 est celui du TT (TtScsi::kInitiatorId).
-        if (ImGui::TreeNode("More SCSI targets (IDs 1-6; ID 7 is the TT)")) {
+        // Cibles 1 à 6 : l'ID 7 est celui de l'hôte (TtScsi::kInitiatorId), TT comme Falcon.
+        if (ImGui::TreeNode(falcon ? "More SCSI targets (IDs 1-6; ID 7 is the Falcon)"
+                                   : "More SCSI targets (IDs 1-6; ID 7 is the TT)")) {
             static char morePaths[TtScsi::kInitiatorId][512]{};
             for (int id = 1; id < TtScsi::kInitiatorId; ++id) {
                 char label[16];

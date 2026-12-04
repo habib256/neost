@@ -549,6 +549,42 @@ def case_state_size_fixed(module, work):
     return f"state size fixed at {first} bytes through boot, program, disk change and reset"
 
 
+def case_falcon_state(module, work):
+    """Falcon030 sous EmuTOS 512 Kio (libre) : option de machine, NVRAM du DS1287 en SAVE_RAM,
+    taille d'état fixe du démarrage au bureau (l'image du VIDEL est dans l'état et change de
+    taille avec le mode), état repris rejoué à l'identique."""
+    from libretro_frontend import Core
+    system, saves, _ = sandbox(work)
+    shutil.copy(ROOT / "roms" / "etos512us.img", system / "neost" / "etos512us.img")   # avant l'inventaire du cœur
+    c = Core(module, system, str(saves), {"neost_machine": "falcon", "neost_ram": "4m",
+                                          "neost_tos": "etos512us.img"}, 3, 0)
+    assert c.load(None), "load failed"
+    assert "Falcon030" in c.messages[0], c.messages
+    assert c.lib.retro_get_memory_size(0) == 50, c.lib.retro_get_memory_size(0)
+    first = c.lib.retro_serialize_size()
+    for f in range(40):
+        c.run(30)
+        assert c.lib.retro_serialize_size() == first, f"frame {f * 30}: {first} -> {c.lib.retro_serialize_size()}"
+    assert c.lit_fraction() > 0.05, "desktop not drawn"
+    blob = c.save_state()
+    assert blob, "serialize refused"
+
+    def frames():
+        out = []
+        for i in range(90):
+            c.mouse[0] = 3 if i % 11 == 0 else 0
+            c.run(1)
+            out.append((c.frame_hash(), hashlib.sha1(c.ram()).hexdigest()[:12]))
+        c.mouse[0] = 0
+        return out
+
+    a = frames()
+    assert c.load_state(blob), "unserialize refused"
+    b = frames()
+    assert a == b, f"diverged at frame {next(i for i in range(len(a)) if a[i] != b[i])}"
+    return f"{c.messages[0]} | state {len(blob)} bytes, fixed through boot; 90 frames replayed identically"
+
+
 def case_disk_control_initial(module, work):
     """set_initial_image n'est pas offert : un ST démarre sur sa première disquette. Offert et
     refusant, il faisait afficher une erreur à RetroArch (« Failed to set initial disc index »)

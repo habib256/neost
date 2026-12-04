@@ -565,7 +565,18 @@ void drawBitmapExplorer(App& A, Machine& machine) {
     if (!ImGui::Begin(ICON_FA_PALETTE " Bitmap explorer", &A.showBitmap)) { ImGui::End(); return; }
 
     // --- Suivi de l'écran : base vidéo, plans selon la résolution, ligne STE ------
+    // Falcon : la base, la profondeur et la palette sont dans le VIDEL, que ce suivi ne
+    // lit pas (TODO « Interface vidéo commune ») ; lecture manuelle, palette en gris, plutôt
+    // qu'une image fausse tirée des registres du Shifter ST.
+    const bool falcon = machine.machineType() == MachineType::Falcon;
+    if (falcon) { S.follow = false; if (S.palette == 0) S.palette = 1; }
+    ImGui::BeginDisabled(falcon);
     ImGui::Checkbox("Follow screen", &S.follow);
+    ImGui::EndDisabled();
+    if (falcon) {
+        ImGui::SameLine();
+        ImGui::TextDisabled("(not on the Falcon030: VIDEL)");
+    }
     if (ImGui::IsItemHovered())
         ImGui::SetTooltip("Track the video base address, resolution and STE line width.\n"
                           "Shows the screen RAM - no border, fine scroll or raster.");
@@ -615,7 +626,9 @@ void drawBitmapExplorer(App& A, Machine& machine) {
     S.height = std::clamp(S.height, 1, kMaxHeight);
 
     ImGui::SetNextItemWidth(140.0f);
+    ImGui::BeginDisabled(falcon);
     ImGui::Combo("Palette", &S.palette, "Current (shifter)\0Grayscale\0");
+    ImGui::EndDisabled();
     ImGui::SameLine();
     ImGui::SetNextItemWidth(120.0f);
     ImGui::SliderInt("Zoom", &S.zoom, 1, 8, "x%d");
