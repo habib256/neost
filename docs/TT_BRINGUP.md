@@ -281,6 +281,26 @@ la capacité configurée pour le CPU, le DMA et la vidéo. Il faut mesurer
 `$800000` et son éventuel alias bas avec une carte de 2 Mio, avant et
 après les écritures à `$FF8001`, pour déterminer le décodage dynamique.
 
+### Cycles de bus du 68030
+
+Le modèle est celui du Falcon ([guide Falcon](FALCON_BRINGUP.md#cycles-de-bus-du-68030)) :
+chaque cycle physique paie sa durée moins ce que la table de Moira en compte. Horloges à
+32 MHz :
+
+| Zone | Durée | Grade |
+| --- | ---: | --- |
+| ST-RAM | attente du créneau du processeur, puis 8 horloges (250 ns) | [B] Field Service Manual § 2.2.4, manuel matériel § II.4 : tranches de 250 ns partagées avec la vidéo ; [F] alternance permanente, créneau sur la première moitié de chaque période de 500 ns |
+| TT-RAM | 4 horloges, 2 par battement de rafale | [F] DRAM de 100 ns en mode quartet ([B] § II.4) ; équations de U111/U112 (XSTERM, feuille 1) absentes |
+| ROM | 4 horloges | [B] Field Service Manual, test des ROM : une attente qu'un bit du MCU peut ôter ; [F] base de 3 |
+| E/S | 4 horloges, plus les attentes du MFP, du PSG et de l'ACIA | [F] |
+
+Hors affichage, le texte laisse le processeur prendre deux tranches de suite : non
+modélisé. Le mot long mal aligné `$466` coûte deux créneaux. Banc `BUS030.PRG` sous TOS
+3.06 (programme en TT-RAM par les drapeaux de l'en-tête) : 4 lectures de ST-RAM, cache de
+données coupé, 37,8 → 111,8 horloges par tour ; `move.l (a3),(a4)` en TT-RAM 21,9 → 22,9 ;
+Hatari a03cd7c3 met la ST-RAM du TT sur 16 bits (`CE_MEMBANK_CHIP16`, `cpu/memory.c:1640`),
+contre le bus de 32 bits du manuel.
+
 ### Relever les alias sur une carte 2 + 2 Mio
 
 La cartouche de diagnostic écrit en ST-RAM avant le bureau et garde la main

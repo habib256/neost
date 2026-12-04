@@ -257,8 +257,10 @@ Le port est de 8 bits et chaque octet est un cycle de bus du 68030 (`Cpu68k.cpp`
   vont à une boucle DSP de 26 Tc par mot. Le UM donne 11 horloges (22 Tc) pour cette
   instruction sans attente, lecture asynchrone de la ST-RAM comprise : il manque au moins
   deux attentes par mot, en DRAM ou au port. NeoST les met au port, où elles ne touchent
-  rien d'autre. Tranché par les équations de U44/U67/U68 ou par une boucle chronométrée
-  sur un Falcon.
+  rien d'autre. Depuis que la ST-RAM paie ses quatre horloges
+  ([Cycles de bus du 68030](#cycles-de-bus-du-68030)), trois horloges par octet perdent
+  encore des mots au cas 5 : l'attente reste au port. Tranché par les équations de
+  U44/U67/U68 ou par une boucle chronométrée sur un Falcon.
 - Le DSP est rattrapé à la fin du cycle de chaque octet. TXL d'un `move.l` arrive 14
   horloges après le début de l'instruction, et non plus à son début. Le reste de
   l'instruction (adresse, lecture de la source) est compté par Moira à la fin ; la date
@@ -286,6 +288,60 @@ Le port est de 8 bits et chaque octet est un cycle de bus du 68030 (`Cpu68k.cpp`
   | DSP avec saut des attentes | 9,7 à 9,9 s |
   | DSP pas à pas | 14,6 à 16,4 s |
   | Programme DSP occupé en continu | 13,3 s (au lieu de 10,4 s) |
+
+## Cycles de bus du 68030
+
+Moira date une instruction du 68030 par sa table (MC68030 UM § 11.6), qui suppose des
+cycles de bus de deux horloges sur un port de 32 bits. Le Falcon n'a ni l'un ni l'autre :
+STERM est tirée au +5 V (schéma rév. A, feuille 11) et le bus de données fait 16 bits.
+`NeostMoira::bus030Cycle` (`Cpu68k.cpp`) ajoute à chaque cycle physique sa durée réelle,
+moins ce que la table en compte déjà (2 horloges pour le premier cycle d'un opérande,
+0 pour le second mot d'un mot long, 3 par mot d'instructions, que Moira compte déjà
+pour un port étroit). Le paiement a lieu avant l'accès.
+
+| Zone | Durée d'un cycle à 16 MHz | Grade |
+| --- | ---: | --- |
+| ST-RAM | 4 horloges | [B] Service Guide § 2.1.4 « usually four clock cycles », § 2.1.9 (U56-1 : 0 ou 1 attente) |
+| ROM | 4 horloges | [F] ROM de 125 ns ([B] § 2.1.3) : sans attente, 156 − 25 − 4 = 127 ns ne suffisent pas ([B] Data Sheet spécs 6 et 27, UM § 7.3.1) ; U56-3/4 non relevés |
+| E/S (COMBEL, VIDEL, MFP, PSG, IDE, cartouche) | 4 horloges, plus les attentes propres au MFP, au PSG et à l'ACIA | [F] délai de DSACK de U44/U63 inconnu |
+| Port hôte du DSP | 4 horloges par octet | [B] minimum 3 + [F] une attente ([Port hôte vu du 68030](#port-hôte-vu-du-68030)) |
+| Toute zone, processeur à 8 MHz | 3 horloges | [F] minimum du cycle asynchrone |
+
+Restent [F] : la contention vidéo de la ST-RAM ([B] § 2.1.8 : le VIDEL insère des attentes
+en retenant DTACK, sans chiffre), le recouvrement d'une écriture par l'instruction suivante
+([B] UM § 11.5 règle 3a, compté en entier) et un `MOVEM.W` de mots consécutifs, lu comme
+des mots longs (2 horloges de trop par mot après le premier).
+
+Deux écarts de la table de Moira au UM du 68030 sont corrigés dans le cœur vendorisé
+(`extern/moira/NEOST_VENDOR.md`) : BRA en 6 horloges au lieu de 10 ([B] § 11.6.15), et une
+horloge de moins au calcul d'adresse quand l'opérande vient du cache de données ([B] § 11.4,
+règles 1b et 1c).
+
+Juge du fer : la démo Entracte (EXA, 1996) compte une boucle `tst.w $468.w / bne.w /
+addq.w / bra.b` sur une trame RGB, caches actifs, et repart au bureau hors de 16 641 à
+16 896 tours (19,0 à 19,3 horloges). Le calcul du § 11.3 donne 19 horloges. NeoST en
+faisait 13 314 (24,1 horloges), Hatari a03cd7c3 26 637 (12,0). NeoST en fait 16 792
+(19,09 horloges) et la démo continue.
+
+Banc de boucles forgées (`BUS030.PRG`, 8 VBL par cas, TOS 4.04 RGB 50 Hz, horloges par tour ;
+Hatari a03cd7c3 en `--cpu-exact` sous l'EmuTOS 512 Kio, son TOS 4.04 ne repartant pas de sa
+NVRAM partagée) :
+
+| Boucle (+ `addq.l`/`cmp.l $466.w`/`bne`) | NeoST avant | NeoST après | Écart attendu | Hatari |
+| --- | ---: | ---: | ---: | ---: |
+| vide (tout en cache) | 14,07 | 14,09 | 0 | 8,03 |
+| `move.l (a0),(a1)` en ST-RAM | 22,12 | 27,18 | +6 écriture, −1 remise | 10,04 |
+| 4 × `move.w (a0),d2`, cache de données coupé | 38,20 | 52,37 | 4 × 2 + 6 (`cmp.l`) | 26,47 |
+| 4 × `move.l (a0),d2`, cache de données coupé | 38,20 | 68,48 | 4 × 6 + 6 | 40,18 |
+| 4 × `move.l d2,(a1)` | 30,16 | 54,37 | 4 × 6 | 32,59 |
+| 4 × `move.w (a2),d2` en ROM | 38,20 | 52,37 | comme la ST-RAM | 24,11 |
+| `move.w d2,$ffff8240.w` | 18,10 | 20,14 | +2 | 12,66 |
+| `move.b $fffffa01.w,d2` | 28,15 | 30,21 | +2 | 12,05 |
+| vide, sans aucun cache | 32,20 | 44,38 | 4 mots × 1 + 6 + prélecture | 40,23 |
+
+Gardes : `testBus030Cycles` (`tests/bus030_logic.cpp`, différences mot/mot long à 8 et
+16 MHz, ST-RAM contre TT-RAM du TT) et `testFalconHostBusCycles` (le port hôte comparé à la
+ST-RAM).
 
 ## VIDEL
 

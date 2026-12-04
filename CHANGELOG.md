@@ -1,5 +1,26 @@
 # Changelog — NeoST
 
+## 2026-12-04 — Cycles de bus du 68030 sur le Falcon et le TT
+
+- **Chaque cycle physique du 68030 paie sa durée.** Moira comptait un cycle de deux
+  horloges par opérande, la table du MC68030 UM § 11.6 pour un port de 32 bits. Sur le
+  Falcon (bus de 16 bits, sans STERM), la ST-RAM fait quatre horloges par cycle ([B] Service
+  Guide § 2.1.4) : un mot long écrit coûte huit horloges au lieu de deux. ROM et E/S à quatre
+  ([F]). Sur le TT, la ST-RAM attend son créneau de 250 ns ([B] manuels TT) ; TT-RAM, ROM et
+  E/S à quatre horloges ([F]). Les machines 68000 ne sont pas touchées.
+- **Deux écarts de la table de Moira au 68030 corrigés** dans le cœur vendorisé : BRA en
+  6 horloges au lieu de 10, et une horloge de moins au calcul d'adresse d'un opérande servi
+  par le cache de données ([B] UM § 11.6.15 et § 11.4). La boucle de calibrage d'Entracte
+  (EXA) passe de 13 314 à 16 792 tours par trame, dans la fenêtre de 16 641 à 16 896 qu'exige
+  la démo ; elle continue au lieu de rendre la main.
+- **Port hôte du DSP.** Trois horloges par octet perdent encore des mots au cas 5 de
+  `run_falcon_dsp.py` malgré la ST-RAM à quatre : l'attente [F] reste au port.
+- Banc de boucles forgées, avant et après, contre Hatari a03cd7c3 en `--cpu-exact` :
+  `docs/FALCON_BRINGUP.md` § Cycles de bus du 68030, `docs/TT_BRINGUP.md` § idem. Selftest
+  `testBus030Cycles`. TOS 4.04 démarre plus lentement (Entracte arrêtée à la trame 1 554 au
+  lieu de 1 511) ; le cas 1 de `run_falcon_dsp.py` tourne 2 000 trames. Empreintes du corpus
+  de démos relevées à nouveau : les scènes sont les mêmes, à d'autres instants.
+
 ## 2026-12-04 — Démos de la scène sur le Falcon et le TT
 
 - **Corpus de démos et banc `tools/run_falcon_demos.py`.** Trente et une productions
