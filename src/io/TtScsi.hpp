@@ -23,6 +23,7 @@ public:
     uint8_t read(Bus& bus, uint32_t addr);
     void write(Bus& bus, uint32_t addr, uint8_t value);
     void syncIrq(Bus& bus) const;
+    using Ncr5380::serializeIdentity;   // variante à libellés, pour le Falcon
     void serializeIdentity(StateArchive& ar) const { Ncr5380::serializeIdentity(ar, kTtLabels); }
     // Format d'état historique du TT, inchangé par la séparation du cœur.
     void serialize(StateArchive& ar);

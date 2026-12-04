@@ -8,6 +8,7 @@
 //   [C] EmuTOS bios/scsi.c : séquence de sélection, de commande et de DMA du pilote Falcon.
 //   [D] Hatari ncr5380.c:736-745 @ a03cd7c3 : adresse de fin +16 quand DATA IN est coupée.
 #include "core/Machine.hpp"
+#include "core/StateArchive.hpp"
 #include "io/Mfp.hpp"
 
 #include <cstdio>
@@ -171,6 +172,20 @@ int testFalconScsi() {
     check("coupure : adresse de fin +16", dmaAddr(), 0x50210);
     check("coupure : pas d'IRQ de fin de compte", gpip5(), 1);
     check("coupure : la cible reste en DATA IN", (get(4) >> 2) & 7, 1);
+    // Section « falcon-scsi » : aller-retour en pleine phase DATA IN, puis reset et rechargement.
+    {
+        std::vector<uint8_t> blob;
+        { StateArchive ar = StateArchive::saver(blob); bus.ttScsi.serializeFalcon(ar); check("état : sauvegarde", ar.ok(), 1); }
+        bus.ttScsi.resetChip();
+        check("état : puce remise à zéro", (get(4) >> 2) & 7, 0);
+        { StateArchive ar = StateArchive::loader(blob.data(), blob.size()); bus.ttScsi.serializeFalcon(ar);
+          check("état : rechargement", ar.ok() && ar.consumed(), 1); }
+        check("état : la cible est de nouveau en DATA IN", (get(4) >> 2) & 7, 1);
+        std::vector<uint8_t> id;
+        { StateArchive ar = StateArchive::saver(id); bus.ttScsi.serializeIdentity(ar, Ncr5380::kFalconLabels); }
+        { StateArchive ar = StateArchive::loader(id.data(), id.size());
+          bus.ttScsi.serializeIdentity(ar, Ncr5380::kFalconLabels); check("état : identité du média", ar.ok(), 1); }
+    }
     // Reprise par le pilote : nouveau compte, nouvelle adresse.
     dma(false, 0x50200, 1);
     m->runFrame();

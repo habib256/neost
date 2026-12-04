@@ -1510,6 +1510,14 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
         mapAt("falcon-dsp", ar.saveSize());
         ar(dspEpoch_);
         dsp.serialize(ar);
+        // « falcon-scsi » (posée avant les sections encore à écrire ; l'ordre se fixera au lot
+        // K) : identité des médias, puis le 5380 et le protocole. Adresse et compteur du DMA
+        // sont dans « fdc ». ⚠ Une échéance Scheduler::SCSI_F en vol n'est pas portée tant
+        // que l'état ne garde que les sources jusqu'à TT_SOURCE_END (lot K).
+        mapAt("falcon-scsi", ar.saveSize());
+        if (!ar.blank()) bus.ttScsi.serializeIdentity(ar, Ncr5380::kFalconLabels);
+        bus.ttScsi.serializeFalcon(ar);
+        if (ar.loading()) fdc.syncFalconScsiIrq();
     }
     mapAt("ne2000", ar.saveSize());
     ne2000.serialize(ar);   mapAt("usatan",  ar.saveSize());   // NE2000/EtherNEC (v10)

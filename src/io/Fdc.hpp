@@ -190,6 +190,8 @@ public:
     void attachFalconScsi(Ncr5380* scsi) { scsi_ = scsi; }
     // Échéance Scheduler::SCSI_F : le SDMA a servi le DRQ du 5380 (cf. falconScsiDma).
     void onFalconScsiEvent();
+    // IRQ du 5380 → HDINT → GPIP5 (Mfp::setScsiLine) : re-dérivée après un chargement d'état.
+    void syncFalconScsiIrq();
     bool inserted(int drive = 0) const { return drive_[drive & 1].present(); }
     // Moteur du lecteur en marche : bit 7 du registre d'état ([B] WD177X-00, « Status
     // Register », bit S7 Motor On). Sert au témoin du lecteur et au chargement accéléré
@@ -614,7 +616,6 @@ private:
     void     falconScsiWrite(unsigned reg, uint8_t v);
     void     falconScsiDma();                        // DRQ servi par l'adresse et le compte DMA
     bool     falconScsiDmaReady(bool& send) const;
-    void     syncFalconScsiIrq();                    // IRQ du 5380 → HDINT → GPIP5
 
 public:
     // Boîtier de test DMA du kit Field Service (test « D DMA Port » des diagnostics

@@ -74,6 +74,8 @@ public:
     void serializeChip(StateArchive& ar);
     void serializeOffset(StateArchive& ar);
     void checkState(StateArchive& ar, const Labels& labels) const;
+    // Section « falcon-scsi » : la puce sans DMAC (le DMA du Falcon est dans « fdc »).
+    void serializeFalcon(StateArchive& ar) { serializeChip(ar); serializeOffset(ar); checkState(ar, kFalconLabels); }
 
 private:
     enum class Phase : uint8_t {
