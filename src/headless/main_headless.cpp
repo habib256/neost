@@ -3243,6 +3243,14 @@ int main(int argc, char** argv) {
         }
     };
 
+    // Sans --sound-dump, personne ne lit les paires du DAC du Falcon : les jeter à chaque
+    // trame, comme le fait le mélange du GUI, sinon l'anneau (16 384 paires) se remplit et
+    // voyage dans chaque état (196 Ko ; relecture du 2026-12-04). Le PSG et le son DMA du
+    // ST gardent leur chemin d'avant.
+    auto drainFalconAudio = [&]() {
+        if (const neost::FalconAudio* fa = machine.falconAudio()) fa->crossbar->discardAudio(fa->t1);
+    };
+
     // Exécution déterministe : nombre fixe de trames (pas de Date/random/sleep).
     // Symboles (débogueur) : charge la table puis résout les breakpoints par nom.
     if (!symbolsPath.empty()) {
@@ -3645,7 +3653,7 @@ int main(int argc, char** argv) {
         machine.runFrame();
         ++framesRun;
         hashLines(framesRun);
-        if (soundDump) dumpFrame();
+        if (soundDump) dumpFrame(); else drainFalconAudio();
         periodicShot(framesRun);
     };
     bool mouseButtonHeld = false;
@@ -3894,7 +3902,7 @@ int main(int argc, char** argv) {
         // a bien été jouée (le CPU s'est figé en cours de route, les puces ont fini la
         // trame) — elle sortait sans son ni P<F>.ppm, le WAV et la série d'images
         // s'arrêtant une trame avant l'arrêt annoncé.
-        if (soundDump) dumpFrame();
+        if (soundDump) dumpFrame(); else drainFalconAudio();
         periodicShot(frame + 1);
         if (machine.cpu.breakpointHit()) {
             const uint32_t bpa = machine.cpu.breakpointHitAddr();

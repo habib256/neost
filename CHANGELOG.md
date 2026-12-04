@@ -104,6 +104,11 @@
   coupure n'était jamais entendue. La sortie écoutée se choisit désormais
   (`Machine::setFalconOutput`, headless `--falcon-output headphone|monitor|speaker`, casque
   par défaut) ; test sur le chemin de production (`neost::mixEmulatedFrame`).
+- **Headless : l'anneau du DAC du Falcon vidé sans `--sound-dump`.** Personne ne lisait
+  ses paires : l'anneau plein (16 384 paires) voyageait dans chaque état. Le scénario
+  `sound-dma` de `run_falcon_state.py` passe de 5 555 492 à 5 358 884 octets (−196 608),
+  empreintes continue/reprise toujours identiques. Le PSG et le son DMA du ST gardent leur
+  chemin. Mesure de banc, pas de test dédié.
 
 ## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
 
