@@ -381,14 +381,15 @@ Balayage (écritures en cours de trame) :
   celui de la zone active, si bien qu’une écriture de la couleur 0 dans la bordure haute
   coupe sa rangée au pixel du faisceau.
 - Grille ligne à ligne (2026-12-04, `Videl::startLine`) : à chaque frontière de ligne,
-  le VIDEL prend HHT, HDB, HDE, l’horloge (VCO bit 2) et la largeur de pixel (VMD bits
+  le VIDEL prend HHT, HDB, l’horloge (VCO bit 2) et la largeur de pixel (VMD bits
   3-2) du moment ([D] Falcon_MiSTer `03d7ec28` : « all horizontal registers and the mode
   are latched at the start of each line »). La machine en tire la longueur de la ligne
   (HBL suivant), la fenêtre du DE (rendu, Timer B, TBI), et le compteur vidéo, VFC et HHC
   la suivent. L’origine d’une ligne NeoST reste décalée du début vrai de la ligne d’un
   écart fixé à la trame ([F] : une écriture faite dans cet écart vaut une ligne plus tôt
   que sur le FPGA). Le pixel d’une ligne dure celui de la trame × le rapport des horloges
-  par pixel ; le DE dure LWD pixels de la ligne. L’image garde la géométrie de la trame :
+  par pixel ; le DE dure LWD pixels de la ligne (HDE n’y change rien, comme le `de_len`
+  de Falcon_MiSTer). HBB, HBE et HSS (bordures, fenêtre visible) restent pris à la trame ([F]). L’image garde la géométrie de la trame :
   une ligne d’autre cadence y est posée au temps (une ligne de pixels deux fois plus
   courts tient dans la moitié gauche de la zone active, la bordure remplit le reste).
 - Restent pris à la trame : registres verticaux, VMD bits 0-1 (doublage, entrelacé),

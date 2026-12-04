@@ -2514,7 +2514,7 @@ carte, [B]) ; les valeurs des modes, des tables de TOS 4.04 reprises par EmuTOS 
   `36a8acf0` rend toute l'image à la VBL avec les registres et la palette du moment. NeoST
   rejoue au pixel les écritures de palette faites pendant le DE ([B] spécification 1992
   § 4.1.1) et latche le mode de chaque ligne au début de son DE ([D] Falcon_MiSTer, [F]
-  instant exact). HHT, HDB, HDE, horloge et largeur de pixel sont pris au début de chaque
+  instant exact). HHT, HDB, horloge et largeur de pixel sont pris au début de chaque
   ligne (2026-12-04, [D] Falcon_MiSTer). Les bordures se peignent à la fin de la trame, chaque pixel avec la couleur
   de bordure de son instant (écritures datées au faisceau) : une écriture de la couleur 0 dans
   la bordure haute s'y voit là où elle tombe.

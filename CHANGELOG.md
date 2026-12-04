@@ -2,11 +2,12 @@
 
 ## 2026-12-04 — VIDEL ligne à ligne, carte mère du Falcon et du TT
 
-- **VIDEL : timings horizontaux pris au début de chaque ligne.** HHT, HDB, HDE, l'horloge
-  (VCO bit 2) et la largeur de pixel (VMD bits 3-2) écrits en cours de trame valent dès la
-  ligne suivante ([D] Falcon_MiSTer `03d7ec28`) : longueur de ligne, HBL, Timer B, rendu,
+- **VIDEL : timings horizontaux pris au début de chaque ligne.** HHT, HDB, l'horloge (VCO
+  bit 2) et la largeur de pixel (VMD bits 3-2) écrits en cours de trame valent dès la ligne
+  suivante ([D] Falcon_MiSTer `03d7ec28`) : longueur de ligne, HBL, Timer B, rendu,
   compteur vidéo, VFC et HHC suivent la grille ; une ligne d'autre cadence est posée au temps
-  dans l'image. Registres verticaux et VMD bits 0-1 restent pris à la trame ([F]). Cas forgé
+  dans l'image. Registres verticaux, VMD bits 0-1, HBB, HBE et HSS restent pris à la trame ([F]) ; HDE ne
+  change pas une ligne (DE de LWD pixels, comme Falcon_MiSTer). Cas forgé
   de `run_falcon_video.py` (HHT doublé mesuré par le Timer A, VMD à deux horloges par pixel) ;
   état v79.
 - **VIDEL : retard HDB → DE du VTG Cook Book d'Atari** ([B] rév. A2, 12-12-91) : 2 pixels de

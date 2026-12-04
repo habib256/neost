@@ -373,7 +373,7 @@ Videl::Timing Videl::timing(int64_t busHz, int field) const {
 // -----------------------------------------------------------------------------
 //  Grille ligne à ligne
 // -----------------------------------------------------------------------------
-// Prise d'effet des registres horizontaux (HHT, HDB, HDE), de l'horloge (VCO bit 2) et de la
+// Prise d'effet de HHT et HDB, de l'horloge (VCO bit 2) et de la
 // largeur de pixel (VMD bits 3-2, diviseur et unité qui en découlent) : au début de chaque
 // ligne. [D] Falcon_MiSTer rtl/falcon/falcon_videl.sv @ 03d7ec28 (en-tête et bloc
 // « latch the line parameters ») : « All horizontal registers and the mode are latched at the
@@ -382,9 +382,11 @@ Videl::Timing Videl::timing(int64_t busHz, int field) const {
 // HBB, HBE, HSS, HDB, la banque, le défilement et LWD. [D] Hatari @ a03cd7c3 n'a pas de
 // grille : VIDEL_renderScreen et la fréquence (VIDEL_Get_VFreq) sont pris à la VBL. Aucune
 // source [A]/[B] ne date la prise d'effet.
-// Restent pris à la trame (beginFrame) : les registres verticaux VFT, VBB, VBE, VDB, VDE et
-// VMD bits 0-1 (doublage, entrelacé). [D] Falcon_MiSTer latche aussi VMD bits 0-1 à la trame
-// pour la lecture (fr_dbl, fr_ilace) ; il compare en revanche VFT, VDB et VDE au compteur
+// Restent pris à la trame (beginFrame) : les registres verticaux VFT, VBB, VBE, VDB, VDE,
+// VMD bits 0-1 (doublage, entrelacé), et HBB, HBE, HSS (bordures et fenêtre visible : la
+// géométrie de l'image, Videl::layout), que Falcon_MiSTer latche à la ligne. HDE est relu à
+// chaque ligne mais n'y change rien (cf. plus bas). [D] Falcon_MiSTer latche aussi VMD
+// bits 0-1 à la trame pour la lecture (fr_dbl, fr_ilace) ; il compare en revanche VFT, VDB et VDE au compteur
 // vertical en direct, ce que NeoST ne fait pas : [F] une écriture verticale vaut pour la
 // trame suivante (comme chez Hatari). Tranché par une capture sur un Falcon.
 // Modèle NeoST de la ligne :
