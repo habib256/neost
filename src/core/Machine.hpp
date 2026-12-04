@@ -554,6 +554,33 @@ public:
     bool changeScsiCdRom(const std::string& iso, bool force = false) { return bus.ttScsi.changeCdRom(iso, force); }
     bool disconnectScsiCdRom() { return bus.ttScsi.unmountCdRom(); }
 
+    // --- Son des lecteurs de CD (PLAY AUDIO) -----------------------------------------------
+    // Où va la sortie analogique des lecteurs branchés (configuration, hors état) :
+    //   Line : sortie ligne du lecteur mêlée côté hôte à la sortie écoutée (prises RCA du TT,
+    //          casque du Falcon) — un lecteur externe branché au même amplificateur. Le TT
+    //          n'a aucune entrée audio ([B] TT030 Field Service Manual C302483-001 § 2.3.2 :
+    //          PSG et son DMA seuls vers le LMC1992) : c'est son seul chemin. Défaut.
+    //   Mic  : Falcon030, prise micro de l'ADC du codec, le branchement que décrit Atari :
+    //          [B] Toolkit Falcon030 Hardware.33 (2/1/93) : « A 200k Ohm resistor should be used
+    //          in series on each microphone input when connected to a 1V RMS "Line" level
+    //          signal (such as the Line Out signals from a CD player) ». Le son passe alors par
+    //          $FF8938 (voie micro), le gain de l'ADC et l'additionneur : TOS choisit le PSG
+    //          sur les deux voies, le CD n'est entendu que si le logiciel choisit le micro.
+    //          Le Falcon n'a pas de baie de CD interne ni d'entrée auxiliaire ([B] Service
+    //          Guide C303062-001 § 1.2.2 : prises stéréo, SCSI II, pas d'autre entrée audio).
+    //   Off  : non branchée.
+    enum class CdAudioRoute : uint8_t { Line = 0, Mic = 1, Off = 2 };
+    void setCdAudioRoute(CdAudioRoute r) { cdRoute_ = r; }
+    // « line », « mic », « off » (neost.cfg cd_audio=, --cd-audio) ; inconnu : Line.
+    static CdAudioRoute cdAudioRouteNamed(const std::string& n) {
+        return n == "mic" ? CdAudioRoute::Mic : n == "off" ? CdAudioRoute::Off : CdAudioRoute::Line;
+    }
+    CdAudioRoute cdAudioRoute() const { return cdRoute_; }
+    // Somme des sorties analogiques des lecteurs branchés à la date `date` (unités du
+    // Scheduler), pleine échelle ±1 par lecteur. Sans effet sur l'état.
+    void cdAnalogOut(int64_t date, float& left, float& right);
+    bool cdAudioPlaying() const;
+
     // Active la NE2000/EtherNEC. Refuse si une cartouche est montée (conflit de
     // fenêtre $FA0000) — renvoie false et n'active rien. N'est PAS remise à zéro
     // par reset() (une carte réseau survit au reboot de l'ST) ; hardReset() la
@@ -710,7 +737,9 @@ private:
     PsgAdcTap psgTap_;                // Falcon : PSG daté pour l'ADC du codec (dans l'état)
     std::vector<int16_t> micLr_;      // Falcon : enregistrement injecté au micro (hors état)
     uint32_t micRate_ = 0;
-    neost::FalconAudio ttAudio_;      // TT : choix du haut-parleur seul (hors état)
+    neost::FalconAudio ttAudio_;      // TT : choix du haut-parleur et fenêtre audio (hors état)
+    CdAudioRoute cdRoute_ = CdAudioRoute::Line;   // son des lecteurs de CD (hors état)
+    void wireCdRoms();                // horloge des lecteurs de CD (ctor, setClocks)
     // Coprocesseur du Falcon pour l'en-tête d'état : 0 aucun, 1 MC68881, 2 MC68882.
     uint8_t falconFpuCode_() const { return bus.fpu.present ? (cpu.fpu68881() ? 1 : 2) : 0; }
     void wireCrossbar();              // rappels du Crossbar (ctor)

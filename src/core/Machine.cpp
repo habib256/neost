@@ -421,6 +421,7 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
 
     installSchedulerCallbacks();
     wireCrossbar();
+    wireCdRoms();
     powerOnDsp();                  // Falcon : DSP sous tension, tenu en reset par le PSG
     // Coroutine de runFrame (cf. parkedInInstruction) : sa pile (16 Mio réservés, engagés
     // à l'usage) est prise ici. NEOST_NO_FIBER=1 rend le comportement d'un seul tenant.
@@ -522,12 +523,19 @@ void Machine::wireCrossbar() {
     xbar.psgLevel = [this](int64_t date) { return psgTap_.sample(date); };
     xbar.micLevel = [this](int64_t date, float& l, float& r) {
         l = r = 0.0f;
+        if (cdRoute_ == CdAudioRoute::Mic) {
+            // Sortie ligne des lecteurs de CD à la prise micro (cf. CdAudioRoute::Mic).
+            // [F] Pleine échelle du CD = pleine échelle de l'ADC au gain 0, à travers la
+            // résistance de 200 kΩ du Toolkit ; tranché par : la formule VMAX(RMS) du Toolkit
+            // Hardware.33 (illisible dans la copie OCR) et une mesure.
+            cdAnalogOut(date, l, r);
+        }
         if (micLr_.empty() || micRate_ == 0 || date < 0) return;
         const int64_t ups = neost::pacing::busHzExact();
         const uint64_t i = uint64_t(date / ups) * micRate_ + uint64_t((date % ups) * micRate_ / ups);
         if (2 * i + 1 >= micLr_.size()) return;
-        l = micLr_[2 * i] / 32768.0f;
-        r = micLr_[2 * i + 1] / 32768.0f;
+        l += micLr_[2 * i] / 32768.0f;
+        r += micLr_[2 * i + 1] / 32768.0f;
     };
     // Chaque écriture d'un registre sonore du PSG va aussi à la sonde, à sa date. Si l'ADC
     // numérise le PSG, le Crossbar est d'abord amené à cette date : ses conversions
@@ -539,6 +547,44 @@ void Machine::wireCrossbar() {
         if (live) xbar.runTo(now);
         psgTap_.write(now, reg, v, live);
     });
+}
+
+void Machine::wireCdRoms() {
+    // Les lecteurs de CD datent leur lecture audio en unités du Scheduler (cf. CdRom.hpp).
+    const auto now = [this] { return sched.liveNow(); };
+    const int64_t ups = neost::pacing::busHzExact();
+    ide.cdRom(0).setClock(now, ups);
+    ide.cdRom(1).setClock(now, ups);
+    bus.ttScsi.cdRom().setClock(now, ups);
+    // Sortie ligne mêlée côté hôte (neost::mixEmulatedFrame) : TT et Falcon.
+    const auto line = [this](int64_t date, float& l, float& r) {
+        l = r = 0.0f;
+        if (cdRoute_ == CdAudioRoute::Line) cdAnalogOut(date, l, r);
+    };
+    falconAudio_.lineIn = line;
+    ttAudio_.lineIn = line;
+}
+
+bool Machine::cdAudioPlaying() const {
+    return (ide.isCdRom(0) && ide.cdRom(0).audioActive()) || (ide.isCdRom(1) && ide.cdRom(1).audioActive())
+           || (bus.ttScsi.cdRomId() >= 0 && bus.ttScsi.cdRom().audioActive());
+}
+
+void Machine::cdAnalogOut(int64_t date, float& left, float& right) {
+    left = right = 0.0f;
+    if (machineType_ != MachineType::Tt && machineType_ != MachineType::Falcon) return;
+    auto add = [&](CdRom& cd) {
+        if (!cd.audioActive()) return;
+        float l, r;
+        cd.audioFrame(date, l, r);
+        left += l;
+        right += r;
+    };
+    if (machineType_ == MachineType::Falcon) {
+        if (ide.isCdRom(0)) add(ide.cdRom(0));
+        if (ide.isCdRom(1)) add(ide.cdRom(1));
+    }
+    if (bus.ttScsi.cdRomId() >= 0) add(bus.ttScsi.cdRom());
 }
 
 void Machine::installSchedulerCallbacks() {
@@ -1234,6 +1280,11 @@ void Machine::finalizeFrame_() {
         falconAudio_.t0 = falconAudio_.t1 && falconAudio_.t1 < sched.now() ? falconAudio_.t1
                                                                              : sched.now() - static_cast<int64_t>(lpf_) * cpl_;
         falconAudio_.t1 = sched.now();
+    } else if (machineType_ == MachineType::Tt) {
+        // Fenêtre audio du TT : sert à la sortie ligne des lecteurs de CD (lineIn).
+        ttAudio_.t0 = ttAudio_.t1 && ttAudio_.t1 < sched.now() ? ttAudio_.t1
+                                                               : sched.now() - static_cast<int64_t>(lpf_) * cpl_;
+        ttAudio_.t1 = sched.now();
     }
     const int h = shifter.rasterLines();          // lignes ACTIVES (≠ buffer overscan)
     while (renderLine_ < h) shifter.renderLine(renderLine_++);
@@ -1291,7 +1342,7 @@ static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
 // A17 (2026-08-27) : le numéro de version vivait EN DUR à deux endroits (écriture ici,
 // contrôle dans loadStateFile) — et ils s'étaient déjà désynchronisés : le message de
 // rejet annonçait « writes v16 » alors que le build écrivait v17. Constante unique.
-static constexpr uint16_t kStateVersion = 78; // v78 : sonde du PSG pour l'ADC du codec du Falcon (PsgAdcTap), SCI du DSP56001 ; v77 : émission du SSI chargée au début du créneau (Crossbar : frontières de mots, mot émis en attente) ; v76 : lecteurs de CD-ROM (ATAPI de l'IDE du Falcon, cible SCSI du 5380 du TT et du Falcon : identité et état), réglages gardés par SET FEATURES 66h (IDE) ; v75 : DS1287 du Falcon, copie interne arrêtée et heure écrite sous SET (FalconNvram) ; bordures datées du VIDEL et horloge externe, image affichée en pleine trame, tampon ST du Shifter hors de l'état du Falcon ; v74 : balayage du VIDEL en cours de trame (lignes rendues, mode latché, palette datée du DE) ; v73 : champ ID d'une piste .st réécrite (Fdc), disques durs à calque : le calque et sa base dans l'état autonome v4, ceux du TT compris (Acsi::DiskBase) ; v72 : INF virtuel du démarrage automatique (GemdosHd) ; v71 : trame de bus error autoportante du 68030 (complétion seule, fautes imbriquées, RM) ; v70 : cycle de donnée fautif du 68030 (DataCycle) ; v69 : Moira 6, prélecture EDB et registres CPU par champ.
+static constexpr uint16_t kStateVersion = 79; // v79 : lecture audio des lecteurs de CD (statut, position datée, page 0Eh) et tranche de READ CD (CdRom) ; v78 : sonde du PSG pour l'ADC du codec du Falcon (PsgAdcTap), SCI du DSP56001 ; v77 : émission du SSI chargée au début du créneau (Crossbar : frontières de mots, mot émis en attente) ; v76 : lecteurs de CD-ROM (ATAPI de l'IDE du Falcon, cible SCSI du 5380 du TT et du Falcon : identité et état), réglages gardés par SET FEATURES 66h (IDE) ; v75 : DS1287 du Falcon, copie interne arrêtée et heure écrite sous SET (FalconNvram) ; bordures datées du VIDEL et horloge externe, image affichée en pleine trame, tampon ST du Shifter hors de l'état du Falcon ; v74 : balayage du VIDEL en cours de trame (lignes rendues, mode latché, palette datée du DE) ; v73 : champ ID d'une piste .st réécrite (Fdc), disques durs à calque : le calque et sa base dans l'état autonome v4, ceux du TT compris (Acsi::DiskBase) ; v72 : INF virtuel du démarrage automatique (GemdosHd) ; v71 : trame de bus error autoportante du 68030 (complétion seule, fautes imbriquées, RM) ; v70 : cycle de donnée fautif du 68030 (DataCycle) ; v69 : Moira 6, prélecture EDB et registres CPU par champ.
 // v68 : historique des mots CPU pour le busdisplay vidéo ; v67 : anti-rebond IKBD $19, liaison ACIA→SCI (trame, BREAK), BREAK reçu par le MFP ; v66 : Shifter::scrollWrites_ ($FF8264/65 en plein DE) ; v65 : RTL8019AS : CLDA, 9346CR, BPAGE, CONFIG0-3 (v64 : empreintes ACSI, NE2000 TSR/RSR/CNTR, GEMDOS ProcPaths::ran, Shifter noscroll ; v63 : 40 handles hôte en 88..127 ; v62 : Fforce par processus, handle détruit ; v61 : processus, attributs, alias 8.3)
 static uint32_t stateCrc32(const uint8_t* p, std::size_t n);   // défini plus bas
 bool Machine::setTtRamSize(std::size_t bytes) {
@@ -1615,6 +1666,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
             falconAudio_.t1 = sched.now();
         }
     }
+    if (ar.loading()) ttAudio_.t1 = sched.now();      // fenêtre audio du TT (hors état)
     mapAt("ne2000", ar.saveSize());
     ne2000.serialize(ar);   mapAt("usatan",  ar.saveSize());   // NE2000/EtherNEC (v10)
     usatan.serialize(ar);   mapAt("isp1160", ar.saveSize());   // UltraSatan (v12)
@@ -1871,6 +1923,7 @@ void Machine::setClocks(neost::pacing::Quartz quartz, int mfpPhase64) {
     // construction (wireCrossbar). Sans cela, un changement de quartz dans le GUI ou le
     // headless laissait ses cadences fausses de 0,4 % (PAL contre NTSC).
     xbar.setUnitsPerSecond(neost::pacing::busHzExact());
+    wireCdRoms();
 }
 
 // Graine → phase 0..63. Graine 0 = grille historique (phase 0) ; sinon un mélange

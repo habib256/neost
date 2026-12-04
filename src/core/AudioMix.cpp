@@ -54,6 +54,18 @@ float* mixEmulatedFrame(YM2149& psg, DmaSound* dma, bool dmaOn,
         if (dma) dma->clearEvents();        // machine sans DMA : drainer quand même
         for (uint32_t i = 0; i < frames; ++i) { st[2 * i] = ym[i]; st[2 * i + 1] = ym[i]; }
     }
+    if (falcon && falcon->lineIn && falcon->output == 0 && falcon->t1 > falcon->t0) {
+        // Sortie ligne d'un lecteur de CD externe, mêlée au même amplificateur que la sortie
+        // ligne (TT) ou casque (Falcon) de la machine. [F] Même pleine échelle que la machine ;
+        // tranché par : les niveaux de sortie ligne du lecteur et de la machine (V eff.).
+        const int64_t span = falcon->t1 - falcon->t0;
+        for (uint32_t i = 0; i < frames; ++i) {
+            float l, r;
+            falcon->lineIn(falcon->t0 + span * int64_t(i) / int64_t(frames), l, r);
+            st[2 * i] += l;
+            st[2 * i + 1] += r;
+        }
+    }
     if (falcon && !falcon->crossbar && falcon->output == 2) {
         // TT030, haut-parleur interne écouté.
         // [B] Atari TT030 Field Service Manual C302483-001 rév. B, § 2.3.2 et 2.3.2.2 : le PSG

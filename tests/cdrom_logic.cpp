@@ -10,6 +10,7 @@
 #include "io/FalconIde.hpp"
 
 #include <chrono>
+#include <cmath>
 #include <cstdio>
 #include <cstring>
 #include <filesystem>
@@ -143,7 +144,11 @@ int testCdRom() {
         run(atapi, {0x08, 0, 0, 5, 1, 0, 0, 0, 0, 0, 0, 0});
         check("READ(6) refusé en ATAPI", sense(atapi), 0x052000);
         run(atapi, {0x45, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0});
-        check("PLAY AUDIO refusé (pas d'audio)", sense(atapi), 0x052000);
+        check("PLAY AUDIO de longueur nulle : GOOD (audio servi, SCSI-2 § 14.1.6)", atapi.status(), CdRom::kGood);
+        run(atapi, {0x45, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0});
+        check("PLAY AUDIO sur une piste de données : ILLEGAL MODE (MMC)", sense(atapi), 0x056400);
+        run(scsi, {0x45, 0, 0, 0, 0, 0, 0, 0, 1, 0});
+        check("PLAY AUDIO sur une piste de données : BLANK CHECK (SCSI-2)", sense(scsi), 0x086400);
         // TOC.
         auto toc = run(scsi, {0x43, 0, 0, 0, 0, 0, 0, 0x03, 0x24, 0});
         check("TOC : longueur", toc.size() == 20 ? (toc[0] << 8 | toc[1]) : -1, 18);
@@ -182,9 +187,12 @@ int testCdRom() {
         run(atapi, {0x1A, 0, 0x2A, 0, 64, 0, 0, 0, 0, 0, 0, 0});
         check("MODE SENSE(6) refusé en ATAPI", sense(atapi), 0x052000);
         ms = run(scsi, {0x1A, 0, 0x3F, 0, 255, 0});
-        check("MODE SENSE(6) SCSI 3Fh : 4 + 8 + 8 + 8 + 22", ms.size(), 50);
+        check("MODE SENSE(6) SCSI 3Fh : 4 + 8 + 8 + 8 + 16 + 22", ms.size(), 66);
         check("MODE SENSE(6) SCSI : descripteur de 2048 octets", ms[3] << 16 | ms[10] << 8 | ms[11], 0x080800);
-        check("MODE SENSE(6) SCSI : pages 01h, 0Dh, 2Ah", ms[12] << 16 | ms[20] << 8 | ms[28], 0x010D2A);
+        check("MODE SENSE(6) SCSI : pages 01h, 0Dh, 0Eh, 2Ah",
+              (long long)ms[12] << 24 | ms[20] << 16 | ms[28] << 8 | ms[44], 0x010D0E2A);
+        check("page 0Eh : Immed 1, ports 0/1 voies 0/1 à FFh",
+              (long long)ms[30] << 32 | (long long)ms[36] << 24 | ms[37] << 16 | ms[38] << 8 | ms[39], 0x0401FF02FF);
         run(scsi, {0x1A, 0, 0xC1, 0, 255, 0});
         check("MODE SENSE valeurs sauvées : refusé", sense(scsi), 0x053900);
         // MODE SELECT(6) en SCSI : longueur de bloc de 512 refusée, 2048 acceptée.
@@ -246,6 +254,229 @@ int testCdRom() {
             empty.serialize(ar);
             check("état en pleine lecture sans disque : refusé", ar.ok(), 0);
         }
+    }
+
+    // --- Disque mixte (.cue) et lecture audio ---------------------------------------------
+    // Piste 1 : données MODE1/2048 (20 blocs, data.iso) ; piste 2 : AUDIO, sinus de 1 kHz
+    // (150 blocs, a.bin) ; piste 3 : AUDIO avec INDEX 00 dans le fichier (10 blocs) puis 90
+    // blocs, ISRC (b.bin, MOTOROLA) ; piste 4 : MODE1/2352 (20 blocs, c.bin). Horloge maîtrisée :
+    // 441 000 unités par seconde (10 par paire G/D, 5 880 par secteur).
+    {
+        constexpr int64_t kUps = 441000;
+        const auto sine = [](uint32_t n) { return int16_t(std::lround(16000.0 * std::sin(2.0 * 3.14159265358979 * 1000.0 * n / 44100.0))); };
+        {
+            std::vector<uint8_t> d(20 * 2048);
+            for (uint32_t b = 0; b < 20; ++b)
+                for (uint32_t i = 0; i < 2048; ++i) d[b * 2048 + i] = pat(b, i);
+            std::ofstream(dir / "data.iso", std::ios::binary).write(reinterpret_cast<const char*>(d.data()), std::streamsize(d.size()));
+            std::vector<uint8_t> a(150 * 2352);
+            for (uint32_t n = 0; n < 150 * 588; ++n) {
+                const int16_t l = sine(n), r = int16_t(-l);
+                a[4 * n] = uint8_t(l); a[4 * n + 1] = uint8_t(uint16_t(l) >> 8);
+                a[4 * n + 2] = uint8_t(r); a[4 * n + 3] = uint8_t(uint16_t(r) >> 8);
+            }
+            std::ofstream(dir / "a.bin", std::ios::binary).write(reinterpret_cast<const char*>(a.data()), std::streamsize(a.size()));
+            std::vector<uint8_t> bb(100 * 2352);
+            for (uint32_t n = 0; n < 100 * 588; ++n) {           // gros-boutiste : 0x1234 à gauche
+                bb[4 * n] = 0x12; bb[4 * n + 1] = 0x34; bb[4 * n + 2] = 0x00; bb[4 * n + 3] = 0x10;
+            }
+            std::ofstream(dir / "b.bin", std::ios::binary).write(reinterpret_cast<const char*>(bb.data()), std::streamsize(bb.size()));
+            std::vector<uint8_t> c(20 * 2352, 0);
+            for (uint32_t b = 0; b < 20; ++b) {
+                uint8_t* sct = &c[b * 2352];
+                sct[0] = 0; std::memset(sct + 1, 0xFF, 10); sct[11] = 0; sct[15] = 1;
+                for (uint32_t i = 0; i < 2048; ++i) sct[16 + i] = pat(b + 1000, i);
+                sct[2351] = 0xEC;                                  // octet d'ECC témoin
+            }
+            std::ofstream(dir / "c.bin", std::ios::binary).write(reinterpret_cast<const char*>(c.data()), std::streamsize(c.size()));
+            std::ofstream(dir / "mixed.cue")
+                << "CATALOG 0123456789012\r\n"
+                << "FILE \"data.iso\" BINARY\r\n  TRACK 01 MODE1/2048\r\n    INDEX 01 00:00:00\r\n"
+                << "FILE \"a.bin\" BINARY\r\n  TRACK 02 AUDIO\r\n    INDEX 01 00:00:00\r\n"
+                << "FILE \"b.bin\" MOTOROLA\r\n  TRACK 03 AUDIO\r\n    ISRC FRXXX2600001\r\n"
+                << "    INDEX 00 00:00:00\r\n    INDEX 01 00:00:10\r\n"
+                << "FILE \"c.bin\" BINARY\r\n  TRACK 04 MODE1/2352\r\n    INDEX 01 00:00:00\r\n";
+        }
+        int64_t now = 0;
+        CdRom scsi(CdRom::Transport::Scsi), atapi(CdRom::Transport::Atapi);
+        scsi.setClock([&now] { return now; }, kUps);
+        atapi.setClock([&now] { return now; }, kUps);
+        check(".cue accepté", scsi.insert((dir / "mixed.cue").string()), 1);
+        check(".cue accepté (ATAPI)", atapi.insert((dir / "mixed.cue").string()), 1);
+        check(".cue : 290 blocs", scsi.blocks(), 290);
+        check(".cue : 4 pistes", scsi.disc().tracks().size(), 4);
+        {
+            std::ofstream(dir / "bad.cue") << "FILE \"nope.bin\" BINARY\n  TRACK 01 AUDIO\n    INDEX 01 00:00:00\n";
+            CdRom x(CdRom::Transport::Scsi);
+            check(".cue sans son fichier : refusé", x.insert((dir / "bad.cue").string()), 0);
+        }
+        scsi.powerOn(); atapi.powerOn();
+        const auto run = [](CdRom& cd, std::initializer_list<uint8_t> cdb) {
+            const std::vector<uint8_t> c(cdb);
+            cd.execute(c.data(), unsigned(c.size()));
+            std::vector<uint8_t> out;
+            if (!cd.dataOut())
+                for (uint32_t i = 0; i < cd.dataLength(); ++i) out.push_back(cd.dataIn(i));
+            return out;
+        };
+        const auto sense = [&](CdRom& cd) {
+            const auto s = run(cd, {0x03, 0, 0, 0, 18, 0, 0, 0, 0, 0, 0, 0});
+            return s.size() >= 14 ? (s[2] << 16 | s[12] << 8 | s[13]) : -1;
+        };
+        sense(scsi); sense(atapi);                                   // unit attention rendue
+        auto toc = run(scsi, {0x43, 0, 0, 0, 0, 0, 0, 0x03, 0x24, 0});
+        check("TOC .cue : pistes 1 à 4", toc.size() == 44 ? (toc[2] << 8 | toc[3]) : -1, 0x0104);
+        check("TOC .cue : piste 2 audio (14h → 10h) au LBA 20", toc[13] << 16 | toc[14] << 8 | toc[19], 0x100214);
+        check("TOC .cue : piste 3 à l'index 1 (LBA 180)", toc[22] << 16 | toc[26] << 8 | toc[27], 0x0300B4);
+        check("TOC .cue : piste 4 de données au LBA 270", toc[29] << 16 | toc[34] << 8 | toc[35], 0x14010E);
+        check("TOC .cue : sortie au LBA 290", toc[42] << 8 | toc[43], 290);
+        auto ms = run(scsi, {0x1A, 0x08, 0x3F, 0, 255, 0});
+        check("MODE SENSE : support mixte (03h)", ms.size() > 2 ? ms[1] : -1, 0x03);
+        run(scsi, {0x28, 0, 0, 0, 0, 20, 0, 0, 1, 0});
+        check("READ(10) dans une piste audio : BLANK CHECK 64h (SCSI-2)", sense(scsi), 0x086400);
+        run(atapi, {0x28, 0, 0, 0, 0, 19, 0, 0, 2, 0, 0, 0});
+        check("READ(10) qui entre dans l'audio : ILLEGAL REQUEST 64h (MMC)", sense(atapi), 0x056400);
+        auto rd = run(atapi, {0x28, 0, 0, 0, 1, 0x0F, 0, 0, 1, 0, 0, 0});
+        check("READ(10) MODE1/2352 : données utilisateur", rd.size() == 2048 && rd[0] == pat(1001, 0) && rd[2047] == pat(1001, 2047), 1);
+        auto sub = run(scsi, {0x42, 0, 0x40, 0x01, 0, 0, 0, 0, 16, 0});
+        check("statut audio initial 15h (MMC § 5.1.12.1)", sub.size() == 16 ? sub[1] : -1, 0x15);
+        // PLAY AUDIO(10) de la piste 2, 75 blocs.
+        now = 1000;
+        run(scsi, {0x45, 0, 0, 0, 0, 20, 0, 0, 75, 0});
+        check("PLAY AUDIO(10) : GOOD", scsi.status(), CdRom::kGood);
+        check("PLAY AUDIO(10) : en lecture", scsi.audioActive(), 1);
+        float l = 0, r = 0;
+        scsi.audioFrame(1000 + 10 * 37, l, r);
+        check("son : paire 37 du sinus (gauche)", std::lround(l * 32768), sine(37));
+        check("son : paire 37 (droite = −gauche)", std::lround(r * 32768), -sine(37));
+        scsi.audioFrame(1000 + 10 * 5000 + 5, l, r);
+        check("son : interpolation à mi-paire", std::lround(l * 65536), sine(5000) + sine(5001));
+        now = 1000 + kUps / 2;                                     // 0,5 s : 37 blocs joués
+        sub = run(scsi, {0x42, 0, 0x40, 0x01, 0, 0, 0, 0, 16, 0});
+        check("SOUS-CANAL en lecture : 11h, piste 2, index 1", sub[1] << 16 | sub[6] << 8 | sub[7], 0x110201);
+        check("SOUS-CANAL : LBA absolu 57", sub[11], 57);
+        check("SOUS-CANAL : LBA relatif 37", sub[15], 37);
+        sub = run(scsi, {0x42, 0x02, 0x40, 0x01, 0, 0, 0, 0, 16, 0});
+        check("SOUS-CANAL MSF : 00:02:57 absolu, 00:00:37 relatif",
+              (long long)sub[9] << 40 | (long long)sub[10] << 32 | (long long)sub[11] << 24 | sub[13] << 16 | sub[14] << 8 | sub[15],
+              0x0239000025LL);
+        // Volume : port 0 à 80h (−6 dB), port 1 muet.
+        {
+            const uint8_t c[6] = {0x15, 0x10, 0, 0, 4 + 16, 0};
+            scsi.execute(c, 6);
+            const uint8_t pg[20] = {0, 0, 0, 0, 0x0E, 0x0E, 0x04, 0, 0, 0, 0, 75, 0x01, 0x80, 0x00, 0x00, 0, 0, 0, 0};
+            for (uint32_t i = 0; i < 20; ++i) scsi.dataOutByte(i, pg[i]);
+            scsi.endDataOut();
+            check("MODE SELECT page 0Eh : GOOD", scsi.status(), CdRom::kGood);
+        }
+        scsi.audioFrame(1000 + 10 * 37, l, r);
+        check("volume 80h : moitié", std::lround(l * 65536), sine(37));
+        check("port 1 muet", std::lround(r * 32768), 0);
+        ms = run(scsi, {0x1A, 0x08, 0x0E, 0, 255, 0});
+        check("MODE SENSE 0Eh relit le volume", ms.size() == 20 ? (ms[12] << 16 | ms[13] << 8 | ms[14]) : -1, 0x018000);
+        ms = run(scsi, {0x1A, 0x08, 0x4E, 0, 255, 0});
+        check("MODE SENSE 0Eh modifiable : SOTC, voies, volumes", ms.size() == 20 ? (ms[6] << 16 | ms[12] << 8 | ms[13]) : -1, 0x020FFF);
+        // Pause, reprise, fin.
+        run(scsi, {0x4B, 0, 0, 0, 0, 0, 0, 0, 0, 0});
+        sub = run(scsi, {0x42, 0, 0x40, 0x01, 0, 0, 0, 0, 16, 0});
+        check("PAUSE : 12h", sub[1], 0x12);
+        scsi.audioFrame(now + 100, l, r);
+        check("PAUSE : silence", l == 0.0f && r == 0.0f, 1);
+        run(scsi, {0x4B, 0, 0, 0, 0, 0, 0, 0, 0, 0});
+        check("PAUSE sur pause : GOOD", scsi.status(), CdRom::kGood);
+        run(scsi, {0x4B, 0, 0, 0, 0, 0, 0, 0, 1, 0});
+        check("RESUME : en lecture", scsi.audioActive(), 1);
+        now += kUps;                                               // 1 s de plus : fin dépassée
+        sub = run(scsi, {0x42, 0, 0, 0x01, 0, 0, 0, 0, 4, 0});
+        check("fin de lecture : 13h une fois", sub.size() == 4 ? sub[1] : -1, 0x13);
+        sub = run(scsi, {0x42, 0, 0, 0x01, 0, 0, 0, 0, 4, 0});
+        check("puis 15h", sub[1], 0x15);
+        run(scsi, {0x4B, 0, 0, 0, 0, 0, 0, 0, 1, 0});
+        check("RESUME sans lecture : COMMAND SEQUENCE ERROR", sense(scsi), 0x052C00);
+        // PLAY AUDIO MSF de la piste 3 jusqu'au-delà : arrêt sur la piste de données (14h).
+        run(scsi, {0x47, 0, 0, 0, 4, 42, 0, 6, 20, 0});       // 00:04:42 (LBA 192) → 00:06:20 (LBA 320)
+        check("PLAY AUDIO MSF : en lecture", scsi.audioActive(), 1);
+        scsi.audioFrame(now + 10, l, r);
+        check("MOTOROLA : octets permutés (1234h, port 0 encore à 80h)", std::lround(l * 32768), 0x1234 / 2);
+        now += 2 * kUps;
+        sub = run(scsi, {0x42, 0, 0x40, 0x01, 0, 0, 0, 0, 16, 0});
+        check("type changé : 14h, dernier bloc audio (269)", sub[1] << 16 | sub[10] << 8 | sub[11], 0x14010D);
+        // SOTC : arrêt à la fin de la piste de départ, statut 13h.
+        {
+            const uint8_t c[6] = {0x15, 0x10, 0, 0, 4 + 16, 0};
+            scsi.execute(c, 6);
+            const uint8_t pg[20] = {0, 0, 0, 0, 0x0E, 0x0E, 0x06, 0, 0, 0, 0, 75, 0x01, 0xFF, 0x02, 0xFF, 0, 0, 0, 0};
+            for (uint32_t i = 0; i < 20; ++i) scsi.dataOutByte(i, pg[i]);
+            scsi.endDataOut();
+        }
+        run(scsi, {0x45, 0, 0, 0, 0, 160, 0, 0, 100, 0});
+        now += 2 * kUps;
+        sub = run(scsi, {0x42, 0, 0x40, 0x01, 0, 0, 0, 0, 16, 0});
+        check("SOTC : 13h à la fin de la piste 2 (169)", sub[1] << 16 | sub[11], 0x1300A9);
+        // Pré-gap de la piste 3 : index 0, adresse relative négative.
+        run(scsi, {0x45, 0, 0, 0, 0, 172, 0, 0, 4, 0});
+        sub = run(scsi, {0x42, 0, 0x40, 0x01, 0, 0, 0, 0, 16, 0});
+        check("pré-gap : piste 3, index 0", sub[6] << 8 | sub[7], 0x0300);
+        check("pré-gap : LBA relatif −8", (long long)int32_t(uint32_t(sub[12]) << 24 | sub[13] << 16 | sub[14] << 8 | sub[15]), -8);
+        run(scsi, {0x4E, 0, 0, 0, 0, 0, 0, 0, 0, 0});
+        check("STOP PLAY/SCAN : arrêt", scsi.audioActive(), 0);
+        // MCN et ISRC.
+        sub = run(scsi, {0x42, 0, 0x40, 0x02, 0, 0, 0, 0, 24, 0});
+        check("MCN : MCVal et chiffres", sub.size() == 24 ? (sub[8] << 16 | sub[9] << 8 | sub[21]) : -1, 0x803032);
+        sub = run(scsi, {0x42, 0, 0x40, 0x03, 0, 0, 3, 0, 24, 0});
+        check("ISRC piste 3 : TCVal", sub.size() == 24 ? (sub[8] << 8 | sub[9]) : -1, 0x8046);
+        // PLAY AUDIO TRACK INDEX (SCSI) : piste 2 index 1 à piste 2 index 99.
+        run(scsi, {0x48, 0, 0, 0, 2, 1, 0, 2, 99, 0});
+        check("PLAY AUDIO TRACK INDEX : en lecture", scsi.audioActive() && scsi.audioLbaAt(now) == 20, 1);
+        run(atapi, {0x48, 0, 0, 0, 2, 1, 0, 2, 99, 0, 0, 0});
+        check("PLAY AUDIO TRACK INDEX refusé en ATAPI", sense(atapi), 0x052000);
+        // READ CD : secteur audio brut, sous-canal Q, secteur de données brut.
+        auto cd = run(atapi, {0xBE, 0x04, 0, 0, 0, 21, 0, 0, 1, 0x10, 0x02, 0});
+        check("READ CD audio + Q : 2352 + 16", cd.size(), 2368);
+        check("READ CD audio : paire 588 du sinus", cd.size() == 2368 ? int16_t(uint16_t(cd[0] | cd[1] << 8)) : -1, sine(588));
+        check("READ CD Q : contrôle/ADR 01h, piste 2, index 1", cd.size() == 2368 ? (cd[2352] << 16 | cd[2353] << 8 | cd[2354]) : -1, 0x010201);
+        cd = run(atapi, {0xBE, 0x08, 0, 0, 0, 21, 0, 0, 1, 0x10, 0, 0});
+        check("READ CD type mode 1 sur l'audio : ILLEGAL MODE", sense(atapi), 0x056400);
+        cd = run(atapi, {0xBE, 0x08, 0, 0, 1, 0x0E, 0, 0, 1, 0xF8, 0, 0});
+        check("READ CD F8h sur MODE1/2352 : secteur entier", cd.size() == 2352 && cd[1] == 0xFF && cd[16] == pat(1000, 0) && cd[2351] == 0xEC, 1);
+        cd = run(atapi, {0xBE, 0x08, 0, 0, 0, 3, 0, 0, 1, 0xB0, 0, 0});
+        check("READ CD B0h sur MODE1/2048 : synchro, en-tête reconstruits", cd.size() == 2064 && cd[15] == 1 && cd[14] == 0x03 && cd[16] == pat(3, 0), 1);
+        run(atapi, {0xBE, 0x08, 0, 0, 0, 3, 0, 0, 1, 0xF8, 0, 0});
+        check("READ CD EDC/ECC d'une image 2048 : refusé", sense(atapi), 0x052400);
+        // État en pleine lecture audio : statut et son identiques après reprise.
+        run(scsi, {0x45, 0, 0, 0, 0, 30, 0, 0, 100, 0});
+        now += 1234;
+        std::vector<uint8_t> blob;
+        { StateArchive ar = StateArchive::saver(blob); scsi.serialize(ar); }
+        CdRom copy(CdRom::Transport::Scsi);
+        copy.setClock([&now] { return now; }, kUps);
+        copy.insert((dir / "mixed.cue").string());
+        {
+            StateArchive ar = StateArchive::loader(blob.data(), blob.size());
+            copy.serialize(ar);
+            check("état audio : relu", ar.ok(), 1);
+        }
+        float l2 = 0, r2 = 0;
+        scsi.audioFrame(now + 777, l, r);
+        copy.audioFrame(now + 777, l2, r2);
+        check("état audio : même échantillon", l == l2 && r == r2 && l != 0.0f, 1);
+        check("état audio : même position", copy.audioLbaAt(now + kUps) == scsi.audioLbaAt(now + kUps), 1);
+        // Multisession : deux sessions, la seconde après l'intervalle de 11 400 blocs.
+        std::ofstream(dir / "ms.cue") << "REM SESSION 01\nFILE \"data.iso\" BINARY\n  TRACK 01 MODE1/2048\n    INDEX 01 00:00:00\n"
+                                      << "REM SESSION 02\nFILE \"c.bin\" BINARY\n  TRACK 02 MODE1/2352\n    INDEX 01 00:00:00\n";
+        CdRom msd(CdRom::Transport::Atapi);
+        check("multisession : accepté", msd.insert((dir / "ms.cue").string()), 1);
+        sense(msd);
+        toc = run(msd, {0x43, 0, 1, 0, 0, 0, 0, 0, 12, 0, 0, 0});
+        check("TOC format 1 : sessions 1 à 2, piste 2 au LBA 11420",
+              toc.size() == 12 ? ((long long)toc[2] << 32 | (long long)toc[3] << 24 | toc[6] << 16 | toc[10] << 8 | toc[11]) : -1,
+              (1LL << 32) | (2LL << 24) | (2 << 16) | 11420);
+        toc = run(msd, {0x43, 0, 2, 0, 0, 0, 0, 0x01, 0, 0, 0, 0});
+        check("TOC format 2 : 2 × (A0, A1, A2, piste) + B0", toc.size(), 4 + 9 * 11);
+        rd = run(msd, {0x28, 0, 0, 0, 0x2C, 0x9C, 0, 0, 1, 0, 0, 0});
+        check("multisession : lecture dans la 2e session", rd.size() == 2048 && rd[5] == pat(1000, 5), 1);
+        run(msd, {0x28, 0, 0, 0, 0, 30, 0, 0, 1, 0, 0, 0});
+        check("multisession : intervalle entre sessions illisible", sense(msd), 0x056400);
     }
 
     // --- ATAPI sur le port IDE du Falcon --------------------------------------------------
