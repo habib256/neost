@@ -1295,9 +1295,17 @@ static constexpr uint16_t kStateVersion = 78; // v78 : sonde du PSG pour l'ADC d
 // v68 : historique des mots CPU pour le busdisplay vidéo ; v67 : anti-rebond IKBD $19, liaison ACIA→SCI (trame, BREAK), BREAK reçu par le MFP ; v66 : Shifter::scrollWrites_ ($FF8264/65 en plein DE) ; v65 : RTL8019AS : CLDA, 9346CR, BPAGE, CONFIG0-3 (v64 : empreintes ACSI, NE2000 TSR/RSR/CNTR, GEMDOS ProcPaths::ran, Shifter noscroll ; v63 : 40 handles hôte en 88..127 ; v62 : Fforce par processus, handle détruit ; v61 : processus, attributs, alias 8.3)
 static uint32_t stateCrc32(const uint8_t* p, std::size_t n);   // défini plus bas
 bool Machine::setTtRamSize(std::size_t bytes) {
-    // [B] Atari TT030 Field Service Manual, §2.2.4 : cartes de 4 ou 16 Mio.
-    if (machineType_ != MachineType::Tt ||
-        (bytes != 0 && bytes != 4u * 1024 * 1024 && bytes != 16u * 1024 * 1024))
+    // [B] Atari TT030 Field Service Manual, §2.2.4 : cartes d'Atari de 4 ou 16 Mio.
+    // Au-delà, cartes de tiers : notice « Storm & Thunder info » (Team Thunderstorm, 2018,
+    // archive.org/download/tos306uk/storm%26thunder-info.pdf, sha256 b952ad35…) : deux
+    // barrettes EDO de 128 Mio sur la carte Storm, soit 256 Mio de TT-RAM [B, notice du
+    // fabricant] ; 32, 64 et 128 Mio : remplissages partiels de ces cartes [E]. Elegant
+    // Machinery (Evolution, 2019) charge une piste de 24,5 Mio et ne tourne qu'au-delà de
+    // 16 Mio (docs/CASE_STUDIES.md § Démos Falcon et TT).
+    constexpr std::size_t M = 1024 * 1024;
+    const bool sizeOk = bytes == 0 || bytes == 4 * M || bytes == 16 * M || bytes == 32 * M ||
+                        bytes == 64 * M || bytes == 128 * M || bytes == 256 * M;
+    if (machineType_ != MachineType::Tt || !sizeOk)
         return false;
     abortParked_();
     bus.ttRam.assign(bytes, 0);
