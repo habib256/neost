@@ -1,5 +1,3 @@
-#version 130
-
 // GÉNÉRÉ par tools/slang_to_glsl.py depuis shaders_slang/neost/shaders/neost-present.slang : ne pas éditer à la main.
 // Format GLSL de libretro (pilote gl/GLES de RetroArch) ; la source est la passe slang.
 
