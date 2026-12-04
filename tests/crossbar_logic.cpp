@@ -69,6 +69,18 @@ struct Bench {
 };
 
 // ---- Cadences : registres → fréquence --------------------------------------------------
+// Octets pairs au-dessus des registres d'adresse du DMA ($8902-$8912) : $00. Lockup lit le
+// compteur par un mot long en $FF8908 et ne tourne sur le fer (4 Mio) qu'avec $00 dans
+// l'octet de poids fort (cf. Crossbar::regRead).
+void testEvenBytes() {
+    Bench b;
+    b.setFrame(0x051460, 0x061460);
+    for (uint32_t a = 0x02; a <= 0x12; a += 2) check("octet pair $89xx du DMA", b.r8(a), 0x00);
+    const uint32_t l = uint32_t(b.r8(0x08)) << 24 | uint32_t(b.r8(0x09)) << 16
+                     | uint32_t(b.r8(0x0a)) << 8 | b.r8(0x0b);
+    check("move.l $ffff8908 : octet fort nul", l >> 24, 0);
+}
+
 void testRates() {
     Crossbar x;
     // [B] Toolkit Sound.7 : cadence = horloge / 256 / (prescale + 1). Comparées aux tables
@@ -514,6 +526,47 @@ void testDspHandshakeLazy() {
     check("handshake paresseux : pas plus d'un mot par créneau", (c1 - c0) <= 2 * 124, 1);
 }
 
+// Demande de handshake TENUE : le DSP lève PC4 une seule fois, attend deux mots sans réécrire
+// PCD, puis baisse PC4 (la forme du mixeur de Lockup, Mystic Bytes 2018, P:$26-$31).
+// [B] Toolkit Hardware.29 : la source échantillonne la synchro à la fin de chaque mot et
+// en envoie un autre tant qu'elle est haute. Avant la correction (un mot par écriture,
+// comme Hatari), le second mot n'arrivait jamais : PC restait sur l'attente.
+void testDspHandshakeHeld() {
+    Bench h;
+    Dsp56001 d;
+    d.skipBootstrap();
+    constexpr uint32_t bclrPd4 = 0x0a8000 | 0x25 << 8 | 4;      // bclr #4,x:$ffe5
+    const uint32_t prog[] = {
+        enc::movepImm(0x2c), 0x004000,          // 0 : CRA : WL 16 bits
+        enc::movepImm(0x2d), 0x003000,          // 2 : CRB : TE + RE
+        enc::movepImm(0x23), 0x000010,          // 4 : PCDDR : PC4 en sortie
+        enc::movepImm(0x25), 0x000010,          // 6 : PC4 haut, une seule écriture
+        enc::jclrPp(0x2e, 7), 0x000008,         // 8 : attendre RDF
+        enc::movepReg(false, dsp56k::DSP_REG_A, 0x2f),   // 10 : premier mot
+        enc::jclrPp(0x2e, 7), 0x00000b,         // 11 : attendre RDF, PC4 toujours haut
+        enc::movepReg(false, dsp56k::DSP_REG_B, 0x2f),   // 13 : second mot
+        bclrPd4,                                // 14 : PC4 bas
+        enc::jmp(15),                           // 15 : fin
+    };
+    uint16_t at = 0;
+    for (uint32_t w : prog) d.poke(Dsp56001::P, at++, w);
+    h.x.attachDsp(&d, [&](int64_t date) { d.runUntil(uint64_t(date) * Dsp56001::kCyclesPerBusUnit); });
+    for (int i = 0; i < 0x400; ++i) h.ram[0x10000 + i] = uint8_t(i);
+    h.w8(0x35, 1);
+    h.w16(0x30, 0x0080);   // DSP connecté ; DMA 25 MHz, handshake
+    h.w16(0x32, 0x0080);   // réception DSP ← DMA, connectée, handshake
+    h.w8(0x21, 0x40);
+    h.setFrame(0x10000, 0x10400);
+    h.w8(0x01, 0x01);
+    h.run(4000);
+    d.runUntil(uint64_t(h.t) * Dsp56001::kCyclesPerBusUnit);
+    check("handshake tenu : second mot reçu sans nouvelle écriture de PC4", d.pc(), 15);
+    // PC4 bas : la lecture n'avance plus (au plus un mot de 4 octets, la FIFO mise à part).
+    const uint32_t c0 = h.counter();
+    h.run(12000);
+    check("handshake tenu : flux arrêté une fois PC4 bas", h.counter() - c0 <= 4, 1);
+}
+
 // Émission chargée au début du créneau, sous une longue interruption de réception. Mode
 // réseau à deux mots (la forme des lecteurs du Falcon : EPlay 1.69, dsp/mp3.a56) : TX par
 // une interruption rapide (`movep r7,x:TX` puis `move (r7)+n7`), RX par une longue
@@ -631,7 +684,7 @@ void testRegisters() {
     check("décodage $8944 (bus error)", Crossbar::decodes(0xff8944), 0);
     check("reset $8900", b.r8(0x00), 0x05);
     check("reset $893C", b.r8(0x3c) << 8 | b.r8(0x3d), 0x2401);
-    check("octet pair $8902", b.r8(0x02), 0xff);
+    check("octet pair $8902 (cf. testEvenBytes)", b.r8(0x02), 0x00);
     b.w8(0x22, 0x12); b.w8(0x23, 0x34);
     check("microwire $8922 relu 0", b.r8(0x22) | b.r8(0x23), 0);
     b.t = 100;
@@ -883,6 +936,7 @@ void testAdcPsgRecord() {
 
 int testCrossbar() {
     g_failures = 0;
+    testEvenBytes();
     testRates();
     testPlay16();
     testPlay8();
@@ -890,6 +944,7 @@ int testCrossbar() {
     testRecord();
     testDspLink();
     testDspHandshakeLazy();
+    testDspHandshakeHeld();
     testSsiTightSlot();
     testSsiEightSlots();
     testRegisters();

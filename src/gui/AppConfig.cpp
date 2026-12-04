@@ -377,7 +377,11 @@ void parseConfigLine(Config& c, std::string line) {
     else if (line.rfind("tt_floppy=", 0) == 0) c.ttFloppyDd = line.substr(10) == "dd";
     else if (line.rfind("tt_ram=", 0) == 0) {
         const auto size = line.substr(7);
-        c.ttRamMiB = size == "16m" ? 16 : size == "4m" ? 4 : 0;
+        // 4m, 16m (cartes d'Atari) ; 32m à 256m (cartes de tiers, cf. Machine::setTtRamSize).
+        int mib = 0;
+        for (int v : {4, 16, 32, 64, 128, 256})
+            if (size == std::to_string(v) + "m") mib = v;
+        c.ttRamMiB = mib;
     }
     else if (line.rfind("fpu=", 0)  == 0) c.fpu  = (line.substr(4) == "1");
     else if (line.rfind("fpu_model=", 0) == 0) c.fpuModel = line.substr(10) == "68881" ? "68881" : "68882";
@@ -537,7 +541,7 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
       << "\nsd2=" << oneLine(w.sd2)
       << "\nmono=" << (w.mono ? 1 : 0)
       << "\ncpu=" << oneLine(w.cpu) << "\nmachine=" << oneLine(w.machine) << "\nmem=" << oneLine(w.mem)
-      << "\ntt_ram=" << (w.ttRamMiB == 16 ? "16m" : w.ttRamMiB == 4 ? "4m" : "0")
+      << "\ntt_ram=" << (w.ttRamMiB > 0 ? std::to_string(w.ttRamMiB) + "m" : std::string("0"))
       << "\ntt_floppy=" << (w.ttFloppyDd ? "dd" : "hd")
       << "\nfpu=" << (w.fpu ? 1 : 0)
       << "\nfpu_model=" << (w.fpuModel == "68881" ? "68881" : "68882")

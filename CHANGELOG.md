@@ -1,5 +1,31 @@
 # Changelog — NeoST
 
+## 2026-12-04 — Démos Falcon et TT : Lockup, Delta, Elegant Machinery ; NVRAM selon TOS 4.04
+
+- **Handshake DMA → DSP tenu.** Tant que le DSP tient PC4 haut, la lecture DMA lui passe un
+  mot à chaque créneau ([B] Toolkit Hardware.29, horloge gatée) ; le Crossbar n'en livrait
+  qu'un par écriture de PC4, comme Hatari. Lockup (Mystic Bytes) mixe sa musique sous la
+  minuterie du SCI et en attendait un second : DSP bloqué, 68030 sur TXDE, écran noir après
+  « launching » depuis la modélisation du SCI (premier commit mauvais du bisect : `b5e51de0`).
+- **Octets pairs `$FF8902-$FF8912` du Falcon à `$00`.** Lockup lit le compteur du DMA par un
+  mot long en `$FF8908` ; avec `$FF` (Hatari), son compte de lecture devenait `$FF000400`.
+  Elle tourne sur un Falcon de 4 Mio : l'octet y est nul (falconfpga aussi).
+- **Fread de longueur « négative » sous TOS 4.** TOS 4.04, exécuté sur une disquette, lit
+  la longueur non signée jusqu'à la fin du fichier ; le disque GEMDOS hôte rendait 0 octet,
+  et Delta (Lineout), qui charge ses modules par `Fread(h, -1, …)`, rentrait au bureau.
+- **NVRAM du Falcon et INF virtuel alignés sur TOS 4.04.** Désassemblé puis exécuté : après
+  un reset de la NVRAM ou devant une somme fausse, TOS 4.04 démarre en `$0082` (ST basse,
+  60 Hz en RGB), et son bureau sans `NEWDESK.INF` s'ouvre en ST basse quel que soit le mode de
+  la NVRAM. La NVRAM de mise sous tension porte `$0082` (au lieu de `$010A`|PAL en RGB,
+  `$001A` en VGA) et l'INF virtuel ne suit plus la NVRAM (Are You Experienced? tourne de
+  nouveau). Délai de démarrage (32 s dans la table de reset), format de date et SCSI : ceux
+  d'une NVRAM configurée.
+- **TT-RAM de 32 à 256 Mio** (cartes de tiers, notice Storm & Thunder) : Elegant Machinery
+  (Evolution) charge une piste de 24,5 Mio et ne tournait pas avec les 16 Mio d'Atari.
+- **Corpus élargi** de huit titres choisis pour leurs écrans et leurs cycles ; Entracte (EXA)
+  mesure la vitesse du 68030 : NeoST 24,1 horloges par tour de sa boucle, le fer 19,0-19,3,
+  Hatari 12,0 (TODO « Cycles de bus du 68030 sur le Falcon »).
+
 ## 2026-12-04 — Démos de la scène sur le Falcon et le TT
 
 - **Corpus de démos et banc `tools/run_falcon_demos.py`.** Trente et une productions

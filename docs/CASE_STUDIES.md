@@ -13,7 +13,7 @@ Ce qui reste OUVERT est dans [`../TODO.md`](../TODO.md).
 
 | Jeu | Verdict | Piste / renvoi |
 |-----|---------|----------------|
-| **Démos Falcon et TT, critère de l'auteur (« démos rasters complexes sans erreurs »)** (2026-12-04) | Bilan de 29 titres essayés : § [Démos Falcon et TT](#démos-falcon-et-tt-2026-12-04). 21 sans défaut visible, dont cinq balayages que Hatari rend faux ; deux défauts corrigés (lecteur courant GEMDOS sous TOS 4, largeur du VIDEL) ; Lockup, Delta et Elegant Machinery en échec. | `tools/run_falcon_demos.py --corpus DIR` |
+| **Démos Falcon et TT, critère de l'auteur (« démos rasters complexes sans erreurs »)** (2026-12-04) | Bilan de 39 titres : § [Démos Falcon et TT](#démos-falcon-et-tt-2026-12-04). 33 sans défaut visible (Monscape compris), dont cinq balayages que Hatari rend faux ; sept défauts corrigés (lecteur courant GEMDOS sous TOS 4, largeur du VIDEL, handshake DMA → DSP tenu, octets pairs du DMA à $00, Fread non signé sous TOS 4, NVRAM et INF du Falcon, TT-RAM de tiers) ; Entracte (cycles du 68030), Dynamite (TT) et TT-Highres non résolus. | `tools/run_falcon_demos.py --corpus DIR` |
 | **Monscape (Escape, TT, ECL) : « unknown word 'ß´penter' » au lancement** (2026-12-04) | ✅ **FIDÈLE : la démo échoue quand sa basepage tombe à `$01007A2E` (2 modulo 4) en TT-RAM, Hatari aussi.** Lancée par le bureau (INF), elle passe après les allocations du bureau en TT-RAM ; même échec lancée depuis la disquette par le bureau, donc indépendant du disque GEMDOS hôte. Depuis `AUTO` (basepage `$01000004`) ou sans TT-RAM, le paysage voxel tourne, chez NeoST comme chez Hatari. [F] Hypothèse : le Forth de la démo suppose une basepage alignée sur 4 ; non vérifié dans ses sources. | `neost-headless roms/tos306uk.img --machine tt --mem 4m --tt-ram 4m --mono --scancode-at 800 57 --disk COPIE.st` (MONSCAPE.PRG dans AUTO) |
 | **Warum** (Lazer 1993, démo Falcon libre ; 2026-12-04) | ✅ **CORRIGÉ : le 68030 écrivait au port hôte du DSP plus vite que sur la machine.** Après une impulsion IOA4, 512 `move.l (a0)+,$ffffa204.w` sans poignée de main vers la ROM de bootstrap, qui prend un mot toutes les 30 Tc ([B] DSP56001 UM fig. A-2, tableaux A-6 à A-14). NeoST comptait 14 horloges par tour (28 Tc), la table de Moira pour un cycle de 32 bits à deux horloges : 34 mots écrasés, DSP bloqué dans la ROM, écran blanc. Le port est de 8 bits (DSACK0, [B] schéma rév. A feuilles 11 et 13, Service Guide § 2.1.8.5), chaque octet un cycle asynchrone d'au moins trois horloges ([B] MC68030 UM § 7.2.8). À trois horloges, la ROM suit, mais les `move.w (a2)+,(a3)` déroulés qui suivent (24 Tc) écrasent deux mots dans la boucle DSP de 26 Tc (P:$25A8) : d'où une attente par octet, [F], la plus petite que tolère ce titre. Après : 0 écrasement, la démo défile (croix Lazer, cercles). Hatari a03cd7c3 simule le chargement par la ROM et compte 60 horloges par tour. | `Cpu68k.cpp` `dspHostCycles` ; [guide](FALCON_BRINGUP.md#port-hôte-vu-du-68030) ; cas 5 de `run_falcon_dsp.py`. Recette : `neost-headless roms/tos404.img --machine falcon --mem 4m --monitor rgb --no-disk --gemdos DIR --gemdos-ro --auto 'C:\PRG' --frames 3600`, `NEOST_DSP_TRACE=99999999999999:0` compte les « host TX overrun ». |
 | **Autowaschen Verboten** (Lazer, démo Falcon libre, `UNGTO.PRG` ; 2026-12-04) | ✅ **CORRIGÉ, même cause que Warum** (même chargeur, même émetteur d'échantillons) : 34 mots écrasés au bootstrap avant, 0 après. Il lui faut aussi le lecteur courant du disque GEMDOS sous TOS 4 (branche ttf-demos, `57bbde28`) : sans lui, `Fopen("ungto\knob.mod")` relatif part vers A:, le module n'est pas chargé et le programme saute dans de la mémoire vide (3 bombes vers la trame 2015). Avec les deux : damier, titre, comme Hatari. | Idem Warum. |
@@ -1348,9 +1348,9 @@ carte non régénérée.
 Critère fixé par l'auteur : les profils TT030 et Falcon030 seront présentables « quand le TT
 et le Falcon lanceront sans erreurs des démos rasters complexes ». Corpus, URL et SHA-256 :
 `docs/TEST_SOFTWARE.md` § *Démos Falcon et TT*. Lancement : disque GEMDOS hôte et `--auto`.
-Falcon : TOS 4.04, 4 Mio, RGB, bureau de départ en ST basse par une NVRAM `$00A2` (comme
-l'INF intégré de Hatari ; avec le mode d'usine 640 × 400 entrelacé, Are You Experienced?
-rend aussitôt la main). TT : TOS 3.06 UK, 4 + 4 Mio de TT-RAM, Espace à la trame 800.
+Falcon : TOS 4.04, 4 Mio, RGB, NVRAM `$00A2` (ST basse PAL : les empreintes sont à 50 Hz ;
+le bureau s'ouvre de toute façon en ST basse, comme celui du TOS sans `NEWDESK.INF`, et la
+NVRAM de mise sous tension, `$0082`, le mettrait à 60 Hz). TT : TOS 3.06 UK, 4 + 4 Mio de TT-RAM, Espace à la trame 800.
 Hatari a03cd7c3 lancé de même (`--harddrive`, `--auto`, touches par `--cmd-fifo`). Hatari
 rend le VIDEL et la vidéo du TT d'un bloc à la VBL : sur un effet de balayage il n'est pas
 la référence. Captures NeoST toutes les 600 trames de 1 200 à 6 000 (200 ou 300 pour les
@@ -1368,17 +1368,36 @@ Défauts corrigés sur la branche des démos :
    relatives d'un programme lancé de C: vers A:. Cas `tos4-relative-open` du banc.
 2. **Largeur présentée par le VIDEL** (`646c7c2a`) : 1 024 → 2 048 pixels pour
    « 1600 x 600 ». Cas selftest « 1600x600 ».
+3. **Handshake DMA → DSP tenu** (branche `demos2`, `123c7c04`) : tant que le DSP tient PC4
+   haut, un mot passe à chaque créneau ([B] Toolkit Hardware.29, horloge gatée ; Hatari en
+   livre un par écriture). Lockup mixe sa musique sous la minuterie du SCI, modélisée depuis
+   `b5e51de0` (le premier commit mauvais du bisect), et attendait un second mot sans fin.
+   Selftest crossbar « handshake tenu ».
+4. **Fread de longueur « négative » sous TOS 4** (`2c5645ca`) : TOS 4.04, exécuté sur
+   une disquette, lit la longueur non signée et va jusqu'à la fin du fichier ; le disque
+   GEMDOS hôte rendait 0. Delta charge ses modules par `Fread(h, -1, …)`. Cas
+   `tos4-fread-all`.
+5. **Octets pairs `$FF8902-$FF8912` à `$00`** (Crossbar::regRead) : Lockup lit le compteur
+   du DMA par un mot long en `$FF8908` ; avec `$FF` (Hatari) son compte devient
+   `$FF000400` et, lu non signé, charge 5,5 Mio. Elle tourne sur un Falcon de 4 Mio : l'octet
+   y vaut `$00` (falconfpga aussi). Selftest `testEvenBytes`.
+6. **NVRAM de mise sous tension et INF virtuel** (`ee21296a`) : mot vidéo `$0082`, le mode
+   que TOS 4.04 prend après un reset de NVRAM ([C], `FALCON_BRINGUP.md`) ; le bureau de
+   `--auto` s'ouvre en ST basse comme celui du TOS sans INF (il suivait la NVRAM depuis
+   `1ee68297`, d'où Are You Experienced? qui rendait la main). Cas `tos4-auto-desktop`.
+7. **TT-RAM des cartes de tiers** (`24a80f49`) : 32 à 256 Mio ; Elegant Machinery en exige
+   plus de 16.
 
 Le coût du port hôte du DSP (8 bits, quatre horloges par octet) est fusionné depuis la branche
 `host` (`64768706`) : Hmmm, Warum, Autowaschen Verboten, Papa Was A Bladerunner, EKO System
 et Sonolumineszenz en dépendaient.
 
-| Titre | NeoST (`08b842c3`) | Hatari a03cd7c3 |
+| Titre | NeoST (`08b842c3` ; lignes revues et nouvelles : branche `demos2`) | Hatari a03cd7c3 |
 |---|---|---|
 | Chipo Django 1 (Rabenauge) | ✅ rasters Timer B en palette ST : logo sur noir, bande bleue sous la liste, défileur à rasters ; identique au rendu STE de NeoST | ❌ fond entièrement bleu (sa table de compatibilité le note) |
 | Enraged (Avena & Digital Chaos), Espace | ✅ plasmas pleins, damier, logos | ❌ plasmas en bandes dédoublées (« updated only in narrow strips ») |
 | Whirlpool 128k (Extream) | ✅ logo puis tunnels et plasmas radiaux lisses (419 × 140, lignes doublées) | ❌ mêmes effets zébrés de raies verticales d'un pixel |
-| TT-Highres (tSCc, TT VGA) | ✅ palette par ligne : images cohérentes, deux trames moyennées propres ; fines stries dans le ciel non tranchées | ❌ images lacérées |
+| TT-Highres (tSCc, TT VGA) | ✅ palette par ligne : images cohérentes, aucune couture verticale (les changements tombent hors de la ligne visible) ; stries par ligne dans le ciel, même sur deux trames moyennées : quantification par ligne de l'image ou défaut, [F] sans capture du fer | ❌ images lacérées |
 | 1600 x 600 (Archangel), deux touches | ✅ 1 680 × 605, 5 × 3 images de 320 × 200 | sort au bureau après une touche (non poursuivi) |
 | Are You Experienced? (EKO) | ✅ enchaînement de Hatari (Ranma, logo, texte rouge, vaisseaux) | ✅ |
 | Electric Night (Dune) | ✅ mêmes écrans, plus loin que Hatari à trame égale | ✅ |
@@ -1394,21 +1413,33 @@ et Sonolumineszenz en dépendaient.
 | Obnoxious (Inter) | ✅ logos, fil de fer, image, rayons | noir puis partiel |
 | Beams (tSCc) | ✅ = Hatari | ✅ |
 | 124 Beers Later (Trio, VGA) | ✅ logo Trio, images | ✅ |
-| Chaos A.D. (DNT Crew), touche F | démarre (disquette, « here it is »), non jugé au-delà | |
-| Delta (Lineout), touche 1 | reste au second menu (« choose a, b or c ») malgré « a » | menu |
-| Lockup (Mystic Bytes) | ❌ « launching » puis noir, aussi avec 14 Mio ; tournait sur `57bbde28` avant la fusion de `67c9eae0` | ❌ « launching » puis noir |
+| Chaos A.D. (DNT Crew), touche F | ✅ enchaîne jusqu'à 9 600 : disquette, anti-Intel, « presents », plasma en deux cadres, logo DNT dévoilé par blocs, « coming up » ; la hauteur du premier plasma (Hatari : moitié) reste [F] sans capture | plasma à mi-hauteur selon sa table |
+| Delta (Lineout), « 1 » puis « a » au menu graphique | ✅ partie A (« a funny production », plasmas, nuages) = Hatari, après le correctif de Fread ; la touche frappée pendant l'intro y est lue et jetée par la démo elle-même | ✅ partie A |
+| Lockup (Mystic Bytes), 4 Mio | ✅ anneaux, logo, « level 454 », cubes, « hello » jusqu'à 6 000, avec la NVRAM ST basse comme avec celle de mise sous tension ; musique présente (fidélité non jugée) — après trois correctifs : handshake tenu, octets pairs du DMA à $00, Fread non signé | ❌ 4 Mio ; 14 Mio et sans musique selon sa table |
 | Glasstro, 256MBROT (tSCc, TT) | ✅ = Hatari | ✅ |
-| Dynamite (Unit 17, TT) | tourne ; barres vertes en bas d'écran que Hatari n'affiche pas, non tranché | tourne |
+| Dynamite (Unit 17, TT) | tourne ; l'écran 320 × 200 apparaît deux fois côte à côte (un mode de 640 points lit les lignes ST basse), comme chez Hatari, une seule fois sur STE (NeoST, TOS 1.62) ; barres vertes en bas que ni Hatari TT ni le STE n'affichent : non tranché | même doublement, sans barres |
 | Monscape (Escape, TT ECL) | FIDÈLE (rangée du tableau de tête) : tourne depuis `AUTO` | idem |
-| Elegant Machinery (Evolution, TT, 16 Mio de TT-RAM) | logo puis noir jusqu'à 12 000 trames, touche sans effet | idem |
-| TT-Noise (KÜA, TT) | écran gris = Hatari, non jugé | |
-| Lost Blubb, X-tasie | non jugés : menus à la souris | |
+| Elegant Machinery (Evolution, TT, 32 Mio de TT-RAM) | ✅ cubes, logo Evolution, titre sur image ; exige plus de 16 Mio (piste de 24,5 Mio en mémoire) : carte de tiers (`--tt-ram 32m`) | ✅ avec 28, 32 ou 64 Mio |
+| TT-Noise (KÜA, TT) | écran gris = Hatari : la démo écrit le compteur vidéo `$FF8205/07`, « RO » au manuel du TT (p. 24 du PDF), donc sans effet ; FIDÈLE au manuel [B], sans preuve que l'auteur l'ait vue tourner sur le fer | idem |
+| Lost Blubb (Lazer), souris sur START | ✅ silhouettes, tunnels, danseuse, route, grilles, étoiles jusqu'à 8 400 | non piloté |
+| X-tasie (Trio), centrage à la souris puis clic | ✅ l'écran de centrage suit la souris d'un bloc ; parodie Windows 95, logo, tunnel, sphère, salutations, placage de textures | non piloté (sa table : défaut VIDEL au déplacement) |
+| Entracte (EXA) | ❌ retour au bureau : son test de cycles ($1F400) veut 16 641-16 896 tours d'une boucle par trame, NeoST en fait 13 314 (TODO « Cycles de bus du 68030 sur le Falcon ») | ❌ 26 637 tours, même retour |
+| Silly Venture 2k19 invitro (Mystic Bytes), 14 Mio | ✅ étoile, logos, orc, plasma « RZOG PLAZMA », défileur | « plasma faux » selon sa table |
+| Stocasto (NoCrew) | ✅ boules, cube, damier, défileur ; fond bleu-violet, comme la vidéo citée par Hatari | fond noir |
+| Terrorise Your Soul (tSCc) | ✅ initialisation, « the makers are », logo, tunnel, objets | sans MMU : musique absente selon sa table |
+| Atari UK demos, PLASMA50 (Black Scorpion), espace | ✅ rotation-zoom True Color à 50 Hz, image cohérente aux captures | « screen update issues » |
+| Time Out (Mystic Bytes), espace | ✅ logo Mystic, tunnel, plasma, crédits jusqu'à 6 000 | noir après le tunnel selon sa table |
+| Bound 4 (Crac) | baleine (C.L.O.E. raytracer) et sphère qui bouge jusqu'à 6 000, non jugé au-delà | même écran |
+| Cycedelic Knockout (Mugwumps) | « Please don't start this demo in the com! » : exige un bureau en mode Falcon, que `--auto` ne pose pas | idem sans `--tos-res` |
 
-Verdict sur le critère, au 2026-12-04 : **largement mais pas entièrement atteint**. Sur
-29 titres essayés, 21 enchaînent leurs écrans sans défaut visible aux trames capturées, dont
-cinq effets de balayage (rasters Timer B, palette par ligne du TT, plasmas d'Enraged, tunnels
-de Whirlpool, 1 600 pixels) que Hatari rend faux. Restent : Lockup (régression non
-expliquée), Delta (menu), Elegant Machinery (écran noir, comme Hatari), quatre titres non
-pilotés ou non jugés. Aucun verdict n'est adossé à une capture de matériel réel ; les
-cycles de bus du 68030 du Falcon (TODO « Cycles de bus du 68030 sur le Falcon ») ne sont pas
-comptés et aucune démo du corpus n'en a montré d'effet visible.
+Verdict sur le critère, au 2026-12-04 (seconde passe, branche `demos2`) : **partiellement
+atteint**. Sur 39 titres, 33 enchaînent leurs écrans sans défaut visible aux trames
+capturées, dont Lockup, Delta, Elegant Machinery, Chaos A.D., Lost Blubb et X-tasie, réparés
+ou pilotés à cette passe, et cinq balayages que Hatari rend faux. Restent : **Entracte**,
+qui mesure le 68030 et le trouve 25 % trop lent (vrai défaut de NeoST, chiffré, non corrigé :
+tables de Moira) ; **Dynamite sur TT**, écran doublé (comme chez Hatari, simple sur STE) et
+barres vertes propres à NeoST, non tranché ; **TT-Highres**, stries par ligne non tranchées ;
+Bound 4 non jugé au-delà de son premier écran ; Cycedelic Knockout non lancé (bureau en mode
+Falcon exigé). TT-Noise suit le manuel. Aucun verdict n'est adossé à une capture du fer, et
+Entracte montre que des effets calés au cycle près sur le 68030 du Falcon peuvent encore
+sortir décalés.

@@ -388,9 +388,18 @@ void Crossbar::slotDmaPlay(unsigned slot, int64_t date) {
     // de PC4 qui réclame le mot. Le synchroniser AVANT de lire les drapeaux, sinon une
     // demande faite depuis le dernier échange n'est vue qu'au prochain accès hôte ou à la
     // VBL (relecture du 2026-12-04 : ~1 mot par trame au lieu d'un par créneau).
+    // Demande tenue : [B] Toolkit Hardware.29 (protocole « handshaked », gated clock) :
+    // « SYNC is sampled by the source device at the end of each word. If SYNC is high and
+    // another word is ready to be sent, CLK and DATA will become active for another 16
+    // cycles. » Le signal est un NIVEAU : tant que le DSP tient PC4 haut, un mot passe à
+    // chaque créneau ; Hatari (un mot par écriture de PC4) n'en livre qu'un. Lockup
+    // (Mystic Bytes, 2018) tient PC4 sur deux mots ($27-$31 de son mixeur) et attendait le
+    // second sans fin. [F] Cadence : un mot par créneau de la trame continue, pas la
+    // cadence du gated clock (16 périodes + 2 au moins, Hardware.29) ; date
+    // d'échantillonnage de PC4 = début du créneau, pas la fin du mot précédent.
     if (playHandshakeToDsp() && dspSync_) dspSync_(date);
     const bool hs = playHandshakeToDsp() && playHsMaster_;
-    if (hs && !playHsFrame_) return;
+    if (hs && !playHsFrame_ && !(dsp_ && dsp_->ssiPlayRequestHeld())) return;
 
     if (slot == 0) playFrameData_ = false;
     uint16_t word = 0;
@@ -535,7 +544,8 @@ void Crossbar::toDspRecv(uint16_t word, bool frame, int64_t date) {
     // consommé par tout mot remis au DSP.
     if (!dspRecvConnected() || !dsp_) return;
     if (dspSync_) dspSync_(date);
-    if (!playHsFrame_) dsp_->ssiRxFrameSync(frame);
+    // Un mot servi par la demande tenue (slotDmaPlay) est aussi un mot de handshake.
+    if (!playHsFrame_ && !(playHandshakeToDsp() && playHsMaster_)) dsp_->ssiRxFrameSync(frame);
     playHsFrame_ = false;
     dsp_->ssiReceive(word);
 }
@@ -805,8 +815,18 @@ uint8_t Crossbar::regRead(uint32_t addr) const {
         case 0x3e: return uint8_t(reg3e_ >> 8);
         case 0x3f: return uint8_t(reg3e_);
         case 0x40: case 0x41: case 0x42: case 0x43: return gpio_[o - 0x40];
-        // Octets pairs $8902-$8912 : [D] Hatari IoMem_VoidRead → $FF (falconfpga rend $00).
-        // [F] valeur réelle non mesurée.
+        // Octets pairs $8902-$8912 (au-dessus des octets d'adresse du DMA) : $00.
+        // [C, contrat du logiciel] Lockup (Mystic Bytes, 2018, primée sur des Falcon de série,
+        // « at least 4MB ») lit le compteur par `move.l $ffff8908.w,d0 ; lsl.w #8,d0 ;
+        // move.b $ffff890d.w,d0` et soustrait l'adresse de son tampon : avec $FF en $8908, le
+        // compte de son Fread devient $FF000400, que TOS 4.04 lit non signé (cf. GemdosHd::
+        // gemRead) : 5,5 Mio chargés en $51460, ERANGE sur 4 Mio, retour au bureau. Elle ne
+        // tourne sur le fer que si l'octet vaut $00. [D] falconfpga falcon_dmasnd.v @ 93cc0eb9
+        // rend $00 ; [D] Hatari IoMem_VoidRead @ a03cd7c3 rend $FF (d'où son « 14 Mio requis »
+        // pour Lockup). [F] Non mesuré sur un Falcon.
+        case 0x02: case 0x04: case 0x06: case 0x08: case 0x0a: case 0x0c: case 0x0e:
+        case 0x10: case 0x12:
+            return 0x00;
         default: return 0xff;
     }
 }

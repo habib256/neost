@@ -79,7 +79,102 @@ def case_relative_open(rom):
     return True, f"Fopen relative to C: -> handle {d0}"
 
 
-FORGED = [("tos4-relative-open", ("tos404.img", "tos402.img"), case_relative_open)]
+def fread_all_program():
+    """Super(0) ; pour A:\\DATA.BIN (GEMDOS du TOS, disquette) puis C:\\DATA.BIN (disque
+    GEMDOS hôte) : Fopen, Fread(handle, -1, $200000), D0 en $600 puis $604 ; « DONE » en $608."""
+    w = [0x42A7, 0x3F3C, 0x0020, 0x4E41, 0x5C8F]                     # Super(0)
+    fixups = []
+
+    def one(name_label, dest):
+        w.extend([0x4267, 0x487A, 0])                                  # clr.w -(sp) ; pea nom(pc)
+        fixups.append((len(w) - 1, name_label))
+        w.extend([0x3F3C, 0x003D, 0x4E41, 0x508F,                      # Fopen
+                  0x3E00,                                              # move.w d0,d7
+                  0x2F3C, 0x0020, 0x0000,                              # move.l #$200000,-(sp)
+                  0x2F3C, 0xFFFF, 0xFFFF,                              # move.l #-1,-(sp)
+                  0x3F07, 0x3F3C, 0x003F, 0x4E41, 0x4FEF, 0x000C,      # Fread, lea 12(sp),sp
+                  0x21C0, dest,                                        # move.l d0,dest.w
+                  0x3F07, 0x3F3C, 0x003E, 0x4E41, 0x588F])             # Fclose
+    one("a", 0x0600)
+    one("c", 0x0604)
+    w.extend([0x21FC, 0x444F, 0x4E45, 0x0608, 0x60FE])                 # « DONE », bra.s *
+    names = {"a": b"A:\\DATA.BIN\0\0", "c": b"C:\\DATA.BIN\0\0"}
+    at = {}
+    for label in ("a", "c"):
+        at[label] = len(w)
+        w.extend(int.from_bytes(names[label][i:i + 2], "big") for i in range(0, len(names[label]), 2))
+    for idx, label in fixups:
+        w[idx] = (2 * (at[label] - idx)) & 0xFFFF                      # d16(pc) depuis l'extension
+    return w
+
+
+def case_fread_all(rom):
+    """TOS 4.0x : Fread avec une longueur de -1 lit jusqu'à la fin du fichier.
+
+    [C] TOS 4.04 exécuté : son propre GEMDOS, sur la disquette (A:), rend la taille du
+    fichier ; le disque GEMDOS hôte (C:) doit rendre la même. NeoST y rendait 0 (lecture du
+    compte en signé, comme EmuTOS) : Delta (Lineout) charge ainsi ses modules (« fread … -1 »,
+    DEMO.S playMod) et rendait la main au bureau au choix d'une partie."""
+    from run_libretro import fat12_volume
+    data = bytes((i * 7 + 3) & 0xFF for i in range(3000))
+    with tempfile.TemporaryDirectory() as tmp:
+        d = Path(tmp)
+        write_prg(d / "FREAD.PRG", fread_all_program())
+        (d / "DATA.BIN").write_bytes(data)
+        disk = d / "a.st"
+        disk.write_bytes(fat12_volume({"DATA.BIN": data}))
+        rc, log = run([rom, "--machine", "falcon", "--mem", "4m", "--monitor", "rgb", "--disk", disk,
+                       "--gemdos", d, "--gemdos-ro", "--auto", "C:\\FREAD.PRG", "--frames", "2400",
+                       "--probe", "a=600:4", "--probe", "c=604:4", "--probe", "ok=608:4",
+                       "--probe-every", "2400"])
+    m = re.findall(r"probe frame=2400 .*a=0x([0-9A-Fa-f]+) c=0x([0-9A-Fa-f]+) ok=0x([0-9A-Fa-f]+)", log)
+    if rc or not m:
+        return False, f"run failed (rc={rc})\n{log[-2000:]}"
+    a, c, ok = (int(x, 16) for x in m[-1])
+    if ok != 0x444F4E45:
+        return False, f"program did not finish (A: D0=${a:08X}, C: D0=${c:08X})"
+    if a != len(data) or c != a:
+        return False, f"Fread(-1): TOS floppy D0={a}, host GEMDOS D0={c} (file {len(data)} bytes)"
+    return True, f"Fread(-1) reads to end of file: {a} bytes on A: (TOS) and C: (host)"
+
+
+def case_auto_desktop(rom):
+    """TOS 4.0x : le bureau de --auto s'ouvre en ST basse, quel que soit le mode de
+    démarrage de la NVRAM, comme celui du TOS sans NEWDESK.INF.
+
+    [C] TOS 4.04 exécuté sans disque ni INF : NVRAM $001A sur VGA → bureau en ST basse (INF de
+    la ROM, $E597DE, « #E 18 03 00 06 00 82 »). L'INF virtuel l'a suivie à tort du
+    2026-12-04 (1ee68297, bureau en 640 × 480) au correctif. Vsetmode(-1) relu par un
+    programme lancé du bureau : ST compatible (bit 7) et 4 plans."""
+    words = [0x3F3C, 0xFFFF, 0x3F3C, 0x0058, 0x4E4E, 0x588F,          # Vsetmode(-1)
+             0x7E00, 0x3E00,                                          # moveq #0,d7 ; move.w d0,d7
+             0x42A7, 0x3F3C, 0x0020, 0x4E41, 0x5C8F,                  # Super(0)
+             0x21C7, 0x0600,                                          # move.l d7,$600.w
+             0x21FC, 0x4D4F, 0x4445, 0x0604,                          # « MODE »
+             0x60FE]
+    with tempfile.TemporaryDirectory() as tmp:
+        d = Path(tmp)
+        write_prg(d / "MODE.PRG", words)
+        cfg = d / "vga.cfg"
+        cfg.write_text(f"falcon_nvram={falcon_nvram_hex(0x001A)}\n")
+        rc, log = run([rom, "--from-cfg", cfg, "--machine", "falcon", "--mem", "4m", "--monitor", "vga",
+                       "--no-disk", "--gemdos", d, "--gemdos-ro", "--auto", "C:\\MODE.PRG",
+                       "--frames", "2400", "--probe", "m=600:4", "--probe", "ok=604:4",
+                       "--probe-every", "2400"])
+    m = re.findall(r"probe frame=2400 .*m=0x([0-9A-Fa-f]+) ok=0x([0-9A-Fa-f]+)", log)
+    if rc or not m:
+        return False, f"run failed (rc={rc})\n{log[-2000:]}"
+    mode, ok = int(m[-1][0], 16) & 0xFFFF, int(m[-1][1], 16)
+    if ok != 0x4D4F4445:
+        return False, "program did not run from the desktop"
+    if mode & 0x87 != 0x82:
+        return False, f"desktop mode ${mode:04X} (NVRAM $001A): expected ST low ($xx82)"
+    return True, f"desktop in ST low (Vsetmode ${mode:04X}) with a 640x480 NVRAM boot mode"
+
+
+FORGED = [("tos4-relative-open", ("tos404.img", "tos402.img"), case_relative_open),
+          ("tos4-fread-all", ("tos404.img", "tos402.img"), case_fread_all),
+          ("tos4-auto-desktop", ("tos404.img", "tos402.img"), case_auto_desktop)]
 
 
 # -----------------------------------------------------------------------------
@@ -120,6 +215,15 @@ ARCHIVES = {
     "TTNOISE.ZIP": "d8592fc1eef76ac7374ce05b3df4769c10fed11fba7c4abf53d147a16466d01c",
     "monscape.zip": "d8511d8d84a7d72393e024b383151e8ef2c19a856935594bb65a2f954d44ea5b",
     "elegant.zip": "3287f3a211b0bba7efc3dbe5d3134b9e70076a5a8a4dc2a726df0b083a52cfda",
+    # Élargissement « rasters et cycles » (2026-12-04, dossiers falcon2/<nom>).
+    "entracte.zip": "21a79d1adb68601f18eb5ce90392783ebd9d8234ade93ea68b027865acfda87d",
+    "knockout.zip": "57bb67a77f54372dca9ff8b86a86a8edc5cf5f2e566e7d127ff8324c7aa10146",
+    "sv2019inv.zip": "17f4259ecfdefc2479f4ee968d34389945117e0e8cf7dcb2e26e8d2ddae1b892",
+    "bound4.zip": "4818be8c8478f7fdbb6bdb44541bec3f403fce1bf50c2272a2af35130451527b",
+    "stocasto.zip": "6e4bc549d77ac4f03408ee7f2246f1c1c32763db7c8fab9e464225507bd1f21d",
+    "UKDEMOS.ZIP": "e533a6900c80d78b547ee319c4b70f36ab2a5ce78517a0a0272b02d722b60fc5",
+    "time_out.zip": "a6fc5aa28ad17fefee5a07a7266b727e1a2b58718363b5b3cead49455c1c05ee",
+    "TERRORF.ZIP": "0bc2e09265df9828196829ca204f178a3264c6fa546daf4a62ee09cdfcbe0c13",
 }
 
 # Titres rejoués. Champs : machine, rom, moniteur (Falcon), options du headless, dossier
@@ -151,6 +255,14 @@ TITLES = {
                      opts=["--key-hold", "10", "--keys-at", "2000", " "], frames={3600: "85ff2875977750b2", 6000: "a7b79cec05130aaa"}),
     "whirl":    dict(machine="falcon", rom="tos404.img", dir="falcon/whirl/XTREAM", prg="WHIRPOOL.PRG",
                      frames={4000: "320b34c6b77266fd", 6000: "4e9721a99fbaf5b9"}),
+    # Lockup : mixeur sous la minuterie du SCI et handshake DMA → DSP tenu (123c7c04).
+    "lockup":   dict(machine="falcon", rom="tos404.img", dir="falcon/lockup_v13/Demo", prg="DEMO.TOS",
+                     frames={3600: "93d777f60910cc6a", 5400: "615e66a3b4f7ee26"}),
+    # Delta : modules chargés par Fread(h, -1, …) (2c5645ca) ; « 1 » au menu ASCII, « a » au
+    # menu graphique (la touche frappée pendant l'intro est lue et jetée par la démo).
+    "delta":    dict(machine="falcon", rom="tos404.img", dir="falcon/delta", prg="DEMO.TOS",
+                     opts=["--key-hold", "10", "--keys-at", "2000", "1", "--keys-at", "4600", "a"],
+                     frames={5400: "c79b2a65a9ee3de0", 7200: "9470419190c1babe"}),
     # TT030, TOS 3.06 UK, VGA
     "tthires":  dict(machine="tt", rom="tos306uk.img", dir="tt/tt_hires", prg="TT_HIRES.PRG",
                      frames={2500: "611c6c7c83e6c57f", 4500: "2f19a246acc24530"}),
@@ -160,6 +272,9 @@ TITLES = {
                      frames={2500: "9cc7a4e9f4e33a03"}),
     "mandel":   dict(machine="tt", rom="tos306uk.img", dir="tt/mandel/MANDTSCC", prg="256MBROT.PRG",
                      frames={2500: "d8f22e18468c8ab5"}),
+    # Elegant Machinery : piste de 24,5 Mio en TT-RAM, 32 Mio (24a80f49).
+    "elegant":  dict(machine="tt", rom="tos306uk.img", dir="tt/elegant/elegant", prg="MACHINE.TOS",
+                     ttram="32m", frames={3000: "94e93b9bff62bd75", 4800: "8e4738053e0a992a"}),
 }
 
 
@@ -179,9 +294,9 @@ def run_title(corpus, tid, spec, keep):
     args = [romp, "--machine", machine, "--mem", "4m", "--no-disk", *spec.get("opts", [])]
     with tempfile.TemporaryDirectory() as tmp:
         if machine == "falcon":
-            # Bureau de départ en ST basse, comme l'INF intégré de Hatari : depuis 1ee68297,
-            # le #E de l'INF virtuel suit le mode de démarrage de la NVRAM ($010A sur RGB,
-            # 640 × 400 entrelacé), où Are You Experienced? rend aussitôt la main.
+            # NVRAM $00A2 (ST basse PAL) : le bureau s'ouvre en ST basse dans tous les cas
+            # (INF de la ROM), mais la NVRAM de mise sous tension ($0082, sans bit PAL) le
+            # mettrait à 60 Hz ; les empreintes ont été relevées à 50 Hz, comme sous Hatari.
             cfg = Path(tmp) / "stlow.cfg"
             cfg.write_text(f"falcon_nvram={falcon_nvram_hex(0x00A2)}\n")
             args = [romp, "--from-cfg", cfg, *args[1:], "--monitor", spec.get("monitor", "rgb")]
@@ -202,7 +317,7 @@ def falcon_nvram_hex(boot_mode):
 def run_title_args(corpus, tid, spec, keep, d, args, machine):
     if machine != "falcon":
         # TOS 3.06 : Espace saute le test de la TT-RAM (cf. run_tt_boot.py).
-        args += ["--tt-ram", "4m", "--scancode-at", "800", "39"]   # $39 = Espace
+        args += ["--tt-ram", spec.get("ttram", "4m"), "--scancode-at", "800", "39"]   # $39 = Espace
     frames = sorted(spec["frames"])
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(keep) if keep else Path(tmp)
