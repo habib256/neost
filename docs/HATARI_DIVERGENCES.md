@@ -2501,24 +2501,36 @@ carte, [B]) ; les valeurs des modes, des tables de TOS 4.04 reprises par EmuTOS 
 - **[VD8] Moniteur mono** · voulu [B]/[F] — Toolkit Hardware.12 : la broche 4 porte la sortie
   monochrome du mode haute résolution ST, et le bit 5 (overlay) de chaque pixel en true
   color. NeoST rend 1 bit noir et blanc (polarité par la couleur ST 0), le bit 5 en blanc en
-  16 bits, et noir dans les autres profondeurs [F]. Hatari affiche la palette.
-- **[VD9] Banque de 16 couleurs en 4 plans Falcon** · [D]/[F] — SPSHIFT bits 3-0, décrits par le
-  commentaire de Hatari qui ne les applique pas ; Falcon_MiSTer `03d7ec28` les applique aux
-  pixels, la bordure gardant l'entrée 0 de la palette, comme NeoST.
+  16 bits, et noir dans les autres profondeurs [F]. Hatari affiche la palette. Polarité : bit 0
+  du registre ST 0 ([B] spécification A5 § 4.5) ; Hatari teste la couleur & $777.
+- **[VD9] Banque de 16 couleurs sous 8 plans** · [B]/[F] — SPSHIFT bits 3-0, décrits par le
+  commentaire de Hatari qui ne les applique pas ; [B] spécification du VIDEL rév. A5 § 4.5 :
+  « in less than 8 color planes modes » (4 plans et deux couleurs Falcon chez NeoST) ;
+  Falcon_MiSTer `03d7ec28` les applique en 4 plans, la bordure gardant l'entrée 0 de la
+  palette, comme NeoST. [F] La spécification précède le VIDEL livré.
 - **[VD10] Entrelacé : un champ par trame** · [F] — chaque trame rend les lignes de sa parité
   (champs de 312 et 313 lignes). Hatari rend toute l'image à chaque trame.
 - **[VD11] Balayage en cours de trame** · voulu [B]/[D] — `Videl::renderLine`. Hatari
   `36a8acf0` rend toute l'image à la VBL avec les registres et la palette du moment. NeoST
   rejoue au pixel les écritures de palette faites pendant le DE ([B] spécification 1992
   § 4.1.1) et latche le mode de chaque ligne au début de son DE ([D] Falcon_MiSTer, [F]
-  instant exact). Les bordures se peignent à la fin de la trame, chaque pixel avec la couleur
+  instant exact). HHT, HDB, HDE, horloge et largeur de pixel sont pris au début de chaque
+  ligne (2026-12-04, [D] Falcon_MiSTer). Les bordures se peignent à la fin de la trame, chaque pixel avec la couleur
   de bordure de son instant (écritures datées au faisceau) : une écriture de la couleur 0 dans
   la bordure haute s'y voit là où elle tombe.
-- **[VD12] Terme du bit 8 de VCO dans la bordure gauche** · [D]/[E] — `Videl::layout`.
+- **[VD12] Terme du bit 8 de VCO dans la bordure gauche** · [B]/[C]/[E] — `Videl::layout`.
+  [B] VTG Cook Book rév. A2 : rafale de 2 ou 4 µs dans le retard HDB → DE ; [C] TOS 4.04 ne
+  laisse le bit à 0 qu'en ST compatible RGB/TV, où seul le retard de 4 µs remplit LWD.
   Falcon_MiSTer `03d7ec28` ajoute 64 horloges au décalage du pipeline quand VCO bit 8 vaut 0,
   d'après l'« Authoritative guide to the Falcon video hardware » (non retrouvé). Seuls les
   modes compatibles ST sur RGB et TV (VCO `$081/$083`) en dépendent : ST basse 44 + 320 + 56
   au lieu de 28 + 320 + 72. Hatari ignore ce bit.
+- **[VD15] Retard HDB → DE en plans Falcon** · voulu [B]/[C] — `Videl::layout`. [B] VTG Cook
+  Book rév. A2 tableau 1 : d1 + 16 pixels + 128 / bpp + 1 ; Hatari compte 18 pixels au lieu
+  de 16 (sa formule rejoint le tableau en true color et en mode ST). [C] Avec le Cook Book, la
+  fin du DE (HDE + d3) tombe exactement LWD pixels après le début dans toutes les tables de
+  TOS 4.04 à bordure (sauf `$0010`, [F]). Bordure gauche 2 pixels plus étroite que chez Hatari
+  ramené à l'échelle.
 - **[VD13] Synchro externe** · [B]/[C]/[F] — `$FF820A` bit 0 (horloge externe) et SPSHIFT
   bits 5-6 (VSYNC, HSYNC externes) se relisent ([C] EmuTOS `vsetsync`). Sans genlock, la
   broche 15 tirée au +5 V ne fournit aucune horloge ([B] Toolkit Hardware.14) : image noire.

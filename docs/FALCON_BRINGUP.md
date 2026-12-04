@@ -97,6 +97,10 @@ Interruptions et entrées du MFP :
 - [B] Service Guide § 2.3.3.2 : GPIP3 reçoit le DSP, et non le blitter. GPIP5 reçoit le
   FDC, l’IDE et le SCSI en ET câblé. GPIP7 reçoit SNDINT, et non le moniteur. TAI reçoit
   SOUNDINT.
+- [B] Schéma rév. A feuille 2, relue à 400 dpi : GPIP2 suit l’IRQ de l’ACIA MIDI (U24,
+  tirée par R147), GPIP4 le ET des deux ACIA, GPIP7 (broche 32) SNDINT quel que soit le
+  TOS. L’exception de Hatari pour TOS 2.07 (moniteur sur GPIP7) vaut pour la carte
+  Sparrow, pas pour le Falcon030 : non reprise.
 - Le SCC est branché avec les horloges du Mega STE ([B] § 2.3.4 : PCLK à 8 MHz, RTxC à
   3,672 MHz, TRxCB à 2,4576 MHz).
 
@@ -105,6 +109,13 @@ Registres du COMBEL :
 - `$FF8007` vaut `$20` au reset : CPU à 8 MHz, puis TOS passe à 16 MHz ([B] DevDoc
   1992-10-01 Hardware.10, page 21 du PDF, lue sur l’image). Un reset à chaud conserve le
   bit 6 ([F]).
+- Bit 2 de `$FF8007` : horloge du blitter. [B] Source des diagnostics Sparrow d’Atari
+  (`INIT.S`, « power up to 16Mhz CPU and Blitter clocks » par `or #5`), [C] TOS 4.0x
+  `ori.b #$25,$FFFF8007.w` à `$E0008E`. Bit posé, un accès du blitter coûte cinq cycles de
+  16 MHz ([B] Developer Hardware Release Notes du 29 avril 1992), soit 2,5 cycles du
+  Scheduler (2 puis 3) ; bit à 0 : quatre cycles comme sur STE ([F]). L’arbitrage garde
+  ses valeurs de 8 MHz ([F]). Bit 3 (« Blitter Flag » selon un commentaire de Hatari) :
+  aucune source primaire, non modélisé.
 - `$FF8006` porte M1:M0 dans les bits 7-6 : mono, RGB, VGA ou TV ([B] Toolkit v1.1
   Hardware.14-15). La signification des segments du DIP U56 vient de [B] § 2.1.9. Le
   codage des bits reprend Hatari ([D]).
@@ -326,12 +337,16 @@ Image :
   Banque de 16 couleurs (SPSHIFT bits 3-0) en 4 plans Falcon ; la bordure prend l’entrée 0
   de la palette, pas celle de la banque ([D] Falcon_MiSTer `03d7ec28`, [F]).
 - Bordures : la fenêtre visible va de HBE à HHT + 2 + HBB unités. La gauche suit HDB et
-  le décalage du pipeline de Hatari ([D], d’après les documents Aura et Animal Mine [E]),
-  plus 64 horloges quand le bit 8 de VCO est à 0 ([D] Falcon_MiSTer, d’après
-  l’« Authoritative guide to the Falcon video hardware » [E]) : seuls les modes
-  compatibles ST sur RGB et TV (VCO `$081/$083`) en dépendent.
+  le retard entre HDB et le DE du [B] « VTG Cook Book » rév. A2 d’Atari (12-12-91,
+  publié par M. Kropáček) : d1 (deux rafales, 2 ou 4 µs) + d2 (16 pixels) + d3
+  (128 / bpp pixels, le pipeline de 8 mots) + 1 unité. Ce tableau redonne le décalage de
+  Hatari en mode ST et en true color, mais 2 pixels de moins en plans Falcon ; [C] avec
+  lui, et la fin du DE à HDE + d3 (§ 6 du Cook Book), le DE couvre exactement LWD dans
+  toutes les tables de TOS 4.04 à bordure, sauf `$0010` (VGA deux couleurs, 3 pixels,
+  [F]). La rafale de 4 µs correspond au bit 8 de VCO à 0 ([D] Falcon_MiSTer ; [C] TOS ne
+  laisse ce bit à 0 qu’en ST compatible RGB et TV, où seul ce retard remplit LWD).
   La droite est le reste de la fenêtre. Une unité vaut diviseur / (horloges par pixel)
-  pixels. Bureau ST basse en VGA : 8 + 320 + 8 ; RGB 320 × 200 : 40 + 320 + 60 ; ST
+  pixels. Bureau ST basse en VGA : 8 + 320 + 8 ; RGB 320 × 200 : 38 + 320 + 62 ; ST
   basse sur RGB : 44 + 320 + 56 ; VGA 640 × 480 sans bordure. Aucune bordure en mono ([D]).
 - Moniteur mono : la broche 4 sort le mono en ST haute et le bit 5 (overlay) de chaque
   pixel en true color ([B] Toolkit Hardware.12) ; NeoST montre ce bit en blanc. Les
@@ -365,14 +380,22 @@ Balayage (écritures en cours de trame) :
   `$FF8260`, SPSHIFT) est datée au faisceau. Le temps d’un pixel de bordure prolonge
   celui de la zone active, si bien qu’une écriture de la couleur 0 dans la bordure haute
   coupe sa rangée au pixel du faisceau.
-- Restent verrouillés à la trame : timings H et V, VCO, VMD (largeur de pixel, doublage,
-  entrelacé), donc la géométrie de l’image. Une ligne d’une autre profondeur garde la
-  largeur de la zone active. Modèle retenu : [D] Falcon_MiSTer `03d7ec28` latche registres
-  horizontaux et VMD au début de chaque ligne et compare les registres verticaux au
-  compteur en direct ; la grille de lignes de NeoST (Scheduler) est, elle, fixée pour la
-  trame. Aucun logiciel connu ne change HHT ou VMD en cours de trame ; [F] un tel
-  changement prend effet à la trame suivante. Tranché par une capture sur un Falcon (ou un
-  logiciel qui le fait).
+- Grille ligne à ligne (2026-12-04, `Videl::startLine`) : à chaque frontière de ligne,
+  le VIDEL prend HHT, HDB, HDE, l’horloge (VCO bit 2) et la largeur de pixel (VMD bits
+  3-2) du moment ([D] Falcon_MiSTer `03d7ec28` : « all horizontal registers and the mode
+  are latched at the start of each line »). La machine en tire la longueur de la ligne
+  (HBL suivant), la fenêtre du DE (rendu, Timer B, TBI), et le compteur vidéo, VFC et HHC
+  la suivent. L’origine d’une ligne NeoST reste décalée du début vrai de la ligne d’un
+  écart fixé à la trame ([F] : une écriture faite dans cet écart vaut une ligne plus tôt
+  que sur le FPGA). Le pixel d’une ligne dure celui de la trame × le rapport des horloges
+  par pixel ; le DE dure LWD pixels de la ligne. L’image garde la géométrie de la trame :
+  une ligne d’autre cadence y est posée au temps (une ligne de pixels deux fois plus
+  courts tient dans la moitié gauche de la zone active, la bordure remplit le reste).
+- Restent pris à la trame : registres verticaux, VMD bits 0-1 (doublage, entrelacé),
+  donc la hauteur de l’image. [D] Falcon_MiSTer latche aussi VMD bits 0-1 à la trame pour
+  la lecture, mais compare VFT, VDB et VDE au compteur vertical en direct : [F] NeoST,
+  comme Hatari, les prend à la trame suivante. Une ligne d’une autre profondeur garde la
+  largeur de la zone active.
 - Banc : `run_falcon_video.py` ajoute un cas « mid-line palette and mode change between
   lines » (RGB `$0022`). Le programme se cale sur le compteur vidéo. Il change la couleur 0
   au milieu de la ligne 50, puis passe en 8 plans à la ligne 120. L’image hors de la
@@ -381,6 +404,15 @@ Balayage (écritures en cours de trame) :
   512 Kio et au pixel 184 sous TOS 4.04, pour un pixel de compteur à 160. Les bordures
   sont jugées aussi : la haute rouge (écrite avant elle), la basse verte, et sur la ligne
   50 la gauche rouge et la droite verte.
+- Banc, cas « HHT and VMD written mid-frame » (RGB `$0022`) : à la fin du DE de la ligne
+  30, le programme double HHT puis arme le Timer A du MFP (délai /64, 51 comptes,
+  1 328 µs, horloge indépendante de la vidéo) ; à l’échéance, couleur 0 = vert et HHT
+  rendu. Les lignes doublées font tomber la première bordure gauche verte en rangée 41 ;
+  un HHT pris à la trame suivante la mettrait en 51. À la ligne 120, VMD bit 2 (deux
+  horloges par pixel) : les barres de 8 pixels de l’image y font 4 pixels et la seconde
+  moitié de la zone active est de la bordure. Le 2026-12-04 : rangée 41 sous EmuTOS
+  512 Kio et TOS 4.04, barres de 4 ; le binaire d’avant donne 51 et des barres de 8.
+  Vérité terrain du modèle ([D] FPGA), pas une mesure.
 
 Banc `tools/run_falcon_video.py` (palier `full`) : pour chaque mode, un programme AUTO
 appelle `Setscreen(écran, écran, 3, mode)` ([B] Toolkit Video.2), puis `VsetRGB`, et
@@ -398,8 +430,8 @@ bordures diffèrent ([VD2] et [VD3] de `HATARI_DIVERGENCES.md`) :
 | --- | --- | --- |
 | `$0192` VGA, ST basse | 8 + 320 + 8 | 43 + 320 + 0 |
 | `$0119` VGA, 640 × 240 × 4 | 16 + 640 + 16 | 86 + 640 + 0 |
-| `$0022` RGB, 320 × 200 × 16 | 40 + 320 + 58 | 10 + 320 + 15 |
-| `$002A` RGB, 640 × 200 × 16 | 80 + 640 + 120 | 40 + 640 + 60 |
+| `$0022` RGB, 320 × 200 × 16 | 38 + 320 + 60 | 10 + 320 + 15 |
+| `$002A` RGB, 640 × 200 × 16 | 78 + 640 + 122 | 40 + 640 + 60 |
 | `$0064` RGB, overscan 16 bits | 8 + 384 + 26 | 2 + 384 + 7 |
 | `$00A2` RGB, ST basse | 44 + 320 + 56 (28 + 320 + 72 avant le terme du bit 8 de VCO) | 1 + 320 + 3 |
 

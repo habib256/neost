@@ -176,6 +176,24 @@ void checkMode(const Entry& p, Videl::Monitor mon) {
         // de la fenêtre.
         std::snprintf(label, sizeof label, "mode $%04x zone active dans la fenêtre", mode);
         check(label, L.left + L.xsize <= window + 3 * ppu, 1);
+        // [B] VTG Cook Book rév. A2 (Atari, E. Dariel, 12-12-91), § 6 : HDE = d − fd − d3, la
+        // fin du DE tombe d3 unités après HDE dans la seconde demi-ligne ; d3 = 128 / bpp
+        // pixels (le pipeline de 8 mots), 0 en true color. [C] Les tables de TOS 4.04 placent
+        // ainsi la fin du DE exactement LWD pixels après son début, quand celui-ci suit
+        // HDB et le retard du tableau 1 du Cook Book (cf. Videl::layout). Juge du retard
+        // HDB → DE, hors bordure gauche rognée à 0 (VGA sans bordure).
+        if (L.left > 0) {
+            const int cyc = v.cyclesPerPixel(), div = v.divider();
+            const int d3 = bpp == 16 ? 0 : (128 / bpp) * cyc / div;
+            const int deEnd = (p.hht & 0x1FF) + 2 + (p.hde & 0x1FF) + d3;
+            const int deStart = L.left / ppu + (p.hbe & 0x1FF);
+            // [F] Seul écart : $0010 (VGA 320 × 480, deux couleurs), 3 pixels de trop. La
+            // table de TOS 4.04 de ce mode ne suit pas le Cook Book, ou le pipeline du mode
+            // duochrome en VGA diffère (le Cook Book n'a pas de ligne pour lui) ; $0028 (RGB,
+            // deux couleurs) tombe juste. Tranché par une capture sur un Falcon.
+            std::snprintf(label, sizeof label, "mode $%04x fin du DE = HDE + d3 (Cook Book)", mode);
+            check(label, (deEnd - deStart) * ppu, L.xsize + (mode == 0x0010 ? 3 : 0));
+        }
     }
     const auto t = v.timing(kBusPal, 0);
     std::snprintf(label, sizeof label, "mode $%04x cadence valide", mode);
@@ -236,7 +254,8 @@ void testGeometry() {
     {   // RGB PAL 320 × 200 × 16 Falcon (mode $0022) : la trame 50 Hz du ST.
         Videl v; program(v, kPal[1], Videl::Monitor::Rgb);
         const auto L = v.layout(); const auto t = v.timing(kBusPal, 0);
-        check("RGB 320x200 bordures", L.left * 1000 + L.right, 40 * 1000 + 60);
+        // Retard HDB → DE du Cook Book (cf. Videl::layout) : 38, et non 40 avec celui de Hatari.
+        check("RGB 320x200 bordures", L.left * 1000 + L.right, 38 * 1000 + 62);
         check("RGB 320x200 bordures haut/bas", L.top * 1000 + L.bottom, 40 * 1000 + 43);
         check("RGB 320x200 cycles par ligne", t.cyclesPerLine, 512);
         check("RGB 320x200 lignes par trame", t.linesPerFrame, 313);
@@ -355,6 +374,8 @@ void testCounter() {
     check("compteur rechargé au début de trame", v.counter(), 0x010000);
 }
 
+uint32_t falconArgb(int r, int g, int b);
+
 // Rendu d'une ligne : plans, défilement fin, 2 couleurs, 16 bits, overlay, mono.
 void testRender() {
     std::vector<uint8_t> ram(0x10000, 0);
@@ -402,6 +423,24 @@ void testRender() {
         v.renderLine(0, ram.data(), ram.size());
         check("mono : encre noire sur blanc", v.picture()[0], 0xFF000000u);
         check("mono : fond blanc", v.picture()[1], 0xFFFFFFFFu);
+        // [B] Spécification A5 § 4.5 : seul le bit 0 du registre 0 choisit la polarité.
+        w16(v, 0x40, 0x0770);
+        v.beginFrame(kBusPal);
+        v.renderLine(0, ram.data(), ram.size());
+        check("mono : bit 0 du registre 0 à 0 = vidéo inverse", v.picture()[1], 0xFF000000u);
+        ram[0] = 0;
+    }
+    {   // Deux couleurs Falcon (SPSHIFT bit 10) : la banque s'applique sous 8 plans ([B] A5).
+        Videl v; program(v, kVga[0], Videl::Monitor::Vga);   // $0010 : 320 × 480, 2 couleurs
+        v.write8(0xFF9800 + 4 * 17, 0xFC, 4);
+        ram[0] = 0x80;                                       // pixel 0 = couleur 1
+        w16(v, 0x66, 0x0403);                                // 2 couleurs, banque 3
+        v.write8(0xFF9800 + 4 * 49, 0x80, 4);
+        v.beginFrame(kBusPal);
+        v.renderLine(0, ram.data(), ram.size());
+        const auto& L = v.frameLayout();
+        check("2 couleurs : banque 3 → entrée 49",
+              v.picture()[size_t(L.top) * v.pictureWidth() + L.left], falconArgb(0x80, 0, 0));
         ram[0] = 0;
     }
     {   // Bordure : couleur 0 de la palette ST en mode compatible.

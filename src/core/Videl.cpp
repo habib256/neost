@@ -163,7 +163,9 @@ int Videl::cyclesPerPixel() const {
 // ≠ [D] Hatari @ a03cd7c3, qui teste le VGA avant le mode ST et prend 2 : ses modes
 // compatibles VGA sortent alors à 480 Hz, ramenés par défaut à 50 Hz (video.c:4504-4521).
 // Hors mode ST : [D] Hatari, VGA 4 si VMD bits 3-2 = 0, sinon 2 ; RGB et TV : une unité par
-// pixel. Les tables de TOS le confirment : 2 × 200 × 2 = 800 horloges à 25,175 MHz en
+// pixel. [B] Spécification du VIDEL rév. A5 § 4.6 : « In VGA the programmable counters are
+// defined on a two pixel resolution » ; [B] VTG Cook Book rév. A2 : VCK = 12,5 MHz en VGA
+// (deux horloges de 25,175 MHz), VCK = horloge pixel sur les autres moniteurs. Les tables de TOS le confirment : 2 × 200 × 2 = 800 horloges à 25,175 MHz en
 // VGA, 2 × 256 × 4 = 2 048 à 32 MHz en RGB 320 pixels.
 // [F] Le cas d'un $FF8260 écrit alors que les timings Falcon sont chargés n'est pas
 // documenté. Falcon_MiSTer garde alors l'unité Falcon (HHT ≥ $50) ; tranché par une
@@ -229,7 +231,23 @@ Videl::Layout Videl::layout() const {
     // VCO est à 0, d'après l'« Authoritative guide to the Falcon video hardware » ([E], non
     // retrouvé). TOS pose ce bit dans tous ses modes sauf les modes compatibles ST sur RGB/TV
     // ($081/$083) et le mono ($080, sans bordure) : seuls les premiers bougent, de 64
-    // horloges vers la droite (16 pixels en ST basse). [F] Non mesuré sur un Falcon.
+    // horloges vers la droite (16 pixels en ST basse).
+    // [B] VTG Cook Book rév. A2 (Atari, E. Dariel, 12-12-91, publié par M. Kropáček,
+    // mikrosk.github.io/sparrow techpubs WP/SPARROW/COOKBOOK.VTG), § 5 et tableau 1 : HDB =
+    // e − retard, le retard entre HDB et le début du DE valant d1 + d2 + d3 + 1 unité, avec
+    // d1 = 2 ou 4 µs « for enabling the first two video bursts » (64 ou 128 horloges de 32 MHz),
+    // d2 = 16 pixels (registre de défilement ; 2 µs en mode ST), d3 = 128 / bpp pixels (« 8
+    // words » du pipeline, 0 en true color) ; HDE = d − fd − d3 : le DE finit d3 après HDE.
+    // Ce tableau redonne exactement les décalages de Hatari en true color et en mode ST (17 et
+    // 21 unités de 2 MHz en ST basse, colonnes 2 et 4 µs), mais 16 pixels et non 18 pour d2 en
+    // plans Falcon : NeoST suit le Cook Book (2 pixels plus à gauche que Hatari). [C] Les tables
+    // de TOS 4.04 le confirment : début du DE ainsi calculé, fin à HDE + d3, le DE couvre
+    // exactement les LWD pixels dans tous les modes RGB, TV et VGA à bordure (selftest
+    // « fin du DE = HDE + d3 »), alors que le retard de Hatari en laisse 2 de moins. Les deux
+    // colonnes d1 et le choix de TOS (bit 8 posé partout sauf en ST compatible RGB/TV, où seul
+    // le retard de 4 µs remplit LWD) rattachent le bit 8 de VCO à la rafale de 2 µs : [B]+[C]
+    // pour le terme de 64 horloges, [E] pour le nom du bit. [F] Le Cook Book précède le VIDEL
+    // livré (« examples … not tested yet ») ; non mesuré sur un Falcon.
     if (monitor_ != Monitor::Mono) {
         const int cyc = cyclesPerPixel(), div = divider();
         const int ppu = std::max(1, div / cyc);
@@ -238,7 +256,7 @@ Videl::Layout Videl::layout() const {
         const int hdb = hreg_[4] & 0x1FF;
         const int base = ((vco_ & 0x100) ? 64 : 128) + (stShifter_ ? 64 : 0);
         int hdbOff;
-        if (!stShifter_) hdbOff = L.bpp < 16 ? (base + (128 / L.bpp + 16 + 2) * cyc) / div + 1
+        if (!stShifter_) hdbOff = L.bpp < 16 ? (base + (128 / L.bpp + 16) * cyc) / div + 1
                                              : (base + 16 * cyc) / div + 1;
         else hdbOff = (base + (128 / L.bpp + 2) * cyc) / div + 1;
         const int left = hdb - hbe + hdbOff - ((hreg_[4] & 0x200) ? half : 0);
@@ -555,6 +573,8 @@ void Videl::beginFrame(int64_t busHz) {
     // Pas d'une ligne. [D] Hatari ConvGen_ConvertWithoutZoom @ a03cd7c3 : LWD + LOF mots, plus
     // un groupe de bpp mots si le défilement fin est actif (lecture anticipée, comme le STE).
     const int words = lwd_ & 0x3FF, offset = lof_ & 0x1FF;
+    // [B] Spécification du VIDEL rév. A5 § 4.9 : en true color, « the pixel scroll register
+    // must be loaded with zeroes (no scroll) » ; le défilement passe par l'adresse.
     frame_.scroll = L.bpp < 16 ? (scroll_ & 15) : 0;
     frame_.prefetch = frame_.scroll != 0 && scrollPrefetch_;
     const int extra = frame_.prefetch ? L.bpp : 0;
@@ -794,22 +814,31 @@ void Videl::renderPixels(uint32_t* dst, uint32_t addr, const LineMode& m, bool r
         return;
     }
     std::array<uint32_t, 256> colors;
-    const unsigned first = (bpp == 4 && !m.stShifter) ? (m.spshift & 15u) * 16 : 0;
+    // Banque de 16 couleurs (SPSHIFT bits 3-0). [B] « Sparrow video chip specification »
+    // rév. A5 (Atari, E. Dariel et M. Segal, 19-12-91, publiée par M. Kropáček, techpubs
+    // WP/SPARROW/VIDEL.A05), § 4.5 : « The Four Bank bits out of the SP Shift Mode register
+    // (FF8266), can be used in less than 8 color planes modes, for selecting one out of 16
+    // color groups » : 1 et 4 plans Falcon (le mode 2 plans passe par $FF8260 et la palette
+    // ST). [D] Falcon_MiSTer @ 03d7ec28 ne l'applique qu'en 4 plans, Hatari jamais. [F] La
+    // spécification précède le VIDEL livré.
+    const unsigned first = (bpp < 8 && !m.stShifter) ? (m.spshift & 15u) * 16 : 0;
     auto build = [&] {
         if (mono) {
             // [B] Toolkit v1.1 Hardware.12 : la broche 4 porte la sortie monochrome 1 bit du
-            // mode haute résolution ST, aux niveaux du ST. Polarité : registre 0 de la palette
-            // ST comme sur ST ([D] Hatari conv_st.c, règle reprise par le Shifter).
-            const bool inv = (stp[0] & 0x777) == 0;
+            // mode haute résolution ST, aux niveaux du ST. Polarité : [B] spécification du
+            // VIDEL rév. A5 § 4.5 : « Bit 0 of address 0 is used during MONO mode for
+            // Inverse/Normal mode selection » ; bit 0 du registre ST 0 à 1 (blanc de TOS,
+            // $777 ou $FFF) : fond blanc. ≠ [D] Hatari conv_st.c (couleur 0 & $777, règle
+            // gardée par le Shifter du ST) ; les deux s'accordent sur $000 et $FFF. [F] La
+            // spécification précède le VIDEL livré.
+            const bool inv = (stp[0] & 1) == 0;
             colors[0] = inv ? 0xFF000000u : 0xFFFFFFFFu;
             colors[1] = inv ? 0xFFFFFFFFu : 0xFF000000u;
         } else if (m.stShifter && bpp <= 4) {
             // [C] EmuTOS use_ste_palette : modes ST basse et 4 couleurs par la palette STE.
             for (int i = 0; i < 16; ++i) colors[size_t(i)] = steToArgb(stp[i]);
         } else {
-            // [D] Hatari @ a03cd7c3 (commentaire de VIDEL_Falcon_ShiftMode_WriteWord) : SPSHIFT
-            // bits 3-0 choisissent une banque de 16 couleurs. [F] Hatari ne l'applique pas ;
-            // Falcon_MiSTer l'applique en 4 plans. Gardé en 4 plans Falcon seulement.
+            // Banque : cf. `first`.
             for (int i = 0; i < (1 << bpp); ++i) colors[size_t(i)] = falconArgb(fp, first + unsigned(i));
         }
     };

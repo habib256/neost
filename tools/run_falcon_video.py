@@ -60,18 +60,20 @@ QUICK = {0x001A, 0x0014, 0x0119, 0x0192, 0x0022, 0x0064, 0x012A, 0x0028}
 # ce que le modèle rendait, pas une mesure sur un Falcon) ; les deux ROM donnent les mêmes.
 # Fréquence de trame : VGA 60 Hz ; RGB et TV 50 ou 60 Hz selon le bit PAL que Vsetmode
 # recopie du mode courant ([C] EmuTOS vfixmode).
+# Plans Falcon (2026-12-04, lot videl2) : 2 pixels plus à gauche, retard HDB → DE du VTG Cook
+# Book d'Atari ([B], cf. Videl::layout) au lieu de celui de Hatari.
 BORDERS = {("vga", 0x001A): (0, 0), ("vga", 0x0119): (16, 16), ("vga", 0x0192): (8, 8),
-           ("rgb", 0x0022): (40, 58), ("rgb", 0x002A): (80, 120), ("rgb", 0x0064): (8, 26),
-           ("rgb", 0x006B): (16, 56), ("rgb", 0x00A2): (44, 56), ("rgb", 0x0028): (82, 118),
-           ("tv", 0x0022): (40, 58)}
+           ("rgb", 0x0022): (38, 60), ("rgb", 0x002A): (78, 122), ("rgb", 0x0064): (8, 26),
+           ("rgb", 0x006B): (14, 58), ("rgb", 0x00A2): (44, 56), ("rgb", 0x0028): (80, 120),
+           ("tv", 0x0022): (38, 60)}
 # 59 : NTSC à 59,94 Hz arrondi par défaut dans « @ NN Hz » selon le mode.
 # Tables PAL de TOS 4.04 (RGB et TV à 50 Hz, NVRAM d'usine PAL) : HBB de la seconde
 # demi-ligne différent, bordure droite plus large de 1 à 2 pixels (relevé du 2026-12-04).
 # $00A2 (ST basse compatible, VCO $081, bit 8 à 0) : 44 + 320 + 56 depuis le terme du bit 8
 # de VCO ([D] Falcon_MiSTer @ 03d7ec28, cf. Videl::layout) ; 28 + 320 + 72 avant.
-BORDERS_PAL = {("rgb", 0x0022): (40, 60), ("rgb", 0x002A): (80, 121), ("rgb", 0x0064): (8, 28),
-               ("rgb", 0x006B): (16, 57), ("rgb", 0x00A2): (44, 56), ("rgb", 0x0028): (82, 119),
-               ("tv", 0x0022): (40, 60)}
+BORDERS_PAL = {("rgb", 0x0022): (38, 62), ("rgb", 0x002A): (78, 123), ("rgb", 0x0064): (8, 28),
+               ("rgb", 0x006B): (14, 59), ("rgb", 0x00A2): (44, 56), ("rgb", 0x0028): (80, 121),
+               ("tv", 0x0022): (38, 62)}
 RATES = {"vga": {60}, "rgb": {50, 59, 60}, "tv": {50, 59, 60}}
 
 
