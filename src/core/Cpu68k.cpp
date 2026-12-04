@@ -127,6 +127,11 @@ struct CpuState {
     int64_t     pinNextDue   = -1;        // min des deux (chemin chaud O(1) dans sync())
     bool        htArmed      = false;     // trace NEOST_HTRACE armée
     int64_t     htPrev       = 0;
+    // Port hôte du DSP du Falcon (NeostMoira::dspHostCycles) : octet attendu si le cycle
+    // suivant prolonge le même opérande, et horloge du cœur à la fin du dernier cycle.
+    // Transitoire à l'intérieur d'une instruction, hors état (remis à zéro au chargement).
+    uint32_t    dspNextAddr  = 0;
+    moira::i64  dspStamp     = -1;
 };
 
 namespace {
@@ -743,13 +748,70 @@ public:
     // C'est l'horloge de la clé Cubase 2 (PAL16R8), qui voit CHAQUE cycle du CPU —
     // fetchs compris. Un seul test de bool quand aucune clé noire n'est branchée.
     void udsDone(moira::u32 a, int size) const { if (g_cur->bus->udsObserved && (size == 2 || !(a & 1))) g_cur->bus->udsCycle(a); }
-    moira::u8  read8 (moira::u32 a) const override { if (g_cur->bus->busFaultN(a, 1, false) && faultOrHalt(a, false, false, 1)) return 0; moira::u8 v; if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) v = moira::u8(readMste16Mhz(a, 1)); else { if (g_busDiagPage >= 0) busDiag('r', a, getClock()); v = g_cur->bus->read8(a); } latchDb8(v); udsDone(a, 1); return v; }
-    moira::u16 read16(moira::u32 a) const override { if (g_cur->bus->busFaultN(a, 2, false) && faultOrHalt(a, false, false, 2)) return 0; moira::u16 v; if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) v = readMste16Mhz(a, 2); else { if (g_busDiagPage >= 0) busDiag('R', a, getClock()); v = g_cur->bus->read16(a); } latchDb(v); udsDone(a, 2); return v; }
-    void write8 (moira::u32 a, moira::u8  v) const override { if (g_cur->bus->busFaultN(a, 1, true)) { if (faultOrHalt(a, true, false, 1)) return; } latchDb8(v); if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) { writeMste16Mhz(a, 1, v); udsDone(a, 1); return; } g_cur->bus->write8(a, v); udsDone(a, 1); }
-    void write16(moira::u32 a, moira::u16 v) const override { if (g_cur->bus->busFaultN(a, 2, true)) { if (faultOrHalt(a, true, false, 2)) return; } latchDb(v); if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) { writeMste16Mhz(a, 2, v); udsDone(a, 2); return; } g_cur->bus->write16(a, v); udsDone(a, 2); }
+
+    // ---- Port hôte du DSP56001 du Falcon ($FFA200-$FFA207) : cycles d'un port 8 bits ----
+    // Largeur. [B] Schéma Falcon030 rév. A (Atari Microsystems, 1992), lu sur image : feuille 11,
+    //   D31-D16 du MC68LC030 (U7) sont DATA15-DATA0 ; feuille 13, HD0-HD7 du DSP56001 (U38)
+    //   sont DATA8-DATA15, soit D24-D31, et HEN vient de XDSP_CS. [B] Service Guide C303062-001
+    //   § 2.1.8.5 : la GAL U44 produit le Chip Select du DSP et DSACK0. [B] MC68030 UM, 3e éd.,
+    //   § 7.2.1 et tableau 7-1 : DSACK0 seul = port de 8 bits, câblé sur D24-D31 ; un mot y
+    //   demande deux cycles, un mot long quatre. D'où DSACK_8 dans dsack() : Moira découpe
+    //   l'opérande et chaque octet arrive ici. [D] Hatari falcon/dsp.c:851-900 @ a03cd7c3
+    //   (« accessed by the 68030 in Byte mode ») : idem.
+    // Durée. [B] MC68030 UM § 7.2.8 : un cycle terminé par DSACKx dure au moins trois
+    //   horloges ; le processeur ajoute des attentes, une horloge à la fois, tant que DSACKx
+    //   n'est pas reconnu. Schéma feuille 11 (lu sur image) : STERM est tirée au +5 V par
+    //   R199, aucun cycle synchrone de deux horloges n'existe sur le Falcon. [B] UM § 11.6 : les tables
+    //   d'instructions supposent un cycle de deux horloges par opérande, et § 11.5 : les
+    //   attentes s'ajoutent au temps de l'instruction. Chaque octet coûte donc
+    //   kDspHostBusCycle horloges, moins les deux que la table compte déjà pour l'opérande.
+    // [F] Une attente par octet : quatre horloges au lieu des trois du minimum. Les équations
+    //   de U44 manquent et le DSP n'impose rien ([B] DSP56001 Data Sheet 1991, Host I/O
+    //   Timing, lignes 31-32 : HEN actif ou inactif ≥ 19 ns à 27 MHz). La valeur est la plus
+    //   petite que tolère le logiciel réel. Warum et Autowaschen Verboten (Lazer, 1993)
+    //   poussent leurs échantillons par des `move.w (a2)+,(a3)` déroulés, sans poignée de
+    //   main, vers une boucle DSP de 26 Tc par mot (P:$25A8-$25B0). Selon [B] UM § 11.6.1 et
+    //   11.6.6, cette instruction prend 6 horloges en cache (fea (An)+ 3, MOVE 4, recouvrement
+    //   1). La lecture de ST-RAM, asynchrone, ajoute au moins 1 horloge, et les deux octets du
+    //   port à trois horloges en ajoutent 4. Total : 11 horloges, soit 22 Tc, trop peu pour
+    //   la boucle DSP. Il manque au moins deux attentes par mot, en DRAM ou au port. NeoST
+    //   les met au port, seul endroit qui ne touche pas le reste du Falcon : Moira compte 8
+    //   horloges, plus 2 × 4 − 2, soit 14 horloges ou 28 Tc. Tranché par : les équations de
+    //   U44/U67/U68, ou une boucle `move.l (a0)+,$ffffa204.w` chronométrée sur un Falcon.
+    //   [D] Hatari falcon/dsp.c:871,897 @ a03cd7c3 ajoute M68000_WaitState(4) par octet après
+    //   le premier ; son profileur y mesure 11,6 horloges par `move.w (a1)+,(a3)` en cache
+    //   (Hmmm) et 21 par `move.l d0,$ffffa204.w` (Warum).
+    // Date. Les attentes sont payées AVANT l'accès : le DSP (Bus::wrDsp, Machine::syncDsp)
+    //   voit chaque octet à la fin de son propre cycle, TXL d'un `move.l` trois cycles après
+    //   TXH. Le reste de l'instruction (calcul d'adresse, lecture de la source) est compté
+    //   en bloc à la fin par Moira : la date garde ce retard-là ([F], au plus le temps de
+    //   table de l'instruction ; Hatari, qui fait tourner son DSP après l'instruction, le
+    //   garde entier).
+    static constexpr int kDspHostBusCycle = 4;   // horloges du 68030 par octet : 3 [B] + 1 [F]
+    static bool falconDspHost(moira::u32 a) {
+        return (a & 0xFFFFF8u) == 0xFFA200u && g_cur->bus->machine == MachineType::Falcon;
+    }
+    void dspHostCycles(moira::u32 a, int bytes) const {
+        // Un octet prolonge l'opérande précédent s'il suit l'octet précédent sans que
+        // l'horloge ait bougé : entre deux instructions, Moira compte toujours la table.
+        const bool more = a == g_cur->dspNextAddr && getClock() == g_cur->dspStamp;
+        const_cast<NeostMoira*>(this)->sync(kDspHostBusCycle * bytes - (more ? 0 : 2));
+    }
+    void dspHostDone(moira::u32 a, int bytes) const {
+        g_cur->dspNextAddr = a + moira::u32(bytes);
+        g_cur->dspStamp = getClock();
+    }
+    moira::u8 readDspHost8(moira::u32 a) const { dspHostCycles(a, 1); const moira::u8 v = g_cur->bus->read8(a); dspHostDone(a, 1); return v; }
+    moira::u16 readDspHost16(moira::u32 a) const { dspHostCycles(a, 2); const moira::u16 v = g_cur->bus->read16(a); dspHostDone(a, 2); return v; }
+
+    moira::u8  read8 (moira::u32 a) const override { if (g_cur->bus->busFaultN(a, 1, false) && faultOrHalt(a, false, false, 1)) return 0; moira::u8 v; if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) v = moira::u8(readMste16Mhz(a, 1)); else if (falconDspHost(a)) v = readDspHost8(a); else { if (g_busDiagPage >= 0) busDiag('r', a, getClock()); v = g_cur->bus->read8(a); } latchDb8(v); udsDone(a, 1); return v; }
+    moira::u16 read16(moira::u32 a) const override { if (g_cur->bus->busFaultN(a, 2, false) && faultOrHalt(a, false, false, 2)) return 0; moira::u16 v; if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) v = readMste16Mhz(a, 2); else if (falconDspHost(a)) v = readDspHost16(a); else { if (g_busDiagPage >= 0) busDiag('R', a, getClock()); v = g_cur->bus->read16(a); } latchDb(v); udsDone(a, 2); return v; }
+    void write8 (moira::u32 a, moira::u8  v) const override { if (g_cur->bus->busFaultN(a, 1, true)) { if (faultOrHalt(a, true, false, 1)) return; } latchDb8(v); if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) { writeMste16Mhz(a, 1, v); udsDone(a, 1); return; } if (falconDspHost(a)) { dspHostCycles(a, 1); g_cur->bus->write8(a, v); dspHostDone(a, 1); } else g_cur->bus->write8(a, v); udsDone(a, 1); }
+    void write16(moira::u32 a, moira::u16 v) const override { if (g_cur->bus->busFaultN(a, 2, true)) { if (faultOrHalt(a, true, false, 2)) return; } latchDb(v); if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) { writeMste16Mhz(a, 2, v); udsDone(a, 2); return; } if (falconDspHost(a)) { dspHostCycles(a, 2); g_cur->bus->write16(a, v); dspHostDone(a, 2); } else g_cur->bus->write16(a, v); udsDone(a, 2); }
     moira::u32 read32(moira::u32 addr) const override {
         if (getModel() == moira::CPUModel::M68030) {
             if (g_cur->bus->busFaultN(addr, 4, false) && faultOrHalt(addr, false, false, 4)) return 0;
+            // dsack() rend un port de 8 bits pour le DSP : Moira n'y fait pas de cycle long.
             const auto value = g_cur->bus->read32(addr);
             latchDb(moira::u16(value));
             return value;
@@ -781,6 +843,8 @@ public:
             //     E/S ST et TT, la cartouche et le VME ; les ports « OB »/« EB » sont des
             //     octets sur un port mot. Le nombre d'états d'attente n'y figure pas.
         }
+        // Falcon : le port hôte du DSP répond DSACK0 seul (cf. dspHostCycles).
+        if (falconDspHost(addr)) return moira::DSACK_8;
         return moira::DSACK_16;
     }
 
@@ -1901,6 +1965,7 @@ void Cpu68k::serialize(StateArchive& ar) {
     ar(state_->hblPinFired); ar(state_->vblPinFired);
     ar(quantumStartClock_); ar(quantumStartBus_);
     ar(instrStartClock_); ar(psgPrevInstrClock_); ar(aciaPrevInstrClock_);
+    if (ar.loading()) state_->dspStamp = -1;   // aucun opérande du port hôte en cours
 }
 
 // Cycles BUS écoulés depuis le début de l'instruction courante (cf. en-tête).

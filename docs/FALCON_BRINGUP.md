@@ -233,14 +233,50 @@ Horloges :
   huit au plus ([B] UM § 11.3.2.3.7, TDE à chaque créneau ; Hardware.28, 128 périodes par
   trame) ; l'enregistrement garde jusqu'à huit mots (`$FF8936`). `--falcon-ext-clock HZ`
   branche une horloge sur EXCLK.
-- Juges de la scène (corpus de la 3ᵉ passe, démos libres) : Hmmm (Escape 2001) et Warum
-  (Lazer) bloquent, Hatari a03cd7c3 les joue. Cause trouvée par `NEOST_DSP_TRACE` : des
-  rafales d'écritures du 68030 au port hôte sans poignée de main vont plus vite que la
-  boucle de lecture du DSP. Hmmm envoie ses échantillons par `move.w (A1)+,(A3)` vers
-  `$FFA206`, à 4 ou 7 unités par mot, contre 20 cycles du DSP (5 unités) par lecture ; un
-  mot est écrasé dans TX, le protocole se décale et le 68030 attend HF2 sans fin. Warum
-  écrase 34 des 512 mots envoyés à la ROM de bootstrap. Le coût d'un accès du 68030 au
-  port hôte n'est pas sourcé (item du TODO « Port hôte du DSP : coût d'un accès du 68030 »).
+- Juges de la scène (corpus de la 3ᵉ passe, démos libres) : Hmmm (Escape 2001), Warum et
+  Autowaschen Verboten (Lazer) envoient leurs mots au port hôte sans poignée de main ; le DSP
+  ne suit que si chaque accès du 68030 coûte ce qu'il coûte sur la machine. Voir
+  [Port hôte vu du 68030](#port-hôte-vu-du-68030).
+
+### Port hôte vu du 68030
+
+Le port est de 8 bits et chaque octet est un cycle de bus du 68030 (`Cpu68k.cpp`,
+`dsack()` et `dspHostCycles`) :
+
+- [B] Schéma rév. A, feuille 11 : D31-D16 du MC68LC030 sont DATA15-DATA0 ; feuille 13 :
+  HD0-HD7 du DSP sont DATA8-DATA15, soit D24-D31, et HEN vient de XDSP_CS. [B] Service Guide
+  § 2.1.8.5 : la GAL U44 produit le Chip Select du DSP et DSACK0. [B] MC68030 UM § 7.2.1 :
+  DSACK0 seul est un port de 8 bits sur D24-D31. Un `move.w` vers `$FFA206` fait deux cycles,
+  un `move.l` vers `$FFA204` quatre ($A204, TXH, TXM, TXL).
+- [B] MC68030 UM § 7.2.8 : un cycle terminé par DSACKx dure au moins trois horloges ; la
+  feuille 11 tire STERM au +5 V (R199), il n'y a pas de cycle synchrone de deux horloges.
+  Les tables du § 11.6, que suit Moira, comptent deux horloges par opérande ; le § 11.5 fait
+  ajouter les attentes au temps de l'instruction.
+- [F] Une attente par octet : quatre horloges au lieu de trois. C'est la plus petite valeur
+  qui laisse passer Warum et Autowaschen Verboten : leurs `move.w (a2)+,(a3)` déroulés
+  vont à une boucle DSP de 26 Tc par mot. Le UM donne 11 horloges (22 Tc) pour cette
+  instruction sans attente, lecture asynchrone de la ST-RAM comprise : il manque au moins
+  deux attentes par mot, en DRAM ou au port. NeoST les met au port, où elles ne touchent
+  rien d'autre. Tranché par les équations de U44/U67/U68 ou par une boucle chronométrée
+  sur un Falcon.
+- Le DSP est rattrapé à la fin du cycle de chaque octet. TXL d'un `move.l` arrive 14
+  horloges après le début de l'instruction, et non plus à son début. Le reste de
+  l'instruction (adresse, lecture de la source) est compté par Moira à la fin ; la date
+  garde ce retard ([F], au plus le temps de table de l'instruction).
+- Rapports mesurés, en Tc (32 MHz) par mot :
+
+  | Rafale | 68030 avant | 68030 après | DSP | Hatari a03cd7c3 |
+  | --- | ---: | ---: | ---: | ---: |
+  | `move.l (a0)+,$ffffa204.w` + `dbra` (Warum, Autowaschen) | 28 | 56 | 30 (ROM de bootstrap) | 120 |
+  | `move.w (a2)+,(a3)` en cache (Warum, Autowaschen) | 24 | 28 | 26 (P:$25A8) | — |
+  | `move.w (a1)+,(a3)` (Hmmm) | 16 / 28 | 28 / 40 | 20 | 23 / 40 |
+
+  Hatari : profileur, horloges du 68030 relevées sur Hmmm, Warum et UNGTO.PRG ; il simule
+  le chargement par la ROM de bootstrap au lieu de l'exécuter.
+- Gardes : `testFalconHostBusCycles` (selftest : durées et date de chaque octet) et le
+  cas 5 de `run_falcon_dsp.py` (512 mots à la ROM de bootstrap puis 200 `move.w` vers une
+  boucle de 26 Tc, sans poignée de main ; tourne aussi sous l'EmuTOS 512 Kio). Le cas 5
+  échoue sans ce coût, et aussi à trois horloges par octet.
 - Coût mesuré sur 3000 trames (50 s émulées) avec TOS 4.04, 4 Mio et sans disque, en
   headless, sur un Mac 8 Go chargé par d’autres agents :
 

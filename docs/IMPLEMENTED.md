@@ -264,7 +264,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   - `$FF8006` donne le moniteur mono, RGB, VGA ou TV (`--monitor`). MC68882 optionnelle (`--fpu`, cookie `_FPU`).
   - Disquette : lecture octet du DMA sans bus error ([A] relevés `fal_*_b`), densité HD par `$FF860E`, horloge FCCLK.
   - DSP56001 dans la machine :
-    - port hôte `$FFA200-$FFA207` ;
+    - port hôte `$FFA200-$FFA207`, port de 8 bits pour le 68030 (DSACK0, [B] schéma feuilles 11 et 13), quatre horloges par octet ([B] MC68030 UM § 7.2.8 + [F] une attente) et DSP rattrapé à la fin du cycle de chaque octet ; rafales sans poignée de main vérifiées (cas 5 de `run_falcon_dsp.py`, sous TOS 4.04 ou EmuTOS 512 Kio) ;
     - reset par IOA4 du PSG ([B] schéma feuille 2), oscillateur propre de 32 MHz ;
     - saut exact des boucles d'attente ;
     - TOS 4.04 y charge son noyau au démarrage. Sont vérifiés depuis des programmes AUTO : `Dsp_ExecBoot`, `Dsp_BlkUnpacked`, `Dsp_LoadProg` et `Dsp_LodToBinary` sur des `.LOD`, `Dsp_ExecProg`, `Dsp_SetVectors` sous charge (1000 mots reçus, 500 envoyés), `Dsp_IOStream`, `Dsp_BlkHandShake` (`run_falcon_dsp.py`).
