@@ -71,7 +71,7 @@ OPTIONS = {
     "neost_machine": ["auto", "st", "ste", "megast", "megaste", "tt", "falcon", "zx81"],
     "neost_tos": ["auto", "etos192us.img", "etos256fr.img", "missing.img", "../../etc/passwd"],
     "neost_ram": ["auto", "512k", "1m", "2m", "4m", "10m", "14m", "7m"],
-    "neost_tt_ram": ["0", "4m", "16m", "64m"],
+    "neost_tt_ram": ["0", "4m", "16m", "64m", "256m", "8m"],
     "neost_monitor": ["color", "mono", "ecl"],
     "neost_clock": ["host", "fixed"],
     "neost_autorun": ["enabled", "disabled"],

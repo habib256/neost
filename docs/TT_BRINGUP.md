@@ -30,7 +30,7 @@ de 8 Mio complète les 2 Mio de la carte mère (§ 2.2.4 du manuel de maintenanc
 La clé de configuration `tt_ram` et l’option `--tt-ram` acceptent
 `0`, `4m` ou `16m` (cartes d’Atari), et `32m`, `64m`, `128m` ou `256m` : cartes de tiers,
 jusqu’aux 256 Mio de la carte Storm (notice « Storm & Thunder info », deux barrettes EDO de
-128 Mio). Elegant Machinery (Evolution) en exige plus de 16. Le GUI n’en propose que 4 et 16. Pour diagnostiquer un arrêt, borner la trace à une
+128 Mio). Elegant Machinery (Evolution) en exige plus de 16. La page Memory du GUI et l’option `neost_tt_ram` du cœur libretro proposent toutes ces tailles ; Android et le web n’ont pas de TT-RAM. Pour diagnostiquer un arrêt, borner la trace à une
 trame.
 
 ```sh
@@ -216,6 +216,18 @@ demandent des relevés sur la carte TT.
 [Manuel du TTM195, §3](https://www.atarimania.com/documents/Atari-TTM195-Monitor-Service-Manual.pdf) ·
 [Fiche Atari PTC1426](https://www.atari-computermuseum.de/archiv/archiv/werbung/st/PTM_144_PTC_1426.pdf) ·
 [Atari Compendium, §4.62](https://info-coach.fr/atari/software/_development/Atari-Compendium.pdf)
+
+Pas de défilement fin ni de décalage de ligne STE sur le TT : [B] le manuel matériel du TT
+(p. 22-24 du PDF, relu par OCR le 2026-12-04) donne `$8200-$8263` à la vidéo TT et
+`$8264-$83FF` « reserved », sans `$820E/F` ; [D] Hatari `ioMemTabTT.c` @ `36a8acf0` (note de
+NP) dit de même. Le balayage TT de NeoST ne lit ni `$FF8265` ni `$FF820F`.
+
+Deux démos y exercent la palette par ligne, jugées fidèles au 2026-12-04
+([`CASE_STUDIES.md`](CASE_STUDIES.md#démos-falcon-et-tt-2026-12-04)) : Dynamite (Unit 17)
+choisit la TT moyenne et peint son égaliseur en réécrivant la couleur TT 1 sur ses 38 lignes
+du bas ; TT-Highres (tSCc) écrit seize couleurs par ligne 2 à 9 cycles de la grille après la
+fin du DE, soit 87 à 94 cycles avant la ligne visible suivante (marge [F], phases HDE non
+relevées).
 
 ### Bureau GEM en TT-medium
 

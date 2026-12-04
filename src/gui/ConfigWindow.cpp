@@ -346,6 +346,14 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
             ImGui::RadioButton("None", &ui.pendTtRamMiB, 0);
             ImGui::RadioButton("4 MB##tt", &ui.pendTtRamMiB, 4);
             ImGui::RadioButton("16 MB##tt", &ui.pendTtRamMiB, 16);
+            // Au-delà de 16 Mio : cartes de tiers (Machine::setTtRamSize, notice Storm).
+            // Elegant Machinery (Evolution) en exige plus de 16 (CASE_STUDIES.md).
+            for (int mib : {32, 64, 128, 256}) {
+                char label[32];
+                std::snprintf(label, sizeof label, "%d MB##tt", mib);
+                ImGui::RadioButton(label, &ui.pendTtRamMiB, mib);
+            }
+            ImGui::TextDisabled("Atari boards: 4 or 16 MB. 32 to 256 MB: third-party boards.");
             // Lecteur de disquette : HD 1,44 Mo avec l'AJAX (défaut) ou DD 720 Ko des
             // premiers TT (docs/TT_BRINGUP.md, « Lecteur de disquette DD ou HD »).
             ImGui::Separator();
