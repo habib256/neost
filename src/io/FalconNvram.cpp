@@ -29,21 +29,46 @@ bool FalconNvram::loadBatteryImage(std::string_view hex) {
     return true;
 }
 
+// Image d'usine de la RAM (octets 14-63). [C] TOS 4.02 $E021F8 additionne $0E..$3D.
+// [D] Disposition des préférences Atari : Hatari falcon/nvram.c @ 36a8acf0.
+// Mode vidéo de démarrage (octets 28-29, mot Vsetmode) :
+//  - VGA : $001A, 80 colonnes, VGA, 16 couleurs ;
+//  - RGB et TV : $010A | PAL, 80 colonnes, 16 couleurs, entrelacé. [C] EmuTOS
+//    bios/videl.h @ 05285e5 FALCON_DEFAULT_BOOT (VERTICAL | 80COL | 4BPP) ; [D] Hatari
+//    NvRam_Init @ a03cd7c3 pose de même VERTICAL et retire le bit VGA. Le bit PAL : [C]
+//    EmuTOS screen_init_mode et vfixmode le reprennent de la NVRAM ; NeoST le tire du bit 0
+//    de os_conf de la ROM, comme la fréquence d'un ST couleur (Hatari force 50 Hz).
+// [F] Le contenu réel d'une NVRAM sortie d'usine n'est pas relevé.
+std::array<uint8_t, 64> FalconNvram::factoryImage(bool vga, bool pal) {
+    std::array<uint8_t, 64> b{};
+    b[22] = 0x11;  // format de date et d'heure
+    b[23] = '.';
+    b[28] = vga ? 0x00 : 0x01;
+    b[29] = vga ? 0x1A : uint8_t(0x0A | (pal ? 0x20 : 0x00));
+    b[30] = 0x87;  // initiateur SCSI 7, sans arbitrage
+    uint8_t sum = 0;
+    for (unsigned i = 14; i < 62; ++i) sum += b[i];
+    b[62] = uint8_t(~sum);
+    b[63] = sum;
+    return b;
+}
+
 FalconNvram::FalconNvram() {
+    bytes_ = factoryImage(true, false);
     bytes_[10] = 0x20;  // diviseur en marche, quartz interne 32 768 Hz
     bytes_[11] = 0x06;  // données binaires, 24 heures (attendu par TOS 4)
     bytes_[13] = 0x80;  // VRT : pile en état
+}
 
-    // Image initiale du profil VGA. [C] TOS 4.02 $E021F8 additionne $0E..$3D.
-    // [D] Disposition des préférences Atari : Hatari falcon/nvram.c @ 36a8acf0.
-    bytes_[22] = 0x11;  // format de date et d'heure
-    bytes_[23] = '.';
-    bytes_[29] = 0x1A;  // 80 colonnes, VGA, 16 couleurs
-    bytes_[30] = 0x87;  // initiateur SCSI 7, sans arbitrage
-    uint8_t sum = 0;
-    for (unsigned i = 14; i < 62; ++i) sum += bytes_[i];
-    bytes_[62] = uint8_t(~sum);
-    bytes_[63] = sum;
+bool FalconNvram::applyFactoryVideo(bool vga, bool pal) {
+    bool factory = false;
+    for (const auto& img : {factoryImage(true, false), factoryImage(false, false), factoryImage(false, true)})
+        factory = factory || std::equal(img.begin() + 14, img.end(), bytes_.begin() + 14);
+    if (!factory) return false;
+    const auto want = factoryImage(vga, pal);
+    if (std::equal(want.begin() + 14, want.end(), bytes_.begin() + 14)) return false;
+    std::copy(want.begin() + 14, want.end(), bytes_.begin() + 14);
+    return true;
 }
 
 namespace {

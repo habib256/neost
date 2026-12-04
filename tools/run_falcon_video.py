@@ -65,6 +65,11 @@ BORDERS = {("vga", 0x001A): (0, 0), ("vga", 0x0119): (16, 16), ("vga", 0x0192): 
            ("rgb", 0x006B): (16, 56), ("rgb", 0x00A2): (28, 72), ("rgb", 0x0028): (82, 118),
            ("tv", 0x0022): (40, 58)}
 # 59 : NTSC à 59,94 Hz arrondi par défaut dans « @ NN Hz » selon le mode.
+# Tables PAL de TOS 4.04 (RGB et TV à 50 Hz, NVRAM d'usine PAL) : HBB de la seconde
+# demi-ligne différent, bordure droite plus large de 1 à 2 pixels (relevé du 2026-12-04).
+BORDERS_PAL = {("rgb", 0x0022): (40, 60), ("rgb", 0x002A): (80, 121), ("rgb", 0x0064): (8, 28),
+               ("rgb", 0x006B): (16, 57), ("rgb", 0x00A2): (28, 72), ("rgb", 0x0028): (82, 119),
+               ("tv", 0x0022): (40, 60)}
 RATES = {"vga": {60}, "rgb": {50, 59, 60}, "tv": {50, 59, 60}}
 
 
@@ -255,11 +260,12 @@ def main():
                 if rate not in RATES[monitor]:
                     ok = False
                     desc += f"; {rate} Hz not in {sorted(RATES[monitor])}"
-                if found and (monitor, mode) in BORDERS:
+                table = BORDERS_PAL if rate == 50 else BORDERS
+                if found and (monitor, mode) in table:
                     seen = (found[0], W - found[0] - w)
-                    if seen != BORDERS[(monitor, mode)]:
+                    if seen != table[(monitor, mode)]:
                         ok = False
-                        desc += f"; borders {seen} instead of {BORDERS[(monitor, mode)]}"
+                        desc += f"; borders {seen} instead of {table[(monitor, mode)]}"
                 fails += not ok
                 print(f"{'PASS' if ok else 'FAIL'}: {rom.name} {monitor} mode ${mode:04X} "
                       f"({w}x{h}, {bpp} bpp) -> {W}x{H} [{hz}], {desc}")

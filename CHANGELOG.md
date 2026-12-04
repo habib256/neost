@@ -141,6 +141,13 @@
   la condition inverse, son ordre natif étant l'inverse de celui de NeoST) ; leurs mots sont
   échangés à la lecture comme à l'écriture. Test : lecture
   et écriture d'un secteur d'une telle image (`tests/falcon_ide_logic.cpp`).
+- **NVRAM d'usine du Falcon selon le moniteur et la région.** Les préférences par défaut
+  portaient toujours le mode VGA sans bit PAL : sur RGB, TOS 4.04 démarrait en NTSC. Tant
+  que la RAM du DS1287 garde une image d'usine, chaque reset y pose `$001A` (VGA, mono) ou
+  `$010A` avec le bit PAL de `os_conf` (RGB, TV ; [C] EmuTOS `FALCON_DEFAULT_BOOT`). TOS
+  4.04 sur RGB : 50 Hz (841 × 566) ; EmuTOS US : 60 Hz ; EmuTOS FR sur TV : 50 Hz. Les
+  bordures PAL ont leur table dans `run_falcon_video.py` (droite plus large de 1 à 2
+  pixels) ; test dans `tests/falcon_nvram_logic.cpp`.
 
 ## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
 

@@ -220,10 +220,15 @@ bordures diffèrent ([VD2] et [VD3] de `HATARI_DIVERGENCES.md`) :
 | `$00A2` RGB, ST basse | 28 + 320 + 72 | 1 + 320 + 3 |
 
 En RGB, la fenêtre de NeoST couvre 840 pixels à 16 MHz, soit 52,4 µs, la partie visible
-d’une ligne de télévision ; celle de Hatari 46 µs. Les modes RGB tournent ici en NTSC :
-la NVRAM par défaut porte les préférences VGA, sans le bit PAL, et `Vsetmode` recopie ce
-bit du mode courant ([C] EmuTOS `vfixmode`). Hatari démarre en PAL. Les lignes de
-bordure haute et basse diffèrent donc (27 et 18 contre 40 et 43).
+d’une ligne de télévision ; celle de Hatari 46 µs.
+
+NVRAM d’usine : tant qu’aucune image de pile n’est chargée et qu’aucun Setprefs ne l’a
+changée, son mot vidéo suit le moniteur câblé et la région de la ROM, à chaque reset.
+VGA (et mono) : `$001A`. RGB et TV : `$010A`, plus le bit PAL si le bit 0 de `os_conf`
+est posé ([C] EmuTOS `FALCON_DEFAULT_BOOT` ; `screen_init_mode` et `vfixmode` reprennent
+le bit PAL de la NVRAM). TOS 4.0x (`os_conf` `$00FF`) et EmuTOS FR démarrent donc en PAL
+sur RGB, EmuTOS US en NTSC. [D] Hatari pose toujours 50 Hz. [F] Le contenu d’une NVRAM
+sortie d’usine n’est pas relevé.
 
 ## EmuTOS 512 Kio
 

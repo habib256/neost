@@ -1808,6 +1808,16 @@ void Bus::resetFalconIo(bool cold) {
     // [B] Schéma Falcon030 rév. A feuille 2 : RESET du DS1287 (U64, broche 18) sur le RC
     // de mise sous tension, pas sur le reset système ; le bouton reset n'y touche pas.
     if (cold) falconNvram_.reset();
+    {
+        // Préférences d'usine selon le moniteur câblé et la région de la ROM (os_conf bit 0,
+        // [C] en-tête TOS), tant qu'aucune image de pile ni aucun Setprefs ne les a
+        // remplacées. À chaque reset : les frontaux choisissent moniteur et ROM après la
+        // construction de la machine, puis la remettent à zéro à chaud.
+        const bool pal = rom.size() > 0x1D && (rom[0x1D] & 1);
+        const FalconMonitor mon = falconMonitorType();
+        // Mono : [C] vfixmode rend ST haute quel que soit le mot ; l'image VGA reste.
+        falconNvram_.applyFactoryVideo(mon == FalconMonitor::Vga || mon == FalconMonitor::Mono, pal);
+    }
     ioFaultBuilt_ = false;
     // Bit 6 (démarrage à chaud) : TOS le pose une fois la mémoire validée et le relit
     // au reset suivant pour sauter le test mémoire. [D] Hatari stMemory.c:291-296
