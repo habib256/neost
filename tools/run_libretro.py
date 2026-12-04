@@ -1113,6 +1113,102 @@ def case_hard_disk_state(module, work):
     return f"state {len(after)} bytes; write undone by an earlier state, carried to another player"
 
 
+# C:\AUTO\DRV.PRG : Drvmap() (BIOS 10) rangé en $600, puis « DRV! » en $604. Le banc lit
+# la RAM : C: (bit 2) et D: (bit 3) montés par EmuTOS depuis les disques durs.
+DRVMAP_PRG = (SUPER + [0x3F3C, 0x000A, 0x4E4D, 0x548F,          # Drvmap()
+                       0x21C0, 0x0600,                         # move.l d0,$600.w
+                       0x21FC, 0x4452, 0x5621, 0x0604] + LOOP)  # move.l #'DRV!',$604.w
+
+
+def drvmap(c):
+    ram = c.ram()
+    import struct
+    return struct.unpack(">I", ram[0x600:0x604])[0] if ram[0x604:0x608] == b"DRV!" else None
+
+
+def emutos512_core(module, work, machine, options=None):
+    """Cœur avec EmuTOS 512 Kio (TT ou Falcon) ; None si la ROM n'est pas déposée."""
+    from libretro_frontend import Core
+    if not (ROOT / "roms" / "etos512us.img").is_file():
+        return None, None
+    system, saves, media = sandbox(work)
+    shutil.copy(ROOT / "roms" / "etos512us.img", system / "neost" / "etos512us.img")   # avant l'inventaire
+    opts = {"neost_machine": machine, "neost_ram": "4m", "neost_tos": "etos512us.img"}
+    opts.update(options or {})
+    return Core(module, system, str(saves), opts, 3, 0), media
+
+
+def swap_pairs(data):
+    out = bytearray(data)
+    out[0::2], out[1::2] = data[1::2], data[0::2]
+    return bytes(out)
+
+
+def case_scsi_targets(module, work):
+    """TT : une liste .m3u de deux disques SCSI monte les cibles 0 et 1 (copie privée
+    chacune) ; EmuTOS en fait C: et D:. L'état se reprend avec les deux calques."""
+    c, media = emutos512_core(module, work, "tt")
+    if c is None:
+        return "skipped: roms/etos512us.img absent"
+    prg = media / "DRV.PRG"
+    write_prg(prg, DRVMAP_PRG)
+    write_hard_disk(media / "Boot.scsi", {"AUTO/DRV.PRG": prg.read_bytes()})
+    write_hard_disk(media / "Data.scsi", {"DATA.TXT": b"data\r\n"})
+    (media / "tt.m3u").write_text("Boot.scsi\nData.scsi\n")
+    assert c.load(media / "tt.m3u"), c.messages
+    msg = c.messages[0]
+    assert "TT030" in msg and "SCSI hard disk Boot.scsi" in msg and "Data.scsi (ID 1)" in msg, msg
+    c.run(1500)
+    drives = drvmap(c)
+    assert drives is not None, "C:\\AUTO\\DRV.PRG did not run"
+    assert drives & 0b1100 == 0b1100, f"Drvmap ${drives:X}: C: and D: expected"
+    copies = sorted(p.parent.parent.name for p in
+                    (work / "saves" / "neost" / "harddisks").glob("by-image/*/img-*/img-*.scsi"))
+    assert copies == ["Boot.scsi", "Data.scsi"], copies
+    blob = c.save_state()
+    assert blob and c.load_state(blob), "state with two SCSI targets refused"
+    c.close()
+    return f"{msg} | Drvmap ${drives:X}, two private copies, state replayed"
+
+
+def case_falcon_ide(module, work):
+    """Falcon : `.ide` va au port IDE. Une liste .m3u monte le maître (ordre du disque, vu
+    « croisé » d'un PC) et l'esclave (format du 68030, reconnu) ; EmuTOS lance C:\\AUTO du
+    maître. Écritures dans le calque porté par l'état ; la copie privée les reçoit à la
+    fermeture, dans l'ordre du disque. Sortie écoutée « haut-parleur interne » choisie au
+    passage (option neost_falcon_output)."""
+    c, media = emutos512_core(module, work, "falcon", {"neost_falcon_output": "speaker"})
+    if c is None:
+        return "skipped: roms/etos512us.img absent"
+    pattern = (b"NEOST-IDE-OVERLAY" * 31)[:512]
+    sector = (2 + 1000) * 512
+    prg = media / "HDW.PRG"
+    write_prg(prg, hd_writer_prg(pattern))
+    master = media / "Master.ide"
+    write_hard_disk(master, {"AUTO/HDW.PRG": prg.read_bytes()})
+    master.write_bytes(swap_pairs(master.read_bytes()))   # ordre du disque : vu « croisé » d'un PC
+    write_hard_disk(media / "Slave.ide", {"DATA.TXT": b"data\r\n"})
+    (media / "falcon.m3u").write_text("Master.ide\nSlave.ide\n")
+    assert c.load(media / "falcon.m3u"), c.messages
+    msg = c.messages[0]
+    assert "Falcon030" in msg and "IDE master Master.ide" in msg and "IDE slave Slave.ide" in msg, msg
+
+    def copy_of(name):
+        f, = (work / "saves" / "neost" / "harddisks").glob(f"by-image/{name}/img-*/img-*.ide")
+        return f
+
+    c.run(1800)
+    assert pattern in c.ram(), "C:\\AUTO\\HDW.PRG did not write and read back its sector"
+    assert copy_of("Master.ide").read_bytes()[sector:sector + 512] == bytes(512), \
+        "the private copy was written during the session"
+    blob = c.save_state()
+    assert blob and c.load_state(blob), "state with two IDE units refused"
+    c.close()
+    assert copy_of("Master.ide").read_bytes()[sector:sector + 512] == swap_pairs(pattern), \
+        "the writes did not reach the copy when the content closed"
+    return f"{msg} | sector written through the overlay, copy updated on close"
+
+
 def case_touch_pointer(module, work):
     """Option « Touch moves the GEM pointer » : un double tap sur l'icône du lecteur A du
     bureau EmuTOS ouvre sa fenêtre (zone blanche unie au milieu de l'écran)."""

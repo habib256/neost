@@ -2,6 +2,16 @@
 
 ## 2026-12-04 — TT030 et Falcon030 : restes des lots
 
+- **Disques durs multiples et IDE dans le cœur libretro.** Les images de disque dur d'une
+  liste `.m3u` vont, dans l'ordre, aux cibles 0 à 6 du 5380 (TT, Falcon), 0 à 7 de l'ACSI
+  ailleurs, et `.ide` au port IDE du Falcon (maître puis esclave) ; le reste de la liste
+  forme la liste des disquettes. Chaque disque a sa copie privée, son calque d'écriture et sa
+  base dans l'état. Une liste plutôt qu'un sous-système libretro : elle se charge et se partage
+  comme un contenu ordinaire. `.scsi` demande le TT, `.ide` le Falcon en machine automatique.
+  Option *Falcon030 sound heard* (casque, moniteur, haut-parleur interne), hors état, comme
+  `--falcon-output`. Cas `scsi_targets` (C: et D: vus par EmuTOS sur TT, deux copies, état
+  repris) et `falcon_ide` (maître dans l'ordre du disque, esclave au format du 68030, secteur
+  écrit par le calque puis rendu à la copie à la fermeture) de `tools/run_libretro.py`.
 - **Modem Hayes sur Modem 2.** Le modem parle désormais à un port (`ModemPort`) : l'USART
   d'un MFP ou un canal du SCC. `--modem-port modem2` le branche sur le canal B du SCC du
   Mega STE, du TT et du Falcon. La porteuse pose l'entrée /DCD du canal, que le SCC forçait

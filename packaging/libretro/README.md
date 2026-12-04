@@ -55,7 +55,7 @@ empty, and with run-ahead each step is heard once.
 | File | What happens |
 |---|---|
 | `.st`, `.msa`, `.dim`, `.stx` (Pasti), `.ipf` | Inserted in drive A. Other disks of the same game in the same folder (`Disk 1 of 3`, `_a`/`_b`) join a playlist. |
-| `.m3u` | A playlist, one disk per line; `disk.st|Label` names it. |
+| `.m3u` | A playlist, one disk per line; `disk.st|Label` names it. Hard disk images in the list mount on targets 0, 1, 2… of their bus, in order, and stay out of the floppy playlist. |
 | `.prg`, `.tos`, `.app`, `.gtp`, `.ttp` | Its folder becomes drive C:, and the program starts by itself. |
 | `.hd`, `.vhd`, `.raw`, `.acsi`, `.scsi` | A raw sector image on target 0. TT uses SCSI by default. The other machines use ACSI. The extensions `.acsi` and `.scsi` select the bus explicitly, and `.scsi` selects a TT when the machine is automatic. Writes stay in save states and reach the private copy in `saves/neost/harddisks/` when you close the content. |
 | `.stc` | A cartridge. |

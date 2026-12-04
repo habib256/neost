@@ -231,7 +231,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   - Lignes GPIP3/5/7 re-dérivées au chargement, sans front ; calques IDE dans les états autonomes ; retour arrière refusé avec un disque IDE ou SCSI monté.
   - Juges : `tools/run_falcon_state.py` (empreintes après reprise identiques à l'exécution continue ; reprises au pas près dans une commande IDE, un DMA SCSI, un DMA son, le DSP en exécution), `--state-test-steps` et `--state-test-when` du headless, `neost-fuzz-state` (étage Falcon), selftest.
   - [Détail](FALCON_BRINGUP.md#sauvegardes-détat)
-- **Falcon030, interfaces** (2026-12-04) : GUI (coprocesseur et modèle, moniteur, IDE maître et esclave, SCSI, clés `falcon_monitor=`, `fpu_model=`, `ide=`, `ide2=` relues par `--from-cfg`) ; cœur libretro (machine Falcon030, moniteur, coprocesseur, NVRAM en SAVE_RAM, disque dur sur le 5380). [Détail](FALCON_BRINGUP.md#interfaces)
+- **Falcon030, interfaces** (2026-12-04) : GUI (coprocesseur et modèle, moniteur, IDE maître et esclave, SCSI, clés `falcon_monitor=`, `fpu_model=`, `ide=`, `ide2=` relues par `--from-cfg`) ; cœur libretro (machine Falcon030, moniteur, coprocesseur, sortie écoutée, NVRAM en SAVE_RAM, disque dur sur le 5380, `.ide` au port IDE, disques multiples par liste `.m3u`). [Détail](FALCON_BRINGUP.md#interfaces)
 - **Falcon030, port IDE et horloge** (2026-12-04) :
   - IDE `$F00000-$F0003F` : maître et esclave ATA sur images brutes (`--ide`, `--ide2`), d'après le brouillon ATA-1 X3T10/791D rév. 4c [B]. IDENTIFY, READ/WRITE SECTORS et MULTIPLE, SET MULTIPLE, VERIFY, SEEK, RECALIBRATE, INITIALIZE, DIAGNOSTIC, READ/WRITE BUFFER, énergie, SET FEATURES ; SRST, nIEN ; esclave absent selon la méthode 1 d'ATA-2/3.
   - Câblage [B] du schéma rév. A : registre sur A4-A2, CS1 sur A5, registres 8 bits aux adresses impaires, données en cycles 16 bits sans croisement (le support est retourné par paires vu du 68030), INTRQ en ET avec le FDC sur GPIP5, RESET- tenu par IOA7 du PSG.
@@ -689,7 +689,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
 - **DMAC SCSI du TT** (2026-12-04). b et z effacés à la lecture, DMA coupé sur erreur de bus et en fin de compte. [Banc](TT_BRINGUP.md#registre-de-contrôle-du-dmac-et-cibles-multiples)
 - **Ring Indicator du TT** (2026-12-04). GPIP3 du second MFP, actif bas, par `Machine::setTtRingIndicator`. [Source](TT_BRINGUP.md#ports-série-serial-1-serial-2-et-modem-2)
 - **Cible SCSI-2 du TT** (2026-12-04). START STOP UNIT, VERIFY(10), MODE SENSE 03h et 3Fh, MESSAGE REJECT des messages étendus. [Détail](TT_BRINGUP.md#commandes-et-messages-de-la-cible)
-- **Sept cibles SCSI** (2026-12-04). Headless, `neost.cfg` et interface ; pas encore libretro. [Détail](TT_BRINGUP.md#registre-de-contrôle-du-dmac-et-cibles-multiples)
+- **Sept cibles SCSI** (2026-12-04). Headless, `neost.cfg`, interface et libretro (liste `.m3u`). [Détail](TT_BRINGUP.md#registre-de-contrôle-du-dmac-et-cibles-multiples)
 - **MC68881 sur demande** (2026-12-04). `--fpu 68881` sur TT et Falcon ; MC68882 par défaut. Cadre FSAVE de 24 ou 56 octets. [Source](TT_BRINGUP.md#coprocesseur)
 - **Ports série du TT** (2026-12-04). Captures de Serial 1 et Serial 2, modem Hayes sur Serial 1 ou sur Modem 2 (DCD, DTR, appel entrant sur RI). [Banc](TT_BRINGUP.md#ports-série-serial-1-serial-2-et-modem-2)
 - **Frontends du TT** (2026-12-04). NVRAM dans libretro, lecteur DD ou HD dans l'interface, `neost.cfg` et libretro. [Détail](TT_BRINGUP.md#lecteur-de-disquette-dd-ou-hd)

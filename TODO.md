@@ -13,7 +13,6 @@ la TT-RAM, le SCSI et la reprise. Les extensions Falcon restent au § 10.
 
 | Priorité et état | Chantier | Critère de clôture |
 | --- | --- | --- |
-| **P2 ⭘** | **Cibles SCSI 1 à 6 dans libretro** | Le contenu libretro ne monte que la cible 0 (headless, `neost.cfg` et GUI en montent sept). Choisir un format de contenu (liste de disques durs ou sous-système) avant de porter copies privées et bases d’état des autres cibles. |
 | **P3 ⭘** | **Haut-parleur interne du TT** | [B] Manuel matériel p. 25 : PA6 du PSG à 0 coupe le haut-parleur interne. Le mélange de l'hôte ne rend que la sortie ligne ; il manque une sortie « haut-parleur » choisissable, comme `--falcon-output` sur Falcon. |
 | **P3 ⭘** | **Octets vides des E/S du TT** | `$FF8716-871F`, `$FF8C16-8C1F`, `$FF8C88-8C8F`, `$FF820B/0C/8261/8266-827F` : Hatari rend `$00` [D], NeoST n’est pas relevé. Ne rien changer sans source ≥ D notée comme telle. |
 | **P2 ⏸ schéma** | **Retard XSINT → TAI sur TT** | [B] Schéma f. 3 : U309 (74LS164) cadencé par CLK2, QH sur TAI. Les entrées A/B et la seconde entrée de U907C ne se lisent pas sur le scan. Un scan plus fin ou une sonde sur TAI fixera la polarité et le sort d’une trame en boucle. |
@@ -554,7 +553,7 @@ profils par jeu, triches, options du joueur, shaders GLSL et sortie RF. Jugé pa
 « Cœur libretro ») ; un zip par hôte sort de `release.yml` (jobs `libretro*`). État et
 règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libretro/README.md`.
 
-- **Falcon030 dans RetroArch** · P2 ⭘ — le cœur démarre le Falcon et rejoue ses états à l'identique (`run_libretro.py`, cas `falcon_state`), mais rien n'a tourné dans un vrai RetroArch. Un état Falcon pèse ~10 Mo avec la réserve de l'image du VIDEL (contre ~2 Mo sur ST) : coût de l'anticipation et du retour arrière à mesurer (`--budget`, mesures de `docs/LIBRETRO.md`). Le contenu IDE attend une extension (§ 10, « Stockage Falcon »).
+- **Falcon030 dans RetroArch** · P2 ⭘ — le cœur démarre le Falcon et rejoue ses états à l'identique (`run_libretro.py`, cas `falcon_state`), mais rien n'a tourné dans un vrai RetroArch. Un état Falcon pèse ~10 Mo avec la réserve de l'image du VIDEL (contre ~2 Mo sur ST) : coût de l'anticipation et du retour arrière à mesurer (`--budget`, mesures de `docs/LIBRETRO.md`). Disques IDE et SCSI multiples (`.ide`, listes `.m3u`) passés au banc seulement.
 - **Le module dans un vrai RetroArch : Pi, Android, Windows, Linux** · P1 ⭘ — passé le 2026-11-25
   sur **macOS** (RetroArch 1.22.2 Metal, M1, `tools/retroarch_try.sh`) : chargement natif,
   autorun de Bubble Ghost (STX), options en français, géométrie 320 × 200 à 1,6 annoncée
@@ -790,13 +789,12 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   - les interruptions hôte sous charge (tranche de 64 unités [F], à éprouver avec `Dsp_InStream` ou un programme à `Dsp_SetVectors`) ;
   - le SSI entre DSP et matrice sous TOS (`Dsp_*` avec `devconnect`), et un dump sonore contre l'oracle Hatari a03cd7c3 ;
   - l'ordre DSP/MFP à l'IACK de niveau 6 (équations du GAL U44, [F]).
-  - le choix de la sortie écoutée (casque, moniteur, haut-parleur coupé par XSPKON) dans le GUI, `neost.cfg` et le cœur libretro ; seul le headless l'offre (`--falcon-output`).
+  - le choix de la sortie écoutée (casque, moniteur, haut-parleur coupé par XSPKON) dans le GUI et `neost.cfg` ; le headless (`--falcon-output`) et le cœur libretro l'offrent.
 - **SCSI du Falcon** · P2 ◐ — le 5380 répond par le DMA ST ([guide](docs/FALCON_BRINGUP.md#disque-scsi), `run_falcon_scsi.py`). Restent :
   - les valeurs [F] : débit de 2 Mo/s (plafond du Service Guide), rafales du SDMA, adresse de fin +16 reprise de Hatari, bits d'état de `$FF860E/F` (DISKCHNG, MDET1/2) ;
   - un pilote réel (HDDRIVER, AHDI) sur une image de travail, dès qu'un média privé est fourni.
 - **Câblage d'entrées Falcon restant** · P3 ◐ — GPIP1 est détaché de DCD et vaut l'ACK de l'imprimante ([B] schéma rév. A feuille 2, IO1 sur PRTACK), au repos haut faute de modèle. Il reste à suivre jusqu'à sa source le fil d'IO2 (« MIDI » selon le Service Guide § 2.3.3.2). Les bits 2-3 de `$FF8007` (blitter à 16 MHz) ne sont pas lus. Le TOS 2.07 Sparrow lit-il le moniteur sur GPIP7 ? Hatari le fait.
 - **Stockage Falcon** · P2 ◐ — l'IDE est fait ([guide](docs/FALCON_BRINGUP.md#disque-ide), `run_falcon_ide.py`). Restent :
-  - le contenu IDE du cœur libretro : une extension dont les octets sont dans l'ordre du disque (le GUI et le headless montent déjà l'IDE ; libretro envoie les images de disque dur au 5380) ;
   - images au format du 68030 : détectées par leur table de partitions ; restent une option pour forcer l'ordre (comme `--ide-swap` chez Hatari) et le décompte des partitions GEMDOS d'une telle image ;
   - ATAPI (CD-ROM, commandes A0h/A1h), hors périmètre de l'ATA-1 ;
   - les valeurs [F] : délais de BSY, bus flottant sans disque (Hatari lit 00h aux registres et $FF à l'octet pair, ce qui retarde de 3 s le démarrage d'EmuTOS : [guide](docs/FALCON_BRINGUP.md#emutos-512-kio)), mode MULTIPLE après SRST. Une capture DIOR-/INTRQ sur un Falcon les trancherait. Le SCSI a son propre item.
