@@ -13,7 +13,7 @@ la TT-RAM, le SCSI et la reprise. Les extensions Falcon restent au § 10.
 
 | Priorité et état | Chantier | Critère de clôture |
 | --- | --- | --- |
-| **P3 ⭘** | **Octets vides des E/S du TT** | `$FF8716-871F`, `$FF8C16-8C1F`, `$FF8C88-8C8F`, `$FF820B/0C/8261/8266-827F` : Hatari rend `$00` [D], NeoST n’est pas relevé. Ne rien changer sans source ≥ D notée comme telle. |
+| **P3 ⏸ matériel** | **Octets vides des E/S du TT** | `$FF8716-871F`, `$FF8C16-8C1F`, `$FF8C88-8C8F`, `$FF820B/0C/8261/8266-827F`. Relevé le 2026-12-04 au 68030 : aucune erreur de bus ; NeoST rend `$FF`, sauf `$FF8261` (`$00`). Hatari a03cd7c3 rend `$00` partout, mais son commit `f3e908da` dit des registres vidéo « for TT, use the same behaviour as Falcon for now (not verified) », et les plages SCSI/SCC (`b7dd0579`, `ac44c49f`) ne citent aucune mesure : pas de source pour changer. Tranche : une lecture sur un TT. |
 | **P2 ⏸ schéma** | **Retard XSINT → TAI sur TT** | [B] Schéma f. 3 : U309 (74LS164) cadencé par CLK2, QH sur TAI. Les entrées A/B et la seconde entrée de U907C ne se lisent pas sur le scan. Un scan plus fin ou une sonde sur TAI fixera la polarité et le sort d’une trame en boucle. |
 | **P2 ⏸ matériel** | **Diviseur du son DMA du TT** | Horloge CLK16F [B], diviseurs /640 [D] Hatari : mesurer 50 337 Hz contre 50 066 Hz à la sortie audio d’un TT. |
 | **P1 ⏸ pilote** | **Compatibilité LocalTalk** | Rejouer une session avec un pilote LocalTalk tiers. Les cartouches du banc échangent RTS, CTS et données LLAP après sélection du LAN. La réception d’une trame interrompue et les collisions restent à comparer au réseau physique. |
