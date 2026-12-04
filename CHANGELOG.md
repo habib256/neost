@@ -1,5 +1,19 @@
 # Changelog — NeoST
 
+## 2026-12-04 — Cache du TT après un DMA SCSI
+
+- **Rafale de remplissage des caches réservée à la TT-RAM.** Sous TOS 3.06, MetaDOS 2.60
+  (`CDARGEN.BOS`) et `FALCON.BOS` lisaient sur le CD-ROM SCSI un mot long du secteur
+  précédent. TOS pose CACR `$3919` ; le chemin SCSI du pilote ne vide pas le cache après un
+  DMA (seul son chemin ACSI le fait), mais la ligne périmée venait d'une rafale que Moira
+  lançait depuis toute mémoire de 32 bits. [B] Schéma C301762-001 f. 1 et 11 : CBACK ne
+  vient que de la carte TT FAST RAM ; [B] MC68030 UM § 6.1.3 : sans CBACK, une seule entrée ;
+  [D] Hatari `memory.c @ a03cd7c3` d'accord. Nouveau délégué `cback` de Moira (défaut =
+  comportement amont), surchargé pour le TT ; consigné dans `NEOST_VENDOR.md` et
+  `CPU_SWAP_GATE.md`. Les deux pilotes lisent le témoin exact sous TOS 3.06, avec ou sans
+  TT-RAM. Garde `testTtCback` ; cas dans `CASE_STUDIES.md`. Le pilote reste non cohérent
+  ([F] sur le fer, tranché par un vrai TT).
+
 ## 2026-12-04 — GUI, configuration et paquets du TT et du Falcon
 
 - **Bisect à travers `tt-falcon`.** `tools/bisect_build.sh`, pour `git bisect run`,

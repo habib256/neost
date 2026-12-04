@@ -115,7 +115,8 @@ ICache::refresh()
 bool
 ICache::burstEnabled(u32 phys) const
 {
-    return getLayout() == Layout::M68030 && (moira.reg.cacr & CACR::IBE) && portSize(moira.dsack(phys)) == 4;
+    return getLayout() == Layout::M68030 && (moira.reg.cacr & CACR::IBE) && portSize(moira.dsack(phys)) == 4
+        && moira.cback(phys);
 }
 
 void
@@ -215,7 +216,8 @@ DCache::refresh()
 bool
 DCache::burstEnabled(u32 phys) const
 {
-    return getLayout() == Layout::M68030 && (moira.reg.cacr & CACR::DBE) && portSize(moira.dsack(phys)) == 4;
+    return getLayout() == Layout::M68030 && (moira.reg.cacr & CACR::DBE) && portSize(moira.dsack(phys)) == 4
+        && moira.cback(phys);
 }
 
 void

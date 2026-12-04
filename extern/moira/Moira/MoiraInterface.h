@@ -159,6 +159,22 @@ MOIRA_DEFAULT(u8 dsack(u32 addr) const, return DSACK_16;)
  */
 MOIRA_DEFAULT(bool ciin(u32 addr) const, return false;)
 
+/** @brief Indicates whether the addressed device acknowledges a cache burst (68030)
+ *
+ * If burst filling is enabled (IBE or DBE in the CACR), the 68030 asserts CBREQ
+ * on a cache miss. The remaining longwords of the line are fetched only if the
+ * device terminates the cycle with STERM and asserts CBACK. Otherwise, the miss
+ * loads a single longword entry. The 68030 ignores CBACK in cycles terminated
+ * with DSACKx, so a 32-bit asynchronous port never bursts either.
+ *
+ * The CPU calls this function on a cache miss of a 68030 model that would
+ * start a burst fill from a 32-bit port. The default implementation
+ * acknowledges every burst request.
+ *
+ * @param addr  The physical address of the bus cycle
+ */
+MOIRA_DEFAULT(bool cback(u32 addr) const, return true;)
+
 /** @brief Indicates whether the addressed device accepts the write cycle of TAS
  *
  * TAS reads a byte, sets bit 7 and writes the byte back in an indivisible

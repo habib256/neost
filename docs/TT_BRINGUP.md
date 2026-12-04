@@ -625,14 +625,21 @@ identique à l’octet.
 Essai du pilote d’Atari (2026-12-04) : MetaDOS 2.60 avec `CDARGEN.BOS` et
 `ISO9660F.DOS`, disquette freeware d’atarimania, monte le lecteur SCSI ID 6 en R:.
 Sous EmuTOS 512k, `Fopen` et `Fread` de `R:\WITNESS.TXT` rendent le fichier témoin à
-l’octet. Sous TOS 3.06, les commandes SCSI sont les mêmes, mais les 16 octets lus
-portent un mot long périmé. Ses quatre octets sont ceux du répertoire racine, lu
-avant dans le même tampon du pilote. `FALCON.BOS` de P. Hilbring montre le même
-défaut sur TT, et aucun sur Falcon. Une trace montre que TOS 3.06 active le
-cache de données (CACR `$3919`). Le pilote ne vide pas ce cache entre deux DMA dans
-ce tampon. Le 68030 ne surveille pas le bus, et la ST-RAM du TT est cachable ([B]
-manuel § V). Il faut trancher si le vrai TT donne le même mot périmé, ou si
-NeoST cache une zone que le TT n’y met pas. Item ouvert au TODO.
+l’octet. Sous TOS 3.06 aussi, depuis la correction du 2026-12-04 ; `FALCON.BOS` de
+P. Hilbring de même, avec ou sans TT-RAM.
+
+Avant elle, les 16 octets lus sous TOS 3.06 portaient un mot long périmé, celui du
+répertoire racine lu avant dans le même tampon. TOS 3.06 active le cache de données
+avec rafale (CACR `$3919`), et le chemin SCSI de `CDARGEN.BOS` ne vide jamais ce cache
+après un DMA ; seul son chemin ACSI le fait. Le 68030 ne surveille pas le bus, et la
+ST-RAM est cachable ([B] manuel § V). Mais NeoST remplissait en rafale la ligne entière
+depuis la ST-RAM, alors que seule la TT-RAM acquitte une rafale : [B] schéma
+C301762-001, feuilles 1 et 11, CBACK ne vient que de la carte « TT FAST RAM » ; [B]
+manuel § II.4, p. 7 ; [B] MC68030 UM § 6.1.3. Sans CBACK, un défaut ne charge qu’un mot
+long, et le mot du tampon n’est plus en cache. Délégué `cback` de Moira, surchargé pour
+le TT ; détail et recette dans CASE_STUDIES.md. [F] Le pilote reste non cohérent : un
+mot long lu par le CPU puis réécrit par le DMA serait périmé sur le fer aussi. Ce qui le
+trancherait : la même lecture sur un vrai TT, cache actif.
 
 ## Coprocesseur
 
