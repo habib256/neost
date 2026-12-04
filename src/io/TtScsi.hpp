@@ -23,6 +23,10 @@ public:
     uint8_t read(Bus& bus, uint32_t addr);
     void write(Bus& bus, uint32_t addr, uint8_t value);
     void syncIrq(Bus& bus) const;
+    // Débogueur : pointeur, compte et contrôle du DMAC ($FF8701-$FF8715), sans effet de bord.
+    uint32_t dmaPointer() const { return pointer_; }
+    uint32_t dmaCount() const { return count_; }
+    uint8_t dmaControlReg() const { return dmaControl_; }
     using Ncr5380::serializeIdentity;   // variante à libellés, pour le Falcon
     void serializeIdentity(StateArchive& ar) const { Ncr5380::serializeIdentity(ar, kTtLabels); }
     // Format d'état historique du TT, inchangé par la séparation du cœur.

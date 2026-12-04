@@ -28,6 +28,7 @@
 #include <cstdint>
 #include <memory>
 #include <string>
+#include <vector>
 
 class StateArchive;
 
@@ -128,6 +129,22 @@ public:
     // Désassemble l'instruction en P:pc (syntaxe Motorola, minuscules) ; *words reçoit
     // sa longueur (1 ou 2 mots). Sans effet de bord.
     std::string disassemble(uint16_t pc, unsigned* words = nullptr) const;
+
+    // ---- Débogueur : points d'arrêt sur P: (hors état, non sérialisés) ----------
+    // Sémantique « break-before » : runUntil s'arrête AVANT d'exécuter l'instruction en
+    // P:pc (cycles() reste en deçà de la date demandée) et le DSP reste figé tant que
+    // l'arrêt n'est pas levé. La machine coupe alors le bloc du 68030 (Machine::syncDsp) :
+    // le 68030 s'arrête à la fin de son instruction. À la reprise, le DSP rattrape son
+    // retard au rendez-vous suivant : un point d'arrêt atteint perturbe donc la datation
+    // relative 68030/DSP à cet endroit, ce qu'aucune exécution sans point d'arrêt ne voit.
+    void setBreakpoint(uint16_t pc, bool on);
+    bool hasBreakpoint(uint16_t pc) const;
+    void clearBreakpoints();
+    std::vector<uint16_t> breakpoints() const;
+    bool breakHit() const;
+    uint16_t breakHitPc() const;
+    // Lève l'arrêt ; l'instruction au PC courant s'exécutera une fois sans redéclencher.
+    void resumeFromBreak();
 
     void serialize(StateArchive& ar);
 

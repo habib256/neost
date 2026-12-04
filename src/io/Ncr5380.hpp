@@ -67,6 +67,19 @@ public:
     uint8_t readReg(unsigned reg);
     void writeReg(unsigned reg, uint8_t value);
     bool irq() const { return irq_; }
+    // Débogueur : registres et protocole, lus sans effet de bord.
+    struct DebugView {
+        uint8_t output, input, icr, mode, tcr, selectEnable, opcode, target, initiatorMask;
+        int phase;                       // 0 DATA OUT, 1 DATA IN, 2 COMMAND, 3 STATUS, 6/7 MESSAGE, -1 libre
+        bool arbitration, selecting, irq, busyError, endOfDma;
+        uint32_t offset;
+        std::array<uint8_t, 16> cdb;
+    };
+    DebugView debugView() const {
+        return DebugView{output_, input_, icr_, mode_, tcr_, selectEnable_, opcode_, target_, initiatorMask_,
+                         phase_ == Phase::Free ? -1 : int(phase_), arbitration_, selecting_, irq_, busyError_,
+                         endOfDma_, offset_, cdb_};
+    }
 
     // --- Côté DMA (DRQ/DACK) --------------------------------------------------------
     // Vrai quand la puce demande un transfert DMA : mode DMA d'initiateur, départ DMA
