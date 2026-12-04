@@ -215,6 +215,15 @@ ARCHIVES = {
     "TTNOISE.ZIP": "d8592fc1eef76ac7374ce05b3df4769c10fed11fba7c4abf53d147a16466d01c",
     "monscape.zip": "d8511d8d84a7d72393e024b383151e8ef2c19a856935594bb65a2f954d44ea5b",
     "elegant.zip": "3287f3a211b0bba7efc3dbe5d3134b9e70076a5a8a4dc2a726df0b083a52cfda",
+    # Élargissement « rasters et cycles » (2026-12-04, dossiers falcon2/<nom>).
+    "entracte.zip": "21a79d1adb68601f18eb5ce90392783ebd9d8234ade93ea68b027865acfda87d",
+    "knockout.zip": "57bb67a77f54372dca9ff8b86a86a8edc5cf5f2e566e7d127ff8324c7aa10146",
+    "sv2019inv.zip": "17f4259ecfdefc2479f4ee968d34389945117e0e8cf7dcb2e26e8d2ddae1b892",
+    "bound4.zip": "4818be8c8478f7fdbb6bdb44541bec3f403fce1bf50c2272a2af35130451527b",
+    "stocasto.zip": "6e4bc549d77ac4f03408ee7f2246f1c1c32763db7c8fab9e464225507bd1f21d",
+    "UKDEMOS.ZIP": "e533a6900c80d78b547ee319c4b70f36ab2a5ce78517a0a0272b02d722b60fc5",
+    "time_out.zip": "a6fc5aa28ad17fefee5a07a7266b727e1a2b58718363b5b3cead49455c1c05ee",
+    "TERRORF.ZIP": "0bc2e09265df9828196829ca204f178a3264c6fa546daf4a62ee09cdfcbe0c13",
 }
 
 # Titres rejoués. Champs : machine, rom, moniteur (Falcon), options du headless, dossier
@@ -246,6 +255,14 @@ TITLES = {
                      opts=["--key-hold", "10", "--keys-at", "2000", " "], frames={3600: "85ff2875977750b2", 6000: "a7b79cec05130aaa"}),
     "whirl":    dict(machine="falcon", rom="tos404.img", dir="falcon/whirl/XTREAM", prg="WHIRPOOL.PRG",
                      frames={4000: "320b34c6b77266fd", 6000: "4e9721a99fbaf5b9"}),
+    # Lockup : mixeur sous la minuterie du SCI et handshake DMA → DSP tenu (123c7c04).
+    "lockup":   dict(machine="falcon", rom="tos404.img", dir="falcon/lockup_v13/Demo", prg="DEMO.TOS",
+                     frames={3600: "93d777f60910cc6a", 5400: "615e66a3b4f7ee26"}),
+    # Delta : modules chargés par Fread(h, -1, …) (2c5645ca) ; « 1 » au menu ASCII, « a » au
+    # menu graphique (la touche frappée pendant l'intro est lue et jetée par la démo).
+    "delta":    dict(machine="falcon", rom="tos404.img", dir="falcon/delta", prg="DEMO.TOS",
+                     opts=["--key-hold", "10", "--keys-at", "2000", "1", "--keys-at", "4600", "a"],
+                     frames={5400: "c79b2a65a9ee3de0", 7200: "9470419190c1babe"}),
     # TT030, TOS 3.06 UK, VGA
     "tthires":  dict(machine="tt", rom="tos306uk.img", dir="tt/tt_hires", prg="TT_HIRES.PRG",
                      frames={2500: "611c6c7c83e6c57f", 4500: "2f19a246acc24530"}),
@@ -255,6 +272,9 @@ TITLES = {
                      frames={2500: "9cc7a4e9f4e33a03"}),
     "mandel":   dict(machine="tt", rom="tos306uk.img", dir="tt/mandel/MANDTSCC", prg="256MBROT.PRG",
                      frames={2500: "d8f22e18468c8ab5"}),
+    # Elegant Machinery : piste de 24,5 Mio en TT-RAM, 32 Mio (24a80f49).
+    "elegant":  dict(machine="tt", rom="tos306uk.img", dir="tt/elegant/elegant", prg="MACHINE.TOS",
+                     ttram="32m", frames={3000: "94e93b9bff62bd75", 4800: "8e4738053e0a992a"}),
 }
 
 
@@ -297,7 +317,7 @@ def falcon_nvram_hex(boot_mode):
 def run_title_args(corpus, tid, spec, keep, d, args, machine):
     if machine != "falcon":
         # TOS 3.06 : Espace saute le test de la TT-RAM (cf. run_tt_boot.py).
-        args += ["--tt-ram", "4m", "--scancode-at", "800", "39"]   # $39 = Espace
+        args += ["--tt-ram", spec.get("ttram", "4m"), "--scancode-at", "800", "39"]   # $39 = Espace
     frames = sorted(spec["frames"])
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(keep) if keep else Path(tmp)

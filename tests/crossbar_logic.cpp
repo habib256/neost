@@ -69,6 +69,18 @@ struct Bench {
 };
 
 // ---- Cadences : registres → fréquence --------------------------------------------------
+// Octets pairs au-dessus des registres d'adresse du DMA ($8902-$8912) : $00. Lockup lit le
+// compteur par un mot long en $FF8908 et ne tourne sur le fer (4 Mio) qu'avec $00 dans
+// l'octet de poids fort (cf. Crossbar::regRead).
+void testEvenBytes() {
+    Bench b;
+    b.setFrame(0x051460, 0x061460);
+    for (uint32_t a = 0x02; a <= 0x12; a += 2) check("octet pair $89xx du DMA", b.r8(a), 0x00);
+    const uint32_t l = uint32_t(b.r8(0x08)) << 24 | uint32_t(b.r8(0x09)) << 16
+                     | uint32_t(b.r8(0x0a)) << 8 | b.r8(0x0b);
+    check("move.l $ffff8908 : octet fort nul", l >> 24, 0);
+}
+
 void testRates() {
     Crossbar x;
     // [B] Toolkit Sound.7 : cadence = horloge / 256 / (prescale + 1). Comparées aux tables
@@ -672,7 +684,7 @@ void testRegisters() {
     check("décodage $8944 (bus error)", Crossbar::decodes(0xff8944), 0);
     check("reset $8900", b.r8(0x00), 0x05);
     check("reset $893C", b.r8(0x3c) << 8 | b.r8(0x3d), 0x2401);
-    check("octet pair $8902", b.r8(0x02), 0xff);
+    check("octet pair $8902 (cf. testEvenBytes)", b.r8(0x02), 0x00);
     b.w8(0x22, 0x12); b.w8(0x23, 0x34);
     check("microwire $8922 relu 0", b.r8(0x22) | b.r8(0x23), 0);
     b.t = 100;
@@ -924,6 +936,7 @@ void testAdcPsgRecord() {
 
 int testCrossbar() {
     g_failures = 0;
+    testEvenBytes();
     testRates();
     testPlay16();
     testPlay8();

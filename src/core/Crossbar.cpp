@@ -815,8 +815,18 @@ uint8_t Crossbar::regRead(uint32_t addr) const {
         case 0x3e: return uint8_t(reg3e_ >> 8);
         case 0x3f: return uint8_t(reg3e_);
         case 0x40: case 0x41: case 0x42: case 0x43: return gpio_[o - 0x40];
-        // Octets pairs $8902-$8912 : [D] Hatari IoMem_VoidRead → $FF (falconfpga rend $00).
-        // [F] valeur réelle non mesurée.
+        // Octets pairs $8902-$8912 (au-dessus des octets d'adresse du DMA) : $00.
+        // [C, contrat du logiciel] Lockup (Mystic Bytes, 2018, primée sur des Falcon de série,
+        // « at least 4MB ») lit le compteur par `move.l $ffff8908.w,d0 ; lsl.w #8,d0 ;
+        // move.b $ffff890d.w,d0` et soustrait l'adresse de son tampon : avec $FF en $8908, le
+        // compte de son Fread devient $FF000400, que TOS 4.04 lit non signé (cf. GemdosHd::
+        // gemRead) : 5,5 Mio chargés en $51460, ERANGE sur 4 Mio, retour au bureau. Elle ne
+        // tourne sur le fer que si l'octet vaut $00. [D] falconfpga falcon_dmasnd.v @ 93cc0eb9
+        // rend $00 ; [D] Hatari IoMem_VoidRead @ a03cd7c3 rend $FF (d'où son « 14 Mio requis »
+        // pour Lockup). [F] Non mesuré sur un Falcon.
+        case 0x02: case 0x04: case 0x06: case 0x08: case 0x0a: case 0x0c: case 0x0e:
+        case 0x10: case 0x12:
+            return 0x00;
         default: return 0xff;
     }
 }
