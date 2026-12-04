@@ -551,9 +551,13 @@ def lot_2026_12_04_debug() -> None:
     check("12-04 --inspect-at trame jamais atteinte → code 1", rc == 1 and "never reached" in out,
           "aucune vue écrite, code 0.", out[-300:])
     # Sans effet de bord : l'empreinte de l'état est la même avec et sans inspection.
+    # --translate fait parcourir les tables de la PMMU (EmuTOS l'active) : l'ATC et ses bits
+    # d'historique sont dans l'état. Sans lui, une traduction qui touchait l'ATC passait
+    # (relecture du 2026-12-04, par mutation de Cpu68k::translate).
     base = [rom, "--machine", "falcon", "--frames", "40", "--state-hash-every", "10"]
     _, plain = rc_of(base)
-    _, seen = rc_of(base + ["--inspect-at", "15", "all", "--inspect-at", "25", "all"])
+    _, seen = rc_of(base + ["--inspect-at", "15", "all", "--inspect-at", "25", "all",
+                            "--translate", "123456", "--translate", "50000000"])
     hashes = lambda t: [l for l in t.splitlines() if "hash" in l.lower() and "frame" in l.lower()]
     check("12-04 --inspect-at ne touche pas l'état", hashes(plain) and hashes(plain) == hashes(seen),
           "une vue a modifié la machine (lecture avec effet de bord).", "\n".join(hashes(seen))[-300:])
