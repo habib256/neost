@@ -413,10 +413,12 @@ void FalconIde::onEvent() {
         }
         case Action::PacketReady:
             // [B] ATA/ATAPI-4 § 8.21.5.1 p. 120 : prêt pour le paquet, C/D = 1, I/O = 0, REL = 0,
-            // DRQ = 1, BSY = 0 ; DRDY « na » (gardé), pas d'INTRQ (mot 0 bits 6-5 = 10b, cf.
-            // buildIdentifyPacket). Le champ Tag (bits 7-3) est sans objet : gardé.
+            // DRQ = 1, BSY = 0, pas d'INTRQ (mot 0 bits 6-5 = 10b, cf. buildIdentifyPacket). DRDY
+            // y est « na » : laissé à 0, § 9.11 fig. 16 p. 235 notant que seuls des lecteurs
+            // antérieurs à ATA/ATAPI-4 le posent à ce point. Le champ Tag (bits 7-3) est sans
+            // objet : gardé.
             u.count = uint8_t((u.count & 0xF8) | IR_COD);
-            u.status = uint8_t((u.status & ST_DRDY) | ST_DRQ);
+            u.status = ST_DRQ;
             u.phase = Phase::Packet;
             u.pos = 0;
             u.len = 12;
