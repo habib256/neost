@@ -9,8 +9,9 @@
   « SCSI: … ». Sur Falcon, l'image (ordre du disque) va à l'IDE maître ; même résultat, barre
   « IDE: … ». Constat d'usage : à la taille par défaut de la fenêtre, le champ SCSI du TT est
   sous la barre de défilement horizontale de la page ; il faut faire défiler la page pour
-  l'atteindre. Le cœur dans un vrai RetroArch n'a pas été essayé pour ce lot (essai
-  interrompu : l'installation de RetroArch de l'utilisateur est hors du périmètre de test).
+  l'atteindre. Le cœur dans un vrai RetroArch : non fait. Deux lancements de
+  l'installation de l'utilisateur ont été arrêtés (le premier a planté dans RetroArch,
+  `rpng_iterate_image`, avant toute trame) : elle sort du périmètre de test.
   Pilote réel (HDDRIVER, AHDI) : non essayé, ces pilotes ne sont pas libres et aucun média
   privé n'a été fourni.
 - **Ordre des octets d'une image IDE, imposé ; partitions IDE comptées.** `--ide-order
