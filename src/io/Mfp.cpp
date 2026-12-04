@@ -1513,6 +1513,14 @@ uint8_t Mfp::gpipInput() const {
         // Falcon030 (cf. Mfp.hpp, setFalconWiring) : I3 = /HREQ du DSP au lieu du
         // blitter, I7 = SNDINT au lieu du moniteur, I5 = FDC, IDE ou SCSI.
         v |= 0x88;
+        // I1 et I2 ne sont pas les DCD et CTS d'un port RS-232 : celui du Falcon est sur le
+        // SCC. [B] SG C303062-001 § 2.3.3.2 : GPIP1 « Printer Acknowledge », GPIP2 « MIDI ».
+        // [B] Schéma rév. A feuille 2 (lu sur image) : IO1 du MFP U31 → PRTACK, broche 10 du
+        // port parallèle (ACK) ; IO2 part vers la gauche de la feuille sans que le fil se
+        // suive jusqu'à sa source. [F] Ni l'ACK de l'imprimante ni l'entrée « MIDI » ne sont
+        // modélisés : niveau de repos haut, sans imprimante. Tranché par : la source d'IO2
+        // sur un schéma lisible, une lecture de GPIP avec et sans imprimante.
+        v |= 0x06;
         if (dspLine_)              v &= uint8_t(~0x08);
         if (sndintLow_ || monButton_) v &= uint8_t(~0x80);
         if (ideLine_ || scsiLine_) v &= uint8_t(~0x20);

@@ -226,5 +226,11 @@ int testFalconScsi() {
     check("après RESET : GPIP5 haut", gpip5(), 1);
     check("après RESET : mode effacé", get(2), 0);
 
+    // --- Câblage GPIP du Falcon voisin : I1/I2 ne sont pas DCD/CTS (port série = SCC) ------
+    m->mfp.setRs232Dcd(true);
+    m->mfp.setRs232Cts(true);
+    check("Falcon : DCD/CTS du MFP sans effet sur I1/I2", (bus.read8(0xFFFA01u) >> 1) & 3, 3);
+    m->mfp.setRs232Dcd(false);
+    m->mfp.setRs232Cts(false);
     return failures;
 }
