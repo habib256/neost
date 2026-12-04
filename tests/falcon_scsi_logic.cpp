@@ -221,7 +221,9 @@ int testFalconScsi() {
 
     // --- $FF860F : bit 3 à 0 (attendu par TOS 4 et EmuTOS avant un DMA) ----------------
     bus.write16(0xFF860Eu, 0x00FF);
-    check("$FF860F relu, bit 3 à 0", bus.read8(0xFF860Fu), 0xF7);
+    // Seul le bit 3 est un contrat ([C] EmuTOS bios/scsi.c, TOS 4 attend qu'il soit à 0) ;
+    // les autres bits relus sont un choix [F] du modèle, non jugé ici.
+    check("$FF860F relu, bit 3 à 0", bus.read8(0xFF860Fu) & 0x08, 0x00);
     bus.write16(0xFF860Eu, 0x0000);
 
     // --- RESET (XRESET) : registres du 5380 effacés, IRQ retombée ------------------------

@@ -118,6 +118,12 @@
   `tt_scsi_target` et `tt_scsi_dmac` prennent un nom propre au processus : deux arbres de
   travail lancés ensemble ne suppriment plus le dossier de l'autre. Les noms fixes plus
   anciens (selftest ST) ne sont pas touchés.
+- **Tests qui ne pouvaient pas échouer.** IDE : « IDENTIFY mot 54 après INITIALIZE »
+  comparait 1 à 1 ; il lit maintenant les mots 54-56 de la traduction courante (30
+  cylindres, 4 têtes, 17 secteurs). SCSI du Falcon : `$FF860F` n'est plus jugé qu'au bit 3,
+  le seul contrat ([C] EmuTOS, TOS 4), les autres bits étant un choix [F]. VIDEL : le
+  contrôle « bordures + zone = fenêtre », qui recopiait la formule de `layout()`, est retiré
+  (les bordures chiffrées à la main restent dans `testGeometry`).
 
 ## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
 

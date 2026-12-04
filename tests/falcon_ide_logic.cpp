@@ -296,8 +296,13 @@ int testFalconIde() {
     r.run(100);
     r.rd(Rig::CMD);
     check("nouvelle commande en plein DRQ : IDENTIFY", r.rdw(Rig::DATA), 0x0040);
-    for (int i = 0; i < 255; ++i) r.rdw(Rig::DATA);
-    check("IDENTIFY mot 54 après INITIALIZE (lu)", 1, 1);
+    std::vector<uint16_t> id2(256);
+    for (int i = 1; i < 256; ++i) id2[std::size_t(i)] = r.rdw(Rig::DATA);
+    // [B] ATA-1 § 9.9.13-9.9.15 : mots 54-56 = traduction courante ; [B] ATA-3 § 6.2 p. 29 :
+    // cylindres déduits de la capacité, arrondis par défaut (2 048 / (4 × 17) = 30).
+    check("IDENTIFY après INITIALIZE : mot 54, cylindres", id2[54], kSectors / (4 * 17));
+    check("IDENTIFY après INITIALIZE : mot 55, têtes", id2[55], 4);
+    check("IDENTIFY après INITIALIZE : mot 56, secteurs", id2[56], 17);
 
     // État : sauvegarde au milieu d'un READ, reprise dans une autre instance.
     r.wr(Rig::HEAD, 0xE0); r.wr(Rig::CYL_LO, 0); r.wr(Rig::SEC, 100); r.wr(Rig::CNT, 2);

@@ -169,8 +169,9 @@ void checkMode(const Entry& p, Videl::Monitor mon) {
         // Fenêtre visible HBE…HBB, en pixels de la zone active.
         const int ppu = std::max(1, v.divider() / v.cyclesPerPixel());
         const int window = ((p.hht & 0x1FF) + 2 + (p.hbb & 0x1FF) - (p.hbe & 0x1FF)) * ppu;
-        std::snprintf(label, sizeof label, "mode $%04x bordures + zone = fenêtre HBE-HBB", mode);
-        check(label, L.left + L.xsize + L.right, std::max(window, L.left + L.xsize));
+        // (Retiré le 2026-12-04 : « bordures + zone = fenêtre » recopiait la formule de
+        // layout(), qui pose la bordure droite comme le reste de la fenêtre, et ne pouvait pas
+        // échouer. Les bordures chiffrées à la main sont dans testGeometry.)
         // Bordure gauche (décalage de pipeline de Hatari) : jamais plus d'une unité au-delà
         // de la fenêtre.
         std::snprintf(label, sizeof label, "mode $%04x zone active dans la fenêtre", mode);
