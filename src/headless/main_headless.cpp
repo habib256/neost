@@ -117,6 +117,8 @@ void usage() {
         "  --monitor TYPE    Falcon030 monitor: vga (default), rgb, tv or mono\n"
         "  --falcon-output O Falcon030 sound heard: headphone (stereo, default), monitor\n"
         "                    or speaker (mono internal speaker, muted by PSG port A bit 6)\n"
+        "  --tt-output O     TT030 sound heard: line (RCA jacks, stereo, default) or\n"
+        "                    speaker (mono internal speaker, muted by PSG port A bit 6)\n"
         "  --fpu [MODEL]     populate the Mega STE MC68881 socket ($FFFA40, functional\n"
         "                    emulation — absent by default: Hatari-faithful \"not found\")\n"
         "                    or the Falcon030 coprocessor socket. MODEL 68881 or 68882\n"
@@ -1713,6 +1715,7 @@ int main(int argc, char** argv) {
     bool        machineMono = false;
     int         falconMonitorArg = -1;  // --monitor (Falcon) : 0 mono, 1 RGB, 2 VGA, 3 TV
     int         falconOutputArg = 0;   // --falcon-output : casque, moniteur, haut-parleur
+    bool        ttSpeakerArg = false;  // --tt-output speaker : haut-parleur interne du TT
     int         cfgFalconMonitor = -1;  // falcon_monitor= de --from-cfg (Falcon seulement, cède à --monitor)
     bool        glueSelfTest = false; // auto-test déterministe de la machine Glue (bordures)
     bool        spec512SelfTest = false; // auto-test déterministe du re-rendu Spectrum 512
@@ -2043,6 +2046,12 @@ int main(int argc, char** argv) {
             else if (!std::strcmp(v, "monitor")) falconOutputArg = 1;
             else if (!std::strcmp(v, "speaker")) falconOutputArg = 2;
             else badArg(a, v, "headphone, monitor or speaker");
+        }
+        else if (!std::strcmp(a, "--tt-output")) {
+            const char* v = next(a);
+            if (!std::strcmp(v, "line")) ttSpeakerArg = false;
+            else if (!std::strcmp(v, "speaker")) ttSpeakerArg = true;
+            else badArg(a, v, "line or speaker");
         }
         else if (!std::strcmp(a, "--glue-selftest")) glueSelfTest = true;
         else if (!std::strcmp(a, "--spec512-selftest")) spec512SelfTest = true;
@@ -2681,6 +2690,7 @@ int main(int argc, char** argv) {
     if (falconMonitorArg < 0 && machType == MachineType::Falcon && !machineMono) falconMonitorArg = cfgFalconMonitor;
     if (falconMonitorArg > 0) machine.bus.falconMonitor = Bus::FalconMonitor(falconMonitorArg);
     machine.setFalconOutput(Crossbar::Output(falconOutputArg));
+    machine.setTtSpeaker(ttSpeakerArg);
     // Auto-test de la machine Glue (bordures) : pas besoin de ROM/boot, on teste
     // directement la logique du Shifter contre les valeurs documentées d'Hatari.
     if (glueSelfTest) return machine.shifter.glueSelfTest() ? 0 : 1;
@@ -3315,7 +3325,7 @@ int main(int argc, char** argv) {
     // voyage dans chaque état (196 Ko ; relecture du 2026-12-04). Le PSG et le son DMA du
     // ST gardent leur chemin d'avant.
     auto drainFalconAudio = [&]() {
-        if (const neost::FalconAudio* fa = machine.falconAudio()) fa->crossbar->discardAudio(fa->t1);
+        if (const neost::FalconAudio* fa = machine.falconAudio(); fa && fa->crossbar) fa->crossbar->discardAudio(fa->t1);
     };
 
     // Exécution déterministe : nombre fixe de trames (pas de Date/random/sleep).

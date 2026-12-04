@@ -258,6 +258,10 @@ void buildOptions(int lang) {
           "Prise casque (stéréo), haut-parleur du moniteur, ou haut-parleur interne (mono, coupé par le bit 6 du port A du PSG)."),
         "system", {{"headphone", T("Headphone", "Casque")}, {"monitor", T("Monitor", "Moniteur")},
                    {"speaker", T("Internal speaker", "Haut-parleur interne")}}, "headphone"));
+    defs.push_back(def("neost_tt_output", T("TT030 sound heard", "Son écouté du TT030"),
+        T("The RCA line jacks (stereo) or the internal speaker (mono, muted by PSG port A bit 6).",
+          "Les prises ligne RCA (stéréo) ou le haut-parleur interne (mono, coupé par le bit 6 du port A du PSG)."),
+        "system", {{"line", T("Line out", "Sortie ligne")}, {"speaker", T("Internal speaker", "Haut-parleur interne")}}, "line"));
     defs.push_back(def("neost_monitor", T("Monitor (restart)", "Moniteur (redémarrage)"),
         T("Colour or monochrome. On the TT030, choose between VGA and 1280×960 ECL.",
           "Couleur ou monochrome. Sur TT030, choix entre VGA et ECL 1280×960."),
@@ -636,6 +640,7 @@ Crossbar::Output falconOutputOption() {
 void applyLiveOptions() {
     if (!g_s.machine) return;
     g_s.machine->setFalconOutput(falconOutputOption());
+    g_s.machine->setTtSpeaker(optionValue("neost_tt_output", "line") == "speaker");
     Fdc& f = g_s.machine->fdc;
     f.setForceWriteProtect(neost::lr::g_player.writeProtect);
     bool before[2];
@@ -2060,6 +2065,7 @@ bool loadContent(const char* path) {
         const auto fast = optionValue("neost_tt_ram", "0");
         m.setTtRamSize(fast == "16m" ? 16u << 20 : fast == "4m" ? 4u << 20 : 0);
         m.bus.setTtHdFloppy(optionValue("neost_tt_floppy", "hd") != "dd");
+        m.setTtSpeaker(optionValue("neost_tt_output", "line") == "speaker");
         // NVRAM sur pile : le tampon de sauvegarde du frontend (RETRO_MEMORY_SAVE_RAM)
         // passe dans la nouvelle machine à la première trame (cf. retro_run).
         ttNvramAttach(m);

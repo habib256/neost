@@ -334,6 +334,17 @@ fréquences du STE, qu’aucune division entière de CLK16F ne donne.
 [D] Hatari `dmaSnd.c:219-222 @ a03cd7c3` pour les diviseurs, que le schéma ne
 montre pas.
 
+Le PSG et le son DMA, mêlés par le LMC1992, sortent sur les deux prises RCA et
+sur le haut-parleur interne. [B] *TT030 Field Service Manual* C302483-001
+rév. B, § 2.3.2 et 2.3.2.2. Le bit 6 du port A du PSG à 0 coupe le
+haut-parleur : [B] manuel matériel, p. 25 du PDF (« *Speaker Disable »).
+`--tt-output speaker` (headless) et l’option *TT030 sound heard* (libretro)
+font entendre le haut-parleur, en mono, au lieu de la sortie ligne. [F] Le
+mono est la moyenne des deux voies et le port A est lu en fin de trame ; le
+schéma de l’étage du haut-parleur n’est pas lu. Contrôle :
+`tests/tt_audio_level_logic.cpp` (mono, coupure par PA6, sortie ligne
+indifférente à PA6).
+
 Le décodeur de la carte inhibe le cache du 68030 sur les E/S : $00F00000–$00FFFFFF
 (cartouche comprise), le VME en $FE000000 et les mêmes zones de l’image ST. La RAM
 et la ROM restent cachables. [B] Manuel matériel § V, p. 21-22, colonne

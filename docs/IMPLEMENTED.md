@@ -686,6 +686,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
 - **Périphériques TT** (2026-11-28). Deux MFP, SCC, SCU, calendrier MC146818A et NVRAM sur pile. Le NCR5380 amorce une image SCSI AHDI et transfère des secteurs en TT-RAM. Le SCC échange des trames SDLC entre deux invités. Le contrôleur AJAX lit les disquettes HD et le profil historique accepte les disquettes DD. [Preuves et bancs](TT_BRINGUP.md)
 - **TT-medium et TT-low** (2026-11-28). Le profil TT affiche les modes couleur natifs 640 × 480 à quatre plans et 320 × 480 à huit plans. TOS 3.06 UK atteint le bureau GEM dans chacun des deux modes. [Recette et comparaisons](TT_BRINGUP.md)
 - **Son DMA du TT** (2026-12-04). Cadencé par le quartz maître : 50 337 Hz et ses divisions par 2, 4 et 8. [Preuves](TT_BRINGUP.md#son-dma-et-cache-des-es)
+- **Haut-parleur interne du TT** (2026-12-04). Sortie mono choisissable (`--tt-output speaker`, libretro), coupée par PA6 du PSG. [Source](TT_BRINGUP.md#son-dma-et-cache-des-es)
 - **CIIN du 68030 sur TT** (2026-12-04). E/S, cartouche et VME jamais servis par le cache de données. [Preuves](TT_BRINGUP.md#son-dma-et-cache-des-es)
 - **DMAC SCSI du TT** (2026-12-04). b et z effacés à la lecture, DMA coupé sur erreur de bus et en fin de compte. [Banc](TT_BRINGUP.md#registre-de-contrôle-du-dmac-et-cibles-multiples)
 - **Ring Indicator du TT** (2026-12-04). GPIP3 du second MFP, actif bas, par `Machine::setTtRingIndicator`. [Source](TT_BRINGUP.md#ports-série-serial-1-serial-2-et-modem-2)

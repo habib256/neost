@@ -30,7 +30,8 @@ Trois contraintes libretro sont plus dures que celles des frontends existants :
 
 Sur TT030, le module expose la ST-RAM et la TT-RAM à leurs adresses physiques,
 le moniteur ECL en 1280 × 960 et le bus SCSI. Une image `.scsi` sélectionne
-le TT en mode automatique. Les états comprennent la MMU, les caches, le 68882
+le TT en mode automatique. L'option *TT030 sound heard* fait entendre le haut-parleur
+interne (mono, coupé par le bit 6 du port A du PSG) au lieu des prises ligne ; hors état. Les états comprennent la MMU, les caches, le 68882
 et les secteurs modifiés dans le calque du disque. [Guide TT030](TT_BRINGUP.md)
 
 **Plusieurs disques durs : une liste `.m3u`** (2026-12-04). Les images de disque dur d'une

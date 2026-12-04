@@ -480,11 +480,17 @@ public:
     Crossbar  xbar;
     // Fenêtre audio de la dernière trame finalisée, pour neost::mixEmulatedFrame : nul
     // hors Falcon (le chemin YM + DMA STE reste celui des autres profils).
-    const neost::FalconAudio* falconAudio() const { return bus.crossbar ? &falconAudio_ : nullptr; }
+    // Sur TT, une fenêtre sans Crossbar qui porte le choix du haut-parleur (setTtSpeaker).
+    const neost::FalconAudio* falconAudio() const {
+        return bus.crossbar ? &falconAudio_ : machineType_ == MachineType::Tt ? &ttAudio_ : nullptr;
+    }
     // Sortie du Falcon rendue vers l'hôte : casque (défaut), moniteur ou haut-parleur interne,
     // que coupe XSPKON (IOA6 du PSG). Sans cela, la coupure du haut-parleur n'était jamais
     // audible (relecture du 2026-12-04).
     void setFalconOutput(Crossbar::Output o) { falconAudio_.output = uint8_t(o); }
+    // Sortie du TT rendue vers l'hôte : prises RCA (défaut) ou haut-parleur interne, mono,
+    // que coupe le bit 6 du port A du PSG (cf. neost::mixEmulatedFrame). Hors état.
+    void setTtSpeaker(bool speaker) { ttAudio_.output = speaker ? 2 : 0; }
     // Oscillateur du DSP. [B] Schéma Falcon030 rév. A (Atari Microsystems Dallas,
     // 28-06-1992, sha256 4b376495…) feuille 13, lu sur image : U37 « OSC » → net DSP_32M →
     // EXTAL (broche 74) de U38, distinct de l'horloge 32MHZ de la région (feuille 1 : Y3
@@ -670,6 +676,7 @@ private:
     // --- DSP56001 (Falcon) ---------------------------------------------------------
     int64_t dspEpoch_ = 0;            // date Scheduler du cycle DSP 0 (mise sous tension)
     neost::FalconAudio falconAudio_;  // [t0, t1) de la dernière trame (hors état)
+    neost::FalconAudio ttAudio_;      // TT : choix du haut-parleur seul (hors état)
     // Coprocesseur du Falcon pour l'en-tête d'état : 0 aucun, 1 MC68881, 2 MC68882.
     uint8_t falconFpuCode_() const { return bus.fpu.present ? (cpu.fpu68881() ? 1 : 2) : 0; }
     void wireCrossbar();              // rappels du Crossbar (ctor)

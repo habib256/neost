@@ -2,6 +2,13 @@
 
 ## 2026-12-04 — TT030 et Falcon030 : restes des lots
 
+- **Haut-parleur interne du TT.** Le mélange de l'hôte ne rendait que la sortie ligne.
+  `--tt-output speaker` (headless) et l'option *TT030 sound heard* (libretro) font entendre
+  le haut-parleur interne : mono, coupé quand le bit 6 du port A du PSG vaut 0 ([B] manuel
+  matériel p. 25 ; Field Service Manual § 2.3.2 : PSG et DMA mêlés par le LMC1992 vers les
+  prises RCA et le haut-parleur). Moyenne des deux voies et port A lu en fin de trame : [F].
+  `Machine::setTtSpeaker`, hors état ; contrôle dans `tests/tt_audio_level_logic.cpp`.
+  Le headless ne déréférence plus le Crossbar d'une fenêtre audio qui n'en a pas.
 - **Disques durs multiples et IDE dans le cœur libretro.** Les images de disque dur d'une
   liste `.m3u` vont, dans l'ordre, aux cibles 0 à 6 du 5380 (TT, Falcon), 0 à 7 de l'ACSI
   ailleurs, et `.ide` au port IDE du Falcon (maître puis esclave) ; le reste de la liste

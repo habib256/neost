@@ -49,6 +49,42 @@ int testTtAudioLevel() {
     tt->reconfigure(1024u * 1024u, CpuCore::Moira, MachineType::St); tt->reset();
     const float st = peak(*tt);
     check(st > 0.3f && st < 1.0f, "ST after reconfigure keeps the direct YM path");
+    // Haut-parleur interne du TT (Machine::setTtSpeaker) : mono, coupé par PA6 du PSG.
+    // [B] TT030 Hardware Reference Manual, juin 1990, p. 25 du PDF : « 0 disables internal speaker ».
+    {
+        auto m = std::make_unique<Machine>(4u * 1024u * 1024u, CpuCore::Moira, MachineType::Tt);
+        auto w = [&](uint8_t r, uint8_t v) { m->psg.write8(0xFF8800, r); m->psg.write8(0xFF8802, v); };
+        const float line = peak(*m);
+        m->setTtSpeaker(true);
+        w(7, 0x78); w(14, 0xFF);                  // port A en sortie, PA6 haut : haut-parleur actif
+        neost::FrameMixBuffers buffers;
+        float on = 0, asym = 0;
+        for (int frame = 0; frame < 20; ++frame) {
+            const float* out = neost::mixEmulatedFrame(m->psg, &m->dmasnd, true, 960, 48000, 160256,
+                                                       buffers, 1.0f, 1.0f, m->falconAudio());
+            for (int i = 0; frame > 10 && i < 960; ++i) {
+                on = std::max(on, std::fabs(out[2 * i]));
+                asym = std::max(asym, std::fabs(out[2 * i] - out[2 * i + 1]));
+            }
+        }
+        check(on > 0.3f * line && asym == 0.0f, "TT speaker: mono output while PA6 is high");
+        w(14, 0xBF);                              // PA6 bas : haut-parleur coupé
+        float off = 0;
+        for (int frame = 0; frame < 3; ++frame) {
+            const float* out = neost::mixEmulatedFrame(m->psg, &m->dmasnd, true, 960, 48000, 160256,
+                                                       buffers, 1.0f, 1.0f, m->falconAudio());
+            for (int i = 0; i < 1920; ++i) off = std::max(off, std::fabs(out[i]));
+        }
+        check(off == 0.0f, "TT speaker: PA6 low mutes the internal speaker");
+        m->setTtSpeaker(false);
+        float lineAgain = 0;
+        for (int frame = 0; frame < 3; ++frame) {
+            const float* out = neost::mixEmulatedFrame(m->psg, &m->dmasnd, true, 960, 48000, 160256,
+                                                       buffers, 1.0f, 1.0f, m->falconAudio());
+            for (int i = 0; i < 1920; ++i) lineAgain = std::max(lineAgain, std::fabs(out[i]));
+        }
+        check(lineAgain > 0.3f * line, "TT line out ignores PA6");
+    }
     std::fprintf(stderr, "[tt-audio-level] %d checks, %d FAIL\n", checks, failures);
     return failures;
 }

@@ -13,7 +13,6 @@ la TT-RAM, le SCSI et la reprise. Les extensions Falcon restent au § 10.
 
 | Priorité et état | Chantier | Critère de clôture |
 | --- | --- | --- |
-| **P3 ⭘** | **Haut-parleur interne du TT** | [B] Manuel matériel p. 25 : PA6 du PSG à 0 coupe le haut-parleur interne. Le mélange de l'hôte ne rend que la sortie ligne ; il manque une sortie « haut-parleur » choisissable, comme `--falcon-output` sur Falcon. |
 | **P3 ⭘** | **Octets vides des E/S du TT** | `$FF8716-871F`, `$FF8C16-8C1F`, `$FF8C88-8C8F`, `$FF820B/0C/8261/8266-827F` : Hatari rend `$00` [D], NeoST n’est pas relevé. Ne rien changer sans source ≥ D notée comme telle. |
 | **P2 ⏸ schéma** | **Retard XSINT → TAI sur TT** | [B] Schéma f. 3 : U309 (74LS164) cadencé par CLK2, QH sur TAI. Les entrées A/B et la seconde entrée de U907C ne se lisent pas sur le scan. Un scan plus fin ou une sonde sur TAI fixera la polarité et le sort d’une trame en boucle. |
 | **P2 ⏸ matériel** | **Diviseur du son DMA du TT** | Horloge CLK16F [B], diviseurs /640 [D] Hatari : mesurer 50 337 Hz contre 50 066 Hz à la sortie audio d’un TT. |
@@ -789,7 +788,7 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   - les interruptions hôte sous charge (tranche de 64 unités [F], à éprouver avec `Dsp_InStream` ou un programme à `Dsp_SetVectors`) ;
   - le SSI entre DSP et matrice sous TOS (`Dsp_*` avec `devconnect`), et un dump sonore contre l'oracle Hatari a03cd7c3 ;
   - l'ordre DSP/MFP à l'IACK de niveau 6 (équations du GAL U44, [F]).
-  - le choix de la sortie écoutée (casque, moniteur, haut-parleur coupé par XSPKON) dans le GUI et `neost.cfg` ; le headless (`--falcon-output`) et le cœur libretro l'offrent.
+  - le choix de la sortie écoutée (casque, moniteur, haut-parleur coupé par XSPKON ; sur TT, ligne ou haut-parleur coupé par PA6) dans le GUI et `neost.cfg` ; le headless (`--falcon-output`, `--tt-output`) et le cœur libretro l'offrent.
 - **SCSI du Falcon** · P2 ◐ — le 5380 répond par le DMA ST ([guide](docs/FALCON_BRINGUP.md#disque-scsi), `run_falcon_scsi.py`). Restent :
   - les valeurs [F] : débit de 2 Mo/s (plafond du Service Guide), rafales du SDMA, adresse de fin +16 reprise de Hatari, bits d'état de `$FF860E/F` (DISKCHNG, MDET1/2) ;
   - un pilote réel (HDDRIVER, AHDI) sur une image de travail, dès qu'un média privé est fourni.
