@@ -265,6 +265,8 @@ public:
         machineType_    = machine;
         mfp.setHasBlitter(machineHasBlitter(machine));   // GPIP3 : pull-up R4 sans blitter
         mfp.setFalconWiring(machine == MachineType::Falcon);
+        dmasnd.setTaiDelay(machine == MachineType::Tt);   // U309 du TT (DmaSound::setXsint)
+        if (machine != MachineType::Tt) sched.cancel(Scheduler::TT_TAI);
         bus.scc         = machineHasScc(machine) ? &scc : nullptr;
         bus.falconIde   = machineHasFalconIde(machine) ? &ide : nullptr;
         ide.powerOn();

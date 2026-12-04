@@ -416,6 +416,9 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     blitter.setScheduler(&sched);  // tranches non-hog du blitter (cf. Scheduler::BLITTER)
     dmasnd.setScheduler(&sched);   // le son DMA date sa consommation DAC (FIFO → Timer A)
     dmasnd.setMfp(&mfp);
+    // [B] Schéma TT C301762-001 f. 3 : TAI derrière le 74LS164 U309 (cf. DmaSound::setXsint).
+    dmasnd.setTaiDelay(machineType_ == MachineType::Tt);
+    sched.setCallback(Scheduler::TT_TAI, [this] { dmasnd.onTaiRise(); cpu.updateIpl(); });
     wireDmaFetchWindow();
     applyAudioPath();
 
@@ -1326,9 +1329,13 @@ static constexpr uint16_t kStateVersion = 79; // v79 : grille ligne à ligne du 
 // v68 : historique des mots CPU pour le busdisplay vidéo ; v67 : anti-rebond IKBD $19, liaison ACIA→SCI (trame, BREAK), BREAK reçu par le MFP ; v66 : Shifter::scrollWrites_ ($FF8264/65 en plein DE) ; v65 : RTL8019AS : CLDA, 9346CR, BPAGE, CONFIG0-3 (v64 : empreintes ACSI, NE2000 TSR/RSR/CNTR, GEMDOS ProcPaths::ran, Shifter noscroll ; v63 : 40 handles hôte en 88..127 ; v62 : Fforce par processus, handle détruit ; v61 : processus, attributs, alias 8.3)
 static uint32_t stateCrc32(const uint8_t* p, std::size_t n);   // défini plus bas
 bool Machine::setTtRamSize(std::size_t bytes) {
-    // [B] Atari TT030 Field Service Manual, §2.2.4 : cartes de 4 ou 16 Mio.
-    if (machineType_ != MachineType::Tt ||
-        (bytes != 0 && bytes != 4u * 1024 * 1024 && bytes != 16u * 1024 * 1024))
+    // [B] Atari TT030 Field Service Manual, §2.2.4 : cartes d'Atari de 4 ou 16 Mio.
+    // Au-delà : cartes tierces, la TT-RAM continuant à partir de $01000000 dans l'espace de
+    // 32 bits ; [D] Hatari src/options.c:1945-1948 @ a03cd7c3 accepte 0 à 1 024 Mio par pas
+    // de 4 Mio (--ttram). [F] Taille et pas des cartes tierces réelles non relevés ; aucune
+    // ne dépasse ici 1 024 Mio, sous la zone en erreur de bus mesurée à $80000000 (cf. Bus).
+    constexpr std::size_t kMiB = 1024u * 1024u;
+    if (machineType_ != MachineType::Tt || bytes % (4 * kMiB) != 0 || bytes > 1024 * kMiB)
         return false;
     abortParked_();
     bus.ttRam.assign(bytes, 0);
