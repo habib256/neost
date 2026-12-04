@@ -319,7 +319,12 @@ modélisé. Le mot long mal aligné `$466` coûte deux créneaux. Banc `BUS030.P
 3.06 (programme en TT-RAM par les drapeaux de l'en-tête) : 4 lectures de ST-RAM, cache de
 données coupé, 37,8 → 111,8 horloges par tour ; `move.l (a3),(a4)` en TT-RAM 21,9 → 22,9 ;
 Hatari a03cd7c3 met la ST-RAM du TT sur 16 bits (`CE_MEMBANK_CHIP16`, `cpu/memory.c:1640`),
-contre le bus de 32 bits du manuel.
+contre le bus de 32 bits du manuel. `python3 tools/run_bus030_bench.py --machine tt` rejoue le
+banc (2026-12-05, TOS 3.06, 60 Hz) : 4 lectures de ST-RAM 112,9 horloges par tour,
+`move.l (a3),(a4)` en TT-RAM 23,2, `move.b $fffffa01.w,d2` 38,3 contre 20,1 pour
+`move.w d2,$ffff8240.w`. [B] Field Service Manual § 2.2.8.5 : le MCU sélectionne 6850, 68901
+et PSG et attend le DTACK du MFP ; l'attente propre du MFP s'ajoute donc au cycle d'E/S
+(durée [F], 500 ns reprises du ST).
 
 ### Relever les alias sur une carte 2 + 2 Mio
 
@@ -726,7 +731,12 @@ TEST_SOFTWARE.md, « TT et Falcon — systèmes et pilotes réels »). Résultat
   sysinst depuis A:, `init`, menu de l'installeur, shell ; un `dd` de `sd0` vers `sd0` est
   relu à l'hôte. Il a fallu corriger le 68030 : une faute de prefetch sur la cible d'un RTE
   ne portait ni le bon SR ([C] contrat de NetBSD) ni l'adresse de l'étage B ([B] MC68030 UM § 8.2 ;
-  `extern/moira/NEOST_VENDOR.md`, CASE_STUDIES.md).
+  `extern/moira/NEOST_VENDOR.md`, CASE_STUDIES.md). Depuis les cycles de bus du 68030
+  (4e7be68e), le root device arrive vers la trame 2 650 au lieu de 2 020 et le ramdisk se lit
+  en ~80 s au lieu de 24 : le pilote relance READ SECTOR 0,54 ms après l'IRQ, contre 0,9 ms
+  entre deux secteurs, et un secteur sur douze environ attend un tour (interruptions
+  intercalées). Juge recalé le 2026-12-05 (10 300 trames). Même cause, plus marquée, au
+  Falcon ([guide Falcon](FALCON_BRINGUP.md#systèmes-et-pilotes-réels)).
 
 Lecteur B : NeoST le branche par défaut. NetBSD le détecte (RESTORE et TR00) et son
 `fddone()` (`atari/dev/fd.c`, netbsd-11) lit alors la file d'attente de l'unité 1 jamais

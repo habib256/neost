@@ -386,9 +386,10 @@ le DSP56001 avant P:HEX, puis donne les deux états ; le 68030 s'arrête là où
 rattrapé (accès au port hôte, tranche du DSP, VBL), jusqu'à une trame plus tard que la date
 de l'arrêt quand le port hôte n'a pas d'interruption (TOS 4.04 au démarrage : ~2,9 ms).
 ⚠ À la reprise d'un arrêt du DSP (GUI), le DSP rattrape son retard au rendez-vous suivant :
-la datation relative 68030/DSP n'est fidèle qu'en l'absence d'arrêt. Le désassemblage lit les
-adresses PHYSIQUES : sous une PMMU qui ne traduit pas à l'identité, le code montré au PC
-logique peut être faux (TOS 3 et 4 traduisent à l'identité).
+la datation relative 68030/DSP n'est fidèle qu'en l'absence d'arrêt. Le désassemblage lit
+l'adresse LOGIQUE à travers la PMMU (sans effet de bord ; page absente lue 0, 2026-12-05).
+`--regs030` ajoute à `--regs` USP, ISP, MSP, VBR, CACR, SFC, DFC, TC et MMUSR en fin de ligne :
+le préfixe comparé à MAME (`trace_diff.py`) ne change pas.
 
 ```sh
 ./build/neost-headless <rom> --frames N --trace t.txt --regs --irq
