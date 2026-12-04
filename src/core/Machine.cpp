@@ -1547,6 +1547,9 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
             ar.check(dspEpoch_ >= 0 && dspEpoch_ <= now, "DSP clock origin out of range");
             const uint64_t due = dspCycleAt(now), ran = dsp.cycles();
             ar.check(due <= ran || due - ran <= (uint64_t(1) << 26), "DSP clock lags too far behind");
+            // En avance : le DSP ne dépasse sa date que d'une instruction ou d'une tranche ;
+            // un compteur forgé très en avance le figerait jusqu'à ce que le temps le rejoigne.
+            ar.check(ran <= due || ran - due <= (uint64_t(1) << 20), "DSP clock runs too far ahead");
         }
         mapAt("falcon-bus", ar.saveSize());
         bus.serializeFalcon(ar);

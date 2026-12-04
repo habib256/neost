@@ -1834,4 +1834,11 @@ void Dsp56001::serialize(StateArchive& ar) {
     ar.check(q.cra_word_length == 8 || q.cra_word_length == 12 || q.cra_word_length == 16
              || q.cra_word_length == 24, "Dsp56001: SSI word length");
     ar.check(s.agu_pipeline_reg[0] < 64 && s.agu_pipeline_reg[1] < 64, "Dsp56001: AGU pipeline");
+    // Sources d'interruption : bits 0-18 et 31 (DSP_INTER_*). Un bit hors domaine échappait
+    // à la chaîne de priorité et servait de décalage (1u << masque), indéfini.
+    constexpr uint32_t kInterBits = 0x8007FFFFu;
+    bool interOk = !(s.interrupt_status & ~kInterBits) && !(s.interrupt_enable & ~kInterBits)
+                   && !(s.interrupt_mask & ~kInterBits) && !(s.interrupt_edgetriggered_mask & ~kInterBits);
+    for (uint32_t level : s.interrupt_mask_level) interOk = interOk && !(level & ~kInterBits);
+    ar.check(interOk, "Dsp56001: interrupt sources out of range");
 }

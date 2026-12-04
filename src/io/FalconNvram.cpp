@@ -255,4 +255,10 @@ void FalconNvram::serialize(StateArchive& ar) {
     ar.raw(bytes_.data(), bytes_.size());
     ar(index_); ar(held_); ar(flags_); ar(synced_); ar(lastSecond_); ar(lastTick_); ar(fallBackYear_);
     ar.check(index_ < 64 && !(flags_ & 0x8F) && !(bytes_[10] & 0x80), "FalconNvram: registres invalides");
+    // Seconde linéaire du calendrier (années à quatre chiffres) et son tic : un repère forgé
+    // vers INT64_MIN faisait déborder daysFromCivil(...) × 86 400 dans daylightSaving.
+    constexpr int64_t kSecondsMax = int64_t(1) << 40;
+    ar.check(lastSecond_ >= -kSecondsMax && lastSecond_ <= kSecondsMax
+                 && lastTick_ >= -(kSecondsMax << 16) && lastTick_ <= (kSecondsMax << 16),
+             "FalconNvram: clock reference out of range");
 }

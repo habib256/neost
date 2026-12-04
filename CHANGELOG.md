@@ -67,6 +67,11 @@
   résiduel : un SEEK vers les 255 derniers secteurs ne rend plus IDNF. Les mots 60-61
   d'IDENTIFY plafonnent à $0FFFFFFF (LBA sur 28 bits, § 7.2.8) ; ce dernier point n'est pas
   testé, faute d'image de plus de 128 Gio (le montage lit l'image entière).
+- **États hostiles du DSP et du DS1287.** À la reprise : sources d'interruption du DSP
+  limitées aux bits 0-18 et 31 (un bit hors domaine servait de décalage indéfini), horloge
+  du DSP au plus 2^20 cycles en avance (un compteur forgé le figeait), repère de seconde du
+  DS1287 borné (débordement signé dans le changement d'heure). Trois états forgés refusés
+  (`tests/dsp56001_logic.cpp`).
 
 ## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
 

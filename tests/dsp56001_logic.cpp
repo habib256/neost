@@ -10,7 +10,10 @@
 #include "io/Dsp56001Core.hpp"
 #include "core/Machine.hpp"
 #include "core/StateArchive.hpp"
+#include "io/FalconNvram.hpp"
+#include "util/Crc32.hpp"
 #include <cstdio>
+#include <cstring>
 #include <initializer_list>
 #include <string>
 #include <vector>
@@ -852,6 +855,66 @@ void testFalconWiring() {
 
 }  // namespace
 
+// États hostiles (relecture du 2026-12-04) : sources d'interruption hors domaine, horloge
+// du DSP très en avance dans un état de machine, repère du DS1287 forgé.
+void testHostileStates() {
+    {
+        Dsp56001 d;
+        d.skipBootstrap();
+        std::vector<uint8_t> blob;
+        { StateArchive ar = StateArchive::saver(blob); d.serialize(ar); }
+        auto load = [](const std::vector<uint8_t>& b) {
+            Dsp56001 z;
+            StateArchive ar = StateArchive::loader(b.data(), b.size());
+            z.serialize(ar);
+            return ar.ok();
+        };
+        check("état DSP : relu", load(blob), 1);
+        // Depuis la fin : cycles (8), 5 octets d'état, accès externe (2), cur_inst (4),
+        // cur_inst_len (4), pipeline AGU (4 + 4 + 2), front (4), niveaux (12), masque (4).
+        std::vector<uint8_t> bad = blob;
+        const std::size_t enableAt = bad.size() - 57;
+        uint32_t en; std::memcpy(&en, bad.data() + enableAt, 4);
+        en |= 1u << 20;
+        std::memcpy(bad.data() + enableAt, &en, 4);
+        check("état DSP : source d'interruption hors domaine refusée", load(bad), 0);
+    }
+    {
+        Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
+        m.hardReset();
+        m.runFrame();
+        std::size_t busAt = 0;
+        m.stateProbe = [&](StateArchive& ar, const char* who) {
+            if (!ar.loading() && !std::strcmp(who, "falcon-bus")) busAt = ar.saveSize();
+        };
+        std::vector<uint8_t> st;
+        check("état Falcon : sauvé", m.saveState(st), 1);
+        m.stateProbe = nullptr;
+        constexpr std::size_t kHdr = 22 + Machine::kSessionCfgSize + 4 * Machine::kAcsiTargets + 4;
+        check("état Falcon : section trouvée", busAt > kHdr + 8 && busAt <= st.size(), 1);
+        if (busAt > kHdr + 8 && busAt <= st.size()) {
+            uint64_t cyc; std::memcpy(&cyc, st.data() + busAt - 8, 8);   // dernier champ du DSP
+            cyc += uint64_t(1) << 30;
+            std::memcpy(st.data() + busAt - 8, &cyc, 8);
+            const uint32_t crc = neost::crc32(st.data() + kHdr, st.size() - kHdr);
+            std::memcpy(st.data() + kHdr - 4, &crc, 4);
+            check("état Falcon : DSP 2^30 cycles en avance refusé", m.loadState(st.data(), st.size()), 0);
+        }
+    }
+    {
+        FalconNvram n;
+        std::vector<uint8_t> blob;
+        { StateArchive ar = StateArchive::saver(blob); n.serialize(ar); }
+        std::vector<uint8_t> bad = blob;
+        const int64_t far = INT64_MIN;
+        std::memcpy(bad.data() + bad.size() - 20, &far, 8);            // lastSecond_
+        FalconNvram z;
+        StateArchive ar = StateArchive::loader(bad.data(), bad.size());
+        z.serialize(ar);
+        check("état DS1287 : repère de seconde forgé refusé", ar.ok(), 0);
+    }
+}
+
 int testDsp56001() {
     g_failures = 0;
     testAluExamples();
@@ -871,5 +934,6 @@ int testDsp56001() {
     testSerialize();
     testSpinSkip();
     testFalconWiring();
+    testHostileStates();
     return g_failures;
 }
