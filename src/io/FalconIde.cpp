@@ -9,6 +9,11 @@
 //      X3T13/2008D rév. 7b (sha256 fc9d1c42…0237), pages imprimées.
 //  [D] Hatari src/ide.c @ a03cd7c3 (partie QEMU MIT, Fabrice Bellard) lu en seconde
 //      opinion ; ses écarts avec la norme sont relevés en commentaire.
+//  Unités ATAPI (lecteur de CD-ROM) : [B] ATA/ATAPI-4, T13/1153D rév. 18 (t13.org
+//      d1153r18-ATA-ATAPI-4.pdf, sha256 7511f308…3e6b, pages imprimées), § 6.5 (jeu PACKET),
+//      § 7.15 (DRDY, CHK), § 8.7, 8.13, 8.21 (DEVICE RESET, IDENTIFY PACKET DEVICE, PACKET),
+//      § 9.1-9.4 et 9.11 (signature, resets, protocole du paquet) ; [B] SFF-8020i rév. 2.6
+//      (sha256 2f313357…48e4) § 6 (resets d'un lecteur ATAPI).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
@@ -33,6 +38,9 @@ constexpr uint8_t ER_ABRT = 0x04, ER_IDNF = 0x10, ER_UNC = 0x40;
 constexpr uint8_t CTL_NIEN = 0x02, CTL_SRST = 0x04;
 // [B] ATA-1 § 7.2.8 p. 32 (Drive/Head) : 1 L 1 DRV HS3-0 ; L = adressage LBA.
 constexpr uint8_t HEAD_LBA = 0x40;
+// [B] ATA/ATAPI-4 § 8.21.5 p. 120-122 : raison d'interruption (Sector Count) d'une unité
+// ATAPI, bit 0 C/D (paquet ou statut), bit 1 I/O (vers l'hôte), bit 2 REL.
+constexpr uint8_t IR_COD = 0x01, IR_IO = 0x02;
 
 // [F] Durées des phases BSY. Une unité réelle met des millisecondes à se positionner et
 // jusqu'à des secondes à sortir d'un reset ; on garde des délais courts, suffisants pour
@@ -41,7 +49,17 @@ constexpr uint8_t HEAD_LBA = 0x40;
 // d'époque sur le connecteur P6 d'un Falcon.
 constexpr int64_t kCommandUs = 20;     // commande sans données, IDENTIFY, erreurs
 constexpr int64_t kBlockUs   = 50;     // bloc lu ou écrit
-constexpr int64_t kResetUs   = 2000;   // reset matériel ou logiciel → signature
+constexpr int64_t kResetUs   = 2000;   // reset logiciel, diagnostic, DEVICE RESET → signature
+// [B] ATA-1 § 6.3.4 p. 23 : à la mise sous tension ou après RESET-, « Drive 0 shall allow up
+// to 450 msec for Drive 1 to assert DASP- » ; § 8.1 p. 36 (e, j) : au reset matériel, le
+// maître attend DASP- avant de lever BSY. Seul, il reste donc occupé au moins 450 ms ([B]
+// ATA-2 § 8.1.1 d p. 60 : « samples for at least 450 ms »). [F] Le reste d'un vrai reset
+// (rotation, diagnostic interne, attente de PDIAG- d'un esclave présent) : non modélisé, la
+// durée courte s'applique alors. Tranché par : une capture de BSY après IOA7 sur un Falcon.
+constexpr int64_t kLoneMasterResetUs = 450000;
+// [B] ATA/ATAPI-4 § 8.13.9 p. 99 : avec le mot 0 bits 6-5 = 10b, DRQ du paquet au plus 50 µs
+// après l'écriture de PACKET, sans INTRQ. [F] La durée elle-même (20 µs) sous cette borne.
+constexpr int64_t kPacketUs  = 20;
 int64_t cycles(int64_t us) { return us * neost::pacing::cpuHzInt() / 1000000; }
 
 void putWord(std::vector<uint8_t>& b, int w, uint16_t v) {
@@ -98,6 +116,8 @@ void FalconIde::swapWords(uint8_t* p, std::size_t n) {
 
 bool FalconIde::mount(int unit, const std::string& path) {
     if (unit < 0 || unit >= kUnits || !disks_.replaceImage(unit, path)) return false;
+    atapi_[size_t(unit)] = false;                  // le disque prend la place d'un lecteur de CD
+    cd_[unit].eject(true);
     std::array<uint8_t, 512> root{};
     const ByteOrder order = order_[size_t(unit)];
     cpuOrder_[size_t(unit)] = order == ByteOrder::Auto
@@ -107,8 +127,12 @@ bool FalconIde::mount(int unit, const std::string& path) {
         neost::log::err("[ide] unit %d: image in 68030 byte order%s, words swapped on access\n", unit,
                         order == ByteOrder::Auto ? "" : " (forced)");
     powerOnUnit(unit);
-    if (!hardReset_) schedule(unit, Action::ResetDone, cycles(kResetUs));
+    if (!hardReset_) schedule(unit, Action::ResetDone, cycles(powerOnResetUs(unit)));
     return true;
+}
+
+int64_t FalconIde::powerOnResetUs(int unit) const {
+    return unit == 0 && !present(1) ? kLoneMasterResetUs : kResetUs;
 }
 
 void FalconIde::setByteOrder(int unit, ByteOrder order) {
@@ -146,9 +170,32 @@ int FalconIde::partitionCount() const {
     return parts;
 }
 
+bool FalconIde::mountCdRom(int unit, const std::string& iso) {
+    if (unit < 0 || unit >= kUnits || !disks_.unmountTarget(unit)) return false;
+    cpuOrder_[size_t(unit)] = false;
+    atapi_[size_t(unit)] = false;
+    if (iso.empty()) cd_[unit].eject(true);
+    else if (!cd_[unit].insert(iso)) { powerOnUnit(unit); updateIntrq(); return false; }
+    atapi_[size_t(unit)] = true;
+    powerOnUnit(unit);
+    if (!hardReset_) schedule(unit, Action::ResetDone, cycles(powerOnResetUs(unit)));
+    updateIntrq();
+    return true;
+}
+
+bool FalconIde::changeCdRom(int unit, const std::string& iso, bool force) {
+    if (!isCdRom(unit)) return false;
+    CdRom& cd = cd_[unit];
+    if (iso.empty()) return cd.eject(force);
+    if (cd.hasImage() && cd.removalPrevented() && !force) return false;
+    return cd.insert(iso);
+}
+
 bool FalconIde::unmount(int unit) {
     if (unit < 0 || unit >= kUnits || !disks_.unmountTarget(unit)) return false;
     cpuOrder_[size_t(unit)] = false;
+    atapi_[size_t(unit)] = false;
+    cd_[unit].eject(true);
     powerOnUnit(unit);
     updateIntrq();
     return true;
@@ -157,6 +204,8 @@ bool FalconIde::unmount(int unit) {
 bool FalconIde::unmountAll() {
     if (!disks_.unmountAll()) return false;
     cpuOrder_.fill(false);
+    atapi_.fill(false);
+    for (CdRom& cd : cd_) cd.eject(true);
     for (int i = 0; i < kUnits; ++i) powerOnUnit(i);
     updateIntrq();
     return true;
@@ -174,7 +223,10 @@ void FalconIde::powerOnUnit(int unit) {
     // au reset matériel ; [B] ATA-3 § 6.2 p. 29 : traduction par défaut après la mise sous
     // tension. RESET- tenue : l'unité reste occupée jusqu'au relâchement (§ 8.1 p. 36).
     u.status = ST_BSY;
-    signature(u);
+    signature(unit);
+    // [B] SFF-8020i § 10.6 : mise sous tension et reset matériel lèvent l'unit attention ;
+    // § 6.1.1 : le lecteur revient à sa configuration par défaut.
+    if (atapi_[size_t(unit)]) cd_[unit].powerOn();
     reschedule();
 }
 
@@ -204,31 +256,54 @@ void FalconIde::setResetLine(bool asserted) {
         if (sched_) sched_->cancel(Scheduler::IDE);
     } else {
         for (int i = 0; i < kUnits; ++i)
-            if (present(i)) schedule(i, Action::ResetDone, cycles(kResetUs));
+            if (present(i)) schedule(i, Action::ResetDone, cycles(powerOnResetUs(i)));
     }
     updateIntrq();
 }
 
-void FalconIde::signature(Unit& u) {
+void FalconIde::signature(int unit, bool keepDev) {
     // [B] ATA-1 § 8.1 p. 36-37 et § 9.7 p. 41-42 : après un reset ou un diagnostic,
     // Error = 01h, Sector Count = Sector Number = 01h, Cylinder = 0000h, Drive/Head = 00h.
     // [D] Hatari ide.c:1120-1141 @ a03cd7c3 (ide_set_signature) n'efface que la tête : il
     // relit A0h, posé par ide_reset. Écart, la norme prime.
-    u.count = 0x01; u.sector = 0x01; u.cylLo = 0; u.cylHi = 0;
-    u.head = 0x00;
+    // [B] ATA/ATAPI-4 § 9.1 p. 210 : une unité ATAPI pose Cylinder Low/High = 14h/EBh ;
+    // DEVICE RESET garde le bit DEV de Drive/Head (`keepDev`).
+    Unit& u = dev_[unit];
+    const bool packet = atapi_[size_t(unit)];
+    u.count = 0x01; u.sector = 0x01;
+    u.cylLo = packet ? 0x14 : 0;
+    u.cylHi = packet ? 0xEB : 0;
+    u.head = keepDev ? uint8_t(u.head & 0x10) : 0x00;
     u.error = 0x01;
+}
+
+uint8_t FalconIde::readyStatus(int unit) const {
+    // [B] ATA/ATAPI-4 § 7.15.6.3 p. 50 : le bit 4 (DSC des ATA-1 à 3) dépend de la commande ;
+    // pour PACKET c'est SERV (§ 8.21.5), sans objet ici (pas de recouvrement).
+    return atapi_[size_t(unit)] ? ST_DRDY : uint8_t(ST_DRDY | ST_DSC);
 }
 
 void FalconIde::beginSrst() {
     // [B] ATA-1 § 7.2.6 p. 31 et § 8.1 p. 36 : SRST à 1 → les deux unités posent BSY,
     // tenues en reset ; [B] ATA-3 § 8.2.1 p. 108 : la fin du reset part de la retombée de
     // SRST. Pas d'interruption au terme d'un reset. Drive/Head repart à 00h : maître choisi.
-    // [F] Le mode MULTIPLE et la traduction survivent au reset logiciel (ATA-1 § 8.1 renvoie
-    // à SET FEATURES 66h/CCh sans trancher le défaut).
+    // [B] ATA-1 § 8.1 p. 36 (b) : « Both drives clear any previously programmed drive
+    // parameters » (traduction d'INITIALIZE DRIVE PARAMETERS ; le même § demande à l'hôte de
+    // la reposer après tout reset). [B] ATA-1 § 9.23 p. 52 : après un reset logiciel, le mode
+    // MULTIPLE revient à « désactivé », sauf si SET FEATURES 66h l'a fait garder. ATA-2 § 7.30
+    // p. 53 et ATA-3 § 7.28.8 p. 82 laissent ensuite ce choix au disque ; ATA-1 tranche.
+    // [B] SFF-8020i § 6.1 p. 49 : une unité ATAPI pose sa signature sans reset réel. [F] Sa
+    // commande en cours est abandonnée (la norme la laisse finir) : le banc n'en a pas besoin.
     drv_ = 0;
     for (int i = 0; i < kUnits; ++i) {
         Unit& u = dev_[i];
         if (!present(i)) continue;
+        if (atapi_[size_t(i)]) {
+            cd_[i].abortCommand();
+        } else {
+            u.curHeads = u.curSectors = 0;
+            if (!u.keepSettings) u.multiple = 0;
+        }
         u.status = ST_BSY;
         u.phase = Phase::Idle;
         u.action = Action::None;
@@ -240,10 +315,13 @@ void FalconIde::beginSrst() {
 
 void FalconIde::finishReset(int unit) {
     Unit& u = dev_[unit];
-    signature(u);
+    signature(unit, u.command == 0x08);
     // [B] ATA-1 § 9.7 p. 41-42 et table 10, code 01h : « no error detected ». Le maître
     // ajoute 80h si l'esclave présent a échoué : jamais ici.
-    u.status = ST_DRDY | ST_DSC;
+    // [B] ATA/ATAPI-4 § 9.2.1 o-q p. 211-212, § 9.3.1 k-m p. 216-217, § 9.4 h-k p. 219 : une
+    // unité ATAPI efface Status (DRDY reste à 0 jusqu'à PACKET ou IDENTIFY PACKET DEVICE) ;
+    // [B] SFF-8020i § 6.1.1 p. 49 : « Status = 00h ».
+    u.status = atapi_[size_t(unit)] ? 0x00 : uint8_t(ST_DRDY | ST_DSC);
     u.phase = Phase::Idle;
 }
 
@@ -344,6 +422,45 @@ void FalconIde::onEvent() {
             u.irq = true;
             break;
         }
+        case Action::PacketReady:
+            // [B] ATA/ATAPI-4 § 8.21.5.1 p. 120 : prêt pour le paquet, C/D = 1, I/O = 0, REL = 0,
+            // DRQ = 1, BSY = 0, pas d'INTRQ (mot 0 bits 6-5 = 10b, cf. buildIdentifyPacket). DRDY
+            // y est « na » : laissé à 0, § 9.11 fig. 16 p. 235 notant que seuls des lecteurs
+            // antérieurs à ATA/ATAPI-4 le posent à ce point. Le champ Tag (bits 7-3) est sans
+            // objet : gardé.
+            u.count = uint8_t((u.count & 0xF8) | IR_COD);
+            u.status = ST_DRQ;
+            u.phase = Phase::Packet;
+            u.pos = 0;
+            u.len = 12;
+            break;
+        case Action::PacketExec: {
+            CdRom& cd = cd_[i];
+            cd.execute(u.packet.data(), uint32_t(u.packet.size()));
+            u.xfer = 0;
+            if (cd.status() == CdRom::kGood && cd.dataLength() && !u.limit) {
+                // [B] ATA/ATAPI-4 § 8.21.4 p. 119 (1) : limite de compte nulle avec un transfert
+                // de données → « command aborted ».
+                cd.abortCommand();
+                u.error = ER_ABRT;
+                u.status = uint8_t(ST_DRDY | ST_ERR);
+                u.count = uint8_t((u.count & 0xF8) | IR_IO | IR_COD);
+                u.phase = Phase::Idle;
+                u.irq = true;
+            } else if (cd.status() == CdRom::kGood && cd.dataLength()) {
+                packetChunk(i);
+            } else {
+                packetComplete(i);
+            }
+            break;
+        }
+        case Action::PacketChunk:
+            packetChunk(i);
+            break;
+        case Action::PacketDone:
+            if (cd_[i].dataOut()) cd_[i].endDataOut();
+            packetComplete(i);
+            break;
         case Action::None: break;
         }
     }
@@ -351,17 +468,58 @@ void FalconIde::onEvent() {
     updateIntrq();
 }
 
+void FalconIde::packetChunk(int unit) {
+    // [B] ATA/ATAPI-4 § 8.21.4 p. 119 et § 8.21.5.2 p. 120-121 : un bloc DRQ porte au plus la
+    // limite de compte (FFFFh vaut FFFEh), pair sauf le dernier ; le compte du bloc est rendu
+    // dans Cylinder Low/High, I/O = 1 vers l'hôte, C/D = 0 ; INTRQ à chaque bloc (§ 9.11,
+    // fig. 16 p. 237).
+    Unit& u = dev_[unit];
+    const CdRom& cd = cd_[unit];
+    const uint32_t left = cd.dataLength() - u.xfer;
+    uint32_t limit = u.limit == 0xFFFF ? 0xFFFE : u.limit;
+    if (left > limit && (limit & 1)) --limit;
+    const uint32_t chunk = std::min(left, limit);
+    u.pos = 0;
+    u.len = uint16_t(chunk);
+    u.cylLo = uint8_t(chunk);
+    u.cylHi = uint8_t(chunk >> 8);
+    u.count = uint8_t((u.count & 0xF8) | (cd.dataOut() ? 0 : IR_IO));
+    u.status = uint8_t(ST_DRDY | ST_DRQ);
+    u.phase = cd.dataOut() ? Phase::DataOut : Phase::DataIn;
+    u.irq = true;
+}
+
+void FalconIde::packetComplete(int unit) {
+    // [B] ATA/ATAPI-4 § 8.21.5.5 p. 122 et § 8.21.6 p. 123 : statut final, I/O = C/D = 1,
+    // DRDY = 1, INTRQ. En erreur, CHK (bit 0) et Error = clé de sense en bits 7-4, ABRT si
+    // « the command code or a command parameter is invalid » (clé ILLEGAL REQUEST).
+    // [D] Hatari ide.c:1319-1329 @ a03cd7c3 (ide_atapi_cmd_error) ne pose jamais ABRT.
+    Unit& u = dev_[unit];
+    const CdRom& cd = cd_[unit];
+    const bool check = cd.status() != CdRom::kGood;
+    u.error = check ? uint8_t(cd.senseKey() << 4 | (cd.senseKey() == CdRom::kIllegalRequest ? ER_ABRT : 0)) : 0;
+    u.status = uint8_t(ST_DRDY | (check ? ST_ERR : 0));
+    u.count = uint8_t((u.count & 0xF8) | IR_IO | IR_COD);
+    u.phase = Phase::Idle;
+    u.irq = true;
+}
+
 // --- Commandes -----------------------------------------------------------------------
 
 void FalconIde::complete(int unit, uint8_t error) {
     Unit& u = dev_[unit];
     u.error = error;
-    u.status = uint8_t(ST_DRDY | ST_DSC | (error ? ST_ERR : 0));
+    // [B] ATA/ATAPI-4 § 7.15.6.2 p. 49-50 : une unité ATAPI pose DRDY avant la fin de toute
+    // commande autre que DEVICE RESET et EXECUTE DEVICE DIAGNOSTIC, refusées comprises.
+    u.status = uint8_t(readyStatus(unit) | (error ? ST_ERR : 0));
     // [B] ATA-1 § 10.1.2 p. 57 : une commande PIO data-in avortée lève DRQ avec INTRQ,
     // « Although DRQ=1, there is no data to be transferred » ; DRQ retombe à la lecture de
     // Status. [D] Hatari (ide_abort_command) ne pose pas DRQ : écart, la norme prime.
+    // [F] Pas pour le refus à signature d'une unité ATAPI (IDENTIFY DEVICE, READ SECTOR(S),
+    // ATA/ATAPI-4 § 8.12.5.2 et § 8.27.5.2) : ATA-1 ne connaissait pas l'ATAPI.
     const uint8_t c = u.command;
-    u.drqUntilStatus = error && (c == 0x20 || c == 0x21 || c == 0xC4 || c == 0xEC || c == 0xE4);
+    u.drqUntilStatus = error && !atapi_[size_t(unit)]
+                       && (c == 0x20 || c == 0x21 || c == 0xC4 || c == 0xEC || c == 0xE4);
     if (u.drqUntilStatus) u.status |= ST_DRQ;
     u.phase = Phase::Idle;
     u.irq = true;
@@ -483,6 +641,9 @@ void FalconIde::loadBlock(int unit) {
     if (u.command == 0xEC) {
         buildIdentify(unit);
         u.len = 512;
+    } else if (u.command == 0xA1) {
+        buildIdentifyPacket(unit);
+        u.len = 512;
     } else if (u.command == 0xE4) {
         u.buf.assign(u.sectorBuffer.begin(), u.sectorBuffer.end());
         u.len = 512;
@@ -500,10 +661,90 @@ void FalconIde::loadBlock(int unit) {
         u.count = uint8_t(u.remaining - u.block);
     }
     // [B] ATA-1 § 10.1 p. 56 et § 9.17 p. 49 : DRQ puis INTRQ pour chaque secteur (bloc en
-    // MULTIPLE) prêt, le premier compris.
-    u.status = ST_DRDY | ST_DSC | ST_DRQ;
+    // MULTIPLE) prêt, le premier compris. [B] ATA/ATAPI-4 § 8.13.8 p. 94 : de même pour
+    // IDENTIFY PACKET DEVICE, qui pose DRDY (§ 7.15.6.2).
+    u.status = uint8_t(readyStatus(unit) | ST_DRQ);
     u.phase = Phase::DataIn;
     u.irq = true;
+}
+
+void FalconIde::buildIdentifyPacket(int unit) {
+    // [B] ATA/ATAPI-4 § 8.13, table 13 p. 95-98 et § 8.13.9-8.13.43 p. 99-102. Mot 0 : ATAPI
+    // (10b), jeu de commandes 05h (CD-ROM, § 8.13.9), support amovible, DRQ du paquet en 50 µs
+    // au plus (10b), paquets de 12 octets : 85C0h. Pas de DMA ni d'IORDY (DMARQ, DMACK- et
+    // IORDY non câblés, schéma rév. A feuille 4). [F] Mode PIO 2, chaînes d'identité.
+    std::vector<uint8_t>& b = dev_[unit].buf;
+    b.assign(512, 0);
+    putWord(b, 0, 0x85C0);
+    putString(b, 10, 10, unit ? "NEOST-CD-1" : "NEOST-CD-0");   // numéro de série
+    putString(b, 23, 4, "1.0");                  // révision du micrologiciel
+    putString(b, 27, 20, "NeoST CD-ROM");        // modèle
+    putWord(b, 49, 0x0200);                      // LBA ; ni DMA ni IORDY
+    putWord(b, 51, 0x0200);                      // mode PIO 2
+    // Mot 80 : ATA/ATAPI-4 (bit 4), la norme suivie ; mots 82-87 (§ 8.12.36-8.12.41) : NOP
+    // (bit 14), DEVICE RESET (bit 9), jeu PACKET (bit 4) ; bits 14 des mots 83, 84 et 87 à 1.
+    putWord(b, 80, 0x0010);
+    putWord(b, 82, 0x4210);
+    putWord(b, 83, 0x4000);
+    putWord(b, 84, 0x4000);
+    putWord(b, 85, 0x4210);
+    putWord(b, 87, 0x4000);
+}
+
+void FalconIde::startPacketCommand(int unit, uint8_t cmd) {
+    // [B] ATA/ATAPI-4 § 6.3.2 p. 24 : commandes d'une unité PACKET ; les autres (READ
+    // MULTIPLE, SEEK, INITIALIZE DEVICE PARAMETERS, WRITE…) y sont interdites → ABRT.
+    Unit& u = dev_[unit];
+    switch (cmd) {
+    case 0xA0:                                     // PACKET
+        // [B] § 8.21.4 p. 119 : bit DMA des Features ; le mot 49 n'annonce pas de DMA. [F] Le
+        // lecteur refuse alors la commande (ABRT) plutôt que d'attendre un DMACK- non câblé.
+        if (u.feature & 0x01) { abort(unit, ER_ABRT); break; }
+        u.limit = uint16_t(u.cylHi << 8 | u.cylLo);
+        u.xfer = 0;
+        schedule(unit, Action::PacketReady, cycles(kPacketUs));
+        break;
+    case 0xA1:                                     // IDENTIFY PACKET DEVICE
+        u.remaining = 1; u.block = 1;
+        schedule(unit, Action::BlockIn, cycles(kCommandUs));
+        break;
+    case 0x08:                                     // DEVICE RESET
+        // [B] § 8.7 p. 67-68 et § 9.4 p. 219 : commande abandonnée, BSY, signature (bit DEV
+        // gardé), DRDY à 0, sans INTRQ ni retour aux réglages par défaut (pas d'unit
+        // attention). [F] Durée : celle d'un reset logiciel.
+        cd_[unit].abortCommand();
+        schedule(unit, Action::ResetDone, cycles(kResetUs));
+        break;
+    case 0xEC:                                     // IDENTIFY DEVICE
+    case 0x20: case 0x21:                          // READ SECTOR(S)
+        // [B] § 6.5.1 p. 25, § 8.12.5.2 p. 77, § 8.27.5.2 p. 141 : refusées (ABRT) avec la
+        // signature ATAPI dans les registres, ce qui fait reconnaître le lecteur.
+        u.count = 0x01; u.sector = 0x01; u.cylLo = 0x14; u.cylHi = 0xEB;
+        abort(unit, ER_ABRT);
+        break;
+    case 0xEF:                                     // SET FEATURES (obligatoire, § 6.3.2)
+        // [F] Sous-commandes d'un lecteur sans cache d'écriture modélisé : cache, mode de
+        // transfert (03h), lecture anticipée, retour aux réglages d'usine ; toute autre → ABRT.
+        switch (u.feature) {
+        case 0x02: case 0x03: case 0x55: case 0x66: case 0x82: case 0xAA: case 0xCC:
+            schedule(unit, Action::Complete, cycles(kCommandUs));
+            break;
+        default: abort(unit, ER_ABRT); break;
+        }
+        break;
+    case 0xE0: case 0xE1: case 0xE2: case 0xE3:    // gestion d'énergie, sans état de veille [F]
+    case 0x94: case 0x95: case 0x96: case 0x97: case 0xE6: case 0x99:
+        schedule(unit, Action::Complete, cycles(kCommandUs));
+        break;
+    case 0xE5: case 0x98:                          // CHECK POWER MODE : FFh = actif ou repos
+        u.count = 0xFF;
+        schedule(unit, Action::Complete, cycles(kCommandUs));
+        break;
+    default:
+        // NOP (00h) compris : [B] § 8.20.5-8.20.6 p. 117, toujours refusée.
+        abort(unit, ER_ABRT);
+        break;
+    }
 }
 
 void FalconIde::startCommand(int unit, uint8_t cmd) {
@@ -516,6 +757,11 @@ void FalconIde::startCommand(int unit, uint8_t cmd) {
     u.drqUntilStatus = false;
     u.phase = Phase::Busy;
     u.status = ST_BSY;
+    if (atapi_[size_t(unit)] && cmd != 0x90) {
+        startPacketCommand(unit, cmd);
+        updateIntrq();
+        return;
+    }
     uint32_t lba = 0, count = 0;
     switch (cmd) {
     case 0x20: case 0x21:                          // READ SECTOR(S)
@@ -600,6 +846,11 @@ void FalconIde::startCommand(int unit, uint8_t cmd) {
         case 0x01: case 0x02: case 0x03: case 0x33: case 0x44: case 0x54: case 0x55: case 0x66:
         case 0x77: case 0x81: case 0x82: case 0x88: case 0x99: case 0xAA: case 0xAB: case 0xBB:
         case 0xCC:
+            // [B] ATA-1 § 9.22 p. 51 : 66h garde au reset logiciel les réglages modifiés
+            // depuis la mise sous tension, CCh rétablit le retour aux valeurs d'usine ; § 9.23
+            // p. 52 l'applique au mode MULTIPLE (cf. beginSrst).
+            if (u.feature == 0x66) u.keepSettings = true;
+            if (u.feature == 0xCC) u.keepSettings = false;
             schedule(unit, Action::Complete, cycles(kCommandUs));
             break;
         default: abort(unit, ER_ABRT); break;
@@ -631,6 +882,24 @@ uint16_t FalconIde::readData() {
     const int r = responder();
     if (r < 0 || r != selectedIndex()) return 0xFFFF;
     Unit& u = dev_[r];
+    if (atapi_[size_t(r)] && u.command == 0xA0) {
+        // Données d'une commande PACKET, tirées du lecteur. [B] ATA/ATAPI-4 § 8.21.5.2 p. 121
+        // (5) : un bloc impair finit par un octet utile sur DD7-0, DD15-8 sans valeur ([F] 00h).
+        if (u.phase != Phase::DataIn || u.pos >= u.len) return 0xFFFF;
+        CdRom& cd = cd_[r];
+        const uint32_t at = u.xfer + u.pos;
+        const uint16_t v = uint16_t(cd.dataIn(at) | (u.pos + 1u < u.len ? cd.dataIn(at + 1) << 8 : 0));
+        u.pos = uint16_t(std::min<uint32_t>(u.pos + 2u, u.len));
+        if (u.pos >= u.len) {
+            // [B] § 9.11, fig. 16 (E) p. 238 : BSY, DRQ retombe, puis bloc suivant ou statut.
+            u.xfer += u.len;
+            u.status = ST_BSY;
+            u.phase = Phase::Busy;
+            if (u.xfer < cd.dataLength()) schedule(r, Action::PacketChunk, cycles(kBlockUs));
+            else schedule(r, Action::PacketDone, cycles(kCommandUs));
+        }
+        return v;
+    }
     if (u.phase != Phase::DataIn || u.pos >= u.len || std::size_t(u.pos) + 1 >= u.buf.size()) return 0xFFFF;
     const uint16_t v = uint16_t(u.buf[u.pos] | u.buf[u.pos + 1u] << 8);
     u.pos = uint16_t(u.pos + 2);
@@ -645,7 +914,7 @@ uint16_t FalconIde::readData() {
         } else {
             // [B] ATA-1 § 10.1 p. 56 : pas d'interruption après le dernier secteur lu ; ATA-3
             // § 5.2.13 p. 27 : DRQ retombe sans que BSY soit posé.
-            u.status = ST_DRDY | ST_DSC;
+            u.status = readyStatus(r);
             u.phase = Phase::Idle;
         }
     }
@@ -656,6 +925,36 @@ void FalconIde::writeData(uint16_t v) {
     const int r = responder();
     if (r < 0 || r != selectedIndex()) return;
     Unit& u = dev_[r];
+    if (atapi_[size_t(r)] && u.phase == Phase::Packet) {
+        // [B] ATA/ATAPI-4 § 6.5.3 p. 25 : au dernier mot du paquet, BSY à 1 et DRQ à 0. Octet
+        // 2k du paquet sur DD7-0 (ordre des données ATA, § 8.13.8 p. 94).
+        if (u.pos >= u.len) return;
+        u.packet[u.pos] = uint8_t(v);
+        u.packet[u.pos + 1u] = uint8_t(v >> 8);
+        u.pos = uint16_t(u.pos + 2);
+        if (u.pos >= u.len) {
+            u.status = ST_BSY;
+            u.phase = Phase::Busy;
+            schedule(r, Action::PacketExec, cycles(kCommandUs));
+        }
+        return;
+    }
+    if (atapi_[size_t(r)] && u.command == 0xA0) {
+        if (u.phase != Phase::DataOut || u.pos >= u.len) return;
+        CdRom& cd = cd_[r];
+        const uint32_t at = u.xfer + u.pos;
+        cd.dataOutByte(at, uint8_t(v));
+        if (u.pos + 1u < u.len) cd.dataOutByte(at + 1, uint8_t(v >> 8));
+        u.pos = uint16_t(std::min<uint32_t>(u.pos + 2u, u.len));
+        if (u.pos >= u.len) {
+            u.xfer += u.len;
+            u.status = ST_BSY;
+            u.phase = Phase::Busy;
+            if (u.xfer < cd.dataLength()) schedule(r, Action::PacketChunk, cycles(kBlockUs));
+            else schedule(r, Action::PacketDone, cycles(kCommandUs));
+        }
+        return;
+    }
     if (u.phase != Phase::DataOut || u.pos >= u.len) return;
     if (u.buf.size() < u.len) u.buf.resize(u.len);
     u.buf[u.pos] = uint8_t(v);
@@ -765,7 +1064,9 @@ void FalconIde::writeCycle(bool cs1, int da, uint16_t v) {
     if (da == 7) {
         const int sel = selectedIndex();
         if (present(sel)) {
-            if (!(dev_[sel].status & ST_BSY)) startCommand(sel, b);
+            // [B] ATA/ATAPI-4 § 7.4.3 p. 41 et § 8.7.7 p. 68 : DEVICE RESET est acceptée même
+            // BSY ou DRQ à 1 (lecteur ATAPI bloqué en pleine commande).
+            if (!(dev_[sel].status & ST_BSY) || (atapi_[size_t(sel)] && b == 0x08)) startCommand(sel, b);
         } else if (b == 0x90 && present(0)) {
             // L'esclave absent ne reçoit rien ; seul le diagnostic s'adresse aux deux.
             if (!(dev_[0].status & ST_BSY)) startCommand(0, b);
@@ -862,32 +1163,58 @@ void FalconIde::serializeIdentity(StateArchive& ar) const {
         ar.check(savedTime == time.time_since_epoch().count() && savedSize == size,
                  "Falcon IDE media changed since save");
     }
+    // Lecteurs de CD-ROM : branchement, puis disque inséré (une image en lecture seule).
+    for (int unit = 0; unit < kUnits; ++unit) {
+        uint8_t packet = atapi_[size_t(unit)];
+        ar(packet);
+        ar.check(packet == uint8_t(atapi_[size_t(unit)]), "Falcon IDE drive type mismatch");
+        if (atapi_[size_t(unit)])
+            cd_[unit].serializeIdentity(ar, "Falcon IDE CD-ROM mismatch", "Falcon IDE CD-ROM access",
+                                        "Falcon IDE CD-ROM changed since save");
+    }
 }
 
 void FalconIde::serialize(StateArchive& ar) {
     ar(control_); ar(drv_); ar(hardReset_); ar(lastIntrq_); ar(pairOpen_); ar(pairAddr_); ar(pairWord_);
-    for (Unit& u : dev_) {
+    for (int i = 0; i < kUnits; ++i) {
+        Unit& u = dev_[i];
         ar(u.error); ar(u.feature); ar(u.count); ar(u.sector); ar(u.cylLo); ar(u.cylHi);
         ar(u.head); ar(u.status); ar(u.irq); ar(u.curHeads); ar(u.curSectors); ar(u.multiple);
+        ar(u.keepSettings);
         ar(u.command); ar(u.phase); ar(u.action); ar(u.due); ar(u.pendingError); ar(u.drqUntilStatus);
         ar(u.lba); ar(u.remaining); ar(u.block); ar(u.pos); ar(u.len);
         ar.vec(u.buf);
         ar.raw(u.sectorBuffer.data(), u.sectorBuffer.size());
-        ar.check(u.phase <= Phase::DataOut && u.action <= Action::BlockWritten
-                     && u.multiple <= kMaxMultiple && u.block <= kMaxMultiple
-                     && u.len <= u.buf.size() && u.pos <= u.len && (u.pos & 1) == 0
+        ar.raw(u.packet.data(), u.packet.size());
+        ar(u.limit); ar(u.xfer);
+        cd_[i].serialize(ar);
+        // Phases d'une commande PACKET (unité ATAPI) : le paquet tient en 12 octets ; un bloc
+        // DRQ de données reste dans la phase de données annoncée par le lecteur.
+        const bool packetIn = u.phase == Phase::Packet;
+        const bool packetData = atapi_[size_t(i)] && u.command == 0xA0
+                                && (u.phase == Phase::DataIn || u.phase == Phase::DataOut);
+        const bool sizes = packetIn ? (u.len == 12 && u.pos <= u.len && (u.pos & 1) == 0)
+            : packetData ? (u.len <= 0xFFFE && u.pos <= u.len && ((u.pos & 1) == 0 || u.pos == u.len)
+                            && uint64_t(u.xfer) + u.len <= cd_[i].dataLength()
+                            && cd_[i].dataOut() == (u.phase == Phase::DataOut))
+            : (u.len <= u.buf.size() && u.pos <= u.len && (u.pos & 1) == 0);
+        ar.check(u.phase <= Phase::Packet && u.action <= Action::PacketDone
+                     && (atapi_[size_t(i)] || (!packetIn && u.action < Action::PacketReady))
+                     && (!packetIn || atapi_[size_t(i)])
+                     && (u.action != Action::PacketChunk || u.xfer < cd_[i].dataLength())
+                     && u.multiple <= kMaxMultiple && u.block <= kMaxMultiple && sizes
                      && (u.action == Action::None) == (u.due < 0),
                  "Falcon IDE: invalid unit state");
         // Le tampon sert de source à BlockWritten (memcpy de 512 octets pour WRITE BUFFER,
         // block × 512 pour l'image) et de cible au transfert : jamais plus petit qu'un
         // secteur ni que le bloc dont l'écriture est attendue, jamais plus grand que
         // kMaxMultiple secteurs. L'échéance d'une action ne dépasse pas le plus long délai
-        // armé par schedule() (reset, kResetUs) : au-delà, l'IDE resterait figé.
+        // armé par schedule() (reset du maître seul, kLoneMasterResetUs) : au-delà, l'IDE resterait figé.
         ar.check(u.buf.size() >= 512 && u.buf.size() <= std::size_t(kMaxMultiple) * 512u
                      && (u.action != Action::BlockWritten
                          || (u.len == std::max<std::size_t>(512, std::size_t(u.block) * 512u)
                              && u.pos == u.len))
-                     && (u.action == Action::None || u.due <= now() + cycles(kResetUs)),
+                     && (u.action == Action::None || u.due <= now() + cycles(kLoneMasterResetUs)),
                  "Falcon IDE: invalid transfer buffer or deadline");
     }
     ar.check(drv_ <= 1, "Falcon IDE: invalid selection");

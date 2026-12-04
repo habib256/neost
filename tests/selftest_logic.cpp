@@ -109,6 +109,7 @@ int testCrossbar(); // Crossbar du Falcon, hors machine (tests/crossbar_logic.cp
 int testVidel();    // VIDEL du Falcon, hors machine (tests/videl_logic.cpp)
 int testFalconIde(); // port IDE du Falcon, unités ATA (tests/falcon_ide_logic.cpp)
 int testFalconScsi(); // 5380 du Falcon par le DMA ST (tests/falcon_scsi_logic.cpp)
+int testCdRom(); // lecteur de CD-ROM MMC, ATAPI (IDE du Falcon) et SCSI (tests/cdrom_logic.cpp)
 int testRtcTimer(); // retenue du diviseur pendant arrêt TIMER EN
 int testRtcLongElapsed(); // rattrapage calendaire sans limite de durée
 int testRtcElapsedDifferential(); // comparaison avec les pas unitaires
@@ -6152,6 +6153,7 @@ int main() {
     if (const int failures = testVidel()) g_fail += failures; else ++g_ok;
     if (const int failures = testFalconIde()) g_fail += failures; else ++g_ok;
     if (const int failures = testFalconScsi()) g_fail += failures; else ++g_ok;
+    if (const int failures = testCdRom()) g_fail += failures; else ++g_ok;
     if (const int failures = testRtcTimer()) g_fail += failures; else ++g_ok;
     if (const int failures = testRtcLongElapsed()) g_fail += failures; else ++g_ok;
     if (const int failures = testRtcElapsedDifferential()) g_fail += failures; else ++g_ok;

@@ -240,8 +240,9 @@ def main() -> int:
         disk.write_bytes(bytes(64 * 512))
         cart = d / "probe.cart"
         cart.write_bytes(probe_cart(64))
-        r = run([*base(roms[0]), "--ide", disk, "--cart", cart, "--frames", "20",
-                 "--probe", f"ide={MARKER:x}:4", "--probe-every", "19"])
+        # Le maître seul reste occupé 450 ms après RESET- (ATA-1 § 6.3.4) : 27 trames.
+        r = run([*base(roms[0]), "--ide", disk, "--cart", cart, "--frames", "50",
+                 "--probe", f"ide={MARKER:x}:4", "--probe-every", "49"])
         got = probed(r.stdout + r.stderr, "ide")
         sector = disk.read_bytes()[3 * 512:4 * 512]
         want = b"".join(struct.pack("<H", 0xC0DE + i) for i in range(256))

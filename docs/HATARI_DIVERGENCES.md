@@ -2359,9 +2359,21 @@ ATA-1 X3T10/791D rév. 4c (« ATA-1 », pages du PDF), ATA-2 et ATA-3 pour ce qu
   (`ide_abort_command`) laisse DRQ à 0.
 - **[FI3] Mode MULTIPLE désactivé à la mise sous tension et au reset matériel** · voulu [B] —
   ATA-1 § 9.23 p. 52. Hatari démarre à 16 secteurs par bloc (`ide_reset`, `MAX_MULT_SECTORS`).
-- **[FI4] Commandes postérieures à l'ATA-1 refusées (ABRT)** · voulu [B] — LBA48, FLUSH CACHE,
-  ATAPI, DEVICE RESET. ATA-1 § 9.13 p. 48 (commande non reconnue). Hatari les exécute
-  (`ide.c:2140-2340`) : un disque d'époque ne les connaît pas.
+- **[FI4] Commandes postérieures à l'ATA-1 refusées (ABRT) par un disque ATA** · voulu [B] —
+  LBA48, FLUSH CACHE, DEVICE RESET, PACKET. ATA-1 § 9.13 p. 48 (commande non reconnue). Hatari
+  les exécute (`ide.c:2140-2340`) : un disque d'époque ne les connaît pas. Un lecteur ATAPI
+  (`--ide-cd`) les reçoit d'après ATA/ATAPI-4 r18, cf. [FI9].
+- **[FI9] Lecteur de CD-ROM ATAPI** · [B] — `FalconIde` (ATA/ATAPI-4 r18, SFF-8020i 2.6) et
+  `io/CdRom` (SCSI-2 10L, MMC 10A), sans code QEMU. Écarts avec Hatari `ide.c @ a03cd7c3` :
+  READ TOC servi aux formats 0 et 2, où Hatari rend INVALID FIELD (« FIXME », l. 1796-1814) ;
+  ABRT posé avec la clé ILLEGAL REQUEST (§ 8.21.6), jamais chez Hatari
+  (`ide_atapi_cmd_error`, l. 1319-1329) ; Status `00h` après tout reset et DRDY à 0 à la demande
+  du paquet (§ 7.15.6.2, § 9.11) ; unit attention à la mise sous tension (SFF § 10.6), absente
+  chez Hatari ; un bloc DRQ peut couvrir plusieurs secteurs, Hatari s'arrête à chaque secteur
+  (l. 1485-1490, permis par la norme).
+- **[FI10] Reset logiciel et reset matériel du disque ATA** · voulu [B] — ATA-1 § 8.1 et § 9.23 :
+  traduction et mode MULTIPLE effacés par SRST (MULTIPLE gardé après SET FEATURES 66h) ;
+  § 6.3.4 : maître seul occupé 450 ms après RESET-. Hatari ne distingue rien (`ide_reset`).
 - **[FI5] INTRQ en ET câblé avec le FDC, pilotée par l'unité choisie, à haute impédance sous
   nIEN** · voulu [B] — `Mfp::setIdeLine`, `FalconIde::intrq`. Schéma rév. A feuille 2 (U25,
   U26) et ATA-1 § 6.3.10 p. 24. Hatari pose GPIP5 directement (`ide_set_irq`, `ide.c:1149-1156`)

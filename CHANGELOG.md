@@ -106,6 +106,24 @@
   hors SET de même). p. 8 : après DV = 010, la première mise à jour tombe à 500 ms, non plus
   à une seconde. Prise en compte octet par octet et instant du transfert : [F].
   Contrôles dans `tests/falcon_nvram_logic.cpp` ; format d'état v75.
+- **Lecteur de CD-ROM, ATAPI et SCSI.** Le TODO demandait l'ATAPI au port IDE du Falcon
+  (§ 10, « Stockage Falcon »). Un même lecteur MMC (`io/CdRom`) se branche en ATAPI sur
+  l'IDE (`--ide-cd ID=ISO`) ou comme cible SCSI de type 5 sur le 5380 du TT et du Falcon
+  (`--scsi-cd ID=ISO`) ; image ISO en lecture seule. Sources rapatriées et épinglées :
+  ATA/ATAPI-4 r18, SFF-8020i 2.6, MMC 10A, chapitres de SCSI-2 10L [B]. Hatari @ a03cd7c3
+  n'a pas de READ TOC et ne pose pas ABRT : écarts consignés. `tools/run_cdrom.py` fait
+  parcourir une ISO forgée à une cartouche 68030, sur l'ATAPI maître et esclave, le SCSI du
+  TT et celui du Falcon, et rejoue un état pris en pleine commande. Pilotes réels freeware :
+  MetaDOS 2.3 et `FALCON.BOS` de P. Hilbring lisent le fichier témoin sous TOS 4.04 et
+  EmuTOS (Falcon) ; MetaDOS 2.60 et `CDARGEN.BOS` d'Atari le lisent sous EmuTOS (TT). Sous
+  TOS 3.06, les deux pilotes lisent un mot long périmé du cache de données après le DMA
+  (item ouvert). Format d'état 75.
+- **IDE du Falcon : resets d'après ATA-1.** Deux [F] tranchés par la norme. Le reset
+  logiciel efface la traduction d'INITIALIZE (§ 8.1 b) et le mode MULTIPLE, sauf après SET
+  FEATURES 66h (§ 9.23). Un maître sans esclave reste occupé 450 ms après RESET-, le temps
+  d'attendre son DASP- (§ 6.3.4). `$FF860F` bit 3 : l'état du DMA, d'après la source du TOS
+  d'Atari (`bios/sparrow/flop.s`). DISKCHNG et MDET restent [F].
+
 - **DSP du Falcon par le XBIOS de TOS 4.04.** `run_falcon_dsp.py` lance un second
   programme AUTO qui passe par les appels d'un vrai programme : `Dsp_Available`,
   `Dsp_Reserve`, `Dsp_LoadProg` et `Dsp_LodToBinary` sur des fichiers `.LOD` ASCII, puis

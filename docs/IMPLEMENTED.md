@@ -248,6 +248,13 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   - Section d'état `falcon-scsi` (5380 et protocole), identité des médias dans l'en-tête.
   - GPIP1 et GPIP2 ne suivent plus DCD et CTS ([B] SG § 2.3.3.2 : ACK de l'imprimante, « MIDI »). Repos haut, [F].
   - [Détail](FALCON_BRINGUP.md#disque-scsi)
+- **Lecteur de CD-ROM, TT et Falcon** (2026-12-04) :
+  - Jeu de commandes MMC commun (`io/CdRom`) sur image ISO 9660 en lecture seule : TEST UNIT READY, REQUEST SENSE, INQUIRY, READ CAPACITY, READ(10/12), READ CD, SEEK, READ TOC (formats 0, 1, 2), READ SUB-CHANNEL, READ HEADER, MODE SENSE/SELECT, PREVENT, START STOP, MECHANISM STATUS ; unit attention à la mise sous tension, au RST du bus SCSI et au changement de disque ([B] SCSI-2 10L, SFF-8020i 2.6, MMC 10A). Pas d'audio.
+  - ATAPI sur l'IDE du Falcon (`--ide-cd ID=ISO`) : signature 14h/EBh, IDENTIFY PACKET DEVICE, PACKET et blocs DRQ bornés par le compte d'octets, raison d'interruption, DEVICE RESET ([B] ATA/ATAPI-4 r18).
+  - Cible SCSI de type 5 sur le 5380 du TT et du Falcon (`--scsi-cd ID=ISO`), formes de 6 octets et descripteur de bloc en plus.
+  - Juges : `tools/run_cdrom.py` (ISO forgée parcourue par une cartouche 68030 sur les quatre branchements, reprise d'état en pleine commande), `tests/cdrom_logic.cpp`. Pilotes réels : MetaDOS 2.3 + `FALCON.BOS` (Falcon, TOS 4.04 et EmuTOS) et MetaDOS 2.60 + `CDARGEN.BOS` (TT, EmuTOS) lisent le fichier témoin à l'octet.
+  - Setters `Machine::connectIdeCdRom`, `changeIdeCdRom`, `connectScsiCdRom`, `changeScsiCdRom`, `disconnectScsiCdRom`. [Détail](FALCON_BRINGUP.md#lecteur-de-cd-rom)
+- **IDE du Falcon, resets** (2026-12-04) : le reset logiciel efface la traduction et le mode MULTIPLE, sauf SET FEATURES 66h pour ce dernier ([B] ATA-1 § 8.1 et § 9.23) ; un maître seul reste occupé 450 ms après RESET- ([B] ATA-1 § 6.3.4).
 - **Falcon030, socle matériel** (2026-12-04) :
   - Interruptions : niveaux 6 (MFP et HREQ du DSP), 5 (SCC), 4 et 2 du COMBO ([B] Service Guide § 2.1.5.2). À l'IACK de niveau 6, le DSP passe avant le MFP ([D]).
   - Entrées du MFP : HREQ sur GPIP3, FDC, IDE et SCSI sur GPIP5, SNDINT sur GPIP7, SOUNDINT sur TAI ([B] § 2.3.3.2 et schéma rév. A).

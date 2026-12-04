@@ -217,6 +217,11 @@ void usage() {
         "  --ide-order ID=O  byte order of the IDE image ID (0 master, 1 slave): auto\n"
         "                    (default: 68030 order recognised by its AHDI table), ata\n"
         "                    (drive order) or cpu (68030 order, words swapped on access)\n"
+        "  --ide-cd ID=ISO   Falcon IDE unit ID (0 master, 1 slave) is an ATAPI CD-ROM\n"
+        "                    drive holding the ISO 9660 image (2048-byte blocks, read\n"
+        "                    only); ID= alone: drive without a disc\n"
+        "  --scsi-cd ID=ISO  TT or Falcon SCSI target ID (0-6) is a CD-ROM drive (same\n"
+        "                    image format); ID= alone: drive without a disc\n"
         "  --acsi IMG        ACSI hard disk image (target 0): TOS reads the partition\n"
         "                    table and mounts C:/D:… (alias --hd; port of hdc.c).\n"
         "                    Not on the Falcon030, which has no ACSI port (--ide, --scsi)\n"
@@ -1662,6 +1667,10 @@ int main(int argc, char** argv) {
     std::string acsiImg;                         // --acsi IMG : image disque dur ACSI (cible 0)
     std::array<std::string, 2> ideImg;           // --ide / --ide2 IMG : unités IDE du Falcon
     std::array<FalconIde::ByteOrder, 2> ideOrder{};   // --ide-order ID=auto|ata|cpu
+    std::array<std::string, 2> ideCd;            // --ide-cd ID=ISO : lecteur ATAPI du Falcon
+    std::array<bool, 2> ideCdSet{};
+    int scsiCdId = -1;                           // --scsi-cd ID=ISO : lecteur SCSI (TT, Falcon)
+    std::string scsiCdIso;
     bool        modemFlag      = false;          // --modem : modem Hayes sur l'USART
     bool        ethernecFlag   = false;          // --ethernec : NE2000 port cartouche
     bool        netusbeeFlag   = false;          // --netusbee : NE2000 + ISP1160 port cartouche
@@ -1941,6 +1950,20 @@ int main(int argc, char** argv) {
             if (!idOk || (o != "auto" && o != "ata" && o != "cpu")) badArg(a, v.c_str(), "0=|1= then auto, ata or cpu");
             ideOrder[size_t(v[0] - '0')] = o == "ata" ? FalconIde::ByteOrder::Ata
                                          : o == "cpu" ? FalconIde::ByteOrder::Cpu : FalconIde::ByteOrder::Auto;
+        }
+        else if (!std::strcmp(a, "--ide-cd")) {
+            const std::string v = next(a);
+            if (v.size() < 2 || (v[0] != '0' && v[0] != '1') || v[1] != '=')
+                badArg(a, v.c_str(), "0= or 1= then an ISO image (nothing: drive without a disc)");
+            ideCd[size_t(v[0] - '0')] = v.substr(2);
+            ideCdSet[size_t(v[0] - '0')] = true;
+        }
+        else if (!std::strcmp(a, "--scsi-cd")) {
+            const std::string v = next(a);
+            if (v.size() < 2 || v[0] < '0' || v[0] >= char('0' + TtScsi::kInitiatorId) || v[1] != '=')
+                badArg(a, v.c_str(), "0= to 6= then an ISO image (nothing: drive without a disc; 7 is the computer)");
+            scsiCdId = v[0] - '0';
+            scsiCdIso = v.substr(2);
         }
         else if (!std::strcmp(a, "--modem"))           modemFlag = true;
         else if (!std::strcmp(a, "--modem-listen"))    modemListen = next(a);
@@ -2900,6 +2923,23 @@ int main(int argc, char** argv) {
             scsiMounted = true;
         }
     }
+    // Lecteur de CD-ROM SCSI (--scsi-cd) : une cible de plus, jamais sur l'ID d'un disque.
+    if (scsiCdId >= 0) {
+        if (machine.bus.machine != MachineType::Tt && !machineHasDmaScsi(machine.bus.machine)) {
+            std::fprintf(stderr, "[headless] --scsi-cd requires --machine tt or falcon\n");
+            outFail = true;
+        } else if (!scsiMore[size_t(scsiCdId)].empty()) {
+            std::fprintf(stderr, "[headless] --scsi-cd: SCSI target %d already holds a hard disk\n", scsiCdId);
+            outFail = true;
+        } else if (!machine.connectScsiCdRom(scsiCdId, scsiCdIso)) {
+            std::fprintf(stderr, "[headless] --scsi-cd: cannot connect a CD-ROM drive on SCSI target %d%s%s\n",
+                         scsiCdId, scsiCdIso.empty() ? "" : " with ", scsiCdIso.c_str());
+            outFail = true;
+        } else {
+            std::fprintf(stderr, "[headless] SCSI target %d: CD-ROM drive%s\n", scsiCdId,
+                         scsiCdIso.empty() ? " without a disc" : "");
+        }
+    }
     if (scsiMounted)
         std::fprintf(stderr, "[headless] %s SCSI: %d partition(s) detected\n",
                      machine.bus.machine == MachineType::Tt ? "TT" : "Falcon",
@@ -2915,6 +2955,23 @@ int main(int argc, char** argv) {
         } else if (machine.ide.setByteOrder(unit, ideOrder[unit]), !machine.ide.mount(unit, ideImg[unit])) {
             std::fprintf(stderr, "[headless] %s: cannot mount %s\n", opt, ideImg[unit].c_str());
             outFail = true;
+        }
+    }
+    // Lecteurs de CD-ROM ATAPI (--ide-cd), à la place d'un disque de la même unité.
+    for (int unit = 0; unit < FalconIde::kUnits; ++unit) {
+        if (!ideCdSet[size_t(unit)]) continue;
+        if (machine.bus.machine != MachineType::Falcon) {
+            std::fprintf(stderr, "[headless] --ide-cd requires --machine falcon\n");
+            outFail = true;
+        } else if (!ideImg[size_t(unit)].empty()) {
+            std::fprintf(stderr, "[headless] --ide-cd: IDE unit %d already holds a hard disk\n", unit);
+            outFail = true;
+        } else if (!machine.connectIdeCdRom(unit, ideCd[size_t(unit)])) {
+            std::fprintf(stderr, "[headless] --ide-cd: cannot connect a CD-ROM drive on IDE unit %d\n", unit);
+            outFail = true;
+        } else {
+            std::fprintf(stderr, "[headless] Falcon IDE unit %d: ATAPI CD-ROM drive%s\n", unit,
+                         ideCd[size_t(unit)].empty() ? " without a disc" : "");
         }
     }
     if (machine.bus.machine == MachineType::Falcon && (machine.ide.present(0) || machine.ide.present(1)))
@@ -3514,8 +3571,8 @@ int main(int argc, char** argv) {
             return machine.dsp.runState() == Dsp56001::Run::Normal;
         };
         if (!stateTestWhen.empty()) {
-            if (machType != MachineType::Falcon) {
-                std::fprintf(stderr, "[save-state-det] --state-test-when needs --machine falcon\n");
+            if (machType != MachineType::Falcon && !(machType == MachineType::Tt && stateTestWhen == "scsi")) {
+                std::fprintf(stderr, "[save-state-det] --state-test-when needs --machine falcon (scsi: tt too)\n");
                 return 2;
             }
             long n = 0;
