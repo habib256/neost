@@ -43,8 +43,8 @@ Control. Chaque disque a sa copie privée, son calque et sa base dans l'état, c
 liste se charge comme un contenu ordinaire, se partage telle quelle au netplay et décrit en
 un fichier la machine entière (disquettes et disques durs). Une liste qui ne contient que des
 disques durs est admise ; `.scsi` y demande le TT et `.ide` le Falcon en machine automatique.
-Cas `scsi_targets` et `falcon_ide` de `tools/run_libretro.py` (EmuTOS 512 Kio, sautés sans
-`roms/etos512us.img`).
+Cas `scsi_targets` et `falcon_ide` de `tools/run_libretro.py` (EmuTOS 512 Kio,
+`roms/etos512us.img`, versionnée).
 
 Le Falcon030 se choisit par l'option de machine, ou par un contenu `.ide`. Ses options
 propres sont le moniteur couleur, le coprocesseur et la sortie écoutée (*Falcon030 sound

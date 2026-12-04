@@ -614,9 +614,10 @@ GEM**, en headless, avec un EmuTOS 512 Ko. Aucun code NeoST n'y est engagé.
 | `etos512us.img` (dans le zip) | idem | `167f5f148419a684a3646519ef12cd7be00e1a35e10040358184f4d471e27da9` |
 | `etos512fr.img` (dans le zip) | idem | `6787ef0b2e5f6e372fb50f24ff6594f70416d9613fa98063ea47109b51b32a3b` |
 
-⚠ **Ne pas la poser dans `roms/`** : les `roms/etos*.img` y sont **versionnés** (192 et
-256 Ko) et `.gitignore` n'y masque que `tos*` ; une `etos512*.img` y apparaîtrait comme
-fichier à commiter. On la garde hors du dépôt :
+Depuis le 2026-12-04, `roms/etos512us.img` et `roms/etos512fr.img` sont **versionnées**
+comme les images de 192 et 256 Ko (mêmes empreintes que ci-dessus) : les bancs TT et Falcon
+et la CI les y trouvent. La recette ci-dessous reste valable pour retrouver l'image depuis
+la source, hors du dépôt :
 
 ```sh
 curl -fsSL -o /tmp/etos512.zip \

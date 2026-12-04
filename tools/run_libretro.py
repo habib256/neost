@@ -554,8 +554,8 @@ def case_falcon_state(module, work):
     taille d'état fixe du démarrage au bureau (l'image du VIDEL est dans l'état et change de
     taille avec le mode), état repris rejoué à l'identique."""
     from libretro_frontend import Core
-    # La ROM de 512 Kio n'est pas versionnée (roms/etos512us.img, à déposer soi-même) :
-    # sans elle le cas se saute en le disant, comme les autres bancs Falcon.
+    # roms/etos512us.img est versionnée depuis le 2026-12-04 ; un arbre qui ne l'a pas
+    # (archive partielle) saute le cas en le disant, comme les autres bancs Falcon.
     if not (ROOT / "roms" / "etos512us.img").is_file():
         return "skipped: roms/etos512us.img absent"
     system, saves, _ = sandbox(work)
