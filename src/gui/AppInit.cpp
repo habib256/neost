@@ -378,7 +378,11 @@ int appInit(App& A, int argc, char** argv) {
     A.desktopMouse = cfg.desktopMouse;
     A.crtOn    = cfg.crt;      A.crtParams = cfg.crtParams;   // effets CRT (figés en kiosk)
     A.kioskRomDirs = cfg.romDirs;   // dossiers ROM additionnels du menu kiosk (persistés)
-    const std::string defRom = cfg.rom.empty() ? std::string("roms/etos192us.img") : cfg.rom;
+    // Sans rom= : EmuTOS US, celui de 512 Ko pour un TT ou un Falcon demandé (machine= seule) —
+    // le 192 Ko ne fait tourner ni l'un ni l'autre.
+    const std::string defRom = !cfg.rom.empty() ? cfg.rom
+        : machineHas68030(parseMachine(cfg.machine)) ? std::string("roms/etos512us.img")
+                                                     : std::string("roms/etos192us.img");
     // Ligne de commande : arguments POSITIONNELS (ROM, disque) + DRAPEAUX. Le
     // parseur vit à part — c'est la seule surface du frontend qu'un test peut
     // exercer sans écran (--help / --version sortent AVANT la moindre fenêtre).

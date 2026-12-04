@@ -2,6 +2,15 @@
 
 ## 2026-12-04 — GUI, configuration et paquets du TT et du Falcon
 
+- **EmuTOS 512 Kio dans les paquets.** `packaging/stage_free_data.sh` (macOS, AppImage,
+  Windows, Raspberry Pi) et `packaging/libretro/package_libretro.sh` embarquent
+  `etos512us.img` et `etos512fr.img` : un paquet avait les profils TT030 et Falcon030 sans
+  TOS libre pour eux. Le choix automatique de la page Machine prend l'EmuTOS 512 pour ces
+  machines (vérifié dans le vrai GUI : ST sous `etos192fr`, clic TT030 → « ROM switched to
+  etos512fr.img », Apply → « TT030 … etos512fr.img ») ; un `neost.cfg` sans `rom=` qui demande
+  un TT ou un Falcon démarre sur `etos512us.img` au lieu du 192 Ko. Paquets construits à
+  blanc : six EmuTOS dans les deux. Android et web : non faits, ces frontends ne proposent
+  pas les deux machines (TODO « EmuTOS 512 Kio sur Android et le web »).
 - **L'explorateur de bitmaps suit l'écran du VIDEL.** Sur Falcon, « Follow screen » lisait
   le Shifter ST ; il était désactivé, la lecture restait manuelle et en gris. Il suit désormais
   la base du VIDEL, sa profondeur (1, 2, 4, 8 plans, ou 16 bits RGB565 décodés sans palette),

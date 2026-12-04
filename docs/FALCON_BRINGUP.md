@@ -272,6 +272,11 @@ sortie d’usine n’est pas relevé.
 
 ## EmuTOS 512 Kio
 
+`etos512us.img` et `etos512fr.img` sont versionnées et embarquées dans les paquets de bureau
+(`packaging/stage_free_data.sh`) et dans celui du cœur libretro (dossier `system/neost`).
+La page Machine du GUI les choisit pour le TT et le Falcon quand on part d'un EmuTOS ; un
+`neost.cfg` sans `rom=` qui demande l'une de ces machines démarre sur `etos512us.img`.
+
 Sans disque (`etos512us.img` 1.4, 4 Mio, VGA 60 Hz, `--no-disk`), le fond vert du
 bureau paraît à la trame 1062 et les icônes à la trame 1270. Avec une disquette dans A,
 ce sont les trames 621 et 650. Les phases, datées par `hz_200` (`--probe hz=4BA:4

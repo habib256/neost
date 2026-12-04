@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Copie dans $1 les données embarquées dans les paquets NeoST :
-#   - EmuTOS (GPL) US/FR 192+256 Ko
+#   - EmuTOS (GPL) US/FR 192, 256 et 512 Ko (le 512 Ko sert le TT030 et le Falcon030)
 #   - échantillons de lecteur + disks/diskA.st (générée par tools/make_floppy.py)
 #   - les LICENCES (packaging/licenses/ + LICENSE) : obligatoire, cf. plus bas
 # Les TOS propriétaires et les jeux sous copyright ne doivent JAMAIS entrer ici —
@@ -18,7 +18,9 @@ SRC="$(cd "$(dirname "$0")/.." && pwd)"
 NO_ATARI="${NEOST_PACKAGE_NO_ATARI_TOS:-1}"
 
 mkdir -p "$DEST/roms" "$DEST/disks"
-FREE_ROMS=(etos192us.img etos192fr.img etos256us.img etos256fr.img)
+# EmuTOS 512 Ko (2026-12-04) : sans lui, un paquet n'avait aucun TOS libre pour les profils
+# TT030 et Falcon030 du GUI ; le choix automatique de la page Machine le prend pour eux.
+FREE_ROMS=(etos192us.img etos192fr.img etos256us.img etos256fr.img etos512us.img etos512fr.img)
 ATARI_ROMS=(tos102uk.img tos162uk.img)
 [ "$NO_ATARI" = "1" ] && ATARI_ROMS=()
 for rom in "${FREE_ROMS[@]}" ${ATARI_ROMS[@]+"${ATARI_ROMS[@]}"}; do

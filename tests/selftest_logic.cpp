@@ -660,6 +660,22 @@ static void testTosChoice() {
              neost::pickTosForMachine(MachineType::Ste, &tos102uk, onlyEmu), 2);
     const std::vector<TosInfo> onlySt = { c[4], c[5] };
     checkInt("aucun TOS STE → -1", neost::pickTosForMachine(MachineType::Ste, &tos102uk, onlySt), -1);
+    // EmuTOS 512 Ko (roms/etos512us/fr, embarqués dans les paquets depuis le 2026-12-04) : le
+    // choix automatique de la page Machine le prend pour le TT et le Falcon quand on part
+    // d'un EmuTOS, et garde le pays ; un TOS Atari de départ garde la famille Atari.
+    std::vector<TosInfo> with512 = c;
+    with512.push_back(T(0x0206, true, 0, true, 512));    // 12 etos512us
+    with512.push_back(T(0x0206, true, 2, false, 512));   // 13 etos512fr
+    checkInt("etos192fr → TT : etos512fr", neost::pickTosForMachine(MachineType::Tt, &etos192fr, with512), 13);
+    checkInt("etos192us → Falcon : etos512us",
+             neost::pickTosForMachine(MachineType::Falcon, &with512[1], with512), 12);
+    checkInt("tos102uk → TT : tos306uk (famille Atari)",
+             neost::pickTosForMachine(MachineType::Tt, &tos102uk, with512), 10);
+    checkInt("etos192fr → STE : etos256fr, pas le 512",
+             neost::pickTosForMachine(MachineType::Ste, &etos192fr, with512), 2);
+    const std::vector<TosInfo> only512 = { with512[12], with512[13] };
+    checkInt("TT sans TOS 3.06, depuis tos102uk : un EmuTOS 512 plutôt que rien",
+             neost::pickTosForMachine(MachineType::Tt, &tos102uk, only512) >= 0, 1);
     // Inverse (page ROM) : le modèle suit la ROM choisie.
     checkBool("STE + tos102uk → ST", neost::pickMachineForTos(MachineType::Ste, tos102uk) == MachineType::St, true);
     checkBool("Mega STE + tos102uk → Mega ST", neost::pickMachineForTos(MachineType::MegaSte, tos102uk) == MachineType::MegaSt, true);
