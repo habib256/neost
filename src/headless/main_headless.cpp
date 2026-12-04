@@ -3387,13 +3387,16 @@ int main(int argc, char** argv) {
         //     route le canal A vers la prise LAN, les broches de la prise non choisie restent
         //     inactives. La capture Serial 2 ne garde donc que ce qui sort avec PA7 haut.
         const bool tt = machine.bus.machine == MachineType::Tt;
-        HayesModem* sccModem = nullptr;
+        // Le modem n'existe que dans un build avec réseau hôte (NEOST_WITH_NET) : il se
+        // branche par une fonction, pour que ce bloc compile sans son type.
+        std::function<void(uint8_t)> sccModemTx;
 #ifdef NEOST_WITH_NET
-        if (modemFlag && modemScc) sccModem = modem.get();
+        if (modemFlag && modemScc)
+            sccModemTx = [m = modem.get()](uint8_t b) { m->onTx(b); };
 #endif
-        machine.scc.setSerialSink([&sccDump, &sccADump, &machine, tt, sccModem](int ch, uint8_t b) {
+        machine.scc.setSerialSink([&sccDump, &sccADump, &machine, tt, sccModemTx](int ch, uint8_t b) {
             if (ch == 1) sccDump.push_back(char(b));
-            if (ch == 1 && sccModem) sccModem->onTx(b);
+            if (ch == 1 && sccModemTx) sccModemTx(b);
             else if (tt && !((machine.psg.regs_[7] & 0x40) && (machine.psg.portALines() & 0x80) == 0))
                 sccADump.push_back(char(b));
         });
