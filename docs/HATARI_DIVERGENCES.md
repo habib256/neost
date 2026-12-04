@@ -2311,7 +2311,9 @@ différentiel `tools/dsp_lockstep` (les écarts y sont neutralisés un par un).
   L:A/L:B décalent le mot bas. Hatari prend A0 brut.
 - **[DSP8] SSI** · [B] UM § 11.3.2.2.12-13 p. 11-80, SHFD p. 11-79 — la synchro de trame lève
   l'attente en mode normal, CRB réarme TE/RE, SHFD retourne les WL bits. Hatari n'émet
-  jamais en mode normal, lit un périphérique déjà écrasé et décale d'un 25ᵉ bit.
+  jamais en mode normal, lit un périphérique déjà écrasé et décale d'un 25ᵉ bit. Vu à
+  l'oracle (2026-12-04, `run_falcon_sound.py` sous Hatari) : silence en mode normal ; en
+  mode réseau, sortie identique à 0,01 % près ([guide](FALCON_BRINGUP.md#dsp56001-dans-la-machine)).
 - **[DSP9] Instruction RESET** · [B] UM A-190 — HSR, ports B et C, SSI SR = `$40`. Hatari
   passe par TSR, ce qui vide TDE.
 - **[DSP10] ORI vers OMR masqué `$C7`** comme MOVEC ([B] UM, OMR). Hatari ne masque pas.
