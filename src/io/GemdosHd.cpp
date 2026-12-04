@@ -7,9 +7,8 @@
 //     chemins « mode test sans TOS » sont omis ;
 //   - partitions ACSI prises en compte pour décaler un dossier simple ;
 //     contrôleurs SCSI/IDE hors des machines supportées ;
-//   - autostart INF porté sans la surcharge de résolution à la demande (#E recopiée
-//     telle quelle, sauf le mode de démarrage du Falcon sous TOS 4) ; pas de symboles
-//     debug ;
+//   - autostart INF porté sans la surcharge de résolution (#E recopiée telle
+//     quelle) ; pas de symboles debug ;
 //   - conversion de jeu de caractères et write-protect désactivées par défaut.
 //  La LOGIQUE de redirection (chemins, handles, DTA, Pexec) est portée 1:1.
 //
@@ -2836,7 +2835,7 @@ bool GemdosHd::giveBlockToChild(uint32_t start, uint32_t parent, uint32_t child)
 }
 
 // -----------------------------------------------------------------------------
-//  Autostart : INF virtuel (port de Hatari inffile.c ; #E : cf. createInfOverride)
+//  Autostart : INF virtuel (port de Hatari inffile.c, sans la surcharge #E)
 // -----------------------------------------------------------------------------
 // INF par défaut de chaque famille de TOS, recopiés d'inffile.c (les espaces de
 // fin de ligne comptent pour l'analyseur du TOS). TOS 1.04 ne marche qu'avec SON
@@ -3066,7 +3065,6 @@ void GemdosHd::createInfOverride() {
             std::fclose(f);
         }
     }
-    const bool builtin = inf.empty();
     if (inf.empty()) {
         // get_builtin_inf : fenêtre du lecteur de boot avant la première ligne #W.
         inf = contents;
@@ -3082,39 +3080,17 @@ void GemdosHd::createInfOverride() {
         }
     }
 
-    // Falcon sous TOS 4 : résolution du bureau. L'INF intégré de Hatari porte un #E en ST basse
-    // (« 01 00 06 00 82 »), qui ferait démarrer le bureau en 320 × 200 quel que soit le mode
-    // de démarrage : un programme GEM qui exige 640 points (EPlay 1.69) refuse alors de
-    // partir. Hatari réécrit ces champs quand une résolution est demandée ([D] inffile.c:
-    // 805-835 et 966-985 @ a03cd7c3, write_reso_tos4 : 2ᵉ, 5ᵉ et 6ᵉ valeurs, « %02X 00 06
-    // %02X %02X ») ; ses paires des 5ᵉ et 6ᵉ valeurs sont le mot de Vsetmode (VGA ST basse
-    // $0192, RVB ST haute $0188, VGA 640 × 480 × 16 $001A). NeoST y met le mode de
-    // démarrage de la NVRAM (octets 28-29, cf. FalconNvram) : le bureau s'ouvre dans le mode
-    // que TOS a pris au démarrage. Seulement pour l'INF intégré : un NEWDESK.INF de
-    // l'utilisateur garde son #E.
-    // 2ᵉ valeur : [D] la table de write_reso_tos4 là où elle a le mode ; [F] ailleurs, par
-    // la profondeur (ST : 1, 2, 3 ; 16 couleurs en 80 colonnes : 4 en VGA, 3 en RVB ;
-    // 256 couleurs et True Color : 6, 3 en 80 colonnes). Le sens de cette valeur pour le
-    // bureau de TOS 4.04 n'est pas établi ; une lecture du code du bureau dans la ROM le
-    // trancherait.
-    std::string eFields;
-    if (builtin && !emuTos && tos >= 0x400 && bus_.machine == MachineType::Falcon) {
-        const uint8_t hi = bus_.falconNvram().byte(28), lo = bus_.falconNvram().byte(29);
-        const unsigned bpp = lo & 7;
-        const bool col80 = lo & 0x08, vga = lo & 0x10, st = lo & 0x80;
-        unsigned rez;
-        if (st) rez = bpp == 0 ? 3 : bpp == 1 ? 2 : 1;
-        else if (bpp == 2) rez = col80 ? (vga ? 4 : 3) : 1;
-        else if (bpp >= 3) rez = col80 ? 3 : 6;
-        else rez = 3;
-        char buf[32];
-        std::snprintf(buf, sizeof buf, "%02X 00 06 %02X %02X", rez, hi, lo);
-        eFields = buf;
-    }
+    // Falcon sous TOS 4 : #E de l'INF intégré recopié tel quel, bureau en ST basse ($0082).
+    // C'est ce que fait TOS 4.04 sans NEWDESK.INF ([C] INF de la ROM en $E597DE,
+    // « #E 18 03 00 06 00 82 » ; exécuté : NVRAM à 640 × 480 sur VGA ou 640 × 400 sur RGB →
+    // bureau en ST basse, bit PAL du mode courant gardé). Le mode de démarrage de la NVRAM
+    // n'y entre pas (il l'avait fait du 2026-12-04, 1ee68297, à tort). Un programme GEM qui
+    // exige 640 points (EPlay 1.69) part, comme sur le fer, d'un NEWDESK.INF qui le demande.
+    // [F] 2ᵉ valeur : 01 chez Hatari (repris), 03 dans la ROM ; son sens pour le bureau de
+    // TOS 4.04 n'est pas établi, le bureau obtenu est le même (ST basse).
 
     // write_inf_file : première ligne #Z remplacée (les suivantes sautées), ou
-    // insérée juste avant #E ; #E recopiée telle quelle, sauf la résolution du Falcon
-    // (ci-dessus).
+    // insérée juste avant #E ; #E recopiée telle quelle.
     const std::string ext = autoPrg_.size() > 4 ? autoPrg_.substr(autoPrg_.size() - 4) : autoPrg_;
     const std::string zline = std::string(ext == ".TTP" || ext == ".TOS" ? "#Z 00 " : "#Z 01 ")
                             + autoPrg_ + "@ \r\n";
@@ -3133,9 +3109,6 @@ void GemdosHd::createInfOverride() {
             if (!sawE && tag && inf[pos + 1] == 'E') {
                 if (!wroteZ) { out += zline; wroteZ = true; }
                 sawE = true;
-                // « #E 18 » puis les 14 caractères de la résolution ([D] TOS4_RES_OFFSET).
-                if (!eFields.empty() && line.size() >= 6 + eFields.size())
-                    line.replace(6, eFields.size(), eFields);
             }
             out += line;
         }

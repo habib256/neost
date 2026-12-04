@@ -475,12 +475,11 @@ Juges réels libres du DSP, jamais versionnés (dossier neuf du scratch à chaqu
 Recette (scratch) : un dossier GEMDOS C: avec `EPLAY\` (contenu du zip), un fichier
 son forgé par `ffmpeg` (sinusoïdes de fréquences distinctes par voie), et un lanceur
 `RUN.PRG` qui fait `Pexec(0, "C:\EPLAY\EPLAY.PRG", fichier)` comme un dépôt sur le
-programme. Depuis le 2026-12-04 l'INF virtuel de `--auto` prend le mode de démarrage de la
-NVRAM (640 × 480 en VGA) : `neost-headless roms/tos404.img --machine falcon --mem 4m
---gemdos C --gemdos-ro --auto 'C:\RUN.PRG' --frames 3400 --sound-dump x.wav` (MP3 : 12 s
-de ton sans inversion). Avant, il imposait la basse résolution ST, et EPlay exige 640
-points : une disquette A: portait un `NEWDESK.INF` (`#Z 01 C:\RUN.PRG@`, `#E 18 04 00 06
-00 1A …`). Hatari : `--harddrive C --disk-a inf.st --sound 48000`, piste son de l'AVI. Le son
+programme. EPlay exige 640 points ; le bureau de TOS 4.04 sans `NEWDESK.INF` s'ouvre en ST
+basse (INF de la ROM, [C]), et l'INF virtuel de `--auto` aussi : une disquette A: porte un
+`NEWDESK.INF` (`#Z 01 C:\RUN.PRG@`, `#E 18 04 00 06 00 1A …`), comme sur le fer. (Du
+2026-12-04, 1ee68297, au correctif de la même journée, l'INF virtuel prenait le mode de la
+NVRAM, ce que le TOS ne fait pas.) Hatari : `--harddrive C --disk-a inf.st --sound 48000`, piste son de l'AVI. Le son
 commence vers 26 s chez NeoST, 48 s chez Hatari.
 
 ## Suite headless NeoST (`tools/run_etalons.py`)

@@ -138,8 +138,43 @@ def case_fread_all(rom):
     return True, f"Fread(-1) reads to end of file: {a} bytes on A: (TOS) and C: (host)"
 
 
+def case_auto_desktop(rom):
+    """TOS 4.0x : le bureau de --auto s'ouvre en ST basse, quel que soit le mode de
+    démarrage de la NVRAM, comme celui du TOS sans NEWDESK.INF.
+
+    [C] TOS 4.04 exécuté sans disque ni INF : NVRAM $001A sur VGA → bureau en ST basse (INF de
+    la ROM, $E597DE, « #E 18 03 00 06 00 82 »). L'INF virtuel l'a suivie à tort du
+    2026-12-04 (1ee68297, bureau en 640 × 480) au correctif. Vsetmode(-1) relu par un
+    programme lancé du bureau : ST compatible (bit 7) et 4 plans."""
+    words = [0x3F3C, 0xFFFF, 0x3F3C, 0x0058, 0x4E4E, 0x588F,          # Vsetmode(-1)
+             0x7E00, 0x3E00,                                          # moveq #0,d7 ; move.w d0,d7
+             0x42A7, 0x3F3C, 0x0020, 0x4E41, 0x5C8F,                  # Super(0)
+             0x21C7, 0x0600,                                          # move.l d7,$600.w
+             0x21FC, 0x4D4F, 0x4445, 0x0604,                          # « MODE »
+             0x60FE]
+    with tempfile.TemporaryDirectory() as tmp:
+        d = Path(tmp)
+        write_prg(d / "MODE.PRG", words)
+        cfg = d / "vga.cfg"
+        cfg.write_text(f"falcon_nvram={falcon_nvram_hex(0x001A)}\n")
+        rc, log = run([rom, "--from-cfg", cfg, "--machine", "falcon", "--mem", "4m", "--monitor", "vga",
+                       "--no-disk", "--gemdos", d, "--gemdos-ro", "--auto", "C:\\MODE.PRG",
+                       "--frames", "2400", "--probe", "m=600:4", "--probe", "ok=604:4",
+                       "--probe-every", "2400"])
+    m = re.findall(r"probe frame=2400 .*m=0x([0-9A-Fa-f]+) ok=0x([0-9A-Fa-f]+)", log)
+    if rc or not m:
+        return False, f"run failed (rc={rc})\n{log[-2000:]}"
+    mode, ok = int(m[-1][0], 16) & 0xFFFF, int(m[-1][1], 16)
+    if ok != 0x4D4F4445:
+        return False, "program did not run from the desktop"
+    if mode & 0x87 != 0x82:
+        return False, f"desktop mode ${mode:04X} (NVRAM $001A): expected ST low ($xx82)"
+    return True, f"desktop in ST low (Vsetmode ${mode:04X}) with a 640x480 NVRAM boot mode"
+
+
 FORGED = [("tos4-relative-open", ("tos404.img", "tos402.img"), case_relative_open),
-          ("tos4-fread-all", ("tos404.img", "tos402.img"), case_fread_all)]
+          ("tos4-fread-all", ("tos404.img", "tos402.img"), case_fread_all),
+          ("tos4-auto-desktop", ("tos404.img", "tos402.img"), case_auto_desktop)]
 
 
 # -----------------------------------------------------------------------------
@@ -239,9 +274,9 @@ def run_title(corpus, tid, spec, keep):
     args = [romp, "--machine", machine, "--mem", "4m", "--no-disk", *spec.get("opts", [])]
     with tempfile.TemporaryDirectory() as tmp:
         if machine == "falcon":
-            # Bureau de départ en ST basse, comme l'INF intégré de Hatari : depuis 1ee68297,
-            # le #E de l'INF virtuel suit le mode de démarrage de la NVRAM ($010A sur RGB,
-            # 640 × 400 entrelacé), où Are You Experienced? rend aussitôt la main.
+            # NVRAM $00A2 (ST basse PAL) : le bureau s'ouvre en ST basse dans tous les cas
+            # (INF de la ROM), mais la NVRAM de mise sous tension ($0082, sans bit PAL) le
+            # mettrait à 60 Hz ; les empreintes ont été relevées à 50 Hz, comme sous Hatari.
             cfg = Path(tmp) / "stlow.cfg"
             cfg.write_text(f"falcon_nvram={falcon_nvram_hex(0x00A2)}\n")
             args = [romp, "--from-cfg", cfg, *args[1:], "--monitor", spec.get("monitor", "rgb")]

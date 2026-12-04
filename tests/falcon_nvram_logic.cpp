@@ -33,29 +33,25 @@ int testFalconNvram() {
     for (uint8_t i = 14; i < 62; ++i) sum += read(i);
     check("checksum", read(63), sum);
     check("complément", read(62), uint8_t(~sum));
-    check("mode VGA", read(29), 0x1A);
-    // Préférences d'usine selon le moniteur et la région (os_conf bit 0) à la mise sous
-    // tension : RGB d'une ROM PAL → $012A (80 colonnes, 16 couleurs, entrelacé, PAL).
+    check("mode ST basse", read(29), 0x82);
+    // Mise sous tension : le mot vidéo $0082 que TOS 4.04 prend après un reset de la NVRAM
+    // ([C], cf. FalconNvram::factoryImage), le même pour tout moniteur et toute région.
     {
         Bus b2(1u << 20, MachineType::Falcon);
         b2.rtc = &rtc;
         b2.rom.assign(0x40, 0);
         b2.rom[0x1D] = 0xFF;                               // os_conf $00FF : PAL (TOS 4.0x)
-        b2.falconMonitor = Bus::FalconMonitor::Rgb;
-        b2.resetFalconIo(true);
         const auto rd = [&](uint8_t i) { b2.write8(0xFF8961, i); return int(b2.read8(0xFF8963)); };
-        check("usine RGB PAL : mot vidéo", rd(28) << 8 | rd(29), 0x012A);
-        uint8_t s2 = 0;
-        for (uint8_t i = 14; i < 62; ++i) s2 += uint8_t(rd(i));
-        check("usine RGB PAL : checksum", rd(63), s2);
-        b2.rom[0x1D] = 0x00;                               // os_conf $0000 : NTSC (EmuTOS US)
-        b2.resetFalconIo(true);
-        check("usine RGB NTSC : mot vidéo", rd(28) << 8 | rd(29), 0x010A);
-        b2.falconMonitor = Bus::FalconMonitor::Vga;
-        b2.resetFalconIo(true);
-        check("usine VGA : mot vidéo", rd(28) << 8 | rd(29), 0x001A);
-        // Une préférence écrite par le système n'est plus remplacée.
-        b2.write8(0xFF8961, 20); b2.write8(0xFF8963, 2);   // langue
+        for (auto mon : {Bus::FalconMonitor::Rgb, Bus::FalconMonitor::Vga, Bus::FalconMonitor::Tv}) {
+            b2.falconMonitor = mon;
+            b2.resetFalconIo(true);
+            check("mise sous tension : mot vidéo", rd(28) << 8 | rd(29), 0x0082);
+            uint8_t s2 = 0;
+            for (uint8_t i = 14; i < 62; ++i) s2 += uint8_t(rd(i));
+            check("mise sous tension : checksum", rd(63), s2);
+        }
+        // Une préférence écrite par le système reste à travers les resets.
+        b2.write8(0xFF8961, 29); b2.write8(0xFF8963, 0x1A);
         b2.falconMonitor = Bus::FalconMonitor::Rgb;
         b2.resetFalconIo(true);
         check("préférences modifiées gardées", rd(28) << 8 | rd(29), 0x001A);

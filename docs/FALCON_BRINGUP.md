@@ -406,13 +406,17 @@ bordures diffèrent ([VD2] et [VD3] de `HATARI_DIVERGENCES.md`) :
 En RGB, la fenêtre de NeoST couvre 840 pixels à 16 MHz, soit 52,4 µs, la partie visible
 d’une ligne de télévision ; celle de Hatari 46 µs.
 
-NVRAM d’usine : tant qu’aucune image de pile n’est chargée et qu’aucun Setprefs ne l’a
-changée, son mot vidéo suit le moniteur câblé et la région de la ROM, à chaque reset.
-VGA (et mono) : `$001A`. RGB et TV : `$010A`, plus le bit PAL si le bit 0 de `os_conf`
-est posé ([C] EmuTOS `FALCON_DEFAULT_BOOT` ; `screen_init_mode` et `vfixmode` reprennent
-le bit PAL de la NVRAM). TOS 4.0x (`os_conf` `$00FF`) et EmuTOS FR démarrent donc en PAL
-sur RGB, EmuTOS US en NTSC. [D] Hatari pose toujours 50 Hz. [F] Le contenu d’une NVRAM
-sortie d’usine n’est pas relevé.
+NVRAM de mise sous tension : mot vidéo `$0082` (ST basse compatible, sans bit PAL ni VGA),
+quel que soit le moniteur. C’est le mode que prend TOS 4.04 après un « reset NVRAM »
+(Ctrl+Alt+Undo au démarrage) ou devant une somme fausse : [C] `NVMaccess(2)` (`$E021C4`)
+recopie la table ROM `$E49B82` (mot vidéo `$0000`), et le démarrage (`$E00510`, `$E0055C`)
+change un mot nul en `$0082`. Exécuté : RGB 320 × 200 à 60 Hz, VGA en ST basse. Le bureau
+sans `NEWDESK.INF` suit l’INF de la ROM (`$E597DE`, `#E 18 03 00 06 00 82`) : ST basse quel
+que soit le mot de la NVRAM, le bit PAL du mode courant gardé ; l’INF virtuel de `--auto`
+fait de même. NeoST garde de la table de reset le mot vidéo, pas le reste : délai de
+démarrage nul (la table, et Hatari, attendent 32 s, octet 24), format de date et initiateur
+SCSI repris de Hatari. Une image `falcon_nvram=` de `neost.cfg` (ou un Setprefs) l’emporte.
+[F] Le contenu d’une NVRAM sortie d’usine n’est pas relevé.
 
 ## EmuTOS 512 Kio
 
