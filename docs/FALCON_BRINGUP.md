@@ -144,6 +144,24 @@ Horloges :
 - `run_falcon_dsp.py` lance un programme AUTO. Il appelle `Dsp_Lock`, puis
   `Dsp_ExecBoot` avec 13 mots, puis `Dsp_BlkUnpacked` avec 3 mots.
   Le programme DSP calcule 2x + 1 ; le relevé vaut `$00000B`, `$2468AD` et `$800001`.
+- Le second cas de `run_falcon_dsp.py` (`DSPLOAD.PRG`) passe par les appels XBIOS
+  d’un vrai programme. Il appelle d’abord `Dsp_Available` et `Dsp_Reserve` (`$3EA8` et
+  `$3EFF` mots libres). `Dsp_LoadProg` charge un `.LOD` ASCII, et `Dsp_LodToBinary`
+  suivi de `Dsp_ExecProg` en charge quatre autres. `Dsp_SetVectors` reçoit ensuite 1000
+  mots, émis par le DSP aussi vite que l’hôte les prend, puis en envoie 500. Viennent
+  enfin `Dsp_IOStream` (64 blocs) et `Dsp_BlkHandShake`. Chaque valeur est comparée au
+  calcul (2026-12-04 : tout juste).
+- Leçons de TOS 4.04 tirées de ces traces ([C]) :
+  - Un programme doit rendre sa mémoire par `Mshrink` avant `Dsp_LoadProg` ou
+    `Dsp_LodToBinary`, qui font un `Malloc` de la taille du fichier (`$E05D8C`).
+    Sinon, l’appel rend −1.
+  - Le gestionnaire hôte (`$E05520`) ne coupe pas l’interruption d’émission quand
+    l’émetteur rend 0. TXDE reste posé et l’interruption revient dès le RTE : le
+    programme principal ne reprend jamais la main. L’émetteur du banc coupe donc TREQ
+    lui-même. De même, un flux que le DSP ne termine pas affame le programme principal.
+- `run_falcon_sound.py` joue aussi par le SSI. Sous TOS 4.04, `devconnect(DSPXMIT, DAC,
+  25,175 MHz, prescale 1, sans handshake)` et `dsptristate(1, 1)` relient le DSP au DAC.
+  La rampe du DSP sort en stéréo opposée, à 49 170 Hz, à la période près (2026-12-04).
 - Coût mesuré sur 3000 trames (50 s émulées) avec TOS 4.04, 4 Mio et sans disque, en
   headless, sur un Mac 8 Go chargé par d’autres agents :
 

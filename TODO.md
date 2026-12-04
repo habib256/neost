@@ -784,9 +784,9 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   - balayage : la palette agit au pixel et le mode se latche au début du DE ([guide](docs/FALCON_BRINGUP.md#videl)). Restent les bordures haute et basse, peintes à la fin de la trame avec la couleur 0 du moment, les changements de VMD et de timings en cours de trame (verrouillés à la trame), et le retard du pipeline entre compteur et pixel ([F], mesuré par le cas « raster » de `run_falcon_video.py` sur un Falcon) ;
   - les [F] du modèle, à trancher sur un Falcon : date du HBL dans la ligne, ligne du doublé qui porte le DE du Timer B, avance du compteur pendant le DE, champs de l'entrelacé, effet de HDE sur l'image, diviseur après un `$FF8260` écrit avec des timings Falcon chargés ;
   - la sortie mono hors haute résolution, les banques de palette, l'overlay et la synchro externe (genlock, SPSHIFT bits 5-6, `$FF820A` bit 0) ;
-- **DSP56001 et Crossbar** · P2 ◐ — le DSP exécute le code chargé par TOS, et `Dsp_ExecBoot` et `Dsp_BlkUnpacked` sont vérifiés. Le Crossbar est câblé et joue une rampe DMA 16 bits jusqu'au DAC (`run_falcon_dsp.py`, `run_falcon_sound.py`). Restent :
-  - les interruptions hôte sous charge (tranche de 64 unités [F], à éprouver avec `Dsp_InStream` ou un programme à `Dsp_SetVectors`) ;
-  - le SSI entre DSP et matrice sous TOS (`Dsp_*` avec `devconnect`), et un dump sonore contre l'oracle Hatari a03cd7c3 ;
+- **DSP56001 et Crossbar** · P2 ◐ — le DSP exécute le code chargé par TOS ; le chargeur `.LOD`, `Dsp_ExecProg`, `Dsp_SetVectors` sous charge, `Dsp_IOStream`, `Dsp_BlkHandShake` et le SSI relié au DAC par `devconnect` sont vérifiés sous TOS 4.04 (`run_falcon_dsp.py`, `run_falcon_sound.py`). Restent :
+  - la tranche de 64 unités du rattrapage du DSP ([F]) : juste au banc, non mesurée contre un Falcon ; `Dsp_InStream` et `Dsp_OutStream` seuls ne sont pas encore éprouvés ;
+  - un dump sonore du SSI contre l'oracle Hatari a03cd7c3 ;
   - l'ordre DSP/MFP à l'IACK de niveau 6 (équations du GAL U44, [F]).
   - le choix de la sortie écoutée (casque, moniteur, haut-parleur coupé par XSPKON ; sur TT, ligne ou haut-parleur coupé par PA6) dans le GUI et `neost.cfg` ; le headless (`--falcon-output`, `--tt-output`) et le cœur libretro l'offrent.
 - **SCSI du Falcon** · P2 ◐ — le 5380 répond par le DMA ST ([guide](docs/FALCON_BRINGUP.md#disque-scsi), `run_falcon_scsi.py`). Restent :

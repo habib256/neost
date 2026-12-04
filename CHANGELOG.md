@@ -2,6 +2,16 @@
 
 ## 2026-12-04 — TT030 et Falcon030 : restes des lots
 
+- **DSP du Falcon par le XBIOS de TOS 4.04.** `run_falcon_dsp.py` lance un second
+  programme AUTO qui passe par les appels d'un vrai programme : `Dsp_Available`,
+  `Dsp_Reserve`, `Dsp_LoadProg` et `Dsp_LodToBinary` sur des fichiers `.LOD` ASCII, puis
+  `Dsp_ExecProg`. Suivent `Dsp_SetVectors` (1000 mots reçus du DSP à plein débit, 500
+  envoyés), `Dsp_IOStream` (64 blocs) et `Dsp_BlkHandShake` ; chaque valeur est jugée
+  contre le calcul. `run_falcon_sound.py` relie le DSP au DAC par `devconnect` et
+  `dsptristate`. La rampe émise par le SSI sort en voies opposées à 49 170 Hz. Les traces
+  de TOS 4.04 tranchent deux pièges ([C]). Un programme doit faire `Mshrink` avant le
+  chargeur, qui fait un `Malloc`. Le gestionnaire hôte ne coupe pas l'interruption
+  d'émission quand l'émetteur rend 0, et l'hôte reste alors affamé.
 - **Montage d'un disque dur depuis le GUI réel, TT et Falcon.** Piloté par le harnais
   (`--heat-at`, configuration isolée par `XDG_CONFIG_HOME`, EmuTOS 512 Kio) : onglet
   Configuration, page Hard disks, chemin tapé dans le champ, bouton Mount. Sur TT, l'image

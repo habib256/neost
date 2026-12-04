@@ -10,6 +10,13 @@ Le dump --sound-dump doit contenir la rampe : voies opposées et des milliers de
 
 Registres : [B] Atari Falcon030 Toolkit Developer Documentation v1.1 (1993-02-01),
 Hardware.19-33 ; [C] EmuTOS bios/dmasound.c. Rendu : core/Crossbar.cpp (render).
+
+Second cas, sous TOS 4.04 seulement : le DSP joue par son SSI à travers la matrice. Le
+programme A:\\AUTO\\SSI.PRG appelle Dsp_Lock, locksnd, Dsp_LodToBinary et Dsp_ExecProg
+(A:\\SSI.LOD), dsptristate(1, 1) et devconnect(DSPXMIT, DAC, 25,175 MHz, prescale 1, sans
+handshake) ([B] Toolkit Sound.6-8, opcodes 128, 137, 139). Le programme DSP règle le SSI
+(CRA : mots de 16 bits ; CRB : émission), puis, à chaque TDE, émet une rampe et son opposé.
+Le dump doit montrer deux voies opposées, et la dent de scie tourner à 25,175 MHz / 256 / 2.
 """
 import struct
 import subprocess
@@ -18,6 +25,8 @@ import tempfile
 import wave
 from pathlib import Path
 
+from run_falcon_dsp import (BUFB, D56, M68, RES, lod, m68_epilogue, m68_exec_lod, m68_name,
+                            m68_prologue)
 from run_libretro import write_floppy, write_prg
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -37,6 +46,74 @@ PROGRAM = [
     0x23FC, 0x534E, 0x4421, 0x0020, 0x0000,            # move.l #'SND!',$200000
     0x4267, 0x4E41,                                    # Pterm0
 ]
+
+
+SSI_INC = 0x2000                     # pas de la rampe par trame (16 bits hauts : +$20)
+SSI_RATE = 25175000 / 256 / 2        # devconnect prescale 1 → diviseur 2
+
+
+def dsp_ssi():
+    """Programme DSP : SSI en émission 16 bits, rampe a1 et son opposé à chaque trame.
+    [B] DSP56000 UM 1990 § 11 : CRA ($FFEC) WL = 16 bits (bits 14-13 = 10) ; CRB ($FFED) TE
+    (bit 12) ; SSISR ($FFEE) bit 6 = TDE ; TX = $FFEF ; PCC ($FFE1) : broches du SSI."""
+    d = D56()
+    d.movep_imm(0x2C, 0x004000)                       # CRA
+    d.movep_imm(0x2D, 0x001000)                       # CRB : TE
+    d.movep_imm(0x21, 0x0001F8)                       # PCC : SSI (et SCI)
+    d.movei(d.X0, SSI_INC)
+    d.alu(d.CLR_A)
+    d.label("loop")
+    d.wait_pp(0x2E, 6); d.movep_to(d.A1, 0x2F)        # gauche = rampe
+    d.alu(d.TFR_A_B); d.alu(d.NEG_B)
+    d.wait_pp(0x2E, 6); d.movep_to(d.B1, 0x2F)        # droite = -rampe
+    d.alu(d.ADD_X0_A); d.jmp("loop")
+    return d.code()
+
+
+def program_ssi(text_bytes=0):
+    m = M68()
+    m68_prologue(m, text_bytes)
+    m.xbios(104, 0)                                   # Dsp_Lock
+    m.xbios(128, 0)                                   # locksnd
+    m68_exec_lod(m, "name", 16)
+    m.emit(0x3F3C, 1, 0x3F3C, 1)                      # dsptristate(1, 1)
+    m.xbios(137, 4)
+    m.emit(0x3F3C, 1, 0x3F3C, 1, 0x3F3C, 0, 0x3F3C, 8, 0x3F3C, 1)   # protocole, prescale, horloge, DAC, DSPXMIT
+    m.xbios(139, 10)                                  # devconnect
+    m.emit(0x2740, 4)                                 # move.l d0,4(a3)
+    m.emit(0x26BC, 0x5353, 0x4921)                    # move.l #'SSI!',(a3)
+    m.label("halt"); m.rel(0x6000, "halt")
+    m68_name(m, "name", "A:\\SSI.LOD")
+    words = m68_epilogue(m)
+    return words if text_bytes == 2 * len(words) else program_ssi(2 * len(words))
+
+
+def judge_ramp(left, right, period, label):
+    """Rampe en dent de scie sur une voie, l'opposé sur l'autre ; `period` en échantillons du
+    dump. Rend un message d'échec ou None, et le résumé."""
+    first = next((i for i, (a, b) in enumerate(zip(left, right)) if a or b), None)
+    if first is None:
+        return f"{label} is silent", ""
+    tail = list(zip(left[first:], right[first:]))
+    opposite = sum(1 for a, b in tail if abs(a + b) <= 2) / len(tail)
+    rising = left if sum(1 for i in range(first + 1, len(left)) if left[i] > left[i - 1]) \
+        > (len(left) - first) // 2 else right
+    levels = len({a for a, _ in tail})
+    if opposite < 0.95 or levels < 1000:
+        return f"{label} not recognised (L = -R on {opposite:.3f}, {levels} levels)", ""
+    # Un repli peut s'étaler sur deux échantillons du dump (rééchantillonnage) : une chute ne
+    # compte qu'à plus de 8 échantillons de la précédente.
+    wraps = []
+    for i in range(first + 1, len(rising)):
+        if rising[i - 1] - rising[i] > 16384 and (not wraps or i - wraps[-1] > 8):
+            wraps.append(i)
+    if len(wraps) < 10:
+        return f"{label} does not loop ({len(wraps)} wraps)", ""
+    got = (wraps[-1] - wraps[0]) / (len(wraps) - 1)
+    if abs(got / period - 1) > 0.002:
+        return f"{label} period {got:.2f} samples, expected {period:.2f}", ""
+    return None, (f"L = -R on {opposite:.1%}, {levels} levels, {len(tail)} samples, "
+                  f"period {got:.2f} for {period:.2f}")
 
 
 def main() -> int:
@@ -65,38 +142,41 @@ def main() -> int:
         with wave.open(str(wav)) as w:
             raw = w.readframes(w.getnframes())
         s = struct.unpack(f"<{len(raw) // 2}h", raw)
-        left, right = s[0::2], s[1::2]
-        first = next((i for i, x in enumerate(left) if x), None)
-        if first is None:
-            print("FAIL: the DMA ramp is silent", file=sys.stderr)
-            return 1
-        tail = list(zip(left[first:], right[first:]))
-        opposite = sum(1 for a, b in tail if abs(a + b) <= 2) / len(tail)
-        levels = len({a for a, _ in tail})
-        if opposite < 0.95 or levels < 1000:
-            print(f"FAIL: ramp not recognised (L = -R on {opposite:.3f}, {levels} levels)", file=sys.stderr)
-            return 1
         # Cadence : la rampe de N échantillons tourne en boucle à 25,175 MHz / 512
         # ([B] Toolkit Hardware.21, compatibilité STE 50 kHz) ; dans le dump à 48 kHz, une
         # chute de la voie gauche (repli de la rampe) toutes les 48000·N/49169,92 trames.
-        # Un repli peut s'étaler sur deux échantillons du dump (rééchantillonnage) : une chute
-        # ne compte qu'à plus de 8 échantillons de la précédente.
-        wraps = []
-        for i in range(first + 1, len(left)):
-            if left[i - 1] - left[i] > 16384 and (not wraps or i - wraps[-1] > 8):
-                wraps.append(i)
-        if len(wraps) < 10:
-            print(f"FAIL: ramp does not loop ({len(wraps)} wraps)", file=sys.stderr)
+        err, info = judge_ramp(s[0::2], s[1::2], 48000 * N / (25175000 / 512), "DMA ramp")
+        if err:
+            print(f"FAIL: {err}", file=sys.stderr)
             return 1
-        period = (wraps[-1] - wraps[0]) / (len(wraps) - 1)
-        want = 48000 * N / (25175000 / 512)
-        if abs(period / want - 1) > 0.002:
-            print(f"FAIL: ramp period {period:.2f} samples, expected {want:.2f} "
-                  f"(DMA rate {48000 * N / period:.1f} Hz)", file=sys.stderr)
+        print(f"PASS: Falcon DMA sound ramp through the Crossbar DAC ({info})")
+
+        # DSP → SSI → matrice → DAC, réglés par le XBIOS de TOS 4.04.
+        prg, disk = d / "SSI.PRG", d / "ssi.st"
+        write_prg(prg, program_ssi())
+        write_floppy(disk, {"AUTO/SSI.PRG": prg.read_bytes(), "SSI.LOD": lod("SSI", dsp_ssi())})
+        run = subprocess.run([str(HEADLESS), str(rom), "--machine", "falcon", "--mem", "4m",
+                              "--disk", str(disk), "--disk-ro", "--frames", "2400",
+                              "--sound-dump", str(wav), "--dump-at", "2399", f"{RES:x}", "8", str(mark)],
+                             capture_output=True, text=True, timeout=600)
+        if run.returncode or "CPU halted" in run.stderr:
+            print(run.stderr, file=sys.stderr)
             return 1
-    print(f"PASS: Falcon DMA sound ramp through the Crossbar DAC "
-          f"(L = -R on {opposite:.1%}, {levels} levels, {len(tail)} samples, "
-          f"rate {48000 * N / period:.1f} Hz for {25175000 / 512:.1f})")
+        res = mark.read_bytes()
+        # [C] Le D0 rendu par devconnect sous TOS 4.04 n'est pas le 0 documenté ($00002000
+        # au banc) : seul le témoin est jugé.
+        if res[:4] != b"SSI!":
+            print(f"FAIL: SSI program did not finish (marker {res[:4]!r})", file=sys.stderr)
+            return 1
+        with wave.open(str(wav)) as w:
+            raw = w.readframes(w.getnframes())
+        s = struct.unpack(f"<{len(raw) // 2}h", raw)
+        period = 48000 * (65536 / (SSI_INC >> 8)) / SSI_RATE
+        err, info = judge_ramp(s[0::2], s[1::2], period, "DSP SSI ramp")
+        if err:
+            print(f"FAIL: {err}", file=sys.stderr)
+            return 1
+        print(f"PASS: TOS 4.04 devconnect: DSP SSI ramp through the matrix to the DAC ({info})")
     return 0
 
 
