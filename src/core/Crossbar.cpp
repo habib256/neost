@@ -89,6 +89,7 @@ void Crossbar::reset() {
     for (Domain& d : dom_) d = Domain{};
     playHsMaster_ = playHsFrame_ = recHsFrame_ = false;
     hsShift_ = 0; monoByte_ = 0; playIdle_ = true; playFrameData_ = false;
+    xmitWord_ = 0; xmitLoaded_ = false;
     adcL_ = adcR_ = 0;
     dacL_ = dacR_ = dacPendL_ = 0;
     ringW_ = ringR_ = 0; outL_ = outR_ = 0;
@@ -258,13 +259,15 @@ void Crossbar::reconfigure() {
             d.den = f / g;
         }
         d.words = uint8_t(std::min(words, 8u));
-        if (d.slot >= d.words) { d.slot = 0; d.ticks += 256 * int64_t(d.n); }
+        if (d.slot > d.words) { d.slot = 0; d.ticks += 256 * int64_t(d.n); }
     }
     dirty_ = false;
 }
 
+// Date de la frontière `d.slot` de la trame : 0 = début du mot 0, k = fin du mot k-1 et
+// début du mot k, `words` = fin du dernier mot servi.
 int64_t Crossbar::slotDate(const Domain& d) const {
-    const int64_t t = d.ticks + int64_t(d.slot + 1) * 32 * d.n;
+    const int64_t t = d.ticks + int64_t(d.slot) * 32 * d.n;
     return d.epoch + (t * d.num) / d.den;
 }
 
@@ -289,7 +292,7 @@ void Crossbar::runTo(int64_t date) {
         if (when > now_) now_ = when;
         Domain& d = dom_[pick];
         const unsigned slot = d.slot;
-        if (++d.slot >= d.words) {
+        if (++d.slot > d.words) {
             d.slot = 0;
             d.ticks += 256 * int64_t(d.n);
             // Repli du repère : garde ticks·num loin du débordement.
@@ -313,15 +316,34 @@ void Crossbar::notifyNext() {
     if (onNextEvent) onNextEvent(n);
 }
 
-void Crossbar::processSlot(unsigned domain, unsigned slot, int64_t date) {
+// Frontière `edge` d'une trame : fin du mot edge-1 (le mot est livré à ses destinations),
+// puis début du mot edge (l'émetteur du DSP charge son registre à décalage).
+// [B] DSP56000 UM 1990 § 11.3.2.3.7 (TDE) : « This flag is set when the contents of the
+// transmit data register are transferred to the transmit shift register » ; § 11.3.7,
+// exemple du mode réseau (fig. 11-86) : « When the frame sync occurs, data (D1) is
+// transferred to the transmit shift register, setting TDE. Data (D1) is shifted out
+// during the first word time ». L'émission se charge donc au DÉBUT de son créneau ; la
+// réception (RDF) et toute destination ne voient le mot qu'à la fin. Avec des mots bout à
+// bout, le DSP qui émet dispose d'un seul mot (32·N périodes du maître, 81 cycles de son
+// horloge à 49 170 Hz) pour écrire le mot suivant, et la réception du mot k-1 tombe avec
+// le chargement du mot k. Constat logiciel : EPlay 1.69 (lecture d'un WAV, émission et
+// réception du SSI actives) perdait un créneau toutes les 0,2 à 1 s quand l'émission se
+// chargeait à la fin du mot, en même temps que la longue interruption de réception.
+void Crossbar::processSlot(unsigned domain, unsigned edge, int64_t date) {
     const Clock c = Clock(dom_[domain].clock);
-    // Ordre à date égale : [D] Hatari Crossbar_InterruptHandler_25Mhz (ADC, DSP, DMA).
-    if (sourceClock(Adc) == c && slot < 2 && sourceNeedsClock(Adc)) slotAdc(slot, date);
-    if (sourceClock(DspXmit) == c && slot < sourceWords(DspXmit) && sourceNeedsClock(DspXmit))
-        slotDspXmit(slot, date);
-    if (sourceClock(ExtIn) == c && slot < 2 && sourceNeedsClock(ExtIn)) slotExtIn(slot, date);
-    if (sourceClock(DmaPlay) == c && slot < sourceWords(DmaPlay) && sourceNeedsClock(DmaPlay))
-        slotDmaPlay(slot, date);
+    if (edge >= 1) {
+        const unsigned slot = edge - 1;
+        // Ordre à date égale : [D] Hatari Crossbar_InterruptHandler_25Mhz (ADC, DSP, DMA).
+        if (sourceClock(Adc) == c && slot < 2 && sourceNeedsClock(Adc)) slotAdc(slot, date);
+        if (sourceClock(DspXmit) == c && slot < sourceWords(DspXmit) && sourceNeedsClock(DspXmit))
+            slotDspXmit(slot, date);
+        if (sourceClock(ExtIn) == c && slot < 2 && sourceNeedsClock(ExtIn)) slotExtIn(slot, date);
+        if (sourceClock(DmaPlay) == c && slot < sourceWords(DmaPlay) && sourceNeedsClock(DmaPlay))
+            slotDmaPlay(slot, date);
+    }
+    if (edge < dom_[domain].words && sourceClock(DspXmit) == c && edge < sourceWords(DspXmit)
+        && sourceNeedsClock(DspXmit))
+        dspXmitLoad(edge, date);
 }
 
 // ---- Sources ---------------------------------------------------------------------------
@@ -402,12 +424,22 @@ void Crossbar::slotDspXmit(unsigned slot, int64_t date) {
         recordWord(uint16_t(data), date);
         return;
     }
-    const bool frame = slot == 0;
+    // Fin du mot : livraison du mot chargé au début du créneau (dspXmitLoad). Sans
+    // chargement (source branchée en cours de trame), le chargement se fait ici.
+    if (!xmitLoaded_) dspXmitLoad(slot, date);
+    xmitLoaded_ = false;
+    deliver(DspXmit, xmitWord_, slot, slot == 0, date);
+}
+
+// Début du mot `slot` : synchro de trame et transfert de TX vers le registre à décalage
+// (TDE posé). Le handshake d'enregistrement garde son échange à la fin du mot.
+void Crossbar::dspXmitLoad(unsigned slot, int64_t date) {
+    if (recordHandshakeFromDsp()) return;
     if (dspSync_) dspSync_(date);
-    dsp_->ssiTxFrameSync(frame);
-    const uint32_t data = dsp_->ssiTransmit();
+    dsp_->ssiTxFrameSync(slot == 0);
     // [D] Hatari garde les 16 bits faibles du mot émis (cast int16).
-    deliver(DspXmit, uint16_t(data), slot, frame, date);
+    xmitWord_ = uint16_t(dsp_->ssiTransmit());
+    xmitLoaded_ = true;
 }
 
 void Crossbar::slotExtIn(unsigned slot, int64_t date) {
@@ -898,7 +930,7 @@ void Crossbar::serialize(StateArchive& ar) {
     }
     for (Domain& d : dom_) {
         ar(d.clock); ar(d.n); ar(d.words); ar(d.slot); ar(d.epoch); ar(d.ticks); ar(d.num); ar(d.den);
-        ar.check(d.n <= 16 && d.words <= 8 && (d.words == 0 || d.slot < d.words)
+        ar.check(d.n <= 16 && d.words <= 8 && (d.words == 0 || d.slot <= d.words)
                  && d.num > 0 && d.den > 0 && d.ticks >= 0 && d.ticks < d.den + 256 * 17
                  && d.clock <= 2, "Crossbar domain");
     }
@@ -932,6 +964,7 @@ void Crossbar::serialize(StateArchive& ar) {
     ar(sndint_); ar(soundint_);
     ar(playHsMaster_); ar(playHsFrame_); ar(recHsFrame_); ar(hsShift_);
     ar(monoByte_); ar(playIdle_); ar(playFrameData_); ar(adcL_); ar(adcR_);
+    ar(xmitWord_); ar(xmitLoaded_);
     ar(dacL_); ar(dacR_); ar(dacPendL_); ar(xspkon_);
     ar(outL_); ar(outR_);
     // Paires DAC en attente seulement (l'anneau entier pèserait 256 Kio par état).

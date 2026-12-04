@@ -403,13 +403,19 @@ void testDspLink() {
     b.setFrame(0x10000, 0x10040, false);
     b.w8(0x01, 0x11);
     b.run(30 * 128);
-    // Le mot émis au créneau k est celui reçu au créneau k-1 (l'émission précède la
-    // réception à date égale) ; le premier est le TX initial, nul.
-    bool ok = b.ram[0x10100] == 0 && b.ram[0x10101] == 0;
-    for (int i = 1; i < 32; ++i)
-        ok = ok && b.ram[0x10100 + 2 * i] == b.ram[0x10000 + 2 * (i - 1)]
-                && b.ram[0x10101 + 2 * i] == b.ram[0x10001 + 2 * (i - 1)];
-    check("SSI : DMA → DSP → DMA, mot pour mot", ok, 1);
+    // [B] UM § 11.3.2.3.7 : l'émission se charge au DÉBUT de son créneau, la réception
+    // n'est complète qu'à la fin. Avec deux mots bout à bout, le chargement du mot 1 tombe
+    // avec la réception du mot 0 : le programme de recopie n'a pas encore vu ce mot. Le
+    // mot émis à chaque créneau est donc le dernier mot reçu AVANT le début du créneau :
+    // le mot 1 de la trame précédente, deux fois (0 au départ, TX initial).
+    auto recWord = [&](int i) { return b.ram[0x10100 + 2 * i] << 8 | b.ram[0x10101 + 2 * i]; };
+    auto playWord = [&](int i) { return i < 0 ? 0 : b.ram[0x10000 + 2 * i] << 8 | b.ram[0x10001 + 2 * i]; };
+    bool ok = true;
+    for (int i = 0; i < 32; ++i) ok = ok && recWord(i) == playWord(2 * (i / 2) - 1);
+    check("SSI : DMA → DSP → DMA, émission chargée au début du créneau", ok, 1);
+    if (!ok)
+        for (int i = 0; i < 8; ++i)
+            std::printf("    rec[%d] = $%04x, play[%d] = $%04x\n", i, recWord(i), i, playWord(i));
     check("SSI : enregistrement fini", b.x.recording(), 0);
 
     // Handshake DMA lecture → DSP : après une demande (PC4), un seul mot passe par demande.
@@ -502,6 +508,64 @@ void testDspHandshakeLazy() {
     // par créneau (mesuré : 120 mots ; 0 avant la correction).
     check("handshake paresseux : le DMA avance mot après mot", (c1 - c0) >= 2 * 100, 1);
     check("handshake paresseux : pas plus d'un mot par créneau", (c1 - c0) <= 2 * 124, 1);
+}
+
+// Émission chargée au début du créneau, sous une longue interruption de réception. Mode
+// réseau à deux mots (la forme des lecteurs du Falcon : EPlay 1.69, dsp/mp3.a56) : TX par
+// une interruption rapide (`movep r7,x:TX` puis `move (r7)+n7`), RX par une longue
+// interruption de plus d'un mot (REP de 60 NOP). [B] UM § 11.3.2.3.7 et fig. 11-86 : TX
+// passe dans le registre à décalage au début du créneau. Le chargement du mot 0 tombe donc
+// seul en début de trame, celui du mot 1 avec la fin de réception du mot 0 ; l'émission du
+// mot 0 de la trame suivante a toute la trame. Chargée à la fin du mot (avant le
+// 2026-12-04), l'émission tombait avec chaque réception et manquait le mot 1 à chaque
+// trame (mot répété). Le flux émis doit compter sans trou ni répétition.
+void testSsiTightSlot() {
+    Bench b;
+    Dsp56001 d;
+    d.skipBootstrap();
+    auto movei = [](int reg, uint32_t v, std::vector<uint32_t>& p) {
+        p.push_back(0x400000u | uint32_t((reg >> 3) & 3) << 20 | uint32_t(reg & 7) << 16 | 0xf400u);
+        p.push_back(v & 0xffffff);
+    };
+    auto put = [&](uint16_t at, std::initializer_list<uint32_t> ws) {
+        for (uint32_t w : ws) d.poke(Dsp56001::P, at++, w);
+    };
+    put(0x00, {0x0c0050});                                   // jmp $50
+    put(0x0c, {0x0d0040, 0x000000});                         // RX : jsr $40 (longue)
+    put(0x10, {enc::movepReg(true, 0x17, 0x2f), 0x204f00});  // TX : movep r7,x:TX ; move (r7)+n7
+    put(0x40, {0x063ca0, 0x000000,                           // rep #60 ; nop
+               enc::movepReg(false, dsp56k::DSP_REG_A, 0x2f), 0x000004});   // movep x:RX,a ; rti
+    std::vector<uint32_t> m;
+    movei(0x1f, 0x000100, m);                                // n7 = $100 : un pas par mot de 16 bits
+    movei(0x17, 0x000100, m);                                // r7 = $100
+    for (uint32_t w : {enc::movepImm(0x21), 0x0001f8u,       // PCC : SSI
+                       enc::movepImm(0x2c), 0x004100u,       // CRA : 16 bits, 2 mots par trame
+                       enc::movepImm(0x2d), 0x00f800u,       // CRB : RIE TIE RE TE, mode réseau
+                       enc::movepImm(0x3f), 0x003000u,       // IPR : SSI au niveau 2
+                       0x00fcb8u})                           // andi #$fc,mr
+        m.push_back(w);
+    const uint16_t loop = uint16_t(0x50 + m.size());
+    m.push_back(enc::jmp(loop));
+    uint16_t at = 0x50;
+    for (uint32_t w : m) d.poke(Dsp56001::P, at++, w);
+    b.x.attachDsp(&d, [&](int64_t date) { d.runUntil(uint64_t(date) * Dsp56001::kCyclesPerBusUnit); });
+    for (int i = 0; i < 0x100; ++i) b.ram[0x10000 + i] = uint8_t(0x5a ^ i);
+    b.w8(0x35, 1);
+    b.w16(0x30, 0x00d5);   // DSP : connecté, 32 MHz ; DMA : 32 MHz ; sans handshake
+    b.w16(0x32, 0x009b);   // réception DSP ← DMA ; DMA enregistrement ← DSP
+    b.w8(0x21, 0x40);
+    b.setFrame(0x10100, 0x10180, true);
+    b.setFrame(0x10000, 0x10100, false);
+    b.w8(0x01, 0x13);      // lecture en boucle, enregistrement
+    b.run(80 * 128);
+    auto rec = [&](int i) { return b.ram[0x10100 + 2 * i] << 8 | b.ram[0x10101 + 2 * i]; };
+    int i0 = 0;
+    while (i0 < 64 && rec(i0) == 0) ++i0;
+    bool ok = i0 < 8;
+    for (int i = i0 + 1; i < 64; ++i) ok = ok && rec(i) == rec(i - 1) + 1;
+    check("SSI : émission au début du créneau, sous une longue interruption RX", ok, 1);
+    if (!ok)
+        for (int i = 0; i < 12; ++i) std::printf("    rec[%d] = $%04x\n", i, rec(i));
 }
 
 // ---- Registres, décodage, microwire, reset du codec ---------------------------------------
@@ -675,6 +739,7 @@ int testCrossbar() {
     testRecord();
     testDspLink();
     testDspHandshakeLazy();
+    testSsiTightSlot();
     testRegisters();
     testRender();
     testSerialize();
