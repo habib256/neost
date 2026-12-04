@@ -17,6 +17,16 @@ programme A:\\AUTO\\SSI.PRG appelle Dsp_Lock, locksnd, Dsp_LodToBinary et Dsp_Ex
 handshake) ([B] Toolkit Sound.6-8, opcodes 128, 137, 139). Le programme DSP règle le SSI
 (CRA : mots de 16 bits ; CRB : émission), puis, à chaque TDE, émet une rampe et son opposé.
 Le dump doit montrer deux voies opposées, et la dent de scie tourner à 25,175 MHz / 256 / 2.
+
+Quatrième cas, sous TOS 4.04 : le PSG enregistré par l'ADC du codec et le DMA
+d'enregistrement (A:\\AUTO\\ADC.PRG). Le programme règle la voie A du YM2149 en carré
+(Giaccess, période 64 : 1 958 Hz), appelle locksnd, soundcmd(ADCINPUT, PSG à gauche et à
+droite) et les gains, setmode(16 bits stéréo), devconnect(ADC, DMAREC, 25,175 MHz,
+prescale 1, sans handshake), setbuffer et buffoper(enregistrement), attend la fin du tampon
+puis pose « ADC! ». Le tampon relu doit porter le carré sur les deux voies, à la fréquence
+du PSG. [B] Toolkit Sound.2-8 (opcodes 128-139), Hardware.32 ; XBIOS 28 (Giaccess).
+Hatari a03cd7c3 ne passe que le micro de l'hôte dans l'ADC vers la matrice
+(crossbar.c:1896-1931) : pas d'oracle pour ce chemin.
 """
 import struct
 import subprocess
@@ -26,7 +36,7 @@ import wave
 from pathlib import Path
 
 from run_falcon_dsp import (BUFB, D56, M68, RES, lod, m68_epilogue, m68_exec_lod, m68_name,
-                            m68_prologue)
+                            m68_prologue, m68_wait_until)
 from run_libretro import write_floppy, write_prg
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -88,6 +98,60 @@ def program_ssi(text_bytes=0):
     m68_name(m, "name", "A:\\SSI.LOD")
     words = m68_epilogue(m)
     return words if text_bytes == 2 * len(words) else program_ssi(2 * len(words))
+
+
+ADC_BUF, ADC_LEN = RES + 0x100, 0x4000        # 4 096 paires de 16 bits, derrière le témoin
+PSG_TP = 64                                   # période de ton : 250 663 / (2 × 64) Hz
+
+
+def program_adc(text_bytes=0):
+    m = M68()
+    m68_prologue(m, text_bytes)
+    m.xbios(128, 0)                                   # locksnd
+    # Voie A : ton seul ; port A et port B gardés en sortie (R7 bits 7-6 : IOA4 tient le
+    # reset du DSP, IOA7 celui de l'IDE). Giaccess(donnée, registre | $80).
+    for reg, val in ((0, PSG_TP), (1, 0), (7, 0xFE), (8, 15)):
+        m.emit(0x3F3C, reg | 0x80, 0x3F3C, val)
+        m.xbios(28, 4)
+    m.emit(0x3F3C, 3, 0x3F3C, 5); m.xbios(130, 4)     # soundcmd(ADCINPUT, PSG G et D)
+    m.emit(0x3F3C, 0x80, 0x3F3C, 2); m.xbios(130, 4)  # soundcmd(LTGAIN, 8)
+    m.emit(0x3F3C, 0x80, 0x3F3C, 3); m.xbios(130, 4)  # soundcmd(RTGAIN, 8)
+    m.emit(0x3F3C, 1); m.xbios(132, 2)                # setmode(16 bits stéréo)
+    m.emit(0x3F3C, 0, 0x3F3C, 0); m.xbios(133, 4)     # settracks(0, 0)
+    m.emit(0x3F3C, 1, 0x3F3C, 1, 0x3F3C, 0, 0x3F3C, 1, 0x3F3C, 3)   # protocole, prescale, horloge, DMAREC, ADC
+    m.xbios(139, 10)                                  # devconnect
+    m.push_l(ADC_BUF + ADC_LEN); m.push_l(ADC_BUF); m.emit(0x3F3C, 1)
+    m.xbios(131, 10)                                  # setbuffer(enregistrement, début, fin)
+    m.emit(0x3F3C, 4); m.xbios(136, 2)                # buffoper(RECORD_ENABLE)
+
+    def done():
+        m.emit(0x3F3C, 0xFFFF); m.xbios(136, 2)      # buffoper(-1) : état
+        m.emit(0x0800, 2)                             # btst #2,d0
+        m.rel(0x6700, "adc_done")                     # beq.w : enregistrement fini
+    m68_wait_until(m, done, "adc_done")
+    m.emit(0x26BC, 0x4144, 0x4321)                    # move.l #'ADC!',(a3)
+    m.label("halt"); m.rel(0x6000, "halt")
+    words = m68_epilogue(m)
+    return words if text_bytes == 2 * len(words) else program_adc(2 * len(words))
+
+
+def judge_adc(raw):
+    """Carré du PSG sur les deux voies du tampon enregistré : rend (erreur, résumé)."""
+    s = struct.unpack(f">{len(raw) // 2}h", raw)
+    left, right = s[0::2], s[1::2]
+    first = next((i for i, v in enumerate(left) if v), None)
+    if first is None:
+        return "recorded PSG buffer is silent", ""
+    tail = list(range(first + 200, len(left)))
+    if any(left[i] != right[i] for i in tail):
+        return "left and right differ (the PSG is mono)", ""
+    cross = sum(1 for i in tail[1:] if (left[i] >= 0) != (left[i - 1] >= 0))
+    peak = max(abs(left[i]) for i in tail)
+    hz = cross / 2 / (len(tail) / (25175000 / 512))
+    want = 250663 / (2 * PSG_TP)
+    if abs(hz / want - 1) > 0.02 or peak < 1000:
+        return f"PSG square not recognised ({hz:.1f} Hz for {want:.1f}, peak {peak})", ""
+    return None, f"{hz:.1f} Hz for {want:.1f}, peak {peak}, {len(tail)} pairs"
 
 
 def judge_ramp(left, right, period, label):
@@ -202,6 +266,27 @@ def main() -> int:
             print(f"FAIL: {err}", file=sys.stderr)
             return 1
         print(f"PASS: DSP SSI in network mode, two slots per frame, to the DAC ({info})")
+
+        # PSG → ADC → DMA d'enregistrement, réglés par le XBIOS de TOS 4.04.
+        prg, disk, buf = d / "ADC.PRG", d / "adc.st", d / "adc.bin"
+        write_prg(prg, program_adc())
+        write_floppy(disk, {"AUTO/ADC.PRG": prg.read_bytes()})
+        run = subprocess.run([str(HEADLESS), str(rom), "--machine", "falcon", "--mem", "4m",
+                              "--disk", str(disk), "--disk-ro", "--frames", "1800",
+                              "--dump-at", "1799", f"{RES:x}", str(0x100 + ADC_LEN), str(buf)],
+                             capture_output=True, text=True, timeout=600)
+        if run.returncode or "CPU halted" in run.stderr:
+            print(run.stderr, file=sys.stderr)
+            return 1
+        dump = buf.read_bytes()
+        if dump[:4] != b"ADC!":
+            print(f"FAIL: ADC program did not finish (marker {dump[:4]!r})", file=sys.stderr)
+            return 1
+        err, info = judge_adc(dump[0x100:])
+        if err:
+            print(f"FAIL: {err}", file=sys.stderr)
+            return 1
+        print(f"PASS: TOS 4.04 devconnect: PSG through the codec ADC recorded by DMA ({info})")
     return 0
 
 

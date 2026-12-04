@@ -99,6 +99,7 @@ public:
                 if      (selected_ == 1 || selected_ == 3 || selected_ == 5 || selected_ == 13) v &= 0x0F;
                 else if (selected_ == 6 || selected_ == 8 || selected_ == 9 || selected_ == 10) v &= 0x1F;
                 regs_[selected_] = v;                     // valeur visible CPU (relue par read8)
+                if (selected_ < 14 && regWriteHook_) regWriteHook_(selected_, v);
                 // Mode PUSH (horloge câblée par le frontend) : on HORODATE l'écriture des
                 // registres sonores (0-13) au cycle CPU dans la trame, pour la rejouer au
                 // bon instant lors de la synthèse (cf. synthesizeFrame). C'est ce qui capture
@@ -331,7 +332,33 @@ public:
         ar(lastStrobe_);
     }
 
+    // --- Sonde d'émulation (instance séparée, thread d'émulation seul) ----------
+    // Le Falcon numérise le PSG par l'ADC du codec PENDANT l'émulation (enregistrement
+    // par le DMA, traitement par le DSP) : il faut sa sortie datée, que la synthèse de
+    // rendu (thread audio, buf250_) ne donne pas. Une seconde instance, alimentée des
+    // mêmes écritures, sert de sonde (cf. core/PsgAdcTap.hpp). Mode legacy : pas
+    // d'horloge de cycles, write8 met regs_ à jour, tapApplyRegs() pose l'état dérivé.
+    void tapApplyRegs();
+    // Avance de `n` pas 250 kHz ; rend la somme des niveaux du DAC (table normalisée,
+    // sans filtre de sortie).
+    double tapRaw(int n);
+    // État du générateur seul (sans buf250_ ni filtres de rendu) : ce que la sonde
+    // porte dans un état sauvegardé.
+    void serializeGenerator(StateArchive& ar) {
+        ar(regs_); ar(selected_);
+        ar(tonePer_); ar(toneCnt_); ar(toneVal_);
+        ar(noisePer_); ar(noiseCnt_); ar(noiseVal_);
+        ar(envPer_); ar(envCnt_); ar(envPos_); ar(envShape_);
+        ar.check(envPos_ < 96 && envShape_ >= 0 && envShape_ < 16, "YM2149 tap: envelope");
+        ar(mixerT_); ar(mixerN_); ar(envMask3_); ar(vol3_);
+        ar(rndLfsr_); ar(freqDiv2_); ar(envReload_); ar(regReadData_);
+    }
+    // Rappel sur chaque écriture d'un registre sonore (R0-R13), valeur masquée, après
+    // la mise à jour de regs_ : la machine Falcon y alimente sa sonde. Non sérialisé.
+    void setRegWriteHook(std::function<void(uint8_t reg, uint8_t v)> h) { regWriteHook_ = std::move(h); }
+
 private:
+    std::function<void(uint8_t, uint8_t)> regWriteHook_;
     // Synthétise un BLOC de `frames` échantillons depuis la source de registres `r`
     // (16 octets). Mutualisé entre synthesize (legacy, r=regs_) et synthesizeFrame
     // (push, r=audioRegs_, appelé par segments entre deux écritures rejouées).
@@ -343,6 +370,8 @@ private:
     void updateFromRegs(const uint8_t* r);
     // Génère `n` échantillons internes à 250 kHz (YM2149_DoSamples_250).
     void doSamples250(int n);
+    // Un pas 250 kHz du générateur ; rend l'index du DAC (3 voies × 5 bits).
+    uint16_t tick250();
     // Assure assez d'échantillons 250 kHz pour le prochain resample (marge Hatari).
     void ensureMargin(uint32_t sampleRate);
     // Rééchantillonnage pondéré N (YM2149_Next_Resample_Weighted_Average_N).

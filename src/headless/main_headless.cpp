@@ -117,6 +117,10 @@ void usage() {
         "  --monitor TYPE    Falcon030 monitor: vga (default), rgb, tv or mono\n"
         "  --falcon-output O Falcon030 sound heard: headphone (stereo, default), monitor\n"
         "                    or speaker (mono internal speaker, muted by PSG port A bit 6)\n"
+        "  --falcon-ext-clock HZ  Falcon030: master clock on the DSP connector (EXCLK), in Hz\n"
+        "                    (e.g. 22579200 for 44.1 kHz; default: nothing plugged)\n"
+        "  --falcon-mic WAV  Falcon030: play a PCM WAV (8/16-bit, mono or stereo) into the\n"
+        "                    microphone jack, from power-on (default: nothing plugged, silence)\n"
         "  --tt-output O     TT030 sound heard: line (RCA jacks, stereo, default) or\n"
         "                    speaker (mono internal speaker, muted by PSG port A bit 6)\n"
         "  --fpu [MODEL]     populate the Mega STE MC68881 socket ($FFFA40, functional\n"
@@ -1730,6 +1734,8 @@ int main(int argc, char** argv) {
     bool        machineMono = false;
     int         falconMonitorArg = -1;  // --monitor (Falcon) : 0 mono, 1 RGB, 2 VGA, 3 TV
     int         falconOutputArg = 0;   // --falcon-output : casque, moniteur, haut-parleur
+    std::string falconMicWav;          // --falcon-mic : enregistrement injecté au micro
+    long long   falconExtClock = 0;    // --falcon-ext-clock : horloge du connecteur DSP (Hz)
     bool        ttSpeakerArg = false;  // --tt-output speaker : haut-parleur interne du TT
     int         cfgFalconMonitor = -1;  // falcon_monitor= de --from-cfg (Falcon seulement, cède à --monitor)
     bool        glueSelfTest = false; // auto-test déterministe de la machine Glue (bordures)
@@ -2083,6 +2089,14 @@ int main(int argc, char** argv) {
             else if (!std::strcmp(v, "monitor")) falconOutputArg = 1;
             else if (!std::strcmp(v, "speaker")) falconOutputArg = 2;
             else badArg(a, v, "headphone, monitor or speaker");
+        }
+        else if (!std::strcmp(a, "--falcon-mic")) falconMicWav = next(a);
+        else if (!std::strcmp(a, "--falcon-ext-clock")) {
+            const char* v = next(a);
+            char* end = nullptr;
+            falconExtClock = std::strtoll(v, &end, 10);
+            if (!end || *end || falconExtClock <= 0 || falconExtClock > 100000000)
+                badArg(a, v, "a frequency in Hz, 1 to 100000000");
         }
         else if (!std::strcmp(a, "--tt-output")) {
             const char* v = next(a);
@@ -2750,6 +2764,57 @@ int main(int argc, char** argv) {
     if (falconMonitorArg > 0) machine.bus.falconMonitor = Bus::FalconMonitor(falconMonitorArg);
     machine.setFalconOutput(Crossbar::Output(falconOutputArg));
     machine.setTtSpeaker(ttSpeakerArg);
+    if (falconExtClock) {
+        // [B] Toolkit Hardware.21 et Hardware.26 : EXCLK, « External master clock », broche 26
+        // du connecteur DSP ; 22,5792 MHz donne les 44,1 kHz du CD.
+        if (machType != MachineType::Falcon) {
+            std::fprintf(stderr, "[headless] --falcon-ext-clock needs --machine falcon\n");
+            return 2;
+        }
+        machine.xbar.setExternalClockHz(falconExtClock);
+        std::fprintf(stderr, "[headless] Falcon030 external clock: %lld Hz\n", falconExtClock);
+    }
+    if (!falconMicWav.empty()) {
+        // Prise micro du Falcon : un enregistrement lu à la date d'émulation (aucune capture
+        // de l'hôte). [B] RIFF WAVE (Microsoft, Multimedia Programming Interface and Data
+        // Specifications 1.0) : bloc « fmt » PCM, bloc « data » ; 8 bits non signé, 16 bits
+        // signé petit-boutiste. Mono : la même voie à gauche et à droite.
+        if (machType != MachineType::Falcon) {
+            std::fprintf(stderr, "[headless] --falcon-mic needs --machine falcon\n");
+            return 2;
+        }
+        std::ifstream f(falconMicWav, std::ios::binary);
+        const std::vector<uint8_t> d((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
+        auto le16 = [&](size_t p) { return uint32_t(d[p] | d[p + 1] << 8); };
+        auto le32 = [&](size_t p) { return le16(p) | le16(p + 2) << 16; };
+        uint32_t fmt = 0, ch = 0, rate = 0, bits = 0;
+        size_t data = 0, len = 0;
+        if (d.size() >= 12 && !std::memcmp(d.data(), "RIFF", 4) && !std::memcmp(d.data() + 8, "WAVE", 4)) {
+            for (size_t p = 12; p + 8 <= d.size();) {
+                const uint32_t n = le32(p + 4);
+                if (p + 8 + n > d.size()) break;
+                if (!std::memcmp(d.data() + p, "fmt ", 4) && n >= 16) {
+                    fmt = le16(p + 8); ch = le16(p + 10); rate = le32(p + 12); bits = le16(p + 22);
+                } else if (!std::memcmp(d.data() + p, "data", 4)) { data = p + 8; len = n; }
+                p += 8 + n + (n & 1);
+            }
+        }
+        if (fmt != 1 || !data || ch < 1 || ch > 2 || (bits != 8 && bits != 16) || !rate) {
+            std::fprintf(stderr, "[headless] --falcon-mic: %s is not a PCM WAV (8/16-bit, mono/stereo)\n",
+                         falconMicWav.c_str());
+            return 2;
+        }
+        const size_t frame = ch * bits / 8, frames = len / frame;
+        std::vector<int16_t> lr(2 * frames);
+        for (size_t i = 0; i < frames; ++i)
+            for (uint32_t c = 0; c < 2; ++c) {
+                const size_t at = data + i * frame + (ch == 2 ? c : 0) * (bits / 8);
+                lr[2 * i + c] = bits == 8 ? int16_t((int(d[at]) - 128) << 8) : int16_t(le16(at));
+            }
+        machine.setFalconMic(std::move(lr), rate);
+        std::fprintf(stderr, "[headless] Falcon030 microphone: %s (%zu frames at %u Hz)\n",
+                     falconMicWav.c_str(), frames, rate);
+    }
     // Une sortie autre que celle par défaut se dit : le rejeu d'un neost.cfg (--from-cfg) se
     // vérifie ainsi (tools/check_headless_options.py).
     if (machType == MachineType::Falcon && falconOutputArg)

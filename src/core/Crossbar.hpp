@@ -110,10 +110,19 @@ public:
     void dspSsiRecordFrame(bool frame) override;
 
     // ---- Entrées et sorties du codec et du connecteur ----------------------------
-    // Échantillon de l'ADC vers la matrice (micro ou PSG selon $FF8938, après le gain
-    // $FF8939), côté émulation. Absent : silence. Le chemin ADC → additionneur → DAC
-    // n'en dépend pas : il est calculé au rendu à partir de la voie YM (render).
+    // Entrées analogiques de l'ADC, datées, côté émulation (niveau 1,0 = pleine échelle
+    // de l'ADC au gain unité) : la voie du PSG (mono, centrée) et la prise micro. Le
+    // Crossbar choisit chaque voie par $FF8938 et applique le gain de $FF8939.
+    // Absentes : silence. Le micro est aussi lu au rendu (ADC → additionneur → DAC).
+    std::function<float(int64_t date)> psgLevel;
+    std::function<void(int64_t date, float& left, float& right)> micLevel;
+    // Injection numérique directe (bancs) : si posée, remplace la conversion ci-dessus et
+    // rend le mot de l'ADC tel quel.
     std::function<void(int64_t date, int16_t& left, int16_t& right)> adcInput;
+    // L'ADC numérise-t-il le PSG en ce moment (une voie sur le PSG et une destination
+    // qui consomme l'ADC) ? La machine synchronise alors le Crossbar à chaque écriture
+    // d'un registre du PSG.
+    bool adcSamplesPsg() const { return (adc38_ & 3) != 0 && sourceNeedsClock(Adc); }
     // Connecteur DSP : entrée série externe (mot du créneau) et sortie externe.
     std::function<uint16_t(int64_t date, unsigned slot)> extInput;
     std::function<void(int64_t date, uint16_t word, bool frame)> extOutput;
@@ -203,6 +212,7 @@ private:
     void reconfigure();
     bool sourceNeedsClock(Source s) const;
     unsigned sourceWords(Source s) const;
+    unsigned dspSlots() const;
     int64_t slotDate(const Domain& d) const;
     void processSlot(unsigned domain, unsigned edge, int64_t date);
 
@@ -212,6 +222,7 @@ private:
     void dspXmitLoad(unsigned slot, int64_t date);
     void slotExtIn(unsigned slot, int64_t date);
     void slotAdc(unsigned slot, int64_t date);
+    void adcConvert(int64_t date, int16_t& l, int16_t& r);
     void deliver(Source s, uint16_t word, unsigned slot, bool frame, int64_t date);
 
     // Destinations.

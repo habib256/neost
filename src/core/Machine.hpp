@@ -35,6 +35,7 @@
 #include "io/FalconIde.hpp"
 #include "io/Dsp56001.hpp"
 #include "core/Crossbar.hpp"
+#include "core/PsgAdcTap.hpp"
 #include "core/AudioMix.hpp"
 #include "io/Ne2000.hpp"
 #include "io/UltraSatan.hpp"
@@ -163,7 +164,7 @@ public:
         }
         psg.reset(); dmasnd.reset(/*cold=*/false); mfp.reset();
         applyDspReset();           // Falcon : port A du PSG au repos → DSP tenu en reset
-        if (bus.crossbar) { xbar.reset(); xbar.setSpeakerGate(true); }   // XSPKON = IOA6 au repos
+        if (bus.crossbar) { xbar.reset(); xbar.setSpeakerGate(true); psgTap_.reset(sched.liveNow()); }   // XSPKON = IOA6 au repos
         shifter.reset();           // Video_Reset : scroll/linewidth/offset différé STE, glue
         fdc.reset(/*cold=*/false); // FDC_Reset : commande/DMA en vol annulés
         blitter.reset();           // Blitter_Reset : blit en vol annulé, BUSY retombe
@@ -205,7 +206,7 @@ public:
         }
         psg.reset(); dmasnd.reset(/*cold=*/true); mfp.reset();
         powerOnDsp();              // Falcon : RAM du DSP effacée, puis reset par le PSG
-        if (bus.crossbar) { xbar.reset(); xbar.setSpeakerGate(true); }
+        if (bus.crossbar) { xbar.reset(); xbar.setSpeakerGate(true); psgTap_.reset(sched.liveNow()); }
         shifter.reset();           // cf. reset() : couverture Hatari reset.c
         fdc.reset(/*cold=*/true);
         blitter.reset(/*cold=*/true); // miroir MMIO brut effacé à la mise sous tension
@@ -479,6 +480,13 @@ public:
     // Crossbar du Falcon : matrice son, DMA lecture/enregistrement, codec, liaison SSI du
     // DSP (bus.crossbar posé sur Falcon seulement). Cf. core/Crossbar.hpp.
     Crossbar  xbar;
+    // Prise micro du Falcon : rien de branché par défaut (silence ; aucune capture de
+    // l'hôte). Le headless y injecte un enregistrement (--falcon-mic) : paires G/D de
+    // 16 bits à `rate` Hz, lues à la date d'émulation depuis la mise sous tension,
+    // silence après la fin. Configuration, hors état.
+    void setFalconMic(std::vector<int16_t> lr, uint32_t rate) {
+        micLr_ = std::move(lr); micRate_ = rate;
+    }
     // Fenêtre audio de la dernière trame finalisée, pour neost::mixEmulatedFrame : nul
     // hors Falcon (le chemin YM + DMA STE reste celui des autres profils).
     // Sur TT, une fenêtre sans Crossbar qui porte le choix du haut-parleur (setTtSpeaker).
@@ -699,6 +707,9 @@ private:
     // --- DSP56001 (Falcon) ---------------------------------------------------------
     int64_t dspEpoch_ = 0;            // date Scheduler du cycle DSP 0 (mise sous tension)
     neost::FalconAudio falconAudio_;  // [t0, t1) de la dernière trame (hors état)
+    PsgAdcTap psgTap_;                // Falcon : PSG daté pour l'ADC du codec (dans l'état)
+    std::vector<int16_t> micLr_;      // Falcon : enregistrement injecté au micro (hors état)
+    uint32_t micRate_ = 0;
     neost::FalconAudio ttAudio_;      // TT : choix du haut-parleur seul (hors état)
     // Coprocesseur du Falcon pour l'en-tête d'état : 0 aucun, 1 MC68881, 2 MC68882.
     uint8_t falconFpuCode_() const { return bus.fpu.present ? (cpu.fpu68881() ? 1 : 2) : 0; }
