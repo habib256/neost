@@ -76,8 +76,27 @@ def main() -> int:
         if opposite < 0.95 or levels < 1000:
             print(f"FAIL: ramp not recognised (L = -R on {opposite:.3f}, {levels} levels)", file=sys.stderr)
             return 1
+        # Cadence : la rampe de N échantillons tourne en boucle à 25,175 MHz / 512
+        # ([B] Toolkit Hardware.21, compatibilité STE 50 kHz) ; dans le dump à 48 kHz, une
+        # chute de la voie gauche (repli de la rampe) toutes les 48000·N/49169,92 trames.
+        # Un repli peut s'étaler sur deux échantillons du dump (rééchantillonnage) : une chute
+        # ne compte qu'à plus de 8 échantillons de la précédente.
+        wraps = []
+        for i in range(first + 1, len(left)):
+            if left[i - 1] - left[i] > 16384 and (not wraps or i - wraps[-1] > 8):
+                wraps.append(i)
+        if len(wraps) < 10:
+            print(f"FAIL: ramp does not loop ({len(wraps)} wraps)", file=sys.stderr)
+            return 1
+        period = (wraps[-1] - wraps[0]) / (len(wraps) - 1)
+        want = 48000 * N / (25175000 / 512)
+        if abs(period / want - 1) > 0.002:
+            print(f"FAIL: ramp period {period:.2f} samples, expected {want:.2f} "
+                  f"(DMA rate {48000 * N / period:.1f} Hz)", file=sys.stderr)
+            return 1
     print(f"PASS: Falcon DMA sound ramp through the Crossbar DAC "
-          f"(L = -R on {opposite:.1%}, {levels} levels, {len(tail)} samples)")
+          f"(L = -R on {opposite:.1%}, {levels} levels, {len(tail)} samples, "
+          f"rate {48000 * N / period:.1f} Hz for {25175000 / 512:.1f})")
     return 0
 
 

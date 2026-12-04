@@ -124,6 +124,9 @@
   le seul contrat ([C] EmuTOS, TOS 4), les autres bits étant un choix [F]. VIDEL : le
   contrôle « bordures + zone = fenêtre », qui recopiait la formule de `layout()`, est retiré
   (les bordures chiffrées à la main restent dans `testGeometry`).
+- **`run_falcon_sound.py` juge la cadence.** La rampe de 1 000 échantillons tourne en
+  boucle ; la période de ses replis dans le dump à 48 kHz donne la cadence du DMA :
+  49 170,2 Hz mesurés pour 49 169,9 attendus (25,175 MHz / 512), tolérance 0,2 %.
 
 ## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
 
