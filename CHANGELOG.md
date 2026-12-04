@@ -1,5 +1,27 @@
 # Changelog — NeoST
 
+## 2026-12-04 — Falcon030 : le port hôte du DSP au rythme du 68030
+
+- **Port hôte de 8 bits, quatre horloges par octet.** Le 68030 écrivait au port hôte
+  (`$FFA200-$FFA207`) au rythme de sa table d'instructions, comme sur un port de 32 bits sans
+  attente : une rafale sans poignée de main allait plus vite que la boucle de lecture du DSP.
+  [B] Schéma rév. A feuilles 11 et 13 (HD0-7 sur D24-D31), Service Guide § 2.1.8.5 (U44 :
+  DSACK0), MC68030 UM § 7.2.1 et § 7.2.8 : chaque octet est un cycle asynchrone d'au moins
+  trois horloges, STERM n'est pas câblée. [F] Une attente de plus par octet, la plus petite
+  que tolèrent Warum et Autowaschen Verboten (calcul au UM : 11 horloges sans attente pour
+  leur `move.w (a2)+,(a3)`, contre 13 exigées par leur boucle DSP de 26 Tc). Crochet de
+  l'adaptateur (`Cpu68k.cpp`, `dsack` et `dspHostCycles`), Moira inchangé.
+- **DSP rattrapé à la fin du cycle de chaque octet**, et non plus au début de l'instruction :
+  TXL d'un `move.l` arrive 14 horloges après le début de l'instruction, TXH 6.
+- **Juges de la scène** : Warum, Autowaschen Verboten (Lazer), Hmmm (Escape), Papa Was A
+  Bladerunner et EKO System (EKO), Sonolumineszenz 1.2 (Avena) passent leur chargement DSP
+  et tournent (`CASE_STUDIES.md` ; Autowaschen demande aussi le lecteur courant GEMDOS de
+  TOS 4, branche ttf-demos) ; ROM de bootstrap : 34 mots perdus sur 512 avant, aucun
+  après. Mesures contre le profileur de Hatari a03cd7c3 dans `FALCON_BRINGUP.md`.
+- Gardes : `testFalconHostBusCycles` (selftest) et cas 5 de `run_falcon_dsp.py` (rafales
+  vers la ROM de bootstrap puis vers une boucle de 26 Tc ; tourne aussi sous l'EmuTOS 512 Kio).
+  Format d'état inchangé (v78).
+
 ## 2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants
 
 - **SCI du DSP56001** (`Dsp56001Sci.cpp`, [B] DSP56000 UM § 11.2) : registres, minuterie

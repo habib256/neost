@@ -15,6 +15,9 @@ Troisième cas (DSPSTRM.PRG) : Dsp_InStream et Dsp_OutStream, chacun seul, sous 
 Quatrième cas (DSPMISC.PRG) : les appels restants, Dsp_GetWordSize, Dsp_GetProgAbility,
 Dsp_Hf0 à Dsp_Hf3, Dsp_HStat, Dsp_TriggerHC, Dsp_BlkWords, Dsp_BlkBytes, Dsp_DoBlock et
 Dsp_MultBlocks (détail plus bas).
+Cinquième cas (DSPBURST.PRG) : rafales sans poignée de main sur le port hôte, vers la ROM de
+bootstrap puis vers une boucle DSP de 26 Tc (détail plus bas) ; sans TOS 4.04, il tourne seul
+sous l'EmuTOS 512 Kio.
 `--case N` (répétable) ne lance que les cas choisis.
 
 Sources des appels : [B] Atari Falcon030 Toolkit Developer Documentation v1.1
@@ -779,6 +782,73 @@ def check_misc(dump):
     return errs, f"ability ${W(16):04x}, HStat ${W(36) & 0xFF:02x}"
 
 
+# =============================================================================================
+#  Cas 5 : rafales sans poignée de main sur le port hôte (coût d'un accès du 68030)
+# =============================================================================================
+# Programme AUTO DSPBURST.PRG, sans appel XBIOS (le matériel seul, comme les démos) :
+#   1. Super(0), IRQ masquées, caches allumés (CACR = $3919, valeur de Warum) ;
+#   2. impulsion de reset du DSP par IOA4 du PSG, puis 512 `move.l (a0)+,$ffffa204.w` SANS
+#      poignée de main vers la ROM de bootstrap : le chargeur de Warum et d'Autowaschen
+#      Verboten (Lazer, 1993). La ROM prend un mot toutes les 30 Tc ([B] DSP56001 UM annexe A,
+#      fig. A-2 et tableaux A-6 à A-14 : JLC 4 + BSET 4 + JCLR 6 + JCLR 6 + MOVE 4 + MOVEM 6) ;
+#   3. NPASS passes de NB `move.w (a2)+,(a3)` déroulés vers $FFA206, encore sans poignée de main
+#      (l'émetteur d'échantillons de Warum), vers une boucle DSP de 26 Tc par mot, la cadence de
+#      Warum en P:$25A8-$25B0 : jclr 6 + move 4 + 7 nop 14 + add 2. La seconde passe tourne en
+#      cache ;
+#   4. le DSP rend la somme des 2 × NB mots ; le 68030 la pose en RES5 + 4, puis « DSPB ».
+# Un mot écrasé dans TX bloque la ROM de bootstrap ou la boucle DO : pas de réponse, pas de
+# témoin. Avant le coût des cycles du port (Cpu68k, kDspHostBusCycle), la ROM perdait 34 mots
+# sur 512 ; à 3 horloges par octet, la rafale de mots allait à 24 Tc contre 26.
+RES5, NB5, NPASS5 = 0x200000, 100, 2
+DATA5 = [(k * 0x01F3 + 0x41) & 0x7FFF for k in range(NB5)]
+
+
+def dsp_burst():
+    d = D56(org=0)
+    d.alu(d.CLR_A)
+    d.do(NPASS5 * NB5, "last")
+    d.wait(0); d.from_hrx(d.X0)
+    d.w += [0x000000] * 7                                 # nop × 7
+    d.label("last"); d.alu(d.ADD_X0_A)
+    d.wait(1); d.to_htx(d.A1)
+    d.label("end"); d.jmp("end")
+    code = d.code()
+    return (code + [0] * 512)[:512]
+
+
+def program_burst():
+    m = M68()
+    m.emit(0x42A7, 0x3F3C, 0x0020, 0x4E41, 0x5C8F)        # Super(0)
+    m.emit(0x46FC, 0x2700)                                # move #$2700,sr
+    m.emit(0x203C); m.l(0x3919); m.emit(0x4E7B, 0x0002)   # move.l #$3919,d0 ; movec d0,cacr
+    m.emit(0x11FC, 0x000E, 0x8800)                        # move.b #14,$ffff8800.w
+    m.emit(0x1038, 0x8800)                                # move.b $ffff8800.w,d0
+    m.emit(0x0000, 0x0010, 0x11C0, 0x8802)                # ori.b #$10,d0 ; move.b d0,$ffff8802.w
+    m.emit(0x0200, 0x00EF, 0x11C0, 0x8802)                # andi.b #$ef,d0 ; move.b d0,$ffff8802.w
+    m.rel(0x41FA, "boot")                                 # lea boot(pc),a0
+    m.emit(0x303C, 511)                                   # move.w #511,d0
+    m.label("bl"); m.emit(0x21D8, 0xA204)                 # move.l (a0)+,$ffffa204.w
+    m.rel(0x51C8, "bl")                                   # dbra d0,bl
+    m.emit(0x47F8, 0xA206)                                # lea $ffffa206.w,a3
+    m.emit(0x4238, 0xA205)                                # clr.b $ffffa205.w (TXH = 0)
+    m.emit(0x323C, NPASS5 - 1)                            # move.w #NPASS-1,d1
+    m.label("pass"); m.rel(0x45FA, "data")                # lea data(pc),a2
+    m.emit(*([0x369A] * NB5))                             # move.w (a2)+,(a3)
+    m.rel(0x51C9, "pass")                                 # dbra d1,pass
+    m.label("rx"); m.emit(0x0838, 0x0000, 0xA202)         # btst #0,$ffffa202.w (RXDF)
+    m.rel(0x6700, "rx")                                   # beq.w rx
+    m.emit(0x2438, 0xA204)                                # move.l $ffffa204.w,d2
+    m.emit(0x0282); m.l(0xFFFFFF)                         # andi.l #$ffffff,d2
+    m.emit(0x23C2); m.l(RES5 + 4)                         # move.l d2,RES5+4
+    m.emit(0x23FC); m.l(0x44535042); m.l(RES5)            # move.l #'DSPB',RES5
+    m.label("end"); m.rel(0x6000, "end")
+    m.label("data"); m.emit(*DATA5)
+    m.label("boot")
+    for w in dsp_burst():
+        m.l(w)                                            # un long par mot DSP : $00HHMMLL
+    return m.words()
+
+
 def write_prg(path, words):
     text = b"".join(w.to_bytes(2, "big") for w in words)
     head = (0x601A).to_bytes(2, "big") + len(text).to_bytes(4, "big") + bytes(4 * 5) + bytes(2)
@@ -802,20 +872,25 @@ def run_case(rom, files, frames, dump_at, dump_len, work):
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--frames", type=int, default=1500)
-    parser.add_argument("--case", type=int, action="append", choices=(1, 2, 3, 4),
+    parser.add_argument("--case", type=int, action="append", choices=(1, 2, 3, 4, 5),
                         help="run only these cases (default: all)")
     args = parser.parse_args()
     rom = ROOT / "roms" / "tos404.img"
+    cases = set(args.case or (1, 2, 3, 4, 5))
     if not rom.is_file():
-        print(f"SKIP: optional Atari ROM missing ({rom.name})")
-        return 77
+        # Le cas 5 n'appelle pas le XBIOS : l'EmuTOS 512 Kio versionné suffit.
+        if 5 not in cases:
+            print(f"SKIP: optional Atari ROM missing ({rom.name})")
+            return 77
+        print(f"SKIP: cases 1-4, optional Atari ROM missing ({rom.name})")
+        cases = {5}
+        rom = ROOT / "roms" / "etos512us.img"
     if not HEADLESS.is_file():
         print(f"Build required: {HEADLESS}", file=sys.stderr)
         return 2
     fails = 0
     with tempfile.TemporaryDirectory(prefix="neost-falcon-dsp-") as work:
         d = Path(work)
-        cases = set(args.case or (1, 2, 3, 4))
         if 1 in cases:
             prg = d / "DSPTEST.PRG"
             write_prg(prg, assemble())
@@ -889,6 +964,28 @@ def main() -> int:
             else:
                 print("PASS: TOS 4.04 Dsp_GetWordSize, Dsp_GetProgAbility, Dsp_Hf0-3, Dsp_HStat, "
                       f"Dsp_TriggerHC, Dsp_BlkWords, Dsp_BlkBytes, Dsp_DoBlock, Dsp_MultBlocks ({info})")
+        if 5 in cases:
+            # Cas 5 : rafales sans poignée de main (bootstrap, puis mots à la cadence de Warum).
+            prg = d / "DSPBURST.PRG"
+            write_prg(prg, program_burst())
+            data = run_case(rom, {"AUTO/DSPBURST.PRG": prg.read_bytes()}, max(args.frames, 2200),
+                            RES5, 8, d)
+            want = NPASS5 * sum(DATA5) & 0xFFFFFF
+            if data is None:
+                print("FAIL: host burst: headless run failed", file=sys.stderr)
+                fails += 1
+            else:
+                magic, got = struct.unpack(">4sI", data)
+                if magic != b"DSPB":
+                    print("FAIL: host burst: no reply from the DSP (a word was overwritten in TX, "
+                          f"marker {magic!r})", file=sys.stderr)
+                    fails += 1
+                elif got != want:
+                    print(f"FAIL: host burst: DSP sum ${got:06x}, expected ${want:06x}", file=sys.stderr)
+                    fails += 1
+                else:
+                    print(f"PASS: {rom.name}: 512 words to the bootstrap ROM and {NPASS5 * NB5} "
+                          "unrolled move.w to a 26 Tc DSP loop, no handshake, none lost")
     return 1 if fails else 0
 
 
