@@ -142,6 +142,7 @@ struct CpuState {
     uint32_t    b030Next     = 0;         // adresse qui prolongerait le dernier cycle
     moira::i64  b030Stamp    = -1;        // horloge du cœur à la fin du dernier cycle
     uint8_t     b030Kind     = 0;         // 1 lecture, 2 écriture, 3 lecture du flux d'instructions
+    uint32_t    b030Op       = 0;         // Moira::operandSeq du dernier cycle (même opérande)
 };
 
 namespace {
@@ -834,11 +835,14 @@ public:
     //   NeoST les compte en entier, comme Moira ne compte aucun recouvrement : majorant de la
     //   durée d'une écriture suivie de calcul interne. Tranché par : une boucle d'écritures
     //   suivies d'instructions internes chronométrée sur la machine.
-    // [F] Suite d'opérande. Le cycle qui prolonge le précédent (même instruction, adresse
-    //   suivante, même sens, horloge inchangée) en est la suite. Un MOVEM.W de deux mots
-    //   consécutifs sur port de 16 bits se lit donc comme un mot long : 2 horloges de trop par
-    //   mot après le premier. Tranché par : la taille de l'opérande, que les crochets du cœur
-    //   ne transmettent pas (option MOIRA_REPORT_BUS_ACCESS éteinte).
+    // Suite d'opérande. [B] UM § 11.6 : la table compte deux horloges par transfert
+    //   d'opérande ; § 7.2.3 (tableau 7-6) : sur un port étroit, le reste d'un opérande se
+    //   transfère par des cycles de plus, que la table ne compte pas. Le cœur numérote chaque
+    //   transfert d'opérande (Moira::operandSeq, patch NeoST) : un cycle n'est la suite du
+    //   précédent que s'il porte le même numéro, à l'adresse suivante, dans le même sens. Deux
+    //   opérandes consécutifs en mémoire (CMPM (An)+,(An)+, MOVEM, piles de trames) coûtent
+    //   chacun leurs deux horloges de table (avant le 2026-12-05 : 2 de trop par opérande
+    //   après le premier).
     // [D] Hatari cpu/newcpu.c:9665-9900 @ a03cd7c3 (mem_access_delay_*_ce020, --cpu-exact) :
     //   ST-RAM (CE_MEMBANK_CHIP16, y compris sur TT, cpu/memory.c:1640) alignée sur 4 puis 3
     //   horloges par mot (cpu/custom.c:271-365) ; ROM, E/S et TT-RAM 3 horloges par cycle
@@ -925,7 +929,8 @@ public:
         const bool fetch = !write && instrStreamRead();
         const uint8_t kind = write ? 2 : fetch ? 3 : 1;
         const Bus030Region r = bus030Region(a);
-        const bool cont = s.b030Seq == s.instrSeq && s.b030Kind == kind && getClock() == s.b030Stamp;
+        const bool cont = s.b030Seq == s.instrSeq && s.b030Kind == kind && getClock() == s.b030Stamp
+                       && s.b030Op == operandSeq;
         // Suite d'un opérande ou d'un mot long d'instructions sur port étroit : adresse qui suit.
         const bool next = cont && a == s.b030Next;
         // Battement de rafale (TT-RAM seule, cf. cback) : même ligne de 16 octets, mot long.
@@ -938,7 +943,7 @@ public:
         else counted = next ? 0 : 2;
         const int extra = clocks - counted;
         if (extra > 0) const_cast<NeostMoira*>(this)->sync(extra);
-        s.b030Seq = s.instrSeq; s.b030Kind = kind;
+        s.b030Seq = s.instrSeq; s.b030Kind = kind; s.b030Op = operandSeq;
         s.b030Next = a + moira::u32(bytes);
         s.b030Stamp = getClock();
     }

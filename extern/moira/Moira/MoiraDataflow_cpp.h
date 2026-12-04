@@ -280,6 +280,10 @@ Moira::readOp(int n, u32 *ea, u32 *result)
         case Mode::IM: *result = readI<C, S>(); break;
 
         default:
+        {
+            // NEOST : format de l'extension d'un mode indexé (bit 8), lu avant que le
+            // calcul d'adresse ne consomme le mot (cf. la remise plus bas).
+            [[maybe_unused]] const bool fullExt = C == Core::C68020 && isIdxMode(M) && (queue.irc & 0x100);
 
             // Compute effective address
             *ea = computeEA<C, M, S, F>(n);
@@ -343,20 +347,21 @@ Moira::readOp(int n, u32 *ea, u32 *result)
 
             } else {
 
-                // NEOST : [B] MC68030 User's Manual, 3e éd. (1990), § 11.4, règles 1b et 1c :
+                // NEOST : [B] MC68030 User's Manual, 3e éd. (1990), § 11.4, règles 1a à 1c :
                 // un opérande lu dans le cache de données retire une horloge au calcul
-                // d'adresse quand sa queue (tableau § 11.6.1) vaut 1 ou 2, rien quand elle
-                // vaut 0, comme pour (xxx).L. Les modes indexés au format complet (queue 0)
-                // reçoivent la remise : leur format n'est pas distingué ici.
+                // d'adresse quand sa queue (tableau § 11.6.1, p. 11-26 et 11-27) vaut 1 ou 2,
+                // rien quand elle vaut 0 : (xxx).L et tous les modes au format complet de
+                // l'extension (bit 8), doublement indirects compris (règle 2).
                 dataCacheHit = false;
                 *result = readM<C, M, S, F>(*ea);
                 if constexpr (C == Core::C68020 && M != Mode::AL) {
-                    if (dataCacheHit) budget.penalty -= 1;
+                    if (dataCacheHit && !fullExt) budget.penalty -= 1;
                 }
             }
 
             // Emulate (An)+ register modification
             updateAnPI<M, S>(n);
+        }
     }
 }
 
@@ -807,6 +812,7 @@ Moira::read(u32 addr)
     // Skip a read that the bus error handler has completed (68030)
     if constexpr (C == Core::C68020) {
         if (dataCycle.completed) { u32 val; if (completesDataCycle<S, false>(addr, val)) return val; }
+        ++operandSeq;   // NEOST : un nouvel opérande (cf. Moira.h)
     }
 
     // Route data accesses through the data cache (68030). "The read portion of
@@ -1038,6 +1044,7 @@ Moira::write(u32 addr, u32 val)
     // Skip a write that the bus error handler has completed (68030)
     if constexpr (C == Core::C68020) {
         if (dataCycle.completed) { u32 unused; if (completesDataCycle<S, true>(addr, unused)) return; }
+        ++operandSeq;   // NEOST : un nouvel opérande (cf. Moira.h)
     }
 
     // Keep the data cache coherent (68030)

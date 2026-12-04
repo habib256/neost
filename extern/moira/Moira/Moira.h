@@ -215,6 +215,14 @@ protected:
     // NEOST : vrai si la dernière lecture d'opérande a été servie par le cache de données
     // (68030). Transitoire, remis à faux avant chaque lecture d'opérande (readOp).
     bool dataCacheHit {};
+
+    // NEOST : numéro du transfert d'opérande en cours (68030). Incrémenté à l'entrée de
+    // chaque lecture ou écriture de donnée (read, write), avant le cache et la découpe en
+    // cycles selon la largeur du port : les cycles physiques qui portent le même numéro
+    // sont la suite d'un seul opérande. Lu par l'hôte (cycles de bus de NeoST) ; seule la
+    // différence entre deux accès compte. Hors état sérialisé, sans effet sur les cycles
+    // comptés par le cœur.
+    u32 operandSeq {};
     struct RmwGuard {
         bool &flag;
         explicit RmwGuard(bool &f) : flag(f) { flag = true; }
