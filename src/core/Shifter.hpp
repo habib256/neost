@@ -287,7 +287,8 @@ struct VideoCounter {
 
 class Shifter : private GlueView {
 public:
-    static constexpr int kFalconMaxDimension = Videl::kMaxWidth; // limite de présentation du VIDEL
+    static constexpr int kFalconMaxWidth = Videl::kMaxWidth;     // limites de présentation du VIDEL
+    static constexpr int kFalconMaxHeight = Videl::kMaxHeight;
     // Résolutions ST, sélectionnées par le registre $FF8260 :
     //   0 = basse  (320x200, 16 couleurs, 4 plans)
     //   1 = moyenne(640x200,  4 couleurs, 2 plans)

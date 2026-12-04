@@ -1049,6 +1049,14 @@ int GemdosHd::currentDrive() {
     // recopie du parent (proc.c). Lire la basepage suit donc le vrai lecteur courant
     // de CE processus — un enfant qui change de lecteur ne le change plus pour son
     // parent. Repli sur le dernier Dsetdrv vu tant que la basepage est illisible (boot).
+    // [C] TOS 4.02 et 4.04 exécutés (2026-12-04, programme lancé par le bureau depuis C:
+    // qui lit son octet $37 puis appelle Dgetdrv, avant et après un Dsetdrv(2)) : Dgetdrv
+    // rend 2 mais l'octet $37 de la basepage reste à 0 ; TOS 1.04, 1.62, 2.06 et EmuTOS y
+    // ont 2. Sous TOS 4, l'octet n'est donc pas le lecteur courant : on suit le dernier
+    // Dsetdrv, comme [D] Hatari gemdos.c:1649 @ 36a8acf0 (GemDOS_SetDrv, CurrentDrive global).
+    // Sans cela, un programme lancé de C: qui ouvre « DATA.BIN » sans lecteur voyait sa
+    // requête partir vers A: (EKO System, Electric Night : EPTHNF, retour au bureau).
+    if (bus_.tosVersion >= 0x400 && !romIsEmuTos()) return currentDrive_;
     const uint32_t bp = currentBasepage();
     if (bp && checkArea(bp + BP_CURDRV, 1, false)) {
         const uint8_t drv = readByte(bp + BP_CURDRV);

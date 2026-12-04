@@ -63,7 +63,7 @@ en `RETRO_MEMORY_SAVE_RAM`, comme celle du TT. Une image `.ide` va à son port I
 l'ordre du disque ou au format du 68030 (reconnu à sa table de partitions,
 `io/FalconIde.hpp`) ; les autres images de disque dur vont à son 5380. L'état comprend le
 DSP, le Crossbar et l'image du VIDEL, dont la taille suit le mode vidéo : la borne de
-`retro_serialize_size` réserve l'image la plus grande (1024 × 1024).
+`retro_serialize_size` réserve l'image la plus grande (2048 × 1024).
 [Guide Falcon030](FALCON_BRINGUP.md#interfaces)
 
 Le 2026-11-25, le module existe : `src/libretro/neost_libretro.cpp`, bâti par

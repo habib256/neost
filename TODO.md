@@ -782,6 +782,14 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   - les [F] du SCI (RXD au repos, aucune horloge sur SCLK, phase du générateur de bauds après une écriture de SCCR), de la sonde du PSG (passe-haut de 20 Hz, moyenne pour filtre du codec) et de l'échelle du gain de l'ADC : un relevé sur un Falcon les trancherait ;
   - les accès du DSP aux E/S externes (wio du BCR) ne sont pas comptés ;
   - l'ordre DSP/MFP à l'IACK de niveau 6 (équations du GAL U44, [F]) ;
+- **Démos Falcon et TT : titres restants du corpus** · P2 ⭘ — corpus et verdicts dans
+  [`docs/CASE_STUDIES.md`](docs/CASE_STUDIES.md) § *Démos Falcon et TT*. Restent : Lockup
+  (« launching » puis noir, aussi avec 14 Mio ; tournait sur `57bbde28`, avant la fusion de
+  `67c9eae0` : DSP en P:$002F-$0030 sur le SSI quand le bureau part de la NVRAM d'usine) ;
+  Delta (reste au second menu) ; Elegant Machinery (TT, 16 Mio de TT-RAM : logo puis noir,
+  comme Hatari) ; Lost Blubb et X-tasie à piloter à la souris ; TT-Highres : fines stries
+  dans le ciel, à confronter à une capture ; Dynamite sur TT : barres du bas absentes chez
+  Hatari, non tranché. `tools/run_falcon_demos.py --corpus`.
 - **Cycles de bus du 68030 sur le Falcon** · P2 ◐ — le port hôte du DSP est fait : port de 8 bits, quatre horloges par octet, DSP rattrapé à la fin du cycle de chaque octet ([guide](docs/FALCON_BRINGUP.md#port-hôte-vu-du-68030)). Restent : l'attente par octet ([F] 1, la plus petite que tolèrent Warum et Autowaschen Verboten) et la date des octets dans l'instruction (la table de Moira est comptée à la fin, [F]) : les équations des GAL U44/U67/U68 ou une boucle `move.l (a0)+,$ffffa204.w` chronométrée sur un Falcon les trancheraient. Plus large : sans STERM (schéma rév. A feuille 11), tout cycle du 68030 du Falcon est asynchrone, trois horloges au moins ([B] MC68030 UM § 7.2.8), sur un bus de 16 bits ; Moira compte un cycle de deux horloges par opérande de données (seuls les défauts de cache d'instructions paient le port étroit). Les lectures de ST-RAM, les autres E/S et les attentes de DRAM (interrupteur U56-1 du Service Guide § 2.1.9) ne sont pas comptées. Pas changé sans mesure : la boucle `addq`/`cmp.l abs.w`/`beq` tourne déjà 1,56 fois moins vite que sous Hatari a03cd7c3, et aucun des deux n'est mesuré contre un Falcon.
 - **TT030 et Falcon030 hors du bureau : essais réels** · P3 ⭘ — proposés depuis le 2026-12-04 par l'APK, la page web, la borne et tous les paquets, avec l'EmuTOS 512 Kio ([guide](docs/FALCON_BRINGUP.md#interfaces)). Restent :
   - la cadence sur un téléphone, un Pi et sous Windows : le 68030 coûte ~3,5 fois un ST au headless (700 trames en ~9 s contre 2,5 s, Mac chargé) ; la page web tient à peu près le temps réel dans Chrome sur ce Mac. Jamais lancés sur un appareil Android réel, un Pi ou Windows ;

@@ -1078,8 +1078,8 @@ retro_game_geometry geometryFor(const Rect& r) {
     const auto model = g_s.machine->machineType();
     const bool falcon = model == MachineType::Falcon;
     const bool tt = model == MachineType::Tt;
-    const unsigned maxWidth = falcon ? Shifter::kFalconMaxDimension : tt ? 1280u : kMaxWidth;
-    const unsigned maxHeight = falcon ? Shifter::kFalconMaxDimension : tt ? 960u : kMaxHeight;
+    const unsigned maxWidth = falcon ? Shifter::kFalconMaxWidth : tt ? 1280u : kMaxWidth;
+    const unsigned maxHeight = falcon ? Shifter::kFalconMaxHeight : tt ? 960u : kMaxHeight;
     return {unsigned(r.w), unsigned(r.h), maxWidth, maxHeight, aspectFor(r)};
 }
 
