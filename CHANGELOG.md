@@ -1,5 +1,24 @@
 # Changelog — NeoST
 
+## 2026-12-04 — TT et Falcon : outils d'observation et débit du 68030
+
+- **Vues des puces et du 68030** (`core/DebugReport`), sans effet de bord, le même texte dans
+  la fenêtre *Chips* du GUI et `neost-headless --inspect-at N VUES` : registres de contrôle du
+  68030, PMMU (traduction d'une adresse logique, `--translate`), FPU, DSP56001, VIDEL,
+  Crossbar, IDE, MFP et second MFP du TT, SCU, SCC, 5380 et DMAC, NVRAM décodée. L'empreinte
+  d'état est la même avec et sans vues (cas de `check_headless_options.py`).
+- **DSP56001 au débogueur** : désassemblage de P:, mémoires X/Y/P, pas à pas, points d'arrêt
+  (clic dans le GUI, `--dsp-break` au headless ; hors état, testés seulement s'il en existe).
+  Un arrêt fige le DSP avant l'instruction et le 68030 à la fin de la sienne.
+- **Éditeur de la NVRAM** (TT, Falcon) : langue, clavier, format de date, délai, mode vidéo
+  de démarrage du Falcon, ID SCSI ; somme de contrôle refaite à l'écriture.
+- **Adresses 32 bits** au TT dans le débogueur et l'explorateur de bitmaps ; fenêtre CPU 68030
+  (piles, VBR, CACR/CAAR, PMMU, FPU) ; le rapport de `--break` montre ces registres.
+- **Débit du 68030** : `Bus::busFaultN` prend sur 68030 le raccourci de la RAM et de la ROM,
+  `renderTtLine` sans relecture de ses membres. TT −5,1 %, Falcon −3,5 %, EPlay −3,8 %
+  d'instructions de l'hôte, empreintes d'état, captures et son identiques
+  (`docs/PERFORMANCE.md` § 7). `run_perfbench.py --budget` mesure aussi le TT et le Falcon.
+
 ## 2026-12-04 — Démos de la scène sur le Falcon et le TT
 
 - **Corpus de démos et banc `tools/run_falcon_demos.py`.** Trente et une productions

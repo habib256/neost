@@ -123,6 +123,10 @@ Depuis le 2026-12-04, chaque frontend propose le TT030 avec l’EmuTOS 512 Kio e
 - **Web** : `?machine=tt`, RAM 2, 4 ou 10 Mio (défaut 4), bouton *Screen* pour le
   moniteur mono. Pas de TT-RAM ni de disque SCSI sur ces deux frontends.
 - **Borne** : `machine=tt` dans `neost.cfg` ([KIOSK.md](KIOSK.md#tt030-et-falcon030)).
+- **Débogage** (2026-12-04) : fenêtre *Chips* (PMMU avec traduction d'une adresse, FPU, MFP
+  et second MFP, SCU, SCC, 5380 et DMAC, NVRAM du MC146818 éditable), fenêtre CPU 68030
+  (piles, VBR, CACR), débogueur et explorateur de bitmaps en adresses 32 bits (TT-RAM).
+  Headless : `--inspect-at N VUES`, `--translate HEX` ([DEV.md](../DEV.md#débogage-headless-loutil-n1)).
 
 Le quartz est partout celui du headless : `resolveQuartz` impose l’oscillateur unique de
 32,215905 MHz.

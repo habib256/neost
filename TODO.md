@@ -529,6 +529,14 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   ne sont pas vues, et l'exécution est datée à l'adresse logique quand la PMMU traduit. Un mot
   d'extension réécrit alors qu'il est déjà dans le cache d'instructions est mesuré tel qu'en
   mémoire (longueur Exec, [F] dans `Cpu68k.cpp`).
+- **Débogueur du 68030 et du DSP : restes** · P3 ⭘ — les vues *Chips* et `--inspect-at`
+  sont faites ([DEV.md](DEV.md#débogage-headless-loutil-n1)). Restent : désassembler au PC
+  LOGIQUE à travers la PMMU (le désassembleur lit l'adresse physique ; juste tant que la
+  traduction est l'identité, ce que font TOS 3 et 4) ; `--regs` de `--trace` sans les
+  registres du 68030 (format comparé à MAME gardé) ; reprise d'un arrêt du DSP qui ne
+  perturbe pas la datation 68030/DSP ; vue mémoire de la palette du VIDEL et des FIFO du
+  Crossbar ; le harnais `--heat-at` ne vise pas un `InputScalar` ni un `CollapsingHeader` par
+  `item` (clic sur le libellé), recours à `win X Y`.
 - **Carte de chaleur à travers le retour arrière** · P3 ⭘ — reset, reconfiguration et tout
   chargement d'état effacent la carte ; la garder par instantané de l'anneau coûterait une copie
   par pas.
@@ -792,7 +800,7 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   Hatari, non tranché. `tools/run_falcon_demos.py --corpus`.
 - **Cycles de bus du 68030 sur le Falcon** · P2 ◐ — le port hôte du DSP est fait : port de 8 bits, quatre horloges par octet, DSP rattrapé à la fin du cycle de chaque octet ([guide](docs/FALCON_BRINGUP.md#port-hôte-vu-du-68030)). Restent : l'attente par octet ([F] 1, la plus petite que tolèrent Warum et Autowaschen Verboten) et la date des octets dans l'instruction (la table de Moira est comptée à la fin, [F]) : les équations des GAL U44/U67/U68 ou une boucle `move.l (a0)+,$ffffa204.w` chronométrée sur un Falcon les trancheraient. Plus large : sans STERM (schéma rév. A feuille 11), tout cycle du 68030 du Falcon est asynchrone, trois horloges au moins ([B] MC68030 UM § 7.2.8), sur un bus de 16 bits ; Moira compte un cycle de deux horloges par opérande de données (seuls les défauts de cache d'instructions paient le port étroit). Les lectures de ST-RAM, les autres E/S et les attentes de DRAM (interrupteur U56-1 du Service Guide § 2.1.9) ne sont pas comptées. Pas changé sans mesure : la boucle `addq`/`cmp.l abs.w`/`beq` tourne déjà 1,56 fois moins vite que sous Hatari a03cd7c3, et aucun des deux n'est mesuré contre un Falcon.
 - **TT030 et Falcon030 hors du bureau : essais réels** · P3 ⭘ — proposés depuis le 2026-12-04 par l'APK, la page web, la borne et tous les paquets, avec l'EmuTOS 512 Kio ([guide](docs/FALCON_BRINGUP.md#interfaces)). Restent :
-  - la cadence sur un téléphone, un Pi et sous Windows : le 68030 coûte ~3,5 fois un ST au headless (700 trames en ~9 s contre 2,5 s, Mac chargé) ; la page web tient à peu près le temps réel dans Chrome sur ce Mac. Jamais lancés sur un appareil Android réel, un Pi ou Windows ;
+  - la cadence sur un téléphone, un Pi et sous Windows : le 68030 coûte 4 à 9 fois un ST au headless (`run_perfbench.py --budget` : TT EmuTOS ×1,1 du temps réel, Falcon ×1,5 à ×1,8 sur un Mac chargé ; profil et points chauds restants dans [PERFORMANCE.md § 7](docs/PERFORMANCE.md#7-le-68030-du-tt-et-du-falcon-2026-12-04)) ; la page web tient à peu près le temps réel dans Chrome sur ce Mac. Jamais lancés sur un appareil Android réel, un Pi ou Windows ;
   - un disque dur (SCSI, IDE) et la TT-RAM sur Android et le web, dont les menus ne montent aucun disque dur, pour aucune machine ;
 - **SCSI du Falcon** · P2 ◐ — le 5380 répond par le DMA ST ([guide](docs/FALCON_BRINGUP.md#disque-scsi), `run_falcon_scsi.py`). Restent :
   - les valeurs [F] : débit de 2 Mo/s (plafond du Service Guide), rafales du SDMA, adresse de fin +16 reprise de Hatari, bits d'état de `$FF860E/F` (DISKCHNG, MDET1/2 ; le bit 3, état du DMA, est sourcé par le TOS d'Atari mais sa durée à 1 n'est pas modélisée) ;

@@ -610,6 +610,11 @@ non remesuré).
   montre le choix du moniteur sur le Falcon seul. EmuTOS 512 Kio préchargé
   (`NEOST_WEB_PRELOAD`). Banc : `node tools/check_web_jspi.mjs --only machines`.
 - **Borne** : `machine=falcon` dans `neost.cfg` ([KIOSK.md](KIOSK.md#tt030-et-falcon030)).
+- **Débogage** (2026-12-04) : fenêtre *Chips* — DSP56001 (registres, port hôte, SSI/SCI,
+  P: désassemblé, mémoires X/Y/P, pas à pas, points d'arrêt), VIDEL (registres, image,
+  cadence), Crossbar (matrice, horloges, DMA), IDE, 5380, SCC, NVRAM éditable (langue,
+  clavier, mode vidéo de démarrage), PMMU et FPU. Headless : `--inspect-at N VUES`,
+  `--dsp-break HEX` ([DEV.md](../DEV.md#débogage-headless-loutil-n1)).
 
 ## Disque IDE
 

@@ -2558,6 +2558,16 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
 - **Explorateur de bitmaps** (2026-11-12, débogueur, `core/BitmapView`) : RAM en 1/2/4 plans, palette
   courante ou gris, zoom ×1-×8, suit l'écran (base vidéo, résolution, largeur STE) ; lecture sans effet de bord.
   Sur Falcon (2026-12-04), suit le VIDEL : 1/2/4/8 plans ou 16 bits RGB565, pas LWD + LOF, palette STE ou Falcon.
+- **Vues des puces et du 68030** (2026-12-04, débogueur et headless, `core/DebugReport`) : texte
+  sans effet de bord, le même dans la fenêtre *Chips* du GUI et `neost-headless --inspect-at N
+  VUES` — 68030 (USP/ISP/MSP, VBR, CACR/CAAR, SFC/DFC), PMMU (TC, CRP/SRP, TT0/TT1, MMUSR, ATC,
+  traduction d'une adresse logique par `--translate` ou un champ du GUI), FPU (FPCR/FPSR/FPIAR,
+  FP0-7), DSP56001 (registres, port hôte des deux côtés, SSI/SCI, P: désassemblé), VIDEL
+  (registres, image, cadence), Crossbar (matrice, horloges, DMA, DAC), IDE, MFP et second MFP
+  du TT, SCU, SCC, NCR 5380 et DMAC du TT, NVRAM décodée. GUI : mémoires X/Y/P, pas à pas et
+  points d'arrêt du DSP (aussi `--dsp-break`), éditeur de la NVRAM (langue, clavier, date,
+  mode vidéo du Falcon ; somme refaite). Fenêtre CPU 68030, débogueur et explorateur de bitmaps
+  en adresses 32 bits sur TT. Le rapport de `--break` montre les registres du 68030.
 - **Carte de chaleur des accès mémoire** (2026-11-29, débogueur et headless, `core/HeatMap`,
   `core/HeatMapView`) : lectures, écritures et exécution du CPU et accès des autres maîtres (blitter,
   DMA disque, son DMA, transferts hôte) par mot de ST-RAM, TT-RAM, ROM, cartouche et E/S ; fraîcheur
