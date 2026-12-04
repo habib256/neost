@@ -3039,6 +3039,39 @@ void GemdosHd::clearInfOverride() {
     infCloses_ = 0;
 }
 
+// Ligne #E d'un NEWDESK.INF de TOS 4 : « #E 18 03 00 06 00 82 … » ; les 5ᵉ et 6ᵉ valeurs
+// portent le mot Vsetmode du bureau. [C] TOS 4.04 : INF de la ROM en $E597DE ; le bureau
+// suit ce mot (exécuté sous NeoST, voir docs/FALCON_BRINGUP.md). Les autres valeurs sont
+// gardées ; une ligne trop courte est complétée de zéros.
+static std::string setDeskMode(const std::string& inf, uint16_t mode) {
+    size_t pos = 0;
+    while (pos < inf.size()) {
+        const size_t eol = inf.find_first_of("\r\n", pos);
+        const size_t end = eol == std::string::npos ? inf.size() : eol;
+        if (end - pos >= 2 && inf[pos] == '#' && inf[pos + 1] == 'E') {
+            std::vector<std::string> values;
+            size_t i = pos + 2;
+            while (i < end) {
+                while (i < end && inf[i] == ' ') ++i;
+                size_t j = i;
+                while (j < end && inf[j] != ' ') ++j;
+                if (j > i) values.emplace_back(inf, i, j - i);
+                i = j;
+            }
+            while (values.size() < 6) values.emplace_back("00");
+            char hex[3];
+            std::snprintf(hex, sizeof hex, "%02X", mode >> 8);  values[4] = hex;
+            std::snprintf(hex, sizeof hex, "%02X", mode & 0xFF); values[5] = hex;
+            std::string line = "#E";
+            for (const auto& v : values) line += " " + v;
+            line += " ";
+            return inf.substr(0, pos) + line + inf.substr(end);
+        }
+        pos = eol == std::string::npos ? inf.size() : eol + 1;
+    }
+    return inf;
+}
+
 void GemdosHd::createInfOverride() {
     clearInfOverride();
     if (autoPrg_.empty() || (autoFilter_ && !autoFilter_(autoPrg_))) return;
@@ -3055,14 +3088,30 @@ void GemdosHd::createInfOverride() {
     else if (tos >= 0x200 && tos != 0x300)  { infName_ = "NEWDESK.INF"; contents = kNewdeskInf; }
     else                                    { infName_ = "DESKTOP.INF"; contents = kDesktopInf; }
 
-    // INF existant modifiable seulement sur un C: GEMDOS de boot (get_inf_file).
+    // INF de l'utilisateur : sur le C: GEMDOS de boot (get_inf_file d'Hatari), ou, à
+    // défaut, à la racine du lecteur GEMDOS du programme lancé, qui sera son lecteur
+    // courant, sous TOS 4 seulement (les ST gardent le comportement de Hatari). Ce second
+    // cas couvre le Falcon sans pilote de disque dur : le TOS démarre
+    // de A: (_bootdev = 0), mais le dossier hôte porte le NEWDESK.INF que la démo attend
+    // (Cycedelic Knockout veut un bureau en mode Falcon). Sur le fer, ce même INF serait
+    // lu depuis le disque de boot ; ici il sert de base à l'INF virtuel, que le bureau lit
+    // quel que soit le lecteur demandé (gemOpen).
     std::string inf;
-    if (bootC) {
-        std::string host; createHostFileName(2, "C:\\" + infName_, host);
+    int infDrive = bootC ? 2 : -1;
+    if (infDrive < 0 && tos >= 0x400 && !emuTos && autoPrg_.size() > 2 && autoPrg_[1] == ':') {
+        const int d = std::toupper(static_cast<unsigned char>(autoPrg_[0])) - 'A';
+        if (d >= 2 && d < 26 && isDriveEmulated(d)) infDrive = d;
+    }
+    if (infDrive >= 0) {
+        std::string host;
+        createHostFileName(infDrive, std::string(1, char('A' + infDrive)) + ":\\" + infName_, host);
         if (FILE* f = std::fopen(host.c_str(), "rb")) {
             char buf[4096]; size_t n;
             while ((n = std::fread(buf, 1, sizeof buf, f)) > 0) inf.append(buf, n);
             std::fclose(f);
+            if (!inf.empty())
+                neost::log::err("[gemdos] autostart: %c:\\%s of the host folder used as the INF base\n",
+                                'A' + infDrive, infName_.c_str());
         }
     }
     if (inf.empty()) {
@@ -3088,6 +3137,10 @@ void GemdosHd::createInfOverride() {
     // exige 640 points (EPlay 1.69) part, comme sur le fer, d'un NEWDESK.INF qui le demande.
     // [F] 2ᵉ valeur : 01 chez Hatari (repris), 03 dans la ROM ; son sens pour le bureau de
     // TOS 4.04 n'est pas établi, le bureau obtenu est le même (ST basse).
+
+    // --desk-mode (TOS 4, hors EmuTOS) : mot Vsetmode posé aux 5ᵉ et 6ᵉ valeurs de #E, celles
+    // que le bureau de TOS 4.04 suit (setDeskMode, plus haut).
+    if (deskMode_ >= 0 && tos >= 0x400 && !emuTos) inf = setDeskMode(inf, uint16_t(deskMode_));
 
     // write_inf_file : première ligne #Z remplacée (les suivantes sautées), ou
     // insérée juste avant #E ; #E recopiée telle quelle.

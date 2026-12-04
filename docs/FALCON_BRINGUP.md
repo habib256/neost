@@ -416,6 +416,14 @@ que soit le mot de la NVRAM, le bit PAL du mode courant gardé ; l’INF virtuel
 fait de même. NeoST garde de la table de reset le mot vidéo, pas le reste : délai de
 démarrage nul (la table, et Hatari, attendent 32 s, octet 24), format de date et initiateur
 SCSI repris de Hatari. Une image `falcon_nvram=` de `neost.cfg` (ou un Setprefs) l’emporte.
+Le bureau suit le mot vidéo de la ligne `#E` de son INF (5ᵉ et 6ᵉ valeurs), pas la NVRAM ([C]
+TOS 4.04 exécuté, programme lancé du bureau qui relit `Vsetmode(-1)`) : NVRAM `$0022` sans INF
+→ bureau `$00A2` ; INF `#E … 00 22` avec une NVRAM `$00A2` → bureau `$0022`. L’option
+`--desk-mode HEX` du headless pose les deux (NVRAM et `#E` de l’INF virtuel) ; un `NEWDESK.INF`
+posé à la racine du dossier GEMDOS du programme `--auto` sert aussi de base à l’INF virtuel quand
+`C:` n’est pas le lecteur de démarrage (Falcon sans pilote de disque dur). Cycedelic Knockout
+(Mugwumps) refuse le mode compatible ST et tourne ainsi (cas `tos4-desk-mode`, `tos4-user-inf`
+de `run_falcon_demos.py`).
 [F] Le contenu d’une NVRAM sortie d’usine n’est pas relevé.
 
 ## EmuTOS 512 Kio
