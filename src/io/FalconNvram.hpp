@@ -33,6 +33,9 @@ public:
     void serialize(StateArchive& ar);
     // Octet de la RAM sans effet de bord (l'index sélectionné ne bouge pas).
     uint8_t byte(unsigned i) const { return bytes_[i & 63]; }
+    // Mot vidéo de démarrage (octets 28-29, Vsetmode) posé avec la somme de contrôle
+    // ($0E-$3D, cf. factoryImage). Configuration de l'hôte (--desk-mode), avant le boot.
+    void setBootVideoMode(uint16_t mode);
 
 private:
     static std::array<uint8_t, 64> factoryImage();

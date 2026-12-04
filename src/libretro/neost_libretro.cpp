@@ -241,7 +241,8 @@ void buildOptions(int lang) {
                    {"2m", T("2 MB", "2 Mo")}, {"4m", T("4 MB", "4 Mo")}, {"10m", T("10 MB (TT)", "10 Mo (TT)")}, {"14m", T("14 MB (Falcon)", "14 Mo (Falcon)")}}, "auto"));
     defs.push_back(def("neost_tt_ram", T("TT-RAM (restart)", "TT-RAM (redémarrage)"),
         T("Fast RAM installed on the TT030.", "Mémoire rapide installée sur le TT030."),
-        "system", {{"0", off}, {"4m", "4 MiB"}, {"16m", "16 MiB"}}, "0"));
+        "system", {{"0", off}, {"4m", "4 MiB"}, {"16m", "16 MiB"}, {"32m", "32 MiB"}, {"64m", "64 MiB"},
+                   {"128m", "128 MiB"}, {"256m", "256 MiB"}}, "0"));
     defs.push_back(def("neost_tt_floppy", T("TT floppy drive (restart)", "Lecteur de disquette du TT (redémarrage)"),
         T("1.44 MB HD drive with the AJAX controller, or the 720 KB DD drive of the first TT030.",
           "Lecteur HD 1,44 Mo avec le contrôleur AJAX, ou le lecteur DD 720 Ko des premiers TT030."),
@@ -2167,7 +2168,11 @@ bool loadContent(const char* path) {
     }
     if (machine == MachineType::Tt) {
         const auto fast = optionValue("neost_tt_ram", "0");
-        m.setTtRamSize(fast == "16m" ? 16u << 20 : fast == "4m" ? 4u << 20 : 0);
+        // 4m, 16m : cartes d'Atari ; 32m à 256m : cartes de tiers (Machine::setTtRamSize).
+        std::size_t fastBytes = 0;
+        for (unsigned mib : {4u, 16u, 32u, 64u, 128u, 256u})
+            if (fast == std::to_string(mib) + "m") fastBytes = std::size_t(mib) << 20;
+        m.setTtRamSize(fastBytes);
         m.bus.setTtHdFloppy(optionValue("neost_tt_floppy", "hd") != "dd");
         m.setTtSpeaker(optionValue("neost_tt_output", "line") == "speaker");
         // NVRAM sur pile : le tampon de sauvegarde du frontend (RETRO_MEMORY_SAVE_RAM)

@@ -65,6 +65,16 @@ std::array<uint8_t, 64> FalconNvram::factoryImage() {
     return b;
 }
 
+void FalconNvram::setBootVideoMode(uint16_t mode) {
+    bytes_[28] = uint8_t(mode >> 8);
+    bytes_[29] = uint8_t(mode);
+    // [C] TOS 4.02 $E021F8 : somme des octets $0E..$3D, complément en $3E, somme en $3F.
+    uint8_t sum = 0;
+    for (unsigned i = 14; i < 62; ++i) sum += bytes_[i];
+    bytes_[62] = uint8_t(~sum);
+    bytes_[63] = sum;
+}
+
 FalconNvram::FalconNvram() {
     bytes_ = factoryImage();
     bytes_[10] = 0x20;  // diviseur en marche, quartz interne 32 768 Hz

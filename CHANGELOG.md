@@ -1,5 +1,28 @@
 # Changelog — NeoST
 
+## 2026-12-04 — Démos Falcon et TT, troisième passe : Dynamite, TT-Highres, Knockout, Bound 4
+
+- **`--desk-mode HEX` (Falcon, TOS 4).** Pose le mot vidéo de la NVRAM et la ligne `#E` de
+  l'INF virtuel de `--auto` ; le bureau de TOS 4.04 suit cette ligne ([C] exécuté : NVRAM
+  `$0022` seule → bureau en ST basse ; INF `#E … 00 22` → bureau `$0022`). Un `NEWDESK.INF`
+  à la racine du dossier GEMDOS du programme lancé sert aussi de base à l'INF virtuel quand
+  `C:` n'est pas le lecteur de démarrage. Cycedelic Knockout (Mugwumps), qui refuse le bureau
+  compatible ST, tourne jusqu'au bout de ses écrans (cas `tos4-desk-mode`, `tos4-user-inf`).
+- **Dynamite (Unit 17) sur TT : fidèle.** La démo choisit elle-même la TT moyenne
+  640 × 480 et recopie chaque image 320 × 200 en mosaïque 2 × 2 dont un masque choisit les
+  quadrants ; les barres du bas sont son égaliseur, dessiné par une palette TT réécrite à
+  chaque ligne, que Hatari ne peut pas montrer (rendu du TT d'un bloc à la VBL).
+- **TT-Highres (tSCc) : alignement fidèle.** Une palette par ligne, écrite 2 à 9 cycles après
+  la fin du DE ; le rendu hors ligne des écrans et des palettes vidés n'est cohérent qu'avec
+  la palette k sur la ligne k. Les stries viennent des données (16 couleurs par ligne et par
+  trame, deux trames alternées à 30 Hz).
+- **Bound 4 (Crac)** : la sphère de verre rebondit 15 000 trames durant, comme sur la capture
+  de pouet ; Hatari se fige sans elle.
+- **TT-RAM de 32 à 256 Mio dans le GUI** (page Memory) et le cœur libretro (`neost_tt_ram`).
+- **Banc `run_falcon_demos.py`** : seize titres de plus (Knockout, Bound 4, SV 2k19, Stocasto,
+  Plasma50, Terrorise Your Soul, Time Out, Chaos A.D., TT-Noise…) ; toutes les empreintes
+  dépendent de la cadence du 68030.
+
 ## 2026-12-04 — VIDEL ligne à ligne, carte mère du Falcon et du TT
 
 - **VIDEL : timings horizontaux pris au début de chaque ligne.** HHT, HDB, l'horloge (VCO

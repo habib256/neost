@@ -588,6 +588,31 @@ def lot_2026_12_04_debug() -> None:
         check("12-04 --break sur TT : PC relevé", False, "la vue cpu ne donne pas de PC.", out[-300:])
 
 
+def lot_2026_12_04() -> None:
+    """--desk-mode (bureau de TOS 4 en mode Falcon, Cycedelic Knockout) : option refusée hors
+    Falcon ou mal formée, et mot posé dans la NVRAM (EmuTOS le prend tel quel au démarrage)."""
+    rom = str(ROM)
+    rc, out = rc_of([rom, "--frames", "2", "--desk-mode", "0022"])
+    check("12-04 --desk-mode hors Falcon → code 2", rc == 2 and "--desk-mode" in out,
+          "le mot du bureau ne s'applique qu'au Falcon ; ailleurs l'option partait en silence.", out[-300:])
+    rc, out = rc_of([rom, "--machine", "falcon", "--frames", "2", "--desk-mode", "22g"])
+    check("12-04 --desk-mode illisible → code 2", rc == 2 and "--desk-mode" in out,
+          "un mot hexadécimal mal formé doit être refusé.", out[-300:])
+    rom512 = ROOT / "roms" / "etos512us.img"
+    if rom512.exists():
+        def hz(extra):
+            rc, out = rc_of([rom512, "--machine", "falcon", "--mem", "4m", "--monitor", "rgb", "--no-disk",
+                             "--frames", "300", *extra])
+            m = re.findall(r"video: \d+x\d+ @ (\d+) Hz", out)
+            return (rc, m[-1] if m else None, out)
+        rc0, hz0, _ = hz([])
+        rc1, hz1, out = hz(["--desk-mode", "0022"])
+        check("12-04 --desk-mode pose le mot de la NVRAM (EmuTOS, RGB : 60 → 50 Hz)",
+              rc0 == 0 and rc1 == 0 and hz0 == "60" and hz1 == "50",
+              "le mot $0022 (bit PAL) doit atteindre la NVRAM que lit EmuTOS au démarrage.",
+              f"sans : {hz0} Hz, avec : {hz1} Hz ; {out[-200:]}")
+
+
 def main() -> int:
     if not HEADLESS.exists():
         print(f"neost-headless absent ({HEADLESS}) — bâtir d'abord.")
@@ -774,6 +799,7 @@ def main() -> int:
 
     lot_2026_11_12()
     lot_2026_12_03()
+    lot_2026_12_04()
 
     # --- GUI : la seule surface testable SANS ÉCRAN (chantier A8) --------------
     # Le GUI est un angle mort total — aucun test ne le couvrait, et c'est pourtant

@@ -208,7 +208,10 @@ void usage() {
         "  --auto PRG        autostart PRG after boot (e.g. A:\\EMAIL.PRG; no drive = C:\\),\n"
         "                    through a virtual DESKTOP/NEWDESK/EMUDESK.INF, like Hatari --auto;\n"
         "                    TOS 1.04+ or EmuTOS; installs the GEMDOS system cartridge\n"
-        "                    (exclusive with --cart)\n"
+        "                    (exclusive with --cart). The INF base is the host folder's\n"
+        "                    own INF when the program's drive holds one\n"
+        "  --desk-mode HEX   Falcon030, TOS 4: Vsetmode word (e.g. 0022, 0082) written to\n"
+        "                    the NVRAM boot mode AND the #E line of the --auto INF\n"
         "  --console-log FILE  with --gemdos: copy the text a program writes to the console\n"
         "                    (Cconout, Cconws, Fwrite to handle 1, Bconout to CON) into\n"
         "                    FILE, like Hatari's --tos none console; calls from ROM ignored\n"
@@ -1678,6 +1681,7 @@ int main(int argc, char** argv) {
     std::string cartPath;
     std::string consoleLogPath;                  // --console-log FILE : texte console (GEMDOS)
     std::string autoStart;                       // --auto PRG : démarrage automatique (INF virtuel)
+    int deskMode = -1;                           // --desk-mode HEX : mode du bureau de TOS 4 (Falcon)
     std::string printerPath;                     // --printer FILE : capture Centronics (port parallèle)
     std::string gemdosDir;                       // --gemdos DIR : disque dur GEMDOS (dossier hôte)
     bool        gemdosRo = false;                // --gemdos-ro : lecteur GEMDOS protégé en écriture
@@ -1959,6 +1963,16 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--printer"))    printerPath = next(a);
         else if (!std::strcmp(a, "--console-log")) consoleLogPath = next(a);
         else if (!std::strcmp(a, "--auto"))       autoStart = next(a);
+        else if (!std::strcmp(a, "--desk-mode")) {
+            const char* v = next(a);
+            char* end = nullptr;
+            const unsigned long m = std::strtoul(v, &end, 16);
+            if (!*v || *end || m > 0x1FF) {
+                std::fprintf(stderr, "[headless] --desk-mode: Vsetmode word in hex, 0 to 1FF (got '%s')\n", v);
+                return 2;
+            }
+            deskMode = int(m);
+        }
         else if (!std::strcmp(a, "--scsi")) {
             // « N:chemin » choisit la cible ; un chemin Windows « C:\… » n'a pas de chiffre.
             const std::string v = next(a);
@@ -2805,6 +2819,16 @@ int main(int argc, char** argv) {
         !machine.bus.falconNvram().loadBatteryImage(falconNvram)) {
         std::fprintf(stderr, "[headless] Invalid falcon_nvram image in configuration\n");
         return 2;
+    }
+    if (deskMode >= 0) {
+        // Mode de démarrage (NVRAM) ET mode du bureau (#E de l'INF virtuel) : TOS 4.04 démarre
+        // dans le premier puis ouvre le bureau dans le second (docs/FALCON_BRINGUP.md).
+        if (machType != MachineType::Falcon) {
+            std::fprintf(stderr, "[headless] --desk-mode requires --machine falcon\n");
+            return 2;
+        }
+        machine.bus.falconNvram().setBootVideoMode(uint16_t(deskMode));
+        machine.gemdos.setDeskModeOverride(deskMode);
     }
     if (ttRamBytes && !machine.setTtRamSize(ttRamBytes)) return 2;
     const int mfpPhase = Machine::mfpPhaseForSeed(mfpPhaseSeed);

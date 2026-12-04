@@ -80,6 +80,10 @@ public:
     // À appeler avant le boot. Retire la cartouche si elle servait uniquement l'INF.
     void clearAutoStart();
     const std::string& autoStartProgram() const { return autoPrg_; }
+    // Mode vidéo du bureau de TOS 4 (mot Vsetmode, option --desk-mode) : posé dans la ligne
+    // #E de l'INF virtuel (5ᵉ et 6ᵉ valeurs) ; -1 = l'INF tel quel. Configuration, non
+    // sérialisée (l'INF préparé, lui, voyage dans l'état).
+    void setDeskModeOverride(int mode) { deskMode_ = mode; }
     // Le programme de démarrage automatique est-il là ? Consulté au boot, quand l'INF se
     // prépare ; faux : pas d'INF (le bureau afficherait une alerte). Absent : toujours oui.
     void setAutoStartFilter(std::function<bool(const std::string&)> filter) { autoFilter_ = std::move(filter); }
@@ -390,6 +394,7 @@ private:
     bool emulatedNow(time_t& t);                          // horloge émulée → time_t hôte
     bool romGemdosClock(uint16_t& tw, uint16_t& dw);      // date/heure tenues par le GEMDOS de la ROM
     // INF virtuel d'autostart (TosOverride d'inffile.c).
+    int deskMode_ = -1;                                   // --desk-mode (TOS 4), -1 = aucun
     std::string autoPrg_;                                 // « A:\EMAIL.PRG » ; vide = inactif
     std::function<bool(const std::string&)> autoFilter_;  // cf. setAutoStartFilter
     FILE*       infFile_   = nullptr;                     // contenu virtuel (fichier temporaire)

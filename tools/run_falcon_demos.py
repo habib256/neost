@@ -172,7 +172,69 @@ def case_auto_desktop(rom):
     return True, f"desktop in ST low (Vsetmode ${mode:04X}) with a 640x480 NVRAM boot mode"
 
 
+def mode_program():
+    """Vsetmode(-1) relu par un programme lancé du bureau : mot en $600, « MODE » en $604."""
+    return [0x3F3C, 0xFFFF, 0x3F3C, 0x0058, 0x4E4E, 0x588F,          # Vsetmode(-1)
+            0x7E00, 0x3E00,                                          # moveq #0,d7 ; move.w d0,d7
+            0x42A7, 0x3F3C, 0x0020, 0x4E41, 0x5C8F,                  # Super(0)
+            0x21C7, 0x0600,                                          # move.l d7,$600.w
+            0x21FC, 0x4D4F, 0x4445, 0x0604,                          # « MODE »
+            0x60FE]
+
+
+def desktop_mode(rom, extra, inf=None):
+    """Mode Vsetmode du bureau de --auto (RGB, NVRAM $00A2) ; None si le programme n'a pas tourné."""
+    with tempfile.TemporaryDirectory() as tmp:
+        d = Path(tmp)
+        write_prg(d / "MODE.PRG", mode_program())
+        if inf:
+            (d / "NEWDESK.INF").write_bytes(inf)
+        cfg = d / "stlow.cfg"
+        cfg.write_text(f"falcon_nvram={falcon_nvram_hex(0x00A2)}\n")
+        rc, log = run([rom, "--from-cfg", cfg, "--machine", "falcon", "--mem", "4m", "--monitor", "rgb",
+                       "--no-disk", "--gemdos", d, "--gemdos-ro", "--auto", "C:\\MODE.PRG", *extra,
+                       "--frames", "2400", "--probe", "m=600:4", "--probe", "ok=604:4",
+                       "--probe-every", "2400"])
+    m = re.findall(r"probe frame=2400 .*m=0x([0-9A-Fa-f]+) ok=0x([0-9A-Fa-f]+)", log)
+    if rc or not m or int(m[-1][1], 16) != 0x4D4F4445:
+        return None, log
+    return int(m[-1][0], 16) & 0xFFFF, log
+
+
+def case_desk_mode(rom):
+    """--desk-mode : bureau de TOS 4 dans un mode Falcon (Cycedelic Knockout refuse le mode
+    compatible ST : « Please don't start this demo in the com »).
+
+    Pose le mot de la NVRAM et la ligne #E de l'INF virtuel ; le bureau suit la ligne #E
+    ([C] TOS 4.04 exécuté, cf. docs/FALCON_BRINGUP.md)."""
+    mode, log = desktop_mode(rom, ["--desk-mode", "0022"])
+    if mode is None:
+        return False, f"program did not run from the desktop\n{log[-1500:]}"
+    if mode & 0x1FF != 0x0022:
+        return False, f"desktop mode ${mode:04X} with --desk-mode 0022 (expected $0022)"
+    return True, f"desktop in Falcon 320x200x16 (Vsetmode ${mode:04X})"
+
+
+def case_user_inf(rom):
+    """INF de l'utilisateur à la racine du disque GEMDOS du programme --auto : base de l'INF
+    virtuel même quand C: n'est pas le lecteur de démarrage (Falcon sans pilote de disque).
+    Avant : l'INF intégré (ST basse) était pris et la ligne #E de l'utilisateur ignorée."""
+    inf = (b"#a000000\r\n#b000000\r\n#c7770007000600070055200505552220770557075055507703111103\r\n"
+           b"#d                                             \r\n"
+           b"#E 18 01 00 06 00 22 00 00 00 00 \r\n#W 00 00 00 07 26 0C 00 @\r\n")
+    mode, log = desktop_mode(rom, [], inf)
+    if mode is None:
+        return False, f"program did not run from the desktop\n{log[-1500:]}"
+    if "used as the INF base" not in log:
+        return False, "the host folder's NEWDESK.INF was not used"
+    if mode & 0x1FF != 0x0022:
+        return False, f"desktop mode ${mode:04X} with #E ... 00 22 in C:\\NEWDESK.INF (expected $0022)"
+    return True, f"user NEWDESK.INF honoured: desktop Vsetmode ${mode:04X}"
+
+
 FORGED = [("tos4-relative-open", ("tos404.img", "tos402.img"), case_relative_open),
+          ("tos4-desk-mode", ("tos404.img", "tos402.img"), case_desk_mode),
+          ("tos4-user-inf", ("tos404.img", "tos402.img"), case_user_inf),
           ("tos4-fread-all", ("tos404.img", "tos402.img"), case_fread_all),
           ("tos4-auto-desktop", ("tos404.img", "tos402.img"), case_auto_desktop)]
 
@@ -230,6 +292,13 @@ ARCHIVES = {
 # dans le corpus, programme lancé de C:, empreintes {trame: sha256[:16] de la capture PPM}.
 # Les empreintes sont un échelon `snapshot` ; le verdict de fidélité est dans
 # docs/CASE_STUDIES.md. --record les réimprime.
+# Cadence du 68030 : toute capture à trame fixe dépend du nombre d'instructions que le
+# processeur exécute par trame (calculs, décompactage, enchaînement des écrans). Le lot
+# `bus030` change le compte des cycles du 68030 (src/core/Cpu68k.cpp) : après sa fusion,
+# toutes les empreintes du Falcon et du TT sont à relever de nouveau (--record), titre par
+# titre en revoyant les captures (--keep) contre le verdict de CASE_STUDIES. Les plus
+# sensibles : celles qui tombent pendant un calcul ou une transition (Chaos A.D., Delta,
+# Knockout, Lockup, Time Out) ; les moins sensibles : un écran tenu (Bound 4, TT-Noise).
 TITLES = {
     # Falcon030, TOS 4.04, RGB
     "django":   dict(machine="falcon", rom="tos404.img", dir="falcon/django01-final", prg="DJANGO01.PRG",
@@ -263,7 +332,45 @@ TITLES = {
     "delta":    dict(machine="falcon", rom="tos404.img", dir="falcon/delta", prg="DEMO.TOS",
                      opts=["--key-hold", "10", "--keys-at", "2000", "1", "--keys-at", "4600", "a"],
                      frames={5400: "c79b2a65a9ee3de0", 7200: "9470419190c1babe"}),
+    # Troisième passe (2026-12-04, branche demos3) : titres stables du corpus pas encore
+    # rejoués. Les recettes à la souris (Lost Blubb, X-tasie) et Agony (nom de module tapé)
+    # n'y sont pas ; Entracte non plus (il rend la main, TODO « Cycles de bus du 68030 »).
+    "in2ition": dict(machine="falcon", rom="tos404.img", dir="falcon/in2ition/in2ition", prg="DEMO.TOS",
+                     opts=["--fpu", "68882"], frames={3000: "050dc121684acbb4", 4800: "0c06e954bf2e6dcd"}),
+    "joy":      dict(machine="falcon", rom="tos404.img", dir="falcon/joy11", prg="JOY_RGB.PRG",
+                     frames={3000: "6e22b8c62be4c35f", 4200: "c1e41b205bcb775a"}),
+    "sono":     dict(machine="falcon", rom="tos404.img", dir="falcon/sono1_2/SONO1_2", prg="SL1_2.PRG",
+                     opts=["--key-hold", "10", "--keys-at", "2000", " "], frames={3600: "adb74369eb3b50c2", 5400: "5edc4710fb6f37c0"}),
+    "papa":     dict(machine="falcon", rom="tos404.img", dir="falcon/bladerun/PAPAWAS.94", prg="PAPA_WAS.TOS",
+                     frames={3600: "fbf40a02ab532b23", 5400: "652037a94016477d"}),
+    "warum":    dict(machine="falcon", rom="tos404.img", dir="falcon/warum/WARUM", prg="WARUM.PRG",
+                     frames={3000: "5c864db12d991cfa", 4800: "b957a9441f8be966"}),
+    "autoverb": dict(machine="falcon", rom="tos404.img", dir="falcon/autoverb/lazer", prg="UNGTO.PRG",
+                     frames={3000: "d11afea3bd53c9e2", 4800: "783b5ce436d9d34a"}),
+    "beers":    dict(machine="falcon", rom="tos404.img", dir="falcon/124beers", prg="124BEERS.TOS",
+                     monitor="vga", frames={3000: "e17e8eef18ae26ce", 4800: "24a9f011d717112f"}),
+    "chaosad":  dict(machine="falcon", rom="tos404.img", dir="falcon/chaosad/CHAOS_AD.94", prg="MICKDEM2.PRG",
+                     opts=["--key-hold", "10", "--keys-at", "2000", "f"], frames={4200: "73986148f385b8b3", 6000: "8f591839e8cdf5a9"}),
+    "sv2019":   dict(machine="falcon", rom="tos404.img", dir="falcon2/sv2019inv/SV2019INV", prg="SV2019.TOS",
+                     mem="14m", frames={3600: "88dff73f9057ed3f", 5400: "a86e826d1bce5ef0"}),
+    "stocasto": dict(machine="falcon", rom="tos404.img", dir="falcon2/stocasto/stocasto", prg="STOCASTO.PRG",
+                     frames={3000: "937ca93401684fa8", 4800: "e3232c4ea20b6281"}),
+    "plasma50": dict(machine="falcon", rom="tos404.img", dir="falcon2/UKDEMOS/UKDEMOS", prg="PLASMA50.PRG",
+                     opts=["--key-hold", "10", "--keys-at", "2000", " "], frames={3600: "1448ced7d718f147", 4800: "8719b9b89a17b19d"}),
+    "terror":   dict(machine="falcon", rom="tos404.img", dir="falcon2/TERRORF/TERROR", prg="TERROR_F.PRG",
+                     frames={3600: "47150981e438e956", 5400: "7c5fcccf248efadf"}),
+    "timeout":  dict(machine="falcon", rom="tos404.img", dir="falcon2/time_out/time_out.tmb", prg="MAIN.PRG",
+                     opts=["--key-hold", "10", "--keys-at", "2000", " "], frames={5400: "75f1c042c9e2dc32"}),
+    # Bound 4 : une seule scène (baleines, sphère de verre) ; Hatari se fige sans la sphère.
+    "bound4":   dict(machine="falcon", rom="tos404.img", dir="falcon2/bound4/bound4", prg="BOUND4.TOS",
+                     frames={3000: "239dc1c48a00e056", 9000: "3bde1ebb9b3b0764"}),
+    # Cycedelic Knockout : bureau en mode Falcon (--desk-mode), Espace à l'écran du haut-parleur.
+    "knockout": dict(machine="falcon", rom="tos404.img", dir="falcon2/knockout/knockout", prg="KNOCKOUT.PRG",
+                     opts=["--desk-mode", "0022", "--key-hold", "10", "--scancode-at", "2000", "39"],
+                     frames={4400: "73a8ad5b68e6f9b2", 9600: "34d114eab7d16bd5"}),
     # TT030, TOS 3.06 UK, VGA
+    "ttnoise":  dict(machine="tt", rom="tos306uk.img", dir="tt/ttnoise", prg="TTNOISE.PRG",
+                     frames={2500: "a4f321d6347951d2"}),
     "tthires":  dict(machine="tt", rom="tos306uk.img", dir="tt/tt_hires", prg="TT_HIRES.PRG",
                      frames={2500: "611c6c7c83e6c57f", 4500: "2f19a246acc24530"}),
     "dynamite": dict(machine="tt", rom="tos306uk.img", dir="tt/dynamite/dynamite", prg="DYNAMITE.PRG",
@@ -291,7 +398,7 @@ def run_title(corpus, tid, spec, keep):
     if not d.is_dir():
         return None, f"{spec['dir']} absent from corpus"
     machine = spec["machine"]
-    args = [romp, "--machine", machine, "--mem", "4m", "--no-disk", *spec.get("opts", [])]
+    args = [romp, "--machine", machine, "--mem", spec.get("mem", "4m"), "--no-disk", *spec.get("opts", [])]
     with tempfile.TemporaryDirectory() as tmp:
         if machine == "falcon":
             # NVRAM $00A2 (ST basse PAL) : le bureau s'ouvre en ST basse dans tous les cas

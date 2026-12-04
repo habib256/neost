@@ -795,13 +795,19 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   - l'ordre DSP/MFP à l'IACK de niveau 6 (équations du GAL U44, [F]) ;
 - **Démos Falcon et TT : titres restants du corpus** · P2 ⭘ — corpus et verdicts dans
   [`docs/CASE_STUDIES.md`](docs/CASE_STUDIES.md) § *Démos Falcon et TT*. Restent : Entracte
-  (EXA) rend la main au bureau, faute du bon compte de cycles (item suivant) ; Cycedelic
-  Knockout (Mugwumps) exige un bureau en mode Falcon, que `--auto` ne pose pas (INF de la
-  ROM) ; Dynamite sur TT : l'écran 320 × 200 apparaît deux fois côte à côte, chez NeoST comme
-  chez Hatari, une seule fois sur STE, et NeoST ajoute des barres vertes en bas ; TT-Highres :
-  stries par ligne dans le ciel, même sur deux trames moyennées, sans couture verticale ; la
-  musique de Lockup (saturée à 15 %) et le plasma de Chaos A.D. : tous à confronter à une
-  capture du fer. `tools/run_falcon_demos.py --corpus`.
+  (EXA) rend la main au bureau, faute du bon compte de cycles (item suivant) ; la musique de
+  Lockup : le DSP émet lui-même des mots saturés (`$7FFF`), une voie presque figée pendant que
+  l'autre bouge, alors que le codec est neutre et qu'aucun mot n'est perdu au SSI ; à chercher
+  dans le décodage du flux compressé par le DSP (ordre des mots reçus en handshake, instructions
+  du décodeur), sans référence : Hatari ne la joue pas, aucune capture du fer ; le plasma de
+  Chaos A.D. ; Lost Blubb, X-tasie et Agony n'ont pas d'empreintes (recettes à la souris ou au
+  clavier à écrire). `tools/run_falcon_demos.py --corpus` : toutes les empreintes dépendent de
+  la cadence du 68030 et seront à régénérer après la fusion du lot `bus030`.
+- **Cadence du handshake DMA → DSP** · P3 ⭘ — NeoST livre un mot par créneau de la trame
+  continue (deux par trame en stéréo) ; le fer en livre un toutes les 18 périodes du bit
+  ([B] Toolkit Hardware.29, horloge gatée), soit environ sept par trame. Essayé sur Lockup
+  (sept mots par trame) : aucun effet, donc non retenu sans un titre qui le départage ; un
+  relevé de XO_CLK pendant une lecture en handshake fixerait l'intervalle réel.
 - **Cycles de bus du 68030 sur le Falcon** · P2 ◐ — le port hôte du DSP est fait : port de 8 bits, quatre horloges par octet, DSP rattrapé à la fin du cycle de chaque octet ([guide](docs/FALCON_BRINGUP.md#port-hôte-vu-du-68030)). Restent : l'attente par octet ([F] 1, la plus petite que tolèrent Warum et Autowaschen Verboten) et la date des octets dans l'instruction (la table de Moira est comptée à la fin, [F]) : les équations des GAL U44/U67/U68 ou une boucle `move.l (a0)+,$ffffa204.w` chronométrée sur un Falcon les trancheraient. Plus large : sans STERM (schéma rév. A feuille 11), tout cycle du 68030 du Falcon est asynchrone, trois horloges au moins ([B] MC68030 UM § 7.2.8), sur un bus de 16 bits ; Moira compte un cycle de deux horloges par opérande de données (seuls les défauts de cache d'instructions paient le port étroit). Les lectures de ST-RAM, les autres E/S et les attentes de DRAM (interrupteur U56-1 du Service Guide § 2.1.9) ne sont pas comptées. Pas changé sans mesure : la boucle `addq`/`cmp.l abs.w`/`beq` tourne déjà 1,56 fois moins vite que sous Hatari a03cd7c3. Premier juge réel : Entracte (EXA, 1996) compte `tst.w $468.w`/`bne.w`/`addq.w`/`bra.b`, caches I et D en marche, MMU et MFP coupés, sur une trame à 50 Hz et exige 16 641 à 16 896 tours (19,0-19,3 horloges par tour, cohérent avec ~20 du MC68030 UM § 11.6 avant recouvrements) ; NeoST en fait 13 314 (24,1 horloges), Hatari a03cd7c3 26 637 (12,0) : les deux rendent la main au bureau (recette : `--break 1f2da`, D0 ; CASE_STUDIES § Démos Falcon et TT).
 - **TT030 et Falcon030 hors du bureau : essais réels** · P3 ⭘ — proposés depuis le 2026-12-04 par l'APK, la page web, la borne et tous les paquets, avec l'EmuTOS 512 Kio ([guide](docs/FALCON_BRINGUP.md#interfaces)). Restent :
   - la cadence sur un téléphone, un Pi et sous Windows : le 68030 coûte 4 à 9 fois un ST au headless (`run_perfbench.py --budget` : TT EmuTOS ×1,1 du temps réel, Falcon ×1,5 à ×1,8 sur un Mac chargé ; profil et points chauds restants dans [PERFORMANCE.md § 7](docs/PERFORMANCE.md#7-le-68030-du-tt-et-du-falcon-2026-12-04)) ; la page web tient à peu près le temps réel dans Chrome sur ce Mac. Jamais lancés sur un appareil Android réel, un Pi ou Windows ;
