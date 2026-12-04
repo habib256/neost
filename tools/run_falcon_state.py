@@ -15,7 +15,9 @@ Deux juges par scénario, sur les recettes des bancs Falcon (images générées 
 
 Scénarios : TOS 4.04 sans disque (DSP chargé par TOS), programme DSP occupé en continu,
 son DMA en lecture, disque IDE et disque SCSI sous EmuTOS 512k (lectures du GEMDOS),
-modes VIDEL entrelacé et 16 bits sous EmuTOS 512k. Médias : une copie par exécution,
+modes VIDEL entrelacé et 16 bits sous EmuTOS 512k, couleur 0 changée à chaque trame (l'image
+affichée en pleine trame, celle de la trame précédente, doit être celle de la reprise :
+« screen at resume »). Médias : une copie par exécution,
 jamais l'image d'origine. L'empreinte de l'état couvre l'identité des disques (chemin, taille,
 date) : chaque exécution reçoit sa copie au MÊME chemin, à la même date.
 """
@@ -43,6 +45,12 @@ EMUTOS = ROOT / "roms" / "etos512us.img"
 # Programme DSP occupé sans fin : move #1,x0 ; add x0,a ; jmp 2 ([B] DSP56000 UM, annexe A).
 # Dsp_BlkUnpacked attend alors un DSP qui ne lit jamais : le 68030 scrute le port hôte.
 DSP_BUSY = [0x44F400, 0x000001, 0x200040, 0x0C0002]
+
+# Couleur Falcon 0 changée à chaque trame : Super(0), puis sans fin Vsync() et
+# addi.l #$04000000,$FFFF9800.w (rouge + 4). Chaque trame diffère de la précédente : une
+# reprise en pleine trame doit montrer l'image de la trame d'avant, pas celle en cours.
+PALETTE_CYCLE = [0x42A7, 0x3F3C, 0x0020, 0x4E41, 0x5C8F,
+                 0x3F3C, 0x0025, 0x4E4E, 0x548F, 0x06B8, 0x0400, 0x0000, 0x9800, 0x60EE]
 
 
 def run(cmd, timeout=900):
@@ -166,6 +174,12 @@ def scenarios(d):
             out.append(Scenario(f"videl-{monitor}-{mode:04x}", EMUTOS,
                                 ["--mem", "4m", "--monitor", monitor, "--disk", disk, "--disk-ro"],
                                 2400, 20, [2300], [(2300, 25000, None)], None))
+        prg = d / "CYCLE.PRG"
+        write_prg(prg, PALETTE_CYCLE)
+        cycle = d / "cycle.st"
+        write_floppy(cycle, {"AUTO/CYCLE.PRG": prg.read_bytes()})
+        out.append(Scenario("videl-palette-cycle", EMUTOS, ["--mem", "4m", "--disk", cycle, "--disk-ro"],
+                            1600, 20, [1500], [(1500, 20000, None), (1550, 3000, None)], None))
     return out
 
 

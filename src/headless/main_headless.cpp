@@ -3515,6 +3515,9 @@ int main(int argc, char** argv) {
             std::fprintf(stderr, "[save-state-det] FAIL: saveState: %s\n", machine.lastStateError().c_str());
             return 1;
         }
+        // Image affichée au point de sauvegarde : la reprise doit montrer la même, même en
+        // pleine trame (débogueur).
+        const uint64_t hS = screenHash();
         for (int i = 0; i < runLen; ++i) machine.runFrame();       // passe DIRECTE
         std::vector<uint8_t> stD;
         if (!machine.saveState(stD)) return 1;
@@ -3523,6 +3526,7 @@ int main(int argc, char** argv) {
             std::fprintf(stderr, "[save-state-det] FAIL: loadState failed\n");
             return 1;
         }
+        const bool resumeEq = screenHash() == hS;
         for (int i = 0; i < runLen; ++i) machine.runFrame();       // RE-JOUE depuis A
         std::vector<uint8_t> stR;
         if (!machine.saveState(stR)) return 1;
@@ -3536,9 +3540,10 @@ int main(int argc, char** argv) {
                          "(dir[%zu]=%02X res=%02X)\n", off, stD.size(), off,
                          off < m ? stD[off] : 0, off < m ? stR[off] : 0);
         }
-        std::fprintf(stderr, "[save-state-det] screen %s | re-serialized state %s\n",
+        std::fprintf(stderr, "[save-state-det] screen at resume %s | screen %s | re-serialized state %s\n",
+                     resumeEq ? "OK (identical)" : "DIFF",
                      screenEq ? "OK (identical)" : "DIFF", stateEq ? "OK (identical)" : "DIFF");
-        return finishPrinter((stateEq && screenEq) ? 0 : 1);
+        return finishPrinter((stateEq && screenEq && resumeEq) ? 0 : 1);
     }
     for (uint32_t a : breakAddrs) machine.cpu.setBreakpoint(a);   // débogueur : breakpoints PC
     for (const auto& w : watchSpecs) {                            // débogueur : watchpoints mémoire
