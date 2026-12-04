@@ -346,6 +346,10 @@ void runSeed(int sd, const Options& opt, Stats& st) {
             } else {
                 const uint8_t a = dsp_core_read_host(off), b = neo.hostRead8(unsigned(off));
                 if (a != b) {
+                    // Compté dans st.mismatching : le code de sortie doit le dire (avant le
+                    // 2026-12-04, un écart de lecture hôte laissait le banc sortir à 0).
+                    ++st.mismatching;
+                    st.mismatchClasses["host read"]++;
                     ++mis;
                     std::printf("  seed %d insn %d: host read $FFA20%d hatari=%02x neost=%02x\n", sd, i, off, a, b);
                 }

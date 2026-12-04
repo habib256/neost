@@ -298,6 +298,27 @@ void testLimiter() {
         check("L:A limité, X", d.peek(Dsp56001::X, 0x10), 0x7fffff);
         check("L:A limité, Y", d.peek(Dsp56001::Y, 0x10), 0xffffff);
     }
+    // Limiteur 48 bits, valeurs chiffrées du manuel ([B] UM § 4.1.5.1 p. 4-7 et tableau 4-1
+    // p. 4-8 : « $800000 000000 for 48-bit negative numbers ») ; le banc dsp_lockstep ne les
+    // compare qu'à eux-mêmes (Hatari y reçoit le calcul NeoST).
+    {   // Négatif, extension utilisée : $800000:000000, L posé.
+        Fresh f; Dsp56001& d = f.d;
+        setAcc(d, A, 0xfd, 0x123456, 0x789abc);
+        load(d, {enc::lmove(4, false, false, 0x10)});
+        d.step();
+        check("L:A négatif limité, X", d.peek(Dsp56001::X, 0x10), 0x800000);
+        check("L:A négatif limité, Y", d.peek(Dsp56001::Y, 0x10), 0x000000);
+        check("L:A négatif limité, L", (d.reg(SR) >> DSP_SR_L) & 1, 1);
+    }
+    {   // Négatif sans extension utilisée ($FF et bit 47 à 1) : copié tel quel, L inchangé.
+        Fresh f; Dsp56001& d = f.d;
+        setAcc(d, A, 0xff, 0x923456, 0x789abc);
+        load(d, {enc::lmove(4, false, false, 0x10)});
+        d.step();
+        check("L:A négatif non limité, X", d.peek(Dsp56001::X, 0x10), 0x923456);
+        check("L:A négatif non limité, Y", d.peek(Dsp56001::Y, 0x10), 0x789abc);
+        check("L:A négatif non limité, L", (d.reg(SR) >> DSP_SR_L) & 1, 0);
+    }
 }
 
 // ---- AGU : modulo et inversion de retenue -----------------------------------
@@ -330,6 +351,16 @@ void testAgu() {
         load(d, {enc::rupd(0x00 | 0)}, 4);
         d.step();
         check("bit-reverse (R0)-N0", d.reg(R0), 4);
+    }
+    {   // [B] UM § 5.3.2.3 p. 5-18, tableau 5-5 : FFT de 1 024 points, N0 = 512, tampon en
+        // 3 072 ; (R0)+N0 donne 3 584, 3 328, 3 840, 3 200, 3 712 (figure 5-14 pour le 1er).
+        Fresh f; Dsp56001& d = f.d;
+        d.setReg(M0, 0); d.setReg(N0, 512); d.setReg(R0, 3072);
+        for (int i = 0; i < 5; ++i) d.poke(Dsp56001::P, uint16_t(i), enc::rupd(0x08 | 0));
+        static const uint32_t want[5] = {3584, 3328, 3840, 3200, 3712};
+        bool ok = true;
+        for (int i = 0; i < 5; ++i) { d.step(); ok = ok && d.reg(R0) == want[i]; }
+        check("bit-reverse, tableau 5-5 du manuel", ok, 1);
     }
 }
 

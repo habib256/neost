@@ -51,6 +51,12 @@
   `Machine::setClocks` (headless `--quartz`, GUI) et `reconfigure` la recalent désormais,
   sans quoi ses cadences restaient fausses de 0,4 % après un passage PAL ↔ NTSC et l'état
   différait de celui d'une session neuve au même quartz.
+- **Banc `dsp_lockstep` : un écart de lecture hôte échoue le banc.** Il n'incrémentait qu'un
+  compteur local : le code de sortie restait 0. Relancé : 300 graines (2,3 millions
+  d'instructions) puis 3 000 graines (22,8 millions), 0 écart, code 0. Le limiteur 48 bits
+  et l'inversion de retenue, que le banc ne compare qu'à eux-mêmes, ont au selftest les
+  valeurs chiffrées du manuel (UM tableau 4-1 en négatif, tableau 5-5 de la FFT de 1 024
+  points).
 
 ## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
 
