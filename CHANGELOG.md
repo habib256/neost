@@ -5,8 +5,9 @@
 - **Corpus de démos et banc `tools/run_falcon_demos.py`.** Trente et une productions
   freeware (pouet.net ; URL, groupe, année, configuration et SHA-256 dans
   `docs/TEST_SOFTWARE.md`), lancées par le disque GEMDOS hôte et `--auto` sous TOS 4.04
-  (Falcon, RGB) et TOS 3.06 (TT), comparées à Hatari a03cd7c3 lancé de même. Verdicts titre
-  par titre : `docs/CASE_STUDIES.md` § *Démos Falcon et TT*. Le banc rejoue les titres quand
+  (Falcon, RGB) et TOS 3.06 (TT), comparées à Hatari a03cd7c3 lancé de même : 21 titres
+  sur 29 sans défaut visible, dont cinq balayages que Hatari rend faux. Verdicts titre par
+  titre : `docs/CASE_STUDIES.md` § *Démos Falcon et TT*. Le banc rejoue les titres quand
   `--corpus` désigne le dossier extrait (empreintes de captures, échelon `snapshot`) et se
   saute sinon ; son cas forgé `tos4-relative-open` ne dépend d'aucun média.
 - **Lecteur courant du disque GEMDOS hôte sous TOS 4.** TOS 4.02 et 4.04 ne tiennent pas
@@ -18,6 +19,7 @@
 - **VIDEL : largeur présentée portée à 2 048 pixels.** « 1600 x 600 » (Archangel) affiche
   1 600 pixels en 4 plans (LWD = `$190`, VMD = `$A`) ; la limite de 1 024 en coupait la
   droite. Borne d'état du cœur libretro : 2 048 × 1 024.
+
 ## 2026-12-04 — Falcon030 : le port hôte du DSP au rythme du 68030
 
 - **Port hôte de 8 bits, quatre horloges par octet.** Le 68030 écrivait au port hôte

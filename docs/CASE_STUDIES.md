@@ -13,7 +13,7 @@ Ce qui reste OUVERT est dans [`../TODO.md`](../TODO.md).
 
 | Jeu | Verdict | Piste / renvoi |
 |-----|---------|----------------|
-| **Démos Falcon et TT, critère de l'auteur (« démos rasters complexes sans erreurs »)** (2026-12-04) | Bilan de 31 titres : § [Démos Falcon et TT](#démos-falcon-et-tt-2026-12-04). Deux défauts corrigés (lecteur courant GEMDOS sous TOS 4, largeur du VIDEL), quatre titres où NeoST rend juste un balayage que Hatari rend faux, sept titres bloqués par le port hôte du DSP. | `tools/run_falcon_demos.py --corpus DIR` |
+| **Démos Falcon et TT, critère de l'auteur (« démos rasters complexes sans erreurs »)** (2026-12-04) | Bilan de 29 titres essayés : § [Démos Falcon et TT](#démos-falcon-et-tt-2026-12-04). 21 sans défaut visible, dont cinq balayages que Hatari rend faux ; deux défauts corrigés (lecteur courant GEMDOS sous TOS 4, largeur du VIDEL) ; Lockup, Delta et Elegant Machinery en échec. | `tools/run_falcon_demos.py --corpus DIR` |
 | **Monscape (Escape, TT, ECL) : « unknown word 'ß´penter' » au lancement** (2026-12-04) | ✅ **FIDÈLE : la démo échoue quand sa basepage tombe à `$01007A2E` (2 modulo 4) en TT-RAM, Hatari aussi.** Lancée par le bureau (INF), elle passe après les allocations du bureau en TT-RAM ; même échec lancée depuis la disquette par le bureau, donc indépendant du disque GEMDOS hôte. Depuis `AUTO` (basepage `$01000004`) ou sans TT-RAM, le paysage voxel tourne, chez NeoST comme chez Hatari. [F] Hypothèse : le Forth de la démo suppose une basepage alignée sur 4 ; non vérifié dans ses sources. | `neost-headless roms/tos306uk.img --machine tt --mem 4m --tt-ram 4m --mono --scancode-at 800 57 --disk COPIE.st` (MONSCAPE.PRG dans AUTO) |
 | **Warum** (Lazer 1993, démo Falcon libre ; 2026-12-04) | ✅ **CORRIGÉ : le 68030 écrivait au port hôte du DSP plus vite que sur la machine.** Après une impulsion IOA4, 512 `move.l (a0)+,$ffffa204.w` sans poignée de main vers la ROM de bootstrap, qui prend un mot toutes les 30 Tc ([B] DSP56001 UM fig. A-2, tableaux A-6 à A-14). NeoST comptait 14 horloges par tour (28 Tc), la table de Moira pour un cycle de 32 bits à deux horloges : 34 mots écrasés, DSP bloqué dans la ROM, écran blanc. Le port est de 8 bits (DSACK0, [B] schéma rév. A feuilles 11 et 13, Service Guide § 2.1.8.5), chaque octet un cycle asynchrone d'au moins trois horloges ([B] MC68030 UM § 7.2.8). À trois horloges, la ROM suit, mais les `move.w (a2)+,(a3)` déroulés qui suivent (24 Tc) écrasent deux mots dans la boucle DSP de 26 Tc (P:$25A8) : d'où une attente par octet, [F], la plus petite que tolère ce titre. Après : 0 écrasement, la démo défile (croix Lazer, cercles). Hatari a03cd7c3 simule le chargement par la ROM et compte 60 horloges par tour. | `Cpu68k.cpp` `dspHostCycles` ; [guide](FALCON_BRINGUP.md#port-hôte-vu-du-68030) ; cas 5 de `run_falcon_dsp.py`. Recette : `neost-headless roms/tos404.img --machine falcon --mem 4m --monitor rgb --no-disk --gemdos DIR --gemdos-ro --auto 'C:\PRG' --frames 3600`, `NEOST_DSP_TRACE=99999999999999:0` compte les « host TX overrun ». |
 | **Autowaschen Verboten** (Lazer, démo Falcon libre, `UNGTO.PRG` ; 2026-12-04) | ✅ **CORRIGÉ, même cause que Warum** (même chargeur, même émetteur d'échantillons) : 34 mots écrasés au bootstrap avant, 0 après. Il lui faut aussi le lecteur courant du disque GEMDOS sous TOS 4 (branche ttf-demos, `57bbde28`) : sans lui, `Fopen("ungto\knob.mod")` relatif part vers A:, le module n'est pas chargé et le programme saute dans de la mémoire vide (3 bombes vers la trame 2015). Avec les deux : damier, titre, comme Hatari. | Idem Warum. |
@@ -1347,51 +1347,68 @@ carte non régénérée.
 
 Critère fixé par l'auteur : les profils TT030 et Falcon030 seront présentables « quand le TT
 et le Falcon lanceront sans erreurs des démos rasters complexes ». Corpus, URL et SHA-256 :
-`docs/TEST_SOFTWARE.md` § *Démos Falcon et TT*. Lancement : disque GEMDOS hôte et `--auto`,
-TOS 4.04, 4 Mio, RGB, bureau de départ en ST basse par une NVRAM `$00A2` (comme l'INF
-intégré de Hatari ; avec le mode d'usine 640 × 400 entrelacé, Are You Experienced? rend
-aussitôt la main) pour le Falcon ; TOS 3.06 UK, 4 + 4 Mio de TT-RAM, Espace à la trame 800
-pour le TT. Hatari a03cd7c3 lancé de même (`--harddrive`, `--auto`, touches par `--cmd-fifo`).
-Hatari rend le VIDEL et la vidéo du TT d'un bloc à la VBL : sur un effet de balayage il
-n'est pas la référence. Les verdicts « OK » se jugent sur la cohérence de l'image (pas de
-déchirure, dégradés continus, texte lisible) aux trames capturées (toutes les 600 trames
-de 1200 à 6000), grade F faute de capture d'un Falcon ou d'un TT réel ; Chipo Django 1 a
-en plus le rendu STE de NeoST pour référence.
+`docs/TEST_SOFTWARE.md` § *Démos Falcon et TT*. Lancement : disque GEMDOS hôte et `--auto`.
+Falcon : TOS 4.04, 4 Mio, RGB, bureau de départ en ST basse par une NVRAM `$00A2` (comme
+l'INF intégré de Hatari ; avec le mode d'usine 640 × 400 entrelacé, Are You Experienced?
+rend aussitôt la main). TT : TOS 3.06 UK, 4 + 4 Mio de TT-RAM, Espace à la trame 800.
+Hatari a03cd7c3 lancé de même (`--harddrive`, `--auto`, touches par `--cmd-fifo`). Hatari
+rend le VIDEL et la vidéo du TT d'un bloc à la VBL : sur un effet de balayage il n'est pas
+la référence. Captures NeoST toutes les 600 trames de 1 200 à 6 000 (200 ou 300 pour les
+titres revus de près), Hatari à 5 instants ; verdicts sur la cohérence de l'image (pas de
+déchirure, dégradés continus, texte lisible) et sur l'enchaînement des écrans comparé à
+Hatari, grade F faute de capture d'un Falcon ou d'un TT réel. NeoST présente une ligne
+source par rangée : un mode à lignes doublées (VMD bit 0) sort à demi-hauteur (420 × 141
+pour in2ition, 419 × 140 pour Whirlpool), Hatari à hauteur doublée ; ce n'est pas un écart
+de contenu.
 
-Défauts corrigés :
+Défauts corrigés sur la branche des démos :
 
-1. **Lecteur courant du disque GEMDOS sous TOS 4** (`57bbde28`). TOS 4.02/4.04 ne tient
+1. **Lecteur courant du disque GEMDOS sous TOS 4** (`57bbde28`) : TOS 4.02/4.04 ne tient
    pas `p_curdrv` (`$37`) dans la basepage ; NeoST le lisait et envoyait les ouvertures
    relatives d'un programme lancé de C: vers A:. Cas `tos4-relative-open` du banc.
 2. **Largeur présentée par le VIDEL** (`646c7c2a`) : 1 024 → 2 048 pixels pour
    « 1600 x 600 ». Cas selftest « 1600x600 ».
 
-| Titre | NeoST | Hatari a03cd7c3 |
+Le coût du port hôte du DSP (8 bits, quatre horloges par octet) est fusionné depuis la branche
+`host` (`64768706`) : Hmmm, Warum, Autowaschen Verboten, Papa Was A Bladerunner, EKO System
+et Sonolumineszenz en dépendaient.
+
+| Titre | NeoST (`08b842c3`) | Hatari a03cd7c3 |
 |---|---|---|
-| Chipo Django 1 (Rabenauge) | ✅ rasters Timer B en palette ST : logo sur fond noir, bande bleue sous la liste, défileur à rasters ; identique au rendu STE de NeoST | ❌ fond entièrement bleu (sa table de compatibilité le note) |
-| Enraged (Avena & Digital Chaos), Espace | ✅ plasmas pleins, damier, logo | ❌ plasmas en bandes dédoublées (« updated only in narrow strips ») |
+| Chipo Django 1 (Rabenauge) | ✅ rasters Timer B en palette ST : logo sur noir, bande bleue sous la liste, défileur à rasters ; identique au rendu STE de NeoST | ❌ fond entièrement bleu (sa table de compatibilité le note) |
+| Enraged (Avena & Digital Chaos), Espace | ✅ plasmas pleins, damier, logos | ❌ plasmas en bandes dédoublées (« updated only in narrow strips ») |
+| Whirlpool 128k (Extream) | ✅ logo puis tunnels et plasmas radiaux lisses (419 × 140, lignes doublées) | ❌ mêmes effets zébrés de raies verticales d'un pixel |
 | TT-Highres (tSCc, TT VGA) | ✅ palette par ligne : images cohérentes, deux trames moyennées propres ; fines stries dans le ciel non tranchées | ❌ images lacérées |
-| 1600 x 600 (Archangel), deux touches | ✅ après défaut 2 : 1 680 × 605, 5 × 3 images | sort au bureau après une touche (non poursuivi) |
-| Are You Experienced? (EKO) | ✅ après défaut 1 | ✅ |
-| Electric Night (Dune) | ✅ après défaut 1 | ✅ |
-| in2ition (Mystic Bytes) | tourne après défaut 1, non jugé finement | tourne |
-| Joy (New Beat) | tourne, non jugé finement | tourne |
-| Obnoxious (Inter) | tourne (logos, fil de fer, image) | noir puis partiel |
-| Yepyha (Toons) | tourne après défaut 1 | tourne |
-| Beams (tSCc) | tourne | tourne |
-| Delta (Lineout), touche 1 | tourne jusqu'au second menu (a, b, c) | menu |
+| 1600 x 600 (Archangel), deux touches | ✅ 1 680 × 605, 5 × 3 images de 320 × 200 | sort au bureau après une touche (non poursuivi) |
+| Are You Experienced? (EKO) | ✅ enchaînement de Hatari (Ranma, logo, texte rouge, vaisseaux) | ✅ |
+| Electric Night (Dune) | ✅ mêmes écrans, plus loin que Hatari à trame égale | ✅ |
+| Hmmm (Escape) | ✅ étoiles, « break in line » | ✅ |
+| EKO System | ✅ salle 3D, z-buffer, blobs | ✅ |
+| Papa Was A Bladerunner (EKO) | ✅ intro, cube texturé, défilé de cubes | ✅ |
+| Sonolumineszenz 1.2 (Avena), Espace | ✅ paysage, poissons, baleine, période blanche (notée aussi par Hatari), logo Avena | ✅ |
+| Warum, Autowaschen Verboten (Lazer) | ✅ logo Lazer, cercles, fil de fer ; damier et titre | ✅ |
+| Agony (DNT Crew), « spread.ntk » tapé | ✅ « presents », logo en flammes, crédits, dégradés (jusqu'à 5 000) | VFC incomplet selon sa table |
+| Yepyha (Toons) | ✅ neige, logo Toons, ballons, salle en fil de fer, escargot (jusqu'à 4 800) | ✅ |
+| in2ition (Mystic Bytes, FPU) | ✅ mêmes écrans (logo, bokeh, titres) | ✅ |
+| Joy (New Beat) | ✅ logos New Beat et Joy animés | ✅ |
+| Obnoxious (Inter) | ✅ logos, fil de fer, image, rayons | noir puis partiel |
+| Beams (tSCc) | ✅ = Hatari | ✅ |
+| 124 Beers Later (Trio, VGA) | ✅ logo Trio, images | ✅ |
+| Chaos A.D. (DNT Crew), touche F | démarre (disquette, « here it is »), non jugé au-delà | |
+| Delta (Lineout), touche 1 | reste au second menu (« choose a, b or c ») malgré « a » | menu |
+| Lockup (Mystic Bytes) | ❌ « launching » puis noir, aussi avec 14 Mio ; tournait sur `57bbde28` avant la fusion de `67c9eae0` | ❌ « launching » puis noir |
 | Glasstro, 256MBROT (tSCc, TT) | ✅ = Hatari | ✅ |
 | Dynamite (Unit 17, TT) | tourne ; barres vertes en bas d'écran que Hatari n'affiche pas, non tranché | tourne |
-| Monscape (Escape, TT ECL) | FIDÈLE (ci-dessus) : tourne depuis `AUTO` | idem |
-| Lockup (Mystic Bytes) | ❌ tournait sur `57bbde28` (anneaux, logos) ; depuis la fusion de `67c9eae0` : retour au bureau après « launching » (bureau ST basse), ou « launching » figé, le DSP bouclant en P:$002F-$0030 sur le SSI et le 68030 attendant TXDE (bureau NVRAM 640 × 400) | noir (14 Mio requis selon sa table) |
-| 124 Beers Later (Trio, VGA) | tourne (logo, rotozoom, plans) | tourne |
-| Elegant Machinery (Evolution, TT, 16 Mio de TT-RAM) | logo puis noir | idem |
-| Hmmm, Warum, Autowaschen Verboten, Whirlpool, Papa Was A Bladerunner, Sonolumineszenz, EKO System | ❌ bloqués par le port hôte du DSP (mots écrasés, `NEOST_DSP_TRACE` : « host TX overrun » pour Sono, Whirlpool, Papa ; chargeur aveugle de Warum) : TODO « Port hôte du DSP » | ✅ |
-| Lost Blubb, X-tasie, Chaos A.D., Agony | non jugés : menus à la souris ou au clavier | |
+| Monscape (Escape, TT ECL) | FIDÈLE (rangée du tableau de tête) : tourne depuis `AUTO` | idem |
+| Elegant Machinery (Evolution, TT, 16 Mio de TT-RAM) | logo puis noir jusqu'à 12 000 trames, touche sans effet | idem |
 | TT-Noise (KÜA, TT) | écran gris = Hatari, non jugé | |
+| Lost Blubb, X-tasie | non jugés : menus à la souris | |
 
-Verdict sur le critère, au 2026-12-04 : **partiellement atteint**. Les effets de balayage
-essayés (rasters Timer B en palette ST, palette par ligne du TT, plasmas d'Enraged,
-1 600 pixels) sont rendus de façon cohérente, là où Hatari échoue sur trois d'entre eux ;
-mais sept titres du corpus restent bloqués par le port hôte du DSP, et aucun verdict n'est
-adossé à une capture de matériel réel.
+Verdict sur le critère, au 2026-12-04 : **largement mais pas entièrement atteint**. Sur
+29 titres essayés, 21 enchaînent leurs écrans sans défaut visible aux trames capturées, dont
+cinq effets de balayage (rasters Timer B, palette par ligne du TT, plasmas d'Enraged, tunnels
+de Whirlpool, 1 600 pixels) que Hatari rend faux. Restent : Lockup (régression non
+expliquée), Delta (menu), Elegant Machinery (écran noir, comme Hatari), quatre titres non
+pilotés ou non jugés. Aucun verdict n'est adossé à une capture de matériel réel ; les
+cycles de bus du 68030 du Falcon (TODO « Cycles de bus du 68030 sur le Falcon ») ne sont pas
+comptés et aucune démo du corpus n'en a montré d'effet visible.
