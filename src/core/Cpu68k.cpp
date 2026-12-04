@@ -132,6 +132,16 @@ struct CpuState {
     // Transitoire à l'intérieur d'une instruction, hors état (remis à zéro au chargement).
     uint32_t    dspNextAddr  = 0;
     moira::i64  dspStamp     = -1;
+    // Cycles de bus du 68030 (NeostMoira::bus030Cycle) : vrai sur TT et Falcon. Le reste
+    // décrit le dernier cycle physique, pour reconnaître la suite d'un même opérande (second
+    // mot d'un mot long sur port de 16 bits, battement de rafale). Transitoire à l'intérieur
+    // d'une instruction, hors état comme dspStamp.
+    bool        bus030       = false;
+    uint64_t    instrSeq     = 0;         // incrémenté avant chaque execute()
+    uint64_t    b030Seq      = 0;
+    uint32_t    b030Next     = 0;         // adresse qui prolongerait le dernier cycle
+    moira::i64  b030Stamp    = -1;        // horloge du cœur à la fin du dernier cycle
+    uint8_t     b030Kind     = 0;         // 1 lecture, 2 écriture, 3 lecture du flux d'instructions
 };
 
 namespace {
@@ -349,6 +359,7 @@ public:
         const auto coprocessor = g_cur->fpu68881 ? moira::CPModel::M68881 : moira::CPModel::M68882;
         setCPModel(tt || falconFpu ? coprocessor : moira::CPModel::NONE);
         setModel(machineHas68030(g_cur->bus->machine) ? moira::CPUModel::M68030 : moira::CPUModel::M68000);
+        g_cur->bus030 = machineHas68030(g_cur->bus->machine);
         // [B] Atari TT030 Computer Field Service Manual C302483-001 rév. B, §2.2.1.
         // Le 68030 de production tourne à 32 MHz. L'ordonnanceur garde
         // son unité ST de 8 MHz ; le rapport ne décrit pas les états d'attente.
@@ -776,8 +787,11 @@ public:
     //   port à trois horloges en ajoutent 4. Total : 11 horloges, soit 22 Tc, trop peu pour
     //   la boucle DSP. Il manque au moins deux attentes par mot, en DRAM ou au port. NeoST
     //   les met au port, seul endroit qui ne touche pas le reste du Falcon : Moira compte 8
-    //   horloges, plus 2 × 4 − 2, soit 14 horloges ou 28 Tc. Tranché par : les équations de
-    //   U44/U67/U68, ou une boucle `move.l (a0)+,$ffffa204.w` chronométrée sur un Falcon.
+    //   horloges, plus 2 × 4 − 2, soit 14 horloges ou 28 Tc. Depuis que la ST-RAM paie ses
+    //   4 horloges (bus030Cycle), l'essai à trois horloges par octet perd encore des mots au
+    //   cas 5 de run_falcon_dsp.py (2026-12-04) : l'attente reste au port. Tranché par : les
+    //   équations de U44/U67/U68, ou une boucle `move.l (a0)+,$ffffa204.w` chronométrée sur
+    //   un Falcon.
     //   [D] Hatari falcon/dsp.c:871,897 @ a03cd7c3 ajoute M68000_WaitState(4) par octet après
     //   le premier ; son profileur y mesure 11,6 horloges par `move.w (a1)+,(a3)` en cache
     //   (Hmmm) et 21 par `move.l d0,$ffffa204.w` (Warum).
@@ -801,17 +815,146 @@ public:
         g_cur->dspNextAddr = a + moira::u32(bytes);
         g_cur->dspStamp = getClock();
     }
+    // ---- Cycles de bus du 68030 (TT, Falcon) : durée de chaque cycle physique ----
+    // Ce que Moira compte. [B] MC68030 User's Manual, 3e éd. (1990), § 11.3.1 et 11.3.3 : les
+    //   tables d'instructions (§ 11.6) supposent que tout cycle de bus dure deux horloges, sur
+    //   un port de 32 bits. Moira date l'instruction par cette table, en fin d'instruction
+    //   (CYCLES_68020), plus une pénalité par mot long d'instructions lu hors du cache : 2
+    //   horloges, et 4 de plus sur un port étroit, soit 3 par mot (MoiraDataflow_cpp.h,
+    //   readInstr). Un opérande de données n'y coûte rien de plus que ses 2 horloges, quelle
+    //   que soit sa largeur, et les rafales de remplissage ne coûtent rien.
+    // Ce qu'il faut ajouter. [B] UM § 11.5 : les attentes d'un cycle de données s'ajoutent au
+    //   temps de l'instruction, une par horloge. bus030Cycle compte donc, pour chaque cycle
+    //   physique, sa durée réelle moins ce que la table en a déjà compté : 2 pour le premier
+    //   cycle d'un opérande, 0 pour sa suite (second mot d'un mot long sur un port de 16 bits,
+    //   octets d'un port de 8 bits), 3 pour un mot d'instructions sur port étroit, 2 pour un
+    //   mot long d'instructions sur port de 32 bits, 0 pour un battement de rafale.
+    // [F] Recouvrement. [B] UM § 11.2.5.2 et 11.5 règle 3a : une écriture passe par un tampon
+    //   et ses attentes vont à la queue de l'instruction, que la suivante peut recouvrir.
+    //   NeoST les compte en entier, comme Moira ne compte aucun recouvrement : majorant de la
+    //   durée d'une écriture suivie de calcul interne. Tranché par : une boucle d'écritures
+    //   suivies d'instructions internes chronométrée sur la machine.
+    // [F] Suite d'opérande. Le cycle qui prolonge le précédent (même instruction, adresse
+    //   suivante, même sens, horloge inchangée) en est la suite. Un MOVEM.W de deux mots
+    //   consécutifs sur port de 16 bits se lit donc comme un mot long : 2 horloges de trop par
+    //   mot après le premier. Tranché par : la taille de l'opérande, que les crochets du cœur
+    //   ne transmettent pas (option MOIRA_REPORT_BUS_ACCESS éteinte).
+    // [D] Hatari cpu/newcpu.c:9665-9900 @ a03cd7c3 (mem_access_delay_*_ce020, --cpu-exact) :
+    //   ST-RAM (CE_MEMBANK_CHIP16, y compris sur TT, cpu/memory.c:1640) alignée sur 4 puis 3
+    //   horloges par mot (cpu/custom.c:271-365) ; ROM, E/S et TT-RAM 3 horloges par cycle
+    //   (CPU020_MEM_CYCLE, cpu/newcpu.h:137). Plus rapide que le Service Guide du Falcon, et
+    //   la ST-RAM du TT y fait 16 bits contre 32 au manuel TT : non suivi.
+    // Paiement AVANT l'accès, comme le port hôte du DSP : le périphérique voit l'accès à la
+    //   fin de son cycle. Le reste de l'instruction reste compté en bloc à la fin.
+    // Les attentes propres à une puce (MFP, PSG, ACIA, port hôte du DSP) s'ajoutent à part
+    //   (addMfpWaitCycles…, dspHostCycles) ; la contention vidéo de la ST-RAM du Falcon n'est
+    //   pas modélisée ([B] Service Guide § 2.1.8 : la vidéo insère des attentes en tenant
+    //   DTACK ; leur nombre dépend du débit du VIDEL, [F]).
+    enum class Bus030Region : uint8_t { StRam, TtRam, Rom, Io };
+    Bus030Region bus030Region(moira::u32 a) const {
+        const auto& bus = *g_cur->bus;
+        a = bus.normalizeAddress(a);
+        if (a < bus.ram.size()) return Bus030Region::StRam;
+        if (a - Bus::kTtRamBase < bus.ttRam.size()) return Bus030Region::TtRam;
+        if (a - bus.romBase < bus.romWindowSize()) return Bus030Region::Rom;
+        return Bus030Region::Io;
+    }
+    // Durée en horloges du 68030 d'un cycle physique, attente du créneau comprise.
+    int bus030Clocks(Bus030Region r, bool burstBeat) const {
+        if (g_cur->bus->machine == MachineType::Falcon) {
+            // [B] Atari Falcon030 Service Guide C303062-001 (oct. 1992), § 2.1.4 : « On-board
+            //   accesses to RAM are usually four clock cycles long » ; § 2.1.9 : l'interrupteur
+            //   U56-1 choisit 0 ou 1 attente pour la DRAM. Quatre horloges = le cycle asynchrone
+            //   de trois horloges ([B] MC68030 UM § 7.2.8) et une attente. Schéma rév. A
+            //   feuille 11 : STERM tirée au +5 V par R199, aucun cycle synchrone.
+            // [F] ROM : 4. [B] Service Guide § 2.1.3 : ROM de 125 ns sur 16 bits ; § 2.1.9 :
+            //   U56-3/4 choisissent 0, 1 ou 2 attentes, position d'usine non dite. [B] MC68030
+            //   Data Sheet (1991), spécifications 6 et 27 à 20 MHz (25 ns et 4 ns) et UM
+            //   § 7.3.1 (donnée prise à la fin de S4, 2,5 horloges après S0) : sans attente, à
+            //   16 MHz, 156 − 25 − 4 = 127 ns, moins le décodage et les tampons, ne suffisent
+            //   pas à une ROM de 125 ns ; une attente au moins. Tranché par : la position de
+            //   U56-3/4 sur une carte, ou une boucle de lectures en ROM chronométrée.
+            // [F] E/S (COMBEL, VIDEL, MFP, PSG, IDE, cartouche) : 4, comme la DRAM. Aucun
+            //   document ne donne le délai de DSACK des puces décodées par U44/U63. Tranché
+            //   par : les équations des GAL U44/U63 ou une boucle d'accès chronométrée.
+            // [F] Processeur à 8 MHz ($FF8007 bit 0 à 0) : 3 horloges, le minimum du cycle
+            //   asynchrone ; les 250 ns de la DRAM y tiennent en deux horloges.
+            return g_cur->cpuMul == 1 ? 3 : 4;
+        }
+        // TT030, processeur à 32 MHz : une horloge = 31,25 ns.
+        switch (r) {
+        case Bus030Region::StRam: {
+            // [B] Atari TT030 Field Service Manual rév. B, § 2.2.4, et TT030 Hardware Reference
+            //   Manual (juin 1990), § II.4 : la ST-RAM est partagée entre le processeur et la
+            //   vidéo par tranches de 250 ns ; pendant l'affichage le processeur attend la
+            //   tranche suivante. 250 ns = 8 horloges.
+            // [F] Tranches alternées en permanence (comme le MMU du ST), créneau du processeur
+            //   sur la première moitié de chaque période de 500 ns de l'horloge de bus : le
+            //   cycle attend le début de son créneau et dure la tranche entière. Hors
+            //   affichage, le texte laisse entendre que le processeur peut prendre deux
+            //   tranches de suite ; non modélisé. La phase est lue sur l'horloge du cœur, en
+            //   retard du temps de table de l'instruction en cours (compté à sa fin). Tranché
+            //   par : le chronogramme du MCU, ou
+            //   une boucle de lectures en ST-RAM chronométrée bordure contre affichage.
+            const int phase = int((getClock() + g_cur->cpuBias) & 15);
+            return ((16 - phase) & 15) + 8;
+        }
+        case Bus030Region::TtRam:
+            // [B] Manuel TT § II.4 : DRAM de 100 ns en mode quartet, pour les rafales.
+            // [F] 4 horloges le premier mot long, 2 par battement de rafale : un cycle
+            //   synchrone de 2 horloges ([B] UM § 7.3.4) ne laisse que 47 ns entre l'adresse
+            //   et la prise de la donnée ; il faut des attentes devant une DRAM de 100 ns,
+            //   qui ne figurent nulle part (XSTERM passe par les PAL U111/U112, feuille 1 du
+            //   schéma C301762-001, équations absentes). Tranché par : ces équations, ou une
+            //   boucle chronométrée en TT-RAM.
+            return burstBeat ? 2 : 4;
+        case Bus030Region::Rom:
+            // [B] Field Service Manual § 3 (test des ROM) : le MCU met une attente sur les
+            //   lectures de ROM, qu'un bit peut ôter. [F] Base de 3 horloges (cycle
+            //   asynchrone) : 4. Tranché par : le registre du MCU et sa valeur sous TOS.
+            return 4;
+        case Bus030Region::Io:
+        default:
+            // [F] E/S ST et TT, sur le bus de 16 bits à 16 MHz (CLK16E) : un cycle de
+            //   125 ns, 4 horloges. Tranché par : une boucle d'accès chronométrée sur un TT.
+            return 4;
+        }
+    }
+    void bus030Cycle(moira::u32 a, int bytes, bool write) const {
+        CpuState& s = *g_cur;
+        const bool fetch = !write && instrStreamRead();
+        const uint8_t kind = write ? 2 : fetch ? 3 : 1;
+        const Bus030Region r = bus030Region(a);
+        const bool cont = s.b030Seq == s.instrSeq && s.b030Kind == kind && getClock() == s.b030Stamp;
+        // Suite d'un opérande ou d'un mot long d'instructions sur port étroit : adresse qui suit.
+        const bool next = cont && a == s.b030Next;
+        // Battement de rafale (TT-RAM seule, cf. cback) : même ligne de 16 octets, mot long.
+        const bool beat = cont && bytes == 4 && r == Bus030Region::TtRam
+                       && (a & ~15u) == ((s.b030Next - 4) & ~15u);
+        const int clocks = bus030Clocks(r, beat);
+        int counted;                       // horloges déjà comptées par Moira pour ce cycle
+        if (beat) counted = 0;
+        else if (fetch) counted = bytes == 4 ? 2 : 3;
+        else counted = next ? 0 : 2;
+        const int extra = clocks - counted;
+        if (extra > 0) const_cast<NeostMoira*>(this)->sync(extra);
+        s.b030Seq = s.instrSeq; s.b030Kind = kind;
+        s.b030Next = a + moira::u32(bytes);
+        s.b030Stamp = getClock();
+    }
+
     moira::u8 readDspHost8(moira::u32 a) const { dspHostCycles(a, 1); const moira::u8 v = g_cur->bus->read8(a); dspHostDone(a, 1); return v; }
     moira::u16 readDspHost16(moira::u32 a) const { dspHostCycles(a, 2); const moira::u16 v = g_cur->bus->read16(a); dspHostDone(a, 2); return v; }
 
-    moira::u8  read8 (moira::u32 a) const override { if (g_cur->bus->busFaultN(a, 1, false) && faultOrHalt(a, false, false, 1)) return 0; moira::u8 v; if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) v = moira::u8(readMste16Mhz(a, 1)); else if (falconDspHost(a)) v = readDspHost8(a); else { if (g_busDiagPage >= 0) busDiag('r', a, getClock()); v = g_cur->bus->read8(a); } latchDb8(v); udsDone(a, 1); return v; }
-    moira::u16 read16(moira::u32 a) const override { if (g_cur->bus->busFaultN(a, 2, false) && faultOrHalt(a, false, false, 2)) return 0; moira::u16 v; if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) v = readMste16Mhz(a, 2); else if (falconDspHost(a)) v = readDspHost16(a); else { if (g_busDiagPage >= 0) busDiag('R', a, getClock()); v = g_cur->bus->read16(a); } latchDb(v); udsDone(a, 2); return v; }
-    void write8 (moira::u32 a, moira::u8  v) const override { if (g_cur->bus->busFaultN(a, 1, true)) { if (faultOrHalt(a, true, false, 1)) return; } latchDb8(v); if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) { writeMste16Mhz(a, 1, v); udsDone(a, 1); return; } if (falconDspHost(a)) { dspHostCycles(a, 1); g_cur->bus->write8(a, v); dspHostDone(a, 1); } else g_cur->bus->write8(a, v); udsDone(a, 1); }
-    void write16(moira::u32 a, moira::u16 v) const override { if (g_cur->bus->busFaultN(a, 2, true)) { if (faultOrHalt(a, true, false, 2)) return; } latchDb(v); if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) { writeMste16Mhz(a, 2, v); udsDone(a, 2); return; } if (falconDspHost(a)) { dspHostCycles(a, 2); g_cur->bus->write16(a, v); dspHostDone(a, 2); } else g_cur->bus->write16(a, v); udsDone(a, 2); }
+    moira::u8  read8 (moira::u32 a) const override { if (g_cur->bus->busFaultN(a, 1, false) && faultOrHalt(a, false, false, 1)) return 0; moira::u8 v; if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) v = moira::u8(readMste16Mhz(a, 1)); else if (falconDspHost(a)) v = readDspHost8(a); else { if (g_busDiagPage >= 0) busDiag('r', a, getClock()); if (g_cur->bus030) bus030Cycle(a, 1, false); v = g_cur->bus->read8(a); } latchDb8(v); udsDone(a, 1); return v; }
+    moira::u16 read16(moira::u32 a) const override { if (g_cur->bus->busFaultN(a, 2, false) && faultOrHalt(a, false, false, 2)) return 0; moira::u16 v; if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) v = readMste16Mhz(a, 2); else if (falconDspHost(a)) v = readDspHost16(a); else { if (g_busDiagPage >= 0) busDiag('R', a, getClock()); if (g_cur->bus030) bus030Cycle(a, 2, false); v = g_cur->bus->read16(a); } latchDb(v); udsDone(a, 2); return v; }
+    void write8 (moira::u32 a, moira::u8  v) const override { if (g_cur->bus->busFaultN(a, 1, true)) { if (faultOrHalt(a, true, false, 1)) return; } latchDb8(v); if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) { writeMste16Mhz(a, 1, v); udsDone(a, 1); return; } if (falconDspHost(a)) { dspHostCycles(a, 1); g_cur->bus->write8(a, v); dspHostDone(a, 1); } else { if (g_cur->bus030) bus030Cycle(a, 1, true); g_cur->bus->write8(a, v); } udsDone(a, 1); }
+    void write16(moira::u32 a, moira::u16 v) const override { if (g_cur->bus->busFaultN(a, 2, true)) { if (faultOrHalt(a, true, false, 2)) return; } latchDb(v); if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) { writeMste16Mhz(a, 2, v); udsDone(a, 2); return; } if (falconDspHost(a)) { dspHostCycles(a, 2); g_cur->bus->write16(a, v); dspHostDone(a, 2); } else { if (g_cur->bus030) bus030Cycle(a, 2, true); g_cur->bus->write16(a, v); } udsDone(a, 2); }
     moira::u32 read32(moira::u32 addr) const override {
         if (getModel() == moira::CPUModel::M68030) {
             if (g_cur->bus->busFaultN(addr, 4, false) && faultOrHalt(addr, false, false, 4)) return 0;
             // dsack() rend un port de 8 bits pour le DSP : Moira n'y fait pas de cycle long.
+            bus030Cycle(addr, 4, false);
             const auto value = g_cur->bus->read32(addr);
             latchDb(moira::u16(value));
             return value;
@@ -823,6 +966,7 @@ public:
         if (getModel() == moira::CPUModel::M68030) {
             if (g_cur->bus->busFaultN(addr, 4, true) && faultOrHalt(addr, true, false, 4)) return;
             latchDb(moira::u16(value));
+            bus030Cycle(addr, 4, true);
             g_cur->bus->write32(addr, value);
             return;
         }
@@ -1687,6 +1831,7 @@ int Cpu68k::run(int cycles) {
             }
         }
         if (state_->execHooks) state_->traceEmitted = false;   // Tracer et carte de chaleur
+        ++state_->instrSeq;                                // cycles de bus du 68030 (bus030Cycle)
         {
             state_->inExecute = true;
             struct ExecGuard { bool& f; ~ExecGuard() { f = false; } } execGuard{state_->inExecute};

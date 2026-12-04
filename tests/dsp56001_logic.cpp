@@ -1229,9 +1229,11 @@ void testFalconHostBusCycles() {
     m.bus.dspSync = sync;
     check("hôte 68030 : PC au bout du programme", m.cpu.pc() & 0xFFFFFF, 0xE0004C);
     check("hôte 68030 : CPU à 8 MHz au reset", m.bus.falconBusControl() & 1, 0);
-    check("hôte 68030 : octet du port, 4 horloges (+2 sur la table)", uint64_t((t[4] - t[3]) - (t[1] - t[0])), 2);
-    check("hôte 68030 : mot long, 4 octets × 4 horloges (+14)", uint64_t((t[5] - t[4]) - (t[2] - t[1])), 14);
-    check("hôte 68030 : mot, 2 octets × 4 horloges (+6)", uint64_t((t[6] - t[5]) - (t[3] - t[2])), 6);
+    // Référence : la même instruction vers la ST-RAM, dont le cycle dure 3 horloges à 8 MHz
+    // (NeostMoira::bus030Cycle) : octet +1, mot +1, mot long (deux cycles) +4 sur la table.
+    check("hôte 68030 : octet du port, 4 horloges (+2 sur la table, RAM +1)", uint64_t((t[4] - t[3]) - (t[1] - t[0])), 1);
+    check("hôte 68030 : mot long, 4 octets × 4 horloges (+14, RAM +4)", uint64_t((t[5] - t[4]) - (t[2] - t[1])), 10);
+    check("hôte 68030 : mot, 2 octets × 4 horloges (+6, RAM +1)", uint64_t((t[6] - t[5]) - (t[3] - t[2])), 5);
     // Une synchronisation par octet, datée à la fin de son cycle depuis le début de
     // l'instruction : ISR +2 ; $A204, TXH, TXM, TXL +2, +6, +10, +14 ; TXM, TXL +2, +6.
     const int64_t want[] = { t[3] + 2, t[4] + 2, t[4] + 6, t[4] + 10, t[4] + 14, t[5] + 2, t[5] + 6 };

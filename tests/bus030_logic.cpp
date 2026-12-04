@@ -1,0 +1,142 @@
+// Cycles de bus du 68030 sur Falcon et TT (Cpu68k.cpp, NeostMoira::bus030Cycle).
+// Moira compte la table du MC68030 UM § 11.6, où chaque cycle de bus dure deux horloges
+// sur un port de 32 bits ; l'adaptateur ajoute la durée réelle de chaque cycle physique.
+// Le banc compare deux instructions de même longueur, caches coupés (CACR nul au reset),
+// programme en ROM : seul le cycle de données diffère.
+// Falcon : port de 16 bits, cycle asynchrone de 4 horloges à 16 MHz ([B] Service Guide
+//   § 2.1.4), 3 à 8 MHz ([F]). Un mot long y fait deux cycles, un mot un seul.
+// TT : la ST-RAM attend son créneau de 250 ns ([B] manuel TT § II.4), la TT-RAM non.
+#include "core/Machine.hpp"
+#include <cstdio>
+#include <vector>
+
+namespace {
+int g_fail = 0;
+void expect(bool ok, const char* label, long long got) {
+    if (!ok) { ++g_fail; std::fprintf(stderr, "[bus030] FAIL: %s (got %lld)\n", label, got); }
+}
+std::vector<uint8_t> romWith(std::initializer_list<uint16_t> prog) {
+    std::vector<uint8_t> rom(512 * 1024, 0xFF);
+    std::size_t at = 0;
+    auto word = [&](uint16_t v) { rom[at++] = uint8_t(v >> 8); rom[at++] = uint8_t(v); };
+    word(0x0000); word(0x8000); word(0x00E0); word(0x0030);   // SSP = $8000, PC = $E00030
+    while (at < 0x30) word(0);
+    for (uint16_t v : prog) word(v);
+    return rom;
+}
+// Durées (cycles de l'ordonnanceur, 8 MHz) des `n` instructions suivantes.
+std::vector<int64_t> stepTimes(Machine& m, int n) {
+    std::vector<int64_t> d;
+    for (int i = 0; i < n; ++i) {
+        const int64_t t = m.sched.now();
+        m.stepInstruction();
+        d.push_back(m.sched.now() - t);
+    }
+    return d;
+}
+
+void testFalcon() {
+    // Chaque paire : TST.W (A0) puis TST.L (A0), ST-RAM puis ROM. NOP intercalés pour que
+    // chaque instruction mesurée commence un mot long de code (même coût de prélecture).
+    Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
+    m.bus.rom = romWith({
+        0x46FC, 0x2700,                     // E00030 move #$2700,sr
+        0x41F8, 0x1000,                     // E00034 lea $1000.w,a0
+        0x43F9, 0x00E0, 0x0100,             // E00038 lea $E00100,a1
+        0x4E71,                             // E0003E nop
+        0x4A50, 0x4E71,                     // E00040 tst.w (a0) ; nop
+        0x4A90, 0x4E71,                     // E00044 tst.l (a0) ; nop
+        0x4A51, 0x4E71,                     // E00048 tst.w (a1) ; nop
+        0x4A91, 0x4E71,                     // E0004C tst.l (a1) ; nop
+        0x11FC, 0x0021, 0x8007,             // E00050 move.b #$21,$ffff8007.w (16 MHz)
+        0x4E71,                             // E00056 nop
+        0x4A50, 0x4E71,                     // E00058 tst.w (a0) ; nop
+        0x4A90, 0x4E71,                     // E0005C tst.l (a0) ; nop
+        0x4A51, 0x4E71,                     // E00060 tst.w (a1) ; nop
+        0x4A91, 0x4E71,                     // E00064 tst.l (a1) ; nop
+        0x60FE,                             // E00068 bra *
+    });
+    m.bus.romBase = 0xE00000;
+    m.freezeHostClocks();
+    m.reset();
+    stepTimes(m, 4);
+    const auto slow = stepTimes(m, 8);
+    expect((m.bus.falconBusControl() & 1) == 0, "Falcon : 8 MHz au reset", m.bus.falconBusControl());
+    // 8 MHz : un cycle de 3 horloges = 3 cycles d'ordonnanceur. Le second mot d'un mot long
+    // coûte 3 de plus que le mot seul (la table n'en compte qu'un).
+    expect(slow[2] - slow[0] == 3, "Falcon 8 MHz : TST.L (A0) - TST.W (A0) en ST-RAM = 3", slow[2] - slow[0]);
+    expect(slow[6] - slow[4] == 3, "Falcon 8 MHz : TST.L (A1) - TST.W (A1) en ROM = 3", slow[6] - slow[4]);
+    stepTimes(m, 2);
+    expect((m.bus.falconBusControl() & 1) == 1, "Falcon : 16 MHz après $FF8007", m.bus.falconBusControl());
+    const auto fast = stepTimes(m, 8);
+    // 16 MHz : 4 horloges = 2 cycles d'ordonnanceur.
+    expect(fast[2] - fast[0] == 2, "Falcon 16 MHz : TST.L (A0) - TST.W (A0) en ST-RAM = 4 horloges", fast[2] - fast[0]);
+    expect(fast[6] - fast[4] == 2, "Falcon 16 MHz : TST.L (A1) - TST.W (A1) en ROM = 4 horloges", fast[6] - fast[4]);
+}
+
+void testTt() {
+    // TST.L (A0) en ST-RAM contre TST.L (A1) en TT-RAM, quatre fois chacun.
+    Machine tt(2u << 20, CpuCore::Moira, MachineType::Tt);
+    tt.bus.rom = romWith({
+        0x46FC, 0x2700,                     // E00030 move #$2700,sr
+        0x41F8, 0x1000,                     // E00034 lea $1000.w,a0
+        0x43F9, 0x0100, 0x0000,             // E00038 lea $1000000,a1
+        0x4E71,                             // E0003E nop
+        0x4A90, 0x4E71, 0x4A90, 0x4E71, 0x4A90, 0x4E71, 0x4A90, 0x4E71,   // E00040
+        0x4A91, 0x4E71, 0x4A91, 0x4E71, 0x4A91, 0x4E71, 0x4A91, 0x4E71,   // E00050
+        0x60FE,
+    });
+    tt.bus.romBase = 0xE00000;
+    expect(tt.setTtRamSize(4u << 20), "TT : TT-RAM installée", 0);
+    tt.freezeHostClocks();
+    tt.reset();
+    stepTimes(tt, 4);
+    const auto d = stepTimes(tt, 16);
+    int64_t st = 0, fast = 0;
+    for (int i = 0; i < 8; i += 2) { st += d[i]; fast += d[8 + i]; }
+    // 32 MHz, 4 horloges par cycle d'ordonnanceur. TT-RAM : 4 horloges. ST-RAM : attente
+    // du créneau (0 à 15 horloges) puis 8 horloges, soit 4 à 19 horloges de plus par lecture.
+    // Les phases des quatre lectures sont fixées par le programme : l'encadrement 8-24 n'en
+    // admet qu'une partie, et rejette le modèle sans créneau (différence nulle).
+    expect(st - fast >= 4 * 2 && st - fast <= 4 * 6, "TT : 4 lectures en ST-RAM coûtent 8 à 24 cycles de bus de plus", st - fast);
+}
+}
+
+void testFalconCacheCase() {
+    // Patch NeoST de Moira (extern/moira/NEOST_VENDOR.md, 2026-12-04), caches actifs, second
+    // tour d'une boucle : aucun cycle de bus, seule la table compte.
+    // [B] MC68030 UM 3e éd. § 11.6.15 : BRA (Bcc pris) 6 horloges, cas cache.
+    // [B] UM § 11.4 règle 1c : fea (xxx).W (queue 2) servi par le cache de données, une
+    //   horloge de moins. Moira compte TST.W (xxx).W 6 : 5 avec la remise.
+    Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
+    m.bus.rom = romWith({
+        0x46FC, 0x2700,                     // E00030 move #$2700,sr
+        0x11FC, 0x0021, 0x8007,             // E00034 move.b #$21,$ffff8007.w (16 MHz)
+        0x203C, 0x0000, 0x0101,             // E0003A move.l #$0101,d0 (EI + ED)
+        0x4E7B, 0x0002,                     // E00040 movec d0,cacr
+        0x7201,                             // E00044 moveq #1,d1
+        0x4A78, 0x1000,                     // E00046 tst.w $1000.w
+        0x4A78, 0x1000,                     // E0004A tst.w $1000.w
+        0x6002,                             // E0004E bra.b E00052
+        0x4E71,                             // E00050 nop (sauté)
+        0x51C9, 0xFFF2,                     // E00052 dbf d1,E00046
+        0x60FE,                             // E00056 bra *
+    });
+    m.bus.romBase = 0xE00000;
+    m.freezeHostClocks();
+    m.reset();
+    stepTimes(m, 5 + 4);                     // préparation et premier tour (remplissage)
+    const auto d = stepTimes(m, 4);
+    expect(m.cpu.pc() == 0xE00056, "Falcon caches : sortie de boucle", m.cpu.pc());
+    // 16 MHz : 2 horloges par cycle d'ordonnanceur. Sans le patch : 6 + 6 et 10 horloges.
+    expect(d[0] + d[1] == 5, "Falcon caches : 2 x TST.W (xxx).W servis par le cache = 10 horloges", d[0] + d[1]);
+    expect(d[2] == 3, "Falcon caches : BRA.B = 6 horloges", d[2]);
+}
+
+int testBus030Cycles() {
+    g_fail = 0;
+    testFalcon();
+    testFalconCacheCase();
+    testTt();
+    return g_fail;
+}

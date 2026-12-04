@@ -894,7 +894,10 @@ def main() -> int:
         if 1 in cases:
             prg = d / "DSPTEST.PRG"
             write_prg(prg, assemble())
-            data = run_case(rom, {"AUTO/DSPTEST.PRG": prg.read_bytes()}, args.frames, MARKER, 20, d)
+            # Le programme finit vers la trame 1550 depuis les cycles de bus du 68030
+            # (2026-12-04 : ST-RAM et ROM à 4 horloges, le démarrage de TOS s'allonge).
+            data = run_case(rom, {"AUTO/DSPTEST.PRG": prg.read_bytes()}, max(args.frames, 2000),
+                            MARKER, 20, d)
             if data is None:
                 return 1
             magic, lock, *out = struct.unpack(">4sI3I", data)

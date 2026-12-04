@@ -44,7 +44,9 @@ int testTtCiin() {
     tt.bus.write32(0x800, 0x11223344u);
     auto runTo = [&](uint32_t pc) {
         tt.cpu.setBreakpoint(pc);
-        for (int i = 0; i < 40 && !tt.cpu.breakpointHit(); ++i) tt.cpu.run(100);
+        // Un seul quantum : cpu.run n'avance pas l'ordonnanceur, et une lecture du MFP dans
+        // un quantum suivant verrait un compteur daté de travers (artefact du banc).
+        for (int i = 0; i < 4 && !tt.cpu.breakpointHit(); ++i) tt.cpu.run(4000);
         const bool hit = tt.cpu.breakpointHit();
         tt.cpu.clearAllBreakpoints();
         tt.cpu.clearBreakpointHit();

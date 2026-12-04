@@ -58,7 +58,10 @@ def run(cmd, timeout=900):
 
 
 def hashes(out):
-    return {int(m.group(1)): m.group(2) for m in re.finditer(r"state-hash frame=(\d+) ([0-9a-f]+)", out)}
+    # « parked » : une instruction franchit la fin de trame (Machine::parkedInInstruction),
+    # l'état ne se hache pas ; la reprise doit retrouver la même instruction garée.
+    return {int(m.group(1)): m.group(2)
+            for m in re.finditer(r"state-hash frame=(\d+) ([0-9a-f]+|parked)", out)}
 
 
 class Scenario:

@@ -1020,9 +1020,16 @@ Moira::execBra(u16 opcode)
 
     changeOfFlow<C>();
 
+    // NEOST : [B] MC68030 User's Manual, 3e éd. (1990), § 11.6.15 : BRA est un Bcc pris,
+    // 6 horloges dans le cas cache (tête 6, queue 0). La colonne 68020 ci-dessous reprend
+    // les 10 du 68000 ; elle reste celle du 68020, non vérifiée.
+    if (C == Core::C68020 && (cpuModel == CPUModel::M68030 || cpuModel == CPUModel::M68EC030)) {
+        CYCLES_68020(6)
+    } else {
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_IP   (10, 10, 10,       10, 10, 10,       10, 10, 10)
+    }
 
     FINALIZE
 }

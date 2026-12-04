@@ -211,6 +211,10 @@ protected:
 
     // Set while CAS, CAS2, or TAS accesses its operand (read-modify-write cycle)
     bool rmwCycle {};
+
+    // NEOST : vrai si la dernière lecture d'opérande a été servie par le cache de données
+    // (68030). Transitoire, remis à faux avant chaque lecture d'opérande (readOp).
+    bool dataCacheHit {};
     struct RmwGuard {
         bool &flag;
         explicit RmwGuard(bool &f) : flag(f) { flag = true; }
