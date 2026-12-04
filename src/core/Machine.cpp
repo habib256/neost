@@ -1383,6 +1383,24 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
         ar.check(hdFloppy == bus.ttHdFloppy(), "TT floppy drive density mismatch");
         if (!ar.blank()) bus.ttScsi.serializeIdentity(ar);
     }
+    // Le format Falcon fait de même (lot K) : moniteur branché (straps M1:M0 de $FF8006,
+    // relus par TOS), coprocesseur, puis l'identité des disques IDE et SCSI. Un écart est
+    // refusé par stateHeaderOk avant toute restauration ; la machine vierge d'une session
+    // perdue (blankSaver) n'a pas de média, d'où le saut de l'identité.
+    if (machineType_ == MachineType::Falcon) {
+        const uint8_t monitorNow = uint8_t(bus.falconMonitorType());
+        uint8_t monitor = monitorNow;
+        ar(monitor);
+        ar.check(monitor == monitorNow, "Falcon monitor mismatch");
+        const uint8_t fpuNow = falconFpuCode_();
+        uint8_t fpuModel = fpuNow;
+        ar(fpuModel);
+        ar.check(fpuModel == fpuNow, "Falcon coprocessor mismatch");
+        if (!ar.blank()) {
+            ide.serializeIdentity(ar);
+            bus.ttScsi.serializeIdentity(ar, Ncr5380::kFalconLabels);
+        }
+    }
     if (ar.loading()) machineType_ = static_cast<MachineType>(mt);
     // Config banques RAM du GLUE ($FF8001) : lue en LIVE par mmuTranslate à chaque
     // accès RAM — sans elle, l'aliasing MMU d'une session différente relirait la
@@ -1458,7 +1476,10 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     if (!ar.loading()) cpuSectionBegin_ = ar.saveSize();
     cpu.serialize(ar);      mapAt("sched",   ar.saveSize());
     if (!ar.loading()) cpuSectionEnd_ = ar.saveSize();
-    sched.serialize(ar, machineType_ == MachineType::Tt); mapAt("shifter", ar.saveSize());
+    sched.serialize(ar, machineType_ == MachineType::Falcon ? Scheduler::StateSources::Falcon
+                        : machineType_ == MachineType::Tt ? Scheduler::StateSources::Tt
+                                                          : Scheduler::StateSources::St);
+    mapAt("shifter", ar.saveSize());
     // ⚠ ANCRAGE ABSOLU de la fenêtre de trame sur l'horloge maître — impossible plus
     // haut, `sched` n'étant restauré qu'ICI. Les gardes ci-dessus ne contraignent que
     // l'ÉCART entre frameStart_ et frameEnd_ : un couple décalé DE FAÇON COHÉRENTE
@@ -1504,22 +1525,43 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     scc.serialize(ar);                                          // SCC Z85C30
     if (machineType_ == MachineType::Tt) bus.ttScsi.serialize(ar);
     if (machineType_ == MachineType::Falcon) {
-        // Sections du Falcon, dans cet ordre (lot K ; l'état Falcon est encore refusé
-        // par saveState/loadState, ce bloc n'est donc pas atteint) : « falcon-dsp » ici ;
-        // réservées à sa suite : « falcon-bus » (VIDEL, palette, $FF8006/07, GPIO, NVRAM),
-        // « crossbar », « falcon-ide », « falcon-scsi ». Les lignes GPIP3/5/7 du MFP sont
-        // re-dérivées de ces puces au chargement (Mfp::setFalconWiring).
+        // Sections du Falcon, dans cet ordre (lot K) : « falcon-dsp », « falcon-bus »
+        // ($FF8007, DS1287, VIDEL et la trame du VIDEL côté Shifter), « crossbar »,
+        // « falcon-ide », « falcon-scsi ». Les échéances DSP, XBAR, IDE et SCSI_F sont dans
+        // « sched ». L'adresse et le compteur du DMA du SCSI sont dans « fdc ».
         mapAt("falcon-dsp", ar.saveSize());
         ar(dspEpoch_);
         dsp.serialize(ar);
-        // « falcon-scsi » (posée avant les sections encore à écrire ; l'ordre se fixera au lot
-        // K) : identité des médias, puis le 5380 et le protocole. Adresse et compteur du DMA
-        // sont dans « fdc ». ⚠ Une échéance Scheduler::SCSI_F en vol n'est pas portée tant
-        // que l'état ne garde que les sources jusqu'à TT_SOURCE_END (lot K).
+        // Horloge du DSP : un repère forgé loin dans le passé ferait exécuter des milliards
+        // d'instructions au premier rattrapage. Le retard légitime tient en une trame
+        // (rattrapage à la VBL) ; deux secondes de DSP bornent l'absurde seulement.
+        if (ar.loading()) {
+            const int64_t now = std::clamp<int64_t>(sched.now(), 0, kClockMax);
+            ar.check(dspEpoch_ >= 0 && dspEpoch_ <= now, "DSP clock origin out of range");
+            const uint64_t due = dspCycleAt(now), ran = dsp.cycles();
+            ar.check(due <= ran || due - ran <= (uint64_t(1) << 26), "DSP clock lags too far behind");
+        }
+        mapAt("falcon-bus", ar.saveSize());
+        bus.serializeFalcon(ar);
+        shifter.serializeVidelFrame(ar);
+        mapAt("crossbar", ar.saveSize());
+        xbar.serialize(ar);
+        mapAt("falcon-ide", ar.saveSize());
+        ide.serialize(ar);
+        // Le 5380 et le protocole ; l'identité des disques est dans l'en-tête.
         mapAt("falcon-scsi", ar.saveSize());
-        if (!ar.blank()) bus.ttScsi.serializeIdentity(ar, Ncr5380::kFalconLabels);
         bus.ttScsi.serializeFalcon(ar);
-        if (ar.loading()) fdc.syncFalconScsiIrq();
+        if (ar.loading()) {
+            // Niveaux des broches GPIP3 (HREQ), GPIP7 (SNDINT) et GPIP5 (IDE, SCSI ; le FDC
+            // est dans l'état du MFP) re-dérivés des puces, au DERNIER niveau qu'elles ont
+            // signalé, et posés sans front (cf. Mfp::restoreFalconLines). TAI suit SOUNDINT
+            // dans l'état du MFP. L'IPL est dans l'état du CPU : les broches valant ce
+            // qu'elles valaient à la sauvegarde, il n'y a rien à recalculer.
+            mfp.restoreFalconLines(dsp.hreqSignalled(), xbar.sndint(), ide.intrqSignalled(),
+                                   bus.ttScsi.irq());
+            // Fenêtre audio (hors état) : la trame suivante part de l'instant repris.
+            falconAudio_.t1 = sched.now();
+        }
     }
     mapAt("ne2000", ar.saveSize());
     ne2000.serialize(ar);   mapAt("usatan",  ar.saveSize());   // NE2000/EtherNEC (v10)
@@ -1726,11 +1768,6 @@ bool Machine::saveState(std::vector<uint8_t>& out) {
 
 bool Machine::appendState_(std::vector<uint8_t>& out) {
     const std::size_t base = out.size();
-    if (machineType_ == MachineType::Falcon) {
-        lastStateError_ = "Falcon save states are not supported yet";
-        out.resize(base);
-        return false;
-    }
     // Taille du dernier état : un appelant qui passe un vecteur neuf à chaque trame
     // n'en paie qu'une allocation, au lieu d'une croissance géométrique sur ~1,9 Mo.
     out.reserve(base + lastStateBytes_);
@@ -1800,10 +1837,6 @@ void Machine::acsiFingerprints(uint32_t out[kAcsiTargets]) const {
 // hôte, ce qui ne se défait pas si l'état est ensuite refusé (périphérique branché ou
 // cartouche changée depuis la capture).
 bool Machine::stateHeaderOk(const uint8_t* data, std::size_t n) {
-    if (machineType_ == MachineType::Falcon) {
-        lastStateError_ = "Falcon save states are not supported yet";
-        return false;
-    }
     // Valide l'en-tête (magic + version + empreinte de config + CRC du payload)
     // AVANT de restaurer quoi que ce soit : un état d'une autre machine/RAM/TOS est
     // REFUSÉ (sinon machine hybride ST/STE ou RAM invitée incohérente avec la ROM
@@ -1843,6 +1876,29 @@ bool Machine::stateHeaderOk(const uint8_t* data, std::size_t n) {
         StateArchive scsi = StateArchive::loader(data + scsiOff, n - scsiOff);
         bus.ttScsi.serializeIdentity(scsi);
         if (!scsi.ok()) { lastStateError_ = "TT SCSI media mismatch or changed since save"; return false; }
+    }
+    if (machineType_ == MachineType::Falcon) {
+        // Bloc de configuration du Falcon (cf. serializeState) : moniteur, coprocesseur,
+        // identité des disques IDE puis SCSI.
+        const std::size_t cfgOff = kStateHeaderSize;
+        if (n < cfgOff + 2) { lastStateError_ = "Truncated Falcon state"; return false; }
+        if (data[cfgOff] != uint8_t(bus.falconMonitorType())) {
+            neost::log::err("[state] rejected: Falcon monitor %u in the state, %u in the session\n",
+                            data[cfgOff], unsigned(bus.falconMonitorType()));
+            lastStateError_ = "State needs the same Falcon monitor";
+            return false;
+        }
+        if (data[cfgOff + 1] != falconFpuCode_()) {
+            neost::log::err("[state] rejected: Falcon coprocessor %u in the state, %u in the session "
+                            "(0 none, 1 MC68881, 2 MC68882)\n", data[cfgOff + 1], falconFpuCode_());
+            lastStateError_ = "State needs the same Falcon coprocessor";
+            return false;
+        }
+        StateArchive media = StateArchive::loader(data + cfgOff + 2, n - cfgOff - 2);
+        ide.serializeIdentity(media);
+        if (!media.ok()) { lastStateError_ = "Falcon IDE media mismatch or changed since save"; return false; }
+        bus.ttScsi.serializeIdentity(media, Ncr5380::kFalconLabels);
+        if (!media.ok()) { lastStateError_ = "Falcon SCSI media mismatch or changed since save"; return false; }
     }
     const uint8_t  flags  = data[13];
     uint32_t cartFp; std::memcpy(&cartFp, data + 14, 4);
@@ -1972,7 +2028,9 @@ bool Machine::loadStateBody_(const uint8_t* data, std::size_t n) {
     SessionConfig keep;
     try {
         keep = {bus.cart, bus.fpu.present, mfp.colorMonitor(),
-                machineType_ == MachineType::Tt ? bus.ttRtc().batteryImage() : std::string()};
+                machineType_ == MachineType::Tt ? bus.ttRtc().batteryImage() : std::string(),
+                machineType_ == MachineType::Falcon ? bus.falconNvram().batteryImage() : std::string(),
+                bus.falconMonitor, cpu.fpu68881()};
         backup.clear();
         StateArchive bar = StateArchive::backupSaver(backup);
         serializeState(bar, false);
@@ -2060,6 +2118,9 @@ void Machine::restartLostSession_(const SessionConfig& keep) {
             for (std::size_t p = 0; p < std::size_t(PortDevices::Port::Count); ++p)
                 blank.plugPort(PortDevices::Port(p), ports.at(PortDevices::Port(p)));
             if (!keep.ttBattery.empty()) blank.bus.ttRtc().loadBatteryImage(keep.ttBattery);
+            blank.bus.falconMonitor = keep.falconMonitor;
+            blank.cpu.setFpu68881(keep.fpu68881);
+            if (!keep.falconBattery.empty()) blank.bus.falconNvram().loadBatteryImage(keep.falconBattery);
             if (hostClocksFrozen_) blank.freezeHostClocks();
             blank.hardReset();
             StateArchive ar = StateArchive::blankSaver(image);
@@ -2158,6 +2219,10 @@ bool Machine::saveStateWithMedia(std::vector<uint8_t>& out, StateBases bases) {
     fdc.writeMedia(ar, 1);
     fdc.acsi().writeOverlays(ar);
     bus.ttScsi.disks().writeOverlays(ar);
+    // Falcon : les calques des unités IDE suivent ceux du SCSI (le conteneur des autres
+    // profils n'en a pas : son format ne bouge pas ; la machine est confrontée par
+    // l'en-tête de l'état intérieur avant toute lecture des calques).
+    if (machineType_ == MachineType::Falcon) ide.disks().writeOverlays(ar);
     if (!ar.ok()) { out.clear(); return false; }
     const uint32_t crc = stateCrc32(out.data() + mediaAt, out.size() - mediaAt);
     const uint8_t* c = reinterpret_cast<const uint8_t*>(&crc);
@@ -2174,11 +2239,13 @@ bool Machine::saveStateWithMedia(std::vector<uint8_t>& out, StateBases bases) {
 }
 
 std::size_t Machine::stateBasesBytes() const {
-    return fdc.acsi().baseBytes() + bus.ttScsi.disks().baseBytes() + 4;
+    const std::size_t ideBases = machineType_ == MachineType::Falcon ? ide.disks().baseBytes() : 0;
+    return fdc.acsi().baseBytes() + bus.ttScsi.disks().baseBytes() + ideBases + 4;
 }
 
 void Machine::writeStateBases(uint8_t* out) const {
     uint8_t* end = bus.ttScsi.disks().writeBases(fdc.acsi().writeBases(out));
+    if (machineType_ == MachineType::Falcon) end = ide.disks().writeBases(end);
     const uint32_t len = uint32_t(end - out);
     std::memcpy(end, &len, 4);
 }
@@ -2276,19 +2343,22 @@ bool Machine::loadStateWithMedia(const uint8_t* data, std::size_t n, bool recrea
     StateArchive ar = StateArchive::loader(media, mediaLen);
     const auto a = Fdc::readMediaCopy(ar, version >= 2);
     const auto b = a ? Fdc::readMediaCopy(ar, version >= 2) : nullptr;
-    std::vector<Acsi::OverlayState> acsi, scsi;
+    std::vector<Acsi::OverlayState> acsi, scsi, ideDisks;
+    const bool falcon = machineType_ == MachineType::Falcon;   // confronté par stateHeaderOk
     if (!a || !b || !ar.ok() || (version >= 4 && (!fdc.acsi().readOverlays(ar, acsi)
-                                                  || !bus.ttScsi.disks().readOverlays(ar, scsi)))) {
+                                                  || !bus.ttScsi.disks().readOverlays(ar, scsi)
+                                                  || (falcon && !ide.disks().readOverlays(ar, ideDisks))))) {
         lastStateError_ = "State file is inconsistent";
         return false;
     }
     if (version >= 4) {
-        if (basesLen && basesLen != Acsi::baseBytes(acsi) + Acsi::baseBytes(scsi)) {
+        if (basesLen && basesLen != Acsi::baseBytes(acsi) + Acsi::baseBytes(scsi) + Acsi::baseBytes(ideDisks)) {
             lastStateError_ = "State file is inconsistent";
             return false;
         }
         const uint8_t* tail = basesLen ? bases : nullptr;
-        if (!fdc.acsi().resolveBases(acsi, tail) || !bus.ttScsi.disks().resolveBases(scsi, tail)) {
+        if (!fdc.acsi().resolveBases(acsi, tail) || !bus.ttScsi.disks().resolveBases(scsi, tail)
+            || (falcon && !ide.disks().resolveBases(ideDisks, tail))) {
             lastStateError_ = "State needs the hard disk contents it was saved with";
             return false;
         }
@@ -2316,6 +2386,7 @@ bool Machine::loadStateWithMedia(const uint8_t* data, std::size_t n, bool recrea
     if (version >= 4) {
         fdc.acsi().setOverlays(std::move(acsi));
         bus.ttScsi.disks().setOverlays(std::move(scsi));
+        if (falcon) ide.disks().setOverlays(std::move(ideDisks));
     }
     return true;
 }

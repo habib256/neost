@@ -88,6 +88,12 @@ public:
     bool resetAsserted() const { return hardReset_; }
     // Niveau d'INTRQ sur le connecteur (true = assertée).
     bool intrq() const;
+    bool intrqSignalled() const { return lastIntrq_; }   // dernier niveau passé au MFP (reprise d'état)
+    // Une unité est en commande ou en phase de données (bancs d'état).
+    bool transferring() const {
+        for (const Unit& u : dev_) if (u.phase != Phase::Idle || u.action != Action::None) return true;
+        return false;
+    }
 
     // --- Port vu du Bus -----------------------------------------------------------
     uint8_t ideRead8(uint32_t addr) override;

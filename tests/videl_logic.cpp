@@ -17,6 +17,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <cstring>
 #include <vector>
 
 namespace {
@@ -398,6 +399,33 @@ void testSerialize() {
     check("état rechargé", l.ok() && l.consumed(), 1);
     check("état : HHT", r16(b, 0x82), 0x00fe);
     check("état : géométrie", b.layout().width, a.layout().width);
+
+    // Lot K : la trame verrouillée et l'image voyagent avec l'état (une reprise en pleine
+    // trame lit le compteur et rend les lignes suivantes sur la même trame) ; une image
+    // forgée plus large que la présentation est refusée.
+    std::vector<uint8_t> ram(1u << 20, 0x55);
+    Videl c; program(c, kVga[9], Videl::Monitor::Vga);
+    c.beginFrame(kBusPal);
+    c.renderLine(0, ram.data(), ram.size());
+    std::vector<uint8_t> frame;
+    { auto sv = StateArchive::saver(frame); c.serialize(sv); }
+    Videl d;
+    auto ld = StateArchive::loader(frame.data(), frame.size());
+    d.serialize(ld);
+    check("trame : état rechargé", ld.ok() && ld.consumed(), 1);
+    check("trame : image non vide", c.picture().empty(), 0);
+    check("trame : image identique", d.picture() == c.picture(), 1);
+    check("trame : cadence verrouillée", d.frameTiming().cyclesPerLine, c.frameTiming().cyclesPerLine);
+    check("trame : bordure gauche", d.frameLayout().left, c.frameLayout().left);
+    std::vector<uint8_t> forged = frame;
+    const std::size_t picBytes = c.picture().size() * 4;
+    const std::size_t wAt = forged.size() - picBytes - 12;   // picW_, picH_, longueur, pixels
+    const int32_t wide = Videl::kMaxWidth + 1;
+    std::memcpy(forged.data() + wAt, &wide, 4);
+    Videl e;
+    auto lf = StateArchive::loader(forged.data(), forged.size());
+    e.serialize(lf);
+    check("trame : image forgée refusée", lf.ok(), 0);
 }
 
 }  // namespace

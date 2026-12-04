@@ -620,11 +620,44 @@ void Videl::serialize(StateArchive& ar) {
     ar(spshift_); ar(hreg_); ar(vreg_); ar(vco_); ar(vmd_);
     ar(falconPal_); ar(counterAdjust_); ar(field_);
     ar.fixBools(stShifter_, scrollPrefetch_);
-    // La trame verrouillée et l'image se recalculent au prochain début de trame ; la
-    // trame en cours, elle, demande la géométrie : à rétablir avec la machine (lot K).
-    if (ar.loading()) {
+    if (ar.loading())
         ar.check(stShift_ <= 3 && scroll_ <= 15 && (field_ == 0 || field_ == 1),
                  "VIDEL register state out of range");
-        frame_ = Frame{};
-    }
+    // Trame verrouillée (lot K) : une sauvegarde peut tomber en pleine trame (débogueur),
+    // et le compteur vidéo, le pas des lignes et le rendu en dépendent. Champ par champ :
+    // les structures ont des octets de bourrage.
+    Timing& t = frame_.timing;
+    ar(t.valid); ar(t.cyclesPerLine); ar(t.linesPerFrame); ar(t.displayLines); ar(t.dispStartLine);
+    ar(t.lineStartCycle); ar(t.lineEndCycle); ar(t.dbl); ar(t.interlace); ar(t.unitsPerLine);
+    ar(t.halfLines); ar(t.unitCycles); ar(t.lineHz); ar(t.fieldHz);
+    Layout& L = frame_.layout;
+    ar(L.valid); ar(L.bpp); ar(L.xsize); ar(L.ysize); ar(L.left); ar(L.right); ar(L.top);
+    ar(L.bottom); ar(L.width); ar(L.height); ar(L.dbl); ar(L.interlace);
+    ar(frame_.base); ar(frame_.fieldOffset); ar(frame_.stride); ar(frame_.advance);
+    ar(frame_.fetch); ar(frame_.scroll); ar(frame_.prefetch);
+    // Image : l'entrelacé ne rend qu'un champ par trame, l'autre persiste d'une trame à la
+    // suivante ; une ligne jamais rendue garde aussi son contenu. Sans elle, une reprise
+    // ne rendrait pas la même image que l'exécution continue.
+    ar(picW_); ar(picH_);
+    ar.podVec(picture_);
+    if (!ar.loading()) return;
+    // Bornes de tout ce qui indexe l'image (renderRow, finishFrame) ou divise (counter).
+    ar.check(picW_ >= 0 && picW_ <= kMaxWidth && picH_ >= 0 && picH_ <= kMaxHeight
+                 && picture_.size() == size_t(picW_) * size_t(picH_),
+             "VIDEL picture out of range");
+    const bool bppOk = L.bpp == 1 || L.bpp == 2 || L.bpp == 4 || L.bpp == 8 || L.bpp == 16;
+    ar.check(!L.valid || (bppOk && L.xsize >= 0 && L.ysize >= 0 && L.left >= 0 && L.right >= 0
+                          && L.top >= 0 && L.bottom >= 0 && L.width <= kMaxWidth
+                          && L.height <= kMaxHeight
+                          && int64_t(L.left) + L.xsize + L.right <= L.width
+                          && int64_t(L.top) + L.ysize + L.bottom <= L.height),
+             "VIDEL locked layout out of range");
+    ar.check(frame_.scroll >= 0 && frame_.scroll <= 15 && frame_.fetch <= 0x10000u,
+             "VIDEL locked line out of range");
+    ar.check(!t.valid || (t.cyclesPerLine > 0 && t.cyclesPerLine <= 4096 && t.linesPerFrame > 0
+                          && t.linesPerFrame <= 4096 && t.displayLines >= 0
+                          && t.displayLines <= 4096 && t.dispStartLine >= 0
+                          && t.dispStartLine <= 4096 && t.lineStartCycle >= 0
+                          && t.lineEndCycle > t.lineStartCycle && t.lineEndCycle <= 8192),
+             "VIDEL locked timing out of range");
 }

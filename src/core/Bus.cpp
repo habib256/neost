@@ -80,7 +80,8 @@ void Bus::serialize(StateArchive& ar) {
         ar.check((ram.size() % 1024) == 0
                  && (kb == 128 || kb == 256 || kb == 512 || kb == 640
                      || kb == 1024 || kb == 2048 || kb == 2176 || kb == 2560
-                     || kb == 4096 || (machine == MachineType::Tt && kb == 10240)),
+                     || kb == 4096 || (machine == MachineType::Tt && kb == 10240)
+                     || (machine == MachineType::Falcon && kb == 14336)),
                  "Bus::ram.size() hors des configs ST supportées");
     }
 
@@ -1789,6 +1790,18 @@ void Bus::steVpaVoidWait(uint32_t addr) {
     if (addr < 0xFFFC08 || addr > 0xFFFDFF) return;
     if ((addr & 1) && ioAccessWidth() != 1) return;
     cpu->addAciaWaitCycles();
+}
+
+// État propre au Falcon (section « falcon-bus » de Machine::serializeState) : registre de
+// contrôle du bus $FF8007, DS1287 et VIDEL. $FF8006 n'a pas d'état : il relit les straps
+// (moniteur, RAM, DIP), contrôlés par l'en-tête. La vitesse du 68030 (bit 0 de $FF8007)
+// est portée par l'état du CPU (Cpu68k::serialize, cpuMul).
+void Bus::serializeFalcon(StateArchive& ar) {
+    ar(falconBusControl_);
+    falconNvram_.serialize(ar);
+    videl().serialize(ar);
+    // Le bit 5 choisit la carte des bus errors (mode compatible) : à rebâtir.
+    if (ar.loading()) ioFaultBuilt_ = false;
 }
 
 void Bus::resetFalconIo(bool cold) {

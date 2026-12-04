@@ -416,6 +416,9 @@ public:
     int activeTop()  const { return hasNativeFrame() ? nativeActiveY_ : activeY_; }
     // Lignes rendues par le chemin raster programmé par Machine.
     int rasterLines() const { return nativeTiming() ? ttGeometry_.displayLines : curAH_; }
+    // État du Falcon (lot K) : trame du VIDEL côté Shifter (géométrie verrouillée, cadence),
+    // après le VIDEL lui-même (Bus::serializeFalcon), dont l'image redevient celle affichée.
+    void serializeVidelFrame(StateArchive& ar);
     // La trame COURANTE retire-t-elle une bordure (overscan démo : haut/bas via
     // glue_.vOverscan, gauche/droite via glue_.bordersTrick) ? Signal MATÉRIEL de la Glue,
     // STABLE — PAS une détection au pixel. Le zoom kiosk s'en sert : cadre FIXE sur la

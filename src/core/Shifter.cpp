@@ -775,6 +775,46 @@ void Shifter::serializeTtVideo(StateArchive& ar) {
                  "TT scanout lies outside ST-RAM");
 }
 
+// État du Falcon (lot K). Appelé par Machine après Bus::serializeFalcon : le VIDEL est déjà
+// rechargé. La géométrie se sérialise telle quelle et non re-dérivée des registres : ceux-ci
+// ont pu changer depuis le début de la trame. L'image affichée (nativeFrame_) n'est pas
+// dans l'état : à une frontière de trame, c'est l'image du VIDEL, qu'elle recopie. [F] En
+// pleine trame (débogueur), elle montre l'image en cours, en partie redessinée, jusqu'à la
+// fin de la trame ; l'émulation, elle, ne la lit jamais.
+void Shifter::serializeVidelFrame(StateArchive& ar) {
+    if (bus_.machine != MachineType::Falcon) return;
+    ar(videlFrame_); ar(videlCadence_); ar(videlHz_);
+    Geometry& g = ttGeometry_;
+    ar(g.cyclesPerLine); ar(g.linesPerFrame); ar(g.displayLines);
+    ar(g.lineStartCycle); ar(g.lineEndCycle); ar(g.dispStartLine);
+    if (!ar.loading()) return;
+    // Bornes des boucles de rendu (Machine::finalizeFrame_ jusqu'à displayLines) et des
+    // divisions du compteur vidéo. Avant la première trame (machine à peine construite),
+    // la géométrie est encore nulle.
+    ar.check(!videlFrame_ || (g.cyclesPerLine > 0 && g.cyclesPerLine <= 4096 && g.linesPerFrame > 0
+                              && g.linesPerFrame <= 4096 && g.displayLines >= 0 && g.displayLines <= 4096
+                              && g.dispStartLine >= 0 && g.dispStartLine <= 4096 && g.lineStartCycle >= 0
+                              && g.lineEndCycle > g.lineStartCycle && g.lineEndCycle <= 8192
+                              && videlHz_ > 0 && videlHz_ <= 1000),
+             "VIDEL frame geometry out of range");
+    if (!ar.ok()) return;
+    ttFrame_ = false;
+    Videl& v = bus_.videl();
+    const Videl::Layout& L = v.frameLayout();
+    if (!videlFrame_ || !v.hasPicture()) {
+        nativeFrame_.clear();
+        nativeWidth_ = nativeHeight_ = 0;
+        return;
+    }
+    nativeFrame_ = v.picture();
+    nativeWidth_ = v.pictureWidth();
+    nativeHeight_ = v.pictureHeight();
+    nativeActiveX_ = L.left;
+    nativeActiveY_ = L.top;
+    nativeActiveW_ = L.xsize;
+    nativeActiveH_ = L.ysize;
+}
+
 // --- Falcon : trame du VIDEL (lot A) -----------------------------------------------
 // La cadence (cycles par ligne, lignes par trame, fenêtre d'affichage, Display Enable du
 // Timer B) vient des registres du VIDEL, verrouillés au début de trame : cf.

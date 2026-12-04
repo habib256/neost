@@ -1266,7 +1266,17 @@ static void testTosImageLoad() {
         checkHex("Falcon : mise sous tension, 8 MHz et démarrage à froid", falcon.bus.read8(0xFF8007), 0x20);
         checkBool("Falcon : carte MMIO reconstruite", falcon.bus.busFault(0xFF8002), true);
         std::vector<uint8_t> state;
-        checkBool("Falcon : sauvegarde refusée", falcon.saveState(state), false);
+        // Lot K : l'état du Falcon se sauvegarde et se recharge ; un autre moniteur (straps
+        // relus par TOS) ou un autre coprocesseur le fait refuser avant toute restauration.
+        checkBool("Falcon : sauvegarde acceptée", falcon.saveState(state), true);
+        checkBool("Falcon : reprise de l'état", falcon.loadState(state.data(), state.size()), true);
+        falcon.bus.falconMonitor = Bus::FalconMonitor::Rgb;
+        checkBool("Falcon : autre moniteur refusé", falcon.loadState(state.data(), state.size()), false);
+        falcon.bus.falconMonitor = Bus::FalconMonitor::Vga;
+        falcon.bus.setFpuPresent(true);
+        checkBool("Falcon : autre coprocesseur refusé", falcon.loadState(state.data(), state.size()), false);
+        falcon.bus.setFpuPresent(false);
+        checkBool("Falcon : même configuration acceptée", falcon.loadState(state.data(), state.size()), true);
     }
     // Lot F : accès octet au DMA disquette. [A] fal_n_b.txt et fal_c_b.txt (Hatari
     // a03cd7c3) : la LECTURE octet de $FF8606 ne faute pas sur Falcon ; l'écriture octet

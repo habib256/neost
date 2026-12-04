@@ -382,6 +382,7 @@ public:
     // de chaque port, FDC rapide. Un état pris sous une autre configuration est refusé.
     // Motif (en anglais, pour l'interface) du dernier refus d'en-tête ; vide si accepté.
     const std::string& lastStateError() const { return lastStateError_; }
+    bool frameInProgress() const { return frameInProgress_; }   // trame commencée et pas finie (débogueur)
     std::string lastStateError_;
     // Le dernier chargement refusé n'a pas pu rendre la session : machine remise sous tension.
     bool lastLoadReset() const { return lastLoadReset_; }
@@ -663,6 +664,8 @@ private:
     // --- DSP56001 (Falcon) ---------------------------------------------------------
     int64_t dspEpoch_ = 0;            // date Scheduler du cycle DSP 0 (mise sous tension)
     neost::FalconAudio falconAudio_;  // [t0, t1) de la dernière trame (hors état)
+    // Coprocesseur du Falcon pour l'en-tête d'état : 0 aucun, 1 MC68881, 2 MC68882.
+    uint8_t falconFpuCode_() const { return bus.fpu.present ? (cpu.fpu68881() ? 1 : 2) : 0; }
     void wireCrossbar();              // rappels du Crossbar (ctor)
     void armCrossbar(int64_t next);   // Scheduler::XBAR sur l'échéance annoncée
     uint64_t dspCycleAt(int64_t t) const;
@@ -677,7 +680,12 @@ private:
     void rollFrameInInstruction_();  // fin de trame franchie en cours d'instruction (blit HOG)
     void runFrameBody_();            // corps de runFrame (sur la coroutine si elle existe)
     void abortParked_();             // abandonne une instruction garée (cf. parkedInInstruction)
-    struct SessionConfig { std::vector<uint8_t> cart; bool fpu = false, colorMonitor = true; std::string ttBattery; };
+    struct SessionConfig {
+        std::vector<uint8_t> cart; bool fpu = false, colorMonitor = true; std::string ttBattery;
+        // Falcon : DS1287 sur pile, moniteur branché et modèle du coprocesseur.
+        std::string falconBattery; Bus::FalconMonitor falconMonitor = Bus::FalconMonitor::Vga;
+        bool fpu68881 = false;
+    };
     void restartLostSession_(const SessionConfig& keep);   // cf. loadStateBody_
     bool lastLoadReset_ = false;
     bool hostClocksFrozen_ = false;   // freezeHostClocks (hors état)

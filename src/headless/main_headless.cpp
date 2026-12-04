@@ -106,9 +106,14 @@ void usage() {
         "  --load-state FILE restore a state BEFORE running (same machine config required)\n"
         "  --save-state-test DETERMINISM self-test: run --frames → save → load → re-run,\n"
         "                    the re-serialized state AND the screen must match, then exits\n"
+        "  --state-test-steps N  with --save-state-test: step N more CPU instructions before\n"
+        "                    the save, so that it falls inside a frame (and inside a transfer)\n"
+        "  --state-test-when WHAT  Falcon030, with --save-state-test: then keep stepping (at most\n"
+        "                    20 million instructions) until WHAT is in progress: ide, scsi,\n"
+        "                    sound or dsp. Fails if it never happens\n"
         "  --cpu CORE        68000 core: moira (the only one, cycle-exact)\n"
         "  --machine TYPE    profile: st, megast, ste (default), megaste, tt or falcon (experimental)\n"
-        "  --mono            monochrome monitor (TT: 1280x960 ECL)\n"
+        "  --mono            monochrome monitor (TT: 1280x960 ECL; Falcon030: --monitor mono)\n"
         "  --monitor TYPE    Falcon030 monitor: vga (default), rgb, tv or mono\n"
         "  --fpu [MODEL]     populate the Mega STE MC68881 socket ($FFFA40, functional\n"
         "                    emulation — absent by default: Hatari-faithful \"not found\")\n"
@@ -1677,6 +1682,8 @@ int main(int argc, char** argv) {
     uint32_t    untilPc    = 0;
     std::vector<uint32_t> breakAddrs;            // --break HEX : breakpoints PC (répétable)
     std::vector<neost::watchspec::Spec> watchSpecs;   // --watch SPEC : octet ou plage typée (répétable)
+    long        stateTestSteps = 0;               // --state-test-steps : instructions après --frames, avant la sauvegarde
+    std::string stateTestWhen;                    // --state-test-when : activité Falcon attendue au pas près
     bool        saveStateTest = false;            // --save-state-test : run N → save → modif → load → re-save == save
     std::string saveStatePath;                    // --save-state FILE : écrit l'état à la fin de la boucle
     std::string loadStatePath;                    // --load-state FILE : restaure l'état AVANT de tourner
@@ -2377,6 +2384,13 @@ int main(int argc, char** argv) {
             watchSpecs.push_back(s);
         }
         else if (!std::strcmp(a, "--save-state-test")) saveStateTest = true;
+        else if (!std::strcmp(a, "--state-test-steps")) stateTestSteps = long(argInt(a, next(a), 1, 100000000LL));
+        else if (!std::strcmp(a, "--state-test-when")) {
+            const char* v = next(a);
+            if (std::strcmp(v, "ide") && std::strcmp(v, "scsi") && std::strcmp(v, "sound") && std::strcmp(v, "dsp"))
+                badArg(a, v, "ide, scsi, sound or dsp");
+            stateTestWhen = v;
+        }
         else if (!std::strcmp(a, "--save-state")) saveStatePath = next(a);
         else if (!std::strcmp(a, "--load-state")) loadStatePath = next(a);
         else if (!std::strcmp(a, "--break-sym"))  breakSyms.emplace_back(next(a));
@@ -2499,6 +2513,8 @@ int main(int argc, char** argv) {
         auto refuse = [&](bool used, const char* opt) { if (used) refused += refused.empty() ? opt : std::string(", ") + opt; };
         refuse(serverMode, "--server");
         refuse(saveStateTest && rewindTest, "the other state test");
+        refuse(rewindTest && stateTestSteps > 0, "--state-test-steps");
+        refuse(rewindTest && !stateTestWhen.empty(), "--state-test-when");
         refuse(!shotPath.empty(), "--screenshot");
         refuse(shotEvery > 0, "--shot-every");
         refuse(!soundDumpPath.empty(), "--sound-dump");
@@ -2572,11 +2588,6 @@ int main(int argc, char** argv) {
     }
     neost::pacing::setQuartzGlobal(quartz);
     if (machineHas68030(machType)) {
-        if (machType == MachineType::Falcon && (stateHashEvery || archHashEvery || rewindTest || saveStateTest ||
-            !saveStatePath.empty() || !loadStatePath.empty())) {
-            std::fprintf(stderr, "[headless] %s save states, rewind and state hashes are not supported yet\n", machineName(machType));
-            return 2;
-        }
         if (!ramSpecified) ramBytes = 4u << 20;
     }
     if (ramBytes != machineRamBytes(machType, ramBytes)) {
@@ -3329,8 +3340,46 @@ int main(int argc, char** argv) {
         auto screenHash = [&]() -> uint64_t { return observe::screenHash(machine); };
         const int runLen = 200;
         for (int i = 0; i < frames; ++i) machine.runFrame();       // → point de sauvegarde
+        // --state-test-steps : la sauvegarde tombe en pleine trame, au pas d'instruction près
+        // (débogueur), et peut ainsi tomber en plein transfert.
+        for (long i = 0; i < stateTestSteps && !machine.parkedInInstruction(); ++i) machine.stepInstruction();
+        // --state-test-when : au pas d'instruction près, jusqu'à ce que l'activité visée soit
+        // en cours (la sauvegarde tombe alors au milieu d'une commande ou d'un transfert).
+        auto busy = [&]() {
+            if (stateTestWhen == "ide")   return machine.ide.transferring();
+            if (stateTestWhen == "scsi")  return machine.bus.ttScsi.dmaBytesLeft() != 0;
+            if (stateTestWhen == "sound") return machine.xbar.playing() || machine.xbar.recording();
+            return machine.dsp.runState() == Dsp56001::Run::Normal;
+        };
+        if (!stateTestWhen.empty()) {
+            if (machType != MachineType::Falcon) {
+                std::fprintf(stderr, "[save-state-det] --state-test-when needs --machine falcon\n");
+                return 2;
+            }
+            long n = 0;
+            for (; n < 20000000L && !busy() && !machine.parkedInInstruction(); ++n) machine.stepInstruction();
+            if (!busy()) {
+                std::fprintf(stderr, "[save-state-det] FAIL: %s never in progress within %ld instructions\n",
+                             stateTestWhen.c_str(), n);
+                return 1;
+            }
+            std::fprintf(stderr, "[save-state-det] %s in progress after %ld more instructions\n",
+                         stateTestWhen.c_str(), n);
+        }
+        if (machType == MachineType::Falcon)
+            std::fprintf(stderr, "[save-state-det] Falcon at save: IDE %s | SCSI %s | "
+                         "DSP %s | sound DMA %s | frame %s\n",
+                         machine.ide.transferring() ? "transferring" : "idle",
+                         machine.bus.ttScsi.dmaBytesLeft() ? "DMA in progress" : "idle",
+                         machine.dsp.runState() == Dsp56001::Run::Normal ? "running"
+                         : machine.dsp.runState() == Dsp56001::Run::Reset ? "reset" : "waiting",
+                         machine.xbar.playing() || machine.xbar.recording() ? "running" : "idle",
+                         machine.frameInProgress() ? "in progress" : "boundary");
         std::vector<uint8_t> A;
-        if (!machine.saveState(A)) return 1;
+        if (!machine.saveState(A)) {
+            std::fprintf(stderr, "[save-state-det] FAIL: saveState: %s\n", machine.lastStateError().c_str());
+            return 1;
+        }
         for (int i = 0; i < runLen; ++i) machine.runFrame();       // passe DIRECTE
         std::vector<uint8_t> stD;
         if (!machine.saveState(stD)) return 1;

@@ -23,6 +23,12 @@ void Rewind::clear() {
 const char* Rewind::blocker(const Machine& m) {
     if (m.gemdos.active())   return "GEMDOS hard disk mounted";
     if (m.fdc.acsiActive())  return "ACSI hard disk mounted";
+    // Falcon : même règle pour l'IDE et le 5380 (le retour arrière ne revient pas sur les
+    // secteurs écrits dans l'image, que le TOS repris croirait encore dans leur état d'avant).
+    if (m.machineType() == MachineType::Falcon) {
+        if (m.ide.disks().anyEnabled()) return "IDE hard disk mounted";
+        if (m.bus.ttScsi.disks().anyEnabled()) return "SCSI hard disk mounted";
+    }
     if (m.ultraSatanEnabled()) return "UltraSatan enabled";
     if (m.isp1160.enabled())
         for (unsigned port = 0; port < 2; ++port)

@@ -83,6 +83,7 @@ public:
     void hostWrite8(unsigned reg, uint8_t v);
     uint8_t hostPeek8(unsigned reg) const;    // sans effet de bord (débogueur)
     bool hreq() const;                        // broche HREQ (ISR bit 7)
+    bool hreqSignalled() const;               // dernier niveau passé au rappel HREQ (reprise d'état)
     uint8_t interruptVector() const;          // IVR, lu à l'IACK
     // Rappel sur front de HREQ (nullptr pour détacher). Non sérialisé.
     void setHreqListener(void (*fn)(void* ctx, bool level), void* ctx);

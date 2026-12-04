@@ -439,6 +439,13 @@ public:
     // IRQ des contrôleurs IDE et SCSI : ET câblé avec le FDC sur I5 (true = assertée).
     void setIdeLine(bool active) { gpipSetLine(ideLine_, active); }
     void setScsiLine(bool active) { gpipSetLine(scsiLine_, active); }
+    // Reprise d'un état du Falcon : les niveaux re-dérivés de leurs puces sont posés SANS
+    // front. gpipSetLine compare au niveau de la session d'avant la reprise et lèverait un
+    // canal GPIP que l'exécution continue n'a jamais vu (un front qui a eu lieu est déjà
+    // dans l'IPR restauré).
+    void restoreFalconLines(bool hreq, bool sndintLevel, bool ide, bool scsi) {
+        dspLine_ = hreq; sndintLow_ = !sndintLevel; ideLine_ = ide; scsiLine_ = scsi;
+    }
     // [D] Ligne XSINT du son DMA STE (DmaSnd_Update_XSINT_Line, dmaSnd.c:294-309 @ f0736b24) : HAUT pendant
     // la lecture d'une trame, BAS sinon. Sur STE elle est XORée avec la détection
     // moniteur pour former GPIP7. Toute transition peut lever le canal GPIP7 (I7) si

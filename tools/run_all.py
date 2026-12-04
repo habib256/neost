@@ -283,6 +283,8 @@ FULL = FAST + [
      [sys.executable, str(TOOLS / "run_falcon_ide.py")]),
     ("Falcon030 SCSI 5380 par le DMA ST : sonde 68030, secteur racine TOS 4.04, C: sous EmuTOS 512k",
      [sys.executable, str(TOOLS / "run_falcon_scsi.py")]),
+    ("Falcon030 états : empreintes après reprise = exécution continue (DSP, son DMA, IDE, SCSI, VIDEL)",
+     [sys.executable, str(TOOLS / "run_falcon_state.py"), "--quick"]),
     ("Falcon030 VIDEL : modes posés par Setscreen (VGA, RGB, TV) sous EmuTOS 512k et TOS 4.04",
      [sys.executable, str(TOOLS / "run_falcon_video.py"), "--quick"]),
     ("NetUSBee USB4TOS (clavier, souris, fichiers disque via les pilotes réels)",
