@@ -158,9 +158,16 @@ void dspTab(App& A, Machine& m) {
 void nvramTab(Machine& m) {
     static dr::NvramImage img{};
     static bool loaded = false;
+    static MachineType loadedFor = MachineType::St;
     static std::string msg;
     const bool reload = ImGui::Button("Reload");
-    if (!loaded || reload) { loaded = dr::nvramLoad(m, img); msg.clear(); }
+    // Relu aussi quand la machine change (TT ↔ Falcon) : sinon « Write » posait dans la
+    // NVRAM du Falcon l'image lue sur le TT (relecture du 2026-12-04).
+    if (!loaded || reload || loadedFor != m.machineType()) {
+        loaded = dr::nvramLoad(m, img);
+        loadedFor = m.machineType();
+        msg.clear();
+    }
     ImGui::SameLine();
     if (ImGui::Button("Write to NVRAM")) {
         msg = dr::nvramStore(m, img) ? "Written (checksum updated). TOS reads it at the next reset."
