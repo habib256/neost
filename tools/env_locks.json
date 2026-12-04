@@ -39,7 +39,8 @@
   "NEOST_YM_MIXING": "loi de mixage des trois voies du YM2149.",
   "NEOST_NO_SNAP": "désactive la capture par ligne (lineSnap) — change le rendu.",
   "NEOST_RENDER_ALL": "force le rendu de toutes les lignes.",
-  "NEOST_QUIET_PARSERS": "coupe l'avertissement RLE des décodeurs d'images (A30). N'affecte PAS l'émulation, mais vit côté cœur : classé ici pour être vu."
+  "NEOST_QUIET_PARSERS": "coupe l'avertissement RLE des décodeurs d'images (A30). N'affecte PAS l'émulation, mais vit côté cœur : classé ici pour être vu.",
+  "NEOST_VIDEL_CADENCE": "=0 : le Falcon garde la trame ST tirée de $FF8260/$FF820A au lieu de la cadence des registres du VIDEL, image rendue d'un bloc en fin de trame (Shifter::beginVidelFrame). A/B du lot A ; change HBL, Timer B et VBL du Falcon."
  },
  "trace": {
   "_comment": "OBSERVATION SEULEMENT : traces, dumps et diagnostics. Aucune ne doit changer un pixel ni un cycle — si l'une le fait, c'est un bug, pas un réglage.",
