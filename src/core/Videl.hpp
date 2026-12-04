@@ -101,7 +101,8 @@ public:
     const Timing& frameTiming() const { return frame_.timing; }
     const Layout& frameLayout() const { return frame_.layout; }
     int field() const { return field_; }
-    // Rend la ligne affichée `y` (0 … displayLines − 1) avec la palette COURANTE.
+    // Rend la ligne affichée `y` (0 … displayLines − 1), à la fin de son DE : mode latché
+    // au début du DE, palette rejouée au pixel (écritures datées pendant le DE).
     void renderLine(int y, const uint8_t* ram, std::size_t ramSize);
     // Toute l'image d'un bloc, entrelacé compris (repli sans cadence VIDEL).
     void renderAll(const uint8_t* ram, std::size_t ramSize);
@@ -119,6 +120,26 @@ public:
     void serialize(StateArchive& ar);
 
 private:
+    // Mode d'une ligne : ce que le VIDEL prend au début du DE de chaque ligne (cf. Videl.cpp,
+    // « Balayage »). Profondeur, palette ST ou Falcon, banque, largeur lue, défilement fin.
+    struct LineMode {
+        uint8_t stShift = 0;
+        bool stShifter = false;
+        uint16_t spshift = 0;
+        uint16_t lwd = 0;
+        uint8_t scroll = 0;
+        bool prefetch = false;
+    };
+    // Écriture de palette tombée dans le DE de la ligne en cours, rejouée au pixel `x`.
+    // `slot` < 16 : registre ST ; sinon octet `slot − 0x100` de la palette Falcon. Sans
+    // bourrage (4 × 16 bits) : sérialisé par podVec.
+    struct PalWrite {
+        int16_t x = 0;
+        uint16_t slot = 0;
+        uint16_t before = 0, after = 0;
+    };
+    static constexpr std::size_t kMaxPalWrites = 4096;   // borne par ligne (au-delà : perdues)
+
     struct Frame {
         Timing timing;
         Layout layout;
@@ -132,10 +153,17 @@ private:
     };
     uint8_t read8Const(unsigned off) const;             // registres sans effet de bord
     uint32_t lineAddress(int y) const;
-    void renderRow(int py, uint32_t addr, const uint8_t* ram, std::size_t ramSize);
-    uint32_t borderColor() const;
-    void stPaletteArgb(uint32_t* out) const;
-    uint32_t falconArgb(unsigned index) const;
+    LineMode currentMode() const;
+    static int bppOf(const LineMode& m);
+    uint32_t lineFetch(const LineMode& m) const;        // octets lus pendant le DE
+    uint32_t lineAdvance(const LineMode& m) const;      // octets d'une ligne affichée à la suivante
+    bool beamInDe(int& y, int& x) const;                // faisceau dans le DE de la ligne à rendre
+    void latchMode();                                   // avant une écriture de registre de mode
+    void logPalette(uint16_t slot, uint16_t before, uint16_t after);
+    void renderRow(int py, uint32_t addr, const LineMode& m, bool replay, const uint8_t* ram,
+                   std::size_t ramSize);
+    uint32_t borderColor(const LineMode& m, const uint16_t* stp, const uint8_t* fp) const;
+    static uint32_t falconArgb(const uint8_t* fp, unsigned index);
     void writeSt8260(uint8_t v);
 
     Monitor monitor_ = Monitor::Vga;
@@ -158,6 +186,16 @@ private:
     uint16_t vco_ = 0, vmd_ = 0;                        // $FF82C0, $FF82C2
     std::array<uint8_t, 1024> falconPal_{};             // $FF9800-$FF9BFF, R G 0 B
     int32_t counterAdjust_ = 0;                         // écritures $FF8205/07/09 de la trame
+
+    // Balayage en cours de trame : lignes déjà rendues et octets qu'elles ont parcourus,
+    // mode latché au début du DE de la ligne `latchLine_`, écritures de palette de son DE.
+    int linesDone_ = 0;
+    uint32_t lineOffset_ = 0;
+    bool latched_ = false;
+    int latchLine_ = -1;
+    LineMode latch_;
+    int palLine_ = -1;
+    std::vector<PalWrite> palLog_;
 
     // Trame verrouillée et image.
     Frame frame_;

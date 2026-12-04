@@ -198,6 +198,28 @@ Image :
 - Défilement fin comme sur STE : `$FF8265` avec lecture anticipée d’un groupe, `$FF8264`
   sans ([B] DevDoc Hardware.4).
 
+Balayage (écritures en cours de trame) :
+
+- Palette ST ou Falcon : une écriture pendant le DE agit au pixel en cours. Le VIDEL
+  date chaque écriture dans le DE de la ligne et la rejoue au rendu ; la position suit le
+  temps écoulé dans le DE, comme le compteur vidéo. [B] La spécification de 1992
+  (§ 4.1.1) prévient qu’une palette changée « on the fly during active video » scintille :
+  la table est lue pixel après pixel. [D] Falcon_MiSTer lit aussi sa palette au pixel ;
+  Hatari rend toute l’image à la VBL. [F] Retard du pipeline et scintillement non modélisés.
+- Mode de la ligne (profondeur, palette ST ou Falcon, banque, LWD, défilement fin) :
+  latché au début du DE ; une écriture pendant le DE vaut pour la ligne suivante. Le pas
+  d’une ligne à la suivante est celui de son propre mode, plus LOF pris à la fin de la
+  ligne. [D] Falcon_MiSTer latche le mode au début de chaque ligne ; [F] instant exact.
+- Restent verrouillés à la trame : timings, VCO, VMD (largeur de pixel, doublage,
+  entrelacé), donc la géométrie de l’image. Une ligne d’une autre profondeur garde la
+  largeur de la zone active.
+- Banc : `run_falcon_video.py` ajoute un cas « mid-line palette and mode change between
+  lines » (RGB `$0022`). Le programme se cale sur le compteur vidéo. Il change la couleur 0
+  au milieu de la ligne 50, puis passe en 8 plans à la ligne 120. L’image hors de la
+  ligne 50 doit être exacte. La coupure de la ligne 50 doit tomber entre le pixel du
+  compteur et 48 pixels plus loin. Le 2026-12-04, elle tombe au pixel 174 sous EmuTOS
+  512 Kio et au pixel 184 sous TOS 4.04, pour un pixel de compteur à 160.
+
 Banc `tools/run_falcon_video.py` (palier `full`) : pour chaque mode, un programme AUTO
 appelle `Setscreen(écran, écran, 3, mode)` ([B] Toolkit Video.2), puis `VsetRGB`, et
 copie une image connue. La zone active est retrouvée dans la capture puis comparée

@@ -782,7 +782,7 @@ Le [guide Falcon](docs/FALCON_BRINGUP.md) fixe les configurations et les contrô
 du profil utilisable. Les extensions ci-dessous viennent après la feuille de route TT.
 
 - **Balayage VIDEL** · P2 ◐ — la puce, ses bordures et sa cadence sont faites (lot A, `run_falcon_video.py`). Restent :
-  - les changements de palette, de mode et de défilement pendant une ligne (palette lue à la fin du DE) ;
+  - balayage : la palette agit au pixel et le mode se latche au début du DE ([guide](docs/FALCON_BRINGUP.md#videl)). Restent les bordures haute et basse, peintes à la fin de la trame avec la couleur 0 du moment, les changements de VMD et de timings en cours de trame (verrouillés à la trame), et le retard du pipeline entre compteur et pixel ([F], mesuré par le cas « raster » de `run_falcon_video.py` sur un Falcon) ;
   - les [F] du modèle, à trancher sur un Falcon : date du HBL dans la ligne, ligne du doublé qui porte le DE du Timer B, avance du compteur pendant le DE, champs de l'entrelacé, effet de HDE sur l'image, diviseur après un `$FF8260` écrit avec des timings Falcon chargés ;
   - la sortie mono hors haute résolution, les banques de palette, l'overlay et la synchro externe (genlock, SPSHIFT bits 5-6, `$FF820A` bit 0) ;
 - **DSP56001 et Crossbar** · P2 ◐ — le DSP exécute le code chargé par TOS, et `Dsp_ExecBoot` et `Dsp_BlkUnpacked` sont vérifiés. Le Crossbar est câblé et joue une rampe DMA 16 bits jusqu'au DAC (`run_falcon_dsp.py`, `run_falcon_sound.py`). Restent :

@@ -12,6 +12,16 @@
   `--falcon-output`. Cas `scsi_targets` (C: et D: vus par EmuTOS sur TT, deux copies, état
   repris) et `falcon_ide` (maître dans l'ordre du disque, esclave au format du 68030, secteur
   écrit par le calque puis rendu à la copie à la fermeture) de `tools/run_libretro.py`.
+- **Balayage du VIDEL.** Une écriture de palette pendant le Display Enable agit au pixel
+  en cours, et non plus sur toute la ligne rendue à la fin du DE. Le VIDEL date chaque
+  écriture et la rejoue au rendu. Le mode de la ligne (profondeur, palette ST ou Falcon,
+  banque, LWD, défilement fin) est latché au début du DE. Chaque ligne avance selon son
+  propre mode, LOF étant pris à la fin de la ligne. [B] spécification Falcon 1992 § 4.1.1,
+  [D] Falcon_MiSTer `03d7ec28` ; Hatari rend l'image d'un bloc à la VBL. Nouveau cas de
+  `run_falcon_video.py` : un programme AUTO se cale sur le compteur vidéo. Il change la
+  couleur 0 au milieu d'une ligne et passe de 4 à 8 plans entre deux lignes. L'image est
+  exacte hors de la ligne coupée ; la coupure tombe 14 pixels (EmuTOS 512 Kio) et 24 pixels
+  (TOS 4.04) après le pixel du compteur. Format d'état v74 (journal de la ligne en cours).
 - **Modem Hayes sur Modem 2.** Le modem parle désormais à un port (`ModemPort`) : l'USART
   d'un MFP ou un canal du SCC. `--modem-port modem2` le branche sur le canal B du SCC du
   Mega STE, du TT et du Falcon. La porteuse pose l'entrée /DCD du canal, que le SCC forçait

@@ -389,6 +389,102 @@ void testRender() {
     }
 }
 
+// Balayage : palette rejouée au pixel pendant le DE, mode latché au début du DE, pas de ligne
+// selon le mode de chaque ligne. Vérité terrain : le faisceau est posé à la main au milieu du
+// DE ; la position du changement est celle du compteur vidéo au même instant.
+uint32_t falconArgb(int r, int g, int b) {
+    auto ex = [](int c) { return uint32_t(c | (c >> 6)); };
+    return 0xFF000000u | (ex(r) << 16) | (ex(g) << 8) | ex(b);
+}
+void setColor(Videl& v, unsigned i, int r, int g, int b) {
+    v.write8(0xFF9800 + 4 * i, uint8_t(r), 4); v.write8(0xFF9801 + 4 * i, uint8_t(g), 4);
+    v.write8(0xFF9803 + 4 * i, uint8_t(b), 4);
+}
+
+void testScan() {
+    std::vector<uint8_t> ram(0x10000, 0);
+    {   // Palette au milieu du DE : RGB 320 × 200 × 4 plans Falcon, RAM nulle (couleur 0).
+        Videl v; program(v, kPal[1], Videl::Monitor::Rgb);
+        int64_t beam = 0;
+        v.setBeamClock([&] { return beam; });
+        setColor(v, 0, 0xFC, 0, 0);
+        v.beginFrame(kBusPal);
+        const auto& t = v.frameTiming();
+        const auto& L = v.frameLayout();
+        auto at = [&](int y, int cyc) { return int64_t(t.dispStartLine + y) * t.cyclesPerLine + cyc; };
+        beam = at(0, t.lineEndCycle); v.renderLine(0, ram.data(), ram.size());
+        beam = at(1, t.lineEndCycle); v.renderLine(1, ram.data(), ram.size());
+        beam = at(2, (t.lineStartCycle + t.lineEndCycle) / 2);
+        const int cut = int(v.counter() - 2 * 160) * 2;       // pixel lu par le compteur (4 plans : 2 px/octet)
+        setColor(v, 0, 0, 0xFC, 0);
+        // Reprise d'état au milieu de la ligne : le journal voyage avec l'état.
+        std::vector<uint8_t> blob;
+        { auto sv = StateArchive::saver(blob); v.serialize(sv); }
+        Videl w; w.setMonitor(Videl::Monitor::Rgb);
+        { auto ld = StateArchive::loader(blob.data(), blob.size()); w.serialize(ld);
+          check("balayage : état rechargé en pleine ligne", ld.ok() && ld.consumed(), 1); }
+        beam = at(2, t.lineEndCycle);
+        v.renderLine(2, ram.data(), ram.size());
+        w.renderLine(2, ram.data(), ram.size());
+        const uint32_t* row = v.picture().data() + size_t(L.top + 2) * v.pictureWidth();
+        const uint32_t red = falconArgb(0xFC, 0, 0), green = falconArgb(0, 0xFC, 0);
+        check("palette : coupure au pixel du compteur", cut > 100 && cut < 220, 1);
+        int first = -1;
+        for (int x = 0; x < L.xsize; ++x)
+            if (row[L.left + x] == green) { first = x; break; }
+        // Le compteur avance par paquets de 4 octets (8 pixels en 4 plans).
+        check("palette : premier pixel vert, dans le paquet du compteur", first >= cut && first < cut + 8, 1);
+        check("palette : pixel avant la coupure rouge", row[L.left + cut - 1], red);
+        check("palette : dernier pixel vert", row[L.left + L.xsize - 1], green);
+        check("palette : bordure gauche, palette du début", row[0], red);
+        check("palette : bordure droite, palette de la fin", row[v.pictureWidth() - 1], green);
+        check("palette : ligne précédente intacte",
+              v.picture()[size_t(L.top + 1) * v.pictureWidth() + L.left + L.xsize - 1], red);
+        check("palette : reprise d'état, même ligne", w.picture() == v.picture(), 1);
+        // Écriture avant le DE de la ligne 3 : toute la ligne.
+        beam = at(3, t.lineStartCycle - 1);
+        setColor(v, 0, 0, 0, 0xFC);
+        beam = at(3, t.lineEndCycle); v.renderLine(3, ram.data(), ram.size());
+        check("palette : écriture avant le DE, toute la ligne",
+              v.picture()[size_t(L.top + 3) * v.pictureWidth() + L.left], falconArgb(0, 0, 0xFC));
+    }
+    {   // Mode entre deux lignes : VGA 640 × 480 4 plans ($001A), passage en 8 plans au milieu
+        // du DE de la ligne 1 : la ligne 1 reste en 4 plans, la 2 est en 8 plans, et son
+        // adresse suit le pas de la ligne 1 (320 octets) ; la 3, celui de la 2 (640).
+        Videl v; program(v, kVga[7], Videl::Monitor::Vga);
+        int64_t beam = 0;
+        v.setBeamClock([&] { return beam; });
+        for (unsigned i = 0; i < 256; ++i) setColor(v, i, int(i & 0xFC), int((i << 2) & 0xFC), 0);
+        ram[320] = 0x80;                               // ligne 1, 4 plans : pixel 0 = couleur 1
+        ram[640] = 0x80; ram[640 + 14] = 0x80;         // ligne 2, 8 plans : pixel 0 = $81
+        ram[1280 + 2] = 0x80;                          // ligne 3, 8 plans : pixel 0 = 2
+        v.beginFrame(kBusPal);
+        const auto& t = v.frameTiming();
+        const auto& L = v.frameLayout();
+        auto at = [&](int y, int cyc) { return int64_t(t.dispStartLine + y) * t.cyclesPerLine + cyc; };
+        beam = at(0, t.lineEndCycle); v.renderLine(0, ram.data(), ram.size());
+        beam = at(1, (t.lineStartCycle + t.lineEndCycle) / 2);
+        w16(v, 0x66, 0x0010);
+        w16(v, 0x10, 320);
+        check("mode : compteur de la ligne en cours, mode latché",
+              v.counter() > 320 && v.counter() < 640, 1);
+        beam = at(1, t.lineEndCycle); v.renderLine(1, ram.data(), ram.size());
+        check("mode : compteur après la ligne 1", v.counter(), 640);
+        beam = at(2, t.lineEndCycle); v.renderLine(2, ram.data(), ram.size());
+        w16(v, 0x0E, 16);                              // LOF pris à la fin de la ligne 3
+        beam = at(3, t.lineEndCycle); v.renderLine(3, ram.data(), ram.size());
+        auto px = [&](int y) { return v.picture()[size_t(L.top + y) * v.pictureWidth() + L.left]; };
+        check("mode : ligne 1 en 4 plans", px(1), falconArgb(0, 4, 0));
+        check("mode : ligne 2 en 8 plans", px(2), falconArgb(0x80, 4, 0));
+        check("mode : ligne 3 au pas du mode 8 plans", px(3), falconArgb(0, 8, 0));
+        // 16 mots de LOF ajoutés après la ligne 3.
+        ram[1280 + 640 + 32 + 2] = 0x80;
+        beam = at(4, t.lineEndCycle); v.renderLine(4, ram.data(), ram.size());
+        check("mode : LOF à la fin de la ligne", px(4), falconArgb(0, 8, 0));
+        std::fill(ram.begin(), ram.begin() + 0x1000, 0);
+    }
+}
+
 void testSerialize() {
     Videl a; program(a, kPal[1], Videl::Monitor::Rgb);
     std::vector<uint8_t> blob;
@@ -438,6 +534,7 @@ int testVidel() {
     testRegisters();
     testCounter();
     testRender();
+    testScan();
     testSerialize();
     return g_failures;
 }

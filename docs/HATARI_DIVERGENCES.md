@@ -2342,7 +2342,7 @@ Détail et sources dans `src/core/Crossbar.cpp` ; banc `tools/crossbar_diff`.
 - **[FO1] SCSI du Falcon (NCR 5380 par le DMA)** · fermé le 2026-12-04, voir [FC1-FC8]. La
   phase blanche d'EmuTOS 512k sans disque n'était pas due au SCSI : c'est le délai du pilote
   disquette, `timeout_gpip`, sur un lecteur vide.
-- **[FO2] VIDEL** · fermé le 2026-12-04, voir [VD1-VD10] ci-dessous (lot A).
+- **[FO2] VIDEL** · fermé le 2026-12-04, voir [VD1-VD11] ci-dessous (lot A).
 
 ---
 
@@ -2451,6 +2451,11 @@ carte, [B]) ; les valeurs des modes, des tables de TOS 4.04 reprises par EmuTOS 
   commentaire de Hatari qui ne les applique pas ; Falcon_MiSTer les applique.
 - **[VD10] Entrelacé : un champ par trame** · [F] — chaque trame rend les lignes de sa parité
   (champs de 312 et 313 lignes). Hatari rend toute l'image à chaque trame.
+- **[VD11] Balayage en cours de trame** · voulu [B]/[D] — `Videl::renderLine`. Hatari
+  `36a8acf0` rend toute l'image à la VBL avec les registres et la palette du moment. NeoST
+  rejoue au pixel les écritures de palette faites pendant le DE ([B] spécification 1992
+  § 4.1.1) et latche le mode de chaque ligne au début de son DE ([D] Falcon_MiSTer, [F]
+  instant exact).
 
 ## Annexe — où sont passées les anciennes sections
 
