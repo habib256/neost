@@ -42,7 +42,10 @@ protected:
 
 class Dsp56001 {
 public:
-    // Tc par unité du Scheduler (32,084992 MHz / 8,021248 MHz).
+    // Rapport rond (4 Tc par unité) des bancs nus seulement (tests, Crossbar hors machine).
+    // La machine ne s'en sert pas : son DSP a un oscillateur de 32 MHz séparé du quartz du
+    // bus (Machine::kDspOscHz, [B] schéma rév. A feuille 13), et Machine::dspCycleAt date
+    // ses cycles sur busHzExact() (≈ 3,989 Tc par unité en PAL, 3,973 en NTSC).
     static constexpr int kCyclesPerBusUnit = 4;
 
     // Registres du port hôte vus par le 68030 (index 0-7).

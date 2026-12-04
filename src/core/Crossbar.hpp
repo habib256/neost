@@ -19,9 +19,10 @@
 //   - le DAC reçoit des paires L/R datées, rendues vers l'hôte par `render`, avec le
 //     YM2149 entré par l'ADC et l'additionneur ($FF8937-$FF893B).
 //
-//  Unité de temps : celle du Scheduler NeoST. Par défaut 8 000 000 unités par seconde,
-//  soit l'oscillateur 32 MHz du Falcon divisé par 4 ([B] Service Guide C303062-001,
-//  nomenclature : « OSC 32MHZ » ; même convention que Dsp56001::kCyclesPerBusUnit).
+//  Unité de temps : celle du Scheduler NeoST, recalée sur le quartz du bus par la machine
+//  (setUnitsPerSecond(busHzExact()) : MCLK / 4, 8,021 MHz en PAL). Hors machine, défaut
+//  de 8 000 000 unités par seconde. Les oscillateurs du Crossbar (25,175 et 32 MHz,
+//  [B] Service Guide C303062-001, nomenclature) sont convertis dans cette unité.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST. Portions adaptées de Hatari
 //  src/falcon/crossbar.c (c) Hatari contributors, GPL v2 ou ultérieure : voir
