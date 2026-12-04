@@ -114,7 +114,9 @@ Le TT sauvegarde les registres 68030 et 68882, les caches, les entrées
 de traduction de la PMMU, les deux RAM, les périphériques et l’image.
 La configuration mémoire et l’empreinte de la ROM sont contrôlées avant
 la restauration. Pour reprendre un bureau, relancer le même profil avec
-`--load-state` et le chemin fourni à `--save-state`.
+`--load-state` et le chemin fourni à `--save-state`. Le retour arrière est
+refusé tant qu’un disque SCSI est monté : l’état ne revient pas sur les secteurs
+écrits dans l’image (même règle que l’ACSI et les disques du Falcon).
 
 Le palier complet lance `tools/run_tt_boot.py` pour les bureaux UK et DE,
 TT-medium, TT-low et TT-high, ainsi que pour la lecture d’une disquette HD. Le scénario UK ouvre le menu Desk puis

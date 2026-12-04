@@ -1,5 +1,12 @@
 # Changelog — NeoST
 
+## 2026-12-04 — TT030 et Falcon030 : restes des lots
+
+- **Retour arrière refusé avec un disque SCSI monté sur TT.** Le Falcon le refusait déjà avec
+  l'IDE et le 5380, comme l'ACSI ; le TT, dont le 5380 est le même objet, le laissait faire
+  alors que l'état ne revient pas sur les secteurs écrits dans l'image (`Rewind::blocker`,
+  contrôle dans `tests/tt_scsi_dmac_logic.cpp`).
+
 ## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
 
 - **L'état du Falcon se sauvegarde.** Le refus « Falcon save states are not supported yet »

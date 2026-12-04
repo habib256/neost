@@ -3,6 +3,7 @@
 //     § V (p. 25) : b et z en lecture seule, effacés par la lecture ; DMA coupé sur erreur
 //     de bus et à la fin du compte ; GPIP5 du MFP2 actif bas tant que b ou z est posé.
 #include "core/Machine.hpp"
+#include "core/Rewind.hpp"
 #include "io/Mfp.hpp"
 
 #include <cstdio>
@@ -37,6 +38,8 @@ int testTtScsiDmac() {
     m->bus.ttScsi.setWriteOverlay(true);                   // le fichier hôte reste intact
     check(m->bus.ttScsi.mount(image.string()), "mount scratch image", 0);
     m->reset();
+    // Le retour arrière ne revient pas sur les secteurs écrits : refusé, comme sur Falcon.
+    check(Rewind::blocker(*m) != nullptr, "SCSI disk mounted blocks rewind", 0);
     auto& scsi = m->bus.ttScsi;
     auto reg = [&](unsigned n, uint8_t v) { scsi.write(m->bus, 0xFF8781u + 2 * n, v); };
     auto dmaw = [&](unsigned off, uint8_t v) { scsi.write(m->bus, 0xFF8700u + off, v); };
