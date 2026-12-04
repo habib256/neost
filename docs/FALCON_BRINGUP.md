@@ -485,11 +485,20 @@ fait plus d’erreur de bus.
   - signaux : SRST et nIEN.
   - L’esclave absent suit la méthode 1 d’ATA-2 et ATA-3 : le maître
     répond, Status vaut `00h` et la commande est ignorée.
-  - Les commandes postérieures à l’ATA-1 (LBA48, FLUSH CACHE, ATAPI) sont
-    refusées par ABRT.
-- [F] Les délais de BSY sont de 20 µs par commande, 50 µs par bloc et
-  2 ms pour un reset. Sans disque, les registres lisent `00h`, comme dans
-  Hatari ; sur le fer, le bus flotte. Une mesure sur un Falcon trancherait.
+  - Les commandes postérieures à l’ATA-1 (LBA48, FLUSH CACHE) sont
+    refusées par ABRT. Une unité peut aussi être un lecteur de CD-ROM ATAPI :
+    voir [Lecteur de CD-ROM](#lecteur-de-cd-rom).
+  - Le reset logiciel efface la traduction d’INITIALIZE (§ 8.1 b, p. 36) et
+    désactive le mode MULTIPLE, sauf après SET FEATURES 66h (§ 9.23, p. 52) ;
+    CCh rétablit le retour aux valeurs d’usine. ATA-2 et ATA-3 laissent ce
+    choix au disque, ATA-1 le tranche.
+- [B] Seul, le maître reste occupé 450 ms après RESET- ou la mise sous
+  tension : il attend le DASP- d’un esclave (ATA-1 § 6.3.4, p. 23 ; ATA-2
+  § 8.1.1 d). [F] Les autres délais de BSY sont de 20 µs par commande, 50 µs
+  par bloc et 2 ms pour un reset logiciel ou avec un esclave ; la rotation du
+  disque n’est pas modélisée. Sans disque, les registres lisent `00h`, comme
+  dans Hatari ; sur le fer, le bus flotte. Une mesure sur un Falcon
+  trancherait.
 
 Recette : `python3 tools/run_falcon_ide.py`. Elle génère une image FAT16
 partitionnée et passe trois juges :
@@ -558,6 +567,61 @@ Recette : `python3 tools/run_falcon_scsi.py`, au palier complet. Elle passe troi
 
 Elle est la dernière section du Falcon ; l’identité des médias est dans l’en-tête et
 l’échéance `SCSI_F` en vol dans celle du Scheduler ([Sauvegardes d’état](#sauvegardes-détat)).
+
+## Lecteur de CD-ROM
+
+Un lecteur de CD-ROM lit une image ISO 9660 (blocs de 2 048 octets, lecture seule).
+Il se branche de deux façons, sur le même jeu de commandes MMC (`io/CdRom`) :
+
+- en ATAPI sur le port IDE : `--ide-cd 0=disque.iso` (maître) ou `1=` (esclave),
+  à la place d’un disque de la même unité ; `--ide-cd 1=` seul branche un
+  lecteur vide ;
+- en SCSI sur le 5380 : `--scsi-cd N=disque.iso`, N de 0 à 6, sur un ID libre.
+
+Pour le GUI, `Machine` offre `connectIdeCdRom`, `changeIdeCdRom`,
+`connectScsiCdRom`, `changeScsiCdRom` et `disconnectScsiCdRom`. Changer de
+disque se fait à chaud et lève l’unit attention ; l’éjection est refusée si
+l’invité a posé PREVENT, sauf si elle est forcée.
+
+- [B] Protocole ATAPI, ATA/ATAPI-4 rév. 18 et SFF-8020i rév. 2.6 :
+  - signature `14h/EBh` et Status `00h` après tout reset ; IDENTIFY DEVICE
+    et READ SECTOR(S) refusés avec la signature ;
+  - IDENTIFY PACKET DEVICE : mot 0 = `85C0h`, sans DMA, puisque DMARQ n’est
+    pas câblé ;
+  - PACKET : DRQ du paquet sans INTRQ, en 50 µs au plus ; blocs DRQ bornés par
+    le compte d’octets, pair sauf le dernier, avec la raison d’interruption ;
+    statut final avec CHK et la clé de sense dans Error, plus ABRT pour
+    ILLEGAL REQUEST ;
+  - DEVICE RESET acceptée même BSY, sans unit attention ; SRST pose la
+    signature.
+- [B] Commandes, SCSI-2 rév. 10L § 7-9 et 14, MMC rév. 10A : TEST UNIT READY,
+  REQUEST SENSE, INQUIRY (ATAPI : versions `00h/21h` de SFF-8020i), READ
+  CAPACITY, READ(10), READ(12), READ CD et READ CD MSF (données seules), SEEK,
+  READ TOC (formats 0, 1 et 2, LBA ou MSF), READ SUB-CHANNEL, READ HEADER,
+  MODE SENSE(10) et MODE SELECT(10) (pages 01h, 0Dh, 2Ah ; sans descripteur
+  de bloc), PREVENT, START STOP, MECHANISM STATUS, STOP PLAY/SCAN, SET CD
+  SPEED. Le SCSI ajoute READ(6), SEEK(6), MODE SENSE(6) et MODE SELECT(6),
+  avec un descripteur de bloc, et le LUN. Pas d’audio : les PLAY AUDIO
+  rendent ILLEGAL REQUEST (§ 14.1.6).
+- [D] Hatari `ide.c @ a03cd7c3` ne sert pas les formats 0 et 2 de READ TOC
+  (`FIXME`, l. 1796 et 1812) et ne pose jamais ABRT : écarts.
+- [F] Le lecteur répond sans temps d’accès ni rotation (délais IDE ci-dessus) ;
+  les débits annoncés par la page 2Ah sont ceux d’un double vitesse.
+
+Recette : `python3 tools/run_cdrom.py`, au palier complet. Une cartouche 68030
+joue le pilote, registre par registre, sur une ISO forgée par le banc. Elle suit le
+PVD jusqu’au répertoire racine, puis jusqu’au fichier témoin. Le banc juge la mémoire
+vidée en fin de course : signature, IDENTIFY, sense, TOC, données, PREVENT et
+éjection. Il couvre l’ATAPI maître, l’ATAPI esclave derrière un disque ATA, le SCSI du
+TT et celui du Falcon. Il rejoue aussi un état pris en pleine commande ATAPI ou SCSI
+(`--state-test-when ide|scsi`). `tests/cdrom_logic.cpp` donne les tables de vérité du
+lecteur nu, de l’ATAPI et de la cible SCSI.
+
+Essai d’un pilote réel (2026-12-04, médias freeware d’atarimania) : le paquet
+« Falcon CD-ROM Treiberpaket » de Peter Hilbring (MetaDOS 2.3, `FALCON.BOS` 3.00,
+`ISO9660F.DOS`) monte le lecteur SCSI ID 6 en R:. Sous TOS 4.04 et EmuTOS 512k,
+`Fopen` et `Fread` de `R:\WITNESS.TXT` rendent le fichier témoin à l’octet. Aucun
+pilote ATAPI libre pour l’IDE du Falcon n’a été trouvé : ExtenDOS est commercial.
 
 [B] Atari décrit le processeur, la FPU optionnelle et les capacités de
 mémoire aux §1.0–1.1 du manuel de maintenance. La description vidéo du

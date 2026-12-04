@@ -605,6 +605,35 @@ en entier puis rejeté par MESSAGE REJECT ; la cible reste asynchrone et passe
 [D] Hatari `hdc.c:341-481 @ a03cd7c3` pour la géométrie fictive de 128 têtes
 × 32 secteurs commune aux pages 3 et 4.
 
+### Lecteur de CD-ROM
+
+`--scsi-cd N=disque.iso` branche un lecteur de CD-ROM sur l’ID N (0 à 6) : une cible
+de type 5 à blocs de 2 048 octets, image ISO en lecture seule, sur le même jeu de
+commandes MMC que l’ATAPI du Falcon. Les commandes, les sources et les limites sont
+décrites dans FALCON_BRINGUP.md, section « Lecteur de CD-ROM ». Le RST du bus SCSI
+lève l’unit attention et PREVENT ([B] SCSI-2 § 7.9 et § 9.2.4 c), comme la mise
+sous tension.
+
+```sh
+python3 tools/run_cdrom.py
+```
+
+Le cas « TT SCSI target 3 » fait parcourir l’ISO au 68030 en PIO par `$FF8781`,
+jusqu’au fichier témoin. Un état pris pendant la phase de données se recharge
+identique à l’octet.
+
+Essai du pilote d’Atari (2026-12-04) : MetaDOS 2.60 avec `CDARGEN.BOS` et
+`ISO9660F.DOS`, disquette freeware d’atarimania, monte le lecteur SCSI ID 6 en R:.
+Sous EmuTOS 512k, `Fopen` et `Fread` de `R:\WITNESS.TXT` rendent le fichier témoin à
+l’octet. Sous TOS 3.06, les commandes SCSI sont les mêmes, mais les 16 octets lus
+portent un mot long périmé. Ses quatre octets sont ceux du répertoire racine, lu
+avant dans le même tampon du pilote. `FALCON.BOS` de P. Hilbring montre le même
+défaut sur TT, et aucun sur Falcon. Une trace montre que TOS 3.06 active le
+cache de données (CACR `$3919`). Le pilote ne vide pas ce cache entre deux DMA dans
+ce tampon. Le 68030 ne surveille pas le bus, et la ST-RAM du TT est cachable ([B]
+manuel § V). Il faut trancher si le vrai TT donne le même mot périmé, ou si
+NeoST cache une zone que le TT n’y met pas. Item ouvert au TODO.
+
 ## Coprocesseur
 
 [B] Le manuel de référence (§ II.2, p. 6 du PDF) décrit une MC68881 en support,

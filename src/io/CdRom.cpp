@@ -13,6 +13,7 @@
 #include "util/Log.hpp"
 
 #include <algorithm>
+#include <cstdlib>
 #include <cstring>
 #include <filesystem>
 
@@ -151,6 +152,17 @@ void CdRom::reply(const uint8_t* data, uint32_t len, uint32_t alloc) {
 }
 
 void CdRom::execute(const uint8_t* cdb, unsigned len) {
+    executeCommand(cdb, len);
+    static const bool trace = std::getenv("NEOST_CDROM_TRACE") != nullptr;
+    if (trace) {
+        neost::log::err("[cdrom] %s", transport_ == Transport::Scsi ? "scsi" : "atapi");
+        for (unsigned i = 0; i < std::min<unsigned>(len, 12); ++i) neost::log::err(" %02X", cdb[i]);
+        neost::log::err(" -> status %02X sense %X/%02X/%02X data %u%s\n", status_, key_, asc_, ascq_,
+                        dataLen_, dataOut_ ? " (out)" : "");
+    }
+}
+
+void CdRom::executeCommand(const uint8_t* cdb, unsigned len) {
     std::array<uint8_t, 16> c{};
     std::memcpy(c.data(), cdb, std::min<unsigned>(len, 16));
     opcode_ = c[0];

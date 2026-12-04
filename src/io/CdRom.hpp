@@ -23,8 +23,8 @@
 //      (§ 5.1.13), MECHANISM STATUS (§ 5.1.2), page 2Ah (table 103), conversion LBA↔MSF
 //      (table 173 p. 132), annexe B (règles propres à l'ATAPI : pas de descripteur de bloc,
 //      blocs de 2 048 octets imposés par la commande).
-//  [D] Hatari src/ide.c @ a03cd7c3 (partie QEMU) lu en seconde opinion ; READ TOC y est
-//      absent (« FIXME : cdrom_read_toc not implemented », ide.c:1796).
+//  [D] Hatari src/ide.c @ a03cd7c3 (partie QEMU) lu en seconde opinion ; les formats 0 et 2
+//      de READ TOC y manquent (« FIXME », ide.c:1796 et 1812).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
@@ -103,6 +103,7 @@ public:
     static void lbaToMsf(uint32_t lba, uint8_t* msf3);
 
 private:
+    void executeCommand(const uint8_t* cdb, unsigned len);
     bool ready();                                      // faux : CHECK CONDITION posé
     void fail(uint8_t key, uint8_t asc, uint8_t ascq = 0, bool info = false, uint32_t lba = 0);
     void reply(const uint8_t* data, uint32_t len, uint32_t alloc);
