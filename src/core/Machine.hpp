@@ -266,6 +266,7 @@ public:
         bus.scc         = machineHasScc(machine) ? &scc : nullptr;
         bus.falconIde   = machineHasFalconIde(machine) ? &ide : nullptr;
         ide.powerOn();
+        fdc.attachFalconScsi(machineHasDmaScsi(machine) ? &bus.ttScsi : nullptr);   // 5380 par le DMA ST
         bus.dsp         = machineHasDsp(machine) ? &dsp : nullptr;
         bus.crossbar    = machineHasCrossbar(machine) ? &xbar : nullptr;
         if (!bus.crossbar) sched.cancel(Scheduler::XBAR);

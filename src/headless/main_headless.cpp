@@ -199,8 +199,8 @@ void usage() {
 #ifdef NEOST_WITH_NET
         "  --tt-lan LOCAL PEER  connect TT SDLC over UDP loopback ports LOCAL and PEER\n"
 #endif
-        "  --scsi [N:]IMG    TT SCSI raw disk image on target N (0-6, default 0;\n"
-        "                    ID 7 is the TT itself). Repeat for several targets\n"
+        "  --scsi [N:]IMG    TT or Falcon SCSI raw disk image on target N (0-6, default 0;\n"
+        "                    ID 7 is the computer itself). Repeat for several targets\n"
         "  --ide IMG         Falcon IDE master: raw ATA image, bytes in drive order (a\n"
         "                    disk written by a Falcon is byte-swapped seen from a PC)\n"
         "  --ide2 IMG        Falcon IDE slave (same format)\n"
@@ -2774,13 +2774,13 @@ int main(int argc, char** argv) {
     bool scsiMounted = false;
     for (int id = 0; id < TtScsi::kInitiatorId; ++id) {
         if (scsiMore[id].empty()) continue;
-        if (machine.bus.machine != MachineType::Tt) {
-            std::fprintf(stderr, "[headless] --scsi requires --machine tt\n");
+        if (machine.bus.machine != MachineType::Tt && !machineHasDmaScsi(machine.bus.machine)) {
+            std::fprintf(stderr, "[headless] --scsi requires --machine tt or falcon\n");
             outFail = true;
             break;
         }
         if (!machine.bus.ttScsi.mount(scsiMore[id], id)) {
-            std::fprintf(stderr, "[headless] --scsi: cannot mount %s on TT SCSI target %d\n",
+            std::fprintf(stderr, "[headless] --scsi: cannot mount %s on SCSI target %d\n",
                          scsiMore[id].c_str(), id);
             outFail = true;
         } else {
@@ -2788,7 +2788,8 @@ int main(int argc, char** argv) {
         }
     }
     if (scsiMounted)
-        std::fprintf(stderr, "[headless] TT SCSI: %d partition(s) detected\n",
+        std::fprintf(stderr, "[headless] %s SCSI: %d partition(s) detected\n",
+                     machine.bus.machine == MachineType::Tt ? "TT" : "Falcon",
                      machine.bus.ttScsi.partitionCount());
     // Unités IDE du Falcon (--ide maître, --ide2 esclave) : images brutes dans l'ordre des
     // octets du disque (cf. io/FalconIde.hpp). Même règle que --disk si l'image manque.
@@ -2809,6 +2810,13 @@ int main(int argc, char** argv) {
     // sans disque dur en rendant 0 (et --server refuse de démarrer).
     auto acsiMount = [&](const std::string& img, int target, const char* opt) {
         if (img.empty()) return false;
+        // [B] SG C303062-001 § 2.1.6 : le DMA du Falcon sert le 5380 et l'AJAX ; pas de
+        // port ACSI (HCS sélectionne le 5380, cf. Fdc.cpp « SCSI du Falcon030 »).
+        if (machine.bus.machine == MachineType::Falcon) {
+            std::fprintf(stderr, "[headless] %s: the Falcon030 has no ACSI port (use --scsi or --ide)\n", opt);
+            outFail = true;
+            return false;
+        }
         if (machine.fdc.mountAcsi(img, target)) return true;
         std::fprintf(stderr, "[headless] %s: cannot mount %s on ACSI target %d\n",
                      opt, img.c_str(), target);

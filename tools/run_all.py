@@ -279,6 +279,10 @@ FULL = FAST + [
      [sys.executable, str(TOOLS / "run_falcon_dsp.py")]),
     ("Falcon030 Crossbar : rampe 16 bits stéréo du DMA son vers le DAC",
      [sys.executable, str(TOOLS / "run_falcon_sound.py")]),
+    ("Falcon030 port IDE : sonde 68030, secteur racine TOS 4.04, C: sous EmuTOS 512k",
+     [sys.executable, str(TOOLS / "run_falcon_ide.py")]),
+    ("Falcon030 SCSI 5380 par le DMA ST : sonde 68030, secteur racine TOS 4.04, C: sous EmuTOS 512k",
+     [sys.executable, str(TOOLS / "run_falcon_scsi.py")]),
     ("NetUSBee USB4TOS (clavier, souris, fichiers disque via les pilotes réels)",
      [sys.executable, str(TOOLS / "run_netusbee_boot.py")]),
     # Traces temporelles contre Hatari : références publiques, pas d'oracle local

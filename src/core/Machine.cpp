@@ -331,6 +331,9 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     ide.connect(&sched, [this](bool line) { mfp.setIdeLine(line); cpu.updateIpl(); },
                 [this] { return bus.ioAccessWidth(); });
     bus.falconIde = machineHasFalconIde(machine) ? &ide : nullptr;
+    // SCSI du Falcon : le 5380 (cœur de bus.ttScsi, sans son DMAC) derrière le DMA ST en mode
+    // HDC ; IRQ → GPIP5 (Mfp::setScsiLine), fin de DMA sur Scheduler::SCSI_F (cf. Fdc.cpp).
+    fdc.attachFalconScsi(machineHasDmaScsi(machine) ? &bus.ttScsi : nullptr);
 
     // A42 — L'ÉLECTION DE L'IRQ MFP EST SUSPENDUE PENDANT UN LOT DE DISPATCH, puis
     // tranchée UNE FOIS à la fin, avant que l'IPL ne soit relu. C'est l'ordre d'Hatari :
@@ -514,7 +517,8 @@ void Machine::installSchedulerCallbacks() {
     sched.setCallback(Scheduler::RENDER,  [this] { onRender(); });
     sched.setCallback(Scheduler::TIMER_B, [this] { onTimerB(); });
     gemdos.setPartitionCountProvider([this] {
-        const int scsi = machineType_ == MachineType::Tt ? bus.ttScsi.partitionCount() : 0;
+        const bool hasScsi = machineType_ == MachineType::Tt || machineHasDmaScsi(machineType_);
+        const int scsi = hasScsi ? bus.ttScsi.partitionCount() : 0;
         return fdc.acsiPartitionCount() + scsi;
     });
     gemdos.setFloppyProvider([this] { return fdc.inserted(0); });
@@ -553,6 +557,7 @@ void Machine::installSchedulerCallbacks() {
     });
     sched.setCallback(Scheduler::TT_RTC, [this] { bus.ttRtc().onEvent(); cpu.updateIpl(); });
     sched.setCallback(Scheduler::IDE,    [this] { ide.onEvent(); cpu.updateIpl(); });
+    sched.setCallback(Scheduler::SCSI_F, [this] { fdc.onFalconScsiEvent(); cpu.updateIpl(); });
     sched.setCallback(Scheduler::TBI_EDGE, [this] { onTbiEdge(); });
     sched.setCallback(Scheduler::HBL,     [this] { onHbl(); });
     sched.setCallback(Scheduler::VBL,     [this] { onVbl(); });

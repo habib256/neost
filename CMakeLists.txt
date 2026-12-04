@@ -497,6 +497,7 @@ add_executable(neost-selftest tests/selftest_logic.cpp tests/libretro_frontier_l
     tests/scc_rx_parity_logic.cpp tests/rtc_bank_logic.cpp
     tests/falcon_nvram_logic.cpp
     tests/falcon_ide_logic.cpp
+    tests/falcon_scsi_logic.cpp
     tests/dsp56001_logic.cpp
     tests/crossbar_logic.cpp
     tests/videl_logic.cpp

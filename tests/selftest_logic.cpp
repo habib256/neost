@@ -107,6 +107,7 @@ int testDsp56001(); // DSP56001 du Falcon, cœur nu (tests/dsp56001_logic.cpp)
 int testCrossbar(); // Crossbar du Falcon, hors machine (tests/crossbar_logic.cpp)
 int testVidel();    // VIDEL du Falcon, hors machine (tests/videl_logic.cpp)
 int testFalconIde(); // port IDE du Falcon, unités ATA (tests/falcon_ide_logic.cpp)
+int testFalconScsi(); // 5380 du Falcon par le DMA ST (tests/falcon_scsi_logic.cpp)
 int testRtcTimer(); // retenue du diviseur pendant arrêt TIMER EN
 int testRtcLongElapsed(); // rattrapage calendaire sans limite de durée
 int testRtcElapsedDifferential(); // comparaison avec les pas unitaires
@@ -5940,6 +5941,7 @@ int main() {
     if (const int failures = testCrossbar()) g_fail += failures; else ++g_ok;
     if (const int failures = testVidel()) g_fail += failures; else ++g_ok;
     if (const int failures = testFalconIde()) g_fail += failures; else ++g_ok;
+    if (const int failures = testFalconScsi()) g_fail += failures; else ++g_ok;
     if (const int failures = testRtcTimer()) g_fail += failures; else ++g_ok;
     if (const int failures = testRtcLongElapsed()) g_fail += failures; else ++g_ok;
     if (const int failures = testRtcElapsedDifferential()) g_fail += failures; else ++g_ok;

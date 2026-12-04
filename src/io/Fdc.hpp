@@ -40,6 +40,7 @@
 class Bus;
 class YM2149;
 class Mfp;
+class Ncr5380;
 
 // Événements sonores « mécaniques » du lecteur (purement cosmétiques). Le cœur
 // ne fait que les SIGNALER ; c'est le frontend qui joue les échantillons WAV
@@ -184,6 +185,11 @@ public:
     void attachUltraSatan(UltraSatan* dev, int firstTarget) { acsi_.attachUltraSatan(firstTarget, dev); }
     void detachUltraSatan() { acsi_.detachUltraSatan(); }
     int  usatanFirstTarget() const { return acsi_.usatanFirstTarget(); }
+    // SCSI du Falcon030 : le 53C80 répond au DMA ST en mode HDC à la place de l'ACSI, qui
+    // n'existe pas sur cette machine. nullptr ailleurs (Machine::reconfigure).
+    void attachFalconScsi(Ncr5380* scsi) { scsi_ = scsi; }
+    // Échéance Scheduler::SCSI_F : le SDMA a servi le DRQ du 5380 (cf. falconScsiDma).
+    void onFalconScsiEvent();
     bool inserted(int drive = 0) const { return drive_[drive & 1].present(); }
     // Moteur du lecteur en marche : bit 7 du registre d'état ([B] WD177X-00, « Status
     // Register », bit S7 Motor On). Sert au témoin du lecteur et au chargement accéléré
@@ -601,6 +607,14 @@ private:
     void     writeAcsi(uint32_t addr, uint8_t v);   // un octet de commande ACSI
     void     acsiDmaTransfer();                      // transfert DMA RAM↔image (Acsi_DmaTransfer)
     void     clearHdcIrq();                          // n'acquitte pas une IRQ disquette
+
+    // --- SCSI du Falcon030 (5380 derrière le SDMA, cf. falconScsiRead dans Fdc.cpp) ----
+    Ncr5380* scsi_ = nullptr;
+    uint8_t  falconScsiRead(unsigned reg);
+    void     falconScsiWrite(unsigned reg, uint8_t v);
+    void     falconScsiDma();                        // DRQ servi par l'adresse et le compte DMA
+    bool     falconScsiDmaReady(bool& send) const;
+    void     syncFalconScsiIrq();                    // IRQ du 5380 → HDINT → GPIP5
 
 public:
     // Boîtier de test DMA du kit Field Service (test « D DMA Port » des diagnostics

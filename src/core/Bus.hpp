@@ -124,6 +124,8 @@ public:
     void setTtHdFloppy(bool enabled) { ttHdFloppy_ = enabled; }
     bool ttHdFloppy() const { return ttHdFloppy_; }
     void runTtSccDma();
+    // 5380 et cibles SCSI (cœur Ncr5380) avec le DMAC du TT. Le Falcon n'en prend que le cœur,
+    // derrière le DMA ST (Fdc::attachFalconScsi) : son DMAC reste au repos.
     TtScsi ttScsi;
     // Remise à zéro des registres du Falcon. `cold` : mise sous tension (le bit 6 de
     // $FF8007, démarrage à chaud, retombe) ; sinon bouton reset (il est gardé).
