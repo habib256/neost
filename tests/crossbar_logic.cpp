@@ -14,6 +14,7 @@
 
 #include <cmath>
 #include <cstdio>
+#include <cstring>
 #include <vector>
 
 namespace {
@@ -614,6 +615,27 @@ void testSerialize() {
     StateArchive s2 = StateArchive::saver(b2), s3 = StateArchive::saver(b3);
     a.x.serialize(s2); c.x.serialize(s3);
     check("état : octets identiques après reprise", b2 == b3, 1);
+    // États forgés (relecture du 2026-12-04) : la fraction num/den du domaine 25 MHz se
+    // recalcule (8 MHz / 25,175 MHz = 320 / 1007), le repère reste près de now_.
+    const int64_t num = 320, den = 1007;
+    std::size_t at = 0;
+    for (; at + 16 <= blob.size(); ++at)
+        if (std::memcmp(blob.data() + at, &num, 8) == 0 && std::memcmp(blob.data() + at + 8, &den, 8) == 0) break;
+    check("état : fraction du domaine 25 MHz trouvée", at + 16 <= blob.size(), 1);
+    auto refused = [&](std::size_t off, int64_t v) {
+        std::vector<uint8_t> bad = blob;
+        std::memcpy(bad.data() + off, &v, 8);
+        Bench z;
+        StateArchive l2 = StateArchive::loader(bad.data(), bad.size());
+        z.x.serialize(l2);
+        return !l2.ok();
+    };
+    if (at + 16 <= blob.size()) {
+        check("état forgé : den de 2^60 refusé", refused(at + 8, int64_t(1) << 60), 1);
+        check("état forgé : num de 2^62 refusé", refused(at, int64_t(1) << 62), 1);
+        // epoch, ticks, num, den : le repère précède ticks.
+        check("état forgé : repère 2^31 unités en arrière refusé", refused(at - 16, -(int64_t(1) << 31)), 1);
+    }
 }
 
 }  // namespace

@@ -34,6 +34,12 @@
   en attente) et l'échéance de son action (au plus le délai de reset) : un tampon vidé
   faisait lire 512 octets hors du tas au premier événement, une échéance lointaine figeait
   l'IDE (`tests/falcon_ide_logic.cpp`, WRITE BUFFER en attente).
+- **État Crossbar forgé.** La fraction unités/période de chaque domaine actif ne se relit
+  plus sans contrôle : elle doit valoir celle que `reconfigure()` calcule (un `den` de 2^60
+  gelait `runTo`, un `num` de 2^62 débordait). Le repère d'un domaine reste à moins de deux
+  périodes du maître avant la date courante (la fenêtre de ±2^32 unités laissait des
+  centaines de millions de créneaux au premier `runTo`) ; quartz du bus et horloge externe
+  bornés à 100 MHz (`tests/crossbar_logic.cpp`).
 
 ## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
 

@@ -903,12 +903,30 @@ void Crossbar::serialize(StateArchive& ar) {
                  && d.clock <= 2, "Crossbar domain");
     }
     ar(now_); ar(ups_); ar(extHz_);
-    // Repère d'un domaine actif proche de la date courante : un repère forgé loin dans
-    // le passé ferait traiter des milliards de créneaux au premier runTo.
-    for (const Domain& d : dom_)
-        ar.check(!d.n || !d.words || (d.epoch <= now_ + (1LL << 32) && d.epoch >= now_ - (1LL << 32)),
+    // Horloges dans leur domaine : l'unité du bus (8 à 16 MHz selon le quartz) et une
+    // horloge externe de quelques dizaines de MHz au plus ([B] Hardware.21 : 22,5792 MHz
+    // pour le CD). Bornes larges, elles n'excluent que le forgé.
+    ar.check(ups_ >= 1000000 && ups_ <= 100000000 && extHz_ >= 0 && extHz_ <= 100000000,
+             "Crossbar clocks");
+    static constexpr Clock kClk[3] = {Clock::Mhz25, Clock::Mhz32, Clock::External};
+    for (unsigned i = 0; i < 3 && ar.ok(); ++i) {
+        const Domain& d = dom_[i];
+        if (!d.n) continue;
+        // Un domaine actif porte la fraction réduite ups / f que reconfigure() calcule :
+        // num et den ne se relisent pas, ils se recalculent (un den forgé de 2^60 gelait
+        // runTo, un num de 2^62 débordait t·num).
+        const int64_t f = i == 0 ? kOsc25Hz : i == 1 ? kOsc32Hz : extHz_;
+        const int64_t g = f > 0 ? gcd64(ups_, f) : 1;
+        ar.check(f > 0 && d.clock == uint8_t(kClk[i]) && d.num == ups_ / g && d.den == f / g,
+                 "Crossbar domain ratio");
+        // Repère : reconfigure() le pose à now_, le repli de runTo l'avance de num unités
+        // au plus par tour, et les créneaux sont servis à leur date. Un repère légitime est
+        // donc au plus à deux périodes du maître (2·num) avant now_, jamais après. Un
+        // repère forgé loin dans le passé ferait traiter des millions de créneaux au
+        // premier runTo.
+        ar.check(!d.words || (d.epoch <= now_ + 65536 && d.epoch >= now_ - 2 * d.num - 65536),
                  "Crossbar domain epoch");
-    ar.check(ups_ > 0 && extHz_ >= 0, "Crossbar clocks");
+    }
     ar(sndint_); ar(soundint_);
     ar(playHsMaster_); ar(playHsFrame_); ar(recHsFrame_); ar(hsShift_);
     ar(monoByte_); ar(playIdle_); ar(playFrameData_); ar(adcL_); ar(adcR_);
