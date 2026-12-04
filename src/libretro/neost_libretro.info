@@ -31,13 +31,16 @@ disk_control = "true"
 is_experimental = "true"
 
 # BIOS / Firmware
-firmware_count = 2
+firmware_count = 3
 firmware0_desc = "neost/etos192us.img (EmuTOS 192 KB, ST and Mega ST)"
 firmware0_path = "neost/etos192us.img"
 firmware0_opt = "true"
 firmware1_desc = "neost/etos256us.img (EmuTOS 256 KB, STE and Mega STE)"
 firmware1_path = "neost/etos256us.img"
 firmware1_opt = "true"
+firmware2_desc = "neost/etos512us.img (EmuTOS 512 KB, TT030 and Falcon030)"
+firmware2_path = "neost/etos512us.img"
+firmware2_opt = "true"
 
 notes = "(!) Put EmuTOS or your own TOS images in system/neost.|(!) Floppies are copied once to saves/neost/disks; the originals are never written."
 

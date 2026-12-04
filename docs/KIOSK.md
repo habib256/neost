@@ -32,6 +32,25 @@ n'est réécrit que pour les deux réglages que la borne doit mémoriser et qui 
 depuis son menu — dossiers ROM additionnels et affectation des manettes. Jamais pour la
 ROM, la disquette ou le modèle de machine.
 
+## TT030 et Falcon030
+
+La borne démarre la machine de `neost.cfg` : `machine=tt` ou `machine=falcon` en font une
+borne TT ou Falcon (profils expérimentaux), avec les clés du bureau (`mem=`,
+`falcon_monitor=`, `falcon_output=`, `tt_output=`, `mono=`, `ide=`, `scsi=`). Le TOS libre
+de ces profils est l'EmuTOS 512 Ko, livré dans tous les paquets :
+
+```sh
+./build/neost --kiosk roms/etos512fr.img "disks/Jeu.st"   # avec machine=falcon dans neost.cfg
+```
+
+Sans `rom=` ni ROM en argument, un `neost.cfg` qui demande l'une de ces machines démarre sur
+`etos512us.img` (AppInit). Le menu in-game est le même : la ludothèque monte des
+disquettes dans A:, à chaud. Il ne choisit ni la machine ni le disque dur, qui restent
+ceux de `neost.cfg`, comme pour les autres profils. L'image suit le tampon du VIDEL ou du
+TT (320 × 480, 640 × 480, couleurs vraies, 1280 × 960 en monochrome) avec la règle d'aspect
+du bureau (≤ 480 px de large ou ≤ 300 lignes : pixels doublés). Le zoom adaptatif y montre
+le tampon entier, bordures comprises (`core/Framing.cpp` : trame native du VIDEL ou du TT).
+
 ## Zoom adaptatif (défaut, bascule F10)
 
 La **zone active** (l'écran ST « de base », hors bandes overscan) est calée sur la

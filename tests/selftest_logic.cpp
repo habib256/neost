@@ -4732,6 +4732,48 @@ static void testAndroidRoms() {
         checkInt("rom.cfg : aller-retour", parseAndroidRomChoice(formatAndroidRomChoice(i)), i);
     checkInt("rom.cfg absent/vide -> défaut", parseAndroidRomChoice(""), kAndroidRomDefault);
     checkInt("rom.cfg CRLF + blancs", parseAndroidRomChoice("  etos256fr.img\r\n"), 3);
+    // Une même ROM sert deux profils (512 Ko : TT et Falcon) : le choix nomme la machine.
+    checkInt("rom.cfg 512 Ko + falcon", parseAndroidRomChoice("etos512fr.img falcon\n"), 7);
+    checkInt("rom.cfg 512 Ko + tt", parseAndroidRomChoice("etos512us.img tt\r\n"), 4);
+    checkInt("rom.cfg ancien format (fichier seul)", parseAndroidRomChoice("etos192fr.img\n"), 1);
+    checkInt("rom.cfg couple absent de la table -> défaut",
+             parseAndroidRomChoice("etos192us.img falcon\n"), kAndroidRomDefault);
+    {
+        // Chaque fichier n'est déballé qu'une fois : 6 fichiers pour 8 entrées.
+        int files = 0;
+        for (int i = 0; i < kAndroidRomCount; ++i) files += androidRomFirstOfFile(i) ? 1 : 0;
+        checkInt("déballage : un fichier par ROM distincte", files, 6);
+    }
+    // --- Réglages TT et Falcon (machine.cfg) -----------------------------------
+    {
+        const AndroidHw def;
+        checkStr("machine.cfg : défauts", formatAndroidHw(def),
+                 "tt_mem=4m\ntt_monitor=color\ntt_output=line\n"
+                 "falcon_mem=4m\nfalcon_monitor=vga\nfalcon_output=headphone\n");
+        AndroidHw hw;
+        hw.ttMem = 2; hw.ttMonitor = 1; hw.ttOutput = 1;
+        hw.falconMem = 0; hw.falconMonitor = 3; hw.falconOutput = 2;
+        checkBool("machine.cfg : aller-retour", parseAndroidHw(formatAndroidHw(hw)) == hw, true);
+        checkBool("machine.cfg : vide -> défauts", parseAndroidHw("") == def, true);
+        const AndroidHw bad = parseAndroidHw("tt_mem=3m\r\nfalcon_monitor=ecl\ngarbage\n falcon_mem = 14m \r\n");
+        checkInt("machine.cfg : valeur inconnue ignorée", bad.ttMem, def.ttMem);
+        checkInt("machine.cfg : moniteur inconnu ignoré", bad.falconMonitor, def.falconMonitor);
+        checkInt("machine.cfg : blancs et CRLF", bad.falconMem, 2);
+        // Toute taille offerte passe machineRamBytes sans être retouchée.
+        for (uint8_t i = 0; i < 3; ++i) {
+            AndroidHw h; h.ttMem = i; h.falconMem = i;
+            checkInt("RAM du TT gardée par machineRamBytes",
+                     int(machineRamBytes(MachineType::Tt, androidRamBytes(MachineType::Tt, h)) >> 20),
+                     int(kTtMemMiB[i]));
+            checkInt("RAM du Falcon gardée par machineRamBytes",
+                     int(machineRamBytes(MachineType::Falcon, androidRamBytes(MachineType::Falcon, h)) >> 20),
+                     int(kFalconMemMiB[i]));
+        }
+        checkInt("famille ST : 1 Mio", int(androidRamBytes(MachineType::Ste, hw) >> 20), 1);
+        checkBool("TT mono", androidColorMonitor(MachineType::Tt, hw), false);
+        checkBool("Falcon mono", androidColorMonitor(MachineType::Falcon, hw), false);
+        checkBool("ST toujours couleur", androidColorMonitor(MachineType::St, hw), true);
+    }
     checkInt("rom.cfg inconnu -> défaut", parseAndroidRomChoice("tos206fr.img\n"), kAndroidRomDefault);
     checkInt("rom.cfg chemin -> défaut (jamais un chemin arbitraire)",
              parseAndroidRomChoice("/sdcard/evil/etos192fr.img"), kAndroidRomDefault);
@@ -4750,10 +4792,15 @@ static void testAndroidRoms() {
         std::snprintf(what, sizeof what, "%s : présente dans roms/", r.file);
         checkBool(what, rom.size() >= 0x40, true);
         if (rom.size() < 0x40) continue;
-        // 192 Ko = build « Atari ST », 256 Ko = STE (programme le SCU).
-        const MachineType bySize = rom.size() == 192u * 1024u ? MachineType::St : MachineType::Ste;
+        // 192 Ko = build « Atari ST », 256 Ko = STE (programme le SCU), 512 Ko = 68030
+        // (TT ou Falcon : la taille ne tranche pas entre les deux).
         std::snprintf(what, sizeof what, "%s : profil de la table = profil de sa taille", r.file);
-        checkInt(what, int(r.machine), int(bySize));
+        if (rom.size() == 512u * 1024u) {
+            checkBool(what, machineHas68030(r.machine), true);
+        } else {
+            const MachineType bySize = rom.size() == 192u * 1024u ? MachineType::St : MachineType::Ste;
+            checkInt(what, int(r.machine), int(bySize));
+        }
         // Le garde des autres frontends ne doit RIEN changer au profil de la table.
         std::snprintf(what, sizeof what, "%s : adjustMachineForTos garde le profil", r.file);
         checkInt(what, int(Machine::adjustMachineForTos(r.machine, path)), int(r.machine));
@@ -4763,6 +4810,14 @@ static void testAndroidRoms() {
         stkeys::setCountryFromTos(rom);
         std::snprintf(what, sizeof what, "%s : 'a' -> scancode du pays", r.file);
         checkHex(what, stkeys::symbolicForCountry('a'), fr ? 0x10u : 0x1Eu);
+        // TT et Falcon : le balayage suit le moniteur ; le libellé nomme la machine et
+        // garde la mention « experimental » du bureau.
+        if (machineHas68030(r.machine)) {
+            std::snprintf(what, sizeof what, "%s : libellé = machine + experimental", r.file);
+            checkBool(what, std::strstr(r.label, r.machine == MachineType::Tt ? "TT030" : "Falcon030") != nullptr
+                            && std::strstr(r.label, "(experimental)") != nullptr, true);
+            continue;
+        }
         // Le libellé du menu annonce le balayage que la ROM impose (os_conf bit 0).
         const bool pal = (rom[0x1D] & 1) != 0;
         std::snprintf(what, sizeof what, "%s : libellé « %s » = os_conf PAL", r.file,

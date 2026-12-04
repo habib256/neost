@@ -27,7 +27,8 @@ RetroArch's **Cores** directory and `neost_libretro.info` into **Core Info**
 
 In RetroArch's **System/BIOS** directory, create a folder named `neost` and put
 your TOS images there. EmuTOS is free: `etos192us.img` or `etos192uk.img` for
-an ST, `etos256us.img` for an STE. Any Atari TOS image you own works too. With
+an ST, `etos256us.img` for an STE, `etos512us.img` or `etos512fr.img` for a
+TT030 or a Falcon030. Any Atari TOS image you own works too. With
 **Core Options → System → TOS** on *Automatic*, NeoST picks the TOS the machine
 shipped with when you have it (PAL before NTSC), otherwise EmuTOS. A real TOS
 runs more games than EmuTOS: Stunt Car Racer, for one, needs it.
@@ -40,6 +41,13 @@ the same system folder and select **Atari TT030** under **Machine**.
 Select **Monochrome** for the 1280 × 960 ECL display. ST-RAM and TT-RAM
 are separate options. With 10 MiB of ST-RAM and 16 MiB of TT-RAM,
 TOS reports 26 MiB in total.
+
+For the Falcon030 (experimental), place TOS 4.02, 4.04 or the 512 KiB
+EmuTOS ROM in the same folder and select **Atari Falcon030** under
+**Machine**. **Falcon030 colour monitor** chooses VGA, RGB or TV,
+**Monitor** still selects monochrome, and **Falcon030 sound heard** picks
+the headphone jack, the monitor or the internal speaker. Hard disk images
+go to the SCSI port; `.ide` images go to the IDE port.
 
 ## Drive sounds
 

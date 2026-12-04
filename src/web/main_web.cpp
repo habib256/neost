@@ -1230,13 +1230,25 @@ int main(int argc, char** argv) {
     }, machBuf);
     const MachineType machType = parseMachine(machBuf);
 
-    // Taille de ST-RAM choisie par ?mem=256k|512k|1m|2m|2176k|2560k|4m (défaut 1 Mo).
-    char memBuf[16] = "1m";
+    // Taille de ST-RAM choisie par ?mem=256k|512k|1m|2m|2176k|2560k|4m (défaut 1 Mo),
+    // 2m|4m|10m sur TT et 1m|4m|14m sur Falcon (défaut 4 Mo, comme le headless). Une
+    // taille que le profil n'a pas passe par machineRamBytes, comme partout ailleurs.
+    char memBuf[16] = "";
     EM_ASM({
-        var m = new URLSearchParams(location.search).get('mem') || '1m';
+        var m = new URLSearchParams(location.search).get('mem') || '';
         stringToUTF8(m, $0, 16);
     }, memBuf);
-    const std::size_t ramBytes = parseRamBytes(memBuf);
+    const std::size_t ramBytes = machineRamBytes(machType,
+        memBuf[0] ? parseRamBytes(memBuf) : machineHas68030(machType) ? (4u << 20) : (1u << 20));
+
+    // Moniteur couleur du Falcon : ?monitor=vga|rgb|tv (défaut VGA, comme le headless et
+    // libretro). Le monochrome reste ?mono=1 / le bouton Screen (Mfp::colorMonitor).
+    char monBuf[8] = "vga";
+    EM_ASM({
+        var m = new URLSearchParams(location.search).get('monitor') || 'vga';
+        stringToUTF8(m, $0, 8);
+    }, monBuf);
+    const std::string monitor = monBuf;
 
     // ROM par défaut adaptée à la machine, et TOUTES libres — le bundle web est
     // public. ST / Mega ST : **EmuTOS 192 Ko**, qui est justement le build
@@ -1250,9 +1262,13 @@ int main(int argc, char** argv) {
     // une ROM ST-only — SANS rejouer la garde. Le STE public démarrait ainsi sur un
     // TOS qui ne le connaît pas. Pointer une ROM réellement embarquée referme le cas
     // à la source, avant même que le repli n'entre en jeu.
+    // TT030 et Falcon030 (profils expérimentaux, proposés sur toutes les plateformes
+    // depuis le 2026-12-04) : **EmuTOS 512 Ko**, le seul EmuTOS qui contienne le code
+    // du 68030 et que le Bus accepte sur ces profils (Bus::loadTos).
     const bool wantsSte     = (machType == MachineType::Ste);
     const bool wantsMegaSte = (machType == MachineType::MegaSte);
     const std::string romPath = (argc > 1) ? argv[1]
+        : machineHas68030(machType) ? "/roms/etos512us.img"
         : (wantsSte || wantsMegaSte ? "/roms/etos256us.img"
                                     : "/roms/etos192us.img");
 
@@ -1272,6 +1288,13 @@ int main(int argc, char** argv) {
     // ?machine=ste|megaste avec un vieux TOS en argv figeait le CPU sans message.
     g_reqMachine = machType;               // mémorisé pour neost_load_tos (menu ROM)
     const MachineType machTypeAdj = Machine::adjustMachineForTos(machType, romPath);
+    // Quartz de session AVANT la construction, comme le headless (--quartz pal par
+    // défaut) : resolveQuartz y substitue l'oscillateur unique du TT (32,215905 MHz).
+    {
+        neost::pacing::Quartz q = neost::pacing::Quartz::Pal;
+        Machine::resolveQuartz("pal", machTypeAdj, romPath, q);
+        neost::pacing::setQuartzGlobal(q);
+    }
     static Machine machine(ramBytes, cpuCore, machTypeAdj); // RAM+cœur+machine (statique)
     g_machine = &machine;
     std::fprintf(stderr, "[web] CPU core: %s | machine: %s | RAM: %s\n",
@@ -1287,6 +1310,9 @@ int main(int argc, char** argv) {
     if (!machine.loadDisk(diskPath))
         std::fprintf(stderr, "[web] floppy not found (%s).\n", diskPath.c_str());
     machine.mfp.setColorMonitor(true);  // couleur (basse rés) par défaut
+    if (machTypeAdj == MachineType::Falcon)
+        machine.bus.falconMonitor = monitor == "rgb" ? Bus::FalconMonitor::Rgb
+                                  : monitor == "tv"  ? Bus::FalconMonitor::Tv : Bus::FalconMonitor::Vga;
 
     // FDC RAPIDE par défaut en WASM (délais commande/transfert ÷10, ≙ --fastfdc du
     // headless et la case « Fast floppy » du GUI). Le navigateur est le seul frontend

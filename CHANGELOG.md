@@ -1,5 +1,35 @@
 # Changelog — NeoST
 
+## 2026-12-04 — TT030 et Falcon030 sur Android, le web, la borne et tous les paquets
+
+Décision de l'auteur : les deux profils (toujours « experimental ») sont proposés partout,
+avec l'EmuTOS 512 Ko (`etos512us.img`, `etos512fr.img`, GPL) embarqué.
+
+- **Android.** La page ROM a huit entrées : l'EmuTOS 512 Ko y figure pour le TT030 et pour
+  le Falcon030 (`AndroidRoms.hpp` ; `rom.cfg` nomme le fichier et la machine, l'ancien format
+  se relit). Sous la liste, six rangées règlent la RAM, le moniteur et la sortie écoutée des
+  deux profils (`machine.cfg`) ; RAM et moniteur redémarrent à froid la machine en marche, la
+  sortie change à chaud. Le changement de ROM pose la RAM du profil (1 Mo sur la famille ST,
+  qu'un passage par le TT laissait à 4 Mo), le quartz de `resolveQuartz` et le moniteur.
+  L'aspect suit la règle du web et de la borne : la moyenne résolution du ST sortait deux fois
+  trop large, et un 320 × 480 l'aurait été deux fois trop peu. Les listes du menu défilent au
+  doigt (elles ne défilaient qu'à la barre ; ajouté après la séance d'émulateur, compilé mais
+  pas rejoué). `stage_assets.sh` embarque les six EmuTOS ;
+  `NEOST_GRADLE_JOBS` borne les compilations natives de Gradle (poste de 8 Go). Joué sur
+  l'émulateur Android arm64 API 36, APK debug : Falcon VGA, Falcon RGB (840 × 491) et TT mono
+  (1280 × 960) jusqu'au bureau, choix repris à la relance, retour au ST en 1 Mo. L'APK debug
+  (-O0) y amorce le Falcon en 40 s à 2 min selon la charge du Mac ; jamais lancé sur un appareil.
+- **Web.** `?machine=tt|falcon` démarre sur l'EmuTOS 512 Ko préchargé ; la page ne propose que
+  les tailles de RAM du modèle (défaut 4 Mo), `?monitor=vga|rgb|tv` pose le moniteur du Falcon,
+  le bouton *Screen* le mono (TT 1280 × 960, Falcon 640 × 400 vus dans Chrome for Testing).
+  Scénario `machines` de `check_web_jspi.mjs` : bureau en 15 s (TT), 12 s (Falcon) et 12 s
+  (Falcon 14 Mo en RGB). Bundle de ~16 Mo.
+- **Borne et Pi.** Rien à changer au menu manette, qui ne choisit pas la machine : la recette
+  (`machine=` de `neost.cfg`, `etos512*.img`) est dans `docs/KIOSK.md` et le README du Pi.
+- **Paquets et CI.** `tools/smoke_package.sh` amorce le TT et le Falcon sur l'EmuTOS 512 Ko du
+  paquet (phase 2b) ; le job `pixel` lance `run_tt_boot.py emutos` et les deux bureaux. Le
+  `.info` libretro déclare `etos512us.img` (`firmware2`), son README décrit le Falcon030.
+
 ## 2026-12-04 — GUI, configuration et paquets du TT et du Falcon
 
 - **Bisect à travers `tt-falcon`.** `tools/bisect_build.sh`, pour `git bisect run`,

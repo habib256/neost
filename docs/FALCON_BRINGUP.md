@@ -340,7 +340,9 @@ sortie d’usine n’est pas relevé.
 ## EmuTOS 512 Kio
 
 `etos512us.img` et `etos512fr.img` sont versionnées et embarquées dans les paquets de bureau
-(`packaging/stage_free_data.sh`) et dans celui du cœur libretro (dossier `system/neost`).
+(`packaging/stage_free_data.sh`), dans celui du cœur libretro (dossier `system/neost`, entrée
+`firmware2` du `.info`), dans l’APK Android (`stage_assets.sh`) et dans le paquet web
+(`NEOST_WEB_PRELOAD`).
 La page Machine du GUI les choisit pour le TT et le Falcon quand on part d'un EmuTOS ; un
 `neost.cfg` sans `rom=` qui demande l'une de ces machines démarre sur `etos512us.img`.
 
@@ -518,8 +520,17 @@ au format v75. Avec 14 Mio, il pesait 16 803 108 octets. Dans le cœur libretro,
   Géométrie et cadence du VIDEL sont annoncées par `SET_GEOMETRY` et
   `SET_SYSTEM_AV_INFO`, comme pour les autres profils ; le son vient du Crossbar.
   `tools/run_libretro.py` (cas `falcon_state`) le démarre sous EmuTOS 512 Kio.
-- **Android et web** : le TT n’y est pas proposé, le Falcon non plus. Leur chemin audio
-  (`neost::FalconAudio`) passe `-fsyntax-only` (NDK 27, emcc).
+- **Android** (2026-12-04) : entrées « EmuTOS 512K US/FR - Falcon030 (experimental) » de la
+  page ROM, réglages RAM (1, 4, 14 Mio), moniteur (VGA, RGB, TV, mono) et sortie écoutée
+  dans `files/data/machine.cfg` ([README du paquet](../packaging/android/README.md#réglages-du-tt030-et-du-falcon030)).
+  L’image du VIDEL passe par la texture GLES2, réallouée à chaque changement de taille,
+  avec la règle d’aspect du web (320 × 480 et 640 × 480 en 4:3). Ni coprocesseur ni disque
+  IDE ou SCSI : le menu ne monte de disque dur pour aucune machine.
+- **Web** (2026-12-04) : `?machine=falcon`, `?mem=1m|4m|14m` (défaut 4), `?monitor=vga|rgb|tv`
+  et le bouton *Screen* pour le mono ; la page ne propose que les tailles du modèle et
+  montre le choix du moniteur sur le Falcon seul. EmuTOS 512 Kio préchargé
+  (`NEOST_WEB_PRELOAD`). Banc : `node tools/check_web_jspi.mjs --only machines`.
+- **Borne** : `machine=falcon` dans `neost.cfg` ([KIOSK.md](KIOSK.md#tt030-et-falcon030)).
 
 ## Disque IDE
 

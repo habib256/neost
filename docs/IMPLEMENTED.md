@@ -2565,6 +2565,13 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   `[lo, hi]` de taille quelconque, arrêt après une lecture, une écriture ou les deux, un test
   d'intervalle par accès ; mot ou long à cheval sur une borne compris, flux d'instructions exclu.
   Liste du débogueur et `neost-headless --watch LO-HI[:r|w|rw]`. → `DEV.md` § Carte de chaleur.
+- **TT030 et Falcon030 sur tous les frontends** (2026-12-04, profils expérimentaux) : EmuTOS
+  512 Ko (`etos512us`, `etos512fr`) embarqué dans les paquets de bureau, le paquet libretro
+  (`firmware2` du `.info`), l'APK et le paquet web. Android : entrées TT030 et Falcon030 de la
+  page ROM, réglages RAM, moniteur et sortie écoutée (`machine.cfg`). Web : `?machine=tt|falcon`,
+  RAM du modèle, `?monitor=vga|rgb|tv`. Borne : `machine=` de `neost.cfg`. Image du VIDEL et du
+  TT à taille variable sur GLES2, aspect commun au bureau, au web et à la borne. Bancs :
+  `check_web_jspi.mjs --only machines`, `smoke_package.sh` (phase 2b), étape CI du job `pixel`.
 - **Web : démos embarquées** (2026-11-18) : sept démos (Blue Period retirée le 2026-11-25), chacune lancée dans la configuration où elle
   a été jouée sous EmuTOS FR (machine, RAM, 50 Hz) par `?demo=` + argv ; écartées celles qui n'y
   tournent pas. Banc `check_web_jspi.mjs --only demos`.
