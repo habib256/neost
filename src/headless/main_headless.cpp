@@ -4060,6 +4060,20 @@ int main(int argc, char** argv) {
             std::fprintf(stderr, "  PC=%06X SR=%04X\n", pc, machine.cpu.sr());
             for (int r = 0; r < 8; ++r) std::fprintf(stderr, "  D%d=%08X A%d=%08X\n",
                                                      r, machine.cpu.reg(r), r, machine.cpu.reg(8 + r));
+            // Falcon : où en est le DSP à l'arrêt (attente d'un drapeau hôte côté 68030).
+            if (machine.bus.dsp) {
+                const Dsp56001& d = *machine.bus.dsp;
+                std::fprintf(stderr, "  DSP run=%d PC=%04X SR=%06X HCR=%02X HSR=%02X cycles=%llu warnings=%u\n",
+                             int(d.runState()), d.pc(), d.reg(0x39), d.peek(Dsp56001::X, 0xFFE8) & 0xFF,
+                             d.peek(Dsp56001::X, 0xFFE9) & 0xFF, (unsigned long long)d.cycles(), d.warnings());
+                uint16_t p = d.pc();
+                for (int i = 0; i < 8; ++i) {
+                    unsigned w = 1;
+                    const std::string s = d.disassemble(p, &w);
+                    std::fprintf(stderr, "    p:%04X  %s\n", p, s.c_str());
+                    p = uint16_t(p + w);
+                }
+            }
             break;
         }
     }
