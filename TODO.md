@@ -803,7 +803,6 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
 - **États Falcon : restes** · P3 ◐ — les états se sauvegardent et se rejouent à l'octet ([guide](docs/FALCON_BRINGUP.md#sauvegardes-détat), `run_falcon_state.py`). Restent :
   - le tampon ST du Shifter (460 Kio) voyage dans l'état du Falcon sans lui servir ; l'en retirer change le format commun ;
   - l'image affichée après une reprise en pleine trame (débogueur) est celle du VIDEL en cours de dessin jusqu'à la fin de la trame ([F], l'émulation ne la lit pas) ;
-  - `stepInstruction` semble ne plus avancer le temps dans certaines attentes d'EmuTOS sans disque (vu par `--state-test-when scsi` après la trame 600 : 20 millions de pas en 2 s) ; à confirmer.
 - **Jeux Falcon de référence** · P2 ⏸ média — à jouer pour éprouver le profil, dans l'ordre où DSP,
   VIDEL et stockage avancent : Llamazap, Zero-5 (édition STE, annoncée compatible Falcon), Robinson's
   Requiem (édition CD-ROM Falcon), Gravon, Running, BadMooD (moteur Doom, DSP). Hors jeu : Cubase Audio

@@ -1922,6 +1922,9 @@ bool Cpu68k::supervisorBusCycle() const {
 }
 
 bool Cpu68k::halted() const { return state_->moira->isHalted(); }
+bool Cpu68k::sleeping() const {
+    return state_->moira->isStopped() && !state_->moira->irqDeliverable();
+}
 
 // A42 — la dernière faute de groupe 0 (cf. Cpu68k.hpp § Fault). Le vecteur vient de
 // `grp0Vector`, latché par willExecute et ENCORE posé quand la faute a doublé.

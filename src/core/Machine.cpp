@@ -1218,7 +1218,12 @@ void Machine::stepInstruction() {
     if (next >= 0 && next <= sched.now()) { sched.runTo(sched.now()); next = sched.nextDue(); }   // échu à la frontière (cf. runFrame)
     if (next < 0 || next > frameEnd_) next = frameEnd_;
     sched.beginRun(next);
-    const int ran = cpu.run(1);   // run(1) = une instruction (toute instr ≥ 4 cyc > 1)
+    // En STOP sans IRQ livrable, un pas d'un cycle ne faisait qu'un tour d'attente de
+    // Moira (2 horloges) : 20 millions de pas couvraient ~200 trames d'EmuTOS au repos
+    // (2026-12-04, `--state-test-when` sur Falcon). Le pas va alors jusqu'au prochain
+    // événement, par le même saut que runFrame (Cpu68k::run) : même réveil, même date.
+    const int64_t want = cpu.sleeping() ? next - sched.now() : 1;
+    const int ran = cpu.run(static_cast<int>(want > 0 ? want : 1));   // run(1) = une instruction
     sched.endRun();
     sched.runTo(sched.now() + ran);
     if (cpu.busClockNow() >= frameEnd_) { finalizeFrame_(); frameInProgress_ = false; }

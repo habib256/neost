@@ -136,6 +136,9 @@ public:
     // « tourne encore » — Hatari, lui, quitte avec un code non nul sous --run-vbls
     // (gui-sdl/dlgHalt.c:66-71).
     bool halted() const;
+    // En STOP sans IRQ livrable : aucune instruction ne peut s'exécuter avant qu'un
+    // événement de l'ordonnanceur ne change l'IPL (pas-à-pas du débogueur).
+    bool sleeping() const;
 
     // A42 (2026-08-30) — CE QUI A GELÉ LA MACHINE. Un halt sans son adresse ne se
     // diagnostique pas : c'est ce qui a fait passer « No Cooper haltait en Mega ST »

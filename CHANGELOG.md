@@ -6,6 +6,15 @@
   l'IDE et le 5380, comme l'ACSI ; le TT, dont le 5380 est le même objet, le laissait faire
   alors que l'état ne revient pas sur les secteurs écrits dans l'image (`Rewind::blocker`,
   contrôle dans `tests/tt_scsi_dmac_logic.cpp`).
+- **Pas-à-pas en STOP.** `Machine::stepInstruction` avançait bien le temps, mais d'un seul
+  tour d'attente de Moira par pas quand le 68030 dormait en STOP : sous EmuTOS 512 Kio au
+  repos (trame 700, Falcon sans disque), 17 000 pas pour une trame contre 2 500 instructions
+  réellement exécutées. Les « 20 millions de pas en 2 s sans activité » de `--state-test-when
+  scsi` couvraient ainsi ~200 trames, sans disque SCSI à lire de toute façon. Un pas en STOP
+  sans IRQ livrable va désormais jusqu'au prochain événement, par le même saut que
+  `runFrame` (`Cpu68k::sleeping`) ; les empreintes d'état après 1 000 à 15 000 pas puis
+  `runFrame` sont celles de l'exécution continue. Le headless dit le temps émulé couvert par
+  `--state-test-steps` et par un `--state-test-when` sans succès.
 
 ## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
 

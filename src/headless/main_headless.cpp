@@ -3357,7 +3357,13 @@ int main(int argc, char** argv) {
         for (int i = 0; i < frames; ++i) machine.runFrame();       // → point de sauvegarde
         // --state-test-steps : la sauvegarde tombe en pleine trame, au pas d'instruction près
         // (débogueur), et peut ainsi tomber en plein transfert.
-        for (long i = 0; i < stateTestSteps && !machine.parkedInInstruction(); ++i) machine.stepInstruction();
+        if (stateTestSteps > 0) {
+            const int64_t from = machine.sched.now();
+            long i = 0;
+            for (; i < stateTestSteps && !machine.parkedInInstruction(); ++i) machine.stepInstruction();
+            std::fprintf(stderr, "[save-state-det] %ld instructions stepped (%.2f emulated frames)\n", i,
+                         double(machine.sched.now() - from) / double(machine.frameCycles()));
+        }
         // --state-test-when : au pas d'instruction près, jusqu'à ce que l'activité visée soit
         // en cours (la sauvegarde tombe alors au milieu d'une commande ou d'un transfert).
         auto busy = [&]() {
@@ -3372,10 +3378,14 @@ int main(int argc, char** argv) {
                 return 2;
             }
             long n = 0;
+            const int64_t from = machine.sched.now();
             for (; n < 20000000L && !busy() && !machine.parkedInInstruction(); ++n) machine.stepInstruction();
             if (!busy()) {
-                std::fprintf(stderr, "[save-state-det] FAIL: %s never in progress within %ld instructions\n",
-                             stateTestWhen.c_str(), n);
+                // Le temps émulé écoulé distingue une activité qui ne vient pas (lecteur vide,
+                // pas de disque) d'un pas-à-pas qui n'avancerait plus l'horloge.
+                std::fprintf(stderr, "[save-state-det] FAIL: %s never in progress within %ld instructions"
+                             " (%.1f emulated frames)\n", stateTestWhen.c_str(), n,
+                             double(machine.sched.now() - from) / double(machine.frameCycles()));
                 return 1;
             }
             std::fprintf(stderr, "[save-state-det] %s in progress after %ld more instructions\n",
