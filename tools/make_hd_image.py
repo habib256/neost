@@ -73,6 +73,7 @@ import struct
 import shutil
 import subprocess
 import sys
+import time
 
 SECT = 512
 PART_START = 2          # la partition commence au secteur 2 (racine + 1 réservé)
@@ -220,12 +221,15 @@ def first_partition_offset(disk: str):
 DONOR_ENV = dict(os.environ, MTOOLS_SKIP_CHECK='1')
 
 
-def read_fat16_file(disk: str, off: int, name: str) -> bytes | None:
-    """Fichier `name` (8.3) de la racine d'une partition lue en FAT16, ou None.
+def read_fat16_file(disk: str, off: int, name: str) -> tuple[bytes, float] | None:
+    """Fichier `name` (8.3) de la racine d'une partition lue en FAT16, avec sa date de
+    modification (heure locale, comme mtools), ou None.
 
     [C] Le GEMDOS de TOS lit tout disque dur en FAT16, quel que soit le nombre de
     clusters ; mtools applique la règle Microsoft (moins de 4085 clusters : FAT12) et
-    déraille sur la partition de 599 clusters de l'image de démonstration HDDRIVER 13."""
+    déraille sur la partition de 599 clusters de l'image de démonstration HDDRIVER 13.
+    La date est rendue pour que `mcopy -m` la recopie : sans elle, le pilote porterait
+    l'heure courante et deux exécutions ne rendraient plus la même image."""
     with open(disk, 'rb') as f:
         f.seek(off)
         boot = f.read(SECT)
@@ -251,7 +255,12 @@ def read_fat16_file(disk: str, off: int, name: str) -> bytes | None:
                 f.seek(data + (cluster - 2) * spc * bps)
                 out += f.read(spc * bps)
                 cluster = struct.unpack_from('<H', fat, cluster * 2)[0]
-            return bytes(out[:size]) if len(out) >= size else None
+            if len(out) < size:
+                return None
+            t, d = struct.unpack_from('<HH', e, 22)
+            mtime = time.mktime((1980 + (d >> 9), (d >> 5) & 15 or 1, d & 31 or 1,
+                                 t >> 11, (t >> 5) & 63, (t & 31) * 2, 0, 0, -1))
+            return bytes(out[:size]), mtime
     return None
 
 
@@ -406,13 +415,14 @@ def main() -> int:
         tmp = work + '.drv.tmp'
         if run(['mcopy', '-i', f'{donor_path}@@{doff}', '-m', '-o', f'::{drv}', tmp],
                check=False, env=DONOR_ENV).returncode != 0:
-            blob = read_fat16_file(donor_path, doff, drv)
-            if blob is None:
+            got = read_fat16_file(donor_path, doff, drv)
+            if got is None:
                 sys.stderr.write(f"ERREUR: {drv} illisible sur le donneur {donor_path}\n")
                 _discard_partial()
                 return 1
             with open(tmp, 'wb') as f:
-                f.write(blob)
+                f.write(got[0])
+            os.utime(tmp, (got[1], got[1]))
         run(['mcopy', '-i', at, '-m', '-o', tmp, f'::{drv}'])
         os.remove(tmp)
 
