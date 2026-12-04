@@ -1608,9 +1608,8 @@ Moira::execBsr(u16 opcode)
         // Save return address on stack
         push<C, Long, POLL>(retpc);
 
-        // Jump to new address
-        reg.pc = newpc;
-        fullPrefetch<C>();
+        // Jump to new address (NEOST : défaut à la cible pris après BSR, cf. fullPrefetchAt)
+        fullPrefetchAt<C>(newpc);
     }
 
     changeOfFlow<C>();
@@ -2767,9 +2766,8 @@ Moira::execJsr(u16 opcode)
         // Save return address on stack
         push<C, Long, POLL>(reg.pc);
 
-        // Jump to new address
-        reg.pc = ea;
-        fullPrefetch<C>();
+        // Jump to new address (NEOST : défaut à la cible pris après JSR, cf. fullPrefetchAt)
+        fullPrefetchAt<C>(ea);
     }
 
     changeOfFlow<C>();
@@ -4975,8 +4973,13 @@ Moira::execRtd(u16 opcode)
 
     checkEvenPC<C, AE_PROG>(newpc);
 
-    reg.pc = newpc;
-    fullPrefetch<C, POLL>();
+    // NEOST : sur 68030, un défaut à la cible est pris après RTD (cf. fullPrefetchAt)
+    if constexpr (C == Core::C68020) {
+        fullPrefetchAt<C, POLL>(newpc);
+    } else {
+        reg.pc = newpc;
+        fullPrefetch<C, POLL>();
+    }
 
     changeOfFlow<C>();
 

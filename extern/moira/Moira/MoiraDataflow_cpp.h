@@ -1512,9 +1512,9 @@ Moira::fullPrefetchAt(u32 newpc, u32 framePc)
      * instruction has completed, with the status register it has loaded and the
      * target as the stacked PC: NetBSD's handler (atari/locore.s, netbsd-11)
      * selects the space from the stacked SR when RTE returns to a page of a new
-     * process that is not mapped yet (see processException). Only the callers of
-     * fullPrefetchAt are covered (RTE, RTR, RTS, JMP, BRA, Bcc, DBcc); JSR, BSR,
-     * RTD and the jump to an exception handler still roll the registers back.
+     * process that is not mapped yet (see processException). Callers: RTE, RTR,
+     * RTS, RTD, JMP, JSR, BRA, BSR, Bcc, DBcc; jumpToVector does the same for the
+     * first words of an exception handler.
      */
     if (C == Core::C68020 && cpuModel >= CPUModel::M68EC030 && cpuModel < CPUModel::M68EC040) {
 
@@ -1661,9 +1661,21 @@ Moira::jumpToVector(int nr)
 
     } else {
 
-        queue.irc = (u16)read<C, AddrSpace::PROG, Word>(reg.pc);
-        SYNC(2);
-        prefetch<C, POLL>();
+        // NEOST : sur 68030, un défaut sur les premiers mots du gestionnaire est pris
+        // après l'exception (trame empilée, SR superviseur, PC = gestionnaire), comme
+        // un défaut à la cible d'un changement de flot (cf. fullPrefetchAt).
+        const u32 target = reg.pc;
+        try {
+            queue.irc = (u16)read<C, AddrSpace::PROG, Word>(reg.pc);
+            SYNC(2);
+            prefetch<C, POLL>();
+        } catch (BusError &e) {
+            if (C == Core::C68020 && cpuModel >= CPUModel::M68EC030 && cpuModel < CPUModel::M68EC040) {
+                e.atTarget = true;
+                e.target = target;
+            }
+            throw;
+        }
     }
 
     if constexpr (C == Core::C68000) {
