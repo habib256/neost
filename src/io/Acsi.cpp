@@ -663,6 +663,38 @@ void Acsi::cmdModeSense() {
         buf[15] = 1;                                                     // entrelacement
         buf[20] = 0x40;                                                  // HSEC
     };
+    // ACSI (ST, STE, Mega STE, TT) : comportement d'avant la branche TT/Falcon, sans page
+    // 03h, page 04h en cylindres de 128 blocs (hdSize >> 7) et page 3Fh de 44 octets. Le
+    // bus SCSI du TT et du Falcon prend les pages ci-dessus ; aucune source primaire ne
+    // décrit le MODE SENSE d'un disque ACSI, et les étalons ST ne doivent pas bouger.
+    if (!scsiBus_) {
+        uint8_t* b;
+        int len = 0;
+        auto acsiPage04 = [&](uint8_t* p4) {
+            p4[0] = 4; p4[1] = 22;
+            p4[2] = uint8_t(dev.hdSize >> 23); p4[3] = uint8_t(dev.hdSize >> 15); p4[4] = uint8_t(dev.hdSize >> 7);
+            p4[5] = 128;
+            for (int i = 6; i <= 19; i++) p4[i] = 0;
+            p4[20] = 0x1c; p4[21] = 0x20;        // 7200 tr/min
+            p4[22] = p4[23] = 0;
+        };
+        switch (command_[2]) {
+        case 0x00: len = 16; b = prepRespBuf(len); page00(b); break;
+        case 0x04:
+            len = 28; b = prepRespBuf(len);
+            // [B] Seagate SCSI Commands Reference Manual, rév. H, §4.3.3, table 292.
+            b[0] = uint8_t(len - 1); b[1] = b[2] = b[3] = 0;
+            acsiPage04(b + 4);
+            break;
+        case 0x3f: len = 44; b = prepRespBuf(len); acsiPage04(b + 4); page00(b + 28);
+                   b[0] = 43; b[1] = b[2] = b[3] = 0; break;
+        default:   status_ = HD_STATUS_ERROR; dev.lastError = HD_REQSENS_INVARG; return;
+        }
+        dataLen_ = std::min(len, int(command_[4]));    // Allocation Length (cf. plus bas)
+        status_ = HD_STATUS_OK;
+        dev.lastError = HD_REQSENS_OK;
+        return;
+    }
     auto page04 = [&](uint8_t* buf) {
         const uint32_t cyls = uint32_t((uint64_t(dev.hdSize) + kCylinder - 1) / kCylinder);
         std::memset(buf, 0, 24);
@@ -776,7 +808,9 @@ void Acsi::writeToDisk(const uint8_t* src, int len) {
         dev.lastError = st ? HD_REQSENS_INVARG : HD_REQSENS_OK;
         return;
     }
-    if (opcode_ == HD_VERIFY) {                         // VERIFY BytChk : comparer, ne rien écrire
+    // VERIFY BytChk : comparer, ne rien écrire. Bus SCSI seulement (refusé sur ACSI) : sur
+    // le bus, aucune autre commande n'arrive pendant la phase DATA OUT qui l'a armé.
+    if (scsiBus_ && opcode_ == HD_VERIFY) {
         const uint64_t bs = dev.blockSize ? dev.blockSize : 512;
         const int blocks = int((uint64_t(len > 0 ? len : 0) + bs - 1) / bs);
         std::vector<uint8_t> medium(std::size_t(blocks) * bs);

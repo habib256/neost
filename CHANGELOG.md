@@ -82,6 +82,12 @@
   cache sur `$00F00000-$00FFFFFF` comme sur le TT. [B] Schéma rév. A feuille 11 : la broche
   CIIN du 68030 est tirée au VCC par R200, rien ne la pilote. NeoST garde donc le défaut
   (aucun inhibit matériel) ; le commentaire de `Cpu68k::ciin` cite la feuille.
+- **ACSI inchangé par la branche.** MODE SENSE avait pris les pages du bus SCSI (03h, 04h
+  en cylindres de 4 096 blocs, 3Fh de 68 octets) sans garde : l'ACSI des ST, STE, Mega STE
+  et TT retrouve sa réponse d'avant (pas de page 03h, cylindres de 128 blocs, 3Fh de 44
+  octets) ; aucune source primaire ne décrit le MODE SENSE d'un disque ACSI. La comparaison
+  de VERIFY ne se déclenche plus que sur le bus SCSI. Test du contenu de la page 04h sur les
+  deux bus (`tests/acsi_transfer_logic.cpp`).
 
 ## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
 
