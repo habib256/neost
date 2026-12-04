@@ -332,8 +332,9 @@ int testFalconIde() {
     std::vector<uint8_t> bad = blob;
     {
         // Phase de l'unité 0 hors domaine : refusée. Octets : contrôle, DRV, RESET-,
-        // INTRQ, paire (1 + 4 + 2), puis 8 registres, irq, traduction (2), MULTIPLE, commande.
-        bad[11 + 8 + 1 + 2 + 1 + 1] = 9;
+        // INTRQ, paire (1 + 4 + 2), puis 8 registres, irq, traduction (2), MULTIPLE, réglages
+        // gardés (SET FEATURES 66h), commande.
+        bad[11 + 8 + 1 + 2 + 1 + 1 + 1] = 9;
         StateArchive ar = StateArchive::loader(bad.data(), bad.size());
         Rig z;
         z.ide.serialize(ar);
@@ -460,6 +461,42 @@ int testFalconIde() {
     check("SRST : prêt", r.rd(Rig::CMD), 0x50);
     check("SRST : signature", r.rd(Rig::CNT) << 8 | r.rd(Rig::SEC), 0x0101);
     check("SRST : pas d'INTRQ", r.ide.intrq(), 0);
+    // [B] ATA-1 § 8.1 p. 36 (b) : le reset logiciel efface la traduction d'INITIALIZE (4 × 17
+    // posée plus haut) ; § 9.23 p. 52 : il désactive le mode MULTIPLE (4, posé plus haut).
+    r.wr(Rig::HEAD, 0xA0); r.wr(Rig::CMD, 0xEC);
+    r.run(100);
+    r.rd(Rig::CMD);
+    {
+        std::vector<uint16_t> w(256);
+        for (auto& v : w) v = r.rdw(Rig::DATA);
+        check("après SRST : traduction par défaut (mot 55)", w[55], 16);
+        check("après SRST : MULTIPLE désactivé (mot 59)", w[59], 0);
+    }
+    const auto readMultiple = [&] {
+        r.wr(Rig::HEAD, 0xE0); r.wr(Rig::CYL_HI, 0); r.wr(Rig::CYL_LO, 0); r.wr(Rig::SEC, 0);
+        r.wr(Rig::CNT, 1);
+        r.wr(Rig::CMD, 0xC4);
+        r.run(100);
+        const int st = r.rd(Rig::CMD);
+        if (!(st & 0x01) && (st & 0x08)) { for (int i = 0; i < 256; ++i) r.rdw(Rig::DATA); }
+        return st;
+    };
+    // Refus d'une lecture : DRQ avec ERR jusqu'à la lecture de Status (ATA-1 § 10.1.2).
+    check("après SRST : READ MULTIPLE refusé", readMultiple(), 0x59);
+    const auto command = [&](uint8_t feature, uint8_t count, uint8_t cmd) {
+        r.wr(Rig::ERR, feature); r.wr(Rig::CNT, count); r.wr(Rig::CMD, cmd);
+        r.run(100);
+        return r.rd(Rig::CMD);
+    };
+    const auto srst = [&] { r.wr(Rig::CTL, 0x04); r.wr(Rig::CTL, 0x00); r.run(3000); };
+    check("SET MULTIPLE 4", command(0, 4, 0xC6), 0x50);
+    check("SET FEATURES 66h", command(0x66, 0, 0xEF), 0x50);
+    srst();
+    check("SET FEATURES 66h : MULTIPLE gardé au SRST", readMultiple(), 0x58);
+    check("SET FEATURES CCh", command(0xCC, 0, 0xEF), 0x50);
+    srst();
+    check("SET FEATURES CCh : MULTIPLE de nouveau oublié au SRST", readMultiple(), 0x59);
+    r.wr(Rig::HEAD, 0xA0);
     r.wr(Rig::CMD, 0x90);
     r.run(100);
     check("DIAGNOSTIC : INTRQ du maître", r.ide.intrq(), 1);

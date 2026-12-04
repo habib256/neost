@@ -28,8 +28,34 @@ const Ncr5380::Labels Ncr5380::kFalconLabels = {
 
 bool Ncr5380::mount(const std::string& path, int target) {
     if (target < 0 || target >= kInitiatorId || !disks_.replaceImage(target, path)) return false;
+    if (target == cdId_) unmountCdRom();
     resetChip();
     return true;
+}
+
+bool Ncr5380::mountCdRom(int id, const std::string& iso) {
+    if (id < 0 || id >= kInitiatorId || !disks_.unmountTarget(id)) return false;
+    if (iso.empty()) cd_.eject(true);
+    else if (!cd_.insert(iso)) return false;
+    cdId_ = int8_t(id);
+    cd_.powerOn();
+    resetChip();
+    return true;
+}
+
+bool Ncr5380::unmountCdRom() {
+    if (cdId_ < 0) return false;
+    cd_.eject(true);
+    cdId_ = -1;
+    resetChip();
+    return true;
+}
+
+bool Ncr5380::changeCdRom(const std::string& iso, bool force) {
+    if (cdId_ < 0) return false;
+    if (iso.empty()) return cd_.eject(force);
+    if (cd_.hasImage() && cd_.removalPrevented() && !force) return false;
+    return cd_.insert(iso);
 }
 
 bool Ncr5380::unmount(int target) {
@@ -46,6 +72,7 @@ bool Ncr5380::unmount() {
 
 void Ncr5380::resetChip() {
     disks_.reset();
+    cd_.abortCommand();     // [F] comme les disques : la cible reprend au repos, sans RST du bus
     phase_ = Phase::Free;
     direction_ = Direction::None;
     output_ = input_ = icr_ = mode_ = tcr_ = selectEnable_ = 0;
@@ -96,7 +123,7 @@ void Ncr5380::select() {
     // Un seul disque doit reconnaître son ID dans le masque de sélection.
     int selected = -1;
     for (int id = 0; id < Acsi::MAX_DEVS; ++id) {
-        if (!(candidates & (1u << id)) || disks_.mountedPath(id).empty()) continue;
+        if (!(candidates & (1u << id)) || !targetPresent(id)) continue;
         if (selected >= 0) return;
         selected = id;
     }
@@ -111,10 +138,10 @@ void Ncr5380::select() {
     initiatorMask_ = 0;
 }
 
-uint8_t Ncr5380::data() const {
+uint8_t Ncr5380::data() {
     switch (phase_) {
-    case Phase::DataIn: return disks_.readBuffer()[offset_];
-    case Phase::Status: return disks_.status();
+    case Phase::DataIn: return isCd() ? cd_.dataIn(offset_) : disks_.readBuffer()[offset_];
+    case Phase::Status: return isCd() ? cd_.status() : disks_.status();
     // COMMAND COMPLETE (00h) après la commande ; MESSAGE REJECT (07h) quand la phase suit un
     // message refusé, avant tout octet de commande (cf. transferByte).
     case Phase::MessageIn: return commandBytes_ ? 0x00 : 0x07;
@@ -152,6 +179,16 @@ void Ncr5380::transferByte(uint8_t value) {
     }
     case Phase::Command: {
         if (commandBytes_ == 0) opcode_ = value;
+        if (isCd()) {
+            // Lecteur de CD-ROM : le CDB entier, puis la commande MMC (io/CdRom).
+            cdb_[commandBytes_ & 15] = value;
+            ++commandBytes_;
+            if (commandBytes_ != commandLength(opcode_)) break;
+            cd_.execute(cdb_.data(), commandBytes_);
+            if (cd_.status() != CdRom::kGood || !cd_.dataLength()) changePhase(Phase::Status);
+            else changePhase(cd_.dataOut() ? Phase::DataOut : Phase::DataIn);
+            break;
+        }
         ++commandBytes_;
         disks_.feedByte(value);
         if (commandBytes_ != commandLength(opcode_)) break;
@@ -163,6 +200,14 @@ void Ncr5380::transferByte(uint8_t value) {
         break;
     }
     case Phase::DataOut:
+        if (isCd()) {
+            cd_.dataOutByte(offset_++, value);
+            if (offset_ == cd_.dataLength()) {
+                cd_.endDataOut();
+                changePhase(Phase::Status);
+            }
+            break;
+        }
         disks_.writeBuffer()[offset_++] = value;
         if (offset_ == unsigned(disks_.dataLen())) {
             disks_.writeToDisk(disks_.writeBuffer(), disks_.dataLen());
@@ -171,6 +216,10 @@ void Ncr5380::transferByte(uint8_t value) {
         }
         break;
     case Phase::DataIn:
+        if (isCd()) {
+            if (++offset_ == cd_.dataLength()) changePhase(Phase::Status);
+            break;
+        }
         if (++offset_ == unsigned(disks_.dataLen())) {
             disks_.clearData();
             changePhase(Phase::Status);
@@ -194,7 +243,7 @@ bool Ncr5380::dmaRequest(bool& send) const {
 
 uint32_t Ncr5380::dmaBytesLeft() const {
     if (!inDataPhase()) return 0;
-    return uint32_t(disks_.dataLen()) - offset_;
+    return dataLength() - offset_;
 }
 
 uint8_t Ncr5380::dmaIn() {
@@ -251,6 +300,9 @@ void Ncr5380::writeReg(unsigned reg, uint8_t value) {
         if (icr_ & kIcrRst) {
             if (!(previous & kIcrRst)) {
                 disks_.reset();
+                // [B] SCSI-2 § 7.9 : RST est une « hard reset condition » → unit attention ;
+                // § 9.2.4 c : elle lève aussi PREVENT.
+                cd_.powerOn();
                 phase_ = Phase::Free;
                 mode_ = tcr_ = selectEnable_ = initiatorMask_ = 0;
                 arbitration_ = selecting_ = acknowledged_ = endOfDma_ = busyError_ = false;
@@ -326,6 +378,11 @@ void Ncr5380::serializeIdentity(StateArchive& ar, const Labels& labels) const {
         ar(savedTime); ar(savedSize);
         ar.check(savedTime == time.time_since_epoch().count() && savedSize == size, labels.changed);
     }
+    // Lecteur de CD-ROM : ID de branchement, puis disque inséré.
+    int8_t cdId = cdId_;
+    ar(cdId);
+    ar.check(cdId == cdId_, labels.media);
+    if (cdId_ >= 0) cd_.serializeIdentity(ar, labels.media, labels.access, labels.changed);
 }
 
 void Ncr5380::serializeChip(StateArchive& ar) {
@@ -334,6 +391,8 @@ void Ncr5380::serializeChip(StateArchive& ar) {
     ar(phase_); ar(direction_); ar(output_); ar(input_); ar(icr_); ar(mode_); ar(tcr_); ar(selectEnable_);
     ar(opcode_); ar(commandBytes_); ar(target_); ar(initiatorMask_); ar(arbitration_); ar(selecting_); ar(acknowledged_);
     ar(irq_); ar(busyError_); ar(endOfDma_);
+    ar.raw(cdb_.data(), cdb_.size());
+    cd_.serialize(ar);
 }
 
 void Ncr5380::serializeOffset(StateArchive& ar) { ar(offset_); }
@@ -345,9 +404,14 @@ void Ncr5380::checkState(StateArchive& ar, const Labels& labels) const {
     ar.check(phaseValid && direction_ <= Direction::Receive && target_ < Acsi::MAX_DEVS &&
              commandBytes_ <= 16 && (!selecting_ || phase_ == Phase::Free) &&
              (phase_ != Phase::Command || commandBytes_ < commandLength(opcode_)) &&
-             ((phase_ == Phase::Free && !selecting_) || !disks_.mountedPath(target_).empty()),
+             ((phase_ == Phase::Free && !selecting_) || targetPresent(target_)),
              labels.protocol);
     const bool transferring = phase_ == Phase::DataOut || phase_ == Phase::DataIn;
+    if (isCd()) {
+        ar.check(!transferring || (offset_ < cd_.dataLength() && cd_.dataOut() == (phase_ == Phase::DataOut)),
+                 labels.bounds);
+        return;
+    }
     ar.check(!transferring || (offset_ < unsigned(disks_.dataLen()) &&
              disks_.dataLen() <= int(kMaxTransfer) && disks_.isWrite() == (phase_ == Phase::DataOut)),
              labels.bounds);
