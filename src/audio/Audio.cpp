@@ -127,7 +127,11 @@ void Audio::produceFrame(int64_t frameCycles, int64_t frameEndCycle) {
     // Le MT-32, lui, est DÉLIBÉRÉMENT conservé : jeter un Note-Off laisserait une note
     // bloquée. C'est transitoire, les événements repartent à la trame suivante, et
     // kMaxPending (Mt32Synth) borne le pire cas.
-    if (n <= 0) { psg_.clearEvents(); if (dma_) dma_->clearEvents(); return; }
+    const neost::FalconAudio* falcon = falconSource_ ? falconSource_() : nullptr;
+    if (n <= 0) {
+        neost::mixEmulatedFrame(psg_, dma_, false, 0, 0, frameCycles, mixBuf_, 1.0f, 1.0f, falcon);
+        return;
+    }
 
     // Chaîne YM horodaté + DMA STE + LMC1992 : PARTAGÉE avec le headless et le
     // frontend web (core/AudioMix.cpp). Elle vivait ici en clair, recopiée dans les
@@ -139,7 +143,8 @@ void Audio::produceFrame(int64_t frameCycles, int64_t frameEndCycle) {
     // session STE (reconfigure à chaud) colorerait le ST.
     const bool dmaOn = dma_ && (!dmaGate_ || dmaGate_());
     float* st = neost::mixEmulatedFrame(psg_, dma_, dmaOn,
-                                        uint32_t(n), rate_, frameCycles, mixBuf_, gainYm_, gainDma_);
+                                        uint32_t(n), rate_, frameCycles, mixBuf_, gainYm_, gainDma_,
+                                        falcon);
     if (!st) return;
     if (drive_) {                                          // (5) bruits lecteur (mono, hors LMC1992) → centrés
         if (int(driveScratch_.size()) < n) driveScratch_.assign(n, 0.0f);

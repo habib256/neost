@@ -11,7 +11,7 @@
 //  COMMENT. Une machine sans TOS (ROM factice : une boucle `bra.s *`), donc sans
 //  dépendance à une ROM. Deux étages, déterministes (xorshift semé, comme
 //  neost-fuzz-disk) :
-//   1. ÉTAT NU (`Machine::loadState`) sur ST, STE et Mega STE : octets mutés hors de la
+//   1. ÉTAT NU (`Machine::loadState`) sur ST, STE, Mega STE et Falcon030 : octets mutés hors de la
 //      RAM (la RAM est libre, la muter n'apprend rien), CRC recalculé.
 //      Contrats : un état ACCEPTÉ tourne deux trames puis rend un état que la machine
 //      relit (sinon l'état accepté violait un invariant que le contrôle n'a pas vu) ;
@@ -110,13 +110,35 @@ std::size_t fuzzBody(MachineType t, std::size_t iters, Rng& rng, uint64_t seed) 
     auto m = makeMachine(t);
     for (int i = 0; i < 20; ++i) m->runFrame();
     std::vector<uint8_t> base;
+    // Falcon : bornes des sections propres (Machine::serializeState), relevées à la
+    // sauvegarde. La moitié des mutations y tombe, hors de la RAM du DSP (libre comme la
+    // ST-RAM) : registres et pipeline du DSP, $FF8007, DS1287, VIDEL, Crossbar, IDE, 5380.
+    std::size_t dspAt = 0, busAt = 0, endAt = 0;
+    if (t == MachineType::Falcon)
+        m->stateProbe = [&](StateArchive& ar, const char* who) {
+            if (ar.loading()) return;
+            if (!std::strcmp(who, "falcon-dsp")) dspAt = ar.saveSize();
+            else if (!std::strcmp(who, "falcon-bus")) busAt = ar.saveSize();
+            else if (!std::strcmp(who, "ne2000")) endAt = ar.saveSize();
+        };
     if (!m->saveState(base) || base.size() <= kHdr) { fail("état de référence non produit", seed, 0); return 0; }
+    m->stateProbe = nullptr;
+    const bool falconBands = t == MachineType::Falcon && dspAt > kHdr && busAt > dspAt + 1024 && endAt > busAt
+                             && endAt <= base.size();
+    if (t == MachineType::Falcon && !falconBands) fail("sections du Falcon introuvables", seed, 0);
     // La RAM (libre, octet par octet) est sautée : on la repère dans l'état.
     std::size_t ramAt = 0;
     const std::size_t ram = m->bus.ram.size();
     for (std::size_t i = kHdr; i + ram <= base.size(); ++i)
         if (std::memcmp(base.data() + i, m->bus.ram.data(), ram) == 0) { ramAt = i; break; }
     auto pick = [&]() -> std::size_t {
+        if (falconBands && rng.below(2)) {
+            switch (rng.below(3)) {
+                case 0:  return dspAt + rng.below(160);                       // repère, PC, registres
+                case 1:  return busAt - 1 - rng.below(1024);                  // fin du DSP (pipeline, cycles)
+                default: return busAt + rng.below(uint32_t(endAt - busAt));   // bus, VIDEL, Crossbar, IDE, SCSI
+            }
+        }
         for (;;) {
             const std::size_t at = kHdr + rng.below(uint32_t(base.size() - kHdr));
             if (!ramAt || at < ramAt || at >= ramAt + ram) return at;
@@ -271,9 +293,9 @@ int main(int argc, char** argv) {
         else { std::printf("usage: %s [--iters N] [--seed N]\n", argv[0]); return 2; }
     }
     Rng rng(seed);
-    std::size_t acc[3] = {};
-    const MachineType types[3] = {MachineType::St, MachineType::Ste, MachineType::MegaSte};
-    for (int k = 0; k < 3; ++k) acc[k] = fuzzBody(types[k], iters, rng, seed);
+    std::size_t acc[4] = {};
+    const MachineType types[4] = {MachineType::St, MachineType::Ste, MachineType::MegaSte, MachineType::Falcon};
+    for (int k = 0; k < 4; ++k) acc[k] = fuzzBody(types[k], iters, rng, seed);
 
     std::error_code ec;
     const fs::path work = fs::temp_directory_path(ec)
@@ -283,10 +305,10 @@ int main(int argc, char** argv) {
     fs::remove_all(work, ec);
 
     std::printf("[fuzz-state] %zu itérations par étage (seed %llu) : états nus acceptés ST %zu, STE %zu, "
-                "Mega STE %zu ; états avec média acceptés %zu ; %d violation(s)\n",
-                iters, (unsigned long long)seed, acc[0], acc[1], acc[2], mediaAcc, g_fail);
+                "Mega STE %zu, Falcon %zu ; états avec média acceptés %zu ; %d violation(s)\n",
+                iters, (unsigned long long)seed, acc[0], acc[1], acc[2], acc[3], mediaAcc, g_fail);
     // Couverture du pauvre : un étage qui n'accepte plus rien n'exerce que le refus.
-    if (acc[0] == 0 || acc[1] == 0 || acc[2] == 0 || mediaAcc == 0) {
+    if (acc[0] == 0 || acc[1] == 0 || acc[2] == 0 || acc[3] == 0 || mediaAcc == 0) {
         std::printf("  ✗ un étage n'accepte plus aucun état : le harnais n'exerce plus que le refus.\n");
         return 1;
     }

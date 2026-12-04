@@ -198,7 +198,7 @@ void produceAudioFrame() {
     Machine& m = *g_machine;
     const int64_t fc = m.frameCycles();
     if (!g_audioDev || g_audioRate == 0) {                  // pas de sortie : on DRAINE les horodatages
-        neost::mixEmulatedFrame(m.psg, &m.dmasnd, false, 0, 0, fc, g_mixBuf);
+        neost::mixEmulatedFrame(m.psg, &m.dmasnd, false, 0, 0, fc, g_mixBuf, 1.0f, 1.0f, m.falconAudio());
         return;
     }
     // A28 : report fractionnaire + asservissement proportionnel PARTAGÉS
@@ -206,10 +206,11 @@ void produceAudioFrame() {
     // g_ring.available() est en FLOATS (entrelacé) → ÷2 pour comparer aux FRAMES.
     const int n = g_pacer.samplesForFrame(fc, g_audioRate,
                                           int(g_cushionFrames), int(g_ring.available() / 2));
-    if (n <= 0) { neost::mixEmulatedFrame(m.psg, &m.dmasnd, false, 0, 0, fc, g_mixBuf); return; }
+    if (n <= 0) { neost::mixEmulatedFrame(m.psg, &m.dmasnd, false, 0, 0, fc, g_mixBuf, 1.0f, 1.0f, m.falconAudio()); return; }
 
     float* st = neost::mixEmulatedFrame(m.psg, &m.dmasnd, machineHasDmaSound(m.bus.machine),
-                                        uint32_t(n), g_audioRate, fc, g_mixBuf);
+                                        uint32_t(n), g_audioRate, fc, g_mixBuf, 1.0f, 1.0f,
+                                        m.falconAudio());
     if (!st) return;
     g_pacer.applyMasterVolume(st, n, g_masterVol);             // rampe anti-clic
     neost::pacing::AudioPacer::clampStereo(st, n);

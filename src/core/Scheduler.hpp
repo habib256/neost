@@ -79,8 +79,20 @@ public:
     // IKBD_MONITOR : échantillonnage joystick périodique demandé par $17.
     // SCC_TX/RX : fin d'un caractère série, distincte du pulse Zero Count du BRG.
     enum Source { RENDER, TIMER_A, TIMER_B, TIMER_B_DELAY, TIMER_C, TIMER_D, MFP_IRQ, FDC, FDC_INDEX, DMASND, IKBD, IKBD_RX, IKBD_TX, MIDI_TX, MIDI_RX, SERIAL_RX, MICROWIRE, BLITTER, VC_RESTART, HBL, VBL, ACSI_IRQ, SCC_BRG_A, SCC_BRG_B, IKBD_MONITOR, SCC_TX_A, SCC_TX_B, SCC_RX_A, SCC_RX_B, IKBD_AUTOSEND, SERIAL_TX, TBI_EDGE, TT_TIMER_A, TT_TIMER_B, TT_TIMER_C, TT_TIMER_D,
-                  TT_MFP_IRQ, TT_SERIAL_RX, TT_SERIAL_TX, TT_RTC, SRC_COUNT };
+                  TT_MFP_IRQ, TT_SERIAL_RX, TT_SERIAL_TX, TT_RTC,
+                  // Falcon030 : DSP = tranche d'exécution du DSP56001 tant qu'une
+                  // interruption hôte peut monter ; XBAR = prochain créneau du Crossbar
+                  // (Crossbar::nextEvent) ; IDE et SCSI_F = fins de commande des
+                  // contrôleurs IDE et NCR 5380 du Falcon.
+                  DSP, XBAR, IDE, SCSI_F, SRC_COUNT };
     static_assert(TT_TIMER_A == 32 && SRC_COUNT <= 64, "v69 has 32 scheduler sources");
+    // Fin des sources que porte l'état d'un TT (format inchangé par les ajouts Falcon).
+    static constexpr int TT_SOURCE_END = TT_RTC + 1;
+    // Fin des sources que porte l'état d'un Falcon : toutes celles d'aujourd'hui. Une source
+    // ajoutée plus tard se place après SCSI_F, hors de ce format (comme TT_SOURCE_END).
+    static constexpr int FALCON_SOURCE_END = SCSI_F + 1;
+    // Nombre d'échéances sérialisées par profil (cf. serialize).
+    enum class StateSources { St, Tt, Falcon };
 
     using Callback = std::function<void()>;
 
@@ -465,8 +477,13 @@ public:
     // Save-state : échéances par source + horloges. Les callbacks (cb_), la liveClock_
     // et l'endSlice_ sont re-liés à la construction de Machine → PAS sérialisés.
     void serialize(StateArchive& ar, bool tt = false) {
-        // Les 32 sources historiques gardent le format v69 des profils ST.
-        const int count = tt ? SRC_COUNT : TT_TIMER_A;
+        serialize(ar, tt ? StateSources::Tt : StateSources::St);
+    }
+    void serialize(StateArchive& ar, StateSources profile) {
+        // Les 32 sources historiques gardent le format v69 des profils ST ; le TT ajoute
+        // ses huit sources, le Falcon les siennes (DSP, XBAR, IDE, SCSI_F).
+        const int count = profile == StateSources::Falcon ? FALCON_SOURCE_END
+                        : profile == StateSources::Tt ? TT_SOURCE_END : TT_TIMER_A;
         ar.raw(due_.data(), count * sizeof(due_[0]));
         ar(now_); ar(nextDue_); ar(runTarget_);
         // armed_ est PUREMENT DÉRIVÉ de due_ : on le reconstruit au chargement plutôt

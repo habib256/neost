@@ -29,6 +29,9 @@ Bundled components
 | TimGM6mb (`roms/gm/TimGM6mb.sf2`, data file, by Tim Brechbill) | General MIDI SoundFont for the built-in synth | GPLv2 — `GPL-2.0.txt` |
 | SDL2 2.30.9 (`lib/*/libSDL2.so`, **Android package only**) | window, GLES, audio, life cycle | zlib |
 | IPF decoder (`src/io/IpfImage.cpp`, in the binary) | reads SPS/CAPS floppy images | BSD-3-Clause — adapted from MAME, (c) Olivier Galibert |
+| DSP56001 core (`src/io/Dsp56001*.cpp`, in the binary) | Falcon030 DSP | **GPLv2 or later** — adapted from Hatari, (c) 2003-2008 ARAnyM developer team |
+| Falcon Crossbar parts (`src/core/Crossbar.cpp`, in the binary) | Falcon030 sound matrix | **GPLv2 or later** — adapted from Hatari `crossbar.c`, (c) the Hatari developers |
+| Falcon VIDEL parts (`src/core/Videl.cpp`, in the binary) | Falcon030 video | **GPLv2 or later** — adapted from Hatari `videl.c`, (c) the Hatari developers |
 | DejaVu Sans (`fonts/`)            | UI font                  | DejaVu / Bitstream Vera free licence |
 | Font Awesome Free (`fonts/`)      | UI icons                 | CC BY 4.0 + SIL OFL 1.1 |
 
@@ -132,7 +135,69 @@ Reference emulators
 -------------------
 Hatari (GPLv2+, https://framagit.org/hatari/hatari) and MAME are used as behavioural
 *references* — read as sources, and run as an oracle during development. Apart from the
-IPF decoder below, no part of either is redistributed in this package.
+IPF decoder, the DSP56001 core, the Crossbar and the VIDEL parts below, no part of either is
+redistributed in this package.
+
+DSP56001 core (Hatari / ARAnyM, GPLv2+)
+---------------------------------------
+`src/io/Dsp56001.cpp`, `src/io/Dsp56001Ops.cpp`, `src/io/Dsp56001Disasm.cpp` and
+`src/io/Dsp56001Core.hpp` are a modified port of Hatari's `src/falcon/dsp_core.c`,
+`dsp_cpu.c`, `dsp_disasm.c`, `dsp_core.h` and `dsp_cpu.h` (revision a03cd7c3), whose
+notice is:
+
+    DSP M56001 emulation
+    (C) 2003-2008 ARAnyM developer team
+
+    This program is free software; you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation; either version 2 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+NeoST changed it in 2026 (per-instance object, executed bootstrap ROM, corrections
+against the Motorola manual) and distributes the result under GPLv3, as the "or any
+later version" clause allows.
+
+Falcon Crossbar (Hatari, GPLv2+)
+--------------------------------
+Parts of `src/core/Crossbar.cpp` are adapted from Hatari's `src/falcon/crossbar.c`
+(revision a03cd7c3): the DMA/DSP handshake logic, the two-bit shift of DMA data sent to
+the DSP at 32 MHz in handshake mode, the ADC gain and DAC attenuation tables and the mute
+rules. Its notice is:
+
+    Hatari - Crossbar.c
+
+    This file is distributed under the GNU General Public License, version 2
+    or at your option any later version. Read the file gpl.txt for details.
+
+    Falcon Crossbar (Matrice) emulation.
+
+NeoST rewrote the model in 2026 (per-instance object, word slots and FIFOs after the
+Atari Falcon030 developer documentation) and distributes the result under GPLv3, as the
+"or any later version" clause allows.
+
+Falcon VIDEL (Hatari, GPLv2+)
+-----------------------------
+Parts of `src/core/Videl.cpp` are adapted from Hatari's `src/falcon/videl.c` (revision
+a03cd7c3, itself derived from ARAnyM): the pipeline offsets between display enable and
+the first pixel used for the left border, the line width and video mode programmed by a
+write to the ST shift mode register, the bit-depth priority rule and the Falcon palette
+mask. Its notice is:
+
+    Hatari - videl.c
+
+    This file is distributed under the GNU General Public License, version 2
+    or at your option any later version. Read the file gpl.txt for details.
+
+    Falcon Videl emulation. The Videl is the graphics shifter chip of the Falcon.
+
+NeoST rewrote the model in 2026 (per-instance object, unit conversion, frame timing
+from the VIDEL counters, line-by-line rendering) and distributes the result under GPLv3,
+as the "or any later version" clause allows.
 
 IPF decoder (MAME, BSD-3-Clause)
 --------------------------------

@@ -17,6 +17,7 @@
 #include "BuildInfo.hpp"       // commit + horodatage de build (--version, hello)
 #include "core/Framing.hpp"   // stContentRegion (diagnostic NEOST_FRAMING_DIAG)
 #include <algorithm>
+#include <array>
 #include <cerrno>
 #include <chrono>
 #include <cstdio>
@@ -105,11 +106,21 @@ void usage() {
         "  --load-state FILE restore a state BEFORE running (same machine config required)\n"
         "  --save-state-test DETERMINISM self-test: run --frames → save → load → re-run,\n"
         "                    the re-serialized state AND the screen must match, then exits\n"
+        "  --state-test-steps N  with --save-state-test: step N more CPU instructions before\n"
+        "                    the save, so that it falls inside a frame (and inside a transfer)\n"
+        "  --state-test-when WHAT  Falcon030, with --save-state-test: then keep stepping (at most\n"
+        "                    20 million instructions) until WHAT is in progress: ide, scsi,\n"
+        "                    sound or dsp. Fails if it never happens\n"
         "  --cpu CORE        68000 core: moira (the only one, cycle-exact)\n"
         "  --machine TYPE    profile: st, megast, ste (default), megaste, tt or falcon (experimental)\n"
-        "  --mono            monochrome monitor (TT: 1280x960 ECL)\n"
-        "  --fpu             populate the Mega STE MC68881 socket ($FFFA40, functional\n"
+        "  --mono            monochrome monitor (TT: 1280x960 ECL; Falcon030: --monitor mono)\n"
+        "  --monitor TYPE    Falcon030 monitor: vga (default), rgb, tv or mono\n"
+        "  --falcon-output O Falcon030 sound heard: headphone (stereo, default), monitor\n"
+        "                    or speaker (mono internal speaker, muted by PSG port A bit 6)\n"
+        "  --fpu [MODEL]     populate the Mega STE MC68881 socket ($FFFA40, functional\n"
         "                    emulation — absent by default: Hatari-faithful \"not found\")\n"
+        "                    or the Falcon030 coprocessor socket. MODEL 68881 or 68882\n"
+        "                    (default) picks the TT or Falcon030 coprocessor\n"
         "  --tt-ram SIZE     TT fast RAM: 0 (default), 4m or 16m\n"
         "  --tt-floppy TYPE  TT floppy hardware: hd (default, AJAX) or dd\n"
         "  --mem SIZE        ST-RAM: 256k, 512k (default), 1m, 2m, 2176k, 2560k, 4m, 10m (TT), 14m (Falcon)\n"
@@ -166,7 +177,8 @@ void usage() {
         "                    (32.0424 MHz: NTSC STF, some PAL STF/Mega ST), 32216\n"
         "                    (32.215905 MHz: NTSC STE/Mega STE), or auto (from the\n"
         "                    machine and the ROM region). Changes the CPU/MFP ratio,\n"
-        "                    audio and real-time pacing; cycle counts stay the same\n"
+        "                    audio and real-time pacing; cycle counts stay the same.\n"
+        "                    The TT has a single 32.215905 MHz oscillator: ignored\n"
         "  --disk-ro         floppy writes stay in RAM: the host .st/.msa/.dim file\n"
         "                    (and the .wd1772 STX overlay) is never modified. The\n"
         "                    guest still reads back what it wrote — this protects the\n"
@@ -195,9 +207,16 @@ void usage() {
 #ifdef NEOST_WITH_NET
         "  --tt-lan LOCAL PEER  connect TT SDLC over UDP loopback ports LOCAL and PEER\n"
 #endif
-        "  --scsi IMG        TT SCSI raw disk image (target 0)\n"
+        "  --scsi [N:]IMG    TT or Falcon SCSI raw disk image on target N (0-6, default 0;\n"
+        "                    ID 7 is the computer itself). Repeat for several targets\n"
+        "  --ide IMG         Falcon IDE master: raw ATA image, bytes in drive order (a\n"
+        "                    disk written by a Falcon is byte-swapped seen from a PC)\n"
+        "  --ide2 IMG        Falcon IDE slave (same format)\n"
         "  --acsi IMG        ACSI hard disk image (target 0): TOS reads the partition\n"
-        "                    table and mounts C:/D:… (alias --hd; port of hdc.c)\n"
+        "                    table and mounts C:/D:… (alias --hd; port of hdc.c).\n"
+        "                    Not on the Falcon030, which has no ACSI port (--ide, --scsi)\n"
+        "  --modem-port P    TT: port of the Hayes modem, st (MFP-ST USART, default)\n"
+        "                    or serial1 (USART of the second MFP, three wires)\n"
         "  --modem           Hayes modem on the MFP USART: AT commands bridge the\n"
         "                    serial port to real TCP (ATDT host:port -> CONNECT)\n"
         "  --ethernec        NE2000/EtherNEC on the cartridge port (loopback backend;\n"
@@ -272,8 +291,13 @@ void usage() {
         "                    outbound traffic needed (NEOST_SLIRP_ONLINE=1 adds a real DNS\n"
         "                    query; NEOST_SLIRP_DNS=a.b.c.d[:port] picks the resolver), then exit\n"
         "  --serial-dump F   write the raw RS-232 serial bytes into F (NEOST-TEST verdicts)\n"
-        "  --scc-dump F      write the raw bytes sent on SCC channel B into F (Mega STE)\n"
+        "  --scc-dump F      write the raw bytes sent on SCC channel B into F (Mega STE;\n"
+        "                    Modem 2 on the TT)\n"
+        "  --scc-a-dump F    TT: bytes sent by SCC channel A while PA7 selects the\n"
+        "                    Serial 2 connector (the LAN connector stays out)\n"
+        "  --serial1-dump F  TT: bytes sent by the USART of the second MFP (Serial 1)\n"
         "  --from-cfg F      replay the GUI config (neost.cfg); later options override it\n"
+        "                    (Falcon030: falcon_monitor=, fpu=/fpu_model=, ide=, ide2=, scsi=)\n"
         "  --dump-at N A L F raw dump of L bytes of RAM from $A (hex) after frame N → F\n"
         "  --probe NAME=A:L  sample L bytes (1/2/4) at hex address A, repeatable.\n"
         "                    Side-effect free (debugger read): I/O registers read $FF\n"
@@ -1620,9 +1644,12 @@ int main(int argc, char** argv) {
     std::string printerPath;                     // --printer FILE : capture Centronics (port parallèle)
     std::string gemdosDir;                       // --gemdos DIR : disque dur GEMDOS (dossier hôte)
     bool        gemdosRo = false;                // --gemdos-ro : lecteur GEMDOS protégé en écriture
-    std::string configuredScsi;                 // image mémorisée pour le profil TT
+    std::string configuredScsi;                 // image mémorisée pour le profil TT ou Falcon
     std::string scsiImg;                         // --scsi IMG : image SCSI TT
+    std::array<std::string, 7> scsiMore;         // --scsi N:IMG, cibles 1 à 6 (scsiN= du cfg)
+    std::array<std::string, 7> configuredScsiMore;
     std::string acsiImg;                         // --acsi IMG : image disque dur ACSI (cible 0)
+    std::array<std::string, 2> ideImg;           // --ide / --ide2 IMG : unités IDE du Falcon
     bool        modemFlag      = false;          // --modem : modem Hayes sur l'USART
     bool        ethernecFlag   = false;          // --ethernec : NE2000 port cartouche
     bool        netusbeeFlag   = false;          // --netusbee : NE2000 + ISP1160 port cartouche
@@ -1649,6 +1676,9 @@ int main(int argc, char** argv) {
     std::string soundDumpPath;                   // --sound-dump F : WAV 48 kHz de la boucle --frames
     std::string serialDumpPath;                  // --serial-dump F : octets série RS-232 bruts (verdicts)
     std::string sccDumpPath;                     // --scc-dump F : octets émis sur le canal B du SCC
+    std::string sccADumpPath;                    // --scc-a-dump F : canal A sur la prise Serial 2 (TT)
+    std::string serial1DumpPath;                 // --serial1-dump F : USART du MFP2 (Serial 1, TT)
+    bool        modemSerial1 = false;            // --modem-port serial1 : modem sur le MFP2
     bool        outFail    = false;   // une SORTIE fichier a échoué → exit ≠ 0 (jamais silencieux)
     bool        regs       = false;
     bool        irq        = false;
@@ -1656,6 +1686,8 @@ int main(int argc, char** argv) {
     uint32_t    untilPc    = 0;
     std::vector<uint32_t> breakAddrs;            // --break HEX : breakpoints PC (répétable)
     std::vector<neost::watchspec::Spec> watchSpecs;   // --watch SPEC : octet ou plage typée (répétable)
+    long        stateTestSteps = 0;               // --state-test-steps : instructions après --frames, avant la sauvegarde
+    std::string stateTestWhen;                    // --state-test-when : activité Falcon attendue au pas près
     bool        saveStateTest = false;            // --save-state-test : run N → save → modif → load → re-save == save
     std::string saveStatePath;                    // --save-state FILE : écrit l'état à la fin de la boucle
     std::string loadStatePath;                    // --load-state FILE : restaure l'état AVANT de tourner
@@ -1673,6 +1705,9 @@ int main(int argc, char** argv) {
     int         resetAt = -1;         // --reset-at N : reset à chaud (bouton) avant la trame N
     bool        dmaFixture = false;   // boîtier de test DMA du kit Field Service (test D)
     bool        machineMono = false;
+    int         falconMonitorArg = -1;  // --monitor (Falcon) : 0 mono, 1 RGB, 2 VGA, 3 TV
+    int         falconOutputArg = 0;   // --falcon-output : casque, moniteur, haut-parleur
+    int         cfgFalconMonitor = -1;  // falcon_monitor= de --from-cfg (Falcon seulement, cède à --monitor)
     bool        glueSelfTest = false; // auto-test déterministe de la machine Glue (bordures)
     bool        spec512SelfTest = false; // auto-test déterministe du re-rendu Spectrum 512
     bool        busSelfTest  = false;  // auto-test déterministe du modèle de bus error
@@ -1779,6 +1814,7 @@ int main(int argc, char** argv) {
     bool ttHdFloppy = true;
     bool ttRamFromCfg = false;
     bool        fpuPresent = false;     // --fpu : MC68881 Mega STE (cf. Fpu.hpp)
+    std::string fpuModel;               // --fpu 68881|68882 : coprocesseur TT/Falcon
 
     for (int i = 1; i < argc; ++i) {
         const char* a = argv[i];
@@ -1820,6 +1856,14 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--sound-dump")) soundDumpPath = next(a);
         else if (!std::strcmp(a, "--serial-dump")) serialDumpPath = next(a);
         else if (!std::strcmp(a, "--scc-dump")) sccDumpPath = next(a);
+        else if (!std::strcmp(a, "--scc-a-dump")) sccADumpPath = next(a);
+        else if (!std::strcmp(a, "--serial1-dump")) serial1DumpPath = next(a);
+        else if (!std::strcmp(a, "--modem-port")) {
+            const char* v = next(a);
+            if (!std::strcmp(v, "st")) modemSerial1 = false;
+            else if (!std::strcmp(v, "serial1")) modemSerial1 = true;
+            else badArg(a, v, "st or serial1");
+        }
         else if (!std::strcmp(a, "--trace"))      tracePath = next(a);
         else if (!std::strcmp(a, "--trace-from")) traceFrom = argFrame(a, next(a));
         else if (!std::strcmp(a, "--regs"))       regs      = true;
@@ -1860,8 +1904,21 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--printer"))    printerPath = next(a);
         else if (!std::strcmp(a, "--console-log")) consoleLogPath = next(a);
         else if (!std::strcmp(a, "--auto"))       autoStart = next(a);
-        else if (!std::strcmp(a, "--scsi")) scsiImg = next(a);
+        else if (!std::strcmp(a, "--scsi")) {
+            // « N:chemin » choisit la cible ; un chemin Windows « C:\… » n'a pas de chiffre.
+            const std::string v = next(a);
+            if (v.size() > 2 && v[0] >= '0' && v[0] <= '9' && v[1] == ':') {
+                const int id = v[0] - '0';
+                if (id >= TtScsi::kInitiatorId) badArg(a, v.c_str(), "target 0-6 (7 is the TT initiator)");
+                else if (id == 0) scsiImg = v.substr(2);
+                else scsiMore[id] = v.substr(2);
+            } else {
+                scsiImg = v;
+            }
+        }
         else if (!std::strcmp(a, "--acsi") || !std::strcmp(a, "--hd")) acsiImg = next(a);
+        else if (!std::strcmp(a, "--ide"))  ideImg[0] = next(a);
+        else if (!std::strcmp(a, "--ide2")) ideImg[1] = next(a);
         else if (!std::strcmp(a, "--modem"))           modemFlag = true;
         else if (!std::strcmp(a, "--ethernec"))        ethernecFlag = true;
         else if (!std::strcmp(a, "--netusbee"))        netusbeeFlag = true;
@@ -1965,6 +2022,21 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--reset-at"))    resetAt = argFrame(a, next(a));
         else if (!std::strcmp(a, "--dma-fixture")) dmaFixture = true;
         else if (!std::strcmp(a, "--mono"))       machineMono = true;
+        else if (!std::strcmp(a, "--monitor")) {
+            const char* v = next(a);
+            if (!std::strcmp(v, "mono")) { machineMono = true; falconMonitorArg = 0; }
+            else if (!std::strcmp(v, "rgb")) falconMonitorArg = 1;
+            else if (!std::strcmp(v, "vga")) falconMonitorArg = 2;
+            else if (!std::strcmp(v, "tv"))  falconMonitorArg = 3;
+            else badArg(a, v, "mono, rgb, vga or tv");
+        }
+        else if (!std::strcmp(a, "--falcon-output")) {
+            const char* v = next(a);
+            if (!std::strcmp(v, "headphone")) falconOutputArg = 0;
+            else if (!std::strcmp(v, "monitor")) falconOutputArg = 1;
+            else if (!std::strcmp(v, "speaker")) falconOutputArg = 2;
+            else badArg(a, v, "headphone, monitor or speaker");
+        }
         else if (!std::strcmp(a, "--glue-selftest")) glueSelfTest = true;
         else if (!std::strcmp(a, "--spec512-selftest")) spec512SelfTest = true;
         else if (!std::strcmp(a, "--bus-selftest")) busSelfTest = true;
@@ -2216,6 +2288,8 @@ int main(int argc, char** argv) {
             if (fc.gemdosRo)        gemdosRo = true;
             if (!fc.acsi.empty())   acsiImg = resolve(fc.acsi);
             if (!fc.scsi.empty()) { configuredScsi = resolve(fc.scsi); scsiImg.clear(); }
+            for (int id = 1; id < TtScsi::kInitiatorId; ++id)
+                if (!fc.scsiIds[id].empty()) { configuredScsiMore[id] = resolve(fc.scsiIds[id]); scsiMore[id].clear(); }
             modemFlag    = fc.modem;
             ethernecFlag = fc.ethernec;
             netusbeeFlag = fc.netusbee;
@@ -2232,6 +2306,7 @@ int main(int argc, char** argv) {
             if (!fc.machine.empty()) machType = parseMachine(fc.machine.c_str());
             if (!fc.mem.empty()) { ramBytes = parseRamBytes(fc.mem); ramSpecified = true; }
             if (fc.ttRamMiB >= 0) ttRamBytes = std::size_t(fc.ttRamMiB) << 20;
+            if (!ttFloppySpecified) ttHdFloppy = !fc.ttFloppyDd;
             ttRamFromCfg = true;
             falconNvram = fc.falconNvram;
             ttNvram = fc.ttNvram;
@@ -2241,6 +2316,12 @@ int main(int argc, char** argv) {
             fastFdc      = fc.fastfdc;
             stePads      = fc.stePads;
             fpuPresent   = fc.fpu;
+            // Coprocesseur du TT et du Falcon, moniteur et disques IDE du Falcon (lot L) :
+            // les mêmes clés que le GUI (App::hardwareOptionsApply, falconIdeApply).
+            if (fc.fpuModel == "68881") fpuModel = "68881";
+            cfgFalconMonitor = fc.falconMonitor == "rgb" ? 1 : fc.falconMonitor == "tv" ? 3 : 2;
+            if (!fc.ide.empty())  ideImg[0] = resolve(fc.ide);
+            if (!fc.ide2.empty()) ideImg[1] = resolve(fc.ide2);
             // Fiche MIDI OUT→IN du GUI (menu Machine) : branchée dès le boot, comme
             // App::applyConfig. Oubliée jusqu'au 2026-11-12 — un rejeu de séquenceur
             // configuré en boucle MIDI tournait câble débranché.
@@ -2286,7 +2367,11 @@ int main(int argc, char** argv) {
                 badArg(a, v, "st, megast, ste, megaste, tt or falcon");
             machType = parseMachine(v);
         }
-        else if (!std::strcmp(a, "--fpu"))        fpuPresent = true;
+        else if (!std::strcmp(a, "--fpu")) {
+            fpuPresent = true;
+            if (i + 1 < argc && (!std::strcmp(argv[i + 1], "68881") || !std::strcmp(argv[i + 1], "68882")))
+                fpuModel = argv[++i];
+        }
         else if (!std::strcmp(a, "--mem")) {
             const char* v = next(a);
             ramSpecified = true;
@@ -2318,6 +2403,13 @@ int main(int argc, char** argv) {
             watchSpecs.push_back(s);
         }
         else if (!std::strcmp(a, "--save-state-test")) saveStateTest = true;
+        else if (!std::strcmp(a, "--state-test-steps")) stateTestSteps = long(argInt(a, next(a), 1, 100000000LL));
+        else if (!std::strcmp(a, "--state-test-when")) {
+            const char* v = next(a);
+            if (std::strcmp(v, "ide") && std::strcmp(v, "scsi") && std::strcmp(v, "sound") && std::strcmp(v, "dsp"))
+                badArg(a, v, "ide, scsi, sound or dsp");
+            stateTestWhen = v;
+        }
         else if (!std::strcmp(a, "--save-state")) saveStatePath = next(a);
         else if (!std::strcmp(a, "--load-state")) loadStatePath = next(a);
         else if (!std::strcmp(a, "--break-sym"))  breakSyms.emplace_back(next(a));
@@ -2406,6 +2498,8 @@ int main(int argc, char** argv) {
         refuse(!heatmapPath.empty() || heatmapTop > 0, "--heatmap/--heatmap-top");
         refuse(traceFrom > 0, "--trace-from");
         refuse(!sccDumpPath.empty(), "--scc-dump");
+        refuse(!sccADumpPath.empty(), "--scc-a-dump");
+        refuse(!serial1DumpPath.empty(), "--serial1-dump");
         refuse(!unknownsPath.empty(), "--unknowns");
         if (!refused.empty()) {
             std::fprintf(stderr, "[server] %s: not supported in server mode — only the --frames "
@@ -2438,12 +2532,16 @@ int main(int argc, char** argv) {
         auto refuse = [&](bool used, const char* opt) { if (used) refused += refused.empty() ? opt : std::string(", ") + opt; };
         refuse(serverMode, "--server");
         refuse(saveStateTest && rewindTest, "the other state test");
+        refuse(rewindTest && stateTestSteps > 0, "--state-test-steps");
+        refuse(rewindTest && !stateTestWhen.empty(), "--state-test-when");
         refuse(!shotPath.empty(), "--screenshot");
         refuse(shotEvery > 0, "--shot-every");
         refuse(!soundDumpPath.empty(), "--sound-dump");
         refuse(!saveStatePath.empty(), "--save-state");
         refuse(!serialDumpPath.empty(), "--serial-dump");
         refuse(!sccDumpPath.empty(), "--scc-dump");
+        refuse(!sccADumpPath.empty(), "--scc-a-dump");
+        refuse(!serial1DumpPath.empty(), "--serial1-dump");
         refuse(!midiDumpPath.empty(), "--midi-dump");
         refuse(!unknownsPath.empty(), "--unknowns");
         refuse(dumpAtFrame >= 0, "--dump-at");
@@ -2509,11 +2607,6 @@ int main(int argc, char** argv) {
     }
     neost::pacing::setQuartzGlobal(quartz);
     if (machineHas68030(machType)) {
-        if (machType == MachineType::Falcon && (stateHashEvery || archHashEvery || rewindTest || saveStateTest ||
-            !saveStatePath.empty() || !loadStatePath.empty())) {
-            std::fprintf(stderr, "[headless] %s save states, rewind and state hashes are not supported yet\n", machineName(machType));
-            return 2;
-        }
         if (!ramSpecified) ramBytes = 4u << 20;
     }
     if (ramBytes != machineRamBytes(machType, ramBytes)) {
@@ -2558,10 +2651,29 @@ int main(int argc, char** argv) {
                      neost::pacing::quartzInfo(quartz).name, neost::pacing::quartzInfo(quartz).label,
                      (long long)neost::pacing::cpuHzInt(), mfpPhase);
     if (fpuPresent) {
-        if (machType == MachineType::MegaSte) machine.bus.setFpuPresent(true);
-        else std::fprintf(stderr, "[headless] --fpu ignored: the 68881 socket only exists "
-                                  "on the Mega STE (--machine megaste)\n");
+        if (machType == MachineType::MegaSte || machType == MachineType::Falcon) machine.bus.setFpuPresent(true);
+        else if (machType != MachineType::Tt)
+            std::fprintf(stderr, "[headless] --fpu ignored: the FPU socket only exists "
+                                 "on the Mega STE and the Falcon030\n");
     }
+    // Modèle du coprocesseur : celui du TT est toujours là ; celui du Falcon seulement
+    // avec --fpu (ou fpu=1 dans neost.cfg).
+    if (!fpuModel.empty()) {
+        if (machType == MachineType::Tt || (machType == MachineType::Falcon && fpuPresent)) {
+            machine.cpu.setFpu68881(fpuModel == "68881");
+            std::fprintf(stderr, "[headless] coprocessor: MC%s\n", fpuModel.c_str());
+        } else if (machType != MachineType::Falcon) {
+            std::fprintf(stderr, "[headless] --fpu %s ignored: the model applies to the TT and "
+                                 "the Falcon030 coprocessor\n", fpuModel.c_str());
+        }
+    }
+    if (falconMonitorArg >= 0 && machType != MachineType::Falcon && falconMonitorArg != 0) {
+        std::fprintf(stderr, "[headless] --monitor rgb|vga|tv needs --machine falcon (use --mono elsewhere)\n");
+        return 2;
+    }
+    if (falconMonitorArg < 0 && machType == MachineType::Falcon && !machineMono) falconMonitorArg = cfgFalconMonitor;
+    if (falconMonitorArg > 0) machine.bus.falconMonitor = Bus::FalconMonitor(falconMonitorArg);
+    machine.setFalconOutput(Crossbar::Output(falconOutputArg));
     // Auto-test de la machine Glue (bordures) : pas besoin de ROM/boot, on teste
     // directement la logique du Shifter contre les valeurs documentées d'Hatari.
     if (glueSelfTest) return machine.shifter.glueSelfTest() ? 0 : 1;
@@ -2580,9 +2692,11 @@ int main(int argc, char** argv) {
     std::fprintf(stderr, "[headless] CPU core: %s | machine: %s | RAM: %s\n",
                  Cpu68k::coreName(machine.cpu.core()), machineName(machType), ramLabel(ramBytes));
     if (machType == MachineType::Tt)
-        std::fprintf(stderr, "[headless] TT030: MC68030 + MC68882, %zu MiB TT-RAM (experimental)\n", ttRamBytes >> 20);
+        std::fprintf(stderr, "[headless] TT030: MC68030 + %s, %zu MiB TT-RAM (experimental)\n",
+                     machine.cpu.fpu68881() ? "MC68881" : "MC68882", ttRamBytes >> 20);
     if (machType == MachineType::Falcon)
-        std::fprintf(stderr, "[headless] Falcon030: MC68030, 16-bit data bus, no FPU (experimental)\n");
+        std::fprintf(stderr, "[headless] Falcon030: MC68030, 16-bit data bus, %s (experimental)\n",
+                     !fpuPresent ? "no FPU" : machine.cpu.fpu68881() ? "MC68881" : "MC68882");
     if (!machine.loadTos(romPath)) {
         std::fprintf(stderr, "[headless] cannot load %s\n", romPath.c_str());
         return 1;
@@ -2704,17 +2818,43 @@ int main(int argc, char** argv) {
         }
         return rc;
     };
-    if (machine.machineType() == MachineType::Tt && scsiImg.empty()) scsiImg = configuredScsi;
-    if (!scsiImg.empty()) {
-        if (machine.bus.machine != MachineType::Tt) {
-            std::fprintf(stderr, "[headless] --scsi requires --machine tt\n");
+    // Le 5380 du TT ou celui du Falcon : mêmes clés scsi= que le GUI (App::applyConfig).
+    const bool scsiPort = machine.machineType() == MachineType::Tt || machineHasDmaScsi(machine.machineType());
+    if (scsiPort && scsiImg.empty()) scsiImg = configuredScsi;
+    for (int id = 1; id < TtScsi::kInitiatorId; ++id)
+        if (scsiPort && scsiMore[id].empty()) scsiMore[id] = configuredScsiMore[id];
+    scsiMore[0] = scsiImg;
+    bool scsiMounted = false;
+    for (int id = 0; id < TtScsi::kInitiatorId; ++id) {
+        if (scsiMore[id].empty()) continue;
+        if (machine.bus.machine != MachineType::Tt && !machineHasDmaScsi(machine.bus.machine)) {
+            std::fprintf(stderr, "[headless] --scsi requires --machine tt or falcon\n");
             outFail = true;
-        } else if (!machine.bus.ttScsi.mount(scsiImg)) {
-            std::fprintf(stderr, "[headless] --scsi: cannot mount %s on TT SCSI target 0\n", scsiImg.c_str());
+            break;
+        }
+        if (!machine.bus.ttScsi.mount(scsiMore[id], id)) {
+            std::fprintf(stderr, "[headless] --scsi: cannot mount %s on SCSI target %d\n",
+                         scsiMore[id].c_str(), id);
             outFail = true;
         } else {
-            std::fprintf(stderr, "[headless] TT SCSI: %d partition(s) detected\n",
-                         machine.bus.ttScsi.partitionCount());
+            scsiMounted = true;
+        }
+    }
+    if (scsiMounted)
+        std::fprintf(stderr, "[headless] %s SCSI: %d partition(s) detected\n",
+                     machine.bus.machine == MachineType::Tt ? "TT" : "Falcon",
+                     machine.bus.ttScsi.partitionCount());
+    // Unités IDE du Falcon (--ide maître, --ide2 esclave) : images brutes dans l'ordre des
+    // octets du disque (cf. io/FalconIde.hpp). Même règle que --disk si l'image manque.
+    for (int unit = 0; unit < FalconIde::kUnits; ++unit) {
+        if (ideImg[unit].empty()) continue;
+        const char* opt = unit ? "--ide2" : "--ide";
+        if (machine.bus.machine != MachineType::Falcon) {
+            std::fprintf(stderr, "[headless] %s requires --machine falcon\n", opt);
+            outFail = true;
+        } else if (!machine.ide.mount(unit, ideImg[unit])) {
+            std::fprintf(stderr, "[headless] %s: cannot mount %s\n", opt, ideImg[unit].c_str());
+            outFail = true;
         }
     }
     // Disque dur ACSI (--acsi/--hd) : le TOS détecte le périphérique, lit la table de
@@ -2723,6 +2863,13 @@ int main(int argc, char** argv) {
     // sans disque dur en rendant 0 (et --server refuse de démarrer).
     auto acsiMount = [&](const std::string& img, int target, const char* opt) {
         if (img.empty()) return false;
+        // [B] SG C303062-001 § 2.1.6 : le DMA du Falcon sert le 5380 et l'AJAX ; pas de
+        // port ACSI (HCS sélectionne le 5380, cf. Fdc.cpp « SCSI du Falcon030 »).
+        if (machine.bus.machine == MachineType::Falcon) {
+            std::fprintf(stderr, "[headless] %s: the Falcon030 has no ACSI port (use --scsi or --ide)\n", opt);
+            outFail = true;
+            return false;
+        }
         if (machine.fdc.mountAcsi(img, target)) return true;
         std::fprintf(stderr, "[headless] %s: cannot mount %s on ACSI target %d\n",
                      opt, img.c_str(), target);
@@ -2761,9 +2908,27 @@ int main(int argc, char** argv) {
     struct ModemWiring {
         Machine& m;
         const std::unique_ptr<HayesModem>& modem;
-        ~ModemWiring() { if (modem) { m.setRs232LineSink({}); m.mfp.setSerialSink({}); } }
+        ~ModemWiring() { if (modem) { m.setRs232LineSink({}); m.mfp.setSerialSink({}); m.mfpTt.setSerialSink({}); } }
     } modemWiring{machine, modem};
-    if (modemFlag) {
+    if (modemFlag && modemSerial1 && machine.bus.machine != MachineType::Tt) {
+        std::fprintf(stderr, "[headless] --modem-port serial1 requires --machine tt\n");
+        return 2;
+    }
+    if (modemFlag && modemSerial1) {
+        // [B] Atari TT030 Hardware Reference Manual, juin 1990, § III.4 (p. 15 du PDF) :
+        //     Serial 1 est l'USART du MFP-2, en trois fils ; ni DTR ni DCD n'y sont câblés,
+        //     le modem ne voit donc pas le port A du PSG et ne pilote aucune ligne GPIP.
+        modem = std::make_unique<HayesModem>(machine.mfpTt);
+        HayesModem* m = modem.get();
+        machine.mfpTt.setSerialSink([m](uint8_t b) { m->onTx(b); });
+        if (!m->setAllowedDomains(netAllowDomains)) {
+            std::fprintf(stderr, "[headless] --net-allow-domains: invalid list '%s'\n",
+                         netAllowDomains.c_str());
+            return 1;
+        }
+        std::fprintf(stderr, "[headless] Hayes modem on TT Serial 1 (ATDT host:port)%s\n",
+                     netAllowDomains.empty() ? "" : ", domain allowlist on");
+    } else if (modemFlag) {
         modem = std::make_unique<HayesModem>(machine.mfp);
         HayesModem* m = modem.get();
         machine.mfp.setSerialSink([&serialOut, m](uint8_t b) {
@@ -2960,9 +3125,29 @@ int main(int argc, char** argv) {
     // que Cubase a réellement envoyé et QUAND — à comparer au morceau qu'on lui a donné.
     // Journal texte volontairement brut (un outil Python en fait un SMF) pour rester
     // lisible au `diff` et indépendant de tout parseur MIDI côté C++.
-    std::string sccDump;
-    if (!sccDumpPath.empty())
-        machine.scc.setSerialSink([&sccDump](int ch, uint8_t b) { if (ch == 1) sccDump.push_back(char(b)); });
+    std::string sccDump, sccADump, serial1Dump;
+    if (!sccDumpPath.empty() || !sccADumpPath.empty()) {
+        // [B] Atari TT030 Hardware Reference Manual, § III.3 (p. 13 du PDF) : PA7 du PSG à 0
+        //     route le canal A vers la prise LAN, les broches de la prise non choisie restent
+        //     inactives. La capture Serial 2 ne garde donc que ce qui sort avec PA7 haut.
+        const bool tt = machine.bus.machine == MachineType::Tt;
+        machine.scc.setSerialSink([&sccDump, &sccADump, &machine, tt](int ch, uint8_t b) {
+            if (ch == 1) sccDump.push_back(char(b));
+            else if (tt && !((machine.psg.regs_[7] & 0x40) && (machine.psg.portALines() & 0x80) == 0))
+                sccADump.push_back(char(b));
+        });
+    }
+    if (!serial1DumpPath.empty()) {
+        if (machine.bus.machine != MachineType::Tt) {
+            std::fprintf(stderr, "[headless] --serial1-dump requires --machine tt\n");
+            return 2;
+        }
+        if (modemFlag && modemSerial1) {
+            std::fprintf(stderr, "[headless] --serial1-dump and --modem-port serial1 share the port\n");
+            return 2;
+        }
+        machine.mfpTt.setSerialSink([&serial1Dump](uint8_t b) { serial1Dump.push_back(char(b)); });
+    }
     std::vector<std::pair<int64_t, uint8_t>> midiDump;
     if (!midiDumpPath.empty()) {
         // Le puits daté a priorité sur le puits simple (MidiAcia::write) : on relaie
@@ -3047,7 +3232,8 @@ int main(int argc, char** argv) {
         if (n <= 0) return;
         float* st = neost::mixEmulatedFrame(machine.psg, &machine.dmasnd,
                                             machineHasDmaSound(machine.bus.machine),
-                                            uint32_t(n), kDumpRate, fc, dumpBuf);
+                                            uint32_t(n), kDumpRate, fc, dumpBuf,
+                                            1.0f, 1.0f, machine.falconAudio());
         if (!st) return;
         for (int i = 0; i < 2 * n; ++i) {         // clamp → s16 (comme l'anneau GUI)
             float s = st[i];
@@ -3055,6 +3241,14 @@ int main(int argc, char** argv) {
             if (s < -1.0f) s = -1.0f;
             dumpPcm.push_back(int16_t(std::lround(s * 32767.0f)));
         }
+    };
+
+    // Sans --sound-dump, personne ne lit les paires du DAC du Falcon : les jeter à chaque
+    // trame, comme le fait le mélange du GUI, sinon l'anneau (16 384 paires) se remplit et
+    // voyage dans chaque état (196 Ko ; relecture du 2026-12-04). Le PSG et le son DMA du
+    // ST gardent leur chemin d'avant.
+    auto drainFalconAudio = [&]() {
+        if (const neost::FalconAudio* fa = machine.falconAudio()) fa->crossbar->discardAudio(fa->t1);
     };
 
     // Exécution déterministe : nombre fixe de trames (pas de Date/random/sleep).
@@ -3180,8 +3374,56 @@ int main(int argc, char** argv) {
         auto screenHash = [&]() -> uint64_t { return observe::screenHash(machine); };
         const int runLen = 200;
         for (int i = 0; i < frames; ++i) machine.runFrame();       // → point de sauvegarde
+        // --state-test-steps : la sauvegarde tombe en pleine trame, au pas d'instruction près
+        // (débogueur), et peut ainsi tomber en plein transfert.
+        if (stateTestSteps > 0) {
+            const int64_t from = machine.sched.now();
+            long i = 0;
+            for (; i < stateTestSteps && !machine.parkedInInstruction(); ++i) machine.stepInstruction();
+            std::fprintf(stderr, "[save-state-det] %ld instructions stepped (%.2f emulated frames)\n", i,
+                         double(machine.sched.now() - from) / double(machine.frameCycles()));
+        }
+        // --state-test-when : au pas d'instruction près, jusqu'à ce que l'activité visée soit
+        // en cours (la sauvegarde tombe alors au milieu d'une commande ou d'un transfert).
+        auto busy = [&]() {
+            if (stateTestWhen == "ide")   return machine.ide.transferring();
+            if (stateTestWhen == "scsi")  return machine.bus.ttScsi.dmaBytesLeft() != 0;
+            if (stateTestWhen == "sound") return machine.xbar.playing() || machine.xbar.recording();
+            return machine.dsp.runState() == Dsp56001::Run::Normal;
+        };
+        if (!stateTestWhen.empty()) {
+            if (machType != MachineType::Falcon) {
+                std::fprintf(stderr, "[save-state-det] --state-test-when needs --machine falcon\n");
+                return 2;
+            }
+            long n = 0;
+            const int64_t from = machine.sched.now();
+            for (; n < 20000000L && !busy() && !machine.parkedInInstruction(); ++n) machine.stepInstruction();
+            if (!busy()) {
+                // Le temps émulé écoulé distingue une activité qui ne vient pas (lecteur vide,
+                // pas de disque) d'un pas-à-pas qui n'avancerait plus l'horloge.
+                std::fprintf(stderr, "[save-state-det] FAIL: %s never in progress within %ld instructions"
+                             " (%.1f emulated frames)\n", stateTestWhen.c_str(), n,
+                             double(machine.sched.now() - from) / double(machine.frameCycles()));
+                return 1;
+            }
+            std::fprintf(stderr, "[save-state-det] %s in progress after %ld more instructions\n",
+                         stateTestWhen.c_str(), n);
+        }
+        if (machType == MachineType::Falcon)
+            std::fprintf(stderr, "[save-state-det] Falcon at save: IDE %s | SCSI %s | "
+                         "DSP %s | sound DMA %s | frame %s\n",
+                         machine.ide.transferring() ? "transferring" : "idle",
+                         machine.bus.ttScsi.dmaBytesLeft() ? "DMA in progress" : "idle",
+                         machine.dsp.runState() == Dsp56001::Run::Normal ? "running"
+                         : machine.dsp.runState() == Dsp56001::Run::Reset ? "reset" : "waiting",
+                         machine.xbar.playing() || machine.xbar.recording() ? "running" : "idle",
+                         machine.frameInProgress() ? "in progress" : "boundary");
         std::vector<uint8_t> A;
-        if (!machine.saveState(A)) return 1;
+        if (!machine.saveState(A)) {
+            std::fprintf(stderr, "[save-state-det] FAIL: saveState: %s\n", machine.lastStateError().c_str());
+            return 1;
+        }
         for (int i = 0; i < runLen; ++i) machine.runFrame();       // passe DIRECTE
         std::vector<uint8_t> stD;
         if (!machine.saveState(stD)) return 1;
@@ -3273,16 +3515,26 @@ int main(int argc, char** argv) {
         // rejoue une archive compare cette ligne, et --mono/--fpu/--cart/--gemdos/
         // --acsi/--fdc-seed en étaient absents (deux sessions différentes, même hello).
         auto orDash = [](const std::string& s) { return s.empty() ? std::string("-") : s; };
-        const bool fpuOn = fpuPresent && machType == MachineType::MegaSte;
+        const bool fpuOn = fpuPresent && (machType == MachineType::MegaSte || machType == MachineType::Falcon);
         so.identityTail = std::string(" driveb=") + (driveB ? "on" : "off")
                       + " fastfdc=" + (fastFdc ? "1" : "0")    // plus de tampon fixe : un chemin
                                                               // long coupait la ligne au milieu
                       + " mono=" + (machineMono ? "1" : "0")
                       + " fpu=" + (fpuOn ? "1" : "0")
+                      + (machType == MachineType::Falcon
+                             ? std::string(" monitor=") + (machineMono ? "mono" : falconMonitorArg == 1 ? "rgb"
+                                                           : falconMonitorArg == 3 ? "tv" : "vga")
+                             : std::string())
                       + " cart=" + orDash(gemdosDir.empty() && autoStart.empty() ? cartPath : std::string())
                       + " gemdos=" + orDash(gemdosDir)
                       + " acsi=" + orDash(acsiImg)
                       + (machType == MachineType::Tt ? " scsi=" + orDash(scsiImg) : std::string())
+                      + [&] {                              // cibles SCSI 1 à 6 montées
+                            std::string more;
+                            for (int id = 1; machType == MachineType::Tt && id < TtScsi::kInitiatorId; ++id)
+                                if (!scsiMore[id].empty()) more += " scsi" + std::to_string(id) + "=" + scsiMore[id];
+                            return more;
+                        }()
                       + (machType == MachineType::Tt ? (ttHdFloppy ? " ttfloppy=hd" : " ttfloppy=dd") : "")
                       + " fdcseed=" + (haveFdcSeed ? std::to_string(fdcSeed) : std::string("-"))
                       + " quartz=" + neost::pacing::quartzInfo(neost::pacing::quartz()).name
@@ -3401,7 +3653,7 @@ int main(int argc, char** argv) {
         machine.runFrame();
         ++framesRun;
         hashLines(framesRun);
-        if (soundDump) dumpFrame();
+        if (soundDump) dumpFrame(); else drainFalconAudio();
         periodicShot(framesRun);
     };
     bool mouseButtonHeld = false;
@@ -3650,7 +3902,7 @@ int main(int argc, char** argv) {
         // a bien été jouée (le CPU s'est figé en cours de route, les puces ont fini la
         // trame) — elle sortait sans son ni P<F>.ppm, le WAV et la série d'images
         // s'arrêtant une trame avant l'arrêt annoncé.
-        if (soundDump) dumpFrame();
+        if (soundDump) dumpFrame(); else drainFalconAudio();
         periodicShot(frame + 1);
         if (machine.cpu.breakpointHit()) {
             const uint32_t bpa = machine.cpu.breakpointHitAddr();
@@ -3858,21 +4110,25 @@ int main(int argc, char** argv) {
     if (!serialOut.empty())
         std::fprintf(stderr, "[headless] RS-232 serial port (%zu bytes):\n%s\n",
                      serialOut.size(), serialOut.c_str());
-    if (!sccDumpPath.empty()) {
-        // Vérifiée comme --serial-dump : ouverture, écriture et fermeture étaient
-        // ignorées, et un dossier inexistant rendait 0 sans fichier.
-        if (FILE* sf = std::fopen(sccDumpPath.c_str(), "wb")) {
-            const size_t put = std::fwrite(sccDump.data(), 1, sccDump.size(), sf);
-            if (put != sccDump.size() || std::fclose(sf) != 0) {
-                std::fprintf(stderr, "[headless] FAILED SCC dump %s — %zu/%zu bytes "
-                             "written (disk full?)\n", sccDumpPath.c_str(), put, sccDump.size());
+    // Vérifiées comme --serial-dump : ouverture, écriture et fermeture étaient
+    // ignorées, et un dossier inexistant rendait 0 sans fichier.
+    auto writeDump = [&outFail](const std::string& path, const std::string& bytes, const char* what) {
+        if (path.empty()) return;
+        if (FILE* sf = std::fopen(path.c_str(), "wb")) {
+            const size_t put = std::fwrite(bytes.data(), 1, bytes.size(), sf);
+            if (put != bytes.size() || std::fclose(sf) != 0) {
+                std::fprintf(stderr, "[headless] FAILED %s dump %s — %zu/%zu bytes "
+                             "written (disk full?)\n", what, path.c_str(), put, bytes.size());
                 outFail = true;
             }
         } else {
-            std::fprintf(stderr, "[headless] cannot write the SCC dump %s\n", sccDumpPath.c_str());
+            std::fprintf(stderr, "[headless] cannot write the %s dump %s\n", what, path.c_str());
             outFail = true;
         }
-    }
+    };
+    writeDump(sccDumpPath, sccDump, "SCC");
+    writeDump(sccADumpPath, sccADump, "SCC A");
+    writeDump(serial1DumpPath, serial1Dump, "Serial 1");
     if (!midiDumpPath.empty()) {
         if (FILE* mf = std::fopen(midiDumpPath.c_str(), "w")) {
             // L'horloge vient de Pacing (A28) : cet en-tête est LU par

@@ -421,6 +421,31 @@ public:
     // GPIP3 n'est tirée que par la résistance de rappel R4 → lue à 1 (cf. gpipInput).
     // [F] R4 : README tiers seulement, tranché par le schéma de la carte ST.
     void setHasBlitter(bool h) { hasBlitter_ = h; }
+    // --- Entrées du MFP du Falcon030 ---------------------------------------------
+    // [B] Atari Falcon030 Service Guide C303062-001 § 2.3.3.2 (brochage du 68901) :
+    //     I3 « interrupt input for the DSP », I5 « for IDE/SCSI », I7 « for Sound
+    //     System », TAI « tied to the Sound Interrupt » ; § 2.3.3.1 range aussi le
+    //     FDC parmi les sources (« ACSI/FDD/IDE Interrupt »). Le blitter (dans le
+    //     COMBO, § 2.1.5) n'y figure pas, ni le moniteur : la détection du moniteur
+    //     passe par $FF8006 (M1:M0). [D] Hatari mfp.c:1918-1935 et 1995-2010 @ a03cd7c3 :
+    //     GPIP7 = SNDINT seul (sauf TOS 2.07, non repris ici [F]), GPIP3 sans le blitter.
+    // Les lignes sont des niveaux de broche venus des autres puces : hors snapshot,
+    // re-dérivées de leurs sources (lot K, états du Falcon).
+    void setFalconWiring(bool f) { falcon_ = f; }
+    // /HREQ du DSP56001 (sortie active basse, SG § 2.3.11.1) : true = requête → I3 bas.
+    void setDspLine(bool hreq) { gpipSetLine(dspLine_, hreq); }
+    // SNDINT du Crossbar, NIVEAU de la broche (1 = repos).
+    void setSndintLevel(bool level) { gpipSetLine(sndintLow_, !level); }
+    // IRQ des contrôleurs IDE et SCSI : ET câblé avec le FDC sur I5 (true = assertée).
+    void setIdeLine(bool active) { gpipSetLine(ideLine_, active); }
+    void setScsiLine(bool active) { gpipSetLine(scsiLine_, active); }
+    // Reprise d'un état du Falcon : les niveaux re-dérivés de leurs puces sont posés SANS
+    // front. gpipSetLine compare au niveau de la session d'avant la reprise et lèverait un
+    // canal GPIP que l'exécution continue n'a jamais vu (un front qui a eu lieu est déjà
+    // dans l'IPR restauré).
+    void restoreFalconLines(bool hreq, bool sndintLevel, bool ide, bool scsi) {
+        dspLine_ = hreq; sndintLow_ = !sndintLevel; ideLine_ = ide; scsiLine_ = scsi;
+    }
     // [D] Ligne XSINT du son DMA STE (DmaSnd_Update_XSINT_Line, dmaSnd.c:294-309 @ f0736b24) : HAUT pendant
     // la lecture d'une trame, BAS sinon. Sur STE elle est XORée avec la détection
     // moniteur pour former GPIP7. Toute transition peut lever le canal GPIP7 (I7) si
@@ -547,6 +572,12 @@ public:
     bool    riLine_   = false;    // RS232 RI (GPIP6) : ACTIF BAS, repos DÉSASSERTÉ
     bool    hasBlitter_ = false;  // blitter câblé (Mega ST/STE/Mega STE) — sinon pull-up R4 sur GPIP3 (hors snapshot : dérivé du modèle)
     bool    monButton_ = false;   // Multiface : bouton freeze enfoncé → GPIP7 forcé à 0 (hors snapshot)
+    // Falcon030 (cf. setFalconWiring) — propriété du modèle et niveaux de broches, hors snapshot.
+    bool    falcon_ = false;
+    bool    dspLine_ = false;     // HREQ du DSP assertée → GPIP3 bas
+    bool    sndintLow_ = false;   // SNDINT bas (DMA son actif) → GPIP7 bas
+    bool    ideLine_ = false;     // IRQ IDE → GPIP5 bas
+    bool    scsiLine_ = false;    // IRQ NCR 5380 → GPIP5 bas
     std::function<void(uint8_t&)> gpipHook_;   // recouvrement lecture GPIP (PortDevices, hors snapshot)
 
     // [B] MC68901 § 6.2 p. 6-2, Fig. 6-3 p. 6-4 :

@@ -171,7 +171,7 @@ void Shifter::endVideoLine() {
 // la RAM de fin de trame et l'artefact sprite y persistait). Le rattrapage de
 // renderLine/finishFrame reste en filet (CPU halté, bordure haute mi-trame).
 void Shifter::commitScanline(int line) {
-    if (ttFrame_) return;
+    if (nativeTiming()) return;
     // Met la Glue LIVE à jour jusqu'à la ligne qui se termine AVANT d'évaluer
     // l'ancre : commitAnchor() consulte glue_.startHBL (fenêtre verticale réelle).
     if (frameMode_ != Mode::High && !glue_.syncWrites.empty())
@@ -223,6 +223,7 @@ bool Shifter::beamPos(int& line, int& lineCyc) const {
 uint32_t Shifter::videoCounter() {
     if (bus_.machine == MachineType::Tt)
         return ttFrame_ && beamClock_ ? ttVideoCounter(beamClock_()) : videoBase & kTtVideoAddrMask;
+    if (bus_.machine == MachineType::Falcon) return bus_.videl().counter();   // lot A
     if (!beamClock_) return videoBase & kVideoAddrMask; // pas d'horloge → base brute
     int64_t fc = beamClock_();                          // cycles dans la trame
     fc += kVideoCounterReadOffsetCyc;                   // datation lecture fidèle Hatari (fin d'accès − 8)
@@ -484,7 +485,7 @@ void Shifter::traceSyncWrites() const {
 // écrit à chaque ligne, bas de l'écran cassé au-delà de la 200e ligne).
 bool Shifter::beamLineActive(int line) {
     if (line < 0) return false;
-    if (ttFrame_) return liveLineDisplayed(line);
+    if (nativeTiming()) return liveLineDisplayed(line);
     if (frameMode_ == Mode::High || glue_.syncWrites.empty()) {
         const int la = line - glue_.liveStartHBL;
         return la >= 0 && la < geometry().displayLines;

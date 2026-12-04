@@ -80,6 +80,29 @@ int testAcsiTransfer() {
             c.expect("longueur disponible après le premier octet", target.readBuffer()[0], 27);
         }
     }
+    // Contenu de la page 04h sur les deux bus (image de 4 blocs). ACSI : comportement d'avant
+    // la branche TT/Falcon (cylindres de 128 blocs, pas de page 03h, page 3Fh de 44 octets) ;
+    // bus SCSI : cylindres de 4 096 blocs arrondis au-dessus, page 03h, page 3Fh de 68 octets.
+    for (bool scsi : {false, true}) {
+        Acsi target;
+        target.setScsiBus(scsi);
+        c.expect("montage page 4", target.mount(0, path.string()), true);
+        auto sense = [&](int page) {
+            target.selectTarget(0);
+            for (int byte : {0x1A, 0, page, 0, 255, 0}) target.feedByte(uint8_t(byte));
+        };
+        sense(4);
+        const uint8_t* b = target.readBuffer();
+        c.expect("page 4 acceptée", target.status(), 0);
+        c.expect("page 4 : code et longueur", b[4] << 8 | b[5], 0x0416);
+        c.expect("page 4 : cylindres", b[6] << 16 | b[7] << 8 | b[8], scsi ? 1 : 0);
+        c.expect("page 4 : têtes", b[9], 128);
+        c.expect("page 4 : 7 200 tr/min", b[24] << 8 | b[25], 0x1C20);
+        sense(3);
+        c.expect("page 3 : SCSI seulement", target.status(), scsi ? 0 : 2);
+        sense(0x3F);
+        c.expect("page 3Fh : longueur", target.dataLen(), scsi ? 68 : 44);
+    }
     for(bool write:{false,true}) {
         Rig r;c.expect("montage",r.fdc.mountAcsi(path.string()),true);
         r.prepare(write?0x0A:0x08,write);

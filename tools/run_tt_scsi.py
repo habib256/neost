@@ -45,16 +45,33 @@ def cart():
             ncr(1, 0x11)
             ncr(1, 1)
 
-    def dma(pointer, count, to_disk):
+    def gpip5(high):
+        a.w(0x0838, 5, MFP)           # BTST #5,GPIP du MFP2 (actif bas)
+        a.branch(0x6700 if high else 0x6600, "halt")
+
+    def dma(pointer, count, to_disk, fault=None):
         ncr(1, int(to_disk))
         ncr(3, int(not to_disk))
         a.byte(DMA + 20, int(to_disk))
-        swizzle(DMA, pointer)
+        swizzle(DMA, fault if fault is not None else pointer)
         swizzle(DMA + 8, count)
         ncr(2, 0x0A)                  # DMA + IRQ EOP
         ncr(5 if to_disk else 7, 0)
+        if fault is not None:
+            # [B] Manuel TT § II.6.1 et § V : erreur de bus, DMA coupé, b effacé à la lecture.
+            a.byte(DMA + 20, 2 | int(to_disk))
+            gpip5(False)
+            check_byte(DMA + 20, 0x80 | int(to_disk))
+            check_byte(DMA + 20, int(to_disk))
+            gpip5(True)
+            check_byte(MFP + 12, 0x80)    # IPR B : GPIP5 est bien descendu
+            a.byte(MFP + 12, 0)
+            swizzle(DMA, pointer)
         a.byte(DMA + 20, 2 | int(to_disk))
-        check_byte(DMA + 20, 0x42 | int(to_disk))
+        # [B] Fin de compte : z posé, DMA coupé, z effacé par la lecture, GPIP5 relâché.
+        check_byte(DMA + 20, 0x40 | int(to_disk))
+        check_byte(DMA + 20, int(to_disk))
+        gpip5(True)
         check_byte(DMA + 14, 0)
         check_byte(DMA + 6, (pointer + count) & 255)
         check_byte(NCR + 10, 0x90)   # EOP et IRQ du NCR
@@ -97,7 +114,7 @@ def cart():
 
     a.address(MARKER, BAD | 2)
     command((8, 0, 0, 1, 1, 0))         # READ(6), LBA 1
-    dma(FAST_BUFFER, 512, False)
+    dma(FAST_BUFFER, 512, False, fault=0x00C00000)  # erreur de bus puis reprise
     check_long(FAST_BUFFER, 0x54415441)
     check_long(FAST_BUFFER + 508, 0x54415441)
     finish()
@@ -110,6 +127,11 @@ def cart():
     finish()
     a.address(MARKER, BAD | 4)
     command((0x2A, 0, 0, 0, 0, 1, 0, 0, 0, 0))  # zéro bloc, aucune phase DMA
+    finish()
+    a.address(MARKER, BAD | 5)
+    command((0x1B, 0, 0, 0, 1, 0))      # START STOP UNIT : GOOD sur SCSI (SCSI-2 § 9.2.17)
+    finish()
+    command((0x2F, 0, 0, 0, 0, 1, 0, 0, 1, 0))  # VERIFY(10) sans comparaison (§ 9.2.19)
     finish()
     a.address(MARKER, GOOD)
     a.label("halt"); a.w(0x4E72, 0x2700); a.branch(0x6000, "halt")
@@ -134,6 +156,22 @@ def native_boot(base, td):
     if marker.read_bytes() != b"TTSC":
         raise SystemExit("TT SCSI boot sector was not executed by TOS")
     print("TT SCSI PASS: TOS executed the SCSI root sector", flush=True)
+
+    # Même secteur sur la cible 3 (clé scsi3 de neost.cfg), cible 0 sans pilote :
+    # TOS 3.06 parcourt les ID et amorce la cible 3. L'ID 7 du TT est refusé.
+    blank = td / "blank.raw"
+    blank.write_bytes(bytes(16 * 512))
+    cfg3 = td / "neost3.cfg"
+    cfg3.write_text(f"scsi={blank.name}\nscsi3={image.name}\n", encoding="utf-8")
+    marker.unlink()
+    subprocess.run([*base, "--from-cfg", cfg3, "--frames", "1200", "--key-hold", "5", "--scancode-at", "800", "39",
+                    "--dump-at", "1199", f"{MARKER:x}", "4", marker], check=True, timeout=120)
+    if marker.read_bytes() != b"TTSC":
+        raise SystemExit("TT SCSI boot sector on target 3 was not executed by TOS")
+    refused = subprocess.run([*base, "--scsi", f"7:{image}", "--frames", "1"], capture_output=True, text=True, timeout=30)
+    if refused.returncode == 0 or "7 is the TT initiator" not in refused.stderr:
+        raise SystemExit("TT SCSI target 7 should be refused")
+    print("TT SCSI PASS: TOS booted from target 3 (scsi3 key); target 7 refused", flush=True)
 
     restore = [*command, "--frames", "1", "--load-state", state]
     subprocess.run(restore, check=True, timeout=30)
@@ -170,7 +208,9 @@ def main():
             raise SystemExit(f"TT SCSI guest did not finish: marker 0x{actual:08X}")
         if image.read_bytes() != bytes(512) + b"TATA" * 128 + b"NEOS" + b"TATA" * 127:
             raise SystemExit("TT SCSI WRITE(10) sector verification failed")
-        print("TT SCSI PASS: INQUIRY, READ(6), WRITE(10), IRQ NCR + DMAC and DMA to TT-RAM", flush=True)
+        print("TT SCSI PASS: INQUIRY, READ(6), WRITE(10), IRQ NCR + DMAC, DMA to TT-RAM, "
+              "DMAC status cleared on read and DMA disabled on bus error and terminal count, "
+              "START STOP UNIT and VERIFY", flush=True)
         native_boot(base, td)
     return 0
 

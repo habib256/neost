@@ -25,8 +25,20 @@
 
 class YM2149;
 class DmaSound;
+class Crossbar;
 
 namespace neost {
+
+// Falcon030 : le YM entre dans le codec par l'ADC et ressort par le DAC du Crossbar,
+// avec le DMA son et le DSP ([B] Falcon030 Service Guide C303062-001 § 2.2.2). La trame
+// rendue couvre [t0, t1) en unités du Scheduler (Machine::falconAudio).
+struct FalconAudio {
+    Crossbar* crossbar = nullptr;
+    int64_t t0 = 0, t1 = 0;
+    // Sortie analogique écoutée (Crossbar::Output) : 0 casque (stéréo, défaut), 1 moniteur,
+    // 2 haut-parleur interne (mono, coupé par XSPKON). Hors état : choix de l'hôte.
+    uint8_t output = 0;
+};
 
 // Tampons de travail, réutilisés d'une trame à l'autre (zéro allocation en régime
 // établi). `st` est la sortie STÉRÉO ENTRELACÉE (2 floats par échantillon).
@@ -53,6 +65,7 @@ struct FrameMixBuffers {
 //                  (headless/web : toujours neutre, l'image sonore de référence ne bouge pas).
 float* mixEmulatedFrame(YM2149& psg, DmaSound* dma, bool dmaOn,
                         uint32_t frames, uint32_t sampleRate, int64_t frameCycles,
-                        FrameMixBuffers& buf, float ymGain = 1.0f, float dmaGain = 1.0f);
+                        FrameMixBuffers& buf, float ymGain = 1.0f, float dmaGain = 1.0f,
+                        const FalconAudio* falcon = nullptr);
 
 }  // namespace neost

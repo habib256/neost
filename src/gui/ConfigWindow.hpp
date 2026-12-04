@@ -10,6 +10,7 @@
 // =============================================================================
 #pragma once
 
+#include <array>
 #include <cstdint>
 #include <string>
 #include <vector>
@@ -68,17 +69,24 @@ struct ConfigUi {
     // Réglages matériels EN ATTENTE (cf. « Appliquer et redémarrer »).
     std::string pendMachine, pendMem, pendRom;
     int pendTtRamMiB = 0;
+    bool pendTtFloppyDd = false;
     // Dernier changement de ROM fait par le choix de la machine (page Machine), à
     // afficher sous les boutons ; vide sinon. Cf. core/TosChoice.hpp.
     std::string romAutoNote;
     std::string pendQuartz;       // quartz maître : pal, 32042, 32216, auto (cf. core/Pacing.hpp)
     bool pendFpu  = false;
+    std::string pendFpuModel;     // TT et Falcon : "68882" ou "68881"
     bool pendInit = false;        // faux tant que les champs ci-dessus n'ont pas été semés
 
     // Requêtes sortantes (toutes consommées puis remises à zéro par l'appelant).
     std::string reqMountA, reqMountB, reqMountCart, reqMountGemdos, reqMountAcsi, reqMountScsi;
     bool reqEjectA = false, reqEjectB = false, reqEjectCart = false;
     bool reqEjectGemdos = false, reqEjectAcsi = false, reqEjectScsi = false;
+    std::array<std::string, 7> reqMountScsiIds;   // cibles SCSI 1 à 6 du TT ([0] inutilisé)
+    std::array<bool, 7> reqEjectScsiIds{};
+    std::array<std::string, 2> reqMountIde;      // Falcon : IDE maître (0) et esclave (1)
+    std::array<bool, 2> reqEjectIde{};
+    std::string reqFalconMonitor;        // Falcon : vga, rgb, tv ou mono ("" = rien)
     int  reqModem = -1;                   // modem Hayes RS-232 (0/1)
     int  reqEther = -1;                   // EtherNEC NE2000 (0/1)
     // Sorties MIDI (page Sound) : synthé GM, port CoreMIDI, MT-32 (0/1) ; modèle 0 auto/1 MT-32/2 CM-32L.

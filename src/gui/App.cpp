@@ -741,6 +741,36 @@ static neost::pacing::Quartz quartzFromConfig(const std::string& spec, MachineTy
     return q;
 }
 
+void App::hardwareOptionsApply() {
+    Machine& m = *machine;
+    const MachineType t = m.machineType();
+    // Socket MC68881 du Mega STE (Fpu.hpp) ; coprocesseur facultatif du Falcon (--fpu du
+    // headless) ; le TT a toujours le sien.
+    m.bus.setFpuPresent(cfg.fpu && (t == MachineType::MegaSte || t == MachineType::Falcon));
+    m.cpu.setFpu68881(machineHas68030(t) && cfg.fpuModel == "68881");
+    m.bus.falconMonitor = cfg.falconMonitor == "rgb" ? Bus::FalconMonitor::Rgb
+                        : cfg.falconMonitor == "tv"  ? Bus::FalconMonitor::Tv
+                                                     : Bus::FalconMonitor::Vga;
+}
+
+void App::falconIdeApply() {
+    Machine& m = *machine;
+    if (m.machineType() != MachineType::Falcon) return;
+    for (int unit = 0; unit < 2; ++unit) {
+        std::string& key = unit ? cfg.ide2 : cfg.ide;
+        const std::string cur = m.ide.mountedPath(unit);
+        if (key.empty()) {
+            if (!cur.empty() && !m.ide.unmount(unit)) key = cur;
+            continue;
+        }
+        const std::string want = resolvePath(key);
+        if (want != cur && !m.ide.mount(unit, want)) {
+            std::fprintf(stderr, "[main] IDE %s: cannot mount %s\n", unit ? "slave" : "master", want.c_str());
+            key = cur;
+        }
+    }
+}
+
 void App::applyConfig() {
     App& A = *this;
     A.desktopPointer.reset();
@@ -793,6 +823,7 @@ void App::applyConfig() {
         romOk = machine.loadTos(romP);
     }
     if (machTypeR == MachineType::Tt) machine.setTtRamSize(std::size_t(cfg.ttRamMiB) << 20);
+    machine.bus.setTtHdFloppy(!cfg.ttFloppyDd);
     if (romOk) {
         A.hwTtRamMiB = cfg.ttRamMiB;
         A.hwRom = cfg.rom; A.hwMachine = cfg.machine; A.hwMem = cfg.mem; A.hwFpu = cfg.fpu;
@@ -845,7 +876,8 @@ void App::applyConfig() {
         if (want != machine.fdc.acsiMountedPath() && !machine.fdc.replaceAcsiImage(want))
             cfg.acsi = machine.fdc.acsiMountedPath();
     }
-    if (machine.machineType() == MachineType::Tt) {
+    // Le 5380 du TT, ou celui du Falcon derrière le DMA ST : mêmes cibles, mêmes clés.
+    if (machine.machineType() == MachineType::Tt || machineHasDmaScsi(machine.machineType())) {
         auto& scsi = machine.bus.ttScsi;
         if (cfg.scsi.empty()) {
             if (!scsi.unmount()) cfg.scsi = scsi.mountedPath();
@@ -853,12 +885,22 @@ void App::applyConfig() {
             const auto want = A.resolvePath(cfg.scsi);
             if (want != scsi.mountedPath() && !scsi.mount(want)) cfg.scsi = scsi.mountedPath();
         }
+        for (int id = 1; id < TtScsi::kInitiatorId; ++id) {
+            auto& key = cfg.scsiIds[size_t(id)];
+            if (key.empty()) {
+                if (!scsi.unmount(id)) key = scsi.mountedPath(id);
+            } else {
+                const auto want = A.resolvePath(key);
+                if (want != scsi.mountedPath(id) && !scsi.mount(want, id)) key = scsi.mountedPath(id);
+            }
+        }
     }
+    A.falconIdeApply();
     A.usatanApply();
     machine.mfp.setColorMonitor(!cfg.mono);
     machine.fdc.setFastFdc(cfg.fastfdc);   // ré-applique le FDC rapide après reconfig
     machine.bus.stePadsWired = cfg.stePads;
-    machine.bus.setFpuPresent(cfg.fpu && machTypeR == MachineType::MegaSte);
+    A.hardwareOptionsApply();
     machine.reset();
     if (neost::log::verbose())
         std::fprintf(stderr, "[main] live reconfigure: core %s | machine %s | RAM %s\n",

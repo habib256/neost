@@ -37,9 +37,24 @@
 // [D] Hatari clocks_timings.c:138,144 @ f0736b24 : STF NTSC à 32 042 400 Hz. [A] HWTST : des
 //     Mega ST4 et STF tournent à 8,0097-8,0101 MHz — y compris des machines PAL, que « auto »
 //     ne peut pas deviner : pour elles, choisir « 32042 » explicitement.
+// [B] Atari, schéma TT030/32 C301762-001 rév. G, feuille 2 : un seul oscillateur U203,
+//     « 32215905Hz », dont la sortie CLK32 entre dans TTVIDEO (U204), qui en tire CLK16,
+//     CLK8, CLK4 et CLK2 pour la carte. Le schéma n'a pas de variante régionale, et la liste
+//     de pièces du *TT030 Computer Field Service Manual* C302483-001 rév. B nomme toutes les
+//     cartes « ASSY PCB TT030 32MHZ », des États-Unis à l'Allemagne. Le TT ignore donc le bit
+//     PAL du TOS et l'option de quartz, qui décrit une variante des ST.
+//     Contrôle croisé [B] : 32 215 905 / 4 / 256 = 31,46 kHz, fréquence ligne de la fiche
+//     Atari PTC1426 ; 32 215 905 / 4 / (112 × 1004) = 71,624 Hz, trame ECL du manuel
+//     d'entretien du TTM195 § 3.
 bool Machine::resolveQuartz(const std::string& spec, MachineType machine,
                             const std::string& romPath, neost::pacing::Quartz& out) {
     using neost::pacing::Quartz;
+    if (machine == MachineType::Tt) {
+        Quartz parsed;
+        if (spec != "auto" && !neost::pacing::parseQuartz(spec.c_str(), parsed)) return false;
+        out = Quartz::Q32216;
+        return true;
+    }
     if (spec != "auto") return neost::pacing::parseQuartz(spec.c_str(), out);
     bool ntsc = false;
     if (std::ifstream f{romPath, std::ios::binary}) {
@@ -135,6 +150,7 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     machineType_ = machine;
     bus.machine  = machine;         // profil matériel (gating MMIO / bus errors)
     mfp.setHasBlitter(machineHasBlitter(machine));   // GPIP3 : pull-up R4 sans blitter
+    mfp.setFalconWiring(machine == MachineType::Falcon);   // GPIP3/5/7 du Falcon (cf. Mfp.hpp)
     glue.memConfig_ = memConfigForBytes(bus.ram.size());   // $FF8001 cohérent (EmuTOS recalcule)
     // Branchement des puces sur le bus (le bus ne possède pas les composants).
     bus.shifter = &shifter;
@@ -149,7 +165,16 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     bus.rtc     = &rtc;     // horloge RP5C15 (Mega ST / Mega STE)
     bus.midi    = &midi;    // ACIA MIDI ($FFFC04) — bouclage OUT→IN
     bus.cpu     = &cpu;     // pour rafraîchir l'IPL après chaque accès MMIO
-    bus.scc     = (machine == MachineType::MegaSte || machine == MachineType::Tt) ? &scc : nullptr;
+    // [B] Falcon030 Service Guide C303062-001 § 2.3.4 : PCLK 8 MHz, RTxCA/B 3,672 MHz,
+    // TRxCB 2,4576 MHz, TRxCA par le connecteur LAN — les horloges du Mega STE dans Scc.
+    bus.scc     = machineHasScc(machine) ? &scc : nullptr;
+    bus.dsp     = machineHasDsp(machine) ? &dsp : nullptr;
+    bus.crossbar = machineHasCrossbar(machine) ? &xbar : nullptr;
+    bus.dspSync = [this] { syncDsp(); };
+    bus.dspHostChanged = [this] { armDspSlice(); };
+    dsp.setHreqListener(&Machine::onDspHreq, this);
+    // A/B du saut des boucles d'attente du DSP (NEOST_DSP_SPIN_SKIP=0 : pas à pas).
+    if (const char* e = std::getenv("NEOST_DSP_SPIN_SKIP")) dsp.setSpinSkip(std::atoi(e) != 0);
     // Joypads STE ($FF9200/02) : seul le Mega STE expose les DIP switches motherboard
     // dans l'octet haut de $FF9200 (cf. StePads / IoMemTabMegaSTE_DIPSwitches_Read).
     bus.stePads.setMegaSte(machine == MachineType::MegaSte);
@@ -166,6 +191,8 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     // Horloge LIVE dans la trame (delta intra-quantum CPU inclus) : date au cycle
     // près chaque écriture palette pour le re-rendu spec512 (cf. Shifter::finishFrame).
     shifter.setLiveFrameClock([this] { return sched.liveNow() - frameStart_; });
+    // VIDEL du Falcon : compteur vidéo, VFC et HHC suivent le même faisceau (lot A).
+    bus.videl().setBeamClock([this] { return sched.liveNow() - frameStart_; });
     // DEBUG (NEOST_WATCH=hex) : trace datée [WATCH] des écritures RAM dans
     // [base, base+0x300) — pendant NeoST du tracking Hatari
     // « b ($addr).w ! ($addr).w :trace » (chantier Closure, remplisseur de listes).
@@ -271,6 +298,15 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
         // Fdc.cpp) — l'appeler à chaque écriture du port A est donc sûr, et c'est
         // exactement ce que fait Hatari.
         fdc.refreshDriveSide();
+        // [B] Schéma Falcon030 rév. A feuille 2 : IOA7 → IDERST → inverseur U25 → RESET-
+        // du connecteur IDE (feuille 4, broche 1). IOA7 = 1 tient les unités en reset.
+        if (machineType_ == MachineType::Falcon) ide.setResetLine((psg.portALines() & 0x80) != 0);
+        if (machineType_ == MachineType::Falcon) {
+            applyDspReset();
+            // [B] Schéma rév. A feuille 2 : IOA6 → XSPKON ; feuille 10 : XSPKON = 1 coupe le
+            // haut-parleur interne (cf. Crossbar::setSpeakerGate).
+            xbar.setSpeakerGate((a & 0x40) != 0);
+        }
         if (ports.hasSerial()) { ports.onPortA(a, sched.now(), mfp); cpu.updateIpl(); }
         if (!mfp.loopback()) return;        // connecteur non branché → lignes inertes
         // ⚠ Le port A du PSG est ACTIF BAS : bit=0 → ligne ASSERTÉE. Convention établie
@@ -292,6 +328,14 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     mfpTt.setClock(neost::pacing::cpuHzInt(), 0);
     bus.ttRtc().connect(rtc, sched, mfpTt);
     if (machine == MachineType::Tt) bus.ttRtc().powerOn();
+    // Port IDE du Falcon : INTRQ → I5 du MFP (ET câblé avec le FDC), largeur de l'accès
+    // CPU pour recomposer les cycles 16 bits, échéances sur Scheduler::IDE.
+    ide.connect(&sched, [this](bool line) { mfp.setIdeLine(line); cpu.updateIpl(); },
+                [this] { return bus.ioAccessWidth(); });
+    bus.falconIde = machineHasFalconIde(machine) ? &ide : nullptr;
+    // SCSI du Falcon : le 5380 (cœur de bus.ttScsi, sans son DMAC) derrière le DMA ST en mode
+    // HDC ; IRQ → GPIP5 (Mfp::setScsiLine), fin de DMA sur Scheduler::SCSI_F (cf. Fdc.cpp).
+    fdc.attachFalconScsi(machineHasDmaScsi(machine) ? &bus.ttScsi : nullptr);
 
     // A42 — L'ÉLECTION DE L'IRQ MFP EST SUSPENDUE PENDANT UN LOT DE DISPATCH, puis
     // tranchée UNE FOIS à la fin, avant que l'IPL ne soit relu. C'est l'ordre d'Hatari :
@@ -376,6 +420,8 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     applyAudioPath();
 
     installSchedulerCallbacks();
+    wireCrossbar();
+    powerOnDsp();                  // Falcon : DSP sous tension, tenu en reset par le PSG
     // Coroutine de runFrame (cf. parkedInInstruction) : sa pile (16 Mio réservés, engagés
     // à l'usage) est prise ici. NEOST_NO_FIBER=1 rend le comportement d'un seul tenant.
     const char* noFiber = std::getenv("NEOST_NO_FIBER");
@@ -385,6 +431,87 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
 // -----------------------------------------------------------------------------
 //  Ordonnanceur : câblage des handlers et programmation d'une trame.
 // -----------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
+//  DSP56001 du Falcon : horloge, reset par le PSG, port hôte, HREQ (lot B2).
+// ---------------------------------------------------------------------------
+uint64_t Machine::dspCycleAt(int64_t t) const {
+    // Unités du Scheduler (MCLK / 4, quartz de la région) → cycles de l'oscillateur
+    // 32 MHz du DSP (kDspOscHz), sans débordement ni dérive : quotient et reste.
+    const int64_t hz = neost::pacing::busHzExact();
+    const int64_t u = t > dspEpoch_ ? t - dspEpoch_ : 0;
+    return uint64_t(u / hz) * uint64_t(kDspOscHz) + uint64_t((u % hz) * kDspOscHz / hz);
+}
+
+void Machine::syncDsp() {
+    if (!bus.dsp) return;
+    dsp.runUntil(dspCycleAt(sched.liveNow()));
+}
+
+void Machine::powerOnDsp() {
+    if (!bus.dsp) return;
+    dsp.powerOn();
+    dspEpoch_ = sched.liveNow();
+    mfp.setDspLine(false);
+    applyDspReset();
+}
+
+// [B] Schéma Falcon030 rév. A feuille 2 (lu sur image) : IOA4 du YM-3439 (U17) → inverseur
+// U25 (74HCT04) → XDSPRESET → RESET (broche 75) du DSP56001 (feuille 13). IOA4 = 1 tient
+// le DSP en reset ; le port A vaut $FF au reset du PSG, d'où un DSP arrêté jusqu'à ce que
+// TOS abaisse IOA4. [B] Toolkit v1.1 (1993-02-01), schéma-bloc : « DSP Reset » sur le PSG.
+// [D] Hatari psg.c:439-447 @ a03cd7c3 : même bit, même sens (« DSP reset? »).
+void Machine::applyDspReset() {
+    if (!bus.dsp) return;
+    syncDsp();
+    dsp.setResetLine((psg.portALines() & 0x10) != 0);
+    armDspSlice();
+}
+
+void Machine::armDspSlice() {
+    if (!bus.dsp) return;
+    // HREQ ne peut monter du fait du DSP que si l'hôte l'a autorisée (ICR bits 0-1,
+    // [B] UM § 10.2.3.2 p. 10-18/10-19) et que le DSP exécute. Sinon : rattrapage à
+    // l'accès suivant ou à la VBL.
+    const Dsp56001::Run run = dsp.runState();
+    const bool need = (dsp.hostPeek8(Dsp56001::ICR) & 0x03) &&
+                      (run == Dsp56001::Run::Normal || run == Dsp56001::Run::Wait);
+    if (!need) { sched.cancel(Scheduler::DSP); return; }
+    if (sched.rawCyclesUntil(Scheduler::DSP) == INT64_MIN)
+        sched.schedule(Scheduler::DSP, sched.liveNow() + kDspSliceUnits);
+}
+
+// [B] Schéma rév. A feuille 13 : HREQ (broche 65) sur le fil XMFPINT, OU câblé de l'IRQ
+// niveau 6 du MFP (feuille 2, MC68901 U31) ; [B] Service Guide § 2.3.3.2 : GPIP3 =
+// « interrupt input for the DSP ». Le niveau 6 lit dsp.hreq() (Cpu68k), GPIP3 suit la ligne.
+void Machine::onDspHreq(void* ctx, bool level) {
+    auto* m = static_cast<Machine*>(ctx);
+    m->mfp.setDspLine(level);
+    m->cpu.updateIpl();
+}
+
+// ---------------------------------------------------------------------------
+//  Crossbar du Falcon : horloge, mémoire, lignes du MFP, DSP (lot C câblé par le socle).
+// ---------------------------------------------------------------------------
+void Machine::armCrossbar(int64_t next) {
+    if (!bus.crossbar || next == INT64_MAX) { sched.cancel(Scheduler::XBAR); return; }
+    sched.schedule(Scheduler::XBAR, next);
+}
+
+void Machine::wireCrossbar() {
+    // Unité de temps : celle du Scheduler (MCLK / 4 du quartz de la région), et non
+    // 32 MHz / 4 : [B] schéma rév. A feuilles 1 et 3, cf. kDspOscHz.
+    xbar.setUnitsPerSecond(neost::pacing::busHzExact());
+    xbar.setClock([this] { return sched.liveNow(); });
+    xbar.onNextEvent = [this](int64_t next) { armCrossbar(next); };
+    xbar.readByte = [this](uint32_t a) { return bus.dmaRead8(a); };
+    xbar.writeByte = [this](uint32_t a, uint8_t v) { bus.dmaWrite8(a, v); };
+    // [B] Service Guide C303062-001 § 2.3.3.2 : I7 « Sound System », TAI « Sound
+    // Interrupt » ; schéma rév. A feuille 2 : SNDINT → I7, SOUNDINT → TAI du MC68901.
+    xbar.onSndint = [this](bool level, int64_t) { mfp.setSndintLevel(level); cpu.updateIpl(); };
+    xbar.onSoundint = [this](bool level, int64_t) { mfp.timerA_setLineInput(level); cpu.updateIpl(); };
+    xbar.attachDsp(&dsp, [this](int64_t date) { if (bus.dsp) dsp.runUntil(dspCycleAt(date)); });
+}
+
 void Machine::installSchedulerCallbacks() {
     // Passage de trame pendant un blit HOG parti dans le quantum CPU (cf.
     // Scheduler::addStolenCycles et rollFrameInInstruction_).
@@ -392,7 +519,8 @@ void Machine::installSchedulerCallbacks() {
     sched.setCallback(Scheduler::RENDER,  [this] { onRender(); });
     sched.setCallback(Scheduler::TIMER_B, [this] { onTimerB(); });
     gemdos.setPartitionCountProvider([this] {
-        const int scsi = machineType_ == MachineType::Tt ? bus.ttScsi.partitionCount() : 0;
+        const bool hasScsi = machineType_ == MachineType::Tt || machineHasDmaScsi(machineType_);
+        const int scsi = hasScsi ? bus.ttScsi.partitionCount() : 0;
         return fdc.acsiPartitionCount() + scsi;
     });
     gemdos.setFloppyProvider([this] { return fdc.inserted(0); });
@@ -422,12 +550,16 @@ void Machine::installSchedulerCallbacks() {
     mfp.setTbiPulseSink([this](bool on) { onTbiPulseMode(on); });
     // [B] TT030/32 C301762-001 rév. G feuille 6 : le signal ODE va
     // à TBI de MFP-2. [D] Hatari video.c:3680–3682 @ 36a8acf0.
+    // [B] Même feuille : TAI (broche 22) rejoint la masse des condensateurs C809-C811 ;
+    // la ligne TAI du MFP-2 reste donc à 0 (Mfp::tai_, jamais pilotée sur ce MFP).
     mfpTt.setTbiPulseSink([this](bool on) { onTbiPulseMode(on); });
     mfpTt.setTimerBEdgeSink([this](bool high) {
         const int64_t now = sched.liveNow();
         if (mfpTt.timerBEventCount() && tbiLevelAt(now) == high) mfpTt.hblankAt(now);
     });
     sched.setCallback(Scheduler::TT_RTC, [this] { bus.ttRtc().onEvent(); cpu.updateIpl(); });
+    sched.setCallback(Scheduler::IDE,    [this] { ide.onEvent(); cpu.updateIpl(); });
+    sched.setCallback(Scheduler::SCSI_F, [this] { fdc.onFalconScsiEvent(); cpu.updateIpl(); });
     sched.setCallback(Scheduler::TBI_EDGE, [this] { onTbiEdge(); });
     sched.setCallback(Scheduler::HBL,     [this] { onHbl(); });
     sched.setCallback(Scheduler::VBL,     [this] { onVbl(); });
@@ -492,6 +624,13 @@ void Machine::installSchedulerCallbacks() {
     // Tranche non-hog du blitter (64 accès bus / 64 accès CPU) : la fin de blit
     // peut lever l'IRQ GPIP3 (canal 3 MFP) → IPL recalculé.
     sched.setCallback(Scheduler::BLITTER, [this] { blitter.onSlice(); cpu.updateIpl(); });
+    sched.setCallback(Scheduler::DSP, [this] { syncDsp(); armDspSlice(); cpu.updateIpl(); });
+    sched.setCallback(Scheduler::XBAR, [this] {
+        if (!bus.crossbar) return;
+        xbar.runTo(sched.liveNow());
+        armCrossbar(xbar.nextEvent());
+        cpu.updateIpl();
+    });
     // RESTART compteur vidéo fin de trame (Video_RestartVideoCounter) : la fréquence
     // du registre sync est relue À CET INSTANT (live, comme Hatari relit $FF820A) —
     // le restart n'a lieu que si elle correspond à la ligne (50 Hz↔310, 60 Hz↔260).
@@ -821,9 +960,10 @@ void Machine::onVbl() {
     if (shifter.frameTimingChanged()) {
         scheduleFrameEvents(false); // l'événement VBL courant est déjà consommé
         frameEnd_ = frameStart_ + static_cast<int64_t>(lpf_) * cpl_;
-        rtc.setSecondCycles(static_cast<int64_t>(lpf_) * cpl_ * shifter.refreshHz());
+        rtc.setSecondCycles(rtcSecondCycles_());
     }
     fdc.onVbl();    // Mediach : compter les VBL réels, même si la fréquence change
+    if (bus.dsp) syncDsp();   // DSP sans observateur : rattrapé une fois par trame
     // DIAG beam-sync : dépassement (carry) du service VBL vs cycle théorique 64/68
     // = équivalent du pending_cyc d'Hatari (video_vbl). Compare la phase CPU↔faisceau.
     static const bool vblTrace = std::getenv("NEOST_VBL_TRACE") != nullptr;
@@ -1005,6 +1145,16 @@ void Machine::rollFrameInInstruction_() {
 // au VBL THÉORIQUE, programme la grille d'événements (qui remet renderLine_=0), fixe
 // frameEnd_. Appelée UNE fois par trame (runFrame et stepInstruction, guardés par
 // frameInProgress_).
+// Longueur d'une seconde du calendrier, en unités du Scheduler. ST, STE, Mega STE, TT :
+// trame verrouillée × fréquence (cf. beginFrame_). Falcon : le DS1287 compte sur son propre
+// quartz de 32 768 Hz (mc146818::kCrystalHz) et ne voit pas la trame du VIDEL, dont la cadence est arrondie
+// au cycle (VGA : 255 au lieu de 254,89) et la fréquence à l'entier : la seconde y valait
+// 8 032 500 unités au lieu de 8 021 247, 0,14 % trop lente (relecture du 2026-12-04).
+int64_t Machine::rtcSecondCycles_() const {
+    if (machineType_ == MachineType::Falcon) return neost::pacing::busHzExact();
+    return static_cast<int64_t>(lpf_) * cpl_ * shifter.refreshHz();
+}
+
 void Machine::beginFrame_() {
     if (frameStartInit_) frameStart_ += static_cast<int64_t>(lpf_) * cpl_ - (lineLenOn_ ? lineCarry_ : 0);
     else {
@@ -1037,7 +1187,7 @@ void Machine::beginFrame_() {
     // constante. Sinon le RTC dérive contre la base de temps de tout le reste — et un
     // logiciel qui attend « une seconde » en comptant ses trames (la cartouche Atari
     // Field Service, test L) retombe systématiquement juste AVANT le tic.
-    rtc.setSecondCycles(static_cast<int64_t>(lpf_) * cpl_ * shifter.refreshHz());
+    rtc.setSecondCycles(rtcSecondCycles_());
     frameInProgress_ = true;
 }
 
@@ -1046,6 +1196,14 @@ void Machine::beginFrame_() {
 // fois quand frameEnd_ est atteint (ou à la fin d'un pas qui franchit la frontière).
 void Machine::finalizeFrame_() {
     if (sched.now() < frameEnd_) sched.syncTo(frameEnd_);
+    if (bus.crossbar) {
+        // Trame audio du Falcon : contiguë à la précédente, jusqu'à la fin de celle-ci.
+        xbar.runTo(sched.now());
+        falconAudio_.crossbar = &xbar;
+        falconAudio_.t0 = falconAudio_.t1 && falconAudio_.t1 < sched.now() ? falconAudio_.t1
+                                                                             : sched.now() - static_cast<int64_t>(lpf_) * cpl_;
+        falconAudio_.t1 = sched.now();
+    }
     const int h = shifter.rasterLines();          // lignes ACTIVES (≠ buffer overscan)
     while (renderLine_ < h) shifter.renderLine(renderLine_++);
     shifter.finishFrame();
@@ -1070,7 +1228,12 @@ void Machine::stepInstruction() {
     if (next >= 0 && next <= sched.now()) { sched.runTo(sched.now()); next = sched.nextDue(); }   // échu à la frontière (cf. runFrame)
     if (next < 0 || next > frameEnd_) next = frameEnd_;
     sched.beginRun(next);
-    const int ran = cpu.run(1);   // run(1) = une instruction (toute instr ≥ 4 cyc > 1)
+    // En STOP sans IRQ livrable, un pas d'un cycle ne faisait qu'un tour d'attente de
+    // Moira (2 horloges) : 20 millions de pas couvraient ~200 trames d'EmuTOS au repos
+    // (2026-12-04, `--state-test-when` sur Falcon). Le pas va alors jusqu'au prochain
+    // événement, par le même saut que runFrame (Cpu68k::run) : même réveil, même date.
+    const int64_t want = cpu.sleeping() ? next - sched.now() : 1;
+    const int ran = cpu.run(static_cast<int>(want > 0 ? want : 1));   // run(1) = une instruction
     sched.endRun();
     sched.runTo(sched.now() + ran);
     if (cpu.busClockNow() >= frameEnd_) { finalizeFrame_(); frameInProgress_ = false; }
@@ -1235,6 +1398,24 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
         ar.check(hdFloppy == bus.ttHdFloppy(), "TT floppy drive density mismatch");
         if (!ar.blank()) bus.ttScsi.serializeIdentity(ar);
     }
+    // Le format Falcon fait de même (lot K) : moniteur branché (straps M1:M0 de $FF8006,
+    // relus par TOS), coprocesseur, puis l'identité des disques IDE et SCSI. Un écart est
+    // refusé par stateHeaderOk avant toute restauration ; la machine vierge d'une session
+    // perdue (blankSaver) n'a pas de média, d'où le saut de l'identité.
+    if (machineType_ == MachineType::Falcon) {
+        const uint8_t monitorNow = uint8_t(bus.falconMonitorType());
+        uint8_t monitor = monitorNow;
+        ar(monitor);
+        ar.check(monitor == monitorNow, "Falcon monitor mismatch");
+        const uint8_t fpuNow = falconFpuCode_();
+        uint8_t fpuModel = fpuNow;
+        ar(fpuModel);
+        ar.check(fpuModel == fpuNow, "Falcon coprocessor mismatch");
+        if (!ar.blank()) {
+            ide.serializeIdentity(ar);
+            bus.ttScsi.serializeIdentity(ar, Ncr5380::kFalconLabels);
+        }
+    }
     if (ar.loading()) machineType_ = static_cast<MachineType>(mt);
     // Config banques RAM du GLUE ($FF8001) : lue en LIVE par mmuTranslate à chaque
     // accès RAM — sans elle, l'aliasing MMU d'une session différente relirait la
@@ -1281,10 +1462,12 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     ar.check(renderLine_ >= 0 && tbLine_ >= 0 && hblLine_ >= 0
              && renderLine_ <= lpf_ && tbLine_ <= lpf_ && hblLine_ <= lpf_,
              "Machine::renderLine_/tbLine_/hblLine_ hors [0,lpf_]");
+    // deEnd_ suit cpl_ (≤ 4096) : une ligne du VIDEL valide (Videl::timing) finit son DE
+    // jusqu'à cpl − 1 ; l'ancienne borne de 1 024 refusait de sauver ces modes.
     // Bornes HAUTES aussi : un dispStart_ forgé à ~2³¹ fait déborder
     // « dispStart_ + renderLine_ » (signé, indéfini) et planifie RENDER dans le passé.
     ar.check(disp_ >= 0 && deEnd_ >= 0 && dispStart_ >= 0
-             && disp_ <= 2 * lpfB && dispStart_ <= 2 * lpfB && deEnd_ <= 1024,
+             && disp_ <= 2 * lpfB && dispStart_ <= 2 * lpfB && deEnd_ <= 4096,
              "Machine::disp_/dispStart_/deEnd_ hors bornes");
     ar.check(frameStart_ >= 0 && frameEnd_ >= frameStart_
              && frameEndB - frameStartB <= 8 * lpfB * cplB);
@@ -1310,7 +1493,10 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     if (!ar.loading()) cpuSectionBegin_ = ar.saveSize();
     cpu.serialize(ar);      mapAt("sched",   ar.saveSize());
     if (!ar.loading()) cpuSectionEnd_ = ar.saveSize();
-    sched.serialize(ar, machineType_ == MachineType::Tt); mapAt("shifter", ar.saveSize());
+    sched.serialize(ar, machineType_ == MachineType::Falcon ? Scheduler::StateSources::Falcon
+                        : machineType_ == MachineType::Tt ? Scheduler::StateSources::Tt
+                                                          : Scheduler::StateSources::St);
+    mapAt("shifter", ar.saveSize());
     // ⚠ ANCRAGE ABSOLU de la fenêtre de trame sur l'horloge maître — impossible plus
     // haut, `sched` n'étant restauré qu'ICI. Les gardes ci-dessus ne contraignent que
     // l'ÉCART entre frameStart_ et frameEnd_ : un couple décalé DE FAÇON COHÉRENTE
@@ -1355,6 +1541,48 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     mapAt("scc", ar.saveSize());   // inclut l'ACSI
     scc.serialize(ar);                                          // SCC Z85C30
     if (machineType_ == MachineType::Tt) bus.ttScsi.serialize(ar);
+    if (machineType_ == MachineType::Falcon) {
+        // Sections du Falcon, dans cet ordre (lot K) : « falcon-dsp », « falcon-bus »
+        // ($FF8007, DS1287, VIDEL et la trame du VIDEL côté Shifter), « crossbar »,
+        // « falcon-ide », « falcon-scsi ». Les échéances DSP, XBAR, IDE et SCSI_F sont dans
+        // « sched ». L'adresse et le compteur du DMA du SCSI sont dans « fdc ».
+        mapAt("falcon-dsp", ar.saveSize());
+        ar(dspEpoch_);
+        dsp.serialize(ar);
+        // Horloge du DSP : un repère forgé loin dans le passé ferait exécuter des milliards
+        // d'instructions au premier rattrapage. Le retard légitime tient en une trame
+        // (rattrapage à la VBL) ; deux secondes de DSP bornent l'absurde seulement.
+        if (ar.loading()) {
+            const int64_t now = std::clamp<int64_t>(sched.now(), 0, kClockMax);
+            ar.check(dspEpoch_ >= 0 && dspEpoch_ <= now, "DSP clock origin out of range");
+            const uint64_t due = dspCycleAt(now), ran = dsp.cycles();
+            ar.check(due <= ran || due - ran <= (uint64_t(1) << 26), "DSP clock lags too far behind");
+            // En avance : le DSP ne dépasse sa date que d'une instruction ou d'une tranche ;
+            // un compteur forgé très en avance le figerait jusqu'à ce que le temps le rejoigne.
+            ar.check(ran <= due || ran - due <= (uint64_t(1) << 20), "DSP clock runs too far ahead");
+        }
+        mapAt("falcon-bus", ar.saveSize());
+        bus.serializeFalcon(ar);
+        shifter.serializeVidelFrame(ar);
+        mapAt("crossbar", ar.saveSize());
+        xbar.serialize(ar);
+        mapAt("falcon-ide", ar.saveSize());
+        ide.serialize(ar);
+        // Le 5380 et le protocole ; l'identité des disques est dans l'en-tête.
+        mapAt("falcon-scsi", ar.saveSize());
+        bus.ttScsi.serializeFalcon(ar);
+        if (ar.loading()) {
+            // Niveaux des broches GPIP3 (HREQ), GPIP7 (SNDINT) et GPIP5 (IDE, SCSI ; le FDC
+            // est dans l'état du MFP) re-dérivés des puces, au DERNIER niveau qu'elles ont
+            // signalé, et posés sans front (cf. Mfp::restoreFalconLines). TAI suit SOUNDINT
+            // dans l'état du MFP. L'IPL est dans l'état du CPU : les broches valant ce
+            // qu'elles valaient à la sauvegarde, il n'y a rien à recalculer.
+            mfp.restoreFalconLines(dsp.hreqSignalled(), xbar.sndint(), ide.intrqSignalled(),
+                                   bus.ttScsi.irq());
+            // Fenêtre audio (hors état) : la trame suivante part de l'instant repris.
+            falconAudio_.t1 = sched.now();
+        }
+    }
     mapAt("ne2000", ar.saveSize());
     ne2000.serialize(ar);   mapAt("usatan",  ar.saveSize());   // NE2000/EtherNEC (v10)
     usatan.serialize(ar);   mapAt("isp1160", ar.saveSize());   // UltraSatan (v12)
@@ -1560,11 +1788,6 @@ bool Machine::saveState(std::vector<uint8_t>& out) {
 
 bool Machine::appendState_(std::vector<uint8_t>& out) {
     const std::size_t base = out.size();
-    if (machineType_ == MachineType::Falcon) {
-        lastStateError_ = "Falcon save states are not supported yet";
-        out.resize(base);
-        return false;
-    }
     // Taille du dernier état : un appelant qui passe un vecteur neuf à chaque trame
     // n'en paie qu'une allocation, au lieu d'une croissance géométrique sur ~1,9 Mo.
     out.reserve(base + lastStateBytes_);
@@ -1612,6 +1835,10 @@ void Machine::setClocks(neost::pacing::Quartz quartz, int mfpPhase64) {
     neost::pacing::setQuartzGlobal(quartz);
     mfp.setClock(neost::pacing::cpuHzInt(), mfpPhase64);
     mfpTt.setClock(neost::pacing::cpuHzInt(), mfpPhase64);
+    // Le Crossbar date ses créneaux en unités du Scheduler : il suit le quartz, comme à la
+    // construction (wireCrossbar). Sans cela, un changement de quartz dans le GUI ou le
+    // headless laissait ses cadences fausses de 0,4 % (PAL contre NTSC).
+    xbar.setUnitsPerSecond(neost::pacing::busHzExact());
 }
 
 // Graine → phase 0..63. Graine 0 = grille historique (phase 0) ; sinon un mélange
@@ -1634,10 +1861,6 @@ void Machine::acsiFingerprints(uint32_t out[kAcsiTargets]) const {
 // hôte, ce qui ne se défait pas si l'état est ensuite refusé (périphérique branché ou
 // cartouche changée depuis la capture).
 bool Machine::stateHeaderOk(const uint8_t* data, std::size_t n) {
-    if (machineType_ == MachineType::Falcon) {
-        lastStateError_ = "Falcon save states are not supported yet";
-        return false;
-    }
     // Valide l'en-tête (magic + version + empreinte de config + CRC du payload)
     // AVANT de restaurer quoi que ce soit : un état d'une autre machine/RAM/TOS est
     // REFUSÉ (sinon machine hybride ST/STE ou RAM invitée incohérente avec la ROM
@@ -1677,6 +1900,29 @@ bool Machine::stateHeaderOk(const uint8_t* data, std::size_t n) {
         StateArchive scsi = StateArchive::loader(data + scsiOff, n - scsiOff);
         bus.ttScsi.serializeIdentity(scsi);
         if (!scsi.ok()) { lastStateError_ = "TT SCSI media mismatch or changed since save"; return false; }
+    }
+    if (machineType_ == MachineType::Falcon) {
+        // Bloc de configuration du Falcon (cf. serializeState) : moniteur, coprocesseur,
+        // identité des disques IDE puis SCSI.
+        const std::size_t cfgOff = kStateHeaderSize;
+        if (n < cfgOff + 2) { lastStateError_ = "Truncated Falcon state"; return false; }
+        if (data[cfgOff] != uint8_t(bus.falconMonitorType())) {
+            neost::log::err("[state] rejected: Falcon monitor %u in the state, %u in the session\n",
+                            data[cfgOff], unsigned(bus.falconMonitorType()));
+            lastStateError_ = "State needs the same Falcon monitor";
+            return false;
+        }
+        if (data[cfgOff + 1] != falconFpuCode_()) {
+            neost::log::err("[state] rejected: Falcon coprocessor %u in the state, %u in the session "
+                            "(0 none, 1 MC68881, 2 MC68882)\n", data[cfgOff + 1], falconFpuCode_());
+            lastStateError_ = "State needs the same Falcon coprocessor";
+            return false;
+        }
+        StateArchive media = StateArchive::loader(data + cfgOff + 2, n - cfgOff - 2);
+        ide.serializeIdentity(media);
+        if (!media.ok()) { lastStateError_ = "Falcon IDE media mismatch or changed since save"; return false; }
+        bus.ttScsi.serializeIdentity(media, Ncr5380::kFalconLabels);
+        if (!media.ok()) { lastStateError_ = "Falcon SCSI media mismatch or changed since save"; return false; }
     }
     const uint8_t  flags  = data[13];
     uint32_t cartFp; std::memcpy(&cartFp, data + 14, 4);
@@ -1806,7 +2052,9 @@ bool Machine::loadStateBody_(const uint8_t* data, std::size_t n) {
     SessionConfig keep;
     try {
         keep = {bus.cart, bus.fpu.present, mfp.colorMonitor(),
-                machineType_ == MachineType::Tt ? bus.ttRtc().batteryImage() : std::string()};
+                machineType_ == MachineType::Tt ? bus.ttRtc().batteryImage() : std::string(),
+                machineType_ == MachineType::Falcon ? bus.falconNvram().batteryImage() : std::string(),
+                bus.falconMonitor, cpu.fpu68881()};
         backup.clear();
         StateArchive bar = StateArchive::backupSaver(backup);
         serializeState(bar, false);
@@ -1894,6 +2142,9 @@ void Machine::restartLostSession_(const SessionConfig& keep) {
             for (std::size_t p = 0; p < std::size_t(PortDevices::Port::Count); ++p)
                 blank.plugPort(PortDevices::Port(p), ports.at(PortDevices::Port(p)));
             if (!keep.ttBattery.empty()) blank.bus.ttRtc().loadBatteryImage(keep.ttBattery);
+            blank.bus.falconMonitor = keep.falconMonitor;
+            blank.cpu.setFpu68881(keep.fpu68881);
+            if (!keep.falconBattery.empty()) blank.bus.falconNvram().loadBatteryImage(keep.falconBattery);
             if (hostClocksFrozen_) blank.freezeHostClocks();
             blank.hardReset();
             StateArchive ar = StateArchive::blankSaver(image);
@@ -1916,6 +2167,11 @@ bool Machine::closePrinterFile() {
     const bool closed = std::fclose(printerFile_) == 0;
     printerFile_ = nullptr;
     return written && closed;
+}
+
+void Machine::setTtRingIndicator(bool ringing) {
+    if (bus.machine != MachineType::Tt) return;
+    if (mfpTt.setTtGpipLine(3, !ringing)) cpu.updateIpl();
 }
 
 bool Machine::setPrinterFile(const std::string& path) {
@@ -1987,6 +2243,10 @@ bool Machine::saveStateWithMedia(std::vector<uint8_t>& out, StateBases bases) {
     fdc.writeMedia(ar, 1);
     fdc.acsi().writeOverlays(ar);
     bus.ttScsi.disks().writeOverlays(ar);
+    // Falcon : les calques des unités IDE suivent ceux du SCSI (le conteneur des autres
+    // profils n'en a pas : son format ne bouge pas ; la machine est confrontée par
+    // l'en-tête de l'état intérieur avant toute lecture des calques).
+    if (machineType_ == MachineType::Falcon) ide.disks().writeOverlays(ar);
     if (!ar.ok()) { out.clear(); return false; }
     const uint32_t crc = stateCrc32(out.data() + mediaAt, out.size() - mediaAt);
     const uint8_t* c = reinterpret_cast<const uint8_t*>(&crc);
@@ -2003,11 +2263,13 @@ bool Machine::saveStateWithMedia(std::vector<uint8_t>& out, StateBases bases) {
 }
 
 std::size_t Machine::stateBasesBytes() const {
-    return fdc.acsi().baseBytes() + bus.ttScsi.disks().baseBytes() + 4;
+    const std::size_t ideBases = machineType_ == MachineType::Falcon ? ide.disks().baseBytes() : 0;
+    return fdc.acsi().baseBytes() + bus.ttScsi.disks().baseBytes() + ideBases + 4;
 }
 
 void Machine::writeStateBases(uint8_t* out) const {
     uint8_t* end = bus.ttScsi.disks().writeBases(fdc.acsi().writeBases(out));
+    if (machineType_ == MachineType::Falcon) end = ide.disks().writeBases(end);
     const uint32_t len = uint32_t(end - out);
     std::memcpy(end, &len, 4);
 }
@@ -2105,19 +2367,22 @@ bool Machine::loadStateWithMedia(const uint8_t* data, std::size_t n, bool recrea
     StateArchive ar = StateArchive::loader(media, mediaLen);
     const auto a = Fdc::readMediaCopy(ar, version >= 2);
     const auto b = a ? Fdc::readMediaCopy(ar, version >= 2) : nullptr;
-    std::vector<Acsi::OverlayState> acsi, scsi;
+    std::vector<Acsi::OverlayState> acsi, scsi, ideDisks;
+    const bool falcon = machineType_ == MachineType::Falcon;   // confronté par stateHeaderOk
     if (!a || !b || !ar.ok() || (version >= 4 && (!fdc.acsi().readOverlays(ar, acsi)
-                                                  || !bus.ttScsi.disks().readOverlays(ar, scsi)))) {
+                                                  || !bus.ttScsi.disks().readOverlays(ar, scsi)
+                                                  || (falcon && !ide.disks().readOverlays(ar, ideDisks))))) {
         lastStateError_ = "State file is inconsistent";
         return false;
     }
     if (version >= 4) {
-        if (basesLen && basesLen != Acsi::baseBytes(acsi) + Acsi::baseBytes(scsi)) {
+        if (basesLen && basesLen != Acsi::baseBytes(acsi) + Acsi::baseBytes(scsi) + Acsi::baseBytes(ideDisks)) {
             lastStateError_ = "State file is inconsistent";
             return false;
         }
         const uint8_t* tail = basesLen ? bases : nullptr;
-        if (!fdc.acsi().resolveBases(acsi, tail) || !bus.ttScsi.disks().resolveBases(scsi, tail)) {
+        if (!fdc.acsi().resolveBases(acsi, tail) || !bus.ttScsi.disks().resolveBases(scsi, tail)
+            || (falcon && !ide.disks().resolveBases(ideDisks, tail))) {
             lastStateError_ = "State needs the hard disk contents it was saved with";
             return false;
         }
@@ -2145,6 +2410,7 @@ bool Machine::loadStateWithMedia(const uint8_t* data, std::size_t n, bool recrea
     if (version >= 4) {
         fdc.acsi().setOverlays(std::move(acsi));
         bus.ttScsi.disks().setOverlays(std::move(scsi));
+        if (falcon) ide.disks().setOverlays(std::move(ideDisks));
     }
     return true;
 }

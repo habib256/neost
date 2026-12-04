@@ -39,7 +39,8 @@
   "NEOST_YM_MIXING": "loi de mixage des trois voies du YM2149.",
   "NEOST_NO_SNAP": "désactive la capture par ligne (lineSnap) — change le rendu.",
   "NEOST_RENDER_ALL": "force le rendu de toutes les lignes.",
-  "NEOST_QUIET_PARSERS": "coupe l'avertissement RLE des décodeurs d'images (A30). N'affecte PAS l'émulation, mais vit côté cœur : classé ici pour être vu."
+  "NEOST_QUIET_PARSERS": "coupe l'avertissement RLE des décodeurs d'images (A30). N'affecte PAS l'émulation, mais vit côté cœur : classé ici pour être vu.",
+  "NEOST_VIDEL_CADENCE": "=0 : le Falcon garde la trame ST tirée de $FF8260/$FF820A au lieu de la cadence des registres du VIDEL, image rendue d'un bloc en fin de trame (Shifter::beginVidelFrame). A/B du lot A ; change HBL, Timer B et VBL du Falcon."
  },
  "trace": {
   "_comment": "OBSERVATION SEULEMENT : traces, dumps et diagnostics. Aucune ne doit changer un pixel ni un cycle — si l'une le fait, c'est un bug, pas un réglage.",
@@ -98,7 +99,8 @@
   "NEOST_DEBUG_JOY": 1,
   "NEOST_FAULT_TRACE": 1,
   "NEOST_YMEV_DIAG": "écritures de registre YM par trame. Trace pure.",
-  "NEOST_NO_FIBER": "=1 : runFrame tourne sur la pile de l'hôte, sans la coroutine qui gare une instruction au milieu d'un blit HOG à cheval sur la fin de trame (core/EmuFiber). N'altère ni un cycle ni un pixel (A/B d'empreintes identique) : seul change l'instant où l'hôte reprend la main — à la fin de l'instruction au lieu de chaque fin de trame (cf. Machine::lastRunFrames)."
+  "NEOST_NO_FIBER": "=1 : runFrame tourne sur la pile de l'hôte, sans la coroutine qui gare une instruction au milieu d'un blit HOG à cheval sur la fin de trame (core/EmuFiber). N'altère ni un cycle ni un pixel (A/B d'empreintes identique) : seul change l'instant où l'hôte reprend la main — à la fin de l'instruction au lieu de chaque fin de trame (cf. Machine::lastRunFrames).",
+  "NEOST_DSP_SPIN_SKIP": "=0 : le DSP56001 du Falcon s'exécute pas à pas au lieu de sauter ses boucles d'attente (Dsp56001::runUntil). Le saut rend un état et un compte de cycles identiques à l'exécution pas à pas (selftest testSpinSkip) : seul le coût change (A/B de performance)."
  },
  "removed": {
   "_comment": "Retirées du cœur — gardées ici pour qu'un vieux script qui les pose sache qu'elles ne font plus rien.",

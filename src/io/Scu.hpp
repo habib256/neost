@@ -94,8 +94,11 @@ public:
     void reset(bool cold, bool tt = false) {
         sysIntMask = sysIntState = sysInterrupter = 0;
         vmeIntMask = vmeIntState = vmeInterrupter = 0;
-        // [B] Atari TT030 Hardware Reference Manual § V, table SCU :
+        // [B] Atari TT030 Hardware Reference Manual § V, table SCU (p. 27 du PDF) :
         // les deux GPR du TT ne sont remis à zéro qu'à la mise sous tension.
+        // Le même manuel, § II.5 (p. 8 du PDF), dit « All of the SCU registers are reset at
+        // power-on and by the reset pushbutton » : contradiction interne. La table, plus
+        // précise registre par registre, est suivie ; le relevé sur carte tranchera.
         // [D] Hatari scu_vme.c:120–142 @ 36a8acf0 : valeur initiale de
         // GPR1 conservée pour le démarrage de TOS. [F] Valeur brute à mesurer.
         if (cold || !tt) gpr1 = 0x01;

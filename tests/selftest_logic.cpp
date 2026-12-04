@@ -34,6 +34,7 @@
 #include "io/DongleTable.hpp"
 #include "io/Mfp.hpp"
 #include "core/YM2149.hpp"
+#include "core/Videl.hpp"
 #include "core/StateArchive.hpp"
 #include "core/Symbols.hpp"
 #include "audio/MidiEndpoint.hpp"
@@ -103,6 +104,11 @@ bool testSccZeroCount(); // compteur BRG avant les diviseurs de sortie
 bool testSccRxParity(); // parité reçue visible en bouclage avec mots courts
 int testRtcBank(); // registres de banque indépendants du calendrier
 int testFalconNvram();
+int testDsp56001(); // DSP56001 du Falcon, cœur nu (tests/dsp56001_logic.cpp)
+int testCrossbar(); // Crossbar du Falcon, hors machine (tests/crossbar_logic.cpp)
+int testVidel();    // VIDEL du Falcon, hors machine (tests/videl_logic.cpp)
+int testFalconIde(); // port IDE du Falcon, unités ATA (tests/falcon_ide_logic.cpp)
+int testFalconScsi(); // 5380 du Falcon par le DMA ST (tests/falcon_scsi_logic.cpp)
 int testRtcTimer(); // retenue du diviseur pendant arrêt TIMER EN
 int testRtcLongElapsed(); // rattrapage calendaire sans limite de durée
 int testRtcElapsedDifferential(); // comparaison avec les pas unitaires
@@ -231,6 +237,13 @@ int testIkbdMonitorMachine(); // câblage du timer dans la machine complète
 int testSccStatePulse(); // états du BRG relus, TT compris
 int testSccTxIpEdge(); // TxIP sur le vidage du tampon, TxIE validé
 int testTtAudioLevel(); // niveau du YM quand le mélange passe par le LMC1992
+int testTtDmaSoundClock(); // son DMA du TT cadencé par le quartz maître
+int testTtCiin(); // CIIN du 68030 : E/S jamais servies par le cache
+int testTtScsiDmac(); // DMAC SCSI : b et z effacés à la lecture, DMA coupé
+int testTtRingIndicator(); // RI du port Modem 2 sur GPIP3 du MFP2
+int testTtFpuModel(); // coprocesseur du TT : MC68882 ou MC68881 (tests/tt_fpu_model_logic.cpp)
+int testTtScsiTarget(); // cible SCSI-2 : VERIFY, START STOP UNIT, MODE SENSE, MESSAGE REJECT
+int testTtMmu030(); // 68030 sous PMMU : DF effacé puis RTE, sonde VME et PTESTR
 int testBlitterResetInstruction(); // RESET du 68000 coupe un blit en cours
 int testIkbdClockRate(); // horloge IKBD en temps réel
 int testMfpModeChange(); // compteur vivant gardé hors du mode délai
@@ -1185,11 +1198,197 @@ static void testTosImageLoad() {
                 checkHex("Falcon : carte des bus errors conforme au relevé", hash, expected[mode][width-1]);
             }
         }
+        // Socle (lot 0) : entrées du MFP. [B] Service Guide C303062-001 § 2.3.3.2.
+        {
+            auto gpip = [&] { return unsigned(falcon.bus.read8(0xFFFA01)); };
+            checkHex("Falcon : GPIP3/5/7 hauts au repos", gpip() & 0xA8, 0xA8);
+            falcon.mfp.setBlitterLine(false);            // blit « en cours »
+            checkHex("Falcon : le blitter n'est pas câblé sur GPIP3", gpip() & 0x08, 0x08);
+            falcon.mfp.setBlitterLine(true);
+            falcon.mfp.setDspLine(true);
+            checkHex("Falcon : HREQ du DSP tire GPIP3", gpip() & 0x08, 0);
+            falcon.mfp.setDspLine(false);
+            falcon.mfp.setColorMonitor(false);
+            checkHex("Falcon : le moniteur n'est pas sur GPIP7", gpip() & 0x80, 0x80);
+            falcon.mfp.setColorMonitor(true);
+            falcon.mfp.setSndintLevel(false);
+            checkHex("Falcon : SNDINT bas tire GPIP7", gpip() & 0x80, 0);
+            falcon.mfp.setSndintLevel(true);
+            falcon.mfp.setIdeLine(true);
+            checkHex("Falcon : IRQ IDE tire GPIP5", gpip() & 0x20, 0);
+            falcon.mfp.setIdeLine(false);
+            falcon.mfp.setScsiLine(true);
+            checkHex("Falcon : IRQ SCSI tire GPIP5", gpip() & 0x20, 0);
+            falcon.mfp.setScsiLine(false);
+            checkHex("Falcon : GPIP3/5/7 rendus", gpip() & 0xA8, 0xA8);
+            // Table MMIO : COMBEL, VIDEL, GPIO, NVRAM, palette et SCC répondent par la table.
+            auto chip = [&](uint32_t a) { const char* n = falcon.bus.mmioChipAt(a); return std::string(n ? n : "-"); };
+            checkStr("Falcon : $FF8007 par la table", chip(0xFF8007), "falcon-cfg");
+            checkStr("Falcon : $FF8282 par la table", chip(0xFF8282), "videl");
+            checkStr("Falcon : $FF8962 hors NVRAM", chip(0xFF8962), "-");
+            checkStr("Falcon : SCC branché", chip(0xFF8C81), "scc");
+            checkStr("Falcon : palette VIDEL", chip(0xFF9BFF), "videl-palette");
+            checkStr("STE : pas de palette VIDEL", std::string(Machine(512u * 1024, CpuCore::Moira, MachineType::Ste).bus.mmioChipAt(0xFF9800) ? "x" : "-"), "-");
+            // Port IDE : bus error sans contrôleur, routé avec.
+            FalconIdePort* const fitted = falcon.bus.falconIde;   // posé par Machine (lot D)
+            falcon.bus.falconIde = nullptr;
+            checkBool("Falcon : $F00000 sans IDE faute", falcon.bus.busFault(0xF00000), true);
+            struct ProbeIde final : FalconIdePort {
+                uint32_t last = 0;
+                uint8_t ideRead8(uint32_t a) override { last = a; return 0x5A; }
+                void ideWrite8(uint32_t a, uint8_t) override { last = a; }
+            } ide;
+            falcon.bus.falconIde = &ide;
+            checkBool("Falcon : $F0003F routé vers l'IDE", falcon.bus.busFault(0xF0003F), false);
+            checkHex("Falcon : lecture IDE", falcon.bus.read8(0xF0001D), 0x5A);
+            checkBool("Falcon : $F00040 hors IDE", falcon.bus.busFault(0xF00040), true);
+            falcon.bus.falconIde = fitted;
+        }
+        // Lot H : $FF8007 et $FF8006. [B] DevDoc 1992-10-01 Hardware.10 : 8 MHz au reset.
+        falcon.bus.write8(0xFF8007, 0x61);               // TOS : 16 MHz, bus natif, démarrage à chaud
+        falcon.reset();
+        checkHex("Falcon : reset à chaud, 8 MHz et bit 6 gardé", falcon.bus.read8(0xFF8007), 0x60);
+        falcon.bus.write8(0xFF820A, 0xFF);
+        checkHex("Falcon : $FF820A bits 2-7 à 0", falcon.bus.read8(0xFF820A), 0x03);
+        {
+            using FM = Bus::FalconMonitor;
+            const struct { FM mon; bool color; unsigned want; } straps[] = {
+                {FM::Vga, true, 0x86}, {FM::Rgb, true, 0x46}, {FM::Tv, true, 0xC6}, {FM::Vga, false, 0x06},
+            };
+            for (const auto& t : straps) {
+                falcon.bus.falconMonitor = t.mon;
+                falcon.mfp.setColorMonitor(t.color);
+                checkHex("Falcon : straps $FF8006 (M1:M0, 1 Mio)", falcon.bus.read8(0xFF8006), t.want);
+            }
+            falcon.bus.falconMonitor = FM::Vga;
+            falcon.mfp.setColorMonitor(true);
+        }
         falcon.hardReset();
-        checkHex("Falcon : retour au bus natif après mise sous tension", falcon.bus.read8(0xFF8007), 0x21);
+        checkHex("Falcon : mise sous tension, 8 MHz et démarrage à froid", falcon.bus.read8(0xFF8007), 0x20);
         checkBool("Falcon : carte MMIO reconstruite", falcon.bus.busFault(0xFF8002), true);
         std::vector<uint8_t> state;
-        checkBool("Falcon : sauvegarde refusée", falcon.saveState(state), false);
+        // Lot K : l'état du Falcon se sauvegarde et se recharge ; un autre moniteur (straps
+        // relus par TOS) ou un autre coprocesseur le fait refuser avant toute restauration.
+        checkBool("Falcon : sauvegarde acceptée", falcon.saveState(state), true);
+        checkBool("Falcon : reprise de l'état", falcon.loadState(state.data(), state.size()), true);
+        falcon.bus.falconMonitor = Bus::FalconMonitor::Rgb;
+        checkBool("Falcon : autre moniteur refusé", falcon.loadState(state.data(), state.size()), false);
+        falcon.bus.falconMonitor = Bus::FalconMonitor::Vga;
+        falcon.bus.setFpuPresent(true);
+        checkBool("Falcon : autre coprocesseur refusé", falcon.loadState(state.data(), state.size()), false);
+        falcon.bus.setFpuPresent(false);
+        checkBool("Falcon : même configuration acceptée", falcon.loadState(state.data(), state.size()), true);
+        // Couche invalide (LWD = 0) sous une cadence valide : écran noir, pas l'image ST du
+        // Shifter, jamais rendue sur Falcon (relecture du 2026-12-04).
+        {
+            auto w16 = [&](uint32_t a, uint16_t v) {
+                falcon.bus.write8(a, uint8_t(v >> 8)); falcon.bus.write8(a + 1, uint8_t(v));
+            };
+            w16(0xFF82C0, 0x0186); w16(0xFF82C2, 0x0008);
+            w16(0xFF8282, 0x00C6); w16(0xFF82A2, 0x0419);   // VGA 640 × 480 (TOS 4.04)
+            w16(0xFF8210, 0x0000);                           // LWD = 0
+            falcon.runFrame(); falcon.runFrame();
+            const bool cadence = falcon.bus.videl().frameTiming().valid;
+            const uint32_t* px = falcon.shifter.pixels();
+            bool black = falcon.shifter.hasNativeFrame();
+            for (int i = 0; black && i < 640 * 480; i += 997) black = px[i] == 0xFF000000u;
+            checkBool("Falcon : LWD = 0 sous une cadence valide, écran noir", cadence && black, true);
+        }
+        // La seconde du DS1287 vient de son quartz, pas de la trame arrondie du VIDEL.
+        checkBool("Falcon : seconde du DS1287 = unités du bus par seconde",
+                  falcon.rtc.secondCycles() == neost::pacing::busHzExact(), true);
+        // Le Crossbar suit le quartz choisi après la construction (headless --quartz, GUI).
+        falcon.setClocks(neost::pacing::Quartz::Q32216, 0);
+        checkBool("Falcon : Crossbar au quartz NTSC", falcon.xbar.unitsPerSecond() == neost::pacing::busHzExact(), true);
+        falcon.setClocks(neost::pacing::Quartz::Pal, 0);
+        checkBool("Falcon : Crossbar revenu au quartz PAL", falcon.xbar.unitsPerSecond() == neost::pacing::busHzExact(), true);
+        // Tout mode que Videl::timing déclare valide se sauve et se recharge (relecture du
+        // 2026-12-04) : trame de 7,6 kHz (HHT 11, VFT 63, 25 MHz / 4), et ligne de
+        // 1 308 cycles dont le DE finit au-delà de 1 024 (HHT $1FF, HDE $1FF). Avant, la sauvegarde
+        // ou la reprise refusait ces modes : retour arrière et anticipation morts tant
+        // qu'ils tenaient.
+        {
+            struct VMode { const char* label; uint16_t hht, hdb, hde, vft; };
+            const VMode modes[] = {{"Falcon : trame VIDEL de 7,6 kHz sauvée et reprise", 11, 0, 0, 63},
+                                   {"Falcon : DE VIDEL au-delà de 1 024 cycles sauvé et repris", 0x1FF, 0, 0x1FF, 0x419}};
+            for (const VMode& vm : modes) {
+                auto w16 = [&](uint32_t a, uint16_t v) {
+                    falcon.bus.write8(a, uint8_t(v >> 8)); falcon.bus.write8(a + 1, uint8_t(v));
+                };
+                w16(0xFF82C0, 0x0186);                   // VCO : 25,175 MHz (VGA)
+                w16(0xFF82C2, 0x0000);                   // VMD : ni doublé ni entrelacé
+                w16(0xFF8282, vm.hht);
+                w16(0xFF8288, vm.hdb);
+                w16(0xFF828A, vm.hde);
+                w16(0xFF82A2, vm.vft);
+                falcon.runFrame(); falcon.runFrame();
+                const Videl::Timing& t = falcon.bus.videl().frameTiming();
+                std::vector<uint8_t> st;
+                const bool ok = t.valid && (t.fieldHz > 1000 || t.lineEndCycle > 1024) && falcon.saveState(st) && falcon.loadState(st.data(), st.size());
+                checkBool(vm.label, ok, true);
+            }
+        }
+    }
+    // Lot F : accès octet au DMA disquette. [A] fal_n_b.txt et fal_c_b.txt (Hatari
+    // a03cd7c3) : la LECTURE octet de $FF8606 ne faute pas sur Falcon ; l'écriture octet
+    // faute ([D] Hatari fdc.c:5008-5011 @ a03cd7c3). Un gestionnaire de bus error marque
+    // $BAD, le chemin normal $600D.
+    for (int write = 0; write < 2; ++write) {
+        Machine falcon(1u << 20, CpuCore::Moira, MachineType::Falcon);
+        const auto path = makeTos(write ? "falcon-fdcw.img" : "falcon-fdcr.img", 512 * 1024, 0x0404, 0xE00000);
+        const uint16_t program[] = {
+            0x4FF9, 0x0000, 0x8000,               // LEA $8000,A7
+            0x7000, 0x4E7B, 0x0801,               // MOVEQ #0,D0 ; MOVEC D0,VBR
+            0x41FA, 0x0014,                       // LEA handler(PC),A0
+            0x21C8, 0x0008,                       // MOVE.L A0,$8.W
+            uint16_t(write ? 0x11C1 : 0x1238), 0x8606,   // MOVE.B D1,$8606.W | MOVE.B $8606.W,D1
+            0x21FC, 0x0000, 0x600D, 0x0900,       // MOVE.L #$600D,$900.W
+            0x60FE,
+            0x21FC, 0x0000, 0x0BAD, 0x0900,       // handler : MOVE.L #$BAD,$900.W
+            0x60FE
+        };
+        std::fstream image(path, std::ios::binary | std::ios::in | std::ios::out);
+        image.seekp(0x30);
+        for (uint16_t word : program) {
+            image.put(static_cast<char>(word >> 8));
+            image.put(static_cast<char>(word));
+        }
+        image.close();
+        falcon.loadTos(path);
+        falcon.reset();
+        falcon.cpu.run(2000);
+        checkHex(write ? "Falcon : écriture octet $FF8606 en bus error" : "Falcon : lecture octet $FF8606 sans bus error",
+                 falcon.bus.read32(0x900), write ? 0xBAD : 0x600D);
+    }
+    // Lot H : MC68882 optionnelle. [B] Service Guide C303062-001 § 1. FNOP sans FPU =
+    // exception Line-F (vecteur 11, $2C) → $BAD ; avec FPU → $600D.
+    for (int fpu = 0; fpu < 2; ++fpu) {
+        Machine falcon(1u << 20, CpuCore::Moira, MachineType::Falcon);
+        const auto path = makeTos(fpu ? "falcon-fpu1.img" : "falcon-fpu0.img", 512 * 1024, 0x0404, 0xE00000);
+        const uint16_t program[] = {
+            0x4FF9, 0x0000, 0x8000,               // LEA $8000,A7
+            0x7000, 0x4E7B, 0x0801,               // MOVEQ #0,D0 ; MOVEC D0,VBR
+            0x41FA, 0x0014,                       // LEA handler(PC),A0
+            0x21C8, 0x002C,                       // MOVE.L A0,$2C.W (Line-F)
+            0xF280, 0x0000,                       // FNOP
+            0x21FC, 0x0000, 0x600D, 0x0900,       // MOVE.L #$600D,$900.W
+            0x60FE,
+            0x21FC, 0x0000, 0x0BAD, 0x0900,       // handler
+            0x60FE
+        };
+        std::fstream image(path, std::ios::binary | std::ios::in | std::ios::out);
+        image.seekp(0x30);
+        for (uint16_t word : program) {
+            image.put(static_cast<char>(word >> 8));
+            image.put(static_cast<char>(word));
+        }
+        image.close();
+        falcon.loadTos(path);
+        falcon.bus.setFpuPresent(fpu != 0);
+        falcon.reset();
+        falcon.cpu.run(2000);
+        checkHex(fpu ? "Falcon : FNOP avec MC68882" : "Falcon : FNOP sans FPU en Line-F",
+                 falcon.bus.read32(0x900), fpu ? 0x600D : 0xBAD);
     }
     {
         Bus bus14(14u << 20, MachineType::Falcon);
@@ -1659,6 +1858,33 @@ static void testConfigParser() {
         while (std::getline(saved, line)) parseConfigLine(restored, line);
         checkStr("cfg : image de pile Falcon restaurée", restored.falconNvram, cfg.falconNvram);
         checkBool("profil : la NVRAM appartient à la machine", profile.str().find("falcon_nvram=") == std::string::npos, true);
+    }
+    {
+        // Falcon (lot L) : moniteur, coprocesseur et disques IDE survivent à l'écriture ;
+        // un chemin garde ses espaces de fin (clé de chemin), une valeur inconnue retombe
+        // sur le défaut.
+        Config cfg;
+        cfg.falconMonitor = "rgb";
+        cfg.fpuModel = "68881";
+        cfg.ide = "disks/hd/falcon master.raw ";
+        cfg.ide2 = "disks/hd/slave.raw";
+        std::ostringstream out;
+        writeConfigKeys(out, cfg, true);
+        std::istringstream saved(out.str());
+        Config restored;
+        std::string line;
+        while (std::getline(saved, line)) parseConfigLine(restored, line);
+        checkStr("cfg : moniteur du Falcon", restored.falconMonitor, "rgb");
+        checkStr("cfg : modèle du coprocesseur", restored.fpuModel, "68881");
+        checkStr("cfg : IDE maître (espace de fin gardé)", restored.ide, cfg.ide);
+        checkStr("cfg : IDE esclave", restored.ide2, cfg.ide2);
+        Config odd;
+        parseConfigLine(odd, "falcon_monitor=ecl");
+        parseConfigLine(odd, "fpu_model=68040");
+        checkStr("cfg : moniteur inconnu → vga", odd.falconMonitor, "vga");
+        checkStr("cfg : modèle inconnu → 68882", odd.fpuModel, "68882");
+        Config defaults;
+        checkStr("cfg : moniteur par défaut", defaults.falconMonitor, "vga");
     }
 
     // --- Listes d'appareils MIDI : le piège des PROFILS ------------------------
@@ -5800,6 +6026,11 @@ int main() {
     if (testSccRxParity()) ++g_ok; else ++g_fail;
     if (const int failures = testRtcBank()) g_fail += failures; else ++g_ok;
     if (const int failures = testFalconNvram()) g_fail += failures; else ++g_ok;
+    if (const int failures = testDsp56001()) g_fail += failures; else ++g_ok;
+    if (const int failures = testCrossbar()) g_fail += failures; else ++g_ok;
+    if (const int failures = testVidel()) g_fail += failures; else ++g_ok;
+    if (const int failures = testFalconIde()) g_fail += failures; else ++g_ok;
+    if (const int failures = testFalconScsi()) g_fail += failures; else ++g_ok;
     if (const int failures = testRtcTimer()) g_fail += failures; else ++g_ok;
     if (const int failures = testRtcLongElapsed()) g_fail += failures; else ++g_ok;
     if (const int failures = testRtcElapsedDifferential()) g_fail += failures; else ++g_ok;
@@ -5933,6 +6164,13 @@ int main() {
     if (const int failures = testSccStatePulse()) g_fail += failures; else ++g_ok;
     if (const int failures = testSccTxIpEdge()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtAudioLevel()) g_fail += failures; else ++g_ok;
+    if (const int failures = testTtDmaSoundClock()) g_fail += failures; else ++g_ok;
+    if (const int failures = testTtCiin()) g_fail += failures; else ++g_ok;
+    if (const int failures = testTtScsiDmac()) g_fail += failures; else ++g_ok;
+    if (const int failures = testTtRingIndicator()) g_fail += failures; else ++g_ok;
+    if (const int failures = testTtScsiTarget()) g_fail += failures; else ++g_ok;
+    if (const int failures = testTtFpuModel()) g_fail += failures; else ++g_ok;
+    if (const int failures = testTtMmu030()) g_fail += failures; else ++g_ok;
     if (const int failures = testBlitterResetInstruction()) g_fail += failures; else ++g_ok;
     if (const int failures = testIkbdClockRate()) g_fail += failures; else ++g_ok;
     if (const int failures = testMfpModeChange()) g_fail += failures; else ++g_ok;

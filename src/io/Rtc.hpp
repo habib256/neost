@@ -56,6 +56,7 @@ public:
     // (trame × Hz). Posée par Machine à chaque trame : la géométrie vidéo change
     // (50/60/71 Hz) et l'horloge doit suivre la MÊME base de temps que le reste.
     void setSecondCycles(int64_t c) { if (c > 0) secondCycles_ = c; }
+    int64_t secondCycles() const { return secondCycles_; }
 
     uint8_t read8(uint32_t addr);            // $FFFC21-$FFFC3F (adresses impaires)
     void    write8(uint32_t addr, uint8_t v);

@@ -22,6 +22,9 @@
 //      seulement : $..81 = ctrl A, $..83 = data A, $..85 = ctrl B, $..87 = data B.
 //  [F] Inconnu : aucune de ces affectations de carte n'a de source primaire ici.
 //      Tranché par : le schéma du Mega STE ou un relevé sur la machine.
+//  [B] Sur TT : Atari TT030 Hardware Reference Manual, juin 1990, § V, p. 22 du PDF
+//      (« 8C80-8C87 OB SCC ») et p. 29 (niveau 5 : « SCC & IRQ5 ») ; § III.3, p. 13 : canal
+//      A = LAN ou RS-232 selon PA7 du PSG, canal B = port RS-232 « Modem 2 ».
 //
 //  Modèle fonctionnel (périmètre, pas preuve de fidélité) : jeu complet WR0-15 / RR0-15 par canal (pointeur de
 //  registre via WR0), commandes WR0/WR9, reset matériel/canal, RR0 (statut TX/RX +
@@ -251,6 +254,11 @@ private:
     void finishSdlcRxCount(uint8_t status);
     void sdlcDpllCommand(uint8_t command);
     void serializeSdlc(StateArchive& ar);
+    // [B] Atari TT030 Hardware Reference Manual, juin 1990, § III.3, p. 13 du PDF : PCLK à
+    //     8 MHz, RTxCA à 3,672 MHz, RTxCB à 2,4576 MHz, TRxCB par la sortie du Timer C du
+    //     MFP-2. [B] Schéma TT030/32 C301762-001 rév. G, feuille 9 : PCLK = CLK8, oscillateur
+    //     Y900 de 3,672 MHz ; feuille 6 : quartz Y600 de 2,4576 MHz → BCLK. Le § 2.4.4 du
+    //     Field Service Manual (RTxCA et RTxCB à 3,672 MHz) contredit les deux : non suivi.
     int externalRtxc(int channel) const { return ttClock_ && channel == 1 ? 2457600 : 3672000; }
     int64_t serialPeriod(int channel, bool tx, bool advance = false);
     void updateSerial(int channel);

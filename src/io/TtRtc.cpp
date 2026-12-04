@@ -1,5 +1,6 @@
 #include "io/TtRtc.hpp"
 #include "core/Scheduler.hpp"
+#include "io/Mc146818.hpp"
 #include "io/Mfp.hpp"
 #include <algorithm>
 #include <charconv>
@@ -52,13 +53,8 @@ int64_t TtRtc::cycleAt(uint64_t ticks) const {
 }
 
 // [B] MC146818A, Table 5 : RS=1 et RS=2 rebouclent vers 256 et 128 Hz
-// pour le quartz 32,768 kHz.
-unsigned TtRtc::periodicTicks() const {
-    const unsigned rate = controlA_ & 15;
-    if (rate == 0) return 0;
-    if (rate < 3) return 1u << (rate + 6);
-    return 1u << (rate - 1);
-}
+// pour le quartz 32,768 kHz (table partagée avec le DS1287 du Falcon).
+unsigned TtRtc::periodicTicks() const { return mc146818::periodicTicks(controlA_); }
 
 void TtRtc::schedule(int64_t after) {
     if (!sched_) return;
@@ -89,8 +85,7 @@ void TtRtc::onEvent() {
         const auto date = calendar_->getDateTime();
         bool match = true;
         for (unsigned i = 0; i < alarms_.size(); ++i)
-            match &= (alarms_[i] & 0xC0) == 0xC0
-                  || alarms_[i] == calendarByte(uint8_t(i * 2), date);
+            match &= mc146818::alarmMatches(alarms_[i], calendarByte(uint8_t(i * 2), date));
         if (match) flags_ |= kAlarm;
     }
     updateIrq();

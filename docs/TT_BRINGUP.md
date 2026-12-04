@@ -84,6 +84,11 @@ invalide le mot long concerné lorsqu’une écriture partielle rate le tag
 avec l’allocation sur écriture activée.
 [Détails et tests du cœur Moira](../extern/moira/NEOST_VENDOR.md)
 
+Le selftest `testTtMmu030` rejoue sur la carte TT deux cas relevés par Hatari
+(commits ceb05b1d et 19c24878). Une lecture utilisateur de `$0`, zone superviseur,
+est complétée par le gestionnaire qui efface DF et fournit la donnée. Une sonde
+du VME par une page traduite empile l’adresse logique, et PTESTR la retrouve.
+
 ## Amorçage avec EmuTOS
 
 La ROM libre EmuTOS 1.4 `etos512us.img` (512 Kio) atteint le bureau GEM
@@ -109,7 +114,9 @@ Le TT sauvegarde les registres 68030 et 68882, les caches, les entrées
 de traduction de la PMMU, les deux RAM, les périphériques et l’image.
 La configuration mémoire et l’empreinte de la ROM sont contrôlées avant
 la restauration. Pour reprendre un bureau, relancer le même profil avec
-`--load-state` et le chemin fourni à `--save-state`.
+`--load-state` et le chemin fourni à `--save-state`. Le retour arrière est
+refusé tant qu’un disque SCSI est monté : l’état ne revient pas sur les secteurs
+écrits dans l’image (même règle que l’ACSI et les disques du Falcon).
 
 Le palier complet lance `tools/run_tt_boot.py` pour les bureaux UK et DE,
 TT-medium, TT-low et TT-high, ainsi que pour la lecture d’une disquette HD. Le scénario UK ouvre le menu Desk puis
@@ -173,8 +180,14 @@ TOS 3.06 UK atteint le bureau ECL à la trame 3 450. La capture contient
 
 [B] Le manuel d’entretien du TTM195 donne 1 792 points, 1 004 lignes, et
 71,624 Hz en ECL. La fiche Atari PTC1426 indique 31,46 kHz pour le VGA.
-[F] NeoST planifie le balayage sur sa grille à ~8 MHz, avec 112 cycles
-par ligne en ECL et 256 en VGA. Le modèle regroupe deux lignes
+[B] Le schéma C301762-001 rév. G, feuille 2, n’a qu’un oscillateur, U203
+à 32,215905 MHz, d’où TTVIDEO tire CLK16, CLK8, CLK4 et CLK2. NeoST donne
+ce quartz au TT quelle que soit la région du TOS et compte sa grille au
+quart, à 8 053 976 Hz. Les 256 cycles par ligne VGA donnent alors 31,46 kHz
+et 526 lignes 59,81 Hz ; les 112 cycles par ligne ECL et 1 004 lignes
+donnent 71,624 Hz, les valeurs des deux documents.
+[F] Le total de 526 lignes VGA et la phase des synchros restent à relever.
+Le modèle regroupe deux lignes
 physiques pour une ligne logique en ST-basse et ST-moyenne. La phase
 du DE, les créneaux exacts du FIFO, les écritures de mode en cours de
 balayage et la réinitialisation de sample-and-hold au retour horizontal
@@ -308,6 +321,33 @@ Le fonctionnement de la RTC avec un sélecteur de diviseur destiné à un
 autre quartz reste à déterminer.
 `extern/datasheets/MC146818A_RTC.pdf`, tables 4 à 6, SHA-256 `ab2a1a92…`.
 
+### Son DMA et cache des E/S
+
+Le shifter son du TT tire sa cadence de CLK16F, donc du quartz maître : un
+échantillon à 50 kHz dure 160 cycles de la grille, soit 50 337 Hz, et les
+trois autres fréquences s’en déduisent par 2, 4 et 8. Le STE garde son
+oscillateur séparé et ses 50 066 Hz.
+
+[B] Schéma C301762-001 rév. G, feuilles 2 et 8 : le SNDSHIFTR U800 ne reçoit
+que CLK16F et CLK2. Le *TT030 Hardware Reference Manual* p. 26 recopie les
+fréquences du STE, qu’aucune division entière de CLK16F ne donne.
+[D] Hatari `dmaSnd.c:219-222 @ a03cd7c3` pour les diviseurs, que le schéma ne
+montre pas.
+
+Le décodeur de la carte inhibe le cache du 68030 sur les E/S : $00F00000–$00FFFFFF
+(cartouche comprise), le VME en $FE000000 et les mêmes zones de l’image ST. La RAM
+et la ROM restent cachables. [B] Manuel matériel § V, p. 21-22, colonne
+« cacheable » ; schéma, feuille 2, sortie XCIIN du MCU. Le selftest lit deux fois
+le compteur du Timer A, cache de données actif, et vérifie qu’une lecture de
+ST-RAM reste servie par le cache.
+
+Sur TT, XSINT n’atteint pas directement le TAI du MFP-ST. [B] Schéma, feuille 3 :
+le registre à décalage U309 (74LS164) est cadencé par CLK2, quartz divisé par 16,
+et sa sortie QH attaque TAI ; huit étages font 32 cycles de la grille. [F] Ses
+entrées A et B et la seconde entrée de la porte U907C ne se lisent pas sur le scan.
+NeoST garde donc TAI = XSINT sans retard, comme Hatari, qui décrit le même retard
+sans le modéliser.
+
 ### Stimuli de mesure pour vidéo, DMA et interruptions
 
 La commande suivante génère une image de cartouche de 64 Kio par essai.
@@ -339,7 +379,9 @@ libre et vérifie également le format des captures Centronics à 2, 4 et 10 Mio
 
 Le profil TT utilise par défaut le lecteur 1,44 Mo et le contrôleur
 AJAX. L’option headless `--tt-floppy dd` reproduit le lecteur 720 Kio
-des premiers TT. Un état sauvegardé exige le même type de lecteur.
+des premiers TT. La clé `tt_floppy=dd` de `neost.cfg`, le choix « Floppy
+drive » de la page Machine et l’option libretro « TT floppy drive » font
+de même. Un état sauvegardé exige le même type de lecteur.
 
 [B] Le kit Atari CA401220-001 demande un AJAX C302096-001, TOS 3.06 et
 le segment 7 de J203 sur ON. Sur le schéma TT030/32 C301762-001 rév. G
@@ -412,6 +454,30 @@ d’arbitrage et la deuxième voie de tampon du DCU restent à mesurer.
 [Schéma Atari TT030/32](https://www.atariworld.org/files/docs/Atari_TT030_Schematic.pdf) ·
 [Manuel d’entretien Atari](https://www.atari-computermuseum.de/archiv/tech/sm_tt.pdf)
 
+## Ports série Serial 1, Serial 2 et Modem 2
+
+Le headless capture l’USART du second MFP (Serial 1) avec `--serial1-dump`,
+le canal A du SCC sorti sur la prise Serial 2 avec `--scc-a-dump`, et le canal B
+(Modem 2) avec `--scc-dump`. La capture du canal A ne garde que ce qui sort
+avec PA7 haut : PA7 bas route le canal vers la prise LAN. `--modem-port serial1`
+branche le modem Hayes sur Serial 1, en trois fils.
+[B] *TT030 Hardware Reference Manual*, § III.3 et III.4 (p. 13-15 du PDF).
+
+La ligne Ring Indicator du port Modem 2 entre sur GPIP3 du second MFP, active
+basse (`Machine::setTtRingIndicator`). [B] Manuel, p. 30 du PDF (« GPIP3 Ring
+Indicator (SCC B) ») ; schéma C301762-001 feuille 6, XBRIRQ sur IO3 de U607.
+La note du § III.3 (p. 14, « bit 6 of the MFP-2 ») contredit la table et le
+schéma, où IO6 porte XRTCIRQ. Aucun appareil hôte ne la pilote encore. Le modem
+Hayes ne parle qu’à un MFP et ne connaît pas l’appel entrant : on ne peut pas encore
+le brancher sur Modem 2 ni lui faire piloter RI.
+
+```sh
+python3 tools/run_tt_serial.py
+```
+
+Le banc fait émettre par le 68030 trois octets sur Serial 1, puis sur le canal A
+avec PA7 haut, puis avec PA7 bas, et compare les captures.
+
 ## Trames SDLC sur le port LAN
 
 Le canal A du SCC assemble et reçoit les trames SDLC par une interface de
@@ -479,6 +545,51 @@ image temporaire. Le test recharge ensuite son état et détecte une modificatio
 du disque. La cible reste connectée pendant les commandes. Le modèle transfère
 les blocs immédiatement. Les délais d’arbitrage et les transitions électriques
 n’ont pas été mesurés. [Comparaison du DMAC et sources Atari](HATARI_DIVERGENCES.md#scsi-du-tt)
+
+La puce, le bus et les cibles forment le cœur `io/Ncr5380`, partagé avec le Falcon.
+Celui-ci l’atteint par le DMA ST : voir FALCON_BRINGUP.md, section « Disque SCSI ».
+`TtScsi` n’ajoute que le DMAC, l’IRQ du MFP2 et l’ordre historique de son état :
+`run_tt_scsi.py` recharge ses états comme avant la séparation.
+
+### Registre de contrôle du DMAC et cibles multiples
+
+La lecture de `$FF8715` rend les bits b (erreur de bus) et z (compte nul),
+puis les efface ; GPIP5 du second MFP remonte avec eux. Une erreur de bus
+et la fin du compte coupent aussi le bit e. Le banc fait échouer un READ(6)
+vers `$C00000`, relit `$80` puis `$00`, et reprend le transfert en TT-RAM.
+[B] *TT030 Hardware Reference Manual*, § II.6.1 (p. 10-11 du PDF) et § V
+(p. 25). [F] Une écriture du registre efface encore b et z ; le manuel ne dit
+pas si un bit resté posé bloque un nouveau DMA.
+
+Le headless monte jusqu’à six cibles de plus avec `--scsi N:image` (N de 1 à
+6), la configuration par les clés `scsi1` à `scsi6`, l’interface graphique
+dans « More SCSI targets ». L’ID 7 est celui du TT : il est refusé.
+[B] Manuel, § III.1 : sept périphériques « in addition to the TT itself ».
+
+### Commandes et messages de la cible
+
+Sur le bus SCSI, la cible suit le brouillon SCSI-2 X3T9.2/375D rév. 10L
+(7 septembre 1993). START STOP UNIT rend GOOD, là où l’ACSI garde le SHIP
+d’Hatari. VERIFY(10) vérifie les bornes et, avec BytChk, compare les
+données reçues ; un écart donne MISCOMPARE (clé Eh, ASC 1Dh). MODE SENSE sert
+la page de format 03h et la page 3Fh, 68 octets, pages 3, 4 puis 0. READ(12)
+et WRITE(12) n’appartiennent pas aux disques en SCSI-2 (table 108) : la cible
+rend CHECK CONDITION, opcode invalide. Un message étendu, comme SDTR, est reçu
+en entier puis rejeté par MESSAGE REJECT ; la cible reste asynchrone et passe
+à la commande, ou repasse en MESSAGE OUT si ATN est tenu (§ 6.6.14 et 6.6.21).
+[SCSI-2, brouillon rév. 10L](https://www.staff.uni-mainz.de/tacke/scsi/SCSI2.html)
+[D] Hatari `hdc.c:341-481 @ a03cd7c3` pour la géométrie fictive de 128 têtes
+× 32 secteurs commune aux pages 3 et 4.
+
+## Coprocesseur
+
+[B] Le manuel de référence (§ II.2, p. 6 du PDF) décrit une MC68881 en support,
+remplaçable par une MC68882. Le Field Service Manual (rév. B, § 2.2.2) décrit la 68882
+de série. Elle reste donc le défaut, et `--fpu 68881` installe l’autre puce, sur TT comme
+sur Falcon. Moira distingue les deux par le cadre FSAVE au repos : `$18` ou `$38` octets
+([B] MC68881/MC68882 User’s Manual, § 6.4.2.2). Ce point est vérifié par
+`tests/tt_fpu_model_logic.cpp`. TOS 3.06 écrit `_FPU = $00020000` avec l’une ou l’autre :
+il ne les sépare pas.
 
 ## Sources
 

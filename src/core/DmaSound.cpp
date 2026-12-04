@@ -24,6 +24,38 @@
 //     PAL et en NTSC confirme l'oscillateur séparé.
 static const double kRate[4] = { 6258.0, 12517.0, 25033.0, 50066.0 };
 
+// TT030 : le shifter son tire sa cadence du quartz maître, pas d'un oscillateur à part.
+// [B] Atari, schéma TT030/32 C301762-001 rév. G, feuille 8 : le SNDSHIFTR U800 ne reçoit que
+//     CLK16F (broche 18) et CLK2 ; feuille 2 : CLK16F sort du tampon U210 (74AC244) depuis
+//     TTVIDEO, lui-même cadencé par l'oscillateur unique U203 de 32,215905 MHz. Aucun autre
+//     oscillateur n'alimente le son. Les fréquences du *TT030 Hardware Reference Manual*
+//     (juin 1990) p. 26, 6258…50066 Hz, sont celles du STE : aucune n'est une division
+//     entière de CLK16F (16 107 952 / 50 066 = 321,7), le manuel recopie donc le STE.
+// [D] Hatari dmaSnd.c:219-222 @ a03cd7c3 : 6292, 12584, 25168, 50337 Hz, soit
+//     32 215 905 / 640 et ses divisions par 2, 4 et 8. Le schéma ne montre pas le diviseur
+//     interne du shifter : ces rapports restent [D].
+// Avec le quartz du TT (Machine::resolveQuartz), un échantillon à 50 kHz dure exactement
+// 160 cycles de l'ordonnanceur (32 215 905 / 4 / 160 = 50 337,35 Hz).
+static constexpr int64_t kTtCyclesPerSample50k = 160;
+
+// Cadence en échantillons par cycle d'ordonnanceur, sous forme de fraction num/den :
+// STE kRate / cpuHz (oscillateur séparé), TT 1 / (160 << (3 - mode)) (quartz maître).
+static void dacRatio(const Bus& bus, uint8_t mode, int64_t& num, int64_t& den) {
+    if (bus.machine == MachineType::Tt) {
+        num = 1;
+        den = kTtCyclesPerSample50k << (3 - (mode & 0x03));
+    } else {
+        num = int64_t(kRate[mode & 0x03]);
+        den = neost::pacing::cpuHzInt();
+    }
+}
+static double dacHz(const Bus& bus, uint8_t mode) {
+    int64_t num, den;
+    dacRatio(bus, mode, num, den);
+    return bus.machine == MachineType::Tt ? neost::pacing::cpuHz() * double(num) / double(den)
+                                          : kRate[mode & 0x03];
+}
+
 // Gain du canal numérique AVANT les gains LMC — port de la comptabilité Hatari
 // ([D] dmaSnd.c:524-530 @ f0736b24) : « DMA sound is 3/4 level of YM sound », rapporté à
 // l'échelle DEMI du YM STE (outScale_ 0.5, marge anti-saturation) parce que les
@@ -41,7 +73,8 @@ static constexpr float kDmaGain = -0.1875f;
 
 // Horloge CPU (Hz) pour dater la consommation DAC en cycles (cf. Mfp / Scheduler) : le
 // quartz EN SERVICE, car SCLK est un oscillateur à part (cf. kRate) — un autre quartz CPU
-// change le nombre de cycles par échantillon, pas la cadence du son.
+// change le nombre de cycles par échantillon, pas la cadence du son. Sur TT, l'inverse :
+// le nombre de cycles par échantillon est fixe et la cadence suit le quartz (dacRatio).
 
 // Câble le MFP et lui annonce que cette machine possède le son DMA (STE/Mega STE) :
 // seul ce signal autorise le MFP à XOR la ligne XSINT dans GPIP7 (cf. Hatari
@@ -56,6 +89,17 @@ void DmaSound::setMfp(Mfp* m) {
 // MFP — GPIP7 (XOR détection moniteur) ET TAI du Timer A (event-count) — donc chaque
 // transition pilote les deux. C'est la transition vers 0 (fin de trame, AER GPIP4=0 par
 // défaut) qui décompte le Timer A pour le double-buffering audio STE.
+// TT : le TAI du MFP-ST ne reçoit pas XSINT directement.
+// [B] Schéma TT030/32 C301762-001 rév. G, feuille 3 : registre à décalage U309 (74LS164),
+//     horloge (broche 8) = CLK2, la même ligne que l'horloge du YM, soit 32 215 905 / 16 Hz ;
+//     huit étages font 32 cycles de la grille. QH (broche 13) va au TAI (broche 22) du MFP-ST,
+//     CLR à la sortie de U907C (74LS86), dont une entrée est tirée à VCC. GPIP7 reçoit
+//     XMONO ⊕ la même sortie (U907D).
+// [D] Hatari dmaSnd.c:497-506 @ a03cd7c3 : huit décalages à 2 MHz, non modélisés.
+// [F] Les entrées A/B de U309 et la seconde entrée de U907C ne se lisent pas avec certitude
+//     sur le scan : la polarité de TAI et le sort d'une impulsion courte de XSINT (trame en
+//     boucle) restent ouverts. Le modèle garde TAI = XSINT sans retard. Tranché par : une
+//     lecture du schéma à meilleure résolution, ou la sonde de TAI sur la carte.
 void DmaSound::setXsint(bool level) {
     if (level == xsint_) return;                  // pas de transition → rien à faire
     xsint_ = level;
@@ -201,9 +245,9 @@ void DmaSound::updateDac() {
     if (elapsed <= 0) return;
     dacLast_ = now;
     if (!playing_ && fifoNb_ == 0) { dacRem_ = 0; return; }   // DAC inactif
-    const int64_t  rate    = int64_t(kRate[mode_ & 0x03]);
+    int64_t rate, cpuHz;                                       // échantillons = cycles × rate / cpuHz
+    dacRatio(bus_, mode_, rate, cpuHz);
     const int64_t  num     = elapsed * rate + dacRem_;
-    const int64_t  cpuHz   = neost::pacing::cpuHzInt();
     const int64_t  samples = num / cpuHz;
     dacRem_ = num % cpuHz;
     const uint32_t step  = (mode_ & 0x80) ? 1u : 2u;          // octets par échantillon
@@ -262,9 +306,10 @@ void DmaSound::armFrameEnd() {
     const int64_t need = int64_t(remain) - (8 - int64_t(fifoNb_));     // à consommer par le DAC d'abord
     const int64_t step = (mode_ & 0x80) ? 1 : 2;                        // octets par échantillon
     const int64_t samples = need > 0 ? (need + step - 1) / step : 0;
-    const int64_t rate = int64_t(kRate[mode_ & 0x03]);
+    int64_t rate, cpuHz;
+    dacRatio(bus_, mode_, rate, cpuHz);
     int64_t t = dacLast_;
-    if (samples > 0) t += (samples * neost::pacing::cpuHzInt() - dacRem_ + rate - 1) / rate;
+    if (samples > 0) t += (samples * cpuHz - dacRem_ + rate - 1) / rate;
     const int64_t now = sched_->liveNow();
     if (t < now) t = now;
     sched_->schedule(Scheduler::DMASND, fetchWindowFrom(t));
@@ -834,9 +879,9 @@ void DmaSound::mix(float* out, uint32_t frames, uint32_t sampleRate) {
         if (ymK != 1.0f) for (uint32_t i = 0; i < frames; ++i) out[i] *= ymK;
         return;
     }
-    const double inc    = kRate[mode_ & 0x03] / sampleRate;   // pas de rééchantillonnage
+    const double inc    = dacHz(bus_, mode_) / sampleRate;   // pas de rééchantillonnage
     const bool   stereo = !(mode_ & 0x80);                    // bit7=0 → stéréo entrelacé
-    const bool lowPass  = kRate[mode_ & 0x03] > double(sampleRate);   // anti-repliement
+    const bool lowPass  = dacHz(bus_, mode_) > double(sampleRate);   // anti-repliement
 
     // Registre de mixage du LMC1992 (commande 0) : part du YM selon lmcYmFactor, DMA ou non.
     for (uint32_t i = 0; i < frames; ++i) {
@@ -886,9 +931,9 @@ void DmaSound::mixSegment(float* st, const float* ym, uint32_t count, uint32_t s
         for (uint32_t i = 0; i < count; ++i) { st[2 * i] = ym[i] * ymK; st[2 * i + 1] = ym[i] * ymK; }
         return;
     }
-    const double inc    = kRate[aMode_ & 0x03] / sampleRate;
+    const double inc    = dacHz(bus_, aMode_) / sampleRate;
     const bool   stereo = !(aMode_ & 0x80);
-    const bool lowPass  = kRate[aMode_ & 0x03] > double(sampleRate);
+    const bool lowPass  = dacHz(bus_, aMode_) > double(sampleRate);
 
     for (uint32_t i = 0; i < count; ++i) {
         if (!aHaveCur_) {                                     // 1er octet du flux (≙ DmaInitSample)
@@ -973,7 +1018,7 @@ void DmaSound::mixStereo(float* st, const float* ym, uint32_t frames, uint32_t s
     // stéréo. Sans servo (headless, étalons) le reliquat reste à 0-2 octets : inactif.
     {
         const bool   stereo = !(aMode_ & 0x80);
-        const size_t perSec = size_t(kRate[aMode_ & 0x03]) * (stereo ? 2u : 1u);
+        const size_t perSec = size_t(dacHz(bus_, aMode_)) * (stereo ? 2u : 1u);
         size_t keep = perSec / 200;
         if (keep < 16) keep = 16;
         const size_t avail = capRenderAvail();

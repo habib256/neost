@@ -1,0 +1,682 @@
+// =============================================================================
+//  crossbar_logic.cpp — Crossbar du Falcon030 nu (lot C) : cadences, DMA lecture et
+//  enregistrement, fronts SNDINT/SOUNDINT, liaison SSI avec un vrai Dsp56001,
+//  rendu, sauvegarde d'état. Mémoire simulée par un tableau ; temps en unités du
+//  Scheduler (8 000 000 par seconde : 32 MHz / 4).
+//
+//  Attendus : les cadences et les règles de mutisme sont celles du Toolkit Falcon030
+//  (Sound.7-10, Hardware.20-29) ; les dates découlent de la trame de 256·N périodes et
+//  des mots bout à bout (Hardware.28). Tout le reste est calculé à la main ici.
+// =============================================================================
+#include "core/AudioMix.hpp"
+#include "core/Crossbar.hpp"
+#include "core/YM2149.hpp"
+#include "core/StateArchive.hpp"
+#include "io/Dsp56001Core.hpp"
+
+#include <cmath>
+#include <cstdio>
+#include <cstring>
+#include <vector>
+
+namespace {
+
+int g_failures = 0;
+
+void check(const char* label, int64_t got, int64_t expected) {
+    if (got == expected) return;
+    ++g_failures;
+    std::printf("  FAIL Crossbar %s : %lld attendu %lld\n", label, (long long)got, (long long)expected);
+}
+
+void checkNear(const char* label, double got, double expected, double tol) {
+    if (std::fabs(got - expected) <= tol) return;
+    ++g_failures;
+    std::printf("  FAIL Crossbar %s : %.4f attendu %.4f (±%.4f)\n", label, got, expected, tol);
+}
+
+// Banc : mémoire de 64 Kio en $10000, horloge pilotée, journal des fronts.
+struct Bench {
+    Crossbar x;
+    std::vector<uint8_t> ram = std::vector<uint8_t>(0x20000, 0);
+    int64_t t = 0;
+    struct Edge { bool snd; bool level; int64_t date; };
+    std::vector<Edge> edges;
+    Bench() {
+        x.readByte = [this](uint32_t a) { return a < ram.size() ? ram[a] : uint8_t(0xff); };
+        x.writeByte = [this](uint32_t a, uint8_t v) { if (a < ram.size()) ram[a] = v; };
+        x.setClock([this] { return t; });
+        x.onSndint = [this](bool l, int64_t d) { edges.push_back({true, l, d}); };
+        x.onSoundint = [this](bool l, int64_t d) { edges.push_back({false, l, d}); };
+        x.onNextEvent = [this](int64_t n) { armed.push_back(n); };
+    }
+    std::vector<int64_t> armed;
+    void w8(uint32_t a, uint8_t v) { x.write8(0xff8900 | a, v); }
+    void w16(uint32_t a, uint16_t v) { w8(a, uint8_t(v >> 8)); w8(a + 1, uint8_t(v)); }
+    uint8_t r8(uint32_t a) { return x.read8(0xff8900 | a); }
+    void setFrame(uint32_t start, uint32_t end, bool record = false) {
+        uint8_t c = r8(0x01);
+        w8(0x01, uint8_t(record ? (c | 0x80) : (c & 0x7f)));
+        w8(0x03, uint8_t(start >> 16)); w8(0x05, uint8_t(start >> 8)); w8(0x07, uint8_t(start));
+        w8(0x0f, uint8_t(end >> 16)); w8(0x11, uint8_t(end >> 8)); w8(0x13, uint8_t(end));
+    }
+    void run(int64_t to) { t = to; x.runTo(to); }
+    uint32_t counter() { return uint32_t(r8(0x09)) << 16 | uint32_t(r8(0x0b)) << 8 | r8(0x0d); }
+};
+
+// ---- Cadences : registres → fréquence --------------------------------------------------
+void testRates() {
+    Crossbar x;
+    // [B] Toolkit Sound.7 : cadence = horloge / 256 / (prescale + 1). Comparées aux tables
+    // entières de Hatari (crossbar.c:214-250, arrondies ou tronquées : tolérance 1 Hz).
+    static const int kH25[15] = {49170, 32780, 24585, 19668, 16390, 14049, 12292, 10927, 9834,
+                                 8940, 8195, 7565, 7024, 6556, 6146};
+    static const int kH32[15] = {62500, 41666, 31250, 25000, 20833, 17857, 15624, 13889, 12500,
+                                 11363, 10416, 9615, 8928, 8333, 7812};
+    for (int p = 1; p <= 15; ++p) {
+        x.write8(0xff8935, uint8_t(p));
+        x.write8(0xff8930, 0x00); x.write8(0xff8931, 0x00);   // DMA lecture sur 25,175 MHz
+        Crossbar::RateInfo r = x.rate(Crossbar::DmaPlay);
+        char lab[64];
+        std::snprintf(lab, sizeof lab, "25 MHz p=%d", p);
+        checkNear(lab, r.hz, kH25[p - 1], 1.0);
+        check(lab, r.divisor, p + 1);
+        x.write8(0xff8931, 0x04);                             // bits 2-1 = 10 : 32 MHz
+        r = x.rate(Crossbar::DmaPlay);
+        std::snprintf(lab, sizeof lab, "32 MHz p=%d", p);
+        checkNear(lab, r.hz, kH32[p - 1], 1.0);
+        check(lab, r.clock == Crossbar::Clock::Mhz32, 1);
+        // [B] Sound.10 : p = 6, 8, 10, 12-15 invalides pour le codec → muet.
+        std::snprintf(lab, sizeof lab, "muet p=%d", p);
+        check(lab, x.codecMuted(), p == 6 || p == 8 || p == 10 || p >= 12);
+        // ADC : jamais sur 32 MHz ([B] Hardware.20).
+        check("ADC sur 25 MHz", x.rate(Crossbar::Adc).clock == Crossbar::Clock::Mhz25, 1);
+    }
+    // Compatibilité STE ($8935 = 0) : 25,175 MHz / 256 / 16, 8, 4, 2 ([B] Hardware.21).
+    x.write8(0xff8935, 0);
+    static const double kSte[4] = {25175000.0 / 4096, 25175000.0 / 2048, 25175000.0 / 1024, 25175000.0 / 512};
+    for (int f = 0; f < 4; ++f) {
+        x.write8(0xff8921, uint8_t(f));
+        const Crossbar::RateInfo r = x.rate(Crossbar::DmaPlay);
+        check("STE : drapeau", r.steCompat, 1);
+        check("STE : horloge 25 MHz même si $8930 dit 32", r.clock == Crossbar::Clock::Mhz25, 1);
+        checkNear("STE : cadence", r.hz, kSte[f], 0.01);
+        check("STE : muet à 6,25 kHz seulement", x.codecMuted(), f == 0);
+    }
+    checkNear("STE 50 kHz = CLK50K", x.rate(Crossbar::DmaPlay).hz, 49169.92, 0.01);
+    // Horloge externe : 22,5792 MHz / 256 / 2 = 44,1 kHz ([B] Hardware.21, « CD rate »).
+    x.write8(0xff8935, 1);
+    x.write8(0xff8931, 0x02);                                 // DMA : horloge externe
+    x.write8(0xff8934, 1);
+    check("externe absente", int64_t(x.rate(Crossbar::DmaPlay).hz), 0);
+    x.setExternalClockHz(22579200);
+    checkNear("externe 44,1 kHz", x.rate(Crossbar::DmaPlay).hz, 44100.0, 0.001);
+}
+
+// ---- DMA lecture : rampes en mémoire → paires au DAC ---------------------------------
+void testPlay16() {
+    Bench b;
+    // Rampe 16 bits stéréo : L = $0100·i, R = -$0100·i, 16 échantillons (64 octets).
+    for (int i = 0; i < 16; ++i) {
+        const uint16_t l = uint16_t(0x100 * i), r = uint16_t(-0x100 * i);
+        b.ram[0x10000 + 4 * i] = uint8_t(l >> 8); b.ram[0x10001 + 4 * i] = uint8_t(l);
+        b.ram[0x10002 + 4 * i] = uint8_t(r >> 8); b.ram[0x10003 + 4 * i] = uint8_t(r);
+    }
+    b.w8(0x35, 1);                       // N = 2
+    b.w16(0x30, 0x0005);                 // DMA lecture : 32 MHz, sans handshake
+    b.w8(0x21, 0x40);                    // 16 bits stéréo
+    b.w8(0x00, 0x05);                    // lecture → SNDINT et SOUNDINT
+    b.setFrame(0x10000, 0x10040);
+    b.edges.clear();
+    b.w8(0x01, 0x01);                    // lecture, sans boucle, à t = 0
+    // 32 MHz, N = 2 : trame = 512 périodes = 128 unités ; mot k reçu à (k+1)·64 périodes
+    // = (k+1)·16 unités. Paire DAC à la fin du mot droit : 32 + 128·i.
+    check("16 bits : compteur après remplissage initial", b.counter(), 0x10020);
+    b.run(4000);
+    const auto dac = b.x.pendingDac();
+    check("16 bits : 16 paires + retour à zéro", dac.size(), 17);
+    for (int i = 0; i < 16 && i < int(dac.size()); ++i) {
+        check("16 bits : date", dac[i].date, 32 + 128 * i);
+        check("16 bits : gauche", dac[i].left, int16_t(0x100 * i));
+        check("16 bits : droite", dac[i].right, int16_t(-0x100 * i));
+    }
+    if (dac.size() == 17) {
+        check("16 bits : zéro une trame après", dac[16].date, 32 + 128 * 16);
+        check("16 bits : zéro", dac[16].left | dac[16].right, 0);
+    }
+    // Fin de trame au fetch du dernier mot : remplissage par moitiés, la FIFO de 32 octets
+    // réclame 16 octets après le 4ᵉ échantillon, puis après le 8ᵉ : le dernier mot est lu
+    // au créneau droit de l'échantillon 7 → 7·128 + 32 = 928.
+    check("16 bits : fronts", b.edges.size(), 4);
+    if (b.edges.size() == 4) {
+        check("début : SNDINT bas", b.edges[0].snd && !b.edges[0].level && b.edges[0].date == 0, 1);
+        check("début : SOUNDINT bas", !b.edges[1].snd && !b.edges[1].level, 1);
+        check("fin : SNDINT haut", b.edges[2].snd && b.edges[2].level, 1);
+        check("fin : date", b.edges[2].date, 928);
+    }
+    check("16 bits : bit 0 de $8901 effacé", b.r8(0x01) & 1, 0);
+    check("16 bits : compteur en fin", b.counter(), 0x10040);
+    check("16 bits : plus d'événement", b.x.nextEvent() == INT64_MAX, 1);
+    check("16 bits : échéances annoncées", b.armed.size() >= 2 && b.armed.back() == INT64_MAX, 1);
+}
+
+void testPlay8() {
+    // 8 bits stéréo : un octet par créneau, octet haut du mot (gauche = octet pair).
+    {
+        Bench b;
+        for (int i = 0; i < 32; ++i) b.ram[0x10000 + i] = uint8_t(i * 3 - 40);
+        b.w8(0x35, 1); b.w16(0x30, 0x0005); b.w8(0x21, 0x00);
+        b.setFrame(0x10000, 0x10020);
+        b.w8(0x01, 0x01);
+        b.run(16 * 128 + 200);
+        const auto dac = b.x.pendingDac();
+        check("8 bits stéréo : 16 paires + zéro", dac.size(), 17);
+        for (int i = 0; i < 16 && i < int(dac.size()); ++i) {
+            check("8 bits stéréo : gauche", dac[i].left, int16_t(int8_t(2 * i * 3 - 40) * 256));
+            check("8 bits stéréo : droite", dac[i].right, int16_t(int8_t((2 * i + 1) * 3 - 40) * 256));
+        }
+    }
+    // 8 bits mono : le même octet aux deux voies ([B] SG § 2.2.2.2).
+    {
+        Bench b;
+        for (int i = 0; i < 32; ++i) b.ram[0x10000 + i] = uint8_t(0x80 + i);
+        b.w8(0x35, 1); b.w16(0x30, 0x0005); b.w8(0x21, 0x80);
+        b.setFrame(0x10000, 0x10020);
+        b.w8(0x01, 0x01);
+        b.run(40 * 128);
+        const auto dac = b.x.pendingDac();
+        check("8 bits mono : 32 paires + zéro", dac.size(), 33);
+        bool ok = dac.size() == 33;
+        for (int i = 0; ok && i < 32; ++i)
+            ok = dac[i].left == int16_t(int8_t(0x80 + i) * 256) && dac[i].right == dac[i].left
+                 && dac[i].date == 32 + 128 * i;
+        check("8 bits mono : L = R = octet, une paire par trame", ok, 1);
+    }
+    // Multipiste : 2 pistes 16 bits, piste écoutée 1 → mots 2 et 3 de chaque trame.
+    {
+        Bench b;
+        for (int i = 0; i < 64; ++i) { b.ram[0x10000 + 2 * i] = uint8_t(i); b.ram[0x10001 + 2 * i] = 0; }
+        b.w8(0x35, 1); b.w16(0x30, 0x0005); b.w8(0x21, 0x40);
+        b.w8(0x20, 0x11);                // 2 pistes, écoute piste 1 (bits 5-4)
+        b.setFrame(0x10000, 0x10080);
+        b.w8(0x01, 0x01);
+        b.run(4 * 128 + 100);
+        const auto dac = b.x.pendingDac();
+        check("multipiste : 4 trames", dac.size() >= 4, 1);
+        for (int i = 0; i < 4 && i < int(dac.size()); ++i) {
+            check("multipiste : date du mot 3", dac[i].date, 64 + 128 * i);
+            check("multipiste : gauche = mot 2", dac[i].left, int16_t((4 * i + 2) << 8));
+            check("multipiste : droite = mot 3", dac[i].right, int16_t((4 * i + 3) << 8));
+        }
+        // Moniteur piste 2 avec 2 pistes : jamais servi (mots 4-5 absents).
+    }
+    // Compatibilité STE 50 kHz : 25,175 MHz, N = 2 → trame = 512 périodes de 25,175 MHz
+    // = 512·320/1007 unités ; paire au mot 2 : 128·320/1007 = 40,67 → 40.
+    {
+        Bench b;
+        b.ram[0x10000] = 0x40;
+        b.w8(0x21, 0x03);                // $8935 = 0, STE 50 kHz, 8 bits stéréo
+        b.setFrame(0x10000, 0x10010);
+        b.w8(0x01, 0x01);
+        b.run(2000);
+        const auto dac = b.x.pendingDac();
+        check("STE : 8 paires + zéro", dac.size(), 9);
+        if (dac.size() >= 2) {
+            check("STE : date paire 0", dac[0].date, 128 * 320 / 1007);
+            check("STE : date paire 1", dac[1].date, (512 + 128) * 320 / 1007);
+        }
+    }
+}
+
+// ---- Fin de trame, boucle, lignes selon $8900 ------------------------------------------
+void testLines() {
+    // $8900 = 0 : lignes toujours hautes, même pendant la lecture ([NP] relayé par Hatari).
+    {
+        Bench b;
+        b.w8(0x35, 1); b.w16(0x30, 0x0005); b.w8(0x21, 0x40);
+        b.w8(0x00, 0x00);
+        b.setFrame(0x10000, 0x10010);
+        b.edges.clear();
+        b.w8(0x01, 0x01);
+        b.run(3000);
+        check("$8900 = 0 : aucun front", b.edges.size(), 0);
+        check("$8900 = 0 : SNDINT haut", b.x.sndint(), 1);
+    }
+    // Lecture vers SOUNDINT seulement ($8900 bit 2), en boucle : chaque fin de trame
+    // donne un front montant puis descendant à la même date.
+    {
+        Bench b;
+        b.w8(0x35, 1); b.w16(0x30, 0x0005); b.w8(0x21, 0x40);
+        b.w8(0x00, 0x04);
+        b.setFrame(0x10000, 0x10010);   // 16 octets = 4 échantillons
+        b.edges.clear();
+        b.w8(0x01, 0x03);               // lecture + boucle
+        check("boucle : SNDINT inchangé", b.x.sndint(), 1);
+        b.run(10 * 128);
+        int rise = 0, fall = 0;
+        bool pairs = true;
+        for (size_t i = 0; i < b.edges.size(); ++i) {
+            if (b.edges[i].snd) { pairs = false; continue; }
+            if (b.edges[i].level) {
+                ++rise;
+                pairs = pairs && i + 1 < b.edges.size() && !b.edges[i + 1].level
+                        && b.edges[i + 1].date == b.edges[i].date;
+            } else ++fall;
+        }
+        check("boucle : SOUNDINT seul, fronts appariés", pairs, 1);
+        check("boucle : fronts descendants = montants + 1", fall, rise + 1);
+        check("boucle : toujours en marche", b.x.playing(), 1);
+        // [NP] La boucle est figée au départ : effacer le bit 1 n'arrête pas la boucle.
+        b.w8(0x01, 0x01);
+        const size_t n0 = b.edges.size();
+        b.run(30 * 128);
+        check("boucle figée : la lecture continue", b.x.playing(), 1);
+        check("boucle figée : nouveaux fronts", b.edges.size() > n0, 1);
+        // Arrêt par le CPU : ligne au repos tout de suite.
+        b.w8(0x01, 0x00);
+        check("arrêt CPU : SOUNDINT haut", b.x.soundint(), 1);
+        check("arrêt CPU : $8901", b.r8(0x01), 0);
+    }
+    // Enregistrement vers SNDINT (bit 1) : la lecture ne touche pas la ligne.
+    {
+        Bench b;
+        b.w8(0x35, 1); b.w16(0x30, 0x0005); b.w8(0x21, 0x40);
+        b.w8(0x00, 0x02);
+        b.setFrame(0x10000, 0x10010);
+        b.w8(0x01, 0x01);
+        check("lecture seule : SNDINT haut (bit 0 à 0)", b.x.sndint(), 1);
+        b.w8(0x01, 0x11);
+        check("enregistrement : SNDINT bas", b.x.sndint(), 0);
+    }
+}
+
+// ---- Enregistrement --------------------------------------------------------------------
+void testRecord() {
+    // ADC → DMA enregistrement, 16 bits stéréo, rampe fournie par adcInput.
+    {
+        Bench b;
+        int n = 0;
+        b.x.adcInput = [&](int64_t, int16_t& l, int16_t& r) { l = int16_t(0x1000 + n); r = int16_t(-n); ++n; };
+        b.w8(0x35, 1);                   // ADC sur 25,175 MHz, N = 2
+        b.w16(0x32, 0x0007);             // DMA enregistrement ← ADC (bits 2-1 = 11), sans handshake
+        b.w8(0x21, 0x40);
+        b.w8(0x00, 0x02);                // enregistrement → SNDINT
+        b.setFrame(0x10100, 0x10140, true);   // 64 octets = 16 échantillons
+        b.edges.clear();
+        b.w8(0x01, 0x10);
+        check("enreg. : SNDINT bas au départ", b.x.sndint(), 0);
+        // Trame 25,175 MHz N = 2 : 512 périodes = 162,7 unités ; 3 trames = 488 unités.
+        b.run(int64_t(3) * 512 * 320 / 1007 + 1);
+        // 3 échantillons = 12 octets en FIFO, rien encore en mémoire (vidange à 16).
+        b.w8(0x01, 0x90);                // sélection du jeu enregistrement (bit 7), RE tenu
+        check("enreg. : compteur en retard de la FIFO", b.counter(), 0x10100);
+        b.run(int64_t(16) * 512 * 320 / 1007 + 1);
+        bool ok = true;
+        for (int i = 0; i < 16; ++i) {
+            const uint16_t l = uint16_t(0x1000 + i), r = uint16_t(-i);
+            ok = ok && b.ram[0x10100 + 4 * i] == (l >> 8) && b.ram[0x10101 + 4 * i] == (l & 0xff)
+                 && b.ram[0x10102 + 4 * i] == (r >> 8) && b.ram[0x10103 + 4 * i] == (r & 0xff);
+        }
+        check("enreg. : 16 échantillons en mémoire", ok, 1);
+        check("enreg. : RE effacé par le matériel", b.r8(0x01) & 0x10, 0);
+        check("enreg. : SNDINT revenu haut", b.x.sndint(), 1);
+        check("enreg. : rien au-delà de la fin", b.ram[0x10140], 0);
+        // Fin de trame avec le dernier octet reçu : 16ᵉ échantillon, mot droit, à
+        // 15·512 + 128 périodes.
+        check("enreg. : date de fin", b.edges.size() == 2 ? b.edges[1].date : -1,
+              (int64_t(15) * 512 + 128) * 320 / 1007);
+    }
+    // Arrêt par le CPU : la FIFO est vidée en mémoire ([B] Sound.6).
+    {
+        Bench b;
+        b.x.adcInput = [](int64_t, int16_t& l, int16_t& r) { l = 0x1234; r = 0x5678; };
+        b.w8(0x35, 1); b.w16(0x32, 0x0007); b.w8(0x21, 0x40);
+        b.setFrame(0x10100, 0x10200, true);
+        b.w8(0x01, 0x90);
+        b.run(int64_t(2) * 512 * 320 / 1007 + 1);   // 2 échantillons = 8 octets en FIFO
+        check("vidange : rien en mémoire avant l'arrêt", b.ram[0x10100], 0);
+        b.w8(0x01, 0x80);
+        check("vidange : 8 octets écrits", b.ram[0x10100] == 0x12 && b.ram[0x10107] == 0x78, 1);
+        check("vidange : compteur", b.counter(), 0x10108);
+    }
+    // DMA lecture → DMA enregistrement (copie), 8 bits stéréo.
+    {
+        Bench b;
+        for (int i = 0; i < 32; ++i) b.ram[0x10000 + i] = uint8_t(0xa0 + i);
+        b.w8(0x35, 1); b.w16(0x30, 0x0005);
+        b.w16(0x32, 0x0001);             // DMA enregistrement ← DMA lecture
+        b.w8(0x21, 0x00);
+        b.setFrame(0x10200, 0x10220, true);
+        b.setFrame(0x10000, 0x10020, false);
+        b.w8(0x01, 0x11);
+        b.run(40 * 128);
+        bool ok = true;
+        for (int i = 0; i < 32; ++i) ok = ok && b.ram[0x10200 + i] == uint8_t(0xa0 + i);
+        check("copie DMA → DMA : octets identiques", ok, 1);
+        check("copie DMA → DMA : enregistrement fini", b.x.recording(), 0);
+    }
+}
+
+// ---- DSP ↔ Crossbar par SSI -------------------------------------------------------------
+namespace enc {
+constexpr uint32_t movepImm(int pp) { return 0x084080 | 0x8000 | 0x34 << 8 | uint32_t(pp & 0x3f); }
+constexpr uint32_t movepReg(bool toPp, int reg, int pp) {
+    return 0x084000 | (toPp ? 0x8000u : 0u) | uint32_t(reg & 0x3f) << 8 | uint32_t(pp & 0x3f);
+}
+constexpr uint32_t jclrPp(int pp, int bit) { return 0x0a8080 | uint32_t(pp & 0x3f) << 8 | uint32_t(bit & 31); }
+constexpr uint32_t jmp(int a) { return 0x0c0000 | uint32_t(a & 0xfff); }
+}  // namespace enc
+
+void loadCopyProgram(Dsp56001& d) {
+    // Recopie RX → TX : CRA WL = 16 bits, CRB TE + RE, mode normal ; attente de RDF
+    // (SR bit 7, [B] UM § 11.3.2.3), lecture de RX, écriture dans TX, boucle.
+    const uint32_t prog[] = {
+        enc::movepImm(0x2c), 0x004000,
+        enc::movepImm(0x2d), 0x003000,
+        enc::jclrPp(0x2e, 7), 0x000004,
+        enc::movepReg(false, dsp56k::DSP_REG_A, 0x2f),
+        enc::movepReg(true, dsp56k::DSP_REG_A, 0x2f),
+        enc::jmp(4),
+    };
+    uint16_t at = 0;
+    for (uint32_t w : prog) d.poke(Dsp56001::P, at++, w);
+}
+
+void testDspLink() {
+    Bench b;
+    Dsp56001 dsp;
+    dsp.skipBootstrap();
+    loadCopyProgram(dsp);
+    b.x.attachDsp(&dsp, [&](int64_t date) { dsp.runUntil(uint64_t(date) * Dsp56001::kCyclesPerBusUnit); });
+    // Lecture 16 bits stéréo → réception DSP ; émission DSP → DMA enregistrement.
+    // Les deux sources sur 32 MHz, N = 2 : un mot toutes les 16 unités = 64 cycles DSP.
+    for (int i = 0; i < 32; ++i) {
+        const uint16_t w = uint16_t(0x1111 * (i % 15) + i);
+        b.ram[0x10000 + 2 * i] = uint8_t(w >> 8);
+        b.ram[0x10001 + 2 * i] = uint8_t(w);
+    }
+    b.w8(0x35, 1);
+    b.w16(0x30, 0x00d5);   // DSP : connecté, 32 MHz, sans handshake ; DMA : 32 MHz, sans handshake
+    b.w16(0x32, 0x009b);   // réception DSP ← DMA (connectée) ; DMA enregistrement ← DSP
+    b.w8(0x21, 0x40);
+    b.setFrame(0x10100, 0x10140, true);
+    b.setFrame(0x10000, 0x10040, false);
+    b.w8(0x01, 0x11);
+    b.run(30 * 128);
+    // Le mot émis au créneau k est celui reçu au créneau k-1 (l'émission précède la
+    // réception à date égale) ; le premier est le TX initial, nul.
+    bool ok = b.ram[0x10100] == 0 && b.ram[0x10101] == 0;
+    for (int i = 1; i < 32; ++i)
+        ok = ok && b.ram[0x10100 + 2 * i] == b.ram[0x10000 + 2 * (i - 1)]
+                && b.ram[0x10101 + 2 * i] == b.ram[0x10001 + 2 * (i - 1)];
+    check("SSI : DMA → DSP → DMA, mot pour mot", ok, 1);
+    check("SSI : enregistrement fini", b.x.recording(), 0);
+
+    // Handshake DMA lecture → DSP : après une demande (PC4), un seul mot passe par demande.
+    // À 25,175 MHz, puis à 32 MHz où Hatari décale de deux bits (constat sur le lecteur
+    // MPEG de nocrew, repris tel quel).
+    for (int clk32 = 0; clk32 < 2; ++clk32) {
+        Bench h;
+        Dsp56001 d2;
+        d2.skipBootstrap();
+        loadCopyProgram(d2);
+        h.x.attachDsp(&d2, [&](int64_t date) { d2.runUntil(uint64_t(date) * Dsp56001::kCyclesPerBusUnit); });
+        for (int i = 0; i < 64; ++i) h.ram[0x10000 + i] = uint8_t(i);
+        h.w8(0x35, 1);
+        h.w16(0x30, clk32 ? 0x0084 : 0x0080);   // DSP connecté ; DMA 25 ou 32 MHz, handshake
+        h.w16(0x32, 0x0080);   // réception DSP ← DMA, connectée, handshake ($8932 bits 6-4 = 0)
+        h.w8(0x21, 0x40);
+        h.setFrame(0x10000, 0x10040);
+        h.w8(0x01, 0x01);
+        // Mot k de la rampe : (2k) << 8 | (2k + 1) ; le DSP le reçoit cadré à gauche (WL 16).
+        auto word = [](int k) { return uint16_t((2 * k) << 8 | (2 * k + 1)); };
+        auto dspA1 = [&] {
+            d2.runUntil(uint64_t(h.t) * Dsp56001::kCyclesPerBusUnit);
+            return int64_t(d2.reg(dsp56k::DSP_REG_A1));
+        };
+        // Avant toute demande le flux est continu (2 mots par trame).
+        h.run(200);
+        const int64_t a0 = dspA1();
+        const int k0 = int(a0 >> 16) / 2;
+        check("handshake : flux continu avant la demande", a0, int64_t(word(k0)) << 8);
+        check("handshake : plusieurs mots déjà passés", k0 >= 2, 1);
+        h.x.dspSsiPlayRequest();               // le DSP réclame un mot (PC4)
+        h.run(1200);
+        const int64_t a1 = dspA1();
+        h.x.dspSsiPlayRequest();
+        h.run(1400);
+        const int64_t a2 = dspA1();
+        if (!clk32) {
+            check("handshake 25 MHz : un seul mot par demande", a1, int64_t(word(k0 + 1)) << 8);
+            check("handshake 25 MHz : mot suivant", a2, int64_t(word(k0 + 2)) << 8);
+        } else {
+            // Premier mot gaté : (0 << 2) + (mot >> 14) ; second : (précédent << 2) + …
+            const uint16_t s1 = uint16_t(word(k0 + 1) >> 14);
+            const uint16_t s2 = uint16_t((word(k0 + 1) << 2) + (word(k0 + 2) >> 14));
+            check("handshake 32 MHz : décalage de deux bits (1)", a1, int64_t(s1) << 8);
+            check("handshake 32 MHz : décalage de deux bits (2)", a2, int64_t(s2) << 8);
+        }
+        // Continu, 1 200 unités de plus auraient vidé la trame (fin à $10040).
+        check("handshake : flux tenu", h.counter(), 0x10020);
+    }
+}
+
+// Handshake sans aucun appel manuel au DSP : il n'avance que lorsque le Crossbar le
+// synchronise (comme dans la machine, hors accès hôte et VBL). Le programme réclame un mot
+// (PC4), attend RDF, lit RX, recommence. Chaque créneau doit synchroniser le DSP AVANT de
+// lire le drapeau de demande, sinon la demande suivante n'est jamais vue (relecture
+// 2026-12-04 : ~1 mot par trame vidéo dans la machine, ici 1 mot en tout).
+void testDspHandshakeLazy() {
+    Bench h;
+    Dsp56001 d;
+    d.skipBootstrap();
+    const uint32_t prog[] = {
+        enc::movepImm(0x2c), 0x004000,          // CRA : WL 16 bits
+        enc::movepImm(0x2d), 0x003000,          // CRB : TE + RE
+        enc::movepImm(0x23), 0x000010,          // PCDDR : PC4 en sortie (handshake)
+        enc::movepImm(0x25), 0x000010,          // 6 : PCD bit 4 = demande d'un mot
+        enc::jclrPp(0x2e, 7), 0x000008,         // 8 : attendre RDF
+        enc::movepReg(false, dsp56k::DSP_REG_A, 0x2f),   // 10 : lire RX
+        enc::jmp(6),
+    };
+    uint16_t at = 0;
+    for (uint32_t w : prog) d.poke(Dsp56001::P, at++, w);
+    int syncs = 0;
+    h.x.attachDsp(&d, [&](int64_t date) {
+        ++syncs;
+        d.runUntil(uint64_t(date) * Dsp56001::kCyclesPerBusUnit);
+    });
+    for (int i = 0; i < 0x400; ++i) h.ram[0x10000 + i] = uint8_t(i);
+    h.w8(0x35, 1);
+    h.w16(0x30, 0x0080);   // DSP connecté ; DMA 25 MHz, handshake
+    h.w16(0x32, 0x0080);   // réception DSP ← DMA, connectée, handshake
+    h.w8(0x21, 0x40);
+    h.setFrame(0x10000, 0x10400);
+    h.w8(0x01, 0x01);
+    h.run(2000);
+    const uint32_t c0 = h.counter();
+    h.run(12000);
+    const uint32_t c1 = h.counter();
+    // 25,175 MHz / 256 / 2 = 49,2 kHz stéréo : une trame de deux créneaux toutes les
+    // ~163 unités, donc ~122 créneaux en 10 000 unités, un mot de 16 bits par demande et
+    // par créneau (mesuré : 120 mots ; 0 avant la correction).
+    check("handshake paresseux : le DMA avance mot après mot", (c1 - c0) >= 2 * 100, 1);
+    check("handshake paresseux : pas plus d'un mot par créneau", (c1 - c0) <= 2 * 124, 1);
+}
+
+// ---- Registres, décodage, microwire, reset du codec ---------------------------------------
+void testRegisters() {
+    Bench b;
+    check("décodage $8913", Crossbar::decodes(0xff8913), 1);
+    check("décodage $8914 (bus error)", Crossbar::decodes(0xff8914), 0);
+    check("décodage $8926 (bus error)", Crossbar::decodes(0xff8926), 0);
+    check("décodage $8943", Crossbar::decodes(0xff8943), 1);
+    check("décodage $8944 (bus error)", Crossbar::decodes(0xff8944), 0);
+    check("reset $8900", b.r8(0x00), 0x05);
+    check("reset $893C", b.r8(0x3c) << 8 | b.r8(0x3d), 0x2401);
+    check("octet pair $8902", b.r8(0x02), 0xff);
+    b.w8(0x22, 0x12); b.w8(0x23, 0x34);
+    check("microwire $8922 relu 0", b.r8(0x22) | b.r8(0x23), 0);
+    b.t = 100;
+    b.w8(0x24, 0x0f); b.w8(0x25, 0xf0);
+    check("$8924 inversé", b.r8(0x24) << 8 | b.r8(0x25), 0xf00f);
+    b.run(104);
+    check("$8924 rétabli après 4 unités", b.r8(0x24) << 8 | b.r8(0x25), 0x0ff0);
+    // Jeu enregistrement / lecture des registres de trame.
+    b.setFrame(0x123456, 0x234567, false);
+    b.setFrame(0x0a0b0c, 0x0d0e0f, true);
+    check("début enregistrement (pair)", b.r8(0x07), 0x0c);
+    check("fin enregistrement (bit 0 effacé)", b.r8(0x13), 0x0e);
+    b.w8(0x01, 0x00);
+    check("début lecture", b.r8(0x03) << 16 | b.r8(0x05) << 8 | b.r8(0x07), 0x123456);
+    // Reset du codec par le bit 3 de $8937.
+    b.w16(0x30, 0x1234); b.w16(0x32, 0x5678); b.w8(0x35, 3); b.w8(0x39, 0x88);
+    b.w8(0x37, 0x0b);
+    check("reset codec : $8930", b.r8(0x30) | b.r8(0x31), 0);
+    check("reset codec : $8935", b.r8(0x35), 0);
+    check("reset codec : $8939", b.r8(0x39), 0);
+    check("reset codec : $8937 garde le bit 3", b.r8(0x37), 0x08);
+    // GPIO : latches.
+    b.w8(0x41, 0x07); b.w8(0x43, 0x05);
+    check("GPIO", b.x.gpioDirection() << 8 | b.x.gpioData(), 0x0705);
+}
+
+// ---- Rendu : additionneur, gain, atténuation, mutisme, haut-parleur ----------------------
+void testRender() {
+    Bench b;
+    for (int i = 0; i < 8; ++i) { b.ram[0x10000 + 4 * i] = 0x40; b.ram[0x10002 + 4 * i] = 0xc0; }
+    b.w8(0x35, 1); b.w16(0x30, 0x0005); b.w8(0x21, 0x40);
+    b.w8(0x37, 0x02);                // additionneur : matrice seule
+    b.setFrame(0x10000, 0x10020);
+    b.w8(0x01, 0x03);                // en boucle : le DAC reste à (+0,5, -0,5)
+    b.run(1024);
+    std::vector<float> st(2 * 8);
+    // Fenêtre [128, 1024) : DAC = (+0,5, -0,5) tenu.
+    b.x.render(st.data(), nullptr, 8, 128, 1024);
+    checkNear("rendu : gauche", st[0], 0.5, 1e-4);
+    checkNear("rendu : droite", st[1], -0.5, 1e-4);
+    // Atténuation gauche 15 (-22,5 dB), droite 0.
+    b.w16(0x3a, 0x0f00);
+    b.run(2048);
+    std::vector<float> st2(2 * 4);
+    b.x.render(st2.data(), nullptr, 4, 1024, 1024 + 4 * 64);
+    checkNear("rendu : atténuation 15", st2[0], 0.5 * 4915.0 / 65536.0, 1e-4);
+    // PSG par l'ADC (gain 15 à gauche, × 43691/16384) additionné, matrice coupée.
+    b.w16(0x3a, 0x0000);
+    b.w8(0x37, 0x01); b.w8(0x38, 0x03); b.w8(0x39, 0xf0);
+    const float ym[4] = {0.1f, 0.1f, 0.1f, 0.1f};
+    b.x.render(st2.data(), ym, 4, 2048, 2048 + 256);
+    checkNear("rendu : PSG gain 15", st2[0], 0.1 * 43691.0 / 16384.0 * 65535.0 / 65536.0, 1e-4);
+    checkNear("rendu : PSG gain 0", st2[1], 0.1 * 3276.0 / 16384.0 * 65535.0 / 65536.0, 1e-4);
+    // Haut-parleur : mono, coupé par XSPKON.
+    b.x.render(st2.data(), ym, 4, 2304, 2560, Crossbar::Output::Speaker);
+    checkNear("haut-parleur : mono", st2[0], st2[1], 1e-6);
+    b.x.setSpeakerGate(true);
+    b.x.render(st2.data(), ym, 4, 2560, 2816, Crossbar::Output::Speaker);
+    checkNear("haut-parleur coupé", st2[0], 0.0, 1e-9);
+    b.x.render(st2.data(), ym, 4, 2816, 3072, Crossbar::Output::Headphone);
+    check("casque : non coupé", st2[0] != 0.0f, 1);
+    // Chemin de production (neost::mixEmulatedFrame) : la sortie choisie par l'hôte est
+    // celle rendue ; haut-parleur coupé par XSPKON, casque intact (relecture du 2026-12-04).
+    {
+        Bench p;                                   // DAC tenu à (+0,5, +0,5)
+        for (int i = 0; i < 8; ++i) { p.ram[0x10000 + 4 * i] = 0x40; p.ram[0x10002 + 4 * i] = 0x40; }
+        p.w8(0x35, 1); p.w16(0x30, 0x0005); p.w8(0x21, 0x40);
+        p.w8(0x37, 0x02);
+        p.setFrame(0x10000, 0x10020);
+        p.w8(0x01, 0x03);
+        p.run(2048);
+        YM2149 psg;
+        neost::FrameMixBuffers mb;
+        neost::FalconAudio fa;
+        fa.crossbar = &p.x; fa.t0 = 1024; fa.t1 = 1024 + 256;
+        auto mix = [&](Crossbar::Output o) {
+            fa.output = uint8_t(o);
+            return neost::mixEmulatedFrame(psg, nullptr, false, 4, 48000, 256, mb, 1.0f, 1.0f, &fa)[0];
+        };
+        p.x.setSpeakerGate(false);
+        checkNear("production : haut-parleur ouvert", mix(Crossbar::Output::Speaker), 0.5, 1e-4);
+        p.x.setSpeakerGate(true);
+        checkNear("production : haut-parleur coupé par XSPKON", mix(Crossbar::Output::Speaker), 0.0, 1e-9);
+        checkNear("production : casque non coupé", mix(Crossbar::Output::Headphone), 0.5, 1e-4);
+    }
+    // Codec muet (p = 6) : tout est silencieux, PSG compris.
+    b.w8(0x35, 6);
+    b.x.render(st2.data(), ym, 4, 3072, 3328);
+    checkNear("muet", std::fabs(st2[0]) + std::fabs(st2[1]), 0.0, 1e-9);
+}
+
+// ---- Sauvegarde d'état : aller-retour au milieu d'une lecture ----------------------------
+void testSerialize() {
+    auto setup = [](Bench& b) {
+        for (int i = 0; i < 256; ++i) b.ram[0x10000 + i] = uint8_t(i * 7);
+        b.w8(0x35, 2); b.w16(0x30, 0x0001); b.w8(0x21, 0x00);
+        b.w8(0x00, 0x05);
+        b.setFrame(0x10000, 0x10100);
+    };
+    Bench a;
+    setup(a);
+    a.w8(0x01, 0x03);
+    a.run(3000);
+    std::vector<uint8_t> blob;
+    StateArchive s = StateArchive::saver(blob);
+    a.x.serialize(s);
+    Bench c;
+    c.ram = a.ram;
+    StateArchive l = StateArchive::loader(blob.data(), blob.size());
+    c.x.serialize(l);
+    check("état : chargé", l.ok() && l.consumed(), 1);
+    c.t = a.t;
+    check("état : compteur", c.counter(), a.counter());
+    check("état : prochain événement", c.x.nextEvent(), a.x.nextEvent());
+    a.edges.clear(); c.edges.clear();
+    a.run(20000); c.run(20000);
+    const auto da = a.x.pendingDac(), dc = c.x.pendingDac();
+    bool same = da.size() == dc.size();
+    for (size_t i = 0; same && i < da.size(); ++i)
+        same = da[i].date == dc[i].date && da[i].left == dc[i].left && da[i].right == dc[i].right;
+    check("état : mêmes paires DAC après reprise", same, 1);
+    check("état : mêmes fronts", a.edges.size(), c.edges.size());
+    std::vector<uint8_t> b2, b3;
+    StateArchive s2 = StateArchive::saver(b2), s3 = StateArchive::saver(b3);
+    a.x.serialize(s2); c.x.serialize(s3);
+    check("état : octets identiques après reprise", b2 == b3, 1);
+    // États forgés (relecture du 2026-12-04) : la fraction num/den du domaine 25 MHz se
+    // recalcule (8 MHz / 25,175 MHz = 320 / 1007), le repère reste près de now_.
+    const int64_t num = 320, den = 1007;
+    std::size_t at = 0;
+    for (; at + 16 <= blob.size(); ++at)
+        if (std::memcmp(blob.data() + at, &num, 8) == 0 && std::memcmp(blob.data() + at + 8, &den, 8) == 0) break;
+    check("état : fraction du domaine 25 MHz trouvée", at + 16 <= blob.size(), 1);
+    auto refused = [&](std::size_t off, int64_t v) {
+        std::vector<uint8_t> bad = blob;
+        std::memcpy(bad.data() + off, &v, 8);
+        Bench z;
+        StateArchive l2 = StateArchive::loader(bad.data(), bad.size());
+        z.x.serialize(l2);
+        return !l2.ok();
+    };
+    if (at + 16 <= blob.size()) {
+        check("état forgé : den de 2^60 refusé", refused(at + 8, int64_t(1) << 60), 1);
+        check("état forgé : num de 2^62 refusé", refused(at, int64_t(1) << 62), 1);
+        // epoch, ticks, num, den : le repère précède ticks.
+        check("état forgé : repère 2^31 unités en arrière refusé", refused(at - 16, -(int64_t(1) << 31)), 1);
+    }
+}
+
+}  // namespace
+
+int testCrossbar() {
+    g_failures = 0;
+    testRates();
+    testPlay16();
+    testPlay8();
+    testLines();
+    testRecord();
+    testDspLink();
+    testDspHandshakeLazy();
+    testRegisters();
+    testRender();
+    testSerialize();
+    return g_failures;
+}

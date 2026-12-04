@@ -19,6 +19,7 @@
 #include "io/Mfp.hpp"
 #include "io/GemdosHd.hpp"
 #include "io/Scc.hpp"
+#include "io/Dsp56001.hpp"
 
 #include <cstdio>
 #include <cstdlib>      // getenv/strtol (diags sous variable d'environnement)
@@ -79,6 +80,7 @@ struct CpuState {
     HeatMap*    heat         = nullptr;   // carte de chaleur (nullptr = détachée)
     std::unique_ptr<HeatExecState> heatExec;
     bool        megaSteAccessHit = false; // valeur choisie avant le cycle et la DMA
+    bool        fpu68881     = false;     // TT/Falcon : MC68881 au lieu du MC68882 (setFpu68881)
     uint16_t    megaSteAccessValue = 0;
     bool        blitterRmw   = false;     // verrou transitoire TAS mémoire
     bool        blitterBusAccess = false;
@@ -331,7 +333,16 @@ public:
         const bool tt = g_cur->bus->machine == MachineType::Tt;
         // [B] Atari TT030 Computer Field Service Manual C302483-001 rév. B,
         // §2.2.2 : coprocesseur MC68882 à 32 MHz, ID 1.
-        setCPModel(tt ? moira::CPModel::M68882 : moira::CPModel::NONE);
+        // [B] Atari Falcon030 Service Guide C303062-001 § 1 : « Optional MC68881/MC68882
+        // Coprocessor running at 16 MHz » ; peuplée sur demande (--fpu), MC68882 retenue.
+        // [B] Atari TT030 Hardware Reference Manual, juin 1990, § II.2 (p. 6 du PDF) : « The TT
+        // includes a socketed Motorola MC68881 […] can be removed and replaced with the hardware
+        // compatible MC68882 » ; le Field Service Manual (rév. B, plus tardif) décrit la 68882 de
+        // série : défaut 68882, 68881 sur demande (setFpu68881). Moira les distingue par la
+        // taille des cadres FSAVE (MC68881/MC68882 UM : 24/56 octets au repos).
+        const bool falconFpu = g_cur->bus->machine == MachineType::Falcon && g_cur->bus->fpu.present;
+        const auto coprocessor = g_cur->fpu68881 ? moira::CPModel::M68881 : moira::CPModel::M68882;
+        setCPModel(tt || falconFpu ? coprocessor : moira::CPModel::NONE);
         setModel(machineHas68030(g_cur->bus->machine) ? moira::CPUModel::M68030 : moira::CPUModel::M68000);
         // [B] Atari TT030 Computer Field Service Manual C302483-001 rév. B, §2.2.1.
         // Le 68030 de production tourne à 32 MHz. L'ordonnanceur garde
@@ -765,9 +776,32 @@ public:
             // ROM et RAM accessibles sur 32 bits depuis le MC68030.
             if (addr < bus.ram.size() || addr - Bus::kTtRamBase < bus.ttRam.size()
                 || addr - bus.romBase < bus.romWindowSize()) return moira::DSACK_32;
-            // [F] Largeur MMIO provisoire ; à préciser périphérique par périphérique.
+            // [B] Atari TT030 Hardware Reference Manual, juin 1990, § V, p. 21-22 du PDF,
+            //     colonne « size » : « DW » pour la RAM, la ROM et la TT-RAM, « W » pour les
+            //     E/S ST et TT, la cartouche et le VME ; les ports « OB »/« EB » sont des
+            //     octets sur un port mot. Le nombre d'états d'attente n'y figure pas.
         }
         return moira::DSACK_16;
+    }
+
+    // Entrée CIIN du 68030 : le décodeur de la carte interdit le cache sur les E/S.
+    // [B] Atari, *TT030 Hardware Reference Manual*, juin 1990, § V « Memory, I/O, &
+    //     Interrupt Map », p. 21-22, colonne « cacheable » : oui pour la RAM ST, la ROM et
+    //     la TT-RAM ; non pour $00F00000-$00FFFFFF (E/S TT réservées, E/S ST et TT, dont la
+    //     cartouche en $FA0000-$FBFFFF), pour le VME en $FE000000-$FEFFFFFF et pour les mêmes
+    //     zones de l'image ST en $FF000000. [B] Schéma TT030/32 C301762-001 rév. G,
+    //     feuille 2 : XCIIN sort du MCU U206 vers le 68030 (feuille 1) et le VME (feuille 7).
+    // Falcon : aucun inhibit matériel. [B] Schéma Falcon030 rév. A (Atari Microsystems,
+    // 1992), feuille 11, lue sur image : la broche 122 (CIIN) du MC68LC030 est tirée au VCC
+    // par R200 (4,7 kΩ) ; rien ne la pilote. Seuls TT0/TT1 et la PMMU rendent une zone non
+    // cachable. Selon la relecture du 2026-12-04 (non retracé ici), TOS 4.04 pose un TT1
+    // avec CI sur $80000000-$FFFFFFFF : les E/S adressées en $FFFF8xxx échappent au cache,
+    // celles adressées en $00FF8xxx non, sur la machine comme ici.
+    bool ciin(moira::u32 addr) const override {
+        if (g_cur->bus->machine != MachineType::Tt) return false;
+        const moira::u32 top = addr >> 24;
+        if (top == 0x00 || top == 0xFF) return (addr & 0xFFFFFFu) >= 0xF00000u;
+        return top == 0xFE;
     }
 
     // Débogueur : watchpoint mémoire atteint (appelé par la couche dataflow de Moira
@@ -1171,6 +1205,25 @@ public:
         if (blitDiag)
             neost::log::err("[BLIRQ] iack level=%u clock=%lld\n", unsigned(level),
                             (long long)(g_cur->sched ? g_cur->sched->liveNow() : busOfClock(getClock())));
+        // Falcon030, niveau 6 : DSP puis MFP.
+        // [B] Atari Falcon030 Service Guide C303062-001 § 2.1.5.2 : le niveau 6
+        //     regroupe « MFP Interrupts and DSP » ; § 2.1.8.5 : le GAL U44 produit le
+        //     HACK du DSP (§ 2.3.11.1 : « interrupt acknowledge from the host ») et
+        //     « Mfp Interrupt Enable Out » (IEI du MFP) : c'est lui qui choisit qui
+        //     pose le vecteur. [B] DSP56000/DSP56001 User's Manual (Motorola 1990)
+        //     § 10.2.3.5 p. 10-25 et § 10.2.4.6 p. 10-27 : HACK avec HREQ assertée place
+        //     IVR sur le bus de données de l'hôte.
+        // [D] Ordre DSP avant MFP : Hatari newcpu.c:2922-2931 @ a03cd7c3. [F] L'ordre
+        //     réel du GAL U44 n'est pas écrit ; la DevDoc 1992-10-01 (Hardware.10, PDF
+        //     p. 21) ne classe que le périphérique d'extension, AVANT le MFP et le DSP.
+        //     Tranché par : les équations de U44, ou deux requêtes simultanées sur le fer.
+        if (level == 6 && g_cur->bus->dsp && g_cur->bus->dsp->hreq()) {
+            const int v = g_cur->bus->dsp->interruptVector();
+            if (g_cur->tracer) g_cur->tracer->onInterrupt(level, v);
+            neostUpdateIpl();
+            *vector = moira::u8(v);
+            return moira::IrqMode::USER;
+        }
         if (level == 6 && (g_cur->bus->mfp || g_cur->bus->mfpTt)) {
             // [B] TT030/32 C301762-001 rév. G feuille 6 : IEO du MFP-2
             // commande IEI du MFP-ST ; le MFP-2 a priorité à l'IACK.
@@ -1225,7 +1278,8 @@ void noteBlitterPreStart() {
     }
 }
 
-// Recalcule l'IPL présenté au CPU : MFP (6) > VBL (4) > HBL (2).
+// Recalcule l'IPL présenté au CPU : MFP (6) > VBL (4) > HBL (2) ; DSP (6) et SCC (5)
+// en plus sur Falcon, SCC (5) par le SCU sur Mega STE et TT.
 // `commit` (frontière d'instruction UNIQUEMENT) : pose aussi reg.ipl (valeur déjà
 // échantillonnée) pour que l'exception parte avant l'instruction suivante — cf.
 // NeostMoira::commitIpl.
@@ -1256,6 +1310,13 @@ void neostUpdateIpl(bool commit) {
         const bool tt = g_cur->bus->machine == MachineType::Tt;
         g_cur->bus->scu.syncState(mfp6, scc5, g_cur->vblPending, g_cur->hblPending, tt);
         lvl = g_cur->bus->scu.gatedLevel(tt);                            // plus haut niveau autorisé
+    } else if (g_cur->bus && g_cur->bus->machine == MachineType::Falcon) {
+        // [B] Atari Falcon030 Service Guide C303062-001 § 2.1.5.2 : 6 = MFP et DSP,
+        //     5 = SCC 85C30, 4 = VSYNC, 2 = HSYNC ; 7, 3 et 1 sur le bus d'extension.
+        //     Pas de SCU : le COMBO masque et code IPL0-2 lui-même.
+        if (g_cur->bus->dsp && g_cur->bus->dsp->hreq()) mfp6 = true;
+        const bool scc5 = g_cur->bus->scc && g_cur->bus->scc->irqActive();
+        lvl = mfp6 ? 6 : scc5 ? 5 : g_cur->vblPending ? 4 : g_cur->hblPending ? 2 : 0;
     } else {
         lvl = mfp6 ? 6 : g_cur->vblPending ? 4 : g_cur->hblPending ? 2 : 0;
     }
@@ -1834,6 +1895,9 @@ int64_t Cpu68k::cyclesIntoInstr() const {
 // pendant l'écriture $FF8E21) : busOfClock(c) garde la même valeur avant/après.
 void Cpu68k::flush030Caches() { state_->moira->flush030Caches(); }
 
+void Cpu68k::setFpu68881(bool mc68881) { state_->fpu68881 = mc68881; }
+bool Cpu68k::fpu68881() const { return state_->fpu68881; }
+
 void Cpu68k::setMegaSteSpeed(bool sixteenMhz) {
     if (machineHas68030(state_->bus->machine)) return;
     setBusSpeed(sixteenMhz);
@@ -1863,6 +1927,9 @@ bool Cpu68k::supervisorBusCycle() const {
 }
 
 bool Cpu68k::halted() const { return state_->moira->isHalted(); }
+bool Cpu68k::sleeping() const {
+    return state_->moira->isStopped() && !state_->moira->irqDeliverable();
+}
 
 // A42 — la dernière faute de groupe 0 (cf. Cpu68k.hpp § Fault). Le vecteur vient de
 // `grp0Vector`, latché par willExecute et ENCORE posé quand la faute a doublé.
@@ -1880,6 +1947,8 @@ void Cpu68k::updateIpl() {
     activate();
     neostUpdateIpl();
 }
+
+int Cpu68k::iplPin() const { return state_->moira ? state_->moira->getIPL() : 0; }
 
 namespace { bool raiseWindowDefers(); }   // définie plus bas (fenêtre d'échantillonnage IPL)
 namespace {

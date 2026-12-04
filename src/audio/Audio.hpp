@@ -83,6 +83,8 @@ public:
     // le gain de rattrapage LMC (×2) s'appliquait au YM des machines ST. Nul = legacy
     // (branche DMA active dès que dma_ existe).
     void setDmaGate(std::function<bool()> f) { dmaGate_ = std::move(f); }
+    // Falcon030 : fenêtre audio du Crossbar de la trame (Machine::falconAudio), nul ailleurs.
+    void setFalconSource(std::function<const neost::FalconAudio*()> f) { falconSource_ = std::move(f); }
 
 private:
     YM2149&     psg_;
@@ -107,6 +109,7 @@ private:
     // neost::pacing::AudioPacer (core/Pacing.hpp), partagé avec le web et l'Android.
     neost::pacing::AudioPacer pacer_;
     std::function<bool()> dmaGate_;      // cf. setDmaGate (nul = branche DMA dès que dma_ existe)
+    std::function<const neost::FalconAudio*()> falconSource_;   // cf. setFalconSource
     int                devLostFrames_ = 0; // trames depuis la détection « périphérique arrêté »
     uint32_t           latencyMs_ = 85;      // coussin visé en ms (cf. setLatencyMs) — lu par start()
     uint32_t           primeSamples_ = 4000; // coussin cible (≈ latence visée, ~85 ms) — amorçage + asservissement

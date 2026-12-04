@@ -16,6 +16,7 @@
 #include "core/HeatMap.hpp"
 #include "io/Fpu.hpp"
 #include "io/FalconNvram.hpp"
+#include "core/Videl.hpp"
 #include "io/TtRtc.hpp"
 #include "io/Scu.hpp"
 #include "io/StePads.hpp"
@@ -43,7 +44,19 @@ class Scc;
 class Ne2000;
 class Isp1160;
 class Scheduler;
+class Dsp56001;
+class Crossbar;
 #include "core/CartDevice.hpp"
+
+// Contrôleur IDE du Falcon vu par le Bus ($F00000-$F0003F, lot D). Le Bus ne sait
+// que router ; l'objet qui l'implémente répond aux octets de la plage.
+class FalconIdePort {
+public:
+    virtual uint8_t ideRead8(uint32_t addr) = 0;
+    virtual void ideWrite8(uint32_t addr, uint8_t v) = 0;
+protected:
+    ~FalconIdePort() = default;
+};
 // -----------------------------------------------------------------------------
 //  Plan mémoire de l'Atari ST (bus d'adresses 24 bits → 16 Mo adressables).
 //  Les constantes documentent le POURQUOI de chaque zone.
@@ -112,20 +125,20 @@ public:
     void setTtHdFloppy(bool enabled) { ttHdFloppy_ = enabled; }
     bool ttHdFloppy() const { return ttHdFloppy_; }
     void runTtSccDma();
+    // 5380 et cibles SCSI (cœur Ncr5380) avec le DMAC du TT. Le Falcon n'en prend que le cœur,
+    // derrière le DMA ST (Fdc::attachFalconScsi) : son DMAC reste au repos.
     TtScsi ttScsi;
-    void resetFalconIo();
+    // Remise à zéro des registres du Falcon. `cold` : mise sous tension (le bit 6 de
+    // $FF8007, démarrage à chaud, retombe) ; sinon bouton reset (il est gardé).
+    void resetFalconIo(bool cold = true);
+    // $FF8007, DS1287 et VIDEL dans l'état d'un Falcon (cf. Bus.cpp).
+    void serializeFalcon(StateArchive& ar);
     TtRtc& ttRtc() { return ttRtc_; }
     FalconNvram& falconNvram() { return falconNvram_; }
     uint8_t falconBusControl() const { return falconBusControl_; }
-    uint16_t falconVideoWord(uint8_t offset) const {
-        return uint16_t(falconVideo_[offset] << 8) | falconVideo_[uint8_t(offset + 1)];
-    }
-    bool falconUsesStPalette() const { return falconStPalette_; }
-    uint32_t falconPaletteArgb(uint8_t index) const {
-        const uint8_t* rgb = falconPalette_.data() + index * 4;
-        auto expand = [](uint8_t component) -> uint32_t { return component | (component >> 6); };
-        return 0xFF000000u | (expand(rgb[0]) << 16) | (expand(rgb[1]) << 8) | expand(rgb[3]);
-    }
+    // VIDEL du Falcon : registres $FF8200-$FF82FF et palette $FF9800 (lot A, core/Videl.hpp).
+    // Le moniteur suit $FF8006 (falconMonitorType) avant chaque usage.
+    Videl& videl() { videl_.setMonitor(Videl::Monitor(falconMonitorType())); return videl_; }
     uint16_t ttVideoMode() const { return uint16_t((ttVideoMode_[0] << 8) | ttVideoMode_[1]); }
     uint16_t ttVideoPalette(uint8_t index) const {
         const std::size_t off = std::size_t(index) * 2;
@@ -500,9 +513,34 @@ public:
     // alors les opcodes magiques de la cartouche système (cf. Cpu68k::run). Posé par
     // le frontend via GemdosHd::setDirectory. Cf. io/GemdosHd.hpp.
     GemdosHd* gemdos = nullptr;
-    // Contrôleur série SCC Z85C30 ($FF8C80-$FF8C87) — Mega STE uniquement. IRQ niv5
-    // vectorisée filtrée par le SCU. Posé par Machine (Mega STE et TT). Cf. io/Scc.hpp.
+    // Contrôleur série SCC Z85C30 ($FF8C80-$FF8C87) — Mega STE, TT et Falcon (cf.
+    // machineHasScc). IRQ niveau 5 vectorisée, filtrée par le SCU sur Mega STE et TT.
+    // Posé par Machine. Cf. io/Scc.hpp.
     Scc*     scc    = nullptr;
+    // DSP56001 du Falcon : port hôte $FFA200-$FFA207. Posé par Machine sur Falcon
+    // seulement. `dspSync` amène le DSP à l'instant de l'accès (Machine::syncDsp) ;
+    // `dspHostChanged` est appelé après chaque accès hôte (HREQ, tranches du
+    // Scheduler). Cf. io/Dsp56001.hpp.
+    Dsp56001* dsp = nullptr;
+    // Crossbar, DMA son et codec du Falcon ($FF8900-$FF8943, GPIO comprise). Posé par
+    // Machine sur Falcon seulement. Cf. core/Crossbar.hpp.
+    Crossbar* crossbar = nullptr;
+    std::function<void()> dspSync;
+    std::function<void()> dspHostChanged;
+    // Port IDE du Falcon ($F00000-$F0003F), hors de l'espace MMIO. Nul : la plage
+    // fait une bus error, comme avant l'existence du contrôleur (lot D).
+    FalconIdePort* falconIde = nullptr;
+    bool falconIdeSelect(uint32_t addr) const {
+        return falconIde && machine == MachineType::Falcon && addr >= 0xF00000u && addr <= 0xF0003Fu;
+    }
+    // Moniteur branché sur le Falcon : champ M1:M0 de $FF8006. [B] Falcon030 Toolkit
+    // Developer Documentation v1.1 (1993-02-01), Hardware.14-15, et DevDoc 1992-10-01
+    // PDF p. 26 (Hardware.15) : 00 ST mono, 01 ST couleur, 10 VGA, 11 TV ; broches 18-19
+    // du port vidéo « internally pulled high ». Position en bits 7-6 de $FF8006 :
+    // [D] Hatari stMemory.c:405-409 @ a03cd7c3.
+    enum class FalconMonitor : uint8_t { Mono = 0, Rgb = 1, Vga = 2, Tv = 3 };
+    FalconMonitor falconMonitor = FalconMonitor::Vga;
+    FalconMonitor falconMonitorType() const;
     // Carte réseau NE2000 sur le port cartouche (EtherNEC — extension NeoST).
     // Non nul + activée = les lectures dans $FA0000-$FBFFFF sont décodées comme
     // accès EtherNEC AVANT la ROM cartouche. Posé par Machine. Cf. io/Ne2000.hpp.
@@ -688,8 +726,15 @@ private:
     //  c'est un bus partagé sans schéma connu. Le forcer dans une table de
     //  premier-match serait le décrire faux.
     // =========================================================================
+    // Masque des profils (un bit par MachineType) sur lesquels une ligne PEUT répondre.
+    // Deux lignes ne se recouvrent que si leurs masques sont disjoints : le Falcon
+    // remplace des puces du STE aux mêmes adresses (VIDEL, Crossbar), et l'ordre des
+    // lignes ne doit pas plus trancher pour lui que pour les autres.
+    static constexpr uint8_t mbit(MachineType t) { return uint8_t(1u << unsigned(t)); }
+    static constexpr uint8_t kAllMachines = 0x3F;
     struct MmioSlot {
         uint32_t lo, hi;                          // plage INCLUSIVE
+        uint8_t  machines;                        // profils possibles (cf. mbit) ; claims affine
         // Porte : puce câblée + modèle de machine + parité d'adresse quand elle
         // compte (le RTC ne décode que les adresses IMPAIRES). Rendre false =
         // l'accès retombe sur la GLUE, exactement comme avant.
@@ -718,18 +763,23 @@ private:
     bool claimsMsteCtrl(uint32_t) const { return machine == MachineType::MegaSte; }
     bool claimsFpu     (uint32_t) const { return machine == MachineType::MegaSte && fpu.present; }
     bool claimsScu     (uint32_t) const { return machine == MachineType::MegaSte || machine == MachineType::Tt; }
-    bool claimsScc     (uint32_t) const { return (machine == MachineType::MegaSte || machine == MachineType::Tt) && scc; }
+    bool claimsScc     (uint32_t) const { return machineHasScc(machine) && scc; }
+    // Falcon030 : registres décodés par le COMBEL et le VIDEL hors des puces ST.
+    bool claimsFalcon  (uint32_t) const { return machine == MachineType::Falcon; }
+    bool claimsFalconNvram(uint32_t a) const { return machine == MachineType::Falcon && (a == 0xFF8961u || a == 0xFF8963u); }
+    bool claimsDsp     (uint32_t) const { return dsp && machineHasDsp(machine); }
+    bool claimsCrossbar(uint32_t a) const;
 
     // Handlers : les CORPS des anciennes branches, déplacés tels quels.
-    // [D] Hatari src/ioMem.c:434 et src/ioMemTabFalcon.c:139-154 @ 36a8acf0.
-    // Amorçage à 16 MHz en mode de bus Falcon.
-    uint8_t falconBusControl_ = 0x21;
+    // $FF8007, contrôle du bus. [B] Falcon030 DevDoc 1992-10-01, Hardware.10 (PDF p. 21,
+    // lu sur l'image) et Toolkit v1.1 (1993-02-01) Hardware.10 : « CPUCLK Set to 8MHz at
+    // reset, then set to 16MHz by TOS » → bit 0 à 0 au reset. [D] Hatari
+    // src/ioMemTabFalcon.c:139-154 @ a03cd7c3 : bit 5 = 1 bus Falcon, bit 6 = démarrage à
+    // chaud. [F] Bit 5 au reset (bus natif) : non documenté.
+    uint8_t falconBusControl_ = 0x20;
     TtRtc ttRtc_;
     FalconNvram falconNvram_;
-    bool falconStPalette_ = false;
-    std::array<uint8_t, 0x100> falconVideo_{};
-    std::array<uint8_t, 4> falconGpio_{};
-    std::array<uint8_t, 1024> falconPalette_{};
+    Videl videl_;
     void syncTtPaletteToSt(unsigned index);
     std::array<uint8_t, 512> ttPalette_{};
     std::array<uint8_t, 2> ttVideoMode_{};
@@ -757,6 +807,11 @@ private:
     uint8_t rdFpu    (uint32_t a);  void wrFpu    (uint32_t a, uint8_t v);
     uint8_t rdScu    (uint32_t a);  void wrScu    (uint32_t a, uint8_t v);
     uint8_t rdScc    (uint32_t a);  void wrScc    (uint32_t a, uint8_t v);
+    uint8_t rdFalconCfg(uint32_t a);    void wrFalconCfg(uint32_t a, uint8_t v);
+    uint8_t rdCrossbar(uint32_t a);     void wrCrossbar(uint32_t a, uint8_t v);
+    uint8_t rdFalconNvram(uint32_t a);  void wrFalconNvram(uint32_t a, uint8_t v);
+    uint8_t rdVidel(uint32_t a);        void wrVidel(uint32_t a, uint8_t v);
+    uint8_t rdDsp    (uint32_t a);  void wrDsp    (uint32_t a, uint8_t v);
 
 public:
     // Contrôle de COHÉRENCE de la table, appelable sans machine (cf.
@@ -772,8 +827,9 @@ public:
     struct MmioRange { uint32_t lo, hi; const char* name; };
     static std::vector<MmioRange> mmioRanges();
     // Blocs que mmioRead8/mmioWrite8 décodent HORS de la table pour la machine
-    // courante : palette et mode vidéo TT, SCSI et son DMA, DMA SCC, RTC, Videl,
-    // NVRAM…, et le registre « gamecart » du STE ($FF9000). Vide sur ST, Mega ST et
+    // courante : palette et mode vidéo TT, SCSI et son DMA, DMA SCC, RTC, DIP du
+    // Falcon, et le registre « gamecart » du
+    // STE ($FF9000). Vide sur ST, Mega ST et
     // Mega STE. Pour l'affichage seulement (carte de
     // chaleur) ; tenue à jour avec le décodage qu'elle décrit (Bus.cpp, juste avant
     // mmioRead8). `name` court, `longName` pour l'interface.

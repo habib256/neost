@@ -119,6 +119,10 @@ public:
     void setBusSpeed(bool sixteenMhz);
     void setMegaSteSpeed(bool sixteenMhz);
     bool megaSte16Mhz() const;
+    // Coprocesseur du TT et du Falcon : MC68882 (défaut) ou MC68881. Configuration, pas état
+    // (Moira sérialise son modèle) ; prise au prochain reset (selectMachineModel).
+    void setFpu68881(bool mc68881);
+    bool fpu68881() const;
     void flush030Caches();   // modifications mémoire par le pilote GEMDOS hôte
 
     // Bit S du SR : vrai si le CPU est en mode superviseur. Consulté par le Bus
@@ -132,6 +136,9 @@ public:
     // « tourne encore » — Hatari, lui, quitte avec un code non nul sous --run-vbls
     // (gui-sdl/dlgHalt.c:66-71).
     bool halted() const;
+    // En STOP sans IRQ livrable : aucune instruction ne peut s'exécuter avant qu'un
+    // événement de l'ordonnanceur ne change l'IPL (pas-à-pas du débogueur).
+    bool sleeping() const;
 
     // A42 (2026-08-30) — CE QUI A GELÉ LA MACHINE. Un halt sans son adresse ne se
     // diagnostique pas : c'est ce qui a fait passer « No Cooper haltait en Mega ST »
@@ -214,6 +221,9 @@ public:
     // Recalcule l'IPL présenté au 68000 à partir de l'état des sources
     // (MFP niveau 6, VBL niveau 4). À appeler après tout changement d'IRQ.
     void updateIpl();
+    // Niveau présent sur la broche IPL du cœur (après le délai éventuel) : tests et
+    // débogueur.
+    int iplPin() const;
 
     // Comme updateIpl(), mais l'IPL est COMMITTÉ : la valeur est posée à la fois sur
     // la broche ET dans le registre échantillonné (reg.ipl), comme si le poll IPL de

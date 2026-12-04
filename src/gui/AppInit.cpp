@@ -520,6 +520,8 @@ int appInit(App& A, int argc, char** argv) {
                                           machType0);   // RAM + cœur + modèle (cfg, ajusté au TOS)
     Machine& machine = *A.machine;
     if (machType0 == MachineType::Tt) machine.setTtRamSize(std::size_t(cfg.ttRamMiB) << 20);
+    machine.bus.setTtHdFloppy(!cfg.ttFloppyDd);
+    A.hardwareOptionsApply();   // coprocesseur et moniteur du Falcon, avant le résumé ci-dessous
     A.rewind.setEnabled(cfg.rewind || A.rewindAt > 0);
     if (neost::log::verbose())
         std::fprintf(stderr, "[main] CPU core: %s | machine: %s | RAM: %s\n",
@@ -597,11 +599,17 @@ int appInit(App& A, int argc, char** argv) {
             std::fprintf(stderr, "[main] ACSI: %d partition(s)\n", machine.fdc.acsiPartitionCount());
         else if (!ok) cfg.acsi.clear();        // image invalide → idem
     }
-    if (machine.machineType() == MachineType::Tt && !cfg.scsi.empty()) {
+    const bool scsiPort = machine.machineType() == MachineType::Tt || machineHasDmaScsi(machine.machineType());
+    if (scsiPort && !cfg.scsi.empty()) {
         if (machine.bus.ttScsi.mount(A.resolvePath(cfg.scsi)))
             std::fprintf(stderr, "[main] SCSI: %d partition(s)\n", machine.bus.ttScsi.partitionCount());
         else cfg.scsi.clear();
     }
+    for (int id = 1; scsiPort && id < TtScsi::kInitiatorId; ++id) {
+        auto& key = cfg.scsiIds[size_t(id)];
+        if (!key.empty() && !machine.bus.ttScsi.mount(A.resolvePath(key), id)) key.clear();
+    }
+    A.falconIdeApply();
     A.usatanApply();
     // Modem Hayes (modem= dans neost.cfg) : commandes AT sur l'USART → pont TCP.
     // Branché, comme le reste du réseau, par applyPeripherals ci-dessous.
@@ -658,8 +666,8 @@ int appInit(App& A, int argc, char** argv) {
     machine.mfp.setColorMonitor(!cfg.mono);   // moniteur mémorisé (avant le reset)
     machine.fdc.setFastFdc(cfg.fastfdc);      // FDC rapide mémorisé (accès disque ÷10)
     machine.bus.stePadsWired = cfg.stePads;   // ports DB15 du STE (repos par défaut)
-    // Socket MC68881 (Mega STE uniquement, cf. Fpu.hpp) : sonde + trapping.
-    machine.bus.setFpuPresent(cfg.fpu && machType0 == MachineType::MegaSte);
+    // Socket MC68881 du Mega STE (cf. Fpu.hpp), coprocesseur du TT et du Falcon.
+    A.hardwareOptionsApply();   // coprocesseur et moniteur du Falcon
     machine.reset();
     loadRtcFromConfig(machine, cfg);                 // horloge Mega : reprise neost.cfg + pont hôte
     // rom= ne retient QUE ce qui a été chargé (A.hwValid, posé par le loadTos réussi
@@ -714,6 +722,7 @@ int appInit(App& A, int argc, char** argv) {
     // doublait le YM (clipping) et l'état microwire d'une session STE colorait le ST.
     // Prédicat DYNAMIQUE : suit les reconfigure à chaud (applyConfig).
     audio.setDmaGate([&machine] { return machineHasDmaSound(machine.machineType()); });
+    audio.setFalconSource([&machine] { return machine.falconAudio(); });
     // Modèle « push » (Phase C) : on ARME l'horodatage des écritures PSG et des transitions
     // PLAY/STOP du son DMA (cycle CPU dans la trame) ; produceFrame (après runFrame) les
     // rejoue au bon instant et draine chaque trame — contrat de Machine::armAudioClocks.

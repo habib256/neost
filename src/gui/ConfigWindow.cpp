@@ -176,7 +176,9 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
     if (!ui.pendInit) {
         ui.pendMachine = cfg.machine; ui.pendMem = cfg.mem;
         ui.pendRom = cfg.rom;         ui.pendFpu = cfg.fpu;
+        ui.pendFpuModel = cfg.fpuModel;
         ui.pendTtRamMiB = cfg.ttRamMiB;
+        ui.pendTtFloppyDd = cfg.ttFloppyDd;
         ui.pendQuartz = cfg.quartz;
         ui.pendInit = true;
     }
@@ -279,17 +281,34 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         if (!ui.romAutoNote.empty())
             ImGui::TextColored(ImVec4(.5f, .85f, 1.f, 1.f), ICON_FA_INFO_CIRCLE " %s", ui.romAutoNote.c_str());
         ImGui::Separator();
-        // Le socket MC68881 n'existe QUE sur Mega STE (cf. Fpu.hpp) ; ailleurs il n'y a
-        // rien à peupler et « not found » est le comportement fidèle.
-        ImGui::BeginDisabled(ui.pendMachine != "megaste");
-        ImGui::Checkbox("Populate the MC68881 FPU socket", &ui.pendFpu);
+        // Socket MC68881 du Mega STE (cf. Fpu.hpp), coprocesseur facultatif du Falcon
+        // (--fpu du headless) ; le TT a toujours le sien. Ailleurs il n'y a rien à
+        // peupler et « not found » est le comportement fidèle.
+        const bool fpuSocket = ui.pendMachine == "megaste" || ui.pendMachine == "falcon";
+        ImGui::BeginDisabled(!fpuSocket);
+        ImGui::Checkbox(ui.pendMachine == "falcon" ? "Populate the FPU socket (Falcon030)"
+                                                   : "Populate the MC68881 FPU socket", &ui.pendFpu);
         ImGui::EndDisabled();
-        if (ui.pendMachine != "megaste")
-            ImGui::TextDisabled("(FPU socket: Mega STE only)");
+        if (!fpuSocket && ui.pendMachine != "tt")
+            ImGui::TextDisabled("(FPU socket: Mega STE and Falcon030 only)");
+        // Modèle du coprocesseur du 68030 : MC68882 par défaut, MC68881 au choix.
+        if (ui.pendMachine == "tt" || ui.pendMachine == "falcon") {
+            ImGui::BeginDisabled(ui.pendMachine == "falcon" && !ui.pendFpu);
+            if (ImGui::RadioButton("MC68882##fpu", ui.pendFpuModel != "68881")) ui.pendFpuModel = "68882";
+            ImGui::SameLine();
+            if (ImGui::RadioButton("MC68881##fpu", ui.pendFpuModel == "68881")) ui.pendFpuModel = "68881";
+            ImGui::EndDisabled();
+        }
         ImGui::Separator();
         // Quartz maître (core/Pacing.hpp) : change le rapport CPU/MFP, la cadence réelle et
         // l'audio, pas le compte des cycles. Défaut PAL : toutes les références y sont prises.
         ImGui::TextDisabled("Master quartz");
+        // Le TT n'a qu'un oscillateur de 32,215905 MHz (Machine::resolveQuartz) : le
+        // choix ne s'applique pas à ce profil.
+        if (ui.pendMachine == "tt") {
+            ImGui::TextWrapped("TT030: single 32.215905 MHz oscillator, whatever the "
+                               "ROM region. The choice below applies to ST models.");
+        }
         {
             static const char* qids[] = { "pal", "32042", "32216", "auto" };
             static const char* qlabels[] = { "32.084988 MHz (PAL, default)",
@@ -327,6 +346,12 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
             ImGui::RadioButton("None", &ui.pendTtRamMiB, 0);
             ImGui::RadioButton("4 MB##tt", &ui.pendTtRamMiB, 4);
             ImGui::RadioButton("16 MB##tt", &ui.pendTtRamMiB, 16);
+            // Lecteur de disquette : HD 1,44 Mo avec l'AJAX (défaut) ou DD 720 Ko des
+            // premiers TT (docs/TT_BRINGUP.md, « Lecteur de disquette DD ou HD »).
+            ImGui::Separator();
+            ImGui::TextDisabled("Floppy drive");
+            if (ImGui::RadioButton("1.44 MB HD (AJAX)", !ui.pendTtFloppyDd)) ui.pendTtFloppyDd = false;
+            if (ImGui::RadioButton("720 KB DD (early TT)", ui.pendTtFloppyDd)) ui.pendTtFloppyDd = true;
             break;
         }
         ImGui::Separator();
@@ -465,6 +490,25 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
 
     case kCfgScreen: {
         ImGui::TextDisabled("Atari monitor");
+        // Falcon : quatre moniteurs, lus par TOS sur les straps M1:M0 de $FF8006.
+        if (ui.machine && ui.machine->machineType() == MachineType::Falcon) {
+            const std::string cur = !ui.color ? "mono" : ui.cfg->falconMonitor;
+            static const char* const fids[] = { "vga", "rgb", "tv", "mono" };
+            static const char* const flabels[] = { "VGA", "RGB (SC1224-type)", "TV (RF/composite)",
+                                                   "Mono (SM124-type)" };
+            for (int i = 0; i < 4; ++i)
+                if (ImGui::RadioButton(flabels[i], cur == fids[i]) && cur != fids[i])
+                    ui.reqFalconMonitor = fids[i];
+            ImGui::TextDisabled("(changing the monitor restarts the machine)");
+            ImGui::Separator();
+            if (ImGui::Checkbox("Auto zoom (adaptive framing)", &A.autoZoom)) ui.cfgDirty = true;
+            ImGui::Separator();
+            ImGui::TextDisabled("CRT look");
+            bool crtChanged = false;
+            drawCrtControls(A, crtChanged);
+            if (crtChanged) ui.cfgDirty = true;
+            break;
+        }
         const bool tt = ui.machine && ui.machine->machineType() == MachineType::Tt;
         if (ImGui::RadioButton(tt ? "VGA (color)" : "Color (low/medium res)", ui.color))
             ui.reqMonitor = 1;
@@ -1138,7 +1182,9 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
     if (ui.pendMachine != cfg.machine) ++pending;
     if (ui.pendMem     != cfg.mem)     ++pending;
     if (ui.pendTtRamMiB != cfg.ttRamMiB) ++pending;
+    if (ui.pendTtFloppyDd != cfg.ttFloppyDd) ++pending;
     if (ui.pendFpu     != cfg.fpu)     ++pending;
+    if (ui.pendFpuModel != cfg.fpuModel) ++pending;
     if (ui.pendQuartz  != cfg.quartz)  ++pending;
     if (!sameRom(ui.pendRom, cfg.rom, A.exeDir)) ++pending;
     if (pending > 0) {

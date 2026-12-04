@@ -32,6 +32,10 @@
 #include "io/MidiAcia.hpp"
 #include "io/GemdosHd.hpp"
 #include "io/Scc.hpp"
+#include "io/FalconIde.hpp"
+#include "io/Dsp56001.hpp"
+#include "core/Crossbar.hpp"
+#include "core/AudioMix.hpp"
 #include "io/Ne2000.hpp"
 #include "io/UltraSatan.hpp"
 #include "io/Isp1160.hpp"
@@ -70,7 +74,8 @@ public:
     static int mfpPhaseForSeed(uint32_t seed);
     // Option « quartz » : « pal » (défaut), « 32042 », « 32216 » (alias « ntsc-stf »,
     // « ntsc-ste »), ou « auto » = quartz de la machine et de la région de la ROM (en-tête
-    // TOS, cf. Machine.cpp). Faux si `spec` est inconnu (`out` intact).
+    // TOS, cf. Machine.cpp). Faux si `spec` est inconnu (`out` intact). Le TT a un seul
+    // oscillateur : toute valeur connue y donne « 32216 ».
     static bool resolveQuartz(const std::string& spec, MachineType machine,
                               const std::string& romPath, neost::pacing::Quartz& out);
 
@@ -130,6 +135,13 @@ public:
         psg.setPortALineSink(s);
         if (s) s(psg.portALines());
     }
+    // Ring Indicator du port Modem 2 (canal B du SCC) du TT, vu par GPIP3 du MFP2.
+    // [B] Atari, TT030 Hardware Reference Manual, juin 1990, § V p. 30 du PDF : « GPIP3 Ring
+    //     Indicator (SCC B) ». [B] Schéma TT030/32 C301762-001 rév. G, feuille 6 : XBRIRQ entre
+    //     sur IO3 de U607 (feuille 9 : récepteur 1489, inverseur) ; la sonnerie tire la ligne à 0.
+    //     La note du § III.4 (p. 14 du PDF, « bit 6 of the MFP-2 ») contredit la table et le
+    //     schéma : IO6 porte XRTCIRQ. Sans effet hors TT.
+    void setTtRingIndicator(bool ringing);
     // Imprimante Centronics : capture les octets du port parallèle (PSG port B, émis sur
     // FRONT de strobe) dans un fichier hôte (ajout binaire). Chemin vide = désactive.
     // Active aussi le handshake BUSY (GPIP0) à la Hatari (cf. ctor). Un refus
@@ -144,17 +156,21 @@ public:
     void reset() {
         abortParked_();   // une instruction garée (blit HOG) est coupée par le reset
         cpu.heatNewEpoch();   // carte de chaleur : une nouvelle chronologie commence
-        if (machineType_ == MachineType::Falcon) bus.resetFalconIo();
+        if (machineType_ == MachineType::Falcon) bus.resetFalconIo(/*cold=*/false);
         if (machineType_ == MachineType::Tt) {
             bus.resetTtIo();
             mfpTt.reset();
         }
         psg.reset(); dmasnd.reset(/*cold=*/false); mfp.reset();
+        applyDspReset();           // Falcon : port A du PSG au repos → DSP tenu en reset
+        if (bus.crossbar) { xbar.reset(); xbar.setSpeakerGate(true); }   // XSPKON = IOA6 au repos
         shifter.reset();           // Video_Reset : scroll/linewidth/offset différé STE, glue
         fdc.reset(/*cold=*/false); // FDC_Reset : commande/DMA en vol annulés
         blitter.reset();           // Blitter_Reset : blit en vol annulé, BUSY retombe
         ikbd.resetHw();            // IKBD_Reset (chaud) : SCI + modes aux défauts, $F1 différé
         bus.megaSteReset(); cpu.setMegaSteSpeed(false); bus.fpu.reset(); bus.scu.reset(/*cold=*/false, machineType_ == MachineType::Tt);
+        // Port A du PSG au repos ($FF) : IOA7 haut, RESET- des unités IDE tenue.
+        if (machineType_ == MachineType::Falcon) ide.setResetLine(true);
         gemdos.reset();    // ferme les fichiers HD GEMDOS ouverts (no-op si inactif)
         scc.reset();       // SCC série (Mega STE) au repos
         midi.warmReset();  // ACIA MIDI : pas de broche de reset ([B] MC6850 p. 1), cf. MidiAcia::warmReset
@@ -188,11 +204,14 @@ public:
             mfpTt.reset();
         }
         psg.reset(); dmasnd.reset(/*cold=*/true); mfp.reset();
+        powerOnDsp();              // Falcon : RAM du DSP effacée, puis reset par le PSG
+        if (bus.crossbar) { xbar.reset(); xbar.setSpeakerGate(true); }
         shifter.reset();           // cf. reset() : couverture Hatari reset.c
         fdc.reset(/*cold=*/true);
         blitter.reset(/*cold=*/true); // miroir MMIO brut effacé à la mise sous tension
         ikbd.resetHw();
         bus.megaSteReset(); cpu.setMegaSteSpeed(false); bus.fpu.reset(); bus.scu.reset(/*cold=*/true, machineType_ == MachineType::Tt);
+        ide.powerOn();     // unités IDE : valeurs d'usine, RESET- tenue par le PSG au repos
         gemdos.reset();    // ferme les fichiers HD GEMDOS ouverts (no-op si inactif)
         scc.reset();       // SCC série (Mega STE) au repos
         midi.reset();      // ACIA MIDI ([D] reset.c:111 @ f0736b24 ACIA_Reset + :124 Midi_Reset)
@@ -243,7 +262,18 @@ public:
         bus.machine     = machine;
         machineType_    = machine;
         mfp.setHasBlitter(machineHasBlitter(machine));   // GPIP3 : pull-up R4 sans blitter
-        bus.scc         = (machine == MachineType::MegaSte || machine == MachineType::Tt) ? &scc : nullptr;
+        mfp.setFalconWiring(machine == MachineType::Falcon);
+        bus.scc         = machineHasScc(machine) ? &scc : nullptr;
+        bus.falconIde   = machineHasFalconIde(machine) ? &ide : nullptr;
+        ide.powerOn();
+        fdc.attachFalconScsi(machineHasDmaScsi(machine) ? &bus.ttScsi : nullptr);   // 5380 par le DMA ST
+        bus.dsp         = machineHasDsp(machine) ? &dsp : nullptr;
+        bus.crossbar    = machineHasCrossbar(machine) ? &xbar : nullptr;
+        if (!bus.crossbar) sched.cancel(Scheduler::XBAR);
+        if (!bus.dsp) sched.cancel(Scheduler::DSP);   // tranche du DSP d'un Falcon quitté
+        xbar.reset();
+        xbar.setUnitsPerSecond(neost::pacing::busHzExact());   // quartz courant (cf. setClocks)
+        powerOnDsp();
         if (machine == MachineType::Tt) scc.setTtClock([this] { return mfpTt.timerCOutputDivider(); });
         else scc.setTtClock({});
         glue.memConfig_ = memConfigForBytes(ramBytes);
@@ -354,6 +384,7 @@ public:
     // de chaque port, FDC rapide. Un état pris sous une autre configuration est refusé.
     // Motif (en anglais, pour l'interface) du dernier refus d'en-tête ; vide si accepté.
     const std::string& lastStateError() const { return lastStateError_; }
+    bool frameInProgress() const { return frameInProgress_; }   // trame commencée et pas finie (débogueur)
     std::string lastStateError_;
     // Le dernier chargement refusé n'a pas pu rendre la session : machine remise sous tension.
     bool lastLoadReset() const { return lastLoadReset_; }
@@ -437,7 +468,34 @@ public:
     // Émulation disque dur GEMDOS (redirection vers un dossier hôte). Inactive tant
     // que le frontend n'a pas appelé gemdos.setDirectory(...) — cf. io/GemdosHd.hpp.
     GemdosHd  gemdos{bus, cpu};
-    Scc       scc;     // SCC série Z85C30 ($FF8C80) — Mega STE et TT (cf. ctor/reconfigure)
+    Scc       scc;     // SCC série Z85C30 ($FF8C80) — Mega STE, TT et Falcon (cf. ctor/reconfigure)
+    // DSP56001 du Falcon (bus.dsp posé sur Falcon seulement). Il avance par rattrapage :
+    // à chaque accès au port hôte, à chaque VBL et, tant qu'une interruption hôte peut
+    // monter, par tranches de la source Scheduler::DSP (cf. Machine.cpp, syncDsp).
+    Dsp56001  dsp;
+    // Amène le DSP à l'instant présent (horloge live). Sans effet hors Falcon.
+    void syncDsp();
+    // Crossbar du Falcon : matrice son, DMA lecture/enregistrement, codec, liaison SSI du
+    // DSP (bus.crossbar posé sur Falcon seulement). Cf. core/Crossbar.hpp.
+    Crossbar  xbar;
+    // Fenêtre audio de la dernière trame finalisée, pour neost::mixEmulatedFrame : nul
+    // hors Falcon (le chemin YM + DMA STE reste celui des autres profils).
+    const neost::FalconAudio* falconAudio() const { return bus.crossbar ? &falconAudio_ : nullptr; }
+    // Sortie du Falcon rendue vers l'hôte : casque (défaut), moniteur ou haut-parleur interne,
+    // que coupe XSPKON (IOA6 du PSG). Sans cela, la coupure du haut-parleur n'était jamais
+    // audible (relecture du 2026-12-04).
+    void setFalconOutput(Crossbar::Output o) { falconAudio_.output = uint8_t(o); }
+    // Oscillateur du DSP. [B] Schéma Falcon030 rév. A (Atari Microsystems Dallas,
+    // 28-06-1992, sha256 4b376495…) feuille 13, lu sur image : U37 « OSC » → net DSP_32M →
+    // EXTAL (broche 74) de U38, distinct de l'horloge 32MHZ de la région (feuille 1 : Y3
+    // 32,084988 MHz en PAL, U65 32,215905 en NTSC) qui pilote le COMBEL (feuille 3, CLK32).
+    // [B] Service Guide C303062-001, nomenclature commune : « OSC 32MHZ 8P W/DIS » ;
+    // § 2.3.11.1 : EXTAL « External 32 MHz clock input ».
+    static constexpr int64_t kDspOscHz = 32000000;
+    // Tranche d'exécution du DSP quand HREQ peut monter (ICR : RREQ ou TREQ), en unités
+    // du Scheduler. [F] Choisie au coût mesuré (docs/FALCON_BRINGUP.md) : la date d'un
+    // front de HREQ peut retarder d'autant (8 µs) sur le fer.
+    static constexpr int64_t kDspSliceUnits = 64;
     // Carte réseau NE2000 sur le port cartouche (EtherNEC, extension NeoST,
     // INACTIVE par défaut). Le backend physique (NetBackend) est posé par le
     // frontend. Exclusive d'une cartouche montée (mêmes adresses $FA0000).
@@ -454,6 +512,9 @@ public:
     // (Leader Board, B.A.T. II, Music Master, Pro Sound Designer, Multiface…) — OFF par
     // défaut, un par port, coexistants. Cf. io/PortDevices.hpp.
     PortDevices ports;
+    // Port IDE du Falcon030 ($F00000-$F0003F) : deux unités ATA sur images brutes,
+    // bus.falconIde posé sur Falcon seulement ; RESET- = IOA7 du PSG. Cf. io/FalconIde.hpp.
+    FalconIde ide;
     Scheduler sched;
 
     // Active la NE2000/EtherNEC. Refuse si une cartouche est montée (conflit de
@@ -606,14 +667,32 @@ private:
     bool usatanOn_ = false;    // UltraSatan attaché (config, hors snapshot — cf. flags d'état)
     // Câble les callbacks de l'ordonnanceur (appelé une fois, au constructeur).
     void installSchedulerCallbacks();
+    // --- DSP56001 (Falcon) ---------------------------------------------------------
+    int64_t dspEpoch_ = 0;            // date Scheduler du cycle DSP 0 (mise sous tension)
+    neost::FalconAudio falconAudio_;  // [t0, t1) de la dernière trame (hors état)
+    // Coprocesseur du Falcon pour l'en-tête d'état : 0 aucun, 1 MC68881, 2 MC68882.
+    uint8_t falconFpuCode_() const { return bus.fpu.present ? (cpu.fpu68881() ? 1 : 2) : 0; }
+    void wireCrossbar();              // rappels du Crossbar (ctor)
+    void armCrossbar(int64_t next);   // Scheduler::XBAR sur l'échéance annoncée
+    uint64_t dspCycleAt(int64_t t) const;
+    void powerOnDsp();                // mise sous tension : RAM effacée, horloge ancrée
+    void applyDspReset();             // RESET du DSP = /IOA4 du PSG
+    void armDspSlice();               // (dés)arme Scheduler::DSP selon ICR et l'état du DSP
+    static void onDspHreq(void* ctx, bool level);
     // Arme le premier événement de chaque source pour la trame courante.
     void scheduleFrameEvents(bool scheduleVbl = true);
-    void beginFrame_();     // amorce une trame (ancre + événements) — cf. runFrame/stepInstruction
+    void beginFrame_();
+    int64_t rtcSecondCycles_() const;   // seconde du calendrier (cf. Machine.cpp)     // amorce une trame (ancre + événements) — cf. runFrame/stepInstruction
     void finalizeFrame_();  // finalise une trame (rattrapage + décodage lignes + spec512)
     void rollFrameInInstruction_();  // fin de trame franchie en cours d'instruction (blit HOG)
     void runFrameBody_();            // corps de runFrame (sur la coroutine si elle existe)
     void abortParked_();             // abandonne une instruction garée (cf. parkedInInstruction)
-    struct SessionConfig { std::vector<uint8_t> cart; bool fpu = false, colorMonitor = true; std::string ttBattery; };
+    struct SessionConfig {
+        std::vector<uint8_t> cart; bool fpu = false, colorMonitor = true; std::string ttBattery;
+        // Falcon : DS1287 sur pile, moniteur branché et modèle du coprocesseur.
+        std::string falconBattery; Bus::FalconMonitor falconMonitor = Bus::FalconMonitor::Vga;
+        bool fpu68881 = false;
+    };
     void restartLostSession_(const SessionConfig& keep);   // cf. loadStateBody_
     bool lastLoadReset_ = false;
     bool hostClocksFrozen_ = false;   // freezeHostClocks (hors état)

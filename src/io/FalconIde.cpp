@@ -1,0 +1,856 @@
+// =============================================================================
+//  FalconIde.cpp — Unités ATA du port IDE du Falcon030 (cf. FalconIde.hpp).
+//
+//  Écrit d'après la norme, sans code repris d'un autre émulateur.
+//  [B] ANSI X3.221-1994, AT Attachment Interface for Disk Drives (ATA-1), lu dans son
+//      brouillon X3T10/791D rév. 4c (t13.org d0791r4c-ATA-1.pdf, sha256 29a1568e…e6a5 ; le
+//      PDF n'imprime pas de numéros de page : « p. » = page du PDF). Seconde lecture, pour ce
+//      qu'ATA-1 laisse ouvert : ATA-2 X3T10/0948D rév. 4c (sha256 dadf5ed0…f141) et ATA-3
+//      X3T13/2008D rév. 7b (sha256 fc9d1c42…0237), pages imprimées.
+//  [D] Hatari src/ide.c @ a03cd7c3 (partie QEMU MIT, Fabrice Bellard) lu en seconde
+//      opinion ; ses écarts avec la norme sont relevés en commentaire.
+//
+//  (c) 2026 VERHILLE Arnaud — projet NeoST.
+// =============================================================================
+#include "io/FalconIde.hpp"
+
+#include "core/Pacing.hpp"
+#include "core/Scheduler.hpp"
+#include "core/StateArchive.hpp"
+#include "util/Log.hpp"
+
+#include <algorithm>
+#include <cstring>
+#include <filesystem>
+#include <utility>
+#include <vector>
+
+namespace {
+// [B] ATA-1 § 7.2.13 p. 33-35 (Status) et § 7.2.9 p. 32-33 (Error).
+constexpr uint8_t ST_ERR = 0x01, ST_DRQ = 0x08, ST_DSC = 0x10, ST_DRDY = 0x40, ST_BSY = 0x80;
+constexpr uint8_t ER_ABRT = 0x04, ER_IDNF = 0x10, ER_UNC = 0x40;
+// [B] ATA-1 § 7.2.6 p. 31 (Device Control) : bit 1 nIEN, bit 2 SRST.
+constexpr uint8_t CTL_NIEN = 0x02, CTL_SRST = 0x04;
+// [B] ATA-1 § 7.2.8 p. 32 (Drive/Head) : 1 L 1 DRV HS3-0 ; L = adressage LBA.
+constexpr uint8_t HEAD_LBA = 0x40;
+
+// [F] Durées des phases BSY. Une unité réelle met des millisecondes à se positionner et
+// jusqu'à des secondes à sortir d'un reset ; on garde des délais courts, suffisants pour
+// que BSY et l'interruption soient VISIBLES et datés (les pilotes attendent l'un ou
+// l'autre), sans ralentir le démarrage. Tranché par : une capture DIOR-/INTRQ d'un disque
+// d'époque sur le connecteur P6 d'un Falcon.
+constexpr int64_t kCommandUs = 20;     // commande sans données, IDENTIFY, erreurs
+constexpr int64_t kBlockUs   = 50;     // bloc lu ou écrit
+constexpr int64_t kResetUs   = 2000;   // reset matériel ou logiciel → signature
+int64_t cycles(int64_t us) { return us * neost::pacing::cpuHzInt() / 1000000; }
+
+void putWord(std::vector<uint8_t>& b, int w, uint16_t v) {
+    // [B] ATA-1 § 6.3.5 p. 23 : les mots passent sur DD15-0 ; dans le tampon
+    // (ordre du support, octet 2w sur DD7-0) le mot w est donc petit-boutiste.
+    b[std::size_t(2 * w)] = uint8_t(v);
+    b[std::size_t(2 * w + 1)] = uint8_t(v >> 8);
+}
+void putString(std::vector<uint8_t>& b, int w, int words, const char* text) {
+    // [B] ATA-1 § 9.9.6-9.9.10 p. 45-46 : chaînes ASCII cadrées à gauche, complétées
+    // d'espaces. L'ordre dans le mot n'y est pas dit : [B] ATA-2 § 7.15 p. 36 et ATA-3
+    // § 7.7 p. 48-49 mettent le PREMIER caractère d'une paire sur DD15-8.
+    const std::size_t n = std::strlen(text);
+    for (int i = 0; i < words; ++i) {
+        const char a = std::size_t(2 * i) < n ? text[2 * i] : ' ';
+        const char c = std::size_t(2 * i + 1) < n ? text[2 * i + 1] : ' ';
+        putWord(b, w + i, uint16_t(uint8_t(a) << 8 | uint8_t(c)));
+    }
+}
+}  // namespace
+
+FalconIde::FalconIde() {
+    for (Unit& u : dev_) u.buf.assign(512, 0);
+    powerOn();
+}
+
+void FalconIde::connect(Scheduler* sched, std::function<void(bool)> intrq, std::function<uint8_t()> width) {
+    sched_ = sched;
+    intrqSink_ = std::move(intrq);
+    width_ = std::move(width);
+}
+
+int64_t FalconIde::now() const { return sched_ ? sched_->liveNow() : 0; }
+
+// Image au format du 68030 : chaque mot y est dans l'ordre où le 68030 le voit, et non dans
+// l'ordre ATA du disque (cf. FalconIde.hpp, câblage). Reconnue à la table de partitions AHDI
+// du secteur racine : identifiant (GEM, BGM, XGM, LNX, RAW, F32, UNX, MIX, SWP) lisible tel
+// quel en $1C7-$1C9, là où TOS le lit en mémoire. Un disque écrit par un Falcon et copié
+// dans l'ordre du disque le montre croisé ('G' en $1C6, 'M' en $1C8, 'E' en $1C9) : c'est la
+// condition de [D] Hatari hdc.c:806-816 @ a03cd7c3 (HDC_PartitionCount, `pIsByteSwapped`),
+// dont NeoST prend le contraire, son ordre natif étant celui du disque. La signature MBR
+// ne tranche pas : 55 AA est l'ordre d'un disque PC comme l'ordre 68030 d'un disque Falcon.
+bool FalconIde::cpuOrderImage(const uint8_t* b) {
+    static const char* const ids[] = {"GEM", "BGM", "XGM", "LNX", "RAW", "F32", "UNX", "MIX", "SWP"};
+    for (const char* id : ids)
+        if (b[0x1C7] == uint8_t(id[0]) && b[0x1C8] == uint8_t(id[1]) && b[0x1C9] == uint8_t(id[2]))
+            return true;
+    return false;
+}
+
+void FalconIde::swapWords(uint8_t* p, std::size_t n) {
+    for (std::size_t i = 0; i + 1 < n; i += 2) std::swap(p[i], p[i + 1]);
+}
+
+bool FalconIde::mount(int unit, const std::string& path) {
+    if (unit < 0 || unit >= kUnits || !disks_.replaceImage(unit, path)) return false;
+    std::array<uint8_t, 512> root{};
+    cpuOrder_[size_t(unit)] = disks_.readSectors(unit, 0, 1, root.data()) && cpuOrderImage(root.data());
+    if (cpuOrder_[size_t(unit)])
+        neost::log::err("[ide] unit %d: image in 68030 byte order, words swapped on access\n", unit);
+    powerOnUnit(unit);
+    if (!hardReset_) schedule(unit, Action::ResetDone, cycles(kResetUs));
+    return true;
+}
+
+bool FalconIde::unmount(int unit) {
+    if (unit < 0 || unit >= kUnits || !disks_.unmountTarget(unit)) return false;
+    cpuOrder_[size_t(unit)] = false;
+    powerOnUnit(unit);
+    updateIntrq();
+    return true;
+}
+
+bool FalconIde::unmountAll() {
+    if (!disks_.unmountAll()) return false;
+    cpuOrder_.fill(false);
+    for (int i = 0; i < kUnits; ++i) powerOnUnit(i);
+    updateIntrq();
+    return true;
+}
+
+// --- Reset --------------------------------------------------------------------------
+
+void FalconIde::powerOnUnit(int unit) {
+    Unit& u = dev_[unit];
+    std::vector<uint8_t> buf = std::move(u.buf);
+    u = Unit{};
+    u.buf = std::move(buf);
+    u.buf.assign(512, 0);
+    // [B] ATA-1 § 9.23 p. 52 : READ/WRITE MULTIPLE désactivés à la mise sous tension et
+    // au reset matériel ; [B] ATA-3 § 6.2 p. 29 : traduction par défaut après la mise sous
+    // tension. RESET- tenue : l'unité reste occupée jusqu'au relâchement (§ 8.1 p. 36).
+    u.status = ST_BSY;
+    signature(u);
+    reschedule();
+}
+
+void FalconIde::powerOn() {
+    // Lignes du PSG au reset : port A en entrée, IOA7 tiré haut par le YM ([B] YM2149
+    // § 8 p. 4) → IDERST haut → RESET- basse. Le TOS la relâche en écrivant IOA7 à 0
+    // ([C] EmuTOS bios/sound.c:72-83 @ 05285e51 : $07 sur Falcon).
+    for (int i = 0; i < kUnits; ++i) powerOnUnit(i);
+    control_ = 0;
+    drv_ = 0;
+    hardReset_ = true;
+    pairOpen_ = false;
+    if (sched_) sched_->cancel(Scheduler::IDE);
+    updateIntrq();
+}
+
+void FalconIde::setResetLine(bool asserted) {
+    if (asserted == hardReset_) return;
+    hardReset_ = asserted;
+    if (asserted) {
+        // [B] ATA-1 § 8.1 p. 36 : RESET- assertée, l'unité abandonne tout et pose BSY.
+        for (int i = 0; i < kUnits; ++i) {
+            powerOnUnit(i);
+        }
+        control_ = 0;
+        drv_ = 0;
+        if (sched_) sched_->cancel(Scheduler::IDE);
+    } else {
+        for (int i = 0; i < kUnits; ++i)
+            if (present(i)) schedule(i, Action::ResetDone, cycles(kResetUs));
+    }
+    updateIntrq();
+}
+
+void FalconIde::signature(Unit& u) {
+    // [B] ATA-1 § 8.1 p. 36-37 et § 9.7 p. 41-42 : après un reset ou un diagnostic,
+    // Error = 01h, Sector Count = Sector Number = 01h, Cylinder = 0000h, Drive/Head = 00h.
+    // [D] Hatari ide.c:1120-1141 @ a03cd7c3 (ide_set_signature) n'efface que la tête : il
+    // relit A0h, posé par ide_reset. Écart, la norme prime.
+    u.count = 0x01; u.sector = 0x01; u.cylLo = 0; u.cylHi = 0;
+    u.head = 0x00;
+    u.error = 0x01;
+}
+
+void FalconIde::beginSrst() {
+    // [B] ATA-1 § 7.2.6 p. 31 et § 8.1 p. 36 : SRST à 1 → les deux unités posent BSY,
+    // tenues en reset ; [B] ATA-3 § 8.2.1 p. 108 : la fin du reset part de la retombée de
+    // SRST. Pas d'interruption au terme d'un reset. Drive/Head repart à 00h : maître choisi.
+    // [F] Le mode MULTIPLE et la traduction survivent au reset logiciel (ATA-1 § 8.1 renvoie
+    // à SET FEATURES 66h/CCh sans trancher le défaut).
+    drv_ = 0;
+    for (int i = 0; i < kUnits; ++i) {
+        Unit& u = dev_[i];
+        if (!present(i)) continue;
+        u.status = ST_BSY;
+        u.phase = Phase::Idle;
+        u.action = Action::None;
+        u.due = -1;
+        u.irq = false;
+    }
+    reschedule();
+}
+
+void FalconIde::finishReset(int unit) {
+    Unit& u = dev_[unit];
+    signature(u);
+    // [B] ATA-1 § 9.7 p. 41-42 et table 10, code 01h : « no error detected ». Le maître
+    // ajoute 80h si l'esclave présent a échoué : jamais ici.
+    u.status = ST_DRDY | ST_DSC;
+    u.phase = Phase::Idle;
+}
+
+// --- Ordonnancement ------------------------------------------------------------------
+
+void FalconIde::schedule(int unit, Action action, int64_t delay) {
+    Unit& u = dev_[unit];
+    u.action = action;
+    u.due = now() + std::max<int64_t>(1, delay);
+    reschedule();
+}
+
+void FalconIde::reschedule() {
+    if (!sched_) return;
+    int64_t next = -1;
+    for (const Unit& u : dev_)
+        if (u.action != Action::None && (next < 0 || u.due < next)) next = u.due;
+    if (next < 0) sched_->cancel(Scheduler::IDE);
+    else sched_->schedule(Scheduler::IDE, next);
+}
+
+void FalconIde::onEvent() {
+    const int64_t due = sched_ ? sched_->firingDue() : now();
+    for (int i = 0; i < kUnits; ++i) {
+        Unit& u = dev_[i];
+        if (u.action == Action::None || u.due > due) continue;
+        const Action a = u.action;
+        u.action = Action::None;
+        u.due = -1;
+        switch (a) {
+        case Action::ResetDone:
+            finishReset(i);
+            // [B] ATA-1 § 9.7 p. 41-42 : au terme du diagnostic, le maître « clears BSY, and
+            // generates an interrupt ».
+            if (u.command == 0x90 && i == 0) u.irq = true;
+            // [B] ATA-1 § 9.7 p. 41-42 : « Drive 1 status is obtained by setting the DRV
+            // bit » ; § 8.1 p. 36 : Drive/Head = 00h après le diagnostic. Le maître est donc
+            // choisi, même si la commande a été écrite avec DRV = 1 (sinon son INTRQ restait
+            // masquée et Status lisait l'esclave).
+            if (u.command == 0x90) drv_ = 0;
+            u.command = 0;
+            break;
+        case Action::Complete:
+            complete(i, u.pendingError);
+            break;
+        case Action::BlockIn:
+            loadBlock(i);
+            break;
+        case Action::BlockOut:
+            // Données attendues : DRQ. [B] ATA-1 § 10.2 p. 57 et § 6.3.10 p. 24 : pas
+            // d'interruption avant le premier bloc (WRITE, FORMAT, WRITE BUFFER), une après
+            // chaque bloc écrit, dernier compris. [B] ATA-3 § 8.4 fig. 11 p. 113-114 : de
+            // même pour WRITE MULTIPLE, que § 4.2.10 n'énumère pas.
+            u.status = ST_DRDY | ST_DSC | ST_DRQ;
+            u.phase = Phase::DataOut;
+            u.pos = 0;
+            u.len = uint16_t(u.block * 512u);
+            break;
+        case Action::BlockWritten: {
+            bool ok = true;
+            if (u.command == 0xE8) {
+                std::memcpy(u.sectorBuffer.data(), u.buf.data(), 512);
+            } else if (u.command != 0x50) {   // FORMAT TRACK : données jetées
+                if (cpuOrder_[size_t(i)]) {
+                    std::vector<uint8_t> tmp(u.buf.begin(), u.buf.begin() + std::ptrdiff_t(u.block) * 512);
+                    swapWords(tmp.data(), tmp.size());
+                    ok = disks_.writeSectors(i, u.lba, u.block, tmp.data());
+                } else {
+                    ok = disks_.writeSectors(i, u.lba, u.block, u.buf.data());
+                }
+            }
+            if (!ok) {
+                // [F] Image refusée par l'hôte (lecture seule, disque plein) : erreur
+                // non corrigible sur le secteur fautif ; un vrai disque n'a pas de cas.
+                setAddress(i, u.lba);
+                u.status = ST_DRDY | ST_ERR;
+                u.error = ER_UNC;
+                u.phase = Phase::Idle;
+                u.irq = true;
+                break;
+            }
+            u.remaining -= u.block;
+            u.lba += u.block;
+            if (u.command != 0xE8 && u.command != 0x50) {
+                setAddress(i, u.lba - 1);
+                u.count = uint8_t(u.remaining);
+            }
+            if (u.remaining) {
+                u.block = uint16_t(std::min<uint32_t>(u.remaining, u.command == 0xC5 ? u.multiple : 1));
+                u.status = ST_DRDY | ST_DSC | ST_DRQ;
+                u.phase = Phase::DataOut;
+                u.pos = 0;
+                u.len = uint16_t(u.block * 512u);
+            } else {
+                u.status = ST_DRDY | ST_DSC;
+                u.phase = Phase::Idle;
+            }
+            u.irq = true;
+            break;
+        }
+        case Action::None: break;
+        }
+    }
+    reschedule();
+    updateIntrq();
+}
+
+// --- Commandes -----------------------------------------------------------------------
+
+void FalconIde::complete(int unit, uint8_t error) {
+    Unit& u = dev_[unit];
+    u.error = error;
+    u.status = uint8_t(ST_DRDY | ST_DSC | (error ? ST_ERR : 0));
+    // [B] ATA-1 § 10.1.2 p. 57 : une commande PIO data-in avortée lève DRQ avec INTRQ,
+    // « Although DRQ=1, there is no data to be transferred » ; DRQ retombe à la lecture de
+    // Status. [D] Hatari (ide_abort_command) ne pose pas DRQ : écart, la norme prime.
+    const uint8_t c = u.command;
+    u.drqUntilStatus = error && (c == 0x20 || c == 0x21 || c == 0xC4 || c == 0xEC || c == 0xE4);
+    if (u.drqUntilStatus) u.status |= ST_DRQ;
+    u.phase = Phase::Idle;
+    u.irq = true;
+    u.pendingError = 0;
+}
+
+void FalconIde::abort(int unit, uint8_t error) {
+    // [B] ATA-1 § 7.2.9 p. 32-33 : ABRT « aborted due to a drive status error … or because
+    // the command code is invalid » ; § 9.13 p. 48 : ERR posé, BSY effacé, INTRQ.
+    Unit& u = dev_[unit];
+    u.pendingError = error;
+    u.phase = Phase::Busy;
+    schedule(unit, Action::Complete, cycles(kCommandUs));
+}
+
+void FalconIde::defaultGeometry(int unit, uint16_t& cyls, uint8_t& heads, uint8_t& sectors) const {
+    // [F] Traduction par défaut d'une image brute : 16 têtes et 63 secteurs (plafond des
+    // champs CHS d'ATA-1, § 7.2.8 et § 7.2.12), cylindres tronqués ; le reste n'est
+    // atteint qu'en LBA. Les petites images descendent jusqu'à 1 tête.
+    const uint32_t total = disks_.sectorCount(unit);
+    sectors = uint8_t(std::min<uint32_t>(63, std::max<uint32_t>(1, total)));
+    heads = uint8_t(std::min<uint32_t>(16, std::max<uint32_t>(1, total / sectors)));
+    cyls = uint16_t(std::min<uint32_t>(16383, total / (uint32_t(heads) * sectors)));
+}
+
+void FalconIde::currentGeometry(int unit, uint16_t& cyls, uint8_t& heads, uint8_t& sectors) const {
+    const Unit& u = dev_[unit];
+    if (!u.curHeads || !u.curSectors) { defaultGeometry(unit, cyls, heads, sectors); return; }
+    heads = u.curHeads;
+    sectors = u.curSectors;
+    cyls = uint16_t(std::min<uint32_t>(65535, disks_.sectorCount(unit) / (uint32_t(heads) * sectors)));
+}
+
+bool FalconIde::target(int unit, uint32_t& lba, uint32_t& count, bool wholeRange) {
+    const Unit& u = dev_[unit];
+    // [B] ATA-1 § 7.2.11 p. 33 : Sector Count à 0 demande 256 secteurs.
+    count = u.count ? u.count : 256;
+    if (u.head & HEAD_LBA) {
+        // [B] ATA-1 § 7.2.8 p. 32, § 7.2.3-7.2.4 p. 30, § 7.2.12 p. 33 : en LBA, Drive/Head
+        // bits 3-0 = LBA 27-24, Cylinder High = 23-16, Cylinder Low = 15-8, Sector = 7-0.
+        // § 7.1.2 p. 28 : LBA = (cylindre × têtes + tête) × secteurs + secteur − 1.
+        lba = uint32_t(u.head & 0x0F) << 24 | uint32_t(u.cylHi) << 16 | uint32_t(u.cylLo) << 8 | u.sector;
+    } else {
+        uint16_t cyls; uint8_t heads, sectors;
+        currentGeometry(unit, cyls, heads, sectors);
+        const uint32_t cyl = uint32_t(u.cylHi) << 8 | u.cylLo, head = u.head & 0x0F;
+        if (u.sector == 0 || u.sector > sectors || head >= heads || cyl >= cyls) return false;
+        lba = (cyl * heads + head) * sectors + u.sector - 1u;
+    }
+    const uint32_t total = disks_.sectorCount(unit);
+    return lba < total && (!wholeRange || count <= total - lba);
+}
+
+void FalconIde::setAddress(int unit, uint32_t lba) {
+    // Registres d'adresse après un transfert : le dernier secteur traité.
+    Unit& u = dev_[unit];
+    if (u.head & HEAD_LBA) {
+        u.sector = uint8_t(lba);
+        u.cylLo = uint8_t(lba >> 8);
+        u.cylHi = uint8_t(lba >> 16);
+        u.head = uint8_t((u.head & 0xF0) | ((lba >> 24) & 0x0F));
+        return;
+    }
+    uint16_t cyls; uint8_t heads, sectors;
+    currentGeometry(unit, cyls, heads, sectors);
+    const uint32_t cyl = lba / (uint32_t(heads) * sectors), rest = lba % (uint32_t(heads) * sectors);
+    u.sector = uint8_t(rest % sectors + 1);
+    u.head = uint8_t((u.head & 0xF0) | (rest / sectors));
+    u.cylLo = uint8_t(cyl);
+    u.cylHi = uint8_t(cyl >> 8);
+}
+
+void FalconIde::buildIdentify(int unit) {
+    // [B] ATA-1 § 9.9 table 11 p. 44-45 et § 9.9.1-9.9.20 p. 45-47. Les valeurs sont
+    // celles d'un disque fixe de l'époque [F] (aucun numéro de série ni modèle réel). Mots
+    // 57-58 = 54 × 55 × 56 (§ 9.9.16) ; 60-61 = capacité LBA, indépendante de la traduction.
+    Unit& u = dev_[unit];
+    std::vector<uint8_t>& b = u.buf;
+    b.assign(512, 0);
+    uint16_t cyls; uint8_t heads, sectors;
+    defaultGeometry(unit, cyls, heads, sectors);
+    const uint32_t total = disks_.sectorCount(unit);
+    putWord(b, 0, 0x0040);                       // disque fixe
+    putWord(b, 1, cyls);                         // traduction par défaut
+    putWord(b, 3, heads);
+    putWord(b, 4, uint16_t(512u * sectors));     // octets non formatés par piste (obsolète)
+    putWord(b, 5, 512);                          // octets non formatés par secteur
+    putWord(b, 6, sectors);
+    putString(b, 10, 10, unit ? "NEOST-IDE-1" : "NEOST-IDE-0");   // numéro de série
+    putWord(b, 20, 0x0003);                      // tampon double accès, cache
+    putWord(b, 21, 16);                          // taille du tampon, en secteurs
+    putWord(b, 22, 4);                           // octets d'ECC des READ/WRITE LONG
+    putString(b, 23, 4, "1.0");                  // révision du micrologiciel
+    putString(b, 27, 20, "NeoST IDE disk");      // modèle
+    putWord(b, 47, uint16_t(0x8000 | kMaxMultiple));   // READ/WRITE MULTIPLE
+    putWord(b, 48, 0);                           // pas de transfert 32 bits
+    putWord(b, 49, 0x0200);                      // LBA ; pas de DMA (DMARQ non câblé)
+    putWord(b, 51, 0x0200);                      // mode PIO 2
+    putWord(b, 53, 0x0001);                      // mots 54-58 valides
+    uint16_t ccyl; uint8_t chead, csect;
+    currentGeometry(unit, ccyl, chead, csect);
+    const uint32_t chs = uint32_t(ccyl) * chead * csect;
+    putWord(b, 54, ccyl);
+    putWord(b, 55, chead);
+    putWord(b, 56, csect);
+    putWord(b, 57, uint16_t(chs));
+    putWord(b, 58, uint16_t(chs >> 16));
+    putWord(b, 59, uint16_t(u.multiple ? 0x0100 | u.multiple : 0));
+    // [B] ATA-1 § 7.2.8 p. 32 et § 7.2.3-7.2.4 : l'adresse LBA tient sur 28 bits ; une image
+    // plus grande n'annonce que ce qu'elle peut adresser.
+    const uint32_t lbaTotal = std::min<uint32_t>(total, 0x0FFFFFFFu);
+    putWord(b, 60, uint16_t(lbaTotal));          // secteurs adressables en LBA
+    putWord(b, 61, uint16_t(lbaTotal >> 16));
+}
+
+void FalconIde::loadBlock(int unit) {
+    Unit& u = dev_[unit];
+    u.pos = 0;
+    if (u.command == 0xEC) {
+        buildIdentify(unit);
+        u.len = 512;
+    } else if (u.command == 0xE4) {
+        u.buf.assign(u.sectorBuffer.begin(), u.sectorBuffer.end());
+        u.len = 512;
+    } else {
+        u.buf.resize(std::size_t(u.block) * 512u);
+        const bool read = disks_.readSectors(unit, u.lba, u.block, u.buf.data());
+        if (read && cpuOrder_[size_t(unit)]) swapWords(u.buf.data(), std::size_t(u.block) * 512u);
+        if (!read) {
+            setAddress(unit, u.lba);
+            complete(unit, ER_UNC);
+            return;
+        }
+        u.len = uint16_t(u.block * 512u);
+        setAddress(unit, u.lba + u.block - 1);
+        u.count = uint8_t(u.remaining - u.block);
+    }
+    // [B] ATA-1 § 10.1 p. 56 et § 9.17 p. 49 : DRQ puis INTRQ pour chaque secteur (bloc en
+    // MULTIPLE) prêt, le premier compris.
+    u.status = ST_DRDY | ST_DSC | ST_DRQ;
+    u.phase = Phase::DataIn;
+    u.irq = true;
+}
+
+void FalconIde::startCommand(int unit, uint8_t cmd) {
+    Unit& u = dev_[unit];
+    // [B] ATA-1 § 6.3.10 p. 24 : l'écriture du registre Command efface l'interruption en
+    // attente ; § 7.2.13 p. 33 : BSY posé dans les 400 ns.
+    u.irq = false;
+    u.command = cmd;
+    u.pendingError = 0;
+    u.drqUntilStatus = false;
+    u.phase = Phase::Busy;
+    u.status = ST_BSY;
+    uint32_t lba = 0, count = 0;
+    switch (cmd) {
+    case 0x20: case 0x21:                          // READ SECTOR(S)
+    case 0xC4:                                     // READ MULTIPLE
+        if (cmd == 0xC4 && !u.multiple) { abort(unit, ER_ABRT); break; }
+        if (!target(unit, lba, count)) { abort(unit, ER_IDNF); break; }
+        u.lba = lba; u.remaining = count;
+        u.block = uint16_t(std::min<uint32_t>(count, cmd == 0xC4 ? u.multiple : 1));
+        schedule(unit, Action::BlockIn, cycles(kBlockUs));
+        break;
+    case 0x30: case 0x31:                          // WRITE SECTOR(S)
+    case 0x3C:                                     // WRITE VERIFY (optionnelle)
+    case 0xC5:                                     // WRITE MULTIPLE
+        if (cmd == 0xC5 && !u.multiple) { abort(unit, ER_ABRT); break; }
+        if (!target(unit, lba, count)) { abort(unit, ER_IDNF); break; }
+        u.lba = lba; u.remaining = count;
+        u.block = uint16_t(std::min<uint32_t>(count, cmd == 0xC5 ? u.multiple : 1));
+        schedule(unit, Action::BlockOut, cycles(kCommandUs));
+        break;
+    case 0x40: case 0x41:                          // READ VERIFY SECTOR(S)
+        if (!target(unit, lba, count)) { abort(unit, ER_IDNF); break; }
+        setAddress(unit, lba + count - 1);
+        u.count = 0;
+        schedule(unit, Action::Complete, cycles(kBlockUs));
+        break;
+    case 0x50:                                     // FORMAT TRACK : un secteur de données
+        u.lba = 0; u.remaining = 1; u.block = 1;
+        schedule(unit, Action::BlockOut, cycles(kCommandUs));
+        break;
+    case 0x90:                                     // EXECUTE DRIVE DIAGNOSTIC
+        // [B] ATA-1 § 7.1.2 p. 28 et § 9.7 : exécutée par les deux unités quel que soit DRV.
+        for (int i = 0; i < kUnits; ++i) {
+            if (!present(i)) continue;
+            Unit& d = dev_[i];
+            d.irq = false;
+            d.command = 0x90;
+            d.phase = Phase::Busy;
+            d.status = ST_BSY;
+            schedule(i, Action::ResetDone, cycles(kCommandUs));
+        }
+        break;
+    case 0x91: {                                   // INITIALIZE DRIVE PARAMETERS
+        // [B] ATA-1 § 9.12 p. 48 : Sector Count = secteurs par piste, Drive/Head bits 3-0 =
+        // têtes − 1 ; [B] ATA-3 § 6.2 p. 29 : l'unité en déduit les cylindres. [F] Une
+        // traduction sans secteur est refusée (ABRT).
+        if (!u.count) { abort(unit, ER_ABRT); break; }
+        u.curSectors = u.count;
+        u.curHeads = uint8_t((u.head & 0x0F) + 1);
+        schedule(unit, Action::Complete, cycles(kCommandUs));
+        break;
+    }
+    case 0xC6:                                     // SET MULTIPLE MODE
+        // [B] ATA-1 § 9.23 p. 52 : taille non prise en charge → ABRT et MULTIPLE désactivé ;
+        // 0 le désactive. [B] ATA-3 § 7.29 p. 84 : 2, 4, … 128 ; ici les puissances de deux
+        // jusqu'au mot 47 (1 compris [F]).
+        if (u.count && (u.count > kMaxMultiple || (u.count & (u.count - 1)))) { u.multiple = 0; abort(unit, ER_ABRT); break; }
+        u.multiple = u.count;
+        schedule(unit, Action::Complete, cycles(kCommandUs));
+        break;
+    case 0xEC:                                     // IDENTIFY DRIVE
+    case 0xE4:                                     // READ BUFFER
+        u.remaining = 1; u.block = 1;
+        schedule(unit, Action::BlockIn, cycles(kCommandUs));
+        break;
+    case 0xE8:                                     // WRITE BUFFER
+        u.remaining = 1; u.block = 1;
+        schedule(unit, Action::BlockOut, cycles(kCommandUs));
+        break;
+    case 0xE0: case 0xE1: case 0xE2: case 0xE3:    // STANDBY/IDLE (IMMEDIATE)
+    case 0x94: case 0x95: case 0x96: case 0x97:
+    case 0xE6: case 0x99:                          // SLEEP [F] : pas d'état de veille
+        schedule(unit, Action::Complete, cycles(kCommandUs));
+        break;
+    case 0xE5: case 0x98:                          // CHECK POWER MODE : FFh = Idle (§ 9.4)
+        u.count = 0xFF;
+        schedule(unit, Action::Complete, cycles(kCommandUs));
+        break;
+    case 0xEF:                                     // SET FEATURES
+        // [B] ATA-1 § 9.22 table 12 p. 51-52 : sous-commandes définies acceptées (sans effet
+        // modélisé [F]) ; toute autre → ABRT.
+        switch (u.feature) {
+        case 0x01: case 0x02: case 0x03: case 0x33: case 0x44: case 0x54: case 0x55: case 0x66:
+        case 0x77: case 0x81: case 0x82: case 0x88: case 0x99: case 0xAA: case 0xAB: case 0xBB:
+        case 0xCC:
+            schedule(unit, Action::Complete, cycles(kCommandUs));
+            break;
+        default: abort(unit, ER_ABRT); break;
+        }
+        break;
+    default:
+        if ((cmd & 0xF0) == 0x10 || (cmd & 0xF0) == 0x70) {   // RECALIBRATE, SEEK
+            // [B] ATA-1 § 9.21 p. 51 : SEEK ne vise qu'une adresse ; le Sector Count résiduel
+            // (0 = 256) n'y entre pas. Seule l'adresse doit exister.
+            if ((cmd & 0xF0) == 0x70 && !target(unit, lba, count, /*wholeRange=*/false)) {
+                abort(unit, ER_IDNF);
+                break;
+            }
+            schedule(unit, Action::Complete, cycles(kCommandUs));
+            break;
+        }
+        // Tout le reste (READ/WRITE LONG, commandes ATAPI, LBA48, FLUSH CACHE, NOP…) :
+        // [B] ATA-1 § 9.13 p. 48 : commande non reconnue → ABRT. [D] Hatari accepte LBA48,
+        // FLUSH CACHE et ATAPI (ide.c:2140-2340 @ a03cd7c3), postérieurs à l'ATA-1.
+        abort(unit, ER_ABRT);
+        break;
+    }
+    updateIntrq();
+}
+
+// --- Données -------------------------------------------------------------------------
+
+uint16_t FalconIde::readData() {
+    const int r = responder();
+    if (r < 0 || r != selectedIndex()) return 0xFFFF;
+    Unit& u = dev_[r];
+    if (u.phase != Phase::DataIn || u.pos >= u.len || std::size_t(u.pos) + 1 >= u.buf.size()) return 0xFFFF;
+    const uint16_t v = uint16_t(u.buf[u.pos] | u.buf[u.pos + 1u] << 8);
+    u.pos = uint16_t(u.pos + 2);
+    if (u.pos >= u.len) {
+        u.remaining -= u.block;
+        u.lba += u.block;
+        if (u.remaining && u.command != 0xEC && u.command != 0xE4) {
+            u.block = uint16_t(std::min<uint32_t>(u.remaining, u.command == 0xC4 ? u.multiple : 1));
+            u.status = ST_BSY | ST_DSC;
+            u.phase = Phase::Busy;
+            schedule(r, Action::BlockIn, cycles(kBlockUs));
+        } else {
+            // [B] ATA-1 § 10.1 p. 56 : pas d'interruption après le dernier secteur lu ; ATA-3
+            // § 5.2.13 p. 27 : DRQ retombe sans que BSY soit posé.
+            u.status = ST_DRDY | ST_DSC;
+            u.phase = Phase::Idle;
+        }
+    }
+    return v;
+}
+
+void FalconIde::writeData(uint16_t v) {
+    const int r = responder();
+    if (r < 0 || r != selectedIndex()) return;
+    Unit& u = dev_[r];
+    if (u.phase != Phase::DataOut || u.pos >= u.len) return;
+    if (u.buf.size() < u.len) u.buf.resize(u.len);
+    u.buf[u.pos] = uint8_t(v);
+    u.buf[u.pos + 1u] = uint8_t(v >> 8);
+    u.pos = uint16_t(u.pos + 2);
+    if (u.pos >= u.len) {
+        u.status = ST_BSY | ST_DSC;
+        u.phase = Phase::Busy;
+        schedule(r, Action::BlockWritten, cycles(kBlockUs));
+    }
+}
+
+// --- Registres -----------------------------------------------------------------------
+
+int FalconIde::responder() const {
+    const int sel = selectedIndex();
+    if (present(sel)) return sel;
+    // [B] ATA-1 § 6.3.13 p. 25 et § 7.2.13 note 6 p. 34 : sans esclave, le maître met le
+    // Status de l'unité 1 à 00h ; ATA-1 n'en dit pas plus. [B] ATA-2 § 8.7 p. 70-71 et
+    // ATA-3 § 8.7.1 p. 120-121, méthode 1 (recommandée) : écritures prises par le maître,
+    // registre Command ignoré, lectures servies par le maître sauf Status/Alt Status = 00h.
+    if (sel == 1 && present(0)) return 0;
+    return -1;
+}
+
+bool FalconIde::intrq() const {
+    // [B] ATA-1 § 6.3.10 p. 24 : INTRQ pilotée par l'unité choisie seulement, à haute
+    // impédance quand nIEN = 1 ou l'unité non choisie (l'interruption reste en attente) ;
+    // la résistance de rappel du connecteur (schéma feuille 4) la tient alors inactive.
+    if (hardReset_ || (control_ & CTL_NIEN)) return false;
+    const int sel = selectedIndex();
+    return present(sel) && dev_[sel].irq;
+}
+
+void FalconIde::updateIntrq() {
+    const bool line = intrq();
+    if (line == lastIntrq_) return;
+    lastIntrq_ = line;
+    if (intrqSink_) intrqSink_(line);
+}
+
+uint16_t FalconIde::readCycle(bool cs1, int da) {
+    const int r = responder();
+    if (r < 0) {
+        // [D] Hatari ide.c:2380-2440 @ a03cd7c3 : sans aucune unité, registres lus 00h.
+        // [F] Bus flottant sur le vrai Falcon (pas de rappel sur DD0-15, feuille 4).
+        // Tranché par : une lecture de $F0001D sur un Falcon sans disque.
+        return da == 0 && !cs1 ? 0xFFFF : 0x0000;
+    }
+    Unit& u = dev_[r];
+    const bool forAbsent = r != selectedIndex();
+    if (cs1) {
+        if (da == 6) return uint16_t(0xFF00 | (forAbsent ? 0 : u.status));   // Alternate Status
+        if (da == 7) {
+            // [B] ATA-1 § 7.2.7 p. 31 (Drive Address) : bit 7 haute impédance, nWTG (6),
+            // nHS3-0 (5-2) tête choisie inversée, nDS1/nDS0 (1-0) unité choisie active basse.
+            const int sel = selectedIndex();
+            return uint16_t(0xFF00 | 0x80 | 0x40 | ((~u.head & 0x0F) << 2)
+                            | (sel == 1 ? 0x01 : 0x02));
+        }
+        return 0xFFFF;                             // [F] adresses non affectées, flottantes
+    }
+    if (da == 0) return readData();
+    if (da == 7) {
+        if (forAbsent) return 0xFF00;
+        const uint8_t s = u.status;
+        // [B] ATA-1 § 7.2.13 p. 33 et § 7.2.1 p. 30 : lire Status (et non Alternate Status)
+        // acquitte INTRQ. § 10.1.2 p. 57 : une lecture avortée montre DRQ jusque-là.
+        u.irq = false;
+        if (u.drqUntilStatus) { u.drqUntilStatus = false; u.status &= uint8_t(~ST_DRQ); }
+        updateIntrq();
+        return uint16_t(0xFF00 | s);
+    }
+    // [B] ATA-1 § 7.2.13 p. 33 : BSY à 1, la lecture de tout registre de commande rend Status.
+    if (u.status & ST_BSY) return uint16_t(0xFF00 | u.status);
+    uint8_t v = 0;
+    switch (da) {
+    case 1: v = u.error; break;
+    case 2: v = u.count; break;
+    case 3: v = u.sector; break;
+    case 4: v = u.cylLo; break;
+    case 5: v = u.cylHi; break;
+    case 6: v = u.head; break;
+    default: break;
+    }
+    return uint16_t(0xFF00 | v);
+}
+
+void FalconIde::writeCycle(bool cs1, int da, uint16_t v) {
+    const uint8_t b = uint8_t(v);
+    if (cs1) {
+        if (da != 6) return;
+        // Device Control, reçu par les deux unités.
+        const bool was = control_ & CTL_SRST;
+        control_ = b;
+        if (hardReset_) { control_ = 0; return; }
+        if (!was && (b & CTL_SRST)) beginSrst();
+        else if (was && !(b & CTL_SRST)) {
+            for (int i = 0; i < kUnits; ++i)
+                if (present(i)) { dev_[i].command = 0; schedule(i, Action::ResetDone, cycles(kResetUs)); }
+        }
+        updateIntrq();
+        return;
+    }
+    if (da == 0) { writeData(v); return; }
+    if (hardReset_ || (control_ & CTL_SRST)) return;
+    if (da == 7) {
+        const int sel = selectedIndex();
+        if (present(sel)) {
+            if (!(dev_[sel].status & ST_BSY)) startCommand(sel, b);
+        } else if (b == 0x90 && present(0)) {
+            // L'esclave absent ne reçoit rien ; seul le diagnostic s'adresse aux deux.
+            if (!(dev_[0].status & ST_BSY)) startCommand(0, b);
+        }
+        return;
+    }
+    // [B] ATA-1 § 7.1.2 p. 28 : les registres sont écrits dans les deux unités. [B] ATA-3
+    // § 5.2.13 p. 27 : une unité occupée (BSY) ignore ces écritures.
+    for (Unit& u : dev_) {
+        if (u.status & ST_BSY) continue;
+        switch (da) {
+        case 1: u.feature = b; break;
+        case 2: u.count = b; break;
+        case 3: u.sector = b; break;
+        case 4: u.cylLo = b; break;
+        case 5: u.cylHi = b; break;
+        case 6: u.head = b; break;
+        default: break;
+        }
+    }
+    if (da == 6) {
+        // DRV est vu par les deux unités ; la sélection change celle qui pilote INTRQ.
+        drv_ = (b >> 4) & 1;
+        updateIntrq();
+    }
+}
+
+uint8_t FalconIde::ideRead8(uint32_t addr) {
+    const bool cs1 = addr & 0x20, low = addr & 1;
+    const int da = int(addr >> 2) & 7;
+    const uint8_t width = width_ ? width_() : 1;
+    if (width >= 2) {
+        // Mot ou long : l'octet pair arrive d'abord et ouvre le cycle 16 bits, l'octet
+        // impair suivant en lit la moitié basse sans nouveau cycle.
+        if (!low) {
+            pairWord_ = readCycle(cs1, da);
+            pairOpen_ = true;
+            pairAddr_ = addr;
+            return uint8_t(pairWord_ >> 8);
+        }
+        if (pairOpen_ && pairAddr_ + 1 == addr) {
+            pairOpen_ = false;
+            return uint8_t(pairWord_);
+        }
+    }
+    pairOpen_ = false;
+    const uint16_t v = readCycle(cs1, da);
+    return low ? uint8_t(v) : uint8_t(v >> 8);
+}
+
+void FalconIde::ideWrite8(uint32_t addr, uint8_t v) {
+    const bool cs1 = addr & 0x20, low = addr & 1;
+    const int da = int(addr >> 2) & 7;
+    const uint8_t width = width_ ? width_() : 1;
+    if (width >= 2) {
+        if (!low) {
+            pairWord_ = uint16_t(v << 8);
+            pairOpen_ = true;
+            pairAddr_ = addr;
+            return;
+        }
+        if (pairOpen_ && pairAddr_ + 1 == addr) {
+            pairOpen_ = false;
+            writeCycle(cs1, da, uint16_t(pairWord_ | v));
+            return;
+        }
+    }
+    pairOpen_ = false;
+    // [B] MC68030 UM table 7-5 : octet recopié sur les deux voies du port 16 bits.
+    writeCycle(cs1, da, uint16_t(v << 8 | v));
+}
+
+// --- États ---------------------------------------------------------------------------
+
+void FalconIde::serializeIdentity(StateArchive& ar) const {
+    bool overlay = disks_.writeOverlay();
+    ar(overlay);
+    ar.check(overlay == disks_.writeOverlay(), "Falcon IDE write mode mismatch");
+    for (int unit = 0; unit < kUnits; ++unit) {
+        const uint32_t local = disks_.imageFingerprint(unit);
+        uint32_t fingerprint = local;
+        ar(fingerprint);
+        ar.check(fingerprint == local, "Falcon IDE media mismatch");
+        const auto& path = disks_.mountedPath(unit);
+        if (overlay || path.empty()) continue;
+        std::error_code ec;
+        const auto time = std::filesystem::last_write_time(path, ec);
+        ar.check(!ec, "Falcon IDE media access");
+        const auto size = std::filesystem::file_size(path, ec);
+        ar.check(!ec, "Falcon IDE media size");
+        auto savedTime = int64_t(time.time_since_epoch().count());
+        auto savedSize = uint64_t(size);
+        ar(savedTime); ar(savedSize);
+        ar.check(savedTime == time.time_since_epoch().count() && savedSize == size,
+                 "Falcon IDE media changed since save");
+    }
+}
+
+void FalconIde::serialize(StateArchive& ar) {
+    ar(control_); ar(drv_); ar(hardReset_); ar(lastIntrq_); ar(pairOpen_); ar(pairAddr_); ar(pairWord_);
+    for (Unit& u : dev_) {
+        ar(u.error); ar(u.feature); ar(u.count); ar(u.sector); ar(u.cylLo); ar(u.cylHi);
+        ar(u.head); ar(u.status); ar(u.irq); ar(u.curHeads); ar(u.curSectors); ar(u.multiple);
+        ar(u.command); ar(u.phase); ar(u.action); ar(u.due); ar(u.pendingError); ar(u.drqUntilStatus);
+        ar(u.lba); ar(u.remaining); ar(u.block); ar(u.pos); ar(u.len);
+        ar.vec(u.buf);
+        ar.raw(u.sectorBuffer.data(), u.sectorBuffer.size());
+        ar.check(u.phase <= Phase::DataOut && u.action <= Action::BlockWritten
+                     && u.multiple <= kMaxMultiple && u.block <= kMaxMultiple
+                     && u.len <= u.buf.size() && u.pos <= u.len && (u.pos & 1) == 0
+                     && (u.action == Action::None) == (u.due < 0),
+                 "Falcon IDE: invalid unit state");
+        // Le tampon sert de source à BlockWritten (memcpy de 512 octets pour WRITE BUFFER,
+        // block × 512 pour l'image) et de cible au transfert : jamais plus petit qu'un
+        // secteur ni que le bloc dont l'écriture est attendue, jamais plus grand que
+        // kMaxMultiple secteurs. L'échéance d'une action ne dépasse pas le plus long délai
+        // armé par schedule() (reset, kResetUs) : au-delà, l'IDE resterait figé.
+        ar.check(u.buf.size() >= 512 && u.buf.size() <= std::size_t(kMaxMultiple) * 512u
+                     && (u.action != Action::BlockWritten
+                         || (u.len == std::max<std::size_t>(512, std::size_t(u.block) * 512u)
+                             && u.pos == u.len))
+                     && (u.action == Action::None || u.due <= now() + cycles(kResetUs)),
+                 "Falcon IDE: invalid transfer buffer or deadline");
+    }
+    ar.check(drv_ <= 1, "Falcon IDE: invalid selection");
+    if (ar.loading()) reschedule();
+}

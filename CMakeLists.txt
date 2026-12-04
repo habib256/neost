@@ -118,6 +118,8 @@ add_library(neost_core STATIC
     src/core/YM2149.cpp
     src/core/DmaSound.cpp
     src/core/AudioMix.cpp
+    src/core/Crossbar.cpp   # matrice son du Falcon (lot C, hors machine)
+    src/core/Videl.cpp      # puce vidéo du Falcon (lot A)
     src/core/Blitter.cpp
     src/core/Machine.cpp
     src/core/EmuFiber.cpp   # coroutine de runFrame (instruction garée, blit HOG)
@@ -137,10 +139,13 @@ add_library(neost_core STATIC
     src/io/TtRtc.cpp
     src/io/MidiAcia.cpp
     src/io/Fpu.cpp
+    src/io/Dsp56001.cpp src/io/Dsp56001Ops.cpp src/io/Dsp56001Disasm.cpp  # DSP du Falcon (cœur hors machine, lot B1)
     src/io/GemdosHd.cpp
     src/io/GemdosContent.cpp # contenu des fichiers ouverts par l'invité (garde des états)
     src/io/Acsi.cpp
+    src/io/Ncr5380.cpp
     src/io/TtScsi.cpp
+    src/io/FalconIde.cpp     # port IDE du Falcon030 (unités ATA, lot D)
     src/io/Scc.cpp
     src/io/MediaScan.cpp src/io/CompDisks.cpp
     src/io/FloppyCatalog.cpp  # catalogue d'une disquette, programme à lancer
@@ -275,9 +280,9 @@ set_source_files_properties(
     src/io/UsbDevice.cpp
     src/core/Bus.cpp src/core/Shifter.cpp src/core/VideoGlue.cpp
     src/io/FalconNvram.cpp src/io/TtRtc.cpp
-    src/core/VideoCounter.cpp src/core/YM2149.cpp src/core/DmaSound.cpp
+    src/core/VideoCounter.cpp src/core/YM2149.cpp src/core/DmaSound.cpp src/core/Crossbar.cpp src/core/Videl.cpp
     src/core/Blitter.cpp
-    src/core/Machine.cpp src/core/EmuFiber.cpp src/core/Rewind.cpp src/core/Tracer.cpp src/core/Symbols.cpp src/io/Mfp.cpp src/io/Ikbd.cpp src/io/Fdc.cpp src/io/StxImage.cpp src/io/WrittenTrack.cpp src/io/IpfImage.cpp src/io/Rtc.cpp src/io/MidiAcia.cpp src/io/Fpu.cpp src/io/GemdosHd.cpp src/io/GemdosContent.cpp src/io/Acsi.cpp src/io/TtScsi.cpp src/io/Scc.cpp src/io/MediaScan.cpp src/io/CompDisks.cpp src/io/FloppyCatalog.cpp src/audio/DriveSoundMix.cpp src/io/Ne2000.cpp src/io/UltraSatan.cpp src/io/Isp1160.cpp src/io/CartridgeKey.cpp src/io/PortDevices.cpp src/io/DongleTable.cpp src/core/Framing.cpp src/core/TosChoice.cpp src/core/BitmapView.cpp src/core/HeatMapView.cpp src/util/HostPath.cpp src/util/HostFile.cpp src/util/Crc32.cpp src/util/Png.cpp src/util/ArchiveDisks.cpp src/util/Log.cpp src/util/ConfigPath.cpp src/util/RomProbe.cpp src/gui/AppConfig.cpp
+    src/core/Machine.cpp src/core/EmuFiber.cpp src/core/Rewind.cpp src/core/Tracer.cpp src/core/Symbols.cpp src/io/Mfp.cpp src/io/Ikbd.cpp src/io/Fdc.cpp src/io/StxImage.cpp src/io/WrittenTrack.cpp src/io/IpfImage.cpp src/io/Rtc.cpp src/io/MidiAcia.cpp src/io/Fpu.cpp src/io/GemdosHd.cpp src/io/GemdosContent.cpp src/io/Acsi.cpp src/io/Ncr5380.cpp src/io/TtScsi.cpp src/io/FalconIde.cpp src/io/Scc.cpp src/io/MediaScan.cpp src/io/CompDisks.cpp src/io/FloppyCatalog.cpp src/audio/DriveSoundMix.cpp src/io/Ne2000.cpp src/io/UltraSatan.cpp src/io/Isp1160.cpp src/io/CartridgeKey.cpp src/io/PortDevices.cpp src/io/DongleTable.cpp src/core/Framing.cpp src/core/TosChoice.cpp src/core/BitmapView.cpp src/core/HeatMapView.cpp src/util/HostPath.cpp src/util/HostFile.cpp src/util/Crc32.cpp src/util/Png.cpp src/util/ArchiveDisks.cpp src/util/Log.cpp src/util/ConfigPath.cpp src/util/RomProbe.cpp src/gui/AppConfig.cpp
     PROPERTIES COMPILE_OPTIONS "${NEOST_STRICT_OPTS}")
 
 # =============================================================================
@@ -491,6 +496,12 @@ add_executable(neost-selftest tests/selftest_logic.cpp tests/libretro_frontier_l
     tests/fdc_mount_guard_logic.cpp
     tests/scc_rx_parity_logic.cpp tests/rtc_bank_logic.cpp
     tests/falcon_nvram_logic.cpp
+    tests/falcon_ide_logic.cpp
+    tests/falcon_scsi_logic.cpp
+    tests/tt_fpu_model_logic.cpp
+    tests/dsp56001_logic.cpp
+    tests/crossbar_logic.cpp
+    tests/videl_logic.cpp
     tests/rtc_timer_logic.cpp tests/scc_ext_status_logic.cpp
     tests/rtc_long_elapsed_logic.cpp tests/rtc_elapsed_differential_logic.cpp tests/rtc_long_phase_logic.cpp
     tests/midi_tx_control_logic.cpp
@@ -534,6 +545,12 @@ add_executable(neost-selftest tests/selftest_logic.cpp tests/libretro_frontier_l
     tests/scc_state_pulse_logic.cpp
     tests/scc_tx_ip_edge_logic.cpp
     tests/tt_audio_level_logic.cpp
+    tests/tt_dmasound_clock_logic.cpp
+    tests/tt_ciin_logic.cpp
+    tests/tt_scsi_dmac_logic.cpp
+    tests/tt_ring_indicator_logic.cpp
+    tests/tt_scsi_target_logic.cpp
+    tests/tt_mmu030_logic.cpp
     tests/blitter_reset_instruction_logic.cpp
     tests/ikbd_clock_rate_logic.cpp
     tests/mfp_mode_change_logic.cpp

@@ -123,6 +123,11 @@ struct Frame {
     std::string reqMountCart; bool reqEjectCart = false;
     std::string reqMountGemdos, reqMountAcsi, reqMountScsi;
     bool reqEjectGemdos = false, reqEjectAcsi = false, reqEjectScsi = false;
+    std::array<std::string, 7> reqMountScsiIds;   // cibles SCSI 1 à 6 du TT
+    std::array<bool, 7> reqEjectScsiIds{};
+    std::array<std::string, 2> reqMountIde;       // Falcon : IDE maître et esclave
+    std::array<bool, 2> reqEjectIde{};
+    std::string reqFalconMonitor;                 // Falcon : vga, rgb, tv ou mono
     // Chrome du bureau : posés par une barre, lus par la suivante.
     bool  color = false;
     float menuH = 0.0f, toolPadY = 0.0f, toolH = 0.0f;
@@ -971,8 +976,12 @@ static void drawStatusBar(App& A, Frame& F) {
         // La barre ne relit pas les tables de partitions à chaque image.
         // La page Disques durs vérifie les chevauchements lorsqu’elle est ouverte.
         const auto& scsiPath = machine.bus.ttScsi.mountedPath();
-        if (machine.machineType() == MachineType::Tt && !scsiPath.empty())
-            seg("SCSI: " + shortName(scsiPath), kCfgHd, "TT SCSI hard disk");
+        if ((machine.machineType() == MachineType::Tt || machineHasDmaScsi(machine.machineType()))
+            && !scsiPath.empty())
+            seg("SCSI: " + shortName(scsiPath), kCfgHd,
+                machine.machineType() == MachineType::Tt ? "TT SCSI hard disk" : "Falcon030 SCSI hard disk");
+        const bool falconIde = machine.machineType() == MachineType::Falcon && !machine.ide.mountedPath(0).empty();
+        if (falconIde) seg("IDE: " + shortName(machine.ide.mountedPath(0)), kCfgHd, "Falcon030 IDE master");
         if (machine.fdc.acsiActive()) {
             const std::string image = !cfg.acsi.empty() ? cfg.acsi : cfg.sd2;
             seg("ACSI: " + shortName(image), kCfgHd, "ACSI hard disk");
@@ -982,7 +991,7 @@ static void drawStatusBar(App& A, Frame& F) {
             seg((letters.empty() ? "GEMDOS (no free letters)" : letters) + " " + shortName(cfg.gemdos) + "/",
                 kCfgHd, "GEMDOS host folder");
         }
-        if (!machine.gemdos.active() && !machine.fdc.acsiActive() && scsiPath.empty())
+        if (!machine.gemdos.active() && !machine.fdc.acsiActive() && scsiPath.empty() && !falconIde)
             seg("HD: —", kCfgHd, "Hard disks");
         char fps[32];
         std::snprintf(fps, sizeof fps, "%.1f fps", double(ImGui::GetIO().Framerate));
@@ -1106,6 +1115,15 @@ static void consumeStorageRequests(App& A, Frame& F) {
     if (!cfgUi.reqMountAcsi.empty())   { reqMountAcsi   = cfgUi.reqMountAcsi;   cfgUi.reqMountAcsi.clear(); }
     if (!cfgUi.reqMountScsi.empty()) F.reqMountScsi.swap(cfgUi.reqMountScsi);
     if (cfgUi.reqEjectScsi) { F.reqEjectScsi = true; cfgUi.reqEjectScsi = false; }
+    for (size_t id = 1; id < F.reqMountScsiIds.size(); ++id) {
+        if (!cfgUi.reqMountScsiIds[id].empty()) F.reqMountScsiIds[id].swap(cfgUi.reqMountScsiIds[id]);
+        if (cfgUi.reqEjectScsiIds[id]) { F.reqEjectScsiIds[id] = true; cfgUi.reqEjectScsiIds[id] = false; }
+    }
+    for (size_t unit = 0; unit < F.reqMountIde.size(); ++unit) {
+        if (!cfgUi.reqMountIde[unit].empty()) F.reqMountIde[unit].swap(cfgUi.reqMountIde[unit]);
+        if (cfgUi.reqEjectIde[unit]) { F.reqEjectIde[unit] = true; cfgUi.reqEjectIde[unit] = false; }
+    }
+    if (!cfgUi.reqFalconMonitor.empty()) F.reqFalconMonitor.swap(cfgUi.reqFalconMonitor);
     if (cfgUi.reqEjectCart)   { reqEjectCart   = true; cfgUi.reqEjectCart = false; }
     if (cfgUi.reqEjectGemdos) { reqEjectGemdos = true; cfgUi.reqEjectGemdos = false; }
     if (cfgUi.reqEjectAcsi)   { reqEjectAcsi   = true; cfgUi.reqEjectAcsi = false; }
@@ -1422,7 +1440,9 @@ static void consumeApplyRequests(App& A, Frame& F) {
             cfg.machine = cfgUi.pendMachine;
             cfg.mem     = cfgUi.pendMem;
             cfg.ttRamMiB = cfgUi.pendTtRamMiB;
+            cfg.ttFloppyDd = cfgUi.pendTtFloppyDd;
             cfg.fpu     = cfgUi.pendFpu;
+            cfg.fpuModel = cfgUi.pendFpuModel;
             cfg.quartz  = cfgUi.pendQuartz;
             cfg.rom     = rom;
             saveConfig(A, exeDir, cfg, &machine);
@@ -1526,6 +1546,7 @@ static void consumeProfileRequests(App& A, Frame& F) {
                 note(tosFileUnsupportedMachine(resolveData(p.rom, exeDir), parseMachine(p.machine))
                          ? "Incompatible ROM" : "ROM", p.rom);
                 p.rom = cfg.rom; p.machine = cfg.machine; p.mem = cfg.mem; p.ttRamMiB = cfg.ttRamMiB; p.fpu = cfg.fpu;
+                p.fpuModel = cfg.fpuModel;
             }
             if (!p.cart.empty() && p.cart != cfg.cart && !fileExists(resolveData(p.cart, exeDir))) {
                 note("cartridge", p.cart);
@@ -1543,6 +1564,11 @@ static void consumeProfileRequests(App& A, Frame& F) {
                 note("SCSI image", p.scsi);
                 p.scsi = cfg.scsi;
             }
+            for (std::string Config::*ide : {&Config::ide, &Config::ide2})
+                if (!(p.*ide).empty() && p.*ide != cfg.*ide && !fileExists(A.resolvePath(p.*ide))) {
+                    note("IDE image", p.*ide);
+                    p.*ide = cfg.*ide;
+                }
             // Cartouche et HD GEMDOS s'excluent ($FA0000) : si l'un des deux a été gardé
             // de l'ancienne config, le HD GEMDOS prime, comme au démarrage (AppInit).
             if (!p.gemdos.empty() && !p.cart.empty()) p.cart.clear();
@@ -2258,7 +2284,10 @@ static void handleDrops(App& A, Frame& F) {
     std::string& reqMountCart = F.reqMountCart;
     std::string& reqMountGemdos = F.reqMountGemdos;
     const bool tt = machine.machineType() == MachineType::Tt;
-    auto& defaultDisk = tt ? F.reqMountScsi : F.reqMountAcsi;
+    // Le Falcon n'a pas de port ACSI : son disque par défaut est le maître IDE, et le
+    // .scsi va à son 5380 comme sur le TT.
+    const bool falcon = machine.machineType() == MachineType::Falcon;
+    auto& defaultDisk = tt ? F.reqMountScsi : falcon ? F.reqMountIde[0] : F.reqMountAcsi;
     // --- Glisser-déposer : le TYPE du support décide de la destination ----
     // Un DOSSIER = lecteur GEMDOS (C:), une image disquette = lecteur A (la deuxième
     // = lecteur B), une image de disque dur = ACSI, un TOS = ROM, une petite image =
@@ -2294,8 +2323,8 @@ static void handleDrops(App& A, Frame& F) {
                 // déposées une à une — la 1re en A, la 2e en B (jeu à deux disques).
                 for (const std::string& f : archiveFloppies(A, d)) addFloppy(f);
             } else if (ext == ".hd" || ext == ".acsi" || ext == ".vhd" || ext == ".raw") {
-                (ext == ".acsi" ? F.reqMountAcsi : defaultDisk) = d;
-            } else if (ext == ".scsi" && tt) {
+                (ext == ".acsi" && !falcon ? F.reqMountAcsi : defaultDisk) = d;
+            } else if (ext == ".scsi" && (tt || falcon)) {
                 F.reqMountScsi = d;
             } else if (ext == ".stc") {
                 // Image de cartouche .STC (en-tête factice de 4 octets, cf. Bus::loadCart).
@@ -2536,7 +2565,8 @@ static void consumeMediaRequests(App& A, Frame& F) {
             A.stateMsg = "Could not save ACSI image"; A.stateMsgFrames = 120;
         }
     }
-    if (!F.reqMountScsi.empty() && machine.machineType() == MachineType::Tt) {
+    const bool scsiPort = machine.machineType() == MachineType::Tt || machineHasDmaScsi(machine.machineType());
+    if (!F.reqMountScsi.empty() && scsiPort) {
         if (machine.bus.ttScsi.mount(A.resolvePath(F.reqMountScsi))) {
             cfg.scsi = F.reqMountScsi;
             saveConfig(A, exeDir, cfg, &machine);
@@ -2546,11 +2576,53 @@ static void consumeMediaRequests(App& A, Frame& F) {
         }
     }
     if (F.reqEjectScsi) {
-        if (machine.bus.ttScsi.unmount()) {
+        if (machine.bus.ttScsi.unmount(0)) {
             cfg.scsi.clear(); saveConfig(A, exeDir, cfg, &machine);
             reqHardReset = true;
         } else {
             A.stateMsg = "Could not save SCSI image"; A.stateMsgFrames = 120;
+        }
+    }
+    for (int id = 1; id < TtScsi::kInitiatorId; ++id) {
+        auto& want = F.reqMountScsiIds[size_t(id)];
+        if (!want.empty() && scsiPort) {
+            if (machine.bus.ttScsi.mount(A.resolvePath(want), id)) {
+                cfg.scsiIds[size_t(id)] = want;
+                saveConfig(A, exeDir, cfg, &machine);
+                reqHardReset = true;
+            } else {
+                A.stateMsg = "Unreadable SCSI image"; A.stateMsgFrames = 120;
+            }
+        }
+        if (F.reqEjectScsiIds[size_t(id)]) {
+            if (machine.bus.ttScsi.unmount(id)) {
+                cfg.scsiIds[size_t(id)].clear(); saveConfig(A, exeDir, cfg, &machine);
+                reqHardReset = true;
+            } else {
+                A.stateMsg = "Could not save SCSI image"; A.stateMsgFrames = 120;
+            }
+        }
+    }
+    // Falcon : unités IDE (le TOS ne les sonde qu'au démarrage → hard reset).
+    for (int unit = 0; unit < 2; ++unit) {
+        std::string& key = unit ? cfg.ide2 : cfg.ide;
+        auto& want = F.reqMountIde[size_t(unit)];
+        if (!want.empty() && machine.machineType() == MachineType::Falcon) {
+            if (machine.ide.mount(unit, A.resolvePath(want))) {
+                key = want;
+                saveConfig(A, exeDir, cfg, &machine);
+                reqHardReset = true;
+            } else {
+                A.stateMsg = "Unreadable IDE image"; A.stateMsgFrames = 120;
+            }
+        }
+        if (F.reqEjectIde[size_t(unit)]) {
+            if (machine.ide.unmount(unit)) {
+                key.clear(); saveConfig(A, exeDir, cfg, &machine);
+                reqHardReset = true;
+            } else {
+                A.stateMsg = "Could not save IDE image"; A.stateMsgFrames = 120;
+            }
         }
     }
 }
@@ -2571,6 +2643,17 @@ static void applyRequests(App& A, Frame& F) {
         machine.mfp.setColorMonitor(reqMonitor == 1);
         machine.reset();
         cfg.mono = (reqMonitor == 0);   // mémorise le mode
+        saveConfig(A, exeDir, cfg, &machine);
+    }
+    // Moniteur du Falcon (straps M1:M0 de $FF8006, relus par TOS au démarrage) : même
+    // discipline que le couleur/mono ci-dessus.
+    if (!F.reqFalconMonitor.empty() && machine.machineType() == MachineType::Falcon) {
+        const bool mono = F.reqFalconMonitor == "mono";
+        cfg.mono = mono;
+        if (!mono) cfg.falconMonitor = F.reqFalconMonitor;
+        machine.mfp.setColorMonitor(!mono);
+        A.hardwareOptionsApply();
+        machine.reset();
         saveConfig(A, exeDir, cfg, &machine);
     }
     // Application des requêtes (en fin de boucle, hors rendu ImGui) :

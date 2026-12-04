@@ -22,6 +22,8 @@
 #include "io/Scc.hpp"
 #include "io/Ne2000.hpp"
 #include "io/Isp1160.hpp"
+#include "io/Dsp56001.hpp"
+#include "core/Crossbar.hpp"
 
 #include <algorithm>
 #include <cassert>
@@ -78,7 +80,8 @@ void Bus::serialize(StateArchive& ar) {
         ar.check((ram.size() % 1024) == 0
                  && (kb == 128 || kb == 256 || kb == 512 || kb == 640
                      || kb == 1024 || kb == 2048 || kb == 2176 || kb == 2560
-                     || kb == 4096 || (machine == MachineType::Tt && kb == 10240)),
+                     || kb == 4096 || (machine == MachineType::Tt && kb == 10240)
+                     || (machine == MachineType::Falcon && kb == 14336)),
                  "Bus::ram.size() hors des configs ST supportées");
     }
 
@@ -708,6 +711,8 @@ uint8_t Bus::read8Slow(uint32_t addr) {
         return uint8_t(cpuDb);
     }
 
+    if (falconIdeSelect(addr)) return falconIde->ideRead8(addr);
+
     // Trou ($400000-$F9FFFF hors sélections, $FF0000-$FF7FFF, $FA0000-$FBFFFF d'une
     // cartouche STE relogée) : le CPU et le blitter y prennent une bus error
     // (busFault) avant d'arriver ici. Une lecture de l'hôte rend $FF, sans dispatch,
@@ -745,6 +750,7 @@ void Bus::write8Slow(uint32_t addr, uint8_t v) {
         mmioWrite8(addr, v);
         return;
     }
+    if (falconIdeSelect(addr)) { falconIde->ideWrite8(addr, v); return; }
     // Écriture en ROM ou trou d'adressage : ignorée (lecture seule).
 }
 
@@ -918,6 +924,12 @@ bool Bus::busFault(uint32_t addr) const {
     // STE : /ROM6 et /ROMP décodés sans puce (cf. steRomSelectVoid) → DTACK, pas
     // de bus error en lecture ; l'écriture faute à l'étage 1 de busFaultNSlow.
     if (steRomSelectVoid(addr)) return false;
+
+    // Falcon : port IDE $F00000-$F0003F, routé seulement quand un contrôleur est posé
+    // (falconIde) — sans lui la plage fait une bus error, comme aujourd'hui.
+    // [B] Atari Falcon030 Service Guide C303062-001 § 2.1.5.5 : chip selects HIDECS0/1.
+    // [D] Adresses : Hatari src/ide.c:121-150 @ a03cd7c3.
+    if (falconIdeSelect(addr)) return false;
 
     // Tout le reste — trous $400000-$F9FFFF (RAM absente, ROM cartouche basse,
     // IDE, VME...) et $FF0000-$FF7FFF (sous l'espace IO) — n'est décodé par aucun
@@ -1512,6 +1524,9 @@ void    Bus::wrRtc(uint32_t a, uint8_t v) { rtc->write8(a, v); }
 // StePads / IoMemTabMegaSTE_DIPSwitches_Read). Les registres mots ($FF9200/02/20/22)
 // renvoient l'octet voulu en big-endian (haut = adresse paire).
 uint8_t Bus::rdStePads(uint32_t a) {
+    // [D] Hatari src/ioMemTabFalcon.c:171-174 @ 36a8acf0, DIP par défaut. Lu avant la
+    // garde d'accès octet des pads STE : le Falcon ne l'applique pas à ce registre.
+    if (machine == MachineType::Falcon && a == 0xFF9200) return 0xBF;
     // Accès OCTET interdits (port joy.c) : $FF9200 « n'aime pas être lu en octet »
     // à l'adresse PAIRE ($FF9201 reste lisible en octet), et les mots lightpen
     // $FF9220/22 ne se lisent qu'en mot → bus error déclenchée par le périphérique
@@ -1610,30 +1625,123 @@ void Bus::wrScc(uint32_t a, uint8_t v) {
     if (cpu) cpu->updateIpl();
 }
 
+// --- Falcon030 : COMBEL, VIDEL, Crossbar (GPIO), NVRAM, DSP ----------------------
+// Corps des anciennes branches `if (machine == Falcon)` de mmioRead8/mmioWrite8,
+// déplacés tels quels dans la table (lot 0 du socle Falcon).
+Bus::FalconMonitor Bus::falconMonitorType() const {
+    // --mono et l'interface posent le moniteur mono par Mfp::colorMonitor ; le type
+    // couleur (RGB, VGA, TV) vient de falconMonitor.
+    if (mfp && !mfp->colorMonitor()) return FalconMonitor::Mono;
+    return falconMonitor == FalconMonitor::Mono ? FalconMonitor::Vga : falconMonitor;
+}
+
+// $FF8006 en lecture : straps du moniteur, de la mémoire et du DIP U56.
+//  · bits 7-6 = M1:M0 (cf. FalconMonitor, [B] Toolkit Hardware.14-15).
+//  · bits 5-4 et 1 = taille de la ST-RAM. [B] Service Guide C303062-001 § 2.1.5.1 : deux
+//    broches de configuration de la carte mémoire. [D] Codage : Hatari stMemory.c:440-451
+//    @ a03cd7c3 (« After some tests », relevé empirique de Hatari) : 1 Mio $06, 4 Mio $16,
+//    14 Mio $26 avec les bits 3-2.
+//  · bits 3-0 = DIP U56. [B] Service Guide § 2.1.9 : segment 1 états d'attente DRAM,
+//    segment 2 largeur du bus vidéo (16/32 bits), segments 3-4 états d'attente ROM.
+//    [D] Valeurs (1 attente DRAM, bus 32 bits, 2 attentes ROM) : Hatari stMemory.c:400-415
+//    @ a03cd7c3. [F] Correspondance segments ↔ bits et polarité (« On » = 0 ?) non
+//    documentées ; aucun état d'attente n'en dépend encore dans NeoST.
+uint8_t Bus::rdFalconCfg(uint32_t a) {
+    if (a == 0xFF8006)
+        return uint8_t((unsigned(falconMonitorType()) << 6) |
+                       (ram.size() == (14u << 20) ? 0x26 : ram.size() == (1u << 20) ? 0x06 : 0x16));
+    return falconBusControl_;
+}
+void Bus::wrFalconCfg(uint32_t a, uint8_t v) {
+    if (a == 0xFF8006) return;
+    if ((falconBusControl_ ^ v) & 0x20) ioFaultBuilt_ = false;
+    falconBusControl_ = v;
+    if (cpu) cpu->setBusSpeed(v & 1);
+}
+// Crossbar : matrice, DMA son, codec et GPIO ([C] TOS 4.04 $E0003E initialise la
+// direction GPIO). Les octets que la puce ne décode pas (Crossbar::decodes) retombent
+// sur la GLUE ; la carte des bus errors (buildIoFault) les a déjà filtrés.
+bool Bus::claimsCrossbar(uint32_t a) const {
+    return crossbar && machineHasCrossbar(machine) && Crossbar::decodes(a);
+}
+uint8_t Bus::rdCrossbar(uint32_t a) {
+    const uint8_t v = crossbar->read8(a);
+    if (cpu) cpu->updateIpl();
+    return v;
+}
+void Bus::wrCrossbar(uint32_t a, uint8_t v) {
+    crossbar->write8(a, v);
+    if (cpu) cpu->updateIpl();
+}
+uint8_t Bus::rdFalconNvram(uint32_t a) {
+    // [B] Service Guide C303062-001 § 2.1.7 : « The first word is a write-only port used to
+    // set the real-time clock chip address ». [F] Valeur relue : $FF, comme le TT de NeoST
+    // (bus non piloté). Tranché par : une lecture de $FF8961 sur le fer.
+    return a == 0xFF8961 ? 0xFF : falconNvram_.read(rtc);
+}
+void Bus::wrFalconNvram(uint32_t a, uint8_t v) {
+    if (a == 0xFF8961) falconNvram_.select(v); else falconNvram_.write(v, rtc);
+}
+// VIDEL : toute la plage du Shifter et la palette Falcon (lot A, core/Videl.cpp). La
+// taille de l'accès sert à la réplication des écritures d'octet dans la palette ST.
+uint8_t Bus::rdVidel(uint32_t a) { return videl().read8(a); }
+void Bus::wrVidel(uint32_t a, uint8_t v) { videl().write8(a, v, ioAccessWidth_); }
+// Port hôte du DSP56001 : un octet par registre (lot B2, Machine::syncDsp).
+uint8_t Bus::rdDsp(uint32_t a) {
+    if (dspSync) dspSync();
+    const uint8_t v = dsp->hostRead8(a & 7);
+    if (dspHostChanged) dspHostChanged();
+    return v;
+}
+void Bus::wrDsp(uint32_t a, uint8_t v) {
+    if (dspSync) dspSync();
+    dsp->hostWrite8(a & 7, v);
+    if (dspHostChanged) dspHostChanged();
+}
+
 // -----------------------------------------------------------------------------
 //  LA TABLE. L'ordre des lignes suit l'ancienne chaîne de `if` — mais il n'est
-//  plus SIGNIFIANT : les plages sont DISJOINTES, et c'est vérifié par
+//  plus SIGNIFIANT : les plages sont DISJOINTES pour chaque profil (deux lignes ne se
+//  recouvrent que si leurs masques de machines sont disjoints), vérifié par
 //  Bus::mmioTableDisjoint(), appelé depuis tests/selftest_logic.cpp. Une ligne
 //  ajoutée qui chevaucherait une autre fait rougir le palier `fast` en nommant
 //  les deux coupables — au lieu de dépendre en silence de sa position.
 // -----------------------------------------------------------------------------
 const Bus::MmioSlot* Bus::mmioTable(std::size_t& count) {
+    using M = MachineType;
+    constexpr uint8_t ALL = kAllMachines;
+    constexpr uint8_t FALCON = mbit(M::Falcon);
     static const MmioSlot kSlots[] = {
-        { stmap::SHIFTER_BASE, stmap::SHIFTER_END,          &Bus::claimsShifter,  &Bus::rdShifter, &Bus::wrShifter, "shifter"   },
-        { stmap::PSG_BASE,     stmap::PSG_BASE + 0xFF,      &Bus::claimsPsg,      &Bus::rdPsg,     &Bus::wrPsg,     "ym2149"    },
-        { stmap::DMA_FDC_BASE, stmap::DMA_FDC_BASE + 0x0F,  &Bus::claimsFdc,      &Bus::rdFdc,     &Bus::wrFdc,     "fdc/dma"   },
-        { stmap::DMASND_BASE,  stmap::DMASND_END - 1,       &Bus::claimsDmaSnd,   &Bus::rdDmaSnd,  &Bus::wrDmaSnd,  "dmasound"  },
-        { 0xFF8A00,            0xFF8A3F,                    &Bus::claimsBlitter,  &Bus::rdBlitter, &Bus::wrBlitter, "blitter"   },
-        { 0xFF8C80,            0xFF8C87,                    &Bus::claimsScc,      &Bus::rdScc,     &Bus::wrScc,     "scc"       },
-        { 0xFF8E01,            0xFF8E0F,                    &Bus::claimsScu,      &Bus::rdScu,     &Bus::wrScu,     "scu"       },
-        { 0xFF8E21,            0xFF8E21,                    &Bus::claimsMsteCtrl, &Bus::rdMsteCtl, &Bus::wrMsteCtl, "mste-cache"},
-        { 0xFF9200,            0xFF9223,                    &Bus::claimsStePads,  &Bus::rdStePads, &Bus::wrStePads, "stepads"   },
-        { stmap::MFP_BASE,     stmap::MFP_BASE + 0x3F,      &Bus::claimsMfp,      &Bus::rdMfp,     &Bus::wrMfp,     "mfp"       },
-        { 0xFFFA80u,          0xFFFABFu,                  &Bus::claimsMfpTt,    &Bus::rdMfp,     &Bus::wrMfp,     "tt-mfp"    },
-        { Fpu::BASE,           Fpu::END - 1,                &Bus::claimsFpu,      &Bus::rdFpu,     &Bus::wrFpu,     "fpu"       },
-        { stmap::ACIA_BASE,    stmap::ACIA_BASE + 3,        &Bus::claimsIkbd,     &Bus::rdIkbd,    &Bus::wrIkbd,    "acia-ikbd" },
-        { 0xFFFC04,            0xFFFC07,                    &Bus::claimsMidi,     &Bus::rdMidi,    &Bus::wrMidi,    "acia-midi" },
-        { 0xFFFC21,            0xFFFC3F,                    &Bus::claimsRtc,      &Bus::rdRtc,     &Bus::wrRtc,     "rtc"       },
+        { stmap::SHIFTER_BASE, stmap::SHIFTER_END,          uint8_t(ALL & ~FALCON),
+                                                                 &Bus::claimsShifter,  &Bus::rdShifter, &Bus::wrShifter, "shifter"   },
+        { stmap::PSG_BASE,     stmap::PSG_BASE + 0xFF,      ALL, &Bus::claimsPsg,      &Bus::rdPsg,     &Bus::wrPsg,     "ym2149"    },
+        { stmap::DMA_FDC_BASE, stmap::DMA_FDC_BASE + 0x0F,  ALL, &Bus::claimsFdc,      &Bus::rdFdc,     &Bus::wrFdc,     "fdc/dma"   },
+        { stmap::DMASND_BASE,  stmap::DMASND_END - 1,       uint8_t(mbit(M::Ste) | mbit(M::MegaSte) | mbit(M::Tt)),
+                                                                 &Bus::claimsDmaSnd,   &Bus::rdDmaSnd,  &Bus::wrDmaSnd,  "dmasound"  },
+        { 0xFF8A00,            0xFF8A3F,                    uint8_t(mbit(M::MegaSt) | mbit(M::Ste) | mbit(M::MegaSte) | FALCON),
+                                                                 &Bus::claimsBlitter,  &Bus::rdBlitter, &Bus::wrBlitter, "blitter"   },
+        { 0xFF8C80,            0xFF8C87,                    uint8_t(mbit(M::MegaSte) | mbit(M::Tt) | FALCON),
+                                                                 &Bus::claimsScc,      &Bus::rdScc,     &Bus::wrScc,     "scc"       },
+        { 0xFF8E01,            0xFF8E0F,                    uint8_t(mbit(M::MegaSte) | mbit(M::Tt)),
+                                                                 &Bus::claimsScu,      &Bus::rdScu,     &Bus::wrScu,     "scu"       },
+        { 0xFF8E21,            0xFF8E21,                    mbit(M::MegaSte), &Bus::claimsMsteCtrl, &Bus::rdMsteCtl, &Bus::wrMsteCtl, "mste-cache"},
+        { 0xFF9200,            0xFF9223,                    uint8_t(mbit(M::Ste) | mbit(M::MegaSte) | FALCON),
+                                                                 &Bus::claimsStePads,  &Bus::rdStePads, &Bus::wrStePads, "stepads"   },
+        { stmap::MFP_BASE,     stmap::MFP_BASE + 0x3F,      ALL, &Bus::claimsMfp,      &Bus::rdMfp,     &Bus::wrMfp,     "mfp"       },
+        { 0xFFFA80u,          0xFFFABFu,                  mbit(M::Tt), &Bus::claimsMfpTt, &Bus::rdMfp,  &Bus::wrMfp,     "tt-mfp"    },
+        { Fpu::BASE,           Fpu::END - 1,                mbit(M::MegaSte), &Bus::claimsFpu, &Bus::rdFpu, &Bus::wrFpu,     "fpu"       },
+        { stmap::ACIA_BASE,    stmap::ACIA_BASE + 3,        ALL, &Bus::claimsIkbd,     &Bus::rdIkbd,    &Bus::wrIkbd,    "acia-ikbd" },
+        { 0xFFFC04,            0xFFFC07,                    ALL, &Bus::claimsMidi,     &Bus::rdMidi,    &Bus::wrMidi,    "acia-midi" },
+        { 0xFFFC21,            0xFFFC3F,                    uint8_t(mbit(M::MegaSt) | mbit(M::MegaSte)),
+                                                                 &Bus::claimsRtc,      &Bus::rdRtc,     &Bus::wrRtc,     "rtc"       },
+        // Falcon030. Le VIDEL remplace le Shifter sur toute sa plage, compteurs et
+        // registres de timing compris ($FF8200-$FF82FF), et porte la palette Falcon.
+        { 0xFF8006,            0xFF8007,                    FALCON, &Bus::claimsFalcon, &Bus::rdFalconCfg, &Bus::wrFalconCfg, "falcon-cfg" },
+        { 0xFF8200,            0xFF82FF,                    FALCON, &Bus::claimsFalcon, &Bus::rdVidel,     &Bus::wrVidel,     "videl"      },
+        { 0xFF8900,            0xFF8943,                    FALCON, &Bus::claimsCrossbar, &Bus::rdCrossbar, &Bus::wrCrossbar, "crossbar" },
+        { 0xFF8961,            0xFF8963,                    FALCON, &Bus::claimsFalconNvram, &Bus::rdFalconNvram, &Bus::wrFalconNvram, "nvram" },
+        { 0xFF9800,            0xFF9BFF,                    FALCON, &Bus::claimsFalcon, &Bus::rdVidel,     &Bus::wrVidel,     "videl-palette" },
+        { 0xFFA200,            0xFFA207,                    FALCON, &Bus::claimsDsp,    &Bus::rdDsp,       &Bus::wrDsp,       "dsp"        },
     };
     count = sizeof(kSlots) / sizeof(kSlots[0]);
     return kSlots;
@@ -1654,9 +1762,9 @@ bool Bus::mmioTableDisjoint(const char** a, const char** b) {
     std::size_t n = 0;
     const MmioSlot* t = mmioTable(n);
     for (std::size_t i = 0; i < n; ++i) {
-        if (t[i].lo > t[i].hi) { if (a) *a = t[i].name; if (b) *b = t[i].name; return false; }
+        if (t[i].lo > t[i].hi || !t[i].machines) { if (a) *a = t[i].name; if (b) *b = t[i].name; return false; }
         for (std::size_t j = i + 1; j < n; ++j)
-            if (t[i].lo <= t[j].hi && t[j].lo <= t[i].hi) {
+            if (t[i].lo <= t[j].hi && t[j].lo <= t[i].hi && (t[i].machines & t[j].machines)) {
                 if (a) *a = t[i].name;
                 if (b) *b = t[j].name;
                 return false;
@@ -1668,8 +1776,9 @@ bool Bus::mmioTableDisjoint(const char** a, const char** b) {
 const Bus::MmioSlot* Bus::mmioSlotFor(uint32_t addr) const {
     std::size_t n = 0;
     const MmioSlot* t = mmioTable(n);
+    const uint8_t m = mbit(machine);
     for (std::size_t i = 0; i < n; ++i)
-        if (addr >= t[i].lo && addr <= t[i].hi && (this->*(t[i].claims))(addr)) return &t[i];
+        if (addr >= t[i].lo && addr <= t[i].hi && (t[i].machines & m) && (this->*(t[i].claims))(addr)) return &t[i];
     return nullptr;
 }
 
@@ -1683,25 +1792,43 @@ void Bus::steVpaVoidWait(uint32_t addr) {
     cpu->addAciaWaitCycles();
 }
 
-void Bus::resetFalconIo() {
-    falconNvram_.reset();
-    ioFaultBuilt_ = false;
-    falconBusControl_ = 0x21;
-    falconVideo_.fill(0);
-    falconStPalette_ = false;
-    falconGpio_.fill(0);
-    falconPalette_.fill(0);
+// État propre au Falcon (section « falcon-bus » de Machine::serializeState) : registre de
+// contrôle du bus $FF8007, DS1287 et VIDEL. $FF8006 n'a pas d'état : il relit les straps
+// (moniteur, RAM, DIP), contrôlés par l'en-tête. La vitesse du 68030 (bit 0 de $FF8007)
+// est portée par l'état du CPU (Cpu68k::serialize, cpuMul).
+void Bus::serializeFalcon(StateArchive& ar) {
+    ar(falconBusControl_);
+    falconNvram_.serialize(ar);
+    videl().serialize(ar);
+    // Le bit 5 choisit la carte des bus errors (mode compatible) : à rebâtir.
+    if (ar.loading()) ioFaultBuilt_ = false;
 }
 
-// [D] Hatari src/ioMemTabFalcon.c:243-291 @ 36a8acf0. Latches de programmation
-// du VIDEL, distincts des compteurs de balayage qui évoluent à chaque ligne.
-static bool falconVideoLatch(uint32_t addr) {
-    return (addr >= 0xFF820E && addr <= 0xFF8211) ||
-           (addr >= 0xFF8266 && addr <= 0xFF8267) ||
-           (addr >= 0xFF8282 && addr <= 0xFF8291) ||
-           (addr >= 0xFF82A2 && addr <= 0xFF82AD) ||
-           (addr >= 0xFF82C0 && addr <= 0xFF82C3);
+void Bus::resetFalconIo(bool cold) {
+    // [B] Schéma Falcon030 rév. A feuille 2 : RESET du DS1287 (U64, broche 18) sur le RC
+    // de mise sous tension, pas sur le reset système ; le bouton reset n'y touche pas.
+    if (cold) falconNvram_.reset();
+    {
+        // Préférences d'usine selon le moniteur câblé et la région de la ROM (os_conf bit 0,
+        // [C] en-tête TOS), tant qu'aucune image de pile ni aucun Setprefs ne les a
+        // remplacées. À chaque reset : les frontaux choisissent moniteur et ROM après la
+        // construction de la machine, puis la remettent à zéro à chaud.
+        const bool pal = rom.size() > 0x1D && (rom[0x1D] & 1);
+        const FalconMonitor mon = falconMonitorType();
+        // Mono : [C] vfixmode rend ST haute quel que soit le mot ; l'image VGA reste.
+        falconNvram_.applyFactoryVideo(mon == FalconMonitor::Vga || mon == FalconMonitor::Mono, pal);
+    }
+    ioFaultBuilt_ = false;
+    // Bit 6 (démarrage à chaud) : TOS le pose une fois la mémoire validée et le relit
+    // au reset suivant pour sauter le test mémoire. [D] Hatari stMemory.c:291-296
+    // @ a03cd7c3 le pose pour simuler un démarrage à chaud. [F] Que le bouton reset le
+    // conserve et que la mise sous tension l'efface : déduit de son usage, non
+    // documenté. Tranché par : lecture de $FF8007 après un reset sur le fer.
+    falconBusControl_ = uint8_t(0x20 | (cold ? 0 : (falconBusControl_ & 0x40)));
+    // [F] /RESET remet les registres du VIDEL à zéro ; la palette survit (cf. Videl::reset).
+    videl_.reset();
 }
+
 
 void Bus::resetTtIo() {
     ttVideoMode_.fill(0);
@@ -1822,9 +1949,9 @@ std::vector<Bus::IoBlock> Bus::machineIoBlocks() const {
         //     registre de mode vidéo TT et 256 couleurs de la palette TT.
         v.push_back({0xFF8262u, 0xFF8263u, "tt-video", "TT video mode (shift mode, bank)"});
         v.push_back({0xFF8400u, 0xFF85FFu, "tt-palette", "TT palette (256 colours)"});
-        // [E] Adresses du DMA SCSI et du NCR 5380 telles que TtScsi les décode, non
-        //     relues ici dans le manuel TT (document scanné sans texte). Tranché par :
-        //     la carte des E/S du TT030 Hardware Reference Manual, §V.
+        // [B] Atari TT030 Hardware Reference Manual, juin 1990, § V, p. 22 et 25 du PDF
+        //     (relu par OCR le 2026-12-04) : « 8700-8715 OB SCSI DMA control »,
+        //     « 8780-878F OB SCSI controller ».
         v.push_back({0xFF8700u, 0xFF8715u, "scsi-dma", "TT SCSI DMA"});
         v.push_back({0xFF8780u, 0xFF878Fu, "scsi", "TT SCSI NCR 5380"});
         // [B] Atari TT030 Hardware Reference Manual, juin 1990, §II.7 et VI : MC146818A.
@@ -1835,26 +1962,10 @@ std::vector<Bus::IoBlock> Bus::machineIoBlocks() const {
         // [B] Atari TT030/32 C301762-001 rév. G, feuille 2 : J203-7 vers D30 (cf. mmioRead8).
         v.push_back({0xFF9200u, 0xFF9201u, "dip", "TT configuration switches"});
     } else if (machine == MachineType::Falcon) {
-        // [D] Hatari src/stMemory.c:423-460 @ 36a8acf0 (straps RAM et moniteur) et
-        //     contrôle du bus (vitesse, mode compatible) en $FF8007.
-        v.push_back({0xFF8006u, 0xFF8007u, "falcon-cfg", "Falcon configuration and bus control"});
-        // [D] Hatari src/ioMemTabFalcon.c:243-291 @ 36a8acf0 : latches du Videl.
-        v.push_back({0xFF820Eu, 0xFF8211u, "videl", "Videl line offset and width"});
-        v.push_back({0xFF8266u, 0xFF8267u, "videl", "Videl shift mode (SPSHIFT)"});
-        v.push_back({0xFF8282u, 0xFF8291u, "videl", "Videl horizontal timing"});
-        v.push_back({0xFF82A2u, 0xFF82ADu, "videl", "Videl vertical timing"});
-        v.push_back({0xFF82C0u, 0xFF82C3u, "videl", "Videl clock and video mode"});
-        // [C] TOS 4.04 $E0003E initialise la direction GPIO du Crossbar.
-        v.push_back({0xFF8940u, 0xFF8943u, "gpio", "Crossbar GPIO"});
-        // [E] NVRAM du Falcon par index/donnée, comme FalconNvram la décode.
-        v.push_back({0xFF8961u, 0xFF8961u, "nvram", "NVRAM / clock index"});
-        v.push_back({0xFF8963u, 0xFF8963u, "nvram", "NVRAM / clock data"});
+        // Le reste du Falcon (configuration, VIDEL, GPIO, NVRAM, palette, DSP) est dans
+        // la table. Restent ici les DIP lus dans la plage des pads.
         // [D] Hatari src/ioMemTabFalcon.c:171-174 @ 36a8acf0, DIP par défaut.
         v.push_back({0xFF9200u, 0xFF9200u, "dip", "Falcon DIP switches"});
-        // [D] Hatari src/falcon/videl.c:255-260 @ 36a8acf0 : palette Videl R6 G6 00 B6.
-        v.push_back({0xFF9800u, 0xFF9BFFu, "videl-palette", "Videl palette (256 colours)"});
-        // Non décodés par NeoST, donc non nommés : DSP ($FFA200, simple absence de
-        // bus error), IDE, matrice du Crossbar hors GPIO.
     } else if (machine == MachineType::Ste) {
         // [B] netlist Atari du 4081 (archive ASIC de C. Zietz, 4081P10, bascule
         //     GAMECART) : bit 0 de l'octet pair, cf. gameCart et mmioRead8.
@@ -1864,19 +1975,6 @@ std::vector<Bus::IoBlock> Bus::machineIoBlocks() const {
 }
 
 uint8_t Bus::mmioRead8(uint32_t addr) {
-    if (machine == MachineType::Falcon) {
-        if (addr == 0xFF8961) return falconNvram_.index();
-        if (addr == 0xFF8963) return falconNvram_.read(rtc);
-        // [D] Hatari src/stMemory.c:423-460 @ 36a8acf0, straps RAM et moniteur.
-        if (addr == 0xFF8006) return (mfp && !mfp->colorMonitor() ? 0 : 0x80) |
-                                     (ram.size() == (14u << 20) ? 0x26 : ram.size() == (1u << 20) ? 0x06 : 0x16);
-        if (addr == 0xFF8007) return falconBusControl_;
-        // [D] Hatari src/ioMemTabFalcon.c:171-174 @ 36a8acf0, DIP par défaut.
-        if (addr == 0xFF9200) return 0xBF;
-        if (addr >= 0xFF8940 && addr <= 0xFF8943) return falconGpio_[addr - 0xFF8940];
-        if (falconVideoLatch(addr)) return falconVideo_[addr & 0xFF];
-        if (addr >= 0xFF9800 && addr <= 0xFF9BFF) return falconPalette_[addr - 0xFF9800];
-    }
     if (machine == MachineType::Tt) {
         // [B] Atari TT030 Hardware Reference Manual § II.7 : adresse en écriture seule.
         if (addr == 0xFF8961u) return 0xFF;
@@ -1910,41 +2008,6 @@ uint8_t Bus::mmioRead8(uint32_t addr) {
 }
 
 void Bus::mmioWrite8(uint32_t addr, uint8_t v) {
-    if (machine == MachineType::Falcon) {
-        if (addr == 0xFF8961) { falconNvram_.select(v); return; }
-        if (addr == 0xFF8963) { falconNvram_.write(v, rtc); return; }
-        if (addr == 0xFF8006) return;
-        if (addr == 0xFF8007) {
-            if ((falconBusControl_ ^ v) & 0x20) ioFaultBuilt_ = false;
-            falconBusControl_ = v;
-            if (cpu) cpu->setBusSpeed(v & 1);
-            return;
-        }
-        // [C] TOS 4.04 $E0003E initialise la direction GPIO du Crossbar.
-        if (addr >= 0xFF8940 && addr <= 0xFF8943) { falconGpio_[addr - 0xFF8940] = v; return; }
-        if (falconVideoLatch(addr)) {
-            falconVideo_[addr & 0xFF] = v;
-            if (addr == 0xFF8266 || addr == 0xFF8267) falconStPalette_ = false;
-            return;
-        }
-        // [D] Hatari src/falcon/videl.c:392-437 @ 36a8acf0 : STSHIFT sélectionne
-        // aussi la palette STE et programme LINEWID et VMD selon le moniteur.
-        if (addr == 0xFF8260) {
-            const unsigned mode = v & 3;
-            const bool vga = !mfp || mfp->colorMonitor();
-            static constexpr uint8_t vgaMode[4] = {5, 9, 8, 0};
-            falconStPalette_ = true;
-            falconVideo_[0x10] = 0;
-            falconVideo_[0x11] = mode == 2 ? 40 : 80;
-            falconVideo_[0xC2] = 0;
-            falconVideo_[0xC3] = vga ? vgaMode[mode] : (mode == 1 ? 4 : 0);
-        }
-        if (addr >= 0xFF9800 && addr <= 0xFF9BFF) {
-            // [D] Hatari src/falcon/videl.c:255-260 @ 36a8acf0, R6 G6 00 B6.
-            falconPalette_[addr - 0xFF9800] = (addr & 3) == 2 ? 0 : v & 0xFC;
-            return;
-        }
-    }
     if (machine == MachineType::Tt) {
         if (addr == 0xFF8961u) { ttRtc_.select(v); return; }
         if (addr == 0xFF8963u) {

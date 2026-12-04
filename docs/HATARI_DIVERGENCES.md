@@ -89,6 +89,7 @@ comportements implémentés depuis ; ils ont été supprimés (verdicts repris e
 | 14 | TOS et configuration | `Machine.cpp` | `tos.c` | — | 0 / 1 |
 | 15 | E/S : imprimante, pads, joysticks | `Machine.cpp`, `StePads.hpp` | `psg.c`, `printer.c` | élevée | 0 / 0 |
 | 16 | Extensions NeoST | `UltraSatan.cpp`, `Isp1160.cpp` | — | hors fidélité | — |
+| 17 | Falcon030 (socle, DSP56001, Crossbar) | `Bus.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` | `ioMemTabFalcon.c`, `falcon/*.c` | expérimental | 2 / 0 |
 
 Les décomptes suivent les rubriques « Écarts ouverts » ci-dessous ; un écart voulu n'est pas
 compté. Aucune divergence connue ne casse un boot EmuTOS (ST, STE, Mega STE) ni un boot
@@ -1076,6 +1077,13 @@ resets, `Mfp::reset`) a été supprimé : tout y était implémenté.
 
 ### Refermés
 
+- **Fréquences du son DMA du TT** · moyenne · 2026-12-04 — NeoST jouait le TT aux fréquences du
+  STE (6258…50066 Hz, celles du *TT030 Hardware Reference Manual* p. 26). Le schéma C301762-001
+  ([B] feuilles 2 et 8) ne donne au shifter son U800 que CLK16F et CLK2, issus de l'oscillateur
+  unique de 32,215905 MHz ; aucune des fréquences du manuel n'en est une division entière.
+  NeoST cadence désormais un échantillon à 50 kHz sur 160 cycles du TT, comme Hatari
+  `dmaSnd.c:219-222 @ a03cd7c3` (32 215 905 / 640 = 50 337 Hz) ; le diviseur interne reste [D]
+  (`DmaSound.cpp`, `dacRatio`). Garde : `testTtDmaSoundClock`.
 - **[S1] Passe-bas STF jamais activé** · moyenne · 2026-06-15 — `setStfLowPass(!STE)` appelé
   par `Machine` ; ST et Mega ST passent par `YM2149::applyLpfStf250` (≙ `LowPassFilter`,
   `sound.c:1946-1951`) au lieu de rester en PWM.
@@ -2242,6 +2250,208 @@ Inactives par défaut et sans effet sur les étalons (réseau OFF pendant
 
 ---
 
+## 17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`
+
+Profil expérimental. Hatari se cite @ `a03cd7c3` (les fichiers Falcon y sont identiques à
+l'épingle locale `36a8acf0`). Récit : `CHANGELOG.md`, 2026-12-04 ; ouvert : `TODO.md` § 10.
+
+### Écarts voulus — socle, bus, FDC (ne pas réaligner)
+
+- **[FS1] CPU à 8 MHz au reset** · voulu [B] — `$FF8007` vaut `$20` au reset, TOS passe
+  ensuite à 16 MHz (`Bus::resetFalconIo`). [B] DevDoc 1992-10-01 Hardware.10 (PDF p. 21) et
+  Toolkit v1.1 Hardware.10 : « CPUCLK Set to 8MHz at reset, then set to 16MHz by TOS ».
+  Hatari relit le bit 0 d'après sa fréquence configurée (`ioMemTabFalcon.c:139-154`).
+- **[FS2] GPIP3 = /HREQ du DSP, sans le blitter ; GPIP7 = SNDINT** · voulu [B] —
+  `Mfp::setFalconWiring`. [B] Service Guide C303062-001 § 2.3.3.2 ; schéma rév. A feuille 2.
+  Hatari laisse GPIP3 à 1 avec un « TODO » (`mfp.c:2007-2008`) et fait passer l'IRQ du DSP
+  par un drapeau CPU à part (`dsp.c:76-100`). GPIP7 : même choix que Hatari, sauf TOS 2.07
+  (Sparrow) où Hatari XORe encore le moniteur (`mfp.c:1930-1932`) — non repris, [F].
+- **[FS3] HREQ sur le niveau 6, vecteur IVR, DSP avant MFP à l'IACK** · ordre [D] —
+  `Cpu68k.cpp` (IACK niveau 6). [B] schéma rév. A feuille 13 : HREQ sur le fil XMFPINT ; Service
+  Guide § 2.1.8.5 : U44 produit HACK et l'IEI du MFP. L'ordre DSP puis MFP est celui de
+  Hatari (`newcpu.c:2922-2931`) ; la DevDoc ne classe que le périphérique d'extension
+  (avant le MFP et le DSP), pas le DSP face au MFP. [F] jusqu'aux équations de U44.
+- **[FS4] Lecture octet de `$FF8604-$FF860F` sans faute, écriture octet fautive** · [A]/[D] —
+  `Fdc::read8`/`write8`. [A] `tests/buserror/results/fal_{n,c}_b.txt` pour la lecture ; Hatari
+  `fdc.c:4759`, `5008` pour l'écriture. Identique à Hatari ; consigné parce que NeoST fautait
+  aussi en lecture avant le 2026-12-04.
+- **[FS5] Horloge de l'AJAX = unité du Scheduler** · [B] — `Fdc::fdcToBusCycles`. [B] Service
+  Guide § 2.1.5.10, broche 112 FCCLK « 32 Mhz clock divided by 1, 2, or 4 as selected by the
+  floppy density select register ». Hatari prend FDC_Freq = 16 MHz « ? » et double ses
+  délais (`fdc.c:1012-1056`, `clocks_timings.c:352`) : même rythme effectif.
+- **[FS6] `$FF8961` en écriture seule (relu `$FF`)** · [B] sur le sens, [F] sur la valeur —
+  `Bus::rdFalconNvram`. [B] Service Guide § 2.1.7. Hatari relit l'index.
+- **[FS7] RESET du DSP = IOA4, haut-parleur = IOA6, RESET IDE = IOA7** · [B] — schéma rév. A
+  feuille 2 (U17 → U25 74HCT04 → XDSPRESET, XSPKON, IDERST). Hatari : même bit et même
+  sens pour le DSP, avec un « ? » (`psg.c:439-447`).
+- **[FS8] Le DSP tourne à 32,000 MHz, le COMBEL au quartz de la région** · [B] —
+  `Machine::kDspOscHz`. Schéma rév. A feuille 13 : U37 → DSP_32M → EXTAL ; feuilles 1 et 3 :
+  Y3 32,084988 MHz (PAL) ou U65 32,215905 MHz (NTSC) → CLK32 du COMBEL et VID32MHZ. Hatari
+  dérive le DSP de son MCLK de 32,084988 MHz (`clocks_timings.c:329-335`).
+
+### DSP56001 — écarts de `dsp_cpu.c`/`dsp_core.c` corrigés d'après le manuel
+
+Tous commentés dans `Dsp56001.cpp`/`Dsp56001Ops.cpp` avec la page du DSP56000/DSP56001
+User's Manual (Motorola 1990, « UM ») ou de la fiche DSP56001 (1991, « DS ») ; banc
+différentiel `tools/dsp_lockstep` (les écarts y sont neutralisés un par un).
+
+- **[DSP1] Mode 1 au reset et ROM de bootstrap exécutée** · [B] — SG § 2.3.11.1 (MODA tirée
+  haut, MODB sur RESET) et DS annexe A, fig. A-2 (bootcode, p. 66-68). Hatari : OMR = `$02`,
+  chargement simulé (`dsp_core.c:603`, `1084-1137`).
+- **[DSP2] Reset partiel** · [B] UM § 8.3 p. 8-27 — SR = `$0300`, Rn/Nn/ALU/LA/LC conservés.
+  Hatari efface tout et laisse SR = 0.
+- **[DSP3] SWI, WAIT, STOP** · [B] UM A-212, A-220, A-204 — SWI est une interruption, WAIT et
+  STOP des états. Hatari : NOP.
+- **[DSP4] Adressage bit-reverse** · [B] UM § 5.3.2.3 p. 5-17 — formule générale ; Hatari se
+  trompe pour N = 0, −Nn et N non puissance de deux.
+- **[DSP5] ENDDO** · [B] UM A-71 — `SR &= $7FFF` ; Hatari `&= $7F` efface I, S et T.
+- **[DSP6] Opcode indéfini → interruption « Illegal »** · [B] UM § 8.2.2 p. 8-11, ILLEGAL
+  A-75 (8 cycles). Hatari boucle 100 cycles ; ILLEGAL à 2 cycles.
+- **[DSP7] Limiteur** · [B] UM § 4.1.5.1 p. 4-6/4-7 — bit 47 testé à l'agrandissement,
+  L:A/L:B décalent le mot bas. Hatari prend A0 brut.
+- **[DSP8] SSI** · [B] UM § 11.3.2.2.12-13 p. 11-80, SHFD p. 11-79 — la synchro de trame lève
+  l'attente en mode normal, CRB réarme TE/RE, SHFD retourne les WL bits. Hatari n'émet
+  jamais en mode normal, lit un périphérique déjà écrasé et décale d'un 25ᵉ bit.
+- **[DSP9] Instruction RESET** · [B] UM A-190 — HSR, ports B et C, SSI SR = `$40`. Hatari
+  passe par TSR, ce qui vide TDE.
+- **[DSP10] ORI vers OMR masqué `$C7`** comme MOVEC ([B] UM, OMR). Hatari ne masque pas.
+
+### Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc
+
+Détail et sources dans `src/core/Crossbar.cpp` ; banc `tools/crossbar_diff`.
+
+- **[XB1] Cadences de compatibilité STE** (`$FF8935 = 0`) · [B] Toolkit Hardware.21, Sound.10 —
+  25,175 MHz / 256 / 16, 8, 4, 2 (6146 Hz muet, 12 292, 24 585, 49 170 Hz). Hatari :
+  6258/12517/25033/50066 Hz.
+- **[XB2] Mono 8 bits** · [B] SG § 2.2.2.2 « feed the same data to both channels ». Hatari
+  donne à la voie droite l'octet suivant.
+- **[XB3] Piste de moniteur `$FF8920` bits 5-4** · [B] setmontracks, [C] EmuTOS. Hatari masque
+  avec `0x1E` : pistes 2 et 3 mal lues.
+- **[XB4] Mots d'une trame bout à bout** · [B] Hardware.28-29. Hatari les étale sur la période.
+- **[XB5] FIFO de 32 octets par canal** · [B] Hardware.21-23, Sound.6 — compteur = adresse de
+  fetch ou d'écriture, vidange de la FIFO d'enregistrement à l'arrêt.
+- **[XB6] 8 bits dans l'octet haut du mot** · cadrage [F] — +12 dB par rapport à Hatari (×64).
+- **[XB7] Reset du codec par le bit 3 de `$FF8937`** · [C] TOS, [E] effets. Absent de Hatari.
+- **[XB8] Mono en boucle** · banc — Hatari teste la fin à chaque mot et relance la trame entre
+  L et R du dernier échantillon (perdu à chaque tour).
+- **[XB9] Deux canaux sur une même ligne d'interruption** · banc — Hatari suit le dernier qui
+  bouge ; `$FF8936` (pistes enregistrées) ignoré.
+
+### Écarts ouverts
+
+- **[FO1] SCSI du Falcon (NCR 5380 par le DMA)** · fermé le 2026-12-04, voir [FC1-FC8]. La
+  phase blanche d'EmuTOS 512k sans disque n'était pas due au SCSI : c'est le délai du pilote
+  disquette, `timeout_gpip`, sur un lecteur vide.
+- **[FO2] VIDEL** · fermé le 2026-12-04, voir [VD1-VD10] ci-dessous (lot A).
+
+---
+
+### Port IDE et horloge DS1287 — `FalconIde.cpp`, `FalconNvram.cpp` ↔ `ide.c`, `falcon/nvram.c` (ne pas réaligner)
+
+NeoST n'emprunte rien au code QEMU de `ide.c` : les unités sont écrites d'après le brouillon
+ATA-1 X3T10/791D rév. 4c (« ATA-1 », pages du PDF), ATA-2 et ATA-3 pour ce qu'il laisse ouvert.
+
+- **[FI1] Drive/Head relu `00h` après un reset ou un diagnostic** · voulu [B] — `FalconIde::signature`.
+  ATA-1 § 8.1 p. 36-37 et § 9.7 p. 41-42. Hatari relit `$A0` : `ide_reset` pose `$A0` et
+  `ide_set_signature` (`ide.c:1120-1141`) n'efface que la tête.
+- **[FI2] Lecture PIO avortée : DRQ montré jusqu'à la lecture de Status** · voulu [B] —
+  `FalconIde::complete`. ATA-1 § 10.1.2 p. 57 (« Although DRQ=1, there is no data »). Hatari
+  (`ide_abort_command`) laisse DRQ à 0.
+- **[FI3] Mode MULTIPLE désactivé à la mise sous tension et au reset matériel** · voulu [B] —
+  ATA-1 § 9.23 p. 52. Hatari démarre à 16 secteurs par bloc (`ide_reset`, `MAX_MULT_SECTORS`).
+- **[FI4] Commandes postérieures à l'ATA-1 refusées (ABRT)** · voulu [B] — LBA48, FLUSH CACHE,
+  ATAPI, DEVICE RESET. ATA-1 § 9.13 p. 48 (commande non reconnue). Hatari les exécute
+  (`ide.c:2140-2340`) : un disque d'époque ne les connaît pas.
+- **[FI5] INTRQ en ET câblé avec le FDC, pilotée par l'unité choisie, à haute impédance sous
+  nIEN** · voulu [B] — `Mfp::setIdeLine`, `FalconIde::intrq`. Schéma rév. A feuille 2 (U25,
+  U26) et ATA-1 § 6.3.10 p. 24. Hatari pose GPIP5 directement (`ide_set_irq`, `ide.c:1149-1156`)
+  et le relâche à toute lecture de Status, quelle que soit la ligne du FDC.
+- **[FI6] RESET- par IOA7 du PSG** · [B] — schéma rév. A feuilles 2 et 4 (IDERST → U25 →
+  broche 1 de P6). Hatari ne modélise pas cette ligne.
+- **[FI7] Accès octet aux adresses paires et cycles 16 bits** · [B] — une écriture octet est
+  recopiée sur les deux voies (MC68030 UM table 7-5 p. 7-10), une lecture paire rend DD15-8
+  et compte comme un cycle de données. Hatari ignore les adresses paires sauf `$F00000`
+  (`fcha2io`, `ide.c:121-150`) et rend `$FF` à un octet de données.
+- **[FI8] Sans disque, registres à `00h`** · [D] — comme Hatari ; [F] sur le fer (bus flottant).
+- **[FR1] DS1287 : IRQ non câblée** · [B] — schéma rév. A feuille 2, U64 : broches IRQ, SQW et
+  CKO sans fil. Confirme Hatari (`nvram.c:64-66`) contre le texte du Service Guide § 2.1.7.
+  Les drapeaux du registre C restent lisibles par scrutation, comme chez Hatari
+  (`nvram.c:360-435`, `619`, `754`).
+- **[FR2] RESET du DS1287 à la mise sous tension seulement** · [B] — même feuille, broche 18 sur
+  un RC d'alimentation. Le bouton reset ne touche pas PIE, AIE, UIE, SQWE.
+- **[FR3] DSE au premier dimanche d'avril** · [B] DS12887 rév. 022798 p. 9 — règle Dallas, et
+  non celle du MC146818A (dernier dimanche), que le TT garde.
+
+### SCSI du Falcon — `Fdc.cpp` (mode HDC), `Ncr5380.cpp` ↔ `ncr5380.c`, `hdc.c`, `fdc.c` (ne pas réaligner)
+
+- **[FC1] Pas d'IRQ de fin de compte** · voulu [B] — `Fdc::onFalconScsiEvent`. Schéma rév. A
+  feuille 7 : EOP du 53C80 tiré au +5 V. L'IRQ vient de la non-concordance de phase
+  (NCR Design Manual § 8.5). Hatari lève l'IRQ après chaque `dma_check`
+  (`ncr5380.c:784 @ a03cd7c3`), même quand la cible reste en DATA IN.
+- **[FC2] Le sens du SDMA (bit 8 de `$FF8606`) doit suivre la phase** · [F] — rien n'est
+  acquitté sinon. Hatari ignore ce bit et suit la seule direction du 5380.
+- **[FC3] Transfert à l'échéance `Scheduler::SCSI_F`, 4 unités par octet** · [B]/[F] — plafond
+  de 2 Mo/s du Service Guide § 2.3.1 ; débit réel inconnu. Hatari transfère dans l'écriture de
+  `$FF8606`.
+- **[FC4] Adresse de fin +16 quand le compte coupe DATA IN** · [D] repris — Hatari
+  `ncr5380.c:736-745 @ a03cd7c3` (commits `d7842282`, `882a4265`, d'après HDDriver).
+  [F] Cause physique non documentée.
+- **[FC5] Compteur de secteurs sur 14 bits** · [C] EmuTOS `MAXSECS_PER_FSCSI_IO` = 16383 ;
+  même masque que Hatari (`fdc.c:4617-4620`).
+- **[FC6] `$FF860F` relu avec le bit 3 à 0** · [C] TOS 4 et EmuTOS bouclent dessus avant
+  un DMA SCSI ou une écriture disquette. Hatari relit le mot écrit (`fdc.c:5617-5630`) : même
+  effet. Les bits d'état DISKCHNG et MDET1/2 ([B] SG p. 24) ne sont pas placés, [F].
+- **[FC7] Polarité de HDINT** · [B] contre [B] — le Service Guide (p. 23) note HDINT- actif bas,
+  alors que le schéma câble l'IRQ du 53C80, active haute (NCR § 3), sans inverseur. Le
+  logiciel tranche : IRQ assertée, GPIP5 bas, comme Hatari (`ncr5380.c:1198-1230`).
+- **[FC8] GPIP1 et GPIP2 au repos haut, détachés de DCD et CTS** · [B]/[F] — Service Guide
+  § 2.3.3.2 ; schéma feuille 2 : IO1 relié à PRTACK. L'ACK de l'imprimante et l'entrée « MIDI »
+  ne sont pas modélisés. Hatari garde le câblage RS-232 du ST.
+
+### VIDEL — `Videl.cpp` ↔ `falcon/videl.c` @ a03cd7c3 (ne pas réaligner)
+
+Oracle : `tools/run_falcon_video.py --hatari` (18 modes, EmuTOS 512k et TOS 4.04) — zones
+actives identiques à la vérité terrain chez les deux émulateurs ; seules les bordures et la
+cadence diffèrent ([table](FALCON_BRINGUP.md#videl)).
+Sources et grades dans `src/core/Videl.cpp`. Les compteurs viennent de la spécification
+Falcon d'Atari du 26 août 1992 (§ 4.4.2, générateur de timings dont le VIDEL reprend la
+carte, [B]) ; les valeurs des modes, des tables de TOS 4.04 reprises par EmuTOS ([C]).
+
+- **[VD1] Diviseur de 16 en mode compatible ST, VGA compris** · voulu [C] — `Videl::divider`.
+  Les tables de TOS 4.04 programment HHT = $17 (VGA), $3E (RGB) et $1A (mono) en mode ST :
+  31,47, 15,6 et 35,7 kHz ne s'obtiennent qu'avec 16 horloges par unité. Hatari teste le VGA
+  avant le mode ST (`Videl_GetPixelCyclesAndDivider`) et prend 2 : ses modes ST sur VGA
+  tournent alors à 480 Hz, ramenés par défaut à 50 Hz (`video.c:4504-4521`).
+- **[VD2] Unités du compteur horizontal en pixels** · voulu — `Videl::layout`. Une unité vaut
+  diviseur / horloges par pixel. Hatari divise par les seules horloges par pixel : bordures
+  quatre fois trop étroites en RGB 320 pixels (10 et 15 au lieu de 40 et 60), et 43 pixels à
+  gauche du bureau ST VGA de TOS 4 au lieu de 8 de chaque côté.
+- **[VD3] Bordure droite = reste de la fenêtre HBE…HBB** · voulu [B] — même fonction. HBE et
+  HBB bornent le blanking ([B] spécification 1992) ; la formule de Hatari tirée de HDE laisse
+  16 pixels d'écart sur les modes compatibles RGB. [F] HDE n'agit pas sur l'image (Hatari non
+  plus).
+- **[VD4] Cadence tirée de HHT, VFT, VCO et de l'horloge** · voulu [B]/[F] —
+  `Videl::timing`, `Shifter::beginVidelFrame`. HBL, Timer B et VBL suivent les lignes du VIDEL :
+  VGA 255 cycles par ligne et 525 lignes, RGB 512 × 313 comme le ST, mono 224 × 501. Hatari
+  garde les géométries 50/60/71 Hz du ST, qu'il choisit en arrondissant la fréquence trame.
+  [F] Une ligne NeoST est une ligne source (deux du moniteur en mode doublé) ; date du HBL.
+- **[VD5] Compteur vidéo** · voulu — `Videl::counter`. Hatari avance `videoRaster` de
+  LWD + LOF à chaque HBL, des MOTS ajoutés à une adresse en OCTETS, sur toutes les lignes ;
+  VFC s'incrémente à chaque lecture. NeoST : début de la ligne affichée plus la part lue du
+  DE (paquets de 4 octets, [F]) ; VFC et HHC suivent le faisceau ([B] spécification 1992).
+- **[VD6] `$FF8264` pose le décalage sans lecture anticipée** · voulu [B] — DevDoc Hardware.4
+  « compatible with STE ». Hatari ne lit que `$FF8265`.
+- **[VD7] Mode overlay** · voulu [B] — Toolkit Video.1 : RRRRRGGGGGXBBBBB ; le bit X sort sur
+  la broche 4 (Hardware.12-13) et ne compte pas dans le vert ([F] pour le CNA). Hatari ignore
+  le mode.
+- **[VD8] Moniteur mono** · voulu [B]/[F] — Toolkit Hardware.12 : la broche 4 porte la sortie
+  monochrome du mode haute résolution ST. NeoST rend 1 bit noir et blanc (polarité par la
+  couleur ST 0) et noir dans les autres profondeurs [F]. Hatari affiche la palette.
+- **[VD9] Banque de 16 couleurs en 4 plans Falcon** · [F] — SPSHIFT bits 3-0, décrits par le
+  commentaire de Hatari qui ne les applique pas ; Falcon_MiSTer les applique.
+- **[VD10] Entrelacé : un champ par trame** · [F] — chaque trame rend les lignes de sa parité
+  (champs de 312 et 313 lignes). Hatari rend toute l'image à chaque trame.
+
 ## Annexe — où sont passées les anciennes sections
 
 Ce document était rangé par passe d'audit jusqu'au 2026-11-12. Les renvois d'autres documents
@@ -2262,5 +2472,6 @@ et des messages de commit vers ses anciennes sections se lisent ainsi :
 | 10ᵉ passe (2026-08-06/07) | § 12 (IACK), § 5, § 2 ; banc et mesures : `CHANGELOG.md`, 2026-08-06/07 |
 | 11ᵉ passe (`trace_odd`, `overscan_top`) | § 2, « Lignes 60 Hz isolées (A40) » ; récit : `CHANGELOG.md`, 2026-08-29 |
 | Extensions NeoST sans équivalent Hatari | § 16 |
+| Falcon030 : socle, DSP56001, Crossbar | § 17 |
 | Sections datées du 2026-11-03 au 2026-11-12 (MFP, SCC, ACIA, WD1772, STE/DHS, TOS) | sous-système de la puce |
 | Documents internes périmés supprimés | en-tête |

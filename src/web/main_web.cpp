@@ -424,7 +424,7 @@ void onMouseButton(GLFWwindow* w, int button, int action, int /*mods*/) {
 void produceAudioFrame() {
     Machine& m = *g_machine;
     const int64_t fc = m.frameCycles();
-    if (g_audioRate == 0) { neost::mixEmulatedFrame(m.psg, &m.dmasnd, false, 0, 0, fc, g_mixBuf); return; }
+    if (g_audioRate == 0) { neost::mixEmulatedFrame(m.psg, &m.dmasnd, false, 0, 0, fc, g_mixBuf, 1.0f, 1.0f, m.falconAudio()); return; }
 
     // Débit : durée émulée × fréquence de sortie, avec report fractionnaire (la
     // moyenne colle EXACTEMENT au temps émulé). Puis asservissement proportionnel
@@ -434,14 +434,15 @@ void produceAudioFrame() {
     // A28 : le calcul est PARTAGÉ (core/Pacing.hpp) — il était recopié à
     // l'identique ici, dans le GUI natif et dans l'Android.
     const int n = g_pacer.samplesForFrame(fc, g_audioRate, g_cushionFrames, g_queuedFrames);
-    if (n <= 0) { neost::mixEmulatedFrame(m.psg, &m.dmasnd, false, 0, 0, fc, g_mixBuf); return; }
+    if (n <= 0) { neost::mixEmulatedFrame(m.psg, &m.dmasnd, false, 0, 0, fc, g_mixBuf, 1.0f, 1.0f, m.falconAudio()); return; }
 
     // Chaîne PARTAGÉE avec le GUI et le headless (core/AudioMix.cpp) : YM horodaté,
     // DMA STE horodaté, HPF, gains et tonalité LMC1992. La branche DMA est gatée par
     // le modèle courant — sur ST/Mega ST il n'y a pas de LMC, et son gain de
     // rattrapage ×2 doublerait un YM déjà à pleine échelle.
     float* st = neost::mixEmulatedFrame(m.psg, &m.dmasnd, machineHasDmaSound(m.bus.machine),
-                                        uint32_t(n), g_audioRate, fc, g_mixBuf);
+                                        uint32_t(n), g_audioRate, fc, g_mixBuf, 1.0f, 1.0f,
+                                        m.falconAudio());
     if (!st) return;
 
     // Volume maître en RAMPE sur le bloc (un saut poserait une marche par bloc :

@@ -5,28 +5,54 @@
 #include <string>
 #include <string_view>
 
+class StateArchive;
+
 // Dallas DS1287 du Falcon. Les deux ports sur la voie basse du bus
 // sélectionnent l'un des 64 octets puis accèdent à son contenu.
-// L'amorçage TOS utilise l'heure et la RAM. Les événements périodiques,
-// d'alarme et de changement d'heure saisonnier ne sont pas encore générés.
+// [B] Dallas DS12887 rév. 022798 (description complète du DS1287, à laquelle sa
+// fiche d'une page « 031794 » renvoie) : registres A-D p. 8-10, alarmes p. 6.
+// [B] Schéma Falcon030 rév. A, feuille 2 (U64, lu sur image) : AD0-7 sur DATA0-7 ;
+// broches IRQ (19), SQW (23) et CKO (21) sans fil ; RESET (18) sur le circuit RC
+// de mise sous tension. Les drapeaux PF/AF/UF ne servent donc qu'à la scrutation du
+// registre C : ils sont calculés à la demande, au rattrapage du calendrier, sans
+// événement d'ordonnanceur.
 class FalconNvram {
 public:
     FalconNvram();
+    // Broche RESET : mise sous tension seulement (cf. ci-dessus).
     void reset();
     uint8_t index() const { return index_; }
     // [F] Les six bits d'adresse utiles sont décodés ; les miroirs au-delà
     // de $3F restent à mesurer sur la carte Falcon.
     void select(uint8_t index) { index_ = index & 0x3F; }
-    uint8_t read(Rtc* clock) const;
+    uint8_t read(Rtc* clock);
     void write(uint8_t value, Rtc* clock);
     std::string batteryImage() const;
     bool loadBatteryImage(std::string_view hex);
+    // Registres et drapeaux (lot K) ; le calendrier lui-même est dans Rtc.
+    void serialize(StateArchive& ar);
+    // Préférences d'usine selon le moniteur et la région de la ROM : appliquées à la mise
+    // sous tension tant que la RAM porte encore l'une des images d'usine (aucune image de
+    // pile chargée, aucun Setprefs du système). Vrai si l'image a changé.
+    bool applyFactoryVideo(bool vga, bool pal);
 
 private:
+    static std::array<uint8_t, 64> factoryImage(bool vga, bool pal);
     bool running() const;
+    bool dividerRunning() const { return (bytes_[10] & 0x70) == 0x20; }
     uint8_t encode(int number) const;
     int decode(uint8_t value) const;
+    void catchUp(Rtc* clock);
+    void daylightSaving(Rtc* clock, int64_t from, int64_t& to);
     std::array<uint8_t, 64> bytes_{};
     uint8_t index_ = 0;
     Rtc::DateTime held_{};
+    // Drapeaux du registre C et repères du dernier rattrapage : secondes linéaires du
+    // calendrier et tic du quartz 32 768 Hz. Sans repère (synced_ faux), le rattrapage
+    // suivant pose les repères sans lever de drapeau.
+    uint8_t flags_ = 0;
+    bool synced_ = false;
+    int64_t lastSecond_ = 0;
+    int64_t lastTick_ = 0;
+    int32_t fallBackYear_ = -1;           // DSE : recul d'octobre déjà fait pour cette année
 };

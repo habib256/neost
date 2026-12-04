@@ -27,6 +27,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "io/Fdc.hpp"
+#include "io/Ncr5380.hpp"
 #include "util/HostFile.hpp"
 #include "util/Unknowns.hpp"   // NEOST_F : passages dans les chemins [F]
 #include "util/Log.hpp"
@@ -1093,6 +1094,13 @@ void Fdc::reset(bool cold) {
         sched_->cancel(Scheduler::FDC);
         sched_->cancel(Scheduler::FDC_INDEX);
         sched_->cancel(Scheduler::ACSI_IRQ);
+        sched_->cancel(Scheduler::SCSI_F);
+    }
+    // Falcon : [B] schéma rév. A feuille 7, RESET (broche 7) du 53C80 U7 sur XRESET, comme MR
+    // de l'AJAX. Registres effacés sans RST sur le bus SCSI (cf. Ncr5380::resetChip).
+    if (scsi_) {
+        scsi_->resetChip();
+        syncFalconScsiIrq();
     }
 }
 
@@ -1202,9 +1210,14 @@ void Fdc::bufferAdd(uint8_t b) {
 // FCCLK (entrée CLK de l'AJAX U409) et HD A SEL (J401 broche 2).
 // [C] TOS 3.06 bios/floppy.S : denselect $FF860E prend $0000 ou $0003 ;
 // go2trac2 alterne les deux valeurs si le contrôleur ne lit aucun ID.
+// Falcon : [B] Atari Falcon030 Service Guide C303062-001 § 2.1.5.10, broche 112 du
+// COMBO : « FCCLK — 32 Mhz clock divided by 1, 2, or 4 as selected by the floppy density
+// select register » ; § 2.3.2 : AJAX 1,44 Mo. [D] Hatari fdc.c:1968-1995 @ a03cd7c3 : même
+// règle que le Mega STE (DD ⇔ $FF860E & 3 = 0, HD et ED ⇔ 3). [F] Valeur de $FF860E qui
+// choisirait /1 (ED, U57 segment 5 « Quad Density ») : non documentée, ED traité comme HD.
 bool Fdc::canHandleDensity() const {
     const bool tt = bus_.machine == MachineType::Tt;
-    if (!tt && bus_.machine != MachineType::MegaSte) return true;
+    if (!tt && bus_.machine != MachineType::MegaSte && bus_.machine != MachineType::Falcon) return true;
     if (driveSel_ < 0) return true;
     if (tt && !bus_.ttHdFloppy()) return drive_[driveSel_].density == 1;
     if (drive_[driveSel_].density == 1) return (densityMode_ & 0x03) == 0x00;
@@ -1239,13 +1252,21 @@ int Fdc::bytesPerTrackStx(int track, int side) const {
 // Arrondi par événement comme FDC_FdcCyclesToCpuCycles (fdc.c:1009-1021).
 // Horloge bus : celle du quartz en service (neost::pacing::busHzExact, 8 021 247 au défaut) ;
 // SCLK, oscillateur à part, ne la suit pas.
+// Falcon : FCCLK = 32 MHz / 4 en DD ([B] SG C303062-001 § 2.1.5.10, cf. canHandleDensity),
+// du même oscillateur que l'unité du Scheduler (32 MHz / 4) : aucune conversion. En HD,
+// FCCLK / 2 double le débit, porté par densityFactor() comme sur TT. [D] Hatari
+// fdc.c:1012-1056 @ a03cd7c3 (FDC_Freq « 16 MHz ? » et délais × 2) revient au même
+// rythme de 8 MHz.
+static bool fdcClockIsBusClock(MachineType m) {
+    return m == MachineType::St || m == MachineType::MegaSt || m == MachineType::Falcon;
+}
 int64_t Fdc::fdcToBusCycles(int64_t cycles) const {
-    if (bus_.machine == MachineType::St || bus_.machine == MachineType::MegaSt) return cycles;
+    if (fdcClockIsBusClock(bus_.machine)) return cycles;
     const int64_t bus = neost::pacing::busHzExact();
     return (cycles * bus + 8010613 / 2) / 8010613;
 }
 int64_t Fdc::busToFdcCycles(int64_t cycles) const {
-    if (bus_.machine == MachineType::St || bus_.machine == MachineType::MegaSt) return cycles;
+    if (fdcClockIsBusClock(bus_.machine)) return cycles;
     const int64_t bus = neost::pacing::busHzExact();
     return (cycles * 8010613 + bus / 2) / bus;
 }
@@ -3409,7 +3430,11 @@ void Fdc::transitionSetState(int drive, int phase) {
 // =============================================================================
 uint8_t Fdc::read8(uint32_t addr) {
     // $FF8604/06 : accès octet → bus error sur ST (registres mot-seulement, cf. fdc.c).
-    if (bus_.ioAccessWidth() == 1) {
+    // Sauf sur Falcon : [A] relevés sur machine réelle tests/buserror/results/fal_n_b.txt et
+    // fal_c_b.txt (archivés dans Hatari @ a03cd7c3) — aucune faute en LECTURE octet de
+    // $FF8604 à $FF860F, en mode natif comme compatible. [D] Hatari fdc.c:4846 et 5058
+    // @ a03cd7c3 : même exception. (Sur TT la carte des bus errors faute avant d'arriver ici.)
+    if (bus_.ioAccessWidth() == 1 && bus_.machine != MachineType::Falcon) {
         const unsigned off = addr & 0xF;
         if (off >= 4 && off <= 7 && bus_.cpu) {
             if (bus_.cpu->triggerBusError(addr, false)) return 0;
@@ -3428,6 +3453,7 @@ uint8_t Fdc::read8(uint32_t addr) {
             registerWait(); // FDC/HDC seulement ; lecture SCREG sans attente
             // Lecture du statut ACSI : /CS de l'initiateur → la cible relâche IRQ ([B] notes ACSI
             // d'Atari, 27 sept. 1985, p. 5, phase d'état ; cf. fdcSetIrq).
+            if ((dmaMode_ & DMA_CSACSI) && scsi_) { const uint8_t v = falconScsiRead(dmaMode_ & 7); noteFf8604(v); return v; }
             if (dmaMode_ & DMA_CSACSI) { const uint8_t v = acsi_.status(); clearHdcIrq(); noteFf8604(v); return v; }
             refreshDriveSide();
             // FDC_UpdateAll précède TOUS les registres WD1772, pas seulement STR.
@@ -3494,18 +3520,37 @@ uint8_t Fdc::read8(uint32_t addr) {
         //   f. 4/11). [D] Hatari (ioMemTabMegaSTE @ f0736b24) relit la valeur écrite : grade
         //   inférieur, non retenu. Ce que rend la lecture n'est pas documenté : [F] $FF,
         //   comme les octets non pilotés de ce bloc. Tranché par : une lecture sur le fer.
+        // Falcon : registre « mode/control » relisible. [B] SG C303062-001 p. 24 : le SDMA
+        // y reçoit DISKCHNG et MDET1/2 (« status inputs for the floppy density select
+        // register ») et en sort MODE1/2. [C] TOS 4 et EmuTOS (bios/floppy.c
+        // fdc_start_dma_write, bios/scsi.c setup_falcon_dma) bouclent tant que le bit 3 de
+        // $FF860F est à 1 avant une écriture disquette ou un DMA SCSI : au repos il se lit 0.
+        // [D] Hatari FDC_DensityMode_ReadWord (fdc.c:5617-5630 @ a03cd7c3) relit le mot
+        // écrit. [F] Place et sens des bits d'état : non publiés ; le latch écrit est rendu,
+        // bit 3 à 0. Tranché par : une lecture de $FF860E sur un Falcon, disquette HD et DD.
         case 0xE:
+            if (bus_.machine == MachineType::Falcon) {
+                if (bus_.ioAccessWidth() == 1) registerWait();
+                return uint8_t(densityMode_ >> 8);
+            }
             // Hatari accepte aussi les octets sur la densité (Mega STE câblé
             // par le Bus). Un mot ne facture qu'à son dernier octet $860F.
             NEOST_F("fdc.density_read");
             if (bus_.ioAccessWidth() == 1) registerWait();
             return 0xFF;
-        case 0xF: registerWait(); return 0xFF;
+        case 0xF:
+            registerWait();
+            if (bus_.machine == MachineType::Falcon) return uint8_t(densityMode_ & ~0x08u);
+            return 0xFF;
         default:  return 0xFF;
     }
 }
 
 void Fdc::write8(uint32_t addr, uint8_t v) {
+    // Écriture octet de $FF8604-07 : bus error sur toutes les machines, Falcon compris.
+    // [D] Hatari fdc.c:4759-4762 et 5008-5011 @ a03cd7c3, sans exception Falcon.
+    // [F] Les relevés fal_*_b ne couvrent que les lectures. Tranché par : buserr_b.s
+    //     modifié pour écrire, exécuté sur un Falcon.
     if (bus_.ioAccessWidth() == 1) {
         const unsigned off = addr & 0xF;
         if (off >= 4 && off <= 7 && bus_.cpu) {
@@ -3519,8 +3564,16 @@ void Fdc::write8(uint32_t addr, uint8_t v) {
             // SCREG AVANT le stockage de ff8604recent_ : Hatari retourne sans le
             // mettre à jour ([D] fdc.c:4741-4748 @ f0736b24, store à :4748 seulement après) — le
             // compteur de secteurs reste NON relisible via les bits rémanents.
-            if (dmaMode_ & DMA_SCREG)  { dmaSectorCount_ = uint16_t(((dataHi_ << 8) | v) & 0xff); return; }
+            // Falcon : compteur sur 14 bits. [C] EmuTOS bios/scsi.c (MAXSECS_PER_FSCSI_IO =
+            // 16383, « Falcon DMA chip limitation ») ; [D] Hatari fdc.c:4617-4620 @ a03cd7c3,
+            // masque $3FFF. ST, STE, TT : 8 bits.
+            if (dmaMode_ & DMA_SCREG) {
+                const unsigned mask = bus_.machine == MachineType::Falcon ? 0x3fff : 0xff;
+                dmaSectorCount_ = uint16_t(((dataHi_ << 8) | v) & mask);
+                return;
+            }
             ff8604recent_ = uint16_t((ff8604recent_ & 0xff00) | v);
+            if ((dmaMode_ & DMA_CSACSI) && scsi_) { falconScsiWrite(dmaMode_ & 7, v); return; }
             if (dmaMode_ & DMA_CSACSI) { writeAcsi(addr, v); return; }   // disque dur ACSI
             refreshDriveSide();
             // Même ordre que FDC_DiskController_WriteWord : émettre d'abord un
@@ -3567,8 +3620,10 @@ void Fdc::write8(uint32_t addr, uint8_t v) {
             if ((prev ^ dmaMode_) & 0x0100) dmaResetFifo();  // bascule du bit 8 → reset DMA
             // Fin de la phase « compteur de secteurs » → déclenche le transfert DMA
             // ACSI en attente (port de HDC_DmaTransfer, fdc.c:FDC_DmaModeControl).
-            if ((prev & 0xC0) != 0 && (dmaMode_ & 0xC0) == 0 && acsi_.anyEnabled())
-                acsiDmaTransfer();
+            if ((prev & 0xC0) != 0 && (dmaMode_ & 0xC0) == 0) {
+                if (scsi_) falconScsiDma();      // Falcon : le DRQ du 5380 (HRQ du SDMA)
+                else if (acsi_.anyEnabled()) acsiDmaTransfer();
+            }
             return;
         }
         case 0x9: case 0xB: case 0xD: writeDmaAddressByte(addr, v); return;
@@ -3735,6 +3790,106 @@ void Fdc::acsiDmaTransfer() {
     const bool fastCpu = bus_.machine == MachineType::MegaSte && (bus_.megaSteCacheCtrl & 2);
     if (sched_) sched_->schedule(Scheduler::ACSI_IRQ, nowCyc() + (fastCpu ? 500 : 1000));
     else onAcsiIrq();  // contrôleur isolé sans horloge : conserver la fin synchrone
+}
+
+// =============================================================================
+//  SCSI du Falcon030 : le 53C80 derrière le DMA ST (SDMA), en mode HDC.
+//  [B] Schéma Falcon030 rév. A, feuille 7 (lu sur image) : U7 L53C80, A0-A2 ← CADDR0-2,
+//      CS ← HCS, IOR ← XCRW, IOW ← CRW, DRQ → HDRQ, DACK ← ACK, IRQ → HDINT, EOP tiré au
+//      +5 V (jamais asserté), READY en l'air, RESET ← XRESET. L'AJAX prend A0/A1 sur
+//      CADDR1/2 : le numéro de registre du 5380 est donc les bits 2-0 de $FF8606, le bit 3
+//      (HDC) donnant HCS au lieu de FCS. Feuille 6 : SDMA U36, HRQ ← HDRQ, HDINT et FDINT
+//      fusionnés en DSKIRQ (→ XDISKINT, ET câblé avec l'IDE vers GPIP5, feuille 2).
+//  [B] Service Guide C303062-001 p. 23-24 : « DSKIRQ- : FDINT high or HDINT- low make this
+//      output low » ; HRQ, HCS-, ACK-, CA0-CA2 « register address to the FDC and SCSI
+//      controller ». ⚠ La polarité HDINT- du Guide contredit le schéma (IRQ du 53C80 active
+//      haute : NCR Design Manual § 3, p. 5, IRQ et DRQ sans barre, EOP et DACK barrés ; câblée sans inverseur) : le logiciel tranche, IRQ
+//      assertée = GPIP5 bas ([C] EmuTOS bios/scsi.c wait_dma_complete).
+//  [C] EmuTOS bios/scsi.c : fscsi_data $88 … fscsi_reset $8F ; DMA lancé par $FF8606 =
+//      $0000 (lecture) ou $0100 (écriture) après un registre de départ DMA du 5380.
+//  [D] Hatari hdc.c:1319-1350 et ncr5380.c:686-790 @ a03cd7c3 : même routage (Mode & 7).
+// =============================================================================
+uint8_t Fdc::falconScsiRead(unsigned reg) {
+    const uint8_t v = scsi_->readReg(reg);
+    if (reg == 7) syncFalconScsiIrq();   // Reset Parity/Interrupt : IRQ acquittée
+    return v;
+}
+
+void Fdc::falconScsiWrite(unsigned reg, uint8_t v) {
+    scsi_->writeReg(reg, v);
+    syncFalconScsiIrq();
+    falconScsiDma();                     // départ DMA écrit alors que le SDMA est déjà ouvert
+}
+
+void Fdc::syncFalconScsiIrq() {
+    mfp_.setScsiLine(scsi_ && scsi_->irq());
+    if (bus_.cpu) bus_.cpu->updateIpl();
+}
+
+// DRQ du 5380 servi par le SDMA : bits 7-6 de $FF8606 à 0 (DMA ouvert, DRQ pris côté
+// disque dur), sens du bit 8 conforme à la phase, compteur de secteurs non nul.
+bool Fdc::falconScsiDmaReady(bool& send) const {
+    if (!scsi_ || (dmaMode_ & 0xC0) || dmaSectorCount_ == 0 || !scsi_->dmaRequest(send)) return false;
+    // [F] Sens du SDMA (CRW, SG p. 24) contraire à la phase : rien n'est acquitté.
+    return send == ((dmaMode_ & DMA_WRBIT) != 0);
+}
+
+// [B] SG § 2.3.1 : « Transfers can take place at up to 2Mbytes/second ». [F] Débit réel
+// du disque et des rafales du SDMA : inconnus ; le plafond est pris, soit 4 unités du
+// Scheduler (≈ 8,02 MHz) par octet. Les octets passent d'un bloc à l'échéance SCSI_F :
+// avant elle, ni la RAM ni l'adresse DMA n'ont bougé ([F] pas de rafales datées).
+static constexpr int64_t kFalconScsiUnitsPerByte = 4;
+
+void Fdc::falconScsiDma() {
+    bool send = false;
+    if (!falconScsiDmaReady(send)) return;
+    if (!sched_) { onFalconScsiEvent(); return; }   // contrôleur isolé : fin synchrone
+    if (sched_->rawCyclesUntil(Scheduler::SCSI_F) != INT64_MIN) return;   // déjà en vol
+    const int inSector = dmaBytesInSector_ > 0 ? dmaBytesInSector_ : 512;
+    const uint32_t capacity = uint32_t(dmaSectorCount_ - 1) * 512u + uint32_t(inSector);
+    const uint32_t len = std::min(scsi_->dmaBytesLeft(), capacity);
+    sched_->schedule(Scheduler::SCSI_F, nowCyc() + int64_t(len) * kFalconScsiUnitsPerByte);
+}
+
+void Fdc::onFalconScsiEvent() {
+    bool send = false;
+    if (!falconScsiDmaReady(send)) return;          // DMA refermé entre-temps : rien ne passe
+    const int inSector = dmaBytesInSector_ > 0 ? dmaBytesInSector_ : 512;
+    const uint32_t capacity = uint32_t(dmaSectorCount_ - 1) * 512u + uint32_t(inSector);
+    const uint32_t len = std::min(scsi_->dmaBytesLeft(), capacity);
+    const uint32_t start = dmaAddr_;
+    // [C] EmuTOS scsi_rw : « the Falcon SCSI hardware requires that the buffer be
+    // word-aligned and located in ST-RAM ». Hors de la ST-RAM : erreur DMA, aucun octet
+    // acquitté, l'adresse avance quand même ([D] Hatari ncr5380.c:719-758 @ a03cd7c3).
+    const bool rangeOk = uint64_t(start) + len <= bus_.ram.size();
+    if (rangeOk) {
+        for (uint32_t i = 0; i < len; ++i) {
+            if (send) scsi_->dmaOut(bus_.dmaRead8(start + i));
+            else      bus_.dmaWrite8(start + i, scsi_->dmaIn());
+        }
+    } else {
+        neost::log::err("[SCSI] Falcon DMA outside ST-RAM: $%06x+%u — transfer skipped\n", start, len);
+    }
+    // [D] Hatari ncr5380.c:736-745 @ a03cd7c3 (commits d7842282 et 882a4265, 2018-11-08 :
+    //     « HDDriver takes this into account ») : quand le compte s'épuise avant la fin de
+    //     DATA IN, l'adresse de fin lue sur le Falcon est 16 octets trop haute. [F] Cause
+    //     (rafale de FIFO de 16 octets déjà comptée ?) non documentée.
+    const bool cut = rangeOk && !send && scsi_->dmaBytesLeft() > 0;
+    dmaAddr_ = (start + len + (cut ? 16u : 0u)) & dmaAddressMask(bus_.ram.size());
+    // Compteur décompté par bloc de 512 o, comme pour l'ACSI (acsiDmaTransfer).
+    for (int left = int(len); left > 0 && dmaSectorCount_ > 0; ) {
+        if (dmaBytesInSector_ <= 0) dmaBytesInSector_ = 512;
+        const int chunk = std::min(left, int(dmaBytesInSector_));
+        left -= chunk;
+        dmaBytesInSector_ = int16_t(dmaBytesInSector_ - chunk);
+        if (dmaBytesInSector_ <= 0) { dmaSectorCount_--; dmaBytesInSector_ = 512; }
+    }
+    dmaError_ = !rangeOk;
+    // Pas d'IRQ de fin de compte : EOP est tenu inactif (schéma feuille 7). L'IRQ vient du
+    // 5380 quand la cible quitte la phase de données (non-concordance de phase, NCR Design
+    // Manual § 8.5). ⚠ Hatari lève l'IRQ après chaque transfert (ncr5380.c:784 @ a03cd7c3,
+    // ncr5380_set_irq) : le schéma prime, écart voulu.
+    syncFalconScsiIrq();
 }
 
 // =============================================================================
