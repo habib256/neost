@@ -305,6 +305,34 @@ def lot_2026_11_12() -> None:
                 check(f"--from-cfg rejoue ide_order={order}", ok,
                       "l'ordre imposé dans le GUI doit atteindre --ide-order.", out[-300:])
 
+            # ide_cd= / scsi_cd= (page Hard disks) : le lecteur de CD-ROM du GUI est branché au
+            # rejeu, sur la même unité ou le même ID ; la cartouche de run_cdrom.py y lit l'ISO.
+            sys.path.insert(0, str(ROOT / "tools"))
+            import run_cdrom as rc_mod
+            witness = rc_mod.WITNESS + bytes((i * 37 + 11) & 0xFF for i in range(3000 - len(rc_mod.WITNESS)))
+            iso, _ = rc_mod.iso_image(witness)
+            blocks = len(iso) // 2048
+            cmds = rc_mod.commands(blocks)
+            image = tmp / "disc.iso"
+            image.write_bytes(iso)
+            for machine, key, cart, atapi, needle in (
+                    ("falcon", f"ide_cd={image}", rc_mod.atapi_cart(cmds, 0xA0), True,
+                     "Falcon IDE unit 0: ATAPI CD-ROM drive"),
+                    ("tt", f"scsi_cd=3:{image}", rc_mod.scsi_cart(cmds, 3, False), False,
+                     "SCSI target 3: CD-ROM drive")):
+                probe, dump = tmp / "cd.cart", tmp / "cd.bin"
+                probe.write_bytes(cart)
+                if dump.exists():
+                    dump.unlink()
+                cfg.write_text(f"rom={rom512}\nmachine={machine}\nmem=4m\n{key}\n")
+                rc, out = rc_of(["--from-cfg", cfg, "--no-disk", "--cart", probe, "--frames", "40",
+                                 "--dump-at", "39", f"{rc_mod.BASE:x}", str(rc_mod.DUMP), dump])
+                errors = (rc_mod.judge(dump.read_bytes(), iso, witness, blocks, atapi)
+                          if rc == 0 and dump.exists() else [f"rc={rc}"])
+                check(f"--from-cfg rejoue {key.split('=')[0]}= ({machine})", needle in out and not errors,
+                      "le lecteur de CD-ROM du GUI doit atteindre --ide-cd / --scsi-cd.",
+                      "; ".join(errors) + " | " + out[-300:])
+
             # modem_port= et modem_listen= (page Network) : le port du TT et l'écoute ; un port
             # absent de la machine retombe sur l'USART du MFP, avec un avertissement.
             for machine, extra, needles in (

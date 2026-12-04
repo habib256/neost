@@ -128,6 +128,8 @@ struct Frame {
     std::array<std::string, 2> reqMountIde;       // Falcon : IDE maître et esclave
     std::array<bool, 2> reqEjectIde{};
     std::array<std::string, 2> reqIdeOrder;       // Falcon : ordre des octets imposé
+    std::array<CdRequest, 2> reqIdeCd;            // Falcon : lecteurs ATAPI
+    CdRequest reqScsiCd;                          // TT et Falcon : lecteur SCSI
     std::string reqFalconMonitor;                 // Falcon : vga, rgb, tv ou mono
     // Chrome du bureau : posés par une barre, lus par la suivante.
     bool  color = false;
@@ -1137,7 +1139,9 @@ static void consumeStorageRequests(App& A, Frame& F) {
         if (!cfgUi.reqMountIde[unit].empty()) F.reqMountIde[unit].swap(cfgUi.reqMountIde[unit]);
         if (cfgUi.reqEjectIde[unit]) { F.reqEjectIde[unit] = true; cfgUi.reqEjectIde[unit] = false; }
         if (!cfgUi.reqIdeOrder[unit].empty()) F.reqIdeOrder[unit].swap(cfgUi.reqIdeOrder[unit]);
+        if (cfgUi.reqIdeCd[unit].pending()) { F.reqIdeCd[unit] = cfgUi.reqIdeCd[unit]; cfgUi.reqIdeCd[unit] = {}; }
     }
+    if (cfgUi.reqScsiCd.pending()) { F.reqScsiCd = cfgUi.reqScsiCd; cfgUi.reqScsiCd = {}; }
     if (!cfgUi.reqFalconMonitor.empty()) F.reqFalconMonitor.swap(cfgUi.reqFalconMonitor);
     if (cfgUi.reqEjectCart)   { reqEjectCart   = true; cfgUi.reqEjectCart = false; }
     if (cfgUi.reqEjectGemdos) { reqEjectGemdos = true; cfgUi.reqEjectGemdos = false; }
@@ -2684,6 +2688,85 @@ static void consumeMediaRequests(App& A, Frame& F) {
                 A.stateMsg = "Could not save IDE image"; A.stateMsgFrames = 120;
             }
         }
+    }
+    // Lecteurs de CD-ROM (page Hard disks) : ATAPI sur une unité IDE du Falcon, SCSI sur le
+    // 5380 du TT et du Falcon. Brancher ou débrancher = hard reset, comme un disque (le
+    // système ne sonde le bus qu'au démarrage) ; un disque se change à chaud, l'invité voit
+    // l'unit attention. Clés ide_cd=, ide2_cd=, scsi_cd= (AppConfig).
+    auto cdMsg = [&](const char* text) { A.stateMsg = text; A.stateMsgFrames = 180; };
+    // Changer de disque : `iso` vide = éjecter. Faux si l'invité a verrouillé le tiroir
+    // (PREVENT ALLOW MEDIUM REMOVAL) et que `force` est faux, ou si l'ISO est refusée.
+    auto cdChange = [&](const CdRequest& r, std::string& key, const auto& change, const CdRom& cd) {
+        if (!r.insert.empty()) {
+            if (cd.hasImage() && cd.removalPrevented())
+                cdMsg("Disc locked by the Atari: eject it first");
+            else if (change(A.resolvePath(r.insert), false)) {
+                key = r.insert; saveConfig(A, exeDir, cfg, &machine);
+                std::fprintf(stderr, "[disk] CD-ROM disc inserted: %s\n", r.insert.c_str());
+            } else cdMsg("Unreadable ISO image (ISO 9660, 2048-byte blocks)");
+        }
+        if (r.eject) {
+            if (change(std::string(), r.force)) {
+                key.clear(); saveConfig(A, exeDir, cfg, &machine);
+                std::fprintf(stderr, "[disk] CD-ROM disc ejected%s\n", r.force ? " (forced)" : "");
+            } else cdMsg("Disc locked by the Atari: Force eject removes it anyway");
+        }
+    };
+    for (int unit = 0; unit < 2 && machine.machineType() == MachineType::Falcon; ++unit) {
+        CdRequest& r = F.reqIdeCd[size_t(unit)];
+        if (r.drive == -1 && machine.ide.isCdRom(unit)) {
+            if (machine.ide.unmount(unit)) {
+                cfg.ideCd[size_t(unit)] = false; cfg.ideCdIso[size_t(unit)].clear();
+                saveConfig(A, exeDir, cfg, &machine);
+                std::fprintf(stderr, "[disk] IDE %s: CD-ROM drive disconnected\n", unit ? "slave" : "master");
+                reqHardReset = true;
+            }
+        } else if (r.drive >= 0 && !machine.ide.isCdRom(unit)) {
+            // Le lecteur prend la place du disque de l'unité.
+            if (machine.connectIdeCdRom(unit, std::string())) {
+                cfg.ideCd[size_t(unit)] = true; cfg.ideCdIso[size_t(unit)].clear();
+                (unit ? cfg.ide2 : cfg.ide).clear();
+                saveConfig(A, exeDir, cfg, &machine);
+                std::fprintf(stderr, "[disk] IDE %s: ATAPI CD-ROM drive connected\n", unit ? "slave" : "master");
+                reqHardReset = true;
+            } else cdMsg("Could not save IDE image");
+        }
+        if (machine.ide.isCdRom(unit))
+            cdChange(r, cfg.ideCdIso[size_t(unit)],
+                     [&](const std::string& iso, bool force) { return machine.changeIdeCdRom(unit, iso, force); },
+                     machine.ide.cdRom(unit));
+        r = {};
+    }
+    if (machine.machineType() == MachineType::Tt || machineHasDmaScsi(machine.machineType())) {
+        CdRequest& r = F.reqScsiCd;
+        auto& scsi = machine.bus.ttScsi;
+        if (r.drive == -1 && scsi.cdRomId() >= 0) {
+            machine.disconnectScsiCdRom();
+            cfg.scsiCdId = -1; cfg.scsiCdIso.clear();
+            saveConfig(A, exeDir, cfg, &machine);
+            std::fprintf(stderr, "[disk] SCSI CD-ROM drive disconnected\n");
+            reqHardReset = true;
+        } else if (r.drive >= 0 && r.drive != scsi.cdRomId()) {
+            // Un ID qui porte un disque reste au disque : le lecteur ne l'éjecte pas.
+            if (!scsi.mountedPath(r.drive).empty())
+                cdMsg("This SCSI ID holds a hard disk: eject it first");
+            else {
+                const std::string iso = scsi.cdRomId() >= 0 ? scsi.cdRom().path() : std::string();
+                if (scsi.cdRomId() >= 0) machine.disconnectScsiCdRom();
+                if (machine.connectScsiCdRom(r.drive, iso) || machine.connectScsiCdRom(r.drive, std::string())) {
+                    cfg.scsiCdId = r.drive;
+                    if (scsi.cdRom().path().empty()) cfg.scsiCdIso.clear();
+                    saveConfig(A, exeDir, cfg, &machine);
+                    std::fprintf(stderr, "[disk] SCSI ID %d: CD-ROM drive connected\n", r.drive);
+                    reqHardReset = true;
+                }
+            }
+        }
+        if (scsi.cdRomId() >= 0)
+            cdChange(r, cfg.scsiCdIso,
+                     [&](const std::string& iso, bool force) { return machine.changeScsiCdRom(iso, force); },
+                     scsi.cdRom());
+        r = {};
     }
 }
 

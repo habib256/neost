@@ -1,6 +1,6 @@
 # Changelog — NeoST
 
-## 2026-12-04 — Cache du TT après un DMA SCSI
+## 2026-12-04 — Cache du TT après un DMA SCSI, CD-ROM dans le GUI et libretro
 
 - **Rafale de remplissage des caches réservée à la TT-RAM.** Sous TOS 3.06, MetaDOS 2.60
   (`CDARGEN.BOS`) et `FALCON.BOS` lisaient sur le CD-ROM SCSI un mot long du secteur
@@ -13,6 +13,13 @@
   `CPU_SWAP_GATE.md`. Les deux pilotes lisent le témoin exact sous TOS 3.06, avec ou sans
   TT-RAM. Garde `testTtCback` ; cas dans `CASE_STUDIES.md`. Le pilote reste non cohérent
   ([F] sur le fer, tranché par un vrai TT).
+- **Lecteurs de CD-ROM dans le GUI, `neost.cfg` et libretro.** Page Hard disks : case
+  *ATAPI CD-ROM drive* par unité IDE du Falcon, liste *SCSI CD-ROM drive* (ID 0 à 6) sur le
+  TT et le Falcon, insertion à chaud (ISO de `hd/` ou chemin), éjection, forcée quand
+  l'Atari a verrouillé le tiroir. Clés `ide_cd=`, `ide2_cd=`, `scsi_cd=ID:ISO`, relues par
+  `--from-cfg`. Cœur libretro : contenu `.iso` (seul ou dans une `.m3u`) sur le SCSI ID 6,
+  Falcon030 en machine automatique sauf disque `.scsi` (TT) ; extension déclarée dans
+  `neost_libretro.info`.
 
 ## 2026-12-04 — GUI, configuration et paquets du TT et du Falcon
 

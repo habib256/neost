@@ -624,10 +624,19 @@ Il se branche de deux façons, sur le même jeu de commandes MMC (`io/CdRom`) :
   lecteur vide ;
 - en SCSI sur le 5380 : `--scsi-cd N=disque.iso`, N de 0 à 6, sur un ID libre.
 
-Pour le GUI, `Machine` offre `connectIdeCdRom`, `changeIdeCdRom`,
-`connectScsiCdRom`, `changeScsiCdRom` et `disconnectScsiCdRom`. Changer de
-disque se fait à chaud et lève l’unit attention ; l’éjection est refusée si
-l’invité a posé PREVENT, sauf si elle est forcée.
+`Machine` offre `connectIdeCdRom`, `changeIdeCdRom`, `connectScsiCdRom`,
+`changeScsiCdRom` et `disconnectScsiCdRom`. Changer de disque se fait à chaud et lève
+l’unit attention ; l’éjection est refusée si l’invité a posé PREVENT, sauf si elle est
+forcée.
+
+Dans le GUI, page Hard disks : la case *ATAPI CD-ROM drive* fait d’une unité IDE du
+Falcon un lecteur, la liste *SCSI CD-ROM drive* en branche un sur un ID SCSI libre du TT
+ou du Falcon ; les deux redémarrent la machine. Le disque se change à chaud (images
+`.iso` déposées dans `hd/`, ou chemin tapé) ; quand l’invité a verrouillé le tiroir,
+l’éjection devient forcée. Clés `neost.cfg` : `ide_cd=ISO`, `ide2_cd=ISO` et
+`scsi_cd=ID:ISO`, écrites seulement quand le lecteur est branché (ISO vide : lecteur sans
+disque), relues par `--from-cfg`. Le cœur libretro prend un contenu `.iso` : voir
+LIBRETRO.md, « Disque compact ».
 
 - [B] Protocole ATAPI, ATA/ATAPI-4 rév. 18 et SFF-8020i rév. 2.6 :
   - signature `14h/EBh` et Status `00h` après tout reset ; IDENTIFY DEVICE

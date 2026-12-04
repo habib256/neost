@@ -53,6 +53,14 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 // Ordre des octets de chaque image IDE : auto (reconnu à la table AHDI), ata
                 // (ordre du disque) ou cpu (format du 68030) — --ide-order du headless.
                 std::string ideOrder = "auto", ide2Order = "auto";
+                // Lecteurs de CD-ROM (--ide-cd / --scsi-cd du headless). ide_cd= / ide2_cd= :
+                // l'unité IDE du Falcon est un lecteur ATAPI, à la place de son disque ;
+                // scsi_cd=ID:ISO : lecteur sur la cible SCSI ID (0-6) du TT ou du Falcon.
+                // Clés écrites seulement quand le lecteur est branché ; ISO vide = sans disque.
+                std::array<bool, 2> ideCd{};
+                std::array<std::string, 2> ideCdIso;
+                int scsiCdId = -1;     // -1 : pas de lecteur SCSI
+                std::string scsiCdIso;
                 bool modem = false;   // modem Hayes sur l'USART (pont AT → TCP)
                 // Port du modem (--modem-port du headless) : st (USART du MFP, défaut),
                 // serial1 (TT : USART du second MFP) ou modem2 (canal B du SCC : Mega STE, TT,

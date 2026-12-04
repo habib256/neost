@@ -299,13 +299,13 @@ void drawHardDiskPage(ConfigUi& ui) {
     // et un parcours de dossier par trame coûte le budget PAL entier sur une grosse
     // ludothèque (cf. la note de drawFloppyPage).
     struct Cand { std::string path, label; };
-    static std::vector<Cand> gemCands, acsiCands;
+    static std::vector<Cand> gemCands, acsiCands, isoCands;
     static std::string cacheDir;
     static double      cacheTime = -1.0;
     const double now = ImGui::GetTime();
     bool refresh = (cacheDir != hdDir) || cacheTime < 0.0 || (now - cacheTime) > 2.0;
     if (refresh) {
-        gemCands.clear(); acsiCands.clear();
+        gemCands.clear(); acsiCands.clear(); isoCands.clear();
         cacheDir = hdDir; cacheTime = now;
         std::error_code ec;
         // Le gemdos/ du dépôt est un lecteur à part entière : le proposer en tête.
@@ -329,6 +329,9 @@ void drawHardDiskPage(ConfigUi& ui) {
                         acsiCands.push_back({ e.path().string(),
                                               e.path().filename().string() });
                     }
+                    // Images de CD-ROM, pour les lecteurs du TT et du Falcon.
+                    if (ext == ".iso")
+                        isoCands.push_back({ e.path().string(), e.path().filename().string() });
                 }
                 it.increment(ec);
             }
@@ -336,6 +339,7 @@ void drawHardDiskPage(ConfigUi& ui) {
         auto byLabel = [](const Cand& a, const Cand& b) { return a.label < b.label; };
         std::sort(gemCands.begin(),  gemCands.end(),  byLabel);
         std::sort(acsiCands.begin(), acsiCands.end(), byLabel);
+        std::sort(isoCands.begin(), isoCands.end(), byLabel);
     }
 
     // Le chemin monté vient de la config (« gemdos ») et le candidat du scan
@@ -406,6 +410,35 @@ void drawHardDiskPage(ConfigUi& ui) {
             mount = path;
         ImGui::PopID();
     };
+    // Lecteur de CD-ROM branché (io/CdRom.hpp) : image ISO 9660 en lecture seule, changée à
+    // chaud. Le système de l'Atari a besoin d'un pilote (MetaDOS et son BOS) pour la lire.
+    auto cdRow = [&](const char* id, const CdRom& cd, CdRequest& req, char (&path)[512]) {
+        ImGui::PushID(id);
+        ImGui::TextDisabled(ICON_FA_COMPACT_DISC " %s — CD-ROM drive (ISO 9660 image, read only)", id);
+        if (!cd.hasImage()) ImGui::TextDisabled("(no disc)");
+        else {
+            const bool locked = cd.removalPrevented();
+            if (IconButton(ICON_FA_EJECT, locked ? "Force eject (the Atari has locked the disc)"
+                                                 : "Eject the disc")) {
+                req.eject = true;
+                req.force = locked;
+            }
+            ImGui::SameLine();
+            ImGui::Text("disc: %s%s", fs::path(cd.path()).filename().string().c_str(),
+                        locked ? " (locked by the Atari)" : "");
+        }
+        for (const auto& c : isoCands) {
+            ImGui::PushID(c.path.c_str());
+            if (samePath(c.path, cd.path())) ImGui::TextDisabled("●");
+            else if (ImGui::SmallButton("Insert")) req.insert = c.path;
+            ImGui::SameLine();
+            ImGui::TextUnformatted(c.label.c_str());
+            ImGui::PopID();
+        }
+        if (pathEntryRow("##isoPath", "path to an ISO image…", path, sizeof path, false))
+            req.insert = path;
+        ImGui::PopID();
+    };
     // Le Falcon n'a pas de port ACSI (--acsi refusé par le headless) : IDE et SCSI.
     const bool falcon = machine.machineType() == MachineType::Falcon;
     const bool tt = machine.machineType() == MachineType::Tt;
@@ -430,6 +463,23 @@ void drawHardDiskPage(ConfigUi& ui) {
                         ui.reqEjectScsiIds[size_t(id)], morePaths[id], id);
             }
             ImGui::TreePop();
+        }
+        // Lecteur de CD-ROM SCSI (scsi_cd=ID:ISO) : un seul, sur un ID sans disque. Le
+        // brancher, le déplacer ou le débrancher redémarre la machine.
+        static const char* const cdIds[] = { "None", "ID 0", "ID 1", "ID 2", "ID 3", "ID 4", "ID 5", "ID 6" };
+        int sel = scsi.cdRomId() + 1;
+        ImGui::SetNextItemWidth(120.0f);
+        if (ImGui::Combo("SCSI CD-ROM drive", &sel, cdIds, 8) && sel - 1 != scsi.cdRomId())
+            ui.reqScsiCd.drive = sel - 1;
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("Connects a CD-ROM drive on a free SCSI ID and restarts the machine.\n"
+                              "The Atari needs a driver: MetaDOS with CDARGEN.BOS (TT) or a\n"
+                              "SCSI BOS for the Falcon, set to the same ID.");
+        static char scsiIsoPath[512]{};
+        if (scsi.cdRomId() >= 0) {
+            char label[16];
+            std::snprintf(label, sizeof label, "SCSI %d", scsi.cdRomId());
+            cdRow(label, scsi.cdRom(), ui.reqScsiCd, scsiIsoPath);
         }
     };
     const int acsiParts = diskParts;
@@ -461,13 +511,30 @@ void drawHardDiskPage(ConfigUi& ui) {
                                   "Disk (ATA): bytes as on the drive. 68030: words swapped on access.");
             ImGui::PopID();
         };
-        diskRow("IDE master", machine.ide.mountedPath(0), parts, ui.reqMountIde[0], ui.reqEjectIde[0], idePaths[0], 0);
-        orderRow(0);
-        diskRow("IDE slave", machine.ide.mountedPath(1), parts, ui.reqMountIde[1], ui.reqEjectIde[1], idePaths[1], 1);
-        orderRow(1);
+        // Une unité est un disque ou un lecteur de CD-ROM ATAPI (ide_cd=, ide2_cd=) : la case
+        // remplace l'un par l'autre et redémarre la machine.
+        static char ideIsoPaths[2][512]{};
+        for (int unit = 0; unit < 2; ++unit) {
+            const char* name = unit ? "IDE slave" : "IDE master";
+            const bool isCd = machine.ide.isCdRom(unit);
+            if (isCd) {
+                cdRow(name, machine.ide.cdRom(unit), ui.reqIdeCd[size_t(unit)], ideIsoPaths[unit]);
+            } else {
+                diskRow(name, machine.ide.mountedPath(unit), parts, ui.reqMountIde[size_t(unit)],
+                        ui.reqEjectIde[size_t(unit)], idePaths[unit], unit);
+                orderRow(unit);
+            }
+            bool box = isCd;
+            ImGui::PushID(unit);
+            if (ImGui::Checkbox("ATAPI CD-ROM drive", &box)) ui.reqIdeCd[size_t(unit)].drive = box ? unit : -1;
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("This IDE unit becomes a CD-ROM drive instead of a hard disk.\n"
+                                  "Restarts the machine. The Atari needs an ATAPI CD-ROM driver.");
+            ImGui::PopID();
+        }
     }
     if (falcon) scsiBlock();
-    if (gemCands.empty() && acsiCands.empty())
+    if (gemCands.empty() && acsiCands.empty() && isoCands.empty())
         ImGui::TextDisabled("(nothing in %s/ — drop a folder or an image there)", hdDir.c_str());
 
     // UltraSatan (extension NeoST) : l'interface SD de Jookie sur les IDs 0-1. Le

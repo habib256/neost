@@ -614,6 +614,7 @@ int appInit(App& A, int argc, char** argv) {
         if (!key.empty() && !machine.bus.ttScsi.mount(A.resolvePath(key), id)) key.clear();
     }
     A.falconIdeApply();
+    A.cdRomApply();
     A.usatanApply();
     // Modem Hayes (modem= dans neost.cfg) : commandes AT sur l'USART → pont TCP.
     // Branché, comme le reste du réseau, par applyPeripherals ci-dessous.
