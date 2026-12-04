@@ -789,13 +789,14 @@ void Shifter::serializeVidelFrame(StateArchive& ar) {
     ar(g.lineStartCycle); ar(g.lineEndCycle); ar(g.dispStartLine);
     if (!ar.loading()) return;
     // Bornes des boucles de rendu (Machine::finalizeFrame_ jusqu'à displayLines) et des
-    // divisions du compteur vidéo. Avant la première trame (machine à peine construite),
+    // divisions du compteur vidéo. Fréquence : un mode que Videl::timing déclare valide
+    // (ligne ≥ 32 cycles, trame ≥ 32 lignes) va jusqu'à ~7,8 kHz ; 1 000 refusait ces modes. Avant la première trame (machine à peine construite),
     // la géométrie est encore nulle.
     ar.check(!videlFrame_ || (g.cyclesPerLine > 0 && g.cyclesPerLine <= 4096 && g.linesPerFrame > 0
                               && g.linesPerFrame <= 4096 && g.displayLines >= 0 && g.displayLines <= 4096
                               && g.dispStartLine >= 0 && g.dispStartLine <= 4096 && g.lineStartCycle >= 0
                               && g.lineEndCycle > g.lineStartCycle && g.lineEndCycle <= 8192
-                              && videlHz_ > 0 && videlHz_ <= 1000),
+                              && videlHz_ > 0 && videlHz_ <= 20000),
              "VIDEL frame geometry out of range");
     if (!ar.ok()) return;
     ttFrame_ = false;

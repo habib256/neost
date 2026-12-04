@@ -40,6 +40,13 @@
   périodes du maître avant la date courante (la fenêtre de ±2^32 unités laissait des
   centaines de millions de créneaux au premier `runTo`) ; quartz du bus et horloge externe
   bornés à 100 MHz (`tests/crossbar_logic.cpp`).
+- **Tout mode VIDEL valide se sauve.** `Videl::timing` accepte des lignes jusqu'à 4 096
+  cycles et des trames jusqu'à ~7,8 kHz ; la sauvegarde refusait un DE fini après 1 024
+  cycles (`Machine`) et la reprise une fréquence de plus de 1 000 Hz (`Shifter`) : retour
+  arrière et anticipation morts tant que le mode tenait. Bornes alignées (4 096 cycles,
+  20 kHz) ; à la reprise, la cadence verrouillée du VIDEL borne aussi son doublement, ses
+  unités et ses fréquences (un `dbl` nul ou un `unitCycles` forgé rendait la lecture de HHC
+  indéfinie). Test : deux modes extrêmes sauvés puis repris (`tests/selftest_logic.cpp`).
 
 ## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
 

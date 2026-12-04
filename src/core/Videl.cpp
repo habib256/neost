@@ -658,6 +658,11 @@ void Videl::serialize(StateArchive& ar) {
                           && t.linesPerFrame <= 4096 && t.displayLines >= 0
                           && t.displayLines <= 4096 && t.dispStartLine >= 0
                           && t.dispStartLine <= 4096 && t.lineStartCycle >= 0
-                          && t.lineEndCycle > t.lineStartCycle && t.lineEndCycle <= 8192),
+                          && t.lineEndCycle > t.lineStartCycle && t.lineEndCycle <= 8192
+                          && (t.dbl == 1 || t.dbl == 2) && t.unitsPerLine >= 8
+                          && t.unitsPerLine <= 2 * (0x1FF + 2) && t.halfLines >= 1
+                          && t.halfLines <= 0x800 && std::isfinite(t.unitCycles)
+                          && t.unitCycles > 0.01 && t.unitCycles <= 64.0
+                          && std::isfinite(t.lineHz) && std::isfinite(t.fieldHz)),
              "VIDEL locked timing out of range");
 }

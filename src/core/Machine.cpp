@@ -1452,10 +1452,12 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     ar.check(renderLine_ >= 0 && tbLine_ >= 0 && hblLine_ >= 0
              && renderLine_ <= lpf_ && tbLine_ <= lpf_ && hblLine_ <= lpf_,
              "Machine::renderLine_/tbLine_/hblLine_ hors [0,lpf_]");
+    // deEnd_ suit cpl_ (≤ 4096) : une ligne du VIDEL valide (Videl::timing) finit son DE
+    // jusqu'à cpl − 1 ; l'ancienne borne de 1 024 refusait de sauver ces modes.
     // Bornes HAUTES aussi : un dispStart_ forgé à ~2³¹ fait déborder
     // « dispStart_ + renderLine_ » (signé, indéfini) et planifie RENDER dans le passé.
     ar.check(disp_ >= 0 && deEnd_ >= 0 && dispStart_ >= 0
-             && disp_ <= 2 * lpfB && dispStart_ <= 2 * lpfB && deEnd_ <= 1024,
+             && disp_ <= 2 * lpfB && dispStart_ <= 2 * lpfB && deEnd_ <= 4096,
              "Machine::disp_/dispStart_/deEnd_ hors bornes");
     ar.check(frameStart_ >= 0 && frameEnd_ >= frameStart_
              && frameEndB - frameStartB <= 8 * lpfB * cplB);

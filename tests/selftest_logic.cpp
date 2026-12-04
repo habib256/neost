@@ -34,6 +34,7 @@
 #include "io/DongleTable.hpp"
 #include "io/Mfp.hpp"
 #include "core/YM2149.hpp"
+#include "core/Videl.hpp"
 #include "core/StateArchive.hpp"
 #include "core/Symbols.hpp"
 #include "audio/MidiEndpoint.hpp"
@@ -1277,6 +1278,32 @@ static void testTosImageLoad() {
         checkBool("Falcon : autre coprocesseur refusé", falcon.loadState(state.data(), state.size()), false);
         falcon.bus.setFpuPresent(false);
         checkBool("Falcon : même configuration acceptée", falcon.loadState(state.data(), state.size()), true);
+        // Tout mode que Videl::timing déclare valide se sauve et se recharge (relecture du
+        // 2026-12-04) : trame de 7,6 kHz (HHT 11, VFT 63, 25 MHz / 4), et ligne de
+        // 1 308 cycles dont le DE finit au-delà de 1 024 (HHT $1FF, HDE $1FF). Avant, la sauvegarde
+        // ou la reprise refusait ces modes : retour arrière et anticipation morts tant
+        // qu'ils tenaient.
+        {
+            struct VMode { const char* label; uint16_t hht, hdb, hde, vft; };
+            const VMode modes[] = {{"Falcon : trame VIDEL de 7,6 kHz sauvée et reprise", 11, 0, 0, 63},
+                                   {"Falcon : DE VIDEL au-delà de 1 024 cycles sauvé et repris", 0x1FF, 0, 0x1FF, 0x419}};
+            for (const VMode& vm : modes) {
+                auto w16 = [&](uint32_t a, uint16_t v) {
+                    falcon.bus.write8(a, uint8_t(v >> 8)); falcon.bus.write8(a + 1, uint8_t(v));
+                };
+                w16(0xFF82C0, 0x0186);                   // VCO : 25,175 MHz (VGA)
+                w16(0xFF82C2, 0x0000);                   // VMD : ni doublé ni entrelacé
+                w16(0xFF8282, vm.hht);
+                w16(0xFF8288, vm.hdb);
+                w16(0xFF828A, vm.hde);
+                w16(0xFF82A2, vm.vft);
+                falcon.runFrame(); falcon.runFrame();
+                const Videl::Timing& t = falcon.bus.videl().frameTiming();
+                std::vector<uint8_t> st;
+                const bool ok = t.valid && (t.fieldHz > 1000 || t.lineEndCycle > 1024) && falcon.saveState(st) && falcon.loadState(st.data(), st.size());
+                checkBool(vm.label, ok, true);
+            }
+        }
     }
     // Lot F : accès octet au DMA disquette. [A] fal_n_b.txt et fal_c_b.txt (Hatari
     // a03cd7c3) : la LECTURE octet de $FF8606 ne faute pas sur Falcon ; l'écriture octet
