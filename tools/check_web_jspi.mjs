@@ -29,6 +29,8 @@
 //               la trame close suivante, restauration au déroulement de l'instruction ;
 //    demos    : chaque démo embarquée dans sa configuration (ROM, disquette, machine,
 //               RAM au journal du cœur ; écran autre que le bureau EmuTOS), bouton Run demo ;
+//    machines : TT030 et Falcon030 (?machine=tt|falcon, ?mem=, ?monitor=) jusqu'au
+//               bureau d'EmuTOS 512 Ko ; ROM, RAM et machine au journal du cœur ;
 //    gemdos   : démarrage EmuTOS, programme lancé depuis C: par l'INF, fichier écrit
 //               sur D: et relu dans le FS de la page, démontage, puis montage en
 //               plein blit garé quand JSPI est disponible. Sans JSPI, montage
@@ -1102,6 +1104,60 @@ async function main() {
       console.log(`[web-jspi] demos: Run demo button -> ${url}`);
       check(/machine=st(&|$)/.test(url) && /mem=512k/.test(url) && /demo=cuddly/.test(url),
             'Run demo button: reloads with the demo configuration');
+    }
+    if (want('machines')) {
+      // TT030 et Falcon030 (profils expérimentaux, 2026-12-04) : ?machine=tt|falcon démarre
+      // sur l'EmuTOS 512 Ko embarqué, avec la RAM et le moniteur demandés, jusqu'au bureau.
+      // Contrôles : ROM, machine et RAM au journal du cœur ; ROM présélectionnée dans la
+      // page ; tailles de RAM proposées = celles du modèle ; puis le bureau d'EmuTOS (vert
+      // couvrant) dans le délai, capture par le chemin de la page.
+      const cases = [
+        { q: '?machine=tt', mach: 'tt', mem: '4m', mems: '2m,4m,10m' },
+        { q: '?machine=falcon', mach: 'falcon', mem: '4m', mems: '1m,4m,14m' },
+        { q: '?machine=falcon&mem=14m&monitor=rgb', mach: 'falcon', mem: '14m', mems: '1m,4m,14m' },
+      ];
+      for (const c of cases) {
+        await loadPage(cdp, base, c.q, {});
+        const page = await cdp.ev(`[document.getElementById('romSel').value,
+          Array.from(document.getElementById('memSel').options).map((o) => o.value).join(','),
+          document.getElementById('machineBadge').textContent,
+          document.getElementById('monitorSel').hidden]`);
+        const t0 = Date.now();
+        let shot = { colors: 0, green: 0, w: 0, h: 0 };
+        // Bureau EmuTOS : ~650 trames avec diskA monté (docs/FALCON_BRINGUP.md § EmuTOS
+        // 512 Kio), soit ~11 s à 60 Hz si la page tient le temps réel. Borne : 90 s.
+        while (Date.now() - t0 < 90000) {
+          await sleep(3000);
+          shot = await cdp.ev(`new Promise((res) => {
+            const prev = window.neostOnScreenshot;
+            window.neostOnScreenshot = (px, w, h) => {
+              window.neostOnScreenshot = prev;
+              const n = w * h, cols = new Set(); let green = 0;
+              for (let i = 0; i < px.length; i += 4) {
+                cols.add((px[i] << 16) | (px[i + 1] << 8) | px[i + 2]);
+                if (px[i + 1] > 2 * px[i] && px[i + 1] > 2 * px[i + 2] && px[i + 1] > 80) green++;
+              }
+              res({ colors: cols.size, green: green / n, w, h });
+            };
+            Module.ccall('neost_screenshot', null, [], []);
+          })`);
+          // 0,2 : en RGB, les bordures du VIDEL (840 × 491) ne laissent au bureau que ~30 %.
+          if (shot.green > 0.2 && shot.colors >= 3) break;
+        }
+        const logs = cdp.logs.join('\n');
+        const secs = ((Date.now() - t0) / 1000).toFixed(0);
+        console.log(`[web-jspi] machines: ${c.q.padEnd(38)} ${page[0].split('/').pop()}  ` +
+                    `RAM ${page[1]}  ${shot.w}x${shot.h}, ${shot.colors} colours, ` +
+                    `${(shot.green * 100).toFixed(0)} % green after ${secs} s  [${page[2]}]`);
+        if (verbose) console.log(logs.split('\n').filter((l) => /TOS|machine|VIDEL|monitor/i.test(l)).join('\n'));
+        check(page[0] === '/roms/etos512us.img' && logs.includes('TOS loaded: /roms/etos512us.img'),
+              `${c.q}: EmuTOS 512 KB preselected and loaded`);
+        check(logs.includes(`machine: ${c.mach} | RAM: ${c.mem}`), `${c.q}: machine ${c.mach}, RAM ${c.mem}`);
+        check(page[1] === c.mems, `${c.q}: RAM sizes offered are the model's (${c.mems})`);
+        check(page[3] === (c.mach !== 'falcon'), `${c.q}: monitor selector shown on the Falcon only`);
+        check(shot.green > 0.2 && shot.colors >= 3, `${c.q}: EmuTOS desktop reached`);
+        check(page[2].includes(c.mem === '14m' ? '14 MB' : '4 MB'), `${c.q}: badge names the RAM built`);
+      }
     }
     if (want('touch') && browser !== 'chrome') {
       console.log('[web-jspi] touch: SKIP (needs CDP Input.dispatchTouchEvent, Chrome only)');

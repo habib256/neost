@@ -793,6 +793,12 @@ if(EMSCRIPTEN)
         # entre les deux listes qui était le bug. Coût : +512 Ko sur 40 Mo de marge.
         roms/etos256us.img
         roms/etos256fr.img
+        # EmuTOS 512 Ko (GPL) : le TOS des profils TT030 et Falcon030, proposés sur
+        # toutes les plateformes depuis le 2026-12-04 (décision de l'auteur). Le Bus
+        # refuse sur ces profils toute image qui n'est pas une ROM 512 Ko liée en
+        # $E00000 : sans elles, ?machine=tt|falcon ne démarrerait sur rien. +1 Mo.
+        roms/etos512us.img
+        roms/etos512fr.img
         roms/drivesound
         disks/diskA.st)
     if(NOT NEOST_PACKAGE_NO_ATARI_TOS)
