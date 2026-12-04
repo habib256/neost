@@ -1,5 +1,31 @@
 # Changelog — NeoST
 
+## 2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants
+
+- **SCI du DSP56001** (`Dsp56001Sci.cpp`, [B] DSP56000 UM § 11.2) : registres, minuterie
+  périodique, émission et réception, resets ; masques d'interruption lus dans SCR et non
+  plus dans PBC (défaut repris d'Hatari). Sur le Falcon les broches ne sortent pas ([B]
+  Toolkit Hardware.26) : RXD au repos, SCLK sans horloge ([F]). Le saut des boucles
+  d'attente et WAIT s'arrêtent aux échéances du SCI.
+- **BCR** : états d'attente des accès externes (UM § 9.2.2, tableau A-14) ; les chargeurs
+  de TOS 4.04 le mettent à 0.
+- **ADC vers la matrice** : le PSG (sonde datée `PsgAdcTap`, second générateur YM2149) ou le
+  micro, voie par voie, avec gain et saturation (`$FF893C`). `--falcon-mic WAV` injecte un
+  enregistrement au micro, `--falcon-ext-clock` une horloge sur EXCLK. Sous TOS 4.04, un
+  carré du PSG de 1 958,3 Hz est enregistré par `devconnect` à 1 956,7 Hz
+  (`run_falcon_sound.py`, cas 4).
+- **Mode réseau du SSI** : jusqu'à huit créneaux par trame, TDE à chaque créneau ;
+  enregistrement de quatre pistes stéréo depuis le DSP.
+- **Appels DSP de TOS 4.04** : `Dsp_GetWordSize`, `Dsp_GetProgAbility`, `Dsp_Hf0`-`Dsp_Hf3`,
+  `Dsp_HStat`, `Dsp_TriggerHC`, `Dsp_BlkWords`, `Dsp_BlkBytes`, `Dsp_DoBlock` et
+  `Dsp_MultBlocks` vérifiés (`run_falcon_dsp.py`, cas 4).
+- **`--auto` sur Falcon** : l'INF virtuel de TOS 4 prend le mode de démarrage de la NVRAM ;
+  EPlay 1.69 démarre sans disquette d'INF.
+- **Juges de la scène** : Hmmm (Escape) et Warum (Lazer) bloquent sur des rafales
+  d'écritures au port hôte plus rapides que le DSP (mots écrasés dans TX, signalés par
+  `NEOST_DSP_TRACE`) ; le coût d'un accès du 68030 au port hôte reste à sourcer (TODO).
+- Format d'état v78 (SCI, sonde du PSG).
+
 ## 2026-12-04 — Cache du TT après un DMA SCSI, CD-ROM dans le GUI et libretro
 
 - **Rafale de remplissage des caches réservée à la TT-RAM.** Sous TOS 3.06, MetaDOS 2.60

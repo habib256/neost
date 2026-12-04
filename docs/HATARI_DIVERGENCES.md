@@ -2111,7 +2111,10 @@ Tranchés par le vrai TOS exécuté (banc `tools/run_gemdos_ab.py`, TOS 1.04, 2.
   du lecteur de boot, et `write_inf_file` (`size-offset-1`, `inffile.c:998`) tronque la fin de
   l'INF de la longueur de cette ligne ; NeoST l'écrit en entier. Écarts assumés : nom de l'INF
   comparé sans lettre de lecteur (EmuTOS le préfixe du lecteur de boot, que NeoST ne force pas) ;
-  pas de surcharge de résolution (`--tos-res`), la ligne `#E` recopiée telle quelle.
+  pas de surcharge de résolution (`--tos-res`), la ligne `#E` recopiée telle quelle, sauf sur
+  Falcon sous TOS 4 avec l'INF intégré : ses 2ᵉ, 5ᵉ et 6ᵉ valeurs prennent le mode de
+  démarrage de la NVRAM (2026-12-04 ; Hatari garde la ST basse de son INF intégré, qui
+  empêche un programme GEM en 640 points de démarrer).
 - **Au banc, propres au montage** · assumé — ordre de listage, lecteur de boot et carte des
   lecteurs, Dfree, étiquette de volume, octets après le NUL d'un nom ; sous EmuTOS, Dgetpath
   d'un dossier courant détruit (pointeur pendant dans `xrmdir`, non reproduit).
@@ -2317,6 +2320,15 @@ différentiel `tools/dsp_lockstep` (les écarts y sont neutralisés un par un).
 - **[DSP9] Instruction RESET** · [B] UM A-190 — HSR, ports B et C, SSI SR = `$40`. Hatari
   passe par TSR, ce qui vide TDE.
 - **[DSP10] ORI vers OMR masqué `$C7`** comme MOVEC ([B] UM, OMR). Hatari ne masque pas.
+- **[DSP11] SCI** · [B] UM § 11.2 (tableau 11-1, fig. 11-13, § 11.2.9) — registres SCR, SSR,
+  SCCR, STXA, STX/SRX, minuterie périodique, émission (préambule, break, TDRE/TRNE), réception
+  (OR/PE/FE/R8, IDLE, réveil), quatre resets (`Dsp56001Sci.cpp`). Masques d'interruption pris
+  dans SCR ; Hatari ne modélise pas le SCI et lit ses masques dans PBC (`dsp_cpu.c:1381-1388`
+  @ a03cd7c3). Sur le Falcon les broches ne sortent pas ([B] Toolkit Hardware.26) : RXD au
+  repos [F], aucune horloge externe [F].
+- **[DSP12] États d'attente du BCR** · [B] UM § 9.2.2, tableau A-14 — +wx/+wy/+wp cycles par
+  accès externe, BCR = `$FFFF` au reset. Hatari les ignore. Sans effet sur les programmes
+  chargés par TOS 4.04, dont les chargeurs écrivent BCR = 0 ([C] `$E4AA99`).
 
 ### Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc
 
@@ -2342,6 +2354,15 @@ Détail et sources dans `src/core/Crossbar.cpp` ; banc `tools/crossbar_diff`.
   période et charge à l'échange : fenêtre de 162 cycles. Vu sur EPlay 1.69 (2026-12-04).
 - **[XB9] Deux canaux sur une même ligne d'interruption** · banc — Hatari suit le dernier qui
   bouge ; `$FF8936` (pistes enregistrées) ignoré.
+- **[XB11] Le PSG dans l'ADC vers la matrice** · [B] Toolkit Hardware.32, Sound.3 (ADCINPUT),
+  Sound.8 (saturation) — l'ADC numérise le PSG ou le micro voie par voie, avec le gain de
+  `$FF8939`, pour le DMA d'enregistrement, le DSP et la sortie externe ; saturation dans
+  `$FF893C` bits 9-8 ([C] EmuTOS sndstatus). Hatari ne passe que le micro de l'hôte vers la
+  matrice (`crossbar.c:1896-1931` @ a03cd7c3) ; le PSG n'y entre qu'au mélange de sortie.
+- **[XB12] Créneaux du mode réseau** · [B] UM § 11.3.2.3.7 (TDE à chaque créneau, désactivés
+  compris), Hardware.28 (huit mots de 16 bits par trame au plus) — l'émission du DSP sert
+  max(2 × pistes, DC + 1) créneaux et l'enregistrement en garde jusqu'à huit. Hatari ne sert
+  que les pistes de lecture.
 
 ### Écarts ouverts
 

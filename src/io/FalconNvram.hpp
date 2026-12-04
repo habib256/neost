@@ -35,6 +35,8 @@ public:
     // sous tension tant que la RAM porte encore l'une des images d'usine (aucune image de
     // pile chargée, aucun Setprefs du système). Vrai si l'image a changé.
     bool applyFactoryVideo(bool vga, bool pal);
+    // Octet de la RAM sans effet de bord (l'index sélectionné ne bouge pas).
+    uint8_t byte(unsigned i) const { return bytes_[i & 63]; }
 
 private:
     static std::array<uint8_t, 64> factoryImage(bool vga, bool pal);
