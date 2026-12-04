@@ -52,13 +52,15 @@ SSI_INC = 0x2000                     # pas de la rampe par trame (16 bits hauts 
 SSI_RATE = 25175000 / 256 / 2        # devconnect prescale 1 → diviseur 2
 
 
-def dsp_ssi():
+def dsp_ssi(network=False):
     """Programme DSP : SSI en émission 16 bits, rampe a1 et son opposé à chaque trame.
     [B] DSP56000 UM 1990 § 11 : CRA ($FFEC) WL = 16 bits (bits 14-13 = 10) ; CRB ($FFED) TE
-    (bit 12) ; SSISR ($FFEE) bit 6 = TDE ; TX = $FFEF ; PCC ($FFE1) : broches du SSI."""
+    (bit 12) ; SSISR ($FFEE) bit 6 = TDE ; TX = $FFEF ; PCC ($FFE1) : broches du SSI.
+    `network` : mode réseau (CRB MOD, bit 11) à deux créneaux par trame (CRA DC = 1,
+    bits 12-8), la forme des lecteurs du Falcon ; sinon mode normal."""
     d = D56()
-    d.movep_imm(0x2C, 0x004000)                       # CRA
-    d.movep_imm(0x2D, 0x001000)                       # CRB : TE
+    d.movep_imm(0x2C, 0x004100 if network else 0x004000)   # CRA
+    d.movep_imm(0x2D, 0x001800 if network else 0x001000)   # CRB : TE (+ MOD)
     d.movep_imm(0x21, 0x0001F8)                       # PCC : SSI (et SCI)
     d.movei(d.X0, SSI_INC)
     d.alu(d.CLR_A)
@@ -177,6 +179,29 @@ def main() -> int:
             print(f"FAIL: {err}", file=sys.stderr)
             return 1
         print(f"PASS: TOS 4.04 devconnect: DSP SSI ramp through the matrix to the DAC ({info})")
+
+        # Même chemin, SSI en mode réseau (deux créneaux par trame) : la forme comparée à
+        # l'oracle Hatari a03cd7c3, qui n'émet rien en mode normal (cf. docs/FALCON_BRINGUP.md).
+        write_floppy(disk, {"AUTO/SSI.PRG": prg.read_bytes(),
+                            "SSI.LOD": lod("SSI", dsp_ssi(network=True))})
+        run = subprocess.run([str(HEADLESS), str(rom), "--machine", "falcon", "--mem", "4m",
+                              "--disk", str(disk), "--disk-ro", "--frames", "2400",
+                              "--sound-dump", str(wav), "--dump-at", "2399", f"{RES:x}", "8", str(mark)],
+                             capture_output=True, text=True, timeout=600)
+        if run.returncode or "CPU halted" in run.stderr:
+            print(run.stderr, file=sys.stderr)
+            return 1
+        if mark.read_bytes()[:4] != b"SSI!":
+            print("FAIL: SSI program (network mode) did not finish", file=sys.stderr)
+            return 1
+        with wave.open(str(wav)) as w:
+            raw = w.readframes(w.getnframes())
+        s = struct.unpack(f"<{len(raw) // 2}h", raw)
+        err, info = judge_ramp(s[0::2], s[1::2], period, "DSP SSI ramp (network mode)")
+        if err:
+            print(f"FAIL: {err}", file=sys.stderr)
+            return 1
+        print(f"PASS: DSP SSI in network mode, two slots per frame, to the DAC ({info})")
     return 0
 
 

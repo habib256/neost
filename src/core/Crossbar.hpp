@@ -178,7 +178,7 @@ private:
         uint8_t clock = 0;       // Clock
         uint16_t n = 0;          // diviseur N (0 = arrêté)
         uint8_t words = 0;       // créneaux servis par trame (≤ 8)
-        uint8_t slot = 0;        // prochain créneau
+        uint8_t slot = 0;        // prochaine frontière de mot (0 = début de trame … words)
         int64_t epoch = 0;       // date du début du repère
         int64_t ticks = 0;       // périodes du maître entre epoch et le début de la trame
         int64_t num = 1, den = 1;   // unités par période du maître = num / den
@@ -204,11 +204,12 @@ private:
     bool sourceNeedsClock(Source s) const;
     unsigned sourceWords(Source s) const;
     int64_t slotDate(const Domain& d) const;
-    void processSlot(unsigned domain, unsigned slot, int64_t date);
+    void processSlot(unsigned domain, unsigned edge, int64_t date);
 
     // Sources.
     void slotDmaPlay(unsigned slot, int64_t date);
     void slotDspXmit(unsigned slot, int64_t date);
+    void dspXmitLoad(unsigned slot, int64_t date);
     void slotExtIn(unsigned slot, int64_t date);
     void slotAdc(unsigned slot, int64_t date);
     void deliver(Source s, uint16_t word, unsigned slot, bool frame, int64_t date);
@@ -253,6 +254,8 @@ private:
     bool playHsMaster_ = false, playHsFrame_ = false, recHsFrame_ = false;
     uint16_t hsShift_ = 0;               // save_special_transfer de Hatari
     uint8_t monoByte_ = 0;               // octet mono servi aux deux créneaux
+    uint16_t xmitWord_ = 0;              // mot du DSP chargé au début du créneau en cours
+    bool xmitLoaded_ = false;            // … et pas encore livré
     bool playIdle_ = true;               // lecture arrêtée et trame de zéros envoyée
     bool playFrameData_ = false;         // la trame en cours a tiré au moins un octet
     int16_t adcL_ = 0, adcR_ = 0;        // échantillon ADC de la trame en cours
