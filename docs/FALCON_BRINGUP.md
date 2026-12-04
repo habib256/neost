@@ -159,9 +159,30 @@ Horloges :
     l’émetteur rend 0. TXDE reste posé et l’interruption revient dès le RTE : le
     programme principal ne reprend jamais la main. L’émetteur du banc coupe donc TREQ
     lui-même. De même, un flux que le DSP ne termine pas affame le programme principal.
+- Le troisième cas (`DSPSTRM.PRG`) éprouve `Dsp_InStream` (32 blocs de 4 mots, somme
+  relue) et `Dsp_OutStream` (40 blocs de 3 mots), chacun seul. À la fin de chaque flux,
+  TOS a coupé TREQ puis RREQ (ICR = `$00`), comme le dit la Toolkit (DSP.8). Le témoin
+  tombe entre les trames 1500 et 1700 ; la reprise d’état en plein flux est identique
+  (trames 1540 à 1660, 1000 et 20 000 pas).
 - `run_falcon_sound.py` joue aussi par le SSI. Sous TOS 4.04, `devconnect(DSPXMIT, DAC,
   25,175 MHz, prescale 1, sans handshake)` et `dsptristate(1, 1)` relient le DSP au DAC.
   La rampe du DSP sort en stéréo opposée, à 49 170 Hz, à la période près (2026-12-04).
+  Le cas est joué deux fois : SSI en mode normal, puis en mode réseau à deux créneaux.
+- Oracle Hatari a03cd7c3 (2026-12-04, même disquette, `--sound 48000`, piste son de
+  l’AVI) :
+
+  | Programme | NeoST | Hatari |
+  | --- | --- | --- |
+  | SSI, mode réseau | période 1999,273 éch. (49 169,9 Hz), pente 32,78/éch., crête +32 734/−32 766, L = −R | période 1999,267 (49 170,0 Hz), pente 32,77, +32 735/−32 768, L = −R |
+  | SSI, mode normal | rampe, mêmes chiffres | silence |
+  | DMA 16 bits, `$FF8921` = `$43` | 49 170,2 Hz, crête pleine | 50 065,9 Hz, crête pleine |
+
+  Le silence d’Hatari en mode normal est son défaut connu : `waitFrameTX` n’est levé qu’en
+  mode réseau (`dsp_core.c:809-823`), contre [B] DSP56000 UM § 11.3.2.2.12-13. La
+  cadence du DMA suit la Toolkit (25,175 MHz / 256 / 2, Hardware.21), pas la table STE
+  d’Hatari. Le reste concorde à moins de 0,01 %. Le son d’Hatari commence vers la VBL 2750
+  au lieu de 1500 (écran de test mémoire encore affiché à la VBL 1590) : cause non
+  cherchée, hors du DSP.
 - Coût mesuré sur 3000 trames (50 s émulées) avec TOS 4.04, 4 Mio et sans disque, en
   headless, sur un Mac 8 Go chargé par d’autres agents :
 

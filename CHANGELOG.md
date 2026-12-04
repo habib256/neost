@@ -2,6 +2,13 @@
 
 ## 2026-12-04 — TT030 et Falcon030 : restes des lots
 
+- **Flux du DSP à sens unique et oracle sonore du SSI.** `run_falcon_dsp.py` éprouve
+  `Dsp_InStream` (32 blocs de 4 mots) et `Dsp_OutStream` (40 blocs de 3 mots), chacun
+  seul, sous TOS 4.04 ; TOS coupe TREQ et RREQ en fin de flux. `run_falcon_sound.py`
+  joue la rampe du SSI aussi en mode réseau. Contre l'oracle Hatari a03cd7c3, même
+  disquette : période 1999,27 échantillons à 48 kHz des deux côtés (49 170 Hz), même
+  pente, crête pleine, voies opposées. Hatari se tait en mode normal (attente de trame
+  jamais levée, défaut connu) et joue le DMA STE à 50 066 Hz au lieu de 49 170 Hz.
 - **DSP du Falcon par le XBIOS de TOS 4.04.** `run_falcon_dsp.py` lance un second
   programme AUTO qui passe par les appels d'un vrai programme : `Dsp_Available`,
   `Dsp_Reserve`, `Dsp_LoadProg` et `Dsp_LodToBinary` sur des fichiers `.LOD` ASCII, puis
