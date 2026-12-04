@@ -78,6 +78,8 @@ void Videl::reset() {
     latched_ = false;
     latchLine_ = palLine_ = -1;
     palLog_.clear();
+    borderStart_ = borderNow_ = 0xFF000000u;
+    borderLog_.clear();
     // La palette survit : comme sur ST, rien n'indique qu'un reset la touche ([F]).
 }
 
@@ -135,7 +137,17 @@ uint32_t Videl::base() const {
 // VMD bits 3-2 : horloges de base par pixel, 4, 2 ou 1. [D] Hatari
 // Videl_GetPixelCyclesAndDivider @ a03cd7c3. [C] EmuTOS determine_vctl : 40 colonnes
 // $00/$04, 80 colonnes $04/$08 selon le moniteur, cohérent avec 320 ou 640 pixels.
+// True color sur VGA : [D] Falcon_MiSTer rtl/falcon/falcon_videl.sv @ 03d7ec28, d'après la
+// table 4.7 de la spécification Falcon de 1992 (prédiviseur 1 en true color, 2 en plans) et
+// un logiciel réel : « 124 Beers Later » (Trio, 1994) affiche du 320 × 240 true color avec
+// VMD = 1 et les timings VGA de TOS (HHT $C6), ce qui ne donne la ligne VGA de 31,5 kHz
+// qu'avec des pixels de deux horloges ; il en tire aussi un 640 × 240 avec VMD bit 3 (une
+// horloge). Le pixel vaut donc 2 horloges, 1 si VMD bit 3, et l'unité un pixel. Les modes
+// true color de TOS sur VGA (VMD $4 et $5) donnent la même chose qu'avant ; seuls VMD bits
+// 3-2 = 00 et 1x changent. ≠ [D] Hatari (4 horloges et diviseur 4 pour VMD bits 3-2 = 00).
+// [F] Non mesuré sur un Falcon.
 int Videl::cyclesPerPixel() const {
+    if (monitor_ == Monitor::Vga && bpp() == 16) return (vmd_ & 8) ? 1 : 2;
     const unsigned v = vmd_ & 0xC;
     return v == 0 ? 4 : v == 4 ? 2 : 1;
 }
@@ -155,7 +167,7 @@ int Videl::cyclesPerPixel() const {
 // mesure de la fréquence ligne sur le fer.
 int Videl::divider() const {
     if (stShifter_) return 16;
-    if (monitor_ == Monitor::Vga) return (vmd_ & 0xC) == 0 ? 4 : 2;
+    if (monitor_ == Monitor::Vga) return bpp() == 16 ? cyclesPerPixel() : (vmd_ & 0xC) == 0 ? 4 : 2;
     return cyclesPerPixel();
 }
 
@@ -209,16 +221,23 @@ Videl::Layout Videl::layout() const {
     // un DE raccourci par HDE devrait laisser la couleur de bordure ; tranché par une capture.
     // Monochrome : [D] Hatari, d'après Aura et Animal Mine ([E]) : HDB et HDE sans effet,
     // aucune bordure.
+    // Terme fixe du décalage : 64 horloges de base en mode Falcon, 128 en mode ST chez Hatari ;
+    // [D] Falcon_MiSTer rtl/falcon/falcon_videl.sv @ 03d7ec28 y ajoute 64 quand le bit 8 de
+    // VCO est à 0, d'après l'« Authoritative guide to the Falcon video hardware » ([E], non
+    // retrouvé). TOS pose ce bit dans tous ses modes sauf les modes compatibles ST sur RGB/TV
+    // ($081/$083) et le mono ($080, sans bordure) : seuls les premiers bougent, de 64
+    // horloges vers la droite (16 pixels en ST basse). [F] Non mesuré sur un Falcon.
     if (monitor_ != Monitor::Mono) {
         const int cyc = cyclesPerPixel(), div = divider();
         const int ppu = std::max(1, div / cyc);
         const int half = (hreg_[1] & 0x1FF) + 2;
         const int hbb = hreg_[2] & 0x1FF, hbe = hreg_[3] & 0x1FF;
         const int hdb = hreg_[4] & 0x1FF;
+        const int base = ((vco_ & 0x100) ? 64 : 128) + (stShifter_ ? 64 : 0);
         int hdbOff;
-        if (!stShifter_) hdbOff = L.bpp < 16 ? (64 + (128 / L.bpp + 16 + 2) * cyc) / div + 1
-                                             : (64 + 16 * cyc) / div + 1;
-        else hdbOff = (128 + (128 / L.bpp + 2) * cyc) / div + 1;
+        if (!stShifter_) hdbOff = L.bpp < 16 ? (base + (128 / L.bpp + 16 + 2) * cyc) / div + 1
+                                             : (base + 16 * cyc) / div + 1;
+        else hdbOff = (base + (128 / L.bpp + 2) * cyc) / div + 1;
         const int left = hdb - hbe + hdbOff - ((hreg_[4] & 0x200) ? half : 0);
         const int window = (half + hbb - hbe) * ppu;
         // [F] HHT non programmé (moins de 8 unités, mise sous tension) ou fenêtre plus étroite
@@ -332,6 +351,16 @@ void Videl::beginFrame(int64_t busHz) {
     latched_ = false;
     latchLine_ = palLine_ = -1;
     palLog_.clear();
+    borderStart_ = borderNow_ = borderColor(currentMode(), stPal_.data(), falconPal_.data());
+    borderLog_.clear();
+    // Horloge externe ($FF820A bit 0) : [C] EmuTOS bios/videl.c vsetsync @ 05285e5, [B]
+    // Toolkit v1.1 Video.5 (VsetSync, bit « external clock ») ; [B] Toolkit Hardware.14 :
+    // broche 15, « The Atari Falcon030 will use this signal as master video clock, when
+    // selected in software », tirée au +5 V par 4,7 kΩ. Sans genlock branché, aucune
+    // horloge : le moniteur ne reçoit rien, image noire. [F] Le générateur de timings
+    // devrait s'arrêter aussi (plus de HBL, de VBL ni de DE) ; NeoST garde la cadence de la
+    // trame (TODO « Balayage VIDEL »). Latché au début de la trame.
+    frame_.noSignal = (sync_ & 1) != 0;
     // Pas d'une ligne. [D] Hatari ConvGen_ConvertWithoutZoom @ a03cd7c3 : LWD + LOF mots, plus
     // un groupe de bpp mots si le défilement fin est actif (lecture anticipée, comme le STE).
     const int words = lwd_ & 0x3FF, offset = lof_ & 0x1FF;
@@ -369,13 +398,29 @@ uint32_t Videl::falconArgb(const uint8_t* fp, unsigned index) {
 }
 
 // Couleur de bordure : la couleur 0 de la palette en service. [D] Hatari conv_gen.c
-// @ a03cd7c3 (palette.native[0], couleur Falcon 0 en 16 bits). [F] Banque Falcon : la
-// couleur 0 de la banque choisie, non vérifié.
+// @ a03cd7c3 (palette.native[0], couleur Falcon 0 en 16 bits). Banque Falcon (SPSHIFT bits
+// 3-0) : l'entrée 0 de la palette, pas celle de la banque. [D] Falcon_MiSTer
+// rtl/falcon/falcon_videl.sv @ 03d7ec28 (pal_idx = 0 hors DE, la banque n'entre qu'avec
+// l'indice d'un pixel affiché). [F] Non vérifié sur un Falcon. Moniteur mono : aucune
+// bordure ([D] Hatari, cf. layout), noir.
 uint32_t Videl::borderColor(const LineMode& m, const uint16_t* stp, const uint8_t* fp) const {
+    if (monitor_ == Monitor::Mono) return 0xFF000000u;
     const int b = bppOf(m);
-    if (b == 16) return falconArgb(fp, 0);
     if (m.stShifter && b <= 4) return steToArgb(stp[0]);
-    return falconArgb(fp, (b == 4 && !m.stShifter) ? (m.spshift & 15u) * 16 : 0);
+    return falconArgb(fp, 0);
+}
+
+// Toute écriture qui peut changer la couleur de bordure (palette, $FF8260, SPSHIFT) date
+// la nouvelle couleur au faisceau ; les bordures se peignent à la fin de la trame.
+void Videl::logBorder() {
+    const uint32_t c = borderColor(currentMode(), stPal_.data(), falconPal_.data());
+    if (c == borderNow_) return;
+    borderNow_ = c;
+    const int64_t fc = beam_ ? beam_() : -1;
+    const int32_t t = int32_t(std::clamp<int64_t>(fc, 0, INT32_MAX));
+    // Borne de sûreté : au-delà, la dernière entrée prend la couleur la plus récente.
+    if (borderLog_.size() < kMaxBorderChanges) borderLog_.push_back({t, c});
+    else borderLog_.back().argb = c;
 }
 
 // -----------------------------------------------------------------------------
@@ -400,6 +445,14 @@ uint32_t Videl::borderColor(const LineMode& m, const uint16_t* stp, const uint8_
 // de ligne, HDB ou début de la lecture) : non documenté. Restent verrouillés à la trame :
 // timings H et V, VCO, VMD (largeur de pixel, doublage, entrelacé), donc la géométrie de
 // l'image ; une ligne d'une autre profondeur garde la largeur de la zone active de la trame.
+// Modèle décidé (2026-12-04) : Falcon_MiSTer latche aussi HHT, HBB/HBE, HDB et VMD à chaque
+// ligne et compare VBB…VDE au compteur vertical en direct ; NeoST fixe la grille de lignes
+// du Scheduler pour la trame (cycles par ligne, lignes par trame, DE), ce que suppose tout
+// le reste de la machine (HBL, Timer B, compteur). Aucune source [A]/[B] ne date la prise
+// d'effet de ces registres, et aucun logiciel connu ne les change en cours de trame. [F] Une
+// écriture de timings ou de VMD vaut pour la trame suivante ; tranché par une capture sur
+// un Falcon ou par un logiciel qui en dépend.
+// Bordures : cf. paintBorders, couleur datée au faisceau sur toute la trame.
 bool Videl::beamInDe(int& y, int& x) const {
     const Timing& t = frame_.timing;
     const Layout& L = frame_.layout;
@@ -479,9 +532,9 @@ void Videl::renderRow(int py, uint32_t addr, const LineMode& m, bool replay, con
             else fp[it->slot - 0x100] = uint8_t(it->before);
         }
     }
-    fill(row, L.left, borderColor(m, stp, fp));
+    if (frame_.noSignal) { fill(row, picW_, 0xFF000000u); return; }
+    // Bordures gauche et droite : à la fin de la trame (paintBorders), au pixel daté.
     const uint32_t bc = borderColor(m, stPal_.data(), falconPal_.data());
-    fill(dst + L.xsize, L.right, bc);
 
     const uint32_t fetch = lineFetch(m);
     if (size_t(addr) > ramSize || fetch > ramSize - addr) {
@@ -490,7 +543,20 @@ void Videl::renderRow(int py, uint32_t addr, const LineMode& m, bool replay, con
     }
     const uint8_t* src = ram + addr;
     const int bpp = bppOf(m);
+    const bool mono = monitor_ == Monitor::Mono;
 
+    if (bpp == 16 && mono) {
+        // [B] Toolkit v1.1 Hardware.12 : « In True color mode this pin [4, Mono/Overlay]
+        // represents the same polarity as bit 5 (the overlay bit) of each pixel », niveau
+        // haut = 1. Un moniteur mono branché affiche donc le bit 5, en mode overlay ou non.
+        // [E] Niveau haut = blanc (signal vidéo positif, comme la sortie mono du ST).
+        // [F] Les moniteurs mono ne synchronisent qu'à 71 Hz : un mode true color aux
+        // timings VGA ou RGB n'y tiendrait pas l'image ; NeoST la montre quand même.
+        const int n = std::min<int>(L.xsize, int(fetch / 2));
+        for (int x = 0; x < n; ++x, src += 2) dst[x] = (src[1] & 0x20) ? 0xFFFFFFFFu : 0xFF000000u;
+        fill(dst + n, L.xsize - n, 0xFF000000u);
+        return;
+    }
     if (bpp == 16) {
         // [B] Toolkit v1.1 Video.1 : RRRRRGGGGGGBBBBB ; mode overlay (SPSHIFT bit 9, [D]
         // Hatari) RRRRRGGGGGXBBBBB, X = bit d'incrustation sorti sur la broche 4
@@ -509,9 +575,10 @@ void Videl::renderRow(int py, uint32_t addr, const LineMode& m, bool replay, con
         return;
     }
 
-    const bool mono = monitor_ == Monitor::Mono;
     if (mono && bpp != 1) {
-        // [F] Les autres profondeurs sur un moniteur mono : noir. Tranché par une capture.
+        // [B] Toolkit v1.1 Hardware.12 : la broche 4 n'est la sortie mono qu'en ST haute
+        // résolution, et le bit d'overlay en true color. [F] Ce qu'elle porte en 2, 4 et 8
+        // plans n'est pas documenté : noir. Tranché par une capture sur un Falcon.
         fill(dst, L.xsize, 0xFF000000u);
         return;
     }
@@ -570,11 +637,77 @@ void Videl::renderRow(int py, uint32_t addr, const LineMode& m, bool replay, con
 
 void Videl::finishFrame() {
     const Layout& L = frame_.layout;
-    if (!L.valid || picture_.empty() || L.width != picW_ || L.height != picH_) return;
-    const uint32_t bc = monitor_ == Monitor::Mono ? 0xFF000000u
-                                                  : borderColor(currentMode(), stPal_.data(), falconPal_.data());
-    fill(picture_.data(), L.top * picW_, bc);
-    fill(picture_.data() + size_t(L.top + L.ysize) * size_t(picW_), L.bottom * picW_, bc);
+    if (L.valid && !picture_.empty() && L.width == picW_ && L.height == picH_) {
+        if (frame_.noSignal) fill(picture_.data(), picW_ * picH_, 0xFF000000u);
+        else paintBorders();
+    }
+    // Journal consommé : vide à la frontière de trame, il ne pèse pas dans les états qu'on y
+    // prend (borne du cœur libretro, retour arrière).
+    borderLog_.clear();
+    borderStart_ = borderNow_;
+}
+
+namespace {
+int64_t floorDiv(int64_t a, int64_t b) {
+    const int64_t q = a / b;
+    return (a % b != 0 && ((a < 0) != (b < 0))) ? q - 1 : q;
+}
+}  // namespace
+
+// Bordures au pixel daté. Le temps d'un pixel prolonge celui de la zone active (cf.
+// « Balayage ») : le pixel x de la ligne NeoST `ln` est balayé au cycle
+// ln × cycles par ligne + début du DE + (x − bordure gauche) × durée du DE / largeur.
+// Une couleur journalisée au cycle t colore les pixels dont le temps la suit, ce qui
+// prolonge la règle de la palette rejouée dans le DE (x = ⌊(t − début) × largeur / durée⌋).
+// [F] Retard du pipeline entre DE et pixel : celui de la zone active, non mesuré.
+void Videl::paintBorderSpan(uint32_t* row, int x0, int x1, int64_t t0) const {
+    if (x1 <= x0) return;
+    const Timing& t = frame_.timing;
+    const Layout& L = frame_.layout;
+    const int64_t de = t.lineEndCycle - t.lineStartCycle;
+    auto firstPixel = [&](int32_t te) { return L.left + floorDiv((int64_t(te) - t0) * L.xsize, de); };
+    // Première entrée qui ne s'applique pas encore au pixel x0.
+    auto it = std::partition_point(borderLog_.begin(), borderLog_.end(),
+                                   [&](const BorderChange& c) { return firstPixel(c.t) <= x0; });
+    uint32_t color = it == borderLog_.begin() ? borderStart_ : std::prev(it)->argb;
+    int x = x0;
+    for (; it != borderLog_.end() && x < x1; ++it) {
+        const int64_t until = std::min<int64_t>(firstPixel(it->t), x1);
+        if (until > x) { fill(row + x, int(until - x), color); x = int(until); }
+        color = it->argb;
+    }
+    fill(row + x, x1 - x, color);
+}
+
+void Videl::paintBorders() {
+    const Layout& L = frame_.layout;
+    const Timing& t = frame_.timing;
+    if (L.left + L.right + L.top + L.bottom == 0) return;
+    const bool dated = t.valid && t.lineEndCycle > t.lineStartCycle && L.xsize > 0;
+    for (int r = 0; r < L.height; ++r) {
+        const bool active = r >= L.top && r < L.top + L.ysize;
+        if (active && L.left + L.right == 0) continue;
+        uint32_t* row = picture_.data() + size_t(r) * size_t(picW_);
+        if (!dated) {
+            // Repli sans cadence (rendu d'un bloc) : la couleur courante partout.
+            if (active) { fill(row, L.left, borderNow_); fill(row + L.left + L.xsize, L.right, borderNow_); }
+            else fill(row, L.width, borderNow_);
+            continue;
+        }
+        // Ligne NeoST de la rangée ; entrelacé : seules les rangées du champ courant.
+        int64_t rel = r - L.top;
+        if (L.interlace) {
+            if ((rel - field_) & 1) continue;
+            rel = floorDiv(rel - field_, 2);
+        }
+        const int64_t t0 = (t.dispStartLine + rel) * int64_t(t.cyclesPerLine) + t.lineStartCycle;
+        if (active) {
+            paintBorderSpan(row, 0, L.left, t0);
+            paintBorderSpan(row, L.left + L.xsize, L.width, t0);
+        } else {
+            paintBorderSpan(row, 0, L.width, t0);
+        }
+    }
 }
 
 // Compteur vidéo au faisceau courant. [D] Hatari VIDEL_ScreenCounter_ReadByte @ a03cd7c3
@@ -692,6 +825,7 @@ void Videl::write8(uint32_t a, uint8_t v, int width) {
         const uint8_t nv = (i & 3) == 2 ? 0 : uint8_t(v & 0xFC);
         logPalette(uint16_t(0x100 + i), falconPal_[i], nv);
         falconPal_[i] = nv;
+        if (i < 4) logBorder();
         return;
     }
     const unsigned o = a & 0xFF;
@@ -705,6 +839,7 @@ void Videl::write8(uint32_t a, uint8_t v, int width) {
         else col = (o & 1) ? uint16_t((c & 0xFF00) | v) : uint16_t((c & 0x00FF) | (v << 8));
         logPalette(uint16_t((o - 0x40) / 2), c, uint16_t(col & 0x0FFF));
         c = col & 0x0FFF;
+        if (o < 0x42) logBorder();
         return;
     }
     // Registres du mode de ligne : latchés au début du DE (cf. « Balayage »).
@@ -725,12 +860,14 @@ void Videl::write8(uint32_t a, uint8_t v, int width) {
             counterAdjust_ += int32_t(nv) - int32_t(cur);
             return;
         }
-        case 0x0A: sync_ = v & 3; return;              // [D] bits 2-7 câblés à 0
+        // [D] bits 2-7 câblés à 0. Bit 1 : 50/60 Hz de TOS ; bit 0 : horloge externe
+        // (cf. beginFrame), prise à la trame suivante.
+        case 0x0A: sync_ = v & 3; return;
         case 0x0E: lof_ = uint16_t((lof_ & 0xFF) | ((v & 1) << 8)); return;
         case 0x0F: lof_ = uint16_t((lof_ & 0x100) | v); return;
         case 0x10: lwd_ = uint16_t((lwd_ & 0x00FF) | (v << 8)); return;
         case 0x11: lwd_ = uint16_t((lwd_ & 0xFF00) | v); return;
-        case 0x60: writeSt8260(v); return;
+        case 0x60: writeSt8260(v); logBorder(); return;
         // Défilement fin. [B] DevDoc 1992 Hardware.4 (page 15 du PDF) : « Horizontal
         // scrolling is supported, compatible with STE ». Comme sur STE (cf. Shifter) :
         // $FF8265 pose le décalage avec lecture anticipée d'un groupe, $FF8264 seul le pose
@@ -738,8 +875,14 @@ void Videl::write8(uint32_t a, uint8_t v, int width) {
         case 0x64: scroll64_ = v; scroll_ = v & 15; scrollPrefetch_ = false; return;
         case 0x65: scroll65_ = v; scroll_ = v & 15; scrollPrefetch_ = true; return;
         // [D] Hatari VIDEL_Falcon_ShiftMode_WriteWord @ a03cd7c3 : palette Falcon.
-        case 0x66: spshift_ = uint16_t((spshift_ & 0x00FF) | (v << 8)); stShifter_ = false; return;
-        case 0x67: spshift_ = uint16_t((spshift_ & 0xFF00) | v); stShifter_ = false; return;
+        // SPSHIFT bits 5 et 6 : VSYNC et HSYNC externes ([C] EmuTOS vsetsync @ 05285e5, [B]
+        // Toolkit v1.1 Video.5 VsetSync). Mémorisés et relus. [B] Toolkit Hardware.14 : en
+        // entrée, un niveau bas sur VSYNC tient le générateur vertical en reset ; HSYNC « should
+        // not be programmed as an input ». [F] Sans genlock, niveau de la broche 14 en entrée
+        // inconnu (pas de tirage documenté) : aucun effet modélisé, comme une broche au repos
+        // haut. Tranché par un relevé de la broche 14 sur un Falcon sans périphérique.
+        case 0x66: spshift_ = uint16_t((spshift_ & 0x00FF) | (v << 8)); stShifter_ = false; logBorder(); return;
+        case 0x67: spshift_ = uint16_t((spshift_ & 0xFF00) | v); stShifter_ = false; logBorder(); return;
         default: break;
     }
     // [B] Spécification 1992 § 4.4.2 : HC et VC inscriptibles « to facilitate testing ».
@@ -782,7 +925,7 @@ void Videl::serialize(StateArchive& ar) {
     ar(L.valid); ar(L.bpp); ar(L.xsize); ar(L.ysize); ar(L.left); ar(L.right); ar(L.top);
     ar(L.bottom); ar(L.width); ar(L.height); ar(L.dbl); ar(L.interlace);
     ar(frame_.base); ar(frame_.fieldOffset); ar(frame_.stride); ar(frame_.advance);
-    ar(frame_.fetch); ar(frame_.scroll); ar(frame_.prefetch);
+    ar(frame_.fetch); ar(frame_.scroll); ar(frame_.prefetch); ar(frame_.noSignal);
     // Balayage en cours de trame (format v74) : lignes rendues, mode latché, palette datée.
     ar(linesDone_); ar(lineOffset_); ar(latched_); ar(latchLine_);
     ar(latch_.stShift); ar(latch_.stShifter); ar(latch_.spshift); ar(latch_.lwd);
@@ -790,6 +933,9 @@ void Videl::serialize(StateArchive& ar) {
     ar(palLine_);
     ar.podVec(palLog_);
     ar.fixBools(latched_, latch_.stShifter, latch_.prefetch);
+    // Bordures datées de la trame (format v75), peintes à sa fin.
+    ar(borderStart_); ar(borderNow_);
+    ar.podVec(borderLog_);
     // Image : l'entrelacé ne rend qu'un champ par trame, l'autre persiste d'une trame à la
     // suivante ; une ligne jamais rendue garde aussi son contenu. Sans elle, une reprise
     // ne rendrait pas la même image que l'exécution continue.
@@ -798,7 +944,7 @@ void Videl::serialize(StateArchive& ar) {
     if (!ar.loading()) return;
     ar.check(linesDone_ >= 0 && linesDone_ <= 4096 && latchLine_ >= -1 && latchLine_ <= 4096
                  && palLine_ >= -1 && palLine_ <= 4096 && latch_.stShift <= 3 && latch_.scroll <= 15
-                 && palLog_.size() <= kMaxPalWrites,
+                 && palLog_.size() <= kMaxPalWrites && borderLog_.size() <= kMaxBorderChanges,
              "VIDEL line scan state out of range");
     for (const PalWrite& w : palLog_)
         ar.check(w.x >= 0 && w.x <= kMaxWidth

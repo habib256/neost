@@ -436,11 +436,17 @@ void testScan() {
         check("palette : premier pixel vert, dans le paquet du compteur", first >= cut && first < cut + 8, 1);
         check("palette : pixel avant la coupure rouge", row[L.left + cut - 1], red);
         check("palette : dernier pixel vert", row[L.left + L.xsize - 1], green);
-        check("palette : bordure gauche, palette du début", row[0], red);
-        check("palette : bordure droite, palette de la fin", row[v.pictureWidth() - 1], green);
         check("palette : ligne précédente intacte",
               v.picture()[size_t(L.top + 1) * v.pictureWidth() + L.left + L.xsize - 1], red);
         check("palette : reprise d'état, même ligne", w.picture() == v.picture(), 1);
+        // Bordures latérales peintes à la fin de la trame, au pixel daté : la gauche de la
+        // ligne 2 précède l'écriture, la droite la suit. Le journal voyage avec l'état.
+        v.finishFrame();
+        w.finishFrame();
+        check("palette : bordure gauche, avant l'écriture", row[0], red);
+        check("palette : bordure droite, après l'écriture", row[v.pictureWidth() - 1], green);
+        check("palette : bordure droite de la ligne 1, avant", row[-1], red);
+        check("palette : bordures, reprise d'état", w.picture() == v.picture(), 1);
         // Écriture avant le DE de la ligne 3 : toute la ligne.
         beam = at(3, t.lineStartCycle - 1);
         setColor(v, 0, 0, 0, 0xFC);
@@ -482,6 +488,122 @@ void testScan() {
         beam = at(4, t.lineEndCycle); v.renderLine(4, ram.data(), ram.size());
         check("mode : LOF à la fin de la ligne", px(4), falconArgb(0, 8, 0));
         std::fill(ram.begin(), ram.begin() + 0x1000, 0);
+    }
+}
+
+// Bordures haute et basse ligne par ligne : une écriture de la couleur 0 dans la bordure
+// haute coupe la bordure à son pixel ; la bordure basse prend les écritures suivantes.
+void testBorders() {
+    std::vector<uint8_t> ram(0x10000, 0);
+    const uint32_t red = falconArgb(0xFC, 0, 0), green = falconArgb(0, 0xFC, 0),
+                   blue = falconArgb(0, 0, 0xFC);
+    {   // RGB 320 × 200 × 4 plans Falcon ($0022) : 40 lignes de bordure haute.
+        Videl v; program(v, kPal[1], Videl::Monitor::Rgb);
+        int64_t beam = 0;
+        v.setBeamClock([&] { return beam; });
+        setColor(v, 0, 0xFC, 0, 0);
+        v.beginFrame(kBusPal);
+        const auto& t = v.frameTiming();
+        const auto& L = v.frameLayout();
+        const int W = v.pictureWidth();
+        auto at = [&](int line, int cyc) { return int64_t(line) * t.cyclesPerLine + cyc; };
+        // Au milieu de la 20e ligne avant le DE, à la position du pixel 160 de la zone.
+        const int cutLine = t.dispStartLine - 20;
+        beam = at(cutLine, (t.lineStartCycle + t.lineEndCycle) / 2);
+        setColor(v, 0, 0, 0xFC, 0);
+        for (int y = 0; y < t.displayLines; ++y) {
+            beam = at(t.dispStartLine + y, t.lineEndCycle);
+            v.renderLine(y, ram.data(), ram.size());
+        }
+        beam = at(t.dispStartLine + t.displayLines + 10, 0);    // bordure basse, rangée 10
+        setColor(v, 0, 0, 0, 0xFC);
+        v.finishFrame();
+        const auto px = [&](int r, int x) { return v.picture()[size_t(r) * W + x]; };
+        const int cutRow = L.top - 20;
+        check("bordure haute : avant l'écriture", px(cutRow - 1, W - 1), red);
+        check("bordure haute : rangée coupée, gauche", px(cutRow, 0), red);
+        check("bordure haute : rangée coupée, droite", px(cutRow, W - 1), green);
+        int cut = -1;
+        for (int x = 0; x < W; ++x) if (px(cutRow, x) == green) { cut = x; break; }
+        check("bordure haute : coupure au pixel du faisceau", cut, L.left + L.xsize / 2);
+        check("bordure haute : après l'écriture", px(cutRow + 1, 0), green);
+        check("zone active : couleur 0 du DE", px(L.top, L.left), green);
+        check("bordure gauche, zone active", px(L.top + 5, 0), green);
+        check("bordure basse : avant l'écriture", px(L.top + L.ysize + 9, W - 1), green);
+        check("bordure basse : rangée de l'écriture, fin", px(L.top + L.ysize + 10, W - 1), blue);
+        check("bordure basse : après l'écriture", px(L.top + L.ysize + 11, 0), blue);
+        // Trame suivante : la couleur de départ est la dernière écrite.
+        v.beginFrame(kBusPal);
+        v.finishFrame();
+        check("trame suivante : bordure haute", px(0, 0), blue);
+    }
+    {   // Banque Falcon (SPSHIFT bits 3-0) : pixels dans la banque 2, bordure à l'entrée 0.
+        Videl v; program(v, kPal[1], Videl::Monitor::Rgb);
+        setColor(v, 0, 0xFC, 0, 0);
+        setColor(v, 32, 0, 0xFC, 0);
+        setColor(v, 33, 0, 0, 0xFC);
+        w16(v, 0x66, 0x0002);
+        ram[0] = 0x80;                                          // pixel 0 = indice 1
+        v.beginFrame(kBusPal);
+        v.renderLine(0, ram.data(), ram.size());
+        v.finishFrame();
+        const auto& L = v.frameLayout();
+        const uint32_t* row = v.picture().data() + size_t(L.top) * v.pictureWidth();
+        check("banque 2 : indice 1 = entrée 33", row[L.left], blue);
+        check("banque 2 : indice 0 = entrée 32", row[L.left + 1], green);
+        check("banque 2 : bordure = entrée 0", row[0], red);
+        ram[0] = 0;
+    }
+    {   // Moniteur mono en true color : la broche 4 porte le bit 5 de chaque pixel.
+        Videl v; program(v, kMono, Videl::Monitor::Mono);
+        w16(v, 0x66, 0x0100);
+        ram[0] = 0x00; ram[1] = 0x20;                           // pixel 0 : bit 5
+        ram[2] = 0xFF; ram[3] = 0xDF;                           // pixel 1 : tout sauf le bit 5
+        v.beginFrame(kBusPal);
+        v.renderLine(0, ram.data(), ram.size());
+        check("mono true color : bit 5 = blanc", v.picture()[0], 0xFFFFFFFFu);
+        check("mono true color : sans bit 5 = noir", v.picture()[1], 0xFF000000u);
+        ram[0] = ram[1] = ram[2] = ram[3] = 0;
+    }
+    {   // Synchro externe : registres relus ; horloge externe sans genlock = image noire.
+        Videl v; program(v, kPal[1], Videl::Monitor::Rgb);
+        w16(v, 0x66, 0x0060);
+        check("SPSHIFT bits 5-6 relus", r16(v, 0x66), 0x0060);
+        check("SPSHIFT bits 5-6 : 4 plans Falcon", v.bpp(), 4);
+        setColor(v, 0, 0xFC, 0, 0);
+        w8(v, 0x0A, 0x03);
+        check("$FF820A bit 0 relu", v.read8(0xFF820A), 0x03);
+        v.beginFrame(kBusPal);
+        v.renderLine(0, ram.data(), ram.size());
+        v.finishFrame();
+        const auto& pic = v.picture();
+        check("horloge externe absente : image noire",
+              std::all_of(pic.begin(), pic.end(), [](uint32_t c) { return c == 0xFF000000u; }), 1);
+        w8(v, 0x0A, 0x02);
+        v.beginFrame(kBusPal);
+        v.finishFrame();
+        check("horloge interne : bordure revenue", v.picture()[0], red);
+    }
+    {   // True color sur VGA avec VMD bits 3-2 = 00 (« 124 Beers Later ») : pixels de deux
+        // horloges, ligne VGA de 31,5 kHz ; VMD bit 3 : une horloge, 640 pixels.
+        Videl v; program(v, kVga[4], Videl::Monitor::Vga);    // $0014, VMD $4
+        const double tos = v.timing(kBusPal, 0).lineHz;
+        w16(v, 0xC2, 0x0001);
+        check("VGA true color VMD $1 : 2 horloges par pixel", v.cyclesPerPixel(), 2);
+        checkRange("VGA true color VMD $1 : ligne (kHz)", v.timing(kBusPal, 0).lineHz / 1000, 31.3, 31.6);
+        check("VGA true color VMD $1 : même ligne que TOS", int(v.timing(kBusPal, 0).lineHz), int(tos));
+        w16(v, 0xC2, 0x0009);
+        w16(v, 0x82, 0x018E);                                  // HHT de « 124 Beers Later »
+        check("VGA true color VMD $9 : 1 horloge par pixel", v.cyclesPerPixel(), 1);
+        checkRange("VGA true color VMD $9, HHT $18E : ligne (kHz)", v.timing(kBusPal, 0).lineHz / 1000, 31.3, 31.6);
+    }
+    {   // VCO bit 8 à 0 (modes compatibles ST sur RGB, $0A2) : bordure gauche + 64 horloges.
+        Videl v; program(v, kPal[10], Videl::Monitor::Rgb);
+        const auto L = v.layout();
+        check("VCO bit 8 à 0 : bordures ST basse RGB", L.left * 1000 + L.right, 44 * 1000 + 56);
+        w16(v, 0xC0, 0x0181);
+        const auto L8 = v.layout();
+        check("VCO bit 8 à 1 : bordures", L8.left * 1000 + L8.right, 28 * 1000 + 72);
     }
 }
 
@@ -535,6 +657,7 @@ int testVidel() {
     testCounter();
     testRender();
     testScan();
+    testBorders();
     testSerialize();
     return g_failures;
 }

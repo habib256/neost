@@ -62,13 +62,15 @@ QUICK = {0x001A, 0x0014, 0x0119, 0x0192, 0x0022, 0x0064, 0x012A, 0x0028}
 # recopie du mode courant ([C] EmuTOS vfixmode).
 BORDERS = {("vga", 0x001A): (0, 0), ("vga", 0x0119): (16, 16), ("vga", 0x0192): (8, 8),
            ("rgb", 0x0022): (40, 58), ("rgb", 0x002A): (80, 120), ("rgb", 0x0064): (8, 26),
-           ("rgb", 0x006B): (16, 56), ("rgb", 0x00A2): (28, 72), ("rgb", 0x0028): (82, 118),
+           ("rgb", 0x006B): (16, 56), ("rgb", 0x00A2): (44, 56), ("rgb", 0x0028): (82, 118),
            ("tv", 0x0022): (40, 58)}
 # 59 : NTSC à 59,94 Hz arrondi par défaut dans « @ NN Hz » selon le mode.
 # Tables PAL de TOS 4.04 (RGB et TV à 50 Hz, NVRAM d'usine PAL) : HBB de la seconde
 # demi-ligne différent, bordure droite plus large de 1 à 2 pixels (relevé du 2026-12-04).
+# $00A2 (ST basse compatible, VCO $081, bit 8 à 0) : 44 + 320 + 56 depuis le terme du bit 8
+# de VCO ([D] Falcon_MiSTer @ 03d7ec28, cf. Videl::layout) ; 28 + 320 + 72 avant.
 BORDERS_PAL = {("rgb", 0x0022): (40, 60), ("rgb", 0x002A): (80, 121), ("rgb", 0x0064): (8, 28),
-               ("rgb", 0x006B): (16, 57), ("rgb", 0x00A2): (28, 72), ("rgb", 0x0028): (82, 119),
+               ("rgb", 0x006B): (16, 57), ("rgb", 0x00A2): (44, 56), ("rgb", 0x0028): (82, 119),
                ("tv", 0x0022): (40, 60)}
 RATES = {"vga": {60}, "rgb": {50, 59, 60}, "tv": {50, 59, 60}}
 
@@ -176,6 +178,8 @@ def program(mode, w, h, bpp):
 #      suivante), passe en 8 plans (SPSHIFT $0010, LWD 160 mots) : les lignes ≥ M_LINE sont
 #      lues en 8 plans, au pas de 320 octets ;
 #   d. attend la fin de la dernière ligne, revient en 4 plans (LWD 80) dans la bordure basse.
+# Bordures, peintes au pixel daté : la haute est rouge (écrite en a., avant elle), la basse
+# verte ; sur la ligne R_LINE, la bordure gauche est rouge et la droite verte.
 # Vérité terrain : l'image écrite (4 plans puis 8 plans), la palette, et la coupure de la
 # ligne R_LINE. [F] Tolérance de la coupure : RASTER_TOL pixels après le pixel du compteur
 # (latence de la boucle d'attente ; le retard du pipeline du VIDEL n'est pas mesuré).
@@ -282,9 +286,23 @@ def check_raster(path):
                 clean = all(c == red for c in row[:cut]) and all(c == green for c in row[cut:])
                 lo = 2 * R_BYTE
                 ok = bad == 0 and clean and lo <= cut <= lo + RASTER_TOL
+                # Bordures : (rangée, x, couleur attendue) ; présentes seulement si l'image en a.
+                border = []
+                if oy > 0:
+                    border += [("top", at(0, 0) == red), ("top", at(W - 1, oy - 1) == red)]
+                if oy + RASTER_H < H:
+                    border += [("bottom", at(0, oy + RASTER_H) == green),
+                               ("bottom", at(W - 1, H - 1) == green)]
+                if ox > 0:
+                    border += [(f"left of line {R_LINE}", at(0, oy + R_LINE) == red)]
+                if ox + RASTER_W < W:
+                    border += [(f"right of line {R_LINE}", at(W - 1, oy + R_LINE) == green)]
+                wrong = sorted({name for name, good in border if not good})
+                ok = ok and not wrong and len(border) > 0
                 return ok, (f"active at ({ox},{oy}), {bad} wrong pixels outside line {R_LINE}, "
                             f"line {R_LINE} red->green at x={cut} (counter pixel {lo}, "
-                            f"tolerance +{RASTER_TOL}){'' if clean else ', not a single cut'}")
+                            f"tolerance +{RASTER_TOL}){'' if clean else ', not a single cut'}, "
+                            f"borders {'ok' if not wrong else 'wrong: ' + ', '.join(wrong)}")
     return False, "active area not found"
 
 
