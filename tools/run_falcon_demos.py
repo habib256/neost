@@ -85,41 +85,107 @@ FORGED = [("tos4-relative-open", ("tos404.img", "tos402.img"), case_relative_ope
 # -----------------------------------------------------------------------------
 #  Corpus
 # -----------------------------------------------------------------------------
-# id : (machine, rom, moniteur, options, dossier dans le corpus, programme, trames,
-#       {trame: empreinte}). Empreintes relevées par --record (sha256 des pixels, 16 car.).
+# Archives du corpus (docs/TEST_SOFTWARE.md § Démos Falcon et TT) : dossier d'extraction
+# relatif au corpus et SHA-256 de l'archive, vérifié quand l'archive est posée à côté
+# (DIR/archives/<nom>), sinon seulement le dossier extrait.
+ARCHIVES = {
+    "django01-final.zip": "7b80fe6819f99e0388b2a7f5d4fc0add7e82f24964a57c3a1f1b4827d6c0539c",
+    "r_u_exp.zip": "40fb02d796c6d0b5d5420a07681b707d2e0869c32850c90abb3d7c86a3ea057f",
+    "ELECTRIC.ZIP": "e74a0daaafb7abc4df1d0fe2c2cf7d9f2b56649fc0ebf6e0d7560e9820274b1a",
+    "in2ition.zip": "6691a592e38660abfef3d2bc2cac1f76d9c65ae91c7895f0d8482e9abae014aa",
+    "JOY11.ZIP": "72f5f7e039600308e1fb3ccb2cdb7a19ed9f91f5301256d554d872ec76b32f08",
+    "1600x600.zip": "8d29c72908bf1d2ae665ff3cc7ded93e6bf120f3eb5991e15ec89b7b954a9645",
+    "exosys.zip": "1d09c50f38be60ecd6621cfe53a5f174f41d68cec3f04aaf36268b1838da9fcc",
+    "hmmm.zip": "33f58c6f69ea1e785f6a661c5878f9dfc580ddb90fcee4643cfe6873c56ddf86",
+    "sono1_2.zip": "46553d544df743be2bb6b5cd471a03c6bb5ba270888d11f4e1ea3dab0480b4f8",
+    "BLUBB.ZIP": "90c1ed85cd9a2345384aee705164643eb727f63542d0bbcfb1b34efc379ec242",
+    "bladerun.zip": "248353d735004ecad1d8dfc7b802b7603b06630079961940d9da389a999d2c71",
+    "warum.zip": "0a59b93cf118c1b01849063027532ac7a85f1630b0af9d2238452f75d40455c0",
+    "autoverb.zip": "6071c1a8e7910f9b26ba91de1eb46536a006ecdbce2847ebd59cdb77addb4cb6",
+    "obnox.zip": "285985e8147cc4602b8b02e181d427f064a97b9bf307ee6995d1af0b399b46aa",
+    "ENRAGE.ZIP": "8e8f556e43e6cb0b1486021fd442cd9fcce58117a51b634fe69064c976be4967",
+    "Lockup_v13.zip": "27fb4a54c12f33eadef553ce146574358ec847bbe7bb0823af7e171c56b3fe58",
+    "BEAMS_V01.ZIP": "80b7a9c063b06f11bc4a21bc1e7b97f2f6ee9136a57b42831bf567bd90e857f8",
+    "delta.zip": "a2b86bf34ef20edc7e458027f66d2d41c5d164455db346362050989be0f3348c",
+    "YEPYHA.ZIP": "450ebde719ea08c50b2d4e1fa0a55f80429c604fb0f4e1f12f9c066a4efd66d2",
+    "xtasie.zip": "30d75fec3eea19702d8ddfa68c6cb8b0bed8ba05889add0c10664574f8d0bd58",
+    "whirl.zip": "52f83db26fba48417729ae102cfd89c82c67ce2ba457ebe980e157a76995f7a8",
+    "124beers.zip": "01ca95fd656c241105eb3ee3075f93bab0787b48aed09b226de13aa73ce7c29d",
+    "chaosad.zip": "2d817dcefb26d38e6e9e9016ac1264802f0d377671e1a2888b8bd70cf546b29d",
+    "agony.zip": "3a855ea717cbc028fbecb414effc4e95812451f2b2c1b3a73d9122f18b62f11e",
+    "tt_hires.zip": "514921f633dbaac72c589f73c89c6b273e3c87e32eeec91ccb4a1e99dc4ffc0f",
+    "dynamite.zip": "a1acf940f30c04bb1c97c642245aa4428bc4d966a5eefe49efe510c34e8439ba",
+    "GLASSTRO.ZIP": "a37517d4a490937139111e97fbb53008043267c7fd2910b16c9f969db9a3fdb2",
+    "MANDEL.ZIP": "fa3146f976dea1b83c3ffdd5e1a3da190dcfed2f1761d72e3d2675644a248673",
+    "TTNOISE.ZIP": "d8592fc1eef76ac7374ce05b3df4769c10fed11fba7c4abf53d147a16466d01c",
+    "monscape.zip": "d8511d8d84a7d72393e024b383151e8ef2c19a856935594bb65a2f954d44ea5b",
+    "elegant.zip": "3287f3a211b0bba7efc3dbe5d3134b9e70076a5a8a4dc2a726df0b083a52cfda",
+}
+
+# Titres rejoués. Champs : machine, rom, moniteur (Falcon), options du headless, dossier
+# dans le corpus, programme lancé de C:, empreintes {trame: sha256[:16] de la capture PPM}.
+# Les empreintes sont un échelon `snapshot` ; le verdict de fidélité est dans
+# docs/CASE_STUDIES.md. --record les réimprime.
 TITLES = {
+    # Falcon030, TOS 4.04, RGB
+    "django":   dict(machine="falcon", rom="tos404.img", dir="falcon/django01-final", prg="DJANGO01.PRG",
+                     frames={2400: None, 3600: None}),
+    "ruexp":    dict(machine="falcon", rom="tos404.img", dir="falcon/r_u_exp/r_u_exp", prg="R_U_EXP.TOS",
+                     frames={2400: None, 3000: None, 4200: None}),
+    "electric": dict(machine="falcon", rom="tos404.img", dir="falcon/electric/ELECTRIC.NGT", prg="ELECTRIC.PRG",
+                     frames={1800: None, 3000: None, 4800: None, 6000: None}),
+    "w1600":    dict(machine="falcon", rom="tos404.img", dir="falcon/1600x600/1600X600", prg="1600X600.PRG",
+                     opts=["--key-hold", "10", "--keys-at", "2000", " ", "--keys-at", "2300", " "],
+                     frames={3000: None}),
+    "obnox":    dict(machine="falcon", rom="tos404.img", dir="falcon/obnox/obnox", prg="OBNOXI.PRG",
+                     frames={2400: None, 3600: None}),
+    "beams":    dict(machine="falcon", rom="tos404.img", dir="tt/beams_v01/beams", prg="BEAMS.PRG",
+                     frames={3000: None, 4200: None}),
+    "yepyha":   dict(machine="falcon", rom="tos404.img", dir="falcon/yepyha/YEPYHA", prg="YEPYHA.TOS",
+                     frames={3000: None, 4800: None}),
+    # TT030, TOS 3.06 UK, VGA
+    "tthires":  dict(machine="tt", rom="tos306uk.img", dir="tt/tt_hires", prg="TT_HIRES.PRG",
+                     frames={2500: None, 4500: None}),
+    "dynamite": dict(machine="tt", rom="tos306uk.img", dir="tt/dynamite/dynamite", prg="DYNAMITE.PRG",
+                     frames={2500: None, 4000: None}),
+    "glasstro": dict(machine="tt", rom="tos306uk.img", dir="tt/glasstro/GLASSTRO", prg="GLASSTRO.PRG",
+                     frames={2500: None}),
+    "mandel":   dict(machine="tt", rom="tos306uk.img", dir="tt/mandel/MANDTSCC", prg="256MBROT.PRG",
+                     frames={2500: None}),
 }
 
 
 def frame_hash(ppm: Path) -> str:
-    data = ppm.read_bytes()
-    # P6 <w> <h> <max>\n : on hache l'en-tête (taille) et les pixels.
-    return hashlib.sha256(data).hexdigest()[:16]
+    """Empreinte de la capture entière (en-tête PPM compris : la taille compte)."""
+    return hashlib.sha256(ppm.read_bytes()).hexdigest()[:16]
 
 
 def run_title(corpus, tid, spec, keep):
-    machine, rom, monitor, opts, folder, prg, frames, _ = spec
-    romp = ROMS / rom
+    romp = ROMS / spec["rom"]
     if not romp.exists():
-        return None, f"ROM {rom} absent"
-    d = corpus / folder
+        return None, f"ROM {spec['rom']} absent"
+    d = corpus / spec["dir"]
     if not d.is_dir():
-        return None, f"{folder} absent from corpus"
-    args = [romp, "--machine", machine, "--mem", "4m", "--no-disk", *opts]
+        return None, f"{spec['dir']} absent from corpus"
+    machine = spec["machine"]
+    args = [romp, "--machine", machine, "--mem", "4m", "--no-disk", *spec.get("opts", [])]
     if machine == "falcon":
-        args += ["--monitor", monitor]
+        args += ["--monitor", spec.get("monitor", "rgb")]
+    else:
+        # TOS 3.06 : Espace saute le test de la TT-RAM (cf. run_tt_boot.py).
+        args += ["--tt-ram", "4m", "--scancode-at", "800", "39"]
+    frames = sorted(spec["frames"])
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(keep) if keep else Path(tmp)
         out.mkdir(parents=True, exist_ok=True)
-        last = max(frames)
         # --shot-every N P : une capture toutes les N trames ; N = PGCD des trames voulues.
         step = 0
         for f in frames:
             step = math.gcd(step, f)
         prefix = out / f"{tid}-"
-        rc, log = run([*args, "--gemdos", d, "--gemdos-ro", "--auto", "C:\\" + prg,
-                       "--frames", last, "--shot-every", step, prefix, "--shot-from", min(frames)],
-                      timeout=1200)
+        rc, log = run([*args, "--gemdos", d, "--gemdos-ro", "--auto", "C:\\" + spec["prg"],
+                       "--frames", frames[-1], "--shot-every", step, prefix,
+                       "--shot-from", frames[0]], timeout=1200)
         if rc:
             return False, f"rc={rc}\n{log[-1500:]}"
         got = {}
@@ -177,8 +243,8 @@ def main() -> int:
             if a.record:
                 print(f"    {tid!r}: {res!r},")
                 continue
-            want = spec[7]
-            bad = [f for f in spec[6] if want.get(f) != res[f]]
+            want = spec["frames"]
+            bad = [f for f in sorted(want) if want[f] != res[f]]
             failures += bool(bad)
             print(f"{'FAIL' if bad else 'PASS'} {tid}"
                   + (f": frames {bad} changed ({', '.join(res[f] for f in bad)})" if bad else ""))
