@@ -29,6 +29,11 @@
   VBL, soit ~1 mot par trame vidéo. Le DSP est désormais synchronisé avant la lecture ;
   `tests/crossbar_logic.cpp` le vérifie sans aucun appel manuel au DSP (120 mots en 10 000
   unités contre 0 avant).
+- **État IDE forgé.** La reprise d'un état Falcon contrôle aussi le tampon de chaque unité
+  (au moins un secteur, au plus 16, et exactement le bloc attendu quand une écriture est
+  en attente) et l'échéance de son action (au plus le délai de reset) : un tampon vidé
+  faisait lire 512 octets hors du tas au premier événement, une échéance lointaine figeait
+  l'IDE (`tests/falcon_ide_logic.cpp`, WRITE BUFFER en attente).
 
 ## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
 

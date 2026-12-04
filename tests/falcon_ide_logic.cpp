@@ -5,7 +5,9 @@
 #include "core/StateArchive.hpp"
 #include "io/FalconIde.hpp"
 
+#include <algorithm>
 #include <cstdio>
+#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <memory>
@@ -324,6 +326,53 @@ int testFalconIde() {
         Rig z;
         z.ide.serialize(ar);
         check("état forgé refusé", ar.ok(), 0);
+    }
+    {
+        // WRITE BUFFER complet, écriture du tampon en attente (BlockWritten) : l'état est
+        // relu tel quel ; un tampon vidé (n = 0, pos = len = 0) ou une échéance repoussée à
+        // l'infini sont refusés (relecture du 2026-12-04 : memcpy de 512 octets depuis un
+        // tampon vide, IDE figé).
+        Rig w;
+        w.ide.mount(0, img.string());
+        w.ide.setResetLine(false);                 // RESET- relâchée (PSG)
+        w.run(5000);
+        w.wr(Rig::HEAD, 0xE0);
+        w.wr(Rig::CMD, 0xE8);
+        w.run(100);
+        for (int i = 0; i < 256; ++i) w.wrw(Rig::DATA, 0xA5A5);
+        std::vector<uint8_t> wb;
+        {
+            StateArchive ar = StateArchive::saver(wb);
+            w.ide.serialize(ar);
+        }
+        const std::vector<uint8_t> run512(512, 0xA5);
+        const auto at = std::search(wb.begin(), wb.end(), run512.begin(), run512.end());
+        check("WRITE BUFFER : tampon trouvé dans l'état", at != wb.end(), 1);
+        if (at != wb.end()) {
+            const std::size_t b = std::size_t(at - wb.begin());
+            auto load = [&](const std::vector<uint8_t>& blob) {
+                Rig z;
+                z.live = w.live;
+                z.ide.mount(0, img.string());
+                z.ide.setResetLine(false);
+                StateArchive ar = StateArchive::loader(blob.data(), blob.size());
+                z.ide.serialize(ar);
+                return ar.ok();
+            };
+            check("WRITE BUFFER en attente : état relu", load(wb), 1);
+            std::vector<uint8_t> empty = wb;
+            // … pos (2), len (2), taille du vecteur (4), 512 octets.
+            std::fill_n(empty.begin() + std::ptrdiff_t(b) - 8, 8, uint8_t(0));
+            empty.erase(empty.begin() + std::ptrdiff_t(b), empty.begin() + std::ptrdiff_t(b) + 512);
+            check("état forgé : tampon vide refusé", load(empty), 0);
+            std::vector<uint8_t> late = wb;
+            // due (8) précède pendingError, drqUntilStatus (1 + 1), lba, remaining (4 + 4),
+            // block, pos, len (3 × 2) et la taille du vecteur (4).
+            const std::size_t due = b - 4 - 6 - 8 - 2 - 8;
+            const int64_t far = int64_t(1) << 60;
+            std::memcpy(late.data() + due, &far, 8);
+            check("état forgé : échéance lointaine refusée", load(late), 0);
+        }
     }
 
     // SRST : BSY, puis signature, sans interruption ; DIAGNOSTIC : code 01h et INTRQ.

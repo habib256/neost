@@ -789,6 +789,17 @@ void FalconIde::serialize(StateArchive& ar) {
                      && u.len <= u.buf.size() && u.pos <= u.len && (u.pos & 1) == 0
                      && (u.action == Action::None) == (u.due < 0),
                  "Falcon IDE: invalid unit state");
+        // Le tampon sert de source à BlockWritten (memcpy de 512 octets pour WRITE BUFFER,
+        // block × 512 pour l'image) et de cible au transfert : jamais plus petit qu'un
+        // secteur ni que le bloc dont l'écriture est attendue, jamais plus grand que
+        // kMaxMultiple secteurs. L'échéance d'une action ne dépasse pas le plus long délai
+        // armé par schedule() (reset, kResetUs) : au-delà, l'IDE resterait figé.
+        ar.check(u.buf.size() >= 512 && u.buf.size() <= std::size_t(kMaxMultiple) * 512u
+                     && (u.action != Action::BlockWritten
+                         || (u.len == std::max<std::size_t>(512, std::size_t(u.block) * 512u)
+                             && u.pos == u.len))
+                     && (u.action == Action::None || u.due <= now() + cycles(kResetUs)),
+                 "Falcon IDE: invalid transfer buffer or deadline");
     }
     ar.check(drv_ <= 1, "Falcon IDE: invalid selection");
     if (ar.loading()) reschedule();
