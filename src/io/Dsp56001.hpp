@@ -10,12 +10,19 @@
 //  broche 127 EXTAL : « External 32 MHz clock input ». Les durées du UM sont en cycles
 //  de cet oscillateur ([B] DSP56000/DSP56001 User's Manual, Motorola 1990, annexe A :
 //  « Timing: 2 + mv oscillator clock cycles »), comme le compteur instr_cycle de
-//  Hatari. Le Scheduler NeoST compte à 8 021 248 Hz : 4 cycles DSP par unité.
+//  Hatari. La machine date ces cycles sur l'horloge exacte du bus (Machine::dspCycleAt,
+//  ≈ 3,989 cycles DSP par unité du Scheduler en PAL) ; kCyclesPerBusUnit ne sert qu'aux
+//  bancs nus.
 //
 //  Port hôte, côté 68030 : registres 0-7 = ICR, CVR, ISR, IVR, (inutilisé), RXH/TXH,
 //  RXM/TXM, RXL/TXL ([B] UM § 10.2.3, p. 10-16 à 10-25). Sur le Falcon ils sont à
 //  $FFA200-$FFA207, en octets ([D] Hatari ioMemTabFalcon.c:41-48 et dsp.c:48
 //  @ a03cd7c3).
+//
+//  (c) 2026 VERHILLE Arnaud — projet NeoST, GPL v3. L'interface DspSsiLink et les noms
+//  des registres viennent de Hatari src/falcon/dsp_core.h @ a03cd7c3 (C) 2003-2008
+//  ARAnyM developer team, GPL v2 ou ultérieure, sans garantie : voir Dsp56001.cpp et
+//  packaging/licenses/THIRD-PARTY.txt.
 // =============================================================================
 #pragma once
 #include <cstdint>

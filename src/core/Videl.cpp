@@ -22,6 +22,10 @@
 //       d'Aura et d'Animal Mine sur le VIDEL ([E], non retrouvés).
 //   [D] RTL : apolkosnik/Falcon_MiSTer rtl/falcon/falcon_videl.sv @ 03d7ec28 (sans licence,
 //       lu seulement) et dave-1024/falconfpga Falcon030_rtl/hdl/video @ 0a325faf (GPL-3).
+//
+//  (c) 2026 VERHILLE Arnaud — projet NeoST, GPL v3. Parties adaptées de Hatari
+//  src/falcon/videl.c (formules des bordures, cf. Videl.hpp) : GPL v2 ou ultérieure,
+//  voir packaging/licenses/THIRD-PARTY.txt.
 // =============================================================================
 #include "core/Videl.hpp"
 

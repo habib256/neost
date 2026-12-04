@@ -3,7 +3,13 @@
 //
 //  Portage modifié de Hatari src/falcon/dsp_core.h et dsp_cpu.h @ a03cd7c3 :
 //      DSP M56001 emulation — (C) 2003-2008 ARAnyM developer team
-//      Licence : GNU GPL version 2 ou (au choix) toute version ultérieure.
+//      This program is free software; you can redistribute it and/or modify it
+//      under the terms of the GNU General Public License as published by the Free
+//      Software Foundation; either version 2 of the License, or (at your option)
+//      any later version.
+//      This program is distributed in the hope that it will be useful, but WITHOUT ANY
+//      WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+//      PARTICULAR PURPOSE. See the GNU General Public License for more details.
 //  Modifications NeoST (2026) : état global `dsp_core` remplacé par un objet par
 //  instance (Dsp56001::Core), ROM de bootstrap exécutée, écarts au manuel corrigés
 //  (voir Dsp56001.cpp). Les noms et numéros de registres de Hatari sont gardés pour

@@ -135,8 +135,8 @@ Reference emulators
 -------------------
 Hatari (GPLv2+, https://framagit.org/hatari/hatari) and MAME are used as behavioural
 *references* — read as sources, and run as an oracle during development. Apart from the
-IPF decoder, the DSP56001 core and the Crossbar parts below, no part of either is redistributed in this
-package.
+IPF decoder, the DSP56001 core, the Crossbar and the VIDEL parts below, no part of either is
+redistributed in this package.
 
 DSP56001 core (Hatari / ARAnyM, GPLv2+)
 ---------------------------------------
@@ -152,6 +152,11 @@ notice is:
     it under the terms of the GNU General Public License as published by
     the Free Software Foundation; either version 2 of the License, or
     (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
 
 NeoST changed it in 2026 (per-instance object, executed bootstrap ROM, corrections
 against the Motorola manual) and distributes the result under GPLv3, as the "or any

@@ -9,6 +9,9 @@
 //      under the terms of the GNU General Public License as published by the Free
 //      Software Foundation; either version 2 of the License, or (at your option)
 //      any later version.
+//      This program is distributed in the hope that it will be useful, but WITHOUT ANY
+//      WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+//      PARTICULAR PURPOSE. See the GNU General Public License for more details.
 //  Modifié pour NeoST (2026) : objet par instance, ROM de bootstrap du DSP56001
 //  réellement exécutée (au lieu du chargement simulé de dsp_core.c:1085-1090 et 1125-1141),
 //  états WAIT et STOP, et écarts au manuel corrigés. Chaque écart à Hatari porte

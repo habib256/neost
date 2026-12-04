@@ -127,6 +127,11 @@
 - **`run_falcon_sound.py` juge la cadence.** La rampe de 1 000 échantillons tourne en
   boucle ; la période de ses replis dans le dump à 48 kHz donne la cadence du DMA :
   49 170,2 Hz mesurés pour 49 169,9 attendus (25,175 MHz / 512), tolérance 0,2 %.
+- **Avis de licence.** Le paragraphe « WITHOUT ANY WARRANTY » des avis d'ARAnyM est
+  recopié dans `Dsp56001.cpp`, `Dsp56001Ops.cpp`, `Dsp56001Disasm.cpp`, `Dsp56001Core.hpp`
+  et `THIRD-PARTY.txt` (GPLv2 § 1) ; `Dsp56001.hpp` et `Videl.cpp` ont leur ligne de
+  copyright et de provenance ; `THIRD-PARTY.txt` compte le VIDEL parmi les parties de
+  Hatari redistribuées.
 
 ## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
 

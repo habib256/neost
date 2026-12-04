@@ -8,6 +8,9 @@
 //      under the terms of the GNU General Public License as published by the Free
 //      Software Foundation; either version 2 of the License, or (at your option)
 //      any later version.
+//      This program is distributed in the hope that it will be useful, but WITHOUT ANY
+//      WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+//      PARTICULAR PURPOSE. See the GNU General Public License for more details.
 //  Modifié pour NeoST (2026) : état global remplacé par un objet local à chaque appel,
 //  lecture de P: par Dsp56001::peek (la ROM de bootstrap est donc désassemblée en
 //  mode 1), mode trace, profilage et comparaison de registres retirés.
