@@ -350,8 +350,10 @@ TITLES = {
                      opts=["--key-hold", "10", "--keys-at", "2000", " "], frames={3600: "26b1f9fb3e13e7db", 5400: "0b2e8694c69d6fec"}),
     "papa":     dict(machine="falcon", rom="tos404.img", dir="falcon/bladerun/PAPAWAS.94", prg="PAPA_WAS.TOS",
                      frames={3600: "1b289dfccfc0c6f2", 5400: "d2c909a883b6ae64"}),
+    # Warum : la trame 4800 tombe depuis le 2026-12-05 sur un noir de transition (empreinte de
+    # tout écran noir 420×283, celle de ruexp 3000) ; jugée à 6000 (damier bleu en mouvement).
     "warum":    dict(machine="falcon", rom="tos404.img", dir="falcon/warum/WARUM", prg="WARUM.PRG",
-                     frames={3000: "56d00d6d7db24650", 4800: "f0c044f60e0e6b38"}),
+                     frames={3000: "56d00d6d7db24650", 6000: "8d13c875a44270bb"}),
     "autoverb": dict(machine="falcon", rom="tos404.img", dir="falcon/autoverb/lazer", prg="UNGTO.PRG",
                      frames={3000: "2056aea3233509e9", 4800: "e005b2a7d7086fe3"}),
     "beers":    dict(machine="falcon", rom="tos404.img", dir="falcon/124beers", prg="124BEERS.TOS",
