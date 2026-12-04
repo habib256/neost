@@ -1,5 +1,26 @@
 # Changelog — NeoST
 
+## 2026-12-04 — VIDEL ligne à ligne, carte mère du Falcon et du TT
+
+- **VIDEL : timings horizontaux pris au début de chaque ligne.** HHT, HDB, HDE, l'horloge
+  (VCO bit 2) et la largeur de pixel (VMD bits 3-2) écrits en cours de trame valent dès la
+  ligne suivante ([D] Falcon_MiSTer `03d7ec28`) : longueur de ligne, HBL, Timer B, rendu,
+  compteur vidéo, VFC et HHC suivent la grille ; une ligne d'autre cadence est posée au temps
+  dans l'image. Registres verticaux et VMD bits 0-1 restent pris à la trame ([F]). Cas forgé
+  de `run_falcon_video.py` (HHT doublé mesuré par le Timer A, VMD à deux horloges par pixel) ;
+  état v79.
+- **VIDEL : retard HDB → DE du VTG Cook Book d'Atari** ([B] rév. A2, 12-12-91) : 2 pixels de
+  moins que Hatari en plans Falcon ; avec lui, les tables de TOS 4.04 font tomber la fin du
+  DE (HDE + d3) exactement après LWD pixels. Bordure gauche RGB 320 × 200 : 38 au lieu de 40.
+  Banque de couleurs aussi en deux couleurs et polarité mono par le bit 0 ([B] spécification
+  du VIDEL rév. A5).
+- **Falcon : GPIP2 = IRQ de l'ACIA MIDI** (schéma rév. A feuille 2 relu à 400 dpi), **blitter
+  à 16 MHz** selon le bit 2 de `$FF8007` (diagnostics Sparrow d'Atari, TOS 4.0x ; cinq cycles
+  de 16 MHz par accès, Release Notes de 1992). GPIP7 reste SNDINT sous TOS 2.07 (schéma).
+- **TT : retard XSINT → TAI.** Le 74LS164 U309 se lit à 300 dpi (A = B = CLR) : la montée
+  de TAI arrive au 8ᵉ front de CLK2, la descente aussitôt (`DmaSound`, source `TT_TAI`).
+- **TT-RAM de cartes tierces** : `--tt-ram` de 4 à 1024 Mio par pas de 4 ([D] Hatari).
+
 ## 2026-12-04 — Démos de la scène sur le Falcon et le TT
 
 - **Corpus de démos et banc `tools/run_falcon_demos.py`.** Trente et une productions
