@@ -13,6 +13,8 @@ Ce qui reste OUVERT est dans [`../TODO.md`](../TODO.md).
 
 | Jeu | Verdict | Piste / renvoi |
 |-----|---------|----------------|
+| **Démos Falcon et TT, critère de l'auteur (« démos rasters complexes sans erreurs »)** (2026-12-04) | Bilan de 31 titres : § [Démos Falcon et TT](#démos-falcon-et-tt-2026-12-04). Deux défauts corrigés (lecteur courant GEMDOS sous TOS 4, largeur du VIDEL), quatre titres où NeoST rend juste un balayage que Hatari rend faux, sept titres bloqués par le port hôte du DSP. | `tools/run_falcon_demos.py --corpus DIR` |
+| **Monscape (Escape, TT, ECL) : « unknown word 'ß´penter' » au lancement** (2026-12-04) | ✅ **FIDÈLE : la démo échoue quand sa basepage tombe à `$01007A2E` (2 modulo 4) en TT-RAM, Hatari aussi.** Lancée par le bureau (INF), elle passe après les allocations du bureau en TT-RAM ; même échec lancée depuis la disquette par le bureau, donc indépendant du disque GEMDOS hôte. Depuis `AUTO` (basepage `$01000004`) ou sans TT-RAM, le paysage voxel tourne, chez NeoST comme chez Hatari. [F] Hypothèse : le Forth de la démo suppose une basepage alignée sur 4 ; non vérifié dans ses sources. | `neost-headless roms/tos306uk.img --machine tt --mem 4m --tt-ram 4m --mono --scancode-at 800 57 --disk COPIE.st` (MONSCAPE.PRG dans AUTO) |
 | **MetaDOS sur le SCSI du TT : un mot long périmé lu sur le CD-ROM sous TOS 3.06** (`CDARGEN.BOS` de MetaDOS 2.60, `FALCON.BOS` de P. Hilbring ; 2026-12-04) | ✅ **CORRIGÉ : NeoST remplissait le cache de données en rafale depuis la ST-RAM.** TOS 3.06 pose CACR `$3919` (cache de données, DBE, WA). Le chemin SCSI de `CDARGEN.BOS` (texte `$CD0-$DE0` : DMAC `$FF8701`, résidu `$FF8710` recopié à la main) ne vide jamais le cache ; son vidage `MOVEC CACR` + `$0808` (texte `$151E`) n'est appelé que du chemin ACSI (`$160E`). [C] TOS lui-même vide le cache après ses DMA (`flop.s` rév. 2.41, `clrcache`, « after DMA read, must clear cache »). Le pilote n'est donc pas cohérent, mais le mot périmé (octets 2-5 du témoin = LBA du « . » de la racine) venait d'une ligne chargée en rafale. [B] Schéma C301762-001 f. 1 et 11 : CBACK ne vient que de la carte TT FAST RAM ; [B] manuel TT § II.4 ; [B] MC68030 UM § 6.1.3.1-6.1.3.2 : sans STERM+CBACK, une seule entrée. [D] Hatari `cpu/memory.c:1640,1762 @ a03cd7c3` : ST-RAM sans rafale, TT-RAM avec. Délégué `cback` ajouté à Moira, surchargé pour le TT : témoin lu exact sous TOS 3.06 (avec et sans 4 Mo de TT-RAM) comme sous EmuTOS. [F] Sur le fer, un mot long que le CPU a lu avant le DMA resterait périmé : la lecture correcte ici dépend du contenu du cache, pas d'une cohérence. Ce qui le trancherait : la même recette sur un vrai TT. | MetaDOS 2.60 (disquette freeware) : `METADOS.PRG`, `CDARGEN.BOS`, `ISO9660F.DOS` dans `A:\AUTO`, `CONFIG.SYS` `*BOS, …CDARGEN.BOS, Y:14` / `*DOS, …ISO9660F.DOS, R:Y`, plus un PRG qui lit 16 octets de `R:\WITNESS.TXT`. `neost-headless roms/tos306uk.img --machine tt --mem 4m --disk floppy.st --scsi-cd 6=disc.iso --frames 2000 --dump-at 1999 …` (ISO de `run_cdrom.iso_image`). Avant : `NE\x14\0\0\0CD WITNESS`. Garde `neost-selftest` `testTtCback`. Hatari n'a pas de CD SCSI (CD seulement en ATAPI, `ide.c`) : pas d'oracle. |
 | **CD LGD Automation `A_195`, entrée 3 : 24 bombes en boucle sur le menu, Hatari passe à un écran noir** (2026-11-26) | ✅ **FIDÈLE : interruption parasite du MFP, course d'un cycle, conforme à la fiche.** Le menu coupe son Timer B par `Jdisint(8)` (`$FC377E`) juste avant de lancer l'entrée. Le Timer B s'est déclenché au même instant : le 68000 a déjà pris l'interruption, mais l'écriture qui la masque dans l'IMR passe avant son cycle IACK. Le MFP n'a plus de requête à servir et ne répond pas : le CPU prend le vecteur 24 (interruption parasite), que le programme n'a pas prévu. [B] MC68901 § 2.2.2 : sans requête en attente, le MFP ne fournit ni vecteur ni DTACK (`Mfp::iack`, `NeostMoira::readIrqVector`). [D] Hatari `mfp.c:822 @ f0736b24` sert toujours l'ancienne interruption et laisse ce cas en TODO. Avec chacune des 8 graines de lecteur, NeoST manque la fenêtre et arrive au bureau comme Hatari ; seule la graine par défaut tombe dedans. Un vrai ST courrait le même risque. | `compare_titles.py OUT A_195.ST --key 2500:4 --frames 4000,6500` (graine par défaut : écart) puis `--fdc-seed 1` : 0,0 % contre les graines 2 et 3 d'Hatari. |
 | **CD LGD, arrêts du CPU au lancement d'une entrée (Automation 066, 124, 131, 206, 224, 258, 283, 290, 304, 338, 412, 481 ; Medway 017, 104)** (2026-11-26) | ✅ **FIDÈLE : le programme lancé plante, NeoST s'arrête comme Hatari (double faute).** Hatari quitte avec « double bus/address error » ; NeoST s'arrête aussi sur 12 de ces 14 disques avec la graine par défaut. Trois signatures : écriture à `$6` (zone ROM, bus error) depuis le programme (A_206, 258, 304, 338), pile ou PC à une adresse impaire (A_283, 290, MED_104), plantage dans GEMDOS à `$FC9378` / `$FC930A` avec des pointeurs morts (A_066, 124, 131, 224, 412, 481, MED_017). Ces derniers dépendent de la date des interruptions. A_481 lance `COLONY.STM`, un programme à la table de relocation tronquée (ligne « 11 bombes » ci-dessous) : il s'arrête sous NeoST avec 4 graines sur 8, sous Hatari avec 4 graines sur 5 (la 5 donne 0,0 %), et plus jamais une fois réparé. A_412, sans programme tronqué, est sans doute de la famille des bureaux corrompus (BCB écrasés, non tracé) : il s'arrête sous Hatari avec 4 graines sur 5, jamais sous NeoST en 8 graines. Les cotes diffèrent, les deux issues existent chez l'un comme chez l'autre. | `neost-headless roms/tos104uk.img --machine st --mem 1m --disk A_481.ST --scancode-at 2500 03 --key-hold 8 --frames 4000 --fdc-seed N` : « CPU halted » selon N. Hatari : `compare_titles.py … --key 2500:3 --hatari-seed N`. |
@@ -1335,3 +1337,56 @@ optionnelles sont sautées (ressources absentes aux chemins habituels) ; le banc
 CPU + GSTMCU a été exécuté séparément ci-dessus. Journal local :
 `build/demo-fixes/full-stop-authorized.log`. Graphify absent de cet hôte :
 carte non régénérée.
+
+## Démos Falcon et TT (2026-12-04)
+
+Critère fixé par l'auteur : les profils TT030 et Falcon030 seront présentables « quand le TT
+et le Falcon lanceront sans erreurs des démos rasters complexes ». Corpus, URL et SHA-256 :
+`docs/TEST_SOFTWARE.md` § *Démos Falcon et TT*. Lancement : disque GEMDOS hôte et `--auto`,
+TOS 4.04, 4 Mio, RGB, bureau de départ en ST basse par une NVRAM `$00A2` (comme l'INF
+intégré de Hatari ; avec le mode d'usine 640 × 400 entrelacé, Are You Experienced? rend
+aussitôt la main) pour le Falcon ; TOS 3.06 UK, 4 + 4 Mio de TT-RAM, Espace à la trame 800
+pour le TT. Hatari a03cd7c3 lancé de même (`--harddrive`, `--auto`, touches par `--cmd-fifo`).
+Hatari rend le VIDEL et la vidéo du TT d'un bloc à la VBL : sur un effet de balayage il
+n'est pas la référence. Les verdicts « OK » se jugent sur la cohérence de l'image (pas de
+déchirure, dégradés continus, texte lisible) aux trames capturées (toutes les 600 trames
+de 1200 à 6000), grade F faute de capture d'un Falcon ou d'un TT réel ; Chipo Django 1 a
+en plus le rendu STE de NeoST pour référence.
+
+Défauts corrigés :
+
+1. **Lecteur courant du disque GEMDOS sous TOS 4** (`57bbde28`). TOS 4.02/4.04 ne tient
+   pas `p_curdrv` (`$37`) dans la basepage ; NeoST le lisait et envoyait les ouvertures
+   relatives d'un programme lancé de C: vers A:. Cas `tos4-relative-open` du banc.
+2. **Largeur présentée par le VIDEL** (`646c7c2a`) : 1 024 → 2 048 pixels pour
+   « 1600 x 600 ». Cas selftest « 1600x600 ».
+
+| Titre | NeoST | Hatari a03cd7c3 |
+|---|---|---|
+| Chipo Django 1 (Rabenauge) | ✅ rasters Timer B en palette ST : logo sur fond noir, bande bleue sous la liste, défileur à rasters ; identique au rendu STE de NeoST | ❌ fond entièrement bleu (sa table de compatibilité le note) |
+| Enraged (Avena & Digital Chaos), Espace | ✅ plasmas pleins, damier, logo | ❌ plasmas en bandes dédoublées (« updated only in narrow strips ») |
+| TT-Highres (tSCc, TT VGA) | ✅ palette par ligne : images cohérentes, deux trames moyennées propres ; fines stries dans le ciel non tranchées | ❌ images lacérées |
+| 1600 x 600 (Archangel), deux touches | ✅ après défaut 2 : 1 680 × 605, 5 × 3 images | sort au bureau après une touche (non poursuivi) |
+| Are You Experienced? (EKO) | ✅ après défaut 1 | ✅ |
+| Electric Night (Dune) | ✅ après défaut 1 | ✅ |
+| in2ition (Mystic Bytes) | tourne après défaut 1, non jugé finement | tourne |
+| Joy (New Beat) | tourne, non jugé finement | tourne |
+| Obnoxious (Inter) | tourne (logos, fil de fer, image) | noir puis partiel |
+| Yepyha (Toons) | tourne après défaut 1 | tourne |
+| Beams (tSCc) | tourne | tourne |
+| Delta (Lineout), touche 1 | tourne jusqu'au second menu (a, b, c) | menu |
+| Glasstro, 256MBROT (tSCc, TT) | ✅ = Hatari | ✅ |
+| Dynamite (Unit 17, TT) | tourne ; barres vertes en bas d'écran que Hatari n'affiche pas, non tranché | tourne |
+| Monscape (Escape, TT ECL) | FIDÈLE (ci-dessus) : tourne depuis `AUTO` | idem |
+| Lockup (Mystic Bytes) | ❌ tournait sur `57bbde28` (anneaux, logos) ; depuis la fusion de `67c9eae0` : retour au bureau après « launching » (bureau ST basse), ou « launching » figé, le DSP bouclant en P:$002F-$0030 sur le SSI et le 68030 attendant TXDE (bureau NVRAM 640 × 400) | noir (14 Mio requis selon sa table) |
+| 124 Beers Later (Trio, VGA) | tourne (logo, rotozoom, plans) | tourne |
+| Elegant Machinery (Evolution, TT, 16 Mio de TT-RAM) | logo puis noir | idem |
+| Hmmm, Warum, Autowaschen Verboten, Whirlpool, Papa Was A Bladerunner, Sonolumineszenz, EKO System | ❌ bloqués par le port hôte du DSP (mots écrasés, `NEOST_DSP_TRACE` : « host TX overrun » pour Sono, Whirlpool, Papa ; chargeur aveugle de Warum) : TODO « Port hôte du DSP » | ✅ |
+| Lost Blubb, X-tasie, Chaos A.D., Agony | non jugés : menus à la souris ou au clavier | |
+| TT-Noise (KÜA, TT) | écran gris = Hatari, non jugé | |
+
+Verdict sur le critère, au 2026-12-04 : **partiellement atteint**. Les effets de balayage
+essayés (rasters Timer B en palette ST, palette par ligne du TT, plasmas d'Enraged,
+1 600 pixels) sont rendus de façon cohérente, là où Hatari échoue sur trois d'entre eux ;
+mais sept titres du corpus restent bloqués par le port hôte du DSP, et aucun verdict n'est
+adossé à une capture de matériel réel.

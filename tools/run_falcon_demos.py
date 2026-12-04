@@ -129,29 +129,29 @@ ARCHIVES = {
 TITLES = {
     # Falcon030, TOS 4.04, RGB
     "django":   dict(machine="falcon", rom="tos404.img", dir="falcon/django01-final", prg="DJANGO01.PRG",
-                     frames={2400: None, 3600: None}),
+                     frames={2400: "f939eedd3e668b1c", 3600: "02e0e1518e38b5f1"}),
     "ruexp":    dict(machine="falcon", rom="tos404.img", dir="falcon/r_u_exp/r_u_exp", prg="R_U_EXP.TOS",
-                     frames={2400: None, 3000: None, 4200: None}),
+                     frames={2400: "f97e4bd8f6a0773d", 3000: "e2d08da4f00e8020", 4200: "e5ffa2a627bc8f32"}),
     "electric": dict(machine="falcon", rom="tos404.img", dir="falcon/electric/ELECTRIC.NGT", prg="ELECTRIC.PRG",
-                     frames={1800: None, 3000: None, 4800: None, 6000: None}),
+                     frames={1800: "6465fec24ab90f45", 3000: "d9f39883770c57c3", 4800: "94b62800afea84b9", 6000: "766aee4f996d9d6d"}),
     "w1600":    dict(machine="falcon", rom="tos404.img", dir="falcon/1600x600/1600X600", prg="1600X600.PRG",
                      opts=["--key-hold", "10", "--keys-at", "2000", " ", "--keys-at", "2300", " "],
-                     frames={3000: None}),
+                     frames={3000: "874efcdcc07ab9bc"}),
     "obnox":    dict(machine="falcon", rom="tos404.img", dir="falcon/obnox/obnox", prg="OBNOXI.PRG",
-                     frames={2400: None, 3600: None}),
+                     frames={2400: "08b0afd9fa3f8702", 3600: "caef9ba72d7f018e"}),
     "beams":    dict(machine="falcon", rom="tos404.img", dir="tt/beams_v01/beams", prg="BEAMS.PRG",
-                     frames={3000: None, 4200: None}),
+                     frames={3000: "24b22f5e01e67853", 4200: "a30f210421e0b604"}),
     "yepyha":   dict(machine="falcon", rom="tos404.img", dir="falcon/yepyha/YEPYHA", prg="YEPYHA.TOS",
-                     frames={3000: None, 4800: None}),
+                     frames={3000: "a0e76f7348f8de56", 4800: "81870e10e4370090"}),
     # TT030, TOS 3.06 UK, VGA
     "tthires":  dict(machine="tt", rom="tos306uk.img", dir="tt/tt_hires", prg="TT_HIRES.PRG",
-                     frames={2500: None, 4500: None}),
+                     frames={2500: "611c6c7c83e6c57f", 4500: "2f19a246acc24530"}),
     "dynamite": dict(machine="tt", rom="tos306uk.img", dir="tt/dynamite/dynamite", prg="DYNAMITE.PRG",
-                     frames={2500: None, 4000: None}),
+                     frames={2500: "f5f9b656690ec6a7", 4000: "44f03a1851c1cdc6"}),
     "glasstro": dict(machine="tt", rom="tos306uk.img", dir="tt/glasstro/GLASSTRO", prg="GLASSTRO.PRG",
-                     frames={2500: None}),
+                     frames={2500: "9cc7a4e9f4e33a03"}),
     "mandel":   dict(machine="tt", rom="tos306uk.img", dir="tt/mandel/MANDTSCC", prg="256MBROT.PRG",
-                     frames={2500: None}),
+                     frames={2500: "d8f22e18468c8ab5"}),
 }
 
 
@@ -169,11 +169,32 @@ def run_title(corpus, tid, spec, keep):
         return None, f"{spec['dir']} absent from corpus"
     machine = spec["machine"]
     args = [romp, "--machine", machine, "--mem", "4m", "--no-disk", *spec.get("opts", [])]
-    if machine == "falcon":
-        args += ["--monitor", spec.get("monitor", "rgb")]
-    else:
+    with tempfile.TemporaryDirectory() as tmp:
+        if machine == "falcon":
+            # Bureau de départ en ST basse, comme l'INF intégré de Hatari : depuis 1ee68297,
+            # le #E de l'INF virtuel suit le mode de démarrage de la NVRAM ($010A sur RGB,
+            # 640 × 400 entrelacé), où Are You Experienced? rend aussitôt la main.
+            cfg = Path(tmp) / "stlow.cfg"
+            cfg.write_text(f"falcon_nvram={falcon_nvram_hex(0x00A2)}\n")
+            args = [romp, "--from-cfg", cfg, *args[1:], "--monitor", spec.get("monitor", "rgb")]
+        return run_title_args(corpus, tid, spec, keep, d, args, machine)
+
+
+def falcon_nvram_hex(boot_mode):
+    """Image NVRAM (octets 14-63) d'usine de NeoST, mode de démarrage `boot_mode` (mot
+    Vsetmode, octets 28-29), checksum Atari ([C] TOS 4.02 $E021F8 : somme de $0E..$3D)."""
+    b = [0] * 64
+    b[22], b[23], b[30] = 0x11, ord("."), 0x87
+    b[28], b[29] = boot_mode >> 8, boot_mode & 0xFF
+    total = sum(b[14:62]) & 0xFF
+    b[62], b[63] = (~total) & 0xFF, total
+    return "".join(f"{x:02X}" for x in b[14:64])
+
+
+def run_title_args(corpus, tid, spec, keep, d, args, machine):
+    if machine != "falcon":
         # TOS 3.06 : Espace saute le test de la TT-RAM (cf. run_tt_boot.py).
-        args += ["--tt-ram", "4m", "--scancode-at", "800", "39"]
+        args += ["--tt-ram", "4m", "--scancode-at", "800", "39"]   # $39 = Espace
     frames = sorted(spec["frames"])
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(keep) if keep else Path(tmp)

@@ -1,5 +1,24 @@
 # Changelog — NeoST
 
+## 2026-12-04 — Démos de la scène sur le Falcon et le TT
+
+- **Corpus de démos et banc `tools/run_falcon_demos.py`.** Trente et une productions
+  freeware (pouet.net ; URL, groupe, année, configuration et SHA-256 dans
+  `docs/TEST_SOFTWARE.md`), lancées par le disque GEMDOS hôte et `--auto` sous TOS 4.04
+  (Falcon, RGB) et TOS 3.06 (TT), comparées à Hatari a03cd7c3 lancé de même. Verdicts titre
+  par titre : `docs/CASE_STUDIES.md` § *Démos Falcon et TT*. Le banc rejoue les titres quand
+  `--corpus` désigne le dossier extrait (empreintes de captures, échelon `snapshot`) et se
+  saute sinon ; son cas forgé `tos4-relative-open` ne dépend d'aucun média.
+- **Lecteur courant du disque GEMDOS hôte sous TOS 4.** TOS 4.02 et 4.04 ne tiennent pas
+  l'octet `p_curdrv` de la basepage (0 alors que `Dgetdrv` rend 2, relevé par un programme
+  sonde ; TOS 1.04, 1.62, 2.06 et EmuTOS y ont 2) : une ouverture relative partait vers A:
+  (EPTHNF), et EKO System, Are You Experienced?, Electric Night, in2ition, Lockup, Yepyha
+  revenaient au bureau. Sous TOS ≥ 4 (hors EmuTOS), le dernier `Dsetdrv` fait foi, comme
+  chez Hatari.
+- **VIDEL : largeur présentée portée à 2 048 pixels.** « 1600 x 600 » (Archangel) affiche
+  1 600 pixels en 4 plans (LWD = `$190`, VMD = `$A`) ; la limite de 1 024 en coupait la
+  droite. Borne d'état du cœur libretro : 2 048 × 1 024.
+
 ## 2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants
 
 - **SCI du DSP56001** (`Dsp56001Sci.cpp`, [B] DSP56000 UM § 11.2) : registres, minuterie

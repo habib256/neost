@@ -782,6 +782,14 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   - les [F] du SCI (RXD au repos, aucune horloge sur SCLK, phase du générateur de bauds après une écriture de SCCR), de la sonde du PSG (passe-haut de 20 Hz, moyenne pour filtre du codec) et de l'échelle du gain de l'ADC : un relevé sur un Falcon les trancherait ;
   - les accès du DSP aux E/S externes (wio du BCR) ne sont pas comptés ;
   - l'ordre DSP/MFP à l'IACK de niveau 6 (équations du GAL U44, [F]) ;
+- **Démos Falcon et TT : titres restants du corpus** · P2 ⭘ — corpus et verdicts dans
+  [`docs/CASE_STUDIES.md`](docs/CASE_STUDIES.md) § *Démos Falcon et TT*. Restent : les titres
+  bloqués par le port hôte du DSP (item suivant : Hmmm, Warum, Autowaschen Verboten,
+  Whirlpool, Papa Was A Bladerunner, Sonolumineszenz, EKO System) ; les titres à piloter
+  à la souris (Lost Blubb, X-tasie) ou au clavier au-delà du menu (Delta, Chaos A.D.,
+  Agony) ; Elegant Machinery (TT, 16 Mio de TT-RAM) : logo puis écran noir, comme Hatari ;
+  TT-Highres : fines stries dans le ciel, à confronter à une capture ; Dynamite sur TT :
+  barres du bas absentes chez Hatari, non tranché. `tools/run_falcon_demos.py --corpus`.
 - **Port hôte du DSP : coût d'un accès du 68030** · P2 ⭘ — deux démos libres du corpus de la 3ᵉ passe bloquent sur une rafale d'écritures sans poignée de main : Hmmm (Escape 2001, `move.w (A1)+,(A3)` vers `$FFA206`, 4 ou 7 unités par mot contre 20 cycles du DSP par lecture, un mot écrasé dans TX, protocole désynchronisé, attente de HF2 sans fin) et Warum (Lazer, 512 mots vers la ROM de bootstrap, 34 mots écrasés). Hatari a03cd7c3 les joue. La trace `NEOST_DSP_TRACE` signale chaque écrasement (« host TX overrun »). À trancher : le nombre d'états d'attente d'un accès du 68030 à `$FFA200-$FFA207` sur le Falcon (COMBEL, DSACK), et la date de synchronisation du DSP (aujourd'hui le début de l'instruction, pas le cycle d'écriture). Une capture sur un Falcon, ou le schéma du COMBEL, le trancherait ([guide](docs/FALCON_BRINGUP.md#dsp56001-dans-la-machine)).
 - **TT030 et Falcon030 hors du bureau : essais réels** · P3 ⭘ — proposés depuis le 2026-12-04 par l'APK, la page web, la borne et tous les paquets, avec l'EmuTOS 512 Kio ([guide](docs/FALCON_BRINGUP.md#interfaces)). Restent :
   - la cadence sur un téléphone, un Pi et sous Windows : le 68030 coûte ~3,5 fois un ST au headless (700 trames en ~9 s contre 2,5 s, Mac chargé) ; la page web tient à peu près le temps réel dans Chrome sur ce Mac. Jamais lancés sur un appareil Android réel, un Pi ou Windows ;
