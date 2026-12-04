@@ -381,10 +381,13 @@ ST-RAM reste servie par le cache.
 
 Sur TT, XSINT n’atteint pas directement le TAI du MFP-ST. [B] Schéma, feuille 3 :
 le registre à décalage U309 (74LS164) est cadencé par CLK2, quartz divisé par 16,
-et sa sortie QH attaque TAI ; huit étages font 32 cycles de la grille. [F] Ses
-entrées A et B et la seconde entrée de la porte U907C ne se lisent pas sur le scan.
-NeoST garde donc TAI = XSINT sans retard, comme Hatari, qui décrit le même retard
-sans le modéliser.
+et sa sortie QH attaque TAI ; huit étages font 32 cycles de la grille. Relue à
+300 dpi (2026-12-04), la feuille montre A, B et CLR reliés ensemble à la sortie de
+U907C (SINT ⊕ RP908 broche 3), qui alimente aussi GPIP7 par U907D. Une descente vide
+le registre par CLR : TAI tombe aussitôt, et le décompte des fins de trame (AER bit 4 à
+0) n'est pas retardé. Une montée sort au 8ᵉ front de CLK2, 28 à 32 unités plus tard
+(`DmaSound::setXsint`, source `TT_TAI`). Hatari décrit le même retard sans le modéliser.
+[F] Phase de CLK2 contre la grille et polarité du SINT du TT.
 
 ### Stimuli de mesure pour vidéo, DMA et interruptions
 

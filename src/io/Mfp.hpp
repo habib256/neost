@@ -428,7 +428,10 @@ public:
     //     FDC parmi les sources (« ACSI/FDD/IDE Interrupt »). Le blitter (dans le
     //     COMBO, § 2.1.5) n'y figure pas, ni le moniteur : la détection du moniteur
     //     passe par $FF8006 (M1:M0). [D] Hatari mfp.c:1918-1935 et 1995-2010 @ a03cd7c3 :
-    //     GPIP7 = SNDINT seul (sauf TOS 2.07, non repris ici [F]), GPIP3 sans le blitter.
+    //     GPIP7 = SNDINT seul, GPIP3 sans le blitter. [B] Schéma rév. A feuille 2 : IO7
+    //     (broche 32) reçoit SNDINT, quel que soit le TOS. L'exception de Hatari pour TOS
+    //     2.07 (moniteur sur GPIP7, « Sparrow ») décrit la carte prototype et non le
+    //     Falcon030 : non reprise. I2 = IRQ de l'ACIA MIDI (cf. gpipInput).
     // Les lignes sont des niveaux de broche venus des autres puces : hors snapshot,
     // re-dérivées de leurs sources (lot K, états du Falcon).
     void setFalconWiring(bool f) { falcon_ = f; }

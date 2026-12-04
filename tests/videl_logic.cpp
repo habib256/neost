@@ -176,6 +176,24 @@ void checkMode(const Entry& p, Videl::Monitor mon) {
         // de la fenêtre.
         std::snprintf(label, sizeof label, "mode $%04x zone active dans la fenêtre", mode);
         check(label, L.left + L.xsize <= window + 3 * ppu, 1);
+        // [B] VTG Cook Book rév. A2 (Atari, E. Dariel, 12-12-91), § 6 : HDE = d − fd − d3, la
+        // fin du DE tombe d3 unités après HDE dans la seconde demi-ligne ; d3 = 128 / bpp
+        // pixels (le pipeline de 8 mots), 0 en true color. [C] Les tables de TOS 4.04 placent
+        // ainsi la fin du DE exactement LWD pixels après son début, quand celui-ci suit
+        // HDB et le retard du tableau 1 du Cook Book (cf. Videl::layout). Juge du retard
+        // HDB → DE, hors bordure gauche rognée à 0 (VGA sans bordure).
+        if (L.left > 0) {
+            const int cyc = v.cyclesPerPixel(), div = v.divider();
+            const int d3 = bpp == 16 ? 0 : (128 / bpp) * cyc / div;
+            const int deEnd = (p.hht & 0x1FF) + 2 + (p.hde & 0x1FF) + d3;
+            const int deStart = L.left / ppu + (p.hbe & 0x1FF);
+            // [F] Seul écart : $0010 (VGA 320 × 480, deux couleurs), 3 pixels de trop. La
+            // table de TOS 4.04 de ce mode ne suit pas le Cook Book, ou le pipeline du mode
+            // duochrome en VGA diffère (le Cook Book n'a pas de ligne pour lui) ; $0028 (RGB,
+            // deux couleurs) tombe juste. Tranché par une capture sur un Falcon.
+            std::snprintf(label, sizeof label, "mode $%04x fin du DE = HDE + d3 (Cook Book)", mode);
+            check(label, (deEnd - deStart) * ppu, L.xsize + (mode == 0x0010 ? 3 : 0));
+        }
     }
     const auto t = v.timing(kBusPal, 0);
     std::snprintf(label, sizeof label, "mode $%04x cadence valide", mode);
@@ -236,7 +254,8 @@ void testGeometry() {
     {   // RGB PAL 320 × 200 × 16 Falcon (mode $0022) : la trame 50 Hz du ST.
         Videl v; program(v, kPal[1], Videl::Monitor::Rgb);
         const auto L = v.layout(); const auto t = v.timing(kBusPal, 0);
-        check("RGB 320x200 bordures", L.left * 1000 + L.right, 40 * 1000 + 60);
+        // Retard HDB → DE du Cook Book (cf. Videl::layout) : 38, et non 40 avec celui de Hatari.
+        check("RGB 320x200 bordures", L.left * 1000 + L.right, 38 * 1000 + 62);
         check("RGB 320x200 bordures haut/bas", L.top * 1000 + L.bottom, 40 * 1000 + 43);
         check("RGB 320x200 cycles par ligne", t.cyclesPerLine, 512);
         check("RGB 320x200 lignes par trame", t.linesPerFrame, 313);
@@ -355,6 +374,8 @@ void testCounter() {
     check("compteur rechargé au début de trame", v.counter(), 0x010000);
 }
 
+uint32_t falconArgb(int r, int g, int b);
+
 // Rendu d'une ligne : plans, défilement fin, 2 couleurs, 16 bits, overlay, mono.
 void testRender() {
     std::vector<uint8_t> ram(0x10000, 0);
@@ -402,6 +423,24 @@ void testRender() {
         v.renderLine(0, ram.data(), ram.size());
         check("mono : encre noire sur blanc", v.picture()[0], 0xFF000000u);
         check("mono : fond blanc", v.picture()[1], 0xFFFFFFFFu);
+        // [B] Spécification A5 § 4.5 : seul le bit 0 du registre 0 choisit la polarité.
+        w16(v, 0x40, 0x0770);
+        v.beginFrame(kBusPal);
+        v.renderLine(0, ram.data(), ram.size());
+        check("mono : bit 0 du registre 0 à 0 = vidéo inverse", v.picture()[1], 0xFF000000u);
+        ram[0] = 0;
+    }
+    {   // Deux couleurs Falcon (SPSHIFT bit 10) : la banque s'applique sous 8 plans ([B] A5).
+        Videl v; program(v, kVga[0], Videl::Monitor::Vga);   // $0010 : 320 × 480, 2 couleurs
+        v.write8(0xFF9800 + 4 * 17, 0xFC, 4);
+        ram[0] = 0x80;                                       // pixel 0 = couleur 1
+        w16(v, 0x66, 0x0403);                                // 2 couleurs, banque 3
+        v.write8(0xFF9800 + 4 * 49, 0x80, 4);
+        v.beginFrame(kBusPal);
+        v.renderLine(0, ram.data(), ram.size());
+        const auto& L = v.frameLayout();
+        check("2 couleurs : banque 3 → entrée 49",
+              v.picture()[size_t(L.top) * v.pictureWidth() + L.left], falconArgb(0x80, 0, 0));
         ram[0] = 0;
     }
     {   // Bordure : couleur 0 de la palette ST en mode compatible.
@@ -513,6 +552,102 @@ void testScan() {
         beam = at(4, t.lineEndCycle); v.renderLine(4, ram.data(), ram.size());
         check("mode : LOF à la fin de la ligne", px(4), falconArgb(0, 8, 0));
         std::fill(ram.begin(), ram.begin() + 0x1000, 0);
+    }
+    // Grille ligne à ligne : HHT et VMD écrits en cours de trame valent dès la ligne suivante
+    // (startLine, appelée par la Machine à chaque frontière de ligne). RGB 320 × 200 × 4 plans
+    // ($0022) : une ligne de 512 cycles, 4 horloges de 32 MHz par pixel, VMD = 0.
+    {
+        Videl v; program(v, kPal[1], Videl::Monitor::Rgb);
+        int64_t beam = 0;
+        v.setBeamClock([&] { return beam; });
+        for (unsigned i = 0; i < 16; ++i) setColor(v, i, int(i * 16), 0x80, 0);
+        for (int k = 0; k < 4; ++k) {                  // pixel i de chaque ligne : couleur i & 15
+            unsigned word = 0;
+            for (int bit = 0; bit < 16; ++bit)
+                if ((bit >> k) & 1) word |= 0x8000u >> bit;
+            for (int y = 0; y < 200; ++y)
+                for (int g = 0; g < 20; ++g) {
+                    ram[size_t(y * 160 + g * 8 + 2 * k)] = uint8_t(word >> 8);
+                    ram[size_t(y * 160 + g * 8 + 2 * k + 1)] = uint8_t(word);
+                }
+        }
+        v.beginFrame(kBusPal);
+        const auto t = v.frameTiming();
+        const auto& L = v.frameLayout();
+        const int d0 = t.dispStartLine;
+        const int H = d0 + 10, V = d0 + 20;            // HHT doublé, puis VMD $4
+        int line = 1;
+        auto runTo = [&](int last) {                   // lignes latchées jusqu'à `last`, rendues
+            for (; line <= last; ++line) {
+                v.startLine(line);
+                const auto lt = v.lineTiming(line);
+                if (line >= d0 && line < d0 + t.displayLines) {
+                    beam = lt.start + lt.deEnd;
+                    v.renderLine(line - d0, ram.data(), ram.size());
+                }
+            }
+        };
+        runTo(H - 1);
+        check("grille : ligne de la trame", v.lineTiming(H - 1).cycles, t.cyclesPerLine);
+        check("grille : début de ligne", v.lineTiming(H - 1).start, int64_t(H - 1) * t.cyclesPerLine);
+        w16(v, 0x82, 0x1FE);                           // HHT : demi-ligne de 512 unités
+        runTo(H + 1);
+        const auto h = v.lineTiming(H);
+        check("HHT : ligne suivante deux fois plus longue", h.cycles, 2 * t.cyclesPerLine);
+        check("HHT : DE inchangé (HDB dans la première demi-ligne)", h.deStart, t.lineStartCycle);
+        check("HHT : pixel inchangé", h.pixNum == h.pixDen, 1);
+        check("HHT : ligne d'après décalée", v.lineTiming(H + 1).start, h.start + h.cycles);
+        // Compteur vidéo et VFC au milieu du DE de la ligne H + 1, sur la grille latchée.
+        const auto h1 = v.lineTiming(H + 1);
+        beam = h1.start + (h1.deStart + h1.deEnd) / 2;
+        const uint32_t c = v.counter();
+        check("HHT : compteur dans la ligne H + 1", c > uint32_t(11 * 160) && c < uint32_t(12 * 160), 1);
+        beam = h1.start + 10;
+        check("HHT : VFC au début de la ligne H + 1", r16(v, 0xA0), 2 * (H + 1));
+        beam = h.start + h.cycles / 2 + 10;            // seconde demi-ligne de la ligne longue
+        check("HHT : VFC dans la seconde moitié de la ligne longue", r16(v, 0xA0), 2 * H + 1);
+        check("HHT : HHC compté dans la demi-ligne longue", r16(v, 0x80), 10);
+        // Image : la ligne longue garde ses pixels à leur place.
+        const uint32_t* rowH = v.picture().data() + size_t(L.top + 10) * v.pictureWidth();
+        const uint32_t* rowH0 = v.picture().data() + size_t(L.top + 9) * v.pictureWidth();
+        check("HHT : image de la ligne longue", std::equal(rowH + L.left, rowH + L.left + L.xsize, rowH0 + L.left), 1);
+        w16(v, 0x82, 0x0FE);
+        runTo(V - 1);
+        check("HHT : retour à la ligne de la trame", v.lineTiming(V - 1).cycles, t.cyclesPerLine);
+        // Reprise d'état en pleine trame, puis la suite identique des deux côtés.
+        std::vector<uint8_t> blob;
+        { auto sv = StateArchive::saver(blob); v.serialize(sv); }
+        Videl w; w.setMonitor(Videl::Monitor::Rgb);
+        { auto ld = StateArchive::loader(blob.data(), blob.size()); w.serialize(ld);
+          check("grille : état rechargé en pleine trame", ld.ok() && ld.consumed(), 1); }
+        w.setBeamClock([&] { return beam; });
+        w16(v, 0xC2, 0x0004);                          // VMD : 2 horloges par pixel
+        w16(w, 0xC2, 0x0004);
+        const int save = line;
+        runTo(V + 1);
+        std::swap(v, w);
+        line = save;
+        runTo(V + 1);
+        std::swap(v, w);
+        const auto vl = v.lineTiming(V);
+        check("VMD : ligne de moitié", vl.cycles, t.cyclesPerLine / 2);
+        check("VMD : pixel de moitié", vl.pixNum * 2 == vl.pixDen, 1);
+        check("VMD : reprise d'état, même ligne", w.lineTiming(V).cycles == vl.cycles
+              && w.lineTiming(V + 1).start == v.lineTiming(V + 1).start, 1);
+        v.finishFrame();
+        w.finishFrame();
+        // La ligne V montre ses pixels deux par pixel de l'image : l'indice avance de 2 d'un
+        // pixel au suivant ; elle déborde à gauche de la zone active (DE plus tôt) et laisse
+        // la bordure après sa moitié.
+        const uint32_t* row = v.picture().data() + size_t(L.top + 20) * v.pictureWidth();
+        auto idxOf = [&](uint32_t c) { return int((c >> 16) & 0xFF) / 16; };
+        bool step2 = true;
+        for (int x = L.left; x < L.left + 150; ++x) step2 = step2 && ((idxOf(row[x]) + 2) & 15) == idxOf(row[x + 1]);
+        check("VMD : deux pixels de la ligne par pixel de l'image", step2, 1);
+        check("VMD : DE avancé dans la bordure gauche", row[L.left - 1] != row[0], 1);
+        check("VMD : bordure après la moitié", row[L.left + 200], row[v.pictureWidth() - 1]);
+        check("VMD : reprise d'état, même image", w.picture() == v.picture(), 1);
+        std::fill(ram.begin(), ram.end(), 0);
     }
 }
 

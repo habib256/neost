@@ -129,8 +129,8 @@ void usage() {
         "                    emulation — absent by default: Hatari-faithful \"not found\")\n"
         "                    or the Falcon030 coprocessor socket. MODEL 68881 or 68882\n"
         "                    (default) picks the TT or Falcon030 coprocessor\n"
-        "  --tt-ram SIZE     TT fast RAM: 0 (default), 4m or 16m (Atari boards),\n"
-        "                    32m, 64m, 128m or 256m (third-party boards)\n"
+        "  --tt-ram SIZE     TT fast RAM: 0 (default), 4m or 16m (Atari boards), or any\n"
+        "                    multiple of 4m up to 1024m (third-party boards)\n"
         "  --tt-floppy TYPE  TT floppy hardware: hd (default, AJAX) or dd\n"
         "  --mem SIZE        ST-RAM: 256k, 512k (default), 1m, 2m, 2176k, 2560k, 4m, 10m (TT), 14m (Falcon)\n"
         "  --walk-mouse      after --frames, inject a mouse move + click (diagnostic)\n"
@@ -2519,12 +2519,15 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--tt-ram")) {
             const char* v = next(a);
             ttRamFromCfg = false;
-            // 4m, 16m : cartes d'Atari ; 32m à 256m : cartes de tiers (Machine::setTtRamSize).
-            bool known = !std::strcmp(v, "0");
-            if (known) ttRamBytes = 0;
-            for (unsigned mib : {4u, 16u, 32u, 64u, 128u, 256u})
-                if (std::string(v) == std::to_string(mib) + "m") { ttRamBytes = std::size_t(mib) << 20; known = true; }
-            if (!known) badArg(a, v, "0, 4m, 16m, 32m, 64m, 128m or 256m");
+            // Atari : 4m ou 16m ; cartes tierces : tout multiple de 4 Mio jusqu'à 1024m
+            // (cf. Machine::setTtRamSize).
+            char* end = nullptr;
+            const long mb = std::strtol(v, &end, 10);
+            if (!std::strcmp(v, "0")) ttRamBytes = 0;
+            else if (end && end != v && (*end == 'm' || *end == 'M') && end[1] == 0
+                     && mb > 0 && mb <= 1024 && mb % 4 == 0)
+                ttRamBytes = std::size_t(mb) << 20;
+            else badArg(a, v, "0, 4m, 16m, or a multiple of 4m up to 1024m (third-party cards)");
         }
         else if (!std::strcmp(a, "--tt-floppy")) {
             const char* v = next(a);

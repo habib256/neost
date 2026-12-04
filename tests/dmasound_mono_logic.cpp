@@ -3,6 +3,7 @@
 #include "core/Bus.hpp"
 #include "core/DmaSound.hpp"
 #include "core/Scheduler.hpp"
+#include "io/Mfp.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -164,6 +165,34 @@ int testDmaSoundMono() {
         check(int64_t(onset) >= expect && int64_t(onset) <= expect + 2, label);
     }
     std::printf("[dmasound-mono] %d checks, %d FAIL\n", checks, failures);
+    {
+        // TT : TAI du MFP derrière le 74LS164 U309 ([B] schéma C301762-001 f. 3, A = B = CLR) :
+        // la montée de XSINT arrive au 8ᵉ front de CLK2 (28 à 32 unités), la descente
+        // aussitôt. Timer A en comptage d'événements, front montant (AER bit 4 = 1), TADR = 1.
+        for (int delay = 0; delay < 2; ++delay) {
+            Bus bus; Scheduler sched; Mfp mfp; DmaSound snd{bus};
+            bus.machine = MachineType::Tt; bus.dmasnd = &snd;
+            snd.setScheduler(&sched); mfp.setScheduler(&sched);
+            snd.setMfp(&mfp); snd.setTaiDelay(delay != 0);
+            sched.setCallback(Scheduler::TT_TAI, [&snd] { snd.onTaiRise(); });
+            mfp.write8(0xFFFA03, 0x10); mfp.write8(0xFFFA1F, 1); mfp.write8(0xFFFA19, 8);
+            mfp.write8(0xFFFA07, 0x20);
+            sched.runTo(1001);
+            bus.write8(0xFF8903, 0x00); bus.write8(0xFF8905, 0x10); bus.write8(0xFF8907, 0x00);
+            bus.write8(0xFF890F, 0x00); bus.write8(0xFF8911, 0x20); bus.write8(0xFF8913, 0x00);
+            bus.write8(0xFF8901, 0x01);                 // PLAY : XSINT monte
+            const bool now = (mfp.ipra & 0x20) != 0;
+            sched.runTo(1001 + 27);
+            const bool early = (mfp.ipra & 0x20) != 0;
+            sched.runTo(1001 + 33);
+            const bool late = (mfp.ipra & 0x20) != 0;
+            if (delay) {
+                check(!now && !early && late, "TT: TAI rise 28..32 units after XSINT (U309)");
+            } else {
+                check(now, "STE path: TAI follows XSINT at once");
+            }
+        }
+    }
     return failures;
 }
 

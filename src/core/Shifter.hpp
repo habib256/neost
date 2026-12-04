@@ -658,6 +658,13 @@ public:
                         : glue_.liveLineDisplayed(line);
     }
 
+    // Falcon : grille ligne à ligne du VIDEL (Videl::startLine), active quand la cadence de
+    // la trame vient de ses registres. Machine latche chaque ligne à son début et date ses
+    // événements (RENDER, Timer B, TBI) sur la ligne latchée.
+    bool videlGrid() const { return videlFrame_ && videlCadence_; }
+    int videlStartLine(int line) { return bus_.videl().startLine(line); }
+    Videl::LineTiming videlLine(int line) const { return bus_.videl().lineTiming(line); }
+
     // RESTART du compteur vidéo en fin de trame (port Video_RestartVideoCounter,
     // cf. vc_.restartBase). Appelé par Machine à la ligne 310 (50 Hz) / 260 (60 Hz),
     // cycle 56 (STF) / 60 (STE), si la fréquence du registre sync correspond

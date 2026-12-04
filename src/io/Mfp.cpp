@@ -1516,11 +1516,15 @@ uint8_t Mfp::gpipInput() const {
         // I1 et I2 ne sont pas les DCD et CTS d'un port RS-232 : celui du Falcon est sur le
         // SCC. [B] SG C303062-001 § 2.3.3.2 : GPIP1 « Printer Acknowledge », GPIP2 « MIDI ».
         // [B] Schéma rév. A feuille 2 (lu sur image) : IO1 du MFP U31 → PRTACK, broche 10 du
-        // port parallèle (ACK) ; IO2 part vers la gauche de la feuille sans que le fil se
-        // suive jusqu'à sa source. [F] Ni l'ACK de l'imprimante ni l'entrée « MIDI » ne sont
-        // modélisés : niveau de repos haut, sans imprimante. Tranché par : la source d'IO2
-        // sur un schéma lisible, une lecture de GPIP avec et sans imprimante.
+        // port parallèle (ACK). [F] L'ACK de l'imprimante n'est pas modélisé : niveau de
+        // repos haut, sans imprimante ; tranché par une lecture de GPIP avec une imprimante.
+        // [B] Même feuille, relue à 400 dpi (2026-12-04) : IO2 (broche 27) remonte au-dessus
+        // du MFP, longe la gauche de la feuille et rejoint la sortie IRQ (broche 7) du 6850
+        // U24, celui du MIDI (opto-coupleur et prises MIDI), tirée au +5 V par R147
+        // (4,7 kΩ) ; ce même IRQ entre aussi, avec celui du 6850 du clavier (U52), dans la
+        // porte U28 vers IO4. GPIP2 suit donc l'IRQ de l'ACIA MIDI seule, active basse.
         v |= 0x06;
+        if (aciaLineMidi_) v &= uint8_t(~0x04);
         if (dspLine_)              v &= uint8_t(~0x08);
         if (sndintLow_ || monButton_) v &= uint8_t(~0x80);
         if (ideLine_ || scsiLine_) v &= uint8_t(~0x20);

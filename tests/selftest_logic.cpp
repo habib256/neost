@@ -3843,6 +3843,33 @@ static void testBlitterTruthTable() {
         checkHex("blit mot vers le MFP : DDR écrit", r.bus.read8(0xFFFA05), 0xA5);
         r.bus.mfp = nullptr;
     }
+
+    // --- 7. Falcon030 : blitter à 16 MHz selon le bit 2 de $FF8007 --------------------
+    // [B] Release Notes du 29 avril 1992 : cinq cycles de 16 MHz par accès du blitter, soit
+    // 2,5 cycles de 8 MHz ; [B] diagnostics Sparrow : bit 2 = horloge du blitter (cf.
+    // Blitter::accessCycles). Copie HOG de N mots = 2N accès ; on compare N = 8 et N = 4.
+    {
+        auto span = [&](MachineType mt, uint8_t busCtl, int words) {
+            BlitRig r;
+            r.bus.machine = mt;
+            if (mt == MachineType::Falcon) r.bus.write8(0xFF8007, busCtl);
+            // Le temps volé se facture au CPU (Bus::stealBusCycles) : il en faut un, à l'arrêt.
+            Cpu68k cpu{r.bus};
+            r.bus.cpu = &cpu;
+            cpu.setScheduler(&r.sched);
+            r.sched.setLiveClock([&cpu] { return cpu.busClockNow(); });
+            const int64_t t0 = r.sched.now();
+            r.program(words, 1, 2, 3);
+            while (r.blit.busy() && r.sched.nextDue() >= 0) r.sched.runTo(r.sched.nextDue());
+            return r.sched.now() - t0;
+        };
+        const int64_t st = span(MachineType::Ste, 0, 8) - span(MachineType::Ste, 0, 4);
+        const int64_t f16 = span(MachineType::Falcon, 0x25, 8) - span(MachineType::Falcon, 0x25, 4);
+        const int64_t f8 = span(MachineType::Falcon, 0x21, 8) - span(MachineType::Falcon, 0x21, 4);
+        checkHex("blitter STE : 4 cycles par accès (8 accès de plus)", uint32_t(st), 32);
+        checkHex("blitter Falcon, $FF8007 bit 2 : 2,5 cycles par accès", uint32_t(f16), 20);
+        checkHex("blitter Falcon, bit 2 à 0 : 4 cycles par accès", uint32_t(f8), 32);
+    }
 }
 
 // -----------------------------------------------------------------------------

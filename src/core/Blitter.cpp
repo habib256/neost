@@ -126,6 +126,29 @@ static bool blitWordFault(const Bus& bus, uint32_t addr) {
     return bus.busFault(addr) && bus.busFault(addr + 1);
 }
 
+// Coût d'un accès du blitter, en cycles du bus de 8 MHz (unité du Scheduler).
+// Falcon030 : le blitter du COMBEL tourne à 16 MHz une fois le bit 2 de $FF8007 posé.
+//  [B] Falcon030 Developer Documentation (DevDoc 1992-10-01 Hardware.3, Toolkit v1.1) et
+//      Hardware Reference Guide (HWREF.DOC) : « BLiTTER: Graphics coprocessor running at
+//      16MHz », « a 16MHz - 16 bit BLiTTER ».
+//  [B] Atari, source des diagnostics Sparrow (techpubs WP/SPARROW/DIAGS/INIT.S, publiés par
+//      M. Kropáček) : `or #5,d0 ; move.b d0,SPControl ; power up to 16Mhz CPU and Blitter
+//      clocks` : bit 0 = horloge du CPU, bit 2 = horloge du blitter.
+//  [C] TOS 4.02 et 4.04 $E0008E : `ori.b #$25,$FFFF8007.w` au démarrage (bits 0, 2 et 5).
+//  [B] « Falcon030 Developer Hardware Release Notes », 29 avril 1992 (HARDNOTE.DOC) :
+//      « Blitter, DMA and Sound DMA cycles all take five cycles on all machines » (cycles
+//      de 16 MHz, ceux du CPU en prenant quatre) : 2,5 cycles de 8 MHz par accès, facturés
+//      2 puis 3 (parité de l'accès dans la tranche, qui repart à chaque tranche).
+//  [F] Bit 2 à 0 (blitter à 8 MHz, jamais laissé ainsi par TOS) : l'accès de 4 cycles du
+//      ST. L'arbitrage (prise, restitution, PRE_START) garde ses valeurs de 8 MHz ; le bit 3
+//      (« Blitter Flag », [D] commentaire de Hatari ioMemTabFalcon.c:104-110 @ a03cd7c3,
+//      sans effet chez lui) n'est pas modélisé.
+int Blitter::accessCycles() const {
+    if (bus_.machine == MachineType::Falcon && (bus_.falconBusControl() & 0x04))
+        return (sliceBus_ & 1) ? 3 : 2;
+    return kCyclesPerBusAccess;
+}
+
 uint16_t Blitter::readWord(uint32_t addr) {
     ++sliceBus_;
     addr &= 0xFFFFFE;
@@ -137,7 +160,7 @@ uint16_t Blitter::readWord(uint32_t addr) {
     // PUIS ses 4 cycles sont facturés ET dispatchés (Blitter_AddCycles [D] blitter.c:342 @ f0736b24 suivi de
     // Blitter_FlushCycles [D] blitter.c:356 @ f0736b24). La facturation est inconditionnelle — une zone fautive
     // coûte le même temps de bus qu'une lecture normale.
-    billCycles(kCyclesPerBusAccess);
+    billCycles(accessCycles());
     return v;
 }
 void Blitter::writeWord(uint32_t addr, uint16_t v) {
@@ -147,7 +170,7 @@ void Blitter::writeWord(uint32_t addr, uint16_t v) {
     bus_.blitterMasterAccess = true;
     if (!blitWordFault(bus_, addr) && addr >= 0x8) bus_.write16(addr, v);
     bus_.blitterMasterAccess = false;
-    billCycles(kCyclesPerBusAccess);   // cf. readWord (Blitter_WriteWord, [D] blitter.c:444-453 @ f0736b24)
+    billCycles(accessCycles());   // cf. readWord (Blitter_WriteWord, [D] blitter.c:444-453 @ f0736b24)
 }
 
 // Facture le temps de bus volé par le blitter — port de Blitter_AddCycles [D] blitter.c:342 @ f0736b24 suivi de

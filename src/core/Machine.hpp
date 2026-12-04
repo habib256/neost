@@ -265,6 +265,8 @@ public:
         machineType_    = machine;
         mfp.setHasBlitter(machineHasBlitter(machine));   // GPIP3 : pull-up R4 sans blitter
         mfp.setFalconWiring(machine == MachineType::Falcon);
+        dmasnd.setTaiDelay(machine == MachineType::Tt);   // U309 du TT (DmaSound::setXsint)
+        if (machine != MachineType::Tt) sched.cancel(Scheduler::TT_TAI);
         bus.scc         = machineHasScc(machine) ? &scc : nullptr;
         bus.falconIde   = machineHasFalconIde(machine) ? &ide : nullptr;
         ide.powerOn();
@@ -793,6 +795,10 @@ private:
     void retargetTimerB(bool startOfLine); // AER3 : ancien front servi avant mutation
     // TBI (= DE) pendant le mode pulse du Timer B : un événement à chaque front de DE.
     int64_t timerBEdgeCycle(int line, bool startOfLine);
+    // Début (cycle absolu) de la ligne `line` de la trame : grille ligne à ligne du VIDEL sur
+    // Falcon (Videl::startLine), sinon grille de la trame décalée des lignes raccourcies.
+    int64_t lineStartAt_(int line);
+    void retimeVidelLine_();       // Falcon : événements de la ligne qui commence
     void armTbiEdge(int64_t after);
     void onTbiEdge();
     void onTbiPulseMode(bool on);

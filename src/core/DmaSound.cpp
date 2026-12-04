@@ -91,22 +91,42 @@ void DmaSound::setMfp(Mfp* m) {
 // défaut) qui décompte le Timer A pour le double-buffering audio STE.
 // TT : le TAI du MFP-ST ne reçoit pas XSINT directement.
 // [B] Schéma TT030/32 C301762-001 rév. G, feuille 3 : registre à décalage U309 (74LS164),
-//     horloge (broche 8) = CLK2, la même ligne que l'horloge du YM, soit 32 215 905 / 16 Hz ;
-//     huit étages font 32 cycles de la grille. QH (broche 13) va au TAI (broche 22) du MFP-ST,
-//     CLR à la sortie de U907C (74LS86), dont une entrée est tirée à VCC. GPIP7 reçoit
-//     XMONO ⊕ la même sortie (U907D).
-// [D] Hatari dmaSnd.c:497-506 @ a03cd7c3 : huit décalages à 2 MHz, non modélisés.
-// [F] Les entrées A/B de U309 et la seconde entrée de U907C ne se lisent pas avec certitude
-//     sur le scan : la polarité de TAI et le sort d'une impulsion courte de XSINT (trame en
-//     boucle) restent ouverts. Le modèle garde TAI = XSINT sans retard. Tranché par : une
-//     lecture du schéma à meilleure résolution, ou la sonde de TAI sur la carte.
+//     horloge (broche 8) = CLK2, la même ligne que l'horloge du YM, soit 32 215 905 / 16 Hz,
+//     un front toutes les 4 unités de la grille. QH (broche 13) va au TAI (broche 22) du
+//     MFP-ST. GPIP7 reçoit XMONO ⊕ la sortie de U907C (74LS86 ; entrées SINT et RP908
+//     broche 3, feuille 9), par U907D, sans retard.
+// [B] Même feuille relue à 300 dpi le 2026-12-04 (lot videl2) : A (broche 1), B (broche 2)
+//     et CLR (broche 9) de U309 sont reliés ensemble à la sortie de U907C. Une descente de
+//     XSINT vide le registre par CLR, asynchrone : TAI tombe aussitôt, et le décompte des fins
+//     de trame (AER bit 4 = 0) n'est pas retardé. Une montée entre des 1 en A·B : QH monte au
+//     8ᵉ front de CLK2, 7 à 8 périodes plus tard (28 à 32 unités). Une impulsion basse de
+//     XSINT (trame en boucle) donne sur TAI une impulsion d'au moins 7 périodes.
+// [D] Hatari dmaSnd.c:497-506 @ a03cd7c3 : huit décalages à 2 MHz, non modélisés chez lui.
+// [F] Phase de CLK2 contre la grille (fronts pris aux multiples de 4 de l'horloge absolue)
+//     et polarité du SINT du TT (la sortie de U907C est notée XSINT ici, comme sur STE).
 void DmaSound::setXsint(bool level) {
     if (level == xsint_) return;                  // pas de transition → rien à faire
     xsint_ = level;
-    if (mfp_) {
-        mfp_->setXsintLine(xsint_);               // → GPIP7
+    if (!mfp_) return;
+    mfp_->setXsintLine(xsint_);                   // → GPIP7
+    if (!taiDelay_ || !sched_) {
         mfp_->timerA_setLineInput(xsint_);        // → TAI (Timer A event-count, polarité AER)
+        return;
     }
+    if (!xsint_) {                                // CLR : TAI tombe tout de suite
+        taiRiseAt_ = -1;
+        sched_->cancel(Scheduler::TT_TAI);
+        mfp_->timerA_setLineInput(false);
+        return;
+    }
+    const int64_t now = sched_->liveNow();
+    taiRiseAt_ = (now / 4 + 1) * 4 + 7 * 4;       // 8ᵉ front de CLK2 après la montée
+    sched_->schedule(Scheduler::TT_TAI, taiRiseAt_);
+}
+
+void DmaSound::onTaiRise() {
+    taiRiseAt_ = -1;
+    if (xsint_ && mfp_) mfp_->timerA_setLineInput(true);
 }
 
 // (Re)démarre une trame DMA : recale le fetch sur l'adresse de début et latche
