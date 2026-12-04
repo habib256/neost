@@ -2291,6 +2291,16 @@ l'épingle locale `36a8acf0`). Récit : `CHANGELOG.md`, 2026-12-04 ; ouvert : `T
   `Machine::kDspOscHz`. Schéma rév. A feuille 13 : U37 → DSP_32M → EXTAL ; feuilles 1 et 3 :
   Y3 32,084988 MHz (PAL) ou U65 32,215905 MHz (NTSC) → CLK32 du COMBEL et VID32MHZ. Hatari
   dérive le DSP de son MCLK de 32,084988 MHz (`clocks_timings.c:329-335`).
+- **[FS9] Port hôte du DSP : 8 bits, quatre horloges par octet, DSP daté à chaque octet** ·
+  largeur [B], durée [B] + [F] — `Cpu68k.cpp` (`dsack`, `dspHostCycles`). [B] Schéma rév. A
+  feuilles 11 et 13 (HD0-7 sur D24-D31), Service Guide § 2.1.8.5 (U44 : DSACK0), MC68030 UM
+  § 7.2.1 et § 7.2.8 (cycle asynchrone ≥ 3 horloges, STERM non câblée) ; [F] une attente par
+  octet, la plus petite que tolèrent Warum et Autowaschen Verboten. Hatari a03cd7c3 découpe
+  aussi en octets mais ajoute `M68000_WaitState(4)` à chaque octet après le premier
+  (`falcon/dsp.c:871,897`) sur le coût de son mode CE du 68030 : 60 horloges par tour de
+  `move.l (a0)+,$ffffa204.w` + `dbra` chez lui, 28 ici (14 avant). Hatari fait tourner le DSP
+  après l'instruction (`cpu/newcpu.c:6481` et suivantes), donc daté au début de celle-ci ;
+  NeoST le rattrape à la fin du cycle de chaque octet. Ne pas réaligner sans mesure.
 
 ### DSP56001 — écarts de `dsp_cpu.c`/`dsp_core.c` corrigés d'après le manuel
 
