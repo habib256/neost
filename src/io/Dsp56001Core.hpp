@@ -17,6 +17,16 @@
 
 namespace dsp56k {
 
+// RAM externe du Falcon : 32 K mots de 24 bits.
+// [B] Atari, Falcon030 Developer Documentation v1.1 (1992), Hardware.25 « DSP Memory Map » :
+//     32 K mots ; P d'un seul bloc de 32 K ; X et Y en blocs de 16 K vus à 0 et à 16 K ;
+//     « X:0, X:16K and P:16K are the same physical RAM location », Y:0 = Y:16K = P:0
+//     (cf. read_memory, write_memory). [B] Service Guide C303062-001 § 2.3.11 : « 32K of
+//     24-bit, zero wait-state static RAM » ; nomenclature : « IC 32KX8 SCRAM 28P SOJ ».
+// [B] Schéma rév. A feuille 13 (lu sur image) : U45, U48, U53 marquées MCM6264NJ (8 K × 8)
+//     sur une empreinte 32 K (broche 26 « E2/A13 » ← DSP_A13, broche 1 « NC/A14 » ← porte
+//     U39 de DSP_A14 et X/Y) : peuplement de prototype, la série et la doc disent 32 K.
+//     DSP_A15 n'est pas câblée (DSP_A[14:0]) : P au-delà de $7FFF se replie.
 constexpr int DSP_RAMSIZE = 32768;
 
 // Port hôte, côté 68030 (index dans hostport[]).
