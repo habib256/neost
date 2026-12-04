@@ -4483,6 +4483,10 @@ int main(int argc, char** argv) {
     }
     std::fprintf(stderr, "[headless] video: %dx%d @ %d Hz\n",
                  machine.shifter.width(), machine.shifter.height(), machine.shifter.refreshHz());
+    // Durée de la trame courante (cycles de l'ordonnanceur à 8 MHz) : les bancs de boucles
+    // chronométrées par VBL (tools/run_bus030_bench.py) en tirent les horloges par tour.
+    std::fprintf(stderr, "[headless] frame length: %lld cycles\n",
+                 (long long)machine.frameCycles());
 
     if (!shotPath.empty()) {
         if (observe::writePpm(shotPath.c_str(), machine.shifter.pixels(),
