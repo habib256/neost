@@ -1294,6 +1294,9 @@ static void testTosImageLoad() {
             for (int i = 0; black && i < 640 * 480; i += 997) black = px[i] == 0xFF000000u;
             checkBool("Falcon : LWD = 0 sous une cadence valide, écran noir", cadence && black, true);
         }
+        // La seconde du DS1287 vient de son quartz, pas de la trame arrondie du VIDEL.
+        checkBool("Falcon : seconde du DS1287 = unités du bus par seconde",
+                  falcon.rtc.secondCycles() == neost::pacing::busHzExact(), true);
         // Le Crossbar suit le quartz choisi après la construction (headless --quartz, GUI).
         falcon.setClocks(neost::pacing::Quartz::Q32216, 0);
         checkBool("Falcon : Crossbar au quartz NTSC", falcon.xbar.unitsPerSecond() == neost::pacing::busHzExact(), true);

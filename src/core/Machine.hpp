@@ -677,7 +677,8 @@ private:
     static void onDspHreq(void* ctx, bool level);
     // Arme le premier événement de chaque source pour la trame courante.
     void scheduleFrameEvents(bool scheduleVbl = true);
-    void beginFrame_();     // amorce une trame (ancre + événements) — cf. runFrame/stepInstruction
+    void beginFrame_();
+    int64_t rtcSecondCycles_() const;   // seconde du calendrier (cf. Machine.cpp)     // amorce une trame (ancre + événements) — cf. runFrame/stepInstruction
     void finalizeFrame_();  // finalise une trame (rattrapage + décodage lignes + spec512)
     void rollFrameInInstruction_();  // fin de trame franchie en cours d'instruction (blit HOG)
     void runFrameBody_();            // corps de runFrame (sur la coroutine si elle existe)

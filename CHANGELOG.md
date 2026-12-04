@@ -95,6 +95,10 @@
   valide vidait l'image du VIDEL, et l'interface retombait sur l'image ST du Shifter, jamais
   rendue sur Falcon. L'écran est désormais noir, en 640 × 480 ([F] couleur de bordure non
   relevée) ; la reprise d'un état rend la même image (`tests/selftest_logic.cpp`).
+- **Seconde du DS1287.** Elle valait la trame verrouillée × la fréquence arrondie, soit
+  8 032 500 unités en VGA au lieu de 8 021 247 : horloge 0,14 % lente. Le DS1287 compte sur
+  son propre quartz ; sa seconde vaut désormais les unités du bus par seconde. Les profils
+  ST, STE, Mega STE et TT ne changent pas.
 
 ## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
 

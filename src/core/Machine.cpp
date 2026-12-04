@@ -960,7 +960,7 @@ void Machine::onVbl() {
     if (shifter.frameTimingChanged()) {
         scheduleFrameEvents(false); // l'événement VBL courant est déjà consommé
         frameEnd_ = frameStart_ + static_cast<int64_t>(lpf_) * cpl_;
-        rtc.setSecondCycles(static_cast<int64_t>(lpf_) * cpl_ * shifter.refreshHz());
+        rtc.setSecondCycles(rtcSecondCycles_());
     }
     fdc.onVbl();    // Mediach : compter les VBL réels, même si la fréquence change
     if (bus.dsp) syncDsp();   // DSP sans observateur : rattrapé une fois par trame
@@ -1145,6 +1145,16 @@ void Machine::rollFrameInInstruction_() {
 // au VBL THÉORIQUE, programme la grille d'événements (qui remet renderLine_=0), fixe
 // frameEnd_. Appelée UNE fois par trame (runFrame et stepInstruction, guardés par
 // frameInProgress_).
+// Longueur d'une seconde du calendrier, en unités du Scheduler. ST, STE, Mega STE, TT :
+// trame verrouillée × fréquence (cf. beginFrame_). Falcon : le DS1287 compte sur son propre
+// quartz de 32 768 Hz (mc146818::kCrystalHz) et ne voit pas la trame du VIDEL, dont la cadence est arrondie
+// au cycle (VGA : 255 au lieu de 254,89) et la fréquence à l'entier : la seconde y valait
+// 8 032 500 unités au lieu de 8 021 247, 0,14 % trop lente (relecture du 2026-12-04).
+int64_t Machine::rtcSecondCycles_() const {
+    if (machineType_ == MachineType::Falcon) return neost::pacing::busHzExact();
+    return static_cast<int64_t>(lpf_) * cpl_ * shifter.refreshHz();
+}
+
 void Machine::beginFrame_() {
     if (frameStartInit_) frameStart_ += static_cast<int64_t>(lpf_) * cpl_ - (lineLenOn_ ? lineCarry_ : 0);
     else {
@@ -1177,7 +1187,7 @@ void Machine::beginFrame_() {
     // constante. Sinon le RTC dérive contre la base de temps de tout le reste — et un
     // logiciel qui attend « une seconde » en comptant ses trames (la cartouche Atari
     // Field Service, test L) retombe systématiquement juste AVANT le tic.
-    rtc.setSecondCycles(static_cast<int64_t>(lpf_) * cpl_ * shifter.refreshHz());
+    rtc.setSecondCycles(rtcSecondCycles_());
     frameInProgress_ = true;
 }
 
