@@ -272,6 +272,19 @@ def main() -> int:
                 failures += 1
             else:
                 print("FALCON IDE PASS: TOS 4.04 executed the bootable IDE root sector", flush=True)
+            # Ordre imposé à contresens (--ide-order 0=cpu) sur ce disque dans l'ordre du
+            # disque : TOS reçoit le secteur racine retourné, sa somme n'est plus $1234.
+            # (EmuTOS, lui, reconnaît un câble croisé et monte C: dans les deux ordres.)
+            r = run([*base(args.tos), "--ide", disk, "--ide-order", "0=cpu", "--frames", "1500",
+                     "--probe", f"root={MARKER + 4:x}:4", "--probe-every", "100"])
+            got = probed(r.stdout + r.stderr, "root")
+            if r.returncode or got == 0x524F4F54 or "(forced)" not in r.stderr:
+                print(f"FALCON IDE FAIL: --ide-order 0=cpu did not swap the drive-order image "
+                      f"(marker {got if got is None else hex(got)})", file=sys.stderr)
+                failures += 1
+            else:
+                print("FALCON IDE PASS: --ide-order 0=cpu forces the 68030 byte order: TOS 4.04 "
+                      "no longer executes the swapped root sector", flush=True)
             # Même disque dans l'ordre du 68030 (non retourné). Sans détection, la somme $1234
             # lue par TOS changerait (câblage DD0-15 ↔ D0-15, jugé par le cas précédent) ;
             # l'identifiant AHDI lisible en $1C7 le fait reconnaître et retourner à l'accès.
@@ -302,9 +315,14 @@ def main() -> int:
                 print(f"FALCON IDE FAIL: EmuTOS AUTO marker {got if got is None else hex(got)}, "
                       f"_drvbits {drv if drv is None else hex(drv)}\n{r.stderr[-2000:]}", file=sys.stderr)
                 failures += 1
+            elif "Falcon IDE: 1 partition(s) detected" not in out:
+                print("FALCON IDE FAIL: the partition of the drive-order image was not counted "
+                      "for GEMDOS", file=sys.stderr)
+                failures += 1
             else:
                 print(f"FALCON IDE PASS: EmuTOS 512k mounted C: from the IDE master "
-                      f"(_drvbits ${drv:08X}) and ran C:\\AUTO\\FIDE.PRG", flush=True)
+                      f"(_drvbits ${drv:08X}) and ran C:\\AUTO\\FIDE.PRG; one partition counted "
+                      "for GEMDOS", flush=True)
         else:
             print(f"FALCON IDE SKIP: {args.emutos.name} missing (EmuTOS case)")
     return 1 if failures else 0

@@ -396,6 +396,7 @@ int testFalconIde() {
             std::vector<uint8_t> data(64 * 512);
             for (std::size_t i = 0; i < data.size(); ++i) data[i] = uint8_t(i * 5 + 1);
             data[0x1C6] = 0x01; data[0x1C7] = 'G'; data[0x1C8] = 'E'; data[0x1C9] = 'M';
+            std::fill(data.begin() + 0x1D2, data.begin() + 0x200, uint8_t(0));   // trois entrées vides
             std::ofstream(cpu, std::ios::binary).write(reinterpret_cast<const char*>(data.data()), std::streamsize(data.size()));
         }
         Rig c;
@@ -421,6 +422,34 @@ int testFalconIde() {
         Rig n;
         n.ide.mount(0, img.string());
         check("ordre ATA : pas de retournement", n.ide.cpuOrder(0), 0);
+
+        // Partitions vues du 68030 (GEMDOS hôte) et ordre imposé (--ide-order).
+        // Image au format du 68030 : la table se lit telle quelle.
+        Rig p;
+        p.ide.mount(0, cpu.string());
+        check("partitions : image au format du 68030", p.ide.partitionCount(), 1);
+        // La même table dans l'ordre du disque (paires retournées) : comptée aussi.
+        const fs::path ata = dir / "ide-ata.raw";
+        {
+            std::ifstream in(cpu, std::ios::binary);
+            std::vector<uint8_t> data((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+            for (std::size_t i = 0; i + 1 < data.size(); i += 2) std::swap(data[i], data[i + 1]);
+            std::ofstream(ata, std::ios::binary).write(reinterpret_cast<const char*>(data.data()), std::streamsize(data.size()));
+        }
+        p.ide.mount(1, ata.string());
+        check("ordre ATA reconnu", p.ide.cpuOrder(1), 0);
+        check("partitions : maître au format du 68030 + esclave dans l'ordre du disque", p.ide.partitionCount(), 2);
+        // Ordre imposé à contresens : le retournement suit le choix, pas le contenu.
+        p.ide.setByteOrder(0, FalconIde::ByteOrder::Ata);
+        check("ordre imposé ATA sur une image au format du 68030", p.ide.cpuOrder(0), 0);
+        p.ide.setByteOrder(1, FalconIde::ByteOrder::Cpu);
+        check("ordre imposé 68030 sur une image ATA", p.ide.cpuOrder(1), 1);
+        p.ide.setByteOrder(0, FalconIde::ByteOrder::Auto);
+        check("retour à l'ordre reconnu", p.ide.cpuOrder(0), 1);
+        Rig q2;
+        q2.ide.setByteOrder(0, FalconIde::ByteOrder::Cpu);
+        q2.ide.mount(0, ata.string());
+        check("ordre imposé avant le montage", q2.ide.cpuOrder(0), 1);
     }
 
     // SRST : BSY, puis signature, sans interruption ; DIAGNOSTIC : code 01h et INTRQ.

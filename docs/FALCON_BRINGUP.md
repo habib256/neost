@@ -450,8 +450,16 @@ fait plus d’erreur de bus.
   @ a03cd7c3 teste dans l’autre sens. Les mots sont alors échangés à chaque
   lecture et écriture ; le journal le dit (`[ide] unit N: image in 68030
   byte order`). Une signature MBR ne tranche pas (55 AA est aussi l’ordre
-  d’un disque PC) : une telle image reste dans l’ordre du disque. Le
-  décompte des partitions pour GEMDOS ne lit pas encore une image retournée.
+  d’un disque PC) : une telle image reste dans l’ordre du disque.
+  `--ide-order ID=auto|ata|cpu` impose l’ordre d’une unité (0 maître, 1
+  esclave), comme `--ide-swap` chez Hatari ; le journal dit alors
+  « (forced) ». TOS 4.04 n’exécute plus un secteur racine retourné à
+  contresens ; EmuTOS 512k monte C: dans les deux ordres, car il reconnaît
+  un câble croisé.
+- Le GEMDOS hôte place ses lecteurs après les partitions IDE, lues dans
+  l’ordre du 68030 quel que soit l’ordre de l’image ([D] Hatari
+  `gemdos.c:758` et `HDC_PartitionCount` @ a03cd7c3). Le headless en donne
+  le compte (`Falcon IDE: N partition(s) detected`).
 - [B] Le protocole suit le brouillon ATA-1 X3T10/791D rév. 4c :
   - commandes : IDENTIFY, READ/WRITE SECTORS et MULTIPLE, SET MULTIPLE,
     READ VERIFY, SEEK, RECALIBRATE, INITIALIZE DRIVE PARAMETERS,

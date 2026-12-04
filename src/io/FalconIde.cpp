@@ -99,12 +99,51 @@ void FalconIde::swapWords(uint8_t* p, std::size_t n) {
 bool FalconIde::mount(int unit, const std::string& path) {
     if (unit < 0 || unit >= kUnits || !disks_.replaceImage(unit, path)) return false;
     std::array<uint8_t, 512> root{};
-    cpuOrder_[size_t(unit)] = disks_.readSectors(unit, 0, 1, root.data()) && cpuOrderImage(root.data());
+    const ByteOrder order = order_[size_t(unit)];
+    cpuOrder_[size_t(unit)] = order == ByteOrder::Auto
+        ? disks_.readSectors(unit, 0, 1, root.data()) && cpuOrderImage(root.data())
+        : order == ByteOrder::Cpu;
     if (cpuOrder_[size_t(unit)])
-        neost::log::err("[ide] unit %d: image in 68030 byte order, words swapped on access\n", unit);
+        neost::log::err("[ide] unit %d: image in 68030 byte order%s, words swapped on access\n", unit,
+                        order == ByteOrder::Auto ? "" : " (forced)");
     powerOnUnit(unit);
     if (!hardReset_) schedule(unit, Action::ResetDone, cycles(kResetUs));
     return true;
+}
+
+void FalconIde::setByteOrder(int unit, ByteOrder order) {
+    if (unit < 0 || unit >= kUnits) return;
+    order_[size_t(unit)] = order;
+    if (!present(unit)) return;
+    std::array<uint8_t, 512> root{};
+    cpuOrder_[size_t(unit)] = order == ByteOrder::Auto
+        ? disks_.readSectors(unit, 0, 1, root.data()) && cpuOrderImage(root.data())
+        : order == ByteOrder::Cpu;
+}
+
+// Décompte des partitions, comme [D] Hatari HDC_PartitionCount (hdc.c:786-899 @ a03cd7c3) :
+// table DOS si le secteur finit par 55 AA, sinon table AHDI (drapeau bit 0 de chacune des
+// quatre entrées à $1C6). Hatari devine l'ordre des octets d'après le contenu ; ici le
+// secteur est lu tel que le 68030 le reçoit, l'ordre de l'unité appliqué (cpuOrder_).
+// [F] Une table DOS d'un disque formaté sur PC arrive retournée au 68030 (AA 55) : elle est
+// reconnue dans les deux ordres, comme chez Hatari ; ce que TOS ou EmuTOS en font n'est pas
+// vérifié ici.
+int FalconIde::partitionCount() const {
+    // Lecture seule : Acsi::readBlocks repositionne le fichier à chaque accès.
+    Acsi& disks = const_cast<Acsi&>(disks_);
+    int parts = 0;
+    for (int unit = 0; unit < kUnits; ++unit) {
+        std::array<uint8_t, 512> b{};
+        if (!present(unit) || !disks.readSectors(unit, 0, 1, b.data())) continue;
+        if (!cpuOrder_[size_t(unit)]) swapWords(b.data(), b.size());   // vu du 68030
+        if (b[0x1FF] == 0x55 && b[0x1FE] == 0xAA) swapWords(b.data(), b.size());
+        if (b[0x1FE] == 0x55 && b[0x1FF] == 0xAA) {
+            for (int i = 0; i < 4; ++i) parts += b[0x1BE + 16 * i + 4] != 0;
+        } else {
+            for (int i = 0; i < 4; ++i) parts += b[0x1C6 + 12 * i] & 1;
+        }
+    }
+    return parts;
 }
 
 bool FalconIde::unmount(int unit) {

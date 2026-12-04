@@ -238,7 +238,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   - Câblage [B] du schéma rév. A : registre sur A4-A2, CS1 sur A5, registres 8 bits aux adresses impaires, données en cycles 16 bits sans croisement (le support est retourné par paires vu du 68030), INTRQ en ET avec le FDC sur GPIP5, RESET- tenu par IOA7 du PSG.
   - TOS 4.04 amorce le secteur racine du maître ; EmuTOS 512k monte C: et lance son dossier AUTO (`tools/run_falcon_ide.py`).
   - DS1287 : registre C (PF, AF, UF, IRQF) par scrutation, alarmes avec code indifférent, DSE au premier dimanche d'avril [B] DS12887 ; IRQ non câblée et RESET à la mise sous tension seulement [B] schéma feuille 2.
-  - Images IDE au format du 68030 reconnues à leur table AHDI, mots retournés à l'accès. NVRAM d'usine selon le moniteur et le bit PAL de la ROM (RGB/TV `$010A` + PAL, VGA `$001A`) ; seconde du DS1287 sur l'horloge exacte du bus.
+  - Images IDE au format du 68030 reconnues à leur table AHDI, mots retournés à l'accès ; ordre imposable (`--ide-order`) ; partitions IDE comptées pour le GEMDOS hôte. NVRAM d'usine selon le moniteur et le bit PAL de la ROM (RGB/TV `$010A` + PAL, VGA `$001A`) ; seconde du DS1287 sur l'horloge exacte du bus.
   - Sortie son écoutée au choix (casque, moniteur, haut-parleur coupé par XSPKON ; headless `--falcon-output`).
 - **Falcon030, SCSI** (2026-12-04) :
   - Le 53C80 sert de port disque dur par le DMA ST en mode HDC. Le registre vient des bits 2-0 de `$FF8606` ([B] schéma rév. A, feuille 7). Sept cibles sur images brutes (`--scsi [N:]IMG` en headless).

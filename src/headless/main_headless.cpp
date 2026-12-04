@@ -214,6 +214,9 @@ void usage() {
         "  --ide IMG         Falcon IDE master: raw ATA image, bytes in drive order (a\n"
         "                    disk written by a Falcon is byte-swapped seen from a PC)\n"
         "  --ide2 IMG        Falcon IDE slave (same format)\n"
+        "  --ide-order ID=O  byte order of the IDE image ID (0 master, 1 slave): auto\n"
+        "                    (default: 68030 order recognised by its AHDI table), ata\n"
+        "                    (drive order) or cpu (68030 order, words swapped on access)\n"
         "  --acsi IMG        ACSI hard disk image (target 0): TOS reads the partition\n"
         "                    table and mounts C:/D:… (alias --hd; port of hdc.c).\n"
         "                    Not on the Falcon030, which has no ACSI port (--ide, --scsi)\n"
@@ -1656,6 +1659,7 @@ int main(int argc, char** argv) {
     std::array<std::string, 7> configuredScsiMore;
     std::string acsiImg;                         // --acsi IMG : image disque dur ACSI (cible 0)
     std::array<std::string, 2> ideImg;           // --ide / --ide2 IMG : unités IDE du Falcon
+    std::array<FalconIde::ByteOrder, 2> ideOrder{};   // --ide-order ID=auto|ata|cpu
     bool        modemFlag      = false;          // --modem : modem Hayes sur l'USART
     bool        ethernecFlag   = false;          // --ethernec : NE2000 port cartouche
     bool        netusbeeFlag   = false;          // --netusbee : NE2000 + ISP1160 port cartouche
@@ -1928,6 +1932,14 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--acsi") || !std::strcmp(a, "--hd")) acsiImg = next(a);
         else if (!std::strcmp(a, "--ide"))  ideImg[0] = next(a);
         else if (!std::strcmp(a, "--ide2")) ideImg[1] = next(a);
+        else if (!std::strcmp(a, "--ide-order")) {
+            const std::string v = next(a);
+            const bool idOk = v.size() > 2 && (v[0] == '0' || v[0] == '1') && v[1] == '=';
+            const std::string o = idOk ? v.substr(2) : std::string();
+            if (!idOk || (o != "auto" && o != "ata" && o != "cpu")) badArg(a, v.c_str(), "0=|1= then auto, ata or cpu");
+            ideOrder[size_t(v[0] - '0')] = o == "ata" ? FalconIde::ByteOrder::Ata
+                                         : o == "cpu" ? FalconIde::ByteOrder::Cpu : FalconIde::ByteOrder::Auto;
+        }
         else if (!std::strcmp(a, "--modem"))           modemFlag = true;
         else if (!std::strcmp(a, "--modem-listen"))    modemListen = next(a);
         else if (!std::strcmp(a, "--ethernec"))        ethernecFlag = true;
@@ -2869,11 +2881,13 @@ int main(int argc, char** argv) {
         if (machine.bus.machine != MachineType::Falcon) {
             std::fprintf(stderr, "[headless] %s requires --machine falcon\n", opt);
             outFail = true;
-        } else if (!machine.ide.mount(unit, ideImg[unit])) {
+        } else if (machine.ide.setByteOrder(unit, ideOrder[unit]), !machine.ide.mount(unit, ideImg[unit])) {
             std::fprintf(stderr, "[headless] %s: cannot mount %s\n", opt, ideImg[unit].c_str());
             outFail = true;
         }
     }
+    if (machine.bus.machine == MachineType::Falcon && (machine.ide.present(0) || machine.ide.present(1)))
+        std::fprintf(stderr, "[headless] Falcon IDE: %d partition(s) detected\n", machine.ide.partitionCount());
     // Disque dur ACSI (--acsi/--hd) : le TOS détecte le périphérique, lit la table de
     // partitions et monte les partitions FAT (C:, D:…). Indépendant du GEMDOS HD.
     // Image introuvable : même règle que --disk — le run échoue au lieu de démarrer

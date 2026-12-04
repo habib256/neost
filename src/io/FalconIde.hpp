@@ -72,10 +72,20 @@ public:
     bool unmount(int unit);
     bool unmountAll();
     bool cpuOrder(int unit) const { return unit >= 0 && unit < kUnits && cpuOrder_[size_t(unit)]; }
+    // Ordre des octets de l'image : reconnu au montage (Auto, cf. cpuOrderImage), ou imposé —
+    // Ata = support physique, Cpu = format du 68030 (mots échangés à chaque accès). Choix de
+    // l'hôte, hors état comme cpuOrder_ ; pris en compte au montage suivant et, l'unité déjà
+    // montée, aussitôt. Équivalent de `--ide-swap` chez Hatari ([D] options.c:460-461,
+    // 1910-1926 @ a03cd7c3).
+    enum class ByteOrder : uint8_t { Auto, Ata, Cpu };
+    void setByteOrder(int unit, ByteOrder order);
     bool present(int unit) const { return unit >= 0 && unit < kUnits && disks_.sectorCount(unit) != 0; }
     const std::string& mountedPath(int unit) const { return disks_.mountedPath(unit); }
     uint32_t imageFingerprint(int unit) const { return disks_.imageFingerprint(unit); }
-    int partitionCount() const { return disks_.partitionCount(); }
+    // Partitions que TOS voit sur les unités montées, table lue dans l'ordre du 68030 (une
+    // image dans l'ordre du disque est retournée pour la lecture). Sert au GEMDOS hôte, qui
+    // place ses lecteurs après elles.
+    int partitionCount() const;
     void setWriteOverlay(bool on, bool writeBack = true) { disks_.setWriteOverlay(on, writeBack); }
     Acsi& disks() { return disks_; }
     const Acsi& disks() const { return disks_; }
@@ -172,6 +182,7 @@ private:
     // Image au format du 68030 (cf. cpuOrderImage) : mots échangés à chaque accès. Dérivé
     // du contenu de l'image au montage, hors état (l'identité des disques y est vérifiée).
     std::array<bool, kUnits> cpuOrder_{};
+    std::array<ByteOrder, kUnits> order_{};   // choix de l'hôte (setByteOrder)
     static bool cpuOrderImage(const uint8_t* rootSector);
     static void swapWords(uint8_t* p, std::size_t n);
     uint8_t control_ = 0;                   // nIEN (bit 1), SRST (bit 2) — dans les deux unités

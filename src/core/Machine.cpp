@@ -521,7 +521,9 @@ void Machine::installSchedulerCallbacks() {
     gemdos.setPartitionCountProvider([this] {
         const bool hasScsi = machineType_ == MachineType::Tt || machineHasDmaScsi(machineType_);
         const int scsi = hasScsi ? bus.ttScsi.partitionCount() : 0;
-        return fdc.acsiPartitionCount() + scsi;
+        // [D] Hatari gemdos.c:758 @ a03cd7c3 : les partitions IDE comptent aussi.
+        const int ideParts = machineType_ == MachineType::Falcon ? ide.partitionCount() : 0;
+        return fdc.acsiPartitionCount() + scsi + ideParts;
     });
     gemdos.setFloppyProvider([this] { return fdc.inserted(0); });
     // Heure GEMDOS d'un fichier créé sur le lecteur hôte, quand les variables du GEMDOS de

@@ -794,7 +794,7 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   - un pilote réel (HDDRIVER, AHDI) sur une image de travail, dès qu'un média privé est fourni.
 - **Câblage d'entrées Falcon restant** · P3 ◐ — GPIP1 est détaché de DCD et vaut l'ACK de l'imprimante ([B] schéma rév. A feuille 2, IO1 sur PRTACK), au repos haut faute de modèle. Il reste à suivre jusqu'à sa source le fil d'IO2 (« MIDI » selon le Service Guide § 2.3.3.2). Les bits 2-3 de `$FF8007` (blitter à 16 MHz) ne sont pas lus. Le TOS 2.07 Sparrow lit-il le moniteur sur GPIP7 ? Hatari le fait.
 - **Stockage Falcon** · P2 ◐ — l'IDE est fait ([guide](docs/FALCON_BRINGUP.md#disque-ide), `run_falcon_ide.py`). Restent :
-  - images au format du 68030 : détectées par leur table de partitions ; restent une option pour forcer l'ordre (comme `--ide-swap` chez Hatari) et le décompte des partitions GEMDOS d'une telle image ;
+  - l'ordre des octets imposé (`--ide-order`) au GUI, à `neost.cfg` et au cœur libretro, où seule la détection existe ;
   - ATAPI (CD-ROM, commandes A0h/A1h), hors périmètre de l'ATA-1 ;
   - les valeurs [F] : délais de BSY, bus flottant sans disque (Hatari lit 00h aux registres et $FF à l'octet pair, ce qui retarde de 3 s le démarrage d'EmuTOS : [guide](docs/FALCON_BRINGUP.md#emutos-512-kio)), mode MULTIPLE après SRST. Une capture DIOR-/INTRQ sur un Falcon les trancherait. Le SCSI a son propre item.
 - **Horloge et sauvegardes Falcon** · P2 ◐ — le DS1287 rend ses drapeaux, alarmes et DSE ; son IRQ n'est pas câblée (schéma rév. A feuille 2). Restent :

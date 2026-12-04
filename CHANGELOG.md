@@ -2,6 +2,15 @@
 
 ## 2026-12-04 — TT030 et Falcon030 : restes des lots
 
+- **Ordre des octets d'une image IDE, imposé ; partitions IDE comptées.** `--ide-order
+  ID=auto|ata|cpu` impose l'ordre d'une unité du Falcon (équivalent de `--ide-swap` chez
+  Hatari), au montage suivant ou aussitôt. Le GEMDOS hôte ne comptait pas les partitions
+  IDE et pouvait donner à un dossier hôte la lettre d'une partition du disque : elles
+  comptent désormais, table lue dans l'ordre du 68030, image retournée comprise ([D] Hatari
+  `gemdos.c:758` @ a03cd7c3). `run_falcon_ide.py` : TOS 4.04 n'exécute plus un secteur
+  racine imposé à contresens, une partition comptée pour EmuTOS ; contrôles dans
+  `tests/falcon_ide_logic.cpp`. EmuTOS 512k monte C: dans les deux ordres (câble croisé
+  reconnu) : il ne juge pas l'option.
 - **Haut-parleur interne du TT.** Le mélange de l'hôte ne rendait que la sortie ligne.
   `--tt-output speaker` (headless) et l'option *TT030 sound heard* (libretro) font entendre
   le haut-parleur interne : mono, coupé quand le bit 6 du port A du PSG vaut 0 ([B] manuel
