@@ -388,9 +388,18 @@ void Crossbar::slotDmaPlay(unsigned slot, int64_t date) {
     // de PC4 qui réclame le mot. Le synchroniser AVANT de lire les drapeaux, sinon une
     // demande faite depuis le dernier échange n'est vue qu'au prochain accès hôte ou à la
     // VBL (relecture du 2026-12-04 : ~1 mot par trame au lieu d'un par créneau).
+    // Demande tenue : [B] Toolkit Hardware.29 (protocole « handshaked », gated clock) :
+    // « SYNC is sampled by the source device at the end of each word. If SYNC is high and
+    // another word is ready to be sent, CLK and DATA will become active for another 16
+    // cycles. » Le signal est un NIVEAU : tant que le DSP tient PC4 haut, un mot passe à
+    // chaque créneau ; Hatari (un mot par écriture de PC4) n'en livre qu'un. Lockup
+    // (Mystic Bytes, 2018) tient PC4 sur deux mots ($27-$31 de son mixeur) et attendait le
+    // second sans fin. [F] Cadence : un mot par créneau de la trame continue, pas la
+    // cadence du gated clock (16 périodes + 2 au moins, Hardware.29) ; date
+    // d'échantillonnage de PC4 = début du créneau, pas la fin du mot précédent.
     if (playHandshakeToDsp() && dspSync_) dspSync_(date);
     const bool hs = playHandshakeToDsp() && playHsMaster_;
-    if (hs && !playHsFrame_) return;
+    if (hs && !playHsFrame_ && !(dsp_ && dsp_->ssiPlayRequestHeld())) return;
 
     if (slot == 0) playFrameData_ = false;
     uint16_t word = 0;
@@ -535,7 +544,8 @@ void Crossbar::toDspRecv(uint16_t word, bool frame, int64_t date) {
     // consommé par tout mot remis au DSP.
     if (!dspRecvConnected() || !dsp_) return;
     if (dspSync_) dspSync_(date);
-    if (!playHsFrame_) dsp_->ssiRxFrameSync(frame);
+    // Un mot servi par la demande tenue (slotDmaPlay) est aussi un mot de handshake.
+    if (!playHsFrame_ && !(playHandshakeToDsp() && playHsMaster_)) dsp_->ssiRxFrameSync(frame);
     playHsFrame_ = false;
     dsp_->ssiReceive(word);
 }

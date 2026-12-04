@@ -107,6 +107,9 @@ public:
     // Créneaux par trame du SSI en mode réseau (CRB MOD = 1) : DC + 1 de CRA ; 0 en mode
     // normal. Le Crossbar y lit combien de créneaux d'émission le DSP voit passer.
     unsigned ssiNetworkSlots() const;
+    // Demande de handshake de la réception (lecture DMA → DSP) tenue : PC4 en sortie
+    // (PCDDR bit 4) et à 1 (PCD bit 4). Le Crossbar la relit à la fin de chaque mot.
+    bool ssiPlayRequestHeld() const;
 
     // ---- Accès débogueur et tests ----------------------------------------------
     // Index de registre : numérotation Hatari (dsp_cpu.h), voir Dsp56001Core.hpp.

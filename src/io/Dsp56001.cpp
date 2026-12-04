@@ -1813,6 +1813,11 @@ unsigned Dsp56001::ssiNetworkSlots() const {
     return core_->S.ssi.crb_mode ? core_->S.ssi.cra_frame_rate_divider : 0u;
 }
 
+bool Dsp56001::ssiPlayRequestHeld() const {
+    const uint32_t* p = core_->S.periph[DSP_SPACE_X];
+    return (p[DSP_PCDDR] & 0x10) && (p[DSP_PCD] & 0x10);
+}
+
 uint32_t Dsp56001::ssiTransmit() {
     core_->dsp_core_ssi_Receive_SCK();
     return core_->S.ssi.transmit_value;
