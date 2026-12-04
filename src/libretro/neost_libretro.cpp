@@ -2783,6 +2783,10 @@ RETRO_API size_t retro_serialize_size(void) {
             const std::size_t now = std::size_t(v.pictureWidth()) * std::size_t(v.pictureHeight()) * 4;
             const std::size_t most = std::size_t(Videl::kMaxWidth) * Videl::kMaxHeight * 4;
             if (most > now) need += most - now;
+            // Paires du DAC en attente de rendu (Crossbar::serialize) : vides quand l'audio
+            // est lu à chaque trame, jusqu'à l'anneau entier sinon (anticipation, avance
+            // rapide sans son). Réservé d'emblée : la borne ne doit pas grandir.
+            need += Crossbar::kDacStateMaxBytes - g_s.machine->xbar.pendingDac().size() * 12;
         }
         if (need > g_s.stateBound) g_s.stateBound = need + 1024u * 1024u + (hardDisk ? kAcsiOverlayReserve : 0);
     }

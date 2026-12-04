@@ -109,6 +109,11 @@
   `sound-dma` de `run_falcon_state.py` passe de 5 555 492 à 5 358 884 octets (−196 608),
   empreintes continue/reprise toujours identiques. Le PSG et le son DMA du ST gardent leur
   chemin. Mesure de banc, pas de test dédié.
+- **Borne d'état libretro du Falcon.** `retro_serialize_size` réserve aussi l'anneau du DAC
+  plein (196 608 octets), vide quand l'audio est lu à chaque trame mais pas en avance rapide
+  sans son ; la borne ne grandit plus en cours de session. Cas `falcon_state` de
+  `run_libretro.py` : 10 528 564 octets (10 331 956 avant), 87/87. Le calque IDE n'a pas à
+  être réservé : le cœur libretro ne monte pas l'IDE.
 
 ## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
 

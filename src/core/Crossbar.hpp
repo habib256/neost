@@ -154,6 +154,8 @@ public:
     // Paires DAC en attente de rendu (date, gauche, droite), de la plus ancienne.
     struct DacSample { int64_t date; int16_t left, right; };
     std::vector<DacSample> pendingDac() const;
+    // Octets que les paires en attente peuvent occuper au plus dans un état (anneau plein).
+    static constexpr size_t kDacStateMaxBytes = (size_t(1) << 14) * 12;
     bool playing() const { return play_.running; }
     bool recording() const { return rec_.running; }
 
@@ -258,6 +260,7 @@ private:
     bool xspkon_ = false;
     // Anneau DAC daté (émulation → rendu), indices monotones.
     static constexpr size_t kDacRing = 1u << 14;
+    static_assert(kDacStateMaxBytes == kDacRing * 12, "taille d'une paire dans l'état : 8 + 2 + 2");
     std::vector<DacSample> ring_ = std::vector<DacSample>(kDacRing);
     uint64_t ringW_ = 0, ringR_ = 0;
     int16_t outL_ = 0, outR_ = 0;        // valeur DAC tenue côté rendu
