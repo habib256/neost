@@ -22,7 +22,8 @@ racine du dépôt. Le premier argument de l’interface graphique peut aussi
 ```
 
 [C] Les deux ROM sans modification montrent le logo Atari en 640 × 480
-à quatre plans, puis le bureau en 320 × 200 avec la palette STE. Avec
+à quatre plans, puis le bureau en 320 × 200 avec la palette STE (336 × 200 avec les
+bordures du VIDEL, cf. [VIDEL](#videl)). Avec
 TOS 4.04 et 1 Mio, le passage au mode bureau a lieu à la trame 1503.
 Le registre de largeur de ligne passe de 160 à 80 mots. Au bureau,
 `VDB=$008F`, `VDE=$03AF` et `VMD=$0005`. La base vidéo vaut
@@ -35,7 +36,9 @@ avec MMU, sans FPU, avec DSP émulé et `--fast-boot off --patch-tos on`.
 Dans cette révision de Hatari, désactiver les correctifs TOS court-circuite
 aussi l’initialisation des straps RAM/moniteur dans `STMemory_SetDefaultConfig`.
 L’image de référence mesure 726 × 400. Le pixel invité `(x,y)` correspond à
-`(86+2x,2y)`. Il s’agit d’une comparaison entre émulateurs.
+`(86+2x,2y)`. Il s’agit d’une comparaison entre émulateurs. Les bordures, elles,
+diffèrent : 43 pixels à gauche et aucun à droite chez Hatari, 8 et 8 dans NeoST
+([VD2] de `HATARI_DIVERGENCES.md`) ; `run_falcon_boot.py` ne hache que la zone active.
 
 ### Critères de clôture du profil expérimental
 
@@ -151,6 +154,77 @@ Horloges :
   | DSP pas à pas | 14,6 à 16,4 s |
   | Programme DSP occupé en continu | 13,3 s (au lieu de 10,4 s) |
 
+## VIDEL
+
+`core/Videl.cpp` prend toute la plage `$FF8200-$FF82FF` et la palette `$FF9800-$FF9BFF`.
+Le Shifter n’intervient plus sur Falcon : il passe la géométrie du VIDEL à la machine,
+comme il le fait pour le TT, et lui fait rendre chaque ligne.
+
+Compteurs et cadence :
+
+- [B] La « Falcon specification » d’Atari du 26 août 1992 (§ 4.4.2, publiée par
+  M. Kropáček) décrit le générateur de timings dont le VIDEL reprend les adresses
+  `$FF8280-$FF82AC`. Une demi-ligne dure HHT + 2 unités. Un champ dure VFT + 1
+  demi-lignes. Les registres verticaux comptent des demi-lignes. HBE et HBB bornent
+  le blanking dans la première et la seconde demi-ligne. HDB et HDE bornent le
+  Display Enable, avec un bit de demi-ligne.
+- Horloge : 25,175 MHz si VCO bit 2 ([D] Hatari, [C] TOS : `$186` en VGA), sinon
+  VID32MHZ, issu du quartz du bus ([B] schéma rév. A feuilles 1 et 3).
+- Une unité vaut 16 horloges en mode compatible ST ([C] : c’est la seule valeur qui
+  donne 31,47, 15,6 et 35,7 kHz avec les HHT de TOS 4.04). Hors mode ST, elle vaut 4 ou
+  2 en VGA, et les horloges par pixel en RGB et TV ([D] Hatari, confirmé par les tables).
+- Résultats sur les tables de TOS 4.04 : VGA 255 cycles et 525 lignes (59,94 Hz) ;
+  RGB PAL 512 × 313, la trame 50 Hz du ST ; mono 224 × 501, la trame 71 Hz du ST.
+- Une ligne NeoST est une ligne source : deux lignes du moniteur en mode doublé. Le
+  Timer B compte donc 200 lignes au bureau VGA. Les trames de 262,5 ou 312,5 lignes
+  alternent les deux arrondis. [F] HBL placé au milieu de l’intervalle hors DE ; ligne du
+  doublé qui porte le DE ; cycles par ligne arrondis (VGA : 254,89 → 255).
+- Repli : registres incohérents (mise sous tension) ou `NEOST_VIDEL_CADENCE=0` donnent la
+  trame ST tirée de `$FF8260/$FF820A`, image rendue d’un bloc.
+
+Image :
+
+- 1, 2, 4, 8 plans et 16 bits. Le mode overlay ([B] Toolkit Video.1,
+  RRRRRGGGGGXBBBBB) retire le bit X du vert. Palette ST (12 bits) après une écriture de
+  `$FF8260`, palette Falcon après `$FF8266` ([D] Hatari, [C] EmuTOS `use_ste_palette`).
+- Bordures : la fenêtre visible va de HBE à HHT + 2 + HBB unités. La gauche suit HDB et
+  le décalage du pipeline de Hatari ([D], d’après les documents Aura et Animal Mine [E]).
+  La droite est le reste de la fenêtre. Une unité vaut diviseur / (horloges par pixel)
+  pixels. Bureau ST basse en VGA : 8 + 320 + 8 ; RGB 320 × 200 : 40 + 320 + 60 ; VGA
+  640 × 480 sans bordure. Aucune bordure en mono ([D]).
+- Compteur `$FF8205/07/09` : début de la ligne affichée plus la part lue du DE
+  ([F] paquets de 4 octets), inscriptible ; rechargé depuis la base au début de trame.
+  VFC et HHC suivent le faisceau.
+- Défilement fin comme sur STE : `$FF8265` avec lecture anticipée d’un groupe, `$FF8264`
+  sans ([B] DevDoc Hardware.4).
+
+Banc `tools/run_falcon_video.py` (palier `full`) : pour chaque mode, un programme AUTO
+appelle `Setscreen(écran, écran, 3, mode)` ([B] Toolkit Video.2), puis `VsetRGB`, et
+copie une image connue. La zone active est retrouvée dans la capture puis comparée
+pixel à pixel à l’image attendue. EmuTOS 512 Kio est toujours testé, TOS 4.04 s’il est
+présent ; `--hatari` confronte la même scène à l’oracle.
+
+Résultat du 2026-12-04 : 18 modes sur 18 sous EmuTOS 512 Kio et sous TOS 4.04, zone
+active identique à l’image attendue au pixel près. [D] Hatari `36a8acf0` rend la même zone
+active dans tous les modes qu’il a affichés : 18 sous EmuTOS, 16 sous TOS 4.04, où sa
+capture à la VBL 4000 précède la fin du chargement des deux programmes de 307 Kio. Les
+bordures diffèrent ([VD2] et [VD3] de `HATARI_DIVERGENCES.md`) :
+
+| Mode | NeoST (gauche + zone + droite) | Hatari, ramené à l’échelle 1 |
+| --- | --- | --- |
+| `$0192` VGA, ST basse | 8 + 320 + 8 | 43 + 320 + 0 |
+| `$0119` VGA, 640 × 240 × 4 | 16 + 640 + 16 | 86 + 640 + 0 |
+| `$0022` RGB, 320 × 200 × 16 | 40 + 320 + 58 | 10 + 320 + 15 |
+| `$002A` RGB, 640 × 200 × 16 | 80 + 640 + 120 | 40 + 640 + 60 |
+| `$0064` RGB, overscan 16 bits | 8 + 384 + 26 | 2 + 384 + 7 |
+| `$00A2` RGB, ST basse | 28 + 320 + 72 | 1 + 320 + 3 |
+
+En RGB, la fenêtre de NeoST couvre 840 pixels à 16 MHz, soit 52,4 µs, la partie visible
+d’une ligne de télévision ; celle de Hatari 46 µs. Les modes RGB tournent ici en NTSC :
+la NVRAM par défaut porte les préférences VGA, sans le bit PAL, et `Vsetmode` recopie ce
+bit du mode courant ([C] EmuTOS `vfixmode`). Hatari démarre en PAL. Les lignes de
+bordure haute et basse diffèrent donc (27 et 18 contre 40 et 43).
+
 ## EmuTOS 512 Kio
 
 Sans disque, `etos512us.img` (1.4, 4 Mio, 60 Hz) reste blanc pendant environ
@@ -213,12 +287,9 @@ et initialise ce pointeur à `$4D98`.
   octet ou mot. Ces mesures établissent quelles lectures reçoivent un
   acquittement. La valeur des registres et le décodage en écriture
   demandent des preuves distinctes.
-- Le VIDEL décode la ST-RAM en fin de trame. La largeur de ligne, le
-  décalage entre lignes, les limites verticales et la profondeur programmée
-  déterminent l’image. Il prend en charge les modes planaires et le
-  mode RGB565, la palette ST et les 256 entrées de la palette Falcon RGB666.
-  Les changements de mode ou de palette en cours de ligne et la cadence
-  précise du balayage restent à mesurer.
+- Le VIDEL rend chaque ligne à la fin de son Display Enable, sur une trame dont
+  la cadence vient de ses registres ([VIDEL](#videl)). Les changements de palette
+  ou de mode au milieu d’une ligne ne sont pas modélisés.
 - L’horloge Dallas et la NVRAM répondent aux ports `$FF8961/$FF8963`.
   Le profil initialise les préférences vidéo pour un moniteur VGA.
   Le calendrier suit le temps émulé. Le bit UIP monte pendant les huit

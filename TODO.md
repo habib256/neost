@@ -777,7 +777,11 @@ partagent leurs sources. La chaîne MFP→IPL de NeoST ajoute ses propres délai
 Le [guide Falcon](docs/FALCON_BRINGUP.md) fixe les configurations et les contrôles
 du profil utilisable. Les extensions ci-dessous viennent après la feuille de route TT.
 
-- **Balayage VIDEL** · P2 ◐ — dater le compteur, le défilement fin et les changements de mode ou de palette pendant une ligne. Qualifier la sortie monochrome et les banques de palette sur matériel.
+- **Balayage VIDEL** · P2 ◐ — la puce, ses bordures et sa cadence sont faites (lot A, `run_falcon_video.py`). Restent :
+  - les changements de palette, de mode et de défilement pendant une ligne (palette lue à la fin du DE) ;
+  - les [F] du modèle, à trancher sur un Falcon : date du HBL dans la ligne, ligne du doublé qui porte le DE du Timer B, avance du compteur pendant le DE, champs de l'entrelacé, effet de HDE sur l'image, diviseur après un `$FF8260` écrit avec des timings Falcon chargés ;
+  - la sortie mono hors haute résolution, les banques de palette, l'overlay et la synchro externe (genlock, SPSHIFT bits 5-6, `$FF820A` bit 0) ;
+  - l'état : `Videl::serialize` est prêt, à appeler depuis la section `falcon-bus` ; la trame en cours (géométrie verrouillée, champ) devra être rétablie avec la machine.
 - **DSP56001 et Crossbar** · P2 ◐ — le DSP exécute le code chargé par TOS, et `Dsp_ExecBoot` et `Dsp_BlkUnpacked` sont vérifiés. Le Crossbar est câblé et joue une rampe DMA 16 bits jusqu'au DAC (`run_falcon_dsp.py`, `run_falcon_sound.py`). Restent :
   - les interruptions hôte sous charge (tranche de 64 unités [F], à éprouver avec `Dsp_InStream` ou un programme à `Dsp_SetVectors`) ;
   - le SSI entre DSP et matrice sous TOS (`Dsp_*` avec `devconnect`), et un dump sonore contre l'oracle Hatari a03cd7c3 ;

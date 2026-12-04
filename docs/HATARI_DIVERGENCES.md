@@ -2342,7 +2342,7 @@ Détail et sources dans `src/core/Crossbar.cpp` ; banc `tools/crossbar_diff`.
 - **[FO1] SCSI du Falcon (NCR 5380 par le DMA)** · fermé le 2026-12-04, voir [FC1-FC8]. La
   phase blanche d'EmuTOS 512k sans disque n'était pas due au SCSI : c'est le délai du pilote
   disquette, `timeout_gpip`, sur un lecteur vide.
-- **[FO2] VIDEL** · ouvert · moyenne — bordures, défilement fin, compteur, cadence (lot A).
+- **[FO2] VIDEL** · fermé le 2026-12-04, voir [VD1-VD10] ci-dessous (lot A).
 
 ---
 
@@ -2407,6 +2407,50 @@ ATA-1 X3T10/791D rév. 4c (« ATA-1 », pages du PDF), ATA-2 et ATA-3 pour ce qu
 - **[FC8] GPIP1 et GPIP2 au repos haut, détachés de DCD et CTS** · [B]/[F] — Service Guide
   § 2.3.3.2 ; schéma feuille 2 : IO1 relié à PRTACK. L'ACK de l'imprimante et l'entrée « MIDI »
   ne sont pas modélisés. Hatari garde le câblage RS-232 du ST.
+
+### VIDEL — `Videl.cpp` ↔ `falcon/videl.c` @ a03cd7c3 (ne pas réaligner)
+
+Oracle : `tools/run_falcon_video.py --hatari` (18 modes, EmuTOS 512k et TOS 4.04) — zones
+actives identiques à la vérité terrain chez les deux émulateurs ; seules les bordures et la
+cadence diffèrent ([table](FALCON_BRINGUP.md#videl)).
+Sources et grades dans `src/core/Videl.cpp`. Les compteurs viennent de la spécification
+Falcon d'Atari du 26 août 1992 (§ 4.4.2, générateur de timings dont le VIDEL reprend la
+carte, [B]) ; les valeurs des modes, des tables de TOS 4.04 reprises par EmuTOS ([C]).
+
+- **[VD1] Diviseur de 16 en mode compatible ST, VGA compris** · voulu [C] — `Videl::divider`.
+  Les tables de TOS 4.04 programment HHT = $17 (VGA), $3E (RGB) et $1A (mono) en mode ST :
+  31,47, 15,6 et 35,7 kHz ne s'obtiennent qu'avec 16 horloges par unité. Hatari teste le VGA
+  avant le mode ST (`Videl_GetPixelCyclesAndDivider`) et prend 2 : ses modes ST sur VGA
+  tournent alors à 480 Hz, ramenés par défaut à 50 Hz (`video.c:4504-4521`).
+- **[VD2] Unités du compteur horizontal en pixels** · voulu — `Videl::layout`. Une unité vaut
+  diviseur / horloges par pixel. Hatari divise par les seules horloges par pixel : bordures
+  quatre fois trop étroites en RGB 320 pixels (10 et 15 au lieu de 40 et 60), et 43 pixels à
+  gauche du bureau ST VGA de TOS 4 au lieu de 8 de chaque côté.
+- **[VD3] Bordure droite = reste de la fenêtre HBE…HBB** · voulu [B] — même fonction. HBE et
+  HBB bornent le blanking ([B] spécification 1992) ; la formule de Hatari tirée de HDE laisse
+  16 pixels d'écart sur les modes compatibles RGB. [F] HDE n'agit pas sur l'image (Hatari non
+  plus).
+- **[VD4] Cadence tirée de HHT, VFT, VCO et de l'horloge** · voulu [B]/[F] —
+  `Videl::timing`, `Shifter::beginVidelFrame`. HBL, Timer B et VBL suivent les lignes du VIDEL :
+  VGA 255 cycles par ligne et 525 lignes, RGB 512 × 313 comme le ST, mono 224 × 501. Hatari
+  garde les géométries 50/60/71 Hz du ST, qu'il choisit en arrondissant la fréquence trame.
+  [F] Une ligne NeoST est une ligne source (deux du moniteur en mode doublé) ; date du HBL.
+- **[VD5] Compteur vidéo** · voulu — `Videl::counter`. Hatari avance `videoRaster` de
+  LWD + LOF à chaque HBL, des MOTS ajoutés à une adresse en OCTETS, sur toutes les lignes ;
+  VFC s'incrémente à chaque lecture. NeoST : début de la ligne affichée plus la part lue du
+  DE (paquets de 4 octets, [F]) ; VFC et HHC suivent le faisceau ([B] spécification 1992).
+- **[VD6] `$FF8264` pose le décalage sans lecture anticipée** · voulu [B] — DevDoc Hardware.4
+  « compatible with STE ». Hatari ne lit que `$FF8265`.
+- **[VD7] Mode overlay** · voulu [B] — Toolkit Video.1 : RRRRRGGGGGXBBBBB ; le bit X sort sur
+  la broche 4 (Hardware.12-13) et ne compte pas dans le vert ([F] pour le CNA). Hatari ignore
+  le mode.
+- **[VD8] Moniteur mono** · voulu [B]/[F] — Toolkit Hardware.12 : la broche 4 porte la sortie
+  monochrome du mode haute résolution ST. NeoST rend 1 bit noir et blanc (polarité par la
+  couleur ST 0) et noir dans les autres profondeurs [F]. Hatari affiche la palette.
+- **[VD9] Banque de 16 couleurs en 4 plans Falcon** · [F] — SPSHIFT bits 3-0, décrits par le
+  commentaire de Hatari qui ne les applique pas ; Falcon_MiSTer les applique.
+- **[VD10] Entrelacé : un champ par trame** · [F] — chaque trame rend les lignes de sa parité
+  (champs de 312 et 313 lignes). Hatari rend toute l'image à chaque trame.
 
 ## Annexe — où sont passées les anciennes sections
 

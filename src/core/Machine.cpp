@@ -191,6 +191,8 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     // Horloge LIVE dans la trame (delta intra-quantum CPU inclus) : date au cycle
     // près chaque écriture palette pour le re-rendu spec512 (cf. Shifter::finishFrame).
     shifter.setLiveFrameClock([this] { return sched.liveNow() - frameStart_; });
+    // VIDEL du Falcon : compteur vidéo, VFC et HHC suivent le même faisceau (lot A).
+    bus.videl().setBeamClock([this] { return sched.liveNow() - frameStart_; });
     // DEBUG (NEOST_WATCH=hex) : trace datée [WATCH] des écritures RAM dans
     // [base, base+0x300) — pendant NeoST du tracking Hatari
     // « b ($addr).w ! ($addr).w :trace » (chantier Closure, remplisseur de listes).

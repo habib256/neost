@@ -1,5 +1,25 @@
 # Changelog — NeoST
 
+## 2026-12-04 — Falcon030 : le VIDEL
+
+- **Une puce à part entière.** `core/Videl.cpp` prend toute la plage `$FF8200-$FF82FF` et la
+  palette `$FF9800` sur Falcon. `updateFalconFrame` et les latches du Bus disparaissent. Compteur
+  vidéo lisible et inscriptible, `$FF8260` qui recharge LWD et VMD, défilement fin, SPSHIFT,
+  registres de timing, HHC et VFC suivant le faisceau.
+- **Cadence tirée des registres.** Une demi-ligne dure HHT + 2 unités et un champ VFT + 1
+  demi-lignes ([B] spécification Falcon d'Atari, 26 août 1992). L'horloge vaut 25,175 MHz ou le
+  quartz du bus. HBL, Timer B et VBL suivent les lignes du VIDEL : VGA 255 cycles et 525 lignes,
+  RGB PAL 512 × 313 comme le ST, mono 224 × 501. Une ligne NeoST est une ligne source ; les
+  trames de 262,5 ou 312,5 lignes alternent les arrondis. Hatari garde les géométries du ST.
+- **Image.** 1 à 8 plans, 16 bits et overlay, palettes ST et Falcon, lignes doublées,
+  entrelacé, moniteurs VGA, RGB, TV et mono. Bordures d'après HBE/HBB/HDB : le diviseur de 16
+  du mode ST ([C] tables de TOS 4.04) et la conversion des unités en pixels corrigent Hatari.
+  Le bureau de TOS 4 sur VGA passe de 320 × 200 à 336 × 200 (8 pixels de chaque côté) ; les
+  pixels de sa zone active ne changent pas (`run_falcon_boot.py`).
+- **Juges.** Selftest par table sur les modes de TOS 4.04 (`tests/videl_logic.cpp`) ; banc
+  `tools/run_falcon_video.py` au palier `full` : modes posés par `Setscreen`, image comparée à
+  la vérité terrain sous EmuTOS 512 Kio et TOS 4.04, et à Hatari avec `--hatari`.
+
 ## 2026-12-04 — Falcon030 : SCSI 5380 par le DMA ST ; TT : MC68881 au choix
 
 - **Cœur NCR 5380 partagé.** La puce, le bus et les cibles quittent `TtScsi` pour
