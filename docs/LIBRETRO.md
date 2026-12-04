@@ -496,6 +496,10 @@ taille, parce qu'il garde une ligne par ligne de balayage. Au-delà de 300 ligne
 mono à 71 Hz ; en deçà, la couleur à 200 lignes, avec ou sans bordures, zoom compris. Le seuil
 est celui du bureau.
 
+La hauteur ne dit plus tout depuis le TT et le Falcon : leur VGA dépasse 300 lignes en
+couleur. La passe « verre » garde donc, en automatique, la couleur de tout point coloré et
+ne blanchit que les points sans chroma (essai dans RetroArch du 2026-12-04).
+
 D'où le plan des shaders :
 
 - **Un préréglage de cœur automatique** (`presets/NeoST/NeoST.slangp`, mécanisme de POM2). Il

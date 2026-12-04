@@ -2,6 +2,16 @@
 
 ## 2026-12-04 — TT030 et Falcon030 : restes des lots
 
+- **Falcon et TT dans un vrai RetroArch.** RetroArch 1.22.2 (macOS, Vulkan), configuration
+  isolée par `tools/retroarch_try.sh` : le Falcon démarre EmuTOS 512 Kio sur une liste
+  `.m3u` de deux images `.ide` (maître dans l'ordre du disque, esclave au format du 68030)
+  et montre C: et D: au bureau ; le TT fait de même avec deux `.scsi`. Les options de
+  l'essai s'appliquent (`global_core_options`) : machine, TOS, sortie écoutée ; le fichier
+  d'options de l'utilisateur ne bouge pas. Défaut trouvé : le préréglage automatique
+  prenait toute image de plus de 300 lignes pour le SM124 et rendait en gris le bureau VGA
+  du Falcon et les modes couleur du TT. La passe « verre » garde désormais la couleur d'un
+  point coloré ; une image sans chroma (ST haute résolution) sort comme avant, et
+  `NEOST_MONITOR` = 2 force toujours le blanc du SM124.
 - **DSP du Falcon par le XBIOS de TOS 4.04.** `run_falcon_dsp.py` lance un second
   programme AUTO qui passe par les appels d'un vrai programme : `Dsp_Available`,
   `Dsp_Reserve`, `Dsp_LoadProg` et `Dsp_LodToBinary` sur des fichiers `.LOD` ASCII, puis
