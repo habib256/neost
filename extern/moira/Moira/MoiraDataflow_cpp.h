@@ -1486,12 +1486,16 @@ template <Core C, Flags F> void
 Moira::fullPrefetchAt(u32 newpc, u32 framePc)
 {
     /* NeoST: "A bus error occurring during an instruction stream access is not
-     * processed until the processor attempts to use the information" (MC68030UM
-     * 8.2). A fault on the refill at the target of a change of flow (RTE, RTS,
-     * JMP, ...) is therefore taken after the instruction has completed, with the
-     * status register it has loaded and the target as the stacked PC. NetBSD
-     * relies on it when RTE returns to a page of a new process that is not
-     * mapped yet (see processException).
+     * processed until the processor attempts to use the information"; "Bus errors
+     * reported by the on-chip MMU are also processed immediately" (MC68030UM 8.2).
+     * Neither sentence states the SR and PC stacked for a fault on the refill at
+     * the target of a change of flow. Here, the fault is taken after the
+     * instruction has completed, with the status register it has loaded and the
+     * target as the stacked PC: NetBSD's handler (atari/locore.s, netbsd-11)
+     * selects the space from the stacked SR when RTE returns to a page of a new
+     * process that is not mapped yet (see processException). Only the callers of
+     * fullPrefetchAt are covered (RTE, RTR, RTS, JMP, BRA, Bcc, DBcc); JSR, BSR,
+     * RTD and the jump to an exception handler still roll the registers back.
      */
     if (C == Core::C68020 && cpuModel >= CPUModel::M68EC030 && cpuModel < CPUModel::M68EC040) {
 

@@ -10,9 +10,11 @@
   forgé donne « MEMORY VIOLATION » avec l'adresse et le PC exacts. NetBSD (noyau ATARITT)
   s'autoconfigure, charge le ramdisk de sysinst depuis A:, lance `init`, l'installeur et un
   shell, dont un `dd` sur `sd0` est relu à l'hôte. Le noyau FALCON va jusqu'au root device.
-- **68030 : défaut de prefetch daté à l'usage du mot, adresse de l'étage B.** NetBSD
-  paniquait au premier `init` : la trame $B portait 0 en SP + $24 et, pour un défaut sur la
-  cible d'un RTE, le SR et le PC d'avant le RTE. [B] MC68030 UM § 8.2 p. 8-27. Patch Moira
+- **68030 : défaut de prefetch sur la cible d'un saut pris après l'instruction, adresse de
+  l'étage B.** NetBSD paniquait au premier `init` : la trame $B portait 0 en SP + $24 et, pour
+  un défaut sur la cible d'un RTE, le SR et le PC d'avant le RTE. [B] MC68030 UM § 8.2
+  p. 8-27 pour l'étage B ; [C] gestionnaire de NetBSD pour le SR et le PC (JSR, BSR et RTD
+  pas encore couverts). Patch Moira
   consigné dans `NEOST_VENDOR.md` et `CPU_SWAP_GATE.md` ; selftest `tt_mmu030`, cas 3.
 - **`make_hd_image.py` : 512 entrées de racine, pas 8 192.** `-r` de mformat compte des
   secteurs ; HDDRIVER sous TOS 3.06 ne lisait plus rien d'une telle partition (Hatari idem).

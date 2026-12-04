@@ -678,7 +678,7 @@ TEST_SOFTWARE.md, « TT et Falcon — systèmes et pilotes réels »). Résultat
   640 × 400, kbd, fdc0, ser0 du MFP, zs0, ncrscsi0, sd0, nvr, lp, avmebus/vme), ramdisk de
   sysinst depuis A:, `init`, menu de l'installeur, shell ; un `dd` de `sd0` vers `sd0` est
   relu à l'hôte. Il a fallu corriger le 68030 : une faute de prefetch sur la cible d'un RTE
-  ne portait ni le bon SR ni l'adresse de l'étage B ([B] MC68030 UM § 8.2 ;
+  ne portait ni le bon SR ([C] contrat de NetBSD) ni l'adresse de l'étage B ([B] MC68030 UM § 8.2 ;
   `extern/moira/NEOST_VENDOR.md`, CASE_STUDIES.md).
 
 Lecteur B : NeoST le branche par défaut. NetBSD le détecte (RESTORE et TR00) et son

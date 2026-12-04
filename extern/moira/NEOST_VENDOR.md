@@ -799,6 +799,12 @@ instruction stream access is not processed until the processor attempts to use t
 information » ; « For the long format, the long word at SP + $24 contains the address of
 the stage B word ». [D] Hatari `cpu/cpummu030.c:1879 @ 36a8acf0` : `mm030_stageb_address`
 reçoit l'adresse de la faute, écrite par `newcpu_common.c:1578-1580`.
+Le même paragraphe ajoute : « Bus errors reported by the on-chip MMU are also processed
+immediately » ; aucune phrase du manuel ne fixe le SR et le PC empilés quand la faute frappe
+la cible d'un RTE. Ce choix-là (SR chargé, PC = cible) est donc [C] : contrat du gestionnaire
+de NetBSD (`sys/arch/atari/atari/locore.s` @ netbsd-11, `Lbe0`-`Lbe10`), qui choisit
+l'espace d'après le SR empilé et tourne sur de vrais TT. Ce qui le trancherait : la trame
+relevée sur un vrai 68030 (RTE vers une page invalide).
 
 Patch : `writeStackFrame1011` reçoit `stageBAddr` ; `execBusError` (68030) y met l'adresse
 logique du prefetch fautif quand FB ou FC est posé, 0 sinon. `fullPrefetchAt` (68030 seul)
@@ -813,6 +819,13 @@ empilé pour choisir l'espace. Après le patch, `init` et l'installeur démarren
 [F] Avec la MMU active, un défaut de bus de l'hôte sur un prefetch porte l'adresse physique ;
 seule la MMU fournit ici l'adresse logique. [F] Le second mot à la cible (cible + 2) faute
 aussi avec PC = cible, sans attendre son usage.
+Portée (relecture du 2026-12-04) : seuls les appelants de `fullPrefetchAt` sont concernés
+(RTE, RTR, RTS, JMP, BRA, Bcc, DBcc). JSR, BSR et RTD passent par `fullPrefetch`, le saut au
+gestionnaire d'une exception aussi : une faute sur leur cible remet encore les registres
+d'avant l'instruction (PC empilé = l'instruction de saut). Sans effet pour un gestionnaire
+qui relance l'instruction (le SR ne change pas), mais la trame diffère. FC n'est jamais posé
+par Moira : la branche « FC » de `stageBAddr` est morte (pour une faute de l'étage C,
+NetBSD retranche 2 à l'adresse de l'étage B).
 
 Garde : `neost-selftest`, « 68030 sous PMMU » (`tests/tt_mmu030_logic.cpp`), cas 3 : RTE vers
 une page utilisateur absente, trame relevée par le gestionnaire (SR utilisateur, PC = cible,
