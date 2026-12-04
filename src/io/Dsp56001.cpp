@@ -1362,6 +1362,11 @@ void Dsp56001::Core::dsp_core_write_host(int addr, uint8_t value)
 			S.hostport[CPU_HOST_TXM]=value;
 			break;
 		case CPU_HOST_TRXL:
+			/* NeoST, trace : TX encore plein (TXDE à 0) et HRX plein : le mot précédent est
+			   écrasé (l'hôte va plus vite que le DSP ne lit). */
+			if (traceFrom != ~uint64_t(0) && !(S.hostport[CPU_HOST_ISR] & (1<<CPU_HOST_ISR_TXDE))
+			    && (S.periph[DSP_SPACE_X][DSP_HOST_HSR] & (1<<DSP_HOST_HSR_HRDF)))
+				std::fprintf(stderr, "DSP %llu host TX overrun at P:%04X\n", (unsigned long long)S.cycles, S.pc);
 			S.hostport[CPU_HOST_TXL]=value;
 
 			/* If TRDY is set, the tranfert is direct to DSP (Burst mode) */
