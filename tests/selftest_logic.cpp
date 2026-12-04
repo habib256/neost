@@ -660,6 +660,22 @@ static void testTosChoice() {
              neost::pickTosForMachine(MachineType::Ste, &tos102uk, onlyEmu), 2);
     const std::vector<TosInfo> onlySt = { c[4], c[5] };
     checkInt("aucun TOS STE → -1", neost::pickTosForMachine(MachineType::Ste, &tos102uk, onlySt), -1);
+    // EmuTOS 512 Ko (roms/etos512us/fr, embarqués dans les paquets depuis le 2026-12-04) : le
+    // choix automatique de la page Machine le prend pour le TT et le Falcon quand on part
+    // d'un EmuTOS, et garde le pays ; un TOS Atari de départ garde la famille Atari.
+    std::vector<TosInfo> with512 = c;
+    with512.push_back(T(0x0206, true, 0, true, 512));    // 12 etos512us
+    with512.push_back(T(0x0206, true, 2, false, 512));   // 13 etos512fr
+    checkInt("etos192fr → TT : etos512fr", neost::pickTosForMachine(MachineType::Tt, &etos192fr, with512), 13);
+    checkInt("etos192us → Falcon : etos512us",
+             neost::pickTosForMachine(MachineType::Falcon, &with512[1], with512), 12);
+    checkInt("tos102uk → TT : tos306uk (famille Atari)",
+             neost::pickTosForMachine(MachineType::Tt, &tos102uk, with512), 10);
+    checkInt("etos192fr → STE : etos256fr, pas le 512",
+             neost::pickTosForMachine(MachineType::Ste, &etos192fr, with512), 2);
+    const std::vector<TosInfo> only512 = { with512[12], with512[13] };
+    checkInt("TT sans TOS 3.06, depuis tos102uk : un EmuTOS 512 plutôt que rien",
+             neost::pickTosForMachine(MachineType::Tt, &tos102uk, only512) >= 0, 1);
     // Inverse (page ROM) : le modèle suit la ROM choisie.
     checkBool("STE + tos102uk → ST", neost::pickMachineForTos(MachineType::Ste, tos102uk) == MachineType::St, true);
     checkBool("Mega STE + tos102uk → Mega ST", neost::pickMachineForTos(MachineType::MegaSte, tos102uk) == MachineType::MegaSt, true);
@@ -1886,6 +1902,83 @@ static void testConfigParser() {
         Config defaults;
         checkStr("cfg : moniteur par défaut", defaults.falconMonitor, "vga");
     }
+    {
+        // Sortie écoutée (page Sound) : falcon_output= et tt_output= font l'aller-retour ;
+        // une valeur inconnue retombe sur la prise par défaut.
+        for (const char* v : { "headphone", "monitor", "speaker" })
+            for (const char* t : { "line", "speaker" }) {
+                Config cfg;
+                cfg.falconOutput = v;
+                cfg.ttOutput = t;
+                std::ostringstream out;
+                writeConfigKeys(out, cfg, false);     // profil : la sortie en fait partie
+                std::istringstream saved(out.str());
+                Config restored;
+                std::string line;
+                while (std::getline(saved, line)) parseConfigLine(restored, line);
+                char what[96];
+                std::snprintf(what, sizeof what, "cfg : falcon_output=%s relu", v);
+                checkStr(what, restored.falconOutput, v);
+                std::snprintf(what, sizeof what, "cfg : tt_output=%s relu", t);
+                checkStr(what, restored.ttOutput, t);
+            }
+        Config odd;
+        parseConfigLine(odd, "falcon_output=line");
+        parseConfigLine(odd, "tt_output=headphone");
+        checkStr("cfg : sortie Falcon inconnue → headphone", odd.falconOutput, "headphone");
+        checkStr("cfg : sortie TT inconnue → line", odd.ttOutput, "line");
+        Config defaults;
+        checkStr("cfg : sortie Falcon par défaut", defaults.falconOutput, "headphone");
+        checkStr("cfg : sortie TT par défaut", defaults.ttOutput, "line");
+    }
+    {
+        // Ordre des octets des images IDE (page Hard disks) : ide_order= et ide2_order=.
+        Config cfg;
+        cfg.ideOrder = "cpu";
+        cfg.ide2Order = "ata";
+        std::ostringstream out;
+        writeConfigKeys(out, cfg, false);
+        std::istringstream saved(out.str());
+        Config restored;
+        std::string line;
+        while (std::getline(saved, line)) parseConfigLine(restored, line);
+        checkStr("cfg : ide_order=cpu relu", restored.ideOrder, "cpu");
+        checkStr("cfg : ide2_order=ata relu", restored.ide2Order, "ata");
+        Config odd;
+        parseConfigLine(odd, "ide_order=swap");
+        parseConfigLine(odd, "ide2_order=");
+        checkStr("cfg : ordre IDE inconnu → auto", odd.ideOrder, "auto");
+        checkStr("cfg : ordre IDE vide → auto", odd.ide2Order, "auto");
+        checkStr("cfg : ide= n'avale pas ide_order=", odd.ide, "");
+        Config defaults;
+        checkStr("cfg : ordre IDE par défaut", defaults.ideOrder, "auto");
+    }
+    {
+        // Port du modem et appels entrants (page Network) : modem_port= et modem_listen=.
+        Config cfg;
+        cfg.modemPort = "modem2";
+        cfg.modemListen = "0.0.0.0:2323";
+        std::ostringstream out;
+        writeConfigKeys(out, cfg, false);
+        std::istringstream saved(out.str());
+        Config restored;
+        std::string line;
+        while (std::getline(saved, line)) parseConfigLine(restored, line);
+        checkStr("cfg : modem_port=modem2 relu", restored.modemPort, "modem2");
+        checkStr("cfg : modem_listen relu", restored.modemListen, "0.0.0.0:2323");
+        Config odd;
+        parseConfigLine(odd, "modem_port=serial3");
+        parseConfigLine(odd, "modem_listen=10.0.0.1:23");
+        checkStr("cfg : port de modem inconnu → st", odd.modemPort, "st");
+        checkStr("cfg : écoute illisible → vide", odd.modemListen, "");
+        checkBool("cfg : modem= n'avale pas modem_port=", odd.modem, false);
+        int port = -1; bool lo = false;
+        checkBool("écoute « 2323 » lue", parseModemListen("2323", port, lo) && port == 2323 && lo, true);
+        checkBool("écoute « 0.0.0.0:0 » : port libre, réseau", parseModemListen("0.0.0.0:0", port, lo) && port == 0 && !lo, true);
+        checkBool("écoute « 127.0.0.1:65536 » refusée", parseModemListen("127.0.0.1:65536", port, lo), false);
+        checkBool("écoute « 23a » refusée", parseModemListen("23a", port, lo), false);
+        checkBool("écoute vide refusée", parseModemListen("", port, lo), false);
+    }
 
     // --- Listes d'appareils MIDI : le piège des PROFILS ------------------------
     // parseConfigLine est partagé avec les profils nommés, qui s'appliquent PAR-DESSUS
@@ -2291,6 +2384,34 @@ static void testBitmapView() {
     checkInt("2 plans px18 = 1", neost::bitmapPixelIndex(g4, 2, 18), 1);
     checkInt("2 plans px19 = 2", neost::bitmapPixelIndex(g4, 2, 19), 2);
     checkInt("2 plans px31 = 2", neost::bitmapPixelIndex(g4, 2, 31), 2);
+
+    // Falcon : la vue suit le VIDEL (registres lus par ses accesseurs, sans effet de bord).
+    {
+        Videl v;
+        v.write8(0xFF8266, 0x01, 1); v.write8(0xFF8267, 0x00, 1);   // SPSHIFT bit 8 : 16 bits
+        v.write8(0xFF8210, 0x02, 1); v.write8(0xFF8211, 0x80, 1);   // LWD = 640 mots
+        v.write8(0xFF820E, 0x00, 1); v.write8(0xFF820F, 0x10, 1);   // LOF = 16 mots
+        const neost::BitmapLayout vl = neost::videlBitmapLayout(v);
+        checkInt("VIDEL true colour : 16 bits", vl.planes, 16);
+        checkInt("VIDEL : pas = 2 × (LWD + LOF)", vl.strideBytes, 2 * (640 + 16));
+        checkInt("VIDEL 16 bits : 656 px par ligne lue", neost::bitmapWidthPx(vl), 656);
+        // RGB565 $F81F = magenta plein ; un octet absent rend la couleur du vide.
+        const uint8_t px[4] = {0xF8, 0x1F, 0x07, 0xE0};
+        const uint8_t ok[4] = {1, 1, 1, 0};
+        neost::BitmapLayout two; two.planes = 16; two.strideBytes = 4; two.height = 1;
+        uint32_t out2[2] = {};
+        neost::decodeBitmap(two, px, ok, nullptr, 0xFF402040u, out2);
+        checkHex("16 bits : $F81F → magenta", out2[0], 0xFFFF00FFu);
+        checkHex("16 bits : mot incomplet → vide", out2[1], 0xFF402040u);
+        checkInt("16 bits : valeur du pixel", neost::bitmapPixelIndex(px, 16, 1), 0x07E0);
+        v.write8(0xFF8266, 0x00, 1); v.write8(0xFF8267, 0x10, 1);   // SPSHIFT bit 4 : 8 plans
+        v.write8(0xFF9800 + 5 * 4, 0xFC, 1);                         // couleur 5 : R
+        v.write8(0xFF9800 + 5 * 4 + 3, 0x80, 1);                     //             B
+        checkInt("VIDEL 256 couleurs : 8 plans", neost::videlBitmapLayout(v).planes, 8);
+        uint32_t vp[256] = {};
+        neost::videlBitmapPalette(v, 8, vp);
+        checkHex("VIDEL : couleur 5 de la palette Falcon", vp[5], 0xFFFF0082u);
+    }
 
     Bus bus;
     Shifter shifter(bus);

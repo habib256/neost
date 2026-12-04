@@ -41,6 +41,7 @@
 #include "gui/HeatMapWindow.hpp"   // HeatWindow (carte de chaleur, possédée ci-dessous)
 #include "io/CartridgeKey.hpp"    // CartridgeKey::Model (auto-plug)
 #include "io/DongleTable.hpp"     // neost::DongleRule (auto-plug par image)
+#include "io/FalconIde.hpp"       // FalconIde::ByteOrder (ide_order=)
 #include "io/PortDevices.hpp"     // PortDevices::Device/Port (auto-plug)
 
 // Périphériques HÔTES : possédés par pointeur pour que cet en-tête n'entraîne pas
@@ -396,6 +397,7 @@ struct App {
     // `audio` en deuxième). `hayesModem` référence machine.mfp : avant `machine`.
     std::unique_ptr<Machine>        machine;
     std::unique_ptr<HayesModem>     hayesModem;   // nul tant que le modem est OFF
+    std::string modemPortBuilt, modemListenBuilt; // port effectif et écoute du modem branché
     // Anneau MIDI sur UDP (midi_net=, page MIDI) : nul tant qu'il est débranché.
     // L'ACIA (machine.midi) le référence par pointeur : avant `machine`, comme le modem.
     std::unique_ptr<MidiRing>       midiRing;
@@ -460,6 +462,8 @@ struct App {
     // Coprocesseur (socket du Mega STE, coprocesseur facultatif du Falcon, modèle MC68881 ou
     // MC68882 du TT et du Falcon) et moniteur du Falcon, d'après la config. Avant un reset.
     void hardwareOptionsApply();
+    // Sortie écoutée du Falcon et du TT (falcon_output=, tt_output=) : hors état, à chaud.
+    void soundOutputApply();
     // Disques IDE du Falcon d'après ide= et ide2= : un chemin vide démonte ; un chemin
     // refusé laisse le montage courant, que la config reprend.
     void falconIdeApply();
@@ -524,6 +528,8 @@ std::string mountableFloppy(App& A, const std::string& path);
 // ROM par défaut d'un modèle : EmuTOS 256 Ko pour STE/MegaSTE, 192 Ko sinon.
 std::string pickTosForMachine(const std::string& machine, const std::string& current,
                               const std::string& exeDir, const std::string& romsDir);
+// Clé ide_order= / ide2_order= → ordre des octets d'une unité IDE (auto si inconnue).
+FalconIde::ByteOrder ideByteOrder(const std::string& v);
 void loadRtcFromConfig(Machine& m, const neost::appconfig::Config& c);
 void snapshotRtc(Machine& m, neost::appconfig::Config& c);
 // force=true : écrit la config MÊME en kiosk (normalement figé) — cf. la définition.

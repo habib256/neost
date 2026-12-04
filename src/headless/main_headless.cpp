@@ -306,7 +306,9 @@ void usage() {
         "                    Serial 2 connector (the LAN connector stays out)\n"
         "  --serial1-dump F  TT: bytes sent by the USART of the second MFP (Serial 1)\n"
         "  --from-cfg F      replay the GUI config (neost.cfg); later options override it\n"
-        "                    (Falcon030: falcon_monitor=, fpu=/fpu_model=, ide=, ide2=, scsi=)\n"
+        "                    (Falcon030: falcon_monitor=, fpu=/fpu_model=, ide=, ide2=, scsi=,\n"
+        "                    ide_order=, ide2_order=, falcon_output=; TT030: tt_output=;\n"
+        "                    modem: modem_port=, modem_listen=)\n"
         "  --dump-at N A L F raw dump of L bytes of RAM from $A (hex) after frame N → F\n"
         "  --probe NAME=A:L  sample L bytes (1/2/4) at hex address A, repeatable.\n"
         "                    Side-effect free (debugger read): I/O registers read $FF\n"
@@ -2319,6 +2321,18 @@ int main(int argc, char** argv) {
             for (int id = 1; id < TtScsi::kInitiatorId; ++id)
                 if (!fc.scsiIds[id].empty()) { configuredScsiMore[id] = resolve(fc.scsiIds[id]); scsiMore[id].clear(); }
             modemFlag    = fc.modem;
+            // Port et écoute du modem (page Network du GUI, App::modemApply). Le GUI branche
+            // l'USART du MFP quand la machine n'a pas le port choisi ; ici aussi, avec un
+            // avertissement, au lieu du refus de --modem-port (code 2).
+            if (fc.modem) {
+                const MachineType cm = fc.machine.empty() ? machType : parseMachine(fc.machine.c_str());
+                modemSerial1 = fc.modemPort == "serial1" && cm == MachineType::Tt;
+                modemScc = fc.modemPort == "modem2" && machineHasScc(cm);
+                if (fc.modemPort != "st" && !modemSerial1 && !modemScc)
+                    std::fprintf(stderr, "[headless] %s: modem_port=%s not on this machine, MFP USART used\n",
+                                 p, fc.modemPort.c_str());
+                modemListen = fc.modemListen;
+            }
             ethernecFlag = fc.ethernec;
             netusbeeFlag = fc.netusbee;
             usbSpecs[0] = fc.usb1; usbSpecs[1] = fc.usb2;
@@ -2348,8 +2362,18 @@ int main(int argc, char** argv) {
             // les mêmes clés que le GUI (App::hardwareOptionsApply, falconIdeApply).
             if (fc.fpuModel == "68881") fpuModel = "68881";
             cfgFalconMonitor = fc.falconMonitor == "rgb" ? 1 : fc.falconMonitor == "tv" ? 3 : 2;
+            // Sortie écoutée (page Sound du GUI, App::soundOutputApply) : --falcon-output et
+            // --tt-output placés après --from-cfg la remplacent.
+            falconOutputArg = fc.falconOutput == "monitor" ? 1 : fc.falconOutput == "speaker" ? 2 : 0;
+            ttSpeakerArg = fc.ttOutput == "speaker";
             if (!fc.ide.empty())  ideImg[0] = resolve(fc.ide);
             if (!fc.ide2.empty()) ideImg[1] = resolve(fc.ide2);
+            // ide_order= / ide2_order= (page Hard disks du GUI) : --ide-order placé après les remplace.
+            for (int unit = 0; unit < 2; ++unit) {
+                const std::string& o = unit ? fc.ide2Order : fc.ideOrder;
+                ideOrder[size_t(unit)] = o == "ata" ? FalconIde::ByteOrder::Ata
+                                       : o == "cpu" ? FalconIde::ByteOrder::Cpu : FalconIde::ByteOrder::Auto;
+            }
             // Fiche MIDI OUT→IN du GUI (menu Machine) : branchée dès le boot, comme
             // App::applyConfig. Oubliée jusqu'au 2026-11-12 — un rejeu de séquenceur
             // configuré en boucle MIDI tournait câble débranché.
@@ -2703,6 +2727,13 @@ int main(int argc, char** argv) {
     if (falconMonitorArg > 0) machine.bus.falconMonitor = Bus::FalconMonitor(falconMonitorArg);
     machine.setFalconOutput(Crossbar::Output(falconOutputArg));
     machine.setTtSpeaker(ttSpeakerArg);
+    // Une sortie autre que celle par défaut se dit : le rejeu d'un neost.cfg (--from-cfg) se
+    // vérifie ainsi (tools/check_headless_options.py).
+    if (machType == MachineType::Falcon && falconOutputArg)
+        std::fprintf(stderr, "[headless] Falcon030 sound heard: %s\n",
+                     falconOutputArg == 1 ? "monitor" : "internal speaker");
+    if (machType == MachineType::Tt && ttSpeakerArg)
+        std::fprintf(stderr, "[headless] TT030 sound heard: internal speaker\n");
     // Auto-test de la machine Glue (bordures) : pas besoin de ROM/boot, on teste
     // directement la logique du Shifter contre les valeurs documentées d'Hatari.
     if (glueSelfTest) return machine.shifter.glueSelfTest() ? 0 : 1;

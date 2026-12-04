@@ -439,10 +439,6 @@ le cœur. → [`docs/REFERENCE_LADDER.md`](docs/REFERENCE_LADDER.md)
 - **Modem / STinG** · P3 ◐ — installation documentée (`docs/TEST_SOFTWARE.md` § 4 quater). Banc SLIP de bout
   en bout bloqué : `SERIAL.STX` absent (archive STinG 1.26), pas de pair SLIP côté hôte (piste : un numéro
   réservé du modem vers le NAT intégré), composeur de STinG.
-- **Port du modem et appel entrant dans le GUI** · P3 ⭘ — `--modem-port modem2|serial1` et
-  `--modem-listen` n'existent qu'au headless : le GUI et `neost.cfg` branchent le modem sur
-  l'USART du MFP et sans écoute. Une clé `modem_port=`, une clé d'écoute et leurs réglages sur
-  la page Network. → [`docs/EXTENSIONS.md`](docs/EXTENSIONS.md)
 - **Banc STinG → theoldnet.com** · P3 ⭘ — le site répond 403 à une requête sans User-Agent depuis 2026-11 :
   ajouter un User-Agent à STGTEST ou changer de cible ; les docs qui attendent « 200 » sont à revoir.
 - **Passerelle intégrée au NAT** · P3 ⏸ décision — relais TLS côté hôte pour HTTP, IMAP, SMTP et
@@ -518,10 +514,6 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   le cœur de la 0.7.0 (§ 9). → [`docs/HW_VALIDATION.md`](docs/HW_VALIDATION.md)
 - **Passe d'usage interactif du GUI** · P2 ⏸ session humaine — le GUI n'est couvert que par une
   capture au boot et trois assertions d'arguments. Même famille qu'A12.
-- **Page Hard disks : champ SCSI caché à la taille par défaut** · P3 ⭘ — sur TT, à la taille de
-  fenêtre par défaut, le champ de chemin SCSI tombe sous la barre de défilement horizontale de la
-  page ; il faut faire défiler pour l'atteindre (montage piloté par `--heat-at`, 2026-12-04).
-  Le placer avant l'ACSI sur TT, ou supprimer la barre horizontale.
 - **Carte de chaleur : gestes hors de portée du harnais** · P3 ⏸ session humaine — le harnais
   (`tools/run_heatmap_gestures.py`, 118 vérifications) pilote molette fractionnaire, rafale
   inertielle, défilement horizontal, AZERTY simulé, ancrage, taille et chaque bouton cliqué à sa
@@ -792,23 +784,19 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   - la tranche de 64 unités du rattrapage du DSP ([F]) : juste au banc, non mesurée contre un Falcon ; `Dsp_InStream` et `Dsp_OutStream` seuls ne sont pas encore éprouvés ;
   - un dump sonore du SSI contre l'oracle Hatari a03cd7c3 ;
   - l'ordre DSP/MFP à l'IACK de niveau 6 (équations du GAL U44, [F]) ;
-  - le choix de la sortie écoutée (casque, moniteur, haut-parleur coupé par XSPKON ; sur TT, ligne ou haut-parleur coupé par PA6) dans le GUI et `neost.cfg` : une liste sur la page Sound, visible sur Falcon et TT seulement, et une clé (par exemple `falcon_output=headphone|monitor|speaker`, `tt_output=line|speaker`) relue par `--from-cfg`, appliquées par `Machine::setFalconOutput` et `Machine::setTtSpeaker`. Le headless (`--falcon-output`, `--tt-output`) et le cœur libretro l'offrent déjà.
-- **EmuTOS 512 Kio dans les paquets** · P3 ⭘ — `roms/etos512us.img` et `roms/etos512fr.img` sont versionnées (2026-12-04) pour les bancs TT/Falcon et la CI, mais ni `install()` de `CMakeLists.txt` ni `packaging/android/stage_assets.sh` ne les embarquent : un paquet livré n'a pas de TOS libre pour le TT ou le Falcon. À décider avec la sortie de ces profils du statut expérimental.
-- **Commits de `tt-falcon` à sauter au bisect** · P3 ⭘ — `ea0dadfb`, `4b286799`, `6a485e22` et `d2ab3a60` ne compilent pas seuls (réparés par `c9cc7154`, historique non réécrit). Un `git bisect` qui traverse la fusion `900bf840` doit les passer par `git bisect skip` ; le noter dans `DEV.md` ou fournir un script de bisect qui rend 125 sur un échec de compilation.
-- **GUI du Falcon : cosmétique vue en test réel** · P3 ⭘ — (1) la barre d'état affiche « 60 Hz NTSC » sur un Falcon VGA : y mettre le moniteur et la fréquence de trame du VIDEL (`Videl::frameTiming().fieldHz`, `Shifter` `videlHz_`) ; (2) l'onglet du débogueur s'intitule « CPU 68000 » sur une machine 68030 (Falcon, TT) : le nommer d'après le cœur ; (3) la page Memory du Falcon garde l'aide « 512 KB = the 1985 machine », hors sujet pour 1, 4 ou 14 Mio : texte propre au profil.
+- **EmuTOS 512 Kio sur Android et le web** · P3 ⏸ décision — les paquets de bureau et celui du cœur libretro embarquent `etos512us.img` et `etos512fr.img` (2026-12-04). L'APK et le paquet web ne proposent ni le TT ni le Falcon ([guide](docs/FALCON_BRINGUP.md#interfaces)) : y embarquer ces ROM n'aurait de sens qu'avec des entrées de menu (`src/android/AndroidRoms.hpp`, `NEOST_WEB_PRELOAD`), à décider avec la sortie de ces profils du statut expérimental. Même décision pour les entrées `firmware` du `.info` libretro et la ligne du README du paquet libretro.
 - **SCSI du Falcon** · P2 ◐ — le 5380 répond par le DMA ST ([guide](docs/FALCON_BRINGUP.md#disque-scsi), `run_falcon_scsi.py`). Restent :
   - les valeurs [F] : débit de 2 Mo/s (plafond du Service Guide), rafales du SDMA, adresse de fin +16 reprise de Hatari, bits d'état de `$FF860E/F` (DISKCHNG, MDET1/2) ;
   - un pilote réel (HDDRIVER, AHDI) sur une image de travail, dès qu'un média privé est fourni : non essayé, ni sur le SCSI du Falcon, ni sur l'IDE, ni sur le SCSI du TT (pilotes non libres ; seul le pilote intégré d'EmuTOS est couvert).
 - **Câblage d'entrées Falcon restant** · P3 ◐ — GPIP1 est détaché de DCD et vaut l'ACK de l'imprimante ([B] schéma rév. A feuille 2, IO1 sur PRTACK), au repos haut faute de modèle. Il reste à suivre jusqu'à sa source le fil d'IO2 (« MIDI » selon le Service Guide § 2.3.3.2). Les bits 2-3 de `$FF8007` (blitter à 16 MHz) ne sont pas lus. Le TOS 2.07 Sparrow lit-il le moniteur sur GPIP7 ? Hatari le fait.
 - **Stockage Falcon** · P2 ◐ — l'IDE est fait ([guide](docs/FALCON_BRINGUP.md#disque-ide), `run_falcon_ide.py`). Restent :
-  - l'ordre des octets imposé (`--ide-order`) au GUI, à `neost.cfg` et au cœur libretro, où seule la détection existe ;
   - ATAPI (CD-ROM, commandes A0h/A1h), hors périmètre de l'ATA-1 ;
   - les valeurs [F] : délais de BSY, bus flottant sans disque (Hatari lit 00h aux registres et $FF à l'octet pair, ce qui retarde de 3 s le démarrage d'EmuTOS : [guide](docs/FALCON_BRINGUP.md#emutos-512-kio)), mode MULTIPLE après SRST. Une capture DIOR-/INTRQ sur un Falcon les trancherait. Le SCSI a son propre item.
 - **Horloge et sauvegardes Falcon** · P2 ◐ — le DS1287 rend ses drapeaux, alarmes et DSE ; son IRQ n'est pas câblée (schéma rév. A feuille 2). Restent :
   - la première mise à jour 500 ms après DV = 010 ([B] DS12887 p. 8 ; ici une seconde) ;
   - le sort de l'heure écrite sous SET : la puce Dallas continue de compter en interne (p. 7), NeoST fige le calendrier ([F]) ;
 - **Fiches Falcon** · P3 ⏸ source — compléter la carte des registres du VIDEL et les sources sur le Crossbar (ATA-1, ATA-2, ATA-3 et fiche DS12887 épinglés). Les documents déjà archivés sont listés dans `tools/setup_silicon_refs.sh`.
-- **Interface vidéo commune** · P2 ⭘ — découpler les frontends de `Shifter&` lorsqu’un mode TT exige une information que l’interface actuelle ne fournit pas. Sur Falcon, l'explorateur de bitmaps du GUI ne suit pas l'écran du VIDEL (base, profondeur, palette) : lecture manuelle en gris. [Hypothèses ST](docs/HYPOTHESES_ST.md)
+- **Interface vidéo commune** · P2 ⭘ — découpler les frontends de `Shifter&` lorsqu’un mode TT exige une information que l’interface actuelle ne fournit pas. [Hypothèses ST](docs/HYPOTHESES_ST.md)
 - **États Falcon : restes** · P3 ◐ — les états se sauvegardent et se rejouent à l'octet ([guide](docs/FALCON_BRINGUP.md#sauvegardes-détat), `run_falcon_state.py`). Restent :
   - le tampon ST du Shifter (460 Kio) voyage dans l'état du Falcon sans lui servir ; l'en retirer change le format commun ;
   - l'image affichée après une reprise en pleine trame (débogueur) est celle du VIDEL en cours de dessin jusqu'à la fin de la trame ([F], l'émulation ne la lit pas) ;

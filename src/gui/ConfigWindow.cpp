@@ -355,6 +355,15 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
             break;
         }
         ImGui::Separator();
+        if (model == MachineType::Falcon) {
+            // [B] Atari Falcon030 Service Guide C303062-001, § 1.0-1.1 : 1, 4 ou 14 Mo
+            // (machineRamBytes) ; pas de TT-RAM. L'aide « 512 KB = the 1985 machine » ne le
+            // concernait pas. 640 × 480 × 2 octets = 600 Kio : calcul, pas une mesure.
+            ImGui::TextWrapped("Falcon030: 1, 4 or 14 MB of ST-RAM on the motherboard, "
+                               "no TT-RAM. A 640x480 true colour screen alone takes 600 KB "
+                               "of it.");
+            break;
+        }
         ImGui::TextWrapped("512 KB = the 1985 machine. Many games from 1989 on, and most "
                            "cracks/depackers, require 1 MB: with 512 KB they give no "
                            "warning, they just go haywire (black screen frozen after "
@@ -536,6 +545,31 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         if (ImGui::SmallButton(ui.volume <= 0.0f ? "Unmute" : "Mute")) {
             ui.reqVolume = (ui.volume <= 0.0f) ? 1.0f : 0.0f;
             ui.volumeDone = true;
+        }
+        // Sortie écoutée du Falcon et du TT : la prise que l'on écoute sur la vraie machine.
+        // Le haut-parleur interne est mono et coupé par le bit 6 du port A du PSG
+        // (neost::mixEmulatedFrame) ; les autres profils n'ont qu'une sortie.
+        if (ui.machine && ui.cfg && (ui.machine->machineType() == MachineType::Falcon
+                                     || ui.machine->machineType() == MachineType::Tt)) {
+            ImGui::Separator();
+            if (ui.machine->machineType() == MachineType::Falcon) {
+                ImGui::TextDisabled("Falcon030 sound heard");
+                static const char* const ids[] = { "headphone", "monitor", "speaker" };
+                static const char* const labels[] = { "Headphone jack (stereo)", "Monitor speaker",
+                                                      "Internal speaker (mono)" };
+                for (int i = 0; i < 3; ++i)
+                    if (ImGui::RadioButton(labels[i], ui.cfg->falconOutput == ids[i]) && ui.cfg->falconOutput != ids[i])
+                        ui.reqFalconOutput = ids[i];
+            } else {
+                ImGui::TextDisabled("TT030 sound heard");
+                static const char* const ids[] = { "line", "speaker" };
+                static const char* const labels[] = { "Line out (RCA jacks, stereo)",
+                                                      "Internal speaker (mono)" };
+                for (int i = 0; i < 2; ++i)
+                    if (ImGui::RadioButton(labels[i], ui.cfg->ttOutput == ids[i]) && ui.cfg->ttOutput != ids[i])
+                        ui.reqTtOutput = ids[i];
+            }
+            ImGui::TextDisabled("(the internal speaker is muted by PSG port A bit 6)");
         }
         ImGui::Separator();
         // Réglage MÉMORISÉ (drivesound=) — il ne l'était pas : la case se cochait, se

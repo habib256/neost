@@ -272,6 +272,11 @@ sortie d’usine n’est pas relevé.
 
 ## EmuTOS 512 Kio
 
+`etos512us.img` et `etos512fr.img` sont versionnées et embarquées dans les paquets de bureau
+(`packaging/stage_free_data.sh`) et dans celui du cœur libretro (dossier `system/neost`).
+La page Machine du GUI les choisit pour le TT et le Falcon quand on part d'un EmuTOS ; un
+`neost.cfg` sans `rom=` qui demande l'une de ces machines démarre sur `etos512us.img`.
+
 Sans disque (`etos512us.img` 1.4, 4 Mio, VGA 60 Hz, `--no-disk`), le fond vert du
 bureau paraît à la trame 1062 et les icônes à la trame 1270. Avec une disquette dans A,
 ce sont les trames 621 et 650. Les phases, datées par `hz_200` (`--probe hz=4BA:4
@@ -421,14 +426,18 @@ format. Avec 14 Mio, il pèse 16 803 108 octets. Dans le cœur libretro, la born
 
 - **Headless.** `--monitor`, `--fpu [68881|68882]`, `--ide`, `--ide2`, `--scsi` ; `--acsi`
   est refusé. `--from-cfg` relit les clés du GUI : `falcon_monitor=`, `fpu=`,
-  `fpu_model=`, `ide=`, `ide2=`, `scsi=` et `scsi1=` à `scsi6=`.
+  `fpu_model=`, `ide=`, `ide2=`, `scsi=`, `scsi1=` à `scsi6=` et `falcon_output=`.
 - **GUI.** Page Machine : support du coprocesseur (Mega STE, Falcon) et modèle MC68881 ou
   MC68882 (TT, Falcon). Page Memory : 1, 4 ou 14 Mio. Page Screen : moniteur VGA, RGB, TV
   ou mono, avec redémarrage. Page Hard disks : IDE maître et esclave, SCSI cibles 0 à 6,
-  pas d’ACSI. Une image de disque dur déposée va au maître IDE, un `.scsi` au 5380. La
-  barre d’état nomme le disque IDE ou SCSI monté. L’explorateur de bitmaps ne suit pas
-  l’écran du VIDEL : lecture manuelle en gris, plutôt qu’une image fausse tirée du
-  Shifter ST (TODO « Interface vidéo commune »).
+  pas d’ACSI. Une image de disque dur déposée va au maître IDE, un `.scsi` au 5380. Page
+  Sound : sortie écoutée (casque, moniteur, haut-parleur interne), clé `falcon_output=`,
+  appliquée à chaud. La barre d’état nomme le disque IDE ou SCSI monté, la cadence de trame
+  du VIDEL et le moniteur (« 60 Hz VGA »). La fenêtre du CPU s’intitule « CPU 68030 », la
+  page Memory a son aide propre (1, 4 ou 14 Mio, pas de TT-RAM). L’explorateur de bitmaps suit l’écran du
+  VIDEL : base, profondeur (1, 2, 4, 8 plans ou 16 bits RGB565), pas d’une ligne (LWD + LOF)
+  et palette (STE en mode compatible, Falcon sinon, banque de SPSHIFT), lus par des
+  accesseurs sans effet de bord (`videlBitmapLayout`, `videlBitmapPalette`).
 - **Cœur libretro.** Machine `Falcon030`, options `neost_falcon_monitor` (VGA, RGB, TV) et
   `neost_falcon_fpu` (aucun, MC68882, MC68881) ; le monochrome reste `neost_monitor`. La
   NVRAM du DS1287 sort en `RETRO_MEMORY_SAVE_RAM` (50 octets, comme celle du TT). Une image
@@ -471,7 +480,10 @@ fait plus d’erreur de bus.
   d’un disque PC) : une telle image reste dans l’ordre du disque.
   `--ide-order ID=auto|ata|cpu` impose l’ordre d’une unité (0 maître, 1
   esclave), comme `--ide-swap` chez Hatari ; le journal dit alors
-  « (forced) ». TOS 4.04 n’exécute plus un secteur racine retourné à
+  « (forced) ». Le GUI l’offre sur la page Hard disks (liste *Byte order*
+  sous chaque unité, clés `ide_order=` et `ide2_order=` relues par `--from-cfg`,
+  unité montée redémarrée), le cœur libretro par l’option `neost_ide_order`
+  (posée au montage ; l’annonce du montage dit « 68030 byte order »). TOS 4.04 n’exécute plus un secteur racine retourné à
   contresens ; EmuTOS 512k monte C: dans les deux ordres, car il reconnaît
   un câble croisé.
 - Le GEMDOS hôte place ses lecteurs après les partitions IDE, lues dans

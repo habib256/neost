@@ -1209,6 +1209,33 @@ def case_falcon_ide(module, work):
     return f"{msg} | sector written through the overlay, copy updated on close"
 
 
+def case_falcon_ide_order(module, work):
+    """Option neost_ide_order : une image `.ide` au format du 68030 est reconnue d'office
+    (« 68030 byte order » dans l'annonce du montage) ; « Drive (ATA) » imposé la lit dans
+    l'ordre du disque. EmuTOS reconnaît le câble croisé et monte C: dans les deux cas : le
+    programme de C:\\AUTO écrit et relit son secteur."""
+    pattern = (b"NEOST-IDE-ORDER!" * 32)[:512]
+    seen = {}
+    for order in ("auto", "ata"):
+        w = work / order
+        w.mkdir()
+        c, media = emutos512_core(module, w, "falcon", {"neost_ide_order": order})
+        if c is None:
+            return "skipped: roms/etos512us.img absent"
+        prg = media / "HDW.PRG"
+        write_prg(prg, hd_writer_prg(pattern))
+        write_hard_disk(media / "Cpu.ide", {"AUTO/HDW.PRG": prg.read_bytes()})   # format du 68030
+        assert c.load(media / "Cpu.ide"), c.messages
+        msg = c.messages[0]
+        assert "IDE master Cpu.ide" in msg, msg
+        c.run(1800)
+        assert pattern in c.ram(), f"{order}: C:\\AUTO\\HDW.PRG did not write and read back its sector"
+        c.close()
+        seen[order] = "68030 byte order" in msg
+    assert seen == {"auto": True, "ata": False}, f"68030 order announced: {seen}"
+    return "auto: 68030 order recognised; ata: drive order forced; C:\\AUTO ran in both"
+
+
 def case_touch_pointer(module, work):
     """Option « Touch moves the GEM pointer » : un double tap sur l'icône du lecteur A du
     bureau EmuTOS ouvre sa fenêtre (zone blanche unie au milieu de l'écran)."""

@@ -258,6 +258,13 @@ void buildOptions(int lang) {
           "Prise casque (stéréo), haut-parleur du moniteur, ou haut-parleur interne (mono, coupé par le bit 6 du port A du PSG)."),
         "system", {{"headphone", T("Headphone", "Casque")}, {"monitor", T("Monitor", "Moniteur")},
                    {"speaker", T("Internal speaker", "Haut-parleur interne")}}, "headphone"));
+    defs.push_back(def("neost_ide_order", T("Falcon030 IDE byte order (restart)", "Ordre des octets IDE du Falcon030 (redémarrage)"),
+        T("Byte order of the .ide images. Automatic: an image whose partition table reads in 68030 order is "
+          "swapped on access, otherwise the bytes are as on the drive.",
+          "Ordre des octets des images .ide. Automatique : une image dont la table de partitions se lit dans "
+          "l'ordre du 68030 est retournée à l'accès, sinon les octets sont ceux du disque."),
+        "system", {{"auto", T("Automatic", "Automatique")}, {"ata", T("Drive (ATA)", "Disque (ATA)")},
+                   {"cpu", T("68030", "68030")}}, "auto"));
     defs.push_back(def("neost_tt_output", T("TT030 sound heard", "Son écouté du TT030"),
         T("The RCA line jacks (stereo) or the internal speaker (mono, muted by PSG port A bit 6).",
           "Les prises ligne RCA (stéréo) ou le haut-parleur interne (mono, coupé par le bit 6 du port A du PSG)."),
@@ -1973,7 +1980,14 @@ bool mountHardDisk(Machine& m, MachineType machine, const std::string& content, 
     // privée ne le reçoit pas à la fin.
     const bool keep = !copy.empty() && !neost::lr::g_player.discardWrites;
     Acsi& disks = port == Port::Ide ? m.ide.disks() : port == Port::Scsi ? m.bus.ttScsi.disks() : m.fdc.acsi();
-    if (port == Port::Ide) m.ide.setWriteOverlay(true, keep);
+    if (port == Port::Ide) {
+        m.ide.setWriteOverlay(true, keep);
+        // Ordre des octets (--ide-order du headless, ide_order= du GUI), posé au montage
+        // seulement : changé à chaud, il retournerait le disque sous le système en marche.
+        const std::string order = optionValue("neost_ide_order", "auto");
+        m.ide.setByteOrder(target, order == "ata" ? FalconIde::ByteOrder::Ata
+                                   : order == "cpu" ? FalconIde::ByteOrder::Cpu : FalconIde::ByteOrder::Auto);
+    }
     else if (port == Port::Scsi) m.bus.ttScsi.setWriteOverlay(true, keep);
     else m.fdc.setAcsiWriteOverlay(true, keep);
     const bool mounted = port == Port::Ide ? m.ide.mount(target, path)
@@ -1994,6 +2008,8 @@ bool mountHardDisk(Machine& m, MachineType machine, const std::string& content, 
                       : port == Port::Scsi ? "SCSI hard disk " : "ACSI hard disk ";
     what = label + fs::path(content).filename().string();
     if (port != Port::Ide && target) what += " (ID " + std::to_string(target) + ")";
+    // Ordre retenu (reconnu ou imposé par neost_ide_order) : dit, puisqu'il ne se voit pas.
+    if (port == Port::Ide && m.ide.cpuOrder(target)) what += " (68030 byte order)";
     return true;
 }
 

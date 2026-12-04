@@ -1,5 +1,72 @@
 # Changelog — NeoST
 
+## 2026-12-04 — GUI, configuration et paquets du TT et du Falcon
+
+- **Bisect à travers `tt-falcon`.** `tools/bisect_build.sh`, pour `git bisect run`,
+  construit la révision courante et rend 125 si elle ne compile pas, puis lance le test
+  donné (dossier dans `NEOST_BUILD` ; un plantage du test compte « mauvais »). Les commits
+  `ea0dadfb`, `4b286799`, `6a485e22` et `d2ab3a60` ne compilent pas seuls : `DEV.md` § Bisect
+  le note. Essayé dans un worktree jetable : `ea0dadfb` rend 125 (`TtScsi.cpp:144`),
+  `c9cc7154` construit et rend 0 ; codes de sortie du test vérifiés (1, 139 → 1, 125 → 1).
+- **EmuTOS 512 Kio dans les paquets.** `packaging/stage_free_data.sh` (macOS, AppImage,
+  Windows, Raspberry Pi) et `packaging/libretro/package_libretro.sh` embarquent
+  `etos512us.img` et `etos512fr.img` : un paquet avait les profils TT030 et Falcon030 sans
+  TOS libre pour eux. Le choix automatique de la page Machine prend l'EmuTOS 512 pour ces
+  machines (vérifié dans le vrai GUI : ST sous `etos192fr`, clic TT030 → « ROM switched to
+  etos512fr.img », Apply → « TT030 … etos512fr.img ») ; un `neost.cfg` sans `rom=` qui demande
+  un TT ou un Falcon démarre sur `etos512us.img` au lieu du 192 Ko. Paquets construits à
+  blanc : six EmuTOS dans les deux. Android et web : non faits, ces frontends ne proposent
+  pas les deux machines (TODO « EmuTOS 512 Kio sur Android et le web »).
+- **L'explorateur de bitmaps suit l'écran du VIDEL.** Sur Falcon, « Follow screen » lisait
+  le Shifter ST ; il était désactivé, la lecture restait manuelle et en gris. Il suit désormais
+  la base du VIDEL, sa profondeur (1, 2, 4, 8 plans, ou 16 bits RGB565 décodés sans palette),
+  le pas d'une ligne (LWD + LOF) et la palette (STE en mode compatible jusqu'à 4 plans,
+  Falcon sinon, banque de SPSHIFT en 4 plans), par des accesseurs en lecture
+  (`videlBitmapLayout`, `videlBitmapPalette`, `Videl::falconPaletteByte`) ; le modèle du
+  VIDEL n'est pas touché. Vérifié dans le vrai GUI sous EmuTOS 512 Kio : bureau VGA
+  640 × 480 en 4 plans à ses couleurs ; le programme de `run_falcon_video.py` en
+  320 × 480 true colour à `$300000` et en 256 couleurs, l'image du ST reproduite. Contrôles
+  dans `neost-selftest` (pas, 16 bits, palette Falcon).
+- **Page Hard disks du TT : le SCSI avant l'ACSI.** À la taille de fenêtre par défaut, le
+  champ de chemin SCSI tombait sous la barre de défilement horizontale de la page. Le SCSI,
+  port de disque dur du TT, passe désormais en tête (après le GEMDOS), l'ACSI ensuite ; le
+  Falcon garde IDE puis SCSI. Vérifié dans le vrai GUI d'un TT, sans défilement : clic dans
+  le champ, chemin tapé, Entrée → « [disk] target 0 », barre d'état « SCSI: tt.scsi ».
+- **Port du modem et appels entrants dans le GUI.** Page Network : liste *Modem port*
+  (USART du MFP, Serial 1 du TT, Modem 2 sur le canal B du SCC du Mega STE, du TT et du
+  Falcon ; seuls les ports de la machine sont proposés) et champ *Answer calls*
+  (`[0.0.0.0:]port`, vide = sans écoute) ; le port réellement écouté s'affiche. Clés
+  `modem_port=` et `modem_listen=`, relues par `--from-cfg` ; un port absent de la machine
+  branche l'USART du MFP avec un avertissement, au lieu du refus de `--modem-port`. Le modem
+  se rebranche à chaud quand le port ou l'écoute change. Vérifié dans le vrai GUI d'un TT :
+  passage de RS-232 à Serial 1, écoute ouverte (« answers calls on 127.0.0.1:49224 »),
+  connexion TCP acceptée (`nc`) ; relecture des deux clés au démarrage ;
+  `check_headless_options.py` (TT Serial 1 + écoute, ST avec `modem_port=modem2` retombé sur
+  le MFP) ; aller-retour des clés et grammaire de l'écoute dans `neost-selftest`.
+- **Ordre des octets IDE imposé depuis le GUI, `neost.cfg` et le cœur libretro.** Page
+  Hard disks du Falcon : une liste *Byte order* (Auto, Disk (ATA), 68030) sous chaque unité ;
+  clés `ide_order=` et `ide2_order=`, relues par `--from-cfg` ; un changement redémarre
+  l'unité montée. Option libretro `neost_ide_order` (redémarrage), posée au montage ;
+  l'annonce du montage ajoute « (68030 byte order) » quand l'image est lue dans cet ordre.
+  Vérifié : clic dans le vrai GUI (journal « [disk] IDE master byte order: ata »), lecture de
+  `ide_order=cpu` au démarrage (« (forced) ») ; `check_headless_options.py` (auto, cpu, ata
+  rejoués par `--from-cfg`) ; `run_libretro.py` cas `falcon_ide_order` (EmuTOS monte C: dans
+  les deux ordres, l'annonce change). Aller-retour des clés dans `neost-selftest`.
+- **Sortie écoutée dans le GUI, et trois retouches du Falcon vues en test réel.** La page
+  Sound propose, sur Falcon et sur TT seulement, la prise écoutée : casque, moniteur ou
+  haut-parleur interne pour le Falcon ; sortie ligne ou haut-parleur pour le TT. Les clés
+  `falcon_output=` et `tt_output=` de `neost.cfg` sont relues par `--from-cfg`, et le
+  réglage s'applique à chaud (`Machine::setFalconOutput`, `setTtSpeaker`). La barre d'état
+  du Falcon disait « 60 Hz NTSC » sur un écran VGA : elle donne désormais la cadence de
+  trame du VIDEL et le moniteur (« 60 Hz VGA »), et ouvre la page Screen. La fenêtre du
+  CPU s'intitule « CPU 68030 » sur TT et Falcon ; son identifiant ImGui reste celui de
+  « CPU 68000 », l'ancrage et `imgui.ini` ne bougent pas. La page Memory du Falcon a son
+  aide propre (1, 4 ou 14 Mio, pas de TT-RAM). Vérifié dans le vrai GUI, piloté par
+  `--heat-at` : clic sur *Internal speaker* (journal « [audio] sound heard: Falcon030
+  speaker »), lecture de `tt_output=speaker` au démarrage d'un TT, captures de la barre
+  d'état, de l'onglet et de la page Memory. Aller-retour des clés dans `neost-selftest`,
+  rejeu par `tools/check_headless_options.py`.
+
 ## 2026-12-04 — TT030 et Falcon030 : restes des lots
 
 - **Falcon et TT dans un vrai RetroArch.** RetroArch 1.22.2 (macOS, Vulkan), configuration

@@ -68,7 +68,10 @@ de grade [F]. Contrôle local : `tests/hayes_modem_logic.cpp`
 et du Falcon). Sur `modem2`, la porteuse pose l'entrée /DCD du canal (RR0 D3), DTR se lit
 dans WR5 D7 à chaque trame et le flux entrant s'arrête à la file de 256 octets du canal
 (4 096 côté MFP). RI n'est câblée que sur le TT (GPIP3 du MFP2) ; la broche du Mega STE
-et du Falcon reste [F]. Le GUI et `neost.cfg` branchent toujours le port du MFP.
+et du Falcon reste [F]. Le GUI les offre sur la page Network (liste *Modem port*, les seuls
+ports de la machine) ; la clé `modem_port=` est relue par `--from-cfg`. Un port absent de la
+machine courante (Serial 1 hors TT, Modem 2 sans SCC) branche l'USART du MFP sans changer la
+clé, et le GUI le dit.
 
 **Appel entrant** (2026-12-04, `--modem-listen [127.0.0.1:|0.0.0.0:]PORT`, local par
 défaut) : une connexion TCP au port fait sonner le modem — `RING`, et RI assertée pendant
@@ -76,7 +79,8 @@ défaut) : une connexion TCP au port fait sonner le modem — `RING`, et RI asse
 `ATS0=n` décroche seul à la n-ième sonnerie, `ATS0?` relit le registre. Un appel
 non décroché au bout de dix sonneries est rejeté. Un appel en cours laisse le suivant en
 file d'attente TCP. La liste blanche de domaines ne filtre que les appels sortants.
-Banc : `tools/run_tt_serial.py` (TT, Modem 2).
+Banc : `tools/run_tt_serial.py` (TT, Modem 2). GUI : champ *Answer calls* de la page Network
+(clé `modem_listen=`, relue par `--from-cfg` quand `modem=1`), port écouté affiché.
 
 ```sh
 python3 tools/make_net_test.py /tmp/nettest.st theoldnet.com /

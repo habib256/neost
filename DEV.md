@@ -315,6 +315,24 @@ invisible en CI (MSYS2 les a dans son `PATH`) et fatale au double-clic.
 embarqué est une liste EXPLICITE (`packaging/stage_free_data.sh`) avec un garde-fou qui
 refuse toute ROM hors liste.
 
+## Bisect
+
+Quatre commits de la branche `tt-falcon` ne compilent pas seuls : `ea0dadfb`, `4b286799`,
+`6a485e22` et `d2ab3a60` (lignes déplacées par une indexation partielle, rendues par
+`c9cc7154` ; l'historique n'est pas réécrit). Un `git bisect` qui traverse la fusion
+`900bf840` les rencontre et doit les sauter (`git bisect skip`). `tools/bisect_build.sh` le
+fait seul : il construit la révision courante (`neost-headless` et `neost-selftest` par
+défaut, dans `build/`, là où les bancs `tools/*.py` cherchent leurs binaires), rend 125 si la configuration ou la construction échoue,
+puis lance le test donné, qui reçoit le dossier dans `NEOST_BUILD` :
+
+```sh
+git bisect start <mauvais> <bon>
+git bisect run tools/bisect_build.sh python3 tools/run_falcon_ide.py
+```
+
+Un test qui rend 125 ou plus (plantage compris) compte « mauvais », pas « à sauter ».
+`NEOST_BUILD_LOCK=/tmp/neost-build.lock` fait passer chaque construction par `lockf`.
+
 ## Débogage headless (l'outil n°1)
 
 Pas de framework de test : la validation se fait via `neost-headless` (déterministe, sans

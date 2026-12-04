@@ -276,6 +276,52 @@ def lot_2026_11_12() -> None:
         check("C9 --from-cfg rejoue midi_loopback=", "MIDI loopback cable plugged" in out,
               "la fiche MIDI OUT→IN du GUI était oubliée au rejeu.", out[-300:])
 
+        # --- --from-cfg rejoue la sortie écoutée du Falcon et du TT (page Sound) ----------
+        rom512 = ROOT / "roms" / "etos512us.img"
+        if rom512.is_file():
+            for machine, key, needle in (("falcon", "falcon_output=speaker", "Falcon030 sound heard: internal speaker"),
+                                         ("tt", "tt_output=speaker", "TT030 sound heard: internal speaker")):
+                cfg.write_text(f"rom={rom512}\nmachine={machine}\nmem=4m\n{key}\n")
+                rc, out = rc_of(["--from-cfg", cfg, "--frames", "2"])
+                check(f"--from-cfg rejoue {key}", rc == 0 and needle in out,
+                      "la sortie choisie dans le GUI doit atteindre --falcon-output / --tt-output.", out[-300:])
+
+            # ide_order= (page Hard disks) : une table AHDI au format du 68030 est reconnue en
+            # « auto » ; « cpu » l'impose (forced) ; « ata » la laisse dans l'ordre du disque.
+            import struct
+            ide = tmp / "cpu-order.ide"
+            root = bytearray(512)
+            struct.pack_into(">I", root, 0x1C2, 2048)
+            root[0x1C6] = 0x01
+            root[0x1C7:0x1CA] = b"GEM"
+            struct.pack_into(">II", root, 0x1CA, 2, 2046)
+            ide.write_bytes(bytes(root) + bytes(2047 * 512))
+            for order, line in (("auto", "image in 68030 byte order, words swapped"),
+                                ("cpu", "image in 68030 byte order (forced)"),
+                                ("ata", None)):
+                cfg.write_text(f"rom={rom512}\nmachine=falcon\nmem=4m\nide={ide}\nide_order={order}\n")
+                rc, out = rc_of(["--from-cfg", cfg, "--frames", "2"])
+                ok = rc == 0 and (line in out if line else "68030 byte order" not in out)
+                check(f"--from-cfg rejoue ide_order={order}", ok,
+                      "l'ordre imposé dans le GUI doit atteindre --ide-order.", out[-300:])
+
+            # modem_port= et modem_listen= (page Network) : le port du TT et l'écoute ; un port
+            # absent de la machine retombe sur l'USART du MFP, avec un avertissement.
+            for machine, extra, needles in (
+                    ("tt", "modem_port=serial1\nmodem_listen=0\n",
+                     ("Hayes modem on TT Serial 1", "Hayes modem answers calls on 127.0.0.1:")),
+                    ("st", "modem_port=modem2\n",
+                     ("modem_port=modem2 not on this machine", "Hayes modem on RS-232"))):
+                rom = rom512 if machine == "tt" else ROM
+                cfg.write_text(f"rom={rom}\nmachine={machine}\nmem=4m\nmodem=1\n{extra}")
+                rc, out = rc_of(["--from-cfg", cfg, "--frames", "2"])
+                if "no network backend" in out:
+                    continue
+                check(f"--from-cfg rejoue le modem ({machine}: {extra.strip().replace(chr(10), ' ')})",
+                      rc == 0 and all(n in out for n in needles),
+                      "le port et l'écoute choisis dans le GUI doivent atteindre --modem-port / --modem-listen.",
+                      out[-400:])
+
         for name in ("side-a", "side-b"):
             with zipfile.ZipFile(tmp / f"{name}.zip", "w", zipfile.ZIP_DEFLATED) as z:
                 z.writestr("Set/__MACOSX/A.st", "metadata")
