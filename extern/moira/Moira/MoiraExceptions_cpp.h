@@ -270,7 +270,7 @@ Moira::writeStackFrame1010(u16 sr, u32 pc, u16 nr, u16 ssw, u32 addr, u32 dataOu
 }
 
 template <Core C> void
-Moira::writeStackFrame1011(u16 sr, u32 pc, u32 ia, u16 nr, u16 ssw, u32 addr, u32 dataOut, u16 stageC, u16 stageB, u32 internal)
+Moira::writeStackFrame1011(u16 sr, u32 pc, u32 ia, u16 nr, u16 ssw, u32 addr, u32 dataOut, u16 stageC, u16 stageB, u32 internal, u32 stageBAddr)
 {
     // Internal registers
     push<C, Long>(0);
@@ -296,8 +296,8 @@ Moira::writeStackFrame1011(u16 sr, u32 pc, u32 ia, u16 nr, u16 ssw, u32 addr, u3
     // Internal registers
     push<C, Long>(0);
 
-    // Stage B address
-    push<C, Long>(0);
+    // Stage B address (NeoST: was always 0)
+    push<C, Long>(stageBAddr);
 
     // Internal registers
     push<C, Long>(0);
@@ -523,7 +523,12 @@ Moira::execBusError(StackFrame frame, int delay, const Registers *saved)
         if (write) {
             writeStackFrame1010<C>(status, reg.pc0, 2, frame.ssw, frame.addr, dataOut, stageC, stageB, next);
         } else {
-            writeStackFrame1011<C>(status, frame.pc, reg.pc0, 2, frame.ssw, frame.addr, dataOut, stageC, stageB, next);
+            // NeoST: "For the long format, the long word at SP + $24 contains the
+            // address of the stage B word" (MC68030UM 8.2). A faulted pipe stage
+            // reports the logical address of the faulted prefetch, as UAE does.
+            // NetBSD takes it as the fault address (atari/locore.s, Lbe4).
+            u32 stageBAddr = (frame.ssw & (SSW030::FB | SSW030::FC)) ? frame.addr : 0;
+            writeStackFrame1011<C>(status, frame.pc, reg.pc0, 2, frame.ssw, frame.addr, dataOut, stageC, stageB, next, stageBAddr);
         }
 
         // A pending completion belongs to the instruction that has just faulted
@@ -614,6 +619,16 @@ Moira::processException(const std::exception &exc, const Registers *saved)
             // Like UAE, the 68020 keeps the registers as they are and rolls
             // them back when the handler returns (see Restart).
             bool deferred = cpuModel <= CPUModel::M68020;
+
+            // NeoST (68030): a fault on the refill at the target of a change of flow
+            // belongs to the next instruction. The instruction that has changed the
+            // flow is complete; the frame stacks the target (see fullPrefetchAt).
+            if (be->atTarget) {
+
+                reg.pc = reg.pc0 = be->target;
+                execBusError<C>(be->stackFrame, 0, nullptr);
+                return;
+            }
             if (saved && !deferred) restoreRegisters(*saved);
 
             // UAE decrements an address register after the access has succeeded

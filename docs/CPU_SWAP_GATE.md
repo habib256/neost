@@ -187,5 +187,6 @@ Détail et preuves → `extern/moira/NEOST_VENDOR.md`. Origine des adaptations �
 | 2026-12-03 | MC68030 : les lectures d'instruction de CAS, CAS2 et TAS ne sont pas des cycles RMC pour le MMU (régression de la PR #58 ; PR amont #59) |
 | 2026-12-03 | MC68030 : l'instruction reprise après un cycle de donnée complété par le gestionnaire s'exécute avant l'interruption en attente et avant la trace d'un RTE tracé (`Moira::execute`, sans champ nouveau ; PR amont #60) |
 | 2026-12-04 | MC68030 : délégué `cback` (CBACK) consulté avant une rafale de remplissage des caches, défaut vrai ; surchargé pour le TT (TT-RAM seule) |
+| 2026-12-04 | MC68030 : adresse de l'étage B (SP + $24) dans la trame $B d'un défaut de prefetch ; défaut sur la cible d'un changement de flot pris après l'instruction (SR chargé, PC = cible), drapeau `BusError::atTarget` |
 
 Le moyen le plus sûr : un `diff` de `extern/moira/Moira` contre le pin officiel, en mode 68000.

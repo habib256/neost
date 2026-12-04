@@ -104,5 +104,51 @@ int testTtMmu030() {
         check(m->bus.read32(0x900) == 0xCAFEBABEu, "VME probe completes with the supplied data",
               m->bus.read32(0x900));
     }
+    {
+        // 3. RTE vers une page utilisateur absente (cas NetBSD 11.1 : premier `init`). Le
+        //    défaut de prefetch n'est traité qu'à l'usage du mot ([B] MC68030 UM § 8.2,
+        //    p. 8-27) : RTE est achevé, la trame $B porte le SR utilisateur, la cible pour PC,
+        //    FB + RB, et l'adresse de l'étage B en SP + $24. Le gestionnaire valide la page
+        //    d'après cette adresse, comme `Lbe4` de NetBSD atari/locore.s, puis RTE.
+        const auto m = run(image({
+            0x2E7C, 0x001F, 0xF000,                 // MOVEA.L #$1FF000,A7
+            0x23FC, 0x00E0, 0x0200, 0x0000, 0x0008, // MOVE.L #$E00200,$8
+            0x23FC, 0x0000, 0x0001, 0x0000, 0x0700, // $0xxxxxxx identité
+            0x42B9, 0x0000, 0x0704,                 // CLR.L $704 : $1xxxxxxx invalide
+            0x23FC, 0xF000, 0x0001, 0x0000, 0x073C, // $Fxxxxxxx identité
+            0x23FC, 0x23FC, 0xC0DE, 0x0000, 0x1000, // code utilisateur en $1000 :
+            0x23FC, 0x0001, 0x0000, 0x0000, 0x1004, //   MOVE.L #$C0DE0001,$910
+            0x23FC, 0x0910, 0x60FE, 0x0000, 0x1008, //   BRA *
+            0xF039, 0x4C00, 0x00E0, 0x0300,         // PMOVE $E00300,CRP
+            0xF039, 0x4000, 0x00E0, 0x0308,         // PMOVE $E00308,TC
+            0x7A00,                                 // MOVEQ #0,D5
+            0x41F9, 0x001F, 0x0000,                 // LEA $1F0000,A0
+            0x4E60,                                 // MOVE A0,USP
+            0x3F3C, 0x0000,                         // MOVE.W #0,-(A7) : format 0
+            0x2F3C, 0x1000, 0x1000,                 // MOVE.L #$10001000,-(A7)
+            0x3F3C, 0x0000,                         // MOVE.W #0,-(A7) : SR utilisateur
+            0x4E73,                                 // RTE
+        }, {
+            0x5285,                                 // ADDQ.L #1,D5
+            0x23C5, 0x0000, 0x0930,                 // MOVE.L D5,$930
+            0x33D7, 0x0000, 0x0920,                 // MOVE.W (A7),$920 : SR empilé
+            0x23EF, 0x0002, 0x0000, 0x0924,         // MOVE.L 2(A7),$924 : PC empilé
+            0x33EF, 0x000A, 0x0000, 0x0928,         // MOVE.W 10(A7),$928 : SSW
+            0x23EF, 0x0024, 0x0000, 0x092C,         // MOVE.L $24(A7),$92C : adresse de l'étage B
+            0x23FC, 0x0000, 0x0001, 0x0000, 0x0704, // MOVE.L #1,$704 : $1xxxxxxx -> $0xxxxxxx
+            0xF000, 0x2400,                         // PFLUSHA
+            0x4E73,                                 // RTE
+        }));
+        check(m->bus.read32(0x930) == 1, "RTE to an absent user page: one bus error", m->bus.read32(0x930));
+        check((m->bus.read32(0x920) >> 16) == 0, "frame SR is the user SR loaded by RTE",
+              m->bus.read32(0x920) >> 16);
+        check(m->bus.read32(0x924) == 0x10001000u, "frame PC is the RTE target", m->bus.read32(0x924));
+        const uint16_t ssw = uint16_t(m->bus.read32(0x928) >> 16);
+        check((ssw & 0x5100) == 0x5000, "SSW: FB and RB, no DF", ssw);
+        check(m->bus.read32(0x92C) == 0x10001000u, "stage B address = faulted prefetch",
+              m->bus.read32(0x92C));
+        check(m->bus.read32(0x910) == 0xC0DE0001u, "user code runs once the page is mapped",
+              m->bus.read32(0x910));
+    }
     return failures;
 }

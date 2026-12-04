@@ -736,8 +736,8 @@ partitionnée et passe trois juges :
    l’ordre du CPU n’est pas exécuté ;
 3. EmuTOS 512k monte C: et lance `AUTO\FIDE.PRG`.
 
-TOS 4.04 n’a pas de pilote de système de fichiers en ROM. Sans HDDRIVER
-ou AHDI, qui ne sont pas libres, C: ne peut être vérifié que sous EmuTOS.
+TOS 4.04 n’a pas de pilote de système de fichiers en ROM. La démonstration gratuite de
+HDDRIVER 13.02 le fournit ([Systèmes et pilotes réels](#systèmes-et-pilotes-réels)).
 L’état du contrôleur est dans la section `falcon-ide`, l’identité des images dans
 l’en-tête ([Sauvegardes d’état](#sauvegardes-détat)).
 
@@ -913,6 +913,28 @@ Essai d’un pilote réel (2026-12-04, médias freeware d’atarimania) : le paq
 `ISO9660F.DOS`) monte le lecteur SCSI ID 6 en R:. Sous TOS 4.04 et EmuTOS 512k,
 `Fopen` et `Fread` de `R:\WITNESS.TXT` rendent le fichier témoin à l’octet. Aucun
 pilote ATAPI libre pour l’IDE du Falcon n’a été trouvé : ExtenDOS est commercial.
+
+## Systèmes et pilotes réels
+
+`python3 tools/run_os_judges.py --media DIR` (hors paliers ; médias, licences et empreintes :
+TEST_SOFTWARE.md, « TT et Falcon — systèmes et pilotes réels »). Résultats du 2026-12-04 :
+
+- **HDDRIVER 13.02 démo** sous TOS 4.04 : depuis la cible SCSI 0 (balayage SCSI 0-7) et
+  depuis le maître IDE (balayage IDE 0-7 puis SCSI 0-7, image dans l’ordre du disque),
+  « Drives: C », `_drvbits` = 7, `_bootdev` = C:.
+- **FreeMiNT 1.19** (`mint030`, protection mémoire active), 14 Mio + 68882 sur l’IDE et
+  4 Mio sur le SCSI, sous EmuTOS 512k et sous TOS 4.04 + HDDRIVER : MD5 des binaires lus,
+  bloc libéré lu → SIGBUS ; XaAES et TeraDesk sous EmuTOS. Le bash du paquet exige un
+  coprocesseur (« This program requires a 68881 ») : `--fpu`.
+- **NetBSD 11.1/atari**, noyau FALCON par `loadbsd.ttp` sous EmuTOS : autoconfiguration
+  (grfcc, fdc0, ser0, zs0, ncrscsi0, wdc0/atabus0, wd0 « NeoST IDE disk »), root device.
+  Le ramdisk de sysinst se charge depuis A: à un secteur par tour (200 ms) : le pilote
+  relance chaque READ SECTOR après le passage de l’ID suivant, ce que le 68030 du TT ne
+  fait pas. [F] À trancher avec la vitesse du 68030 du Falcon (item « Cycles de bus du 68030
+  sur le Falcon » du TODO). La sonde de l’esclave IDE absent prend 27 s (Hatari a03cd7c3 :
+  18,5 s, plus « lost interrupt ») : attente de DRDY puis deux IDENTIFY sans réponse
+  (`wdc_drvprobe`, sys/dev/ic/wdc.c netbsd-11) ; sur un Falcon, inconnu ([F], item
+  « Stockage Falcon »).
 
 [B] Atari décrit le processeur, la FPU optionnelle et les capacités de
 mémoire aux §1.0–1.1 du manuel de maintenance. La description vidéo du
