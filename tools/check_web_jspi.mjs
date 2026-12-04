@@ -31,6 +31,9 @@
 //               RAM au journal du cœur ; écran autre que le bureau EmuTOS), bouton Run demo ;
 //    machines : TT030 et Falcon030 (?machine=tt|falcon, ?mem=, ?monitor=) jusqu'au
 //               bureau d'EmuTOS 512 Ko ; ROM, RAM et machine au journal du cœur ;
+//    drives   : TT-RAM (?ttram=), image de disque dur (SCSI 0 du TT, IDE maître du
+//               Falcon), CD (.cue avec ses fichiers, puis .iso à chaud, éjection) par
+//               les sélecteurs de la page ;
 //    gemdos   : démarrage EmuTOS, programme lancé depuis C: par l'INF, fichier écrit
 //               sur D: et relu dans le FS de la page, démontage, puis montage en
 //               plein blit garé quand JSPI est disponible. Sans JSPI, montage
@@ -1158,6 +1161,60 @@ async function main() {
         check(shot.green > 0.2 && shot.colors >= 3, `${c.q}: EmuTOS desktop reached`);
         check(page[2].includes(c.mem === '14m' ? '14 MB' : '4 MB'), `${c.q}: badge names the RAM built`);
       }
+    }
+    if (want('drives')) {
+      // Disque dur, CD-ROM et TT-RAM du TT et du Falcon (bloc « Hard disk and CD-ROM »,
+      // liste TT-RAM) : les fichiers passent par les vrais sélecteurs de la page (DataTransfer
+      // puis « change »), le cœur dit au journal ce qu'il a monté. Un disque mixte .cue
+      // (piste de données + piste audio) branche le lecteur SCSI ID 6 et redémarre ; une .iso
+      // s'insère ensuite à chaud ; l'éjection vide le lecteur. Un ST n'a pas le bloc.
+      const pick = (id, files) => cdp.ev(`(() => {
+        const dt = new DataTransfer();
+        for (const [name, size, fill] of ${JSON.stringify(files)})
+          dt.items.add(new File([new Uint8Array(size).fill(fill)], name));
+        const el = document.getElementById('${id}');
+        el.files = dt.files;
+        el.dispatchEvent(new Event('change'));
+        return dt.files.length; })()`);
+      const status = () => cdp.ev("document.getElementById('status').textContent");
+      const waitLog = async (re, ms = 8000) => {
+        const t0 = Date.now();
+        while (Date.now() - t0 < ms) { if (re.test(cdp.logs.join('\n'))) return true; await sleep(100); }
+        return false;
+      };
+      await loadPage(cdp, base, '?machine=tt&ttram=16m', {});
+      const ui = await cdp.ev(`[document.getElementById('drivesBox').hidden,
+        document.getElementById('ttRamSel').hidden, document.getElementById('ttRamSel').value]`);
+      check(await waitLog(/TT-RAM: 16 MB/), 'drives: ?ttram=16m gives the TT a 16 MB TT-RAM card');
+      check(JSON.stringify(ui) === '[false,false,"16m"]', 'drives: TT shows the drives block and the TT-RAM list');
+      await pick('fileHdImg', [['Boot.scsi', 65536, 0]]);
+      check(await waitLog(/hard disk mounted: \/hdimg\/Boot\.scsi/), 'drives: TT hard disk image mounted on SCSI 0');
+      const cue = 'FILE "data.iso" BINARY\n  TRACK 01 MODE1/2048\n    INDEX 01 00:00:00\n' +
+                  'FILE "audio.bin" BINARY\n  TRACK 02 AUDIO\n    INDEX 01 00:00:00\n';
+      await cdp.ev(`window.__cue = ${JSON.stringify(cue)}; 1`);
+      await cdp.ev(`(() => {
+        const dt = new DataTransfer();
+        dt.items.add(new File([window.__cue], 'Game.cue'));
+        dt.items.add(new File([new Uint8Array(20 * 2048)], 'data.iso'));
+        dt.items.add(new File([new Uint8Array(75 * 2352)], 'audio.bin'));
+        const el = document.getElementById('fileCd'); el.files = dt.files; el.dispatchEvent(new Event('change'));
+        return 1; })()`);
+      check(await waitLog(/\[cdrom\] \/cdrom\/1\/Game\.cue \(95 blocks, 2 tracks of which 1 audio/),
+            'drives: .cue with its .bin read by the drive (2 tracks, 1 audio)');
+      check(/CD-ROM drive connected \(SCSI ID 6\)/.test(await status()), 'drives: first disc connects the drive');
+      await pick('fileCd', [['Second.iso', 30 * 2048, 0]]);
+      check(await waitLog(/\[cdrom\] \/cdrom\/2\/Second\.iso \(30 blocks/), 'drives: second disc read');
+      check(/^CD inserted: Second\.iso/.test(await status()), 'drives: second disc inserted at once');
+      await cdp.ev("document.getElementById('btnCdEject').click(); 1");
+      check(/^CD ejected/.test(await status()), 'drives: CD ejected');
+      await loadPage(cdp, base, '?machine=falcon', {});
+      const fui = await cdp.ev(`[document.getElementById('drivesBox').hidden, document.getElementById('ttRamSel').hidden]`);
+      check(JSON.stringify(fui) === '[false,true]', 'drives: Falcon shows the drives block, not the TT-RAM list');
+      await pick('fileHdImg', [['Boot.ide', 65536, 0]]);
+      check(await waitLog(/hard disk mounted: \/hdimg\/Boot\.ide/), 'drives: Falcon hard disk image mounted on IDE master');
+      await loadPage(cdp, base, '?machine=st', {});
+      check(await cdp.ev("document.getElementById('drivesBox').hidden") === true, 'drives: an ST has no drives block');
+      console.log('[web-jspi] drives: TT-RAM, TT and Falcon hard disks, .cue then .iso then eject');
     }
     if (want('touch') && browser !== 'chrome') {
       console.log('[web-jspi] touch: SKIP (needs CDP Input.dispatchTouchEvent, Chrome only)');
