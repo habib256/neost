@@ -1987,6 +1987,22 @@ static void testConfigParser() {
         writeConfigKeys(none, defaults, false);
         checkStr("cfg : aucune clé de CD-ROM sans lecteur",
                  none.str().find("_cd=") == std::string::npos ? "none" : "written", "none");
+        checkStr("cfg : cd_audio= absent par défaut (line)",
+                 none.str().find("cd_audio=") == std::string::npos ? defaults.cdAudio : "written", "line");
+        Config cue;
+        cue.scsiCdId = 4;
+        cue.scsiCdIso = "/cd/mixed mode.cue";
+        cue.cdAudio = "mic";
+        std::ostringstream cueOut;
+        writeConfigKeys(cueOut, cue, false);
+        std::istringstream cueIn(cueOut.str());
+        Config cueBack;
+        while (std::getline(cueIn, line)) parseConfigLine(cueBack, line);
+        checkStr("cfg : scsi_cd= avec une feuille .cue, cd_audio=mic relus",
+                 std::to_string(cueBack.scsiCdId) + "|" + cueBack.scsiCdIso + "|" + cueBack.cdAudio,
+                 "4|/cd/mixed mode.cue|mic");
+        parseConfigLine(cueBack, "cd_audio=loud");
+        checkStr("cfg : cd_audio= inconnu → line", cueBack.cdAudio, "line");
     }
     {
         // Port du modem et appels entrants (page Network) : modem_port= et modem_listen=.

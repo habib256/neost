@@ -61,6 +61,9 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 std::array<std::string, 2> ideCdIso;
                 int scsiCdId = -1;     // -1 : pas de lecteur SCSI
                 std::string scsiCdIso;
+                // Son des lecteurs de CD (--cd-audio du headless, Machine::CdAudioRoute) :
+                // line (sortie ligne mêlée côté hôte, défaut), mic (prise micro du Falcon), off.
+                std::string cdAudio = "line";
                 bool modem = false;   // modem Hayes sur l'USART (pont AT → TCP)
                 // Port du modem (--modem-port du headless) : st (USART du MFP, défaut),
                 // serial1 (TT : USART du second MFP) ou modem2 (canal B du SCC : Mega STE, TT,

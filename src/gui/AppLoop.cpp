@@ -130,6 +130,7 @@ struct Frame {
     std::array<std::string, 2> reqIdeOrder;       // Falcon : ordre des octets imposé
     std::array<CdRequest, 2> reqIdeCd;            // Falcon : lecteurs ATAPI
     CdRequest reqScsiCd;                          // TT et Falcon : lecteur SCSI
+    std::string reqCdAudio;                       // son des lecteurs de CD
     std::string reqFalconMonitor;                 // Falcon : vga, rgb, tv ou mono
     // Chrome du bureau : posés par une barre, lus par la suivante.
     bool  color = false;
@@ -1142,6 +1143,7 @@ static void consumeStorageRequests(App& A, Frame& F) {
         if (cfgUi.reqIdeCd[unit].pending()) { F.reqIdeCd[unit] = cfgUi.reqIdeCd[unit]; cfgUi.reqIdeCd[unit] = {}; }
     }
     if (cfgUi.reqScsiCd.pending()) { F.reqScsiCd = cfgUi.reqScsiCd; cfgUi.reqScsiCd = {}; }
+    if (!cfgUi.reqCdAudio.empty()) F.reqCdAudio.swap(cfgUi.reqCdAudio);
     if (!cfgUi.reqFalconMonitor.empty()) F.reqFalconMonitor.swap(cfgUi.reqFalconMonitor);
     if (cfgUi.reqEjectCart)   { reqEjectCart   = true; cfgUi.reqEjectCart = false; }
     if (cfgUi.reqEjectGemdos) { reqEjectGemdos = true; cfgUi.reqEjectGemdos = false; }
@@ -2703,7 +2705,7 @@ static void consumeMediaRequests(App& A, Frame& F) {
             else if (change(A.resolvePath(r.insert), false)) {
                 key = r.insert; saveConfig(A, exeDir, cfg, &machine);
                 std::fprintf(stderr, "[disk] CD-ROM disc inserted: %s\n", r.insert.c_str());
-            } else cdMsg("Unreadable ISO image (ISO 9660, 2048-byte blocks)");
+            } else cdMsg("Unreadable disc image (.iso of 2048-byte blocks, or .cue sheet)");
         }
         if (r.eject) {
             if (change(std::string(), r.force)) {
@@ -2767,6 +2769,14 @@ static void consumeMediaRequests(App& A, Frame& F) {
                      [&](const std::string& iso, bool force) { return machine.changeScsiCdRom(iso, force); },
                      scsi.cdRom());
         r = {};
+    }
+    // Son des lecteurs (cd_audio=) : configuration de l'hôte, appliquée à chaud.
+    if (!F.reqCdAudio.empty()) {
+        cfg.cdAudio = F.reqCdAudio;
+        machine.setCdAudioRoute(Machine::cdAudioRouteNamed(cfg.cdAudio));
+        saveConfig(A, exeDir, cfg, &machine);
+        std::fprintf(stderr, "[audio] CD drive audio: %s\n", cfg.cdAudio.c_str());
+        F.reqCdAudio.clear();
     }
 }
 

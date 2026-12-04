@@ -840,6 +840,7 @@ void App::falconIdeApply() {
 void App::cdRomApply() {
     Machine& m = *machine;
     const MachineType mt = m.machineType();
+    m.setCdAudioRoute(Machine::cdAudioRouteNamed(cfg.cdAudio));      // cd_audio= (hors état)
     for (int unit = 0; unit < 2 && mt == MachineType::Falcon; ++unit) {
         const size_t u = size_t(unit);
         if (!cfg.ideCd[u]) {
