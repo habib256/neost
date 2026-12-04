@@ -240,6 +240,7 @@ int testTtDmaSoundClock(); // son DMA du TT cadencé par le quartz maître
 int testTtCiin(); // CIIN du 68030 : E/S jamais servies par le cache
 int testTtScsiDmac(); // DMAC SCSI : b et z effacés à la lecture, DMA coupé
 int testTtRingIndicator(); // RI du port Modem 2 sur GPIP3 du MFP2
+int testTtFpuModel(); // coprocesseur du TT : MC68882 ou MC68881 (tests/tt_fpu_model_logic.cpp)
 int testTtScsiTarget(); // cible SCSI-2 : VERIFY, START STOP UNIT, MODE SENSE, MESSAGE REJECT
 int testTtMmu030(); // 68030 sous PMMU : DF effacé puis RTE, sonde VME et PTESTR
 int testBlitterResetInstruction(); // RESET du 68000 coupe un blit en cours
@@ -6080,6 +6081,7 @@ int main() {
     if (const int failures = testTtScsiDmac()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtRingIndicator()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtScsiTarget()) g_fail += failures; else ++g_ok;
+    if (const int failures = testTtFpuModel()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtMmu030()) g_fail += failures; else ++g_ok;
     if (const int failures = testBlitterResetInstruction()) g_fail += failures; else ++g_ok;
     if (const int failures = testIkbdClockRate()) g_fail += failures; else ++g_ok;

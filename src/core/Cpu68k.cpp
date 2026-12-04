@@ -80,6 +80,7 @@ struct CpuState {
     HeatMap*    heat         = nullptr;   // carte de chaleur (nullptr = détachée)
     std::unique_ptr<HeatExecState> heatExec;
     bool        megaSteAccessHit = false; // valeur choisie avant le cycle et la DMA
+    bool        fpu68881     = false;     // TT/Falcon : MC68881 au lieu du MC68882 (setFpu68881)
     uint16_t    megaSteAccessValue = 0;
     bool        blitterRmw   = false;     // verrou transitoire TAS mémoire
     bool        blitterBusAccess = false;
@@ -334,8 +335,14 @@ public:
         // §2.2.2 : coprocesseur MC68882 à 32 MHz, ID 1.
         // [B] Atari Falcon030 Service Guide C303062-001 § 1 : « Optional MC68881/MC68882
         // Coprocessor running at 16 MHz » ; peuplée sur demande (--fpu), MC68882 retenue.
+        // [B] Atari TT030 Hardware Reference Manual, juin 1990, § II.2 (p. 6 du PDF) : « The TT
+        // includes a socketed Motorola MC68881 […] can be removed and replaced with the hardware
+        // compatible MC68882 » ; le Field Service Manual (rév. B, plus tardif) décrit la 68882 de
+        // série : défaut 68882, 68881 sur demande (setFpu68881). Moira les distingue par la
+        // taille des cadres FSAVE (MC68881/MC68882 UM : 24/56 octets au repos).
         const bool falconFpu = g_cur->bus->machine == MachineType::Falcon && g_cur->bus->fpu.present;
-        setCPModel(tt || falconFpu ? moira::CPModel::M68882 : moira::CPModel::NONE);
+        const auto coprocessor = g_cur->fpu68881 ? moira::CPModel::M68881 : moira::CPModel::M68882;
+        setCPModel(tt || falconFpu ? coprocessor : moira::CPModel::NONE);
         setModel(machineHas68030(g_cur->bus->machine) ? moira::CPUModel::M68030 : moira::CPUModel::M68000);
         // [B] Atari TT030 Computer Field Service Manual C302483-001 rév. B, §2.2.1.
         // Le 68030 de production tourne à 32 MHz. L'ordonnanceur garde
@@ -1882,6 +1889,9 @@ int64_t Cpu68k::cyclesIntoInstr() const {
 // l'horloge bus CONTINUE au cycle courant (la bascule arrive en plein quantum,
 // pendant l'écriture $FF8E21) : busOfClock(c) garde la même valeur avant/après.
 void Cpu68k::flush030Caches() { state_->moira->flush030Caches(); }
+
+void Cpu68k::setFpu68881(bool mc68881) { state_->fpu68881 = mc68881; }
+bool Cpu68k::fpu68881() const { return state_->fpu68881; }
 
 void Cpu68k::setMegaSteSpeed(bool sixteenMhz) {
     if (machineHas68030(state_->bus->machine)) return;

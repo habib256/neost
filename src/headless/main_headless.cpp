@@ -110,9 +110,10 @@ void usage() {
         "  --machine TYPE    profile: st, megast, ste (default), megaste, tt or falcon (experimental)\n"
         "  --mono            monochrome monitor (TT: 1280x960 ECL)\n"
         "  --monitor TYPE    Falcon030 monitor: vga (default), rgb, tv or mono\n"
-        "  --fpu             populate the Mega STE MC68881 socket ($FFFA40, functional\n"
+        "  --fpu [MODEL]     populate the Mega STE MC68881 socket ($FFFA40, functional\n"
         "                    emulation — absent by default: Hatari-faithful \"not found\")\n"
-        "                    or the Falcon030 MC68882 coprocessor socket\n"
+        "                    or the Falcon030 coprocessor socket. MODEL 68881 or 68882\n"
+        "                    (default) picks the TT or Falcon030 coprocessor\n"
         "  --tt-ram SIZE     TT fast RAM: 0 (default), 4m or 16m\n"
         "  --tt-floppy TYPE  TT floppy hardware: hd (default, AJAX) or dd\n"
         "  --mem SIZE        ST-RAM: 256k, 512k (default), 1m, 2m, 2176k, 2560k, 4m, 10m (TT), 14m (Falcon)\n"
@@ -1800,6 +1801,7 @@ int main(int argc, char** argv) {
     bool ttHdFloppy = true;
     bool ttRamFromCfg = false;
     bool        fpuPresent = false;     // --fpu : MC68881 Mega STE (cf. Fpu.hpp)
+    std::string fpuModel;               // --fpu 68881|68882 : coprocesseur TT/Falcon
 
     for (int i = 1; i < argc; ++i) {
         const char* a = argv[i];
@@ -2339,7 +2341,11 @@ int main(int argc, char** argv) {
                 badArg(a, v, "st, megast, ste, megaste, tt or falcon");
             machType = parseMachine(v);
         }
-        else if (!std::strcmp(a, "--fpu"))        fpuPresent = true;
+        else if (!std::strcmp(a, "--fpu")) {
+            fpuPresent = true;
+            if (i + 1 < argc && (!std::strcmp(argv[i + 1], "68881") || !std::strcmp(argv[i + 1], "68882")))
+                fpuModel = argv[++i];
+        }
         else if (!std::strcmp(a, "--mem")) {
             const char* v = next(a);
             ramSpecified = true;
@@ -2616,8 +2622,18 @@ int main(int argc, char** argv) {
                      (long long)neost::pacing::cpuHzInt(), mfpPhase);
     if (fpuPresent) {
         if (machType == MachineType::MegaSte || machType == MachineType::Falcon) machine.bus.setFpuPresent(true);
-        else std::fprintf(stderr, "[headless] --fpu ignored: the FPU socket only exists "
-                                  "on the Mega STE and the Falcon030\n");
+        else if (machType != MachineType::Tt)
+            std::fprintf(stderr, "[headless] --fpu ignored: the FPU socket only exists "
+                                 "on the Mega STE and the Falcon030\n");
+        if (!fpuModel.empty()) {
+            if (machType == MachineType::Tt || machType == MachineType::Falcon) {
+                machine.cpu.setFpu68881(fpuModel == "68881");
+                std::fprintf(stderr, "[headless] coprocessor: MC%s\n", fpuModel.c_str());
+            } else {
+                std::fprintf(stderr, "[headless] --fpu %s ignored: the model applies to the TT and "
+                                     "the Falcon030 coprocessor\n", fpuModel.c_str());
+            }
+        }
     }
     if (falconMonitorArg >= 0 && machType != MachineType::Falcon && falconMonitorArg != 0) {
         std::fprintf(stderr, "[headless] --monitor rgb|vga|tv needs --machine falcon (use --mono elsewhere)\n");

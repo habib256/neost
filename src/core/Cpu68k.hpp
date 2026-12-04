@@ -119,6 +119,10 @@ public:
     void setBusSpeed(bool sixteenMhz);
     void setMegaSteSpeed(bool sixteenMhz);
     bool megaSte16Mhz() const;
+    // Coprocesseur du TT et du Falcon : MC68882 (défaut) ou MC68881. Configuration, pas état
+    // (Moira sérialise son modèle) ; prise au prochain reset (selectMachineModel).
+    void setFpu68881(bool mc68881);
+    bool fpu68881() const;
     void flush030Caches();   // modifications mémoire par le pilote GEMDOS hôte
 
     // Bit S du SR : vrai si le CPU est en mode superviseur. Consulté par le Bus
