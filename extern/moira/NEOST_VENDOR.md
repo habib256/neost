@@ -344,6 +344,34 @@ Garde : `neost-selftest`, `testTtCback` (`tests/tt_ciin_logic.cpp`) : défaut en
 rechargé après réécriture par l'hôte, ligne de TT-RAM servie par la rafale. À proposer à
 l'amont (délégué générique, défaut inchangé) ; rien n'est posté.
 
+## MC68030 : BRA et remise du cache de données sur le calcul d'adresse (2026-12-04)
+
+Le cœur `C68020` compte le 68030 avec la colonne « 20 » des tables, celle du 68020, puis
+`syncCyclePenalty`. Deux écarts à la table du 68030 faussaient la boucle de calibrage
+d'Entracte (EXA, 1996), qui exige 16 641 à 16 896 tours de `tst.w $468.w / bne.w / addq.w
+/ bra.b` par trame de 50 Hz sur un vrai Falcon, caches actifs (`docs/CASE_STUDIES.md`).
+
+[B] MC68030UM 3e éd. (`extern/datasheets/MC68030_UM_3ed_1990.pdf`, sha256
+`ec2a2e6c…f08d185d`) :
+
+- § 11.6.15 p. 11-48 : un Bcc pris dure 6 horloges dans le cas cache (tête 6, queue 0) ;
+  BRA n'a pas d'entrée propre. `execBra` comptait 10, la valeur du 68000. Patch : 6 pour
+  les modèles `M68030` et `M68EC030`, la colonne 68020 reste à 10 (non vérifiée).
+- § 11.4 p. 11-16, règles 1b et 1c : un opérande lu dans le cache de données retire au
+  calcul d'adresse (tableau § 11.6.1) une horloge quand sa queue vaut 1 ou 2, rien quand
+  elle vaut 0. Patch : `DCache::read` note `lastHit`, `readDataCache` pose
+  `Moira::dataCacheHit` (lecture non à cheval), `readOp` retire une horloge de
+  `budget.penalty` pour tout mode mémoire sauf `(xxx).L`. Les modes indexés au format
+  complet (queue 0) reçoivent aussi la remise : leur format n'est pas distingué.
+
+Calcul du § 11.3 pour la boucle d'Entracte : 3 (fea `(xxx).W` remisée) + 2 (TST) + 6 (Bcc.W
+non pris) + 2 (ADDQ) + 6 (BRA) = 19 horloges, contre 24 avant le patch. Aucun champ
+sérialisé : les deux drapeaux sont transitoires, remis à faux avant chaque lecture.
+
+Mesure : Entracte compte 16 792 tours (13 314 avant), dans sa fenêtre ; recette dans
+`docs/FALCON_BRINGUP.md` § Cycles de bus du 68030 (démo du corpus privé, jamais versionnée).
+Les machines 68000 n'utilisent pas ce chemin.
+
 ## En-têtes standard explicites (2026-11-09)
 
 `Moira.cpp` inclut `<cstdlib>` pour les appels `std::getenv` du diagnostic

@@ -343,7 +343,16 @@ Moira::readOp(int n, u32 *ea, u32 *result)
 
             } else {
 
+                // NEOST : [B] MC68030 User's Manual, 3e éd. (1990), § 11.4, règles 1b et 1c :
+                // un opérande lu dans le cache de données retire une horloge au calcul
+                // d'adresse quand sa queue (tableau § 11.6.1) vaut 1 ou 2, rien quand elle
+                // vaut 0, comme pour (xxx).L. Les modes indexés au format complet (queue 0)
+                // reçoivent la remise : leur format n'est pas distingué ici.
+                dataCacheHit = false;
                 *result = readM<C, M, S, F>(*ea);
+                if constexpr (C == Core::C68020 && M != Mode::AL) {
+                    if (dataCacheHit) budget.penalty -= 1;
+                }
             }
 
             // Emulate (An)+ register modification
@@ -1145,6 +1154,9 @@ Moira::readDataCache(u32 addr)
 
     // The page is cache-inhibited
     if (!cached) return readBus<C, S, F>(addr);
+
+    // NEOST : opérande servi par le cache sans cycle de bus (cf. readOp)
+    dataCacheHit = !spans && dCache.lastHit;
 
     // Check if a watchpoint has been reached
     if ((flags & State::CHECK_WP) && debugger.watchpointMatches(addr, S, WatchAccess::READ)) {
