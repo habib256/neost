@@ -460,6 +460,8 @@ struct App {
     // Coprocesseur (socket du Mega STE, coprocesseur facultatif du Falcon, modèle MC68881 ou
     // MC68882 du TT et du Falcon) et moniteur du Falcon, d'après la config. Avant un reset.
     void hardwareOptionsApply();
+    // Sortie écoutée du Falcon et du TT (falcon_output=, tt_output=) : hors état, à chaud.
+    void soundOutputApply();
     // Disques IDE du Falcon d'après ide= et ide2= : un chemin vide démonte ; un chemin
     // refusé laisse le montage courant, que la config reprend.
     void falconIdeApply();

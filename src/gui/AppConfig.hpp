@@ -125,6 +125,11 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 std::string fpuModel = "68882";
                 // Moniteur du Falcon (straps M1:M0) quand mono=0 : vga (défaut), rgb ou tv.
                 std::string falconMonitor = "vga";
+                // Sortie écoutée (page Sound) : Falcon headphone (défaut), monitor ou speaker ;
+                // TT line (défaut) ou speaker. Hors état de la machine, comme --falcon-output
+                // et --tt-output du headless (Machine::setFalconOutput, setTtSpeaker).
+                std::string falconOutput = "headphone";
+                std::string ttOutput = "line";
                 // Quartz maître (core/Pacing.hpp) : pal (défaut), 32042, 32216 ou auto.
                 std::string quartz = "pal";
                 int joyport = 1;

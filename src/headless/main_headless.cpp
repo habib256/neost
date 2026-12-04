@@ -306,7 +306,8 @@ void usage() {
         "                    Serial 2 connector (the LAN connector stays out)\n"
         "  --serial1-dump F  TT: bytes sent by the USART of the second MFP (Serial 1)\n"
         "  --from-cfg F      replay the GUI config (neost.cfg); later options override it\n"
-        "                    (Falcon030: falcon_monitor=, fpu=/fpu_model=, ide=, ide2=, scsi=)\n"
+        "                    (Falcon030: falcon_monitor=, fpu=/fpu_model=, ide=, ide2=, scsi=,\n"
+        "                    falcon_output=; TT030: tt_output=)\n"
         "  --dump-at N A L F raw dump of L bytes of RAM from $A (hex) after frame N → F\n"
         "  --probe NAME=A:L  sample L bytes (1/2/4) at hex address A, repeatable.\n"
         "                    Side-effect free (debugger read): I/O registers read $FF\n"
@@ -2348,6 +2349,10 @@ int main(int argc, char** argv) {
             // les mêmes clés que le GUI (App::hardwareOptionsApply, falconIdeApply).
             if (fc.fpuModel == "68881") fpuModel = "68881";
             cfgFalconMonitor = fc.falconMonitor == "rgb" ? 1 : fc.falconMonitor == "tv" ? 3 : 2;
+            // Sortie écoutée (page Sound du GUI, App::soundOutputApply) : --falcon-output et
+            // --tt-output placés après --from-cfg la remplacent.
+            falconOutputArg = fc.falconOutput == "monitor" ? 1 : fc.falconOutput == "speaker" ? 2 : 0;
+            ttSpeakerArg = fc.ttOutput == "speaker";
             if (!fc.ide.empty())  ideImg[0] = resolve(fc.ide);
             if (!fc.ide2.empty()) ideImg[1] = resolve(fc.ide2);
             // Fiche MIDI OUT→IN du GUI (menu Machine) : branchée dès le boot, comme
@@ -2703,6 +2708,13 @@ int main(int argc, char** argv) {
     if (falconMonitorArg > 0) machine.bus.falconMonitor = Bus::FalconMonitor(falconMonitorArg);
     machine.setFalconOutput(Crossbar::Output(falconOutputArg));
     machine.setTtSpeaker(ttSpeakerArg);
+    // Une sortie autre que celle par défaut se dit : le rejeu d'un neost.cfg (--from-cfg) se
+    // vérifie ainsi (tools/check_headless_options.py).
+    if (machType == MachineType::Falcon && falconOutputArg)
+        std::fprintf(stderr, "[headless] Falcon030 sound heard: %s\n",
+                     falconOutputArg == 1 ? "monitor" : "internal speaker");
+    if (machType == MachineType::Tt && ttSpeakerArg)
+        std::fprintf(stderr, "[headless] TT030 sound heard: internal speaker\n");
     // Auto-test de la machine Glue (bordures) : pas besoin de ROM/boot, on teste
     // directement la logique du Shifter contre les valeurs documentées d'Hatari.
     if (glueSelfTest) return machine.shifter.glueSelfTest() ? 0 : 1;

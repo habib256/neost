@@ -1,5 +1,22 @@
 # Changelog — NeoST
 
+## 2026-12-04 — GUI, configuration et paquets du TT et du Falcon
+
+- **Sortie écoutée dans le GUI, et trois retouches du Falcon vues en test réel.** La page
+  Sound propose, sur Falcon et sur TT seulement, la prise écoutée : casque, moniteur ou
+  haut-parleur interne pour le Falcon ; sortie ligne ou haut-parleur pour le TT. Les clés
+  `falcon_output=` et `tt_output=` de `neost.cfg` sont relues par `--from-cfg`, et le
+  réglage s'applique à chaud (`Machine::setFalconOutput`, `setTtSpeaker`). La barre d'état
+  du Falcon disait « 60 Hz NTSC » sur un écran VGA : elle donne désormais la cadence de
+  trame du VIDEL et le moniteur (« 60 Hz VGA »), et ouvre la page Screen. La fenêtre du
+  CPU s'intitule « CPU 68030 » sur TT et Falcon ; son identifiant ImGui reste celui de
+  « CPU 68000 », l'ancrage et `imgui.ini` ne bougent pas. La page Memory du Falcon a son
+  aide propre (1, 4 ou 14 Mio, pas de TT-RAM). Vérifié dans le vrai GUI, piloté par
+  `--heat-at` : clic sur *Internal speaker* (journal « [audio] sound heard: Falcon030
+  speaker »), lecture de `tt_output=speaker` au démarrage d'un TT, captures de la barre
+  d'état, de l'onglet et de la page Memory. Aller-retour des clés dans `neost-selftest`,
+  rejeu par `tools/check_headless_options.py`.
+
 ## 2026-12-04 — TT030 et Falcon030 : restes des lots
 
 - **DSP du Falcon par le XBIOS de TOS 4.04.** `run_falcon_dsp.py` lance un second

@@ -130,9 +130,13 @@ void drawHexViewer(App& A, Bus& bus) {
     ImGui::End();
 }
 
+const char* cpuWindowTitle(const Machine& m) {
+    return machineHas68030(m.machineType()) ? "CPU 68030###CPU 68000" : "CPU 68000";
+}
+
 // reqReset passe à true si le bouton RESET est cliqué.
 void drawCpuState(App& A, Cpu68k& cpu, bool& reqReset) {
-    ImGui::Begin("CPU 68000", &A.showCpu);   // croix de fermeture, cf. drawHexViewer
+    ImGui::Begin(cpuWindowTitle(*A.machine), &A.showCpu);   // croix de fermeture, cf. drawHexViewer
     if (IconButton(ICON_FA_POWER_OFF, "Reset (hardware RESET)")) reqReset = true;
     ImGui::Separator();
     // A42 (2026-08-30) — un CPU HALTÉ se dit. Le 68000 assère /HALT sur une double

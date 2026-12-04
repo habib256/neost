@@ -276,6 +276,16 @@ def lot_2026_11_12() -> None:
         check("C9 --from-cfg rejoue midi_loopback=", "MIDI loopback cable plugged" in out,
               "la fiche MIDI OUT→IN du GUI était oubliée au rejeu.", out[-300:])
 
+        # --- --from-cfg rejoue la sortie écoutée du Falcon et du TT (page Sound) ----------
+        rom512 = ROOT / "roms" / "etos512us.img"
+        if rom512.is_file():
+            for machine, key, needle in (("falcon", "falcon_output=speaker", "Falcon030 sound heard: internal speaker"),
+                                         ("tt", "tt_output=speaker", "TT030 sound heard: internal speaker")):
+                cfg.write_text(f"rom={rom512}\nmachine={machine}\nmem=4m\n{key}\n")
+                rc, out = rc_of(["--from-cfg", cfg, "--frames", "2"])
+                check(f"--from-cfg rejoue {key}", rc == 0 and needle in out,
+                      "la sortie choisie dans le GUI doit atteindre --falcon-output / --tt-output.", out[-300:])
+
         for name in ("side-a", "side-b"):
             with zipfile.ZipFile(tmp / f"{name}.zip", "w", zipfile.ZIP_DEFLATED) as z:
                 z.writestr("Set/__MACOSX/A.st", "metadata")

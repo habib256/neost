@@ -751,6 +751,17 @@ void App::hardwareOptionsApply() {
     m.bus.falconMonitor = cfg.falconMonitor == "rgb" ? Bus::FalconMonitor::Rgb
                         : cfg.falconMonitor == "tv"  ? Bus::FalconMonitor::Tv
                                                      : Bus::FalconMonitor::Vga;
+    soundOutputApply();
+}
+
+void App::soundOutputApply() {
+    Machine& m = *machine;
+    // Sortie écoutée (page Sound) : hors état, posée à chaud ; sans effet hors Falcon et TT
+    // (Machine::falconAudio() est nul ailleurs).
+    m.setFalconOutput(cfg.falconOutput == "monitor" ? Crossbar::Output::Monitor
+                      : cfg.falconOutput == "speaker" ? Crossbar::Output::Speaker
+                                                      : Crossbar::Output::Headphone);
+    m.setTtSpeaker(cfg.ttOutput == "speaker");
 }
 
 void App::falconIdeApply() {

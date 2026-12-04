@@ -421,12 +421,15 @@ format. Avec 14 Mio, il pèse 16 803 108 octets. Dans le cœur libretro, la born
 
 - **Headless.** `--monitor`, `--fpu [68881|68882]`, `--ide`, `--ide2`, `--scsi` ; `--acsi`
   est refusé. `--from-cfg` relit les clés du GUI : `falcon_monitor=`, `fpu=`,
-  `fpu_model=`, `ide=`, `ide2=`, `scsi=` et `scsi1=` à `scsi6=`.
+  `fpu_model=`, `ide=`, `ide2=`, `scsi=`, `scsi1=` à `scsi6=` et `falcon_output=`.
 - **GUI.** Page Machine : support du coprocesseur (Mega STE, Falcon) et modèle MC68881 ou
   MC68882 (TT, Falcon). Page Memory : 1, 4 ou 14 Mio. Page Screen : moniteur VGA, RGB, TV
   ou mono, avec redémarrage. Page Hard disks : IDE maître et esclave, SCSI cibles 0 à 6,
-  pas d’ACSI. Une image de disque dur déposée va au maître IDE, un `.scsi` au 5380. La
-  barre d’état nomme le disque IDE ou SCSI monté. L’explorateur de bitmaps ne suit pas
+  pas d’ACSI. Une image de disque dur déposée va au maître IDE, un `.scsi` au 5380. Page
+  Sound : sortie écoutée (casque, moniteur, haut-parleur interne), clé `falcon_output=`,
+  appliquée à chaud. La barre d’état nomme le disque IDE ou SCSI monté, la cadence de trame
+  du VIDEL et le moniteur (« 60 Hz VGA »). La fenêtre du CPU s’intitule « CPU 68030 », la
+  page Memory a son aide propre (1, 4 ou 14 Mio, pas de TT-RAM). L’explorateur de bitmaps ne suit pas
   l’écran du VIDEL : lecture manuelle en gris, plutôt qu’une image fausse tirée du
   Shifter ST (TODO « Interface vidéo commune »).
 - **Cœur libretro.** Machine `Falcon030`, options `neost_falcon_monitor` (VGA, RGB, TV) et

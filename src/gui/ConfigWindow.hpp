@@ -87,6 +87,8 @@ struct ConfigUi {
     std::array<std::string, 2> reqMountIde;      // Falcon : IDE maître (0) et esclave (1)
     std::array<bool, 2> reqEjectIde{};
     std::string reqFalconMonitor;        // Falcon : vga, rgb, tv ou mono ("" = rien)
+    // Sortie écoutée (page Sound) : falcon_output= et tt_output= ("" = rien).
+    std::string reqFalconOutput, reqTtOutput;
     int  reqModem = -1;                   // modem Hayes RS-232 (0/1)
     int  reqEther = -1;                   // EtherNEC NE2000 (0/1)
     // Sorties MIDI (page Sound) : synthé GM, port CoreMIDI, MT-32 (0/1) ; modèle 0 auto/1 MT-32/2 CM-32L.

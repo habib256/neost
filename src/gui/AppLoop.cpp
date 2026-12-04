@@ -799,7 +799,9 @@ static void drawMenuBar(App& A, Frame& F) {
         if (ImGui::BeginMenu(ICON_FA_CLONE " Windows")) {
             ImGui::MenuItem(ICON_FA_SAVE " Floppies",       nullptr, &A.showFloppy);
             ImGui::MenuItem(ICON_FA_MEMORY " Memory (hex)", nullptr, &A.showHex);
-            ImGui::MenuItem(ICON_FA_MICROCHIP " CPU 68000",  nullptr, &A.showCpu);
+            ImGui::MenuItem(machineHas68030(A.machine->machineType()) ? ICON_FA_MICROCHIP " CPU 68030"
+                                                                      : ICON_FA_MICROCHIP " CPU 68000",
+                            nullptr, &A.showCpu);
             ImGui::MenuItem(ICON_FA_GAMEPAD " Joystick",     nullptr, &A.showJoy);
             ImGui::MenuItem(ICON_FA_KEYBOARD " Keyboard",     nullptr, &A.showKbd);
             ImGui::MenuItem(ICON_FA_BUG " Debugger",        nullptr, &A.showDbg);
@@ -970,7 +972,17 @@ static void drawStatusBar(App& A, Frame& F) {
                       hz, hz == 60 ? "NTSC" : hz >= 70 ? "mono" : "PAL");
         if (machine.machineType() == MachineType::Tt)
             std::snprintf(hzbuf, sizeof hzbuf, "%d Hz %s", hz, machine.mfp.colorMonitor() ? "VGA" : "ECL");
-        seg(hzbuf, kCfgRom, "Scan rate", hz == 60 && !machineHas68030(machine.machineType()));
+        // Falcon : la cadence est celle du VIDEL (Shifter::refreshHz rend la fréquence de
+        // trame qu'il a verrouillée), le moniteur celui des straps M1:M0 de $FF8006. « NTSC »
+        // n'avait pas de sens sur un écran VGA à 60 Hz.
+        if (machine.machineType() == MachineType::Falcon) {
+            static const char* const kMon[] = { "Mono", "RGB", "VGA", "TV" };
+            std::snprintf(hzbuf, sizeof hzbuf, "%d Hz %s", hz,
+                          kMon[unsigned(machine.bus.falconMonitorType()) & 3u]);
+        }
+        // TT et Falcon : la cadence suit le mode vidéo et le moniteur, pas la ROM.
+        if (machineHas68030(machine.machineType())) seg(hzbuf, kCfgScreen, "Frame rate and monitor");
+        else seg(hzbuf, kCfgRom, "Scan rate", hz == 60);
         seg("A: " + shortName(machine.fdc.mountedPath(0)), -1, "Floppy drive A");
         seg("B: " + shortName(machine.fdc.mountedPath(1)), -1, "Floppy drive B");
         // La barre ne relit pas les tables de partitions à chaque image.
@@ -1191,6 +1203,17 @@ static void consumeMachineRequests(App& A, Frame& F) {
         machine.bus.setStePadInput(0, 0);   // relâche tout ; le polling suivant ré-alimente
         saveConfig(A, exeDir, cfg, &machine);
         cfgUi.reqStePads = -1;
+    }
+    // Sortie écoutée du Falcon ou du TT (page Sound) : à chaud, hors état.
+    if (!cfgUi.reqFalconOutput.empty() || !cfgUi.reqTtOutput.empty()) {
+        if (!cfgUi.reqFalconOutput.empty()) cfg.falconOutput = cfgUi.reqFalconOutput;
+        if (!cfgUi.reqTtOutput.empty()) cfg.ttOutput = cfgUi.reqTtOutput;
+        cfgUi.reqFalconOutput.clear();
+        cfgUi.reqTtOutput.clear();
+        A.soundOutputApply();
+        std::fprintf(stderr, "[audio] sound heard: Falcon030 %s, TT030 %s\n",
+                     cfg.falconOutput.c_str(), cfg.ttOutput.c_str());
+        saveConfig(A, exeDir, cfg, &machine);
     }
 }
 

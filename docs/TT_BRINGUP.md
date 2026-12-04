@@ -338,8 +338,8 @@ Le PSG et le son DMA, mêlés par le LMC1992, sortent sur les deux prises RCA et
 sur le haut-parleur interne. [B] *TT030 Field Service Manual* C302483-001
 rév. B, § 2.3.2 et 2.3.2.2. Le bit 6 du port A du PSG à 0 coupe le
 haut-parleur : [B] manuel matériel, p. 25 du PDF (« *Speaker Disable »).
-`--tt-output speaker` (headless) et l’option *TT030 sound heard* (libretro)
-font entendre le haut-parleur, en mono, au lieu de la sortie ligne. [F] Le
+`--tt-output speaker` (headless), l’option *TT030 sound heard* (libretro) et la
+page Sound du GUI (clé `tt_output=`, relue par `--from-cfg`) font entendre le haut-parleur, en mono, au lieu de la sortie ligne. [F] Le
 mono est la moyenne des deux voies et le port A est lu en fin de trame ; le
 schéma de l’étage du haut-parleur n’est pas lu. Contrôle :
 `tests/tt_audio_level_logic.cpp` (mono, coupure par PA6, sortie ligne

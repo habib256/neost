@@ -343,6 +343,11 @@ void parseConfigLine(Config& c, std::string line) {
         const auto v = line.substr(15);
         c.falconMonitor = (v == "rgb" || v == "tv") ? v : "vga";
     }
+    else if (line.rfind("falcon_output=", 0) == 0) {
+        const auto v = line.substr(14);
+        c.falconOutput = (v == "monitor" || v == "speaker") ? v : "headphone";
+    }
+    else if (line.rfind("tt_output=", 0) == 0) c.ttOutput = line.substr(10) == "speaker" ? "speaker" : "line";
     else if (line.rfind("quartz=", 0) == 0) c.quartz = line.substr(7);
     else if (line.rfind("joyport=", 0) == 0) c.joyport = (line.substr(8) == "0") ? 0 : 1;
     else if (line.rfind("joymap=", 0) == 0) c.joymap = line.substr(7);
@@ -488,6 +493,8 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
       << "\nfpu=" << (w.fpu ? 1 : 0)
       << "\nfpu_model=" << (w.fpuModel == "68881" ? "68881" : "68882")
       << "\nfalcon_monitor=" << oneLine(w.falconMonitor)
+      << "\nfalcon_output=" << oneLine(w.falconOutput)
+      << "\ntt_output=" << oneLine(w.ttOutput)
       << "\nquartz=" << oneLine(w.quartz)
       << "\njoyport=" << w.joyport
       << "\njoymap=" << oneLine(w.joymap)

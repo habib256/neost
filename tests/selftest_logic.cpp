@@ -1886,6 +1886,35 @@ static void testConfigParser() {
         Config defaults;
         checkStr("cfg : moniteur par défaut", defaults.falconMonitor, "vga");
     }
+    {
+        // Sortie écoutée (page Sound) : falcon_output= et tt_output= font l'aller-retour ;
+        // une valeur inconnue retombe sur la prise par défaut.
+        for (const char* v : { "headphone", "monitor", "speaker" })
+            for (const char* t : { "line", "speaker" }) {
+                Config cfg;
+                cfg.falconOutput = v;
+                cfg.ttOutput = t;
+                std::ostringstream out;
+                writeConfigKeys(out, cfg, false);     // profil : la sortie en fait partie
+                std::istringstream saved(out.str());
+                Config restored;
+                std::string line;
+                while (std::getline(saved, line)) parseConfigLine(restored, line);
+                char what[96];
+                std::snprintf(what, sizeof what, "cfg : falcon_output=%s relu", v);
+                checkStr(what, restored.falconOutput, v);
+                std::snprintf(what, sizeof what, "cfg : tt_output=%s relu", t);
+                checkStr(what, restored.ttOutput, t);
+            }
+        Config odd;
+        parseConfigLine(odd, "falcon_output=line");
+        parseConfigLine(odd, "tt_output=headphone");
+        checkStr("cfg : sortie Falcon inconnue → headphone", odd.falconOutput, "headphone");
+        checkStr("cfg : sortie TT inconnue → line", odd.ttOutput, "line");
+        Config defaults;
+        checkStr("cfg : sortie Falcon par défaut", defaults.falconOutput, "headphone");
+        checkStr("cfg : sortie TT par défaut", defaults.ttOutput, "line");
+    }
 
     // --- Listes d'appareils MIDI : le piège des PROFILS ------------------------
     // parseConfigLine est partagé avec les profils nommés, qui s'appliquent PAR-DESSUS
