@@ -483,6 +483,26 @@ points : une disquette A: portait un `NEWDESK.INF` (`#Z 01 C:\RUN.PRG@`, `#E 18 
 00 1A …`). Hatari : `--harddrive C --disk-a inf.st --sound 48000`, piste son de l'AVI. Le son
 commence vers 26 s chez NeoST, 48 s chez Hatari.
 
+## TT et Falcon — systèmes et pilotes réels
+
+Juges de la PMMU, des fautes du 68030, du SCSI, de l'IDE et de la TT-RAM. Rien n'est
+versionné ; `tools/run_os_judges.py --media DIR` vérifie l'empreinte de chaque fichier
+et rend 77 sans eux (hors paliers).
+
+| Logiciel | Source, licence, SHA-256 | Résultat (2026-12-04) |
+|---|---|---|
+| FreeMiNT 1.19, instantané `428c9f2f` (noyau `mint030`, XaAES, TeraDesk) | <https://atari.joska.no/snapshots/freemint/bootable/freemint-1-19-428c9f2f-tt_falcon_clones.zip> ; GPL v2 ; `9858002a1d3b4e5ae4e75a184908f6b59a589f2d89e2961ce3d2bea880fe93de` | Sous EmuTOS 512k : TT 4 + 16 Mio sur SCSI, Falcon 14 Mio + 68882 sur IDE et SCSI ; sous TOS 3.06 et 4.04 avec HDDRIVER démo. « Memory protection enabled », XaAES et TeraDesk. Script bash : MD5 des binaires lus, écriture relue, bloc libéré lu → SIGBUS (« MEMORY VIOLATION … AA=… PC=… » exacts). `/kern/cpuinfo` : TT 32,0 MHz, 8,01 BogoMIPS ; Falcon 15,8-15,9 MHz, 3,92-3,99 BogoMIPS. |
+| HDDRIVER 13.02 démo (Uwe Seimet) | <https://www.hddriver.net/downloads/hddrdemo130_scsi.img> (et `_ide.img`, les mêmes octets échangés par paires ; `hddrdemo130.zip`) ; gratuit, non libre ; SCSI `e03f3a4ce32eeaeaf9dc0c37b0d16d3a814b82c642c84ae8ad6d4e60513e61e7`, IDE `e13cd5f8661b7fac0c8fabf346da9c2d4337d3fe938fa6d81b9d6eeea7fc0406`, zip `d858410db5a24c56f5e82d4101e937541c236545403eef455b89af66875197a0` | TT TOS 3.06 SCSI, Falcon TOS 4.04 SCSI et IDE : balayage des bus, « Drives: C », `_drvbits` = 7, `_bootdev` = C:. Greffé par `make_hd_image.py --driver-from` sur une image de 24 Mio, il amorce FreeMiNT. |
+| NetBSD 11.1/atari : `loadbsd.ttp`, noyaux `netbsd-ATARITT.gz` et `netbsd-FALCON.gz`, `sysinst.fs.gz` | <https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/atari/> (`installation/misc`, `binary/kernel`, `installation/miniroot`) ; BSD ; `d8f8e725…16182`, `27443b09…26db9`, `94c97c47…30a68`, `1408905b…96d77` (SHA-512 des trois premiers vérifiés contre les fichiers `SHA512` du miroir) | TT (EmuTOS, 4 + 16 Mio) : autoconfiguration complète, ramdisk de sysinst chargé depuis A:, `init`, menu de l'installeur, shell, `dd` sur `sd0` relu à l'hôte. Falcon : autoconfiguration (wd0, ncrscsi0) jusqu'au root device ; le ramdisk se charge à un secteur par tour. |
+
+Recette FreeMiNT : `exec u:/bin/bash u:/c/test.sh` inséré avant `GEM=` dans `mint.cnf` ; le
+script écrit `/c/result.txt`, relu par `mtools` avec `MTOOLS_SKIP_CHECK=1` (MiNT marque le
+FAT16 « sale »). Le bash de ce paquet exige un coprocesseur : `--fpu` sur Falcon.
+Recette NetBSD : un PRG d'AUTO forgé fait `Mshrink` puis `Pexec("C:\LOADBSD.TTP", "-b
+C:\NETBSD")` ; sysinst.fs en A: (`--disk-at`), `md2a` au root device. `--drive-b off` : avec
+deux lecteurs, `fddone()` de NetBSD (`atari/dev/fd.c`, netbsd-11) lit la file d'attente d'une
+unité jamais ouverte et panique (défaut de NetBSD, pas de NeoST).
+
 ## Suite headless NeoST (`tools/run_etalons.py`)
 
 Infra de non-régression par captures PPM (déterministe, sans GUI) :

@@ -1,5 +1,23 @@
 # Changelog — NeoST
 
+## 2026-12-04 — Systèmes et pilotes réels sur le TT et le Falcon
+
+- **HDDRIVER 13.02 démo, FreeMiNT 1.19 et NetBSD 11.1/atari comme juges** (médias
+  téléchargés, licences et SHA-256 dans `docs/TEST_SOFTWARE.md` ; banc hors paliers
+  `tools/run_os_judges.py --media DIR`, 77 sans média). HDDRIVER monte C: depuis le SCSI du
+  TT et le SCSI ou l'IDE du Falcon. FreeMiNT, protection mémoire active, va jusqu'à XaAES ;
+  un script bash relit des binaires, écrit un fichier, et un bloc libéré lu par un PRG
+  forgé donne « MEMORY VIOLATION » avec l'adresse et le PC exacts. NetBSD (noyau ATARITT)
+  s'autoconfigure, charge le ramdisk de sysinst depuis A:, lance `init`, l'installeur et un
+  shell, dont un `dd` sur `sd0` est relu à l'hôte. Le noyau FALCON va jusqu'au root device.
+- **68030 : défaut de prefetch daté à l'usage du mot, adresse de l'étage B.** NetBSD
+  paniquait au premier `init` : la trame $B portait 0 en SP + $24 et, pour un défaut sur la
+  cible d'un RTE, le SR et le PC d'avant le RTE. [B] MC68030 UM § 8.2 p. 8-27. Patch Moira
+  consigné dans `NEOST_VENDOR.md` et `CPU_SWAP_GATE.md` ; selftest `tt_mmu030`, cas 3.
+- **`make_hd_image.py` : 512 entrées de racine, pas 8 192.** `-r` de mformat compte des
+  secteurs ; HDDRIVER sous TOS 3.06 ne lisait plus rien d'une telle partition (Hatari idem).
+  Le donneur d'amorçage peut être une image hybride MBR + Atari (démo de HDDRIVER 13).
+
 ## 2026-12-04 — Démos de la scène sur le Falcon et le TT
 
 - **Corpus de démos et banc `tools/run_falcon_demos.py`.** Trente et une productions

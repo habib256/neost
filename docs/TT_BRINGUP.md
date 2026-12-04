@@ -660,6 +660,33 @@ le TT ; détail et recette dans CASE_STUDIES.md. [F] Le pilote reste non cohére
 mot long lu par le CPU puis réécrit par le DMA serait périmé sur le fer aussi. Ce qui le
 trancherait : la même lecture sur un vrai TT, cache actif.
 
+## Systèmes et pilotes réels
+
+`python3 tools/run_os_judges.py --media DIR` (hors paliers ; médias, licences et empreintes :
+TEST_SOFTWARE.md, « TT et Falcon — systèmes et pilotes réels »). Résultats du 2026-12-04 :
+
+- **HDDRIVER 13.02 démo** sous TOS 3.06 UK : le pilote se charge depuis la cible SCSI 0,
+  balaie SCSI 0-7 et ACSI 0-7 et monte C: (`_drvbits` = 7, `_bootdev` = C:). Greffé par
+  `make_hd_image.py --driver-from`, il amorce aussi une image de 24 Mio.
+- **FreeMiNT 1.19** (`mint030`, protection mémoire active) sous EmuTOS 512k, 4 Mio + 16 Mio
+  de TT-RAM : XaAES et TeraDesk. Un script bash relit des binaires (MD5), écrit et relit
+  700 000 octets, puis un PRG forgé lit un bloc libéré : le noyau affiche « MEMORY
+  VIOLATION … AA=… PC=… » avec l'adresse et le PC exacts et le tue (SIGBUS). Sous TOS 3.06 +
+  HDDRIVER démo, MD5 et protection sont justes ; l'écriture, lente avec la démo, n'était pas
+  finie à la trame 7 000.
+- **NetBSD 11.1/atari**, noyau ATARITT par `loadbsd.ttp` : autoconfiguration (grfcc
+  640 × 400, kbd, fdc0, ser0 du MFP, zs0, ncrscsi0, sd0, nvr, lp, avmebus/vme), ramdisk de
+  sysinst depuis A:, `init`, menu de l'installeur, shell ; un `dd` de `sd0` vers `sd0` est
+  relu à l'hôte. Il a fallu corriger le 68030 : une faute de prefetch sur la cible d'un RTE
+  ne portait ni le bon SR ni l'adresse de l'étage B ([B] MC68030 UM § 8.2 ;
+  `extern/moira/NEOST_VENDOR.md`, CASE_STUDIES.md).
+
+Lecteur B : NeoST le branche par défaut. NetBSD le détecte (RESTORE et TR00) et son
+`fddone()` (`atari/dev/fd.c`, netbsd-11) lit alors la file d'attente de l'unité 1 jamais
+ouverte : panique « MMU fault » à l'adresse 4. Défaut de NetBSD ; un TT livré n'a qu'un
+lecteur interne, la prise externe en accepte un second ([B] Field Service Manual
+C302483-001, § 1.3, face arrière). `--drive-b off` pour NetBSD.
+
 ## Coprocesseur
 
 [B] Le manuel de référence (§ II.2, p. 6 du PDF) décrit une MC68881 en support,
