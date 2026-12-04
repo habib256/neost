@@ -78,6 +78,10 @@
   port A du PSG rejouait le reset, et un TXL écrit en reset posait un mot fantôme pour la ROM
   de bootstrap. La lecture rend toujours les valeurs de reset (bus non piloté sur le
   Falcon : [F]).
+- **CIIN du Falcon : constat de relecture infirmé.** La relecture proposait d'interdire le
+  cache sur `$00F00000-$00FFFFFF` comme sur le TT. [B] Schéma rév. A feuille 11 : la broche
+  CIIN du 68030 est tirée au VCC par R200, rien ne la pilote. NeoST garde donc le défaut
+  (aucun inhibit matériel) ; le commentaire de `Cpu68k::ciin` cite la feuille.
 
 ## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
 

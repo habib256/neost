@@ -791,7 +791,12 @@ public:
     //     cartouche en $FA0000-$FBFFFF), pour le VME en $FE000000-$FEFFFFFF et pour les mêmes
     //     zones de l'image ST en $FF000000. [B] Schéma TT030/32 C301762-001 rév. G,
     //     feuille 2 : XCIIN sort du MCU U206 vers le 68030 (feuille 1) et le VME (feuille 7).
-    // Le Falcon garde le défaut de Moira (aucun inhibit) : sa carte n'est pas relevée ici.
+    // Falcon : aucun inhibit matériel. [B] Schéma Falcon030 rév. A (Atari Microsystems,
+    // 1992), feuille 11, lue sur image : la broche 122 (CIIN) du MC68LC030 est tirée au VCC
+    // par R200 (4,7 kΩ) ; rien ne la pilote. Seuls TT0/TT1 et la PMMU rendent une zone non
+    // cachable. Selon la relecture du 2026-12-04 (non retracé ici), TOS 4.04 pose un TT1
+    // avec CI sur $80000000-$FFFFFFFF : les E/S adressées en $FFFF8xxx échappent au cache,
+    // celles adressées en $00FF8xxx non, sur la machine comme ici.
     bool ciin(moira::u32 addr) const override {
         if (g_cur->bus->machine != MachineType::Tt) return false;
         const moira::u32 top = addr >> 24;
