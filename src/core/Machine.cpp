@@ -1822,6 +1822,10 @@ void Machine::setClocks(neost::pacing::Quartz quartz, int mfpPhase64) {
     neost::pacing::setQuartzGlobal(quartz);
     mfp.setClock(neost::pacing::cpuHzInt(), mfpPhase64);
     mfpTt.setClock(neost::pacing::cpuHzInt(), mfpPhase64);
+    // Le Crossbar date ses créneaux en unités du Scheduler : il suit le quartz, comme à la
+    // construction (wireCrossbar). Sans cela, un changement de quartz dans le GUI ou le
+    // headless laissait ses cadences fausses de 0,4 % (PAL contre NTSC).
+    xbar.setUnitsPerSecond(neost::pacing::busHzExact());
 }
 
 // Graine → phase 0..63. Graine 0 = grille historique (phase 0) ; sinon un mélange

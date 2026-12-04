@@ -1278,6 +1278,11 @@ static void testTosImageLoad() {
         checkBool("Falcon : autre coprocesseur refusé", falcon.loadState(state.data(), state.size()), false);
         falcon.bus.setFpuPresent(false);
         checkBool("Falcon : même configuration acceptée", falcon.loadState(state.data(), state.size()), true);
+        // Le Crossbar suit le quartz choisi après la construction (headless --quartz, GUI).
+        falcon.setClocks(neost::pacing::Quartz::Q32216, 0);
+        checkBool("Falcon : Crossbar au quartz NTSC", falcon.xbar.unitsPerSecond() == neost::pacing::busHzExact(), true);
+        falcon.setClocks(neost::pacing::Quartz::Pal, 0);
+        checkBool("Falcon : Crossbar revenu au quartz PAL", falcon.xbar.unitsPerSecond() == neost::pacing::busHzExact(), true);
         // Tout mode que Videl::timing déclare valide se sauve et se recharge (relecture du
         // 2026-12-04) : trame de 7,6 kHz (HHT 11, VFT 63, 25 MHz / 4), et ligne de
         // 1 308 cycles dont le DE finit au-delà de 1 024 (HHT $1FF, HDE $1FF). Avant, la sauvegarde

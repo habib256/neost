@@ -47,6 +47,10 @@
   20 kHz) ; à la reprise, la cadence verrouillée du VIDEL borne aussi son doublement, ses
   unités et ses fréquences (un `dbl` nul ou un `unitCycles` forgé rendait la lecture de HHC
   indéfinie). Test : deux modes extrêmes sauvés puis repris (`tests/selftest_logic.cpp`).
+- **Le Crossbar suit le quartz.** Son unité de temps n'était fixée qu'à la construction :
+  `Machine::setClocks` (headless `--quartz`, GUI) et `reconfigure` la recalent désormais,
+  sans quoi ses cadences restaient fausses de 0,4 % après un passage PAL ↔ NTSC et l'état
+  différait de celui d'une session neuve au même quartz.
 
 ## 2026-12-04 — Falcon030 : sauvegardes d'état ; GUI et cœur libretro
 

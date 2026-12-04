@@ -271,6 +271,7 @@ public:
         bus.crossbar    = machineHasCrossbar(machine) ? &xbar : nullptr;
         if (!bus.crossbar) sched.cancel(Scheduler::XBAR);
         xbar.reset();
+        xbar.setUnitsPerSecond(neost::pacing::busHzExact());   // quartz courant (cf. setClocks)
         powerOnDsp();
         if (machine == MachineType::Tt) scc.setTtClock([this] { return mfpTt.timerCOutputDivider(); });
         else scc.setTtClock({});

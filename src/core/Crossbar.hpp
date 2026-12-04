@@ -72,6 +72,7 @@ public:
     // ---- Temps ---------------------------------------------------------------
     // Unités du Scheduler par seconde (défaut 8 000 000 = 32 MHz / 4).
     void setUnitsPerSecond(int64_t ups);
+    int64_t unitsPerSecond() const { return ups_; }
     // Horloge maître externe du connecteur DSP (EX_CLK), en Hz ; 0 = absente (défaut :
     // rien n'est branché, une source sur l'horloge externe ne transfère rien).
     void setExternalClockHz(int64_t hz);
