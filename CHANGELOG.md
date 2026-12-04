@@ -2,6 +2,12 @@
 
 ## 2026-12-04 — GUI, configuration et paquets du TT et du Falcon
 
+- **Bisect à travers `tt-falcon`.** `tools/bisect_build.sh`, pour `git bisect run`,
+  construit la révision courante et rend 125 si elle ne compile pas, puis lance le test
+  donné (dossier dans `NEOST_BUILD` ; un plantage du test compte « mauvais »). Les commits
+  `ea0dadfb`, `4b286799`, `6a485e22` et `d2ab3a60` ne compilent pas seuls : `DEV.md` § Bisect
+  le note. Essayé dans un worktree jetable : `ea0dadfb` rend 125 (`TtScsi.cpp:144`),
+  `c9cc7154` construit et rend 0 ; codes de sortie du test vérifiés (1, 139 → 1, 125 → 1).
 - **EmuTOS 512 Kio dans les paquets.** `packaging/stage_free_data.sh` (macOS, AppImage,
   Windows, Raspberry Pi) et `packaging/libretro/package_libretro.sh` embarquent
   `etos512us.img` et `etos512fr.img` : un paquet avait les profils TT030 et Falcon030 sans
