@@ -14,7 +14,6 @@ la TT-RAM, le SCSI et la reprise. Les extensions Falcon restent au § 10.
 | Priorité et état | Chantier | Critère de clôture |
 | --- | --- | --- |
 | **P3 ⏸ matériel** | **Octets vides des E/S du TT** | `$FF8716-871F`, `$FF8C16-8C1F`, `$FF8C88-8C8F`, `$FF820B/0C/8261/8266-827F`. Relevé le 2026-12-04 au 68030 : aucune erreur de bus ; NeoST rend `$FF`, sauf `$FF8261` (`$00`). Hatari a03cd7c3 rend `$00` partout, mais son commit `f3e908da` dit des registres vidéo « for TT, use the same behaviour as Falcon for now (not verified) », et les plages SCSI/SCC (`b7dd0579`, `ac44c49f`) ne citent aucune mesure : pas de source pour changer. Même cas pour `$FF820E/0F` et `$FF8264/65` (pas de défilement fin sur TT) : l'en-tête de `ioMemTabTT.c` @ 36a8acf0 cite une lecture sur TT (`$FF`, `$01`, `$82`, `$65`, « data last seen on the bus ») ; NeoST rend `$FF`. Tranche : une lecture sur un TT. |
-| **P3 ⭘** | **Tailles de TT-RAM tierces hors du headless** | `--tt-ram` accepte 4 à 1024 Mio par pas de 4 ([D] Hatari) ; le GUI, `neost.cfg` et libretro ne proposent encore que 0, 4 et 16 Mio. |
 | **P2 ⏸ matériel** | **Diviseur du son DMA du TT** | Horloge CLK16F [B], diviseurs /640 [D] Hatari : mesurer 50 337 Hz contre 50 066 Hz à la sortie audio d’un TT. |
 | **P1 ⏸ pilote** | **Compatibilité LocalTalk** | Rejouer une session avec un pilote LocalTalk tiers. Les cartouches du banc échangent RTS, CTS et données LLAP après sélection du LAN. La réception d’une trame interrompue et les collisions restent à comparer au réseau physique. |
 | **P1 ⏸ matériel** | **Décodage de la ST-RAM** | Relever les alias à 4 Kio et à 8 Mio avant et après écriture de $FF8001 sur une carte 2 + 2 Mio. Le manuel ne précise pas le décodage de la dernière fenêtre sur cette variante. |
@@ -539,7 +538,8 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   perturbe pas la datation 68030/DSP, et 68030 arrêté à la date de l'arrêt du DSP (il s'arrête
   aujourd'hui là où le DSP est rattrapé, jusqu'à une trame plus tard) ; vue mémoire de la palette du VIDEL et des FIFO du
   Crossbar ; le harnais `--heat-at` ne vise pas un `InputScalar` ni un `CollapsingHeader` par
-  `item` (clic sur le libellé), recours à `win X Y`.
+  `item` (clic sur le libellé), ni un `BeginCombo` sous un onglet de *Chips* (ID pris sous la pile
+  de l'onglet), recours à `win X Y`.
 - **Carte de chaleur à travers le retour arrière** · P3 ⭘ — reset, reconfiguration et tout
   chargement d'état effacent la carte ; la garder par instantané de l'anneau coûterait une copie
   par pas.
@@ -571,7 +571,11 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
   comme Metal) : capturer par F8 en jeu. Le pilote **Metal** de RetroArch (1.22.2, macOS)
   ralentit tout, accélération du chargement coupée comprise, sauf bouton du touchpad tenu
   (Cocoa fait alors tourner sa boucle autrement) ; Vulkan charge seul. Défaut de RetroArch,
-  pas du cœur : la notice conseille Vulkan. Depuis le 2026-11-26, chaque run de
+  pas du cœur : la notice conseille Vulkan. Le pilote **gl** (contexte 2.1 de macOS) a montré
+  le 2026-12-05 que les `.glslp` ne compilaient pas (`#version 130`, corrigé : plus de ligne
+  `#version`, validé par `check_glsl.py` seulement) ; effet à l'écran à revoir, et la fenêtre
+  gl y est tombée à 0 % de CPU après ~3 min (Falcon sous EmuTOS, bureau jamais atteint avec ses
+  icônes). Depuis le 2026-11-26, chaque run de
   `release.yml` laisse un zip prêt à copier par hôte (Linux x86_64 et arm64, macOS
   universel, Windows x86_64), joué par le banc sur son hôte : de quoi faire l'essai.
 - **Publier les paquets libretro** · P3 ⏸ décision — pas de sortie libretro pour l'instant
@@ -810,7 +814,7 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
 - **Cycles de bus du 68030 sur le Falcon et le TT** · P2 ◐ — chaque cycle physique paie sa durée depuis le 2026-12-04 (ST-RAM du Falcon 4 horloges [B], créneaux de 250 ns de la ST-RAM du TT [B]) et la boucle de calibrage d'Entracte tombe dans sa fenêtre ([guide](docs/FALCON_BRINGUP.md#cycles-de-bus-du-68030)). Restent [F], chacun tranché par une boucle chronométrée sur la machine ou par les équations des GAL : l'attente du port hôte du DSP (1, U44/U67/U68) et la date des octets dans l'instruction ; la ROM du Falcon (U56-3/4) et les E/S (U44/U63) ; la contention vidéo de la ST-RAM du Falcon (DTACK retenu par le VIDEL, non modélisée) ; sur TT, la TT-RAM et ses rafales (U111/U112), la ROM, les E/S et les tranches de ST-RAM hors affichage ; le recouvrement d'une écriture par l'instruction suivante ; plus largement, Moira compte le 68030 avec la table du 68020 (sauf BRA et la remise du cache de données), sans recouvrement tête/queue.
 - **TT030 et Falcon030 hors du bureau : essais réels** · P3 ⭘ — proposés depuis le 2026-12-04 par l'APK, la page web, la borne et tous les paquets, avec l'EmuTOS 512 Kio ([guide](docs/FALCON_BRINGUP.md#interfaces)). Restent :
   - la cadence sur un téléphone, un Pi et sous Windows : le 68030 coûte 4 à 9 fois un ST au headless (`run_perfbench.py --budget` : TT EmuTOS ×1,1 du temps réel, Falcon ×1,5 à ×1,8 sur un Mac chargé ; profil et points chauds restants dans [PERFORMANCE.md § 7](docs/PERFORMANCE.md#7-le-68030-du-tt-et-du-falcon-2026-12-04)) ; la page web tient à peu près le temps réel dans Chrome sur ce Mac. Jamais lancés sur un appareil Android réel, un Pi ou Windows ;
-  - le disque dur (SCSI 0 du TT, IDE maître du Falcon), le CD-ROM (SCSI ID 6) et la TT-RAM ont leur page DRIVES et leur réglage ROM sur Android, leurs contrôles sur la page web (2026-12-04) : l'APK n'a pas été reconstruit ni lancé avec ce code (vérifié par `-fsyntax-only` du NDK et le selftest) ; la page web passe le scénario `drives` de `check_web_jspi.mjs`, sans pilote réel ni image de disque dur formatée ;
+  - le disque dur (SCSI 0 du TT, IDE maître du Falcon), le CD-ROM (SCSI ID 6) et la TT-RAM ont leur page DRIVES et leur réglage ROM sur Android, leurs contrôles sur la page web (2026-12-04) : l'APK n'a pas été reconstruit ni lancé avec ce code (vérifié par `-fsyntax-only` du NDK et le selftest ; le 2026-12-05, pas de JDK 17 sur ce Mac et son téléchargement refusé) ; la page web passe le scénario `drives` de `check_web_jspi.mjs` (MEMFS libéré des disques remplacés, refusés ou éjectés depuis le 2026-12-05), sans pilote réel ni image de disque dur formatée ;
 - **SCSI du Falcon** · P2 ◐ — le 5380 répond par le DMA ST ([guide](docs/FALCON_BRINGUP.md#disque-scsi), `run_falcon_scsi.py`). Restent :
   - les valeurs [F] : débit de 2 Mo/s (plafond du Service Guide), rafales du SDMA, adresse de fin +16 reprise de Hatari, bits d'état de `$FF860E/F` (DISKCHNG, MDET1/2 ; le bit 3, état du DMA, est sourcé par le TOS d'Atari mais sa durée à 1 n'est pas modélisée) ;
 - **Systèmes réels sur TT et Falcon : restes** · P2 ◐ — HDDRIVER démo, FreeMiNT et NetBSD 11.1 tournent ([guide TT](docs/TT_BRINGUP.md#systèmes-et-pilotes-réels), [guide Falcon](docs/FALCON_BRINGUP.md#systèmes-et-pilotes-réels), `tools/run_os_judges.py`). Restent : NetBSD sur Falcon charge son ramdisk à un secteur par tour de disquette (relance du READ SECTOR après l'ID suivant ; à revoir avec la vitesse du 68030 du Falcon) et sonde 27 s l'esclave IDE absent ([F], Hatari 18,5 s) ; Linux/m68k, AHDI, ICD et CBHD non essayés ; SysInfo, Gembench et les tests FPU/PMMU de la scène non essayés ; une faute de prefetch sur la cible d'un JSR, BSR, RTD ou d'un saut au gestionnaire d'exception remet encore les registres d'avant l'instruction (`extern/moira/NEOST_VENDOR.md`, « MC68030 : défaut de prefetch »).

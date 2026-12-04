@@ -732,6 +732,10 @@ l'OS vidés, pointeur « entré » une fois pour toutes, lectures directes de l'
 émulation joystick au clavier coupées, capture de la souris (plein écran compris) sans
 prise du vrai pointeur, presse-papiers en mémoire, disposition QWERTY simulée par défaut,
 `neost.cfg` et `imgui.ini` gelés même sans `--run-frames`.
+Pour un essai, le `neost.cfg` se pose dans `$XDG_CONFIG_HOME/neost/` (dossier jetable) et
+nomme `disk=` : sans elle, le GUI monte `disks/diskA.st` du dépôt. Un champ de chemin garde
+son texte après un refus (`key primary+a` avant `type`). Un pas de `--heat-at` est daté en
+trames émulées : après une pause du débogueur, enchaîner les étapes à la même trame (`wait`).
 La commande `noise` appelle les rappels installés comme l'OS : rien ne bouge
 (`NEOST_HEAT_PHYSICAL=1` les laisse en place : le pointeur saute, une touche part au ST,
 C efface la carte). `tools/run_heatmap_gestures.py` joue 118 vérifications (hors palier :

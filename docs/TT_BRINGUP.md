@@ -27,10 +27,15 @@ de base de 2 Mio (§ II.4).
 
 Le headless accepte les tailles de ST-RAM `2m`, `4m` et `10m`. La carte
 de 8 Mio complète les 2 Mio de la carte mère (§ 2.2.4 du manuel de maintenance).
-La clé de configuration `tt_ram` et l’option `--tt-ram` acceptent
-`0`, `4m` ou `16m` (cartes d’Atari), et `32m`, `64m`, `128m` ou `256m` : cartes de tiers,
-jusqu’aux 256 Mio de la carte Storm (notice « Storm & Thunder info », deux barrettes EDO de
-128 Mio). Elegant Machinery (Evolution) en exige plus de 16. La page Memory du GUI et l’option `neost_tt_ram` du cœur libretro proposent toutes ces tailles ; Android et le web n’ont pas de TT-RAM. Pour diagnostiquer un arrêt, borner la trace à une
+La clé de configuration `tt_ram`, l’option `--tt-ram` et l’option `neost_tt_ram` du cœur
+libretro partagent une grammaire (`parseTtRamMiB`) : `0`, `4m` ou `16m` (cartes d’Atari), ou
+tout multiple de 4 Mio jusqu’à `1024m` : cartes de tiers ([D] Hatari), dont les 256 Mio de
+la carte Storm (notice « Storm & Thunder info », deux barrettes EDO de 128 Mio). Elegant
+Machinery (Evolution) en exige plus de 16. La page Memory du GUI propose 32 à 1 024 Mio (une
+autre taille lue dans `neost.cfg` garde son bouton) ; libretro, 32 à 1 024 Mio par puissances
+de deux ; Android et le web s’arrêtent à 16 Mio. Vérifié dans le vrai GUI (2026-12-05) : clic
+*32 MB* puis *Apply and restart* sous TOS 3.06 UK, test mémoire « TT RAM 32768 KB »,
+`ramtop` = `$03000000` dans la vue mémoire, barre d’état « 2 MB + 32 MB TT ». Pour diagnostiquer un arrêt, borner la trace à une
 trame.
 
 ```sh

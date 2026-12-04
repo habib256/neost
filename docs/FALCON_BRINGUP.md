@@ -722,7 +722,11 @@ non remesuré).
   P: désassemblé, mémoires X/Y/P, pas à pas, points d'arrêt), VIDEL (registres, image,
   cadence), Crossbar (matrice, horloges, DMA), IDE, 5380, SCC, NVRAM éditable (langue,
   clavier, mode vidéo de démarrage), PMMU et FPU. Headless : `--inspect-at N VUES`,
-  `--dsp-break HEX` ([DEV.md](../DEV.md#débogage-headless-loutil-n1)).
+  `--dsp-break HEX` ([DEV.md](../DEV.md#débogage-headless-loutil-n1)). Essayé dans le vrai
+  GUI sous TOS 4.04 (2026-12-05) : pause, *Step DSP*, point d'arrêt posé d'un clic sur la
+  boucle `jmp p:$0051` (« stopped on P:0051 »), retiré, reprise ; NVRAM écrite en langue
+  France → bureau en français au reset suivant ; mode `$001A` (VGA, 80 colonnes, 16 couleurs,
+  hors compatibilité ST) → démarrage en 640 × 480 au lieu du 320 × 200 du mode `$0082`.
 
 ## Disque IDE
 
@@ -879,6 +883,15 @@ l’éjection devient forcée. Clés `neost.cfg` : `ide_cd=ISO`, `ide2_cd=ISO` e
 `scsi_cd=ID:ISO`, écrites seulement quand le lecteur est branché (ISO vide : lecteur sans
 disque), relues par `--from-cfg`. Le cœur libretro prend un contenu `.iso` ou `.cue` : voir
 LIBRETRO.md, « Disque compact ».
+
+Essayé dans le vrai GUI d'un TT (2026-12-05), une cartouche forgée posant PREVENT sur la
+cible 6 (commandes de `tools/run_cdrom.py`) : la page affiche « locked by the Atari », un
+`.cue` tapé dans le champ est refusé (« Disc locked by the Atari: eject it first »),
+l'éjection forcée passe, le `.cue` s'insère (2 pistes dont 1 audio), la liste *CD audio*
+passe à *Not connected*. Le disque inséré après l'éjection forcée reste verrouillé : NeoST
+tient PREVENT pour un état du lecteur, levé par ALLOW ou un reset, pas par le changement de
+disque. Ce que fait un vrai lecteur après une éjection d'urgence n'est pas sourcé ici ([F] ;
+le texte de PREVENT ALLOW MEDIUM REMOVAL de SCSI-2 et de SFF-8020i le trancherait).
 
 - [B] Protocole ATAPI, ATA/ATAPI-4 rév. 18 et SFF-8020i rév. 2.6 :
   - signature `14h/EBh` et Status `00h` après tout reset ; IDENTIFY DEVICE
