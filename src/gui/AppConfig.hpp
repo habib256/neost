@@ -54,6 +54,11 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 // (ordre du disque) ou cpu (format du 68030) — --ide-order du headless.
                 std::string ideOrder = "auto", ide2Order = "auto";
                 bool modem = false;   // modem Hayes sur l'USART (pont AT → TCP)
+                // Port du modem (--modem-port du headless) : st (USART du MFP, défaut),
+                // serial1 (TT : USART du second MFP) ou modem2 (canal B du SCC : Mega STE, TT,
+                // Falcon). Appels entrants (--modem-listen) : « [ADDR:]PORT », vide = sans écoute.
+                std::string modemPort = "st";
+                std::string modemListen;
                 bool midiLoopback = false; // fiche de bouclage MIDI OUT→IN (diagnostics ; OFF = vrai ST)
                 // Anneau MIDI sur UDP (MIDI Maze en ligne) : "hôte:port[:écoute]" du pair
                 // aval, comme --midi-net du headless ; vide = anneau débranché.
@@ -194,6 +199,11 @@ void trimConfigLine(std::string& line);
 
 // Applique UNE ligne « clé=valeur » à `c` (partagé par neost.cfg et les profils).
 void parseConfigLine(Config& c, std::string line);
+
+// modem_listen= : « [127.0.0.1:|0.0.0.0:]PORT » (PORT 0 = port libre choisi par l'hôte), la
+// grammaire de --modem-listen. false si la valeur est illisible ; `loopbackOnly` vaut faux
+// seulement pour 0.0.0.0, qu'il faut demander.
+bool parseModemListen(const std::string& spec, int& port, bool& loopbackOnly);
 
 // Coussin audio borné comme Audio::setLatencyMs : [20, 250] ms.
 constexpr int kAudioLatencyMinMs = 20, kAudioLatencyMaxMs = 250;

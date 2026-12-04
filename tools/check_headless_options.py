@@ -305,6 +305,23 @@ def lot_2026_11_12() -> None:
                 check(f"--from-cfg rejoue ide_order={order}", ok,
                       "l'ordre imposé dans le GUI doit atteindre --ide-order.", out[-300:])
 
+            # modem_port= et modem_listen= (page Network) : le port du TT et l'écoute ; un port
+            # absent de la machine retombe sur l'USART du MFP, avec un avertissement.
+            for machine, extra, needles in (
+                    ("tt", "modem_port=serial1\nmodem_listen=0\n",
+                     ("Hayes modem on TT Serial 1", "Hayes modem answers calls on 127.0.0.1:")),
+                    ("st", "modem_port=modem2\n",
+                     ("modem_port=modem2 not on this machine", "Hayes modem on RS-232"))):
+                rom = rom512 if machine == "tt" else ROM
+                cfg.write_text(f"rom={rom}\nmachine={machine}\nmem=4m\nmodem=1\n{extra}")
+                rc, out = rc_of(["--from-cfg", cfg, "--frames", "2"])
+                if "no network backend" in out:
+                    continue
+                check(f"--from-cfg rejoue le modem ({machine}: {extra.strip().replace(chr(10), ' ')})",
+                      rc == 0 and all(n in out for n in needles),
+                      "le port et l'écoute choisis dans le GUI doivent atteindre --modem-port / --modem-listen.",
+                      out[-400:])
+
         for name in ("side-a", "side-b"):
             with zipfile.ZipFile(tmp / f"{name}.zip", "w", zipfile.ZIP_DEFLATED) as z:
                 z.writestr("Set/__MACOSX/A.st", "metadata")

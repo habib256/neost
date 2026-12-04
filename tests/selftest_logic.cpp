@@ -1937,6 +1937,32 @@ static void testConfigParser() {
         Config defaults;
         checkStr("cfg : ordre IDE par défaut", defaults.ideOrder, "auto");
     }
+    {
+        // Port du modem et appels entrants (page Network) : modem_port= et modem_listen=.
+        Config cfg;
+        cfg.modemPort = "modem2";
+        cfg.modemListen = "0.0.0.0:2323";
+        std::ostringstream out;
+        writeConfigKeys(out, cfg, false);
+        std::istringstream saved(out.str());
+        Config restored;
+        std::string line;
+        while (std::getline(saved, line)) parseConfigLine(restored, line);
+        checkStr("cfg : modem_port=modem2 relu", restored.modemPort, "modem2");
+        checkStr("cfg : modem_listen relu", restored.modemListen, "0.0.0.0:2323");
+        Config odd;
+        parseConfigLine(odd, "modem_port=serial3");
+        parseConfigLine(odd, "modem_listen=10.0.0.1:23");
+        checkStr("cfg : port de modem inconnu → st", odd.modemPort, "st");
+        checkStr("cfg : écoute illisible → vide", odd.modemListen, "");
+        checkBool("cfg : modem= n'avale pas modem_port=", odd.modem, false);
+        int port = -1; bool lo = false;
+        checkBool("écoute « 2323 » lue", parseModemListen("2323", port, lo) && port == 2323 && lo, true);
+        checkBool("écoute « 0.0.0.0:0 » : port libre, réseau", parseModemListen("0.0.0.0:0", port, lo) && port == 0 && !lo, true);
+        checkBool("écoute « 127.0.0.1:65536 » refusée", parseModemListen("127.0.0.1:65536", port, lo), false);
+        checkBool("écoute « 23a » refusée", parseModemListen("23a", port, lo), false);
+        checkBool("écoute vide refusée", parseModemListen("", port, lo), false);
+    }
 
     // --- Listes d'appareils MIDI : le piège des PROFILS ------------------------
     // parseConfigLine est partagé avec les profils nommés, qui s'appliquent PAR-DESSUS

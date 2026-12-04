@@ -397,6 +397,7 @@ struct App {
     // `audio` en deuxième). `hayesModem` référence machine.mfp : avant `machine`.
     std::unique_ptr<Machine>        machine;
     std::unique_ptr<HayesModem>     hayesModem;   // nul tant que le modem est OFF
+    std::string modemPortBuilt, modemListenBuilt; // port effectif et écoute du modem branché
     // Anneau MIDI sur UDP (midi_net=, page MIDI) : nul tant qu'il est débranché.
     // L'ACIA (machine.midi) le référence par pointeur : avant `machine`, comme le modem.
     std::unique_ptr<MidiRing>       midiRing;

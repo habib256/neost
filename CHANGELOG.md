@@ -2,6 +2,17 @@
 
 ## 2026-12-04 — GUI, configuration et paquets du TT et du Falcon
 
+- **Port du modem et appels entrants dans le GUI.** Page Network : liste *Modem port*
+  (USART du MFP, Serial 1 du TT, Modem 2 sur le canal B du SCC du Mega STE, du TT et du
+  Falcon ; seuls les ports de la machine sont proposés) et champ *Answer calls*
+  (`[0.0.0.0:]port`, vide = sans écoute) ; le port réellement écouté s'affiche. Clés
+  `modem_port=` et `modem_listen=`, relues par `--from-cfg` ; un port absent de la machine
+  branche l'USART du MFP avec un avertissement, au lieu du refus de `--modem-port`. Le modem
+  se rebranche à chaud quand le port ou l'écoute change. Vérifié dans le vrai GUI d'un TT :
+  passage de RS-232 à Serial 1, écoute ouverte (« answers calls on 127.0.0.1:49224 »),
+  connexion TCP acceptée (`nc`) ; relecture des deux clés au démarrage ;
+  `check_headless_options.py` (TT Serial 1 + écoute, ST avec `modem_port=modem2` retombé sur
+  le MFP) ; aller-retour des clés et grammaire de l'écoute dans `neost-selftest`.
 - **Ordre des octets IDE imposé depuis le GUI, `neost.cfg` et le cœur libretro.** Page
   Hard disks du Falcon : une liste *Byte order* (Auto, Disk (ATA), 68030) sous chaque unité ;
   clés `ide_order=` et `ide2_order=`, relues par `--from-cfg` ; un changement redémarre

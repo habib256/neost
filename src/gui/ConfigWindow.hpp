@@ -91,6 +91,12 @@ struct ConfigUi {
     // Sortie écoutée (page Sound) : falcon_output= et tt_output= ("" = rien).
     std::string reqFalconOutput, reqTtOutput;
     int  reqModem = -1;                   // modem Hayes RS-232 (0/1)
+    std::string reqModemPort;             // st, serial1 ou modem2 ("" = rien)
+    // Appels entrants : champ « [ADDR:]PORT » semé une fois depuis cfg.modemListen ;
+    // requête d'application ; port réellement écouté (lecture, 0 = aucun).
+    char modemListenEdit[64] = "";
+    bool modemListenInit = false, reqModemListen = false;
+    int  modemListenPort = 0;
     int  reqEther = -1;                   // EtherNEC NE2000 (0/1)
     // Sorties MIDI (page Sound) : synthé GM, port CoreMIDI, MT-32 (0/1) ; modèle 0 auto/1 MT-32/2 CM-32L.
     int  reqMidiOutGm = -1, reqMidiOutPort = -1, reqMidiOutMt32 = -1, reqMt32Model = -1;

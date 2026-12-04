@@ -307,7 +307,8 @@ void usage() {
         "  --serial1-dump F  TT: bytes sent by the USART of the second MFP (Serial 1)\n"
         "  --from-cfg F      replay the GUI config (neost.cfg); later options override it\n"
         "                    (Falcon030: falcon_monitor=, fpu=/fpu_model=, ide=, ide2=, scsi=,\n"
-        "                    ide_order=, ide2_order=, falcon_output=; TT030: tt_output=)\n"
+        "                    ide_order=, ide2_order=, falcon_output=; TT030: tt_output=;\n"
+        "                    modem: modem_port=, modem_listen=)\n"
         "  --dump-at N A L F raw dump of L bytes of RAM from $A (hex) after frame N → F\n"
         "  --probe NAME=A:L  sample L bytes (1/2/4) at hex address A, repeatable.\n"
         "                    Side-effect free (debugger read): I/O registers read $FF\n"
@@ -2320,6 +2321,18 @@ int main(int argc, char** argv) {
             for (int id = 1; id < TtScsi::kInitiatorId; ++id)
                 if (!fc.scsiIds[id].empty()) { configuredScsiMore[id] = resolve(fc.scsiIds[id]); scsiMore[id].clear(); }
             modemFlag    = fc.modem;
+            // Port et écoute du modem (page Network du GUI, App::modemApply). Le GUI branche
+            // l'USART du MFP quand la machine n'a pas le port choisi ; ici aussi, avec un
+            // avertissement, au lieu du refus de --modem-port (code 2).
+            if (fc.modem) {
+                const MachineType cm = fc.machine.empty() ? machType : parseMachine(fc.machine.c_str());
+                modemSerial1 = fc.modemPort == "serial1" && cm == MachineType::Tt;
+                modemScc = fc.modemPort == "modem2" && machineHasScc(cm);
+                if (fc.modemPort != "st" && !modemSerial1 && !modemScc)
+                    std::fprintf(stderr, "[headless] %s: modem_port=%s not on this machine, MFP USART used\n",
+                                 p, fc.modemPort.c_str());
+                modemListen = fc.modemListen;
+            }
             ethernecFlag = fc.ethernec;
             netusbeeFlag = fc.netusbee;
             usbSpecs[0] = fc.usb1; usbSpecs[1] = fc.usb2;

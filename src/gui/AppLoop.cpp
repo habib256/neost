@@ -1035,6 +1035,7 @@ static void syncConfigUi(App& A, Frame& F) {
     cfgUi.driveSound = driveSoundOn;
     cfgUi.driveSoundAvail = driveSoundAvail;
     cfgUi.rewind = A.rewind.enabled();
+    cfgUi.modemListenPort = A.hayesModem ? A.hayesModem->listenPort() : 0;
     cfgUi.curGemdos = cfg.gemdos.empty() ? std::string() : A.resolvePath(cfg.gemdos);
     cfgUi.curSd2    = cfg.sd2.empty()    ? std::string() : A.resolvePath(cfg.sd2);
     cfgUi.mt32Status = mt32.isOpen() ? (mt32.model() + " running") : mt32.lastError();
@@ -1237,6 +1238,29 @@ static void consumeSerialNetRequests(App& A, Frame& F) {
 #endif
         saveConfig(A, exeDir, cfg, &machine);
         cfgUi.reqModem = -1;
+    }
+    // Port du modem et écoute des appels (page Network) : rebranché à chaud s'il est actif.
+    if (!cfgUi.reqModemPort.empty() || cfgUi.reqModemListen) {
+        bool ok = true;
+        if (!cfgUi.reqModemPort.empty()) cfg.modemPort = cfgUi.reqModemPort;
+        if (cfgUi.reqModemListen) {
+            const std::string spec = cfgUi.modemListenEdit;
+            int port = 0; bool lo = true;
+            if (spec.empty() || neost::appconfig::parseModemListen(spec, port, lo)) cfg.modemListen = spec;
+            else {
+                ok = false;
+                A.stateMsg = "Incoming calls: expected [127.0.0.1:|0.0.0.0:]PORT";
+                A.stateMsgFrames = 200;
+            }
+        }
+        cfgUi.reqModemPort.clear();
+        cfgUi.reqModemListen = false;
+        if (ok) {
+#ifdef NEOST_WITH_NET
+            if (cfg.modem) A.modemApply(true);
+#endif
+            saveConfig(A, exeDir, cfg, &machine);
+        }
     }
     if (cfgUi.reqEther >= 0) {
         cfg.ethernec = (cfgUi.reqEther == 1);
@@ -1654,6 +1678,7 @@ static void consumeProfileRequests(App& A, Frame& F) {
             cfgUi.mixInit = false;
             cfgUi.natInit = false;
             cfgUi.midiNetInit = false;
+            cfgUi.modemListenInit = false;
             saveConfig(A, exeDir, cfg, &machine);
             reqRebuild = true;        // modèle/RAM/FPU/ROM/cartouche/HD/moniteur/FDC (+ UltraSatan)
             cfgUi.pendInit = false;   // resème les champs « en attente »

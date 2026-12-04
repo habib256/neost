@@ -439,10 +439,6 @@ le cœur. → [`docs/REFERENCE_LADDER.md`](docs/REFERENCE_LADDER.md)
 - **Modem / STinG** · P3 ◐ — installation documentée (`docs/TEST_SOFTWARE.md` § 4 quater). Banc SLIP de bout
   en bout bloqué : `SERIAL.STX` absent (archive STinG 1.26), pas de pair SLIP côté hôte (piste : un numéro
   réservé du modem vers le NAT intégré), composeur de STinG.
-- **Port du modem et appel entrant dans le GUI** · P3 ⭘ — `--modem-port modem2|serial1` et
-  `--modem-listen` n'existent qu'au headless : le GUI et `neost.cfg` branchent le modem sur
-  l'USART du MFP et sans écoute. Une clé `modem_port=`, une clé d'écoute et leurs réglages sur
-  la page Network. → [`docs/EXTENSIONS.md`](docs/EXTENSIONS.md)
 - **Banc STinG → theoldnet.com** · P3 ⭘ — le site répond 403 à une requête sans User-Agent depuis 2026-11 :
   ajouter un User-Agent à STGTEST ou changer de cible ; les docs qui attendent « 200 » sont à revoir.
 - **Passerelle intégrée au NAT** · P3 ⏸ décision — relais TLS côté hôte pour HTTP, IMAP, SMTP et

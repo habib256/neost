@@ -203,6 +203,21 @@ static bool isPathKey(const std::string& line) {
     return false;
 }
 
+bool parseModemListen(const std::string& spec, int& port, bool& loopbackOnly) {
+    std::string addr = "127.0.0.1", text = spec;
+    if (const auto colon = spec.rfind(':'); colon != std::string::npos) {
+        addr = spec.substr(0, colon);
+        text = spec.substr(colon + 1);
+    }
+    if (text.empty() || text.size() > 5 || text.find_first_not_of("0123456789") != std::string::npos)
+        return false;
+    const int p = std::atoi(text.c_str());
+    if (p > 65535 || (addr != "127.0.0.1" && addr != "0.0.0.0")) return false;
+    port = p;
+    loopbackOnly = addr == "127.0.0.1";
+    return true;
+}
+
 void trimConfigLine(std::string& line) {
     while (!line.empty() && line.back() == '\r') line.pop_back();
     if (isPathKey(line)) return;
@@ -229,6 +244,15 @@ void parseConfigLine(Config& c, std::string line) {
         (slave ? c.ide2Order : c.ideOrder) = (v == "ata" || v == "cpu") ? v : "auto";
     }
     else if (line.rfind("modem=", 0) == 0) c.modem = (line.substr(6) == "1");
+    else if (line.rfind("modem_port=", 0) == 0) {
+        const auto v = line.substr(11);
+        c.modemPort = (v == "serial1" || v == "modem2") ? v : "st";
+    }
+    else if (line.rfind("modem_listen=", 0) == 0) {
+        int port = 0; bool lo = true;
+        const auto v = line.substr(13);
+        c.modemListen = parseModemListen(v, port, lo) ? v : std::string();
+    }
     else if (line.rfind("midi_loopback=", 0) == 0) c.midiLoopback = (line.substr(14) == "1");
     else if (line.rfind("midi_net=", 0) == 0) c.midiNet = line.substr(9);
     else if (line.rfind("midi_out_gm=", 0) == 0) c.midiOutGm = (line.substr(12) == "1");
@@ -463,6 +487,8 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
         if (!w.scsiIds[id].empty()) f << "\nscsi" << id << "=" << oneLine(w.scsiIds[id]);
     f
       << "\nmodem=" << (w.modem ? 1 : 0)
+      << "\nmodem_port=" << oneLine(w.modemPort)
+      << "\nmodem_listen=" << oneLine(w.modemListen)
       << "\nmidi_loopback=" << (w.midiLoopback ? 1 : 0)
       << "\nmidi_net=" << oneLine(w.midiNet)
       << "\nmidi_out_gm=" << (w.midiOutGm ? 1 : 0)

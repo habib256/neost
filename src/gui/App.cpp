@@ -388,17 +388,60 @@ void App::modemApply(bool on) {
         std::fprintf(stderr, "[modem] off: invalid net_allow_domains '%s'\n", A.cfg.netAllowDomains.c_str());
         A.cfg.modem = on = false;
     }
-    if (on && hayesModem) hayesModem->setAllowedDomains(A.cfg.netAllowDomains);   // profil : sa liste
-    if (on && !hayesModem) {
-        hayesModem = std::make_unique<HayesModem>(machine.mfp);
-        HayesModem* m = hayesModem.get();
-        m->setAllowedDomains(A.cfg.netAllowDomains);
-        machine.mfp.setSerialSink([m](uint8_t b) { m->onTx(b); });
-        machine.setRs232LineSink([m](uint8_t a) { m->onPortA(a); });   // DTR, reset
-    } else if (!on && hayesModem) {
+    // Port effectif (modem_port=, --modem-port du headless) : la machine doit l'avoir. Sinon
+    // l'USART du MFP, sans changer la clé : revenir au TT ou au Falcon retrouve le choix.
+    const MachineType t = machine.machineType();
+    const std::string port = A.cfg.modemPort == "serial1" && t == MachineType::Tt ? "serial1"
+                           : A.cfg.modemPort == "modem2" && machineHasScc(t)    ? "modem2" : "st";
+    // Un autre port ou une autre écoute : on débranche, puis on rebranche ci-dessous.
+    if (hayesModem && (!on || port != A.modemPortBuilt || A.cfg.modemListen != A.modemListenBuilt)) {
         machine.mfp.setSerialSink({});
+        machine.mfpTt.setSerialSink({});
+        machine.scc.setSerialSink({});
         machine.setRs232LineSink({});
         hayesModem.reset();
+    }
+    if (on && hayesModem) hayesModem->setAllowedDomains(A.cfg.netAllowDomains);   // profil : sa liste
+    if (!on || hayesModem) return;
+    if (port == "modem2") {
+        // [B] Atari TT030 Hardware Reference Manual, juin 1990, § III.3 : le canal B du SCC
+        // est le port « Modem 2 ». RI n'entre qu'au MFP2 du TT (même câblage que le headless).
+        std::function<void(bool)> ring;
+        if (t == MachineType::Tt) ring = [&machine](bool r) { machine.setTtRingIndicator(r); };
+        hayesModem = std::make_unique<HayesModem>(makeSccModemPort(machine.scc, 1, std::move(ring)));
+        HayesModem* m = hayesModem.get();
+        machine.scc.setSerialSink([m](int ch, uint8_t b) { if (ch == 1) m->onTx(b); });
+    } else if (port == "serial1") {
+        // [B] même manuel, § III.4 : Serial 1 = USART du MFP-2, trois fils (ni DTR ni DCD).
+        hayesModem = std::make_unique<HayesModem>(makeMfpModemPort(machine.mfpTt, false));
+        HayesModem* m = hayesModem.get();
+        machine.mfpTt.setSerialSink([m](uint8_t b) { m->onTx(b); });
+    } else {
+        hayesModem = std::make_unique<HayesModem>(machine.mfp);
+        HayesModem* m = hayesModem.get();
+        machine.mfp.setSerialSink([m](uint8_t b) { m->onTx(b); });
+        machine.setRs232LineSink([m](uint8_t a) { m->onPortA(a); });   // DTR, reset
+    }
+    hayesModem->setAllowedDomains(A.cfg.netAllowDomains);
+    A.modemPortBuilt = port;
+    A.modemListenBuilt = A.cfg.modemListen;
+    if (port != A.cfg.modemPort)
+        A.addStateMsg("Modem port " + A.cfg.modemPort + " is not on this machine: modem on the MFP serial port", 300);
+    std::fprintf(stderr, "[modem] Hayes modem on %s\n", port == "modem2" ? "Modem 2 (SCC channel B)"
+                                                         : port == "serial1" ? "TT Serial 1" : "RS-232 (MFP USART)");
+    // Appels entrants (modem_listen=) : une connexion TCP fait sonner le modem (RING, RI).
+    int listenPort = 0;
+    bool loopbackOnly = true;
+    if (!A.cfg.modemListen.empty()) {
+        std::string err;
+        if (!neost::appconfig::parseModemListen(A.cfg.modemListen, listenPort, loopbackOnly)
+            || !hayesModem->listen(listenPort, loopbackOnly, err)) {
+            A.addStateMsg("Modem: cannot answer calls on " + A.cfg.modemListen + (err.empty() ? "" : " (" + err + ")"), 300);
+            std::fprintf(stderr, "[modem] listen %s failed: %s\n", A.cfg.modemListen.c_str(), err.c_str());
+        } else {
+            std::fprintf(stderr, "[modem] answers calls on %s:%d\n", loopbackOnly ? "127.0.0.1" : "0.0.0.0",
+                         hayesModem->listenPort());
+        }
     }
 }
 #endif

@@ -2503,7 +2503,8 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   l'annule), chute de DTR selon `AT&D0-3` (défaut `&D2`), reset du ST = DTR au repos =
   raccroché, lignes AT à commandes multiples (`neost-modem-test`). Depuis le 2026-12-04 :
   canal B du SCC (`--modem-port modem2`, DCD dans RR0, DTR de WR5) et appel entrant
-  (`--modem-listen`, `RING`, RI, `ATA`, `ATS0`). Sur le MFP, s'appuie sur
+  (`--modem-listen`, `RING`, RI, `ATA`, `ATS0`), aussi dans le GUI (page Network, clés
+  `modem_port=` et `modem_listen=`). Sur le MFP, s'appuie sur
   **`Mfp::receiveByte`** — injection RX **cadencée** au débit série (`Scheduler::SERIAL_RX`,
   IRQ RxFull par octet). Vérifié `MODMTEST.TOS` ↔ serveur TCP local.
 - **EtherNEC — NE2000 sur le port cartouche** (`io/Ne2000`, `--ethernec`) : carte réseau

@@ -524,8 +524,41 @@ void drawNetworkPage(bool modemOn, bool etherOn,
     // Modem Hayes : le logiciel d'époque — terminaux, BBS, STinG/STiK en SLIP —
     // parle à « un modem sur le port série ».
     bool mdm = modemOn;
-    if (ImGui::Checkbox("Hayes modem on RS-232 (AT commands \xe2\x86\x92 TCP bridge)", &mdm))
+    if (ImGui::Checkbox("Hayes modem (AT commands \xe2\x86\x92 TCP bridge)", &mdm))
         reqModem = mdm ? 1 : 0;
+    if (ui.cfg && ui.machine) {
+        // Port du modem (modem_port=, --modem-port) : les ports série de la machine. Un port
+        // absent n'est pas proposé ; la clé le garde pour la machine qui l'a.
+        const MachineType t = ui.machine->machineType();
+        static const char* const ids[] = { "st", "serial1", "modem2" };
+        static const char* const labels[] = { "Modem 1 / RS-232 (MFP)", "Serial 1 (TT, second MFP)",
+                                              "Modem 2 (SCC channel B)" };
+        const bool has[] = { true, t == MachineType::Tt, machineHasScc(t) };
+        if (has[1] || has[2]) {
+            int sel = 0;
+            for (int i = 1; i < 3; ++i) if (has[i] && ui.cfg->modemPort == ids[i]) sel = i;
+            ImGui::SetNextItemWidth(230.0f);
+            if (ImGui::BeginCombo("Modem port", labels[sel])) {
+                for (int i = 0; i < 3; ++i)
+                    if (has[i] && ImGui::Selectable(labels[i], sel == i) && sel != i) ui.reqModemPort = ids[i];
+                ImGui::EndCombo();
+            }
+        }
+        // Appels entrants (modem_listen=, --modem-listen) : une connexion TCP fait sonner le
+        // modem ; ATA ou ATS0=n répond. Vide = pas d'écoute.
+        if (!ui.modemListenInit) {
+            std::snprintf(ui.modemListenEdit, sizeof ui.modemListenEdit, "%s", ui.cfg->modemListen.c_str());
+            ui.modemListenInit = true;
+        }
+        ImGui::SetNextItemWidth(110.0f);
+        ImGui::InputTextWithHint("##modemListen", "[0.0.0.0:]port", ui.modemListenEdit, sizeof ui.modemListenEdit);
+        ImGui::SameLine();
+        if (ImGui::Button("Answer calls")) ui.reqModemListen = true;
+        if (ui.modemListenPort > 0)
+            ImGui::TextDisabled("Answering on port %d (ATA or ATS0=n answers)", ui.modemListenPort);
+        else
+            ImGui::TextDisabled("Incoming calls: a TCP connection rings the modem. Empty = off.");
+    }
 
     // EtherNEC : NE2000 sur le port cartouche → pilotes STinG/MiNTnet historiques.
     // NetUSBee : la MÊME NE2000 + un hôte USB ISP1160 — les deux sont exclusifs
