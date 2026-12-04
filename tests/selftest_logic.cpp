@@ -241,6 +241,7 @@ int testTtAudioLevel(); // niveau du YM quand le mélange passe par le LMC1992
 int testTtDmaSoundClock(); // son DMA du TT cadencé par le quartz maître
 int testTtCiin(); // CIIN du 68030 : E/S jamais servies par le cache
 int testTtCback(); // CBACK du 68030 : rafale de remplissage depuis la TT-RAM seule
+int testBus030Cycles(); // cycles de bus du 68030 : port de 16 bits du Falcon, créneau de la ST-RAM du TT
 int testTtScsiDmac(); // DMAC SCSI : b et z effacés à la lecture, DMA coupé
 int testTtRingIndicator(); // RI du port Modem 2 sur GPIP3 du MFP2
 int testTtFpuModel(); // coprocesseur du TT : MC68882 ou MC68881 (tests/tt_fpu_model_logic.cpp)
@@ -1729,8 +1730,10 @@ static void testTosImageLoad() {
         checkHex("TT SCU : écriture ROM refusée via vecteur 2", tt.cpu.pc(), 0x00E00100);
         const auto timeoutCycles = measureFault(0x00600000);
         checkHex("TT SCU : accès sans réponse via vecteur 2", tt.cpu.pc(), 0x00E00100);
-        checkBool("TT SCU : refus de protection sans attente de bus", protectedCycles < 16, true);
-        checkInt("TT SCU : expiration à 16 µs sans réponse", long(timeoutCycles), 128);
+        // Les deux mesures comprennent l'empilement de la trame en ST-RAM (créneaux de
+        // 250 ns, NeostMoira::bus030Cycle) ; seule l'attente du SCU les sépare.
+        checkBool("TT SCU : refus de protection sans attente de bus", protectedCycles < timeoutCycles - 120, true);
+        checkInt("TT SCU : expiration à 16 µs sans réponse", long(timeoutCycles - protectedCycles), 128);
     }
 
     // Cartouches.
@@ -5137,7 +5140,11 @@ static void testCoreChecksumWitness() {
         boot(tt, r, 0xE00000);
         // Entrée du gestionnaire : trame empilée, reprise d'instruction en attente.
         checkBool("TT : arrêt à l'entrée du gestionnaire de bus error", runTo(tt, 0xE00200), true);
-        witness("TT, gestionnaire de bus error", tt, MachineType::Tt, 2u << 20, r, 0xE00000, 300);
+        // 20 cycles : depuis les cycles de bus du 68030 (2026-12-04), l'empilement de la
+        // trame en ST-RAM allonge l'instruction fautive ; arrêtée après 200 ou 300 cycles, la
+        // machine fraîche est déjà à l'entrée du gestionnaire, comme la référence : elle
+        // doit s'arrêter avant l'instruction fautive.
+        witness("TT, gestionnaire de bus error", tt, MachineType::Tt, 2u << 20, r, 0xE00000, 20);
         // Après le RTE : instruction redémarrée, complétion du cycle en attente.
         checkBool("TT : retour sur l'instruction fautive", runTo(tt, 0xE0007C), true);
         witness("TT, complétion en attente", tt, MachineType::Tt, 2u << 20, r, 0xE00000, 300);
@@ -6379,6 +6386,7 @@ int main() {
     if (const int failures = testTtDmaSoundClock()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtCiin()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtCback()) g_fail += failures; else ++g_ok;
+    if (const int failures = testBus030Cycles()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtScsiDmac()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtRingIndicator()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtScsiTarget()) g_fail += failures; else ++g_ok;
