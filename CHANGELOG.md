@@ -1,5 +1,39 @@
 # Changelog — NeoST
 
+## 2026-12-04 — Falcon030 : SCSI 5380 par le DMA ST ; TT : MC68881 au choix
+
+- **Cœur NCR 5380 partagé.** La puce, le bus et les cibles quittent `TtScsi` pour
+  `io/Ncr5380`. Le TT n'y ajoute que son DMAC et son IRQ, dans le même format d'état.
+  Deux citations fausses du Design Manual sont corrigées : la sélection est au § 7, et le
+  délai de sélection revient au pilote (SCSI-2 § 5.7.17, 250 ms).
+- **SCSI du Falcon.** Le 53C80 répond au DMA ST en mode HDC, sur le registre que donnent les
+  bits 2-0 de `$FF8606` (schéma rév. A feuille 7). Son DRQ est servi par l'adresse et le
+  compteur du DMA disquette :
+  - le compteur passe sur 14 bits ;
+  - les octets passent à l'échéance `Scheduler::SCSI_F`, au plafond de 2 Mo/s ;
+  - l'IRQ de phase rejoint GPIP5 en ET avec le FDC et l'IDE ;
+  - EOP reste inactif, donc pas d'IRQ de fin de compte, à la différence de Hatari ;
+  - l'adresse de fin prend 16 octets de plus quand le compte coupe DATA IN ;
+  - XRESET remet la puce à zéro.
+
+  `--scsi` est accepté sur Falcon et `--acsi` y est refusé. TOS 4.04 exécute le secteur
+  racine de la cible 0 et EmuTOS 512k monte C: (`run_falcon_scsi.py`, ajouté au palier complet
+  avec `run_falcon_ide.py`). Section d'état `falcon-scsi` prête.
+- **`$FF860E/F` relisible sur Falcon, bit 3 à 0.** TOS 4 et EmuTOS bouclent sur ce bit avant
+  un DMA SCSI ou une écriture disquette. La lecture rendait `$FF` : les deux chemins se
+  seraient bloqués.
+- **Diagnostic corrigé.** La phase blanche d'EmuTOS 512k sans disque vient du pilote
+  disquette (READ SECTOR sur un lecteur vide, 3 s par essai), pas du SCSI. Le balayage SCSI,
+  désormais fidèle, ajoute environ seize sélections de 250 ms : le bureau apparaît à la trame
+  1067 au lieu de 838 (60 Hz, 4 Mio).
+- **Entrées GPIP1 et GPIP2 du Falcon** détachées de DCD et CTS : ACK de l'imprimante et
+  « MIDI » selon le Service Guide, IO1 relié à PRTACK sur le schéma. Repos haut, [F].
+- **RAM externe du DSP.** Les 32 K mots et les miroirs X/Y sont maintenant sourcés par la
+  DevDoc (Hardware.25) et le Service Guide. Le schéma rév. A porte des MCM6264 de 8 K sur une
+  empreinte de 32 K : c'est un peuplement de prototype.
+- **TT et Falcon : `--fpu 68881`.** Le manuel du TT livre une MC68881, remplaçable par une
+  MC68882, qui reste le défaut. Moira distingue les deux par leur cadre FSAVE.
+
 ## 2026-12-04 — Falcon030 : port IDE et horloge DS1287
 
 - **Port IDE.** Deux unités ATA, maître et esclave, répondent sur `$F00000-$F0003F`

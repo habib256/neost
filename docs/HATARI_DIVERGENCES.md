@@ -2339,8 +2339,9 @@ Détail et sources dans `src/core/Crossbar.cpp` ; banc `tools/crossbar_diff`.
 
 ### Écarts ouverts
 
-- **[FO1] SCSI du Falcon (NCR 5380 par le DMA)** · ouvert · moyenne — absent (lot E) : EmuTOS
-  512k attend `wait_dma_complete` à chaque cible (écran blanc de la trame ~300 à ~750).
+- **[FO1] SCSI du Falcon (NCR 5380 par le DMA)** · fermé le 2026-12-04, voir [FC1-FC8]. La
+  phase blanche d'EmuTOS 512k sans disque n'était pas due au SCSI : c'est le délai du pilote
+  disquette, `timeout_gpip`, sur un lecteur vide.
 - **[FO2] VIDEL** · ouvert · moyenne — bordures, défilement fin, compteur, cadence (lot A).
 
 ---
@@ -2380,6 +2381,32 @@ ATA-1 X3T10/791D rév. 4c (« ATA-1 », pages du PDF), ATA-2 et ATA-3 pour ce qu
   un RC d'alimentation. Le bouton reset ne touche pas PIE, AIE, UIE, SQWE.
 - **[FR3] DSE au premier dimanche d'avril** · [B] DS12887 rév. 022798 p. 9 — règle Dallas, et
   non celle du MC146818A (dernier dimanche), que le TT garde.
+
+### SCSI du Falcon — `Fdc.cpp` (mode HDC), `Ncr5380.cpp` ↔ `ncr5380.c`, `hdc.c`, `fdc.c` (ne pas réaligner)
+
+- **[FC1] Pas d'IRQ de fin de compte** · voulu [B] — `Fdc::onFalconScsiEvent`. Schéma rév. A
+  feuille 7 : EOP du 53C80 tiré au +5 V. L'IRQ vient de la non-concordance de phase
+  (NCR Design Manual § 8.5). Hatari lève l'IRQ après chaque `dma_check`
+  (`ncr5380.c:784 @ a03cd7c3`), même quand la cible reste en DATA IN.
+- **[FC2] Le sens du SDMA (bit 8 de `$FF8606`) doit suivre la phase** · [F] — rien n'est
+  acquitté sinon. Hatari ignore ce bit et suit la seule direction du 5380.
+- **[FC3] Transfert à l'échéance `Scheduler::SCSI_F`, 4 unités par octet** · [B]/[F] — plafond
+  de 2 Mo/s du Service Guide § 2.3.1 ; débit réel inconnu. Hatari transfère dans l'écriture de
+  `$FF8606`.
+- **[FC4] Adresse de fin +16 quand le compte coupe DATA IN** · [D] repris — Hatari
+  `ncr5380.c:736-745 @ a03cd7c3` (commits `d7842282`, `882a4265`, d'après HDDriver).
+  [F] Cause physique non documentée.
+- **[FC5] Compteur de secteurs sur 14 bits** · [C] EmuTOS `MAXSECS_PER_FSCSI_IO` = 16383 ;
+  même masque que Hatari (`fdc.c:4617-4620`).
+- **[FC6] `$FF860F` relu avec le bit 3 à 0** · [C] TOS 4 et EmuTOS bouclent dessus avant
+  un DMA SCSI ou une écriture disquette. Hatari relit le mot écrit (`fdc.c:5617-5630`) : même
+  effet. Les bits d'état DISKCHNG et MDET1/2 ([B] SG p. 24) ne sont pas placés, [F].
+- **[FC7] Polarité de HDINT** · [B] contre [B] — le Service Guide (p. 23) note HDINT- actif bas,
+  alors que le schéma câble l'IRQ du 53C80, active haute (NCR § 3), sans inverseur. Le
+  logiciel tranche : IRQ assertée, GPIP5 bas, comme Hatari (`ncr5380.c:1198-1230`).
+- **[FC8] GPIP1 et GPIP2 au repos haut, détachés de DCD et CTS** · [B]/[F] — Service Guide
+  § 2.3.3.2 ; schéma feuille 2 : IO1 relié à PRTACK. L'ACK de l'imprimante et l'entrée « MIDI »
+  ne sont pas modélisés. Hatari garde le câblage RS-232 du ST.
 
 ## Annexe — où sont passées les anciennes sections
 

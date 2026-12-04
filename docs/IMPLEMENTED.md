@@ -224,6 +224,14 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   - Câblage [B] du schéma rév. A : registre sur A4-A2, CS1 sur A5, registres 8 bits aux adresses impaires, données en cycles 16 bits sans croisement (le support est retourné par paires vu du 68030), INTRQ en ET avec le FDC sur GPIP5, RESET- tenu par IOA7 du PSG.
   - TOS 4.04 amorce le secteur racine du maître ; EmuTOS 512k monte C: et lance son dossier AUTO (`tools/run_falcon_ide.py`).
   - DS1287 : registre C (PF, AF, UF, IRQF) par scrutation, alarmes avec code indifférent, DSE au premier dimanche d'avril [B] DS12887 ; IRQ non câblée et RESET à la mise sous tension seulement [B] schéma feuille 2.
+- **Falcon030, SCSI** (2026-12-04) :
+  - Le 53C80 sert de port disque dur par le DMA ST en mode HDC. Le registre vient des bits 2-0 de `$FF8606` ([B] schéma rév. A, feuille 7). Sept cibles sur images brutes (`--scsi [N:]IMG` en headless).
+  - DMA par l'adresse et le compteur du DMA disquette, sur 14 bits ([C] EmuTOS), débit plafonné à 2 Mo/s ([B] SG § 2.3.1). IRQ de phase vers GPIP5 en ET avec le FDC et l'IDE, EOP inactif, reset par XRESET. Adresse de fin +16 quand DATA IN est coupée ([D] Hatari).
+  - `$FF860E/F` relisible, bit 3 à 0 : TOS 4 et EmuTOS y bouclent avant un DMA SCSI ou une écriture disquette ([C]).
+  - TOS 4.04 amorce le secteur racine de la cible 0 ; EmuTOS 512k monte C: et lance son dossier AUTO (`tools/run_falcon_scsi.py`).
+  - Section d'état `falcon-scsi` prête ; l'état Falcon reste refusé.
+  - GPIP1 et GPIP2 ne suivent plus DCD et CTS ([B] SG § 2.3.3.2 : ACK de l'imprimante, « MIDI »). Repos haut, [F].
+  - [Détail](FALCON_BRINGUP.md#disque-scsi)
 - **Falcon030, socle matériel** (2026-12-04) :
   - Interruptions : niveaux 6 (MFP et HREQ du DSP), 5 (SCC), 4 et 2 du COMBO ([B] Service Guide § 2.1.5.2). À l'IACK de niveau 6, le DSP passe avant le MFP ([D]).
   - Entrées du MFP : HREQ sur GPIP3, FDC, IDE et SCSI sur GPIP5, SNDINT sur GPIP7, SOUNDINT sur TAI ([B] § 2.3.3.2 et schéma rév. A).
@@ -667,6 +675,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
 - **Ring Indicator du TT** (2026-12-04). GPIP3 du second MFP, actif bas, par `Machine::setTtRingIndicator`. [Source](TT_BRINGUP.md#ports-série-serial-1-serial-2-et-modem-2)
 - **Cible SCSI-2 du TT** (2026-12-04). START STOP UNIT, VERIFY(10), MODE SENSE 03h et 3Fh, MESSAGE REJECT des messages étendus. [Détail](TT_BRINGUP.md#commandes-et-messages-de-la-cible)
 - **Sept cibles SCSI** (2026-12-04). Headless, `neost.cfg` et interface ; pas encore libretro. [Détail](TT_BRINGUP.md#registre-de-contrôle-du-dmac-et-cibles-multiples)
+- **MC68881 sur demande** (2026-12-04). `--fpu 68881` sur TT et Falcon ; MC68882 par défaut. Cadre FSAVE de 24 ou 56 octets. [Source](TT_BRINGUP.md#coprocesseur)
 - **Ports série du TT** (2026-12-04). Captures de Serial 1 et Serial 2, modem Hayes sur Serial 1. [Banc](TT_BRINGUP.md#ports-série-serial-1-serial-2-et-modem-2)
 - **Frontends du TT** (2026-12-04). NVRAM dans libretro, lecteur DD ou HD dans l'interface, `neost.cfg` et libretro. [Détail](TT_BRINGUP.md#lecteur-de-disquette-dd-ou-hd)
 

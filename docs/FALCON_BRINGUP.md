@@ -153,11 +153,27 @@ Horloges :
 
 ## EmuTOS 512 Kio
 
-`etos512us.img` affiche un écran blanc des trames ~300 à ~750, puis le bureau en
-640 × 480. Ce délai ne vient pas du VIDEL. Pendant cette phase, EmuTOS attend dans
-`wait_dma_complete()` de `bios/scsi.c`, cible après cible : sur Falcon,
-`detect_scsi()` déclare un SCSI Falcon. Le NCR 5380 n’est pas émulé (lot E). Ses
-registres, atteints par `$FF8604`, retombent sur le chemin ACSI.
+Sans disque, `etos512us.img` (1.4, 4 Mio, 60 Hz) reste blanc pendant environ
+525 trames avant le bureau en 640 × 480. Ce délai ne vient ni du VIDEL ni du SCSI.
+La boucle `$E0EDFA-$E0EE0C` est `timeout_gpip()`, appelée par le pilote disquette :
+`$FF8606 = $80`, commande `$80` (READ SECTOR) au WD1772, puis 600 tics (3 s) d’attente.
+Le lecteur A est vide : sans impulsion d’index, la commande ne finit pas
+([B] WD177X-00 p. 1-7), et le pilote abandonne puis recommence.
+
+Le balayage SCSI précède cette phase. Il est fidèle depuis le lot E : aucune cible
+ne rend BSY, et EmuTOS abandonne chaque sélection après 250 ms
+([C] `SELECTION_TIMEOUT`). Les trames ~45 à ~295 font environ seize sélections de
+50 tics chacune. La première trame où le bureau apparaît, mesurée avec la même ROM et
+la même configuration :
+
+| Version | Trame |
+| --- | ---: |
+| Avant le lot E (`0f49d055`) | 838 |
+| Après le lot E | 1067 |
+
+Avant, les registres du 5380 tombaient sur l’ACSI. [F] Le balayage échouait sans doute
+dès l’arbitrage (bit AIP jamais vu), en 10 ms par cible. C’est une hypothèse tirée de
+`scsi_arbitrate()` d’EmuTOS, non tracée.
 
 ## Reproduire l’identification par TOS
 
@@ -220,8 +236,7 @@ et initialise ce pointeur à `$4D98`.
 - Le Crossbar (`core/Crossbar.cpp`) décode `$FF8900-$FF8943`, GPIO comprise. Son
   échéance passe par `Scheduler::XBAR`, SNDINT arrive sur GPIP7, SOUNDINT sur TAI, et
   IOA6 commande le haut-parleur. Le son sort par `Crossbar::render` dans les six
-  frontends. Les transferts SCSI et la sauvegarde de l’état complet de la machine
-  restent à implémenter.
+  frontends. La sauvegarde de l’état complet de la machine reste à implémenter.
 - Le selftest embarque une ROM synthétique qui exécute `MOVEC`, lit les
   straps et écrit le résultat en ST-RAM par un alias 24 bits. Il contrôle
   aussi les masques de palette, les deux cartes MMIO et le retour au mode
@@ -274,6 +289,60 @@ TOS 4.04 n’a pas de pilote de système de fichiers en ROM. Sans HDDRIVER
 ou AHDI, qui ne sont pas libres, C: ne peut être vérifié que sous EmuTOS.
 L’état complet du Falcon reste refusé : `FalconIde::serialize` et
 `serializeIdentity` attendent leur section (lot K).
+
+## Disque SCSI
+
+Le 53C80 du Falcon (`io/Ncr5380`, le cœur du TT sans son DMAC) répond au DMA ST quand
+le bit 3 (HDC) de `$FF8606` est posé : le Falcon n’a pas de port ACSI. Le headless
+monte jusqu’à sept cibles avec `--scsi [N:]IMG` ; `--acsi` y est refusé.
+
+- [B] Câblage, schéma rév. A, lu sur image :
+  - feuille 7, U7 : A0-A2 viennent de CADDR0-2. L’AJAX prend CADDR1/2 : le
+    registre du 5380 est donc fourni par les bits 2-0 de `$FF8606`. DRQ et DACK
+    passent par HDRQ et ACK, et RESET est relié à XRESET comme MR de l’AJAX ;
+  - EOP est tiré au +5 V : pas d’IRQ de fin de compte ; READY n’est pas câblé ;
+  - feuille 6, U36 (SDMA) : HDINT et FDINT se fusionnent en DSKIRQ (XDISKINT), puis
+    en ET avec l’IDE vers GPIP5.
+- [B] Service Guide C303062-001 :
+  - p. 23-24 : « DSKIRQ- : FDINT high or HDINT- low make this output low » ;
+  - § 2.3.1 : jusqu’à 2 Mo/s. Le Guide note HDINT actif bas, alors que le 53C80
+    sort IRQ actif haut (NCR Design Manual § 3, p. 5) sans inverseur. Le logiciel
+    tranche : IRQ assertée, GPIP5 bas.
+- [C] EmuTOS `bios/scsi.c` : registres `$88`-`$8F`, départ du DMA par `$FF8606 =
+  $0000` ou `$0100`. Les DMA ont au moins 512 octets, multiples de 16.
+- DMA : adresse et compteur du DMA disquette, sens par le bit 8. Les octets passent
+  à l’échéance `Scheduler::SCSI_F`, à 4 unités par octet, soit le plafond de
+  2 Mo/s ([F] débit réel du disque). L’IRQ vient de la non-concordance de phase
+  quand la cible quitte DATA IN ou DATA OUT.
+- [D] Repris de Hatari :
+  - adresse de fin +16 quand le compte s’épuise avant la fin de DATA IN
+    (`ncr5380.c:736-745 @ a03cd7c3`, « HDDriver takes this into account ») ;
+  - Hatari lève aussi l’IRQ après chaque transfert : non repris, puisque EOP est
+    inactif sur le schéma.
+- [C] Compteur de secteurs sur 14 bits sur Falcon : `MAXSECS_PER_FSCSI_IO` = 16383.
+  `$FF860E/F` se relit, bit 3 à 0. TOS 4 et EmuTOS y bouclent avant un DMA SCSI ou
+  une écriture disquette. Avant ce lot, la lecture rendait `$FF` : ces deux chemins
+  restaient bloqués.
+- Cible absente : la puce n’a pas de délai propre ([B] Design Manual § 7). Le pilote
+  abandonne après 250 ms ([B] SCSI-2 rév. 10L § 5.7.17).
+
+Recette : `python3 tools/run_falcon_scsi.py`, au palier complet. Elle passe trois juges :
+
+1. une cartouche 68030 programme le 5380 par `$FF8606/$FF8604`, lit un bloc
+   par DMA et attend l’IRQ sur GPIP5. Elle reçoit le statut en PIO, puis vérifie
+   qu’une cible absente ne rend jamais BSY ;
+2. TOS 4.04 exécute le secteur racine amorçable de la cible 0 ;
+3. EmuTOS 512k monte C: et lance `AUTO\FSCSI.PRG`.
+
+`tests/falcon_scsi_logic.cpp` couvre :
+
+- les registres, la sélection et READ ou WRITE par DMA ;
+- l’ET câblé avec l’IDE ;
+- la coupure de DATA IN, le sens contraire et le compteur `$100` ;
+- le reset et l’aller-retour de la section d’état `falcon-scsi`.
+
+Celle-ci est prête, avec l’identité des médias, mais l’état Falcon reste refusé. Une
+échéance `SCSI_F` en vol n’est pas portée (lot K).
 
 [B] Atari décrit le processeur, la FPU optionnelle et les capacités de
 mémoire aux §1.0–1.1 du manuel de maintenance. La description vidéo du

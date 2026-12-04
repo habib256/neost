@@ -465,7 +465,9 @@ La ligne Ring Indicator du port Modem 2 entre sur GPIP3 du second MFP, active
 basse (`Machine::setTtRingIndicator`). [B] Manuel, p. 30 du PDF (« GPIP3 Ring
 Indicator (SCC B) ») ; schéma C301762-001 feuille 6, XBRIRQ sur IO3 de U607.
 La note du § III.3 (p. 14, « bit 6 of the MFP-2 ») contredit la table et le
-schéma, où IO6 porte XRTCIRQ. Aucun appareil hôte ne la pilote encore.
+schéma, où IO6 porte XRTCIRQ. Aucun appareil hôte ne la pilote encore. Le modem
+Hayes ne parle qu’à un MFP et ne connaît pas l’appel entrant : on ne peut pas encore
+le brancher sur Modem 2 ni lui faire piloter RI.
 
 ```sh
 python3 tools/run_tt_serial.py
@@ -542,6 +544,11 @@ du disque. La cible reste connectée pendant les commandes. Le modèle transfèr
 les blocs immédiatement. Les délais d’arbitrage et les transitions électriques
 n’ont pas été mesurés. [Comparaison du DMAC et sources Atari](HATARI_DIVERGENCES.md#scsi-du-tt)
 
+La puce, le bus et les cibles forment le cœur `io/Ncr5380`, partagé avec le Falcon.
+Celui-ci l’atteint par le DMA ST : voir FALCON_BRINGUP.md, section « Disque SCSI ».
+`TtScsi` n’ajoute que le DMAC, l’IRQ du MFP2 et l’ordre historique de son état :
+`run_tt_scsi.py` recharge ses états comme avant la séparation.
+
 ### Registre de contrôle du DMAC et cibles multiples
 
 La lecture de `$FF8715` rend les bits b (erreur de bus) et z (compte nul),
@@ -571,6 +578,16 @@ en entier puis rejeté par MESSAGE REJECT ; la cible reste asynchrone et passe
 [SCSI-2, brouillon rév. 10L](https://www.staff.uni-mainz.de/tacke/scsi/SCSI2.html)
 [D] Hatari `hdc.c:341-481 @ a03cd7c3` pour la géométrie fictive de 128 têtes
 × 32 secteurs commune aux pages 3 et 4.
+
+## Coprocesseur
+
+[B] Le manuel de référence (§ II.2, p. 6 du PDF) décrit une MC68881 en support,
+remplaçable par une MC68882. Le Field Service Manual (rév. B, § 2.2.2) décrit la 68882
+de série. Elle reste donc le défaut, et `--fpu 68881` installe l’autre puce, sur TT comme
+sur Falcon. Moira distingue les deux par le cadre FSAVE au repos : `$18` ou `$38` octets
+([B] MC68881/MC68882 User’s Manual, § 6.4.2.2). Ce point est vérifié par
+`tests/tt_fpu_model_logic.cpp`. TOS 3.06 écrit `_FPU = $00020000` avec l’une ou l’autre :
+il ne les sépare pas.
 
 ## Sources
 

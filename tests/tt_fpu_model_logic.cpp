@@ -1,7 +1,8 @@
 // Coprocesseur du TT : MC68882 par défaut, MC68881 sur demande (Cpu68k::setFpu68881).
 // [B] Atari TT030 Hardware Reference Manual, juin 1990, § II.2 : MC68881 en support,
 //     remplaçable par une MC68882. [B] MC68881/MC68882 User's Manual (1987, extern/datasheets),
-//     cadre d'état FSAVE au repos : 24 octets ($18) sur 68881, 56 ($38) sur 68882, version $1F.
+//     § 4 FSAVE et § 6.4.2.2 : cadre d'état au repos de $18 octets (68881) ou $38 (68882) ;
+//     l'octet de version ($1F ici) est celui que Moira rend, le manuel le laisse au fondeur.
 #include "core/Machine.hpp"
 
 #include <cstdio>

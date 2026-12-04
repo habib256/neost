@@ -14,8 +14,7 @@ la TT-RAM, le SCSI et la reprise. Les extensions Falcon restent au § 10.
 | Priorité et état | Chantier | Critère de clôture |
 | --- | --- | --- |
 | **P2 ⭘** | **Cibles SCSI 1 à 6 dans libretro** | Le contenu libretro ne monte que la cible 0 (headless, `neost.cfg` et GUI en montent sept). Choisir un format de contenu (liste de disques durs ou sous-système) avant de porter copies privées et bases d’état des autres cibles. |
-| **P2 ⭘** | **Modem Hayes sur Modem 2** | Le modem ne parle qu’à un USART de MFP (`--modem-port st` ou `serial1`). Une interface de port commune au MFP et au SCC le brancherait sur le canal B, avec DCD et la sonnerie sur GPIP3 (`Machine::setTtRingIndicator`). |
-| **P3 ⭘** | **Option FPU 68881 du TT** | [B] Manuel matériel § II.2 : 68881 ou 68882 ; la production porte un 68882, seul modèle offert. |
+| **P2 ⭘** | **Modem Hayes sur Modem 2** | Le modem ne parle qu’à un USART de MFP (`--modem-port st` ou `serial1`). Il manque trois choses : une interface de port commune au MFP et au SCC (octets, débit, file de réception de 256 octets côté SCC contre 3 500 côté MFP) ; une entrée /DCD pilotable du SCC, qui force aujourd’hui DCD présent sans bouclage (`Scc::getDCD`) ; l’appel entrant (`ATA`, socket d’écoute), sans lequel RI sur GPIP3 (`Machine::setTtRingIndicator`) n’a rien à signaler. Banc : un serveur TCP local dans `run_tt_serial.py`. |
 | **P3 ⭘** | **Octets vides des E/S du TT** | `$FF8716-871F`, `$FF8C16-8C1F`, `$FF8C88-8C8F`, `$FF820B/0C/8261/8266-827F` : Hatari rend `$00` [D], NeoST n’est pas relevé. Ne rien changer sans source ≥ D notée comme telle. |
 | **P2 ⏸ schéma** | **Retard XSINT → TAI sur TT** | [B] Schéma f. 3 : U309 (74LS164) cadencé par CLK2, QH sur TAI. Les entrées A/B et la seconde entrée de U907C ne se lisent pas sur le scan. Un scan plus fin ou une sonde sur TAI fixera la polarité et le sort d’une trame en boucle. |
 | **P2 ⏸ matériel** | **Diviseur du son DMA du TT** | Horloge CLK16F [B], diviseurs /640 [D] Hatari : mesurer 50 337 Hz contre 50 066 Hz à la sortie audio d’un TT. |
@@ -782,13 +781,16 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
 - **DSP56001 et Crossbar** · P2 ◐ — le DSP exécute le code chargé par TOS, et `Dsp_ExecBoot` et `Dsp_BlkUnpacked` sont vérifiés. Le Crossbar est câblé et joue une rampe DMA 16 bits jusqu'au DAC (`run_falcon_dsp.py`, `run_falcon_sound.py`). Restent :
   - les interruptions hôte sous charge (tranche de 64 unités [F], à éprouver avec `Dsp_InStream` ou un programme à `Dsp_SetVectors`) ;
   - le SSI entre DSP et matrice sous TOS (`Dsp_*` avec `devconnect`), et un dump sonore contre l'oracle Hatari a03cd7c3 ;
-  - la RAM externe du DSP : 8 K mots sur le schéma rév. A (3 × MCM6264, feuille 13), contre 32 K chez Hatari. À trancher sur une carte de série ;
   - l'ordre DSP/MFP à l'IACK de niveau 6 (équations du GAL U44, [F]).
-- **SCSI du Falcon** · P2 ⭘ — le NCR 5380 n'est pas atteint par `$FF8604` en mode HDC. EmuTOS 512 Kio attend `wait_dma_complete` à chaque cible : écran blanc des trames ~300 à ~750 avant son bureau ([guide](docs/FALCON_BRINGUP.md#emutos-512-kio)). Points d'accroche : `Mfp::setScsiLine`, `Scheduler::SCSI_F`, `Bus::falconIde`.
-- **Câblage d'entrées Falcon restant** · P3 ⭘ — GPIP1 et GPIP2 sont donnés « Printer Acknowledge » et « MIDI » par le Service Guide § 2.3.3.2, contre DCD et CTS du ST : à confronter au schéma rév. A (feuille 2). Les bits 2-3 de `$FF8007` (blitter à 16 MHz) ne sont pas lus. Le TOS 2.07 Sparrow lit-il le moniteur sur GPIP7 ? Hatari le fait.
+- **SCSI du Falcon** · P2 ◐ — le 5380 répond par le DMA ST ([guide](docs/FALCON_BRINGUP.md#disque-scsi), `run_falcon_scsi.py`). Restent :
+  - le montage dans le GUI et libretro : accroches `bus.ttScsi.mount` et calques par `ttScsi.disks()`, comme sur TT. libretro refuse encore un `.scsi` hors TT ;
+  - la section `falcon-scsi` est prête (`Ncr5380::serializeFalcon`, identité des médias). Le lot K doit fixer son ordre, porter l'échéance `Scheduler::SCSI_F` et sans doute remonter l'identité dans l'en-tête, comme le TT ;
+  - les valeurs [F] : débit de 2 Mo/s (plafond du Service Guide), rafales du SDMA, adresse de fin +16 reprise de Hatari, bits d'état de `$FF860E/F` (DISKCHNG, MDET1/2) ;
+  - un pilote réel (HDDRIVER, AHDI) sur une image de travail, dès qu'un média privé est fourni.
+- **Câblage d'entrées Falcon restant** · P3 ◐ — GPIP1 est détaché de DCD et vaut l'ACK de l'imprimante ([B] schéma rév. A feuille 2, IO1 sur PRTACK), au repos haut faute de modèle. Il reste à suivre jusqu'à sa source le fil d'IO2 (« MIDI » selon le Service Guide § 2.3.3.2). Les bits 2-3 de `$FF8007` (blitter à 16 MHz) ne sont pas lus. Le TOS 2.07 Sparrow lit-il le moniteur sur GPIP7 ? Hatari le fait.
 - **Socle Falcon : états** · P2 ⭘ — les sections sont réservées dans `Machine::serializeState` (`falcon-dsp`, puis `falcon-bus`, `crossbar`, `falcon-ide`, `falcon-scsi`). Les lignes GPIP du MFP doivent être re-dérivées au chargement.
 - **Stockage Falcon** · P2 ◐ — l'IDE est fait ([guide](docs/FALCON_BRINGUP.md#disque-ide), `run_falcon_ide.py`). Restent :
-  - le montage IDE dans le GUI et libretro (`Machine::ide.mount`, calques par `ide.disks()` comme `ttScsi.disks()`) et l'ajout de `run_falcon_ide.py` au palier `full` ;
+  - le montage IDE dans le GUI et libretro (`Machine::ide.mount`, calques par `ide.disks()` comme `ttScsi.disks()`) ;
   - la section d'état `falcon-ide` (`FalconIde::serialize` et `serializeIdentity` sont prêts) ;
   - les images au format du 68030 (IDE « retournée » de Hatari) : détection de la table de partitions ou option `swap`, comme `--ide-swap` chez Hatari ;
   - ATAPI (CD-ROM, commandes A0h/A1h), hors périmètre de l'ATA-1 ;
