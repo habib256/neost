@@ -156,6 +156,15 @@ int testFdcTiming() {
         r.fdc.reset(false);
         c.equal("reset annule l'échéance FDC", r.sched.nextDue(), -1);
     }
+    {   // Falcon : FCCLK = U37 32 MHz / 4 = 8 000 000 Hz, pas le bus (8 021 247 Hz en PAL).
+        // [B] SG C303062-001 schéma rév. L f. 7, 8, 14 et § 2.1.6 (p. PDF 30).
+        // 800 cycles FDC → 802,1 cycles bus ; 500 → 501,3.
+        EventRig r(false, MachineType::Falcon);
+        c.equal("Falcon : préparation type IV à 8 MHz (U37)", r.sched.nextDue(), 802);
+        const int64_t due = r.sched.nextDue();
+        r.live = due; r.sched.runTo(r.live);
+        c.equal("Falcon : période à 8 MHz (U37)", r.sched.nextDue(), due + 501);
+    }
     std::fprintf(stderr, "[fdc-timing] %d checks, %d FAIL\n", c.count, c.failures);
     return c.failures;
 }

@@ -1210,8 +1210,8 @@ void Fdc::bufferAdd(uint8_t b) {
 // FCCLK (entrée CLK de l'AJAX U409) et HD A SEL (J401 broche 2).
 // [C] TOS 3.06 bios/floppy.S : denselect $FF860E prend $0000 ou $0003 ;
 // go2trac2 alterne les deux valeurs si le contrôleur ne lit aucun ID.
-// Falcon : [B] Atari Falcon030 Service Guide C303062-001 § 2.1.5.10, broche 112 du
-// COMBO : « FCCLK — 32 Mhz clock divided by 1, 2, or 4 as selected by the floppy density
+// Falcon : [B] Atari Falcon030 Service Guide C303062-001 § 2.1.6 (p. PDF 30), broche 112
+// du SDMA : « FCCLK — 32 Mhz clock divided by 1, 2, or 4 as selected by the floppy density
 // select register » ; § 2.3.2 : AJAX 1,44 Mo. [D] Hatari fdc.c:1968-1995 @ a03cd7c3 : même
 // règle que le Mega STE (DD ⇔ $FF860E & 3 = 0, HD et ED ⇔ 3). [F] Valeur de $FF860E qui
 // choisirait /1 (ED, U57 segment 5 « Quad Density ») : non documentée, ED traité comme HD.
@@ -1252,23 +1252,35 @@ int Fdc::bytesPerTrackStx(int track, int side) const {
 // Arrondi par événement comme FDC_FdcCyclesToCpuCycles (fdc.c:1009-1021).
 // Horloge bus : celle du quartz en service (neost::pacing::busHzExact, 8 021 247 au défaut) ;
 // SCLK, oscillateur à part, ne la suit pas.
-// Falcon : FCCLK = 32 MHz / 4 en DD ([B] SG C303062-001 § 2.1.5.10, cf. canHandleDensity),
-// du même oscillateur que l'unité du Scheduler (32 MHz / 4) : aucune conversion. En HD,
-// FCCLK / 2 double le débit, porté par densityFactor() comme sur TT. [D] Hatari
-// fdc.c:1012-1056 @ a03cd7c3 (FDC_Freq « 16 MHz ? » et délais × 2) revient au même
-// rythme de 8 MHz.
-static bool fdcClockIsBusClock(MachineType m) {
-    return m == MachineType::St || m == MachineType::MegaSt || m == MachineType::Falcon;
+// Falcon : FCCLK vient de l'oscillateur du DSP, pas du quartz vidéo qui cadence le bus.
+// [B] Atari Falcon030 Service Guide C303062-001 (1ᵉʳ oct. 1992), SHA-256 05c2d222…,
+//     schéma C303007-001 rév. L du 8/06/93 — f. 8 (p. PDF 162) : CLK (br. 18) de l'AJAX
+//     U20 = FCCLK ; f. 7 (p. 161) : FCCLK = br. 112 du SDMA U36 (ferrite L66), dont CLK32I
+//     (br. 104) = DSP_32M ; f. 14 (p. 168) : DSP_32M = oscillateur U37 « 32MHZ », qui
+//     attaque aussi EXTAL du DSP56001. § 2.1.6, tableau du SDMA (p. 24 imprimée, p. PDF 30,
+//     lu sur l'image) : « 112 FCCLK Output 32 Mhz clock divided by 1, 2, or 4 as selected
+//     by the floppy density select register ».
+// Déduction : 8,000 MHz en double densité, et non le bus (8,021 MHz en PAL, 8,054 en
+// NTSC) ; en HD, FCCLK / 2 double le débit, porté par densityFactor() comme sur TT.
+// [D] Hatari clocks_timings.c:321-352 et fdc.c:1008-1056 @ 36a8acf0 : FCCLK = DSP_Freq / 2,
+// DSP_Freq pris sur le quartz vidéo (32,084988 MHz), délais × 2 → 8,021 MHz : écart voulu
+// (docs/HATARI_DIVERGENCES.md).
+static int64_t fdcClockHz(MachineType m) {
+    if (m == MachineType::St || m == MachineType::MegaSt) return 0;   // horloge du bus
+    if (m == MachineType::Falcon) return 8000000;                      // U37 / 4
+    return 8010613;                                                    // SCLK (STE, TT)
 }
 int64_t Fdc::fdcToBusCycles(int64_t cycles) const {
-    if (fdcClockIsBusClock(bus_.machine)) return cycles;
+    const int64_t fdc = fdcClockHz(bus_.machine);
+    if (fdc == 0) return cycles;
     const int64_t bus = neost::pacing::busHzExact();
-    return (cycles * bus + 8010613 / 2) / 8010613;
+    return (cycles * bus + fdc / 2) / fdc;
 }
 int64_t Fdc::busToFdcCycles(int64_t cycles) const {
-    if (fdcClockIsBusClock(bus_.machine)) return cycles;
+    const int64_t fdc = fdcClockHz(bus_.machine);
+    if (fdc == 0) return cycles;
     const int64_t bus = neost::pacing::busHzExact();
-    return (cycles * 8010613 + bus / 2) / bus;
+    return (cycles * fdc + bus / 2) / bus;
 }
 
 // Période d'un tour : constante pour .ST, dérivée de la longueur de piste pour STX
