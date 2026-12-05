@@ -371,7 +371,25 @@ void DmaSound::reset(bool cold) {
     dacLast_ = sched_ ? sched_->liveNow() : 0;
     dacRem_  = 0;
     capR_ = capW_;                                 // flux capturé drainé
-    startAddr_ = endAddr_ = curAddr_ = 0;          // Hatari met start/end à 0 même au warm reset (fix 'Brace')
+    // Début, fin et compteur à 0, à chaud comme à froid. [D] Hatari dmaSnd.c:250-256 @ 36a8acf0 le
+    // fait « even on warm reset ? (fix 'Brace' by Diamond Design) », sans source. Sur STE, le
+    // schéma et la netlist le donnent (relu le 2026-12-05) :
+    // [B] Schéma STe C300780-001 rév. A (3 oct. 1989, extern/mistery/doc, SHA-256 408a1394…),
+    //     feuille 1 : le bouton S100 déclenche le LM555 U104 (le même qui tient la mise sous
+    //     tension, C102), dont la sortie attaque les 7406 U210A/U210B : XRESET et XHALT ;
+    //     feuille 4 : XRESET entre sur la broche RESET du GST MCU U400, seule entrée de reset.
+    // [B] ST-4081 (ST4081S.PDF, SHA-256 935c4dd9…), feuille 9 : la plage RESET donne RESB ;
+    //     feuille 7 : POR3BO (porte P7032 puis I2 P7034) n'a pour entrées que RESB et ITESTB ;
+    //     feuille 1 : POR3BO tamponné en PORB. Déduction : PORB est le RESET de la broche (hors
+    //     test), pas une mise sous tension interne ; LRESB (feuille 9, bascule P9039 effacée
+    //     par PORB, relâchée sur CYCSEL) en est la copie à relâchement synchrone. Le bouton
+    //     efface donc SFB, la fin et le compteur SND (feuilles 13, 14, 17, cf. resbReset), et
+    //     aussi SNDON et le contrôle (PD109 = AA2(PORB, ITESTB), feuille 13) : ctrl_ et
+    //     playing_ ci-dessus. La même lecture contredit resbReset (instruction RESET) : TODO.
+    // [F] Mega STE : même comportement supposé, sans netlist de son GST MCU ; tranché par son
+    //     schéma et la netlist de sa puce.
+    if (!steNetlist && (startAddr_ | endAddr_ | curAddr_)) NEOST_F("dmasnd.warm_reset_megaste");
+    startAddr_ = endAddr_ = curAddr_ = 0;
     mwShift_ = 0; mwSteps_ = 0;                     // transfert série Microwire éventuel annulé
     setXsint(false);                               // son DMA inactif au reset → XSINT BAS
     if (sched_) sched_->cancel(Scheduler::DMASND); // plus de fin de trame à dater

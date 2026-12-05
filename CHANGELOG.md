@@ -33,6 +33,42 @@ les limites dans [`docs/TT_BRINGUP.md`](docs/TT_BRINGUP.md) et
 [`docs/FALCON_BRINGUP.md`](docs/FALCON_BRINGUP.md).
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-05 — DSP56001 : erreurs du SSI d'après le manuel, rustine d'Hatari retirée
+
+NeoST avait recopié, commentaire compris, une rustine d'Hatari dans le SSI du DSP
+(`dsp_core.c:767` @ 36a8acf0 : « hack: DATA_E is replaced by DATA for now, else there's no
+sound ») : le vecteur avec exception n'était jamais pris, ROE et TUE jamais posés, RX écrasé.
+Historique Hatari : émission en 2009 (8a0d2212, « Willie's adventure works again »),
+réception en 2009 (a345e248), commentaire en 2021 (c4fb6dff). Willie's Adventure n'est pas
+dans les médias.
+
+- **Modèle** ([B] DSP56000/DSP56001 User's Manual 1990, SHA-256 036102ba…, § 11.3.2.3.5-8
+  p. 11-82/83, § 11.3.2.2.12-15 p. 11-80/81, § 11.3.6 p. 11-92/93, § 11.3.7.4 p. 11-127,
+  § 8.2.5 p. 8-19/8-20) : débordement ROE (le mot est perdu, RX garde le mot non lu),
+  sous-alimentation TUE (mot précédent réémis ; jamais à la demande), vecteurs P:$000E et
+  P:$0012, effacement par SSISR puis RX ou TX/TSR, demandes d'interruption en niveau, TE = 0
+  et RE = 0 sans transfert (Hatari pose TDE à chaque créneau, et RDF avec RX = 0).
+- **La physique derrière la rustine** : la demande en niveau. Sans elle, le premier créneau
+  après TE trouve TDE à 1 (reset) : sous-alimentation, vecteur P:$0012, plus de son. Avec
+  elle, TIE posé interrompt tout de suite et TX est plein avant le créneau 0. Contre-épreuve
+  (binaire de sonde : TUE modélisé, demande levée au créneau seulement, comme Hatari) : 20 des
+  28 démos Falcon du corpus prennent le vecteur P:$0012, Obnoxious, Enrage, Whirl et Chaos A.D.
+  finissent sur un écran uni, Beams, Plasma50 et Bound4 changent d'image.
+- **Logiciel réel** : aucune démo du corpus ne pose TUE ; ROE une fois en scrutation (Beams,
+  In2ition, Joy, SV2019, sans effet). Hmmm et Lockup écrivent leur premier mot au créneau 0 :
+  voies gauche et droite permutées par rapport à avant (Lockup : corrélation 1,0000 entre la
+  voie droite d'avant et la gauche d'après ; Hmmm 0,98-0,99 ; RMS par voie inchangé, aucune
+  saturation) ; Sono identique à l'échantillon. Hmmm, trame 4200 : l'étoile tourne avec un
+  temps de décalage, empreinte relevée à nouveau.
+- **Bancs** : `testSsiErrors` (dsp56001_logic, 17 vérifications en échec sur l'ancien code) ;
+  deux cas du Crossbar corrigés (boucle d'attente en $5D au lieu de $5B, glissade dans la RAM
+  externe ; routine de réception plus longue qu'un mot qui lisait RX à la fin).
+- **Son DMA du STE, « Brace »** : début, fin et compteur remis à 0 au reset à chaud, repris
+  d'Hatari sans grade, sont sourcés : schéma STe C300780-001 f. 1 et 4 (bouton → 555 →
+  XRESET → broche RESET du GST MCU), netlist ST-4081 f. 9, 7, 1 (PORB ne dérive que de RESB et
+  ITESTB). Cette lecture contredit `DmaSound::resbReset` pour l'instruction RESET : TODO § 3.4.
+- Le format d'état passe à **v85** (drapeaux des séquences d'effacement, créneau TSR en cours).
+
 ## 2026-12-05 — TT030 : le schéma C301762-001 relu tranche deux câblages
 
 Feuilles du schéma TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…)

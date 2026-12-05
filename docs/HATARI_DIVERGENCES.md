@@ -1082,7 +1082,15 @@ resets, `Mfp::reset`) a été supprimé : tout y était implémenté.
   `$FF8264/65`. Écart de 2 cycles au plus, seulement à une lecture ou écriture en phase 4n + 2.
 - **Son DMA non coupé par l'instruction RESET** · voulu [B] · 2026-11-12 — [B] ST-4081
   feuille 13 : SNDON (PD105) ne se remet qu'à PORB, ITESTB et STOFF ; `gstmcu.v:438` le coupe
-  sur resb, écart du RTL non suivi (cf. § 2, « Instruction RESET sur STE »).
+  sur resb, écart du RTL non suivi (cf. § 2, « Instruction RESET sur STE »). **Contesté le
+  2026-12-05** : feuilles 9, 7 et 1, PORB ne vient que de la plage RESET (RESB) et d'ITESTB ;
+  l'instruction RESET l'abaisserait donc aussi (TODO § 3.4, « PORB du GST MCU »).
+- **Son DMA : début et fin à 0 au reset à chaud (« Brace »)** · [B] + déduction · basse ·
+  2026-12-05 — Hatari `dmaSnd.c:250-256` @ 36a8acf0 le fait sans source (« ? », fix « Brace »
+  de Diamond Design). Schéma STe C300780-001 f. 1 et 4 : le bouton passe par le 555 U104 et
+  les 7406 sur XRESET, seule entrée de reset du GST MCU ; netlist ST-4081 f. 9, 7, 1 : PORB
+  dérive de RESB. Le bouton efface donc SFB, la fin, le compteur et SNDON
+  (`DmaSound::reset`). Mega STE : [F], sonde `dmasnd.warm_reset_megaste`.
 - **Filtre C10 du STF** · voulu (défaut d'Hatari) · moyenne · 2026-11-04 — NeoST coupe à 7,7
   et 2,1 kHz, les valeurs du circuit que cite Hatari lui-même (`sound.c:439-440 @ f0736b24`) ;
   Hatari applique à 250 kHz des coefficients calculés pour 44,1 kHz, soit 43 et 11 kHz.
@@ -2410,6 +2418,22 @@ différentiel `tools/dsp_lockstep` (les écarts y sont neutralisés un par un).
 - **[DSP13] Créneau désactivé par TSR** · [B] UM § 11.3.2.3.13 — STD en haute impédance
   pendant le créneau, lu à zéro par la matrice (STD tiré à la masse, [B] schéma rév. A f. 8).
   Hatari (`dsp_core.c` @ a03cd7c3) efface TDE et réémet TX.
+- **[DSP14] Erreurs et demandes du SSI** · [B] UM § 11.3.2.3.5-8 p. 11-82/83, § 11.3.2.2.12-15
+  p. 11-80/81, § 11.3.6 p. 11-92/93, § 8.2.5 p. 8-19/8-20 — haute · 2026-12-05. ROE (mot perdu,
+  RX gardé) et TUE (mot précédent réémis) posés, vecteurs avec exception P:$000E/P:$0012,
+  effacement par SSISR puis RX ou TX/TSR, demandes en NIVEAU (TIE/RIE avec TDE/RDF déjà posé),
+  TE = 0 ou RE = 0 sans transfert (`Dsp56001.cpp`, `ssiIrq`, `dsp_core_ssi_Receive_SC0/SCK`).
+  Hatari `dsp_core.c:767-771` et `861-865` @ 36a8acf0 lève toujours le vecteur sans exception
+  (« hack: DATA_E is replaced by DATA for now, else there's no sound », commit c4fb6dff ;
+  émission depuis 8a0d2212, 2009, « Willie's adventure works again » ; réception depuis
+  a345e248), ne pose ni ROE ni TUE, écrase RX, ne lève la demande d'émission qu'au créneau.
+  NeoST recopiait cette rustine avec son commentaire jusqu'au 2026-12-05. La physique qu'elle
+  imitait : sans demande en niveau, le premier créneau après TE trouve TDE à 1 (reset), donc
+  une sous-alimentation, le vecteur P:$0012 et plus de son (contre-épreuve : 20 des 28 démos
+  Falcon du corpus le prennent, quatre finissent sur un écran uni). Avec la demande en niveau, aucune
+  démo du corpus ne pose TUE ; Hmmm et Lockup émettent leur premier mot au créneau 0 : leurs
+  voies gauche et droite sont permutées par rapport à Hatari
+  ([guide](FALCON_BRINGUP.md#dsp56001-dans-la-machine)).
 
 ### Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc
 

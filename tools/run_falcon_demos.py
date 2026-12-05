@@ -329,8 +329,11 @@ TITLES = {
                      frames={3000: "2c8d73743a3e76c4", 4800: "ad833a6ca570f2c7"}),
     # Trame 4200 relevée le 2026-12-05 après l'AJAX à 8,000 MHz (Fdc.cpp) : même scène, l'objet
     # tourné d'un autre angle (phase de l'animation, comparée à l'image d'avant) ; 3000 inchangée.
+    # Hmmm, trame 4200 relevée le 2026-12-05 : demande d'émission du SSI en niveau (TIE posé avec
+    # TDE à 1 interrompt sans attendre un créneau, [B] UM § 8.2.5) ; l'étoile tourne avec un temps
+    # de décalage (avant : 07578f07eee19b99, image comparée, même scène).
     "hmmm":     dict(machine="falcon", rom="tos404.img", dir="falcon/hmmm/HMMM/HMMM", prg="HMMM.TOS",
-                     frames={3000: "c38c784de288a7a5", 4200: "07578f07eee19b99"}),
+                     frames={3000: "c38c784de288a7a5", 4200: "efb722ec47a863a6"}),
     "ekosys":   dict(machine="falcon", rom="tos404.img", dir="falcon/exosys/EKOSYS", prg="SYSTEM.PRG",
                      frames={3600: "a2f15b5f649cc69b", 5400: "8f047a419082bc37"}),
     "enrage":   dict(machine="falcon", rom="tos404.img", dir="falcon/enrage/ENRAGE", prg="AVENA_DC.PRG",

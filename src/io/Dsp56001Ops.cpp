@@ -1944,8 +1944,9 @@ void Dsp56001::Core::dsp_reset()
 
 	/* SSI_SR x:$FFEE : set the register to $40 */
 	/* NeoST : écrit directement. [D] Hatari passe par write_memory, où $FFEE est
-	   l'adresse de TSR : l'écriture vide TDE au lieu de poser SR = $40. */
-	S.periph[DSP_SPACE_X][DSP_SSI_SR] = 1<<DSP_SSI_SR_TDE;
+	   l'adresse de TSR : l'écriture vide TDE au lieu de poser SR = $40. ROE et TUE
+	   effacés, séquences d'effacement oubliées, demandes recalculées (ssiResetFlags). */
+	ssiResetFlags();
 
 	/* SCI : SCR et SCCR à 0, SSR à $03 ([B] UM tableau 11-1 p. 11-27, colonne SW).
 	   NeoST : SSR est en lecture seule, l'écriture de Hatari ne le poserait plus. */
@@ -1993,8 +1994,10 @@ void Dsp56001::Core::dsp_stop()
 	S.hostport[CPU_HOST_ISR] = (S.hostport[CPU_HOST_ISR] & ((1<<CPU_HOST_ISR_HF3)|(1<<CPU_HOST_ISR_HF2)))
 	                         | (1<<CPU_HOST_ISR_TRDY)|(1<<CPU_HOST_ISR_TXDE);
 	dsp_core_hostport_update_hreq();
-	/* SSI : [B] UM tableau 8-9 p. 8-33, colonne ST : SR = TDE seul. */
+	/* SSI : [B] UM tableau 8-9 p. 8-33, colonne ST : SR = TDE seul (ROE, TUE effacés). Les
+	   demandes en attente restent effacées (ci-dessus) : SSI en reset individuel. */
 	S.periph[DSP_SPACE_X][DSP_SSI_SR] = 1<<DSP_SSI_SR_TDE;
+	S.ssi.roeArmed = S.ssi.tueArmed = S.ssi.shiftTsr = S.ssi.tsrSlot = 0;
 	S.run = uint8_t(Dsp56001::Run::Stop);
 	/* SCI : SSR remis à $03 et arrêt ([B] UM § 11.2.3 et tableau 11-1, colonne ST). */
 	sciStop();

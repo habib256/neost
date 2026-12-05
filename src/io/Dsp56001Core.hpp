@@ -127,6 +127,9 @@ struct Dsp56001::Core {
         uint16_t waitFrameTX, waitFrameRX;
         uint32_t dspPlay_handshakeMode_frame;
         uint16_t tsrSlot;               // NeoST : TSR écrit, prochain créneau désactivé (v81)
+        // NeoST (v85) : SSISR lu avec ROE (resp. TUE) posé, première moitié de la séquence
+        // d'effacement ; créneau en cours désactivé par TSR (registre à décalage « nul »).
+        uint16_t roeArmed, tueArmed, shiftTsr;
     };
 
     // Tout l'état sérialisé. Les champs gardent les noms de dsp_core_t (Hatari).
@@ -194,6 +197,9 @@ struct Dsp56001::Core {
     // Banc seulement : TXD du SCI relié à RXD (bouchon de bouclage). Sur le Falcon les
     // broches du SCI ne sortent nulle part (Dsp56001Sci.cpp) ; hors état.
     bool sciLoopback = false;
+    // Sonde NEOST_F seulement (hors état, sans effet) : RE est tombé depuis le dernier mot
+    // reçu par le SSI.
+    bool reFellInWord = false;
     // Trace de mise au point (NEOST_DSP_TRACE=début[:nombre], en cycles DSP) : une ligne par
     // instruction sur stderr. Hors état.
     uint64_t traceFrom = ~uint64_t(0), traceLeft = 0;
@@ -271,6 +277,9 @@ struct Dsp56001::Core {
     void dsp_core_ssi_Receive_SC2(uint32_t value);
     void dsp_core_ssi_Receive_SCK();
     void dsp_core_ssi_configure(uint32_t address, uint32_t value);
+    void ssiIrq();
+    uint32_t ssiReadSr();
+    void ssiResetFlags();
 
     // ---- Dsp56001Sci.cpp : SCI (UM § 11.2) ----
     static constexpr uint64_t kSciNever = ~uint64_t(0);

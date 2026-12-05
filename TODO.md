@@ -218,6 +218,15 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   du YM de l'oscillateur U303 (8 010 613 Hz) sur STE/Mega STE : 250 331 pas/s contre 250 663 chez NeoST,
   −2,3 cents. Tranché par : le schéma STE C300780 (feuille de l'U303) ou une fréquence de sortie mesurée.
 
+- **PORB du GST MCU : l'instruction RESET coupe-t-elle le son DMA ?** · P3 ⭘ · [B] contre [B] —
+  relecture du 2026-12-05 (cas « Brace », `DmaSound::reset`) : netlist ST-4081 (ST4081S.PDF,
+  SHA-256 935c4dd9…) feuille 9, la plage RESET donne RESB ; feuille 7, POR3BO (P7032 puis I2
+  P7034) n'a pour entrées que RESB et ITESTB ; feuille 1, POR3BO tamponné en PORB. Le schéma STe
+  C300780-001 f. 1 et 4 ne porte pas d'autre reset (bouton et mise sous tension par le 555 U104
+  sur XRESET). Si PORB suit RESB, l'instruction RESET efface aussi SNDON, le contrôle et le second
+  étage de la fin : `DmaSound::resbReset` et HATARI_DIVERGENCES « Son DMA non coupé par
+  l'instruction RESET » le contredisent. Polarité des portes P7032/P7034 à relire sur l'image
+  avant de changer le code ; tranché aussi par un STE qui exécute RESET pendant une lecture.
 - **Bits 2-3 de `$FF8921` et relecture de `$FF8920` sur STE** · P3 ⏸ matériel · [B] — `$FF8920`
   relu 0 : [B] STE Developer Information Addendum (25 mai 1989), « FF8920 0000 0000 m000 00rr »,
   sans légende (« 0 » = relu 0 ou écrire 0 ?). Masque de `$FF8921` : 0x83 (addendum, MAME,
@@ -801,6 +810,7 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   - la tranche de 64 unités du rattrapage du DSP ([F]) : juste au banc, non mesurée contre un Falcon ;
   - les [F] du SCI (RXD au repos, aucune horloge sur SCLK, phase du générateur de bauds après une écriture de SCCR), de la sonde du PSG (passe-haut de 20 Hz, moyenne pour filtre du codec) et de l'échelle du gain de l'ADC : un relevé sur un Falcon les trancherait ;
   - ce que décode le port A du Falcon en Y:$FFC0-$FFFF (E/S externes, wio compté depuis le 2026-12-05 ; NeoST y garde le tableau de registres de Hatari).
+  - SSI (2026-12-05, [guide](docs/FALCON_BRINGUP.md#dsp56001-dans-la-machine)) : quatre [F] sondés (`dsp.ssi_re_cleared_mid_word`, `dsp.ssi_on_demand_no_data`, `dsp.ssi_underrun_after_tsr`) ou commentés (séquence d'effacement de ROE/TUE interrompue par un autre accès) ; voies gauche et droite de Hmmm et Lockup permutées par la demande en niveau, le bon sens se tranche sur un Falcon (casque, voie gauche seule) ; Willie's Adventure, titre de la rustine d'Hatari de 2009, absent des médias ; reset individuel du SSI par PCC (bits 3-8 à 0) et horloge ou synchro internes du SSI (SCKD, SCD2) non modélisés, la matrice fournit toujours l'horloge.
 - **Démos Falcon et TT : titres restants du corpus** · P2 ⭘ — corpus et verdicts dans
   [`docs/CASE_STUDIES.md`](docs/CASE_STUDIES.md) § *Démos Falcon et TT*. Restent : le plasma de
   Chaos A.D. ; Lost Blubb, X-tasie et Agony n'ont pas d'empreintes (recettes à la souris ou au

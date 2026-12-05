@@ -258,7 +258,25 @@ Horloges :
   Falcon décode là n’est pas relevé, [F]).
 - SSI : un créneau désactivé par TSR (UM § 11.3.2.3.13, STD en haute impédance) arrive à la
   matrice à zéro (STD tiré à la masse par RP3, schéma rév. A f. 8) ; un créneau sans TX ni
-  TSR réémet le mot précédent (§ 11.3.2.3.5).
+  TSR réémet le mot précédent et pose TUE (§ 11.3.2.3.5).
+- SSI, erreurs et demandes (2026-12-05, [B] UM § 11.3.2.3.5-8, § 11.3.6, § 8.2.5) : un mot
+  complet avec RDF encore posé pose ROE et se perd (RX garde le mot non lu) ; ROE et TUE
+  envoient les demandes aux vecteurs avec exception P:$000E et P:$0012 ; SSISR lu puis RX lu
+  (ou TX/TSR écrit) les efface. Les demandes sont des niveaux : TIE posé avec TDE à 1 (le
+  reset) interrompt tout de suite. C'est ce qui manquait derrière la rustine d'Hatari
+  (`dsp_core.c:767` @ 36a8acf0, recopiée par NeoST jusque-là) : sans demande en niveau, le
+  premier créneau après TE trouve TDE à 1, d'où une sous-alimentation, le vecteur P:$0012
+  et plus de son (contre-épreuve : TUE modélisé mais demande levée au créneau, 20 des 28 démos
+  prennent le vecteur P:$0012 ; Obnoxious, Enrage, Whirl et Chaos A.D. finissent sur un écran
+  uni). Rejoué sur le corpus : aucune démo ne pose TUE ; ROE monte une fois, en
+  scrutation, dans Beams, In2ition, Joy et SV2019 (sans effet). Hmmm et Lockup écrivent leur
+  premier mot avant le créneau 0 : leurs voies gauche et droite sont permutées par rapport à
+  NeoST avant le 2026-12-05 et à Hatari (Lockup : voie droite d'avant ≡ voie gauche, corrélation
+  1,0000 ; Hmmm 0,98-0,99), l'étoile de Hmmm tourne avec un temps de décalage (empreinte de la
+  trame 4200 relevée à nouveau). Le canal juste n'est pas tranché sans un Falcon.
+  [F] restants, avec leur sonde `NEOST_F` : RE relu à la fin du mot (`dsp.ssi_re_cleared_mid_word`),
+  mode à la demande sans donnée (`dsp.ssi_on_demand_no_data`), sous-alimentation après un
+  créneau TSR (`dsp.ssi_underrun_after_tsr`), séquence d'effacement interrompue par un autre accès.
 - Handshake DMA → DSP à 32 MHz : mots décalés de deux bits ([D] Hatari, lecteur MPEG de
   nocrew) dès que la liaison est établie, et premier mot absorbé (2026-12-05, [C] Lockup :
   le premier mot lu est la durée de son morceau, `$582F`, soit `(w0 << 2) | (w1 >> 14)`).
