@@ -14,8 +14,9 @@ n'a **jamais tourné sur un appareil réel** (validé sous QEMU arm64 seulement)
 Architecture en deux mots : **le `Bus` *est* le plan mémoire** (route read8/write8 vers
 les puces) et **`neost_core` ne dépend pas du GUI**.
 
-**Version publiée : 0.7.0** (tag du 29 novembre 2026, `67996e20`).
-La **0.7.0** porte le cœur officiel de Dirk W. Hoffmann (Moira 6.0b1, `c6fbb4ea`,
+**Version publiée : 0.7.1** (tag du 5 décembre 2026, `d8c74e9e`) : puces du TT030 et du
+Falcon030, profils toujours expérimentaux.
+Depuis la **0.7.0** (29 novembre 2026, `67996e20`), NeoST porte le cœur officiel de Dirk W. Hoffmann (Moira 6.0b1, `c6fbb4ea`,
 mis à jour sur le master amont `5011f37f` le 3 décembre 2026).
 Les quatre machines ST utilisent son interpréteur 68000. La migration et ses
 critères d’acceptation sont dans `docs/MIGRATION_MOIRA_070.md`. Le profil TT030 expérimental utilise le 68030, la PMMU et le 68882.
