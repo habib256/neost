@@ -161,8 +161,10 @@ Horloges :
   tourne donc à 8,000 MHz, et non à l’unité du Scheduler (8,021 MHz en PAL). Ses cycles
   sont convertis depuis 8 000 000 Hz (`Fdc.cpp`, 2026-12-05). Hatari dérive FCCLK du
   quartz vidéo : écart voulu.
-- [B] CLK2 du PSG vaut 32 MHz / 16 = 2,000 MHz (même tableau). NeoST garde la grille
-  ST (bus / 32 = 250 663 Hz), +4,6 cents : ouvert au `TODO.md`.
+- [B] CLK2 du PSG vaut 32 MHz / 16 = 2,000 MHz (même tableau). La grille du PSG du
+  Falcon est donc de 250 000 Hz, indépendante du quartz vidéo (`YM2149::ym250Hz`,
+  2026-12-05) ; le bus / 32 (250 663 Hz) la faisait jouer 4,6 cents trop haut, comme
+  Hatari. [F] La broche SEL (23) du YM-3439 n’est pas suivie sur la f. 3.
 
 ## DSP56001 dans la machine
 

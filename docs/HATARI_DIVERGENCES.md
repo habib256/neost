@@ -2348,8 +2348,15 @@ l'épingle locale `36a8acf0`). Récit : `CHANGELOG.md`, 2026-12-04 ; ouvert : `T
   « Free running 32 Mhz clock divided by four » (§ 2.1.6, p. PDF 30), sur U37. Hatari prend
   SCC_Freq = CLK8 = DSP_Freq / 4 sur le quartz vidéo, 8 021 247 Hz en PAL (`scc.c:57,107`,
   `clocks_timings.c:334-357` @ `36a8acf0`). Depuis le 2026-12-05 ; débits du BRG sur PCLK plus
-  bas de 0,27 % (PAL) qu'avant. Le PSG partage la même erreur d'horloge chez les deux
-  (CLK2 = 32 MHz / 16, ouvert au `TODO.md`) : pas un écart avec Hatari.
+  bas de 0,27 % (PAL) qu'avant. Le PSG suit la même règle : [FS11].
+- **[FS11] Grille du PSG sur CLK2 = 2,000 MHz (32 MHz / 16), 250 000 Hz** · voulu [B] —
+  `YM2149::ym250Hz`, `PsgAdcTap`. Schéma rév. L f. 3 (p. PDF 157) : CLK (br. 19) du YM-3439
+  U17 = CLK2 ; f. 7 : CLK2 = br. 113 du SDMA ; § 2.1.6, tableau du SDMA (p. PDF 30, lu sur
+  l'image) : « Free running 32 Mhz clock divided by 16 », sur U37. Hatari prend YM_Freq = CLK2
+  = DSP_Freq / 16 sur le quartz vidéo (`clocks_timings.c:334-354`, `sound.c:235-236` @
+  `36a8acf0`) : 250 663 Hz en PAL, +4,6 cents. Depuis le 2026-12-05 ; la sortie audio et la
+  sonde de l'ADC du codec suivent la grille de CLK2 (`run_falcon_sound.py` la mesure à
+  0,1 % près). [F] Broche SEL (23) du YM-3439 non suivie sur la f. 3.
 
 ### DSP56001 — écarts de `dsp_cpu.c`/`dsp_core.c` corrigés d'après le manuel
 

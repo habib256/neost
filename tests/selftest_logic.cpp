@@ -1325,6 +1325,33 @@ static void testTosImageLoad() {
         checkBool("Falcon : Crossbar au quartz NTSC", falcon.xbar.unitsPerSecond() == neost::pacing::busHzExact(), true);
         falcon.setClocks(neost::pacing::Quartz::Pal, 0);
         checkBool("Falcon : Crossbar revenu au quartz PAL", falcon.xbar.unitsPerSecond() == neost::pacing::busHzExact(), true);
+        // [B] Service Guide C303062-001 § 2.1.6, tableau du SDMA (p. PDF 30) : CLK2 = 32 MHz / 16.
+        // La grille du PSG du Falcon ne suit pas le quartz vidéo ; celle du ST, si.
+        checkBool("Falcon : grille du PSG = CLK2 / 8 = 250 000 Hz", falcon.psg.ym250Hz() == 250000, true);
+        falcon.setClocks(neost::pacing::Quartz::Q32216, 0);
+        checkBool("Falcon : grille du PSG indépendante du quartz", falcon.psg.ym250Hz() == 250000, true);
+        falcon.setClocks(neost::pacing::Quartz::Pal, 0);
+        {   // Hauteur rendue : TP = 64 sur la voie A, 250 000 / 128 = 1 953,125 Hz sur Falcon,
+            // 250 663 / 128 = 1 958,30 Hz sur ST (bus PAL ÷ 32). Fréquence entre le premier et le
+            // dernier front montant d'une seconde rendue à 48 kHz.
+            auto pitch = [](bool falconClk2) {
+                YM2149 ym;
+                ym.setFalconClk2(falconClk2);
+                for (auto [reg, val] : {std::pair<int, int>{0, 64}, {1, 0}, {7, 0xFE}, {8, 15}}) {
+                    ym.write8(0, uint8_t(reg));
+                    ym.write8(2, uint8_t(val));
+                }
+                std::vector<float> out(48000);                      // mono
+                ym.synthesize(out.data(), 48000, 48000);
+                std::vector<size_t> ups;
+                for (size_t i = 2000; i + 1 < out.size(); ++i)
+                    if (out[i] < 0.0f && out[i + 1] >= 0.0f) ups.push_back(i + 1);
+                return ups.size() < 2 ? 0.0 : double(ups.size() - 1) * 48000.0 / double(ups.back() - ups.front());
+            };
+            const double falconHz = pitch(true), stHz = pitch(false);
+            checkBool("Falcon : TP 64 rend 1 953,1 Hz (CLK2)", std::fabs(falconHz / 1953.125 - 1.0) < 0.001, true);
+            checkBool("ST : TP 64 rend 1 958,3 Hz (bus ÷ 32)", std::fabs(stHz / (250663.0 / 128.0) - 1.0) < 0.001, true);
+        }
         // Tout mode que Videl::timing déclare valide se sauve et se recharge (relecture du
         // 2026-12-04) : trame de 7,6 kHz (HHT 11, VFT 63, 25 MHz / 4), et ligne de
         // 1 308 cycles dont le DE finit au-delà de 1 024 (HHT $1FF, HDE $1FF). Avant, la sauvegarde
