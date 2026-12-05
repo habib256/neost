@@ -900,9 +900,12 @@ int64_t Scc::serialPeriod(int c, bool tx, bool advance) {
     //     Y1 2,4576 MHz. TRxCA (br. 15) : rappel R40 4,7 k au +5 V, ligne vers le récepteur
     //     RS-422 U16 DS34F86 du connecteur LAN J3 « SCC CON. » (broche d'arrivée non lue à
     //     400 ppp) : horloge externe du LAN, pas BCLK.
-    // [F] /TRxCA suit ici le repli de Hatari (BCLK, scc.c:42 et 1001-1003 @ f0736b24, marqué
-    //     TODO) au lieu du rappel haut sans appareil LAN ; Mega STE non tranché, faute de
-    //     schéma relu. Tranché par : TRxCA choisi comme horloge sur un Falcon sans LAN.
+    // [F] /TRxCA suit ici le repli de Hatari au lieu du rappel haut sans appareil LAN :
+    //     [D] Hatari scc.c:60 et 1004-1006 @ f0736b24 pour le Falcon (« TRxCA : connected to
+    //     SYNCA on the SCC », puis BCLK « TODO : use SYNCA ») — autre lecture du câblage, qui ne
+    //     voit pas le récepteur RS-422 ; scc.c:42 et 1001-1003 pour le Mega STE (LCLK, même
+    //     repli BCLK), non tranché faute de schéma relu. Tranché par : TRxCA choisi comme
+    //     horloge sur un Falcon sans LAN.
     const int64_t freq = source == 2 ? ((ch.WR[14] & 2) ? pclkHz() : externalRtxc(c))
                                      : (source == 0 ? externalRtxc(c) : 2'457'600);
     // [B] UM0109 WR12/13 p.168 : BRG = source / [2*(TC+2)].

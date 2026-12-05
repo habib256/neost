@@ -2346,7 +2346,7 @@ l'épingle locale `36a8acf0`). Récit : `CHANGELOG.md`, 2026-12-04 ; ouvert : `T
 - **[FS10] PCLK du SCC à 8,000 MHz (CLK8 du SDMA)** · voulu [B] — `Scc::setPclkHz`. Schéma
   rév. L f. 10 (p. PDF 164) : PCLK (br. 23) du 85C30 = CLK8 ; f. 7 : CLK8 = br. 106 du SDMA,
   « Free running 32 Mhz clock divided by four » (§ 2.1.6, p. PDF 30), sur U37. Hatari prend
-  SCC_Freq = CLK8 = DSP_Freq / 4 sur le quartz vidéo, 8 021 247 Hz en PAL (`scc.c:57,107`,
+  SCC_Freq = CLK8 = DSP_Freq / 4 sur le quartz vidéo, 8 021 247 Hz en PAL (`scc.c:58,107`,
   `clocks_timings.c:334-357` @ `36a8acf0`). Depuis le 2026-12-05 ; débits du BRG sur PCLK plus
   bas de 0,27 % (PAL) qu'avant. Le PSG suit la même règle : [FS11].
 - **[FS11] Grille du PSG sur CLK2 = 2,000 MHz (32 MHz / 16), 250 000 Hz** · voulu [B] —

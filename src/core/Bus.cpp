@@ -1526,13 +1526,21 @@ void    Bus::wrRtc(uint32_t a, uint8_t v) { rtc->write8(a, v); }
 uint8_t Bus::rdStePads(uint32_t a) {
     // [D] Hatari src/ioMemTabFalcon.c:171-174 @ 36a8acf0, DIP par défaut. Lu avant la
     // garde d'accès octet des pads STE : le Falcon ne l'applique pas à ce registre.
-    // [B] SG C303062-001 schéma rév. L (8/06/93, SHA-256 05c2d222…) f. 6 (p. PDF 160) : ponts U47 « HALF MOONS »
-    //     vers la masse, rappels P10 10 k (pont fermé = 0), lus par U43 sur DATA8-15 sous
-    //     XBUTTON. [B] SG § 2.1.9 (p. PDF 33) : segment 5 « Off = Quad Density Floppy »,
-    //     6 « Off = AJAX Installed (1.44MB) », 7 « On = DMA Sound Hardware Installed ».
-    //     Déduction (« On » = pont fermé, segment k = bit k-1) : $BF = seul le bit 6 fermé —
-    //     son DMA présent, AJAX, segment 5 ouvert (« Quad Density Floppy ») ; segments 1-4
-    //     « Not Used », 8 non décrit.
+    // [B] SG C303062-001 schéma rév. L (8/06/93, SHA-256 05c2d222…) f. 6 (p. PDF 160, relu à
+    //     600 ppp) : ponts U47 « HALF MOONS » vers la masse, rappels P10 10 k (pont fermé = 0),
+    //     lus par U43 sous XBUTTON ; le pont k (broches k et 17−k) attaque, dans l'ordre,
+    //     1A1-1A4 puis 2A1-2A4, donc DATA(7+k) : pont k = bit k−1 de l'octet haut. Les mentions
+    //     « QUAD DENS. FLOP. », « HIGH SPEED FLOP. », « SOUND DMA » sont à la hauteur des
+    //     ponts 6, 7 et 8 (bits 5-7). [B] SG § 2.1.9 (p. PDF 33) les numérote 5, 6, 7 sur un
+    //     DIP « U57 » : 5 « Off = Quad Density Floppy / On = Don't Care », 6 « Off = AJAX
+    //     Installed (1.44MB) / On = 1772 Installed (720K) », 7 « Off = No DMA Sound Hardware /
+    //     On = DMA Sound Hardware Installed ». [D] Hatari ioMemTabFalcon.c:158-170 @ 36a8acf0
+    //     suit le schéma : ponts 6-8, « connected » = 0 = l'état « Off » du texte.
+    //     $BF (seul le bit 6 à 0) se lit de deux façons, toutes deux « AJAX et son DMA » :
+    //     ponts 6-8 sur les bits 5-7 avec « Off » = pont fermé (schéma, Hatari), ou segments
+    //     5-7 sur les bits 4-6 avec « On » = pont fermé (texte, sens usuel d'un DIP), qui
+    //     ajoute « Quad Density Floppy ». [F] Numérotation et polarité : tranché par $FF9200
+    //     lu sur un Falcon de série, ou les ponts relevés sur une carte. Valeur de Hatari.
     if (machine == MachineType::Falcon && a == 0xFF9200) return 0xBF;
     // Accès OCTET interdits (port joy.c) : $FF9200 « n'aime pas être lu en octet »
     // à l'adresse PAIRE ($FF9201 reste lisible en octet), et les mots lightpen
@@ -1652,7 +1660,9 @@ Bus::FalconMonitor Bus::falconMonitorType() const {
 //     pont fermé = 0. Le § 2.1.9 (p. 27 imprimée, p. PDF 33) appelle « U56 » ces ponts
 //     (U56 est le COMBEL sur le schéma rév. L) : segment 1 « On = 1 Wait State DRAMs »,
 //     2 « On = 32-bit Video Bus / Off = 16-bit », 3-4 « Off Off = 0, Off On = 1, On Off = 2
-//     Wait State ROMs ». Déduction : « On » = pont fermé = 0.
+//     Wait State ROMs ». Ici texte et schéma s'accordent sur les numéros (ponts 1-4 = bits
+//     0-3) ; [F] polarité : « On » = pont fermé = 0 est le sens usuel d'un DIP, mais les ponts
+//     U47 voisins se lisent mieux à l'inverse (cf. rdStePads).
 //  · bits 7-6 = M1:M0 (cf. FalconMonitor, [B] Toolkit Hardware.14-15 ; V1:V0 du schéma).
 //  · bits 5-4 = DRAM1:DRAM0, taille de la ST-RAM. [B] SG § 2.1.5.1 : deux broches de
 //    configuration de la carte mémoire. [D] Codage : Hatari stMemory.c:421-445 @ 36a8acf0
@@ -1661,8 +1671,9 @@ Bus::FalconMonitor Bus::falconMonitorType() const {
 //  · bits 3-0 = ponts U46 1-4. [D] Valeur $6 : Hatari stMemory.c:397-445 @ 36a8acf0, dont
 //    l'en-tête prête aux bits le sens « bit 1 = 1 : bus 32 bits », « bits 3-2 = 01 :
 //    2 attentes ROM ». Lue avec « On » = 0 et le § 2.1.9, $6 dit au contraire « 1 attente
-//    DRAM, bus vidéo 16 bits, ROM Off/On = 1 attente » (si le segment 3 est le bit 2).
-//    [F] Valeur d'un Falcon de série et ordre des segments 3-4. Tranché par : $FF8006 lu
+//    DRAM, bus vidéo 16 bits, ROM Off/On = 1 attente » (si le segment 3 est le bit 2) ;
+//    avec « Off » = 0, « 0 attente DRAM, bus 32 bits, ROM On/Off = 2 attentes », l'en-tête
+//    de Hatari. [F] Valeur d'un Falcon de série, polarité et ordre des segments 3-4. Tranché par : $FF8006 lu
 //    sur le fer, ou la position des ponts relevée sur une carte. Aucun état d'attente n'en
 //    dépend dans NeoST ; le schéma ne montre d'ailleurs aucune liaison de ces ponts vers le
 //    COMBEL : seule la valeur lue est établie, pas leur effet. Valeur gardée telle quelle.

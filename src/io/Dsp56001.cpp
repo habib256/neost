@@ -1830,8 +1830,6 @@ bool Dsp56001::hreq() const {
     return (core_->S.hostport[CPU_HOST_ISR] >> CPU_HOST_ISR_HREQ) & 1;
 }
 
-bool Dsp56001::hreqSignalled() const { return core_->S.hreqLine != 0; }
-
 uint8_t Dsp56001::interruptVector() const { return core_->S.hostport[CPU_HOST_IVR]; }
 
 void Dsp56001::setHreqListener(void (*fn)(void*, bool), void* ctx) {

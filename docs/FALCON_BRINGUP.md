@@ -131,8 +131,10 @@ Registres du COMBEL :
   ses valeurs de 8 MHz ([F]). Bit 3 (« Blitter Flag » selon un commentaire de Hatari) :
   aucune source primaire, non modélisé.
 - `$FF8006` porte M1:M0 dans les bits 7-6 : mono, RGB, VGA ou TV ([B] Toolkit v1.1
-  Hardware.14-15). La signification des segments du DIP U56 vient de [B] § 2.1.9. Le
-  codage des bits reprend Hatari ([D]).
+  Hardware.14-15). Les bits 0-3 sont les ponts U46 du schéma rév. L f. 6, que le § 2.1.9
+  appelle DIP « U56 » ([B]) ; leur sens vient du § 2.1.9, leur polarité et la valeur `$x6`
+  de Hatari ([D], [F]). `$FF9200` (`$BF`) : ponts U47, « U57 » du § 2.1.9, numérotés 6-8
+  au schéma et 5-7 au texte ([F], cf. `Bus::rdStePads`).
 - `$FF8961` est en écriture seule ([B] § 2.1.7) et relit `$FF` ([F]). Les bits 2-7 de
   `$FF820A` sont à 0 ([D]).
 - [B] Service Guide § 1 : avec `--fpu`, TOS 4.04 pose le cookie `_FPU = $00020000`.
@@ -716,9 +718,10 @@ Mega STE et TT ne change pas : les sections du Falcon ne s’écrivent que sur c
   affichée (celle de la trame précédente, que le VIDEL redessine) l’accompagne quand elle
   en diffère, pour qu’une reprise montre ce que montrait la sauvegarde ; le tampon ARGB du
   Shifter ST, inutile au Falcon, n’y est plus (format v75).
-- Au chargement, les lignes GPIP3 (HREQ), GPIP5 (IDE, SCSI) et GPIP7 (SNDINT) sont
-  re-dérivées des puces, au dernier niveau qu’elles ont signalé, et posées sans front
-  (`Mfp::restoreFalconLines`) : un front déjà vu est dans l’IPR restauré. TAI et l’IPL
+- Au chargement, les lignes GPIP5 (IDE, SCSI) et GPIP7 (SNDINT) sont re-dérivées des
+  puces, au dernier niveau qu’elles ont signalé, et posées sans front
+  (`Mfp::restoreFalconLines`) : un front déjà vu est dans l’IPR restauré. GPIP3 (DSPINT du
+  port DSP) est constante à 1 depuis le 2026-12-05 : rien à re-dériver. TAI et l’IPL
   sont dans les états du MFP et du CPU. Le repère d’horloge du DSP est borné : un retard de
   plus de 2^26 cycles DSP sur l’horloge du bus est refusé.
 - États autonomes : les calques d’écriture des unités IDE suivent ceux du SCSI, sur le
