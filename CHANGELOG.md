@@ -1,5 +1,34 @@
 # Changelog — NeoST
 
+## 2026-12-05 — Chasse aux défauts de la passe Falcon/MFP : corrections
+
+Vingt et un constats d'une relecture contradictoire de `main..r7-obnox`, chacun revérifié.
+
+- **Étalons** : `run_etalons.py --oracle` et `--oracle-check` écartent un étalon à changement
+  de disquette (`disk_at`), que `hatari_oracle.sh` ne sait pas rejouer, en le disant ;
+  `--oracle` compare alors NeoST à la référence commise sans l'écraser. `--disk-ro` dès
+  qu'une image est montée ; l'image manquante est nommée (aussi dans `cpu_swap_gate.py`).
+- **MFP** : la fin de comptage d'un décompte engagé à l'arrêt est datée du front du décompte
+  (`timerDueSub_`), plus de l'écriture ; sondes `NEOST_F` sur la recharge à 01 et sur la
+  retombée de TAI/TBI, dont le décompte engagé reste perdu ([F], MC68901 § 5.1.2).
+- **U44** : le relevé JEDEC de la puce (`U44.JED`) décodé donne HACK = /XMFPINT · /XIACK ·
+  /XIEO_MFP ; l'ordre MFP puis DSP est confirmé, le [F] de polarité tombe. Relevé JEDEC de
+  puce = [C] ; listings reconstruits par R. Czuba = [D] (REFERENCE_LADDER).
+- **FDC du Falcon** : reste de la conversion FCCLK → bus porté d'un événement à l'autre
+  (6 250 octets = un tour, état v83) ; délais hors transfert en HD : [F], au TODO.
+- **Quartz « auto »** d'un Falcon NTSC : 32,215905 MHz (U65), et non celui du STF.
+- **PSG du Falcon** sur CLK2 = 2,000 MHz : grille de 250 000 Hz (sortie et ADC), écart voulu
+  avec Hatari (FS11).
+- Docs et citations : GPIP3 à la reprise, ponts U46/U47 ([F] de numérotation et de
+  polarité), `scc.c:58` et `scc.c:60,1004-1006`, TODO de ST Connexion ;
+  `Dsp56001::hreqSignalled` retiré.
+- Bancs verts sur le binaire final : selftest (1 579), boot TOS 4.04 et 4.02, DSP, son, vidéo
+  complète (42/42), états `--quick`, IDE, SCSI, CD-ROM, TT uk, série du TT,
+  `run_bus030_bench.py` (Entracte 16 792), corpus de démos (aucune empreinte déplacée,
+  Obnoxious comprise), palier full (hatari 47, rtl 7, snapshot 15 ; USB4TOS et diagnostic
+  Mega STE sautés, médias absents). Non rejoués : `run_libretro.py`, Hatari, parcours de
+  la collection privée.
+
 ## 2026-12-05 — Falcon : le schéma rév. L corrige GPIP3, l'IACK de niveau 6 et trois horloges
 
 Feuilles du schéma C303007-001 rév. L (Service Guide C303062-001, p. PDF 155-168) relues sur
