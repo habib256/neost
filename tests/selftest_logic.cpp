@@ -1227,7 +1227,8 @@ static void testTosImageLoad() {
             // HREQ du DSP et GPIP3 : tests/dsp56001_logic.cpp (testFalconWiring).
             // PCLK du SCC = CLK8 du SDMA, 8 000 000 Hz ([B] SG schéma rév. L f. 10, 7, 14) :
             // BRG du canal A en x16, TC 24 → 8 000 000 / (2 × 26 × 16) = 9 615 bauds.
-            for (auto [reg, val] : { std::pair{9, 0xC0}, {4, 0x44}, {11, 0x50}, {12, 24}, {13, 0}, {14, 3} }) {
+            static const std::pair<int, int> kSccInit[] = {{9, 0xC0}, {4, 0x44}, {11, 0x50}, {12, 24}, {13, 0}, {14, 3}};
+            for (auto [reg, val] : kSccInit) {
                 falcon.bus.write8(0xFFFF8C81, uint8_t(reg)); falcon.bus.write8(0xFFFF8C81, uint8_t(val));
             }
             checkInt("Falcon : SCC, PCLK à 8 MHz (9 615 bauds)", falcon.scc.asyncBaud(0), 9615);
@@ -1337,7 +1338,8 @@ static void testTosImageLoad() {
             auto pitch = [](bool falconClk2) {
                 YM2149 ym;
                 ym.setFalconClk2(falconClk2);
-                for (auto [reg, val] : {std::pair<int, int>{0, 64}, {1, 0}, {7, 0xFE}, {8, 15}}) {
+                static const std::pair<int, int> kTone[] = {{0, 64}, {1, 0}, {7, 0xFE}, {8, 15}};
+                for (auto [reg, val] : kTone) {
                     ym.write8(0, uint8_t(reg));
                     ym.write8(2, uint8_t(val));
                 }
