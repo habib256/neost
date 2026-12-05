@@ -289,6 +289,8 @@ FULL = FAST + [
      [sys.executable, str(TOOLS / "run_falcon_state.py"), "--quick"]),
     ("Falcon030 VIDEL : modes posés par Setscreen (VGA, RGB, TV) et balayage, sous EmuTOS 512k et TOS 4.04",
      [sys.executable, str(TOOLS / "run_falcon_video.py"), "--quick"]),
+    ("Falcon030 + 68040 générique (expérimental) : EmuTOS 512k, cookies, access error, fautes de page, FPU, RAM rapide, reprise d'état",
+     [sys.executable, str(TOOLS / "run_falcon040.py")]),
     ("NetUSBee USB4TOS (clavier, souris, fichiers disque via les pilotes réels)",
      [sys.executable, str(TOOLS / "run_netusbee_boot.py")]),
     # Traces temporelles contre Hatari : références publiques, pas d'oracle local
