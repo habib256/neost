@@ -2431,8 +2431,10 @@ différentiel `tools/dsp_lockstep` (les écarts y sont neutralisés un par un).
   imitait : sans demande en niveau, le premier créneau après TE trouve TDE à 1 (reset), donc
   une sous-alimentation, le vecteur P:$0012 et plus de son (contre-épreuve : 20 des 28 démos
   Falcon du corpus le prennent, quatre finissent sur un écran uni). Avec la demande en niveau, aucune
-  démo du corpus ne pose TUE ; Hmmm et Lockup émettent leur premier mot au créneau 0 : leurs
-  voies gauche et droite sont permutées par rapport à Hatari
+  démo du corpus ne pose TUE ; Hmmm et Lockup émettent leur premier mot au créneau 0 (voie
+  gauche). Hatari donne le même sens sur Hmmm (son enregistré, 2026-12-05), mais par hasard de
+  phase : il ne réarme pas l'attente de trame au front de TE (`dsp_core.c:909-910` @ 36a8acf0)
+  et lève sa demande au créneau qui suit l'écriture de CRB, quel qu'il soit
   ([guide](FALCON_BRINGUP.md#dsp56001-dans-la-machine)).
 
 ### Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc

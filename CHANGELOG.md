@@ -33,6 +33,20 @@ les limites dans [`docs/TT_BRINGUP.md`](docs/TT_BRINGUP.md) et
 [`docs/FALCON_BRINGUP.md`](docs/FALCON_BRINGUP.md).
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-05 — SSI du DSP56001 (suite) ; le son DMA du STE s'arrête sur RESET
+
+- **Voies gauche et droite de Lockup et Hmmm** : pas de bascule en cours de morceau. Les deux
+  démos sont muettes jusqu'à 44,02 s (Lockup) et 40,24 s (Hmmm) : c'est le départ de leur
+  musique. Leur programme DSP pose TIE et TE alors que TDE vaut 1 depuis le reset, sans écrire
+  TX d'avance (17 démos du corpus sur 28 font de même). Demande en niveau ([B] UM 1990
+  § 11.3.2.2.14 p. 11-81, § 11.3.7.3.1 p. 11-122) : le premier mot part au premier créneau de
+  la trame, la voie gauche ([B] Toolkit Sound.1 « L R L R », Hardware.29 : la synchro marque
+  le premier mot). L'ancien modèle le décalait d'un créneau. Hatari ([D] @ 36a8acf0, son de
+  Hmmm enregistré) s'accorde avec le nouveau : bilan G/D 1591/847 contre 1591/806 ; Lockup y
+  est muet. L'échange entre ancien et nouveau binaire reste constant sur toute la musique
+  (corrélation croisée 0,996 à 1,000 par fenêtres de 10 s) : aucun mot perdu ni doublé.
+  Selftest `testSsiStereoOrder` (crossbar_logic).
+
 ## 2026-12-05 — DSP56001 : erreurs du SSI d'après le manuel, rustine d'Hatari retirée
 
 NeoST avait recopié, commentaire compris, une rustine d'Hatari dans le SSI du DSP

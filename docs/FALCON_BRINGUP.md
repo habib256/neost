@@ -269,11 +269,17 @@ Horloges :
   et plus de son (contre-épreuve : TUE modélisé mais demande levée au créneau, 20 des 28 démos
   prennent le vecteur P:$0012 ; Obnoxious, Enrage, Whirl et Chaos A.D. finissent sur un écran
   uni). Rejoué sur le corpus : aucune démo ne pose TUE ; ROE monte une fois, en
-  scrutation, dans Beams, In2ition, Joy et SV2019 (sans effet). Hmmm et Lockup écrivent leur
-  premier mot avant le créneau 0 : leurs voies gauche et droite sont permutées par rapport à
-  NeoST avant le 2026-12-05 et à Hatari (Lockup : voie droite d'avant ≡ voie gauche, corrélation
-  1,0000 ; Hmmm 0,98-0,99), l'étoile de Hmmm tourne avec un temps de décalage (empreinte de la
-  trame 4200 relevée à nouveau). Le canal juste n'est pas tranché sans un Falcon.
+  scrutation, dans Beams, In2ition, Joy et SV2019 (sans effet). Hmmm et Lockup posent TIE et TE avec
+  TDE à 1 (reset) sans écrire TX d'avance, au départ de leur musique (44,02 s et 40,24 s ;
+  muettes avant) : le premier mot, écrit aussitôt, part au premier créneau de la trame, la
+  voie gauche ([B] UM § 11.3.7.3.1 p. 11-122 ; [B] Toolkit Sound.1 « L R L R » et
+  Hardware.29, la synchro marque le premier mot). Avant le 2026-12-05 il partait au second :
+  voies échangées sur toute la musique (Lockup : voie droite d'avant ≡ voie gauche,
+  corrélation 1,0000 ; Hmmm 0,98-0,99), sans bascule en cours de morceau. Hatari ([D]
+  @ 36a8acf0, son de Hmmm enregistré) s'accorde avec le nouveau sens (bilan G/D 1591/847 contre
+  1591/806) ; Lockup y est muet. 17 démos du corpus démarrent ainsi ; Obnoxious choisit sa voie
+  par TFS (P:$0132). Selftest `testSsiStereoOrder`. L'étoile de Hmmm tourne avec un temps de
+  décalage (empreinte de la trame 4200 relevée à nouveau).
   [F] restants, avec leur sonde `NEOST_F` : RE relu à la fin du mot (`dsp.ssi_re_cleared_mid_word`),
   mode à la demande sans donnée (`dsp.ssi_on_demand_no_data`), sous-alimentation après un
   créneau TSR (`dsp.ssi_underrun_after_tsr`), séquence d'effacement interrompue par un autre accès.

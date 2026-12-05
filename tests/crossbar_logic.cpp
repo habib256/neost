@@ -821,6 +821,47 @@ void testSsiDisabledSlot() {
     }
 }
 
+// Voies du DAC alimenté par le DSP, mode réseau à deux créneaux, émission lancée par TIE et
+// TE alors que TDE vaut 1 (reset), sans TX écrit d'avance : la séquence de Lockup ($7B65-$7B66,
+// CRB $6808 puis $7808) et de Hmmm ($7B5E, CRB $5800). [B] DSP56000/DSP56001 UM 1990
+// § 11.3.2.2.14 p. 11-81 : « The DSP will be interrupted when TIE and the TDE flag in the SSI
+// status register is set » ; § 11.3.7.3.1 p. 11-122 : « When the frame sync is detected (or
+// generated), the first data word will be transferred from TX to the transmit shift
+// register » : le premier mot écrit part dans le premier créneau de la trame. [B] Toolkit
+// (DevDoc 1993-01-25) Sound.1 : « One 16-bit stereo track : L R L R » ; Hardware.29 : la
+// synchro marque le premier mot de la trame ; d'où (déduction) le créneau 0 = voie gauche.
+// Le programme écrit $0040 puis $00C0 alternés : la gauche doit recevoir $0040. Avant le
+// 2026-12-05 (demande levée au créneau seulement, comme Hatari), le premier mot partait au
+// créneau 1 : voies échangées.
+void testSsiStereoOrder() {
+    Bench b;
+    Dsp56001 d;
+    d.skipBootstrap();
+    auto put = [&](uint16_t at, std::initializer_list<uint32_t> ws) {
+        for (uint32_t w : ws) d.poke(Dsp56001::P, at++, w);
+    };
+    put(0x00, {0x0c0050});
+    put(0x10, {enc::movepReg(true, 0x17, 0x2f), 0x204f00});  // TX : movep r7,x:TX ; move (r7)+n7
+    put(0x50, {0x77f400, 0x008000,                           // move #$8000,n7
+               0x67f400, 0x004000,                           // move #$4000,r7 : $4000, $C000, $4000…
+               enc::movepImm(0x21), 0x0001f8,                // PCC : SSI
+               enc::movepImm(0x2c), 0x004100,                // CRA : 16 bits, 2 créneaux
+               enc::movepImm(0x2d), 0x005800,                // CRB : TIE, TE, mode réseau (TDE = 1)
+               enc::movepImm(0x3f), 0x003000,                // IPR : SSI au niveau 2
+               0x00fcb8, enc::jmp(0x5d)});
+    b.x.attachDsp(&d, [&](int64_t date) { d.runUntil(uint64_t(date) * Dsp56001::kCyclesPerBusUnit); });
+    b.w8(0x35, 1);
+    b.w16(0x30, 0x00d0);   // DSP : connecté, 32 MHz, sans handshake
+    b.w16(0x32, 0x3000);   // DAC ← DSP, sans handshake
+    b.w8(0x37, 0x02);      // additionneur : matrice seule
+    b.run(40 * 128);
+    std::vector<float> st(2 * 4);
+    b.x.render(st.data(), nullptr, 4, 30 * 128, 40 * 128);
+    checkNear("SSI → DAC : premier mot écrit (TIE, TDE = 1) à gauche", st[0], 0x40 / 32768.0, 1e-6);
+    checkNear("SSI → DAC : second mot à droite", st[1], 0xc0 / 32768.0, 1e-6);
+    check("SSI → DAC : ni TUE ni ROE", (d.peek(Dsp56001::X, 0xffee) >> 4) & 3, 0);
+}
+
 // ---- Registres, décodage, microwire, reset du codec ---------------------------------------
 void testRegisters() {
     Bench b;
@@ -1094,6 +1135,7 @@ int testCrossbar() {
     testDspHandshakeHeld();
     testDspHandshakeFirstWord();
     testSsiDisabledSlot();
+    testSsiStereoOrder();
     testSsiTightSlot();
     testSsiEightSlots();
     testRegisters();
