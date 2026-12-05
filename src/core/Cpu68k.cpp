@@ -871,10 +871,27 @@ public:
     //   de 250 ns au moins ; l'attente tient donc entre ~50 et ~520 ns selon la phase, en
     //   temps, quel que soit le processeur. [D] Hatari src/mfp.c:2149 @ a03cd7c3
     //   (M68000_WaitState(4), ST) : 500 ns, gardés tels quels (4 cycles de 8 MHz, ×cpuMul).
+    //   [B] Schéma Falcon030 rév. A (Atari_Falcon030_Schematic_RevA.pdf, sha256 4b376495),
+    //   f. 2 : MC68901 U31, CLK = CLK4, CS = XMFPCS, DS = XLDS, DTACK → EDTACK ; f. 3 : CLK4
+    //   (broche 193) et MFPCS (197) sortent du COMBEL U56. Le Falcon attend donc le DTACK du
+    //   MFP cadencé à 4 MHz (≤ 220 ns après le front descendant qui reconnaît CS, § 7.7).
+    //   [B] Falcon030 Service Guide C303062-001 (1ᵉʳ oct. 1992, sha256 05c2d222) § 2.1.5.4 :
+    //   le COMBO tire du 32 MHz les horloges de 16, 8, 4 MHz et 500 kHz ; § 2.1.8.2 : la PAL
+    //   U63 produit le DTACK vers le système et DSACK1 (pas d'équations dans le guide).
+    //   [C] Équations des GAL du Falcon, reconstruction R. Czuba 1997 (F030_GALs.zip, SHA-256
+    //   bead7487) : U68 DLYAS = AS retardé de deux fronts d'horloge ; U63 DSACK1 = DTACK du
+    //   COMBEL ou du MFP (EDTACK) · DLYAS, COMBINATOIRE ; U62 LDS/UDS combinatoires. D'où un
+    //   cycle d'E/S de 4 horloges au moins ([B] MC68030 UM § 7.3, DSACK échantillonné aux
+    //   fronts descendants), et pour le MFP max(4 horloges, DTACK) : l'attente ne S'AJOUTE
+    //   PAS sur le Falcon, contrairement au modèle ci-dessous (4 horloges + 500 ns = 12
+    //   horloges). Chiffré le 2026-12-05 (notes r7) : lecture ~5 à 11 horloges, écriture ~6 à
+    //   12 (DS en S3), selon la phase de CLK4 et le délai DTACK réel (max 220 ns, typique
+    //   inconnu). Non appliqué : la durée d'accès change le minutage de tout le Falcon ; à
+    //   trancher avec la grille CLK4 (phase [F]) et le banc bus030.
     //   [F] La valeur pour TT et Falcon (500 ns fixes au lieu de la phase de l'horloge du
     //   MFP), celle du PSG (décodé par le COMBO ou le MCU, équations absentes) et la
     //   synchronisation de l'ACIA sur l'horloge E (VMA du Falcon : structure [B], phase [F]).
-    //   Tranché par : les équations de U62/U63/U68 ou du MCU, ou une boucle
+    //   Tranché par : les équations du MCU du TT, la phase de CLK4 du Falcon, ou une boucle
     //   `move.b $fffffa01.w,d0` chronométrée sur un vrai TT ou Falcon.
     enum class Bus030Region : uint8_t { StRam, TtRam, Rom, Io };
     Bus030Region bus030Region(moira::u32 a) const {
