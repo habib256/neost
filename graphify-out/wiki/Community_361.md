@@ -1,45 +1,35 @@
 # Community 361
 
-> 28 nodes
+> 19 nodes
 
 ## Key Concepts
 
 - **Decoder** (26 connections) — `src/io/IpfImage.cpp`
 - **Out** (11 connections) — `src/io/IpfImage.cpp`
-- **decode()** (10 connections) — `src/io/IpfImage.cpp`
-- **.scanAll()** (10 connections) — `src/io/IpfImage.cpp`
 - **.block()** (9 connections) — `src/io/IpfImage.cpp`
 - **.blockData()** (8 connections) — `src/io/IpfImage.cpp`
-- **.track()** (8 connections) — `src/io/IpfImage.cpp`
-- **be32()** (7 connections) — `src/io/IpfImage.cpp`
 - **.gapFromDescription()** (7 connections) — `src/io/IpfImage.cpp`
-- **.fail()** (6 connections) — `src/io/IpfImage.cpp`
-- **.timings()** (6 connections) — `src/io/IpfImage.cpp`
-- **.gap3()** (5 connections) — `src/io/IpfImage.cpp`
+- **size_t** (6 connections)
 - **.writeMfm()** (5 connections) — `src/io/IpfImage.cpp`
-- **.gap0()** (4 connections) — `src/io/IpfImage.cpp`
-- **.gapReservedSize()** (4 connections) — `src/io/IpfImage.cpp`
-- **.parseImge()** (4 connections) — `src/io/IpfImage.cpp`
-- **.parseInfo()** (4 connections) — `src/io/IpfImage.cpp`
+- **.gap3()** (5 connections) — `src/io/IpfImage.cpp`
 - **.rb()** (4 connections) — `src/io/IpfImage.cpp`
-- **data** (4 connections) — `src/io/IpfImage.cpp`
-- **.timingSet()** (3 connections) — `src/io/IpfImage.cpp`
+- **.gapReservedSize()** (4 connections) — `src/io/IpfImage.cpp`
+- **.gap0()** (4 connections) — `src/io/IpfImage.cpp`
 - **.writeRaw()** (3 connections) — `src/io/IpfImage.cpp`
 - **.writeWeak()** (3 connections) — `src/io/IpfImage.cpp`
-- **string** (2 connections)
+- **crc32()** (3 connections) — `src/io/IpfImage.cpp`
 - **map** (1 connections)
 - **err** (1 connections) — `src/io/IpfImage.cpp`
-- *... and 3 more nodes in this community*
+- **info** (1 connections) — `src/io/IpfImage.cpp`
+- **pos** (1 connections) — `src/io/IpfImage.cpp`
+- **tinfos** (1 connections) — `src/io/IpfImage.cpp`
 
 ## Relationships
 
-- [Community 143](Community_143.md) (8 shared connections)
-- [Community 452](Community_452.md) (6 shared connections)
-- [Community 238](Community_238.md) (4 shared connections)
-- [Community 444](Community_444.md) (2 shared connections)
-- [Community 426](Community_426.md) (2 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
-- [Community 366](Community_366.md) (1 shared connections)
+- [Community 373](Community_373.md) (10 shared connections)
+- [Community 610](Community_610.md) (8 shared connections)
+- [Community 238](Community_238.md) (2 shared connections)
+- [Community 444](Community_444.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,8 +37,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 90 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 62 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

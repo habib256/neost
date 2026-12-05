@@ -1,35 +1,26 @@
 # Community 446
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
-- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
-- **crc32AddByte()** (5 connections) — `src/io/Ikbd.cpp`
-- **crc32Reset()** (5 connections) — `src/io/Ikbd.cpp`
-- **.commonBoot()** (4 connections) — `src/io/Ikbd.hpp`
-- **.armCommonBootForTest()** (3 connections) — `src/io/Ikbd.hpp`
-- **size_t** (2 connections)
+- **EM_JS()** (4 connections) — `src/core/EmuFiber.cpp`
+- **Module** (1 connections)
+- **neost_jspi_park** (1 connections)
+- **neost_jspi_release** (1 connections)
 
 ## Relationships
 
-- [Community 483](Community_483.md) (7 shared connections)
-- [Community 7](Community_7.md) (4 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
-- [Community 424](Community_424.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 352](Community_352.md) (1 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `src/core/EmuFiber.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (87%)
-- INFERRED: 3 (13%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

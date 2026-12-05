@@ -1,52 +1,38 @@
 # Community 333
 
-> 15 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **.liveNow()** (15 connections) — `src/core/Scheduler.hpp`
-- **Interruptions (MFP 68901)** (12 connections) — `docs/IMPLEMENTED.md`
-- **.reset()** (8 connections) — `src/io/Mfp.hpp`
-- **.resetChip()** (6 connections) — `src/io/Mfp.hpp`
-- **.txSource()** (6 connections) — `src/io/Mfp.hpp`
-- **.iack()** (5 connections) — `src/io/Mfp.hpp`
-- **.updateSerialConfig()** (5 connections) — `src/io/Mfp.hpp`
-- **.cyclesUntil()** (4 connections) — `src/core/Scheduler.hpp`
-- **.rawCyclesUntil()** (4 connections) — `src/core/Scheduler.hpp`
-- **Bug hunt passes 1-3 + CI de release (2026-07-31)** (3 connections) — `CHANGELOG.md`
-- **.serialBaud()** (2 connections) — `src/io/Mfp.hpp`
-- **.serialUcr()** (2 connections) — `src/io/Mfp.hpp`
-- **liveClock_** (2 connections) — `src/core/Scheduler.hpp`
-- **Interruptions et horloge** (2 connections) — `docs/TT_BRINGUP.md`
-- **Stimuli de mesure pour vidéo, DMA et interruptions** (2 connections) — `docs/TT_BRINGUP.md`
+- **ModemPort** (15 connections) — `src/net/HayesModem.hpp`
+- **.HayesModem()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setDcd()** (2 connections) — `src/net/HayesModem.hpp`
+- **unique_ptr** (2 connections)
+- **.baud()** (1 connections) — `src/net/HayesModem.hpp`
+- **.rxRoom()** (1 connections) — `src/net/HayesModem.hpp`
+- **.toSt()** (1 connections) — `src/net/HayesModem.hpp`
+- **.dtr()** (1 connections) — `src/net/HayesModem.hpp`
+- **.setRi()** (1 connections) — `src/net/HayesModem.hpp`
+- **.~ModemPort()** (1 connections) — `src/net/HayesModem.hpp`
+- **Mfp** (1 connections)
 
 ## Relationships
 
-- [Community 215](Community_215.md) (8 shared connections)
-- [Community 6](Community_6.md) (7 shared connections)
-- [Community 39](Community_39.md) (5 shared connections)
-- [Community 77](Community_77.md) (3 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 430](Community_430.md) (2 shared connections)
-- [Community 532](Community_532.md) (1 shared connections)
-- [Community 464](Community_464.md) (1 shared connections)
-- [Community 508](Community_508.md) (1 shared connections)
-- [Community 538](Community_538.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
+- [Community 56](Community_56.md) (3 shared connections)
+- [Community 332](Community_332.md) (2 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/IMPLEMENTED.md`
-- `docs/TT_BRINGUP.md`
-- `src/core/Scheduler.hpp`
-- `src/io/Mfp.hpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (42%)
-- INFERRED: 35 (58%)
+- EXTRACTED: 19 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

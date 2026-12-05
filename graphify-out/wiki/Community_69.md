@@ -1,42 +1,44 @@
 # Community 69
 
-> 34 nodes
+> 25 nodes
 
 ## Key Concepts
 
 - **Rig** (27 connections) — `tests/stx_deleted_track_logic.cpp`
-- **testStxDeletedTrack()** (14 connections) — `tests/stx_deleted_track_logic.cpp`
-- **verifyTrack()** (9 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.reg()** (7 connections) — `tests/stx_deleted_track_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_deleted_track_logic.cpp`
 - **.read()** (5 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.finish()** (4 connections) — `tests/stx_deleted_track_logic.cpp`
 - **.mode()** (4 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.equal()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.armIndex()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.data()** (4 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_deleted_track_logic.cpp`
 - **.select()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
-- **crc16()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
-- **main()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.advance()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.irq()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.next()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.address()** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.pending()** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.Rig()** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **count** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **failures** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
 - **Bus** (1 connections)
 - **Fdc** (1 connections)
 - **Mfp** (1 connections)
-- *... and 9 more nodes in this community*
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **live** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **psg** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **sched** (1 connections) — `tests/stx_deleted_track_logic.cpp`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (7 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 145](Community_145.md) (1 shared connections)
+- [Community 80](Community_80.md) (5 shared connections)
+- [Community 142](Community_142.md) (3 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
 
 ## Source Files
 
@@ -44,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 61 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 36 (77%)
+- INFERRED: 11 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

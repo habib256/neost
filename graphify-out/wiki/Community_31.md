@@ -1,60 +1,60 @@
 # Community 31
 
-> 24 nodes
+> 441 nodes
 
 ## Key Concepts
 
-- **StxImage.cpp** (30 connections) — `src/io/StxImage.cpp`
-- **main()** (15 connections) — `tests/stx_writetrack_test.cpp`
-- **.loadOverlayBytes()** (11 connections) — `src/io/StxImage.hpp`
-- **.findTrack()** (10 connections) — `src/io/StxImage.hpp`
-- **.overlayBytes()** (10 connections) — `src/io/StxImage.hpp`
-- **.addTrack()** (7 connections) — `src/io/StxImage.hpp`
-- **.reinterpretSaveTrack()** (7 connections) — `src/io/StxImage.hpp`
-- **.loadWd1772()** (7 connections) — `src/io/StxImage.hpp`
-- **.findSectorByPosition()** (6 connections) — `src/io/StxImage.hpp`
-- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
-- **.saveWd1772()** (4 connections) — `src/io/StxImage.hpp`
-- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
-- **2026-11-25 — Écritures des disquettes protégées dans l'état** (4 connections) — `CHANGELOG.md`
-- **.sides()** (3 connections) — `src/io/StxImage.hpp`
-- **.tracksPerSide()** (3 connections) — `src/io/StxImage.hpp`
-- **originalTrackBytes()** (3 connections) — `src/io/StxImage.cpp`
-- **wr16be()** (3 connections) — `src/io/StxImage.cpp`
-- **wr32be()** (3 connections) — `src/io/StxImage.cpp`
-- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **string** (3 connections)
-- **rd16be()** (2 connections) — `src/io/StxImage.cpp`
-- **rd32be()** (2 connections) — `src/io/StxImage.cpp`
-- **added** (2 connections) — `src/io/StxImage.hpp`
-- **Sector** (1 connections)
+- **Dsp56001::Core** (863 connections) — `src/io/Dsp56001Core.hpp`
+- **Dsp56001::Core::write_memory()** (13 connections) — `src/io/Dsp56001.cpp`
+- **Dsp56001::Core::opcode8h_0()** (12 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::read_memory()** (8 connections) — `src/io/Dsp56001.cpp`
+- **Dsp56001::Core::dsp_pm_2()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_pm_4()** (4 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_update_rn()** (4 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::sciIrq()** (4 connections) — `src/io/Dsp56001Sci.cpp`
+- **.dsp_set_interrupt_mask()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **.ssiClearSeqAccess()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **.periphRun()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_hostport_dspread()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_hostport_dspwrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_setPortCDataRegister()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_readRX()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_writeTSR()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_writeTX()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_enddo()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_illegal()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_nop()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_pm_2_2()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_pm_3()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_pm_4x()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_pm_5()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_reset()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- *... and 416 more nodes in this community*
 
 ## Relationships
 
-- [Community 452](Community_452.md) (18 shared connections)
-- [Community 578](Community_578.md) (10 shared connections)
-- [Community 60](Community_60.md) (10 shared connections)
-- [Community 172](Community_172.md) (5 shared connections)
-- [Community 201](Community_201.md) (3 shared connections)
-- [Community 389](Community_389.md) (3 shared connections)
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 218](Community_218.md) (2 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 95](Community_95.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
+- [Community 33](Community_33.md) (214 shared connections)
+- [Community 119](Community_119.md) (91 shared connections)
+- [Community 77](Community_77.md) (85 shared connections)
+- [Community 215](Community_215.md) (58 shared connections)
+- [Community 386](Community_386.md) (29 shared connections)
+- [Community 289](Community_289.md) (3 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 393](Community_393.md) (1 shared connections)
+- [Community 310](Community_310.md) (1 shared connections)
+- [Community 421](Community_421.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
-- `tests/stx_writetrack_test.cpp`
+- `src/io/Dsp56001.cpp`
+- `src/io/Dsp56001Core.hpp`
+- `src/io/Dsp56001Ops.cpp`
+- `src/io/Dsp56001Sci.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 71 (69%)
-- INFERRED: 32 (31%)
+- EXTRACTED: 958 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,37 +1,40 @@
 # Community 325
 
-> 10 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **FloppyCatalog.cpp** (10 connections) — `src/io/FloppyCatalog.cpp`
-- **pickAutoStartProgram()** (7 connections) — `src/io/FloppyCatalog.cpp`
-- **upper()** (7 connections) — `src/io/FloppyCatalog.cpp`
-- **readFloppyCatalog()** (6 connections) — `src/io/FloppyCatalog.cpp`
-- **isProgram()** (4 connections) — `src/io/FloppyCatalog.cpp`
-- **isUtility()** (4 connections) — `src/io/FloppyCatalog.cpp`
-- **string** (4 connections)
-- **parseEntry()** (3 connections) — `src/io/FloppyCatalog.cpp`
-- **le16()** (2 connections) — `src/io/FloppyCatalog.cpp`
-- **SectorReader** (2 connections) — `src/io/FloppyCatalog.hpp`
+- **stx_absent_track_logic.cpp** (23 connections) — `tests/stx_absent_track_logic.cpp`
+- **testStxAbsentTrack()** (8 connections) — `tests/stx_absent_track_logic.cpp`
+- **Checks** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **formatFlux()** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **hatariCompatibleExtraBlocks()** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **sectorIs()** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **pattern()** (3 connections) — `tests/stx_absent_track_logic.cpp`
+- **vector** (3 connections)
+- **main()** (2 connections) — `tests/stx_absent_track_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **count** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **failures** (1 connections) — `tests/stx_absent_track_logic.cpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (3 shared connections)
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 389](Community_389.md) (1 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 452](Community_452.md) (9 shared connections)
+- [Community 155](Community_155.md) (3 shared connections)
+- [Community 41](Community_41.md) (3 shared connections)
+- [Community 116](Community_116.md) (3 shared connections)
+- [Community 4](Community_4.md) (2 shared connections)
+- [Community 201](Community_201.md) (1 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FloppyCatalog.cpp`
-- `src/io/FloppyCatalog.hpp`
+- `tests/stx_absent_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (93%)
-- INFERRED: 2 (7%)
+- EXTRACTED: 39 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

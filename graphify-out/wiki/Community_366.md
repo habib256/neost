@@ -1,11 +1,12 @@
 # Community 366
 
-> 10 nodes
+> 11 nodes
 
 ## Key Concepts
 
 - **FoundSector** (14 connections) — `src/io/IpfImage.cpp`
 - **bitPos** (1 connections) — `src/io/IpfImage.cpp`
+- **data** (1 connections) — `src/io/IpfImage.cpp`
 - **fuzzy** (1 connections) — `src/io/IpfImage.cpp`
 - **hasFuzzy** (1 connections) — `src/io/IpfImage.cpp`
 - **hasTiming** (1 connections) — `src/io/IpfImage.cpp`
@@ -17,9 +18,7 @@
 
 ## Relationships
 
-- [Community 143](Community_143.md) (3 shared connections)
-- [Community 361](Community_361.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 610](Community_610.md) (4 shared connections)
 
 ## Source Files
 

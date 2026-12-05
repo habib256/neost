@@ -1,57 +1,52 @@
 # Community 119
 
-> 21 nodes
+> 89 nodes
 
 ## Key Concepts
 
-- **UInt32** (30 connections) — `extern/moira/Moira/StrWriter.h`
-- **7zCrc.c** (12 connections) — `extern/lzma/7zCrc.c`
-- **Z7_FASTCALL()** (6 connections) — `extern/lzma/7zCrc.c`
-- **7zCrc.h** (5 connections) — `extern/lzma/7zCrc.h`
-- **CrcCalc()** (4 connections) — `extern/lzma/7zCrc.c`
-- **CrcUpdate()** (4 connections) — `extern/lzma/7zCrc.c`
-- **Z7_BRANCH_CONV_ST()** (4 connections) — `extern/lzma/Bra86.c`
-- **Z7_BRANCH_CONV_ENC()** (4 connections) — `extern/lzma/Bra.c`
-- **void()** (3 connections) — `extern/lzma/7zCrc.c`
-- **Z7_CRC_UPDATE_T1_FUNC_NAME()** (3 connections) — `extern/lzma/7zCrc.c`
-- **z7_GetFunc_CrcUpdate()** (2 connections) — `extern/lzma/7zCrc.c`
-- **arm_acle** (2 connections)
-- **CrcGenerateTable** (1 connections)
-- **Byte** (1 connections)
-- **SizeT** (1 connections)
-- **Byte** (1 connections)
-- **SizeT** (1 connections)
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **Z7_CRC_UPDATE_FUNC** (1 connections)
-- **7zcrcemu** (1 connections)
-- **intrin** (1 connections)
+- **.read_memory()** (38 connections) — `src/io/Dsp56001Core.hpp`
+- **.read_memory_p()** (28 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_calc_ea()** (26 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_write_reg()** (25 connections) — `src/io/Dsp56001Core.hpp`
+- **.write_memory()** (23 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_pm_read_accu24()** (21 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_stack_push()** (19 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_stack_pop()** (11 connections) — `src/io/Dsp56001Core.hpp`
+- **Dsp56001::Core::dsp_movem_ea()** (8 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_movec_ea()** (7 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_movem_aa()** (7 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_movep_0()** (7 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_pm_1()** (7 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_pm_4x()** (7 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_pm_5()** (7 connections) — `src/io/Dsp56001Ops.cpp`
+- **.dsp_calc_cc()** (6 connections) — `src/io/Dsp56001Core.hpp`
+- **Dsp56001::Core::dsp_do_ea()** (6 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_jsclr_ea()** (6 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_jsset_ea()** (6 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_movec_aa()** (6 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_movep_1()** (6 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_pm_8()** (6 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_bchg_ea()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_bclr_ea()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_bset_ea()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- *... and 64 more nodes in this community*
 
 ## Relationships
 
-- [Community 285](Community_285.md) (10 shared connections)
-- [Community 263](Community_263.md) (8 shared connections)
-- [Community 245](Community_245.md) (5 shared connections)
-- [Community 353](Community_353.md) (4 shared connections)
-- [Community 169](Community_169.md) (2 shared connections)
-- [Community 305](Community_305.md) (2 shared connections)
-- [Community 163](Community_163.md) (1 shared connections)
-- [Community 506](Community_506.md) (1 shared connections)
-- [Community 109](Community_109.md) (1 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
+- [Community 31](Community_31.md) (91 shared connections)
+- [Community 33](Community_33.md) (77 shared connections)
+- [Community 77](Community_77.md) (6 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zCrc.c`
-- `extern/lzma/7zCrc.h`
-- `extern/lzma/Bra.c`
-- `extern/lzma/Bra86.c`
-- `extern/moira/Moira/StrWriter.h`
+- `src/io/Dsp56001.cpp`
+- `src/io/Dsp56001Core.hpp`
+- `src/io/Dsp56001Ops.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 358 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

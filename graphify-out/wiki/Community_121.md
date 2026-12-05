@@ -1,55 +1,63 @@
 # Community 121
 
-> 23 nodes
+> 80 nodes
 
 ## Key Concepts
 
-- **MoiraDebugger.cpp** (46 connections) — `extern/moira/Moira/MoiraDebugger.cpp`
-- **u32** (16 connections)
-- **.replace()** (5 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.watchpointMatches()** (5 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.guardAddr()** (5 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.setAt()** (5 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.isSetAt()** (5 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.eval()** (4 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.eval()** (4 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.remove()** (4 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.removeAt()** (4 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.softstopMatches()** (3 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.breakpointMatches()** (3 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.catchpointMatches()** (3 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.jump()** (3 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **Size** (3 connections)
-- **.reset()** (2 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.stepOver()** (2 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.enableLogging()** (2 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.disableLogging()** (2 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.logInstruction()** (2 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **guards** (2 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **optional** (1 connections)
+- **HeatMapWindow.cpp** (57 connections) — `src/gui/HeatMapWindow.cpp`
+- **drawHeatMapWindow()** (28 connections) — `src/gui/HeatMapWindow.cpp`
+- **heatCanvas()** (27 connections) — `src/gui/HeatMapCanvas.cpp`
+- **inspector()** (24 connections) — `src/gui/HeatMapWindow.cpp`
+- **HeatMapCanvas.cpp** (23 connections) — `src/gui/HeatMapCanvas.cpp`
+- **toolbar()** (18 connections) — `src/gui/HeatMapWindow.cpp`
+- **HeatWindow** (18 connections)
+- **statusLine()** (17 connections) — `src/gui/HeatMapWindow.cpp`
+- **App** (14 connections)
+- **.frameCycles()** (12 connections) — `src/core/Machine.hpp`
+- **heatOpenCell()** (12 connections) — `src/gui/HeatMapWindow.cpp`
+- **composeSet()** (10 connections) — `src/gui/HeatMapCanvas.cpp`
+- **gotoText()** (10 connections) — `src/gui/HeatMapWindow.cpp`
+- **exportMap()** (9 connections) — `src/gui/HeatMapWindow.cpp`
+- **freezeNow()** (9 connections) — `src/gui/HeatMapWindow.cpp`
+- **heatSetWatch()** (9 connections) — `src/gui/HeatMapWindow.cpp`
+- **unfreeze()** (9 connections) — `src/gui/HeatMapWindow.cpp`
+- **string** (9 connections)
+- **Machine** (9 connections)
+- **heatJump()** (8 connections) — `src/gui/HeatMapCanvas.cpp`
+- **heatMapWindowSync()** (8 connections) — `src/gui/HeatMapWindow.cpp`
+- **keyboard()** (8 connections) — `src/gui/HeatMapWindow.cpp`
+- **HeatMapWindow.hpp** (8 connections) — `src/gui/HeatMapWindow.hpp`
+- **clearMap()** (7 connections) — `src/gui/HeatMapWindow.cpp`
+- **heatWatchKind()** (7 connections) — `src/gui/HeatMapWindow.cpp`
+- *... and 55 more nodes in this community*
 
 ## Relationships
 
-- [Community 134](Community_134.md) (15 shared connections)
-- [Community 293](Community_293.md) (13 shared connections)
-- [Community 302](Community_302.md) (11 shared connections)
-- [Community 133](Community_133.md) (10 shared connections)
-- [Community 16](Community_16.md) (3 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 490](Community_490.md) (2 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 57](Community_57.md) (1 shared connections)
+- [Community 221](Community_221.md) (23 shared connections)
+- [Community 4](Community_4.md) (14 shared connections)
+- [Community 114](Community_114.md) (7 shared connections)
+- [Community 27](Community_27.md) (7 shared connections)
+- [Community 116](Community_116.md) (7 shared connections)
+- [Community 362](Community_362.md) (6 shared connections)
+- [Community 452](Community_452.md) (5 shared connections)
+- [Community 141](Community_141.md) (4 shared connections)
+- [Community 216](Community_216.md) (4 shared connections)
+- [Community 423](Community_423.md) (4 shared connections)
+- [Community 23](Community_23.md) (3 shared connections)
+- [Community 319](Community_319.md) (3 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraDebugger.cpp`
-- `extern/moira/Moira/MoiraDebugger.h`
+- `src/core/Machine.hpp`
+- `src/gui/DebugWindows.cpp`
+- `src/gui/HeatMapCanvas.cpp`
+- `src/gui/HeatMapWindow.cpp`
+- `src/gui/HeatMapWindow.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 91 (96%)
-- INFERRED: 4 (4%)
+- EXTRACTED: 254 (77%)
+- INFERRED: 78 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

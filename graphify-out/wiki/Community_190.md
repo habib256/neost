@@ -1,35 +1,40 @@
 # Community 190
 
-> 13 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **.list()** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **.trap()** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **.Rig()** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **Bus** (1 connections)
-- **Cpu68k** (1 connections)
-- **GemdosHd** (1 connections)
-- **map** (1 connections)
-- **string** (1 connections)
-- **bus** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **cpu** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **gemdos** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **intercepted** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **stx_read_address_crc_logic.cpp** (21 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **testStxReadAddressCrc()** (7 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **writeImage()** (6 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **idBytes()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **put16()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **put32()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **readAddress()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **checksum()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **vector** (3 connections)
+- **.equal()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **main()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **path** (1 connections)
+- **count** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **failures** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 452](Community_452.md) (8 shared connections)
+- [Community 116](Community_116.md) (3 shared connections)
+- [Community 74](Community_74.md) (2 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_directory_entries_logic.cpp`
+- `tests/stx_read_address_crc_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 40 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

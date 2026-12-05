@@ -1,0 +1,40 @@
+# Community 613
+
+> 13 nodes
+
+## Key Concepts
+
+- **Geo** (8 connections) — `src/libretro/Osk.cpp`
+- **Box** (6 connections) — `src/libretro/Osk.cpp`
+- **keyBox()** (6 connections) — `src/libretro/Osk.cpp`
+- **geometry()** (4 connections) — `src/libretro/Osk.cpp`
+- **x0** (1 connections) — `src/libretro/Osk.cpp`
+- **x1** (1 connections) — `src/libretro/Osk.cpp`
+- **y0** (1 connections) — `src/libretro/Osk.cpp`
+- **y1** (1 connections) — `src/libretro/Osk.cpp`
+- **kbW** (1 connections) — `src/libretro/Osk.cpp`
+- **sx** (1 connections) — `src/libretro/Osk.cpp`
+- **sy** (1 connections) — `src/libretro/Osk.cpp`
+- **top** (1 connections) — `src/libretro/Osk.cpp`
+- **x0** (1 connections) — `src/libretro/Osk.cpp`
+
+## Relationships
+
+- [Community 470](Community_470.md) (4 shared connections)
+- [Community 578](Community_578.md) (2 shared connections)
+- [Community 586](Community_586.md) (2 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
+
+## Source Files
+
+- `src/libretro/Osk.cpp`
+
+## Audit Trail
+
+- EXTRACTED: 21 (100%)
+- INFERRED: 0 (0%)
+- AMBIGUOUS: 0 (0%)
+
+---
+
+*Part of the graphify knowledge wiki. See [index](index.md) to navigate.*

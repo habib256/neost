@@ -1,6 +1,6 @@
 # Machine
 
-> God node · 193 connections · `src/core/Machine.hpp`
+> God node · 311 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
@@ -8,8 +8,11 @@
 
 ### contains
 - Machine.hpp `EXTRACTED`
+- SessionConfig `EXTRACTED`
+- StateBases `EXTRACTED`
 
 ### defines
+- stateProbe `EXTRACTED`
 - kParkedReason `EXTRACTED`
 - kSessionCfgSize `EXTRACTED`
 - kAcsiTargets `EXTRACTED`
@@ -29,54 +32,53 @@
 - cpu `EXTRACTED`
 - gemdos `EXTRACTED`
 - scc `EXTRACTED`
-- ne2000 `EXTRACTED`
-- *…and 41 more `defines` connection(s) not listed (lowest-degree first to go)*
+- *…and 56 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
-- .reconfigure() `EXTRACTED`
 - .serializeState() `EXTRACTED`
-- Machine::installSchedulerCallbacks() `EXTRACTED`
-- .adjustMachineForTos() `EXTRACTED`
-- .machineType() `EXTRACTED`
-- .mouseEvent() `EXTRACTED`
-- .stateHeaderOk() `EXTRACTED`
-- .hardReset() `EXTRACTED`
-- .loadStateWithMedia() `EXTRACTED`
-- .switchTos() `EXTRACTED`
 - .reset() `EXTRACTED`
+- .hardReset() `EXTRACTED`
+- .reconfigure() `EXTRACTED`
+- .machineType() `EXTRACTED`
+- Machine::installSchedulerCallbacks() `EXTRACTED`
+- .restartLostSession_() `EXTRACTED`
+- .stateHeaderOk() `EXTRACTED`
+- Machine::wireCrossbar() `EXTRACTED`
+- .saveStateWithMedia() `EXTRACTED`
+- .mouseEvent() `EXTRACTED`
+- Machine::onHbl() `EXTRACTED`
 - .saveState() `EXTRACTED`
 - .loadState() `EXTRACTED`
-- .saveStateWithMedia() `EXTRACTED`
-- .keyEvent() `EXTRACTED`
+- .loadStateWithMedia() `EXTRACTED`
+- .loadStateBody_() `EXTRACTED`
 - .runFrame() `EXTRACTED`
 - .parkedInInstruction() `EXTRACTED`
-- .resolveQuartz() `EXTRACTED`
-- .desktopMouseMove() `EXTRACTED`
-- .setDongle() `EXTRACTED`
-- *…and 79 more `method` connection(s) not listed (lowest-degree first to go)*
+- .retargetTimerB() `EXTRACTED`
+- .keyEvent() `EXTRACTED`
+- *…and 141 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
+- FalconIde `EXTRACTED`
 - MachineType `EXTRACTED`
 - loadContent() `INFERRED`
+- testTosImageLoad() `INFERRED`
 - PortDevices `EXTRACTED`
 - CartridgeKey `EXTRACTED`
-- testTosImageLoad() `INFERRED`
+- main() `INFERRED`
 - EmuFiber `EXTRACTED`
-- run() `INFERRED`
 - runDueFrames() `INFERRED`
 - retro_run() `INFERRED`
-- MmuGlue `EXTRACTED`
-- string `EXTRACTED`
-- size_t `EXTRACTED`
-- Mfp `EXTRACTED`
-- vector `EXTRACTED`
-- Bus `EXTRACTED`
-- Shifter `EXTRACTED`
-- YM2149 `EXTRACTED`
-- DmaSound `EXTRACTED`
-- Blitter `EXTRACTED`
-- Ikbd `EXTRACTED`
-- *…and 12 more `references` connection(s) not listed (lowest-degree first to go)*
+- testStateLost() `INFERRED`
+- run() `INFERRED`
+- PsgAdcTap `EXTRACTED`
+- adoptStateMachine() `INFERRED`
+- testHostileStates() `INFERRED`
+- testDataCycle030() `INFERRED`
+- testDataCycleNested030() `INFERRED`
+- FalconAudio `EXTRACTED`
+- testFalconHostBusCycles() `INFERRED`
+- testTtCback() `INFERRED`
+- *…and 51 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

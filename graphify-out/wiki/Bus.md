@@ -1,6 +1,6 @@
 # Bus
 
-> God node · 254 connections · `src/core/Bus.hpp`
+> God node · 302 connections · `src/core/Bus.hpp`
 
 **Community:** [Community 14](Community_14.md)
 
@@ -9,10 +9,18 @@
 ### contains
 - Bus.hpp `EXTRACTED`
 - MmioSlot `EXTRACTED`
+- IoBlock `EXTRACTED`
+- HeatPause `EXTRACTED`
+- MmioRange `EXTRACTED`
+- HeatHostScope `EXTRACTED`
 
 ### defines
+- FalconMonitor `EXTRACTED`
 - MegaSteCache `EXTRACTED`
 - watchHook `EXTRACTED`
+- dspSync `EXTRACTED`
+- dspHostChanged `EXTRACTED`
+- kTtRamBase `EXTRACTED`
 - ttScsi `EXTRACTED`
 - gameCart `EXTRACTED`
 - shifter `EXTRACTED`
@@ -27,57 +35,53 @@
 - blitterWinStart `EXTRACTED`
 - blitterWinEnd `EXTRACTED`
 - blitterMasterAccess `EXTRACTED`
-- blitterCountCpu `EXTRACTED`
-- rtc `EXTRACTED`
-- midi `EXTRACTED`
-- cpu `EXTRACTED`
-- *…and 47 more `defines` connection(s) not listed (lowest-degree first to go)*
+- *…and 45 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
-- .mmuTranslate() `EXTRACTED`
-- .loadTos() `EXTRACTED`
-- .busFault() `EXTRACTED`
-- .peek8() `EXTRACTED`
-- .read8Slow() `EXTRACTED`
-- .normalizeAddress() `EXTRACTED`
-- .mmioWrite8() `EXTRACTED`
-- .hostRamPtr() `EXTRACTED`
-- .read16() `EXTRACTED`
 - .write16() `EXTRACTED`
-- .dmaRead8() `EXTRACTED`
-- .romWindowSize() `EXTRACTED`
-- .ttRtc() `EXTRACTED`
-- .stRamWindowEnd() `EXTRACTED`
-- .read8() `EXTRACTED`
-- .dmaWrite8() `EXTRACTED`
-- .peekMapped8() `EXTRACTED`
-- .mmioRead8() `EXTRACTED`
+- .write32() `EXTRACTED`
 - .write8() `EXTRACTED`
-- .steCartWindow() `EXTRACTED`
-- *…and 132 more `method` connection(s) not listed (lowest-degree first to go)*
+- .read8() `EXTRACTED`
+- .read16() `EXTRACTED`
+- .mmuTranslate() `EXTRACTED`
+- .normalizeAddress() `EXTRACTED`
+- .videl() `EXTRACTED`
+- .read8Slow() `EXTRACTED`
+- .busFault() `EXTRACTED`
+- .wide32() `EXTRACTED`
+- .read32() `EXTRACTED`
+- .dmaWrite8() `EXTRACTED`
+- .mmioWrite8() `EXTRACTED`
+- .ttRtc() `EXTRACTED`
+- .loadTos() `EXTRACTED`
+- .dmaRead8() `EXTRACTED`
+- .peek8() `EXTRACTED`
+- Bus::peripheralReset() `EXTRACTED`
+- .serialize() `EXTRACTED`
+- *…and 164 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
-- TtScsi `EXTRACTED`
-- Fpu `EXTRACTED`
+- main() `EXTRACTED`
 - MachineType `EXTRACTED`
-- TtRtc `EXTRACTED`
-- StePads `EXTRACTED`
+- .serializeState() `INFERRED`
 - testTosImageLoad() `INFERRED`
-- .reconfigure() `INFERRED`
-- Scu `EXTRACTED`
-- FalconNvram `EXTRACTED`
-- .hardReset() `INFERRED`
+- Fpu `EXTRACTED`
+- StePads `EXTRACTED`
 - .reset() `INFERRED`
+- .hardReset() `INFERRED`
+- TtRtc `EXTRACTED`
+- .reconfigure() `INFERRED`
+- FalconNvram `EXTRACTED`
+- TtScsi `EXTRACTED`
+- testMmuMapping() `INFERRED`
+- .stateHeaderOk() `INFERRED`
+- drawStatusBar() `INFERRED`
+- testFalconScsi() `INFERRED`
+- Scu `EXTRACTED`
+- namedRanges() `INFERRED`
 - CartDevice `EXTRACTED`
-- MmuGlue `EXTRACTED`
-- .ejectCart() `INFERRED`
-- Mfp `EXTRACTED`
-- Shifter `EXTRACTED`
-- YM2149 `EXTRACTED`
-- Ikbd `EXTRACTED`
-- Fdc `EXTRACTED`
-- DmaSound `EXTRACTED`
-- *…and 13 more `references` connection(s) not listed (lowest-degree first to go)*
+- machineSummary() `INFERRED`
+- *…and 27 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

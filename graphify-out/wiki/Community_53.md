@@ -1,50 +1,60 @@
 # Community 53
 
-> 40 nodes
+> 132 nodes
 
 ## Key Concepts
 
-- **Chn** (42 connections) — `src/io/Scc.hpp`
-- **breakPending** (1 connections) — `src/io/Scc.hpp`
-- **breakRaw** (1 connections) — `src/io/Scc.hpp`
-- **brgFraction** (1 connections) — `src/io/Scc.hpp`
-- **brgPulseEnd** (1 connections) — `src/io/Scc.hpp`
-- **brgPulseStart** (1 connections) — `src/io/Scc.hpp`
-- **brgSource** (1 connections) — `src/io/Scc.hpp`
-- **intSources** (1 connections) — `src/io/Scc.hpp`
-- **parityBits** (1 connections) — `src/io/Scc.hpp`
-- **RR** (1 connections) — `src/io/Scc.hpp`
-- **rr0Latched** (1 connections) — `src/io/Scc.hpp`
-- **rr0NoLatch** (1 connections) — `src/io/Scc.hpp`
-- **rtsAsserted** (1 connections) — `src/io/Scc.hpp`
-- **rxBits** (1 connections) — `src/io/Scc.hpp`
-- **rxCount** (1 connections) — `src/io/Scc.hpp`
-- **rxEchoEligible** (1 connections) — `src/io/Scc.hpp`
-- **rxEchoStarted** (1 connections) — `src/io/Scc.hpp`
-- **rxErrors** (1 connections) — `src/io/Scc.hpp`
-- **rxFifo** (1 connections) — `src/io/Scc.hpp`
-- **rxFifoCount** (1 connections) — `src/io/Scc.hpp`
-- **rxFifoHead** (1 connections) — `src/io/Scc.hpp`
-- **rxFirstArmed** (1 connections) — `src/io/Scc.hpp`
-- **rxFirstPending** (1 connections) — `src/io/Scc.hpp`
-- **rxHead** (1 connections) — `src/io/Scc.hpp`
-- **rxLocked** (1 connections) — `src/io/Scc.hpp`
-- *... and 15 more nodes in this community*
+- **CdRom** (129 connections) — `src/io/CdRom.hpp`
+- **CdRom.cpp** (57 connections) — `src/io/CdRom.cpp`
+- **.executeCommand()** (22 connections) — `src/io/CdRom.hpp`
+- **.cmdReadSubChannel()** (17 connections) — `src/io/CdRom.hpp`
+- **.cmdReadCd()** (12 connections) — `src/io/CdRom.hpp`
+- **.cmdReadToc()** (12 connections) — `src/io/CdRom.hpp`
+- **.trackAt()** (11 connections) — `src/io/CdImage.hpp`
+- **.cmdReadHeader()** (10 connections) — `src/io/CdRom.hpp`
+- **.ready()** (10 connections) — `src/io/CdRom.hpp`
+- **.reply()** (10 connections) — `src/io/CdRom.hpp`
+- **.serialize()** (10 connections) — `src/io/CdRom.hpp`
+- **.cmdPlay()** (9 connections) — `src/io/CdRom.hpp`
+- **.eject()** (9 connections) — `src/io/CdRom.hpp`
+- **be16()** (9 connections) — `src/io/CdRom.cpp`
+- **.advanceAudio()** (8 connections) — `src/io/CdRom.hpp`
+- **.cmdMechanismStatus()** (8 connections) — `src/io/CdRom.hpp`
+- **.cmdRead()** (8 connections) — `src/io/CdRom.hpp`
+- **.stopAudio()** (8 connections) — `src/io/CdRom.hpp`
+- **.tracks()** (8 connections) — `src/io/CdImage.hpp`
+- **.readRaw()** (7 connections) — `src/io/CdImage.hpp`
+- **.audioLbaAt()** (7 connections) — `src/io/CdRom.hpp`
+- **.cmdModeSense()** (7 connections) — `src/io/CdRom.hpp`
+- **.cmdPlayTrackIndex()** (7 connections) — `src/io/CdRom.hpp`
+- **.putQ()** (7 connections) — `src/io/CdRom.hpp`
+- **.lbaToMsf()** (6 connections) — `src/io/CdImage.hpp`
+- *... and 107 more nodes in this community*
 
 ## Relationships
 
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 122](Community_122.md) (1 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
+- [Community 131](Community_131.md) (36 shared connections)
+- [Community 548](Community_548.md) (18 shared connections)
+- [Community 85](Community_85.md) (9 shared connections)
+- [Community 283](Community_283.md) (5 shared connections)
+- [Community 319](Community_319.md) (3 shared connections)
+- [Community 116](Community_116.md) (3 shared connections)
+- [Community 423](Community_423.md) (3 shared connections)
+- [Community 452](Community_452.md) (2 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
+- `src/io/CdImage.hpp`
+- `src/io/CdRom.cpp`
+- `src/io/CdRom.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (95%)
-- INFERRED: 2 (5%)
+- EXTRACTED: 255 (69%)
+- INFERRED: 117 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

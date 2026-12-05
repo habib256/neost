@@ -1,14 +1,14 @@
 # Community 406
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
 - **impl_** (16 connections) — `src/core/EmuFiber.hpp`
-- **pthread_t** (1 connections)
 - **condition_variable** (1 connections)
 - **mutex** (1 connections)
 - **size_t** (1 connections)
+- **pthread_t** (1 connections)
 - **cv** (1 connections) — `src/core/EmuFiber.cpp`
 - **fiber** (1 connections) — `src/core/EmuFiber.cpp`
 - **fiberTurn** (1 connections) — `src/core/EmuFiber.cpp`
@@ -17,13 +17,13 @@
 - **map** (1 connections) — `src/core/EmuFiber.cpp`
 - **mapBytes** (1 connections) — `src/core/EmuFiber.cpp`
 - **quit** (1 connections) — `src/core/EmuFiber.cpp`
+- **thread** (1 connections) — `src/core/EmuFiber.cpp`
 - **ucontext_t** (1 connections)
 
 ## Relationships
 
 - [Community 59](Community_59.md) (1 shared connections)
-- [Community 253](Community_253.md) (1 shared connections)
-- [Community 188](Community_188.md) (1 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
 
 ## Source Files
 

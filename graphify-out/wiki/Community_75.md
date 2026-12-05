@@ -30,10 +30,10 @@
 ## Relationships
 
 - [Community 428](Community_428.md) (3 shared connections)
-- [Community 4](Community_4.md) (3 shared connections)
+- [Community 116](Community_116.md) (3 shared connections)
 - [Community 152](Community_152.md) (2 shared connections)
-- [Community 352](Community_352.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 101](Community_101.md) (1 shared connections)
 

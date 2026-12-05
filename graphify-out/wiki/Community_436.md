@@ -1,10 +1,11 @@
 # Community 436
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
 - **Sector** (13 connections) — `src/io/WrittenTrack.hpp`
+- **vector** (1 connections)
 - **data** (1 connections) — `src/io/WrittenTrack.hpp`
 - **dataCrcOk** (1 connections) — `src/io/WrittenTrack.hpp`
 - **deleted** (1 connections) — `src/io/WrittenTrack.hpp`
@@ -19,7 +20,7 @@
 
 ## Relationships
 
-- [Community 452](Community_452.md) (2 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
 
 ## Source Files
 

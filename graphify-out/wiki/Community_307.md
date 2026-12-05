@@ -1,41 +1,53 @@
 # Community 307
 
-> 13 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **Piloter NeoST depuis l'extérieur (exploration d'états, fuzzing, Go-Explore)** (13 connections) — `docs/OPENDST.md`
-- **10. Outils — `memdiff`, `explore`** (3 connections) — `docs/OPENDST.md`
-- **2. Ce que ça vaut, mesuré** (2 connections) — `docs/OPENDST.md`
-- **3. Injecter les entrées** (2 connections) — `docs/OPENDST.md`
-- **8. Pièges connus** (2 connections) — `docs/OPENDST.md`
-- **Scripts joystick — `--joy-script N "SCRIPT"`, `--joy-script-file N FICHIER`** (2 connections) — `docs/OPENDST.md`
-- **11. Rapporter une divergence** (1 connections) — `docs/OPENDST.md`
-- **4. Observer — `--probe`, `--probe-every`, `--hash-ram`** (1 connections) — `docs/OPENDST.md`
-- **6. La boucle d'exploration, en ligne de commande** (1 connections) — `docs/OPENDST.md`
-- **7. Recette vérifiée — Rick Dangerous jusqu'en jeu** (1 connections) — `docs/OPENDST.md`
-- **9. Oracle différentiel — `tools/opendst_oracle.py`** (1 connections) — `docs/OPENDST.md`
-- **Client d'exemple — `tools/opendst_explore.py`** (1 connections) — `docs/OPENDST.md`
-- **Trouver les variables du jeu — `tools/opendst_memdiff.py`** (1 connections) — `docs/OPENDST.md`
+- **Disasm** (97 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.Disasm()** (2 connections) — `src/io/Dsp56001Disasm.cpp`
+- **Dsp56001** (2 connections)
+- **.dsp_jsr_imm()** (1 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_movec_reg()** (1 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_movec_aa()** (1 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_movec_imm()** (1 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_movem_aa()** (1 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_movep_0()** (1 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_norm()** (1 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_ori()** (1 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_rep_aa()** (1 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_rep_imm()** (1 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_rep_reg()** (1 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_andi()** (1 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_bchg_aa()** (1 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_bchg_pp()** (1 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_bchg_reg()** (1 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_bclr_aa()** (1 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_bclr_pp()** (1 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_bclr_reg()** (1 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_bset_aa()** (1 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_bset_pp()** (1 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_bset_reg()** (1 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_btst_aa()** (1 connections) — `src/io/Dsp56001Disasm.cpp`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 391](Community_391.md) (1 shared connections)
-- [Community 228](Community_228.md) (1 shared connections)
-- [Community 508](Community_508.md) (1 shared connections)
-- [Community 30](Community_30.md) (1 shared connections)
+- [Community 490](Community_490.md) (20 shared connections)
+- [Community 507](Community_507.md) (19 shared connections)
+- [Community 623](Community_623.md) (11 shared connections)
+- [Community 659](Community_659.md) (6 shared connections)
+- [Community 703](Community_703.md) (3 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/OPENDST.md`
+- `src/io/Dsp56001Disasm.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (84%)
-- INFERRED: 3 (16%)
+- EXTRACTED: 98 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

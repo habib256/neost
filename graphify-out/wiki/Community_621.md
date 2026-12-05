@@ -1,29 +1,45 @@
 # Community 621
 
-> 5 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **12. CPU 68000 et intégration — `Cpu68k.cpp`, `extern/moira` ↔ `cpu/newcpu.c`, `gencpu.c`, `hatari-glue.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Verrous du cœur : verdicts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **WatchSpec.hpp** (12 connections) — `src/core/WatchSpec.hpp`
+- **FalconNvram.hpp** (10 connections) — `src/io/FalconNvram.hpp`
+- **Spec** (6 connections) — `src/core/WatchSpec.hpp`
+- **parse()** (4 connections) — `src/core/WatchSpec.hpp`
+- **parseHex()** (4 connections) — `src/core/WatchSpec.hpp`
+- **string_view** (4 connections)
+- **parseAddressOrSymbol()** (3 connections) — `src/core/WatchSpec.hpp`
+- **string_view** (3 connections)
+- **StateArchive** (1 connections) — `src/io/FalconNvram.hpp`
+- **kindText()** (1 connections) — `src/core/WatchSpec.hpp`
+- **hi** (1 connections) — `src/core/WatchSpec.hpp`
+- **kind** (1 connections) — `src/core/WatchSpec.hpp`
+- **lo** (1 connections) — `src/core/WatchSpec.hpp`
+- **range** (1 connections) — `src/core/WatchSpec.hpp`
 
 ## Relationships
 
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
+- [Community 4](Community_4.md) (5 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
+- [Community 165](Community_165.md) (2 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
+- [Community 315](Community_315.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
+- [Community 124](Community_124.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
+- `src/core/WatchSpec.hpp`
+- `src/io/FalconNvram.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (86%)
-- INFERRED: 1 (14%)
+- EXTRACTED: 34 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

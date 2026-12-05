@@ -1,29 +1,35 @@
 # Community 612
 
-> 6 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **SCSI du TT** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **BtnIdx** (13 connections) — `src/libretro/InputMap.cpp`
+- **kA** (1 connections) — `src/libretro/InputMap.cpp`
+- **kB** (1 connections) — `src/libretro/InputMap.cpp`
+- **kL** (1 connections) — `src/libretro/InputMap.cpp`
+- **kL2** (1 connections) — `src/libretro/InputMap.cpp`
+- **kL3** (1 connections) — `src/libretro/InputMap.cpp`
+- **kR** (1 connections) — `src/libretro/InputMap.cpp`
+- **kR2** (1 connections) — `src/libretro/InputMap.cpp`
+- **kR3** (1 connections) — `src/libretro/InputMap.cpp`
+- **kSelect** (1 connections) — `src/libretro/InputMap.cpp`
+- **kStart** (1 connections) — `src/libretro/InputMap.cpp`
+- **kX** (1 connections) — `src/libretro/InputMap.cpp`
+- **kY** (1 connections) — `src/libretro/InputMap.cpp`
 
 ## Relationships
 
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 425](Community_425.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
+- `src/libretro/InputMap.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (86%)
-- INFERRED: 1 (14%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

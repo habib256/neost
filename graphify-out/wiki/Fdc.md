@@ -1,6 +1,6 @@
 # Fdc
 
-> God node · 263 connections · `src/io/Fdc.hpp`
+> God node · 306 connections · `src/io/Fdc.hpp`
 
 **Community:** [Community 12](Community_12.md)
 
@@ -15,7 +15,7 @@
 - mediaResolver_ `EXTRACTED`
 - recreateFilter_ `EXTRACTED`
 - kForeignGen `EXTRACTED`
-- acsi_ `EXTRACTED`
+- scsi_ `EXTRACTED`
 - dmaFixture_ `EXTRACTED`
 - dmaFixtureBuf_ `EXTRACTED`
 - kMediaChangeVbl `EXTRACTED`
@@ -31,43 +31,53 @@
 - ttDiskChanged_ `EXTRACTED`
 - stepDir_ `EXTRACTED`
 - side_ `EXTRACTED`
-- *…and 35 more `defines` connection(s) not listed (lowest-degree first to go)*
+- *…and 36 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
-- .loadImage() `EXTRACTED`
 - .write8() `EXTRACTED`
 - .read8() `EXTRACTED`
-- Fdc::updateReadTrack() `EXTRACTED`
-- Fdc::acsiDmaTransfer() `EXTRACTED`
+- .reset() `EXTRACTED`
+- .loadImage() `EXTRACTED`
+- .setScheduler() `EXTRACTED`
+- .setHostWriteBack() `EXTRACTED`
 - .writeAcsi() `EXTRACTED`
+- Fdc::onFdcEvent() `EXTRACTED`
+- Fdc::acsiDmaTransfer() `EXTRACTED`
+- Fdc::updateReadTrack() `EXTRACTED`
+- Fdc::updateWriteTrack() `EXTRACTED`
+- .mountedPath() `EXTRACTED`
+- .restoreMediaPair() `EXTRACTED`
+- .setSoundSink() `EXTRACTED`
 - Fdc::updateReadSectors() `EXTRACTED`
 - Fdc::updateReadAddress() `EXTRACTED`
-- Fdc::updateWriteTrack() `EXTRACTED`
-- Fdc::onFdcEvent() `EXTRACTED`
-- .restoreMediaPair() `EXTRACTED`
 - .nextSectorID() `EXTRACTED`
-- .mountedPath() `EXTRACTED`
-- .updateStr() `EXTRACTED`
-- Fdc::updateWriteSectors() `EXTRACTED`
-- .transferDelay() `EXTRACTED`
-- .executeCommand() `EXTRACTED`
-- .setMotorOn() `EXTRACTED`
-- .cmdComplete() `EXTRACTED`
 - .nowCyc() `EXTRACTED`
-- *…and 175 more `method` connection(s) not listed (lowest-degree first to go)*
+- Fdc::updateWriteSectors() `EXTRACTED`
+- .updateStr() `EXTRACTED`
+- *…and 191 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - Acsi `EXTRACTED`
 - Machine::installSchedulerCallbacks() `INFERRED`
-- string `EXTRACTED`
-- vector `EXTRACTED`
+- testFdcTiming() `INFERRED`
 - .Rig() `INFERRED`
-- function `EXTRACTED`
+- .Rig() `INFERRED`
+- .Rig() `INFERRED`
+- .Rig() `INFERRED`
+- .Rig() `INFERRED`
 - .FdcRig() `INFERRED`
-- Bus `EXTRACTED`
-- YM2149 `EXTRACTED`
-- Mfp `EXTRACTED`
-- Scheduler `EXTRACTED`
+- .Rig() `INFERRED`
+- .Rig() `INFERRED`
+- .Rig() `INFERRED`
+- .Rig() `INFERRED`
+- .Rig() `INFERRED`
+- .Rig() `INFERRED`
+- .Rig() `INFERRED`
+- .Rig() `INFERRED`
+- .Rig() `INFERRED`
+- .Rig() `INFERRED`
+- .Rig() `INFERRED`
+- *…and 17 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

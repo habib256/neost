@@ -1,35 +1,42 @@
 # Community 306
 
-> 10 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Ext** (14 connections) — `src/io/Fpu.hpp`
-- **.genOp()** (13 connections) — `src/io/Fpu.hpp`
-- **.toE()** (5 connections) — `src/io/Fpu.hpp`
-- **.romConstant()** (4 connections) — `src/io/Fpu.hpp`
-- **.toF()** (4 connections) — `src/io/Fpu.hpp`
-- **.extToD()** (3 connections) — `src/io/Fpu.hpp`
-- **.Ext()** (1 connections) — `src/io/Fpu.hpp`
-- **man** (1 connections) — `src/io/Fpu.hpp`
-- **pad_** (1 connections) — `src/io/Fpu.hpp`
-- **se** (1 connections) — `src/io/Fpu.hpp`
+- **PlayerOptions.cpp** (12 connections) — `src/libretro/PlayerOptions.cpp`
+- **PlayerOptions.hpp** (9 connections) — `src/libretro/PlayerOptions.hpp`
+- **L()** (3 connections) — `src/libretro/PlayerOptions.hpp`
+- **percent()** (3 connections) — `src/libretro/PlayerOptions.cpp`
+- **readPlayerOptions()** (3 connections) — `src/libretro/PlayerOptions.cpp`
+- **french()** (2 connections) — `src/libretro/PlayerOptions.cpp`
+- **applyStereoSeparation()** (1 connections) — `src/libretro/PlayerOptions.cpp`
+- **setFrench()** (1 connections) — `src/libretro/PlayerOptions.cpp`
+- **string** (1 connections)
+- **string** (1 connections)
+- **OptionGetter** (1 connections)
+- **OptionGetter** (1 connections) — `src/libretro/PlayerOptions.hpp`
 
 ## Relationships
 
-- [Community 189](Community_189.md) (10 shared connections)
-- [Community 224](Community_224.md) (7 shared connections)
-- [Community 20](Community_20.md) (6 shared connections)
-- [Community 15](Community_15.md) (2 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
+- [Community 368](Community_368.md) (2 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
+- [Community 551](Community_551.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
+- `src/libretro/PlayerOptions.cpp`
+- `src/libretro/PlayerOptions.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (67%)
-- INFERRED: 12 (33%)
+- EXTRACTED: 24 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

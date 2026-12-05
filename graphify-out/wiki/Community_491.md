@@ -1,28 +1,25 @@
 # Community 491
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **memSeek()** (5 connections) — `src/util/Archive.cpp`
-- **szError()** (4 connections) — `src/util/Archive.cpp`
-- **memRead()** (3 connections) — `src/util/Archive.cpp`
-- **SRes** (3 connections)
-- **ISeekInStreamPtr** (2 connections)
-- **ESzSeek** (1 connections)
-- **Int64** (1 connections)
+- **Checks** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **count** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
 
 ## Relationships
 
-- [Community 93](Community_93.md) (5 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Archive.cpp`
+- `tests/fdc_force_interrupt_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

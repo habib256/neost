@@ -1,25 +1,37 @@
 # Community 581
 
-> 4 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Base** (5 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **E** (1 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **TEN** (1 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **TWO** (1 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **State** (16 connections) — `src/libretro/Osk.cpp`
+- **bottom** (1 connections) — `src/libretro/Osk.cpp`
+- **cursor** (1 connections) — `src/libretro/Osk.cpp`
+- **help** (1 connections) — `src/libretro/Osk.cpp`
+- **l3Count** (1 connections) — `src/libretro/Osk.cpp`
+- **l3Used** (1 connections) — `src/libretro/Osk.cpp`
+- **open** (1 connections) — `src/libretro/Osk.cpp`
+- **padBtn** (1 connections) — `src/libretro/Osk.cpp`
+- **padKey** (1 connections) — `src/libretro/Osk.cpp`
+- **prev** (1 connections) — `src/libretro/Osk.cpp`
+- **ptrFlags** (1 connections) — `src/libretro/Osk.cpp`
+- **ptrKey** (1 connections) — `src/libretro/Osk.cpp`
+- **repCount** (1 connections) — `src/libretro/Osk.cpp`
+- **repDir** (1 connections) — `src/libretro/Osk.cpp`
+- **sticky** (1 connections) — `src/libretro/Osk.cpp`
+- **swallow** (1 connections) — `src/libretro/Osk.cpp`
 
 ## Relationships
 
-- [Community 202](Community_202.md) (2 shared connections)
+- [Community 470](Community_470.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- `src/libretro/Osk.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

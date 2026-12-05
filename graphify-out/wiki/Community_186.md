@@ -1,50 +1,41 @@
 # Community 186
 
-> 17 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **privateCopy()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **fileImageKey()** (10 connections) — `src/util/ImageKey.hpp`
-- **neostSaveDir()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **resolveForeignDisk()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **restoreDiskControl()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **insideSaveDir()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **hashImageBytes()** (6 connections) — `src/util/ImageKey.hpp`
-- **2026-11-27 — Trois passes adversariales de chasse aux défauts : cinq corrigés** (6 connections) — `CHANGELOG.md`
-- **imageKey()** (5 connections) — `src/util/ImageKey.hpp`
-- **imageNameHash()** (5 connections) — `src/util/ImageKey.hpp`
-- **parseRam()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_unserialize()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **diskCount()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **size_t** (3 connections)
-- **string** (2 connections)
-- **path** (2 connections)
-- **size_t** (1 connections)
+- **stx_raw_track_overlay_logic.cpp** (22 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **testStxRawTrackOverlay()** (9 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **Checks** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **checkDump()** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **writeImage()** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **vector** (5 connections)
+- **dumpTrack()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **put16()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **put32()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **writeSector()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **checksum()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.equal()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **main()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **path** (1 connections)
+- **count** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **failures** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
 
 ## Relationships
 
-- [Community 487](Community_487.md) (16 shared connections)
-- [Community 248](Community_248.md) (9 shared connections)
-- [Community 452](Community_452.md) (4 shared connections)
-- [Community 141](Community_141.md) (4 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 95](Community_95.md) (1 shared connections)
-- [Community 450](Community_450.md) (1 shared connections)
-- [Community 417](Community_417.md) (1 shared connections)
+- [Community 452](Community_452.md) (8 shared connections)
+- [Community 62](Community_62.md) (4 shared connections)
+- [Community 116](Community_116.md) (3 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/libretro/neost_libretro.cpp`
-- `src/util/ImageKey.hpp`
+- `tests/stx_raw_track_overlay_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 50 (78%)
-- INFERRED: 14 (22%)
+- EXTRACTED: 47 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

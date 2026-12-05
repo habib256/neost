@@ -1,34 +1,40 @@
 # Community 241
 
-> 10 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **testSccExtendedRead()** (8 connections) — `tests/scc_extended_read_logic.cpp`
-- **ExtendedRig** (7 connections) — `tests/scc_extended_read_logic.cpp`
-- **scc_extended_read_logic.cpp** (6 connections) — `tests/scc_extended_read_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_extended_read_logic.cpp`
-- **.extended()** (3 connections) — `tests/scc_extended_read_logic.cpp`
-- **.ExtendedRig()** (2 connections) — `tests/scc_extended_read_logic.cpp`
-- **.read()** (2 connections) — `tests/scc_extended_read_logic.cpp`
-- **main()** (2 connections) — `tests/scc_extended_read_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_extended_read_logic.cpp`
+- **run_bus030_bench.py** (16 connections) — `tools/run_bus030_bench.py`
+- **main()** (6 connections) — `tools/run_bus030_bench.py`
+- **entracte_prg()** (5 connections) — `tools/run_bus030_bench.py`
+- **bus030_prg()** (4 connections) — `tools/run_bus030_bench.py`
+- **prg()** (4 connections) — `tools/run_bus030_bench.py`
+- **falcon_nvram_hex()** (3 connections) — `tools/run_bus030_bench.py`
+- **run()** (3 connections) — `tools/run_bus030_bench.py`
+- **w()** (3 connections) — `tools/run_bus030_bench.py`
+- **machines()** (2 connections) — `tools/run_bus030_bench.py`
+- **Copie la routine sur une adresse multiple de 16 (comme $1F400), vide les…** (1 connections) — `tools/run_bus030_bench.py`
+- **NVRAM d'usine de NeoST, mode de démarrage `boot_mode` (cf. run_falcon_demos.py).** (1 connections) — `tools/run_bus030_bench.py`
+- **Banc des cycles de bus du 68030 (Falcon, TT) : boucles chronométrées par la…** (1 connections) — `tools/run_bus030_bench.py`
+- **En-tête GEMDOS $601A ; drapeaux 7 (chargement, Malloc et pile en TT-RAM) si…** (1 connections) — `tools/run_bus030_bench.py`
 
 ## Relationships
 
-- [Community 41](Community_41.md) (3 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 30](Community_30.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_extended_read_logic.cpp`
+- `tools/run_bus030_bench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

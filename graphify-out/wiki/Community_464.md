@@ -1,37 +1,47 @@
 # Community 464
 
-> 7 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **.receiveByte()** (6 connections) — `src/io/Mfp.hpp`
-- **.scheduleSerialRx()** (5 connections) — `src/io/Mfp.hpp`
-- **.onSerialRxEvent()** (4 connections) — `src/io/Mfp.hpp`
-- **.internalSerialLoopback()** (4 connections) — `src/io/Mfp.hpp`
-- **.rxSource()** (4 connections) — `src/io/Mfp.hpp`
-- **Réseau : FujiNet + modem Hayes + EtherNEC + anneau MIDI (2026-08-12)** (2 connections) — `CHANGELOG.md`
-- **Modem Hayes sur RS-232 (`--modem`, GUI Network)** (2 connections) — `docs/EXTENSIONS.md`
+- **ScreenGeometry** (11 connections) — `src/core/HeatMapView.hpp`
+- **ScreenSpot** (9 connections) — `src/core/HeatMapView.hpp`
+- **testScreenSpot()** (6 connections) — `tests/heatmapview_logic.cpp`
+- **screenCells()** (5 connections) — `src/core/HeatMapView.cpp`
+- **CellSpan** (4 connections) — `src/core/HeatMapView.hpp`
+- **stScreenGeometry()** (4 connections) — `src/core/HeatMapView.cpp`
+- **spotCell()** (3 connections) — `src/core/HeatMapView.cpp`
+- **end** (1 connections) — `src/core/HeatMapView.hpp`
+- **first** (1 connections) — `src/core/HeatMapView.hpp`
+- **base** (1 connections) — `src/core/HeatMapView.hpp`
+- **fetchBytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **lines** (1 connections) — `src/core/HeatMapView.hpp`
+- **planes** (1 connections) — `src/core/HeatMapView.hpp`
+- **shiftPx** (1 connections) — `src/core/HeatMapView.hpp`
+- **strideBytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **block** (1 connections) — `src/core/HeatMapView.hpp`
+- **line** (1 connections) — `src/core/HeatMapView.hpp`
+- **plane** (1 connections) — `src/core/HeatMapView.hpp`
+- **shown** (1 connections) — `src/core/HeatMapView.hpp`
+- **skipped** (1 connections) — `src/core/HeatMapView.hpp`
+- **x0** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 215](Community_215.md) (5 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
-- [Community 77](Community_77.md) (1 shared connections)
-- [Community 333](Community_333.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 416](Community_416.md) (1 shared connections)
+- [Community 141](Community_141.md) (5 shared connections)
+- [Community 114](Community_114.md) (4 shared connections)
+- [Community 91](Community_91.md) (3 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/EXTENSIONS.md`
-- `src/io/Mfp.hpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
+- `tests/heatmapview_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (52%)
-- INFERRED: 10 (48%)
+- EXTRACTED: 29 (85%)
+- INFERRED: 5 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

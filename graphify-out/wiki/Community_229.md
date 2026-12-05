@@ -1,52 +1,40 @@
 # Community 229
 
-> 49 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **MMU040** (39 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **MMU040.cpp** (21 connections) — `extern/moira/Moira/MMU/MMU040.cpp`
-- **u32** (14 connections)
-- **Atc040Entry** (13 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **u8** (6 connections)
-- **.translate()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.peek()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atcFind()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.testTT()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **optional** (5 connections)
-- **.test()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atcFindFree()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atcFindUnused()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atcInsert()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.walk()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.reset()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.readDescriptor()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.setTC()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atcTouch()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atcFlushPage()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.setITT0()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.setITT1()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.setDTT0()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.setDTT1()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atc()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- *... and 24 more nodes in this community*
+- **Parser** (15 connections) — `src/audio/MidiMessageParser.hpp`
+- **.byte()** (8 connections) — `src/audio/MidiMessageParser.hpp`
+- **shortMessageLength()** (4 connections) — `src/audio/MidiMessageParser.hpp`
+- **dataBytesFor()** (3 connections) — `src/audio/MidiMessageParser.hpp`
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **data_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **got_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **inSysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **kMaxSysex** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **needed_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **status_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **sysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
 
 ## Relationships
 
-- [Community 149](Community_149.md) (3 shared connections)
-- [Community 576](Community_576.md) (2 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 329](Community_329.md) (1 shared connections)
+- [Community 44](Community_44.md) (3 shared connections)
+- [Community 220](Community_220.md) (3 shared connections)
+- [Community 4](Community_4.md) (3 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 300](Community_300.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MMU/MMU040.cpp`
-- `extern/moira/Moira/MMU/MMU040.h`
+- `src/audio/MidiMessageParser.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 102 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 20 (77%)
+- INFERRED: 6 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

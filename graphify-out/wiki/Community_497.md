@@ -1,34 +1,25 @@
 # Community 497
 
-> 10 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Size** (10 connections)
-- **Sz** (4 connections) — `extern/moira/Moira/StrWriter.h`
-- **Szb** (4 connections) — `extern/moira/Moira/StrWriter.h`
-- **Usz** (4 connections) — `extern/moira/Moira/StrWriter.h`
-- **.Sz()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **.Szb()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **.Usz()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **Checks** (4 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **count** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_written_marks_logic.cpp`
 
 ## Relationships
 
-- [Community 109](Community_109.md) (4 shared connections)
-- [Community 433](Community_433.md) (1 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
-- [Community 169](Community_169.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/StrWriter.h`
+- `tests/fdc_written_marks_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

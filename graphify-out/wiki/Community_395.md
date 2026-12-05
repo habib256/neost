@@ -1,56 +1,51 @@
 # Community 395
 
-> 20 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **.mmioWrite8()** (12 connections) — `src/core/Bus.hpp`
-- **.mmioRead8()** (9 connections) — `src/core/Bus.hpp`
-- **.mmioTable()** (8 connections) — `src/core/Bus.hpp`
-- **MmioSlot** (6 connections) — `src/core/Bus.hpp`
-- **.mmioSlotFor()** (6 connections) — `src/core/Bus.hpp`
-- **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
-- **.steVpaVoidWait()** (5 connections) — `src/core/Bus.hpp`
-- **.syncTtPaletteToSt()** (5 connections) — `src/core/Bus.hpp`
-- **Bus::mmioTableSize()** (5 connections) — `src/core/Bus.cpp`
-- **.ttVideoMode()** (5 connections) — `src/core/Bus.hpp`
-- **A31 — le dispatch MMIO devient une table, et sa cohérence est PROUVÉE (2026-08-28)** (5 connections) — `CHANGELOG.md`
-- **Bus::Bus()** (4 connections) — `src/core/Bus.cpp`
-- **size_t** (4 connections)
-- **.wrShifter()** (3 connections) — `src/core/Bus.hpp`
-- **falconVideoLatch()** (3 connections) — `src/core/Bus.cpp`
-- **Le Bus** (3 connections) — `DEV.md`
-- **.ttVideoPalette()** (2 connections) — `src/core/Bus.hpp`
-- **hi** (1 connections) — `src/core/Bus.hpp`
-- **lo** (1 connections) — `src/core/Bus.hpp`
-- **name** (1 connections) — `src/core/Bus.hpp`
+- **Cheats.cpp** (11 connections) — `src/libretro/Cheats.cpp`
+- **CheatWrite** (9 connections) — `src/libretro/Cheats.hpp`
+- **CheatBank** (9 connections) — `src/libretro/Cheats.hpp`
+- **Cheats** (9 connections) — `src/libretro/Cheats.hpp`
+- **.set()** (7 connections) — `src/libretro/Cheats.hpp`
+- **parseCheat()** (7 connections) — `src/libretro/Cheats.cpp`
+- **parseOne()** (7 connections) — `src/libretro/Cheats.cpp`
+- **.apply()** (5 connections) — `src/libretro/Cheats.hpp`
+- **bankFor()** (5 connections) — `src/libretro/Cheats.cpp`
+- **trim()** (5 connections) — `src/libretro/Cheats.cpp`
+- **string** (5 connections)
+- **parseHex()** (4 connections) — `src/libretro/Cheats.cpp`
+- **vector** (4 connections)
+- **.activeCount()** (3 connections) — `src/libretro/Cheats.hpp`
+- **sizeForDigits()** (2 connections) — `src/libretro/Cheats.cpp`
+- **size_t** (2 connections)
+- **size** (2 connections) — `src/libretro/Cheats.hpp`
+- **.reset()** (1 connections) — `src/libretro/Cheats.hpp`
+- **map** (1 connections)
+- **vector** (1 connections)
+- **base** (1 connections) — `src/libretro/Cheats.hpp`
+- **data** (1 connections) — `src/libretro/Cheats.hpp`
+- **entries_** (1 connections) — `src/libretro/Cheats.hpp`
+- **addr** (1 connections) — `src/libretro/Cheats.hpp`
+- **bytes** (1 connections) — `src/libretro/Cheats.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 207](Community_207.md) (13 shared connections)
-- [Community 14](Community_14.md) (12 shared connections)
-- [Community 131](Community_131.md) (3 shared connections)
-- [Community 135](Community_135.md) (2 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
-- [Community 508](Community_508.md) (2 shared connections)
-- [Community 138](Community_138.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 399](Community_399.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 485](Community_485.md) (1 shared connections)
+- [Community 4](Community_4.md) (5 shared connections)
+- [Community 506](Community_506.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `DEV.md`
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
+- `src/libretro/Cheats.cpp`
+- `src/libretro/Cheats.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (60%)
-- INFERRED: 27 (40%)
+- EXTRACTED: 57 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

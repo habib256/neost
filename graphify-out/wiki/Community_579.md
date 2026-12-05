@@ -1,24 +1,27 @@
 # Community 579
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_controller_info** (3 connections) — `src/libretro/libretro.h`
+- **retro_controller_info** (4 connections) — `src/libretro/libretro.h`
+- **controllerInfo()** (2 connections) — `src/libretro/InputMap.cpp`
 - **num_types** (1 connections) — `src/libretro/libretro.h`
 - **types** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
 - [Community 83](Community_83.md) (1 shared connections)
+- [Community 425](Community_425.md) (1 shared connections)
 
 ## Source Files
 
+- `src/libretro/InputMap.cpp`
 - `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

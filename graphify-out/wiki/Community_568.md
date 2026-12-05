@@ -1,29 +1,41 @@
 # Community 568
 
-> 5 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
-- **ABS** (1 connections) — `src/io/Ikbd.hpp`
-- **CURSOR** (1 connections) — `src/io/Ikbd.hpp`
-- **OFF** (1 connections) — `src/io/Ikbd.hpp`
-- **REL** (1 connections) — `src/io/Ikbd.hpp`
+- **File** (20 connections) — `src/io/GemdosContent.hpp`
+- **deque** (1 connections)
+- **vector** (1 connections)
+- **unordered_set** (1 connections)
+- **File** (1 connections)
+- **anyDirty** (1 connections) — `src/io/GemdosContent.hpp`
+- **blocks** (1 connections) — `src/io/GemdosContent.hpp`
+- **dirty** (1 connections) — `src/io/GemdosContent.hpp`
+- **known** (1 connections) — `src/io/GemdosContent.hpp`
+- **last** (1 connections) — `src/io/GemdosContent.hpp`
+- **meta** (1 connections) — `src/io/GemdosContent.hpp`
+- **noticed** (1 connections) — `src/io/GemdosContent.hpp`
+- **order** (1 connections) — `src/io/GemdosContent.hpp`
+- **seen** (1 connections) — `src/io/GemdosContent.hpp`
+- **size** (1 connections) — `src/io/GemdosContent.hpp`
+- **sum** (1 connections) — `src/io/GemdosContent.hpp`
+- **used** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 622](Community_622.md) (1 shared connections)
+- [Community 585](Community_585.md) (2 shared connections)
+- [Community 642](Community_642.md) (1 shared connections)
+- [Community 407](Community_407.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (86%)
-- INFERRED: 1 (14%)
+- EXTRACTED: 19 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

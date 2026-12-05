@@ -1,55 +1,54 @@
 # Community 253
 
-> 55 nodes
+> 97 nodes
 
 ## Key Concepts
 
-- **MidiRing.cpp** (24 connections) — `src/net/MidiRing.cpp`
-- **Socket.cpp** (24 connections) — `src/net/Socket.cpp`
-- **hayes_modem_logic.cpp** (21 connections) — `tests/hayes_modem_logic.cpp`
+- **MidiRing** (40 connections) — `src/net/MidiRing.hpp`
+- **Socket.cpp** (28 connections) — `src/net/Socket.cpp`
+- **MidiRing.cpp** (25 connections) — `src/net/MidiRing.cpp`
+- **hayes_modem_logic.cpp** (22 connections) — `tests/hayes_modem_logic.cpp`
+- **SocketHandle** (17 connections) — `src/net/Socket.hpp`
+- **TtLan** (14 connections) — `src/headless/TtLan.hpp`
 - **TtLan.cpp** (14 connections) — `src/headless/TtLan.cpp`
-- **midi_ring_logic.cpp** (11 connections) — `tests/midi_ring_logic.cpp`
-- **TtLan** (10 connections) — `src/headless/TtLan.hpp`
+- **main()** (11 connections) — `tests/midi_ring_logic.cpp`
 - **tcpConnect()** (8 connections) — `src/net/Socket.cpp`
 - **TtLan.hpp** (8 connections) — `src/headless/TtLan.hpp`
-- **SocketHandle** (6 connections)
-- **.send()** (5 connections) — `src/headless/TtLan.hpp`
-- **.parseSpec()** (5 connections) — `src/net/MidiRing.hpp`
+- **Stats** (7 connections) — `src/net/MidiRing.hpp`
+- **Listener** (7 connections) — `tests/hayes_modem_logic.cpp`
+- **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
+- **socketValid()** (7 connections) — `src/net/Socket.hpp`
+- **tcpListen()** (7 connections) — `src/net/Socket.cpp`
+- **.ingest()** (6 connections) — `src/net/MidiRing.hpp`
+- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
+- **.open()** (6 connections) — `src/headless/TtLan.hpp`
+- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
 - **.encode()** (5 connections) — `src/net/MidiRing.hpp`
-- **.ingest()** (5 connections) — `src/net/MidiRing.hpp`
-- **socketValid()** (5 connections) — `src/net/Socket.hpp`
+- **.send()** (5 connections) — `src/headless/TtLan.hpp`
+- **sockClose()** (5 connections) — `src/net/Socket.cpp`
 - **in** (5 connections)
 - **winsock2** (5 connections)
-- **.TtLan()** (4 connections) — `src/headless/TtLan.hpp`
-- **.open()** (4 connections) — `src/headless/TtLan.hpp`
-- **.lanSelected()** (4 connections) — `src/headless/TtLan.hpp`
-- **sockClose()** (4 connections) — `src/net/Socket.cpp`
-- **sockShutdown()** (4 connections) — `src/net/Socket.cpp`
-- **main()** (4 connections) — `tests/hayes_modem_logic.cpp`
-- **ingestChecks()** (4 connections) — `tests/midi_ring_logic.cpp`
-- **thread** (4 connections) — `src/core/EmuFiber.cpp`
-- **FujiNet retiré : NeoST n'émule plus que du matériel qui a existé (2026-08-22)** (4 connections) — `CHANGELOG.md`
-- *... and 30 more nodes in this community*
+- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
+- *... and 72 more nodes in this community*
 
 ## Relationships
 
-- [Community 4](Community_4.md) (27 shared connections)
-- [Community 452](Community_452.md) (19 shared connections)
-- [Community 136](Community_136.md) (5 shared connections)
-- [Community 448](Community_448.md) (3 shared connections)
-- [Community 273](Community_273.md) (3 shared connections)
+- [Community 452](Community_452.md) (14 shared connections)
+- [Community 4](Community_4.md) (13 shared connections)
+- [Community 116](Community_116.md) (13 shared connections)
+- [Community 160](Community_160.md) (10 shared connections)
+- [Community 8](Community_8.md) (4 shared connections)
+- [Community 383](Community_383.md) (4 shared connections)
+- [Community 423](Community_423.md) (4 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 442](Community_442.md) (2 shared connections)
+- [Community 19](Community_19.md) (2 shared connections)
+- [Community 167](Community_167.md) (2 shared connections)
 - [Community 227](Community_227.md) (2 shared connections)
-- [Community 220](Community_220.md) (2 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
-- [Community 406](Community_406.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/core/EmuFiber.cpp`
 - `src/headless/TtLan.cpp`
 - `src/headless/TtLan.hpp`
 - `src/net/MidiRing.cpp`
@@ -61,8 +60,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 154 (92%)
-- INFERRED: 13 (8%)
+- EXTRACTED: 209 (85%)
+- INFERRED: 36 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

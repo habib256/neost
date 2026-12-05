@@ -1,25 +1,31 @@
 # Community 401
 
-> 3 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Fcc** (3 connections) — `extern/moira/Moira/StrWriter.h`
-- **.Fcc()** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **ikbd_irq_timing_logic.cpp** (7 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **Checks** (4 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **testIkbdIrqTiming()** (3 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **main()** (2 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **.equal()** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **count** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **failures** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 109](Community_109.md) (1 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 159](Community_159.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/StrWriter.h`
+- `tests/ikbd_irq_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

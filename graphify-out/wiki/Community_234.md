@@ -1,46 +1,45 @@
 # Community 234
 
-> 21 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Rig** (19 connections) — `tests/gemdos_snapshot_logic.cpp`
-- **testGemdosSnapshot()** (15 connections) — `tests/gemdos_snapshot_logic.cpp`
-- **.trap()** (9 connections) — `tests/gemdos_snapshot_logic.cpp`
-- **.string()** (7 connections) — `tests/gemdos_snapshot_logic.cpp`
-- **string** (6 connections)
-- **.chdir()** (5 connections) — `tests/gemdos_snapshot_logic.cpp`
-- **.first()** (5 connections) — `tests/gemdos_snapshot_logic.cpp`
-- **.write()** (5 connections) — `tests/gemdos_snapshot_logic.cpp`
-- **.open()** (4 connections) — `tests/gemdos_snapshot_logic.cpp`
-- **.close()** (3 connections) — `tests/gemdos_snapshot_logic.cpp`
-- **.load()** (3 connections) — `tests/gemdos_snapshot_logic.cpp`
-- **.read()** (3 connections) — `tests/gemdos_snapshot_logic.cpp`
-- **.save()** (3 connections) — `tests/gemdos_snapshot_logic.cpp`
-- **.seek()** (3 connections) — `tests/gemdos_snapshot_logic.cpp`
-- **.Rig()** (2 connections) — `tests/gemdos_snapshot_logic.cpp`
-- **Bus** (1 connections)
-- **Cpu68k** (1 connections)
-- **GemdosHd** (1 connections)
-- **Machine** (1 connections)
-- **unique_ptr** (1 connections)
-- **machine** (1 connections) — `tests/gemdos_snapshot_logic.cpp`
+- **dspTab()** (19 connections) — `src/gui/ChipWindows.cpp`
+- **ChipWindows.cpp** (16 connections) — `src/gui/ChipWindows.cpp`
+- **drawChipsWindow()** (9 connections) — `src/gui/ChipWindows.cpp`
+- **nvramTab()** (6 connections) — `src/gui/ChipWindows.cpp`
+- **reportText()** (6 connections) — `src/gui/ChipWindows.cpp`
+- **hexField()** (4 connections) — `src/gui/ChipWindows.cpp`
+- **Machine** (4 connections)
+- **.hasBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.setBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
+- **viewLabel()** (3 connections) — `src/gui/ChipWindows.cpp`
+- **.clearBreakpoints()** (2 connections) — `src/io/Dsp56001.hpp`
+- **string** (2 connections)
+- **App** (2 connections)
 
 ## Relationships
 
-- [Community 41](Community_41.md) (3 shared connections)
-- [Community 4](Community_4.md) (2 shared connections)
+- [Community 293](Community_293.md) (8 shared connections)
+- [Community 4](Community_4.md) (5 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 77](Community_77.md) (2 shared connections)
+- [Community 163](Community_163.md) (2 shared connections)
 - [Community 452](Community_452.md) (2 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 116](Community_116.md) (2 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_snapshot_logic.cpp`
+- `src/gui/ChipWindows.cpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 51 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 39 (74%)
+- INFERRED: 14 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

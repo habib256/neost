@@ -1,37 +1,44 @@
 # Community 177
 
-> 14 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Rig** (13 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **.open()** (3 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **.read()** (3 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **.trap()** (3 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **.Rig()** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **FdcRig** (22 connections) — `tests/fuzz_diskimage.cpp`
+- **.data()** (6 connections) — `tests/fuzz_diskimage.cpp`
+- **.mode()** (5 connections) — `tests/fuzz_diskimage.cpp`
+- **.reg()** (4 connections) — `tests/fuzz_diskimage.cpp`
+- **.dma()** (4 connections) — `tests/fuzz_diskimage.cpp`
+- **.cmd()** (4 connections) — `tests/fuzz_diskimage.cpp`
+- **.select()** (2 connections) — `tests/fuzz_diskimage.cpp`
 - **Bus** (1 connections)
-- **Cpu68k** (1 connections)
-- **GemdosHd** (1 connections)
-- **string** (1 connections)
-- **bus** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **cpu** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **gemdos** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **intercepted** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **partitions** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **fdc** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **live** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **mfp** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **psg** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **sched** (1 connections) — `tests/fuzz_diskimage.cpp`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 595](Community_595.md) (1 shared connections)
+- [Community 80](Community_80.md) (4 shared connections)
+- [Community 172](Community_172.md) (3 shared connections)
+- [Community 125](Community_125.md) (3 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_drive_mapping_logic.cpp`
+- `tests/fuzz_diskimage.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 30 (86%)
+- INFERRED: 5 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

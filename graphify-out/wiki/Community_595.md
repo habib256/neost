@@ -1,30 +1,36 @@
 # Community 595
 
-> 6 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **testGemdosDriveMapping()** (5 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **Checks** (4 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **.equal()** (2 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **main()** (2 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **count** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **failures** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **UnitView** (14 connections) — `src/io/FalconIde.hpp`
+- **command** (1 connections) — `src/io/FalconIde.hpp`
+- **count** (1 connections) — `src/io/FalconIde.hpp`
+- **cylHi** (1 connections) — `src/io/FalconIde.hpp`
+- **cylLo** (1 connections) — `src/io/FalconIde.hpp`
+- **error** (1 connections) — `src/io/FalconIde.hpp`
+- **feature** (1 connections) — `src/io/FalconIde.hpp`
+- **head** (1 connections) — `src/io/FalconIde.hpp`
+- **irq** (1 connections) — `src/io/FalconIde.hpp`
+- **lba** (1 connections) — `src/io/FalconIde.hpp`
+- **phase** (1 connections) — `src/io/FalconIde.hpp`
+- **remaining** (1 connections) — `src/io/FalconIde.hpp`
+- **sector** (1 connections) — `src/io/FalconIde.hpp`
+- **status** (1 connections) — `src/io/FalconIde.hpp`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (3 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_drive_mapping_logic.cpp`
+- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 14 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

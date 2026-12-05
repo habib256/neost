@@ -1,63 +1,64 @@
 # Community 273
 
-> 34 nodes
+> 113 nodes
 
 ## Key Concepts
 
-- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
-- **run_closure_intro_guard.py** (13 connections) — `tools/run_closure_intro_guard.py`
-- **socket** (11 connections)
-- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
-- **main()** (9 connections) — `tools/run_closure_intro_guard.py`
-- **main()** (9 connections) — `tools/run_nat_sting.py`
-- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
-- **build_floppy()** (7 connections) — `tools/make_sting_test.py`
-- **threading** (7 connections)
-- **build_prg()** (6 connections) — `tools/make_sting_test.py`
-- **build_code()** (5 connections) — `tools/make_sting_test.py`
-- **main()** (5 connections) — `tools/make_sting_test.py`
-- **handle()** (5 connections) — `tools/net_gateway80.py`
-- **features()** (5 connections) — `tools/run_closure_intro_guard.py`
-- **net_gateway80.py** (5 connections) — `tools/net_gateway80.py`
-- **net_localdns.py** (3 connections) — `tools/net_localdns.py`
-- **alloc()** (2 connections) — `tools/make_sting_test.py`
-- **set_fat()** (2 connections) — `tools/make_sting_test.py`
-- **pump()** (2 connections) — `tools/net_gateway80.py`
-- **drain()** (2 connections) — `tools/run_closure_intro_guard.py`
-- **parse_p6()** (2 connections) — `tools/run_closure_intro_guard.py`
-- **chain()** (2 connections) — `tools/run_nat_sting.py`
-- **replace()** (2 connections) — `tools/run_nat_sting.py`
-- **statistics** (2 connections)
-- **cl_off()** (1 connections) — `tools/make_sting_test.py`
-- *... and 9 more nodes in this community*
+- **libretro_bench.py** (34 connections) — `tools/libretro_bench.py`
+- **Core** (33 connections) — `tools/libretro_frontend.py`
+- **run_perfbench.py** (18 connections) — `tools/run_perfbench.py`
+- **worker()** (17 connections) — `tools/libretro_bench.py`
+- **Bench** (15 connections) — `tools/libretro_bench.py`
+- **libretro_frontend.py** (15 connections) — `tools/libretro_frontend.py`
+- **light_core_class()** (11 connections) — `tools/libretro_bench.py`
+- **.states()** (10 connections) — `tools/libretro_bench.py`
+- **run_one()** (10 connections) — `tools/libretro_corpus.py`
+- **case_falcon_state()** (10 connections) — `tools/run_libretro.py`
+- **host_info()** (9 connections) — `tools/run_perfbench.py`
+- **main()** (8 connections) — `tools/libretro_bench.py`
+- **.run()** (7 connections) — `tools/libretro_bench.py`
+- **.wait_drive_quiet()** (6 connections) — `tools/libretro_bench.py`
+- **run_pass()** (6 connections) — `tools/libretro_bench.py`
+- **timed()** (6 connections) — `tools/libretro_bench.py`
+- **.run()** (6 connections) — `tools/libretro_frontend.py`
+- **budget()** (6 connections) — `tools/run_perfbench.py`
+- **_cpu_name()** (6 connections) — `tools/run_perfbench.py`
+- **measure_load()** (6 connections) — `tools/run_perfbench.py`
+- **.frames()** (5 connections) — `tools/libretro_bench.py`
+- **.put()** (5 connections) — `tools/libretro_bench.py`
+- **.serialize()** (5 connections) — `tools/libretro_bench.py`
+- **.wait_title()** (5 connections) — `tools/libretro_bench.py`
+- **host_label()** (5 connections) — `tools/libretro_bench.py`
+- *... and 88 more nodes in this community*
 
 ## Relationships
 
-- [Community 18](Community_18.md) (8 shared connections)
-- [Community 102](Community_102.md) (6 shared connections)
-- [Community 30](Community_30.md) (6 shared connections)
-- [Community 3](Community_3.md) (5 shared connections)
-- [Community 8](Community_8.md) (4 shared connections)
-- [Community 253](Community_253.md) (3 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
-- [Community 301](Community_301.md) (2 shared connections)
-- [Community 100](Community_100.md) (2 shared connections)
-- [Community 204](Community_204.md) (2 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 185](Community_185.md) (1 shared connections)
+- [Community 26](Community_26.md) (27 shared connections)
+- [Community 18](Community_18.md) (13 shared connections)
+- [Community 247](Community_247.md) (9 shared connections)
+- [Community 191](Community_191.md) (5 shared connections)
+- [Community 459](Community_459.md) (5 shared connections)
+- [Community 100](Community_100.md) (3 shared connections)
+- [Community 151](Community_151.md) (2 shared connections)
+- [Community 8](Community_8.md) (2 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 317](Community_317.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 484](Community_484.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_sting_test.py`
-- `tools/net_gateway80.py`
-- `tools/net_localdns.py`
-- `tools/run_closure_intro_guard.py`
-- `tools/run_nat_sting.py`
+- `docs/HW_VALIDATION.md`
+- `tools/libretro_bench.py`
+- `tools/libretro_corpus.py`
+- `tools/libretro_frontend.py`
+- `tools/run_libretro.py`
+- `tools/run_perfbench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 91 (96%)
-- INFERRED: 4 (4%)
+- EXTRACTED: 236 (90%)
+- INFERRED: 25 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

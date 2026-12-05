@@ -1,62 +1,71 @@
 # Community 103
 
-> 43 nodes
+> 154 nodes
 
 ## Key Concepts
 
-- **Acsi** (120 connections) — `src/io/Acsi.hpp`
-- **Acsi::emulateCommand()** (14 connections) — `src/io/Acsi.cpp`
-- **.acsiActive()** (3 connections) — `src/io/Fdc.hpp`
-- **.acsiOverlayBytes()** (3 connections) — `src/io/Fdc.hpp`
-- **UltraSatan** (2 connections) — `src/io/Acsi.hpp`
-- **.cmdFormatDrive()** (2 connections) — `src/io/Acsi.hpp`
-- **.cmdInquiry()** (2 connections) — `src/io/Acsi.hpp`
-- **.cmdModeSense()** (2 connections) — `src/io/Acsi.hpp`
-- **.cmdReadCapacity()** (2 connections) — `src/io/Acsi.hpp`
-- **.cmdReadSector()** (2 connections) — `src/io/Acsi.hpp`
-- **.cmdReportLuns()** (2 connections) — `src/io/Acsi.hpp`
-- **.cmdSeek()** (2 connections) — `src/io/Acsi.hpp`
-- **.cmdTestUnitReady()** (2 connections) — `src/io/Acsi.hpp`
-- **.cmdWriteSector()** (2 connections) — `src/io/Acsi.hpp`
-- **.byteCount()** (2 connections) — `src/io/Acsi.hpp`
-- **.markDmaRangeError()** (2 connections) — `src/io/Acsi.hpp`
-- **.resetCommand()** (2 connections) — `src/io/Acsi.hpp`
-- **.setIcdOk()** (2 connections) — `src/io/Acsi.hpp`
-- **.usatanFirstTarget()** (2 connections) — `src/io/Acsi.hpp`
-- **.usatanFirstTarget()** (2 connections) — `src/io/Fdc.hpp`
-- **UltraSatan + NetUSBee : le vrai couple stockage/réseau du ST (2026-08-21)** (2 connections) — `CHANGELOG.md`
-- **.anyEnabled()** (1 connections) — `src/io/Acsi.hpp`
-- **.anyImage()** (1 connections) — `src/io/Acsi.hpp`
-- **.detachUltraSatan()** (1 connections) — `src/io/Acsi.hpp`
-- **.overlayBytes()** (1 connections) — `src/io/Acsi.hpp`
-- *... and 18 more nodes in this community*
+- **Acsi** (149 connections) — `src/io/Acsi.hpp`
+- **Acsi.cpp** (63 connections) — `src/io/Acsi.cpp`
+- **Acsi::emulateCommand()** (15 connections) — `src/io/Acsi.cpp`
+- **testAcsiPartitions()** (14 connections) — `tests/acsi_partitions_logic.cpp`
+- **.feedByte()** (13 connections) — `src/io/Acsi.hpp`
+- **testAcsiCapacityLimit()** (13 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **OverlayState** (12 connections) — `src/io/Acsi.hpp`
+- **.unmountTarget()** (12 connections) — `src/io/Acsi.hpp`
+- **.mount()** (11 connections) — `src/io/Acsi.hpp`
+- **.prepRespBuf()** (11 connections) — `src/io/Acsi.hpp`
+- **testAcsiLargeBounds()** (11 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **.selectTarget()** (10 connections) — `src/io/Acsi.hpp`
+- **.writeToDisk()** (10 connections) — `src/io/Acsi.hpp`
+- **.usatanSlot()** (10 connections) — `src/io/Acsi.hpp`
+- **testAcsiTransfer()** (10 connections) — `tests/acsi_transfer_logic.cpp`
+- **Chasse aux bugs multi-agents : 9 défauts trouvés et corrigés, dont un hors bornes qui ne visait que Windows (2026-09-01)** (10 connections) — `CHANGELOG.md`
+- **.replaceImage()** (9 connections) — `src/io/Acsi.hpp`
+- **.dataLen()** (9 connections) — `src/io/Acsi.hpp`
+- **.status()** (9 connections) — `src/io/Acsi.hpp`
+- **.attachUltraSatan()** (7 connections) — `src/io/Acsi.hpp`
+- **.count()** (7 connections) — `src/io/Acsi.hpp`
+- **.readOverlays()** (7 connections) — `src/io/Acsi.hpp`
+- **.rebase()** (7 connections) — `src/io/Acsi.hpp`
+- **Acsi::cmdInquiry()** (7 connections) — `src/io/Acsi.cpp`
+- **Acsi::cmdReadSector()** (7 connections) — `src/io/Acsi.cpp`
+- *... and 129 more nodes in this community*
 
 ## Relationships
 
-- [Community 298](Community_298.md) (29 shared connections)
-- [Community 122](Community_122.md) (19 shared connections)
-- [Community 548](Community_548.md) (10 shared connections)
-- [Community 24](Community_24.md) (6 shared connections)
-- [Community 392](Community_392.md) (5 shared connections)
-- [Community 12](Community_12.md) (5 shared connections)
-- [Community 135](Community_135.md) (5 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 218](Community_218.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
+- [Community 548](Community_548.md) (29 shared connections)
+- [Community 116](Community_116.md) (14 shared connections)
+- [Community 122](Community_122.md) (12 shared connections)
+- [Community 319](Community_319.md) (11 shared connections)
+- [Community 85](Community_85.md) (9 shared connections)
+- [Community 695](Community_695.md) (9 shared connections)
+- [Community 12](Community_12.md) (8 shared connections)
+- [Community 29](Community_29.md) (6 shared connections)
+- [Community 41](Community_41.md) (5 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 392](Community_392.md) (4 shared connections)
+- [Community 283](Community_283.md) (4 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/gui/App.hpp`
 - `src/io/Acsi.cpp`
 - `src/io/Acsi.hpp`
 - `src/io/Fdc.hpp`
+- `src/io/Ncr5380.cpp`
+- `src/io/Ncr5380.hpp`
+- `src/io/UltraSatan.hpp`
+- `tests/acsi_capacity_limit_logic.cpp`
+- `tests/acsi_large_bounds_logic.cpp`
+- `tests/acsi_partitions_logic.cpp`
+- `tests/acsi_transfer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 119 (82%)
-- INFERRED: 26 (18%)
+- EXTRACTED: 323 (70%)
+- INFERRED: 138 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

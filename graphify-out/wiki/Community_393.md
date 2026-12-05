@@ -1,35 +1,49 @@
 # Community 393
 
-> 7 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **drawStKiosk()** (8 connections) — `src/gui/StScreenView.cpp`
-- **crtApply()** (6 connections) — `src/gui/StScreenView.cpp`
-- **drawStScreen()** (5 connections) — `src/gui/StScreenView.cpp`
-- **Mode kiosk — invariants d'implémentation (`gui/AppInit.cpp`, `gui/AppLoop.cpp`, `gui/KioskMenu.cpp`)** (5 connections) — `DEV.md`
-- **App** (3 connections)
-- **GlScreen** (3 connections)
-- **GLuint** (1 connections)
+- **Ssi** (29 connections) — `src/io/Dsp56001Core.hpp`
+- **cra_frame_rate_divider** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **cra_word_length** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **cra_word_mask** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **crb_mode** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **crb_re** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **crb_rie** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **crb_shifter** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **crb_src_clock** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **crb_synchro** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **crb_te** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **crb_tie** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **dspPlay_handshakeMode_frame** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **intNext** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **intSlot** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **intWord** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **matrixRx** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **matrixTx** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **received_value** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **roeArmed** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **RX** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **rxLatch** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **transmit_value** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **tsrSlot** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **tueArmed** (1 connections) — `src/io/Dsp56001Core.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (4 shared connections)
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 329](Community_329.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
-- [Community 485](Community_485.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
+- [Community 310](Community_310.md) (1 shared connections)
+- [Community 31](Community_31.md) (1 shared connections)
 
 ## Source Files
 
-- `DEV.md`
-- `src/gui/StScreenView.cpp`
+- `src/io/Dsp56001Core.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (67%)
-- INFERRED: 7 (33%)
+- EXTRACTED: 29 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

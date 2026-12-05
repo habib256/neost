@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **retro_message_target** (4 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TARGET_ALL** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TARGET_LOG** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TARGET_OSD** (1 connections) — `src/libretro/libretro.h`
+- **Checks** (4 connections) — `tests/ikbd_keycode_logic.cpp`
+- **.equal()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **count** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **failures** (1 connections) — `tests/ikbd_keycode_logic.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tests/ikbd_keycode_logic.cpp`
 
 ## Audit Trail
 

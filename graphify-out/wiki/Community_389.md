@@ -1,42 +1,49 @@
 # Community 389
 
-> 7 nodes
+> 41 nodes
 
 ## Key Concepts
 
-- **Disquette (FDC WD1772 + DMA)** (23 connections) — `docs/IMPLEMENTED.md`
-- **.readLogicalSector()** (6 connections) — `src/io/Fdc.hpp`
-- **.setFastFdc()** (4 connections) — `src/io/Fdc.hpp`
-- **2026-11-25 — Libretro : le cœur `neost_libretro`** (4 connections) — `CHANGELOG.md`
-- **.writeTrackStx()** (3 connections) — `src/io/Fdc.hpp`
-- **.motorOn()** (3 connections) — `src/io/Fdc.hpp`
-- **.setDmaFixture()** (3 connections) — `src/io/Fdc.hpp`
+- **Track** (30 connections) — `src/io/StxImage.hpp`
+- **Sector** (17 connections) — `src/io/StxImage.hpp`
+- **bitPosition** (1 connections) — `src/io/StxImage.hpp`
+- **dataOffset** (1 connections) — `src/io/StxImage.hpp`
+- **fdcStatus** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **pData** (1 connections) — `src/io/StxImage.hpp`
+- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
+- **pTiming** (1 connections) — `src/io/StxImage.hpp`
+- **readTime** (1 connections) — `src/io/StxImage.hpp`
+- **saveIndex** (1 connections) — `src/io/StxImage.hpp`
+- **sectorSize** (1 connections) — `src/io/StxImage.hpp`
+- **added** (1 connections) — `src/io/StxImage.hpp`
+- **blockSize** (1 connections) — `src/io/StxImage.hpp`
+- **flags** (1 connections) — `src/io/StxImage.hpp`
+- **fuzzySize** (1 connections) — `src/io/StxImage.hpp`
+- **mfmSize** (1 connections) — `src/io/StxImage.hpp`
+- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
+- **pSectorsImage** (1 connections) — `src/io/StxImage.hpp`
+- **pTiming** (1 connections) — `src/io/StxImage.hpp`
+- **pTimingData** (1 connections) — `src/io/StxImage.hpp`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (5 shared connections)
-- [Community 95](Community_95.md) (4 shared connections)
-- [Community 31](Community_31.md) (3 shared connections)
-- [Community 23](Community_23.md) (3 shared connections)
-- [Community 170](Community_170.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 218](Community_218.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 487](Community_487.md) (1 shared connections)
-- [Community 538](Community_538.md) (1 shared connections)
-- [Community 508](Community_508.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 201](Community_201.md) (3 shared connections)
+- [Community 12](Community_12.md) (3 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/IMPLEMENTED.md`
-- `src/io/Fdc.hpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (22%)
-- INFERRED: 31 (78%)
+- EXTRACTED: 46 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

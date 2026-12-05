@@ -1,13 +1,15 @@
 # Community 123
 
-> 27 nodes
+> 29 nodes
 
 ## Key Concepts
 
 - **FileHandle** (14 connections) — `src/io/GemdosHd.hpp`
 - **InternalDta** (10 connections) — `src/io/GemdosHd.hpp`
 - **EmuDrive** (6 connections) — `src/io/GemdosHd.hpp`
-- **string** (5 connections)
+- **string** (6 connections)
+- **.autoStartProgram()** (2 connections) — `src/io/GemdosHd.hpp`
+- **vector** (2 connections)
 - **FILE** (2 connections)
 - **driveNumber** (1 connections) — `src/io/GemdosHd.hpp`
 - **fsCurrPath** (1 connections) — `src/io/GemdosHd.hpp`
@@ -27,14 +29,11 @@
 - **addr** (1 connections) — `src/io/GemdosHd.hpp`
 - **atari** (1 connections) — `src/io/GemdosHd.hpp`
 - **centry** (1 connections) — `src/io/GemdosHd.hpp`
-- **dta_attrib** (1 connections) — `src/io/GemdosHd.hpp`
-- **found** (1 connections) — `src/io/GemdosHd.hpp`
-- *... and 2 more nodes in this community*
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 17](Community_17.md) (5 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 17](Community_17.md) (7 shared connections)
 - [Community 203](Community_203.md) (1 shared connections)
 
 ## Source Files
@@ -43,7 +42,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 33 (100%)
+- EXTRACTED: 36 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

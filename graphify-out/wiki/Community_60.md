@@ -1,57 +1,55 @@
 # Community 60
 
-> 30 nodes
+> 118 nodes
 
 ## Key Concepts
 
-- **Track** (37 connections) — `src/io/StxImage.hpp`
-- **.buildSectorsSimple()** (6 connections) — `src/io/StxImage.hpp`
-- **Refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
-- **crc16()** (3 connections) — `src/io/StxImage.cpp`
-- **.sectorsCountView()** (3 connections) — `src/io/StxImage.hpp`
-- **initializer_list** (1 connections)
-- **blockSize** (1 connections) — `src/io/StxImage.hpp`
-- **flags** (1 connections) — `src/io/StxImage.hpp`
-- **fuzzySize** (1 connections) — `src/io/StxImage.hpp`
-- **mfmSize** (1 connections) — `src/io/StxImage.hpp`
-- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
-- **pSectorsImage** (1 connections) — `src/io/StxImage.hpp`
-- **pTiming** (1 connections) — `src/io/StxImage.hpp`
-- **pTimingData** (1 connections) — `src/io/StxImage.hpp`
-- **pTrackData** (1 connections) — `src/io/StxImage.hpp`
-- **pTrackImage** (1 connections) — `src/io/StxImage.hpp`
-- **recordType** (1 connections) — `src/io/StxImage.hpp`
-- **revolutionBytes** (1 connections) — `src/io/StxImage.hpp`
-- **saveTrackIndex** (1 connections) — `src/io/StxImage.hpp`
-- **sectors** (1 connections) — `src/io/StxImage.hpp`
-- **sectorsCount** (1 connections) — `src/io/StxImage.hpp`
-- **timingFlags** (1 connections) — `src/io/StxImage.hpp`
-- **timingSize** (1 connections) — `src/io/StxImage.hpp`
-- **trackImageSize** (1 connections) — `src/io/StxImage.hpp`
-- **trackImageSyncPos** (1 connections) — `src/io/StxImage.hpp`
-- *... and 5 more nodes in this community*
+- **HeatWindow** (122 connections) — `src/gui/HeatMapWindowState.hpp`
+- **HeatDockState** (9 connections) — `src/gui/HeatMapWindowState.hpp`
+- **HarnessStep** (4 connections) — `src/gui/HeatMapWindowState.hpp`
+- **.operator==()** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **deque** (1 connections)
+- **function** (1 connections)
+- **pair** (1 connections)
+- **size_t** (1 connections)
+- **unique_ptr** (1 connections)
+- **Session** (1 connections)
+- **docked** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **h** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **node** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **w** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **x** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **y** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **atFit** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **axisW** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **changed** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **closeMenusUntil** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **cols** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **composedNow** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **composeMs** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **composeMsLast** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **ctx** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- *... and 93 more nodes in this community*
 
 ## Relationships
 
-- [Community 31](Community_31.md) (10 shared connections)
-- [Community 578](Community_578.md) (2 shared connections)
-- [Community 374](Community_374.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 170](Community_170.md) (1 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 114](Community_114.md) (3 shared connections)
+- [Community 388](Community_388.md) (2 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
+- [Community 224](Community_224.md) (2 shared connections)
+- [Community 290](Community_290.md) (2 shared connections)
+- [Community 236](Community_236.md) (2 shared connections)
+- [Community 4](Community_4.md) (2 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
+- `src/gui/HeatMapWindowState.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (85%)
-- INFERRED: 7 (15%)
+- EXTRACTED: 133 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

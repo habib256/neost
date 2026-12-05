@@ -1,31 +1,51 @@
 # Community 327
 
-> 8 nodes
+> 16 nodes
 
 ## Key Concepts
 
+- **i32** (32 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Division** (11 connections) — `extern/moira/Moira/FPU/FPU.cpp`
 - **Ims** (6 connections) — `extern/moira/Moira/StrWriter.h`
-- **i32** (5 connections)
+- **.toInt32Truncated()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **Int** (4 connections) — `extern/moira/Moira/StrWriter.h`
+- **.toInt32()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **.Ims()** (2 connections) — `extern/moira/Moira/StrWriter.h`
 - **.Int()** (2 connections) — `extern/moira/Moira/StrWriter.h`
+- **divisor** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **quotient** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **rem** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **small** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **unit** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
 - **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
 - **sz** (1 connections) — `extern/moira/Moira/StrWriter.h`
 - **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
 
 ## Relationships
 
+- [Community 197](Community_197.md) (9 shared connections)
+- [Community 422](Community_422.md) (7 shared connections)
+- [Community 183](Community_183.md) (5 shared connections)
+- [Community 32](Community_32.md) (4 shared connections)
 - [Community 109](Community_109.md) (3 shared connections)
-- [Community 497](Community_497.md) (1 shared connections)
+- [Community 202](Community_202.md) (3 shared connections)
+- [Community 57](Community_57.md) (3 shared connections)
+- [Community 112](Community_112.md) (2 shared connections)
+- [Community 58](Community_58.md) (2 shared connections)
+- [Community 2](Community_2.md) (1 shared connections)
+- [Community 63](Community_63.md) (1 shared connections)
 
 ## Source Files
 
+- `extern/moira/Moira/FPU/FPU.cpp`
+- `extern/moira/Moira/FPU/FpuEnv.h`
+- `extern/moira/Moira/MoiraTypes.h`
 - `extern/moira/Moira/StrWriter.h`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 54 (95%)
+- INFERRED: 3 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,25 +1,27 @@
 # Community 414
 
-> 3 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Tab** (4 connections) — `extern/moira/Moira/StrWriter.h`
-- **.Tab()** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **Bot** (6 connections) — `src/io/UsbDevice.hpp`
+- **Cbw** (1 connections) — `src/io/UsbDevice.hpp`
+- **Csw** (1 connections) — `src/io/UsbDevice.hpp`
+- **DataIn** (1 connections) — `src/io/UsbDevice.hpp`
+- **DataOut** (1 connections) — `src/io/UsbDevice.hpp`
+- **Invalid** (1 connections) — `src/io/UsbDevice.hpp`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (1 shared connections)
-- [Community 109](Community_109.md) (1 shared connections)
+- [Community 22](Community_22.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/StrWriter.h`
+- `src/io/UsbDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

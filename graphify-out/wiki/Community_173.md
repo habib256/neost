@@ -1,55 +1,51 @@
 # Community 173
 
-> 18 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
-- **.switchTos()** (12 connections) — `src/core/Machine.hpp`
-- **Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)** (11 connections) — `docs/IMPLEMENTED.md`
-- **2026-11-24 — Frontière libretro : ce qu'un cinquième frontend exige du cœur** (9 connections) — `CHANGELOG.md`
-- **Log.cpp** (7 connections) — `src/util/Log.cpp`
-- **setSink()** (6 connections) — `src/util/Log.cpp`
-- **stScancode()** (5 connections) — `src/headless/main_headless.cpp`
-- **cstdarg** (5 connections)
-- **err()** (4 connections) — `src/util/Log.cpp`
-- **Validé** (4 connections) — `docs/IMPLEMENTED.md`
-- **verr()** (3 connections) — `src/util/Log.cpp`
-- **Ports, cartouches et clés** (3 connections) — `docs/IMPLEMENTED.md`
-- **Headless : `--joy-at`, `--joy-script` et `--mouse-at` deviennent répétables (`OUTIL-1`) (2026-08-25)** (2 connections) — `CHANGELOG.md`
-- **FPU MC68881** (2 connections) — `docs/IMPLEMENTED.md`
-- **Sink** (1 connections)
-- **va_list** (1 connections)
-- **Rechargement du compteur pendant VSYNC (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
-- **Réveil STOP avec HBL préarmée (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
+- **ImGuiProbe.cpp** (15 connections) — `src/gui/ImGuiProbe.cpp`
+- **Item** (12 connections) — `src/gui/ImGuiProbe.hpp`
+- **ImGuiTestEngineHook_ItemAdd()** (5 connections) — `src/gui/ImGuiProbe.cpp`
+- **ImGuiContext** (5 connections)
+- **find()** (4 connections) — `src/gui/ImGuiProbe.cpp`
+- **ImGuiTestEngineHook_ItemInfo()** (4 connections) — `src/gui/ImGuiProbe.cpp`
+- **ImGuiTestEngine_FindItemDebugLabel()** (3 connections) — `src/gui/ImGuiProbe.cpp`
+- **items()** (3 connections) — `src/gui/ImGuiProbe.cpp`
+- **onNewFrame()** (3 connections) — `src/gui/ImGuiProbe.cpp`
+- **visibleLabel()** (3 connections) — `src/gui/ImGuiProbe.cpp`
+- **ImGuiID** (3 connections)
+- **ImGuiTestEngineHook_Log()** (2 connections) — `src/gui/ImGuiProbe.cpp`
+- **string** (2 connections)
+- **install()** (1 connections) — `src/gui/ImGuiProbe.cpp`
+- **installed()** (1 connections) — `src/gui/ImGuiProbe.cpp`
+- **vector** (1 connections)
+- **string** (1 connections)
+- **ImGuiContextHook** (1 connections)
+- **ImGuiItemStatusFlags** (1 connections)
+- **ImGuiLastItemData** (1 connections)
+- **ImRect** (1 connections)
+- **ImGuiID** (1 connections)
+- **ImVec2** (1 connections)
+- **id** (1 connections) — `src/gui/ImGuiProbe.hpp`
+- **label** (1 connections) — `src/gui/ImGuiProbe.hpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 508](Community_508.md) (4 shared connections)
-- [Community 417](Community_417.md) (4 shared connections)
 - [Community 4](Community_4.md) (3 shared connections)
-- [Community 452](Community_452.md) (3 shared connections)
-- [Community 95](Community_95.md) (3 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 288](Community_288.md) (2 shared connections)
-- [Community 131](Community_131.md) (2 shared connections)
-- [Community 291](Community_291.md) (2 shared connections)
-- [Community 106](Community_106.md) (2 shared connections)
-- [Community 378](Community_378.md) (1 shared connections)
+- [Community 423](Community_423.md) (2 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/IMPLEMENTED.md`
-- `src/core/Machine.hpp`
-- `src/headless/main_headless.cpp`
-- `src/util/Log.cpp`
+- `src/gui/ImGuiProbe.cpp`
+- `src/gui/ImGuiProbe.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (57%)
-- INFERRED: 32 (43%)
+- EXTRACTED: 43 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,13 +1,15 @@
 # Community 305
 
-> 29 nodes
+> 38 nodes
 
 ## Key Concepts
 
 - **Ppmd7.c** (23 connections) — `extern/lzma/Ppmd7.c`
-- **CPpmd7** (19 connections)
+- **CPpmd7** (22 connections) — `extern/lzma/Ppmd7.h`
+- **SzDecodePpmd()** (13 connections) — `extern/lzma/7zDec.c`
 - **Ppmd7_UpdateModel()** (10 connections) — `extern/lzma/Ppmd7.c`
 - **Ppmd7_Rescale()** (9 connections) — `extern/lzma/Ppmd7.c`
+- **Ppmd7.h** (9 connections) — `extern/lzma/Ppmd7.h`
 - **Ppmd7_AllocUnitsRare()** (8 connections) — `extern/lzma/Ppmd7.c`
 - **Ppmd7_Alloc()** (7 connections) — `extern/lzma/Ppmd7.c`
 - **Ppmd7_CreateSuccessors()** (7 connections) — `extern/lzma/Ppmd7.c`
@@ -25,29 +27,31 @@
 - **Ppmd7_Update1_0()** (5 connections) — `extern/lzma/Ppmd7.c`
 - **Ppmd7_Update2()** (5 connections) — `extern/lzma/Ppmd7.c`
 - **Z7_NO_INLINE** (5 connections)
+- **Ppmd7Dec.c** (5 connections) — `extern/lzma/Ppmd7Dec.c`
 - **Ppmd7_GlueFreeBlocks()** (4 connections) — `extern/lzma/Ppmd7.c`
-- **Ppmd7_Init()** (4 connections) — `extern/lzma/Ppmd7.c`
-- **Ppmd7_Construct()** (3 connections) — `extern/lzma/Ppmd7.c`
-- **ISzAllocPtr** (2 connections)
-- *... and 4 more nodes in this community*
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 353](Community_353.md) (5 shared connections)
-- [Community 506](Community_506.md) (3 shared connections)
-- [Community 119](Community_119.md) (2 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
+- [Community 349](Community_349.md) (5 shared connections)
+- [Community 353](Community_353.md) (4 shared connections)
+- [Community 245](Community_245.md) (3 shared connections)
+- [Community 263](Community_263.md) (2 shared connections)
+- [Community 350](Community_350.md) (1 shared connections)
+- [Community 222](Community_222.md) (1 shared connections)
 - [Community 4](Community_4.md) (1 shared connections)
 
 ## Source Files
 
+- `extern/lzma/7zDec.c`
 - `extern/lzma/Ppmd7.c`
+- `extern/lzma/Ppmd7.h`
 - `extern/lzma/Ppmd7Dec.c`
 
 ## Audit Trail
 
-- EXTRACTED: 85 (90%)
-- INFERRED: 9 (10%)
+- EXTRACTED: 108 (92%)
+- INFERRED: 10 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

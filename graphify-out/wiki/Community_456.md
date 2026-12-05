@@ -1,12 +1,11 @@
 # Community 456
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
 - **HayesModem::DialJob** (9 connections) — `src/net/HayesModem.cpp`
 - **mutex** (1 connections)
-- **SocketHandle** (1 connections)
 - **cancelled** (1 connections) — `src/net/HayesModem.cpp`
 - **done** (1 connections) — `src/net/HayesModem.cpp`
 - **err** (1 connections) — `src/net/HayesModem.cpp`
@@ -15,7 +14,8 @@
 
 ## Relationships
 
-- [Community 221](Community_221.md) (2 shared connections)
+- [Community 167](Community_167.md) (2 shared connections)
+- [Community 253](Community_253.md) (1 shared connections)
 
 ## Source Files
 

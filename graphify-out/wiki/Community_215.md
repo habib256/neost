@@ -1,61 +1,50 @@
 # Community 215
 
-> 53 nodes
+> 58 nodes
 
 ## Key Concepts
 
-- **Mfp.cpp** (72 connections) — `src/io/Mfp.cpp`
-- **.write8()** (24 connections) — `src/io/Mfp.hpp`
-- **.raiseAt()** (15 connections) — `src/io/Mfp.hpp`
-- **.writeTimerCtrl()** (14 connections) — `src/io/Mfp.hpp`
-- **.gpipInput()** (13 connections) — `src/io/Mfp.hpp`
-- **.advanceSerialTx()** (12 connections) — `src/io/Mfp.hpp`
-- **.timerCtrl()** (12 connections) — `src/io/Mfp.hpp`
-- **.scheduleTimerAt()** (11 connections) — `src/io/Mfp.hpp`
-- **.updatePulseGate()** (10 connections) — `src/io/Mfp.hpp`
-- **.timerPulseMode()** (9 connections) — `src/io/Mfp.hpp`
-- **.timerPeriodSubCycles()** (9 connections) — `src/io/Mfp.hpp`
-- **.readTimerData()** (9 connections) — `src/io/Mfp.hpp`
-- **.timerA_setLineInput()** (8 connections) — `src/io/Mfp.hpp`
-- **.gpipEdges()** (8 connections) — `src/io/Mfp.hpp`
-- **.timerSource()** (8 connections) — `src/io/Mfp.hpp`
-- **.setTbiLine()** (8 connections) — `src/io/Mfp.hpp`
-- **.storeStoppedCounter()** (8 connections) — `src/io/Mfp.hpp`
-- **.gpipUpdateInterruptAt()** (7 connections) — `src/io/Mfp.hpp`
-- **.startSerialTx()** (7 connections) — `src/io/Mfp.hpp`
-- **.gpipIrqView()** (7 connections) — `src/io/Mfp.hpp`
-- **.updateTbiTracking()** (7 connections) — `src/io/Mfp.hpp`
-- **.gpipUpdateInterrupt()** (6 connections) — `src/io/Mfp.hpp`
-- **.pulseGateActive()** (6 connections) — `src/io/Mfp.hpp`
-- **.onTimerExpire()** (5 connections) — `src/io/Mfp.hpp`
-- **.hblankAt()** (5 connections) — `src/io/Mfp.hpp`
-- *... and 28 more nodes in this community*
+- **.dsp_sub56()** (48 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_abs56()** (13 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_asl56()** (10 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_asr56()** (8 connections) — `src/io/Dsp56001Core.hpp`
+- **Dsp56001::Core::dsp_cmpm_a_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_b_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_x0_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_x0_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_x1_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_x1_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_y0_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_y0_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_y1_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_y1_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_div()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_norm()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_subl_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_subl_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_subr_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_subr_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_abs_a()** (4 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_abs_b()** (4 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_asl_a()** (4 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_asl_b()** (4 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_asr_a()** (4 connections) — `src/io/Dsp56001Ops.cpp`
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (55 shared connections)
-- [Community 430](Community_430.md) (15 shared connections)
-- [Community 333](Community_333.md) (8 shared connections)
-- [Community 464](Community_464.md) (5 shared connections)
-- [Community 4](Community_4.md) (4 shared connections)
-- [Community 532](Community_532.md) (4 shared connections)
-- [Community 452](Community_452.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
-- [Community 275](Community_275.md) (1 shared connections)
-- [Community 77](Community_77.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
+- [Community 33](Community_33.md) (110 shared connections)
+- [Community 31](Community_31.md) (58 shared connections)
 
 ## Source Files
 
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `src/io/Mfp.cpp`
-- `src/io/Mfp.hpp`
+- `src/io/Dsp56001Core.hpp`
+- `src/io/Dsp56001Ops.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 135 (54%)
-- INFERRED: 114 (46%)
+- EXTRACTED: 239 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

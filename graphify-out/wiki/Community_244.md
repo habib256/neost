@@ -1,37 +1,47 @@
 # Community 244
 
-> 11 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **run_selftests.py** (14 connections) — `tools/run_selftests.py`
-- **run_one()** (7 connections) — `tools/run_selftests.py`
-- **ensure_rom_asset()** (5 connections) — `tools/run_selftests.py`
-- **run_timed()** (5 connections) — `tools/run_selftests.py`
-- **is_untracked()** (4 connections) — `tools/run_selftests.py`
-- **main()** (4 connections) — `tools/run_selftests.py`
-- **rom_is_free()** (3 connections) — `tools/run_selftests.py`
-- **load_manifest()** (2 connections) — `tools/run_selftests.py`
-- **parse_verdicts()** (2 connections) — `tools/run_selftests.py`
-- **Vrai si git ne versionne PAS `path` (étalon gitignoré). Sans git (archive…** (1 connections) — `tools/run_selftests.py`
-- **EmuTOS (`roms/etos*.img`) est livré avec le dépôt : son absence est une casse.…** (1 connections) — `tools/run_selftests.py`
+- **run_heatmap_gestures.py** (15 connections) — `tools/run_heatmap_gestures.py`
+- **checks()** (7 connections) — `tools/run_heatmap_gestures.py`
+- **checks_more()** (7 connections) — `tools/run_heatmap_gestures.py`
+- **fnum()** (6 connections) — `tools/run_heatmap_gestures.py`
+- **scenario()** (5 connections) — `tools/run_heatmap_gestures.py`
+- **main()** (4 connections) — `tools/run_heatmap_gestures.py`
+- **opt()** (4 connections) — `tools/run_heatmap_gestures.py`
+- **more()** (3 connections) — `tools/run_heatmap_gestures.py`
+- **f()** (2 connections) — `tools/run_heatmap_gestures.py`
+- **f()** (2 connections) — `tools/run_heatmap_gestures.py`
+- **pair()** (2 connections) — `tools/run_heatmap_gestures.py`
+- **pair()** (2 connections) — `tools/run_heatmap_gestures.py`
+- **parse()** (2 connections) — `tools/run_heatmap_gestures.py`
+- **.setUpClass()** (2 connections) — `tools/test_timing_oracle.py`
+- **near()** (1 connections) — `tools/run_heatmap_gestures.py`
+- **near()** (1 connections) — `tools/run_heatmap_gestures.py`
+- **menu()** (1 connections) — `tools/run_heatmap_gestures.py`
+- **submenu()** (1 connections) — `tools/run_heatmap_gestures.py`
+- **Lot 6 : trackpad, AZERTY, ancrage et taille, chaque bouton cliqué à sa place,…** (1 connections) — `tools/run_heatmap_gestures.py`
+- **opt=C<cum>S<show>F<fade>W<row>:<12 bascules> (cf. optCode, HeatMapHarness.cpp).** (1 connections) — `tools/run_heatmap_gestures.py`
 
 ## Relationships
 
-- [Community 18](Community_18.md) (5 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
 - [Community 26](Community_26.md) (2 shared connections)
-- [Community 30](Community_30.md) (2 shared connections)
-- [Community 224](Community_224.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 - [Community 100](Community_100.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_selftests.py`
+- `tools/run_heatmap_gestures.py`
+- `tools/test_timing_oracle.py`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (97%)
+- EXTRACTED: 38 (97%)
 - INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 

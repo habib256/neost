@@ -1,61 +1,55 @@
 # Community 218
 
-> 19 nodes
+> 48 nodes
 
 ## Key Concepts
 
-- **mmioNeedsBetterMachine()** (11 connections) — `src/core/MachineType.hpp`
-- **Où en est le cœur** (11 connections) — `docs/LIBRETRO.md`
-- **.desktopMouseMove()** (9 connections) — `src/core/Machine.hpp`
-- **.desktopMousePosition()** (7 connections) — `src/core/Machine.hpp`
-- **.setWriteOverlay()** (7 connections) — `src/io/Acsi.hpp`
-- **.setMediaPathResolver()** (6 connections) — `src/io/Fdc.hpp`
-- **.peek16()** (5 connections) — `src/core/Bus.hpp`
-- **applyPointer()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **MissingHw** (4 connections) — `src/core/MachineType.hpp`
-- **.floppyCommandActive()** (4 connections) — `src/io/Fdc.hpp`
-- **.copyBaseTo()** (4 connections) — `src/io/StxImage.hpp`
-- **2026-11-25 — Libretro : disques durs, toucher, un invité rejoint l'hôte** (4 connections) — `CHANGELOG.md`
-- **.voidWrites()** (3 connections) — `src/core/Bus.hpp`
-- **.setAcsiWriteOverlay()** (3 connections) — `src/io/Fdc.hpp`
-- **.setWriteOverlay()** (3 connections) — `src/io/TtScsi.hpp`
-- **2026-11-25 — Libretro : archives, options en français, netplay au clavier** (3 connections) — `CHANGELOG.md`
-- **2026-11-26 — Libretro : le disque dur dans l'état** (3 connections) — `CHANGELOG.md`
-- **chip** (1 connections) — `src/core/MachineType.hpp`
-- **needs** (1 connections) — `src/core/MachineType.hpp`
+- **hatari_side.c** (35 connections) — `tools/crossbar_diff/hatari_side.c`
+- **runSeed()** (16 connections) — `tools/crossbar_diff/crossbar_diff.cpp`
+- **hx_pair** (5 connections) — `tools/crossbar_diff/crossbar_diff.cpp`
+- **Result** (4 connections) — `tools/crossbar_diff/crossbar_diff.cpp`
+- **hx_pairs()** (3 connections) — `tools/crossbar_diff/hatari_side.c`
+- **hx_run()** (3 connections) — `tools/crossbar_diff/hatari_side.c`
+- **main()** (2 connections) — `tools/crossbar_diff/crossbar_diff.cpp`
+- **CycInt_AddRelativeInterrupt()** (2 connections) — `tools/crossbar_diff/hatari_side.c`
+- **DmaSnd_Info()** (2 connections) — `tools/crossbar_diff/hatari_side.c`
+- **hx_ctrl()** (2 connections) — `tools/crossbar_diff/hatari_side.c`
+- **hx_init()** (2 connections) — `tools/crossbar_diff/hatari_side.c`
+- **hx_reset()** (2 connections) — `tools/crossbar_diff/hatari_side.c`
+- **hx_snd_edges()** (2 connections) — `tools/crossbar_diff/hatari_side.c`
+- **hx_tai_edges()** (2 connections) — `tools/crossbar_diff/hatari_side.c`
+- **hx_write8()** (2 connections) — `tools/crossbar_diff/hatari_side.c`
+- **MFP_GPIP_Set_Line_Input()** (2 connections) — `tools/crossbar_diff/hatari_side.c`
+- **MFP_TimerA_Set_Line_Input()** (2 connections) — `tools/crossbar_diff/hatari_side.c`
+- **track()** (2 connections) — `tools/crossbar_diff/hatari_side.c`
+- **MFP_STRUCT** (2 connections)
+- **Crossbar** (2 connections)
+- **Config_IsMachineFalcon()** (1 connections) — `tools/crossbar_diff/hatari_side.c`
+- **CycInt_AcknowledgeInterrupt()** (1 connections) — `tools/crossbar_diff/hatari_side.c`
+- **Cycles_GetClockCounterOnWriteAccess()** (1 connections) — `tools/crossbar_diff/hatari_side.c`
+- **DMA_MaskAddressHigh()** (1 connections) — `tools/crossbar_diff/hatari_side.c`
+- **DSP_SsiReadTxValue()** (1 connections) — `tools/crossbar_diff/hatari_side.c`
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 487](Community_487.md) (6 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 12](Community_12.md) (4 shared connections)
-- [Community 214](Community_214.md) (3 shared connections)
-- [Community 131](Community_131.md) (3 shared connections)
-- [Community 23](Community_23.md) (3 shared connections)
-- [Community 248](Community_248.md) (3 shared connections)
-- [Community 130](Community_130.md) (3 shared connections)
-- [Community 417](Community_417.md) (3 shared connections)
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 389](Community_389.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
+- [Community 423](Community_423.md) (4 shared connections)
+- [Community 620](Community_620.md) (1 shared connections)
+- [Community 448](Community_448.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 404](Community_404.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/LIBRETRO.md`
-- `src/core/Bus.hpp`
-- `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/io/Acsi.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/StxImage.hpp`
-- `src/io/TtScsi.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `tools/crossbar_diff/crossbar_diff.cpp`
+- `tools/crossbar_diff/hatari_side.c`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (41%)
-- INFERRED: 43 (59%)
+- EXTRACTED: 53 (80%)
+- INFERRED: 13 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

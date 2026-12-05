@@ -1,25 +1,38 @@
 # Community 569
 
-> 4 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **EM_JS()** (4 connections) — `src/core/EmuFiber.cpp`
-- **Module** (1 connections)
-- **neost_jspi_park** (1 connections)
-- **neost_jspi_release** (1 connections)
+- **Sdlc** (17 connections) — `src/io/Scc.hpp`
+- **vector** (1 connections)
+- **dpllBrg** (1 connections) — `src/io/Scc.hpp`
+- **dpllEnabled** (1 connections) — `src/io/Scc.hpp`
+- **dpllFm** (1 connections) — `src/io/Scc.hpp`
+- **rxBytes** (1 connections) — `src/io/Scc.hpp`
+- **rxCount** (1 connections) — `src/io/Scc.hpp`
+- **rxOffset** (1 connections) — `src/io/Scc.hpp`
+- **rxOverrun** (1 connections) — `src/io/Scc.hpp`
+- **status** (1 connections) — `src/io/Scc.hpp`
+- **statusCount** (1 connections) — `src/io/Scc.hpp`
+- **statusHead** (1 connections) — `src/io/Scc.hpp`
+- **statusOverrun** (1 connections) — `src/io/Scc.hpp`
+- **statusRead** (1 connections) — `src/io/Scc.hpp`
+- **txBits** (1 connections) — `src/io/Scc.hpp`
+- **txCrc** (1 connections) — `src/io/Scc.hpp`
+- **txOverrun** (1 connections) — `src/io/Scc.hpp`
 
 ## Relationships
 
-- [Community 188](Community_188.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 17 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

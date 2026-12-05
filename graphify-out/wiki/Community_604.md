@@ -1,26 +1,39 @@
 # Community 604
 
-> 5 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **15. E/S : imprimante, joypads, joysticks — `Machine.cpp`, `StePads.hpp`, `JoystickInput.hpp` ↔ `psg.c`, `printer.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Refermés** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **midi_compare.py** (15 connections) — `tools/midi_compare.py`
+- **compare()** (7 connections) — `tools/midi_compare.py`
+- **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
+- **main()** (5 connections) — `tools/midi_compare.py`
+- **read_log()** (5 connections) — `tools/midi_compare.py`
+- **read_smf()** (5 connections) — `tools/midi_compare.py`
+- **to_smf()** (4 connections) — `tools/midi_compare.py`
+- **notes_of()** (3 connections) — `tools/midi_compare.py`
+- **linfit()** (2 connections) — `tools/midi_compare.py`
+- **rd_vlq()** (2 connections) — `tools/midi_compare.py`
+- **wr_vlq()** (2 connections) — `tools/midi_compare.py`
+- **[(t_on, canal, note, vel, durée)] dans l'ordre des note-on ; CC64 à part.** (1 connections) — `tools/midi_compare.py`
+- **Compare ce qu'un séquenceur ST a RÉELLEMENT émis (journal `neost-headless…** (1 connections) — `tools/midi_compare.py`
+- **[(secondes, octets du message)] — canal, SysEx complets, temps réel.** (1 connections) — `tools/midi_compare.py`
 
 ## Relationships
 
-- [Community 397](Community_397.md) (1 shared connections)
+- [Community 26](Community_26.md) (5 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
+- `tools/check_compare_titles.py`
+- `tools/midi_compare.py`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 36 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

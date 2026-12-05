@@ -1,45 +1,43 @@
 # Community 392
 
-> 19 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **Dev** (18 connections) — `src/io/Acsi.hpp`
-- **.closeTarget()** (6 connections) — `src/io/Acsi.hpp`
-- **.flushOverlay()** (6 connections) — `src/io/Acsi.hpp`
-- **Acsi::unmountAll()** (4 connections) — `src/io/Acsi.cpp`
-- **Acsi::~Acsi()** (3 connections) — `src/io/Acsi.cpp`
-- **vector** (2 connections)
+- **Dev** (23 connections) — `src/io/Acsi.hpp`
+- **string** (2 connections)
 - **map** (1 connections)
+- **base** (1 connections) — `src/io/Acsi.hpp`
 - **blockSize** (1 connections) — `src/io/Acsi.hpp`
 - **enabled** (1 connections) — `src/io/Acsi.hpp`
+- **fix** (1 connections) — `src/io/Acsi.hpp`
 - **fp** (1 connections) — `src/io/Acsi.hpp`
 - **hdSize** (1 connections) — `src/io/Acsi.hpp`
 - **lastBlockAddr** (1 connections) — `src/io/Acsi.hpp`
 - **lastError** (1 connections) — `src/io/Acsi.hpp`
+- **mountBase** (1 connections) — `src/io/Acsi.hpp`
+- **origin** (1 connections) — `src/io/Acsi.hpp`
 - **overlay** (1 connections) — `src/io/Acsi.hpp`
 - **path** (1 connections) — `src/io/Acsi.hpp`
 - **readOnly** (1 connections) — `src/io/Acsi.hpp`
 - **scsiVersion** (1 connections) — `src/io/Acsi.hpp`
 - **setLastBlockAddr** (1 connections) — `src/io/Acsi.hpp`
+- **standalone** (1 connections) — `src/io/Acsi.hpp`
 - **FILE** (1 connections)
 
 ## Relationships
 
-- [Community 298](Community_298.md) (6 shared connections)
-- [Community 103](Community_103.md) (5 shared connections)
-- [Community 122](Community_122.md) (2 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
+- [Community 103](Community_103.md) (4 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Acsi.cpp`
 - `src/io/Acsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (85%)
-- INFERRED: 5 (15%)
+- EXTRACTED: 24 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

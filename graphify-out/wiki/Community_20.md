@@ -1,13 +1,12 @@
 # Community 20
 
-> 25 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **Fpu** (57 connections) — `src/io/Fpu.hpp`
-- **.fixSerializedBools()** (2 connections) — `src/io/Fpu.hpp`
-- **.stateValid()** (1 connections) — `src/io/Fpu.hpp`
-- **after_** (1 connections) — `src/io/Fpu.hpp`
+- **Fpu** (56 connections) — `src/io/Fpu.hpp`
+- **.roundMode()** (2 connections) — `src/io/Fpu.hpp`
+- **.trace()** (2 connections) — `src/io/Fpu.hpp`
 - **BASE** (1 connections) — `src/io/Fpu.hpp`
 - **buf_** (1 connections) — `src/io/Fpu.hpp`
 - **bufIn_** (1 connections) — `src/io/Fpu.hpp`
@@ -28,20 +27,18 @@
 - **present** (1 connections) — `src/io/Fpu.hpp`
 - **response_** (1 connections) — `src/io/Fpu.hpp`
 - **traceCount_** (1 connections) — `src/io/Fpu.hpp`
-- **StateArchive** (1 connections)
 
 ## Relationships
 
-- [Community 189](Community_189.md) (13 shared connections)
-- [Community 224](Community_224.md) (7 shared connections)
-- [Community 306](Community_306.md) (6 shared connections)
-- [Community 330](Community_330.md) (2 shared connections)
+- [Community 189](Community_189.md) (27 shared connections)
+- [Community 713](Community_713.md) (2 shared connections)
+- [Community 330](Community_330.md) (1 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
 - [Community 452](Community_452.md) (1 shared connections)
-- [Community 122](Community_122.md) (1 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
+- [Community 283](Community_283.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
 - [Community 485](Community_485.md) (1 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
 
 ## Source Files
 

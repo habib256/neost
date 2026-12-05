@@ -1,30 +1,54 @@
 # Community 276
 
-> 5 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **steps** (6 connections) — `.github/workflows/release.yml`
-- **publish** (5 connections) — `.github/workflows/release.yml`
-- **if** (1 connections) — `.github/workflows/release.yml`
-- **needs** (1 connections) — `.github/workflows/release.yml`
-- **runs-on** (1 connections) — `.github/workflows/release.yml`
+- **HLine** (21 connections) — `src/core/Videl.hpp`
+- **Timing** (21 connections) — `src/core/Videl.hpp`
+- **.visibleWindow()** (7 connections) — `src/core/Videl.hpp`
+- **.divider()** (6 connections) — `src/core/Videl.hpp`
+- **.baseHz()** (4 connections) — `src/core/Videl.hpp`
+- **.unitToCycle()** (4 connections) — `src/core/Videl.hpp`
+- **Videl::layout()** (4 connections) — `src/core/Videl.cpp`
+- **Layout** (1 connections)
+- **clk25** (1 connections) — `src/core/Videl.hpp`
+- **cpp** (1 connections) — `src/core/Videl.hpp`
+- **cycles** (1 connections) — `src/core/Videl.hpp`
+- **div** (1 connections) — `src/core/Videl.hpp`
+- **half** (1 connections) — `src/core/Videl.hpp`
+- **hbb** (1 connections) — `src/core/Videl.hpp`
+- **hbe** (1 connections) — `src/core/Videl.hpp`
+- **len** (1 connections) — `src/core/Videl.hpp`
+- **start** (1 connections) — `src/core/Videl.hpp`
+- **uc** (1 connections) — `src/core/Videl.hpp`
+- **units** (1 connections) — `src/core/Videl.hpp`
+- **valid** (1 connections) — `src/core/Videl.hpp`
+- **cyclesPerLine** (1 connections) — `src/core/Videl.hpp`
+- **dbl** (1 connections) — `src/core/Videl.hpp`
+- **displayLines** (1 connections) — `src/core/Videl.hpp`
+- **dispStartLine** (1 connections) — `src/core/Videl.hpp`
+- **fieldHz** (1 connections) — `src/core/Videl.hpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 144](Community_144.md) (3 shared connections)
-- [Community 265](Community_265.md) (1 shared connections)
-- [Community 210](Community_210.md) (1 shared connections)
-- [Community 148](Community_148.md) (1 shared connections)
+- [Community 162](Community_162.md) (8 shared connections)
+- [Community 252](Community_252.md) (6 shared connections)
+- [Community 434](Community_434.md) (3 shared connections)
+- [Community 246](Community_246.md) (2 shared connections)
+- [Community 316](Community_316.md) (1 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
 
 ## Source Files
 
-- `.github/workflows/release.yml`
+- `src/core/Videl.cpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 46 (79%)
+- INFERRED: 12 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

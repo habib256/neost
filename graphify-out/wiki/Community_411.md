@@ -5,18 +5,18 @@
 ## Key Concepts
 
 - **CLAUDE.md** (7 connections) — `CLAUDE.md`
-- **Disquettes & ROM** (2 connections) — `CLAUDE.md`
 - **⭐ Méthode imposée (ordre strict)** (2 connections) — `CLAUDE.md`
 - **Où trouver quoi** (2 connections) — `CLAUDE.md`
 - **Build & run** (1 connections) — `CLAUDE.md`
 - **Conventions non négociables** (1 connections) — `CLAUDE.md`
+- **Disquettes & ROM** (1 connections) — `CLAUDE.md`
 - **Les grades de preuve — à écrire dans le code** (1 connections) — `CLAUDE.md`
 - **Tester = le headless (outil n°1)** (1 connections) — `CLAUDE.md`
 
 ## Relationships
 
-- [Community 508](Community_508.md) (2 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
+- [Community 508](Community_508.md) (1 shared connections)
 
 ## Source Files
 
@@ -24,8 +24,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 8 (80%)
-- INFERRED: 2 (20%)
+- EXTRACTED: 8 (89%)
+- INFERRED: 1 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

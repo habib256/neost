@@ -1,29 +1,52 @@
 # Community 434
 
-> 6 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **.abort()** (5 connections) — `src/core/EmuFiber.hpp`
-- **.switchToFiber()** (4 connections) — `src/core/EmuFiber.hpp`
-- **.resume()** (4 connections) — `src/core/EmuFiber.hpp`
-- **.requestAbort()** (3 connections) — `src/core/EmuFiber.hpp`
-- **.EmuFiber()** (3 connections) — `src/core/EmuFiber.hpp`
-- **function** (1 connections)
+- **LineTiming** (29 connections) — `src/core/Videl.hpp`
+- **.startLine()** (9 connections) — `src/core/Videl.hpp`
+- **.verticalFlags()** (7 connections) — `src/core/Videl.hpp`
+- **.lineIsFrame()** (6 connections) — `src/core/Videl.hpp`
+- **.lineBordersAsFrame()** (5 connections) — `src/core/Videl.hpp`
+- **VIDEL** (4 connections) — `docs/FALCON_BRINGUP.md`
+- **.linePixel()** (3 connections) — `src/core/Videl.hpp`
+- **.linePixels()** (2 connections) — `src/core/Videl.hpp`
+- **clk25** (1 connections) — `src/core/Videl.hpp`
+- **cycles** (1 connections) — `src/core/Videl.hpp`
+- **deEnd** (1 connections) — `src/core/Videl.hpp`
+- **deStart** (1 connections) — `src/core/Videl.hpp`
+- **div** (1 connections) — `src/core/Videl.hpp`
+- **flags** (1 connections) — `src/core/Videl.hpp`
+- **hEnd** (1 connections) — `src/core/Videl.hpp`
+- **hStart** (1 connections) — `src/core/Videl.hpp`
+- **pixDen** (1 connections) — `src/core/Videl.hpp`
+- **pixels** (1 connections) — `src/core/Videl.hpp`
+- **pixNum** (1 connections) — `src/core/Videl.hpp`
+- **start** (1 connections) — `src/core/Videl.hpp`
+- **units** (1 connections) — `src/core/Videl.hpp`
+- **visEnd** (1 connections) — `src/core/Videl.hpp`
+- **visStart** (1 connections) — `src/core/Videl.hpp`
 
 ## Relationships
 
-- [Community 188](Community_188.md) (5 shared connections)
-- [Community 59](Community_59.md) (5 shared connections)
+- [Community 252](Community_252.md) (12 shared connections)
+- [Community 162](Community_162.md) (7 shared connections)
+- [Community 276](Community_276.md) (3 shared connections)
+- [Community 246](Community_246.md) (3 shared connections)
+- [Community 161](Community_161.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.hpp`
+- `docs/FALCON_BRINGUP.md`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (73%)
-- INFERRED: 4 (27%)
+- EXTRACTED: 38 (70%)
+- INFERRED: 16 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

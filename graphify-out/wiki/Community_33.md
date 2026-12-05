@@ -1,56 +1,53 @@
 # Community 33
 
-> 42 nodes
+> 162 nodes
 
 ## Key Concepts
 
-- **MoiraExec_cpp.h** (42 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **u16** (37 connections)
-- **Moira::readRteFrame68020()** (5 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **supportsFrameFormat()** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Moira::execSccEa()** (4 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::readRteFrame68010()** (4 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **u32** (4 connections)
-- **.setSR()** (3 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::execCpBcc()** (3 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::execCpDbcc()** (3 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::execCpGen()** (3 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::execCpScc()** (3 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::execCpTrapcc()** (3 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::execDivWord()** (3 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::execMoveDisp()** (3 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::readRteFrame68000()** (3 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::execBcc()** (2 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::execBitFieldDn()** (2 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::execBitFieldEa()** (2 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::execCas()** (2 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::execChkCmp2()** (2 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::execCinv()** (2 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::execCpRestore()** (2 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::execCpRestoreInvalid()** (2 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::execCpSave()** (2 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- *... and 17 more nodes in this community*
+- **Dsp56001Ops.cpp** (351 connections) — `src/io/Dsp56001Ops.cpp`
+- **.dsp_ccr_update_e_u_n_z()** (206 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_mul56()** (129 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_add56()** (89 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_rnd56()** (67 connections) — `src/io/Dsp56001Core.hpp`
+- **Dsp56001::Core::dsp_macr_m_x0_x0_a()** (6 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_macr_m_x0_x0_b()** (6 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_macr_m_x0_y1_a()** (6 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_macr_m_x0_y1_b()** (6 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_macr_m_x1_x0_a()** (6 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_macr_m_x1_x0_b()** (6 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_macr_m_x1_y0_a()** (6 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_macr_m_x1_y0_b()** (6 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_macr_m_y0_x0_a()** (6 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_macr_m_y0_x0_b()** (6 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_macr_m_y0_y0_a()** (6 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_macr_m_y0_y0_b()** (6 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_macr_m_y1_x1_a()** (6 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_macr_m_y1_x1_b()** (6 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_macr_m_y1_y0_a()** (6 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_macr_m_y1_y0_b()** (6 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_macr_p_x0_x0_a()** (6 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_macr_p_x0_x0_b()** (6 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_macr_p_x0_y1_a()** (6 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_macr_p_x0_y1_b()** (6 connections) — `src/io/Dsp56001Ops.cpp`
+- *... and 137 more nodes in this community*
 
 ## Relationships
 
-- [Community 112](Community_112.md) (6 shared connections)
-- [Community 16](Community_16.md) (4 shared connections)
-- [Community 57](Community_57.md) (3 shared connections)
-- [Community 64](Community_64.md) (2 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
-- [Community 281](Community_281.md) (1 shared connections)
-- [Community 155](Community_155.md) (1 shared connections)
+- [Community 31](Community_31.md) (214 shared connections)
+- [Community 215](Community_215.md) (110 shared connections)
+- [Community 119](Community_119.md) (77 shared connections)
+- [Community 77](Community_77.md) (8 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraExec_cpp.h`
-- `extern/moira/Moira/MoiraTypes.h`
+- `src/io/Dsp56001Core.hpp`
+- `src/io/Dsp56001Ops.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 88 (89%)
-- INFERRED: 11 (11%)
+- EXTRACTED: 1003 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

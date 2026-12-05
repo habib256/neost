@@ -4,30 +4,31 @@
 
 ## Key Concepts
 
-- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
-- **.onJoystickMonitor()** (7 connections) — `src/io/Ikbd.hpp`
-- **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
-- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
-- **.ocfTick()** (5 connections) — `src/io/Ikbd.hpp`
-- **.scheduleKeycodePoll()** (5 connections) — `src/io/Ikbd.hpp`
-- **.keycodeTenths()** (4 connections) — `src/io/Ikbd.hpp`
-- **.addOcfDelay()** (3 connections) — `src/io/Ikbd.hpp`
+- **.serializeState()** (11 connections) — `src/core/Cpu68k.cpp`
+- **.serializeFpu()** (7 connections) — `src/core/Cpu68k.cpp`
+- **.serialize030()** (6 connections) — `src/core/Cpu68k.cpp`
+- **StateArchive** (6 connections)
+- **.serialize040()** (5 connections) — `src/core/Cpu68k.cpp`
+- **.serializeRegisters()** (5 connections) — `src/core/Cpu68k.cpp`
+- **.irqDeliverable()** (2 connections) — `src/core/Cpu68k.cpp`
+- **.is040()** (2 connections) — `src/core/Cpu68k.cpp`
 
 ## Relationships
 
-- [Community 483](Community_483.md) (11 shared connections)
-- [Community 7](Community_7.md) (8 shared connections)
-- [Community 47](Community_47.md) (4 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
+- [Community 9](Community_9.md) (9 shared connections)
+- [Community 283](Community_283.md) (6 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
+- [Community 455](Community_455.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
+- `src/core/Cpu68k.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (46%)
-- INFERRED: 19 (54%)
+- EXTRACTED: 23 (74%)
+- INFERRED: 8 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

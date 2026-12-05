@@ -1,55 +1,67 @@
 # Community 117
 
-> 37 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **Mt32Synth** (30 connections) — `src/audio/Mt32Synth.hpp`
-- **Mt32Synth.cpp** (20 connections) — `src/audio/Mt32Synth.cpp`
-- **.open()** (7 connections) — `src/audio/Mt32Synth.hpp`
-- **loadRom()** (5 connections) — `src/audio/Mt32Synth.cpp`
-- **freeRom()** (4 connections) — `src/audio/Mt32Synth.cpp`
-- **.close()** (3 connections) — `src/audio/Mt32Synth.hpp`
-- **.parse()** (3 connections) — `src/audio/Mt32Synth.hpp`
-- **.byteAt()** (2 connections) — `src/audio/Mt32Synth.hpp`
-- **.clearEvents()** (2 connections) — `src/audio/Mt32Synth.hpp`
-- **.panic()** (2 connections) — `src/audio/Mt32Synth.hpp`
-- **.render()** (2 connections) — `src/audio/Mt32Synth.hpp`
-- **.available()** (2 connections) — `src/audio/Mt32Synth.hpp`
-- **dataBytesFor()** (2 connections) — `src/audio/Mt32Synth.cpp`
-- **ROMImage** (2 connections)
-- **string** (2 connections)
-- **.isOpen()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **Mt32Synth::Mt32Synth()** (1 connections) — `src/audio/Mt32Synth.cpp`
-- **.setGain()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **path** (1 connections)
-- **string** (1 connections)
-- **data_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **error_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **gain_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **got_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **inSysex_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- *... and 12 more nodes in this community*
+- **.liveNow()** (97 connections) — `src/core/Scheduler.hpp`
+- **.cancel()** (48 connections) — `src/core/Scheduler.hpp`
+- **Machine::installSchedulerCallbacks()** (46 connections) — `src/core/Machine.cpp`
+- **.retargetTimerB()** (18 connections) — `src/core/Machine.hpp`
+- **.scheduleFrameEvents()** (15 connections) — `src/core/Machine.hpp`
+- **.onTimerExpire()** (10 connections) — `src/io/Mfp.hpp`
+- **Machine::retimeVidelLine_()** (10 connections) — `src/core/Machine.cpp`
+- **.armTbiEdge()** (9 connections) — `src/core/Machine.hpp`
+- **.onTbiPulseMode()** (9 connections) — `src/core/Machine.hpp`
+- **.hblankAt()** (9 connections) — `src/io/Mfp.hpp`
+- **.setTbiLine()** (9 connections) — `src/io/Mfp.hpp`
+- **Machine::onTbiEdge()** (9 connections) — `src/core/Machine.cpp`
+- **Machine::armDspSlice()** (8 connections) — `src/core/Machine.cpp`
+- **.tbiLevelAt()** (7 connections) — `src/core/Machine.hpp`
+- **.timerBEdgeCycle()** (7 connections) — `src/core/Machine.hpp`
+- **.scheduleSerialRx()** (7 connections) — `src/io/Mfp.hpp`
+- **.scheduleSerialTxHalfBits()** (7 connections) — `src/io/Mfp.hpp`
+- **.Rig()** (7 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **Mfp::onSerialRxEvent()** (7 connections) — `src/io/Mfp.cpp`
+- **.armCrossbar()** (6 connections) — `src/core/Machine.hpp`
+- **.onTimerB()** (5 connections) — `src/core/Machine.hpp`
+- **.frameRelCycle()** (5 connections) — `src/core/Machine.hpp`
+- **Mfp::hblank()** (5 connections) — `src/io/Mfp.cpp`
+- **.tbiTracked()** (5 connections) — `src/io/Mfp.hpp`
+- **MidiAcia::armRxPace()** (5 connections) — `src/io/MidiAcia.cpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 452](Community_452.md) (4 shared connections)
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 104](Community_104.md) (1 shared connections)
-- [Community 22](Community_22.md) (1 shared connections)
-- [Community 173](Community_173.md) (1 shared connections)
-- [Community 256](Community_256.md) (1 shared connections)
+- [Community 6](Community_6.md) (57 shared connections)
+- [Community 10](Community_10.md) (33 shared connections)
+- [Community 7](Community_7.md) (31 shared connections)
+- [Community 13](Community_13.md) (16 shared connections)
+- [Community 142](Community_142.md) (15 shared connections)
+- [Community 19](Community_19.md) (12 shared connections)
+- [Community 161](Community_161.md) (11 shared connections)
+- [Community 25](Community_25.md) (11 shared connections)
+- [Community 125](Community_125.md) (10 shared connections)
+- [Community 37](Community_37.md) (7 shared connections)
+- [Community 5](Community_5.md) (6 shared connections)
+- [Community 27](Community_27.md) (6 shared connections)
 
 ## Source Files
 
-- `src/audio/Mt32Synth.cpp`
-- `src/audio/Mt32Synth.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Scheduler.hpp`
+- `src/io/FalconIde.cpp`
+- `src/io/Ikbd.hpp`
+- `src/io/Mfp.cpp`
+- `src/io/Mfp.hpp`
+- `src/io/MidiAcia.cpp`
+- `tests/machine_timer_b_aer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 59 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 83 (25%)
+- INFERRED: 249 (75%)
 - AMBIGUOUS: 0 (0%)
 
 ---

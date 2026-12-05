@@ -1,49 +1,47 @@
 # Community 132
 
-> 28 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
-- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
-- **.Rig()** (3 connections) — `tests/blitter_rmw_logic.cpp`
-- **.romWord()** (3 connections) — `tests/blitter_rmw_logic.cpp`
-- **.serialize()** (3 connections) — `tests/blitter_rmw_logic.cpp`
-- **.configureCopy()** (2 connections) — `tests/blitter_rmw_logic.cpp`
-- **Blitter** (2 connections)
-- **Bus** (2 connections)
-- **Cpu68k** (2 connections)
-- **Scheduler** (2 connections)
-- **Mfp** (1 connections)
-- **StateArchive** (1 connections)
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **dueCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **events** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **mfp** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **readCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **serviceCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- *... and 3 more nodes in this community*
+- **gstmcu_bench.cpp** (23 connections) — `tools/gstmcu_bench.cpp`
+- **period()** (12 connections) — `tools/gstmcu_bench.cpp`
+- **writeReg()** (8 connections) — `tools/gstmcu_bench.cpp`
+- **glueMain()** (7 connections) — `tools/gstmcu_bench.cpp`
+- **Event** (6 connections) — `tools/gstmcu_bench.cpp`
+- **dtackMain()** (6 connections) — `tools/gstmcu_bench.cpp`
+- **main()** (6 connections) — `tools/gstmcu_bench.cpp`
+- **setupProbe()** (6 connections) — `tools/gstmcu_bench.cpp`
+- **probeAccess()** (5 connections) — `tools/gstmcu_bench.cpp`
+- **waitEn1()** (5 connections) — `tools/gstmcu_bench.cpp`
+- **waitEn2()** (5 connections) — `tools/gstmcu_bench.cpp`
+- **waitVsyncFall()** (5 connections) — `tools/gstmcu_bench.cpp`
+- **write()** (5 connections) — `tools/gstmcu_bench.cpp`
+- **onTick()** (2 connections) — `tools/gstmcu_bench.cpp`
+- **tick()** (2 connections) — `tools/gstmcu_bench.cpp`
+- **vidNow()** (2 connections) — `tools/gstmcu_bench.cpp`
+- **addr** (1 connections) — `tools/gstmcu_bench.cpp`
+- **cycle** (1 connections) — `tools/gstmcu_bench.cpp`
+- **frame** (1 connections) — `tools/gstmcu_bench.cpp`
+- **line** (1 connections) — `tools/gstmcu_bench.cpp`
+- **word** (1 connections) — `tools/gstmcu_bench.cpp`
+- **vste_tb** (1 connections)
+- **vste_tb_024root** (1 connections)
 
 ## Relationships
 
-- [Community 432](Community_432.md) (4 shared connections)
-- [Community 452](Community_452.md) (3 shared connections)
+- [Community 423](Community_423.md) (3 shared connections)
+- [Community 452](Community_452.md) (2 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/blitter_rmw_logic.cpp`
+- `tools/gstmcu_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 59 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

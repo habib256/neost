@@ -33,12 +33,13 @@
 - MoiraTypes.h `EXTRACTED`
 
 ### references
-- .willExecute() `EXTRACTED`
 - .didExecute() `EXTRACTED`
+- .willExecute() `EXTRACTED`
 - InstrInfo `EXTRACTED`
 - Av `EXTRACTED`
 - Moira::dasmFDbcc() `EXTRACTED`
-- Moira::isValidExtMMU() `EXTRACTED`
+- Moira::dasmFMove() `EXTRACTED`
+- Moira::dasmFMovem() `EXTRACTED`
 - Moira::dasmBcc() `EXTRACTED`
 - Moira::dasmBitFieldDn() `EXTRACTED`
 - Moira::dasmCas() `EXTRACTED`
@@ -46,13 +47,12 @@
 - Moira::dasmChk() `EXTRACTED`
 - Moira::dasmChkCmp2() `EXTRACTED`
 - Moira::dasmCpBcc() `EXTRACTED`
+- Moira::dasmCpDbcc() `EXTRACTED`
 - Moira::dasmDivl() `EXTRACTED`
 - Moira::dasmMoves() `EXTRACTED`
 - Moira::dasmMull() `EXTRACTED`
 - Moira::dasmFBcc() `EXTRACTED`
-- Moira::dasmFMove() `EXTRACTED`
 - Moira::dasmFMovecr() `EXTRACTED`
-- Moira::dasmFMovem() `EXTRACTED`
 - *…and 144 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---

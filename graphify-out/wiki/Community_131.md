@@ -1,66 +1,60 @@
 # Community 131
 
-> 31 nodes
+> 68 nodes
 
 ## Key Concepts
 
-- **machineHas68030()** (33 connections) — `src/core/MachineType.hpp`
-- **2. Plan mémoire figé** (17 connections) — `docs/HYPOTHESES_ST.md`
-- **.busFault()** (14 connections) — `src/core/Bus.hpp`
-- **.peek8()** (13 connections) — `src/core/Bus.hpp`
-- **.read8Slow()** (13 connections) — `src/core/Bus.hpp`
-- **.normalizeAddress()** (12 connections) — `src/core/Bus.hpp`
-- **.hostRamPtr()** (11 connections) — `src/core/Bus.hpp`
-- **.read16()** (10 connections) — `src/core/Bus.hpp`
-- **.romWindowSize()** (10 connections) — `src/core/Bus.hpp`
-- **.peekMapped8()** (9 connections) — `src/core/Bus.hpp`
-- **.read8()** (9 connections) — `src/core/Bus.hpp`
-- **.stRamWindowEnd()** (9 connections) — `src/core/Bus.hpp`
-- **Plan mémoire et MMU** (9 connections) — `docs/MAME_DIVERGENCES.md`
-- **.protectedBusCycle()** (8 connections) — `src/core/Bus.hpp`
-- **.write8Slow()** (8 connections) — `src/core/Bus.hpp`
-- **.busFaultN()** (8 connections) — `src/core/Bus.hpp`
-- **.steCartWindow()** (8 connections) — `src/core/Bus.hpp`
-- **.busFaultNSlow()** (7 connections) — `src/core/Bus.hpp`
-- **.steCartRelocated()** (6 connections) — `src/core/Bus.hpp`
-- **.steRomSelectVoid()** (5 connections) — `src/core/Bus.hpp`
-- **Bus, bus error & cartouches de diagnostic** (5 connections) — `docs/IMPLEMENTED.md`
-- **.rdFdc()** (4 connections) — `src/core/Bus.hpp`
-- **.read16Slow()** (4 connections) — `src/core/Bus.hpp`
-- **.read32()** (4 connections) — `src/core/Bus.hpp`
-- **.wrFdc()** (4 connections) — `src/core/Bus.hpp`
-- *... and 6 more nodes in this community*
+- **CdImage** (43 connections) — `src/io/CdImage.hpp`
+- **CdImage.cpp** (30 connections) — `src/io/CdImage.cpp`
+- **Track** (21 connections) — `src/io/CdImage.hpp`
+- **.insert()** (13 connections) — `src/io/CdRom.hpp`
+- **.openCue()** (9 connections) — `src/io/CdImage.hpp`
+- **.open()** (8 connections) — `src/io/CdImage.hpp`
+- **string** (8 connections)
+- **File** (6 connections) — `src/io/CdImage.hpp`
+- **Session** (6 connections) — `src/io/CdImage.hpp`
+- **string** (6 connections)
+- **Mode** (5 connections) — `src/io/CdImage.hpp`
+- **.sessions()** (5 connections) — `src/io/CdImage.hpp`
+- **.path()** (5 connections) — `src/io/CdRom.hpp`
+- **.close()** (4 connections) — `src/io/CdImage.hpp`
+- **.fail()** (4 connections) — `src/io/CdImage.hpp`
+- **.openIso()** (4 connections) — `src/io/CdImage.hpp`
+- **.path()** (4 connections) — `src/io/CdImage.hpp`
+- **.swap()** (4 connections) — `src/io/CdImage.hpp`
+- **words()** (4 connections) — `src/io/CdImage.cpp`
+- **vector** (4 connections)
+- **.catalog()** (3 connections) — `src/io/CdImage.hpp`
+- **.error()** (3 connections) — `src/io/CdImage.hpp`
+- **.rawStored()** (3 connections) — `src/io/CdImage.hpp`
+- **lower()** (3 connections) — `src/io/CdImage.cpp`
+- **parseMsf()** (3 connections) — `src/io/CdImage.cpp`
+- *... and 43 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (23 shared connections)
-- [Community 207](Community_207.md) (17 shared connections)
-- [Community 399](Community_399.md) (15 shared connections)
-- [Community 508](Community_508.md) (12 shared connections)
-- [Community 23](Community_23.md) (8 shared connections)
-- [Community 449](Community_449.md) (5 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 218](Community_218.md) (3 shared connections)
-- [Community 395](Community_395.md) (3 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
-- [Community 152](Community_152.md) (2 shared connections)
-- [Community 173](Community_173.md) (2 shared connections)
+- [Community 53](Community_53.md) (36 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
+- [Community 423](Community_423.md) (2 shared connections)
+- [Community 116](Community_116.md) (2 shared connections)
+- [Community 407](Community_407.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 633](Community_633.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 303](Community_303.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HYPOTHESES_ST.md`
-- `docs/IMPLEMENTED.md`
-- `docs/MAME_DIVERGENCES.md`
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
-- `src/core/MachineType.hpp`
-- `tests/selftest_logic.cpp`
+- `src/io/CdImage.cpp`
+- `src/io/CdImage.hpp`
+- `src/io/CdRom.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 62 (32%)
-- INFERRED: 131 (68%)
+- EXTRACTED: 133 (85%)
+- INFERRED: 23 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

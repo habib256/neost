@@ -1,27 +1,43 @@
 # Community 537
 
-> 6 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **retro_exec_mem_alloc** (6 connections) — `src/libretro/libretro.h`
-- **mode** (1 connections) — `src/libretro/libretro.h`
-- **rw** (1 connections) — `src/libretro/libretro.h`
-- **rx** (1 connections) — `src/libretro/libretro.h`
-- **size** (1 connections) — `src/libretro/libretro.h`
-- **version** (1 connections) — `src/libretro/libretro.h`
+- **ColumnImage** (20 connections) — `src/core/HeatMapView.hpp`
+- **HeatCell** (9 connections) — `src/core/HeatMapView.hpp`
+- **cells** (1 connections) — `src/core/HeatMapView.hpp`
+- **column** (1 connections) — `src/core/HeatMapView.hpp`
+- **dirty0** (1 connections) — `src/core/HeatMapView.hpp`
+- **dirty1** (1 connections) — `src/core/HeatMapView.hpp`
+- **h** (1 connections) — `src/core/HeatMapView.hpp`
+- **pooledX** (1 connections) — `src/core/HeatMapView.hpp`
+- **pooledY** (1 connections) — `src/core/HeatMapView.hpp`
+- **px** (1 connections) — `src/core/HeatMapView.hpp`
+- **w** (1 connections) — `src/core/HeatMapView.hpp`
+- **x0** (1 connections) — `src/core/HeatMapView.hpp`
+- **x1** (1 connections) — `src/core/HeatMapView.hpp`
+- **y0** (1 connections) — `src/core/HeatMapView.hpp`
+- **y1** (1 connections) — `src/core/HeatMapView.hpp`
+- **bg** (1 connections) — `src/core/HeatMapView.hpp`
+- **flags** (1 connections) — `src/core/HeatMapView.hpp`
+- **k** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 114](Community_114.md) (4 shared connections)
+- [Community 141](Community_141.md) (3 shared connections)
+- [Community 91](Community_91.md) (2 shared connections)
+- [Community 236](Community_236.md) (1 shared connections)
+- [Community 224](Community_224.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 28 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

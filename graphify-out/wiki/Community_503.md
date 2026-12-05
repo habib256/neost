@@ -1,26 +1,61 @@
 # Community 503
 
-> 4 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **** (4 connections) — `src/io/IpfImage.hpp`
-- **CELL_0** (1 connections) — `src/io/IpfImage.hpp`
-- **CELL_1** (1 connections) — `src/io/IpfImage.hpp`
-- **CELL_WEAK** (1 connections) — `src/io/IpfImage.hpp`
+- **testStateLost()** (25 connections) — `tests/state_lost_logic.cpp`
+- **state_lost_logic.cpp** (18 connections) — `tests/state_lost_logic.cpp`
+- **hog_rig.hpp** (14 connections) — `tests/hog_rig.hpp`
+- **follow()** (8 connections) — `tests/hog_rig.hpp`
+- **unpark()** (7 connections) — `tests/hog_rig.hpp`
+- **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
+- **park()** (6 connections) — `tests/hog_rig.hpp`
+- **isLoad()** (6 connections) — `tests/state_lost_logic.cpp`
+- **isRollback()** (6 connections) — `tests/state_lost_logic.cpp`
+- **provoke()** (6 connections) — `tests/state_lost_logic.cpp`
+- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
+- **How** (5 connections) — `tests/state_lost_logic.cpp`
+- **.backup()** (5 connections) — `src/core/StateArchive.hpp`
+- **bare()** (5 connections) — `tests/hog_rig.hpp`
+- **boot()** (5 connections) — `tests/hog_rig.hpp`
+- **Machine** (5 connections)
+- **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
+- **LogCapture** (3 connections) — `tests/state_lost_logic.cpp`
+- **.fail()** (3 connections) — `src/core/StateArchive.hpp`
+- **.trial()** (3 connections) — `src/core/StateArchive.hpp`
+- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
+- **resign()** (3 connections) — `tests/hog_rig.hpp`
+- **vector** (3 connections)
+- **StateArchive** (3 connections)
+- **.floppy()** (2 connections) — `tests/state_lost_logic.cpp`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 4](Community_4.md) (1 shared connections)
+- [Community 10](Community_10.md) (10 shared connections)
+- [Community 116](Community_116.md) (6 shared connections)
+- [Community 283](Community_283.md) (5 shared connections)
+- [Community 187](Community_187.md) (4 shared connections)
+- [Community 230](Community_230.md) (4 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 423](Community_423.md) (2 shared connections)
+- [Community 4](Community_4.md) (2 shared connections)
+- [Community 160](Community_160.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/IpfImage.hpp`
+- `src/core/StateArchive.hpp`
+- `tests/hog_rig.hpp`
+- `tests/state_lost_logic.cpp`
+- `tests/state_refusal_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 70 (64%)
+- INFERRED: 39 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

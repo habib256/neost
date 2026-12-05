@@ -1,52 +1,62 @@
 # Community 43
 
-> 39 nodes
+> 58 nodes
 
 ## Key Concepts
 
-- **CrtEffectStack** (45 connections) — `src/gui/CrtEffectStack.h`
-- **.CrtEffectStack()** (2 connections) — `src/gui/CrtEffectStack.h`
-- **.available()** (1 connections) — `src/gui/CrtEffectStack.h`
+- **CrtEffectStack** (51 connections) — `src/gui/CrtEffectStack.h`
+- **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
+- **drawStScreen()** (10 connections) — `src/gui/StScreenView.cpp`
+- **drawCrtControls()** (8 connections) — `src/gui/CrtUi.cpp`
+- **drawStKiosk()** (8 connections) — `src/gui/StScreenView.cpp`
+- **CrtUi.cpp** (8 connections) — `src/gui/CrtUi.cpp`
+- **.process()** (5 connections) — `src/gui/CrtEffectStack.h`
+- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
+- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
+- **drawCrtSettings()** (4 connections) — `src/gui/CrtUi.cpp`
+- **.createTextures()** (3 connections) — `src/gui/CrtEffectStack.h`
+- **.activeLeft()** (3 connections) — `src/core/Shifter.hpp`
+- **.lastError()** (3 connections) — `src/gui/CrtEffectStack.h`
+- **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
+- **App** (3 connections)
+- **GlScreen** (3 connections)
+- **string** (2 connections)
+- **App** (2 connections)
+- **.initialize()** (1 connections) — `src/gui/CrtEffectStack.h`
+- **.CrtEffectStack()** (1 connections) — `src/gui/CrtEffectStack.h`
+- **.operator=()** (1 connections) — `src/gui/CrtEffectStack.h`
 - **.outputHeight()** (1 connections) — `src/gui/CrtEffectStack.h`
 - **.outputWidth()** (1 connections) — `src/gui/CrtEffectStack.h`
+- **string** (1 connections)
 - **errorMsg** (1 connections) — `src/gui/CrtEffectStack.h`
-- **failedH** (1 connections) — `src/gui/CrtEffectStack.h`
-- **failedW** (1 connections) — `src/gui/CrtEffectStack.h`
-- **fbo** (1 connections) — `src/gui/CrtEffectStack.h`
-- **firstFrame** (1 connections) — `src/gui/CrtEffectStack.h`
-- **initialized** (1 connections) — `src/gui/CrtEffectStack.h`
-- **outH** (1 connections) — `src/gui/CrtEffectStack.h`
-- **outputTex** (1 connections) — `src/gui/CrtEffectStack.h`
-- **outW** (1 connections) — `src/gui/CrtEffectStack.h`
-- **params** (1 connections) — `src/gui/CrtEffectStack.h`
-- **pingPongIdx** (1 connections) — `src/gui/CrtEffectStack.h`
-- **program** (1 connections) — `src/gui/CrtEffectStack.h`
-- **ready** (1 connections) — `src/gui/CrtEffectStack.h`
-- **uBarrel** (1 connections) — `src/gui/CrtEffectStack.h`
-- **uBrightness** (1 connections) — `src/gui/CrtEffectStack.h`
-- **uCenterLighting** (1 connections) — `src/gui/CrtEffectStack.h`
-- **uContrast** (1 connections) — `src/gui/CrtEffectStack.h`
-- **uHue** (1 connections) — `src/gui/CrtEffectStack.h`
-- **uLuminanceGain** (1 connections) — `src/gui/CrtEffectStack.h`
-- **uOutSize** (1 connections) — `src/gui/CrtEffectStack.h`
-- *... and 14 more nodes in this community*
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 223](Community_223.md) (2 shared connections)
-- [Community 615](Community_615.md) (2 shared connections)
+- [Community 4](Community_4.md) (8 shared connections)
+- [Community 129](Community_129.md) (4 shared connections)
+- [Community 538](Community_538.md) (4 shared connections)
+- [Community 223](Community_223.md) (3 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 508](Community_508.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
+- [Community 455](Community_455.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 329](Community_329.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
 
 ## Source Files
 
+- `src/core/Shifter.hpp`
 - `src/gui/CrtEffectStack.h`
+- `src/gui/CrtUi.cpp`
+- `src/gui/StScreenView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 82 (80%)
+- INFERRED: 21 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

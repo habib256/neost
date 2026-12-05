@@ -1,29 +1,52 @@
 # Community 529
 
-> 6 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **testGemdosDirectoryEntries()** (5 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **Checks** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **.equal()** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **main()** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **count** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **failures** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **Act** (22 connections) — `src/libretro/InputMap.hpp`
+- **Bind** (13 connections) — `src/libretro/InputMap.hpp`
+- **defaultBind()** (7 connections) — `src/libretro/InputMap.cpp`
+- **bindOf()** (4 connections) — `src/libretro/InputMap.cpp`
+- **keyBind()** (3 connections) — `src/libretro/InputMap.cpp`
+- **Auto** (1 connections) — `src/libretro/InputMap.hpp`
+- **AutoFire** (1 connections) — `src/libretro/InputMap.hpp`
+- **Down** (1 connections) — `src/libretro/InputMap.hpp`
+- **Fire** (1 connections) — `src/libretro/InputMap.hpp`
+- **Help** (1 connections) — `src/libretro/InputMap.hpp`
+- **Jag** (1 connections) — `src/libretro/InputMap.hpp`
+- **Key** (1 connections) — `src/libretro/InputMap.hpp`
+- **Left** (1 connections) — `src/libretro/InputMap.hpp`
+- **MouseL** (1 connections) — `src/libretro/InputMap.hpp`
+- **MouseR** (1 connections) — `src/libretro/InputMap.hpp`
+- **NextDisk** (1 connections) — `src/libretro/InputMap.hpp`
+- **None** (1 connections) — `src/libretro/InputMap.hpp`
+- **Osk** (1 connections) — `src/libretro/InputMap.hpp`
+- **PrevDisk** (1 connections) — `src/libretro/InputMap.hpp`
+- **Right** (1 connections) — `src/libretro/InputMap.hpp`
+- **SwapPorts** (1 connections) — `src/libretro/InputMap.hpp`
+- **Turbo** (1 connections) — `src/libretro/InputMap.hpp`
+- **Up** (1 connections) — `src/libretro/InputMap.hpp`
+- **act** (1 connections) — `src/libretro/InputMap.hpp`
+- **arg** (1 connections) — `src/libretro/InputMap.hpp`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (3 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 425](Community_425.md) (6 shared connections)
+- [Community 596](Community_596.md) (4 shared connections)
+- [Community 616](Community_616.md) (2 shared connections)
+- [Community 452](Community_452.md) (2 shared connections)
+- [Community 661](Community_661.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_directory_entries_logic.cpp`
+- `src/libretro/InputMap.cpp`
+- `src/libretro/InputMap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 42 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

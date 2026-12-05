@@ -1,26 +1,43 @@
 # Community 555
 
-> 5 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Kind** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **FINITE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **INF** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **NaN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **EnvOverrides** (9 connections) — `src/gui/AppConfig.hpp`
+- **MidiInDev** (9 connections) — `src/gui/AppConfig.hpp`
+- **MidiOutDev** (6 connections) — `src/gui/AppConfig.hpp`
+- **string** (4 connections)
+- **vector** (2 connections)
+- **channel** (1 connections) — `src/gui/AppConfig.hpp`
+- **name** (1 connections) — `src/gui/AppConfig.hpp`
+- **uid** (1 connections) — `src/gui/AppConfig.hpp`
+- **zones** (1 connections) — `src/gui/AppConfig.hpp`
+- **channels** (1 connections) — `src/gui/AppConfig.hpp`
+- **name** (1 connections) — `src/gui/AppConfig.hpp`
+- **uid** (1 connections) — `src/gui/AppConfig.hpp`
+- **acsi** (1 connections) — `src/gui/AppConfig.hpp`
+- **gemdos** (1 connections) — `src/gui/AppConfig.hpp`
+- **savedAcsi** (1 connections) — `src/gui/AppConfig.hpp`
+- **savedCart** (1 connections) — `src/gui/AppConfig.hpp`
+- **savedGemdos** (1 connections) — `src/gui/AppConfig.hpp`
 
 ## Relationships
 
-- [Community 197](Community_197.md) (1 shared connections)
+- [Community 21](Community_21.md) (4 shared connections)
+- [Community 11](Community_11.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 314](Community_314.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FpuEnv.cpp`
+- `src/gui/AppConfig.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 26 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

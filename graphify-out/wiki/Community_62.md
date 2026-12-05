@@ -1,40 +1,43 @@
 # Community 62
 
-> 34 nodes
+> 25 nodes
 
 ## Key Concepts
 
 - **Rig** (28 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **testStxRawTrackOverlay()** (11 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **checkDump()** (10 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **writeSector()** (9 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.data()** (7 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.reg()** (7 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **Checks** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.data()** (5 connections) — `tests/stx_raw_track_overlay_logic.cpp`
 - **.read()** (5 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.equal()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.finish()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
 - **.mode()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.armIndex()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
 - **.select()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **main()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
 - **.address()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.advance()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.irq()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.next()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.pending()** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.Rig()** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **count** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **failures** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
 - **Bus** (1 connections)
 - **Fdc** (1 connections)
 - **Mfp** (1 connections)
-- *... and 9 more nodes in this community*
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **live** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **psg** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **sched** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (12 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 80](Community_80.md) (5 shared connections)
+- [Community 186](Community_186.md) (4 shared connections)
+- [Community 142](Community_142.md) (3 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
 
 ## Source Files
 
@@ -42,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 69 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 38 (78%)
+- INFERRED: 11 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,27 +4,26 @@
 
 ## Key Concepts
 
-- **Av** (9 connections) — `extern/moira/Moira/StrWriter.h`
-- **Mode** (2 connections)
-- **ext1** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **I** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **M** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **S** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **Checks** (5 connections) — `tests/stx_sector_dam_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.equal()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **count** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **failures** (1 connections) — `tests/stx_sector_dam_logic.cpp`
 
 ## Relationships
 
-- [Community 109](Community_109.md) (2 shared connections)
-- [Community 0](Community_0.md) (1 shared connections)
-- [Community 497](Community_497.md) (1 shared connections)
-- [Community 169](Community_169.md) (1 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/StrWriter.h`
+- `tests/stx_sector_dam_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

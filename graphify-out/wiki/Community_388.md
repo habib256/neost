@@ -1,29 +1,48 @@
 # Community 388
 
-> 5 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **steps** (6 connections) — `.github/workflows/release.yml`
-- **raspberry** (5 connections) — `.github/workflows/release.yml`
-- **needs** (1 connections) — `.github/workflows/release.yml`
-- **runs-on** (1 connections) — `.github/workflows/release.yml`
-- **timeout-minutes** (1 connections) — `.github/workflows/release.yml`
+- **HeatPending** (29 connections) — `src/gui/HeatMapWindowState.hpp`
+- **string** (2 connections)
+- **clear** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **collapse** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **dockTo** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **exportPath** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **fh** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **fit** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **floatWin** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **freeze** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **fw** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **fx** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **fy** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **gotoText** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **haveExport** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **haveGoto** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **haveRange** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **haveSelect** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **nav** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **open** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **rangeA** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **rangeB** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **resize** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **rh** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **rw** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 144](Community_144.md) (3 shared connections)
-- [Community 265](Community_265.md) (1 shared connections)
-- [Community 210](Community_210.md) (1 shared connections)
-- [Community 148](Community_148.md) (1 shared connections)
+- [Community 60](Community_60.md) (2 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 
 ## Source Files
 
-- `.github/workflows/release.yml`
+- `src/gui/HeatMapWindowState.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 30 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

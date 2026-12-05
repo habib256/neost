@@ -1,35 +1,50 @@
 # Community 421
 
-> 8 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
-- **.rdStePads()** (3 connections) — `src/core/Bus.hpp`
-- **.wrMfp()** (3 connections) — `src/core/Bus.hpp`
-- **Bus errors et décodage IO** (2 connections) — `docs/MAME_DIVERGENCES.md`
-- **MFP 68901, RTC RP5C15, YM2149 — survol** (2 connections) — `docs/MAME_DIVERGENCES.md`
-- **Blitter** (1 connections) — `docs/MAME_DIVERGENCES.md`
-- **SCC Z85C30 (Mega STE)** (1 connections) — `docs/MAME_DIVERGENCES.md`
-- **Écarts qu'une source de rang supérieur tranche** (1 connections) — `docs/MAME_DIVERGENCES.md`
+- **SpinKey** (26 connections) — `src/io/Dsp56001Core.hpp`
+- **Dsp56001::Core::spinKey()** (2 connections) — `src/io/Dsp56001.cpp`
+- **agu_move_indirect_instr** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **agu_pipeline_reg** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **agu_pipeline_val** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **bootMapDelay** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **bootMapped** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **bootMapTarget** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **hostport** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **hreqLine** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **interrupt_edgetriggered_mask** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **interrupt_enable** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **interrupt_instr_fetch** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **interrupt_IplToRaise** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **interrupt_mask** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **interrupt_mask_level** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **interrupt_pipeline_count** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **interrupt_save_pc** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **interrupt_state** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **interrupt_status** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **loop_rep** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **pc** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **pc_on_rep** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **periph** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **registers** (1 connections) — `src/io/Dsp56001Core.hpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 207](Community_207.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 31](Community_31.md) (1 shared connections)
+- [Community 77](Community_77.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/MAME_DIVERGENCES.md`
-- `src/core/Bus.hpp`
+- `src/io/Dsp56001.cpp`
+- `src/io/Dsp56001Core.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (86%)
-- INFERRED: 2 (14%)
+- EXTRACTED: 27 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

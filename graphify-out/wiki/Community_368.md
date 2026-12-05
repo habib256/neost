@@ -1,35 +1,49 @@
 # Community 368
 
-> 12 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **opendst_memdiff.py** (9 connections) — `tools/opendst_memdiff.py`
-- **main()** (7 connections) — `tools/opendst_memdiff.py`
-- **Server** (6 connections) — `tools/opendst_memdiff.py`
-- **runs()** (3 connections) — `tools/opendst_memdiff.py`
-- **.cmd()** (3 connections) — `tools/opendst_memdiff.py`
-- **.dump()** (3 connections) — `tools/opendst_memdiff.py`
-- **parse_hex()** (2 connections) — `tools/opendst_memdiff.py`
-- **read_word()** (2 connections) — `tools/opendst_memdiff.py`
-- **.close()** (2 connections) — `tools/opendst_memdiff.py`
-- **.__init__()** (1 connections) — `tools/opendst_memdiff.py`
-- **Image mémoire [start, start+length) par tranches de 4 Ko.** (1 connections) — `tools/opendst_memdiff.py`
-- **Adresses triées → plages contiguës [(début, fin)].** (1 connections) — `tools/opendst_memdiff.py`
+- **PlayerOptions** (12 connections) — `src/libretro/PlayerOptions.hpp`
+- **AspectInput** (9 connections) — `src/libretro/Aspect.hpp`
+- **AspectMode** (5 connections) — `src/libretro/Aspect.hpp`
+- **DriveB** (4 connections) — `src/libretro/PlayerOptions.hpp`
+- **VideoStd** (4 connections) — `src/libretro/PlayerOptions.hpp`
+- **stAspect()** (4 connections) — `src/libretro/Aspect.cpp`
+- **Aspect.hpp** (4 connections) — `src/libretro/Aspect.hpp`
+- **Aspect.cpp** (3 connections) — `src/libretro/Aspect.cpp`
+- **tvPixelAspect()** (2 connections) — `src/libretro/Aspect.cpp`
+- **bufferH** (1 connections) — `src/libretro/Aspect.hpp`
+- **bufferW** (1 connections) — `src/libretro/Aspect.hpp`
+- **cpuHz** (1 connections) — `src/libretro/Aspect.hpp`
+- **rectH** (1 connections) — `src/libretro/Aspect.hpp`
+- **rectW** (1 connections) — `src/libretro/Aspect.hpp`
+- **sixtyHz** (1 connections) — `src/libretro/Aspect.hpp`
+- **stFamily** (1 connections) — `src/libretro/Aspect.hpp`
+- **Monitor** (1 connections) — `src/libretro/Aspect.hpp`
+- **Tv** (1 connections) — `src/libretro/Aspect.hpp`
+- **aspect** (1 connections) — `src/libretro/PlayerOptions.hpp`
+- **discardWrites** (1 connections) — `src/libretro/PlayerOptions.hpp`
+- **dmaGain** (1 connections) — `src/libretro/PlayerOptions.hpp`
+- **Empty** (1 connections) — `src/libretro/PlayerOptions.hpp`
+- **Next** (1 connections) — `src/libretro/PlayerOptions.hpp`
+- **Off** (1 connections) — `src/libretro/PlayerOptions.hpp`
+- **fastBoot** (1 connections) — `src/libretro/PlayerOptions.hpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 30](Community_30.md) (3 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 306](Community_306.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/opendst_memdiff.py`
+- `src/libretro/Aspect.cpp`
+- `src/libretro/Aspect.hpp`
+- `src/libretro/PlayerOptions.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
+- EXTRACTED: 36 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

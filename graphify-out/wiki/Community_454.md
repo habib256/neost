@@ -1,30 +1,48 @@
 # Community 454
 
-> 6 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **** (8 connections) — `src/io/StePads.hpp`
-- **DOWN** (1 connections) — `src/io/StePads.hpp`
-- **FIRE** (1 connections) — `src/io/StePads.hpp`
-- **LEFT** (1 connections) — `src/io/StePads.hpp`
-- **RIGHT** (1 connections) — `src/io/StePads.hpp`
-- **UP** (1 connections) — `src/io/StePads.hpp`
+- **Tt** (15 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **testTtScsiOverlay()** (9 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.reg()** (8 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **Bytes** (8 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.read()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.command()** (6 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.write()** (5 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.finish()** (5 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.out()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.save()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.load()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.in()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **readAll()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **writeAll()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **sector()** (3 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **path** (3 connections)
+- **check()** (2 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **initializer_list** (1 connections)
+- **unique_ptr** (1 connections)
+- **Machine** (1 connections)
+- **based** (1 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **m** (1 connections) — `tests/tt_scsi_overlay_logic.cpp`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 106](Community_106.md) (1 shared connections)
+- [Community 116](Community_116.md) (7 shared connections)
+- [Community 695](Community_695.md) (2 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StePads.hpp`
+- `tests/tt_scsi_overlay_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 52 (91%)
+- INFERRED: 5 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

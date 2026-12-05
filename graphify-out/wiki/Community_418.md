@@ -1,41 +1,35 @@
 # Community 418
 
-> 16 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Rig** (13 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **testIkbdMouseMonitor()** (10 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.due()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **main()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.data()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **initializer_list** (2 connections)
-- **.Rig()** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
+- **Rig** (11 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **.start()** (2 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **.due()** (2 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **Bus** (1 connections)
+- **DmaSound** (1 connections)
 - **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **bus** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **live** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **scheduler** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **sound** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (4 shared connections)
-- [Community 41](Community_41.md) (3 shared connections)
-- [Community 77](Community_77.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_mouse_monitor_logic.cpp`
+- `tests/dmasound_microwire_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (93%)
-- INFERRED: 2 (7%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

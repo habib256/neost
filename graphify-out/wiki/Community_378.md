@@ -1,43 +1,48 @@
 # Community 378
 
-> 7 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **.loadTos()** (15 connections) — `src/core/Bus.hpp`
-- **.loadCart()** (6 connections) — `src/core/Bus.hpp`
-- **.loadCart()** (6 connections) — `src/core/Machine.hpp`
-- **tosImageBase()** (4 connections) — `src/core/MachineType.hpp`
-- **.seedResetVectors()** (2 connections) — `src/core/Bus.hpp`
-- **string** (2 connections)
-- **2026-11-18 — Web : save-states, TOS déposé, capture d'écran** (2 connections) — `CHANGELOG.md`
+- **Reg** (31 connections) — `src/io/Isp1160.hpp`
+- **HCATLBUFLEN** (1 connections) — `src/io/Isp1160.hpp`
+- **HCATLPORT** (1 connections) — `src/io/Isp1160.hpp`
+- **HCBUFSTAT** (1 connections) — `src/io/Isp1160.hpp`
+- **HCCHIPID** (1 connections) — `src/io/Isp1160.hpp`
+- **HCCMDSTAT** (1 connections) — `src/io/Isp1160.hpp`
+- **HCCONTROL** (1 connections) — `src/io/Isp1160.hpp`
+- **HCDMACFG** (1 connections) — `src/io/Isp1160.hpp`
+- **HCFMINTVL** (1 connections) — `src/io/Isp1160.hpp`
+- **HCFMNUM** (1 connections) — `src/io/Isp1160.hpp`
+- **HCFMREM** (1 connections) — `src/io/Isp1160.hpp`
+- **HCHWCFG** (1 connections) — `src/io/Isp1160.hpp`
+- **HCINTDIS** (1 connections) — `src/io/Isp1160.hpp`
+- **HCINTENB** (1 connections) — `src/io/Isp1160.hpp`
+- **HCINTSTAT** (1 connections) — `src/io/Isp1160.hpp`
+- **HCITLBUFLEN** (1 connections) — `src/io/Isp1160.hpp`
+- **HCITLPORT** (1 connections) — `src/io/Isp1160.hpp`
+- **HCLSTHRESH** (1 connections) — `src/io/Isp1160.hpp`
+- **HCRDITL0LEN** (1 connections) — `src/io/Isp1160.hpp`
+- **HCRDITL1LEN** (1 connections) — `src/io/Isp1160.hpp`
+- **HCREVISION** (1 connections) — `src/io/Isp1160.hpp`
+- **HCRHDESCA** (1 connections) — `src/io/Isp1160.hpp`
+- **HCRHDESCB** (1 connections) — `src/io/Isp1160.hpp`
+- **HCRHPORT1** (1 connections) — `src/io/Isp1160.hpp`
+- **HCRHPORT2** (1 connections) — `src/io/Isp1160.hpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 508](Community_508.md) (7 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 207](Community_207.md) (2 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
-- [Community 131](Community_131.md) (2 shared connections)
-- [Community 417](Community_417.md) (1 shared connections)
-- [Community 173](Community_173.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 487](Community_487.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 45](Community_45.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Bus.hpp`
-- `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
+- `src/io/Isp1160.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (42%)
-- INFERRED: 18 (58%)
+- EXTRACTED: 31 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

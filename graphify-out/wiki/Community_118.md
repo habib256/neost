@@ -1,13 +1,10 @@
 # Community 118
 
-> 9 nodes
+> 6 nodes
 
 ## Key Concepts
 
 - **Rig** (7 connections) — `tests/blitter_reset_retention_logic.cpp`
-- **testBlitterResetRetention()** (4 connections) — `tests/blitter_reset_retention_logic.cpp`
-- **main()** (2 connections) — `tests/blitter_reset_retention_logic.cpp`
-- **.transfer()** (2 connections) — `tests/blitter_reset_retention_logic.cpp`
 - **.Rig()** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
 - **Blitter** (1 connections)
 - **Bus** (1 connections)
@@ -16,8 +13,8 @@
 
 ## Relationships
 
-- [Community 452](Community_452.md) (3 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
 
 ## Source Files
 
@@ -25,8 +22,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 11 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

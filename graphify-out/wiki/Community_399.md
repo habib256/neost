@@ -1,57 +1,58 @@
 # Community 399
 
-> 19 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **.mmuTranslate()** (22 connections) — `src/core/Bus.hpp`
-- **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
-- **.rebuildMmuCache()** (8 connections) — `src/core/Bus.hpp`
-- **ramBanks()** (8 connections) — `src/core/Bus.cpp`
-- **mmuBank0Size()** (7 connections) — `src/core/Bus.cpp`
-- **.ramSpaceRead8()** (6 connections) — `src/core/Bus.hpp`
-- **.ramCycleMask()** (6 connections) — `src/core/Bus.hpp`
-- **Performance du cœur : ~2,4× sur la même machine, à sortie octet-identique (2026-08-02)** (6 connections) — `CHANGELOG.md`
-- **.ramCycleRead16Slow()** (5 connections) — `src/core/Bus.hpp`
-- **mmuFastLimit_** (5 connections) — `src/core/Bus.hpp`
-- **Écarts voulus — ne pas réaligner** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Types de machine & mémoire** (5 connections) — `docs/IMPLEMENTED.md`
-- **.videoRead16At()** (4 connections) — `src/core/Bus.hpp`
-- **.ramCycleRead16()** (4 connections) — `src/core/Bus.hpp`
-- **.ramCycleRead8()** (4 connections) — `src/core/Bus.hpp`
-- **.ramCycleWrite8()** (4 connections) — `src/core/Bus.hpp`
-- **mmuConfSize()** (4 connections) — `src/core/Bus.cpp`
-- **.mmuConfNow()** (3 connections) — `src/core/Bus.hpp`
-- **Audit doc↔code, compteur vidéo 22 bits, `$FF8261`/res 3, repos GPIP matériel, RAM 2,5 Mo (2026-10-20)** (2 connections) — `CHANGELOG.md`
+- **run_falcon_dsp.py** (40 connections) — `tools/run_falcon_dsp.py`
+- **D56** (28 connections) — `tools/run_falcon_dsp.py`
+- **main()** (20 connections) — `tools/run_falcon_dsp.py`
+- **dsp_misc()** (13 connections) — `tools/run_falcon_dsp.py`
+- **.label()** (12 connections) — `tools/run_falcon_dsp.py`
+- **dsp_ssi()** (12 connections) — `tools/run_falcon_sound.py`
+- **.alu()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.jmp()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.wait()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_burst()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_emit()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p1()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p2()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p3()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p4()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_sum()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.to_htx()** (10 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p5()** (10 connections) — `tools/run_falcon_dsp.py`
+- **.from_hrx()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.movei()** (7 connections) — `tools/run_falcon_dsp.py`
+- **.do()** (6 connections) — `tools/run_falcon_dsp.py`
+- **check_load()** (5 connections) — `tools/run_falcon_dsp.py`
+- **check_streams()** (4 connections) — `tools/run_falcon_dsp.py`
+- **.here()** (4 connections) — `tools/run_falcon_dsp.py`
+- **run_case()** (4 connections) — `tools/run_falcon_dsp.py`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 131](Community_131.md) (15 shared connections)
-- [Community 14](Community_14.md) (11 shared connections)
-- [Community 207](Community_207.md) (8 shared connections)
-- [Community 508](Community_508.md) (5 shared connections)
-- [Community 492](Community_492.md) (2 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 395](Community_395.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 267](Community_267.md) (15 shared connections)
+- [Community 648](Community_648.md) (11 shared connections)
+- [Community 605](Community_605.md) (6 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 247](Community_247.md) (3 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 582](Community_582.md) (2 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
-- `src/core/MachineType.hpp`
+- `tools/run_falcon_dsp.py`
+- `tools/run_falcon_sound.py`
 
 ## Audit Trail
 
-- EXTRACTED: 44 (51%)
-- INFERRED: 43 (49%)
+- EXTRACTED: 97 (53%)
+- INFERRED: 86 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

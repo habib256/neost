@@ -1,57 +1,57 @@
 # Community 149
 
-> 30 nodes
+> 68 nodes
 
 ## Key Concepts
 
-- **MMU** (16 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **MmuReg** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **MMU.h** (8 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **MMUModel** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **MMU030.h** (7 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **optional** (6 connections)
-- **.peek()** (5 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **.translate()** (5 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **MMU040.h** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.getModel()** (2 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **.isEnabled()** (2 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **.MMU()** (2 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **.setModel()** (2 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **u32** (2 connections)
-- **u8** (2 connections)
-- **.isPresent()** (1 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **.reset()** (1 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **CRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **MMUSR** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **SRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TC** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TT0** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TT1** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **Moira** (1 connections)
-- **mmu030** (1 connections) — `extern/moira/Moira/MMU/MMU.h`
-- *... and 5 more nodes in this community*
+- **run_falcon_video.py** (34 connections) — `tools/run_falcon_video.py`
+- **compare_screenshot.py** (23 connections) — `tools/compare_screenshot.py`
+- **main()** (15 connections) — `tools/run_falcon_video.py`
+- **_read_ppm()** (14 connections) — `tools/compare_screenshot.py`
+- **check_vscan()** (9 connections) — `tools/run_falcon_video.py`
+- **_load_image()** (8 connections) — `tools/compare_screenshot.py`
+- **check_scan()** (8 connections) — `tools/run_falcon_video.py`
+- **program()** (8 connections) — `tools/run_falcon_video.py`
+- **raster_program()** (8 connections) — `tools/run_falcon_video.py`
+- **scan_program()** (8 connections) — `tools/run_falcon_video.py`
+- **compare()** (7 connections) — `tools/compare_screenshot.py`
+- **check_raster()** (7 connections) — `tools/run_falcon_video.py`
+- **expected()** (7 connections) — `tools/run_falcon_video.py`
+- **image_bytes()** (7 connections) — `tools/run_falcon_video.py`
+- **palette_rgb()** (7 connections) — `tools/run_falcon_video.py`
+- **raster_color()** (7 connections) — `tools/run_falcon_video.py`
+- **vscan_program()** (7 connections) — `tools/run_falcon_video.py`
+- **find_active()** (6 connections) — `tools/run_falcon_video.py`
+- **index_at()** (6 connections) — `tools/run_falcon_video.py`
+- **parse_p6()** (5 connections) — `tools/check_ppm_nonuniform.py`
+- **_align_buffer()** (5 connections) — `tools/compare_screenshot.py`
+- **main()** (5 connections) — `tools/compare_screenshot.py`
+- **check_ppm_nonuniform.py** (5 connections) — `tools/check_ppm_nonuniform.py`
+- **_read_png()** (4 connections) — `tools/compare_screenshot.py`
+- **raster_image()** (4 connections) — `tools/run_falcon_video.py`
+- *... and 43 more nodes in this community*
 
 ## Relationships
 
-- [Community 229](Community_229.md) (3 shared connections)
-- [Community 57](Community_57.md) (3 shared connections)
-- [Community 284](Community_284.md) (2 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 155](Community_155.md) (1 shared connections)
-- [Community 217](Community_217.md) (1 shared connections)
-- [Community 495](Community_495.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 18](Community_18.md) (12 shared connections)
+- [Community 26](Community_26.md) (7 shared connections)
+- [Community 3](Community_3.md) (7 shared connections)
+- [Community 247](Community_247.md) (6 shared connections)
+- [Community 459](Community_459.md) (3 shared connections)
+- [Community 100](Community_100.md) (3 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 30](Community_30.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MMU/MMU.h`
-- `extern/moira/Moira/MMU/MMU030.h`
-- `extern/moira/Moira/MMU/MMU040.h`
+- `tools/check_ppm_nonuniform.py`
+- `tools/compare_screenshot.py`
+- `tools/run_falcon_video.py`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 174 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -6,9 +6,9 @@
 
 - **make_appimage.sh** (4 connections) — `packaging/linux/make_appimage.sh`
 - **fetch_verified()** (4 connections) — `packaging/linux/make_appimage.sh`
+- **make_appimage.sh script** (4 connections) — `packaging/linux/make_appimage.sh`
 - **fetch_extract()** (3 connections) — `packaging/linux/make_appimage.sh`
-- **make_appimage.sh script** (3 connections) — `packaging/linux/make_appimage.sh`
-- **sha256_of()** (2 connections) — `packaging/linux/make_appimage.sh`
+- **sha256_of()** (3 connections) — `packaging/linux/make_appimage.sh`
 
 ## Relationships
 
@@ -20,7 +20,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

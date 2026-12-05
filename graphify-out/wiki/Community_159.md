@@ -1,19 +1,11 @@
 # Community 159
 
-> 17 nodes
+> 9 nodes
 
 ## Key Concepts
 
 - **Rig** (10 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **ikbd_irq_timing_logic.cpp** (7 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **testIkbdIrqTiming()** (5 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **Checks** (4 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **.equal()** (2 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **main()** (2 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **.run()** (2 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **.Rig()** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **count** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **failures** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **.run()** (3 connections) — `tests/ikbd_irq_timing_logic.cpp`
 - **Ikbd** (1 connections)
 - **Mfp** (1 connections)
 - **Scheduler** (1 connections)
@@ -24,8 +16,10 @@
 
 ## Relationships
 
-- [Community 452](Community_452.md) (3 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 401](Community_401.md) (1 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
@@ -33,8 +27,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 22 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 10 (83%)
+- INFERRED: 2 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

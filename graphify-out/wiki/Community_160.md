@@ -1,57 +1,75 @@
 # Community 160
 
-> 33 nodes
+> 76 nodes
 
 ## Key Concepts
 
-- **Rewind** (23 connections) — `src/core/Rewind.hpp`
+- **main()** (97 connections) — `src/headless/main_headless.cpp`
+- **runDueFrames()** (33 connections) — `src/gui/AppLoop.cpp`
+- **Rewind** (29 connections) — `src/core/Rewind.hpp`
+- **mixEmulatedFrame()** (20 connections) — `src/core/AudioMix.cpp`
+- **.onFrame()** (16 connections) — `src/core/Rewind.hpp`
+- **.stepBack()** (16 connections) — `src/core/Rewind.hpp`
+- **.blocker()** (15 connections) — `src/core/Rewind.hpp`
+- **testMediaState()** (12 connections) — `tests/libretro_frontier_logic.cpp`
 - **Rewind.cpp** (11 connections) — `src/core/Rewind.cpp`
+- **.setEnabled()** (8 connections) — `src/core/Rewind.hpp`
+- **FrameMixBuffers** (7 connections) — `src/core/AudioMix.hpp`
 - **Snap** (7 connections) — `src/core/Rewind.hpp`
-- **.onFrame()** (7 connections) — `src/core/Rewind.hpp`
-- **.stepBack()** (7 connections) — `src/core/Rewind.hpp`
-- **.blocker()** (5 connections) — `src/core/Rewind.hpp`
-- **.bytes()** (4 connections) — `src/core/Rewind.hpp`
-- **.trim()** (4 connections) — `src/core/Rewind.hpp`
-- **.setEnabled()** (3 connections) — `src/core/Rewind.hpp`
-- **.count()** (3 connections) — `src/core/Rewind.hpp`
-- **.setBudget()** (3 connections) — `src/core/Rewind.hpp`
-- **Machine** (3 connections)
-- **size_t** (3 connections)
-- **.clear()** (2 connections) — `src/core/Rewind.hpp`
-- **.setInterval()** (2 connections) — `src/core/Rewind.hpp`
-- **.fail()** (2 connections) — `src/core/StateArchive.hpp`
-- **set** (2 connections)
-- **.enabled()** (1 connections) — `src/core/Rewind.hpp`
-- **.taken()** (1 connections) — `src/core/Rewind.hpp`
-- **size_t** (1 connections)
-- **string** (1 connections)
-- **deque** (1 connections)
-- **MediaCopy** (1 connections)
-- **shared_ptr** (1 connections)
-- **budget_** (1 connections) — `src/core/Rewind.hpp`
-- *... and 8 more nodes in this community*
+- **.tryPop()** (7 connections) — `src/audio/MidiInHost.hpp`
+- **App::midiInApply()** (7 connections) — `src/gui/App.cpp`
+- **.device()** (6 connections) — `src/io/Isp1160.hpp`
+- **argKeys()** (6 connections) — `src/headless/main_headless.cpp`
+- **stScancode()** (6 connections) — `src/headless/main_headless.cpp`
+- **.tryPop()** (5 connections) — `src/net/MidiRing.hpp`
+- **.setBudget()** (5 connections) — `src/core/Rewind.hpp`
+- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
+- **.poll()** (4 connections) — `src/net/MidiRing.hpp`
+- **.clearEvents()** (4 connections) — `src/core/DmaSound.hpp`
+- **.acsiActive()** (4 connections) — `src/io/Fdc.hpp`
+- **.lastLoadReset()** (4 connections) — `src/core/Machine.hpp`
+- **.delivered()** (4 connections) — `src/audio/MidiInHost.hpp`
+- *... and 51 more nodes in this community*
 
 ## Relationships
 
-- [Community 437](Community_437.md) (5 shared connections)
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
-- [Community 283](Community_283.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 116](Community_116.md) (21 shared connections)
+- [Community 508](Community_508.md) (18 shared connections)
+- [Community 10](Community_10.md) (15 shared connections)
+- [Community 214](Community_214.md) (13 shared connections)
+- [Community 220](Community_220.md) (10 shared connections)
+- [Community 253](Community_253.md) (10 shared connections)
+- [Community 40](Community_40.md) (10 shared connections)
+- [Community 228](Community_228.md) (8 shared connections)
+- [Community 44](Community_44.md) (7 shared connections)
+- [Community 51](Community_51.md) (7 shared connections)
+- [Community 319](Community_319.md) (6 shared connections)
+- [Community 293](Community_293.md) (6 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/core/AudioMix.cpp`
+- `src/core/AudioMix.hpp`
+- `src/core/DmaSound.hpp`
+- `src/core/Machine.hpp`
 - `src/core/Rewind.cpp`
 - `src/core/Rewind.hpp`
-- `src/core/StateArchive.hpp`
+- `src/core/YM2149.hpp`
+- `src/gui/App.cpp`
+- `src/gui/AppLoop.cpp`
+- `src/headless/main_headless.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/Isp1160.hpp`
+- `src/net/MidiRing.hpp`
+- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (85%)
-- INFERRED: 9 (15%)
+- EXTRACTED: 157 (47%)
+- INFERRED: 174 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

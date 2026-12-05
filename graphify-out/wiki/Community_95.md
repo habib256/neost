@@ -1,62 +1,61 @@
 # Community 95
 
-> 68 nodes
+> 49 nodes
 
 ## Key Concepts
 
-- **Fdc.cpp** (144 connections) — `src/io/Fdc.cpp`
-- **.loadImage()** (29 connections) — `src/io/Fdc.hpp`
-- **.restoreMediaPair()** (15 connections) — `src/io/Fdc.hpp`
-- **.writeBack()** (12 connections) — `src/io/Fdc.hpp`
+- **.loadImage()** (33 connections) — `src/io/Fdc.hpp`
+- **.restoreMediaPair()** (16 connections) — `src/io/Fdc.hpp`
+- **.writeBack()** (14 connections) — `src/io/Fdc.hpp`
+- **Fdc::MediaCopy** (12 connections) — `src/io/Fdc.cpp`
 - **vector** (12 connections)
-- **.updateFloppyDensity()** (11 connections) — `src/io/Fdc.hpp`
+- **.present()** (11 connections) — `src/io/Fdc.hpp`
 - **.eject()** (10 connections) — `src/io/Fdc.hpp`
-- **.present()** (10 connections) — `src/io/Fdc.hpp`
-- **.touchMedia()** (10 connections) — `src/io/Fdc.hpp`
 - **string** (10 connections)
-- **.readMediaCopy()** (9 connections) — `src/io/Fdc.hpp`
 - **.recreateMediaFile()** (9 connections) — `src/io/Fdc.hpp`
+- **.sameHostFile()** (9 connections) — `src/io/Fdc.hpp`
 - **Fdc::mediaSelfTest()** (9 connections) — `src/io/Fdc.cpp`
-- **.refreshImageGeometry()** (8 connections) — `src/io/Fdc.hpp`
-- **.restoreMedia()** (8 connections) — `src/io/Fdc.hpp`
-- **.sameHostFile()** (8 connections) — `src/io/Fdc.hpp`
-- **.writeMedia()** (8 connections) — `src/io/Fdc.hpp`
+- **.copyMedia()** (8 connections) — `src/io/Fdc.hpp`
 - **decodeMsa()** (8 connections) — `src/io/Fdc.cpp`
 - **encodeMsa()** (8 connections) — `src/io/Fdc.cpp`
 - **MediaCopy** (8 connections)
-- **.copyMedia()** (7 connections) — `src/io/Fdc.hpp`
 - **.recreateMediaIfAllowed()** (7 connections) — `src/io/Fdc.hpp`
-- **.stxPersist()** (7 connections) — `src/io/Fdc.hpp`
+- **.restoreMedia()** (7 connections) — `src/io/Fdc.hpp`
 - **.transitionSetState()** (7 connections) — `src/io/Fdc.hpp`
 - **Fdc::msaSelfTest()** (7 connections) — `src/io/Fdc.cpp`
-- *... and 43 more nodes in this community*
+- **decodeContainer()** (7 connections) — `src/io/Fdc.cpp`
+- **decodeDim()** (7 connections) — `src/io/Fdc.cpp`
+- **A30 — les parseurs d'images disquette passent au fuzzer, et la CI ne bâtissait pas ce qu'elle lance (2026-08-28)** (7 connections) — `CHANGELOG.md`
+- **.mediaCopyBytes()** (6 connections) — `src/io/Fdc.hpp`
+- **decodeDimLax()** (6 connections) — `src/io/Fdc.cpp`
+- **hasExtension()** (6 connections) — `src/io/Fdc.cpp`
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (63 shared connections)
-- [Community 170](Community_170.md) (45 shared connections)
-- [Community 24](Community_24.md) (13 shared connections)
-- [Community 452](Community_452.md) (11 shared connections)
-- [Community 10](Community_10.md) (9 shared connections)
-- [Community 138](Community_138.md) (8 shared connections)
-- [Community 4](Community_4.md) (8 shared connections)
-- [Community 34](Community_34.md) (7 shared connections)
-- [Community 282](Community_282.md) (6 shared connections)
-- [Community 389](Community_389.md) (4 shared connections)
-- [Community 130](Community_130.md) (4 shared connections)
+- [Community 12](Community_12.md) (70 shared connections)
+- [Community 248](Community_248.md) (5 shared connections)
+- [Community 130](Community_130.md) (5 shared connections)
+- [Community 283](Community_283.md) (4 shared connections)
+- [Community 160](Community_160.md) (4 shared connections)
+- [Community 201](Community_201.md) (4 shared connections)
 - [Community 176](Community_176.md) (4 shared connections)
+- [Community 34](Community_34.md) (3 shared connections)
+- [Community 319](Community_319.md) (3 shared connections)
+- [Community 508](Community_508.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 228](Community_228.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 289 (78%)
-- INFERRED: 81 (22%)
+- EXTRACTED: 135 (63%)
+- INFERRED: 80 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

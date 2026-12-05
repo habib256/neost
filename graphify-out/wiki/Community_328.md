@@ -1,34 +1,26 @@
 # Community 328
 
-> 17 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Frame** (12 connections) — `src/core/Shifter.hpp`
 - **VideoGeometry** (9 connections) — `src/core/Shifter.hpp`
-- **.frame()** (3 connections) — `src/core/Shifter.hpp`
-- **cyclesPerLine** (1 connections) — `src/core/Shifter.hpp`
-- **displayLines** (1 connections) — `src/core/Shifter.hpp`
-- **geo** (1 connections) — `src/core/Shifter.hpp`
-- **hi** (1 connections) — `src/core/Shifter.hpp`
-- **lineStartCycle** (1 connections) — `src/core/Shifter.hpp`
-- **mode** (1 connections) — `src/core/Shifter.hpp`
-- **startRes** (1 connections) — `src/core/Shifter.hpp`
-- **sync** (1 connections) — `src/core/Shifter.hpp`
+- **Frame** (6 connections) — `src/core/Shifter.hpp`
 - **cyclesPerLine** (1 connections) — `src/core/Shifter.hpp`
 - **displayLines** (1 connections) — `src/core/Shifter.hpp`
 - **dispStartLine** (1 connections) — `src/core/Shifter.hpp`
 - **lineEndCycle** (1 connections) — `src/core/Shifter.hpp`
 - **linesPerFrame** (1 connections) — `src/core/Shifter.hpp`
 - **lineStartCycle** (1 connections) — `src/core/Shifter.hpp`
+- **geo** (1 connections) — `src/core/Shifter.hpp`
+- **mode** (1 connections) — `src/core/Shifter.hpp`
+- **startRes** (1 connections) — `src/core/Shifter.hpp`
+- **sync** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
 - [Community 396](Community_396.md) (2 shared connections)
-- [Community 219](Community_219.md) (1 shared connections)
 - [Community 452](Community_452.md) (1 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
 
 ## Source Files
 
@@ -36,8 +28,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 21 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 13 (93%)
+- INFERRED: 1 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

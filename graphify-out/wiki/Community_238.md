@@ -20,8 +20,9 @@
 
 ## Relationships
 
-- [Community 361](Community_361.md) (4 shared connections)
-- [Community 143](Community_143.md) (1 shared connections)
+- [Community 361](Community_361.md) (2 shared connections)
+- [Community 373](Community_373.md) (2 shared connections)
+- [Community 610](Community_610.md) (1 shared connections)
 
 ## Source Files
 

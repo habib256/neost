@@ -1,34 +1,36 @@
 # Community 597
 
-> 3 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **.runFrame()** (11 connections) — `src/core/Machine.hpp`
-- **A34 — un seul modèle d'exécution, et les 83 verrous du cœur sont enfin classés (2026-08-28)** (3 connections) — `CHANGELOG.md`
-- **Les bandes de Super Hang-On : UNE trame de transitoire faisait sauter le cadre pendant 0,6 s (2026-09-02)** (2 connections) — `CHANGELOG.md`
+- **Entry** (16 connections) — `tests/videl_logic.cpp`
+- **hbb** (1 connections) — `tests/videl_logic.cpp`
+- **hbe** (1 connections) — `tests/videl_logic.cpp`
+- **hdb** (1 connections) — `tests/videl_logic.cpp`
+- **hde** (1 connections) — `tests/videl_logic.cpp`
+- **hht** (1 connections) — `tests/videl_logic.cpp`
+- **hss** (1 connections) — `tests/videl_logic.cpp`
+- **mode** (1 connections) — `tests/videl_logic.cpp`
+- **vbb** (1 connections) — `tests/videl_logic.cpp`
+- **vbe** (1 connections) — `tests/videl_logic.cpp`
+- **vdb** (1 connections) — `tests/videl_logic.cpp`
+- **vde** (1 connections) — `tests/videl_logic.cpp`
+- **vft** (1 connections) — `tests/videl_logic.cpp`
+- **vss** (1 connections) — `tests/videl_logic.cpp`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 417](Community_417.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 486](Community_486.md) (1 shared connections)
-- [Community 399](Community_399.md) (1 shared connections)
-- [Community 301](Community_301.md) (1 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
-- [Community 485](Community_485.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 246](Community_246.md) (3 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Machine.hpp`
+- `tests/videl_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (21%)
-- INFERRED: 11 (79%)
+- EXTRACTED: 16 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

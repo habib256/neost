@@ -1,44 +1,37 @@
 # Community 262
 
-> 23 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.command()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.dma()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.finish()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.mode()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.irq()** (2 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.next()** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.Rig()** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **indexes** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **live** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **IoBlock** (6 connections) — `src/core/Bus.hpp`
+- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
+- **MmioRange** (5 connections) — `src/core/Bus.hpp`
+- **Bus::machineIoBlocks()** (4 connections) — `src/core/Bus.cpp`
+- **vector** (2 connections)
+- **hi** (1 connections) — `src/core/Bus.hpp`
+- **lo** (1 connections) — `src/core/Bus.hpp`
+- **longName** (1 connections) — `src/core/Bus.hpp`
+- **name** (1 connections) — `src/core/Bus.hpp`
+- **hi** (1 connections) — `src/core/Bus.hpp`
+- **lo** (1 connections) — `src/core/Bus.hpp`
+- **name** (1 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (5 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
+- [Community 485](Community_485.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_written_marks_logic.cpp`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (100%)
+- EXTRACTED: 19 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

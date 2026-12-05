@@ -1,31 +1,53 @@
 # Community 243
 
-> 8 nodes
+> 45 nodes
 
 ## Key Concepts
 
-- **DmaEvent** (9 connections) — `src/core/DmaSound.hpp`
-- **capW** (1 connections) — `src/core/DmaSound.hpp`
-- **cycle** (1 connections) — `src/core/DmaSound.hpp`
-- **end** (1 connections) — `src/core/DmaSound.hpp`
-- **kind** (1 connections) — `src/core/DmaSound.hpp`
-- **mode** (1 connections) — `src/core/DmaSound.hpp`
-- **repeat** (1 connections) — `src/core/DmaSound.hpp`
-- **start** (1 connections) — `src/core/DmaSound.hpp`
+- **Rig** (24 connections) — `tests/falcon_ide_logic.cpp`
+- **IdeRig** (22 connections) — `tests/cdrom_logic.cpp`
+- **.ideRead8()** (8 connections) — `src/io/FalconIde.hpp`
+- **.ideWrite8()** (8 connections) — `src/io/FalconIde.hpp`
+- **width_** (3 connections) — `src/io/FalconIde.hpp`
+- **.run()** (2 connections) — `tests/falcon_ide_logic.cpp`
+- **.run()** (2 connections) — `tests/cdrom_logic.cpp`
+- **.rd()** (2 connections) — `tests/falcon_ide_logic.cpp`
+- **.rd()** (2 connections) — `tests/cdrom_logic.cpp`
+- **.wr()** (2 connections) — `tests/falcon_ide_logic.cpp`
+- **.wr()** (2 connections) — `tests/cdrom_logic.cpp`
+- **.rdw()** (2 connections) — `tests/falcon_ide_logic.cpp`
+- **.wrw()** (2 connections) — `tests/falcon_ide_logic.cpp`
+- **.wrw()** (2 connections) — `tests/cdrom_logic.cpp`
+- **.rdw()** (2 connections) — `tests/cdrom_logic.cpp`
+- **Scheduler** (1 connections)
+- **CMD** (1 connections) — `tests/cdrom_logic.cpp`
+- **CNT** (1 connections) — `tests/cdrom_logic.cpp`
+- **CTL** (1 connections) — `tests/cdrom_logic.cpp`
+- **CYL_HI** (1 connections) — `tests/cdrom_logic.cpp`
+- **CYL_LO** (1 connections) — `tests/cdrom_logic.cpp`
+- **DATA** (1 connections) — `tests/cdrom_logic.cpp`
+- **ERR** (1 connections) — `tests/cdrom_logic.cpp`
+- **HEAD** (1 connections) — `tests/cdrom_logic.cpp`
+- **ide** (1 connections) — `tests/cdrom_logic.cpp`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 85](Community_85.md) (9 shared connections)
+- [Community 116](Community_116.md) (2 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 125](Community_125.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/DmaSound.hpp`
+- `src/io/FalconIde.hpp`
+- `tests/cdrom_logic.cpp`
+- `tests/falcon_ide_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (89%)
-- INFERRED: 1 (11%)
+- EXTRACTED: 51 (78%)
+- INFERRED: 14 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

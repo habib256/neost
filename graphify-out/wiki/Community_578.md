@@ -4,46 +4,39 @@
 
 ## Key Concepts
 
-- **StxImage** (37 connections) — `src/io/StxImage.hpp`
-- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
-- **.tracksCount()** (2 connections) — `src/io/StxImage.hpp`
-- **.revision()** (1 connections) — `src/io/StxImage.hpp`
-- **.valid()** (1 connections) — `src/io/StxImage.hpp`
-- **deque** (1 connections)
-- **data** (1 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
-- **buf_** (1 connections) — `src/io/StxImage.hpp`
-- **imagingTool_** (1 connections) — `src/io/StxImage.hpp`
-- **saveSectors** (1 connections) — `src/io/StxImage.hpp`
-- **saveTracks** (1 connections) — `src/io/StxImage.hpp`
-- **tracks_** (1 connections) — `src/io/StxImage.hpp`
-- **tracksCountHdr_** (1 connections) — `src/io/StxImage.hpp`
-- **version_** (1 connections) — `src/io/StxImage.hpp`
+- **drawKeyboard()** (12 connections) — `src/libretro/Osk.cpp`
+- **Canvas** (10 connections) — `src/libretro/Osk.cpp`
+- **drawHelp()** (7 connections) — `src/libretro/Osk.cpp`
+- **drawText()** (7 connections) — `src/libretro/Osk.cpp`
+- **.fill()** (5 connections) — `src/libretro/Osk.cpp`
+- **drawGlyph()** (4 connections) — `src/libretro/Osk.cpp`
+- **oskCompose()** (4 connections) — `src/libretro/Osk.cpp`
+- **textWidth()** (4 connections) — `src/libretro/Osk.cpp`
+- **rgb()** (3 connections) — `src/libretro/Osk.cpp`
+- **size_t** (3 connections)
+- **.frame()** (2 connections) — `src/libretro/Osk.cpp`
+- **mix()** (2 connections) — `src/libretro/Osk.cpp`
+- **oskPaused()** (2 connections) — `src/libretro/Osk.cpp`
+- **h** (1 connections) — `src/libretro/Osk.cpp`
+- **px** (1 connections) — `src/libretro/Osk.cpp`
+- **w** (1 connections) — `src/libretro/Osk.cpp`
 
 ## Relationships
 
-- [Community 31](Community_31.md) (10 shared connections)
-- [Community 452](Community_452.md) (3 shared connections)
-- [Community 201](Community_201.md) (2 shared connections)
-- [Community 60](Community_60.md) (2 shared connections)
-- [Community 34](Community_34.md) (1 shared connections)
-- [Community 383](Community_383.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 374](Community_374.md) (1 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
-- [Community 218](Community_218.md) (1 shared connections)
-- [Community 485](Community_485.md) (1 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
+- [Community 470](Community_470.md) (11 shared connections)
+- [Community 570](Community_570.md) (5 shared connections)
+- [Community 613](Community_613.md) (2 shared connections)
+- [Community 631](Community_631.md) (1 shared connections)
+- [Community 586](Community_586.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `src/libretro/Osk.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (88%)
-- INFERRED: 5 (12%)
+- EXTRACTED: 44 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

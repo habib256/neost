@@ -1,12 +1,14 @@
 # Community 426
 
-> 8 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **CellTrack** (14 connections) — `src/io/IpfImage.hpp`
-- **.totalNs()** (3 connections) — `src/io/IpfImage.hpp`
+- **CellTrack** (15 connections) — `src/io/IpfImage.hpp`
 - **.Stream()** (2 connections) — `src/io/IpfImage.cpp`
+- **CellTrack::totalNs()** (2 connections) — `src/io/IpfImage.cpp`
+- **.totalNs()** (1 connections) — `src/io/IpfImage.hpp`
+- **vector** (1 connections)
 - **cells** (1 connections) — `src/io/IpfImage.hpp`
 - **cylinder** (1 connections) — `src/io/IpfImage.hpp`
 - **head** (1 connections) — `src/io/IpfImage.hpp`
@@ -15,11 +17,11 @@
 
 ## Relationships
 
-- [Community 143](Community_143.md) (4 shared connections)
-- [Community 361](Community_361.md) (2 shared connections)
-- [Community 472](Community_472.md) (2 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 610](Community_610.md) (3 shared connections)
+- [Community 143](Community_143.md) (2 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
 - [Community 4](Community_4.md) (1 shared connections)
+- [Community 78](Community_78.md) (1 shared connections)
 
 ## Source Files
 
@@ -28,8 +30,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 15 (88%)
-- INFERRED: 2 (12%)
+- EXTRACTED: 16 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

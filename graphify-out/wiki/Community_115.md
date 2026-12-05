@@ -6,13 +6,13 @@
 
 - **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
 - **testSccRxStop()** (9 connections) — `tests/scc_rx_stop_logic.cpp`
-- **scc_rx_stop_logic.cpp** (6 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.write()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.StopRig()** (6 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.transmit()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.status()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
 - **main()** (2 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.pop()** (2 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.status()** (2 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.StopRig()** (2 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.transmit()** (2 connections) — `tests/scc_rx_stop_logic.cpp`
+- **vector** (1 connections)
 - **Scc** (1 connections)
 - **Scheduler** (1 connections)
 - **channel** (1 connections) — `tests/scc_rx_stop_logic.cpp`
@@ -22,9 +22,11 @@
 
 ## Relationships
 
+- [Community 147](Community_147.md) (4 shared connections)
 - [Community 452](Community_452.md) (3 shared connections)
+- [Community 19](Community_19.md) (3 shared connections)
 - [Community 41](Community_41.md) (3 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
 
 ## Source Files
 
@@ -32,8 +34,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 26 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 23 (72%)
+- INFERRED: 9 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

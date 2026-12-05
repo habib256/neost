@@ -1,59 +1,59 @@
 # Community 91
 
-> 21 nodes
+> 92 nodes
 
 ## Key Concepts
 
-- **Audio** (18 connections) — `docs/IMPLEMENTED.md`
-- **.fifoRefill()** (14 connections) — `src/core/DmaSound.hpp`
-- **Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06)** (12 connections) — `CHANGELOG.md`
-- **.updateDac()** (10 connections) — `src/core/DmaSound.hpp`
-- **.write8()** (10 connections) — `src/core/DmaSound.hpp`
-- **.liveCounter()** (9 connections) — `src/core/DmaSound.hpp`
-- **.onHbl()** (7 connections) — `src/core/DmaSound.hpp`
-- **.startNewFrame()** (7 connections) — `src/core/DmaSound.hpp`
-- **.armFrameEnd()** (6 connections) — `src/core/DmaSound.hpp`
-- **.resbReset()** (6 connections) — `src/core/DmaSound.hpp`
-- **.setXsint()** (6 connections) — `src/core/DmaSound.hpp`
-- **.onFetchEvent()** (5 connections) — `src/core/DmaSound.hpp`
-- **.fifoPull()** (4 connections) — `src/core/DmaSound.hpp`
-- **.recordEvent()** (4 connections) — `src/core/DmaSound.hpp`
-- **.frameRelCycle()** (3 connections) — `src/core/Machine.hpp`
-- **.fifoSetStereo()** (3 connections) — `src/core/DmaSound.hpp`
-- **.reset()** (3 connections) — `src/core/DmaSound.hpp`
-- **Le fetch du son DMA se mesure enfin — et c'est l'oracle qui ne se reproduit pas (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **P2 — Son DMA STE (`dmaSnd.c:737`)** (3 connections) — `docs/CYCLE_ACCURACY.md`
-- **.setOutputScale()** (2 connections) — `src/core/YM2149.hpp`
-- **fetchWindowOpen** (2 connections) — `src/core/DmaSound.hpp`
+- **HeatMapView.hpp** (49 connections) — `src/core/HeatMapView.hpp`
+- **ComposeParams** (21 connections) — `src/core/HeatMapView.hpp`
+- **RegionSpan** (10 connections) — `src/core/HeatMapView.hpp`
+- **Layout** (10 connections) — `src/core/HeatMapView.hpp`
+- **NamedRange** (10 connections) — `src/core/HeatMapView.hpp`
+- **Segment** (9 connections) — `src/core/HeatMapView.hpp`
+- **AxisLabel** (8 connections) — `src/core/HeatMapView.hpp`
+- **ComposeStats** (8 connections) — `src/core/HeatMapView.hpp`
+- **Column** (8 connections) — `src/core/HeatMapView.hpp`
+- **SystemVariable** (7 connections) — `src/core/HeatMapView.hpp`
+- **MapKey** (7 connections) — `src/core/HeatMapView.hpp`
+- **PageSpan** (6 connections) — `src/core/HeatMapView.hpp`
+- **ExportType** (6 connections) — `src/core/HeatMapView.hpp`
+- **Rgb** (4 connections) — `src/core/HeatMapView.hpp`
+- **WatchSpan** (4 connections) — `src/core/HeatMapView.hpp`
+- **CanvasPoint** (4 connections) — `src/core/HeatMapView.hpp`
+- **string** (3 connections)
+- **.operator[]()** (2 connections) — `src/core/HeatMapView.hpp`
+- **Bus** (1 connections) — `src/core/HeatMapView.hpp`
+- **focus** (1 connections) — `src/core/HeatMapView.hpp`
+- **moved** (1 connections) — `src/core/HeatMapView.hpp`
+- **row** (1 connections) — `src/core/HeatMapView.hpp`
+- **seg** (1 connections) — `src/core/HeatMapView.hpp`
+- **tick** (1 connections) — `src/core/HeatMapView.hpp`
+- **y** (1 connections) — `src/core/HeatMapView.hpp`
+- *... and 67 more nodes in this community*
 
 ## Relationships
 
-- [Community 258](Community_258.md) (19 shared connections)
-- [Community 13](Community_13.md) (15 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 28](Community_28.md) (3 shared connections)
-- [Community 140](Community_140.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 95](Community_95.md) (2 shared connections)
-- [Community 291](Community_291.md) (2 shared connections)
-- [Community 152](Community_152.md) (2 shared connections)
-- [Community 61](Community_61.md) (2 shared connections)
-- [Community 417](Community_417.md) (1 shared connections)
-- [Community 430](Community_430.md) (1 shared connections)
+- [Community 114](Community_114.md) (16 shared connections)
+- [Community 141](Community_141.md) (15 shared connections)
+- [Community 236](Community_236.md) (7 shared connections)
+- [Community 4](Community_4.md) (6 shared connections)
+- [Community 221](Community_221.md) (3 shared connections)
+- [Community 464](Community_464.md) (3 shared connections)
+- [Community 537](Community_537.md) (2 shared connections)
+- [Community 224](Community_224.md) (2 shared connections)
+- [Community 290](Community_290.md) (2 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
+- [Community 60](Community_60.md) (1 shared connections)
+- [Community 621](Community_621.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/CYCLE_ACCURACY.md`
-- `docs/IMPLEMENTED.md`
-- `src/core/DmaSound.hpp`
-- `src/core/Machine.hpp`
-- `src/core/YM2149.hpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (36%)
-- INFERRED: 63 (64%)
+- EXTRACTED: 156 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

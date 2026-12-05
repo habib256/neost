@@ -1,45 +1,53 @@
 # Community 286
 
-> 18 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **SdlcRig** (16 connections) — `tests/tt_sdlc_logic.cpp`
-- **testTtSdlc()** (13 connections) — `tests/tt_sdlc_logic.cpp`
-- **.drain()** (6 connections) — `tests/tt_sdlc_logic.cpp`
-- **.send()** (6 connections) — `tests/tt_sdlc_logic.cpp`
-- **.cmd()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **.event()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **.rr()** (4 connections) — `tests/tt_sdlc_logic.cpp`
-- **.wr()** (4 connections) — `tests/tt_sdlc_logic.cpp`
-- **.tx()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **main()** (2 connections) — `tests/tt_sdlc_logic.cpp`
-- **.pop()** (2 connections) — `tests/tt_sdlc_logic.cpp`
-- **.SdlcRig()** (2 connections) — `tests/tt_sdlc_logic.cpp`
+- **Atari TT030** (16 connections) — `docs/TT_BRINGUP.md`
+- **Disque SCSI** (5 connections) — `docs/TT_BRINGUP.md`
+- **Affichage TT-medium et TT-low** (4 connections) — `docs/TT_BRINGUP.md`
+- **Carte mémoire et expiration du bus** (3 connections) — `docs/TT_BRINGUP.md`
+- **Interruptions et horloge** (3 connections) — `docs/TT_BRINGUP.md`
+- **Amorçage avec EmuTOS** (2 connections) — `docs/TT_BRINGUP.md`
+- **ROM et trace** (2 connections) — `docs/TT_BRINGUP.md`
+- **Son DMA et cache des E/S** (2 connections) — `docs/TT_BRINGUP.md`
 - **Trames SDLC sur le port LAN** (2 connections) — `docs/TT_BRINGUP.md`
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **scc** (1 connections) — `tests/tt_sdlc_logic.cpp`
-- **sched** (1 connections) — `tests/tt_sdlc_logic.cpp`
-- **wire** (1 connections) — `tests/tt_sdlc_logic.cpp`
+- **Balayage TT, moniteur et palette** (1 connections) — `docs/TT_BRINGUP.md`
+- **Bureau GEM en TT-low** (1 connections) — `docs/TT_BRINGUP.md`
+- **Bureau GEM en TT-medium** (1 connections) — `docs/TT_BRINGUP.md`
+- **Commandes et messages de la cible** (1 connections) — `docs/TT_BRINGUP.md`
+- **Coprocesseur** (1 connections) — `docs/TT_BRINGUP.md`
+- **Cycles de bus du 68030** (1 connections) — `docs/TT_BRINGUP.md`
+- **DMA du SCC** (1 connections) — `docs/TT_BRINGUP.md`
+- **Frontends et paquets** (1 connections) — `docs/TT_BRINGUP.md`
+- **Lecteur de CD-ROM** (1 connections) — `docs/TT_BRINGUP.md`
+- **Lecteur de disquette DD ou HD** (1 connections) — `docs/TT_BRINGUP.md`
+- **Registre de contrôle du DMAC et cibles multiples** (1 connections) — `docs/TT_BRINGUP.md`
+- **Relever les alias sur une carte 2 + 2 Mio** (1 connections) — `docs/TT_BRINGUP.md`
+- **Sauvegarde et vérification de la reprise** (1 connections) — `docs/TT_BRINGUP.md`
+- **Sources** (1 connections) — `docs/TT_BRINGUP.md`
+- **Stimuli de mesure pour vidéo, DMA et interruptions** (1 connections) — `docs/TT_BRINGUP.md`
+- **Systèmes et pilotes réels** (1 connections) — `docs/TT_BRINGUP.md`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (6 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 77](Community_77.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 - [Community 522](Community_522.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 508](Community_508.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/TT_BRINGUP.md`
-- `tests/tt_sdlc_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (95%)
-- INFERRED: 2 (5%)
+- EXTRACTED: 27 (87%)
+- INFERRED: 4 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

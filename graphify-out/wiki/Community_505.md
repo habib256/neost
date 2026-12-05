@@ -1,10 +1,15 @@
 # Community 505
 
-> 9 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **retro_core_option_v2_definition** (9 connections) — `src/libretro/libretro.h`
+- **retro_core_option_v2_definition** (12 connections) — `src/libretro/libretro.h`
+- **def()** (5 connections) — `src/libretro/PlayerOptions.cpp`
+- **retro_core_option_value** (4 connections) — `src/libretro/libretro.h`
+- **appendPlayerOptions()** (4 connections) — `src/libretro/PlayerOptions.cpp`
+- **initializer_list** (1 connections)
+- **vector** (1 connections)
 - **category_key** (1 connections) — `src/libretro/libretro.h`
 - **default_value** (1 connections) — `src/libretro/libretro.h`
 - **desc** (1 connections) — `src/libretro/libretro.h`
@@ -13,18 +18,23 @@
 - **info_categorized** (1 connections) — `src/libretro/libretro.h`
 - **key** (1 connections) — `src/libretro/libretro.h`
 - **values** (1 connections) — `src/libretro/libretro.h`
+- **label** (1 connections) — `src/libretro/libretro.h`
+- **value** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 83](Community_83.md) (2 shared connections)
+- [Community 306](Community_306.md) (2 shared connections)
+- [Community 425](Community_425.md) (1 shared connections)
 
 ## Source Files
 
+- `src/libretro/PlayerOptions.cpp`
 - `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 21 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

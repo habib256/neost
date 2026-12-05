@@ -1,40 +1,41 @@
 # Community 522
 
-> 15 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Atari TT030** (13 connections) — `docs/TT_BRINGUP.md`
-- **Affichage TT-medium et TT-low** (4 connections) — `docs/TT_BRINGUP.md`
-- **Carte mémoire et expiration du bus** (2 connections) — `docs/TT_BRINGUP.md`
-- **Disque SCSI** (2 connections) — `docs/TT_BRINGUP.md`
-- **Amorçage avec EmuTOS** (1 connections) — `docs/TT_BRINGUP.md`
-- **Balayage TT, moniteur et palette** (1 connections) — `docs/TT_BRINGUP.md`
-- **Bureau GEM en TT-low** (1 connections) — `docs/TT_BRINGUP.md`
-- **Bureau GEM en TT-medium** (1 connections) — `docs/TT_BRINGUP.md`
-- **DMA du SCC** (1 connections) — `docs/TT_BRINGUP.md`
-- **Lecteur de disquette DD ou HD** (1 connections) — `docs/TT_BRINGUP.md`
-- **Relever les alias sur une carte 2 + 2 Mio** (1 connections) — `docs/TT_BRINGUP.md`
-- **Relevé d’amorçage** (1 connections) — `docs/TT_BRINGUP.md`
-- **ROM et trace** (1 connections) — `docs/TT_BRINGUP.md`
-- **Sauvegarde et vérification de la reprise** (1 connections) — `docs/TT_BRINGUP.md`
-- **Sources** (1 connections) — `docs/TT_BRINGUP.md`
+- **tt_mmu030_logic.cpp** (12 connections) — `tests/tt_mmu030_logic.cpp`
+- **Prog** (8 connections) — `tests/tt_mmu030_logic.cpp`
+- **testTtMmu030()** (5 connections) — `tests/tt_mmu030_logic.cpp`
+- **image()** (4 connections) — `tests/tt_mmu030_logic.cpp`
+- **targetImage()** (4 connections) — `tests/tt_mmu030_logic.cpp`
+- **.put()** (3 connections) — `tests/tt_mmu030_logic.cpp`
+- **.store()** (3 connections) — `tests/tt_mmu030_logic.cpp`
+- **testTtMmu030Targets()** (3 connections) — `tests/tt_mmu030_logic.cpp`
+- **vector** (3 connections)
+- **.putLong()** (2 connections) — `tests/tt_mmu030_logic.cpp`
+- **initializer_list** (2 connections)
+- **Relevé d’amorçage** (2 connections) — `docs/TT_BRINGUP.md`
+- **.pc()** (1 connections) — `tests/tt_mmu030_logic.cpp`
+- **w** (1 connections) — `tests/tt_mmu030_logic.cpp`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 333](Community_333.md) (1 shared connections)
+- [Community 452](Community_452.md) (4 shared connections)
+- [Community 116](Community_116.md) (2 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
 - [Community 286](Community_286.md) (1 shared connections)
-- [Community 22](Community_22.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/TT_BRINGUP.md`
+- `tests/tt_mmu030_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 29 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

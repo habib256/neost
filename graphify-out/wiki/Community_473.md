@@ -1,6 +1,6 @@
 # Community 473
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
@@ -11,13 +11,14 @@
 - **CBuf** (3 connections)
 - **Buf_Init()** (2 connections) — `extern/lzma/7zBuf.c`
 - **typedef()** (2 connections) — `extern/lzma/7zBuf.h`
-- **ISzAllocPtr** (2 connections)
 - **EXTERN_C_BEGIN** (1 connections)
 
 ## Relationships
 
-- [Community 245](Community_245.md) (2 shared connections)
+- [Community 349](Community_349.md) (2 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
 - [Community 285](Community_285.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
 
 ## Source Files
 

@@ -1,51 +1,71 @@
 # Community 52
 
-> 43 nodes
+> 101 nodes
 
 ## Key Concepts
 
-- **Rtc** (32 connections) — `src/io/Rtc.hpp`
-- **Rtc.cpp** (17 connections) — `src/io/Rtc.cpp`
+- **Rtc** (58 connections) — `src/io/Rtc.hpp`
+- **.now()** (36 connections) — `src/core/Scheduler.hpp`
+- **Rtc.cpp** (20 connections) — `src/io/Rtc.cpp`
+- **Rtc.hpp** (19 connections) — `src/io/Rtc.hpp`
+- **.setDateTime()** (18 connections) — `src/io/Rtc.hpp`
+- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **Machine::onVbl()** (13 connections) — `src/core/Machine.cpp`
+- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
+- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
+- **.setSecondCycles()** (12 connections) — `src/io/Rtc.hpp`
+- **.write8()** (11 connections) — `src/io/Rtc.hpp`
+- **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
+- **.serialize()** (10 connections) — `src/io/Rtc.hpp`
+- **.setClock()** (10 connections) — `src/io/Rtc.hpp`
+- **.advanceSeconds()** (9 connections) — `src/io/Rtc.hpp`
+- **rtc_long_phase_logic.cpp** (9 connections) — `tests/rtc_long_phase_logic.cpp`
 - **DateTime** (8 connections) — `src/io/Rtc.hpp`
 - **.advanceWholeSeconds()** (8 connections) — `src/io/Rtc.hpp`
-- **.setHour24()** (6 connections) — `src/io/Rtc.hpp`
-- **.tickOneSecond()** (6 connections) — `src/io/Rtc.hpp`
-- **.hour24()** (5 connections) — `src/io/Rtc.hpp`
-- **.catchUp()** (5 connections) — `src/io/Rtc.hpp`
-- **.getDateTime()** (4 connections) — `src/io/Rtc.hpp`
-- **.setDateTime()** (4 connections) — `src/io/Rtc.hpp`
-- **.write8()** (3 connections) — `src/io/Rtc.hpp`
-- **.advanceDays()** (3 connections) — `src/io/Rtc.hpp`
-- **.advanceSeconds()** (3 connections) — `src/io/Rtc.hpp`
-- **.initFromHostTime()** (3 connections) — `src/io/Rtc.hpp`
-- **.serialize()** (3 connections) — `src/io/Rtc.hpp`
-- **.subsecondTicks()** (2 connections) — `src/io/Rtc.hpp`
-- **.read8()** (2 connections) — `src/io/Rtc.hpp`
-- **.rebaseClock()** (2 connections) — `src/io/Rtc.hpp`
-- **.setClock()** (2 connections) — `src/io/Rtc.hpp`
-- **.setFalconCalendar()** (2 connections) — `src/io/Rtc.hpp`
-- **DateTime** (2 connections)
-- **function** (2 connections)
-- **now_** (2 connections) — `src/io/Rtc.hpp`
-- **Rtc::Rtc()** (1 connections) — `src/io/Rtc.cpp`
-- **.setSecondCycles()** (1 connections) — `src/io/Rtc.hpp`
-- *... and 18 more nodes in this community*
+- **limits** (8 connections)
+- **.read8()** (7 connections) — `src/io/Rtc.hpp`
+- **Machine::beginFrame_()** (7 connections) — `src/core/Machine.cpp`
+- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **rtc_long_elapsed_logic.cpp** (7 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
+- *... and 76 more nodes in this community*
 
 ## Relationships
 
-- [Community 466](Community_466.md) (2 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
+- [Community 41](Community_41.md) (32 shared connections)
+- [Community 452](Community_452.md) (14 shared connections)
+- [Community 165](Community_165.md) (9 shared connections)
+- [Community 124](Community_124.md) (7 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 142](Community_142.md) (7 shared connections)
+- [Community 175](Community_175.md) (6 shared connections)
+- [Community 125](Community_125.md) (5 shared connections)
+- [Community 4](Community_4.md) (5 shared connections)
+- [Community 161](Community_161.md) (4 shared connections)
+- [Community 39](Community_39.md) (4 shared connections)
+- [Community 117](Community_117.md) (3 shared connections)
 
 ## Source Files
 
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Scheduler.hpp`
 - `src/io/Rtc.cpp`
 - `src/io/Rtc.hpp`
+- `src/io/TtRtc.cpp`
+- `tests/fdc_register_logic.cpp`
+- `tests/rtc_bank_logic.cpp`
+- `tests/rtc_elapsed_differential_logic.cpp`
+- `tests/rtc_long_elapsed_logic.cpp`
+- `tests/rtc_long_phase_logic.cpp`
+- `tests/rtc_timer_logic.cpp`
+- `tests/rtc_write_only_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 63 (84%)
-- INFERRED: 12 (16%)
+- EXTRACTED: 193 (58%)
+- INFERRED: 142 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

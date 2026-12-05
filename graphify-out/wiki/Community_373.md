@@ -1,30 +1,33 @@
 # Community 373
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **mfp_mmio_decode_logic.cpp** (6 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **Checks** (4 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **testMfpMmioDecode()** (4 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **.equal()** (2 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **main()** (2 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **count** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **failures** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
+- **.scanAll()** (7 connections) — `src/io/IpfImage.cpp`
+- **.track()** (7 connections) — `src/io/IpfImage.cpp`
+- **be32()** (7 connections) — `src/io/IpfImage.cpp`
+- **.timings()** (6 connections) — `src/io/IpfImage.cpp`
+- **.fail()** (5 connections) — `src/io/IpfImage.cpp`
+- **.parseInfo()** (4 connections) — `src/io/IpfImage.cpp`
+- **.parseImge()** (4 connections) — `src/io/IpfImage.cpp`
+- **.timingSet()** (3 connections) — `src/io/IpfImage.cpp`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (3 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 361](Community_361.md) (10 shared connections)
+- [Community 610](Community_610.md) (4 shared connections)
+- [Community 238](Community_238.md) (2 shared connections)
+- [Community 426](Community_426.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_mmio_decode_logic.cpp`
+- `src/io/IpfImage.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 30 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

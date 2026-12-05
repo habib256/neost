@@ -1,66 +1,65 @@
 # Community 122
 
-> 39 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **.feedByte()** (14 connections) — `src/io/Acsi.hpp`
-- **testAcsiPartitions()** (14 connections) — `tests/acsi_partitions_logic.cpp`
-- **testAcsiCapacityLimit()** (13 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **testAcsiLargeBounds()** (12 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **Chasse aux bugs multi-agents : 9 défauts trouvés et corrigés, dont un hors bornes qui ne visait que Windows (2026-09-01)** (11 connections) — `CHANGELOG.md`
-- **.mount()** (10 connections) — `src/io/Acsi.hpp`
-- **.selectTarget()** (10 connections) — `src/io/Acsi.hpp`
-- **.writeToDisk()** (9 connections) — `src/io/Acsi.hpp`
-- **.status()** (9 connections) — `src/io/Acsi.hpp`
-- **.replaceImage()** (8 connections) — `src/io/Acsi.hpp`
-- **.unmountTarget()** (8 connections) — `src/io/Acsi.hpp`
-- **.readBuffer()** (7 connections) — `src/io/Acsi.hpp`
-- **.attachUltraSatan()** (6 connections) — `src/io/Acsi.hpp`
-- **.mount()** (6 connections) — `src/io/TtScsi.hpp`
-- **send()** (6 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **sense()** (6 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **command()** (5 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **Checks** (4 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **Checks** (4 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **TtScsi::data()** (4 connections) — `src/io/TtScsi.cpp`
-- **.cmdRequestSense()** (3 connections) — `src/io/Acsi.hpp`
-- **.emulateCommand()** (3 connections) — `src/io/Acsi.hpp`
-- **.executeUltraSatan()** (3 connections) — `src/io/Acsi.hpp`
-- **.unmountAll()** (2 connections) — `src/io/Acsi.hpp`
-- **.usatanApply()** (2 connections) — `src/gui/App.hpp`
-- *... and 14 more nodes in this community*
+- **.writeAcsi()** (18 connections) — `src/io/Fdc.hpp`
+- **Fdc::acsiDmaTransfer()** (17 connections) — `src/io/Fdc.cpp`
+- **dmaAddressMask()** (10 connections) — `src/io/Fdc.cpp`
+- **.megaSteCacheFlushIfEnabled()** (9 connections) — `src/core/Bus.hpp`
+- **.dmaFixtureTransfer()** (8 connections) — `src/io/Fdc.hpp`
+- **Fdc::fifoPull()** (7 connections) — `src/io/Fdc.cpp`
+- **.onCpuSpeedChange()** (6 connections) — `src/io/Fdc.hpp`
+- **4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.wrMsteCtl()** (5 connections) — `src/core/Bus.hpp`
+- **GemdosHd::flushCache()** (5 connections) — `src/io/GemdosHd.cpp`
+- **.megaSteCacheFlush()** (4 connections) — `src/core/Bus.hpp`
+- **.acsiDmaTransfer()** (4 connections) — `src/io/Fdc.hpp`
+- **.clearHdcIrq()** (4 connections) — `src/io/Fdc.hpp`
+- **.noteFifoFlush()** (3 connections) — `src/io/Fdc.hpp`
+- **.onAcsiIrq()** (3 connections) — `src/io/Fdc.hpp`
+- **.dmaError()** (3 connections) — `src/io/Acsi.hpp`
+- **.markDmaRangeError()** (3 connections) — `src/io/Acsi.hpp`
+- **dmaMaskAddressHigh()** (3 connections) — `src/io/Fdc.cpp`
+- **size_t** (3 connections)
+- **Patchs TOS : ce qu'ils contournent (audit du 2026-11-04)** (3 connections) — `docs/HATARI_AUTOMATION.md`
+- **SCSI du TT** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.byteCount()** (2 connections) — `src/io/Acsi.hpp`
+- **.setIcdOk()** (2 connections) — `src/io/Acsi.hpp`
+- **.megaSteCacheEnabled()** (2 connections) — `src/core/Bus.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 103](Community_103.md) (19 shared connections)
-- [Community 452](Community_452.md) (14 shared connections)
-- [Community 298](Community_298.md) (11 shared connections)
-- [Community 24](Community_24.md) (7 shared connections)
-- [Community 548](Community_548.md) (5 shared connections)
-- [Community 96](Community_96.md) (5 shared connections)
-- [Community 214](Community_214.md) (3 shared connections)
-- [Community 23](Community_23.md) (3 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 392](Community_392.md) (2 shared connections)
-- [Community 135](Community_135.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
+- [Community 12](Community_12.md) (25 shared connections)
+- [Community 103](Community_103.md) (12 shared connections)
+- [Community 23](Community_23.md) (6 shared connections)
+- [Community 80](Community_80.md) (5 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 548](Community_548.md) (3 shared connections)
+- [Community 175](Community_175.md) (2 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
+- [Community 201](Community_201.md) (2 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 508](Community_508.md) (2 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/gui/App.hpp`
+- `docs/HATARI_AUTOMATION.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/Bus.hpp`
 - `src/io/Acsi.hpp`
-- `src/io/TtScsi.cpp`
-- `src/io/TtScsi.hpp`
-- `tests/acsi_capacity_limit_logic.cpp`
-- `tests/acsi_large_bounds_logic.cpp`
-- `tests/acsi_partitions_logic.cpp`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/GemdosHd.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 62 (44%)
-- INFERRED: 80 (56%)
+- EXTRACTED: 52 (49%)
+- INFERRED: 55 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

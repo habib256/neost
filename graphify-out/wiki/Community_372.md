@@ -1,24 +1,21 @@
 # Community 372
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **.catchUpCpuTx()** (11 connections) — `src/io/Ikbd.hpp`
-- **.scheduleCpuTx()** (6 connections) — `src/io/Ikbd.hpp`
-- **.write8()** (5 connections) — `src/io/Ikbd.hpp`
-- **.resetHw()** (5 connections) — `src/io/Ikbd.hpp`
-- **.nextTxClock()** (4 connections) — `src/io/Ikbd.hpp`
-- **.aciaFrameBits()** (4 connections) — `src/io/Ikbd.hpp`
-- **.read8()** (4 connections) — `src/io/Ikbd.hpp`
-- **.aciaFrameBit()** (3 connections) — `src/io/Ikbd.hpp`
-- **.advanceTx()** (3 connections) — `src/io/Ikbd.hpp`
+- **CustomW** (8 connections) — `src/io/Ikbd.hpp`
+- **CW_AS** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_BOOT** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_CHAOSAD** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_DRAGONNELS** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_FROGGIES** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_IGNORE** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_NONE** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 483](Community_483.md) (10 shared connections)
-- [Community 7](Community_7.md) (9 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
@@ -26,8 +23,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 18 (55%)
-- INFERRED: 15 (45%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

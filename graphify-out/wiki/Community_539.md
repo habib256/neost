@@ -4,36 +4,23 @@
 
 ## Key Concepts
 
-- **machineHasBlitter()** (10 connections) — `src/core/MachineType.hpp`
-- **Bus::buildIoFault()** (6 connections) — `src/core/Bus.cpp`
-- **Passe de cohérence doc ↔ code (2026-08-19)** (3 connections) — `CHANGELOG.md`
-- **.claimsBlitter()** (2 connections) — `src/core/Bus.hpp`
+- **Checks** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **count** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **failures** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
 
 ## Relationships
 
-- [Community 508](Community_508.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
-- [Community 207](Community_207.md) (1 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 477](Community_477.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
-- `src/core/MachineType.hpp`
+- `tests/stx_data_crc_write_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (33%)
-- INFERRED: 12 (67%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,26 +1,24 @@
 # Community 550
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Event** (5 connections) — `src/audio/Mt32Synth.hpp`
-- **cycle** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **msg** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **sysex** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **retro_vfs_interface_info** (3 connections) — `src/libretro/libretro.h`
+- **iface** (1 connections) — `src/libretro/libretro.h`
+- **required_interface_version** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Mt32Synth.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

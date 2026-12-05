@@ -15,11 +15,11 @@
 - **assemble_at_speed()** (4 connections) — `tools/cpu_swap_gate.py`
 - **etalon_scenarios()** (4 connections) — `tools/cpu_swap_gate.py`
 - **build()** (4 connections) — `tools/cpu_swap_gate.py`
+- **build()** (4 connections) — `tools/cpu_swap_gate.py`
+- **__init__()** (3 connections) — `tools/cpu_swap_gate.py`
 - **compare()** (3 connections) — `tools/cpu_swap_gate.py`
-- **build()** (3 connections) — `tools/cpu_swap_gate.py`
 - **self_blit()** (3 connections) — `tools/cpu_swap_gate.py`
 - **suite_of()** (2 connections) — `tools/cpu_swap_gate.py`
-- **__init__()** (1 connections) — `tools/cpu_swap_gate.py`
 - **build()** (1 connections) — `tools/cpu_swap_gate.py`
 - **diag()** (1 connections) — `tools/cpu_swap_gate.py`
 - **build()** (1 connections) — `tools/cpu_swap_gate.py`
@@ -32,13 +32,12 @@
 
 ## Relationships
 
-- [Community 18](Community_18.md) (6 shared connections)
-- [Community 301](Community_301.md) (5 shared connections)
-- [Community 26](Community_26.md) (3 shared connections)
-- [Community 30](Community_30.md) (3 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 100](Community_100.md) (2 shared connections)
-- [Community 273](Community_273.md) (1 shared connections)
+- [Community 26](Community_26.md) (12 shared connections)
+- [Community 18](Community_18.md) (5 shared connections)
+- [Community 459](Community_459.md) (3 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
 - [Community 49](Community_49.md) (1 shared connections)
 
 ## Source Files
@@ -47,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 57 (86%)
-- INFERRED: 9 (14%)
+- EXTRACTED: 58 (85%)
+- INFERRED: 10 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,15 +1,14 @@
 # Community 285
 
-> 34 nodes
+> 32 nodes
 
 ## Key Concepts
 
 - **7zArcIn.c** (27 connections) — `extern/lzma/7zArcIn.c`
 - **CSzData** (12 connections)
 - **ReadBitUi32s()** (9 connections) — `extern/lzma/7zArcIn.c`
-- **ISzAllocPtr** (9 connections)
+- **UInt32** (9 connections)
 - **SzArEx_Free()** (8 connections) — `extern/lzma/7zArcIn.c`
-- **SRes** (8 connections)
 - **ReadBitVector()** (7 connections) — `extern/lzma/7zArcIn.c`
 - **ReadUi32s()** (7 connections) — `extern/lzma/7zArcIn.c`
 - **SzReadNumber32()** (7 connections) — `extern/lzma/7zArcIn.c`
@@ -29,16 +28,20 @@
 - **SzBitUi32s_Alloc()** (4 connections) — `extern/lzma/7zArcIn.c`
 - **SzBitUi64s_Free()** (4 connections) — `extern/lzma/7zArcIn.c`
 - **CSzBitUi32s** (4 connections)
-- *... and 9 more nodes in this community*
+- **CountDefinedBits()** (3 connections) — `extern/lzma/7zArcIn.c`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 119](Community_119.md) (10 shared connections)
-- [Community 245](Community_245.md) (3 shared connections)
-- [Community 353](Community_353.md) (1 shared connections)
-- [Community 163](Community_163.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
+- [Community 349](Community_349.md) (13 shared connections)
+- [Community 350](Community_350.md) (8 shared connections)
+- [Community 93](Community_93.md) (2 shared connections)
+- [Community 353](Community_353.md) (2 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
 - [Community 473](Community_473.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,7 +50,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 102 (97%)
+- EXTRACTED: 103 (97%)
 - INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 

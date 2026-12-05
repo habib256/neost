@@ -6,11 +6,11 @@
 
 - **DeviceProfile** (6 connections) — `src/audio/MidiDeviceProfiles.hpp`
 - **profileFor()** (3 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **string** (1 connections)
 - **channels** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
 - **detail** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
 - **label** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
 - **match** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **string** (1 connections)
 
 ## Relationships
 

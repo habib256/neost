@@ -5,8 +5,8 @@
 ## Key Concepts
 
 - **windows** (6 connections) — `.github/workflows/release.yml`
-- **steps** (6 connections) — `.github/workflows/release.yml`
-- **run** (2 connections) — `.github/workflows/release.yml`
+- **run** (3 connections) — `.github/workflows/release.yml`
+- **defaults** (2 connections) — `.github/workflows/release.yml`
 - **defaults** (2 connections) — `.github/workflows/release.yml`
 - **shell** (1 connections) — `.github/workflows/release.yml`
 - **needs** (1 connections) — `.github/workflows/release.yml`
@@ -15,10 +15,9 @@
 
 ## Relationships
 
-- [Community 144](Community_144.md) (3 shared connections)
-- [Community 265](Community_265.md) (1 shared connections)
-- [Community 210](Community_210.md) (1 shared connections)
+- [Community 144](Community_144.md) (1 shared connections)
 - [Community 148](Community_148.md) (1 shared connections)
+- [Community 615](Community_615.md) (1 shared connections)
 
 ## Source Files
 
@@ -26,7 +25,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

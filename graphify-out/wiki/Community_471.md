@@ -1,12 +1,11 @@
 # Community 471
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
 - **NavRepeat** (6 connections) — `src/gui/NavRepeat.hpp`
-- **NavRepeat.hpp** (4 connections) — `src/gui/NavRepeat.hpp`
-- **.tick()** (1 connections) — `src/gui/NavRepeat.hpp`
+- **.tick()** (3 connections) — `src/gui/NavRepeat.hpp`
 - **kFirstDelayMs** (1 connections) — `src/gui/NavRepeat.hpp`
 - **kRepeatMs** (1 connections) — `src/gui/NavRepeat.hpp`
 - **next_** (1 connections) — `src/gui/NavRepeat.hpp`
@@ -14,9 +13,9 @@
 
 ## Relationships
 
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
 - [Community 4](Community_4.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
@@ -24,8 +23,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (75%)
+- INFERRED: 2 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

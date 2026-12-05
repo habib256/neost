@@ -1,43 +1,45 @@
 # Community 490
 
-> 13 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **MoiraDebugger.h** (14 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **SoftwareTraps** (8 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **SoftwareTrap** (4 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.create()** (4 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **u16** (4 connections)
-- **.resolve()** (3 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.isLineAInstr()** (3 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.isLineFInstr()** (2 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **u16** (2 connections)
-- **unordered_map** (2 connections)
-- **ostream** (2 connections)
-- **instruction** (1 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **traps** (1 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **.read_memory()** (24 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_jsset_ea()** (3 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_do_ea()** (3 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_jsclr_ea()** (3 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_jset_ea()** (3 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_jset_pp()** (2 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_jset_reg()** (2 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_jsset_aa()** (2 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_jsset_pp()** (2 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_jsset_reg()** (2 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_do_aa()** (2 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_do_imm()** (2 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_do_reg()** (2 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_jclr_aa()** (2 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_jclr_pp()** (2 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_jclr_reg()** (2 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_jsclr_aa()** (2 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_jsclr_pp()** (2 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_jsclr_reg()** (2 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_jset_aa()** (2 connections) — `src/io/Dsp56001Disasm.cpp`
 
 ## Relationships
 
-- [Community 134](Community_134.md) (7 shared connections)
-- [Community 121](Community_121.md) (2 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
-- [Community 57](Community_57.md) (1 shared connections)
-- [Community 109](Community_109.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 302](Community_302.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
-- [Community 101](Community_101.md) (1 shared connections)
+- [Community 307](Community_307.md) (20 shared connections)
+- [Community 507](Community_507.md) (6 shared connections)
+- [Community 703](Community_703.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraDebugger.h`
+- `src/io/Dsp56001Disasm.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 46 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

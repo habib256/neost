@@ -1,35 +1,35 @@
 # Community 297
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **rtc_long_elapsed_logic.cpp** (7 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **testRtcLongElapsed()** (6 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **afterEpoch()** (3 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **.equal()** (3 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **DateTime** (2 connections)
-- **count** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **failures** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **Rtc** (1 connections)
+- **DateTime** (7 connections) — `src/io/UltraSatan.hpp`
+- **Pending** (6 connections) — `src/io/UltraSatan.hpp`
+- **day** (1 connections) — `src/io/UltraSatan.hpp`
+- **hour** (1 connections) — `src/io/UltraSatan.hpp`
+- **min** (1 connections) — `src/io/UltraSatan.hpp`
+- **month** (1 connections) — `src/io/UltraSatan.hpp`
+- **sec** (1 connections) — `src/io/UltraSatan.hpp`
+- **year** (1 connections) — `src/io/UltraSatan.hpp`
+- **Clock** (1 connections) — `src/io/UltraSatan.hpp`
+- **Name** (1 connections) — `src/io/UltraSatan.hpp`
+- **None** (1 connections) — `src/io/UltraSatan.hpp`
+- **Settings** (1 connections) — `src/io/UltraSatan.hpp`
 
 ## Relationships
 
-- [Community 466](Community_466.md) (2 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 29](Community_29.md) (2 shared connections)
+- [Community 283](Community_283.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/rtc_long_elapsed_logic.cpp`
+- `src/io/UltraSatan.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

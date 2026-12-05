@@ -5,7 +5,6 @@
 ## Key Concepts
 
 - **retro_vfs_interface** (75 connections) — `src/libretro/libretro.h`
-- **truncate** (2 connections) — `src/libretro/libretro.h`
 - **retro_vfs_close_t** (1 connections)
 - **retro_vfs_closedir_t** (1 connections)
 - **retro_vfs_copy_begin_t** (1 connections)
@@ -29,13 +28,13 @@
 - **retro_vfs_rename_t** (1 connections)
 - **retro_vfs_seek_t** (1 connections)
 - **retro_vfs_set_mtime_t** (1 connections)
+- **retro_vfs_set_readonly_t** (1 connections)
 - *... and 46 more nodes in this community*
 
 ## Relationships
 
 - [Community 152](Community_152.md) (4 shared connections)
 - [Community 83](Community_83.md) (1 shared connections)
-- [Community 63](Community_63.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,8 +42,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 75 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 75 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

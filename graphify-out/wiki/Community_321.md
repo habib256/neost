@@ -1,50 +1,36 @@
 # Community 321
 
-> 23 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **TtRtc.cpp** (26 connections) — `src/io/TtRtc.cpp`
-- **.schedule()** (11 connections) — `src/io/TtRtc.hpp`
-- **.read()** (8 connections) — `src/io/TtRtc.hpp`
-- **.onEvent()** (8 connections) — `src/io/TtRtc.hpp`
-- **.write()** (7 connections) — `src/io/TtRtc.hpp`
-- **.now()** (6 connections) — `src/io/TtRtc.hpp`
-- **.ticksAt()** (6 connections) — `src/io/TtRtc.hpp`
-- **.updateEnabled()** (6 connections) — `src/io/TtRtc.hpp`
-- **.updating()** (5 connections) — `src/io/TtRtc.hpp`
-- **.calendarByte()** (5 connections) — `src/io/TtRtc.hpp`
-- **.powerOn()** (4 connections) — `src/io/TtRtc.hpp`
-- **.serialize()** (4 connections) — `src/io/TtRtc.hpp`
-- **.periodicTicks()** (4 connections) — `src/io/TtRtc.hpp`
-- **.advanceCalendar()** (3 connections) — `src/io/TtRtc.hpp`
-- **.writeCalendar()** (3 connections) — `src/io/TtRtc.hpp`
-- **.cycleAt()** (3 connections) — `src/io/TtRtc.hpp`
-- **.dividerRunning()** (3 connections) — `src/io/TtRtc.hpp`
-- **.encode()** (2 connections) — `src/io/TtRtc.hpp`
-- **.decode()** (2 connections) — `src/io/TtRtc.hpp`
-- **.disconnect()** (2 connections) — `src/io/TtRtc.hpp`
-- **.updateIrq()** (2 connections) — `src/io/TtRtc.hpp`
-- **DateTime** (1 connections)
-- **StateArchive** (1 connections)
+- **Rig** (12 connections) — `tests/ikbd_autosend_logic.cpp`
+- **.due()** (3 connections) — `tests/ikbd_autosend_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_autosend_logic.cpp`
+- **.warm()** (2 connections) — `tests/ikbd_autosend_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **Source** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_autosend_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_autosend_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_autosend_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_autosend_logic.cpp`
 
 ## Relationships
 
-- [Community 124](Community_124.md) (22 shared connections)
-- [Community 452](Community_452.md) (3 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 165](Community_165.md) (1 shared connections)
-- [Community 212](Community_212.md) (1 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 125](Community_125.md) (2 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/TtRtc.cpp`
-- `src/io/TtRtc.hpp`
+- `tests/ikbd_autosend_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (65%)
-- INFERRED: 26 (35%)
+- EXTRACTED: 13 (81%)
+- INFERRED: 3 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

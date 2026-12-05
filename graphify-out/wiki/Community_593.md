@@ -1,27 +1,38 @@
 # Community 593
 
-> 4 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **.equal()** (2 connections) — `tests/stx_absent_track_logic.cpp`
-- **count** (1 connections) — `tests/stx_absent_track_logic.cpp`
-- **failures** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **ArchState** (13 connections) — `src/core/Cpu68k.hpp`
+- **Cpu68k::archState()** (4 connections) — `src/core/Cpu68k.cpp`
+- **.isStopped()** (2 connections) — `src/core/Cpu68k.cpp`
+- **a** (1 connections) — `src/core/Cpu68k.hpp`
+- **busClock** (1 connections) — `src/core/Cpu68k.hpp`
+- **d** (1 connections) — `src/core/Cpu68k.hpp`
+- **halted** (1 connections) — `src/core/Cpu68k.hpp`
+- **irc** (1 connections) — `src/core/Cpu68k.hpp`
+- **ird** (1 connections) — `src/core/Cpu68k.hpp`
+- **pc0** (1 connections) — `src/core/Cpu68k.hpp`
+- **sr** (1 connections) — `src/core/Cpu68k.hpp`
+- **ssp** (1 connections) — `src/core/Cpu68k.hpp`
+- **stopped** (1 connections) — `src/core/Cpu68k.hpp`
+- **usp** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 201](Community_201.md) (1 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_absent_track_logic.cpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

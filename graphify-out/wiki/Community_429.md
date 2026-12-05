@@ -1,6 +1,6 @@
 # Community 429
 
-> 17 nodes
+> 18 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **Décomposition de l'écart global (2026-10-19)** (9 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
 - **Audit indépendant et expériences causales** (1 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
 - **Borne de durée** (1 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
+- **Cohérence BUSY / GPU_DONE dans NeoST** (1 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
 - **Correctif NeoST indépendant** (1 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
 - **Correction du préfetch appuyée par le microcode matériel** (1 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
 - **Expérience de préfetch dans une copie temporaire de Moira** (1 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
@@ -25,7 +26,6 @@
 ## Relationships
 
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 545](Community_545.md) (1 shared connections)
 
 ## Source Files
 

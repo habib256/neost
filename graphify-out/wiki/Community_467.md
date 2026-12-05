@@ -1,40 +1,26 @@
 # Community 467
 
-> 13 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **7zAlloc.c** (10 connections) — `extern/lzma/7zAlloc.c`
-- **SzFree()** (4 connections) — `extern/lzma/7zAlloc.c`
-- **SzFreeTemp()** (4 connections) — `extern/lzma/7zAlloc.c`
-- **ISzAllocPtr** (4 connections)
-- **retro_memory_status** (3 connections) — `src/libretro/libretro.h`
-- **Print_Alloc()** (3 connections) — `extern/lzma/7zAlloc.c`
-- **Print_Free()** (3 connections) — `extern/lzma/7zAlloc.c`
-- **SzAlloc()** (3 connections) — `extern/lzma/7zAlloc.c`
-- **SzAllocTemp()** (3 connections) — `extern/lzma/7zAlloc.c`
-- **7zAlloc.h** (3 connections) — `extern/lzma/7zAlloc.h`
-- **free** (3 connections) — `src/libretro/libretro.h`
-- **stdio** (2 connections)
-- **total** (1 connections) — `src/libretro/libretro.h`
+- **Result** (4 connections) — `src/io/UsbDevice.hpp`
+- **Ack** (1 connections) — `src/io/UsbDevice.hpp`
+- **Nak** (1 connections) — `src/io/UsbDevice.hpp`
+- **Stall** (1 connections) — `src/io/UsbDevice.hpp`
 
 ## Relationships
 
-- [Community 245](Community_245.md) (3 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
-- [Community 409](Community_409.md) (1 shared connections)
+- [Community 22](Community_22.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zAlloc.c`
-- `extern/lzma/7zAlloc.h`
-- `src/libretro/libretro.h`
+- `src/io/UsbDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (92%)
-- INFERRED: 2 (8%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

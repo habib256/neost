@@ -1,44 +1,49 @@
 # Community 217
 
-> 20 nodes
+> 49 nodes
 
 ## Key Concepts
 
-- **MmuContext** (33 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **u64** (1 connections)
-- **addrBits** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **ci** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **depth** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **descrAddr** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **faultAddr** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **fc** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **flags** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **indexBits** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **lastTable** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **level** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **lowerLimit** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **modified** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **ptest** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **shiftCnt** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **su** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **super** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **upperLimit** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **wp** (1 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **Unit** (35 connections) — `src/io/FalconIde.hpp`
+- **Action** (12 connections) — `src/io/FalconIde.hpp`
+- **Phase** (7 connections) — `src/io/FalconIde.hpp`
+- **array** (2 connections)
+- **vector** (1 connections)
+- **BlockIn** (1 connections) — `src/io/FalconIde.hpp`
+- **BlockOut** (1 connections) — `src/io/FalconIde.hpp`
+- **BlockWritten** (1 connections) — `src/io/FalconIde.hpp`
+- **Complete** (1 connections) — `src/io/FalconIde.hpp`
+- **None** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketChunk** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketDone** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketExec** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketReady** (1 connections) — `src/io/FalconIde.hpp`
+- **ResetDone** (1 connections) — `src/io/FalconIde.hpp`
+- **Busy** (1 connections) — `src/io/FalconIde.hpp`
+- **DataIn** (1 connections) — `src/io/FalconIde.hpp`
+- **DataOut** (1 connections) — `src/io/FalconIde.hpp`
+- **Idle** (1 connections) — `src/io/FalconIde.hpp`
+- **Packet** (1 connections) — `src/io/FalconIde.hpp`
+- **action** (1 connections) — `src/io/FalconIde.hpp`
+- **block** (1 connections) — `src/io/FalconIde.hpp`
+- **buf** (1 connections) — `src/io/FalconIde.hpp`
+- **command** (1 connections) — `src/io/FalconIde.hpp`
+- **count** (1 connections) — `src/io/FalconIde.hpp`
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 284](Community_284.md) (13 shared connections)
-- [Community 149](Community_149.md) (1 shared connections)
+- [Community 85](Community_85.md) (4 shared connections)
+- [Community 552](Community_552.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MMU/MMU030.cpp`
-- `extern/moira/Moira/MMU/MMU030.h`
+- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 52 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

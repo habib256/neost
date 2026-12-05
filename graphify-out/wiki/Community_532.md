@@ -1,33 +1,41 @@
 # Community 532
 
-> 6 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **.updateIrq()** (5 connections) — `src/io/Mfp.hpp`
-- **.earliestEligible()** (5 connections) — `src/io/Mfp.hpp`
-- **.checkPendingInterrupts()** (4 connections) — `src/io/Mfp.hpp`
-- **.highestInService()** (4 connections) — `src/io/Mfp.hpp`
-- **.irqSource()** (4 connections) — `src/io/Mfp.hpp`
-- **A43, MFP : élection par priorité fixe, Fuzion à l'appui (2026-11-10)** (2 connections) — `CHANGELOG.md`
+- **Le mode serveur de `neost-headless` : piloter NeoST depuis l'extérieur** (13 connections) — `docs/SERVER.md`
+- **10. Outils — `memdiff`, `explore`** (3 connections) — `docs/SERVER.md`
+- **5. Le mode serveur — `--server`** (3 connections) — `docs/SERVER.md`
+- **3. Injecter les entrées** (2 connections) — `docs/SERVER.md`
+- **4. Observer — `--probe`, `--probe-every`, `--hash-ram`** (2 connections) — `docs/SERVER.md`
+- **0. Démarrer en cinq commandes** (1 connections) — `docs/SERVER.md`
+- **11. Rapporter une divergence** (1 connections) — `docs/SERVER.md`
+- **1. Le contrat de déterminisme** (1 connections) — `docs/SERVER.md`
+- **2. Ce que ça vaut, mesuré** (1 connections) — `docs/SERVER.md`
+- **6. La boucle d'exploration, en ligne de commande** (1 connections) — `docs/SERVER.md`
+- **7. Recette vérifiée — Rick Dangerous jusqu'en jeu** (1 connections) — `docs/SERVER.md`
+- **8. Pièges connus** (1 connections) — `docs/SERVER.md`
+- **9. Oracle différentiel — `tools/drive_oracle.py`** (1 connections) — `docs/SERVER.md`
+- **Client d'exemple — `tools/drive_explore.py`** (1 connections) — `docs/SERVER.md`
+- **Paralléliser** (1 connections) — `docs/SERVER.md`
+- **Scripts joystick — `--joy-script N "SCRIPT"`, `--joy-script-file N FICHIER`** (1 connections) — `docs/SERVER.md`
+- **Spécification du protocole (pour écrire un client)** (1 connections) — `docs/SERVER.md`
+- **Trouver les variables du jeu — `tools/drive_memdiff.py`** (1 connections) — `docs/SERVER.md`
 
 ## Relationships
 
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 215](Community_215.md) (4 shared connections)
-- [Community 77](Community_77.md) (1 shared connections)
-- [Community 333](Community_333.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Mfp.hpp`
+- `docs/SERVER.md`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (61%)
-- INFERRED: 7 (39%)
+- EXTRACTED: 18 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

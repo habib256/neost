@@ -1,11 +1,14 @@
 # Community 280
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
+- **pgo_train.sh script** (5 connections) — `packaging/raspberry/pgo_train.sh`
 - **pgo_train.sh** (4 connections) — `packaging/raspberry/pgo_train.sh`
-- **pgo_train.sh script** (4 connections) — `packaging/raspberry/pgo_train.sh`
+- **build_native_pi.sh script** (3 connections) — `packaging/raspberry/build_native_pi.sh`
+- **build_native_pi.sh** (2 connections) — `packaging/raspberry/build_native_pi.sh`
+- **configure()** (2 connections) — `packaging/raspberry/build_native_pi.sh`
 - **have()** (2 connections) — `packaging/raspberry/pgo_train.sh`
 - **opt()** (2 connections) — `packaging/raspberry/pgo_train.sh`
 - **pub()** (2 connections) — `packaging/raspberry/pgo_train.sh`
@@ -16,11 +19,12 @@
 
 ## Source Files
 
+- `packaging/raspberry/build_native_pi.sh`
 - `packaging/raspberry/pgo_train.sh`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

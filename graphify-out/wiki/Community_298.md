@@ -1,54 +1,62 @@
 # Community 298
 
-> 32 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **Acsi.cpp** (49 connections) — `src/io/Acsi.cpp`
-- **.prepRespBuf()** (10 connections) — `src/io/Acsi.hpp`
-- **.usatanSlot()** (10 connections) — `src/io/Acsi.hpp`
-- **Acsi::cmdReadSector()** (7 connections) — `src/io/Acsi.cpp`
-- **.count()** (6 connections) — `src/io/Acsi.hpp`
-- **Acsi::cmdInquiry()** (6 connections) — `src/io/Acsi.cpp`
-- **Acsi::cmdWriteSector()** (6 connections) — `src/io/Acsi.cpp`
-- **.lba()** (5 connections) — `src/io/Acsi.hpp`
-- **.readBlocks()** (5 connections) — `src/io/Acsi.hpp`
-- **Acsi::cmdReadCapacity()** (4 connections) — `src/io/Acsi.cpp`
-- **Acsi::cmdRequestSense()** (4 connections) — `src/io/Acsi.cpp`
-- **Acsi::lba()** (4 connections) — `src/io/Acsi.cpp`
-- **Acsi::cmdModeSense()** (3 connections) — `src/io/Acsi.cpp`
-- **Acsi::cmdReportLuns()** (3 connections) — `src/io/Acsi.cpp`
-- **Acsi::cmdSeek()** (3 connections) — `src/io/Acsi.cpp`
-- **Acsi::cmdTestUnitReady()** (3 connections) — `src/io/Acsi.cpp`
-- **Acsi::executeUltraSatan()** (3 connections) — `src/io/Acsi.cpp`
-- **.lun()** (3 connections) — `src/io/Acsi.hpp`
-- **Acsi::overlayBytes()** (3 connections) — `src/io/Acsi.cpp`
-- **Acsi::partitionCount()** (3 connections) — `src/io/Acsi.cpp`
-- **partitionCountOne()** (3 connections) — `src/io/Acsi.cpp`
-- **Acsi::anyEnabled()** (2 connections) — `src/io/Acsi.cpp`
-- **Acsi::anyImage()** (2 connections) — `src/io/Acsi.cpp`
-- **Acsi::cmdFormatDrive()** (2 connections) — `src/io/Acsi.cpp`
-- **Acsi::count()** (2 connections) — `src/io/Acsi.cpp`
-- *... and 7 more nodes in this community*
+- **crossbar_logic.cpp** (41 connections) — `tests/crossbar_logic.cpp`
+- **.runUntil()** (23 connections) — `src/io/Dsp56001.hpp`
+- **.poke()** (21 connections) — `src/io/Dsp56001.hpp`
+- **testCrossbar()** (21 connections) — `tests/crossbar_logic.cpp`
+- **check()** (20 connections) — `tests/crossbar_logic.cpp`
+- **.skipBootstrap()** (15 connections) — `src/io/Dsp56001.hpp`
+- **testSsiStereoOrder()** (13 connections) — `tests/crossbar_logic.cpp`
+- **testDspHandshakeFirstWord()** (12 connections) — `tests/crossbar_logic.cpp`
+- **testSsiTightSlot()** (12 connections) — `tests/crossbar_logic.cpp`
+- **testDspHandshakeHeld()** (11 connections) — `tests/crossbar_logic.cpp`
+- **testAdcPsgRecord()** (10 connections) — `tests/crossbar_logic.cpp`
+- **testDspHandshakeLazy()** (10 connections) — `tests/crossbar_logic.cpp`
+- **testSsiEightSlots()** (10 connections) — `tests/crossbar_logic.cpp`
+- **jmp()** (9 connections) — `tests/crossbar_logic.cpp`
+- **movepImm()** (9 connections) — `tests/crossbar_logic.cpp`
+- **testDspLink()** (9 connections) — `tests/crossbar_logic.cpp`
+- **testSsiDisabledSlot()** (9 connections) — `tests/crossbar_logic.cpp`
+- **DSP56001 dans la machine** (9 connections) — `docs/FALCON_BRINGUP.md`
+- **loadCopyProgram()** (8 connections) — `tests/crossbar_logic.cpp`
+- **movepReg()** (8 connections) — `tests/crossbar_logic.cpp`
+- **testRates()** (8 connections) — `tests/crossbar_logic.cpp`
+- **testSerialize()** (7 connections) — `tests/crossbar_logic.cpp`
+- **jclrPp()** (5 connections) — `tests/crossbar_logic.cpp`
+- **checkNear()** (4 connections) — `tests/crossbar_logic.cpp`
+- **testEvenBytes()** (4 connections) — `tests/crossbar_logic.cpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 103](Community_103.md) (29 shared connections)
-- [Community 122](Community_122.md) (11 shared connections)
-- [Community 392](Community_392.md) (6 shared connections)
-- [Community 548](Community_548.md) (5 shared connections)
-- [Community 452](Community_452.md) (4 shared connections)
-- [Community 4](Community_4.md) (4 shared connections)
+- [Community 293](Community_293.md) (21 shared connections)
+- [Community 163](Community_163.md) (17 shared connections)
+- [Community 452](Community_452.md) (7 shared connections)
+- [Community 41](Community_41.md) (4 shared connections)
+- [Community 289](Community_289.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 228](Community_228.md) (3 shared connections)
+- [Community 116](Community_116.md) (3 shared connections)
+- [Community 77](Community_77.md) (2 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
+- [Community 272](Community_272.md) (2 shared connections)
+- [Community 423](Community_423.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Acsi.cpp`
-- `src/io/Acsi.hpp`
+- `CHANGELOG.md`
+- `docs/FALCON_BRINGUP.md`
+- `src/io/Dsp56001.hpp`
+- `tests/crossbar_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 106 (95%)
-- INFERRED: 5 (5%)
+- EXTRACTED: 123 (59%)
+- INFERRED: 85 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

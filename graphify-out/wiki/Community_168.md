@@ -1,38 +1,46 @@
 # Community 168
 
-> 15 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **Rig** (15 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **.first()** (5 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **.dta()** (3 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **.name()** (3 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **.next()** (3 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **.trap()** (3 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **string** (3 connections)
-- **.Rig()** (2 connections) — `tests/gemdos_dta_reuse_logic.cpp`
+- **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
+- **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
+- **.prepare()** (4 connections) — `tests/fdc_acsi_logic.cpp`
+- **.data()** (3 connections) — `tests/fdc_acsi_logic.cpp`
+- **.ack()** (3 connections) — `tests/fdc_acsi_logic.cpp`
+- **.advance()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.start()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.irq()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_acsi_logic.cpp`
 - **Bus** (1 connections)
-- **Cpu68k** (1 connections)
-- **GemdosHd** (1 connections)
-- **bus** (1 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **cpu** (1 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **gemdos** (1 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **intercepted** (1 connections) — `tests/gemdos_dta_reuse_logic.cpp`
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **live** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_acsi_logic.cpp`
 
 ## Relationships
 
-- [Community 41](Community_41.md) (3 shared connections)
+- [Community 80](Community_80.md) (5 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
 - [Community 452](Community_452.md) (1 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_dta_reuse_logic.cpp`
+- `tests/fdc_acsi_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,58 +1,56 @@
 # Community 22
 
-> 61 nodes
+> 42 nodes
 
 ## Key Concepts
 
-- **UsbDevice** (58 connections) — `src/io/UsbDevice.hpp`
-- **UsbDevice.cpp** (23 connections) — `src/io/UsbDevice.cpp`
-- **.transfer()** (7 connections) — `src/io/UsbDevice.hpp`
-- **.bulk()** (7 connections) — `src/io/UsbDevice.hpp`
-- **.report()** (6 connections) — `src/io/UsbDevice.hpp`
-- **setup_** (5 connections) — `src/io/UsbDevice.hpp`
-- **.scsi()** (5 connections) — `src/io/UsbDevice.hpp`
-- **.control()** (4 connections) — `src/io/UsbDevice.hpp`
-- **.parseSpec()** (4 connections) — `src/io/UsbDevice.hpp`
-- **.attach()** (4 connections) — `src/io/UsbDevice.hpp`
-- **.descriptor()** (4 connections) — `src/io/UsbDevice.hpp`
-- **.serialize()** (3 connections) — `src/io/UsbDevice.hpp`
-- **le16()** (3 connections) — `src/io/UsbDevice.cpp`
-- **le32()** (3 connections) — `src/io/UsbDevice.cpp`
-- **Result** (3 connections)
-- **.keyEvent()** (2 connections) — `src/io/UsbDevice.hpp`
-- **.mouseEvent()** (2 connections) — `src/io/UsbDevice.hpp`
-- **.tick()** (2 connections) — `src/io/UsbDevice.hpp`
-- **.UsbDevice()** (2 connections) — `src/io/UsbDevice.hpp`
-- **.reset()** (2 connections) — `src/io/UsbDevice.hpp`
-- **be32()** (2 connections) — `src/io/UsbDevice.cpp`
-- **put32()** (2 connections) — `src/io/UsbDevice.cpp`
-- **Kind** (2 connections)
+- **UsbDevice** (60 connections) — `src/io/UsbDevice.hpp`
+- **.image()** (2 connections) — `src/io/UsbDevice.hpp`
 - **string** (2 connections)
+- **.reset()** (1 connections) — `src/io/UsbDevice.hpp`
+- **setup_** (1 connections) — `src/io/UsbDevice.hpp`
+- **.tick()** (1 connections) — `src/io/UsbDevice.hpp`
+- **.UsbDevice()** (1 connections) — `src/io/UsbDevice.hpp`
 - **.address()** (1 connections) — `src/io/UsbDevice.hpp`
-- *... and 36 more nodes in this community*
+- **.operator=()** (1 connections) — `src/io/UsbDevice.hpp`
+- **.readOnly()** (1 connections) — `src/io/UsbDevice.hpp`
+- **vector** (1 connections)
+- **FILE** (1 connections)
+- **blocks_** (1 connections) — `src/io/UsbDevice.hpp`
+- **buttons_** (1 connections) — `src/io/UsbDevice.hpp`
+- **configuration_** (1 connections) — `src/io/UsbDevice.hpp`
+- **controlStall_** (1 connections) — `src/io/UsbDevice.hpp`
+- **cswStatus_** (1 connections) — `src/io/UsbDevice.hpp`
+- **dataLeft_** (1 connections) — `src/io/UsbDevice.hpp`
+- **disk_** (1 connections) — `src/io/UsbDevice.hpp`
+- **diskOffset_** (1 connections) — `src/io/UsbDevice.hpp`
+- **diskTransfer_** (1 connections) — `src/io/UsbDevice.hpp`
+- **halt_** (1 connections) — `src/io/UsbDevice.hpp`
+- **idle_** (1 connections) — `src/io/UsbDevice.hpp`
+- **idleElapsed_** (1 connections) — `src/io/UsbDevice.hpp`
+- **keys_** (1 connections) — `src/io/UsbDevice.hpp`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 452](Community_452.md) (6 shared connections)
-- [Community 356](Community_356.md) (2 shared connections)
+- [Community 424](Community_424.md) (11 shared connections)
+- [Community 414](Community_414.md) (1 shared connections)
+- [Community 356](Community_356.md) (1 shared connections)
 - [Community 45](Community_45.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 351](Community_351.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 112](Community_112.md) (1 shared connections)
-- [Community 522](Community_522.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
+- [Community 160](Community_160.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
+- [Community 283](Community_283.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/UsbDevice.cpp`
 - `src/io/UsbDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 96 (91%)
-- INFERRED: 9 (9%)
+- EXTRACTED: 61 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

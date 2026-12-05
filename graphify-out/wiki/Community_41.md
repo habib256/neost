@@ -1,78 +1,78 @@
 # Community 41
 
-> 128 nodes
+> 198 nodes
 
 ## Key Concepts
 
-- **.saver()** (97 connections) — `src/core/StateArchive.hpp`
-- **.loader()** (95 connections) — `src/core/StateArchive.hpp`
-- **Scc.hpp** (45 connections) — `src/io/Scc.hpp`
-- **.eq()** (44 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **testGemdosDtaReuse()** (9 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **testMfpClock()** (7 connections) — `tests/mfp_clock_logic.cpp`
-- **testMfpTurnaround()** (7 connections) — `tests/mfp_turnaround_logic.cpp`
-- **testMmioFidelity()** (7 connections) — `tests/mmio_fidelity_logic.cpp`
-- **testDmaSoundMmioState()** (6 connections) — `tests/dmasound_mmio_state_logic.cpp`
-- **testIkbdTxControl()** (6 connections) — `tests/ikbd_tx_control_logic.cpp`
-- **testIkbdTxPhase()** (6 connections) — `tests/ikbd_tx_phase_logic.cpp`
-- **testMfpAsyncBreak()** (6 connections) — `tests/mfp_async_break_logic.cpp`
-- **testMfpBreak()** (6 connections) — `tests/mfp_break_logic.cpp`
-- **testMfpGpipLines()** (6 connections) — `tests/mfp_gpip_lines_logic.cpp`
-- **testMfpRxEnable()** (6 connections) — `tests/mfp_rx_enable_logic.cpp`
-- **testMfpRxFormat()** (6 connections) — `tests/mfp_rx_format_logic.cpp`
-- **testMfpRxTiming()** (6 connections) — `tests/mfp_rx_timing_logic.cpp`
-- **testMfpTx()** (6 connections) — `tests/mfp_tx_logic.cpp`
-- **testMfpUnderrunClear()** (6 connections) — `tests/mfp_underrun_clear_logic.cpp`
-- **testMfpUnderrun()** (6 connections) — `tests/mfp_underrun_logic.cpp`
-- **testMidiBreak()** (6 connections) — `tests/midi_break_logic.cpp`
-- **testMidiTxControl()** (6 connections) — `tests/midi_tx_control_logic.cpp`
-- **testMidiTxPhase()** (6 connections) — `tests/midi_tx_phase_logic.cpp`
-- **testMidiTxReclock()** (6 connections) — `tests/midi_tx_reclock_logic.cpp`
-- **testMmuMapping()** (6 connections) — `tests/mmu_logic.cpp`
-- *... and 103 more nodes in this community*
+- **main()** (239 connections) — `tests/selftest_logic.cpp`
+- **.saver()** (127 connections) — `src/core/StateArchive.hpp`
+- **.loader()** (126 connections) — `src/core/StateArchive.hpp`
+- **selftest_logic.cpp** (120 connections) — `tests/selftest_logic.cpp`
+- **testTosImageLoad()** (64 connections) — `tests/selftest_logic.cpp`
+- **checkBool()** (49 connections) — `tests/selftest_logic.cpp`
+- **.run()** (33 connections) — `src/core/Cpu68k.hpp`
+- **.ok()** (32 connections) — `src/core/StateArchive.hpp`
+- **testPortDevices()** (25 connections) — `tests/selftest_logic.cpp`
+- **checkStr()** (24 connections) — `tests/selftest_logic.cpp`
+- **checkHex()** (22 connections) — `tests/selftest_logic.cpp`
+- **checkInt()** (20 connections) — `tests/selftest_logic.cpp`
+- **testFalconNvram()** (19 connections) — `tests/falcon_nvram_logic.cpp`
+- **testCartridgeKey()** (18 connections) — `tests/selftest_logic.cpp`
+- **.read32()** (17 connections) — `src/core/Bus.hpp`
+- **testMidiZones()** (17 connections) — `tests/selftest_logic.cpp`
+- **testDataCycle030()** (15 connections) — `tests/selftest_logic.cpp`
+- **testDataCycleNested030()** (15 connections) — `tests/selftest_logic.cpp`
+- **testFalcon040Profile()** (15 connections) — `tests/selftest_logic.cpp`
+- **testMfpTimerLiveRead()** (15 connections) — `tests/selftest_logic.cpp`
+- **testBlitterRmw()** (14 connections) — `tests/blitter_rmw_logic.cpp`
+- **testTtCback()** (13 connections) — `tests/tt_ciin_logic.cpp`
+- **testSccRxErrorIrq()** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **testAciaResetHoldsTx()** (12 connections) — `tests/selftest_logic.cpp`
+- **testMidiInJitter()** (12 connections) — `tests/selftest_logic.cpp`
+- *... and 173 more nodes in this community*
 
 ## Relationships
 
-- [Community 452](Community_452.md) (100 shared connections)
-- [Community 23](Community_23.md) (53 shared connections)
-- [Community 466](Community_466.md) (8 shared connections)
-- [Community 304](Community_304.md) (8 shared connections)
-- [Community 4](Community_4.md) (6 shared connections)
-- [Community 197](Community_197.md) (5 shared connections)
-- [Community 116](Community_116.md) (4 shared connections)
-- [Community 376](Community_376.md) (4 shared connections)
-- [Community 38](Community_38.md) (4 shared connections)
-- [Community 164](Community_164.md) (4 shared connections)
-- [Community 234](Community_234.md) (3 shared connections)
-- [Community 191](Community_191.md) (3 shared connections)
+- [Community 452](Community_452.md) (121 shared connections)
+- [Community 125](Community_125.md) (53 shared connections)
+- [Community 142](Community_142.md) (51 shared connections)
+- [Community 230](Community_230.md) (43 shared connections)
+- [Community 116](Community_116.md) (34 shared connections)
+- [Community 52](Community_52.md) (32 shared connections)
+- [Community 10](Community_10.md) (29 shared connections)
+- [Community 6](Community_6.md) (25 shared connections)
+- [Community 147](Community_147.md) (20 shared connections)
+- [Community 27](Community_27.md) (19 shared connections)
+- [Community 508](Community_508.md) (19 shared connections)
+- [Community 4](Community_4.md) (19 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FpuEnv.h`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Pacing.hpp`
 - `src/core/StateArchive.hpp`
-- `src/io/Scc.hpp`
+- `src/core/YM2149.hpp`
+- `tests/acsi_write_destination_logic.cpp`
+- `tests/blitter_reset_instruction_logic.cpp`
+- `tests/blitter_rmw_logic.cpp`
+- `tests/cdrom_logic.cpp`
 - `tests/dmasound_microwire_byte_logic.cpp`
-- `tests/dmasound_mmio_state_logic.cpp`
+- `tests/dmasound_microwire_timing_logic.cpp`
+- `tests/dmasound_state_bounds_logic.cpp`
+- `tests/falcon_ide_logic.cpp`
+- `tests/falcon_nvram_logic.cpp`
+- `tests/fdc_acsi_logic.cpp`
+- `tests/fdc_media_change_logic.cpp`
 - `tests/gemdos_dta_reuse_logic.cpp`
-- `tests/ikbd_tx_control_logic.cpp`
-- `tests/ikbd_tx_phase_logic.cpp`
-- `tests/machine_scc_logic.cpp`
-- `tests/mfp_async_break_logic.cpp`
-- `tests/mfp_break_logic.cpp`
-- `tests/mfp_break_rx_logic.cpp`
-- `tests/mfp_clock_logic.cpp`
-- `tests/mfp_gpip_lines_logic.cpp`
-- `tests/mfp_rx_enable_logic.cpp`
-- `tests/mfp_rx_format_logic.cpp`
-- `tests/mfp_rx_timing_logic.cpp`
-- `tests/mfp_state_forgery_logic.cpp`
-- `tests/mfp_turnaround_logic.cpp`
-- `tests/mfp_tx_logic.cpp`
+- `tests/gemdos_snapshot_logic.cpp`
+- `tests/ikbd_acia_format_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 455 (83%)
-- INFERRED: 96 (17%)
+- EXTRACTED: 777 (60%)
+- INFERRED: 524 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

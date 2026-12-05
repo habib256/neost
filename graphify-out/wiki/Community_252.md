@@ -1,37 +1,56 @@
 # Community 252
 
-> 12 nodes
+> 42 nodes
 
 ## Key Concepts
 
-- **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
-- **.send()** (3 connections) — `tests/selftest_logic.cpp`
-- **.run()** (3 connections) — `tests/selftest_logic.cpp`
-- **vector** (3 connections)
-- **.drain()** (2 connections) — `tests/selftest_logic.cpp`
-- **Mfp** (2 connections)
-- **.IkbdRig()** (1 connections) — `tests/selftest_logic.cpp`
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
-- **ikbd** (1 connections) — `tests/selftest_logic.cpp`
-- **mfp** (1 connections) — `tests/selftest_logic.cpp`
-- **sched** (1 connections) — `tests/selftest_logic.cpp`
+- **Videl.cpp** (60 connections) — `src/core/Videl.cpp`
+- **LineMode** (14 connections) — `src/core/Videl.hpp`
+- **.renderRow()** (12 connections) — `src/core/Videl.hpp`
+- **.renderPixels()** (11 connections) — `src/core/Videl.hpp`
+- **.borderColor()** (9 connections) — `src/core/Videl.hpp`
+- **.currentMode()** (9 connections) — `src/core/Videl.hpp`
+- **Videl::counter()** (8 connections) — `src/core/Videl.cpp`
+- **Videl::paintBorders()** (8 connections) — `src/core/Videl.cpp`
+- **.bppOf()** (7 connections) — `src/core/Videl.hpp`
+- **.lineFetch()** (7 connections) — `src/core/Videl.hpp`
+- **.lineSpan()** (7 connections) — `src/core/Videl.hpp`
+- **fill()** (7 connections) — `src/core/Videl.cpp`
+- **.lineAdvance()** (6 connections) — `src/core/Videl.hpp`
+- **.renderAll()** (6 connections) — `src/core/Videl.hpp`
+- **.beamInDe()** (5 connections) — `src/core/Videl.hpp`
+- **.lineAddress()** (5 connections) — `src/core/Videl.hpp`
+- **.lineDisplayed()** (5 connections) — `src/core/Videl.hpp`
+- **.locate()** (5 connections) — `src/core/Videl.hpp`
+- **.paintBorderSpan()** (5 connections) — `src/core/Videl.hpp`
+- **Videl::logBorder()** (5 connections) — `src/core/Videl.cpp`
+- **beam_** (5 connections) — `src/core/Videl.hpp`
+- **.falconArgb()** (4 connections) — `src/core/Videl.hpp`
+- **.logPalette()** (4 connections) — `src/core/Videl.hpp`
+- **Videl::bpp()** (4 connections) — `src/core/Videl.cpp`
+- **Videl::latchMode()** (4 connections) — `src/core/Videl.cpp`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 23](Community_23.md) (3 shared connections)
-- [Community 386](Community_386.md) (1 shared connections)
-- [Community 104](Community_104.md) (1 shared connections)
-- [Community 138](Community_138.md) (1 shared connections)
+- [Community 162](Community_162.md) (33 shared connections)
+- [Community 246](Community_246.md) (18 shared connections)
+- [Community 434](Community_434.md) (12 shared connections)
+- [Community 276](Community_276.md) (6 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
+- [Community 423](Community_423.md) (3 shared connections)
+- [Community 357](Community_357.md) (2 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/selftest_logic.cpp`
+- `src/core/Videl.cpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 136 (80%)
+- INFERRED: 33 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

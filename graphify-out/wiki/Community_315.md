@@ -1,32 +1,54 @@
 # Community 315
 
-> 10 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **MegaSteTransferChecks** (11 connections) — `tools/test_timing_oracle.py`
-- **.valid()** (4 connections) — `tools/test_timing_oracle.py`
-- **.validate()** (4 connections) — `tools/test_timing_oracle.py`
-- **.test_lower_bounds_keep_blitter_at_bus_frequency()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_missing_sample_rejected()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_one_impossible_completion_or_irq_rejected()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_irq_while_busy_rejected_even_with_valid_counts_and_durations()** (2 connections) — `tools/test_timing_oracle.py`
-- **.setUpClass()** (1 connections) — `tools/test_timing_oracle.py`
-- **.test_iack_idle_keeps_cpu_clock_domain()** (1 connections) — `tools/test_timing_oracle.py`
-- **.test_iack_missing_or_wrong_domain_rejected()** (1 connections) — `tools/test_timing_oracle.py`
+- **watchrange_logic.cpp** (30 connections) — `tests/watchrange_logic.cpp`
+- **check()** (12 connections) — `tests/watchrange_logic.cpp`
+- **testWatchRanges()** (12 connections) — `tests/watchrange_logic.cpp`
+- **runStops()** (11 connections) — `tests/watchrange_logic.cpp`
+- **boot()** (10 connections) — `tests/watchrange_logic.cpp`
+- **stopsAt()** (10 connections) — `tests/watchrange_logic.cpp`
+- **Prog** (9 connections) — `tests/watchrange_logic.cpp`
+- **withRange()** (9 connections) — `tests/watchrange_logic.cpp`
+- **Stop** (7 connections) — `tests/watchrange_logic.cpp`
+- **accessProgram()** (7 connections) — `tests/watchrange_logic.cpp`
+- **boot030()** (7 connections) — `tests/watchrange_logic.cpp`
+- **testListAndGuards()** (7 connections) — `tests/watchrange_logic.cpp`
+- **testAliases030()** (6 connections) — `tests/watchrange_logic.cpp`
+- **testKinds()** (6 connections) — `tests/watchrange_logic.cpp`
+- **testMovemExtraRead()** (6 connections) — `tests/watchrange_logic.cpp`
+- **testStreams()** (6 connections) — `tests/watchrange_logic.cpp`
+- **testWrapRefused()** (6 connections) — `tests/watchrange_logic.cpp`
+- **vector** (6 connections)
+- **testBounds()** (5 connections) — `tests/watchrange_logic.cpp`
+- **timedFrames()** (5 connections) — `tests/watchrange_logic.cpp`
+- **testCost()** (4 connections) — `tests/watchrange_logic.cpp`
+- **bootRom()** (3 connections) — `tests/watchrange_logic.cpp`
+- **loopProgram()** (3 connections) — `tests/watchrange_logic.cpp`
+- **testAddressOrSymbol()** (3 connections) — `tests/watchrange_logic.cpp`
+- **testSpec()** (3 connections) — `tests/watchrange_logic.cpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 151](Community_151.md) (3 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
+- [Community 116](Community_116.md) (3 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 508](Community_508.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 621](Community_621.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/test_timing_oracle.py`
+- `tests/watchrange_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 105 (96%)
+- INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

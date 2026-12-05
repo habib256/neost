@@ -1,60 +1,50 @@
 # Community 155
 
-> 35 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **u16** (12 connections)
-- **.isValidExtMMU()** (11 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::isValidExtMMU()** (9 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **MoiraDasmMMU_cpp.h** (9 connections) — `extern/moira/Moira/MoiraDasmMMU_cpp.h`
-- **Moira::dasmPFlush()** (8 connections) — `extern/moira/Moira/MoiraDasmMMU_cpp.h`
-- **Moira::dasmPFlusha()** (8 connections) — `extern/moira/Moira/MoiraDasmMMU_cpp.h`
-- **Moira::dasmPLoad()** (8 connections) — `extern/moira/Moira/MoiraDasmMMU_cpp.h`
-- **Moira::dasmPMove()** (8 connections) — `extern/moira/Moira/MoiraDasmMMU_cpp.h`
-- **Moira::dasmPTest()** (8 connections) — `extern/moira/Moira/MoiraDasmMMU_cpp.h`
-- **Mode** (8 connections)
-- **Size** (8 connections)
-- **u16** (8 connections)
-- **u32** (8 connections)
-- **Moira::dasmPFlush40()** (7 connections) — `extern/moira/Moira/MoiraDasmMMU_cpp.h`
-- **Moira::dasmPGen()** (7 connections) — `extern/moira/Moira/MoiraDasmMMU_cpp.h`
-- **Moira::dasmPTest40()** (7 connections) — `extern/moira/Moira/MoiraDasmMMU_cpp.h`
-- **.mmuFC()** (4 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::execPFlush()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPLoad()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPMove()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPTest()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPFlusha()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::mmuFC()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::translate()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- *... and 10 more nodes in this community*
+- **Rig** (27 connections) — `tests/stx_absent_track_logic.cpp`
+- **.reg()** (8 connections) — `tests/stx_absent_track_logic.cpp`
+- **.dma()** (7 connections) — `tests/stx_absent_track_logic.cpp`
+- **.finish()** (7 connections) — `tests/stx_absent_track_logic.cpp`
+- **.mode()** (6 connections) — `tests/stx_absent_track_logic.cpp`
+- **.data()** (6 connections) — `tests/stx_absent_track_logic.cpp`
+- **.writeTrack()** (6 connections) — `tests/stx_absent_track_logic.cpp`
+- **.writeSector()** (6 connections) — `tests/stx_absent_track_logic.cpp`
+- **.readSector()** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **.seek()** (3 connections) — `tests/stx_absent_track_logic.cpp`
+- **.seekVerify()** (3 connections) — `tests/stx_absent_track_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_absent_track_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **live** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **psg** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **sched** (1 connections) — `tests/stx_absent_track_logic.cpp`
 
 ## Relationships
 
-- [Community 0](Community_0.md) (9 shared connections)
-- [Community 2](Community_2.md) (9 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 149](Community_149.md) (1 shared connections)
-- [Community 169](Community_169.md) (1 shared connections)
-- [Community 468](Community_468.md) (1 shared connections)
-- [Community 197](Community_197.md) (1 shared connections)
-- [Community 33](Community_33.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
+- [Community 80](Community_80.md) (4 shared connections)
+- [Community 325](Community_325.md) (3 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FpuEnv.h`
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraDasmMMU_cpp.h`
-- `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- `extern/moira/Moira/MoiraTypes.h`
+- `tests/stx_absent_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 94 (85%)
-- INFERRED: 17 (15%)
+- EXTRACTED: 49 (91%)
+- INFERRED: 5 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

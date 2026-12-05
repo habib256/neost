@@ -1,50 +1,54 @@
 # Community 188
 
-> 17 nodes
+> 60 nodes
 
 ## Key Concepts
 
-- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
-- **emuFiberEnter()** (6 connections) — `src/core/EmuFiber.cpp`
-- **.yield()** (4 connections) — `src/core/EmuFiber.hpp`
-- **.runJobs()** (4 connections) — `src/core/EmuFiber.hpp`
-- **.switchToHost()** (4 connections) — `src/core/EmuFiber.hpp`
-- **.supported()** (3 connections) — `src/core/EmuFiber.hpp`
-- **.synchronous()** (2 connections) — `src/core/EmuFiber.hpp`
-- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
-- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **mutex** (2 connections)
-- **emscripten** (2 connections)
-- **condition_variable** (1 connections)
-- **mman** (1 connections)
-- **pthread** (1 connections)
-- **ucontext** (1 connections)
+- **.insn()** (67 connections) — `tools/dsp_lockstep/gen.hpp`
+- **gen.hpp** (66 connections) — `tools/dsp_lockstep/gen.hpp`
+- **bitop_aa()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
+- **jbit_aa()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
+- **bitop_ea()** (3 connections) — `tools/dsp_lockstep/gen.hpp`
+- **bitop_pp()** (3 connections) — `tools/dsp_lockstep/gen.hpp`
+- **jbit_ea()** (3 connections) — `tools/dsp_lockstep/gen.hpp`
+- **jbit_pp()** (3 connections) — `tools/dsp_lockstep/gen.hpp`
+- **alu()** (2 connections) — `tools/dsp_lockstep/gen.hpp`
+- **andi()** (2 connections) — `tools/dsp_lockstep/gen.hpp`
+- **bitop_reg()** (2 connections) — `tools/dsp_lockstep/gen.hpp`
+- **div_()** (2 connections) — `tools/dsp_lockstep/gen.hpp`
+- **do_aa()** (2 connections) — `tools/dsp_lockstep/gen.hpp`
+- **do_ea()** (2 connections) — `tools/dsp_lockstep/gen.hpp`
+- **do_imm()** (2 connections) — `tools/dsp_lockstep/gen.hpp`
+- **do_reg()** (2 connections) — `tools/dsp_lockstep/gen.hpp`
+- **enddo()** (2 connections) — `tools/dsp_lockstep/gen.hpp`
+- **illegal()** (2 connections) — `tools/dsp_lockstep/gen.hpp`
+- **imm8()** (2 connections) — `tools/dsp_lockstep/gen.hpp`
+- **jbit_reg()** (2 connections) — `tools/dsp_lockstep/gen.hpp`
+- **jcc()** (2 connections) — `tools/dsp_lockstep/gen.hpp`
+- **jcc_ea()** (2 connections) — `tools/dsp_lockstep/gen.hpp`
+- **jmp()** (2 connections) — `tools/dsp_lockstep/gen.hpp`
+- **jmp_ea()** (2 connections) — `tools/dsp_lockstep/gen.hpp`
+- **jscc()** (2 connections) — `tools/dsp_lockstep/gen.hpp`
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
-- [Community 59](Community_59.md) (7 shared connections)
-- [Community 434](Community_434.md) (5 shared connections)
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 508](Community_508.md) (1 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
-- [Community 126](Community_126.md) (1 shared connections)
-- [Community 569](Community_569.md) (1 shared connections)
-- [Community 406](Community_406.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
+- [Community 437](Community_437.md) (15 shared connections)
+- [Community 289](Community_289.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 686](Community_686.md) (1 shared connections)
+- [Community 458](Community_458.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `tools/dsp_lockstep/gen.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (91%)
-- INFERRED: 4 (9%)
+- EXTRACTED: 134 (98%)
+- INFERRED: 3 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

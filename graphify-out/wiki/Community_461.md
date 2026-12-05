@@ -1,30 +1,29 @@
 # Community 461
 
-> 8 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Site** (6 connections) — `src/util/Unknowns.hpp`
-- **Registrar** (4 connections) — `src/util/Unknowns.hpp`
-- **.Registrar()** (1 connections) — `src/util/Unknowns.hpp`
-- **site** (1 connections) — `src/util/Unknowns.hpp`
-- **file** (1 connections) — `src/util/Unknowns.hpp`
-- **hits** (1 connections) — `src/util/Unknowns.hpp`
-- **id** (1 connections) — `src/util/Unknowns.hpp`
-- **line** (1 connections) — `src/util/Unknowns.hpp`
+- **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
+- **HeatMap** (2 connections)
+- **Machine** (1 connections)
+- **Options** (1 connections)
 
 ## Relationships
 
-- [Community 4](Community_4.md) (2 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Unknowns.hpp`
+- `src/headless/HeatReport.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (71%)
+- INFERRED: 2 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

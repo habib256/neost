@@ -1,62 +1,60 @@
 # Community 1
 
-> 183 nodes
+> 200 nodes
 
 ## Key Concepts
 
-- **App** (216 connections) — `src/gui/App.hpp`
-- **App::midiInApply()** (5 connections) — `src/gui/App.cpp`
-- **App::loadDongleTable()** (4 connections) — `src/gui/App.cpp`
-- **.isOpen()** (4 connections) — `src/audio/MidiInHost.hpp`
+- **App** (261 connections) — `src/gui/App.hpp`
+- **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
 - **.midiLearnUids()** (3 connections) — `src/gui/App.hpp`
-- **App::neBackend()** (3 connections) — `src/gui/App.cpp`
-- **Audio** (2 connections) — `src/gui/App.hpp`
-- **DriveSound** (2 connections) — `src/gui/App.hpp`
-- **GLFWwindow** (2 connections) — `src/gui/App.hpp`
-- **GlScreen** (2 connections) — `src/gui/App.hpp`
-- **GmSynth** (2 connections) — `src/gui/App.hpp`
-- **HayesModem** (2 connections) — `src/gui/App.hpp`
-- **Ikbd** (2 connections) — `src/gui/App.hpp`
-- **Machine** (2 connections) — `src/gui/App.hpp`
-- **MidiInHost** (2 connections) — `src/gui/App.hpp`
-- **MidiOutHost** (2 connections) — `src/gui/App.hpp`
-- **MidiRing** (2 connections) — `src/gui/App.hpp`
-- **Mt32Synth** (2 connections) — `src/gui/App.hpp`
-- **NatBackend** (2 connections) — `src/gui/App.hpp`
-- **NetBackendNull** (2 connections) — `src/gui/App.hpp`
-- **App::midiRingApply()** (2 connections) — `src/gui/App.cpp`
-- **vector** (2 connections)
 - **Et les trois avertissements que personne ne voyait plus** (2 connections) — `CHANGELOG.md`
 - **.applyConfig()** (1 connections) — `src/gui/App.hpp`
 - **.applyPeripherals()** (1 connections) — `src/gui/App.hpp`
-- *... and 158 more nodes in this community*
+- **.cdRomApply()** (1 connections) — `src/gui/App.hpp`
+- **.falconIdeApply()** (1 connections) — `src/gui/App.hpp`
+- **.hardwareOptionsApply()** (1 connections) — `src/gui/App.hpp`
+- **.loadDongleTable()** (1 connections) — `src/gui/App.hpp`
+- **.midiInApply()** (1 connections) — `src/gui/App.hpp`
+- **.midiOutApply()** (1 connections) — `src/gui/App.hpp`
+- **.midiRingApply()** (1 connections) — `src/gui/App.hpp`
+- **.toggleFullscreen()** (1 connections) — `src/gui/App.hpp`
+- **.App()** (1 connections) — `src/gui/App.hpp`
+- **.operator=()** (1 connections) — `src/gui/App.hpp`
+- **map** (1 connections)
+- **pair** (1 connections)
+- **string** (1 connections)
+- **time_point** (1 connections)
+- **unique_ptr** (1 connections)
+- **vector** (1 connections)
+- **audio** (1 connections) — `src/gui/App.hpp`
+- **audioRate** (1 connections) — `src/gui/App.hpp`
+- **autoCartKey** (1 connections) — `src/gui/App.hpp`
+- *... and 175 more nodes in this community*
 
 ## Relationships
 
-- [Community 4](Community_4.md) (20 shared connections)
-- [Community 214](Community_214.md) (16 shared connections)
-- [Community 508](Community_508.md) (6 shared connections)
-- [Community 449](Community_449.md) (5 shared connections)
-- [Community 220](Community_220.md) (3 shared connections)
-- [Community 21](Community_21.md) (2 shared connections)
-- [Community 303](Community_303.md) (2 shared connections)
-- [Community 99](Community_99.md) (2 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
+- [Community 4](Community_4.md) (15 shared connections)
+- [Community 442](Community_442.md) (12 shared connections)
+- [Community 214](Community_214.md) (10 shared connections)
+- [Community 40](Community_40.md) (7 shared connections)
+- [Community 48](Community_48.md) (3 shared connections)
+- [Community 319](Community_319.md) (3 shared connections)
+- [Community 160](Community_160.md) (2 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
+- [Community 508](Community_508.md) (2 shared connections)
+- [Community 21](Community_21.md) (1 shared connections)
+- [Community 555](Community_555.md) (1 shared connections)
 - [Community 90](Community_90.md) (1 shared connections)
-- [Community 43](Community_43.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/audio/MidiInHost.hpp`
-- `src/gui/App.cpp`
 - `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 231 (94%)
-- INFERRED: 16 (6%)
+- EXTRACTED: 254 (95%)
+- INFERRED: 14 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,41 +1,55 @@
 # Community 224
 
-> 11 nodes
+> 48 nodes
 
 ## Key Concepts
 
-- **.command()** (17 connections) — `src/io/Fpu.hpp`
-- **.encodeFmt()** (11 connections) — `src/io/Fpu.hpp`
-- **.sfStatus()** (7 connections) — `src/io/Fpu.hpp`
-- **.startMoveOut()** (7 connections) — `src/io/Fpu.hpp`
-- **.setCC()** (6 connections) — `src/io/Fpu.hpp`
-- **.armOut()** (6 connections) — `src/io/Fpu.hpp`
-- **.fmtLen()** (4 connections) — `src/io/Fpu.hpp`
-- **put32()** (4 connections) — `src/io/Fpu.cpp`
-- **Le FPU arrondissait deux fois — et son banc de test ne voyait pas les tests qu'on lui ajoutait (2026-09-02)** (4 connections) — `CHANGELOG.md`
-- **put64()** (3 connections) — `src/io/Fpu.cpp`
-- **Status** (1 connections)
+- **HeatColumnCache** (22 connections) — `src/gui/HeatMapWindowState.hpp`
+- **HeatViewKey** (18 connections) — `src/gui/HeatMapWindowState.hpp`
+- **ComposeScratch** (15 connections) — `src/core/HeatMapView.hpp`
+- **ComposeTap** (4 connections) — `src/core/HeatMapView.hpp`
+- **vector** (2 connections)
+- **.operator==()** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **acc** (1 connections) — `src/core/HeatMapView.hpp`
+- **lumaRows** (1 connections) — `src/core/HeatMapView.hpp`
+- **need** (1 connections) — `src/core/HeatMapView.hpp`
+- **rowY** (1 connections) — `src/core/HeatMapView.hpp`
+- **tx** (1 connections) — `src/core/HeatMapView.hpp`
+- **vacc** (1 connections) — `src/core/HeatMapView.hpp`
+- **xt** (1 connections) — `src/core/HeatMapView.hpp`
+- **xt0** (1 connections) — `src/core/HeatMapView.hpp`
+- **yt** (1 connections) — `src/core/HeatMapView.hpp`
+- **yt0** (1 connections) — `src/core/HeatMapView.hpp`
+- **at** (1 connections) — `src/core/HeatMapView.hpp`
+- **w** (1 connections) — `src/core/HeatMapView.hpp`
+- **gh** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **glowH** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **glowPx** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **glowTex** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **glowValid** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **glowW** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **gw** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 189](Community_189.md) (16 shared connections)
-- [Community 306](Community_306.md) (7 shared connections)
-- [Community 20](Community_20.md) (7 shared connections)
-- [Community 15](Community_15.md) (2 shared connections)
-- [Community 330](Community_330.md) (2 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 244](Community_244.md) (1 shared connections)
+- [Community 91](Community_91.md) (2 shared connections)
+- [Community 4](Community_4.md) (2 shared connections)
+- [Community 60](Community_60.md) (2 shared connections)
+- [Community 236](Community_236.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 537](Community_537.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Fpu.cpp`
-- `src/io/Fpu.hpp`
+- `src/core/HeatMapView.hpp`
+- `src/gui/HeatMapWindowState.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (47%)
-- INFERRED: 28 (53%)
+- EXTRACTED: 57 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

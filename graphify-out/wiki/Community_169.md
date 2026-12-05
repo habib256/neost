@@ -4,42 +4,46 @@
 
 ## Key Concepts
 
-- **u32** (13 connections)
-- **Imu** (6 connections) — `extern/moira/Moira/StrWriter.h`
-- **ImPacked** (5 connections) — `extern/moira/Moira/StrWriter.h`
-- **Imd** (4 connections) — `extern/moira/Moira/StrWriter.h`
-- **UInt** (4 connections) — `extern/moira/Moira/StrWriter.h`
-- **UInt24** (4 connections) — `extern/moira/Moira/StrWriter.h`
-- **.Imd()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **.Imu()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **.UInt24()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **.UInt32()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **.UInt()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **a** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **b** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **c** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **sz** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **main_android.cpp** (55 connections) — `src/android/main_android.cpp`
+- **compile()** (4 connections) — `src/android/main_android.cpp`
+- **stScancodeForSdl()** (4 connections) — `src/android/main_android.cpp`
+- **drawScreen()** (3 connections) — `src/android/main_android.cpp`
+- **initGl()** (3 connections) — `src/android/main_android.cpp`
+- **positionalForSdl()** (3 connections) — `src/android/main_android.cpp`
+- **audioCallback()** (2 connections) — `src/android/main_android.cpp`
+- **displaySize()** (2 connections) — `src/android/main_android.cpp`
+- **openAudio()** (2 connections) — `src/android/main_android.cpp`
+- **uploadFrame()** (2 connections) — `src/android/main_android.cpp`
+- **SDL_Keysym** (1 connections)
+- **SDL_Scancode** (1 connections)
+- **GLenum** (1 connections)
+- **GLuint** (1 connections)
+- **Uint8** (1 connections)
+- **imgui_impl_opengl3** (1 connections)
+- **imgui_impl_sdl2** (1 connections)
+- **sdl** (1 connections)
+- **sdl_opengles2** (1 connections)
 
 ## Relationships
 
-- [Community 109](Community_109.md) (6 shared connections)
-- [Community 119](Community_119.md) (2 shared connections)
-- [Community 497](Community_497.md) (1 shared connections)
-- [Community 433](Community_433.md) (1 shared connections)
-- [Community 155](Community_155.md) (1 shared connections)
+- [Community 228](Community_228.md) (24 shared connections)
+- [Community 4](Community_4.md) (8 shared connections)
+- [Community 452](Community_452.md) (4 shared connections)
+- [Community 116](Community_116.md) (4 shared connections)
+- [Community 508](Community_508.md) (2 shared connections)
+- [Community 412](Community_412.md) (2 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/StrWriter.h`
+- `src/android/main_android.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 68 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

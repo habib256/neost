@@ -1,44 +1,53 @@
 # Community 386
 
-> 18 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **BlitRig** (11 connections) — `tests/selftest_logic.cpp`
-- **SndRig** (11 connections) — `tests/selftest_logic.cpp`
-- **Scheduler** (4 connections)
-- **Bus** (3 connections)
-- **.poke16()** (2 connections) — `tests/selftest_logic.cpp`
-- **.BlitRig()** (1 connections) — `tests/selftest_logic.cpp`
-- **.program()** (1 connections) — `tests/selftest_logic.cpp`
-- **.SndRig()** (1 connections) — `tests/selftest_logic.cpp`
-- **.setStart()** (1 connections) — `tests/selftest_logic.cpp`
-- **.setEnd()** (1 connections) — `tests/selftest_logic.cpp`
-- **blit** (1 connections) — `tests/selftest_logic.cpp`
-- **bus** (1 connections) — `tests/selftest_logic.cpp`
-- **sched** (1 connections) — `tests/selftest_logic.cpp`
-- **Blitter** (1 connections)
-- **DmaSound** (1 connections)
-- **bus** (1 connections) — `tests/selftest_logic.cpp`
-- **sched** (1 connections) — `tests/selftest_logic.cpp`
-- **snd** (1 connections) — `tests/selftest_logic.cpp`
+- **Dsp56001Sci.cpp** (19 connections) — `src/io/Dsp56001Sci.cpp`
+- **Dsp56001::Core::sciRun()** (8 connections) — `src/io/Dsp56001Sci.cpp`
+- **Dsp56001::Core::sciWrite()** (8 connections) — `src/io/Dsp56001Sci.cpp`
+- **Dsp56001::Core::sciPccChanged()** (7 connections) — `src/io/Dsp56001Sci.cpp`
+- **Dsp56001::Core::sciTxNext()** (7 connections) — `src/io/Dsp56001Sci.cpp`
+- **.sciIrq()** (6 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciSchedule()** (6 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciActive()** (5 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciClock()** (5 connections) — `src/io/Dsp56001Core.hpp`
+- **Dsp56001::Core::sciIndividualReset()** (5 connections) — `src/io/Dsp56001Sci.cpp`
+- **Dsp56001::Core::sciRead()** (5 connections) — `src/io/Dsp56001Sci.cpp`
+- **Dsp56001::Core::sciSchedule()** (5 connections) — `src/io/Dsp56001Sci.cpp`
+- **.sciIndividualReset()** (4 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciTxNext()** (4 connections) — `src/io/Dsp56001Core.hpp`
+- **Dsp56001::Core::sciReset()** (4 connections) — `src/io/Dsp56001Sci.cpp`
+- **.sciAlign()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciBit()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciFrameBits()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciPeek()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **Dsp56001::Core::peek_memory()** (3 connections) — `src/io/Dsp56001.cpp`
+- **Dsp56001::Core::sciBit()** (3 connections) — `src/io/Dsp56001Sci.cpp`
+- **Dsp56001::Core::sciStop()** (3 connections) — `src/io/Dsp56001Sci.cpp`
+- **.sciRxFrame()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **Dsp56001::Core::sciActive()** (2 connections) — `src/io/Dsp56001Sci.cpp`
+- **Dsp56001::Core::sciAlign()** (2 connections) — `src/io/Dsp56001Sci.cpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 23](Community_23.md) (3 shared connections)
-- [Community 138](Community_138.md) (2 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 252](Community_252.md) (1 shared connections)
+- [Community 31](Community_31.md) (29 shared connections)
+- [Community 77](Community_77.md) (4 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/selftest_logic.cpp`
+- `src/io/Dsp56001.cpp`
+- `src/io/Dsp56001Core.hpp`
+- `src/io/Dsp56001Sci.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 84 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,39 +1,47 @@
 # Community 437
 
-> 11 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **libretro_frontier_logic.cpp** (20 connections) — `tests/libretro_frontier_logic.cpp`
-- **testMediaState()** (12 connections) — `tests/libretro_frontier_logic.cpp`
-- **makeMachine()** (5 connections) — `tests/libretro_frontier_logic.cpp`
-- **readFile()** (4 connections) — `tests/libretro_frontier_logic.cpp`
-- **writeFile()** (4 connections) — `tests/libretro_frontier_logic.cpp`
-- **makeImage()** (3 connections) — `tests/libretro_frontier_logic.cpp`
-- **testMachineReconstruct()** (3 connections) — `tests/libretro_frontier_logic.cpp`
-- **testLogSink()** (2 connections) — `tests/libretro_frontier_logic.cpp`
-- **string** (2 connections)
-- **Machine** (1 connections)
-- **unique_ptr** (1 connections)
+- **Gen** (18 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.below()** (15 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.chance()** (9 connections) — `tools/dsp_lockstep/gen.hpp`
+- **Rng** (8 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.ea6()** (7 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.random_state()** (7 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.data24()** (6 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.u32()** (5 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.addr_p()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.addr_xy()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.alu_op()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.pp()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.reg_any()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.reg_movec()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.ea5()** (3 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.fill_program()** (3 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.reg5()** (3 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.Gen()** (2 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.Rng()** (1 connections) — `tools/dsp_lockstep/gen.hpp`
+- **vector** (1 connections)
+- **opt** (1 connections) — `tools/dsp_lockstep/gen.hpp`
+- **s** (1 connections) — `tools/dsp_lockstep/gen.hpp`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (9 shared connections)
-- [Community 160](Community_160.md) (5 shared connections)
-- [Community 4](Community_4.md) (5 shared connections)
-- [Community 23](Community_23.md) (3 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 304](Community_304.md) (1 shared connections)
-- [Community 288](Community_288.md) (1 shared connections)
+- [Community 188](Community_188.md) (15 shared connections)
+- [Community 686](Community_686.md) (1 shared connections)
+- [Community 289](Community_289.md) (1 shared connections)
+- [Community 458](Community_458.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/libretro_frontier_logic.cpp`
+- `tools/dsp_lockstep/gen.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (80%)
-- INFERRED: 8 (20%)
+- EXTRACTED: 43 (65%)
+- INFERRED: 23 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,31 +1,48 @@
 # Community 405
 
-> 10 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **** (10 connections) — `src/io/StxImage.hpp`
-- **FLAG_CRC** (1 connections) — `src/io/StxImage.hpp`
-- **FLAG_FUZZY** (1 connections) — `src/io/StxImage.hpp`
-- **FLAG_LOST_DATA** (1 connections) — `src/io/StxImage.hpp`
-- **FLAG_RECORD_TYPE** (1 connections) — `src/io/StxImage.hpp`
-- **FLAG_RNF** (1 connections) — `src/io/StxImage.hpp`
-- **FLAG_VARIABLE_TIME** (1 connections) — `src/io/StxImage.hpp`
-- **TRACK_FLAG_IMAGE** (1 connections) — `src/io/StxImage.hpp`
-- **TRACK_FLAG_IMAGE_SYNC** (1 connections) — `src/io/StxImage.hpp`
-- **TRACK_FLAG_SECTOR_BLOCK** (1 connections) — `src/io/StxImage.hpp`
+- **Regs030** (27 connections) — `src/core/Cpu68k.hpp`
+- **Cpu68k::regs030()** (2 connections) — `src/core/Cpu68k.cpp`
+- **caar** (1 connections) — `src/core/Cpu68k.hpp`
+- **cacr** (1 connections) — `src/core/Cpu68k.hpp`
+- **cpu030** (1 connections) — `src/core/Cpu68k.hpp`
+- **crp** (1 connections) — `src/core/Cpu68k.hpp`
+- **dfc** (1 connections) — `src/core/Cpu68k.hpp`
+- **fc** (1 connections) — `src/core/Cpu68k.hpp`
+- **fpcr** (1 connections) — `src/core/Cpu68k.hpp`
+- **fpiar** (1 connections) — `src/core/Cpu68k.hpp`
+- **fpMantissa** (1 connections) — `src/core/Cpu68k.hpp`
+- **fpSignExp** (1 connections) — `src/core/Cpu68k.hpp`
+- **fpsr** (1 connections) — `src/core/Cpu68k.hpp`
+- **fpu** (1 connections) — `src/core/Cpu68k.hpp`
+- **fpu68881** (1 connections) — `src/core/Cpu68k.hpp`
+- **fpValue** (1 connections) — `src/core/Cpu68k.hpp`
+- **isp** (1 connections) — `src/core/Cpu68k.hpp`
+- **mmuEnabled** (1 connections) — `src/core/Cpu68k.hpp`
+- **mmusr** (1 connections) — `src/core/Cpu68k.hpp`
+- **msp** (1 connections) — `src/core/Cpu68k.hpp`
+- **sfc** (1 connections) — `src/core/Cpu68k.hpp`
+- **srp** (1 connections) — `src/core/Cpu68k.hpp`
+- **tc** (1 connections) — `src/core/Cpu68k.hpp`
+- **tt0** (1 connections) — `src/core/Cpu68k.hpp`
+- **tt1** (1 connections) — `src/core/Cpu68k.hpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 578](Community_578.md) (1 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 28 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

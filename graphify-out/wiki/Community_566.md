@@ -1,26 +1,38 @@
 # Community 566
 
-> 5 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **retro_vr_hand** (5 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_HAND_COUNT** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_HAND_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_HAND_LEFT** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_HAND_RIGHT** (1 connections) — `src/libretro/libretro.h`
+- **Sci** (17 connections) — `src/io/Dsp56001Core.hpp`
+- **anchor** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **idleArmed** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **next** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **preamble** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **rxIdleAt** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **rxQuietFrom** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **srx** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **ssrRead** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **stx** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **stxAddr** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **timerNext** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **txEndAt** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **txKind** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **txShift** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **txShiftAddr** (1 connections) — `src/io/Dsp56001Core.hpp`
+- **txTdreAt** (1 connections) — `src/io/Dsp56001Core.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 310](Community_310.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/io/Dsp56001Core.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 17 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

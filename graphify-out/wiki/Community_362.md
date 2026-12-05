@@ -1,57 +1,61 @@
 # Community 362
 
-> 41 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **trace_diff.py** (18 connections) — `tools/trace_diff.py`
-- **parse()** (12 connections) — `tools/trace_diff.py`
-- **TraceRegisters** (11 connections) — `tools/test_timing_oracle.py`
-- **Insn** (10 connections) — `tools/trace_diff.py`
-- **parse_hatari()** (10 connections) — `tools/trace_diff.py`
-- **main()** (9 connections) — `tools/trace_diff.py`
-- **report_periods()** (9 connections) — `tools/trace_diff.py`
-- **run_cyclebench.py** (9 connections) — `tools/run_cyclebench.py`
-- **measure()** (7 connections) — `tools/run_cyclebench.py`
-- **collections** (7 connections)
-- **cycle_periods()** (5 connections) — `tools/trace_diff.py`
-- **detect_format()** (5 connections) — `tools/trace_diff.py`
-- **run_timed()** (4 connections) — `tools/run_cyclebench.py`
-- **color()** (4 connections) — `tools/trace_diff.py`
-- **show_window()** (4 connections) — `tools/trace_diff.py`
-- **main()** (3 connections) — `tools/run_cyclebench.py`
-- **.test_absent_pc_fails_periods()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_cycle_trace_can_start_after_disassembly()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_hatari_old_disassembly()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_missing_timestamp_breaks_consecutive_passages()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_neost_operand_does_not_consume_register_dump()** (3 connections) — `tools/test_timing_oracle.py`
-- **hatari_instruction()** (3 connections) — `tools/trace_diff.py`
-- **histo()** (3 connections) — `tools/trace_diff.py`
-- **trim_to_pc()** (3 connections) — `tools/trace_diff.py`
-- **.test_detect_format_after_long_preamble()** (2 connections) — `tools/test_timing_oracle.py`
-- *... and 16 more nodes in this community*
+- **SymbolTable** (23 connections) — `src/core/Symbols.hpp`
+- **Symbols.cpp** (18 connections) — `src/core/Symbols.cpp`
+- **.nameFor()** (9 connections) — `src/core/Symbols.hpp`
+- **.load()** (8 connections) — `src/core/Symbols.hpp`
+- **.lookup()** (8 connections) — `src/core/Symbols.hpp`
+- **.loadTosProgram()** (7 connections) — `src/core/Symbols.hpp`
+- **.count()** (6 connections) — `src/core/Symbols.hpp`
+- **string** (6 connections)
+- **Sym** (5 connections) — `src/core/Symbols.hpp`
+- **.loadSymText()** (5 connections) — `src/core/Symbols.hpp`
+- **symbolSuffix()** (5 connections) — `src/headless/HeatReport.hpp`
+- **.all()** (4 connections) — `src/core/Symbols.hpp`
+- **lower()** (4 connections) — `src/core/Symbols.cpp`
+- **.finalize()** (3 connections) — `src/core/Symbols.hpp`
+- **SymbolTable::finalize()** (3 connections) — `src/core/Symbols.cpp`
+- **SymbolTable::clear()** (2 connections) — `src/core/Symbols.cpp`
+- **be16()** (2 connections) — `src/core/Symbols.cpp`
+- **be32()** (2 connections) — `src/core/Symbols.cpp`
+- **string** (2 connections)
+- **vector** (2 connections)
+- **.clear()** (1 connections) — `src/core/Symbols.hpp`
+- **unordered_map** (1 connections)
+- **string** (1 connections)
+- **addressMask_** (1 connections) — `src/core/Symbols.hpp`
+- **byName_** (1 connections) — `src/core/Symbols.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 151](Community_151.md) (8 shared connections)
-- [Community 30](Community_30.md) (6 shared connections)
-- [Community 301](Community_301.md) (4 shared connections)
-- [Community 102](Community_102.md) (4 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
+- [Community 121](Community_121.md) (6 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 160](Community_160.md) (4 shared connections)
+- [Community 41](Community_41.md) (4 shared connections)
+- [Community 4](Community_4.md) (3 shared connections)
+- [Community 221](Community_221.md) (2 shared connections)
+- [Community 116](Community_116.md) (2 shared connections)
+- [Community 452](Community_452.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 455](Community_455.md) (1 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_cyclebench.py`
-- `tools/test_timing_oracle.py`
-- `tools/trace_diff.py`
+- `src/core/Symbols.cpp`
+- `src/core/Symbols.hpp`
+- `src/headless/HeatReport.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 101 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 58 (71%)
+- INFERRED: 24 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

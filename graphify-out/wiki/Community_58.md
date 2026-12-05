@@ -1,56 +1,60 @@
 # Community 58
 
-> 28 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **StrWriter_cpp.h** (15 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **StrWriter::operator<<()** (20 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **StrWriter_cpp.h** (16 connections) — `extern/moira/Moira/StrWriter_cpp.h`
 - **DasmNumberFormat** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **sprintx()** (6 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **sprintx()** (9 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **sprintd()** (8 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **sprint()** (6 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **sprint_signed()** (6 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **sprintd_signed()** (6 connections) — `extern/moira/Moira/StrWriter_cpp.h`
 - **sprintx_signed()** (6 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **u64** (6 connections)
 - **decDigits()** (5 connections) — `extern/moira/Moira/StrWriter_cpp.h`
 - **hexDigits()** (5 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **sprint()** (5 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **sprint_signed()** (5 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **sprintd()** (5 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **sprintd_signed()** (5 connections) — `extern/moira/Moira/StrWriter_cpp.h`
 - **binDigits()** (4 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **u8** (4 connections)
-- **uaeHex()** (3 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **uaeHexSigned()** (3 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **i64** (3 connections)
+- **uaeHex()** (4 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **uaeHexSigned()** (4 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **uaeDigits()** (3 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **uaeHexExt()** (3 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **Dfc** (2 connections) — `extern/moira/Moira/StrWriter.h`
+- **Sfc** (2 connections) — `extern/moira/Moira/StrWriter.h`
 - **.log10()** (2 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **.log2()** (2 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **uaeDigits()** (2 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **uaeHexExt()** (2 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **i32** (2 connections)
-- **.validate()** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **plainZero** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **prefix** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **radix** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- *... and 3 more nodes in this community*
+- **upperCase** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 
 ## Relationships
 
-- [Community 197](Community_197.md) (2 shared connections)
-- [Community 281](Community_281.md) (2 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 57](Community_57.md) (1 shared connections)
+- [Community 183](Community_183.md) (6 shared connections)
+- [Community 32](Community_32.md) (4 shared connections)
+- [Community 16](Community_16.md) (3 shared connections)
+- [Community 197](Community_197.md) (3 shared connections)
+- [Community 2](Community_2.md) (3 shared connections)
+- [Community 57](Community_57.md) (2 shared connections)
+- [Community 109](Community_109.md) (2 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 391](Community_391.md) (1 shared connections)
 - [Community 166](Community_166.md) (1 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
 
 ## Source Files
 
 - `extern/moira/Moira/FPU/FpuEnv.h`
 - `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/Moira/StrWriter.h`
 - `extern/moira/Moira/StrWriter_cpp.h`
 
 ## Audit Trail
 
-- EXTRACTED: 57 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 69 (86%)
+- INFERRED: 11 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

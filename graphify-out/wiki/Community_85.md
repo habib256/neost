@@ -1,48 +1,64 @@
 # Community 85
 
-> 31 nodes
+> 97 nodes
 
 ## Key Concepts
 
-- **Reg** (31 connections) — `src/io/Isp1160.hpp`
-- **HCATLBUFLEN** (1 connections) — `src/io/Isp1160.hpp`
-- **HCATLPORT** (1 connections) — `src/io/Isp1160.hpp`
-- **HCBUFSTAT** (1 connections) — `src/io/Isp1160.hpp`
-- **HCCHIPID** (1 connections) — `src/io/Isp1160.hpp`
-- **HCCMDSTAT** (1 connections) — `src/io/Isp1160.hpp`
-- **HCCONTROL** (1 connections) — `src/io/Isp1160.hpp`
-- **HCDMACFG** (1 connections) — `src/io/Isp1160.hpp`
-- **HCFMINTVL** (1 connections) — `src/io/Isp1160.hpp`
-- **HCFMNUM** (1 connections) — `src/io/Isp1160.hpp`
-- **HCFMREM** (1 connections) — `src/io/Isp1160.hpp`
-- **HCHWCFG** (1 connections) — `src/io/Isp1160.hpp`
-- **HCINTDIS** (1 connections) — `src/io/Isp1160.hpp`
-- **HCINTENB** (1 connections) — `src/io/Isp1160.hpp`
-- **HCINTSTAT** (1 connections) — `src/io/Isp1160.hpp`
-- **HCITLBUFLEN** (1 connections) — `src/io/Isp1160.hpp`
-- **HCITLPORT** (1 connections) — `src/io/Isp1160.hpp`
-- **HCLSTHRESH** (1 connections) — `src/io/Isp1160.hpp`
-- **HCRDITL0LEN** (1 connections) — `src/io/Isp1160.hpp`
-- **HCRDITL1LEN** (1 connections) — `src/io/Isp1160.hpp`
-- **HCREVISION** (1 connections) — `src/io/Isp1160.hpp`
-- **HCRHDESCA** (1 connections) — `src/io/Isp1160.hpp`
-- **HCRHDESCB** (1 connections) — `src/io/Isp1160.hpp`
-- **HCRHPORT1** (1 connections) — `src/io/Isp1160.hpp`
-- **HCRHPORT2** (1 connections) — `src/io/Isp1160.hpp`
-- *... and 6 more nodes in this community*
+- **FalconIde** (109 connections) — `src/io/FalconIde.hpp`
+- **FalconIde.cpp** (60 connections) — `src/io/FalconIde.cpp`
+- **FalconIde::onEvent()** (18 connections) — `src/io/FalconIde.cpp`
+- **cycles()** (11 connections) — `src/io/FalconIde.cpp`
+- **.loadBlock()** (10 connections) — `src/io/FalconIde.hpp`
+- **.powerOnUnit()** (10 connections) — `src/io/FalconIde.hpp`
+- **.updateIntrq()** (10 connections) — `src/io/FalconIde.hpp`
+- **.changeCdRom()** (9 connections) — `src/io/FalconIde.hpp`
+- **.mountCdRom()** (9 connections) — `src/io/FalconIde.hpp`
+- **.dataLength()** (9 connections) — `src/io/CdRom.hpp`
+- **.present()** (9 connections) — `src/io/FalconIde.hpp`
+- **FalconIde::readData()** (9 connections) — `src/io/FalconIde.cpp`
+- **.buildIdentify()** (8 connections) — `src/io/FalconIde.hpp`
+- **.setByteOrder()** (8 connections) — `src/io/FalconIde.hpp`
+- **.setResetLine()** (8 connections) — `src/io/FalconIde.hpp`
+- **.startCommand()** (8 connections) — `src/io/FalconIde.hpp`
+- **.writeCycle()** (8 connections) — `src/io/FalconIde.hpp`
+- **.readSectors()** (7 connections) — `src/io/Acsi.hpp`
+- **.abort()** (7 connections) — `src/io/FalconIde.hpp`
+- **.currentGeometry()** (7 connections) — `src/io/FalconIde.hpp`
+- **.readCycle()** (7 connections) — `src/io/FalconIde.hpp`
+- **.writeData()** (7 connections) — `src/io/FalconIde.hpp`
+- **.selectedIndex()** (7 connections) — `src/io/FalconIde.hpp`
+- **ByteOrder** (6 connections) — `src/io/FalconIde.hpp`
+- **.complete()** (6 connections) — `src/io/FalconIde.hpp`
+- *... and 72 more nodes in this community*
 
 ## Relationships
 
-- [Community 45](Community_45.md) (1 shared connections)
+- [Community 319](Community_319.md) (23 shared connections)
+- [Community 548](Community_548.md) (10 shared connections)
+- [Community 243](Community_243.md) (9 shared connections)
+- [Community 103](Community_103.md) (9 shared connections)
+- [Community 53](Community_53.md) (9 shared connections)
+- [Community 117](Community_117.md) (6 shared connections)
+- [Community 452](Community_452.md) (6 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 217](Community_217.md) (4 shared connections)
+- [Community 116](Community_116.md) (4 shared connections)
+- [Community 283](Community_283.md) (4 shared connections)
+- [Community 334](Community_334.md) (4 shared connections)
 
 ## Source Files
 
-- `src/io/Isp1160.hpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/EmuFiber.cpp`
+- `src/io/Acsi.hpp`
+- `src/io/CdRom.hpp`
+- `src/io/FalconIde.cpp`
+- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 227 (66%)
+- INFERRED: 118 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

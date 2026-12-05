@@ -1,11 +1,10 @@
 # Community 356
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Kind** (6 connections) — `src/io/UsbDevice.hpp`
-- **.kind()** (2 connections) — `src/io/UsbDevice.hpp`
+- **Kind** (5 connections) — `src/io/UsbDevice.hpp`
 - **Keyboard** (1 connections) — `src/io/UsbDevice.hpp`
 - **Mouse** (1 connections) — `src/io/UsbDevice.hpp`
 - **None** (1 connections) — `src/io/UsbDevice.hpp`
@@ -13,7 +12,7 @@
 
 ## Relationships
 
-- [Community 22](Community_22.md) (2 shared connections)
+- [Community 22](Community_22.md) (1 shared connections)
 
 ## Source Files
 
@@ -21,7 +20,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

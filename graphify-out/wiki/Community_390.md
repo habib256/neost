@@ -1,12 +1,13 @@
 # Community 390
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **on** (4 connections) — `.github/workflows/tests.yml`
+- **on** (5 connections) — `.github/workflows/tests.yml`
 - **push** (2 connections) — `.github/workflows/tests.yml`
 - **pull_request** (1 connections) — `.github/workflows/tests.yml`
+- **workflow_call** (1 connections) — `.github/workflows/tests.yml`
 - **workflow_dispatch** (1 connections) — `.github/workflows/tests.yml`
 - **branches** (1 connections) — `.github/workflows/tests.yml`
 
@@ -20,7 +21,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **Cond** (17 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Cond** (18 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **BF** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **BT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **CC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
@@ -25,6 +25,7 @@
 ## Relationships
 
 - [Community 57](Community_57.md) (1 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
 
 ## Source Files
 
@@ -32,8 +33,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

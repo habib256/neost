@@ -1,65 +1,66 @@
 # Community 99
 
-> 43 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **Model** (18 connections) — `src/io/CartridgeKey.hpp`
-- **DongleTable.cpp** (17 connections) — `src/io/DongleTable.cpp`
-- **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
-- **DongleSetup** (10 connections) — `src/io/DongleTable.hpp`
-- **parseDongleSetup()** (9 connections) — `src/io/DongleTable.cpp`
-- **parseDongleTable()** (9 connections) — `src/io/DongleTable.cpp`
-- **formatDongleSetup()** (8 connections) — `src/io/DongleTable.cpp`
-- **string** (7 connections)
-- **.model()** (6 connections) — `src/io/CartridgeKey.hpp`
-- **.portFromId()** (5 connections) — `src/io/PortDevices.hpp`
-- **.fromId()** (5 connections) — `src/io/PortDevices.hpp`
-- **cartKeyFromId()** (5 connections) — `src/io/DongleTable.cpp`
-- **ki()** (5 connections) — `src/io/DongleTable.cpp`
-- **lower()** (5 connections) — `src/io/DongleTable.cpp`
-- **matchDongleRules()** (5 connections) — `src/io/DongleTable.cpp`
-- **trim()** (5 connections) — `src/io/DongleTable.cpp`
-- **dongleFromId()** (4 connections) — `src/gui/App.cpp`
-- **cartKeyId()** (4 connections) — `src/io/DongleTable.cpp`
-- **cartKeyLabel()** (4 connections) — `src/io/DongleTable.cpp`
-- **sstream** (4 connections)
-- **KeyEntry** (3 connections) — `src/io/DongleTable.cpp`
-- **neost_cart_key_label()** (3 connections) — `src/web/main_web.cpp`
-- **Le menu, décalqué de la borne** (3 connections) — `packaging/android/README.md`
-- **Device** (2 connections)
-- **defaultDongleTable()** (1 connections) — `src/io/DongleTable.cpp`
-- *... and 18 more nodes in this community*
+- **.read8()** (16 connections) — `src/core/Shifter.hpp`
+- **Vidéo (Shifter)** (16 connections) — `docs/IMPLEMENTED.md`
+- **Shifter::endVideoLine()** (13 connections) — `src/core/VideoCounter.cpp`
+- **lineLenAttrEnv()** (12 connections) — `src/core/ShifterInternal.hpp`
+- **.videoCounter()** (10 connections) — `src/core/Shifter.hpp`
+- **Shifter::videoCounter()** (7 connections) — `src/core/VideoCounter.cpp`
+- **VideoGlue::replayGlue()** (7 connections) — `src/core/VideoGlue.cpp`
+- **envFlag()** (7 connections) — `src/core/ShifterInternal.hpp`
+- **A32 — le Shifter perd 1 586 lignes, le GLUE vidéo retrouve son nom (2026-08-28)** (7 connections) — `CHANGELOG.md`
+- **Bug hunt multi-agents (2026-07-29)** (7 connections) — `CHANGELOG.md`
+- **VideoGlue::liveGlueCatchUp()** (6 connections) — `src/core/VideoGlue.cpp`
+- **.commitAnchor()** (5 connections) — `src/core/Shifter.hpp`
+- **Shifter::commitScanline()** (5 connections) — `src/core/VideoCounter.cpp`
+- **.syncCpuBus()** (4 connections) — `src/core/Shifter.hpp`
+- **.startHBL()** (4 connections) — `src/core/Shifter.hpp`
+- **Shifter::beamPos()** (4 connections) — `src/core/VideoCounter.cpp`
+- **Shifter::lineLenEnv()** (4 connections) — `src/core/Shifter.cpp`
+- **glueLineLenFor()** (4 connections) — `src/core/VideoGlue.cpp`
+- **beamClock_** (4 connections) — `src/core/Shifter.hpp`
+- **Validé** (4 connections) — `docs/IMPLEMENTED.md`
+- **.rdShifter()** (3 connections) — `src/core/Bus.hpp`
+- **.detectPhaseScroll()** (3 connections) — `src/core/Shifter.hpp`
+- **VideoGlue::vblankAtLine()** (3 connections) — `src/core/VideoGlue.cpp`
+- **A32 : l'état du compteur vidéo n'est plus écrit que par ses méthodes (2026-11-11)** (3 connections) — `CHANGELOG.md`
+- **.glueSelfTest()** (2 connections) — `src/core/Shifter.hpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 51](Community_51.md) (11 shared connections)
-- [Community 4](Community_4.md) (5 shared connections)
-- [Community 150](Community_150.md) (4 shared connections)
-- [Community 68](Community_68.md) (4 shared connections)
-- [Community 452](Community_452.md) (4 shared connections)
-- [Community 1](Community_1.md) (2 shared connections)
-- [Community 449](Community_449.md) (2 shared connections)
-- [Community 92](Community_92.md) (2 shared connections)
-- [Community 303](Community_303.md) (2 shared connections)
-- [Community 228](Community_228.md) (1 shared connections)
-- [Community 508](Community_508.md) (1 shared connections)
-- [Community 355](Community_355.md) (1 shared connections)
+- [Community 5](Community_5.md) (12 shared connections)
+- [Community 423](Community_423.md) (12 shared connections)
+- [Community 508](Community_508.md) (8 shared connections)
+- [Community 291](Community_291.md) (8 shared connections)
+- [Community 275](Community_275.md) (7 shared connections)
+- [Community 130](Community_130.md) (5 shared connections)
+- [Community 88](Community_88.md) (4 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 396](Community_396.md) (4 shared connections)
+- [Community 270](Community_270.md) (3 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
 
 ## Source Files
 
-- `packaging/android/README.md`
-- `src/gui/App.cpp`
-- `src/io/CartridgeKey.hpp`
-- `src/io/DongleTable.cpp`
-- `src/io/DongleTable.hpp`
-- `src/io/PortDevices.hpp`
-- `src/web/main_web.cpp`
+- `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Bus.hpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/ShifterInternal.hpp`
+- `src/core/VideoCounter.cpp`
+- `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 104 (95%)
-- INFERRED: 5 (5%)
+- EXTRACTED: 55 (42%)
+- INFERRED: 76 (58%)
 - AMBIGUOUS: 0 (0%)
 
 ---

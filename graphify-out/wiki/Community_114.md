@@ -1,52 +1,62 @@
 # Community 114
 
-> 23 nodes
+> 92 nodes
 
 ## Key Concepts
 
-- **DasmStyle** (16 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Syntax** (8 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **LetterCase** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **.setDasmStyle()** (4 connections) — `extern/moira/Moira/Moira.h`
-- **.NeostMoira()** (4 connections) — `src/core/Cpu68k.cpp`
-- **.setDataStyle()** (3 connections) — `extern/moira/Moira/Moira.h`
-- **.getDasmStyle()** (3 connections) — `extern/moira/Moira/Moira.h`
-- **.getDataStyle()** (2 connections) — `extern/moira/Moira/Moira.h`
-- **.StrWriter()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **.validate()** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **letterCase** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **numberFormat** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **syntax** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **tab** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **LOWER_CASE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **MIXED_CASE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **UPPER_CASE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **GNU** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **GNU_MIT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **MOIRA** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **MOIRA_MIT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **MUSASHI** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **UAE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **HeatMapView.cpp** (97 connections) — `src/core/HeatMapView.cpp`
+- **Carte de chaleur des accès mémoire (`core/HeatMap`, `core/HeatMapView`, `gui/HeatMapWindow`)** (39 connections) — `DEV.md`
+- **Transform** (28 connections) — `src/core/HeatMapView.hpp`
+- **Layout** (24 connections)
+- **testWindowRules()** (23 connections) — `tests/heatmapview_logic.cpp`
+- **CellRef** (17 connections) — `src/core/HeatMapView.hpp`
+- **centreOn()** (17 connections) — `src/core/HeatMapView.cpp`
+- **VisibleSpan** (14 connections) — `src/core/HeatMapView.hpp`
+- **zoomAt()** (14 connections) — `src/core/HeatMapView.cpp`
+- **testLabelsAndMinimap()** (14 connections) — `tests/heatmapview_logic.cpp`
+- **Minimap** (13 connections) — `src/core/HeatMapView.hpp`
+- **vector** (12 connections)
+- **axisLabels()** (11 connections) — `src/core/HeatMapView.cpp`
+- **clampPan()** (10 connections) — `src/core/HeatMapView.cpp`
+- **testZoom()** (10 connections) — `tests/heatmapview_logic.cpp`
+- **hitScreen()** (9 connections) — `src/core/HeatMapView.cpp`
+- **fitZoom()** (8 connections) — `src/core/HeatMapView.cpp`
+- **rangeOutline()** (8 connections) — `src/core/HeatMapView.cpp`
+- **composeColor()** (7 connections) — `src/core/HeatMapView.cpp`
+- **fit()** (7 connections) — `src/core/HeatMapView.cpp`
+- **visiblePages()** (7 connections) — `src/core/HeatMapView.cpp`
+- **.valid()** (6 connections) — `src/core/HeatMapView.hpp`
+- **applyAspect()** (6 connections) — `src/core/HeatMapView.cpp`
+- **cellOrigin()** (6 connections) — `src/core/HeatMapView.cpp`
+- **finite()** (6 connections) — `src/core/HeatMapView.cpp`
+- *... and 67 more nodes in this community*
 
 ## Relationships
 
-- [Community 16](Community_16.md) (7 shared connections)
-- [Community 57](Community_57.md) (3 shared connections)
-- [Community 2](Community_2.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
+- [Community 141](Community_141.md) (93 shared connections)
+- [Community 91](Community_91.md) (16 shared connections)
+- [Community 221](Community_221.md) (15 shared connections)
+- [Community 236](Community_236.md) (7 shared connections)
+- [Community 121](Community_121.md) (7 shared connections)
+- [Community 537](Community_537.md) (4 shared connections)
+- [Community 464](Community_464.md) (4 shared connections)
+- [Community 60](Community_60.md) (3 shared connections)
+- [Community 638](Community_638.md) (3 shared connections)
+- [Community 290](Community_290.md) (3 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
+- [Community 23](Community_23.md) (3 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/Moira/StrWriter.h`
-- `src/core/Cpu68k.cpp`
+- `DEV.md`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
+- `tests/heatmapview_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (92%)
-- INFERRED: 3 (8%)
+- EXTRACTED: 277 (70%)
+- INFERRED: 117 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

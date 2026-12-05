@@ -1,55 +1,61 @@
 # Community 113
 
-> 31 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **CPUModel** (36 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **MoiraInit_cpp.h** (16 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **parse()** (14 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable1()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable10()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable11()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable12()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable2()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable3()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable4()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable5()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable6()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable7()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable8()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable9()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **.getDasmModel()** (2 connections) — `extern/moira/Moira/Moira.h`
-- **.getModel()** (2 connections) — `extern/moira/Moira/Moira.h`
-- **hasCPI()** (2 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **hasFPU()** (2 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **hasMMU()** (2 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **u16** (1 connections)
-- **M68000** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **M68010** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **M68020** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- *... and 6 more nodes in this community*
+- **7zTypes.h** (42 connections) — `extern/lzma/7zTypes.h`
+- **Z7_C_IFACE_DECL()** (8 connections) — `extern/lzma/7zTypes.h`
+- **7z.h** (4 connections) — `extern/lzma/7z.h`
+- **SecToLook_CreateVTable()** (2 connections) — `extern/lzma/7zStream.c`
+- **SecToRead_CreateVTable()** (2 connections) — `extern/lzma/7zStream.c`
+- **CSecToLook** (2 connections) — `extern/lzma/7zTypes.h`
+- **CSecToRead** (2 connections) — `extern/lzma/7zTypes.h`
+- **Int32** (2 connections) — `extern/lzma/7zTypes.h`
+- **stddef** (2 connections)
+- **ISzAlloc** (1 connections) — `extern/lzma/7zTypes.h`
+- **ISeekInStream** (1 connections)
+- **INT** (1 connections) — `extern/lzma/7zTypes.h`
+- **Int16** (1 connections) — `extern/lzma/7zTypes.h`
+- **INT_PTR** (1 connections) — `extern/lzma/7zTypes.h`
+- **LONG** (1 connections) — `extern/lzma/7zTypes.h`
+- **LONG_PTR** (1 connections) — `extern/lzma/7zTypes.h`
+- **LPVOID** (1 connections) — `extern/lzma/7zTypes.h`
+- **SIZE_T** (1 connections) — `extern/lzma/7zTypes.h`
+- **UInt16** (1 connections) — `extern/lzma/7zTypes.h`
+- **UInt32** (1 connections) — `extern/lzma/7zTypes.h`
+- **UINT_PTR** (1 connections) — `extern/lzma/7zTypes.h`
+- **ULONG** (1 connections) — `extern/lzma/7zTypes.h`
+- **WRes** (1 connections) — `extern/lzma/7zTypes.h`
+- **IByteIn** (1 connections)
+- **IByteOut** (1 connections)
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 16](Community_16.md) (8 shared connections)
-- [Community 57](Community_57.md) (4 shared connections)
-- [Community 112](Community_112.md) (2 shared connections)
-- [Community 391](Community_391.md) (1 shared connections)
-- [Community 33](Community_33.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 350](Community_350.md) (6 shared connections)
+- [Community 349](Community_349.md) (4 shared connections)
+- [Community 245](Community_245.md) (3 shared connections)
+- [Community 353](Community_353.md) (3 shared connections)
+- [Community 531](Community_531.md) (2 shared connections)
+- [Community 126](Community_126.md) (2 shared connections)
+- [Community 263](Community_263.md) (2 shared connections)
+- [Community 93](Community_93.md) (2 shared connections)
+- [Community 473](Community_473.md) (1 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 285](Community_285.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraInit_cpp.h`
-- `extern/moira/Moira/MoiraTypes.h`
+- `extern/lzma/7z.h`
+- `extern/lzma/7zStream.c`
+- `extern/lzma/7zTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 70 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 58 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,33 +1,50 @@
 # Community 424
 
-> 8 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
-- **.exitExeMode()** (6 connections) — `src/io/Ikbd.hpp`
-- **.froggiesWrite()** (5 connections) — `src/io/Ikbd.hpp`
-- **.audioSculptureRead()** (5 connections) — `src/io/Ikbd.hpp`
-- **.chaosWrite()** (4 connections) — `src/io/Ikbd.hpp`
-- **.checkPressedKey()** (3 connections) — `src/io/Ikbd.hpp`
-- **.dragonnelsWrite()** (3 connections) — `src/io/Ikbd.hpp`
-- **.audioSculptureWrite()** (3 connections) — `src/io/Ikbd.hpp`
+- **UsbDevice.cpp** (23 connections) — `src/io/UsbDevice.cpp`
+- **.bulk()** (7 connections) — `src/io/UsbDevice.hpp`
+- **.report()** (5 connections) — `src/io/UsbDevice.hpp`
+- **.transfer()** (5 connections) — `src/io/UsbDevice.hpp`
+- **.attach()** (4 connections) — `src/io/UsbDevice.hpp`
+- **.descriptor()** (4 connections) — `src/io/UsbDevice.hpp`
+- **.scsi()** (4 connections) — `src/io/UsbDevice.hpp`
+- **UsbDevice::setup()** (4 connections) — `src/io/UsbDevice.cpp`
+- **.control()** (3 connections) — `src/io/UsbDevice.hpp`
+- **le16()** (3 connections) — `src/io/UsbDevice.cpp`
+- **le32()** (3 connections) — `src/io/UsbDevice.cpp`
+- **Result** (3 connections)
+- **.keyEvent()** (2 connections) — `src/io/UsbDevice.hpp`
+- **.mouseEvent()** (2 connections) — `src/io/UsbDevice.hpp`
+- **UsbDevice::reset()** (2 connections) — `src/io/UsbDevice.cpp`
+- **UsbDevice::tick()** (2 connections) — `src/io/UsbDevice.cpp`
+- **be32()** (2 connections) — `src/io/UsbDevice.cpp`
+- **put32()** (2 connections) — `src/io/UsbDevice.cpp`
+- **string** (2 connections)
+- **vector** (2 connections)
+- **Kind** (2 connections)
+- **UsbDevice::~UsbDevice()** (1 connections) — `src/io/UsbDevice.cpp`
 
 ## Relationships
 
-- [Community 483](Community_483.md) (10 shared connections)
-- [Community 7](Community_7.md) (8 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
-- [Community 446](Community_446.md) (1 shared connections)
+- [Community 22](Community_22.md) (11 shared connections)
+- [Community 40](Community_40.md) (3 shared connections)
+- [Community 452](Community_452.md) (2 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 283](Community_283.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
+- `src/io/UsbDevice.cpp`
+- `src/io/UsbDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (55%)
-- INFERRED: 13 (45%)
+- EXTRACTED: 48 (91%)
+- INFERRED: 5 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---
