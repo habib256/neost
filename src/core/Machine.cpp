@@ -46,6 +46,10 @@
 //     Contrôle croisé [B] : 32 215 905 / 4 / 256 = 31,46 kHz, fréquence ligne de la fiche
 //     Atari PTC1426 ; 32 215 905 / 4 / (112 × 1004) = 71,624 Hz, trame ECL du manuel
 //     d'entretien du TTM195 § 3.
+// [B] Atari Falcon030 Service Guide C303062-001, schéma C303007-001 rév. L, f. 2 (p. PDF 156),
+//     lu sur l'image : oscillateur U65 « STUFFED IN NON-PAL SYSTEMS ONLY », « 32.084988MHZ
+//     (VALUE=32.215905MHz) », « IN PARENTHESIS, VALUE FOR NTSC » ; en PAL, le quartz Y3 de
+//     32,084988 MHz. Un Falcon NTSC prend donc le quartz du STE NTSC, pas celui du STF.
 bool Machine::resolveQuartz(const std::string& spec, MachineType machine,
                             const std::string& romPath, neost::pacing::Quartz& out) {
     using neost::pacing::Quartz;
@@ -63,7 +67,9 @@ bool Machine::resolveQuartz(const std::string& spec, MachineType machine,
         f.read(reinterpret_cast<char*>(b), 2);
         ntsc = f.gcount() == 2 && (b[1] & 1) == 0;
     }
-    out = !ntsc ? Quartz::Pal : machineIsSte(machine) ? Quartz::Q32216 : Quartz::Q32042;
+    out = !ntsc ? Quartz::Pal
+        : (machineIsSte(machine) || machine == MachineType::Falcon) ? Quartz::Q32216
+        : Quartz::Q32042;
     return true;
 }
 

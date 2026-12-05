@@ -150,7 +150,9 @@ Horloges :
 
 - [B] Schéma rév. A, feuilles 1 et 3 : un quartz Y3 de 32,084988 MHz (PAL) ou un
   oscillateur U65 de 32,215905 MHz (NTSC) produit CLK32 pour le COMBEL et VID32MHZ pour
-  le VIDEL. L’horloge maîtresse du profil reste celle du quartz de la région.
+  le VIDEL. L’horloge maîtresse du profil reste celle du quartz de la région : `--quartz
+  auto` donne 32,215905 MHz à un TOS NTSC (rév. L f. 2 : U65 « (VALUE=32.215905MHz) », valeur
+  NTSC ; depuis le 2026-12-05, 32,0424 MHz du STF avant).
 - [B] Feuille 13 : un oscillateur séparé U37 de 32,000 MHz attaque EXTAL du DSP. Le schéma
   rév. L (f. 7 et 14, 2026-12-05) montre qu’il attaque aussi CLK32I (broche 104) du SDMA.
   Le SDMA en tire CLK8 (PCLK du SCC), CLK2 (PSG) et FCCLK (AJAX) : [B] § 2.1.6, tableau

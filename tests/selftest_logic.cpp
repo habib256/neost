@@ -4454,6 +4454,28 @@ static void testPacing() {
                   std::fabs(frameMillis(263 * 508) - 16.589) < 0.001, true);
         neost::pacing::setQuartzGlobal(Quartz::Pal);
         checkBool("quartz rendu au défaut", neost::pacing::cpuHzInt() == kCpuHzInt, true);
+        // « auto » lit le bit PAL de l'en-tête TOS ($1D bit 0). En NTSC : STF au 32,0424 MHz,
+        // STE et Falcon au 32,215905 MHz. [B] Falcon030 Service Guide C303062-001, schéma
+        // rév. L f. 2 (p. PDF 156) : U65 « (VALUE=32.215905MHz) », valeur pour le NTSC.
+        const std::filesystem::path rom = std::filesystem::temp_directory_path() / "neost-selftest-quartz.img";
+        for (const bool pal : {false, true}) {
+            std::vector<char> header(0x40, 0);
+            header[0x1D] = pal ? 1 : 0;
+            { std::ofstream f(rom, std::ios::binary); f.write(header.data(), std::streamsize(header.size())); }
+            const struct { MachineType machine; Quartz ntsc; const char* label; } cases[] = {
+                {MachineType::St, Quartz::Q32042, "ST"}, {MachineType::MegaSt, Quartz::Q32042, "Mega ST"},
+                {MachineType::Ste, Quartz::Q32216, "STE"}, {MachineType::MegaSte, Quartz::Q32216, "Mega STE"},
+                {MachineType::Falcon, Quartz::Q32216, "Falcon"}};
+            for (const auto& k : cases) {
+                Quartz got = Quartz::Pal;
+                const bool ok = Machine::resolveQuartz("auto", k.machine, rom.string(), got);
+                char label[96];
+                std::snprintf(label, sizeof label, "quartz auto %s %s", k.label, pal ? "PAL" : "NTSC");
+                checkBool(label, ok && got == (pal ? Quartz::Pal : k.ntsc), true);
+            }
+        }
+        std::error_code quartzEc;
+        std::filesystem::remove(rom, quartzEc);
     }
 
     // --- 2. Report fractionnaire : le débit MOYEN colle au temps émulé -------

@@ -93,7 +93,7 @@ inline const QuartzInfo& quartzInfo(Quartz q) {
         //     couleur Y3 de 4,433618 MHz), 32,0424 MHz en NTSC (Y3 = 3,579545 MHz).
         {"pal",   32084988, kCpuHzInt, 8021247, "32.084988 MHz (PAL, default)"},
         {"32042", 32042400, 8010600,   8010600, "32.0424 MHz (STF NTSC, some PAL STF/Mega ST)"},
-        {"32216", 32215905, 8053976,   8053976, "32.215905 MHz (STE/Mega STE NTSC, TT030)"},
+        {"32216", 32215905, 8053976,   8053976, "32.215905 MHz (STE/Mega STE/Falcon NTSC, TT030)"},
     };
     const int i = int(q);
     return k[(i >= 0 && i < kQuartzCount) ? i : 0];
