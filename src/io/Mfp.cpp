@@ -810,12 +810,28 @@ void Mfp::updateTbiTracking() {
 
 // Arrêt ou reprise d'un timer en mode pulse après un changement de l'entrée ou de l'AER.
 // [B] MK68901 (SGS-Thomson) p. 9 : un timer arrêté garde son compteur, le reste du prescaler est perdu.
+//
+// Retombée de l'entrée dans la dernière horloge des timers avant un décompte : le décompte
+// engagé est PERDU (storeStoppedCounter sans tickLatched), alors que l'arrêt par TxCR = 0 le
+// garde. [B] MC68901 janv. 1984 § 5.1.2 p. 5-2 : l'entrée négative arrête « le prescaler et le
+// compteur principal » — elle porte donc aussi sur l'étage qui décompte, ce que TxCR = 0 ne
+// fait pas dans [D] MiSTery mfp_timer.v:170-172,202 @ a00deb5 (delay_mode = control[3] == 0
+// reste vrai à l'arrêt). Lecture du texte, pas preuve : la Fig. 5-1 ne dessine que le canal
+// d'interruption, et MiSTery ne modélise pas la porte (l. 145,175-176,201 : prescaler libre
+// tant que control[2:0] ≠ 0, décompte exigeant un front synchronisé de T_I). [F] Tranché par : une retombée de TAI placée dans la dernière
+// horloge avant un décompte sur un vrai 68901, compteur relu ensuite.
 void Mfp::updatePulseGate(int timer, int64_t when) {
     if (!sched_ || !timerPulseMode(timer)) return;
     const bool armed = sched_->rawCyclesUntil(timerSource(timer)) != INT64_MIN;
     if (pulseGateActive(timer)) {
         if (!armed) scheduleTimerAt(timer, when, /*fromCounter=*/true);
     } else if (armed) {
+        if (const int64_t remSub = timerDueSub_[timer] - when * 256; remSub > 0) {
+            const int div = kMfpDiv[delayCtrl(timerCtrl(timer))];
+            const int64_t clockSub = (int64_t(256) * clkNum_) / clkDen_;
+            if (liveTimerCount(remSub, div, 256) != liveTimerCount(remSub - clockSub, div, 256))
+                NEOST_F("mfp.pulse_gate_fall_drops_latched_count");
+        }
         storeStoppedCounter(timer, when);
         timerDueSub_[timer] = 0;
         sched_->cancel(timerSource(timer));
@@ -975,9 +991,17 @@ void Mfp::storeStoppedCounter(int timer, int64_t when, bool tickLatched) {
             if (tickLatched && remSub > 0) {
                 const int64_t clockSub = (int64_t(256) * clkNum_) / clkDen_;
                 remSub -= clockSub;
-                // Fin de comptage datée de l'arrêt : [F] le vrai front tombe au plus une horloge
-                // des timers (≤ 3,3 cycles CPU) plus tard.
-                if (remSub <= 0) raiseAt(kTimerSrc[timer], when);   // puis recharge (count = reload)
+                if (remSub <= 0) {
+                    // Le décompte engagé tombe à 01 : recharge (count = reload) et fin de
+                    // comptage, choix [F] de l'en-tête.
+                    NEOST_F("mfp.stop_latched_count_at_01");
+                    // Datée du front où le décompte a lieu, l'échéance timerDueSub_, avec le
+                    // même plafond que scheduleTimerAt et onTimerExpire : la même date que si le
+                    // timer avait couru, et non celle de l'écriture qui l'arrête (≤ 3,3 cycles
+                    // CPU plus tôt). Même modèle [D] MiSTery que l'en-tête ; raiseAt et updateIrq
+                    // acceptent une date future (MFP_IRQ armé à irqTime_ + kIrqDelayToCpu).
+                    raiseAt(kTimerSrc[timer], (dueSub + 255) >> 8);
+                }
             }
             // Même compte que readTimerData (liveTimerCount). L'ancien plancher
             // `max(1, …)` ne faisait que masquer le $00 de l'arrondi par défaut ; le

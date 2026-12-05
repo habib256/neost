@@ -282,6 +282,42 @@ int testMfpPulse() {
         r.advance(100);
         check(r.expiredA == 0, "the cancelled event does not fire afterwards");
     }
+    // Date de cette fin de comptage : le front du décompte engagé (timerDueSub_), la même que
+    // si le timer avait couru, et non l'écriture qui l'arrête. Visibilité CPU = échéance + 4
+    // (kIrqDelayToCpu), comparée au même timer laissé en marche.
+    for (int early = 1; early <= 3; ++early) {
+        Rig run, stop;
+        for (Rig* r : {&run, &stop}) {
+            r->mfp.write8(0x13, 0x20);             // IMRA : Timer A non masqué
+            r->mfp.write8(kTadr, 20);
+            r->mfp.write8(kTacr, 0x01);
+        }
+        const int64_t due = stop.sched.rawCyclesUntil(Scheduler::TIMER_A);
+        run.advance(due + 1);
+        run.mfp.flushIrqUpdate();
+        const int64_t runVisible = run.sched.now() + run.sched.rawCyclesUntil(Scheduler::MFP_IRQ);
+        stop.advance(due - early);                 // < 3,26 cycles CPU avant l'échéance
+        stop.mfp.write8(kTacr, 0x00);
+        stop.mfp.flushIrqUpdate();
+        check(stop.mfp.read8(kTadr) == 20, "latched count: reload (stop 1-3 cycles early)");
+        const int64_t stopVisible = stop.sched.now() + stop.sched.rawCyclesUntil(Scheduler::MFP_IRQ);
+        check(run.expiredA == 1 && runVisible == due + 4, "running timer: IRQ visible at due + 4");
+        check(stopVisible == runVisible, "latched count: IRQ dated at the count edge, not the write");
+    }
+    // Retombée de TAI dans la dernière horloge avant l'échéance : le décompte engagé est perdu,
+    // contrairement à TxCR = 0 ([F] Mfp.cpp, updatePulseGate). Le test fixe le choix actuel.
+    {
+        Rig r;
+        r.mfp.write8(kAer, 0x10);
+        r.mfp.write8(kTadr, 20);
+        r.mfp.write8(kTacr, 0x09);
+        r.mfp.timerA_setLineInput(true);
+        const int64_t due = r.sched.rawCyclesUntil(Scheduler::TIMER_A);
+        r.advance(due - 2);
+        r.mfp.timerA_setLineInput(false);
+        check(r.mfp.read8(kTadr) == 1, "TAI falling in the last timer clock: latched count dropped");
+        check((r.mfp.read8(kIpra) & kTimerAIpra) == 0, "TAI falling in the last timer clock: no time out");
+    }
     // [B] MC68901 janv. 1984 § 5.1.3 p. 5-4, § 4.2.2 note p. 4-2 : en event-count, changer
     // le bit de front compte une impulsion quand l'entrée vaut déjà le nouveau bit (XOR).
     {

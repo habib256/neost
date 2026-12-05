@@ -179,7 +179,11 @@ vecteur parasite `$60` qu'Hatari laisse en TODO.
   d'un timer qui court ne changent pas. [F] à 01 : MiSTery (l. 122-124, « from Hatari ») laisse
   00 sans recharge ; NeoST suit la fiche § 5.1.1 (recharge). [C] contrat : la boucle `$4F50`
   exige qu'une impulsion de 3,68 horloges des timers (/4) décompte au moins parfois ; avant,
-  écran noir définitif. Tranché par : une mesure d'impulsions courtes sur un 68901.
+  écran noir définitif. Tranché par : une mesure d'impulsions courtes sur un 68901. La fin de
+  comptage est datée du front du décompte (`timerDueSub_`), comme celle d'un timer qui court,
+  pas de l'écriture. La retombée de TAI/TBI en mode impulsion, elle, perd le décompte engagé :
+  [F] lu dans [B] § 5.1.2 p. 5-2 (l'entrée arrête aussi le compteur principal), sonde
+  `mfp.pulse_gate_fall_drops_latched_count`, tranché par la même mesure sur une retombée de TAI.
 - **Élection par priorité fixe** · voulu [B] · moyenne · 2026-11-10 — MC68901 janv. 1984
   § 3.1 et § 3.1.1 p. 3-1, MK68901 p. 9 : seule la priorité fixe choisit le canal.
   `Mfp::checkPendingInterrupts` (`Mfp.cpp:1465`) la suit ; le front IRQ reste daté de la plus

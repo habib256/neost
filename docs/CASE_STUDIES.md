@@ -1376,7 +1376,9 @@ ne changent pas (décompte au div+1-ième front dans les deux modèles). À 01, 
 recharge et produit la fin de comptage ([B] MC68901 janv. 1984 § 5.1.1 p. 5-1) ; MiSTery
 laisse 00 (l. 122-124, « from Hatari ») : [F], tranché par une mesure sur 68901. [C] le contrat
 de la routine : une impulsion de 12 cycles doit décompter au moins parfois ; avec la correction
-elle décompte quand le 4e front tombe dedans (~68 % des phases), jamais deux fois.
+elle décompte quand le 4e front tombe dedans (~68 % des phases), jamais deux fois. La fin de
+comptage d'un tel arrêt est datée du front du décompte (`timerDueSub_`), non de l'écriture ;
+l'écran est inchangé (0 px), la sonde `mfp.stop_latched_count_at_01` y passe 5 fois.
 
 Plage, par une avance expérimentale du premier décompte (variable d'environnement, retirée) :
 avance 0 → noir ; 1 horloge, 2 horloges, div − 1 → écran ST Connexion. La correction sourcée
