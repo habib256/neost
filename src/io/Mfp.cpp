@@ -1169,9 +1169,14 @@ void Mfp::scheduleTimerAt(int timer, int64_t anchor, bool fromCounter) {
     // la phase de l'écriture. Lethal Xcess calibre sa bordure haute sur cette gigue ; [D] Hatari
     // mfp.c:1386-1392 @ f0736b24 l'imite par un aléa réservé à ce jeu (PC $14D72).
     // [F] Origine de la grille : par défaut front 0 au cycle CPU 0 ; la phase réelle à la
-    // mise sous tension est inconnue (deux oscillateurs libres). setClock la déplace en
-    // option, par pas de 1/64 de cycle MFP. Tranché par : rien d'observable sans relevé des
-    // deux horloges.
+    // mise sous tension est inconnue (deux oscillateurs libres, celui du CPU et celui du MFP).
+    // setClock la déplace en option, par pas de 1/64 de cycle MFP. Tranché par : rien
+    // d'observable sans relevé des deux horloges.
+    // TT : [B] schéma TT030/32 C301762-001 (7 mai 1990, SHA-256 e9c28f0e…), f. 6 : un seul
+    //     quartz, Y600 2,4576 MHz, sur XTAL1/XTAL2 du MFP-TT ; le nœud XTAL1, tamponné par
+    //     U606B (74HCT04), devient BCLK ; f. 3 : XTAL1 du MFP-ST = BCLK (XTAL2 libre). Les deux
+    //     MFP du TT ont donc la même base de temps et la même phase : Machine::setClocks leur
+    //     donne la même grille (même rapport, même phase64).
     if (!reload) anchorSub = firstEdgeSubAtOrAfter(anchor);
     int64_t nextSub = anchorSub + periodSub;
     const int64_t nowSub = sched_->liveNow() * 256;

@@ -1983,7 +1983,7 @@ std::vector<Bus::IoBlock> Bus::machineIoBlocks() const {
         v.push_back({0xFF8963u, 0xFF8963u, "tt-rtc", "TT real-time clock (MC146818A) data"});
         // [B] Atari TT030 Hardware Reference Manual, juin 1990, §V, « DMA SCC ».
         v.push_back({0xFF8C00u, 0xFF8C15u, "scc-dma", "TT SCC DMA"});
-        // [B] Atari TT030/32 C301762-001 rév. G, feuille 2 : J203-7 vers D30 (cf. mmioRead8).
+        // [B] Atari TT030/32 C301762-001 (7 mai 1990), feuille 2 : J203-7 vers D30 (cf. mmioRead8).
         v.push_back({0xFF9200u, 0xFF9201u, "dip", "TT configuration switches"});
     } else if (machine == MachineType::Falcon) {
         // Le reste du Falcon (configuration, VIDEL, GPIO, NVRAM, palette, DSP) est dans
@@ -2012,8 +2012,10 @@ uint8_t Bus::mmioRead8(uint32_t addr) {
         if (addr >= 0xFF8400u && addr < 0xFF8600u) return ttPalette_[addr - 0xFF8400u];
         if (addr == 0xFF8262u || addr == 0xFF8263u) return ttVideoMode_[addr & 1];
         if (addr >= 0xFF8C00u && addr <= 0xFF8C15u) return readTtSccDma(addr);
-        // [B] Atari TT030/32 C301762-001 rév. G, feuille 2 : J203-7
-        // actif bas via U207 vers D30. Kit C302563-001, installation : ON pour 1,44 Mo.
+        // [B] Atari TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…),
+        // feuille 2 : J203-7 actif bas via U207 vers D30. Kit C302563-001, installation : ON
+        // pour 1,44 Mo. [B] Atari Microsystems, « Sub Assy. Drawing, TT030 32 Mhz » CA400961
+        // rév. K (5/16/91, SHA-256 8b64d7d5…), note 4 : lecteur 1 Mo = interrupteurs 1-8 sur OFF ; lecteur 2 Mo = interrupteur 7 sur ON.
         if (addr == 0xFF9200u) return ttHdFloppy_ ? 0xBF : 0xFF;
         if (addr == 0xFF9201u) return 0;
     }

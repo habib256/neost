@@ -19,6 +19,16 @@ relues sur image, à partir du relevé du jour.
   DMA cadencé par FCLK (f. 8) ; GPIP3 du MFP-ST = CLKDIR du PAL U702 (f. 3, 7) ; octroi du bus
   aux DMAC rééchantillonné par les reprises ECO 1322 (CLK16) et 1323 (CLK2, U309-8), dessin
   CA400961 rév. K.
+- **Citations** : la « rév. G » du schéma, citée 22 fois, n'a pas de support (la case REV
+  porte un seul caractère, lu « 1 ») ; partout « C301762-001, cartouche du 7 mai 1990,
+  SHA-256 e9c28f0e… ». Montées en [B] ou corrigées après relecture des feuilles : CLK8 sort
+  du MCU (br. 87), pas de TTVIDEO ; connecteur JB01B (pas J801B) ; XCIIN de l'interface VME
+  par U611A/U701B, pas par un PAL ; polarité du SINT (inverseurs U907B/C, [C] TOS 3.06
+  $E005A6) ; même BCLK et même phase pour les deux MFP (déjà le cas du modèle) ; TBI = ODE ;
+  68882 sur CLK32 par W101 et DIP 7 du lecteur 2 Mo (dessin CA400961 rév. K) ; quartz du
+  RTC sur X1 et reprise « RTC FIX » ; IRQ des ACIA sur IO4 seule ; CLK16F br. 16 (lecture
+  incertaine) ; CLK16G de la carte TT-RAM. `setup_silicon_refs.sh` épingle le jeu à deux
+  pages ajoutées ([E] pour ces pages), le dessin CA400961 rév. K et les reprises.
 
 ## 2026-12-05 — Chasse aux défauts de la passe Falcon/MFP : corrections
 

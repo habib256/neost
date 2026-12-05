@@ -1,5 +1,6 @@
 // Cadence du son DMA du TT : quartz maître contre oscillateur séparé du STE.
-// [B] Schéma TT030/32 C301762-001 rév. G, feuilles 2 et 8 : le shifter son U800 n'a
+// [B] Schéma TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…), feuilles 2 et 8 :
+//     le shifter son U800 n'a
 //     que CLK16F et CLK2, tirés de l'oscillateur U203 (cf. DmaSound.cpp, dacRatio).
 // [D] Hatari dmaSnd.c:219-222 @ a03cd7c3 : 32 215 905 / 640 à 50 kHz, soit 160 cycles
 //     de l'ordonnanceur par échantillon.

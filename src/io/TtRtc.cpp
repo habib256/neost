@@ -20,8 +20,9 @@ void TtRtc::connect(Rtc& calendar, Scheduler& scheduler, Mfp& mfp) {
 }
 
 void TtRtc::powerOn() {
-    // [B] TT030/32 C301762-001 rév. G feuille 4 : pin /RST sur le RC
-    // d'alimentation (R405/C405/CR403), séparé du reset système /XRES.
+    // [B] TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…), feuille 4 : /RST (br. 18)
+    // sur le RC d'alimentation (R405/C405/CR403), séparé du reset système /XRES ; X1 (br. 2)
+    // attaqué par l'oscillateur Y400 de 32,768 kHz (U402A/B 14069), X2 libre, CKFS au VCC.
     index_ = 0;
     // [B] MC146818A, « Reset » : efface PIE, AIE, UIE, SQWE et le
     // registre C. Le diviseur, le calendrier et les octets sur pile continuent.

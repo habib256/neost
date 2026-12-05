@@ -62,7 +62,7 @@ public:
         vmeIntState = uint8_t((vmeIntState & ~0x60)                                  // niveaux 6 et 5
                               | (mfp6 ? 0x40 : 0) | (scc5 ? 0x20 : 0));
         if (tt) {
-            // [B] TT030/32 C301762-001 rév. G feuille 6 : SIR3 → U606C
+            // [B] TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…), feuille 6 : SIR3 → U606C
             // → U611B → XIRQ3 du VME, rebouclée sur l'entrée BIR3.
             // Hardware Reference Manual § VI note 3 : SysIntMask autorise la sortie.
             const bool irq3 = (vmeInterrupter & 1) && (sysIntMask & 0x08);
