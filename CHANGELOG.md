@@ -29,6 +29,12 @@ relues sur image, à partir du relevé du jour.
   RTC sur X1 et reprise « RTC FIX » ; IRQ des ACIA sur IO4 seule ; CLK16F br. 16 (lecture
   incertaine) ; CLK16G de la carte TT-RAM. `setup_silicon_refs.sh` épingle le jeu à deux
   pages ajoutées ([E] pour ces pages), le dessin CA400961 rév. K et les reprises.
+- Bancs verts sur le binaire final : selftest (1 580 ; les nouveaux contrôles échouent sur
+  l'ancien code : 13), `run_tt_boot.py` uk, de, medium, low, high, hd et emutos, SCSI, série
+  (Serial 1, Serial 2, Modem 2), LAN, sondes TT, Falcon 4.04, son du Falcon,
+  `run_bus030_bench.py` (Entracte 16 792), palier full (hatari 47, rtl 7, snapshot 15 ;
+  USB4TOS et diagnostic Mega STE sautés, médias absents). Non rejoués : `run_os_judges.py`
+  (médias absents), Hatari, `run_libretro.py`.
 
 ## 2026-12-05 — Chasse aux défauts de la passe Falcon/MFP : corrections
 
