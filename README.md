@@ -296,8 +296,8 @@ hardware support is more extensive. NeoST exists to be opened up.
 
 ## Where it stands
 
-**NeoST 0.7.0** adds experimental Atari TT030 support and an alpha Falcon030 profile.
-[Release notes and downloads](https://github.com/habib256/neost/releases/tag/0.7.0)
+**NeoST 0.7.1** fills in more of the Atari TT030 and Falcon030 hardware. Both profiles remain experimental.
+[Release notes and downloads](https://github.com/habib256/neost/releases/tag/0.7.1)
 
 On the ST and STE families, EmuTOS and TOS 1.02/1.06/1.62/2.06 boot. All three Field Service diagnostic
 cartridges pass their internal tests, the Mega STE's Q suite 12/12. Demanding games and
@@ -306,7 +306,7 @@ Closure. The whole thing is validated by a tiered regression suite ending in a
 pixel-exact comparison against the Hatari oracle (`tools/run_all.py --tier full`).
 
 The ST, Mega ST, STE and Mega STE use Dirk W. Hoffmann’s Moira 6.0b1
-68000 interpreter. Version 0.7.0 writes v69 save states. To resume an older
+68000 interpreter. Version 0.7.1 writes v84 save states. To resume an older
 state, open it with the build that created it.
 [Migration and verification results](docs/MIGRATION_MOIRA_070.md)
 
