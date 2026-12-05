@@ -801,6 +801,13 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   - la tranche de 64 unités du rattrapage du DSP ([F]) : juste au banc, non mesurée contre un Falcon ;
   - les [F] du SCI (RXD au repos, aucune horloge sur SCLK, phase du générateur de bauds après une écriture de SCCR), de la sonde du PSG (passe-haut de 20 Hz, moyenne pour filtre du codec) et de l'échelle du gain de l'ADC : un relevé sur un Falcon les trancherait ;
   - ce que décode le port A du Falcon en Y:$FFC0-$FFFF (E/S externes, wio compté depuis le 2026-12-05 ; NeoST y garde le tableau de registres de Hatari).
+- **Falcon à 68040 générique : restes** · P3 ◐ — le profil démarre EmuTOS 512k et passe son banc ([guide](docs/FALCON_BRINGUP.md#falcon-à-68040-générique-expérimental), `run_falcon040.py`). Restent :
+  - caches du 68040 absents (cohérence parfaite, [F]) : un défaut de CPUSH avant DMA ou de CINV après du code modifié ne se voit pas ; tranché par un cache 040 émulé (Moira amont ou patch) ;
+  - durées de la « carte » ([F], sonde `cpu.card040.motherboard_cycle`) et 68040 non cycle-exact (table du 68020) ;
+  - trame d'access error : PC empilé d'une faute d'écriture (Moira relance l'instruction, [B] p. 8-24 « Next Instruction »), bits CT/CP/CU jamais posés, format `$4` de la F-line du 68LC040, vecteur 55 absent ;
+  - FPSP040 : aucun programme AUTO fourni (pas d'assembleur 68k au dépôt) ; essayer le `040sp.prg` de FreeMiNT ;
+  - débogueur sans vues 040 (`regs030`, `atcLines` ne parlent que la PMMU 030) ; page Machine du GUI sans contrôle ; libretro, page web et Android sans l'option ;
+  - cartes réelles : CT60/CT63 (68060, Moira n'a pas de 68060, plan et registres [B] du guide de Czuba), Afterburner040 (aucun document) ; étude `ttf-notes/r9-accelerateurs-040-060.md`.
 - **Démos Falcon et TT : titres restants du corpus** · P2 ⭘ — corpus et verdicts dans
   [`docs/CASE_STUDIES.md`](docs/CASE_STUDIES.md) § *Démos Falcon et TT*. Restent : le plasma de
   Chaos A.D. ; Lost Blubb, X-tasie et Agony n'ont pas d'empreintes (recettes à la souris ou au

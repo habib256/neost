@@ -119,6 +119,11 @@ doc MC68030_UM_3ed_1990.pdf ec2a2e6c926e4337b9bc982882ea247fe41eece15769a880dca4
 # Motorola, MC68030 Technical Summary (MC68030/D), 1991 : brochage, timings AC.
 doc MC68030_Data_Sheet_1991.pdf 87534e555998a5fb48cbcc03dc1db7ec04ca8392980b2252b5b16a6002b9f287 \
     "$BITS/motorola/68000/68030/MC68030_Data_Sheet_1991.pdf"
+# Motorola, M68040 User's Manual (M68040UM/AD Rév. 1, 1993 ; 040, EC040, LC040) : le
+# 68040 générique du Falcon (docs/FALCON_BRINGUP.md § Falcon à 68040). Taille 17 233 053 o
+# et URL revérifiées le 2026-12-05.
+doc MC68040_Users_Manual_1993.pdf 93741393f70656941e413beb232c060a5e4e0218ea2adc2f5b392f9165454a7f \
+    "$BITS/motorola/68000/68040/MC68040_Users_Manual_1993.pdf"
 # Motorola, DSP56000/DSP56001 Digital Signal Processor User's Manual, 1990 : le DSP du Falcon.
 doc DSP56000_DSP56001_UM_1990.pdf 036102ba475711350483c544d4f6cee05cfb711ee0c13683a50e859b218ae36a \
     "$BITS/motorola/56000/56000/1990_DSP56000_DSP56001_Users_Manual.pdf"
