@@ -242,6 +242,11 @@ public:
     // RAM (boot à froid). Les composants déjà câblés au bus sont conservés.
     // L'appelant recharge la ROM si besoin, repose le moniteur, puis reset().
     bool setTtRamSize(std::size_t bytes);
+    // Processeur du Falcon (MachineType.hpp § FalconCpu) : 68030 d'origine, ou 68040 /
+    // 68LC040 générique, expérimental, avec espace de 32 bits et RAM rapide possible
+    // (setTtRamSize). Faux hors profil Falcon pour un 68040. Pris au prochain reset ; la
+    // RAM rapide est retirée en revenant au 68030.
+    bool setFalconCpu(FalconCpu c, int mhz = 16);
     void reconfigure(std::size_t ramBytes, CpuCore cpuCore, MachineType machine) {
         abortParked_();
         cpu.heatNewEpoch();
@@ -766,7 +771,13 @@ private:
     CdAudioRoute cdRoute_ = CdAudioRoute::Line;   // son des lecteurs de CD (hors état)
     void wireCdRoms();                // horloge des lecteurs de CD (ctor, setClocks)
     // Coprocesseur du Falcon pour l'en-tête d'état : 0 aucun, 1 MC68881, 2 MC68882.
-    uint8_t falconFpuCode_() const { return bus.fpu.present ? (cpu.fpu68881() ? 1 : 2) : 0; }
+    // Octet de configuration du Falcon dans l'en-tête d'état : coprocesseur (0 aucun,
+    // 1 MC68881, 2 MC68882) dans le quartet bas, processeur (FalconCpu, 0 = 68030) dans
+    // le quartet haut — l'octet d'un Falcon à 68030 est celui du format v84.
+    uint8_t falconFpuCode_() const {
+        const uint8_t fpu = bus.fpu.present ? (cpu.fpu68881() ? 1 : 2) : 0;
+        return uint8_t(fpu | uint8_t(cpu.falconCpu()) << 4);
+    }
     void wireCrossbar();              // rappels du Crossbar (ctor)
     void armCrossbar(int64_t next);   // Scheduler::XBAR sur l'échéance annoncée
     uint64_t dspCycleAt(int64_t t) const;
