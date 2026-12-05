@@ -6,31 +6,16 @@ l'ordre inverse. Version courante : **0.7.1**.
 - « NeoST gère-t-il X ? » → [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md) (inventaire par puce)
 - « Que reste-t-il ? » → [`TODO.md`](TODO.md)
 
-## 0.7.1 — puces du TT030 et du Falcon030, profils toujours expérimentaux (2026-12-05)
+## 0.7.1 — puces du TT030 et du Falcon030, toujours expérimentaux (2026-12-05)
 
-Cette version complète les puces des deux machines 68030. **Les profils TT030 et
-Falcon030 restent expérimentaux** : ils sont jugés par des bancs et par des logiciels
-libres, sans mesure sur une machine réelle.
+**Les profils TT030 et Falcon030 restent expérimentaux.** Cette version complète leurs
+puces :
 
-- **Falcon030** : VIDEL pris ligne à ligne, bordures comprises ; DSP56001 avec son port
-  hôte, ses ports SSI et SCI ; matrice sonore (Crossbar), convertisseurs et entrée
-  « Audio In » ; disque IDE, lecteur de CD-ROM ATAPI, SCSI ; horloge et NVRAM DS1287 ;
-  SCC. Les horloges du contrôleur de disquette, du SCC et du PSG, l'entrée GPIP3 du MFP
-  et l'ordre d'acquittement des interruptions suivent le schéma de la carte.
-- **TT030** : les deux MFP, le SCC et ses ports série et LAN, le SCSI avec disque et
-  CD-ROM, l'audio CD, la TT-RAM jusqu'à 1 024 Mio (256 Mio sur la page web), l'horloge de
-  32,215905 MHz. Les horloges de la voie B du SCC et la coupure du haut-parleur interne
-  suivent le schéma de la carte.
-- **68030** : durée des cycles de bus, cache de données, trames de faute de prélecture.
-- Les deux profils sont proposés dans le GUI, le cœur libretro, la borne, la page web et
-  le paquet Android.
+- **Falcon030** : VIDEL, DSP56001, matrice sonore, IDE et CD-ROM, SCSI, NVRAM.
+- **TT030** : MFP, SCC, SCSI et CD-ROM, TT-RAM.
 
-Le format d'état passe à **v84**. Pour reprendre un état de la 0.7.0 (v69), utiliser le
-binaire qui l'a créé.
-
-Le détail par puce est dans [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md), les recettes et
-les limites dans [`docs/TT_BRINGUP.md`](docs/TT_BRINGUP.md) et
-[`docs/FALCON_BRINGUP.md`](docs/FALCON_BRINGUP.md).
+Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le binaire qui l'a
+créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
 ## 2026-12-05 — TT030 : le schéma C301762-001 relu tranche deux câblages
