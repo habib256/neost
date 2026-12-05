@@ -412,12 +412,16 @@ montre pas.
 
 Le PSG et le son DMA, mêlés par le LMC1992, sortent sur les deux prises RCA et
 sur le haut-parleur interne. [B] *TT030 Field Service Manual* C302483-001
-rév. B, § 2.3.2 et 2.3.2.2. Le bit 6 du port A du PSG à 0 coupe le
-haut-parleur : [B] manuel matériel, p. 25 du PDF (« *Speaker Disable »).
+rév. B, § 2.3.2 et 2.3.2.2. Le bit 6 du port A du PSG à **1** coupe le
+haut-parleur : [B] schéma C301762-001, feuille 3 (IOA6 → XSPKON, actif bas) et
+feuille 8 (XSPKON → U306B 74LS02 en inverseur → Q802, retour de masse de l’étage) ;
+[C] TOS 3.06 pose PA6 = 0 à la remise à zéro ($E000BA) et ne le relève jamais. Le
+manuel matériel, p. 25 du PDF (« *Speaker Disable (0 disables internal speaker) »),
+dit l’inverse ; il est écarté. Hatari ne modélise pas cette coupure.
 `--tt-output speaker` (headless), l’option *TT030 sound heard* (libretro) et la
-page Sound du GUI (clé `tt_output=`, relue par `--from-cfg`) font entendre le haut-parleur, en mono, au lieu de la sortie ligne. [F] Le
-mono est la moyenne des deux voies et le port A est lu en fin de trame ; le
-schéma de l’étage du haut-parleur n’est pas lu. Contrôle :
+page Sound du GUI (clé `tt_output=`, relue par `--from-cfg`) font entendre le haut-parleur, en mono, au lieu de la sortie ligne. Le
+mono est la moyenne des deux voies ([B] feuille 8 : R827 et R835 de 1 kΩ
+réunies sur C848). [F] Le port A est lu en fin de trame. Contrôle :
 `tests/tt_audio_level_logic.cpp` (mono, coupure par PA6, sortie ligne
 indifférente à PA6).
 

@@ -1041,6 +1041,10 @@ resets, `Mfp::reset`) a été supprimé : tout y était implémenté.
 
 ### Écarts voulus — ne pas réaligner
 
+- **Haut-parleur interne du TT** · voulu [B] · basse · 2026-12-05 — NeoST rend le haut-parleur
+  (mono, moyenne G+D) coupé quand PA6 du PSG vaut 1 ([B] schéma C301762-001 f. 3 : IOA6 →
+  XSPKON ; f. 8 : U306B en inverseur → Q802 ; [C] TOS 3.06 $E000BA pose PA6 = 0,
+  `AudioMix.cpp`). Hatari `psg.c:422-460 @ 36a8acf0` n'a ni haut-parleur ni coupure sur TT.
 - **RESET sur STE et son DMA** · voulu [B] · basse · 2026-11-12 — NeoST suit la netlist ST-4081
   (f. 13, 14, 17) : début, fin écrite et compteur à 0, contrôle gardé (`DmaSound::resbReset`).
   Hatari (customreset) ne touche pas au son DMA.

@@ -10,6 +10,10 @@ relues sur image, à partir du relevé du jour.
   pas (Rsconf ne règle que le BRG sur PCLK, [C] $E02CFE, $E031E4) ; le pilote Linux/m68k
   `atari_SCC.c` ([C], linux-2.2.26) ne rend ses débits qu'avec le câblage du schéma. Le BRG
   suit la période du Timer C (`brgSourceDiv`, état v84) ; un Timer C arrêté coupe l'horloge.
+- **Haut-parleur interne** : PA6 du PSG à **1** le coupe. IOA6 → XSPKON ([B] f. 3), XSPKON
+  sur les deux entrées de U306B (74LS02, inverseur) → base de Q802, pied de l'étage
+  push-pull ([B] f. 8) ; [C] TOS 3.06 pose PA6 = 0 à la remise à zéro ($E000BA) et ne le
+  relève jamais. Le manuel matériel p. 25 (« 0 disables ») est écarté, comme au Falcon.
 
 ## 2026-12-05 — Chasse aux défauts de la passe Falcon/MFP : corrections
 

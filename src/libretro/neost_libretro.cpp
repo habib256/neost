@@ -258,7 +258,7 @@ void buildOptions(int lang) {
         T("The optional coprocessor socket of the Falcon030.", "Le support de coprocesseur facultatif du Falcon030."),
         "system", {{"off", off}, {"68882", "MC68882"}, {"68881", "MC68881"}}, "off"));
     defs.push_back(def("neost_falcon_output", T("Falcon030 sound heard", "Son écouté du Falcon030"),
-        T("Headphone jack (stereo), the monitor's speaker, or the internal speaker (mono, muted by PSG port A bit 6).",
+        T("Headphone jack (stereo), the monitor's speaker, or the internal speaker (mono, muted while PSG port A bit 6 is high).",
           "Prise casque (stéréo), haut-parleur du moniteur, ou haut-parleur interne (mono, coupé par le bit 6 du port A du PSG)."),
         "system", {{"headphone", T("Headphone", "Casque")}, {"monitor", T("Monitor", "Moniteur")},
                    {"speaker", T("Internal speaker", "Haut-parleur interne")}}, "headphone"));
@@ -284,7 +284,7 @@ void buildOptions(int lang) {
                    {"mic", T("Falcon030 microphone jack", "Prise micro du Falcon030")},
                    {"off", T("Not connected", "Non branché")}}, "line"));
     defs.push_back(def("neost_tt_output", T("TT030 sound heard", "Son écouté du TT030"),
-        T("The RCA line jacks (stereo) or the internal speaker (mono, muted by PSG port A bit 6).",
+        T("The RCA line jacks (stereo) or the internal speaker (mono, muted while PSG port A bit 6 is high).",
           "Les prises ligne RCA (stéréo) ou le haut-parleur interne (mono, coupé par le bit 6 du port A du PSG)."),
         "system", {{"line", T("Line out", "Sortie ligne")}, {"speaker", T("Internal speaker", "Haut-parleur interne")}}, "line"));
     defs.push_back(def("neost_monitor", T("Monitor (restart)", "Moniteur (redémarrage)"),
