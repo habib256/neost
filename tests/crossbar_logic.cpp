@@ -486,6 +486,37 @@ void testDspLink() {
         // Continu, 1 200 unités de plus auraient vidé la trame (fin à $10040).
         check("handshake : flux tenu", h.counter(), 0x10020);
     }
+
+    // Seconde lecture sur la liaison décalée (handshake vers le DSP à 32 MHz) restée établie :
+    // elle recommence comme la première, son premier mot remplit le registre. Avant le
+    // 2026-12-05, le DSP recevait d'abord (0 << 2) | (mot 0 >> 14), les zéros de la vidange
+    // de la lecture précédente (cf. Crossbar::startPlay, [F] au-delà de la première lecture).
+    {
+        Bench h;
+        Dsp56001 d2;
+        d2.skipBootstrap();
+        loadCopyProgram(d2);
+        h.x.attachDsp(&d2, [&](int64_t date) { d2.runUntil(uint64_t(date) * Dsp56001::kCyclesPerBusUnit); });
+        for (int i = 0; i < 64; ++i) h.ram[0x10000 + i] = uint8_t(i);
+        const uint16_t b0 = 0xC3A5, b1 = 0x5A3C;
+        h.ram[0x10100] = uint8_t(b0 >> 8); h.ram[0x10101] = uint8_t(b0);
+        for (int i = 2; i < 64; i += 2) { h.ram[0x10100 + i] = uint8_t(b1 >> 8); h.ram[0x10101 + i] = uint8_t(b1); }
+        h.w8(0x35, 1);
+        h.w16(0x30, 0x0084);   // DSP connecté ; DMA 32 MHz, handshake
+        h.w16(0x32, 0x0080);   // réception DSP ← DMA, connectée, handshake
+        h.w8(0x21, 0x40);
+        h.setFrame(0x10000, 0x10040);
+        h.w8(0x01, 0x01);
+        h.run(3000);           // première lecture jouée en entier (flux continu), puis vidange
+        h.setFrame(0x10100, 0x10140);
+        h.x.dspSsiPlayRequest();
+        h.w8(0x01, 0x01);      // seconde lecture, liaison inchangée
+        h.run(4200);
+        d2.runUntil(uint64_t(h.t) * Dsp56001::kCyclesPerBusUnit);
+        const int64_t first = int64_t(uint16_t((b0 << 2) | (b1 >> 14))) << 8;
+        check("handshake 32 MHz : seconde lecture, premier mot = (mot 0 << 2) | (mot 1 >> 14)",
+              int64_t(d2.reg(dsp56k::DSP_REG_A1)), first);
+    }
 }
 
 // Handshake sans aucun appel manuel au DSP : il n'avance que lorsque le Crossbar le

@@ -680,6 +680,17 @@ void Crossbar::endOfFrame(Channel& c, int64_t date) {
 }
 
 void Crossbar::startPlay(int64_t date) {
+    // Une lecture qui démarre sur la liaison décalée (handshake vers le DSP à 32 MHz)
+    // recommence comme la première : son premier mot remplit le registre (cf. slotDmaPlay).
+    // [C] Lockup (contrat du premier mot d'une lecture : (mot 0 << 2) | (mot 1 >> 14)) ;
+    // [B] Toolkit Hardware.29 (handshake, horloge gatée) : « If SYNC is high and another
+    // word is ready to be sent, CLK and DATA will become active for another 16 cycles » —
+    // sans mot prêt, l'horloge s'arrête, rien ne passe entre deux lectures : les zéros de la
+    // vidange de la lecture précédente ne doivent pas précéder le premier mot de la
+    // suivante. [F] Une seconde lecture sans rupture de la liaison se comporte comme la
+    // première : aucun logiciel connu ne l'exerce ; tranché par une capture de SC0/SRD au
+    // début de deux lectures successives en handshake sur un Falcon.
+    if (hsDspShift()) { hsPrimed_ = false; hsShift_ = 0; }
     play_.running = true;
     play_.loop = (ctrl01_ & 0x02) != 0;
     play_.frameStart = play_.regStart;
