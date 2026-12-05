@@ -378,6 +378,13 @@ public:
                                                                : moira::CPUModel::M68000);
         g_cur->bus030 = machineHas68030(g_cur->bus->machine);
         g_cur->card040 = cpu040;
+        // Caches du 68040 : NON modélisés (Moira, Moira.cpp:120-122 : « The CPU behaves like
+        // it had perfectly coherent caches »). CINV et CPUSH sont décodés et privilégiés, sans
+        // effet ; le CACR ne garde que DE (bit 31) et IE (bit 15), seuls bits définis ([B]
+        // M68040UM/AD Rév. 1 § 2.2.2.5 p. 2-8 et § 4.2, figure 4-4 p. 4-5). Ce qu'un logiciel observe est donc celui d'un
+        // cache toujours cohérent : un oubli de CPUSH avant un DMA, du code modifié sans
+        // CINV, une page copyback lue par le blitter marchent ici et pas sur le fer.
+        // [F] limite assumée, pas un modèle ; tranché par : un cache 040 émulé (TODO § 10).
         // [B] Atari TT030 Computer Field Service Manual C302483-001 rév. B, §2.2.1.
         // Le 68030 de production tourne à 32 MHz. L'ordonnanceur garde
         // son unité ST de 8 MHz ; le rapport ne décrit pas les états d'attente.
