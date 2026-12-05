@@ -637,7 +637,8 @@ public:
         // protection superviseur) est enregistré à l'adresse visée. Chemin froid.
         if (size && g_cur->bus->heatSink()) g_cur->bus->heatNoteAccess(a, size, write, true);
         // [B] Atari TT030 Field Service Manual §2.2.5.3 et schéma
-        // C301762-001 rév. G feuille 6 : TTSCU, CLK16E, /BERR après 16 µs
+        // C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…), feuille 6 : TTSCU, CLK16E,
+        //     /BERR après 16 µs
         // sans terminaison. 256 cycles SCU = 128 cycles du bus d'émulation.
         // Un refus de protection ou une faute logicielle externe n'attend pas.
         // La PMMU lève ses propres exceptions avant l'appel du cycle physique.
@@ -950,8 +951,11 @@ public:
             //   synchrone de 2 horloges ([B] UM § 7.3.4) ne laisse que 47 ns entre l'adresse
             //   et la prise de la donnée ; il faut des attentes devant une DRAM de 100 ns,
             //   qui ne figurent nulle part (XSTERM passe par les PAL U111/U112, feuille 1 du
-            //   schéma C301762-001, équations absentes). Tranché par : ces équations, ou une
-            //   boucle chronométrée en TT-RAM.
+            //   schéma C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…), équations absentes).
+            //   [B] Même schéma, f. 11 : la carte TT-RAM reçoit CLK16G (16,1 MHz), pas CLK32 ;
+            //   f. 1 : son STERM est rééchantillonné par U111-U116 sur CLK32 tamponné. Déduction :
+            //   une rafale ne bat pas plus vite qu'un mot long toutes les 2 horloges du 68030.
+            //   Tranché par : ces équations, ou une boucle chronométrée en TT-RAM.
             return burstBeat ? 2 : 4;
         case Bus030Region::Rom:
             // [B] Field Service Manual § 3 (test des ROM) : le MCU met une attente sur les
@@ -1043,8 +1047,12 @@ public:
     //     Interrupt Map », p. 21-22, colonne « cacheable » : oui pour la RAM ST, la ROM et
     //     la TT-RAM ; non pour $00F00000-$00FFFFFF (E/S TT réservées, E/S ST et TT, dont la
     //     cartouche en $FA0000-$FBFFFF), pour le VME en $FE000000-$FEFFFFFF et pour les mêmes
-    //     zones de l'image ST en $FF000000. [B] Schéma TT030/32 C301762-001 rév. G,
-    //     feuille 2 : XCIIN sort du MCU U206 vers le 68030 (feuille 1) et le VME (feuille 7).
+    //     zones de l'image ST en $FF000000. [B] Schéma TT030/32 C301762-001 (cartouche du 7 mai
+    //     1990, SHA-256 e9c28f0e…), f. 2 : CIIN (br. 125) du MCU U206 → XCIIN « (1) (7) », vers CIIN du 68030 (f. 1) ;
+    //     f. 7 : l'interface VME pilote aussi XCIIN, par U611A (74LS05, collecteur ouvert)
+    //     depuis Q̄ (br. 8) de la bascule U701B (74LS74) — pas directement par un PAL. Les
+    //     reprises « VME BUS FIX » (CA400961 rév. K, p. 1) retouchent U701, U702, U703 et U705 :
+    //     le câblage exact sur une carte livrée reste à relire.
     // Falcon : aucun inhibit matériel. [B] Schéma Falcon030 rév. A (Atari Microsystems,
     // 1992), feuille 11, lue sur image : la broche 122 (CIIN) du MC68LC030 est tirée au VCC
     // par R200 (4,7 kΩ) ; rien ne la pilote. Seuls TT0/TT1 et la PMMU rendent une zone non
@@ -1059,9 +1067,13 @@ public:
     }
 
     // Entrée CBACK du 68030 : seule la TT-RAM accepte une rafale de remplissage du cache.
-    // [B] Schéma TT030/32 C301762-001, feuilles 1 et 11 (lues sur image) : XCBREQ part du
-    //     68030 U100 vers le connecteur J801B de la carte « TT FAST RAM », et XCBACK n'a pas
-    //     d'autre source que ce connecteur. [B] Atari, *TT030 Hardware Reference Manual*,
+    // [B] Schéma TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…), feuilles 1 et 11
+    //     (lues sur image) : XCBRQ part du 68030 U100 vers le connecteur JB01B de la carte
+    //     « TT FAST RAM », et XCBACK n'a pas d'autre source que ce connecteur. JB01B porte FC0-2,
+    //     XAS, XDS, RXW, SZ0-1, XSTM (STERM), XPOR, XCBRQ, XCBACK et CLK16G (br. 41-55 ; les
+    //     numéros 51 XCBRQ, 52 XCBACK, 55 CLK16G se lisent sur le redessin [E] de la p. 13 du jeu
+    //     « 2 extra pages », SHA-256 a289b039…), sans DSACK ni BERR : la carte ne termine que
+    //     par STERM. [B] Atari, *TT030 Hardware Reference Manual*,
     //     juin 1990, § II.4 « RAM », p. 7 du PDF : la RAM simple (TT-RAM) est en mode
     //     quartet « pour faciliter le remplissage en rafale des caches du 68030 » ; rien de
     //     tel pour la RAM ST, partagée avec la vidéo, ni pour la ROM. [B] MC68030 User's
@@ -1494,7 +1506,8 @@ public:
             neost::log::err("[BLIRQ] iack level=%u clock=%lld\n", unsigned(level),
                             (long long)(g_cur->sched ? g_cur->sched->liveNow() : busOfClock(getClock())));
         // Niveau 6 : MFP d'abord, puis (Falcon030) le DSP.
-        // [B] TT030/32 C301762-001 rév. G feuille 6 : IEO du MFP-2 commande IEI du
+        // [B] TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…), feuille 6 : IEO du
+        //     MFP-2 commande IEI du
         //     MFP-ST ; le MFP-2 a priorité à l'IACK.
         // [B] Atari Falcon030 Service Guide C303062-001 (1ᵉʳ oct. 1992), schéma C303007-001
         //     rév. L du 8/06/93, SHA-256 05c2d222… — f. 3 (p. PDF 157) : IEI (br. 38) du

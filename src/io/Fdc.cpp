@@ -1207,7 +1207,7 @@ void Fdc::bufferAdd(uint8_t b) {
     bufTiming_.push_back(uint16_t(transferDelay(1)));
 }
 
-// [B] Atari TT030/32 C301762-001 rév. G, feuilles 2/4 : le MCU produit
+// [B] Atari TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…), feuilles 2/4 : le MCU produit
 // FCCLK (entrée CLK de l'AJAX U409) et HD A SEL (J401 broche 2).
 // [C] TOS 3.06 bios/floppy.S : denselect $FF860E prend $0000 ou $0003 ;
 // go2trac2 alterne les deux valeurs si le contrôleur ne lit aucun ID.
@@ -1324,7 +1324,7 @@ int64_t Fdc::cyclesPerRev() const {
 // d'index (cf. Hatari FDC_SetDriveSide).
 void Fdc::updateTtDiskChange() {
     if (!bus_.mfpTt) return;
-    // [B] TT030/32 C301762-001 rév. G feuilles 4 et 6 : DCH du lecteur
+    // [B] TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…), feuilles 4 et 6 : DCH du lecteur
     // interne J401 broche 34 arrive inversé sur GPIP4 de MFP-2.
     // [D] Hatari fdc.c:1654–1668,4473 @ 36a8acf0 : le lecteur sélectionné
     // affirme le changement jusqu'au premier pas avec média inséré.

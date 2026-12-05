@@ -1,6 +1,7 @@
 // Ring Indicator du port Modem 2 (SCC B) du TT sur GPIP3 du MFP2, actif bas.
 // [B] Atari, TT030 Hardware Reference Manual, juin 1990, § V p. 30 du PDF ; schéma TT030/32
-//     C301762-001 rév. G, feuille 6 (XBRIRQ sur IO3 de U607). Front choisi par l'AER
+//     C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…), feuille 6 (XBRIRQ sur IO3 de U607).
+//     Front choisi par l'AER
 //     ([B] MC68901 : un bit AER à 0 déclenche sur le front descendant).
 #include "core/Machine.hpp"
 #include <cstdio>

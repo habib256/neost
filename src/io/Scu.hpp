@@ -62,7 +62,7 @@ public:
         vmeIntState = uint8_t((vmeIntState & ~0x60)                                  // niveaux 6 et 5
                               | (mfp6 ? 0x40 : 0) | (scc5 ? 0x20 : 0));
         if (tt) {
-            // [B] TT030/32 C301762-001 rév. G feuille 6 : SIR3 → U606C
+            // [B] TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…), feuille 6 : SIR3 → U606C
             // → U611B → XIRQ3 du VME, rebouclée sur l'entrée BIR3.
             // Hardware Reference Manual § VI note 3 : SysIntMask autorise la sortie.
             const bool irq3 = (vmeInterrupter & 1) && (sysIntMask & 0x08);
@@ -77,6 +77,15 @@ public:
 
     // Niveau d'IRQ le plus prioritaire autorisé à atteindre le CPU (state & mask),
     // 0 si aucun. MFP(6)/SCC(5) et le retour IRQ3 du TT via VmeIntMask.
+    // [B] Atari, schéma TT030/32 C301762-001 (cartouche REV « 1 », 7 mai 1990), SHA-256
+    //     e9c28f0e…, f. 6 : XSCCIRQ entre sur SIR5 et XMFPIRQ sur SIR6 du SCU U605 (entrées
+    //     « système »), et chacune ressort par U606D/U611C et U606E/U611D (74HCT04 + 74LS05 à
+    //     collecteur ouvert) sur XIRQ5/XIRQ6 du VME, donc revient sur BIR5/BIR6.
+    // [F] Le SCU voit donc chaque demande deux fois. Ce que fait sa logique interne d'un bit 5
+    //     ou 6 de SysIntMask n'est écrit nulle part : NeoST, comme Hatari scu_vme.c @ 36a8acf0,
+    //     ne prend les niveaux 5 et 6 que du côté VME. Sans effet sous TOS (masques $14/$60).
+    //     Tranché par : une sonde qui n'ouvre que SysIntMask bit 5 ou 6 sur un vrai TT, ou la
+    //     logique du SCU (aucune fiche connue).
     int gatedLevel(bool tt = false) const {
         const uint8_t sys = sysIntState & sysIntMask;
         const uint8_t vme = vmeIntState & vmeIntMask;

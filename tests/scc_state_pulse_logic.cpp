@@ -1,6 +1,7 @@
 // Impulsion Zero Count sauvée pour chaque source du BRG, TT compris.
 // [B] UM0109 figure p. 72 (Zilog_SCC_ESCC_UM.pdf, sha256 2a13683e) : ZC dure une période de la
-//     source, soit ceil(cpuHz / source) cycles CPU au plus : 4 sur /RTxC B du TT (2,4576 MHz).
+//     source, soit ceil(cpuHz / source) cycles CPU au plus : sur /RTxC B du TT, TCCLK, une
+//     période de sortie du Timer C du MFP-TT (ici /4, donnée 1 : 8 coups de BCLK).
 #include "io/Scc.hpp"
 #include <cstdio>
 #include <vector>
@@ -15,7 +16,7 @@ int testSccStatePulse() {
         Scheduler sched; Scc scc; int c;
         explicit Rig(int channel, bool tt, uint8_t wr14) : c(channel) {
             scc.setScheduler(&sched);
-            if (tt) scc.setTtClock([] { return 0; });
+            if (tt) scc.setTtClock([] { return 8; });
             sched.setCallback(c ? Scheduler::SCC_BRG_B : Scheduler::SCC_BRG_A, [this] { scc.onBrgEvent(c); });
             wr(12, 7); wr(13, 0); wr(14, wr14);
         }

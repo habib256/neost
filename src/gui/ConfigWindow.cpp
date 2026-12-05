@@ -589,7 +589,7 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
                     if (ImGui::RadioButton(labels[i], ui.cfg->ttOutput == ids[i]) && ui.cfg->ttOutput != ids[i])
                         ui.reqTtOutput = ids[i];
             }
-            ImGui::TextDisabled("(the internal speaker is muted by PSG port A bit 6)");
+            ImGui::TextDisabled("(the internal speaker is muted while PSG port A bit 6 is high)");
         }
         ImGui::Separator();
         // Réglage MÉMORISÉ (drivesound=) — il ne l'était pas : la case se cochait, se

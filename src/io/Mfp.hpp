@@ -363,6 +363,9 @@ public:
     // Lignes d'interruption des DEUX ACIA (clavier ET MIDI), câblées en WIRE-OR
     // sur la MÊME entrée GPIP4 (active BAS). [D] Hatari mfp.c:1921 @ f0736b24 et [D] acia.c:369 @ f0736b24
     // (« the 2 ACIA's IRQ pins are connected to the same MFP input »).
+    // TT : [B] schéma TT030/32 C301762-001 (7 mai 1990, SHA-256 e9c28f0e…), f. 3 : IRQ (br. 7)
+    // de U300 (MIDI) et de U301 (clavier) réunies, R306 2,2 k au +5 V, vers IO4 (br. 29) du
+    // MFP-ST, sans autre destination.
     // Chaque ACIA a sa propre ligne : GPIP4 reste asserté (bit4=0) tant que l'UNE
     // OU l'AUTRE a un octet en attente — sinon un MIDI inactif effaçait une IRQ
     // clavier pendante (clobber).
@@ -748,7 +751,7 @@ private:
     // Période MFP convertie en unités internes de 1/256 cycle CPU, sans flottant.
     int64_t timerPeriodSubCycles(int timer, bool fromCounter) const;
 
-    // [B] TT030/32 C301762-001 rév. G feuille 6 : rappel haut RP600
+    // [B] TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…), feuille 6 : rappel haut RP600
     // sur les broches GPIP. SCSIRQ est active haut, DCH inversée.
     uint8_t ttGpipInput_ = 0x6F;
     bool secondTtMfp_ = false;

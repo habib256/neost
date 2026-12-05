@@ -1,5 +1,41 @@
 # Changelog — NeoST
 
+## 2026-12-05 — TT030 : le schéma C301762-001 relu tranche deux câblages
+
+Feuilles du schéma TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…)
+relues sur image, à partir du relevé du jour.
+
+- **SCC, voie B** : /RTxCB = TCCLK (sortie du Timer C du MFP-TT), /TRxCB = BCLK 2,4576 MHz
+  ([B] f. 9 et 6), au lieu de l'inverse lu au manuel matériel § III.3. TOS 3.06 ne départage
+  pas (Rsconf ne règle que le BRG sur PCLK, [C] $E02CFE, $E031E4) ; le pilote Linux/m68k
+  `atari_SCC.c` ([C], linux-2.2.26) ne rend ses débits qu'avec le câblage du schéma. Le BRG
+  suit la période du Timer C (`brgSourceDiv`, état v84) ; un Timer C arrêté coupe l'horloge.
+- **Haut-parleur interne** : PA6 du PSG à **1** le coupe. IOA6 → XSPKON ([B] f. 3), XSPKON
+  sur les deux entrées de U306B (74LS02, inverseur) → base de Q802, pied de l'étage
+  push-pull ([B] f. 8) ; [C] TOS 3.06 pose PA6 = 0 à la remise à zéro ($E000BA) et ne le
+  relève jamais. Le manuel matériel p. 25 (« 0 disables ») est écarté, comme au Falcon.
+- **Consignés [F], comportement inchangé** (code et TODO) : double entrée des IRQ du SCC et
+  des MFP dans le SCU (SIR5/SIR6 et BIR5/BIR6 par XIRQ5/XIRQ6, f. 6) ; filtre MF4-100 du son
+  DMA cadencé par FCLK (f. 8) ; GPIP3 du MFP-ST = CLKDIR du PAL U702 (f. 3, 7) ; octroi du bus
+  aux DMAC rééchantillonné par les reprises ECO 1322 (CLK16) et 1323 (CLK2, U309-8), dessin
+  CA400961 rév. K.
+- **Citations** : la « rév. G » du schéma, citée 22 fois, n'a pas de support (la case REV
+  porte un seul caractère, lu « 1 ») ; partout « C301762-001, cartouche du 7 mai 1990,
+  SHA-256 e9c28f0e… ». Montées en [B] ou corrigées après relecture des feuilles : CLK8 sort
+  du MCU (br. 87), pas de TTVIDEO ; connecteur JB01B (pas J801B) ; XCIIN de l'interface VME
+  par U611A/U701B, pas par un PAL ; polarité du SINT (inverseurs U907B/C, [C] TOS 3.06
+  $E005A6) ; même BCLK et même phase pour les deux MFP (déjà le cas du modèle) ; TBI = ODE ;
+  68882 sur CLK32 par W101 et DIP 7 du lecteur 2 Mo (dessin CA400961 rév. K) ; quartz du
+  RTC sur X1 et reprise « RTC FIX » ; IRQ des ACIA sur IO4 seule ; CLK16F br. 16 (lecture
+  incertaine) ; CLK16G de la carte TT-RAM. `setup_silicon_refs.sh` épingle le jeu à deux
+  pages ajoutées ([E] pour ces pages), le dessin CA400961 rév. K et les reprises.
+- Bancs verts sur le binaire final : selftest (1 580 ; les nouveaux contrôles échouent sur
+  l'ancien code : 13), `run_tt_boot.py` uk, de, medium, low, high, hd et emutos, SCSI, série
+  (Serial 1, Serial 2, Modem 2), LAN, sondes TT, Falcon 4.04, son du Falcon,
+  `run_bus030_bench.py` (Entracte 16 792), palier full (hatari 47, rtl 7, snapshot 15 ;
+  USB4TOS et diagnostic Mega STE sautés, médias absents). Non rejoués : `run_os_judges.py`
+  (médias absents), Hatari, `run_libretro.py`.
+
 ## 2026-12-05 — Chasse aux défauts de la passe Falcon/MFP : corrections
 
 Vingt et un constats d'une relecture contradictoire de `main..r7-obnox`, chacun revérifié.

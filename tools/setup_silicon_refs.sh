@@ -171,11 +171,26 @@ doc Atari_TT030_HW_Reference_Manual.pdf 93c17beebfc42517f1df3318f1c55c9f0ac68aad
 # Atari Corp., TT030 Computer Field Service Manual C302483-001 rév. B, §2.2.7 et §3.
 doc Atari_TT030_Field_Service_Manual_RevB.pdf 242d88893112fc9c4f52f2962d1052db4da0447da4ec46cf82576ec41eefa55a \
     https://www.atariworld.org/files/docs/Atari_TT030_Service_Manual.pdf
-# Atari Corp., schéma TT030/32 C301762-001 rév. G, 12 feuilles (scan sans texte : lire par
-# recadrage, `pdftoppm -png -r 150 -f N -l N -x X -y Y -W L -H H`). Oscillateur U203 (f. 2),
-# shifter son U800 (f. 8), U309 et TAI (f. 3), GPIP du MFP2 (f. 6), SCC et DMAC (f. 9).
+# Atari Corp., schéma TT030/32, dessin C301762-001, 12 feuilles, cartouche « MAY 07, 1990 »
+# (ingénieur John Horton), case REV : un seul caractère, lu « 1 » (aucune feuille ne porte
+# « G ») ; archive.org date le même fichier du 8 août 1990. Scan bitonal à 66 ppp, sans texte :
+# lire par recadrage, `pdftoppm -png -r 170 -f N -l N -x X -y Y -W L -H H`. Oscillateur U203
+# (f. 2), shifter son U800 (f. 8), U309 et TAI (f. 3), GPIP du MFP2 (f. 6), SCC et DMAC (f. 9).
 doc Atari_TT030_Schematic.pdf e9c28f0e8e88f624be3fe558c396bd019393c2e1794993e49124c11588f48fa5 \
     https://www.atariworld.org/files/docs/Atari_TT030_Schematic.pdf
+# Même scan (p. 1-12) plus deux redessins CAO d'un tiers inconnu (cartouches allemands) : p. 13
+# connecteur TT FAST RAM, p. 14 étage vidéo ECL. Les p. 13-14 ne sont pas d'Atari : [E].
+doc Atari_TT030_Schematic_2_extra_pages_added_Aug_8_1990.pdf a289b0393e39dfcae7c10567347983f36312b3f6b9bb785aa58b6c88c7db19ed \
+    "$ARCH/Atari_TT030_Schematic_2_extra_pages_added_Aug_8_1990/Atari_TT030_Schematic_2_extra_pages_added_Aug_8_1990.pdf"
+# Atari Microsystems Corp., « Sub Assy. Drawing, TT030 32 Mhz », dessin CA400961 rév. K,
+# 5/16/91, 2 feuilles : note 3 cavaliers (W101 « SPEED » du 68882, W601-W603 des EPROM),
+# note 4 interrupteurs DIP du lecteur de disquette.
+doc TT030_REV_K_Board_Settings_Schematic_May_16_1991.pdf 8b64d7d58386c67996d7e82d5271001fd9f3214390316fd22f6c685fa662aa5a \
+    "$ARCH/TT030_REV_K_Board_Settings_Schematic_May_16_1991/TT030_REV_K_Board_Settings_Schematic_May_16_1991.pdf"
+# Atari Microsystems Corp., reprises des cartes « REV B.1 & REV D », CA400961 rév. K, 8 p. non
+# datées : RTC FIX et table 1 (fréquence du quartz du RTC), VME BUS FIX, ECO 1269/1322/1323.
+doc TT030_Board_Rework_Schematic_undated.pdf 01cec25e54fdc285d3104be21d95fa9ac52968a5ddef48dead41a99e76d3b7b1 \
+    "$ARCH/TT030_Board_Rework_Schematic_undated/TT030_Board_Rework_Schematic_undated.pdf"
 # Atari Corp., Falcon030 Developer Documentation, 1ᵉʳ oct. 1992 : guide matériel (DSP et
 # sous-système audio, matrice de connexion du Crossbar, ports), XBIOS son/vidéo/DSP.
 doc Atari_Falcon030_DevDoc_1992-10-01.pdf 035d6bac88dd659b73d01e77d2bd539930c71944d56b34670ad297f3ee227bc9 \

@@ -214,8 +214,9 @@ TOS 3.06 UK atteint le bureau ECL à la trame 3 450. La capture contient
 
 [B] Le manuel d’entretien du TTM195 donne 1 792 points, 1 004 lignes, et
 71,624 Hz en ECL. La fiche Atari PTC1426 indique 31,46 kHz pour le VGA.
-[B] Le schéma C301762-001 rév. G, feuille 2, n’a qu’un oscillateur, U203
-à 32,215905 MHz, d’où TTVIDEO tire CLK16, CLK8, CLK4 et CLK2. NeoST donne
+[B] Le schéma C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…), feuille 2, n’a qu’un
+oscillateur, U203 à 32,215905 MHz. TTVIDEO en tire CLK16, CLK4 et CLK2 (br. 29,
+30, 31) ; CLK8 sort du MCU U206 (br. 87). NeoST donne
 ce quartz au TT quelle que soit la région du TOS et compte sa grille au
 quart, à 8 053 976 Hz. Les 256 cycles par ligne VGA donnent alors 31,46 kHz
 et 526 lignes 59,81 Hz ; les 112 cycles par ligne ECL et 1 004 lignes
@@ -295,7 +296,7 @@ reste à mesurer sur un TT.
 `$800000–$9FFFFF` pour la RAM de la carte mère, dans les tableaux des
 extensions de 2 et 8 Mio. Pour la machine de 4 Mio, le tableau ne dit
 pas si cette plage est un miroir après la configuration de TOS.
-Le schéma C301762-001 rév. G, feuilles 2 et 5, expose les lignes
+Le schéma C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…), feuilles 2 et 5, expose les lignes
 d’adresses et de sélection du MCU U206 sans ses équations de décodage.
 
 [C] TOS 3.06 UK programme `$0A` à `$FF8001` dès `$E00114`.
@@ -369,12 +370,25 @@ Au niveau 6, la chaîne IEI/IEO donne la priorité au second MFP sur le MFP-ST.
 Le SCC fournit le vecteur du niveau 5. Le SCU présente ces deux demandes dans
 l’état VME avant masquage. Le banc synthétique arme les trois sources derrière
 le masque, puis vérifie l’ordre de leurs routines sur le 68030. Les timers
-des deux MFP ont des échéances indépendantes. Le DE pilote leur entrée TBI
-et la sortie du Timer C du second MFP cadence TRxCB du SCC. Le générateur
+des deux MFP ont des échéances indépendantes, sur une même base de temps : le
+quartz Y600 de 2,4576 MHz du second MFP, recopié en BCLK sur XTAL1 du MFP-ST
+([B] schéma, feuilles 6 et 3). Le signal ODE de TTVIDEO (broche 37, distinct de
+DE) pilote leur entrée TBI ([B] feuilles 2, 3 et 6) ; NeoST y met son signal
+d’affichage, [F] sans écart de phase entre ODE et DE, que le schéma ne dit pas. La
+sortie du Timer C du second MFP (TCCLK) cadence /RTxCB du SCC ; /TRxCB
+reçoit BCLK, 2,4576 MHz ([B] schéma, feuille 9 ; [C] pilote Linux/m68k
+`atari_SCC.c` de linux-2.2.26, table `bdtab_TTChB`, qui ne rend ses débits
+qu’avec ce câblage). Le manuel matériel § III.3 inverse les deux broches ; il est
+écarté. TOS 3.06 ne départage pas : Rsconf ne règle que le BRG sur PCLK
+($E02CFE : WR11 = $50, WR14 = $03 ; constantes en $E031E4). Le générateur
 logiciel IRQ3 passe par le masque système, sort sur le VME puis revient
 par le masque VME. La sonde vérifie son autovecteur et les deux masques.
 
-Le MC146818A utilise son propre quartz de 32 768 Hz. Le port de sélection
+Le MC146818A a sa propre base de temps de 32 768 Hz : [B] schéma, feuille 4, X1
+(broche 2) attaqué par un oscillateur à quartz Y400 de 32,768 kHz monté sur
+U402A/B (14069), X2 libre, CKFS et MOT au +5 V ; la reprise « RTC FIX » (CA400961
+rév. K, p. 1) ôte U402 et branche le quartz sur X1/X2, ajusté à 32 768,046 Hz à
+25 °C (table 1, p. 5). Le port de sélection
 `$FF8961` est en écriture seule et le port `$FF8963` donne accès au calendrier,
 aux registres d’alarme et aux 50 octets sur pile. Une lecture du registre C
 efface les drapeaux et relâche GPIP6. Le banc fait lire le calendrier et le
@@ -383,13 +397,14 @@ tension. Dans la configuration GUI, `tt_nvram` conserve les octets sur pile.
 Sur le schéma, la broche de remise à zéro du RTC est reliée au circuit RC
 d’alimentation. Un reset à chaud conserve donc son état et son index.
 
-[B] Atari, schéma TT030/32 C301762-001 rév. G, feuilles 4, 6 et 9,
+[B] Atari, schéma TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…), feuilles 4, 6 et 9,
 et *TT030 Hardware Reference Manual*, § II.5, II.7, III.3 et VI.
 Le plan du manuel décrit l’index RTC en écriture seule. Hatari
 `falcon/nvram.c @ 36a8acf0` renvoie l’index sur lecture. La valeur du
 bus ouvert et la phase d’acquittement restent à relever sur matériel.
-Le fonctionnement de la RTC avec un sélecteur de diviseur destiné à un
-autre quartz reste à déterminer.
+La base de temps étant de 32,768 kHz, seul DV = 010 du registre A la divise
+correctement ; ce que fait le calendrier sous un DV prévu pour 1,048576 ou
+4,194304 MHz reste à déterminer ([F]).
 `extern/datasheets/MC146818A_RTC.pdf`, tables 4 à 6, SHA-256 `ab2a1a92…`.
 
 ### Son DMA et cache des E/S
@@ -399,7 +414,7 @@ Le shifter son du TT tire sa cadence de CLK16F, donc du quartz maître : un
 trois autres fréquences s’en déduisent par 2, 4 et 8. Le STE garde son
 oscillateur séparé et ses 50 066 Hz.
 
-[B] Schéma C301762-001 rév. G, feuilles 2 et 8 : le SNDSHIFTR U800 ne reçoit
+[B] Schéma C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…), feuilles 2 et 8 : le SNDSHIFTR U800 ne reçoit
 que CLK16F et CLK2. Le *TT030 Hardware Reference Manual* p. 26 recopie les
 fréquences du STE, qu’aucune division entière de CLK16F ne donne.
 [D] Hatari `dmaSnd.c:219-222 @ a03cd7c3` pour les diviseurs, que le schéma ne
@@ -407,12 +422,16 @@ montre pas.
 
 Le PSG et le son DMA, mêlés par le LMC1992, sortent sur les deux prises RCA et
 sur le haut-parleur interne. [B] *TT030 Field Service Manual* C302483-001
-rév. B, § 2.3.2 et 2.3.2.2. Le bit 6 du port A du PSG à 0 coupe le
-haut-parleur : [B] manuel matériel, p. 25 du PDF (« *Speaker Disable »).
+rév. B, § 2.3.2 et 2.3.2.2. Le bit 6 du port A du PSG à **1** coupe le
+haut-parleur : [B] schéma C301762-001, feuille 3 (IOA6 → XSPKON, actif bas) et
+feuille 8 (XSPKON → U306B 74LS02 en inverseur → Q802, retour de masse de l’étage) ;
+[C] TOS 3.06 pose PA6 = 0 à la remise à zéro ($E000BA) et ne le relève jamais. Le
+manuel matériel, p. 25 du PDF (« *Speaker Disable (0 disables internal speaker) »),
+dit l’inverse ; il est écarté. Hatari ne modélise pas cette coupure.
 `--tt-output speaker` (headless), l’option *TT030 sound heard* (libretro) et la
-page Sound du GUI (clé `tt_output=`, relue par `--from-cfg`) font entendre le haut-parleur, en mono, au lieu de la sortie ligne. [F] Le
-mono est la moyenne des deux voies et le port A est lu en fin de trame ; le
-schéma de l’étage du haut-parleur n’est pas lu. Contrôle :
+page Sound du GUI (clé `tt_output=`, relue par `--from-cfg`) font entendre le haut-parleur, en mono, au lieu de la sortie ligne. Le
+mono est la moyenne des deux voies ([B] feuille 8 : R827 et R835 de 1 kΩ
+réunies sur C848). [F] Le port A est lu en fin de trame. Contrôle :
 `tests/tt_audio_level_logic.cpp` (mono, coupure par PA6, sortie ligne
 indifférente à PA6).
 
@@ -469,11 +488,13 @@ drive » de la page Machine et l’option libretro « TT floppy drive » font
 de même. Un état sauvegardé exige le même type de lecteur.
 
 [B] Le kit Atari CA401220-001 demande un AJAX C302096-001, TOS 3.06 et
-le segment 7 de J203 sur ON. Sur le schéma TT030/32 C301762-001 rév. G
+le segment 7 de J203 sur ON. Sur le schéma TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…),
 feuilles 2 et 4, le commutateur met D30 à zéro via U207, soit D6 de
 `$FF9200`. Le MCU fournit FCCLK et la sélection de densité du lecteur.
 Le PSG sélectionne le lecteur et la face. DCH revient séparément au
 MFP TT et signale un changement de média.
+[B] Atari Microsystems, « Sub Assy. Drawing, TT030 32 Mhz » CA400961 rév. K (5/16/91, SHA-256 8b64d7d5…), note 4 : lecteur 1 Mo, les huit interrupteurs sur OFF ;
+lecteur 2 Mo, le seul interrupteur 7 sur ON.
 [Notice d’installation C302563-001](https://www.manualslib.com/manual/4097116/Atari-Tt030.html) ·
 [Schéma dans le manuel d’entretien](https://www.atari-computermuseum.de/archiv/tech/sm_tt.pdf)
 
@@ -756,7 +777,9 @@ C302483-001, § 1.3, face arrière). `--drive-b off` pour NetBSD.
 [B] Le manuel de référence (§ II.2, p. 6 du PDF) décrit une MC68881 en support,
 remplaçable par une MC68882. Le Field Service Manual (rév. B, § 2.2.2) décrit la 68882
 de série. Elle reste donc le défaut, et `--fpu 68881` installe l’autre puce, sur TT comme
-sur Falcon. Moira distingue les deux par le cadre FSAVE au repos : `$18` ou `$38` octets
+sur Falcon. Elle tourne à 32 MHz, sur CLK32 : [B] Atari Microsystems, « Sub Assy. Drawing, TT030 32 Mhz » CA400961 rév. K (5/16/91, SHA-256 8b64d7d5…), note 3, cavalier W101
+« SPEED » 32 Mhz = 1-2 (défaut), 16 Mhz = 2-3 ; [B] schéma C301762-001, feuille 1 :
+W101 broche 2 = CLK du 68882, broche 1 = branche non tamponnée de CLK32. Moira distingue les deux par le cadre FSAVE au repos : `$18` ou `$38` octets
 ([B] MC68881/MC68882 User’s Manual, § 6.4.2.2). Ce point est vérifié par
 `tests/tt_fpu_model_logic.cpp`. TOS 3.06 écrit `_FPU = $00020000` avec l’une ou l’autre :
 il ne les sépare pas.
@@ -777,6 +800,19 @@ il ne les sépare pas.
   C302483-001, § 2.2.1–2.2.4. La documentation de maintenance décrit le
   68030 et le 68882 à 32 MHz, les 512 Kio de ROM et les 2 Mio de RAM de base.
   [Scan du manuel](https://www.atari-computermuseum.de/archiv/tech/sm_tt.pdf)
+- [B] Atari Corporation, schéma *TT030/32*, dessin C301762-001, 12 feuilles,
+  cartouche du 7 mai 1990 (ingénieur John Horton ; case REV : un caractère, lu
+  « 1 », aucune feuille ne porte « G »), SHA-256 `e9c28f0e8e88f624be3fe558c396bd01`
+  `9393c2e1794993e49124c11588f48fa5`. Scan bitonal à 66 ppp : `pdftoppm -r 170`
+  avec recadrage. La feuille 12 est tronquée à gauche ; le redessin CAO d’un tiers
+  (p. 13-14 du jeu « 2 extra pages added », SHA-256 `a289b039…`) n’est pas un
+  document Atari : [E].
+- [B] Atari Microsystems Corp., *Sub Assy. Drawing, TT030 32 Mhz*, CA400961 rév. K,
+  16 mai 1991 (SHA-256 `8b64d7d5…`) : cavaliers W101 et W601-W603, interrupteurs DIP.
+  Reprises des cartes REV B.1 et REV D, même dessin (SHA-256 `01cec25e…`) : RTC FIX,
+  VME BUS FIX, ECO 1269, 1322, 1323. Tous épinglés par `tools/setup_silicon_refs.sh`.
+- [C] Pilote Linux/m68k `drivers/char/atari_SCC.c` (R. Hodek, 1994-95), linux-2.2.26
+  (SHA-256 du fichier `e2efcbc2…`) : horloges de la voie B du SCC du TT.
 - [C] TOS 3.06 UK, en-tête et trace du démarrage. Les valeurs et accès
   observés décrivent les attentes de la ROM. Les dates du bus et les
   résultats sur machine réelle demandent leurs propres relevés.

@@ -40,7 +40,7 @@ struct FalconAudio {
     int64_t t0 = 0, t1 = 0;
     // Sortie analogique écoutée (Crossbar::Output) : 0 casque (stéréo, défaut), 1 moniteur,
     // 2 haut-parleur interne (mono, coupé par XSPKON). Hors état : choix de l'hôte.
-    // Sur TT : 0 sortie ligne (prises RCA), 2 haut-parleur interne coupé par PA6 du PSG.
+    // Sur TT : 0 sortie ligne (prises RCA), 2 haut-parleur interne, coupé quand PA6 du PSG vaut 1.
     uint8_t output = 0;
     // Entrée ligne mêlée côté hôte (sortie ligne des lecteurs de CD, Machine::cdAnalogOut),
     // échantillonnée à la date de chaque échantillon rendu ; ajoutée à la sortie ligne/casque

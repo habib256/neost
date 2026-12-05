@@ -25,11 +25,13 @@
 static const double kRate[4] = { 6258.0, 12517.0, 25033.0, 50066.0 };
 
 // TT030 : le shifter son tire sa cadence du quartz maître, pas d'un oscillateur à part.
-// [B] Atari, schéma TT030/32 C301762-001 rév. G, feuille 8 : le SNDSHIFTR U800 ne reçoit que
-//     CLK16F (broche 18) et CLK2 ; feuille 2 : CLK16F sort du tampon U210 (74AC244) depuis
-//     TTVIDEO, lui-même cadencé par l'oscillateur unique U203 de 32,215905 MHz. Aucun autre
-//     oscillateur n'alimente le son. Les fréquences du *TT030 Hardware Reference Manual*
-//     (juin 1990) p. 26, 6258…50066 Hz, sont celles du STE : aucune n'est une division
+// [B] Atari, schéma TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…),
+//     feuille 8 : le SNDSHIFTR U800 ne reçoit que CLK16F (br. 16, lecture incertaine entre
+//     16 et 18 au scan de 66 ppp) et CLK2 ; feuille 2 : CLK16F sort du tampon U210
+//     (74AC244), qui recopie CLK16 de TTVIDEO, lui-même cadencé par l'oscillateur unique
+//     U203 de 32,215905 MHz. Aucun autre oscillateur n'alimente le son. Les fréquences du
+//     *TT030 Hardware Reference Manual* (juin 1990) p. 26, 6258…50066 Hz, sont celles du STE :
+//     aucune n'est une division
 //     entière de CLK16F (16 107 952 / 50 066 = 321,7), le manuel recopie donc le STE.
 // [D] Hatari dmaSnd.c:219-222 @ a03cd7c3 : 6292, 12584, 25168, 50337 Hz, soit
 //     32 215 905 / 640 et ses divisions par 2, 4 et 8. Le schéma ne montre pas le diviseur
@@ -90,7 +92,8 @@ void DmaSound::setMfp(Mfp* m) {
 // transition pilote les deux. C'est la transition vers 0 (fin de trame, AER GPIP4=0 par
 // défaut) qui décompte le Timer A pour le double-buffering audio STE.
 // TT : le TAI du MFP-ST ne reçoit pas XSINT directement.
-// [B] Schéma TT030/32 C301762-001 rév. G, feuille 3 : registre à décalage U309 (74LS164),
+// [B] Schéma TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…), feuille 3 :
+//     registre à décalage U309 (74LS164),
 //     horloge (broche 8) = CLK2, la même ligne que l'horloge du YM, soit 32 215 905 / 16 Hz,
 //     un front toutes les 4 unités de la grille. QH (broche 13) va au TAI (broche 22) du
 //     MFP-ST. GPIP7 reçoit XMONO ⊕ la sortie de U907C (74LS86 ; entrées SINT et RP908
@@ -102,8 +105,14 @@ void DmaSound::setMfp(Mfp* m) {
 //     8ᵉ front de CLK2, 7 à 8 périodes plus tard (28 à 32 unités). Une impulsion basse de
 //     XSINT (trame en boucle) donne sur TAI une impulsion d'au moins 7 périodes.
 // [D] Hatari dmaSnd.c:497-506 @ a03cd7c3 : huit décalages à 2 MHz, non modélisés chez lui.
-// [F] Phase de CLK2 contre la grille (fronts pris aux multiples de 4 de l'horloge absolue)
-//     et polarité du SINT du TT (la sortie de U907C est notée XSINT ici, comme sur STE).
+// [B] Même schéma, f. 9 : la broche 3 de RP908 (4,7 k × 8, br. 1 au +5 V) ne va qu'à U907B
+//     br. 5 et à U907C br. 9 (renvoi « RP9083 ») : U907B et U907C sont des inverseurs, la
+//     sortie de U907C vaut ¬SINT. [C] TOS 3.06 UK $E005A6 : btst #7,$FFFFFA01, bit à 0 →
+//     mode 6 (TT-haute, moniteur mono). Un moniteur mono tire XMONO à 0 (R312 au +5 V) :
+//     pour que GPIP7 = XMONO ⊕ ¬SINT vaille 0 au démarrage, ¬SINT est bas au repos. Déduction :
+//     la sortie de U907C suit la convention XSINT du STE (haute pendant une trame), notée
+//     XSINT ici.
+// [F] Phase de CLK2 contre la grille (fronts pris aux multiples de 4 de l'horloge absolue).
 void DmaSound::setXsint(bool level) {
     if (level == xsint_) return;                  // pas de transition → rien à faire
     xsint_ = level;
@@ -885,6 +894,18 @@ void DmaSound::write8(uint32_t addr, uint8_t v) {
 // sans lui, le repliement siffle). Filtre coupé : simple retard d'un échantillon
 // (×4), pour garder gain et latence constants — le /4 est appliqué au mixage,
 // comme le « Divide by 4 to account for DmaSnd_LowPassFilter » d'Hatari.
+// TT : [B] Atari, schéma TT030/32 C301762-001 (cartouche REV « 1 », 7 mai 1990), SHA-256
+//     e9c28f0e…, f. 8 : chaque voie passe du DAC0802 (U801/U808) au convertisseur courant →
+//     tension (LF347 U803A/D), puis par un MF4-100 (U802/U809, filtre passe-bas Butterworth du
+//     4ᵉ ordre à capacités commutées) dont l'horloge (br. 2) est FCLK, br. 25 du SNDSHIFTR U800,
+//     puis par deux étages LF347 (R804/R802 10 kΩ, C810 1 nF…), une liaison 47 µF et le LMC1992.
+//     [B] TT030 Field Service Manual C302483-001 rév. B § 2.3.2.2 : quatre pôles à 40 % de la
+//     fréquence d'échantillonnage, puis deux pôles à 15 kHz.
+// [F] NeoST garde pour le TT le FIR (1,2,1)/4 d'Hatari, comme pour le STE (TODO « Filtre de
+//     sortie du son DMA », non modélisé par décision). La fréquence de FCLK selon le mode n'est
+//     écrite nulle part et le rapport FCLK/coupure du MF4-100 tient à sa fiche (National, non
+//     rapatriée). Tranché par : FCLK relevée à l'oscilloscope sur un TT à chaque fréquence
+//     d'échantillonnage, ou la netlist du SNDSHIFTR.
 float DmaSound::lowPassPull(float in, bool enabled) {
     const float x = in;
     const float y = enabled ? (lpW0_ + 2.0f * lpW1_ + x) : (lpW1_ * 4.0f);

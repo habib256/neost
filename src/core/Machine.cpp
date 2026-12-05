@@ -37,9 +37,11 @@
 // [D] Hatari clocks_timings.c:138,144 @ f0736b24 : STF NTSC à 32 042 400 Hz. [A] HWTST : des
 //     Mega ST4 et STF tournent à 8,0097-8,0101 MHz — y compris des machines PAL, que « auto »
 //     ne peut pas deviner : pour elles, choisir « 32042 » explicitement.
-// [B] Atari, schéma TT030/32 C301762-001 rév. G, feuille 2 : un seul oscillateur U203,
-//     « 32215905Hz », dont la sortie CLK32 entre dans TTVIDEO (U204), qui en tire CLK16,
-//     CLK8, CLK4 et CLK2 pour la carte. Le schéma n'a pas de variante régionale, et la liste
+// [B] Atari, schéma TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…),
+//     feuille 2 : un seul oscillateur U203, « 32215905Hz », dont la sortie CLK32 entre dans
+//     TTVIDEO (U204, br. 32). TTVIDEO sort CLK16 (br. 29), CLK4 (br. 30) et CLK2 (br. 31) ;
+//     CLK8 sort du MCU U206 (br. 87) ; U210 (74AC244) recopie CLK16 en CLK16A-G et tamponne
+//     CLK2. Le schéma n'a pas de variante régionale, et la liste
 //     de pièces du *TT030 Computer Field Service Manual* C302483-001 rév. B nomme toutes les
 //     cartes « ASSY PCB TT030 32MHZ », des États-Unis à l'Allemagne. Le TT ignore donc le bit
 //     PAL du TOS et l'option de quartz, qui décrit une variante des ST.
@@ -679,8 +681,11 @@ void Machine::installSchedulerCallbacks() {
     });
     mfp.setTimerBEdgeSink([this](bool start) { retargetTimerB(start); });
     mfp.setTbiPulseSink([this](bool on) { onTbiPulseMode(on); });
-    // [B] TT030/32 C301762-001 rév. G feuille 6 : le signal ODE va
-    // à TBI de MFP-2. [D] Hatari video.c:3680–3682 @ 36a8acf0.
+    // [B] TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…), feuille 6 : TBI (br. 23)
+    // du MFP-2 = ODE, br. 37 de TTVIDEO (f. 2), distincte de DE (br. 7) ; f. 3 : TBI du
+    // MFP-ST = le même ODE. [D] Hatari video.c:3680–3682 @ 36a8acf0.
+    // [F] NeoST y met son signal d'affichage (DE) : l'écart de phase entre ODE et DE n'est
+    //     pas écrit sur le schéma. Tranché par : TBI et DE relevés ensemble sur un vrai TT.
     // [B] Même feuille : TAI (broche 22) rejoint la masse des condensateurs C809-C811 ;
     // la ligne TAI du MFP-2 reste donc à 0 (Mfp::tai_, jamais pilotée sur ce MFP).
     mfpTt.setTbiPulseSink([this](bool on) { onTbiPulseMode(on); });
@@ -1433,7 +1438,7 @@ static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
 // A17 (2026-08-27) : le numéro de version vivait EN DUR à deux endroits (écriture ici,
 // contrôle dans loadStateFile) — et ils s'étaient déjà désynchronisés : le message de
 // rejet annonçait « writes v16 » alors que le build écrivait v17. Constante unique.
-static constexpr uint16_t kStateVersion = 83; // v83 : reste de la conversion FCCLK → bus porté entre événements du FDC du Falcon (Fdc), pas de la sonde du PSG du Falcon sur la grille de CLK2, 250 000 Hz (PsgAdcTap) ; v82 : PCLK du SCC du Falcon à 8 000 000 Hz (source du BRG et diviseurs série sauvés : un état v81 du Falcon au BRG sur PCLK serait refusé) ; v81 : premier mot de la liaison DMA → DSP en handshake à 32 MHz (Crossbar), créneau du SSI désactivé par TSR (Dsp56001), lignes du VIDEL à fenêtre visible, LWD et drapeaux verticaux, registres verticaux de la trame (Videl) ; v80 : grille ligne à ligne du VIDEL (lignes latchées et référence de la trame) ; v79 : lecture audio des lecteurs de CD (statut, position datée, page 0Eh) et tranche de READ CD (CdRom) ; v78 : sonde du PSG pour l'ADC du codec du Falcon (PsgAdcTap), SCI du DSP56001 ; v77 : émission du SSI chargée au début du créneau (Crossbar : frontières de mots, mot émis en attente) ; v76 : lecteurs de CD-ROM (ATAPI de l'IDE du Falcon, cible SCSI du 5380 du TT et du Falcon : identité et état), réglages gardés par SET FEATURES 66h (IDE) ; v75 : DS1287 du Falcon, copie interne arrêtée et heure écrite sous SET (FalconNvram) ; bordures datées du VIDEL et horloge externe, image affichée en pleine trame, tampon ST du Shifter hors de l'état du Falcon ; v74 : balayage du VIDEL en cours de trame (lignes rendues, mode latché, palette datée du DE) ; v73 : champ ID d'une piste .st réécrite (Fdc), disques durs à calque : le calque et sa base dans l'état autonome v4, ceux du TT compris (Acsi::DiskBase) ; v72 : INF virtuel du démarrage automatique (GemdosHd) ; v71 : trame de bus error autoportante du 68030 (complétion seule, fautes imbriquées, RM) ; v70 : cycle de donnée fautif du 68030 (DataCycle) ; v69 : Moira 6, prélecture EDB et registres CPU par champ.
+static constexpr uint16_t kStateVersion = 84; // v84 : diviseur de la source du BRG du SCC (Scc::Chn::brgSourceDiv : /RTxCB du TT = TCCLK, sortie du Timer C du MFP-TT) ; v83 : reste de la conversion FCCLK → bus porté entre événements du FDC du Falcon (Fdc), pas de la sonde du PSG du Falcon sur la grille de CLK2, 250 000 Hz (PsgAdcTap) ; v82 : PCLK du SCC du Falcon à 8 000 000 Hz (source du BRG et diviseurs série sauvés : un état v81 du Falcon au BRG sur PCLK serait refusé) ; v81 : premier mot de la liaison DMA → DSP en handshake à 32 MHz (Crossbar), créneau du SSI désactivé par TSR (Dsp56001), lignes du VIDEL à fenêtre visible, LWD et drapeaux verticaux, registres verticaux de la trame (Videl) ; v80 : grille ligne à ligne du VIDEL (lignes latchées et référence de la trame) ; v79 : lecture audio des lecteurs de CD (statut, position datée, page 0Eh) et tranche de READ CD (CdRom) ; v78 : sonde du PSG pour l'ADC du codec du Falcon (PsgAdcTap), SCI du DSP56001 ; v77 : émission du SSI chargée au début du créneau (Crossbar : frontières de mots, mot émis en attente) ; v76 : lecteurs de CD-ROM (ATAPI de l'IDE du Falcon, cible SCSI du 5380 du TT et du Falcon : identité et état), réglages gardés par SET FEATURES 66h (IDE) ; v75 : DS1287 du Falcon, copie interne arrêtée et heure écrite sous SET (FalconNvram) ; bordures datées du VIDEL et horloge externe, image affichée en pleine trame, tampon ST du Shifter hors de l'état du Falcon ; v74 : balayage du VIDEL en cours de trame (lignes rendues, mode latché, palette datée du DE) ; v73 : champ ID d'une piste .st réécrite (Fdc), disques durs à calque : le calque et sa base dans l'état autonome v4, ceux du TT compris (Acsi::DiskBase) ; v72 : INF virtuel du démarrage automatique (GemdosHd) ; v71 : trame de bus error autoportante du 68030 (complétion seule, fautes imbriquées, RM) ; v70 : cycle de donnée fautif du 68030 (DataCycle) ; v69 : Moira 6, prélecture EDB et registres CPU par champ.
 // v68 : historique des mots CPU pour le busdisplay vidéo ; v67 : anti-rebond IKBD $19, liaison ACIA→SCI (trame, BREAK), BREAK reçu par le MFP ; v66 : Shifter::scrollWrites_ ($FF8264/65 en plein DE) ; v65 : RTL8019AS : CLDA, 9346CR, BPAGE, CONFIG0-3 (v64 : empreintes ACSI, NE2000 TSR/RSR/CNTR, GEMDOS ProcPaths::ran, Shifter noscroll ; v63 : 40 handles hôte en 88..127 ; v62 : Fforce par processus, handle détruit ; v61 : processus, attributs, alias 8.3)
 static uint32_t stateCrc32(const uint8_t* p, std::size_t n);   // défini plus bas
 bool Machine::setTtRamSize(std::size_t bytes) {
@@ -2019,6 +2024,8 @@ void Machine::sessionConfig(uint8_t out[kSessionCfgSize]) const {
 
 void Machine::setClocks(neost::pacing::Quartz quartz, int mfpPhase64) {
     neost::pacing::setQuartzGlobal(quartz);
+    // [B] Schéma TT C301762-001 f. 6 et f. 3 : BCLK (quartz Y600 du MFP-TT) cadence aussi
+    // XTAL1 du MFP-ST ; une seule grille, une seule phase pour les deux MFP (cf. Mfp.cpp).
     mfp.setClock(neost::pacing::cpuHzInt(), mfpPhase64);
     mfpTt.setClock(neost::pacing::cpuHzInt(), mfpPhase64);
     // Le Crossbar date ses créneaux en unités du Scheduler : il suit le quartz, comme à la

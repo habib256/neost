@@ -138,7 +138,8 @@ public:
     }
     // Ring Indicator du port Modem 2 (canal B du SCC) du TT, vu par GPIP3 du MFP2.
     // [B] Atari, TT030 Hardware Reference Manual, juin 1990, § V p. 30 du PDF : « GPIP3 Ring
-    //     Indicator (SCC B) ». [B] Schéma TT030/32 C301762-001 rév. G, feuille 6 : XBRIRQ entre
+    //     Indicator (SCC B) ». [B] Schéma TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256
+    //     e9c28f0e…), feuille 6 : XBRIRQ entre
     //     sur IO3 de U607 (feuille 9 : récepteur 1489, inverseur) ; la sonnerie tire la ligne à 0.
     //     La note du § III.4 (p. 14 du PDF, « bit 6 of the MFP-2 ») contredit la table et le
     //     schéma : IO6 porte XRTCIRQ. Sans effet hors TT.

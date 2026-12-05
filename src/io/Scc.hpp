@@ -61,7 +61,8 @@ public:
 
     // Horloge bus du Mega STE : callbacks SCC_BRG_A/B branchés par Machine.
     void setTtClock(std::function<int()> timerCOutputDivider) { ttClock_ = std::move(timerCOutputDivider); }
-    void updateTtClock() { if (ttClock_) updateSerial(1); }
+    // Le Timer C du MFP-TT a changé : TCCLK (/RTxCB) cadence le BRG et l'horloge directe.
+    void updateTtClock() { if (ttClock_) { updateBrg(1); updateSerial(1); } }
     // PCLK en Hz ; 0 = l'horloge du bus (CLK8 du Mega STE et du TT, cf. updateBrg). Propriété
     // du modèle, hors snapshot. Falcon030 : 8 000 000 Hz.
     // [B] Atari Falcon030 Service Guide C303062-001 (1ᵉʳ oct. 1992), SHA-256 05c2d222…,
@@ -149,15 +150,22 @@ public:
             ar.check(!ch.txRemaining || (ch.txInterrupted && ch.txActive), "Scc::BREAK remainder without active frame");
             ar.check(ch.breakPending <= 3, "Scc::invalid BREAK edge mask");
             ar.check(!ch.txActive || ch.tsrFull, "Scc::active TX without TSR");
+            // /RTxC B du TT = TCCLK : base BCLK de 2,4576 MHz divisée par la période de sortie du
+            // Timer C du MFP-TT (2 × prédiviseur × donnée, au plus 2 × 200 × 256) ; ailleurs 1.
             ar.check(ch.brgSource == 0 || ch.brgSource == 3672000 || (ttClock_ && ch.brgSource == 2457600)
                      || ch.brgSource == pclkHz(),
                      "Scc::invalid BRG source");
+            ar.check(ch.brgSource ? (ch.brgSourceDiv == 1
+                                     || (ttClock_ && ch.brgSource == 2457600
+                                         && ch.brgSourceDiv >= 2 && ch.brgSourceDiv <= 2 * 200 * 256))
+                                  : ch.brgSourceDiv == 0,
+                     "Scc::invalid BRG source divider");
             ar.check(ch.brgSource ? ch.brgFraction < ch.brgSource : ch.brgFraction == 0,
                      "Scc::invalid BRG fraction");
             // Une période de la source, arrondie au-dessus (cf. onBrgEvent) : 1 cycle CPU sur PCLK,
-            // 3 sur les 3,672 MHz, 4 sur les 2,4576 MHz de /RTxC B du TT.
+            // 3 sur les 3,672 MHz, ceil(cpuHz × diviseur / 2 457 600) sur TCCLK (/RTxC B du TT).
             const int64_t pulseMax = ch.brgSource
-                ? (neost::pacing::cpuHzInt() + ch.brgSource - 1) / ch.brgSource : 0;
+                ? (neost::pacing::cpuHzInt() * int64_t(ch.brgSourceDiv) + ch.brgSource - 1) / ch.brgSource : 0;
             ar.check((ch.brgPulseStart == -1 && ch.brgPulseEnd == -1)
                      || (ch.brgPulseStart >= 0 && ch.brgPulseEnd > ch.brgPulseStart
                          && ch.brgPulseEnd - ch.brgPulseStart <= pulseMax), "Scc::invalid BRG pulse");
@@ -208,6 +216,7 @@ private:
         bool     rtsAsserted = false; // [B] UM0109 WR5 D1 p.154 : état réel /RTS, distinct du bit WR5.
         uint32_t intSources = 0;
         uint32_t brgFraction = 0, brgSource = 0;
+        uint32_t brgSourceDiv = 0;  // horloge du BRG = brgSource / brgSourceDiv (0 = BRG arrêté)
         int64_t brgPulseStart = -1, brgPulseEnd = -1;
         uint32_t serialFraction[2] = {}; // Restes RX/TX des horloges directes.
         uint32_t serialDivisor[2] = {}; // Dénominateurs associés, zéro = nouveau flux.
@@ -286,12 +295,34 @@ private:
     void finishSdlcRxCount(uint8_t status);
     void sdlcDpllCommand(uint8_t command);
     void serializeSdlc(StateArchive& ar);
-    // [B] Atari TT030 Hardware Reference Manual, juin 1990, § III.3, p. 13 du PDF : PCLK à
-    //     8 MHz, RTxCA à 3,672 MHz, RTxCB à 2,4576 MHz, TRxCB par la sortie du Timer C du
-    //     MFP-2. [B] Schéma TT030/32 C301762-001 rév. G, feuille 9 : PCLK = CLK8, oscillateur
-    //     Y900 de 3,672 MHz ; feuille 6 : quartz Y600 de 2,4576 MHz → BCLK. Le § 2.4.4 du
-    //     Field Service Manual (RTxCA et RTxCB à 3,672 MHz) contredit les deux : non suivi.
-    int externalRtxc(int channel) const { return ttClock_ && channel == 1 ? 2457600 : 3672000; }
+    // Horloge d'une broche d'entrée = hz / div ; div = 0 : aucune horloge (Timer C arrêté).
+    struct PinClock { uint32_t hz; int div; };
+    // /RTxC. Mega STE : [D] Hatari scc.c:40-41 @ 36a8acf0 — 3,672 MHz sur les deux voies.
+    // Falcon : [B] schéma rév. L f. 10, cf. updateBrg — 3,672 MHz sur les deux voies.
+    // TT : [B] Atari, schéma TT030/32 C301762-001 (cartouche REV « 1 », 7 mai 1990),
+    //     SHA-256 e9c28f0e…, f. 9 : RTxCA (br. 13) = PCLK4, oscillateur Y900 « 3,672MHZ » ;
+    //     **RTxCB (br. 32) = TCCLK** ; f. 6 : TCCLK = TCO (br. 17) du MFP-TT U607, dont XTAL1
+    //     est le quartz Y600 de 2,4576 MHz (BCLK). TCO bascule à chaque passage à zéro du
+    //     Timer C ([B] MC68901 § 5.1.1) : /RTxCB = 2 457 600 / (2 × prédiviseur × donnée).
+    //     [C] Pilote Linux/m68k drivers/char/atari_SCC.c (linux-2.2.26, SHA-256 e2efcbc2…),
+    //     l. 114-118 et 183-206 : « 307.2 kHz at RTxC and 2.4576 MHz at TRxC » pour la voie B
+    //     du TT, Timer C en /4, donnée 1 (l. 1013-1021) ; 19200 bauds = RTxC ×16 direct. Seul
+    //     ce câblage rend ses débits. Le TT030 Hardware Reference Manual (juin 1990) § III.3
+    //     dit l'inverse (RTxCB à 2,4576 MHz, TRxCB sur le Timer C) : écarté. Le Field Service
+    //     Manual rév. B § 2.4 (RTxCB à 3,672 MHz) aussi. TOS 3.06 ne tranche pas : il n'emploie
+    //     que le BRG sur PCLK ([C] ROM 3.06 UK $E02CFE : WR11 = $50, WR14 = $03).
+    PinClock rtxcClock(int channel) const {
+        if (ttClock_ && channel == 1) return {2457600, ttClock_()};
+        return {3672000, 1};
+    }
+    // /TRxC. [B] SCH TT f. 9 : TRxCB (br. 30) = BCLK, 2,4576 MHz ; TRxCA (br. 15) = LCLK,
+    //     sortie du PAL U702 (f. 7) : horloge externe du LAN, rien de branché ici → 0.
+    //     [D] Hatari scc.c:52-53, 993-1009 @ 36a8acf0 — TRxCB = BCLK sur toutes les machines,
+    //     TRxCA replié sur BCLK hors TT (cf. serialPeriod).
+    PinClock trxcClock(int channel) const {
+        if (ttClock_ && channel == 0) return {2457600, 0};
+        return {2457600, 1};
+    }
     int64_t serialPeriod(int channel, bool tx, bool advance = false);
     void updateSerial(int channel);
     bool receiveAllowed(int channel) const;

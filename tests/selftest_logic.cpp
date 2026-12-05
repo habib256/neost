@@ -236,6 +236,7 @@ int testFdcTiming(); // attentes des registres FDC et ancrage anti-dérive
 int testIkbdMonitor(); // taux d'échantillonnage joystick $17
 int testIkbdMonitorMachine(); // câblage du timer dans la machine complète
 int testSccStatePulse(); // états du BRG relus, TT compris
+int testTtSccClock(); // /RTxCB = TCCLK, /TRxCB = BCLK (schéma TT f. 9)
 int testSccTxIpEdge(); // TxIP sur le vidage du tampon, TxIE validé
 int testTtAudioLevel(); // niveau du YM quand le mélange passe par le LMC1992
 int testTtDmaSoundClock(); // son DMA du TT cadencé par le quartz maître
@@ -1706,13 +1707,14 @@ static void testTosImageLoad() {
         sccWrite(0xFFFF8C81, 9, 0xC0); // remet les deux canaux au repos
         sccWrite(0xFFFF8C85, 4, 4);    // asynchrone, 1 bit stop, horloge x1
         sccWrite(0xFFFF8C85, 5, 0x68); // émission 8 bits
-        sccWrite(0xFFFF8C85, 11, 8);   // émission cadencée par TRxCB
+        // [B] Schéma TT030/32 C301762-001 f. 9 : RTxCB = TCCLK (Timer C du MFP-TT).
+        sccWrite(0xFFFF8C85, 11, 0);   // émission cadencée par /RTxCB
         wr(0xFFFF8C87, 0xA5);
-        checkBool("TT SCC : émission en attente sans Timer C",
+        checkBool("TT SCC : émission sur RTxCB en attente sans Timer C",
                   tt.sched.rawCyclesUntil(Scheduler::SCC_TX_B) <= 0, true);
         wr(0xFFFFFAA3, 1); wr(0xFFFFFA9D, 0x10);
         const auto charCycles = (80 * neost::pacing::cpuHzInt() + 2457599) / 2457600;
-        checkBool("TT SCC : émission cadencée par Timer C de MFP-2",
+        checkBool("TT SCC : RTxCB cadencée par le Timer C du MFP-TT",
                   tt.sched.rawCyclesUntil(Scheduler::SCC_TX_B) == charCycles, true);
         tt.bus.write32(0xFFFF8960, 0x003F005A);
         checkHex("TT RTC : écriture longue adresse/donnée", rd(0xFFFF8963), 0x5A);
@@ -6537,6 +6539,7 @@ int main() {
     if (const int failures = testIkbdMonitorMachine()) g_fail += failures; else ++g_ok;
     if (const int failures = testDmaSoundMono()) g_fail += failures; else ++g_ok;
     if (const int failures = testSccStatePulse()) g_fail += failures; else ++g_ok;
+    if (const int failures = testTtSccClock()) g_fail += failures; else ++g_ok;
     if (const int failures = testSccTxIpEdge()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtAudioLevel()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtDmaSoundClock()) g_fail += failures; else ++g_ok;

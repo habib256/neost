@@ -76,12 +76,25 @@ float* mixEmulatedFrame(YM2149& psg, DmaSound* dma, bool dmaOn,
         // TT030, haut-parleur interne écouté.
         // [B] Atari TT030 Field Service Manual C302483-001 rév. B, § 2.3.2 et 2.3.2.2 : le PSG
         //     et le son DMA, mêlés, passent par le LMC1992 vers les deux prises RCA « as well as
-        //     the internal speaker ». [B] TT030 Hardware Reference Manual, juin 1990, p. 25 du
-        //     PDF : bit 6 du port A du PSG, « *Speaker Disable (0 disables internal speaker) ».
-        // [F] Un haut-parleur : la moyenne des deux voies ; le niveau du port A est pris à la
-        //     fin de la trame, pas à la date de l'écriture. Tranché par : le schéma de l'étage
-        //     du haut-parleur (C301762-001) et un relevé du basculement en cours de son.
-        const bool on = (psg.portALines() & 0x40) != 0;
+        //     the internal speaker ».
+        // [B] Atari, schéma TT030/32 C301762-001 (cartouche REV « 1 », 7 mai 1990), SHA-256
+        //     e9c28f0e…, f. 3 : IOA6 (br. 15) du YM2149 U302 → net XSPKON « (8) », sans
+        //     inversion ; f. 8 : XSPKON sur les deux entrées (br. 5, 6) de U306B 74LS02, donc
+        //     un inverseur, → R838 4,7 k → base de Q802 2N3904, émetteur à la masse, collecteur
+        //     au pied de l'étage push-pull Q801/Q804 du haut-parleur J803. Déduction : PA6 = 0 →
+        //     Q802 conduit → haut-parleur actif ; PA6 = 1 → étage sans retour de masse, muet.
+        //     XSPKON actif bas, comme au Falcon (Crossbar::setSpeakerGate).
+        // [C] TOS 3.06 UK $E000BA (chemin de remise à zéro) : registre 7 = $C0, registre 14 =
+        //     $07, PA6 = 0 ; aucune routine de la ROM ne met PA6 à 1 (accès au port A relevés :
+        //     $E029FC/$E02A18 PA3, $E02D2A PA7, $E043AC PA0-2, Giaccess $E03824). Le haut-parleur
+        //     sert donc sous TOS avec PA6 = 0.
+        // Le TT030 Hardware Reference Manual (juin 1990) p. 25 du PDF, « *Speaker Disable
+        //     (0 disables internal speaker) », dit l'inverse : écarté. [D] Hatari psg.c:422-460
+        //     @ 36a8acf0 ne modélise pas cette coupure sur TT.
+        // [F] Un haut-parleur : la moyenne des deux voies ([B] f. 8, R827/R835 de 1 kΩ sur
+        //     C848) ; le niveau du port A est pris à la fin de la trame, pas à la date de
+        //     l'écriture. Tranché par : un relevé du basculement en cours de son.
+        const bool on = (psg.portALines() & 0x40) == 0;
         for (uint32_t i = 0; i < frames; ++i) {
             const float m = on ? 0.5f * (st[2 * i] + st[2 * i + 1]) : 0.0f;
             st[2 * i] = st[2 * i + 1] = m;
