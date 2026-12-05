@@ -1526,6 +1526,13 @@ void    Bus::wrRtc(uint32_t a, uint8_t v) { rtc->write8(a, v); }
 uint8_t Bus::rdStePads(uint32_t a) {
     // [D] Hatari src/ioMemTabFalcon.c:171-174 @ 36a8acf0, DIP par défaut. Lu avant la
     // garde d'accès octet des pads STE : le Falcon ne l'applique pas à ce registre.
+    // [B] SG C303062-001 schéma rév. L (8/06/93, SHA-256 05c2d222…) f. 6 (p. PDF 160) : ponts U47 « HALF MOONS »
+    //     vers la masse, rappels P10 10 k (pont fermé = 0), lus par U43 sur DATA8-15 sous
+    //     XBUTTON. [B] SG § 2.1.9 (p. PDF 33) : segment 5 « Off = Quad Density Floppy »,
+    //     6 « Off = AJAX Installed (1.44MB) », 7 « On = DMA Sound Hardware Installed ».
+    //     Déduction (« On » = pont fermé, segment k = bit k-1) : $BF = seul le bit 6 fermé —
+    //     son DMA présent, AJAX, segment 5 ouvert (« Quad Density Floppy ») ; segments 1-4
+    //     « Not Used », 8 non décrit.
     if (machine == MachineType::Falcon && a == 0xFF9200) return 0xBF;
     // Accès OCTET interdits (port joy.c) : $FF9200 « n'aime pas être lu en octet »
     // à l'adresse PAIRE ($FF9201 reste lisible en octet), et les mots lightpen

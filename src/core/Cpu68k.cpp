@@ -772,8 +772,9 @@ public:
     //   (« accessed by the 68030 in Byte mode ») : idem.
     // Durée. [B] MC68030 UM § 7.2.8 : un cycle terminé par DSACKx dure au moins trois
     //   horloges ; le processeur ajoute des attentes, une horloge à la fois, tant que DSACKx
-    //   n'est pas reconnu. Schéma feuille 11 (lu sur image) : STERM est tirée au +5 V par
-    //   R199, aucun cycle synchrone de deux horloges n'existe sur le Falcon. [B] UM § 11.6 : les tables
+    //   n'est pas reconnu. Schéma rév. A feuille 11 (lu sur image) et [B] SG C303062-001 schéma rév. L (8/06/93, SHA-256 05c2d222…)
+    //   f. 12 (p. PDF 166) : STERM (br. 131) est tirée au +5 V par R199 4,7 k sans autre
+    //   liaison, aucun cycle synchrone de deux horloges n'existe sur le Falcon. [B] UM § 11.6 : les tables
     //   d'instructions supposent un cycle de deux horloges par opérande, et § 11.5 : les
     //   attentes s'ajoutent au temps de l'instruction. Chaque octet coûte donc
     //   kDspHostBusCycle horloges, moins les deux que la table compte déjà pour l'opérande.
@@ -909,7 +910,8 @@ public:
             //   accesses to RAM are usually four clock cycles long » ; § 2.1.9 : l'interrupteur
             //   U56-1 choisit 0 ou 1 attente pour la DRAM. Quatre horloges = le cycle asynchrone
             //   de trois horloges ([B] MC68030 UM § 7.2.8) et une attente. Schéma rév. A
-            //   feuille 11 : STERM tirée au +5 V par R199, aucun cycle synchrone.
+            //   feuille 11 et rév. L f. 12 (p. PDF 166) : STERM tirée au +5 V par R199,
+            //   aucun cycle synchrone.
             // [F] ROM : 4. [B] Service Guide § 2.1.3 : ROM de 125 ns sur 16 bits ; § 2.1.9 :
             //   U56-3/4 choisissent 0, 1 ou 2 attentes, position d'usine non dite. [B] MC68030
             //   Data Sheet (1991), spécifications 6 et 27 à 20 MHz (25 ns et 4 ns) et UM

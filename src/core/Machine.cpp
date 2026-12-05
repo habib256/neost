@@ -301,11 +301,16 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
         fdc.refreshDriveSide();
         // [B] Schéma Falcon030 rév. A feuille 2 : IOA7 → IDERST → inverseur U25 → RESET-
         // du connecteur IDE (feuille 4, broche 1). IOA7 = 1 tient les unités en reset.
+        // [B] SG C303062-001 schéma rév. L (8/06/93, SHA-256 05c2d222…) f. 3 (p. PDF 157) : IOA7 (br. 9) → IDERST ;
+        //     f. 5 (p. 159) : IDERST → U25 (5 → 6) → RESET (br. 1) de P6. Idem.
         if (machineType_ == MachineType::Falcon) ide.setResetLine((psg.portALines() & 0x80) != 0);
         if (machineType_ == MachineType::Falcon) {
             applyDspReset();
             // [B] Schéma rév. A feuille 2 : IOA6 → XSPKON ; feuille 10 : XSPKON = 1 coupe le
             // haut-parleur interne (cf. Crossbar::setSpeakerGate).
+            // [B] SG C303062-001 schéma rév. L (8/06/93, SHA-256 05c2d222…) f. 3 (p. PDF 157) : IOA6 (br. 10) → XSPKON ;
+            //     f. 11 (p. 165) : XSPKON → R89 4,7 k → base de Q6 (2N3904), dont le collecteur
+            //     tire à la masse l'entrée du haut-parleur après R86. Idem.
             xbar.setSpeakerGate((a & 0x40) != 0);
         }
         if (ports.hasSerial()) { ports.onPortA(a, sched.now(), mfp); cpu.updateIpl(); }
@@ -473,6 +478,8 @@ void Machine::powerOnDsp() {
 // U25 (74HCT04) → XDSPRESET → RESET (broche 75) du DSP56001 (feuille 13). IOA4 = 1 tient
 // le DSP en reset ; le port A vaut $FF au reset du PSG, d'où un DSP arrêté jusqu'à ce que
 // TOS abaisse IOA4. [B] Toolkit v1.1 (1993-02-01), schéma-bloc : « DSP Reset » sur le PSG.
+// [B] SG C303062-001 schéma rév. L (8/06/93, SHA-256 05c2d222…) f. 3 (p. PDF 157) : IOA4 (br. 13) → U25 (9 → 8) →
+//     XDSPRESET ; f. 14 (p. 168) : XDSPRESET → RESET (br. 75) du DSP56001 U38. Idem.
 // [D] Hatari psg.c:439-447 @ a03cd7c3 : même bit, même sens (« DSP reset? »).
 void Machine::applyDspReset() {
     if (!bus.dsp) return;

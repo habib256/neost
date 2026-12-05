@@ -183,7 +183,9 @@ void Scc::updateBrg(int c) {
     // [B] UM0109 WR14 D1 p.172 : source du BRG = PCLK si 1, sinon /RTxC.
     // [D] Hatari scc.c:40-41,108 @ f0736b24 — sur Mega STE, PCLK = CLK8 et /RTxC = 3,672 MHz.
     //     Tranché par : le schéma du Mega STE.
-    // Falcon030 : PCLK = CLK8 du SDMA, 8,000 MHz (cf. Scc.hpp, setPclkHz).
+    // Falcon030 : PCLK = CLK8 du SDMA, 8,000 MHz (cf. Scc.hpp, setPclkHz). RTxC :
+    // [B] SG C303062-001 schéma rév. L (8/06/93, SHA-256 05c2d222…) f. 10 (p. PDF 164) : oscillateur U12
+    //     « 3.672MHZ » → PCLK4 → R39 33 Ω → RTxCA (br. 13) et RTxCB (br. 32), réunies.
     const uint32_t source = (ch.WR[14] & 2) ? uint32_t(pclkHz()) : uint32_t(externalRtxc(c));
     // [B] UM0109 figure p.72 : ZC précède le diviseur /2 et le multiplicateur WR4.
     // [B] UM0109 p.72, WR12 p.167 : une nouvelle constante n'entre au compteur qu'au
@@ -893,8 +895,14 @@ int64_t Scc::serialPeriod(int c, bool tx, bool advance) {
     if (source == 3 || (source == 2 && !(ch.WR[14] & 1))) return 0;
     // [B] UM0109 WR11 p.165-167, WR14 D1 p.172 : sélecteurs d'horloge.
     // [D] Hatari scc.c:40-43,108-109 @ f0736b24 — /RTxC = 3,672 MHz, /TRxCB = BCLK 2,4576 MHz.
-    // [F] /TRxCA est LCLK, broche du connecteur, et non BCLK : Hatari scc.c:42 @ f0736b24,1001-1003
-    //     @ f0736b24 marque ce repli d'un TODO, NeoST le reprend. Tranché par : le schéma.
+    // Falcon030 : [B] SG C303062-001 schéma rév. L (8/06/93, SHA-256 05c2d222…) f. 10 (p. PDF 164) : TRxCB (br. 30)
+    //     ← BCLKA inversé par U25 (br. 11 → 10) ; f. 3 (p. 157) : BCLKA = XTAL2 du MFP, quartz
+    //     Y1 2,4576 MHz. TRxCA (br. 15) : rappel R40 4,7 k au +5 V, ligne vers le récepteur
+    //     RS-422 U16 DS34F86 du connecteur LAN J3 « SCC CON. » (broche d'arrivée non lue à
+    //     400 ppp) : horloge externe du LAN, pas BCLK.
+    // [F] /TRxCA suit ici le repli de Hatari (BCLK, scc.c:42 et 1001-1003 @ f0736b24, marqué
+    //     TODO) au lieu du rappel haut sans appareil LAN ; Mega STE non tranché, faute de
+    //     schéma relu. Tranché par : TRxCA choisi comme horloge sur un Falcon sans LAN.
     const int64_t freq = source == 2 ? ((ch.WR[14] & 2) ? pclkHz() : externalRtxc(c))
                                      : (source == 0 ? externalRtxc(c) : 2'457'600);
     // [B] UM0109 WR12/13 p.168 : BRG = source / [2*(TC+2)].

@@ -521,6 +521,10 @@ public:
     // 32,084988 MHz en PAL, U65 32,215905 en NTSC) qui pilote le COMBEL (feuille 3, CLK32).
     // [B] Service Guide C303062-001, nomenclature commune : « OSC 32MHZ 8P W/DIS » ;
     // § 2.3.11.1 : EXTAL « External 32 MHz clock input ».
+    // [B] SG C303062-001 schéma rév. L (8/06/93, SHA-256 05c2d222…) f. 14 (p. PDF 168) : U37 « 32MHZ » → DSP_32M →
+    //     EXTAL (br. 74) ; f. 7 (p. 161) : DSP_32M est aussi CLK32I (br. 104) du SDMA, d'où
+    //     CLK8 (PCLK du SCC), CLK2 (PSG) et FCCLK (AJAX) ; f. 2 (p. 156) : le 32MHZ vidéo vient
+    //     de Y3/U65, distinct.
     static constexpr int64_t kDspOscHz = 32000000;
     // Tranche d'exécution du DSP quand HREQ peut monter (ICR : RREQ ou TREQ), en unités
     // du Scheduler. [F] Choisie au coût mesuré (docs/FALCON_BRINGUP.md) : la date d'un

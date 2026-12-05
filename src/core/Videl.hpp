@@ -45,6 +45,8 @@ public:
     // vraiment : bornée par sa ligne (HHT), non relevée.
     static constexpr int kMaxWidth = 2048;
     static constexpr int kMaxHeight = 1024;
+    // [B] SG C303062-001 schéma rév. L (8/06/93, SHA-256 05c2d222…) f. 2 (p. PDF 156) : U41 « 25.175MHZ » → L121 → 25M ;
+    //     f. 4 (p. 158) : CLK25 (br. 73) du VIDEL U34 ← 25M.
     static constexpr int64_t kOsc25Hz = 25175000;   // [B] Service Guide, nomenclature « OSC 25.175MHZ »
 
     // Registres décodés par la puce : plage du Shifter et palette Falcon.
