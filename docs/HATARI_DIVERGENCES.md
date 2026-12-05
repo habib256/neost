@@ -2320,7 +2320,10 @@ l'épingle locale `36a8acf0`). Récit : `CHANGELOG.md`, 2026-12-04 ; ouvert : `T
   f. 14 (DSP_32M = U37 « 32MHZ »). Hatari prend FDC_Freq = DSP_Freq / 2 avec DSP_Freq =
   quartz vidéo et double ses délais (`fdc.c:1008-1056`, `clocks_timings.c:334-352` @
   `36a8acf0`) : 8,021 MHz en PAL. Écart voulu depuis le 2026-12-05 (NeoST suivait le bus
-  avant), 0,27 % sur les délais et le débit.
+  avant), 0,27 % sur les délais et le débit. Le reste de la conversion vers le bus est porté
+  d'un événement enchaîné au suivant (`Fdc::fdcToBusChained`) : 6 250 octets durent un tour
+  à un cycle près, là où l'arrondi par événement d'Hatari les allongerait de 0,125 %. En HD,
+  seul le débit suit FCCLK / 2, comme Hatari : [F] pour les autres délais (`fdcClockHz`).
 - **[FS6] `$FF8961` en écriture seule (relu `$FF`)** · [B] sur le sens, [F] sur la valeur —
   `Bus::rdFalconNvram`. [B] Service Guide § 2.1.7. Hatari relit l'index.
 - **[FS7] RESET du DSP = IOA4, haut-parleur = IOA6, RESET IDE = IOA7** · [B] — schéma rév. A

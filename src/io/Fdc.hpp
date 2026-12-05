@@ -362,6 +362,8 @@ public:
         // --- Modèle rotationnel (impulsion d'index + PRNG de phase) ---
         ar(indexTime_);
         ar.check(indexTime_ >= 0, "Fdc::indexTime_ négatif");
+        ar(fdcConvRem_);
+        ar.check(fdcConvRem_ >= -1 && fdcConvRem_ < 32000000, "Fdc::fdcConvRem_ out of range");
         ar(rng_);
 
         // --- Contrôleur DMA ---
@@ -494,6 +496,7 @@ private:
     int64_t  cyclesPerRev() const;              // période d'un tour (constante .ST, par piste STX)
     int64_t  fdcToBusCycles(int64_t cycles) const;
     int64_t  busToFdcCycles(int64_t cycles) const;
+    int64_t  fdcToBusChained(int64_t cycles, bool chained);   // Falcon : reste porté (cf. Fdc.cpp)
 
     // --- Densité du média (cf. Hatari FDC_ComputeFloppyDensity & co) -----------
     // La densité (DD=1, HD=2, ED=4) est DÉDUITE de la géométrie : 18 spt → HD,
@@ -724,6 +727,9 @@ private:
     // headless byte-exact, mais variable d'un démarrage moteur à l'autre ;
     // [D] fdc.c:2077, 4083 @ f0736b24 : position aléatoire au démarrage du moteur).
     int64_t  indexTime_ = 0;
+    // Falcon : reste de la conversion FCCLK → bus d'un événement enchaîné au suivant, en
+    // 1/FCCLK de cycle bus ; −1 = la prochaine conversion repart de l'arrondi au plus près.
+    int64_t  fdcConvRem_ = -1;
     uint32_t rng_ = 0x2545F491u;
     uint32_t rngNext() { rng_ ^= rng_ << 13; rng_ ^= rng_ >> 17; rng_ ^= rng_ << 5; return rng_; }
 

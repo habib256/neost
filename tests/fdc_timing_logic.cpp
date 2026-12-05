@@ -6,8 +6,12 @@
 #include "core/YM2149.hpp"
 #include "io/Fdc.hpp"
 #include "io/Mfp.hpp"
+#include "core/Pacing.hpp"
 #include <cstdio>
+#include <cstdlib>
+#include <filesystem>
 #include <initializer_list>
+#include <vector>
 
 namespace {
 struct Checks {
@@ -164,6 +168,80 @@ int testFdcTiming() {
         const int64_t due = r.sched.nextDue();
         r.live = due; r.sched.runTo(r.live);
         c.equal("Falcon : période à 8 MHz (U37)", r.sched.nextDue(), due + 501);
+    }
+    {   // Falcon : reste de la conversion porté d'un événement enchaîné au suivant. Sur 10 tours
+        // (16 000 000 cycles FCCLK d'attente de 500, après la préparation de 800), l'échéance
+        // reste celle de la durée cumulée, arrondie une seule fois. Arrondi par événement :
+        // 802 + 32 000 × 501, soit 17 722 cycles bus de retard.
+        EventRig r(false, MachineType::Falcon);
+        const int64_t bus = neost::pacing::busHzExact(), fdc = 8000000;
+        bool steps = true;
+        int64_t last = r.sched.nextDue();
+        for (int k = 1; k <= 32000; ++k) {
+            r.live = r.sched.nextDue(); r.sched.runTo(r.live);
+            const int64_t due = r.sched.nextDue(), step = due - last;
+            steps = steps && (step == 501 || step == 502);
+            last = due;
+        }
+        c.equal("Falcon : pas de 500 FCCLK = 501 ou 502 cycles bus", steps, true);
+        c.equal("Falcon : aucune dérive sur 10 tours", last,
+                ((800 + 32000 * 500) * bus + fdc / 2) / fdc);
+    }
+    {   // Falcon : READ TRACK sur une .st vierge. Un octet MFM (256 FCCLK) dure 256 ou 257 cycles
+        // bus (256,68 en PAL) et 6 250 octets, un tour : busHzExact / 5 à un cycle près.
+        // [B] WD177X-00 p. 1-1 (250 kbit/s à 8 MHz) et p. 1-13 (READ TRACK d'index à index).
+        const auto path = std::filesystem::temp_directory_path() / "neost_fdc_falcon_readtrack.st";
+        std::vector<uint8_t> image(737280, 0);
+        image[0x0B] = 0x00; image[0x0C] = 0x02; image[0x0D] = 2;
+        image[0x13] = 0xA0; image[0x14] = 0x05; image[0x18] = 9; image[0x1A] = 2;
+        if (FILE* f = std::fopen(path.string().c_str(), "wb")) {
+            std::fwrite(image.data(), 1, image.size(), f);
+            std::fclose(f);
+        }
+        Bus bus{512 * 1024};
+        YM2149 psg;
+        Mfp mfp;
+        Scheduler sched;
+        Fdc fdc{bus, psg, mfp};
+        int64_t live = 0;
+        bus.machine = MachineType::Falcon;
+        sched.setLiveClock([&] { return live; });
+        sched.setCallback(Scheduler::FDC, [&] { fdc.onFdcEvent(); });
+        fdc.setScheduler(&sched);
+        fdc.setHostWriteBack(false);
+        psg.setPortASink([&](uint8_t) { fdc.refreshDriveSide(); });
+        psg.reset(); fdc.reset(true); mfp.reset();
+        c.equal("Falcon : montage .st", fdc.loadImage(path.string()), true);
+        psg.write8(0xFF8800, 14); psg.write8(0xFF8802, 5);              // lecteur A, face 0
+        auto mode = [&](uint16_t v) { fdc.write8(0xFF8606, uint8_t(v >> 8)); fdc.write8(0xFF8607, uint8_t(v)); };
+        auto data = [&](uint8_t v) { fdc.write8(0xFF8604, 0); fdc.write8(0xFF8605, v); };
+        mode(0x90); data(13);
+        fdc.write8(0xFF860D, 0); fdc.write8(0xFF860B, 0x20); fdc.write8(0xFF8609, 0);
+        mode(0x80); data(0xE0);                                         // READ TRACK, spin-up
+        std::vector<int64_t> steps;
+        int64_t prev = -1;
+        for (int n = 0; n < 200000; ++n) {
+            const int64_t due = sched.nextDue();
+            if (due < 0) break;
+            live = due; sched.runTo(due);
+            if (prev >= 0 && due - prev >= 250 && due - prev <= 262) steps.push_back(due - prev);
+            prev = due;
+            if (!(mfp.read8(0xFFFA01) & 0x20)) break;                  // INTRQ : fin de commande
+        }
+        bool byteOk = steps.size() >= 6250;
+        int64_t turn = 0;
+        for (size_t i = 0; i < steps.size(); ++i) {
+            byteOk = byteOk && (steps[i] == 256 || steps[i] == 257);
+            if (i < 6250) turn += steps[i];
+        }
+        c.equal("Falcon : un octet MFM = 256 ou 257 cycles bus", byteOk, true);
+        const int64_t exactTurn = (6250LL * 256 * neost::pacing::busHzExact() + 4000000) / 8000000;
+        c.equal("Falcon : 6 250 octets = un tour à un cycle près",
+                std::llabs(turn - exactTurn) <= 1, true);
+        c.equal("Falcon : le tour mesuré est celui de cyclesPerRev",
+                std::llabs(turn - neost::pacing::busHzExact() / 5) <= 1, true);
+        std::error_code ec;
+        std::filesystem::remove(path, ec);
     }
     std::fprintf(stderr, "[fdc-timing] %d checks, %d FAIL\n", c.count, c.failures);
     return c.failures;
