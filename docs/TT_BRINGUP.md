@@ -370,7 +370,12 @@ Le SCC fournit le vecteur du niveau 5. Le SCU présente ces deux demandes dans
 l’état VME avant masquage. Le banc synthétique arme les trois sources derrière
 le masque, puis vérifie l’ordre de leurs routines sur le 68030. Les timers
 des deux MFP ont des échéances indépendantes. Le DE pilote leur entrée TBI
-et la sortie du Timer C du second MFP cadence TRxCB du SCC. Le générateur
+et la sortie du Timer C du second MFP (TCCLK) cadence /RTxCB du SCC ; /TRxCB
+reçoit BCLK, 2,4576 MHz ([B] schéma, feuille 9 ; [C] pilote Linux/m68k
+`atari_SCC.c` de linux-2.2.26, table `bdtab_TTChB`, qui ne rend ses débits
+qu’avec ce câblage). Le manuel matériel § III.3 inverse les deux broches ; il est
+écarté. TOS 3.06 ne départage pas : Rsconf ne règle que le BRG sur PCLK
+($E02CFE : WR11 = $50, WR14 = $03 ; constantes en $E031E4). Le générateur
 logiciel IRQ3 passe par le masque système, sort sur le VME puis revient
 par le masque VME. La sonde vérifie son autovecteur et les deux masques.
 

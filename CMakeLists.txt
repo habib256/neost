@@ -547,6 +547,7 @@ add_executable(neost-selftest tests/selftest_logic.cpp tests/libretro_frontier_l
     tests/fdc_acsi_logic.cpp tests/fdc_register_logic.cpp tests/machine_scc_logic.cpp
     tests/cpu_stop_irq_logic.cpp
     tests/scc_state_pulse_logic.cpp
+    tests/tt_scc_clock_logic.cpp
     tests/scc_tx_ip_edge_logic.cpp
     tests/tt_audio_level_logic.cpp
     tests/tt_dmasound_clock_logic.cpp

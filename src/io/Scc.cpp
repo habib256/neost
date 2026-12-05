@@ -100,7 +100,7 @@ void Scc::resetChannel(int c, bool hw) {
         // [B] UM0109 WR14 D0 p.172 : le reset matériel coupe le BRG, donc son événement.
         // [D] Hatari scc.c:590-634 @ f0736b24 — ne retire pas le timer ici ;
         //     reset.c:76 @ f0736b24 — son reset machine réinitialise CycInt.
-        ch.brgFraction = ch.brgSource = 0; ch.brgPulseStart = ch.brgPulseEnd = -1;
+        ch.brgFraction = ch.brgSource = ch.brgSourceDiv = 0; ch.brgPulseStart = ch.brgPulseEnd = -1;
         brgPeriod_[c] = 0;
         if (sched_) sched_->cancel(brgSource(c));
         chn_[0].WR[9] &= 0x03; chn_[0].WR[9] |= 0xC0; ius_ = 0;
@@ -166,7 +166,7 @@ int64_t Scc::nextBrgPeriod(int c) {
     auto& ch = chn_[c];
     // [B] UM0109 p.72-73, p.168 : le compteur repasse à zéro toutes les TC+2 horloges.
     const int tc = (int(ch.WR[13]) << 8) | ch.WR[12];
-    const int64_t total = neost::pacing::cpuHzInt() * (tc + 2) + ch.brgFraction;
+    const int64_t total = neost::pacing::cpuHzInt() * (tc + 2) * int64_t(ch.brgSourceDiv) + ch.brgFraction;
     const uint32_t fraction = uint32_t(total % ch.brgSource);
     const int64_t period = total / ch.brgSource + (fraction != 0) - (ch.brgFraction != 0);
     ch.brgFraction = fraction;
@@ -175,7 +175,7 @@ int64_t Scc::nextBrgPeriod(int c) {
 void Scc::updateBrg(int c) {
     auto& ch = chn_[c];
     if (!(ch.WR[14] & 1)) {
-        brgPeriod_[c] = 0; ch.brgFraction = ch.brgSource = 0;
+        brgPeriod_[c] = 0; ch.brgFraction = ch.brgSource = ch.brgSourceDiv = 0;
         ch.brgPulseStart = ch.brgPulseEnd = -1;
         if (sched_) sched_->cancel(brgSource(c));
         return;
@@ -186,7 +186,16 @@ void Scc::updateBrg(int c) {
     // Falcon030 : PCLK = CLK8 du SDMA, 8,000 MHz (cf. Scc.hpp, setPclkHz). RTxC :
     // [B] SG C303062-001 schéma rév. L (8/06/93, SHA-256 05c2d222…) f. 10 (p. PDF 164) : oscillateur U12
     //     « 3.672MHZ » → PCLK4 → R39 33 Ω → RTxCA (br. 13) et RTxCB (br. 32), réunies.
-    const uint32_t source = (ch.WR[14] & 2) ? uint32_t(pclkHz()) : uint32_t(externalRtxc(c));
+    // TT : /RTxCB = TCCLK, sortie du Timer C du MFP-TT (cf. Scc.hpp, rtxcClock) ; Timer C
+    // arrêté → le BRG n'a plus d'horloge et ne compte pas.
+    const PinClock clk = (ch.WR[14] & 2) ? PinClock{uint32_t(pclkHz()), 1} : rtxcClock(c);
+    if (!clk.div) {
+        brgPeriod_[c] = 0; ch.brgFraction = ch.brgSource = ch.brgSourceDiv = 0;
+        ch.brgPulseStart = ch.brgPulseEnd = -1;
+        if (sched_) sched_->cancel(brgSource(c));
+        return;
+    }
+    const uint32_t source = clk.hz;
     // [B] UM0109 figure p.72 : ZC précède le diviseur /2 et le multiplicateur WR4.
     // [B] UM0109 p.72, WR12 p.167 : une nouvelle constante n'entre au compteur qu'au
     // prochain rechargement.
@@ -194,8 +203,8 @@ void Scc::updateBrg(int c) {
     // two counts of the counter ». [F] Deux lectures : départ du compteur retardé de deux coups,
     // ou sortie seule masquée deux coups. Ici le premier ZC tombe après TC+2, sans délai.
     // Tranché par : la date du premier ZC après WR14 D0 sur un vrai 85C30.
-    if (ch.brgSource == source && brgPeriod_[c]) return;
-    ch.brgSource = source; ch.brgFraction = 0;
+    if (ch.brgSource == source && ch.brgSourceDiv == uint32_t(clk.div) && brgPeriod_[c]) return;
+    ch.brgSource = source; ch.brgSourceDiv = uint32_t(clk.div); ch.brgFraction = 0;
     ch.brgPulseStart = ch.brgPulseEnd = -1;
     brgPeriod_[c] = nextBrgPeriod(c);
     if (sched_) sched_->schedule(brgSource(c), sched_->liveNow() + brgPeriod_[c]);
@@ -207,7 +216,7 @@ void Scc::onBrgEvent(int c) {
     const int64_t due = sched_->firingDue();
     const int64_t anchor = due >= 0 ? due : sched_->liveNow();
     // [B] UM0109 p.59/p.177, figure p.72 : RR0 ZC reste haut un cycle source, jusqu'au rechargement.
-    const int64_t pulseTotal = neost::pacing::cpuHzInt() + ch.brgFraction;
+    const int64_t pulseTotal = neost::pacing::cpuHzInt() * int64_t(ch.brgSourceDiv) + ch.brgFraction;
     ch.brgPulseStart = anchor;
     ch.brgPulseEnd = anchor + pulseTotal / ch.brgSource
         + (pulseTotal % ch.brgSource != 0) - (ch.brgFraction != 0);
@@ -260,11 +269,13 @@ int Scc::asyncBaud(int c) const {
     const int mult = mults[ch.WR[4] >> 6];
     const int source = (ch.WR[11] >> 5) & 3;
     int64_t freq = 0, divider = 1;
-    if (source == 0) freq = externalRtxc(c);
+    if (source == 0) { const PinClock k = rtxcClock(c); freq = k.hz; divider = k.div; }
     else if (source == 2 && (ch.WR[14] & 1)) {
-        freq = (ch.WR[14] & 2) ? pclkHz() : externalRtxc(c);
-        divider = 2 * (((int(ch.WR[13]) << 8) | ch.WR[12]) + 2);
+        const PinClock k = (ch.WR[14] & 2) ? PinClock{uint32_t(pclkHz()), 1} : rtxcClock(c);
+        freq = k.hz;
+        divider = int64_t(k.div) * 2 * (((int(ch.WR[13]) << 8) | ch.WR[12]) + 2);
     } else return 0;
+    if (!divider) return 0;
     return int(freq / (divider * mult));
 }
 
@@ -906,19 +917,19 @@ int64_t Scc::serialPeriod(int c, bool tx, bool advance) {
     //     voit pas le récepteur RS-422 ; scc.c:42 et 1001-1003 pour le Mega STE (LCLK, même
     //     repli BCLK), non tranché faute de schéma relu. Tranché par : TRxCA choisi comme
     //     horloge sur un Falcon sans LAN.
-    const int64_t freq = source == 2 ? ((ch.WR[14] & 2) ? pclkHz() : externalRtxc(c))
-                                     : (source == 0 ? externalRtxc(c) : 2'457'600);
+    // TT : /RTxCB = TCCLK (Timer C du MFP-TT), /TRxCB = BCLK, /TRxCA sans horloge : cf.
+    //     Scc.hpp, rtxcClock et trxcClock. [F] TCCLK est pris comme une horloge de fréquence
+    //     moyenne, sans la phase des passages à zéro du Timer C ; tranché par : un caractère
+    //     émis sur /RTxCB juste après une écriture de TCDR, sur un vrai TT.
+    const PinClock clk = source == 2 ? ((ch.WR[14] & 2) ? PinClock{uint32_t(pclkHz()), 1} : rtxcClock(c))
+                                     : (source == 0 ? rtxcClock(c) : trxcClock(c));
+    if (!clk.div) return 0;
+    const int64_t freq = clk.hz;
     // [B] UM0109 WR12/13 p.168 : BRG = source / [2*(TC+2)].
-    int64_t divider = source == 2 ? 2 * (((int(ch.WR[13]) << 8) | ch.WR[12]) + 2) : 1;
+    int64_t divider = int64_t(clk.div) * (source == 2 ? 2 * (((int(ch.WR[13]) << 8) | ch.WR[12]) + 2) : 1);
     // [B] UM0109 pp.169–171 : cadence nominale de récupération FM/NRZI.
     // [F] Aucun asservissement à un front analogique à cette frontière de trame.
     if (dpll) divider *= sdlc_.dpllFm ? 16 : 32;
-    if (source == 1 && ttClock_) {
-        // [B] TT030 Hardware Reference Manual § III.3 : TRxCA vient du LAN
-        // (aucune horloge externe branchée ici), TRxCB du Timer C de MFP-2.
-        divider = c == 1 ? ttClock_() : 0;
-        if (!divider) return 0;
-    }
     {
         const uint32_t divisor = uint32_t(2 * freq);
         const uint32_t previous = ch.serialDivisor[tx] == divisor ? ch.serialFraction[tx] : 0;

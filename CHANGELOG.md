@@ -1,5 +1,16 @@
 # Changelog — NeoST
 
+## 2026-12-05 — TT030 : le schéma C301762-001 relu tranche deux câblages
+
+Feuilles du schéma TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…)
+relues sur image, à partir du relevé du jour.
+
+- **SCC, voie B** : /RTxCB = TCCLK (sortie du Timer C du MFP-TT), /TRxCB = BCLK 2,4576 MHz
+  ([B] f. 9 et 6), au lieu de l'inverse lu au manuel matériel § III.3. TOS 3.06 ne départage
+  pas (Rsconf ne règle que le BRG sur PCLK, [C] $E02CFE, $E031E4) ; le pilote Linux/m68k
+  `atari_SCC.c` ([C], linux-2.2.26) ne rend ses débits qu'avec le câblage du schéma. Le BRG
+  suit la période du Timer C (`brgSourceDiv`, état v84) ; un Timer C arrêté coupe l'horloge.
+
 ## 2026-12-05 — Chasse aux défauts de la passe Falcon/MFP : corrections
 
 Vingt et un constats d'une relecture contradictoire de `main..r7-obnox`, chacun revérifié.

@@ -1824,6 +1824,13 @@ des adresses impaires. Référence matérielle : Zilog UM0109 (UM010902-0609) ; 
 
 ### Refermés
 
+- **Horloges de la voie B du SCC du TT** · moyenne · 2026-12-05 — NeoST suivait le *TT030
+  Hardware Reference Manual* § III.3 (/RTxCB à 2,4576 MHz, /TRxCB sur le Timer C du MFP-TT) ;
+  il suit désormais le schéma C301762-001 f. 9 (/RTxCB = TCCLK, /TRxCB = BCLK), comme
+  Hatari `scc.c:52-53, 965-1009 @ 36a8acf0` (`Scc::rtxcClock/trxcClock`). La fréquence de TCCLK
+  est la période de sortie du Timer C, BRG compris (`brgSourceDiv`, état v84). [C] Pilote
+  Linux/m68k `atari_SCC.c` (linux-2.2.26, `bdtab_TTChB`). Reste : NeoST laisse /TRxCA du TT
+  sans horloge (LCLK, LAN), Hatari la replie sur BCLK.
 - **No-Vector à l'IACK** · moyenne · 2026-06-15 — sur IACK niveau 5 avec WR9 NV armé
   (`Scc::processIack`, `Scc.cpp:422`, rend −1), NeoST rendait l'auto-vecteur 29 au lieu du
   vecteur parasite 24 (`$60`) d'Hatari (`iack_cycle` : `vector < 0 → 24`) ; `Cpu68k.cpp` rend
