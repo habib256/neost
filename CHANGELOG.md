@@ -18,6 +18,15 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-05 — La doc du pilotage externe s'appelle « mode serveur »
+
+`docs/OPENDST.md` devient [`docs/SERVER.md`](docs/SERVER.md) : c'est le mode `--server` du
+headless qui sert aux clients extérieurs (serveur MCP, harnais de test), et le document
+s'ouvre sur lui. Les clients d'exemple `tools/opendst*.py` deviennent `tools/drive.py`,
+`drive_memdiff.py`, `drive_explore.py` et `drive_oracle.py` ; OpenDST n'est plus cité que
+comme leur origine historique. Liens et commentaires mis à jour ; aucun changement de
+comportement ni de protocole.
+
 ## 2026-12-05 — TT030 : le schéma C301762-001 relu tranche deux câblages
 
 Feuilles du schéma TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…)
@@ -3185,7 +3194,7 @@ passent sous ASan/UBSan sans violation ; toutes les citations de MAME portent le
 
 ## Logithèque : Rick Dangerous et Pang joués, lancés du bureau GEM (2026-11-10)
 
-- `rick_dangerous_boulder` : recette de `docs/OPENDST.md` § 7 (cracktro, double-clic sur
+- `rick_dangerous_boulder` : recette de `docs/SERVER.md` § 7 (cracktro, double-clic sur
   `RICKLOAD.TOS` au bureau, intro, niveau 1 par feu pulsé), puis course et rocher. Accord avec
   Hatari à décalage nul pendant la course, empreintes de trois scènes distinctes. 22 parcours
   de compatibilité ; la porte d'échange le rejoue aussi.
@@ -4408,7 +4417,7 @@ Sept semaines de fidélité matérielle depuis la 0.6.1. Ce que l'utilisateur y 
 
 - **Pilotage externe déterministe** : mode `--server`, scripts joystick, sondes mémoire,
   exploration d'états — un même script rejoue la même partie au cycle près
-  (`docs/OPENDST.md`). Disquette à chaud et lecteur B débranché depuis le serveur.
+  (`docs/SERVER.md`). Disquette à chaud et lecteur B débranché depuis le serveur.
 - **Puces série et clavier refaites au plus près du matériel** : USART du MFP, SCC du
   Mega STE, ACIA MIDI et clavier, protocole IKBD (dont `$09`, `$88`, `$9A`, monitoring
   joystick sous PAUSE), horloge RTC. Les programmes 6301 custom sont reconnus :
@@ -6504,7 +6513,7 @@ qui rendait une capture uniforme.
 
 Pour qu'un planner externe s'y mette vite : **`tools/opendst.py`**, un verbe et le reste de la
 ligne (`server`, `memdiff`, `explore`, `oracle`, `compile`, `equiv`, `hatari`, `doc`) ;
-`docs/OPENDST.md` § 0 « démarrer en cinq commandes » et § 5 **spécification complète du
+`docs/SERVER.md` § 0 « démarrer en cinq commandes » et § 5 **spécification complète du
 protocole serveur** (transport, forme des réponses, format des champs, bornes, sémantique du
 compteur de trames et du joystick tenu, garanties, coûts) — de quoi écrire un client dans
 n'importe quel langage sans lire le C++ ; « paralléliser » = N serveurs, cellules par fichiers.
@@ -6519,7 +6528,7 @@ trace joystick trouvée en 6 octets.
 
 **But** : rendre `neost-headless` conduisible par un programme tiers — planner, fuzzer,
 explorateur d'états façon Go-Explore — et comparable à Hatari sur un même script
-d'entrées. Tout est documenté dans [`docs/OPENDST.md`](docs/OPENDST.md).
+d'entrées. Tout est documenté dans [`docs/SERVER.md`](docs/SERVER.md).
 
 **Entrées.** `--joy-script` ne posait **qu'un bit à la fois** : ni tir en mouvement, ni
 dynamite de Rick Dangerous (feu+bas). La grammaire devient un sur-ensemble

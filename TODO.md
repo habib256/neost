@@ -333,7 +333,7 @@ Récit, traces et recettes de chacun : [`docs/CASE_STUDIES.md`](docs/CASE_STUDIE
   partie dérive ; en 1 Mo, NeoST et Hatari se séparent dès le chargement. CarVup passe trainer
   (N), niveau (F1) et instructions à l'identique, puis diverge, même avec `--hatari-delay`.
   Super Hang-On, Nitro, Dynamite Dux et Cybernoid II : en jeu, parties divergentes.
-  → `docs/CASE_STUDIES.md`, `docs/OPENDST.md`
+  → `docs/CASE_STUDIES.md`, `docs/SERVER.md`
 - **Passe de la collection** · P3 ⭘ — 96 images (`cpu_swap_gate.py --suite collection` : ST, STE et Mega STE) ; A/B du 2026-11-10 identique à
   l'octet sur 185 cas sur 188 ; passe d'angle du 2026-11-04 (5 graines), seul Vroom change de
   sort. À refaire après tout changement de timing. Super Off Road attend son disque de données

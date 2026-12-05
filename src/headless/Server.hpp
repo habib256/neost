@@ -4,7 +4,7 @@
 //  texte sur stdin/stdout, pour qu'un programme tiers conduise la machine sans
 //  relancer un processus ni passer par le disque à chaque itération.
 //
-//  Cf. Server.cpp pour le protocole et docs/OPENDST.md pour l'usage.
+//  Cf. Server.cpp pour le protocole et docs/SERVER.md pour l'usage.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================

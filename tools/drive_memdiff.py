@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # =============================================================================
-#  opendst_memdiff.py — trouver les VARIABLES D'UN JEU en RAM (position, munitions,
+#  drive_memdiff.py — trouver les VARIABLES D'UN JEU en RAM (position, munitions,
 #  numéro d'écran…) par diff d'états, pilotage du serveur NeoST.
 #
 #  C'est le travail qu'un explorateur d'états fait en premier et à la main pour
@@ -21,7 +21,7 @@
 #  format de fichier à connaître, et la machine n'est jamais perturbée.
 #
 #  Exemple (Rick Dangerous, depuis un état en jeu, « aller à droite ») :
-#    python3 tools/opendst_memdiff.py --rom roms/tos102uk.img --disk <jeu.st> \
+#    python3 tools/drive_memdiff.py --rom roms/tos102uk.img --disk <jeu.st> \
 #        --machine st --load-state rick_l1.state --input "R*30" --frames 30
 #  Auto-test sans jeu (EmuTOS) : l'entrée joystick doit laisser une trace, et
 #  $466 (compteur VBL) / $4BA (200 Hz) doivent être EXCLUS comme temporels.
@@ -194,7 +194,7 @@ def main():
                       d1[lo - base:hi - base + 1].hex(), di[lo - base:hi - base + 1].hex()))
         print()
         print("Ensuite : --probe nom=$ADR:%d dans le serveur ou en --probe-every, et --cell-from probes" % w)
-        print("dans opendst_explore.py. Affiner : refaire avec une AUTRE entrée (L*30) et croiser.")
+        print("dans drive_explore.py. Affiner : refaire avec une AUTRE entrée (L*30) et croiser.")
         return 0
     finally:
         srv.close()

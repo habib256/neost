@@ -2,7 +2,7 @@
 //
 // Définitions dans build_info.cpp, GÉNÉRÉ par cmake/BuildInfo.cmake à chaque build (le
 // pourquoi et le format y sont documentés). Exposé par `--version` (neost, neost-headless)
-// et par la réponse à `hello` du protocole serveur (docs/OPENDST.md § 5) : un banc externe
+// et par la réponse à `hello` du protocole serveur (docs/SERVER.md § 5) : un banc externe
 // peut refuser un binaire plus vieux que ses sources.
 #pragma once
 

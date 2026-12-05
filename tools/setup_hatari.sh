@@ -54,7 +54,7 @@ git -C "$DIR" checkout --detach "$PIN"
 # Instrumentation NeoST de l'oracle (événements souris de la fifo, script joystick
 # daté par VBL, graine HATARI_SEED figeable, diagnostics sous variable d'environnement).
 # extern/hatari est gitignoré : sans cette étape, une installation fraîche donnait un
-# Hatari NU, et tools/opendst_oracle.py s'arrêtait net (« Hatari n'a pas chargé le
+# Hatari NU, et tools/drive_oracle.py s'arrêtait net (« Hatari n'a pas chargé le
 # script »). Le patch est versionné dans le dépôt NeoST ; il ne change pas le matériel
 # émulé (cf. son en-tête). On échoue ici plutôt que de livrer un oracle qui « marche »
 # sans répondre aux entrées.

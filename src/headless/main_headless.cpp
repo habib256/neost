@@ -359,7 +359,7 @@ void usage() {
         "                    cell key for an external state-space explorer\n"
         "  --server          command loop on stdin/stdout instead of --frames:\n"
         "                    run/play/save/load/peek/observe with IN-MEMORY state\n"
-        "                    slots, for an external driver (see docs/OPENDST.md)\n"
+        "                    slots, for an external driver (see docs/SERVER.md)\n"
         "  --server-slots N  number of in-memory state slots (default 64, max 4096)\n"
         "  --screenshot PPM  dump the final framebuffer in PPM format\n"
         "  --heatmap FILE    record memory accesses from the start and write a heat map of\n"
@@ -1845,7 +1845,7 @@ int main(int argc, char** argv) {
     // Chaque script est COMPILÉ dès l'analyse des options (un masque par trame,
     // util/JoyScript.hpp) : combinaisons [UF], masque brut [$88], répétition
     // TOKEN*N — et un script fautif échoue AVANT le boot au lieu d'être traduit
-    // en « neutre ». Cf. docs/OPENDST.md.
+    // en « neutre ». Cf. docs/SERVER.md.
     std::vector<std::pair<int, std::vector<uint8_t>>> joyScrList;
     std::string joyScrCompile;        // --joy-script-compile F : écrit le script compilé
     // Sondes mémoire (--probe/--probe-every/--hash-ram) : observation périodique bon
@@ -1861,7 +1861,7 @@ int main(int argc, char** argv) {
     neost::heatview::Options heatmapOpt;  // --heatmap-mode / --heatmap-fade
     bool        heatmapShaped = false; // --heatmap-mode ou --heatmap-fade donné
     // --server : la même machine, conduite au tuyau au lieu d'être rejouée en entier
-    // à chaque itération. Cf. headless/Server.cpp et docs/OPENDST.md.
+    // à chaque itération. Cf. headless/Server.cpp et docs/SERVER.md.
     bool        serverMode  = false;
     int         serverSlots = 64;
     // --dump-at N ADDR LEN FILE : dump brut de LEN octets de RAM à partir d'ADDR
@@ -2651,7 +2651,7 @@ int main(int argc, char** argv) {
         // Pompes hôte (modem, anneau MIDI, NE2000) : appelées UNIQUEMENT par la boucle
         // --frames — en serveur elles étaient annoncées puis jamais servies (file UDP
         // jamais drainée, mesuré). Et elles cassent le déterminisme que le serveur
-        // vend (docs/OPENDST.md § 1) : refus, pas avertissement.
+        // vend (docs/SERVER.md § 1) : refus, pas avertissement.
         if (modemFlag || !midiNetPeer.empty() || ethernecFlag || netusbeeFlag || slirpFlag || ttLanLocal) {
             std::fprintf(stderr, "[server] --modem/--midi-net/--ethernec/--netusbee/--nat/--tt-lan are "
                                  "not supported in server mode: their host pumps only run in the "

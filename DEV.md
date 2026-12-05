@@ -484,7 +484,7 @@ du data register $FFFC02 : valeur, file restante, cycle). MIDI : `--midi-dump FI
 MIDI IN du ST ; bilan « N bytes into the ACIA » en fin de run), `--dongle
 cubase3|cubase2|auto|notator` (clé Steinberg sur /ROM3 ou C-Lab, cf. `docs/EXTENSIONS.md`).
 
-**Pilotage externe déterministe** (`docs/OPENDST.md`) : `--probe NOM=ADR:LEN` (répétable),
+**Mode serveur et pilotage externe déterministe** (`docs/SERVER.md`) : `--probe NOM=ADR:LEN` (répétable),
 `--probe-every N`, `--hash-ram ADR:LEN` émettent sur **stdout** une ligne
 `probe frame=… screen=<hash> ram=<hash> NOM=0x…` par échantillon — lecture `peek8`, **sans
 effet de bord** (l'espace I/O se lit `$FF`). `--dump-at`, lui, lit par `bus.read8` : il relit
@@ -493,7 +493,7 @@ remplace la boucle `--frames` par une **boucle de commandes** stdin/stdout (`run
 `joy`, `key`, `mouse`, `peek`, `probe`, `observe`, `save`/`load` sur des emplacements d'état EN
 MÉMOIRE, `slots`, `export`/`import`, `insert`/`eject` (disquette à chaud), `shot`) : `src/headless/Server.cpp`. L'équivalence serveur ↔
 boucle `--frames` est un verdict du palier `fast` (`tools/run_server_equiv.py`), et il est
-MUTATION-TESTÉ. Oracle DIFFÉRENTIEL NeoST↔Hatari : `tools/opendst_oracle.py`, qui exige
+MUTATION-TESTÉ. Oracle DIFFÉRENTIEL NeoST↔Hatari : `tools/drive_oracle.py`, qui exige
 `tools/hatari_neost_oracle.patch` appliqué à `extern/hatari`.
 
 Format de trace (la séquence de PC est le signal de diff) :

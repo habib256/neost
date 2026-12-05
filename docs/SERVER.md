@@ -1,16 +1,18 @@
-# Piloter NeoST depuis l'extérieur (exploration d'états, fuzzing, Go-Explore)
+# Le mode serveur de `neost-headless` : piloter NeoST depuis l'extérieur
 
 (c) 2026 VERHILLE Arnaud — projet NeoST.
 
-Ce document décrit comment un **programme tiers** (planner, fuzzer, explorateur d'états)
-peut conduire `neost-headless` de façon **reproductible** : injecter des entrées trame par
-trame, observer quelques variables, sauvegarder puis reprendre un état, recommencer.
+`neost-headless --server` remplace la boucle `--frames` par une **boucle de commandes** sur
+stdin/stdout : un **programme tiers** (serveur MCP, harnais de test, fuzzer, explorateur
+d'états) conduit la machine de façon **reproductible** — il injecte des entrées trame par
+trame, observe l'écran et quelques variables, sauvegarde puis reprend un état, recommence.
+Le protocole est au § 5 ; c'est la partie qui sert à écrire un client.
 
-Le besoin vient d'un usage réel : brancher un moteur d'exploration d'états
-([OpenDST](https://github.com/pingidentity/opendst), Yannick Lecaillez) sur un jeu Atari ST
-émulé par NeoST, façon [Go-Explore](https://www.uber.com/fr/en/blog/go-explore/) — archive
-de cellules, critère de nouveauté, reprise depuis la meilleure cellule connue. Les outils
-décrits ici sont génériques : ils servent tout autant nos propres campagnes de fuzzing.
+Les outils `tools/drive*.py` sont des clients d'exemple du mode serveur. Ils sont nés d'un
+premier usage, historique : brancher un moteur d'exploration d'états
+([OpenDST](https://github.com/pingidentity/opendst), Yannick Lecaillez) sur un jeu Atari ST,
+façon [Go-Explore](https://www.uber.com/fr/en/blog/go-explore/) ; ils s'appelaient
+`opendst*.py` jusqu'au 5 décembre 2026.
 
 ⚠ **Aucune ROM TOS ni image de jeu ne peut être fournie avec NeoST.** EmuTOS mis à part
 (livré, libre), il faut ses propres dumps. Les recettes ci-dessous nomment des fichiers qui
@@ -20,17 +22,17 @@ ne sont pas redistribuables.
 
 ```sh
 cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j      # 1. bâtir
-python3 tools/opendst.py                                                 # 2. le menu
-python3 tools/opendst.py server roms/etos192fr.img --machine st --disk jeu.st --fastfdc \
+python3 tools/drive.py                                                 # 2. le menu
+python3 tools/drive.py server roms/etos192fr.img --machine st --disk jeu.st --fastfdc \
         --probe x=1A34:2 --probe ammo=1A40:1                              # 3. un serveur
 #   → sur son stdin :  hello / run 2000 / save 0 / play "R*30 [DF]*8" / observe / load 0 / quit
-python3 tools/opendst.py memdiff --rom … --disk … --load-state cell0.state --input "R*30"
+python3 tools/drive.py memdiff --rom … --disk … --load-state cell0.state --input "R*30"
                                                                          # 4. trouver les variables
-python3 tools/opendst.py explore --rom … --disk … --load-state cell0.state \
+python3 tools/drive.py explore --rom … --disk … --load-state cell0.state \
         --cell-from probes --probe x=1A34:2 --iterations 200             # 5. explorer
 ```
 
-Tout est piloté par **`tools/opendst.py`** — un verbe, le reste de la ligne passe à l'outil :
+Tout est piloté par **`tools/drive.py`** — un verbe, le reste de la ligne passe à l'outil :
 
 | verbe | ce que ça fait | section |
 |---|---|---|
@@ -386,7 +388,7 @@ atteint bien la machine.
   50 Hz PAL. Ça change l'image ET le nombre de trames par seconde de jeu.
 - Un save-state ne se relit qu'avec **la même configuration machine** (type, RAM, ROM).
 
-## 9. Oracle différentiel — `tools/opendst_oracle.py`
+## 9. Oracle différentiel — `tools/drive_oracle.py`
 
 La propriété intéressante n'est pas « le jeu ne plante pas », c'est :
 
@@ -397,7 +399,7 @@ d'états en **chercheur de divergences** : chaque situation nouvelle qu'il attei
 un point de comparaison gratuit contre la référence matérielle.
 
 ```sh
-python3 tools/opendst_oracle.py --rom roms/tos102uk.img --disk <jeu.st> \
+python3 tools/drive_oracle.py --rom roms/tos102uk.img --disk <jeu.st> \
     --frames 2600 --joy-at 1500 --joy-script-file rollout.joy
 # → alignement : trame NeoST 1500 == trame Hatari 1390  →  décalage -110 (unique sur 301 images)
 # → VERDICT : IDENTIQUE — trame NeoST 2600 == trame Hatari 2465 (décalage -135, alignement -110)
@@ -479,7 +481,7 @@ côtés, **0 px**.
 
 ## 10. Outils — `memdiff`, `explore`
 
-### Trouver les variables du jeu — `tools/opendst_memdiff.py`
+### Trouver les variables du jeu — `tools/drive_memdiff.py`
 
 C'est le premier travail sur tout nouveau jeu : de quelle adresse faire une clé de cellule ?
 L'outil applique la méthode des « cheat engines », rendue **exacte** par le déterminisme :
@@ -494,7 +496,7 @@ Candidats = (DI ≠ D1) − (D2 ≠ D1) : *change quand j'appuie, pas quand j'at
 `peek` (sans effet de bord), 512 Ko analysés en **0,4 s**.
 
 ```sh
-python3 tools/opendst.py memdiff --rom roms/tos102uk.img --disk <jeu.st> --machine st \
+python3 tools/drive.py memdiff --rom roms/tos102uk.img --disk <jeu.st> --machine st \
     --load-state rick_l1.state --input "R*30"          # « aller à droite 30 trames »
 ```
 
@@ -503,14 +505,14 @@ Auto-test sans jeu (EmuTOS, `--input "R*20 [UF]*10"`) : les compteurs TOS `$465`
 `$25A7..$25B2` — 6 octets candidats sur 512 Ko. Pour affiner : refaire avec une autre entrée
 (`L*30`) et croiser ; puis `--probe x=$ADR:2` et `--cell-from probes` dans l'explorateur.
 
-### Client d'exemple — `tools/opendst_explore.py`
+### Client d'exemple — `tools/drive_explore.py`
 
 Une boucle Go-Explore minimale, ~200 lignes, qui pilote le serveur : archive de cellules,
 reprise d'une cellule peu visitée, rollout d'actions **tenues** (pas du bruit par trame),
 archivage de toute clé jamais vue.
 
 ```sh
-python3 tools/opendst_explore.py --rom roms/tos102uk.img --disk <jeu.st> --machine st \
+python3 tools/drive_explore.py --rom roms/tos102uk.img --disk <jeu.st> --machine st \
     --load-state cell0.state --iterations 200 --rollout 40 --cell-from screen --out /tmp/x
 ```
 

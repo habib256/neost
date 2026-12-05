@@ -137,10 +137,10 @@ def main() -> int:
         check("parked instruction abandoned" in sv.stderr,
               "sortie : l'instruction garée est déroulée, sans plantage")
 
-        # Serveur (OpenDST) pendant une instruction garée : « save » doit dire POURQUOI
+        # Mode serveur pendant une instruction garée : « save » doit dire POURQUOI
         # il refuse (il répondait « cannot snapshot GEMDOS host files », faux), et
         # « load » — qui remplace tout l'état, comme un reset — abandonne l'instruction
-        # garée et charge (il répondait un « err » sans motif ; opendst_explore.py
+        # garée et charge (il répondait un « err » sans motif ; drive_explore.py
         # s'arrête sur tout err).
         srv_cmds = ["run 300", "save 0", f"run {stop - 300}", "save 1", "load 0",
                     "save 2", "run 5", "quit"]

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # =============================================================================
-#  opendst_explore.py — boucle Go-Explore MINIMALE pilotant `neost-headless
+#  drive_explore.py — boucle Go-Explore MINIMALE pilotant `neost-headless
 #  --server`. Un point de départ, pas une implémentation de recherche.
 #
 #  Ce qu'elle fait, et qui est tout l'algorithme (cf. Go-Explore, Uber 2018) :
@@ -18,7 +18,7 @@
 #  est l'INTERFACE avec l'émulateur, pas la recherche.
 #
 #  Exemple (Super Sprint, feu = démarrer la course) :
-#    python3 tools/opendst_explore.py --rom roms/tos102uk.img --disk <jeu.st> \
+#    python3 tools/drive_explore.py --rom roms/tos102uk.img --disk <jeu.st> \
 #        --machine st --boot-frames 2600 --boot-script ".*36 F*4 " --boot-repeat 45 \
 #        --iterations 200 --rollout 40 --out /tmp/explore
 #
@@ -245,7 +245,7 @@ def main():
         print("\n%d cellules archivées dans %s" % (len(archive), out))
         print("Rejouer une cellule :  %s <rom> … --load-state %s/cell_XXXXX.state"
               % (os.path.relpath(HEADLESS, ROOT), out))
-        print("La comparer à Hatari : tools/opendst_oracle.py (cf. docs/OPENDST.md)")
+        print("La comparer à Hatari : tools/drive_oracle.py (cf. docs/SERVER.md)")
         return 0
     finally:
         srv.close()

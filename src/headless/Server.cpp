@@ -13,7 +13,7 @@
 //  qu'une invocation équivalente de la boucle --frames : même ordre
 //  (entrées posées AVANT la trame), même format d'observation (Observe.hpp est
 //  partagé), même grammaire de script (JoyScript.hpp est partagé). C'est
-//  vérifiable, et c'est vérifié : cf. docs/OPENDST.md § acceptation.
+//  vérifiable, et c'est vérifié : cf. docs/SERVER.md § acceptation.
 //
 //  PROTOCOLE (texte, une commande par ligne ; réponse « ok … » ou « err … ») :
 //    hello                    identité : version, machine, RAM, médias

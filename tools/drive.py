@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # =============================================================================
-#  opendst.py — LE point d'entrée du pilotage externe de NeoST : un menu, une
+#  drive.py — LE point d'entrée du pilotage externe de NeoST : un menu, une
 #  commande à retenir. Sans argument, il liste les outils ; avec un verbe, il
 #  délègue au bon script en lui passant le reste de la ligne.
 #
-#    python3 tools/opendst.py                  → le menu
-#    python3 tools/opendst.py memdiff --help   → l'aide de l'outil visé
+#    python3 tools/drive.py                  → le menu
+#    python3 tools/drive.py memdiff --help   → l'aide de l'outil visé
 #
-#  Rien d'autre que de la délégation : la doc de référence est docs/OPENDST.md.
+#  Rien d'autre que de la délégation : la doc de référence est docs/SERVER.md.
 #
 #  (c) 2026 VERHILLE Arnaud — projet NeoST.
 # =============================================================================
@@ -24,13 +24,13 @@ MENU = [
     ("server",  None,
      "lance neost-headless --server (le reste de la ligne = ses options)",
      "server roms/etos192fr.img --machine st --disk jeu.st --fastfdc --probe x=1A34:2"),
-    ("memdiff", "opendst_memdiff.py",
+    ("memdiff", "drive_memdiff.py",
      "TROUVER les variables du jeu en RAM par diff d'états (position, munitions…)",
      "memdiff --rom R --disk D --load-state cell0.state --input \"R*30\""),
-    ("explore", "opendst_explore.py",
+    ("explore", "drive_explore.py",
      "boucle Go-Explore minimale sur le serveur (archive de cellules)",
      "explore --rom R --disk D --load-state cell0.state --iterations 200 --cell-from probes --probe x=1A34:2"),
-    ("oracle",  "opendst_oracle.py",
+    ("oracle",  "drive_oracle.py",
      "rejouer le MÊME script sous NeoST et Hatari, comparer (chercheur de divergences)",
      "oracle --rom R --disk D --frames 2600 --joy-at 1500 --joy-script-file rollout.joy"),
     ("compile", None,
@@ -49,14 +49,14 @@ MENU = [
 
 
 def menu():
-    print("NeoST — pilotage externe déterministe (OpenDST, Go-Explore, fuzzing)")
-    print("usage : python3 tools/opendst.py <verbe> [arguments…]\n")
+    print("NeoST — pilotage externe déterministe par le mode serveur (exploration d'états, fuzzing)")
+    print("usage : python3 tools/drive.py <verbe> [arguments…]\n")
     for verb, _, summary, _ in MENU:
         print("  %-8s %s" % (verb, summary))
     print("\nexemples :")
     for verb, _, _, ex in MENU:
-        print("  opendst.py " + ex)
-    print("\nréférence : docs/OPENDST.md — protocole complet en § 5, démarrage en cinq commandes en tête.")
+        print("  drive.py " + ex)
+    print("\nréférence : docs/SERVER.md — protocole complet en § 5, démarrage en cinq commandes en tête.")
     print("binaire   : %s%s" % (HEADLESS, "" if os.path.exists(HEADLESS) else "  (ABSENT : cmake --build build)"))
 
 
@@ -76,11 +76,11 @@ def main(argv):
         return subprocess.call([HEADLESS] + rest + ["--server"])
     if verb == "compile":
         if len(rest) != 2:
-            sys.exit("usage : opendst.py compile \"SCRIPT\" SORTIE.bin")
+            sys.exit("usage : drive.py compile \"SCRIPT\" SORTIE.bin")
         return subprocess.call([HEADLESS, os.path.join(ROOT, "roms", "etos192fr.img"),
                                 "--joy-script", "0", rest[0], "--joy-script-compile", rest[1]])
     if verb == "doc":
-        print(os.path.join(ROOT, "docs", "OPENDST.md"))
+        print(os.path.join(ROOT, "docs", "SERVER.md"))
         print("§ 1 contrat de déterminisme · § 3 scripts joystick · § 4 sondes · § 5 serveur et")
         print("protocole · § 6 boucle · § 7 recette Rick Dangerous · § 8 pièges · § 9 oracle · § 10 outils")
         return 0

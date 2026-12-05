@@ -329,7 +329,7 @@ French.
 | [`docs/KIOSK.md`](docs/KIOSK.md) | Arcade cabinet mode, gamepad menu, Raspberry Pi |
 | [`docs/REFERENCE_LADDER.md`](docs/REFERENCE_LADDER.md) | What each test verdict is checked against, from real hardware down to self-snapshots |
 | [`docs/CASE_STUDIES.md`](docs/CASE_STUDIES.md) | Games and demos investigated — fixed or judged faithful — with the recipe |
-| [`docs/OPENDST.md`](docs/OPENDST.md) | Driving NeoST from an external program: `--server` protocol, memory probes, state-space exploration (Go-Explore), differential oracle against Hatari |
+| [`docs/SERVER.md`](docs/SERVER.md) | The `--server` mode: driving `neost-headless` from an external program (MCP server, test harness) over stdin/stdout — protocol, determinism contract, memory probes; state-space exploration and a differential oracle against Hatari |
 | [`TODO.md`](TODO.md) | What is left — game catalogue and per-subsystem roadmap |
 | [`CLAUDE.md`](CLAUDE.md) | Working method and sources of truth (also the map to everything else) |
 | [`docs/`](docs/) | Deep dives: cycle accuracy, Hatari divergences, headless oracle, reference software |

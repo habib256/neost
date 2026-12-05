@@ -73,7 +73,7 @@ retour sur cette machine.
 ⚠ Figer la graine ne rend PAS les deux timelines parallèles : le décalage NeoST↔Hatari
 **dérive** et saute à chaque chargement disque (mesuré sur Super Sprint, graine 1 : −7
 trames à la trame 600, −11 à 1000, −110 à 1500 ; le −200 à 2000 égale la demi-fenêtre
-utilisée et peut être un artefact d'ancre statique, cf. `docs/OPENDST.md` § 9). Cf. `docs/OPENDST.md` § 9.
+utilisée et peut être un artefact d'ancre statique, cf. `docs/SERVER.md` § 9). Cf. `docs/SERVER.md` § 9.
 
 ## Patchs TOS : ce qu'ils contournent (audit du 2026-11-04)
 

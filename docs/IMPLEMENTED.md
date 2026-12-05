@@ -1025,7 +1025,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   diagonales — sans quoi ni le tir ni la dynamite de Rick Dangerous ne sont exprimables),
   masque brut `[$88]`, répétition `TOKEN*N`, total borné à 10 M de trames. Un script
   fautif est refusé avant le boot au lieu d'être traduit en « neutre ».
-- **Pilotage externe déterministe** (headless, cf. `docs/OPENDST.md`) :
+- **Mode serveur et pilotage externe déterministe** (headless, cf. `docs/SERVER.md`) :
   `--probe NOM=ADR:LEN` (répétable, 1/2/4 octets big-endian), `--probe-every N`,
   `--hash-ram ADR:LEN` → une ligne `probe frame=… screen=<hash> ram=<hash> NOM=0x…` par
   échantillon sur **stdout** (les journaux restent sur stderr). Lecture `Bus::peek8` :
@@ -1038,11 +1038,11 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   `run`/`play`/`load`/`observe` répondent avec les champs d'observation : un rollout = UN
   aller-retour. Équivalence avec la boucle `--frames` vérifiée au palier `fast`
   (`tools/run_server_equiv.py`), verdict MUTATION-TESTÉ.
-- **Point d'entrée unique** `tools/opendst.py` (menu : `server`, `memdiff`, `explore`,
-  `oracle`, `compile`, `equiv`, `hatari`, `doc`) et **`tools/opendst_memdiff.py`** : trouver
+- **Point d'entrée unique** `tools/drive.py` (menu : `server`, `memdiff`, `explore`,
+  `oracle`, `compile`, `equiv`, `hatari`, `doc`) et **`tools/drive_memdiff.py`** : trouver
   les variables d'un jeu en RAM par diff d'états pilotés par le serveur (candidats = « change
   avec l'entrée » − « change avec le temps »), 512 Ko en 0,4 s. Spécification du protocole
-  serveur, indépendante du langage, dans `docs/OPENDST.md` § 5.
+  serveur, indépendante du langage, dans `docs/SERVER.md` § 5.
 - **Retour arrière** (`core/Rewind`, `rewind=`, Ctrl+Alt+R, 2026-11-11, **OFF par défaut**) : un état par seconde en mémoire (128 Mo), médias copiés quand leur génération change, fichier de disquette réécrit à l'instant visé. Refusé avec un disque dur ; une écriture STX ne se franchit pas. Bureau (128 Mo), web (bouton *Rewind*, 32 Mo, éteint par défaut) et Android (`REWIND`, 24 Mo, éteint par défaut). Jugé par `--rewind-test`.
 - **Save-states plus rapides** : CRC-32 par table (il était calculé bit à bit) et filet de
   `loadState` sérialisé sans CRC — reprise 21,6 → 3,9 ms, sauvegarde 10,2 → 2,6 ms
@@ -1075,11 +1075,11 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   états autonomes complétés à une borne ; souris au stick droit ; options v2. Shaders slang
   dans `packaging/libretro/shaders/`. Bancs `tools/run_libretro.py`, `tools/check_slang.py`
   (CI « Cœur libretro »). Détail et limites → `docs/LIBRETRO.md`, « Où en est le cœur ».
-- **Oracle différentiel NeoST↔Hatari** (`tools/opendst_oracle.py`) : le même script
+- **Oracle différentiel NeoST↔Hatari** (`tools/drive_oracle.py`) : le même script
   d'entrées rejoué des deux côtés, images comparées, décalage de boot mesuré en deux
   passes. Repose sur `tools/hatari_neost_oracle.patch` (script joystick daté par VBL +
   graine `HATARI_SEED`) et sur `--joy-script-compile`. Client Go-Explore d'exemple :
-  `tools/opendst_explore.py`.
+  `tools/drive_explore.py`.
 - **IRQ MIDI datées** : chargement TDR→TSR, fin RX hôte et retour de
   bouclage conservent leur échéance série jusqu’au front GPIP4 du MFP, même
   si le callback est servi en retard. Détecteur AER/DDR, ligne partagée clavier
@@ -2385,7 +2385,7 @@ Récits de passes entières ; le détail daté est au [`../CHANGELOG.md`](../CHA
     ([B] DP8390D § 10) ; NAT : cache DNS à 60 s ; modem : `+++` avec temps de garde.
   - **Machines** : adresse de la ROM lue dans son en-tête ; TOS TT/Falcon refusés ; `.STC`.
   - **Frontends et outils** : 12 tables clavier par pays ; `neost.cfg` sans variables
-    d'environnement ni chemins rognés ; options headless strictes ; serveur OpenDST pendant un
+    d'environnement ni chemins rognés ; options headless strictes ; mode serveur pendant un
     blit garé ; outils Python sans faux vert ; CI (rejeux, `hdiutil`, PGO Pi, smoke GEMDOS).
   Détail : [`../CHANGELOG.md`](../CHANGELOG.md), 2026-11-12.
 - **Bug hunt pré-release, 3ᵉ passe (2026-07-12, 5 agents parallèles) — suite complète verte** :

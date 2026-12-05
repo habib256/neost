@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # =============================================================================
-#  opendst_oracle.py — ORACLE DIFFÉRENTIEL : rejoue LE MÊME script d'entrées
+#  drive_oracle.py — ORACLE DIFFÉRENTIEL : rejoue LE MÊME script d'entrées
 #  sous NeoST et sous Hatari, et compare les images.
 #
 #  La propriété testée n'est pas « le jeu ne plante pas » mais :
 #      pour tout script d'entrées, NeoST ≡ Hatari.
 #  C'est la forme « property-based » du problème, et c'est ce qui transforme un
-#  explorateur d'états externe (cf. docs/OPENDST.md) en CHERCHEUR DE
+#  explorateur d'états externe (cf. docs/SERVER.md) en CHERCHEUR DE
 #  DIVERGENCES : chaque situation nouvelle qu'il atteint devient un point de
 #  comparaison gratuit contre la référence matérielle.
 #
