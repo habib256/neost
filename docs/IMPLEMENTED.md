@@ -727,7 +727,11 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   délai court ne touche NI le compteur NI l'échéance (seule la RECHARGE change, appliquée
   au prochain rechargement) ; réécrire la même valeur de TxCR ne redate pas le timer ;
   arrêter un délai FIGE le compteur courant (relisible, et le timer REPREND de là si
-  relancé sans réécrire TxDR — règle « < 1 unité → recharge » comprise) ; démarrer part
+  relancé sans réécrire TxDR ; 01 reste 01, sans la recharge anticipée d'Hatari, refusée
+  [B] et contredite par ST Connexion — `docs/HATARI_DIVERGENCES.md`) ; un décompte déjà
+  engagé par le prescaler (dernière horloge des timers) a lieu malgré l'arrêt, [D] RTL
+  MiSTery : une impulsion marche→arrêt de 12 cycles peut décompter (routine de sauvegarde
+  du MFP de ST Connexion, Punish Your Machine, débloquée le 2026-12-05) ; démarrer part
   du COMPTEUR (continuation), pas de la recharge. Lecture du compteur vivant : repli
   modulo la période quand l'échéance vient d'expirer mais n'est pas encore dispatchée
   (`Scheduler::rawCyclesUntil`, reste négatif sous-instruction) — le matériel a déjà

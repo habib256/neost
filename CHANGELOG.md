@@ -1,5 +1,29 @@
 # Changelog — NeoST
 
+## 2026-12-05 — MFP : décompte engagé à l'arrêt ; ST Connexion débloqué, Obnoxious réduite
+
+- **Punish Your Machine, écran ST Connexion** (F8 du menu HELP) : noir définitif, il s'affiche
+  et égale Hatari au pixel. Sa routine de sauvegarde du MFP (`$4F50`) pulse Timer A (TACR=1 puis
+  0 à 12 cycles) jusqu'à lire 01 ; chez NeoST l'arrêt annulait toujours le décompte. Correction
+  `Mfp::storeStoppedCounter` (`tickLatched`) : un arrêt tombé entre le basculement du prescaler
+  (div-ième front) et le décompte (front suivant) n'annule pas ce décompte, à 01 il recharge et
+  produit la fin de comptage. [D] RTL MiSTery `atarist/mfp_timer.v:119,145-177,202 @ a00deb5` ;
+  [B] MC68901 janv. 1984 § 5.1.1 pour la recharge ; [C] contrat de la routine ; [F] MiSTery laisse
+  00 à 01. Les dates d'un timer qui court ne changent pas. Plage essayée : avance du premier
+  décompte 0 → noir, 1, 2, div − 1 → l'écran ; la correction vaut la borne basse.
+- **La règle d'arrêt d'Hatari reste refusée**, et le titre qu'il cite pour elle la contredit :
+  avec un départ qui décompte, elle bloque ST Connexion (`docs/HATARI_DIVERGENCES.md`).
+- **Obnoxious** : balayage sans lanceur (48 délais, 8 graines) : 15 gels sur 56 avant, 6 après
+  (10,7 %). Hatari @ `36a8acf0` passe le cas fatal par sa règle refusée ; le 984 du DSP est une
+  constante du programme DSP ; le lanceur du banc reste.
+- **Accès au MFP du Falcon, chiffrés et non appliqués** : [B] schéma rév. A f. 2-3, [B] Service
+  Guide C303062-001 § 2.1.5.4 et 2.1.8.2, [C] équations des GAL U63/U68 (R. Czuba 1997) : DSACK1
+  = DTACK · AS retardé de deux fronts, sans registre ; cycle d'E/S de 4 horloges au moins
+  (confirme le modèle) ; un accès MFP vaudrait ~5 à 12 horloges et non 12. Trois documents
+  ajoutés à `tools/setup_silicon_refs.sh`.
+- Étalon `punish_your_machine_stcnx` (`ref_kind` hatari) ; `run_etalons.py` apprend `disk_at`
+  (changement de disquette daté). Selftest `mfp-pulse` : boucle de ST Connexion en puce nue.
+
 ## 2026-12-05 — Obnoxious tranchée, remise fiea du 68030, Audio In au banc, TT-RAM partout
 
 - **Obnoxious (Inter) : une course de la démo, prouvée et chiffrée.** Elle écrit TDDR pendant

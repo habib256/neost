@@ -147,15 +147,39 @@ vecteur parasite `$60` qu'Hatari laisse en TODO.
   départ frais, avant que le prescaler n'attaque. `mfp_poll` (snapshot) recalé : 352 px sur
   25 lignes, toutes TADR = ancien + 1, IPRA inchangé, dont les deux lignes qui relisaient $00
   (y = 51 et 100) et relisent $01. Test : `testMfpTimerLiveRead` (selftest).
-- **Arrêt dans le dernier intervalle de prescaler** · voulu [B] · basse · 2026-11-10 —
-  `Mfp::storeStoppedCounter` (`Mfp.cpp:841`) conserve 1 à l'arrêt au lieu de recharger.
+- **Arrêt dans le dernier intervalle de prescaler** · voulu [B], titre à l'appui · moyenne ·
+  2026-11-10, complété le 2026-12-05 — `Mfp::storeStoppedCounter` (`Mfp.cpp:954`) conserve 1
+  à l'arrêt au lieu de recharger.
   [B] *MC68901 Advance Information*, janv. 1984, § 5.1.1 p. 5-1 et Fig. 5-3 p. 5-6/5-7
   (`MC68901_Jan84.pdf`, SHA-256 `5441a092…`) : le compteur reste à 01 jusqu'à l'impulsion
   suivante ; l'arrêt inhibe le comptage et perd seulement le résidu du prescaler. Hatari
-  `mfp.c:1563-1577,1606-1620 @ f0736b24` force la recharge. Garde :
+  `mfp.c:1645-1657 @ 36a8acf0` (`MFP_ReadTimer_CD`, même règle dans `MFP_ReadTimer_AB`)
+  recharge depuis TxDR tout timer arrêté dans son dernier intervalle (commits `be1be10e`,
+  2008, « Froggies Over The Fence », alors à 256, et `621ffc94`, 2025, « ST Connexion demos to
+  save/restore MFP state »). **Le titre cité contredit la règle** : la routine de sauvegarde
+  du MFP de ST Connexion (Punish Your Machine, écran F8 du menu HELP, `$4F50`) pulse Timer A
+  (TACR=1 puis 0 à 12 cycles, relire TADR jusqu'à 01, puis une impulsion de plus pour lire la
+  recharge). Avec un départ qui laisse un décompte dans l'impulsion, elle passe avec l'arrêt
+  littéral et se **bloque** avec la règle d'Hatari (à 2→1 le compteur s'arrête à 01 dans son
+  dernier intervalle, la règle le recharge, 01 n'est jamais lu) : essai NeoST du 2026-12-05.
+  Chez Hatari l'impulsion dure exactement une période de prescaler et la règle ne joue qu'au
+  dernier pas : elle imite le décompte qu'un vrai 68901 fait pendant une impulsion courte.
+  Ce décompte est modélisé à part (« Décompte engagé à l'arrêt », ci-dessous). Froggies Over
+  The Fence : disquettes absentes de ce poste, non rejoué. Garde :
   `tests/mfp_pulse_logic.cpp`, quatre timers, quatre dates avant expiration, lecture, arrêt,
-  attente arrêté et reprise (64 assertions ; arrêt et reprise échouaient avant). Pas une
-  capture sur machine ; la phase électrique reste hors de ce test de puce nue.
+  attente arrêté et reprise (64 assertions ; arrêt et reprise échouaient avant), et la boucle
+  de ST Connexion en puce nue. Pas une capture sur machine.
+- **Décompte engagé à l'arrêt** · [D] RTL · moyenne · 2026-12-05 — `Mfp::storeStoppedCounter`
+  (`tickLatched`, arrêt par TxCR = 0) : un arrêt dans la dernière horloge des timers avant un
+  décompte n'annule pas ce décompte ; à 01, recharge et fin de comptage. [D] RTL MiSTery
+  `atarist/mfp_timer.v:119,145-177,202 @ a00deb5` : `timer_tick` bascule au div-ième front, le
+  décompte a lieu au front suivant, `delay_mode` reste vrai à l'arrêt. Hatari n'a pas ce
+  mécanisme : il date le départ du timer en arrière (`pending_cyc`, trace `mfp_start` de la
+  boucle de ST Connexion : chaque impulsion de 12 cycles y décompte exactement un). Les dates
+  d'un timer qui court ne changent pas. [F] à 01 : MiSTery (l. 122-124, « from Hatari ») laisse
+  00 sans recharge ; NeoST suit la fiche § 5.1.1 (recharge). [C] contrat : la boucle `$4F50`
+  exige qu'une impulsion de 3,68 horloges des timers (/4) décompte au moins parfois ; avant,
+  écran noir définitif. Tranché par : une mesure d'impulsions courtes sur un 68901.
 - **Élection par priorité fixe** · voulu [B] · moyenne · 2026-11-10 — MC68901 janv. 1984
   § 3.1 et § 3.1.1 p. 3-1, MK68901 p. 9 : seule la priorité fixe choisit le canal.
   `Mfp::checkPendingInterrupts` (`Mfp.cpp:1465`) la suit ; le front IRQ reste daté de la plus
