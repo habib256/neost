@@ -396,6 +396,9 @@ void loadCopyProgram(Dsp56001& d) {
     };
     uint16_t at = 0;
     for (uint32_t w : prog) d.poke(Dsp56001::P, at++, w);
+    // PCC : broches du SSI, PC4 en E/S (demande de handshake) ; sans elles le SSI reste en
+    // reset individuel ([B] UM § 11.3.5).
+    d.poke(Dsp56001::X, 0xffe1, 0x1e8);
 }
 
 void testDspLink() {
@@ -528,6 +531,7 @@ void testDspHandshakeLazy() {
     Bench h;
     Dsp56001 d;
     d.skipBootstrap();
+    d.poke(Dsp56001::X, 0xffe1, 0x1e8);   // PCC : SSI, PC4 en E/S (handshake)
     const uint32_t prog[] = {
         enc::movepImm(0x2c), 0x004000,          // CRA : WL 16 bits
         enc::movepImm(0x2d), 0x003000,          // CRB : TE + RE
@@ -571,6 +575,7 @@ void testDspHandshakeHeld() {
     Bench h;
     Dsp56001 d;
     d.skipBootstrap();
+    d.poke(Dsp56001::X, 0xffe1, 0x1e8);   // PCC : SSI, PC4 en E/S (handshake)
     constexpr uint32_t bclrPd4 = 0x0a8000 | 0x25 << 8 | 4;      // bclr #4,x:$ffe5
     const uint32_t prog[] = {
         enc::movepImm(0x2c), 0x004000,          // 0 : CRA : WL 16 bits
@@ -615,6 +620,7 @@ void testDspHandshakeFirstWord() {
         Bench h;
         Dsp56001 d;
         d.skipBootstrap();
+    d.poke(Dsp56001::X, 0xffe1, 0x1e8);   // PCC : SSI, PC4 en E/S (handshake)
         constexpr uint32_t bsetPd4 = 0x0a8000 | 0x25 << 8 | 0x20 | 4;   // bset #4,x:$ffe5
         constexpr uint32_t bclrPd4 = 0x0a8000 | 0x25 << 8 | 4;          // bclr #4,x:$ffe5
         const uint32_t prog[] = {

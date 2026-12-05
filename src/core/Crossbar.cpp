@@ -259,6 +259,9 @@ bool Crossbar::sourceNeedsClock(Source s) const {
 
 void Crossbar::reconfigure() {
     static constexpr Clock kClk[3] = {Clock::Mhz25, Clock::Mhz32, Clock::External};
+    // Sorties de la matrice vers le SSI : en haute impédance si la liaison est débranchée
+    // ([B] Toolkit Sound.6 dsptristate, Hardware.28) ; le DSP peut alors prendre son horloge.
+    if (dsp_) dsp_->ssiMatrixDrives(dspXmitConnected(), dspRecvConnected());
     for (unsigned i = 0; i < 3; ++i) {
         Domain& d = dom_[i];
         unsigned words = 0;

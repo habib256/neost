@@ -64,6 +64,12 @@ les limites dans [`docs/TT_BRINGUP.md`](docs/TT_BRINGUP.md) et
   mot passe, comme avant (`dsp.ssi_re_set_mid_word`) ; le prendre au début aussi bloquait
   Chaos A.D. sur l'écran « intel » à la trame 6000 (bascules isolées : seule celle-ci
   rétablit l'empreinte). Format d'état **v86**.
+- **SSI : reset individuel et horloge interne** ([B] UM § 11.3.5 p. 11-88, tableaux 11-8 et
+  11-9, § 11.3.2.2.5-6) : sans broche du SSI dans PCC (bits 3-8), le SSI ne transfère rien ;
+  avec SCKD = 1 et la matrice débranchée (`dsptristate`, [B] Toolkit Hardware.28), le DSP
+  cadence lui-même ses mots (fosc / (4 × (7 PSR + 1) × (PM + 1)) par bit, WL bits, DC + 1
+  mots, synchro interne par SCD2). Aucun titre du corpus ne pose SCKD ; tous déclarent leurs
+  broches avant d'émettre (corpus rejoué, sonde temporaire). Format d'état **v87**.
 
 ## 2026-12-05 — DSP56001 : erreurs du SSI d'après le manuel, rustine d'Hatari retirée
 

@@ -2449,6 +2449,11 @@ différentiel `tools/dsp_lockstep` (les écarts y sont neutralisés un par un).
   `Dsp56001::ssiRxWordStart`) ; Hatari (`dsp_core.c:763-777` @ 36a8acf0) lit RE à la fin et
   met RX à 0. Mode à la demande sans donnée : rien n'est émis (STD en haute impédance) ;
   Hatari réémet TX.
+- **[DSP16] Reset individuel du SSI et horloge interne** · [B] UM § 11.3.5 p. 11-88, tableau
+  11-8 p. 11-89, tableau 11-9 p. 11-92, § 11.3.2.2.6 — basse · 2026-12-05. PCC 3-8 à 0 : SSI
+  en reset individuel ; SCKD = 1, matrice débranchée : horloge interne (PSR, PM, WL, DC, SCD2).
+  Hatari (`dsp_core.c` @ 36a8acf0) ignore PCC pour le SSI et ne lit pas SCKD (`crb_src_clock`
+  stocké seulement) : sans la matrice, son SSI n'avance pas.
 
 ### Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc
 

@@ -133,6 +133,11 @@ struct Dsp56001::Core {
         // NeoST (v86) : récepteur au début du mot en cours : 0 = début inconnu (horloge gatée),
         // 1 = coupé, 2 = en service (RE échantillonné au début du mot, ssiRxWordStart).
         uint16_t rxLatch;
+        // NeoST (v87) : horloge interne (SCKD = 1, broches non pilotées par la matrice) :
+        // prochaine frontière de mot en cycles DSP (kSciNever = arrêtée), créneau du mot en
+        // cours dans la trame, mot en cours (0/1) ; broches pilotées par la matrice.
+        uint64_t intNext;
+        uint16_t intSlot, intWord, matrixTx, matrixRx;
     };
 
     // Tout l'état sérialisé. Les champs gardent les noms de dsp_core_t (Hatari).
@@ -287,6 +292,17 @@ struct Dsp56001::Core {
     uint32_t ssiReadSr();
     void ssiResetFlags();
     void ssiRxWordStart(bool frame);
+    bool ssiPinsActive() const { return (S.periph[dsp56k::DSP_SPACE_X][dsp56k::DSP_PCC] & 0x1f8) != 0; }
+    void ssiIndividualReset();
+    void ssiPccChanged(uint32_t oldPcc);
+    uint64_t ssiBitCycles() const;
+    void ssiIntSchedule();
+    void ssiIntRun();
+    uint64_t periphNext() const { return S.sci.next < S.ssi.intNext ? S.sci.next : S.ssi.intNext; }
+    void periphRun() {
+        if (S.cycles >= S.sci.next) sciRun();
+        if (S.cycles >= S.ssi.intNext) ssiIntRun();
+    }
     void ssiClearSeqAccess(uint32_t reg, bool write);
 
     // ---- Dsp56001Sci.cpp : SCI (UM § 11.2) ----

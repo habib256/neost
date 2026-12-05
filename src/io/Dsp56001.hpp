@@ -107,6 +107,11 @@ public:
     // échantillonné ici ([B] UM § 11.3.2.2.13). Sans cet appel (horloge gatée du handshake),
     // RE est lu à la fin du mot.
     void ssiRxWordStart(bool frame);
+    // La matrice pilote-t-elle les broches d'horloge et de synchro du SSI ? `tx` : SCK et
+    // SC2 (émission du DSP branchée, $FF8930 bit 7) ; `rx` : SC0 et SC1 (réception branchée,
+    // $FF8932 bit 7). [B] Toolkit Sound.6 (dsptristate) et Hardware.28 : sinon les sorties de
+    // la matrice vers le DSP sont en haute impédance, le SSI peut fournir sa propre horloge.
+    void ssiMatrixDrives(bool tx, bool rx);
     uint32_t ssiTransmit();                   // horloge émission : rend le mot émis
     // Bit posé dans le mot rendu par ssiTransmit quand le créneau est désactivé (TSR écrit) :
     // la broche STD est en haute impédance, ce qu'elle porte dépend de la carte.

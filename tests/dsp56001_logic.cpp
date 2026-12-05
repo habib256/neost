@@ -659,6 +659,7 @@ struct Link final : DspSsiLink {
 
 void testSsi() {
     Fresh f; Dsp56001& d = f.d;
+        d.poke(Dsp56001::X, 0xffe1, 0x1f8);   // PCC : broches du SSI (hors reset individuel)
     Link link;
     d.attachSsi(&link);
     load(d, {
@@ -708,6 +709,7 @@ void testSsiErrors() {
     {   // 1. Débordement en scrutation : le second mot est perdu, RX garde le premier ;
         // lire RX seul n'efface pas ROE, SSISR puis RX l'efface.
         Fresh f; Dsp56001& d = f.d;
+        d.poke(Dsp56001::X, 0xffe1, 0x1f8);   // PCC : broches du SSI (hors reset individuel)
         load(d, {enc::movepImm(0x2c), 0x004000, enc::movepImm(0x2d), 0x002000,   // WL 16, RE
                  enc::movepReg(false, X1, RXTX),      // 4 : RX seul
                  enc::movepReg(false, Y0, SSISR),     // 5 : SSISR
@@ -729,6 +731,7 @@ void testSsiErrors() {
     }
     {   // 2. Réception avec exception : vecteur P:$000E, pas P:$000C.
         Fresh f; Dsp56001& d = f.d;
+        d.poke(Dsp56001::X, 0xffe1, 0x1f8);   // PCC : broches du SSI (hors reset individuel)
         const int n = main40(d, 0x004000, 0x00a000);                       // RIE, RE
         load(d, {enc::movepReg(false, X0, RXTX), enc::NOP}, 0x0c);
         load(d, {enc::movepReg(false, Y0, SSISR), enc::movepReg(false, Y1, RXTX)}, 0x0e);
@@ -748,6 +751,7 @@ void testSsiErrors() {
     {   // 3. Sous-alimentation : TUE, mot précédent réémis, vecteur P:$0012 ; TX écrit
         // après SSISR efface TUE.
         Fresh f; Dsp56001& d = f.d;
+        d.poke(Dsp56001::X, 0xffe1, 0x1f8);   // PCC : broches du SSI (hors reset individuel)
         const int n = main40(d, 0x004000, 0x005000, {enc::movepImm(0x2f), 0x111100});   // TX, puis TIE TE
         load(d, {enc::movepReg(true, X0, RXTX), enc::NOP}, 0x10);
         load(d, {enc::movepReg(false, Y0, SSISR), enc::movepReg(true, X1, RXTX)}, 0x12);
@@ -767,6 +771,7 @@ void testSsiErrors() {
     }
     {   // 4. Scrutation : TX écrit sans lire SSISR n'efface pas TUE ; TSR après SSISR, si.
         Fresh f; Dsp56001& d = f.d;
+        d.poke(Dsp56001::X, 0xffe1, 0x1f8);   // PCC : broches du SSI (hors reset individuel)
         load(d, {enc::movepImm(0x2c), 0x004000, enc::movepImm(RXTX), 0x111100,
                  enc::movepImm(0x2d), 0x001000,                                  // TE
                  enc::movepImm(RXTX), 0x222200,      // 6 : TX sans SSISR
@@ -787,6 +792,7 @@ void testSsiErrors() {
     {   // 5. Demande en NIVEAU : TDE à 1 depuis le reset, TIE posé → interruption tout de
         // suite, sans attendre un créneau (UM § 11.3.2.2.14, § 8.2.5).
         Fresh f; Dsp56001& d = f.d;
+        d.poke(Dsp56001::X, 0xffe1, 0x1f8);   // PCC : broches du SSI (hors reset individuel)
         const int n = main40(d, 0x004000, 0x005000);                      // TIE, TE, sans TX
         load(d, {enc::movepReg(true, X0, RXTX), enc::NOP}, 0x10);
         d.setReg(X0, 0x444400);
@@ -799,6 +805,7 @@ void testSsiErrors() {
     {   // 6. TE = 0 : rien ne passe au registre à décalage, TDE ne remonte pas (UM
         // § 11.3.2.2.12) ; RE = 0 : ni RX ni RDF (§ 11.3.2.2.13).
         Fresh f; Dsp56001& d = f.d;
+        d.poke(Dsp56001::X, 0xffe1, 0x1f8);   // PCC : broches du SSI (hors reset individuel)
         load(d, {enc::movepImm(0x2c), 0x004000, enc::movepImm(RXTX), 0x555500, enc::jmp(4)});
         d.step(); d.step();
         d.ssiTxFrameSync(true);
@@ -813,6 +820,7 @@ void testSsiErrors() {
         // rien ne part (§ 11.3.7.4.1 : « data driven ») : STD en haute impédance. Avant le
         // 2026-12-05, TX était réémis.
         Fresh f; Dsp56001& d = f.d;
+        d.poke(Dsp56001::X, 0xffe1, 0x1f8);   // PCC : broches du SSI (hors reset individuel)
         load(d, {enc::movepImm(0x2c), 0x004000, enc::movepImm(RXTX), 0x777700,
                  enc::movepImm(0x2d), 0x001800, enc::jmp(6)});                  // TE, MOD
         for (int i = 0; i < 3; ++i) d.step();
@@ -826,6 +834,7 @@ void testSsiErrors() {
     {   // 7b. Sous-alimentation juste après un créneau TSR : TX, toujours là, repart (UM
         // § 11.3.2.3.5 « still present in the TX », § 11.3.2.3.13 : TSR n'écrit pas TX).
         Fresh f; Dsp56001& d = f.d;
+        d.poke(Dsp56001::X, 0xffe1, 0x1f8);   // PCC : broches du SSI (hors reset individuel)
         load(d, {enc::movepImm(0x2c), 0x004000, enc::movepImm(RXTX), 0x111100,
                  enc::movepImm(0x2d), 0x001000,                                  // TE
                  enc::movepImm(SSISR), 0x000000,     // 6 : TSR
@@ -842,6 +851,7 @@ void testSsiErrors() {
         // remainder of the word will be shifted in and transferred »). Avant le 2026-12-05,
         // RE était lu à la fin du mot : le mot était perdu.
         Fresh f; Dsp56001& d = f.d;
+        d.poke(Dsp56001::X, 0xffe1, 0x1f8);   // PCC : broches du SSI (hors reset individuel)
         load(d, {enc::movepImm(0x2c), 0x004000, enc::movepImm(0x2d), 0x002000,   // RE
                  enc::movepImm(0x2d), 0x000000,                                  // 4 : RE à 0
                  enc::movepReg(false, X1, RXTX),                                 // 6 : RX
@@ -856,6 +866,7 @@ void testSsiErrors() {
         check("SSI : RE effacé en cours de mot, RX", d.reg(X1), 0x123400);
         // Mot commencé RE à 0, RE posé pendant le mot : [F] gardé (Chaos A.D.), le mot passe.
         Fresh g; Dsp56001& e = g.d;
+        e.poke(Dsp56001::X, 0xffe1, 0x1f8);
         load(e, {enc::movepImm(0x2c), 0x004000, enc::movepImm(0x2d), 0x002000,
                  enc::movepReg(false, X1, RXTX), enc::jmp(5)});
         e.step();
@@ -869,6 +880,7 @@ void testSsiErrors() {
     }
     {   // 8. Reprise d'état entre les deux moitiés de la séquence d'effacement de ROE.
         Fresh f; Dsp56001& d = f.d;
+        d.poke(Dsp56001::X, 0xffe1, 0x1f8);   // PCC : broches du SSI (hors reset individuel)
         load(d, {enc::movepImm(0x2c), 0x004000, enc::movepImm(0x2d), 0x002000,
                  enc::movepReg(false, Y0, SSISR), enc::movepReg(false, Y1, RXTX), enc::jmp(6)});
         d.step(); d.step();
@@ -886,6 +898,91 @@ void testSsiErrors() {
         e.step();                              // RX
         check("SSI état : séquence d'effacement de ROE gardée", bit(e, ROE), 0);
         check("SSI état : RX relu", e.reg(Y1), 0x111100);
+    }
+}
+
+// ---- SSI : reset individuel par PCC et horloge interne -----------------------------------
+// [B] DSP56000/DSP56001 UM 1990 § 11.3.5 p. 11-88 et tableau 11-8 p. 11-89 (reset individuel :
+// PCC 3-8 à 0, plus d'activité série, SSISR à TDE seul, CRA et CRB gardés) ; § 11.3.2.1.1-4,
+// tableau 11-9 p. 11-92 (BPS = fosc / (4 × (7 PSR + 1) × (PM + 1))) ; § 11.3.2.2.6 (SCKD).
+void testSsiPccAndClock() {
+    constexpr int RXTX = 0x2f;
+    {   // 1. Reset individuel : sans broche du SSI dans PCC, rien ne passe ; PCC posé, si.
+        Fresh f; Dsp56001& d = f.d;
+        load(d, {enc::movepImm(0x2c), 0x004000, enc::movepImm(RXTX), 0x123400,
+                 enc::movepImm(0x2d), 0x001000,                                  // TE
+                 enc::movepImm(0x21), 0x0001f8,                                  // 6 : PCC
+                 enc::movepImm(0x21), 0x000000,                                  // 8 : PCC à 0
+                 enc::jmp(10)});
+        for (int i = 0; i < 3; ++i) d.step();
+        d.ssiTxFrameSync(true);
+        check("SSI reset individuel : rien n'est émis", d.ssiTransmit(), uint64_t(Dsp56001::kSsiHighZ));
+        check("SSI reset individuel : TFS reste à 0", (d.peek(Dsp56001::X, 0xffee) >> 2) & 1, 0);
+        d.step();                                    // PCC = $1F8
+        d.ssiTxFrameSync(true);
+        check("SSI hors reset individuel : TX émis", d.ssiTransmit(), 0x1234);
+        d.step();                                    // PCC = 0 : reset individuel
+        check("SSI reset individuel : SSISR = TDE seul", d.peek(Dsp56001::X, 0xffee) & 0xff, 0x40);
+        check("SSI reset individuel : CRB gardé", d.peek(Dsp56001::X, 0xffed), 0x001000);
+    }
+    // Programme commun : compteur d'interruptions d'émission (r7 += 1 à chaque mot), CRA et
+    // CRB donnés, IPR niveau 2, masque à 0.
+    auto counter = [](Dsp56001& d, uint32_t cra, uint32_t crb) {
+        load(d, {enc::jmp(0x40)});
+        load(d, {enc::movepReg(true, 0x17, RXTX), 0x205f00}, 0x10);   // movep r7,x:TX ; move (r7)+
+        std::vector<uint32_t> m = {0x67f400, 0x000000,                // move #0,r7
+                                   enc::movepImm(0x21), 0x0001f8, enc::movepImm(0x2c), cra,
+                                   enc::movepImm(0x2d), crb, enc::movepImm(0x3f), 0x003000,
+                                   enc::andi(0, 0xfc)};
+        m.push_back(enc::jmp(int(0x40 + m.size())));
+        uint16_t at = 0x40;
+        for (uint32_t w : m) d.poke(Dsp56001::P, at++, w);
+    };
+    {   // 2. Horloge interne, mode réseau, 2 créneaux, 16 bits, PM = 1 : un mot toutes les
+        // 16 × 4 × 2 = 128 périodes ; synchro de trame interne (SCD2).
+        Fresh f; Dsp56001& d = f.d;
+        counter(d, 0x004101, 0x005830);              // CRA : WL 16, DC 1, PM 1 ; CRB : TIE TE MOD SCKD SCD2
+        d.runUntil(100 + 128 * 100);
+        const uint32_t n = d.reg(0x17);
+        check("SSI horloge interne : un mot par 128 cycles (fosc / 8, 16 bits)", n >= 99 && n <= 102, 1);
+        if (n < 99 || n > 102) std::printf("    mots %u\n", n);
+        check("SSI horloge interne : ni TUE ni ROE", (d.peek(Dsp56001::X, 0xffee) >> 4) & 3, 0);
+    }
+    {   // 3. PSR = 1 : diviseur × 8 ; mode normal, DC = 3 : un transfert tous les 4 mots.
+        Fresh f; Dsp56001& d = f.d;
+        counter(d, 0x00c300, 0x005030);              // CRA : PSR, WL 16, DC 3, PM 0 ; CRB : TIE TE SCKD SCD2
+        d.runUntil(100 + 16 * 32 * 4 * 20);
+        const uint32_t n = d.reg(0x17);
+        check("SSI horloge interne : PSR × 8, mode normal 1 mot sur 4", n >= 19 && n <= 22, 1);
+        if (n < 19 || n > 22) std::printf("    mots %u\n", n);
+    }
+    {   // 4. SCKD = 0 sans matrice : aucune horloge, une seule demande (TDE du reset).
+        Fresh f; Dsp56001& d = f.d;
+        counter(d, 0x004101, 0x005810);
+        d.runUntil(100 + 128 * 100);
+        check("SSI sans horloge (SCKD = 0, matrice débranchée) : une seule demande", d.reg(0x17), 1);
+    }
+    {   // 5. SCKD = 1 mais la matrice pilote SCK (DSP branché) : horloge de la matrice seule.
+        Fresh f; Dsp56001& d = f.d;
+        d.ssiMatrixDrives(true, true);
+        counter(d, 0x004101, 0x005830);
+        d.runUntil(100 + 128 * 100);
+        check("SSI : matrice branchée, pas d'horloge interne", d.reg(0x17), 1);
+    }
+    {   // 6. Reprise d'état en pleine horloge interne : même compte que sans reprise.
+        Fresh f; Dsp56001& d = f.d;
+        counter(d, 0x004101, 0x005830);
+        d.runUntil(100 + 128 * 50 + 37);
+        std::vector<uint8_t> blob;
+        StateArchive saver = StateArchive::saver(blob);
+        d.serialize(saver);
+        Dsp56001 e;
+        StateArchive loader = StateArchive::loader(blob.data(), blob.size());
+        e.serialize(loader);
+        check("SSI horloge interne, état : relu", loader.ok() && loader.consumed(), 1);
+        d.runUntil(100 + 128 * 100);
+        e.runUntil(100 + 128 * 100);
+        check("SSI horloge interne, état : même compte", e.reg(0x17), d.reg(0x17));
     }
 }
 
@@ -1518,6 +1615,7 @@ int testDsp56001() {
     testHostPort();
     testSsi();
     testSsiErrors();
+    testSsiPccAndClock();
     testRoms();
     testDisasm();
     testSerialize();

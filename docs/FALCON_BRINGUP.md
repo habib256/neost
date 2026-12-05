@@ -293,6 +293,15 @@ Horloges :
   en cours de mot, sur lequel le manuel se tait : le mot passe, comme avant (`dsp.ssi_re_set_mid_word`) —
   le lire au début aussi bloquait Chaos A.D. sur l'écran « intel » (trame 6000), qui pose et
   coupe RE à chaque VBL autour d'un flux DMA → DSP.
+- SSI, reset individuel et horloge interne (2026-12-05, [B] UM § 11.3.4-11.3.5 p. 11-88,
+  tableau 11-8, § 11.3.2.1, tableau 11-9 p. 11-92, § 11.3.2.2.5-6) : tant qu'aucune broche du
+  SSI n'est déclarée dans PCC (bits 3-8), le SSI est en reset individuel (aucun transfert,
+  SSISR = TDE, CRA et CRB gardés). Le DSP ne fournit son horloge (SCKD = 1) que si la matrice ne
+  pilote pas ses broches : émission débranchée par `dsptristate` ($FF8930 bit 7 = 0, [B]
+  Toolkit Hardware.28 et Sound.6). Bit à fosc / (4 × (7 PSR + 1) × (PM + 1)), mots de WL bits,
+  trames de DC + 1 mots, synchro interne si SCD2 = 1, réception synchrone sur SRD tiré à la
+  masse. Aucun titre du corpus ne pose SCKD (valeurs de CRB relevées : $5800, $5A00, $F800,
+  $7808, $6808, $2808, $4A00, $1610, $0800). Selftest `testSsiPccAndClock`.
 - Handshake DMA → DSP à 32 MHz : mots décalés de deux bits ([D] Hatari, lecteur MPEG de
   nocrew) dès que la liaison est établie, et premier mot absorbé (2026-12-05, [C] Lockup :
   le premier mot lu est la durée de son morceau, `$582F`, soit `(w0 << 2) | (w1 >> 14)`).
