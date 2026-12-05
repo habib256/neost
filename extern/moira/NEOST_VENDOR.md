@@ -409,7 +409,7 @@ restes relevés à sa relecture :
 - JSR, BSR et RTD (cœur `C68020`) passent par `fullPrefetchAt` : un défaut sur les deux
   premiers mots de la cible est pris après l'instruction (PC = cible, adresse de retour
   empilée, `BusError::atTarget`), comme RTE, RTS, JMP, BRA, Bcc, DBcc. `jumpToVector`
-  (cœurs autres que 68000) pose `atTarget` quand le premier ou le second mot du
+  (modèles 68030 seuls ; le `try` est dans la branche des cœurs autres que 68000) pose `atTarget` quand le premier ou le second mot du
   gestionnaire faute : la trame de l'exception reste sur la pile, le SR est celui du
   superviseur, le PC empilé celui du gestionnaire. Avant : registres d'avant l'instruction
   (JSR, BSR, RTD, TRAP refaits après le RTE) ou, pour une interruption, PC de l'instruction
