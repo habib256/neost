@@ -92,8 +92,9 @@ def etalon_scenarios() -> list[Scenario]:
             rom = e.get("rom", "roms/etos192us.img")
             if not (E.ROOT / rom).exists():
                 return f"skip: ROM absente ({rom})"
-            if e.get("disk") and not E.ensure_disk(e):
-                return f"skip: disque absent ({e['disk']})"
+            absent = E.missing_disk(e) if E.uses_media(e) else None
+            if absent:
+                return f"skip: disque absent ({absent})"
             return E.headless_cmd(e)
         # Identifiant nu : compatible avec les références enregistrées avant les suites.
         out.append(Scenario(e["id"], build))

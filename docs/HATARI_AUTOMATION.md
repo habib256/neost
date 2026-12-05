@@ -258,7 +258,10 @@ de `spec512_bands` reste un authentique oracle Hatari (elle porte sa LED disquet
 prouve ce qu'elle prouve — un jour, sur un run donné, NeoST a rendu cette image AU PIXEL
 comme Hatari — mais elle ne se régénère pas. Le manifeste le déclare
 (`oracle_check: false` + `oracle_check_note`, obligatoire) et `--oracle-check` la saute
-**en la nommant**.
+**en la nommant** ; `--oracle` la laisse aussi intacte, le dit, et compare quand même
+NeoST à la référence commise. Un étalon à changement de disquette (`disk_at`) est
+écarté de la même façon sans déclaration : `hatari_oracle.sh` ne prend qu'une
+disquette, sa capture resterait sur le disque A (`oracle_blocker`, `run_etalons.py`).
 **Résolu le même jour, dans le programme** : la séquence vit dans le handler de VBL et le
 programme attend en `stop #$2300` — latence d'exception FIXE, là où une boucle de scrutation
 (ou un `bra.s` d'attente) prend l'interruption à une frontière d'instruction. Deux runs Hatari
