@@ -133,10 +133,90 @@ void testFalconCacheCase() {
     expect(d[2] == 3, "Falcon caches : BRA.B = 6 horloges", d[2]);
 }
 
+void testFalconOperands() {
+    // Deux opérandes consécutifs en mémoire restent deux transferts : chacun a ses deux
+    // horloges de table, la suite d'un opérande (second mot d'un mot long sur le port de
+    // 16 bits) n'en a aucune. [B] MC68030 UM 3e éd. § 7.2.3, tableau 7-6 (cycles par
+    // opérande selon le port) et § 11.6 (deux horloges par lecture dans la table).
+    // Falcon 16 MHz, caches coupés, données en ST-RAM (4 horloges par cycle).
+    Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
+    m.bus.rom = romWith({
+        0x46FC, 0x2700,                     // E00030 move #$2700,sr
+        0x11FC, 0x0021, 0x8007,             // E00034 move.b #$21,$ffff8007.w (16 MHz)
+        0x41F8, 0x1000,                     // E0003A lea $1000.w,a0
+        0x43F8, 0x2000,                     // E0003E lea $2000.w,a1
+        0x4E71,                             // E00042 nop
+        0xB148, 0xB148,                     // E00044 cmpm.w (a0)+,(a0)+ (deux fois)
+        0xB149, 0xB149,                     // E00048 cmpm.w (a1)+,(a0)+ (deux fois)
+        0x4CD0, 0x0003,                     // E0004C movem.l (a0),d0-d1
+        0x4CD0, 0x0007,                     // E00050 movem.l (a0),d0-d2
+        0x4C90, 0x0003,                     // E00054 movem.w (a0),d0-d1
+        0x4C90, 0x0007,                     // E00058 movem.w (a0),d0-d2
+        0x60FE,                             // E0005C bra *
+    });
+    m.bus.romBase = 0xE00000;
+    m.freezeHostClocks();
+    m.reset();
+    stepTimes(m, 5);
+    const auto d = stepTimes(m, 8);
+    expect(m.cpu.pc() == 0xE0005C, "Falcon opérandes : fin du programme", m.cpu.pc());
+    // 16 MHz : 2 horloges par cycle d'ordonnanceur ; CMPM compte un nombre impair
+    // d'horloges, d'où les paires. Avant le 2026-12-05, le second opérande de
+    // CMPM (A0)+,(A0)+ passait pour la suite du premier : 2 horloges de plus chacun.
+    expect(d[0] + d[1] == d[2] + d[3], "Falcon : 2 x CMPM.W (A0)+,(A0)+ = 2 x CMPM.W (A1)+,(A0)+",
+           d[0] + d[1] - d[2] - d[3]);
+    // MOVEM.L : un registre de plus = 4 horloges de table + 2 cycles de 4 horloges - 2
+    // comptées = 10 horloges (12 avant).
+    expect(d[5] - d[4] == 5, "Falcon : MOVEM.L, un registre de plus = 10 horloges", d[5] - d[4]);
+    // MOVEM.W : 4 de table + un cycle de 4 - 2 comptées = 6 horloges (8 avant).
+    expect(d[7] - d[6] == 3, "Falcon : MOVEM.W, un registre de plus = 6 horloges", d[7] - d[6]);
+}
+
+void testFalconFullFormatCache() {
+    // Remise du cache de données sur le calcul d'adresse (patch NeoST de readOp) : une
+    // horloge pour une queue de 1 ou 2, rien pour une queue nulle.
+    // [B] MC68030 UM 3e éd. § 11.4, règles 1a-1c et 2 ; § 11.6.1 p. 11-26 et 11-27 : queue 2
+    //   pour (d8,An,Xn) au format bref, 0 pour tout le format complet, indirections comprises.
+    // Moira compte TST.W (d,An,Xn) 9 horloges (colonne 68020), plus 0 pour (bd nul,An,Xn) et
+    // 5 pour ([An]) (penaltyCycles).
+    Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
+    m.bus.rom = romWith({
+        0x46FC, 0x2700,                     // E00030 move #$2700,sr
+        0x11FC, 0x0021, 0x8007,             // E00034 move.b #$21,$ffff8007.w (16 MHz)
+        0x203C, 0x0000, 0x0101,             // E0003A move.l #$0101,d0 (EI + ED)
+        0x4E7B, 0x0002,                     // E00040 movec d0,cacr
+        0x41F8, 0x1000,                     // E00044 lea $1000.w,a0
+        0x2088,                             // E00048 move.l a0,(a0) : ($1000) = $1000
+        0x7000,                             // E0004A moveq #0,d0
+        0x7201,                             // E0004C moveq #1,d1
+        0x4A70, 0x0000,                     // E0004E tst.w (0,a0,d0.w)   format bref
+        0x4A70, 0x0000,                     // E00052 tst.w (0,a0,d0.w)
+        0x4A70, 0x0110,                     // E00056 tst.w (a0,d0.w)     format complet, bd nul
+        0x4A70, 0x0110,                     // E0005A tst.w (a0,d0.w)
+        0x4A70, 0x0151,                     // E0005E tst.w ([a0])        indirect, index supprimé
+        0x4A70, 0x0151,                     // E00062 tst.w ([a0])
+        0x6002,                             // E00066 bra.b E0006A
+        0x4E71,                             // E00068 nop (sauté)
+        0x51C9, 0xFFE2,                     // E0006A dbf d1,E0004E
+        0x60FE,                             // E0006E bra *
+    });
+    m.bus.romBase = 0xE00000;
+    m.freezeHostClocks();
+    m.reset();
+    stepTimes(m, 8 + 8);                     // préparation et premier tour (remplissage)
+    const auto d = stepTimes(m, 8);
+    expect(m.cpu.pc() == 0xE0006E, "Falcon format complet : sortie de boucle", m.cpu.pc());
+    expect(d[0] + d[1] == 8, "Falcon caches : 2 x TST.W (d8,A0,D0) bref = 2 x 8 horloges", d[0] + d[1]);
+    expect(d[2] + d[3] == 9, "Falcon caches : 2 x TST.W (A0,D0) complet = 2 x 9 horloges, sans remise", d[2] + d[3]);
+    expect(d[4] + d[5] == 14, "Falcon caches : 2 x TST.W ([A0]) = 2 x 14 horloges, sans remise", d[4] + d[5]);
+}
+
 int testBus030Cycles() {
     g_fail = 0;
     testFalcon();
     testFalconCacheCase();
+    testFalconOperands();
+    testFalconFullFormatCache();
     testTt();
     return g_fail;
 }

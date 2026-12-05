@@ -1,5 +1,40 @@
 # Changelog — NeoST
 
+## 2026-12-05 — 68030 : opérandes, trames de faute, désassembleur, banc des cycles
+
+- **Chaque opérande du 68030 compte pour lui-même.** Deux opérandes consécutifs en mémoire
+  (CMPM `(An)+,(An)+`, MOVEM) passaient pour la suite d'un seul : 2 horloges de trop par
+  opérande après le premier. Moira numérote ses transferts d'opérande (`operandSeq`, patch) et
+  `bus030Cycle` ne prolonge un cycle que dans le même ([B] MC68030 UM § 7.2.3, § 11.6). La
+  remise du cache de données ne vaut plus pour le format complet de l'extension, indirections
+  comprises (queue 0, tableau § 11.6.1).
+- **Trames de faute du 68030.** Un défaut sur les premiers mots de la cible de JSR, BSR, RTD
+  ou d'un gestionnaire d'exception est pris après l'instruction ou l'exception (PC = cible,
+  SR chargé, adresse de retour ou trame de l'exception sur la pile), comme pour RTE, RTS, JMP
+  et Bcc. Une interruption dont le gestionnaire fautait reprenait avant sans lui. La trame $B
+  porte toujours l'adresse de l'étage B (PC + 4 pour un défaut de donnée, 0 avant), FC + RC
+  pour un mot fautif en PC + 2 ([B] UM § 8.2 p. 8-27 ; [C] NetBSD `Lbe4`, Linux
+  `bus_error030`). Selftest « 68030 sous PMMU », cas 4 à 9.
+- **Désassembleur et traces.** Le débogueur et `--trace` désassemblent l'adresse logique à
+  travers la PMMU (sans effet de bord) ; `--regs030` ajoute USP, ISP, MSP, VBR, CACR, SFC,
+  DFC, TC et MMUSR en fin de ligne, sans toucher au préfixe comparé à MAME.
+- **Banc versionné** `tools/run_bus030_bench.py` : les boucles de `FALCON_BRINGUP.md` et
+  `TT_BRINGUP.md` se rejouent, avec la boucle de calibrage d'Entracte forgée mot pour mot :
+  16 792 tours sous TOS 4.04, 16 774 sous EmuTOS 512, dans la fenêtre du fer (16 641-16 896).
+  `neost-headless` écrit la durée de la trame (« frame length »).
+- **Attente des puces 68000 sur TT et Falcon** : le Service Guide (bus 68000 du COMBO, DTACK
+  par U63) et le Field Service Manual (le MCU attend le DTACK du MFP) montrent que l'attente
+  propre s'ajoute au cycle d'E/S ; sa durée reste [F] (commentaire seulement).
+- **NetBSD et la disquette.** Cause instruite : le pilote relance READ SECTOR 1,29 ms après
+  l'IRQ au Falcon (0,54 ms au TT), l'ID suivant arrive 0,9 ms après la fin des données au
+  format de TOS ([C] EmuTOS `flopfmt`, Hatari idem) : un tour par secteur au Falcon, un secteur
+  sur douze au TT. Le juge NetBSD du TT, en échec depuis 4e7be68e (touches tapées avant les
+  invites), est recalé.
+- Empreintes du corpus de démos relevées après comparaison des captures : mêmes scènes à
+  d'autres instants, sauf Obnoxious, qui se fige désormais (course de la démo entre son
+  Timer D et l'initialisation de son mixeur ; TODO). Machines 68000 : empreintes d'état
+  identiques (ST, STE, Mega STE).
+
 ## 2026-12-05 — Falcon : registres verticaux du VIDEL, musique de Lockup, Audio In
 
 - **Musique de Lockup (Mystic Bytes).** Le programme DSP de la démo, désassemblé, décode un

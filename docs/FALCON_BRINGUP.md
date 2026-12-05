@@ -324,19 +324,22 @@ pour un port étroit). Le paiement a lieu avant l'accès.
 | --- | ---: | --- |
 | ST-RAM | 4 horloges | [B] Service Guide § 2.1.4 « usually four clock cycles », § 2.1.9 (U56-1 : 0 ou 1 attente) |
 | ROM | 4 horloges | [F] ROM de 125 ns ([B] § 2.1.3) : sans attente, 156 − 25 − 4 = 127 ns ne suffisent pas ([B] Data Sheet spécs 6 et 27, UM § 7.3.1) ; U56-3/4 non relevés |
-| E/S (COMBEL, VIDEL, MFP, PSG, IDE, cartouche) | 4 horloges, plus les attentes propres au MFP, au PSG et à l'ACIA | [F] délai de DSACK de U44/U63 inconnu |
+| E/S (COMBEL, VIDEL, MFP, PSG, IDE, cartouche) | 4 horloges, plus les attentes propres au MFP, au PSG et à l'ACIA | [F] délai de DSACK de U44/U63 inconnu ; [B] l'attente propre s'ajoute : Service Guide § 2.1.5.5 et 2.1.8.1-5 (bus 68000, DTACK par U63), le DTACK du MFP suit son horloge (MC68901 § 7.7 : ~50 à ~520 ns) ; durée de 500 ns reprise du ST ([D] Hatari, [F] ici) |
 | Port hôte du DSP | 4 horloges par octet | [B] minimum 3 + [F] une attente ([Port hôte vu du 68030](#port-hôte-vu-du-68030)) |
 | Toute zone, processeur à 8 MHz | 3 horloges | [F] minimum du cycle asynchrone |
 
 Restent [F] : la contention vidéo de la ST-RAM ([B] § 2.1.8 : le VIDEL insère des attentes
 en retenant DTACK, sans chiffre), le recouvrement d'une écriture par l'instruction suivante
-([B] UM § 11.5 règle 3a, compté en entier) et un `MOVEM.W` de mots consécutifs, lu comme
-des mots longs (2 horloges de trop par mot après le premier).
+([B] UM § 11.5 règle 3a, compté en entier). Deux opérandes consécutifs en mémoire (MOVEM,
+CMPM `(An)+,(An)+`) comptent chacun leurs deux horloges de table depuis le 2026-12-05 : le
+cœur numérote ses transferts d'opérande (`Moira::operandSeq`) ; avant, le second passait pour
+la suite du premier, 2 horloges de trop.
 
 Deux écarts de la table de Moira au UM du 68030 sont corrigés dans le cœur vendorisé
 (`extern/moira/NEOST_VENDOR.md`) : BRA en 6 horloges au lieu de 10 ([B] § 11.6.15), et une
 horloge de moins au calcul d'adresse quand l'opérande vient du cache de données ([B] § 11.4,
-règles 1b et 1c).
+règles 1b et 1c), sauf au format complet de l'extension, indirections comprises (queue 0 au
+tableau § 11.6.1 ; corrigé le 2026-12-05).
 
 Juge du fer : la démo Entracte (EXA, 1996) compte une boucle `tst.w $468.w / bne.w /
 addq.w / bra.b` sur une trame RGB, caches actifs, et repart au bureau hors de 16 641 à
@@ -360,13 +363,19 @@ NVRAM partagée) :
 | `move.b $fffffa01.w,d2` | 28,15 | 30,21 | +2 | 12,05 |
 | vide, sans aucun cache | 32,20 | 44,38 | 4 mots × 1 + 6 + prélecture | 40,23 |
 
-Le générateur de `BUS030.PRG` n'est pas versionné : le tableau se relit, il ne se rejoue
-pas depuis le dépôt.
+`python3 tools/run_bus030_bench.py` rejoue le tableau (et celui du TT) ; sans TOS 4.04, le
+Falcon passe par EmuTOS 512 Kio. Le même banc forge la boucle de calibrage d'Entracte, copiée
+mot pour mot du code dépacké de la démo (`$1F400-$1F44B`, alignée sur 16 octets, CACR
+$3111) et jugée sur sa fenêtre : 16 792 tours sous TOS 4.04, 16 774 sous EmuTOS 512
+(2026-12-05). La démo elle-même compte 16 793 au `--break $1F2DA`.
 
 Gardes : `testBus030Cycles` (`tests/bus030_logic.cpp`, différences mot/mot long à 8 et
 16 MHz ; BRA et remise du cache de données au second tour d'une boucle, caches actifs ;
-ST-RAM contre TT-RAM du TT) et `testFalconHostBusCycles` (le port hôte comparé à la
-ST-RAM). Entracte, média privé, reste le seul juge chiffré venu du fer.
+opérandes consécutifs de CMPM et MOVEM ; pas de remise au format complet ; ST-RAM contre
+TT-RAM du TT) et `testFalconHostBusCycles` (le port hôte comparé à la ST-RAM). Entracte
+reste le seul juge chiffré venu du fer ; sa boucle forgée se rejoue sans le média. Mesuré
+après le 2026-12-05 au banc : les boucles du tableau bougent d'au plus 2 tours par trame
+(aucune n'a de MOVEM ; seule la VBL de TOS raccourcit).
 
 ## VIDEL
 
@@ -1031,10 +1040,18 @@ TEST_SOFTWARE.md, « TT et Falcon — systèmes et pilotes réels »). Résultat
   coprocesseur (« This program requires a 68881 ») : `--fpu`.
 - **NetBSD 11.1/atari**, noyau FALCON par `loadbsd.ttp` sous EmuTOS : autoconfiguration
   (grfcc, fdc0, ser0, zs0, ncrscsi0, wdc0/atabus0, wd0 « NeoST IDE disk »), root device.
-  Le ramdisk de sysinst se charge depuis A: à un secteur par tour (200 ms) : le pilote
-  relance chaque READ SECTOR après le passage de l’ID suivant, ce que le 68030 du TT ne
-  fait pas. [F] À trancher avec la vitesse du 68030 du Falcon (item « Cycles de bus du 68030
-  sur le Falcon » du TODO). La sonde de l’esclave IDE absent prend 27 s (Hatari a03cd7c3 :
+  Le ramdisk de sysinst se charge depuis A: à un secteur par tour (200 ms) : le pilote lit
+  un secteur par commande et relance READ SECTOR trop tard pour l’ID suivant. Mesuré le
+  2026-12-05 (trace, cycles de 8 MHz) : IRQ du FDC → lecture d’état 8 070 cycles → commande
+  2 055 de plus, soit 1,29 ms (1 146 instructions, 18 horloges chacune en moyenne, CACR $3111,
+  code en ST-RAM ; 22 HBL de niveau 2, 6 % du temps). Entre la fin des données et l’ID suivant,
+  la piste de NeoST met 40 × $4E, 12 × $00, 3 × $A1 et $FE : 56 octets, 0,9 ms en HD, comme le
+  formatage de TOS ([C] EmuTOS `bios/floppy.c` @ 4fa0deea, `flopfmt` : 40 octets de GAP4 en HD
+  comme en DD) et comme Hatari (`FDC_NextSectorID_FdcCycles_ST`, même enchaînement des états,
+  source lue ; l’oracle n’a pas été lancé : sa NVRAM vit sous HOME). Le TT relance en 0,54 ms.
+  [F] Sur un vrai Falcon : dépend de la vitesse réelle du 68030 dans ce pilote et du format de
+  la disquette (au format PC de 1,44 Mio, gap 3 de 84 octets, l’écart passe à 1,6 ms). Tranché
+  par : le temps de chargement du ramdisk sur un Falcon, disquette formatée par TOS. La sonde de l’esclave IDE absent prend 27 s (Hatari a03cd7c3 :
   18,5 s, plus « lost interrupt ») : attente de DRDY puis deux IDENTIFY sans réponse
   (`wdc_drvprobe`, sys/dev/ic/wdc.c netbsd-11) ; sur un Falcon, inconnu ([F], item
   « Stockage Falcon »).

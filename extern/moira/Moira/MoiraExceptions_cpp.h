@@ -509,26 +509,43 @@ Moira::execBusError(StackFrame frame, int delay, const Registers *saved)
             }
             return peekInstr(addr);
         };
-        u16 stageC = peek(reg.pc0 + 2);
-        u16 stageB = peek(reg.pc0 + 4);
+        /* NeoST: "For the long format, the long word at SP + $24 contains the
+         * address of the stage B word; the address of the stage C word is the
+         * address of the stage B word minus two" (MC68030UM 8.2, p. 8-27). The
+         * images of stages C and B are the words at these two addresses. Without
+         * an instruction fault, stage B is the word at PC + 4, as in the short
+         * format. A faulted prefetch is the stage B word (FB, as UAE reports
+         * it), except the word at PC + 2, which is stage C (FC): NetBSD
+         * (atari/locore.s, Lbe4) and Linux (m68k/kernel/traps.c, bus_error030)
+         * take the stage B address minus two as the fault address when FC is
+         * set. Moira raises a prefetch fault when the word is fetched, not when
+         * it is used: the stage reflects the fetch.
+         */
+        u16 ssw = frame.ssw;
+        u32 stageBAddr = reg.pc0 + 4;
+        if (ssw & SSW030::FB) {
+            if (frame.addr == reg.pc0 + 2) {
+                ssw = u16((ssw & ~(SSW030::FB | SSW030::RB)) | SSW030::FC | SSW030::RC);
+                stageBAddr = frame.addr + 2;
+            } else {
+                stageBAddr = frame.addr;
+            }
+        }
+        u16 stageC = peek(stageBAddr - 2);
+        u16 stageB = peek(stageBAddr);
 
         // The data output buffer holds the value of a faulting write
-        bool write = !(frame.ssw & SSW030::RW) && (frame.ssw & SSW030::DF);
+        bool write = !(ssw & SSW030::RW) && (ssw & SSW030::DF);
         u32 dataOut = write ? frame.data : 0;
 
         // A read-modify-write instruction is skipped by RTE if the handler has
         // emulated it. The address behind the instruction is kept in the frame.
-        u32 next = (frame.ssw & SSW030::RM) ? frame.pc : 0;
+        u32 next = (ssw & SSW030::RM) ? frame.pc : 0;
 
         if (write) {
-            writeStackFrame1010<C>(status, reg.pc0, 2, frame.ssw, frame.addr, dataOut, stageC, stageB, next);
+            writeStackFrame1010<C>(status, reg.pc0, 2, ssw, frame.addr, dataOut, stageC, stageB, next);
         } else {
-            // NeoST: "For the long format, the long word at SP + $24 contains the
-            // address of the stage B word" (MC68030UM 8.2). A faulted pipe stage
-            // reports the logical address of the faulted prefetch, as UAE does.
-            // NetBSD takes it as the fault address (atari/locore.s, Lbe4).
-            u32 stageBAddr = (frame.ssw & (SSW030::FB | SSW030::FC)) ? frame.addr : 0;
-            writeStackFrame1011<C>(status, frame.pc, reg.pc0, 2, frame.ssw, frame.addr, dataOut, stageC, stageB, next, stageBAddr);
+            writeStackFrame1011<C>(status, frame.pc, reg.pc0, 2, ssw, frame.addr, dataOut, stageC, stageB, next, stageBAddr);
         }
 
         // A pending completion belongs to the instruction that has just faulted

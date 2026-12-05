@@ -142,6 +142,7 @@ struct CpuState {
     uint32_t    b030Next     = 0;         // adresse qui prolongerait le dernier cycle
     moira::i64  b030Stamp    = -1;        // horloge du cœur à la fin du dernier cycle
     uint8_t     b030Kind     = 0;         // 1 lecture, 2 écriture, 3 lecture du flux d'instructions
+    uint32_t    b030Op       = 0;         // Moira::operandSeq du dernier cycle (même opérande)
 };
 
 namespace {
@@ -834,11 +835,14 @@ public:
     //   NeoST les compte en entier, comme Moira ne compte aucun recouvrement : majorant de la
     //   durée d'une écriture suivie de calcul interne. Tranché par : une boucle d'écritures
     //   suivies d'instructions internes chronométrée sur la machine.
-    // [F] Suite d'opérande. Le cycle qui prolonge le précédent (même instruction, adresse
-    //   suivante, même sens, horloge inchangée) en est la suite. Un MOVEM.W de deux mots
-    //   consécutifs sur port de 16 bits se lit donc comme un mot long : 2 horloges de trop par
-    //   mot après le premier. Tranché par : la taille de l'opérande, que les crochets du cœur
-    //   ne transmettent pas (option MOIRA_REPORT_BUS_ACCESS éteinte).
+    // Suite d'opérande. [B] UM § 11.6 : la table compte deux horloges par transfert
+    //   d'opérande ; § 7.2.3 (tableau 7-6) : sur un port étroit, le reste d'un opérande se
+    //   transfère par des cycles de plus, que la table ne compte pas. Le cœur numérote chaque
+    //   transfert d'opérande (Moira::operandSeq, patch NeoST) : un cycle n'est la suite du
+    //   précédent que s'il porte le même numéro, à l'adresse suivante, dans le même sens. Deux
+    //   opérandes consécutifs en mémoire (CMPM (An)+,(An)+, MOVEM, piles de trames) coûtent
+    //   chacun leurs deux horloges de table (avant le 2026-12-05 : 2 de trop par opérande
+    //   après le premier).
     // [D] Hatari cpu/newcpu.c:9665-9900 @ a03cd7c3 (mem_access_delay_*_ce020, --cpu-exact) :
     //   ST-RAM (CE_MEMBANK_CHIP16, y compris sur TT, cpu/memory.c:1640) alignée sur 4 puis 3
     //   horloges par mot (cpu/custom.c:271-365) ; ROM, E/S et TT-RAM 3 horloges par cycle
@@ -850,6 +854,28 @@ public:
     //   (addMfpWaitCycles…, dspHostCycles) ; la contention vidéo de la ST-RAM du Falcon n'est
     //   pas modélisée ([B] Service Guide § 2.1.8 : la vidéo insère des attentes en tenant
     //   DTACK ; leur nombre dépend du débit du VIDEL, [F]).
+    // Qui termine le cycle d'une puce 68000 sur TT et Falcon (2026-12-05) :
+    //   [B] Falcon030 Service Guide C303062-001 § 2.1.5.5 : le COMBO décode les sélections des
+    //   6850, du MFP, du PSG ; § 2.1.8.1-2.1.8.5 : ces « 68000 type devices » sont sur un bus
+    //   68000 (UDS, LDS et VMA par la PAL U62), BMODE par U68 (« typically require an extra
+    //   clock cycle »), DTACK et DSACK1 par la PAL U63, DSACK0 par la GAL U44 ; tableau des
+    //   broches du 68901 : DTACK est une sortie du MFP ; § 3 (dépannage du port série, p. 67) :
+    //   « If DS and CS […] are active and DTACK is not being asserted, the MFP could be bad »
+    //   (la PAL U63 relaie donc le DTACK du MFP). [B] TT030 Field Service Manual rév. B
+    //   § 2.2.8.5 : le MCU sélectionne 6850, 68901 et PSG et « receives signals from the MFP,
+    //   DMA, and Memory Controller to synchronize data transfers ». Le cycle d'E/S du 68030
+    //   attend donc l'acquittement de la puce elle-même, comme sur le ST : l'attente propre
+    //   s'AJOUTE au cycle de 4 horloges, elle ne le remplace pas.
+    //   [B] MC68901 Data Sheet (jan. 1984) § 7.7, lignes 4, 5 et 21 : le DTACK du MFP suit le
+    //   front descendant de son horloge (CS 50 ns avant, DTACK au plus 220 ns après), horloge
+    //   de 250 ns au moins ; l'attente tient donc entre ~50 et ~520 ns selon la phase, en
+    //   temps, quel que soit le processeur. [D] Hatari src/mfp.c:2149 @ a03cd7c3
+    //   (M68000_WaitState(4), ST) : 500 ns, gardés tels quels (4 cycles de 8 MHz, ×cpuMul).
+    //   [F] La valeur pour TT et Falcon (500 ns fixes au lieu de la phase de l'horloge du
+    //   MFP), celle du PSG (décodé par le COMBO ou le MCU, équations absentes) et la
+    //   synchronisation de l'ACIA sur l'horloge E (VMA du Falcon : structure [B], phase [F]).
+    //   Tranché par : les équations de U62/U63/U68 ou du MCU, ou une boucle
+    //   `move.b $fffffa01.w,d0` chronométrée sur un vrai TT ou Falcon.
     enum class Bus030Region : uint8_t { StRam, TtRam, Rom, Io };
     Bus030Region bus030Region(moira::u32 a) const {
         const auto& bus = *g_cur->bus;
@@ -925,7 +951,8 @@ public:
         const bool fetch = !write && instrStreamRead();
         const uint8_t kind = write ? 2 : fetch ? 3 : 1;
         const Bus030Region r = bus030Region(a);
-        const bool cont = s.b030Seq == s.instrSeq && s.b030Kind == kind && getClock() == s.b030Stamp;
+        const bool cont = s.b030Seq == s.instrSeq && s.b030Kind == kind && getClock() == s.b030Stamp
+                       && s.b030Op == operandSeq;
         // Suite d'un opérande ou d'un mot long d'instructions sur port étroit : adresse qui suit.
         const bool next = cont && a == s.b030Next;
         // Battement de rafale (TT-RAM seule, cf. cback) : même ligne de 16 octets, mot long.
@@ -938,7 +965,7 @@ public:
         else counted = next ? 0 : 2;
         const int extra = clocks - counted;
         if (extra > 0) const_cast<NeostMoira*>(this)->sync(extra);
-        s.b030Seq = s.instrSeq; s.b030Kind = kind;
+        s.b030Seq = s.instrSeq; s.b030Kind = kind; s.b030Op = operandSeq;
         s.b030Next = a + moira::u32(bytes);
         s.b030Stamp = getClock();
     }
@@ -1206,10 +1233,25 @@ public:
     static constexpr moira::u32 kNoDasmPatch = 1u;   // impaire : jamais une adresse d'opcode
     mutable moira::u32 dasmPatchAddr_ = kNoDasmPatch;
     mutable moira::u16 dasmPatchWord_ = 0;
+    // Désassembleur du débogueur et de --trace (Cpu68k::disassemble) : `dasmLogical_` fait lire
+    // les mots d'instruction par leur adresse LOGIQUE. Sur 68030, la PMMU les traduit sans
+    // effet de bord (MMU030::peek : ATC et descripteurs intacts, parcours relu par cette même
+    // fonction, d'où le garde `dasmWalking_`), dans l'espace programme du mode courant (FC 6
+    // ou 2) ; une page absente ou protégée se lit 0. Ailleurs (heatInstrLength, images des
+    // étages dans une trame de faute), l'adresse reçue est déjà physique : pas de traduction.
+    mutable bool dasmLogical_ = false;
+    mutable bool dasmWalking_ = false;
     moira::u16 read16Dasm(moira::u32 a) const override {
         if (dasmPatchAddr_ != kNoDasmPatch &&
             g_cur->bus->normalizeAddress(a) == g_cur->bus->normalizeAddress(dasmPatchAddr_))
             return dasmPatchWord_;
+        if (dasmLogical_ && !dasmWalking_ && getModel() == moira::CPUModel::M68030) {
+            dasmWalking_ = true;
+            const auto p = mmu.mmu030.peek(a, reg.sr.s ? moira::FC::SUPERVISOR_PROG : moira::FC::USER_PROG, false);
+            dasmWalking_ = false;
+            if (!p) return 0;
+            a = *p;
+        }
         return g_cur->bus->peek16(a);
     }
 
@@ -2361,7 +2403,10 @@ bool Cpu68k::triggerBusError(uint32_t addr, bool write) {
 int Cpu68k::disassemble(char* str, uint32_t addr, size_t capacity) const {
     activate();   // read16Dasm passe par g_cur
     int length;
+    // `addr` est logique (PC, adresse du débogueur) : read16Dasm la traduit (68030 sous PMMU).
+    state_->moira->dasmLogical_ = true;
     const auto text = state_->moira->disassemble("%i", addr, &length);
+    state_->moira->dasmLogical_ = false;
     std::snprintf(str, capacity, "%s", text.c_str());
     return length;
 }

@@ -1431,7 +1431,7 @@ et Sonolumineszenz en dépendaient.
 | Yepyha (Toons) | ✅ neige, logo Toons, ballons, salle en fil de fer, escargot (jusqu'à 4 800) | ✅ |
 | in2ition (Mystic Bytes, FPU) | ✅ mêmes écrans (logo, bokeh, titres) | ✅ |
 | Joy (New Beat) | ✅ logos New Beat et Joy animés | ✅ |
-| Obnoxious (Inter) | ✅ logos, fil de fer, image, rayons | noir puis partiel |
+| Obnoxious (Inter) | ⚠ logos, fil de fer, image, rayons jusqu'au 2026-12-04 ; depuis le compte des opérandes du 68030 (2026-12-05), figée en noir : son Timer D tombe pendant l'initialisation du mixeur (course de la démo, TODO « Obnoxious : course ») | noir puis partiel |
 | Beams (tSCc) | ✅ = Hatari | ✅ |
 | 124 Beers Later (Trio, VGA) | ✅ logo Trio, images | ✅ |
 | Chaos A.D. (DNT Crew), touche F | ✅ enchaîne jusqu'à 9 600 : disquette, anti-Intel, « presents », plasma en deux cadres, logo DNT dévoilé par blocs, « coming up » ; la hauteur du premier plasma (Hatari : moitié) reste [F] sans capture | plasma à mi-hauteur selon sa table |

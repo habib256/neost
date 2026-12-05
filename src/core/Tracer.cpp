@@ -63,10 +63,18 @@ void Tracer::onInstruction(uint32_t pc) {
         const uint16_t sr = cpu_->sr();
         std::fprintf(f_, "%08X: %-38s "
             "D0=%08X D1=%08X D2=%08X D3=%08X D4=%08X D5=%08X D6=%08X D7=%08X "
-            "A0=%08X A1=%08X A2=%08X A3=%08X A4=%08X A5=%08X A6=%08X A7=%08X SR=%04X\n",
+            "A0=%08X A1=%08X A2=%08X A3=%08X A4=%08X A5=%08X A6=%08X A7=%08X SR=%04X",
             pc, dis,
             d[0], d[1], d[2], d[3], d[4], d[5], d[6], d[7],
             a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], sr);
+        if (logRegs030_) {
+            const Cpu68k::Regs030 r = cpu_->regs030();
+            if (r.cpu030)
+                std::fprintf(f_, " USP=%08X ISP=%08X MSP=%08X VBR=%08X CACR=%08X SFC=%X DFC=%X"
+                             " TC=%08X MMUSR=%04X", r.usp, r.isp, r.msp, r.vbr, r.cacr,
+                             r.sfc, r.dfc, r.tc, r.mmusr & 0xFFFF);
+        }
+        std::fputc('\n', f_);
     } else {
         std::fprintf(f_, "%08X: %s\n", pc, dis);
     }
