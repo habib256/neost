@@ -338,8 +338,10 @@ la suite du premier, 2 horloges de trop.
 Deux écarts de la table de Moira au UM du 68030 sont corrigés dans le cœur vendorisé
 (`extern/moira/NEOST_VENDOR.md`) : BRA en 6 horloges au lieu de 10 ([B] § 11.6.15), et une
 horloge de moins au calcul d'adresse quand l'opérande vient du cache de données ([B] § 11.4,
-règles 1b et 1c), sauf au format complet de l'extension, indirections comprises (queue 0 au
-tableau § 11.6.1 ; corrigé le 2026-12-05).
+règles 1b et 1c), sauf quand la queue du tableau vaut 0 : format complet de l'extension,
+indirections comprises (tableau fea, § 11.6.1), et, quand un immédiat ou le second mot de
+l'instruction précède (ADDI…CMPI `#,<ea>`, BTST… `#,<ea>`, MULS.L, DIVS.L, CMP2 : tableau fiea,
+§ 11.6.2), `#,(d16,An)`, `#.L,(An)` et `#.L,-(An)` (corrigés le 2026-12-05).
 
 Juge du fer : la démo Entracte (EXA, 1996) compte une boucle `tst.w $468.w / bne.w /
 addq.w / bra.b` sur une trame RGB, caches actifs, et repart au bureau hors de 16 641 à
@@ -994,14 +996,17 @@ l’amplificateur U21. NeoST la modélise d’après le Service Guide, silencieu
 reste le défaut [F], tranché par le schéma d’une carte de série. Le TT n’a
 pas d’entrée audio d’après la chaîne du FSM § 2.3.2 (PSG et son DMA vers le LMC1992).
 D’où quatre réglages, hors état (`--cd-audio`, `cd_audio=`, liste *CD audio* du GUI, option
-`neost_cd_audio` de libretro ; `audioin` n’est accepté que par `--cd-audio`) :
+`neost_cd_audio` de libretro ; `audioin` n’est pas offert par libretro) :
 
 - `line` (défaut) : la sortie ligne du lecteur est mêlée côté hôte à la sortie ligne du TT ou
   au casque du Falcon, comme un lecteur externe branché au même amplificateur ;
 - `mic` (Falcon) : la prise micro, par `Crossbar::micLevel` ; le Crossbar n’est pas modifié ;
-- `audioin` (Falcon, `--cd-audio` du headless seulement : `cd_audio=audioin` est relu
-  `line` par le chargeur de `neost.cfg`, le GUI et libretro ne le proposent pas) : l’entrée « Audio In », les deux voies
-  du lecteur mêlées, par la voie PSG de l’ADC et l’additionneur ;
+- `audioin` (Falcon ; `--cd-audio`, `cd_audio=audioin` relu et réécrit par `neost.cfg` et
+  `--from-cfg`, entrée « Falcon Audio In (with the PSG) » de la liste du GUI depuis le
+  2026-12-05 ; libretro ne le propose pas) : l’entrée « Audio In », les deux voies du lecteur
+  mêlées en une broche mono, par la voie PSG de l’ADC et l’additionneur. `run_cdrom.py` la
+  juge avec une piste en phase : sinus entendu quand l’ADC écoute le PSG, silence quand il
+  écoute le micro (des voies opposées s’y annuleraient) ;
 - `off` : rien.
 
 Valeurs [F] : pleine échelle du CD égale à celle de la machine en sortie ligne, et à celle de

@@ -1,5 +1,42 @@
 # Changelog — NeoST
 
+## 2026-12-05 — Obnoxious tranchée, remise fiea du 68030, Audio In au banc, TT-RAM partout
+
+- **Obnoxious (Inter) : une course de la démo, prouvée et chiffrée.** Elle écrit TDDR pendant
+  que le Timer D de TOS compte encore (/4, TDDR = 2), puis l'arrête : si le compteur ne passe
+  pas par 01 entre les deux écritures (21 cycles chez NeoST, période de 26,11), il reste à 1
+  ou 2, l'interruption tombe en pleine initialisation du mixeur et celui-ci boucle sur une
+  taille de bloc nulle ([B] MC68901 § 5.2.1-5.2.2 ; trace datée et désassemblage). Le quartz
+  du MFP est libre face à l'oscillateur de 32,084988 MHz du 68030 et du VIDEL ([B] schéma
+  Falcon rév. A, f. 1 et 3) : la phase change à chaque lancement. Balayage du départ sur 48
+  trames : 9 lancements figés (18,8 %, 19,6 % attendus). L'explication précédente (dérive
+  Timer D/VBL, 8 %) était fausse. Le banc lance la démo par un lanceur à 10 VBL, phase saine ;
+  empreintes 3 600, 4 800, 6 000 (`docs/CASE_STUDIES.md`).
+- **Remise du cache de données selon le tableau fiea** ([B] MC68030 UM § 11.6.2) : derrière
+  un immédiat ou le second mot de l'instruction (ADDI…CMPI, BTST… `#,<ea>`, MULS.L, DIVS.L,
+  CMP2), `#,(d16,An)`, `#.L,(An)` et `#.L,-(An)` ont une queue nulle et ne sont plus remis
+  (patch Moira `fieaImm`). `(An)+` garde sa remise : tête 0, queue 1 au tableau fea (la
+  relecture précédente avait pris la tête pour la queue). Entracte : 16 792 tours, inchangé.
+- **Trame $B du 68030** : les images des étages sont lues par `mmu.peek`, sans entrée d'ATC,
+  bit U ni cycle de bus (selftest « 68030 sous PMMU », cas 10).
+- **Crossbar** : une lecture DMA qui démarre sur la liaison décalée (handshake vers le DSP à
+  32 MHz) recommence comme la première ([C] Lockup, [B] Toolkit Hardware.29 ; [F] au-delà de
+  la première lecture). Musique de Lockup identique à l'octet.
+- **Audio In** : `cd_audio=audioin` relu et réécrit par `neost.cfg` et `--from-cfg`, entrée
+  « Falcon Audio In (with the PSG) » dans la liste *CD audio* du GUI (vue au GUI réel) ;
+  `run_cdrom.py` la juge (piste en phase : sinus quand l'ADC écoute le PSG, silence sur le micro).
+- **TT-RAM jusqu'à 1 024 Mio sur Android et le web**, grammaire `parseTtRamMiB` de `neost.cfg`
+  (`tt_fast_ram=`, `?ttram=`) ; `check_web_jspi.mjs` (drives, machines) tout vert.
+- **Juge NetBSD du TT** : invites relevées à l'écran, marges portées à 300 trames au moins
+  (1 000 après la lecture du ramdisk) ; il tape toujours à dates fixes.
+- **Banc des démos** : une capture à plus de 98 % d'une même couleur ne juge rien et fait
+  échouer le titre ; R U Exp 3000 et 4200, Electric Night 6000, Papa 5400, Warum 3000 et
+  Chaos A.D. 4200 remplacées. Empreintes relevées après comparaison des captures avant/après
+  (mêmes scènes à d'autres instants, effet de la remise fiea) : Django 2400/3600, Electric
+  3000, Yepyha 3000/4800, Enrage 6000, Lockup 3600/5400, Warum 6000, 124 Beers 4800, Stocasto
+  3000/4800, Elegant Machinery 4800 ; in2ition 4800 (déjà différente à `c7b97226`) relevée
+  après examen (bokeh entre deux titres). Machines 68000 : empreintes d'état identiques.
+
 ## 2026-12-05 — 68030 : opérandes, trames de faute, désassembleur, banc des cycles
 
 - **Chaque opérande du 68030 compte pour lui-même.** Deux opérandes consécutifs en mémoire
