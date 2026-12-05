@@ -1094,6 +1094,10 @@ void FalconIde::writeCycle(bool cs1, int da, uint16_t v) {
     }
 }
 
+// [B] SG C303062-001 schéma rév. L (8/06/93, SHA-256 05c2d222…) f. 5 (p. PDF 159) : DA0/DA1/DA2 (br. 35/33/36) de P6 =
+//     ADDR2/ADDR3/ADDR4, d'où le pas de 4 octets ; DD0-DD15 = DATA0-15 par 56 Ω ; RESET
+//     (br. 1) ← IDERST par U25 ; broches 21, 27, 28, 29 (DMARQ, IORDY, CSEL, DMACK) « NOT
+//     USED » : ni DMA ni allongement de cycle par IORDY.
 uint8_t FalconIde::ideRead8(uint32_t addr) {
     const bool cs1 = addr & 0x20, low = addr & 1;
     const int da = int(addr >> 2) & 7;

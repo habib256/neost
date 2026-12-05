@@ -810,12 +810,28 @@ void Mfp::updateTbiTracking() {
 
 // Arrêt ou reprise d'un timer en mode pulse après un changement de l'entrée ou de l'AER.
 // [B] MK68901 (SGS-Thomson) p. 9 : un timer arrêté garde son compteur, le reste du prescaler est perdu.
+//
+// Retombée de l'entrée dans la dernière horloge des timers avant un décompte : le décompte
+// engagé est PERDU (storeStoppedCounter sans tickLatched), alors que l'arrêt par TxCR = 0 le
+// garde. [B] MC68901 janv. 1984 § 5.1.2 p. 5-2 : l'entrée négative arrête « le prescaler et le
+// compteur principal » — elle porte donc aussi sur l'étage qui décompte, ce que TxCR = 0 ne
+// fait pas dans [D] MiSTery mfp_timer.v:170-172,202 @ a00deb5 (delay_mode = control[3] == 0
+// reste vrai à l'arrêt). Lecture du texte, pas preuve : la Fig. 5-1 ne dessine que le canal
+// d'interruption, et MiSTery ne modélise pas la porte (l. 145,175-176,201 : prescaler libre
+// tant que control[2:0] ≠ 0, décompte exigeant un front synchronisé de T_I). [F] Tranché par : une retombée de TAI placée dans la dernière
+// horloge avant un décompte sur un vrai 68901, compteur relu ensuite.
 void Mfp::updatePulseGate(int timer, int64_t when) {
     if (!sched_ || !timerPulseMode(timer)) return;
     const bool armed = sched_->rawCyclesUntil(timerSource(timer)) != INT64_MIN;
     if (pulseGateActive(timer)) {
         if (!armed) scheduleTimerAt(timer, when, /*fromCounter=*/true);
     } else if (armed) {
+        if (const int64_t remSub = timerDueSub_[timer] - when * 256; remSub > 0) {
+            const int div = kMfpDiv[delayCtrl(timerCtrl(timer))];
+            const int64_t clockSub = (int64_t(256) * clkNum_) / clkDen_;
+            if (liveTimerCount(remSub, div, 256) != liveTimerCount(remSub - clockSub, div, 256))
+                NEOST_F("mfp.pulse_gate_fall_drops_latched_count");
+        }
         storeStoppedCounter(timer, when);
         timerDueSub_[timer] = 0;
         sched_->cancel(timerSource(timer));
@@ -908,7 +924,8 @@ void Mfp::writeTimerCtrl(int timer, uint8_t newCtrl) {
     // à sa valeur de départ. Délai → délai d'un autre prescaler : cf. l'en-tête, inchangé.
     const bool modeChanged = timer < 2 && (newCtrl == 8 || isPulseCtrl(old) != isPulseCtrl(newCtrl));
     if ((nowStopped || modeChanged) && !gatedOff && oldDelay >= 1 && oldDelay <= 7)
-        storeStoppedCounter(timer, sched_ ? sched_->liveNow() : 0);   // fige le compteur vivant
+        storeStoppedCounter(timer, sched_ ? sched_->liveNow() : 0,    // fige le compteur vivant
+                            /*tickLatched=*/newCtrl == 0);
     switch (timer) {                                  // mémorise le nouveau contrôle
         case 0: timer_[0x19] = newCtrl; break;
         case 1: tbcr_ = newCtrl; break;
@@ -926,9 +943,32 @@ void Mfp::writeTimerCtrl(int timer, uint8_t newCtrl) {
 // [B] MC68901 Advance Information, janv. 1984, § 5.1.1 p. 5-1 et Fig. 5-3
 // p. 5-6/5-7 (MC68901_Jan84.pdf, sha256 5441a092) : arrêter inhibe le comptage,
 // sans changer le compteur ; seul le résidu du prescaler est perdu.
-// Divergence volontaire avec [D] Hatari mfp.c:1563-1577,1606-1620 @ f0736b24 :
-// sa recharge anticipée dans le dernier intervalle de prescaler contredit la fiche.
-void Mfp::storeStoppedCounter(int timer, int64_t when) {
+// Divergence volontaire avec [D] Hatari mfp.c:1645-1657 @ 36a8acf0 (MFP_ReadTimer_CD, même
+// règle dans MFP_ReadTimer_AB) : sa recharge anticipée dans tout le dernier intervalle de
+// prescaler contredit la fiche, et le titre qu'Hatari cite pour elle la contredit aussi.
+// La routine de sauvegarde du MFP de ST Connexion (Punish Your Machine, écran F8 du menu
+// HELP, $4F50 : TACR=1, TACR=0, relire TADR jusqu'à 01) se bloque avec cette règle dès
+// qu'une impulsion marche→arrêt décompte : à 2→1 le compteur s'arrête à 01 dans son
+// dernier intervalle, la règle le recharge et la boucle ne lit jamais 01. Chez Hatari
+// l'impulsion dure exactement une période de prescaler et la règle ne joue qu'au dernier
+// pas : elle imite le décompte qu'un vrai 68901 fait PENDANT une impulsion courte, que
+// modélise `tickLatched` ci-dessous (docs/CASE_STUDIES.md, « Punish Your Machine »).
+//
+// tickLatched (arrêt par TxCR = 0) : [D] RTL MiSTery atarist/mfp_timer.v:119,145-177,202 @ a00deb5
+// (tools/setup_silicon_refs.sh) — le prescaler bascule `timer_tick` au div-ième front de
+// l'horloge des timers, et le décompte n'a lieu qu'au front SUIVANT (`timer_tick_r ^
+// timer_tick`), en mode délai, ce que `delay_mode` (control[3] == 0) reste aussi à l'arrêt :
+// un arrêt entre ces deux fronts n'empêche pas le décompte déjà engagé. Les dates des
+// échéances d'un timer qui court ne changent pas (décompte au div+1-ième front dans les deux
+// modèles). Ce n'est pas un bloc dérivé d'un schéma : grade D, mais le seul à dater ce
+// front ; la fiche [B] ne le date pas. [C] Contrat : la boucle $4F50 de ST Connexion exige
+// qu'une impulsion de 12 cycles CPU (3,68 horloges des timers, prescaler /4) décompte, au
+// moins parfois ; c'est le cas quand le 4e front tombe dans l'impulsion (~68 % des phases).
+// [F] Si le décompte engagé tombe à 01 : la fiche § 5.1.1 recharge depuis TxDR et produit
+// la fin de comptage ; MiSTery (l. 122-124, « from Hatari ») ne recharge pas un timer arrêté
+// à ce moment et laisse 00 (= 256). On suit la fiche ; tranché par : une mesure sur 68901.
+void Mfp::storeStoppedCounter(int timer, int64_t when, bool tickLatched) {
+    static constexpr int kTimerSrc[4] = {SRC_TIMERA, SRC_TIMERB, SRC_TIMERC, SRC_TIMERD};
     const int ctrl = delayCtrl(timerCtrl(timer));     // contrôle AVANT l'arrêt
     uint8_t reload;
     switch (timer) {
@@ -945,7 +985,24 @@ void Mfp::storeStoppedCounter(int timer, int64_t when) {
         // avec TimerIsStopping — il n'y a donc pas deux arrondis à faire diverger.
         const int64_t dueSub = timerDueSub_[timer];
         if (dueSub > 0 && sched_->rawCyclesUntil(timerSource(timer)) != INT64_MIN) {
-            const int64_t remSub = dueSub - when * 256;
+            int64_t remSub = dueSub - when * 256;
+            // Décompte engagé (cf. l'en-tête) : le front qui le déclenche précède d'une
+            // horloge des timers celui où il a lieu, et l'échéance tombe sur ce dernier.
+            if (tickLatched && remSub > 0) {
+                const int64_t clockSub = (int64_t(256) * clkNum_) / clkDen_;
+                remSub -= clockSub;
+                if (remSub <= 0) {
+                    // Le décompte engagé tombe à 01 : recharge (count = reload) et fin de
+                    // comptage, choix [F] de l'en-tête.
+                    NEOST_F("mfp.stop_latched_count_at_01");
+                    // Datée du front où le décompte a lieu, l'échéance timerDueSub_, avec le
+                    // même plafond que scheduleTimerAt et onTimerExpire : la même date que si le
+                    // timer avait couru, et non celle de l'écriture qui l'arrête (≤ 3,3 cycles
+                    // CPU plus tôt). Même modèle [D] MiSTery que l'en-tête ; raiseAt et updateIrq
+                    // acceptent une date future (MFP_IRQ armé à irqTime_ + kIrqDelayToCpu).
+                    raiseAt(kTimerSrc[timer], (dueSub + 255) >> 8);
+                }
+            }
             // Même compte que readTimerData (liveTimerCount). L'ancien plancher
             // `max(1, …)` ne faisait que masquer le $00 de l'arrondi par défaut ; le
             // compte exact est ≥ 1 dès que remSub > 0.
@@ -1510,8 +1567,9 @@ uint8_t Mfp::gpipInput() const {
     if (dcdLine_)       v &= ~0x02;              // bit1 = RS232 DCD
     if (busyLine_)      v &= ~0x01;              // bit0 = Centronics BUSY
     if (falcon_) {
-        // Falcon030 (cf. Mfp.hpp, setFalconWiring) : I3 = /HREQ du DSP au lieu du
-        // blitter, I7 = SNDINT au lieu du moniteur, I5 = FDC, IDE ou SCSI.
+        // Falcon030 (cf. Mfp.hpp, setFalconWiring) : I3 = DSPINT du port DSP (J9 br. 22,
+        // rappel R148 ; rien de branché → 1), ni blitter ni HREQ ; I7 = SNDINT au lieu
+        // du moniteur ; I5 = FDC, IDE ou SCSI.
         v |= 0x88;
         // I1 et I2 ne sont pas les DCD et CTS d'un port RS-232 : celui du Falcon est sur le
         // SCC. [B] SG C303062-001 § 2.3.3.2 : GPIP1 « Printer Acknowledge », GPIP2 « MIDI ».
@@ -1525,7 +1583,6 @@ uint8_t Mfp::gpipInput() const {
         // porte U28 vers IO4. GPIP2 suit donc l'IRQ de l'ACIA MIDI seule, active basse.
         v |= 0x06;
         if (aciaLineMidi_) v &= uint8_t(~0x04);
-        if (dspLine_)              v &= uint8_t(~0x08);
         if (sndintLow_ || monButton_) v &= uint8_t(~0x80);
         if (ideLine_ || scsiLine_) v &= uint8_t(~0x20);
     }

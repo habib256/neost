@@ -109,6 +109,8 @@ public:
     explicit Bus(std::size_t ramBytes = 512u * 1024u, MachineType profile = MachineType::Ste);
 
     static constexpr uint32_t kTtRamBase = 0x01000000u;
+    // Falcon030 : 24 bits. [B] SG C303062-001 schéma rév. L (8/06/93, SHA-256 05c2d222…) f. 12 (p. PDF 166) : A31-A24
+    //     (br. 23-32) du 68030 U55 non reliés ; seuls ADDR0-23 vont sur la carte.
     uint32_t addressMask() const { return machine == MachineType::Tt ? 0xFFFFFFFFu : stmap::ADDR_MASK; }
     // [B] Atari TT030 Hardware Reference Manual, juin 1990, §V :
     // « ST Compatible Image » est décodée aux bases $00000000 et $FF000000.

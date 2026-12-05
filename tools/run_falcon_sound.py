@@ -108,7 +108,10 @@ def program_ssi(text_bytes=0):
 
 
 ADC_BUF, ADC_LEN = RES + 0x100, 0x4000        # 4 096 paires de 16 bits, derrière le témoin
-PSG_TP = 64                                   # période de ton : 250 663 / (2 × 64) Hz
+PSG_TP = 64                                   # période de ton : 250 000 / (2 × 64) Hz
+# [B] Service Guide C303062-001 § 2.1.6, tableau du SDMA (p. PDF 30) : CLK2 = 32 MHz / 16, d'où
+# une grille de 250 000 Hz (YM2149::kFalconYm250Hz) ; le bus ÷ 32 donnait 250 663 (+4,6 cents).
+PSG_GRID_HZ = 250000
 
 
 def program_adc(text_bytes=0, volume=15):
@@ -170,11 +173,16 @@ def judge_adc(raw):
     tail = list(range(first + 200, len(left)))
     if any(left[i] != right[i] for i in tail):
         return "left and right differ (the PSG is mono)", ""
-    cross = sum(1 for i in tail[1:] if (left[i] >= 0) != (left[i - 1] >= 0))
+    # Fréquence entre le premier et le dernier front montant : la résolution (un échantillon sur
+    # ~4 000) sépare la grille de CLK2 de celle du bus (0,27 %), ce que le compte seul des
+    # passages ne faisait pas.
+    ups = [i for i in tail[1:] if left[i - 1] < 0 <= left[i]]
     peak = max(abs(left[i]) for i in tail)
-    hz = cross / 2 / (len(tail) / (25175000 / 512))
-    want = 250663 / (2 * PSG_TP)
-    if abs(hz / want - 1) > 0.02 or peak < 1000:
+    if len(ups) < 2:
+        return "PSG square has no period in the buffer", ""
+    hz = (len(ups) - 1) / ((ups[-1] - ups[0]) / (25175000 / 512))
+    want = PSG_GRID_HZ / (2 * PSG_TP)
+    if abs(hz / want - 1) > 0.001 or peak < 1000:
         return f"PSG square not recognised ({hz:.1f} Hz for {want:.1f}, peak {peak})", ""
     return None, f"{hz:.1f} Hz for {want:.1f}, peak {peak}, {len(tail)} pairs"
 

@@ -62,6 +62,16 @@ public:
     // Horloge bus du Mega STE : callbacks SCC_BRG_A/B branchés par Machine.
     void setTtClock(std::function<int()> timerCOutputDivider) { ttClock_ = std::move(timerCOutputDivider); }
     void updateTtClock() { if (ttClock_) updateSerial(1); }
+    // PCLK en Hz ; 0 = l'horloge du bus (CLK8 du Mega STE et du TT, cf. updateBrg). Propriété
+    // du modèle, hors snapshot. Falcon030 : 8 000 000 Hz.
+    // [B] Atari Falcon030 Service Guide C303062-001 (1ᵉʳ oct. 1992), SHA-256 05c2d222…,
+    //     schéma C303007-001 rév. L du 8/06/93 — f. 10 (p. PDF 164) : PCLK (br. 23) du 85C30
+    //     U13 = CLK8 ; f. 7 (p. 161) : CLK8 = br. 106 du SDMA U36, dont CLK32I (br. 104) =
+    //     DSP_32M ; f. 14 (p. 168) : DSP_32M = oscillateur U37 « 32MHZ ». § 2.1.6, tableau du
+    //     SDMA (p. 24 imprimée, p. PDF 30) : « 106 CLK8 Output Free running 32 Mhz clock
+    //     divided by four ». Déduction : 8,000 MHz, indépendant du quartz vidéo du bus.
+    void setPclkHz(int64_t hz) { pclkHz_ = hz; }
+    int64_t pclkHz() const { return pclkHz_ ? pclkHz_ : neost::pacing::cpuHzInt(); }
     void setDmaRequestSink(std::function<void()> sink) { dmaRequestSink_ = std::move(sink); }
     bool dmaRequestA(bool transmit) const;
     void setScheduler(Scheduler* scheduler) { sched_ = scheduler; }
@@ -140,7 +150,7 @@ public:
             ar.check(ch.breakPending <= 3, "Scc::invalid BREAK edge mask");
             ar.check(!ch.txActive || ch.tsrFull, "Scc::active TX without TSR");
             ar.check(ch.brgSource == 0 || ch.brgSource == 3672000 || (ttClock_ && ch.brgSource == 2457600)
-                     || ch.brgSource == neost::pacing::cpuHzInt(),
+                     || ch.brgSource == pclkHz(),
                      "Scc::invalid BRG source");
             ar.check(ch.brgSource ? ch.brgFraction < ch.brgSource : ch.brgFraction == 0,
                      "Scc::invalid BRG fraction");
@@ -154,7 +164,7 @@ public:
             for (int i = 0; i < 2; ++i) {
                 ar.check(ch.serialDivisor[i] == 0 || ch.serialDivisor[i] == 2*3672000
                          || ch.serialDivisor[i] == 2*2457600
-                         || ch.serialDivisor[i] == 2*neost::pacing::cpuHzInt(), "Scc::invalid serial clock divisor");
+                         || ch.serialDivisor[i] == 2*pclkHz(), "Scc::invalid serial clock divisor");
                 ar.check(ch.serialDivisor[i] ? ch.serialFraction[i] < ch.serialDivisor[i]
                          : ch.serialFraction[i] == 0, "Scc::invalid serial clock fraction");
             }
@@ -254,6 +264,7 @@ private:
     void    updateBrg(int channel);
     int64_t nextBrgPeriod(int channel);
     std::function<int()> ttClock_;
+    int64_t pclkHz_ = 0;
     std::function<void()> dmaRequestSink_;
     std::function<void(const std::vector<uint8_t>&)> sdlcSink_;
     struct Sdlc {

@@ -1344,6 +1344,58 @@ CPU + GSTMCU a été exécuté séparément ci-dessus. Journal local :
 `build/demo-fixes/full-stop-authorized.log`. Graphify absent de cet hôte :
 carte non régénérée.
 
+## Punish Your Machine : ST Connexion sauve le MFP par impulsions de Timer A (2026-12-05)
+
+Symptôme : l'écran F8 du menu HELP (« Let's do the twist again », ST Connexion, disque B)
+restait noir pour toujours, chez NeoST seulement ; Hatari @ `36a8acf0` l'affiche.
+
+Cause, relevée par trace (`--break 4F50`, `--trace`) : avant de lancer l'écran, ST Cnx sauve
+l'état de la machine (`$4E48` : vidéo, PSG, registres du MFP). Pour lire la valeur de
+**recharge** d'un timer, qu'aucun registre ne rend, la routine `$4F50` pulse le timer :
+
+```
+$4F50  move.b D3,(A2)     ; TACR = 1 (délai /4)
+$4F52  move.b D4,(A2)     ; TACR = 0, 12 cycles CPU plus tard (3,68 horloges des timers)
+$4F54  cmpi.b #1,(A3)     ; TADR = 01 ?
+$4F58  bne    $4F50
+       … puis une impulsion de plus à 01 ($4F5A) : le compteur recharge, TADR rend la recharge
+```
+
+NeoST faisait partir le prescaler au front suivant de l'horloge des timers et ne décomptait
+qu'au div+1-ième front ; l'arrêt annulait tout : une impulsion de 3,68 horloges ne décomptait
+jamais, la boucle tournait sans fin. Trace Hatari filtrée (`mfp_start,mfp_read`, en flux) : chez
+lui chaque impulsion décompte exactement un (256 → 255 → … → 1), parce qu'il date le départ du
+timer en arrière (`pending_cyc`) ; au dernier pas, sa règle « arrêt dans le dernier intervalle de
+prescaler → recharge » produit la recharge que la routine lit.
+
+Correction sourcée, `Mfp::storeStoppedCounter` (`tickLatched`) : [D] RTL MiSTery
+`atarist/mfp_timer.v:119,145-177,202 @ a00deb5` — le prescaler bascule `timer_tick` au div-ième
+front, le décompte a lieu au front suivant et `delay_mode` reste vrai à l'arrêt : un arrêt
+tombé entre ces deux fronts n'annule pas le décompte engagé. Les dates d'un timer qui court
+ne changent pas (décompte au div+1-ième front dans les deux modèles). À 01, le décompte engagé
+recharge et produit la fin de comptage ([B] MC68901 janv. 1984 § 5.1.1 p. 5-1) ; MiSTery
+laisse 00 (l. 122-124, « from Hatari ») : [F], tranché par une mesure sur 68901. [C] le contrat
+de la routine : une impulsion de 12 cycles doit décompter au moins parfois ; avec la correction
+elle décompte quand le 4e front tombe dedans (~68 % des phases), jamais deux fois. La fin de
+comptage d'un tel arrêt est datée du front du décompte (`timerDueSub_`), non de l'écriture ;
+l'écran est inchangé (0 px), la sonde `mfp.stop_latched_count_at_01` y passe 5 fois.
+
+Plage, par une avance expérimentale du premier décompte (variable d'environnement, retirée) :
+avance 0 → noir ; 1 horloge, 2 horloges, div − 1 → écran ST Connexion. La correction sourcée
+équivaut pour ces impulsions à l'avance d'une horloge, borne basse de la plage.
+
+La règle d'Hatari, elle, **casse** l'écran dès que l'impulsion décompte : à 2 → 1 le compteur
+s'arrête à 01 dans son dernier intervalle, la règle le recharge depuis TADR (0), 01 n'est jamais
+lu. Essai : avance 1 et règle d'Hatari → noir. L'arrêt littéral de la fiche (A43, 2026-11-10)
+est donc conforté par le titre même qu'Hatari cite pour sa règle (`HATARI_DIVERGENCES.md`).
+Froggies Over The Fence, l'autre titre cité : disquettes absentes de ce poste, non rejoué.
+
+Recette : TOS 1.02 UK, ST 1 Mo, disque 1 en A ; Espace à 4000 et 7500, HELP à 9700, F8 à 10010,
+disque 2 en A à 10200 (`--disk-at`), Espace à 10400 ; texte fixe « featuring 18 kHz 4-voice… »
+à 12000, identique au pixel à Hatari (VBL 11999 à 12001). Étalon `punish_your_machine_stcnx`
+(`ref_kind` hatari ; `run_etalons.py` apprend `disk_at`). Garde de puce nue :
+`tests/mfp_pulse_logic.cpp` (boucle de ST Connexion, arrêt dans la dernière horloge).
+
 ## Démos Falcon et TT (2026-12-04)
 
 Critère fixé par l'auteur : les profils TT030 et Falcon030 seront présentables « quand le TT
@@ -1431,7 +1483,7 @@ et Sonolumineszenz en dépendaient.
 | Yepyha (Toons) | ✅ neige, logo Toons, ballons, salle en fil de fer, escargot (jusqu'à 4 800) | ✅ |
 | in2ition (Mystic Bytes, FPU) | ✅ mêmes écrans (logo, bokeh, titres) | ✅ |
 | Joy (New Beat) | ✅ logos New Beat et Joy animés | ✅ |
-| Obnoxious (Inter), lanceur à 10 VBL | ✅ logos, fil de fer, image, bulles, rayons (jusqu'à 6 000) quand son Timer D est programmé dans une phase saine ; figée en noir 320 × 100 dans ~19 % des phases du quartz du MFP : course de la démo elle-même, prouvée par balayage (section suivante) | noir puis partiel |
+| Obnoxious (Inter), lanceur à 10 VBL | ✅ logos, fil de fer, image, bulles, rayons (jusqu'à 6 000) quand son Timer D est programmé dans une phase saine ; figée en noir 320 × 100 dans ~11 % des phases du quartz du MFP (27 % avant le décompte engagé à l'arrêt, 2026-12-05) : course de la démo, prouvée par balayage (section suivante) | noir puis partiel |
 | Beams (tSCc) | ✅ = Hatari | ✅ |
 | 124 Beers Later (Trio, VGA) | ✅ logo Trio, images | ✅ |
 | Chaos A.D. (DNT Crew), touche F | ✅ enchaîne jusqu'à 9 600 : disquette, anti-Intel, « presents », plasma en deux cadres, logo DNT dévoilé par blocs, « coming up » ; la hauteur du premier plasma (Hatari : moitié) reste [F] sans capture | plasma à mi-hauteur selon sa table |
@@ -1526,16 +1578,44 @@ une fraction de cycle du MFP suffit à changer l'issue.
 Ce n'est donc pas une durée fausse du modèle qui place NeoST dans la fenêtre : aucun choix
 de la période du Timer D (exacte, [B] quartz et prescaler), de la VBL ou du démarrage du
 programme ne ferait disparaître la fenêtre, qui ne dépend que de la durée de l'`andi.b`
-face à 3,26 µs. Elle ne se fermerait que si les deux écritures étaient séparées d'au moins
-3,26 µs (52 horloges du 68030) ; NeoST les sépare de 42 (la lecture et l'écriture de
-l'`andi.b`, chacune un cycle d'E/S de 4 horloges plus l'attente de 500 ns du MFP, [F] reprise
-du ST), soit 2,62 µs. Une attente du MFP plus courte sur le fer élargirait la
-part fatale (un tiers pour 2,2 µs). Le readme de la démo signale des blocages et les
+face à 3,26 µs. Le readme de la démo signale des blocages et les
 attribue surtout au disque dur (« There are still some falcons where the demo won't run
 correctly. We don't know why, but mostly this is the fault of the harddisk-controller or the
 harddisk itself ») : il ne témoigne donc pas de cette course ; aucun témoignage chiffré trouvé
-(pouet prod 17786, 39 commentaires ; demozoo 55797 ; absent de la table de compatibilité
-d'Hatari).
+(pouet prod 17786, 39 commentaires, relus le 2026-12-05 ; demozoo 55797 ; atari-forum
+inaccessible au robot ; absent de la table de compatibilité d'Hatari).
+
+**Reprise du 2026-12-05 (lot r7) : ce qui a été cherché pour la sauver.**
+
+- Le chemin fatal l'est bien : le gestionnaire `$1FB6A` repasse en IPL 3 et appelle le mixeur,
+  qui recharge sa taille de bloc depuis `$22BA0`, que l'initialisation interrompue n'a pas
+  posé. Le 984 que rend le DSP est une constante de son programme (`r7 − r6` = `$2BD8 − $2800`
+  au premier mot hôte, trace `NEOST_DSP_TRACE`) : aucun minutage du DSP ne rendrait 0.
+- Hatari @ `36a8acf0` (rustine Timer D éteinte : `bPatchTimerD = false`, `configuration.c:847`,
+  pas « activée par défaut ») passe le cas fatal grâce à sa règle d'arrêt : trace « stopping
+  timer while data reg between 1 and 0 : forcing data to 246 » à `pc=$1FB0A`, puis la démo
+  tourne (bulles, fil de fer, rayons). Rétablie chez NeoST (essai), elle sauve 56 phases sur
+  56 — mais elle casse ST Connexion (section précédente) : refusée.
+- Le décompte engagé à l'arrêt ([D] RTL MiSTery, section précédente) ferme une partie de la
+  fenêtre : deux fronts sauvent désormais (le basculement du prescaler une horloge avant le
+  passage par 01, et le passage), la part fatale devient (7 − g)/8 pour un écart de g horloges
+  des timers. Balayage sans lanceur (k = 0 à 47 et 8 graines `--mfp-phase-seed`, issue à
+  3 600) : **15 figés sur 56 avant (26,8 %), 6 après (10,7 %)** ; k = 17, 23, 37, 38, 45, 46,
+  aucune graine. Pas zéro : le lanceur du banc reste.
+- Durée des accès au MFP du Falcon : [B] schéma rév. A f. 2 et 3 (MFP U31 sur CLK4 du COMBEL),
+  [B] Service Guide C303062-001 § 2.1.5.4 et § 2.1.8.2, [D] listings des GAL U63/U68
+  reconstruits par R. Czuba, 1997 (`F030_GALs_Czuba.zip`, SHA-256 `bead7487…`) : DSACK1 est le DTACK
+  du MFP validé par AS retardé de deux fronts, sans registre ; un accès dure donc max(4
+  horloges, DTACK), ~5 à 12 horloges selon la phase de CLK4, et non 4 + 500 ns (12). L'écart
+  entre les deux écritures tomberait vers 1,8 à 2,6 µs (4,5 à 6,3 horloges des timers, sur la
+  grille de 250 ns de CLK4) : la part fatale serait de 9 à 31 % avec la correction, de 21 à
+  44 % sans. Cela n'aide pas la démo ; non appliqué (changement du minutage de tout le
+  Falcon, chiffrage dans `Cpu68k.cpp`). Seule une fenêtre de 7 horloges des timers (2,85 µs)
+  ou plus la fermerait.
+- Restent ouverts : la fiche MK68901 dit qu'écrire TxDR pendant que le compteur vaut 01 charge
+  une valeur **indéterminée** (MK68901, SGS-Thomson, déc. 1988, p. 10/33) ; la démo le fait dans la moitié des phases. Un vrai
+  Falcon qui ne se fige jamais désignerait ce point, ou la latence du prescaler au départ en /200,
+  que rien ne date pour un départ après un arrêt à 01.
 
 Recette du banc (`tools/run_falcon_demos.py`, `launch_vbls=10`) : le lanceur attend 10 VBL,
 phase saine au centre de la fenêtre (passage 14,3 cycles après TDDR à la première
@@ -1546,7 +1626,7 @@ d'Obnoxious qui tombe sur le noir 320 × 100 se tranche par un nouveau balayage,
 réenregistrement.
 Empreintes à 3 600 (bulles), 4 800 (transition) et 6 000 (rayons) ; la trame 2 400 (noir
 de transition 320 × 100) n'est plus jugée. Tranché sur le fer par : la démo relancée une
-vingtaine de fois à froid sur un Falcon (une sur cinq environ doit se figer au même endroit,
+vingtaine de fois à froid sur un Falcon (une sur dix environ doit se figer au même endroit,
 en noir juste après l'écran 800 × 240 du début), ou la durée d'un `andi.b` sur le MFP mesurée
 à l'analyseur logique.
 

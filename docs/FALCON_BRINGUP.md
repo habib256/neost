@@ -91,18 +91,32 @@ Interruptions et entrées du MFP :
 
 - [B] Service Guide C303062-001 § 2.1.5.2 : le niveau 6 regroupe le MFP et le DSP, le
   niveau 5 le SCC, le niveau 4 la VBL et le niveau 2 la HBL. Le COMBO code IPL0-2 sans SCU.
-- [B] Schéma rév. A, feuille 13 : HREQ du DSP rejoint le fil XMFPINT. À l’IACK, le
-  vecteur IVR du DSP passe avant celui du MFP. [D] Hatari `newcpu.c:2922-2931` @ a03cd7c3
-  donne cet ordre ; aucune source primaire lue ne le fixe ([F]).
-- [B] Service Guide § 2.3.3.2 : GPIP3 reçoit le DSP, et non le blitter. GPIP5 reçoit le
-  FDC, l’IDE et le SCSI en ET câblé. GPIP7 reçoit SNDINT, et non le moniteur. TAI reçoit
-  SOUNDINT.
+- [B] Schéma rév. A, feuille 13, et rév. L (Service Guide C303062-001, schéma
+  C303007-001 du 8/06/93), f. 14 (p. PDF 168) : HREQ du DSP rejoint le fil XMFPINT.
+  À l’IACK de niveau 6, le MFP passe **avant** le DSP (2026-12-05) : [B] rév. L f. 3
+  (p. 157), IEI du MC68901 tiré à la masse par R146, IACK direct ; IEO vers le GAL U44
+  (f. 13), qui produit XHACK pour le DSP. [B] MC68901 § 2.1.4.3-2.1.4.4 : le MFP dont IEI
+  est bas passe son vecteur, IEO ne descend que s’il n’a rien. Le DSP rend IVR quand le
+  MFP passe la main. [C] Relevé JEDEC de la puce, `U44.JED` (lu par L. Amsdon), décodé avec
+  la table du GAL20V8 en mode complexe : HACK (actif bas) = /XMFPINT · /XIACK · /XIEO_MFP,
+  le DSP n'est acquitté que si IEO descend. [D] Le listing reconstruit par R. Czuba (1997),
+  `U44.LCR`, écrit `IEOMFP` sans négation : erreur du listing, pas du câblage.
+  Hatari sert le DSP d’abord (`newcpu.c:2926-2932` @ 36a8acf0) : écart voulu.
+- [B] Service Guide § 2.3.3.2 : GPIP3 reçoit « the DSP », et non le blitter. Le schéma
+  rév. L le précise (f. 3 et f. 9, 2026-12-05) : I3 = DSPINT, broche 22 du connecteur DSP
+  J9, rappelée par R148. La HREQ ne va qu’au niveau 6. Rien n’étant branché sur le port
+  DSP, GPIP3 reste à 1. [C] TOS 4.02/4.04 servent la HREQ par l’IACK vectorisé (IVR =
+  $FF, traitant en $3FC) et n’arment pas le canal GPIP3. GPIP5 reçoit le FDC, l’IDE et le
+  SCSI en ET câblé. GPIP7 reçoit SNDINT, et non le moniteur. TAI reçoit SOUNDINT.
 - [B] Schéma rév. A feuille 2, relue à 400 dpi : GPIP2 suit l’IRQ de l’ACIA MIDI (U24,
   tirée par R147), GPIP4 le ET des deux ACIA, GPIP7 (broche 32) SNDINT quel que soit le
   TOS. L’exception de Hatari pour TOS 2.07 (moniteur sur GPIP7) vaut pour la carte
   Sparrow, pas pour le Falcon030 : non reprise.
 - Le SCC est branché avec les horloges du Mega STE ([B] § 2.3.4 : PCLK à 8 MHz, RTxC à
-  3,672 MHz, TRxCB à 2,4576 MHz).
+  3,672 MHz, TRxCB à 2,4576 MHz), sauf PCLK : [B] rév. L f. 10 (p. 164), PCLK = CLK8 du
+  SDMA, 32 MHz de U37 divisés par 4, soit 8,000 MHz exacts et non l’horloge du bus
+  (2026-12-05, état v82). [F] TRxCA garde le repli BCLK de Hatari, alors que le schéma la
+  tire haut et la mène au récepteur du LAN.
 
 Registres du COMBEL :
 
@@ -117,8 +131,10 @@ Registres du COMBEL :
   ses valeurs de 8 MHz ([F]). Bit 3 (« Blitter Flag » selon un commentaire de Hatari) :
   aucune source primaire, non modélisé.
 - `$FF8006` porte M1:M0 dans les bits 7-6 : mono, RGB, VGA ou TV ([B] Toolkit v1.1
-  Hardware.14-15). La signification des segments du DIP U56 vient de [B] § 2.1.9. Le
-  codage des bits reprend Hatari ([D]).
+  Hardware.14-15). Les bits 0-3 sont les ponts U46 du schéma rév. L f. 6, que le § 2.1.9
+  appelle DIP « U56 » ([B]) ; leur sens vient du § 2.1.9, leur polarité et la valeur `$x6`
+  de Hatari ([D], [F]). `$FF9200` (`$BF`) : ponts U47, « U57 » du § 2.1.9, numérotés 6-8
+  au schéma et 5-7 au texte ([F], cf. `Bus::rdStePads`).
 - `$FF8961` est en écriture seule ([B] § 2.1.7) et relit `$FF` ([F]). Les bits 2-7 de
   `$FF820A` sont à 0 ([D]).
 - [B] Service Guide § 1 : avec `--fpu`, TOS 4.04 pose le cookie `_FPU = $00020000`.
@@ -136,10 +152,21 @@ Horloges :
 
 - [B] Schéma rév. A, feuilles 1 et 3 : un quartz Y3 de 32,084988 MHz (PAL) ou un
   oscillateur U65 de 32,215905 MHz (NTSC) produit CLK32 pour le COMBEL et VID32MHZ pour
-  le VIDEL. L’horloge maîtresse du profil reste celle du quartz de la région.
-- [B] Feuille 13 : un oscillateur séparé U37 de 32,000 MHz attaque seulement EXTAL du DSP.
-- [B] Service Guide § 2.1.5.10 : FCCLK vaut 32 MHz divisé par 4 en DD, soit l’unité du
-  Scheduler. L’AJAX n’a donc pas de conversion d’horloge.
+  le VIDEL. L’horloge maîtresse du profil reste celle du quartz de la région : `--quartz
+  auto` donne 32,215905 MHz à un TOS NTSC (rév. L f. 2 : U65 « (VALUE=32.215905MHz) », valeur
+  NTSC ; depuis le 2026-12-05, 32,0424 MHz du STF avant).
+- [B] Feuille 13 : un oscillateur séparé U37 de 32,000 MHz attaque EXTAL du DSP. Le schéma
+  rév. L (f. 7 et 14, 2026-12-05) montre qu’il attaque aussi CLK32I (broche 104) du SDMA.
+  Le SDMA en tire CLK8 (PCLK du SCC), CLK2 (PSG) et FCCLK (AJAX) : [B] § 2.1.6, tableau
+  du SDMA, p. PDF 30, lu sur l’image.
+- FCCLK vaut 32 MHz divisés par 1, 2 ou 4 selon le registre de densité. En DD, l’AJAX
+  tourne donc à 8,000 MHz, et non à l’unité du Scheduler (8,021 MHz en PAL). Ses cycles
+  sont convertis depuis 8 000 000 Hz (`Fdc.cpp`, 2026-12-05). Hatari dérive FCCLK du
+  quartz vidéo : écart voulu.
+- [B] CLK2 du PSG vaut 32 MHz / 16 = 2,000 MHz (même tableau). La grille du PSG du
+  Falcon est donc de 250 000 Hz, indépendante du quartz vidéo (`YM2149::ym250Hz`,
+  2026-12-05) ; le bus / 32 (250 663 Hz) la faisait jouer 4,6 cents trop haut, comme
+  Hatari. [F] La broche SEL (23) du YM-3439 n’est pas suivie sur la f. 3.
 
 ## DSP56001 dans la machine
 
@@ -324,7 +351,7 @@ pour un port étroit). Le paiement a lieu avant l'accès.
 | --- | ---: | --- |
 | ST-RAM | 4 horloges | [B] Service Guide § 2.1.4 « usually four clock cycles », § 2.1.9 (U56-1 : 0 ou 1 attente) |
 | ROM | 4 horloges | [F] ROM de 125 ns ([B] § 2.1.3) : sans attente, 156 − 25 − 4 = 127 ns ne suffisent pas ([B] Data Sheet spécs 6 et 27, UM § 7.3.1) ; U56-3/4 non relevés |
-| E/S (COMBEL, VIDEL, MFP, PSG, IDE, cartouche) | 4 horloges, plus les attentes propres au MFP, au PSG et à l'ACIA | [F] délai de DSACK de U44/U63 inconnu ; [B] l'attente propre s'ajoute : Service Guide § 2.1.5.5 et 2.1.8.1-5 (bus 68000, DTACK par U63), le DTACK du MFP suit son horloge (MC68901 § 7.7 : ~50 à ~520 ns) ; durée de 500 ns reprise du ST ([D] Hatari, [F] ici) |
+| E/S (COMBEL, VIDEL, MFP, PSG, IDE, cartouche) | 4 horloges, plus les attentes propres au MFP, au PSG et à l'ACIA | [D] listings des GAL U63/U68 reconstruits par R. Czuba, 1997 (`F030_GALs_Czuba.zip`, SHA-256 `bead7487…`) : DSACK1 = DTACK du COMBEL ou du MFP · DLYAS (AS retardé de deux fronts), combinatoire → 4 horloges au moins ([B] MC68030 UM 3e éd. § 7.3.1-7.3.2 : DSACK échantillonné fin S2 puis aux fronts descendants) ; [F] phase de CPUCLKB. Pour le MFP ([B] schéma rév. A f. 2 : U31 sur CLK4 ; MC68901 § 7.7 : DTACK ≤ 220 ns après le front descendant qui reconnaît CS) l'attente ne s'ajoute pas : max(4 horloges, DTACK), ~5 à 12 horloges selon la phase de CLK4 ; le modèle (4 horloges + 500 ns reprises du ST, [D] Hatari) en est une borne haute, non corrigée (chiffrage dans `Cpu68k.cpp`, 2026-12-05) |
 | Port hôte du DSP | 4 horloges par octet | [B] minimum 3 + [F] une attente ([Port hôte vu du 68030](#port-hôte-vu-du-68030)) |
 | Toute zone, processeur à 8 MHz | 3 horloges | [F] minimum du cycle asynchrone |
 
@@ -691,9 +718,10 @@ Mega STE et TT ne change pas : les sections du Falcon ne s’écrivent que sur c
   affichée (celle de la trame précédente, que le VIDEL redessine) l’accompagne quand elle
   en diffère, pour qu’une reprise montre ce que montrait la sauvegarde ; le tampon ARGB du
   Shifter ST, inutile au Falcon, n’y est plus (format v75).
-- Au chargement, les lignes GPIP3 (HREQ), GPIP5 (IDE, SCSI) et GPIP7 (SNDINT) sont
-  re-dérivées des puces, au dernier niveau qu’elles ont signalé, et posées sans front
-  (`Mfp::restoreFalconLines`) : un front déjà vu est dans l’IPR restauré. TAI et l’IPL
+- Au chargement, les lignes GPIP5 (IDE, SCSI) et GPIP7 (SNDINT) sont re-dérivées des
+  puces, au dernier niveau qu’elles ont signalé, et posées sans front
+  (`Mfp::restoreFalconLines`) : un front déjà vu est dans l’IPR restauré. GPIP3 (DSPINT du
+  port DSP) est constante à 1 depuis le 2026-12-05 : rien à re-dériver. TAI et l’IPL
   sont dans les états du MFP et du CPU. Le repère d’horloge du DSP est borné : un retard de
   plus de 2^26 cycles DSP sur l’horloge du bus est refusé.
 - États autonomes : les calques d’écriture des unités IDE suivent ceux du SCSI, sur le

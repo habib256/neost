@@ -1045,6 +1045,7 @@ void Fdc::reset(bool cold) {
     cr_  = 0;
     str_ = 0;
     sr_  = 1;
+    fdcConvRem_ = -1;
     statusTypeI_ = false;
     if (cold) {                    // à froid seulement : TR/DR + mot $FF8604 rémanent ([D] fdc.c:1201-1207 @ f0736b24)
         tr_ = 0;
@@ -1210,8 +1211,8 @@ void Fdc::bufferAdd(uint8_t b) {
 // FCCLK (entrée CLK de l'AJAX U409) et HD A SEL (J401 broche 2).
 // [C] TOS 3.06 bios/floppy.S : denselect $FF860E prend $0000 ou $0003 ;
 // go2trac2 alterne les deux valeurs si le contrôleur ne lit aucun ID.
-// Falcon : [B] Atari Falcon030 Service Guide C303062-001 § 2.1.5.10, broche 112 du
-// COMBO : « FCCLK — 32 Mhz clock divided by 1, 2, or 4 as selected by the floppy density
+// Falcon : [B] Atari Falcon030 Service Guide C303062-001 § 2.1.6 (p. PDF 30), broche 112
+// du SDMA : « FCCLK — 32 Mhz clock divided by 1, 2, or 4 as selected by the floppy density
 // select register » ; § 2.3.2 : AJAX 1,44 Mo. [D] Hatari fdc.c:1968-1995 @ a03cd7c3 : même
 // règle que le Mega STE (DD ⇔ $FF860E & 3 = 0, HD et ED ⇔ 3). [F] Valeur de $FF860E qui
 // choisirait /1 (ED, U57 segment 5 « Quad Density ») : non documentée, ED traité comme HD.
@@ -1249,26 +1250,64 @@ int Fdc::bytesPerTrackStx(int track, int side) const {
 // SHA-256 408a1394282157945447ede283a78b96050a256316e296e98b583a75fc1fed05.
 // [D] Hatari clocks_timings.c:137-146,218-241,270-276 @ f0736b24 : bus PAL
 // à 8 021 247 Hz ; même SCLK FDC sur Mega STE. Le Scheduler compte en cycles BUS.
-// Arrondi par événement comme FDC_FdcCyclesToCpuCycles (fdc.c:1009-1021).
+// Arrondi par événement comme FDC_FdcCyclesToCpuCycles (fdc.c:1009-1021), sauf sur Falcon
+// (reste porté, fdcToBusChained).
 // Horloge bus : celle du quartz en service (neost::pacing::busHzExact, 8 021 247 au défaut) ;
 // SCLK, oscillateur à part, ne la suit pas.
-// Falcon : FCCLK = 32 MHz / 4 en DD ([B] SG C303062-001 § 2.1.5.10, cf. canHandleDensity),
-// du même oscillateur que l'unité du Scheduler (32 MHz / 4) : aucune conversion. En HD,
-// FCCLK / 2 double le débit, porté par densityFactor() comme sur TT. [D] Hatari
-// fdc.c:1012-1056 @ a03cd7c3 (FDC_Freq « 16 MHz ? » et délais × 2) revient au même
-// rythme de 8 MHz.
-static bool fdcClockIsBusClock(MachineType m) {
-    return m == MachineType::St || m == MachineType::MegaSt || m == MachineType::Falcon;
+// Falcon : FCCLK vient de l'oscillateur du DSP, pas du quartz vidéo qui cadence le bus.
+// [B] Atari Falcon030 Service Guide C303062-001 (1ᵉʳ oct. 1992), SHA-256 05c2d222…,
+//     schéma C303007-001 rév. L du 8/06/93 — f. 8 (p. PDF 162) : CLK (br. 18) de l'AJAX
+//     U20 = FCCLK ; f. 7 (p. 161) : FCCLK = br. 112 du SDMA U36 (ferrite L66), dont CLK32I
+//     (br. 104) = DSP_32M ; f. 14 (p. 168) : DSP_32M = oscillateur U37 « 32MHZ », qui
+//     attaque aussi EXTAL du DSP56001. § 2.1.6, tableau du SDMA (p. 24 imprimée, p. PDF 30,
+//     lu sur l'image) : « 112 FCCLK Output 32 Mhz clock divided by 1, 2, or 4 as selected
+//     by the floppy density select register ».
+// Déduction : 8,000 MHz en double densité, et non le bus (8,021 MHz en PAL, 8,054 en
+// NTSC) ; en HD, FCCLK / 2 double le débit, porté par densityFactor() comme sur TT.
+// [F] Délais hors transfert en HD (pas de tête, stabilisation de 15 ms, préparation des
+// commandes) : comptés à 8 MHz. [B] WD177X-00 p. 1-2, broche 18 : CLK sert « for internal
+// timing » à 8 MHz ± 0,1 %, la fiche ne décrit pas d'autre horloge ; [B] Service Guide
+// § 2.3.2 (p. imprimée 39) : l'AJAX est « a higher speed version of the 1772 », sans fiche.
+// Qu'il divise tout par deux à 16 MHz (déduction d'un circuit synchrone) ou ramène ses délais
+// à la densité, rien ne le dit ; [D] Hatari fdc.c:1018-1056 @ 36a8acf0 ne met à l'échelle que
+// le débit, comme NeoST. Tranché par : la durée d'un SEEK avec $FF860E = 3 sur un Falcon.
+// [D] Hatari clocks_timings.c:321-352 et fdc.c:1008-1056 @ 36a8acf0 : FCCLK = DSP_Freq / 2,
+// DSP_Freq pris sur le quartz vidéo (32,084988 MHz), délais × 2 → 8,021 MHz : écart voulu
+// (docs/HATARI_DIVERGENCES.md).
+static int64_t fdcClockHz(MachineType m) {
+    if (m == MachineType::St || m == MachineType::MegaSt) return 0;   // horloge du bus
+    if (m == MachineType::Falcon) return 8000000;                      // U37 / 4
+    return 8010613;                                                    // SCLK (STE, TT)
 }
 int64_t Fdc::fdcToBusCycles(int64_t cycles) const {
-    if (fdcClockIsBusClock(bus_.machine)) return cycles;
+    const int64_t fdc = fdcClockHz(bus_.machine);
+    if (fdc == 0) return cycles;
     const int64_t bus = neost::pacing::busHzExact();
-    return (cycles * bus + 8010613 / 2) / 8010613;
+    return (cycles * bus + fdc / 2) / fdc;
+}
+// Falcon : un transfert enchaîne des événements de 256 cycles FCCLK (un octet MFM en DD)
+// réancrés sur l'échéance précédente. Arrondi séparément, chacun valait 257 cycles bus au
+// lieu de 256,68 (PAL) : +0,125 % par octet, et READ TRACK (6 250 octets) finissait 2 001
+// cycles après l'index suivant ([B] WD177X-00 p. 1-13 : il commence et finit sur l'index).
+// Le reste est donc porté d'un événement enchaîné au suivant : la durée cumulée est celle
+// des cycles FCCLK cumulés, à un cycle bus près. Une chaîne rompue (départ de commande,
+// délai cadencé sur l'index, appel sans échéance) repart de l'arrondi au plus près.
+// STE et TT gardent l'arrondi par événement (cf. l'en-tête), comme [D] Hatari
+// fdc.c:1009-1021 @ f0736b24 : leurs étalons en dépendent ; écart au matériel ouvert au TODO.
+int64_t Fdc::fdcToBusChained(int64_t cycles, bool chained) {
+    const int64_t fdc = fdcClockHz(bus_.machine);
+    if (bus_.machine != MachineType::Falcon || fdc == 0) return fdcToBusCycles(cycles);
+    const int64_t bus = neost::pacing::busHzExact();
+    if (!chained || fdcConvRem_ < 0 || fdcConvRem_ >= fdc) fdcConvRem_ = fdc / 2;
+    const int64_t num = cycles * bus + fdcConvRem_;
+    fdcConvRem_ = num % fdc;
+    return num / fdc;
 }
 int64_t Fdc::busToFdcCycles(int64_t cycles) const {
-    if (fdcClockIsBusClock(bus_.machine)) return cycles;
+    const int64_t fdc = fdcClockHz(bus_.machine);
+    if (fdc == 0) return cycles;
     const int64_t bus = neost::pacing::busHzExact();
-    return (cycles * 8010613 + bus / 2) / bus;
+    return (cycles * fdc + bus / 2) / bus;
 }
 
 // Période d'un tour : constante pour .ST, dérivée de la longueur de piste pour STX
@@ -3305,7 +3344,7 @@ void Fdc::executeCommand(uint8_t cmd) {
     replaceCommandPossible_ = true;     // remplaçable pendant prepare+spinup ([D] fdc.c:4567 @ f0736b24 ; ⚠ cf. write8)
     // Le délai de préparation (type I/II/III/IV) est une commande, donc accéléré en
     // mode « FDC rapide » (jamais cadencé sur la rotation).
-    if (sched_) sched_->schedule(Scheduler::FDC, nowCyc() + fdcToBusCycles(applyFastFdc(fdcCycles)));
+    if (sched_) sched_->schedule(Scheduler::FDC, nowCyc() + fdcToBusChained(applyFastFdc(fdcCycles), false));
 }
 
 // Échéance de la machine à états : avance d'une ou plusieurs phases (les phases
@@ -3352,7 +3391,11 @@ void Fdc::onFdcEvent() {
     if (command_ != CMD_NULL && sched_) {
         // Délai de commande/transfert → accéléré en mode « FDC rapide » ; délai cadencé
         // sur la rotation (spin-up, arrêt moteur, attente d'index) → durée réelle.
-        const int delay = delayIndexPaced_ ? fdcCycles : int(fdcToBusCycles(applyFastFdc(fdcCycles)));
+        // Enchaîné (réancré sur l'échéance) : le reste de la conversion est porté.
+        const int64_t fdcDue = sched_->firingDue();
+        const int delay = delayIndexPaced_ ? fdcCycles
+                        : int(fdcToBusChained(applyFastFdc(fdcCycles), fdcDue >= 0));
+        if (delayIndexPaced_) fdcConvRem_ = -1;
         // SONDE (NEOST_FDC_LATE_DIAG=1) : retard de dispatch par rapport à
         // l'échéance, distinct de la cadence du flux et du coût du DMA RAM.
         static const bool lateDiag = std::getenv("NEOST_FDC_LATE_DIAG") != nullptr;
@@ -3374,7 +3417,6 @@ void Fdc::onFdcEvent() {
         // de 4096 cycles par bloc de 16 octets MFM. Le disque ne s'arrête pas.
         // [D] Divergence volontaire avec Hatari fdc.c:2332,2388 @ f0736b24 :
         // son réarmement conserve ce stall après compensation du retard.
-        const int64_t fdcDue = sched_->firingDue();
         // nextIndexCycles() mesure depuis nowCyc(), contrairement aux périodes
         // de transfert. La réancrer sur firingDue() retranchait le retard de
         // dispatch une seconde fois et réveillait READ TRACK avant l'index.

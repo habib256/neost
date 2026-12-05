@@ -811,8 +811,8 @@ void testSpinSkip() {
 }
 
 // Lot B2 : le DSP dans la machine Falcon. Reset par IOA4 du PSG ([B] schéma rév. A
-// feuilles 2 et 13), HREQ sur le niveau 6 et GPIP3 ([B] feuille 13 : XMFPINT ; Service
-// Guide § 2.3.3.2), port hôte par la table MMIO.
+// feuilles 2 et 13), HREQ sur le niveau 6 seul ([B] feuille 13 : XMFPINT ; GPIP3 = port
+// DSP, schéma rév. L f. 3 et 9), port hôte par la table MMIO.
 void testFalconWiring() {
     Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
     m.hardReset();
@@ -833,7 +833,9 @@ void testFalconWiring() {
     check("Falcon : GPIP3 haut sans HREQ", m.bus.read8(0xFFFA01) & 0x08, 0x08);
     m.bus.write8(0xFFA200, 0x02);                                      // ICR : TREQ
     check("Falcon : HREQ (TXDE et TREQ)", m.dsp.hreq(), 1);
-    check("Falcon : HREQ tire GPIP3", m.bus.read8(0xFFFA01) & 0x08, 0);
+    // [B] SG C303062-001 schéma rév. L f. 3, 9 et 14 (p. PDF 157, 163, 168) : I3 du MFP =
+    // DSPINT du connecteur DSP J9 (br. 22, rappel R148) ; HREQ ne va qu'à XMFPINT.
+    check("Falcon : HREQ ne touche pas GPIP3", m.bus.read8(0xFFFA01) & 0x08, 0x08);
     m.cpu.updateIpl();
     check("Falcon : HREQ demande le niveau 6", uint64_t(m.cpu.iplPin()), 6);
     m.bus.write8(0xFFA200, 0x00);
@@ -849,7 +851,7 @@ void testFalconWiring() {
     check("Falcon : pas de HREQ avant l'exécution", m.dsp.hreq(), 0);
     m.sched.syncTo(m.sched.now() + 4 * Machine::kDspSliceUnits);
     check("Falcon : la tranche du Scheduler fait monter HREQ", m.dsp.hreq(), 1);
-    check("Falcon : GPIP3 suit HREQ sans accès hôte", m.bus.read8(0xFFFA01) & 0x08, 0);
+    check("Falcon : GPIP3 reste haut, HREQ montée sans accès hôte", m.bus.read8(0xFFFA01) & 0x08, 0x08);
     const uint32_t rx = uint32_t(m.bus.read8(0xFFA205)) << 16 | uint32_t(m.bus.read8(0xFFA206)) << 8
                       | m.bus.read8(0xFFA207);
     check("Falcon : mot reçu du DSP", rx, 0x123456);
@@ -1252,6 +1254,46 @@ void testFalconHostBusCycles() {
         check("hôte 68030 : DSP rattrapé à la fin du cycle de l'octet", uint64_t(syncs[i]), uint64_t(want[i]));
 }
 
+// Ordre d'acquittement du niveau 6 sur le Falcon : le MFP (IEI à la masse, R146) passe
+// avant le DSP, qui ne reçoit HACK que par IEO du MFP via U44 ([B] SG C303062-001 schéma
+// rév. L f. 3, 13, 14 ; [B] MC68901 § 2.1.4.3-2.1.4.4). Chaque traitant écrit sa marque.
+void testFalconLevel6Order() {
+    std::vector<uint8_t> rom(512 * 1024, 0xFF);
+    std::size_t at = 0;
+    auto word = [&](uint16_t v) { rom[at++] = uint8_t(v >> 8); rom[at++] = uint8_t(v); };
+    word(0x0000); word(0x8000); word(0x00E0); word(0x0030);   // SSP = $8000, PC = $E00030
+    while (at < 0x30) word(0);
+    word(0x46FC); word(0x2000);                                // move #$2000,sr
+    word(0x60FE);                                              // bra *
+    auto put16 = [](Machine& m, uint32_t a, uint16_t v) { m.bus.ram[a] = uint8_t(v >> 8); m.bus.ram[a + 1] = uint8_t(v); };
+    auto put32 = [&](Machine& m, uint32_t a, uint32_t v) { put16(m, a, uint16_t(v >> 16)); put16(m, a + 2, uint16_t(v)); };
+    for (int mfpToo = 0; mfpToo < 2; ++mfpToo) {
+        Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
+        m.bus.rom = rom; m.bus.romBase = 0xE00000;
+        m.reset();
+        // Traitants : MFP (vecteur $40, GPIP0) → move.w #$AAAA,$1100.w ; DSP (IVR = $C0) →
+        // move.w #$BBBB,$1100.w ; puis bra *.
+        put32(m, 0x100, 0x2000); put32(m, 0x300, 0x2100);
+        const uint16_t hm[] = { 0x31FC, 0xAAAA, 0x1100, 0x60FE }, hd[] = { 0x31FC, 0xBBBB, 0x1100, 0x60FE };
+        for (int i = 0; i < 4; ++i) { put16(m, 0x2000 + 2 * i, hm[i]); put16(m, 0x2100 + 2 * i, hd[i]); }
+        m.bus.write8(0xFF8800, 14); m.bus.write8(0xFF8802, 0xEF);  // IOA4 = 0 : DSP libéré
+        m.bus.write8(0xFFA203, 0xC0);                              // IVR
+        m.bus.write8(0xFFA200, 0x02);                              // ICR : TREQ → HREQ
+        if (mfpToo) {
+            m.bus.write8(0xFFFA17, 0x40);                          // VR $40, fin auto
+            m.bus.write8(0xFFFA03, 0x00);                          // AER : front descendant
+            m.bus.write8(0xFFFA09, 0x01); m.bus.write8(0xFFFA15, 0x01);   // IERB, IMRB : GPIP0
+            m.mfp.setBusyLine(true);                               // BUSY → I0 bas : IPRB bit 0
+        }
+        m.cpu.updateIpl();
+        check("niveau 6 : HREQ assertée", m.dsp.hreq(), 1);
+        for (int i = 0; i < 6; ++i) m.stepInstruction();
+        const uint16_t mark = uint16_t(m.bus.ram[0x1100] << 8 | m.bus.ram[0x1101]);
+        if (mfpToo) check("niveau 6 : le MFP passe avant le DSP", mark, 0xAAAA);
+        else        check("niveau 6 : sans demande du MFP, le DSP rend IVR", mark, 0xBBBB);
+    }
+}
+
 int testDsp56001() {
     g_failures = 0;
     testAluExamples();
@@ -1272,6 +1314,7 @@ int testDsp56001() {
     testSpinSkip();
     testFalconWiring();
     testFalconHostBusCycles();
+    testFalconLevel6Order();
     testFalconSsiOrder();
     testSciRegisters();
     testSciTimer();

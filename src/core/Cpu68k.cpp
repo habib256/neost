@@ -772,8 +772,9 @@ public:
     //   (« accessed by the 68030 in Byte mode ») : idem.
     // Durée. [B] MC68030 UM § 7.2.8 : un cycle terminé par DSACKx dure au moins trois
     //   horloges ; le processeur ajoute des attentes, une horloge à la fois, tant que DSACKx
-    //   n'est pas reconnu. Schéma feuille 11 (lu sur image) : STERM est tirée au +5 V par
-    //   R199, aucun cycle synchrone de deux horloges n'existe sur le Falcon. [B] UM § 11.6 : les tables
+    //   n'est pas reconnu. Schéma rév. A feuille 11 (lu sur image) et [B] SG C303062-001 schéma rév. L (8/06/93, SHA-256 05c2d222…)
+    //   f. 12 (p. PDF 166) : STERM (br. 131) est tirée au +5 V par R199 4,7 k sans autre
+    //   liaison, aucun cycle synchrone de deux horloges n'existe sur le Falcon. [B] UM § 11.6 : les tables
     //   d'instructions supposent un cycle de deux horloges par opérande, et § 11.5 : les
     //   attentes s'ajoutent au temps de l'instruction. Chaque octet coûte donc
     //   kDspHostBusCycle horloges, moins les deux que la table compte déjà pour l'opérande.
@@ -871,10 +872,27 @@ public:
     //   de 250 ns au moins ; l'attente tient donc entre ~50 et ~520 ns selon la phase, en
     //   temps, quel que soit le processeur. [D] Hatari src/mfp.c:2149 @ a03cd7c3
     //   (M68000_WaitState(4), ST) : 500 ns, gardés tels quels (4 cycles de 8 MHz, ×cpuMul).
+    //   [B] Schéma Falcon030 rév. A (Atari_Falcon030_Schematic_RevA.pdf, sha256 4b376495),
+    //   f. 2 : MC68901 U31, CLK = CLK4, CS = XMFPCS, DS = XLDS, DTACK → EDTACK ; f. 3 : CLK4
+    //   (broche 193) et MFPCS (197) sortent du COMBEL U56. Le Falcon attend donc le DTACK du
+    //   MFP cadencé à 4 MHz (≤ 220 ns après le front descendant qui reconnaît CS, § 7.7).
+    //   [B] Falcon030 Service Guide C303062-001 (1ᵉʳ oct. 1992, sha256 05c2d222) § 2.1.5.4 :
+    //   le COMBO tire du 32 MHz les horloges de 16, 8, 4 MHz et 500 kHz ; § 2.1.8.2 : la PAL
+    //   U63 produit le DTACK vers le système et DSACK1 (pas d'équations dans le guide).
+    //   [D] Listings des GAL du Falcon reconstruits par R. Czuba (1997), U63.GAL/U68.GAL/U62.GAL
+    //   (F030_GALs_Czuba.zip, SHA-256 bead7487 ; leurs .JED en sont assemblés, pas relevés) : U68 DLYAS = AS retardé de deux fronts d'horloge ; U63 DSACK1 = DTACK du
+    //   COMBEL ou du MFP (EDTACK) · DLYAS, COMBINATOIRE ; U62 LDS/UDS combinatoires. D'où un
+    //   cycle d'E/S de 4 horloges au moins ([B] MC68030 UM § 7.3, DSACK échantillonné aux
+    //   fronts descendants), et pour le MFP max(4 horloges, DTACK) : l'attente ne S'AJOUTE
+    //   PAS sur le Falcon, contrairement au modèle ci-dessous (4 horloges + 500 ns = 12
+    //   horloges). Chiffré le 2026-12-05 (notes r7) : lecture ~5 à 11 horloges, écriture ~6 à
+    //   12 (DS en S3), selon la phase de CLK4 et le délai DTACK réel (max 220 ns, typique
+    //   inconnu). Non appliqué : la durée d'accès change le minutage de tout le Falcon ; à
+    //   trancher avec la grille CLK4 (phase [F]) et le banc bus030.
     //   [F] La valeur pour TT et Falcon (500 ns fixes au lieu de la phase de l'horloge du
     //   MFP), celle du PSG (décodé par le COMBO ou le MCU, équations absentes) et la
     //   synchronisation de l'ACIA sur l'horloge E (VMA du Falcon : structure [B], phase [F]).
-    //   Tranché par : les équations de U62/U63/U68 ou du MCU, ou une boucle
+    //   Tranché par : les équations du MCU du TT, la phase de CLK4 du Falcon, ou une boucle
     //   `move.b $fffffa01.w,d0` chronométrée sur un vrai TT ou Falcon.
     enum class Bus030Region : uint8_t { StRam, TtRam, Rom, Io };
     Bus030Region bus030Region(moira::u32 a) const {
@@ -892,7 +910,8 @@ public:
             //   accesses to RAM are usually four clock cycles long » ; § 2.1.9 : l'interrupteur
             //   U56-1 choisit 0 ou 1 attente pour la DRAM. Quatre horloges = le cycle asynchrone
             //   de trois horloges ([B] MC68030 UM § 7.2.8) et une attente. Schéma rév. A
-            //   feuille 11 : STERM tirée au +5 V par R199, aucun cycle synchrone.
+            //   feuille 11 et rév. L f. 12 (p. PDF 166) : STERM tirée au +5 V par R199,
+            //   aucun cycle synchrone.
             // [F] ROM : 4. [B] Service Guide § 2.1.3 : ROM de 125 ns sur 16 bits ; § 2.1.9 :
             //   U56-3/4 choisissent 0, 1 ou 2 attentes, position d'usine non dite. [B] MC68030
             //   Data Sheet (1991), spécifications 6 et 27 à 20 MHz (25 ns et 4 ns) et UM
@@ -1474,30 +1493,41 @@ public:
         if (blitDiag)
             neost::log::err("[BLIRQ] iack level=%u clock=%lld\n", unsigned(level),
                             (long long)(g_cur->sched ? g_cur->sched->liveNow() : busOfClock(getClock())));
-        // Falcon030, niveau 6 : DSP puis MFP.
-        // [B] Atari Falcon030 Service Guide C303062-001 § 2.1.5.2 : le niveau 6
-        //     regroupe « MFP Interrupts and DSP » ; § 2.1.8.5 : le GAL U44 produit le
-        //     HACK du DSP (§ 2.3.11.1 : « interrupt acknowledge from the host ») et
-        //     « Mfp Interrupt Enable Out » (IEI du MFP) : c'est lui qui choisit qui
-        //     pose le vecteur. [B] DSP56000/DSP56001 User's Manual (Motorola 1990)
-        //     § 10.2.3.5 p. 10-25 et § 10.2.4.6 p. 10-27 : HACK avec HREQ assertée place
-        //     IVR sur le bus de données de l'hôte.
-        // [D] Ordre DSP avant MFP : Hatari newcpu.c:2922-2931 @ a03cd7c3. [F] L'ordre
-        //     réel du GAL U44 n'est pas écrit ; la DevDoc 1992-10-01 (Hardware.10, PDF
-        //     p. 21) ne classe que le périphérique d'extension, AVANT le MFP et le DSP.
-        //     Tranché par : les équations de U44, ou deux requêtes simultanées sur le fer.
-        if (level == 6 && g_cur->bus->dsp && g_cur->bus->dsp->hreq()) {
-            const int v = g_cur->bus->dsp->interruptVector();
-            if (g_cur->tracer) g_cur->tracer->onInterrupt(level, v);
-            neostUpdateIpl();
-            *vector = moira::u8(v);
-            return moira::IrqMode::USER;
-        }
+        // Niveau 6 : MFP d'abord, puis (Falcon030) le DSP.
+        // [B] TT030/32 C301762-001 rév. G feuille 6 : IEO du MFP-2 commande IEI du
+        //     MFP-ST ; le MFP-2 a priorité à l'IACK.
+        // [B] Atari Falcon030 Service Guide C303062-001 (1ᵉʳ oct. 1992), schéma C303007-001
+        //     rév. L du 8/06/93, SHA-256 05c2d222… — f. 3 (p. PDF 157) : IEI (br. 38) du
+        //     MC68901 U31 = XIEI_MFP, tiré à la masse par R146 1 k (J20 br. 25 pour une
+        //     carte d'extension, f. 7) ; IACK (br. 49) = XIACK ; IEO (br. 37) = XIEO_MFP →
+        //     GAL U44 br. 17 (f. 13, p. 167), qui sort XHACK (br. 22) vers HACK (br. 68) du
+        //     DSP56001 (f. 14, p. 168). La HREQ (br. 65) partage XMFPINT avec l'IRQ du MFP.
+        // [B] MC68901 (Motorola, janv. 1984), SHA-256 5441a092… § 2.1.4.3 : le MFP dont IEI
+        //     est bas passe son vecteur ; § 2.1.4.4 et fig. 7-6 : IEO ne descend que si
+        //     aucune interruption acquittable n'est en attente.
+        // Déduction : le MFP, en tête de chaîne, répond à tout IACK de niveau 6 où il a une
+        //     interruption ; le DSP ne reçoit HACK que lorsque le MFP passe la main.
+        // [B] DSP56000/DSP56001 UM (Motorola 1990), SHA-256 036102ba… § 10.2.3.5 p. 10-25
+        //     et § 10.2.4.6 p. 10-27 : HACK avec HREQ assertée place IVR sur le bus.
+        // [C] Relevé JEDEC de la puce U44 (GAL20V8 « gelesen durch Lyndon Amsdon »,
+        //     F030_GALs_Czuba.zip/U44.JED, SHA-256 38d2de3b… ; archive bead7487…), décodé en
+        //     mode complexe (SYN = AC0 = 1) avec la table des colonnes de [D] MAME
+        //     src/tools/jedutil.cpp, pinfusecolumns_combinatorialcomplex @ ce391499d3 : le
+        //     terme de la broche 22 (L0040) ne garde que les colonnes 19, 23 et 27, littéraux
+        //     complémentés des broches 19 (MFPINT), 18 (IACK) et 17 (IEOMFP) ; XOR de la broche
+        //     22 (L2560) = 0, sortie active basse. XHACK descend donc quand XMFPINT, XIACK et
+        //     XIEO_MFP sont bas : le DSP n'est acquitté que si IEO du MFP descend, ce qui
+        //     confirme l'ordre ci-dessus. Contrôle de la table : le terme d'AXDSP (L0360)
+        //     décode $FFA200-$FFA23F, le port hôte du DSP ([B] Service Guide § 2.1.8.5).
+        // [D] Listing reconstruit par R. Czuba (1997), U44.LCR : « !HACK = !MFPINT * !IACK *
+        //     IEOMFP » ; le « ! » y manque sur IEOMFP et DSPDS, que le relevé donne actifs bas.
+        // [D] Hatari newcpu.c:2926-2932 @ 36a8acf0 sert le DSP AVANT le MFP : écart voulu
+        //     (docs/HATARI_DIVERGENCES.md).
         if (level == 6 && (g_cur->bus->mfp || g_cur->bus->mfpTt)) {
-            // [B] TT030/32 C301762-001 rév. G feuille 6 : IEO du MFP-2
-            // commande IEI du MFP-ST ; le MFP-2 a priorité à l'IACK.
             int v = g_cur->bus->mfpTt ? g_cur->bus->mfpTt->iack() : -1;
             if (v < 0 && g_cur->bus->mfp) v = g_cur->bus->mfp->iack();
+            if (v < 0 && g_cur->bus->dsp && g_cur->bus->dsp->hreq())
+                v = g_cur->bus->dsp->interruptVector();
             if (g_cur->tracer) g_cur->tracer->onInterrupt(level, v);
             neostUpdateIpl();
             if (v < 0) return moira::IrqMode::SPURIOUS;

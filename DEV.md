@@ -168,7 +168,7 @@ et YM — l'écart d'1 Hz d'avant l'option, conservé pour ne déplacer aucune r
 
 | Option | Headless | `neost.cfg` / GUI | Effet |
 |---|---|---|---|
-| Quartz maître | `--quartz pal\|32042\|32216\|auto` | `quartz=` / Configuration › Machine | rapport CPU/MFP (`Mfp::setClock`), SCLK→bus (son DMA, FDC STE), IKBD, RTxC du SCC, ISP1160, cadence réelle des trames et audio. Ne bouge pas : géométrie vidéo, DMA disque, blitter (en cycles). `auto` = NTSC si l'en-tête TOS le dit (`os_conf` bit 0), 32216 sur STE/Mega STE, 32042 sur ST/Mega ST. |
+| Quartz maître | `--quartz pal\|32042\|32216\|auto` | `quartz=` / Configuration › Machine | rapport CPU/MFP (`Mfp::setClock`), SCLK→bus (son DMA, FDC STE), IKBD, RTxC du SCC, ISP1160, cadence réelle des trames et audio. Ne bouge pas : géométrie vidéo, DMA disque, blitter (en cycles). `auto` = NTSC si l'en-tête TOS le dit (`os_conf` bit 0), 32216 sur STE/Mega STE et Falcon (U65, schéma rév. L f. 2), 32042 sur ST/Mega ST ; le TT prend toujours 32216. |
 | Phase MFP | `--mfp-phase-seed N` | — | front 0 de l'horloge des timers à `p/64` de cycle MFP du cycle CPU 0, `p` tiré de la graine ; 0 = grille historique. Ne joue qu'au **départ frais** d'un timer (`Mfp::firstEdgeSubAtOrAfter`). |
 
 Les deux vont dans l'octet 7 de la configuration de session des états (`Machine::sessionConfig`,

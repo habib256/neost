@@ -54,6 +54,9 @@ public:
     // est coupé par le bit 6 du port A du PSG (setSpeakerGate).
     enum class Output : uint8_t { Headphone = 0, Monitor = 1, Speaker = 2 };
 
+    // [B] SG C303062-001 schéma rév. L (8/06/93, SHA-256 05c2d222…) f. 2 (p. PDF 156) : U41 « 25.175MHZ » → 25M ;
+    //     f. 7 (p. 161) : SMCLK (br. 58) du SDMA ← 25M (« master timing clock for the sound DMA
+    //     channel », § 2.1.6) ; CLK32I (br. 104) ← DSP_32M, oscillateur U37 « 32MHZ » (f. 14).
     static constexpr int64_t kOsc25Hz = 25175000;   // [B] SG, nomenclature « OSC 25.175MHZ »
     static constexpr int64_t kOsc32Hz = 32000000;   // [B] SG, nomenclature « OSC 32MHZ »
 

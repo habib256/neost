@@ -231,7 +231,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   - Sauvegarde, reprise, retour arrière et états autonomes libretro du Falcon ; formats ST, STE, Mega STE et TT inchangés.
   - En-tête : moniteur, coprocesseur, identité des disques IDE et SCSI ; un écart est refusé avant toute restauration.
   - Sections `falcon-dsp`, `falcon-bus` ($FF8007, DS1287, VIDEL avec sa trame verrouillée et son image), `crossbar`, `falcon-ide`, `falcon-scsi` ; toutes les sources du Scheduler (DSP, XBAR, IDE, SCSI_F).
-  - Lignes GPIP3/5/7 re-dérivées au chargement, sans front ; calques IDE dans les états autonomes ; retour arrière refusé avec un disque IDE ou SCSI monté.
+  - Lignes GPIP5/7 re-dérivées au chargement, sans front (GPIP3, port DSP vide, reste à 1) ; calques IDE dans les états autonomes ; retour arrière refusé avec un disque IDE ou SCSI monté.
   - Juges : `tools/run_falcon_state.py` (empreintes après reprise identiques à l'exécution continue ; reprises au pas près dans une commande IDE, un DMA SCSI, un DMA son, le DSP en exécution), `--state-test-steps` et `--state-test-when` du headless, `neost-fuzz-state` (étage Falcon), selftest.
   - [Détail](FALCON_BRINGUP.md#sauvegardes-détat)
 - **Falcon030, interfaces** (2026-12-04) : GUI (coprocesseur et modèle, moniteur, IDE maître et esclave, SCSI, clés `falcon_monitor=`, `fpu_model=`, `ide=`, `ide2=` relues par `--from-cfg`) ; cœur libretro (machine Falcon030, moniteur, coprocesseur, sortie écoutée, NVRAM en SAVE_RAM, disque dur sur le 5380, `.ide` au port IDE, disques multiples par liste `.m3u`). [Détail](FALCON_BRINGUP.md#interfaces)
@@ -259,19 +259,20 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   - Setters `Machine::connectIdeCdRom`, `changeIdeCdRom`, `connectScsiCdRom`, `changeScsiCdRom`, `disconnectScsiCdRom`. Page Hard disks du GUI (brancher, insérer, éjecter, forcer), clés `ide_cd=`, `ide2_cd=`, `scsi_cd=ID:ISO` relues par `--from-cfg`, contenu `.iso` ou `.cue` du cœur libretro (SCSI ID 6 ou ATAPI, disques suivants dans Disc Control), disque dur, CD et TT-RAM depuis les menus Android et web. MetaDOS 2.60 + `CDARGEN.BOS` lit aussi le témoin exact sous TOS 3.06 depuis la rafale de cache réservée à la TT-RAM. [Détail](FALCON_BRINGUP.md#lecteur-de-cd-rom)
 - **IDE du Falcon, resets** (2026-12-04) : le reset logiciel efface la traduction et le mode MULTIPLE, sauf SET FEATURES 66h pour ce dernier ([B] ATA-1 § 8.1 et § 9.23) ; un maître seul reste occupé 450 ms après RESET- ([B] ATA-1 § 6.3.4).
 - **Falcon030, socle matériel** (2026-12-04) :
-  - Interruptions : niveaux 6 (MFP et HREQ du DSP), 5 (SCC), 4 et 2 du COMBO ([B] Service Guide § 2.1.5.2). À l'IACK de niveau 6, le DSP passe avant le MFP ([D]).
-  - Entrées du MFP : HREQ sur GPIP3, FDC, IDE et SCSI sur GPIP5, SNDINT sur GPIP7, SOUNDINT sur TAI ([B] § 2.3.3.2 et schéma rév. A).
-  - SCC 8530 branché sur le Falcon.
+  - Interruptions : niveaux 6 (MFP et HREQ du DSP), 5 (SCC), 4 et 2 du COMBO ([B] Service Guide § 2.1.5.2). À l'IACK de niveau 6, le MFP passe avant le DSP (2026-12-05 : [B] schéma rév. L f. 3 et 13, IEI du MFP à la masse, IEO vers le GAL U44 qui produit HACK ; [B] MC68901 § 2.1.4.3-2.1.4.4 ; [C] relevé JEDEC de U44 : HACK = /XMFPINT · /XIACK · /XIEO_MFP). [Détail](FALCON_BRINGUP.md#socle-matériel-2026-12-04)
+  - Entrées du MFP : GPIP3 = DSPINT du port DSP (J9 broche 22, rappel R148 : 1 sans appareil), et non la HREQ ([B] schéma rév. L f. 3, 9, 14, 2026-12-05) ; FDC, IDE et SCSI sur GPIP5, SNDINT sur GPIP7, SOUNDINT sur TAI ([B] § 2.3.3.2).
+  - SCC 8530 branché sur le Falcon, PCLK à 8,000 MHz (CLK8 du SDMA, oscillateur U37 / 4, [B] schéma rév. L f. 10, 7, 14 et § 2.1.6 ; 2026-12-05, état v82).
   - Table MMIO avec masque de profils.
   - `$FF8007` à 8 MHz au reset ([B] DevDoc Hardware.10), bit de démarrage à chaud conservé au reset à chaud.
   - `$FF8006` donne le moniteur mono, RGB, VGA ou TV (`--monitor`). MC68882 optionnelle (`--fpu`, cookie `_FPU`).
-  - Disquette : lecture octet du DMA sans bus error ([A] relevés `fal_*_b`), densité HD par `$FF860E`, horloge FCCLK.
+  - Disquette : lecture octet du DMA sans bus error ([A] relevés `fal_*_b`), densité HD par `$FF860E`, horloge FCCLK à 8,000 MHz en DD (U37 / 4, [B] schéma rév. L f. 7, 8, 14 et § 2.1.6 ; convertie vers l'horloge du bus depuis le 2026-12-05).
   - DSP56001 dans la machine :
     - port hôte `$FFA200-$FFA207`, port de 8 bits pour le 68030 (DSACK0, [B] schéma feuilles 11 et 13), quatre horloges par octet ([B] MC68030 UM § 7.2.8 + [F] une attente) et DSP rattrapé à la fin du cycle de chaque octet ; rafales sans poignée de main vérifiées (cas 5 de `run_falcon_dsp.py`, sous TOS 4.04 ou EmuTOS 512 Kio) ;
     - reset par IOA4 du PSG ([B] schéma feuille 2), oscillateur propre de 32 MHz ;
     - saut exact des boucles d'attente ;
     - TOS 4.04 y charge son noyau au démarrage. Sont vérifiés depuis des programmes AUTO : `Dsp_ExecBoot`, `Dsp_BlkUnpacked`, `Dsp_LoadProg` et `Dsp_LodToBinary` sur des `.LOD`, `Dsp_ExecProg`, `Dsp_SetVectors` sous charge (1000 mots reçus, 500 envoyés), `Dsp_IOStream`, `Dsp_BlkHandShake` (`run_falcon_dsp.py`).
   - DSP56001, périphériques (2026-12-04) : SCI complet ([B] UM § 11.2 ; broches non reliées sur le Falcon, [B] Toolkit Hardware.26), états d'attente du BCR (E/S externes Y:$FFC0-$FFFF comprises, 2026-12-05), mode réseau du SSI à huit créneaux. `Dsp_GetWordSize`, `Dsp_GetProgAbility`, `Dsp_Hf0`-`Dsp_Hf3`, `Dsp_HStat`, `Dsp_TriggerHC`, `Dsp_BlkWords`, `Dsp_BlkBytes`, `Dsp_DoBlock`, `Dsp_MultBlocks` vérifiés sous TOS 4.04 (cas 4 de `run_falcon_dsp.py`).
+  - PSG sur CLK2 = 32 MHz / 16 (2026-12-05, [B] Service Guide § 2.1.6) : grille de 250 000 Hz, indépendante du quartz vidéo, pour la sortie et pour l'ADC ; Hatari reste sur le quartz vidéo (+4,6 cents).
   - ADC du codec vers la matrice (2026-12-04) : PSG daté (sonde `PsgAdcTap`) ou micro selon `$FF8938`, gain `$FF8939`, saturation dans `$FF893C` ; enregistrement du PSG par `devconnect` vérifié sous TOS 4.04 (cas 4 de `run_falcon_sound.py`). Micro injectable (`--falcon-mic`), horloge externe (`--falcon-ext-clock`).
   - Crossbar câblé : MMIO `$FF8900-$FF8943`, `Scheduler::XBAR`, SSI du DSP, son par `Crossbar::render` dans les frontends. Une rampe 16 bits du DMA son est vérifiée dans `--sound-dump`, de même qu'une rampe du DSP par le SSI, reliée au DAC par `devconnect` sous TOS 4.04 (`run_falcon_sound.py`), en mode normal et en mode réseau. L'émission du SSI se charge au début de son créneau et le DSP ne dépasse jamais un créneau non servi (EPlay 1.69 : MP3 et WAV sur le DSP égaux à l'oracle Hatari). Handshake DMA → DSP au niveau de PC4 (un mot par créneau tant qu'il est tenu, Lockup) ; à 32 MHz, mots décalés de deux bits dès que la liaison est établie, premier mot absorbé (2026-12-05, [C] Lockup : sa musique IMA ADPCM décodée sans saturation) ; créneau du SSI désactivé par TSR lu à zéro (STD tiré à la masse, [B]) ; octets pairs `$FF8902-$FF8912` lus `$00`. Entrée « Audio In » mêlée au PSG avant le codec, sur option (`--falcon-audio-in`, [B] Service Guide ; absente du schéma rév. A).
   - [Détail](FALCON_BRINGUP.md#socle-matériel-2026-12-04)
@@ -727,7 +728,11 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   délai court ne touche NI le compteur NI l'échéance (seule la RECHARGE change, appliquée
   au prochain rechargement) ; réécrire la même valeur de TxCR ne redate pas le timer ;
   arrêter un délai FIGE le compteur courant (relisible, et le timer REPREND de là si
-  relancé sans réécrire TxDR — règle « < 1 unité → recharge » comprise) ; démarrer part
+  relancé sans réécrire TxDR ; 01 reste 01, sans la recharge anticipée d'Hatari, refusée
+  [B] et contredite par ST Connexion — `docs/HATARI_DIVERGENCES.md`) ; un décompte déjà
+  engagé par le prescaler (dernière horloge des timers) a lieu malgré l'arrêt, [D] RTL
+  MiSTery : une impulsion marche→arrêt de 12 cycles peut décompter (routine de sauvegarde
+  du MFP de ST Connexion, Punish Your Machine, débloquée le 2026-12-05) ; démarrer part
   du COMPTEUR (continuation), pas de la recharge. Lecture du compteur vivant : repli
   modulo la période quand l'échéance vient d'expirer mais n'est pas encore dispatchée
   (`Scheduler::rawCyclesUntil`, reste négatif sous-instruction) — le matériel a déjà

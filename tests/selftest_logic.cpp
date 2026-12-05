@@ -1224,9 +1224,14 @@ static void testTosImageLoad() {
             falcon.mfp.setBlitterLine(false);            // blit « en cours »
             checkHex("Falcon : le blitter n'est pas câblé sur GPIP3", gpip() & 0x08, 0x08);
             falcon.mfp.setBlitterLine(true);
-            falcon.mfp.setDspLine(true);
-            checkHex("Falcon : HREQ du DSP tire GPIP3", gpip() & 0x08, 0);
-            falcon.mfp.setDspLine(false);
+            // HREQ du DSP et GPIP3 : tests/dsp56001_logic.cpp (testFalconWiring).
+            // PCLK du SCC = CLK8 du SDMA, 8 000 000 Hz ([B] SG schéma rév. L f. 10, 7, 14) :
+            // BRG du canal A en x16, TC 24 → 8 000 000 / (2 × 26 × 16) = 9 615 bauds.
+            static const std::pair<int, int> kSccInit[] = {{9, 0xC0}, {4, 0x44}, {11, 0x50}, {12, 24}, {13, 0}, {14, 3}};
+            for (auto [reg, val] : kSccInit) {
+                falcon.bus.write8(0xFFFF8C81, uint8_t(reg)); falcon.bus.write8(0xFFFF8C81, uint8_t(val));
+            }
+            checkInt("Falcon : SCC, PCLK à 8 MHz (9 615 bauds)", falcon.scc.asyncBaud(0), 9615);
             falcon.mfp.setColorMonitor(false);
             checkHex("Falcon : le moniteur n'est pas sur GPIP7", gpip() & 0x80, 0x80);
             falcon.mfp.setColorMonitor(true);
@@ -1321,6 +1326,34 @@ static void testTosImageLoad() {
         checkBool("Falcon : Crossbar au quartz NTSC", falcon.xbar.unitsPerSecond() == neost::pacing::busHzExact(), true);
         falcon.setClocks(neost::pacing::Quartz::Pal, 0);
         checkBool("Falcon : Crossbar revenu au quartz PAL", falcon.xbar.unitsPerSecond() == neost::pacing::busHzExact(), true);
+        // [B] Service Guide C303062-001 § 2.1.6, tableau du SDMA (p. PDF 30) : CLK2 = 32 MHz / 16.
+        // La grille du PSG du Falcon ne suit pas le quartz vidéo ; celle du ST, si.
+        checkBool("Falcon : grille du PSG = CLK2 / 8 = 250 000 Hz", falcon.psg.ym250Hz() == 250000, true);
+        falcon.setClocks(neost::pacing::Quartz::Q32216, 0);
+        checkBool("Falcon : grille du PSG indépendante du quartz", falcon.psg.ym250Hz() == 250000, true);
+        falcon.setClocks(neost::pacing::Quartz::Pal, 0);
+        {   // Hauteur rendue : TP = 64 sur la voie A, 250 000 / 128 = 1 953,125 Hz sur Falcon,
+            // 250 663 / 128 = 1 958,30 Hz sur ST (bus PAL ÷ 32). Fréquence entre le premier et le
+            // dernier front montant d'une seconde rendue à 48 kHz.
+            auto pitch = [](bool falconClk2) {
+                YM2149 ym;
+                ym.setFalconClk2(falconClk2);
+                static const std::pair<int, int> kTone[] = {{0, 64}, {1, 0}, {7, 0xFE}, {8, 15}};
+                for (auto [reg, val] : kTone) {
+                    ym.write8(0, uint8_t(reg));
+                    ym.write8(2, uint8_t(val));
+                }
+                std::vector<float> out(48000);                      // mono
+                ym.synthesize(out.data(), 48000, 48000);
+                std::vector<size_t> ups;
+                for (size_t i = 2000; i + 1 < out.size(); ++i)
+                    if (out[i] < 0.0f && out[i + 1] >= 0.0f) ups.push_back(i + 1);
+                return ups.size() < 2 ? 0.0 : double(ups.size() - 1) * 48000.0 / double(ups.back() - ups.front());
+            };
+            const double falconHz = pitch(true), stHz = pitch(false);
+            checkBool("Falcon : TP 64 rend 1 953,1 Hz (CLK2)", std::fabs(falconHz / 1953.125 - 1.0) < 0.001, true);
+            checkBool("ST : TP 64 rend 1 958,3 Hz (bus ÷ 32)", std::fabs(stHz / (250663.0 / 128.0) - 1.0) < 0.001, true);
+        }
         // Tout mode que Videl::timing déclare valide se sauve et se recharge (relecture du
         // 2026-12-04) : trame de 7,6 kHz (HHT 11, VFT 63, 25 MHz / 4), et ligne de
         // 1 308 cycles dont le DE finit au-delà de 1 024 (HHT $1FF, HDE $1FF). Avant, la sauvegarde
@@ -4450,6 +4483,28 @@ static void testPacing() {
                   std::fabs(frameMillis(263 * 508) - 16.589) < 0.001, true);
         neost::pacing::setQuartzGlobal(Quartz::Pal);
         checkBool("quartz rendu au défaut", neost::pacing::cpuHzInt() == kCpuHzInt, true);
+        // « auto » lit le bit PAL de l'en-tête TOS ($1D bit 0). En NTSC : STF au 32,0424 MHz,
+        // STE et Falcon au 32,215905 MHz. [B] Falcon030 Service Guide C303062-001, schéma
+        // rév. L f. 2 (p. PDF 156) : U65 « (VALUE=32.215905MHz) », valeur pour le NTSC.
+        const std::filesystem::path rom = std::filesystem::temp_directory_path() / "neost-selftest-quartz.img";
+        for (const bool pal : {false, true}) {
+            std::vector<char> header(0x40, 0);
+            header[0x1D] = pal ? 1 : 0;
+            { std::ofstream f(rom, std::ios::binary); f.write(header.data(), std::streamsize(header.size())); }
+            const struct { MachineType machine; Quartz ntsc; const char* label; } cases[] = {
+                {MachineType::St, Quartz::Q32042, "ST"}, {MachineType::MegaSt, Quartz::Q32042, "Mega ST"},
+                {MachineType::Ste, Quartz::Q32216, "STE"}, {MachineType::MegaSte, Quartz::Q32216, "Mega STE"},
+                {MachineType::Falcon, Quartz::Q32216, "Falcon"}};
+            for (const auto& k : cases) {
+                Quartz got = Quartz::Pal;
+                const bool ok = Machine::resolveQuartz("auto", k.machine, rom.string(), got);
+                char label[96];
+                std::snprintf(label, sizeof label, "quartz auto %s %s", k.label, pal ? "PAL" : "NTSC");
+                checkBool(label, ok && got == (pal ? Quartz::Pal : k.ntsc), true);
+            }
+        }
+        std::error_code quartzEc;
+        std::filesystem::remove(rom, quartzEc);
     }
 
     // --- 2. Report fractionnaire : le débit MOYEN colle au temps émulé -------

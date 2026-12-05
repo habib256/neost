@@ -116,7 +116,9 @@ public:
     void    writeTimerCtrl(int timer, uint8_t newCtrl);
     // [B] MC68901 Jan. 1984 Fig. 5-3 p. 5-6/5-7 : fige le compteur vivant,
     // y compris sa dernière valeur 1 (divergence Hatari documentée dans Mfp.cpp).
-    void    storeStoppedCounter(int timer, int64_t when);
+    // tickLatched (arrêt par TxCR = 0) : un décompte déjà engagé par le prescaler a lieu
+    // quand même ([D] RTL MiSTery, cf. Mfp.cpp).
+    void    storeStoppedCounter(int timer, int64_t when, bool tickLatched = false);
     // Référence du compteur (backing store) d'un timer.
     uint8_t& timerCounterRef(int timer);
 
@@ -434,9 +436,19 @@ public:
     //     Falcon030 : non reprise. I2 = IRQ de l'ACIA MIDI (cf. gpipInput).
     // Les lignes sont des niveaux de broche venus des autres puces : hors snapshot,
     // re-dérivées de leurs sources (lot K, états du Falcon).
+    // I3 « for the DSP » désigne le PORT DSP, pas la demande hôte du DSP56001 :
+    // [B] Atari Falcon030 Service Guide C303062-001 (1ᵉʳ oct. 1992), schéma C303007-001
+    //     rév. L du 8/06/93, SHA-256 05c2d222… — f. 3 (p. PDF 157) : I3 (br. 28) du
+    //     MC68901 U31 ← net DSPINT, rappelé au +5 V par R148 3,3 k ; f. 9 (p. 163) :
+    //     DSPINT = broche 22 du connecteur DSP J9, sans autre source ; f. 14 (p. 168) :
+    //     HREQ (br. 65) du DSP56001 U38 → XMFPINT seul (niveau 6, cf. Cpu68k).
+    // [C] TOS 4.02 et 4.04 attendent la demande hôte par l'IACK vectorisé : le XBIOS DSP
+    //     pose son traitant en $3FC et IVR = $FF ($FFA203) — TOS 4.04 $E052F6/$E052FE,
+    //     TOS 4.02 $E0529C/$E052A4 — et n'arme pas le canal GPIP3 jusqu'au bureau
+    //     (trace de TOS 4.04 : Jenabint pour les canaux 2, 5, 6, 9-12 seulement).
+    // [D] Hatari mfp.c:2000-2013 @ 36a8acf0 : GPIP3 du Falcon constant à 1 (« TODO »).
+    // Rien n'étant branché sur le port DSP dans NeoST, I3 reste au niveau du rappel : 1.
     void setFalconWiring(bool f) { falcon_ = f; }
-    // /HREQ du DSP56001 (sortie active basse, SG § 2.3.11.1) : true = requête → I3 bas.
-    void setDspLine(bool hreq) { gpipSetLine(dspLine_, hreq); }
     // SNDINT du Crossbar, NIVEAU de la broche (1 = repos).
     void setSndintLevel(bool level) { gpipSetLine(sndintLow_, !level); }
     // IRQ des contrôleurs IDE et SCSI : ET câblé avec le FDC sur I5 (true = assertée).
@@ -446,8 +458,8 @@ public:
     // front. gpipSetLine compare au niveau de la session d'avant la reprise et lèverait un
     // canal GPIP que l'exécution continue n'a jamais vu (un front qui a eu lieu est déjà
     // dans l'IPR restauré).
-    void restoreFalconLines(bool hreq, bool sndintLevel, bool ide, bool scsi) {
-        dspLine_ = hreq; sndintLow_ = !sndintLevel; ideLine_ = ide; scsiLine_ = scsi;
+    void restoreFalconLines(bool sndintLevel, bool ide, bool scsi) {
+        sndintLow_ = !sndintLevel; ideLine_ = ide; scsiLine_ = scsi;
     }
     // [D] Ligne XSINT du son DMA STE (DmaSnd_Update_XSINT_Line, dmaSnd.c:294-309 @ f0736b24) : HAUT pendant
     // la lecture d'une trame, BAS sinon. Sur STE elle est XORée avec la détection
@@ -577,7 +589,6 @@ public:
     bool    monButton_ = false;   // Multiface : bouton freeze enfoncé → GPIP7 forcé à 0 (hors snapshot)
     // Falcon030 (cf. setFalconWiring) — propriété du modèle et niveaux de broches, hors snapshot.
     bool    falcon_ = false;
-    bool    dspLine_ = false;     // HREQ du DSP assertée → GPIP3 bas
     bool    sndintLow_ = false;   // SNDINT bas (DMA son actif) → GPIP7 bas
     bool    ideLine_ = false;     // IRQ IDE → GPIP5 bas
     bool    scsiLine_ = false;    // IRQ NCR 5380 → GPIP5 bas

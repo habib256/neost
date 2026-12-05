@@ -147,15 +147,43 @@ vecteur parasite `$60` qu'Hatari laisse en TODO.
   départ frais, avant que le prescaler n'attaque. `mfp_poll` (snapshot) recalé : 352 px sur
   25 lignes, toutes TADR = ancien + 1, IPRA inchangé, dont les deux lignes qui relisaient $00
   (y = 51 et 100) et relisent $01. Test : `testMfpTimerLiveRead` (selftest).
-- **Arrêt dans le dernier intervalle de prescaler** · voulu [B] · basse · 2026-11-10 —
-  `Mfp::storeStoppedCounter` (`Mfp.cpp:841`) conserve 1 à l'arrêt au lieu de recharger.
+- **Arrêt dans le dernier intervalle de prescaler** · voulu [B], titre à l'appui · moyenne ·
+  2026-11-10, complété le 2026-12-05 — `Mfp::storeStoppedCounter` (`Mfp.cpp:954`) conserve 1
+  à l'arrêt au lieu de recharger.
   [B] *MC68901 Advance Information*, janv. 1984, § 5.1.1 p. 5-1 et Fig. 5-3 p. 5-6/5-7
   (`MC68901_Jan84.pdf`, SHA-256 `5441a092…`) : le compteur reste à 01 jusqu'à l'impulsion
   suivante ; l'arrêt inhibe le comptage et perd seulement le résidu du prescaler. Hatari
-  `mfp.c:1563-1577,1606-1620 @ f0736b24` force la recharge. Garde :
+  `mfp.c:1645-1657 @ 36a8acf0` (`MFP_ReadTimer_CD`, même règle dans `MFP_ReadTimer_AB`)
+  recharge depuis TxDR tout timer arrêté dans son dernier intervalle (commits `be1be10e`,
+  2008, « Froggies Over The Fence », alors à 256, et `621ffc94`, 2025, « ST Connexion demos to
+  save/restore MFP state »). **Le titre cité contredit la règle** : la routine de sauvegarde
+  du MFP de ST Connexion (Punish Your Machine, écran F8 du menu HELP, `$4F50`) pulse Timer A
+  (TACR=1 puis 0 à 12 cycles, relire TADR jusqu'à 01, puis une impulsion de plus pour lire la
+  recharge). Avec un départ qui laisse un décompte dans l'impulsion, elle passe avec l'arrêt
+  littéral et se **bloque** avec la règle d'Hatari (à 2→1 le compteur s'arrête à 01 dans son
+  dernier intervalle, la règle le recharge, 01 n'est jamais lu) : essai NeoST du 2026-12-05.
+  Chez Hatari l'impulsion dure exactement une période de prescaler et la règle ne joue qu'au
+  dernier pas : elle imite le décompte qu'un vrai 68901 fait pendant une impulsion courte.
+  Ce décompte est modélisé à part (« Décompte engagé à l'arrêt », ci-dessous). Froggies Over
+  The Fence : disquettes absentes de ce poste, non rejoué. Garde :
   `tests/mfp_pulse_logic.cpp`, quatre timers, quatre dates avant expiration, lecture, arrêt,
-  attente arrêté et reprise (64 assertions ; arrêt et reprise échouaient avant). Pas une
-  capture sur machine ; la phase électrique reste hors de ce test de puce nue.
+  attente arrêté et reprise (64 assertions ; arrêt et reprise échouaient avant), et la boucle
+  de ST Connexion en puce nue. Pas une capture sur machine.
+- **Décompte engagé à l'arrêt** · [D] RTL · moyenne · 2026-12-05 — `Mfp::storeStoppedCounter`
+  (`tickLatched`, arrêt par TxCR = 0) : un arrêt dans la dernière horloge des timers avant un
+  décompte n'annule pas ce décompte ; à 01, recharge et fin de comptage. [D] RTL MiSTery
+  `atarist/mfp_timer.v:119,145-177,202 @ a00deb5` : `timer_tick` bascule au div-ième front, le
+  décompte a lieu au front suivant, `delay_mode` reste vrai à l'arrêt. Hatari n'a pas ce
+  mécanisme : il date le départ du timer en arrière (`pending_cyc`, trace `mfp_start` de la
+  boucle de ST Connexion : chaque impulsion de 12 cycles y décompte exactement un). Les dates
+  d'un timer qui court ne changent pas. [F] à 01 : MiSTery (l. 122-124, « from Hatari ») laisse
+  00 sans recharge ; NeoST suit la fiche § 5.1.1 (recharge). [C] contrat : la boucle `$4F50`
+  exige qu'une impulsion de 3,68 horloges des timers (/4) décompte au moins parfois ; avant,
+  écran noir définitif. Tranché par : une mesure d'impulsions courtes sur un 68901. La fin de
+  comptage est datée du front du décompte (`timerDueSub_`), comme celle d'un timer qui court,
+  pas de l'écriture. La retombée de TAI/TBI en mode impulsion, elle, perd le décompte engagé :
+  [F] lu dans [B] § 5.1.2 p. 5-2 (l'entrée arrête aussi le compteur principal), sonde
+  `mfp.pulse_gate_fall_drops_latched_count`, tranché par la même mesure sur une retombée de TAI.
 - **Élection par priorité fixe** · voulu [B] · moyenne · 2026-11-10 — MC68901 janv. 1984
   § 3.1 et § 3.1.1 p. 3-1, MK68901 p. 9 : seule la priorité fixe choisit le canal.
   `Mfp::checkPendingInterrupts` (`Mfp.cpp:1465`) la suit ; le front IRQ reste daté de la plus
@@ -2264,24 +2292,38 @@ l'épingle locale `36a8acf0`). Récit : `CHANGELOG.md`, 2026-12-04 ; ouvert : `T
   ensuite à 16 MHz (`Bus::resetFalconIo`). [B] DevDoc 1992-10-01 Hardware.10 (PDF p. 21) et
   Toolkit v1.1 Hardware.10 : « CPUCLK Set to 8MHz at reset, then set to 16MHz by TOS ».
   Hatari relit le bit 0 d'après sa fréquence configurée (`ioMemTabFalcon.c:139-154`).
-- **[FS2] GPIP3 = /HREQ du DSP, sans le blitter ; GPIP7 = SNDINT** · voulu [B] —
-  `Mfp::setFalconWiring`. [B] Service Guide C303062-001 § 2.3.3.2 ; schéma rév. A feuille 2.
-  Hatari laisse GPIP3 à 1 avec un « TODO » (`mfp.c:2007-2008`) et fait passer l'IRQ du DSP
-  par un drapeau CPU à part (`dsp.c:76-100`). GPIP7 : même choix que Hatari, sauf TOS 2.07
+- **[FS2] GPIP3 = DSPINT du port DSP (1 sans appareil), sans le blitter ni la HREQ ; GPIP7 =
+  SNDINT** · [B] — `Mfp::setFalconWiring`. [B] Service Guide C303062-001 § 2.3.3.2 ; schéma
+  rév. L (C303007-001, 8/06/93, SHA-256 05c2d222…) f. 3 (p. PDF 157) : I3 ← DSPINT, rappel
+  R148 ; f. 9 (p. 163) : DSPINT = broche 22 du connecteur DSP J9 ; f. 14 (p. 168) : HREQ →
+  XMFPINT seul. [C] TOS 4.02/4.04 servent la HREQ par IVR et n'arment pas GPIP3. Depuis le
+  2026-12-05, **même valeur que Hatari** (GPIP3 constant à 1, `mfp.c:2000-2013` @ `36a8acf0`) ;
+  NeoST faisait suivre la HREQ à GPIP3 avant. GPIP7 : même choix que Hatari, sauf TOS 2.07
   (Sparrow) où Hatari XORe encore le moniteur (`mfp.c:1930-1932`) — non repris, [F].
-- **[FS3] HREQ sur le niveau 6, vecteur IVR, DSP avant MFP à l'IACK** · ordre [D] —
-  `Cpu68k.cpp` (IACK niveau 6). [B] schéma rév. A feuille 13 : HREQ sur le fil XMFPINT ; Service
-  Guide § 2.1.8.5 : U44 produit HACK et l'IEI du MFP. L'ordre DSP puis MFP est celui de
-  Hatari (`newcpu.c:2922-2931`) ; la DevDoc ne classe que le périphérique d'extension
-  (avant le MFP et le DSP), pas le DSP face au MFP. [F] jusqu'aux équations de U44.
+- **[FS3] HREQ sur le niveau 6, vecteur IVR, MFP avant DSP à l'IACK** · voulu [B] (ordre),
+  [C] (GAL) — `Cpu68k.cpp` (IACK niveau 6). [B] schéma rév. L f. 3 : IEI du MC68901 tiré à
+  la masse par R146, IACK direct, IEO → GAL U44 (f. 13) → XHACK du DSP (f. 14) ; [B] MC68901
+  § 2.1.4.3-2.1.4.4 et fig. 7-6 : le MFP en tête de chaîne passe son vecteur s'il a une
+  interruption, IEO ne descend que s'il n'en a pas. Hatari sert le DSP d'abord
+  (`newcpu.c:2926-2932` @ `36a8acf0`) : **écart voulu depuis le 2026-12-05**. [C] Relevé
+  JEDEC de la puce (`U44.JED`, terme L0040, XOR de la broche 22 = 0) : HACK actif bas =
+  /XMFPINT · /XIACK · /XIEO_MFP, ce qui confirme l'ordre. [D] Le listing reconstruit par
+  R. Czuba (1997, `U44.LCR`) omet la négation de IEOMFP.
 - **[FS4] Lecture octet de `$FF8604-$FF860F` sans faute, écriture octet fautive** · [A]/[D] —
   `Fdc::read8`/`write8`. [A] `tests/buserror/results/fal_{n,c}_b.txt` pour la lecture ; Hatari
   `fdc.c:4759`, `5008` pour l'écriture. Identique à Hatari ; consigné parce que NeoST fautait
   aussi en lecture avant le 2026-12-04.
-- **[FS5] Horloge de l'AJAX = unité du Scheduler** · [B] — `Fdc::fdcToBusCycles`. [B] Service
-  Guide § 2.1.5.10, broche 112 FCCLK « 32 Mhz clock divided by 1, 2, or 4 as selected by the
-  floppy density select register ». Hatari prend FDC_Freq = 16 MHz « ? » et double ses
-  délais (`fdc.c:1012-1056`, `clocks_timings.c:352`) : même rythme effectif.
+- **[FS5] Horloge de l'AJAX à 8,000 MHz (oscillateur U37 / 4), pas au quartz vidéo** · voulu
+  [B] — `Fdc::fdcToBusCycles`. [B] Service Guide § 2.1.6, tableau du SDMA (p. PDF 30) : broche
+  112 FCCLK « 32 Mhz clock divided by 1, 2, or 4 as selected by the floppy density select
+  register » ; schéma rév. L f. 8 (CLK de l'AJAX = FCCLK), f. 7 (CLK32I du SDMA = DSP_32M),
+  f. 14 (DSP_32M = U37 « 32MHZ »). Hatari prend FDC_Freq = DSP_Freq / 2 avec DSP_Freq =
+  quartz vidéo et double ses délais (`fdc.c:1008-1056`, `clocks_timings.c:334-352` @
+  `36a8acf0`) : 8,021 MHz en PAL. Écart voulu depuis le 2026-12-05 (NeoST suivait le bus
+  avant), 0,27 % sur les délais et le débit. Le reste de la conversion vers le bus est porté
+  d'un événement enchaîné au suivant (`Fdc::fdcToBusChained`) : 6 250 octets durent un tour
+  à un cycle près, là où l'arrondi par événement d'Hatari les allongerait de 0,125 %. En HD,
+  seul le débit suit FCCLK / 2, comme Hatari : [F] pour les autres délais (`fdcClockHz`).
 - **[FS6] `$FF8961` en écriture seule (relu `$FF`)** · [B] sur le sens, [F] sur la valeur —
   `Bus::rdFalconNvram`. [B] Service Guide § 2.1.7. Hatari relit l'index.
 - **[FS7] RESET du DSP = IOA4, haut-parleur = IOA6, RESET IDE = IOA7** · [B] — schéma rév. A
@@ -2301,6 +2343,20 @@ l'épingle locale `36a8acf0`). Récit : `CHANGELOG.md`, 2026-12-04 ; ouvert : `T
   `move.l (a0)+,$ffffa204.w` + `dbra` chez lui, 28 ici (14 avant). Hatari fait tourner le DSP
   après l'instruction (`cpu/newcpu.c:6481` et suivantes), donc daté au début de celle-ci ;
   NeoST le rattrape à la fin du cycle de chaque octet. Ne pas réaligner sans mesure.
+- **[FS10] PCLK du SCC à 8,000 MHz (CLK8 du SDMA)** · voulu [B] — `Scc::setPclkHz`. Schéma
+  rév. L f. 10 (p. PDF 164) : PCLK (br. 23) du 85C30 = CLK8 ; f. 7 : CLK8 = br. 106 du SDMA,
+  « Free running 32 Mhz clock divided by four » (§ 2.1.6, p. PDF 30), sur U37. Hatari prend
+  SCC_Freq = CLK8 = DSP_Freq / 4 sur le quartz vidéo, 8 021 247 Hz en PAL (`scc.c:58,107`,
+  `clocks_timings.c:334-357` @ `36a8acf0`). Depuis le 2026-12-05 ; débits du BRG sur PCLK plus
+  bas de 0,27 % (PAL) qu'avant. Le PSG suit la même règle : [FS11].
+- **[FS11] Grille du PSG sur CLK2 = 2,000 MHz (32 MHz / 16), 250 000 Hz** · voulu [B] —
+  `YM2149::ym250Hz`, `PsgAdcTap`. Schéma rév. L f. 3 (p. PDF 157) : CLK (br. 19) du YM-3439
+  U17 = CLK2 ; f. 7 : CLK2 = br. 113 du SDMA ; § 2.1.6, tableau du SDMA (p. PDF 30, lu sur
+  l'image) : « Free running 32 Mhz clock divided by 16 », sur U37. Hatari prend YM_Freq = CLK2
+  = DSP_Freq / 16 sur le quartz vidéo (`clocks_timings.c:334-354`, `sound.c:235-236` @
+  `36a8acf0`) : 250 663 Hz en PAL, +4,6 cents. Depuis le 2026-12-05 ; la sortie audio et la
+  sonde de l'ADC du codec suivent la grille de CLK2 (`run_falcon_sound.py` la mesure à
+  0,1 % près). [F] Broche SEL (23) du YM-3439 non suivie sur la f. 3.
 
 ### DSP56001 — écarts de `dsp_cpu.c`/`dsp_core.c` corrigés d'après le manuel
 

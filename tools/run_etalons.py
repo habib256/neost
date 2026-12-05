@@ -64,22 +64,48 @@ def load_manifest() -> list[dict]:
     return json.loads(MANIFEST.read_text(encoding="utf-8"))["etalons"]
 
 
-def ensure_disk(entry: dict) -> bool:
-    gen = entry.get("disk_generate")
+def missing_disk(entry: dict) -> str | None:
+    """Première image de l'étalon introuvable (disk, puis chaque disk_at), ou None.
+    Génère d'abord le disque principal s'il a un générateur. Le nom rendu est celui
+    du fichier qui manque VRAIMENT : un disque B absent ne se signale pas sous le nom
+    du disque A, présent."""
     disk = entry.get("disk")
-    if not disk:
-        return True
-    path = ROOT / disk
-    if path.exists():
-        return True
-    if gen:
-        script = ROOT / gen
+    if disk and not (ROOT / disk).exists() and entry.get("disk_generate"):
+        path = ROOT / disk
+        script = ROOT / entry["disk_generate"]
         print(f"  [gen] {script.relative_to(ROOT)} → {path.relative_to(ROOT)}")
         path.parent.mkdir(parents=True, exist_ok=True)
-        out_arg = str(path)
-        run_timed([sys.executable, str(script), out_arg], 300, cwd=ROOT, check=True)
-        return path.exists()
-    return False
+        run_timed([sys.executable, str(script), str(path)], 300, cwd=ROOT, check=True)
+    if disk and not (ROOT / disk).exists():
+        return disk
+    # Une disquette échangée en cours de route (disk_at) manque aussi : étalon absent,
+    # même quand l'étalon démarre sans disquette.
+    for _, other in entry.get("disk_at", []):
+        if not (ROOT / other).exists():
+            return other
+    return None
+
+
+def uses_media(entry: dict) -> bool:
+    return bool(entry.get("disk") or entry.get("disk_at"))
+
+
+def ensure_disk(entry: dict) -> bool:
+    return missing_disk(entry) is None
+
+
+def oracle_blocker(entry: dict) -> str | None:
+    """Raison pour laquelle tools/hatari_oracle.sh ne sait PAS re-dériver la référence
+    de cet étalon, ou None. Vaut pour --oracle (qui écraserait la référence par une
+    capture fausse) comme pour --oracle-check (qui signalerait une dérive inexistante)."""
+    if entry.get("disk_at"):
+        # hatari_oracle.sh prend une seule disquette (8 arguments positionnels, aucun
+        # échange) : la capture Hatari resterait sur le disque A.
+        return ("changement de disquette (disk_at) : hatari_oracle.sh ne sait pas "
+                "l'injecter ; référence à refaire par tools/compare_titles.py --swap")
+    if entry.get("oracle_check") is False:
+        return entry.get("oracle_check_note", "").strip() or None
+    return None
 
 
 def run_selftest(flag: str, cpu: str, extra_env: dict | None = None) -> int:
@@ -111,6 +137,8 @@ def headless_cmd(entry: dict) -> list[str]:
         cmd.append("--fastfdc")
     disk = entry.get("disk")
     if disk:
+        cmd += ["--disk", str(ROOT / disk)]
+    if uses_media(entry):
         # A14 : --disk-ro sur TOUTE capture d'étalon. 13 images de disks/etalons/ sont
         # SUIVIES PAR GIT : une écriture invitée sur l'une d'elles modifierait la
         # donnée d'entrée d'un étalon dans l'arbre, en silence, et la référence
@@ -119,7 +147,14 @@ def headless_cmd(entry: dict) -> list[str]:
         # les voient) — vérifié à l'octet près sur le diagnostic MegaSTE, dont le
         # test F formate vraiment les deux disquettes : même dump série, fichiers
         # intacts. Elle ne coûte donc aucune fidélité, et elle ferme le piège.
-        cmd += ["--disk", str(ROOT / disk), "--disk-ro"]
+        # Posée aussi pour un étalon qui démarre SANS disquette et en insère une par
+        # disk_at : la coupure du write-through est globale et survit au montage
+        # (main_headless.cpp, setHostWriteBack(false) avant --disk-at).
+        cmd.append("--disk-ro")
+    # Changement de disquette daté dans le lecteur A ([trame, chemin] ; la démo le demande à
+    # l'écran).
+    for n, other in entry.get("disk_at", []):
+        cmd += ["--disk-at", str(n), str(ROOT / other)]
     if entry.get("keys"):
         cmd += ["--keys", entry["keys"]]
     if entry.get("key_hold"):
@@ -304,6 +339,7 @@ SKIPPED = []
 SKIPPED_ROM = []
 # Étalons NON EXÉCUTÉS faute d'un disque `optional` absent : sautés, donc recensés aussi.
 SKIPPED_DISK = []
+ORACLE_BLOCKED = []   # --oracle : références laissées intactes (oracle_blocker)
 # Sortie « rien d'échoué, mais des étalons sautés » : run_all.py la recense comme étape
 # NON EXÉCUTÉE au lieu de la fondre dans le vert. Même valeur que l'EXIT_SKIPPED des
 # autres outils ; nom distinct à dessein : le fil-piège de run_all.py
@@ -373,8 +409,9 @@ def run_one(entry: dict, args) -> bool:
         SKIPPED_ROM.append(eid)
         return True
 
-    if entry.get("disk") and not ensure_disk(entry):
-        msg = f"  disque manquant : {entry['disk']}"
+    absent = missing_disk(entry) if uses_media(entry) else None
+    if absent:
+        msg = f"  disque manquant : {absent}"
         if entry.get("optional"):
             print(msg + " (optionnel — SKIP)")
             SKIPPED_DISK.append(eid)
@@ -402,7 +439,17 @@ def run_one(entry: dict, args) -> bool:
               f"(Hatari n'écrase pas un échelon supérieur)", file=sys.stderr)
         return False
 
-    if (args.oracle or args.oracle_check) and entry.get("disk"):
+    # Référence que le script ne sait pas re-dériver : --oracle la laisse intacte (la
+    # recopier serait remplacer en silence une bonne référence par une capture fausse)
+    # et le dit ; la comparaison NeoST ↔ référence commise ci-dessous a lieu quand
+    # même, ce n'est donc ni un vert creux ni un rouge inventé. --oracle-check les a
+    # déjà écartés à la sélection, avec leur raison.
+    blocker = oracle_blocker(entry) if (args.oracle or args.oracle_check) else None
+    if blocker:
+        print(f"  ⊘ {eid}: oracle non régénéré — {blocker} ; référence commise conservée")
+        ORACLE_BLOCKED.append(eid)
+
+    if (args.oracle or args.oracle_check) and entry.get("disk") and not blocker:
         REF_DIR.mkdir(parents=True, exist_ok=True)
         tmp_png = OUT_DIR / f"{eid}_oracle.png"
         scan = int(entry.get("oracle_scan", 0) or 0)
@@ -686,12 +733,14 @@ def main() -> int:
             # le générateur s'ancre sur la VBL par `stop #$2300`). Aucun cas ouvert depuis ;
             # le mécanisme reste, parce qu'exclure en silence serait exactement le vert
             # creux que ce fichier combat — on nomme, avec la raison, à chaque exécution.
-            if e.get("oracle_check") is False:
-                why = e.get("oracle_check_note", "").strip()
-                if not why:
-                    print(f"  ✗ {e['id']}: oracle_check=false SANS oracle_check_note — "
-                          f"une exclusion sans raison écrite est refusée", file=sys.stderr)
-                    return 2
+            # Un échange de disquette (disk_at) bloque de lui-même : hatari_oracle.sh
+            # ne l'injecte pas (oracle_blocker).
+            if e.get("oracle_check") is False and not e.get("oracle_check_note", "").strip():
+                print(f"  ✗ {e['id']}: oracle_check=false SANS oracle_check_note — "
+                      f"une exclusion sans raison écrite est refusée", file=sys.stderr)
+                return 2
+            why = oracle_blocker(e)
+            if why:
                 blocked.append((e["id"], why))
                 continue
             keep.append(e)
@@ -715,7 +764,7 @@ def main() -> int:
         jobs = 1
     if jobs > 1 and len(runnable) > 1:
         for entry in runnable:
-            if entry.get("disk"):
+            if uses_media(entry):
                 ensure_disk(entry)          # rejoué dans run_one, idempotent
         import concurrent.futures
         with concurrent.futures.ProcessPoolExecutor(max_workers=jobs) as pool:
@@ -743,6 +792,9 @@ def main() -> int:
     if ran == 0:
         print("\nAUCUN étalon exécuté — filtre trop restrictif ?")
         return 2
+    if ORACLE_BLOCKED:
+        print(f"\n⊘ ORACLE NON RÉGÉNÉRÉ ({len(ORACLE_BLOCKED)}) — référence commise "
+              f"conservée et comparée : " + ", ".join(ORACLE_BLOCKED))
     if disabled:
         print(f"\n⛔ DÉSACTIVÉS ({len(disabled)}) — ne valident RIEN :")
         for eid, why in disabled:

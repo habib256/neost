@@ -1,5 +1,89 @@
 # Changelog — NeoST
 
+## 2026-12-05 — Chasse aux défauts de la passe Falcon/MFP : corrections
+
+Vingt et un constats d'une relecture contradictoire de `main..r7-obnox`, chacun revérifié.
+
+- **Étalons** : `run_etalons.py --oracle` et `--oracle-check` écartent un étalon à changement
+  de disquette (`disk_at`), que `hatari_oracle.sh` ne sait pas rejouer, en le disant ;
+  `--oracle` compare alors NeoST à la référence commise sans l'écraser. `--disk-ro` dès
+  qu'une image est montée ; l'image manquante est nommée (aussi dans `cpu_swap_gate.py`).
+- **MFP** : la fin de comptage d'un décompte engagé à l'arrêt est datée du front du décompte
+  (`timerDueSub_`), plus de l'écriture ; sondes `NEOST_F` sur la recharge à 01 et sur la
+  retombée de TAI/TBI, dont le décompte engagé reste perdu ([F], MC68901 § 5.1.2).
+- **U44** : le relevé JEDEC de la puce (`U44.JED`) décodé donne HACK = /XMFPINT · /XIACK ·
+  /XIEO_MFP ; l'ordre MFP puis DSP est confirmé, le [F] de polarité tombe. Relevé JEDEC de
+  puce = [C] ; listings reconstruits par R. Czuba = [D] (REFERENCE_LADDER).
+- **FDC du Falcon** : reste de la conversion FCCLK → bus porté d'un événement à l'autre
+  (6 250 octets = un tour, état v83) ; délais hors transfert en HD : [F], au TODO.
+- **Quartz « auto »** d'un Falcon NTSC : 32,215905 MHz (U65), et non celui du STF.
+- **PSG du Falcon** sur CLK2 = 2,000 MHz : grille de 250 000 Hz (sortie et ADC), écart voulu
+  avec Hatari (FS11).
+- Docs et citations : GPIP3 à la reprise, ponts U46/U47 ([F] de numérotation et de
+  polarité), `scc.c:58` et `scc.c:60,1004-1006`, TODO de ST Connexion ;
+  `Dsp56001::hreqSignalled` retiré.
+- Bancs verts sur le binaire final : selftest (1 579), boot TOS 4.04 et 4.02, DSP, son, vidéo
+  complète (42/42), états `--quick`, IDE, SCSI, CD-ROM, TT uk, série du TT,
+  `run_bus030_bench.py` (Entracte 16 792), corpus de démos (aucune empreinte déplacée,
+  Obnoxious comprise), palier full (hatari 47, rtl 7, snapshot 15 ; USB4TOS et diagnostic
+  Mega STE sautés, médias absents). Non rejoués : `run_libretro.py`, Hatari, parcours de
+  la collection privée.
+
+## 2026-12-05 — Falcon : le schéma rév. L corrige GPIP3, l'IACK de niveau 6 et trois horloges
+
+Feuilles du schéma C303007-001 rév. L (Service Guide C303062-001, p. PDF 155-168) relues sur
+image, à partir du relevé du jour ; le tableau du SDMA (§ 2.1.6, p. PDF 30) lu sur l'image, son
+OCR ayant perdu la ligne de CLK2.
+
+- **GPIP3 ne suit plus la HREQ du DSP** : I3 du MFP = DSPINT, broche 22 du connecteur DSP J9,
+  rappelée par R148 (f. 3, 9) ; la HREQ ne va qu'à XMFPINT (f. 14). [C] TOS 4.02/4.04 servent
+  la HREQ par IVR ($3FC) et n'arment jamais GPIP3. Rien sur le port DSP : GPIP3 = 1, comme
+  Hatari.
+- **Niveau 6 : le MFP passe avant le DSP** : IEI du MC68901 à la masse (R146), IEO vers le GAL
+  U44 qui produit HACK (f. 3, 13, 14) ; [B] MC68901 § 2.1.4.3-2.1.4.4. Hatari sert le DSP
+  d'abord : écart voulu. [C] Le relevé JEDEC de U44 (`U44.JED`, décodé avec la table du GAL20V8)
+  donne HACK = /XMFPINT · /XIACK · /XIEO_MFP et confirme l'ordre ; le listing de R. Czuba
+  (`U44.LCR`, [D]) omettait la négation de IEOMFP. Les listings U62/U63/U68 passent de [C] à [D].
+- **L'AJAX tourne à 8,000 MHz** (FCCLK du SDMA sur l'oscillateur U37, f. 7, 8, 14), et non au
+  quartz vidéo du bus (8,021 MHz en PAL) : cycles du FDC convertis.
+- **PCLK du SCC à 8,000 MHz** (CLK8 du SDMA, f. 10) ; Mega STE et TT inchangés. État v82.
+- **PSG** : CLK2 = 32 MHz / 16 = 2,000 MHz est désormais [B] ; NeoST garde la grille du bus
+  (+4,6 cents), ouvert au TODO. **`$FF8006`** : ponts U46 (et non « DIP U56 »), sens des bits
+  0-3 selon le § 2.1.9 écrit, valeur de Hatari gardée [F].
+- Grades montés sans changement de comportement : RTxC, TRxCB et TRxCA du SCC, `$FF9200`,
+  masque 24 bits, STERM, U37 et U41, registres de l'IDE, IOA4/6/7 du PSG.
+- Selftests : `dsp56001_logic` (GPIP3, ordre du niveau 6), `fdc_timing_logic`, `selftest_scc`
+  et `selftest_logic` (PCLK) ; chacun échoue sur le code d'avant.
+- Bancs verts sur le binaire final : boot TOS 4.04 et 4.02, DSP, son, vidéo `--quick`, états
+  `--quick`, IDE, SCSI, CD-ROM, TT uk, série du TT, `run_bus030_bench.py` (Entracte 16 792,
+  fenêtre 16 641-16 896), palier fast. Corpus de démos : seule `hmmm` trame 4200 a bougé,
+  attribuée par bissection à l'AJAX à 8,000 MHz ; images d'avant et d'après comparées (même
+  scène, objet à un autre angle), empreinte relevée à nouveau.
+
+## 2026-12-05 — MFP : décompte engagé à l'arrêt ; ST Connexion débloqué, Obnoxious réduite
+
+- **Punish Your Machine, écran ST Connexion** (F8 du menu HELP) : noir définitif, il s'affiche
+  et égale Hatari au pixel. Sa routine de sauvegarde du MFP (`$4F50`) pulse Timer A (TACR=1 puis
+  0 à 12 cycles) jusqu'à lire 01 ; chez NeoST l'arrêt annulait toujours le décompte. Correction
+  `Mfp::storeStoppedCounter` (`tickLatched`) : un arrêt tombé entre le basculement du prescaler
+  (div-ième front) et le décompte (front suivant) n'annule pas ce décompte, à 01 il recharge et
+  produit la fin de comptage. [D] RTL MiSTery `atarist/mfp_timer.v:119,145-177,202 @ a00deb5` ;
+  [B] MC68901 janv. 1984 § 5.1.1 pour la recharge ; [C] contrat de la routine ; [F] MiSTery laisse
+  00 à 01. Les dates d'un timer qui court ne changent pas. Plage essayée : avance du premier
+  décompte 0 → noir, 1, 2, div − 1 → l'écran ; la correction vaut la borne basse.
+- **La règle d'arrêt d'Hatari reste refusée**, et le titre qu'il cite pour elle la contredit :
+  avec un départ qui décompte, elle bloque ST Connexion (`docs/HATARI_DIVERGENCES.md`).
+- **Obnoxious** : balayage sans lanceur (48 délais, 8 graines) : 15 gels sur 56 avant, 6 après
+  (10,7 %). Hatari @ `36a8acf0` passe le cas fatal par sa règle refusée ; le 984 du DSP est une
+  constante du programme DSP ; le lanceur du banc reste.
+- **Accès au MFP du Falcon, chiffrés et non appliqués** : [B] schéma rév. A f. 2-3, [B] Service
+  Guide C303062-001 § 2.1.5.4 et 2.1.8.2, [D] listings des GAL U63/U68 (R. Czuba 1997) : DSACK1
+  = DTACK · AS retardé de deux fronts, sans registre ; cycle d'E/S de 4 horloges au moins
+  (confirme le modèle) ; un accès MFP vaudrait ~5 à 12 horloges et non 12. Trois documents
+  ajoutés à `tools/setup_silicon_refs.sh`.
+- Étalon `punish_your_machine_stcnx` (`ref_kind` hatari) ; `run_etalons.py` apprend `disk_at`
+  (changement de disquette daté). Selftest `mfp-pulse` : boucle de ST Connexion en puce nue.
+
 ## 2026-12-05 — Obnoxious tranchée, remise fiea du 68030, Audio In au banc, TT-RAM partout
 
 - **Obnoxious (Inter) : une course de la démo, prouvée et chiffrée.** Elle écrit TDDR pendant
