@@ -417,9 +417,10 @@ redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp:329` ≙ `ShifterFrame.F
 - **Quirks E605/Tekila sur `$FF8205/07/09` pendant DE** · ouvert, différé · basse — exceptions
   par opcode (FIXME, partielles) d'Hatari, pas un défaut matériel démontré dans NeoST (audit
   du 2026-10-19) ; port différé jusqu'à reproduction sur E605 ou Tekila.
-- **V2, restes** · ouvert · basse — hacks
-  « TEMP » Closure/DOLB d'Hatari (`video.c:1791-1834`, reniflage de PC/opcode, non portables) ;
-  rendu med 640 natif dans une trame mixte (buffer 416, réduction ×2 documentée).
+- **V2, restes** · ouvert · basse — hack « TEMP » DOLB d'Hatari (`video.c:1841-1854 @ 36a8acf0`,
+  reniflage de PC, non portable, média absent) ; rendu med 640 natif dans une trame mixte
+  (buffer 416, réduction ×2 documentée). Les deux hacks Closure (WS2, STE) sont remplacés par
+  une fenêtre de cycles le 2026-12-05 (§ Écarts voulus, « Closure : ligne stabilisée en haute »).
 - **Shifter arrêté (res 3), incertitudes** · ouvert [F] · basse · 2026-10-20 — noir franc ou
   couleur 0 ; lecture OCTET de `$FF8261` (alias complet conservé) ; trick sur STE (modèle STF
   appliqué, comme Hatari) ; persistance du décalage aux trames suivantes (TODO
@@ -440,6 +441,16 @@ redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp:329` ≙ `ShifterFrame.F
   basse — Hatari saute la haute résolution ; surcoût pur, rendu inchangé.
 
 ### Écarts voulus — ne pas réaligner
+
+- **Closure : ligne stabilisée en haute résolution seule** · voulu [D-RTL]/[F] · basse · 2026-12-05 —
+  `hi@0 · 50 Hz@8 · lo@16` (STE) ou `hi@4 · 50 Hz@12 · lo@20` (WS2) sur une ligne à retrait gauche :
+  NeoST la reconnaît par la seule fenêtre de cycles (`VideoGlue::updateGlueRes`, `HI_STAB`) ;
+  Hatari par l'opcode `$32883088` à PC−4 (`video.c:1811-1839 @ 36a8acf0`), rustine non portée.
+  Recopie STF identique à Hatari (stab moyen ; `closure_ws2` à 0 px). Recopie STE : source −4
+  octets comme Hatari, mais décalage −7 contre −6 (`video.c:3977-3985`, « should be measured on
+  real STE ») : valeur du banc au pixel fx68k + GSTMCU + Shifter corrigé de son avance de 2 à 4
+  cycles (mesurée sur la ligne plein écran classique). `closure_ste` égale Hatari à 1 px près.
+  [F] tant qu'aucune capture d'un vrai STE ne tranche. Cf. `CLOSURE_CHANTIER.md` § Cycle 8.
 
 - **Hardscroll 4 px LO/MED/LO de Paulo Simoes** · voulu [D-RTL] · basse · 2026-11-12 — porté selon le
   modèle du Shifter (`shifter_video.v @ 4a6db7cc`) : phase −D px modulo 16, plans tournés, compteur

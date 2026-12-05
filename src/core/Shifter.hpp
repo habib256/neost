@@ -88,6 +88,7 @@ public:
     struct PhaseEvent { int32_t frameCycle; int line; int phase; };   // phase après : 0/−4/−8/−12 px
     std::vector<PhaseEvent> phaseEvents;
     int medLine = -1, medCyc = -1;             // dernière bascule MED vue par le rejeu
+    int hiLine = -1, hiCyc = -1;               // dernière bascule HAUTE vue par le rejeu (ligne stabilisée en haute, cf. updateGlueRes)
     std::vector<int64_t>* benchLineStarts = nullptr;    // banc seul : débuts de ligne vus par le rejeu
     std::vector<int64_t> benchStarts;
     int  vdeOn   = 63;                       // nStartHBL : 1ʳᵉ ligne affichée (peut baisser → top retiré)

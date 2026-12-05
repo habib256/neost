@@ -40,7 +40,8 @@
   "NEOST_NO_SNAP": "désactive la capture par ligne (lineSnap) — change le rendu.",
   "NEOST_RENDER_ALL": "force le rendu de toutes les lignes.",
   "NEOST_QUIET_PARSERS": "coupe l'avertissement RLE des décodeurs d'images (A30). N'affecte PAS l'émulation, mais vit côté cœur : classé ici pour être vu.",
-  "NEOST_VIDEL_CADENCE": "=0 : le Falcon garde la trame ST tirée de $FF8260/$FF820A au lieu de la cadence des registres du VIDEL, image rendue d'un bloc en fin de trame (Shifter::beginVidelFrame). A/B du lot A ; change HBL, Timer B et VBL du Falcon."
+  "NEOST_VIDEL_CADENCE": "=0 : le Falcon garde la trame ST tirée de $FF8260/$FF820A au lieu de la cadence des registres du VIDEL, image rendue d'un bloc en fin de trame (Shifter::beginVidelFrame). A/B du lot A ; change HBL, Timer B et VBL du Falcon.",
+  "NEOST_HISTAB": "r10 (2026-12-05) : ligne à retrait gauche où la haute résolution tenue 16 cycles est rendue à la basse (Closure sur STE et en WS2) = ligne stabilisée (LEFT_OFF_MED | HI_STAB). Masque : 1 = STF, 2 = STE/Mega STE, défaut 3. =0 rétablit l'ancien retrait gauche simple (A/B ; étalons closure_ste et closure_ws2 rouges)."
  },
  "trace": {
   "_comment": "OBSERVATION SEULEMENT : traces, dumps et diagnostics. Aucune ne doit changer un pixel ni un cycle — si l'une le fait, c'est un bug, pas un réglage.",

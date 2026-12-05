@@ -43,6 +43,7 @@ constexpr uint32_t LEFT_OFF_2_STE  = 0x0200;   // retrait gauche COURT STE (hi�
 constexpr uint32_t OVERSCAN_MED_RES = 0x0040;  // bordures retirées ET ligne en MOYENNE résolution (No Cooper greetings)
 constexpr uint32_t LEFT_OFF_MED     = 0x0100;  // retrait gauche par bascule hi→MED (scroll hard 4 px / stab med)
 constexpr uint32_t LEFT_OFF_2_STE_MED = 1u << 16;   // variante courte STE du retrait gauche med
+constexpr uint32_t HI_STAB          = 1u << 17;    // qualifie LEFT_OFF_MED : stabilisé en haute résolution seule (Closure STE/WS2)
 constexpr uint32_t MED_OFFSET_MASK  = 0xFu << 20;   // décalage SOURCE (octets) de la ligne med overscan (0=No Cooper, 2=PYM)
 // Fenêtres de détection des tricks res ([D] video.h:100-106 @ f0736b24) — FIXES, hors table wakestate.
 constexpr int LINE_LEFT_STAB_LOW    = 16;      // retrait gauche + stab med (hi/med/lo)
@@ -52,6 +53,7 @@ constexpr int LINE_SCROLL_5_CYCLE   = 28;
 constexpr int LINE_SCROLL_1_CYCLE   = 32;
 constexpr int LINE_LEFT_MED_CYCLE_1 = 20;      // med res overscan, décalage source 0 octet (No Cooper)
 constexpr int LINE_LEFT_MED_CYCLE_2 = 28;      // med res overscan, décalage source 2 octets (PYM)
+constexpr int LINE_HI_STAB_LEN      = 16;      // haute tenue 16 cycles puis basse (cf. updateGlueRes)
 constexpr uint32_t NO_DE           = 0x0800;   // vertical DE off pour cette ligne
 constexpr uint32_t BLANK           = 0x1000;   // ligne blanche (50/60 Hz)
 constexpr uint32_t NO_COUNT        = 0x2000;   // compteur ligne non incrémenté

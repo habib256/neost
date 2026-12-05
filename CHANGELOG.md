@@ -18,6 +18,25 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-05 — Closure (Sync) : logos nets sur STE, Mega STE et STF en état de réveil 2
+
+Sur STE, Mega STE et STF en WS2, le petit logo SYNC sortait dédoublé et le grand logo
+X-DISTING en lanières ; Hatari les affiche nets par deux rustines à opcode.
+
+- **La ligne** : sur ces machines la démo trace son logo par `hi@0 · 50 Hz@8 · lo@16 · 60 Hz@376`
+  (WS2 : décalée de 4), la ligne plein écran sans stabilisateur que décrit son auteur (Troed,
+  STNICCC 2015, diapo 18). La haute tenue 16 cycles stabilise le Shifter ; NeoST la recopiait
+  comme un retrait gauche simple, un mot de source de trop.
+- **Correction** : reconnue par sa seule fenêtre de cycles (`HI_STAB`, sans test du PC). STF :
+  recopie du stab moyen, comme Hatari. STE et Mega STE : source −4 octets, décalage −7, valeurs du
+  banc au pixel fx68k + GSTMCU + Shifter corrigé d'une avance de 2 à 4 cycles, mesurée sur la ligne
+  plein écran classique. `NEOST_HISTAB=0` pour l'A/B.
+- **Étalons** : `closure_ws2` (hatari, 0 px contre Hatari ws2) et `closure_ste` (snapshot :
+  Hatari décale l'image d'un pixel, [F]). 45 étalons de garde inchangés sous chaque hypothèse.
+- **[F] au TODO** (« Closure : ligne stabilisée en haute résolution ») : pixel du STE, fenêtre,
+  géométrie WS2 (« depending on Shifter state » selon l'auteur), défaut rapporté sur un vrai
+  1040 STe. → `docs/CLOSURE_CHANTIER.md` § Cycle 8
+
 ## 2026-12-05 — TT030 : le schéma C301762-001 relu tranche deux câblages
 
 Feuilles du schéma TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…)

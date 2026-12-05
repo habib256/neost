@@ -173,8 +173,13 @@ def headless_cmd(entry: dict) -> list[str]:
 
 def run_headless_capture(entry: dict, out_ppm: Path) -> int:
     cmd = headless_cmd(entry) + ["--screenshot", str(out_ppm)]
-    print("  $", " ".join(cmd))
-    r = run_timed(cmd, 900, cwd=ROOT, capture_output=True, text=True)
+    # `env` du manifeste (2026-12-05, closure_ws2) : un verrou d'émulation que la ligne de
+    # commande ne porte pas, ici l'état de réveil du STF (NEOST_WS). Même règle que les
+    # auto-tests : la valeur est affichée devant la commande.
+    extra = {k: str(v) for k, v in (entry.get("env") or {}).items()}
+    env = dict(os.environ, **extra) if extra else None
+    print("  $", " ".join([f"{k}={v}" for k, v in extra.items()] + cmd))
+    r = run_timed(cmd, 900, cwd=ROOT, capture_output=True, text=True, env=env)
     log = (r.stdout or "") + (r.stderr or "")
     out_ppm.with_suffix(".log").write_text(log)
     if r.returncode == 0 and "CPU halted" in log:
