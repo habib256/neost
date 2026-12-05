@@ -411,6 +411,19 @@ private:
     // ⚠ [D] clocks_timings.c:222-223,243 @ f0736b24 : sur STE, Hatari tire CLK2 du YM de SCLK
     // (oscillateur U303, 8 010 613 Hz) et non du quartz vidéo — soit 250 331 au lieu de 250 663,
     // −2,3 cents. NeoST garde le YM sur l'horloge bus pour ST et STE ; écart non tranché.
+    // ⚠ Falcon030 : la même grille (bus ÷ 32 = 250 663 Hz en PAL) est fausse de +4,6 cents.
+    // [B] Atari Falcon030 Service Guide C303062-001 (1ᵉʳ oct. 1992), SHA-256 05c2d222…,
+    //     schéma C303007-001 rév. L du 8/06/93 — f. 3 (p. PDF 157) : CLK (br. 19) du YM-3439
+    //     U17 = CLK2 ; f. 7 (p. 161) : CLK2 = br. 113 du SDMA U36 (ferrite L70), dont CLK32I
+    //     (br. 104) = DSP_32M, l'oscillateur U37 « 32MHZ » (f. 14, p. 168). § 2.1.6, tableau
+    //     du SDMA (p. 24 imprimée, p. PDF 30, lu sur l'image ; l'OCR l'a perdu) : « 113 CLK2
+    //     Output Free running 32 Mhz clock divided by 16 ».
+    // Déduction : CLK2 = 2,000 MHz, grille 250 000 Hz, indépendante du quartz vidéo.
+    // [D] Hatari clocks_timings.c:334-354 @ 36a8acf0 : YM_Freq = CLK2 = DSP_Freq / 16, DSP_Freq
+    //     pris sur le quartz vidéo : 2,005 MHz, grille 250 663 Hz (sound.c:235-236).
+    // [F] Broche SEL (23) du YM-3439 : tracé non suivi sur la f. 3 ; si elle était tirée bas,
+    //     l'horloge interne serait CLK2 / 2. Le comportement n'est PAS changé ici (consigne du
+    //     2026-12-05) : TODO.md, « PSG du Falcon : CLK2 à 2,000 MHz ».
     static int ym250Hz() { return int(neost::pacing::busHzExact() / 32); }
     static constexpr uint32_t YM_SQUARE_UP = 0x1f;
 

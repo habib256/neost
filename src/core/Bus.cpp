@@ -1635,17 +1635,30 @@ Bus::FalconMonitor Bus::falconMonitorType() const {
     return falconMonitor == FalconMonitor::Mono ? FalconMonitor::Vga : falconMonitor;
 }
 
-// $FF8006 en lecture : straps du moniteur, de la mémoire et du DIP U56.
-//  · bits 7-6 = M1:M0 (cf. FalconMonitor, [B] Toolkit Hardware.14-15).
-//  · bits 5-4 et 1 = taille de la ST-RAM. [B] Service Guide C303062-001 § 2.1.5.1 : deux
-//    broches de configuration de la carte mémoire. [D] Codage : Hatari stMemory.c:440-451
-//    @ a03cd7c3 (« After some tests », relevé empirique de Hatari) : 1 Mio $06, 4 Mio $16,
-//    14 Mio $26 avec les bits 3-2.
-//  · bits 3-0 = DIP U56. [B] Service Guide § 2.1.9 : segment 1 états d'attente DRAM,
-//    segment 2 largeur du bus vidéo (16/32 bits), segments 3-4 états d'attente ROM.
-//    [D] Valeurs (1 attente DRAM, bus 32 bits, 2 attentes ROM) : Hatari stMemory.c:400-415
-//    @ a03cd7c3. [F] Correspondance segments ↔ bits et polarité (« On » = 0 ?) non
-//    documentées ; aucun état d'attente n'en dépend encore dans NeoST.
+// $FF8006 en lecture : straps du moniteur, de la mémoire et ponts de configuration.
+// [B] Atari Falcon030 Service Guide C303062-001 (1ᵉʳ oct. 1992), SHA-256 05c2d222…,
+//     schéma C303007-001 rév. L du 8/06/93, f. 6 (p. PDF 160) : le 74LS244 U42, validé par
+//     R8006 (COMBEL br. 43, f. 4), lit sur DATA8-15 : 1A1-1A4 = ponts 1-4 de U46 « HALF
+//     MOONS » (mentions « RAM WAIT STATE », « 16/32 VIDEO BUS », « ROM WAIT STATE » ×2) →
+//     bits 0-3 ; 2A1-2A2 = DRAM0/DRAM1 (mentions « DRAM TYPE ») → bits 4-5 ; 2A3-2A4 = V0/V1
+//     « MONITOR TYPE » → bits 6-7. Chaque pont relie sa ligne à la masse, rappel 10 k (P9) :
+//     pont fermé = 0. Le § 2.1.9 (p. 27 imprimée, p. PDF 33) appelle « U56 » ces ponts
+//     (U56 est le COMBEL sur le schéma rév. L) : segment 1 « On = 1 Wait State DRAMs »,
+//     2 « On = 32-bit Video Bus / Off = 16-bit », 3-4 « Off Off = 0, Off On = 1, On Off = 2
+//     Wait State ROMs ». Déduction : « On » = pont fermé = 0.
+//  · bits 7-6 = M1:M0 (cf. FalconMonitor, [B] Toolkit Hardware.14-15 ; V1:V0 du schéma).
+//  · bits 5-4 = DRAM1:DRAM0, taille de la ST-RAM. [B] SG § 2.1.5.1 : deux broches de
+//    configuration de la carte mémoire. [D] Codage : Hatari stMemory.c:421-445 @ 36a8acf0
+//    (« After some tests », relevé empirique) : TOS y lit aussi le bit 1 — 1 Mio $06, 4 Mio
+//    $16, 14 Mio $26 —, alors que le schéma met sur ce bit le pont « 16/32 VIDEO BUS ».
+//  · bits 3-0 = ponts U46 1-4. [D] Valeur $6 : Hatari stMemory.c:397-445 @ 36a8acf0, dont
+//    l'en-tête prête aux bits le sens « bit 1 = 1 : bus 32 bits », « bits 3-2 = 01 :
+//    2 attentes ROM ». Lue avec « On » = 0 et le § 2.1.9, $6 dit au contraire « 1 attente
+//    DRAM, bus vidéo 16 bits, ROM Off/On = 1 attente » (si le segment 3 est le bit 2).
+//    [F] Valeur d'un Falcon de série et ordre des segments 3-4. Tranché par : $FF8006 lu
+//    sur le fer, ou la position des ponts relevée sur une carte. Aucun état d'attente n'en
+//    dépend dans NeoST ; le schéma ne montre d'ailleurs aucune liaison de ces ponts vers le
+//    COMBEL : seule la valeur lue est établie, pas leur effet. Valeur gardée telle quelle.
 uint8_t Bus::rdFalconCfg(uint32_t a) {
     if (a == 0xFF8006)
         return uint8_t((unsigned(falconMonitorType()) << 6) |
