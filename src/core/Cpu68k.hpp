@@ -13,6 +13,7 @@
 #include <cstdint>
 #include <cstddef>
 #include <string>
+#include "core/MachineType.hpp"
 
 class Bus;
 class Tracer;
@@ -123,6 +124,14 @@ public:
     // (Moira sérialise son modèle) ; prise au prochain reset (selectMachineModel).
     void setFpu68881(bool mc68881);
     bool fpu68881() const;
+    // Processeur du Falcon : 68030 (défaut) ou 68040 / 68LC040 générique, expérimental
+    // (MachineType.hpp § FalconCpu), à 16 ou 32 MHz pour le 68040. Configuration, pas
+    // état ; prise au prochain reset (selectMachineModel). Sans effet hors Falcon.
+    void setFalconCpu(FalconCpu c, int mhz = 16);
+    FalconCpu falconCpu() const;
+    int falconCpuMhz() const;
+    bool is040() const;              // modèle courant du cœur : 68040 ou 68LC040
+    const char* modelName() const;   // « 68000 », « 68030 », « 68040 », « 68LC040 »
     void flush030Caches();   // modifications mémoire par le pilote GEMDOS hôte
 
     // Bit S du SR : vrai si le CPU est en mode superviseur. Consulté par le Bus
