@@ -46,6 +46,12 @@ les limites dans [`docs/TT_BRINGUP.md`](docs/TT_BRINGUP.md) et
   est muet. L'échange entre ancien et nouveau binaire reste constant sur toute la musique
   (corrélation croisée 0,996 à 1,000 par fenêtres de 10 s) : aucun mot perdu ni doublé.
   Selftest `testSsiStereoOrder` (crossbar_logic).
+- **Son DMA du STE et instruction RESET** : la lecture s'arrête. Le schéma STe C300780-001 f. 1
+  met la broche RESET du 68000 sur XRESET, que le GST MCU reçoit (f. 4) ; la netlist ST-4081,
+  relue en image (f. 9, 7, 1), fait de PORB une copie de la broche. SNDON, le contrôle, le
+  début, les deux étages de la fin et le compteur tombent (f. 13, 14, 17). NeoST gardait PLAY,
+  REPEAT et la fin latchée depuis le 2026-11-12, sans titre à l'appui. Mega STE inchangé, [F]
+  (schéma rév. 2 : broche RESET du 68000 non suivie jusqu'à XRESET). Étalon `dmasnd_poll` OK.
 
 ## 2026-12-05 — DSP56001 : erreurs du SSI d'après le manuel, rustine d'Hatari retirée
 

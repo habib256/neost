@@ -218,15 +218,14 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   du YM de l'oscillateur U303 (8 010 613 Hz) sur STE/Mega STE : 250 331 pas/s contre 250 663 chez NeoST,
   −2,3 cents. Tranché par : le schéma STE C300780 (feuille de l'U303) ou une fréquence de sortie mesurée.
 
-- **PORB du GST MCU : l'instruction RESET coupe-t-elle le son DMA ?** · P3 ⭘ · [B] contre [B] —
-  relecture du 2026-12-05 (cas « Brace », `DmaSound::reset`) : netlist ST-4081 (ST4081S.PDF,
-  SHA-256 935c4dd9…) feuille 9, la plage RESET donne RESB ; feuille 7, POR3BO (P7032 puis I2
-  P7034) n'a pour entrées que RESB et ITESTB ; feuille 1, POR3BO tamponné en PORB. Le schéma STe
-  C300780-001 f. 1 et 4 ne porte pas d'autre reset (bouton et mise sous tension par le 555 U104
-  sur XRESET). Si PORB suit RESB, l'instruction RESET efface aussi SNDON, le contrôle et le second
-  étage de la fin : `DmaSound::resbReset` et HATARI_DIVERGENCES « Son DMA non coupé par
-  l'instruction RESET » le contredisent. Polarité des portes P7032/P7034 à relire sur l'image
-  avant de changer le code ; tranché aussi par un STE qui exécute RESET pendant une lecture.
+- **Mega STE : l'instruction RESET coupe-t-elle le son DMA ?** · P3 ⭘ · [F] — sur STE, oui
+  (2026-12-05, `DmaSound::resbReset` : schéma C300780-001 f. 1 et 4, netlist ST-4081 f. 9, 7, 1,
+  13, 14, 17). Le schéma du Mega STE (rév. 2 du 25 avril 1990, archive.org
+  « Atari_Mega_STE_Schematic_Rev_2_Apr_25_1990 », PDF SHA-256 db281030…) montre f. 2 un LM556
+  et des 74LS05/7406 sur XRESET et un XPOR séparé, f. 5 XRESET sur la broche RESET du GST MCU ;
+  la broche RESET du 68000 (f. 1) part vers les PAL du cache et n'a pas été suivie jusqu'à
+  XRESET. Le Mega STE garde le comportement d'Hatari (sonde `dmasnd.reset_instr_megaste`).
+  Tranché par ce tracé sur un meilleur scan, ou par un RESET en pleine lecture sur un Mega STE.
 - **Bits 2-3 de `$FF8921` et relecture de `$FF8920` sur STE** · P3 ⏸ matériel · [B] — `$FF8920`
   relu 0 : [B] STE Developer Information Addendum (25 mai 1989), « FF8920 0000 0000 m000 00rr »,
   sans légende (« 0 » = relu 0 ou écrire 0 ?). Masque de `$FF8921` : 0x83 (addendum, MAME,

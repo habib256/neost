@@ -4061,9 +4061,10 @@ static void testDmaSoundTruthTable() {
                   (w.snd.read8(SND + 0x01) & 1) == 0, true);
     }
 
-    // --- 8. RESB (instruction RESET) : début, fin écrite et compteur à 0 -------
-    // [B] ST-4081 feuilles 13, 14 et 17 (cf. DmaSound::resbReset) : PLAY et la fin
-    // latchée de la trame en cours (second étage SFT) restent.
+    // --- 8. Instruction RESET : la lecture s'arrête, début, fin et compteur à 0 ---
+    // [B] Schéma STe C300780-001 f. 1 et 4 (XRESET = broche RESET du 68000 et du GST MCU),
+    // ST-4081 f. 9, 7 et 1 (PORB suit la plage RESET), f. 13, 14 et 17 (cf.
+    // DmaSound::resbReset). Avant le 2026-12-05, PLAY, REPEAT et la fin latchée tenaient.
     {
         SndRig w;
         w.setStart(0x020000);
@@ -4072,13 +4073,13 @@ static void testDmaSoundTruthTable() {
         w.snd.write8(SND + 0x01, 0x03);                  // PLAY + REPEAT
         for (int i = 0; i < 4; ++i) { w.sched.runTo(w.sched.now() + 512); w.snd.onHbl(); }
         w.snd.resbReset();
-        checkHex("RESB : début (haut) à 0", w.snd.read8(SND + 0x03), 0x00);
-        checkHex("RESB : début (bas) à 0",  w.snd.read8(SND + 0x07), 0x00);
-        checkHex("RESB : PLAY et REPEAT tiennent", w.snd.read8(SND + 0x01), 0x03);
-        checkInt("RESB : compteur à 0 en pleine lecture", long(w.counter()), 0);
-        checkHex("RESB : fin relue = second étage, gardé", w.snd.read8(SND + 0x11), 0x01);
-        w.snd.write8(SND + 0x01, 0x00);
-        checkHex("RESB : à l'arrêt, la fin écrite relit 0", w.snd.read8(SND + 0x11), 0x00);
+        checkHex("RESET : début (haut) à 0", w.snd.read8(SND + 0x03), 0x00);
+        checkHex("RESET : début (bas) à 0",  w.snd.read8(SND + 0x07), 0x00);
+        checkHex("RESET : PLAY et REPEAT effacés (SNDON, PD109)", w.snd.read8(SND + 0x01), 0x00);
+        checkInt("RESET : compteur à 0", long(w.counter()), 0);
+        checkHex("RESET : fin relue à 0 (deux étages)", w.snd.read8(SND + 0x11), 0x00);
+        for (int i = 0; i < 4; ++i) { w.sched.runTo(w.sched.now() + 512); w.snd.onHbl(); }
+        checkHex("RESET : la lecture ne repart pas seule", w.snd.read8(SND + 0x01), 0x00);
     }
 
     // --- 9. Fin de trame datée au fetch, hors DE -----------------------------

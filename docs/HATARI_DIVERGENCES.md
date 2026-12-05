@@ -469,7 +469,7 @@ redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp:329` ≙ `ShifterFrame.F
   PC075…, PC085…, PC094…, PC102…) ; [D] `gstmcu.v:340,401-405 @ 4a6db7cc`. Hatari
   (`customreset`, `cpu/hatari-glue.c:54 @ f0736b24`) ne touche qu'à `$FF820A/60`. TOS 1.62 et
   2.06 ne réécrivent ni `$FF820F` ni `$FF8264/65` à l'amorçage : sans ce reset, une largeur de
-  ligne laissée par un programme survivait au RESET. Le son DMA n'est PAS coupé (§ 5).
+  ligne laissée par un programme survivait au RESET. Le son DMA est coupé (§ 5, 2026-12-05).
   Décalage du Shifter gardé ([F]).
 - **Relecture de `$FF820A` sur STE, bit 0** · voulu [B] · basse — la synchro externe est
   mémorisée et relue, comme chez Hatari. [B] ST-4081 feuille 10 : bascule EXTS (PA034) relue
@@ -1080,11 +1080,18 @@ resets, `Mfp::reset`) a été supprimé : tout y était implémenté.
 - **`$FF8920-3F` au créneau de la RAM, sur STE** · voulu [B] · basse · 2026-11-04 — [B]
   ST-4081 feuilles 19 et 21, CMAP par SMAPB. Hatari n'aligne que couleurs, résolution et
   `$FF8264/65`. Écart de 2 cycles au plus, seulement à une lecture ou écriture en phase 4n + 2.
-- **Son DMA non coupé par l'instruction RESET** · voulu [B] · 2026-11-12 — [B] ST-4081
-  feuille 13 : SNDON (PD105) ne se remet qu'à PORB, ITESTB et STOFF ; `gstmcu.v:438` le coupe
-  sur resb, écart du RTL non suivi (cf. § 2, « Instruction RESET sur STE »). **Contesté le
-  2026-12-05** : feuilles 9, 7 et 1, PORB ne vient que de la plage RESET (RESB) et d'ITESTB ;
-  l'instruction RESET l'abaisserait donc aussi (TODO § 3.4, « PORB du GST MCU »).
+- **Son DMA coupé par l'instruction RESET (STE)** · voulu [B] + déduction · basse · 2026-12-05 —
+  Hatari `customreset` (`cpu/hatari-glue.c:54-77` @ 36a8acf0) ne touche pas au son DMA.
+  Schéma STe C300780-001 f. 1 : la broche RESET du MC68000 U100 est sur XRESET (7406 U210A à
+  collecteur ouvert, R107) ; f. 4 : XRESET sur la broche RESET du GST MCU. Netlist ST-4081, relue
+  en image : f. 9 plage /RESET → RESB, f. 7 NO2 P7032 + I2 P7034 (entrées RESB et ITESTB seules)
+  → POR3BO, f. 1 quatre inverseurs → PORB. PORB suit donc la broche ; l'instruction RESET
+  ([B] M68000UM rév. 8 § 5.5 p. 5-29, 124 périodes) efface SNDON et le contrôle (PD109, f. 13),
+  SFB, les deux étages de la fin (f. 14) et le compteur (f. 17) : `DmaSound::resbReset`.
+  `gstmcu.v:434-438` @ 4a6db7cc coupe aussi sur resb. Jusqu'au 2026-12-05, NeoST gardait PLAY,
+  REPEAT et la fin latchée (lecture de PORB comme mise sous tension). Mega STE : [F], rien ne
+  change (sonde `dmasnd.reset_instr_megaste`, schéma rév. 2 : XRESET et un XPOR séparé, broche
+  RESET du 68000 non suivie jusqu'à XRESET).
 - **Son DMA : début et fin à 0 au reset à chaud (« Brace »)** · [B] + déduction · basse ·
   2026-12-05 — Hatari `dmaSnd.c:250-256` @ 36a8acf0 le fait sans source (« ? », fix « Brace »
   de Diamond Design). Schéma STe C300780-001 f. 1 et 4 : le bouton passe par le 555 U104 et

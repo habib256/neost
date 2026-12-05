@@ -160,11 +160,15 @@ void Bus::peripheralReset() {
     // (celle qui pilote la détection des retraits de bordure) à chaque « reset », plus
     // des wait-states de bus qu'Hatari n'ajoute pas.
     // + sur STE, ce que RESB efface aussi dans le GST MCU ($FF820F, base vidéo, NOSCROLL) :
-    // [B] ST-4081 feuilles 10 et 12, détail dans Shifter::resetGlue. Le son DMA continue (SNDON
-    // ne voit pas RESB, feuille 13), mais ses registres de début et de fin écrits et son compteur
-    // tombent à 0 (feuilles 13, 14 et 17) : DmaSound::resbReset, STE seulement.
+    // [B] ST-4081 feuilles 10 et 12, détail dans Shifter::resetGlue. Le son DMA s'arrête :
+    // PORB suit la broche RESET (feuilles 9, 7 et 1), SNDON, le contrôle, le début, la fin et
+    // le compteur tombent (feuilles 13, 14 et 17) : DmaSound::resbReset. Mega STE : [F], rien
+    // ne change (même fonction, sonde).
     if (shifter) shifter->resetGlue(mfp && !mfp->colorMonitor());   // $FF820A = 0 + $FF8260
-    if (dmasnd && machine == MachineType::Ste) dmasnd->resbReset();
+    if (dmasnd && (machine == MachineType::Ste || machine == MachineType::MegaSte)) {
+        dmasnd->steNetlist = machine == MachineType::Ste;
+        dmasnd->resbReset();
+    }
     if (psg)     psg->reset();             // PSG_Reset
     if (mfp)     mfp->resetChip();         // MFP_Reset_All
     // [B] Netlist 4051/ST-4082 : /RESET efface les verrous BUSY et HOG du blitter, donc un blit en
