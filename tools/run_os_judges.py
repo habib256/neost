@@ -300,19 +300,25 @@ def case_netbsd(dir_: str) -> int:
         with gzip.open(sysinst) as g, open(floppy, 'wb') as f:
             shutil.copyfileobj(g, f)
         before = open(disk, 'rb').read()
-        # Trames mesurées le 2026-12-05 (cycles de bus du 68030 du TT depuis 4e7be68e) : root
-        # device vers 2650, init vers 8100 (ramdisk lu en ~80 s : un secteur sur douze attend
-        # un tour, docs/TT_BRINGUP.md), clavier vers 9000, menu sysinst vers 9300, dd fini vers
-        # 10100. Le 2026-12-04 : 2020, 5300, 6100, 6400. Le lecteur B est débranché : avec
-        # deux unités, fddone() de NetBSD 11.1 (atari/dev/fd.c) lit la file d'une unité jamais
-        # ouverte.
-        keys = ['--keys-at', '2800', 'md2a', '--scancode-at', '2830', '1c', '--scancode-at', '2950', '1c',
-                '--scancode-at', '3000', '1c', '--scancode-at', '8300', '1c', '--keys-at', '9100', '3',
-                '--scancode-at', '9130', '1c', '--scancode-at', '9510', '2d', '--scancode-at', '9540', '1c']
-        keys += typed(9700, 'dd if=/dev/rsd0c of=/dev/rsd0c skip=2000 seek=2 count=8\n')
+        # Dates des invites relevées le 2026-12-05 (empreinte d'écran toutes les 25 trames,
+        # binaire du lot fin) : root device 2650 ; ses trois questions suivantes sont
+        # immédiates ; ramdisk lu jusqu'à ~7800 (un secteur sur douze attend un tour,
+        # docs/TT_BRINGUP.md), puis l'invite d'init ; clavier ~475 trames après sa réponse,
+        # menu sysinst ~245 après, shell aussitôt, dd fini ~250 trames après la commande.
+        # Chaque touche part au moins 300 trames après son invite (1 000 après la lecture du
+        # ramdisk, la phase la plus sensible à la cadence du 68030) : avant le 2026-12-05, les
+        # marges n'étaient que de 135 à 150 trames (menu, shell, root device). Le harnais ne sait
+        # pas reconnaître une invite : le texte du TT est dessiné en pixels, et le tampon des
+        # messages du noyau n'est pas en ST-RAM ; une invite d'init plus tardive de 1 000 trames
+        # ferait échouer le juge (code 1), sans faux PASS. Le lecteur B est débranché : avec deux
+        # unités, fddone() de NetBSD 11.1 (atari/dev/fd.c) lit la file d'une unité jamais ouverte.
+        keys = ['--keys-at', '3000', 'md2a', '--scancode-at', '3030', '1c', '--scancode-at', '3150', '1c',
+                '--scancode-at', '3200', '1c', '--scancode-at', '9000', '1c', '--keys-at', '9875', '3',
+                '--scancode-at', '9905', '1c', '--scancode-at', '10450', '2d', '--scancode-at', '10480', '1c']
+        keys += typed(10800, 'dd if=/dev/rsd0c of=/dev/rsd0c skip=2000 seek=2 count=8\n')
         headless(work, etos, '--machine', 'tt', '--mem', '4m', '--tt-ram', '16m', '--no-disk',
                  '--drive-b', 'off', '--scsi', disk, '--disk-at', '1500', floppy, '--disk-ro',
-                 *keys, '--frames', '10300')
+                 *keys, '--frames', '11600')
         after = open(disk, 'rb').read()
         if after[2 * 512:10 * 512] == before[2000 * 512:2008 * 512] != before[2 * 512:10 * 512]:
             print('PASS: NetBSD 11.1 ATARITT: kernel, sysinst ramdisk from A:, init, shell; '
