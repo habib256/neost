@@ -211,12 +211,56 @@ void testFalconFullFormatCache() {
     expect(d[4] + d[5] == 14, "Falcon caches : 2 x TST.W ([A0]) = 2 x 14 horloges, sans remise", d[4] + d[5]);
 }
 
+void testFalconFieaCache() {
+    // Remise du cache de données selon la forme fiea (patch NeoST de readOp, fieaImm) :
+    // [B] MC68030 UM 3e éd. § 11.6.2 p. 11-28 (colonnes Head/Tail) : #.W,(An) queue 1,
+    //   #.L,(An) queue 0, #.W,(d16,An) queue 0 ; § 11.6.1 p. 11-26 : fea (d16,An) queue 2.
+    //   § 11.4 règles 1a-1c : une horloge de moins pour une queue de 1 ou 2, rien pour 0.
+    // CMPI #,<ea> prend le temps fiea (§ 11.6.9, renvoi « ** »). Moira compte CMPI.W et
+    // CMPI.L #,(An) pareil (6 horloges, colonne 68020) : seule la remise les sépare ici.
+    Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
+    m.bus.rom = romWith({
+        0x46FC, 0x2700,                     // E00030 move #$2700,sr
+        0x11FC, 0x0021, 0x8007,             // E00034 move.b #$21,$ffff8007.w (16 MHz)
+        0x203C, 0x0000, 0x0101,             // E0003A move.l #$0101,d0 (EI + ED)
+        0x4E7B, 0x0002,                     // E00040 movec d0,cacr
+        0x41F8, 0x1000,                     // E00044 lea $1000.w,a0
+        0x7201,                             // E00048 moveq #1,d1
+        0x0C50, 0x0000,                     // E0004A cmpi.w #0,(a0)        fiea queue 1
+        0x0C50, 0x0000,                     // E0004E cmpi.w #0,(a0)
+        0x0C90, 0x0000, 0x0000,             // E00052 cmpi.l #0,(a0)        fiea queue 0
+        0x0C90, 0x0000, 0x0000,             // E00058 cmpi.l #0,(a0)
+        0x0C68, 0x0000, 0x0004,             // E0005E cmpi.w #0,(4,a0)      fiea queue 0
+        0x0C68, 0x0000, 0x0004,             // E00064 cmpi.w #0,(4,a0)
+        0x4A68, 0x0004,                     // E0006A tst.w (4,a0)          fea queue 2
+        0x4A68, 0x0004,                     // E0006E tst.w (4,a0)
+        0x6002,                             // E00072 bra.b E00076
+        0x4E71,                             // E00074 nop (sauté)
+        0x51C9, 0xFFD2,                     // E00076 dbf d1,E0004A
+        0x60FE,                             // E0007A bra *
+    });
+    m.bus.romBase = 0xE00000;
+    m.freezeHostClocks();
+    m.reset();
+    stepTimes(m, 6 + 10);                    // préparation et premier tour (remplissage)
+    const auto d = stepTimes(m, 8);
+    expect(m.cpu.pc() == 0xE00072, "Falcon fiea : second tour mesuré", m.cpu.pc());
+    // 16 MHz : 2 horloges par cycle d'ordonnanceur. Avant le 2026-12-05 (fea et fiea
+    // confondus) : les deux paires de CMPI (An) égales, CMPI.W (4,A0) remis (12 horloges).
+    expect(d[2] + d[3] - (d[0] + d[1]) == 1,
+           "Falcon caches : 2 x CMPI.L #,(A0) = 2 x CMPI.W #,(A0) + 2 horloges (queue 0, sans remise)",
+           d[2] + d[3] - (d[0] + d[1]));
+    expect(d[4] + d[5] == 7, "Falcon caches : 2 x CMPI.W #,(4,A0) = 14 horloges, sans remise (queue fiea 0)", d[4] + d[5]);
+    expect(d[6] + d[7] == 6, "Falcon caches : 2 x TST.W (4,A0) = 12 horloges, remis (queue fea 2)", d[6] + d[7]);
+}
+
 int testBus030Cycles() {
     g_fail = 0;
     testFalcon();
     testFalconCacheCase();
     testFalconOperands();
     testFalconFullFormatCache();
+    testFalconFieaCache();
     testTt();
     return g_fail;
 }

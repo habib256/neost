@@ -14,6 +14,7 @@
 #include <cstring>
 #include <memory>
 #include <initializer_list>
+#include <utility>
 #include <vector>
 
 namespace {
@@ -55,7 +56,7 @@ struct Prog {
     void store(uint32_t addr, uint32_t v) { put({0x23FC}); putLong(v); putLong(addr); }
 };
 
-Prog targetPrelude() {
+Prog targetPrelude(std::initializer_list<std::pair<uint32_t, uint32_t>> extra = {}) {
     Prog p;
     p.put({0x2E7C, 0x001F, 0xF000});                    // MOVEA.L #$1FF000,A7
     p.store(0x8, 0xE00200);                             // bus error -> $E00200
@@ -70,6 +71,7 @@ Prog targetPrelude() {
     p.store(0x100000, 0x23FCC0DE); p.store(0x100004, 0x00010000); p.store(0x100008, 0x09104E75);
     p.store(0x100010, 0x23FCC0DE); p.store(0x100014, 0x00020000); p.store(0x100018, 0x09184E73);
     p.store(0x0FFFFC, 0x00004E71);
+    for (const auto& [a, v] : extra) p.store(a, v);     // posés avant la PMMU (bit U intact)
     p.put({0x42B9, 0x0000, 0x4080});                    // CLR.L $4080 : page $100000 invalide
     p.put({0xF039, 0x4C00, 0x00E0, 0x0300,              // PMOVE $E00300,CRP
            0xF039, 0x4000, 0x00E0, 0x0308,              // PMOVE $E00308,TC
@@ -96,6 +98,7 @@ std::vector<uint8_t> targetImage(const Prog& main_) {
         0x23EF, 0x0024, 0x0000, 0x092C,                 // MOVE.L $24(A7),$92C : adresse de l'étage B
         0x23EF, 0x005C, 0x0000, 0x0934,                 // MOVE.L $5C(A7),$934 : sous la trame $B
         0x23EF, 0x005E, 0x0000, 0x0940,                 // MOVE.L $5E(A7),$940
+        0x23F9, 0x0000, 0x4088, 0x0000, 0x0944,         // MOVE.L $4088,$944 : descripteur $110000
         0x23FC, 0x0010, 0x0001, 0x0000, 0x4080,         // MOVE.L #$100001,$4080 : page valide
         0xF000, 0x2400,                                 // PFLUSHA
         0x4E73,                                         // RTE
@@ -203,6 +206,27 @@ int testTtMmu030Targets() {
         check(m->bus.read32(0x938) == 0x100000u, cas, "data fault address", m->bus.read32(0x938));
         check(m->bus.read32(0x92C) == at + 4, cas, "stage B address = PC + 4", m->bus.read32(0x92C));
         check((m->bus.read32(0x93C) >> 16) == 0x0010, cas, "stage C image = word at PC + 2", m->bus.read32(0x93C) >> 16);
+        check(m->bus.read32(0x91C) == 0x23FCC0DEu, cas, "read rerun once mapped", m->bus.read32(0x91C));
+    }
+    {   // 10. Images des étages sans effet de bord : défaut de donnée dont l'étage B ($110000)
+        // est sur une page valide, jamais parcourue. [B] MC68030 UM 3e éd. § 8.2 p. 8-27 : la
+        // trame porte les IMAGES des étages ; § 9.5.3.2 : le parcours des tables pose le bit U
+        // du descripteur. Le gestionnaire relit le descripteur de la page $110000 avant le
+        // RTE : l'image lue par la trame ne doit ni parcourir les tables (bit U posé, entrée
+        // d'ATC) ni compter de cycle de bus. Avant le 2026-12-05 (mmu.translate) : U posé.
+        Prog p = targetPrelude({{0x10FFFC, 0x24114E75},                    // MOVE.L (A1),D2 ; RTS
+                                {0x110000, 0xBEEF4E71}});                  // image de l'étage B
+        p.put({0x227C, 0x0010, 0x0000});                                   // MOVEA.L #$100000,A1
+        p.put({0x4EB9}); p.putLong(0x10FFFC);                              // JSR $10FFFC
+        p.put({0x23C2}); p.putLong(0x91C);                                 // MOVE.L D2,$91C
+        p.put({0x60FE});
+        const auto m = run(p);
+        const char* cas = "stage images";
+        check(m->bus.read32(0x930) == 1, cas, "one bus error", m->bus.read32(0x930));
+        check(m->bus.read32(0x924) == 0x10FFFCu, cas, "frame PC = instruction", m->bus.read32(0x924));
+        check(m->bus.read32(0x92C) == 0x110000u, cas, "stage B address = PC + 4", m->bus.read32(0x92C));
+        check((m->bus.read32(0x93C) & 0xFFFF) == 0xBEEF, cas, "stage B image = word at $110000", m->bus.read32(0x93C) & 0xFFFF);
+        check((m->bus.read32(0x944) & 0x8) == 0, cas, "stage B page descriptor: U bit untouched", m->bus.read32(0x944));
         check(m->bus.read32(0x91C) == 0x23FCC0DEu, cas, "read rerun once mapped", m->bus.read32(0x91C));
     }
     return failures;

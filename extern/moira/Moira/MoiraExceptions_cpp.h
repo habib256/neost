@@ -499,11 +499,16 @@ Moira::execBusError(StackFrame frame, int delay, const Registers *saved)
 
         // The pipe stages hold the two instruction words behind the opcode
         bool supervisor = status & 0x2000;
+        // NeoST: the frame stores IMAGES of the stages (MC68030UM 8.2, p. 8-27). Reading
+        // them is not a bus access of the program: translate with mmu.peek(), which walks
+        // the tables without side effects (no ATC entry, no U bit, no counted bus cycle),
+        // like the disassembler. mmu.translate() set the U bit of a page the program never
+        // touched when the stage B address lay there (review of 2026-12-05).
         auto peek = [&](u32 addr) -> u16 {
 
             addr &= addrMask<C>();
             if (mmu.isEnabled()) {
-                auto phys = mmu.translate(addr, supervisor ? FC::SUPERVISOR_PROG : FC::USER_PROG, false);
+                auto phys = mmu.peek(addr, supervisor ? FC::SUPERVISOR_PROG : FC::USER_PROG, false);
                 if (!phys) return 0;
                 addr = phys.value() & addrMask<C>();
             }

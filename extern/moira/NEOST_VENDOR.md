@@ -365,10 +365,9 @@ d'Entracte (EXA, 1996), qui exige 16 641 à 16 896 tours de `tst.w $468.w / bne.
   les modes indexés au format complet (bit 8 de l'extension, lu avant le calcul d'adresse :
   queue 0 pour toutes ses formes au tableau § 11.6.1 p. 11-27, doublement indirectes
   comprises, règle 2 du § 11.4). Garde : `testFalconFullFormatCache`
-  (`tests/bus030_logic.cpp`). Reste remisé à tort (relecture du 2026-12-05) : `(An)+`, de
-  queue 0 au tableau fea, et les formes à queue 0 du tableau fiea (§ 11.6.2 :
-  `#.W/#.L,(d16,An)`, `#.L,(An)`, `#.L,-(An)`…) : `readOp` ne sait pas si un immédiat
-  précède. TODO « Cycles de bus du 68030 ».
+  (`tests/bus030_logic.cpp`). Fea et fiea séparés depuis le 2026-12-05 (section suivante) ;
+  `(An)+` a la tête 0 et la queue 1 au tableau fea (p. 11-26, colonnes Head/Tail) : sa remise
+  est juste (la relecture du 2026-12-05 avait lu la tête comme la queue).
 
 Calcul du § 11.3 pour la boucle d'Entracte : 3 (fea `(xxx).W` remisée) + 2 (TST) + 6 (Bcc.W
 non pris) + 2 (ADDQ) + 6 (BRA) = 19 horloges, contre 24 avant le patch. Aucun champ
@@ -377,6 +376,43 @@ sérialisé : les deux drapeaux sont transitoires, remis à faux avant chaque le
 Mesure : Entracte compte 16 792 tours (13 314 avant), dans sa fenêtre ; recette dans
 `docs/FALCON_BRINGUP.md` § Cycles de bus du 68030 (démo du corpus privé, jamais versionnée).
 Les machines 68000 n'utilisent pas ce chemin.
+
+## MC68030 : remise du cache de données selon la forme fiea (2026-12-05, lot fin)
+
+[B] MC68030UM 3e éd. (sha256 `ec2a2e6c…`), § 11.6.2 p. 11-28 et 11-29, tableau « Fetch
+Immediate Effective Address » (colonnes Head et Tail) : quand un immédiat ou le second mot
+de l'instruction précède le calcul d'adresse, la queue vaut 0 pour `#.W,(d16,An)`,
+`#.L,(d16,An)`, `#.L,(An)`, `#.L,-(An)` (et `(xxx).L`, le format complet, comme au tableau
+fea), 1 pour `#.W,(An)` et `(An)+`, 2 pour `#.W,-(An)`, `(xxx).W` et le format bref. Les
+instructions qui prennent ce temps : § 11.6.9 (ADDI, SUBI, ANDI, ORI, EORI, CMPI `#,Mem`,
+renvoi « ** »), § 11.6.13 (BTST, BCHG, BCLR, BSET `#,Mem`, renvoi « # »), § 11.6.8 (CMP2,
+MULS.L, MULU.L, DIVS.L, DIVU.L, renvoi « ** »).
+
+Patch : `u8 Moira::fieaImm` (`Moira.h`, transitoire, hors état), posé par `execAddiEa`,
+`execAndiEa`, `execCmpiEa` (1 pour un immédiat .B/.W, 2 pour .L), `execBitImEa`,
+`execMull`, `execDivLong` et `execChkCmp2` (1 : second mot) juste avant `readOp`, consommé
+et remis à 0 à l'entrée de `readOp` ; la remise (règles 1a-1c du § 11.4) est refusée pour
+les formes fiea à queue 0. `(d16,PC)` suit `(d16,An)` : [F] le tableau fiea au format bref
+ne nomme que `(d16,An)`, ses lignes du format complet réunissent les deux. Les machines
+68000 n'y passent pas.
+
+Garde : `neost-selftest`, `testFalconFieaCache` (`tests/bus030_logic.cpp`) : dans le cas
+cache, deux CMPI.L `#,(A0)` coûtent 2 horloges de plus que deux CMPI.W `#,(A0)` (la table
+68020 de Moira les compte pareil), deux CMPI.W `#,(4,A0)` 14 horloges (12 avant), deux
+TST.W `(4,A0)` (fea) toujours 12. Mutation (forme fiea ignorée) : 2 échecs. Entracte
+inchangé (16 792 tours, boucle de fea `(xxx).W`).
+
+## MC68030 : images des étages lues sans effet de bord (2026-12-05, lot fin)
+
+`execBusError` (68030) lisait les images des étages C et B par `mmu.translate` : sur une
+page absente de l'ATC, le parcours des tables posait l'entrée d'ATC et le bit U du
+descripteur et comptait ses cycles de bus. [B] MC68030UM § 8.2 p. 8-27 : la trame porte les
+IMAGES des étages, qui sont déjà dans le processeur ; les relire n'est pas un accès du
+programme. Patch : `mmu.peek` (parcours sans effet de bord, celui du désassembleur), puis
+`peekInstr` comme avant. Aucun état. Garde : `neost-selftest`, « 68030 sous PMMU »
+(`tests/tt_mmu030_logic.cpp`), cas 10 : défaut de donnée dont l'étage B est sur une page
+valide jamais parcourue ; l'image est lue, le bit U de son descripteur reste à 0 (posé
+avant le patch, mutation vérifiée).
 
 ## MC68030 : numéro du transfert d'opérande pour l'hôte (2026-12-05)
 

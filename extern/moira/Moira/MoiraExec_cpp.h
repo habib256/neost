@@ -484,6 +484,7 @@ Moira::execAddiEa(u16 opcode)
     int dst = _____________xxx(opcode);
 
     u32 ea, data, result;
+    if constexpr (C == Core::C68020) fieaImm = (S == Long ? 2 : 1);   // NEOST : forme fiea (cf. readOp)
     readOp<C, M, S, STD_AE_FRAME>(dst, &ea, &data);
     result = addsub<C, I, S>(src, data);
 
@@ -907,6 +908,7 @@ Moira::execAndiEa(u16 opcode)
     u32 src = readIFrame<C, S>();
     int dst = _____________xxx(opcode);
 
+    if constexpr (C == Core::C68020) fieaImm = (S == Long ? 2 : 1);   // NEOST : forme fiea (cf. readOp)
     readOp<C, M, S, STD_AE_FRAME>(dst, &ea, &data);
 
     result = logic<C, I, S>(src, data);
@@ -1212,6 +1214,7 @@ Moira::execBitImEa(u16 opcode)
 
     src &= 0b111;
     u32 ea, data;
+    if constexpr (C == Core::C68020) fieaImm = 1;   // NEOST : forme fiea (cf. readOp)
     readOp<C, M, S, STD_AE_FRAME>(dst, &ea, &data);
 
     try { fetchIrc<C, POLL, (I != Instr::BTST)>(); } catch (BusError &e) {
@@ -1848,6 +1851,7 @@ Moira::execChkCmp2(u16 opcode)
 
     readExt<C>();
 
+    if constexpr (C == Core::C68020) fieaImm = 1;   // NEOST : forme fiea (cf. readOp)
     readOp<C, M, S>(src, &ea, &data1);
     data2 = readM<C, M, S>(ea + S);
 
@@ -2120,6 +2124,7 @@ Moira::execCmpiEa(u16 opcode)
     int dst = _____________xxx(opcode);
     u32 ea, data;
     
+    if constexpr (C == Core::C68020) fieaImm = (S == Long ? 2 : 1);   // NEOST : forme fiea (cf. readOp)
     readOp<C, M, S, STD_AE_FRAME>(dst, &ea, &data);
     cmp<C, S>(src, data);
     prefetch<C, POLL>();
@@ -4357,6 +4362,7 @@ Moira::execMull(u16 opcode)
     int dh  = _____________xxx(ext);
     int dl  = _xxx____________(ext);
 
+    if constexpr (C == Core::C68020) fieaImm = 1;   // NEOST : forme fiea (cf. readOp)
     readOp<C, M, S>(src, &ea, &data);
 
     prefetch<C, POLL>();
@@ -4593,6 +4599,7 @@ Moira::execDivLong(u16 opcode)
     int dh  = _____________xxx(ext);
     int dl  = _xxx____________(ext);
 
+    if constexpr (C == Core::C68020) fieaImm = 1;   // NEOST : forme fiea (cf. readOp)
     readOp<C, M, S>(src, &ea, &divisor);
 
     if (ext & 0x400) {

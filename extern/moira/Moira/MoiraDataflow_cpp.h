@@ -273,6 +273,10 @@ Moira::computeEAfull(u32 an)
 template <Core C, Mode M, Size S, Flags F> void
 Moira::readOp(int n, u32 *ea, u32 *result)
 {
+    // NEOST : forme fea ou fiea de cette lecture (cf. Moira.h, fieaImm), consommée ici.
+    [[maybe_unused]] const u8 fiea = fieaImm;
+    fieaImm = 0;
+
     switch (M) {
 
         case Mode::DN: *result = readD<S>(n);   break;
@@ -349,17 +353,26 @@ Moira::readOp(int n, u32 *ea, u32 *result)
 
                 // NEOST : [B] MC68030 User's Manual, 3e éd. (1990), § 11.4, règles 1a à 1c :
                 // un opérande lu dans le cache de données retire une horloge au calcul
-                // d'adresse quand sa queue (tableau § 11.6.1, p. 11-26 et 11-27) vaut 1 ou 2,
-                // rien quand elle vaut 0 : (xxx).L et tous les modes au format complet de
-                // l'extension (bit 8), doublement indirects compris (règle 2).
-                // Reste à tort remisé (relecture du 2026-12-05) : (An)+, de queue 0 au même
-                // tableau, et les formes à queue 0 du tableau fiea (§ 11.6.2, p. 11-27 et
-                // 11-28 : #.W/#.L,(d16,An), #.L,(An), #.L,-(An)…), dont la queue dépend de
-                // l'immédiat qui précède ; readOp ne distingue pas fea de fiea.
+                // d'adresse quand la queue (« Tail ») du tableau vaut 1 ou 2, rien quand elle
+                // vaut 0 ; règle 2 : un mode doublement indirect se compte comme une lecture.
+                // Tableau fea (§ 11.6.1, p. 11-26 et 11-27, colonnes Head/Tail) : queue 0
+                // pour (xxx).L et tout le format complet de l'extension (bit 8) ; 1 pour (An)
+                // et (An)+ (tête 0, queue 1 : la relecture du 2026-12-05 avait pris la tête
+                // pour la queue) ; 2 pour -(An), (d16,An), (xxx).W et le format bref.
+                // Tableau fiea (§ 11.6.2, p. 11-28 et 11-29), immédiat ou second mot
+                // d'instruction devant l'adresse (ADDI/SUBI/ANDI/ORI/EORI/CMPI #,<ea>,
+                // BTST/BCHG/BCLR/BSET #,<ea> : § 11.6.9 et 11.6.13, renvoi « ** » / « # » ;
+                // MULS.L/MULU.L/DIVS.L/DIVU.L/CMP2 : § 11.6.8, renvoi « ** ») : queue 0 aussi
+                // pour #.W/#.L,(d16,An), #.L,(An) et #.L,-(An) ; inchangée ailleurs. (d16,PC)
+                // suit (d16,An), que le tableau fiea nomme seul au format bref : [F] analogie
+                // avec les lignes du format complet, qui les réunissent.
                 dataCacheHit = false;
                 *result = readM<C, M, S, F>(*ea);
                 if constexpr (C == Core::C68020 && M != Mode::AL) {
-                    if (dataCacheHit && !fullExt) budget.penalty -= 1;
+                    bool tail0 = fullExt;
+                    if (fiea && (M == Mode::DI || M == Mode::DIPC)) tail0 = true;
+                    if (fiea == 2 && (M == Mode::AI || M == Mode::PD)) tail0 = true;
+                    if (dataCacheHit && !tail0) budget.penalty -= 1;
                 }
             }
 
