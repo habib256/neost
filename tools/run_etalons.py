@@ -70,6 +70,9 @@ def ensure_disk(entry: dict) -> bool:
     if not disk:
         return True
     path = ROOT / disk
+    # Une disquette échangée en cours de route (disk_at) manque aussi : étalon absent.
+    if any(not (ROOT / other).exists() for _, other in entry.get("disk_at", [])):
+        return False
     if path.exists():
         return True
     if gen:
@@ -120,6 +123,10 @@ def headless_cmd(entry: dict) -> list[str]:
         # test F formate vraiment les deux disquettes : même dump série, fichiers
         # intacts. Elle ne coûte donc aucune fidélité, et elle ferme le piège.
         cmd += ["--disk", str(ROOT / disk), "--disk-ro"]
+    # Changement de disquette daté dans le lecteur A ([trame, chemin] ; la démo le demande à
+    # l'écran). --disk-ro couvre aussi ces images : la coupure du write-through est globale.
+    for n, other in entry.get("disk_at", []):
+        cmd += ["--disk-at", str(n), str(ROOT / other)]
     if entry.get("keys"):
         cmd += ["--keys", entry["keys"]]
     if entry.get("key_hold"):
