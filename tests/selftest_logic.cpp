@@ -1224,9 +1224,7 @@ static void testTosImageLoad() {
             falcon.mfp.setBlitterLine(false);            // blit « en cours »
             checkHex("Falcon : le blitter n'est pas câblé sur GPIP3", gpip() & 0x08, 0x08);
             falcon.mfp.setBlitterLine(true);
-            falcon.mfp.setDspLine(true);
-            checkHex("Falcon : HREQ du DSP tire GPIP3", gpip() & 0x08, 0);
-            falcon.mfp.setDspLine(false);
+            // HREQ du DSP et GPIP3 : tests/dsp56001_logic.cpp (testFalconWiring).
             falcon.mfp.setColorMonitor(false);
             checkHex("Falcon : le moniteur n'est pas sur GPIP7", gpip() & 0x80, 0x80);
             falcon.mfp.setColorMonitor(true);

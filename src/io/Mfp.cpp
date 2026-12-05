@@ -1543,8 +1543,9 @@ uint8_t Mfp::gpipInput() const {
     if (dcdLine_)       v &= ~0x02;              // bit1 = RS232 DCD
     if (busyLine_)      v &= ~0x01;              // bit0 = Centronics BUSY
     if (falcon_) {
-        // Falcon030 (cf. Mfp.hpp, setFalconWiring) : I3 = /HREQ du DSP au lieu du
-        // blitter, I7 = SNDINT au lieu du moniteur, I5 = FDC, IDE ou SCSI.
+        // Falcon030 (cf. Mfp.hpp, setFalconWiring) : I3 = DSPINT du port DSP (J9 br. 22,
+        // rappel R148 ; rien de branché → 1), ni blitter ni HREQ ; I7 = SNDINT au lieu
+        // du moniteur ; I5 = FDC, IDE ou SCSI.
         v |= 0x88;
         // I1 et I2 ne sont pas les DCD et CTS d'un port RS-232 : celui du Falcon est sur le
         // SCC. [B] SG C303062-001 § 2.3.3.2 : GPIP1 « Printer Acknowledge », GPIP2 « MIDI ».
@@ -1558,7 +1559,6 @@ uint8_t Mfp::gpipInput() const {
         // porte U28 vers IO4. GPIP2 suit donc l'IRQ de l'ACIA MIDI seule, active basse.
         v |= 0x06;
         if (aciaLineMidi_) v &= uint8_t(~0x04);
-        if (dspLine_)              v &= uint8_t(~0x08);
         if (sndintLow_ || monButton_) v &= uint8_t(~0x80);
         if (ideLine_ || scsiLine_) v &= uint8_t(~0x20);
     }

@@ -811,8 +811,8 @@ void testSpinSkip() {
 }
 
 // Lot B2 : le DSP dans la machine Falcon. Reset par IOA4 du PSG ([B] schéma rév. A
-// feuilles 2 et 13), HREQ sur le niveau 6 et GPIP3 ([B] feuille 13 : XMFPINT ; Service
-// Guide § 2.3.3.2), port hôte par la table MMIO.
+// feuilles 2 et 13), HREQ sur le niveau 6 seul ([B] feuille 13 : XMFPINT ; GPIP3 = port
+// DSP, schéma rév. L f. 3 et 9), port hôte par la table MMIO.
 void testFalconWiring() {
     Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
     m.hardReset();
@@ -833,7 +833,9 @@ void testFalconWiring() {
     check("Falcon : GPIP3 haut sans HREQ", m.bus.read8(0xFFFA01) & 0x08, 0x08);
     m.bus.write8(0xFFA200, 0x02);                                      // ICR : TREQ
     check("Falcon : HREQ (TXDE et TREQ)", m.dsp.hreq(), 1);
-    check("Falcon : HREQ tire GPIP3", m.bus.read8(0xFFFA01) & 0x08, 0);
+    // [B] SG C303062-001 schéma rév. L f. 3, 9 et 14 (p. PDF 157, 163, 168) : I3 du MFP =
+    // DSPINT du connecteur DSP J9 (br. 22, rappel R148) ; HREQ ne va qu'à XMFPINT.
+    check("Falcon : HREQ ne touche pas GPIP3", m.bus.read8(0xFFFA01) & 0x08, 0x08);
     m.cpu.updateIpl();
     check("Falcon : HREQ demande le niveau 6", uint64_t(m.cpu.iplPin()), 6);
     m.bus.write8(0xFFA200, 0x00);
@@ -849,7 +851,7 @@ void testFalconWiring() {
     check("Falcon : pas de HREQ avant l'exécution", m.dsp.hreq(), 0);
     m.sched.syncTo(m.sched.now() + 4 * Machine::kDspSliceUnits);
     check("Falcon : la tranche du Scheduler fait monter HREQ", m.dsp.hreq(), 1);
-    check("Falcon : GPIP3 suit HREQ sans accès hôte", m.bus.read8(0xFFFA01) & 0x08, 0);
+    check("Falcon : GPIP3 reste haut, HREQ montée sans accès hôte", m.bus.read8(0xFFFA01) & 0x08, 0x08);
     const uint32_t rx = uint32_t(m.bus.read8(0xFFA205)) << 16 | uint32_t(m.bus.read8(0xFFA206)) << 8
                       | m.bus.read8(0xFFA207);
     check("Falcon : mot reçu du DSP", rx, 0x123456);

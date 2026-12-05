@@ -463,7 +463,6 @@ void Machine::powerOnDsp() {
     if (!bus.dsp) return;
     dsp.powerOn();
     dspEpoch_ = sched.liveNow();
-    mfp.setDspLine(false);
     applyDspReset();
 }
 
@@ -492,12 +491,12 @@ void Machine::armDspSlice() {
         sched.schedule(Scheduler::DSP, sched.liveNow() + kDspSliceUnits);
 }
 
-// [B] Schéma rév. A feuille 13 : HREQ (broche 65) sur le fil XMFPINT, OU câblé de l'IRQ
-// niveau 6 du MFP (feuille 2, MC68901 U31) ; [B] Service Guide § 2.3.3.2 : GPIP3 =
-// « interrupt input for the DSP ». Le niveau 6 lit dsp.hreq() (Cpu68k), GPIP3 suit la ligne.
-void Machine::onDspHreq(void* ctx, bool level) {
+// [B] Schéma rév. A feuille 13 et SG C303062-001 schéma rév. L f. 14 (p. PDF 168) : HREQ
+// (broche 65) sur le fil XMFPINT, OU câblé de l'IRQ niveau 6 du MFP (rév. L f. 3, MC68901
+// U31). Le niveau 6 lit dsp.hreq() (Cpu68k). GPIP3 ne la voit pas : I3 = DSPINT du port
+// DSP (rév. L f. 3 et f. 9, cf. Mfp.hpp setFalconWiring).
+void Machine::onDspHreq(void* ctx, bool /*level*/) {
     auto* m = static_cast<Machine*>(ctx);
-    m->mfp.setDspLine(level);
     m->cpu.updateIpl();
 }
 
@@ -1742,13 +1741,12 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
         mapAt("falcon-scsi", ar.saveSize());
         bus.ttScsi.serializeFalcon(ar);
         if (ar.loading()) {
-            // Niveaux des broches GPIP3 (HREQ), GPIP7 (SNDINT) et GPIP5 (IDE, SCSI ; le FDC
+            // Niveaux des broches GPIP7 (SNDINT) et GPIP5 (IDE, SCSI ; le FDC
             // est dans l'état du MFP) re-dérivés des puces, au DERNIER niveau qu'elles ont
             // signalé, et posés sans front (cf. Mfp::restoreFalconLines). TAI suit SOUNDINT
             // dans l'état du MFP. L'IPL est dans l'état du CPU : les broches valant ce
             // qu'elles valaient à la sauvegarde, il n'y a rien à recalculer.
-            mfp.restoreFalconLines(dsp.hreqSignalled(), xbar.sndint(), ide.intrqSignalled(),
-                                   bus.ttScsi.irq());
+            mfp.restoreFalconLines(xbar.sndint(), ide.intrqSignalled(), bus.ttScsi.irq());
             // Fenêtre audio (hors état) : la trame suivante part de l'instant repris.
             falconAudio_.t1 = sched.now();
         }

@@ -39,14 +39,15 @@ int testMfpGpipLines() {
         eq("archive BUSY valide",load.ok(),1);eq("archive niveau BUSY",m.read8(0xFFFA01)&1,0);
         eq("archive BUSY IRQ",m.iprb&1,1);
     }
-    {   // Falcon (lot K) : une reprise d'état pose HREQ, SNDINT, IDE et SCSI sans front ;
+    {   // Falcon (lot K) : une reprise d'état pose SNDINT, IDE et SCSI sans front ;
         // la ligne reprise se comporte ensuite comme si elle avait toujours eu ce niveau.
+        // GPIP3 (DSPINT du port DSP, rien de branché) reste haut.
         Mfp m;m.setFalconWiring(true);m.write8(0xFFFA03,0);m.write8(0xFFFA07,0x80);m.write8(0xFFFA09,0x88);
-        m.restoreFalconLines(true,false,true,false);
+        m.restoreFalconLines(false,true,false);
         eq("Falcon reprise sans IRQ GPIP3/5",m.iprb&0x88,0);eq("Falcon reprise sans IRQ GPIP7",m.ipra&0x80,0);
-        eq("Falcon reprise niveaux GPIP3/5/7",m.read8(0xFFFA01)&0xA8,0);
-        m.setDspLine(false);m.setDspLine(true);eq("Falcon HREQ front suivant",m.iprb&0x08,0x08);
-        m.setIdeLine(true);eq("Falcon IDE même niveau",m.iprb&0x80,0);
+        eq("Falcon reprise niveaux GPIP3/5/7",m.read8(0xFFFA01)&0xA8,0x08);
+        m.setIdeLine(false);m.setIdeLine(true);eq("Falcon IDE front suivant",m.iprb&0x80,0x80);
+        m.write8(0xFFFA0D,0x7F);m.setIdeLine(true);eq("Falcon IDE même niveau",m.iprb&0x80,0);
     }
     {   // Falcon : I2 = IRQ de l'ACIA MIDI seule ([B] schéma rév. A f. 2, U24 broche 7),
         // I4 = celle des deux ACIA ; l'ACIA clavier ne touche pas I2.
