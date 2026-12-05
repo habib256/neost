@@ -1006,6 +1006,35 @@ void VideoGlue::updateGlueRes(int line, int lineCycles, int prevRes, int newRes)
         else if (lineCycles == 36) GL.displayPixelShift = 5;
         else if (lineCycles == 40) GL.displayPixelShift = 1;
     }
+    // Haute résolution TENUE 16 cycles en tête de ligne, puis basse : la ligne plein écran
+    // « optimisée » de Closure (r10, 2026-12-05, docs/CLOSURE_CHANTIER.md § Cycle 8).
+    // [A] tiers, témoin : Troed (Sync, auteur de la démo), *Overscan and sync scrolling*,
+    //     STNICCC 2015, diapos 18-20 (https://www.stniccc.com/html/down2015/sync.pptx, SHA-256
+    //     0ad3e27d…29fa3f) : « 0: HI 8: 50Hz 16: LO 376: 60Hz », sans stabilisateur, à côté de la
+    //     ligne à stab moyen « 0: HI 8: MED 16: LO 24: 50Hz » ; état annoncé « ST WS1, WS3, WS4 /
+    //     ST WS2 – but depending on Shifter state / STE – maybe ». Protocole non publié.
+    // La démo mesure la machine et prend la première ligne sur STE et en WS2 (NEOST_SYNC_TRACE :
+    // hi@0/lo@16 sur STE, hi@4/lo@20 en WS2), la seconde en WS1/3/4.
+    // Déduction (logique de rechargement de [D] shifter_video.v @ 4a6db7cc, Shifter d'après le
+    // décapsulage d'ijor, atari-forum t=29658) : le Shifter recharge quand il a reçu quatre mots
+    // ET que son compteur de pixels vaut 15 ; ce compteur tourne quatre fois plus vite en haute
+    // résolution, qui fait donc recharger dès le quatrième mot, comme la moyenne : la ligne est
+    // stabilisée, pas un retrait gauche simple. Le banc RTL ne le montre qu'une fois corrigé de
+    // son avance sur les écritures de résolution (cf. Shifter::renderGlueFrame, cas HI_STAB) ; à
+    // la date nominale il rend l'ancienne géométrie de NeoST.
+    // [D] Hatari video.c:1811-1839 @ 36a8acf0 reconnaît la même ligne par l'opcode `$32883088`
+    //     à PC−4 (rustine, NON portée) ; ici, la seule fenêtre de cycles.
+    // [F] Fenêtre exacte (16 cycles pile, haute posée sur la ligne même) : seul cas exhibé. Le
+    //     banc RTL corrigé rend une autre géométrie à 20 cycles et une ligne instable à 24.
+    //     Tranché par : une capture d'un vrai STE ou d'un STF en WS2.
+    if (newRes == 2) { hiLine = line; hiCyc = lineCycles; }
+    static const int hiStab = [] { const char* s = std::getenv("NEOST_HISTAB"); return s ? std::atoi(s) : 3; }();
+    if (prevRes == 2 && newRes == 0 && hiLine == line && (GL.borderMask & LEFT_OFF)
+        && lineCycles - hiCyc == LINE_HI_STAB_LEN && (hiStab & (machineIsSte(*machine) ? 2 : 1))) {
+        NEOST_F("glue.hi_stab_window");
+        GL.borderMask = (GL.borderMask & ~LEFT_OFF) | LEFT_OFF_MED | HI_STAB;
+        GL.displayPixelShift = 0;
+    }
 }
 
 // Hardscroll 4 px « LO/MED/LO » de Paulo Simoes (beescrn4.prg, shforstv) : la moyenne
@@ -1060,6 +1089,7 @@ void VideoGlue::replayGlue() {
     bordersTrick = false;
     lateHiOn = false;                               // le rejeu repart du début de trame, pas de l'état laissé par le direct
     phaseEvents.clear();
+    hiLine = hiCyc = -1;
     medLine = medCyc = -1;
     if (frame.mode == kHigh) return;                // mono : pas de bordures modélisées
 
@@ -1431,6 +1461,17 @@ bool Shifter::glueSelfTest() {
     run({ {100,2,1,0x02}, {100,8,1,0x01}, {100,20,1,0x00} });
     chk("scroll13 shift", glue_.lines[100].displayPixelShift, 13);
     chk("scroll13 med",   (glue_.lines[100].borderMask & glue::OVERSCAN_MED_RES) ? 1 : 0, 0);
+
+    // 11b. Haute tenue 16 cycles puis basse, sans moyenne (ligne de Closure sur STE et en
+    // WS2, cf. updateGlueRes) : stabilisée, recopiée comme le stab (LEFT_OFF_MED | HI_STAB).
+    // À 20 cycles, retrait gauche simple : seule la fenêtre mesurée est prise.
+    run({ {100,0,1,0x02}, {100,8,0,0x02}, {100,16,1,0x00} });
+    chk("histab mask", (glue_.lines[100].borderMask & (glue::LEFT_OFF | glue::LEFT_OFF_MED | glue::HI_STAB)),
+        glue::LEFT_OFF_MED | glue::HI_STAB);
+    chk("histab shift", glue_.lines[100].displayPixelShift, 0);
+    chk("histab DE_start", glue_.lines[100].displayStartCycle, T.HDE_On_Hi);
+    run({ {100,0,1,0x02}, {100,8,0,0x02}, {100,20,1,0x00} });
+    chk("histab 20 mask", (glue_.lines[100].borderMask & (glue::LEFT_OFF | glue::HI_STAB)), glue::LEFT_OFF);
 
     // 12. STE seulement — retrait gauche COURT (LEFT_OFF_2_STE) : hi-rés @ 2 puis
     // lo-rés PILE au cycle 4 (HDE_On_Hi) → +20 octets, DE_start 16, écran −8 px.

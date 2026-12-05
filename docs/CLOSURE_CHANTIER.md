@@ -6,7 +6,8 @@
 > **Statut : RÉSOLU.** Closure boote depuis le Cycle 5 (2026-08-12) et atteint la
 > parité visuelle au Cycle 6 ; c'est aujourd'hui l'étalon `closure` de
 > `tools/etalons.json`. Le Cycle 7 (2026-11-12) a retiré les trames isolées du grand
-> logo, gardées depuis par `tools/run_closure_intro_guard.py`. Ce document est le **journal d'enquête** : les `fichier:ligne`
+> logo, gardées depuis par `tools/run_closure_intro_guard.py`. Le Cycle 8 (2026-12-05) rend
+> les logos nets sur STE, Mega STE et STF en WS2 (étalons `closure_ste`, `closure_ws2`). Ce document est le **journal d'enquête** : les `fichier:ligne`
 > et les questions « à trancher » des cycles 1-3 datent de l'époque.
 
 ## Chaîne déductive — ce qui est PROUVÉ (2026-08-11)
@@ -536,3 +537,95 @@ Hatari 27/27.
 **Recette** : `NEOST_SYNC_TRACE=1` (écritures `$FF820A`/`$FF8260` avec ligne et cycle) suffit
 à voir le décrochage sans capture ; côté Hatari `--trace video_sync,video_hbl` (≈ 1,2 Go pour
 1 900 trames : filtrer au fil de l'eau).
+
+## Cycle 8 (2026-12-05) — STE, Mega STE et WS2 : la ligne stabilisée en haute résolution seule
+
+**Symptôme.** STE et Mega STE (EmuTOS 256 FR, 1 Mo) : petit logo SYNC dédoublé dès la trame
+~1 050, grand logo X-DISTING en lanières (plans mêlés) de ~1 300 à ~2 300. STF en état de
+réveil 2 (`NEOST_WS=2`) : même chose ; WS1, WS3, WS4 nets. Hatari @ 36a8acf0 net dans les
+quatre cas (STE, Mega STE, `--video-timing ws2`).
+
+**Ce que fait la démo.** Elle mesure la machine et l'état de réveil, puis trace chaque ligne
+du logo (269 lignes par trame, aucune écriture palette ni compteur) par l'une de deux lignes
+plein écran que son auteur décrit (Troed, *Overscan and sync scrolling*, STNICCC 2015,
+https://www.stniccc.com/html/down2015/sync.pptx, SHA-256 `0ad3e27d…29fa3f`, diapos 18-19) :
+
+| Machine | Écritures par ligne (`NEOST_SYNC_TRACE`, cycles de ligne) | Diapo |
+|---|---|---|
+| STE, Mega STE | `hi@0 · 50 Hz@8 · lo@16 · 60 Hz@376` | 18, « optimized fullscreen line » |
+| STF WS2 | `hi@4 · 50 Hz@12 · lo@20 · 60 Hz@376` | 18, décalée de 4 |
+| STF WS1/3/4 | `hi@0 · med@8 · lo@16 · 50 Hz@24 · 60 Hz@376` | 19, « stabilize somewhere else? » |
+
+Les 230 octets par ligne, le compteur et la RAM lue sont identiques dans les trois cas. Seule
+la recopie diffère : NeoST rendait la ligne sans moyenne comme un retrait gauche simple (source
++0, décalage 0) et la ligne à stab moyen comme `LEFT_OFF_MED` (source −2 octets, décalage −4).
+Un mot de source en trop ou en moins fait tourner les plans : ce sont les lanières.
+
+La diapo 20 donne l'état annoncé par l'auteur : « ST WS1, WS3, WS4 / ST WS2 – but depending on
+Shifter state / STE – maybe (noticed yesterday!) ». Sur pouet
+(https://www.pouet.net/prod.php?which=66787), troed écrit le 2016-01-09 l'avoir testée sur deux
+STE et trois STF ; Buckethead (2017-02-18) rapporte sur un 1040 STe « small black lines (~32
+pixels spaced with the same amount of pixels, repeating every 2 or 3 scanline) », sans nommer
+l'écran. Ce défaut-là n'a pas la forme de celui de NeoST (plans mêlés sur tout le logo) ; il
+ressemble au sous-état « every other 16 pixels black » du Shifter (diapo 40 ; Troed, *ST STE
+Scanlines*, atari-wiki, copie Wayback du 2024-11-07), que personne ne modélise.
+
+**Ce qu'imitent les rustines d'Hatari.** `video.c:1811-1824` (WS2 : retrait gauche, haute à 4,
+basse à 20) et `1826-1839` (STE : haute à 0, basse à 16), toutes deux conditionnées par le long
+`$32883088` (`move.w a0,(a1)` + `move.w a0,(a0)`) à PC−4, reclassent la ligne en
+`LEFT_OFF_MED`, décalage 0 : « the same border as in ws1/3/4, but there's no med res in fact ».
+`video.c:3977-3985` recopie ensuite, sur STE seulement, avec `VideoOffset −6` et un scroll de
+−10 (STF : −4 et −8), « should be measured on real STE ». Lecture (déduction) : la haute
+résolution tenue 16 cycles stabilise le Shifter comme le ferait la moyenne, et la ligne
+stabilisée du STE est décalée d'un mot de plus que celle du STF.
+
+**Le banc au pixel.** ROM de banc (scratch, non versionnée) qui trace 120 lignes de Closure
+sur fx68k + GSTMCU + Shifter MiSTery (`build-rtl/stcpu`, cf. `STCPU_BENCH.md`), comparées
+ligne à ligne à NeoST, et localisation de chaque ligne dans la RAM écran (alignement des plans,
+colonne d'origine) :
+
+| Ligne | RTL à la date nominale | RTL décalé de +2 ou +4 cycles |
+|---|---|---|
+| Classique `hi/lo 0/8 + 60/50 376/384 + stab 444/456` | Autre géométrie que NeoST | **Identique à NeoST** (3 px de bord par ligne, 120 lignes) |
+| Closure STE `hi/50/lo 0/8/16` | Identique à l'ancien NeoST (retrait simple) | Source −4 octets, décalage −7 (1 785 px faux, tous colonnes 0-4 et queue) |
+
+À +0 et +6, la ligne classique diffère partout (~46 900 px). La recopie de la ligne classique
+est réglée sur de vraies démos ; le RTL n'y concorde qu'avancé de 2 à 4 cycles, comme l'avance
+déjà connue de ses écritures (`$FF820A` 3 cycles, palette 4 px : `STCPU_BENCH.md`). Le délai
+de la résolution dans `gstshifter.v:150` a d'ailleurs été réglé par l'auteur du RTL sur
+Closure (« Closure demo likes it », gstmcu `d14f43b`, 2019). Corrigé de la même avance, le RTL
+rend pour la ligne de Closure la source d'Hatari (−4 octets) et un pixel de plus à gauche.
+Sensibilité : basse à 20 cycles, autre géométrie ; à 24, ligne instable d'une ligne à l'autre.
+
+**Hypothèses, une par une** (même binaire, bascule `NEOST_HISTAB`, captures 1 050-1 950 et 45
+étalons de garde à chaque fois) :
+
+| # | Énoncé | Mesure | Verdict |
+|---|---|---|---|
+| H1 | Haute tenue 16 cycles puis basse, sur une ligne à retrait gauche = stab (recopie du stab moyen du STF) | WS2 net ; STE toujours faux ; WS1/3/4 et STE à l'octet inchangés ; 45 étalons verts | Retenue pour le STF |
+| H2 | Sur STE, la recopie d'Hatari (−4 o, −6) | STE et Mega STE nets | Rustine seule : écartée telle quelle |
+| H3 | Sur STE, la recopie du RTL corrigé (−4 o, −7) | STE et Mega STE nets ; 45 étalons verts ; image = Hatari à 1 px près | Retenue |
+
+Premier essai de H1 faux : la basse à 20 de WS2 tombe dans la fenêtre du scroll de 13 px
+(`LINE_SCROLL_13_CYCLE`) ; le reclassement passe en fin de `updateGlueRes`, après elle, dans
+l'ordre d'Hatari.
+
+**Correction.** `VideoGlue::updateGlueRes` : retrait gauche, haute posée sur la ligne, basse
+exactement 16 cycles plus tard → `LEFT_OFF_MED | HI_STAB`, décalage 0, sans regarder le PC.
+`Shifter::renderGlueFrame` : `HI_STAB` sur STE/Mega STE → source −4 octets, décalage −7 ;
+sur STF → recopie du stab moyen. `NEOST_HISTAB` (1 = STF, 2 = STE, défaut 3) pour l'A/B.
+
+**Résultats.** WS2 : `closure_ws2` égale Hatari ws2 à **0 px** (`--frames 1793` contre VBL 1800,
+balayage 1 700-1 900). STE : `closure_ste` égale Hatari STE à 0 px sur l'aire intérieure une
+fois décalée d'un pixel (2 450 px sans décalage). Mega STE : même image qu'Hatari aux trames
+1 800 et 1 950 (comparaison à l'œil, phases d'animation non appariées).
+
+**Reste [F]** (TODO, « Closure : ligne stabilisée en haute résolution ») : le pixel du STE (−7
+RTL corrigé contre −6 Hatari) ; la fenêtre exacte (16 cycles seulement) ; la géométrie WS2,
+reprise du stab moyen sans modèle du STF ; le défaut décrit par Buckethead. Tranché par : une
+capture de Closure sur un vrai STE et sur un STF en WS2.
+
+**Recettes.** `NEOST_SYNC_TRACE=1` (écritures par ligne) ; `NEOST_RENDER_TRACE=0
+NEOST_RENDER_ALL=1` sur un `--load-state` d'une trame (masques par ligne ; la capture d'une
+trame rejouée depuis un état sort noire, prendre la capture d'un run continu) ; Hatari par
+point d'arrêt `b VBL = N :once :file f.cmd`, `f.cmd` = `screenshot <png>`, sans déplacer HOME.

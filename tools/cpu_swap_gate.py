@@ -92,6 +92,10 @@ def etalon_scenarios() -> list[Scenario]:
             rom = e.get("rom", "roms/etos192us.img")
             if not (E.ROOT / rom).exists():
                 return f"skip: ROM absente ({rom})"
+            if e.get("env"):
+                # Verrou d'environnement (closure_ws2 : NEOST_WS=2) : la commande seule
+                # rejouerait un autre scénario, sous le même nom.
+                return "skip: verrou d'environnement (env) hors de la ligne de commande"
             absent = E.missing_disk(e) if E.uses_media(e) else None
             if absent:
                 return f"skip: disque absent ({absent})"

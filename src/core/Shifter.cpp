@@ -1500,7 +1500,38 @@ void Shifter::renderGlueFrame() {
                 case 9:  medSrcBytes += 2; shEff = 1;  break;
                 case 5:  medSrcBytes += 0; shEff = -3; break;
                 case 1:  medSrcBytes -= 2; shEff = -7; break;
-                case 0:  if (bm & glue::LEFT_OFF_MED) {   // stab med (Closure STF)
+                case 0:  if ((bm & glue::HI_STAB) && machineIsSte(bus_.machine)) {
+                             // Ligne stabilisée en haute résolution seule, STE / Mega STE (Closure :
+                             // hi@0, 50 Hz@8, lo@16 ; cf. VideoGlue::updateGlueRes). Banc au pixel
+                             // fx68k + GSTMCU + Shifter MiSTery ([D] gstmcu/shifter_video.v,
+                             // gstshifter.v @ 4a6db7cc ; fx68k @ 0602ee46) : ce RTL prend les
+                             // écritures de résolution trop tôt — la ligne plein écran classique
+                             // (hi/lo 0/8, stab 444/456), dont la recopie est réglée sur de vraies
+                             // démos, n'y sort identique à NeoST (3 px de bord par ligne) que
+                             // décalée de +2 ou +4 cycles, jamais à +0 ni +6. Au même décalage, la
+                             // ligne de Closure y sort décalée d'un MOT de plus que le stab moyen du
+                             // STF : source −4 octets, shEff −7 (1 785 px sur 120 lignes, tous en
+                             // colonnes 0-4 et dans la queue). Hatari pose −6/−10 ([D] video.c:
+                             // 3977-3985 @ 36a8acf0, « should be measured on real STE »), soit
+                             // la même source et 1 px de plus vers la droite. Le délai d'écriture
+                             // de la résolution dans ce Shifter a été réglé par son auteur sur
+                             // Closure (gstshifter.v:150, « Closure demo likes it », gstmcu d14f43b
+                             // puis efd6585, 2019) : réglage sur le logiciel réel, protocole inconnu.
+                             // [F] Pixel : −7 (RTL corrigé) contre −6 (Hatari) ; le décalage du
+                             //     RTL est un réglage déduit, pas une mesure. Tranché par : une
+                             //     capture de Closure sur un vrai STE.
+                             NEOST_F("shifter.hi_stab_ste_geometry");
+                             medSrcBytes -= 4;
+                             shEff = -7;                  // 4 + scrollFinal(−11)
+                             blankTailFrom = W - 11;
+                         } else if (bm & glue::LEFT_OFF_MED) {   // stab med (Closure STF)
+                             // Aussi la ligne stabilisée en haute seule du STF (WS2) : même
+                             // recopie que le stab moyen, comme Hatari ([D] video.c:1811-1824
+                             // @ 36a8acf0, « the same border as in ws1/3/4 »).
+                             // [F] Géométrie WS2 = celle du stab moyen : aucun modèle du STF ne la
+                             //     calcule ; seule l'image de la démo (nette chez l'auteur, diapo 20 :
+                             //     « ST WS2 – but depending on Shifter state ») la soutient.
+                             if (bm & glue::HI_STAB) NEOST_F("shifter.hi_stab_stf_geometry");
                              medSrcBytes -= 2;            // VideoOffset −4 → srcOff −2
                              shEff = -4;                  // 4 + scrollFinal(−8)
                              blankTailFrom = W - 8;       // |scrollFinal| = 8
