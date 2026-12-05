@@ -258,7 +258,50 @@ Horloges :
   Falcon décode là n’est pas relevé, [F]).
 - SSI : un créneau désactivé par TSR (UM § 11.3.2.3.13, STD en haute impédance) arrive à la
   matrice à zéro (STD tiré à la masse par RP3, schéma rév. A f. 8) ; un créneau sans TX ni
-  TSR réémet le mot précédent (§ 11.3.2.3.5).
+  TSR réémet le mot précédent et pose TUE (§ 11.3.2.3.5).
+- SSI, erreurs et demandes (2026-12-05, [B] UM § 11.3.2.3.5-8, § 11.3.6, § 8.2.5) : un mot
+  complet avec RDF encore posé pose ROE et se perd (RX garde le mot non lu) ; ROE et TUE
+  envoient les demandes aux vecteurs avec exception P:$000E et P:$0012 ; SSISR lu puis RX lu
+  (ou TX/TSR écrit) les efface. Les demandes sont des niveaux : TIE posé avec TDE à 1 (le
+  reset) interrompt tout de suite. C'est ce qui manquait derrière la rustine d'Hatari
+  (`dsp_core.c:767` @ 36a8acf0, recopiée par NeoST jusque-là) : sans demande en niveau, le
+  premier créneau après TE trouve TDE à 1, d'où une sous-alimentation, le vecteur P:$0012
+  et plus de son (contre-épreuve : TUE modélisé mais demande levée au créneau, 20 des 28 démos
+  prennent le vecteur P:$0012 ; Obnoxious, Enrage, Whirl et Chaos A.D. finissent sur un écran
+  uni). Rejoué sur le corpus : aucune démo ne pose TUE ; ROE monte une fois, en
+  scrutation, dans Beams, In2ition, Joy et SV2019 (sans effet). Hmmm et Lockup posent TIE et TE avec
+  TDE à 1 (reset) sans écrire TX d'avance, au départ de leur musique (44,02 s et 40,24 s ;
+  muettes avant) : le premier mot, écrit aussitôt, part au premier créneau de la trame, la
+  voie gauche ([B] UM § 11.3.7.3.1 p. 11-122 ; [B] Toolkit Sound.1 « L R L R » et
+  Hardware.29, la synchro marque le premier mot). Avant le 2026-12-05 il partait au second :
+  voies échangées sur toute la musique (Lockup : voie droite d'avant ≡ voie gauche,
+  corrélation 1,0000 ; Hmmm 0,98-0,99), sans bascule en cours de morceau. Hatari ([D]
+  @ 36a8acf0, son de Hmmm enregistré) s'accorde avec le nouveau sens (bilan G/D 1591/847 contre
+  1591/806) ; Lockup y est muet. 17 démos du corpus démarrent ainsi ; Obnoxious choisit sa voie
+  par TFS (P:$0132). Selftest `testSsiStereoOrder`. L'étoile de Hmmm tourne avec un temps de
+  décalage (empreinte de la trame 4200 relevée à nouveau).
+  Relu au manuel le 2026-12-05 : RE est pris au début du mot (§ 11.3.2.2.13 p. 11-80, « the
+  remainder of the word will be shifted in and transferred » ; le Crossbar signale chaque
+  début de mot en flux continu) ; à la demande, un créneau sans donnée laisse STD en haute
+  impédance (§ 11.3.7.4.1 p. 11-127/128 et fig. 11-81 (a) p. 11-130 : transmission « data
+  driven », pas de sous-alimentation) ; après un créneau TSR, une sous-alimentation réémet TX
+  (§ 11.3.2.3.5 « still present in the TX », § 11.3.2.3.13). [F] restants, avec leur sonde
+  `NEOST_F` : RE lu à la fin du mot en handshake DMA → DSP, horloge gatée sans début daté
+  (`dsp.ssi_re_cleared_mid_word`) ; mode à la demande avec la synchro d'émission tenue par la
+  matrice, hors manuel (`dsp.ssi_on_demand_no_data`) ; accès à un autre registre du SSI entre
+  les deux moitiés de la séquence d'effacement (`dsp.ssi_clear_sequence_interrupted`) ; RE posé
+  en cours de mot, sur lequel le manuel se tait : le mot passe, comme avant (`dsp.ssi_re_set_mid_word`) —
+  le lire au début aussi bloquait Chaos A.D. sur l'écran « intel » (trame 6000), qui pose et
+  coupe RE à chaque VBL autour d'un flux DMA → DSP.
+- SSI, reset individuel et horloge interne (2026-12-05, [B] UM § 11.3.4-11.3.5 p. 11-88,
+  tableau 11-8, § 11.3.2.1, tableau 11-9 p. 11-92, § 11.3.2.2.5-6) : tant qu'aucune broche du
+  SSI n'est déclarée dans PCC (bits 3-8), le SSI est en reset individuel (aucun transfert,
+  SSISR = TDE, CRA et CRB gardés). Le DSP ne fournit son horloge (SCKD = 1) que si la matrice ne
+  pilote pas ses broches : émission débranchée par `dsptristate` ($FF8930 bit 7 = 0, [B]
+  Toolkit Hardware.28 et Sound.6). Bit à fosc / (4 × (7 PSR + 1) × (PM + 1)), mots de WL bits,
+  trames de DC + 1 mots, synchro interne si SCD2 = 1, réception synchrone sur SRD tiré à la
+  masse. Aucun titre du corpus ne pose SCKD (valeurs de CRB relevées : $5800, $5A00, $F800,
+  $7808, $6808, $2808, $4A00, $1610, $0800). Selftest `testSsiPccAndClock`.
 - Handshake DMA → DSP à 32 MHz : mots décalés de deux bits ([D] Hatari, lecteur MPEG de
   nocrew) dès que la liaison est établie, et premier mot absorbé (2026-12-05, [C] Lockup :
   le premier mot lu est la durée de son morceau, `$582F`, soit `(w0 << 2) | (w1 >> 14)`).

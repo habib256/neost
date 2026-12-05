@@ -371,7 +371,25 @@ void DmaSound::reset(bool cold) {
     dacLast_ = sched_ ? sched_->liveNow() : 0;
     dacRem_  = 0;
     capR_ = capW_;                                 // flux capturé drainé
-    startAddr_ = endAddr_ = curAddr_ = 0;          // Hatari met start/end à 0 même au warm reset (fix 'Brace')
+    // Début, fin et compteur à 0, à chaud comme à froid. [D] Hatari dmaSnd.c:250-256 @ 36a8acf0 le
+    // fait « even on warm reset ? (fix 'Brace' by Diamond Design) », sans source. Sur STE, le
+    // schéma et la netlist le donnent (relu le 2026-12-05) :
+    // [B] Schéma STe C300780-001 rév. A (3 oct. 1989, extern/mistery/doc, SHA-256 408a1394…),
+    //     feuille 1 : le bouton S100 déclenche le LM555 U104 (le même qui tient la mise sous
+    //     tension, C102), dont la sortie attaque les 7406 U210A/U210B : XRESET et XHALT ;
+    //     feuille 4 : XRESET entre sur la broche RESET du GST MCU U400, seule entrée de reset.
+    // [B] ST-4081 (ST4081S.PDF, SHA-256 935c4dd9…), feuille 9 : la plage RESET donne RESB ;
+    //     feuille 7 : POR3BO (porte P7032 puis I2 P7034) n'a pour entrées que RESB et ITESTB ;
+    //     feuille 1 : POR3BO tamponné en PORB. Déduction : PORB est le RESET de la broche (hors
+    //     test), pas une mise sous tension interne ; LRESB (feuille 9, bascule P9039 effacée
+    //     par PORB, relâchée sur CYCSEL) en est la copie à relâchement synchrone. Le bouton
+    //     efface donc SFB, la fin et le compteur SND (feuilles 13, 14, 17, cf. resbReset), et
+    //     aussi SNDON et le contrôle (PD109 = AA2(PORB, ITESTB), feuille 13) : ctrl_ et
+    //     playing_ ci-dessus. L'instruction RESET fait de même (resbReset).
+    // [F] Mega STE : même comportement supposé, sans netlist de son GST MCU ; tranché par son
+    //     schéma et la netlist de sa puce.
+    if (!steNetlist && (startAddr_ | endAddr_ | curAddr_)) NEOST_F("dmasnd.warm_reset_megaste");
+    startAddr_ = endAddr_ = curAddr_ = 0;
     mwShift_ = 0; mwSteps_ = 0;                     // transfert série Microwire éventuel annulé
     setXsint(false);                               // son DMA inactif au reset → XSINT BAS
     if (sched_) sched_->cancel(Scheduler::DMASND); // plus de fin de trame à dater
@@ -387,37 +405,63 @@ void DmaSound::reset(bool cold) {
     }
 }
 
-// Ligne RESB (instruction RESET du 68000) sur le son DMA du STE. Relevé de la netlist :
-// [B] ST-4081 feuille 13 (« SOUND REGISTERS », ST4081S.PDF, sha256 935c4dd9) : les verrous du
-//     registre de début SFB<21:1> ont leur XR tiré de NA2(LRESB, PORB) — PD086/PD085 (octet bas),
-//     PD096/PD095 (moyen), PD104/PD103 (haut). Le contrôle (SNDON PD105, SFREP et les bits 2-3
-//     PD106-PD108) n'a pour reset que PD109 = AA2(PORB, ITESTB) et, pour SNDON, STOFF (PD110) :
-//     ni PLAY ni REPEAT ne tombent, la lecture continue.
-// [B] feuille 14 : le premier étage de la fin (verrous écrits par WSFTxB, PE060, PE077, PE078…)
-//     est remis par NA2(LRESB, PORB) (PE068/PE067, PE086/PE085) ; le second étage SFT, chargé
-//     par SFRAME (PE051, PE069, PE087…), ne voit que PORB (PE058/PE059). La fin de la trame en
-//     cours reste donc celle qui a été latchée.
-// [B] feuille 17 (« SOUND ADDRESS COUNTER ») : le XR des cellules du compteur SND vient de
-//     AA2(PORB, LRESB) (PH075 → PH073 → PH074). Le compteur repart de 0 en pleine lecture ; à
-//     l'arrêt il recopie SFB, qui vaut 0 aussi.
-// [B] feuille 20 : PK008 = AA2(PORB, LRESB) remet PK010, PK016 et PK024 (IDE, HDE1 et SREQ
-//     latchés) : pas de fetch pendant l'impulsion, sans effet durable ici.
-// [D] gstmcu.v:434-447 et sndcnt.v @ 4a6db7cc : SFB, premier étage SFT et compteur sur resb,
-//     second étage sur porb seul — d'accord. gstmcu.v:437-438 remet aussi le contrôle et SNDON
-//     sur resb : écart du RTL à la netlist, non suivi.
-// [D] Hatari customreset (cpu/hatari-glue.c:54 @ f0736b24) ne touche pas au son DMA : écart
-//     voulu, la netlist prime.
-// La FIFO et le DAC sont dans le GST Shifter, sans netlist : [F] RESET les touche-t-il ?
-// gstshifter.v:438-462 @ 4a6db7cc vide la FIFO sur resb, mais ce Shifter est une conception
-// propre. Gardés. Tranché par : le schéma du GST Shifter.
-// STE seulement, comme la relecture de la fin (steNetlist) : le Mega STE garde Hatari.
+// Broche RESET du GST MCU pendant l'instruction RESET du 68000 (son DMA du STE).
+// Chemin : [B] Schéma STe C300780-001 rév. A (3 oct. 1989, extern/mistery/doc, SHA-256
+//     408a1394…), feuille 1 : la broche RESET (20) du MC68000 U100 est sur le net XRESET,
+//     la sortie à collecteur ouvert du 7406 U210A (tirage R107 1 kΩ) que commande le LM555
+//     U104 ; feuille 4 : XRESET entre sur la broche RESET du GST MCU U400. La ligne est
+//     bidirectionnelle : l'instruction RESET la tire à 0 ([B] M68000UM rév. 8, 1993, § 5.5
+//     p. 5-29, SHA-256 e41cbe7e… : « The RESET instruction causes the processor to assert
+//     RESET for 124 clock periods to reset the external devices of the system »), le GST MCU
+//     la voit comme le bouton.
+// [B] ST-4081 (ST4081S.PDF, SHA-256 935c4dd9…), relu en image le 2026-12-05 : feuille 9,
+//     la plage /RESET (IT P9044, I4 P9043, I16 P9045) donne RESB ; feuille 7, la porte NO2
+//     P7032 puis l'inverseur I2 P7034 donnent POR3BO à partir de RESB et d'ITESTB seuls ;
+//     feuille 1, POR3BO passe par quatre inverseurs (P1046, P1047, P1063, P1064) : PORB.
+//     Déduction : hors mode test, PORB suit la broche (aucune cellule de mise sous tension,
+//     ni retard) ; LRESB (feuille 9, bascule P9039 sur CYCSEL, effacée par AA2(PORB,
+//     ITESTB)) en est la copie synchrone. L'instruction RESET abaisse donc PORB et LRESB :
+//  - feuille 13 : SFB<21:1> (XR = NA2(LRESB, PORB), PD085/PD086, PD095/PD096, PD103/PD104)
+//    et le contrôle (SNDON PD105, SFREP, bits 2-3 PD106-PD108 : PD109 = AA2(PORB, ITESTB))
+//    tombent : la lecture S'ARRÊTE ;
+//  - feuille 14 : les deux étages de la fin (NA2(LRESB, PORB) puis PORB seul, PE058/PE059) ;
+//  - feuille 17 : le compteur SND (AA2(PORB, LRESB), PH073-PH075).
+// Avant le 2026-12-05, NeoST lisait PORB comme une mise sous tension distincte et gardait
+// PLAY, REPEAT et la fin latchée (« son DMA non coupé ») ; aucun titre ni étalon ne
+// l'appuyait (commit 2bdc23d8 : « Étalons inchangés »).
+// [D] MiSTery gstmcu.v:434-447 @ 4a6db7cc coupe aussi le contrôle et SNDON sur resb (que
+//     atarist_sdram.sv:200 @ a00deb5 abaisse sur l'instruction RESET) : d'accord. Hatari
+//     customreset (cpu/hatari-glue.c:54-77 @ 36a8acf0) ne touche pas au son DMA : écart voulu,
+//     grade inférieur.
+// La FIFO, le DAC et le registre de mode ($FF8921) sont dans le GST Shifter, sans netlist :
+// [F] RESET les touche-t-il ? gstshifter.v:438-462 @ 4a6db7cc vide la FIFO sur resb, mais
+// ce Shifter est une conception propre. Gardés. Tranché par : le schéma du GST Shifter.
+// [F] Mega STE : son schéma (rév. 2 du 25 avril 1990, archive.org
+//     « Atari_Mega_STE_Schematic_Rev_2_Apr_25_1990 », PDF SHA-256 db281030…) montre, feuille
+//     2, un LM556 et des 74LS05/7406 qui tirent XRESET et un XPOR séparé, et, feuille 5,
+//     XRESET sur la broche RESET du GST MCU ; la broche RESET du 68000 (feuille 1) part vers
+//     les PAL du cache sans que le scan permette de la suivre jusqu'à XRESET. Le Mega STE
+//     garde donc Hatari (rien ne change) ; sonde dmasnd.reset_instr_megaste. Tranché par le
+//     tracé de cette broche sur le schéma, ou par un programme qui fait RESET en pleine
+//     lecture sur un Mega STE.
 void DmaSound::resbReset() {
+    if (!steNetlist) {
+        if (playing_ || (ctrl_ & 0x01)) NEOST_F("dmasnd.reset_instr_megaste");
+        return;
+    }
     if (fifoNb_ > 0 || playing_) NEOST_F("dmasnd.reset_fifo");
     updateDac();                                       // consommation due datée avant l'impulsion
+    if (playing_) {
+        playing_ = false;                              // SNDON effacé (PD109, feuille 13)
+        recordEvent(1);                                // arrêt daté (modèle push audio)
+    }
+    ctrl_ = 0;                                         // SNDON, SFREP, bits 2-3
+    setXsint(false);                                   // son DMA inactif → XSINT BAS
     startAddr_ = 0;                                    // SFB
-    endAddr_   = 0;                                    // premier étage SFT ; frameEndAddr_ (second) gardé
-    curAddr_   = 0;                                    // compteur SND (à l'arrêt, recopie de SFB = 0)
-    armFrameEnd();                                     // la trame en cours a changé de longueur
+    endAddr_   = 0;                                    // premier étage SFT
+    frameEndAddr_ = 0;                                 // second étage SFT (PORB, PE058/PE059)
+    curAddr_   = 0;                                    // compteur SND
+    armFrameEnd();                                     // plus de trame en cours
 }
 
 // Décode une commande LMC1992 reçue par microwire (port dmaSnd.c:DmaSnd_InterruptHandler_Microwire).

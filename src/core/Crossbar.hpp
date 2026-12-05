@@ -225,6 +225,7 @@ private:
     // Sources.
     void slotDmaPlay(unsigned slot, int64_t date);
     void slotDspXmit(unsigned slot, int64_t date);
+    void dspRecvStart(Clock c, unsigned slot, int64_t date);
     void dspXmitLoad(unsigned slot, int64_t date);
     void slotExtIn(unsigned slot, int64_t date);
     void slotAdc(unsigned slot, int64_t date);

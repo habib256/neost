@@ -480,7 +480,7 @@ redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp:329` ≙ `ShifterFrame.F
   PC075…, PC085…, PC094…, PC102…) ; [D] `gstmcu.v:340,401-405 @ 4a6db7cc`. Hatari
   (`customreset`, `cpu/hatari-glue.c:54 @ f0736b24`) ne touche qu'à `$FF820A/60`. TOS 1.62 et
   2.06 ne réécrivent ni `$FF820F` ni `$FF8264/65` à l'amorçage : sans ce reset, une largeur de
-  ligne laissée par un programme survivait au RESET. Le son DMA n'est PAS coupé (§ 5).
+  ligne laissée par un programme survivait au RESET. Le son DMA est coupé (§ 5, 2026-12-05).
   Décalage du Shifter gardé ([F]).
 - **Relecture de `$FF820A` sur STE, bit 0** · voulu [B] · basse — la synchro externe est
   mémorisée et relue, comme chez Hatari. [B] ST-4081 feuille 10 : bascule EXTS (PA034) relue
@@ -1091,9 +1091,24 @@ resets, `Mfp::reset`) a été supprimé : tout y était implémenté.
 - **`$FF8920-3F` au créneau de la RAM, sur STE** · voulu [B] · basse · 2026-11-04 — [B]
   ST-4081 feuilles 19 et 21, CMAP par SMAPB. Hatari n'aligne que couleurs, résolution et
   `$FF8264/65`. Écart de 2 cycles au plus, seulement à une lecture ou écriture en phase 4n + 2.
-- **Son DMA non coupé par l'instruction RESET** · voulu [B] · 2026-11-12 — [B] ST-4081
-  feuille 13 : SNDON (PD105) ne se remet qu'à PORB, ITESTB et STOFF ; `gstmcu.v:438` le coupe
-  sur resb, écart du RTL non suivi (cf. § 2, « Instruction RESET sur STE »).
+- **Son DMA coupé par l'instruction RESET (STE)** · voulu [B] + déduction · basse · 2026-12-05 —
+  Hatari `customreset` (`cpu/hatari-glue.c:54-77` @ 36a8acf0) ne touche pas au son DMA.
+  Schéma STe C300780-001 f. 1 : la broche RESET du MC68000 U100 est sur XRESET (7406 U210A à
+  collecteur ouvert, R107) ; f. 4 : XRESET sur la broche RESET du GST MCU. Netlist ST-4081, relue
+  en image : f. 9 plage /RESET → RESB, f. 7 NO2 P7032 + I2 P7034 (entrées RESB et ITESTB seules)
+  → POR3BO, f. 1 quatre inverseurs → PORB. PORB suit donc la broche ; l'instruction RESET
+  ([B] M68000UM rév. 8 § 5.5 p. 5-29, 124 périodes) efface SNDON et le contrôle (PD109, f. 13),
+  SFB, les deux étages de la fin (f. 14) et le compteur (f. 17) : `DmaSound::resbReset`.
+  `gstmcu.v:434-438` @ 4a6db7cc coupe aussi sur resb. Jusqu'au 2026-12-05, NeoST gardait PLAY,
+  REPEAT et la fin latchée (lecture de PORB comme mise sous tension). Mega STE : [F], rien ne
+  change (sonde `dmasnd.reset_instr_megaste`, schéma rév. 2 : XRESET et un XPOR séparé, broche
+  RESET du 68000 non suivie jusqu'à XRESET).
+- **Son DMA : début et fin à 0 au reset à chaud (« Brace »)** · [B] + déduction · basse ·
+  2026-12-05 — Hatari `dmaSnd.c:250-256` @ 36a8acf0 le fait sans source (« ? », fix « Brace »
+  de Diamond Design). Schéma STe C300780-001 f. 1 et 4 : le bouton passe par le 555 U104 et
+  les 7406 sur XRESET, seule entrée de reset du GST MCU ; netlist ST-4081 f. 9, 7, 1 : PORB
+  dérive de RESB. Le bouton efface donc SFB, la fin, le compteur et SNDON
+  (`DmaSound::reset`). Mega STE : [F], sonde `dmasnd.warm_reset_megaste`.
 - **Filtre C10 du STF** · voulu (défaut d'Hatari) · moyenne · 2026-11-04 — NeoST coupe à 7,7
   et 2,1 kHz, les valeurs du circuit que cite Hatari lui-même (`sound.c:439-440 @ f0736b24`) ;
   Hatari applique à 250 kHz des coefficients calculés pour 44,1 kHz, soit 43 et 11 kHz.
@@ -2421,6 +2436,35 @@ différentiel `tools/dsp_lockstep` (les écarts y sont neutralisés un par un).
 - **[DSP13] Créneau désactivé par TSR** · [B] UM § 11.3.2.3.13 — STD en haute impédance
   pendant le créneau, lu à zéro par la matrice (STD tiré à la masse, [B] schéma rév. A f. 8).
   Hatari (`dsp_core.c` @ a03cd7c3) efface TDE et réémet TX.
+- **[DSP14] Erreurs et demandes du SSI** · [B] UM § 11.3.2.3.5-8 p. 11-82/83, § 11.3.2.2.12-15
+  p. 11-80/81, § 11.3.6 p. 11-92/93, § 8.2.5 p. 8-19/8-20 — haute · 2026-12-05. ROE (mot perdu,
+  RX gardé) et TUE (mot précédent réémis) posés, vecteurs avec exception P:$000E/P:$0012,
+  effacement par SSISR puis RX ou TX/TSR, demandes en NIVEAU (TIE/RIE avec TDE/RDF déjà posé),
+  TE = 0 ou RE = 0 sans transfert (`Dsp56001.cpp`, `ssiIrq`, `dsp_core_ssi_Receive_SC0/SCK`).
+  Hatari `dsp_core.c:767-771` et `861-865` @ 36a8acf0 lève toujours le vecteur sans exception
+  (« hack: DATA_E is replaced by DATA for now, else there's no sound », commit c4fb6dff ;
+  émission depuis 8a0d2212, 2009, « Willie's adventure works again » ; réception depuis
+  a345e248), ne pose ni ROE ni TUE, écrase RX, ne lève la demande d'émission qu'au créneau.
+  NeoST recopiait cette rustine avec son commentaire jusqu'au 2026-12-05. La physique qu'elle
+  imitait : sans demande en niveau, le premier créneau après TE trouve TDE à 1 (reset), donc
+  une sous-alimentation, le vecteur P:$0012 et plus de son (contre-épreuve : 20 des 28 démos
+  Falcon du corpus le prennent, quatre finissent sur un écran uni). Avec la demande en niveau, aucune
+  démo du corpus ne pose TUE ; Hmmm et Lockup émettent leur premier mot au créneau 0 (voie
+  gauche). Hatari donne le même sens sur Hmmm (son enregistré, 2026-12-05), mais par hasard de
+  phase : il ne réarme pas l'attente de trame au front de TE (`dsp_core.c:909-910` @ 36a8acf0)
+  et lève sa demande au créneau qui suit l'écriture de CRB, quel qu'il soit
+  ([guide](FALCON_BRINGUP.md#dsp56001-dans-la-machine)).
+- **[DSP15] RE au début du mot, à la demande sans donnée** · [B] UM § 11.3.2.2.13 p. 11-80,
+  § 11.3.7.4.1 p. 11-127/128 — basse · 2026-12-05. RE effacé pendant la réception d'un mot :
+  le mot passe dans RX (NeoST prend RE au début du mot, `Crossbar::dspRecvStart`,
+  `Dsp56001::ssiRxWordStart`) ; Hatari (`dsp_core.c:763-777` @ 36a8acf0) lit RE à la fin et
+  met RX à 0. Mode à la demande sans donnée : rien n'est émis (STD en haute impédance) ;
+  Hatari réémet TX.
+- **[DSP16] Reset individuel du SSI et horloge interne** · [B] UM § 11.3.5 p. 11-88, tableau
+  11-8 p. 11-89, tableau 11-9 p. 11-92, § 11.3.2.2.6 — basse · 2026-12-05. PCC 3-8 à 0 : SSI
+  en reset individuel ; SCKD = 1, matrice débranchée : horloge interne (PSR, PM, WL, DC, SCD2).
+  Hatari (`dsp_core.c` @ 36a8acf0) ignore PCC pour le SSI et ne lit pas SCKD (`crb_src_clock`
+  stocké seulement) : sans la matrice, son SSI n'avance pas.
 
 ### Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc
 

@@ -396,6 +396,9 @@ void loadCopyProgram(Dsp56001& d) {
     };
     uint16_t at = 0;
     for (uint32_t w : prog) d.poke(Dsp56001::P, at++, w);
+    // PCC : broches du SSI, PC4 en E/S (demande de handshake) ; sans elles le SSI reste en
+    // reset individuel ([B] UM § 11.3.5).
+    d.poke(Dsp56001::X, 0xffe1, 0x1e8);
 }
 
 void testDspLink() {
@@ -528,6 +531,7 @@ void testDspHandshakeLazy() {
     Bench h;
     Dsp56001 d;
     d.skipBootstrap();
+    d.poke(Dsp56001::X, 0xffe1, 0x1e8);   // PCC : SSI, PC4 en E/S (handshake)
     const uint32_t prog[] = {
         enc::movepImm(0x2c), 0x004000,          // CRA : WL 16 bits
         enc::movepImm(0x2d), 0x003000,          // CRB : TE + RE
@@ -571,6 +575,7 @@ void testDspHandshakeHeld() {
     Bench h;
     Dsp56001 d;
     d.skipBootstrap();
+    d.poke(Dsp56001::X, 0xffe1, 0x1e8);   // PCC : SSI, PC4 en E/S (handshake)
     constexpr uint32_t bclrPd4 = 0x0a8000 | 0x25 << 8 | 4;      // bclr #4,x:$ffe5
     const uint32_t prog[] = {
         enc::movepImm(0x2c), 0x004000,          // 0 : CRA : WL 16 bits
@@ -615,6 +620,7 @@ void testDspHandshakeFirstWord() {
         Bench h;
         Dsp56001 d;
         d.skipBootstrap();
+    d.poke(Dsp56001::X, 0xffe1, 0x1e8);   // PCC : SSI, PC4 en E/S (handshake)
         constexpr uint32_t bsetPd4 = 0x0a8000 | 0x25 << 8 | 0x20 | 4;   // bset #4,x:$ffe5
         constexpr uint32_t bclrPd4 = 0x0a8000 | 0x25 << 8 | 4;          // bclr #4,x:$ffe5
         const uint32_t prog[] = {
@@ -669,6 +675,10 @@ void testDspHandshakeFirstWord() {
 // mot 0 de la trame suivante a toute la trame. Chargée à la fin du mot (avant le
 // 2026-12-04), l'émission tombait avec chaque réception et manquait le mot 1 à chaque
 // trame (mot répété). Le flux émis doit compter sans trou ni répétition.
+// La routine de réception lit RX EN TÊTE (2026-12-05) : lu après plus d'un mot, le mot
+// suivant arrive avec RDF encore posé, ROE monte et le mot est perdu ([B] UM § 11.3.2.3.6
+// p. 11-83) ; sans routine en P:$000E, le programme ne s'en relève pas (cf.
+// dsp56001_logic.cpp, testSsiErrors). Avant, NeoST écrasait RX sans rien dire.
 void testSsiTightSlot() {
     Bench b;
     Dsp56001 d;
@@ -683,8 +693,8 @@ void testSsiTightSlot() {
     put(0x00, {0x0c0050});                                   // jmp $50
     put(0x0c, {0x0d0040, 0x000000});                         // RX : jsr $40 (longue)
     put(0x10, {enc::movepReg(true, 0x17, 0x2f), 0x204f00});  // TX : movep r7,x:TX ; move (r7)+n7
-    put(0x40, {0x063ca0, 0x000000,                           // rep #60 ; nop
-               enc::movepReg(false, dsp56k::DSP_REG_A, 0x2f), 0x000004});   // movep x:RX,a ; rti
+    put(0x40, {enc::movepReg(false, dsp56k::DSP_REG_A, 0x2f), // movep x:RX,a
+               0x063ca0, 0x000000, 0x000004});               // rep #60 ; nop ; rti
     std::vector<uint32_t> m;
     movei(0x1f, 0x000100, m);                                // n7 = $100 : un pas par mot de 16 bits
     movei(0x17, 0x000100, m);                                // r7 = $100
@@ -716,6 +726,7 @@ void testSsiTightSlot() {
     check("SSI : émission au début du créneau, sous une longue interruption RX", ok, 1);
     if (!ok)
         for (int i = 0; i < 12; ++i) std::printf("    rec[%d] = $%04x\n", i, rec(i));
+    check("SSI : ni débordement (ROE) ni sous-alimentation (TUE)", (d.peek(Dsp56001::X, 0xffee) >> 4) & 3, 0);
 }
 
 // Mode réseau à huit créneaux (CRA DC = 7) : le DSP voit TDE à chaque créneau ([B] UM
@@ -771,6 +782,10 @@ void testSsiEightSlots() {
 // [B] UM § 11.3.2.3.13 : STD en haute impédance pendant le créneau ; [B] schéma rév. A f. 8 :
 // STD tiré à la masse (RP3) : la matrice enregistre des zéros. Avant le correctif (TSR ne
 // faisait qu'effacer TDE, comme Hatari), le dernier TX ($1234) était réémis à chaque créneau.
+// Boucle d'attente sur elle-même en P:$005B (2026-12-05) : le programme sautait en $5D et
+// glissait sur des NOP jusqu'en RAM externe (15 états d'attente de BCR), où la latence
+// d'interruption dépassait un mot : sous-alimentation (TUE, [B] UM § 11.3.2.3.5), vecteur
+// P:$0012 vide et TSR plus jamais écrit.
 void testSsiDisabledSlot() {
     Bench b;
     Dsp56001 d;
@@ -785,7 +800,7 @@ void testSsiDisabledSlot() {
                enc::movepImm(0x2f), 0x123400,                // TX = $1234
                enc::movepImm(0x2d), 0x005800,                // CRB : TIE, TE, mode réseau
                enc::movepImm(0x3f), 0x003000,                // IPR : SSI au niveau 2
-               0x00fcb8, enc::jmp(0x5d)});
+               0x00fcb8, enc::jmp(0x5b)});
     b.x.attachDsp(&d, [&](int64_t date) { d.runUntil(uint64_t(date) * Dsp56001::kCyclesPerBusUnit); });
     b.w8(0x35, 1);
     b.w16(0x30, 0x00d0);   // DSP : connecté, 32 MHz, sans handshake
@@ -800,14 +815,57 @@ void testSsiDisabledSlot() {
         if (rec(i) == 0x1234) ++n1234;
         else if (rec(i) != 0) ++other;
     }
-    // Un créneau dont l'interruption n'a pas écrit TSR à temps réémet TX (dépassement, [B] UM
-    // § 11.3.2.3.5) : quelques $1234 restent possibles, la plupart des mots sont à zéro.
-    check("SSI : créneaux désactivés (TSR) enregistrés à zéro", n1234 <= 12 && other == 0, 1);
-    if (n1234 > 12 || other) {
+    // TX écrit avant TE : le premier créneau émet $1234, tous les suivants sont désactivés
+    // (l'interruption, en RAM interne, écrit TSR bien avant le créneau suivant). Avant le
+    // 2026-12-05 (boucle en $5D, cf. plus haut), jusqu'à 12 $1234 sur 60 étaient tolérés.
+    check("SSI : créneaux désactivés (TSR) enregistrés à zéro", n1234 <= 1 && other == 0, 1);
+    check("SSI : TSR à temps, pas de sous-alimentation (TUE)", (d.peek(Dsp56001::X, 0xffee) >> 4) & 1, 0);
+    if (n1234 > 1 || other) {
         std::printf("    ");
         for (int i = 0; i < 16; ++i) std::printf(" %04x", rec(i));
         std::printf("\n");
     }
+}
+
+// Voies du DAC alimenté par le DSP, mode réseau à deux créneaux, émission lancée par TIE et
+// TE alors que TDE vaut 1 (reset), sans TX écrit d'avance : la séquence de Lockup ($7B65-$7B66,
+// CRB $6808 puis $7808) et de Hmmm ($7B5E, CRB $5800). [B] DSP56000/DSP56001 UM 1990
+// § 11.3.2.2.14 p. 11-81 : « The DSP will be interrupted when TIE and the TDE flag in the SSI
+// status register is set » ; § 11.3.7.3.1 p. 11-122 : « When the frame sync is detected (or
+// generated), the first data word will be transferred from TX to the transmit shift
+// register » : le premier mot écrit part dans le premier créneau de la trame. [B] Toolkit
+// (DevDoc 1993-01-25) Sound.1 : « One 16-bit stereo track : L R L R » ; Hardware.29 : la
+// synchro marque le premier mot de la trame ; d'où (déduction) le créneau 0 = voie gauche.
+// Le programme écrit $0040 puis $00C0 alternés : la gauche doit recevoir $0040. Avant le
+// 2026-12-05 (demande levée au créneau seulement, comme Hatari), le premier mot partait au
+// créneau 1 : voies échangées.
+void testSsiStereoOrder() {
+    Bench b;
+    Dsp56001 d;
+    d.skipBootstrap();
+    auto put = [&](uint16_t at, std::initializer_list<uint32_t> ws) {
+        for (uint32_t w : ws) d.poke(Dsp56001::P, at++, w);
+    };
+    put(0x00, {0x0c0050});
+    put(0x10, {enc::movepReg(true, 0x17, 0x2f), 0x204f00});  // TX : movep r7,x:TX ; move (r7)+n7
+    put(0x50, {0x77f400, 0x008000,                           // move #$8000,n7
+               0x67f400, 0x004000,                           // move #$4000,r7 : $4000, $C000, $4000…
+               enc::movepImm(0x21), 0x0001f8,                // PCC : SSI
+               enc::movepImm(0x2c), 0x004100,                // CRA : 16 bits, 2 créneaux
+               enc::movepImm(0x2d), 0x005800,                // CRB : TIE, TE, mode réseau (TDE = 1)
+               enc::movepImm(0x3f), 0x003000,                // IPR : SSI au niveau 2
+               0x00fcb8, enc::jmp(0x5d)});
+    b.x.attachDsp(&d, [&](int64_t date) { d.runUntil(uint64_t(date) * Dsp56001::kCyclesPerBusUnit); });
+    b.w8(0x35, 1);
+    b.w16(0x30, 0x00d0);   // DSP : connecté, 32 MHz, sans handshake
+    b.w16(0x32, 0x3000);   // DAC ← DSP, sans handshake
+    b.w8(0x37, 0x02);      // additionneur : matrice seule
+    b.run(40 * 128);
+    std::vector<float> st(2 * 4);
+    b.x.render(st.data(), nullptr, 4, 30 * 128, 40 * 128);
+    checkNear("SSI → DAC : premier mot écrit (TIE, TDE = 1) à gauche", st[0], 0x40 / 32768.0, 1e-6);
+    checkNear("SSI → DAC : second mot à droite", st[1], 0xc0 / 32768.0, 1e-6);
+    check("SSI → DAC : ni TUE ni ROE", (d.peek(Dsp56001::X, 0xffee) >> 4) & 3, 0);
 }
 
 // ---- Registres, décodage, microwire, reset du codec ---------------------------------------
@@ -1083,6 +1141,7 @@ int testCrossbar() {
     testDspHandshakeHeld();
     testDspHandshakeFirstWord();
     testSsiDisabledSlot();
+    testSsiStereoOrder();
     testSsiTightSlot();
     testSsiEightSlots();
     testRegisters();

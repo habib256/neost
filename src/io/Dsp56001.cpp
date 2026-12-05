@@ -28,6 +28,7 @@
 #include "io/Dsp56001Core.hpp"
 #include "core/StateArchive.hpp"
 #include "util/Log.hpp"
+#include "util/Unknowns.hpp"   // NEOST_F : passages dans les chemins [F]
 #include <algorithm>
 #include <cstdarg>
 #include <cstdlib>
@@ -275,13 +276,14 @@ void Dsp56001::Core::hardwareReset() {
 	dsp_host_interrupt(0);
 
 	/* SSI registers */
-	S.periph[DSP_SPACE_X][DSP_SSI_SR]=1<<DSP_SSI_SR_TDE;
 	S.ssi.waitFrameTX = 1;
 	S.ssi.waitFrameRX = 1;
 	S.ssi.dspPlay_handshakeMode_frame = 0;
-	S.ssi.tsrSlot = 0;
+	S.ssi.intNext = kSciNever;
+	S.ssi.intSlot = S.ssi.intWord = 0;
 	dsp_core_ssi_configure(DSP_SSI_CRA, 0);
 	dsp_core_ssi_configure(DSP_SSI_CRB, 0);
+	ssiResetFlags();
 
 	/* SCI : SCR et SCCR à 0, SSR = $000003 (TRNE et TDRE), [B] UM tableau 8-10, p. 8-34,
 	   et tableau 11-1 p. 11-27 (Dsp56001Sci.cpp). */
@@ -810,6 +812,8 @@ uint32_t Dsp56001::Core::read_memory(int space, uint16_t address)
 			S.access_to_ext_memory |= kExtIo;   /* NeoST : E/S externes (wio) */
 		}
 		if (space == DSP_SPACE_X) {
+			if (address >= 0xffc0+DSP_SSI_CRA && address <= 0xffc0+DSP_SSI_RX)
+				ssiClearSeqAccess(address - 0xffc0, false);
 			if (address == 0xffc0+DSP_HOST_HRX) {
 				++effects;
 				value = S.dsp_host_rtx;
@@ -818,6 +822,9 @@ uint32_t Dsp56001::Core::read_memory(int space, uint16_t address)
 			else if (address == 0xffc0+DSP_SSI_RX) {
 				++effects;
 				value = dsp_core_ssi_readRX();
+			}
+			else if (address == 0xffc0+DSP_SSI_SR) {
+				value = ssiReadSr();
 			}
 			else if (address == 0xffc0+DSP_SCI_SSR || (address >= 0xfff3 && address <= 0xfff6)) {
 				value = sciRead(address - 0xffc0);
@@ -906,10 +913,12 @@ void Dsp56001::Core::write_memory(int space, uint16_t address, uint32_t value)
 					/* Read only */
 					break;
 				case DSP_SSI_CRA:
+					ssiClearSeqAccess(DSP_SSI_CRA, true);
 					S.periph[DSP_SPACE_X][address-0xffc0] = value;
 					dsp_core_ssi_configure(address-0xffc0, value);
 					break;
 				case DSP_SSI_CRB:
+					ssiClearSeqAccess(DSP_SSI_CRB, true);
 					S.periph[DSP_SPACE_X][address-0xffc0] = value;
 					dsp_core_ssi_configure(address-0xffc0, value);
 					dsp_set_interrupt_mask(DSP_INTER_SSI_RCV_DATA_E, S.periph[DSP_SPACE_X][DSP_SSI_CRB]&(1<<DSP_SSI_CRB_RIE));
@@ -918,9 +927,11 @@ void Dsp56001::Core::write_memory(int space, uint16_t address, uint32_t value)
 					dsp_set_interrupt_mask(DSP_INTER_SSI_TRX_DATA, S.periph[DSP_SPACE_X][DSP_SSI_CRB]&(1<<DSP_SSI_CRB_TIE));
 					break;
 				case DSP_SSI_TSR:
+					ssiClearSeqAccess(DSP_SSI_TSR, true);
 					dsp_core_ssi_writeTSR();
 					break;
 				case DSP_SSI_TX:
+					ssiClearSeqAccess(DSP_SSI_TX, true);
 					dsp_core_ssi_writeTX(value);
 					break;
 				case DSP_IPR:
@@ -943,6 +954,7 @@ void Dsp56001::Core::write_memory(int space, uint16_t address, uint32_t value)
 					const uint32_t old = S.periph[DSP_SPACE_X][DSP_PCC];
 					S.periph[DSP_SPACE_X][DSP_PCC] = value;
 					sciPccChanged(old);
+					ssiPccChanged(old);
 					break;
 				}
 				case DSP_BCR:
@@ -1434,13 +1446,90 @@ void Dsp56001::Core::dsp_core_setPortCDataRegister(uint32_t value)
 	}
 }
 
+// NeoST : demandes d'interruption du SSI, recalculées des drapeaux à chaque changement.
+// [B] DSP56000/DSP56001 User's Manual, Motorola 1990 (extern/datasheets/
+// DSP56000_DSP56001_UM_1990.pdf, SHA-256 036102ba…218ae36a), § 11.3.2.2.14-15 p. 11-81
+// (PDF 349) : « Transmit data with exceptions […] TIE=1, TDE=1, and TUE=1 ; Transmit data
+// without exceptions […] TIE=1, TDE=1, and TUE=0 », de même RIE/RDF/ROE en réception ;
+// § 11.3.2.3.5-6 p. 11-82/83 : TUE et ROE « do not cause any interrupts; however, [they]
+// cause a change in the interrupt vector ». Les demandes sont des NIVEAUX : § 8.2.5
+// p. 8-19/8-20 (PDF 163-164) : « Peripheral interrupt requests that need a read/write
+// action to some register do not receive this signal [l'acquittement], and those
+// interrupts will remain pending until their registers are read/written ». TIE/RIE
+// masquent (interrupt_mask, write_memory de CRB). Une demande montée par TDE déjà posé
+// part donc dès que TIE est mis, sans attendre un créneau ; elle bascule d'un vecteur à
+// l'autre si ROE/TUE changent pendant qu'elle attend.
+// [D] Hatari dsp_core.c:767-771 et 861-865 @ 36a8acf0 lève toujours le vecteur sans
+// exception (« hack: DATA_E is replaced by DATA for now, else there's no sound »,
+// commit c4fb6dff ; émission depuis 8a0d2212, « Willie's adventure works again » ;
+// réception depuis a345e248) et ne pose jamais ROE ni TUE : non retenu.
+void Dsp56001::Core::ssiIrq()
+{
+	const uint32_t sr = S.periph[DSP_SPACE_X][DSP_SSI_SR];
+	const bool rdf = (sr >> DSP_SSI_SR_RDF) & 1, roe = (sr >> DSP_SSI_SR_ROE) & 1;
+	const bool tde = (sr >> DSP_SSI_SR_TDE) & 1, tue = (sr >> DSP_SSI_SR_TUE) & 1;
+	dsp_set_interrupt(DSP_INTER_SSI_RCV_DATA, rdf && !roe);
+	dsp_set_interrupt(DSP_INTER_SSI_RCV_DATA_E, rdf && roe);
+	dsp_set_interrupt(DSP_INTER_SSI_TRX_DATA, tde && !tue);
+	dsp_set_interrupt(DSP_INTER_SSI_TRX_DATA_E, tde && tue);
+}
+
+// Reset matériel ou logiciel du SSI : SSISR = TDE seul ([B] UM tableau 8-9 p. 8-33 ;
+// ROE et TUE effacés, § 11.3.2.3.5-6), séquences d'effacement oubliées.
+void Dsp56001::Core::ssiResetFlags()
+{
+	S.periph[DSP_SPACE_X][DSP_SSI_SR] = 1<<DSP_SSI_SR_TDE;
+	S.ssi.tsrSlot = 0;
+	S.ssi.roeArmed = 0;
+	S.ssi.tueArmed = 0;
+	S.ssi.rxLatch = 0;
+	ssiIrq();
+}
+
+// Lecture de SSISR par le programme : première moitié des séquences d'effacement.
+// [B] UM § 11.3.2.3.5 p. 11-83 : « TUE is also cleared by reading the SSISR with TUE set,
+// followed by writing TX or TSR » ; § 11.3.2.3.6 p. 11-83 : « ROE is also cleared by
+// reading the SSISR with ROE set, followed by reading the RX » ; § 11.3.6 p. 11-92/93
+// (PDF 360-361), même texte ; relu le 2026-12-05 avec § 11.3.2.3.5-6 p. 11-82/83 et le tableau
+// 11-8 p. 11-89 : rien sur un accès intercalé. [F] Un autre accès entre les deux moitiés
+// rompt-il la séquence ? NeoST la garde jusqu'à la seconde moitié (comme l'effacement de
+// OR/PE/FE du SCI, Dsp56001Sci.cpp). Sonde dsp.ssi_clear_sequence_interrupted : un autre
+// registre du SSI lu ou écrit entre les deux moitiés (ssiClearSeqAccess). Tranché par un
+// programme qui lit SSISR, lit CRB, puis RX, sur un Falcon en débordement.
+uint32_t Dsp56001::Core::ssiReadSr()
+{
+	const uint32_t sr = S.periph[DSP_SPACE_X][DSP_SSI_SR] & 0xff;
+	if ((sr >> DSP_SSI_SR_ROE) & 1) {
+		if (!S.ssi.roeArmed) { S.ssi.roeArmed = 1; ++effects; }
+		roeOther = false;
+	}
+	if ((sr >> DSP_SSI_SR_TUE) & 1) {
+		if (!S.ssi.tueArmed) { S.ssi.tueArmed = 1; ++effects; }
+		tueOther = false;
+	}
+	return sr;
+}
+
+// Sonde seulement : accès à un registre du SSI ($FFEC-$FFEF) autre que les deux moitiés
+// d'une séquence d'effacement armée (cf. ssiReadSr).
+void Dsp56001::Core::ssiClearSeqAccess(uint32_t reg, bool write)
+{
+	if (S.ssi.roeArmed && !(reg == DSP_SSI_RX && !write) && !(reg == DSP_SSI_SR && !write)) roeOther = true;
+	if (S.ssi.tueArmed && !(write && (reg == DSP_SSI_TX || reg == DSP_SSI_TSR)) && !(reg == DSP_SSI_SR && !write))
+		tueOther = true;
+}
+
 /* SSI set TX register */
 void Dsp56001::Core::dsp_core_ssi_writeTX(uint32_t value)
 {
-	/* Clear SSI TDE bit */
+	/* Clear SSI TDE bit ; NeoST : TUE aussi si SSISR a été lu avec TUE posé (ssiReadSr). */
 	S.periph[DSP_SPACE_X][DSP_SSI_SR] &= 0xff-(1<<DSP_SSI_SR_TDE);
-	dsp_set_interrupt(DSP_INTER_SSI_TRX_DATA_E, 0);
-	dsp_set_interrupt(DSP_INTER_SSI_TRX_DATA, 0);
+	if (S.ssi.tueArmed) {
+		if (tueOther) NEOST_F("dsp.ssi_clear_sequence_interrupted");
+		S.periph[DSP_SPACE_X][DSP_SSI_SR] &= 0xff-(1<<DSP_SSI_SR_TUE);
+		S.ssi.tueArmed = 0;
+	}
+	ssiIrq();
 
 	S.ssi.TX = value;
 	S.ssi.tsrSlot = 0;
@@ -1455,10 +1544,14 @@ void Dsp56001::Core::dsp_core_ssi_writeTX(uint32_t value)
 /* SSI set TDE register (dummy write) */
 void Dsp56001::Core::dsp_core_ssi_writeTSR()
 {
-	/* Dummy write : Just clear SSI TDE bit */
+	/* Dummy write : Just clear SSI TDE bit (NeoST : et TUE, même séquence que TX) */
 	S.periph[DSP_SPACE_X][DSP_SSI_SR] &= 0xff-(1<<DSP_SSI_SR_TDE);
-	dsp_set_interrupt(DSP_INTER_SSI_TRX_DATA_E, 0);
-	dsp_set_interrupt(DSP_INTER_SSI_TRX_DATA, 0);
+	if (S.ssi.tueArmed) {
+		if (tueOther) NEOST_F("dsp.ssi_clear_sequence_interrupted");
+		S.periph[DSP_SPACE_X][DSP_SSI_SR] &= 0xff-(1<<DSP_SSI_SR_TUE);
+		S.ssi.tueArmed = 0;
+	}
+	ssiIrq();
 	/* NeoST : [B] UM § 11.3.2.3.13 p. 11-84 : TSR « behaves like an alternative transmit
 	   data register, except that, rather than transmitting data, the transmit data pin is in
 	   the high-impedance state for that time slot ». Hatari ne fait qu'effacer TDE : le
@@ -1469,10 +1562,14 @@ void Dsp56001::Core::dsp_core_ssi_writeTSR()
 /* SSI get RX register */
 uint32_t Dsp56001::Core::dsp_core_ssi_readRX()
 {
-	/* Clear SSI RDF bit */
+	/* Clear SSI RDF bit ; NeoST : ROE aussi si SSISR a été lu avec ROE posé (ssiReadSr). */
 	S.periph[DSP_SPACE_X][DSP_SSI_SR] &= 0xff-(1<<DSP_SSI_SR_RDF);
-	dsp_set_interrupt(DSP_INTER_SSI_RCV_DATA_E, 0);
-	dsp_set_interrupt(DSP_INTER_SSI_RCV_DATA, 0);
+	if (S.ssi.roeArmed) {
+		if (roeOther) NEOST_F("dsp.ssi_clear_sequence_interrupted");
+		S.periph[DSP_SPACE_X][DSP_SSI_SR] &= 0xff-(1<<DSP_SSI_SR_ROE);
+		S.ssi.roeArmed = 0;
+	}
+	ssiIrq();
 
 	return S.ssi.RX;
 }
@@ -1497,6 +1594,10 @@ void Dsp56001::Core::dsp_core_ssi_Receive_SC0()
 {
 	uint32_t value;
 
+	/* NeoST : SSI en reset individuel (broches de PCC 3-8 en E/S générales) : aucune
+	   activité série ([B] UM § 11.3.5 p. 11-88, cf. ssiIndividualReset). */
+	if (!ssiPinsActive()) { S.ssi.rxLatch = 0; reFellInWord = false; return; }
+
 	/* Receive data from crossbar to SSI */
 	value = S.ssi.received_value & S.ssi.cra_word_mask;
 
@@ -1509,18 +1610,64 @@ void Dsp56001::Core::dsp_core_ssi_Receive_SC0()
 	value <<= (24 - S.ssi.cra_word_length);
 	value &= 0xffffff;
 
-	if (S.ssi.crb_re && S.ssi.waitFrameRX == 0) {
-		/* Send value to DSP receive */
-		S.ssi.RX = value;
-
-		/* generate interrupt (hack: DATA_E is replaced by DATA for now, else there's no sound */
-		dsp_set_interrupt(DSP_INTER_SSI_RCV_DATA, 1);
+	/* NeoST : mot complet dans le registre à décalage de réception.
+	   [B] UM § 11.3.2.3.6 p. 11-83 (PDF 351) : ROE « is set when the serial receive shift
+	   register is filled and ready to transfer to the receiver data register (RX) and RX is
+	   already full (i.e., RDF = 1). The receiver shift register is not transferred to RX » ;
+	   § 11.3.7.3.2 p. 11-124 (PDF 392) : « the data in the receiver shift register will not
+	   be transferred and will be lost ». Le mot est PERDU, RX garde le mot non lu ; RDF
+	   reste posé ; la demande passe au vecteur P:$000E (ssiIrq).
+	   [D] Hatari dsp_core.c:763-777 @ 36a8acf0 écrase RX et ne pose pas ROE : non retenu. */
+	uint32_t& sr = S.periph[DSP_SPACE_X][DSP_SSI_SR];
+	/* NeoST : récepteur en service pour ce mot. [B] UM § 11.3.2.2.13 p. 11-80 (PDF 348) :
+	   « When this bit [RE] is cleared, the receiver will be disabled by inhibiting data
+	   transfer into RX. If data is being received while this bit is cleared, the remainder of
+	   the word will be shifted in and transferred to the SSI receive data register » ; en mode
+	   réseau, « clearing RE and setting it again will disable the receiver after reception of
+	   the current data word ». Un mot commencé RE posé passe donc même si RE tombe avant sa fin
+	   (ssiRxWordStart, appelé par le Crossbar au début de chaque mot en flux continu).
+	   [F] RE posé en cours de mot (mode normal ; en réseau l'attente de trame s'applique) : le
+	   manuel ne dit rien. Le lire au début aussi (le mot serait perdu) casse Chaos A.D. (DNT
+	   Crew : RE posé puis coupé à chaque VBL autour d'un flux DMA → DSP ; trame 6000 bloquée
+	   sur l'écran « intel » au lieu du plasma, mesuré le 2026-12-05) : NeoST garde le mot,
+	   comme avant. Sonde dsp.ssi_re_set_mid_word ; tranché par une capture de SC0/SRD et de
+	   l'écriture de CRB sur un Falcon. Sans début connu (horloge gatée du handshake), RE est
+	   lu à la fin du mot. */
+	const bool enabled = (S.ssi.crb_re || S.ssi.rxLatch == 2) && S.ssi.waitFrameRX == 0;
+	if (S.ssi.rxLatch == 1 && enabled) NEOST_F("dsp.ssi_re_set_mid_word");
+	if (enabled) {
+		if (sr & (1<<DSP_SSI_SR_RDF)) {
+			sr |= 1<<DSP_SSI_SR_ROE;
+		} else {
+			S.ssi.RX = value;
+			/* [B] § 11.3.2.3.8 p. 11-83 : « RDF is set when the contents of the receive
+			   shift register are transferred to the receive data register ». */
+			sr |= 1<<DSP_SSI_SR_RDF;
+		}
+	} else {
+		/* NeoST : récepteur coupé (RE = 0) ou en attente de trame (mode réseau). [B] UM
+		   § 11.3.2.2.13 p. 11-80 (PDF 348) : « the receiver will be disabled by inhibiting
+		   data transfer into RX » ; RDF n'est posé que par ce transfert (§ 11.3.2.3.8) :
+		   RX, RDF et ROE ne bougent pas. La note « RE does not inhibit RDF or receiver
+		   interrupts » se lit comme : effacer RE n'efface ni RDF ni la demande en cours.
+		   [D] Hatari dsp_core.c:773-777 @ 36a8acf0 met RX à 0 et pose RDF : non retenu.
+		   [F] Horloge gatée (handshake de la lecture DMA → DSP) : le début du mot n'est pas
+		   daté, RE est lu à la fin ; un mot dont RE tombe pendant sa réception est perdu ici.
+		   Tranché par la date de l'écriture de CRB contre SC0 sur un Falcon en handshake. */
+		if (reFellInWord && !S.ssi.rxLatch) NEOST_F("dsp.ssi_re_cleared_mid_word");
 	}
-	else
-		S.ssi.RX = 0;
+	reFellInWord = false;
+	S.ssi.rxLatch = 0;
+	ssiIrq();
+}
 
-	/* set RDF */
-	S.periph[DSP_SPACE_X][DSP_SSI_SR] |= 1<<DSP_SSI_SR_RDF;
+// Début d'un mot reçu (flux continu) : RE et l'attente de trame pris à cet instant ; une
+// synchro de trame sur ce mot lève l'attente (dsp_core_ssi_Receive_SC1, appelé à la fin du
+// mot). Cf. dsp_core_ssi_Receive_SC0.
+void Dsp56001::Core::ssiRxWordStart(bool frame)
+{
+	if (!ssiPinsActive()) { S.ssi.rxLatch = 0; return; }
+	S.ssi.rxLatch = (S.ssi.crb_re && (S.ssi.waitFrameRX == 0 || frame)) ? 2 : 1;
 }
 
 // NeoST : [B] UM § 11.3.2.2.12-13 p. 11-80 : « When TE is set and a frame sync is
@@ -1530,6 +1677,7 @@ void Dsp56001::Core::dsp_core_ssi_Receive_SC0()
 // reçoit jamais. Corrigé : un début de trame lève l'attente dans les deux modes.
 void Dsp56001::Core::dsp_core_ssi_Receive_SC1(uint32_t value)
 {
+	if (!ssiPinsActive()) return;   /* reset individuel : RFS reste à 0 */
 	/* SSI runs in network mode ? */
 	if (S.ssi.crb_mode) {
 		if (value) {
@@ -1550,6 +1698,7 @@ void Dsp56001::Core::dsp_core_ssi_Receive_SC1(uint32_t value)
 
 void Dsp56001::Core::dsp_core_ssi_Receive_SC2(uint32_t value)
 {
+	if (!ssiPinsActive()) return;   /* reset individuel : TFS reste à 0 */
 	/* SSI runs in network mode ? */
 	if (S.ssi.crb_mode) {
 		if (value) {
@@ -1574,6 +1723,9 @@ void Dsp56001::Core::dsp_core_ssi_Receive_SCK()
 
 	value = S.ssi.TX;
 
+	/* NeoST : reset individuel : rien n'est transféré, STD n'est pas une sortie du SSI. */
+	if (!ssiPinsActive()) { S.ssi.transmit_value = kSsiHighZ; return; }
+
 	/* Transfer data from SSI to crossbar*/
 
 	/* adjust value to transnmit size word */
@@ -1586,24 +1738,167 @@ void Dsp56001::Core::dsp_core_ssi_Receive_SCK()
 	}
 
 	/* Transmit the data */
+	uint32_t& sr = S.periph[DSP_SPACE_X][DSP_SSI_SR];
 	if (S.ssi.crb_te && S.ssi.waitFrameTX == 0) {
-		/* Send value to crossbar ; NeoST : créneau désactivé par TSR, STD en haute impédance
-		   (kSsiHighZ). Sinon TX, ou le mot précédent s'il n'a pas été réécrit ([B] UM
-		   § 11.3.2.3.5 : « the previous data (which is still present in the TX) will be
-		   retransmitted »). */
-		S.ssi.transmit_value = S.ssi.tsrSlot ? kSsiHighZ : value;
+		/* NeoST : début d'un créneau d'émission, TX passe au registre à décalage.
+		   Sous-alimentation : [B] UM § 11.3.2.3.5 p. 11-82 (PDF 350) : « TUE is set when the
+		   serial transmit shift register is empty (no new data to be transmitted) and a
+		   transmit time slot occurs. When a transmit underrun error occurs, the previous
+		   data (which is still present in the TX) will be retransmitted » ; § 11.3.7.3.1
+		   p. 11-122 (PDF 390) : « Failing to reload TX (or writing to the TSR) before the
+		   transmit shift register is finished shifting (empty) will cause a transmitter
+		   underrun ». « Pas de donnée nouvelle » = TDE encore posé : ni TX ni TSR écrits
+		   depuis le transfert précédent. TX n'a pas bougé : `value` est le mot précédent.
+		   Juste après un créneau désactivé par TSR, c'est encore TX qui repart : TSR n'écrit
+		   pas TX ([B] § 11.3.2.3.13 p. 11-84 : « TSR is effectively a null data register […]
+		   behaves like an alternative transmit data register, except that […] the transmit
+		   data pin is in the high-impedance state for that time slot ») et le mot réémis est
+		   « still present in the TX » (§ 11.3.2.3.5).
+		   Mode à la demande, sans donnée : § 11.3.7.4.1 p. 11-127/128 (PDF 395-396) : « Data
+		   transmission that is data driven is enabled by writing data into TX […] transmit
+		   and receive underruns are impossible for on-demand transmission and are
+		   disabled » : rien ne part, STD reste en haute impédance (kSsiHighZ, lue 0 par la
+		   matrice), TDE reste posé. Avant le 2026-12-05, NeoST réémettait TX.
+		   [F] Le même paragraphe exige une synchro d'émission interne (« requires that the
+		   transmit frame sync be internal (output) ») ; sur le Falcon la matrice tient SC2 :
+		   configuration hors du manuel, créneaux de la matrice gardés. Sonde
+		   dsp.ssi_on_demand_no_data ; tranché par une capture de STD sur un Falcon. */
+		const bool onDemand = S.ssi.crb_mode && S.ssi.cra_frame_rate_divider == 1;
+		const bool noData = (sr & (1<<DSP_SSI_SR_TDE)) != 0;
+		if (noData) {
+			if (!onDemand) {
+				sr |= 1<<DSP_SSI_SR_TUE;
+			} else {
+				NEOST_F("dsp.ssi_on_demand_no_data");
+			}
+		}
+		/* Créneau désactivé par TSR : STD en haute impédance ([B] § 11.3.2.3.13 p. 11-84,
+		   kSsiHighZ). */
+		S.ssi.transmit_value = (S.ssi.tsrSlot || (onDemand && noData)) ? kSsiHighZ : value;
 		S.ssi.tsrSlot = 0;
-
-		/* generate interrupt */
-		dsp_set_interrupt(DSP_INTER_SSI_TRX_DATA, 1);
-	}
-	else
+		/* [B] § 11.3.2.3.7 p. 11-83 : TDE « is set when the contents of the transmit data
+		   register are transferred to the transmit shift register ». */
+		sr |= 1<<DSP_SSI_SR_TDE;
+	} else {
+		/* NeoST : émetteur coupé (TE = 0) ou en attente de trame. [B] UM § 11.3.2.2.12
+		   p. 11-80 (PDF 348) : « The serial output is three-stated, and any data present in
+		   TX will not be transmitted (i.e., data can be written to TX with TE cleared; TDE
+		   will be cleared, but data will not be transferred to the transmit shift
+		   register) » : rien n'est transféré, TDE ne remonte pas, pas de TUE. STD en haute
+		   impédance, lue 0 par la matrice (Crossbar::dspXmitLoad). [D] Hatari
+		   dsp_core.c:867-871 @ 36a8acf0 pose TDE à chaque créneau : non retenu. */
 		S.ssi.transmit_value = 0;
-
-	/* set TDE */
-	S.periph[DSP_SPACE_X][DSP_SSI_SR] |= (1<<DSP_SSI_SR_TDE);
+	}
+	ssiIrq();
 }
 
+
+// NeoST : reset individuel du SSI. [B] DSP56000/DSP56001 UM 1990 § 11.3.4-11.3.5 p. 11-88
+// (PDF 356) : « During program execution, CC8-CC3 may be cleared, causing the SSI to stop
+// serial activity and enter the individual reset state. All status bits of the interface will
+// be set to their reset state; however, the contents of CRA and CRB are not affected » ; le
+// SSI « will become active only when at least one of the SSI I/O pins is programmed as not
+// general-purpose I/O » ; tableau 11-8 p. 11-89, colonne IR : SSISR = TDE seul. Au reset
+// matériel PCC vaut 0 : le SSI est en reset individuel jusqu'à ce que le programme pose un
+// de ces bits. Déduction : TE et RE déjà posés attendent la synchro de trame suivante, comme
+// après leur front montant (§ 11.3.2.2.12-13).
+// [D] Hatari dsp_core.c @ 36a8acf0 ignore PCC pour le SSI.
+void Dsp56001::Core::ssiIndividualReset()
+{
+	ssiResetFlags();
+	S.ssi.waitFrameTX = 1;
+	S.ssi.waitFrameRX = 1;
+}
+
+void Dsp56001::Core::ssiPccChanged(uint32_t oldPcc)
+{
+	const bool was = (oldPcc & 0x1f8) != 0, is = ssiPinsActive();
+	if (was && !is) ssiIndividualReset();
+	if (was != is) ssiIntSchedule();
+}
+
+// Période d'un bit de l'horloge interne, en cycles de l'oscillateur (S.cycles, 32 MHz sur
+// le Falcon). [B] UM § 11.3.2.1.1 et 11.3.2.1.4 p. 11-72/76, tableau 11-9 p. 11-92 (PDF 360) :
+// « BPS = fosc ÷ (4 × (7(PSR)+1) × (PM+1)) » ; « The maximum internally generated bit clock
+// frequency is fosc/4, the minimum […] fosc/4/8/256 ».
+uint64_t Dsp56001::Core::ssiBitCycles() const
+{
+	const uint32_t cra = S.periph[DSP_SPACE_X][DSP_SSI_CRA];
+	const uint64_t psr = (cra >> 15) & 1, pm = cra & 0xff;
+	return 4 * (7 * psr + 1) * (pm + 1);
+}
+
+// NeoST : horloge interne du SSI, quand le DSP en est la source. [B] UM § 11.3.2.2.6 p. 11-79
+// (SCKD : « When SCKD is set, the internal clock source becomes the bit clock for the transmit
+// shift register and word length divider and is the output on the SCK pin ») ; [B]
+// Toolkit (DevDoc 1993-01-25) Hardware.28 (PDF p. 56) : « To use these pins to talk directly
+// with the DSP you need to take care to avoid contention with the communication matrix by
+// tri-stating the communication matrix outputs through the appropriate OS call », Sound.6
+// (dsptristate : « (0) Tristate, (1) Enable »). Le DSP n'est donc maître de son horloge que
+// si la matrice ne pilote pas SCK : émission du DSP débranchée ($FF8930 bit 7 = 0). Ses mots
+// partent vers le connecteur DSP (rien n'y est branché dans NeoST) ; SRD, tiré à la masse
+// ([B] schéma rév. A f. 8, RP3), donne des zéros en réception synchrone.
+// Trame : DC + 1 mots de WL bits (§ 11.3.2.1.2-3) ; en mode réseau chaque mot est un créneau,
+// en mode normal seul le premier transfère (« In normal mode, this ratio determines the word
+// transfer rate »). Synchro de trame d'émission interne si SCD2 = 1 (sortie, § 11.3.2.2.5 p. 11-77) ;
+// SCD2 = 0 : SC2 est une entrée que rien ne pilote, aucune trame, TE attend toujours.
+// [F] Phase : le premier mot commence un mot après la mise en marche (le vrai diviseur tourne
+// sans arrêt) ; tranché par une capture de SCK après l'écriture de CRB sur un Falcon.
+// [F] SCKD = 1 avec la matrice branchée : conflit sur SCK (Hardware.28), la matrice est
+// gardée ; sonde dsp.ssi_clock_contention.
+// [F] Réception asynchrone (SYN = 0) à horloge interne (SCD0 = 1) : non modélisée, sonde
+// dsp.ssi_internal_rx_async.
+void Dsp56001::Core::ssiIntSchedule()
+{
+	const bool sckd = S.ssi.crb_src_clock != 0;
+	if (sckd && S.ssi.matrixTx && ssiPinsActive()) NEOST_F("dsp.ssi_clock_contention");
+	const bool active = sckd && !S.ssi.matrixTx && ssiPinsActive() && S.run != uint8_t(Run::Stop);
+	if (!active) {
+		S.ssi.intNext = kSciNever;
+		S.ssi.intWord = 0;
+		S.ssi.intSlot = 0;
+		return;
+	}
+	if (S.ssi.intNext == kSciNever) {
+		S.ssi.intNext = S.cycles + uint64_t(S.ssi.cra_word_length) * ssiBitCycles();
+		S.ssi.intSlot = 0;
+		S.ssi.intWord = 0;
+	}
+}
+
+void Dsp56001::Core::ssiIntRun()
+{
+	while (S.ssi.intNext != kSciNever && S.ssi.intNext <= S.cycles) {
+		++effects;
+		const uint32_t crb = S.periph[DSP_SPACE_X][DSP_SSI_CRB];
+		const bool network = S.ssi.crb_mode != 0;
+		const bool sync = S.ssi.crb_synchro != 0;
+		const bool fsOut = (crb >> 4) & 1;                 // SCD2
+		const unsigned slots = S.ssi.cra_frame_rate_divider ? S.ssi.cra_frame_rate_divider : 1;
+		const uint64_t word = uint64_t(S.ssi.cra_word_length) * ssiBitCycles();
+		// Fin du mot en cours : réception synchrone (horloge et trame de l'émission).
+		if (S.ssi.intWord) {
+			const bool frame = fsOut && S.ssi.intSlot == 0;
+			if (sync && !S.ssi.matrixRx && (network || S.ssi.intSlot == 0)) {
+				dsp_core_ssi_Receive_SC1(frame ? 1 : 0);
+				S.ssi.received_value = 0;              // SRD tiré à la masse
+				dsp_core_ssi_Receive_SC0();
+			} else if (!sync && !S.ssi.matrixRx && ((crb >> 2) & 1)) {   // SCD0 : horloge de réception interne
+				NEOST_F("dsp.ssi_internal_rx_async");
+			}
+			S.ssi.intSlot = uint16_t((S.ssi.intSlot + 1) % slots);
+		}
+		// Début du mot suivant : synchro de trame, transfert de TX.
+		const bool frame = fsOut && S.ssi.intSlot == 0;
+		if (sync && !S.ssi.matrixRx && (network || S.ssi.intSlot == 0)) ssiRxWordStart(frame);
+		if (network || S.ssi.intSlot == 0) {
+			dsp_core_ssi_Receive_SC2(frame ? 1 : 0);
+			dsp_core_ssi_Receive_SCK();
+		}
+		S.ssi.intWord = 1;
+		S.ssi.intNext += word;
+	}
+}
 
 /* SSI initialisations and state management */
 void Dsp56001::Core::dsp_core_ssi_configure(uint32_t address, uint32_t value)
@@ -1661,8 +1956,12 @@ void Dsp56001::Core::dsp_core_ssi_configure(uint32_t address, uint32_t value)
 			if (crb_re == 0 && S.ssi.crb_re) {
 				S.ssi.waitFrameRX = 1;
 			}
+			if (crb_re && !S.ssi.crb_re) {
+				reFellInWord = true;
+			}
 			break;
 	}
+	ssiIntSchedule();
 }
 
 // =============================================================================
@@ -1741,10 +2040,10 @@ void Dsp56001::runUntil(uint64_t dspCycle) {
     unsigned countdown = kProbeEvery;
     if (c.bpHit) return;   // arrêt du débogueur : le DSP reste figé (cf. resumeFromBreak)
     while (c.S.cycles < dspCycle) {
-        // SCI : échéances (minuterie, émission, ligne au repos) atteintes avant l'instruction.
-        if (c.S.cycles >= c.S.sci.next) c.sciRun();
-        // Un saut de boucle d'attente s'arrête à la prochaine échéance du SCI.
-        const uint64_t bound = std::min<uint64_t>(dspCycle, c.S.sci.next);
+        // SCI et horloge interne du SSI : échéances atteintes avant l'instruction.
+        if (c.S.cycles >= c.periphNext()) c.periphRun();
+        // Un saut de boucle d'attente s'arrête à la prochaine échéance du SCI ou du SSI.
+        const uint64_t bound = std::min<uint64_t>(dspCycle, c.periphNext());
         if (c.spinSkip && c.S.run == uint8_t(Run::Normal)) {
             if (haveKey) {
                 if (c.effects != keyEffects) {
@@ -1788,8 +2087,8 @@ void Dsp56001::runUntil(uint64_t dspCycle) {
         if (n == 0) {
             // WAIT sans réveil : le temps passe jusqu'à la prochaine échéance du SCI (sa
             // minuterie peut réveiller le cœur). STOP, RESET : jusqu'à la date demandée.
-            if (c.S.run == uint8_t(Run::Wait) && c.S.sci.next < dspCycle) {
-                if (c.S.sci.next > c.S.cycles) c.S.cycles = c.S.sci.next;
+            if (c.S.run == uint8_t(Run::Wait) && c.periphNext() < dspCycle) {
+                if (c.periphNext() > c.S.cycles) c.S.cycles = c.periphNext();
                 continue;
             }
             c.S.cycles = dspCycle;
@@ -1801,7 +2100,7 @@ void Dsp56001::runUntil(uint64_t dspCycle) {
 
 unsigned Dsp56001::step() {
     Core& c = *core_;
-    if (c.S.cycles >= c.S.sci.next) c.sciRun();
+    if (c.S.cycles >= c.periphNext()) c.periphRun();
     const unsigned n = c.stepOne();
     c.S.cycles += n;
     return n;
@@ -1840,6 +2139,16 @@ void Dsp56001::setHreqListener(void (*fn)(void*, bool), void* ctx) {
 void Dsp56001::attachSsi(DspSsiLink* link) { core_->ssiLink = link; }
 void Dsp56001::ssiRxFrameSync(bool frame) { core_->dsp_core_ssi_Receive_SC1(frame ? 1 : 0); }
 void Dsp56001::ssiTxFrameSync(bool frame) { core_->dsp_core_ssi_Receive_SC2(frame ? 1 : 0); }
+
+void Dsp56001::ssiRxWordStart(bool frame) { core_->ssiRxWordStart(frame); }
+
+void Dsp56001::ssiMatrixDrives(bool tx, bool rx) {
+    Core& c = *core_;
+    if (c.S.ssi.matrixTx == uint16_t(tx) && c.S.ssi.matrixRx == uint16_t(rx)) return;
+    c.S.ssi.matrixTx = tx;
+    c.S.ssi.matrixRx = rx;
+    c.ssiIntSchedule();
+}
 
 void Dsp56001::ssiReceive(uint32_t word) {
     core_->S.ssi.received_value = word & 0xffffff;
@@ -1980,6 +2289,12 @@ void Dsp56001::serialize(StateArchive& ar) {
     ar(q.waitFrameTX); ar(q.waitFrameRX); ar(q.dspPlay_handshakeMode_frame);
     ar(q.tsrSlot);                       // v81
     ar.check(q.tsrSlot <= 1, "Dsp56001: SSI TSR slot");
+    ar(q.roeArmed); ar(q.tueArmed);      // v85
+    ar(q.rxLatch);                       // v86
+    ar(q.intNext); ar(q.intSlot); ar(q.intWord); ar(q.matrixTx); ar(q.matrixRx);   // v87
+    ar.check(q.roeArmed <= 1 && q.tueArmed <= 1 && q.rxLatch <= 2, "Dsp56001: SSI flags");
+    ar.check(q.intSlot < 32 && q.intWord <= 1 && q.matrixTx <= 1 && q.matrixRx <= 1,
+             "Dsp56001: SSI internal clock");
     // SCI (v78), placé avant les champs de fin dont les bancs connaissent la position.
     Core::State::Sci& k = s.sci;
     ar(k.anchor); ar(k.timerNext); ar(k.txTdreAt); ar(k.txEndAt); ar(k.rxIdleAt); ar(k.rxQuietFrom);

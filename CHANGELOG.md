@@ -18,6 +18,80 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-05 — SSI du DSP56001 (suite) ; le son DMA du STE s'arrête sur RESET
+
+- **Voies gauche et droite de Lockup et Hmmm** : pas de bascule en cours de morceau. Les deux
+  démos sont muettes jusqu'à 44,02 s (Lockup) et 40,24 s (Hmmm) : c'est le départ de leur
+  musique. Leur programme DSP pose TIE et TE alors que TDE vaut 1 depuis le reset, sans écrire
+  TX d'avance (17 démos du corpus sur 28 font de même). Demande en niveau ([B] UM 1990
+  § 11.3.2.2.14 p. 11-81, § 11.3.7.3.1 p. 11-122) : le premier mot part au premier créneau de
+  la trame, la voie gauche ([B] Toolkit Sound.1 « L R L R », Hardware.29 : la synchro marque
+  le premier mot). L'ancien modèle le décalait d'un créneau. Hatari ([D] @ 36a8acf0, son de
+  Hmmm enregistré) s'accorde avec le nouveau : bilan G/D 1591/847 contre 1591/806 ; Lockup y
+  est muet. L'échange entre ancien et nouveau binaire reste constant sur toute la musique
+  (corrélation croisée 0,996 à 1,000 par fenêtres de 10 s) : aucun mot perdu ni doublé.
+  Selftest `testSsiStereoOrder` (crossbar_logic).
+- **Son DMA du STE et instruction RESET** : la lecture s'arrête. Le schéma STe C300780-001 f. 1
+  met la broche RESET du 68000 sur XRESET, que le GST MCU reçoit (f. 4) ; la netlist ST-4081,
+  relue en image (f. 9, 7, 1), fait de PORB une copie de la broche. SNDON, le contrôle, le
+  début, les deux étages de la fin et le compteur tombent (f. 13, 14, 17). NeoST gardait PLAY,
+  REPEAT et la fin latchée depuis le 2026-11-12, sans titre à l'appui. Mega STE inchangé, [F]
+  (schéma rév. 2 : broche RESET du 68000 non suivie jusqu'à XRESET). Étalon `dmasnd_poll` OK.
+- **[F] du SSI relus au manuel** ([B] UM 1990, ch. 11.3, figures comprises) : RE est pris au
+  début du mot (§ 11.3.2.2.13 p. 11-80 : effacé pendant la réception, le mot finit et passe
+  dans RX ; le Crossbar signale chaque début de mot en flux continu) ; à la demande, un
+  créneau sans donnée n'émet rien (§ 11.3.7.4.1 p. 11-127/128, fig. 11-81 (a) : transmission
+  « data driven », sous-alimentation impossible ; NeoST réémettait TX) ; après un créneau TSR,
+  la sous-alimentation réémet TX (§ 11.3.2.3.5 « still present in the TX », § 11.3.2.3.13) :
+  [F] et sonde retirés. Restent [F], sondés : RE en handshake (horloge gatée, début non daté),
+  à la demande sous la synchro de la matrice (hors manuel), accès intercalé dans la séquence
+  d'effacement (`dsp.ssi_clear_sequence_interrupted`, nouvelle), RE posé en cours de mot : le
+  mot passe, comme avant (`dsp.ssi_re_set_mid_word`) ; le prendre au début aussi bloquait
+  Chaos A.D. sur l'écran « intel » à la trame 6000 (bascules isolées : seule celle-ci
+  rétablit l'empreinte). Format d'état **v86**.
+- **SSI : reset individuel et horloge interne** ([B] UM § 11.3.5 p. 11-88, tableaux 11-8 et
+  11-9, § 11.3.2.2.5-6) : sans broche du SSI dans PCC (bits 3-8), le SSI ne transfère rien ;
+  avec SCKD = 1 et la matrice débranchée (`dsptristate`, [B] Toolkit Hardware.28), le DSP
+  cadence lui-même ses mots (fosc / (4 × (7 PSR + 1) × (PM + 1)) par bit, WL bits, DC + 1
+  mots, synchro interne par SCD2). Aucun titre du corpus ne pose SCKD ; tous déclarent leurs
+  broches avant d'émettre (corpus rejoué, sonde temporaire). Format d'état **v87**.
+
+## 2026-12-05 — DSP56001 : erreurs du SSI d'après le manuel, rustine d'Hatari retirée
+
+NeoST avait recopié, commentaire compris, une rustine d'Hatari dans le SSI du DSP
+(`dsp_core.c:767` @ 36a8acf0 : « hack: DATA_E is replaced by DATA for now, else there's no
+sound ») : le vecteur avec exception n'était jamais pris, ROE et TUE jamais posés, RX écrasé.
+Historique Hatari : émission en 2009 (8a0d2212, « Willie's adventure works again »),
+réception en 2009 (a345e248), commentaire en 2021 (c4fb6dff). Willie's Adventure n'est pas
+dans les médias.
+
+- **Modèle** ([B] DSP56000/DSP56001 User's Manual 1990, SHA-256 036102ba…, § 11.3.2.3.5-8
+  p. 11-82/83, § 11.3.2.2.12-15 p. 11-80/81, § 11.3.6 p. 11-92/93, § 11.3.7.4 p. 11-127,
+  § 8.2.5 p. 8-19/8-20) : débordement ROE (le mot est perdu, RX garde le mot non lu),
+  sous-alimentation TUE (mot précédent réémis ; jamais à la demande), vecteurs P:$000E et
+  P:$0012, effacement par SSISR puis RX ou TX/TSR, demandes d'interruption en niveau, TE = 0
+  et RE = 0 sans transfert (Hatari pose TDE à chaque créneau, et RDF avec RX = 0).
+- **La physique derrière la rustine** : la demande en niveau. Sans elle, le premier créneau
+  après TE trouve TDE à 1 (reset) : sous-alimentation, vecteur P:$0012, plus de son. Avec
+  elle, TIE posé interrompt tout de suite et TX est plein avant le créneau 0. Contre-épreuve
+  (binaire de sonde : TUE modélisé, demande levée au créneau seulement, comme Hatari) : 20 des
+  28 démos Falcon du corpus prennent le vecteur P:$0012, Obnoxious, Enrage, Whirl et Chaos A.D.
+  finissent sur un écran uni, Beams, Plasma50 et Bound4 changent d'image.
+- **Logiciel réel** : aucune démo du corpus ne pose TUE ; ROE une fois en scrutation (Beams,
+  In2ition, Joy, SV2019, sans effet). Hmmm et Lockup écrivent leur premier mot au créneau 0 :
+  voies gauche et droite permutées par rapport à avant (Lockup : corrélation 1,0000 entre la
+  voie droite d'avant et la gauche d'après ; Hmmm 0,98-0,99 ; RMS par voie inchangé, aucune
+  saturation) ; Sono identique à l'échantillon. Hmmm, trame 4200 : l'étoile tourne avec un
+  temps de décalage, empreinte relevée à nouveau.
+- **Bancs** : `testSsiErrors` (dsp56001_logic, 17 vérifications en échec sur l'ancien code) ;
+  deux cas du Crossbar corrigés (boucle d'attente en $5D au lieu de $5B, glissade dans la RAM
+  externe ; routine de réception plus longue qu'un mot qui lisait RX à la fin).
+- **Son DMA du STE, « Brace »** : début, fin et compteur remis à 0 au reset à chaud, repris
+  d'Hatari sans grade, sont sourcés : schéma STe C300780-001 f. 1 et 4 (bouton → 555 →
+  XRESET → broche RESET du GST MCU), netlist ST-4081 f. 9, 7, 1 (PORB ne dérive que de RESB et
+  ITESTB). Cette lecture contredit `DmaSound::resbReset` pour l'instruction RESET : TODO § 3.4.
+- Le format d'état passe à **v85** (drapeaux des séquences d'effacement, créneau TSR en cours).
+
 ## 2026-12-05 — Closure (Sync) : logos nets sur STE, Mega STE et STF en état de réveil 2
 
 Sur STE, Mega STE et STF en WS2, le petit logo SYNC sortait dédoublé et le grand logo
