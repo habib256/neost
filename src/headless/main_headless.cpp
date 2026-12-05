@@ -63,6 +63,7 @@
 #include "headless/TtLan.hpp"
 #endif
 #include "core/Tracer.hpp"
+#include "core/DebugReport.hpp"
 #include "io/CartridgeKey.hpp"
 #include "io/PortDevices.hpp"
 #include "io/DongleTable.hpp"
@@ -90,6 +91,9 @@ void usage() {
         "  --trace FILE      write the instruction trace ('-' = stdout)\n"
         "  --trace-from N    only enable the trace from frame N onwards\n"
         "  --regs            append the register state to every instruction\n"
+        "  --regs030         --regs, plus the 68030 control registers at the END of the\n"
+        "                    line (USP ISP MSP VBR CACR SFC DFC TC MMUSR; TT and Falcon only):\n"
+        "                    the MAME-comparable prefix is unchanged\n"
         "  --irq             also trace the interrupts taken\n"
         "  --until-pc HEX    stop as soon as PC reaches this address (hex; instruction-exact,\n"
         "                    BEFORE executing it - a temporary --break without the dump)\n"
@@ -110,7 +114,8 @@ void usage() {
         "                    the save, so that it falls inside a frame (and inside a transfer)\n"
         "  --state-test-when WHAT  Falcon030, with --save-state-test: then keep stepping (at most\n"
         "                    20 million instructions) until WHAT is in progress: ide, scsi,\n"
-        "                    sound or dsp. Fails if it never happens\n"
+        "                    sound, dsp or cdaudio (a CD drive playing audio; tt too).\n"
+        "                    Fails if it never happens\n"
         "  --cpu CORE        68000 core: moira (the only one, cycle-exact)\n"
         "  --machine TYPE    profile: st, megast, ste (default), megaste, tt or falcon (experimental)\n"
         "  --mono            monochrome monitor (TT: 1280x960 ECL; Falcon030: --monitor mono)\n"
@@ -121,13 +126,16 @@ void usage() {
         "                    (e.g. 22579200 for 44.1 kHz; default: nothing plugged)\n"
         "  --falcon-mic WAV  Falcon030: play a PCM WAV (8/16-bit, mono or stereo) into the\n"
         "                    microphone jack, from power-on (default: nothing plugged, silence)\n"
+        "  --falcon-audio-in WAV  Falcon030: play a PCM WAV (mono; stereo is mixed down) into\n"
+        "                    \"Audio In\", mixed with the PSG before the codec (default: silence)\n"
         "  --tt-output O     TT030 sound heard: line (RCA jacks, stereo, default) or\n"
         "                    speaker (mono internal speaker, muted by PSG port A bit 6)\n"
         "  --fpu [MODEL]     populate the Mega STE MC68881 socket ($FFFA40, functional\n"
         "                    emulation — absent by default: Hatari-faithful \"not found\")\n"
         "                    or the Falcon030 coprocessor socket. MODEL 68881 or 68882\n"
         "                    (default) picks the TT or Falcon030 coprocessor\n"
-        "  --tt-ram SIZE     TT fast RAM: 0 (default), 4m or 16m\n"
+        "  --tt-ram SIZE     TT fast RAM: 0 (default), 4m or 16m (Atari boards), or any\n"
+        "                    multiple of 4m up to 1024m (third-party boards)\n"
         "  --tt-floppy TYPE  TT floppy hardware: hd (default, AJAX) or dd\n"
         "  --mem SIZE        ST-RAM: 256k, 512k (default), 1m, 2m, 2176k, 2560k, 4m, 10m (TT), 14m (Falcon)\n"
         "  --walk-mouse      after --frames, inject a mouse move + click (diagnostic)\n"
@@ -205,7 +213,10 @@ void usage() {
         "  --auto PRG        autostart PRG after boot (e.g. A:\\EMAIL.PRG; no drive = C:\\),\n"
         "                    through a virtual DESKTOP/NEWDESK/EMUDESK.INF, like Hatari --auto;\n"
         "                    TOS 1.04+ or EmuTOS; installs the GEMDOS system cartridge\n"
-        "                    (exclusive with --cart)\n"
+        "                    (exclusive with --cart). The INF base is the host folder's\n"
+        "                    own INF when the program's drive holds one\n"
+        "  --desk-mode HEX   Falcon030, TOS 4: Vsetmode word (e.g. 0022, 0082) written to\n"
+        "                    the NVRAM boot mode AND the #E line of the --auto INF\n"
         "  --console-log FILE  with --gemdos: copy the text a program writes to the console\n"
         "                    (Cconout, Cconws, Fwrite to handle 1, Bconout to CON) into\n"
         "                    FILE, like Hatari's --tos none console; calls from ROM ignored\n"
@@ -221,11 +232,16 @@ void usage() {
         "  --ide-order ID=O  byte order of the IDE image ID (0 master, 1 slave): auto\n"
         "                    (default: 68030 order recognised by its AHDI table), ata\n"
         "                    (drive order) or cpu (68030 order, words swapped on access)\n"
-        "  --ide-cd ID=ISO   Falcon IDE unit ID (0 master, 1 slave) is an ATAPI CD-ROM\n"
-        "                    drive holding the ISO 9660 image (2048-byte blocks, read\n"
-        "                    only); ID= alone: drive without a disc\n"
-        "  --scsi-cd ID=ISO  TT or Falcon SCSI target ID (0-6) is a CD-ROM drive (same\n"
-        "                    image format); ID= alone: drive without a disc\n"
+        "  --ide-cd ID=IMG   Falcon IDE unit ID (0 master, 1 slave) is an ATAPI CD-ROM\n"
+        "                    drive holding the disc image: .iso (ISO 9660, 2048-byte\n"
+        "                    blocks) or .cue sheet (data and audio tracks, .bin/.wav),\n"
+        "                    read only; ID= alone: drive without a disc\n"
+        "  --scsi-cd ID=IMG  TT or Falcon SCSI target ID (0-6) is a CD-ROM drive (same\n"
+        "                    image formats); ID= alone: drive without a disc\n"
+        "  --cd-audio R      where the CD drives' analog audio goes: line (default; line\n"
+        "                    out mixed into the machine's line/headphone output), mic\n"
+        "                    (Falcon microphone jack, through the codec ADC), audioin\n"
+        "                    (Falcon \"Audio In\", mixed with the PSG before the codec), off\n"
         "  --acsi IMG        ACSI hard disk image (target 0): TOS reads the partition\n"
         "                    table and mounts C:/D:… (alias --hd; port of hdc.c).\n"
         "                    Not on the Falcon030, which has no ACSI port (--ide, --scsi)\n"
@@ -319,6 +335,16 @@ void usage() {
         "                    ide_order=, ide2_order=, falcon_output=; TT030: tt_output=;\n"
         "                    modem: modem_port=, modem_listen=)\n"
         "  --dump-at N A L F raw dump of L bytes of RAM from $A (hex) after frame N → F\n"
+        "  --inspect-at N V  after frame N, print debugger views to stdout (repeatable).\n"
+        "                    V = comma list or 'all': cpu, mmu, fpu (68030), dsp, videl,\n"
+        "                    crossbar, ide (Falcon), mfp, mfp2 (TT), scu, scc, scsi, rtc.\n"
+        "                    Side-effect free, same text as the GUI 'Chips' window\n"
+        "  --translate HEX   with --inspect-at ...mmu: translate this logical address\n"
+        "                    through the 68030 PMMU (repeatable)\n"
+        "  --dsp-break HEX   Falcon: DSP56001 breakpoint at P:HEX (repeatable): the DSP\n"
+        "                    stops BEFORE that instruction, the 68030 where the DSP was\n"
+        "                    last caught up (host port access, DSP slice or VBL: up to a\n"
+        "                    frame later); dumps both and exits\n"
         "  --probe NAME=A:L  sample L bytes (1/2/4) at hex address A, repeatable.\n"
         "                    Side-effect free (debugger read): I/O registers read $FF\n"
         "  --rewind-test     rewind self-test: floppy media, snapshot ring, identical replay\n"
@@ -1661,6 +1687,7 @@ int main(int argc, char** argv) {
     std::string cartPath;
     std::string consoleLogPath;                  // --console-log FILE : texte console (GEMDOS)
     std::string autoStart;                       // --auto PRG : démarrage automatique (INF virtuel)
+    int deskMode = -1;                           // --desk-mode HEX : mode du bureau de TOS 4 (Falcon)
     std::string printerPath;                     // --printer FILE : capture Centronics (port parallèle)
     std::string gemdosDir;                       // --gemdos DIR : disque dur GEMDOS (dossier hôte)
     bool        gemdosRo = false;                // --gemdos-ro : lecteur GEMDOS protégé en écriture
@@ -1675,6 +1702,7 @@ int main(int argc, char** argv) {
     std::array<bool, 2> ideCdSet{};
     int scsiCdId = -1;                           // --scsi-cd ID=ISO : lecteur SCSI (TT, Falcon)
     std::string scsiCdIso;
+    std::string cdAudioArg;                      // --cd-audio line|mic|audioin|off (cd_audio= du cfg)
     bool        modemFlag      = false;          // --modem : modem Hayes sur l'USART
     bool        ethernecFlag   = false;          // --ethernec : NE2000 port cartouche
     bool        netusbeeFlag   = false;          // --netusbee : NE2000 + ISP1160 port cartouche
@@ -1708,10 +1736,18 @@ int main(int argc, char** argv) {
     std::string modemListen;                     // --modem-listen [ADDR:]PORT : appels entrants
     bool        outFail    = false;   // une SORTIE fichier a échoué → exit ≠ 0 (jamais silencieux)
     bool        regs       = false;
+    bool        regs030    = false;
     bool        irq        = false;
     bool        haveUntil  = false;
     uint32_t    untilPc    = 0;
     std::vector<uint32_t> breakAddrs;            // --break HEX : breakpoints PC (répétable)
+    // --inspect-at N VUES : vues du débogueur (core/DebugReport) après la trame N ;
+    // --translate HEX : adresses logiques traduites dans la vue mmu ; --dsp-break HEX :
+    // points d'arrêt du DSP56001 (Falcon).
+    std::vector<std::pair<int, std::vector<std::string>>> inspectAt;
+    std::vector<bool> inspectDone;
+    std::vector<uint32_t> inspectTranslate;
+    std::vector<uint16_t> dspBreaks;
     std::vector<neost::watchspec::Spec> watchSpecs;   // --watch SPEC : octet ou plage typée (répétable)
     long        stateTestSteps = 0;               // --state-test-steps : instructions après --frames, avant la sauvegarde
     std::string stateTestWhen;                    // --state-test-when : activité Falcon attendue au pas près
@@ -1735,6 +1771,7 @@ int main(int argc, char** argv) {
     int         falconMonitorArg = -1;  // --monitor (Falcon) : 0 mono, 1 RGB, 2 VGA, 3 TV
     int         falconOutputArg = 0;   // --falcon-output : casque, moniteur, haut-parleur
     std::string falconMicWav;          // --falcon-mic : enregistrement injecté au micro
+    std::string falconAudioInWav;      // --falcon-audio-in : enregistrement injecté à « Audio In »
     long long   falconExtClock = 0;    // --falcon-ext-clock : horloge du connecteur DSP (Hz)
     bool        ttSpeakerArg = false;  // --tt-output speaker : haut-parleur interne du TT
     int         cfgFalconMonitor = -1;  // falcon_monitor= de --from-cfg (Falcon seulement, cède à --monitor)
@@ -1897,6 +1934,7 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--trace"))      tracePath = next(a);
         else if (!std::strcmp(a, "--trace-from")) traceFrom = argFrame(a, next(a));
         else if (!std::strcmp(a, "--regs"))       regs      = true;
+        else if (!std::strcmp(a, "--regs030"))    regs      = regs030 = true;
         else if (!std::strcmp(a, "--irq"))        irq       = true;
         else if (!std::strcmp(a, "--screenshot")) shotPath  = next(a);
         else if (!std::strcmp(a, "--heatmap"))    heatmapPath = next(a);
@@ -1934,6 +1972,16 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--printer"))    printerPath = next(a);
         else if (!std::strcmp(a, "--console-log")) consoleLogPath = next(a);
         else if (!std::strcmp(a, "--auto"))       autoStart = next(a);
+        else if (!std::strcmp(a, "--desk-mode")) {
+            const char* v = next(a);
+            char* end = nullptr;
+            const unsigned long m = std::strtoul(v, &end, 16);
+            if (!*v || *end || m > 0x1FF) {
+                std::fprintf(stderr, "[headless] --desk-mode: Vsetmode word in hex, 0 to 1FF (got '%s')\n", v);
+                return 2;
+            }
+            deskMode = int(m);
+        }
         else if (!std::strcmp(a, "--scsi")) {
             // « N:chemin » choisit la cible ; un chemin Windows « C:\… » n'a pas de chiffre.
             const std::string v = next(a);
@@ -1970,6 +2018,11 @@ int main(int argc, char** argv) {
                 badArg(a, v.c_str(), "0= to 6= then an ISO image (nothing: drive without a disc; 7 is the computer)");
             scsiCdId = v[0] - '0';
             scsiCdIso = v.substr(2);
+        }
+        else if (!std::strcmp(a, "--cd-audio")) {
+            cdAudioArg = next(a);
+            if (cdAudioArg != "line" && cdAudioArg != "mic" && cdAudioArg != "off" && cdAudioArg != "audioin")
+                badArg(a, cdAudioArg.c_str(), "line, mic, audioin or off");
         }
         else if (!std::strcmp(a, "--modem"))           modemFlag = true;
         else if (!std::strcmp(a, "--modem-listen"))    modemListen = next(a);
@@ -2091,6 +2144,7 @@ int main(int argc, char** argv) {
             else badArg(a, v, "headphone, monitor or speaker");
         }
         else if (!std::strcmp(a, "--falcon-mic")) falconMicWav = next(a);
+        else if (!std::strcmp(a, "--falcon-audio-in")) falconAudioInWav = next(a);
         else if (!std::strcmp(a, "--falcon-ext-clock")) {
             const char* v = next(a);
             char* end = nullptr;
@@ -2428,6 +2482,7 @@ int main(int argc, char** argv) {
                 scsiCdId = fc.scsiCdId;
                 scsiCdIso = resolve(fc.scsiCdIso);
             }
+            if (cdAudioArg.empty()) cdAudioArg = fc.cdAudio;
             // Fiche MIDI OUT→IN du GUI (menu Machine) : branchée dès le boot, comme
             // App::applyConfig. Oubliée jusqu'au 2026-11-12 — un rejeu de séquenceur
             // configuré en boucle MIDI tournait câble débranché.
@@ -2488,10 +2543,11 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--tt-ram")) {
             const char* v = next(a);
             ttRamFromCfg = false;
-            if (!std::strcmp(v, "0")) ttRamBytes = 0;
-            else if (!std::strcmp(v, "4m")) ttRamBytes = 4u << 20;
-            else if (!std::strcmp(v, "16m")) ttRamBytes = 16u << 20;
-            else badArg(a, v, "0, 4m or 16m");
+            // Atari : 4m ou 16m ; cartes tierces : tout multiple de 4 Mio jusqu'à 1024m
+            // (cf. Machine::setTtRamSize) ; grammaire commune avec neost.cfg (parseTtRamMiB).
+            const int mb = parseTtRamMiB(v);
+            if (mb >= 0) ttRamBytes = std::size_t(mb) << 20;
+            else badArg(a, v, "0, 4m, 16m, or a multiple of 4m up to 1024m (third-party cards)");
         }
         else if (!std::strcmp(a, "--tt-floppy")) {
             const char* v = next(a);
@@ -2502,6 +2558,23 @@ int main(int argc, char** argv) {
         }
         else if (!std::strcmp(a, "--until-pc"))   { untilPc = argHex(a, next(a)); haveUntil = true; }
         else if (!std::strcmp(a, "--break"))      breakAddrs.push_back(argHex(a, next(a)));
+        else if (!std::strcmp(a, "--inspect-at")) {
+            const int f = argFrame(a, next(a));
+            std::vector<std::string> list;
+            std::string item;
+            for (const char* p = next(a);; ++p) {
+                if (*p == ',' || *p == '\0') { if (!item.empty()) list.push_back(item); item.clear(); if (!*p) break; }
+                else item.push_back(*p);
+            }
+            if (list.empty()) { std::fprintf(stderr, "--inspect-at: empty view list\n"); return 2; }
+            inspectAt.emplace_back(f, list);
+        }
+        else if (!std::strcmp(a, "--translate"))  inspectTranslate.push_back(argHex(a, next(a)));
+        else if (!std::strcmp(a, "--dsp-break")) {
+            const uint32_t v = argHex(a, next(a));
+            if (v > 0xFFFF) { std::fprintf(stderr, "--dsp-break: P: address must be at most $FFFF\n"); return 2; }
+            dspBreaks.push_back(uint16_t(v));
+        }
         else if (!std::strcmp(a, "--watch")) {
             const char* t = next(a);
             neost::watchspec::Spec s;
@@ -2512,8 +2585,9 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--state-test-steps")) stateTestSteps = long(argInt(a, next(a), 1, 100000000LL));
         else if (!std::strcmp(a, "--state-test-when")) {
             const char* v = next(a);
-            if (std::strcmp(v, "ide") && std::strcmp(v, "scsi") && std::strcmp(v, "sound") && std::strcmp(v, "dsp"))
-                badArg(a, v, "ide, scsi, sound or dsp");
+            if (std::strcmp(v, "ide") && std::strcmp(v, "scsi") && std::strcmp(v, "sound") && std::strcmp(v, "dsp")
+                && std::strcmp(v, "cdaudio"))
+                badArg(a, v, "ide, scsi, sound, dsp or cdaudio");
             stateTestWhen = v;
         }
         else if (!std::strcmp(a, "--save-state")) saveStatePath = next(a);
@@ -2567,8 +2641,9 @@ int main(int argc, char** argv) {
         // hit GELAIT le CPU et le protocole continuait de répondre « ok frame=… » sur
         // une machine figée — mesuré : compteur 200 Hz arrêté à la trame 10, RC=0.
         // --until-pc pose le même point d'arrêt temporaire.
-        if (!breakAddrs.empty() || !watchSpecs.empty() || !breakSyms.empty() || haveUntil) {
-            std::fprintf(stderr, "[server] --break/--watch/--break-sym/--until-pc are not "
+        if (!breakAddrs.empty() || !watchSpecs.empty() || !breakSyms.empty() || haveUntil || !dspBreaks.empty()
+            || !inspectAt.empty()) {
+            std::fprintf(stderr, "[server] --break/--watch/--break-sym/--until-pc/--dsp-break/--inspect-at are not "
                                  "supported in server mode (a hit would freeze the CPU "
                                  "silently); use the --frames loop\n");
             return 2;
@@ -2651,6 +2726,8 @@ int main(int argc, char** argv) {
         refuse(!midiDumpPath.empty(), "--midi-dump");
         refuse(!unknownsPath.empty(), "--unknowns");
         refuse(dumpAtFrame >= 0, "--dump-at");
+        refuse(!inspectAt.empty(), "--inspect-at");
+        refuse(!dspBreaks.empty(), "--dsp-break");
         refuse(probeEvery > 0, "--probe-every");
         refuse(stateHashEvery > 0, "--state-hash-every");
         refuse(archHashEvery > 0, "--arch-hash-every");
@@ -2749,6 +2826,16 @@ int main(int argc, char** argv) {
         std::fprintf(stderr, "[headless] Invalid falcon_nvram image in configuration\n");
         return 2;
     }
+    if (deskMode >= 0) {
+        // Mode de démarrage (NVRAM) ET mode du bureau (#E de l'INF virtuel) : TOS 4.04 démarre
+        // dans le premier puis ouvre le bureau dans le second (docs/FALCON_BRINGUP.md).
+        if (machType != MachineType::Falcon) {
+            std::fprintf(stderr, "[headless] --desk-mode requires --machine falcon\n");
+            return 2;
+        }
+        machine.bus.falconNvram().setBootVideoMode(uint16_t(deskMode));
+        machine.gemdos.setDeskModeOverride(deskMode);
+    }
     if (ttRamBytes && !machine.setTtRamSize(ttRamBytes)) return 2;
     const int mfpPhase = Machine::mfpPhaseForSeed(mfpPhaseSeed);
     machine.setClocks(quartz, mfpPhase);
@@ -2791,20 +2878,22 @@ int main(int argc, char** argv) {
         machine.xbar.setExternalClockHz(falconExtClock);
         std::fprintf(stderr, "[headless] Falcon030 external clock: %lld Hz\n", falconExtClock);
     }
-    if (!falconMicWav.empty()) {
-        // Prise micro du Falcon : un enregistrement lu à la date d'émulation (aucune capture
-        // de l'hôte). [B] RIFF WAVE (Microsoft, Multimedia Programming Interface and Data
-        // Specifications 1.0) : bloc « fmt » PCM, bloc « data » ; 8 bits non signé, 16 bits
-        // signé petit-boutiste. Mono : la même voie à gauche et à droite.
+    // WAV PCM injecté (micro, « Audio In ») : paires G/D de 16 bits. [B] RIFF WAVE (Microsoft,
+    // Multimedia Programming Interface and Data Specifications 1.0) : bloc « fmt » PCM, bloc
+    // « data » ; 8 bits non signé, 16 bits signé petit-boutiste. Mono : la même voie à gauche
+    // et à droite.
+    auto loadPcmWav = [&](const std::string& path, const char* opt, std::vector<int16_t>& lr,
+                          uint32_t& rate) -> bool {
         if (machType != MachineType::Falcon) {
-            std::fprintf(stderr, "[headless] --falcon-mic needs --machine falcon\n");
-            return 2;
+            std::fprintf(stderr, "[headless] %s needs --machine falcon\n", opt);
+            return false;
         }
-        std::ifstream f(falconMicWav, std::ios::binary);
+        std::ifstream f(path, std::ios::binary);
         const std::vector<uint8_t> d((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
         auto le16 = [&](size_t p) { return uint32_t(d[p] | d[p + 1] << 8); };
         auto le32 = [&](size_t p) { return le16(p) | le16(p + 2) << 16; };
-        uint32_t fmt = 0, ch = 0, rate = 0, bits = 0;
+        uint32_t fmt = 0, ch = 0, bits = 0;
+        rate = 0;
         size_t data = 0, len = 0;
         if (d.size() >= 12 && !std::memcmp(d.data(), "RIFF", 4) && !std::memcmp(d.data() + 8, "WAVE", 4)) {
             for (size_t p = 12; p + 8 <= d.size();) {
@@ -2817,20 +2906,40 @@ int main(int argc, char** argv) {
             }
         }
         if (fmt != 1 || !data || ch < 1 || ch > 2 || (bits != 8 && bits != 16) || !rate) {
-            std::fprintf(stderr, "[headless] --falcon-mic: %s is not a PCM WAV (8/16-bit, mono/stereo)\n",
-                         falconMicWav.c_str());
-            return 2;
+            std::fprintf(stderr, "[headless] %s: %s is not a PCM WAV (8/16-bit, mono/stereo)\n", opt, path.c_str());
+            return false;
         }
         const size_t frame = ch * bits / 8, frames = len / frame;
-        std::vector<int16_t> lr(2 * frames);
+        lr.assign(2 * frames, 0);
         for (size_t i = 0; i < frames; ++i)
             for (uint32_t c = 0; c < 2; ++c) {
                 const size_t at = data + i * frame + (ch == 2 ? c : 0) * (bits / 8);
                 lr[2 * i + c] = bits == 8 ? int16_t((int(d[at]) - 128) << 8) : int16_t(le16(at));
             }
+        return true;
+    };
+    if (!falconMicWav.empty()) {
+        // Prise micro du Falcon : un enregistrement lu à la date d'émulation (aucune capture
+        // de l'hôte).
+        std::vector<int16_t> lr;
+        uint32_t rate = 0;
+        if (!loadPcmWav(falconMicWav, "--falcon-mic", lr, rate)) return 2;
+        const size_t frames = lr.size() / 2;
         machine.setFalconMic(std::move(lr), rate);
         std::fprintf(stderr, "[headless] Falcon030 microphone: %s (%zu frames at %u Hz)\n",
                      falconMicWav.c_str(), frames, rate);
+    }
+    if (!falconAudioInWav.empty()) {
+        // Entrée « Audio In » du Falcon (Machine::falconAudioIn) : une seule voie, un WAV
+        // stéréo y arrive mêlé.
+        std::vector<int16_t> lr;
+        uint32_t rate = 0;
+        if (!loadPcmWav(falconAudioInWav, "--falcon-audio-in", lr, rate)) return 2;
+        std::vector<int16_t> mono(lr.size() / 2);
+        for (size_t i = 0; i < mono.size(); ++i) mono[i] = int16_t((int(lr[2 * i]) + lr[2 * i + 1]) / 2);
+        std::fprintf(stderr, "[headless] Falcon030 Audio In: %s (%zu frames at %u Hz)\n",
+                     falconAudioInWav.c_str(), mono.size(), rate);
+        machine.setFalconAudioIn(std::move(mono), rate);
     }
     // Une sortie autre que celle par défaut se dit : le rejeu d'un neost.cfg (--from-cfg) se
     // vérifie ainsi (tools/check_headless_options.py).
@@ -3058,6 +3167,16 @@ int main(int argc, char** argv) {
     }
     if (machine.bus.machine == MachineType::Falcon && (machine.ide.present(0) || machine.ide.present(1)))
         std::fprintf(stderr, "[headless] Falcon IDE: %d partition(s) detected\n", machine.ide.partitionCount());
+    // Son des lecteurs de CD (--cd-audio, cd_audio= du cfg) : configuration, hors état.
+    // Le cfg est commun aux machines : « mic » choisi sur le Falcon reste écrit pour le TT, où
+    // il ne mène nulle part (pas d'entrée audio) — un avertissement, pas un échec.
+    if (!cdAudioArg.empty()) {
+        if ((cdAudioArg == "mic" || cdAudioArg == "audioin") && machine.bus.machine != MachineType::Falcon)
+            std::fprintf(stderr, "[headless] WARNING: CD drive audio on a Falcon030 audio input: this machine has "
+                                 "none, the CD is not heard\n");
+        machine.setCdAudioRoute(Machine::cdAudioRouteNamed(cdAudioArg));
+        std::fprintf(stderr, "[headless] CD drive audio: %s\n", cdAudioArg.c_str());
+    }
     // Disque dur ACSI (--acsi/--hd) : le TOS détecte le périphérique, lit la table de
     // partitions et monte les partitions FAT (C:, D:…). Indépendant du GEMDOS HD.
     // Image introuvable : même règle que --disk — le run échoue au lieu de démarrer
@@ -3433,6 +3552,7 @@ int main(int argc, char** argv) {
             return 1;
         }
         tracer.setLogRegs(regs);
+        tracer.setLogRegs030(regs030);
         tracer.setLogInterrupts(irq);
         if (traceFrom <= 0)
             machine.cpu.setTracer(&tracer);    // active le hook d'instruction
@@ -3653,11 +3773,13 @@ int main(int argc, char** argv) {
             if (stateTestWhen == "ide")   return machine.ide.transferring();
             if (stateTestWhen == "scsi")  return machine.bus.ttScsi.dmaBytesLeft() != 0;
             if (stateTestWhen == "sound") return machine.xbar.playing() || machine.xbar.recording();
+            if (stateTestWhen == "cdaudio") return machine.cdAudioPlaying();
             return machine.dsp.runState() == Dsp56001::Run::Normal;
         };
         if (!stateTestWhen.empty()) {
-            if (machType != MachineType::Falcon && !(machType == MachineType::Tt && stateTestWhen == "scsi")) {
-                std::fprintf(stderr, "[save-state-det] --state-test-when needs --machine falcon (scsi: tt too)\n");
+            if (machType != MachineType::Falcon
+                && !(machType == MachineType::Tt && (stateTestWhen == "scsi" || stateTestWhen == "cdaudio"))) {
+                std::fprintf(stderr, "[save-state-det] --state-test-when needs --machine falcon (scsi, cdaudio: tt too)\n");
                 return 2;
             }
             long n = 0;
@@ -3719,6 +3841,12 @@ int main(int argc, char** argv) {
         return finishPrinter((stateEq && screenEq && resumeEq) ? 0 : 1);
     }
     for (uint32_t a : breakAddrs) machine.cpu.setBreakpoint(a);   // débogueur : breakpoints PC
+    if (!dspBreaks.empty() && !machine.bus.dsp) {
+        std::fprintf(stderr, "--dsp-break: this machine has no DSP56001 (Falcon030 only)\n");
+        return 2;
+    }
+    for (uint16_t a : dspBreaks) machine.dsp.setBreakpoint(a, true);
+    inspectDone.assign(inspectAt.size(), false);
     for (const auto& w : watchSpecs) {                            // débogueur : watchpoints mémoire
         if (!w.range) { machine.cpu.setWatchpoint(w.lo); continue; }
         // Une plage qui reboucle ou sort de l'espace d'adressage de la machine est
@@ -4035,6 +4163,23 @@ int main(int argc, char** argv) {
                 outFail = true;
             }
         }
+        for (size_t k = 0; k < inspectAt.size(); ++k) {
+            if (inspectAt[k].first != frame) continue;
+            inspectDone[k] = true;
+            std::vector<std::string> list = inspectAt[k].second;
+            if (list.size() == 1 && list[0] == "all") list = neost::debugreport::views(machine);
+            for (const auto& v : list) {
+                if (!neost::debugreport::available(machine, v)) {
+                    std::fprintf(stderr, "[headless] --inspect-at: no '%s' view on the %s\n", v.c_str(),
+                                 machineName(machine.machineType()));
+                    outFail = true;
+                    continue;
+                }
+                std::printf("=== %s (frame %d) ===\n%s", v.c_str(), frame,
+                            neost::debugreport::report(machine, v, inspectTranslate).c_str());
+            }
+            std::fflush(stdout);
+        }
         if (buttonAtFrame >= 0 && frame == buttonAtFrame) {
             machine.pressPortButton();
             std::fprintf(stderr, "[headless] cartridge button pressed at frame %d\n", frame);
@@ -4173,6 +4318,15 @@ int main(int argc, char** argv) {
         // s'arrêtant une trame avant l'arrêt annoncé.
         if (soundDump) dumpFrame(); else drainFalconAudio();
         periodicShot(frame + 1);
+        // Point d'arrêt du DSP56001 (--dsp-break) : le DSP est figé AVANT l'instruction, le
+        // 68030 là où le DSP a été rattrapé (cf. Dsp56001.hpp). Les deux états, puis sortie.
+        if (machine.bus.dsp && machine.dsp.breakHit() && !machine.cpu.breakpointHit()) {
+            stoppedEarly = true;
+            std::fprintf(stderr, "[headless] DSP BREAK P:%04X (frame %d)\n%s", machine.dsp.breakHitPc(), frame,
+                         neost::debugreport::report(machine, "dsp").c_str());
+            std::fprintf(stderr, "68030:\n%s", neost::debugreport::report(machine, "cpu").c_str());
+            break;
+        }
         if (machine.cpu.breakpointHit()) {
             const uint32_t bpa = machine.cpu.breakpointHitAddr();
             const bool     isW = machine.cpu.breakpointHitIsWatch();
@@ -4202,6 +4356,15 @@ int main(int argc, char** argv) {
             std::fprintf(stderr, "  PC=%06X SR=%04X\n", pc, machine.cpu.sr());
             for (int r = 0; r < 8; ++r) std::fprintf(stderr, "  D%d=%08X A%d=%08X\n",
                                                      r, machine.cpu.reg(r), r, machine.cpu.reg(8 + r));
+            // 68030 : piles, registres de contrôle et PMMU (le détail : --inspect-at N cpu,mmu,fpu).
+            if (const Cpu68k::Regs030 r3 = machine.cpu.regs030(); r3.cpu030) {
+                std::fprintf(stderr, "  USP=%08X ISP=%08X MSP=%08X VBR=%08X CACR=%08X SFC=%u DFC=%u\n",
+                             r3.usp, r3.isp, r3.msp, r3.vbr, r3.cacr, r3.sfc, r3.dfc);
+                std::fprintf(stderr, "  TC=%08X TT0=%08X TT1=%08X MMUSR=%04X%s\n", r3.tc, r3.tt0, r3.tt1,
+                             r3.mmusr & 0xFFFF, r3.fpu ? "" : " (no FPU)");
+                if (r3.fpu)
+                    std::fprintf(stderr, "  FPCR=%08X FPSR=%08X FPIAR=%08X\n", r3.fpcr, r3.fpsr, r3.fpiar);
+            }
             // Falcon : où en est le DSP à l'arrêt (attente d'un drapeau hôte côté 68030).
             if (machine.bus.dsp) {
                 const Dsp56001& d = *machine.bus.dsp;
@@ -4349,6 +4512,10 @@ int main(int argc, char** argv) {
     }
     std::fprintf(stderr, "[headless] video: %dx%d @ %d Hz\n",
                  machine.shifter.width(), machine.shifter.height(), machine.shifter.refreshHz());
+    // Durée de la trame courante (cycles de l'ordonnanceur à 8 MHz) : les bancs de boucles
+    // chronométrées par VBL (tools/run_bus030_bench.py) en tirent les horloges par tour.
+    std::fprintf(stderr, "[headless] frame length: %lld cycles\n",
+                 (long long)machine.frameCycles());
 
     if (!shotPath.empty()) {
         if (observe::writePpm(shotPath.c_str(), machine.shifter.pixels(),
@@ -4467,6 +4634,11 @@ int main(int argc, char** argv) {
     // --dump-at demandé mais jamais atteint (N >= --frames, ou boucle sortie plus tôt
     // sur --break/--until-pc, ou LEN=0) : sans ce contrôle, aucun fichier n'était écrit,
     // rien n'était dit, et le runner diffiait un dump PÉRIMÉ en croyant l'avoir refait.
+    for (size_t k = 0; k < inspectAt.size(); ++k)
+        if (!inspectDone[k]) {
+            std::fprintf(stderr, "[headless] --inspect-at frame %d never reached\n", inspectAt[k].first);
+            outFail = true;
+        }
     if (dumpAtFrame >= 0 && !dumpDone) {
         std::fprintf(stderr, "[headless] --dump-at frame %d never reached (LEN=%u) — "
                      "no dump written\n", dumpAtFrame, dumpLen);

@@ -69,6 +69,18 @@ struct Bench {
 };
 
 // ---- Cadences : registres → fréquence --------------------------------------------------
+// Octets pairs au-dessus des registres d'adresse du DMA ($8902-$8912) : $00. Lockup lit le
+// compteur par un mot long en $FF8908 et ne tourne sur le fer (4 Mio) qu'avec $00 dans
+// l'octet de poids fort (cf. Crossbar::regRead).
+void testEvenBytes() {
+    Bench b;
+    b.setFrame(0x051460, 0x061460);
+    for (uint32_t a = 0x02; a <= 0x12; a += 2) check("octet pair $89xx du DMA", b.r8(a), 0x00);
+    const uint32_t l = uint32_t(b.r8(0x08)) << 24 | uint32_t(b.r8(0x09)) << 16
+                     | uint32_t(b.r8(0x0a)) << 8 | b.r8(0x0b);
+    check("move.l $ffff8908 : octet fort nul", l >> 24, 0);
+}
+
 void testRates() {
     Crossbar x;
     // [B] Toolkit Sound.7 : cadence = horloge / 256 / (prescale + 1). Comparées aux tables
@@ -423,8 +435,9 @@ void testDspLink() {
     check("SSI : enregistrement fini", b.x.recording(), 0);
 
     // Handshake DMA lecture → DSP : après une demande (PC4), un seul mot passe par demande.
-    // À 25,175 MHz, puis à 32 MHz où Hatari décale de deux bits (constat sur le lecteur
-    // MPEG de nocrew, repris tel quel).
+    // À 25,175 MHz, puis à 32 MHz où le DSP reçoit les mots décalés de deux bits ([D] Hatari,
+    // lecteur MPEG de nocrew) dès que la liaison est établie, le premier mot absorbé ([C]
+    // Lockup, cf. Crossbar::slotDmaPlay).
     for (int clk32 = 0; clk32 < 2; ++clk32) {
         Bench h;
         Dsp56001 d2;
@@ -444,11 +457,18 @@ void testDspLink() {
             d2.runUntil(uint64_t(h.t) * Dsp56001::kCyclesPerBusUnit);
             return int64_t(d2.reg(dsp56k::DSP_REG_A1));
         };
+        // Mot k vu par le DSP : la rampe à 25 MHz ; à 32 MHz (mot k − 1 << 2) | (mot k >> 14),
+        // le mot 0 n'étant jamais livré seul.
+        auto seen = [&](int k) {
+            return clk32 ? uint16_t((word(k - 1) << 2) | (word(k) >> 14)) : word(k);
+        };
         // Avant toute demande le flux est continu (2 mots par trame).
         h.run(200);
         const int64_t a0 = dspA1();
-        const int k0 = int(a0 >> 16) / 2;
-        check("handshake : flux continu avant la demande", a0, int64_t(word(k0)) << 8);
+        int k0 = -1;
+        for (int k = clk32; k < 32 && k0 < 0; ++k)
+            if (a0 == int64_t(seen(k)) << 8) k0 = k;
+        check("handshake : flux continu avant la demande", k0 >= 0, 1);
         check("handshake : plusieurs mots déjà passés", k0 >= 2, 1);
         h.x.dspSsiPlayRequest();               // le DSP réclame un mot (PC4)
         h.run(1200);
@@ -460,14 +480,42 @@ void testDspLink() {
             check("handshake 25 MHz : un seul mot par demande", a1, int64_t(word(k0 + 1)) << 8);
             check("handshake 25 MHz : mot suivant", a2, int64_t(word(k0 + 2)) << 8);
         } else {
-            // Premier mot gaté : (0 << 2) + (mot >> 14) ; second : (précédent << 2) + …
-            const uint16_t s1 = uint16_t(word(k0 + 1) >> 14);
-            const uint16_t s2 = uint16_t((word(k0 + 1) << 2) + (word(k0 + 2) >> 14));
-            check("handshake 32 MHz : décalage de deux bits (1)", a1, int64_t(s1) << 8);
-            check("handshake 32 MHz : décalage de deux bits (2)", a2, int64_t(s2) << 8);
+            check("handshake 32 MHz : décalage de deux bits (1)", a1, int64_t(seen(k0 + 1)) << 8);
+            check("handshake 32 MHz : décalage de deux bits (2)", a2, int64_t(seen(k0 + 2)) << 8);
         }
         // Continu, 1 200 unités de plus auraient vidé la trame (fin à $10040).
         check("handshake : flux tenu", h.counter(), 0x10020);
+    }
+
+    // Seconde lecture sur la liaison décalée (handshake vers le DSP à 32 MHz) restée établie :
+    // elle recommence comme la première, son premier mot remplit le registre. Avant le
+    // 2026-12-05, le DSP recevait d'abord (0 << 2) | (mot 0 >> 14), les zéros de la vidange
+    // de la lecture précédente (cf. Crossbar::startPlay, [F] au-delà de la première lecture).
+    {
+        Bench h;
+        Dsp56001 d2;
+        d2.skipBootstrap();
+        loadCopyProgram(d2);
+        h.x.attachDsp(&d2, [&](int64_t date) { d2.runUntil(uint64_t(date) * Dsp56001::kCyclesPerBusUnit); });
+        for (int i = 0; i < 64; ++i) h.ram[0x10000 + i] = uint8_t(i);
+        const uint16_t b0 = 0xC3A5, b1 = 0x5A3C;
+        h.ram[0x10100] = uint8_t(b0 >> 8); h.ram[0x10101] = uint8_t(b0);
+        for (int i = 2; i < 64; i += 2) { h.ram[0x10100 + i] = uint8_t(b1 >> 8); h.ram[0x10101 + i] = uint8_t(b1); }
+        h.w8(0x35, 1);
+        h.w16(0x30, 0x0084);   // DSP connecté ; DMA 32 MHz, handshake
+        h.w16(0x32, 0x0080);   // réception DSP ← DMA, connectée, handshake
+        h.w8(0x21, 0x40);
+        h.setFrame(0x10000, 0x10040);
+        h.w8(0x01, 0x01);
+        h.run(3000);           // première lecture jouée en entier (flux continu), puis vidange
+        h.setFrame(0x10100, 0x10140);
+        h.x.dspSsiPlayRequest();
+        h.w8(0x01, 0x01);      // seconde lecture, liaison inchangée
+        h.run(4200);
+        d2.runUntil(uint64_t(h.t) * Dsp56001::kCyclesPerBusUnit);
+        const int64_t first = int64_t(uint16_t((b0 << 2) | (b1 >> 14))) << 8;
+        check("handshake 32 MHz : seconde lecture, premier mot = (mot 0 << 2) | (mot 1 >> 14)",
+              int64_t(d2.reg(dsp56k::DSP_REG_A1)), first);
     }
 }
 
@@ -512,6 +560,104 @@ void testDspHandshakeLazy() {
     // par créneau (mesuré : 120 mots ; 0 avant la correction).
     check("handshake paresseux : le DMA avance mot après mot", (c1 - c0) >= 2 * 100, 1);
     check("handshake paresseux : pas plus d'un mot par créneau", (c1 - c0) <= 2 * 124, 1);
+}
+
+// Demande de handshake TENUE : le DSP lève PC4 une seule fois, attend deux mots sans réécrire
+// PCD, puis baisse PC4 (la forme du mixeur de Lockup, Mystic Bytes 2018, P:$26-$31).
+// [B] Toolkit Hardware.29 : la source échantillonne la synchro à la fin de chaque mot et
+// en envoie un autre tant qu'elle est haute. Avant la correction (un mot par écriture,
+// comme Hatari), le second mot n'arrivait jamais : PC restait sur l'attente.
+void testDspHandshakeHeld() {
+    Bench h;
+    Dsp56001 d;
+    d.skipBootstrap();
+    constexpr uint32_t bclrPd4 = 0x0a8000 | 0x25 << 8 | 4;      // bclr #4,x:$ffe5
+    const uint32_t prog[] = {
+        enc::movepImm(0x2c), 0x004000,          // 0 : CRA : WL 16 bits
+        enc::movepImm(0x2d), 0x003000,          // 2 : CRB : TE + RE
+        enc::movepImm(0x23), 0x000010,          // 4 : PCDDR : PC4 en sortie
+        enc::movepImm(0x25), 0x000010,          // 6 : PC4 haut, une seule écriture
+        enc::jclrPp(0x2e, 7), 0x000008,         // 8 : attendre RDF
+        enc::movepReg(false, dsp56k::DSP_REG_A, 0x2f),   // 10 : premier mot
+        enc::jclrPp(0x2e, 7), 0x00000b,         // 11 : attendre RDF, PC4 toujours haut
+        enc::movepReg(false, dsp56k::DSP_REG_B, 0x2f),   // 13 : second mot
+        bclrPd4,                                // 14 : PC4 bas
+        enc::jmp(15),                           // 15 : fin
+    };
+    uint16_t at = 0;
+    for (uint32_t w : prog) d.poke(Dsp56001::P, at++, w);
+    h.x.attachDsp(&d, [&](int64_t date) { d.runUntil(uint64_t(date) * Dsp56001::kCyclesPerBusUnit); });
+    for (int i = 0; i < 0x400; ++i) h.ram[0x10000 + i] = uint8_t(i);
+    h.w8(0x35, 1);
+    h.w16(0x30, 0x0080);   // DSP connecté ; DMA 25 MHz, handshake
+    h.w16(0x32, 0x0080);   // réception DSP ← DMA, connectée, handshake
+    h.w8(0x21, 0x40);
+    h.setFrame(0x10000, 0x10400);
+    h.w8(0x01, 0x01);
+    h.run(4000);
+    d.runUntil(uint64_t(h.t) * Dsp56001::kCyclesPerBusUnit);
+    check("handshake tenu : second mot reçu sans nouvelle écriture de PC4", d.pc(), 15);
+    // PC4 bas : la lecture n'avance plus (au plus un mot de 4 octets, la FIFO mise à part).
+    const uint32_t c0 = h.counter();
+    h.run(12000);
+    check("handshake tenu : flux arrêté une fois PC4 bas", h.counter() - c0 <= 4, 1);
+}
+
+// Liaison DMA → DSP en handshake à 32 MHz, forme de l'initialisation de Lockup (Mystic
+// Bytes 2018, P:$7B42-$7B5C) : PC4 haut, attente, lecture, PC4 bas, deux fois ; le 68030
+// réécrit la matrice APRÈS la demande du DSP. Le DSP doit lire (mot 0 << 2) | (mot 1 >> 14)
+// puis (mot 1 << 2) | (mot 2 >> 14) : le premier mot de la liaison remplit le registre sans
+// être livré ([C] Lockup : premier mot lu = durée du morceau en ticks, $582F, cf.
+// Crossbar::slotDmaPlay). Avant le correctif : $160B (mot 0 brut, matrice réécrite → pas de
+// décalage) puis $0003.
+void testDspHandshakeFirstWord() {
+    for (int rewrite = 0; rewrite < 2; ++rewrite) {
+        Bench h;
+        Dsp56001 d;
+        d.skipBootstrap();
+        constexpr uint32_t bsetPd4 = 0x0a8000 | 0x25 << 8 | 0x20 | 4;   // bset #4,x:$ffe5
+        constexpr uint32_t bclrPd4 = 0x0a8000 | 0x25 << 8 | 4;          // bclr #4,x:$ffe5
+        const uint32_t prog[] = {
+            enc::movepImm(0x2c), 0x004100,          // 0 : CRA : WL 16 bits, deux créneaux
+            enc::movepImm(0x2d), 0x002808,          // 2 : CRB : RE, mode réseau (Lockup)
+            enc::movepImm(0x23), 0x000010,          // 4 : PCDDR : PC4 en sortie
+            bsetPd4,                                // 6 : PC4 haut
+            enc::jclrPp(0x2e, 7), 0x000007,         // 7 : attendre RDF
+            bclrPd4,                                // 9 : PC4 bas
+            enc::movepReg(false, dsp56k::DSP_REG_A, 0x2f),   // 10 : premier mot
+            bsetPd4,                                // 11
+            enc::jclrPp(0x2e, 7), 0x00000c,         // 12
+            bclrPd4,                                // 14
+            enc::movepReg(false, dsp56k::DSP_REG_B, 0x2f),   // 15 : second mot
+            enc::jmp(16),                           // 16 : fin
+        };
+        uint16_t at = 0;
+        for (uint32_t w : prog) d.poke(Dsp56001::P, at++, w);
+        h.x.attachDsp(&d, [&](int64_t date) { d.runUntil(uint64_t(date) * Dsp56001::kCyclesPerBusUnit); });
+        // Les quatre premiers mots du flux de Lockup (data/2e97533c).
+        const uint8_t head[] = {0x16, 0x0b, 0xc0, 0x00, 0x00, 0x00, 0x28, 0x2d};
+        for (int i = 0; i < 0x400; ++i) h.ram[0x10000 + i] = i < 8 ? head[i] : uint8_t(i);
+        h.w8(0x35, 1);
+        h.w16(0x30, 0x0084);   // DSP connecté ; DMA 32 MHz, handshake
+        h.w16(0x32, 0x0080);   // réception DSP ← DMA, connectée, handshake
+        h.w8(0x21, 0x40);
+        h.setFrame(0x10000, 0x10400);
+        if (rewrite) {
+            // Le DSP lève sa demande, puis le 68030 réécrit la matrice et lance la lecture.
+            d.runUntil(200);
+            h.w16(0x32, 0x0080);
+        }
+        h.w8(0x01, 0x01);
+        h.run(4000);
+        d.runUntil(uint64_t(h.t) * Dsp56001::kCyclesPerBusUnit);
+        const char* l1 = rewrite ? "handshake 32 MHz, matrice réécrite : premier mot = (w0 << 2) | (w1 >> 14)"
+                                 : "handshake 32 MHz : premier mot = (w0 << 2) | (w1 >> 14)";
+        const char* l2 = rewrite ? "handshake 32 MHz, matrice réécrite : second mot = (w1 << 2) | (w2 >> 14)"
+                                 : "handshake 32 MHz : second mot = (w1 << 2) | (w2 >> 14)";
+        check(l1, int64_t(d.reg(dsp56k::DSP_REG_A1)), int64_t(0x582F) << 8);
+        check(l2, int64_t(d.reg(dsp56k::DSP_REG_B1)), 0);
+        check("handshake 32 MHz : programme fini", d.pc(), 16);
+    }
 }
 
 // Émission chargée au début du créneau, sous une longue interruption de réception. Mode
@@ -621,6 +767,49 @@ void testSsiEightSlots() {
     }
 }
 
+// Créneau désactivé : l'interruption d'émission écrit TSR au lieu de TX à chaque créneau.
+// [B] UM § 11.3.2.3.13 : STD en haute impédance pendant le créneau ; [B] schéma rév. A f. 8 :
+// STD tiré à la masse (RP3) : la matrice enregistre des zéros. Avant le correctif (TSR ne
+// faisait qu'effacer TDE, comme Hatari), le dernier TX ($1234) était réémis à chaque créneau.
+void testSsiDisabledSlot() {
+    Bench b;
+    Dsp56001 d;
+    d.skipBootstrap();
+    auto put = [&](uint16_t at, std::initializer_list<uint32_t> ws) {
+        for (uint32_t w : ws) d.poke(Dsp56001::P, at++, w);
+    };
+    put(0x00, {0x0c0050});
+    put(0x10, {enc::movepImm(0x2e), 0x000000});              // TX vide : movep #0,x:TSR
+    put(0x50, {enc::movepImm(0x21), 0x0001f8,                // PCC : SSI
+               enc::movepImm(0x2c), 0x004100,                // CRA : 16 bits, 2 créneaux
+               enc::movepImm(0x2f), 0x123400,                // TX = $1234
+               enc::movepImm(0x2d), 0x005800,                // CRB : TIE, TE, mode réseau
+               enc::movepImm(0x3f), 0x003000,                // IPR : SSI au niveau 2
+               0x00fcb8, enc::jmp(0x5d)});
+    b.x.attachDsp(&d, [&](int64_t date) { d.runUntil(uint64_t(date) * Dsp56001::kCyclesPerBusUnit); });
+    b.w8(0x35, 1);
+    b.w16(0x30, 0x00d0);   // DSP : connecté, 32 MHz, sans handshake
+    b.w16(0x32, 0x0003);   // DMA enregistrement ← DSP, sans handshake
+    b.w8(0x21, 0x40);
+    b.setFrame(0x10000, 0x10400, true);
+    b.w8(0x01, 0x90);
+    b.run(1000 + 40 * 128);
+    auto rec = [&](int i) { return b.ram[0x10000 + 2 * i] << 8 | b.ram[0x10001 + 2 * i]; };
+    int n1234 = 0, other = 0;
+    for (int i = 0; i < 60; ++i) {
+        if (rec(i) == 0x1234) ++n1234;
+        else if (rec(i) != 0) ++other;
+    }
+    // Un créneau dont l'interruption n'a pas écrit TSR à temps réémet TX (dépassement, [B] UM
+    // § 11.3.2.3.5) : quelques $1234 restent possibles, la plupart des mots sont à zéro.
+    check("SSI : créneaux désactivés (TSR) enregistrés à zéro", n1234 <= 12 && other == 0, 1);
+    if (n1234 > 12 || other) {
+        std::printf("    ");
+        for (int i = 0; i < 16; ++i) std::printf(" %04x", rec(i));
+        std::printf("\n");
+    }
+}
+
 // ---- Registres, décodage, microwire, reset du codec ---------------------------------------
 void testRegisters() {
     Bench b;
@@ -631,7 +820,7 @@ void testRegisters() {
     check("décodage $8944 (bus error)", Crossbar::decodes(0xff8944), 0);
     check("reset $8900", b.r8(0x00), 0x05);
     check("reset $893C", b.r8(0x3c) << 8 | b.r8(0x3d), 0x2401);
-    check("octet pair $8902", b.r8(0x02), 0xff);
+    check("octet pair $8902 (cf. testEvenBytes)", b.r8(0x02), 0x00);
     b.w8(0x22, 0x12); b.w8(0x23, 0x34);
     check("microwire $8922 relu 0", b.r8(0x22) | b.r8(0x23), 0);
     b.t = 100;
@@ -883,6 +1072,7 @@ void testAdcPsgRecord() {
 
 int testCrossbar() {
     g_failures = 0;
+    testEvenBytes();
     testRates();
     testPlay16();
     testPlay8();
@@ -890,6 +1080,9 @@ int testCrossbar() {
     testRecord();
     testDspLink();
     testDspHandshakeLazy();
+    testDspHandshakeHeld();
+    testDspHandshakeFirstWord();
+    testSsiDisabledSlot();
     testSsiTightSlot();
     testSsiEightSlots();
     testRegisters();

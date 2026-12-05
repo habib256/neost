@@ -7,7 +7,7 @@ rémanence) sur un contexte OpenGL sans fenêtre (moderngl), deux fois :
     GLSL 4.10 (spirv-cross), avec la sémantique slang (tailles vec4, MVP, alias,
     <alias>Feedback, FrameCount) ;
   · GLSL : le fichier .glsl tel que le pilote « gl » le compile (#version
-    réécrite, #define VERTEX/FRAGMENT, PARAMETER_UNIFORM, <alias>_ALIAS), avec
+    du contexte, #define VERTEX/FRAGMENT, PARAMETER_UNIFORM, <alias>_ALIAS), avec
     sa sémantique (InputSize/TextureSize, textures en puissance de deux comme
     gl2.c, FeedbackTexture).
 Puis compare les deux images finales : c'est la preuve que la transposition de
@@ -250,8 +250,8 @@ def render_slang(ctx, preset, frames, src_img, viewport, params, tmp):
 # -------------------------------------------------------------------- GLSL -------
 def glsl_program(ctx, path, aliases):
     text = path.read_text()
-    assert text.startswith("#version 130\n"), path
-    body = text[len("#version 130"):]
+    assert not re.search(r"^\s*#\s*version", text, re.M), path   # RetroArch pose celle du contexte
+    body = "\n" + text
     progs = {}
     for stage in ("VERTEX", "FRAGMENT"):
         defines = f"#define {stage}\n#define PARAMETER_UNIFORM\n" + "".join(f"#define {a}_ALIAS\n" for a in aliases)

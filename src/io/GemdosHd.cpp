@@ -7,9 +7,8 @@
 //     chemins « mode test sans TOS » sont omis ;
 //   - partitions ACSI prises en compte pour décaler un dossier simple ;
 //     contrôleurs SCSI/IDE hors des machines supportées ;
-//   - autostart INF porté sans la surcharge de résolution à la demande (#E recopiée
-//     telle quelle, sauf le mode de démarrage du Falcon sous TOS 4) ; pas de symboles
-//     debug ;
+//   - autostart INF porté sans la surcharge de résolution (#E recopiée telle
+//     quelle) ; pas de symboles debug ;
 //   - conversion de jeu de caractères et write-protect désactivées par défaut.
 //  La LOGIQUE de redirection (chemins, handles, DTA, Pexec) est portée 1:1.
 //
@@ -1984,7 +1983,12 @@ bool GemdosHd::gemRead(uint32_t p) {
 
     // Taille négative : −1 sous TOS 1.x-3.x (banc A/B), 0 sous EmuTOS, qui la compare
     // en signé au reste du fichier ([C] EmuTOS fsio.c ixread @ 5679730f ; exécuté).
+    // TOS 4.0x la lit NON signée : Fread(h, -1, buf) lit jusqu'à la fin du fichier ([C] TOS
+    // 4.04 exécuté sur une disquette, son propre GEMDOS rend la taille du fichier : banc
+    // run_falcon_demos.py, cas tos4-fread-all ; [D] Hatari gemdos.c:2369-2403 @ 36a8acf0,
+    // même lecture). Delta (Lineout) charge ainsi ses modules.
     if (bus_.tosVersion < 0x400 && (size & 0x80000000) && !romIsEmuTos()) { setD0(cpu_, -1); return true; }
+    const bool signedSize = romIsEmuTos();
 
     FILE* fp = fileHandles_[handle].fp;
     off_t cur = ftello(fp);
@@ -1992,7 +1996,7 @@ bool GemdosHd::gemRead(uint32_t p) {
     off_t fsize = ftello(fp);
     if (fsize == -1 || fseeko(fp, cur, SEEK_SET) != 0) { setD0(cpu_, GEMDOS_E_SEEK); return true; }
     off_t left = fsize - cur;
-    if ((int32_t)size <= 0 || left <= 0) { setD0(cpu_, 0); return true; }
+    if (size == 0 || (signedSize && (int32_t)size < 0) || left <= 0) { setD0(cpu_, 0); return true; }
     if (size > (uint32_t)left) size = (uint32_t)left;
     if (!checkArea(addr, size, false)) { setD0(cpu_, GEMDOS_ERANGE); return true; }
 
@@ -2831,7 +2835,7 @@ bool GemdosHd::giveBlockToChild(uint32_t start, uint32_t parent, uint32_t child)
 }
 
 // -----------------------------------------------------------------------------
-//  Autostart : INF virtuel (port de Hatari inffile.c ; #E : cf. createInfOverride)
+//  Autostart : INF virtuel (port de Hatari inffile.c, sans la surcharge #E)
 // -----------------------------------------------------------------------------
 // INF par défaut de chaque famille de TOS, recopiés d'inffile.c (les espaces de
 // fin de ligne comptent pour l'analyseur du TOS). TOS 1.04 ne marche qu'avec SON
@@ -3035,6 +3039,39 @@ void GemdosHd::clearInfOverride() {
     infCloses_ = 0;
 }
 
+// Ligne #E d'un NEWDESK.INF de TOS 4 : « #E 18 03 00 06 00 82 … » ; les 5ᵉ et 6ᵉ valeurs
+// portent le mot Vsetmode du bureau. [C] TOS 4.04 : INF de la ROM en $E597DE ; le bureau
+// suit ce mot (exécuté sous NeoST, voir docs/FALCON_BRINGUP.md). Les autres valeurs sont
+// gardées ; une ligne trop courte est complétée de zéros.
+static std::string setDeskMode(const std::string& inf, uint16_t mode) {
+    size_t pos = 0;
+    while (pos < inf.size()) {
+        const size_t eol = inf.find_first_of("\r\n", pos);
+        const size_t end = eol == std::string::npos ? inf.size() : eol;
+        if (end - pos >= 2 && inf[pos] == '#' && inf[pos + 1] == 'E') {
+            std::vector<std::string> values;
+            size_t i = pos + 2;
+            while (i < end) {
+                while (i < end && inf[i] == ' ') ++i;
+                size_t j = i;
+                while (j < end && inf[j] != ' ') ++j;
+                if (j > i) values.emplace_back(inf, i, j - i);
+                i = j;
+            }
+            while (values.size() < 6) values.emplace_back("00");
+            char hex[3];
+            std::snprintf(hex, sizeof hex, "%02X", mode >> 8);  values[4] = hex;
+            std::snprintf(hex, sizeof hex, "%02X", mode & 0xFF); values[5] = hex;
+            std::string line = "#E";
+            for (const auto& v : values) line += " " + v;
+            line += " ";
+            return inf.substr(0, pos) + line + inf.substr(end);
+        }
+        pos = eol == std::string::npos ? inf.size() : eol + 1;
+    }
+    return inf;
+}
+
 void GemdosHd::createInfOverride() {
     clearInfOverride();
     if (autoPrg_.empty() || (autoFilter_ && !autoFilter_(autoPrg_))) return;
@@ -3051,17 +3088,32 @@ void GemdosHd::createInfOverride() {
     else if (tos >= 0x200 && tos != 0x300)  { infName_ = "NEWDESK.INF"; contents = kNewdeskInf; }
     else                                    { infName_ = "DESKTOP.INF"; contents = kDesktopInf; }
 
-    // INF existant modifiable seulement sur un C: GEMDOS de boot (get_inf_file).
+    // INF de l'utilisateur : sur le C: GEMDOS de boot (get_inf_file d'Hatari), ou, à
+    // défaut, à la racine du lecteur GEMDOS du programme lancé, qui sera son lecteur
+    // courant, sous TOS 4 seulement (les ST gardent le comportement de Hatari). Ce second
+    // cas couvre le Falcon sans pilote de disque dur : le TOS démarre
+    // de A: (_bootdev = 0), mais le dossier hôte porte le NEWDESK.INF que la démo attend
+    // (Cycedelic Knockout veut un bureau en mode Falcon). Sur le fer, ce même INF serait
+    // lu depuis le disque de boot ; ici il sert de base à l'INF virtuel, que le bureau lit
+    // quel que soit le lecteur demandé (gemOpen).
     std::string inf;
-    if (bootC) {
-        std::string host; createHostFileName(2, "C:\\" + infName_, host);
+    int infDrive = bootC ? 2 : -1;
+    if (infDrive < 0 && tos >= 0x400 && !emuTos && autoPrg_.size() > 2 && autoPrg_[1] == ':') {
+        const int d = std::toupper(static_cast<unsigned char>(autoPrg_[0])) - 'A';
+        if (d >= 2 && d < 26 && isDriveEmulated(d)) infDrive = d;
+    }
+    if (infDrive >= 0) {
+        std::string host;
+        createHostFileName(infDrive, std::string(1, char('A' + infDrive)) + ":\\" + infName_, host);
         if (FILE* f = std::fopen(host.c_str(), "rb")) {
             char buf[4096]; size_t n;
             while ((n = std::fread(buf, 1, sizeof buf, f)) > 0) inf.append(buf, n);
             std::fclose(f);
+            if (!inf.empty())
+                neost::log::err("[gemdos] autostart: %c:\\%s of the host folder used as the INF base\n",
+                                'A' + infDrive, infName_.c_str());
         }
     }
-    const bool builtin = inf.empty();
     if (inf.empty()) {
         // get_builtin_inf : fenêtre du lecteur de boot avant la première ligne #W.
         inf = contents;
@@ -3077,39 +3129,21 @@ void GemdosHd::createInfOverride() {
         }
     }
 
-    // Falcon sous TOS 4 : résolution du bureau. L'INF intégré de Hatari porte un #E en ST basse
-    // (« 01 00 06 00 82 »), qui ferait démarrer le bureau en 320 × 200 quel que soit le mode
-    // de démarrage : un programme GEM qui exige 640 points (EPlay 1.69) refuse alors de
-    // partir. Hatari réécrit ces champs quand une résolution est demandée ([D] inffile.c:
-    // 805-835 et 966-985 @ a03cd7c3, write_reso_tos4 : 2ᵉ, 5ᵉ et 6ᵉ valeurs, « %02X 00 06
-    // %02X %02X ») ; ses paires des 5ᵉ et 6ᵉ valeurs sont le mot de Vsetmode (VGA ST basse
-    // $0192, RVB ST haute $0188, VGA 640 × 480 × 16 $001A). NeoST y met le mode de
-    // démarrage de la NVRAM (octets 28-29, cf. FalconNvram) : le bureau s'ouvre dans le mode
-    // que TOS a pris au démarrage. Seulement pour l'INF intégré : un NEWDESK.INF de
-    // l'utilisateur garde son #E.
-    // 2ᵉ valeur : [D] la table de write_reso_tos4 là où elle a le mode ; [F] ailleurs, par
-    // la profondeur (ST : 1, 2, 3 ; 16 couleurs en 80 colonnes : 4 en VGA, 3 en RVB ;
-    // 256 couleurs et True Color : 6, 3 en 80 colonnes). Le sens de cette valeur pour le
-    // bureau de TOS 4.04 n'est pas établi ; une lecture du code du bureau dans la ROM le
-    // trancherait.
-    std::string eFields;
-    if (builtin && !emuTos && tos >= 0x400 && bus_.machine == MachineType::Falcon) {
-        const uint8_t hi = bus_.falconNvram().byte(28), lo = bus_.falconNvram().byte(29);
-        const unsigned bpp = lo & 7;
-        const bool col80 = lo & 0x08, vga = lo & 0x10, st = lo & 0x80;
-        unsigned rez;
-        if (st) rez = bpp == 0 ? 3 : bpp == 1 ? 2 : 1;
-        else if (bpp == 2) rez = col80 ? (vga ? 4 : 3) : 1;
-        else if (bpp >= 3) rez = col80 ? 3 : 6;
-        else rez = 3;
-        char buf[32];
-        std::snprintf(buf, sizeof buf, "%02X 00 06 %02X %02X", rez, hi, lo);
-        eFields = buf;
-    }
+    // Falcon sous TOS 4 : #E de l'INF intégré recopié tel quel, bureau en ST basse ($0082).
+    // C'est ce que fait TOS 4.04 sans NEWDESK.INF ([C] INF de la ROM en $E597DE,
+    // « #E 18 03 00 06 00 82 » ; exécuté : NVRAM à 640 × 480 sur VGA ou 640 × 400 sur RGB →
+    // bureau en ST basse, bit PAL du mode courant gardé). Le mode de démarrage de la NVRAM
+    // n'y entre pas (il l'avait fait du 2026-12-04, 1ee68297, à tort). Un programme GEM qui
+    // exige 640 points (EPlay 1.69) part, comme sur le fer, d'un NEWDESK.INF qui le demande.
+    // [F] 2ᵉ valeur : 01 chez Hatari (repris), 03 dans la ROM ; son sens pour le bureau de
+    // TOS 4.04 n'est pas établi, le bureau obtenu est le même (ST basse).
+
+    // --desk-mode (TOS 4, hors EmuTOS) : mot Vsetmode posé aux 5ᵉ et 6ᵉ valeurs de #E, celles
+    // que le bureau de TOS 4.04 suit (setDeskMode, plus haut).
+    if (deskMode_ >= 0 && tos >= 0x400 && !emuTos) inf = setDeskMode(inf, uint16_t(deskMode_));
 
     // write_inf_file : première ligne #Z remplacée (les suivantes sautées), ou
-    // insérée juste avant #E ; #E recopiée telle quelle, sauf la résolution du Falcon
-    // (ci-dessus).
+    // insérée juste avant #E ; #E recopiée telle quelle.
     const std::string ext = autoPrg_.size() > 4 ? autoPrg_.substr(autoPrg_.size() - 4) : autoPrg_;
     const std::string zline = std::string(ext == ".TTP" || ext == ".TOS" ? "#Z 00 " : "#Z 01 ")
                             + autoPrg_ + "@ \r\n";
@@ -3128,9 +3162,6 @@ void GemdosHd::createInfOverride() {
             if (!sawE && tag && inf[pos + 1] == 'E') {
                 if (!wroteZ) { out += zline; wroteZ = true; }
                 sawE = true;
-                // « #E 18 » puis les 14 caractères de la résolution ([D] TOS4_RES_OFFSET).
-                if (!eFields.empty() && line.size() >= 6 + eFields.size())
-                    line.replace(6, eFields.size(), eFields);
             }
             out += line;
         }

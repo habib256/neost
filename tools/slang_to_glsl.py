@@ -22,7 +22,8 @@ Ce que la transposition traduit, et pourquoi :
     reçoit feedback_pass ;
   · fwidth : GLSL ES 1.00 l'obtient par GL_OES_standard_derivatives. Sans
     l'extension, il vaut 0 : bords francs, lignes et masque sans anticrénelage ;
-  · uint et littéraux « 0u » : absents de GLSL ES 1.00, ramenés à int.
+  · uint et littéraux « 0u » : absents de GLSL ES 1.00, ramenés à int ;
+  · aucune ligne #version : RetroArch pose celle du contexte (GL 2.1 de macOS compris).
 
   python3 tools/slang_to_glsl.py           # (ré)écrit shaders_glsl/ et presets/*/*.glslp
   python3 tools/slang_to_glsl.py --check   # échoue si un fichier généré n'est pas à jour
@@ -186,8 +187,12 @@ def translate_pass(p, alias, feedback_alias, aliases, rel_src):
     if unknown:
         raise SystemExit(f"{p.path}: no GLSL mapping for {sorted(unknown)}")
 
-    out = ["#version 130", "",
-           f"// GÉNÉRÉ par {TOOL} depuis shaders_slang/{rel_src} : ne pas éditer à la main.",
+    # Pas de « #version » : RetroArch choisit celui du contexte (aucun en GL 2.1, ce qui vaut
+    # 1.10 ; 1.40 et plus en profil core ; 1.00 ou 3.00 ES). Un « #version 130 » écrit ici
+    # était refusé par le contexte GL 2.1 de macOS (« version '130' is not supported », repli
+    # sur le shader de base ; RetroArch 1.22.2, 2026-12-05). Le texte compile sous 1.10, 1.20,
+    # 1.30, 1.40, 1.50, 3.30, ES 1.00 et ES 3.00 (glslangValidator, recette au CHANGELOG).
+    out = [f"// GÉNÉRÉ par {TOOL} depuis shaders_slang/{rel_src} : ne pas éditer à la main.",
            "// Format GLSL de libretro (pilote gl/GLES de RetroArch) ; la source est la passe slang."]
     # En-tête commun : commentaires et réglages, au niveau du fichier.
     head, shared_code = [], []

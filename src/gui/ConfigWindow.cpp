@@ -346,6 +346,26 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
             ImGui::RadioButton("None", &ui.pendTtRamMiB, 0);
             ImGui::RadioButton("4 MB##tt", &ui.pendTtRamMiB, 4);
             ImGui::RadioButton("16 MB##tt", &ui.pendTtRamMiB, 16);
+            // Au-delà de 16 Mio : cartes de tiers (Machine::setTtRamSize, notice Storm).
+            // Elegant Machinery (Evolution) en exige plus de 16 (CASE_STUDIES.md). Jusqu'à
+            // 1 024 Mio comme --tt-ram ; une autre taille de neost.cfg (tout multiple de 4 Mio)
+            // garde son bouton, pour ne pas être remplacée en silence.
+            static const int kTtSizes[] = {32, 64, 128, 256, 512, 1024};
+            bool listed = ui.pendTtRamMiB == 0 || ui.pendTtRamMiB == 4 || ui.pendTtRamMiB == 16;
+            for (int mib : kTtSizes) {
+                char label[32];
+                std::snprintf(label, sizeof label, "%d MB##tt", mib);
+                ImGui::RadioButton(label, &ui.pendTtRamMiB, mib);
+                listed = listed || ui.pendTtRamMiB == mib;
+            }
+            if (!listed) {
+                char label[48];
+                std::snprintf(label, sizeof label, "%d MB (neost.cfg)##tt", ui.pendTtRamMiB);
+                ImGui::RadioButton(label, true);
+            }
+            ImGui::TextDisabled("Atari boards: 4 or 16 MB. 32 to 1024 MB: third-party boards.");
+            if (ui.pendTtRamMiB > 256)
+                ImGui::TextDisabled("Host memory and save states carry the whole TT-RAM.");
             // Lecteur de disquette : HD 1,44 Mo avec l'AJAX (défaut) ou DD 720 Ko des
             // premiers TT (docs/TT_BRINGUP.md, « Lecteur de disquette DD ou HD »).
             ImGui::Separator();

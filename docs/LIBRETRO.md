@@ -46,14 +46,21 @@ disques durs est admise ; `.scsi` y demande le TT et `.ide` le Falcon en machine
 Cas `scsi_targets` et `falcon_ide` de `tools/run_libretro.py` (EmuTOS 512 Kio,
 `roms/etos512us.img`, versionnée).
 
-**Disque compact : `.iso`** (2026-12-04). Une image ISO 9660 (blocs de 2 048 octets) va au
+**Disque compact : `.iso` ou `.cue`** (2026-12-04). Une image ISO 9660 (blocs de 2 048 octets)
+ou une feuille `.cue` (pistes de données et audio, FALCON_BRINGUP.md « Audio CD ») va au
 lecteur de CD-ROM SCSI, sur l'ID 6 que les `CONFIG.SYS` de MetaDOS donnent en exemple
-(`Y:14`) ; elle se lit sans copie, le lecteur n'écrivant jamais. Seule, elle demande le
-Falcon030 en machine automatique, la machine des titres sur CD-ROM ; dans une liste `.m3u`,
-la machine suit les disques durs (`.scsi` : TT, `.ide` : Falcon), montés avant le lecteur.
-Un seul lecteur : une seconde image de la liste est laissée de côté, avec un message ; Disc
-Control ne change pas encore de disque compact (TODO). Un ST imposé refuse l'image. L'état
-porte l'identité du disque du lecteur. Cas `cdrom_iso` de `tools/run_libretro.py`.
+(`Y:14`) ; elle se lit sans copie, le lecteur n'écrivant jamais. Sur le Falcon030, l'option
+`neost_cd_drive` (« IDE (ATAPI) ») le met en ATAPI sur la première unité IDE libre ; il faut
+alors un pilote ATAPI. Seule, l'image demande le Falcon030 en machine automatique, la machine
+des titres sur CD-ROM. Dans une liste `.m3u`, la machine suit les disques durs (`.scsi` : TT,
+`.ide` : Falcon), montés avant le lecteur. Le premier disque compact de la liste est dans le
+lecteur ; tous sont des entrées « CD-ROM: » de Disc Control, après les disquettes. Ouvrir le
+tiroir sur un disque compact ne l'éjecte pas. Le refermer sur un autre le change, avec
+l'unit attention ; un tiroir verrouillé par l'Atari refuse. L'état porte l'identité du
+disque. Un état pris avec un autre disque de la liste se reprend : le core remet ce disque.
+Le son du lecteur suit l'option `neost_cd_audio` (sortie ligne mêlée, prise micro du Falcon,
+rien). Un ST imposé refuse l'image. Cas `cdrom_iso` et `cdrom_disc_control` de
+`tools/run_libretro.py`.
 
 Le Falcon030 se choisit par l'option de machine, ou par un contenu `.ide`. Ses options
 propres sont le moniteur couleur, le coprocesseur et la sortie écoutée (*Falcon030 sound
@@ -325,8 +332,14 @@ Lots du 2026-12-02 et du 2026-12-03 (banc `tools/run_libretro.py` : 86 cas) :
   - `set_initial_image`, offert et refusant, faisait afficher « Failed to set initial disc
     index » au démarrage d'un contenu sans disquette (cas `disk_control_initial`).
 
-  Le pilote « gl » de macOS s'arrête à GLSL 1.20 et refuse les `.glslp` (`#version 130`) : il
-  retombe sur son shader de base. Sous macOS, `glcore`, Vulkan ou Metal lisent le slang.
+  Le pilote « gl » de macOS s'arrête à GLSL 1.20 et refusait les `.glslp` (`#version 130`) : il
+  retombait sur son shader de base (revu le 2026-12-05, RetroArch 1.22.2). Les passes n'ont
+  plus de ligne `#version` : RetroArch n'en pose aucune en contexte ancien (GLSL 1.10), celle
+  du contexte en profil core ; effet à l'écran pas encore revu. Contrepartie : sous GLES, même
+  GLES 3, les passes compilent désormais en ES 1.00 (sans `#version`, `gl_glsl_compile_shader`
+  ne pose rien ; avec `#version 130`, il posait `300 es`) ; `fwidth` y dépend alors de
+  `GL_OES_standard_derivatives`, sans quoi l'anticrénelage des bords, des lignes et du masque
+  tombe. Sous macOS, `glcore`, Vulkan ou Metal lisent le slang.
 - **Campagne de compatibilité du 2026-12-03** : même score avant et après les lots (53
   jeux, 13 autres, 8 bureaux, 7 noirs sur 81 sous TOS Atari). Chaque écran hors jeu a été
   relu : trainers en attente d'une touche, disquettes de données, Epic qui demande son
@@ -531,7 +544,8 @@ D'où le plan des shaders :
 - **Le GLSL du pilote « gl »** (2026-12-03) : `tools/slang_to_glsl.py` génère
   `shaders_glsl/neost/` et `presets/NeoST/NeoST.glslp` depuis les passes slang, seule
   source. `tools/check_glsl.py` contrôle que le généré est à jour et le compile (ES 1.00
-  avec les limites de son annexe A, ES 3.00, 1.20, 1.30) ; `tools/render_shaders.py
+  avec les limites de son annexe A, ES 3.00, 1.10, 1.20, 1.30, 1.50 ; sans ligne `#version`
+  depuis le 2026-12-05) ; `tools/render_shaders.py
   --compare` rend chaque préréglage hors écran par les deux chemins et compare les images
   (seules des bascules isolées du masque sont admises, au plus 1 pixel pour 10 000). Non
   vérifié : un vrai RetroArch, un vrai pilote GLES (la branche GLES 2 n'est que compilée),

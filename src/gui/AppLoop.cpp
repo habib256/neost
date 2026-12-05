@@ -130,6 +130,7 @@ struct Frame {
     std::array<std::string, 2> reqIdeOrder;       // Falcon : ordre des octets imposé
     std::array<CdRequest, 2> reqIdeCd;            // Falcon : lecteurs ATAPI
     CdRequest reqScsiCd;                          // TT et Falcon : lecteur SCSI
+    std::string reqCdAudio;                       // son des lecteurs de CD
     std::string reqFalconMonitor;                 // Falcon : vga, rgb, tv ou mono
     // Chrome du bureau : posés par une barre, lus par la suivante.
     bool  color = false;
@@ -397,6 +398,7 @@ static void runDueFrames(App& A) {
     // posée au bureau puis emportée par Ctrl+Alt+F gèlerait la borne pour de bon.
     if (A.kiosk && A.dbgPaused) {
         machine.cpu.clearBreakpointHit();   // skip-once : l'instruction du point d'arrêt passe
+        if (machine.bus.dsp) machine.dsp.resumeFromBreak();
         A.dbgPaused = false;
         A.dbgStepFrame = A.dbgStepInstr = false;
     }
@@ -407,6 +409,7 @@ static void runDueFrames(App& A) {
         if (A.dbgPaused && A.dbgStepFrame) {
             A.dbgStepFrame = false;
             machine.cpu.clearBreakpointHit();
+            if (machine.bus.dsp) machine.dsp.resumeFromBreak();
             machine.runFrame();
             audio.produceFrame(machine.frameCycles(), machine.sched.now());
         }
@@ -544,17 +547,19 @@ static void runDueFrames(App& A) {
             emuNext += std::chrono::nanoseconds(
                 neost::pacing::frameNanos(machine.frameCycles()));   // A28 : Pacing.hpp
             ++ran;
-            if (machine.cpu.breakpointHit()) {
+            if (machine.debugBreakHit()) {   // 68000/68030, ou DSP56001 (Falcon)
                 if (A.kiosk) {
                     // Borne : les points d'arrêt sont ignorés (cf. ci-dessus) — on
                     // repart aussitôt, la trame interrompue reprend à l'appel suivant.
                     machine.cpu.clearBreakpointHit();
+                    if (machine.bus.dsp) machine.dsp.resumeFromBreak();
                 } else {
                     // Débogueur : auto-pause, et la fenêtre qui permet de reprendre
                     // revient au premier plan — fermée, la pause était un écran figé
                     // et muet sans explication.
                     A.dbgPaused = true;
                     A.showDbg = true;
+                    if (machine.bus.dsp && machine.dsp.breakHit()) A.showChips = true;   // onglet DSP56001
                     break;
                 }
             }
@@ -809,6 +814,7 @@ static void drawMenuBar(App& A, Frame& F) {
             ImGui::MenuItem(ICON_FA_KEYBOARD " Keyboard",     nullptr, &A.showKbd);
             ImGui::MenuItem(ICON_FA_BUG " Debugger",        nullptr, &A.showDbg);
             ImGui::MenuItem(ICON_FA_PALETTE " Bitmap explorer", nullptr, &A.showBitmap);
+            ImGui::MenuItem(ICON_FA_MICROCHIP " Chips", nullptr, &A.showChips);
             ImGui::MenuItem(ICON_FA_FIRE " Memory Heatmap", nullptr, &A.showHeat);
             ImGui::EndMenu();
         }
@@ -961,9 +967,12 @@ static void drawStatusBar(App& A, Frame& F) {
             : std::string("Emulated machine model");
         // RAM : la taille RÉELLEMENT installée (pas une liste de noms de cfg.mem,
         // qui retombait sur « 4 MB » pour toute valeur inconnue — 2176k, 2560k).
-        const std::string ram = ramDisplayName(machine.bus.ram.size());
+        // TT : la TT-RAM s'y ajoute (« 2 MB + 32 MB TT ») ; la barre ne disait que la ST-RAM.
+        std::string ram = ramDisplayName(machine.bus.ram.size());
+        if (!machine.bus.ttRam.empty())
+            ram += " + " + std::to_string(machine.bus.ttRam.size() >> 20) + " MB TT";
         seg(mdl, kCfgMachine, mdlTip.c_str(), mdlForced);
-        seg(ram, kCfgMem,     "Installed ST-RAM");
+        seg(ram, kCfgMem,     machine.bus.ttRam.empty() ? "Installed ST-RAM" : "Installed ST-RAM + TT-RAM");
         seg(fs::path(cfg.rom).stem().string(), kCfgRom, "TOS image in ROM");
         // Le balayage est DÉDUIT de la ROM ; on le signale en orange en 60 Hz, la
         // configuration qui déchire les démos européennes.
@@ -1142,6 +1151,7 @@ static void consumeStorageRequests(App& A, Frame& F) {
         if (cfgUi.reqIdeCd[unit].pending()) { F.reqIdeCd[unit] = cfgUi.reqIdeCd[unit]; cfgUi.reqIdeCd[unit] = {}; }
     }
     if (cfgUi.reqScsiCd.pending()) { F.reqScsiCd = cfgUi.reqScsiCd; cfgUi.reqScsiCd = {}; }
+    if (!cfgUi.reqCdAudio.empty()) F.reqCdAudio.swap(cfgUi.reqCdAudio);
     if (!cfgUi.reqFalconMonitor.empty()) F.reqFalconMonitor.swap(cfgUi.reqFalconMonitor);
     if (cfgUi.reqEjectCart)   { reqEjectCart   = true; cfgUi.reqEjectCart = false; }
     if (cfgUi.reqEjectGemdos) { reqEjectGemdos = true; cfgUi.reqEjectGemdos = false; }
@@ -1738,6 +1748,7 @@ static void drawSideWindows(App& A, Frame& F) {
     else            keyboardWindowReleaseAll(machine);   // fenêtre masquée : rien d'enfoncé
     if (A.showDbg)  drawDebugger(A, machine);
     if (A.showBitmap) drawBitmapExplorer(A, machine);
+    if (A.showChips) drawChipsWindow(A, machine);
     drawHeatMapWindow(A, machine);       // rend la main aussitôt si fermée (cf. heatMapWindowSync)
     if (A.showCrt) {                     // fenêtre de réglages CRT
         bool crtChanged = false;
@@ -2703,7 +2714,7 @@ static void consumeMediaRequests(App& A, Frame& F) {
             else if (change(A.resolvePath(r.insert), false)) {
                 key = r.insert; saveConfig(A, exeDir, cfg, &machine);
                 std::fprintf(stderr, "[disk] CD-ROM disc inserted: %s\n", r.insert.c_str());
-            } else cdMsg("Unreadable ISO image (ISO 9660, 2048-byte blocks)");
+            } else cdMsg("Unreadable disc image (.iso of 2048-byte blocks, or .cue sheet)");
         }
         if (r.eject) {
             if (change(std::string(), r.force)) {
@@ -2767,6 +2778,14 @@ static void consumeMediaRequests(App& A, Frame& F) {
                      [&](const std::string& iso, bool force) { return machine.changeScsiCdRom(iso, force); },
                      scsi.cdRom());
         r = {};
+    }
+    // Son des lecteurs (cd_audio=) : configuration de l'hôte, appliquée à chaud.
+    if (!F.reqCdAudio.empty()) {
+        cfg.cdAudio = F.reqCdAudio;
+        machine.setCdAudioRoute(Machine::cdAudioRouteNamed(cfg.cdAudio));
+        saveConfig(A, exeDir, cfg, &machine);
+        std::fprintf(stderr, "[audio] CD drive audio: %s\n", cfg.cdAudio.c_str());
+        F.reqCdAudio.clear();
     }
 }
 
@@ -3005,7 +3024,7 @@ void appShutdown(App& A) {
     cfg.diskb = machine.fdc.mountedPath(1);   // le lecteur B se resynchronise comme le A
     cfg.cart = machine.bus.mountedCartPath();
     cfg.mono = !machine.mfp.colorMonitor();
-    cfg.showHex = A.showHex; cfg.showCpu = A.showCpu; cfg.showBitmap = A.showBitmap;
+    cfg.showHex = A.showHex; cfg.showCpu = A.showCpu; cfg.showBitmap = A.showBitmap; cfg.showChips = A.showChips;
     cfg.showHeat = A.showHeat; cfg.heatOpts = A.heatOpts;
     cfg.showJoy = A.showJoy; cfg.showCfg = A.showCfg; cfg.showFloppy = A.showFloppy;
     cfg.showKbd = A.showKbd;

@@ -279,6 +279,15 @@
           <option value="10m">10 MB</option>
           <option value="14m">14 MB</option>
         </select>
+        <select id="ttRamSel" hidden title="TT030 fast RAM (TT-RAM): Atari boards 4 or 16 MB, 32 to 256 MB third-party boards here (up to 1024 MB in the desktop builds); the browser memory and save states carry all of it (reloads the page)">
+          <option value="0">No TT-RAM</option>
+          <option value="4m">TT-RAM 4 MB</option>
+          <option value="16m">TT-RAM 16 MB</option>
+          <option value="32m">TT-RAM 32 MB</option>
+          <option value="64m">TT-RAM 64 MB</option>
+          <option value="128m">TT-RAM 128 MB</option>
+          <option value="256m">TT-RAM 256 MB</option>
+        </select>
         <select id="monitorSel" hidden title="Falcon030 colour monitor (reloads the page). Monochrome is the Screen button.">
           <option value="vga">VGA monitor</option>
           <option value="rgb">RGB monitor</option>
@@ -303,6 +312,19 @@
         <input type="file" id="fileInsert">
         <button id="btnDownloadA" disabled title="Save the floppy in drive A: to your computer, with everything the ST wrote to it. Writes only live in this page: they are lost when it is closed or reloaded.">⤓ Download A:</button>
         <span class="badge wrap" title="Drop a .st / .msa / .dim / .stx / .ipf file on the screen: it goes into A: without a reset (swap disks mid-game). Hold Shift while dropping to mount it and reboot.">or drop a floppy on the screen (Shift = + Reset)</span>
+      </div>
+    </fieldset>
+
+    <fieldset id="drivesBox" hidden>
+      <legend>Hard disk and CD-ROM (TT030, Falcon030)</legend>
+      <div class="row">
+        <label class="file" for="fileHdImg" title="Pick a hard disk image (.scsi, .ide, .hd, .raw, .vhd, .img): SCSI ID 0 on the TT030, IDE master on the Falcon030. Cold boot. The Atari writes to it, in this page only.">Hard disk image…</label>
+        <input type="file" id="fileHdImg">
+        <button id="btnHdImgOff" disabled title="Remove the hard disk image. Cold boot.">Remove disk</button>
+        <label class="file" for="fileCd" title="Pick a CD image: one .iso, or a .cue sheet together with its .bin/.wav files (select them all). SCSI ID 6. The first disc connects the drive and reboots; the next ones are swapped at once. The Atari needs a CD-ROM driver (MetaDOS).">CD image…</label>
+        <input type="file" id="fileCd" multiple>
+        <button id="btnCdEject" disabled title="Eject the CD (refused while the Atari locks the tray)">Eject CD</button>
+        <span class="badge wrap" id="drivesInfo">no hard disk · no CD</span>
       </div>
     </fieldset>
 
@@ -1109,6 +1131,32 @@
         p.delete('demo');                 // un choix à la main quitte la config de la démo
         p.set('mem', sel.value);
         location.search = p.toString();   // recharge avec la taille choisie
+      });
+    })();
+
+    // Carte de TT-RAM du TT : posée à la construction → recharge avec ?ttram=.
+    (function () {
+      var sel = document.getElementById('ttRamSel');
+      var cur = (urlParams.get('ttram') || '0').toLowerCase();
+      sel.hidden = machineParam !== 'tt';
+      // Même grammaire que neost.cfg (parseTtRamMiB) : une taille hors liste valide garde
+      // son entrée, pour ne pas être remplacée en silence. Plafond de la page : 256 Mio
+      // (kWebTtRamMaxMiB de main_web.cpp).
+      var mib = /^[0-9]+m$/.test(cur) ? parseInt(cur, 10) : -1;
+      var listed = Array.prototype.some.call(sel.options, function (o) { return o.value === cur; });
+      if (!listed && mib > 0 && mib <= 256 && mib % 4 === 0) {
+        var extra = document.createElement('option');
+        extra.value = cur; extra.textContent = 'TT-RAM ' + mib + ' MB (URL)';
+        sel.appendChild(extra);
+        listed = true;
+      }
+      sel.value = listed ? cur : '0';
+      sel.addEventListener('change', function () {
+        if (!confirmReload('TT-RAM')) { sel.value = cur; focusScreen(); return; }
+        var p = new URLSearchParams(location.search);
+        p.delete('demo');
+        if (sel.value === '0') p.delete('ttram'); else p.set('ttram', sel.value);
+        location.search = p.toString();
       });
     })();
 
@@ -1960,6 +2008,123 @@
     // sélecteurs reviennent là seulement (classe touch-only), et passent par les mêmes
     // chemins que le dépôt. Pas d'attribut accept : iOS grise les extensions qu'il ne
     // connaît pas (.st, .state) ; le tri par extension se fait ici.
+    // ===== Disque dur et CD-ROM du TT et du Falcon ================================
+    // Images fournies par l'utilisateur, écrites dans le FS de la page (comme une disquette),
+    // puis montées par le cœur : neost_mount_hd (SCSI 0 du TT, IDE maître du Falcon, boot à
+    // froid), neost_insert_cd (SCSI ID 6 ; .cue avec ses fichiers, ou .iso). Rien ne quitte
+    // la page ; les écritures de l'Atari sur le disque dur ne vivent qu'ici.
+    (function () {
+      var box = document.getElementById('drivesBox');
+      box.hidden = !is68030;
+      if (!is68030) return;
+      // hdPathCur / cdDirCur : fichiers du MEMFS que le cœur tient ouverts (disque dur monté,
+      // dossier du disque compact dans le lecteur). Le reste se libère aussitôt : une image
+      // refusée, le disque remplacé ou éjecté ne garde pas sa copie en mémoire (chaque CD
+      // laissait sinon son dossier /cdrom/N jusqu'à la fermeture de la page). Une sauvegarde
+      // d'état ne relit que le disque présent (identité et date de son fichier, CdRom).
+      var hdName = '', cdName = '', upload = 0, hdPathCur = '', cdDirCur = '';
+      function dropFile(p) { if (p && fsExists(p)) Module.FS.unlink(p); }
+      function show() {
+        document.getElementById('drivesInfo').textContent =
+          (hdName ? 'disk: ' + hdName : 'no hard disk') + ' · ' + (cdName ? 'CD: ' + cdName : 'no CD');
+        document.getElementById('btnHdImgOff').disabled = !hdName;
+        document.getElementById('btnCdEject').disabled = !cdName;
+      }
+      function safe(n) { return n.replace(/[\/\\]|[^ -\uffff]/g, '_').slice(0, 120) || 'image'; }
+      function readAll(files, done) {
+        var out = [], left = files.length, failed = false;
+        files.forEach(function (f, i) {
+          var r = new FileReader();
+          r.onerror = function () { failed = true; if (--left === 0) done(null); };
+          r.onload = function () { out[i] = new Uint8Array(r.result); if (--left === 0) done(failed ? null : out); };
+          r.readAsArrayBuffer(f);
+        });
+      }
+      document.getElementById('fileHdImg').addEventListener('change', function () {
+        var f = this.files[0];
+        this.value = '';
+        if (!f || !ready) return;
+        Module.setStatus('Reading ' + f.name + '…');
+        readAll([f], function (data) {
+          if (!data) { Module.setStatus('Cannot read file: ' + f.name); return; }
+          try {
+            try { Module.FS.mkdir('/hdimg'); } catch (e) { /* déjà là */ }
+            var path = '/hdimg/' + safe(f.name);
+            Module.FS.writeFile(path, data[0]);
+            // neost_mount_hd démonte l'ancien disque avant de monter le nouveau : succès ou
+            // refus, l'ancien fichier n'est plus tenu (sauf s'il porte le même nom, réécrit).
+            var ok = Module.ccall('neost_mount_hd', 'number', ['string'], [path]) === 1;
+            if (hdPathCur !== path) dropFile(hdPathCur);
+            if (ok) {
+              hdName = f.name; hdPathCur = path;
+              Module.setStatus('Hard disk ' + f.name + ' mounted, cold boot');
+            } else {
+              dropFile(path);
+              hdName = ''; hdPathCur = '';
+              Module.setStatus('Hard disk image refused: ' + f.name);
+            }
+          } catch (e) { Module.setStatus('Cannot store the image (' + e + ')'); }
+          show();
+          focusScreen();
+        });
+      });
+      document.getElementById('btnHdImgOff').addEventListener('click', function () {
+        if (!ready) return;
+        Module.ccall('neost_eject_hd');
+        dropFile(hdPathCur);
+        hdName = ''; hdPathCur = '';
+        show();
+        focusScreen();
+      });
+      document.getElementById('fileCd').addEventListener('change', function () {
+        var files = Array.prototype.slice.call(this.files);
+        this.value = '';
+        if (!files.length || !ready) return;
+        var main = files.filter(function (f) { return /\.cue$/i.test(f.name); })[0]
+                || files.filter(function (f) { return /\.iso$/i.test(f.name); })[0];
+        if (!main) { Module.setStatus('Pick an .iso, or a .cue with its .bin files'); return; }
+        Module.setStatus('Reading ' + main.name + '…');
+        readAll(files, function (data) {
+          if (!data) { Module.setStatus('Cannot read the CD files'); return; }
+          try {
+            // Un dossier par disque : la feuille .cue nomme ses fichiers par rapport à elle.
+            var dir = '/cdrom/' + (++upload);
+            try { Module.FS.mkdir('/cdrom'); } catch (e) { /* déjà là */ }
+            Module.FS.mkdir(dir);
+            files.forEach(function (f, i) { Module.FS.writeFile(dir + '/' + f.name.replace(/[\/\\]/g, '_'), data[i]); });
+            var rc = Module.ccall('neost_insert_cd', 'number', ['string'], [dir + '/' + main.name.replace(/[\/\\]/g, '_')]);
+            if (rc) {
+              fsRemoveTree(cdDirCur);            // l'ancien disque a quitté le lecteur
+              cdName = main.name; cdDirCur = dir;
+              Module.setStatus(rc === 2 ? 'CD-ROM drive connected (SCSI ID 6), cold boot: ' + main.name
+                                        : 'CD inserted: ' + main.name);
+            } else {
+              fsRemoveTree(dir);                 // refusé : le disque en place reste
+              Module.setStatus('CD refused: ' + main.name + ' (unreadable image, or the Atari locks the tray)');
+            }
+          } catch (e) {
+            // Écriture interrompue (mémoire pleine) : rien de ce dossier n'est monté.
+            if (dir !== cdDirCur) { try { fsRemoveTree(dir); } catch (e2) { /* déjà parti */ } }
+            Module.setStatus('Cannot store the CD (' + e + ')');
+          }
+          show();
+          focusScreen();
+        });
+      });
+      document.getElementById('btnCdEject').addEventListener('click', function () {
+        if (!ready) return;
+        if (Module.ccall('neost_eject_cd', 'number', [], []) === 1) {
+          fsRemoveTree(cdDirCur);
+          cdName = ''; cdDirCur = '';
+          Module.setStatus('CD ejected');
+        }
+        else Module.setStatus('The Atari locks the CD tray');
+        show();
+        focusScreen();
+      });
+      show();
+    })();
+
     var isTouchDevice = window.matchMedia && matchMedia('(pointer: coarse)').matches;
     if (isTouchDevice) document.documentElement.classList.add('touch');
     [['fileBoot', function (f) { mountLocalFile(f, true); }],

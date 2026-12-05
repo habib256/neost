@@ -807,6 +807,30 @@ void applyOutput(Machine& m) {
         m.setTtSpeaker(g_hw.ttOutput % 2 == 1);
 }
 
+// Disques de la page DRIVES (TT et Falcon) : disque dur sur la cible SCSI 0 du TT ou l'IDE
+// maître du Falcon, lecteur de CD-ROM sur la cible SCSI 6 des deux, d'après g_hw. Tout est
+// d'abord débranché (un passage du TT au Falcon ne laisse pas le disque du TT sur le SCSI du
+// Falcon). Le disque dur est l'image de l'utilisateur : l'Atari y écrit, comme sur un vrai
+// disque. À faire avant un démarrage à froid : le TOS ne sonde le bus qu'au démarrage.
+constexpr int kAndroidCdScsiId = 6;
+void applyDrives(Machine& m) {
+    m.bus.ttScsi.unmount(0);
+    if (m.bus.ttScsi.cdRomId() >= 0) m.disconnectScsiCdRom();
+    m.ide.unmount(0);
+    const MachineType t = m.machineType();
+    if (t != MachineType::Tt && t != MachineType::Falcon) return;
+    const std::string& hd = t == MachineType::Tt ? g_hw.ttHd : g_hw.falconHd;
+    if (!hd.empty()) {
+        const bool ok = t == MachineType::Tt ? m.bus.ttScsi.mount(hd, 0) : m.ide.mount(0, hd);
+        if (!ok) NEOERR("hard disk not mountable: %s", hd.c_str());
+        else NEOLOG("hard disk: %s (%s)", hd.c_str(), t == MachineType::Tt ? "SCSI 0" : "IDE master");
+    }
+    if (!g_hw.cd.empty() && !m.connectScsiCdRom(kAndroidCdScsiId, g_hw.cd)) {
+        NEOERR("CD-ROM image not readable: %s", g_hw.cd.c_str());
+        m.connectScsiCdRom(kAndroidCdScsiId, std::string());
+    }
+}
+
 // Charge la ROM `index` et démarre la machine À FROID sur le profil qu'elle exige.
 // Même recette que le changement de ROM du web (neost_load_tos) et du bureau :
 //  · charger D'ABORD — Bus::loadTos refuse un fichier absent ou de taille invalide
@@ -839,9 +863,13 @@ bool switchRom(Machine& m, const std::string& dataDir, int index) {
         m.bus.falconMonitor = g_hw.falconMonitor == 1 ? Bus::FalconMonitor::Rgb
                             : g_hw.falconMonitor == 2 ? Bus::FalconMonitor::Tv : Bus::FalconMonitor::Vga;
     applyOutput(m);
+    // Carte de TT-RAM (page ROM) : posée avant le reset, que le TOS la compte au démarrage.
+    if (t == MachineType::Tt && !m.setTtRamSize(neost::androidTtRamBytes(g_hw)))
+        NEOERR("TT fast RAM not set");
+    applyDrives(m);
     m.hardReset();
-    NEOLOG("ROM: %s (%s, %zu KB%s)", r.file, machineName(t), m.bus.ram.size() / 1024,
-           m.mfp.colorMonitor() ? "" : ", mono");
+    NEOLOG("ROM: %s (%s, %zu KB%s, %zu KB TT-RAM)", r.file, machineName(t), m.bus.ram.size() / 1024,
+           m.mfp.colorMonitor() ? "" : ", mono", m.bus.ttRam.size() / 1024);
     return true;
 }
 
@@ -1146,8 +1174,16 @@ int main(int argc, char* argv[]) {
             g_hw = g_menu.hw;
             saveHw(dataDir);
             const MachineType t = machine.machineType();
-            const bool cold = (t == MachineType::Tt && (old.ttMem != g_hw.ttMem || old.ttMonitor != g_hw.ttMonitor))
-                || (t == MachineType::Falcon && (old.falconMem != g_hw.falconMem || old.falconMonitor != g_hw.falconMonitor));
+            // Un lecteur de CD-ROM à brancher (aucun encore) demande aussi un démarrage : le
+            // TOS et le pilote ne sondent le bus qu'au démarrage. Un disque changé dans un
+            // lecteur branché, lui, s'insère à chaud (unit attention de changement de disque).
+            const bool cdDrive = machine.bus.ttScsi.cdRomId() >= 0;
+            const bool cdCold = (t == MachineType::Tt || t == MachineType::Falcon) && !cdDrive && !g_hw.cd.empty();
+            const bool cold = (t == MachineType::Tt && (old.ttMem != g_hw.ttMem || old.ttMonitor != g_hw.ttMonitor
+                                                        || old.ttFastRam != g_hw.ttFastRam || old.ttHd != g_hw.ttHd))
+                || (t == MachineType::Falcon && (old.falconMem != g_hw.falconMem || old.falconMonitor != g_hw.falconMonitor
+                                                 || old.falconHd != g_hw.falconHd))
+                || cdCold;
             if (cold) {
                 if (switchRom(machine, dataDir, g_menu.romCur)) {
                     rewind.clear();
@@ -1158,6 +1194,16 @@ int main(int argc, char* argv[]) {
                 }
             } else {
                 applyOutput(machine);
+                if (old.cd != g_hw.cd && cdDrive) {
+                    if (machine.changeScsiCdRom(g_hw.cd)) NEOLOG("CD-ROM: %s", g_hw.cd.empty() ? "ejected" : g_hw.cd.c_str());
+                    else {
+                        g_menu.status = machine.bus.ttScsi.cdRom().removalPrevented() ? "Disc locked by the Atari"
+                                                                                      : "Disc image not readable";
+                        g_hw.cd = old.cd;
+                        g_menu.hw.cd = old.cd;
+                        saveHw(dataDir);
+                    }
+                }
             }
         }
         // Page DONGLES : brancher ne redémarre rien (le logiciel sonde quand il veut).

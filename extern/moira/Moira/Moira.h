@@ -211,6 +211,24 @@ protected:
 
     // Set while CAS, CAS2, or TAS accesses its operand (read-modify-write cycle)
     bool rmwCycle {};
+
+    // NEOST : vrai si la dernière lecture d'opérande a été servie par le cache de données
+    // (68030). Transitoire, remis à faux avant chaque lecture d'opérande (readOp).
+    bool dataCacheHit {};
+
+    // NEOST : forme « fetch immediate effective address » (fiea, MC68030 UM § 11.6.2) de la
+    // prochaine lecture d'opérande : 0 = fea (§ 11.6.1), 1 = immédiat .B/.W ou second mot
+    // d'instruction (MULS.L, DIVS.L, CMP2…), 2 = immédiat .L. Posé par le gestionnaire juste
+    // avant readOp, consommé (remis à 0) à l'entrée de readOp. Transitoire, hors état.
+    u8 fieaImm {};
+
+    // NEOST : numéro du transfert d'opérande en cours (68030). Incrémenté à l'entrée de
+    // chaque lecture ou écriture de donnée (read, write), avant le cache et la découpe en
+    // cycles selon la largeur du port : les cycles physiques qui portent le même numéro
+    // sont la suite d'un seul opérande. Lu par l'hôte (cycles de bus de NeoST) ; seule la
+    // différence entre deux accès compte. Hors état sérialisé, sans effet sur les cycles
+    // comptés par le cœur.
+    u32 operandSeq {};
     struct RmwGuard {
         bool &flag;
         explicit RmwGuard(bool &f) : flag(f) { flag = true; }

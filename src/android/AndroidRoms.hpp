@@ -134,10 +134,15 @@ struct AndroidHw {
     uint8_t falconMem = 1;      // index dans kFalconMemMiB
     uint8_t falconMonitor = 0;  // index dans kFalconMonitorIds
     uint8_t falconOutput = 0;   // index dans kFalconOutputIds (= Crossbar::Output)
+    uint8_t ttFastRam = 0;      // index dans kTtFastRamMiB : carte de TT-RAM (0 : aucune)
+    // Disques de la page DRIVES (chemins absolus, vides : rien) : disque dur du TT (SCSI ID 0),
+    // du Falcon (IDE maître), et disque compact du lecteur SCSI ID 6 (TT et Falcon).
+    std::string ttHd, falconHd, cd;
     bool operator==(const AndroidHw& o) const {
         return ttMem == o.ttMem && ttMonitor == o.ttMonitor && ttOutput == o.ttOutput
             && falconMem == o.falconMem && falconMonitor == o.falconMonitor
-            && falconOutput == o.falconOutput;
+            && falconOutput == o.falconOutput && ttFastRam == o.ttFastRam
+            && ttHd == o.ttHd && falconHd == o.falconHd && cd == o.cd;
     }
     bool operator!=(const AndroidHw& o) const { return !(*this == o); }
 };
@@ -156,6 +161,12 @@ inline constexpr const char* kFalconMemIds[] = {"1m", "4m", "14m"};
 inline constexpr const char* kFalconMonitorIds[] = {"vga", "rgb", "tv", "mono"};
 // Ordre = Crossbar::Output (Headphone, Monitor, Speaker).
 inline constexpr const char* kFalconOutputIds[] = {"headphone", "monitor", "speaker"};
+// [B] Atari TT030 Field Service Manual § 2.2.4 : cartes de TT-RAM de 4 ou 16 Mio ; au-delà,
+// cartes de tiers jusqu'à 1 024 Mio (Machine::setTtRamSize), comme le GUI, neost.cfg et le
+// cœur libretro. machine.cfg suit la grammaire de neost.cfg (parseTtRamMiB).
+inline constexpr unsigned kTtFastRamMiB[] = {0, 4, 16, 32, 64, 128, 256, 512, 1024};
+inline constexpr const char* kTtFastRamIds[] = {"0", "4m", "16m", "32m", "64m", "128m", "256m", "512m", "1024m"};
+inline constexpr int kTtFastRamCount = int(sizeof kTtFastRamMiB / sizeof kTtFastRamMiB[0]);
 
 // Libellés du menu (anglais : interface).
 inline constexpr const char* kTtMemLabels[] = {"2 MB", "4 MB", "10 MB"};
@@ -164,6 +175,8 @@ inline constexpr const char* kTtOutputLabels[] = {"Line out", "Internal speaker"
 inline constexpr const char* kFalconMemLabels[] = {"1 MB", "4 MB", "14 MB"};
 inline constexpr const char* kFalconMonitorLabels[] = {"VGA", "RGB", "TV", "Mono (SM124)"};
 inline constexpr const char* kFalconOutputLabels[] = {"Headphone", "Monitor", "Internal speaker"};
+inline constexpr const char* kTtFastRamLabels[] = {"None", "4 MB", "16 MB", "32 MB", "64 MB",
+                                                   "128 MB", "256 MB", "512 MB", "1024 MB"};
 
 template <std::size_t N>
 inline int androidIdIndex(const char* const (&ids)[N], const std::string& v) {
@@ -193,6 +206,16 @@ inline AndroidHw parseAndroidHw(const std::string& content) {
         else if (k == "falcon_mem" && (i = androidIdIndex(kFalconMemIds, v)) >= 0) hw.falconMem = uint8_t(i);
         else if (k == "falcon_monitor" && (i = androidIdIndex(kFalconMonitorIds, v)) >= 0) hw.falconMonitor = uint8_t(i);
         else if (k == "falcon_output" && (i = androidIdIndex(kFalconOutputIds, v)) >= 0) hw.falconOutput = uint8_t(i);
+        else if (k == "tt_fast_ram") {
+            // Grammaire de neost.cfg (« 16M » vaut « 16m ») ; une taille valide hors de la liste
+            // du menu est ignorée comme toute valeur inconnue.
+            const int mib = parseTtRamMiB(v);
+            for (int j = 0; j < kTtFastRamCount; ++j)
+                if (mib >= 0 && unsigned(mib) == kTtFastRamMiB[j]) hw.ttFastRam = uint8_t(j);
+        }
+        else if (k == "tt_hd") hw.ttHd = v;
+        else if (k == "falcon_hd") hw.falconHd = v;
+        else if (k == "cd") hw.cd = v;
     }
     return hw;
 }
@@ -206,6 +229,12 @@ inline std::string formatAndroidHw(const AndroidHw& hw) {
     s += std::string("falcon_mem=") + kFalconMemIds[hw.falconMem % 3] + "\n";
     s += std::string("falcon_monitor=") + kFalconMonitorIds[hw.falconMonitor % 4] + "\n";
     s += std::string("falcon_output=") + kFalconOutputIds[hw.falconOutput % 3] + "\n";
+    s += std::string("tt_fast_ram=") + kTtFastRamIds[hw.ttFastRam % kTtFastRamCount] + "\n";
+    // Chemins : une ligne chacun, écrits seulement s'ils sont posés (un saut de ligne dans un
+    // nom de fichier n'est pas accepté par la page DRIVES).
+    if (!hw.ttHd.empty()) s += "tt_hd=" + hw.ttHd + "\n";
+    if (!hw.falconHd.empty()) s += "falcon_hd=" + hw.falconHd + "\n";
+    if (!hw.cd.empty()) s += "cd=" + hw.cd + "\n";
     return s;
 }
 
@@ -221,6 +250,16 @@ inline std::size_t androidRamBytes(MachineType m, const AndroidHw& hw) {
 // Moniteur couleur ? (Mfp::colorMonitor, bit 7 du GPIP.) Le TT et le Falcon en
 // monochrome sont les seuls cas « mono » : la famille ST reste en couleur, comme
 // avant l'ajout de ces profils.
+inline std::size_t androidTtRamBytes(const AndroidHw& hw) {
+    return std::size_t(kTtFastRamMiB[hw.ttFastRam % kTtFastRamCount]) << 20;
+}
+
+// Images reconnues par la page DRIVES (extension en minuscules).
+inline bool androidHardDiskExt(const std::string& e) {
+    return e == ".hd" || e == ".scsi" || e == ".ide" || e == ".raw" || e == ".vhd";   // pas .img : les ROM
+}
+inline bool androidCdExt(const std::string& e) { return e == ".iso" || e == ".cue"; }
+
 inline bool androidColorMonitor(MachineType m, const AndroidHw& hw) {
     if (m == MachineType::Tt) return hw.ttMonitor % 2 == 0;
     if (m == MachineType::Falcon) return hw.falconMonitor % 4 != 3;

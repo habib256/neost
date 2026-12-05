@@ -21,6 +21,7 @@ import hashlib
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -79,7 +80,164 @@ def case_relative_open(rom):
     return True, f"Fopen relative to C: -> handle {d0}"
 
 
-FORGED = [("tos4-relative-open", ("tos404.img", "tos402.img"), case_relative_open)]
+def fread_all_program():
+    """Super(0) ; pour A:\\DATA.BIN (GEMDOS du TOS, disquette) puis C:\\DATA.BIN (disque
+    GEMDOS hôte) : Fopen, Fread(handle, -1, $200000), D0 en $600 puis $604 ; « DONE » en $608."""
+    w = [0x42A7, 0x3F3C, 0x0020, 0x4E41, 0x5C8F]                     # Super(0)
+    fixups = []
+
+    def one(name_label, dest):
+        w.extend([0x4267, 0x487A, 0])                                  # clr.w -(sp) ; pea nom(pc)
+        fixups.append((len(w) - 1, name_label))
+        w.extend([0x3F3C, 0x003D, 0x4E41, 0x508F,                      # Fopen
+                  0x3E00,                                              # move.w d0,d7
+                  0x2F3C, 0x0020, 0x0000,                              # move.l #$200000,-(sp)
+                  0x2F3C, 0xFFFF, 0xFFFF,                              # move.l #-1,-(sp)
+                  0x3F07, 0x3F3C, 0x003F, 0x4E41, 0x4FEF, 0x000C,      # Fread, lea 12(sp),sp
+                  0x21C0, dest,                                        # move.l d0,dest.w
+                  0x3F07, 0x3F3C, 0x003E, 0x4E41, 0x588F])             # Fclose
+    one("a", 0x0600)
+    one("c", 0x0604)
+    w.extend([0x21FC, 0x444F, 0x4E45, 0x0608, 0x60FE])                 # « DONE », bra.s *
+    names = {"a": b"A:\\DATA.BIN\0\0", "c": b"C:\\DATA.BIN\0\0"}
+    at = {}
+    for label in ("a", "c"):
+        at[label] = len(w)
+        w.extend(int.from_bytes(names[label][i:i + 2], "big") for i in range(0, len(names[label]), 2))
+    for idx, label in fixups:
+        w[idx] = (2 * (at[label] - idx)) & 0xFFFF                      # d16(pc) depuis l'extension
+    return w
+
+
+def case_fread_all(rom):
+    """TOS 4.0x : Fread avec une longueur de -1 lit jusqu'à la fin du fichier.
+
+    [C] TOS 4.04 exécuté : son propre GEMDOS, sur la disquette (A:), rend la taille du
+    fichier ; le disque GEMDOS hôte (C:) doit rendre la même. NeoST y rendait 0 (lecture du
+    compte en signé, comme EmuTOS) : Delta (Lineout) charge ainsi ses modules (« fread … -1 »,
+    DEMO.S playMod) et rendait la main au bureau au choix d'une partie."""
+    from run_libretro import fat12_volume
+    data = bytes((i * 7 + 3) & 0xFF for i in range(3000))
+    with tempfile.TemporaryDirectory() as tmp:
+        d = Path(tmp)
+        write_prg(d / "FREAD.PRG", fread_all_program())
+        (d / "DATA.BIN").write_bytes(data)
+        disk = d / "a.st"
+        disk.write_bytes(fat12_volume({"DATA.BIN": data}))
+        rc, log = run([rom, "--machine", "falcon", "--mem", "4m", "--monitor", "rgb", "--disk", disk,
+                       "--gemdos", d, "--gemdos-ro", "--auto", "C:\\FREAD.PRG", "--frames", "2400",
+                       "--probe", "a=600:4", "--probe", "c=604:4", "--probe", "ok=608:4",
+                       "--probe-every", "2400"])
+    m = re.findall(r"probe frame=2400 .*a=0x([0-9A-Fa-f]+) c=0x([0-9A-Fa-f]+) ok=0x([0-9A-Fa-f]+)", log)
+    if rc or not m:
+        return False, f"run failed (rc={rc})\n{log[-2000:]}"
+    a, c, ok = (int(x, 16) for x in m[-1])
+    if ok != 0x444F4E45:
+        return False, f"program did not finish (A: D0=${a:08X}, C: D0=${c:08X})"
+    if a != len(data) or c != a:
+        return False, f"Fread(-1): TOS floppy D0={a}, host GEMDOS D0={c} (file {len(data)} bytes)"
+    return True, f"Fread(-1) reads to end of file: {a} bytes on A: (TOS) and C: (host)"
+
+
+def case_auto_desktop(rom):
+    """TOS 4.0x : le bureau de --auto s'ouvre en ST basse, quel que soit le mode de
+    démarrage de la NVRAM, comme celui du TOS sans NEWDESK.INF.
+
+    [C] TOS 4.04 exécuté sans disque ni INF : NVRAM $001A sur VGA → bureau en ST basse (INF de
+    la ROM, $E597DE, « #E 18 03 00 06 00 82 »). L'INF virtuel l'a suivie à tort du
+    2026-12-04 (1ee68297, bureau en 640 × 480) au correctif. Vsetmode(-1) relu par un
+    programme lancé du bureau : ST compatible (bit 7) et 4 plans."""
+    words = [0x3F3C, 0xFFFF, 0x3F3C, 0x0058, 0x4E4E, 0x588F,          # Vsetmode(-1)
+             0x7E00, 0x3E00,                                          # moveq #0,d7 ; move.w d0,d7
+             0x42A7, 0x3F3C, 0x0020, 0x4E41, 0x5C8F,                  # Super(0)
+             0x21C7, 0x0600,                                          # move.l d7,$600.w
+             0x21FC, 0x4D4F, 0x4445, 0x0604,                          # « MODE »
+             0x60FE]
+    with tempfile.TemporaryDirectory() as tmp:
+        d = Path(tmp)
+        write_prg(d / "MODE.PRG", words)
+        cfg = d / "vga.cfg"
+        cfg.write_text(f"falcon_nvram={falcon_nvram_hex(0x001A)}\n")
+        rc, log = run([rom, "--from-cfg", cfg, "--machine", "falcon", "--mem", "4m", "--monitor", "vga",
+                       "--no-disk", "--gemdos", d, "--gemdos-ro", "--auto", "C:\\MODE.PRG",
+                       "--frames", "2400", "--probe", "m=600:4", "--probe", "ok=604:4",
+                       "--probe-every", "2400"])
+    m = re.findall(r"probe frame=2400 .*m=0x([0-9A-Fa-f]+) ok=0x([0-9A-Fa-f]+)", log)
+    if rc or not m:
+        return False, f"run failed (rc={rc})\n{log[-2000:]}"
+    mode, ok = int(m[-1][0], 16) & 0xFFFF, int(m[-1][1], 16)
+    if ok != 0x4D4F4445:
+        return False, "program did not run from the desktop"
+    if mode & 0x87 != 0x82:
+        return False, f"desktop mode ${mode:04X} (NVRAM $001A): expected ST low ($xx82)"
+    return True, f"desktop in ST low (Vsetmode ${mode:04X}) with a 640x480 NVRAM boot mode"
+
+
+def mode_program():
+    """Vsetmode(-1) relu par un programme lancé du bureau : mot en $600, « MODE » en $604."""
+    return [0x3F3C, 0xFFFF, 0x3F3C, 0x0058, 0x4E4E, 0x588F,          # Vsetmode(-1)
+            0x7E00, 0x3E00,                                          # moveq #0,d7 ; move.w d0,d7
+            0x42A7, 0x3F3C, 0x0020, 0x4E41, 0x5C8F,                  # Super(0)
+            0x21C7, 0x0600,                                          # move.l d7,$600.w
+            0x21FC, 0x4D4F, 0x4445, 0x0604,                          # « MODE »
+            0x60FE]
+
+
+def desktop_mode(rom, extra, inf=None):
+    """Mode Vsetmode du bureau de --auto (RGB, NVRAM $00A2) ; None si le programme n'a pas tourné."""
+    with tempfile.TemporaryDirectory() as tmp:
+        d = Path(tmp)
+        write_prg(d / "MODE.PRG", mode_program())
+        if inf:
+            (d / "NEWDESK.INF").write_bytes(inf)
+        cfg = d / "stlow.cfg"
+        cfg.write_text(f"falcon_nvram={falcon_nvram_hex(0x00A2)}\n")
+        rc, log = run([rom, "--from-cfg", cfg, "--machine", "falcon", "--mem", "4m", "--monitor", "rgb",
+                       "--no-disk", "--gemdos", d, "--gemdos-ro", "--auto", "C:\\MODE.PRG", *extra,
+                       "--frames", "2400", "--probe", "m=600:4", "--probe", "ok=604:4",
+                       "--probe-every", "2400"])
+    m = re.findall(r"probe frame=2400 .*m=0x([0-9A-Fa-f]+) ok=0x([0-9A-Fa-f]+)", log)
+    if rc or not m or int(m[-1][1], 16) != 0x4D4F4445:
+        return None, log
+    return int(m[-1][0], 16) & 0xFFFF, log
+
+
+def case_desk_mode(rom):
+    """--desk-mode : bureau de TOS 4 dans un mode Falcon (Cycedelic Knockout refuse le mode
+    compatible ST : « Please don't start this demo in the com »).
+
+    Pose le mot de la NVRAM et la ligne #E de l'INF virtuel ; le bureau suit la ligne #E
+    ([C] TOS 4.04 exécuté, cf. docs/FALCON_BRINGUP.md)."""
+    mode, log = desktop_mode(rom, ["--desk-mode", "0022"])
+    if mode is None:
+        return False, f"program did not run from the desktop\n{log[-1500:]}"
+    if mode & 0x1FF != 0x0022:
+        return False, f"desktop mode ${mode:04X} with --desk-mode 0022 (expected $0022)"
+    return True, f"desktop in Falcon 320x200x16 (Vsetmode ${mode:04X})"
+
+
+def case_user_inf(rom):
+    """INF de l'utilisateur à la racine du disque GEMDOS du programme --auto : base de l'INF
+    virtuel même quand C: n'est pas le lecteur de démarrage (Falcon sans pilote de disque).
+    Avant : l'INF intégré (ST basse) était pris et la ligne #E de l'utilisateur ignorée."""
+    inf = (b"#a000000\r\n#b000000\r\n#c7770007000600070055200505552220770557075055507703111103\r\n"
+           b"#d                                             \r\n"
+           b"#E 18 01 00 06 00 22 00 00 00 00 \r\n#W 00 00 00 07 26 0C 00 @\r\n")
+    mode, log = desktop_mode(rom, [], inf)
+    if mode is None:
+        return False, f"program did not run from the desktop\n{log[-1500:]}"
+    if "used as the INF base" not in log:
+        return False, "the host folder's NEWDESK.INF was not used"
+    if mode & 0x1FF != 0x0022:
+        return False, f"desktop mode ${mode:04X} with #E ... 00 22 in C:\\NEWDESK.INF (expected $0022)"
+    return True, f"user NEWDESK.INF honoured: desktop Vsetmode ${mode:04X}"
+
+
+FORGED = [("tos4-relative-open", ("tos404.img", "tos402.img"), case_relative_open),
+          ("tos4-desk-mode", ("tos404.img", "tos402.img"), case_desk_mode),
+          ("tos4-user-inf", ("tos404.img", "tos402.img"), case_user_inf),
+          ("tos4-fread-all", ("tos404.img", "tos402.img"), case_fread_all),
+          ("tos4-auto-desktop", ("tos404.img", "tos402.img"), case_auto_desktop)]
 
 
 # -----------------------------------------------------------------------------
@@ -120,47 +278,190 @@ ARCHIVES = {
     "TTNOISE.ZIP": "d8592fc1eef76ac7374ce05b3df4769c10fed11fba7c4abf53d147a16466d01c",
     "monscape.zip": "d8511d8d84a7d72393e024b383151e8ef2c19a856935594bb65a2f954d44ea5b",
     "elegant.zip": "3287f3a211b0bba7efc3dbe5d3134b9e70076a5a8a4dc2a726df0b083a52cfda",
+    # Élargissement « rasters et cycles » (2026-12-04, dossiers falcon2/<nom>).
+    "entracte.zip": "21a79d1adb68601f18eb5ce90392783ebd9d8234ade93ea68b027865acfda87d",
+    "knockout.zip": "57bb67a77f54372dca9ff8b86a86a8edc5cf5f2e566e7d127ff8324c7aa10146",
+    "sv2019inv.zip": "17f4259ecfdefc2479f4ee968d34389945117e0e8cf7dcb2e26e8d2ddae1b892",
+    "bound4.zip": "4818be8c8478f7fdbb6bdb44541bec3f403fce1bf50c2272a2af35130451527b",
+    "stocasto.zip": "6e4bc549d77ac4f03408ee7f2246f1c1c32763db7c8fab9e464225507bd1f21d",
+    "UKDEMOS.ZIP": "e533a6900c80d78b547ee319c4b70f36ab2a5ce78517a0a0272b02d722b60fc5",
+    "time_out.zip": "a6fc5aa28ad17fefee5a07a7266b727e1a2b58718363b5b3cead49455c1c05ee",
+    "TERRORF.ZIP": "0bc2e09265df9828196829ca204f178a3264c6fa546daf4a62ee09cdfcbe0c13",
 }
 
 # Titres rejoués. Champs : machine, rom, moniteur (Falcon), options du headless, dossier
 # dans le corpus, programme lancé de C:, empreintes {trame: sha256[:16] de la capture PPM}.
 # Les empreintes sont un échelon `snapshot` ; le verdict de fidélité est dans
 # docs/CASE_STUDIES.md. --record les réimprime.
+# Cadence du 68030 : toute capture à trame fixe dépend du nombre d'instructions que le
+# processeur exécute par trame (calculs, décompactage, enchaînement des écrans). Le lot
+# `bus030` change le compte des cycles du 68030 (src/core/Cpu68k.cpp) : après sa fusion,
+# toutes les empreintes du Falcon et du TT sont à relever de nouveau (--record), titre par
+# titre en revoyant les captures (--keep) contre le verdict de CASE_STUDIES. Les plus
+# sensibles : celles qui tombent pendant un calcul ou une transition (Chaos A.D., Delta,
+# Knockout, Lockup, Time Out) ; les moins sensibles : un écran tenu (Bound 4, TT-Noise).
+# Une empreinte d'écran uni ne juge rien (n'importe quel noir l'égale) : aucune capture jugée
+# n'a plus de 98 % de pixels d'une même couleur (relevé du 2026-12-05 : R U Exp 3000 et 4200,
+# Electric Night 6000, Papa 5400, Warum 3000 et Chaos A.D. 4200 remplacées par une trame où la
+# démo montre quelque chose).
 TITLES = {
     # Falcon030, TOS 4.04, RGB
     "django":   dict(machine="falcon", rom="tos404.img", dir="falcon/django01-final", prg="DJANGO01.PRG",
-                     frames={2400: "f939eedd3e668b1c", 3600: "02e0e1518e38b5f1"}),
+                     frames={2400: "a1a2cc3cdaa52d94", 3600: "a747ed74cfbb82a1"}),
     "ruexp":    dict(machine="falcon", rom="tos404.img", dir="falcon/r_u_exp/r_u_exp", prg="R_U_EXP.TOS",
-                     frames={2400: "f97e4bd8f6a0773d", 3000: "e2d08da4f00e8020", 4200: "e5ffa2a627bc8f32"}),
+                     frames={2400: "cc1e5c967525d35e", 3300: "b76c9704052655b1", 3900: "8d74351013b89e8e"}),
     "electric": dict(machine="falcon", rom="tos404.img", dir="falcon/electric/ELECTRIC.NGT", prg="ELECTRIC.PRG",
-                     frames={1800: "6465fec24ab90f45", 3000: "477a822d330350a1", 4800: "ca60705e2a3d721d", 6000: "766aee4f996d9d6d"}),
+                     frames={1800: "1ba77f285fbf31fc", 3000: "626e40c5e3bfd3cc", 4800: "9ec4ad71c48c4b83", 6600: "3271a37470d7e645"}),
     "w1600":    dict(machine="falcon", rom="tos404.img", dir="falcon/1600x600/1600X600", prg="1600X600.PRG",
                      opts=["--key-hold", "10", "--keys-at", "2000", " ", "--keys-at", "2300", " "],
                      frames={3000: "874efcdcc07ab9bc"}),
+    # Obnoxious : course de la démo elle-même (docs/CASE_STUDIES.md, « Obnoxious »). Elle écrit
+    # TDDR pendant que le Timer D de TOS compte encore (/4, TDDR=2), puis l'arrête : si le
+    # compteur ne passe pas par 01 entre les deux écritures (~19 % des phases du quartz du MFP),
+    # son interruption tombe en pleine initialisation du mixeur, qui boucle sans fin (noir
+    # 320 × 100). Le lanceur attend 10 VBL : phase saine au centre de la fenêtre.
     "obnox":    dict(machine="falcon", rom="tos404.img", dir="falcon/obnox/obnox", prg="OBNOXI.PRG",
-                     frames={2400: "08b0afd9fa3f8702", 3600: "caef9ba72d7f018e"}),
+                     launch_vbls=10,
+                     frames={3600: "06a2faefa2a29677", 4800: "1b7875cc28f41fb6", 6000: "3c948e9f0da0e472"}),
     "beams":    dict(machine="falcon", rom="tos404.img", dir="tt/beams_v01/beams", prg="BEAMS.PRG",
-                     frames={3000: "24b22f5e01e67853", 4200: "8abd97e3b088d628"}),
+                     frames={3000: "c91874e5e03b5d67", 4200: "4496c9ffefe9f635"}),
     "yepyha":   dict(machine="falcon", rom="tos404.img", dir="falcon/yepyha/YEPYHA", prg="YEPYHA.TOS",
-                     frames={3000: "ad6e83345dca9513", 4800: "81870e10e4370090"}),
+                     frames={3000: "2c8d73743a3e76c4", 4800: "ad833a6ca570f2c7"}),
     "hmmm":     dict(machine="falcon", rom="tos404.img", dir="falcon/hmmm/HMMM/HMMM", prg="HMMM.TOS",
-                     frames={3000: "54cc854ed2a80e03", 4200: "1789c7bea867b405"}),
+                     frames={3000: "c38c784de288a7a5", 4200: "efb722ec47a863a6"}),
     "ekosys":   dict(machine="falcon", rom="tos404.img", dir="falcon/exosys/EKOSYS", prg="SYSTEM.PRG",
-                     frames={3600: "f34c616e71da35f2", 5400: "9789b1deeaec7d43"}),
+                     frames={3600: "a2f15b5f649cc69b", 5400: "8f047a419082bc37"}),
     "enrage":   dict(machine="falcon", rom="tos404.img", dir="falcon/enrage/ENRAGE", prg="AVENA_DC.PRG",
-                     opts=["--key-hold", "10", "--keys-at", "2000", " "], frames={3600: "85ff2875977750b2", 6000: "a7b79cec05130aaa"}),
+                     opts=["--key-hold", "10", "--keys-at", "2000", " "], frames={3600: "85ff2875977750b2", 6000: "5e12fb7ac907898a"}),
     "whirl":    dict(machine="falcon", rom="tos404.img", dir="falcon/whirl/XTREAM", prg="WHIRPOOL.PRG",
-                     frames={4000: "320b34c6b77266fd", 6000: "4e9721a99fbaf5b9"}),
+                     frames={4000: "33836c12529e0fb1", 6000: "858971c2fada6462"}),
+    # Lockup : mixeur sous la minuterie du SCI et handshake DMA → DSP tenu (123c7c04) ; 5400
+    # relevée de nouveau le 2026-12-05 (premier mot du handshake à 32 MHz : musique décodée).
+    "lockup":   dict(machine="falcon", rom="tos404.img", dir="falcon/lockup_v13/Demo", prg="DEMO.TOS",
+                     frames={3600: "8c74d8211a868bff", 5400: "477f9b6d158bde56"}),
+    # Delta : modules chargés par Fread(h, -1, …) (2c5645ca) ; « 1 » au menu ASCII, « a » au
+    # menu graphique (la touche frappée pendant l'intro est lue et jetée par la démo).
+    "delta":    dict(machine="falcon", rom="tos404.img", dir="falcon/delta", prg="DEMO.TOS",
+                     opts=["--key-hold", "10", "--keys-at", "2000", "1", "--keys-at", "4600", "a"],
+                     frames={5400: "3bcece6e1dd0d13f", 7200: "0684aa887df79a09"}),
+    # Troisième passe (2026-12-04, branche demos3) : titres stables du corpus pas encore
+    # rejoués. Les recettes à la souris (Lost Blubb, X-tasie) et Agony (nom de module tapé)
+    # n'y sont pas ; Entracte non plus (il rend la main, TODO « Cycles de bus du 68030 »).
+    "in2ition": dict(machine="falcon", rom="tos404.img", dir="falcon/in2ition/in2ition", prg="DEMO.TOS",
+                     opts=["--fpu", "68882"], frames={3000: "669911ca87a1f863", 4800: "f15959e14511d0c7"}),
+    "joy":      dict(machine="falcon", rom="tos404.img", dir="falcon/joy11", prg="JOY_RGB.PRG",
+                     frames={3000: "d6ebee0140e4c7ef", 4200: "dc62e72c6aef8818"}),
+    "sono":     dict(machine="falcon", rom="tos404.img", dir="falcon/sono1_2/SONO1_2", prg="SL1_2.PRG",
+                     opts=["--key-hold", "10", "--keys-at", "2000", " "], frames={3600: "26b1f9fb3e13e7db", 5400: "0b2e8694c69d6fec"}),
+    "papa":     dict(machine="falcon", rom="tos404.img", dir="falcon/bladerun/PAPAWAS.94", prg="PAPA_WAS.TOS",
+                     frames={3600: "1b289dfccfc0c6f2", 4200: "6e4f086f64f8536d"}),
+    # Warum : la trame 4800 tombe depuis le 2026-12-05 sur un noir de transition (empreinte de
+    # tout écran noir 420×283) ; jugée à 6000 (damier bleu en mouvement), et à 3300 (cercles et
+    # croix) au lieu de 3000 (98,8 % de noir).
+    "warum":    dict(machine="falcon", rom="tos404.img", dir="falcon/warum/WARUM", prg="WARUM.PRG",
+                     frames={3300: "efc8027fe842fafc", 6000: "b96531db5de222bd"}),
+    "autoverb": dict(machine="falcon", rom="tos404.img", dir="falcon/autoverb/lazer", prg="UNGTO.PRG",
+                     frames={3000: "2056aea3233509e9", 4800: "e005b2a7d7086fe3"}),
+    "beers":    dict(machine="falcon", rom="tos404.img", dir="falcon/124beers", prg="124BEERS.TOS",
+                     monitor="vga", frames={3000: "2d3bd411771a267a", 4800: "da3bed08563f2b02"}),
+    "chaosad":  dict(machine="falcon", rom="tos404.img", dir="falcon/chaosad/CHAOS_AD.94", prg="MICKDEM2.PRG",
+                     opts=["--key-hold", "10", "--keys-at", "2000", "f"], frames={3600: "a508364b285dc128", 6000: "c0409ceedca1dc48"}),
+    "sv2019":   dict(machine="falcon", rom="tos404.img", dir="falcon2/sv2019inv/SV2019INV", prg="SV2019.TOS",
+                     mem="14m", frames={3600: "e10883ef4fcdf6b3", 5400: "bc80522fbb02c232"}),
+    "stocasto": dict(machine="falcon", rom="tos404.img", dir="falcon2/stocasto/stocasto", prg="STOCASTO.PRG",
+                     frames={3000: "19868574a8d49db4", 4800: "7abcf46601545f45"}),
+    "plasma50": dict(machine="falcon", rom="tos404.img", dir="falcon2/UKDEMOS/UKDEMOS", prg="PLASMA50.PRG",
+                     opts=["--key-hold", "10", "--keys-at", "2000", " "], frames={3600: "590179d04c30f4ab", 4800: "c98dfc379700c5a8"}),
+    "terror":   dict(machine="falcon", rom="tos404.img", dir="falcon2/TERRORF/TERROR", prg="TERROR_F.PRG",
+                     frames={3600: "b52595fd17ab4eb2", 5400: "e343ba9696b4ddf8"}),
+    "timeout":  dict(machine="falcon", rom="tos404.img", dir="falcon2/time_out/time_out.tmb", prg="MAIN.PRG",
+                     opts=["--key-hold", "10", "--keys-at", "2000", " "], frames={5400: "0e2d7a96d4f9759d"}),
+    # Bound 4 : une seule scène (baleines, sphère de verre) ; Hatari se fige sans la sphère.
+    "bound4":   dict(machine="falcon", rom="tos404.img", dir="falcon2/bound4/bound4", prg="BOUND4.TOS",
+                     frames={3000: "2a242a745a280bb1", 9000: "04ff203bafbe2214"}),
+    # Cycedelic Knockout : bureau en mode Falcon (--desk-mode), Espace à l'écran du haut-parleur.
+    "knockout": dict(machine="falcon", rom="tos404.img", dir="falcon2/knockout/knockout", prg="KNOCKOUT.PRG",
+                     opts=["--desk-mode", "0022", "--key-hold", "10", "--scancode-at", "2000", "39"],
+                     frames={4400: "73a8ad5b68e6f9b2", 9600: "8836865411216e62"}),
     # TT030, TOS 3.06 UK, VGA
+    "ttnoise":  dict(machine="tt", rom="tos306uk.img", dir="tt/ttnoise", prg="TTNOISE.PRG",
+                     frames={2500: "a4f321d6347951d2"}),
     "tthires":  dict(machine="tt", rom="tos306uk.img", dir="tt/tt_hires", prg="TT_HIRES.PRG",
-                     frames={2500: "611c6c7c83e6c57f", 4500: "2f19a246acc24530"}),
+                     frames={2500: "71be09f9d3aa818c", 4500: "d72706b260d831ce"}),
     "dynamite": dict(machine="tt", rom="tos306uk.img", dir="tt/dynamite/dynamite", prg="DYNAMITE.PRG",
-                     frames={2500: "f5f9b656690ec6a7", 4000: "44f03a1851c1cdc6"}),
+                     frames={2500: "111d30eb448c4a39", 4000: "42192f8263730216"}),
     "glasstro": dict(machine="tt", rom="tos306uk.img", dir="tt/glasstro/GLASSTRO", prg="GLASSTRO.PRG",
-                     frames={2500: "9cc7a4e9f4e33a03"}),
+                     frames={2500: "5d8fa1fbab17c4ba"}),
     "mandel":   dict(machine="tt", rom="tos306uk.img", dir="tt/mandel/MANDTSCC", prg="256MBROT.PRG",
                      frames={2500: "d8f22e18468c8ab5"}),
+    # Elegant Machinery : piste de 24,5 Mio en TT-RAM, 32 Mio (24a80f49).
+    "elegant":  dict(machine="tt", rom="tos306uk.img", dir="tt/elegant/elegant", prg="MACHINE.TOS",
+                     ttram="32m", frames={3000: "94e93b9bff62bd75", 4800: "dd9650d37f05fa9c"}),
 }
+
+
+def launcher_program(prg, vbls):
+    """Lanceur : Mshrink(0, basepage, $400), `vbls` × Vsync, Pexec(0, prg, "", NULL), Pterm0.
+
+    Décale le départ d'un programme d'un nombre entier de trames, sans rien changer d'autre
+    que ce délai (et l'adresse de chargement du programme, derrière le lanceur). Sert aux
+    démos dont l'issue dépend de la phase du quartz du MFP au moment où elles écrivent
+    leurs timers (Obnoxious) : la phase avance d'environ la moitié d'une période de Timer D
+    (/4, TDDR=2) par trame. Utilisable tel quel sur le fer."""
+    w = [0x2A6F, 0x0004,                     # movea.l 4(sp),a5
+         0x4FFA, 0]                          # lea pile(pc),sp
+    fix = [(len(w) - 1, "stk")]
+    w += [0x2F3C, 0x0000, 0x0400,            # move.l #$400,-(sp)
+          0x2F0D, 0x4267, 0x3F3C, 0x004A,    # move.l a5,-(sp) ; clr.w -(sp) ; Mshrink
+          0x4E41, 0x4FEF, 0x000C,
+          0x3E3C, vbls & 0xFFFF,             # move.w #vbls,d7
+          0x6008,                            # bra.s test
+          0x3F3C, 0x0025, 0x4E4E, 0x548F,    # boucle : Vsync
+          0x51CF, 0xFFF6,                    # test : dbra d7,boucle
+          0x42A7, 0x487A, 0]                 # clr.l -(sp) (env) ; pea cmd(pc)
+    fix.append((len(w) - 1, "cmd"))
+    w += [0x487A, 0]                         # pea nom(pc)
+    fix.append((len(w) - 1, "name"))
+    w += [0x4267, 0x3F3C, 0x004B, 0x4E41, 0x4FEF, 0x0010,   # Pexec(0, …)
+          0x4267, 0x4E41]                                    # Pterm0
+    at = {}
+    name = prg.encode() + b"\0"
+    if len(name) & 1:
+        name += b"\0"
+    at["name"] = len(w)
+    w += [int.from_bytes(name[i:i + 2], "big") for i in range(0, len(name), 2)]
+    at["cmd"] = len(w)
+    w += [0] + [0] * 128                     # ligne de commande vide, puis la pile
+    at["stk"] = len(w)
+    w += [0]
+    for idx, label in fix:
+        w[idx] = (2 * (at[label] - idx)) & 0xFFFF                 # d16(pc) depuis l'extension
+    return w
+
+
+def dominant_share(ppm: Path) -> float:
+    """Part (0-1) des pixels de la couleur la plus fréquente d'une capture PPM (P6, 8 bits)."""
+    data = ppm.read_bytes()
+    fields, pos = [], 0
+    while len(fields) < 4:                           # « P6 », largeur, hauteur, maximum
+        while data[pos:pos + 1].isspace():
+            pos += 1
+        end = pos
+        while not data[end:end + 1].isspace():
+            end += 1
+        fields.append(data[pos:end])
+        pos = end
+    px = data[pos + 1:]
+    counts = {}
+    for i in range(0, len(px) - 2, 3):
+        k = px[i:i + 3]
+        counts[k] = counts.get(k, 0) + 1
+    return max(counts.values()) / max(1, len(px) // 3)
+
+
+# Au-delà, une capture est un écran uni : son empreinte égale celle de tout écran pareil
+# (un noir de transition, une démo figée) et ne juge rien.
+UNIFORM_MAX = 0.98
 
 
 def frame_hash(ppm: Path) -> str:
@@ -176,12 +477,12 @@ def run_title(corpus, tid, spec, keep):
     if not d.is_dir():
         return None, f"{spec['dir']} absent from corpus"
     machine = spec["machine"]
-    args = [romp, "--machine", machine, "--mem", "4m", "--no-disk", *spec.get("opts", [])]
+    args = [romp, "--machine", machine, "--mem", spec.get("mem", "4m"), "--no-disk", *spec.get("opts", [])]
     with tempfile.TemporaryDirectory() as tmp:
         if machine == "falcon":
-            # Bureau de départ en ST basse, comme l'INF intégré de Hatari : depuis 1ee68297,
-            # le #E de l'INF virtuel suit le mode de démarrage de la NVRAM ($010A sur RGB,
-            # 640 × 400 entrelacé), où Are You Experienced? rend aussitôt la main.
+            # NVRAM $00A2 (ST basse PAL) : le bureau s'ouvre en ST basse dans tous les cas
+            # (INF de la ROM), mais la NVRAM de mise sous tension ($0082, sans bit PAL) le
+            # mettrait à 60 Hz ; les empreintes ont été relevées à 50 Hz, comme sous Hatari.
             cfg = Path(tmp) / "stlow.cfg"
             cfg.write_text(f"falcon_nvram={falcon_nvram_hex(0x00A2)}\n")
             args = [romp, "--from-cfg", cfg, *args[1:], "--monitor", spec.get("monitor", "rgb")]
@@ -202,9 +503,17 @@ def falcon_nvram_hex(boot_mode):
 def run_title_args(corpus, tid, spec, keep, d, args, machine):
     if machine != "falcon":
         # TOS 3.06 : Espace saute le test de la TT-RAM (cf. run_tt_boot.py).
-        args += ["--tt-ram", "4m", "--scancode-at", "800", "39"]   # $39 = Espace
+        args += ["--tt-ram", spec.get("ttram", "4m"), "--scancode-at", "800", "39"]   # $39 = Espace
     frames = sorted(spec["frames"])
     with tempfile.TemporaryDirectory() as tmp:
+        prg = spec["prg"]
+        if "launch_vbls" in spec:
+            # Copie du dossier (le corpus reste en lecture seule) et lanceur à délai.
+            src = d
+            d = Path(tmp) / "c"
+            shutil.copytree(src, d)
+            write_prg(d / "NEOSTDLY.PRG", launcher_program(prg, spec["launch_vbls"]))
+            prg = "NEOSTDLY.PRG"
         out = Path(keep) if keep else Path(tmp)
         out.mkdir(parents=True, exist_ok=True)
         # --shot-every N P : une capture toutes les N trames ; N = PGCD des trames voulues.
@@ -212,7 +521,7 @@ def run_title_args(corpus, tid, spec, keep, d, args, machine):
         for f in frames:
             step = math.gcd(step, f)
         prefix = out / f"{tid}-"
-        rc, log = run([*args, "--gemdos", d, "--gemdos-ro", "--auto", "C:\\" + spec["prg"],
+        rc, log = run([*args, "--gemdos", d, "--gemdos-ro", "--auto", "C:\\" + prg,
                        "--frames", frames[-1], "--shot-every", step, prefix,
                        "--shot-from", frames[0]], timeout=1200)
         if rc:
@@ -222,6 +531,9 @@ def run_title_args(corpus, tid, spec, keep, d, args, machine):
             p = Path(f"{prefix}{f:05d}.ppm")
             if not p.exists():
                 return False, f"no capture at frame {f}"
+            share = dominant_share(p)
+            if share > UNIFORM_MAX:
+                return False, f"frame {f} is a uniform screen ({100 * share:.1f} % of one colour): it judges nothing"
             got[f] = frame_hash(p)
         if not keep:
             for p in out.glob(f"{tid}-*.ppm"):

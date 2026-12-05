@@ -27,8 +27,15 @@ de base de 2 Mio (§ II.4).
 
 Le headless accepte les tailles de ST-RAM `2m`, `4m` et `10m`. La carte
 de 8 Mio complète les 2 Mio de la carte mère (§ 2.2.4 du manuel de maintenance).
-La clé de configuration `tt_ram` et l’option `--tt-ram` acceptent
-`0`, `4m` ou `16m`. Pour diagnostiquer un arrêt, borner la trace à une
+La clé de configuration `tt_ram`, l’option `--tt-ram` et l’option `neost_tt_ram` du cœur
+libretro partagent une grammaire (`parseTtRamMiB`) : `0`, `4m` ou `16m` (cartes d’Atari), ou
+tout multiple de 4 Mio jusqu’à `1024m` : cartes de tiers ([D] Hatari), dont les 256 Mio de
+la carte Storm (notice « Storm & Thunder info », deux barrettes EDO de 128 Mio). Elegant
+Machinery (Evolution) en exige plus de 16. La page Memory du GUI propose 32 à 1 024 Mio (une
+autre taille lue dans `neost.cfg` garde son bouton) ; libretro, 32 à 1 024 Mio par puissances
+de deux ; Android et le web s’arrêtent à 16 Mio. Vérifié dans le vrai GUI (2026-12-05) : clic
+*32 MB* puis *Apply and restart* sous TOS 3.06 UK, test mémoire « TT RAM 32768 KB »,
+`ramtop` = `$03000000` dans la vue mémoire, barre d’état « 2 MB + 32 MB TT ». Pour diagnostiquer un arrêt, borner la trace à une
 trame.
 
 ```sh
@@ -118,11 +125,19 @@ Depuis le 2026-12-04, chaque frontend propose le TT030 avec l’EmuTOS 512 Kio e
 - **Paquets** macOS, AppImage, Windows et Raspberry Pi (`packaging/stage_free_data.sh`) et
   paquet libretro (`system/neost`, entrée `firmware2` du `.info`).
 - **Android** : entrées « EmuTOS 512K US/FR - TT030 (experimental) » de la page ROM ;
-  réglages RAM (2, 4, 10 Mio), moniteur (VGA couleur, mono 1280 × 960) et sortie écoutée
-  ([README du paquet](../packaging/android/README.md#réglages-du-tt030-et-du-falcon030)).
-- **Web** : `?machine=tt`, RAM 2, 4 ou 10 Mio (défaut 4), bouton *Screen* pour le
-  moniteur mono. Pas de TT-RAM ni de disque SCSI sur ces deux frontends.
+  réglages RAM (2, 4, 10 Mio), TT-RAM (aucune, 4, 16, puis 32 à 1 024 Mio pour les cartes de
+  tiers, 2026-12-05), moniteur (VGA couleur, mono
+  1280 × 960) et sortie écoutée ; page DRIVES : disque dur sur la cible SCSI 0, disque compact
+  sur la cible 6 ([README du paquet](../packaging/android/README.md#réglages-du-tt030-et-du-falcon030)).
+- **Web** : `?machine=tt`, RAM 2, 4 ou 10 Mio (défaut 4), TT-RAM `?ttram=0|Nm` (N multiple de 4
+  jusqu'à 1 024, grammaire de `neost.cfg` ; liste de la page de 4 à 1 024 Mio, une taille hors
+  liste de l'URL garde son entrée), bouton *Screen* pour le moniteur mono ; *Hard disk image…* (SCSI 0) et *CD image…*
+  (SCSI 6).
 - **Borne** : `machine=tt` dans `neost.cfg` ([KIOSK.md](KIOSK.md#tt030-et-falcon030)).
+- **Débogage** (2026-12-04) : fenêtre *Chips* (PMMU avec traduction d'une adresse, FPU, MFP
+  et second MFP, SCU, SCC, 5380 et DMAC, NVRAM du MC146818 éditable), fenêtre CPU 68030
+  (piles, VBR, CACR), débogueur et explorateur de bitmaps en adresses 32 bits (TT-RAM).
+  Headless : `--inspect-at N VUES`, `--translate HEX` ([DEV.md](../DEV.md#débogage-headless-loutil-n1)).
 
 Le quartz est partout celui du headless : `resolveQuartz` impose l’oscillateur unique de
 32,215905 MHz.
@@ -215,6 +230,18 @@ demandent des relevés sur la carte TT.
 [Fiche Atari PTC1426](https://www.atari-computermuseum.de/archiv/archiv/werbung/st/PTM_144_PTC_1426.pdf) ·
 [Atari Compendium, §4.62](https://info-coach.fr/atari/software/_development/Atari-Compendium.pdf)
 
+Pas de défilement fin ni de décalage de ligne STE sur le TT : [B] le manuel matériel du TT
+(p. 22-24 du PDF, relu par OCR le 2026-12-04) donne `$8200-$8263` à la vidéo TT et
+`$8264-$83FF` « reserved », sans `$820E/F` ; [D] Hatari `ioMemTabTT.c` @ `36a8acf0` (note de
+NP) dit de même. Le balayage TT de NeoST ne lit ni `$FF8265` ni `$FF820F`.
+
+Deux démos y exercent la palette par ligne, jugées fidèles au 2026-12-04
+([`CASE_STUDIES.md`](CASE_STUDIES.md#démos-falcon-et-tt-2026-12-04)) : Dynamite (Unit 17)
+choisit la TT moyenne et peint son égaliseur en réécrivant la couleur TT 1 sur ses 38 lignes
+du bas ; TT-Highres (tSCc) écrit seize couleurs par ligne 2 à 9 cycles de la grille après la
+fin du DE, soit 87 à 94 cycles avant la ligne visible suivante (marge [F], phases HDE non
+relevées).
+
 ### Bureau GEM en TT-medium
 
 TOS 3.06 UK lit la résolution du bureau dans le deuxième champ de la ligne
@@ -280,6 +307,31 @@ contiguë. Il ne révèle rien sur un miroir au-delà d’un trou.
 la capacité configurée pour le CPU, le DMA et la vidéo. Il faut mesurer
 `$800000` et son éventuel alias bas avec une carte de 2 Mio, avant et
 après les écritures à `$FF8001`, pour déterminer le décodage dynamique.
+
+### Cycles de bus du 68030
+
+Le modèle est celui du Falcon ([guide Falcon](FALCON_BRINGUP.md#cycles-de-bus-du-68030)) :
+chaque cycle physique paie sa durée moins ce que la table de Moira en compte. Horloges à
+32 MHz :
+
+| Zone | Durée | Grade |
+| --- | ---: | --- |
+| ST-RAM | attente du créneau du processeur, puis 8 horloges (250 ns) | [B] Field Service Manual § 2.2.4, manuel matériel § II.4 : tranches de 250 ns partagées avec la vidéo ; [F] alternance permanente, créneau sur la première moitié de chaque période de 500 ns |
+| TT-RAM | 4 horloges, 2 par battement de rafale | [F] DRAM de 100 ns en mode quartet ([B] § II.4) ; équations de U111/U112 (XSTERM, feuille 1) absentes |
+| ROM | 4 horloges | [B] Field Service Manual, test des ROM : une attente qu'un bit du MCU peut ôter ; [F] base de 3 |
+| E/S | 4 horloges, plus les attentes du MFP, du PSG et de l'ACIA | [F] |
+
+Hors affichage, le texte laisse le processeur prendre deux tranches de suite : non
+modélisé. Le mot long mal aligné `$466` coûte deux créneaux. Banc `BUS030.PRG` sous TOS
+3.06 (programme en TT-RAM par les drapeaux de l'en-tête) : 4 lectures de ST-RAM, cache de
+données coupé, 37,8 → 111,8 horloges par tour ; `move.l (a3),(a4)` en TT-RAM 21,9 → 22,9 ;
+Hatari a03cd7c3 met la ST-RAM du TT sur 16 bits (`CE_MEMBANK_CHIP16`, `cpu/memory.c:1640`),
+contre le bus de 32 bits du manuel. `python3 tools/run_bus030_bench.py --machine tt` rejoue le
+banc (2026-12-05, TOS 3.06, 60 Hz) : 4 lectures de ST-RAM 112,9 horloges par tour,
+`move.l (a3),(a4)` en TT-RAM 23,2, `move.b $fffffa01.w,d2` 38,3 contre 20,1 pour
+`move.w d2,$ffff8240.w`. [B] Field Service Manual § 2.2.8.5 : le MCU sélectionne 6850, 68901
+et PSG et attend le DTACK du MFP ; l'attente propre du MFP s'ajoute donc au cycle d'E/S
+(durée [F], 500 ns reprises du ST).
 
 ### Relever les alias sur une carte 2 + 2 Mio
 
@@ -373,10 +425,13 @@ ST-RAM reste servie par le cache.
 
 Sur TT, XSINT n’atteint pas directement le TAI du MFP-ST. [B] Schéma, feuille 3 :
 le registre à décalage U309 (74LS164) est cadencé par CLK2, quartz divisé par 16,
-et sa sortie QH attaque TAI ; huit étages font 32 cycles de la grille. [F] Ses
-entrées A et B et la seconde entrée de la porte U907C ne se lisent pas sur le scan.
-NeoST garde donc TAI = XSINT sans retard, comme Hatari, qui décrit le même retard
-sans le modéliser.
+et sa sortie QH attaque TAI ; huit étages font 32 cycles de la grille. Relue à
+300 dpi (2026-12-04), la feuille montre A, B et CLR reliés ensemble à la sortie de
+U907C (SINT ⊕ RP908 broche 3), qui alimente aussi GPIP7 par U907D. Une descente vide
+le registre par CLR : TAI tombe aussitôt, et le décompte des fins de trame (AER bit 4 à
+0) n'est pas retardé. Une montée sort au 8ᵉ front de CLK2, 28 à 32 unités plus tard
+(`DmaSound::setXsint`, source `TT_TAI`). Hatari décrit le même retard sans le modéliser.
+[F] Phase de CLK2 contre la grille et polarité du SINT du TT.
 
 ### Stimuli de mesure pour vidéo, DMA et interruptions
 
@@ -627,8 +682,12 @@ en entier puis rejeté par MESSAGE REJECT ; la cible reste asynchrone et passe
 ### Lecteur de CD-ROM
 
 `--scsi-cd N=disque.iso` branche un lecteur de CD-ROM sur l’ID N (0 à 6) : une cible
-de type 5 à blocs de 2 048 octets, image ISO en lecture seule, sur le même jeu de
-commandes MMC que l’ATAPI du Falcon. Les commandes, les sources et les limites sont
+de type 5 à blocs de 2 048 octets, image ISO ou feuille `.cue` en lecture seule, sur le même
+jeu de commandes MMC que l’ATAPI du Falcon. Il joue les pistes audio d’une feuille `.cue`.
+Le TT n’a aucune entrée audio : la sortie ligne du lecteur est mêlée côté hôte à la sortie
+ligne du TT (`--cd-audio line`, défaut), ou n’est pas branchée (`off`). [B] TT030 Field
+Service Manual C302483-001 § 2.3.2 : seuls le PSG et le son DMA entrent dans le LMC1992.
+Le haut-parleur interne n’entend donc pas le CD. Les commandes, les sources et les limites sont
 décrites dans FALCON_BRINGUP.md, section « Lecteur de CD-ROM ». Le RST du bus SCSI
 lève l’unit attention et PREVENT ([B] SCSI-2 § 7.9 et § 9.2.4 c), comme la mise
 sous tension.
@@ -659,6 +718,38 @@ long, et le mot du tampon n’est plus en cache. Délégué `cback` de Moira, su
 le TT ; détail et recette dans CASE_STUDIES.md. [F] Le pilote reste non cohérent : un
 mot long lu par le CPU puis réécrit par le DMA serait périmé sur le fer aussi. Ce qui le
 trancherait : la même lecture sur un vrai TT, cache actif.
+
+## Systèmes et pilotes réels
+
+`python3 tools/run_os_judges.py --media DIR` (hors paliers ; médias, licences et empreintes :
+TEST_SOFTWARE.md, « TT et Falcon — systèmes et pilotes réels »). Résultats du 2026-12-04 :
+
+- **HDDRIVER 13.02 démo** sous TOS 3.06 UK : le pilote se charge depuis la cible SCSI 0,
+  balaie SCSI 0-7 et ACSI 0-7 et monte C: (`_drvbits` = 7, `_bootdev` = C:). Greffé par
+  `make_hd_image.py --driver-from`, il amorce aussi une image de 24 Mio.
+- **FreeMiNT 1.19** (`mint030`, protection mémoire active) sous EmuTOS 512k, 4 Mio + 16 Mio
+  de TT-RAM : XaAES et TeraDesk. Un script bash relit des binaires (MD5), écrit et relit
+  700 000 octets, puis un PRG forgé lit un bloc libéré : le noyau affiche « MEMORY
+  VIOLATION … AA=… PC=… » avec l'adresse et le PC exacts et le tue (SIGBUS). Sous TOS 3.06 +
+  HDDRIVER démo, MD5 et protection sont justes ; l'écriture, lente avec la démo, n'était pas
+  finie à la trame 7 000.
+- **NetBSD 11.1/atari**, noyau ATARITT par `loadbsd.ttp` : autoconfiguration (grfcc
+  640 × 400, kbd, fdc0, ser0 du MFP, zs0, ncrscsi0, sd0, nvr, lp, avmebus/vme), ramdisk de
+  sysinst depuis A:, `init`, menu de l'installeur, shell ; un `dd` de `sd0` vers `sd0` est
+  relu à l'hôte. Il a fallu corriger le 68030 : une faute de prefetch sur la cible d'un RTE
+  ne portait ni le bon SR ([C] contrat de NetBSD) ni l'adresse de l'étage B ([B] MC68030 UM § 8.2 ;
+  `extern/moira/NEOST_VENDOR.md`, CASE_STUDIES.md). Depuis les cycles de bus du 68030
+  (4e7be68e), le root device arrive vers la trame 2 650 au lieu de 2 020 et le ramdisk se lit
+  en ~80 s au lieu de 24 : le pilote relance READ SECTOR 0,54 ms après l'IRQ, contre 0,9 ms
+  entre deux secteurs, et un secteur sur douze environ attend un tour (interruptions
+  intercalées). Juge recalé le 2026-12-05 (10 300 trames). Même cause, plus marquée, au
+  Falcon ([guide Falcon](FALCON_BRINGUP.md#systèmes-et-pilotes-réels)).
+
+Lecteur B : NeoST le branche par défaut. NetBSD le détecte (RESTORE et TR00) et son
+`fddone()` (`atari/dev/fd.c`, netbsd-11) lit alors la file d'attente de l'unité 1 jamais
+ouverte : panique « MMU fault » à l'adresse 4. Défaut de NetBSD ; un TT livré n'a qu'un
+lecteur interne, la prise externe en accepte un second ([B] Field Service Manual
+C302483-001, § 1.3, face arrière). `--drive-b off` pour NetBSD.
 
 ## Coprocesseur
 

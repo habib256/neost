@@ -39,6 +39,9 @@ public:
 
     void setLogRegs(bool b)       { logRegs_ = b; }
     void setLogInterrupts(bool b) { logIrq_  = b; }
+    // --regs030 : registres de contrôle du 68030 ajoutés EN FIN de ligne, après SR=, pour
+    // que le préfixe comparable à MAME (PC, désassemblage, D0-A7, SR) reste identique.
+    void setLogRegs030(bool b)    { logRegs030_ = b; }
 
     // Appelé pour chaque instruction exécutée en `pc`.
     void onInstruction(uint32_t pc);
@@ -53,5 +56,6 @@ private:
     bool ownsFile_ = false;
     bool logRegs_  = false;
     bool logIrq_   = false;
+    bool logRegs030_ = false;
     uint64_t count_ = 0;
 };

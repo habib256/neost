@@ -869,6 +869,48 @@ EMSCRIPTEN_KEEPALIVE int neost_mount_disk(const char* path, int reset) {
     return 1;
 }
 
+// --- Disque dur et lecteur de CD-ROM du TT et du Falcon --------------------------
+// Image déposée par l'utilisateur dans le FS virtuel (shell : FS.writeFile, comme une
+// disquette). Disque dur : cible SCSI 0 du TT, IDE maître du Falcon ; le TOS ne sonde le bus
+// qu'au démarrage → boot à froid. L'Atari écrit dans l'image (elle ne vit que dans la page).
+// Rend 1 si monté, 0 sinon (machine sans ce port, image refusée).
+EMSCRIPTEN_KEEPALIVE int neost_mount_hd(const char* path) {
+    if (!g_machine || !path) return 0;
+    Machine& m = *g_machine;
+    const MachineType t = m.machineType();
+    bool ok = false;
+    if (t == MachineType::Tt) { m.bus.ttScsi.unmount(0); ok = m.bus.ttScsi.mount(path, 0); }
+    else if (t == MachineType::Falcon) { m.ide.unmount(0); ok = m.ide.mount(0, path); }
+    std::fprintf(stderr, "[web] hard disk %s: %s\n", ok ? "mounted" : "refused", path);
+    if (ok) whenUnparked(coldBoot);
+    return ok ? 1 : 0;
+}
+EMSCRIPTEN_KEEPALIVE void neost_eject_hd() {
+    if (!g_machine) return;
+    g_machine->bus.ttScsi.unmount(0);
+    g_machine->ide.unmount(0);
+    whenUnparked(coldBoot);
+}
+// Disque compact (.iso, ou .cue avec ses .bin dans le même dossier) dans le lecteur SCSI ID 6,
+// celui des exemples de MetaDOS. Premier disque : le lecteur se branche et la machine
+// redémarre (rend 2) ; ensuite le disque change à chaud, l'invité voit l'unit attention
+// (rend 1). 0 : refusé (machine sans SCSI, image illisible, tiroir verrouillé par l'Atari).
+constexpr int kWebCdScsiId = 6;
+EMSCRIPTEN_KEEPALIVE int neost_insert_cd(const char* path) {
+    if (!g_machine || !path) return 0;
+    Machine& m = *g_machine;
+    if (m.machineType() != MachineType::Tt && m.machineType() != MachineType::Falcon) return 0;
+    if (m.bus.ttScsi.cdRomId() < 0) {
+        if (!m.bus.ttScsi.mountedPath(kWebCdScsiId).empty() || !m.connectScsiCdRom(kWebCdScsiId, path)) return 0;
+        whenUnparked(coldBoot);
+        return 2;
+    }
+    return m.changeScsiCdRom(path) ? 1 : 0;
+}
+EMSCRIPTEN_KEEPALIVE int neost_eject_cd() {
+    return g_machine && g_machine->bus.ttScsi.cdRomId() >= 0 && g_machine->changeScsiCdRom(std::string()) ? 1 : 0;
+}
+
 // Monte une image dans le lecteur B (secondaire) — pas de reset (B ne boote pas).
 EMSCRIPTEN_KEEPALIVE int neost_mount_disk_b(const char* path) {
     return g_machine && path && g_machine->fdc.loadImage(path, 1);
@@ -1250,6 +1292,29 @@ int main(int argc, char** argv) {
     }, monBuf);
     const std::string monitor = monBuf;
 
+    // Carte de TT-RAM du TT : ?ttram=0|Nm, N multiple de 4 jusqu'à 256 ici — même grammaire que
+    // neost.cfg, --tt-ram et le cœur libretro (parseTtRamMiB) : cartes d'Atari de 4 ou 16 Mio
+    // ([B] TT030 Field Service Manual § 2.2.4), au-delà cartes de tiers (Machine::setTtRamSize).
+    // Aucune par défaut comme le headless ; une valeur invalide est annoncée et ignorée.
+    char ttRamBuf[16] = "";
+    EM_ASM({
+        var m = new URLSearchParams(location.search).get('ttram') || '';
+        stringToUTF8(m, $0, 16);
+    }, ttRamBuf);
+    const std::string ttRamArg = ttRamBuf;
+    // [F] Plafond propre à la page : 256 Mio. Le tas wasm s'arrête à 2 Gio (plafond par défaut
+    //     d'Emscripten, seul -sALLOW_MEMORY_GROWTH est posé) et un état sauvegardé recopie toute
+    //     la TT-RAM dans un vecteur (Bus : ar.raw), sans rattrapage d'un bad_alloc ; à 1 024 Mio
+    //     la machine et un seul état dépasseraient le tas. Non mesuré au-delà de 48 Mio. Tranché
+    //     par : un état sauvegardé à chaque taille dans un navigateur, ou -sMAXIMUM_MEMORY=4GB.
+    constexpr int kWebTtRamMaxMiB = 256;
+    int ttRamMiB = ttRamArg.empty() ? 0 : parseTtRamMiB(ttRamArg);
+    if (ttRamMiB > kWebTtRamMaxMiB) ttRamMiB = -1;
+    if (ttRamMiB < 0)
+        std::fprintf(stderr, "[web] ?ttram=%s ignored (0, or 4m to %dm in steps of 4m)\n",
+                     ttRamArg.c_str(), kWebTtRamMaxMiB);
+    const std::size_t ttRamBytes = ttRamMiB > 0 ? std::size_t(ttRamMiB) << 20 : 0;
+
     // ROM par défaut adaptée à la machine, et TOUTES libres — le bundle web est
     // public. ST / Mega ST : **EmuTOS 192 Ko**, qui est justement le build
     // « Atari ST ». STE et Mega STE : **EmuTOS 256 Ko**, le seul EmuTOS qui
@@ -1313,6 +1378,8 @@ int main(int argc, char** argv) {
     if (machTypeAdj == MachineType::Falcon)
         machine.bus.falconMonitor = monitor == "rgb" ? Bus::FalconMonitor::Rgb
                                   : monitor == "tv"  ? Bus::FalconMonitor::Tv : Bus::FalconMonitor::Vga;
+    if (ttRamBytes && machTypeAdj == MachineType::Tt && machine.setTtRamSize(ttRamBytes))
+        std::fprintf(stderr, "[web] TT-RAM: %zu MB\n", ttRamBytes >> 20);
 
     // FDC RAPIDE par défaut en WASM (délais commande/transfert ÷10, ≙ --fastfdc du
     // headless et la case « Fast floppy » du GUI). Le navigateur est le seul frontend

@@ -53,6 +53,15 @@ struct AndroidMenu {
     // machine) : CartridgeKey::Model et PortDevices::Device par port.
     int  cartKey    = 0;
     int  portDev[5] = {};
+    // Page DRIVES (dans le menu : machine en pause) : disque dur et disque compact du TT et du
+    // Falcon, choisis parmi les images du dossier d'import. `drivesSlot` = -1 pour la vue
+    // d'ensemble, 0 la liste des disques durs, 1 celle des disques compacts. Les choix vont
+    // dans `hw` (ttHd, falconHd, cd) et partent par reqHw : la boucle redémarre la machine
+    // pour un disque dur (le TOS ne sonde le bus qu'au démarrage), insère un disque compact à
+    // chaud.
+    bool drivesPage = false;
+    int  drivesSlot = -1;
+    std::vector<std::string> hdImages, cdImages;   // remplies par refreshDrives()
     int  diskSel   = 0;
     std::vector<std::string> disks;   // ludothèque, remplie par refresh()
     std::string dataDir;              // stockage INTERNE : données embarquées (diskA…)
@@ -82,6 +91,8 @@ struct AndroidMenu {
 
     // Relit la ludothèque (io/MediaScan) et recale la sélection sur le monté.
     void refresh();
+    // Relit les images de disque dur et de disque compact des deux dossiers.
+    void refreshDrives();
 
     // Dessine le menu (si `open`) ou le seul bouton d'ouverture. `uiScale` cale
     // les tailles sur la densité de l'écran.

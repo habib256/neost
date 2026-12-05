@@ -270,7 +270,7 @@ Moira::writeStackFrame1010(u16 sr, u32 pc, u16 nr, u16 ssw, u32 addr, u32 dataOu
 }
 
 template <Core C> void
-Moira::writeStackFrame1011(u16 sr, u32 pc, u32 ia, u16 nr, u16 ssw, u32 addr, u32 dataOut, u16 stageC, u16 stageB, u32 internal)
+Moira::writeStackFrame1011(u16 sr, u32 pc, u32 ia, u16 nr, u16 ssw, u32 addr, u32 dataOut, u16 stageC, u16 stageB, u32 internal, u32 stageBAddr)
 {
     // Internal registers
     push<C, Long>(0);
@@ -296,8 +296,8 @@ Moira::writeStackFrame1011(u16 sr, u32 pc, u32 ia, u16 nr, u16 ssw, u32 addr, u3
     // Internal registers
     push<C, Long>(0);
 
-    // Stage B address
-    push<C, Long>(0);
+    // Stage B address (NeoST: was always 0)
+    push<C, Long>(stageBAddr);
 
     // Internal registers
     push<C, Long>(0);
@@ -499,31 +499,58 @@ Moira::execBusError(StackFrame frame, int delay, const Registers *saved)
 
         // The pipe stages hold the two instruction words behind the opcode
         bool supervisor = status & 0x2000;
+        // NeoST: the frame stores IMAGES of the stages (MC68030UM 8.2, p. 8-27). Reading
+        // them is not a bus access of the program: translate with mmu.peek(), which walks
+        // the tables without side effects (no ATC entry, no U bit, no counted bus cycle),
+        // like the disassembler. mmu.translate() set the U bit of a page the program never
+        // touched when the stage B address lay there (review of 2026-12-05).
         auto peek = [&](u32 addr) -> u16 {
 
             addr &= addrMask<C>();
             if (mmu.isEnabled()) {
-                auto phys = mmu.translate(addr, supervisor ? FC::SUPERVISOR_PROG : FC::USER_PROG, false);
+                auto phys = mmu.peek(addr, supervisor ? FC::SUPERVISOR_PROG : FC::USER_PROG, false);
                 if (!phys) return 0;
                 addr = phys.value() & addrMask<C>();
             }
             return peekInstr(addr);
         };
-        u16 stageC = peek(reg.pc0 + 2);
-        u16 stageB = peek(reg.pc0 + 4);
+        /* NeoST: "For the long format, the long word at SP + $24 contains the
+         * address of the stage B word; the address of the stage C word is the
+         * address of the stage B word minus two" (MC68030UM 8.2, p. 8-27). The
+         * images of stages C and B are the words at these two addresses. Without
+         * an instruction fault, stage B is the word at PC + 4, as in the short
+         * format. A faulted prefetch is the stage B word (FB, as UAE reports
+         * it), except the word at PC + 2, which is stage C (FC): NetBSD
+         * (atari/locore.s, Lbe4) and Linux (m68k/kernel/traps.c, bus_error030)
+         * take the stage B address minus two as the fault address when FC is
+         * set. Moira raises a prefetch fault when the word is fetched, not when
+         * it is used: the stage reflects the fetch.
+         */
+        u16 ssw = frame.ssw;
+        u32 stageBAddr = reg.pc0 + 4;
+        if (ssw & SSW030::FB) {
+            if (frame.addr == reg.pc0 + 2) {
+                ssw = u16((ssw & ~(SSW030::FB | SSW030::RB)) | SSW030::FC | SSW030::RC);
+                stageBAddr = frame.addr + 2;
+            } else {
+                stageBAddr = frame.addr;
+            }
+        }
+        u16 stageC = peek(stageBAddr - 2);
+        u16 stageB = peek(stageBAddr);
 
         // The data output buffer holds the value of a faulting write
-        bool write = !(frame.ssw & SSW030::RW) && (frame.ssw & SSW030::DF);
+        bool write = !(ssw & SSW030::RW) && (ssw & SSW030::DF);
         u32 dataOut = write ? frame.data : 0;
 
         // A read-modify-write instruction is skipped by RTE if the handler has
         // emulated it. The address behind the instruction is kept in the frame.
-        u32 next = (frame.ssw & SSW030::RM) ? frame.pc : 0;
+        u32 next = (ssw & SSW030::RM) ? frame.pc : 0;
 
         if (write) {
-            writeStackFrame1010<C>(status, reg.pc0, 2, frame.ssw, frame.addr, dataOut, stageC, stageB, next);
+            writeStackFrame1010<C>(status, reg.pc0, 2, ssw, frame.addr, dataOut, stageC, stageB, next);
         } else {
-            writeStackFrame1011<C>(status, frame.pc, reg.pc0, 2, frame.ssw, frame.addr, dataOut, stageC, stageB, next);
+            writeStackFrame1011<C>(status, frame.pc, reg.pc0, 2, ssw, frame.addr, dataOut, stageC, stageB, next, stageBAddr);
         }
 
         // A pending completion belongs to the instruction that has just faulted
@@ -614,6 +641,16 @@ Moira::processException(const std::exception &exc, const Registers *saved)
             // Like UAE, the 68020 keeps the registers as they are and rolls
             // them back when the handler returns (see Restart).
             bool deferred = cpuModel <= CPUModel::M68020;
+
+            // NeoST (68030): a fault on the refill at the target of a change of flow
+            // belongs to the next instruction. The instruction that has changed the
+            // flow is complete; the frame stacks the target (see fullPrefetchAt).
+            if (be->atTarget) {
+
+                reg.pc = reg.pc0 = be->target;
+                execBusError<C>(be->stackFrame, 0, nullptr);
+                return;
+            }
             if (saved && !deferred) restoreRegisters(*saved);
 
             // UAE decrements an address register after the access has succeeded

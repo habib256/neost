@@ -265,6 +265,8 @@ public:
         machineType_    = machine;
         mfp.setHasBlitter(machineHasBlitter(machine));   // GPIP3 : pull-up R4 sans blitter
         mfp.setFalconWiring(machine == MachineType::Falcon);
+        dmasnd.setTaiDelay(machine == MachineType::Tt);   // U309 du TT (DmaSound::setXsint)
+        if (machine != MachineType::Tt) sched.cancel(Scheduler::TT_TAI);
         bus.scc         = machineHasScc(machine) ? &scc : nullptr;
         bus.falconIde   = machineHasFalconIde(machine) ? &ide : nullptr;
         ide.powerOn();
@@ -387,6 +389,9 @@ public:
     // Motif (en anglais, pour l'interface) du dernier refus d'en-tête ; vide si accepté.
     const std::string& lastStateError() const { return lastStateError_; }
     bool frameInProgress() const { return frameInProgress_; }   // trame commencée et pas finie (débogueur)
+    // Arrêt du débogueur : point d'arrêt ou de surveillance du 68000/68030, ou point
+    // d'arrêt du DSP56001 (Falcon). La trame en cours reste résumable dans les deux cas.
+    bool debugBreakHit() const { return cpu.breakpointHit() || (bus.dsp && dsp.breakHit()); }
     std::string lastStateError_;
     // Le dernier chargement refusé n'a pas pu rendre la session : machine remise sous tension.
     bool lastLoadReset() const { return lastLoadReset_; }
@@ -487,6 +492,15 @@ public:
     void setFalconMic(std::vector<int16_t> lr, uint32_t rate) {
         micLr_ = std::move(lr); micRate_ = rate;
     }
+    // Entrée « Audio In » du Falcon (cf. falconAudioIn) : rien de branché par défaut. Le
+    // headless y injecte un enregistrement mono (--falcon-audio-in) : échantillons de 16 bits
+    // à `rate` Hz, lus à la date d'émulation depuis la mise sous tension. Hors état.
+    void setFalconAudioIn(std::vector<int16_t> mono, uint32_t rate) {
+        audioIn_ = std::move(mono); audioInRate_ = rate;
+    }
+    // Niveau de l'entrée « Audio In » à `date` (pleine échelle du PSG = 1), mêlé au PSG avant
+    // le codec : enregistrement injecté et lecteur de CD routé là. Sans effet sur l'état.
+    float falconAudioIn(int64_t date);
     // Fenêtre audio de la dernière trame finalisée, pour neost::mixEmulatedFrame : nul
     // hors Falcon (le chemin YM + DMA STE reste celui des autres profils).
     // Sur TT, une fenêtre sans Crossbar qui porte le choix du haut-parleur (setTtSpeaker).
@@ -553,6 +567,36 @@ public:
     }
     bool changeScsiCdRom(const std::string& iso, bool force = false) { return bus.ttScsi.changeCdRom(iso, force); }
     bool disconnectScsiCdRom() { return bus.ttScsi.unmountCdRom(); }
+
+    // --- Son des lecteurs de CD (PLAY AUDIO) -----------------------------------------------
+    // Où va la sortie analogique des lecteurs branchés (configuration, hors état) :
+    //   Line : sortie ligne du lecteur mêlée côté hôte à la sortie écoutée (prises RCA du TT,
+    //          casque du Falcon) — un lecteur externe branché au même amplificateur. Le TT
+    //          n'a aucune entrée audio ([B] TT030 Field Service Manual C302483-001 § 2.3.2 :
+    //          PSG et son DMA seuls vers le LMC1992) : c'est son seul chemin. Défaut.
+    //   Mic  : Falcon030, prise micro de l'ADC du codec, le branchement que décrit Atari :
+    //          [B] Toolkit Falcon030 Hardware.33 (2/1/93) : « A 200k Ohm resistor should be used
+    //          in series on each microphone input when connected to a 1V RMS "Line" level
+    //          signal (such as the Line Out signals from a CD player) ». Le son passe alors par
+    //          $FF8938 (voie micro), le gain de l'ADC et l'additionneur : TOS choisit le PSG
+    //          sur les deux voies, le CD n'est entendu que si le logiciel choisit le micro.
+    //          Le Falcon n'a pas de baie de CD interne.
+    //   AudioIn : Falcon030, entrée « Audio In » mêlée au PSG avant le codec (cf.
+    //          falconAudioIn), mono. Sur option seulement : le schéma rév. A ne lui donne
+    //          aucune broche d'entrée (cf. falconAudioIn), Line reste le défaut [F].
+    //   Off  : non branchée.
+    enum class CdAudioRoute : uint8_t { Line = 0, Mic = 1, Off = 2, AudioIn = 3 };
+    void setCdAudioRoute(CdAudioRoute r) { cdRoute_ = r; }
+    // « line », « mic », « audioin », « off » (neost.cfg cd_audio=, --cd-audio) ; inconnu : Line.
+    static CdAudioRoute cdAudioRouteNamed(const std::string& n) {
+        return n == "mic" ? CdAudioRoute::Mic : n == "off" ? CdAudioRoute::Off
+             : n == "audioin" ? CdAudioRoute::AudioIn : CdAudioRoute::Line;
+    }
+    CdAudioRoute cdAudioRoute() const { return cdRoute_; }
+    // Somme des sorties analogiques des lecteurs branchés à la date `date` (unités du
+    // Scheduler), pleine échelle ±1 par lecteur. Sans effet sur l'état.
+    void cdAnalogOut(int64_t date, float& left, float& right);
+    bool cdAudioPlaying() const;
 
     // Active la NE2000/EtherNEC. Refuse si une cartouche est montée (conflit de
     // fenêtre $FA0000) — renvoie false et n'active rien. N'est PAS remise à zéro
@@ -710,7 +754,11 @@ private:
     PsgAdcTap psgTap_;                // Falcon : PSG daté pour l'ADC du codec (dans l'état)
     std::vector<int16_t> micLr_;      // Falcon : enregistrement injecté au micro (hors état)
     uint32_t micRate_ = 0;
-    neost::FalconAudio ttAudio_;      // TT : choix du haut-parleur seul (hors état)
+    std::vector<int16_t> audioIn_;    // Falcon : enregistrement injecté à « Audio In » (hors état)
+    uint32_t audioInRate_ = 0;
+    neost::FalconAudio ttAudio_;      // TT : choix du haut-parleur et fenêtre audio (hors état)
+    CdAudioRoute cdRoute_ = CdAudioRoute::Line;   // son des lecteurs de CD (hors état)
+    void wireCdRoms();                // horloge des lecteurs de CD (ctor, setClocks)
     // Coprocesseur du Falcon pour l'en-tête d'état : 0 aucun, 1 MC68881, 2 MC68882.
     uint8_t falconFpuCode_() const { return bus.fpu.present ? (cpu.fpu68881() ? 1 : 2) : 0; }
     void wireCrossbar();              // rappels du Crossbar (ctor)
@@ -757,6 +805,10 @@ private:
     void retargetTimerB(bool startOfLine); // AER3 : ancien front servi avant mutation
     // TBI (= DE) pendant le mode pulse du Timer B : un événement à chaque front de DE.
     int64_t timerBEdgeCycle(int line, bool startOfLine);
+    // Début (cycle absolu) de la ligne `line` de la trame : grille ligne à ligne du VIDEL sur
+    // Falcon (Videl::startLine), sinon grille de la trame décalée des lignes raccourcies.
+    int64_t lineStartAt_(int line);
+    void retimeVidelLine_();       // Falcon : événements de la ligne qui commence
     void armTbiEdge(int64_t after);
     void onTbiEdge();
     void onTbiPulseMode(bool on);

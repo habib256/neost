@@ -48,6 +48,18 @@ int testMfpGpipLines() {
         m.setDspLine(false);m.setDspLine(true);eq("Falcon HREQ front suivant",m.iprb&0x08,0x08);
         m.setIdeLine(true);eq("Falcon IDE même niveau",m.iprb&0x80,0);
     }
+    {   // Falcon : I2 = IRQ de l'ACIA MIDI seule ([B] schéma rév. A f. 2, U24 broche 7),
+        // I4 = celle des deux ACIA ; l'ACIA clavier ne touche pas I2.
+        Mfp m;m.setFalconWiring(true);m.write8(0xFFFA03,0);m.write8(0xFFFA09,0x04);
+        eq("Falcon I2 au repos",m.read8(0xFFFA01)&0x14,0x14);
+        m.setAciaLineKbd(true);eq("Falcon ACIA clavier : I4 seul",m.read8(0xFFFA01)&0x14,0x04);
+        eq("Falcon ACIA clavier : pas d'IRQ I2",m.iprb&0x04,0);
+        m.setAciaLineKbd(false);m.setAciaLineMidi(true);
+        eq("Falcon ACIA MIDI : I2 et I4 bas",m.read8(0xFFFA01)&0x14,0);
+        eq("Falcon ACIA MIDI : front I2",m.iprb&0x04,0x04);
+        Mfp st;const int i2=st.read8(0xFFFA01)&0x04;st.setAciaLineMidi(true);
+        eq("ST : MIDI hors de I2",st.read8(0xFFFA01)&0x04,i2);
+    }
     std::printf("[selftest-mfp-gpip-lines] %d checks, %d FAIL\n",checks,failures);return failures;
 }
 #ifdef NEOST_MFP_GPIP_LINES_TEST_MAIN

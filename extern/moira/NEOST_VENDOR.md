@@ -344,6 +344,129 @@ Garde : `neost-selftest`, `testTtCback` (`tests/tt_ciin_logic.cpp`) : défaut en
 rechargé après réécriture par l'hôte, ligne de TT-RAM servie par la rafale. À proposer à
 l'amont (délégué générique, défaut inchangé) ; rien n'est posté.
 
+## MC68030 : BRA et remise du cache de données sur le calcul d'adresse (2026-12-04)
+
+Le cœur `C68020` compte le 68030 avec la colonne « 20 » des tables, celle du 68020, puis
+`syncCyclePenalty`. Deux écarts à la table du 68030 faussaient la boucle de calibrage
+d'Entracte (EXA, 1996), qui exige 16 641 à 16 896 tours de `tst.w $468.w / bne.w / addq.w
+/ bra.b` par trame de 50 Hz sur un vrai Falcon, caches actifs (`docs/CASE_STUDIES.md`).
+
+[B] MC68030UM 3e éd. (`extern/datasheets/MC68030_UM_3ed_1990.pdf`, sha256
+`ec2a2e6c…f08d185d`) :
+
+- § 11.6.15 p. 11-48 : un Bcc pris dure 6 horloges dans le cas cache (tête 6, queue 0) ;
+  BRA n'a pas d'entrée propre. `execBra` comptait 10, la valeur du 68000. Patch : 6 pour
+  les modèles `M68030` et `M68EC030`, la colonne 68020 reste à 10 (non vérifiée).
+- § 11.4 p. 11-16, règles 1b et 1c : un opérande lu dans le cache de données retire au
+  calcul d'adresse (tableau § 11.6.1) une horloge quand sa queue vaut 1 ou 2, rien quand
+  elle vaut 0. Patch : `DCache::read` note `lastHit`, `readDataCache` pose
+  `Moira::dataCacheHit` (lecture non à cheval), `readOp` retire une horloge de
+  `budget.penalty` pour tout mode mémoire sauf `(xxx).L` et, depuis le 2026-12-05, sauf
+  les modes indexés au format complet (bit 8 de l'extension, lu avant le calcul d'adresse :
+  queue 0 pour toutes ses formes au tableau § 11.6.1 p. 11-27, doublement indirectes
+  comprises, règle 2 du § 11.4). Garde : `testFalconFullFormatCache`
+  (`tests/bus030_logic.cpp`). Fea et fiea séparés depuis le 2026-12-05 (section suivante) ;
+  `(An)+` a la tête 0 et la queue 1 au tableau fea (p. 11-26, colonnes Head/Tail) : sa remise
+  est juste (la relecture du 2026-12-05 avait lu la tête comme la queue).
+
+Calcul du § 11.3 pour la boucle d'Entracte : 3 (fea `(xxx).W` remisée) + 2 (TST) + 6 (Bcc.W
+non pris) + 2 (ADDQ) + 6 (BRA) = 19 horloges, contre 24 avant le patch. Aucun champ
+sérialisé : les deux drapeaux sont transitoires, remis à faux avant chaque lecture.
+
+Mesure : Entracte compte 16 792 tours (13 314 avant), dans sa fenêtre ; recette dans
+`docs/FALCON_BRINGUP.md` § Cycles de bus du 68030 (démo du corpus privé, jamais versionnée).
+Les machines 68000 n'utilisent pas ce chemin.
+
+## MC68030 : remise du cache de données selon la forme fiea (2026-12-05, lot fin)
+
+[B] MC68030UM 3e éd. (sha256 `ec2a2e6c…`), § 11.6.2 p. 11-28 et 11-29, tableau « Fetch
+Immediate Effective Address » (colonnes Head et Tail) : quand un immédiat ou le second mot
+de l'instruction précède le calcul d'adresse, la queue vaut 0 pour `#.W,(d16,An)`,
+`#.L,(d16,An)`, `#.L,(An)`, `#.L,-(An)` (et `(xxx).L`, le format complet, comme au tableau
+fea), 1 pour `#.W,(An)` et `(An)+`, 2 pour `#.W,-(An)`, `(xxx).W` et le format bref. Les
+instructions qui prennent ce temps : § 11.6.9 (ADDI, SUBI, ANDI, ORI, EORI, CMPI `#,Mem`,
+renvoi « ** »), § 11.6.13 (BTST, BCHG, BCLR, BSET `#,Mem`, renvoi « # »), § 11.6.8 (CMP2,
+MULS.L, MULU.L, DIVS.L, DIVU.L, renvoi « ** »).
+
+Patch : `u8 Moira::fieaImm` (`Moira.h`, transitoire, hors état), posé par `execAddiEa`,
+`execAndiEa`, `execCmpiEa` (1 pour un immédiat .B/.W, 2 pour .L), `execBitImEa`,
+`execMull`, `execDivLong` et `execChkCmp2` (1 : second mot) juste avant `readOp`, consommé
+et remis à 0 à l'entrée de `readOp` ; la remise (règles 1a-1c du § 11.4) est refusée pour
+les formes fiea à queue 0. `(d16,PC)` suit `(d16,An)` : [F] le tableau fiea au format bref
+ne nomme que `(d16,An)`, ses lignes du format complet réunissent les deux. Les machines
+68000 n'y passent pas.
+
+Garde : `neost-selftest`, `testFalconFieaCache` (`tests/bus030_logic.cpp`) : dans le cas
+cache, deux CMPI.L `#,(A0)` coûtent 2 horloges de plus que deux CMPI.W `#,(A0)` (la table
+68020 de Moira les compte pareil), deux CMPI.W `#,(4,A0)` 14 horloges (12 avant), deux
+TST.W `(4,A0)` (fea) toujours 12. Mutation (forme fiea ignorée) : 2 échecs. Entracte
+inchangé (16 792 tours, boucle de fea `(xxx).W`).
+
+## MC68030 : images des étages lues sans effet de bord (2026-12-05, lot fin)
+
+`execBusError` (68030) lisait les images des étages C et B par `mmu.translate` : sur une
+page absente de l'ATC, le parcours des tables posait l'entrée d'ATC et le bit U du
+descripteur et comptait ses cycles de bus. [B] MC68030UM § 8.2 p. 8-27 : la trame porte les
+IMAGES des étages, qui sont déjà dans le processeur ; les relire n'est pas un accès du
+programme. Patch : `mmu.peek` (parcours sans effet de bord, celui du désassembleur), puis
+`peekInstr` comme avant. Aucun état. Garde : `neost-selftest`, « 68030 sous PMMU »
+(`tests/tt_mmu030_logic.cpp`), cas 10 : défaut de donnée dont l'étage B est sur une page
+valide jamais parcourue ; l'image est lue, le bit U de son descripteur reste à 0 (posé
+avant le patch, mutation vérifiée).
+
+## MC68030 : numéro du transfert d'opérande pour l'hôte (2026-12-05)
+
+Avant : l'adaptateur de NeoST (`NeostMoira::bus030Cycle`, `src/core/Cpu68k.cpp`) devinait
+la suite d'un opérande (second mot d'un mot long sur un port de 16 bits) à l'adresse
+suivante, dans la même instruction, le même sens et la même horloge. Deux opérandes
+consécutifs en mémoire (CMPM `(An)+,(An)+`, MOVEM) passaient pour un seul : 2 horloges de
+trop par opérande après le premier.
+
+[B] MC68030UM 3e éd. (sha256 `ec2a2e6c…`), § 7.2.3 tableau 7-6 : le nombre de cycles d'un
+transfert dépend de la taille de l'opérande et du port ; § 11.6 : la table compte deux
+horloges par lecture ou écriture d'opérande.
+
+Patch : `u32 Moira::operandSeq` (`Moira.h`), incrémenté à l'entrée de `read` et `write`
+(`MoiraDataflow_cpp.h`, cœur `C68020` seul, après la complétion d'un cycle par le
+gestionnaire de bus error, avant le cache de données et la découpe selon le port). Les cycles
+physiques qui portent le même numéro sont la suite d'un seul opérande ; l'hôte compare le
+numéro. Transitoire, hors état (`serialize030` et le témoin `coreChecksum` inchangés) ; le
+cœur n'en tire aucun cycle. Les machines 68000 n'y passent pas.
+
+Garde : `neost-selftest`, `testFalconOperands` (`tests/bus030_logic.cpp`) : deux CMPM.W
+`(A0)+,(A0)+` coûtent autant que deux CMPM.W `(A1)+,(A0)+` ; un registre de plus coûte 10
+horloges à MOVEM.L et 6 à MOVEM.W sur la ST-RAM du Falcon.
+
+## MC68030 : défaut à la cible de JSR, BSR, RTD et du gestionnaire d'exception ; étage B (2026-12-05)
+
+Suite de la section du 2026-12-04 (défaut de prefetch, adresse de l'étage B). Trois
+restes relevés à sa relecture :
+
+- JSR, BSR et RTD (cœur `C68020`) passent par `fullPrefetchAt` : un défaut sur les deux
+  premiers mots de la cible est pris après l'instruction (PC = cible, adresse de retour
+  empilée, `BusError::atTarget`), comme RTE, RTS, JMP, BRA, Bcc, DBcc. `jumpToVector`
+  (modèles 68030 seuls ; le `try` est dans la branche des cœurs autres que 68000) pose `atTarget` quand le premier ou le second mot du
+  gestionnaire faute : la trame de l'exception reste sur la pile, le SR est celui du
+  superviseur, le PC empilé celui du gestionnaire. Avant : registres d'avant l'instruction
+  (JSR, BSR, RTD, TRAP refaits après le RTE) ou, pour une interruption, PC de l'instruction
+  interrompue avec le SR du superviseur (le gestionnaire d'interruption était sauté).
+- Adresse de l'étage B en SP + $24 : [B] § 8.2 p. 8-27, « the long word at SP + $24 contains
+  the address of the stage B word; the address of the stage C word is the address of the
+  stage B word minus two ». `execBusError` (68030) la pose toujours : PC + 4 sans défaut
+  d'instruction (défaut de donnée : 0 avant), l'adresse fautive pour un défaut d'étage B, et
+  l'adresse fautive + 2 avec FC + RC à la place de FB + RB quand le mot fautif est en PC + 2
+  (la branche FC était morte). Les images des étages C et B sont lues à ces deux adresses.
+  [C] NetBSD `sys/arch/atari/atari/locore.s` (netbsd-11), `Lbe4`, et Linux
+  `arch/m68k/kernel/traps.c:626-630` (`bus_error030`, master lu le 2026-12-05) : adresse de
+  la faute = étage B, moins 2 si FC (format $A : PC + 4, moins 2 si FC).
+  [F] Moira lève le défaut à la lecture du mot, pas à son usage : l'étage dit où le mot a été
+  lu, relativement au PC de la trame. Tranché par : la trame relevée sur un vrai 68030 (JMP
+  sur le dernier mot d'une page suivie d'une page invalide).
+
+Aucun état. Garde : `neost-selftest`, « 68030 sous PMMU » (`tests/tt_mmu030_logic.cpp`),
+cas 4 à 9 : JSR, BSR.L, RTD, TRAP vers une page absente, mot de l'étage C absent, défaut de
+donnée (étage B = PC + 4, image de l'étage C).
+
 ## En-têtes standard explicites (2026-11-09)
 
 `Moira.cpp` inclut `<cstdlib>` pour les appels `std::getenv` du diagnostic
@@ -787,3 +910,43 @@ ainsi le contenu vu par le processeur, même quand il diffère de la RAM.
 `Cache::serialize`/`ICache::serialize` de l'amont depuis `57a7035f` (archive à
 `operator<<`), dans un autre ordre (tableau par tableau, l'amont entrée par entrée) ; il reste tant que `StateArchive` ne parle pas ce protocole
 (`TODO.md` § 9, *Sérialisation amont du cœur*).
+
+## MC68030 : défaut de prefetch, adresse de l'étage B et cible d'un changement de flot (2026-12-04)
+
+Avant : la trame $B d'un défaut sur le flot d'instructions (SSW FB + RB) portait 0 à
+SP + $24. Et un défaut au rechargement de la cible d'un RTE, RTS, JMP… remettait les
+registres d'avant l'instruction : la trame portait le SR et le PC de l'instruction de saut.
+
+[B] MC68030UM 3e éd. (sha256 `ec2a2e6c…`), § 8.2 p. 8-27 : « A bus error occurring during an
+instruction stream access is not processed until the processor attempts to use the
+information » ; « For the long format, the long word at SP + $24 contains the address of
+the stage B word ». [D] Hatari `cpu/cpummu030.c:1879 @ 36a8acf0` : `mm030_stageb_address`
+reçoit l'adresse de la faute, écrite par `newcpu_common.c:1578-1580`.
+Le même paragraphe ajoute : « Bus errors reported by the on-chip MMU are also processed
+immediately » ; aucune phrase du manuel ne fixe le SR et le PC empilés quand la faute frappe
+la cible d'un RTE. Ce choix-là (SR chargé, PC = cible) est donc [C] : contrat du gestionnaire
+de NetBSD (`sys/arch/atari/atari/locore.s` @ netbsd-11, `Lbe0`-`Lbe10`), qui choisit
+l'espace d'après le SR empilé et tourne sur de vrais TT. Ce qui le trancherait : la trame
+relevée sur un vrai 68030 (RTE vers une page invalide).
+
+Patch : `writeStackFrame1011` reçoit `stageBAddr` ; `execBusError` (68030) y met l'adresse
+logique du prefetch fautif quand FB ou FC est posé, 0 sinon. `fullPrefetchAt` (68030 seul)
+marque `BusError::atTarget` et la cible ; `processException` ne restaure alors pas les
+registres : PC et PC0 = cible, SR celui que l'instruction a chargé, trame $B ordinaire,
+et le RTE du gestionnaire reprend à la cible. Aucun état, `serialize030` inchangé.
+
+Effet observé : NetBSD 11.1/atari (noyau ATARITT, `loadbsd.ttp`) paniquait « MMU fault » au
+premier `init` : `vm_fault(kernel_map, 0)`, PC $25AE (RTE de `rei`). Son gestionnaire
+(`atari/locore.s`, `Lbe4`) prend l'adresse de l'étage B comme adresse de la faute et le SR
+empilé pour choisir l'espace. Après le patch, `init` et l'installeur démarrent.
+[F] Avec la MMU active, un défaut de bus de l'hôte sur un prefetch porte l'adresse physique ;
+seule la MMU fournit ici l'adresse logique. [F] Le second mot à la cible (cible + 2) faute
+aussi avec PC = cible, sans attendre son usage.
+Portée (relecture du 2026-12-04) : seuls les appelants de `fullPrefetchAt` étaient
+concernés (RTE, RTR, RTS, JMP, BRA, Bcc, DBcc) et la branche « FC » de `stageBAddr` était
+morte. Étendu le 2026-12-05 à JSR, BSR, RTD et au saut vers un gestionnaire d'exception,
+étage C compris (section « défaut à la cible de JSR, BSR, RTD… » plus haut).
+
+Garde : `neost-selftest`, « 68030 sous PMMU » (`tests/tt_mmu030_logic.cpp`), cas 3 : RTE vers
+une page utilisateur absente, trame relevée par le gestionnaire (SR utilisateur, PC = cible,
+FB + RB, étage B = cible), page validée, code utilisateur exécuté.

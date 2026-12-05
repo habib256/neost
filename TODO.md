@@ -14,7 +14,6 @@ la TT-RAM, le SCSI et la reprise. Les extensions Falcon restent au § 10.
 | Priorité et état | Chantier | Critère de clôture |
 | --- | --- | --- |
 | **P3 ⏸ matériel** | **Octets vides des E/S du TT** | `$FF8716-871F`, `$FF8C16-8C1F`, `$FF8C88-8C8F`, `$FF820B/0C/8261/8266-827F`. Relevé le 2026-12-04 au 68030 : aucune erreur de bus ; NeoST rend `$FF`, sauf `$FF8261` (`$00`). Hatari a03cd7c3 rend `$00` partout, mais son commit `f3e908da` dit des registres vidéo « for TT, use the same behaviour as Falcon for now (not verified) », et les plages SCSI/SCC (`b7dd0579`, `ac44c49f`) ne citent aucune mesure : pas de source pour changer. Même cas pour `$FF820E/0F` et `$FF8264/65` (pas de défilement fin sur TT) : l'en-tête de `ioMemTabTT.c` @ 36a8acf0 cite une lecture sur TT (`$FF`, `$01`, `$82`, `$65`, « data last seen on the bus ») ; NeoST rend `$FF`. Tranche : une lecture sur un TT. |
-| **P2 ⏸ schéma** | **Retard XSINT → TAI sur TT** | [B] Schéma f. 3 : U309 (74LS164) cadencé par CLK2, QH sur TAI. Les entrées A/B et la seconde entrée de U907C ne se lisent pas sur le scan. Un scan plus fin ou une sonde sur TAI fixera la polarité et le sort d’une trame en boucle. |
 | **P2 ⏸ matériel** | **Diviseur du son DMA du TT** | Horloge CLK16F [B], diviseurs /640 [D] Hatari : mesurer 50 337 Hz contre 50 066 Hz à la sortie audio d’un TT. |
 | **P1 ⏸ pilote** | **Compatibilité LocalTalk** | Rejouer une session avec un pilote LocalTalk tiers. Les cartouches du banc échangent RTS, CTS et données LLAP après sélection du LAN. La réception d’une trame interrompue et les collisions restent à comparer au réseau physique. |
 | **P1 ⏸ matériel** | **Décodage de la ST-RAM** | Relever les alias à 4 Kio et à 8 Mio avant et après écriture de $FF8001 sur une carte 2 + 2 Mio. Le manuel ne précise pas le décodage de la dernière fenêtre sur cette variante. |
@@ -208,7 +207,9 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   (1,2,1)/4 d'anti-repliement : à 6 258 Hz, le vrai STE coupe vers 2,5 kHz. Changement audible de
   tout son DMA. Gardé comme possibilité, sans intérêt pour l'instant : décision de l'auteur
   (2026-11-27), le filtre dégrade la qualité du son. Si on y revient, le type de filtre se tranche
-  par la fiche du MF4 (National).
+  par la fiche du MF4 (National). Le TT a le même ([B] TT030 Field Service Manual C302483-001
+  rév. B § 2.3.2.2 : quatre pôles à 40 % de la fréquence d'échantillonnage, puis deux pôles à
+  15 kHz), non modélisé non plus.
 - **YM du STE sur SCLK ?** · P3 ⏸ source · [D] — Hatari `clocks_timings.c:222-223,243 @ f0736b24` tire CLK2
   du YM de l'oscillateur U303 (8 010 613 Hz) sur STE/Mega STE : 250 331 pas/s contre 250 663 chez NeoST,
   −2,3 cents. Tranché par : le schéma STE C300780 (feuille de l'U303) ou une fréquence de sortie mesurée.
@@ -529,6 +530,15 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   ne sont pas vues, et l'exécution est datée à l'adresse logique quand la PMMU traduit. Un mot
   d'extension réécrit alors qu'il est déjà dans le cache d'instructions est mesuré tel qu'en
   mémoire (longueur Exec, [F] dans `Cpu68k.cpp`).
+- **Débogueur du 68030 et du DSP : restes** · P3 ⭘ — les vues *Chips* et `--inspect-at`
+  sont faites ([DEV.md](DEV.md#débogage-headless-loutil-n1)), le désassembleur lit l'adresse
+  logique à travers la PMMU et `--regs030` trace les registres du 68030 (2026-12-05). Restent :
+  reprise d'un arrêt du DSP qui ne
+  perturbe pas la datation 68030/DSP, et 68030 arrêté à la date de l'arrêt du DSP (il s'arrête
+  aujourd'hui là où le DSP est rattrapé, jusqu'à une trame plus tard) ; vue mémoire de la palette du VIDEL et des FIFO du
+  Crossbar ; le harnais `--heat-at` ne vise pas un `InputScalar` ni un `CollapsingHeader` par
+  `item` (clic sur le libellé), ni un `BeginCombo` sous un onglet de *Chips* (ID pris sous la pile
+  de l'onglet), recours à `win X Y`.
 - **Carte de chaleur à travers le retour arrière** · P3 ⭘ — reset, reconfiguration et tout
   chargement d'état effacent la carte ; la garder par instantané de l'anneau coûterait une copie
   par pas.
@@ -560,7 +570,11 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
   comme Metal) : capturer par F8 en jeu. Le pilote **Metal** de RetroArch (1.22.2, macOS)
   ralentit tout, accélération du chargement coupée comprise, sauf bouton du touchpad tenu
   (Cocoa fait alors tourner sa boucle autrement) ; Vulkan charge seul. Défaut de RetroArch,
-  pas du cœur : la notice conseille Vulkan. Depuis le 2026-11-26, chaque run de
+  pas du cœur : la notice conseille Vulkan. Le pilote **gl** (contexte 2.1 de macOS) a montré
+  le 2026-12-05 que les `.glslp` ne compilaient pas (`#version 130`, corrigé : plus de ligne
+  `#version`, validé par `check_glsl.py` seulement) ; effet à l'écran à revoir, et la fenêtre
+  gl y est tombée à 0 % de CPU après ~3 min (Falcon sous EmuTOS, bureau jamais atteint avec ses
+  icônes). Depuis le 2026-11-26, chaque run de
   `release.yml` laisse un zip prêt à copier par hôte (Linux x86_64 et arm64, macOS
   universel, Windows x86_64), joué par le banc sur son hôte : de quoi faire l'essai.
 - **Publier les paquets libretro** · P3 ⏸ décision — pas de sortie libretro pour l'instant
@@ -623,7 +637,8 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
   le 2026-12-03) ; lire la langue du clavier dans la
   NVRAM pour les TOS multilingues au lieu de la première table de la ROM.
 - **Shaders GLSL et `neost-rf` sur un vrai pilote** · P2 ⭘ — la branche GLES 2 des `.glsl`
-  n'est que compilée par glslang ; le job CI « Rendu slang contre GLSL » n'a jamais tourné ;
+  (la seule que RetroArch prend sous GLES, GLES 3 compris, depuis le retrait de `#version` le
+  2026-12-05) n'est que compilée par glslang ; le job CI « Rendu slang contre GLSL » n'a jamais tourné ;
   `neost-rf` demande du `highp` en fragment (faux sur un Mali-400) et son coût sur un Pi
   n'est pas mesuré. Le manuel de service du 520ST/1040ST et le schéma C070231 (feuille 3)
   établissent le quartz couleur séparé (4,433618 MHz en PAL), sa boucle à phase asservie
@@ -776,32 +791,38 @@ partagent leurs sources. La chaîne MFP→IPL de NeoST ajoute ses propres délai
 Le [guide Falcon](docs/FALCON_BRINGUP.md) fixe les configurations et les contrôles
 du profil utilisable. Les extensions ci-dessous viennent après la feuille de route TT.
 
-- **Balayage VIDEL** · P3 ⏸ matériel — la puce, sa cadence, ses bordures peintes au pixel daté (haute et basse comprises), le moniteur mono, la banque, l'overlay et la synchro externe sont faits ([guide](docs/FALCON_BRINGUP.md#videl), `run_falcon_video.py`). Restent les [F] du modèle, à trancher sur un Falcon : retard du pipeline entre compteur et pixel (cas « raster »), date du HBL dans la ligne, ligne du doublé qui porte le DE du Timer B, avance du compteur pendant le DE, champs de l'entrelacé, effet de HDE sur l'image, diviseur après un `$FF8260` écrit avec des timings Falcon chargés, changements de HHT ou de VMD en cours de trame (pris à la trame suivante ; Falcon_MiSTer `03d7ec28` les latche à chaque ligne), ce que la broche mono porte en 2, 4 et 8 plans, terme du bit 8 de VCO dans la bordure gauche ([E] « Authoritative guide to the Falcon video hardware », à retrouver), et l'arrêt du générateur de timings quand l'horloge externe (`$FF820A` bit 0) est choisie sans genlock (NeoST ne rend que l'image noire et garde HBL et VBL).
+- **Balayage VIDEL** · P3 ⏸ matériel — la puce, sa cadence, ses bordures peintes au pixel daté (haute et basse comprises), le moniteur mono, la banque, l'overlay, la synchro externe et la grille ligne à ligne (HHT, HDB, HBE, HBB, LWD, horloge et largeur de pixel pris au début de chaque ligne, registres verticaux comparés au compteur à chaque ligne) sont faits ([guide](docs/FALCON_BRINGUP.md#videl), `run_falcon_video.py`). Restent les [F] du modèle, à trancher sur un Falcon : retard du pipeline entre compteur et pixel (cas « raster » ; le Cook Book d'Atari place deux rafales de lecture avant le DE), date du HBL dans la ligne et écart entre l'origine d'une ligne NeoST et le début vrai de la ligne (le latch y tombe), ligne du doublé qui porte le DE du Timer B, avance du compteur pendant le DE, champs de l'entrelacé, registres verticaux comparés à la ligne et non à la demi-ligne, ligne devenue affichée hors de la fenêtre de la trame (comptée par le Timer B, pas dessinée), VSS et HSS sans effet (synchros non modélisées), effacement à l'intérieur de l'affichage par des VBB/VBE fixes (« 124 Beers Later » selon Falcon_MiSTer, non modélisé), diviseur après un `$FF8260` écrit avec des timings Falcon chargés, ce que la broche mono porte en 2, 4 et 8 plans, retard HDB → DE du mode deux couleurs en VGA (`$0010` : 3 pixels de trop avec le Cook Book), le Cook Book et la spécification A5 précédant le VIDEL livré, et l'arrêt du générateur de timings quand l'horloge externe (`$FF820A` bit 0) est choisie sans genlock (NeoST ne rend que l'image noire et garde HBL et VBL).
 - **DSP56001 et Crossbar** · P2 ◐ — le DSP exécute le code chargé par TOS ; le chargeur `.LOD`, `Dsp_ExecProg`, `Dsp_SetVectors` sous charge, les flux, les blocs typés, les indicateurs HF0-HF3, `Dsp_TriggerHC` et le SSI relié au DAC par `devconnect` sont vérifiés sous TOS 4.04 (`run_falcon_dsp.py`, `run_falcon_sound.py`) ; le SCI, le BCR, l'ADC vers la matrice et le mode réseau à huit créneaux sont modélisés ([guide](docs/FALCON_BRINGUP.md#dsp56001-dans-la-machine)). Restent :
   - la tranche de 64 unités du rattrapage du DSP ([F]) : juste au banc, non mesurée contre un Falcon ;
   - les [F] du SCI (RXD au repos, aucune horloge sur SCLK, phase du générateur de bauds après une écriture de SCCR), de la sonde du PSG (passe-haut de 20 Hz, moyenne pour filtre du codec) et de l'échelle du gain de l'ADC : un relevé sur un Falcon les trancherait ;
-  - les accès du DSP aux E/S externes (wio du BCR) ne sont pas comptés ;
+  - ce que décode le port A du Falcon en Y:$FFC0-$FFFF (E/S externes, wio compté depuis le 2026-12-05 ; NeoST y garde le tableau de registres de Hatari) ;
   - l'ordre DSP/MFP à l'IACK de niveau 6 (équations du GAL U44, [F]) ;
 - **Démos Falcon et TT : titres restants du corpus** · P2 ⭘ — corpus et verdicts dans
-  [`docs/CASE_STUDIES.md`](docs/CASE_STUDIES.md) § *Démos Falcon et TT*. Restent : Lockup
-  (« launching » puis noir, aussi avec 14 Mio ; tournait sur `57bbde28`, avant la fusion de
-  `67c9eae0` : DSP en P:$002F-$0030 sur le SSI quand le bureau part de la NVRAM d'usine) ;
-  Delta (reste au second menu) ; Elegant Machinery (TT, 16 Mio de TT-RAM : logo puis noir,
-  comme Hatari) ; Lost Blubb et X-tasie à piloter à la souris ; TT-Highres : fines stries
-  dans le ciel, à confronter à une capture ; Dynamite sur TT : barres du bas absentes chez
-  Hatari, non tranché. `tools/run_falcon_demos.py --corpus`.
-- **Cycles de bus du 68030 sur le Falcon** · P2 ◐ — le port hôte du DSP est fait : port de 8 bits, quatre horloges par octet, DSP rattrapé à la fin du cycle de chaque octet ([guide](docs/FALCON_BRINGUP.md#port-hôte-vu-du-68030)). Restent : l'attente par octet ([F] 1, la plus petite que tolèrent Warum et Autowaschen Verboten) et la date des octets dans l'instruction (la table de Moira est comptée à la fin, [F]) : les équations des GAL U44/U67/U68 ou une boucle `move.l (a0)+,$ffffa204.w` chronométrée sur un Falcon les trancheraient. Plus large : sans STERM (schéma rév. A feuille 11), tout cycle du 68030 du Falcon est asynchrone, trois horloges au moins ([B] MC68030 UM § 7.2.8), sur un bus de 16 bits ; Moira compte un cycle de deux horloges par opérande de données (seuls les défauts de cache d'instructions paient le port étroit). Les lectures de ST-RAM, les autres E/S et les attentes de DRAM (interrupteur U56-1 du Service Guide § 2.1.9) ne sont pas comptées. Pas changé sans mesure : la boucle `addq`/`cmp.l abs.w`/`beq` tourne déjà 1,56 fois moins vite que sous Hatari a03cd7c3, et aucun des deux n'est mesuré contre un Falcon.
+  [`docs/CASE_STUDIES.md`](docs/CASE_STUDIES.md) § *Démos Falcon et TT*. Restent : le plasma de
+  Chaos A.D. ; Lost Blubb, X-tasie et Agony n'ont pas d'empreintes (recettes à la souris ou au
+  clavier à écrire). `tools/run_falcon_demos.py --corpus` : les empreintes dépendent de
+  la cadence du 68030 (relevées après la fusion du lot `bus030`, puis le 2026-12-05 après le
+  compte des opérandes du 68030 et le lot `av`).
+- **Cadence du handshake DMA → DSP** · P3 ⭘ — NeoST livre un mot par créneau de la trame
+  continue (deux par trame en stéréo) ; le fer en livre un toutes les 18 périodes du bit
+  ([B] Toolkit Hardware.29, horloge gatée), soit environ sept par trame. Lockup, qui décode
+  sa musique à mesure (un mot par demande), ne les départage pas ; un relevé de XO_CLK
+  pendant une lecture en handshake fixerait l'intervalle réel, et l'instant où la liaison
+  reprend son retard de deux bits (premier mot absorbé, [F], `Crossbar::slotDmaPlay` ; depuis le
+  2026-12-05, chaque lecture qui démarre sur la liaison établie recommence comme la première,
+  `Crossbar::startPlay`, [F] : aucun logiciel connu n'enchaîne deux lectures en handshake à 32 MHz).
+- **Cycles de bus du 68030 sur le Falcon et le TT** · P2 ◐ — chaque cycle physique paie sa durée depuis le 2026-12-04 (ST-RAM du Falcon 4 horloges [B], créneaux de 250 ns de la ST-RAM du TT [B]) et la boucle de calibrage d'Entracte tombe dans sa fenêtre ([guide](docs/FALCON_BRINGUP.md#cycles-de-bus-du-68030)). Restent [F], chacun tranché par une boucle chronométrée sur la machine ou par les équations des GAL : l'attente du port hôte du DSP (1, U44/U67/U68) et la date des octets dans l'instruction ; la ROM du Falcon (U56-3/4) et les E/S (U44/U63) ; la contention vidéo de la ST-RAM du Falcon (DTACK retenu par le VIDEL, non modélisée) ; sur TT, la TT-RAM et ses rafales (U111/U112), la ROM, les E/S et les tranches de ST-RAM hors affichage ; l'attente du MFP, du PSG et de l'ACIA (structure sourcée le 2026-12-05 : la puce acquitte elle-même, l'attente s'ajoute au cycle ; durée de 500 ns reprise du ST) ; le recouvrement d'une écriture par l'instruction suivante ; plus largement, Moira compte le 68030 avec la table du 68020 (sauf BRA et la remise du cache de données), sans recouvrement tête/queue. La remise du cache de données suit les queues des tableaux fea et fiea depuis le 2026-12-05 ([B] UM § 11.6.1-11.6.2 ; `(d16,PC)` sous fiea assimilé à `(d16,An)`, [F]). Banc : `tools/run_bus030_bench.py` (boucles forgées et Entracte).
 - **TT030 et Falcon030 hors du bureau : essais réels** · P3 ⭘ — proposés depuis le 2026-12-04 par l'APK, la page web, la borne et tous les paquets, avec l'EmuTOS 512 Kio ([guide](docs/FALCON_BRINGUP.md#interfaces)). Restent :
-  - la cadence sur un téléphone, un Pi et sous Windows : le 68030 coûte ~3,5 fois un ST au headless (700 trames en ~9 s contre 2,5 s, Mac chargé) ; la page web tient à peu près le temps réel dans Chrome sur ce Mac. Jamais lancés sur un appareil Android réel, un Pi ou Windows ;
-  - un disque dur (SCSI, IDE) et la TT-RAM sur Android et le web, dont les menus ne montent aucun disque dur, pour aucune machine ;
+  - la cadence sur un téléphone, un Pi et sous Windows : le 68030 coûte 4 à 9 fois un ST au headless (`run_perfbench.py --budget` : TT EmuTOS ×1,1 du temps réel, Falcon ×1,5 à ×1,8 sur un Mac chargé ; profil et points chauds restants dans [PERFORMANCE.md § 7](docs/PERFORMANCE.md#7-le-68030-du-tt-et-du-falcon-2026-12-04)) ; la page web tient à peu près le temps réel dans Chrome sur ce Mac. Jamais lancés sur un appareil Android réel, un Pi ou Windows ;
+  - le disque dur (SCSI 0 du TT, IDE maître du Falcon), le CD-ROM (SCSI ID 6) et la TT-RAM ont leur page DRIVES et leur réglage ROM sur Android, leurs contrôles sur la page web (2026-12-04 ; TT-RAM jusqu'à 1 024 Mio sur Android comme le GUI depuis le 2026-12-05, 256 Mio sur la page web tant qu'un état sauvegardé n'y a pas été mesuré au-delà, grammaire `parseTtRamMiB`) : l'APK n'a pas été reconstruit ni lancé avec ce code (vérifié par `-fsyntax-only` du NDK et le selftest ; le 2026-12-05, pas de JDK 17 sur ce Mac et son téléchargement refusé) ; la page web passe le scénario `drives` de `check_web_jspi.mjs` (MEMFS libéré des disques remplacés, refusés ou éjectés depuis le 2026-12-05), sans pilote réel ni image de disque dur formatée ;
 - **SCSI du Falcon** · P2 ◐ — le 5380 répond par le DMA ST ([guide](docs/FALCON_BRINGUP.md#disque-scsi), `run_falcon_scsi.py`). Restent :
   - les valeurs [F] : débit de 2 Mo/s (plafond du Service Guide), rafales du SDMA, adresse de fin +16 reprise de Hatari, bits d'état de `$FF860E/F` (DISKCHNG, MDET1/2 ; le bit 3, état du DMA, est sourcé par le TOS d'Atari mais sa durée à 1 n'est pas modélisée) ;
-  - un pilote réel (HDDRIVER, AHDI) sur une image de travail, dès qu'un média privé est fourni : non essayé, ni sur le SCSI du Falcon, ni sur l'IDE, ni sur le SCSI du TT (pilotes non libres ; seul le pilote intégré d'EmuTOS est couvert).
-- **Câblage d'entrées Falcon restant** · P3 ◐ — GPIP1 est détaché de DCD et vaut l'ACK de l'imprimante ([B] schéma rév. A feuille 2, IO1 sur PRTACK), au repos haut faute de modèle. Il reste à suivre jusqu'à sa source le fil d'IO2 (« MIDI » selon le Service Guide § 2.3.3.2). Les bits 2-3 de `$FF8007` (blitter à 16 MHz) ne sont pas lus. Le TOS 2.07 Sparrow lit-il le moniteur sur GPIP7 ? Hatari le fait.
+- **Systèmes réels sur TT et Falcon : restes** · P2 ◐ — HDDRIVER démo, FreeMiNT et NetBSD 11.1 tournent ([guide TT](docs/TT_BRINGUP.md#systèmes-et-pilotes-réels), [guide Falcon](docs/FALCON_BRINGUP.md#systèmes-et-pilotes-réels), `tools/run_os_judges.py`). Restent : NetBSD sur Falcon charge son ramdisk à un secteur par tour de disquette, et le TT en perd un sur douze (le pilote relance READ SECTOR 1,29 ms après l'IRQ au Falcon, 0,54 ms au TT, contre 0,9 ms entre deux secteurs au format de TOS ; cause instruite le 2026-12-05, [guide Falcon](docs/FALCON_BRINGUP.md#systèmes-et-pilotes-réels) ; tranché par le temps de chargement sur un vrai Falcon avec une disquette formatée par TOS) et sonde 27 s l'esclave IDE absent ([F], Hatari 18,5 s) ; Le juge NetBSD du TT tape à dates fixes (marges d'au moins 300 trames depuis le 2026-12-05, 1 000 après la lecture du ramdisk) : il ne sait pas reconnaître une invite (texte dessiné en pixels, tampon des messages du noyau hors de la ST-RAM). Linux/m68k, AHDI, ICD et CBHD non essayés ; SysInfo, Gembench et les tests FPU/PMMU de la scène non essayés.
+- **Lecteur B branché par défaut sur TT** · P3 ⏸ décision — un TT livré n'a qu'un lecteur interne ([B] Field Service Manual C302483-001 § 1.3 : prise externe pour un second). NeoST en branche deux ; NetBSD 11.1 panique alors dans `fddone()` (défaut de NetBSD, `--drive-b off` le contourne). Faut-il un seul lecteur par défaut sur TT ?
+- **Câblage d'entrées Falcon restant** · P3 ◐ — GPIP1 vaut l'ACK de l'imprimante ([B] schéma rév. A feuille 2, IO1 sur PRTACK), au repos haut faute de modèle d'imprimante. Bit 3 de `$FF8007` (« Blitter Flag » d'après un commentaire de Hatari) : aucune source primaire. Blitter à 8 MHz (bit 2 à 0) et arbitrage du blitter à 16 MHz : valeurs du STE ([F]) ; une boucle chronométrée sur un Falcon les trancherait.
 - **Stockage Falcon** · P2 ◐ — l'IDE est fait ([guide](docs/FALCON_BRINGUP.md#disque-ide), `run_falcon_ide.py`). Restent :
   - les valeurs [F] : délais de BSY hors du reset matériel d'un maître seul (450 ms, [B] ATA-1), rotation du disque et attente d'un esclave, bus flottant sans disque (Hatari lit 00h aux registres et $FF à l'octet pair, ce qui retarde de 3 s le démarrage d'EmuTOS : [guide](docs/FALCON_BRINGUP.md#emutos-512-kio)). Une capture DIOR-/INTRQ sur un Falcon les trancherait. Le SCSI a son propre item ;
-  - lecteur de CD-ROM ([guide](docs/FALCON_BRINGUP.md#lecteur-de-cd-rom)) : temps d'accès et débit d'un vrai lecteur ([F], réponse immédiate), audio CD absent, aucun pilote ATAPI libre essayé sur l'IDE (ExtenDOS est commercial).
-- **Changer de disque compact dans Disc Control (libretro)** · P3 ⭘ — une liste `.m3u` ne monte que sa première image `.iso` dans le lecteur SCSI ID 6 ; les suivantes sont laissées de côté avec un message. Restent : les exposer à Disc Control (index après les disquettes, ou bascule) pour les titres sur plusieurs CD, et un lecteur ATAPI pour l'IDE du Falcon côté libretro. [LIBRETRO.md](docs/LIBRETRO.md)
+  - lecteur de CD-ROM ([guide](docs/FALCON_BRINGUP.md#lecteur-de-cd-rom)) : temps d'accès et débit d'un vrai lecteur ([F], réponse immédiate), aucun pilote ATAPI libre essayé sur l'IDE (ExtenDOS est commercial). Audio CD ([guide](docs/FALCON_BRINGUP.md#audio-cd)) : niveaux [F] (pleine échelle du CD en sortie ligne et à la prise micro, formule VMAX du Toolkit illisible), intervalle entre sessions [F] (Livre Orange non archivé), EDC/ECC d'une image de 2 048 octets non recalculé pour READ CD, sous-canal brut P-W non servi, READ CD au LBA FFFF FFFFh (position de la lecture audio, MMC § 5.1.8) refusé ; l'entrée « Audio In » du Falcon, mêlée au PSG avant le codec ([B] Service Guide § 2.2.2.1), est modélisée sur option (`--cd-audio audioin`, `cd_audio=audioin` de `neost.cfg` et du GUI, `--falcon-audio-in` ; jugée par `run_cdrom.py` et `run_falcon_sound.py`) mais le schéma rév. A ne lui donne aucune broche (la broche 9 de la prise vidéo y est une sortie) : `line` reste le défaut, tranché par le schéma d'une carte de série ; une feuille `.cue` dont l'INDEX 00 est dans le fichier précédent (EAC, « gaps appended ») est refusée ; aucun logiciel Atari réel de lecture audio essayé.
 - **Fiches Falcon** · P3 ⏸ source — compléter la carte des registres du VIDEL et les sources sur le Crossbar (ATA-1, ATA-2, ATA-3 et fiche DS12887 épinglés). Les documents déjà archivés sont listés dans `tools/setup_silicon_refs.sh`.
 - **Interface vidéo commune** · P2 ⭘ — découpler les frontends de `Shifter&` lorsqu’un mode TT exige une information que l’interface actuelle ne fournit pas. [Hypothèses ST](docs/HYPOTHESES_ST.md)
 - **Jeux Falcon de référence** · P2 ⏸ média — à jouer pour éprouver le profil, dans l'ordre où DSP,

@@ -29,22 +29,34 @@ bool FalconNvram::loadBatteryImage(std::string_view hex) {
     return true;
 }
 
-// Image d'usine de la RAM (octets 14-63). [C] TOS 4.02 $E021F8 additionne $0E..$3D.
-// [D] Disposition des préférences Atari : Hatari falcon/nvram.c @ 36a8acf0.
-// Mode vidéo de démarrage (octets 28-29, mot Vsetmode) :
-//  - VGA : $001A, 80 colonnes, VGA, 16 couleurs ;
-//  - RGB et TV : $010A | PAL, 80 colonnes, 16 couleurs, entrelacé. [C] EmuTOS
-//    bios/videl.h @ 05285e5 FALCON_DEFAULT_BOOT (VERTICAL | 80COL | 4BPP) ; [D] Hatari
-//    NvRam_Init @ a03cd7c3 pose de même VERTICAL et retire le bit VGA. Le bit PAL : [C]
-//    EmuTOS screen_init_mode et vfixmode le reprennent de la NVRAM ; NeoST le tire du bit 0
-//    de os_conf de la ROM, comme la fréquence d'un ST couleur (Hatari force 50 Hz).
-// [F] Le contenu réel d'une NVRAM sortie d'usine n'est pas relevé.
-std::array<uint8_t, 64> FalconNvram::factoryImage(bool vga, bool pal) {
+// Image de la RAM à la mise sous tension (octets 14-63). [C] TOS 4.02 $E021F8 additionne
+// $0E..$3D. [D] Disposition des préférences Atari : Hatari falcon/nvram.c @ 36a8acf0.
+// Mode vidéo de démarrage (octets 28-29, mot Vsetmode) : $0082, ST basse compatible, sans
+// bit PAL ni VGA, quel que soit le moniteur. [C] TOS 4.04 (désassemblé, puis exécuté) :
+//  - NVMaccess(2) ($E021C4, le « reset NVRAM » de Ctrl+Alt+Undo au démarrage, $E00AA2-$E00ADA)
+//    efface les octets $0E-$3F puis y écrit les 16 octets de la table ROM $E49B82
+//    (`00×9 2F 20 FF FF FF 00 00`) : mot vidéo $0000 ; TOS 4.02 : même table en $E49B22 ;
+//  - au démarrage ($E004C2-$E00518, $E0055C-$E00566), une NVRAM à somme fausse prend la même
+//    table, et un mot vidéo nul devient $0082. Exécuté sous NeoST : RGB → 320 × 200 à 60 Hz,
+//    VGA → ST basse VGA ;
+//  - le bureau sans NEWDESK.INF suit l'INF de la ROM ($E597DE, « #E 18 03 00 06 00 82 ») :
+//    ST basse quel que soit le mot de la NVRAM (exécuté : NVRAM $001A sur VGA → bureau en
+//    ST basse), le bit PAL du mode courant conservé.
+// NeoST pose $0082 plutôt que $0000 : TOS 4.0x démarre pareil (le mot nul y devient $0082),
+// et EmuTOS, qui prend le mot tel quel ([C] bios/screen.c screen_init_mode, master du
+// 2026-12-04), démarre aussi en ST basse au lieu d'un mode de 2 couleurs.
+// Les autres octets sont ceux d'une NVRAM configurée, pas ceux de la table de reset : format
+// de date $11 '.' et initiateur SCSI $87 ([D] Hatari, défaut de nvram.c), délai de démarrage
+// nul (octet 24, en secondes, attendu en $E00986-$E00A4E ; la table de reset et Hatari y
+// mettent $20 = 32 s, que NeoST épargne aux bancs).
+// [F] Le contenu d'une NVRAM sortie d'usine (programmée en usine ou vierge) n'est pas
+// relevé ; une lecture des octets $0E-$3F d'un Falcon neuf le trancherait.
+std::array<uint8_t, 64> FalconNvram::factoryImage() {
     std::array<uint8_t, 64> b{};
     b[22] = 0x11;  // format de date et d'heure
     b[23] = '.';
-    b[28] = vga ? 0x00 : 0x01;
-    b[29] = vga ? 0x1A : uint8_t(0x0A | (pal ? 0x20 : 0x00));
+    b[28] = 0x00;
+    b[29] = 0x82;  // ST basse compatible ([C] défaut de TOS 4.04, cf. ci-dessus)
     b[30] = 0x87;  // initiateur SCSI 7, sans arbitrage
     uint8_t sum = 0;
     for (unsigned i = 14; i < 62; ++i) sum += b[i];
@@ -53,22 +65,21 @@ std::array<uint8_t, 64> FalconNvram::factoryImage(bool vga, bool pal) {
     return b;
 }
 
+void FalconNvram::setBootVideoMode(uint16_t mode) {
+    bytes_[28] = uint8_t(mode >> 8);
+    bytes_[29] = uint8_t(mode);
+    // [C] TOS 4.02 $E021F8 : somme des octets $0E..$3D, complément en $3E, somme en $3F.
+    uint8_t sum = 0;
+    for (unsigned i = 14; i < 62; ++i) sum += bytes_[i];
+    bytes_[62] = uint8_t(~sum);
+    bytes_[63] = sum;
+}
+
 FalconNvram::FalconNvram() {
-    bytes_ = factoryImage(true, false);
+    bytes_ = factoryImage();
     bytes_[10] = 0x20;  // diviseur en marche, quartz interne 32 768 Hz
     bytes_[11] = 0x06;  // données binaires, 24 heures (attendu par TOS 4)
     bytes_[13] = 0x80;  // VRT : pile en état
-}
-
-bool FalconNvram::applyFactoryVideo(bool vga, bool pal) {
-    bool factory = false;
-    for (const auto& img : {factoryImage(true, false), factoryImage(false, false), factoryImage(false, true)})
-        factory = factory || std::equal(img.begin() + 14, img.end(), bytes_.begin() + 14);
-    if (!factory) return false;
-    const auto want = factoryImage(vga, pal);
-    if (std::equal(want.begin() + 14, want.end(), bytes_.begin() + 14)) return false;
-    std::copy(want.begin() + 14, want.end(), bytes_.begin() + 14);
-    return true;
 }
 
 namespace {

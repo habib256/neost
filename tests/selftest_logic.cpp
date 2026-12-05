@@ -241,6 +241,7 @@ int testTtAudioLevel(); // niveau du YM quand le mélange passe par le LMC1992
 int testTtDmaSoundClock(); // son DMA du TT cadencé par le quartz maître
 int testTtCiin(); // CIIN du 68030 : E/S jamais servies par le cache
 int testTtCback(); // CBACK du 68030 : rafale de remplissage depuis la TT-RAM seule
+int testBus030Cycles(); // cycles de bus du 68030 : port de 16 bits du Falcon, créneau de la ST-RAM du TT
 int testTtScsiDmac(); // DMAC SCSI : b et z effacés à la lecture, DMA coupé
 int testTtRingIndicator(); // RI du port Modem 2 sur GPIP3 du MFP2
 int testTtFpuModel(); // coprocesseur du TT : MC68882 ou MC68881 (tests/tt_fpu_model_logic.cpp)
@@ -1729,8 +1730,10 @@ static void testTosImageLoad() {
         checkHex("TT SCU : écriture ROM refusée via vecteur 2", tt.cpu.pc(), 0x00E00100);
         const auto timeoutCycles = measureFault(0x00600000);
         checkHex("TT SCU : accès sans réponse via vecteur 2", tt.cpu.pc(), 0x00E00100);
-        checkBool("TT SCU : refus de protection sans attente de bus", protectedCycles < 16, true);
-        checkInt("TT SCU : expiration à 16 µs sans réponse", long(timeoutCycles), 128);
+        // Les deux mesures comprennent l'empilement de la trame en ST-RAM (créneaux de
+        // 250 ns, NeostMoira::bus030Cycle) ; seule l'attente du SCU les sépare.
+        checkBool("TT SCU : refus de protection sans attente de bus", protectedCycles < timeoutCycles - 120, true);
+        checkInt("TT SCU : expiration à 16 µs sans réponse", long(timeoutCycles - protectedCycles), 128);
     }
 
     // Cartouches.
@@ -1934,6 +1937,34 @@ static void testConfigParser() {
         checkStr("cfg : sortie TT par défaut", defaults.ttOutput, "line");
     }
     {
+        // TT-RAM (page Memory) : tout multiple de 4 Mio jusqu'à 1 024, comme --tt-ram ;
+        // aller-retour par writeConfigKeys ; une valeur invalide retombe sur 0.
+        for (int mib : { 0, 4, 16, 48, 256, 1024 }) {
+            Config cfg;
+            cfg.ttRamMiB = mib;
+            std::ostringstream out;
+            writeConfigKeys(out, cfg, true);
+            std::istringstream saved(out.str());
+            Config restored;
+            restored.ttRamMiB = 99;
+            std::string line;
+            while (std::getline(saved, line)) parseConfigLine(restored, line);
+            char what[64];
+            std::snprintf(what, sizeof what, "cfg : tt_ram=%dm relu", mib);
+            checkInt(what, restored.ttRamMiB, mib);
+        }
+        for (const char* bad : { "tt_ram=6m", "tt_ram=1028m", "tt_ram=-4m", "tt_ram=16", "tt_ram=m", "tt_ram=+8m" }) {
+            Config odd;
+            odd.ttRamMiB = 99;
+            parseConfigLine(odd, bad);
+            char what[64];
+            std::snprintf(what, sizeof what, "cfg : %s refusé → 0", bad);
+            checkInt(what, odd.ttRamMiB, 0);
+        }
+        checkInt("parseTtRamMiB 1024M", parseTtRamMiB("1024M"), 1024);
+        checkInt("parseTtRamMiB 99999999992m", parseTtRamMiB("99999999992m"), -1);
+    }
+    {
         // Ordre des octets des images IDE (page Hard disks) : ide_order= et ide2_order=.
         Config cfg;
         cfg.ideOrder = "cpu";
@@ -1987,6 +2018,31 @@ static void testConfigParser() {
         writeConfigKeys(none, defaults, false);
         checkStr("cfg : aucune clé de CD-ROM sans lecteur",
                  none.str().find("_cd=") == std::string::npos ? "none" : "written", "none");
+        checkStr("cfg : cd_audio= absent par défaut (line)",
+                 none.str().find("cd_audio=") == std::string::npos ? defaults.cdAudio : "written", "line");
+        Config cue;
+        cue.scsiCdId = 4;
+        cue.scsiCdIso = "/cd/mixed mode.cue";
+        cue.cdAudio = "mic";
+        std::ostringstream cueOut;
+        writeConfigKeys(cueOut, cue, false);
+        std::istringstream cueIn(cueOut.str());
+        Config cueBack;
+        while (std::getline(cueIn, line)) parseConfigLine(cueBack, line);
+        checkStr("cfg : scsi_cd= avec une feuille .cue, cd_audio=mic relus",
+                 std::to_string(cueBack.scsiCdId) + "|" + cueBack.scsiCdIso + "|" + cueBack.cdAudio,
+                 "4|/cd/mixed mode.cue|mic");
+        parseConfigLine(cueBack, "cd_audio=loud");
+        checkStr("cfg : cd_audio= inconnu → line", cueBack.cdAudio, "line");
+        // Entrée Audio In du Falcon (--cd-audio audioin) : relue telle quelle, et réécrite.
+        Config ain;
+        ain.cdAudio = "audioin";
+        std::ostringstream ainOut;
+        writeConfigKeys(ainOut, ain, false);
+        std::istringstream ainIn(ainOut.str());
+        Config ainBack;
+        while (std::getline(ainIn, line)) parseConfigLine(ainBack, line);
+        checkStr("cfg : cd_audio=audioin écrit puis relu", ainBack.cdAudio, "audioin");
     }
     {
         // Port du modem et appels entrants (page Network) : modem_port= et modem_listen=.
@@ -3827,6 +3883,33 @@ static void testBlitterTruthTable() {
         checkHex("blit mot vers le MFP : DDR écrit", r.bus.read8(0xFFFA05), 0xA5);
         r.bus.mfp = nullptr;
     }
+
+    // --- 7. Falcon030 : blitter à 16 MHz selon le bit 2 de $FF8007 --------------------
+    // [B] Release Notes du 29 avril 1992 : cinq cycles de 16 MHz par accès du blitter, soit
+    // 2,5 cycles de 8 MHz ; [B] diagnostics Sparrow : bit 2 = horloge du blitter (cf.
+    // Blitter::accessCycles). Copie HOG de N mots = 2N accès ; on compare N = 8 et N = 4.
+    {
+        auto span = [&](MachineType mt, uint8_t busCtl, int words) {
+            BlitRig r;
+            r.bus.machine = mt;
+            if (mt == MachineType::Falcon) r.bus.write8(0xFF8007, busCtl);
+            // Le temps volé se facture au CPU (Bus::stealBusCycles) : il en faut un, à l'arrêt.
+            Cpu68k cpu{r.bus};
+            r.bus.cpu = &cpu;
+            cpu.setScheduler(&r.sched);
+            r.sched.setLiveClock([&cpu] { return cpu.busClockNow(); });
+            const int64_t t0 = r.sched.now();
+            r.program(words, 1, 2, 3);
+            while (r.blit.busy() && r.sched.nextDue() >= 0) r.sched.runTo(r.sched.nextDue());
+            return r.sched.now() - t0;
+        };
+        const int64_t st = span(MachineType::Ste, 0, 8) - span(MachineType::Ste, 0, 4);
+        const int64_t f16 = span(MachineType::Falcon, 0x25, 8) - span(MachineType::Falcon, 0x25, 4);
+        const int64_t f8 = span(MachineType::Falcon, 0x21, 8) - span(MachineType::Falcon, 0x21, 4);
+        checkHex("blitter STE : 4 cycles par accès (8 accès de plus)", uint32_t(st), 32);
+        checkHex("blitter Falcon, $FF8007 bit 2 : 2,5 cycles par accès", uint32_t(f16), 20);
+        checkHex("blitter Falcon, bit 2 à 0 : 4 cycles par accès", uint32_t(f8), 32);
+    }
 }
 
 // -----------------------------------------------------------------------------
@@ -4783,11 +4866,32 @@ static void testAndroidRoms() {
         const AndroidHw def;
         checkStr("machine.cfg : défauts", formatAndroidHw(def),
                  "tt_mem=4m\ntt_monitor=color\ntt_output=line\n"
-                 "falcon_mem=4m\nfalcon_monitor=vga\nfalcon_output=headphone\n");
+                 "falcon_mem=4m\nfalcon_monitor=vga\nfalcon_output=headphone\ntt_fast_ram=0\n");
         AndroidHw hw;
         hw.ttMem = 2; hw.ttMonitor = 1; hw.ttOutput = 1;
         hw.falconMem = 0; hw.falconMonitor = 3; hw.falconOutput = 2;
+        hw.ttFastRam = 2;
+        hw.ttHd = "/sdcard/Android/data/x/files/Boot Disk.scsi";
+        hw.falconHd = "/data/f.ide";
+        hw.cd = "/sdcard/Android/data/x/files/Game (CD).cue";
         checkBool("machine.cfg : aller-retour", parseAndroidHw(formatAndroidHw(hw)) == hw, true);
+        checkInt("TT-RAM de 16 Mio : acceptée par Machine::setTtRamSize (4 ou 16 Mio)",
+                 int(androidTtRamBytes(hw) >> 20), 16);
+        checkInt("pas de carte de TT-RAM par défaut", int(androidTtRamBytes(def)), 0);
+        // Jusqu'à 1 024 Mio comme le GUI, neost.cfg et libretro ; grammaire de parseTtRamMiB.
+        const AndroidHw big = parseAndroidHw("tt_fast_ram=1024M\n");
+        checkInt("machine.cfg : tt_fast_ram=1024M (grammaire de neost.cfg)", int(androidTtRamBytes(big) >> 20), 1024);
+        checkStr("machine.cfg : 1024 Mio réécrits", formatAndroidHw(big).find("tt_fast_ram=1024m\n") != std::string::npos
+                 ? "1024m" : formatAndroidHw(big), "1024m");
+        checkInt("machine.cfg : 48m (hors menu) ignoré", int(parseAndroidHw("tt_fast_ram=48m\n").ttFastRam), 0);
+        checkInt("machine.cfg : 2000m refusé", int(parseAndroidHw("tt_fast_ram=2000m\n").ttFastRam), 0);
+        // Chaque entrée du menu est une valeur de la grammaire commune (sans allouer 1 Gio ici :
+        // Machine::setTtRamSize accepte tout multiple de 4 Mio jusqu'à 1 024).
+        for (int j = 0; j < kTtFastRamCount; ++j)
+            checkInt("menu TT-RAM : identifiant = taille (parseTtRamMiB)", parseTtRamMiB(kTtFastRamIds[j]),
+                     int(kTtFastRamMiB[j]));
+        checkBool("page DRIVES : .cue et .iso", androidCdExt(".cue") && androidCdExt(".iso"), true);
+        checkBool("page DRIVES : une ROM .img n'est pas un disque dur", androidHardDiskExt(".img"), false);
         checkBool("machine.cfg : vide -> défauts", parseAndroidHw("") == def, true);
         const AndroidHw bad = parseAndroidHw("tt_mem=3m\r\nfalcon_monitor=ecl\ngarbage\n falcon_mem = 14m \r\n");
         checkInt("machine.cfg : valeur inconnue ignorée", bad.ttMem, def.ttMem);
@@ -5137,7 +5241,11 @@ static void testCoreChecksumWitness() {
         boot(tt, r, 0xE00000);
         // Entrée du gestionnaire : trame empilée, reprise d'instruction en attente.
         checkBool("TT : arrêt à l'entrée du gestionnaire de bus error", runTo(tt, 0xE00200), true);
-        witness("TT, gestionnaire de bus error", tt, MachineType::Tt, 2u << 20, r, 0xE00000, 300);
+        // 20 cycles : depuis les cycles de bus du 68030 (2026-12-04), l'empilement de la
+        // trame en ST-RAM allonge l'instruction fautive ; arrêtée après 200 ou 300 cycles, la
+        // machine fraîche est déjà à l'entrée du gestionnaire, comme la référence : elle
+        // doit s'arrêter avant l'instruction fautive.
+        witness("TT, gestionnaire de bus error", tt, MachineType::Tt, 2u << 20, r, 0xE00000, 20);
         // Après le RTE : instruction redémarrée, complétion du cycle en attente.
         checkBool("TT : retour sur l'instruction fautive", runTo(tt, 0xE0007C), true);
         witness("TT, complétion en attente", tt, MachineType::Tt, 2u << 20, r, 0xE00000, 300);
@@ -6379,6 +6487,7 @@ int main() {
     if (const int failures = testTtDmaSoundClock()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtCiin()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtCback()) g_fail += failures; else ++g_ok;
+    if (const int failures = testBus030Cycles()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtScsiDmac()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtRingIndicator()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtScsiTarget()) g_fail += failures; else ++g_ok;

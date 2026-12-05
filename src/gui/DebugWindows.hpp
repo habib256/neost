@@ -36,3 +36,5 @@ void drawDebugger(App& A, Machine& machine);
 // Explorateur de bitmaps : la mémoire lue en plans ST (1, 2 ou 4), avec la palette
 // courante, depuis une adresse quelconque. Lecture seule, sans effet de bord.
 void drawBitmapExplorer(App& A, Machine& machine);
+// Fenêtre « Chips » (ChipWindows.cpp) : une vue par puce, texte de core/DebugReport.
+void drawChipsWindow(App& A, Machine& machine);

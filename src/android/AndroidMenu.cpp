@@ -91,6 +91,32 @@ void AndroidMenu::refresh() {
         if (disks[i] == mounted) { diskSel = i; break; }
 }
 
+void AndroidMenu::refreshDrives() {
+    // Parcours borné (deux niveaux, 2 000 entrées) des deux dossiers, comme la ludothèque.
+    hdImages.clear();
+    cdImages.clear();
+    std::vector<std::string> dirs{dataDir};
+    if (!importDir.empty()) dirs.push_back(importDir);
+    for (const std::string& d : dirs) {
+        std::error_code ec;
+        fs::recursive_directory_iterator it(d, fs::directory_options::skip_permission_denied, ec), end;
+        int seen = 0;
+        for (; !ec && it != end && seen < 2000; it.increment(ec), ++seen) {
+            if (it.depth() > 1) { it.disable_recursion_pending(); continue; }
+            std::error_code e2;
+            if (!it->is_regular_file(e2)) continue;
+            const std::string ext = lowerOf(it->path().extension().string());
+            if (androidHardDiskExt(ext)) hdImages.push_back(it->path().string());
+            else if (androidCdExt(ext)) cdImages.push_back(it->path().string());
+        }
+    }
+    auto byName = [](const std::string& a, const std::string& b) {
+        return lowerOf(fs::path(a).filename().string()) < lowerOf(fs::path(b).filename().string());
+    };
+    std::sort(hdImages.begin(), hdImages.end(), byName);
+    std::sort(cdImages.begin(), cdImages.end(), byName);
+}
+
 void AndroidMenu::draw(float uiScale) {
     ImGuiIO& io = ImGui::GetIO();
 
@@ -102,6 +128,7 @@ void AndroidMenu::draw(float uiScale) {
         // rouvrira sur la page principale, pas sur la liste des ROM.
         romPage = false;
         donglePage = false; dongleSlot = -1;
+        drivesPage = false; drivesSlot = -1;
         ImGui::SetNextWindowPos(ImVec2(6.0f * uiScale, 6.0f * uiScale));
         ImGui::SetNextWindowBgAlpha(0.35f);
         ImGui::Begin("##openbtn", nullptr,
@@ -196,6 +223,7 @@ void AndroidMenu::draw(float uiScale) {
         {"FALCON030 RAM",       MachineType::Falcon, kFalconMemLabels,     3, &AndroidHw::falconMem,     true},
         {"FALCON030 MONITOR",   MachineType::Falcon, kFalconMonitorLabels, 4, &AndroidHw::falconMonitor, true},
         {"FALCON030 SOUND",     MachineType::Falcon, kFalconOutputLabels,  3, &AndroidHw::falconOutput,  false},
+        {"TT030 FAST RAM",      MachineType::Tt,     kTtFastRamLabels,     kTtFastRamCount, &AndroidHw::ttFastRam, true},
     };
     constexpr int kHwSlotCount = int(sizeof kHwSlots / sizeof kHwSlots[0]);
     if (!romPage) hwSlot = -1;
@@ -281,7 +309,7 @@ void AndroidMenu::draw(float uiScale) {
             ImGui::SetCursorPos(ImVec2(p0.x, p0.y + rowH + ImGui::GetStyle().ItemSpacing.y));
             ImGui::PopID();
         }
-        ImGui::TextDisabled("RAM and monitor restart the machine they belong to. Sound changes at once.");
+        ImGui::TextDisabled("RAM, fast RAM and monitor restart the machine they belong to. Sound changes at once.");
         ImGui::EndChild();
         ImGui::End();
         return;
@@ -392,6 +420,82 @@ void AndroidMenu::draw(float uiScale) {
         return;
     }
 
+    // --- PAGE DRIVES : disque dur et disque compact du TT et du Falcon --------
+    // Grammaire de la page DONGLES : une rangée par lecteur, taper ouvre la liste des images.
+    if (drivesPage) {
+        const MachineType mt = kAndroidRoms[romCur].machine;
+        const bool tt = mt == MachineType::Tt, falcon = mt == MachineType::Falcon;
+        std::string& hd = tt ? hw.ttHd : hw.falconHd;
+        ImGui::TextColored(kYellow, "DRIVES");
+        ImGui::SameLine();
+        ImGui::TextDisabled(drivesSlot < 0 ? "  tap a drive to change it"
+                            : drivesSlot == 0 ? "  hard disk  ·  restarts the machine"
+                                              : "  CD-ROM disc  ·  inserted at once");
+        {
+            const float bw = line * 6.0f;
+            ImGui::SameLine(ImGui::GetContentRegionAvail().x - bw + ImGui::GetCursorPosX());
+            if (ImGui::Button("BACK", ImVec2(bw, rowH * 0.8f))) {
+                if (drivesSlot >= 0) drivesSlot = -1; else drivesPage = false;
+            }
+        }
+        ImGui::Separator();
+        ImGui::BeginChild("##drives", ImVec2(0, 0), true);
+        dragScroll();
+        auto name = [](const std::string& p) { return p.empty() ? std::string("None") : fs::path(p).filename().string(); };
+        auto choiceRow = [&](int id, const std::string& label, bool cur) {
+            if (cur) ImGui::PushStyleColor(ImGuiCol_Text, kGreen);
+            ImGui::PushID(id);
+            const bool hit = ImGui::Selectable(((cur ? "> " : "  ") + label).c_str(), cur, 0, ImVec2(0, rowH));
+            ImGui::PopID();
+            if (cur) ImGui::PopStyleColor();
+            return hit;
+        };
+        if (!tt && !falcon) {
+            ImGui::TextDisabled("Hard disks and CD-ROM drives: TT030 and Falcon030 only.");
+            ImGui::TextDisabled("Choose an EmuTOS 512K entry on the ROM page.");
+        } else if (drivesSlot < 0) {
+            auto slotRow = [&](int id, const char* label, const std::string& value) {
+                ImGui::PushID(id);
+                const ImVec2 p0 = ImGui::GetCursorPos();
+                const bool hit = ImGui::Selectable("##slot", false, 0, ImVec2(0, rowH));
+                ImGui::SetCursorPos(ImVec2(p0.x, p0.y + (rowH - line) * 0.5f));
+                ImGui::TextUnformatted(label);
+                ImGui::SameLine(p0.x + line * 16.0f);
+                ImGui::TextColored(value.empty() ? kDim : kGreen, "%s", name(value).c_str());
+                ImGui::SetCursorPos(ImVec2(p0.x, p0.y + rowH + ImGui::GetStyle().ItemSpacing.y));
+                ImGui::PopID();
+                return hit;
+            };
+            if (slotRow(0, tt ? "HARD DISK (SCSI 0)" : "HARD DISK (IDE MASTER)", hd)) drivesSlot = 0;
+            if (slotRow(1, "CD-ROM (SCSI 6)", hw.cd)) drivesSlot = 1;
+            ImGui::Spacing();
+            if (!importDir.empty()) {
+                ImGui::TextDisabled("Copy .scsi/.ide/.hd/.raw/.vhd disks and .iso/.cue discs (with their .bin) to");
+                ImGui::TextDisabled("  %s", importDir.c_str());
+            }
+            ImGui::TextDisabled("The Atari writes to the hard disk image. A CD-ROM needs a driver (MetaDOS).");
+            ImGui::TextDisabled("TT fast RAM: ROM page. Kept for the next launch.");
+        } else {
+            const std::vector<std::string>& list = drivesSlot == 0 ? hdImages : cdImages;
+            std::string& cur = drivesSlot == 0 ? hd : hw.cd;
+            if (choiceRow(-1, drivesSlot == 0 ? "None (no hard disk)" : "None (eject)", cur.empty())) {
+                if (!cur.empty()) { cur.clear(); reqHw = true; }
+                drivesSlot = -1;
+            }
+            for (int i = 0; i < int(list.size()); ++i)
+                if (choiceRow(i, fs::path(list[i]).filename().string(), list[i] == cur)) {
+                    if (list[i] != cur) { cur = list[i]; reqHw = true; }
+                    drivesSlot = -1;
+                    // Un disque dur redémarre la machine : on referme le menu pour le voir.
+                    if (reqHw && &cur == &hd) { open = false; drivesPage = false; }
+                }
+            if (list.empty()) ImGui::TextDisabled(drivesSlot == 0 ? "(no hard disk image found)" : "(no disc image found)");
+        }
+        ImGui::EndChild();
+        ImGui::End();
+        return;
+    }
+
     ImGui::TextColored(kYellow, "MENU");
     ImGui::SameLine();
     ImGui::TextDisabled("  tap a game to insert it  ·  no reboot");
@@ -457,10 +561,10 @@ void AndroidMenu::draw(float uiScale) {
     }
     ImGui::EndChild();
 
-    // Sept actions côte à côte, largeur égale (cf. la réserve `footer`).
+    // Huit actions côte à côte, largeur égale (cf. la réserve `footer`).
     {
         const float sp = ImGui::GetStyle().ItemSpacing.x;
-        const float bw = (ImGui::GetContentRegionAvail().x - 6.0f * sp) / 7.0f;
+        const float bw = (ImGui::GetContentRegionAvail().x - 7.0f * sp) / 8.0f;
         if (actionRow("RESTART", kOrange, ImVec2(bw, rowH))) { reqRestart = true; open = false; }
         ImGui::SameLine();
         // Le menu se referme : le recul se voit aussitôt, la partie reprend de là.
@@ -476,6 +580,10 @@ void AndroidMenu::draw(float uiScale) {
         ImGui::SameLine();
         if (actionRow("DONGLES", ImVec4(0.95f, 0.85f, 0.55f, 1.0f), ImVec2(bw, rowH))) {
             donglePage = true; dongleSlot = -1;
+        }
+        ImGui::SameLine();
+        if (actionRow("DRIVES", ImVec4(0.70f, 0.90f, 1.00f, 1.0f), ImVec2(bw, rowH))) {
+            drivesPage = true; drivesSlot = -1; refreshDrives();
         }
         ImGui::SameLine();
         if (actionRow("QUIT", ImVec4(1.00f, 0.50f, 0.40f, 1.0f), ImVec2(bw, rowH)))   reqQuit = true;

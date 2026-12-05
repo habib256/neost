@@ -115,6 +115,11 @@ public:
     int  asyncBaud(int chn) const;
     // Place libre dans la file d'octets hôtes du canal (256 octets).
     int  hostRxRoom(int chn) const { return chn >= 0 && chn < 2 ? 256 - chn_[chn].rxCount : 0; }
+    // Débogueur : registres d'écriture WR0-15 tels que posés, registres de lecture RR0-15
+    // tels que tenus par le modèle (sans l'effet de bord d'une lecture du 68000).
+    uint8_t debugWr(int chn, int r) const { return chn_[chn & 1].WR[r & 15]; }
+    uint8_t debugRr(int chn, int r) const { return chn_[chn & 1].RR[r & 15]; }
+    int     debugRxQueued(int chn) const { return chn_[chn & 1].rxCount; }
 
     // Sérialisation save-state (SYMÉTRIQUE). `Chn` est POD (trivially-copyable) →
     // copie brute. On saute `sink_` (callback re-lié à la construction) et `trace_`

@@ -244,7 +244,8 @@ DCache::read(u32 addr, u8 fc, u32 &result)
     bool supervisor = fc & 4;
 
     // Serve the longword from the cache if possible
-    if (hit(addr, supervisor)) {
+    lastHit = hit(addr, supervisor);
+    if (lastHit) {
         
         result = data[slot(addr)];
         return true;

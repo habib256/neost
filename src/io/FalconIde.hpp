@@ -142,6 +142,19 @@ public:
 
     // Lecture sans effet de bord (débogueur, tests) : registre d'état de l'unité.
     uint8_t peekStatus(int unit) const { return dev_[unit & 1].status; }
+    // Débogueur : fichier de registres et commande en cours d'une unité, unité choisie.
+    struct UnitView {
+        uint8_t error, feature, count, sector, cylLo, cylHi, head, status, command;
+        int phase;                       // 0 repos, 1 occupé, 2 DATA IN, 3 DATA OUT, 4 paquet
+        bool irq;
+        uint32_t lba, remaining;
+    };
+    UnitView unitView(int unit) const {
+        const Unit& u = dev_[unit & 1];
+        return UnitView{u.error, u.feature, u.count, u.sector, u.cylLo, u.cylHi, u.head, u.status,
+                        u.command, int(u.phase), u.irq, u.lba, u.remaining};
+    }
+    int selectedUnit() const { return drv_; }
 
 private:
     // Packet : DRQ du paquet de commande ATAPI (12 octets).

@@ -31,15 +31,14 @@ public:
     bool loadBatteryImage(std::string_view hex);
     // Registres et drapeaux (lot K) ; le calendrier lui-même est dans Rtc.
     void serialize(StateArchive& ar);
-    // Préférences d'usine selon le moniteur et la région de la ROM : appliquées à la mise
-    // sous tension tant que la RAM porte encore l'une des images d'usine (aucune image de
-    // pile chargée, aucun Setprefs du système). Vrai si l'image a changé.
-    bool applyFactoryVideo(bool vga, bool pal);
     // Octet de la RAM sans effet de bord (l'index sélectionné ne bouge pas).
     uint8_t byte(unsigned i) const { return bytes_[i & 63]; }
+    // Mot vidéo de démarrage (octets 28-29, Vsetmode) posé avec la somme de contrôle
+    // ($0E-$3D, cf. factoryImage). Configuration de l'hôte (--desk-mode), avant le boot.
+    void setBootVideoMode(uint16_t mode);
 
 private:
-    static std::array<uint8_t, 64> factoryImage(bool vga, bool pal);
+    static std::array<uint8_t, 64> factoryImage();
     bool running() const;
     bool dividerRunning() const { return (bytes_[10] & 0x70) == 0x20; }
     uint8_t encode(int number) const;

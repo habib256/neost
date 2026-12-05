@@ -375,8 +375,25 @@ longue : `ASAN_OPTIONS=detect_leaks=0 ./build-asan/neost-fuzz-disk --iters 50000
 le blit non-hog ne démarre pas et le test mesure du vide (erreur commise en écrivant la
 table du blitter).
 
+**TT030 et Falcon030.** Le désassembleur est celui de Moira au modèle de la machine :
+`movec`, `pmove`, champs de bits, FPU 68881/2 sortent en clair dans `--trace`. Les registres
+propres au 68030 et les puces se lisent par `--inspect-at N VUES` (après la trame N, sur
+stdout ; `all` ou une liste de `cpu mmu fpu dsp videl crossbar ide mfp mfp2 scu scc scsi
+rtc`) — le même texte que la fenêtre *Chips* du GUI (`core/DebugReport`), lu sans effet de
+bord. `--translate HEX` traduit une adresse logique dans la vue `mmu` (TT0/TT1, ATC, puis
+parcours des tables comme PTEST, sans toucher l'ATC ni les bits U/M). `--dsp-break HEX` arrête
+le DSP56001 avant P:HEX, puis donne les deux états ; le 68030 s'arrête là où le DSP a été
+rattrapé (accès au port hôte, tranche du DSP, VBL), jusqu'à une trame plus tard que la date
+de l'arrêt quand le port hôte n'a pas d'interruption (TOS 4.04 au démarrage : ~2,9 ms).
+⚠ À la reprise d'un arrêt du DSP (GUI), le DSP rattrape son retard au rendez-vous suivant :
+la datation relative 68030/DSP n'est fidèle qu'en l'absence d'arrêt. Le désassemblage lit
+l'adresse LOGIQUE à travers la PMMU (sans effet de bord ; page absente lue 0, 2026-12-05).
+`--regs030` ajoute à `--regs` USP, ISP, MSP, VBR, CACR, SFC, DFC, TC et MMUSR en fin de ligne :
+le préfixe comparé à MAME (`trace_diff.py`) ne change pas.
+
 ```sh
 ./build/neost-headless <rom> --frames N --trace t.txt --regs --irq
+./build/neost-headless roms/tos404.img --machine falcon --frames 400 --inspect-at 399 dsp,videl
 tail t.txt                                   # localiser la boucle d'attente (PC qui tourne)
 ./build/neost-headless <rom> --frames N --screenshot s.ppm   # sips -s format png s.ppm --out s.png
 ./build/neost-headless <rom> --frames N --sound-dump s.wav   # WAV 48 kHz (YM+DMA+LMC, chaîne GUI)
@@ -716,6 +733,10 @@ l'OS vidés, pointeur « entré » une fois pour toutes, lectures directes de l'
 émulation joystick au clavier coupées, capture de la souris (plein écran compris) sans
 prise du vrai pointeur, presse-papiers en mémoire, disposition QWERTY simulée par défaut,
 `neost.cfg` et `imgui.ini` gelés même sans `--run-frames`.
+Pour un essai, le `neost.cfg` se pose dans `$XDG_CONFIG_HOME/neost/` (dossier jetable) et
+nomme `disk=` : sans elle, le GUI monte `disks/diskA.st` du dépôt. Un champ de chemin garde
+son texte après un refus (`key primary+a` avant `type`). Un pas de `--heat-at` est daté en
+trames émulées : après une pause du débogueur, enchaîner les étapes à la même trame (`wait`).
 La commande `noise` appelle les rappels installés comme l'OS : rien ne bouge
 (`NEOST_HEAT_PHYSICAL=1` les laisse en place : le pointeur saute, une touche part au ST,
 C efface la carte). `tools/run_heatmap_gestures.py` joue 118 vérifications (hors palier :

@@ -14,6 +14,13 @@ registre :
   SCSI (TT par ses registres $FF8781, Falcon par $FF8604/06) : les mêmes commandes en PIO.
 Le bus IDE porte DD7-0 en octet pair du flux : le 68030 retourne chaque mot (ROL.W #8), comme
 le ferait un pilote ATAPI du Falcon. La mémoire vidée en fin de course est jugée ici.
+
+Audio CD : un disque mixte forgé (.cue : la même ISO en piste 1, un sinus de 441 Hz en piste 2,
+voie droite opposée) est joué par PLAY AUDIO(10) ; le sous-canal doit passer de 11h à 13h puis
+15h, et le dump son (--sound-dump) doit porter 2 s de sinus : en sortie ligne sur TT et Falcon,
+par la prise micro et l'ADC du codec du Falcon (--cd-audio mic, $FF8938 = 0), par « Audio In »
+mêlée au PSG (--cd-audio audioin, piste en phase : une broche mono), et rien quand le son n'est
+pas branché ou que l'ADC n'écoute pas l'entrée choisie. Puis reprise d'état en pleine lecture.
 """
 import argparse
 import struct
@@ -186,10 +193,24 @@ def scsi_length(op):
     return (6, 10, 10, 6, 16, 12, 6, 6)[op >> 5]
 
 
-def atapi_cart(cmds, head: int) -> bytes:
+def default_body(cmds):
+    """Programme du banc de données : commandes 0-8, parcours de l'ISO, commandes 11-21."""
+    def body(a, send):
+        for i in range(9):
+            send(i, cmds[i][1])
+        iso_walk(a, send, 10)
+        a.mark(4)
+        for i in range(11, len(cmds)):
+            send(i, cmds[i][1])
+    return body
+
+
+def atapi_cart(cmds, head: int, body=None, preamble=None) -> bytes:
     """Pilote ATAPI minimal : A0 = $FFF00000 (base du port IDE), A3 = résultats."""
     a = Cart()
     a.w(0x46FC, 0x2700)                                  # MOVE #$2700,SR
+    if preamble:
+        preamble(a)
     a.mark(1)
     a.copy("packets", PKTS, 12 * len(cmds))
     a.lea(0, 0xFFF00000)
@@ -227,12 +248,7 @@ def atapi_cart(cmds, head: int) -> bytes:
         a.w(0x3E3C, limit)                               # MOVE.W #limit,D7
         a.branch(0x6100, "atapi")                        # BSR atapi
 
-    for i in range(9):
-        send(i, cmds[i][1])
-    iso_walk(a, send, 10)
-    a.mark(4)
-    for i in range(11, len(cmds)):
-        send(i, cmds[i][1])
+    (body or default_body(cmds))(a, send)
     a.mark(5)
     # DEVICE RESET : signature, Status 00h.
     a.lea(4, SIG + 14)
@@ -285,7 +301,7 @@ def atapi_cart(cmds, head: int) -> bytes:
     return a.finish()[0]
 
 
-def scsi_cart(cmds, target: int, falcon: bool) -> bytes:
+def scsi_cart(cmds, target: int, falcon: bool, body=None, preamble=None) -> bytes:
     """Pilote SCSI minimal en PIO. TT : registres du 5380 en $FF8781 + 2n ; Falcon : $FF8606
     choisit le registre ($88 + n, bit HDC), $FF8604 le lit ou l'écrit, comme bios/scsi.c
     d'EmuTOS."""
@@ -305,6 +321,8 @@ def scsi_cart(cmds, target: int, falcon: bool) -> bytes:
             a.w(0x1038, ncr(n))                                      # MOVE.B ncr,D0
 
     a.w(0x46FC, 0x2700)
+    if preamble:
+        preamble(a)
     a.mark(1)
     a.copy("packets", PKTS, 12 * len(cmds))
     a.lea(3, RES)
@@ -312,18 +330,13 @@ def scsi_cart(cmds, target: int, falcon: bool) -> bytes:
     rd_d0(7)
     a.mark(3)
 
-    def send(i, dest):
+    def send(i, dest, limit=0):
         a.lea(1, PKTS + 12 * i)
         a.lea(2, dest)
         a.w(0x7C00 | (scsi_length(cmds[i][0][0]) - 1))   # MOVEQ #len-1,D6
         a.branch(0x6100, "scsi")
 
-    for i in range(9):
-        send(i, cmds[i][1])
-    iso_walk(a, send, 10)
-    a.mark(4)
-    for i in range(11, len(cmds)):
-        send(i, cmds[i][1])
+    (body or default_body(cmds))(a, send)
     if falcon:
         a.w(0x31FC, 0x0080, 0x8606)                      # registre de la disquette
     a.w(0x23FC); a.long(GOOD); a.long(MARKER)
@@ -376,6 +389,162 @@ def scsi_cart(cmds, target: int, falcon: bool) -> bytes:
     pkts = b"".join(c.ljust(12, b"\0") for c, _ in cmds)
     a.data("packets", pkts)
     return a.finish()[0]
+
+
+# --- Audio CD ---------------------------------------------------------------------------------
+# Disque mixte forgé : piste 1 = l'ISO du banc (MODE1/2048), piste 2 = AUDIO, sinus de 441 Hz
+# (100 paires par période à 44 100 Hz), voie droite opposée à la gauche, amplitude 16 000.
+# Le 68030 joue PLAY_BLOCKS secteurs de la piste 2 (PLAY AUDIO(10), adresse lue dans la TOC),
+# interroge READ SUB-CHANNEL jusqu'à la fin, puis relit le PVD de la piste de données.
+AUDIO_BLOCKS, PLAY_BLOCKS, SINE_HZ, SINE_AMP = 300, 150, 441, 16000
+POLLS = BASE + 0x9A0
+SUB2, SUB3 = BASE + 0x9C0, BASE + 0x9E0
+
+
+def audio_track(in_phase: bool = False) -> bytes:
+    """Sinus de 441 Hz ; voie droite opposée (défaut) ou en phase (in_phase : une entrée
+    mono, comme « Audio In » du Falcon, mêle les deux voies et annulerait des voies opposées)."""
+    import math
+    pcm = bytearray()
+    for n in range(AUDIO_BLOCKS * 588):
+        v = int(round(SINE_AMP * math.sin(2 * math.pi * n / 100)))
+        pcm += struct.pack("<hh", v, v if in_phase else -v)
+    return bytes(pcm)
+
+
+def audio_commands(data_blocks: int):
+    return [
+        (bytes([0x00]), BAD),                                           # 0 TEST UNIT READY : UA
+        (bytes([0x03, 0, 0, 0, 18]), SENSE1),                           # 1 REQUEST SENSE
+        (bytes([0x00]), BAD),                                           # 2 TEST UNIT READY
+        (bytes([0x43, 0, 0, 0, 0, 0, 0, 0, 32, 0]), TOC),               # 3 READ TOC
+        (bytes([0x45, 0, 0, 0, 0, 0, 0, 0, PLAY_BLOCKS, 0]), BAD),      # 4 PLAY AUDIO(10) (LBA posé)
+        (bytes([0x42, 0, 0x40, 1, 0, 0, 0, 0, 16, 0]), SUB),            # 5 READ SUB-CHANNEL
+        (bytes([0x42, 0, 0x40, 1, 0, 0, 0, 0, 16, 0]), SUB2),           # 6 … jusqu'à la fin
+        (bytes([0x42, 0, 0x40, 1, 0, 0, 0, 0, 16, 0]), SUB3),           # 7 statut suivant
+        (bytes([0x28, 0, 0, 0, 0, 16, 0, 0, 1, 0]), PVD),               # 8 READ(10) PVD
+    ]
+
+
+def audio_body(cmds):
+    def body(a, send):
+        a.w(0x42B9); a.long(POLLS)                                      # CLR.L POLLS
+        for i in range(4):
+            send(i, cmds[i][1])
+        # LBA de la piste 2 : 2e descripteur de la TOC (octets 4-7) → paquet 4, octets 2-5.
+        a.w(0x2039); a.long(TOC + 4 + 8 + 4)                            # MOVE.L TOC+16,D0
+        a.w(0x23C0); a.long(PKTS + 12 * 4 + 2)                          # MOVE.L D0,paquet 4
+        send(4, cmds[4][1])
+        send(5, cmds[5][1])
+        a.label("poll")
+        a.lea(3, RES + 16 * 6)
+        send(6, cmds[6][1])
+        a.w(0x52B9); a.long(POLLS)                                      # ADDQ.L #1,POLLS
+        a.w(0x0C39, 0x0011); a.long(SUB2 + 1)                           # CMPI.B #$11,SUB2+1
+        a.branch(0x6700, "poll")                                        # BEQ poll
+        a.lea(3, RES + 16 * 7)
+        send(7, cmds[7][1])
+        send(8, cmds[8][1])
+    return body
+
+
+def falcon_mic_preamble(a):
+    """Codec du Falcon : ADC sur la prise micro des deux voies ($FF8938 = 0), cadence STE
+    50 kHz ($FF8921 = 3) pour sortir le codec du silence ; additionneur ADC + matrice (reset)."""
+    a.byte(0x8938, 0x00)
+    a.byte(0x8921, 0x03)
+
+
+def falcon_unmute_preamble(a):
+    """Codec sorti du silence ($FF8921 = 3), ADC laissé sur le PSG ($FF8938 = 3, valeur du reset)."""
+    a.byte(0x8921, 0x03)
+
+
+def judge_audio(mem: bytes, iso: bytes, data_blocks: int, atapi: bool) -> list:
+    at = lambda addr, n=1: mem[addr - BASE:addr - BASE + n]
+    u32 = lambda addr: struct.unpack(">I", at(addr, 4))[0]
+    errors = []
+
+    def want(label, got, expected):
+        if got != expected:
+            errors.append(f"{label}: got {got!r}, expected {expected!r}")
+
+    want("marker", u32(MARKER), GOOD)
+    good = 0x40 if atapi else 0x00
+    toc = at(TOC, 28)
+    want("3 READ TOC: tracks 1-2, data then audio, lead-out",
+         toc, struct.pack(">HBB", 26, 1, 2) + bytes([0, 0x14, 1, 0]) + struct.pack(">I", 0)
+         + bytes([0, 0x10, 2, 0]) + struct.pack(">I", data_blocks)
+         + bytes([0, 0x10, 0xAA, 0]) + struct.pack(">I", data_blocks + AUDIO_BLOCKS))
+    want("4 PLAY AUDIO(10): GOOD", at(RES + 16 * 4)[0], good)
+    sub = at(SUB, 16)
+    want("5 READ SUB-CHANNEL: playing (11h), track 2 index 1, ADR/control 10h",
+         (sub[1], sub[5], sub[6], sub[7]), (0x11, 0x10, 2, 1))
+    sub2, sub3 = at(SUB2, 16), at(SUB3, 16)
+    want("6 READ SUB-CHANNEL at the end: completed (13h), last block played",
+         (sub2[1], struct.unpack(">I", sub2[8:12])[0]), (0x13, data_blocks + PLAY_BLOCKS - 1))
+    want("7 READ SUB-CHANNEL after: no current status (15h)", sub3[1], 0x15)
+    if u32(POLLS) < 10:
+        errors.append(f"only {u32(POLLS)} sub-channel polls during the play")
+    want("8 READ(10) PVD after the play", at(PVD, 2048), iso[16 * 2048:17 * 2048])
+    return errors
+
+
+def read_wav(path: Path):
+    import wave
+    with wave.open(str(path), "rb") as w:
+        rate, ch, n = w.getframerate(), w.getnchannels(), w.getnframes()
+        raw = w.readframes(n)
+    vals = struct.unpack(f"<{len(raw) // 2}h", raw)
+    return rate, list(vals[0::ch]), list(vals[1::ch]) if ch > 1 else list(vals[0::ch])
+
+
+def judge_sound(wav: Path, expect_on: bool, min_rms: float, in_phase: bool = False) -> tuple:
+    """Rend (erreurs, mesures). Le sinus doit occuper ≈ PLAY_BLOCKS/75 s, à 441 Hz, voies opposées
+    (in_phase : voies égales, cas d'une entrée mono)."""
+    import math
+    rate, left, right = read_wav(wav)
+    win = rate // 100                                                   # fenêtres de 10 ms
+    rms = []
+    for k in range(len(left) // win):
+        seg = left[k * win:(k + 1) * win]
+        rms.append(math.sqrt(sum(v * v for v in seg) / win) / 32768.0)
+    on = [k for k, r in enumerate(rms) if r > 0.02]
+    errors = []
+    if not expect_on:
+        if on:
+            errors.append(f"sound present while the drive's audio is not wired ({len(on)} windows of 10 ms)")
+        return errors, f"silence (peak RMS {max(rms or [0]):.4f})"
+    if not on:
+        return [f"no sound (peak RMS {max(rms or [0]):.4f})"], ""
+    first, last = on[0], on[-1]
+    dur = (last - first + 1) / 100.0
+    expected = PLAY_BLOCKS / 75.0
+    if abs(dur - expected) > 0.05:
+        errors.append(f"sine lasts {dur:.2f} s, expected {expected:.2f} s ± 0.05")
+    lo, hi = (first + 5) * win, (last - 4) * win
+    seg_l, seg_r = left[lo:hi], right[lo:hi]
+    n = len(seg_l)
+    # Goertzel à SINE_HZ : part de la puissance de la voie gauche.
+    w0 = 2 * math.pi * SINE_HZ / rate
+    c = 2 * math.cos(w0)
+    s1 = s2 = 0.0
+    for v in seg_l:
+        s1, s2 = v + c * s1 - s2, s1
+    p_tone = (s1 * s1 + s2 * s2 - c * s1 * s2) * 2 / n
+    p_all = sum(v * v for v in seg_l) or 1
+    share = p_tone / p_all
+    if share < 0.9:
+        errors.append(f"441 Hz holds {share:.2f} of the power, expected ≥ 0.9")
+    corr = sum(a * b for a, b in zip(seg_l, seg_r)) / math.sqrt((sum(a * a for a in seg_l) * sum(b * b for b in seg_r)) or 1)
+    if in_phase and corr < 0.95:
+        errors.append(f"right channel should follow the left (mono input, correlation {corr:.3f})")
+    elif not in_phase and corr > -0.95:
+        errors.append(f"right channel should be the opposite of the left (correlation {corr:.3f})")
+    level = math.sqrt(p_all / n) / 32768.0
+    if level < min_rms:
+        errors.append(f"level {level:.3f} FS RMS, expected ≥ {min_rms}")
+    return errors, f"{dur:.2f} s of sine, 441 Hz share {share:.3f}, L/R correlation {corr:.3f}, {level:.3f} FS RMS"
 
 
 # --- Jugement ---------------------------------------------------------------------------------
@@ -515,6 +684,108 @@ def main() -> int:
                       "mode page, ISO 9660 walked by the 68030 (PVD, root, witness file), sub-channel, "
                       "PREVENT/eject/load, out-of-range read"
                       + (", PACKET protocol, IDENTIFY PACKET DEVICE, DEVICE RESET" if atapi else ""), flush=True)
+        # Audio CD : disque mixte (.cue), lecture jugée au dump son et au sous-canal.
+        (d / "data.iso").write_bytes(iso)
+        (d / "audio.bin").write_bytes(audio_track())
+        cue = d / "mixed.cue"
+        cue.write_text('FILE "data.iso" BINARY\n  TRACK 01 MODE1/2048\n    INDEX 01 00:00:00\n'
+                       'FILE "audio.bin" BINARY\n  TRACK 02 AUDIO\n    INDEX 01 00:00:00\n')
+        (d / "mono.bin").write_bytes(audio_track(in_phase=True))
+        mono = d / "mono.cue"
+        mono.write_text('FILE "data.iso" BINARY\n  TRACK 01 MODE1/2048\n    INDEX 01 00:00:00\n'
+                        'FILE "mono.bin" BINARY\n  TRACK 02 AUDIO\n    INDEX 01 00:00:00\n')
+        acmds = audio_commands(blocks)
+        line_rms = SINE_AMP / 32768 / 2 ** 0.5 * 0.9
+        audio_cases = [
+            ("TT SCSI target 3, line out", ["--machine", "tt", "--mem", "2m", "--scsi-cd", f"3={cue}"],
+             scsi_cart(acmds, 3, False, audio_body(acmds)), False, True, line_rms),
+            ("TT SCSI, audio not wired (--cd-audio off)",
+             ["--machine", "tt", "--mem", "2m", "--scsi-cd", f"3={cue}", "--cd-audio", "off"],
+             scsi_cart(acmds, 3, False, audio_body(acmds)), False, False, 0),
+            ("Falcon ATAPI master, line out", ["--machine", "falcon", "--mem", "4m", "--ide-cd", f"0={cue}"],
+             atapi_cart(acmds, 0xA0, audio_body(acmds)), True, True, line_rms),
+            ("Falcon SCSI target 5, microphone jack through the codec ADC",
+             ["--machine", "falcon", "--mem", "4m", "--scsi-cd", f"5={cue}", "--cd-audio", "mic"],
+             scsi_cart(acmds, 5, True, audio_body(acmds), falcon_mic_preamble), False, True, 0.05),
+            ("Falcon ATAPI, microphone jack while the ADC listens to the PSG (TOS default)",
+             ["--machine", "falcon", "--mem", "4m", "--ide-cd", f"0={cue}", "--cd-audio", "mic"],
+             atapi_cart(acmds, 0xA0, audio_body(acmds), falcon_unmute_preamble), True, False, 0),
+            # « Audio In » (--cd-audio audioin) : une broche mono mêlée au PSG devant le codec
+            # (Machine::falconAudioIn, [B] Service Guide § 2.2.2.1) : entendue quand l'ADC
+            # écoute le PSG, les deux voies du lecteur mêlées (piste en phase : voies égales).
+            ("Falcon SCSI target 5, Audio In mixed with the PSG (ADC on the PSG)",
+             ["--machine", "falcon", "--mem", "4m", "--scsi-cd", f"5={mono}", "--cd-audio", "audioin"],
+             scsi_cart(acmds, 5, True, audio_body(acmds), falcon_unmute_preamble), False, True, 0.05, True),
+            ("Falcon SCSI target 5, Audio In while the ADC listens to the microphone",
+             ["--machine", "falcon", "--mem", "4m", "--scsi-cd", f"5={mono}", "--cd-audio", "audioin"],
+             scsi_cart(acmds, 5, True, audio_body(acmds), falcon_mic_preamble), False, False, 0, True),
+        ]
+        for name, opts, cart, atapi, sound_on, min_rms, *mono_in in audio_cases:
+            cart_path, dump, wav = d / "audio.cart", d / "mem.bin", d / "cd.wav"
+            cart_path.write_bytes(cart)
+            for f in (dump, wav):
+                if f.exists():
+                    f.unlink()
+            r = run([args.binary, args.rom, *opts, "--no-disk", "--cart", cart_path, "--frames", "200",
+                     "--sound-dump", wav, "--dump-at", "199", f"{BASE:x}", str(DUMP), dump])
+            if r.returncode or not dump.exists() or not wav.exists():
+                print(f"CD-ROM FAIL: audio, {name}: headless rc={r.returncode}\n{r.stderr[-2000:]}", file=sys.stderr)
+                failures += 1
+                continue
+            errors = judge_audio(dump.read_bytes(), iso, blocks, atapi)
+            sound_errors, measured = judge_sound(wav, sound_on, min_rms, bool(mono_in and mono_in[0]))
+            errors += sound_errors
+            if errors:
+                print(f"CD-ROM FAIL: audio, {name}:\n  " + "\n  ".join(errors), file=sys.stderr)
+                failures += 1
+            else:
+                print(f"CD-ROM PASS: audio, {name} — TOC, PLAY AUDIO(10), sub-channel 11h → 13h → 15h, "
+                      f"data read after; sound dump: {measured}", flush=True)
+
+        # Reprise d'état en pleine lecture audio : état relu identique (--save-state-test), puis
+        # une course reprise d'un état sauvé à la trame 60 finit comme la course entière : même
+        # mémoire du 68030 (nombre d'interrogations du sous-canal, statuts, dernier bloc joué) et
+        # même fin du sinus dans le dump son. La grille des échantillons du dump repart de zéro au
+        # chargement (report fractionnaire par trame) : la comparaison se fait sur la date de fin,
+        # à deux échantillons près, et non échantillon par échantillon.
+        cart_path = d / "audio.cart"
+        cart_path.write_bytes(scsi_cart(acmds, 3, False, audio_body(acmds)))
+        tt = ["--machine", "tt", "--mem", "2m", "--scsi-cd", f"3={cue}", "--no-disk", "--cart", cart_path]
+        r = run([args.binary, args.rom, *tt, "--frames", "30", "--save-state-test", "--state-test-when", "cdaudio"])
+        verdict = next((l for l in r.stderr.splitlines() if "re-serialized state" in l), "")
+        if r.returncode or "OK (identical)" not in verdict:
+            print(f"CD-ROM FAIL: TT state saved while the CD plays (rc {r.returncode})\n{r.stderr[-2000:]}",
+                  file=sys.stderr)
+            failures += 1
+        else:
+            print("CD-ROM PASS: TT state saved while the CD plays reloads byte for byte", flush=True)
+        whole, part, st = d / "whole.wav", d / "part.wav", d / "mid.state"
+        mem_w, mem_p = d / "whole.bin", d / "part.bin"
+        r1 = run([args.binary, args.rom, *tt, "--frames", "160", "--sound-dump", whole,
+                  "--dump-at", "159", f"{BASE:x}", str(DUMP), mem_w])
+        r2 = run([args.binary, args.rom, *tt, "--frames", "60", "--save-state", st])
+        r3 = run([args.binary, args.rom, *tt, "--load-state", st, "--frames", "100", "--sound-dump", part,
+                  "--dump-at", "99", f"{BASE:x}", str(DUMP), mem_p])
+        if r1.returncode or r2.returncode or r3.returncode or not mem_w.exists() or not mem_p.exists():
+            print(f"CD-ROM FAIL: resumed play: rc {r1.returncode}/{r2.returncode}/{r3.returncode}\n"
+                  f"{(r3.stderr or r2.stderr)[-1500:]}", file=sys.stderr)
+            failures += 1
+        else:
+            _, wl, _ = read_wav(whole)
+            _, pl, _ = read_wav(part)
+            skip = len(wl) - len(pl)
+            end = lambda v: max((i for i, x in enumerate(v) if abs(x) > SINE_AMP // 2), default=-1)
+            ew, ep = end(wl), end(pl)
+            same_mem = mem_w.read_bytes() == mem_p.read_bytes()
+            polls = struct.unpack(">I", mem_p.read_bytes()[POLLS - BASE:POLLS - BASE + 4])[0]
+            if not same_mem or ew < 0 or ep < 0 or abs((ep + skip) - ew) > 2:
+                print(f"CD-ROM FAIL: resumed play: memory {'same' if same_mem else 'differs'}, sine ends at "
+                      f"{ew} (whole) vs {ep + skip} (resumed)", file=sys.stderr)
+                failures += 1
+            else:
+                print(f"CD-ROM PASS: play resumed from a state saved in mid-play ends like the whole run "
+                      f"(68030 memory identical, {polls} polls; sine ends at sample {ew} vs {ep + skip})", flush=True)
+
         # Reprise d'état en pleine commande, à l'octet (--save-state-test et --state-test-when :
         # au pas d'instruction près, dès qu'une commande IDE ou une phase de données SCSI est en
         # cours ; l'état relu puis réécrit doit être identique).

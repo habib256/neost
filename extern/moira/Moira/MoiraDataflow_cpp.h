@@ -273,6 +273,10 @@ Moira::computeEAfull(u32 an)
 template <Core C, Mode M, Size S, Flags F> void
 Moira::readOp(int n, u32 *ea, u32 *result)
 {
+    // NEOST : forme fea ou fiea de cette lecture (cf. Moira.h, fieaImm), consommée ici.
+    [[maybe_unused]] const u8 fiea = fieaImm;
+    fieaImm = 0;
+
     switch (M) {
 
         case Mode::DN: *result = readD<S>(n);   break;
@@ -280,6 +284,10 @@ Moira::readOp(int n, u32 *ea, u32 *result)
         case Mode::IM: *result = readI<C, S>(); break;
 
         default:
+        {
+            // NEOST : format de l'extension d'un mode indexé (bit 8), lu avant que le
+            // calcul d'adresse ne consomme le mot (cf. la remise plus bas).
+            [[maybe_unused]] const bool fullExt = C == Core::C68020 && isIdxMode(M) && (queue.irc & 0x100);
 
             // Compute effective address
             *ea = computeEA<C, M, S, F>(n);
@@ -343,11 +351,34 @@ Moira::readOp(int n, u32 *ea, u32 *result)
 
             } else {
 
+                // NEOST : [B] MC68030 User's Manual, 3e éd. (1990), § 11.4, règles 1a à 1c :
+                // un opérande lu dans le cache de données retire une horloge au calcul
+                // d'adresse quand la queue (« Tail ») du tableau vaut 1 ou 2, rien quand elle
+                // vaut 0 ; règle 2 : un mode doublement indirect se compte comme une lecture.
+                // Tableau fea (§ 11.6.1, p. 11-26 et 11-27, colonnes Head/Tail) : queue 0
+                // pour (xxx).L et tout le format complet de l'extension (bit 8) ; 1 pour (An)
+                // et (An)+ (tête 0, queue 1 : la relecture du 2026-12-05 avait pris la tête
+                // pour la queue) ; 2 pour -(An), (d16,An), (xxx).W et le format bref.
+                // Tableau fiea (§ 11.6.2, p. 11-28 et 11-29), immédiat ou second mot
+                // d'instruction devant l'adresse (ADDI/SUBI/ANDI/ORI/EORI/CMPI #,<ea>,
+                // BTST/BCHG/BCLR/BSET #,<ea> : § 11.6.9 et 11.6.13, renvoi « ** » / « # » ;
+                // MULS.L/MULU.L/DIVS.L/DIVU.L/CMP2 : § 11.6.8, renvoi « ** ») : queue 0 aussi
+                // pour #.W/#.L,(d16,An), #.L,(An) et #.L,-(An) ; inchangée ailleurs. (d16,PC)
+                // suit (d16,An), que le tableau fiea nomme seul au format bref : [F] analogie
+                // avec les lignes du format complet, qui les réunissent.
+                dataCacheHit = false;
                 *result = readM<C, M, S, F>(*ea);
+                if constexpr (C == Core::C68020 && M != Mode::AL) {
+                    bool tail0 = fullExt;
+                    if (fiea && (M == Mode::DI || M == Mode::DIPC)) tail0 = true;
+                    if (fiea == 2 && (M == Mode::AI || M == Mode::PD)) tail0 = true;
+                    if (dataCacheHit && !tail0) budget.penalty -= 1;
+                }
             }
 
             // Emulate (An)+ register modification
             updateAnPI<M, S>(n);
+        }
     }
 }
 
@@ -798,6 +829,7 @@ Moira::read(u32 addr)
     // Skip a read that the bus error handler has completed (68030)
     if constexpr (C == Core::C68020) {
         if (dataCycle.completed) { u32 val; if (completesDataCycle<S, false>(addr, val)) return val; }
+        ++operandSeq;   // NEOST : un nouvel opérande (cf. Moira.h)
     }
 
     // Route data accesses through the data cache (68030). "The read portion of
@@ -1029,6 +1061,7 @@ Moira::write(u32 addr, u32 val)
     // Skip a write that the bus error handler has completed (68030)
     if constexpr (C == Core::C68020) {
         if (dataCycle.completed) { u32 unused; if (completesDataCycle<S, true>(addr, unused)) return; }
+        ++operandSeq;   // NEOST : un nouvel opérande (cf. Moira.h)
     }
 
     // Keep the data cache coherent (68030)
@@ -1145,6 +1178,9 @@ Moira::readDataCache(u32 addr)
 
     // The page is cache-inhibited
     if (!cached) return readBus<C, S, F>(addr);
+
+    // NEOST : opérande servi par le cache sans cycle de bus (cf. readOp)
+    dataCacheHit = !spans && dCache.lastHit;
 
     // Check if a watchpoint has been reached
     if ((flags & State::CHECK_WP) && debugger.watchpointMatches(addr, S, WatchAccess::READ)) {
@@ -1485,6 +1521,30 @@ Moira::fetchFirstAt(u32 newpc, u32 framePc)
 template <Core C, Flags F> void
 Moira::fullPrefetchAt(u32 newpc, u32 framePc)
 {
+    /* NeoST: "A bus error occurring during an instruction stream access is not
+     * processed until the processor attempts to use the information"; "Bus errors
+     * reported by the on-chip MMU are also processed immediately" (MC68030UM 8.2).
+     * Neither sentence states the SR and PC stacked for a fault on the refill at
+     * the target of a change of flow. Here, the fault is taken after the
+     * instruction has completed, with the status register it has loaded and the
+     * target as the stacked PC: NetBSD's handler (atari/locore.s, netbsd-11)
+     * selects the space from the stacked SR when RTE returns to a page of a new
+     * process that is not mapped yet (see processException). Callers: RTE, RTR,
+     * RTS, RTD, JMP, JSR, BRA, BSR, Bcc, DBcc; jumpToVector does the same for the
+     * first words of an exception handler.
+     */
+    if (C == Core::C68020 && cpuModel >= CPUModel::M68EC030 && cpuModel < CPUModel::M68EC040) {
+
+        try {
+            fetchFirstAt<C>(newpc, framePc);
+            prefetch<C, F>();
+        } catch (BusError &e) {
+            e.atTarget = true;
+            e.target = newpc;
+            throw;
+        }
+        return;
+    }
     fetchFirstAt<C>(newpc, framePc);
     prefetch<C, F>();
 }
@@ -1618,9 +1678,21 @@ Moira::jumpToVector(int nr)
 
     } else {
 
-        queue.irc = (u16)read<C, AddrSpace::PROG, Word>(reg.pc);
-        SYNC(2);
-        prefetch<C, POLL>();
+        // NEOST : sur 68030, un défaut sur les premiers mots du gestionnaire est pris
+        // après l'exception (trame empilée, SR superviseur, PC = gestionnaire), comme
+        // un défaut à la cible d'un changement de flot (cf. fullPrefetchAt).
+        const u32 target = reg.pc;
+        try {
+            queue.irc = (u16)read<C, AddrSpace::PROG, Word>(reg.pc);
+            SYNC(2);
+            prefetch<C, POLL>();
+        } catch (BusError &e) {
+            if (C == Core::C68020 && cpuModel >= CPUModel::M68EC030 && cpuModel < CPUModel::M68EC040) {
+                e.atTarget = true;
+                e.target = target;
+            }
+            throw;
+        }
     }
 
     if constexpr (C == Core::C68000) {

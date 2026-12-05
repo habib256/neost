@@ -484,6 +484,7 @@ Moira::execAddiEa(u16 opcode)
     int dst = _____________xxx(opcode);
 
     u32 ea, data, result;
+    if constexpr (C == Core::C68020) fieaImm = (S == Long ? 2 : 1);   // NEOST : forme fiea (cf. readOp)
     readOp<C, M, S, STD_AE_FRAME>(dst, &ea, &data);
     result = addsub<C, I, S>(src, data);
 
@@ -907,6 +908,7 @@ Moira::execAndiEa(u16 opcode)
     u32 src = readIFrame<C, S>();
     int dst = _____________xxx(opcode);
 
+    if constexpr (C == Core::C68020) fieaImm = (S == Long ? 2 : 1);   // NEOST : forme fiea (cf. readOp)
     readOp<C, M, S, STD_AE_FRAME>(dst, &ea, &data);
 
     result = logic<C, I, S>(src, data);
@@ -1020,9 +1022,16 @@ Moira::execBra(u16 opcode)
 
     changeOfFlow<C>();
 
+    // NEOST : [B] MC68030 User's Manual, 3e éd. (1990), § 11.6.15 : BRA est un Bcc pris,
+    // 6 horloges dans le cas cache (tête 6, queue 0). La colonne 68020 ci-dessous reprend
+    // les 10 du 68000 ; elle reste celle du 68020, non vérifiée.
+    if (C == Core::C68020 && (cpuModel == CPUModel::M68030 || cpuModel == CPUModel::M68EC030)) {
+        CYCLES_68020(6)
+    } else {
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_IP   (10, 10, 10,       10, 10, 10,       10, 10, 10)
+    }
 
     FINALIZE
 }
@@ -1205,6 +1214,7 @@ Moira::execBitImEa(u16 opcode)
 
     src &= 0b111;
     u32 ea, data;
+    if constexpr (C == Core::C68020) fieaImm = 1;   // NEOST : forme fiea (cf. readOp)
     readOp<C, M, S, STD_AE_FRAME>(dst, &ea, &data);
 
     try { fetchIrc<C, POLL, (I != Instr::BTST)>(); } catch (BusError &e) {
@@ -1601,9 +1611,8 @@ Moira::execBsr(u16 opcode)
         // Save return address on stack
         push<C, Long, POLL>(retpc);
 
-        // Jump to new address
-        reg.pc = newpc;
-        fullPrefetch<C>();
+        // Jump to new address (NEOST : défaut à la cible pris après BSR, cf. fullPrefetchAt)
+        fullPrefetchAt<C>(newpc);
     }
 
     changeOfFlow<C>();
@@ -1842,6 +1851,7 @@ Moira::execChkCmp2(u16 opcode)
 
     readExt<C>();
 
+    if constexpr (C == Core::C68020) fieaImm = 1;   // NEOST : forme fiea (cf. readOp)
     readOp<C, M, S>(src, &ea, &data1);
     data2 = readM<C, M, S>(ea + S);
 
@@ -2114,6 +2124,7 @@ Moira::execCmpiEa(u16 opcode)
     int dst = _____________xxx(opcode);
     u32 ea, data;
     
+    if constexpr (C == Core::C68020) fieaImm = (S == Long ? 2 : 1);   // NEOST : forme fiea (cf. readOp)
     readOp<C, M, S, STD_AE_FRAME>(dst, &ea, &data);
     cmp<C, S>(src, data);
     prefetch<C, POLL>();
@@ -2760,9 +2771,8 @@ Moira::execJsr(u16 opcode)
         // Save return address on stack
         push<C, Long, POLL>(reg.pc);
 
-        // Jump to new address
-        reg.pc = ea;
-        fullPrefetch<C>();
+        // Jump to new address (NEOST : défaut à la cible pris après JSR, cf. fullPrefetchAt)
+        fullPrefetchAt<C>(ea);
     }
 
     changeOfFlow<C>();
@@ -4352,6 +4362,7 @@ Moira::execMull(u16 opcode)
     int dh  = _____________xxx(ext);
     int dl  = _xxx____________(ext);
 
+    if constexpr (C == Core::C68020) fieaImm = 1;   // NEOST : forme fiea (cf. readOp)
     readOp<C, M, S>(src, &ea, &data);
 
     prefetch<C, POLL>();
@@ -4588,6 +4599,7 @@ Moira::execDivLong(u16 opcode)
     int dh  = _____________xxx(ext);
     int dl  = _xxx____________(ext);
 
+    if constexpr (C == Core::C68020) fieaImm = 1;   // NEOST : forme fiea (cf. readOp)
     readOp<C, M, S>(src, &ea, &divisor);
 
     if (ext & 0x400) {
@@ -4968,8 +4980,13 @@ Moira::execRtd(u16 opcode)
 
     checkEvenPC<C, AE_PROG>(newpc);
 
-    reg.pc = newpc;
-    fullPrefetch<C, POLL>();
+    // NEOST : sur 68030, un défaut à la cible est pris après RTD (cf. fullPrefetchAt)
+    if constexpr (C == Core::C68020) {
+        fullPrefetchAt<C, POLL>(newpc);
+    } else {
+        reg.pc = newpc;
+        fullPrefetch<C, POLL>();
+    }
 
     changeOfFlow<C>();
 

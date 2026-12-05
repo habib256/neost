@@ -2,6 +2,7 @@
 //  AppConfig.cpp — implémentation. Voir AppConfig.hpp pour la raison d'être.
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
+#include "core/MachineType.hpp"  // parseTtRamMiB
 #include "util/ConfigPath.hpp"
 #include "util/Log.hpp"
 #include "util/MouseScale.hpp"   // bornes partagées avec le curseur
@@ -256,6 +257,10 @@ void parseConfigLine(Config& c, std::string line) {
         c.scsiCdId = ok ? v[0] - '0' : -1;
         c.scsiCdIso = ok ? v.substr(2) : std::string();
     }
+    else if (line.rfind("cd_audio=", 0) == 0) {
+        const auto v = line.substr(9);
+        c.cdAudio = (v == "mic" || v == "off" || v == "audioin") ? v : "line";
+    }
     else if (line.rfind("modem=", 0) == 0) c.modem = (line.substr(6) == "1");
     else if (line.rfind("modem_port=", 0) == 0) {
         const auto v = line.substr(11);
@@ -376,8 +381,13 @@ void parseConfigLine(Config& c, std::string line) {
     else if (line.rfind("mem=", 0)  == 0) c.mem  = line.substr(4);
     else if (line.rfind("tt_floppy=", 0) == 0) c.ttFloppyDd = line.substr(10) == "dd";
     else if (line.rfind("tt_ram=", 0) == 0) {
-        const auto size = line.substr(7);
-        c.ttRamMiB = size == "16m" ? 16 : size == "4m" ? 4 : 0;
+        // 4m, 16m (cartes d'Atari) ; tout multiple de 4 Mio jusqu'à 1024m (cartes de tiers,
+        // cf. Machine::setTtRamSize), comme --tt-ram. Valeur invalide → pas de TT-RAM, annoncé.
+        const int mib = parseTtRamMiB(line.substr(7));
+        if (mib < 0)
+            neost::log::err("[config] unknown tt_ram \"%s\" → 0 (valid: 0, or a multiple of 4m up to 1024m)\n",
+                            line.substr(7).c_str());
+        c.ttRamMiB = mib < 0 ? 0 : mib;
     }
     else if (line.rfind("fpu=", 0)  == 0) c.fpu  = (line.substr(4) == "1");
     else if (line.rfind("fpu_model=", 0) == 0) c.fpuModel = line.substr(10) == "68881" ? "68881" : "68882";
@@ -426,6 +436,7 @@ void parseConfigLine(Config& c, std::string line) {
     else if (line.rfind("showHex=", 0) == 0) c.showHex = (line.substr(8) == "1");
     else if (line.rfind("showCpu=", 0) == 0) c.showCpu = (line.substr(8) == "1");
     else if (line.rfind("showBitmap=", 0) == 0) c.showBitmap = (line.substr(11) == "1");
+    else if (line.rfind("showChips=", 0) == 0) c.showChips = (line.substr(10) == "1");
     else if (line.rfind("showHeat=", 0) == 0) c.showHeat = (line.substr(9) == "1");
     else if (line.rfind("heatmap=", 0) == 0) c.heatOpts = line.substr(8);
     else if (line.rfind("showJoy=", 0) == 0) c.showJoy = (line.substr(8) == "1");
@@ -502,6 +513,7 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
     for (size_t unit = 0; unit < w.ideCd.size(); ++unit)
         if (w.ideCd[unit]) f << (unit ? "\nide2_cd=" : "\nide_cd=") << oneLine(w.ideCdIso[unit]);
     if (w.scsiCdId >= 0 && w.scsiCdId <= 6) f << "\nscsi_cd=" << w.scsiCdId << ":" << oneLine(w.scsiCdIso);
+    if (w.cdAudio == "mic" || w.cdAudio == "off" || w.cdAudio == "audioin") f << "\ncd_audio=" << w.cdAudio;
     f
       << "\nmodem=" << (w.modem ? 1 : 0)
       << "\nmodem_port=" << oneLine(w.modemPort)
@@ -537,7 +549,7 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
       << "\nsd2=" << oneLine(w.sd2)
       << "\nmono=" << (w.mono ? 1 : 0)
       << "\ncpu=" << oneLine(w.cpu) << "\nmachine=" << oneLine(w.machine) << "\nmem=" << oneLine(w.mem)
-      << "\ntt_ram=" << (w.ttRamMiB == 16 ? "16m" : w.ttRamMiB == 4 ? "4m" : "0")
+      << "\ntt_ram=" << (w.ttRamMiB > 0 ? std::to_string(w.ttRamMiB) + "m" : std::string("0"))
       << "\ntt_floppy=" << (w.ttFloppyDd ? "dd" : "hd")
       << "\nfpu=" << (w.fpu ? 1 : 0)
       << "\nfpu_model=" << (w.fpuModel == "68881" ? "68881" : "68882")
@@ -576,6 +588,7 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
         f << "showHex=" << (w.showHex ? 1 : 0)
           << "\nshowCpu=" << (w.showCpu ? 1 : 0)
           << "\nshowBitmap=" << (w.showBitmap ? 1 : 0)
+          << "\nshowChips=" << (w.showChips ? 1 : 0)
           << "\nshowHeat=" << (w.showHeat ? 1 : 0)
           << "\nheatmap=" << w.heatOpts
           << "\nshowJoy=" << (w.showJoy ? 1 : 0)

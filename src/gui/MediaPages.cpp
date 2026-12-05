@@ -329,8 +329,9 @@ void drawHardDiskPage(ConfigUi& ui) {
                         acsiCands.push_back({ e.path().string(),
                                               e.path().filename().string() });
                     }
-                    // Images de CD-ROM, pour les lecteurs du TT et du Falcon.
-                    if (ext == ".iso")
+                    // Images de CD-ROM, pour les lecteurs du TT et du Falcon : .iso (données) ou
+                    // feuille .cue (pistes de données et audio).
+                    if (ext == ".iso" || ext == ".cue")
                         isoCands.push_back({ e.path().string(), e.path().filename().string() });
                 }
                 it.increment(ec);
@@ -410,11 +411,12 @@ void drawHardDiskPage(ConfigUi& ui) {
             mount = path;
         ImGui::PopID();
     };
-    // Lecteur de CD-ROM branché (io/CdRom.hpp) : image ISO 9660 en lecture seule, changée à
-    // chaud. Le système de l'Atari a besoin d'un pilote (MetaDOS et son BOS) pour la lire.
+    // Lecteur de CD-ROM branché (io/CdRom.hpp) : image .iso ou feuille .cue (pistes de données
+    // et audio) en lecture seule, changée à chaud. Le système de l'Atari a besoin d'un pilote
+    // (MetaDOS et son BOS) pour la lire.
     auto cdRow = [&](const char* id, const CdRom& cd, CdRequest& req, char (&path)[512]) {
         ImGui::PushID(id);
-        ImGui::TextDisabled(ICON_FA_COMPACT_DISC " %s — CD-ROM drive (ISO 9660 image, read only)", id);
+        ImGui::TextDisabled(ICON_FA_COMPACT_DISC " %s — CD-ROM drive (.iso or .cue image, read only)", id);
         if (!cd.hasImage()) ImGui::TextDisabled("(no disc)");
         else {
             const bool locked = cd.removalPrevented();
@@ -435,7 +437,7 @@ void drawHardDiskPage(ConfigUi& ui) {
             ImGui::TextUnformatted(c.label.c_str());
             ImGui::PopID();
         }
-        if (pathEntryRow("##isoPath", "path to an ISO image…", path, sizeof path, false))
+        if (pathEntryRow("##isoPath", "path to an .iso or .cue image…", path, sizeof path, false))
             req.insert = path;
         ImGui::PopID();
     };
@@ -534,6 +536,30 @@ void drawHardDiskPage(ConfigUi& ui) {
         }
     }
     if (falcon) scsiBlock();
+    // Son des lecteurs de CD (cd_audio=, Machine::CdAudioRoute) : sortie ligne mêlée côté hôte,
+    // ou prise micro du Falcon (ADC du codec, entendue si le logiciel choisit le micro).
+    if ((tt || falcon) && ui.cfg) {
+        static const char* const ids[] = { "line", "mic", "audioin", "off" };
+        static const char* const labels[] = { "Line out, mixed", "Falcon microphone jack",
+                                              "Falcon Audio In (with the PSG)", "Not connected" };
+        const std::string& cur = ui.cfg->cdAudio;
+        const int sel = cur == "mic" ? 1 : cur == "audioin" ? 2 : cur == "off" ? 3 : 0;
+        ImGui::SetNextItemWidth(200.0f);
+        if (ImGui::BeginCombo("CD audio", labels[sel])) {
+            for (int i = 0; i < 4; ++i) {
+                if ((i == 1 || i == 2) && !falcon) continue;  // le TT n'a pas d'entrée audio
+                if (ImGui::Selectable(labels[i], i == sel) && cur != ids[i]) ui.reqCdAudio = ids[i];
+            }
+            ImGui::EndCombo();
+        }
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("Where the CD drives' analog audio (PLAY AUDIO) goes.\n"
+                              "Line out: mixed into the machine's line/headphone output.\n"
+                              "Falcon microphone jack: through the codec ADC, heard only when\n"
+                              "the software selects the microphone ($FF8938); TOS selects the PSG.\n"
+                              "Falcon Audio In: mixed with the PSG before the codec (Service Guide\n"
+                              "2.2.2.1), heard wherever the PSG is heard.");
+    }
     if (gemCands.empty() && acsiCands.empty() && isoCands.empty())
         ImGui::TextDisabled("(nothing in %s/ — drop a folder or an image there)", hdDir.c_str());
 

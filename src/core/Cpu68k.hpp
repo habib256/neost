@@ -306,6 +306,33 @@ public:
     // de Moira reproduit la syntaxe Musashi (cf. setDasmStyle) → format inchangé.
     int disassemble(char* str, uint32_t addr, std::size_t capacity = 256) const;
 
+    // --- Débogueur : état propre au 68030 (TT, Falcon), lecture seule ---------------
+    // Registres de contrôle (MOVEC), PMMU (PMOVE) et coprocesseur (FMOVE), relevés sans
+    // effet de bord : rien n'est sérialisé ni modifié. Sur 68000, cpu030 est faux et le
+    // reste vaut zéro. Les registres FP sont rendus bruts (signe+exposant, mantisse).
+    struct Regs030 {
+        bool cpu030 = false, fpu = false, fpu68881 = false, mmuEnabled = false;
+        uint32_t usp = 0, isp = 0, msp = 0, vbr = 0, cacr = 0, caar = 0;
+        uint8_t sfc = 0, dfc = 0, fc = 0;
+        uint64_t crp = 0, srp = 0;
+        uint32_t tc = 0, tt0 = 0, tt1 = 0, mmusr = 0;
+        uint32_t fpcr = 0, fpsr = 0, fpiar = 0;
+        uint16_t fpSignExp[8] = {};
+        uint64_t fpMantissa[8] = {};
+        long double fpValue[8] = {};
+    };
+    Regs030 regs030() const;
+    // Entrées valides du cache de traduction (ATC, 22 sur le 68030) : `out` en reçoit
+    // au plus `max`, le compte est rendu.
+    struct AtcLine { uint32_t logical = 0, physical = 0; uint8_t fc = 0; bool busError = false, wp = false, modified = false, ci = false; };
+    int atcLines(AtcLine* out, int max) const;
+    // Adresse logique → physique comme la PMMU la traduirait pour le code de fonction
+    // `fc` (1 = données utilisateur, 2 = programme utilisateur, 5/6 superviseur) : TT0/TT1,
+    // ATC puis parcours des tables en mode PTEST, SANS effet de bord (ni ATC, ni bits U/M,
+    // ni MMUSR). Faux si l'accès fauterait (descripteur invalide, superviseur seul,
+    // écriture protégée). Sur 68000, l'identité.
+    bool translate(uint32_t logical, uint8_t fc, bool write, uint32_t& physical) const;
+
     // Save-state : état interne du cœur Moira (registres, prefetch, horloge, IPL, flags)
     // + les compteurs de timing du wrapper. Symétrique save/load (cf. StateArchive).
     void serialize(StateArchive& ar);

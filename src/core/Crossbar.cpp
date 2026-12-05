@@ -89,7 +89,7 @@ void Crossbar::reset() {
     play_ = Channel{}; rec_ = Channel{};
     for (Domain& d : dom_) d = Domain{};
     playHsMaster_ = playHsFrame_ = recHsFrame_ = false;
-    hsShift_ = 0; monoByte_ = 0; playIdle_ = true; playFrameData_ = false;
+    hsShift_ = 0; hsPrimed_ = false; monoByte_ = 0; playIdle_ = true; playFrameData_ = false;
     xmitWord_ = 0; xmitLoaded_ = false;
     adcL_ = adcR_ = 0;
     dacL_ = dacR_ = dacPendL_ = 0;
@@ -226,9 +226,8 @@ unsigned Crossbar::sourceWords(Source s) const {
 // (enregistrement : pistes de $8936, jusqu'à huit mots ; DAC : la piste écoutée).
 // « The number of words per sample period is determined by the source device »
 // (Hardware.28) : pour le DSP, ses créneaux.
-// [F] Un créneau désactivé (TSR écrit) livre le dernier mot émis ; la broche STD est en
-// haute impédance (§ 11.3.2.3.13), ce que lit alors la matrice n'est pas documenté. Un
-// programme qui règle DC au-delà de huit créneaux : ses créneaux de trop ne passent pas
+// Un créneau désactivé (TSR écrit) livre zéro : STD en haute impédance (§ 11.3.2.3.13),
+// tirée à la masse sur la carte (cf. dspXmitLoad). Un programme qui règle DC au-delà de huit créneaux : ses créneaux de trop ne passent pas
 // (la trame suivante commence) ; la réception n'est servie que sur les mots de la source
 // qui la nourrit.
 unsigned Crossbar::dspSlots() const {
@@ -388,9 +387,18 @@ void Crossbar::slotDmaPlay(unsigned slot, int64_t date) {
     // de PC4 qui réclame le mot. Le synchroniser AVANT de lire les drapeaux, sinon une
     // demande faite depuis le dernier échange n'est vue qu'au prochain accès hôte ou à la
     // VBL (relecture du 2026-12-04 : ~1 mot par trame au lieu d'un par créneau).
+    // Demande tenue : [B] Toolkit Hardware.29 (protocole « handshaked », gated clock) :
+    // « SYNC is sampled by the source device at the end of each word. If SYNC is high and
+    // another word is ready to be sent, CLK and DATA will become active for another 16
+    // cycles. » Le signal est un NIVEAU : tant que le DSP tient PC4 haut, un mot passe à
+    // chaque créneau ; Hatari (un mot par écriture de PC4) n'en livre qu'un. Lockup
+    // (Mystic Bytes, 2018) tient PC4 sur deux mots ($27-$31 de son mixeur) et attendait le
+    // second sans fin. [F] Cadence : un mot par créneau de la trame continue, pas la
+    // cadence du gated clock (16 périodes + 2 au moins, Hardware.29) ; date
+    // d'échantillonnage de PC4 = début du créneau, pas la fin du mot précédent.
     if (playHandshakeToDsp() && dspSync_) dspSync_(date);
     const bool hs = playHandshakeToDsp() && playHsMaster_;
-    if (hs && !playHsFrame_) return;
+    if (hs && !playHsFrame_ && !(dsp_ && dsp_->ssiPlayRequestHeld())) return;
 
     if (slot == 0) playFrameData_ = false;
     uint16_t word = 0;
@@ -413,15 +421,37 @@ void Crossbar::slotDmaPlay(unsigned slot, int64_t date) {
     }
     // [D] Hatari crossbar.c:1669-1678 @ a03cd7c3 : « When DMA Play --> DSP Receive is in
     // HandShake mode at 32 Mhz, data are shifted 2 bits on the left after the transfer.
-    // This occurs with all demos using the Mpeg2 player from nocrew ». Constat logiciel,
-    // repris tel quel. [F] La physique pourrait être les deux périodes d'horloge insérées
-    // entre deux mots en mode gaté ([B] Hardware.29 : « A minimum of two clock periods
-    // will always be inserted between data words ») ; pourquoi à 32 MHz seulement, rien
-    // ne le dit.
-    if (hs && ((src_ >> 1) & 3) == 2) {
+    // This occurs with all demos using the Mpeg2 player from nocrew ». Constat logiciel :
+    // le mot vu par le DSP est fait des 14 bits bas du mot précédent et des 2 bits hauts du
+    // mot courant. [F] La physique pourrait être les deux périodes d'horloge insérées entre
+    // deux mots en mode gaté ([B] Hardware.29 : « A minimum of two clock periods will always
+    // be inserted between data words ») ; pourquoi à 32 MHz seulement, rien ne le dit.
+    // ≠ Hatari, deux points, d'après le contrat du logiciel ([C] Lockup, Mystic Bytes 2018,
+    // flux data/2e97533c joué par son programme DSP, cf. CASE_STUDIES « Lockup ») :
+    //  - le décalage vaut pour tout mot de la liaison configurée (matrice en handshake vers
+    //    la réception du DSP, horloge de 32 MHz), et non seulement après la première demande
+    //    du DSP (playHsMaster_) : Lockup réécrit la matrice après sa demande, si bien que son
+    //    premier mot passait sans décalage ;
+    //  - le premier mot de la liaison ne fait que remplir le registre : le DSP ne reçoit
+    //    rien avant les 2 bits hauts du second. Le premier mot que lit Lockup est la durée
+    //    du morceau en ticks, $582F = 22 575, soit (mot 0 << 2) | (mot 1 >> 14) du fichier,
+    //    et 22 575 × 256 octets en font la taille à 192 octets près (5 779 392 octets) ; ses
+    //    blocs IMA ADPCM (prédicteur, index, 62 mots) ne tombent en place qu'au 18e bit du
+    //    fichier (index 0 … 88 dans 100 % des 200 premiers blocs, contre 92,5 % au 19e bit,
+    //    53 % au 17e et 42,5 % au mieux ailleurs). Hatari livre (0 << 2) | (mot 0 >> 14)
+    //    d'abord : le décodeur de Lockup lit alors le prédicteur à la place de l'index et
+    //    sature. [F] Instant où la liaison reprend ce retard de deux bits (ici : remise à
+    //    zéro du Crossbar et liaison qui s'établit, par la matrice ou l'horloge) ; tranché
+    //    par une capture de SC0/SRD au début d'un transfert en handshake sur un Falcon.
+    if (hsDspShift()) {
         const uint16_t t = uint16_t((hsShift_ << 2) + ((word & 0xc000) >> 14));
         hsShift_ = word;
         word = t;
+        if (!hsPrimed_) {
+            hsPrimed_ = true;
+            playRefill(date, false);
+            return;
+        }
     }
     deliver(DmaPlay, word, slot, slot == 0, date);
     playRefill(date, false);
@@ -462,7 +492,13 @@ void Crossbar::dspXmitLoad(unsigned slot, int64_t date) {
     if (dspSync_) dspSync_(date);
     dsp_->ssiTxFrameSync(slot == 0);
     // [D] Hatari garde les 16 bits faibles du mot émis (cast int16).
-    xmitWord_ = uint16_t(dsp_->ssiTransmit());
+    // Créneau désactivé (TSR) : STD du DSP en haute impédance. [B] Schéma Falcon030 rév. A
+    // f. 8 : le net STD (comme SC0-SC2, SCK, SRD, RECDATA, RECCLK, RECSYNC) passe par le
+    // réseau RP3, dont la broche commune va à la masse : tiré au niveau bas, la matrice lit
+    // des zéros. [F] Valeur du réseau (« 47K », illisible) et seuil de l'entrée du Crossbar
+    // non relevés ; tranché par un relevé de la matrice sur un créneau désactivé.
+    const uint32_t t = dsp_->ssiTransmit();
+    xmitWord_ = (t & Dsp56001::kSsiHighZ) ? 0 : uint16_t(t);
     xmitLoaded_ = true;
 }
 
@@ -535,7 +571,8 @@ void Crossbar::toDspRecv(uint16_t word, bool frame, int64_t date) {
     // consommé par tout mot remis au DSP.
     if (!dspRecvConnected() || !dsp_) return;
     if (dspSync_) dspSync_(date);
-    if (!playHsFrame_) dsp_->ssiRxFrameSync(frame);
+    // Un mot servi par la demande tenue (slotDmaPlay) est aussi un mot de handshake.
+    if (!playHsFrame_ && !(playHandshakeToDsp() && playHsMaster_)) dsp_->ssiRxFrameSync(frame);
     playHsFrame_ = false;
     dsp_->ssiReceive(word);
 }
@@ -643,6 +680,17 @@ void Crossbar::endOfFrame(Channel& c, int64_t date) {
 }
 
 void Crossbar::startPlay(int64_t date) {
+    // Une lecture qui démarre sur la liaison décalée (handshake vers le DSP à 32 MHz)
+    // recommence comme la première : son premier mot remplit le registre (cf. slotDmaPlay).
+    // [C] Lockup (contrat du premier mot d'une lecture : (mot 0 << 2) | (mot 1 >> 14)) ;
+    // [B] Toolkit Hardware.29 (handshake, horloge gatée) : « If SYNC is high and another
+    // word is ready to be sent, CLK and DATA will become active for another 16 cycles » —
+    // sans mot prêt, l'horloge s'arrête, rien ne passe entre deux lectures : les zéros de la
+    // vidange de la lecture précédente ne doivent pas précéder le premier mot de la
+    // suivante. [F] Une seconde lecture sans rupture de la liaison se comporte comme la
+    // première : aucun logiciel connu ne l'exerce ; tranché par une capture de SC0/SRD au
+    // début de deux lectures successives en handshake sur un Falcon.
+    if (hsDspShift()) { hsPrimed_ = false; hsShift_ = 0; }
     play_.running = true;
     play_.loop = (ctrl01_ & 0x02) != 0;
     play_.frameStart = play_.regStart;
@@ -805,8 +853,18 @@ uint8_t Crossbar::regRead(uint32_t addr) const {
         case 0x3e: return uint8_t(reg3e_ >> 8);
         case 0x3f: return uint8_t(reg3e_);
         case 0x40: case 0x41: case 0x42: case 0x43: return gpio_[o - 0x40];
-        // Octets pairs $8902-$8912 : [D] Hatari IoMem_VoidRead → $FF (falconfpga rend $00).
-        // [F] valeur réelle non mesurée.
+        // Octets pairs $8902-$8912 (au-dessus des octets d'adresse du DMA) : $00.
+        // [C, contrat du logiciel] Lockup (Mystic Bytes, 2018, primée sur des Falcon de série,
+        // « at least 4MB ») lit le compteur par `move.l $ffff8908.w,d0 ; lsl.w #8,d0 ;
+        // move.b $ffff890d.w,d0` et soustrait l'adresse de son tampon : avec $FF en $8908, le
+        // compte de son Fread devient $FF000400, que TOS 4.04 lit non signé (cf. GemdosHd::
+        // gemRead) : 5,5 Mio chargés en $51460, ERANGE sur 4 Mio, retour au bureau. Elle ne
+        // tourne sur le fer que si l'octet vaut $00. [D] falconfpga falcon_dmasnd.v @ 93cc0eb9
+        // rend $00 ; [D] Hatari IoMem_VoidRead @ a03cd7c3 rend $FF (d'où son « 14 Mio requis »
+        // pour Lockup). [F] Non mesuré sur un Falcon.
+        case 0x02: case 0x04: case 0x06: case 0x08: case 0x0a: case 0x0c: case 0x0e:
+        case 0x10: case 0x12:
+            return 0x00;
         default: return 0xff;
     }
 }
@@ -853,15 +911,24 @@ void Crossbar::write8(uint32_t addr, uint8_t v) {
         // le mot est inversé, puis rétabli 8 cycles CPU (16 MHz) plus tard, soit 4 unités.
         case 0x24: mwMask_ = uint16_t((mwMask_ & 0x00ff) | v << 8); mwUntil_ = date + 4; break;
         case 0x25: mwMask_ = uint16_t((mwMask_ & 0xff00) | v); mwUntil_ = date + 4; break;
-        case 0x30: src_ = uint16_t((src_ & 0x00ff) | v << 8); dirty_ = true; break;
-        case 0x31: src_ = uint16_t((src_ & 0xff00) | v); dirty_ = true; break;
+        case 0x30: case 0x31: {
+            const bool wasLink = hsDspShift();
+            src_ = (addr & 1) ? uint16_t((src_ & 0xff00) | v) : uint16_t((src_ & 0x00ff) | v << 8);
+            if (!wasLink && hsDspShift()) hsPrimed_ = false;   // cf. slotDmaPlay
+            dirty_ = true;
+            break;
+        }
         case 0x32: case 0x33:
+        {
+            const bool wasLink = hsDspShift();
             dst_ = (addr & 1) ? uint16_t((dst_ & 0xff00) | v) : uint16_t((dst_ & 0x00ff) | v << 8);
             // [D] Hatari crossbar.c:1156-1158 : nouvelle matrice → handshake réarmé.
             playHsFrame_ = playHandshakeToDsp();
             playHsMaster_ = false;
+            if (!wasLink && hsDspShift()) hsPrimed_ = false;   // cf. slotDmaPlay
             dirty_ = true;
             break;
+        }
         case 0x34: div34_ = v; dirty_ = true; break;
         case 0x35: div35_ = v; dirty_ = true; break;
         case 0x36: rec36_ = v; break;
@@ -1028,7 +1095,7 @@ void Crossbar::serialize(StateArchive& ar) {
                  "Crossbar domain epoch");
     }
     ar(sndint_); ar(soundint_);
-    ar(playHsMaster_); ar(playHsFrame_); ar(recHsFrame_); ar(hsShift_);
+    ar(playHsMaster_); ar(playHsFrame_); ar(recHsFrame_); ar(hsShift_); ar(hsPrimed_);
     ar(monoByte_); ar(playIdle_); ar(playFrameData_); ar(adcL_); ar(adcR_);
     ar(xmitWord_); ar(xmitLoaded_);
     ar(dacL_); ar(dacR_); ar(dacPendL_); ar(xspkon_);

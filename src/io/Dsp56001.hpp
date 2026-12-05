@@ -28,6 +28,7 @@
 #include <cstdint>
 #include <memory>
 #include <string>
+#include <vector>
 
 class StateArchive;
 
@@ -104,9 +105,15 @@ public:
     void ssiTxFrameSync(bool frame);          // SC2 entrant (synchro trame émission)
     void ssiReceive(uint32_t word);           // horloge réception : un mot arrive
     uint32_t ssiTransmit();                   // horloge émission : rend le mot émis
+    // Bit posé dans le mot rendu par ssiTransmit quand le créneau est désactivé (TSR écrit) :
+    // la broche STD est en haute impédance, ce qu'elle porte dépend de la carte.
+    static constexpr uint32_t kSsiHighZ = 0x80000000u;
     // Créneaux par trame du SSI en mode réseau (CRB MOD = 1) : DC + 1 de CRA ; 0 en mode
     // normal. Le Crossbar y lit combien de créneaux d'émission le DSP voit passer.
     unsigned ssiNetworkSlots() const;
+    // Demande de handshake de la réception (lecture DMA → DSP) tenue : PC4 en sortie
+    // (PCDDR bit 4) et à 1 (PCD bit 4). Le Crossbar la relit à la fin de chaque mot.
+    bool ssiPlayRequestHeld() const;
 
     // ---- Accès débogueur et tests ----------------------------------------------
     // Index de registre : numérotation Hatari (dsp_cpu.h), voir Dsp56001Core.hpp.
@@ -128,6 +135,26 @@ public:
     // Désassemble l'instruction en P:pc (syntaxe Motorola, minuscules) ; *words reçoit
     // sa longueur (1 ou 2 mots). Sans effet de bord.
     std::string disassemble(uint16_t pc, unsigned* words = nullptr) const;
+
+    // ---- Débogueur : points d'arrêt sur P: (hors état, non sérialisés) ----------
+    // Sémantique « break-before » : runUntil s'arrête AVANT d'exécuter l'instruction en
+    // P:pc (cycles() reste en deçà de la date demandée) et le DSP reste figé tant que
+    // l'arrêt n'est pas levé. La machine coupe alors le bloc du 68030 (Machine::syncDsp) :
+    // le 68030 s'arrête à la fin de l'instruction pendant laquelle le DSP a été RATTRAPÉ
+    // (accès au port hôte, tranche du DSP, VBL), pas à la date de l'arrêt. Mesuré
+    // (relecture du 2026-12-04, --dsp-break 51) : 4 009 cycles DSP d'écart sous EmuTOS,
+    // 92 728 (~2,9 ms) sous TOS 4.04, dont le port hôte est sans interruption (ICR=0) et
+    // le DSP rattrapé hors du bloc du 68030. À la reprise, le DSP rattrape son
+    // retard au rendez-vous suivant : un point d'arrêt atteint perturbe donc la datation
+    // relative 68030/DSP à cet endroit, ce qu'aucune exécution sans point d'arrêt ne voit.
+    void setBreakpoint(uint16_t pc, bool on);
+    bool hasBreakpoint(uint16_t pc) const;
+    void clearBreakpoints();
+    std::vector<uint16_t> breakpoints() const;
+    bool breakHit() const;
+    uint16_t breakHitPc() const;
+    // Lève l'arrêt ; l'instruction au PC courant s'exécutera une fois sans redéclencher.
+    void resumeFromBreak();
 
     void serialize(StateArchive& ar);
 

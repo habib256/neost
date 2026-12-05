@@ -462,7 +462,15 @@ faux. Verdicts titre par titre : `docs/CASE_STUDIES.md` § *Démos Falcon et TT*
 | 256MBROT (256 o) | tSCc, 2001 | TT ou Falcon (ST basse) | <https://ftp.untergrund.net/users/ltk_tscc/fujiology/TT/TSCC/MANDEL.ZIP> | `fa3146f976dea1b83c3ffdd5e1a3da190dcfed2f1761d72e3d2675644a248673` |
 | TT-Noise (128 o) | KÜA, 2010 | TT | <https://www.fujiology.org/TT/KUA/TTNOISE.ZIP> | `d8592fc1eef76ac7374ce05b3df4769c10fed11fba7c4abf53d147a16466d01c` |
 | Monscape | Escape, 2022 | TT 4 Mio, moniteur ECL | <http://files.dhs.nu/party/sommarhack2022/demo/monscape.zip> | `d8511d8d84a7d72393e024b383151e8ef2c19a856935594bb65a2f954d44ea5b` |
-| Elegant Machinery | Evolution, 2019 | TT | <http://files.dhs.nu/files_demo/elegant.zip> | `3287f3a211b0bba7efc3dbe5d3134b9e70076a5a8a4dc2a726df0b083a52cfda` |
+| Elegant Machinery | Evolution, 2019 | TT, plus de 16 Mio de TT-RAM (32 Mio essayés) | <http://files.dhs.nu/files_demo/elegant.zip> | `3287f3a211b0bba7efc3dbe5d3134b9e70076a5a8a4dc2a726df0b083a52cfda` |
+| Entracte | EXA, 1996 | Falcon RGB ; compte les cycles du 68030 au départ | <http://falcdemos.atari.org/archive/exa/1996.entracte.96k/entracte.zip> | `21a79d1adb68601f18eb5ce90392783ebd9d8234ade93ea68b027865acfda87d` |
+| Cycedelic Knockout | Mugwumps, 1994 | Falcon, bureau en mode Falcon | <http://falcdemos.atari.org/archive/mugwumps/cycedelic_knockout/knockout.zip> | `57bb67a77f54372dca9ff8b86a86a8edc5cf5f2e566e7d127ff8324c7aa10146` |
+| Silly Venture 2k19 invitro | Mystic Bytes, 2019 | Falcon, 14 Mio | <http://files.dhs.nu/files_demo/sv2019inv.zip> | `17f4259ecfdefc2479f4ee968d34389945117e0e8cf7dcb2e26e8d2ddae1b892` |
+| Bound 4 | Crac, 1994 | Falcon | <http://falcdemos.atari.org/archive/crac/1994.bound4/bound4.zip> | `4818be8c8478f7fdbb6bdb44541bec3f403fce1bf50c2272a2af35130451527b` |
+| Stocasto | NoCrew | Falcon | <http://files.dhs.nu/files_demo/stocasto.zip> | `6e4bc549d77ac4f03408ee7f2246f1c1c32763db7c8fab9e464225507bd1f21d` |
+| Atari UK demos (PLASMA50) | Black Scorpion Software, 1993 | Falcon RGB/TV | <https://ftp.untergrund.net/users/ltk_tscc/fujiology/FALCON/BSS/UKDEMOS.ZIP> | `e533a6900c80d78b547ee319c4b70f36ab2a5ce78517a0a0272b02d722b60fc5` |
+| Time Out | Mystic Bytes, 1998 | Falcon | <http://falcdemos.atari.org/archive/mystic_bytes/1998.time_out/time_out.zip> | `a6fc5aa28ad17fefee5a07a7266b727e1a2b58718363b5b3cead49455c1c05ee` |
+| Terrorise Your Soul | tSCc | Falcon (MMU selon Hatari) | <https://ftp.untergrund.net/users/ltk_tscc/fujiology/FALCON/TSCC/TERRORF.ZIP> | `0bc2e09265df9828196829ca204f178a3264c6fa546daf4a62ee09cdfcbe0c13` |
 
 ## Falcon — DSP56001 et Crossbar
 
@@ -475,13 +483,32 @@ Juges réels libres du DSP, jamais versionnés (dossier neuf du scratch à chaqu
 Recette (scratch) : un dossier GEMDOS C: avec `EPLAY\` (contenu du zip), un fichier
 son forgé par `ffmpeg` (sinusoïdes de fréquences distinctes par voie), et un lanceur
 `RUN.PRG` qui fait `Pexec(0, "C:\EPLAY\EPLAY.PRG", fichier)` comme un dépôt sur le
-programme. Depuis le 2026-12-04 l'INF virtuel de `--auto` prend le mode de démarrage de la
-NVRAM (640 × 480 en VGA) : `neost-headless roms/tos404.img --machine falcon --mem 4m
---gemdos C --gemdos-ro --auto 'C:\RUN.PRG' --frames 3400 --sound-dump x.wav` (MP3 : 12 s
-de ton sans inversion). Avant, il imposait la basse résolution ST, et EPlay exige 640
-points : une disquette A: portait un `NEWDESK.INF` (`#Z 01 C:\RUN.PRG@`, `#E 18 04 00 06
-00 1A …`). Hatari : `--harddrive C --disk-a inf.st --sound 48000`, piste son de l'AVI. Le son
+programme. EPlay exige 640 points ; le bureau de TOS 4.04 sans `NEWDESK.INF` s'ouvre en ST
+basse (INF de la ROM, [C]), et l'INF virtuel de `--auto` aussi : une disquette A: porte un
+`NEWDESK.INF` (`#Z 01 C:\RUN.PRG@`, `#E 18 04 00 06 00 1A …`), comme sur le fer. (Du
+2026-12-04, 1ee68297, au correctif de la même journée, l'INF virtuel prenait le mode de la
+NVRAM, ce que le TOS ne fait pas.) Hatari : `--harddrive C --disk-a inf.st --sound 48000`, piste son de l'AVI. Le son
 commence vers 26 s chez NeoST, 48 s chez Hatari.
+
+## TT et Falcon — systèmes et pilotes réels
+
+Juges de la PMMU, des fautes du 68030, du SCSI, de l'IDE et de la TT-RAM. Rien n'est
+versionné ; `tools/run_os_judges.py --media DIR` vérifie l'empreinte de chaque fichier
+et rend 77 sans eux (hors paliers).
+
+| Logiciel | Source, licence, SHA-256 | Résultat (2026-12-04) |
+|---|---|---|
+| FreeMiNT 1.19, instantané `428c9f2f` (noyau `mint030`, XaAES, TeraDesk) | <https://atari.joska.no/snapshots/freemint/bootable/freemint-1-19-428c9f2f-tt_falcon_clones.zip> ; GPL v2 ; `9858002a1d3b4e5ae4e75a184908f6b59a589f2d89e2961ce3d2bea880fe93de` | Sous EmuTOS 512k : TT 4 + 16 Mio sur SCSI, Falcon 14 Mio + 68882 sur IDE et SCSI ; sous TOS 3.06 et 4.04 avec HDDRIVER démo. « Memory protection enabled », XaAES et TeraDesk. Script bash : MD5 des binaires lus, écriture relue, bloc libéré lu → SIGBUS (« MEMORY VIOLATION … AA=… PC=… » exacts). `/kern/cpuinfo` : TT 32,0 MHz, 8,01 BogoMIPS ; Falcon 15,8-15,9 MHz, 3,92-3,99 BogoMIPS. |
+| HDDRIVER 13.02 démo (Uwe Seimet) | <https://www.hddriver.net/downloads/hddrdemo130_scsi.img> (et `_ide.img`, les mêmes octets échangés par paires ; `hddrdemo130.zip`) ; gratuit, non libre ; SCSI `e03f3a4ce32eeaeaf9dc0c37b0d16d3a814b82c642c84ae8ad6d4e60513e61e7`, IDE `e13cd5f8661b7fac0c8fabf346da9c2d4337d3fe938fa6d81b9d6eeea7fc0406`, zip `d858410db5a24c56f5e82d4101e937541c236545403eef455b89af66875197a0` | TT TOS 3.06 SCSI, Falcon TOS 4.04 SCSI et IDE : balayage des bus, « Drives: C », `_drvbits` = 7, `_bootdev` = C:. Greffé par `make_hd_image.py --driver-from` sur une image de 24 Mio, il amorce FreeMiNT. |
+| NetBSD 11.1/atari : `loadbsd.ttp`, noyaux `netbsd-ATARITT.gz` et `netbsd-FALCON.gz`, `sysinst.fs.gz` | <https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/atari/> (`installation/misc`, `binary/kernel`, `installation/miniroot`) ; BSD ; `d8f8e725…16182`, `27443b09…26db9`, `94c97c47…30a68`, `1408905b…96d77` (SHA-512 des trois premiers vérifiés contre les fichiers `SHA512` du miroir) | TT (EmuTOS, 4 + 16 Mio) : autoconfiguration complète, ramdisk de sysinst chargé depuis A:, `init`, menu de l'installeur, shell, `dd` sur `sd0` relu à l'hôte. Falcon : autoconfiguration (wd0, ncrscsi0) jusqu'au root device ; le ramdisk se charge à un secteur par tour. |
+
+Recette FreeMiNT : `exec u:/bin/bash u:/c/test.sh` inséré avant `GEM=` dans `mint.cnf` ; le
+script écrit `/c/result.txt`, relu par `mtools` avec `MTOOLS_SKIP_CHECK=1` (MiNT marque le
+FAT16 « sale »). Le bash de ce paquet exige un coprocesseur : `--fpu` sur Falcon.
+Recette NetBSD : un PRG d'AUTO forgé fait `Mshrink` puis `Pexec("C:\LOADBSD.TTP", "-b
+C:\NETBSD")` ; sysinst.fs en A: (`--disk-at`), `md2a` au root device. `--drive-b off` : avec
+deux lecteurs, `fddone()` de NetBSD (`atari/dev/fd.c`, netbsd-11) lit la file d'attente d'une
+unité jamais ouverte et panique (défaut de NetBSD, pas de NeoST).
 
 ## Suite headless NeoST (`tools/run_etalons.py`)
 

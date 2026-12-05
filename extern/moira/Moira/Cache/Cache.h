@@ -350,6 +350,9 @@ public:
 
     using Cache::Cache;
 
+    // NEOST : vrai si le dernier read() a trouvé le mot long en cache (sans cycle de bus)
+    bool lastHit {};
+
     void refresh() override;
     bool burstEnabled(u32 phys) const override;
 

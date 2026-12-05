@@ -55,8 +55,8 @@ autre contenu ramène `etos192us`) et repris au lancement suivant.
 
 ### Réglages du TT030 et du Falcon030
 
-Sous la liste des ROM, six rangées : **RAM**, **MONITOR** et **SOUND** de chaque
-profil. Taper une rangée ouvre la liste de ses valeurs, comme la page DONGLES.
+Sous la liste des ROM, sept rangées : **RAM**, **MONITOR** et **SOUND** de chaque
+profil, et **TT030 FAST RAM** (aucune, 4 ou 16 Mo de TT-RAM, lue au démarrage). Taper une rangée ouvre la liste de ses valeurs, comme la page DONGLES.
 
 | Réglage | TT030 | Falcon030 |
 |---|---|---|
@@ -69,8 +69,18 @@ machine en marche la **redémarre à froid**, et sur l'autre profil le réglage 
 prochain démarrage. La sortie écoutée change à chaud. Les valeurs vivent dans
 `files/data/machine.cfg`, avec les identifiants de `neost.cfg` préfixés par le profil
 (`tt_mem=4m`, `falcon_monitor=rgb`, `falcon_output=speaker`…) ; une clé ou une valeur
-inconnue est ignorée. Pas de TT-RAM ni de coprocesseur, pas de disque dur : le menu ne
-monte de disque dur pour aucune machine (item TODO « TT030 et Falcon030 hors du bureau : essais réels »).
+inconnue est ignorée. Pas de coprocesseur.
+
+**Page DRIVES** (bouton du menu, TT030 et Falcon030) : le disque dur (cible SCSI 0 du TT,
+IDE maître du Falcon) et le disque compact (cible SCSI 6, `.iso` ou `.cue` avec ses `.bin`)
+se choisissent parmi les images du dossier d'import. Un disque dur redémarre la machine ;
+le premier disque compact branche le lecteur et la redémarre, les suivants s'insèrent à
+chaud. L'Atari écrit dans l'image de disque dur. Clés `tt_fast_ram=`, `tt_hd=`,
+`falcon_hd=` et `cd=` de `machine.cfg`. La TT-RAM va de 4 à 1 024 Mio (au-delà de 16, cartes
+de tiers, comme le GUI et `neost.cfg`, 2026-12-05) ; `tt_fast_ram=` suit la grammaire de
+`neost.cfg` (`16M` vaut `16m`), une taille absente du menu est ignorée. La mémoire de
+l'appareil et chaque état sauvé portent toute la TT-RAM. Non essayé sur l'émulateur ni sur un appareil (item
+TODO « TT030 et Falcon030 hors du bureau : essais réels »).
 
 **Image.** Le tampon du VIDEL et du TT change de taille avec le mode (320 × 200 à
 1280 × 960, couleurs vraies comprises) ; la texture GLES2 est réallouée à chaque

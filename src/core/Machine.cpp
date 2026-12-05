@@ -416,11 +416,15 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     blitter.setScheduler(&sched);  // tranches non-hog du blitter (cf. Scheduler::BLITTER)
     dmasnd.setScheduler(&sched);   // le son DMA date sa consommation DAC (FIFO → Timer A)
     dmasnd.setMfp(&mfp);
+    // [B] Schéma TT C301762-001 f. 3 : TAI derrière le 74LS164 U309 (cf. DmaSound::setXsint).
+    dmasnd.setTaiDelay(machineType_ == MachineType::Tt);
+    sched.setCallback(Scheduler::TT_TAI, [this] { dmasnd.onTaiRise(); cpu.updateIpl(); });
     wireDmaFetchWindow();
     applyAudioPath();
 
     installSchedulerCallbacks();
     wireCrossbar();
+    wireCdRoms();
     powerOnDsp();                  // Falcon : DSP sous tension, tenu en reset par le PSG
     // Coroutine de runFrame (cf. parkedInInstruction) : sa pile (16 Mio réservés, engagés
     // à l'usage) est prise ici. NEOST_NO_FIBER=1 rend le comportement d'un seul tenant.
@@ -452,6 +456,7 @@ void Machine::syncDsp() {
     const int64_t now = sched.liveNow();
     if (bus.crossbar) xbar.runTo(now);
     dsp.runUntil(dspCycleAt(now));
+    if (dsp.breakHit() && cpu.inRun()) cpu.endTimeslice();   // point d'arrêt DSP (débogueur)
 }
 
 void Machine::powerOnDsp() {
@@ -516,18 +521,29 @@ void Machine::wireCrossbar() {
     // Interrupt » ; schéma rév. A feuille 2 : SNDINT → I7, SOUNDINT → TAI du MC68901.
     xbar.onSndint = [this](bool level, int64_t) { mfp.setSndintLevel(level); cpu.updateIpl(); };
     xbar.onSoundint = [this](bool level, int64_t) { mfp.timerA_setLineInput(level); cpu.updateIpl(); };
-    xbar.attachDsp(&dsp, [this](int64_t date) { if (bus.dsp) dsp.runUntil(dspCycleAt(date)); });
+    xbar.attachDsp(&dsp, [this](int64_t date) {
+        if (!bus.dsp) return;
+        dsp.runUntil(dspCycleAt(date));
+        if (dsp.breakHit() && cpu.inRun()) cpu.endTimeslice();   // point d'arrêt DSP (débogueur)
+    });
     // Entrées de l'ADC du codec ([B] Toolkit Hardware.32 et Sound.3, cf. Crossbar::adcConvert) :
     // le PSG, daté par sa sonde ; le micro, silencieux sauf enregistrement injecté.
-    xbar.psgLevel = [this](int64_t date) { return psgTap_.sample(date); };
+    xbar.psgLevel = [this](int64_t date) { return psgTap_.sample(date) + falconAudioIn(date); };
     xbar.micLevel = [this](int64_t date, float& l, float& r) {
         l = r = 0.0f;
+        if (cdRoute_ == CdAudioRoute::Mic) {
+            // Sortie ligne des lecteurs de CD à la prise micro (cf. CdAudioRoute::Mic).
+            // [F] Pleine échelle du CD = pleine échelle de l'ADC au gain 0, à travers la
+            // résistance de 200 kΩ du Toolkit ; tranché par : la formule VMAX(RMS) du Toolkit
+            // Hardware.33 (illisible dans la copie OCR) et une mesure.
+            cdAnalogOut(date, l, r);
+        }
         if (micLr_.empty() || micRate_ == 0 || date < 0) return;
         const int64_t ups = neost::pacing::busHzExact();
         const uint64_t i = uint64_t(date / ups) * micRate_ + uint64_t((date % ups) * micRate_ / ups);
         if (2 * i + 1 >= micLr_.size()) return;
-        l = micLr_[2 * i] / 32768.0f;
-        r = micLr_[2 * i + 1] / 32768.0f;
+        l += micLr_[2 * i] / 32768.0f;
+        r += micLr_[2 * i + 1] / 32768.0f;
     };
     // Chaque écriture d'un registre sonore du PSG va aussi à la sonde, à sa date. Si l'ADC
     // numérise le PSG, le Crossbar est d'abord amené à cette date : ses conversions
@@ -539,6 +555,74 @@ void Machine::wireCrossbar() {
         if (live) xbar.runTo(now);
         psgTap_.write(now, reg, v, live);
     });
+}
+
+// Entrée « Audio In » du Falcon. [B] Falcon030 Service Guide C303062-001 (1er oct. 1992)
+// § 2.2.2.1 : « The three sound channel outputs are mixed, along with Audio In, and sent to the
+// CODEC IC » ; § 2.2.1.7 nomme « Audio In » la broche 9 de la prise vidéo à 19 broches. Le
+// mélange se fait donc là où le PSG entre dans le codec : la voie PSG de l'ADC (Crossbar::
+// adcConvert, par la sonde datée) et l'additionneur ADC → DAC au rendu (AudioMix,
+// FalconAudio::audioIn), mono, à la même échelle que le PSG.
+// ≠ [B] Schéma Falcon030 rév. A (non daté, archive.org Atari_Falcon030_Schematic_Rev_A_undated,
+// SHA-256 4b376495…eb67) : f. 2, le net AUDIOS ne relie que les sorties ACA/ACB/ACC du YM-3439
+// (U17), chargées par R144 (1 kΩ) ; f. 8, AUDIOS passe par R155 (5,1 kΩ), R156 (1 kΩ), R154
+// (150 Ω) et C140, puis C133 et C139 vers LIN2 et RIN2 du codec U28 ; f. 3, la broche 9 de J5
+// reçoit le net AUDIO, sortie de l'amplificateur U21 (somme de HLT et HRT, R109 1 kΩ, C54
+// 47 µF) : un signal envoyé au moniteur, pas une entrée. Aucune broche ne mène à AUDIOS.
+// [F] Entrée modélisée d'après le Service Guide, silencieuse par défaut ; échelle : pleine
+// échelle injectée = trois voies du PSG à fond. Tranché par : le schéma d'une carte de série
+// (rév. C ou D) ou un relevé sur un Falcon.
+float Machine::falconAudioIn(int64_t date) {
+    float v = 0.0f;
+    if (cdRoute_ == CdAudioRoute::AudioIn) {
+        float l = 0.0f, r = 0.0f;
+        cdAnalogOut(date, l, r);
+        v += 0.5f * (l + r);   // une seule broche : les deux voies du lecteur mêlées [F]
+    }
+    if (audioIn_.empty() || audioInRate_ == 0 || date < 0) return v;
+    const int64_t ups = neost::pacing::busHzExact();
+    const uint64_t i = uint64_t(date / ups) * audioInRate_ + uint64_t((date % ups) * audioInRate_ / ups);
+    if (i < audioIn_.size()) v += audioIn_[i] / 32768.0f;
+    return v;
+}
+
+void Machine::wireCdRoms() {
+    // Les lecteurs de CD datent leur lecture audio en unités du Scheduler (cf. CdRom.hpp).
+    const auto now = [this] { return sched.liveNow(); };
+    const int64_t ups = neost::pacing::busHzExact();
+    ide.cdRom(0).setClock(now, ups);
+    ide.cdRom(1).setClock(now, ups);
+    bus.ttScsi.cdRom().setClock(now, ups);
+    // Sortie ligne mêlée côté hôte (neost::mixEmulatedFrame) : TT et Falcon.
+    const auto line = [this](int64_t date, float& l, float& r) {
+        l = r = 0.0f;
+        if (cdRoute_ == CdAudioRoute::Line) cdAnalogOut(date, l, r);
+    };
+    falconAudio_.lineIn = line;
+    ttAudio_.lineIn = line;
+    falconAudio_.audioIn = [this](int64_t date) { return falconAudioIn(date); };
+}
+
+bool Machine::cdAudioPlaying() const {
+    return (ide.isCdRom(0) && ide.cdRom(0).audioActive()) || (ide.isCdRom(1) && ide.cdRom(1).audioActive())
+           || (bus.ttScsi.cdRomId() >= 0 && bus.ttScsi.cdRom().audioActive());
+}
+
+void Machine::cdAnalogOut(int64_t date, float& left, float& right) {
+    left = right = 0.0f;
+    if (machineType_ != MachineType::Tt && machineType_ != MachineType::Falcon) return;
+    auto add = [&](CdRom& cd) {
+        if (!cd.audioActive()) return;
+        float l, r;
+        cd.audioFrame(date, l, r);
+        left += l;
+        right += r;
+    };
+    if (machineType_ == MachineType::Falcon) {
+        if (ide.isCdRom(0)) add(ide.cdRom(0));
+        if (ide.isCdRom(1)) add(ide.cdRom(1));
+    }
+    if (bus.ttScsi.cdRomId() >= 0) add(bus.ttScsi.cdRom());
 }
 
 void Machine::installSchedulerCallbacks() {
@@ -753,15 +837,39 @@ void Machine::onRender() {
     if (renderLine_ < h) shifter.renderLine(renderLine_);
     ++renderLine_;
     // L'index actif renderLine_ correspond à la scanline (dispStart_ + renderLine_).
-    if (renderLine_ < h && dispStart_ + renderLine_ < lpf_)
-        sched.schedule(Scheduler::RENDER,
-                       frameStart_ + static_cast<int64_t>(dispStart_ + renderLine_) * cpl_ + deEnd_ - lineCarry_);
+    if (renderLine_ < h && dispStart_ + renderLine_ < lpf_) {
+        const int line = dispStart_ + renderLine_;
+        // Falcon : fin du DE de la ligne extrapolée, replanifiée à son début (retimeVidelLine_).
+        sched.schedule(Scheduler::RENDER, shifter.videlGrid()
+                           ? lineStartAt_(line) + shifter.videlLine(line).deEnd
+                           : frameStart_ + static_cast<int64_t>(line) * cpl_ + deEnd_ - lineCarry_);
+    }
+}
+
+int64_t Machine::lineStartAt_(int line) {
+    if (shifter.videlGrid()) return frameStart_ + shifter.videlLine(line).start;
+    return frameStart_ + static_cast<int64_t>(line) * cpl_ - lineCarry_;
+}
+
+// Falcon : la ligne `hblLine_` vient d'être latchée (Videl::startLine). Son DE peut différer
+// de l'extrapolation qui a daté ses événements depuis la ligne précédente : RENDER, Timer B
+// et front de TBI de la ligne sont replanifiés sur la ligne latchée.
+void Machine::retimeVidelLine_() {
+    const int line = hblLine_;
+    const int64_t start = lineStartAt_(line);
+    if (dispStart_ + renderLine_ == line && renderLine_ < shifter.rasterLines())
+        sched.schedule(Scheduler::RENDER, start + shifter.videlLine(line).deEnd);
+    if (tbLine_ == line) {
+        tbScheduledAt_ = start + timerBPosLine(line);
+        sched.schedule(Scheduler::TIMER_B, tbScheduledAt_);
+    }
+    if (mfp.tbiTracked()) armTbiEdge(sched.liveNow());
 }
 
 int64_t Machine::timerBEdgeCycle(int line, bool startOfLine) {
     const int64_t real = shifter.timerBFrameCycleForLine(line, startOfLine);
     return real >= 0 ? frameStart_ + real
-        : frameStart_ + int64_t(line)*cpl_ + shifter.timerBPosForLine(line, startOfLine) - lineCarry_;
+        : lineStartAt_(line) + shifter.timerBPosForLine(line, startOfLine);
 }
 
 // [B] MC68901 § 5.1.2 : en mode pulse, TBI autorise le comptage du Timer B. Sur ST, TBI est
@@ -873,7 +981,7 @@ void Machine::onTimerB() {
         const int64_t real = shifter.timerBFrameCycleForLine(tbLine_, mfp.timerBStartOfLine());
         const int64_t target = (real >= 0)
             ? frameStart_ + real
-            : frameStart_ + static_cast<int64_t>(tbLine_) * cpl_ + timerBPosLine(tbLine_) - lineCarry_;
+            : lineStartAt_(tbLine_) + timerBPosLine(tbLine_);
         // Comparer à l'ÉCHÉANCE PLANIFIÉE, pas à l'heure de service : pendant un
         // STOP (la mesure de Closure vit sous stop #$2100), le réveil est
         // quantifié et le callback peut être servi des dizaines de cycles APRÈS
@@ -907,7 +1015,7 @@ void Machine::onTimerB() {
         const int64_t real = shifter.timerBFrameCycleForLine(tbLine_, mfp.timerBStartOfLine());
         tbScheduledAt_ = (real >= 0)
             ? frameStart_ + real
-            : frameStart_ + static_cast<int64_t>(tbLine_) * cpl_ + timerBPosLine(tbLine_) - lineCarry_;
+            : lineStartAt_(tbLine_) + timerBPosLine(tbLine_);
         sched.schedule(Scheduler::TIMER_B, tbScheduledAt_);
     }
 }
@@ -932,7 +1040,8 @@ void Machine::onHbl() {
     // Longueur RÉELLE de la ligne qui se termine (NEOST_LINELEN) : le cumul
     // lineCarry_ décale toutes les planifications des lignes suivantes (−carry),
     // comme la chaîne StartCycle+nCyclesPerLine de Hatari.
-    if (lineLenOn_ && curLineLen_ != cpl_) {
+    const bool videlGrid = shifter.videlGrid();   // Falcon : grille ligne à ligne du VIDEL
+    if ((lineLenOn_ || videlGrid) && curLineLen_ != cpl_) {
         lineCarry_ += cpl_ - curLineLen_;
         // frameEnd_ a DÉJÀ intégré cet écart (syncFrameEnd_ au moment où la longueur
         // de la ligne a été connue) : sans cela, frameEnd_ (figé par beginFrame_)
@@ -963,11 +1072,21 @@ void Machine::onHbl() {
         // la grille Glue réelle à 512 : dérive −4 cyc/ligne, HBL non pendante au `stop`
         // de la chaîne Super Hang-On (sonde cartouche : 53 chaînes, stop→HBL 76..180).
         // Un « Freq_match » de la ligne (setLineGeom) reste prioritaire et re-pose les deux.
-        if (lineLenOn_) { curLineLen_ = shifter.liveLineLength(); syncFrameEnd_(); }
+        // Falcon : le VIDEL latche la ligne qui commence (registres horizontaux, horloge,
+        // largeur de pixel : Videl::startLine) et en donne la longueur.
+        if (videlGrid) {
+            curLineLen_ = shifter.videlStartLine(hblLine_);
+            // VFT comparé en direct au compteur vertical (Videl, « Registres verticaux ») :
+            // la trame s'allonge ou finit avec la ligne en cours.
+            lpf_ = shifter.videlLiveLines(hblLine_);
+            syncFrameEnd_();
+        }
+        else if (lineLenOn_) { curLineLen_ = shifter.liveLineLength(); syncFrameEnd_(); }
         const int64_t next = frameStart_ + static_cast<int64_t>(hblLine_) * cpl_
                            + (curLineLen_ + kHblOff(machineIsSte(machineType_))) - lineCarry_;
         sched.schedule(Scheduler::HBL, next);
         cpu.armHblPinAt(next);                 // broche au cycle exact (cf. armHblPinAt)
+        if (videlGrid) retimeVidelLine_();
         // Restart du compteur vidéo (ligne 310/260, cycle 56/60) : Hatari le fait depuis
         // le HBL réel de cette ligne (Video_InterruptHandler_HBL, RestartVideoCounter) ;
         // ici il était figé par scheduleFrameEvents sur la grille NOMINALE. Dès que des
@@ -1128,7 +1247,7 @@ void Machine::runFrameBody_() {
         const int ran = cpu.run(static_cast<int>(want > 0 ? want : 1));
         sched.endRun();
         sched.runTo(sched.now() + ran);
-        if (cpu.breakpointHit()) { lastRunFrames_ = rolledFrames_; return; }  // débogueur : rend la main SANS finaliser (résumable)
+        if (debugBreakHit()) { lastRunFrames_ = rolledFrames_; return; }  // débogueur : rend la main SANS finaliser (résumable)
     }
     // Trame(s) close(s) en cours d'instruction (blit HOG) : la suivante est déjà amorcée
     // et entamée — on rend la main sans la finaliser, le prochain appel la reprend (même
@@ -1187,7 +1306,9 @@ int64_t Machine::rtcSecondCycles_() const {
 }
 
 void Machine::beginFrame_() {
-    if (frameStartInit_) frameStart_ += static_cast<int64_t>(lpf_) * cpl_ - (lineLenOn_ ? lineCarry_ : 0);
+    // Lignes de longueur variable (LINELEN, ou grille du VIDEL de la trame qui finit).
+    if (frameStartInit_)
+        frameStart_ += static_cast<int64_t>(lpf_) * cpl_ - (lineLenOn_ || shifter.videlGrid() ? lineCarry_ : 0);
     else {
         // Ré-ancrage après un reset : sur la GRILLE de 4 cycles du bus RAM, pas sur
         // l'heure brute. Le CPU s'aligne sur cette grille absolue (Cpu68k::alignRamBus,
@@ -1234,6 +1355,11 @@ void Machine::finalizeFrame_() {
         falconAudio_.t0 = falconAudio_.t1 && falconAudio_.t1 < sched.now() ? falconAudio_.t1
                                                                              : sched.now() - static_cast<int64_t>(lpf_) * cpl_;
         falconAudio_.t1 = sched.now();
+    } else if (machineType_ == MachineType::Tt) {
+        // Fenêtre audio du TT : sert à la sortie ligne des lecteurs de CD (lineIn).
+        ttAudio_.t0 = ttAudio_.t1 && ttAudio_.t1 < sched.now() ? ttAudio_.t1
+                                                               : sched.now() - static_cast<int64_t>(lpf_) * cpl_;
+        ttAudio_.t1 = sched.now();
     }
     const int h = shifter.rasterLines();          // lignes ACTIVES (≠ buffer overscan)
     while (renderLine_ < h) shifter.renderLine(renderLine_++);
@@ -1291,13 +1417,22 @@ static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
 // A17 (2026-08-27) : le numéro de version vivait EN DUR à deux endroits (écriture ici,
 // contrôle dans loadStateFile) — et ils s'étaient déjà désynchronisés : le message de
 // rejet annonçait « writes v16 » alors que le build écrivait v17. Constante unique.
-static constexpr uint16_t kStateVersion = 78; // v78 : sonde du PSG pour l'ADC du codec du Falcon (PsgAdcTap), SCI du DSP56001 ; v77 : émission du SSI chargée au début du créneau (Crossbar : frontières de mots, mot émis en attente) ; v76 : lecteurs de CD-ROM (ATAPI de l'IDE du Falcon, cible SCSI du 5380 du TT et du Falcon : identité et état), réglages gardés par SET FEATURES 66h (IDE) ; v75 : DS1287 du Falcon, copie interne arrêtée et heure écrite sous SET (FalconNvram) ; bordures datées du VIDEL et horloge externe, image affichée en pleine trame, tampon ST du Shifter hors de l'état du Falcon ; v74 : balayage du VIDEL en cours de trame (lignes rendues, mode latché, palette datée du DE) ; v73 : champ ID d'une piste .st réécrite (Fdc), disques durs à calque : le calque et sa base dans l'état autonome v4, ceux du TT compris (Acsi::DiskBase) ; v72 : INF virtuel du démarrage automatique (GemdosHd) ; v71 : trame de bus error autoportante du 68030 (complétion seule, fautes imbriquées, RM) ; v70 : cycle de donnée fautif du 68030 (DataCycle) ; v69 : Moira 6, prélecture EDB et registres CPU par champ.
+static constexpr uint16_t kStateVersion = 81; // v81 : premier mot de la liaison DMA → DSP en handshake à 32 MHz (Crossbar), créneau du SSI désactivé par TSR (Dsp56001), lignes du VIDEL à fenêtre visible, LWD et drapeaux verticaux, registres verticaux de la trame (Videl) ; v80 : grille ligne à ligne du VIDEL (lignes latchées et référence de la trame) ; v79 : lecture audio des lecteurs de CD (statut, position datée, page 0Eh) et tranche de READ CD (CdRom) ; v78 : sonde du PSG pour l'ADC du codec du Falcon (PsgAdcTap), SCI du DSP56001 ; v77 : émission du SSI chargée au début du créneau (Crossbar : frontières de mots, mot émis en attente) ; v76 : lecteurs de CD-ROM (ATAPI de l'IDE du Falcon, cible SCSI du 5380 du TT et du Falcon : identité et état), réglages gardés par SET FEATURES 66h (IDE) ; v75 : DS1287 du Falcon, copie interne arrêtée et heure écrite sous SET (FalconNvram) ; bordures datées du VIDEL et horloge externe, image affichée en pleine trame, tampon ST du Shifter hors de l'état du Falcon ; v74 : balayage du VIDEL en cours de trame (lignes rendues, mode latché, palette datée du DE) ; v73 : champ ID d'une piste .st réécrite (Fdc), disques durs à calque : le calque et sa base dans l'état autonome v4, ceux du TT compris (Acsi::DiskBase) ; v72 : INF virtuel du démarrage automatique (GemdosHd) ; v71 : trame de bus error autoportante du 68030 (complétion seule, fautes imbriquées, RM) ; v70 : cycle de donnée fautif du 68030 (DataCycle) ; v69 : Moira 6, prélecture EDB et registres CPU par champ.
 // v68 : historique des mots CPU pour le busdisplay vidéo ; v67 : anti-rebond IKBD $19, liaison ACIA→SCI (trame, BREAK), BREAK reçu par le MFP ; v66 : Shifter::scrollWrites_ ($FF8264/65 en plein DE) ; v65 : RTL8019AS : CLDA, 9346CR, BPAGE, CONFIG0-3 (v64 : empreintes ACSI, NE2000 TSR/RSR/CNTR, GEMDOS ProcPaths::ran, Shifter noscroll ; v63 : 40 handles hôte en 88..127 ; v62 : Fforce par processus, handle détruit ; v61 : processus, attributs, alias 8.3)
 static uint32_t stateCrc32(const uint8_t* p, std::size_t n);   // défini plus bas
 bool Machine::setTtRamSize(std::size_t bytes) {
-    // [B] Atari TT030 Field Service Manual, §2.2.4 : cartes de 4 ou 16 Mio.
-    if (machineType_ != MachineType::Tt ||
-        (bytes != 0 && bytes != 4u * 1024 * 1024 && bytes != 16u * 1024 * 1024))
+    // [B] Atari TT030 Field Service Manual, §2.2.4 : cartes d'Atari de 4 ou 16 Mio.
+    // Au-delà : cartes tierces, la TT-RAM continuant à partir de $01000000 dans l'espace de
+    // 32 bits ; [D] Hatari src/options.c:1945-1948 @ a03cd7c3 accepte 0 à 1 024 Mio par pas
+    // de 4 Mio (--ttram). [F] Taille et pas des cartes tierces réelles non relevés ; aucune
+    // ne dépasse ici 1 024 Mio, sous la zone en erreur de bus mesurée à $80000000 (cf. Bus).
+    // [B, notice du fabricant] « Storm & Thunder info » (Team Thunderstorm, 2018,
+    // archive.org/download/tos306uk/storm%26thunder-info.pdf, sha256 b952ad35…) : deux
+    // barrettes EDO de 128 Mio sur la carte Storm, soit 256 Mio de TT-RAM. Elegant Machinery
+    // (Evolution, 2019) charge une piste de 24,5 Mio et ne tourne qu'au-delà de 16 Mio
+    // (docs/CASE_STUDIES.md § Démos Falcon et TT).
+    constexpr std::size_t kMiB = 1024u * 1024u;
+    if (machineType_ != MachineType::Tt || bytes % (4 * kMiB) != 0 || bytes > 1024 * kMiB)
         return false;
     abortParked_();
     bus.ttRam.assign(bytes, 0);
@@ -1500,9 +1635,12 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     ar.check(disp_ >= 0 && deEnd_ >= 0 && dispStart_ >= 0
              && disp_ <= 2 * lpfB && dispStart_ <= 2 * lpfB && deEnd_ <= 4096,
              "Machine::disp_/dispStart_/deEnd_ hors bornes");
+    // Falcon : une ligne de la grille du VIDEL (Videl::startLine) peut durer jusqu'à 4 096
+    // cycles quelle que soit la ligne de la trame.
+    const int64_t lineB = machineType_ == MachineType::Falcon ? std::max<int64_t>(cplB, 4096) : cplB;
     ar.check(frameStart_ >= 0 && frameEnd_ >= frameStart_
-             && frameEndB - frameStartB <= 8 * lpfB * cplB);
-    ar.check(lineCarry_ >= -lpfB * cplB && lineCarry_ <= lpfB * cplB);
+             && frameEndB - frameStartB <= 8 * lpfB * lineB);
+    ar.check(lineCarry_ >= -lpfB * lineB && lineCarry_ <= lpfB * lineB);
     // curLineLen_ = longueur réelle en CYCLES de la ligne HBL courante (224..512 ;
     // peut dépasser cpl_ en overscan → lineCarry_ négatif). Consommé une fois par
     // advanceLine (lineCarry_ += cpl_ - curLineLen_, Machine.cpp:422) : forgé absurde
@@ -1539,7 +1677,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     // blit en mode hog de ~4 M cycles (2 Mo remplis sur STE) laissait sched.now() en
     // avance sur la fenêtre de trame et tout état pris alors était refusé à tort.
     {
-        const int64_t slack = 64 * lpfB * cplB;
+        const int64_t slack = 64 * lpfB * lineB;
         // sched.now() et l'horloge CPU ont leurs propres contrôles ; bornées ici pour
         // que les différences ci-dessous ne débordent pas (cf. lpfB plus haut).
         const int64_t now = std::clamp<int64_t>(sched.now(), -kClockMax, kClockMax);
@@ -1615,6 +1753,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
             falconAudio_.t1 = sched.now();
         }
     }
+    if (ar.loading()) ttAudio_.t1 = sched.now();      // fenêtre audio du TT (hors état)
     mapAt("ne2000", ar.saveSize());
     ne2000.serialize(ar);   mapAt("usatan",  ar.saveSize());   // NE2000/EtherNEC (v10)
     usatan.serialize(ar);   mapAt("isp1160", ar.saveSize());   // UltraSatan (v12)
@@ -1871,6 +2010,7 @@ void Machine::setClocks(neost::pacing::Quartz quartz, int mfpPhase64) {
     // construction (wireCrossbar). Sans cela, un changement de quartz dans le GUI ou le
     // headless laissait ses cadences fausses de 0,4 % (PAL contre NTSC).
     xbar.setUnitsPerSecond(neost::pacing::busHzExact());
+    wireCdRoms();
 }
 
 // Graine → phase 0..63. Graine 0 = grille historique (phase 0) ; sinon un mélange

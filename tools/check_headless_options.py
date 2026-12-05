@@ -333,6 +333,14 @@ def lot_2026_11_12() -> None:
                       "le lecteur de CD-ROM du GUI doit atteindre --ide-cd / --scsi-cd.",
                       "; ".join(errors) + " | " + out[-300:])
 
+            # cd_audio= (liste « CD audio » de la page Hard disks) : la voie du son des lecteurs.
+            for machine, key, needle in (("tt", "cd_audio=off", "CD drive audio: off"),
+                                         ("falcon", "cd_audio=mic", "CD drive audio: mic")):
+                cfg.write_text(f"rom={rom512}\nmachine={machine}\nmem=4m\n{key}\n")
+                rc, out = rc_of(["--from-cfg", cfg, "--frames", "2"])
+                check(f"--from-cfg rejoue {key} ({machine})", rc == 0 and needle in out,
+                      "le son des lecteurs choisi dans le GUI doit atteindre --cd-audio.", out[-300:])
+
             # modem_port= et modem_listen= (page Network) : le port du TT et l'écoute ; un port
             # absent de la machine retombe sur l'USART du MFP, avec un avertissement.
             for machine, extra, needles in (
@@ -521,6 +529,90 @@ def lot_2026_12_03() -> None:
                   "« OK : 0 trames » : le contrôle ne vérifiait rien.", cp.stdout + cp.stderr)
 
 
+def lot_2026_12_04_debug() -> None:
+    """Outils d'observation du TT et du Falcon (lot debug, 2026-12-04) : --inspect-at,
+    --translate, --dsp-break et le rapport de --break sur 68030. EmuTOS 512 Ko, libre."""
+    rom512 = ROOT / "roms" / "etos512us.img"
+    if not rom512.exists():
+        print("  --   lot debug sauté : roms/etos512us.img absente")
+        return
+    rom = str(rom512)
+    # Vues du TT : PMMU, FPU, second MFP, SCU, NVRAM ; une adresse de TT-RAM traduite.
+    rc, out = rc_of([rom, "--machine", "tt", "--frames", "60", "--inspect-at", "59", "all",
+                     "--translate", "1000000"])
+    want = ("=== cpu", "VBR=", "CACR=", "=== mmu", "TC=", "TT0=", "Translate $01000000:", "=== fpu",
+            "MC68882", "=== mfp2", "=== scu", "=== scc", "=== scsi", "TT DMAC", "=== rtc", "checksum")
+    check("12-04 --inspect-at all (TT)", rc == 0 and all(w in out for w in want),
+          "une vue du TT manque ou le run échoue : " + ", ".join(w for w in want if w not in out), out[-300:])
+    # Vues du Falcon : DSP, VIDEL, Crossbar, IDE, NVRAM (mode vidéo décodé).
+    rc, out = rc_of([rom, "--machine", "falcon", "--frames", "60", "--inspect-at", "59",
+                     "dsp,videl,crossbar,ide,rtc"])
+    want = ("=== dsp", "Host (68030 side)", "SSI:", "=== videl", "VMD=", "Timing:", "=== crossbar",
+            "DAC", "=== ide", "Unit 0", "=== rtc", "Boot video mode")
+    check("12-04 --inspect-at (Falcon)", rc == 0 and all(w in out for w in want),
+          "une vue du Falcon manque : " + ", ".join(w for w in want if w not in out), out[-300:])
+    # Une vue absente du modèle, une trame jamais atteinte : code non nul, pas de silence.
+    rc, out = rc_of([str(ROM), "--frames", "5", "--inspect-at", "2", "dsp"])
+    check("12-04 --inspect-at dsp sur ST → code 1", rc == 1 and "no 'dsp' view" in out,
+          "une vue demandée et absente passait en silence.", out[-300:])
+    rc, out = rc_of([str(ROM), "--frames", "5", "--inspect-at", "50", "cpu"])
+    check("12-04 --inspect-at trame jamais atteinte → code 1", rc == 1 and "never reached" in out,
+          "aucune vue écrite, code 0.", out[-300:])
+    # Sans effet de bord : l'empreinte de l'état est la même avec et sans inspection.
+    # --translate fait parcourir les tables de la PMMU (EmuTOS l'active) : l'ATC et ses bits
+    # d'historique sont dans l'état. Sans lui, une traduction qui touchait l'ATC passait
+    # (relecture du 2026-12-04, par mutation de Cpu68k::translate).
+    base = [rom, "--machine", "falcon", "--frames", "40", "--state-hash-every", "10"]
+    _, plain = rc_of(base)
+    _, seen = rc_of(base + ["--inspect-at", "15", "all", "--inspect-at", "25", "all",
+                            "--translate", "123456", "--translate", "50000000"])
+    hashes = lambda t: [l for l in t.splitlines() if "hash" in l.lower() and "frame" in l.lower()]
+    check("12-04 --inspect-at ne touche pas l'état", hashes(plain) and hashes(plain) == hashes(seen),
+          "une vue a modifié la machine (lecture avec effet de bord).", "\n".join(hashes(seen))[-300:])
+    # Point d'arrêt du DSP : le DSP s'arrête AVANT P:$51 (boucle de repos d'EmuTOS), le
+    # rapport donne les deux processeurs ; refusé sans DSP.
+    rc, out = rc_of([rom, "--machine", "falcon", "--frames", "300", "--dsp-break", "51"])
+    check("12-04 --dsp-break (Falcon)", rc == 0 and "DSP BREAK P:0051" in out and "> P:0051" in out
+          and "68030:" in out, "le point d'arrêt du DSP n'a pas arrêté la machine.", out[-300:])
+    rc, out = rc_of([str(ROM), "--frames", "3", "--dsp-break", "51"])
+    check("12-04 --dsp-break sans DSP → code 2", rc == 2 and "no DSP56001" in out,
+          "le point d'arrêt était accepté sur une machine sans DSP.", out[-300:])
+    # --break sur 68030 : le rapport porte les registres de contrôle et la PMMU.
+    rc, out = rc_of([rom, "--machine", "tt", "--frames", "60", "--inspect-at", "59", "cpu"])
+    m = re.search(r"^PC=([0-9A-F]{8})", out, re.M)
+    if m:
+        rc, out = rc_of([rom, "--machine", "tt", "--frames", "120", "--break", m.group(1)])
+        check("12-04 --break sur TT : registres du 68030", "BREAK" in out and "VBR=" in out and "TC=" in out
+              and "FPCR=" in out, "le rapport d'arrêt ne montrait que D0-A7 sur un 68030.", out[-300:])
+    else:
+        check("12-04 --break sur TT : PC relevé", False, "la vue cpu ne donne pas de PC.", out[-300:])
+
+
+def lot_2026_12_04() -> None:
+    """--desk-mode (bureau de TOS 4 en mode Falcon, Cycedelic Knockout) : option refusée hors
+    Falcon ou mal formée, et mot posé dans la NVRAM (EmuTOS le prend tel quel au démarrage)."""
+    rom = str(ROM)
+    rc, out = rc_of([rom, "--frames", "2", "--desk-mode", "0022"])
+    check("12-04 --desk-mode hors Falcon → code 2", rc == 2 and "--desk-mode" in out,
+          "le mot du bureau ne s'applique qu'au Falcon ; ailleurs l'option partait en silence.", out[-300:])
+    rc, out = rc_of([rom, "--machine", "falcon", "--frames", "2", "--desk-mode", "22g"])
+    check("12-04 --desk-mode illisible → code 2", rc == 2 and "--desk-mode" in out,
+          "un mot hexadécimal mal formé doit être refusé.", out[-300:])
+    rom512 = ROOT / "roms" / "etos512us.img"
+    if rom512.exists():
+        def hz(extra):
+            rc, out = rc_of([rom512, "--machine", "falcon", "--mem", "4m", "--monitor", "rgb", "--no-disk",
+                             "--frames", "300", *extra])
+            m = re.findall(r"video: \d+x\d+ @ (\d+) Hz", out)
+            return (rc, m[-1] if m else None, out)
+        rc0, hz0, _ = hz([])
+        rc1, hz1, out = hz(["--desk-mode", "0022"])
+        check("12-04 --desk-mode pose le mot de la NVRAM (EmuTOS, RGB : 60 → 50 Hz)",
+              rc0 == 0 and rc1 == 0 and hz0 == "60" and hz1 == "50",
+              "le mot $0022 (bit PAL) doit atteindre la NVRAM que lit EmuTOS au démarrage.",
+              f"sans : {hz0} Hz, avec : {hz1} Hz ; {out[-200:]}")
+
+
 def main() -> int:
     if not HEADLESS.exists():
         print(f"neost-headless absent ({HEADLESS}) — bâtir d'abord.")
@@ -528,6 +620,7 @@ def main() -> int:
     print("Auto-tests du harnais headless (options de pilotage) :")
 
     check_input_scripts()
+    lot_2026_12_04_debug()
 
     # --- OUTIL-1 : les options de pilotage sont RÉPÉTABLES --------------------
     # Le bug : scalaires, dernière occurrence gagnante, sans avertissement. Trois
@@ -706,6 +799,7 @@ def main() -> int:
 
     lot_2026_11_12()
     lot_2026_12_03()
+    lot_2026_12_04()
 
     # --- GUI : la seule surface testable SANS ÉCRAN (chantier A8) --------------
     # Le GUI est un angle mort total — aucun test ne le couvrait, et c'est pourtant
