@@ -116,7 +116,9 @@ public:
     void    writeTimerCtrl(int timer, uint8_t newCtrl);
     // [B] MC68901 Jan. 1984 Fig. 5-3 p. 5-6/5-7 : fige le compteur vivant,
     // y compris sa dernière valeur 1 (divergence Hatari documentée dans Mfp.cpp).
-    void    storeStoppedCounter(int timer, int64_t when);
+    // tickLatched (arrêt par TxCR = 0) : un décompte déjà engagé par le prescaler a lieu
+    // quand même ([D] RTL MiSTery, cf. Mfp.cpp).
+    void    storeStoppedCounter(int timer, int64_t when, bool tickLatched = false);
     // Référence du compteur (backing store) d'un timer.
     uint8_t& timerCounterRef(int timer);
 

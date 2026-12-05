@@ -908,7 +908,8 @@ void Mfp::writeTimerCtrl(int timer, uint8_t newCtrl) {
     // à sa valeur de départ. Délai → délai d'un autre prescaler : cf. l'en-tête, inchangé.
     const bool modeChanged = timer < 2 && (newCtrl == 8 || isPulseCtrl(old) != isPulseCtrl(newCtrl));
     if ((nowStopped || modeChanged) && !gatedOff && oldDelay >= 1 && oldDelay <= 7)
-        storeStoppedCounter(timer, sched_ ? sched_->liveNow() : 0);   // fige le compteur vivant
+        storeStoppedCounter(timer, sched_ ? sched_->liveNow() : 0,    // fige le compteur vivant
+                            /*tickLatched=*/newCtrl == 0);
     switch (timer) {                                  // mémorise le nouveau contrôle
         case 0: timer_[0x19] = newCtrl; break;
         case 1: tbcr_ = newCtrl; break;
@@ -926,9 +927,32 @@ void Mfp::writeTimerCtrl(int timer, uint8_t newCtrl) {
 // [B] MC68901 Advance Information, janv. 1984, § 5.1.1 p. 5-1 et Fig. 5-3
 // p. 5-6/5-7 (MC68901_Jan84.pdf, sha256 5441a092) : arrêter inhibe le comptage,
 // sans changer le compteur ; seul le résidu du prescaler est perdu.
-// Divergence volontaire avec [D] Hatari mfp.c:1563-1577,1606-1620 @ f0736b24 :
-// sa recharge anticipée dans le dernier intervalle de prescaler contredit la fiche.
-void Mfp::storeStoppedCounter(int timer, int64_t when) {
+// Divergence volontaire avec [D] Hatari mfp.c:1645-1657 @ 36a8acf0 (MFP_ReadTimer_CD, même
+// règle dans MFP_ReadTimer_AB) : sa recharge anticipée dans tout le dernier intervalle de
+// prescaler contredit la fiche, et le titre qu'Hatari cite pour elle la contredit aussi.
+// La routine de sauvegarde du MFP de ST Connexion (Punish Your Machine, écran F8 du menu
+// HELP, $4F50 : TACR=1, TACR=0, relire TADR jusqu'à 01) se bloque avec cette règle dès
+// qu'une impulsion marche→arrêt décompte : à 2→1 le compteur s'arrête à 01 dans son
+// dernier intervalle, la règle le recharge et la boucle ne lit jamais 01. Chez Hatari
+// l'impulsion dure exactement une période de prescaler et la règle ne joue qu'au dernier
+// pas : elle imite le décompte qu'un vrai 68901 fait PENDANT une impulsion courte, que
+// modélise `tickLatched` ci-dessous (docs/CASE_STUDIES.md, « Punish Your Machine »).
+//
+// tickLatched (arrêt par TxCR = 0) : [D] RTL MiSTery atarist/mfp_timer.v:119,145-177,202 @ a00deb5
+// (tools/setup_silicon_refs.sh) — le prescaler bascule `timer_tick` au div-ième front de
+// l'horloge des timers, et le décompte n'a lieu qu'au front SUIVANT (`timer_tick_r ^
+// timer_tick`), en mode délai, ce que `delay_mode` (control[3] == 0) reste aussi à l'arrêt :
+// un arrêt entre ces deux fronts n'empêche pas le décompte déjà engagé. Les dates des
+// échéances d'un timer qui court ne changent pas (décompte au div+1-ième front dans les deux
+// modèles). Ce n'est pas un bloc dérivé d'un schéma : grade D, mais le seul à dater ce
+// front ; la fiche [B] ne le date pas. [C] Contrat : la boucle $4F50 de ST Connexion exige
+// qu'une impulsion de 12 cycles CPU (3,68 horloges des timers, prescaler /4) décompte, au
+// moins parfois ; c'est le cas quand le 4e front tombe dans l'impulsion (~68 % des phases).
+// [F] Si le décompte engagé tombe à 01 : la fiche § 5.1.1 recharge depuis TxDR et produit
+// la fin de comptage ; MiSTery (l. 122-124, « from Hatari ») ne recharge pas un timer arrêté
+// à ce moment et laisse 00 (= 256). On suit la fiche ; tranché par : une mesure sur 68901.
+void Mfp::storeStoppedCounter(int timer, int64_t when, bool tickLatched) {
+    static constexpr int kTimerSrc[4] = {SRC_TIMERA, SRC_TIMERB, SRC_TIMERC, SRC_TIMERD};
     const int ctrl = delayCtrl(timerCtrl(timer));     // contrôle AVANT l'arrêt
     uint8_t reload;
     switch (timer) {
@@ -945,7 +969,16 @@ void Mfp::storeStoppedCounter(int timer, int64_t when) {
         // avec TimerIsStopping — il n'y a donc pas deux arrondis à faire diverger.
         const int64_t dueSub = timerDueSub_[timer];
         if (dueSub > 0 && sched_->rawCyclesUntil(timerSource(timer)) != INT64_MIN) {
-            const int64_t remSub = dueSub - when * 256;
+            int64_t remSub = dueSub - when * 256;
+            // Décompte engagé (cf. l'en-tête) : le front qui le déclenche précède d'une
+            // horloge des timers celui où il a lieu, et l'échéance tombe sur ce dernier.
+            if (tickLatched && remSub > 0) {
+                const int64_t clockSub = (int64_t(256) * clkNum_) / clkDen_;
+                remSub -= clockSub;
+                // Fin de comptage datée de l'arrêt : [F] le vrai front tombe au plus une horloge
+                // des timers (≤ 3,3 cycles CPU) plus tard.
+                if (remSub <= 0) raiseAt(kTimerSrc[timer], when);   // puis recharge (count = reload)
+            }
             // Même compte que readTimerData (liveTimerCount). L'ancien plancher
             // `max(1, …)` ne faisait que masquer le $00 de l'arrondi par défaut ; le
             // compte exact est ≥ 1 dès que remSub > 0.
