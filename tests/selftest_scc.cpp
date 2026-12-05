@@ -232,6 +232,22 @@ bool testSccBrg() {
         r.command(0, 0x38);
         c.equal("RR6 software IACK released by reset IUS", r.scc.irqActive(), true);
     }
+    {   // Falcon030 : PCLK = CLK8 du SDMA, 32 MHz (U37) / 4 = 8 000 000 Hz, pas le bus
+        // (cpuHzInt, 8 021 248 au quartz PAL). [B] SG C303062-001 schéma rév. L f. 10, 7, 14
+        // et § 2.1.6 (p. PDF 30). TC = 1000 : 1002 coups de PCLK = 1004,66 cycles du bus.
+        for (int falcon = 0; falcon < 2; ++falcon) {
+            Rig r;
+            if (falcon) r.scc.setPclkHz(8000000);
+            r.wr(0, 15, 2); r.wr(0, 1, 1); r.wr(0, 4, 0x44);
+            r.wr(0, 12, 0xE8); r.wr(0, 13, 0x03); r.wr(0, 14, 3);
+            const int64_t bus = neost::pacing::cpuHzInt();
+            const int64_t want = falcon ? (bus * 1002 + 8000000 - 1) / 8000000 : 1002;
+            c.equal(falcon ? "Falcon PCLK 8 MHz: BRG TC 1000" : "bus PCLK: BRG TC 1000", r.sched.nextDue(), want);
+            r.wr(0, 11, 0x50); r.wr(0, 12, 24); r.wr(0, 13, 0);   // horloges du BRG, TC 24 en x16
+            c.equal(falcon ? "Falcon PCLK 8 MHz: 9615 bauds" : "bus PCLK: async baud",
+                    r.scc.asyncBaud(0), falcon ? 9615 : bus / (52 * 16));
+        }
+    }
     std::fprintf(stderr, "[scc-brg] %d OK, %d FAIL\n", c.passed, c.failed);
     return c.failed == 0;
 }

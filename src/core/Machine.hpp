@@ -280,6 +280,7 @@ public:
         powerOnDsp();
         if (machine == MachineType::Tt) scc.setTtClock([this] { return mfpTt.timerCOutputDivider(); });
         else scc.setTtClock({});
+        scc.setPclkHz(machine == MachineType::Falcon ? 8000000 : 0);   // CLK8 du SDMA (cf. Scc.hpp)
         glue.memConfig_ = memConfigForBytes(ramBytes);
         bus.megaSteReset();                // $FF8E21 → 0 (8 MHz, cache invalidé)
         cpu.setMegaSteSpeed(false);

@@ -166,7 +166,8 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     bus.midi    = &midi;    // ACIA MIDI ($FFFC04) — bouclage OUT→IN
     bus.cpu     = &cpu;     // pour rafraîchir l'IPL après chaque accès MMIO
     // [B] Falcon030 Service Guide C303062-001 § 2.3.4 : PCLK 8 MHz, RTxCA/B 3,672 MHz,
-    // TRxCB 2,4576 MHz, TRxCA par le connecteur LAN — les horloges du Mega STE dans Scc.
+    // TRxCB 2,4576 MHz, TRxCA par le connecteur LAN — les horloges du Mega STE dans Scc,
+    // sauf PCLK, 8,000 MHz exacts sur le Falcon (Scc::setPclkHz, posé plus bas).
     bus.scc     = machineHasScc(machine) ? &scc : nullptr;
     bus.dsp     = machineHasDsp(machine) ? &dsp : nullptr;
     bus.crossbar = machineHasCrossbar(machine) ? &xbar : nullptr;
@@ -413,6 +414,8 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     scc.setDmaRequestSink([this] { bus.runTtSccDma(); });
     if (machine == MachineType::Tt)
         scc.setTtClock([this] { return mfpTt.timerCOutputDivider(); });
+    // [B] SG C303062-001 schéma rév. L f. 10, 7, 14 : PCLK du Falcon = CLK8 du SDMA (U37 / 4).
+    scc.setPclkHz(machine == MachineType::Falcon ? 8000000 : 0);
     blitter.setScheduler(&sched);  // tranches non-hog du blitter (cf. Scheduler::BLITTER)
     dmasnd.setScheduler(&sched);   // le son DMA date sa consommation DAC (FIFO → Timer A)
     dmasnd.setMfp(&mfp);
@@ -1416,7 +1419,7 @@ static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
 // A17 (2026-08-27) : le numéro de version vivait EN DUR à deux endroits (écriture ici,
 // contrôle dans loadStateFile) — et ils s'étaient déjà désynchronisés : le message de
 // rejet annonçait « writes v16 » alors que le build écrivait v17. Constante unique.
-static constexpr uint16_t kStateVersion = 81; // v81 : premier mot de la liaison DMA → DSP en handshake à 32 MHz (Crossbar), créneau du SSI désactivé par TSR (Dsp56001), lignes du VIDEL à fenêtre visible, LWD et drapeaux verticaux, registres verticaux de la trame (Videl) ; v80 : grille ligne à ligne du VIDEL (lignes latchées et référence de la trame) ; v79 : lecture audio des lecteurs de CD (statut, position datée, page 0Eh) et tranche de READ CD (CdRom) ; v78 : sonde du PSG pour l'ADC du codec du Falcon (PsgAdcTap), SCI du DSP56001 ; v77 : émission du SSI chargée au début du créneau (Crossbar : frontières de mots, mot émis en attente) ; v76 : lecteurs de CD-ROM (ATAPI de l'IDE du Falcon, cible SCSI du 5380 du TT et du Falcon : identité et état), réglages gardés par SET FEATURES 66h (IDE) ; v75 : DS1287 du Falcon, copie interne arrêtée et heure écrite sous SET (FalconNvram) ; bordures datées du VIDEL et horloge externe, image affichée en pleine trame, tampon ST du Shifter hors de l'état du Falcon ; v74 : balayage du VIDEL en cours de trame (lignes rendues, mode latché, palette datée du DE) ; v73 : champ ID d'une piste .st réécrite (Fdc), disques durs à calque : le calque et sa base dans l'état autonome v4, ceux du TT compris (Acsi::DiskBase) ; v72 : INF virtuel du démarrage automatique (GemdosHd) ; v71 : trame de bus error autoportante du 68030 (complétion seule, fautes imbriquées, RM) ; v70 : cycle de donnée fautif du 68030 (DataCycle) ; v69 : Moira 6, prélecture EDB et registres CPU par champ.
+static constexpr uint16_t kStateVersion = 82; // v82 : PCLK du SCC du Falcon à 8 000 000 Hz (source du BRG et diviseurs série sauvés : un état v81 du Falcon au BRG sur PCLK serait refusé) ; v81 : premier mot de la liaison DMA → DSP en handshake à 32 MHz (Crossbar), créneau du SSI désactivé par TSR (Dsp56001), lignes du VIDEL à fenêtre visible, LWD et drapeaux verticaux, registres verticaux de la trame (Videl) ; v80 : grille ligne à ligne du VIDEL (lignes latchées et référence de la trame) ; v79 : lecture audio des lecteurs de CD (statut, position datée, page 0Eh) et tranche de READ CD (CdRom) ; v78 : sonde du PSG pour l'ADC du codec du Falcon (PsgAdcTap), SCI du DSP56001 ; v77 : émission du SSI chargée au début du créneau (Crossbar : frontières de mots, mot émis en attente) ; v76 : lecteurs de CD-ROM (ATAPI de l'IDE du Falcon, cible SCSI du 5380 du TT et du Falcon : identité et état), réglages gardés par SET FEATURES 66h (IDE) ; v75 : DS1287 du Falcon, copie interne arrêtée et heure écrite sous SET (FalconNvram) ; bordures datées du VIDEL et horloge externe, image affichée en pleine trame, tampon ST du Shifter hors de l'état du Falcon ; v74 : balayage du VIDEL en cours de trame (lignes rendues, mode latché, palette datée du DE) ; v73 : champ ID d'une piste .st réécrite (Fdc), disques durs à calque : le calque et sa base dans l'état autonome v4, ceux du TT compris (Acsi::DiskBase) ; v72 : INF virtuel du démarrage automatique (GemdosHd) ; v71 : trame de bus error autoportante du 68030 (complétion seule, fautes imbriquées, RM) ; v70 : cycle de donnée fautif du 68030 (DataCycle) ; v69 : Moira 6, prélecture EDB et registres CPU par champ.
 // v68 : historique des mots CPU pour le busdisplay vidéo ; v67 : anti-rebond IKBD $19, liaison ACIA→SCI (trame, BREAK), BREAK reçu par le MFP ; v66 : Shifter::scrollWrites_ ($FF8264/65 en plein DE) ; v65 : RTL8019AS : CLDA, 9346CR, BPAGE, CONFIG0-3 (v64 : empreintes ACSI, NE2000 TSR/RSR/CNTR, GEMDOS ProcPaths::ran, Shifter noscroll ; v63 : 40 handles hôte en 88..127 ; v62 : Fforce par processus, handle détruit ; v61 : processus, attributs, alias 8.3)
 static uint32_t stateCrc32(const uint8_t* p, std::size_t n);   // défini plus bas
 bool Machine::setTtRamSize(std::size_t bytes) {

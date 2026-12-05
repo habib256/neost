@@ -1225,6 +1225,12 @@ static void testTosImageLoad() {
             checkHex("Falcon : le blitter n'est pas câblé sur GPIP3", gpip() & 0x08, 0x08);
             falcon.mfp.setBlitterLine(true);
             // HREQ du DSP et GPIP3 : tests/dsp56001_logic.cpp (testFalconWiring).
+            // PCLK du SCC = CLK8 du SDMA, 8 000 000 Hz ([B] SG schéma rév. L f. 10, 7, 14) :
+            // BRG du canal A en x16, TC 24 → 8 000 000 / (2 × 26 × 16) = 9 615 bauds.
+            for (auto [reg, val] : { std::pair{9, 0xC0}, {4, 0x44}, {11, 0x50}, {12, 24}, {13, 0}, {14, 3} }) {
+                falcon.bus.write8(0xFFFF8C81, uint8_t(reg)); falcon.bus.write8(0xFFFF8C81, uint8_t(val));
+            }
+            checkInt("Falcon : SCC, PCLK à 8 MHz (9 615 bauds)", falcon.scc.asyncBaud(0), 9615);
             falcon.mfp.setColorMonitor(false);
             checkHex("Falcon : le moniteur n'est pas sur GPIP7", gpip() & 0x80, 0x80);
             falcon.mfp.setColorMonitor(true);

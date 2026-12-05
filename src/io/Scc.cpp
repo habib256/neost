@@ -183,7 +183,8 @@ void Scc::updateBrg(int c) {
     // [B] UM0109 WR14 D1 p.172 : source du BRG = PCLK si 1, sinon /RTxC.
     // [D] Hatari scc.c:40-41,108 @ f0736b24 — sur Mega STE, PCLK = CLK8 et /RTxC = 3,672 MHz.
     //     Tranché par : le schéma du Mega STE.
-    const uint32_t source = (ch.WR[14] & 2) ? uint32_t(neost::pacing::cpuHzInt()) : uint32_t(externalRtxc(c));
+    // Falcon030 : PCLK = CLK8 du SDMA, 8,000 MHz (cf. Scc.hpp, setPclkHz).
+    const uint32_t source = (ch.WR[14] & 2) ? uint32_t(pclkHz()) : uint32_t(externalRtxc(c));
     // [B] UM0109 figure p.72 : ZC précède le diviseur /2 et le multiplicateur WR4.
     // [B] UM0109 p.72, WR12 p.167 : une nouvelle constante n'entre au compteur qu'au
     // prochain rechargement.
@@ -259,7 +260,7 @@ int Scc::asyncBaud(int c) const {
     int64_t freq = 0, divider = 1;
     if (source == 0) freq = externalRtxc(c);
     else if (source == 2 && (ch.WR[14] & 1)) {
-        freq = (ch.WR[14] & 2) ? neost::pacing::cpuHzInt() : externalRtxc(c);
+        freq = (ch.WR[14] & 2) ? pclkHz() : externalRtxc(c);
         divider = 2 * (((int(ch.WR[13]) << 8) | ch.WR[12]) + 2);
     } else return 0;
     return int(freq / (divider * mult));
@@ -894,7 +895,7 @@ int64_t Scc::serialPeriod(int c, bool tx, bool advance) {
     // [D] Hatari scc.c:40-43,108-109 @ f0736b24 — /RTxC = 3,672 MHz, /TRxCB = BCLK 2,4576 MHz.
     // [F] /TRxCA est LCLK, broche du connecteur, et non BCLK : Hatari scc.c:42 @ f0736b24,1001-1003
     //     @ f0736b24 marque ce repli d'un TODO, NeoST le reprend. Tranché par : le schéma.
-    const int64_t freq = source == 2 ? ((ch.WR[14] & 2) ? neost::pacing::cpuHzInt() : externalRtxc(c))
+    const int64_t freq = source == 2 ? ((ch.WR[14] & 2) ? pclkHz() : externalRtxc(c))
                                      : (source == 0 ? externalRtxc(c) : 2'457'600);
     // [B] UM0109 WR12/13 p.168 : BRG = source / [2*(TC+2)].
     int64_t divider = source == 2 ? 2 * (((int(ch.WR[13]) << 8) | ch.WR[12]) + 2) : 1;
