@@ -1997,7 +1997,7 @@ void Dsp56001::Core::dsp_stop()
 	/* SSI : [B] UM tableau 8-9 p. 8-33, colonne ST : SR = TDE seul (ROE, TUE effacés). Les
 	   demandes en attente restent effacées (ci-dessus) : SSI en reset individuel. */
 	S.periph[DSP_SPACE_X][DSP_SSI_SR] = 1<<DSP_SSI_SR_TDE;
-	S.ssi.roeArmed = S.ssi.tueArmed = S.ssi.shiftTsr = S.ssi.tsrSlot = 0;
+	S.ssi.roeArmed = S.ssi.tueArmed = S.ssi.tsrSlot = S.ssi.rxLatch = 0;
 	S.run = uint8_t(Dsp56001::Run::Stop);
 	/* SCI : SSR remis à $03 et arrêt ([B] UM § 11.2.3 et tableau 11-1, colonne ST). */
 	sciStop();

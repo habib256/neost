@@ -809,15 +809,66 @@ void testSsiErrors() {
         d.ssiReceive(0x6666);
         check("SSI RE = 0 : RDF reste à 0", bit(d, RDF), 0);
     }
-    {   // 7. Mode à la demande (réseau, DC = 0) : pas de TUE (UM § 11.3.7.4).
+    {   // 7. Mode à la demande (réseau, DC = 0) : pas de TUE (UM § 11.3.7.4) ; sans donnée,
+        // rien ne part (§ 11.3.7.4.1 : « data driven ») : STD en haute impédance. Avant le
+        // 2026-12-05, TX était réémis.
         Fresh f; Dsp56001& d = f.d;
         load(d, {enc::movepImm(0x2c), 0x004000, enc::movepImm(RXTX), 0x777700,
                  enc::movepImm(0x2d), 0x001800, enc::jmp(6)});                  // TE, MOD
         for (int i = 0; i < 3; ++i) d.step();
         d.ssiTxFrameSync(true);
-        d.ssiTransmit();
-        d.ssiTransmit();
+        check("SSI à la demande : le mot écrit part", d.ssiTransmit(), 0x7777);
+        check("SSI à la demande, sans donnée : STD en haute impédance (§ 11.3.7.4.1)",
+              d.ssiTransmit(), uint64_t(Dsp56001::kSsiHighZ));
         check("SSI à la demande : pas de TUE", bit(d, TUE), 0);
+        check("SSI à la demande : TDE reste posé", bit(d, TDE), 1);
+    }
+    {   // 7b. Sous-alimentation juste après un créneau TSR : TX, toujours là, repart (UM
+        // § 11.3.2.3.5 « still present in the TX », § 11.3.2.3.13 : TSR n'écrit pas TX).
+        Fresh f; Dsp56001& d = f.d;
+        load(d, {enc::movepImm(0x2c), 0x004000, enc::movepImm(RXTX), 0x111100,
+                 enc::movepImm(0x2d), 0x001000,                                  // TE
+                 enc::movepImm(SSISR), 0x000000,     // 6 : TSR
+                 enc::jmp(8)});
+        for (int i = 0; i < 3; ++i) d.step();
+        d.ssiTxFrameSync(true);
+        check("SSI TSR puis rien : premier mot", d.ssiTransmit(), 0x1111);
+        d.step();                                    // TSR
+        check("SSI TSR puis rien : créneau TSR en haute impédance", d.ssiTransmit(), uint64_t(Dsp56001::kSsiHighZ));
+        check("SSI TSR puis rien : sous-alimentation, TX réémis", d.ssiTransmit(), 0x1111);
+        check("SSI TSR puis rien : TUE posé", bit(d, TUE), 1);
+    }
+    {   // 7c. RE pris au début du mot (UM § 11.3.2.2.13 : effacé pendant la réception, « the
+        // remainder of the word will be shifted in and transferred »). Avant le 2026-12-05,
+        // RE était lu à la fin du mot : le mot était perdu.
+        Fresh f; Dsp56001& d = f.d;
+        load(d, {enc::movepImm(0x2c), 0x004000, enc::movepImm(0x2d), 0x002000,   // RE
+                 enc::movepImm(0x2d), 0x000000,                                  // 4 : RE à 0
+                 enc::movepReg(false, X1, RXTX),                                 // 6 : RX
+                 enc::jmp(7)});
+        d.step(); d.step();
+        d.ssiRxWordStart(true);
+        d.step();                                    // RE effacé pendant le mot
+        d.ssiRxFrameSync(true);
+        d.ssiReceive(0x1234);
+        check("SSI : RE effacé en cours de mot, le mot passe (RDF)", bit(d, RDF), 1);
+        d.step();
+        check("SSI : RE effacé en cours de mot, RX", d.reg(X1), 0x123400);
+        // Mot commencé RE à 0, RE posé pendant le mot : ne vaut qu'au mot d'après.
+        Fresh g; Dsp56001& e = g.d;
+        load(e, {enc::movepImm(0x2c), 0x004000, enc::movepImm(0x2d), 0x002000,
+                 enc::movepReg(false, X1, RXTX), enc::jmp(5)});
+        e.step();
+        e.ssiRxWordStart(true);
+        e.step();                                    // RE posé pendant le mot
+        e.ssiRxFrameSync(true);
+        e.ssiReceive(0x5555);
+        check("SSI : RE posé en cours de mot, ce mot ne passe pas", bit(e, RDF), 0);
+        e.ssiRxWordStart(true);
+        e.ssiRxFrameSync(true);
+        e.ssiReceive(0x6666);
+        e.step();
+        check("SSI : RE posé, le mot suivant passe", e.reg(X1), 0x666600);
     }
     {   // 8. Reprise d'état entre les deux moitiés de la séquence d'effacement de ROE.
         Fresh f; Dsp56001& d = f.d;

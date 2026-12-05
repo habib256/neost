@@ -128,8 +128,11 @@ struct Dsp56001::Core {
         uint32_t dspPlay_handshakeMode_frame;
         uint16_t tsrSlot;               // NeoST : TSR écrit, prochain créneau désactivé (v81)
         // NeoST (v85) : SSISR lu avec ROE (resp. TUE) posé, première moitié de la séquence
-        // d'effacement ; créneau en cours désactivé par TSR (registre à décalage « nul »).
-        uint16_t roeArmed, tueArmed, shiftTsr;
+        // d'effacement.
+        uint16_t roeArmed, tueArmed;
+        // NeoST (v86) : récepteur au début du mot en cours : 0 = début inconnu (horloge gatée),
+        // 1 = coupé, 2 = en service (RE échantillonné au début du mot, ssiRxWordStart).
+        uint16_t rxLatch;
     };
 
     // Tout l'état sérialisé. Les champs gardent les noms de dsp_core_t (Hatari).
@@ -200,6 +203,9 @@ struct Dsp56001::Core {
     // Sonde NEOST_F seulement (hors état, sans effet) : RE est tombé depuis le dernier mot
     // reçu par le SSI.
     bool reFellInWord = false;
+    // Sonde NEOST_F seulement (hors état, sans effet) : un autre registre du SSI a été lu ou
+    // écrit entre les deux moitiés de la séquence d'effacement de ROE (resp. TUE).
+    bool roeOther = false, tueOther = false;
     // Trace de mise au point (NEOST_DSP_TRACE=début[:nombre], en cycles DSP) : une ligne par
     // instruction sur stderr. Hors état.
     uint64_t traceFrom = ~uint64_t(0), traceLeft = 0;
@@ -280,6 +286,8 @@ struct Dsp56001::Core {
     void ssiIrq();
     uint32_t ssiReadSr();
     void ssiResetFlags();
+    void ssiRxWordStart(bool frame);
+    void ssiClearSeqAccess(uint32_t reg, bool write);
 
     // ---- Dsp56001Sci.cpp : SCI (UM § 11.2) ----
     static constexpr uint64_t kSciNever = ~uint64_t(0);

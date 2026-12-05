@@ -52,6 +52,15 @@ les limites dans [`docs/TT_BRINGUP.md`](docs/TT_BRINGUP.md) et
   début, les deux étages de la fin et le compteur tombent (f. 13, 14, 17). NeoST gardait PLAY,
   REPEAT et la fin latchée depuis le 2026-11-12, sans titre à l'appui. Mega STE inchangé, [F]
   (schéma rév. 2 : broche RESET du 68000 non suivie jusqu'à XRESET). Étalon `dmasnd_poll` OK.
+- **[F] du SSI relus au manuel** ([B] UM 1990, ch. 11.3, figures comprises) : RE est pris au
+  début du mot (§ 11.3.2.2.13 p. 11-80 : effacé pendant la réception, le mot finit et passe
+  dans RX ; le Crossbar signale chaque début de mot en flux continu) ; à la demande, un
+  créneau sans donnée n'émet rien (§ 11.3.7.4.1 p. 11-127/128, fig. 11-81 (a) : transmission
+  « data driven », sous-alimentation impossible ; NeoST réémettait TX) ; après un créneau TSR,
+  la sous-alimentation réémet TX (§ 11.3.2.3.5 « still present in the TX », § 11.3.2.3.13) :
+  [F] et sonde retirés. Restent [F], sondés : RE en handshake (horloge gatée, début non daté),
+  à la demande sous la synchro de la matrice (hors manuel), accès intercalé dans la séquence
+  d'effacement (`dsp.ssi_clear_sequence_interrupted`, nouvelle). Format d'état **v86**.
 
 ## 2026-12-05 — DSP56001 : erreurs du SSI d'après le manuel, rustine d'Hatari retirée
 

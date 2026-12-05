@@ -2443,6 +2443,12 @@ différentiel `tools/dsp_lockstep` (les écarts y sont neutralisés un par un).
   phase : il ne réarme pas l'attente de trame au front de TE (`dsp_core.c:909-910` @ 36a8acf0)
   et lève sa demande au créneau qui suit l'écriture de CRB, quel qu'il soit
   ([guide](FALCON_BRINGUP.md#dsp56001-dans-la-machine)).
+- **[DSP15] RE au début du mot, à la demande sans donnée** · [B] UM § 11.3.2.2.13 p. 11-80,
+  § 11.3.7.4.1 p. 11-127/128 — basse · 2026-12-05. RE effacé pendant la réception d'un mot :
+  le mot passe dans RX (NeoST prend RE au début du mot, `Crossbar::dspRecvStart`,
+  `Dsp56001::ssiRxWordStart`) ; Hatari (`dsp_core.c:763-777` @ 36a8acf0) lit RE à la fin et
+  met RX à 0. Mode à la demande sans donnée : rien n'est émis (STD en haute impédance) ;
+  Hatari réémet TX.
 
 ### Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc
 

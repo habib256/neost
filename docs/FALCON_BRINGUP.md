@@ -280,9 +280,16 @@ Horloges :
   1591/806) ; Lockup y est muet. 17 démos du corpus démarrent ainsi ; Obnoxious choisit sa voie
   par TFS (P:$0132). Selftest `testSsiStereoOrder`. L'étoile de Hmmm tourne avec un temps de
   décalage (empreinte de la trame 4200 relevée à nouveau).
-  [F] restants, avec leur sonde `NEOST_F` : RE relu à la fin du mot (`dsp.ssi_re_cleared_mid_word`),
-  mode à la demande sans donnée (`dsp.ssi_on_demand_no_data`), sous-alimentation après un
-  créneau TSR (`dsp.ssi_underrun_after_tsr`), séquence d'effacement interrompue par un autre accès.
+  Relu au manuel le 2026-12-05 : RE est pris au début du mot (§ 11.3.2.2.13 p. 11-80, « the
+  remainder of the word will be shifted in and transferred » ; le Crossbar signale chaque
+  début de mot en flux continu) ; à la demande, un créneau sans donnée laisse STD en haute
+  impédance (§ 11.3.7.4.1 p. 11-127/128 et fig. 11-81 (a) p. 11-130 : transmission « data
+  driven », pas de sous-alimentation) ; après un créneau TSR, une sous-alimentation réémet TX
+  (§ 11.3.2.3.5 « still present in the TX », § 11.3.2.3.13). [F] restants, avec leur sonde
+  `NEOST_F` : RE lu à la fin du mot en handshake DMA → DSP, horloge gatée sans début daté
+  (`dsp.ssi_re_cleared_mid_word`) ; mode à la demande avec la synchro d'émission tenue par la
+  matrice, hors manuel (`dsp.ssi_on_demand_no_data`) ; accès à un autre registre du SSI entre
+  les deux moitiés de la séquence d'effacement (`dsp.ssi_clear_sequence_interrupted`).
 - Handshake DMA → DSP à 32 MHz : mots décalés de deux bits ([D] Hatari, lecteur MPEG de
   nocrew) dès que la liaison est établie, et premier mot absorbé (2026-12-05, [C] Lockup :
   le premier mot lu est la durée de son morceau, `$582F`, soit `(w0 << 2) | (w1 >> 14)`).

@@ -367,6 +367,22 @@ void Crossbar::processSlot(unsigned domain, unsigned edge, int64_t date) {
     if (edge < dom_[domain].words && sourceClock(DspXmit) == c && edge < sourceWords(DspXmit)
         && sourceNeedsClock(DspXmit))
         dspXmitLoad(edge, date);
+    if (edge < dom_[domain].words) dspRecvStart(c, edge, date);
+}
+
+// Début du mot `slot` vers la réception du DSP, en flux continu : le SSI y échantillonne RE
+// ([B] DSP56000 UM 1990 § 11.3.2.2.13 p. 11-80 : un RE effacé pendant la réception laisse
+// finir et transférer le mot). Le handshake DMA → DSP (horloge gatée, [B] Toolkit
+// Hardware.29) n'a pas de début de mot daté : le SSI lit RE à la fin (cf.
+// Dsp56001::ssiRxWordStart).
+void Crossbar::dspRecvStart(Clock c, unsigned slot, int64_t date) {
+    if (!dsp_ || !dspRecvConnected()) return;
+    const Source s = destSource(DspRecv);
+    if (sourceClock(s) != c || !sourceNeedsClock(s)) return;
+    if ((s == DmaPlay && playHandshakeToDsp()) || slot >= sourceWords(s)) return;
+    if (s == DspXmit && recordHandshakeFromDsp()) return;
+    if (dspSync_) dspSync_(date);
+    dsp_->ssiRxWordStart(slot == 0);
 }
 
 // ---- Sources ---------------------------------------------------------------------------
