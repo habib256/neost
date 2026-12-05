@@ -1188,9 +1188,11 @@ async function main() {
       check(await waitLog(/TT-RAM: 48 MB/), 'drives: ?ttram=48m gives the TT a 48 MB third-party TT-RAM card');
       const sel48 = await cdp.ev(`[document.getElementById('ttRamSel').value,
         document.getElementById('ttRamSel').options.length]`);
-      check(JSON.stringify(sel48) === '["48m",10]', `drives: TT-RAM list keeps the URL's 48 MB as an extra entry (${JSON.stringify(sel48)})`);
+      check(JSON.stringify(sel48) === '["48m",8]', `drives: TT-RAM list keeps the URL's 48 MB as an extra entry (${JSON.stringify(sel48)})`);
       await loadPage(cdp, base, '?machine=tt&ttram=7m', {});
       check(await waitLog(/ttram=7m ignored/), 'drives: ?ttram=7m (not a multiple of 4) is refused and said');
+      await loadPage(cdp, base, '?machine=tt&ttram=512m', {});
+      check(await waitLog(/ttram=512m ignored/), 'drives: ?ttram=512m (above the 256 MB cap of the page) is refused and said');
       await loadPage(cdp, base, '?machine=tt&ttram=16m', {});
       const ui = await cdp.ev(`[document.getElementById('drivesBox').hidden,
         document.getElementById('ttRamSel').hidden, document.getElementById('ttRamSel').value]`);

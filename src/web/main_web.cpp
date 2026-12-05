@@ -1292,7 +1292,7 @@ int main(int argc, char** argv) {
     }, monBuf);
     const std::string monitor = monBuf;
 
-    // Carte de TT-RAM du TT : ?ttram=0|Nm, N multiple de 4 jusqu'à 1 024 — même grammaire que
+    // Carte de TT-RAM du TT : ?ttram=0|Nm, N multiple de 4 jusqu'à 256 ici — même grammaire que
     // neost.cfg, --tt-ram et le cœur libretro (parseTtRamMiB) : cartes d'Atari de 4 ou 16 Mio
     // ([B] TT030 Field Service Manual § 2.2.4), au-delà cartes de tiers (Machine::setTtRamSize).
     // Aucune par défaut comme le headless ; une valeur invalide est annoncée et ignorée.
@@ -1302,9 +1302,17 @@ int main(int argc, char** argv) {
         stringToUTF8(m, $0, 16);
     }, ttRamBuf);
     const std::string ttRamArg = ttRamBuf;
-    const int ttRamMiB = ttRamArg.empty() ? 0 : parseTtRamMiB(ttRamArg);
+    // [F] Plafond propre à la page : 256 Mio. Le tas wasm s'arrête à 2 Gio (plafond par défaut
+    //     d'Emscripten, seul -sALLOW_MEMORY_GROWTH est posé) et un état sauvegardé recopie toute
+    //     la TT-RAM dans un vecteur (Bus : ar.raw), sans rattrapage d'un bad_alloc ; à 1 024 Mio
+    //     la machine et un seul état dépasseraient le tas. Non mesuré au-delà de 48 Mio. Tranché
+    //     par : un état sauvegardé à chaque taille dans un navigateur, ou -sMAXIMUM_MEMORY=4GB.
+    constexpr int kWebTtRamMaxMiB = 256;
+    int ttRamMiB = ttRamArg.empty() ? 0 : parseTtRamMiB(ttRamArg);
+    if (ttRamMiB > kWebTtRamMaxMiB) ttRamMiB = -1;
     if (ttRamMiB < 0)
-        std::fprintf(stderr, "[web] ?ttram=%s ignored (0, or 4m to 1024m in steps of 4m)\n", ttRamArg.c_str());
+        std::fprintf(stderr, "[web] ?ttram=%s ignored (0, or 4m to %dm in steps of 4m)\n",
+                     ttRamArg.c_str(), kWebTtRamMaxMiB);
     const std::size_t ttRamBytes = ttRamMiB > 0 ? std::size_t(ttRamMiB) << 20 : 0;
 
     // ROM par défaut adaptée à la machine, et TOUTES libres — le bundle web est

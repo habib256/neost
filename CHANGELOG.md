@@ -26,8 +26,10 @@
 - **Audio In** : `cd_audio=audioin` relu et réécrit par `neost.cfg` et `--from-cfg`, entrée
   « Falcon Audio In (with the PSG) » dans la liste *CD audio* du GUI (vue au GUI réel) ;
   `run_cdrom.py` la juge (piste en phase : sinus quand l'ADC écoute le PSG, silence sur le micro).
-- **TT-RAM jusqu'à 1 024 Mio sur Android et le web**, grammaire `parseTtRamMiB` de `neost.cfg`
-  (`tt_fast_ram=`, `?ttram=`) ; `check_web_jspi.mjs` (drives, machines) tout vert.
+- **TT-RAM jusqu'à 1 024 Mio sur Android, 256 Mio sur le web**, grammaire `parseTtRamMiB` de
+  `neost.cfg` (`tt_fast_ram=`, `?ttram=`) ; `check_web_jspi.mjs` (drives, machines) tout vert.
+  La page s'arrête à 256 Mio ([F]) : le tas wasm plafonne à 2 Gio et un état sauvegardé recopie
+  toute la carte.
 - **Juge NetBSD du TT** : invites relevées à l'écran, marges portées à 300 trames au moins
   (1 000 après la lecture du ramdisk) ; il tape toujours à dates fixes.
 - **Banc des démos** : une capture à plus de 98 % d'une même couleur ne juge rien et fait
