@@ -2395,6 +2395,28 @@ l'épingle locale `36a8acf0`). Récit : `CHANGELOG.md`, 2026-12-04 ; ouvert : `T
   sonde de l'ADC du codec suivent la grille de CLK2 (`run_falcon_sound.py` la mesure à
   0,1 % près). [F] Broche SEL (23) du YM-3439 non suivie sur la f. 3.
 
+### Falcon à 68040 générique — `Cpu68k.cpp`, `Bus.hpp` ↔ `tos.c`, `cpu/memory.c`, `ioMemTabFalcon.c` @ `36a8acf0`
+
+Profil expérimental (`--falcon-cpu 68040`), comparé à `--cpulevel 4` ([guide](FALCON_BRINGUP.md#falcon-à-68040-générique-expérimental)).
+
+- **[F40-1] TOS 4.04 non patché** · voulu — Hatari réécrit TOS 4.0x en ROM pour le 68040
+  (`TP_FIX_040`, `src/tos.c:268-458`, table `509-721`, condition `792-795` : code de
+  démarrage injecté à `$E7B000`, `_CPU` forcé ; et `TP_ANTI_PMMU`, `658-659`, qui efface les
+  `PMOVE` quand sa MMU est coupée). NeoST ne patche pas la ROM : TOS 4.04
+  s'arrête en `$E0006A` sur le `PMOVE` du 68030 (ligne F, vecteur 11, double faute sur un
+  SSP de `$602E0404`), comme le ferait le même TOS sur un 68040 nu. EmuTOS 512k est la ROM du
+  profil. Ne pas copier ces patches.
+- **[F40-2] Même plan de 32 bits** · d'accord [D] — RAM rapide en `$01000000`, image
+  `$FFxxxxxx`, trou en erreur de bus (`src/cpu/memory.c:1743-1770,1833-1851`).
+- **[F40-3] Horloge insensible à `$FF8007` bit 0** · d'accord [D] — `ioMemTabFalcon.c:122-133`.
+- **[F40-4] Cookies d'EmuTOS 512k** · d'accord [D] — même jarre (12 entrées : `_CPU` 40,
+  `_FPU` `$00080000`, `_FRB`…), même `ramtop`/`ramvalid`, VBL 1500 contre trame 1500
+  (2026-12-05, `--ttram 16 --memsize 4 --fpu internal --mmu on --addr24 off`).
+- **[F40-5] Trame d'access error** · écart de Moira, pas d'Hatari — Moira empile le PC de
+  l'instruction fautive et la relance après `RTE`, y compris pour une faute d'écriture ; [B]
+  M68040UM p. 8-24 : « Stacked PC Points To Next Instruction ». WinUAE/Hatari empilent le PC
+  selon leur modèle de restart (non lu ici, [F]). À trancher par un 68040 réel.
+
 ### DSP56001 — écarts de `dsp_cpu.c`/`dsp_core.c` corrigés d'après le manuel
 
 Tous commentés dans `Dsp56001.cpp`/`Dsp56001Ops.cpp` avec la page du DSP56000/DSP56001

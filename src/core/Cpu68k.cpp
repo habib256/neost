@@ -10,6 +10,7 @@
 // =============================================================================
 #include <algorithm>
 #include "core/Cpu68k.hpp"
+#include "util/Unknowns.hpp"
 #include "util/Log.hpp"
 #include "core/Blitter.hpp"
 #include "core/Bus.hpp"
@@ -81,6 +82,11 @@ struct CpuState {
     std::unique_ptr<HeatExecState> heatExec;
     bool        megaSteAccessHit = false; // valeur choisie avant le cycle et la DMA
     bool        fpu68881     = false;     // TT/Falcon : MC68881 au lieu du MC68882 (setFpu68881)
+    FalconCpu   falconCpu    = FalconCpu::Mc68030;   // Falcon : processeur posé (setFalconCpu)
+    int         falcon040Mul = 2;                    // 68040 générique : 2 = 16 MHz, 4 = 32 MHz
+    // Vrai quand le modèle de Moira est un 68040 (LC compris) : la logique de la carte
+    // générique découpe les accès vers la carte mère (NeostMoira::card040Cycle).
+    bool        card040      = false;
     uint16_t    megaSteAccessValue = 0;
     bool        blitterRmw   = false;     // verrou transitoire TAS mémoire
     bool        blitterBusAccess = false;
@@ -356,11 +362,29 @@ public:
         // compatible MC68882 » ; le Field Service Manual (rév. B, plus tardif) décrit la 68882 de
         // série : défaut 68882, 68881 sur demande (setFpu68881). Moira les distingue par la
         // taille des cadres FSAVE (MC68881/MC68882 UM : 24/56 octets au repos).
-        const bool falconFpu = g_cur->bus->machine == MachineType::Falcon && g_cur->bus->fpu.present;
+        const bool falcon = g_cur->bus->machine == MachineType::Falcon;
+        const bool falconFpu = falcon && g_cur->bus->fpu.present;
         const auto coprocessor = g_cur->fpu68881 ? moira::CPModel::M68881 : moira::CPModel::M68882;
-        setCPModel(tt || falconFpu ? coprocessor : moira::CPModel::NONE);
-        setModel(machineHas68030(g_cur->bus->machine) ? moira::CPUModel::M68030 : moira::CPUModel::M68000);
+        // Falcon à 68040 générique (FalconCpu, expérimental). [B] M68040UM/AD Rév. 1 (1993),
+        // § 1 et annexe A : FPU intégrée au 68040, absente du 68LC040 ; pas d'interface
+        // coprocesseur (le support de la 68882 de la carte mère est sans objet : interface
+        // retirée avant le changement de modèle, ce qui laisse l'unité FP du LC040 à NONE).
+        const bool cpu040 = falcon && falconCpuIs040(g_cur->falconCpu);
+        setCPModel(cpu040 ? moira::CPModel::NONE
+                          : tt || falconFpu ? coprocessor : moira::CPModel::NONE);
+        setModel(cpu040 ? (g_cur->falconCpu == FalconCpu::Mc68LC040 ? moira::CPUModel::M68LC040
+                                                                    : moira::CPUModel::M68040)
+                        : machineHas68030(g_cur->bus->machine) ? moira::CPUModel::M68030
+                                                               : moira::CPUModel::M68000);
         g_cur->bus030 = machineHas68030(g_cur->bus->machine);
+        g_cur->card040 = cpu040;
+        // Caches du 68040 : NON modélisés (Moira, Moira.cpp:120-122 : « The CPU behaves like
+        // it had perfectly coherent caches »). CINV et CPUSH sont décodés et privilégiés, sans
+        // effet ; le CACR ne garde que DE (bit 31) et IE (bit 15), seuls bits définis ([B]
+        // M68040UM/AD Rév. 1 § 2.2.2.5 p. 2-8 et § 4.2, figure 4-4 p. 4-5). Ce qu'un logiciel observe est donc celui d'un
+        // cache toujours cohérent : un oubli de CPUSH avant un DMA, du code modifié sans
+        // CINV, une page copyback lue par le blitter marchent ici et pas sur le fer.
+        // [F] limite assumée, pas un modèle ; tranché par : un cache 040 émulé (TODO § 10).
         // [B] Atari TT030 Computer Field Service Manual C302483-001 rév. B, §2.2.1.
         // Le 68030 de production tourne à 32 MHz. L'ordonnanceur garde
         // son unité ST de 8 MHz ; le rapport ne décrit pas les états d'attente.
@@ -371,6 +395,13 @@ public:
         if (tt) mul = 4;
         if (g_cur->bus->machine == MachineType::Falcon)
             mul = (g_cur->bus->falconBusControl() & 1) ? 2 : 1;
+        // 68040 générique : horloge propre à la carte, 16 MHz par défaut (32 sur demande),
+        // insensible au bit 0 de $FF8007 (cf. setBusSpeed). [D] Hatari
+        // src/ioMemTabFalcon.c:122-133 @ 36a8acf0 ne change la fréquence qu'en 68030.
+        // [F] Fréquence d'une carte « générique » : aucune ; 16 MHz garde le rapport du
+        // Falcon. Tranché par : rien, c'est un choix de profil (les cartes réelles, AB040
+        // à 32/64 MHz [E], ne sont pas modélisées).
+        if (cpu040) mul = g_cur->falcon040Mul;
         if (mul != g_cur->cpuMul) {
             const auto busClock = busOfClock(getClock());
             g_cur->cpuMul = mul;
@@ -378,11 +409,27 @@ public:
         }
     }
 
+    // Prédicats de MODÈLE (et non de machine) : le Falcon peut porter un 68040.
+    // cpu32() : 68030 ou 68040 — bus d'adresses de 32 bits, SSW, trames de faute 68020+.
+    // is040() : 68040 ou 68LC040 — trame d'access error $7, MMU 040, pas de bus dynamique.
+    bool cpu32() const { return getModel() >= moira::CPUModel::M68030; }
+    bool is040() const { return getModel() >= moira::CPUModel::M68EC040; }
+    const char* modelName() const {
+        switch (getModel()) {
+            case moira::CPUModel::M68030:   return "68030";
+            case moira::CPUModel::M68LC040: return "68LC040";
+            case moira::CPUModel::M68040:   return "68040";
+            default:                        return "68000";
+        }
+    }
+
     void resetMachineCpu() {
         reset();
         // Moira a besoin des registres pré-instruction pour redémarrer après BERR.
-        // L'option globale est désactivée dans NeoST ; activer la capture pour le TT.
-        if (getModel() == moira::CPUModel::M68030) flags |= moira::State::SAVE_REGS;
+        // L'option globale est désactivée dans NeoST ; activer la capture pour le 68030
+        // et le 68040 : [B] M68040UM/AD Rév. 1 § 8.4.6.7, une faute d'accès se reprend
+        // par RTE, que Moira réalise en relançant l'instruction depuis cet instantané.
+        if (cpu32()) flags |= moira::State::SAVE_REGS;
     }
 
     // Une adresse non décodée déclenche une bus error : on lève l'exception
@@ -501,8 +548,7 @@ public:
     void willProcessFault(const moira::StackFrame& frame) override {
         g_cur->faultAddr = frame.addr;
         g_cur->faultPc = getPC0();
-        g_cur->faultWrite = getModel() == moira::CPUModel::M68030
-                          ? frame.write : !(frame.code & 0x10);
+        g_cur->faultWrite = cpu32() ? frame.write : !(frame.code & 0x10);
         g_cur->faultValid = true;
     }
     // Moira encadre la construction de la trame de groupe 0 par ces deux
@@ -547,8 +593,8 @@ public:
     // transfert. Sur les doubles fautes de Stardust, Pacemaker et Faster Atari,
     // Moira 6 garde en PC0 le MOVE.L qui écrit sur la pile.
     void didHaltCPU() override {
-        const bool tt = getModel() == moira::CPUModel::M68030;
-        const char* model = tt ? "68030" : "68000";
+        const bool tt = cpu32();
+        const char* model = modelName();
         if (g_cur->inReset) {
             neost::log::err(
                 "[cpu] %s halted: reset vector fetch failed (SSP/PC unreadable).\n", model);
@@ -598,11 +644,11 @@ public:
             neost::log::err("[cpu] bus error %s at address $%08X, PC=$%0*X\n",
                             write ? "writing" : "reading",
                             static_cast<unsigned>(addr),
-                            getModel() == moira::CPUModel::M68030 ? 8 : 6,
+                            cpu32() ? 8 : 6,
                             static_cast<unsigned>(getPC0() & g_cur->bus->addressMask()));
         // Le chemin mémoire de Moira complète la trame en fonction du mode
         // d'adressage et du mot fautif. Un appel extérieur (GEMDOS) saute ce chemin.
-        if (!external || getModel() == moira::CPUModel::M68030) throw moira::BusError(addr);
+        if (!external || cpu32()) throw moira::BusError(addr);
         moira::StackFrame f{};
         const moira::u16 ird = getIRD();
         // code = IR(15..5) | function-code(2..0) | bit4 R/W (1 = lecture sur 68000).
@@ -970,6 +1016,7 @@ public:
         }
     }
     void bus030Cycle(moira::u32 a, int bytes, bool write) const {
+        if (g_cur->card040) { card040Cycle(a, bytes); return; }
         CpuState& s = *g_cur;
         const bool fetch = !write && instrStreamRead();
         const uint8_t kind = write ? 2 : fetch ? 3 : 1;
@@ -993,6 +1040,60 @@ public:
         s.b030Stamp = getClock();
     }
 
+    // ---- 68040 générique du Falcon : logique de la carte (expérimental) ----
+    // Le 68040 n'a pas de dimensionnement dynamique du bus ([B] M68040UM § 7.2 p. 7-3) :
+    // une carte d'accélération place entre lui et le connecteur d'extension du Falcon
+    // (bus de 16 bits, AS/UDS/LDS/DTACK, [B] SG C303062-001 rév. L f. 7, J16/J20) une
+    // logique qui découpe chaque accès. Celle d'une carte réelle n'est pas publiée (CT60 :
+    // CPLD sans sources ; AB040 : aucun document). Modèle GÉNÉRIQUE, sans prétention au
+    // cycle :
+    // [F] RAM rapide ($01000000+) : un cycle de 32 bits au temps de table de Moira, sans
+    //     attente. [F] Carte mère : chaque cycle de 16 bits (ou d'un octet) dure ce que dure
+    //     le même cycle au 68030 du Falcon (bus030Clocks, 4 horloges de 16 MHz), un mot long
+    //     en prend deux ([B] CT60 Hardware Guide Rév. 5.2 et dessin ABE-F30access, R7b de
+    //     ttf-notes/r9 : un long vers une zone de 16 bits = deux cycles AS) ; le 68040 à
+    //     32 MHz attend le double d'horloges. Les deux horloges du transfert que la table
+    //     de Moira compte déjà sont déduites. Tranché par : rien de public pour une carte
+    //     générique ; pour une carte réelle, ses équations ou un chronogramme
+    //     (Stram16.gif de la CT60, [A], non lu). Sonde : NEOST_F("cpu.card040.motherboard_cycle").
+    // Le port hôte du DSP (8 bits) garde son coût propre (dspHostCycles) octet par octet.
+    void card040Cycle(moira::u32 a, int bytes) const {
+        if (bus030Region(a) == Bus030Region::TtRam) return;
+        const int halves = bytes == 4 ? 2 : 1;
+        const int perHalf = g_cur->falcon040Mul == 4 ? 8 : 4;
+        const int extra = perHalf * halves - 2;
+        NEOST_F("cpu.card040.motherboard_cycle");
+        if (extra > 0) const_cast<NeostMoira*>(this)->sync(extra);
+    }
+    moira::u32 read32Card040(moira::u32 addr) const {
+        if (g_cur->bus->busFaultN(addr, 4, false) && faultOrHalt(addr, false, false, 4)) return 0;
+        if (falconDspHost(addr)) {
+            moira::u32 v = 0;
+            for (int i = 0; i < 4; ++i) v = (v << 8) | readDspHost8(addr + moira::u32(i));
+            latchDb(moira::u16(v));
+            return v;
+        }
+        card040Cycle(addr, 4);
+        const auto value = g_cur->bus->read32(addr);
+        latchDb(moira::u16(value));
+        udsDone(addr, 2); udsDone(addr + 2, 2);
+        return value;
+    }
+    void write32Card040(moira::u32 addr, moira::u32 value) const {
+        if (g_cur->bus->busFaultN(addr, 4, true) && faultOrHalt(addr, true, false, 4)) return;
+        latchDb(moira::u16(value));
+        if (falconDspHost(addr)) {
+            for (int i = 0; i < 4; ++i) {
+                const moira::u32 a = addr + moira::u32(i);
+                dspHostCycles(a, 1); g_cur->bus->write8(a, moira::u8(value >> (24 - 8 * i))); dspHostDone(a, 1);
+            }
+            return;
+        }
+        card040Cycle(addr, 4);
+        g_cur->bus->write32(addr, value);
+        udsDone(addr, 2); udsDone(addr + 2, 2);
+    }
+
     moira::u8 readDspHost8(moira::u32 a) const { dspHostCycles(a, 1); const moira::u8 v = g_cur->bus->read8(a); dspHostDone(a, 1); return v; }
     moira::u16 readDspHost16(moira::u32 a) const { dspHostCycles(a, 2); const moira::u16 v = g_cur->bus->read16(a); dspHostDone(a, 2); return v; }
 
@@ -1001,6 +1102,7 @@ public:
     void write8 (moira::u32 a, moira::u8  v) const override { if (g_cur->bus->busFaultN(a, 1, true)) { if (faultOrHalt(a, true, false, 1)) return; } latchDb8(v); if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) { writeMste16Mhz(a, 1, v); udsDone(a, 1); return; } if (falconDspHost(a)) { dspHostCycles(a, 1); g_cur->bus->write8(a, v); dspHostDone(a, 1); } else { if (g_cur->bus030) bus030Cycle(a, 1, true); g_cur->bus->write8(a, v); } udsDone(a, 1); }
     void write16(moira::u32 a, moira::u16 v) const override { if (g_cur->bus->busFaultN(a, 2, true)) { if (faultOrHalt(a, true, false, 2)) return; } latchDb(v); if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) { writeMste16Mhz(a, 2, v); udsDone(a, 2); return; } if (falconDspHost(a)) { dspHostCycles(a, 2); g_cur->bus->write16(a, v); dspHostDone(a, 2); } else { if (g_cur->bus030) bus030Cycle(a, 2, true); g_cur->bus->write16(a, v); } udsDone(a, 2); }
     moira::u32 read32(moira::u32 addr) const override {
+        if (g_cur->card040) return read32Card040(addr);
         if (getModel() == moira::CPUModel::M68030) {
             if (g_cur->bus->busFaultN(addr, 4, false) && faultOrHalt(addr, false, false, 4)) return 0;
             // dsack() rend un port de 8 bits pour le DSP : Moira n'y fait pas de cycle long.
@@ -1013,6 +1115,7 @@ public:
         return (hi << 16) | read16(addr + 2);
     }
     void write32(moira::u32 addr, moira::u32 value) const override {
+        if (g_cur->card040) { write32Card040(addr, value); return; }
         if (getModel() == moira::CPUModel::M68030) {
             if (g_cur->bus->busFaultN(addr, 4, true) && faultOrHalt(addr, true, false, 4)) return;
             latchDb(moira::u16(value));
@@ -1025,6 +1128,11 @@ public:
     }
 
     moira::u8 dsack(moira::u32 addr) const override {
+        // [B] M68040UM/AD Rév. 1 (1993), § 7.2 p. 7-3 : « Unlike the MC68020 and MC68030
+        //     processors, the M68040 does not support dynamic bus sizing ». Le 68040 voit
+        //     un port de 32 bits partout ; la logique de la carte générique découpe vers
+        //     le bus de 16 bits de la carte mère (read32Card040, card040Cycle).
+        if (g_cur->card040) return moira::DSACK_32;
         const auto& bus = *g_cur->bus;
         if (bus.machine == MachineType::Tt) {
             addr = bus.normalizeAddress(addr);
@@ -1137,22 +1245,9 @@ public:
 
     void flush030Caches() { iCache.flush(); dCache.flush(); }
 
-    void serialize030(StateArchive& ar) {
-        ar(budget.penalty); ar(budget.accumulated); ar(budget.stalled);
-        ar.check(budget.stalled >= 0 && budget.stalled < 4 && budget.accumulated <= 1 &&
-                 budget.accumulated >= -1024, "68030 cycle budget");
-        iCache.serializeStorage(ar);
-        dCache.serializeStorage(ar);
-
-        auto& m = mmu.mmu030;
-        ar(m.crp); ar(m.srp); ar(m.tc); ar(m.tt0); ar(m.tt1); ar(m.mmusr);
-        ar.check(m.isEnabled() == bool(flags & moira::State::MMU), "68030 MMU enable");
-        for (auto& e : m.atc) {
-            ar(e.logical); ar(e.physical); ar(e.fc); ar(e.valid); ar(e.busError);
-            ar(e.wp); ar(e.modified); ar(e.ci); ar(e.history);
-            ar.check(e.fc < 8, "68030 ATC function code");
-        }
-
+    // Registres et environnement de l'unité FP (68882 du 68030, FPU intégrée du 68040),
+    // dans l'ordre du format v69-v84 du 68030.
+    void serializeFpu(StateArchive& ar) {
         for (auto& fp : fpu.fpr) {
             auto exp = fp.signExp();
             auto mantissa = fp.mantissa();
@@ -1175,6 +1270,43 @@ public:
             env.setPrecision(prec); env.setRoundingMode(mode); env.setLimitsExponent(limits);
             env.clearFlags(); env.raiseFlags(exceptions);
         }
+    }
+
+    // v88 : 68040 générique du Falcon. MMU du 68040 (registres et deux ATC de 64 entrées),
+    // FPU intégrée et instruction laissée au FPSP (trame UNIMP de FSAVE). Pas de cache
+    // (non émulés par Moira), pas de `restart` ni de `dataCycle` : Moira reprend une faute
+    // du 68040 en restaurant les registres avant de bâtir la trame (processException).
+    void serialize040(StateArchive& ar) {
+        auto& m = mmu.mmu040;
+        ar(m.urp); ar(m.srp); ar(m.tc); ar(m.itt0); ar(m.itt1); ar(m.dtt0); ar(m.dtt1); ar(m.mmusr);
+        ar.check(m.isEnabled() == bool(flags & moira::State::MMU), "68040 MMU enable");
+        for (auto* atc : { m.iatc, m.datc })
+            for (int i = 0; i < moira::ATC040_ENTRIES; ++i) {
+                auto& e = atc[i];
+                ar(e.logical); ar(e.physical); ar(e.super); ar(e.valid); ar(e.status); ar(e.history);
+            }
+        serializeFpu(ar);
+        ar(fpu.unimp.valid);
+        for (auto& w : fpu.unimp.frame) ar(w);
+    }
+
+    void serialize030(StateArchive& ar) {
+        ar(budget.penalty); ar(budget.accumulated); ar(budget.stalled);
+        ar.check(budget.stalled >= 0 && budget.stalled < 4 && budget.accumulated <= 1 &&
+                 budget.accumulated >= -1024, "68030 cycle budget");
+        iCache.serializeStorage(ar);
+        dCache.serializeStorage(ar);
+
+        auto& m = mmu.mmu030;
+        ar(m.crp); ar(m.srp); ar(m.tc); ar(m.tt0); ar(m.tt1); ar(m.mmusr);
+        ar.check(m.isEnabled() == bool(flags & moira::State::MMU), "68030 MMU enable");
+        for (auto& e : m.atc) {
+            ar(e.logical); ar(e.physical); ar(e.fc); ar(e.valid); ar(e.busError);
+            ar(e.wp); ar(e.modified); ar(e.ci); ar(e.history);
+            ar.check(e.fc < 8, "68030 ATC function code");
+        }
+
+        serializeFpu(ar);
 
         // Une sauvegarde au milieu du gestionnaire BERR doit permettre le RTE.
         ar(restart.valid);
@@ -1239,13 +1371,11 @@ public:
         flags = (saved & ~hostFlags) | host;
         constexpr int cpuFlags = moira::State::HALTED | moira::State::STOPPED | moira::State::TRACING
                                | moira::State::TRACE_EXC | moira::State::CHECK_IRQ;
-        const bool cpu030 = getModel() == moira::CPUModel::M68030;
-        const int allowed = cpuFlags | hostFlags | (cpu030 ? moira::State::SAVE_REGS | moira::State::MMU : 0);
+        const int allowed = cpuFlags | hostFlags | (cpu32() ? moira::State::SAVE_REGS | moira::State::MMU : 0);
         ar.check(!(flags & ~allowed), "Moira flags outside CPU model");
-        if (cpu030) {
-            ar.check(flags & moira::State::SAVE_REGS, "68030 instruction restart disabled");
-            serialize030(ar);
-        }
+        if (cpu32()) ar.check(flags & moira::State::SAVE_REGS, "68030/68040 instruction restart disabled");
+        if (is040()) serialize040(ar);
+        else if (cpu32()) serialize030(ar);
         // Les sauvegardes se prennent entre instructions. Moira vérifie ces
         // trois relations avant le prochain dispatch (Moira::execute).
         ar.check(reg.pc == reg.pc0 + 2, "Moira::PC incohérent avec la prélecture");
@@ -1276,9 +1406,10 @@ public:
         if (dasmPatchAddr_ != kNoDasmPatch &&
             g_cur->bus->normalizeAddress(a) == g_cur->bus->normalizeAddress(dasmPatchAddr_))
             return dasmPatchWord_;
-        if (dasmLogical_ && !dasmWalking_ && getModel() == moira::CPUModel::M68030) {
+        if (dasmLogical_ && !dasmWalking_ && cpu32()) {
             dasmWalking_ = true;
-            const auto p = mmu.mmu030.peek(a, reg.sr.s ? moira::FC::SUPERVISOR_PROG : moira::FC::USER_PROG, false);
+            // MMU::peek choisit la PMMU du 68030 ou la MMU du 68040 (sans effet de bord).
+            const auto p = mmu.peek(a, reg.sr.s ? moira::FC::SUPERVISOR_PROG : moira::FC::USER_PROG, false);
             dasmWalking_ = false;
             if (!p) return 0;
             a = *p;
@@ -1412,7 +1543,7 @@ public:
     // l'empilement de trame (MoiraExceptions_cpp.h:508) → latence d'entrée PURE,
     // le timing des instructions reste intact.
     void willInterrupt(moira::u8 level) override {
-        if (getModel() == moira::CPUModel::M68030) return;
+        if (cpu32()) return;
         static const bool blitDiag = std::getenv("NEOST_BLIT_START_DIAG") != nullptr;
         if (blitDiag)
             neost::log::err("[BLIRQ] entry level=%u clock=%lld\n", unsigned(level),
@@ -2167,14 +2298,16 @@ bool Cpu68k::watchRangeHit(uint32_t& lo, uint32_t& hi, uint8_t& kind, uint8_t* a
 void Cpu68k::serialize(StateArchive& ar) {
     state_->moira->serializeState(ar);
     ar(state_->cpuMul);
-    // state_->cpuMul ∈ {1 (8 MHz), 2 (16 MHz Mega STE)} : sélecteur de conversion horloge
-    // bus↔CPU (busOfClock/cpuClockForBus) ET multiplicateur des wait-states
+    // state_->cpuMul convertit entre les horloges bus et CPU (busOfClock/cpuClockForBus)
+    // et multiplie les wait-states
     // (addBusWaitCycles : n * state_->cpuMul, Cpu68k.cpp:736). Forgé énorme → débordement /
     // bond d'horloge Moira. On rejette toute autre valeur (rejoue le backup), comme
     // cpl_/lpf_/now_.
     const bool tt = state_->bus->machine == MachineType::Tt;
-    ar.check(tt ? state_->cpuMul == 4 : (state_->cpuMul == 1 || state_->cpuMul == 2),
-             "CPU multiplier disagrees with machine");
+    const bool mulOk = state_->card040 ? state_->cpuMul == state_->falcon040Mul
+                   : tt              ? state_->cpuMul == 4
+                                     : state_->cpuMul == 1 || state_->cpuMul == 2;
+    ar.check(mulOk, "CPU multiplier disagrees with machine");
     // Seuils NEOST_IPLFETCH : ré-dérivés de la configuration du processus courant (le
     // fichier n'a pas autorité, cf. serializeState).
     if (ar.loading() && ar.ok())
@@ -2210,6 +2343,14 @@ int64_t Cpu68k::cyclesIntoInstr() const {
 void Cpu68k::flush030Caches() { state_->moira->flush030Caches(); }
 
 void Cpu68k::setFpu68881(bool mc68881) { state_->fpu68881 = mc68881; }
+void Cpu68k::setFalconCpu(FalconCpu c, int mhz) {
+    state_->falconCpu = c;
+    state_->falcon040Mul = mhz == 32 ? 4 : 2;
+}
+FalconCpu Cpu68k::falconCpu() const { return state_->falconCpu; }
+int Cpu68k::falconCpuMhz() const { return state_->falcon040Mul == 4 ? 32 : 16; }
+bool Cpu68k::is040() const { return state_->moira->is040(); }
+const char* Cpu68k::modelName() const { return state_->moira->modelName(); }
 bool Cpu68k::fpu68881() const { return state_->fpu68881; }
 
 void Cpu68k::setMegaSteSpeed(bool sixteenMhz) {
@@ -2218,6 +2359,9 @@ void Cpu68k::setMegaSteSpeed(bool sixteenMhz) {
 }
 
 void Cpu68k::setBusSpeed(bool sixteenMhz) {
+    // Le 68040 générique a son horloge propre : $FF8007 bit 0 ne le touche pas (cf.
+    // selectMachineModel). Le registre reste lu et écrit comme sur le Falcon.
+    if (state_->card040) return;
     const int mul = sixteenMhz ? 2 : 1;
     if (mul == state_->cpuMul) return;
     const int64_t c = static_cast<int64_t>(state_->moira->getClock());
@@ -2496,9 +2640,9 @@ int Cpu68k::atcLines(AtcLine* out, int max) const {
 
 bool Cpu68k::translate(uint32_t logical, uint8_t fc, bool write, uint32_t& physical) const {
     const auto& m = *state_->moira;
-    if (m.getModel() != moira::CPUModel::M68030) { physical = logical; return true; }
+    if (m.getModel() < moira::CPUModel::M68030) { physical = logical; return true; }
     activate();   // le parcours des tables lit les descripteurs par read16Dasm (g_cur)
-    const auto p = m.mmu.mmu030.peek(logical, fc, write);
+    const auto p = m.mmu.peek(logical, fc, write);   // PMMU 030 ou MMU 040
     if (!p) return false;
     physical = *p;
     return true;

@@ -6353,8 +6353,58 @@ static void testDebuggerSymbols() {
     fs::remove(dir);
 }
 
+
+// Falcon à 68040 générique (expérimental) : grammaire, garde de Machine, plan de 32 bits.
+// [interne] grammaire et garde ; plan mémoire : [D] Hatari src/cpu/memory.c:1743-1770 et
+// 1833-1851 @ 36a8acf0 (TT-RAM en $01000000, image $FFxxxxxx, trou en erreur de bus).
+static void testFalcon040Profile() {
+    using namespace neost::appconfig;
+    FalconCpu c = FalconCpu::Mc68030;
+    checkBool("falcon_cpu : 68040 reconnu", parseFalconCpu("68040", c) && c == FalconCpu::Mc68040, true);
+    checkBool("falcon_cpu : 68lc040 reconnu", parseFalconCpu("68lc040", c) && c == FalconCpu::Mc68LC040, true);
+    checkBool("falcon_cpu : 68060 refusé", parseFalconCpu("68060", c), false);
+    for (const char* v : { "68030", "68040", "68lc040" }) {
+        Config cfg;
+        cfg.falconCpu = v; cfg.falconCpuMhz = 32;
+        std::ostringstream out;
+        writeConfigKeys(out, cfg, true);
+        std::istringstream saved(out.str());
+        Config back;
+        std::string line;
+        while (std::getline(saved, line)) parseConfigLine(back, line);
+        char what[64];
+        std::snprintf(what, sizeof what, "cfg : falcon_cpu=%s relu, 32 MHz", v);
+        checkBool(what, back.falconCpu == v && back.falconCpuMhz == 32, true);
+    }
+    {
+        Config odd;
+        parseConfigLine(odd, "falcon_cpu=68060");
+        checkStr("cfg : falcon_cpu=68060 refusé → 68030", odd.falconCpu, "68030");
+    }
+    Machine st(1u << 20, CpuCore::Moira, MachineType::St);
+    checkBool("68040 refusé hors Falcon", st.setFalconCpu(FalconCpu::Mc68040), false);
+    checkBool("RAM rapide refusée au Falcon à 68030",
+              [] { Machine f(4u << 20, CpuCore::Moira, MachineType::Falcon);
+                   return f.setTtRamSize(16u << 20); }(), false);
+    Machine f(4u << 20, CpuCore::Moira, MachineType::Falcon);
+    checkBool("Falcon : 68040 accepté", f.setFalconCpu(FalconCpu::Mc68040), true);
+    checkBool("Falcon à 68040 : RAM rapide de 16 Mio", f.setTtRamSize(16u << 20), true);
+    checkHex("Falcon à 68040 : masque de 32 bits", f.bus.addressMask(), 0xFFFFFFFFu);
+    checkHex("Falcon à 68040 : image $FF001000", f.bus.normalizeAddress(0xFF001000u), 0x1000u);
+    checkHex("Falcon à 68040 : $01000000 inchangé", f.bus.normalizeAddress(0x01000000u), 0x01000000u);
+    checkBool("Falcon à 68040 : RAM rapide sans faute", f.bus.busFault(0x01FFFFFCu), false);
+    checkBool("Falcon à 68040 : fin de RAM rapide en faute", f.bus.busFault(0x02000000u), true);
+    checkBool("Falcon à 68040 : trou de 32 bits en faute", f.bus.busFault(0x40000000u), true);
+    f.bus.write32(0x01000010u, 0x12345678u);
+    checkHex("Falcon à 68040 : RAM rapide relue", f.bus.read32(0x01000010u), 0x12345678u);
+    checkBool("retour au 68030", f.setFalconCpu(FalconCpu::Mc68030), true);
+    checkHex("Falcon à 68030 : masque de 24 bits", f.bus.addressMask(), 0x00FFFFFFu);
+    checkBool("Falcon à 68030 : RAM rapide retirée", f.bus.ttRam.empty(), true);
+}
+
 int main() {
     testDebuggerSymbols();
+    testFalcon040Profile();
     testCrc32Paths();
     testCompDisks();
     testDongleTable();

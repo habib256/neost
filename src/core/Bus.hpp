@@ -111,11 +111,28 @@ public:
     static constexpr uint32_t kTtRamBase = 0x01000000u;
     // Falcon030 : 24 bits. [B] SG C303062-001 schéma rév. L (8/06/93, SHA-256 05c2d222…) f. 12 (p. PDF 166) : A31-A24
     //     (br. 23-32) du 68030 U55 non reliés ; seuls ADDR0-23 vont sur la carte.
-    uint32_t addressMask() const { return machine == MachineType::Tt ? 0xFFFFFFFFu : stmap::ADDR_MASK; }
+    uint32_t addressMask() const { return wide32() ? 0xFFFFFFFFu : stmap::ADDR_MASK; }
+    // Espace d'adresses de 32 bits vu du processeur, avec RAM rapide (« TT-RAM ») en
+    // $01000000 : le TT030, et le Falcon à 68040 générique (setFalcon040, expérimental).
+    // Falcon à 68040 : la carte mère (24 bits) reste en $00xxxxxx et en image $FFxxxxxx,
+    // la RAM rapide en $01000000+, le reste en erreur de bus, la forme du TT.
+    //   [D] Hatari src/cpu/memory.c:1743-1770 et 1833-1851 @ 36a8acf0 : en 32 bits, TT-RAM
+    //   en $01000000, $01000000-$7FFFFFFF en erreur de bus hors TT-RAM, $00xxxxxx recopié
+    //   en $FFxxxxxx, pour le TT comme pour le Falcon.
+    //   [B] R. Czuba, CT60 Hardware Guide Rév. 5.2 (2004, SHA-256 fbc6dfac…, R1 de
+    //   ttf-notes/r9) : sur une carte réelle (68060), carte mère en $00000000 et en image
+    //   $FF000000 « FALCON 24-Bit SHADOW », SDRAM en $01000000.
+    //   [F] Le reste de l'espace d'une carte « générique » (E/S propres, slot) : rien,
+    //   erreur de bus. Tranché par : la carte qu'on voudrait modéliser.
+    bool wide32() const {
+        return machine == MachineType::Tt || (falcon040_ && machine == MachineType::Falcon);
+    }
+    void setFalcon040(bool on) { falcon040_ = on; ioFaultBuilt_ = false; }
+    bool falcon040() const { return falcon040_ && machine == MachineType::Falcon; }
     // [B] Atari TT030 Hardware Reference Manual, juin 1990, §V :
     // « ST Compatible Image » est décodée aux bases $00000000 et $FF000000.
     uint32_t normalizeAddress(uint32_t addr) const {
-        if (machine != MachineType::Tt || addr >= 0xFF000000u) return addr & stmap::ADDR_MASK;
+        if (!wide32() || addr >= 0xFF000000u) return addr & stmap::ADDR_MASK;
         return addr;
     }
     uint32_t stRamWindowEnd() const {
@@ -399,7 +416,7 @@ public:
             if (last >= addr) {
                 const uint32_t stEnd = std::min<uint32_t>(uint32_t(ram.size()), stRamWindowEnd());
                 if (addr >= stmap::VECTORS_END && last < stEnd) return false;
-                if (machine == MachineType::Tt && addr >= kTtRamBase && last - kTtRamBase < ttRam.size())
+                if (wide32() && addr >= kTtRamBase && last - kTtRamBase < ttRam.size())
                     return false;
                 if (!write && addr >= romBase && last < romBase + romWindowSize()) return false;
             }
@@ -803,6 +820,7 @@ private:
     std::array<uint8_t, 512> ttPalette_{};
     std::array<uint8_t, 2> ttVideoMode_{};
     bool ttHdFloppy_ = true; // Caractéristique de la machine, conservée au reset.
+    bool falcon040_ = false; // Falcon à 68040 générique : espace de 32 bits (wide32), configuration.
     uint8_t readTtSccDma(uint32_t addr);
     void writeTtSccDma(uint32_t addr, uint8_t value);
     void syncTtSccDmaIrq();

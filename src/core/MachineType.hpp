@@ -20,8 +20,35 @@
 
 enum class MachineType { St, MegaSt, Ste, MegaSte, Tt, Falcon };
 
+// Famille TT/Falcon (carte mère prévue pour un 68030). Prédicat de CARTE, pas de
+// processeur : le Falcon peut porter un 68040 générique (FalconCpu), qui garde la carte
+// mère du Falcon. Les choix propres au processeur se font sur son modèle (Cpu68k).
 inline bool machineHas68030(MachineType t) {
     return t == MachineType::Tt || t == MachineType::Falcon;
+}
+
+// --- Processeur du profil Falcon ------------------------------------------------
+// 68030 d'origine, ou 68040 / 68LC040 « générique », EXPÉRIMENTAL, hors défaut : un
+// processeur nu à la place du 68030, avec de la RAM rapide en $01000000, comme
+// l'option --cpulevel 4 d'Hatari. Ce n'est NI une Afterburner040 (aucune documentation
+// technique publique) NI une CT60 (68060, hors périmètre) : aucun registre, aucune ROM,
+// aucun minutage de carte réelle n'est modélisé (docs/FALCON_BRINGUP.md § Falcon à 68040).
+enum class FalconCpu : uint8_t { Mc68030 = 0, Mc68040 = 1, Mc68LC040 = 2 };
+inline bool falconCpuIs040(FalconCpu c) { return c != FalconCpu::Mc68030; }
+inline const char* falconCpuName(FalconCpu c) {
+    switch (c) {
+        case FalconCpu::Mc68030:   return "68030";
+        case FalconCpu::Mc68040:   return "68040";
+        case FalconCpu::Mc68LC040: return "68lc040";
+    }
+    return "68030";
+}
+// Grammaire commune à --falcon-cpu et à la clé falcon_cpu= de neost.cfg. Faux si inconnu.
+inline bool parseFalconCpu(const std::string& s, FalconCpu& out) {
+    if (s == "68030")   { out = FalconCpu::Mc68030;   return true; }
+    if (s == "68040")   { out = FalconCpu::Mc68040;   return true; }
+    if (s == "68lc040" || s == "68LC040") { out = FalconCpu::Mc68LC040; return true; }
+    return false;
 }
 
 inline const char* machineName(MachineType t) {

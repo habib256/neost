@@ -143,6 +143,20 @@ de FPU au cœur, ou céder la place à celui de POM68K : décision au TODO § 9.
 | src/io/Acsi.hpp:1-14 | jeu de commandes SCSI réutilisable ; le DMA appartient au `Fdc` | local (NCR 5380 et IDE à ajouter) |
 | src/io/GemdosHd.cpp:1601 | `memtop` connaît déjà la TT-RAM ($436 sous $1000000, $5A4 au-delà) | déjà prêt |
 
+## 7. Le 68040 générique du Falcon (2026-12-05)
+
+Le profil expérimental `--falcon-cpu 68040` ([guide](FALCON_BRINGUP.md#falcon-à-68040-générique-expérimental))
+remet en cause trois hypothèses « TT/Falcon = 68030 ». Ce qui a changé :
+
+| Hypothèse | Où | Traitement |
+|---|---|---|
+| « 24 ou 32 bits selon `MachineType::Tt` » | `Bus::addressMask`, `normalizeAddress`, branches TT-RAM de `Bus.cpp`, raccourci de `busFaultN` | `Bus::wide32()` : TT, ou Falcon à 68040. Les E/S propres au TT gardent leur test de profil |
+| « 68030 = `getModel() == M68030` » | `Cpu68k.cpp` (faute externe, nom au halt, trace des fautes, `willInterrupt`, désassemblage logique, `translate`, état) | prédicats de modèle `cpu32()` (68030 ou 68040) et `is040()` ; `read32`/`write32`/`dsack` du 68040 par la logique de carte |
+| « `machineHas68030` décrit le processeur » | 18 fichiers | gardé, relu comme prédicat de CARTE (famille TT/Falcon) ; commentaire dans `MachineType.hpp` |
+
+Restent propres au 68030, sans vue 040 : `Cpu68k::regs030`, `atcLines` (débogueur, GUI et
+`--inspect-at`), les vues de la PMMU. Le 68040 y apparaît comme « pas un 68030 ».
+
 ## Chiffrage
 
 | Catégorie | Entrées | Structurel |

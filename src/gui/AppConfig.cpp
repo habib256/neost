@@ -391,6 +391,17 @@ void parseConfigLine(Config& c, std::string line) {
     }
     else if (line.rfind("fpu=", 0)  == 0) c.fpu  = (line.substr(4) == "1");
     else if (line.rfind("fpu_model=", 0) == 0) c.fpuModel = line.substr(10) == "68881" ? "68881" : "68882";
+    else if (line.rfind("falcon_cpu=", 0) == 0) {
+        FalconCpu fc;
+        const auto v = line.substr(11);
+        if (parseFalconCpu(v, fc)) c.falconCpu = falconCpuName(fc);
+        else {
+            neost::log::err("[config] unknown falcon_cpu \"%s\" → 68030 (valid: 68030, 68040, 68lc040)\n",
+                            v.c_str());
+            c.falconCpu = "68030";
+        }
+    }
+    else if (line.rfind("falcon_cpu_mhz=", 0) == 0) c.falconCpuMhz = line.substr(15) == "32" ? 32 : 16;
     else if (line.rfind("falcon_monitor=", 0) == 0) {
         const auto v = line.substr(15);
         c.falconMonitor = (v == "rgb" || v == "tv") ? v : "vga";
@@ -553,6 +564,8 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
       << "\ntt_floppy=" << (w.ttFloppyDd ? "dd" : "hd")
       << "\nfpu=" << (w.fpu ? 1 : 0)
       << "\nfpu_model=" << (w.fpuModel == "68881" ? "68881" : "68882")
+      << "\nfalcon_cpu=" << oneLine(w.falconCpu)
+      << "\nfalcon_cpu_mhz=" << (w.falconCpuMhz == 32 ? 32 : 16)
       << "\nfalcon_monitor=" << oneLine(w.falconMonitor)
       << "\nfalcon_output=" << oneLine(w.falconOutput)
       << "\ntt_output=" << oneLine(w.ttOutput)

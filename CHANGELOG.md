@@ -18,6 +18,27 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-05 — Falcon030 à 68040 générique, expérimental
+
+`--falcon-cpu 68040|68lc040` (et `falcon_cpu=` de `neost.cfg`) pose un 68040 nu à la place du
+68030, comme `--cpulevel 4` d'Hatari. **Ni Afterburner040 ni CT60** : aucun registre, aucune ROM,
+aucun minutage de carte réelle ([guide](docs/FALCON_BRINGUP.md#falcon-à-68040-générique-expérimental)).
+
+- **Processeur et bus** : 68040 ou 68LC040 de Moira, horloge fixe de 16 MHz (32 sur demande) ;
+  DSACK 32 bits partout ([B] M68040UM/AD Rév. 1 § 7.2 p. 7-3), la « carte » découpe vers le bus
+  de 16 bits du Falcon, durées [F]. Prédicats de modèle (`cpu32`, `is040`) au lieu des tests du
+  68030 dans l'adaptateur.
+- **Mémoire** : espace de 32 bits (`Bus::wide32`), RAM rapide en `$01000000` (`--tt-ram`),
+  carte mère aussi en `$FFxxxxxx`, erreur de bus ailleurs ([D] Hatari, [B] guide CT60).
+- **Exceptions, MMU, FPU** : trame d'access error `$7` reprise par relance, fautes de page
+  reprises, FSIN au vecteur 11. Aucun patch de Moira. Caches absents, écrits en [F].
+- **État v88** : processeur, fréquence, taille de la RAM
+  rapide, MMU 040 et FPU. Un état du Falcon à 68030 garde ses octets de configuration.
+- **Mesures** : EmuTOS 512k atteint le bureau, `_CPU` = 40, jarre à cookies identique à celle
+  d'Hatari ; TOS 4.04 s'arrête sur son premier `PMOVE` (non patché). `--arch-hash-every`
+  identiques à la base `d8c74e9e` sur le Falcon et le TT (TOS et EmuTOS) et sur ST, STE et
+  Mega STE. Juge : `tools/run_falcon040.py` (palier complet).
+
 ## 2026-12-05 — SSI du DSP56001 (suite) ; le son DMA du STE s'arrête sur RESET
 
 - **Voies gauche et droite de Lockup et Hmmm** : pas de bascule en cours de morceau. Les deux

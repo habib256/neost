@@ -1438,7 +1438,10 @@ static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
 // A17 (2026-08-27) : le numéro de version vivait EN DUR à deux endroits (écriture ici,
 // contrôle dans loadStateFile) — et ils s'étaient déjà désynchronisés : le message de
 // rejet annonçait « writes v16 » alors que le build écrivait v17. Constante unique.
-static constexpr uint16_t kStateVersion = 87; // v87 : horloge interne du SSI du DSP56001 (SCKD, prochaine frontière de mot, créneau, broches pilotées par la matrice) ; reset individuel par PCC ; v86 : réception du SSI du DSP56001 échantillonnée au début du mot (RE, Dsp56001::Core::Ssi::rxLatch) ; v85 : drapeaux d'erreur du SSI du DSP56001 (séquences d'effacement de ROE et TUE, créneau en cours désactivé par TSR) ; v84 : diviseur de la source du BRG du SCC (Scc::Chn::brgSourceDiv : /RTxCB du TT = TCCLK, sortie du Timer C du MFP-TT) ; v83 : reste de la conversion FCCLK → bus porté entre événements du FDC du Falcon (Fdc), pas de la sonde du PSG du Falcon sur la grille de CLK2, 250 000 Hz (PsgAdcTap) ; v82 : PCLK du SCC du Falcon à 8 000 000 Hz (source du BRG et diviseurs série sauvés : un état v81 du Falcon au BRG sur PCLK serait refusé) ; v81 : premier mot de la liaison DMA → DSP en handshake à 32 MHz (Crossbar), créneau du SSI désactivé par TSR (Dsp56001), lignes du VIDEL à fenêtre visible, LWD et drapeaux verticaux, registres verticaux de la trame (Videl) ; v80 : grille ligne à ligne du VIDEL (lignes latchées et référence de la trame) ; v79 : lecture audio des lecteurs de CD (statut, position datée, page 0Eh) et tranche de READ CD (CdRom) ; v78 : sonde du PSG pour l'ADC du codec du Falcon (PsgAdcTap), SCI du DSP56001 ; v77 : émission du SSI chargée au début du créneau (Crossbar : frontières de mots, mot émis en attente) ; v76 : lecteurs de CD-ROM (ATAPI de l'IDE du Falcon, cible SCSI du 5380 du TT et du Falcon : identité et état), réglages gardés par SET FEATURES 66h (IDE) ; v75 : DS1287 du Falcon, copie interne arrêtée et heure écrite sous SET (FalconNvram) ; bordures datées du VIDEL et horloge externe, image affichée en pleine trame, tampon ST du Shifter hors de l'état du Falcon ; v74 : balayage du VIDEL en cours de trame (lignes rendues, mode latché, palette datée du DE) ; v73 : champ ID d'une piste .st réécrite (Fdc), disques durs à calque : le calque et sa base dans l'état autonome v4, ceux du TT compris (Acsi::DiskBase) ; v72 : INF virtuel du démarrage automatique (GemdosHd) ; v71 : trame de bus error autoportante du 68030 (complétion seule, fautes imbriquées, RM) ; v70 : cycle de donnée fautif du 68030 (DataCycle) ; v69 : Moira 6, prélecture EDB et registres CPU par champ.
+static constexpr uint16_t kStateVersion = 88;
+// v88 : Falcon à 68040 générique : processeur et fréquence dans l'octet de configuration,
+// taille et contenu de la RAM rapide, MMU et FPU du 68040 dans la section CPU.
+// v87 : horloge interne du SSI du DSP56001 (SCKD, prochaine frontière de mot, créneau, broches pilotées par la matrice) ; reset individuel par PCC ; v86 : réception du SSI du DSP56001 échantillonnée au début du mot (RE, Dsp56001::Core::Ssi::rxLatch) ; v85 : drapeaux d'erreur du SSI du DSP56001 (séquences d'effacement de ROE et TUE, créneau en cours désactivé par TSR) ; v84 : diviseur de la source du BRG du SCC (Scc::Chn::brgSourceDiv : /RTxCB du TT = TCCLK, sortie du Timer C du MFP-TT) ; v83 : reste de la conversion FCCLK → bus porté entre événements du FDC du Falcon (Fdc), pas de la sonde du PSG du Falcon sur la grille de CLK2, 250 000 Hz (PsgAdcTap) ; v82 : PCLK du SCC du Falcon à 8 000 000 Hz (source du BRG et diviseurs série sauvés : un état v81 du Falcon au BRG sur PCLK serait refusé) ; v81 : premier mot de la liaison DMA → DSP en handshake à 32 MHz (Crossbar), créneau du SSI désactivé par TSR (Dsp56001), lignes du VIDEL à fenêtre visible, LWD et drapeaux verticaux, registres verticaux de la trame (Videl) ; v80 : grille ligne à ligne du VIDEL (lignes latchées et référence de la trame) ; v79 : lecture audio des lecteurs de CD (statut, position datée, page 0Eh) et tranche de READ CD (CdRom) ; v78 : sonde du PSG pour l'ADC du codec du Falcon (PsgAdcTap), SCI du DSP56001 ; v77 : émission du SSI chargée au début du créneau (Crossbar : frontières de mots, mot émis en attente) ; v76 : lecteurs de CD-ROM (ATAPI de l'IDE du Falcon, cible SCSI du 5380 du TT et du Falcon : identité et état), réglages gardés par SET FEATURES 66h (IDE) ; v75 : DS1287 du Falcon, copie interne arrêtée et heure écrite sous SET (FalconNvram) ; bordures datées du VIDEL et horloge externe, image affichée en pleine trame, tampon ST du Shifter hors de l'état du Falcon ; v74 : balayage du VIDEL en cours de trame (lignes rendues, mode latché, palette datée du DE) ; v73 : champ ID d'une piste .st réécrite (Fdc), disques durs à calque : le calque et sa base dans l'état autonome v4, ceux du TT compris (Acsi::DiskBase) ; v72 : INF virtuel du démarrage automatique (GemdosHd) ; v71 : trame de bus error autoportante du 68030 (complétion seule, fautes imbriquées, RM) ; v70 : cycle de donnée fautif du 68030 (DataCycle) ; v69 : Moira 6, prélecture EDB et registres CPU par champ.
 // v68 : historique des mots CPU pour le busdisplay vidéo ; v67 : anti-rebond IKBD $19, liaison ACIA→SCI (trame, BREAK), BREAK reçu par le MFP ; v66 : Shifter::scrollWrites_ ($FF8264/65 en plein DE) ; v65 : RTL8019AS : CLDA, 9346CR, BPAGE, CONFIG0-3 (v64 : empreintes ACSI, NE2000 TSR/RSR/CNTR, GEMDOS ProcPaths::ran, Shifter noscroll ; v63 : 40 handles hôte en 88..127 ; v62 : Fforce par processus, handle détruit ; v61 : processus, attributs, alias 8.3)
 static uint32_t stateCrc32(const uint8_t* p, std::size_t n);   // défini plus bas
 bool Machine::setTtRamSize(std::size_t bytes) {
@@ -1452,11 +1455,25 @@ bool Machine::setTtRamSize(std::size_t bytes) {
     // barrettes EDO de 128 Mio sur la carte Storm, soit 256 Mio de TT-RAM. Elegant Machinery
     // (Evolution, 2019) charge une piste de 24,5 Mio et ne tourne qu'au-delà de 16 Mio
     // (docs/CASE_STUDIES.md § Démos Falcon et TT).
+    // Falcon à 68040 générique : même RAM rapide en $01000000 (cf. Bus::wide32). [F] Taille
+    // d'une carte « générique » : la grammaire du TT (pas de 4 Mio, ≤ 1 024 Mio) ; [B] CT60
+    // Hardware Guide Rév. 5.2 : 64 à 512 Mio de SDRAM sur une CT60 réelle.
     constexpr std::size_t kMiB = 1024u * 1024u;
-    if (machineType_ != MachineType::Tt || bytes % (4 * kMiB) != 0 || bytes > 1024 * kMiB)
+    const bool fastRamOk = machineType_ == MachineType::Tt || bus.falcon040();
+    if (!fastRamOk || bytes % (4 * kMiB) != 0 || bytes > 1024 * kMiB)
         return false;
     abortParked_();
     bus.ttRam.assign(bytes, 0);
+    return true;
+}
+
+bool Machine::setFalconCpu(FalconCpu c, int mhz) {
+    if (falconCpuIs040(c) && machineType_ != MachineType::Falcon) return false;
+    if (mhz != 16 && mhz != 32) return false;
+    abortParked_();
+    cpu.setFalconCpu(c, mhz);
+    bus.setFalcon040(falconCpuIs040(c));
+    if (!falconCpuIs040(c) && machineType_ != MachineType::Tt) bus.ttRam.clear();
     return true;
 }
 
@@ -1594,10 +1611,16 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
         uint8_t monitor = monitorNow;
         ar(monitor);
         ar.check(monitor == monitorNow, "Falcon monitor mismatch");
-        const uint8_t fpuNow = falconFpuCode_();
-        uint8_t fpuModel = fpuNow;
-        ar(fpuModel);
-        ar.check(fpuModel == fpuNow, "Falcon coprocessor mismatch");
+        const uint8_t cpuNow = falconCpuConfig_();
+        uint8_t cpuConfig = cpuNow;
+        ar(cpuConfig);
+        ar.check(cpuConfig == cpuNow, "Falcon processor configuration mismatch");
+        // Falcon à 68040 générique : taille de la RAM rapide (absente du format du 68030).
+        if (bus.falcon040()) {
+            uint32_t fastRam = static_cast<uint32_t>(bus.ttRam.size());
+            ar(fastRam);
+            ar.check(fastRam == bus.ttRam.size(), "Falcon fast RAM size mismatch");
+        }
         if (!ar.blank()) {
             ide.serializeIdentity(ar);
             bus.ttScsi.serializeIdentity(ar, Ncr5380::kFalconLabels);
@@ -2106,13 +2129,22 @@ bool Machine::stateHeaderOk(const uint8_t* data, std::size_t n) {
             lastStateError_ = "State needs the same Falcon monitor";
             return false;
         }
-        if (data[cfgOff + 1] != falconFpuCode_()) {
-            neost::log::err("[state] rejected: Falcon coprocessor %u in the state, %u in the session "
-                            "(0 none, 1 MC68881, 2 MC68882)\n", data[cfgOff + 1], falconFpuCode_());
-            lastStateError_ = "State needs the same Falcon coprocessor";
+        if (data[cfgOff + 1] != falconCpuConfig_()) {
+            neost::log::err("[state] rejected: Falcon processor configuration $%02X in the state, "
+                            "$%02X in the session\n", unsigned(data[cfgOff + 1]),
+                            unsigned(falconCpuConfig_()));
+            lastStateError_ = "State needs the same Falcon processor, coprocessor and clock";
             return false;
         }
-        StateArchive media = StateArchive::loader(data + cfgOff + 2, n - cfgOff - 2);
+        std::size_t mediaOff = cfgOff + 2;
+        if (bus.falcon040()) {
+            uint32_t fastRam;
+            if (n < mediaOff + sizeof(fastRam)) { lastStateError_ = "Truncated Falcon state"; return false; }
+            std::memcpy(&fastRam, data + mediaOff, sizeof(fastRam));
+            if (fastRam != bus.ttRam.size()) { lastStateError_ = "Falcon fast RAM size mismatch"; return false; }
+            mediaOff += sizeof(fastRam);
+        }
+        StateArchive media = StateArchive::loader(data + mediaOff, n - mediaOff);
         ide.serializeIdentity(media);
         if (!media.ok()) { lastStateError_ = "Falcon IDE media mismatch or changed since save"; return false; }
         bus.ttScsi.serializeIdentity(media, Ncr5380::kFalconLabels);

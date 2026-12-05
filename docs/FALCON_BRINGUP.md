@@ -1102,6 +1102,89 @@ Essai d’un pilote réel (2026-12-04, médias freeware d’atarimania) : le paq
 `Fopen` et `Fread` de `R:\WITNESS.TXT` rendent le fichier témoin à l’octet. Aucun
 pilote ATAPI libre pour l’IDE du Falcon n’a été trouvé : ExtenDOS est commercial.
 
+## Falcon à 68040, générique, expérimental
+
+**Ce n'est pas une carte réelle.** `--falcon-cpu 68040` (ou `68lc040`) remplace le 68030 par un
+68040 nu, avec un espace d'adresses de 32 bits et de la RAM rapide en `$01000000`, à la manière
+de `--cpulevel 4` d'Hatari. Ni Afterburner040 (aucun manuel, schéma ni registre publics) ni
+CT60 (68060, hors périmètre) : aucun registre de carte, aucune ROM de carte, aucun minutage
+relevé. Étude préalable : `ttf-notes/r9-accelerateurs-040-060.md` (hors dépôt).
+
+```sh
+./build/neost-headless roms/etos512us.img --machine falcon --falcon-cpu 68040 \
+    --tt-ram 16m --mem 4m --frames 1500 --screenshot bureau.ppm
+python3 tools/run_falcon040.py [--cpu 68lc040]      # banc, palier complet
+```
+
+Clés `falcon_cpu=68030|68040|68lc040` et `falcon_cpu_mhz=16|32` de `neost.cfg`, lues par le
+GUI et `--from-cfg` ; `--falcon-cpu-mhz 32` en headless. La page Machine du GUI n'a pas encore
+de contrôle. `--fpu` est ignoré (pas d'interface coprocesseur sur le 68040).
+
+| Point | Modèle | Grade et source |
+|---|---|---|
+| Processeur | `CPUModel::M68040` / `M68LC040` de Moira, non cycle-exact (table du 68020) | [D] Moira `MoiraTypes.h:96-98` @ 5011f37f |
+| Horloge | 16 MHz (32 sur demande), insensible au bit 0 de `$FF8007` | [D] Hatari `src/ioMemTabFalcon.c:122-133` @ 36a8acf0 ; [F] pour une carte générique |
+| Bus | DSACK 32 bits partout ; la « carte » découpe vers le bus de 16 bits | [B] M68040UM/AD Rév. 1 (1993, SHA-256 93741393…) § 7.2 p. 7-3 |
+| Durées | RAM rapide au temps de table ; carte mère : 4 horloges par cycle de 16 bits (8 à 32 MHz), un long en deux cycles | [F], sonde `cpu.card040.motherboard_cycle` ; [B] CT60 Hardware Guide Rév. 5.2 (R7b) pour les deux cycles AS d'un long |
+| Plan mémoire | carte mère en `$00xxxxxx` et en image `$FFxxxxxx`, RAM rapide en `$01000000` (`--tt-ram`), erreur de bus ailleurs | [D] Hatari `src/cpu/memory.c:1743-1770,1833-1851` @ 36a8acf0 ; [B] CT60 Hardware Guide Rév. 5.2 (image `$FF000000`, SDRAM en `$01000000`) ; [F] le reste |
+| Access error | trame format `$7`, SSW, FA ; WB3 = écriture fautive ; reprise par relance de l'instruction | [B] M68040UM § 8.4.6 p. 8-24 à 8-28 ; Moira `MoiraExceptions_cpp.h:138-176,486-491` |
+| Caches | non modélisés : cohérence parfaite, CINV/CPUSH sans effet | [F] limite (cf. `Cpu68k.cpp`, `selectMachineModel`) |
+| FPU | intégrée (68040) ; FSIN et les autres fonctions absentes du silicium prennent le vecteur 11, format `$2` ; aucune sur le 68LC040 | [B] M68040UM § 9.6 et Table 9-10 p. 9-21 |
+| États | format v88 : processeur et fréquence dans l'octet de configuration du Falcon, taille de la RAM rapide, MMU 040, FPU et trame UNIMP | `run_falcon040.py`, selftest |
+
+### Ce que montre le banc (2026-12-05)
+
+`tools/run_falcon040.py` lance un programme AUTO sous EmuTOS 512k et relit ses relevés en ST-RAM :
+
+- `_CPU` = 40, `_FPU` = `$00080000` (0 sur le 68LC040), `ramtop` = `$02000000` avec 16 Mio,
+  `ramvalid` = `$1357BD13`, `Mxalloc(64 Kio, TT-RAM)` = `$01000000`. **Oracle [D]** : Hatari
+  36a8acf0 (`--machine falcon --cpulevel 4 --fpu internal --mmu on --addr24 off --ttram 16`,
+  même ROM, VBL 1500) donne la même jarre à cookies, aux 12 entrées près, et le même
+  `ramtop`/`ramvalid` (NVRAM d'Hatari sauvée et restaurée, HOME inchangé).
+- Lecture de `$00F10000` et de `$40000000` : trame `$7008`, SSW `$0125` (lecture, octet,
+  données superviseur), FA = l'adresse.
+- Deux fautes de page en mode utilisateur (descripteurs invalides) : lecture puis écriture,
+  le gestionnaire valide le descripteur, complète WB3 si WB3S est valide, `PFLUSHA`, `RTE` ;
+  l'instruction reprend, la donnée est lue et écrite. Une page aliasée prouve la MMU après la
+  reprise d'un état pris en mode utilisateur, MMU active.
+- `sqrt((2 + 3) × 4 / 5)` = 2 par FADD/FMUL/FDIV/FSQRT ; FSIN : vecteur 11, format `$2`,
+  PC empilé = FSIN + 4.
+
+### Écarts connus, gardés
+
+- **PC empilé d'une faute d'écriture.** [B] M68040UM p. 8-24 : la colonne « Stacked PC Points
+  To » du format `$7` dit « Next Instruction ». Lecture (déduction) : une écriture fautive est
+  en attente dans les tampons d'écriture différée, l'instruction est finie, le PC désigne la
+  suivante et le gestionnaire complète les écritures (§ 8.4.6.7). Moira empile l'instruction
+  fautive et la relance après `RTE` (banc : PC − instruction = 0). Un gestionnaire conforme
+  (qui complète WB3) voit donc l'écriture faite deux fois, sans effet sur la RAM ; un
+  gestionnaire qui lit le PC empilé voit une adresse différente du silicium. Tranché par : le
+  PC empilé sur un 68040 réel, ou une reprise différée des écritures dans Moira.
+- **Bits de continuation CP, CU, CT, CM** (§ 8.4.6.2) : jamais posés. CM est équivalent à la
+  relance (registres de l'adresse effective restaurés, « All operand accesses for the MOVEM
+  that occurred before the faulted access are repeated ») ; CT, CP et CU (trace, FP en
+  attente pendant une faute d'accès) ne sont pas modélisés.
+- **68LC040, F-line** : [B] M68040UM annexe A.5.1 : trame format `$4` (adresse effective et PC
+  de l'instruction) ; Moira prend la F-line en format `$0`. Relevé par le banc, sans verdict.
+- **Vecteur 55** (type de donnée non supporté) : Moira calcule les dénormaux au lieu de
+  trapper ([D] étude r9 § 5.b). Invisible tant qu'aucun FPSP ne compte ses entrées.
+- **FPSP040** : la notice de Motorola permet la redistribution (étude r9 § 2.4), mais NeoST
+  n'a pas d'assembleur 68k pour en bâtir un programme AUTO ; aucun n'est fourni. Sans lui,
+  FSIN plante un programme, comme sur le fer. Le `040sp.prg` de FreeMiNT n'a pas été essayé.
+
+### TOS 4.04 d'origine sur le 68040
+
+S'arrête à la première instruction PMMU : [C] TOS 4.04 (`roms/tos404.img`) `$E0006A` =
+`F039 4000 00E4 9430`, `PMOVE $00E49430,TC` du 68030, qui n'existe pas sur le 68040 (ligne F,
+vecteur 11). Les vecteurs ne sont pas encore posés et le SSP de remise à zéro vaut `$602E0404`
+(le premier mot long de la ROM, un `BRA`) : l'empilement tombe dans le trou de 32 bits, faute
+d'accès pendant l'exception, double faute, processeur arrêté. Sur le 68030 le même SSP est
+replié en `$2E0404` par le bus de 24 bits. [D] Hatari @ 36a8acf0 remplace ces `PMOVE` par des
+`NOP` quand sa MMU est coupée (`TP_ANTI_PMMU`, `src/tos.c:658-659`) et applique en plus à
+TOS 4.04 ses patches `TP_FIX_040` pour le 68040 (code `src/tos.c:268-458`, table `509-721`,
+condition `792-795`) : **rien de cela n'est copié**. EmuTOS
+512k est la ROM de ce profil.
+
 ## Systèmes et pilotes réels
 
 `python3 tools/run_os_judges.py --media DIR` (hors paliers ; médias, licences et empreintes :
