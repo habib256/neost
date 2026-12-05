@@ -1503,13 +1503,25 @@ Falcon030 rév. A, f. 1 et 3 : `32MHZ` → `CLK32` du COMBEL et `VID32MHZ` du VI
 dans la liste des pièces du Service Guide), si bien qu'elle change à chaque lancement.
 
 Balayage : un lanceur (`Mshrink`, k × `Vsync`, `Pexec` d'`OBNOXI.PRG`) décale le départ de
-k trames, soit ~0,53 période du passage par 01 par trame. Sur k = 0 à 47 (binaire du lot,
-captures à 9 000 trames) : **9 lancements figés sur 48 (18,8 %)**, tous ceux où le passage
+k trames, soit ~0,53 période du passage par 01 par trame. Sur k = 0 à 47 (binaire du lot
+avant la remise fiea, avec le journal temporaire des écritures du MFP ; captures à 9 000
+trames) : **9 lancements figés sur 48 (18,8 %)**, tous ceux où le passage
 tombait plus de 21 cycles après l'écriture de TDDR (le plus grand reste sain : 20,5 cycles ;
 le plus petit fatal : 21,2) ; la proportion attendue d'une phase uniforme est
 (26,11 − 21) / 26,11 = 19,6 %. La démo réinstalle son mixeur deux fois de plus (vers 2 440 et
 5 300 trames) ; la deuxième court la même course (TDDR y est restauré avec la valeur relue,
 le compteur vivant), sans échec dans l'échantillon.
+
+Rejoué par la relecture sur le binaire final (`4205f510`, sans journal, lanceur du banc,
+issue lue à 3 600 trames) : **10 lancements figés sur 48 (20,8 %)**, k = 3, 17, 23, 30, 31,
+37, 38, 39, 45 et 46 ; la remise fiea a déplacé la phase d'une fraction de cycle (k = 14 et
+19, fatals de justesse avant, passent ; 17, 23, 38, 39 et 46 se figent). La trace datée
+confirme les deux issues : sans lanceur, l'interruption du vecteur `$44` tombe 664 cycles
+après l'`ori.b` (compteur à 1), en pleine initialisation (`$1FE42` passé, `$1FE68` pas
+encore) ; avec k = 3, 1 303 cycles après (compteur à 2) ; avec k = 0 et 10, elles se
+suivent à 160 580 cycles (20 ms, compteur rechargé à 246). Le lancement direct, figé avec la
+graine de phase par défaut, passe avec 3 graines `--mfp-phase-seed` sur 8 (27, 45, 63) :
+une fraction de cycle du MFP suffit à changer l'issue.
 
 Ce n'est donc pas une durée fausse du modèle qui place NeoST dans la fenêtre : aucun choix
 de la période du Timer D (exacte, [B] quartz et prescaler), de la VBL ou du démarrage du
@@ -1518,15 +1530,20 @@ face à 3,26 µs. Elle ne se fermerait que si les deux écritures étaient sépa
 3,26 µs (52 horloges du 68030) ; NeoST les sépare de 42 (la lecture et l'écriture de
 l'`andi.b`, chacune un cycle d'E/S de 4 horloges plus l'attente de 500 ns du MFP, [F] reprise
 du ST), soit 2,62 µs. Une attente du MFP plus courte sur le fer élargirait la
-part fatale (un tiers pour 2,2 µs). Le readme de la démo signale des blocages sans en
-connaître la cause (« There are still some falcons where the demo won't run correctly. We
-don't know why ») ; aucun témoignage chiffré trouvé
+part fatale (un tiers pour 2,2 µs). Le readme de la démo signale des blocages et les
+attribue surtout au disque dur (« There are still some falcons where the demo won't run
+correctly. We don't know why, but mostly this is the fault of the harddisk-controller or the
+harddisk itself ») : il ne témoigne donc pas de cette course ; aucun témoignage chiffré trouvé
 (pouet prod 17786, 39 commentaires ; demozoo 55797 ; absent de la table de compatibilité
 d'Hatari).
 
 Recette du banc (`tools/run_falcon_demos.py`, `launch_vbls=10`) : le lanceur attend 10 VBL,
 phase saine au centre de la fenêtre (passage 14,3 cycles après TDDR à la première
-installation, 11,5 à la deuxième ; même issue avec `--mfp-phase-seed` 0, 21, 42 et 63).
+installation, 11,5 à la deuxième, relevés avant la remise fiea ; même issue avec
+`--mfp-phase-seed` 0, 21, 42 et 63, et sur le binaire final avec 0, 9, 18 … 63). Toute
+retouche du temps du 68030 avant l'installation déplace cette phase : une empreinte
+d'Obnoxious qui tombe sur le noir 320 × 100 se tranche par un nouveau balayage, pas par un
+réenregistrement.
 Empreintes à 3 600 (bulles), 4 800 (transition) et 6 000 (rayons) ; la trame 2 400 (noir
 de transition 320 × 100) n'est plus jugée. Tranché sur le fer par : la démo relancée une
 vingtaine de fois à froid sur un Falcon (une sur cinq environ doit se figer au même endroit,

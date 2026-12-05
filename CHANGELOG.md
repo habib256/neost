@@ -9,7 +9,8 @@
   taille de bloc nulle ([B] MC68901 § 5.2.1-5.2.2 ; trace datée et désassemblage). Le quartz
   du MFP est libre face à l'oscillateur de 32,084988 MHz du 68030 et du VIDEL ([B] schéma
   Falcon rév. A, f. 1 et 3) : la phase change à chaque lancement. Balayage du départ sur 48
-  trames : 9 lancements figés (18,8 %, 19,6 % attendus). L'explication précédente (dérive
+  trames : 9 lancements figés (18,8 %, 19,6 % attendus ; 10, soit 20,8 %, sur le binaire
+  final, rejoué en relecture). L'explication précédente (dérive
   Timer D/VBL, 8 %) était fausse. Le banc lance la démo par un lanceur à 10 VBL, phase saine ;
   empreintes 3 600, 4 800, 6 000 (`docs/CASE_STUDIES.md`).
 - **Remise du cache de données selon le tableau fiea** ([B] MC68030 UM § 11.6.2) : derrière
