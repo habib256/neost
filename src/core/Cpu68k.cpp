@@ -1491,30 +1491,36 @@ public:
         if (blitDiag)
             neost::log::err("[BLIRQ] iack level=%u clock=%lld\n", unsigned(level),
                             (long long)(g_cur->sched ? g_cur->sched->liveNow() : busOfClock(getClock())));
-        // Falcon030, niveau 6 : DSP puis MFP.
-        // [B] Atari Falcon030 Service Guide C303062-001 § 2.1.5.2 : le niveau 6
-        //     regroupe « MFP Interrupts and DSP » ; § 2.1.8.5 : le GAL U44 produit le
-        //     HACK du DSP (§ 2.3.11.1 : « interrupt acknowledge from the host ») et
-        //     « Mfp Interrupt Enable Out » (IEI du MFP) : c'est lui qui choisit qui
-        //     pose le vecteur. [B] DSP56000/DSP56001 User's Manual (Motorola 1990)
-        //     § 10.2.3.5 p. 10-25 et § 10.2.4.6 p. 10-27 : HACK avec HREQ assertée place
-        //     IVR sur le bus de données de l'hôte.
-        // [D] Ordre DSP avant MFP : Hatari newcpu.c:2922-2931 @ a03cd7c3. [F] L'ordre
-        //     réel du GAL U44 n'est pas écrit ; la DevDoc 1992-10-01 (Hardware.10, PDF
-        //     p. 21) ne classe que le périphérique d'extension, AVANT le MFP et le DSP.
-        //     Tranché par : les équations de U44, ou deux requêtes simultanées sur le fer.
-        if (level == 6 && g_cur->bus->dsp && g_cur->bus->dsp->hreq()) {
-            const int v = g_cur->bus->dsp->interruptVector();
-            if (g_cur->tracer) g_cur->tracer->onInterrupt(level, v);
-            neostUpdateIpl();
-            *vector = moira::u8(v);
-            return moira::IrqMode::USER;
-        }
+        // Niveau 6 : MFP d'abord, puis (Falcon030) le DSP.
+        // [B] TT030/32 C301762-001 rév. G feuille 6 : IEO du MFP-2 commande IEI du
+        //     MFP-ST ; le MFP-2 a priorité à l'IACK.
+        // [B] Atari Falcon030 Service Guide C303062-001 (1ᵉʳ oct. 1992), schéma C303007-001
+        //     rév. L du 8/06/93, SHA-256 05c2d222… — f. 3 (p. PDF 157) : IEI (br. 38) du
+        //     MC68901 U31 = XIEI_MFP, tiré à la masse par R146 1 k (J20 br. 25 pour une
+        //     carte d'extension, f. 7) ; IACK (br. 49) = XIACK ; IEO (br. 37) = XIEO_MFP →
+        //     GAL U44 br. 17 (f. 13, p. 167), qui sort XHACK (br. 22) vers HACK (br. 68) du
+        //     DSP56001 (f. 14, p. 168). La HREQ (br. 65) partage XMFPINT avec l'IRQ du MFP.
+        // [B] MC68901 (Motorola, janv. 1984), SHA-256 5441a092… § 2.1.4.3 : le MFP dont IEI
+        //     est bas passe son vecteur ; § 2.1.4.4 et fig. 7-6 : IEO ne descend que si
+        //     aucune interruption acquittable n'est en attente.
+        // Déduction : le MFP, en tête de chaîne, répond à tout IACK de niveau 6 où il a une
+        //     interruption ; le DSP ne reçoit HACK que lorsque le MFP passe la main.
+        // [B] DSP56000/DSP56001 UM (Motorola 1990), SHA-256 036102ba… § 10.2.3.5 p. 10-25
+        //     et § 10.2.4.6 p. 10-27 : HACK avec HREQ assertée place IVR sur le bus.
+        // [C] Équations de U44, reconstruction de R. Czuba (F030_GALs_Czuba.zip, U44.LCR,
+        //     SHA-256 bead7487…) : « !HACK = !MFPINT * !IACK * IEOMFP ». [F] Polarité de
+        //     IEOMFP : lue au pied de la lettre (HACK quand IEO est HAUT), elle contredit la
+        //     fiche et rendrait inopérantes les interruptions du MFP ; le même fichier écrit
+        //     DSPDS sans négation alors que U68 (même auteur) le sort actif bas. Tranché par :
+        //     le JEDEC U44.JED relu avec la table des fusibles du GAL20V8, ou deux requêtes
+        //     simultanées sur le fer.
+        // [D] Hatari newcpu.c:2926-2932 @ 36a8acf0 sert le DSP AVANT le MFP : écart voulu
+        //     (docs/HATARI_DIVERGENCES.md).
         if (level == 6 && (g_cur->bus->mfp || g_cur->bus->mfpTt)) {
-            // [B] TT030/32 C301762-001 rév. G feuille 6 : IEO du MFP-2
-            // commande IEI du MFP-ST ; le MFP-2 a priorité à l'IACK.
             int v = g_cur->bus->mfpTt ? g_cur->bus->mfpTt->iack() : -1;
             if (v < 0 && g_cur->bus->mfp) v = g_cur->bus->mfp->iack();
+            if (v < 0 && g_cur->bus->dsp && g_cur->bus->dsp->hreq())
+                v = g_cur->bus->dsp->interruptVector();
             if (g_cur->tracer) g_cur->tracer->onInterrupt(level, v);
             neostUpdateIpl();
             if (v < 0) return moira::IrqMode::SPURIOUS;
