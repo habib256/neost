@@ -97,6 +97,9 @@ void Bus::serialize(StateArchive& ar) {
         ar.check((ttSccDmaControl_ & 0x3C) == 0 && ttSccDmaLanes_ < 8,
                  "TT SCC DMA control or residue lanes out of range");
     }
+    // v85 : RAM rapide du Falcon à 68040 générique. Absente du format du 68030 (aucun
+    // octet de plus), sa taille est confrontée par l'en-tête (Machine::serializeState).
+    if (falcon040()) ar.raw(ttRam.data(), ttRam.size());
     // La ROM n'est pas dans l'état : l'en-tête a confronté version et empreinte, le corps
     // ne les change pas.
     { uint32_t base = romBase; ar(base); ar.check(base == romBase, "TOS base differs from the session"); }
@@ -492,7 +495,7 @@ void Bus::rebuildMmuCache(uint8_t conf) const {
 uint8_t* Bus::hostRamPtr(uint32_t addr, uint32_t len) {
     addr = normalizeAddress(addr);
     if (len == 0) len = 1;
-    if (machine == MachineType::Tt && addr >= kTtRamBase) {
+    if (wide32() && addr >= kTtRamBase) {
         const uint32_t off = addr - kTtRamBase;
         return off < ttRam.size() && len <= ttRam.size() - off ? ttRam.data() + off : nullptr;
     }
@@ -524,7 +527,7 @@ void Bus::setHeatSink(HeatMap* h) {
 // faute ou non) garde sa région : elle est enregistrée à l'adresse visée.
 bool Bus::heatLocate(uint32_t addr, bool write, HeatMap::Region& r, uint32_t& off) const {
     addr = normalizeAddress(addr);
-    if (machine == MachineType::Tt && addr >= kTtRamBase) {
+    if (wide32() && addr >= kTtRamBase) {
         off = addr - kTtRamBase;
         r = HeatMap::Region::TtRam;
         return off < ttRam.size();
@@ -585,7 +588,7 @@ void Bus::heatNoteHostRange(uint32_t addr, uint32_t len, bool write, HeatMap::So
     if (!heat_ || len == 0) return;
     addr = normalizeAddress(addr);
     // Même décodage que hostRamPtr : la plage est contiguë dans une seule RAM.
-    if (machine == MachineType::Tt && addr >= kTtRamBase) {
+    if (wide32() && addr >= kTtRamBase) {
         heat_->note(HeatMap::Master, HeatMap::Region::TtRam, addr - kTtRamBase, len, 0, src);
         return;
     }
@@ -609,7 +612,7 @@ uint8_t Bus::read8Slow(uint32_t addr) {
     // datent leur cellule, seul celui qui l'ouvre la compte — le premier octet de
     // l'accès compte toujours (mot ou long désaligné du 68030, heatFirst_).
     if (heat_) heatNoteAccess(addr, 1, false, heatCounts(addr));
-    if (machine == MachineType::Tt && addr >= kTtRamBase) {
+    if (wide32() && addr >= kTtRamBase) {
         const uint32_t off = addr - kTtRamBase;
         return off < ttRam.size() ? ttRam[off] : 0xFF;
     }
@@ -723,7 +726,7 @@ uint8_t Bus::read8Slow(uint32_t addr) {
 void Bus::write8Slow(uint32_t addr, uint8_t v) {
     addr = normalizeAddress(addr);
     if (heat_) heatNoteAccess(addr, 1, true, heatCounts(addr));   // cf. read8Slow
-    if (machine == MachineType::Tt && addr >= kTtRamBase) {
+    if (wide32() && addr >= kTtRamBase) {
         const uint32_t off = addr - kTtRamBase;
         if (off < ttRam.size()) ttRam[off] = v;
         return;
@@ -896,7 +899,7 @@ void Bus::buildIoFault() const {
 
 bool Bus::busFault(uint32_t addr) const {
     addr = normalizeAddress(addr);
-    if (machine == MachineType::Tt && addr >= kTtRamBase) {
+    if (wide32() && addr >= kTtRamBase) {
         const uint32_t off = addr - kTtRamBase;
         return off >= ttRam.size();
     }
@@ -1026,7 +1029,8 @@ bool Bus::busFaultNSlow(uint32_t addr, unsigned n, bool write) const {
     const uint32_t last = normalizeAddress(addr + n - 1);
     addr = normalizeAddress(addr);
     const bool tt = machine == MachineType::Tt;
-    if (tt && (last < addr || last - addr != n - 1)) return true;
+    const bool wide = wide32();   // TT, ou Falcon à 68040 générique
+    if (wide && (last < addr || last - addr != n - 1)) return true;
 
     if (protectedBusCycle(addr, write)) return true;
 
@@ -1035,9 +1039,9 @@ bool Bus::busFaultNSlow(uint32_t addr, unsigned n, bool write) const {
     //    démarre HORS de l'espace IO ne consulte jamais la whitelist ioMem, même
     //    s'il déborde dedans : `move.l $FF7FFE` faute inconditionnellement
     //    (BusErrMem_bank), il ne « sauve » pas ses octets $FF8000-01.
-    if (addr < stmap::MMIO_BASE || (tt && addr >= kTtRamBase))
+    if (addr < stmap::MMIO_BASE || (wide && addr >= kTtRamBase))
         return busFault(addr) || (machineHas68030(machine) && busFault(last));
-    if (tt && last > stmap::ADDR_MASK) return true;
+    if (wide && last > stmap::ADDR_MASK) return true;
 
     // [A] Le DMA disquette du TT acquitte les mots $8604/$8606, même si
     // aucune de leurs voies ne répond à la lecture d’un octet isolé.
@@ -1216,7 +1220,7 @@ uint16_t Bus::ramCycleRead16Slow(uint32_t addr) {
 // de dispatch MMIO, pas de wait state, pas de bus error). Cf. Bus.hpp.
 uint8_t Bus::peek8(uint32_t addr) const {
     addr = normalizeAddress(addr);
-    if (machine == MachineType::Tt && addr >= kTtRamBase) {
+    if (wide32() && addr >= kTtRamBase) {
         const uint32_t off = addr - kTtRamBase;
         return off < ttRam.size() ? ttRam[off] : 0xFF;
     }
@@ -1235,7 +1239,7 @@ uint8_t Bus::peek8(uint32_t addr) const {
 
 bool Bus::peekMapped8(uint32_t addr, uint8_t& v) const {
     addr = normalizeAddress(addr);
-    if (machine == MachineType::Tt && addr >= kTtRamBase) {
+    if (wide32() && addr >= kTtRamBase) {
         const uint32_t off = addr - kTtRamBase;
         if (off >= ttRam.size()) return false;
         v = ttRam[off];
@@ -1299,7 +1303,7 @@ uint32_t Bus::read32(uint32_t addr) {
 }
 void Bus::write16(uint32_t addr, uint16_t v) {
     // Le décodage 24 bits précède aussi le raccourci atomique du blitter.
-    if (machine != MachineType::Tt) addr &= stmap::ADDR_MASK;
+    if (!wide32()) addr &= stmap::ADDR_MASK;
     AccessWidth width(ioAccessWidth_);
     if (heat_ && width.saved < 2) heatFirst_ = normalizeAddress(addr);   // cf. heatCounts
     ioAccessWidth_ = 2;
@@ -1317,7 +1321,7 @@ void Bus::write16(uint32_t addr, uint16_t v) {
     write8(addr + 1, static_cast<uint8_t>(v));
 }
 void Bus::write32(uint32_t addr, uint32_t v) {
-    if (machine != MachineType::Tt) addr &= stmap::ADDR_MASK;
+    if (!wide32()) addr &= stmap::ADDR_MASK;
     AccessWidth width(ioAccessWidth_);
     if (heat_ && width.saved < 2) heatFirst_ = normalizeAddress(addr);   // cf. heatCounts
     ioAccessWidth_ = 4;
