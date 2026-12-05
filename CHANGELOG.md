@@ -14,6 +14,11 @@ relues sur image, à partir du relevé du jour.
   sur les deux entrées de U306B (74LS02, inverseur) → base de Q802, pied de l'étage
   push-pull ([B] f. 8) ; [C] TOS 3.06 pose PA6 = 0 à la remise à zéro ($E000BA) et ne le
   relève jamais. Le manuel matériel p. 25 (« 0 disables ») est écarté, comme au Falcon.
+- **Consignés [F], comportement inchangé** (code et TODO) : double entrée des IRQ du SCC et
+  des MFP dans le SCU (SIR5/SIR6 et BIR5/BIR6 par XIRQ5/XIRQ6, f. 6) ; filtre MF4-100 du son
+  DMA cadencé par FCLK (f. 8) ; GPIP3 du MFP-ST = CLKDIR du PAL U702 (f. 3, 7) ; octroi du bus
+  aux DMAC rééchantillonné par les reprises ECO 1322 (CLK16) et 1323 (CLK2, U309-8), dessin
+  CA400961 rév. K.
 
 ## 2026-12-05 — Chasse aux défauts de la passe Falcon/MFP : corrections
 

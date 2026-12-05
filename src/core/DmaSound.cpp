@@ -885,6 +885,18 @@ void DmaSound::write8(uint32_t addr, uint8_t v) {
 // sans lui, le repliement siffle). Filtre coupé : simple retard d'un échantillon
 // (×4), pour garder gain et latence constants — le /4 est appliqué au mixage,
 // comme le « Divide by 4 to account for DmaSnd_LowPassFilter » d'Hatari.
+// TT : [B] Atari, schéma TT030/32 C301762-001 (cartouche REV « 1 », 7 mai 1990), SHA-256
+//     e9c28f0e…, f. 8 : chaque voie passe du DAC0802 (U801/U808) au convertisseur courant →
+//     tension (LF347 U803A/D), puis par un MF4-100 (U802/U809, filtre passe-bas Butterworth du
+//     4ᵉ ordre à capacités commutées) dont l'horloge (br. 2) est FCLK, br. 25 du SNDSHIFTR U800,
+//     puis par deux étages LF347 (R804/R802 10 kΩ, C810 1 nF…), une liaison 47 µF et le LMC1992.
+//     [B] TT030 Field Service Manual C302483-001 rév. B § 2.3.2.2 : quatre pôles à 40 % de la
+//     fréquence d'échantillonnage, puis deux pôles à 15 kHz.
+// [F] NeoST garde pour le TT le FIR (1,2,1)/4 d'Hatari, comme pour le STE (TODO « Filtre de
+//     sortie du son DMA », non modélisé par décision). La fréquence de FCLK selon le mode n'est
+//     écrite nulle part et le rapport FCLK/coupure du MF4-100 tient à sa fiche (National, non
+//     rapatriée). Tranché par : FCLK relevée à l'oscilloscope sur un TT à chaque fréquence
+//     d'échantillonnage, ou la netlist du SNDSHIFTR.
 float DmaSound::lowPassPull(float in, bool enabled) {
     const float x = in;
     const float y = enabled ? (lpW0_ + 2.0f * lpW1_ + x) : (lpW1_ * 4.0f);

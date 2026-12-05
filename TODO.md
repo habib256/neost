@@ -18,7 +18,9 @@ la TT-RAM, le SCSI et la reprise. Les extensions Falcon restent au § 10.
 | **P1 ⏸ pilote** | **Compatibilité LocalTalk** | Rejouer une session avec un pilote LocalTalk tiers. Les cartouches du banc échangent RTS, CTS et données LLAP après sélection du LAN. La réception d’une trame interrompue et les collisions restent à comparer au réseau physique. |
 | **P1 ⏸ matériel** | **Décodage de la ST-RAM** | Relever les alias à 4 Kio et à 8 Mio avant et après écriture de $FF8001 sur une carte 2 + 2 Mio. Le manuel ne précise pas le décodage de la dernière fenêtre sur cette variante. |
 | **P1 ⏸ matériel** | **Balayage couleur et ECL** | Dater DE, HBL, VBL, les lectures du FIFO et une écriture de mode en cours de ligne. Relever la couleur initiale du sample-and-hold après le retour horizontal. |
-| **P2 ⏸ matériel** | **Arbitrage des DMA SCSI et SCC** | Mesurer le service des requêtes, les deux tampons du DMAC et l’arrivée des IRQ sous contention CPU/vidéo. Conserver ensemble trace du bus, paramètres du pilote et révision de la carte. |
+| **P2 ⏸ matériel** | **Arbitrage des DMA SCSI et SCC** | Mesurer le service des requêtes, les deux tampons du DMAC et l’arrivée des IRQ sous contention CPU/vidéo. Conserver ensemble trace du bus, paramètres du pilote et révision de la carte. Les reprises ECO 1322/1323 (CA400961 rév. K) rééchantillonnent l’octroi vers les DMAC sur CLK16 et CLK2 ([F] non modélisé, `TtScsi::runDma`) : dater BG → BGACK sur une carte reprise. |
+| **P3 ⏸ matériel** | **Double chemin des IRQ MFP et SCC dans le SCU** | [B] schéma C301762-001 f. 6 : XSCCIRQ et XMFPIRQ entrent sur SIR5/SIR6 **et**, recopiées sur XIRQ5/XIRQ6 du VME, sur BIR5/BIR6. NeoST (comme Hatari) ne prend les niveaux 5 et 6 que du côté VME ([F], `Scu::gatedLevel`). Tranche : une sonde qui n’ouvre que le bit 5 ou 6 de SysIntMask. |
+| **P3 ⏸ matériel** | **GPIP3 du MFP-ST du TT (CLKDIR)** | [B] f. 3 et 7 : IO3 = CLKDIR, sortie du PAL16L8 U702 (équations absentes), rappel 10 k. NeoST lit 1 ([F], `Mfp.cpp`, lecture de GPIP). Tranche : GPIP lu sur un TT, avec et sans horloge sur SYNCLKI. |
 | **P2 ⏸ matériel** | **Acquittement des interruptions** | Dater les fronts des deux MFP et du SCC jusqu’au cycle IACK. Vérifier le bus ouvert du port d’index RTC et les valeurs des registres généraux du SCU à la mise sous tension. |
 
 Les [cartouches de mesure](docs/TT_BRINGUP.md#relever-les-alias-sur-une-carte-2--2-mio)
@@ -209,7 +211,9 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   (2026-11-27), le filtre dégrade la qualité du son. Si on y revient, le type de filtre se tranche
   par la fiche du MF4 (National). Le TT a le même ([B] TT030 Field Service Manual C302483-001
   rév. B § 2.3.2.2 : quatre pôles à 40 % de la fréquence d'échantillonnage, puis deux pôles à
-  15 kHz), non modélisé non plus.
+  15 kHz ; [B] schéma C301762-001 f. 8 : MF4-100 U802/U809 cadencés par FCLK, br. 25 du
+  SNDSHIFTR, puis deux étages LF347), non modélisé non plus. FCLK du TT : [F], à relever à
+  l'oscilloscope à chaque fréquence d'échantillonnage.
 - **YM du STE sur SCLK ?** · P3 ⏸ source · [D] — Hatari `clocks_timings.c:222-223,243 @ f0736b24` tire CLK2
   du YM de l'oscillateur U303 (8 010 613 Hz) sur STE/Mega STE : 250 331 pas/s contre 250 663 chez NeoST,
   −2,3 cents. Tranché par : le schéma STE C300780 (feuille de l'U303) ou une fréquence de sortie mesurée.

@@ -1554,6 +1554,14 @@ uint8_t Mfp::gpipInput() const {
     // ⚠ Les bits 6 et 3 SUIVENT leur ligne (riLine_/gpuLine_) : les figer court-
     // circuiterait le détecteur de front de gpipSetLine (IRQ fin de blit, canal 3, et
     // IRQ RI du bouclage, canal 14, mortes — bug du 2026-08-13).
+    // TT (MFP-ST, sans blitter) : [B] Atari, schéma TT030/32 C301762-001 (cartouche REV « 1 »,
+    //     7 mai 1990), SHA-256 e9c28f0e…, f. 3 : IO3 (br. 28) = net CLKDIR « (7) », rappel R310
+    //     10 k au +5 V ; f. 7 : CLKDIR sort du PAL16L8 U702 de l'interface VME, qui reçoit aussi
+    //     SYNCLKI (horloge synchrone externe des ports série, f. 9) et rend LCLK (TRxCA du SCC).
+    //     [C] TOS 3.06 UK $E024D6 : DDR et AER du MFP-ST à 0 puis AER bit 2 seul ; IO3 reste
+    //     une entrée sur front descendant, interruption coupée à l'initialisation.
+    // [F] Bit 3 lu à 1 sur TT, comme si le PAL laissait CLKDIR haute : ses équations manquent.
+    //     Tranché par : GPIP lu sur un vrai TT, avec et sans horloge sur SYNCLKI.
     uint8_t v = 0xFF;
     if (hasBlitter_ && !gpuLine_) v &= ~0x08;   // bit3 : blitter au repos → BAS
     bool bit7 = colorMonitor_;                   // moniteur : couleur=1, mono=0

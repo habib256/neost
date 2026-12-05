@@ -46,6 +46,16 @@ void TtScsi::runDma(Bus& bus) {
     // [B] Atari TT030 Computer Field Service Manual, C302483-001 rev. B, §2.2.7.1 : assemble des longs, avec voie byte.
     // [C] Linux v6.1, atari_scsi_fetch_restbytes : octets partiels repris par le pilote.
     // [F] Transfert bloc synchrone. Les arbitrages du double tampon ne sont pas datés.
+    // [B] Atari Microsystems, reprises TT030, dessin CA400961 rév. K, f. 1 « REWORK PROCEDURE »
+    //     (TT030_Board_Rework_Schematic_undated.pdf p. 3, SHA-256 01cec25e…) : ECO 1322 (fab
+    //     B.1), l'octroi du MCU (U206-43) passe par U110 (74F04) et la bascule U712 (74LS74,
+    //     br. 12/13 → Q̄ br. 8) avant le BGI du DMAC SCC (U900-83), horloge = RP204-6 (copie de
+    //     CLK16) inversée par U907 (74LS86, br. 2 au VCC) ; ECO 1323 (fab D), même montage entre le
+    //     BGO du DMAC SCC (U900-81) et le BGI du DMAC SCSI (UA00-83), horloge = U309-8 (CLK2,
+    //     schéma C301762-001 f. 3) inversée par U907.
+    // [F] Non modélisé : NeoST n'arbitre pas le bus au cycle, l'octroi rééchantillonné (un demi à
+    //     un cycle de CLK16 ou de CLK2 de plus) n'a pas de date ici. Tranché par : le délai BG → BGACK
+    //     du DMAC relevé sur une carte reprise.
     const uint32_t end = pointer_ + length;
     const uint32_t trailing = std::min(length, end & 3u);
     for (uint32_t i = 0; i < length; ++i) {

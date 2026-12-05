@@ -1925,6 +1925,7 @@ void Bus::runTtSccDma() {
     // [B] Field Service Manual C302483-001 §2.2.7.1 : assemblage en mots
     // longs via le DCU. [F] Service dans le même cycle que le /REQ. Les
     // créneaux d'arbitrage et le deuxième long mot du DCU restent à dater.
+    // Octroi du bus au DMAC rééchantillonné par les reprises ECO 1322/1323 : cf. TtScsi::runDma.
     for (int i = 0; i < 3 && ttSccDmaCount_ && scc->dmaRequestA(transmit); ++i) {
         uint8_t* byte = hostRamPtr(ttSccDmaAddress_, 1);
         if (!byte) {
