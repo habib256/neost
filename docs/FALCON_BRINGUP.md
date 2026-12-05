@@ -91,18 +91,30 @@ Interruptions et entrées du MFP :
 
 - [B] Service Guide C303062-001 § 2.1.5.2 : le niveau 6 regroupe le MFP et le DSP, le
   niveau 5 le SCC, le niveau 4 la VBL et le niveau 2 la HBL. Le COMBO code IPL0-2 sans SCU.
-- [B] Schéma rév. A, feuille 13 : HREQ du DSP rejoint le fil XMFPINT. À l’IACK, le
-  vecteur IVR du DSP passe avant celui du MFP. [D] Hatari `newcpu.c:2922-2931` @ a03cd7c3
-  donne cet ordre ; aucune source primaire lue ne le fixe ([F]).
-- [B] Service Guide § 2.3.3.2 : GPIP3 reçoit le DSP, et non le blitter. GPIP5 reçoit le
-  FDC, l’IDE et le SCSI en ET câblé. GPIP7 reçoit SNDINT, et non le moniteur. TAI reçoit
-  SOUNDINT.
+- [B] Schéma rév. A, feuille 13, et rév. L (Service Guide C303062-001, schéma
+  C303007-001 du 8/06/93), f. 14 (p. PDF 168) : HREQ du DSP rejoint le fil XMFPINT.
+  À l’IACK de niveau 6, le MFP passe **avant** le DSP (2026-12-05) : [B] rév. L f. 3
+  (p. 157), IEI du MC68901 tiré à la masse par R146, IACK direct ; IEO vers le GAL U44
+  (f. 13), qui produit XHACK pour le DSP. [B] MC68901 § 2.1.4.3-2.1.4.4 : le MFP dont IEI
+  est bas passe son vecteur, IEO ne descend que s’il n’a rien. Le DSP rend IVR quand le
+  MFP passe la main. [C] La reconstruction Czuba de U44 écrit `!HACK = !MFPINT * !IACK *
+  IEOMFP` ; lue au pied de la lettre, la polarité de IEOMFP contredit la fiche ([F]).
+  Hatari sert le DSP d’abord (`newcpu.c:2926-2932` @ 36a8acf0) : écart voulu.
+- [B] Service Guide § 2.3.3.2 : GPIP3 reçoit « the DSP », et non le blitter. Le schéma
+  rév. L le précise (f. 3 et f. 9, 2026-12-05) : I3 = DSPINT, broche 22 du connecteur DSP
+  J9, rappelée par R148. La HREQ ne va qu’au niveau 6. Rien n’étant branché sur le port
+  DSP, GPIP3 reste à 1. [C] TOS 4.02/4.04 servent la HREQ par l’IACK vectorisé (IVR =
+  $FF, traitant en $3FC) et n’arment pas le canal GPIP3. GPIP5 reçoit le FDC, l’IDE et le
+  SCSI en ET câblé. GPIP7 reçoit SNDINT, et non le moniteur. TAI reçoit SOUNDINT.
 - [B] Schéma rév. A feuille 2, relue à 400 dpi : GPIP2 suit l’IRQ de l’ACIA MIDI (U24,
   tirée par R147), GPIP4 le ET des deux ACIA, GPIP7 (broche 32) SNDINT quel que soit le
   TOS. L’exception de Hatari pour TOS 2.07 (moniteur sur GPIP7) vaut pour la carte
   Sparrow, pas pour le Falcon030 : non reprise.
 - Le SCC est branché avec les horloges du Mega STE ([B] § 2.3.4 : PCLK à 8 MHz, RTxC à
-  3,672 MHz, TRxCB à 2,4576 MHz).
+  3,672 MHz, TRxCB à 2,4576 MHz), sauf PCLK : [B] rév. L f. 10 (p. 164), PCLK = CLK8 du
+  SDMA, 32 MHz de U37 divisés par 4, soit 8,000 MHz exacts et non l’horloge du bus
+  (2026-12-05, état v82). [F] TRxCA garde le repli BCLK de Hatari, alors que le schéma la
+  tire haut et la mène au récepteur du LAN.
 
 Registres du COMBEL :
 
@@ -137,9 +149,16 @@ Horloges :
 - [B] Schéma rév. A, feuilles 1 et 3 : un quartz Y3 de 32,084988 MHz (PAL) ou un
   oscillateur U65 de 32,215905 MHz (NTSC) produit CLK32 pour le COMBEL et VID32MHZ pour
   le VIDEL. L’horloge maîtresse du profil reste celle du quartz de la région.
-- [B] Feuille 13 : un oscillateur séparé U37 de 32,000 MHz attaque seulement EXTAL du DSP.
-- [B] Service Guide § 2.1.5.10 : FCCLK vaut 32 MHz divisé par 4 en DD, soit l’unité du
-  Scheduler. L’AJAX n’a donc pas de conversion d’horloge.
+- [B] Feuille 13 : un oscillateur séparé U37 de 32,000 MHz attaque EXTAL du DSP. Le schéma
+  rév. L (f. 7 et 14, 2026-12-05) montre qu’il attaque aussi CLK32I (broche 104) du SDMA.
+  Le SDMA en tire CLK8 (PCLK du SCC), CLK2 (PSG) et FCCLK (AJAX) : [B] § 2.1.6, tableau
+  du SDMA, p. PDF 30, lu sur l’image.
+- FCCLK vaut 32 MHz divisés par 1, 2 ou 4 selon le registre de densité. En DD, l’AJAX
+  tourne donc à 8,000 MHz, et non à l’unité du Scheduler (8,021 MHz en PAL). Ses cycles
+  sont convertis depuis 8 000 000 Hz (`Fdc.cpp`, 2026-12-05). Hatari dérive FCCLK du
+  quartz vidéo : écart voulu.
+- [B] CLK2 du PSG vaut 32 MHz / 16 = 2,000 MHz (même tableau). NeoST garde la grille
+  ST (bus / 32 = 250 663 Hz), +4,6 cents : ouvert au `TODO.md`.
 
 ## DSP56001 dans la machine
 

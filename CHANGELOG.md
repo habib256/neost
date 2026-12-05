@@ -1,5 +1,34 @@
 # Changelog — NeoST
 
+## 2026-12-05 — Falcon : le schéma rév. L corrige GPIP3, l'IACK de niveau 6 et trois horloges
+
+Feuilles du schéma C303007-001 rév. L (Service Guide C303062-001, p. PDF 155-168) relues sur
+image, à partir du relevé du jour ; le tableau du SDMA (§ 2.1.6, p. PDF 30) lu sur l'image, son
+OCR ayant perdu la ligne de CLK2.
+
+- **GPIP3 ne suit plus la HREQ du DSP** : I3 du MFP = DSPINT, broche 22 du connecteur DSP J9,
+  rappelée par R148 (f. 3, 9) ; la HREQ ne va qu'à XMFPINT (f. 14). [C] TOS 4.02/4.04 servent
+  la HREQ par IVR ($3FC) et n'arment jamais GPIP3. Rien sur le port DSP : GPIP3 = 1, comme
+  Hatari.
+- **Niveau 6 : le MFP passe avant le DSP** : IEI du MC68901 à la masse (R146), IEO vers le GAL
+  U44 qui produit HACK (f. 3, 13, 14) ; [B] MC68901 § 2.1.4.3-2.1.4.4. Hatari sert le DSP
+  d'abord : écart voulu. La polarité de IEOMFP dans la reconstruction Czuba de U44 reste [F].
+- **L'AJAX tourne à 8,000 MHz** (FCCLK du SDMA sur l'oscillateur U37, f. 7, 8, 14), et non au
+  quartz vidéo du bus (8,021 MHz en PAL) : cycles du FDC convertis.
+- **PCLK du SCC à 8,000 MHz** (CLK8 du SDMA, f. 10) ; Mega STE et TT inchangés. État v82.
+- **PSG** : CLK2 = 32 MHz / 16 = 2,000 MHz est désormais [B] ; NeoST garde la grille du bus
+  (+4,6 cents), ouvert au TODO. **`$FF8006`** : ponts U46 (et non « DIP U56 »), sens des bits
+  0-3 selon le § 2.1.9 écrit, valeur de Hatari gardée [F].
+- Grades montés sans changement de comportement : RTxC, TRxCB et TRxCA du SCC, `$FF9200`,
+  masque 24 bits, STERM, U37 et U41, registres de l'IDE, IOA4/6/7 du PSG.
+- Selftests : `dsp56001_logic` (GPIP3, ordre du niveau 6), `fdc_timing_logic`, `selftest_scc`
+  et `selftest_logic` (PCLK) ; chacun échoue sur le code d'avant.
+- Bancs verts sur le binaire final : boot TOS 4.04 et 4.02, DSP, son, vidéo `--quick`, états
+  `--quick`, IDE, SCSI, CD-ROM, TT uk, série du TT, `run_bus030_bench.py` (Entracte 16 792,
+  fenêtre 16 641-16 896), palier fast. Corpus de démos : seule `hmmm` trame 4200 a bougé,
+  attribuée par bissection à l'AJAX à 8,000 MHz ; images d'avant et d'après comparées (même
+  scène, objet à un autre angle), empreinte relevée à nouveau.
+
 ## 2026-12-05 — MFP : décompte engagé à l'arrêt ; ST Connexion débloqué, Obnoxious réduite
 
 - **Punish Your Machine, écran ST Connexion** (F8 du menu HELP) : noir définitif, il s'affiche
