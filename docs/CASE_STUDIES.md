@@ -1431,7 +1431,7 @@ et Sonolumineszenz en dépendaient.
 | Yepyha (Toons) | ✅ neige, logo Toons, ballons, salle en fil de fer, escargot (jusqu'à 4 800) | ✅ |
 | in2ition (Mystic Bytes, FPU) | ✅ mêmes écrans (logo, bokeh, titres) | ✅ |
 | Joy (New Beat) | ✅ logos New Beat et Joy animés | ✅ |
-| Obnoxious (Inter) | ⚠ logos, fil de fer, image, rayons jusqu'au 2026-12-04 ; depuis le compte des opérandes du 68030 (2026-12-05), figée en noir : son Timer D tombe pendant l'initialisation du mixeur (course de la démo, TODO « Obnoxious : course ») | noir puis partiel |
+| Obnoxious (Inter), lanceur à 10 VBL | ✅ logos, fil de fer, image, bulles, rayons (jusqu'à 6 000) quand son Timer D est programmé dans une phase saine ; figée en noir 320 × 100 dans ~19 % des phases du quartz du MFP : course de la démo elle-même, prouvée par balayage (section suivante) | noir puis partiel |
 | Beams (tSCc) | ✅ = Hatari | ✅ |
 | 124 Beers Later (Trio, VGA) | ✅ logo Trio, images | ✅ |
 | Chaos A.D. (DNT Crew), touche F | ✅ enchaîne jusqu'à 9 600 : disquette, anti-Intel, « presents », plasma en deux cadres, logo DNT dévoilé par blocs, « coming up » ; la hauteur du premier plasma (Hatari : moitié) reste [F] sans capture | plasma à mi-hauteur selon sa table |
@@ -1463,3 +1463,73 @@ mesure le 68030 et le trouve 25 % trop lent (TODO « Cycles de bus du 68030 sur 
 le plasma de
 Chaos A.D. à mi-hauteur chez Hatari, [F]. TT-Noise suit le manuel. Aucun verdict n'est adossé
 à une capture du fer, sauf l'image de Bound 4 qui égale celle de pouet (provenance non dite).
+
+### Obnoxious : la démo programme son Timer D sans l'arrêter (2026-12-05, lot fin)
+
+Symptôme : depuis `e065cc5c` (opérandes du 68030 comptés un à un), Obnoxious (Inter, 1995)
+se figeait sur un écran noir 320 × 100 vers la trame 2 080. La première explication
+(dérive du Timer D contre la VBL, fenêtre de ~8 %) était fausse ; la VBL n'y joue aucun rôle.
+
+Mécanisme, relevé par trace datée (`NEOST_TRACE_CYC`) et un journal temporaire des écritures
+du MFP. Juste après une attente de VBL, la démo installe son mixeur sous Timer D :
+
+```
+$1FB04  move.b #$F6,$FA25.w     ; TDDR = 246
+$1FB0A  andi.b #$F0,$FA1D.w     ; arrête Timer D
+$1FB10  ori.b  #$07,$FA1D.w     ; Timer D en délai /200
+```
+
+puis initialise le mixeur (`$1FE42`), qui ne pose la taille de bloc `$22BA0` qu'environ
+13 800 cycles plus loin (`$1FE68`). Or TOS 4.04 a laissé Timer D en délai /4 avec
+TDDR = 2 (horloge de l'USART à 9 600 bauds, [C] ROM exécutée, `[mfp] USART: 9600 baud … TDDR=2,
+prescaler /4`) : le compteur passe par 01 toutes les 8 horloges du MFP, 3,26 µs, soit 26,11
+cycles de 8 MHz. [B] MC68901 (janv. 1984) § 5.2.1 : TDDR écrit pendant que le timer compte
+n'est chargé qu'au prochain passage par 01 ; § 5.2.2, note du tableau : un timer arrêté
+garde son compteur, seul le résidu du prescaler est perdu. Deux issues :
+
+- le passage par 01 tombe entre l'écriture de TDDR et l'arrêt (21 cycles chez NeoST : la
+  durée de l'`andi.b` sur le MFP) : le compteur est rechargé à 246, la première interruption
+  vient 20 ms plus tard, après l'initialisation ; la démo tourne ;
+- sinon le compteur reste à 1 ou 2, l'arrêt le fige, et le redémarrage en /200 lève
+  l'interruption 200 ou 400 horloges MFP plus tard (653 ou 1 306 cycles) : en pleine
+  initialisation. Le mixeur (`$1FE98`) demande au DSP combien d'échantillons mixer (984),
+  puis boucle par blocs de `$22BA0` = 0 : sans fin.
+
+Dans le binaire d'avant `e065cc5c`, TDDR était écrit 6,6 cycles avant un passage par 01 ;
+après, 21,0 cycles avant, et l'arrêt arrivait 1/256 de cycle trop tôt. La phase dépend de
+tout ce qui précède, au cycle près ; sur le fer, le quartz de 2,4576 MHz du MFP est
+indépendant de l'oscillateur de 32,084988 MHz qui cadence le 68030 et le VIDEL ([B] schéma
+Falcon030 rév. A, f. 1 et 3 : `32MHZ` → `CLK32` du COMBEL et `VID32MHZ` du VIDEL ; quartz du MFP
+dans la liste des pièces du Service Guide), si bien qu'elle change à chaque lancement.
+
+Balayage : un lanceur (`Mshrink`, k × `Vsync`, `Pexec` d'`OBNOXI.PRG`) décale le départ de
+k trames, soit ~0,53 période du passage par 01 par trame. Sur k = 0 à 47 (binaire du lot,
+captures à 9 000 trames) : **9 lancements figés sur 48 (18,8 %)**, tous ceux où le passage
+tombait plus de 21 cycles après l'écriture de TDDR (le plus grand reste sain : 20,5 cycles ;
+le plus petit fatal : 21,2) ; la proportion attendue d'une phase uniforme est
+(26,11 − 21) / 26,11 = 19,6 %. La démo réinstalle son mixeur deux fois de plus (vers 2 440 et
+5 300 trames) ; la deuxième court la même course (TDDR y est restauré avec la valeur relue,
+le compteur vivant), sans échec dans l'échantillon.
+
+Ce n'est donc pas une durée fausse du modèle qui place NeoST dans la fenêtre : aucun choix
+de la période du Timer D (exacte, [B] quartz et prescaler), de la VBL ou du démarrage du
+programme ne ferait disparaître la fenêtre, qui ne dépend que de la durée de l'`andi.b`
+face à 3,26 µs. Elle ne se fermerait que si les deux écritures étaient séparées d'au moins
+3,26 µs (52 horloges du 68030) ; NeoST les sépare de 42 (la lecture et l'écriture de
+l'`andi.b`, chacune un cycle d'E/S de 4 horloges plus l'attente de 500 ns du MFP, [F] reprise
+du ST), soit 2,62 µs. Une attente du MFP plus courte sur le fer élargirait la
+part fatale (un tiers pour 2,2 µs). Le readme de la démo signale des blocages sans en
+connaître la cause (« There are still some falcons where the demo won't run correctly. We
+don't know why ») ; aucun témoignage chiffré trouvé
+(pouet prod 17786, 39 commentaires ; demozoo 55797 ; absent de la table de compatibilité
+d'Hatari).
+
+Recette du banc (`tools/run_falcon_demos.py`, `launch_vbls=10`) : le lanceur attend 10 VBL,
+phase saine au centre de la fenêtre (passage 14,3 cycles après TDDR à la première
+installation, 11,5 à la deuxième ; même issue avec `--mfp-phase-seed` 0, 21, 42 et 63).
+Empreintes à 3 600 (bulles), 4 800 (transition) et 6 000 (rayons) ; la trame 2 400 (noir
+de transition 320 × 100) n'est plus jugée. Tranché sur le fer par : la démo relancée une
+vingtaine de fois à froid sur un Falcon (une sur cinq environ doit se figer au même endroit,
+en noir juste après l'écran 800 × 240 du début), ou la durée d'un `andi.b` sur le MFP mesurée
+à l'analyseur logique.
+
