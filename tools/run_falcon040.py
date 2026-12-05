@@ -48,7 +48,7 @@ SLOTS = ["magic", "cpu", "fpu",
          "pf_count", "pf_d2", "pf_mem",
          "pf1_fmt", "pf1_ssw", "pf1_fa", "pf1_pc", "pf1_wb3s",
          "pf2_fmt", "pf2_ssw", "pf2_fa", "pf2_pc", "pf2_wb3s",
-         "ins1", "ins2", "fsin_instr", "alias"]
+         "ins1", "ins2", "fsin_instr", "alias", "ramtop", "ramvalid", "mxalloc"]
 OFF = {name: 4 * i for i, name in enumerate(SLOTS)}
 
 
@@ -62,11 +62,17 @@ def program():
     del a.code[:4]                       # pas de magie de cartouche
     lea_abs = lambda reg, addr: (a.w(0x41F9 | reg << 9), a.long(addr))
     move_l_imm_abs = lambda value, addr: (a.w(0x23FC), a.long(value), a.long(addr))
+    # Mxalloc(64 Kio, 1) : TT-RAM seule ([C] GEMDOS d'EmuTOS, xmaddalt en $01000000).
+    a.w(0x3F3C, 0x0001, 0x2F3C); a.long(0x10000); a.w(0x3F3C, 0x0044, 0x4E41, 0x508F)
+    a.w(0x2E00)                          # MOVE.L D0,D7 (gardé jusqu'après l'effacement)
     a.w(*SUPER)
     a.w(0x46FC, 0x2700)                  # MOVE #$2700,SR
     # Remise à zéro des relevés.
     lea_abs(0, RES); a.w(0x303C, len(SLOTS) - 1)
     a.label("clr_res"); a.w(0x4298); a.branch(0x51C8, "clr_res")   # CLR.L (A0)+ ; DBRA
+    a.w(0x23C7); a.long(slot("mxalloc"))
+    a.w(0x23F8, 0x05A4); a.long(slot("ramtop"))                        # ramtop
+    a.w(0x23F8, 0x05A8); a.long(slot("ramvalid"))                      # ramvalid
     # Cookies : parcours de la jarre ($5A0).
     a.w(0x2078, 0x05A0)                  # MOVEA.L $5A0.w,A0
     a.label("jar"); a.w(0x2018); a.branch(0x6700, "jar_end")       # MOVE.L (A0)+,D0 ; BEQ
@@ -206,6 +212,9 @@ def verdicts(v, cpu):
          f" FA ${v['be_io_fa']:08X}"),
         ("bus error, 32-bit hole", v["be_hole_fmt"] == 0x7008 and v["be_hole_fa"] == 0x40000000,
          f"format/vector ${v['be_hole_fmt']:04X}, FA ${v['be_hole_fa']:08X}"),
+        ("fast RAM seen by EmuTOS", v["ramtop"] == 0x02000000 and v["ramvalid"] == 0x1357BD13
+         and 0x01000000 <= v["mxalloc"] < 0x02000000,
+         f"ramtop ${v['ramtop']:08X}, ramvalid ${v['ramvalid']:08X}, Mxalloc(64 KiB, TT-RAM) = ${v['mxalloc']:08X}"),
         ("fast RAM", v["fast_fault"] == 0 and v["fast_value"] == 0x12345678,
          f"fault ${v['fast_fault']:04X}, read ${v['fast_value']:08X}"),
         ("$FFxxxxxx image", v["mirror"] == 0xA5A55A5A, f"read ${v['mirror']:08X}"),
