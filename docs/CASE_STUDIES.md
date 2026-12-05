@@ -1603,8 +1603,8 @@ inaccessible au robot ; absent de la table de compatibilité d'Hatari).
   3 600) : **15 figés sur 56 avant (26,8 %), 6 après (10,7 %)** ; k = 17, 23, 37, 38, 45, 46,
   aucune graine. Pas zéro : le lanceur du banc reste.
 - Durée des accès au MFP du Falcon : [B] schéma rév. A f. 2 et 3 (MFP U31 sur CLK4 du COMBEL),
-  [B] Service Guide C303062-001 § 2.1.5.4 et § 2.1.8.2, [C] équations des GAL U63/U68
-  (reconstruction R. Czuba 1997, `F030_GALs.zip`, SHA-256 `bead7487…`) : DSACK1 est le DTACK
+  [B] Service Guide C303062-001 § 2.1.5.4 et § 2.1.8.2, [D] listings des GAL U63/U68
+  reconstruits par R. Czuba, 1997 (`F030_GALs_Czuba.zip`, SHA-256 `bead7487…`) : DSACK1 est le DTACK
   du MFP validé par AS retardé de deux fronts, sans registre ; un accès dure donc max(4
   horloges, DTACK), ~5 à 12 horloges selon la phase de CLK4, et non 4 + 500 ns (12). L'écart
   entre les deux écritures tomberait vers 1,8 à 2,6 µs (4,5 à 6,3 horloges des timers, sur la

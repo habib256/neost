@@ -2301,13 +2301,14 @@ l'épingle locale `36a8acf0`). Récit : `CHANGELOG.md`, 2026-12-04 ; ouvert : `T
   NeoST faisait suivre la HREQ à GPIP3 avant. GPIP7 : même choix que Hatari, sauf TOS 2.07
   (Sparrow) où Hatari XORe encore le moniteur (`mfp.c:1930-1932`) — non repris, [F].
 - **[FS3] HREQ sur le niveau 6, vecteur IVR, MFP avant DSP à l'IACK** · voulu [B] (ordre),
-  [C]/[F] (GAL) — `Cpu68k.cpp` (IACK niveau 6). [B] schéma rév. L f. 3 : IEI du MC68901 tiré à
+  [C] (GAL) — `Cpu68k.cpp` (IACK niveau 6). [B] schéma rév. L f. 3 : IEI du MC68901 tiré à
   la masse par R146, IACK direct, IEO → GAL U44 (f. 13) → XHACK du DSP (f. 14) ; [B] MC68901
   § 2.1.4.3-2.1.4.4 et fig. 7-6 : le MFP en tête de chaîne passe son vecteur s'il a une
   interruption, IEO ne descend que s'il n'en a pas. Hatari sert le DSP d'abord
-  (`newcpu.c:2926-2932` @ `36a8acf0`) : **écart voulu depuis le 2026-12-05**. [C] Équation
-  Czuba `!HACK = !MFPINT * !IACK * IEOMFP` (U44.LCR) : polarité de IEOMFP [F], lue au pied de
-  la lettre elle contredit la fiche.
+  (`newcpu.c:2926-2932` @ `36a8acf0`) : **écart voulu depuis le 2026-12-05**. [C] Relevé
+  JEDEC de la puce (`U44.JED`, terme L0040, XOR de la broche 22 = 0) : HACK actif bas =
+  /XMFPINT · /XIACK · /XIEO_MFP, ce qui confirme l'ordre. [D] Le listing reconstruit par
+  R. Czuba (1997, `U44.LCR`) omet la négation de IEOMFP.
 - **[FS4] Lecture octet de `$FF8604-$FF860F` sans faute, écriture octet fautive** · [A]/[D] —
   `Fdc::read8`/`write8`. [A] `tests/buserror/results/fal_{n,c}_b.txt` pour la lecture ; Hatari
   `fdc.c:4759`, `5008` pour l'écriture. Identique à Hatari ; consigné parce que NeoST fautait

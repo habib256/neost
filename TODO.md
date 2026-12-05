@@ -795,8 +795,7 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
 - **DSP56001 et Crossbar** · P2 ◐ — le DSP exécute le code chargé par TOS ; le chargeur `.LOD`, `Dsp_ExecProg`, `Dsp_SetVectors` sous charge, les flux, les blocs typés, les indicateurs HF0-HF3, `Dsp_TriggerHC` et le SSI relié au DAC par `devconnect` sont vérifiés sous TOS 4.04 (`run_falcon_dsp.py`, `run_falcon_sound.py`) ; le SCI, le BCR, l'ADC vers la matrice et le mode réseau à huit créneaux sont modélisés ([guide](docs/FALCON_BRINGUP.md#dsp56001-dans-la-machine)). Restent :
   - la tranche de 64 unités du rattrapage du DSP ([F]) : juste au banc, non mesurée contre un Falcon ;
   - les [F] du SCI (RXD au repos, aucune horloge sur SCLK, phase du générateur de bauds après une écriture de SCCR), de la sonde du PSG (passe-haut de 20 Hz, moyenne pour filtre du codec) et de l'échelle du gain de l'ADC : un relevé sur un Falcon les trancherait ;
-  - ce que décode le port A du Falcon en Y:$FFC0-$FFFF (E/S externes, wio compté depuis le 2026-12-05 ; NeoST y garde le tableau de registres de Hatari) ;
-  - la polarité de IEOMFP dans les équations de U44 (reconstruction Czuba, [F]) : l'ordre MFP puis DSP à l'IACK de niveau 6 est tiré du schéma rév. L et de la fiche du MC68901 depuis le 2026-12-05 ; le JEDEC `U44.JED` relu avec la table des fusibles du GAL20V8, ou deux requêtes simultanées sur un Falcon, le confirmeraient ;
+  - ce que décode le port A du Falcon en Y:$FFC0-$FFFF (E/S externes, wio compté depuis le 2026-12-05 ; NeoST y garde le tableau de registres de Hatari).
 - **Démos Falcon et TT : titres restants du corpus** · P2 ⭘ — corpus et verdicts dans
   [`docs/CASE_STUDIES.md`](docs/CASE_STUDIES.md) § *Démos Falcon et TT*. Restent : le plasma de
   Chaos A.D. ; Lost Blubb, X-tasie et Agony n'ont pas d'empreintes (recettes à la souris ou au

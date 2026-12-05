@@ -81,6 +81,7 @@ gitignoré car sous copyright.
 | WD1772 | `WD177X-00.pdf` | Scan médiocre, OCR à revérifier sur l'image |
 | ACIA 6850 | `MC6850.pdf` | Copie hébergée par un tiers |
 | SCC 85C30 | `Zilog_SCC_ESCC_UM.pdf`, `Zilog_PS0117.pdf` | |
+| GAL du Falcon030 | `F030_GALs_Czuba.zip` | Pas un document Atari. `U44.JED` est un relevé de la puce (lu par L. Amsdon) : grade C, comme un dump de ROM, une fois décodé avec la table du GAL20V8. `U44.LCR`, les sources `U62/U63/U68.GAL` (dont les `.JED` sont assemblés) et `U67` sont des listings reconstruits par R. Czuba (1997) : grade D ; `U44.LCR` omet des négations que le relevé montre |
 
 **Non trouvés** : RP5C15 (RTC), HD6301 (IKBD), schéma du GLUE/MMU du ST et du Mega STE, schéma
 du Shifter ST.

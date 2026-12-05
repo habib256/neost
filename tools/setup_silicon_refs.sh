@@ -192,10 +192,12 @@ doc Atari_Falcon030_Schematic_RevA.pdf 4b3764953757684c8c5ab77f4d198057052003f70
 # du COMBO (16, 8, 4 MHz, 500 kHz), § 2.1.8 PAL U68/U63/U62 et GAL U44 (sans équations), § 2.3.3 MFP.
 doc Atari_Falcon030_Service_Guide_C303062-001_1992.pdf 05c2d222a9efa2d79d2fa3fded58b9bd76472f6713a4b3147b036f82b0395a98 \
     "$ARCH/Atari_Falcon030_Service_Guide_P_C303062-001_Oct_1_1992/Atari_Falcon030_Service_Guide_P_C303062-001_Oct_1_1992.pdf"
-# Équations des GAL U62/U63/U67/U68 (sources .GAL et .JED) et U44 (.JED, .LCR) du Falcon030 :
-# « FALCON 030 V1.0 - May 30, 1997 », reconstruction de R. Czuba (relevé des puces, pas un
-# document Atari) : grade C. U68 retarde AS de deux fronts (DLYAS) ; U63 fait DSACK1 du DTACK
-# du COMBEL ou de celui du MFP, validé par DLYAS ; U62 fait LDS/UDS combinatoires.
+# GAL du Falcon030, archive de R. Czuba. Deux natures, deux grades (docs/REFERENCE_LADDER.md) :
+# U44.JED est un relevé de la puce (« gelesen durch Lyndon Amsdon », mis en forme par GABI) :
+# [C], comme un dump de ROM ; U44.LCR et les sources U62/U63/U68.GAL (« FALCON 030 V1.0 - May 30,
+# 1997 », leurs .JED en sont assemblés par GAL-Assembler) et U67 sont des listings reconstruits
+# par un tiers : [D]. U68 retarde AS de deux fronts (DLYAS) ; U63 fait DSACK1 du DTACK du COMBEL
+# ou de celui du MFP, validé par DLYAS ; U62 fait LDS/UDS combinatoires ; U44 fait HACK.
 doc F030_GALs_Czuba.zip bead7487ae15ca9834bea8eade6848f8313f958e74269866b9f5bf209cf27ed1 \
     "https://web.archive.org/web/20060508215118id_/http://www.czuba-tech.com/old/F030_GALs.zip"
 # Atari Corp., « Atari Computer System Interface (ACSI) », notes d'application, 27 sept. 1985

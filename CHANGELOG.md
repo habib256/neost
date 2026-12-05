@@ -12,7 +12,9 @@ OCR ayant perdu la ligne de CLK2.
   Hatari.
 - **Niveau 6 : le MFP passe avant le DSP** : IEI du MC68901 à la masse (R146), IEO vers le GAL
   U44 qui produit HACK (f. 3, 13, 14) ; [B] MC68901 § 2.1.4.3-2.1.4.4. Hatari sert le DSP
-  d'abord : écart voulu. La polarité de IEOMFP dans la reconstruction Czuba de U44 reste [F].
+  d'abord : écart voulu. [C] Le relevé JEDEC de U44 (`U44.JED`, décodé avec la table du GAL20V8)
+  donne HACK = /XMFPINT · /XIACK · /XIEO_MFP et confirme l'ordre ; le listing de R. Czuba
+  (`U44.LCR`, [D]) omettait la négation de IEOMFP. Les listings U62/U63/U68 passent de [C] à [D].
 - **L'AJAX tourne à 8,000 MHz** (FCCLK du SDMA sur l'oscillateur U37, f. 7, 8, 14), et non au
   quartz vidéo du bus (8,021 MHz en PAL) : cycles du FDC convertis.
 - **PCLK du SCC à 8,000 MHz** (CLK8 du SDMA, f. 10) ; Mega STE et TT inchangés. État v82.
@@ -46,7 +48,7 @@ OCR ayant perdu la ligne de CLK2.
   (10,7 %). Hatari @ `36a8acf0` passe le cas fatal par sa règle refusée ; le 984 du DSP est une
   constante du programme DSP ; le lanceur du banc reste.
 - **Accès au MFP du Falcon, chiffrés et non appliqués** : [B] schéma rév. A f. 2-3, [B] Service
-  Guide C303062-001 § 2.1.5.4 et 2.1.8.2, [C] équations des GAL U63/U68 (R. Czuba 1997) : DSACK1
+  Guide C303062-001 § 2.1.5.4 et 2.1.8.2, [D] listings des GAL U63/U68 (R. Czuba 1997) : DSACK1
   = DTACK · AS retardé de deux fronts, sans registre ; cycle d'E/S de 4 horloges au moins
   (confirme le modèle) ; un accès MFP vaudrait ~5 à 12 horloges et non 12. Trois documents
   ajoutés à `tools/setup_silicon_refs.sh`.

@@ -97,8 +97,10 @@ Interruptions et entrées du MFP :
   (p. 157), IEI du MC68901 tiré à la masse par R146, IACK direct ; IEO vers le GAL U44
   (f. 13), qui produit XHACK pour le DSP. [B] MC68901 § 2.1.4.3-2.1.4.4 : le MFP dont IEI
   est bas passe son vecteur, IEO ne descend que s’il n’a rien. Le DSP rend IVR quand le
-  MFP passe la main. [C] La reconstruction Czuba de U44 écrit `!HACK = !MFPINT * !IACK *
-  IEOMFP` ; lue au pied de la lettre, la polarité de IEOMFP contredit la fiche ([F]).
+  MFP passe la main. [C] Relevé JEDEC de la puce, `U44.JED` (lu par L. Amsdon), décodé avec
+  la table du GAL20V8 en mode complexe : HACK (actif bas) = /XMFPINT · /XIACK · /XIEO_MFP,
+  le DSP n'est acquitté que si IEO descend. [D] Le listing reconstruit par R. Czuba (1997),
+  `U44.LCR`, écrit `IEOMFP` sans négation : erreur du listing, pas du câblage.
   Hatari sert le DSP d’abord (`newcpu.c:2926-2932` @ 36a8acf0) : écart voulu.
 - [B] Service Guide § 2.3.3.2 : GPIP3 reçoit « the DSP », et non le blitter. Le schéma
   rév. L le précise (f. 3 et f. 9, 2026-12-05) : I3 = DSPINT, broche 22 du connecteur DSP
@@ -343,7 +345,7 @@ pour un port étroit). Le paiement a lieu avant l'accès.
 | --- | ---: | --- |
 | ST-RAM | 4 horloges | [B] Service Guide § 2.1.4 « usually four clock cycles », § 2.1.9 (U56-1 : 0 ou 1 attente) |
 | ROM | 4 horloges | [F] ROM de 125 ns ([B] § 2.1.3) : sans attente, 156 − 25 − 4 = 127 ns ne suffisent pas ([B] Data Sheet spécs 6 et 27, UM § 7.3.1) ; U56-3/4 non relevés |
-| E/S (COMBEL, VIDEL, MFP, PSG, IDE, cartouche) | 4 horloges, plus les attentes propres au MFP, au PSG et à l'ACIA | [C] équations des GAL U63/U68, reconstruction R. Czuba 1997 (`F030_GALs.zip`, SHA-256 `bead7487…`) : DSACK1 = DTACK du COMBEL ou du MFP · DLYAS (AS retardé de deux fronts), combinatoire → 4 horloges au moins ([B] MC68030 UM 3e éd. § 7.3.1-7.3.2 : DSACK échantillonné fin S2 puis aux fronts descendants) ; [F] phase de CPUCLKB. Pour le MFP ([B] schéma rév. A f. 2 : U31 sur CLK4 ; MC68901 § 7.7 : DTACK ≤ 220 ns après le front descendant qui reconnaît CS) l'attente ne s'ajoute pas : max(4 horloges, DTACK), ~5 à 12 horloges selon la phase de CLK4 ; le modèle (4 horloges + 500 ns reprises du ST, [D] Hatari) en est une borne haute, non corrigée (chiffrage dans `Cpu68k.cpp`, 2026-12-05) |
+| E/S (COMBEL, VIDEL, MFP, PSG, IDE, cartouche) | 4 horloges, plus les attentes propres au MFP, au PSG et à l'ACIA | [D] listings des GAL U63/U68 reconstruits par R. Czuba, 1997 (`F030_GALs_Czuba.zip`, SHA-256 `bead7487…`) : DSACK1 = DTACK du COMBEL ou du MFP · DLYAS (AS retardé de deux fronts), combinatoire → 4 horloges au moins ([B] MC68030 UM 3e éd. § 7.3.1-7.3.2 : DSACK échantillonné fin S2 puis aux fronts descendants) ; [F] phase de CPUCLKB. Pour le MFP ([B] schéma rév. A f. 2 : U31 sur CLK4 ; MC68901 § 7.7 : DTACK ≤ 220 ns après le front descendant qui reconnaît CS) l'attente ne s'ajoute pas : max(4 horloges, DTACK), ~5 à 12 horloges selon la phase de CLK4 ; le modèle (4 horloges + 500 ns reprises du ST, [D] Hatari) en est une borne haute, non corrigée (chiffrage dans `Cpu68k.cpp`, 2026-12-05) |
 | Port hôte du DSP | 4 horloges par octet | [B] minimum 3 + [F] une attente ([Port hôte vu du 68030](#port-hôte-vu-du-68030)) |
 | Toute zone, processeur à 8 MHz | 3 horloges | [F] minimum du cycle asynchrone |
 

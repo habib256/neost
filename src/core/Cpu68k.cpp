@@ -879,8 +879,8 @@ public:
     //   [B] Falcon030 Service Guide C303062-001 (1ᵉʳ oct. 1992, sha256 05c2d222) § 2.1.5.4 :
     //   le COMBO tire du 32 MHz les horloges de 16, 8, 4 MHz et 500 kHz ; § 2.1.8.2 : la PAL
     //   U63 produit le DTACK vers le système et DSACK1 (pas d'équations dans le guide).
-    //   [C] Équations des GAL du Falcon, reconstruction R. Czuba 1997 (F030_GALs.zip, SHA-256
-    //   bead7487) : U68 DLYAS = AS retardé de deux fronts d'horloge ; U63 DSACK1 = DTACK du
+    //   [D] Listings des GAL du Falcon reconstruits par R. Czuba (1997), U63.GAL/U68.GAL/U62.GAL
+    //   (F030_GALs_Czuba.zip, SHA-256 bead7487 ; leurs .JED en sont assemblés, pas relevés) : U68 DLYAS = AS retardé de deux fronts d'horloge ; U63 DSACK1 = DTACK du
     //   COMBEL ou du MFP (EDTACK) · DLYAS, COMBINATOIRE ; U62 LDS/UDS combinatoires. D'où un
     //   cycle d'E/S de 4 horloges au moins ([B] MC68030 UM § 7.3, DSACK échantillonné aux
     //   fronts descendants), et pour le MFP max(4 horloges, DTACK) : l'attente ne S'AJOUTE
@@ -1509,13 +1509,18 @@ public:
         //     interruption ; le DSP ne reçoit HACK que lorsque le MFP passe la main.
         // [B] DSP56000/DSP56001 UM (Motorola 1990), SHA-256 036102ba… § 10.2.3.5 p. 10-25
         //     et § 10.2.4.6 p. 10-27 : HACK avec HREQ assertée place IVR sur le bus.
-        // [C] Équations de U44, reconstruction de R. Czuba (F030_GALs_Czuba.zip, U44.LCR,
-        //     SHA-256 bead7487…) : « !HACK = !MFPINT * !IACK * IEOMFP ». [F] Polarité de
-        //     IEOMFP : lue au pied de la lettre (HACK quand IEO est HAUT), elle contredit la
-        //     fiche et rendrait inopérantes les interruptions du MFP ; le même fichier écrit
-        //     DSPDS sans négation alors que U68 (même auteur) le sort actif bas. Tranché par :
-        //     le JEDEC U44.JED relu avec la table des fusibles du GAL20V8, ou deux requêtes
-        //     simultanées sur le fer.
+        // [C] Relevé JEDEC de la puce U44 (GAL20V8 « gelesen durch Lyndon Amsdon »,
+        //     F030_GALs_Czuba.zip/U44.JED, SHA-256 38d2de3b… ; archive bead7487…), décodé en
+        //     mode complexe (SYN = AC0 = 1) avec la table des colonnes de [D] MAME
+        //     src/tools/jedutil.cpp, pinfusecolumns_combinatorialcomplex @ ce391499d3 : le
+        //     terme de la broche 22 (L0040) ne garde que les colonnes 19, 23 et 27, littéraux
+        //     complémentés des broches 19 (MFPINT), 18 (IACK) et 17 (IEOMFP) ; XOR de la broche
+        //     22 (L2560) = 0, sortie active basse. XHACK descend donc quand XMFPINT, XIACK et
+        //     XIEO_MFP sont bas : le DSP n'est acquitté que si IEO du MFP descend, ce qui
+        //     confirme l'ordre ci-dessus. Contrôle de la table : le terme d'AXDSP (L0360)
+        //     décode $FFA200-$FFA23F, le port hôte du DSP ([B] Service Guide § 2.1.8.5).
+        // [D] Listing reconstruit par R. Czuba (1997), U44.LCR : « !HACK = !MFPINT * !IACK *
+        //     IEOMFP » ; le « ! » y manque sur IEOMFP et DSPDS, que le relevé donne actifs bas.
         // [D] Hatari newcpu.c:2926-2932 @ 36a8acf0 sert le DSP AVANT le MFP : écart voulu
         //     (docs/HATARI_DIVERGENCES.md).
         if (level == 6 && (g_cur->bus->mfp || g_cur->bus->mfpTt)) {
