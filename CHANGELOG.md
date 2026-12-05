@@ -60,7 +60,10 @@ les limites dans [`docs/TT_BRINGUP.md`](docs/TT_BRINGUP.md) et
   la sous-alimentation réémet TX (§ 11.3.2.3.5 « still present in the TX », § 11.3.2.3.13) :
   [F] et sonde retirés. Restent [F], sondés : RE en handshake (horloge gatée, début non daté),
   à la demande sous la synchro de la matrice (hors manuel), accès intercalé dans la séquence
-  d'effacement (`dsp.ssi_clear_sequence_interrupted`, nouvelle). Format d'état **v86**.
+  d'effacement (`dsp.ssi_clear_sequence_interrupted`, nouvelle), RE posé en cours de mot : le
+  mot passe, comme avant (`dsp.ssi_re_set_mid_word`) ; le prendre au début aussi bloquait
+  Chaos A.D. sur l'écran « intel » à la trame 6000 (bascules isolées : seule celle-ci
+  rétablit l'empreinte). Format d'état **v86**.
 
 ## 2026-12-05 — DSP56001 : erreurs du SSI d'après le manuel, rustine d'Hatari retirée
 

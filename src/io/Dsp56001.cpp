@@ -1617,12 +1617,17 @@ void Dsp56001::Core::dsp_core_ssi_Receive_SC0()
 	   transfer into RX. If data is being received while this bit is cleared, the remainder of
 	   the word will be shifted in and transferred to the SSI receive data register » ; en mode
 	   réseau, « clearing RE and setting it again will disable the receiver after reception of
-	   the current data word ». RE est donc pris au DÉBUT du mot (ssiRxWordStart, appelé par
-	   le Crossbar en flux continu). Déduction : un RE posé en cours de mot ne vaut qu'au mot
-	   suivant (même échantillonnage). Sans début connu (horloge gatée du handshake), RE est
+	   the current data word ». Un mot commencé RE posé passe donc même si RE tombe avant sa fin
+	   (ssiRxWordStart, appelé par le Crossbar au début de chaque mot en flux continu).
+	   [F] RE posé en cours de mot (mode normal ; en réseau l'attente de trame s'applique) : le
+	   manuel ne dit rien. Le lire au début aussi (le mot serait perdu) casse Chaos A.D. (DNT
+	   Crew : RE posé puis coupé à chaque VBL autour d'un flux DMA → DSP ; trame 6000 bloquée
+	   sur l'écran « intel » au lieu du plasma, mesuré le 2026-12-05) : NeoST garde le mot,
+	   comme avant. Sonde dsp.ssi_re_set_mid_word ; tranché par une capture de SC0/SRD et de
+	   l'écriture de CRB sur un Falcon. Sans début connu (horloge gatée du handshake), RE est
 	   lu à la fin du mot. */
-	const bool enabled = S.ssi.rxLatch ? S.ssi.rxLatch == 2 && S.ssi.waitFrameRX == 0
-	                                   : S.ssi.crb_re && S.ssi.waitFrameRX == 0;
+	const bool enabled = (S.ssi.crb_re || S.ssi.rxLatch == 2) && S.ssi.waitFrameRX == 0;
+	if (S.ssi.rxLatch == 1 && enabled) NEOST_F("dsp.ssi_re_set_mid_word");
 	if (enabled) {
 		if (sr & (1<<DSP_SSI_SR_RDF)) {
 			sr |= 1<<DSP_SSI_SR_ROE;

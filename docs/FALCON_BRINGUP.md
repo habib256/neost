@@ -289,7 +289,10 @@ Horloges :
   `NEOST_F` : RE lu à la fin du mot en handshake DMA → DSP, horloge gatée sans début daté
   (`dsp.ssi_re_cleared_mid_word`) ; mode à la demande avec la synchro d'émission tenue par la
   matrice, hors manuel (`dsp.ssi_on_demand_no_data`) ; accès à un autre registre du SSI entre
-  les deux moitiés de la séquence d'effacement (`dsp.ssi_clear_sequence_interrupted`).
+  les deux moitiés de la séquence d'effacement (`dsp.ssi_clear_sequence_interrupted`) ; RE posé
+  en cours de mot, sur lequel le manuel se tait : le mot passe, comme avant (`dsp.ssi_re_set_mid_word`) —
+  le lire au début aussi bloquait Chaos A.D. sur l'écran « intel » (trame 6000), qui pose et
+  coupe RE à chaque VBL autour d'un flux DMA → DSP.
 - Handshake DMA → DSP à 32 MHz : mots décalés de deux bits ([D] Hatari, lecteur MPEG de
   nocrew) dès que la liaison est établie, et premier mot absorbé (2026-12-05, [C] Lockup :
   le premier mot lu est la durée de son morceau, `$582F`, soit `(w0 << 2) | (w1 >> 14)`).

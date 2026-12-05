@@ -854,7 +854,7 @@ void testSsiErrors() {
         check("SSI : RE effacé en cours de mot, le mot passe (RDF)", bit(d, RDF), 1);
         d.step();
         check("SSI : RE effacé en cours de mot, RX", d.reg(X1), 0x123400);
-        // Mot commencé RE à 0, RE posé pendant le mot : ne vaut qu'au mot d'après.
+        // Mot commencé RE à 0, RE posé pendant le mot : [F] gardé (Chaos A.D.), le mot passe.
         Fresh g; Dsp56001& e = g.d;
         load(e, {enc::movepImm(0x2c), 0x004000, enc::movepImm(0x2d), 0x002000,
                  enc::movepReg(false, X1, RXTX), enc::jmp(5)});
@@ -863,12 +863,9 @@ void testSsiErrors() {
         e.step();                                    // RE posé pendant le mot
         e.ssiRxFrameSync(true);
         e.ssiReceive(0x5555);
-        check("SSI : RE posé en cours de mot, ce mot ne passe pas", bit(e, RDF), 0);
-        e.ssiRxWordStart(true);
-        e.ssiRxFrameSync(true);
-        e.ssiReceive(0x6666);
+        check("SSI : RE posé en cours de mot, le mot passe ([F], Chaos A.D.)", bit(e, RDF), 1);
         e.step();
-        check("SSI : RE posé, le mot suivant passe", e.reg(X1), 0x666600);
+        check("SSI : RE posé en cours de mot, RX", e.reg(X1), 0x555500);
     }
     {   // 8. Reprise d'état entre les deux moitiés de la séquence d'effacement de ROE.
         Fresh f; Dsp56001& d = f.d;
