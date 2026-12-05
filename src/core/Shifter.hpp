@@ -653,6 +653,7 @@ public:
     // Pilote les tics Timer B event-count (Machine::onTimerB), comme Hatari
     // Video_AddInterruptTimerB recalculé par ligne.
     bool liveLineDisplayed(int line) {
+        if (videlGrid()) return bus_.videl().lineDisplayed(line);   // Falcon : VDB/VDE en direct
         return nativeTiming() ? line >= ttGeometry_.dispStartLine &&
                           line < ttGeometry_.dispStartLine + ttGeometry_.displayLines
                         : glue_.liveLineDisplayed(line);
@@ -663,6 +664,7 @@ public:
     // événements (RENDER, Timer B, TBI) sur la ligne latchée.
     bool videlGrid() const { return videlFrame_ && videlCadence_; }
     int videlStartLine(int line) { return bus_.videl().startLine(line); }
+    int videlLiveLines(int line) const { return bus_.videl().liveLinesPerFrame(line); }
     Videl::LineTiming videlLine(int line) const { return bus_.videl().lineTiming(line); }
 
     // RESTART du compteur vidéo en fin de trame (port Video_RestartVideoCounter,

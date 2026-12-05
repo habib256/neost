@@ -2337,8 +2337,12 @@ différentiel `tools/dsp_lockstep` (les écarts y sont neutralisés un par un).
   @ a03cd7c3). Sur le Falcon les broches ne sortent pas ([B] Toolkit Hardware.26) : RXD au
   repos [F], aucune horloge externe [F].
 - **[DSP12] États d'attente du BCR** · [B] UM § 9.2.2, tableau A-14 — +wx/+wy/+wp cycles par
-  accès externe, BCR = `$FFFF` au reset. Hatari les ignore. Sans effet sur les programmes
+  accès externe, BCR = `$FFFF` au reset ; +wio sur Y:$FFC0-$FFFF, les E/S externes ([B] UM
+  § 3.2.2, 2026-12-05). Hatari les ignore. Sans effet sur les programmes
   chargés par TOS 4.04, dont les chargeurs écrivent BCR = 0 ([C] `$E4AA99`).
+- **[DSP13] Créneau désactivé par TSR** · [B] UM § 11.3.2.3.13 — STD en haute impédance
+  pendant le créneau, lu à zéro par la matrice (STD tiré à la masse, [B] schéma rév. A f. 8).
+  Hatari (`dsp_core.c` @ a03cd7c3) efface TDE et réémet TX.
 
 ### Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc
 
@@ -2373,6 +2377,11 @@ Détail et sources dans `src/core/Crossbar.cpp` ; banc `tools/crossbar_diff`.
   compris), Hardware.28 (huit mots de 16 bits par trame au plus) — l'émission du DSP sert
   max(2 × pistes, DC + 1) créneaux et l'enregistrement en garde jusqu'à huit. Hatari ne sert
   que les pistes de lecture.
+- **[XB13] Handshake DMA → DSP à 32 MHz : décalage dès la liaison, premier mot absorbé** ·
+  [C] Lockup (2026-12-05) — Hatari (`crossbar.c:1669-1678` @ a03cd7c3) ne décale qu'après la
+  première demande du DSP, et livre d'abord `(0 << 2) | (w0 >> 14)`. Le flux de Lockup n'est
+  aligné que si le DSP lit d'abord `(w0 << 2) | (w1 >> 14)` (durée du morceau en ticks).
+  [F] Instant où la liaison reprend son retard.
 
 ### Écarts ouverts
 
@@ -2515,7 +2524,9 @@ carte, [B]) ; les valeurs des modes, des tables de TOS 4.04 reprises par EmuTOS 
   rejoue au pixel les écritures de palette faites pendant le DE ([B] spécification 1992
   § 4.1.1) et latche le mode de chaque ligne au début de son DE ([D] Falcon_MiSTer, [F]
   instant exact). HHT, HDB, horloge et largeur de pixel sont pris au début de chaque
-  ligne (2026-12-04, [D] Falcon_MiSTer). Les bordures se peignent à la fin de la trame, chaque pixel avec la couleur
+  ligne (2026-12-04, [D] Falcon_MiSTer) ; HBE, HBB et LWD latchés à chaque ligne, VFT, VDB,
+  VDE, VBB et VBE comparés au début de chaque ligne (2026-12-05, [D] Falcon_MiSTer ; la
+  spécification A5, [B], nomme les compteurs sans dater la prise d'effet) : Hatari les prend tous à la VBL. Les bordures se peignent à la fin de la trame, chaque pixel avec la couleur
   de bordure de son instant (écritures datées au faisceau) : une écriture de la couleur 0 dans
   la bordure haute s'y voit là où elle tombe.
 - **[VD12] Terme du bit 8 de VCO dans la bordure gauche** · [B]/[C]/[E] — `Videl::layout`.

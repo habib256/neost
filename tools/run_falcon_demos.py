@@ -321,12 +321,13 @@ TITLES = {
     "ekosys":   dict(machine="falcon", rom="tos404.img", dir="falcon/exosys/EKOSYS", prg="SYSTEM.PRG",
                      frames={3600: "a2f15b5f649cc69b", 5400: "7ebcc423732d7c14"}),
     "enrage":   dict(machine="falcon", rom="tos404.img", dir="falcon/enrage/ENRAGE", prg="AVENA_DC.PRG",
-                     opts=["--key-hold", "10", "--keys-at", "2000", " "], frames={3600: "85ff2875977750b2", 6000: "5624e64cb17a06a6"}),
+                     opts=["--key-hold", "10", "--keys-at", "2000", " "], frames={3600: "85ff2875977750b2", 6000: "0783355cd2666325"}),
     "whirl":    dict(machine="falcon", rom="tos404.img", dir="falcon/whirl/XTREAM", prg="WHIRPOOL.PRG",
-                     frames={4000: "33836c12529e0fb1", 6000: "dd8fdb8617fdb86f"}),
-    # Lockup : mixeur sous la minuterie du SCI et handshake DMA → DSP tenu (123c7c04).
+                     frames={4000: "33836c12529e0fb1", 6000: "858971c2fada6462"}),
+    # Lockup : mixeur sous la minuterie du SCI et handshake DMA → DSP tenu (123c7c04) ; 5400
+    # relevée de nouveau le 2026-12-05 (premier mot du handshake à 32 MHz : musique décodée).
     "lockup":   dict(machine="falcon", rom="tos404.img", dir="falcon/lockup_v13/Demo", prg="DEMO.TOS",
-                     frames={3600: "8c74d8211a868bff", 5400: "477f9b6d158bde56"}),
+                     frames={3600: "8c74d8211a868bff", 5400: "96b3ad2cde8c2c3f"}),
     # Delta : modules chargés par Fread(h, -1, …) (2c5645ca) ; « 1 » au menu ASCII, « a » au
     # menu graphique (la touche frappée pendant l'intro est lue et jetée par la démo).
     "delta":    dict(machine="falcon", rom="tos404.img", dir="falcon/delta", prg="DEMO.TOS",

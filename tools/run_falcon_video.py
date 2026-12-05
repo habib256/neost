@@ -318,6 +318,8 @@ def check_raster(path):
 #      couleur 0 = vert, HHT rendu ;
 #   c. fin du DE de la ligne S_VMD − 1 : VMD bit 2 (deux horloges par pixel au lieu de quatre) ;
 #   d. fin de la dernière ligne : VMD rendu.
+# Une ligne VMD dure la moitié d'une ligne de la trame : son effacement (de son HBB à sa fin) tombe
+# dans la seconde moitié de la rangée, noir ; le reste est de la bordure.
 # Jugés : (1) la première rangée dont la bordure gauche est verte. Lignes doublées dès la
 # ligne S_HHT : l'échéance tombe dans la ligne S_HHT + 10 (1 318 µs / 127,7 µs), la rangée
 # S_HHT + 11 est la première verte ; un HHT pris à la trame suivante la mettrait en S_HHT + 21.
@@ -416,13 +418,131 @@ def check_scan(path):
                 return out[1:]
             before = {r for y in range(S_HHT - 8, S_HHT - 2) for r in runs(y, 0, 300)}
             after = {r for y in range(S_VMD + 2, RASTER_H - 1) for r in runs(y, 0, 140)}
-            tail = all(at(ox + x, oy + y) == green
-                       for y in range(S_VMD + 2, RASTER_H - 1) for x in range(170, RASTER_W))
+            # Seconde moitié : bordure, sauf l'effacement de la ligne courte entre son HBB et sa
+            # fin (HBB et HHT comptés dans l'unité de la ligne, Videl « Registres verticaux »).
+            seg = [at(ox + x, oy + y) for y in range(S_VMD + 2, RASTER_H - 1) for x in range(170, RASTER_W)]
+            tail = all(c in (green, (0, 0, 0)) for c in seg) and sum(c == green for c in seg) > len(seg) // 2
             ok = timer_ok and before == {8} and after == {4} and tail
             return ok, (f"active at ({ox},{oy}); first green left border at row {first} "
                         f"(expected {lo + 2}, {lo}..{hi}; {S_HHT + 21} if HHT waited for the next "
                         f"frame); bar runs before {sorted(before)}, after VMD {sorted(after)}, "
                         f"second half of VMD lines {'border' if tail else 'NOT border'}")
+    return False, "active area not found"
+
+
+# --- Registres verticaux en direct, fenêtre visible et largeur lue de chaque ligne ------------
+# Mode RGB $0022 (320 × 200, 4 plans Falcon), couleur 0 (bordure) rouge, synchronisé sur le
+# compteur vidéo comme « scan », à chaque trame :
+#   a. ligne V_HBE : HBE + 8 unités (écrit après le DE de la ligne précédente, rendu après le
+#      sien) : le bord gauche de la rangée est noir ;
+#   b. lignes V_LWD et V_LWD + 1 : LWD 40 mots au lieu de 80, LOF 40 (le pas reste de 160
+#      octets) : la seconde moitié de leur zone active est de la bordure ;
+#   c. fin du DE de la ligne V_CUT − 1 : VDE = VDB + 2 × V_CUT (l'affichage s'arrête), puis le
+#      Timer A en délai (V_TIMER comptes de 26,04 µs, ~10 lignes) ; à son échéance VDE rendu.
+#      Les rangées de l'arrêt sont de la bordure et le compteur vidéo s'est arrêté : l'image
+#      reprend avec sa rangée V_CUT ;
+#   d. compteur à la rangée V_BB de l'image : VBB = VFC pair + 4 (effacement deux lignes plus
+#      loin), rendu 8 rangées plus loin : des rangées entièrement noires.
+# [D] Falcon_MiSTer rtl/falcon/falcon_videl.sv @ 03d7ec28 : VDB/VDE comparés au compteur au HDB
+# de chaque ligne, VBB/VBE au début de la ligne, HBB/HBE/LWD latchés au début de chaque ligne,
+# effacement noir. Hatari (rendu à la VBL) n'est pas un juge de ce cas. [F] Aucune mesure sur un
+# Falcon : vérité terrain du modèle.
+V_HBE, V_LWD, V_CUT, V_BB, V_TIMER = 20, 40, 100, 150, 25
+
+
+def vscan_program():
+    image = image_bytes(RASTER_W, RASTER_H, 4)
+    pal = b"".join(struct.pack(">I", (r << 24) | (g << 16) | b)
+                   for r, g, b in (RED if i == 0 else palette_rgb(i) for i in range(16)))
+    code = []
+    def w16(*ws):
+        code.extend(ws)
+    def wait(target, op):
+        w16(0x0148, 0x0000, 0xB0BC, (target << 8) >> 16, (target << 8) & 0xFFFF, op)
+    w16(0x3F3C, RASTER_MODE, 0x3F3C, 3)               # Setscreen(ecran, ecran, 3, mode)
+    w16(0x2F3C, SCREEN >> 16, SCREEN & 0xFFFF, 0x2F3C, SCREEN >> 16, SCREEN & 0xFFFF)
+    w16(0x3F3C, 5, 0x4E4E, 0x4FEF, 14)
+    w16(0x42A7, 0x3F3C, 0x0020, 0x4E41, 0x5C8F)       # Super(0)
+    w16(0x46FC, 0x2700)                               # move.w #$2700,sr
+    pal_at = len(code)
+    w16(0x41FA, 0)                                    # lea palette(pc),a0
+    w16(0x43F8, 0x9800, 0x303C, 15, 0x22D8, 0x51C8, 0xFFFC)    # 16 couleurs Falcon
+    img_at = len(code)
+    w16(0x41FA, 0)                                    # lea image(pc),a0
+    w16(0x227C, SCREEN >> 16, SCREEN & 0xFFFF)
+    longs = len(image) // 4
+    w16(0x203C, longs >> 16, longs & 0xFFFF, 0x22D8, 0x5380, 0x66FA)
+    w16(0x3238, 0x8286, 0x3438, 0x82AA, 0x3638, 0x82A4, 0x3838, 0x82A8)   # d1 HBE, d2 VDE, d3 VBB, d4 VDB
+    w16(0x3A01, 0x5045)                               # d5 = HBE + 8
+    w16(0x3C04, 0x0646, 2 * V_CUT)                    # d6 = VDB + 2 × V_CUT
+    w16(0x11FC, 0x0000, 0xFA19, 0x11FC, V_TIMER, 0xFA1F)   # Timer A arrêté, TADR
+    w16(0x08B8, 0x0005, 0xFA13, 0x08F8, 0x0005, 0xFA07)    # IMRA masqué, IERA validé
+    w16(0x23FC, 0x5649, 0x444C, MARK >> 16, MARK & 0xFFFF)   # témoin 'VIDL'
+    w16(0x41F8, 0x8205)                               # lea $FFFF8205.w,a0
+    top = len(code)
+    wait(SCREEN, 0x66F4)
+    wait(SCREEN + V_HBE * 160, 0x65F4)                # a.
+    w16(0x31C5, 0x8286)
+    wait(SCREEN + (V_HBE + 1) * 160, 0x65F4)
+    w16(0x31C1, 0x8286)
+    wait(SCREEN + V_LWD * 160, 0x65F4)                # b.
+    w16(0x31FC, 40, 0x8210, 0x31FC, 40, 0x820E)
+    wait(SCREEN + (V_LWD + 1) * 160 + 16, 0x65F4)     # dans le DE de la seconde ligne
+    w16(0x31FC, 80, 0x8210)
+    wait(SCREEN + (V_LWD + 2) * 160 + 16, 0x65F4)     # LOF pris à la fin de la seconde
+    w16(0x31FC, 0, 0x820E)
+    wait(SCREEN + V_CUT * 160, 0x65F4)                # c.
+    w16(0x31C6, 0x82AA)
+    w16(0x11FC, 0x00DF, 0xFA0B, 0x11FC, 0x0005, 0xFA19)    # IPRA bit 5 effacé ; délai /64
+    w16(0x0838, 0x0005, 0xFA0B, 0x67F8)               # attente de l'échéance
+    w16(0x31C2, 0x82AA)                               # VDE rendu
+    w16(0x11FC, 0x0000, 0xFA19, 0x11FC, V_TIMER, 0xFA1F)
+    wait(SCREEN + V_BB * 160, 0x65F4)                 # d.
+    w16(0x3E38, 0x82A0, 0x0247, 0xFFFE, 0x5847, 0x31C7, 0x82A4)   # VBB = (VFC & ~1) + 4
+    wait(SCREEN + (V_BB + 8) * 160, 0x65F4)
+    w16(0x31C3, 0x82A4)                               # VBB rendu
+    w16(0x6000, (2 * (top - len(code) - 1)) & 0xFFFF) # bra top
+    text_len = 2 * len(code)
+    code[pal_at + 1] = (text_len - 2 * (pal_at + 1)) & 0xFFFF
+    code[img_at + 1] = (text_len + len(pal) - 2 * (img_at + 1)) & 0xFFFF
+    text = b"".join(struct.pack(">H", x & 0xFFFF) for x in code) + pal + image + bytes(4)
+    head = struct.pack(">HIIIIIIH", 0x601A, len(text), 0, 0, 0, 0, 0, 0)
+    return head + text + bytes(4)
+
+
+def check_vscan(path):
+    """Rend (succès, description) : HBE, LWD, VDE et VBB d'une ligne en cours de trame."""
+    W, H, px = _read_ppm(path)
+    def at(x, y):
+        i = (y * W + x) * 3
+        return tuple(px[i:i + 3])
+    red, black = raster_color(0, RED), (0, 0, 0)
+    index = {raster_color(i, RED): i for i in range(1, 16)}
+    index[red] = 0
+    probes = [(0, 0), (8, 0), (RASTER_W - 1, 0), (5, 15), (9, 3), (16, 7), (RASTER_W - 1, 15), (100, 17)]
+    for oy in range(H - RASTER_H + 1):
+        for ox in range(1, W - RASTER_W + 1):
+            if not all(index.get(at(ox + x, oy + y), -1) == index_at(x, y, 4) for x, y in probes):
+                continue
+            def image_row(r, k, x0=0, x1=RASTER_W):
+                return all(index.get(at(ox + x, oy + r), -1) == index_at(x, k, 4) for x in range(x0, x1, 3))
+            def uniform(r, c):
+                return all(at(x, oy + r) == c for x in range(W))
+            hbe = at(0, oy + V_HBE) == black and at(0, oy + V_HBE - 1) == red and at(W - 1, oy + V_HBE) == red
+            lwd = all(image_row(r, r, 0, 160) and all(at(ox + x, oy + r) == red for x in range(170, RASTER_W))
+                      for r in (V_LWD, V_LWD + 1)) and image_row(V_LWD + 2, V_LWD + 2)
+            cut = 0
+            while V_CUT + cut < RASTER_H and uniform(V_CUT + cut, red):
+                cut += 1
+            resumed = V_CUT + cut < RASTER_H and image_row(V_CUT + cut, V_CUT)
+            blank = [r for r in range(V_CUT + cut, RASTER_H) if uniform(r, black)]
+            vde = 6 <= cut <= 14 and resumed
+            vbb = 4 <= len(blank) <= 10 and blank == list(range(blank[0], blank[0] + len(blank))) if blank else False
+            ok = hbe and lwd and vde and vbb
+            return ok, (f"active at ({ox},{oy}); HBE row {V_HBE} left edge {'black' if hbe else 'NOT black'}; "
+                        f"LWD rows {V_LWD}-{V_LWD + 1} {'half' if lwd else 'NOT half'}; VDE cut {cut} border rows, "
+                        f"{'resumed with image row %d' % V_CUT if resumed else 'NOT resumed'}; VBB "
+                        f"{len(blank)} black rows{' from %d' % blank[0] if blank else ''}")
     return False, "active area not found"
 
 
@@ -575,6 +695,22 @@ def main():
             fails += not ok
             total_extra += 1
             print(f"{'PASS' if ok else 'FAIL'}: {rom.name} rgb HHT and VMD written mid-frame "
+                  f"[{hz}], {desc}")
+            if not args.keep:
+                for f in d.iterdir():
+                    if f.is_file():
+                        f.unlink()
+            # Registres verticaux en direct, HBE et LWD d'une ligne.
+            d = work / f"{rom.stem}-vscan"
+            d.mkdir(exist_ok=True)
+            disk = d / "vscan.st"
+            write_floppy(disk, {"AUTO/VSCAN.PRG": vscan_program()})
+            shot = d / "neost.ppm"
+            ran, hz = run_neost(rom, disk, "rgb", frames, shot)
+            ok, desc = check_vscan(shot) if ran and shot.is_file() else (False, "program did not run")
+            fails += not ok
+            total_extra += 1
+            print(f"{'PASS' if ok else 'FAIL'}: {rom.name} rgb VDE, VBB, HBE and LWD written mid-frame "
                   f"[{hz}], {desc}")
             if not args.keep:
                 for f in d.iterdir():

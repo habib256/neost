@@ -226,7 +226,17 @@ Horloges :
   repos et SCLK sans horloge ([F]). Les masques d'interruption sont lus dans SCR (Hatari
   les lit dans PBC). `runUntil` s'arrête aux échéances du SCI : le saut des boucles
   d'attente et WAIT restent exacts (selftest : même état et mêmes cycles pas à pas).
-- BCR : +wx, +wy, +wp cycles par accès externe (UM § 9.2.2, tableau A-14), `$FFFF` au reset.
+- BCR : +wx, +wy, +wp cycles par accès externe (UM § 9.2.2, tableau A-14), `$FFFF` au reset ;
+  +wio sur Y:$FFC0-$FFFF, les E/S externes (UM § 3.2.2, 2026-12-05 ; ce que le port A du
+  Falcon décode là n’est pas relevé, [F]).
+- SSI : un créneau désactivé par TSR (UM § 11.3.2.3.13, STD en haute impédance) arrive à la
+  matrice à zéro (STD tiré à la masse par RP3, schéma rév. A f. 8) ; un créneau sans TX ni
+  TSR réémet le mot précédent (§ 11.3.2.3.5).
+- Handshake DMA → DSP à 32 MHz : mots décalés de deux bits ([D] Hatari, lecteur MPEG de
+  nocrew) dès que la liaison est établie, et premier mot absorbé (2026-12-05, [C] Lockup :
+  le premier mot lu est la durée de son morceau, `$582F`, soit `(w0 << 2) | (w1 >> 14)`).
+  [F] Instant où la liaison reprend ce retard (remise à zéro du Crossbar, liaison qui
+  s’établit par la matrice ou l’horloge).
   Les chargeurs de TOS 4.04 le mettent à 0 (cinq `movep #0,x:$fffe` dans la ROM, à partir
   de `$E4AA99`) : seuls `Dsp_ExecBoot` et les programmes qui écrivent BCR le voient.
 - ADC vers la matrice ([B] Toolkit Hardware.32, Sound.2-3) : le PSG (mono, les deux voies)
@@ -449,14 +459,20 @@ Balayage (écritures en cours de trame) :
   écart fixé à la trame ([F] : une écriture faite dans cet écart vaut une ligne plus tôt
   que sur le FPGA). Le pixel d’une ligne dure celui de la trame × le rapport des horloges
   par pixel ; le DE dure LWD pixels de la ligne (HDE n’y change rien, comme le `de_len`
-  de Falcon_MiSTer). HBB, HBE et HSS (bordures, fenêtre visible) restent pris à la trame ([F]). L’image garde la géométrie de la trame :
+  de Falcon_MiSTer). L’image garde la géométrie de la trame :
   une ligne d’autre cadence y est posée au temps (une ligne de pixels deux fois plus
   courts tient dans la moitié gauche de la zone active, la bordure remplit le reste).
-- Restent pris à la trame : registres verticaux, VMD bits 0-1 (doublage, entrelacé),
-  donc la hauteur de l’image. [D] Falcon_MiSTer latche aussi VMD bits 0-1 à la trame pour
-  la lecture, mais compare VFT, VDB et VDE au compteur vertical en direct : [F] NeoST,
-  comme Hatari, les prend à la trame suivante. Une ligne d’une autre profondeur garde la
-  largeur de la zone active.
+- Registres verticaux et fenêtre de chaque ligne (2026-12-05, `Videl::verticalFlags`,
+  [D] Falcon_MiSTer ; la spécification A5, [B], nomme des compteurs DE/Blank et ne parle
+  d’aucun registre tampon, ce qui ne date pas la prise d’effet) : au début de chaque ligne, VDB/VDE disent si elle est affichée (Timer B, rendu ;
+  une ligne qui ne l’est plus prend la bordure et le compteur vidéo s’arrête), VBB/VBE si
+  elle est effacée (noire), VFT si la trame finit (`Machine::onHbl`). HBE et HBB (fenêtre
+  visible, noire au-dehors dans la durée de la ligne, DE compris) et LWD (durée du DE)
+  sont latchés à chaque ligne. Restent à la trame VMD bits 0-1 (doublage, entrelacé) et la
+  géométrie de l’image ; [F] granularité de la ligne et non de la demi-ligne, ligne devenue
+  affichée hors de la fenêtre de la trame non dessinée, VSS et HSS sans effet.
+  `paintBorders` ne peint plus une trame sans bordure dont les lignes sont celles de la
+  trame (le coût de la grille ligne à ligne, relecture du 2026-12-04).
 - Banc : `run_falcon_video.py` ajoute un cas « mid-line palette and mode change between
   lines » (RGB `$0022`). Le programme se cale sur le compteur vidéo. Il change la couleur 0
   au milieu de la ligne 50, puis passe en 8 plans à la ligne 120. L’image hors de la
@@ -473,7 +489,14 @@ Balayage (écritures en cours de trame) :
   horloges par pixel) : les barres de 8 pixels de l’image y font 4 pixels et la seconde
   moitié de la zone active est de la bordure. Le 2026-12-04 : rangée 41 sous EmuTOS
   512 Kio et TOS 4.04, barres de 4 ; le binaire d’avant donne 51 et des barres de 8.
-  Vérité terrain du modèle ([D] FPGA), pas une mesure.
+  Vérité terrain du modèle ([D] FPGA), pas une mesure. Depuis le 2026-12-05, la ligne VMD,
+  deux fois plus courte, s’efface de son HBB à sa fin : du noir dans la seconde moitié.
+- Banc, cas « VDE, VBB, HBE and LWD written mid-frame » (« vscan », RGB `$0022`) : HBE + 8
+  sur la ligne 20 (bord gauche noir), LWD de 40 mots et LOF de 40 sur les lignes 40-41
+  (seconde moitié en bordure), VDE ramené à VDB + 200 à la fin de la ligne 99 puis rendu
+  par le Timer A (~10 lignes en bordure, l’image reprend à sa rangée 100), VBB posé deux
+  lignes plus loin que VFC puis rendu (rangées noires). Le 2026-12-05 sous EmuTOS 512 Kio
+  et TOS 4.04 : 11 rangées de bordure, 7 rangées noires ; le binaire d’avant : aucune.
 
 Banc `tools/run_falcon_video.py` (palier `full`) : pour chaque mode, un programme AUTO
 appelle `Setscreen(écran, écran, 3, mode)` ([B] Toolkit Video.2), puis `VsetRGB`, et
@@ -953,16 +976,23 @@ Une feuille `.cue` (CDRWIN) décrit un disque mixte : `FILE` BINARY, MOTOROLA ou
 Le son sort par la prise analogique du lecteur. Le Falcon n’a pas de baie de CD interne.
 [B] Le Toolkit Falcon030, Hardware.33 (2/1/93), branche la sortie ligne d’un lecteur de CD
 sur la prise micro, à travers 200 kΩ. Le son passe alors par l’ADC du codec et `$FF8938`
-doit choisir le micro ; TOS choisit le PSG. Le Falcon a aussi une entrée « Audio In » sur la
-prise moniteur ([B] Service Guide § 2.2.1.7), mêlée au PSG avant le codec (§ 2.2.2.1) :
-elle n’est pas modélisée, et `line` en tient lieu, sans passer par le codec [F]. Le TT n’a
+doit choisir le micro ; TOS choisit le PSG. Le Service Guide nomme aussi « Audio In » la
+broche 9 de la prise vidéo ([B] § 2.2.1.7) et la mêle au PSG avant le codec (§ 2.2.2.1) ; le
+schéma rév. A ([B], feuilles 2, 3 et 8) n’a pourtant aucune entrée sur ce mélange (le net
+AUDIOS ne relie que le YM et le codec) et sa broche 9 reçoit la sortie AUDIO de
+l’amplificateur U21. NeoST la modélise d’après le Service Guide, silencieuse, sur option
+(`Machine::falconAudioIn`, `--falcon-audio-in WAV`, `--cd-audio audioin`, mono) ; `line`
+reste le défaut [F], tranché par le schéma d’une carte de série. Le TT n’a
 pas d’entrée audio d’après la chaîne du FSM § 2.3.2 (PSG et son DMA vers le LMC1992).
-D’où trois réglages, hors état (`--cd-audio`, `cd_audio=`, liste *CD audio* du GUI, option
-`neost_cd_audio` de libretro) :
+D’où quatre réglages, hors état (`--cd-audio`, `cd_audio=`, liste *CD audio* du GUI, option
+`neost_cd_audio` de libretro ; `audioin` n’est accepté que par `--cd-audio`) :
 
 - `line` (défaut) : la sortie ligne du lecteur est mêlée côté hôte à la sortie ligne du TT ou
   au casque du Falcon, comme un lecteur externe branché au même amplificateur ;
 - `mic` (Falcon) : la prise micro, par `Crossbar::micLevel` ; le Crossbar n’est pas modifié ;
+- `audioin` (Falcon, `--cd-audio` du headless seulement : `cd_audio=audioin` est relu
+  `line` par le chargeur de `neost.cfg`, le GUI et libretro ne le proposent pas) : l’entrée « Audio In », les deux voies
+  du lecteur mêlées, par la voie PSG de l’ADC et l’additionneur ;
 - `off` : rien.
 
 Valeurs [F] : pleine échelle du CD égale à celle de la machine en sortie ligne, et à celle de

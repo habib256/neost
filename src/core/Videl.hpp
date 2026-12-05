@@ -104,7 +104,9 @@ public:
 
     // Ligne NeoST telle que le VIDEL la prend à son début (cf. Videl.cpp, « Balayage ») :
     // longueur, Display Enable et durée d'un pixel, d'après les registres horizontaux, VCO
-    // et VMD bits 3-2 du moment. Sans bourrage (9 × 32 bits) : sérialisée par podVec.
+    // et VMD bits 3-2 du moment ; fenêtre visible (HBE, HBB) et largeur lue (LWD) de la
+    // ligne ; ligne affichée et ligne effacée d'après les registres verticaux comparés au
+    // compteur (format v81). Sans bourrage (15 × 32 bits) : sérialisée par podVec.
     struct LineTiming {
         int32_t start = 0;                              // cycle du bus depuis le début de la trame
         int32_t cycles = 0;                             // longueur de la ligne
@@ -113,7 +115,19 @@ public:
         int32_t div = 0;                                // horloges de base par unité
         int32_t clk25 = 0;                              // VCO bit 2 : 25,175 MHz
         int32_t pixNum = 1, pixDen = 1;                 // durée d'un pixel / celle de la trame
+        int32_t pixels = 0;                             // pixels du DE (LWD de la ligne)
+        int32_t visStart = 0, visEnd = 0;               // fin de HBE, début de HBB (cycles de la ligne)
+        int32_t hStart = 0, hEnd = 0;                   // début et fin vrais de la ligne (compteur à 0)
+        int32_t flags = kLineDisplay;                   // kLineDisplay, kLineBlank
     };
+    static constexpr int32_t kLineDisplay = 1;          // VDB ≤ compteur < VDE
+    static constexpr int32_t kLineBlank = 2;            // hors de la fenêtre VBE … VBB
+    // Ligne `line` affichée (Timer B, rendu) : latchée à son début, sinon d'après les
+    // registres verticaux du moment.
+    bool lineDisplayed(int line) const;
+    // Lignes de la trame en cours d'après VFT au moment présent (comparé en direct au
+    // compteur vertical), au moins `cur` + 1 : la trame finit au plus tard avec la ligne en cours.
+    int liveLinesPerFrame(int cur) const;
     // Frontière de ligne (Machine, à chaque HBL de la grille du VIDEL) : latche la ligne
     // `line`, qui suit la précédente, et rend sa longueur en cycles du bus.
     int startLine(int line);
@@ -182,6 +196,8 @@ private:
         // horizontal et marge NeoST de la trame (unités), pixel de la trame (horloges, VCO).
         int64_t busHz = 0;
         int32_t refStart = 0, refMargin = 0, refCpp = 1, refClk25 = 0;
+        // Registres verticaux de la trame, dont l'image tient sa géométrie (format v81).
+        int32_t vbb = 0, vbe = 0, vdb = 0, vde = 0;
     };
     // Partie horizontale d'une ligne d'après les registres du moment (cf. timing).
     struct HLine {
@@ -192,7 +208,11 @@ private:
         double uc = 0;                                  // cycles du bus par unité
         int cycles = 0;                                 // ligne NeoST (doublage compris)
         int start = 0, len = 0;                         // DE : début (compteur) et durée, unités
+        int half = 0;                                   // HHT + 2
+        int hbe = 0, hbb = 0;                           // fenêtre visible, unités de chaque demi-ligne
     };
+    // Position `u` (unités depuis le début vrai de la ligne `h`) en cycles de la ligne NeoST.
+    double unitToCycle(const HLine& h, double u) const;
     HLine hline(int64_t busHz, int dbl) const;
     // Ligne du faisceau `fc` : numéro, position dans la ligne, latch de la ligne.
     bool locate(int64_t fc, int& line, int64_t& pos, LineTiming& lt) const;
@@ -200,8 +220,18 @@ private:
     // Pixels de l'image couverts par le DE de la ligne : [x0, x1).
     void lineSpan(const LineTiming& lt, int& x0, int& x1) const;
     bool lineIsFrame(const LineTiming& lt) const {
-        return lt.deStart == frame_.timing.lineStartCycle && lt.pixNum == lt.pixDen;
+        return lt.deStart == frame_.timing.lineStartCycle && lt.pixNum == lt.pixDen
+               && lt.pixels == frame_.layout.xsize;
     }
+    // Ligne peinte comme le veut la trame pour une rangée active ou de bordure : DE (rangée
+    // active), fenêtre visible, affichage, effacement.
+    bool lineBordersAsFrame(const LineTiming& lt, bool active) const;
+    int linePixels() const;                             // pixels du DE d'après LWD et la profondeur
+    // Drapeaux verticaux d'une ligne d'après les registres du moment (cf. startLine).
+    int32_t verticalFlags(int line) const;
+    // Fenêtre visible (HBE, HHT + 2 + HBB) et bornes vraies d'une ligne (premier moniteur en
+    // doublé), en cycles de la ligne NeoST.
+    void visibleWindow(const HLine& h, LineTiming& l) const;
     // Couleur de bordure datée dans la trame (cycle du faisceau depuis le début de la
     // trame). Sans bourrage (2 × 32 bits) : sérialisé par podVec.
     struct BorderChange {
@@ -221,7 +251,7 @@ private:
     void renderRow(int py, uint32_t addr, const LineMode& m, bool replay, const uint8_t* ram,
                    std::size_t ramSize, const LineTiming* lt = nullptr);
     void renderPixels(uint32_t* dst, uint32_t addr, const LineMode& m, bool replay,
-                      const uint8_t* ram, std::size_t ramSize);
+                      const uint8_t* ram, std::size_t ramSize, int count = -1);
     uint32_t borderColor(const LineMode& m, const uint16_t* stp, const uint8_t* fp) const;
     void logBorder();                                   // après une écriture de palette ou de mode
     void paintBorders();

@@ -528,7 +528,7 @@ void Machine::wireCrossbar() {
     });
     // Entrées de l'ADC du codec ([B] Toolkit Hardware.32 et Sound.3, cf. Crossbar::adcConvert) :
     // le PSG, daté par sa sonde ; le micro, silencieux sauf enregistrement injecté.
-    xbar.psgLevel = [this](int64_t date) { return psgTap_.sample(date); };
+    xbar.psgLevel = [this](int64_t date) { return psgTap_.sample(date) + falconAudioIn(date); };
     xbar.micLevel = [this](int64_t date, float& l, float& r) {
         l = r = 0.0f;
         if (cdRoute_ == CdAudioRoute::Mic) {
@@ -557,6 +557,35 @@ void Machine::wireCrossbar() {
     });
 }
 
+// Entrée « Audio In » du Falcon. [B] Falcon030 Service Guide C303062-001 (1er oct. 1992)
+// § 2.2.2.1 : « The three sound channel outputs are mixed, along with Audio In, and sent to the
+// CODEC IC » ; § 2.2.1.7 nomme « Audio In » la broche 9 de la prise vidéo à 19 broches. Le
+// mélange se fait donc là où le PSG entre dans le codec : la voie PSG de l'ADC (Crossbar::
+// adcConvert, par la sonde datée) et l'additionneur ADC → DAC au rendu (AudioMix,
+// FalconAudio::audioIn), mono, à la même échelle que le PSG.
+// ≠ [B] Schéma Falcon030 rév. A (non daté, archive.org Atari_Falcon030_Schematic_Rev_A_undated,
+// SHA-256 4b376495…eb67) : f. 2, le net AUDIOS ne relie que les sorties ACA/ACB/ACC du YM-3439
+// (U17), chargées par R144 (1 kΩ) ; f. 8, AUDIOS passe par R155 (5,1 kΩ), R156 (1 kΩ), R154
+// (150 Ω) et C140, puis C133 et C139 vers LIN2 et RIN2 du codec U28 ; f. 3, la broche 9 de J5
+// reçoit le net AUDIO, sortie de l'amplificateur U21 (somme de HLT et HRT, R109 1 kΩ, C54
+// 47 µF) : un signal envoyé au moniteur, pas une entrée. Aucune broche ne mène à AUDIOS.
+// [F] Entrée modélisée d'après le Service Guide, silencieuse par défaut ; échelle : pleine
+// échelle injectée = trois voies du PSG à fond. Tranché par : le schéma d'une carte de série
+// (rév. C ou D) ou un relevé sur un Falcon.
+float Machine::falconAudioIn(int64_t date) {
+    float v = 0.0f;
+    if (cdRoute_ == CdAudioRoute::AudioIn) {
+        float l = 0.0f, r = 0.0f;
+        cdAnalogOut(date, l, r);
+        v += 0.5f * (l + r);   // une seule broche : les deux voies du lecteur mêlées [F]
+    }
+    if (audioIn_.empty() || audioInRate_ == 0 || date < 0) return v;
+    const int64_t ups = neost::pacing::busHzExact();
+    const uint64_t i = uint64_t(date / ups) * audioInRate_ + uint64_t((date % ups) * audioInRate_ / ups);
+    if (i < audioIn_.size()) v += audioIn_[i] / 32768.0f;
+    return v;
+}
+
 void Machine::wireCdRoms() {
     // Les lecteurs de CD datent leur lecture audio en unités du Scheduler (cf. CdRom.hpp).
     const auto now = [this] { return sched.liveNow(); };
@@ -571,6 +600,7 @@ void Machine::wireCdRoms() {
     };
     falconAudio_.lineIn = line;
     ttAudio_.lineIn = line;
+    falconAudio_.audioIn = [this](int64_t date) { return falconAudioIn(date); };
 }
 
 bool Machine::cdAudioPlaying() const {
@@ -1044,7 +1074,13 @@ void Machine::onHbl() {
         // Un « Freq_match » de la ligne (setLineGeom) reste prioritaire et re-pose les deux.
         // Falcon : le VIDEL latche la ligne qui commence (registres horizontaux, horloge,
         // largeur de pixel : Videl::startLine) et en donne la longueur.
-        if (videlGrid) { curLineLen_ = shifter.videlStartLine(hblLine_); syncFrameEnd_(); }
+        if (videlGrid) {
+            curLineLen_ = shifter.videlStartLine(hblLine_);
+            // VFT comparé en direct au compteur vertical (Videl, « Registres verticaux ») :
+            // la trame s'allonge ou finit avec la ligne en cours.
+            lpf_ = shifter.videlLiveLines(hblLine_);
+            syncFrameEnd_();
+        }
         else if (lineLenOn_) { curLineLen_ = shifter.liveLineLength(); syncFrameEnd_(); }
         const int64_t next = frameStart_ + static_cast<int64_t>(hblLine_) * cpl_
                            + (curLineLen_ + kHblOff(machineIsSte(machineType_))) - lineCarry_;
@@ -1381,7 +1417,7 @@ static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
 // A17 (2026-08-27) : le numéro de version vivait EN DUR à deux endroits (écriture ici,
 // contrôle dans loadStateFile) — et ils s'étaient déjà désynchronisés : le message de
 // rejet annonçait « writes v16 » alors que le build écrivait v17. Constante unique.
-static constexpr uint16_t kStateVersion = 80; // v80 : grille ligne à ligne du VIDEL (lignes latchées et référence de la trame) ; v79 : lecture audio des lecteurs de CD (statut, position datée, page 0Eh) et tranche de READ CD (CdRom) ; v78 : sonde du PSG pour l'ADC du codec du Falcon (PsgAdcTap), SCI du DSP56001 ; v77 : émission du SSI chargée au début du créneau (Crossbar : frontières de mots, mot émis en attente) ; v76 : lecteurs de CD-ROM (ATAPI de l'IDE du Falcon, cible SCSI du 5380 du TT et du Falcon : identité et état), réglages gardés par SET FEATURES 66h (IDE) ; v75 : DS1287 du Falcon, copie interne arrêtée et heure écrite sous SET (FalconNvram) ; bordures datées du VIDEL et horloge externe, image affichée en pleine trame, tampon ST du Shifter hors de l'état du Falcon ; v74 : balayage du VIDEL en cours de trame (lignes rendues, mode latché, palette datée du DE) ; v73 : champ ID d'une piste .st réécrite (Fdc), disques durs à calque : le calque et sa base dans l'état autonome v4, ceux du TT compris (Acsi::DiskBase) ; v72 : INF virtuel du démarrage automatique (GemdosHd) ; v71 : trame de bus error autoportante du 68030 (complétion seule, fautes imbriquées, RM) ; v70 : cycle de donnée fautif du 68030 (DataCycle) ; v69 : Moira 6, prélecture EDB et registres CPU par champ.
+static constexpr uint16_t kStateVersion = 81; // v81 : premier mot de la liaison DMA → DSP en handshake à 32 MHz (Crossbar), créneau du SSI désactivé par TSR (Dsp56001), lignes du VIDEL à fenêtre visible, LWD et drapeaux verticaux, registres verticaux de la trame (Videl) ; v80 : grille ligne à ligne du VIDEL (lignes latchées et référence de la trame) ; v79 : lecture audio des lecteurs de CD (statut, position datée, page 0Eh) et tranche de READ CD (CdRom) ; v78 : sonde du PSG pour l'ADC du codec du Falcon (PsgAdcTap), SCI du DSP56001 ; v77 : émission du SSI chargée au début du créneau (Crossbar : frontières de mots, mot émis en attente) ; v76 : lecteurs de CD-ROM (ATAPI de l'IDE du Falcon, cible SCSI du 5380 du TT et du Falcon : identité et état), réglages gardés par SET FEATURES 66h (IDE) ; v75 : DS1287 du Falcon, copie interne arrêtée et heure écrite sous SET (FalconNvram) ; bordures datées du VIDEL et horloge externe, image affichée en pleine trame, tampon ST du Shifter hors de l'état du Falcon ; v74 : balayage du VIDEL en cours de trame (lignes rendues, mode latché, palette datée du DE) ; v73 : champ ID d'une piste .st réécrite (Fdc), disques durs à calque : le calque et sa base dans l'état autonome v4, ceux du TT compris (Acsi::DiskBase) ; v72 : INF virtuel du démarrage automatique (GemdosHd) ; v71 : trame de bus error autoportante du 68030 (complétion seule, fautes imbriquées, RM) ; v70 : cycle de donnée fautif du 68030 (DataCycle) ; v69 : Moira 6, prélecture EDB et registres CPU par champ.
 // v68 : historique des mots CPU pour le busdisplay vidéo ; v67 : anti-rebond IKBD $19, liaison ACIA→SCI (trame, BREAK), BREAK reçu par le MFP ; v66 : Shifter::scrollWrites_ ($FF8264/65 en plein DE) ; v65 : RTL8019AS : CLDA, 9346CR, BPAGE, CONFIG0-3 (v64 : empreintes ACSI, NE2000 TSR/RSR/CNTR, GEMDOS ProcPaths::ran, Shifter noscroll ; v63 : 40 handles hôte en 88..127 ; v62 : Fforce par processus, handle détruit ; v61 : processus, attributs, alias 8.3)
 static uint32_t stateCrc32(const uint8_t* p, std::size_t n);   // défini plus bas
 bool Machine::setTtRamSize(std::size_t bytes) {

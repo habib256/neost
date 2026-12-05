@@ -1110,6 +1110,16 @@ void testBcr() {
     check("BCR : 15 états d'attente sur X externe", c15 - c0, 15);
     sci::w(d, 0xfffe, 0x0f00);                          // Y seulement : rien sur X
     check("BCR : Y n'affecte pas X", d.step(), c0);
+    // E/S externes : Y:$FFC0-$FFFF ([B] UM § 3.2.2, tableau A-14 note 1) paient wio (bits 3-0),
+    // X:$FFC0-$FFFF (périphériques internes) rien. Avant le 2026-12-05 : aucun état d'attente.
+    const uint32_t ry = enc::xy(1, true, X0, true, 0x30), rx = enc::xy(0, true, X0, true, 0x30);
+    load(d, {ry, 0xffc0, rx, 0xffc4, ry, 0xffc0, enc::jmp(6)});
+    d.setPc(0);
+    sci::w(d, 0xfffe, 0);
+    const unsigned i0 = d.step();
+    sci::w(d, 0xfffe, 0x0007);
+    check("BCR : X:$FFC4 interne, sans wio", d.step(), i0);
+    check("BCR : 7 états d'attente sur Y:$FFC0 (wio)", d.step() - i0, 7);
 }
 
 // Falcon : broches non reliées ([B] Toolkit Hardware.26). Sans bouclage, rien n'arrive ;

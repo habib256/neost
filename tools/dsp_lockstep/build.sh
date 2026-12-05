@@ -46,11 +46,11 @@ $CC -O2 -w $HINC -c "$HATARI/src/falcon/dsp_core.c" -o "$OUT/hatari_dsp_core.o"
 $CC -O2 -c "$HERE/hatari_stubs.c" -o "$OUT/hatari_stubs.o"
 
 NINC="-I$ROOT/src -I$HERE -I$OUT"
-for f in "$ROOT/src/io/Dsp56001.cpp" "$ROOT/src/io/Dsp56001Ops.cpp" "$ROOT/src/util/Log.cpp" \
+for f in "$ROOT/src/io/Dsp56001.cpp" "$ROOT/src/io/Dsp56001Ops.cpp" "$ROOT/src/io/Dsp56001Sci.cpp" "$ROOT/src/util/Log.cpp" \
          "$HERE/dsp_lockstep_neost.cpp"; do
     $CXX -std=c++17 -O2 $NINC -c "$f" -o "$OUT/$(basename "$f" .cpp).o"
 done
 $CXX -std=c++17 -O2 $NINC -I"$HATARI/src/falcon" -c "$HERE/dsp_lockstep.cpp" -o "$OUT/dsp_lockstep.o"
 $CXX -o "$OUT/dsp_lockstep" "$OUT"/dsp_lockstep.o "$OUT"/dsp_lockstep_neost.o "$OUT"/Dsp56001.o \
-    "$OUT"/Dsp56001Ops.o "$OUT"/Log.o "$OUT"/hatari_dsp_cpu.o "$OUT"/hatari_dsp_core.o "$OUT"/hatari_stubs.o
+    "$OUT"/Dsp56001Ops.o "$OUT"/Dsp56001Sci.o "$OUT"/Log.o "$OUT"/hatari_dsp_cpu.o "$OUT"/hatari_dsp_core.o "$OUT"/hatari_stubs.o
 echo "$OUT/dsp_lockstep"

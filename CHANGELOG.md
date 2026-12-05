@@ -1,5 +1,33 @@
 # Changelog — NeoST
 
+## 2026-12-05 — Falcon : registres verticaux du VIDEL, musique de Lockup, Audio In
+
+- **Musique de Lockup (Mystic Bytes).** Le programme DSP de la démo, désassemblé, décode un
+  flux IMA ADPCM reçu du DMA en handshake à 32 MHz. Son premier mot lu est la durée du morceau
+  en ticks, `$582F` = `(w0 << 2) | (w1 >> 14)` du fichier ; NeoST livrait d'abord le mot 0
+  brut, et chaque bloc commençait un mot trop tôt. Le décalage de deux bits vaut désormais
+  pour tout mot de la liaison et le premier mot ne fait que remplir le registre ([C] code et
+  données de la démo). 45-60 s : 11,4 % d'échantillons saturés et une composante continue de
+  -4 100 à -5 000 avant (binaire `5bdd4d2d`), 0,0 % et ~0 après. `dsp_lockstep` (55 740 instructions contre Hatari) :
+  aucun écart de registre, l'ALU du DSP n'y était pour rien.
+- **VIDEL : registres verticaux comparés au compteur à chaque ligne** (VDB/VDE : ligne
+  affichée, Timer B et compteur ; VBB/VBE : ligne effacée ; VFT : fin de trame) et HBE, HBB
+  et LWD latchés à chaque ligne ([D] Falcon_MiSTer `03d7ec28` ; la spécification VIDEL A5 nomme les compteurs DE/Blank
+  sans dater la prise d'effet).
+  `paintBorders` ne repeint plus une trame sans bordure dont les lignes sont celles de la
+  trame. Selftest `testVerticalLive`, cas « vscan » de `run_falcon_video.py`.
+- **DSP56001** : un créneau du SSI désactivé par TSR arrive à la matrice à zéro ([B] UM
+  § 11.3.2.3.13, STD tiré à la masse sur le schéma rév. A) ; les accès à Y:$FFC0-$FFFF
+  paient les états d'attente des E/S externes (wio du BCR, [B] UM § 3.2.2).
+- **Entrée « Audio In »** du Falcon, mêlée au PSG avant le codec ([B] Service Guide
+  § 2.2.2.1), sur option : `--falcon-audio-in WAV`, `--cd-audio audioin`. Le schéma rév. A
+  ne lui donne aucune broche (la broche 9 de la prise vidéo y est la sortie AUDIO) : le son
+  du CD reste par défaut sur `line`.
+- Corpus de démos : 36 empreintes inchangées ; Enrage 6000 (86 pixels de l'animation),
+  Whirlpool 6000 (même transition, palette à une autre phase) et Lockup 5400 (même scène,
+  cubes à un autre instant) relevées de nouveau après comparaison aux captures d'avant.
+- État v81.
+
 ## 2026-12-05 — Frontends du TT et du Falcon essayés pour de vrai
 
 - **Vrai GUI, piloté par `--heat-at`** (configuration isolée) : fenêtre *Chips* du TT (SCC,

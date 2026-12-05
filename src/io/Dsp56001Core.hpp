@@ -104,6 +104,8 @@ constexpr int DSP_REG_X0 = 0x04, DSP_REG_X1 = 0x05, DSP_REG_Y0 = 0x06, DSP_REG_Y
               DSP_REG_NULL = 0x00, DSP_REG_LCSAVE = 0x30;
 
 constexpr int DSP_SPACE_X = 0x00, DSP_SPACE_Y = 0x01, DSP_SPACE_P = 0x02;
+// NeoST : bit d'access_to_ext_memory pour les E/S externes (Y:$FFC0-$FFFF, wio du BCR).
+constexpr uint16_t kExtIo = 1u << 3;
 
 extern const uint32_t kXRom[256];       // X:$0100-$01FF : μ-law puis A-law
 extern const uint32_t kYRom[256];       // Y:$0100-$01FF : sinus
@@ -124,6 +126,7 @@ struct Dsp56001::Core {
         uint32_t received_value;        // SSI → DSP
         uint16_t waitFrameTX, waitFrameRX;
         uint32_t dspPlay_handshakeMode_frame;
+        uint16_t tsrSlot;               // NeoST : TSR écrit, prochain créneau désactivé (v81)
     };
 
     // Tout l'état sérialisé. Les champs gardent les noms de dsp_core_t (Hatari).

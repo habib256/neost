@@ -123,6 +123,8 @@ void usage() {
         "                    (e.g. 22579200 for 44.1 kHz; default: nothing plugged)\n"
         "  --falcon-mic WAV  Falcon030: play a PCM WAV (8/16-bit, mono or stereo) into the\n"
         "                    microphone jack, from power-on (default: nothing plugged, silence)\n"
+        "  --falcon-audio-in WAV  Falcon030: play a PCM WAV (mono; stereo is mixed down) into\n"
+        "                    \"Audio In\", mixed with the PSG before the codec (default: silence)\n"
         "  --tt-output O     TT030 sound heard: line (RCA jacks, stereo, default) or\n"
         "                    speaker (mono internal speaker, muted by PSG port A bit 6)\n"
         "  --fpu [MODEL]     populate the Mega STE MC68881 socket ($FFFA40, functional\n"
@@ -235,7 +237,8 @@ void usage() {
         "                    image formats); ID= alone: drive without a disc\n"
         "  --cd-audio R      where the CD drives' analog audio goes: line (default; line\n"
         "                    out mixed into the machine's line/headphone output), mic\n"
-        "                    (Falcon microphone jack, through the codec ADC), off\n"
+        "                    (Falcon microphone jack, through the codec ADC), audioin\n"
+        "                    (Falcon \"Audio In\", mixed with the PSG before the codec), off\n"
         "  --acsi IMG        ACSI hard disk image (target 0): TOS reads the partition\n"
         "                    table and mounts C:/D:… (alias --hd; port of hdc.c).\n"
         "                    Not on the Falcon030, which has no ACSI port (--ide, --scsi)\n"
@@ -1696,7 +1699,7 @@ int main(int argc, char** argv) {
     std::array<bool, 2> ideCdSet{};
     int scsiCdId = -1;                           // --scsi-cd ID=ISO : lecteur SCSI (TT, Falcon)
     std::string scsiCdIso;
-    std::string cdAudioArg;                      // --cd-audio line|mic|off (cd_audio= du cfg)
+    std::string cdAudioArg;                      // --cd-audio line|mic|audioin|off (cd_audio= du cfg, sans audioin)
     bool        modemFlag      = false;          // --modem : modem Hayes sur l'USART
     bool        ethernecFlag   = false;          // --ethernec : NE2000 port cartouche
     bool        netusbeeFlag   = false;          // --netusbee : NE2000 + ISP1160 port cartouche
@@ -1764,6 +1767,7 @@ int main(int argc, char** argv) {
     int         falconMonitorArg = -1;  // --monitor (Falcon) : 0 mono, 1 RGB, 2 VGA, 3 TV
     int         falconOutputArg = 0;   // --falcon-output : casque, moniteur, haut-parleur
     std::string falconMicWav;          // --falcon-mic : enregistrement injecté au micro
+    std::string falconAudioInWav;      // --falcon-audio-in : enregistrement injecté à « Audio In »
     long long   falconExtClock = 0;    // --falcon-ext-clock : horloge du connecteur DSP (Hz)
     bool        ttSpeakerArg = false;  // --tt-output speaker : haut-parleur interne du TT
     int         cfgFalconMonitor = -1;  // falcon_monitor= de --from-cfg (Falcon seulement, cède à --monitor)
@@ -2012,8 +2016,8 @@ int main(int argc, char** argv) {
         }
         else if (!std::strcmp(a, "--cd-audio")) {
             cdAudioArg = next(a);
-            if (cdAudioArg != "line" && cdAudioArg != "mic" && cdAudioArg != "off")
-                badArg(a, cdAudioArg.c_str(), "line, mic or off");
+            if (cdAudioArg != "line" && cdAudioArg != "mic" && cdAudioArg != "off" && cdAudioArg != "audioin")
+                badArg(a, cdAudioArg.c_str(), "line, mic, audioin or off");
         }
         else if (!std::strcmp(a, "--modem"))           modemFlag = true;
         else if (!std::strcmp(a, "--modem-listen"))    modemListen = next(a);
@@ -2135,6 +2139,7 @@ int main(int argc, char** argv) {
             else badArg(a, v, "headphone, monitor or speaker");
         }
         else if (!std::strcmp(a, "--falcon-mic")) falconMicWav = next(a);
+        else if (!std::strcmp(a, "--falcon-audio-in")) falconAudioInWav = next(a);
         else if (!std::strcmp(a, "--falcon-ext-clock")) {
             const char* v = next(a);
             char* end = nullptr;
@@ -2868,20 +2873,22 @@ int main(int argc, char** argv) {
         machine.xbar.setExternalClockHz(falconExtClock);
         std::fprintf(stderr, "[headless] Falcon030 external clock: %lld Hz\n", falconExtClock);
     }
-    if (!falconMicWav.empty()) {
-        // Prise micro du Falcon : un enregistrement lu à la date d'émulation (aucune capture
-        // de l'hôte). [B] RIFF WAVE (Microsoft, Multimedia Programming Interface and Data
-        // Specifications 1.0) : bloc « fmt » PCM, bloc « data » ; 8 bits non signé, 16 bits
-        // signé petit-boutiste. Mono : la même voie à gauche et à droite.
+    // WAV PCM injecté (micro, « Audio In ») : paires G/D de 16 bits. [B] RIFF WAVE (Microsoft,
+    // Multimedia Programming Interface and Data Specifications 1.0) : bloc « fmt » PCM, bloc
+    // « data » ; 8 bits non signé, 16 bits signé petit-boutiste. Mono : la même voie à gauche
+    // et à droite.
+    auto loadPcmWav = [&](const std::string& path, const char* opt, std::vector<int16_t>& lr,
+                          uint32_t& rate) -> bool {
         if (machType != MachineType::Falcon) {
-            std::fprintf(stderr, "[headless] --falcon-mic needs --machine falcon\n");
-            return 2;
+            std::fprintf(stderr, "[headless] %s needs --machine falcon\n", opt);
+            return false;
         }
-        std::ifstream f(falconMicWav, std::ios::binary);
+        std::ifstream f(path, std::ios::binary);
         const std::vector<uint8_t> d((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
         auto le16 = [&](size_t p) { return uint32_t(d[p] | d[p + 1] << 8); };
         auto le32 = [&](size_t p) { return le16(p) | le16(p + 2) << 16; };
-        uint32_t fmt = 0, ch = 0, rate = 0, bits = 0;
+        uint32_t fmt = 0, ch = 0, bits = 0;
+        rate = 0;
         size_t data = 0, len = 0;
         if (d.size() >= 12 && !std::memcmp(d.data(), "RIFF", 4) && !std::memcmp(d.data() + 8, "WAVE", 4)) {
             for (size_t p = 12; p + 8 <= d.size();) {
@@ -2894,20 +2901,40 @@ int main(int argc, char** argv) {
             }
         }
         if (fmt != 1 || !data || ch < 1 || ch > 2 || (bits != 8 && bits != 16) || !rate) {
-            std::fprintf(stderr, "[headless] --falcon-mic: %s is not a PCM WAV (8/16-bit, mono/stereo)\n",
-                         falconMicWav.c_str());
-            return 2;
+            std::fprintf(stderr, "[headless] %s: %s is not a PCM WAV (8/16-bit, mono/stereo)\n", opt, path.c_str());
+            return false;
         }
         const size_t frame = ch * bits / 8, frames = len / frame;
-        std::vector<int16_t> lr(2 * frames);
+        lr.assign(2 * frames, 0);
         for (size_t i = 0; i < frames; ++i)
             for (uint32_t c = 0; c < 2; ++c) {
                 const size_t at = data + i * frame + (ch == 2 ? c : 0) * (bits / 8);
                 lr[2 * i + c] = bits == 8 ? int16_t((int(d[at]) - 128) << 8) : int16_t(le16(at));
             }
+        return true;
+    };
+    if (!falconMicWav.empty()) {
+        // Prise micro du Falcon : un enregistrement lu à la date d'émulation (aucune capture
+        // de l'hôte).
+        std::vector<int16_t> lr;
+        uint32_t rate = 0;
+        if (!loadPcmWav(falconMicWav, "--falcon-mic", lr, rate)) return 2;
+        const size_t frames = lr.size() / 2;
         machine.setFalconMic(std::move(lr), rate);
         std::fprintf(stderr, "[headless] Falcon030 microphone: %s (%zu frames at %u Hz)\n",
                      falconMicWav.c_str(), frames, rate);
+    }
+    if (!falconAudioInWav.empty()) {
+        // Entrée « Audio In » du Falcon (Machine::falconAudioIn) : une seule voie, un WAV
+        // stéréo y arrive mêlé.
+        std::vector<int16_t> lr;
+        uint32_t rate = 0;
+        if (!loadPcmWav(falconAudioInWav, "--falcon-audio-in", lr, rate)) return 2;
+        std::vector<int16_t> mono(lr.size() / 2);
+        for (size_t i = 0; i < mono.size(); ++i) mono[i] = int16_t((int(lr[2 * i]) + lr[2 * i + 1]) / 2);
+        std::fprintf(stderr, "[headless] Falcon030 Audio In: %s (%zu frames at %u Hz)\n",
+                     falconAudioInWav.c_str(), mono.size(), rate);
+        machine.setFalconAudioIn(std::move(mono), rate);
     }
     // Une sortie autre que celle par défaut se dit : le rejeu d'un neost.cfg (--from-cfg) se
     // vérifie ainsi (tools/check_headless_options.py).
@@ -3139,9 +3166,9 @@ int main(int argc, char** argv) {
     // Le cfg est commun aux machines : « mic » choisi sur le Falcon reste écrit pour le TT, où
     // il ne mène nulle part (pas d'entrée audio) — un avertissement, pas un échec.
     if (!cdAudioArg.empty()) {
-        if (cdAudioArg == "mic" && machine.bus.machine != MachineType::Falcon)
-            std::fprintf(stderr, "[headless] WARNING: CD drive audio on the microphone jack: this machine has "
-                                 "none (Falcon030 only), the CD is not heard\n");
+        if ((cdAudioArg == "mic" || cdAudioArg == "audioin") && machine.bus.machine != MachineType::Falcon)
+            std::fprintf(stderr, "[headless] WARNING: CD drive audio on a Falcon030 audio input: this machine has "
+                                 "none, the CD is not heard\n");
         machine.setCdAudioRoute(Machine::cdAudioRouteNamed(cdAudioArg));
         std::fprintf(stderr, "[headless] CD drive audio: %s\n", cdAudioArg.c_str());
     }

@@ -321,6 +321,9 @@ Videl::HLine Videl::hline(int64_t busHz, int dbl) const {
     h.clk25 = (vco_ & 4) != 0;
     const int half = (hreg_[1] & 0x1FF) + 2;
     h.units = 2 * half;
+    h.half = half;
+    h.hbb = hreg_[2] & 0x1FF;
+    h.hbe = hreg_[3] & 0x1FF;
     if (busHz <= 0 || bhz <= 0) return h;
     h.uc = double(h.div) * double(busHz) / double(bhz);
     h.cycles = int(std::llround(h.units * dbl * h.uc));
@@ -382,13 +385,11 @@ Videl::Timing Videl::timing(int64_t busHz, int field) const {
 // HBB, HBE, HSS, HDB, la banque, le défilement et LWD. [D] Hatari @ a03cd7c3 n'a pas de
 // grille : VIDEL_renderScreen et la fréquence (VIDEL_Get_VFreq) sont pris à la VBL. Aucune
 // source [A]/[B] ne date la prise d'effet.
-// Restent pris à la trame (beginFrame) : les registres verticaux VFT, VBB, VBE, VDB, VDE,
-// VMD bits 0-1 (doublage, entrelacé), et HBB, HBE, HSS (bordures et fenêtre visible : la
-// géométrie de l'image, Videl::layout), que Falcon_MiSTer latche à la ligne. HDE est relu à
-// chaque ligne mais n'y change rien (cf. plus bas). [D] Falcon_MiSTer latche aussi VMD
-// bits 0-1 à la trame pour la lecture (fr_dbl, fr_ilace) ; il compare en revanche VFT, VDB et VDE au compteur
-// vertical en direct, ce que NeoST ne fait pas : [F] une écriture verticale vaut pour la
-// trame suivante (comme chez Hatari). Tranché par une capture sur un Falcon.
+// Pris aussi à chaque ligne (format v81, cf. « Registres verticaux ») : HBB, HBE (fenêtre
+// visible de la ligne) et LWD (durée du DE) ; VFT, VBB, VBE, VDB, VDE comparés au début de
+// chaque ligne. Restent pris à la trame : VMD bits 0-1 (doublage, entrelacé ; [D] Falcon_MiSTer
+// les latche aussi à la trame pour la lecture, fr_dbl et fr_ilace) et la géométrie de l'image
+// (Videl::layout). HDE est relu à chaque ligne mais n'y change rien (cf. plus bas).
 // Modèle NeoST de la ligne :
 //  - l'origine d'une ligne NeoST est décalée du début vrai de la ligne (compteur horizontal à
 //    0) d'un écart fixé à la trame : (début du DE − marge) unités de la trame, la marge étant
@@ -435,13 +436,21 @@ int Videl::startLine(int line) {
         l.pixNum = int32_t(num);
         l.pixDen = int32_t(den);
         const int64_t deLenF = t.lineEndCycle - t.lineStartCycle;
-        int de1 = ds + int((deLenF * num + den / 2) / den);
+        // Largeur du DE : LWD de la ligne ([D] Falcon_MiSTer @ 03d7ec28, de_len tiré de
+        // lt_lwd latché au début de chaque ligne), en pixels de la ligne.
+        const int xsF = frame_.layout.xsize;
+        const int xsL = linePixels();
+        l.pixels = xsF > 0 ? xsL : 0;
+        const int64_t pn = xsF > 0 ? int64_t(xsL) : 1, pd = xsF > 0 ? int64_t(xsF) : 1;
+        int de1 = ds + int((deLenF * num * pn + den * pd / 2) / (den * pd));
         // [F] DE qui déborderait de la ligne NeoST : rogné à la ligne.
         ds = std::clamp(ds, 0, l.cycles - 2);
         de1 = std::clamp(de1, ds + 1, l.cycles - 1);
         l.deStart = ds;
         l.deEnd = de1;
+        visibleWindow(h, l);
     }
+    l.flags = verticalFlags(line);
     lines_.push_back(l);
     // DIAG (NEOST_VIDEL_LINE_TRACE=1) : lignes latchées qui diffèrent de la trame.
     static const bool dbg = std::getenv("NEOST_VIDEL_LINE_TRACE") != nullptr;
@@ -463,13 +472,109 @@ Videl::LineTiming Videl::lineTiming(int line) const {
         l.units = t.unitsPerLine * t.dbl;
         l.div = divider();
         l.clk25 = (vco_ & 4) != 0;
+        l.pixels = frame_.layout.xsize;
         if (!lines_.empty()) { l = lines_.front(); l.start = int32_t(int64_t(line) * l.cycles); }
+        l.flags = t.valid ? verticalFlags(line) : kLineDisplay;
         return l;
     }
     if (std::size_t(line) < lines_.size()) return lines_[std::size_t(line)];
+    // Ligne à venir : la cadence de la dernière latchée, les drapeaux des registres du moment.
     LineTiming l = lines_.back();
     l.start = int32_t(l.start + int64_t(line - int(lines_.size()) + 1) * l.cycles);
+    l.flags = verticalFlags(line);
     return l;
+}
+
+// Registres verticaux comparés au compteur et fenêtre visible horizontale, ligne à ligne.
+// [D] Falcon_MiSTer rtl/falcon/falcon_videl.sv @ 03d7ec28 : VFC (demi-lignes) comparé en
+// direct à VFT (repli du compteur à chaque demi-ligne), à VDB/VDE au HDB de la ligne (ligne
+// affichée), à VBB/VBE au début de la ligne (ligne effacée) et à VSS (synchro) ; HBB, HBE,
+// HSS, HDB et LWD latchés au début de chaque ligne, l'effacement coupant aussi les pixels du
+// DE hors de [HBE, HHT + 2 + HBB). [B] Atari, « Sparrow video chip specification » rév. A5
+// (19-12-91) § 1 : le VIDEL reprend du COMBO du STE les « Horizontal DE/Blank counter » et
+// « Vertical DE/Blank counter » ; ni elle ni le VTG Cook Book rév. A2 (12-12-91) ne parlent
+// d'un registre tampon ni d'une prise d'effet différée. Ce silence ne prouve pas la
+// comparaison en direct : la date de prise d'effet reste [D] (FPGA), [F] sur le fer.
+// [D] Hatari @ a03cd7c3 prend tout à la VBL. Modèle NeoST, à la granularité de la ligne :
+//  - ligne affichée : VDB ≤ compteur < VDE pris au début de chaque ligne, en lignes NeoST
+//    (vdb / (2 × doublage) comme Videl::timing). Pilote le Timer B (Shifter::
+//    liveLineDisplayed) et le rendu : une ligne de la fenêtre de la trame qui n'est plus
+//    affichée prend la couleur de bordure et n'avance pas le compteur vidéo ;
+//  - ligne effacée : hors de la fenêtre VBE … VBB de Videl::layout, prise au début de la
+//    ligne : noire ;
+//  - VFT : la trame finit dès que le compteur atteint VFT (Machine::onHbl, au début de
+//    chaque ligne : liveLinesPerFrame) ;
+//  - HBE, HBB : fenêtre visible de la ligne, noire au-dehors, DE compris ;
+//  - LWD : durée du DE de la ligne (startLine).
+// Restent [F], tranchés par une capture sur un Falcon : granularité de la demi-ligne (une
+// écriture de VFT, VBB ou VBE prend effet ici au début de la ligne NeoST suivante) ; une
+// ligne qui devient affichée hors de la fenêtre de la trame compte pour le Timer B mais
+// n'est pas dessinée (l'image garde la géométrie de la trame) ; une écriture de VFT pendant
+// la dernière ligne ne prolonge plus la trame ; VSS et HSS n'ont pas d'effet (NeoST ne
+// modélise ni la synchro ni la date du HBL dans la ligne) ; l'effacement à l'intérieur de
+// l'affichage décrit par des registres FIXES (VBB < VDE, curtain de « 124 Beers Later »
+// selon Falcon_MiSTer) n'est pas modélisé : layout() montre alors tout l'affichage.
+int Videl::linePixels() const {
+    const int b = bpp();
+    return b > 0 ? std::min((lwd_ & 0x3FF) * 16 / b, kMaxWidth) : 0;
+}
+
+double Videl::unitToCycle(const HLine& h, double u) const {
+    // Même règle que le début du DE dans startLine : origine de la ligne NeoST décalée du
+    // début vrai de (refStart − refMargin) unités de la trame.
+    const double ucf = frame_.timing.unitCycles;
+    if (h.uc == ucf) return (double(frame_.refMargin - frame_.refStart) + u) * h.uc;
+    return u * h.uc - double(frame_.refStart - frame_.refMargin) * ucf;
+}
+
+void Videl::visibleWindow(const HLine& h, LineTiming& l) const {
+    l.visStart = int32_t(std::llround(unitToCycle(h, h.hbe)));
+    l.visEnd = int32_t(std::llround(unitToCycle(h, h.half + h.hbb)));
+    l.hStart = int32_t(std::llround(unitToCycle(h, 0)));
+    l.hEnd = int32_t(std::llround(unitToCycle(h, 2 * h.half)));
+}
+
+int32_t Videl::verticalFlags(int line) const {
+    const Timing& t = frame_.timing;
+    const int per = 2 * std::max(1, t.dbl);
+    const int vbb = vreg_[2] & 0x7FF, vbe = vreg_[3] & 0x7FF;
+    const int vdb = vreg_[4] & 0x7FF, vde = vreg_[5] & 0x7FF;
+    const int ds = vdb / per, dn = vde > vdb ? (vde - vdb) / per : 0;
+    int32_t f = (line >= ds && line < ds + dn) ? kLineDisplay : 0;
+    if (monitor_ == Monitor::Mono) return f;            // aucune bordure (cf. layout)
+    // Fenêtre visible verticale. Registres de la trame : celle de layout(), qui montre tout
+    // l'affichage quand VBE … VBB est plus court que lui. Registres changés en cours de
+    // trame : la fenêtre VBE … VBB des registres du moment, qui coupe aussi l'affichage
+    // ([D] Falcon_MiSTer : ligne effacée si VFC ≥ VBB au début de la ligne).
+    const bool asFrame = vbb == frame_.vbb && vbe == frame_.vbe && vdb == frame_.vdb && vde == frame_.vde;
+    if (asFrame && vbb - vbe < vde - vdb) return f;
+    const int top = std::max(0, vdb - vbe) / per, bottom = std::max(0, vbb - vde) / per;
+    if (line < ds - top || line >= ds + dn + bottom || (!asFrame && line * per >= vbb)) f |= kLineBlank;
+    return f;
+}
+
+bool Videl::lineDisplayed(int line) const {
+    const Timing& t = frame_.timing;
+    if (!t.valid || lines_.empty()) return line >= t.dispStartLine && line < t.dispStartLine + t.displayLines;
+    if (line >= 0 && std::size_t(line) < lines_.size()) return (lines_[std::size_t(line)].flags & kLineDisplay) != 0;
+    return (verticalFlags(line) & kLineDisplay) != 0;
+}
+
+int Videl::liveLinesPerFrame(int cur) const {
+    const Timing& t = frame_.timing;
+    if (!t.valid) return t.linesPerFrame;
+    const int per = 2 * std::max(1, t.dbl);
+    const int halfLines = (vreg_[1] & 0x7FF) + 1;
+    const int n = (halfLines + ((field_ & 1) ? per - 1 : 0)) / per;
+    return std::clamp(n, cur + 1, std::max(cur + 1, int(kMaxLines) - 1));
+}
+
+bool Videl::lineBordersAsFrame(const LineTiming& lt, bool active) const {
+    if (lines_.empty()) return true;
+    const LineTiming& f = lines_.front();
+    return (!active || lineIsFrame(lt)) && lt.visStart == f.visStart && lt.visEnd == f.visEnd
+           && lt.hStart == f.hStart && lt.hEnd == f.hEnd
+           && !(lt.flags & kLineBlank) && ((lt.flags & kLineDisplay) != 0) == active;
 }
 
 bool Videl::locate(int64_t fc, int& line, int64_t& pos, LineTiming& lt) const {
@@ -520,7 +625,7 @@ void Videl::lineSpan(const LineTiming& lt, int& x0, int& x1) const {
     const int64_t dl = t.lineEndCycle - t.lineStartCycle;
     const int64_t D = int64_t(t.lineStartCycle - lt.deStart) * L.xsize;
     const int64_t a = L.left + ceilDiv64(-D, dl);
-    const int64_t b = L.left + ceilDiv64(int64_t(L.xsize) * dl * lt.pixNum - D * lt.pixDen, dl * lt.pixDen);
+    const int64_t b = L.left + ceilDiv64(int64_t(lt.pixels) * dl * lt.pixNum - D * lt.pixDen, dl * lt.pixDen);
     x0 = int(std::clamp<int64_t>(a, 0, L.width));
     x1 = int(std::clamp<int64_t>(b, x0, L.width));
 }
@@ -536,6 +641,8 @@ void Videl::beginFrame(int64_t busHz) {
     // Référence des lignes : la ligne 0 est celle de la trame (cf. startLine).
     const Timing& t = frame_.timing;
     frame_.busHz = busHz;
+    frame_.vbb = vreg_[2] & 0x7FF; frame_.vbe = vreg_[3] & 0x7FF;
+    frame_.vdb = vreg_[4] & 0x7FF; frame_.vde = vreg_[5] & 0x7FF;
     lines_.clear();
     if (t.valid) {
         const HLine h = hline(busHz, t.dbl);
@@ -550,6 +657,9 @@ void Videl::beginFrame(int64_t busHz) {
         l0.units = t.unitsPerLine * t.dbl;
         l0.div = h.div;
         l0.clk25 = h.clk25;
+        l0.pixels = frame_.layout.xsize;
+        visibleWindow(h, l0);
+        l0.flags = verticalFlags(0);
         lines_.push_back(l0);
     }
     // [D] Hatari VIDEL_RestartVideoCounter @ a03cd7c3 : le compteur repart de la base à la
@@ -655,16 +765,10 @@ void Videl::logBorder() {
 // latché au début du DE de chaque ligne ; une écriture pendant le DE vaut pour la ligne
 // suivante. [D] Falcon_MiSTer @ 03d7ec28 latche « all horizontal registers and the mode »
 // au début de chaque ligne (avant le DE). [F] Instant exact du latch dans la ligne (début
-// de ligne, HDB ou début de la lecture) : non documenté. Restent verrouillés à la trame :
-// timings H et V, VCO, VMD (largeur de pixel, doublage, entrelacé), donc la géométrie de
-// l'image ; une ligne d'une autre profondeur garde la largeur de la zone active de la trame.
-// Modèle décidé (2026-12-04) : Falcon_MiSTer latche aussi HHT, HBB/HBE, HDB et VMD à chaque
-// ligne et compare VBB…VDE au compteur vertical en direct ; NeoST fixe la grille de lignes
-// du Scheduler pour la trame (cycles par ligne, lignes par trame, DE), ce que suppose tout
-// le reste de la machine (HBL, Timer B, compteur). Aucune source [A]/[B] ne date la prise
-// d'effet de ces registres, et aucun logiciel connu ne les change en cours de trame. [F] Une
-// écriture de timings ou de VMD vaut pour la trame suivante ; tranché par une capture sur
-// un Falcon ou par un logiciel qui en dépend.
+// de ligne, HDB ou début de la lecture) : non documenté. Timings horizontaux, horloge et
+// largeur de pixel : au début de chaque ligne (cf. « Grille ligne à ligne ») ; registres
+// verticaux : comparés au début de chaque ligne (cf. « Registres verticaux ») ; l'image garde
+// la géométrie de la trame.
 // Bordures : cf. paintBorders, couleur datée au faisceau sur toute la trame.
 bool Videl::beamInDe(int& y, int& x) const {
     const Timing& t = frame_.timing;
@@ -705,6 +809,16 @@ void Videl::renderLine(int y, const uint8_t* ram, std::size_t ramSize) {
     const bool replay = palLine_ == y && !palLog_.empty();
     const uint32_t off = lineOffset_ + uint32_t(y - linesDone_) * lineAdvance(currentMode());
     const LineTiming lt = lineTiming(frame_.timing.dispStartLine + y);
+    if (!(lt.flags & kLineDisplay)) {
+        // Ligne sortie de l'affichage (VDB/VDE comparés au début de la ligne, cf. « Registres
+        // verticaux ») : aucune lecture, le compteur reste ; paintBorders la peint en bordure.
+        lineOffset_ = off;
+        linesDone_ = y + 1;
+        if (latched_ && latchLine_ <= y) { latched_ = false; latchLine_ = -1; }
+        palLog_.clear();
+        palLine_ = -1;
+        return;
+    }
     renderRow(py, (frame_.base + frame_.fieldOffset + off + uint32_t(counterAdjust_)) & 0xFFFFFFu,
               m, replay, ram, ramSize, &lt);
     // Ligne suivante : avance selon le mode de cette ligne, LOF pris maintenant.
@@ -733,7 +847,8 @@ void Videl::renderRow(int py, uint32_t addr, const LineMode& m, bool replay, con
     // ligne, cf. startLine) : la ligne est rendue à part puis posée au temps.
     const bool direct = !lt || lineIsFrame(*lt);
     std::array<uint32_t, kMaxWidth> buf;
-    renderPixels(direct ? row + L.left : buf.data(), addr, m, replay, ram, ramSize);
+    renderPixels(direct ? row + L.left : buf.data(), addr, m, replay, ram, ramSize,
+                 direct ? -1 : std::clamp<int>(lt->pixels, 0, kMaxWidth));
     if (direct) return;
     const Timing& t = frame_.timing;
     int x0 = 0, x1 = 0;
@@ -742,14 +857,15 @@ void Videl::renderRow(int py, uint32_t addr, const LineMode& m, bool replay, con
     const int64_t D = int64_t(t.lineStartCycle - lt->deStart) * L.xsize;
     for (int x = x0; x < x1; ++x) {
         const int64_t i = floorDiv64((D + int64_t(x - L.left) * dl) * lt->pixDen, dl * lt->pixNum);
-        row[x] = buf[size_t(std::clamp<int64_t>(i, 0, L.xsize - 1))];
+        row[x] = buf[size_t(std::clamp<int64_t>(i, 0, std::max(0, lt->pixels - 1)))];
     }
 }
 
 // Les L.xsize pixels de la zone active d'une ligne, dans `dst`.
 void Videl::renderPixels(uint32_t* dst, uint32_t addr, const LineMode& m, bool replay,
-                         const uint8_t* ram, std::size_t ramSize) {
-    const Layout& L = frame_.layout;
+                         const uint8_t* ram, std::size_t ramSize, int count) {
+    // Pixels du DE : la zone active de la trame, ou ceux d'une ligne de largeur propre (LWD).
+    const int N = count < 0 ? frame_.layout.xsize : count;
     // Palette au début du DE : la palette courante dont on défait, de la plus récente à la
     // plus ancienne, les écritures datées de la ligne (cf. « Balayage »).
     std::array<uint16_t, 16> stLocal;
@@ -771,7 +887,7 @@ void Videl::renderPixels(uint32_t* dst, uint32_t addr, const LineMode& m, bool r
 
     const uint32_t fetch = lineFetch(m);
     if (size_t(addr) > ramSize || fetch > ramSize - addr) {
-        fill(dst, L.xsize, 0xFF000000u);
+        fill(dst, N, 0xFF000000u);
         return;
     }
     const uint8_t* src = ram + addr;
@@ -785,9 +901,9 @@ void Videl::renderPixels(uint32_t* dst, uint32_t addr, const LineMode& m, bool r
         // [E] Niveau haut = blanc (signal vidéo positif, comme la sortie mono du ST).
         // [F] Les moniteurs mono ne synchronisent qu'à 71 Hz : un mode true color aux
         // timings VGA ou RGB n'y tiendrait pas l'image ; NeoST la montre quand même.
-        const int n = std::min<int>(L.xsize, int(fetch / 2));
+        const int n = std::min<int>(N, int(fetch / 2));
         for (int x = 0; x < n; ++x, src += 2) dst[x] = (src[1] & 0x20) ? 0xFFFFFFFFu : 0xFF000000u;
-        fill(dst + n, L.xsize - n, 0xFF000000u);
+        fill(dst + n, N - n, 0xFF000000u);
         return;
     }
     if (bpp == 16) {
@@ -795,7 +911,7 @@ void Videl::renderPixels(uint32_t* dst, uint32_t addr, const LineMode& m, bool r
         // Hatari) RRRRRGGGGGXBBBBB, X = bit d'incrustation sorti sur la broche 4
         // (Hardware.12-13). [F] Le bit X n'atteint pas le CNA vert : vert sur 5 bits.
         const bool overlay = (m.spshift & 0x200) != 0;
-        const int n = std::min<int>(L.xsize, int(fetch / 2));
+        const int n = std::min<int>(N, int(fetch / 2));
         for (int x = 0; x < n; ++x, src += 2) {
             const unsigned p = (unsigned(src[0]) << 8) | src[1];
             const unsigned r = p >> 11, b = p & 31;
@@ -804,7 +920,7 @@ void Videl::renderPixels(uint32_t* dst, uint32_t addr, const LineMode& m, bool r
             dst[x] = 0xFF000000u | (((r << 3) | (r >> 2)) << 16) | (((g << 2) | (g >> 4)) << 8) |
                      (b << 3) | (b >> 2);
         }
-        fill(dst + n, L.xsize - n, bc);
+        fill(dst + n, N - n, bc);
         return;
     }
 
@@ -812,7 +928,7 @@ void Videl::renderPixels(uint32_t* dst, uint32_t addr, const LineMode& m, bool r
         // [B] Toolkit v1.1 Hardware.12 : la broche 4 n'est la sortie mono qu'en ST haute
         // résolution, et le bit d'overlay en true color. [F] Ce qu'elle porte en 2, 4 et 8
         // plans n'est pas documenté : noir. Tranché par une capture sur un Falcon.
-        fill(dst, L.xsize, 0xFF000000u);
+        fill(dst, N, 0xFF000000u);
         return;
     }
     std::array<uint32_t, 256> colors;
@@ -853,11 +969,11 @@ void Videl::renderPixels(uint32_t* dst, uint32_t addr, const LineMode& m, bool r
     const int scroll = bpp < 16 ? (m.scroll & 15) : 0;
     std::array<uint8_t, kMaxWidth> idx;
     int n = 0;
-    for (int g = scroll / 16; n < L.xsize && g < groups; ++g) {
+    for (int g = scroll / 16; n < N && g < groups; ++g) {
         const uint8_t* p = src + size_t(g) * size_t(2 * bpp);
         uint16_t planes[8];
         for (int k = 0; k < bpp; ++k) planes[k] = uint16_t((p[2 * k] << 8) | p[2 * k + 1]);
-        for (int bit = (g == scroll / 16) ? (scroll & 15) : 0; bit < 16 && n < L.xsize; ++bit) {
+        for (int bit = (g == scroll / 16) ? (scroll & 15) : 0; bit < 16 && n < N; ++bit) {
             unsigned c = 0;
             for (int k = 0; k < bpp; ++k) c |= ((planes[k] >> (15 - bit)) & 1u) << k;
             idx[size_t(n++)] = uint8_t(c);
@@ -874,7 +990,7 @@ void Videl::renderPixels(uint32_t* dst, uint32_t addr, const LineMode& m, bool r
         }
     }
     for (; x < n; ++x) dst[x] = colors[idx[size_t(x)]];
-    fill(dst + n, L.xsize - n, bc);
+    fill(dst + n, N - n, bc);
 }
 
 void Videl::finishFrame() {
@@ -924,11 +1040,33 @@ void Videl::paintBorderSpan(uint32_t* row, int x0, int x1, int64_t t0) const {
 void Videl::paintBorders() {
     const Layout& L = frame_.layout;
     const Timing& t = frame_.timing;
-    if (L.left + L.right + L.top + L.bottom == 0 && lines_.size() <= 1) return;
+    const bool borders = L.left + L.right + L.top + L.bottom != 0;
     const bool dated = t.valid && t.lineEndCycle > t.lineStartCycle && L.xsize > 0;
+    // Ligne NeoST d'une rangée de l'image, ou −1 (entrelacé : rangée de l'autre champ).
+    auto rowLine = [&](int r) {
+        int64_t rel = r - L.top;
+        if (L.interlace) {
+            if ((rel - field_) & 1) return -1;
+            rel = floorDiv(rel - field_, 2);
+        }
+        return int(t.dispStartLine + rel);
+    };
+    // Trame sans bordure : rien à peindre tant que chaque ligne affichée est celle de la
+    // trame (DE, fenêtre visible, affichage, effacement) ; le parcours des lignes latchées
+    // coûte bien moins que la peinture (relecture 2026-12-04 : la grille ligne à ligne
+    // faisait peindre chaque trame du Falcon).
+    if (!borders) {
+        if (!dated || lines_.size() <= 1) return;
+        bool same = true;
+        for (int r = 0; r < L.ysize && same; ++r) {
+            const int line = rowLine(r + L.top);
+            if (line >= 0) same = lineBordersAsFrame(lineTiming(line), true);
+        }
+        if (same) return;
+    }
+    const LineTiming f0 = lines_.empty() ? LineTiming{} : lines_.front();
     for (int r = 0; r < L.height; ++r) {
         const bool active = r >= L.top && r < L.top + L.ysize;
-        if (active && L.left + L.right == 0 && lines_.size() <= 1) continue;
         uint32_t* row = picture_.data() + size_t(r) * size_t(picW_);
         if (!dated) {
             // Repli sans cadence (rendu d'un bloc) : la couleur courante partout.
@@ -936,23 +1074,39 @@ void Videl::paintBorders() {
             else fill(row, L.width, borderNow_);
             continue;
         }
-        // Ligne NeoST de la rangée ; entrelacé : seules les rangées du champ courant.
-        int64_t rel = r - L.top;
-        if (L.interlace) {
-            if ((rel - field_) & 1) continue;
-            rel = floorDiv(rel - field_, 2);
-        }
+        const int line = rowLine(r);
+        if (line < 0) continue;
         // Début de la ligne sur la grille ligne à ligne (cf. startLine) ; une ligne au DE
         // déplacé laisse la bordure autour de sa propre fenêtre.
-        const LineTiming lt = lineTiming(int(t.dispStartLine + rel));
+        const LineTiming lt = lineTiming(line);
+        if (lt.flags & kLineBlank) { fill(row, L.width, 0xFF000000u); continue; }   // VBB/VBE
+        if (active && !borders && lineBordersAsFrame(lt, true)) continue;
         const int64_t t0 = int64_t(lt.start) + t.lineStartCycle;
-        if (active) {
+        if (active && (lt.flags & kLineDisplay)) {
             int x0 = L.left, x1 = L.left + L.xsize;
             lineSpan(lt, x0, x1);
             paintBorderSpan(row, 0, x0, t0);
             paintBorderSpan(row, x1, L.width, t0);
         } else {
             paintBorderSpan(row, 0, L.width, t0);
+        }
+        // Fenêtre visible de la ligne (HBE, HBB latchés à son début) : noire au-dehors, DE
+        // compris, dans la durée de la ligne ([début, HBE) et [HHT + 2 + HBB, fin)). L'image
+        // de la trame va de son HBE à son HBB ; un cycle c de la ligne tombe au pixel
+        // (c − HBE de la trame) × largeur de l'image / (HBB − HBE de la trame). Au-delà de la
+        // fin d'une ligne plus courte que celle de la trame, le temps est celui de la ligne
+        // suivante : bordure.
+        if (!lines_.empty() && (lt.visStart != f0.visStart || lt.visEnd != f0.visEnd
+                                || lt.hStart != f0.hStart || lt.hEnd != f0.hEnd)
+            && f0.visEnd > f0.visStart) {
+            const int64_t win = int64_t(f0.visEnd) - f0.visStart;
+            auto px = [&](int64_t c) {
+                return std::clamp<int64_t>(ceilDiv64((c - f0.visStart) * L.width, win), 0, L.width);
+            };
+            const int64_t a0 = px(lt.hStart), a1 = std::max(a0, px(lt.visStart));
+            const int64_t b0 = px(lt.visEnd), b1 = std::max(b0, px(lt.hEnd));
+            fill(row + a0, int(a1 - a0), 0xFF000000u);
+            fill(row + b0, int(b1 - b0), 0xFF000000u);
         }
     }
 }
@@ -973,6 +1127,7 @@ uint32_t Videl::counter() const {
     const int y = line - t.dispStartLine;
     if (y < 0) return lineAddress(0);
     if (y >= t.displayLines) return lineAddress(t.displayLines);
+    if (!lineDisplayed(line)) return lineAddress(std::max(y, linesDone_));   // sans lecture
     if (cyc < lt.deStart) return lineAddress(y);
     if (cyc >= lt.deEnd) return lineAddress(y + 1);
     const LineMode m = (latched_ && latchLine_ == y) ? latch_ : currentMode();
@@ -1184,6 +1339,8 @@ void Videl::serialize(StateArchive& ar) {
     // Grille ligne à ligne (format v79) : référence de la trame et lignes latchées.
     ar(frame_.busHz); ar(frame_.refStart); ar(frame_.refMargin); ar(frame_.refCpp);
     ar(frame_.refClk25);
+    // Registres verticaux de la trame et lignes à drapeaux (format v81).
+    ar(frame_.vbb); ar(frame_.vbe); ar(frame_.vdb); ar(frame_.vde);
     ar.podVec(lines_);
     // Balayage en cours de trame (format v74) : lignes rendues, mode latché, palette datée.
     ar(linesDone_); ar(lineOffset_); ar(latched_); ar(latchLine_);
@@ -1224,6 +1381,9 @@ void Videl::serialize(StateArchive& ar) {
     ar.check(frame_.scroll >= 0 && frame_.scroll <= 15 && frame_.fetch <= 0x10000u,
              "VIDEL locked line out of range");
     // Lignes : bornes des divisions (locate, linePixel, lineSpan) et des boucles de rendu.
+    ar.check(frame_.vbb >= 0 && frame_.vbb <= 0x7FF && frame_.vbe >= 0 && frame_.vbe <= 0x7FF
+                 && frame_.vdb >= 0 && frame_.vdb <= 0x7FF && frame_.vde >= 0 && frame_.vde <= 0x7FF,
+             "VIDEL frame vertical registers out of range");
     ar.check(frame_.busHz >= 0 && frame_.busHz <= 100000000 && frame_.refCpp >= 1
                  && frame_.refCpp <= 4 && lines_.size() <= kMaxLines
                  // busHz nul et VCO bit 2 à 0 : 0/0 dans l'unité de HHC (read8).
@@ -1234,7 +1394,11 @@ void Videl::serialize(StateArchive& ar) {
         ar.check(l.start == prevEnd && l.cycles >= 32 && l.cycles <= 4096 && l.deStart >= 0
                      && l.deEnd > l.deStart && l.deEnd < l.cycles && l.units >= 8
                      && l.units <= 4 * (0x1FF + 2) && l.div >= 1 && l.div <= 16
-                     && (l.clk25 == 0 || l.clk25 == 1) && l.pixNum >= 1 && l.pixDen >= 1,
+                     && (l.clk25 == 0 || l.clk25 == 1) && l.pixNum >= 1 && l.pixDen >= 1
+                     && l.pixels >= 0 && l.pixels <= kMaxWidth && (l.flags & ~3) == 0
+                     && l.visStart >= -65536 && l.visStart <= 65536 && l.visEnd >= -65536
+                     && l.visEnd <= 65536 && l.hStart >= -65536 && l.hStart <= 65536
+                     && l.hEnd >= -65536 && l.hEnd <= 65536,
                  "VIDEL latched line out of range");
         prevEnd = int64_t(l.start) + l.cycles;
     }
