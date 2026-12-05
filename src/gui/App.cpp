@@ -789,7 +789,9 @@ void App::hardwareOptionsApply() {
     const MachineType t = m.machineType();
     // Socket MC68881 du Mega STE (Fpu.hpp) ; coprocesseur facultatif du Falcon (--fpu du
     // headless) ; le TT a toujours le sien.
-    m.bus.setFpuPresent(cfg.fpu && (t == MachineType::MegaSte || t == MachineType::Falcon));
+    // Le 68040 générique du Falcon n'a pas d'interface coprocesseur (FPU intégrée).
+    m.bus.setFpuPresent(cfg.fpu && (t == MachineType::MegaSte
+                                    || (t == MachineType::Falcon && !m.bus.falcon040())));
     m.cpu.setFpu68881(machineHas68030(t) && cfg.fpuModel == "68881");
     m.bus.falconMonitor = cfg.falconMonitor == "rgb" ? Bus::FalconMonitor::Rgb
                         : cfg.falconMonitor == "tv"  ? Bus::FalconMonitor::Tv
@@ -927,7 +929,15 @@ void App::applyConfig() {
         machine.reconfigure(parseRamBytes(cfg.mem), Cpu68k::parseCore(cfg.cpu), machTypeR);
         romOk = machine.loadTos(romP);
     }
-    if (machTypeR == MachineType::Tt) machine.setTtRamSize(std::size_t(cfg.ttRamMiB) << 20);
+    // Falcon à 68040 générique (falcon_cpu= de neost.cfg, expérimental ; pas encore de
+    // contrôle dans la page Machine) : même RAM rapide que le TT, en $01000000.
+    if (machTypeR == MachineType::Falcon) {
+        FalconCpu fcpu = FalconCpu::Mc68030;
+        parseFalconCpu(cfg.falconCpu, fcpu);
+        machine.setFalconCpu(fcpu, cfg.falconCpuMhz);
+    }
+    if (machTypeR == MachineType::Tt || machine.bus.falcon040())
+        machine.setTtRamSize(std::size_t(cfg.ttRamMiB) << 20);
     machine.bus.setTtHdFloppy(!cfg.ttFloppyDd);
     if (romOk) {
         A.hwTtRamMiB = cfg.ttRamMiB;

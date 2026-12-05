@@ -523,7 +523,15 @@ int appInit(App& A, int argc, char** argv) {
     A.machine = std::make_unique<Machine>(parseRamBytes(cfg.mem), Cpu68k::parseCore(cfg.cpu),
                                           machType0);   // RAM + cœur + modèle (cfg, ajusté au TOS)
     Machine& machine = *A.machine;
-    if (machType0 == MachineType::Tt) machine.setTtRamSize(std::size_t(cfg.ttRamMiB) << 20);
+    // Falcon à 68040 générique (falcon_cpu= de neost.cfg, expérimental ; pas encore de
+    // contrôle dans la page Machine) : même RAM rapide que le TT, en $01000000.
+    if (machType0 == MachineType::Falcon) {
+        FalconCpu fcpu = FalconCpu::Mc68030;
+        parseFalconCpu(cfg.falconCpu, fcpu);
+        machine.setFalconCpu(fcpu, cfg.falconCpuMhz);
+    }
+    if (machType0 == MachineType::Tt || machine.bus.falcon040())
+        machine.setTtRamSize(std::size_t(cfg.ttRamMiB) << 20);
     machine.bus.setTtHdFloppy(!cfg.ttFloppyDd);
     A.hardwareOptionsApply();   // coprocesseur et moniteur du Falcon, avant le résumé ci-dessous
     A.rewind.setEnabled(cfg.rewind || A.rewindAt > 0);
