@@ -279,10 +279,16 @@
           <option value="10m">10 MB</option>
           <option value="14m">14 MB</option>
         </select>
-        <select id="ttRamSel" hidden title="TT030 fast RAM card (TT-RAM), 4 or 16 MB (reloads the page)">
+        <select id="ttRamSel" hidden title="TT030 fast RAM (TT-RAM): Atari boards 4 or 16 MB, 32 to 1024 MB third-party boards; the browser memory and save states carry all of it (reloads the page)">
           <option value="0">No TT-RAM</option>
           <option value="4m">TT-RAM 4 MB</option>
           <option value="16m">TT-RAM 16 MB</option>
+          <option value="32m">TT-RAM 32 MB</option>
+          <option value="64m">TT-RAM 64 MB</option>
+          <option value="128m">TT-RAM 128 MB</option>
+          <option value="256m">TT-RAM 256 MB</option>
+          <option value="512m">TT-RAM 512 MB</option>
+          <option value="1024m">TT-RAM 1024 MB</option>
         </select>
         <select id="monitorSel" hidden title="Falcon030 colour monitor (reloads the page). Monochrome is the Screen button.">
           <option value="vga">VGA monitor</option>
@@ -1133,9 +1139,19 @@
     // Carte de TT-RAM du TT : posée à la construction → recharge avec ?ttram=.
     (function () {
       var sel = document.getElementById('ttRamSel');
-      var cur = urlParams.get('ttram') || '0';
+      var cur = (urlParams.get('ttram') || '0').toLowerCase();
       sel.hidden = machineParam !== 'tt';
-      sel.value = ['0', '4m', '16m'].indexOf(cur) >= 0 ? cur : '0';
+      // Même grammaire que neost.cfg (parseTtRamMiB) : une taille hors liste valide garde
+      // son entrée, pour ne pas être remplacée en silence.
+      var mib = /^[0-9]+m$/.test(cur) ? parseInt(cur, 10) : -1;
+      var listed = Array.prototype.some.call(sel.options, function (o) { return o.value === cur; });
+      if (!listed && mib > 0 && mib <= 1024 && mib % 4 === 0) {
+        var extra = document.createElement('option');
+        extra.value = cur; extra.textContent = 'TT-RAM ' + mib + ' MB (URL)';
+        sel.appendChild(extra);
+        listed = true;
+      }
+      sel.value = listed ? cur : '0';
       sel.addEventListener('change', function () {
         if (!confirmReload('TT-RAM')) { sel.value = cur; focusScreen(); return; }
         var p = new URLSearchParams(location.search);

@@ -539,14 +539,15 @@ void drawHardDiskPage(ConfigUi& ui) {
     // Son des lecteurs de CD (cd_audio=, Machine::CdAudioRoute) : sortie ligne mêlée côté hôte,
     // ou prise micro du Falcon (ADC du codec, entendue si le logiciel choisit le micro).
     if ((tt || falcon) && ui.cfg) {
-        static const char* const ids[] = { "line", "mic", "off" };
-        static const char* const labels[] = { "Line out, mixed", "Falcon microphone jack", "Not connected" };
+        static const char* const ids[] = { "line", "mic", "audioin", "off" };
+        static const char* const labels[] = { "Line out, mixed", "Falcon microphone jack",
+                                              "Falcon Audio In (with the PSG)", "Not connected" };
         const std::string& cur = ui.cfg->cdAudio;
-        const int sel = cur == "mic" ? 1 : cur == "off" ? 2 : 0;
+        const int sel = cur == "mic" ? 1 : cur == "audioin" ? 2 : cur == "off" ? 3 : 0;
         ImGui::SetNextItemWidth(200.0f);
         if (ImGui::BeginCombo("CD audio", labels[sel])) {
-            for (int i = 0; i < 3; ++i) {
-                if (i == 1 && !falcon) continue;              // le TT n'a pas d'entrée audio
+            for (int i = 0; i < 4; ++i) {
+                if ((i == 1 || i == 2) && !falcon) continue;  // le TT n'a pas d'entrée audio
                 if (ImGui::Selectable(labels[i], i == sel) && cur != ids[i]) ui.reqCdAudio = ids[i];
             }
             ImGui::EndCombo();
@@ -555,7 +556,9 @@ void drawHardDiskPage(ConfigUi& ui) {
             ImGui::SetTooltip("Where the CD drives' analog audio (PLAY AUDIO) goes.\n"
                               "Line out: mixed into the machine's line/headphone output.\n"
                               "Falcon microphone jack: through the codec ADC, heard only when\n"
-                              "the software selects the microphone ($FF8938); TOS selects the PSG.");
+                              "the software selects the microphone ($FF8938); TOS selects the PSG.\n"
+                              "Falcon Audio In: mixed with the PSG before the codec (Service Guide\n"
+                              "2.2.2.1), heard wherever the PSG is heard.");
     }
     if (gemCands.empty() && acsiCands.empty() && isoCands.empty())
         ImGui::TextDisabled("(nothing in %s/ — drop a folder or an image there)", hdDir.c_str());

@@ -1292,15 +1292,20 @@ int main(int argc, char** argv) {
     }, monBuf);
     const std::string monitor = monBuf;
 
-    // Carte de TT-RAM du TT : ?ttram=0|4m|16m ([B] TT030 Field Service Manual § 2.2.4 : cartes
-    // de 4 ou 16 Mio ; Machine::setTtRamSize), aucune par défaut comme le headless.
-    char ttRamBuf[8] = "";
+    // Carte de TT-RAM du TT : ?ttram=0|Nm, N multiple de 4 jusqu'à 1 024 — même grammaire que
+    // neost.cfg, --tt-ram et le cœur libretro (parseTtRamMiB) : cartes d'Atari de 4 ou 16 Mio
+    // ([B] TT030 Field Service Manual § 2.2.4), au-delà cartes de tiers (Machine::setTtRamSize).
+    // Aucune par défaut comme le headless ; une valeur invalide est annoncée et ignorée.
+    char ttRamBuf[16] = "";
     EM_ASM({
         var m = new URLSearchParams(location.search).get('ttram') || '';
-        stringToUTF8(m, $0, 8);
+        stringToUTF8(m, $0, 16);
     }, ttRamBuf);
     const std::string ttRamArg = ttRamBuf;
-    const std::size_t ttRamBytes = ttRamArg == "4m" ? (4u << 20) : ttRamArg == "16m" ? (16u << 20) : 0;
+    const int ttRamMiB = ttRamArg.empty() ? 0 : parseTtRamMiB(ttRamArg);
+    if (ttRamMiB < 0)
+        std::fprintf(stderr, "[web] ?ttram=%s ignored (0, or 4m to 1024m in steps of 4m)\n", ttRamArg.c_str());
+    const std::size_t ttRamBytes = ttRamMiB > 0 ? std::size_t(ttRamMiB) << 20 : 0;
 
     // ROM par défaut adaptée à la machine, et TOUTES libres — le bundle web est
     // public. ST / Mega ST : **EmuTOS 192 Ko**, qui est justement le build

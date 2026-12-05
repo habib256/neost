@@ -18,8 +18,9 @@ le ferait un pilote ATAPI du Falcon. La mémoire vidée en fin de course est jug
 Audio CD : un disque mixte forgé (.cue : la même ISO en piste 1, un sinus de 441 Hz en piste 2,
 voie droite opposée) est joué par PLAY AUDIO(10) ; le sous-canal doit passer de 11h à 13h puis
 15h, et le dump son (--sound-dump) doit porter 2 s de sinus : en sortie ligne sur TT et Falcon,
-par la prise micro et l'ADC du codec du Falcon (--cd-audio mic, $FF8938 = 0), et rien quand le
-son n'est pas branché ou que l'ADC écoute le PSG. Puis reprise d'état en pleine lecture.
+par la prise micro et l'ADC du codec du Falcon (--cd-audio mic, $FF8938 = 0), par « Audio In »
+mêlée au PSG (--cd-audio audioin, piste en phase : une broche mono), et rien quand le son n'est
+pas branché ou que l'ADC n'écoute pas l'entrée choisie. Puis reprise d'état en pleine lecture.
 """
 import argparse
 import struct
@@ -400,12 +401,14 @@ POLLS = BASE + 0x9A0
 SUB2, SUB3 = BASE + 0x9C0, BASE + 0x9E0
 
 
-def audio_track() -> bytes:
+def audio_track(in_phase: bool = False) -> bytes:
+    """Sinus de 441 Hz ; voie droite opposée (défaut) ou en phase (in_phase : une entrée
+    mono, comme « Audio In » du Falcon, mêle les deux voies et annulerait des voies opposées)."""
     import math
     pcm = bytearray()
     for n in range(AUDIO_BLOCKS * 588):
         v = int(round(SINE_AMP * math.sin(2 * math.pi * n / 100)))
-        pcm += struct.pack("<hh", v, -v)
+        pcm += struct.pack("<hh", v, v if in_phase else -v)
     return bytes(pcm)
 
 
@@ -496,8 +499,9 @@ def read_wav(path: Path):
     return rate, list(vals[0::ch]), list(vals[1::ch]) if ch > 1 else list(vals[0::ch])
 
 
-def judge_sound(wav: Path, expect_on: bool, min_rms: float) -> tuple:
-    """Rend (erreurs, mesures). Le sinus doit occuper ≈ PLAY_BLOCKS/75 s, à 441 Hz, voies opposées."""
+def judge_sound(wav: Path, expect_on: bool, min_rms: float, in_phase: bool = False) -> tuple:
+    """Rend (erreurs, mesures). Le sinus doit occuper ≈ PLAY_BLOCKS/75 s, à 441 Hz, voies opposées
+    (in_phase : voies égales, cas d'une entrée mono)."""
     import math
     rate, left, right = read_wav(wav)
     win = rate // 100                                                   # fenêtres de 10 ms
@@ -533,7 +537,9 @@ def judge_sound(wav: Path, expect_on: bool, min_rms: float) -> tuple:
     if share < 0.9:
         errors.append(f"441 Hz holds {share:.2f} of the power, expected ≥ 0.9")
     corr = sum(a * b for a, b in zip(seg_l, seg_r)) / math.sqrt((sum(a * a for a in seg_l) * sum(b * b for b in seg_r)) or 1)
-    if corr > -0.95:
+    if in_phase and corr < 0.95:
+        errors.append(f"right channel should follow the left (mono input, correlation {corr:.3f})")
+    elif not in_phase and corr > -0.95:
         errors.append(f"right channel should be the opposite of the left (correlation {corr:.3f})")
     level = math.sqrt(p_all / n) / 32768.0
     if level < min_rms:
@@ -684,6 +690,10 @@ def main() -> int:
         cue = d / "mixed.cue"
         cue.write_text('FILE "data.iso" BINARY\n  TRACK 01 MODE1/2048\n    INDEX 01 00:00:00\n'
                        'FILE "audio.bin" BINARY\n  TRACK 02 AUDIO\n    INDEX 01 00:00:00\n')
+        (d / "mono.bin").write_bytes(audio_track(in_phase=True))
+        mono = d / "mono.cue"
+        mono.write_text('FILE "data.iso" BINARY\n  TRACK 01 MODE1/2048\n    INDEX 01 00:00:00\n'
+                        'FILE "mono.bin" BINARY\n  TRACK 02 AUDIO\n    INDEX 01 00:00:00\n')
         acmds = audio_commands(blocks)
         line_rms = SINE_AMP / 32768 / 2 ** 0.5 * 0.9
         audio_cases = [
@@ -700,8 +710,17 @@ def main() -> int:
             ("Falcon ATAPI, microphone jack while the ADC listens to the PSG (TOS default)",
              ["--machine", "falcon", "--mem", "4m", "--ide-cd", f"0={cue}", "--cd-audio", "mic"],
              atapi_cart(acmds, 0xA0, audio_body(acmds), falcon_unmute_preamble), True, False, 0),
+            # « Audio In » (--cd-audio audioin) : une broche mono mêlée au PSG devant le codec
+            # (Machine::falconAudioIn, [B] Service Guide § 2.2.2.1) : entendue quand l'ADC
+            # écoute le PSG, les deux voies du lecteur mêlées (piste en phase : voies égales).
+            ("Falcon SCSI target 5, Audio In mixed with the PSG (ADC on the PSG)",
+             ["--machine", "falcon", "--mem", "4m", "--scsi-cd", f"5={mono}", "--cd-audio", "audioin"],
+             scsi_cart(acmds, 5, True, audio_body(acmds), falcon_unmute_preamble), False, True, 0.05, True),
+            ("Falcon SCSI target 5, Audio In while the ADC listens to the microphone",
+             ["--machine", "falcon", "--mem", "4m", "--scsi-cd", f"5={mono}", "--cd-audio", "audioin"],
+             scsi_cart(acmds, 5, True, audio_body(acmds), falcon_mic_preamble), False, False, 0, True),
         ]
-        for name, opts, cart, atapi, sound_on, min_rms in audio_cases:
+        for name, opts, cart, atapi, sound_on, min_rms, *mono_in in audio_cases:
             cart_path, dump, wav = d / "audio.cart", d / "mem.bin", d / "cd.wav"
             cart_path.write_bytes(cart)
             for f in (dump, wav):
@@ -714,7 +733,7 @@ def main() -> int:
                 failures += 1
                 continue
             errors = judge_audio(dump.read_bytes(), iso, blocks, atapi)
-            sound_errors, measured = judge_sound(wav, sound_on, min_rms)
+            sound_errors, measured = judge_sound(wav, sound_on, min_rms, bool(mono_in and mono_in[0]))
             errors += sound_errors
             if errors:
                 print(f"CD-ROM FAIL: audio, {name}:\n  " + "\n  ".join(errors), file=sys.stderr)

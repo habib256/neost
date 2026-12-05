@@ -259,7 +259,7 @@ void parseConfigLine(Config& c, std::string line) {
     }
     else if (line.rfind("cd_audio=", 0) == 0) {
         const auto v = line.substr(9);
-        c.cdAudio = (v == "mic" || v == "off") ? v : "line";
+        c.cdAudio = (v == "mic" || v == "off" || v == "audioin") ? v : "line";
     }
     else if (line.rfind("modem=", 0) == 0) c.modem = (line.substr(6) == "1");
     else if (line.rfind("modem_port=", 0) == 0) {
@@ -513,7 +513,7 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
     for (size_t unit = 0; unit < w.ideCd.size(); ++unit)
         if (w.ideCd[unit]) f << (unit ? "\nide2_cd=" : "\nide_cd=") << oneLine(w.ideCdIso[unit]);
     if (w.scsiCdId >= 0 && w.scsiCdId <= 6) f << "\nscsi_cd=" << w.scsiCdId << ":" << oneLine(w.scsiCdIso);
-    if (w.cdAudio == "mic" || w.cdAudio == "off") f << "\ncd_audio=" << w.cdAudio;
+    if (w.cdAudio == "mic" || w.cdAudio == "off" || w.cdAudio == "audioin") f << "\ncd_audio=" << w.cdAudio;
     f
       << "\nmodem=" << (w.modem ? 1 : 0)
       << "\nmodem_port=" << oneLine(w.modemPort)

@@ -125,11 +125,13 @@ Depuis le 2026-12-04, chaque frontend propose le TT030 avec l’EmuTOS 512 Kio e
 - **Paquets** macOS, AppImage, Windows et Raspberry Pi (`packaging/stage_free_data.sh`) et
   paquet libretro (`system/neost`, entrée `firmware2` du `.info`).
 - **Android** : entrées « EmuTOS 512K US/FR - TT030 (experimental) » de la page ROM ;
-  réglages RAM (2, 4, 10 Mio), TT-RAM (aucune, 4, 16 Mio), moniteur (VGA couleur, mono
+  réglages RAM (2, 4, 10 Mio), TT-RAM (aucune, 4, 16, puis 32 à 1 024 Mio pour les cartes de
+  tiers, 2026-12-05), moniteur (VGA couleur, mono
   1280 × 960) et sortie écoutée ; page DRIVES : disque dur sur la cible SCSI 0, disque compact
   sur la cible 6 ([README du paquet](../packaging/android/README.md#réglages-du-tt030-et-du-falcon030)).
-- **Web** : `?machine=tt`, RAM 2, 4 ou 10 Mio (défaut 4), TT-RAM `?ttram=4m|16m` (liste de la
-  page), bouton *Screen* pour le moniteur mono ; *Hard disk image…* (SCSI 0) et *CD image…*
+- **Web** : `?machine=tt`, RAM 2, 4 ou 10 Mio (défaut 4), TT-RAM `?ttram=0|Nm` (N multiple de 4
+  jusqu'à 1 024, grammaire de `neost.cfg` ; liste de la page de 4 à 1 024 Mio, une taille hors
+  liste de l'URL garde son entrée), bouton *Screen* pour le moniteur mono ; *Hard disk image…* (SCSI 0) et *CD image…*
   (SCSI 6).
 - **Borne** : `machine=tt` dans `neost.cfg` ([KIOSK.md](KIOSK.md#tt030-et-falcon030)).
 - **Débogage** (2026-12-04) : fenêtre *Chips* (PMMU avec traduction d'une adresse, FPU, MFP

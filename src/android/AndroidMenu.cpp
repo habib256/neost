@@ -223,7 +223,7 @@ void AndroidMenu::draw(float uiScale) {
         {"FALCON030 RAM",       MachineType::Falcon, kFalconMemLabels,     3, &AndroidHw::falconMem,     true},
         {"FALCON030 MONITOR",   MachineType::Falcon, kFalconMonitorLabels, 4, &AndroidHw::falconMonitor, true},
         {"FALCON030 SOUND",     MachineType::Falcon, kFalconOutputLabels,  3, &AndroidHw::falconOutput,  false},
-        {"TT030 FAST RAM",      MachineType::Tt,     kTtFastRamLabels,     3, &AndroidHw::ttFastRam,     true},
+        {"TT030 FAST RAM",      MachineType::Tt,     kTtFastRamLabels,     kTtFastRamCount, &AndroidHw::ttFastRam, true},
     };
     constexpr int kHwSlotCount = int(sizeof kHwSlots / sizeof kHwSlots[0]);
     if (!romPage) hwSlot = -1;

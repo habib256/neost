@@ -1702,7 +1702,7 @@ int main(int argc, char** argv) {
     std::array<bool, 2> ideCdSet{};
     int scsiCdId = -1;                           // --scsi-cd ID=ISO : lecteur SCSI (TT, Falcon)
     std::string scsiCdIso;
-    std::string cdAudioArg;                      // --cd-audio line|mic|audioin|off (cd_audio= du cfg, sans audioin)
+    std::string cdAudioArg;                      // --cd-audio line|mic|audioin|off (cd_audio= du cfg)
     bool        modemFlag      = false;          // --modem : modem Hayes sur l'USART
     bool        ethernecFlag   = false;          // --ethernec : NE2000 port cartouche
     bool        netusbeeFlag   = false;          // --netusbee : NE2000 + ISP1160 port cartouche

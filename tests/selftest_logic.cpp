@@ -2034,6 +2034,15 @@ static void testConfigParser() {
                  "4|/cd/mixed mode.cue|mic");
         parseConfigLine(cueBack, "cd_audio=loud");
         checkStr("cfg : cd_audio= inconnu → line", cueBack.cdAudio, "line");
+        // Entrée Audio In du Falcon (--cd-audio audioin) : relue telle quelle, et réécrite.
+        Config ain;
+        ain.cdAudio = "audioin";
+        std::ostringstream ainOut;
+        writeConfigKeys(ainOut, ain, false);
+        std::istringstream ainIn(ainOut.str());
+        Config ainBack;
+        while (std::getline(ainIn, line)) parseConfigLine(ainBack, line);
+        checkStr("cfg : cd_audio=audioin écrit puis relu", ainBack.cdAudio, "audioin");
     }
     {
         // Port du modem et appels entrants (page Network) : modem_port= et modem_listen=.
@@ -4869,6 +4878,18 @@ static void testAndroidRoms() {
         checkInt("TT-RAM de 16 Mio : acceptée par Machine::setTtRamSize (4 ou 16 Mio)",
                  int(androidTtRamBytes(hw) >> 20), 16);
         checkInt("pas de carte de TT-RAM par défaut", int(androidTtRamBytes(def)), 0);
+        // Jusqu'à 1 024 Mio comme le GUI, neost.cfg et libretro ; grammaire de parseTtRamMiB.
+        const AndroidHw big = parseAndroidHw("tt_fast_ram=1024M\n");
+        checkInt("machine.cfg : tt_fast_ram=1024M (grammaire de neost.cfg)", int(androidTtRamBytes(big) >> 20), 1024);
+        checkStr("machine.cfg : 1024 Mio réécrits", formatAndroidHw(big).find("tt_fast_ram=1024m\n") != std::string::npos
+                 ? "1024m" : formatAndroidHw(big), "1024m");
+        checkInt("machine.cfg : 48m (hors menu) ignoré", int(parseAndroidHw("tt_fast_ram=48m\n").ttFastRam), 0);
+        checkInt("machine.cfg : 2000m refusé", int(parseAndroidHw("tt_fast_ram=2000m\n").ttFastRam), 0);
+        // Chaque entrée du menu est une valeur de la grammaire commune (sans allouer 1 Gio ici :
+        // Machine::setTtRamSize accepte tout multiple de 4 Mio jusqu'à 1 024).
+        for (int j = 0; j < kTtFastRamCount; ++j)
+            checkInt("menu TT-RAM : identifiant = taille (parseTtRamMiB)", parseTtRamMiB(kTtFastRamIds[j]),
+                     int(kTtFastRamMiB[j]));
         checkBool("page DRIVES : .cue et .iso", androidCdExt(".cue") && androidCdExt(".iso"), true);
         checkBool("page DRIVES : une ROM .img n'est pas un disque dur", androidHardDiskExt(".img"), false);
         checkBool("machine.cfg : vide -> défauts", parseAndroidHw("") == def, true);
