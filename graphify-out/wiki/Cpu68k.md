@@ -34,11 +34,11 @@
 - .activate() `EXTRACTED`
 - .serialize() `EXTRACTED`
 - .disassemble() `EXTRACTED`
-- .parseCore() `EXTRACTED`
 - .busClockNow() `EXTRACTED`
 - .inRun() `EXTRACTED`
 - .setMegaSteSpeed() `EXTRACTED`
 - .rebaseQuantumAndSync() `EXTRACTED`
+- .parseCore() `EXTRACTED`
 - Cpu68k::raiseVbl() `EXTRACTED`
 - Cpu68k::raiseHbl() `EXTRACTED`
 - .triggerBusError() `EXTRACTED`

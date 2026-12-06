@@ -1,61 +1,71 @@
 # Community 353
 
-> 30 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **7zDec.c** (21 connections) — `extern/lzma/7zDec.c`
-- **SzFolder_Decode2()** (14 connections) — `extern/lzma/7zDec.c`
-- **SzAr_DecodeFolder()** (11 connections) — `extern/lzma/7zDec.c`
-- **Bcj2.h** (9 connections) — `extern/lzma/Bcj2.h`
-- **UInt64** (9 connections) — `extern/lzma/7zTypes.h`
-- **SzDecodeCopy()** (6 connections) — `extern/lzma/7zDec.c`
-- **ILookInStreamPtr** (6 connections)
-- **IS_MAIN_METHOD()** (5 connections) — `extern/lzma/7zDec.c`
-- **IS_SUPPORTED_CODER()** (5 connections) — `extern/lzma/7zDec.c`
-- **Lzma2Dec.h** (5 connections) — `extern/lzma/Lzma2Dec.h`
-- **CheckSupportedFolder()** (4 connections) — `extern/lzma/7zDec.c`
-- **LzmaDec.h** (4 connections) — `extern/lzma/LzmaDec.h`
-- **7z.h** (4 connections) — `extern/lzma/7z.h`
-- **Bcj2.c** (4 connections) — `extern/lzma/Bcj2.c`
-- **ReadByte()** (3 connections) — `extern/lzma/7zDec.c`
-- **Bcj2Dec_Init()** (3 connections) — `extern/lzma/Bcj2.c`
-- **typedef()** (2 connections) — `extern/lzma/Lzma2Dec.h`
-- **CSzFolder** (2 connections)
-- **UInt32** (2 connections)
-- **CBcj2Dec** (2 connections) — `extern/lzma/Bcj2.h`
-- **ELzma2ParseStatus** (2 connections) — `extern/lzma/Lzma2Dec.h`
-- **CSzCoderInfo** (1 connections)
-- **CSzAr** (1 connections)
-- **CBcj2Enc** (1 connections) — `extern/lzma/Bcj2.h`
-- **CBcj2Enc_ip_signed** (1 connections) — `extern/lzma/Bcj2.h`
-- *... and 5 more nodes in this community*
+- **Precomp.h** (18 connections) — `extern/lzma/Precomp.h`
+- **CpuArch.h** (11 connections) — `extern/lzma/CpuArch.h`
+- **7zAlloc.c** (10 connections) — `extern/lzma/7zAlloc.c`
+- **Bra.c** (8 connections) — `extern/lzma/Bra.c`
+- **Z7_BRANCH_FUNC_MAIN()** (7 connections) — `extern/lzma/Bra.c`
+- **SzFree()** (4 connections) — `extern/lzma/7zAlloc.c`
+- **SzFreeTemp()** (4 connections) — `extern/lzma/7zAlloc.c`
+- **Bra86.c** (4 connections) — `extern/lzma/Bra86.c`
+- **Bra.h** (4 connections) — `extern/lzma/Bra.h`
+- **stdlib** (4 connections)
+- **retro_memory_status** (3 connections) — `src/libretro/libretro.h`
+- **Print_Alloc()** (3 connections) — `extern/lzma/7zAlloc.c`
+- **Print_Free()** (3 connections) — `extern/lzma/7zAlloc.c`
+- **SzAlloc()** (3 connections) — `extern/lzma/7zAlloc.c`
+- **SzAllocTemp()** (3 connections) — `extern/lzma/7zAlloc.c`
+- **Z7_CRC_NUM_TABLES_USE()** (3 connections) — `extern/lzma/7zCrcOpt.c`
+- **7zAlloc.h** (3 connections) — `extern/lzma/7zAlloc.h`
+- **7zCrcOpt.c** (3 connections) — `extern/lzma/7zCrcOpt.c`
+- **Ppmd.h** (3 connections) — `extern/lzma/Ppmd.h`
+- **free** (3 connections) — `src/libretro/libretro.h`
+- **BranchConv_ARM64()** (2 connections) — `extern/lzma/Bra.c`
+- **BranchConv_SPARC()** (2 connections) — `extern/lzma/Bra.c`
+- **typedef()** (2 connections) — `extern/lzma/Ppmd.h`
+- **RotateDefs.h** (2 connections) — `extern/lzma/RotateDefs.h`
+- **BranchConv_ARM** (1 connections)
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 349](Community_349.md) (18 shared connections)
-- [Community 113](Community_113.md) (10 shared connections)
-- [Community 245](Community_245.md) (7 shared connections)
-- [Community 305](Community_305.md) (4 shared connections)
-- [Community 285](Community_285.md) (3 shared connections)
+- [Community 349](Community_349.md) (9 shared connections)
+- [Community 233](Community_233.md) (5 shared connections)
+- [Community 305](Community_305.md) (3 shared connections)
+- [Community 113](Community_113.md) (3 shared connections)
+- [Community 285](Community_285.md) (2 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
 - [Community 263](Community_263.md) (2 shared connections)
+- [Community 531](Community_531.md) (2 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 332](Community_332.md) (1 shared connections)
+- [Community 207](Community_207.md) (1 shared connections)
 - [Community 93](Community_93.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7z.h`
-- `extern/lzma/7zDec.c`
-- `extern/lzma/7zTypes.h`
-- `extern/lzma/Bcj2.c`
-- `extern/lzma/Bcj2.h`
-- `extern/lzma/Lzma2Dec.h`
-- `extern/lzma/LzmaDec.h`
+- `extern/lzma/7zAlloc.c`
+- `extern/lzma/7zAlloc.h`
+- `extern/lzma/7zCrcOpt.c`
+- `extern/lzma/Bra.c`
+- `extern/lzma/Bra.h`
+- `extern/lzma/Bra86.c`
+- `extern/lzma/BraIA64.c`
+- `extern/lzma/Compiler.h`
+- `extern/lzma/CpuArch.h`
+- `extern/lzma/Ppmd.h`
+- `extern/lzma/Precomp.h`
+- `extern/lzma/RotateDefs.h`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 85 (96%)
-- INFERRED: 4 (4%)
+- EXTRACTED: 75 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

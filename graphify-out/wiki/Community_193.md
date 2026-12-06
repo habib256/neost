@@ -9,11 +9,11 @@
 - **WriteMode** (5 connections) — `src/core/Shifter.hpp`
 - **Shifter::restartVideoCounter()** (3 connections) — `src/core/VideoCounter.cpp`
 - **.applyWrite()** (3 connections) — `src/core/Shifter.hpp`
-- **.advanceLine()** (2 connections) — `src/core/Shifter.hpp`
 - **.clearPendingWrites()** (2 connections) — `src/core/Shifter.hpp`
 - **.clearStopInc()** (2 connections) — `src/core/Shifter.hpp`
 - **.resetAll()** (2 connections) — `src/core/Shifter.hpp`
 - **.restart()** (2 connections) — `src/core/Shifter.hpp`
+- **.setLineForTest()** (2 connections) — `src/core/Shifter.hpp`
 - **.read()** (1 connections) — `src/core/Shifter.hpp`
 - **delayedAddr** (1 connections) — `src/core/Shifter.hpp`
 - **delayedOffset** (1 connections) — `src/core/Shifter.hpp`
@@ -30,13 +30,17 @@
 
 ## Relationships
 
-- [Community 62](Community_62.md) (7 shared connections)
-- [Community 138](Community_138.md) (5 shared connections)
-- [Community 5](Community_5.md) (3 shared connections)
-- [Community 228](Community_228.md) (2 shared connections)
-- [Community 396](Community_396.md) (2 shared connections)
-- [Community 423](Community_423.md) (2 shared connections)
+- [Community 5](Community_5.md) (4 shared connections)
+- [Community 62](Community_62.md) (4 shared connections)
+- [Community 423](Community_423.md) (3 shared connections)
+- [Community 138](Community_138.md) (2 shared connections)
+- [Community 408](Community_408.md) (2 shared connections)
+- [Community 116](Community_116.md) (2 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
 - [Community 219](Community_219.md) (1 shared connections)
+- [Community 396](Community_396.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 161](Community_161.md) (1 shared connections)
 
 ## Source Files
 

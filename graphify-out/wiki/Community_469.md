@@ -20,8 +20,8 @@
 ## Relationships
 
 - [Community 248](Community_248.md) (2 shared connections)
-- [Community 480](Community_480.md) (2 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
+- [Community 154](Community_154.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
 
 ## Source Files

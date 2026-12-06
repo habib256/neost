@@ -1,77 +1,77 @@
 # Community 129
 
-> 136 nodes
+> 125 nodes
 
 ## Key Concepts
 
-- **string** (168 connections)
 - **AppLoop.cpp** (106 connections) — `src/gui/AppLoop.cpp`
-- **main_headless.cpp** (68 connections) — `src/headless/main_headless.cpp`
 - **AppInit.cpp** (64 connections) — `src/gui/AppInit.cpp`
-- **App.hpp** (51 connections) — `src/gui/App.hpp`
+- **App.hpp** (50 connections) — `src/gui/App.hpp`
+- **cmath** (40 connections)
 - **App.hpp** (36 connections) — `src/gui/App.hpp`
+- **DebugWindows.cpp** (31 connections) — `src/gui/DebugWindows.cpp`
 - **ConfigWindow.cpp** (29 connections) — `src/gui/ConfigWindow.cpp`
-- **MidiEndpoint.hpp** (27 connections) — `src/audio/MidiEndpoint.hpp`
-- **StKeys.hpp** (23 connections) — `src/gui/StKeys.hpp`
-- **AppConfig.hpp** (22 connections) — `src/gui/AppConfig.hpp`
-- **MidiInHost.hpp** (22 connections) — `src/audio/MidiInHost.hpp`
-- **MidiOutHost.hpp** (19 connections) — `src/audio/MidiOutHost.hpp`
-- **Audio.cpp** (18 connections) — `src/audio/Audio.cpp`
-- **ConfigWindow.hpp** (18 connections) — `src/gui/ConfigWindow.hpp`
-- **GemdosHd.hpp** (18 connections) — `src/io/GemdosHd.hpp`
-- **deque** (17 connections)
-- **map** (17 connections)
+- **cctype** (25 connections)
+- **HeatMapCanvas.cpp** (23 connections) — `src/gui/HeatMapCanvas.cpp`
+- **MediaPages.cpp** (23 connections) — `src/gui/MediaPages.cpp`
+- **KioskMenu.cpp** (19 connections) — `src/gui/KioskMenu.cpp`
+- **imgui** (19 connections)
+- **MoiraDebugger.h** (17 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **AndroidMenu.cpp** (17 connections) — `src/android/AndroidMenu.cpp`
+- **ChipWindows.cpp** (16 connections) — `src/gui/ChipWindows.cpp`
 - **DongleTable.hpp** (16 connections) — `src/io/DongleTable.hpp`
-- **FalconIde.hpp** (16 connections) — `src/io/FalconIde.hpp`
-- **Rewind.hpp** (15 connections) — `src/core/Rewind.hpp`
-- **MidiOutHost.hpp** (15 connections) — `src/audio/MidiOutHost.hpp`
-- **HayesModem.hpp** (15 connections) — `src/net/HayesModem.hpp`
-- **ConfigWindow.hpp** (14 connections) — `src/gui/ConfigWindow.hpp`
-- **GemdosHd.hpp** (14 connections) — `src/io/GemdosHd.hpp`
-- **host_frontend_logic.cpp** (13 connections) — `tests/host_frontend_logic.cpp`
-- *... and 111 more nodes in this community*
+- **DockLayout.cpp** (15 connections) — `src/gui/DockLayout.cpp`
+- **StScreenView.cpp** (13 connections) — `src/gui/StScreenView.cpp`
+- **Symbols.hpp** (13 connections) — `src/core/Symbols.hpp`
+- **ArchiveDisks.hpp** (13 connections) — `src/util/ArchiveDisks.hpp`
+- **UiCommon.hpp** (13 connections) — `src/gui/UiCommon.hpp`
+- **glfw3** (13 connections)
+- **CompDisks.hpp** (12 connections) — `src/io/CompDisks.hpp`
+- **CrtEffectStack.h** (11 connections) — `src/gui/CrtEffectStack.h`
+- **MediaScan.cpp** (11 connections) — `src/io/MediaScan.cpp`
+- *... and 100 more nodes in this community*
 
 ## Relationships
 
-- [Community 223](Community_223.md) (123 shared connections)
-- [Community 228](Community_228.md) (121 shared connections)
-- [Community 452](Community_452.md) (80 shared connections)
-- [Community 69](Community_69.md) (32 shared connections)
-- [Community 214](Community_214.md) (31 shared connections)
-- [Community 118](Community_118.md) (29 shared connections)
-- [Community 48](Community_48.md) (24 shared connections)
-- [Community 46](Community_46.md) (17 shared connections)
+- [Community 228](Community_228.md) (122 shared connections)
+- [Community 214](Community_214.md) (55 shared connections)
+- [Community 452](Community_452.md) (51 shared connections)
+- [Community 223](Community_223.md) (30 shared connections)
 - [Community 1](Community_1.md) (16 shared connections)
-- [Community 300](Community_300.md) (16 shared connections)
-- [Community 177](Community_177.md) (16 shared connections)
-- [Community 423](Community_423.md) (14 shared connections)
+- [Community 121](Community_121.md) (15 shared connections)
+- [Community 67](Community_67.md) (14 shared connections)
+- [Community 423](Community_423.md) (12 shared connections)
+- [Community 134](Community_134.md) (10 shared connections)
+- [Community 46](Community_46.md) (9 shared connections)
+- [Community 43](Community_43.md) (8 shared connections)
+- [Community 177](Community_177.md) (7 shared connections)
 
 ## Source Files
 
+- `extern/moira/Moira/MoiraDebugger.h`
 - `src/BuildInfo.hpp`
-- `src/android/AndroidMenu.hpp`
-- `src/audio/Audio.cpp`
-- `src/audio/DriveSound.hpp`
-- `src/audio/GmSynth.hpp`
-- `src/audio/MidiAlsa.hpp`
+- `src/android/AndroidMenu.cpp`
 - `src/audio/MidiDeviceProfiles.hpp`
-- `src/audio/MidiEndpoint.hpp`
-- `src/audio/MidiInHost.hpp`
-- `src/audio/MidiMessageParser.hpp`
-- `src/audio/MidiOutHost.hpp`
-- `src/audio/MidiZones.hpp`
 - `src/audio/Mt32Synth.hpp`
 - `src/core/CartDevice.hpp`
 - `src/core/Framing.hpp`
-- `src/core/Rewind.hpp`
 - `src/core/Symbols.hpp`
-- `src/core/TosChoice.hpp`
-- `src/core/Tracer.hpp`
 - `src/gui/App.hpp`
+- `src/gui/AppInit.cpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/ChipWindows.cpp`
+- `src/gui/ConfigWindow.cpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/CrtParams.h`
+- `src/gui/CrtUi.cpp`
+- `src/gui/CrtUi.hpp`
+- `src/gui/DebugWindows.cpp`
+- `src/gui/DebugWindows.hpp`
+- `src/gui/DockLayout.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1089 (100%)
+- EXTRACTED: 750 (100%)
 - INFERRED: 2 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,29 +1,38 @@
 # Community 401
 
-> 8 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Key** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **name** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **sc** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **sticky** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **x0** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **x1** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **y0** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **y1** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **StatusRegister** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Moira::disassembleSR()** (2 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
+- **c** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **ipl** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **m** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **n** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **s** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **t0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **t1** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **v** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **x** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **z** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 34](Community_34.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
+- [Community 57](Community_57.md) (1 shared connections)
+- [Community 2](Community_2.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/KeyboardWindow.cpp`
+- `extern/moira/Moira/MoiraDasm_cpp.h`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

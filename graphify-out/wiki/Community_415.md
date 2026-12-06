@@ -1,29 +1,36 @@
 # Community 415
 
-> 5 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
-- **.sel()** (4 connections) — `src/io/StePads.hpp`
-- **.readDirections()** (3 connections) — `src/io/StePads.hpp`
-- **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
-- **.stickData()** (2 connections) — `src/io/StePads.hpp`
+- **drive_memdiff.py** (9 connections) — `tools/drive_memdiff.py`
+- **main()** (7 connections) — `tools/drive_memdiff.py`
+- **Server** (6 connections) — `tools/drive_memdiff.py`
+- **runs()** (3 connections) — `tools/drive_memdiff.py`
+- **.cmd()** (3 connections) — `tools/drive_memdiff.py`
+- **.dump()** (3 connections) — `tools/drive_memdiff.py`
+- **parse_hex()** (2 connections) — `tools/drive_memdiff.py`
+- **read_word()** (2 connections) — `tools/drive_memdiff.py`
+- **.close()** (2 connections) — `tools/drive_memdiff.py`
+- **.__init__()** (1 connections) — `tools/drive_memdiff.py`
+- **Image mémoire [start, start+length) par tranches de 4 Ko.** (1 connections) — `tools/drive_memdiff.py`
+- **Adresses triées → plages contiguës [(début, fin)].** (1 connections) — `tools/drive_memdiff.py`
 
 ## Relationships
 
-- [Community 106](Community_106.md) (5 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 26](Community_26.md) (3 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 191](Community_191.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StePads.hpp`
+- `tools/drive_memdiff.py`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (82%)
-- INFERRED: 2 (18%)
+- EXTRACTED: 23 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

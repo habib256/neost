@@ -1,39 +1,45 @@
 # Community 253
 
-> 12 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **StatusRegister** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Moira::disassembleSR()** (2 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
-- **c** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **ipl** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **m** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **n** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **s** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **t0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **t1** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **v** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **x** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **z** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
+- **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
+- **.prepare()** (4 connections) — `tests/fdc_acsi_logic.cpp`
+- **.data()** (3 connections) — `tests/fdc_acsi_logic.cpp`
+- **.ack()** (3 connections) — `tests/fdc_acsi_logic.cpp`
+- **.advance()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.start()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.irq()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **live** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_acsi_logic.cpp`
 
 ## Relationships
 
-- [Community 34](Community_34.md) (1 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
-- [Community 57](Community_57.md) (1 shared connections)
-- [Community 2](Community_2.md) (1 shared connections)
+- [Community 98](Community_98.md) (5 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraDasm_cpp.h`
-- `extern/moira/Moira/MoiraTypes.h`
+- `tests/fdc_acsi_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

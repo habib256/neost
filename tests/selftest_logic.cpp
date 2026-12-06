@@ -6116,13 +6116,14 @@ static void testCompDisks() {
     neost::CompDiskCatalog c;
     const char* json = R"({
       "Pompey Pirates Disk 1": {"Games": "Rick Dangerous", "File": "PP_001.MSA", "Team": "Pompey Pirates"},
+      "Alternate image": {"Games": "Other", "File": "PP0001.MSA", "Team": "Pompey Pirates"},
       "Fuzion Disk 77": {"Games": "Darkman, Puzzmania", "File": "FUZ077.MSA", "Team": "Fuzion", "Extra": [1, {"x": 2}]},
       "Automation Disk 77": {"Games": "A, B", "File": "AUTO077.MSA", "Team": "Automation"},
       "Medway Boys Disk 12": {"Games": "Caf\u00e9 \"Q\"", "File": "MB12.ST", "Team": "Medway Boys"},
       "Medway Boys Disk 12b": {"Games": "Other", "File": "MB12B.ST", "Team": "Medway Boys"}
     })";
     checkInt("compdisks: chargement", (c.loadFromText(json)) ? 1 : 0, 1);
-    checkInt("compdisks: 5 entrées", (c.size() == 5) ? 1 : 0, 1);
+    checkInt("compdisks: 6 entrées", (c.size() == 6) ? 1 : 0, 1);
     auto name = [&](const char* f) { const auto* e = c.find(f); return e ? e->name : std::string("-"); };
     checkInt("compdisks: nom exact sans casse ni extension", (name("disks/st/pp_001.msa") == "Pompey Pirates Disk 1") ? 1 : 0, 1);
     checkInt("compdisks: préfixe compatible (fuz ⊂ fuzcd)", (name("fuzcd077.msa") == "Fuzion Disk 77") ? 1 : 0, 1);
@@ -6133,6 +6134,7 @@ static void testCompDisks() {
     checkInt("compdisks: pas de numéro, pas d'entrée", (name("Rick Dangerous.st") == "-") ? 1 : 0, 1);
     checkInt("compdisks: échappements \\u et \\\" rendus", (c.find("mb12.st") && c.find("mb12.st")->games == "Caf\xc3\xa9 \"Q\"") ? 1 : 0, 1);
     checkInt("compdisks: deux candidats (12, 12b) → aucun", (name("medway 12.st") == "-") ? 1 : 0, 1);
+    checkStr("compdisks: variantes de séparateurs ambiguës → aucun", name("PP-01.st"), "-");
     checkInt("compdisks: forme inattendue refusée", (!c.loadFromText("[1,2]")) ? 1 : 0, 1);
     // Le vrai catalogue, s'il est là (dépôt) : 4 515 entrées, Fuzion 77 retrouvé depuis fuzcd077.
     neost::CompDiskCatalog real;
@@ -6144,6 +6146,10 @@ static void testCompDisks() {
         const auto* fuzion = real.find("Fuzion Disk 8.st");
         checkStr("compdisks: le 8 de l'équipe Fuzion & V8 n'est pas un numéro de disque",
                  fuzion ? fuzion->name : "", "Fuzion Disk 8");
+        const auto* fof = real.find("LGD/FoF/FOF_025.ST");
+        checkStr("compdisks: fichier LGD avec séparateur", fof ? fof->name : "", "Flame of Finland Disk 25");
+        checkBool("compdisks: le disque FoF 25 contient Defenders of the Earth",
+                  fof && fof->games.find("Defenders of the Earth") != std::string::npos, true);
     }
 }
 

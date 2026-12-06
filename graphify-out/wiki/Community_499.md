@@ -1,30 +1,32 @@
 # Community 499
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **RuntimeOptions** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **driveSound** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **driveVolume** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **fastFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **midiIn** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **mouseSpeed** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **mouseStick** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **make_respulse_test.py** (9 connections) — `tools/make_respulse_test.py`
+- **w()** (4 connections) — `tools/make_respulse_test.py`
+- **dbra()** (3 connections) — `tools/make_respulse_test.py`
+- **lea_pc()** (3 connections) — `tools/make_respulse_test.py`
+- **bra_s()** (2 connections) — `tools/make_respulse_test.py`
+- **l()** (2 connections) — `tools/make_respulse_test.py`
+- **label()** (2 connections) — `tools/make_respulse_test.py`
+- **wsum()** (2 connections) — `tools/make_respulse_test.py`
 
 ## Relationships
 
-- [Community 200](Community_200.md) (1 shared connections)
-- [Community 571](Community_571.md) (1 shared connections)
+- [Community 54](Community_54.md) (4 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `tools/make_respulse_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

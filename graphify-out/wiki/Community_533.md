@@ -4,28 +4,26 @@
 
 ## Key Concepts
 
-- **DebugWindows.hpp** (12 connections) — `src/gui/DebugWindows.hpp`
-- **DebugWindows.hpp** (6 connections) — `src/gui/DebugWindows.hpp`
-- **App** (2 connections) — `src/gui/DebugWindows.hpp`
-- **Bus** (2 connections) — `src/gui/DebugWindows.hpp`
-- **Cpu68k** (2 connections) — `src/gui/DebugWindows.hpp`
-- **GLFWwindow** (2 connections) — `src/gui/DebugWindows.hpp`
-- **Machine** (2 connections) — `src/gui/DebugWindows.hpp`
+- **Fault** (7 connections) — `src/core/Cpu68k.hpp`
+- **Cpu68k::lastFault()** (3 connections) — `src/core/Cpu68k.cpp`
+- **addr** (1 connections) — `src/core/Cpu68k.hpp`
+- **pc** (1 connections) — `src/core/Cpu68k.hpp`
+- **valid** (1 connections) — `src/core/Cpu68k.hpp`
+- **vector** (1 connections) — `src/core/Cpu68k.hpp`
+- **write** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 223](Community_223.md) (3 shared connections)
-- [Community 228](Community_228.md) (2 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
 
 ## Source Files
 
-- `src/gui/DebugWindows.hpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

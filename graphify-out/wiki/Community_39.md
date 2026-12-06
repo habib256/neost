@@ -1,51 +1,73 @@
 # Community 39
 
-> 46 nodes
+> 87 nodes
 
 ## Key Concepts
 
-- **Source** (52 connections) — `src/core/Scheduler.hpp`
-- **ACSI_IRQ** (1 connections) — `src/core/Scheduler.hpp`
-- **BLITTER** (1 connections) — `src/core/Scheduler.hpp`
-- **DMASND** (1 connections) — `src/core/Scheduler.hpp`
-- **DSP** (1 connections) — `src/core/Scheduler.hpp`
-- **FDC** (1 connections) — `src/core/Scheduler.hpp`
-- **FDC_INDEX** (1 connections) — `src/core/Scheduler.hpp`
-- **HBL** (1 connections) — `src/core/Scheduler.hpp`
-- **IDE** (1 connections) — `src/core/Scheduler.hpp`
-- **IKBD** (1 connections) — `src/core/Scheduler.hpp`
-- **IKBD_AUTOSEND** (1 connections) — `src/core/Scheduler.hpp`
-- **IKBD_MONITOR** (1 connections) — `src/core/Scheduler.hpp`
-- **IKBD_RX** (1 connections) — `src/core/Scheduler.hpp`
-- **IKBD_TX** (1 connections) — `src/core/Scheduler.hpp`
-- **MFP_IRQ** (1 connections) — `src/core/Scheduler.hpp`
-- **MICROWIRE** (1 connections) — `src/core/Scheduler.hpp`
-- **MIDI_RX** (1 connections) — `src/core/Scheduler.hpp`
-- **MIDI_TX** (1 connections) — `src/core/Scheduler.hpp`
-- **RENDER** (1 connections) — `src/core/Scheduler.hpp`
-- **SCC_BRG_A** (1 connections) — `src/core/Scheduler.hpp`
-- **SCC_BRG_B** (1 connections) — `src/core/Scheduler.hpp`
-- **SCC_RX_A** (1 connections) — `src/core/Scheduler.hpp`
-- **SCC_RX_B** (1 connections) — `src/core/Scheduler.hpp`
-- **SCC_TX_A** (1 connections) — `src/core/Scheduler.hpp`
-- **SCC_TX_B** (1 connections) — `src/core/Scheduler.hpp`
-- *... and 21 more nodes in this community*
+- **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
+- **.cancel()** (48 connections) — `src/core/Scheduler.hpp`
+- **Machine::installSchedulerCallbacks()** (46 connections) — `src/core/Machine.cpp`
+- **.retargetTimerB()** (18 connections) — `src/core/Machine.hpp`
+- **Modèle d'horloge (`Machine::runFrame`)** (17 connections) — `DEV.md`
+- **.scheduleFrameEvents()** (15 connections) — `src/core/Machine.hpp`
+- **Machine::retimeVidelLine_()** (10 connections) — `src/core/Machine.cpp`
+- **.runMfpTimersTo()** (10 connections) — `src/core/Scheduler.hpp`
+- **.armTbiEdge()** (9 connections) — `src/core/Machine.hpp`
+- **.onTbiPulseMode()** (9 connections) — `src/core/Machine.hpp`
+- **Machine::onTbiEdge()** (9 connections) — `src/core/Machine.cpp`
+- **.scanNextDue()** (9 connections) — `src/core/Scheduler.hpp`
+- **Machine::armDspSlice()** (8 connections) — `src/core/Machine.cpp`
+- **.syncTo()** (8 connections) — `src/core/Scheduler.hpp`
+- **kHblOff()** (8 connections) — `src/core/Machine.cpp`
+- **.tbiLevelAt()** (7 connections) — `src/core/Machine.hpp`
+- **.timerBEdgeCycle()** (7 connections) — `src/core/Machine.hpp`
+- **.setXsintLine()** (7 connections) — `src/io/Mfp.hpp`
+- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **.armCrossbar()** (6 connections) — `src/core/Machine.hpp`
+- **.addStolenCycles()** (6 connections) — `src/core/Scheduler.hpp`
+- **P2 — Datation d'événements localisée** (6 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Prochains travaux de précision** (6 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Instruction garée (coroutine de `runFrame`)** (6 connections) — `docs/CPU_SWAP_GATE.md`
+- **3. MFP 68901 (mfp.c)** (6 connections) — `docs/HATARI_MAPPING.md`
+- *... and 62 more nodes in this community*
 
 ## Relationships
 
-- [Community 142](Community_142.md) (3 shared connections)
-- [Community 159](Community_159.md) (2 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 6](Community_6.md) (44 shared connections)
+- [Community 10](Community_10.md) (31 shared connections)
+- [Community 142](Community_142.md) (24 shared connections)
+- [Community 7](Community_7.md) (19 shared connections)
+- [Community 41](Community_41.md) (11 shared connections)
+- [Community 62](Community_62.md) (9 shared connections)
+- [Community 37](Community_37.md) (9 shared connections)
+- [Community 116](Community_116.md) (8 shared connections)
+- [Community 13](Community_13.md) (8 shared connections)
+- [Community 5](Community_5.md) (6 shared connections)
+- [Community 19](Community_19.md) (6 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `DEV.md`
+- `docs/CPU_SWAP_GATE.md`
+- `docs/HATARI_MAPPING.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
 - `src/core/Scheduler.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoGlue.cpp`
+- `src/io/FalconIde.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ikbd.hpp`
+- `src/io/Mfp.hpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 173 (47%)
+- INFERRED: 194 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

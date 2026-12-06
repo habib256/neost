@@ -1,36 +1,43 @@
 # Community 364
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Rig** (12 connections) — `tests/ikbd_autosend_logic.cpp`
-- **.due()** (3 connections) — `tests/ikbd_autosend_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_autosend_logic.cpp`
-- **.warm()** (2 connections) — `tests/ikbd_autosend_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_autosend_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_autosend_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_autosend_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_autosend_logic.cpp`
+- **StKeysSymbolic.cpp** (7 connections) — `src/gui/StKeysSymbolic.cpp`
+- **testStKeysCountries()** (6 connections) — `tests/selftest_logic.cpp`
+- **StKeys.cpp** (6 connections) — `src/gui/StKeys.cpp`
+- **scancodeFor()** (5 connections) — `src/gui/StKeys.cpp`
+- **symbolicForCountry()** (4 connections) — `src/gui/StKeysSymbolic.cpp`
+- **hostKeyName()** (3 connections) — `src/gui/StKeys.cpp`
+- **setCountryFromTos()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
+- **utf8First()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
+- **positionalScancode()** (2 connections) — `src/gui/StKeys.cpp`
+- **setKeyNameHook()** (2 connections) — `src/gui/StKeys.cpp`
+- **symbolicDefault()** (2 connections) — `src/gui/StKeysSymbolic.cpp`
+- **KeyNameHook** (2 connections) — `src/gui/StKeys.hpp`
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 142](Community_142.md) (3 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 228](Community_228.md) (3 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
 - [Community 452](Community_452.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_autosend_logic.cpp`
+- `src/gui/StKeys.cpp`
+- `src/gui/StKeys.hpp`
+- `src/gui/StKeysSymbolic.cpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (81%)
-- INFERRED: 3 (19%)
+- EXTRACTED: 22 (79%)
+- INFERRED: 6 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

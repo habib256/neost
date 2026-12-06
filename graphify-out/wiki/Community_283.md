@@ -1,62 +1,41 @@
 # Community 283
 
-> 32 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **testStateLost()** (25 connections) — `tests/state_lost_logic.cpp`
-- **state_lost_logic.cpp** (18 connections) — `tests/state_lost_logic.cpp`
-- **follow()** (8 connections) — `tests/hog_rig.hpp`
-- **unpark()** (7 connections) — `tests/hog_rig.hpp`
-- **park()** (6 connections) — `tests/hog_rig.hpp`
-- **isLoad()** (6 connections) — `tests/state_lost_logic.cpp`
-- **isRollback()** (6 connections) — `tests/state_lost_logic.cpp`
-- **provoke()** (6 connections) — `tests/state_lost_logic.cpp`
-- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
-- **How** (5 connections) — `tests/state_lost_logic.cpp`
-- **bare()** (5 connections) — `tests/hog_rig.hpp`
-- **boot()** (5 connections) — `tests/hog_rig.hpp`
-- **Machine** (5 connections)
-- **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
-- **LogCapture** (3 connections) — `tests/state_lost_logic.cpp`
-- **.blank()** (3 connections) — `src/core/StateArchive.hpp`
-- **.fail()** (3 connections) — `src/core/StateArchive.hpp`
-- **.trial()** (3 connections) — `src/core/StateArchive.hpp`
-- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
-- **resign()** (3 connections) — `tests/hog_rig.hpp`
-- **vector** (3 connections)
-- **StateArchive** (3 connections)
-- **logged()** (2 connections) — `tests/state_lost_logic.cpp`
-- **unique_ptr** (2 connections)
-- **new** (2 connections)
-- *... and 7 more nodes in this community*
+- **EchoClockRig** (13 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **testSccEchoTxClock()** (9 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.receiveSource()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.available()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **vector** (1 connections)
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **Source** (1 connections)
+- **channel** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (12 shared connections)
-- [Community 223](Community_223.md) (11 shared connections)
-- [Community 167](Community_167.md) (4 shared connections)
-- [Community 230](Community_230.md) (4 shared connections)
-- [Community 350](Community_350.md) (3 shared connections)
-- [Community 116](Community_116.md) (3 shared connections)
-- [Community 627](Community_627.md) (2 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
-- [Community 118](Community_118.md) (2 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 228](Community_228.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
+- [Community 19](Community_19.md) (4 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/StateArchive.hpp`
-- `tests/hog_rig.hpp`
-- `tests/state_lost_logic.cpp`
-- `tests/state_refusal_logic.cpp`
+- `tests/scc_echo_tx_clock_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 59 (60%)
-- INFERRED: 39 (40%)
+- EXTRACTED: 24 (86%)
+- INFERRED: 4 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

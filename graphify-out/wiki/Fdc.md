@@ -51,10 +51,10 @@
 - Fdc::updateReadAddress() `EXTRACTED`
 - .nextSectorID() `EXTRACTED`
 - .nowCyc() `EXTRACTED`
-- .setSoundSink() `EXTRACTED`
 - Fdc::updateWriteSectors() `EXTRACTED`
 - .mountedPath() `EXTRACTED`
 - .updateStr() `EXTRACTED`
+- .writeBack() `EXTRACTED`
 - *…and 239 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references

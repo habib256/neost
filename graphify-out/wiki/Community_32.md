@@ -1,6 +1,6 @@
 # Community 32
 
-> 67 nodes
+> 68 nodes
 
 ## Key Concepts
 
@@ -15,12 +15,12 @@
 - **Watchpoints sur adresses normalisées, flux d'instructions strict (2026-11-30, chasse)** (6 connections) — `extern/moira/NEOST_VENDOR.md`
 - **SnapshotError** (5 connections) — `extern/moira/Moira/MoiraSerialization.h`
 - **.halt()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **Watchpoints de plage typés (2026-11-30)** (5 connections) — `extern/moira/NEOST_VENDOR.md`
 - **.ByteReader()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
 - **.data()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
 - **.size()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
 - **size_t** (4 connections)
 - **La porte** (4 connections) — `docs/CPU_SWAP_GATE.md`
-- **Import pour la 0.7.0** (4 connections) — `extern/moira/NEOST_VENDOR.md`
 - **Questions du 68000** (4 connections) — `TODO.md`
 - **.coreChecksum()** (3 connections) — `src/core/Cpu68k.hpp`
 - **.checkForIrq()** (3 connections) — `extern/moira/Moira/Moira.h`
@@ -29,22 +29,22 @@
 - **vector** (3 connections)
 - **Membres internes touchés** (3 connections) — `docs/CPU_SWAP_GATE.md`
 - **Patches de NeoST à vérifier à chaque import** (3 connections) — `docs/CPU_SWAP_GATE.md`
-- *... and 42 more nodes in this community*
+- *... and 43 more nodes in this community*
 
 ## Relationships
 
 - [Community 16](Community_16.md) (10 shared connections)
-- [Community 284](Community_284.md) (6 shared connections)
-- [Community 134](Community_134.md) (5 shared connections)
+- [Community 284](Community_284.md) (8 shared connections)
+- [Community 391](Community_391.md) (5 shared connections)
 - [Community 166](Community_166.md) (5 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 391](Community_391.md) (4 shared connections)
+- [Community 134](Community_134.md) (4 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
 - [Community 228](Community_228.md) (3 shared connections)
 - [Community 136](Community_136.md) (3 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
-- [Community 234](Community_234.md) (3 shared connections)
+- [Community 272](Community_272.md) (3 shared connections)
+- [Community 360](Community_360.md) (3 shared connections)
 - [Community 2](Community_2.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 
 ## Source Files
 
@@ -59,8 +59,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 99 (72%)
-- INFERRED: 39 (28%)
+- EXTRACTED: 97 (68%)
+- INFERRED: 45 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

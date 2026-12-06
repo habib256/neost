@@ -1,25 +1,35 @@
 # Community 445
 
-> 4 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Base** (5 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **E** (1 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **TEN** (1 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **TWO** (1 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **GlueProbe** (7 connections) — `src/core/Shifter.hpp`
+- **.glueLineBytes()** (6 connections) — `src/core/Shifter.hpp`
+- **Shifter::glueBenchLine()** (4 connections) — `src/core/VideoGlue.cpp`
+- **.lineBytes()** (2 connections) — `src/core/Shifter.hpp`
+- **bytes** (1 connections) — `src/core/Shifter.hpp`
+- **end** (1 connections) — `src/core/Shifter.hpp`
+- **lineStart** (1 connections) — `src/core/Shifter.hpp`
+- **mask** (1 connections) — `src/core/Shifter.hpp`
+- **start** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 202](Community_202.md) (2 shared connections)
+- [Community 5](Community_5.md) (4 shared connections)
+- [Community 138](Community_138.md) (1 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

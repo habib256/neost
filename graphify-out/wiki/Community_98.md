@@ -1,65 +1,66 @@
 # Community 98
 
-> 92 nodes
+> 101 nodes
 
 ## Key Concepts
 
 - **.write8()** (88 connections) — `src/io/Fdc.hpp`
 - **.read8()** (63 connections) — `src/io/Fdc.hpp`
-- **Rig** (23 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **Rig** (22 connections) — `tests/acsi_transfer_logic.cpp`
-- **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
+- **Rig** (28 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **Rig** (27 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
 - **Rig** (19 connections) — `tests/fdc_register_logic.cpp`
 - **FDC WD1772 et DMA** (14 connections) — `docs/MAME_DIVERGENCES.md`
 - **.falconScsiWrite()** (6 connections) — `src/io/Fdc.hpp`
+- **.reg()** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_read_address_crc_logic.cpp`
 - **.wrFdc()** (5 connections) — `src/core/Bus.hpp`
-- **.falconScsiRead()** (5 connections) — `src/io/Fdc.hpp`
 - **.registerWait()** (5 connections) — `src/io/Fdc.hpp`
-- **.syncFalconScsiIrq()** (5 connections) — `src/io/Fdc.hpp`
-- **.mode()** (5 connections) — `tests/acsi_transfer_logic.cpp`
-- **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.data()** (5 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.peripheralReset()** (4 connections) — `src/core/Bus.hpp`
 - **.rdFdc()** (4 connections) — `src/core/Bus.hpp`
 - **.dmaResetFifo()** (4 connections) — `src/io/Fdc.hpp`
-- **.mode()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.prepare()** (4 connections) — `tests/acsi_transfer_logic.cpp`
-- **.prepare()** (4 connections) — `tests/fdc_acsi_logic.cpp`
-- **.dmaStatusWord()** (3 connections) — `src/io/Fdc.hpp`
-- **.falconScsiDma()** (3 connections) — `src/io/Fdc.hpp`
-- **.mode()** (3 connections) — `tests/fdc_register_logic.cpp`
-- *... and 67 more nodes in this community*
+- **.mode()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.prepare()** (4 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.data()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- *... and 76 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (17 shared connections)
-- [Community 23](Community_23.md) (12 shared connections)
-- [Community 142](Community_142.md) (11 shared connections)
+- [Community 12](Community_12.md) (19 shared connections)
+- [Community 142](Community_142.md) (14 shared connections)
 - [Community 41](Community_41.md) (9 shared connections)
-- [Community 14](Community_14.md) (7 shared connections)
-- [Community 152](Community_152.md) (5 shared connections)
+- [Community 72](Community_72.md) (9 shared connections)
+- [Community 23](Community_23.md) (6 shared connections)
+- [Community 267](Community_267.md) (5 shared connections)
+- [Community 253](Community_253.md) (5 shared connections)
 - [Community 79](Community_79.md) (5 shared connections)
 - [Community 97](Community_97.md) (5 shared connections)
 - [Community 178](Community_178.md) (5 shared connections)
 - [Community 127](Community_127.md) (5 shared connections)
 - [Community 81](Community_81.md) (5 shared connections)
-- [Community 182](Community_182.md) (5 shared connections)
 
 ## Source Files
 
+- `docs/HATARI_MAPPING.md`
 - `docs/MAME_DIVERGENCES.md`
 - `src/core/Bus.hpp`
 - `src/io/Fdc.hpp`
-- `tests/acsi_transfer_logic.cpp`
-- `tests/fdc_acsi_logic.cpp`
+- `tests/acsi_write_destination_logic.cpp`
 - `tests/fdc_register_logic.cpp`
-- `tests/fdc_track_id_location_logic.cpp`
+- `tests/stx_raw_track_overlay_logic.cpp`
+- `tests/stx_read_address_crc_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 125 (41%)
-- INFERRED: 177 (59%)
+- EXTRACTED: 143 (44%)
+- INFERRED: 184 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

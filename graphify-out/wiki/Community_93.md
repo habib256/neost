@@ -1,10 +1,11 @@
 # Community 93
 
-> 42 nodes
+> 43 nodes
 
 ## Key Concepts
 
 - **Archive.cpp** (31 connections) — `src/util/Archive.cpp`
+- **unpackFloppies()** (17 connections) — `src/util/ArchiveDisks.cpp`
 - **Reader::SevenZip** (16 connections) — `src/util/Archive.cpp`
 - **.open()** (13 connections) — `src/util/Archive.hpp`
 - **.extract()** (11 connections) — `src/util/Archive.hpp`
@@ -28,23 +29,22 @@
 - **is7z()** (3 connections) — `src/util/Archive.cpp`
 - **isZip()** (3 connections) — `src/util/Archive.cpp`
 - **size_t** (3 connections)
-- **CLookToRead2** (3 connections) — `extern/lzma/7zTypes.h`
-- *... and 17 more nodes in this community*
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 201](Community_201.md) (5 shared connections)
-- [Community 113](Community_113.md) (5 shared connections)
-- [Community 180](Community_180.md) (4 shared connections)
+- [Community 296](Community_296.md) (8 shared connections)
+- [Community 180](Community_180.md) (5 shared connections)
+- [Community 207](Community_207.md) (4 shared connections)
+- [Community 228](Community_228.md) (4 shared connections)
+- [Community 206](Community_206.md) (3 shared connections)
 - [Community 285](Community_285.md) (2 shared connections)
 - [Community 172](Community_172.md) (2 shared connections)
-- [Community 223](Community_223.md) (2 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 228](Community_228.md) (2 shared connections)
+- [Community 423](Community_423.md) (2 shared connections)
+- [Community 113](Community_113.md) (2 shared connections)
 - [Community 23](Community_23.md) (2 shared connections)
 - [Community 349](Community_349.md) (1 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
-- [Community 353](Community_353.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,11 +54,12 @@
 - `extern/lzma/7zTypes.h`
 - `src/util/Archive.cpp`
 - `src/util/Archive.hpp`
+- `src/util/ArchiveDisks.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 106 (85%)
-- INFERRED: 18 (15%)
+- EXTRACTED: 114 (84%)
+- INFERRED: 22 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

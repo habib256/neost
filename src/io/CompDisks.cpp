@@ -8,6 +8,7 @@
 
 #include <algorithm>
 #include <cctype>
+#include <filesystem>
 #include <fstream>
 #include <sstream>
 
@@ -26,6 +27,29 @@ std::string stemOf(const std::string& path) {
     const std::size_t dot = base.find_last_of('.');
     if (dot != std::string::npos && dot > 0) base.resize(dot);
     return lowerAscii(base);
+}
+
+// FOF_025 et fof025 ont les mêmes groupes ; pp_13_4 et pp_134 en ont des
+// différents. Garder les groupes séparés évite de confondre deux éditions.
+std::string normalizedStem(const std::string& stem) {
+    std::string key;
+    for (std::size_t i = 0; i < stem.size();) {
+        const unsigned char c = stem[i];
+        if (c == '_' || c == '-' || c == ' ') { ++i; continue; }
+        const bool digit = std::isdigit(c);
+        if (!digit && !std::isalpha(c)) return {};
+        std::size_t end = i + 1;
+        while (end < stem.size()) {
+            const unsigned char next = stem[end];
+            if (!(digit ? std::isdigit(next) : std::isalpha(next))) break;
+            ++end;
+        }
+        if (digit) while (i + 1 < end && stem[i] == '0') ++i;
+        key.append(stem, i, end - i);
+        key += '-';
+        i = end;
+    }
+    return key;
 }
 
 // Lecteur JSON limité : objet { nom: { clé: "chaîne", … }, … }. Les échappements
@@ -153,6 +177,7 @@ bool CompDiskCatalog::load(const std::string& path) {
 
 bool CompDiskCatalog::loadFromText(const std::string& json) {
     entries_.clear(); byStem_.clear(); fileKeys_.clear(); teamKeys_.clear(); byNumber_.clear();
+    byNormalizedStem_.clear();
     Reader r(json);
     if (!r.eat('{')) return false;
     if (r.eat('}')) return true;
@@ -189,16 +214,61 @@ bool CompDiskCatalog::loadFromText(const std::string& json) {
         tk.letters = diskLetters(info.team);
         fileKeys_.push_back(fk);
         teamKeys_.push_back(tk);
-        if (!st.empty()) byStem_.emplace(st, idx);          // premier gardé en cas de doublon
+        if (!st.empty()) {
+            byStem_.emplace(st, idx);                        // premier gardé en cas de doublon exact
+            const std::string key = normalizedStem(st);
+            if (!key.empty()) byNormalizedStem_[key].push_back(idx);
+        }
         if (fk.number >= 0) byNumber_[fk.number].push_back(idx);
         if (tk.number >= 0 && tk.number != fk.number) byNumber_[tk.number].push_back(idx);
     } while (!r.fail() && r.eat(','));
     return !r.fail() && r.eat('}');
 }
 
+bool CompDiskCatalog::loadLgdIndex(const std::string& path) {
+    namespace fs = std::filesystem;
+    lgdByPath_.clear();
+    std::ifstream input(path);
+    std::string line;
+    if (!std::getline(input, line)) return false;
+    const std::string header = "disque\tgroupe\tnom (CompDisks)\tlogiciels\tsource\tremarque";
+    if (line != header && line != header + '\r') return false;
+
+    const fs::path directory = fs::path(path).parent_path();
+    while (std::getline(input, line)) {
+        std::istringstream row(line);
+        std::string image;
+        CompDiskInfo info;
+        if (!std::getline(row, image, '\t') || !std::getline(row, info.team, '\t')
+            || !std::getline(row, info.name, '\t') || !std::getline(row, info.games, '\t')
+            || info.games.empty()) continue;
+        const auto relative = fs::path(image).lexically_normal();
+        if (relative.empty() || relative.has_root_path() || *relative.begin() == "..") continue;
+        if (info.name.empty()) info.name = relative.stem().string();
+        std::replace(info.team.begin(), info.team.end(), '_', ' ');
+        for (std::size_t pos = 0; (pos = info.games.find(" ; ", pos)) != std::string::npos; ++pos) {
+            info.games.replace(pos, 3, ", ");
+        }
+        lgdByPath_.try_emplace((directory / relative).lexically_normal().generic_string(), std::move(info));
+    }
+    return !input.bad();
+}
+
 const CompDiskInfo* CompDiskCatalog::find(const std::string& imagePath) const {
+    if (const auto* info = findCatalogue(imagePath)) return info;
+    if (lgdByPath_.empty()) return nullptr;
+    const auto path = std::filesystem::path(imagePath).lexically_normal().generic_string();
+    const auto it = lgdByPath_.find(path);
+    return it == lgdByPath_.end() ? nullptr : &it->second;
+}
+
+const CompDiskInfo* CompDiskCatalog::findCatalogue(const std::string& imagePath) const {
     const std::string st = stemOf(imagePath);
     if (auto it = byStem_.find(st); it != byStem_.end()) return &entries_[it->second];
+    if (auto it = byNormalizedStem_.find(normalizedStem(st)); it != byNormalizedStem_.end()) {
+        if (it->second.size() == 1) return &entries_[it->second.front()];
+        return nullptr;
+    }
     std::string letters; int number;
     splitDiskName(st, letters, number);
     if (number < 0 || letters.size() < 2) return nullptr;

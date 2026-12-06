@@ -1,78 +1,78 @@
 # Community 223
 
-> 122 nodes
+> 89 nodes
 
 ## Key Concepts
 
-- **algorithm** (142 connections)
-- **cstring** (98 connections)
-- **Machine.hpp** (93 connections) — `src/core/Machine.hpp`
-- **filesystem** (82 connections)
+- **Machine.hpp** (91 connections) — `src/core/Machine.hpp`
+- **filesystem** (83 connections)
 - **memory** (63 connections)
 - **fstream** (51 connections)
-- **cmath** (40 connections)
-- **DebugWindows.cpp** (31 connections) — `src/gui/DebugWindows.cpp`
 - **chrono** (29 connections)
-- **Isp1160.cpp** (24 connections) — `src/io/Isp1160.cpp`
-- **HeatMapWindowState.hpp** (24 connections) — `src/gui/HeatMapWindowState.hpp`
-- **cctype** (24 connections)
-- **HeatMapCanvas.cpp** (23 connections) — `src/gui/HeatMapCanvas.cpp`
-- **GemdosContent.cpp** (21 connections) — `src/io/GemdosContent.cpp`
-- **iterator** (21 connections)
+- **gemdos_content_logic.cpp** (24 connections) — `tests/gemdos_content_logic.cpp`
 - **libretro_frontier_logic.cpp** (20 connections) — `tests/libretro_frontier_logic.cpp`
-- **KioskMenu.cpp** (19 connections) — `src/gui/KioskMenu.cpp`
-- **MediaPages.cpp** (19 connections) — `src/gui/MediaPages.cpp`
-- **imgui** (19 connections)
-- **HeatReport.hpp** (18 connections) — `src/headless/HeatReport.hpp`
 - **cdrom_logic.cpp** (18 connections) — `tests/cdrom_logic.cpp`
 - **tt_scsi_overlay_logic.cpp** (18 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **Symbols.cpp** (18 connections) — `src/core/Symbols.cpp`
-- **stx_sector_dam_logic.cpp** (18 connections) — `tests/stx_sector_dam_logic.cpp`
-- **AndroidMenu.cpp** (17 connections) — `src/android/AndroidMenu.cpp`
-- *... and 97 more nodes in this community*
+- **state_lost_logic.cpp** (18 connections) — `tests/state_lost_logic.cpp`
+- **falcon_ide_logic.cpp** (17 connections) — `tests/falcon_ide_logic.cpp`
+- **Rewind.hpp** (15 connections) — `src/core/Rewind.hpp`
+- **falcon_scsi_logic.cpp** (13 connections) — `tests/falcon_scsi_logic.cpp`
+- **gemdos_directory_entries_logic.cpp** (12 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **gemdos_dta_reuse_logic.cpp** (12 connections) — `tests/gemdos_dta_reuse_logic.cpp`
+- **tt_scsi_dmac_logic.cpp** (12 connections) — `tests/tt_scsi_dmac_logic.cpp`
+- **gemdos_names_logic.cpp** (12 connections) — `tests/gemdos_names_logic.cpp`
+- **gemdos_drive_mapping_logic.cpp** (11 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **HostFile.cpp** (11 connections) — `src/util/HostFile.cpp`
+- **tt_scsi_target_logic.cpp** (11 connections) — `tests/tt_scsi_target_logic.cpp`
+- **gemdos_snapshot_logic.cpp** (10 connections) — `tests/gemdos_snapshot_logic.cpp`
+- **cpu_glue_logic.cpp** (10 connections) — `tests/cpu_glue_logic.cpp`
+- **machine_timer_b_aer_logic.cpp** (9 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **machine_fdc_media_vbl_logic.cpp** (9 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **tt_audio_level_logic.cpp** (8 connections) — `tests/tt_audio_level_logic.cpp`
+- *... and 64 more nodes in this community*
 
 ## Relationships
 
-- [Community 129](Community_129.md) (123 shared connections)
-- [Community 452](Community_452.md) (113 shared connections)
-- [Community 228](Community_228.md) (91 shared connections)
-- [Community 121](Community_121.md) (22 shared connections)
-- [Community 87](Community_87.md) (22 shared connections)
-- [Community 46](Community_46.md) (21 shared connections)
-- [Community 423](Community_423.md) (21 shared connections)
-- [Community 242](Community_242.md) (15 shared connections)
-- [Community 221](Community_221.md) (14 shared connections)
-- [Community 45](Community_45.md) (13 shared connections)
-- [Community 48](Community_48.md) (13 shared connections)
-- [Community 102](Community_102.md) (12 shared connections)
+- [Community 452](Community_452.md) (110 shared connections)
+- [Community 228](Community_228.md) (73 shared connections)
+- [Community 129](Community_129.md) (30 shared connections)
+- [Community 423](Community_423.md) (20 shared connections)
+- [Community 46](Community_46.md) (16 shared connections)
+- [Community 116](Community_116.md) (12 shared connections)
+- [Community 167](Community_167.md) (10 shared connections)
+- [Community 175](Community_175.md) (9 shared connections)
+- [Community 142](Community_142.md) (9 shared connections)
+- [Community 296](Community_296.md) (7 shared connections)
+- [Community 454](Community_454.md) (7 shared connections)
+- [Community 588](Community_588.md) (7 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidMenu.cpp`
-- `src/core/HeatMap.hpp`
-- `src/core/HeatSession.hpp`
 - `src/core/Machine.hpp`
-- `src/core/Symbols.cpp`
-- `src/gui/ChipWindows.cpp`
-- `src/gui/CrtUi.cpp`
-- `src/gui/DebugWindows.cpp`
-- `src/gui/HeatMapCanvas.cpp`
-- `src/gui/HeatMapWindowState.hpp`
-- `src/gui/KioskMenu.cpp`
-- `src/gui/KioskMenu.hpp`
-- `src/gui/MediaPages.cpp`
-- `src/gui/StScreenView.cpp`
-- `src/gui/UiCommon.cpp`
-- `src/gui/UiCommon.hpp`
-- `src/headless/HeatReport.hpp`
-- `src/io/CompDisks.cpp`
-- `src/io/Dsp56001Disasm.cpp`
-- `src/io/GemdosContent.cpp`
+- `src/core/Rewind.hpp`
+- `src/util/HostFile.cpp`
+- `tests/blitter_reset_instruction_logic.cpp`
+- `tests/cdrom_logic.cpp`
+- `tests/cpu_glue_logic.cpp`
+- `tests/desktop_mouse_logic.cpp`
+- `tests/falcon_ide_logic.cpp`
+- `tests/falcon_scsi_logic.cpp`
+- `tests/gemdos_content_logic.cpp`
+- `tests/gemdos_directory_entries_logic.cpp`
+- `tests/gemdos_drive_mapping_logic.cpp`
+- `tests/gemdos_dta_reuse_logic.cpp`
+- `tests/gemdos_names_logic.cpp`
+- `tests/gemdos_snapshot_logic.cpp`
+- `tests/ikbd_clock_rate_logic.cpp`
+- `tests/ikbd_monitor_machine_logic.cpp`
+- `tests/libretro_frontier_logic.cpp`
+- `tests/machine_fdc_media_vbl_logic.cpp`
+- `tests/machine_midi_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1166 (99%)
-- INFERRED: 12 (1%)
+- EXTRACTED: 594 (99%)
+- INFERRED: 8 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

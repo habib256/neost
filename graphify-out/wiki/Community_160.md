@@ -1,51 +1,57 @@
 # Community 160
 
-> 25 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **Rig** (27 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **live** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **psg** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **sched** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **run_falcon_dsp.py** (40 connections) — `tools/run_falcon_dsp.py`
+- **D56** (28 connections) — `tools/run_falcon_dsp.py`
+- **main()** (20 connections) — `tools/run_falcon_dsp.py`
+- **dsp_misc()** (13 connections) — `tools/run_falcon_dsp.py`
+- **.label()** (12 connections) — `tools/run_falcon_dsp.py`
+- **dsp_ssi()** (12 connections) — `tools/run_falcon_sound.py`
+- **.alu()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.jmp()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.wait()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_burst()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_emit()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p1()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p2()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p3()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p4()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_sum()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.to_htx()** (10 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p5()** (10 connections) — `tools/run_falcon_dsp.py`
+- **.from_hrx()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.movei()** (7 connections) — `tools/run_falcon_dsp.py`
+- **.do()** (6 connections) — `tools/run_falcon_dsp.py`
+- **check_load()** (5 connections) — `tools/run_falcon_dsp.py`
+- **check_streams()** (4 connections) — `tools/run_falcon_dsp.py`
+- **.here()** (4 connections) — `tools/run_falcon_dsp.py`
+- **run_case()** (4 connections) — `tools/run_falcon_dsp.py`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 98](Community_98.md) (5 shared connections)
-- [Community 142](Community_142.md) (5 shared connections)
-- [Community 225](Community_225.md) (2 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 128](Community_128.md) (15 shared connections)
+- [Community 54](Community_54.md) (11 shared connections)
+- [Community 313](Community_313.md) (6 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 26](Community_26.md) (4 shared connections)
+- [Community 247](Community_247.md) (3 shared connections)
+- [Community 620](Community_620.md) (2 shared connections)
+- [Community 8](Community_8.md) (2 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/stx_read_address_crc_logic.cpp`
+- `tools/run_falcon_dsp.py`
+- `tools/run_falcon_sound.py`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (77%)
-- INFERRED: 11 (23%)
+- EXTRACTED: 97 (53%)
+- INFERRED: 86 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

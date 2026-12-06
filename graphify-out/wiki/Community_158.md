@@ -1,40 +1,44 @@
 # Community 158
 
-> 16 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **DriveSoundMix** (21 connections) — `src/audio/DriveSoundMix.hpp`
-- **Voice** (6 connections) — `src/audio/DriveSoundMix.hpp`
-- **size_t** (2 connections)
-- **vector** (2 connections)
-- **.reset()** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **click_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **motor_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **motorLevel_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **seek_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **spin_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **spinPos_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **startup_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **gain** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **pcm** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **pos** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **voices_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **BlitRig** (11 connections) — `tests/selftest_logic.cpp`
+- **SndRig** (11 connections) — `tests/selftest_logic.cpp`
+- **Bus** (4 connections)
+- **Scheduler** (4 connections)
+- **Blitter** (3 connections)
+- **DmaSound** (3 connections)
+- **.BlitRig()** (1 connections) — `tests/selftest_logic.cpp`
+- **.poke16()** (1 connections) — `tests/selftest_logic.cpp`
+- **.peek16()** (1 connections) — `tests/selftest_logic.cpp`
+- **.program()** (1 connections) — `tests/selftest_logic.cpp`
+- **.SndRig()** (1 connections) — `tests/selftest_logic.cpp`
+- **.setStart()** (1 connections) — `tests/selftest_logic.cpp`
+- **.setEnd()** (1 connections) — `tests/selftest_logic.cpp`
+- **.counter()** (1 connections) — `tests/selftest_logic.cpp`
+- **blit** (1 connections) — `tests/selftest_logic.cpp`
+- **bus** (1 connections) — `tests/selftest_logic.cpp`
+- **sched** (1 connections) — `tests/selftest_logic.cpp`
+- **bus** (1 connections) — `tests/selftest_logic.cpp`
+- **sched** (1 connections) — `tests/selftest_logic.cpp`
+- **snd** (1 connections) — `tests/selftest_logic.cpp`
 
 ## Relationships
 
-- [Community 372](Community_372.md) (6 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
+- [Community 46](Community_46.md) (5 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 334](Community_334.md) (2 shared connections)
+- [Community 422](Community_422.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSoundMix.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (100%)
+- EXTRACTED: 30 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

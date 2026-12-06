@@ -1,6 +1,6 @@
 # Community 133
 
-> 176 nodes
+> 172 nodes
 
 ## Key Concepts
 
@@ -13,8 +13,6 @@
 - **crossbarView()** (13 connections) — `src/core/DebugReport.cpp`
 - **.processSlot()** (12 connections) — `src/core/Crossbar.hpp`
 - **.render()** (11 connections) — `src/core/Crossbar.hpp`
-- **.runTo()** (11 connections) — `src/core/Crossbar.hpp`
-- **.serialize()** (11 connections) — `src/core/Crossbar.hpp`
 - **.sourceNeedsClock()** (11 connections) — `src/core/Crossbar.hpp`
 - **.frameLines()** (10 connections) — `src/core/Crossbar.hpp`
 - **Crossbar::reconfigure()** (10 connections) — `src/core/Crossbar.cpp`
@@ -29,22 +27,24 @@
 - **.ssiTransmit()** (7 connections) — `src/io/Dsp56001.hpp`
 - **.destSource()** (7 connections) — `src/core/Crossbar.hpp`
 - **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- *... and 151 more nodes in this community*
+- **.recordHandshakeFromDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **.endOfFrame()** (6 connections) — `src/core/Crossbar.hpp`
+- *... and 147 more nodes in this community*
 
 ## Relationships
 
+- [Community 448](Community_448.md) (11 shared connections)
 - [Community 74](Community_74.md) (9 shared connections)
-- [Community 228](Community_228.md) (6 shared connections)
-- [Community 234](Community_234.md) (6 shared connections)
-- [Community 298](Community_298.md) (6 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 163](Community_163.md) (6 shared connections)
-- [Community 69](Community_69.md) (5 shared connections)
-- [Community 102](Community_102.md) (4 shared connections)
-- [Community 218](Community_218.md) (4 shared connections)
+- [Community 116](Community_116.md) (6 shared connections)
+- [Community 228](Community_228.md) (5 shared connections)
+- [Community 298](Community_298.md) (5 shared connections)
+- [Community 452](Community_452.md) (5 shared connections)
+- [Community 163](Community_163.md) (5 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
 - [Community 174](Community_174.md) (4 shared connections)
-- [Community 183](Community_183.md) (3 shared connections)
+- [Community 38](Community_38.md) (3 shared connections)
 - [Community 630](Community_630.md) (3 shared connections)
+- [Community 656](Community_656.md) (3 shared connections)
 
 ## Source Files
 
@@ -59,8 +59,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 295 (64%)
-- INFERRED: 169 (36%)
+- EXTRACTED: 292 (65%)
+- INFERRED: 159 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

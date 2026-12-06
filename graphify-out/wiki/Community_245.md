@@ -1,68 +1,43 @@
 # Community 245
 
-> 35 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Precomp.h** (18 connections) — `extern/lzma/Precomp.h`
 - **7zCrc.c** (12 connections) — `extern/lzma/7zCrc.c`
-- **CpuArch.h** (11 connections) — `extern/lzma/CpuArch.h`
-- **Bra.c** (8 connections) — `extern/lzma/Bra.c`
-- **Z7_BRANCH_FUNC_MAIN()** (7 connections) — `extern/lzma/Bra.c`
 - **Z7_FASTCALL()** (6 connections) — `extern/lzma/7zCrc.c`
 - **7zCrc.h** (5 connections) — `extern/lzma/7zCrc.h`
 - **CrcCalc()** (4 connections) — `extern/lzma/7zCrc.c`
 - **CrcUpdate()** (4 connections) — `extern/lzma/7zCrc.c`
 - **UInt32** (4 connections)
-- **Bra86.c** (4 connections) — `extern/lzma/Bra86.c`
-- **Bra.h** (4 connections) — `extern/lzma/Bra.h`
-- **stdlib** (4 connections)
+- **void()** (3 connections) — `extern/lzma/7zCrc.c`
 - **Z7_CRC_UPDATE_T1_FUNC_NAME()** (3 connections) — `extern/lzma/7zCrc.c`
-- **Z7_CRC_NUM_TABLES_USE()** (3 connections) — `extern/lzma/7zCrcOpt.c`
-- **7zCrcOpt.c** (3 connections) — `extern/lzma/7zCrcOpt.c`
-- **Ppmd.h** (3 connections) — `extern/lzma/Ppmd.h`
 - **z7_GetFunc_CrcUpdate()** (2 connections) — `extern/lzma/7zCrc.c`
-- **BranchConv_ARM64()** (2 connections) — `extern/lzma/Bra.c`
-- **BranchConv_SPARC()** (2 connections) — `extern/lzma/Bra.c`
-- **typedef()** (2 connections) — `extern/lzma/Ppmd.h`
-- **RotateDefs.h** (2 connections) — `extern/lzma/RotateDefs.h`
 - **arm_acle** (2 connections)
-- **BranchConv_ARM** (1 connections)
-- **BranchConv_ARMT** (1 connections)
-- *... and 10 more nodes in this community*
+- **CrcGenerateTable** (1 connections)
+- **Z7_CRC_UPDATE_FUNC** (1 connections)
+- **7zcrcemu** (1 connections)
+- **intrin** (1 connections)
 
 ## Relationships
 
-- [Community 353](Community_353.md) (7 shared connections)
-- [Community 263](Community_263.md) (5 shared connections)
-- [Community 349](Community_349.md) (5 shared connections)
-- [Community 113](Community_113.md) (4 shared connections)
-- [Community 531](Community_531.md) (3 shared connections)
-- [Community 285](Community_285.md) (3 shared connections)
-- [Community 305](Community_305.md) (3 shared connections)
-- [Community 332](Community_332.md) (1 shared connections)
+- [Community 263](Community_263.md) (3 shared connections)
+- [Community 233](Community_233.md) (2 shared connections)
+- [Community 353](Community_353.md) (2 shared connections)
+- [Community 285](Community_285.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
 - [Community 93](Community_93.md) (1 shared connections)
-- [Community 272](Community_272.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
 
 ## Source Files
 
 - `extern/lzma/7zCrc.c`
 - `extern/lzma/7zCrc.h`
-- `extern/lzma/7zCrcOpt.c`
-- `extern/lzma/Bra.c`
-- `extern/lzma/Bra.h`
-- `extern/lzma/Bra86.c`
-- `extern/lzma/BraIA64.c`
-- `extern/lzma/Compiler.h`
-- `extern/lzma/CpuArch.h`
-- `extern/lzma/Ppmd.h`
-- `extern/lzma/Precomp.h`
-- `extern/lzma/RotateDefs.h`
 
 ## Audit Trail
 
-- EXTRACTED: 79 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 28 (93%)
+- INFERRED: 2 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

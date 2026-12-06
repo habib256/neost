@@ -1,63 +1,78 @@
 # Community 67
 
-> 28 nodes
+> 135 nodes
 
 ## Key Concepts
 
-- **Audio.hpp** (17 connections) — `src/audio/Audio.hpp`
-- **AudioMix.hpp** (15 connections) — `src/core/AudioMix.hpp`
-- **Audio.hpp** (13 connections) — `src/audio/Audio.hpp`
-- **AudioMix.hpp** (12 connections) — `src/core/AudioMix.hpp`
-- **HostFile.cpp** (11 connections) — `src/util/HostFile.cpp`
-- **ConfigPath.cpp** (10 connections) — `src/util/ConfigPath.cpp`
-- **atomic** (10 connections)
-- **FrameMixBuffers** (8 connections) — `src/core/AudioMix.hpp`
-- **SampleRing.hpp** (8 connections) — `src/audio/SampleRing.hpp`
-- **reserveStage()** (5 connections) — `src/util/HostFile.cpp`
-- **system_error** (5 connections)
-- **GmSynth** (4 connections) — `src/audio/Audio.hpp`
-- **Mt32Synth** (4 connections) — `src/audio/Audio.hpp`
-- **replaceContents()** (4 connections) — `src/util/HostFile.cpp`
-- **string** (4 connections)
-- **Crossbar** (3 connections) — `src/core/AudioMix.hpp`
-- **DmaSound** (3 connections) — `src/audio/Audio.hpp`
-- **DriveSound** (3 connections) — `src/audio/Audio.hpp`
-- **YM2149** (3 connections) — `src/audio/Audio.hpp`
-- **probeWritableDirectory()** (3 connections) — `src/util/HostFile.cpp`
-- **DmaSound** (2 connections) — `src/core/AudioMix.hpp`
-- **YM2149** (2 connections) — `src/core/AudioMix.hpp`
-- **ownerWritable()** (2 connections) — `src/util/HostFile.cpp`
-- **sameFile()** (2 connections) — `src/util/HostFile.cpp`
-- **vector** (1 connections)
-- *... and 3 more nodes in this community*
+- **MachineType** (71 connections) — `src/core/MachineType.hpp`
+- **.reconfigure()** (52 connections) — `src/core/Machine.hpp`
+- **MachineType.hpp** (49 connections) — `src/core/MachineType.hpp`
+- **drawConfigWindow()** (43 connections) — `src/gui/ConfigWindow.cpp`
+- **App::applyConfig()** (42 connections) — `src/gui/App.cpp`
+- **.machineType()** (38 connections) — `src/core/Machine.hpp`
+- **Machine::Machine()** (26 connections) — `src/core/Machine.cpp`
+- **machineIsSte()** (26 connections) — `src/core/MachineType.hpp`
+- **appInit()** (23 connections) — `src/gui/AppInit.cpp`
+- **drawStatusBar()** (20 connections) — `src/gui/AppLoop.cpp`
+- **.loadTos()** (17 connections) — `src/core/Bus.hpp`
+- **machineName()** (16 connections) — `src/core/MachineType.hpp`
+- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
+- **machineHasDmaScsi()** (13 connections) — `src/core/MachineType.hpp`
+- **machineRamBytes()** (13 connections) — `src/core/MachineType.hpp`
+- **parseRamBytes()** (13 connections) — `src/core/MachineType.hpp`
+- **TosInfo** (12 connections) — `src/core/TosChoice.hpp`
+- **FalconCpu** (11 connections) — `src/core/MachineType.hpp`
+- **mmioNeedsBetterMachine()** (11 connections) — `src/core/MachineType.hpp`
+- **.resolveQuartz()** (10 connections) — `src/core/Machine.hpp`
+- **machineHasBlitter()** (10 connections) — `src/core/MachineType.hpp`
+- **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
+- **ramLabel()** (10 connections) — `src/core/MachineType.hpp`
+- **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
+- **Hypothèses ST dans le code — ce que le TT et le Falcon remettent en cause** (10 connections) — `docs/HYPOTHESES_ST.md`
+- *... and 110 more nodes in this community*
 
 ## Relationships
 
-- [Community 94](Community_94.md) (14 shared connections)
-- [Community 228](Community_228.md) (14 shared connections)
-- [Community 129](Community_129.md) (9 shared connections)
-- [Community 452](Community_452.md) (8 shared connections)
-- [Community 223](Community_223.md) (6 shared connections)
-- [Community 75](Community_75.md) (5 shared connections)
-- [Community 102](Community_102.md) (3 shared connections)
-- [Community 423](Community_423.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 206](Community_206.md) (1 shared connections)
+- [Community 10](Community_10.md) (46 shared connections)
+- [Community 214](Community_214.md) (45 shared connections)
+- [Community 644](Community_644.md) (25 shared connections)
+- [Community 27](Community_27.md) (21 shared connections)
+- [Community 116](Community_116.md) (21 shared connections)
+- [Community 228](Community_228.md) (17 shared connections)
+- [Community 14](Community_14.md) (17 shared connections)
+- [Community 175](Community_175.md) (15 shared connections)
+- [Community 129](Community_129.md) (14 shared connections)
+- [Community 102](Community_102.md) (11 shared connections)
+- [Community 174](Community_174.md) (10 shared connections)
+- [Community 248](Community_248.md) (9 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.hpp`
-- `src/audio/SampleRing.hpp`
-- `src/core/AudioMix.hpp`
-- `src/util/ConfigPath.cpp`
-- `src/util/HostFile.cpp`
+- `CHANGELOG.md`
+- `docs/HYPOTHESES_ST.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/TosChoice.cpp`
+- `src/core/TosChoice.hpp`
+- `src/core/VideoGlue.cpp`
+- `src/core/YM2149.hpp`
+- `src/gui/App.cpp`
+- `src/gui/AppConfig.hpp`
+- `src/gui/AppInit.cpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/ConfigWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 114 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 340 (46%)
+- INFERRED: 394 (54%)
 - AMBIGUOUS: 0 (0%)
 
 ---
