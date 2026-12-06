@@ -34,7 +34,7 @@
 ## Relationships
 
 - [Community 117](Community_117.md) (3 shared connections)
-- [Community 23](Community_23.md) (3 shared connections)
+- [Community 36](Community_36.md) (3 shared connections)
 
 ## Source Files
 

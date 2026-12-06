@@ -1,6 +1,6 @@
 # Changelog — NeoST
 
-> God node · 450 connections · `CHANGELOG.md`
+> God node · 451 connections · `CHANGELOG.md`
 
 **Community:** [Community 130](Community_130.md)
 
@@ -27,7 +27,7 @@
 - Profils de réglages nommés (2026-08-10) `EXTRACTED`
 - Audit Hatari, 10ᵉ passe : le banc Super Hang-On, la chaîne son STE et sa chasse, en détail (2026-08-06/07) `EXTRACTED`
 - 2026-11-27 — Trois passes adversariales de chasse aux défauts : cinq corrigés `EXTRACTED`
-- *…and 430 more `contains` connection(s) not listed (lowest-degree first to go)*
+- *…and 431 more `contains` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

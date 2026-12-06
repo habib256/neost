@@ -1,6 +1,6 @@
 # Community 140
 
-> 37 nodes
+> 36 nodes
 
 ## Key Concepts
 
@@ -24,27 +24,27 @@
 - **CartridgeKey::reset()** (2 connections) — `src/io/CartridgeKey.cpp`
 - **.rom4Read()** (2 connections) — `src/io/CartridgeKey.hpp`
 - **.setLog()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **.wantsUds()** (2 connections) — `src/io/CartridgeKey.hpp`
 - **FILE** (2 connections)
 - **.outputByte()** (1 connections) — `src/io/CartridgeKey.hpp`
 - **.armed()** (1 connections) — `src/io/CartridgeKey.hpp`
 - **.lastByte()** (1 connections) — `src/io/CartridgeKey.hpp`
-- *... and 12 more nodes in this community*
+- **.probes()** (1 connections) — `src/io/CartridgeKey.hpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 150](Community_150.md) (6 shared connections)
-- [Community 40](Community_40.md) (5 shared connections)
-- [Community 228](Community_228.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
+- [Community 150](Community_150.md) (14 shared connections)
+- [Community 129](Community_129.md) (4 shared connections)
 - [Community 102](Community_102.md) (2 shared connections)
 - [Community 68](Community_68.md) (2 shared connections)
 - [Community 116](Community_116.md) (2 shared connections)
 - [Community 413](Community_413.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 234](Community_234.md) (1 shared connections)
 - [Community 487](Community_487.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 69 (77%)
-- INFERRED: 21 (23%)
+- EXTRACTED: 68 (76%)
+- INFERRED: 21 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

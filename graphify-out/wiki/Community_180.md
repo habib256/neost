@@ -1,48 +1,43 @@
 # Community 180
 
-> 24 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Reader** (15 connections) — `src/util/Archive.hpp`
-- **ZipMember** (12 connections) — `src/util/Archive.hpp`
-- **Member** (7 connections) — `src/util/Archive.hpp`
-- **.members()** (5 connections) — `src/util/Archive.hpp`
-- **string** (2 connections)
-- **vector** (2 connections)
-- **.Reader()** (1 connections) — `src/util/Archive.hpp`
-- **.operator=()** (1 connections) — `src/util/Archive.hpp`
-- **.directory()** (1 connections) — `src/util/Archive.hpp`
-- **unique_ptr** (1 connections)
-- **SevenZip** (1 connections)
-- **directory** (1 connections) — `src/util/Archive.hpp`
-- **name** (1 connections) — `src/util/Archive.hpp`
-- **size** (1 connections) — `src/util/Archive.hpp`
-- **data_** (1 connections) — `src/util/Archive.hpp`
-- **kMaxUnpacked** (1 connections) — `src/util/Archive.hpp`
-- **sz_** (1 connections) — `src/util/Archive.hpp`
-- **zip_** (1 connections) — `src/util/Archive.hpp`
-- **compressedSize** (1 connections) — `src/util/Archive.hpp`
-- **crc** (1 connections) — `src/util/Archive.hpp`
-- **localHeader** (1 connections) — `src/util/Archive.hpp`
-- **method** (1 connections) — `src/util/Archive.hpp`
-- **name** (1 connections) — `src/util/Archive.hpp`
-- **size** (1 connections) — `src/util/Archive.hpp`
+- **AvTracker** (17 connections) — `src/core/Pacing.hpp`
+- **Av** (6 connections) — `src/core/Pacing.hpp`
+- **Change** (4 connections) — `src/core/Pacing.hpp`
+- **.onFrame()** (3 connections) — `src/core/Pacing.hpp`
+- **.same()** (3 connections) — `src/core/Pacing.hpp`
+- **.announced()** (2 connections) — `src/core/Pacing.hpp`
+- **.reset()** (1 connections) — `src/core/Pacing.hpp`
+- **armed_** (1 connections) — `src/core/Pacing.hpp`
+- **frameCycles** (1 connections) — `src/core/Pacing.hpp`
+- **height** (1 connections) — `src/core/Pacing.hpp`
+- **width** (1 connections) — `src/core/Pacing.hpp`
+- **candidate_** (1 connections) — `src/core/Pacing.hpp`
+- **Geometry** (1 connections) — `src/core/Pacing.hpp`
+- **None** (1 connections) — `src/core/Pacing.hpp`
+- **Timing** (1 connections) — `src/core/Pacing.hpp`
+- **kStable** (1 connections) — `src/core/Pacing.hpp`
+- **streak_** (1 connections) — `src/core/Pacing.hpp`
 
 ## Relationships
 
-- [Community 93](Community_93.md) (5 shared connections)
-- [Community 223](Community_223.md) (3 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
+- [Community 480](Community_480.md) (4 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 106](Community_106.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Archive.hpp`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 22 (81%)
+- INFERRED: 5 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

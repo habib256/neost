@@ -1,10 +1,11 @@
 # Community 413
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
 - **.draw()** (12 connections) — `src/android/AndroidMenu.hpp`
+- **AndroidMenu::refreshDrives()** (5 connections) — `src/android/AndroidMenu.cpp`
 - **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
 - **lowerOf()** (4 connections) — `src/android/AndroidMenu.cpp`
 - **main()** (3 connections) — `tests/android_menu_preview.cpp`
@@ -16,12 +17,12 @@
 
 ## Relationships
 
-- [Community 129](Community_129.md) (5 shared connections)
+- [Community 129](Community_129.md) (6 shared connections)
+- [Community 92](Community_92.md) (4 shared connections)
 - [Community 150](Community_150.md) (3 shared connections)
-- [Community 92](Community_92.md) (3 shared connections)
+- [Community 262](Community_262.md) (2 shared connections)
 - [Community 140](Community_140.md) (1 shared connections)
 - [Community 329](Community_329.md) (1 shared connections)
-- [Community 262](Community_262.md) (1 shared connections)
 
 ## Source Files
 
@@ -31,8 +32,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 17 (77%)
-- INFERRED: 5 (23%)
+- EXTRACTED: 19 (73%)
+- INFERRED: 7 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

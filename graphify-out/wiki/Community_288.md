@@ -1,6 +1,6 @@
 # Community 288
 
-> 56 nodes
+> 65 nodes
 
 ## Key Concepts
 
@@ -10,14 +10,15 @@
 - **JoyScript.hpp** (14 connections) — `src/util/JoyScript.hpp`
 - **Options** (11 connections) — `src/headless/Server.hpp`
 - **ProbeSet** (11 connections) — `src/headless/Observe.hpp`
+- **HostFile.cpp** (11 connections) — `src/util/HostFile.cpp`
 - **ProbeSpec** (9 connections) — `src/headless/Observe.hpp`
 - **Slot** (8 connections) — `src/headless/Server.cpp`
 - **probeFields()** (8 connections) — `src/headless/Observe.hpp`
-- **vector** (6 connections)
 - **Machine** (6 connections)
 - **probeValue()** (5 connections) — `src/headless/Observe.hpp`
 - **read8()** (5 connections) — `src/headless/Observe.hpp`
 - **arity()** (5 connections) — `src/headless/Server.cpp`
+- **reserveStage()** (5 connections) — `src/util/HostFile.cpp`
 - **parse()** (5 connections) — `src/util/JoyScript.hpp`
 - **parseHexU32()** (5 connections) — `src/util/JoyScript.hpp`
 - **string** (5 connections)
@@ -25,26 +26,25 @@
 - **emitProbeLine()** (4 connections) — `src/headless/Observe.hpp`
 - **ramHash()** (4 connections) — `src/headless/Observe.hpp`
 - **words()** (4 connections) — `src/headless/Server.cpp`
+- **replaceContents()** (4 connections) — `src/util/HostFile.cpp`
 - **string** (4 connections)
-- **parseProbeSpec()** (3 connections) — `src/headless/Observe.hpp`
-- **applyJoy()** (3 connections) — `src/headless/Server.cpp`
-- **parseLong()** (3 connections) — `src/headless/Server.cpp`
-- *... and 31 more nodes in this community*
+- **string** (4 connections)
+- *... and 40 more nodes in this community*
 
 ## Relationships
 
-- [Community 129](Community_129.md) (12 shared connections)
-- [Community 452](Community_452.md) (5 shared connections)
+- [Community 129](Community_129.md) (25 shared connections)
+- [Community 214](Community_214.md) (4 shared connections)
 - [Community 10](Community_10.md) (4 shared connections)
-- [Community 142](Community_142.md) (4 shared connections)
 - [Community 416](Community_416.md) (3 shared connections)
-- [Community 214](Community_214.md) (3 shared connections)
-- [Community 228](Community_228.md) (2 shared connections)
-- [Community 291](Community_291.md) (2 shared connections)
-- [Community 75](Community_75.md) (1 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 201](Community_201.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
 - [Community 644](Community_644.md) (1 shared connections)
-- [Community 588](Community_588.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
+- [Community 655](Community_655.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,12 +52,13 @@
 - `src/headless/Server.cpp`
 - `src/headless/Server.hpp`
 - `src/io/Fdc.hpp`
+- `src/util/HostFile.cpp`
 - `src/util/JoyScript.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 127 (91%)
-- INFERRED: 13 (9%)
+- EXTRACTED: 144 (92%)
+- INFERRED: 13 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

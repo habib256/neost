@@ -33,14 +33,15 @@
 
 ## Relationships
 
-- [Community 129](Community_129.md) (5 shared connections)
+- [Community 129](Community_129.md) (6 shared connections)
 - [Community 142](Community_142.md) (4 shared connections)
 - [Community 69](Community_69.md) (2 shared connections)
-- [Community 223](Community_223.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
 - [Community 11](Community_11.md) (1 shared connections)
 - [Community 214](Community_214.md) (1 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 362](Community_362.md) (1 shared connections)
+- [Community 134](Community_134.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,7 +50,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 99 (93%)
+- EXTRACTED: 100 (93%)
 - INFERRED: 8 (7%)
 - AMBIGUOUS: 0 (0%)
 

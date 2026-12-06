@@ -1,15 +1,23 @@
 # Community 237
 
-> 14 nodes
+> 22 nodes
 
 ## Key Concepts
 
 - **TODO — NeoST** (12 connections) — `TODO.md`
+- **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
+- **7. 📦 Livraison et interface** (5 connections) — `TODO.md`
 - **4. 🕹️ Logithèque — ce qui doit tourner comme sur la machine** (3 connections) — `TODO.md`
 - **5. 🪜 Harnais et preuve** (3 connections) — `TODO.md`
 - **6. 🔌 Extensions — matériel réel, OFF par défaut** (3 connections) — `TODO.md`
 - **8. 🧱 Dette d'architecture et de documentation** (2 connections) — `TODO.md`
 - **2. 🥅 Le filet de l'échange** (1 connections) — `TODO.md`
+- **3.1 GLUE, MMU, Shifter — vidéo et bus** (1 connections) — `TODO.md`
+- **3.2 MFP 68901** (1 connections) — `TODO.md`
+- **3.3 Blitter** (1 connections) — `TODO.md`
+- **3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI** (1 connections) — `TODO.md`
+- **3.7 Mega STE — SCC Z85C30, RTC RP5C15, cache** (1 connections) — `TODO.md`
+- **3.8 TOS, GEMDOS, cartouche** (1 connections) — `TODO.md`
 - **Bugs ouverts** (1 connections) — `TODO.md`
 - **Campagnes à mener** (1 connections) — `TODO.md`
 - **Garde-fous (à NE PAS faire)** (1 connections) — `TODO.md`
@@ -21,12 +29,15 @@
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 438](Community_438.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 - [Community 329](Community_329.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
-- [Community 96](Community_96.md) (1 shared connections)
-- [Community 410](Community_410.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
 
 ## Source Files
 
@@ -34,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 27 (90%)
+- INFERRED: 3 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

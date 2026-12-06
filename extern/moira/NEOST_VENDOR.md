@@ -12,9 +12,33 @@ Hoffmann](https://github.com/dirkwhoffmann/Moira/tree/c6fbb4eaaaf831ce1f4b11a7b1
 commit `c6fbb4eaaaf831ce1f4b11a7b13442e67fa42d00`. Le dépôt contient le cœur
 et sa licence MIT. Les bancs tiers de l'amont se construisent séparément.
 
+### Mise à jour amont du 2026-12-06 : `5011f37f` → `b0c0c0f7`
+
+Épingle courante : master amont `b0c0c0f78a0e17f547f177ab706cda1ea4b06110`.
+La [PR #59](https://github.com/dirkwhoffmann/Moira/pull/59) correspond au code MMU
+déjà embarqué. La [PR #60](https://github.com/dirkwhoffmann/Moira/pull/60) termine
+l'instruction reprise dans `execRte` avant la prochaine frontière d'interruption,
+de trace ou du débogueur. Le format v88 reste inchangé. Le chemin lent de NeoST
+traite encore une complétion déjà en attente entre RTE et l'instruction reprise
+dans un état v88 créé avant cet import.
+
+La porte CPU compare à `6e92dd9d` et retrouve les mêmes empreintes pour les 70
+étalons et les 42 sondes Mega STE. Un état v88 enregistré avec l'ancien binaire
+entre RTE et la reprise donne la même donnée et une seule exception de trace
+après rechargement. Le banc Moira réussit six suites sur sept. Dans `Unit`, le
+sous-cas « 68030 pipe stages » de `MmuExecTests.cpp` échoue sur le mot d'étage B
+et le MMUSR (`$4E71` et `$0400` au lieu de `$0000` et `$8400`). Le même
+test relinké avec les objets Moira du parent donne les deux mêmes écarts.
+L'amont utilise `mmu.translate()` en construisant la trame. Ce nouvel accès
+au descripteur de la page de code `$2000` déclenche la faute injectée et l'inscrit
+dans l'ATC. Avec `mmu.peek()`, la lecture de désassemblage de ce test retourne
+le descripteur et le mot `$4E71` sans cette faute ni entrée d'ATC. Un essai
+isolé remplaçant seulement `peek` par `translate` rétablit les sept assertions
+du sous-cas. La chronologie du véritable 68030 reste à mesurer.
+
 ### Mise à jour amont du 2026-12-03 : `57a7035f` → `5011f37f`
 
-Épingle courante : master amont
+Épingle de cette mise à jour : master amont
 `5011f37ff0208e9d067494648c702f2d50cda5f1` (« Merge pull request #58 »). Deux
 commits, cinq fichiers de `Moira/` : **[PR #58](https://github.com/dirkwhoffmann/Moira/pull/58)**
 (`22ab31b`). Le MMU du 68030 compte les deux cycles d'une lecture-modification-écriture
@@ -296,7 +320,7 @@ et il n'y en a pas au milieu de l'instruction reprise ; même règle pour la tra
 § 8.1.7 p. 8-13 (« deferred until after the execution of the suspended instruction
 is resumed and the instruction execution completes normally »).
 
-`Moira::execute`, chemin lent : tant qu'une complétion attend l'instruction courante
+Le correctif local initial passait par `Moira::execute`, chemin lent. Tant qu'une complétion attend l'instruction courante
 (`dataCycle.completed` et `dataCycle.pc == reg.pc0`), l'interruption n'est pas examinée ;
 l'instruction finie, la complétion est close, servie ou non. Une complétion sans objet
 (gestionnaire qui change le PC ou l'adresse) ne retient donc l'interruption qu'une
@@ -307,8 +331,9 @@ refautait après chaque trace, sans fin. Proposé à l'amont :
 [PR #60](https://github.com/dirkwhoffmann/Moira/pull/60). [F] Le niveau 7 attend de même ; DF
 laissé à 1, l'interruption passe encore avant l'instruction redémarrée. Tranché par : un vrai 68030.
 
-Garde : `neost-selftest`, « 68030 — fautes de donnée imbriquées… », cas 7 (écriture,
-lecture, reprise détournée sur une boucle sans accès).
+Depuis `b0c0c0f7`, le RTE exécute la reprise directement. La garde de
+`neost-selftest` (« 68030 — fautes de donnée imbriquées… », cas 7) couvre écriture,
+lecture, reprise détournée et absence de point d'arrêt avant la reprise.
 
 ## MC68030 : délégué `cback`, rafale de remplissage acquittée par le système (2026-12-04)
 

@@ -1,6 +1,6 @@
 # Community 596
 
-> 20 nodes
+> 19 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **step()** (8 connections) — `src/libretro/InputMap.cpp`
 - **activeProfile()** (7 connections) — `src/libretro/InputMap.cpp`
 - **keysFor()** (6 connections) — `src/libretro/InputMap.cpp`
-- **Dev** (6 connections)
 - **l3IsDefaultOsk()** (5 connections) — `src/libretro/InputMap.cpp`
 - **oskBindings()** (5 connections) — `src/libretro/InputMap.cpp`
 - **keysBefore()** (3 connections) — `src/libretro/InputMap.cpp`
@@ -28,8 +27,7 @@
 ## Relationships
 
 - [Community 425](Community_425.md) (20 shared connections)
-- [Community 471](Community_471.md) (5 shared connections)
-- [Community 442](Community_442.md) (2 shared connections)
+- [Community 442](Community_442.md) (5 shared connections)
 - [Community 662](Community_662.md) (1 shared connections)
 
 ## Source Files
@@ -38,7 +36,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 66 (100%)
+- EXTRACTED: 62 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

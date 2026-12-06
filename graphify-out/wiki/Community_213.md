@@ -1,53 +1,39 @@
 # Community 213
 
-> 17 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **GemdosHd.hpp** (18 connections) — `src/io/GemdosHd.hpp`
-- **map** (17 connections)
-- **GemdosHd.hpp** (14 connections) — `src/io/GemdosHd.hpp`
-- **gemdos_directory_entries_logic.cpp** (12 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **MidiAlsa.hpp** (12 connections) — `src/audio/MidiAlsa.hpp`
-- **GemdosContent.hpp** (12 connections) — `src/io/GemdosContent.hpp`
-- **ctime** (10 connections)
-- **Checks** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **testGemdosDirectoryEntries()** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **Bus** (3 connections) — `src/io/GemdosHd.hpp`
-- **Cpu68k** (3 connections) — `src/io/GemdosHd.hpp`
-- **StateArchive** (2 connections) — `src/io/GemdosHd.hpp`
-- **main()** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **count** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **unordered_set** (2 connections)
-- **.equal()** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **failures** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **run_bus030_bench.py** (16 connections) — `tools/run_bus030_bench.py`
+- **main()** (6 connections) — `tools/run_bus030_bench.py`
+- **entracte_prg()** (5 connections) — `tools/run_bus030_bench.py`
+- **bus030_prg()** (4 connections) — `tools/run_bus030_bench.py`
+- **prg()** (4 connections) — `tools/run_bus030_bench.py`
+- **falcon_nvram_hex()** (3 connections) — `tools/run_bus030_bench.py`
+- **run()** (3 connections) — `tools/run_bus030_bench.py`
+- **w()** (3 connections) — `tools/run_bus030_bench.py`
+- **machines()** (2 connections) — `tools/run_bus030_bench.py`
+- **Copie la routine sur une adresse multiple de 16 (comme $1F400), vide les…** (1 connections) — `tools/run_bus030_bench.py`
+- **NVRAM d'usine de NeoST, mode de démarrage `boot_mode` (cf. run_falcon_demos.py).** (1 connections) — `tools/run_bus030_bench.py`
+- **Banc des cycles de bus du 68030 (Falcon, TT) : boucles chronométrées par la…** (1 connections) — `tools/run_bus030_bench.py`
+- **En-tête GEMDOS $601A ; drapeaux 7 (chargement, Malloc et pile en TT-RAM) si…** (1 connections) — `tools/run_bus030_bench.py`
 
 ## Relationships
 
-- [Community 129](Community_129.md) (14 shared connections)
-- [Community 452](Community_452.md) (9 shared connections)
-- [Community 228](Community_228.md) (8 shared connections)
-- [Community 223](Community_223.md) (6 shared connections)
-- [Community 17](Community_17.md) (4 shared connections)
-- [Community 300](Community_300.md) (4 shared connections)
-- [Community 423](Community_423.md) (3 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
-- [Community 220](Community_220.md) (2 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 26](Community_26.md) (4 shared connections)
+- [Community 30](Community_30.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiAlsa.hpp`
-- `src/io/GemdosContent.hpp`
-- `src/io/GemdosHd.hpp`
-- `tests/gemdos_directory_entries_logic.cpp`
+- `tools/run_bus030_bench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 93 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

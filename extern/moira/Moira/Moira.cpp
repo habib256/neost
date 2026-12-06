@@ -252,9 +252,8 @@ Moira::execute()
         // Slow path: Process flags one by one
         //
 
-        // NEOST : Check if an RTE has resumed an instruction in the middle of its execution (68030).
-        // "Both trace and interrupt exceptions are processed only at instruction boundaries"
-        // (MC68030UM 12.7.1). They have to wait until the resumed instruction has ended.
+        // NEOST : un état v88 enregistré avant la PR #60 peut s'arrêter entre
+        // RTE et l'instruction reprise. Finir cette reprise avant IRQ/trace.
         const bool resumes = dataCycle.completed && dataCycle.pc == reg.pc0;
 
         if (flags & (HALTED | TRACE_EXC | TRACING)) {
@@ -373,7 +372,7 @@ Moira::execute()
 
     done:
 
-        // NEOST : The resumed instruction has ended. A completion that it has not used is dropped.
+        // NEOST : épuise aussi une complétion v88 inutilisée avant la frontière suivante.
         if (resumes && dataCycle.pc == reg.pc0) dataCycle.completed = false;
 
         // The next instruction starts where the prefetch queue points to
@@ -411,6 +410,31 @@ Moira::executeUntil(i64 cycle)
     const i64 start = clock;
     while (clock < cycle) { execute(); }
     return clock - start;
+}
+
+void
+Moira::resumeInstruction()
+{
+    // The instruction starts where the prefetch queue points to
+    advancePC0();
+
+    // RTE has loaded the trace bit the instruction has been interrupted with
+    if (flags & State::TRACING) flags |= State::TRACE_EXC;
+
+    // If logging is enabled, record the resumed instruction
+    if (flags & State::LOGGING) debugger.logInstruction();
+
+    const Registers snapshot = reg;
+    const bool restartable = flags & (State::SAVE_REGS | State::MMU);
+
+    try {
+        (this->*exec[queue.ird])(queue.ird);
+    } catch (const std::exception &exc) {
+        processException(exc, restartable ? &snapshot : nullptr);
+    }
+
+    // A completion that the instruction has not used is dropped
+    dataCycle.completed = false;
 }
 
 void

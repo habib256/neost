@@ -1,32 +1,41 @@
 # Community 190
 
-> 6 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **.attach()** (8 connections) — `src/io/Isp1160.hpp`
-- **.cartRead()** (6 connections) — `src/io/Isp1160.hpp`
-- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
-- **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
-- **string** (1 connections)
-- **Kind** (1 connections)
+- **Rig** (15 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.save()** (5 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.responseDue()** (3 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.at()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.send()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.status()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **vector** (2 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **k** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **m** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **s** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
 
 ## Relationships
 
-- [Community 45](Community_45.md) (5 shared connections)
-- [Community 423](Community_423.md) (2 shared connections)
-- [Community 40](Community_40.md) (2 shared connections)
+- [Community 39](Community_39.md) (7 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
 - [Community 116](Community_116.md) (1 shared connections)
-- [Community 644](Community_644.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Isp1160.hpp`
+- `tests/ikbd_cpu_serial_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (50%)
-- INFERRED: 8 (50%)
+- EXTRACTED: 18 (72%)
+- INFERRED: 7 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,29 +1,29 @@
 # Community 545
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.recordWord()** (6 connections) — `src/core/Crossbar.hpp`
-- **.toRecord()** (6 connections) — `src/core/Crossbar.hpp`
-- **.mode16()** (4 connections) — `src/core/Crossbar.hpp`
-- **.modeMono()** (4 connections) — `src/core/Crossbar.hpp`
-- **.recTracks()** (2 connections) — `src/core/Crossbar.hpp`
+- **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
+- **HeatMap** (2 connections)
+- **Machine** (1 connections)
+- **Options** (1 connections)
 
 ## Relationships
 
-- [Community 133](Community_133.md) (5 shared connections)
-- [Community 160](Community_160.md) (4 shared connections)
-- [Community 96](Community_96.md) (3 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `src/headless/HeatReport.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (47%)
-- INFERRED: 9 (53%)
+- EXTRACTED: 5 (71%)
+- INFERRED: 2 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

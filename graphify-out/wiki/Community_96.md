@@ -1,63 +1,55 @@
 # Community 96
 
-> 43 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Crossbar.cpp** (59 connections) — `src/core/Crossbar.cpp`
-- **.write8()** (16 connections) — `src/core/Crossbar.hpp`
 - **.runTo()** (11 connections) — `src/core/Crossbar.hpp`
-- **.frameLines()** (10 connections) — `src/core/Crossbar.hpp`
-- **.attachDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.notifyNext()** (7 connections) — `src/core/Crossbar.hpp`
-- **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
-- **.endOfFrame()** (6 connections) — `src/core/Crossbar.hpp`
-- **.playRefill()** (6 connections) — `src/core/Crossbar.hpp`
-- **.read8()** (6 connections) — `src/core/Crossbar.hpp`
-- **.recordFlush()** (6 connections) — `src/core/Crossbar.hpp`
-- **.setUnitsPerSecond()** (6 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::reset()** (6 connections) — `src/core/Crossbar.cpp`
-- **.peek8()** (5 connections) — `src/core/Crossbar.hpp`
-- **.slotDate()** (5 connections) — `src/core/Crossbar.hpp`
-- **.stopRecord()** (5 connections) — `src/core/Crossbar.hpp`
-- **.attachSsi()** (5 connections) — `src/io/Dsp56001.hpp`
-- **.claimsCrossbar()** (4 connections) — `src/core/Bus.hpp`
-- **.rdCrossbar()** (4 connections) — `src/core/Bus.hpp`
-- **.wrCrossbar()** (4 connections) — `src/core/Bus.hpp`
-- **.decodes()** (4 connections) — `src/core/Crossbar.hpp`
-- **.regRead()** (4 connections) — `src/core/Crossbar.hpp`
-- **.setExternalClockHz()** (4 connections) — `src/core/Crossbar.hpp`
-- **.startRecord()** (4 connections) — `src/core/Crossbar.hpp`
-- **.stopPlay()** (4 connections) — `src/core/Crossbar.hpp`
-- *... and 18 more nodes in this community*
+- **Machine::onTimerB()** (11 connections) — `src/core/Machine.cpp`
+- **.nativeTiming()** (11 connections) — `src/core/Shifter.hpp`
+- **.lineStartAt_()** (8 connections) — `src/core/Machine.hpp`
+- **Machine::finalizeFrame_()** (8 connections) — `src/core/Machine.cpp`
+- **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
+- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
+- **.videlGrid()** (7 connections) — `src/core/Shifter.hpp`
+- **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
+- **.timerBStartOfLine()** (6 connections) — `src/io/Mfp.hpp`
+- **.rasterLines()** (6 connections) — `src/core/Shifter.hpp`
+- **Shifter::timerBPosForLine()** (6 connections) — `src/core/VideoGlue.cpp`
+- **.timerBPosLine()** (5 connections) — `src/core/Machine.hpp`
+- **Shifter::beamLineActive()** (5 connections) — `src/core/VideoCounter.cpp`
+- **.run()** (2 connections) — `tests/crossbar_logic.cpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (39 shared connections)
-- [Community 160](Community_160.md) (25 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 228](Community_228.md) (4 shared connections)
-- [Community 644](Community_644.md) (3 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 298](Community_298.md) (3 shared connections)
-- [Community 218](Community_218.md) (3 shared connections)
-- [Community 448](Community_448.md) (3 shared connections)
-- [Community 545](Community_545.md) (3 shared connections)
-- [Community 449](Community_449.md) (3 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
+- [Community 10](Community_10.md) (14 shared connections)
+- [Community 5](Community_5.md) (10 shared connections)
+- [Community 6](Community_6.md) (7 shared connections)
+- [Community 88](Community_88.md) (7 shared connections)
+- [Community 133](Community_133.md) (5 shared connections)
+- [Community 62](Community_62.md) (4 shared connections)
+- [Community 138](Community_138.md) (3 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 452](Community_452.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 399](Community_399.md) (2 shared connections)
+- [Community 218](Community_218.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `src/core/Bus.hpp`
-- `src/core/Crossbar.cpp`
 - `src/core/Crossbar.hpp`
-- `src/io/Dsp56001.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoCounter.cpp`
+- `src/core/VideoGlue.cpp`
+- `src/io/Mfp.hpp`
+- `tests/crossbar_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 115 (64%)
-- INFERRED: 65 (36%)
+- EXTRACTED: 46 (53%)
+- INFERRED: 41 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

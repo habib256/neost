@@ -9,16 +9,16 @@
 - **CHANGELOG.md** (21 connections) — `CHANGELOG.md`
 - **README.md** (16 connections) — `README.md`
 - **FALCON_BRINGUP.md** (15 connections) — `docs/FALCON_BRINGUP.md`
-- **TT_BRINGUP.md** (14 connections) — `docs/TT_BRINGUP.md`
+- **TT_BRINGUP.md** (15 connections) — `docs/TT_BRINGUP.md`
 - **HATARI_DIVERGENCES.md** (13 connections) — `docs/HATARI_DIVERGENCES.md`
 - **IMPLEMENTED.md** (12 connections) — `docs/IMPLEMENTED.md`
 - **REFERENCE_LADDER.md** (12 connections) — `docs/REFERENCE_LADDER.md`
 - **CYCLE_ACCURACY.md** (11 connections) — `docs/CYCLE_ACCURACY.md`
+- **DEV.md** (9 connections) — `DEV.md`
 - **CASE_STUDIES.md** (9 connections) — `docs/CASE_STUDIES.md`
 - **EXTENSIONS.md** (9 connections) — `docs/EXTENSIONS.md`
 - **FX68K_BENCH.md** (9 connections) — `docs/FX68K_BENCH.md`
 - **TEST_SOFTWARE.md** (9 connections) — `docs/TEST_SOFTWARE.md`
-- **DEV.md** (8 connections) — `DEV.md`
 - **MIGRATION_MOIRA_070.md** (8 connections) — `docs/MIGRATION_MOIRA_070.md`
 - **CPU_SWAP_GATE.md** (7 connections) — `docs/CPU_SWAP_GATE.md`
 - **HATARI_MAPPING.md** (7 connections) — `docs/HATARI_MAPPING.md`
@@ -34,17 +34,17 @@
 ## Relationships
 
 - [Community 354](Community_354.md) (4 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
+- [Community 399](Community_399.md) (2 shared connections)
 - [Community 396](Community_396.md) (2 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 411](Community_411.md) (1 shared connections)
 - [Community 567](Community_567.md) (1 shared connections)
 - [Community 200](Community_200.md) (1 shared connections)
-- [Community 408](Community_408.md) (1 shared connections)
 - [Community 632](Community_632.md) (1 shared connections)
 - [Community 212](Community_212.md) (1 shared connections)
-- [Community 399](Community_399.md) (1 shared connections)
+- [Community 166](Community_166.md) (1 shared connections)
 - [Community 487](Community_487.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
 
 ## Source Files
 
@@ -71,7 +71,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 194 (100%)
+- EXTRACTED: 195 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
