@@ -1,36 +1,38 @@
 # Community 332
 
-> 13 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Dossiers des releases passées (archive)** (7 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Le JOUR J 0.6.1 — dossier de la release précédente (préparé le 2026-09-01)** (6 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Ce que la 0.6.1 emporte, déjà dans `main`** (2 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Le JOUR J 0.6.2 — dossier préparé le 2026-10-20** (2 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Dossier 0.6.3 — préparé le 2026-11-10** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Dossier 0.6.4 — 2026-11-11** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Dossier 0.6.5 — 2026-11-13** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Dossier 0.7.0 — 2026-11-29** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **✅ Fait le 2026-09-02 — le dernier blocage est soldé** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Le numéro : `0.6.1`** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Les trois pas qu'on saute, dans l'ordre** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Notes de release, EN ANGLAIS, prêtes à coller** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Notes de release, EN ANGLAIS, prêtes à coller** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **check_hog_park.py** (10 connections) — `tools/check_hog_park.py`
+- **hog_prg()** (8 connections) — `tools/check_hog_park.py`
+- **main()** (7 connections) — `tools/check_hog_park.py`
+- **run()** (5 connections) — `tools/check_hog_park.py`
+- **hashes()** (2 connections) — `tools/check_hog_park.py`
+- **Path** (2 connections)
+- **mvb()** (1 connections) — `tools/check_hog_park.py`
+- **mvl()** (1 connections) — `tools/check_hog_park.py`
+- **mvw()** (1 connections) — `tools/check_hog_park.py`
+- **check()** (1 connections) — `tools/check_hog_park.py`
+- **CompletedProcess** (1 connections)
+- **PRG superviseur : blit HOG xcount×ycount mots, puis compteur en $600.** (1 connections) — `tools/check_hog_park.py`
 
 ## Relationships
 
-- [Community 122](Community_122.md) (1 shared connections)
-- [Community 354](Community_354.md) (1 shared connections)
+- [Community 26](Community_26.md) (4 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 372](Community_372.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/RELEASES_PASSEES.md`
+- `tools/check_hog_park.py`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 25 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

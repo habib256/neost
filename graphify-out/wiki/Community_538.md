@@ -1,24 +1,36 @@
 # Community 538
 
-> 3 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **retro_vr_frame_state** (3 connections) — `src/libretro/libretro.h`
-- **eyes** (1 connections) — `src/libretro/libretro.h`
-- **flags** (1 connections) — `src/libretro/libretro.h`
+- **Bind** (13 connections) — `src/libretro/InputMap.hpp`
+- **findAction()** (9 connections) — `src/libretro/InputMap.cpp`
+- **defaultBind()** (7 connections) — `src/libretro/InputMap.cpp`
+- **bindOf()** (4 connections) — `src/libretro/InputMap.cpp`
+- **actionValue()** (3 connections) — `src/libretro/InputMap.cpp`
+- **keyBind()** (3 connections) — `src/libretro/InputMap.cpp`
+- **act** (1 connections) — `src/libretro/InputMap.hpp`
+- **arg** (1 connections) — `src/libretro/InputMap.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 425](Community_425.md) (6 shared connections)
+- [Community 189](Community_189.md) (6 shared connections)
+- [Community 596](Community_596.md) (4 shared connections)
+- [Community 529](Community_529.md) (2 shared connections)
+- [Community 616](Community_616.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 502](Community_502.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/libretro/InputMap.cpp`
+- `src/libretro/InputMap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 31 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

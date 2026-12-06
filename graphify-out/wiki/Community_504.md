@@ -1,26 +1,32 @@
 # Community 504
 
-> 4 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **retro_core_option_v2_category** (4 connections) — `src/libretro/libretro.h`
-- **desc** (1 connections) — `src/libretro/libretro.h`
-- **info** (1 connections) — `src/libretro/libretro.h`
-- **key** (1 connections) — `src/libretro/libretro.h`
+- **AtcLine** (9 connections) — `src/core/Cpu68k.hpp`
+- **.atcLines()** (4 connections) — `src/core/Cpu68k.hpp`
+- **busError** (1 connections) — `src/core/Cpu68k.hpp`
+- **ci** (1 connections) — `src/core/Cpu68k.hpp`
+- **fc** (1 connections) — `src/core/Cpu68k.hpp`
+- **logical** (1 connections) — `src/core/Cpu68k.hpp`
+- **modified** (1 connections) — `src/core/Cpu68k.hpp`
+- **physical** (1 connections) — `src/core/Cpu68k.hpp`
+- **wp** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

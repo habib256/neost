@@ -1,38 +1,33 @@
 # Community 334
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
-- **.serialBaud()** (3 connections) — `src/io/Mfp.hpp`
-- **Mfp** (3 connections)
-- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
-- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
-- **.baud()** (2 connections) — `src/net/HayesModem.cpp`
-- **.setDcd()** (2 connections) — `src/net/HayesModem.cpp`
-- **.setRi()** (2 connections) — `src/net/HayesModem.cpp`
-- **lines_** (1 connections) — `src/net/HayesModem.cpp`
+- **Source** (6 connections) — `src/core/HeatMap.hpp`
+- **Kind** (5 connections) — `src/core/HeatMap.hpp`
+- **Exec** (1 connections) — `src/core/HeatMap.hpp`
+- **Master** (1 connections) — `src/core/HeatMap.hpp`
+- **Read** (1 connections) — `src/core/HeatMap.hpp`
+- **Write** (1 connections) — `src/core/HeatMap.hpp`
+- **Blitter** (1 connections) — `src/core/HeatMap.hpp`
+- **Disk** (1 connections) — `src/core/HeatMap.hpp`
+- **Host** (1 connections) — `src/core/HeatMap.hpp`
+- **None** (1 connections) — `src/core/HeatMap.hpp`
+- **Sound** (1 connections) — `src/core/HeatMap.hpp`
 
 ## Relationships
 
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 150](Community_150.md) (2 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
+- [Community 221](Community_221.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Mfp.hpp`
-- `src/net/HayesModem.cpp`
+- `src/core/HeatMap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (72%)
-- INFERRED: 5 (28%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

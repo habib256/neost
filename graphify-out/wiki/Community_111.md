@@ -1,54 +1,47 @@
 # Community 111
 
-> 24 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Fpu** (56 connections) — `src/io/Fpu.hpp`
-- **.roundMode()** (2 connections) — `src/io/Fpu.hpp`
-- **.trace()** (2 connections) — `src/io/Fpu.hpp`
-- **.stateValid()** (2 connections) — `src/io/Fpu.hpp`
-- **BASE** (1 connections) — `src/io/Fpu.hpp`
-- **buf_** (1 connections) — `src/io/Fpu.hpp`
-- **bufIn_** (1 connections) — `src/io/Fpu.hpp`
-- **bufLen_** (1 connections) — `src/io/Fpu.hpp`
-- **bufPos_** (1 connections) — `src/io/Fpu.hpp`
-- **cmd_** (1 connections) — `src/io/Fpu.hpp`
-- **END** (1 connections) — `src/io/Fpu.hpp`
-- **excVector_** (1 connections) — `src/io/Fpu.hpp`
-- **fp_** (1 connections) — `src/io/Fpu.hpp`
-- **fpcr_** (1 connections) — `src/io/Fpu.hpp`
-- **fpiar_** (1 connections) — `src/io/Fpu.hpp`
-- **fpsr_** (1 connections) — `src/io/Fpu.hpp`
-- **latch_** (1 connections) — `src/io/Fpu.hpp`
-- **pad0_** (1 connections) — `src/io/Fpu.hpp`
-- **pad1_** (1 connections) — `src/io/Fpu.hpp`
-- **pad2_** (1 connections) — `src/io/Fpu.hpp`
-- **pad3_** (1 connections) — `src/io/Fpu.hpp`
-- **present** (1 connections) — `src/io/Fpu.hpp`
-- **response_** (1 connections) — `src/io/Fpu.hpp`
-- **traceCount_** (1 connections) — `src/io/Fpu.hpp`
+- **File** (20 connections) — `src/io/GemdosContent.hpp`
+- **Meta** (10 connections) — `src/io/GemdosContent.hpp`
+- **.operator==()** (1 connections) — `src/io/GemdosContent.hpp`
+- **deque** (1 connections)
+- **vector** (1 connections)
+- **unordered_set** (1 connections)
+- **File** (1 connections)
+- **anyDirty** (1 connections) — `src/io/GemdosContent.hpp`
+- **blocks** (1 connections) — `src/io/GemdosContent.hpp`
+- **dirty** (1 connections) — `src/io/GemdosContent.hpp`
+- **known** (1 connections) — `src/io/GemdosContent.hpp`
+- **last** (1 connections) — `src/io/GemdosContent.hpp`
+- **meta** (1 connections) — `src/io/GemdosContent.hpp`
+- **noticed** (1 connections) — `src/io/GemdosContent.hpp`
+- **order** (1 connections) — `src/io/GemdosContent.hpp`
+- **seen** (1 connections) — `src/io/GemdosContent.hpp`
+- **size** (1 connections) — `src/io/GemdosContent.hpp`
+- **sum** (1 connections) — `src/io/GemdosContent.hpp`
+- **used** (1 connections) — `src/io/GemdosContent.hpp`
+- **ctime** (1 connections) — `src/io/GemdosContent.hpp`
+- **dev** (1 connections) — `src/io/GemdosContent.hpp`
+- **ino** (1 connections) — `src/io/GemdosContent.hpp`
+- **mtime** (1 connections) — `src/io/GemdosContent.hpp`
+- **ok** (1 connections) — `src/io/GemdosContent.hpp`
+- **size** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (19 shared connections)
-- [Community 197](Community_197.md) (8 shared connections)
-- [Community 272](Community_272.md) (2 shared connections)
-- [Community 200](Community_200.md) (2 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
+- [Community 242](Community_242.md) (5 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (92%)
-- INFERRED: 5 (8%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

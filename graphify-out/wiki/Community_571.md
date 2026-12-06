@@ -1,6 +1,6 @@
 # Community 571
 
-> 16 nodes
+> 17 nodes
 
 ## Key Concepts
 
@@ -12,6 +12,7 @@
 - **retro_system_av_info** (5 connections) — `src/libretro/libretro.h`
 - **frameRect()** (5 connections) — `src/libretro/neost_libretro.cpp`
 - **aspectFor()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **effectiveNtsc()** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **presentPaused()** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **sendFrame()** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **geometry** (1 connections) — `src/libretro/libretro.h`
@@ -23,11 +24,12 @@
 
 ## Relationships
 
-- [Community 248](Community_248.md) (11 shared connections)
+- [Community 248](Community_248.md) (12 shared connections)
 - [Community 644](Community_644.md) (2 shared connections)
 - [Community 83](Community_83.md) (1 shared connections)
-- [Community 663](Community_663.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
+- [Community 508](Community_508.md) (1 shared connections)
 - [Community 480](Community_480.md) (1 shared connections)
 
 ## Source Files
@@ -37,7 +39,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 38 (93%)
+- EXTRACTED: 41 (93%)
 - INFERRED: 3 (7%)
 - AMBIGUOUS: 0 (0%)
 

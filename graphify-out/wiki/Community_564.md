@@ -1,28 +1,29 @@
 # Community 564
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **makeMachine()** (5 connections) — `tests/libretro_frontier_logic.cpp`
-- **testMachineReconstruct()** (3 connections) — `tests/libretro_frontier_logic.cpp`
-- **unique_ptr** (1 connections)
-- **Machine** (1 connections)
+- **assemble()** (7 connections) — `tools/run_falcon_dsp.py`
+- **emit()** (3 connections) — `tools/run_falcon_dsp.py`
+- **pcrel()** (3 connections) — `tools/run_falcon_dsp.py`
+- **xbios()** (2 connections) — `tools/run_falcon_dsp.py`
+- **Texte du PRG (mots 68000), adresses PC-relatives résolues ici.** (1 connections) — `tools/run_falcon_dsp.py`
 
 ## Relationships
 
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
+- [Community 70](Community_70.md) (2 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/libretro_frontier_logic.cpp`
+- `tools/run_falcon_dsp.py`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (86%)
-- INFERRED: 1 (14%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 23
 
-> 56 nodes
+> 53 nodes
 
 ## Key Concepts
 
@@ -15,7 +15,8 @@
 - **.touchMedia()** (10 connections) — `src/io/Fdc.hpp`
 - **.eject()** (9 connections) — `src/io/Fdc.hpp`
 - **Fdc::mediaSelfTest()** (9 connections) — `src/io/Fdc.cpp`
-- **Débogage headless (l'outil n°1)** (9 connections) — `DEV.md`
+- **2026-11-24 — Frontière libretro : ce qu'un cinquième frontend exige du cœur** (9 connections) — `CHANGELOG.md`
+- **Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06)** (9 connections) — `CHANGELOG.md`
 - **.copyMedia()** (8 connections) — `src/io/Fdc.hpp`
 - **.sameHostFile()** (8 connections) — `src/io/Fdc.hpp`
 - **.stxPersist()** (8 connections) — `src/io/Fdc.hpp`
@@ -28,36 +29,33 @@
 - **Fdc::msaSelfTest()** (7 connections) — `src/io/Fdc.cpp`
 - **decodeContainer()** (7 connections) — `src/io/Fdc.cpp`
 - **decodeDim()** (7 connections) — `src/io/Fdc.cpp`
-- **A30 — les parseurs d'images disquette passent au fuzzer, et la CI ne bâtissait pas ce qu'elle lance (2026-08-28)** (7 connections) — `CHANGELOG.md`
-- *... and 31 more nodes in this community*
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 36](Community_36.md) (47 shared connections)
-- [Community 12](Community_12.md) (27 shared connections)
+- [Community 12](Community_12.md) (76 shared connections)
+- [Community 130](Community_130.md) (6 shared connections)
 - [Community 95](Community_95.md) (5 shared connections)
-- [Community 435](Community_435.md) (5 shared connections)
 - [Community 10](Community_10.md) (5 shared connections)
-- [Community 130](Community_130.md) (5 shared connections)
+- [Community 116](Community_116.md) (5 shared connections)
 - [Community 175](Community_175.md) (4 shared connections)
-- [Community 116](Community_116.md) (4 shared connections)
-- [Community 93](Community_93.md) (4 shared connections)
 - [Community 214](Community_214.md) (3 shared connections)
-- [Community 117](Community_117.md) (3 shared connections)
-- [Community 480](Community_480.md) (2 shared connections)
+- [Community 480](Community_480.md) (3 shared connections)
+- [Community 91](Community_91.md) (2 shared connections)
+- [Community 171](Community_171.md) (2 shared connections)
+- [Community 99](Community_99.md) (2 shared connections)
+- [Community 376](Community_376.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `DEV.md`
-- `src/core/Machine.hpp`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 153 (65%)
-- INFERRED: 82 (35%)
+- EXTRACTED: 150 (63%)
+- INFERRED: 88 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

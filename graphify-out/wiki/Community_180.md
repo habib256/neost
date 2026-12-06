@@ -24,10 +24,11 @@
 
 ## Relationships
 
-- [Community 480](Community_480.md) (4 shared connections)
+- [Community 480](Community_480.md) (3 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
 - [Community 452](Community_452.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 158](Community_158.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 - [Community 106](Community_106.md) (1 shared connections)
 
 ## Source Files

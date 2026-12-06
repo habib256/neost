@@ -1100,7 +1100,7 @@ EMSCRIPTEN_KEEPALIVE int neost_get_port_device(int port) {
 }
 
 // --- Save-states téléchargeables ----------------------------------------------
-// Le bureau a un slot fichier (F5/F7) ; le navigateur n'a pas de disque durable : la
+// Le bureau a un slot fichier (Ctrl+Alt+F5 / Ctrl+Alt+F7) ; le navigateur n'a pas de disque durable : la
 // page télécharge l'état en fichier .state et le recharge par dépôt sur l'écran. Rien ne
 // quitte la machine de l'utilisateur. Idée reprise de la copie ajfarrell75/atarist1
 // (2026-09-05), réécrite sur les garde-fous actuels (instruction garée, en-tête validé).

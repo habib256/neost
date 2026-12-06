@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **retro_rumble_effect** (4 connections) — `src/libretro/libretro.h`
-- **RETRO_RUMBLE_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_RUMBLE_STRONG** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_RUMBLE_WEAK** (1 connections) — `src/libretro/libretro.h`
+- **EM_JS()** (4 connections) — `src/core/EmuFiber.cpp`
+- **Module** (1 connections)
+- **neost_jspi_park** (1 connections)
+- **neost_jspi_release** (1 connections)
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/EmuFiber.cpp`
 
 ## Audit Trail
 

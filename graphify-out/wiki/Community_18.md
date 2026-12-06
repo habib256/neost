@@ -1,10 +1,10 @@
 # Community 18
 
-> 83 nodes
+> 93 nodes
 
 ## Key Concepts
 
-- **shutil** (88 connections)
+- **argparse** (146 connections)
 - **compare_titles.py** (35 connections) — `tools/compare_titles.py`
 - **compare_sound.py** (25 connections) — `tools/compare_sound.py`
 - **title_cmd.py** (20 connections) — `tools/title_cmd.py`
@@ -16,6 +16,7 @@
 - **one()** (11 connections) — `tools/compare_titles.py`
 - **hatari_shots()** (10 connections) — `tools/compare_titles.py`
 - **run_hatari_keys()** (10 connections) — `tools/compare_titles.py`
+- **build()** (10 connections) — `tools/make_selftest_cart.py`
 - **compare()** (9 connections) — `tools/compare_sound.py`
 - **main()** (9 connections) — `tools/compare_titles.py`
 - **finish_args()** (8 connections) — `tools/title_cmd.py`
@@ -28,23 +29,22 @@
 - **parse_mem()** (7 connections) — `tools/title_cmd.py`
 - **swap_copy()** (6 connections) — `tools/title_cmd.py`
 - **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
-- **best_match()** (6 connections) — `tools/compare_titles.py`
-- *... and 58 more nodes in this community*
+- *... and 68 more nodes in this community*
 
 ## Relationships
 
-- [Community 26](Community_26.md) (49 shared connections)
-- [Community 32](Community_32.md) (20 shared connections)
-- [Community 372](Community_372.md) (13 shared connections)
-- [Community 359](Community_359.md) (12 shared connections)
-- [Community 70](Community_70.md) (12 shared connections)
-- [Community 151](Community_151.md) (8 shared connections)
-- [Community 3](Community_3.md) (7 shared connections)
-- [Community 49](Community_49.md) (5 shared connections)
-- [Community 191](Community_191.md) (5 shared connections)
-- [Community 247](Community_247.md) (5 shared connections)
-- [Community 30](Community_30.md) (4 shared connections)
-- [Community 61](Community_61.md) (3 shared connections)
+- [Community 26](Community_26.md) (60 shared connections)
+- [Community 32](Community_32.md) (32 shared connections)
+- [Community 151](Community_151.md) (22 shared connections)
+- [Community 24](Community_24.md) (14 shared connections)
+- [Community 36](Community_36.md) (11 shared connections)
+- [Community 3](Community_3.md) (9 shared connections)
+- [Community 372](Community_372.md) (7 shared connections)
+- [Community 8](Community_8.md) (7 shared connections)
+- [Community 191](Community_191.md) (6 shared connections)
+- [Community 30](Community_30.md) (5 shared connections)
+- [Community 49](Community_49.md) (4 shared connections)
+- [Community 149](Community_149.md) (4 shared connections)
 
 ## Source Files
 
@@ -52,14 +52,15 @@
 - `tools/check_compare_titles.py`
 - `tools/compare_sound.py`
 - `tools/compare_titles.py`
+- `tools/make_selftest_cart.py`
 - `tools/midi_compare.py`
 - `tools/title_cmd.py`
 - `tools/trace_tos206_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 328 (97%)
-- INFERRED: 10 (3%)
+- EXTRACTED: 401 (98%)
+- INFERRED: 10 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

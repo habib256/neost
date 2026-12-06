@@ -1,31 +1,43 @@
 # Community 446
 
-> 7 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Disk** (13 connections) — `src/libretro/neost_libretro.cpp`
-- **cd** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **mountedPath** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **noFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **path** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **unpacked** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mainLoopBody()** (6 connections) — `src/web/main_web.cpp`
+- **produceAudioFrame()** (6 connections) — `src/web/main_web.cpp`
+- **neost_touch_tap()** (5 connections) — `src/web/main_web.cpp`
+- **neost_web_parked_frame()** (5 connections) — `src/web/main_web.cpp`
+- **runDueFrames()** (5 connections) — `src/web/main_web.cpp`
+- **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
+- **touchLeft()** (5 connections) — `src/web/main_web.cpp`
+- **touchRight()** (5 connections) — `src/web/main_web.cpp`
+- **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
+- **neost_touch_buttons()** (4 connections) — `src/web/main_web.cpp`
+- **neost_touch_mouse()** (4 connections) — `src/web/main_web.cpp`
+- **neost_web_tick()** (4 connections) — `src/web/main_web.cpp`
+- **neost_web_park_due()** (3 connections) — `src/web/main_web.cpp`
+- **pollHostInput()** (3 connections) — `src/web/main_web.cpp`
+- **mainLoop()** (2 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 206](Community_206.md) (5 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
+- [Community 68](Community_68.md) (21 shared connections)
+- [Community 545](Community_545.md) (2 shared connections)
+- [Community 636](Community_636.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 43 (91%)
+- INFERRED: 4 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

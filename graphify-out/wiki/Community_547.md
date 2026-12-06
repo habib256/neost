@@ -1,25 +1,26 @@
 # Community 547
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **.equal()** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **count** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **retro_sensor_interface** (5 connections) — `src/libretro/libretro.h`
+- **retro_sensor_get_input_t** (1 connections)
+- **retro_set_sensor_state_t** (1 connections)
+- **get_sensor_input** (1 connections) — `src/libretro/libretro.h`
+- **set_sensor_state** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 129](Community_129.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_capacity_limit_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

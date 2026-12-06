@@ -1,54 +1,44 @@
 # Community 159
 
-> 34 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **.checkArea()** (19 connections) — `src/io/GemdosHd.hpp`
-- **ProcPaths** (11 connections) — `src/io/GemdosHd.hpp`
-- **.readLong()** (11 connections) — `src/io/GemdosHd.hpp`
-- **.ensureEntry()** (10 connections) — `src/io/GemdosHd.hpp`
-- **.chainEntry()** (8 connections) — `src/io/GemdosHd.hpp`
-- **.currentBasepage()** (8 connections) — `src/io/GemdosHd.hpp`
-- **.procEntry()** (7 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::reapDead()** (7 connections) — `src/io/GemdosHd.cpp`
-- **ForcedHandle** (6 connections) — `src/io/GemdosHd.hpp`
-- **.effectiveState()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.freezeChildren()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.readByte()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.setCurrentPath()** (6 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::currentDrive()** (6 connections) — `src/io/GemdosHd.cpp`
-- **.backingHandle()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.currentPath()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.getString()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.openByOther()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.setForcedHandle()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.readWord()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeByte()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeLong()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeWord()** (4 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::currentBasepage()** (4 connections) — `src/io/GemdosHd.cpp`
-- **.getValidFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
-- *... and 9 more nodes in this community*
+- **Track** (21 connections) — `src/io/CdImage.hpp`
+- **Mode** (5 connections) — `src/io/CdImage.hpp`
+- **.rawStored()** (3 connections) — `src/io/CdImage.hpp`
+- **Audio** (1 connections) — `src/io/CdImage.hpp`
+- **Mode1** (1 connections) — `src/io/CdImage.hpp`
+- **Mode2** (1 connections) — `src/io/CdImage.hpp`
+- **bigEndianAudio** (1 connections) — `src/io/CdImage.hpp`
+- **control** (1 connections) — `src/io/CdImage.hpp`
+- **end** (1 connections) — `src/io/CdImage.hpp`
+- **fileLba** (1 connections) — `src/io/CdImage.hpp`
+- **fileOffset** (1 connections) — `src/io/CdImage.hpp`
+- **fileSectors** (1 connections) — `src/io/CdImage.hpp`
+- **indexes** (1 connections) — `src/io/CdImage.hpp`
+- **isrc** (1 connections) — `src/io/CdImage.hpp`
+- **mode** (1 connections) — `src/io/CdImage.hpp`
+- **number** (1 connections) — `src/io/CdImage.hpp`
+- **region** (1 connections) — `src/io/CdImage.hpp`
+- **sectorSize** (1 connections) — `src/io/CdImage.hpp`
+- **session** (1 connections) — `src/io/CdImage.hpp`
+- **start** (1 connections) — `src/io/CdImage.hpp`
 
 ## Relationships
 
-- [Community 47](Community_47.md) (29 shared connections)
-- [Community 17](Community_17.md) (27 shared connections)
-- [Community 230](Community_230.md) (6 shared connections)
-- [Community 644](Community_644.md) (3 shared connections)
-- [Community 123](Community_123.md) (1 shared connections)
-- [Community 412](Community_412.md) (1 shared connections)
+- [Community 131](Community_131.md) (5 shared connections)
+- [Community 46](Community_46.md) (2 shared connections)
+- [Community 242](Community_242.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `src/io/CdImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 79 (65%)
-- INFERRED: 43 (35%)
+- EXTRACTED: 26 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

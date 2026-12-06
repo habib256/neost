@@ -17,10 +17,10 @@
 
 ## Relationships
 
-- [Community 142](Community_142.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 - [Community 230](Community_230.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
 
 ## Source Files
 

@@ -1,54 +1,65 @@
 # Community 147
 
-> 22 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **SRes** (44 connections) — `extern/lzma/7zTypes.h`
-- **7zStream.c** (19 connections) — `extern/lzma/7zStream.c`
-- **ILookInStreamPtr** (9 connections)
-- **LookInStream_SeekTo()** (5 connections) — `extern/lzma/7zStream.c`
-- **LookToRead2_Seek()** (5 connections) — `extern/lzma/7zStream.c`
-- **memSeek()** (5 connections) — `src/util/Archive.cpp`
-- **LookInStream_LookRead()** (4 connections) — `extern/lzma/7zStream.c`
-- **LookInStream_Read()** (4 connections) — `extern/lzma/7zStream.c`
-- **LookInStream_Read2()** (4 connections) — `extern/lzma/7zStream.c`
-- **SecToLook_Read()** (4 connections) — `extern/lzma/7zStream.c`
-- **SeqInStream_ReadByte()** (4 connections) — `extern/lzma/7zStream.c`
-- **ISeqInStreamPtr** (4 connections)
-- **LookToRead2_Look_Exact()** (3 connections) — `extern/lzma/7zStream.c`
-- **LookToRead2_Look_Lookahead()** (3 connections) — `extern/lzma/7zStream.c`
-- **LookToRead2_Read()** (3 connections) — `extern/lzma/7zStream.c`
-- **LookToRead2_Skip()** (3 connections) — `extern/lzma/7zStream.c`
-- **SecToRead_Read()** (3 connections) — `extern/lzma/7zStream.c`
-- **SeqInStream_ReadMax()** (3 connections) — `extern/lzma/7zStream.c`
-- **memRead()** (3 connections) — `src/util/Archive.cpp`
-- **ESzSeek** (3 connections) — `extern/lzma/7zTypes.h`
-- **Int64** (3 connections) — `extern/lzma/7zTypes.h`
-- **ISeekInStreamPtr** (2 connections)
+- **run_tt_serial.py** (17 connections) — `tools/run_tt_serial.py`
+- **run_tt_lan.py** (15 connections) — `tools/run_tt_lan.py`
+- **socket** (15 connections)
+- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
+- **modem_check()** (10 connections) — `tools/run_tt_serial.py`
+- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
+- **main()** (9 connections) — `tools/run_nat_sting.py`
+- **threading** (9 connections)
+- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
+- **main()** (8 connections) — `tools/run_tt_lan.py`
+- **write_boot_rom()** (8 connections) — `tools/run_tt_probes.py`
+- **build_floppy()** (7 connections) — `tools/make_sting_test.py`
+- **main()** (7 connections) — `tools/run_tt_serial.py`
+- **build_prg()** (6 connections) — `tools/make_sting_test.py`
+- **build_code()** (5 connections) — `tools/make_sting_test.py`
+- **main()** (5 connections) — `tools/make_sting_test.py`
+- **handle()** (5 connections) — `tools/net_gateway80.py`
+- **net_gateway80.py** (5 connections) — `tools/net_gateway80.py`
+- **ports()** (4 connections) — `tools/run_tt_lan.py`
+- **free_port()** (3 connections) — `tools/run_tt_serial.py`
+- **net_localdns.py** (3 connections) — `tools/net_localdns.py`
+- **alloc()** (2 connections) — `tools/make_sting_test.py`
+- **set_fat()** (2 connections) — `tools/make_sting_test.py`
+- **pump()** (2 connections) — `tools/net_gateway80.py`
+- **chain()** (2 connections) — `tools/run_nat_sting.py`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 349](Community_349.md) (14 shared connections)
-- [Community 285](Community_285.md) (8 shared connections)
-- [Community 233](Community_233.md) (7 shared connections)
-- [Community 113](Community_113.md) (6 shared connections)
-- [Community 93](Community_93.md) (3 shared connections)
-- [Community 353](Community_353.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
-- [Community 305](Community_305.md) (1 shared connections)
+- [Community 204](Community_204.md) (12 shared connections)
+- [Community 26](Community_26.md) (10 shared connections)
+- [Community 3](Community_3.md) (6 shared connections)
+- [Community 24](Community_24.md) (6 shared connections)
+- [Community 32](Community_32.md) (5 shared connections)
+- [Community 44](Community_44.md) (4 shared connections)
+- [Community 36](Community_36.md) (4 shared connections)
+- [Community 18](Community_18.md) (4 shared connections)
+- [Community 191](Community_191.md) (4 shared connections)
+- [Community 291](Community_291.md) (4 shared connections)
+- [Community 151](Community_151.md) (2 shared connections)
+- [Community 30](Community_30.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zStream.c`
-- `extern/lzma/7zTypes.h`
-- `src/util/Archive.cpp`
+- `tools/make_sting_test.py`
+- `tools/net_gateway80.py`
+- `tools/net_localdns.py`
+- `tools/run_nat_sting.py`
+- `tools/run_tt_lan.py`
+- `tools/run_tt_probes.py`
+- `tools/run_tt_serial.py`
 
 ## Audit Trail
 
-- EXTRACTED: 90 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 125 (96%)
+- INFERRED: 5 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

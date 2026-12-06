@@ -1,62 +1,67 @@
 # Community 36
 
-> 80 nodes
+> 74 nodes
 
 ## Key Concepts
 
-- **Fdc.cpp** (157 connections) — `src/io/Fdc.cpp`
-- **Disquette (FDC WD1772 + DMA)** (21 connections) — `docs/IMPLEMENTED.md`
-- **Fdc::updateReadTrack()** (16 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateWriteTrack()** (16 connections) — `src/io/Fdc.cpp`
-- **.nextSectorID()** (15 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
-- **.updateStr()** (14 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
-- **.cmdComplete()** (13 connections) — `src/io/Fdc.hpp`
-- **.executeCommand()** (13 connections) — `src/io/Fdc.hpp`
-- **.readTrackStx()** (13 connections) — `src/io/Fdc.hpp`
-- **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
-- **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
-- **.writeSectorST()** (13 connections) — `src/io/Fdc.hpp`
-- **.sectorsView()** (13 connections) — `src/io/StxImage.hpp`
-- **.readTrackST()** (12 connections) — `src/io/Fdc.hpp`
-- **Fdc::writeTrackBuffer()** (12 connections) — `src/io/Fdc.cpp`
-- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
-- **.fdcSetIrq()** (11 connections) — `src/io/Fdc.hpp`
-- **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
-- **.updateFloppyDensity()** (11 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
-- *... and 55 more nodes in this community*
+- **re** (98 connections)
+- **render_shaders.py** (25 connections) — `tools/render_shaders.py`
+- **slang_to_glsl.py** (15 connections) — `tools/slang_to_glsl.py`
+- **check_glsl.py** (13 connections) — `tools/check_glsl.py`
+- **main()** (11 connections) — `tools/render_shaders.py`
+- **main()** (10 connections) — `tools/check_glsl.py`
+- **check_slang.py** (10 connections) — `tools/check_slang.py`
+- **check_fmovecr_oracle.py** (9 connections) — `tools/check_fmovecr_oracle.py`
+- **expand()** (8 connections) — `tools/slang_to_glsl.py`
+- **main()** (7 connections) — `tools/check_slang.py`
+- **generate()** (7 connections) — `tools/slang_to_glsl.py`
+- **check_icon_glyphs.py** (7 connections) — `tools/check_icon_glyphs.py`
+- **Pass** (6 connections) — `tools/slang_to_glsl.py`
+- **read_preset()** (6 connections) — `tools/render_shaders.py`
+- **render_glsl()** (6 connections) — `tools/render_shaders.py`
+- **slang_program()** (6 connections) — `tools/render_shaders.py`
+- **parse_slangp()** (6 connections) — `tools/slang_to_glsl.py`
+- **translate_pass()** (6 connections) — `tools/slang_to_glsl.py`
+- **check_licenses.py** (6 connections) — `tools/check_licenses.py`
+- **classify_selftests.py** (6 connections) — `tools/classify_selftests.py`
+- **compile_pass()** (5 connections) — `tools/check_glsl.py`
+- **cmap_codepoints()** (5 connections) — `tools/check_icon_glyphs.py`
+- **expand()** (5 connections) — `tools/check_slang.py`
+- **render_slang()** (5 connections) — `tools/render_shaders.py`
+- **translate_preset()** (5 connections) — `tools/slang_to_glsl.py`
+- *... and 49 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (117 shared connections)
-- [Community 23](Community_23.md) (47 shared connections)
-- [Community 435](Community_435.md) (21 shared connections)
-- [Community 129](Community_129.md) (10 shared connections)
-- [Community 452](Community_452.md) (9 shared connections)
-- [Community 117](Community_117.md) (8 shared connections)
-- [Community 483](Community_483.md) (7 shared connections)
-- [Community 95](Community_95.md) (6 shared connections)
-- [Community 116](Community_116.md) (6 shared connections)
-- [Community 644](Community_644.md) (4 shared connections)
-- [Community 87](Community_87.md) (4 shared connections)
-- [Community 39](Community_39.md) (3 shared connections)
+- [Community 26](Community_26.md) (45 shared connections)
+- [Community 24](Community_24.md) (18 shared connections)
+- [Community 32](Community_32.md) (14 shared connections)
+- [Community 18](Community_18.md) (11 shared connections)
+- [Community 151](Community_151.md) (8 shared connections)
+- [Community 372](Community_372.md) (5 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 147](Community_147.md) (4 shared connections)
+- [Community 30](Community_30.md) (3 shared connections)
+- [Community 191](Community_191.md) (3 shared connections)
+- [Community 244](Community_244.md) (2 shared connections)
+- [Community 160](Community_160.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/IMPLEMENTED.md`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/StxImage.hpp`
+- `tools/check_fmovecr_oracle.py`
+- `tools/check_glsl.py`
+- `tools/check_icon_glyphs.py`
+- `tools/check_licenses.py`
+- `tools/check_release.py`
+- `tools/check_slang.py`
+- `tools/classify_selftests.py`
+- `tools/render_shaders.py`
+- `tools/slang_to_glsl.py`
 
 ## Audit Trail
 
-- EXTRACTED: 387 (74%)
-- INFERRED: 134 (26%)
+- EXTRACTED: 256 (99%)
+- INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

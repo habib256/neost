@@ -149,11 +149,16 @@ def more(shots: str | None, export: str) -> list[str]:
     s += ["key c"]; w(2); st("Y3")              # C au même endroit : efface, rien au ST
     s += ["key minus"]; w(3); st("Y4")          # « ) » : pas un raccourci, va au ST
     s += ["out"]; w(3); s += ["key q"]; w(4); st("Y5")   # A de l'AZERTY : scancode de « a »
+    s += ["key 4"]; w(4); st("Y4DIGIT")
+    s += ["key 5"]; w(4); st("Y5DIGIT")
     s += ["at 0.5 0.5"]; w(2); s += ["key ctrl+g"]; w(3); st("Y6"); s += ["key escape"]; w(3)
     s += ["layout azerty-pc"]; w(1); s += ["at 0.5 0.5"]; w(2); st("Y7")
     s += ["key equal"]; w(2); st("Y8")          # « = » de l'AZERTY PC : zoom avant
     s += ["key 6"]; w(2); st("Y9")              # « - » sur le 6 : zoom arrière
+    s += ["out"]; w(3); s += ["key 6"]; w(4); st("Y6DIGIT")
     s += ["layout qwerty"]; w(1); s += ["out"]; w(3); s += ["key q"]; w(4); st("Y10")
+    for key in range(1, 11):
+        s += [f"key f{key}"]; w(4); st(f"STF{key}")
     # 13. Chaque bouton de la barre d'outils, cliqué à sa place (libellé ImGui).
     s += ["at 0.5 0.5"]; w(2)
     item("Cumulative"); click(); st("B1")
@@ -377,10 +382,15 @@ def checks_more(S, T, D) -> list[tuple[str, bool]]:
     add("AZERTY: ')' is not a shortcut, it reaches the ST", int(S["Y4"]["stkeys"]) == int(S["Y3"]["stkeys"]) + 1
         and near(f("Y4", "zoom"), f("Y2", "zoom")))
     add("AZERTY: A key (US Q place) gives the ST the scancode of 'a' ($1E)", S["Y5"]["stsc"] == "$1E")
+    add("AZERTY Mac: 4 and 5 give the ST the number-row scancodes ($05 and $06)",
+        S["Y4DIGIT"]["stsc"] == "$05" and S["Y5DIGIT"]["stsc"] == "$06")
     add("AZERTY: Ctrl+G opens Go to", S["Y6"]["wantkbd"] == "1")
     add("AZERTY PC: '=' zooms in", near(f("Y8", "zoom"), min(64.0, f("Y7", "zoom") * 1.5)))
     add("AZERTY PC: '-' on the 6 zooms out", near(f("Y9", "zoom"), f("Y7", "zoom")))
+    add("AZERTY PC: 6 outside the map gives the ST the scancode of 6 ($07)", S["Y6DIGIT"]["stsc"] == "$07")
     add("QWERTY again: Q key gives $10", S["Y10"]["stsc"] == "$10")
+    add("F1–F10 reach the ST without a modifier",
+        all(S[f"STF{key}"]["stsc"] == f"${0x3A + key:02X}" for key in range(1, 11)))
     # Barre d'outils.
     add("click Cumulative / Recent", opt(S, "B1")["cum"] == 1 and opt(S, "B2")["cum"] == 0)
     for i, k in enumerate("RWXM"):

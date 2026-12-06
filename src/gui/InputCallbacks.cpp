@@ -133,26 +133,30 @@ void onKey(GLFWwindow*, int key, int scancode, int action, int mods) {
         else A.fullscreenToggleReq = !A.fullscreenToggleReq;
         return;
     }
-    if (key == GLFW_KEY_G && ctrlAlt) {
-        if (!A.kiosk) A.mouseCaptureToggleReq = true;
-        return;
+    // Les touches de fonction seules passent au ST. Retenir les raccourcis
+    // dès le callback pour recevoir aussi un appui bref entre deux trames.
+    if (ctrlAlt) {
+        switch (key) {
+            case GLFW_KEY_G:
+                if (!A.kiosk) A.mouseCaptureToggleReq = true;
+                return;
+            case GLFW_KEY_F: A.kioskSwitchReq = A.kiosk ? 2 : 1; return;
+            case GLFW_KEY_F5: A.saveStateReq = true; return;
+            case GLFW_KEY_F7: A.loadStateReq = true; return;
+            case GLFW_KEY_F9:
+                if (A.kiosk) { A.kioskMenuToggleReq = true; return; }
+                break;
+            case GLFW_KEY_F10:
+                if (A.kiosk) { A.kioskZoomToggleReq = true; return; }
+                break;
+        }
     }
-    if (key == GLFW_KEY_F && ctrlAlt) {
-        A.kioskSwitchReq = A.kiosk ? 2 : 1;
-        return;
-    }
-    // F5/F7 sont mémorisées dès le callback pour capter aussi un appui bref
-    // entre deux trames. F11 est réservé à la bascule du joystick clavier.
-    if (key == GLFW_KEY_F5) { A.saveStateReq = true; return; }
-    if (key == GLFW_KEY_F7) { A.loadStateReq = true; return; }
     if (key == GLFW_KEY_F11) return;
     // On ne cède le clavier à ImGui (saisie d'un champ) QUE hors capture souris :
     // souris capturée = l'utilisateur « est dans » le ST, les touches (espace
     // inclus) doivent toujours l'atteindre, jamais être avalées par un widget
     // resté focalisé (sinon le clavier ST « se déconnecte »).
     if (!A.mouseCaptured && ImGui::GetIO().WantCaptureKeyboard) return;
-    // F9/F10 ouvrent le menu ou règlent le zoom en mode borne.
-    if (A.kiosk && (key == GLFW_KEY_F9 || key == GLFW_KEY_F10)) return;
     // Émulation joystick clavier active : les touches du joystick (flèches + Alt droit,
     // cf. stjoy::kbdBit) pilotent la manette et NE sont PAS transmises au clavier ST (sinon
     // double effet) ; elles sont scrutées par trame dans la boucle (cf. stjoy::compose).

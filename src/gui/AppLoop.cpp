@@ -234,7 +234,7 @@ static void feedMouse(App& A) {
     }
 }
 
-// Entrées (3/5) : raccourcis scrutés (sortie kiosk, F10, F11).
+// Entrées (3/5) : raccourcis de sortie, de zoom et de joystick clavier.
 static void pollHotkeys(App& A) {
     Config& cfg = A.cfg;
     GLFWwindow* const window = A.window;
@@ -245,6 +245,7 @@ static void pollHotkeys(App& A) {
     //  · Ctrl+Shift+Q maintenu ~0,7 s : chord discret (évite les sorties accidentelles).
     // Le WM (Alt+F4 « normal », bouton fermer) reste actif aussi : on ne bloque
     // jamais glfwWindowShouldClose.
+    const bool zoomToggle = std::exchange(A.kioskZoomToggleReq, false);
     if (A.kiosk) {
         const bool alt = hostKeyDown(window, GLFW_KEY_LEFT_ALT) ||
                          hostKeyDown(window, GLFW_KEY_RIGHT_ALT);
@@ -260,15 +261,11 @@ static void pollHotkeys(App& A) {
         quitHold = (ctrl && shift && q) ? quitHold + 1 : 0;
         if (quitHold >= 35) glfwSetWindowShouldClose(window, GLFW_TRUE);   // ~0,7 s @ 50 Hz
 
-        // F10 (front montant) : (dés)active le zoom adaptatif → cadre complet fixe.
-        static bool f10Prev = false;
-        const bool f10 = hostKeyDown(window, GLFW_KEY_F10);
-        if (f10 && !f10Prev) {
+        if (zoomToggle) {
             A.autoZoom = !A.autoZoom;
             cfg.autoZoom = A.autoZoom;   // sinon un retour au bureau resauverait l'ANCIENNE valeur
             std::fprintf(stderr, "[kiosk] adaptive zoom %s\n", A.autoZoom ? "ON" : "OFF");
         }
-        f10Prev = f10;
     }
 
     // F11 (front montant) : bascule l'émulation joystick au clavier. Pratique
@@ -569,7 +566,7 @@ static void runDueFrames(App& A) {
     }
 }
 
-// Rechargement du slot de save-state (F7, menu Machine, page Emulation), avec la
+// Rechargement du slot de save-state (Ctrl+Alt+F7, menu Machine, page Emulation), avec la
 // RAISON d'un échec. Les trois sites affichaient « No state / failed » : depuis que
 // l'en-tête porte la clé, les ports et le FDC rapide (v60), un état se refuse pour bien
 // des raisons, et l'utilisateur ne pouvait pas savoir laquelle corriger.
@@ -581,7 +578,7 @@ static bool loadQuickState(App& A, const char* okText) {
     machine.lastStateError_.clear();
     bool ok = false;
     if (!fileExists(path)) {
-        A.stateMsg = "No saved state yet (F5 saves one)";
+        A.stateMsg = "No saved state yet (Ctrl+Alt+F5 saves one)";
     } else {
         ok = machine.loadStateFile(path);
         if (ok)                                    { A.stateMsg = okText; A.cancelKioskInject(); }
@@ -594,9 +591,9 @@ static bool loadQuickState(App& A, const char* okText) {
     return ok;
 }
 
-// Sauvegarde dans le slot (F5, menu Machine, page Emulation), avec la RAISON d'un
+// Sauvegarde dans le slot (Ctrl+Alt+F5, menu Machine, page Emulation), avec la RAISON d'un
 // échec — pendant de loadQuickState. Le menu et la page Configuration affichaient
-// « Save failed » nu (sans même remettre lastStateError à zéro), alors que F5 disait
+// « Save failed » nu (sans même remettre lastStateError à zéro), alors que le raccourci disait
 // déjà pourquoi l'état était refusé (blit en vol, invariant…) : un seul chemin.
 static bool saveQuickState(App& A, const char* okText) {
     Machine& machine = *A.machine;
@@ -612,10 +609,10 @@ static bool saveQuickState(App& A, const char* okText) {
     return ok;
 }
 
-// Save-state rapide F5/F7, à la frontière de trame.
+// Save-state rapide, à la frontière de trame.
 static void handleQuickState(App& A) {
     Machine& machine = *A.machine;
-    // Save-state rapide (F5 sauver / F7 charger) — slot fichier unique neost.state, à
+    // Save-state rapide (Ctrl+Alt+F5 pour sauver, Ctrl+Alt+F7 pour charger) — slot fichier unique neost.state, à
     // la frontière de trame. En kiosk la config est figée mais l'état de jeu, lui, se
     // sauve/charge (ce n'est pas la config). Fronts montants.
     {
@@ -623,11 +620,11 @@ static void handleQuickState(App& A) {
         // glfwGetKey ratait un appui bref posé/relâché entre deux tours).
         if (A.saveStateReq) {
             A.saveStateReq = false;
-            saveQuickState(A, "\xef\x83\x87 State saved (F5)");
+            saveQuickState(A, "\xef\x83\x87 State saved (Ctrl+Alt+F5)");
         }
         if (A.loadStateReq) {
             A.loadStateReq = false;
-            loadQuickState(A, "\xef\x80\x9e State restored (F7)");
+            loadQuickState(A, "\xef\x80\x9e State restored (Ctrl+Alt+F7)");
         }
         if (A.rewindReq) {
             A.rewindReq = false;
@@ -710,7 +707,7 @@ static void drawMenuBar(App& A, Frame& F) {
     const bool& color = F.color;
     // --- Menu (haut) -----------------------------------------------------
     // Court par construction : la barre de menus ne contient que ce qu'on fait EN
-    // JOUANT. Tout ce qui se RÈGLE vit dans la fenêtre Configuration (F10).
+    // JOUANT. Tout ce qui se RÈGLE vit dans la fenêtre Configuration.
     float menuH = 0.0f;
     if (ImGui::BeginMainMenuBar()) {
         menuH = ImGui::GetWindowSize().y;
@@ -754,9 +751,9 @@ static void drawMenuBar(App& A, Frame& F) {
                 A.showCfg = true; A.cfgPage = kCfgProfiles;
             }
             ImGui::Separator();
-            if (ImGui::MenuItem(ICON_FA_SAVE " Save state", "F5"))
+            if (ImGui::MenuItem(ICON_FA_SAVE " Save state", "Ctrl+Alt+F5"))
                 saveQuickState(A, "\xef\x83\x87 State saved");
-            if (ImGui::MenuItem(ICON_FA_FOLDER_OPEN " Load state", "F7"))
+            if (ImGui::MenuItem(ICON_FA_FOLDER_OPEN " Load state", "Ctrl+Alt+F7"))
                 loadQuickState(A, "\xef\x80\x9e State restored");
             if (ImGui::MenuItem(ICON_FA_REDO " Rewind", "Ctrl+Alt+R", false, A.rewind.count() > 0))
                 A.rewindReq = true;
@@ -781,7 +778,7 @@ static void drawMenuBar(App& A, Frame& F) {
             // Même cadrage adaptatif que la borne : l'écran cale sa zone de contenu
             // sur la hauteur disponible, les bordures inutilisées sortent du cadre,
             // et une ouverture de bordure (démo overscan) rend le cadre entier.
-            // Décoché = cadre complet fixe. En kiosk, F10 bascule la même chose.
+            // Décoché = cadre complet fixe. En borne, Ctrl+Alt+F10 bascule la même chose.
             if (ImGui::MenuItem(ICON_FA_EXPAND " Auto zoom (adaptive framing)",
                                 nullptr, &A.autoZoom)) {
                 cfg.autoZoom = A.autoZoom; saveConfig(A, exeDir, cfg, &machine);
@@ -820,16 +817,16 @@ static void drawMenuBar(App& A, Frame& F) {
             ImGui::EndMenu();
         }
         if (ImGui::BeginMenu("Help")) {
-            // Les raccourcis étaient jusqu'ici invisibles (F5/F7/F11/F12 ne
-            // figuraient nulle part sauf dans le code).
             ImGui::TextDisabled("Keyboard shortcuts");
             ImGui::Separator();
             struct Key { const char* k; const char* w; };
             static const Key keys[] = {
-                { "F5",  "save the machine state" },
-                { "F7",  "reload the state" },
+                { "Ctrl+Alt+F5",  "save the machine state" },
+                { "Ctrl+Alt+F7",  "reload the state" },
                 { "Alt+Enter", "resume Atari from kiosk menu; otherwise toggle full screen" },
                 { "Ctrl+Alt+F", "toggle kiosk mode" },
+                { "Ctrl+Alt+F9", "kiosk: open or close the game menu" },
+                { "Ctrl+Alt+F10", "kiosk: toggle adaptive zoom" },
                 { "F11", "keyboard joystick emulation" },
                 // F12 n'a JAMAIS eu de handler bureau (historique vérifié) : il
                 // n'existe qu'en kiosque — documenter la réalité, pas l'intention.
@@ -1568,7 +1565,7 @@ static void consumeProfileRequests(App& A, Frame& F) {
         // On fige les réglages EN VIGUEUR, pas les champs « en attente » : un
         // profil décrit une machine qui tourne, pas un formulaire à moitié rempli.
         // Realignement préalable sur les globals d'interface — plusieurs chemins
-        // les changent sans repasser par saveConfig (F10 en borne, panneau CRT,
+        // les changent sans repasser par saveConfig (Ctrl+Alt+F10 en borne, panneau CRT,
         // fenêtre Joysticks), et le profil hériterait sinon de valeurs périmées.
         cfg.autoZoom = A.autoZoom;
         cfg.crt      = A.crtOn; cfg.crtParams = A.crtParams;
@@ -2100,13 +2097,13 @@ static void runKioskMenu(App& A, Frame& F) {
         }
         return false;
     };
-    // Ouvrir / fermer : START manette ou F9 clavier (front montant). La liste
+    // Ouvrir / fermer : START manette ou Ctrl+Alt+F9. La liste
     // est triée par PROXIMITÉ au disque courant → les phases B/C/D du jeu en
     // cours arrivent en tête, et la sélection démarre sur le disque monté.
     static bool pOpen = false;
-    const bool openNow = padBtn(GLFW_GAMEPAD_BUTTON_START) ||
-                         hostKeyDown(window, GLFW_KEY_F9);
-    if (openNow && !pOpen) {
+    const bool openNow = padBtn(GLFW_GAMEPAD_BUTTON_START);
+    const bool menuToggle = std::exchange(A.kioskMenuToggleReq, false);
+    if (menuToggle || (openNow && !pOpen)) {
         A.kioskDiskMenu = !A.kioskDiskMenu;
         A.kioskPage = KIOSK_PAGE_LIST;   // ré-ouverture : toujours sur la liste
         A.kioskZone = KIOSK_ZONE_LIST;   // focus par défaut : menu des jeux
@@ -2328,7 +2325,7 @@ static void drawOverlays(App& A, Frame& F) {
         ImGui::End();
     }
 
-    // Overlay transitoire du save-state rapide (F5/F7) — coin bas-gauche, ~2,4 s.
+    // Overlay transitoire du save-state rapide — coin bas-gauche, ~2,4 s.
     if (A.stateMsgFrames > 0) {
         --A.stateMsgFrames;
         const ImGuiIO& io = ImGui::GetIO();
@@ -3037,7 +3034,7 @@ void appLoop(App& A) {
         // GUI → kiosk → GUI rendrait toutes les fenêtres flottantes.
         if (A.kiosk || A.fullscreen) renderDockSpace(A, false);
 
-        // --- Kiosk : menu in-game (START manette ou F9), jeu en PAUSE ------------
+        // --- Kiosk : menu in-game (START manette ou Ctrl+Alt+F9), jeu en PAUSE ------------
         // Modèle « vraie machine » : (A) INSÈRE la disquette choisie SANS jamais
         // rebooter (le jeu en cours continue) ; (X) REDÉMARRE la machine (bouton
         // reset) → reboot sur la disquette insérée ; (Y) quitte avec confirmation.

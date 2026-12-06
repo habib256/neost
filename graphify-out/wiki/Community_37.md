@@ -1,15 +1,15 @@
 # Community 37
 
-> 92 nodes
+> 84 nodes
 
 ## Key Concepts
 
 - **Blitter** (64 connections) — `src/core/Blitter.hpp`
+- **Blitter.cpp** (31 connections) — `src/core/Blitter.cpp`
 - **Refermés** (14 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.billCycles()** (13 connections) — `src/core/Blitter.hpp`
+- **.reset()** (13 connections) — `src/core/Blitter.hpp`
 - **8. Blitter (blitter.c)** (11 connections) — `docs/HATARI_MAPPING.md`
-- **.stealBusCycles()** (10 connections) — `src/core/Bus.hpp`
-- **.billDmaCycles()** (10 connections) — `src/io/Fdc.hpp`
 - **.readWord()** (9 connections) — `src/core/Blitter.hpp`
 - **.write8()** (9 connections) — `src/core/Blitter.hpp`
 - **.writeWord()** (9 connections) — `src/core/Blitter.hpp`
@@ -25,34 +25,32 @@
 - **.write16()** (7 connections) — `src/core/Blitter.hpp`
 - **.write32()** (7 connections) — `src/core/Blitter.hpp`
 - **.copyToOperand()** (7 connections) — `tests/blitter_rmw_logic.cpp`
-- **12. CPU 68000 et intégration — `Cpu68k.cpp`, `extern/moira` ↔ `cpu/newcpu.c`, `gencpu.c`, `hatari-glue.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.serialize()** (7 connections) — `src/core/Blitter.hpp`
 - **.runSlice()** (6 connections) — `src/core/Blitter.hpp`
 - **.writeRegisters()** (6 connections) — `src/core/Blitter.hpp`
 - **.configureCopy()** (6 connections) — `tests/blitter_rmw_logic.cpp`
-- *... and 67 more nodes in this community*
+- *... and 59 more nodes in this community*
 
 ## Relationships
 
-- [Community 452](Community_452.md) (26 shared connections)
-- [Community 27](Community_27.md) (14 shared connections)
-- [Community 39](Community_39.md) (9 shared connections)
-- [Community 230](Community_230.md) (8 shared connections)
-- [Community 88](Community_88.md) (8 shared connections)
-- [Community 234](Community_234.md) (6 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
+- [Community 27](Community_27.md) (11 shared connections)
+- [Community 115](Community_115.md) (10 shared connections)
+- [Community 41](Community_41.md) (10 shared connections)
+- [Community 605](Community_605.md) (9 shared connections)
+- [Community 6](Community_6.md) (8 shared connections)
+- [Community 230](Community_230.md) (6 shared connections)
 - [Community 12](Community_12.md) (4 shared connections)
-- [Community 115](Community_115.md) (4 shared connections)
-- [Community 116](Community_116.md) (3 shared connections)
+- [Community 116](Community_116.md) (4 shared connections)
 - [Community 10](Community_10.md) (3 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 39](Community_39.md) (3 shared connections)
+- [Community 374](Community_374.md) (3 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/FX68K_BENCH.md`
 - `docs/HATARI_DIVERGENCES.md`
 - `docs/HATARI_MAPPING.md`
-- `docs/HYPOTHESES_ST.md`
 - `docs/IMPLEMENTED.md`
 - `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
 - `src/core/Blitter.cpp`
@@ -60,14 +58,13 @@
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
 - `src/core/Scheduler.hpp`
-- `src/io/Fdc.hpp`
 - `src/io/Mfp.hpp`
 - `tests/blitter_rmw_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 142 (51%)
-- INFERRED: 137 (49%)
+- EXTRACTED: 136 (51%)
+- INFERRED: 129 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

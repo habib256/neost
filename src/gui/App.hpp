@@ -94,10 +94,12 @@ struct App {
     //   0 = rien à faire · 1 = passer en kiosk · 2 = revenir au GUI.
     int  kioskSwitchReq = 0;
     bool resumeAtariReq = false;           // Alt+Entrée ferme d'abord le menu borne
+    bool kioskMenuToggleReq = false;       // Ctrl+Alt+F9
+    bool kioskZoomToggleReq = false;       // Ctrl+Alt+F10
 
-    // ─── Save-state rapide (F5 / F7) ─────────────────────────────────────────
-    bool saveStateReq = false;             // F5 latché dans onKey (cf. Alt+Entrée)
-    bool loadStateReq = false;             // F7 latché dans onKey
+    // ─── Save-state rapide (Ctrl+Alt+F5 / Ctrl+Alt+F7) ───────────────────────────
+    bool saveStateReq = false;
+    bool loadStateReq = false;
     bool rewindReq = false;                // Ctrl+Alt+R latché dans onKey
     long rewindAt = 0;                     // --rewind-at N : la requête, à la trame N (harnais)
     Rewind rewind;                         // anneau du retour arrière (cf. core/Rewind.hpp)
@@ -111,8 +113,7 @@ struct App {
     // défaut. S'applique aux DEUX modes — plein écran kiosk (viewport GL) et fenêtre
     // « Atari ST Screen » du bureau (UV de l'image) — pour que le bureau présente le
     // même cadrage que la borne. OFF = cadre complet fixe (pillarbox, rien ne déborde).
-    // Bascule : F10 en kiosk (où les touches ne vont pas au ST), menu Résolution au
-    // bureau (F10 y est une touche du ST, on ne la confisque pas).
+    // Bascule : Ctrl+Alt+F10 en borne, menu Résolution au bureau.
     bool autoZoom = true;
 
     // ─── Sensibilité de la souris ÉMULÉE ─────────────────────────────────────
@@ -127,7 +128,7 @@ struct App {
     // portent que les boutons).
     float mouseSpeed = 1.0f;
 
-    // ─── Menu borne plein écran (START manette ou F9) ────────────────────────
+    // ─── Menu borne plein écran (START manette ou Ctrl+Alt+F9) ─────────────────
     // Le jeu est MIS EN PAUSE tant que le menu est ouvert (cf. boucle d'émulation).
     // Modèle « comme une vraie machine » :
     //   · INSÉRER une disquette (A) = on échange le contenu du lecteur — JAMAIS de

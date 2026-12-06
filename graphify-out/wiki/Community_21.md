@@ -1,11 +1,10 @@
 # Community 21
 
-> 106 nodes
+> 105 nodes
 
 ## Key Concepts
 
 - **Config** (126 connections) — `src/gui/AppConfig.hpp`
-- **array** (1 connections)
 - **time_t** (1 connections)
 - **acsi** (1 connections) — `src/gui/AppConfig.hpp`
 - **audioLatencyMs** (1 connections) — `src/gui/AppConfig.hpp`
@@ -29,17 +28,20 @@
 - **falconMonitor** (1 connections) — `src/gui/AppConfig.hpp`
 - **falconNvram** (1 connections) — `src/gui/AppConfig.hpp`
 - **falconOutput** (1 connections) — `src/gui/AppConfig.hpp`
-- *... and 81 more nodes in this community*
+- **fastfdc** (1 connections) — `src/gui/AppConfig.hpp`
+- *... and 80 more nodes in this community*
 
 ## Relationships
 
-- [Community 122](Community_122.md) (9 shared connections)
-- [Community 485](Community_485.md) (4 shared connections)
-- [Community 214](Community_214.md) (3 shared connections)
+- [Community 122](Community_122.md) (8 shared connections)
+- [Community 178](Community_178.md) (5 shared connections)
+- [Community 234](Community_234.md) (2 shared connections)
+- [Community 330](Community_330.md) (1 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 155](Community_155.md) (1 shared connections)
+- [Community 43](Community_43.md) (1 shared connections)
 - [Community 11](Community_11.md) (1 shared connections)
 - [Community 150](Community_150.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 - [Community 129](Community_129.md) (1 shared connections)
 
 ## Source Files

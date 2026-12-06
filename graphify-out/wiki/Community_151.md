@@ -1,6 +1,6 @@
 # Community 151
 
-> 128 nodes
+> 133 nodes
 
 ## Key Concepts
 
@@ -24,31 +24,32 @@
 - **main()** (10 connections) — `tools/run_megaste_blitter_checks.py`
 - **capture()** (10 connections) — `tools/run_timing_oracle.py`
 - **parse_hatari()** (10 connections) — `tools/trace_diff.py`
+- **audit_tos_patches.py** (10 connections) — `tools/audit_tos_patches.py`
 - **compare()** (9 connections) — `tools/run_timing_oracle.py`
 - **main()** (9 connections) — `tools/trace_diff.py`
 - **report_periods()** (9 connections) — `tools/trace_diff.py`
 - **main()** (8 connections) — `tools/analyze_megaste_blitter_gap.py`
-- **identity()** (8 connections) — `tools/run_timing_oracle.py`
-- *... and 103 more nodes in this community*
+- *... and 108 more nodes in this community*
 
 ## Relationships
 
-- [Community 26](Community_26.md) (38 shared connections)
-- [Community 204](Community_204.md) (20 shared connections)
-- [Community 32](Community_32.md) (18 shared connections)
-- [Community 3](Community_3.md) (14 shared connections)
-- [Community 359](Community_359.md) (14 shared connections)
-- [Community 247](Community_247.md) (9 shared connections)
-- [Community 70](Community_70.md) (8 shared connections)
-- [Community 372](Community_372.md) (8 shared connections)
-- [Community 18](Community_18.md) (8 shared connections)
-- [Community 61](Community_61.md) (5 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
-- [Community 191](Community_191.md) (2 shared connections)
+- [Community 32](Community_32.md) (34 shared connections)
+- [Community 18](Community_18.md) (22 shared connections)
+- [Community 26](Community_26.md) (22 shared connections)
+- [Community 204](Community_204.md) (19 shared connections)
+- [Community 24](Community_24.md) (16 shared connections)
+- [Community 372](Community_372.md) (9 shared connections)
+- [Community 3](Community_3.md) (8 shared connections)
+- [Community 36](Community_36.md) (8 shared connections)
+- [Community 44](Community_44.md) (6 shared connections)
+- [Community 8](Community_8.md) (3 shared connections)
+- [Community 247](Community_247.md) (3 shared connections)
+- [Community 147](Community_147.md) (2 shared connections)
 
 ## Source Files
 
 - `tools/analyze_megaste_blitter_gap.py`
+- `tools/audit_tos_patches.py`
 - `tools/make_timing_probe.py`
 - `tools/run_hwtst_loop.py`
 - `tools/run_megaste_blitter_checks.py`
@@ -61,7 +62,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 399 (100%)
+- EXTRACTED: 414 (100%)
 - INFERRED: 2 (0%)
 - AMBIGUOUS: 0 (0%)
 

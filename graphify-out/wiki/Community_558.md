@@ -1,26 +1,30 @@
 # Community 558
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **retro_sensor_interface** (5 connections) — `src/libretro/libretro.h`
-- **retro_sensor_get_input_t** (1 connections)
-- **retro_set_sensor_state_t** (1 connections)
-- **get_sensor_input** (1 connections) — `src/libretro/libretro.h`
-- **set_sensor_state** (1 connections) — `src/libretro/libretro.h`
+- **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **Bus** (1 connections)
+- **Cpu68k** (1 connections)
+- **GemdosHd** (1 connections)
+- **bus** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **cpu** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **gemdos** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **intercepted** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 230](Community_230.md) (3 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tests/gemdos_directory_entries_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -285,7 +285,7 @@ void saveConfig(App& A, const std::string& exeDir, Config& c, Machine* machine, 
     // MODE BORNE : la configuration est FIGÉE, et `force` ne lève ce gel que pour deux
     // réglages d'exploitation — les dossiers ROM et l'affectation des manettes. Mais
     // `force` réécrivait TOUT le fichier depuis la structure en mémoire, or celle-ci a
-    // été salie entre-temps (F10 pose cfg.autoZoom sans passer par ici, et un aller-retour
+    // été salie entre-temps (Ctrl+Alt+F10 pose cfg.autoZoom sans passer par ici, et un aller-retour
     // par le bureau rend tous les menus atteignables). La borne repartait donc avec les
     // réglages du dernier visiteur — exactement l'invariant que le gel doit garantir.
     // On repart donc de l'image PRISTINE lue au démarrage, en n'y reportant que les deux

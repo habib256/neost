@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **ConfigPage** (17 connections) — `src/gui/ConfigWindow.hpp`
+- **ConfigPage** (16 connections) — `src/gui/ConfigWindow.hpp`
 - **kCfgCart** (1 connections) — `src/gui/ConfigWindow.hpp`
 - **kCfgCount** (1 connections) — `src/gui/ConfigWindow.hpp`
 - **kCfgDongle** (1 connections) — `src/gui/ConfigWindow.hpp`
@@ -23,7 +23,7 @@
 
 ## Relationships
 
-- [Community 129](Community_129.md) (2 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
 
 ## Source Files
 
@@ -31,7 +31,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

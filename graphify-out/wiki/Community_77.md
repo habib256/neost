@@ -1,11 +1,12 @@
 # Community 77
 
-> 105 nodes
+> 107 nodes
 
 ## Key Concepts
 
 - **Dsp56001.cpp** (102 connections) — `src/io/Dsp56001.cpp`
 - **.dsp_set_interrupt()** (21 connections) — `src/io/Dsp56001Core.hpp`
+- **DspSsiLink** (9 connections) — `src/io/Dsp56001.hpp`
 - **Dsp56001::Core::dsp_reset()** (8 connections) — `src/io/Dsp56001Ops.cpp`
 - **Dsp56001::Core::hardwareReset()** (8 connections) — `src/io/Dsp56001.cpp`
 - **Dsp56001::Core::ssiIntRun()** (8 connections) — `src/io/Dsp56001.cpp`
@@ -28,23 +29,22 @@
 - **.omrChanged()** (4 connections) — `src/io/Dsp56001Core.hpp`
 - **.ssiIntSchedule()** (4 connections) — `src/io/Dsp56001Core.hpp`
 - **.ssiResetFlags()** (4 connections) — `src/io/Dsp56001Core.hpp`
-- **Dsp56001::Core::dsp_core_dsp2host()** (4 connections) — `src/io/Dsp56001.cpp`
-- *... and 80 more nodes in this community*
+- *... and 82 more nodes in this community*
 
 ## Relationships
 
-- [Community 31](Community_31.md) (84 shared connections)
-- [Community 289](Community_289.md) (9 shared connections)
-- [Community 163](Community_163.md) (9 shared connections)
+- [Community 31](Community_31.md) (85 shared connections)
 - [Community 33](Community_33.md) (8 shared connections)
-- [Community 452](Community_452.md) (7 shared connections)
+- [Community 289](Community_289.md) (6 shared connections)
 - [Community 119](Community_119.md) (6 shared connections)
-- [Community 74](Community_74.md) (6 shared connections)
+- [Community 163](Community_163.md) (5 shared connections)
+- [Community 74](Community_74.md) (5 shared connections)
+- [Community 170](Community_170.md) (5 shared connections)
+- [Community 605](Community_605.md) (4 shared connections)
 - [Community 386](Community_386.md) (4 shared connections)
-- [Community 129](Community_129.md) (4 shared connections)
-- [Community 298](Community_298.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 421](Community_421.md) (1 shared connections)
+- [Community 374](Community_374.md) (4 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
 
 ## Source Files
 
@@ -55,7 +55,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 285 (98%)
+- EXTRACTED: 292 (98%)
 - INFERRED: 7 (2%)
 - AMBIGUOUS: 0 (0%)
 

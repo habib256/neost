@@ -1,50 +1,54 @@
 # Community 79
 
-> 25 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **Rig** (26 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.reg()** (6 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.select()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.pending()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **live** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **pulses** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.checkArea()** (19 connections) — `src/io/GemdosHd.hpp`
+- **ProcPaths** (11 connections) — `src/io/GemdosHd.hpp`
+- **.readLong()** (11 connections) — `src/io/GemdosHd.hpp`
+- **.ensureEntry()** (10 connections) — `src/io/GemdosHd.hpp`
+- **.chainEntry()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.currentBasepage()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.procEntry()** (7 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::reapDead()** (7 connections) — `src/io/GemdosHd.cpp`
+- **ForcedHandle** (6 connections) — `src/io/GemdosHd.hpp`
+- **.effectiveState()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.freezeChildren()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.readByte()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.setCurrentPath()** (6 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::currentDrive()** (6 connections) — `src/io/GemdosHd.cpp`
+- **.backingHandle()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.currentPath()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.getString()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.openByOther()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.setForcedHandle()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.readWord()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeByte()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeLong()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeWord()** (4 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::currentBasepage()** (4 connections) — `src/io/GemdosHd.cpp`
+- **.getValidFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 39](Community_39.md) (6 shared connections)
-- [Community 435](Community_435.md) (5 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 47](Community_47.md) (29 shared connections)
+- [Community 17](Community_17.md) (27 shared connections)
+- [Community 230](Community_230.md) (6 shared connections)
+- [Community 644](Community_644.md) (3 shared connections)
+- [Community 123](Community_123.md) (1 shared connections)
+- [Community 314](Community_314.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_force_interrupt_logic.cpp`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (76%)
-- INFERRED: 11 (24%)
+- EXTRACTED: 79 (65%)
+- INFERRED: 43 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

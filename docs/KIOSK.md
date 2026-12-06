@@ -51,16 +51,16 @@ TT (320 × 480, 640 × 480, couleurs vraies, 1280 × 960 en monochrome) avec la 
 du bureau (≤ 480 px de large ou ≤ 300 lignes : pixels doublés). Le zoom adaptatif y montre
 le tampon entier, bordures comprises (`core/Framing.cpp` : trame native du VIDEL ou du TT).
 
-## Zoom adaptatif (défaut, bascule F10)
+## Zoom adaptatif (défaut, bascule Ctrl+Alt+F10)
 
 La **zone active** (l'écran ST « de base », hors bandes overscan) est calée sur la
 hauteur en gardant le ratio pixel : un jeu normal remplit l'écran autant qu'une démo,
 sans être rapetissé par des bordures unies qu'il n'exploite pas (barres noires
 latérales seulement). Dès qu'une démo **ouvre les bordures** (overscan — Enchanted
 Land, Lethal Xcess…), la Glue le signale et NeoST montre le **buffer entier**
-(hystérésis anti-clignotement). `F10` fige au contraire le cadre complet en permanence.
+(hystérésis anti-clignotement). `Ctrl+Alt+F10` fige au contraire le cadre complet en permanence.
 
-## Menu in-game (START manette, ou F9)
+## Menu in-game (START manette, ou Ctrl+Alt+F9)
 
 Plein écran, **jeu en pause**. Libellés en anglais. Deux colonnes qu'on bascule
 gauche/droite :
@@ -125,13 +125,13 @@ et la borne se figerait plusieurs minutes à chaque ouverture du menu.
 | Touche / bouton | Action |
 |-----------------|--------|
 | Flèches / Alt-Option droit | Joystick émulé (direction / feu) |
-| **F9** / START | Ouvre/ferme le menu in-game (jeu en pause) |
+| **Ctrl+Alt+F9** / START | Ouvre/ferme le menu in-game (jeu en pause) |
 | **F12** / SELECT | Ouvre/ferme le bandeau Clavier & souris |
 | **L1 / R1** (Page↑/↓) | Défilement rapide par page dans la liste des jeux |
-| **F5** / **F7** | Sauver / charger l'état (slot `neost.state`) |
+| **Ctrl+Alt+F5** / **Ctrl+Alt+F7** | Sauver / charger l'état (slot `neost.state`) |
 | **Alt+Entrée** | Ferme le menu borne et reprend l'Atari ; hors menu, bascule plein écran ⇄ fenêtre |
 | **Ctrl+Alt+F** | Bascule borne ⇄ bureau |
-| **F10** | (dés)active le zoom adaptatif |
+| **Ctrl+Alt+F10** | (dés)active le zoom adaptatif |
 | **F11** | (dés)active l'émulation joystick clavier |
 | A·B / Entrée·Échap | Valider / revenir |
 | **Alt+F4** | Quitter la borne (immédiat) |

@@ -1,26 +1,29 @@
 # Community 502
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **retro_hw_render_context_negotiation_interface_type** (5 connections) — `src/libretro/libretro.h`
-- **RETRO_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_D3D11** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_D3D12** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_VULKAN** (1 connections) — `src/libretro/libretro.h`
+- **ActionDef** (8 connections) — `src/libretro/InputMap.cpp`
+- **act** (1 connections) — `src/libretro/InputMap.cpp`
+- **arg** (1 connections) — `src/libretro/InputMap.cpp`
+- **en** (1 connections) — `src/libretro/InputMap.cpp`
+- **fr** (1 connections) — `src/libretro/InputMap.cpp`
+- **value** (1 connections) — `src/libretro/InputMap.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 538](Community_538.md) (1 shared connections)
+- [Community 529](Community_529.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/libretro/InputMap.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

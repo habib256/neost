@@ -1,12 +1,11 @@
 # Community 396
 
-> 77 nodes
+> 71 nodes
 
 ## Key Concepts
 
 - **VideoGlue** (69 connections) — `src/core/Shifter.hpp`
 - **A32 clos : le Shifter en trois classes (2026-11-11)** (13 connections) — `CHANGELOG.md`
-- **Hypothèses ST dans le code — ce que le TT et le Falcon remettent en cause** (10 connections) — `docs/HYPOTHESES_ST.md`
 - **VideoGlue::replayGlue()** (7 connections) — `src/core/VideoGlue.cpp`
 - **.updateGlueState()** (6 connections) — `src/core/Shifter.hpp`
 - **VideoGlue::liveGlueCatchUp()** (6 connections) — `src/core/VideoGlue.cpp`
@@ -15,8 +14,6 @@
 - **.liveGlueCatchUp()** (4 connections) — `src/core/Shifter.hpp`
 - **.startHBL()** (4 connections) — `src/core/Shifter.hpp`
 - **glueLineLenFor()** (4 connections) — `src/core/VideoGlue.cpp`
-- **5. Vidéo, par classe** (4 connections) — `docs/HYPOTHESES_ST.md`
-- **.detectPhaseScroll()** (3 connections) — `src/core/Shifter.hpp`
 - **.replayGlue()** (3 connections) — `src/core/Shifter.hpp`
 - **VideoGlue::updateGlueRes()** (3 connections) — `src/core/VideoGlue.cpp`
 - **.updateLiveStartHBL()** (2 connections) — `src/core/Shifter.hpp`
@@ -27,37 +24,39 @@
 - **lineGeom** (2 connections) — `src/core/Shifter.hpp`
 - **V3 est CLOS : l'attribution de ligne à la grille réelle devient le défaut — et le verrou ne faisait rien (2026-09-01)** (2 connections) — `CHANGELOG.md`
 - **Comment** (2 connections) — `docs/GLUE_SWEEP.md`
-- **Chiffrage** (2 connections) — `docs/HYPOTHESES_ST.md`
 - **.liveLineDisplayed()** (1 connections) — `src/core/Shifter.hpp`
-- *... and 52 more nodes in this community*
+- **size_t** (1 connections)
+- **benchLineStarts** (1 connections) — `src/core/Shifter.hpp`
+- **benchStarts** (1 connections) — `src/core/Shifter.hpp`
+- **blankLines** (1 connections) — `src/core/Shifter.hpp`
+- *... and 46 more nodes in this community*
 
 ## Relationships
 
-- [Community 452](Community_452.md) (6 shared connections)
-- [Community 399](Community_399.md) (5 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
+- [Community 374](Community_374.md) (5 shared connections)
+- [Community 212](Community_212.md) (4 shared connections)
 - [Community 5](Community_5.md) (3 shared connections)
 - [Community 193](Community_193.md) (3 shared connections)
+- [Community 605](Community_605.md) (2 shared connections)
 - [Community 321](Community_321.md) (2 shared connections)
 - [Community 546](Community_546.md) (2 shared connections)
+- [Community 399](Community_399.md) (2 shared connections)
+- [Community 138](Community_138.md) (2 shared connections)
 - [Community 62](Community_62.md) (2 shared connections)
 - [Community 130](Community_130.md) (2 shared connections)
-- [Community 219](Community_219.md) (2 shared connections)
-- [Community 232](Community_232.md) (2 shared connections)
-- [Community 644](Community_644.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/GLUE_SWEEP.md`
-- `docs/HYPOTHESES_ST.md`
 - `src/core/Shifter.hpp`
 - `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 92 (72%)
-- INFERRED: 36 (28%)
+- EXTRACTED: 83 (72%)
+- INFERRED: 32 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

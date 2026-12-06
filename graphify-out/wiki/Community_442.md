@@ -1,46 +1,33 @@
 # Community 442
 
-> 22 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Profile** (16 connections) — `src/libretro/InputMap.cpp`
-- **string** (13 connections)
-- **parseProfiles()** (10 connections) — `src/libretro/InputMap.cpp`
-- **selectProfile()** (6 connections) — `src/libretro/InputMap.cpp`
-- **Dev** (6 connections)
-- **vector** (5 connections)
-- **devFromName()** (4 connections) — `src/libretro/InputMap.cpp`
-- **normalizeName()** (4 connections) — `src/libretro/InputMap.cpp`
-- **crc32File()** (3 connections) — `src/libretro/InputMap.cpp`
-- **loadProfiles()** (3 connections) — `src/libretro/InputMap.cpp`
-- **stemOf()** (3 connections) — `src/libretro/InputMap.cpp`
-- **trim()** (3 connections) — `src/libretro/InputMap.cpp`
-- **validOn()** (3 connections) — `src/libretro/InputMap.cpp`
-- **profileTitle()** (2 connections) — `src/libretro/InputMap.cpp`
-- **binds** (1 connections) — `src/libretro/InputMap.cpp`
-- **crcs** (1 connections) — `src/libretro/InputMap.cpp`
-- **device** (1 connections) — `src/libretro/InputMap.cpp`
-- **hasDevice** (1 connections) — `src/libretro/InputMap.cpp`
-- **labels** (1 connections) — `src/libretro/InputMap.cpp`
-- **names** (1 connections) — `src/libretro/InputMap.cpp`
-- **ports** (1 connections) — `src/libretro/InputMap.cpp`
-- **title** (1 connections) — `src/libretro/InputMap.cpp`
+- **run()** (10 connections) — `tests/blitter_share_gap_logic.cpp`
+- **Slice** (5 connections) — `tests/blitter_share_gap_logic.cpp`
+- **testBlitterShareGap()** (3 connections) — `tests/blitter_share_gap_logic.cpp`
+- **vector** (1 connections)
+- **accesses** (1 connections) — `tests/blitter_share_gap_logic.cpp`
+- **last** (1 connections) — `tests/blitter_share_gap_logic.cpp`
+- **start** (1 connections) — `tests/blitter_share_gap_logic.cpp`
 
 ## Relationships
 
-- [Community 425](Community_425.md) (17 shared connections)
-- [Community 596](Community_596.md) (5 shared connections)
-- [Community 616](Community_616.md) (1 shared connections)
+- [Community 605](Community_605.md) (3 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/InputMap.cpp`
+- `tests/blitter_share_gap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 56 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (67%)
+- INFERRED: 5 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---
