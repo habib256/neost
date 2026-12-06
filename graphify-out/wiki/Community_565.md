@@ -1,28 +1,26 @@
 # Community 565
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Abort** (3 connections) — `src/core/EmuFiber.hpp`
-- **Blit HOG : la trame continue, l'hôte reprend la main (2026-11-11)** (3 connections) — `CHANGELOG.md`
+- **Checks** (4 connections) — `tests/selftest_scc.cpp`
+- **.equal()** (1 connections) — `tests/selftest_scc.cpp`
+- **failed** (1 connections) — `tests/selftest_scc.cpp`
+- **passed** (1 connections) — `tests/selftest_scc.cpp`
 
 ## Relationships
 
-- [Community 59](Community_59.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/EmuFiber.hpp`
+- `tests/selftest_scc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (40%)
-- INFERRED: 3 (60%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

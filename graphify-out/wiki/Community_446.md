@@ -1,31 +1,30 @@
 # Community 446
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Meta** (10 connections) — `src/io/GemdosContent.hpp`
-- **.operator==()** (1 connections) — `src/io/GemdosContent.hpp`
-- **ctime** (1 connections) — `src/io/GemdosContent.hpp`
-- **dev** (1 connections) — `src/io/GemdosContent.hpp`
-- **ino** (1 connections) — `src/io/GemdosContent.hpp`
-- **mtime** (1 connections) — `src/io/GemdosContent.hpp`
-- **ok** (1 connections) — `src/io/GemdosContent.hpp`
-- **size** (1 connections) — `src/io/GemdosContent.hpp`
+- **Disk** (13 connections) — `src/libretro/neost_libretro.cpp`
+- **cd** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mountedPath** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **noFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **path** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **unpacked** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 241](Community_241.md) (1 shared connections)
-- [Community 242](Community_242.md) (1 shared connections)
-- [Community 273](Community_273.md) (1 shared connections)
+- [Community 206](Community_206.md) (5 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

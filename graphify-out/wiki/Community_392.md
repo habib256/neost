@@ -1,11 +1,17 @@
 # Community 392
 
-> 20 nodes
+> 33 nodes
 
 ## Key Concepts
 
 - **Dev** (23 connections) — `src/io/Acsi.hpp`
+- **OverlayState** (12 connections) — `src/io/Acsi.hpp`
+- **DiskBase** (5 connections) — `src/io/Acsi.hpp`
+- **.rememberBases()** (4 connections) — `src/io/Acsi.hpp`
+- **vector** (4 connections)
+- **BasePtr** (4 connections)
 - **string** (2 connections)
+- **Overlay** (2 connections)
 - **map** (1 connections)
 - **base** (1 connections) — `src/io/Acsi.hpp`
 - **blockSize** (1 connections) — `src/io/Acsi.hpp`
@@ -23,12 +29,14 @@
 - **scsiVersion** (1 connections) — `src/io/Acsi.hpp`
 - **setLastBlockAddr** (1 connections) — `src/io/Acsi.hpp`
 - **standalone** (1 connections) — `src/io/Acsi.hpp`
-- **FILE** (1 connections)
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 103](Community_103.md) (4 shared connections)
+- [Community 103](Community_103.md) (10 shared connections)
 - [Community 116](Community_116.md) (1 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
@@ -36,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 24 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 46 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

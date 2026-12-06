@@ -1,44 +1,35 @@
 # Community 281
 
-> 17 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Dsp56001::Core::write_memory()** (13 connections) — `src/io/Dsp56001.cpp`
-- **Dsp56001::Core::read_memory()** (8 connections) — `src/io/Dsp56001.cpp`
-- **Dsp56001::Core::sciIrq()** (4 connections) — `src/io/Dsp56001Sci.cpp`
-- **.dsp_set_interrupt_mask()** (3 connections) — `src/io/Dsp56001Core.hpp`
-- **.ssiClearSeqAccess()** (3 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_hostport_dspread()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_hostport_dspwrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_setPortCDataRegister()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_ssi_readRX()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_ssi_writeTSR()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_ssi_writeTX()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_setInterruptIPL()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.sciPccChanged()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.sciRead()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.sciWrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.ssiPccChanged()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.ssiReadSr()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
+- **.save()** (5 connections) — `tests/dmasound_mono_logic.cpp`
+- **.load()** (4 connections) — `tests/dmasound_mono_logic.cpp`
+- **vector** (2 connections)
+- **Bus** (1 connections)
+- **DmaSound** (1 connections)
+- **Scheduler** (1 connections)
+- **bus** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **sched** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **snd** (1 connections) — `tests/dmasound_mono_logic.cpp`
 
 ## Relationships
 
-- [Community 31](Community_31.md) (17 shared connections)
-- [Community 77](Community_77.md) (4 shared connections)
-- [Community 119](Community_119.md) (1 shared connections)
-- [Community 386](Community_386.md) (1 shared connections)
+- [Community 39](Community_39.md) (3 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 116](Community_116.md) (2 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.cpp`
-- `src/io/Dsp56001Core.hpp`
-- `src/io/Dsp56001Sci.cpp`
+- `tests/dmasound_mono_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 39 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (89%)
+- INFERRED: 2 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

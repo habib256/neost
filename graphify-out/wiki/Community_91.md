@@ -1,70 +1,62 @@
 # Community 91
 
-> 51 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **TtScsi** (38 connections) — `src/io/TtScsi.hpp`
-- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
 - **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **machineHasDmaScsi()** (13 connections) — `src/core/MachineType.hpp`
-- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
+- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
 - **string** (12 connections)
-- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
-- **applyDrives()** (11 connections) — `src/android/main_android.cpp`
-- **.mount()** (10 connections) — `src/io/TtScsi.hpp`
 - **.changeScsiCdRom()** (8 connections) — `src/core/Machine.hpp`
-- **Types de machine & mémoire** (8 connections) — `docs/IMPLEMENTED.md`
+- **neost_insert_cd()** (8 connections) — `src/web/main_web.cpp`
 - **CdAudioRoute** (7 connections) — `src/core/Machine.hpp`
-- **.write()** (7 connections) — `src/io/TtScsi.hpp`
-- **.cdRom()** (7 connections) — `src/io/FalconIde.hpp`
-- **.isCdRom()** (7 connections) — `src/io/FalconIde.hpp`
 - **.connectScsiCdRom()** (7 connections) — `src/core/Machine.hpp`
-- **.cdRomId()** (7 connections) — `src/io/Ncr5380.hpp`
-- **.unmount()** (7 connections) — `src/io/TtScsi.hpp`
-- **.read()** (6 connections) — `src/io/TtScsi.hpp`
-- **Machine::cdAudioPlaying()** (6 connections) — `src/core/Machine.cpp`
 - **.cdAudioRouteNamed()** (6 connections) — `src/core/Machine.hpp`
 - **.connectIdeCdRom()** (6 connections) — `src/core/Machine.hpp`
-- **.mountedPath()** (6 connections) — `src/io/Ncr5380.hpp`
+- **.loadCart()** (5 connections) — `src/core/Bus.hpp`
 - **.disconnectScsiCdRom()** (5 connections) — `src/core/Machine.hpp`
 - **.loadCart()** (5 connections) — `src/core/Machine.hpp`
-- *... and 26 more nodes in this community*
+- **.changeIdeCdRom()** (4 connections) — `src/core/Machine.hpp`
+- **.setCdAudioRoute()** (4 connections) — `src/core/Machine.hpp`
+- **string** (2 connections)
+- **AudioIn** (1 connections) — `src/core/Machine.hpp`
+- **Line** (1 connections) — `src/core/Machine.hpp`
+- **Mic** (1 connections) — `src/core/Machine.hpp`
+- **Off** (1 connections) — `src/core/Machine.hpp`
+- **cart** (1 connections) — `src/core/Machine.hpp`
+- **colorMonitor** (1 connections) — `src/core/Machine.hpp`
+- **falconBattery** (1 connections) — `src/core/Machine.hpp`
+- **falconMonitor** (1 connections) — `src/core/Machine.hpp`
+- **fpu** (1 connections) — `src/core/Machine.hpp`
+- **fpu68881** (1 connections) — `src/core/Machine.hpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (26 shared connections)
-- [Community 214](Community_214.md) (24 shared connections)
-- [Community 548](Community_548.md) (9 shared connections)
-- [Community 85](Community_85.md) (8 shared connections)
-- [Community 67](Community_67.md) (7 shared connections)
-- [Community 228](Community_228.md) (6 shared connections)
-- [Community 102](Community_102.md) (6 shared connections)
-- [Community 174](Community_174.md) (6 shared connections)
-- [Community 68](Community_68.md) (6 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 116](Community_116.md) (4 shared connections)
-- [Community 454](Community_454.md) (4 shared connections)
+- [Community 214](Community_214.md) (18 shared connections)
+- [Community 10](Community_10.md) (14 shared connections)
+- [Community 102](Community_102.md) (4 shared connections)
+- [Community 68](Community_68.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
+- [Community 174](Community_174.md) (2 shared connections)
+- [Community 150](Community_150.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 480](Community_480.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/IMPLEMENTED.md`
-- `src/android/main_android.cpp`
-- `src/core/DebugReport.cpp`
-- `src/core/Machine.cpp`
+- `src/core/Bus.hpp`
 - `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
 - `src/gui/App.cpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Ncr5380.hpp`
-- `src/io/TtScsi.cpp`
-- `src/io/TtScsi.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 111 (49%)
-- INFERRED: 116 (51%)
+- EXTRACTED: 51 (59%)
+- INFERRED: 35 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,50 +1,39 @@
 # Community 203
 
-> 17 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
-- **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
-- **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
-- **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
-- **2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants** (2 connections) — `CHANGELOG.md`
-- **YM2149** (1 connections)
-- **acc_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **accN_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **dc_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **kHpfPerStep** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **kMaxStepsPerSample** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **last_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **primed_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **step_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **ym_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **testSccEchoBrgConfig()** (8 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **scc_echo_brg_config_logic.cpp** (6 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.available()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **vector** (1 connections)
+- **channel** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 28](Community_28.md) (2 shared connections)
-- [Community 228](Community_228.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 483](Community_483.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
-- [Community 229](Community_229.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 234](Community_234.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 88](Community_88.md) (3 shared connections)
+- [Community 142](Community_142.md) (3 shared connections)
+- [Community 306](Community_306.md) (2 shared connections)
+- [Community 129](Community_129.md) (2 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/PsgAdcTap.hpp`
+- `tests/scc_echo_brg_config_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (69%)
-- INFERRED: 11 (31%)
+- EXTRACTED: 23 (88%)
+- INFERRED: 3 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

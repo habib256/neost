@@ -4,35 +4,26 @@
 
 ## Key Concepts
 
-- **testMfpGpipComposite()** (10 connections) — `tests/mfp_gpip_composite_logic.cpp`
-- **.setMfp()** (5 connections) — `src/core/DmaSound.hpp`
-- **.setHasDmaSound()** (4 connections) — `src/io/Mfp.hpp`
-- **mfp_gpip_composite_logic.cpp** (4 connections) — `tests/mfp_gpip_composite_logic.cpp`
-- **main()** (2 connections) — `tests/mfp_gpip_composite_logic.cpp`
-- **Mfp** (1 connections)
+- **Rig** (7 connections) — `tests/blitter_reset_retention_logic.cpp`
+- **.Rig()** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
+- **Blitter** (1 connections)
+- **Bus** (1 connections)
+- **blitter** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
+- **bus** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
 
 ## Relationships
 
-- [Community 39](Community_39.md) (3 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 150](Community_150.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DmaSound.hpp`
-- `src/io/Mfp.hpp`
-- `tests/mfp_gpip_composite_logic.cpp`
+- `tests/blitter_reset_retention_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (45%)
-- INFERRED: 11 (55%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

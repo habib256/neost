@@ -5,8 +5,8 @@
 ## Key Concepts
 
 - **Reader::SevenZip** (16 connections) — `src/util/Archive.cpp`
-- **.SevenZip()** (2 connections) — `src/util/Archive.cpp`
-- **.~SevenZip()** (2 connections) — `src/util/Archive.cpp`
+- **LookToRead2_CreateVTable()** (3 connections) — `extern/lzma/7zStream.c`
+- **CLookToRead2** (3 connections) — `extern/lzma/7zTypes.h`
 - **CSzArEx** (1 connections)
 - **UInt32** (1 connections)
 - **blockIndex** (1 connections) — `src/util/Archive.cpp`
@@ -19,19 +19,22 @@
 
 ## Relationships
 
-- [Community 93](Community_93.md) (3 shared connections)
+- [Community 93](Community_93.md) (4 shared connections)
 - [Community 285](Community_285.md) (2 shared connections)
 - [Community 349](Community_349.md) (1 shared connections)
+- [Community 147](Community_147.md) (1 shared connections)
 - [Community 113](Community_113.md) (1 shared connections)
 
 ## Source Files
 
+- `extern/lzma/7zStream.c`
+- `extern/lzma/7zTypes.h`
 - `src/util/Archive.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (89%)
-- INFERRED: 2 (11%)
+- EXTRACTED: 19 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

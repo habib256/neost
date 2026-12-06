@@ -6,17 +6,17 @@
 
 - **YM2149** (106 connections) — `src/core/YM2149.hpp`
 - **.write8()** (37 connections) — `src/core/YM2149.hpp`
-- **Audio** (11 connections) — `docs/IMPLEMENTED.md`
-- **function** (8 connections)
-- **testTtAudioLevel()** (7 connections) — `tests/tt_audio_level_logic.cpp`
+- **MFP 68901, RTC RP5C15, YM2149 — survol** (8 connections) — `docs/MAME_DIVERGENCES.md`
+- **serialLoopbackSelfTest()** (7 connections) — `src/headless/main_headless.cpp`
+- **.setPortBDac()** (5 connections) — `src/core/YM2149.hpp`
 - **.rdPsg()** (4 connections) — `src/core/Bus.hpp`
 - **.read8()** (4 connections) — `src/core/YM2149.hpp`
-- **.setCycleClock()** (4 connections) — `src/core/YM2149.hpp`
-- **.setPortALineSink()** (4 connections) — `src/core/YM2149.hpp`
-- **.setOutputScale()** (3 connections) — `src/core/YM2149.hpp`
-- **.setRegWriteHook()** (3 connections) — `src/core/YM2149.hpp`
+- **.checkPendingInterrupts()** (3 connections) — `src/io/Mfp.hpp`
+- **.dacRaw()** (3 connections) — `src/core/YM2149.hpp`
 - **portALineSink_** (3 connections) — `src/core/YM2149.hpp`
-- **.select()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **Page « Dongles » et adaptateurs de port : `PortDongle` (2026-08-23)** (3 connections) — `CHANGELOG.md`
+- **.addMfpWaitCycles()** (2 connections) — `src/core/Cpu68k.hpp`
+- **.select()** (2 connections) — `tests/stx_absent_track_logic.cpp`
 - **.setPortReadHook()** (2 connections) — `src/core/YM2149.hpp`
 - **cycleClock_** (2 connections) — `src/core/YM2149.hpp`
 - **portAsink_** (2 connections) — `src/core/YM2149.hpp`
@@ -33,31 +33,34 @@
 
 ## Relationships
 
-- [Community 229](Community_229.md) (21 shared connections)
-- [Community 41](Community_41.md) (7 shared connections)
+- [Community 229](Community_229.md) (20 shared connections)
+- [Community 39](Community_39.md) (10 shared connections)
 - [Community 10](Community_10.md) (5 shared connections)
-- [Community 537](Community_537.md) (4 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 150](Community_150.md) (2 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 352](Community_352.md) (2 shared connections)
+- [Community 352](Community_352.md) (5 shared connections)
+- [Community 508](Community_508.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 150](Community_150.md) (3 shared connections)
+- [Community 129](Community_129.md) (2 shared connections)
+- [Community 452](Community_452.md) (2 shared connections)
+- [Community 480](Community_480.md) (2 shared connections)
 - [Community 116](Community_116.md) (2 shared connections)
-- [Community 203](Community_203.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/IMPLEMENTED.md`
+- `CHANGELOG.md`
+- `docs/MAME_DIVERGENCES.md`
 - `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
 - `src/core/YM2149.hpp`
-- `tests/stx_data_crc_write_logic.cpp`
-- `tests/tt_audio_level_logic.cpp`
+- `src/headless/main_headless.cpp`
+- `src/io/Mfp.hpp`
+- `tests/stx_absent_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 125 (70%)
-- INFERRED: 53 (30%)
+- EXTRACTED: 125 (72%)
+- INFERRED: 48 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

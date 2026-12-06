@@ -1,36 +1,28 @@
 # Community 497
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **render()** (8 connections) — `tests/ym_c10_noise_logic.cpp`
-- **ym_c10_noise_logic.cpp** (8 connections) — `tests/ym_c10_noise_logic.cpp`
-- **setReg()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
-- **testYmC10Noise()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
-- **swing()** (3 connections) — `tests/ym_c10_noise_logic.cpp`
-- **vector** (2 connections)
-- **YM2149** (1 connections)
+- **Source** (6 connections) — `src/core/HeatMap.hpp`
+- **Blitter** (1 connections) — `src/core/HeatMap.hpp`
+- **Disk** (1 connections) — `src/core/HeatMap.hpp`
+- **Host** (1 connections) — `src/core/HeatMap.hpp`
+- **None** (1 connections) — `src/core/HeatMap.hpp`
+- **Sound** (1 connections) — `src/core/HeatMap.hpp`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (3 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 352](Community_352.md) (1 shared connections)
-- [Community 229](Community_229.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ym_c10_noise_logic.cpp`
+- `src/core/HeatMap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (70%)
-- INFERRED: 6 (30%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

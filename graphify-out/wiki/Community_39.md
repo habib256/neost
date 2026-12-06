@@ -1,78 +1,78 @@
 # Community 39
 
-> 213 nodes
+> 165 nodes
 
 ## Key Concepts
 
-- **.saver()** (127 connections) — `src/core/StateArchive.hpp`
-- **.loader()** (126 connections) — `src/core/StateArchive.hpp`
 - **.runTo()** (101 connections) — `src/core/Scheduler.hpp`
+- **.setCallback()** (95 connections) — `src/core/Scheduler.hpp`
+- **.write8()** (73 connections) — `src/io/Mfp.hpp`
 - **.read8()** (69 connections) — `src/io/Mfp.hpp`
+- **.setLiveClock()** (65 connections) — `src/core/Scheduler.hpp`
 - **.nextDue()** (57 connections) — `src/core/Scheduler.hpp`
-- **.rawCyclesUntil()** (48 connections) — `src/core/Scheduler.hpp`
+- **.reset()** (40 connections) — `src/io/Fdc.hpp`
 - **.serialize()** (40 connections) — `src/core/Scheduler.hpp`
+- **.reset()** (34 connections) — `src/core/YM2149.hpp`
 - **.now()** (31 connections) — `src/core/Scheduler.hpp`
+- **.setScheduler()** (27 connections) — `src/io/Fdc.hpp`
+- **.setPortASink()** (26 connections) — `src/core/YM2149.hpp`
+- **.write8()** (23 connections) — `src/io/Ikbd.hpp`
 - **.setScheduler()** (23 connections) — `src/io/Mfp.hpp`
-- **testMfpGpipLines()** (22 connections) — `tests/mfp_gpip_lines_logic.cpp`
+- **.setHostWriteBack()** (22 connections) — `src/io/Fdc.hpp`
 - **.cyclesUntil()** (21 connections) — `src/core/Scheduler.hpp`
 - **testMfpAsyncBreak()** (21 connections) — `tests/mfp_async_break_logic.cpp`
 - **.serialize()** (20 connections) — `src/io/Mfp.hpp`
 - **testDmaSoundMono()** (20 connections) — `tests/dmasound_mono_logic.cpp`
 - **Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15)** (19 connections) — `CHANGELOG.md`
+- **testFdcTiming()** (18 connections) — `tests/fdc_timing_logic.cpp`
 - **testMfpTurnaround()** (18 connections) — `tests/mfp_turnaround_logic.cpp`
 - **testMfpRxTiming()** (17 connections) — `tests/mfp_rx_timing_logic.cpp`
 - **testMfpTx()** (17 connections) — `tests/mfp_tx_logic.cpp`
 - **.receiveByte()** (16 connections) — `src/io/Mfp.hpp`
-- **testMfpBreak()** (16 connections) — `tests/mfp_break_logic.cpp`
-- **testMfpRxEnable()** (16 connections) — `tests/mfp_rx_enable_logic.cpp`
-- **testMfpRxFormat()** (16 connections) — `tests/mfp_rx_format_logic.cpp`
-- **testMfpUnderrunClear()** (16 connections) — `tests/mfp_underrun_clear_logic.cpp`
-- **testMfpUnderrun()** (16 connections) — `tests/mfp_underrun_logic.cpp`
-- **testMfpClock()** (15 connections) — `tests/mfp_clock_logic.cpp`
-- *... and 188 more nodes in this community*
+- *... and 140 more nodes in this community*
 
 ## Relationships
 
-- [Community 452](Community_452.md) (121 shared connections)
-- [Community 142](Community_142.md) (87 shared connections)
-- [Community 6](Community_6.md) (83 shared connections)
-- [Community 41](Community_41.md) (72 shared connections)
-- [Community 116](Community_116.md) (38 shared connections)
-- [Community 88](Community_88.md) (36 shared connections)
-- [Community 327](Community_327.md) (26 shared connections)
-- [Community 10](Community_10.md) (22 shared connections)
-- [Community 155](Community_155.md) (15 shared connections)
-- [Community 230](Community_230.md) (11 shared connections)
-- [Community 435](Community_435.md) (9 shared connections)
-- [Community 37](Community_37.md) (9 shared connections)
+- [Community 6](Community_6.md) (108 shared connections)
+- [Community 142](Community_142.md) (77 shared connections)
+- [Community 452](Community_452.md) (52 shared connections)
+- [Community 88](Community_88.md) (49 shared connections)
+- [Community 12](Community_12.md) (35 shared connections)
+- [Community 7](Community_7.md) (30 shared connections)
+- [Community 115](Community_115.md) (28 shared connections)
+- [Community 435](Community_435.md) (17 shared connections)
+- [Community 327](Community_327.md) (17 shared connections)
+- [Community 116](Community_116.md) (15 shared connections)
+- [Community 230](Community_230.md) (10 shared connections)
+- [Community 28](Community_28.md) (10 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/PERFORMANCE.md`
+- `src/core/DmaSound.hpp`
+- `src/core/Machine.cpp`
 - `src/core/Scheduler.hpp`
-- `src/core/StateArchive.hpp`
+- `src/core/YM2149.hpp`
 - `src/io/Fdc.hpp`
+- `src/io/Ikbd.hpp`
 - `src/io/Mfp.hpp`
-- `src/net/HayesModem.cpp`
+- `tests/acsi_transfer_logic.cpp`
 - `tests/acsi_write_destination_logic.cpp`
-- `tests/blitter_reset_instruction_logic.cpp`
-- `tests/blitter_reset_retention_logic.cpp`
 - `tests/blitter_rmw_logic.cpp`
-- `tests/crossbar_logic.cpp`
+- `tests/cdrom_logic.cpp`
 - `tests/dmasound_microwire_byte_logic.cpp`
 - `tests/dmasound_microwire_timing_logic.cpp`
 - `tests/dmasound_mono_logic.cpp`
-- `tests/dmasound_state_bounds_logic.cpp`
+- `tests/falcon_ide_logic.cpp`
 - `tests/fdc_acsi_logic.cpp`
+- `tests/fdc_force_interrupt_logic.cpp`
+- `tests/fdc_live_media_logic.cpp`
 - `tests/fdc_media_change_logic.cpp`
-- `tests/fdc_mount_guard_logic.cpp`
-- `tests/fdc_register_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 582 (48%)
-- INFERRED: 638 (52%)
+- EXTRACTED: 300 (23%)
+- INFERRED: 1003 (77%)
 - AMBIGUOUS: 0 (0%)
 
 ---

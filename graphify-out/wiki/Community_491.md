@@ -1,30 +1,27 @@
 # Community 491
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Labels** (10 connections) — `src/io/Ncr5380.hpp`
-- **bounds** (1 connections) — `src/io/Ncr5380.hpp`
-- **changed** (1 connections) — `src/io/Ncr5380.hpp`
-- **media** (1 connections) — `src/io/Ncr5380.hpp`
-- **protocol** (1 connections) — `src/io/Ncr5380.hpp`
-- **size** (1 connections) — `src/io/Ncr5380.hpp`
-- **writeMode** (1 connections) — `src/io/Ncr5380.hpp`
+- **Pending** (6 connections) — `src/audio/MidiOutHost.hpp`
+- **time_point** (2 connections)
+- **b** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **len** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **msg** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **when** (1 connections) — `src/audio/MidiOutHost.hpp`
 
 ## Relationships
 
-- [Community 116](Community_116.md) (2 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Ncr5380.hpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

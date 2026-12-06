@@ -1,6 +1,6 @@
 # Community 80
 
-> 60 nodes
+> 58 nodes
 
 ## Key Concepts
 
@@ -29,15 +29,14 @@
 - **stage_cheats()** (4 connections) — `tools/libretro_fuzz.py`
 - **stage_content()** (4 connections) — `tools/libretro_fuzz.py`
 - **stage_profiles()** (4 connections) — `tools/libretro_fuzz.py`
-- *... and 35 more nodes in this community*
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 247](Community_247.md) (25 shared connections)
+- [Community 247](Community_247.md) (24 shared connections)
 - [Community 191](Community_191.md) (5 shared connections)
-- [Community 26](Community_26.md) (3 shared connections)
+- [Community 26](Community_26.md) (4 shared connections)
 - [Community 372](Community_372.md) (2 shared connections)
-- [Community 8](Community_8.md) (1 shared connections)
 - [Community 151](Community_151.md) (1 shared connections)
 - [Community 18](Community_18.md) (1 shared connections)
 - [Community 359](Community_359.md) (1 shared connections)
@@ -50,7 +49,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 148 (97%)
+- EXTRACTED: 145 (97%)
 - INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 

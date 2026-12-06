@@ -1,31 +1,28 @@
 # Community 564
 
-> 8 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **HeatDockState** (9 connections) — `src/gui/HeatMapWindowState.hpp`
-- **.operator==()** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **docked** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **h** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **node** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **w** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **x** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **y** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **makeMachine()** (5 connections) — `tests/libretro_frontier_logic.cpp`
+- **testMachineReconstruct()** (3 connections) — `tests/libretro_frontier_logic.cpp`
+- **unique_ptr** (1 connections)
+- **Machine** (1 connections)
 
 ## Relationships
 
-- [Community 60](Community_60.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
+- [Community 129](Community_129.md) (2 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/HeatMapWindowState.hpp`
+- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (86%)
+- INFERRED: 1 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

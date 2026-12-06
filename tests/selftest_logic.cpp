@@ -5366,9 +5366,10 @@ static void testCoreChecksumWitness() {
         // machine fraîche est déjà à l'entrée du gestionnaire, comme la référence : elle
         // doit s'arrêter avant l'instruction fautive.
         witness("TT, gestionnaire de bus error", tt, MachineType::Tt, 2u << 20, r, 0xE00000, 20);
-        // Après le RTE : instruction redémarrée, complétion du cycle en attente.
-        checkBool("TT : retour sur l'instruction fautive", runTo(tt, 0xE0007C), true);
-        witness("TT, complétion en attente", tt, MachineType::Tt, 2u << 20, r, 0xE00000, 300);
+        // Le RTE et l'instruction reprise se terminent avant le prochain point d'arrêt.
+        checkBool("TT : arrêt après l'instruction reprise", runTo(tt, 0xE00082), true);
+        checkHex("TT : le RTE a déjà complété la lecture", tt.cpu.reg(2), 0xCAFEBABEu);
+        witness("TT, lecture complétée par le RTE", tt, MachineType::Tt, 2u << 20, r, 0xE00000, 300);
         tt.cpu.run(2000);
         checkHex("TT : la reprise lit le tampon d'entrée", tt.bus.read32(0x900), 0xCAFEBABEu);
     }
@@ -5619,8 +5620,15 @@ static void testDataCycleNested030() {
             for (int i = 0; i < 40 && !tt.cpu.breakpointHit(); ++i) tt.cpu.run(200);
             tt.cpu.clearAllBreakpoints();
             tt.cpu.clearBreakpointHit();
+            if (!d6) {
+                // La reprise fait désormais partie du RTE : l'adresse de l'instruction
+                // suspendue ne constitue plus une frontière pour un point d'arrêt.
+                tt.cpu.setBreakpoint(0xE00030u + 2u * uint32_t(setup.size() + irqSetup.size()));
+            }
             tt.cpu.raiseVbl();
             tt.cpu.run(400000);
+            if (!d6) checkBool("RTE : aucun point d'arrêt entre le retour et la reprise",
+                               tt.cpu.breakpointHit(), false);
             if (d6) *d6 = tt.cpu.reg(6);
             return result(tt);
         };

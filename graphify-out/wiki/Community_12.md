@@ -1,6 +1,6 @@
 # Community 12
 
-> 185 nodes
+> 184 nodes
 
 ## Key Concepts
 
@@ -8,55 +8,59 @@
 - **Fdc::onFdcEvent()** (17 connections) — `src/io/Fdc.cpp`
 - **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.nowCyc()** (15 connections) — `src/io/Fdc.hpp`
-- **.executeCommand()** (13 connections) — `src/io/Fdc.hpp`
-- **.fdcSetIrq()** (11 connections) — `src/io/Fdc.hpp`
 - **Refermés** (11 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.setIntrqLine()** (10 connections) — `src/io/Fdc.hpp`
-- **.nextSectorIDStx()** (9 connections) — `src/io/Fdc.hpp`
 - **string** (9 connections)
-- **.dmaFixtureTransfer()** (8 connections) — `src/io/Fdc.hpp`
 - **Fdc::falconScsiDma()** (8 connections) — `src/io/Fdc.cpp`
 - **3. FDC WD1772, DMA, STX, IPF — `Fdc.cpp`, `StxImage.cpp`, `WrittenTrack.cpp`, `IpfImage.cpp` ↔ `fdc.c`, `floppies/stx.c`, `msa.c`, `dim.c`, `ipf.c`** (8 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.bytesPerTrackStx()** (7 connections) — `src/io/Fdc.hpp`
 - **Fdc::fifoPull()** (7 connections) — `src/io/Fdc.cpp`
-- **.densityFactor()** (6 connections) — `src/io/Fdc.hpp`
+- **Fdc::refreshDriveSide()** (7 connections) — `src/io/Fdc.cpp`
 - **.falconScsiWrite()** (6 connections) — `src/io/Fdc.hpp`
-- **.onCpuSpeedChange()** (6 connections) — `src/io/Fdc.hpp`
-- **.busToFdcCycles()** (5 connections) — `src/io/Fdc.hpp`
+- **Fdc::indexCheckUpdate()** (6 connections) — `src/io/Fdc.cpp`
 - **.falconScsiDmaReady()** (5 connections) — `src/io/Fdc.hpp`
 - **.falconScsiRead()** (5 connections) — `src/io/Fdc.hpp`
 - **.refreshDriveSide()** (5 connections) — `src/io/Fdc.hpp`
 - **.syncFalconScsiIrq()** (5 connections) — `src/io/Fdc.hpp`
-- **.acsiMountedPath()** (5 connections) — `src/io/Fdc.hpp`
-- **Fdc::cyclesPerRev()** (5 connections) — `src/io/Fdc.cpp`
-- *... and 160 more nodes in this community*
+- **.updateTtDiskChange()** (5 connections) — `src/io/Fdc.hpp`
+- **.ttHdFloppy()** (5 connections) — `src/core/Bus.hpp`
+- **Fdc::indexInit()** (5 connections) — `src/io/Fdc.cpp`
+- **.setMediaPathResolver()** (5 connections) — `src/io/Fdc.hpp`
+- **Fdc::syncFalconScsiIrq()** (5 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateTtDiskChange()** (5 connections) — `src/io/Fdc.cpp`
+- **.setFdcLine()** (5 connections) — `src/io/Mfp.hpp`
+- **Ncr5380** (4 connections) — `src/io/Fdc.hpp`
+- *... and 159 more nodes in this community*
 
 ## Relationships
 
-- [Community 23](Community_23.md) (98 shared connections)
-- [Community 36](Community_36.md) (51 shared connections)
-- [Community 41](Community_41.md) (34 shared connections)
+- [Community 36](Community_36.md) (117 shared connections)
+- [Community 39](Community_39.md) (35 shared connections)
 - [Community 435](Community_435.md) (28 shared connections)
-- [Community 6](Community_6.md) (14 shared connections)
-- [Community 483](Community_483.md) (11 shared connections)
-- [Community 214](Community_214.md) (7 shared connections)
-- [Community 103](Community_103.md) (7 shared connections)
-- [Community 452](Community_452.md) (7 shared connections)
-- [Community 117](Community_117.md) (7 shared connections)
-- [Community 644](Community_644.md) (6 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
+- [Community 23](Community_23.md) (27 shared connections)
+- [Community 103](Community_103.md) (9 shared connections)
+- [Community 87](Community_87.md) (9 shared connections)
+- [Community 214](Community_214.md) (8 shared connections)
+- [Community 483](Community_483.md) (7 shared connections)
+- [Community 88](Community_88.md) (7 shared connections)
+- [Community 6](Community_6.md) (7 shared connections)
+- [Community 116](Community_116.md) (6 shared connections)
+- [Community 175](Community_175.md) (5 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/HATARI_DIVERGENCES.md`
+- `src/core/Bus.hpp`
+- `src/io/Acsi.hpp`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
+- `src/io/Mfp.hpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 432 (76%)
-- INFERRED: 139 (24%)
+- EXTRACTED: 429 (78%)
+- INFERRED: 121 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

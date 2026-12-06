@@ -18,6 +18,12 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-06 — Moira amont `b0c0c0f7`
+
+- Les PR #59 et #60 intègrent les corrections NeoST sur les accès RMC et le RTE
+  du 68030. Le RTE termine désormais l'instruction reprise dans le même pas.
+  Le format d'état v88 est conservé.
+
 ## 2026-12-06 — Touches partagées entre entrées libretro
 
 - Une manette, le clavier physique et le clavier virtuel peuvent tenir la même

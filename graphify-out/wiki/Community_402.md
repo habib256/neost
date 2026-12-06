@@ -1,9 +1,10 @@
 # Community 402
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
+- **MidiDeviceProfiles.hpp** (7 connections) — `src/audio/MidiDeviceProfiles.hpp`
 - **DeviceProfile** (6 connections) — `src/audio/MidiDeviceProfiles.hpp`
 - **profileFor()** (3 connections) — `src/audio/MidiDeviceProfiles.hpp`
 - **string** (1 connections)
@@ -14,7 +15,8 @@
 
 ## Relationships
 
-- [Community 129](Community_129.md) (2 shared connections)
+- [Community 129](Community_129.md) (4 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
@@ -22,7 +24,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

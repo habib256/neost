@@ -1,16 +1,12 @@
 # Community 13
 
-> 100 nodes
+> 96 nodes
 
 ## Key Concepts
 
 - **DmaSound** (179 connections) — `src/core/DmaSound.hpp`
-- **.setCycleClock()** (5 connections) — `src/core/DmaSound.hpp`
 - **Bus** (4 connections) — `src/core/DmaSound.hpp`
-- **.setTaiDelay()** (3 connections) — `src/core/DmaSound.hpp`
-- **.onHbl()** (2 connections) — `src/core/DmaSound.hpp`
 - **.DmaSound()** (2 connections) — `src/core/DmaSound.hpp`
-- **function** (2 connections)
 - **.catchUpMicrowire()** (1 connections) — `src/core/DmaSound.hpp`
 - **.decodeMicrowire()** (1 connections) — `src/core/DmaSound.hpp`
 - **.fifoPull()** (1 connections) — `src/core/DmaSound.hpp`
@@ -29,20 +25,24 @@
 - **.onTaiRise()** (1 connections) — `src/core/DmaSound.hpp`
 - **.syncAudioFromCpu()** (1 connections) — `src/core/DmaSound.hpp`
 - **.lmcBass()** (1 connections) — `src/core/DmaSound.hpp`
-- *... and 75 more nodes in this community*
+- **.lmcTreble()** (1 connections) — `src/core/DmaSound.hpp`
+- **.playing()** (1 connections) — `src/core/DmaSound.hpp`
+- **vector** (1 connections)
+- **aHaveCur_** (1 connections) — `src/core/DmaSound.hpp`
+- *... and 71 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (27 shared connections)
-- [Community 314](Community_314.md) (14 shared connections)
-- [Community 352](Community_352.md) (13 shared connections)
-- [Community 6](Community_6.md) (6 shared connections)
-- [Community 41](Community_41.md) (5 shared connections)
-- [Community 452](Community_452.md) (4 shared connections)
-- [Community 39](Community_39.md) (4 shared connections)
-- [Community 116](Community_116.md) (3 shared connections)
-- [Community 228](Community_228.md) (2 shared connections)
-- [Community 508](Community_508.md) (2 shared connections)
+- [Community 54](Community_54.md) (24 shared connections)
+- [Community 314](Community_314.md) (17 shared connections)
+- [Community 352](Community_352.md) (9 shared connections)
+- [Community 39](Community_39.md) (7 shared connections)
+- [Community 129](Community_129.md) (6 shared connections)
+- [Community 88](Community_88.md) (5 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 508](Community_508.md) (4 shared connections)
+- [Community 480](Community_480.md) (2 shared connections)
+- [Community 234](Community_234.md) (2 shared connections)
 - [Community 546](Community_546.md) (1 shared connections)
 - [Community 644](Community_644.md) (1 shared connections)
 
@@ -52,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 173 (92%)
-- INFERRED: 16 (8%)
+- EXTRACTED: 172 (95%)
+- INFERRED: 10 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,52 +1,41 @@
 # Community 201
 
-> 18 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **testSsiErrors()** (24 connections) — `tests/dsp56001_logic.cpp`
-- **.peek()** (23 connections) — `src/io/Dsp56001.hpp`
-- **testFalconSsiOrder()** (22 connections) — `tests/dsp56001_logic.cpp`
-- **testSsiPccAndClock()** (22 connections) — `tests/dsp56001_logic.cpp`
-- **testSsi()** (16 connections) — `tests/dsp56001_logic.cpp`
-- **.serialize()** (11 connections) — `src/io/Dsp56001.hpp`
-- **movepImm()** (9 connections) — `tests/dsp56001_logic.cpp`
-- **andi()** (8 connections) — `tests/dsp56001_logic.cpp`
-- **.ssiTransmit()** (7 connections) — `src/io/Dsp56001.hpp`
-- **.ssiTxFrameSync()** (7 connections) — `src/io/Dsp56001.hpp`
-- **Space** (6 connections) — `src/io/Dsp56001.hpp`
-- **.ssiReceive()** (6 connections) — `src/io/Dsp56001.hpp`
-- **.ssiRxFrameSync()** (6 connections) — `src/io/Dsp56001.hpp`
-- **movepReg()** (6 connections) — `tests/dsp56001_logic.cpp`
-- **StateArchive** (1 connections)
-- **P** (1 connections) — `src/io/Dsp56001.hpp`
-- **X** (1 connections) — `src/io/Dsp56001.hpp`
-- **Y** (1 connections) — `src/io/Dsp56001.hpp`
+- **ConfigPath.cpp** (10 connections) — `src/util/ConfigPath.cpp`
+- **Probe** (9 connections) — `src/util/ConfigPath.hpp`
+- **resolve()** (6 connections) — `src/util/ConfigPath.cpp`
+- **userConfigDir()** (5 connections) — `src/util/ConfigPath.cpp`
+- **profilesDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
+- **string** (4 connections)
+- **insideAppBundle()** (3 connections) — `src/util/ConfigPath.cpp`
+- **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
+- **function** (2 connections)
+- **string** (1 connections)
+- **dirWritable** (1 connections) — `src/util/ConfigPath.hpp`
+- **env** (1 connections) — `src/util/ConfigPath.hpp`
+- **exists** (1 connections) — `src/util/ConfigPath.hpp`
 
 ## Relationships
 
-- [Community 163](Community_163.md) (53 shared connections)
-- [Community 298](Community_298.md) (12 shared connections)
-- [Community 74](Community_74.md) (11 shared connections)
-- [Community 116](Community_116.md) (6 shared connections)
-- [Community 160](Community_160.md) (6 shared connections)
-- [Community 77](Community_77.md) (5 shared connections)
-- [Community 39](Community_39.md) (5 shared connections)
-- [Community 289](Community_289.md) (4 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 490](Community_490.md) (1 shared connections)
+- [Community 129](Community_129.md) (4 shared connections)
+- [Community 75](Community_75.md) (3 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 288](Community_288.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.hpp`
-- `tests/dsp56001_logic.cpp`
+- `src/util/ConfigPath.cpp`
+- `src/util/ConfigPath.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 66 (45%)
-- INFERRED: 80 (55%)
+- EXTRACTED: 29 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,10 +1,23 @@
 # Community 442
 
-> 9 nodes
+> 22 nodes
 
 ## Key Concepts
 
 - **Profile** (16 connections) — `src/libretro/InputMap.cpp`
+- **string** (13 connections)
+- **parseProfiles()** (10 connections) — `src/libretro/InputMap.cpp`
+- **selectProfile()** (6 connections) — `src/libretro/InputMap.cpp`
+- **Dev** (6 connections)
+- **vector** (5 connections)
+- **devFromName()** (4 connections) — `src/libretro/InputMap.cpp`
+- **normalizeName()** (4 connections) — `src/libretro/InputMap.cpp`
+- **crc32File()** (3 connections) — `src/libretro/InputMap.cpp`
+- **loadProfiles()** (3 connections) — `src/libretro/InputMap.cpp`
+- **stemOf()** (3 connections) — `src/libretro/InputMap.cpp`
+- **trim()** (3 connections) — `src/libretro/InputMap.cpp`
+- **validOn()** (3 connections) — `src/libretro/InputMap.cpp`
+- **profileTitle()** (2 connections) — `src/libretro/InputMap.cpp`
 - **binds** (1 connections) — `src/libretro/InputMap.cpp`
 - **crcs** (1 connections) — `src/libretro/InputMap.cpp`
 - **device** (1 connections) — `src/libretro/InputMap.cpp`
@@ -16,10 +29,9 @@
 
 ## Relationships
 
-- [Community 425](Community_425.md) (4 shared connections)
-- [Community 596](Community_596.md) (2 shared connections)
+- [Community 425](Community_425.md) (17 shared connections)
+- [Community 596](Community_596.md) (5 shared connections)
 - [Community 616](Community_616.md) (1 shared connections)
-- [Community 471](Community_471.md) (1 shared connections)
 
 ## Source Files
 
@@ -27,7 +39,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 56 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

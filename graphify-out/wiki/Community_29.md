@@ -1,6 +1,6 @@
 # Community 29
 
-> 54 nodes
+> 51 nodes
 
 ## Key Concepts
 
@@ -12,10 +12,8 @@
 - **.setDateTime()** (6 connections) — `src/io/UltraSatan.hpp`
 - **.toSecs()** (6 connections) — `src/io/UltraSatan.hpp`
 - **.fromSecs()** (5 connections) — `src/io/UltraSatan.hpp`
-- **.setInquiryName()** (5 connections) — `src/io/UltraSatan.hpp`
 - **UltraSatan::getDateTime()** (5 connections) — `src/io/UltraSatan.cpp`
 - **.execute()** (4 connections) — `src/io/UltraSatan.hpp`
-- **.writeData()** (4 connections) — `src/io/UltraSatan.hpp`
 - **.inquiryName()** (4 connections) — `src/io/UltraSatan.hpp`
 - **DateTime** (4 connections)
 - **UltraSatan::initFromHostTime()** (3 connections) — `src/io/UltraSatan.cpp`
@@ -29,20 +27,18 @@
 - **.setClock()** (2 connections) — `src/io/UltraSatan.hpp`
 - **civilFromDays()** (2 connections) — `src/io/UltraSatan.cpp`
 - **cmpn()** (2 connections) — `src/io/UltraSatan.cpp`
-- *... and 29 more nodes in this community*
+- **daysFromCivil()** (2 connections) — `src/io/UltraSatan.cpp`
+- **function** (2 connections)
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 103](Community_103.md) (6 shared connections)
-- [Community 116](Community_116.md) (4 shared connections)
-- [Community 228](Community_228.md) (2 shared connections)
+- [Community 103](Community_103.md) (9 shared connections)
+- [Community 452](Community_452.md) (5 shared connections)
+- [Community 129](Community_129.md) (3 shared connections)
+- [Community 116](Community_116.md) (3 shared connections)
 - [Community 230](Community_230.md) (2 shared connections)
-- [Community 423](Community_423.md) (2 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 213](Community_213.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 86 (87%)
-- INFERRED: 13 (13%)
+- EXTRACTED: 85 (89%)
+- INFERRED: 10 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

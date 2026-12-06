@@ -1,6 +1,6 @@
 # Community 124
 
-> 57 nodes
+> 56 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **.periodicTicks()** (2 connections) — `src/io/TtRtc.hpp`
 - **.dividerRunning()** (2 connections) — `src/io/TtRtc.hpp`
 - **TtRtc::periodicTicks()** (2 connections) — `src/io/TtRtc.cpp`
-- *... and 32 more nodes in this community*
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (7 shared connections)
-- [Community 228](Community_228.md) (5 shared connections)
+- [Community 129](Community_129.md) (6 shared connections)
+- [Community 52](Community_52.md) (6 shared connections)
+- [Community 88](Community_88.md) (4 shared connections)
 - [Community 14](Community_14.md) (3 shared connections)
-- [Community 100](Community_100.md) (3 shared connections)
-- [Community 52](Community_52.md) (3 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
 - [Community 456](Community_456.md) (2 shared connections)
 - [Community 116](Community_116.md) (2 shared connections)
 - [Community 452](Community_452.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 234](Community_234.md) (1 shared connections)
 - [Community 644](Community_644.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
-- [Community 165](Community_165.md) (1 shared connections)
+- [Community 362](Community_362.md) (1 shared connections)
+- [Community 428](Community_428.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 110 (85%)
-- INFERRED: 19 (15%)
+- EXTRACTED: 110 (86%)
+- INFERRED: 18 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---
