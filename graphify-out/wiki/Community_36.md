@@ -1,6 +1,6 @@
 # Community 36
 
-> 34 nodes
+> 42 nodes
 
 ## Key Concepts
 
@@ -14,36 +14,36 @@
 - **.cmdComplete()** (13 connections) — `src/io/Fdc.hpp`
 - **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
 - **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
+- **.readTrackST()** (12 connections) — `src/io/Fdc.hpp`
+- **Fdc::writeTrackBuffer()** (12 connections) — `src/io/Fdc.cpp`
+- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
 - **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
-- **.updateFloppyDensity()** (11 connections) — `src/io/Fdc.hpp`
 - **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
 - **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
 - **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
 - **.spinWaitDelay()** (10 connections) — `src/io/Fdc.hpp`
 - **.bufferSize()** (9 connections) — `src/io/Fdc.hpp`
+- **.parseWrittenTrack()** (8 connections) — `src/io/Fdc.hpp`
+- **.stOverrideFromBuffer()** (8 connections) — `src/io/Fdc.hpp`
 - **.bytesPerTrack()** (7 connections) — `src/io/Fdc.hpp`
 - **.bufferReset()** (7 connections) — `src/io/Fdc.hpp`
 - **.emitSound()** (7 connections) — `src/io/Fdc.hpp`
 - **.wprt()** (7 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateMotorStop()** (5 connections) — `src/io/Fdc.cpp`
-- **.canHandleDensity()** (4 connections) — `src/io/Fdc.hpp`
-- **.fifoPull()** (4 connections) — `src/io/Fdc.hpp`
-- **.nextIndexCycles()** (4 connections) — `src/io/Fdc.hpp`
-- *... and 9 more nodes in this community*
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 23](Community_23.md) (46 shared connections)
-- [Community 12](Community_12.md) (41 shared connections)
-- [Community 98](Community_98.md) (4 shared connections)
-- [Community 117](Community_117.md) (2 shared connections)
+- [Community 23](Community_23.md) (51 shared connections)
+- [Community 12](Community_12.md) (51 shared connections)
+- [Community 435](Community_435.md) (5 shared connections)
 - [Community 95](Community_95.md) (2 shared connections)
+- [Community 117](Community_117.md) (2 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
 - [Community 644](Community_644.md) (1 shared connections)
 - [Community 37](Community_37.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
+- [Community 654](Community_654.md) (1 shared connections)
 - [Community 41](Community_41.md) (1 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
+- [Community 122](Community_122.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 158 (81%)
-- INFERRED: 38 (19%)
+- EXTRACTED: 184 (79%)
+- INFERRED: 48 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

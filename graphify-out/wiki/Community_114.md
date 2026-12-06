@@ -1,62 +1,63 @@
 # Community 114
 
-> 105 nodes
+> 77 nodes
 
 ## Key Concepts
 
-- **HeatMapView.cpp** (97 connections) — `src/core/HeatMapView.cpp`
+- **HeatMapView.hpp** (49 connections) — `src/core/HeatMapView.hpp`
 - **Carte de chaleur des accès mémoire (`core/HeatMap`, `core/HeatMapView`, `gui/HeatMapWindow`)** (37 connections) — `DEV.md`
 - **Transform** (29 connections) — `src/core/HeatMapView.hpp`
 - **Layout** (24 connections)
-- **testWindowRules()** (23 connections) — `tests/heatmapview_logic.cpp`
 - **CellRef** (18 connections) — `src/core/HeatMapView.hpp`
 - **centreOn()** (17 connections) — `src/core/HeatMapView.cpp`
 - **VisibleSpan** (15 connections) — `src/core/HeatMapView.hpp`
-- **testRoundTrips()** (15 connections) — `tests/heatmapview_logic.cpp`
 - **Minimap** (14 connections) — `src/core/HeatMapView.hpp`
 - **zoomAt()** (14 connections) — `src/core/HeatMapView.cpp`
 - **testLabelsAndMinimap()** (14 connections) — `tests/heatmapview_logic.cpp`
-- **vector** (12 connections)
 - **axisLabels()** (11 connections) — `src/core/HeatMapView.cpp`
+- **HeatCell** (10 connections) — `src/core/HeatMapView.hpp`
 - **clampPan()** (10 connections) — `src/core/HeatMapView.cpp`
 - **testZoom()** (10 connections) — `tests/heatmapview_logic.cpp`
 - **hitScreen()** (9 connections) — `src/core/HeatMapView.cpp`
-- **makeAxis()** (9 connections) — `src/core/HeatMapView.cpp`
-- **watchSpans()** (9 connections) — `src/core/HeatMapView.cpp`
-- **SystemVariable** (8 connections) — `src/core/HeatMapView.hpp`
+- **MapKey** (8 connections) — `src/core/HeatMapView.hpp`
 - **fitZoom()** (8 connections) — `src/core/HeatMapView.cpp`
-- **locateAddress()** (8 connections) — `src/core/HeatMapView.cpp`
-- **pagesMaxCount()** (8 connections) — `src/core/HeatMapView.cpp`
 - **rangeOutline()** (8 connections) — `src/core/HeatMapView.cpp`
-- **ExportType** (7 connections) — `src/core/HeatMapView.hpp`
-- *... and 80 more nodes in this community*
+- **composeColor()** (7 connections) — `src/core/HeatMapView.cpp`
+- **fit()** (7 connections) — `src/core/HeatMapView.cpp`
+- **.valid()** (6 connections) — `src/core/HeatMapView.hpp`
+- **applyAspect()** (6 connections) — `src/core/HeatMapView.cpp`
+- **finite()** (6 connections) — `src/core/HeatMapView.cpp`
+- **minimapColor()** (6 connections) — `src/core/HeatMapView.cpp`
+- **minimapFrame()** (6 connections) — `src/core/HeatMapView.cpp`
+- *... and 52 more nodes in this community*
 
 ## Relationships
 
-- [Community 141](Community_141.md) (92 shared connections)
-- [Community 4](Community_4.md) (17 shared connections)
-- [Community 273](Community_273.md) (13 shared connections)
-- [Community 221](Community_221.md) (11 shared connections)
-- [Community 236](Community_236.md) (8 shared connections)
-- [Community 121](Community_121.md) (7 shared connections)
-- [Community 71](Community_71.md) (4 shared connections)
-- [Community 222](Community_222.md) (4 shared connections)
+- [Community 141](Community_141.md) (93 shared connections)
+- [Community 4](Community_4.md) (23 shared connections)
+- [Community 121](Community_121.md) (8 shared connections)
+- [Community 236](Community_236.md) (7 shared connections)
+- [Community 189](Community_189.md) (7 shared connections)
+- [Community 71](Community_71.md) (5 shared connections)
+- [Community 118](Community_118.md) (4 shared connections)
+- [Community 129](Community_129.md) (4 shared connections)
+- [Community 644](Community_644.md) (4 shared connections)
+- [Community 222](Community_222.md) (3 shared connections)
 - [Community 60](Community_60.md) (3 shared connections)
-- [Community 333](Community_333.md) (3 shared connections)
-- [Community 452](Community_452.md) (3 shared connections)
-- [Community 644](Community_644.md) (3 shared connections)
+- [Community 228](Community_228.md) (2 shared connections)
 
 ## Source Files
 
 - `DEV.md`
 - `src/core/HeatMapView.cpp`
 - `src/core/HeatMapView.hpp`
+- `src/gui/HeatMapWindow.cpp`
 - `tests/heatmapview_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 308 (71%)
-- INFERRED: 128 (29%)
+- EXTRACTED: 234 (71%)
+- INFERRED: 95 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

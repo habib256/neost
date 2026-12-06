@@ -1,13 +1,11 @@
 # Community 593
 
-> 15 nodes
+> 13 nodes
 
 ## Key Concepts
 
 - **ArchState** (13 connections) — `src/core/Cpu68k.hpp`
 - **ArchState** (12 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::archState()** (4 connections) — `src/core/Cpu68k.cpp`
-- **.isStopped()** (2 connections) — `src/core/Cpu68k.cpp`
 - **a** (2 connections) — `src/core/Cpu68k.hpp`
 - **busClock** (2 connections) — `src/core/Cpu68k.hpp`
 - **d** (2 connections) — `src/core/Cpu68k.hpp`
@@ -22,18 +20,16 @@
 
 ## Relationships
 
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
 - `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 25 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

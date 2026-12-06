@@ -1,53 +1,52 @@
 # Community 207
 
-> 22 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **SRes** (44 connections) — `extern/lzma/7zTypes.h`
-- **7zStream.c** (19 connections) — `extern/lzma/7zStream.c`
-- **ILookInStreamPtr** (9 connections)
-- **LookInStream_SeekTo()** (5 connections) — `extern/lzma/7zStream.c`
-- **LookToRead2_Seek()** (5 connections) — `extern/lzma/7zStream.c`
-- **memSeek()** (5 connections) — `src/util/Archive.cpp`
-- **LookInStream_LookRead()** (4 connections) — `extern/lzma/7zStream.c`
-- **LookInStream_Read()** (4 connections) — `extern/lzma/7zStream.c`
-- **LookInStream_Read2()** (4 connections) — `extern/lzma/7zStream.c`
-- **SecToLook_Read()** (4 connections) — `extern/lzma/7zStream.c`
-- **SeqInStream_ReadByte()** (4 connections) — `extern/lzma/7zStream.c`
-- **ISeqInStreamPtr** (4 connections)
-- **LookToRead2_Look_Exact()** (3 connections) — `extern/lzma/7zStream.c`
-- **LookToRead2_Look_Lookahead()** (3 connections) — `extern/lzma/7zStream.c`
-- **LookToRead2_Read()** (3 connections) — `extern/lzma/7zStream.c`
-- **LookToRead2_Skip()** (3 connections) — `extern/lzma/7zStream.c`
-- **SecToRead_Read()** (3 connections) — `extern/lzma/7zStream.c`
-- **SeqInStream_ReadMax()** (3 connections) — `extern/lzma/7zStream.c`
-- **memRead()** (3 connections) — `src/util/Archive.cpp`
-- **ESzSeek** (3 connections) — `extern/lzma/7zTypes.h`
-- **Int64** (3 connections) — `extern/lzma/7zTypes.h`
-- **ISeekInStreamPtr** (2 connections)
+- **.rxFree()** (14 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::sendAutoInput()** (10 connections) — `src/io/Ikbd.cpp`
+- **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
+- **.mouseEvent()** (8 connections) — `src/io/Ikbd.hpp`
+- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
+- **.emitButtonKeys()** (6 connections) — `src/io/Ikbd.hpp`
+- **.sendAbsMousePos()** (6 connections) — `src/io/Ikbd.hpp`
+- **.sendAutoJoysticks()** (5 connections) — `src/io/Ikbd.hpp`
+- **.sendOnMouseAction()** (5 connections) — `src/io/Ikbd.hpp`
+- **.effectiveButtons()** (4 connections) — `src/io/Ikbd.hpp`
+- **.lineFree()** (4 connections) — `src/io/Ikbd.hpp`
+- **.sendAutoJoysticksMonitoring()** (4 connections) — `src/io/Ikbd.hpp`
+- **mixGain()** (4 connections) — `src/gui/AppConfig.cpp`
+- **.updateInternalAbsPos()** (3 connections) — `src/io/Ikbd.hpp`
+- **Un réglage de sensibilité pour la souris émulée (2026-09-02)** (3 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 349](Community_349.md) (14 shared connections)
-- [Community 285](Community_285.md) (8 shared connections)
-- [Community 233](Community_233.md) (7 shared connections)
-- [Community 113](Community_113.md) (6 shared connections)
-- [Community 93](Community_93.md) (4 shared connections)
-- [Community 353](Community_353.md) (1 shared connections)
-- [Community 228](Community_228.md) (1 shared connections)
-- [Community 305](Community_305.md) (1 shared connections)
+- [Community 51](Community_51.md) (18 shared connections)
+- [Community 7](Community_7.md) (14 shared connections)
+- [Community 394](Community_394.md) (4 shared connections)
+- [Community 187](Community_187.md) (2 shared connections)
+- [Community 122](Community_122.md) (2 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 401](Community_401.md) (1 shared connections)
+- [Community 334](Community_334.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zStream.c`
-- `extern/lzma/7zTypes.h`
-- `src/util/Archive.cpp`
+- `CHANGELOG.md`
+- `src/gui/AppConfig.cpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 90 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 48 (66%)
+- INFERRED: 25 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

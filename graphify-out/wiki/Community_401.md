@@ -1,39 +1,48 @@
 # Community 401
 
-> 12 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **StatusRegister** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Moira::disassembleSR()** (2 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
-- **c** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **ipl** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **m** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **n** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **s** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **t0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **t1** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **v** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **x** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **z** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **7. IKBD / ACIA / MIDI (acia.c, ikbd.c, midi.c)** (11 connections) — `docs/HATARI_MAPPING.md`
+- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
+- **.commonBoot()** (5 connections) — `src/io/Ikbd.hpp`
+- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
+- **crc32AddByte()** (5 connections) — `src/io/Ikbd.cpp`
+- **crc32Reset()** (5 connections) — `src/io/Ikbd.cpp`
+- **.peripheralReset()** (4 connections) — `src/core/Bus.hpp`
+- **Ikbd::armCommonBootForTest()** (3 connections) — `src/io/Ikbd.cpp`
+- **.resbReset()** (2 connections) — `src/core/DmaSound.hpp`
+- **.resetHw()** (2 connections) — `src/io/Ikbd.hpp`
+- **size_t** (2 connections)
 
 ## Relationships
 
-- [Community 34](Community_34.md) (1 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
-- [Community 57](Community_57.md) (1 shared connections)
-- [Community 2](Community_2.md) (1 shared connections)
+- [Community 51](Community_51.md) (7 shared connections)
+- [Community 7](Community_7.md) (5 shared connections)
+- [Community 116](Community_116.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 435](Community_435.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 318](Community_318.md) (1 shared connections)
+- [Community 394](Community_394.md) (1 shared connections)
+- [Community 207](Community_207.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraDasm_cpp.h`
-- `extern/moira/Moira/MoiraTypes.h`
+- `docs/HATARI_MAPPING.md`
+- `src/core/Bus.hpp`
+- `src/core/DmaSound.hpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (63%)
+- INFERRED: 14 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

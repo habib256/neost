@@ -1,60 +1,69 @@
 # Community 100
 
-> 28 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **HayesModem.cpp** (35 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
-- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
-- **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
-- **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
-- **.execute()** (9 connections) — `src/net/HayesModem.hpp`
-- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
-- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
-- **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
-- **.out()** (7 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
-- **string** (7 connections)
-- **dial_** (5 connections) — `src/net/HayesModem.hpp`
-- **.dropIncoming()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
-- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
-- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
-- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
-- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
-- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::resetProfile()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::~HayesModem()** (3 connections) — `src/net/HayesModem.cpp`
-- *... and 3 more nodes in this community*
+- **.setDateTime()** (16 connections) — `src/io/Rtc.hpp`
+- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
+- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
+- **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
+- **.write8()** (10 connections) — `src/io/Rtc.hpp`
+- **.setSecondCycles()** (10 connections) — `src/io/Rtc.hpp`
+- **.advanceSeconds()** (9 connections) — `src/io/Rtc.hpp`
+- **.setClock()** (9 connections) — `src/io/Rtc.hpp`
+- **loadRtcFromConfig()** (9 connections) — `src/gui/App.cpp`
+- **.read8()** (7 connections) — `src/io/Rtc.hpp`
+- **Machine::beginFrame_()** (7 connections) — `src/core/Machine.cpp`
+- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
+- **rtc_elapsed_differential_logic.cpp** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
+- **Machine::freezeHostClocks()** (5 connections) — `src/core/Machine.cpp`
+- **TtRtc::advanceCalendar()** (5 connections) — `src/io/TtRtc.cpp`
+- **parseRtcConfig()** (5 connections) — `src/gui/AppConfig.cpp`
+- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
+- **.RtcPhaseRig()** (4 connections) — `tests/rtc_long_phase_logic.cpp`
+- **rtc_bank_logic.cpp** (4 connections) — `tests/rtc_bank_logic.cpp`
+- **rtc_timer_logic.cpp** (4 connections) — `tests/rtc_timer_logic.cpp`
+- **address()** (3 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 56](Community_56.md) (22 shared connections)
-- [Community 495](Community_495.md) (9 shared connections)
-- [Community 456](Community_456.md) (5 shared connections)
-- [Community 228](Community_228.md) (4 shared connections)
-- [Community 175](Community_175.md) (3 shared connections)
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 452](Community_452.md) (3 shared connections)
-- [Community 291](Community_291.md) (2 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 606](Community_606.md) (2 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
+- [Community 52](Community_52.md) (21 shared connections)
+- [Community 10](Community_10.md) (12 shared connections)
+- [Community 39](Community_39.md) (9 shared connections)
+- [Community 228](Community_228.md) (7 shared connections)
+- [Community 142](Community_142.md) (6 shared connections)
+- [Community 452](Community_452.md) (6 shared connections)
+- [Community 116](Community_116.md) (4 shared connections)
+- [Community 165](Community_165.md) (3 shared connections)
+- [Community 124](Community_124.md) (3 shared connections)
+- [Community 644](Community_644.md) (2 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 129](Community_129.md) (2 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
+- `src/core/Machine.cpp`
+- `src/gui/App.cpp`
+- `src/gui/AppConfig.cpp`
+- `src/io/Rtc.hpp`
+- `src/io/TtRtc.cpp`
+- `tests/rtc_bank_logic.cpp`
+- `tests/rtc_elapsed_differential_logic.cpp`
+- `tests/rtc_long_elapsed_logic.cpp`
+- `tests/rtc_long_phase_logic.cpp`
+- `tests/rtc_timer_logic.cpp`
+- `tests/rtc_write_only_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 94 (73%)
-- INFERRED: 34 (27%)
+- EXTRACTED: 80 (52%)
+- INFERRED: 73 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

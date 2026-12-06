@@ -1,6 +1,6 @@
 # Community 454
 
-> 31 nodes
+> 33 nodes
 
 ## Key Concepts
 
@@ -19,6 +19,7 @@
 - **.save()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.load()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.in()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.setOverlayOrigin()** (4 connections) — `src/io/Ncr5380.hpp`
 - **.setWriteOverlay()** (4 connections) — `src/io/Ncr5380.hpp`
 - **readAll()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **writeAll()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
@@ -28,23 +29,22 @@
 - **2026-11-26 — Libretro : le disque dur dans l'état** (3 connections) — `CHANGELOG.md`
 - **.setWriteOverlay()** (2 connections) — `src/io/FalconIde.hpp`
 - **.setAcsiOverlayStandalone()** (2 connections) — `src/io/Fdc.hpp`
-- **.setAcsiWriteOverlay()** (2 connections) — `src/io/Fdc.hpp`
-- *... and 6 more nodes in this community*
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
 - [Community 223](Community_223.md) (7 shared connections)
 - [Community 103](Community_103.md) (4 shared connections)
-- [Community 102](Community_102.md) (3 shared connections)
+- [Community 91](Community_91.md) (4 shared connections)
 - [Community 548](Community_548.md) (3 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
+- [Community 154](Community_154.md) (2 shared connections)
 - [Community 12](Community_12.md) (2 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
-- [Community 272](Community_272.md) (1 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
+- [Community 234](Community_234.md) (1 shared connections)
 - [Community 117](Community_117.md) (1 shared connections)
-- [Community 520](Community_520.md) (1 shared connections)
 - [Community 85](Community_85.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
 
 ## Source Files
 
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 61 (73%)
-- INFERRED: 22 (27%)
+- EXTRACTED: 64 (74%)
+- INFERRED: 23 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

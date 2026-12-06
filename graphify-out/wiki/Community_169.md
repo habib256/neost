@@ -1,48 +1,45 @@
 # Community 169
 
-> 15 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.peek16()** (6 connections) — `src/core/Bus.hpp`
-- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
-- **time_t** (3 connections)
-- **.createInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.gemChDir()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.jokerTaken()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.setAutoStart()** (2 connections) — `src/io/GemdosHd.hpp`
-- **dateTime2Tos()** (2 connections) — `src/io/GemdosHd.cpp`
-- **clockProvider_** (2 connections) — `src/io/GemdosHd.hpp`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **midi_simplify.py** (13 connections) — `tools/midi_simplify.py`
+- **build()** (7 connections) — `tools/midi_simplify.py`
+- **build_per_channel()** (7 connections) — `tools/midi_simplify.py`
+- **detach_repeats()** (7 connections) — `tools/midi_simplify.py`
+- **main()** (7 connections) — `tools/midi_simplify.py`
+- **parse()** (6 connections) — `tools/midi_simplify.py`
+- **clamp_tempo()** (4 connections) — `tools/midi_simplify.py`
+- **wr_vlq()** (4 connections) — `tools/midi_simplify.py`
+- **short_name()** (3 connections) — `tools/midi_simplify.py`
+- **mtrk()** (2 connections) — `tools/midi_simplify.py`
+- **is_off()** (2 connections) — `tools/midi_simplify.py`
+- **rank()** (2 connections) — `tools/midi_simplify.py`
+- **rd_vlq()** (2 connections) — `tools/midi_simplify.py`
+- **is_on()** (1 connections) — `tools/midi_simplify.py`
+- **Rend le flux de notes « monophonique par hauteur », comme le jouait un…** (1 connections) — `tools/midi_simplify.py`
+- **Ramène tout tempo > MAX_BPM dans la plage du séquenceur en doublant les durées.…** (1 connections) — `tools/midi_simplify.py`
+- **SMF format 0, division `ppqn`, statut courant, une seule piste.** (1 connections) — `tools/midi_simplify.py`
+- **SMF format 1, une piste PAR CANAL MIDI (+ une piste de tempo). Pourquoi cette…** (1 connections) — `tools/midi_simplify.py`
+- **Nom 8.3 majuscule, unique — le GEMDOS ne montre rien d'autre. Un « préfixe…** (1 connections) — `tools/midi_simplify.py`
+- **(division, [(temps_absolu, ordre, octets_de_l_événement)]) — SysEx exclus.** (1 connections) — `tools/midi_simplify.py`
 
 ## Relationships
 
-- [Community 17](Community_17.md) (7 shared connections)
-- [Community 47](Community_47.md) (6 shared connections)
-- [Community 480](Community_480.md) (1 shared connections)
-- [Community 644](Community_644.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 416](Community_416.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 483](Community_483.md) (1 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 8](Community_8.md) (2 shared connections)
+- [Community 372](Community_372.md) (2 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/core/Bus.hpp`
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `tools/midi_simplify.py`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (66%)
-- INFERRED: 12 (34%)
+- EXTRACTED: 41 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

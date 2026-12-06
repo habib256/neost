@@ -4,38 +4,37 @@
 
 ## Key Concepts
 
-- **midi_compare.py** (15 connections) — `tools/midi_compare.py`
-- **compare()** (7 connections) — `tools/midi_compare.py`
-- **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
-- **main()** (5 connections) — `tools/midi_compare.py`
-- **read_log()** (5 connections) — `tools/midi_compare.py`
-- **read_smf()** (5 connections) — `tools/midi_compare.py`
-- **to_smf()** (4 connections) — `tools/midi_compare.py`
-- **notes_of()** (3 connections) — `tools/midi_compare.py`
-- **linfit()** (2 connections) — `tools/midi_compare.py`
-- **rd_vlq()** (2 connections) — `tools/midi_compare.py`
-- **wr_vlq()** (2 connections) — `tools/midi_compare.py`
-- **[(t_on, canal, note, vel, durée)] dans l'ordre des note-on ; CC64 à part.** (1 connections) — `tools/midi_compare.py`
-- **Compare ce qu'un séquenceur ST a RÉELLEMENT émis (journal `neost-headless…** (1 connections) — `tools/midi_compare.py`
-- **[(secondes, octets du message)] — canal, SysEx complets, temps réel.** (1 connections) — `tools/midi_compare.py`
+- **Rig** (16 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.edge()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.deadline()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.selectStart()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.arm()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.count()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.cycle()** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **unique_ptr** (1 connections)
+- **Geometry** (1 connections)
+- **Machine** (1 connections)
+- **frameStart** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **geometry** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **live** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **machine** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 359](Community_359.md) (4 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
-- [Community 70](Community_70.md) (2 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 230](Community_230.md) (3 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_compare_titles.py`
-- `tools/midi_compare.py`
+- `tests/machine_timer_b_aer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (76%)
+- INFERRED: 5 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

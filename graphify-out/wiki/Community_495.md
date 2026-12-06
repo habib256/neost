@@ -1,43 +1,32 @@
 # Community 495
 
-> 13 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **SccModemPort** (14 connections) — `src/net/HayesModem.cpp`
-- **makeSccModemPort()** (8 connections) — `src/net/HayesModem.cpp`
-- **.baud()** (4 connections) — `src/net/HayesModem.cpp`
-- **.setRi()** (4 connections) — `src/net/HayesModem.cpp`
-- **.SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
-- **.~SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
-- **.dtr()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::dropIncoming()** (3 connections) — `src/net/HayesModem.cpp`
-- **.dtrAsserted()** (3 connections) — `src/io/Scc.hpp`
-- **function** (3 connections)
-- **Scc** (3 connections)
-- **ring_** (3 connections) — `src/net/HayesModem.cpp`
-- **ch_** (1 connections) — `src/net/HayesModem.cpp`
+- **Rig** (8 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **.Rig()** (4 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **.wprt()** (4 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **.video()** (2 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **unique_ptr** (1 connections)
+- **Machine** (1 connections)
+- **machine** (1 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
 
 ## Relationships
 
-- [Community 100](Community_100.md) (9 shared connections)
-- [Community 19](Community_19.md) (3 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 456](Community_456.md) (2 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
+- [Community 230](Community_230.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
-- `src/net/HayesModem.cpp`
+- `tests/machine_fdc_media_vbl_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (82%)
-- INFERRED: 7 (18%)
+- EXTRACTED: 9 (64%)
+- INFERRED: 5 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

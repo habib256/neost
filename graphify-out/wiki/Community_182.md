@@ -1,6 +1,6 @@
 # Community 182
 
-> 21 nodes
+> 20 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **.finish()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
 - **.advance()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
 - **.irq()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.select()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
 - **.address()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
 - **Bus** (1 connections)
 - **Fdc** (1 connections)
@@ -28,11 +27,11 @@
 
 ## Relationships
 
-- [Community 98](Community_98.md) (5 shared connections)
-- [Community 142](Community_142.md) (3 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 435](Community_435.md) (5 shared connections)
+- [Community 39](Community_39.md) (3 shared connections)
+- [Community 676](Community_676.md) (1 shared connections)
 - [Community 41](Community_41.md) (1 shared connections)
-- [Community 185](Community_185.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
@@ -40,8 +39,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 29 (76%)
-- INFERRED: 9 (24%)
+- EXTRACTED: 29 (78%)
+- INFERRED: 8 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

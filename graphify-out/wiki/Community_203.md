@@ -1,53 +1,50 @@
 # Community 203
 
-> 34 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **.checkArea()** (19 connections) — `src/io/GemdosHd.hpp`
-- **ProcPaths** (11 connections) — `src/io/GemdosHd.hpp`
-- **.readLong()** (11 connections) — `src/io/GemdosHd.hpp`
-- **.ensureEntry()** (10 connections) — `src/io/GemdosHd.hpp`
-- **.chainEntry()** (8 connections) — `src/io/GemdosHd.hpp`
-- **.currentBasepage()** (8 connections) — `src/io/GemdosHd.hpp`
-- **.procEntry()** (7 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::reapDead()** (7 connections) — `src/io/GemdosHd.cpp`
-- **ForcedHandle** (6 connections) — `src/io/GemdosHd.hpp`
-- **.effectiveState()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.freezeChildren()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.readByte()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.setCurrentPath()** (6 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::currentDrive()** (6 connections) — `src/io/GemdosHd.cpp`
-- **.backingHandle()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.currentPath()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.getString()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.openByOther()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.setForcedHandle()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.readWord()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeByte()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeLong()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeWord()** (4 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::currentBasepage()** (4 connections) — `src/io/GemdosHd.cpp`
-- **.getValidFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
-- *... and 9 more nodes in this community*
+- **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
+- **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
+- **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
+- **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
+- **2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants** (2 connections) — `CHANGELOG.md`
+- **YM2149** (1 connections)
+- **acc_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **accN_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **dc_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **kHpfPerStep** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **kMaxStepsPerSample** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **last_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **primed_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **step_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **ym_** (1 connections) — `src/core/PsgAdcTap.hpp`
 
 ## Relationships
 
-- [Community 47](Community_47.md) (30 shared connections)
-- [Community 17](Community_17.md) (27 shared connections)
-- [Community 230](Community_230.md) (6 shared connections)
-- [Community 644](Community_644.md) (3 shared connections)
-- [Community 123](Community_123.md) (1 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
+- [Community 229](Community_229.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 234](Community_234.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `CHANGELOG.md`
+- `src/core/PsgAdcTap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 79 (65%)
-- INFERRED: 43 (35%)
+- EXTRACTED: 24 (69%)
+- INFERRED: 11 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

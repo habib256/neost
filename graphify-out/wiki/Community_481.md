@@ -1,34 +1,33 @@
 # Community 481
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **PriorityRig** (9 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.command()** (5 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.write()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.acknowledge()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.pop()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.PriorityRig()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_ack_priority_logic.cpp`
+- **HeatMapWindow.hpp** (8 connections) — `src/gui/HeatMapWindow.hpp`
+- **HeatMapWindow.hpp** (5 connections) — `src/gui/HeatMapWindow.hpp`
+- **HeatWindowDeleter** (4 connections) — `src/gui/HeatMapWindow.hpp`
+- **.operator()()** (3 connections) — `src/gui/HeatMapWindow.hpp`
+- **App** (2 connections) — `src/gui/HeatMapWindow.hpp`
+- **HeatWindow** (2 connections) — `src/gui/HeatMapWindow.hpp`
+- **Machine** (2 connections) — `src/gui/HeatMapWindow.hpp`
 
 ## Relationships
 
-- [Community 19](Community_19.md) (3 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
+- [Community 121](Community_121.md) (3 shared connections)
+- [Community 129](Community_129.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_ack_priority_logic.cpp`
+- `src/gui/HeatMapWindow.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 17 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

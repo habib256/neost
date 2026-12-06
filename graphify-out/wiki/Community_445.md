@@ -4,33 +4,31 @@
 
 ## Key Concepts
 
-- **GlueProbe** (7 connections) — `src/core/Shifter.hpp`
-- **.glueLineBytes()** (6 connections) — `src/core/Shifter.hpp`
-- **Shifter::glueBenchLine()** (4 connections) — `src/core/VideoGlue.cpp`
-- **.lineBytes()** (2 connections) — `src/core/Shifter.hpp`
-- **bytes** (1 connections) — `src/core/Shifter.hpp`
-- **end** (1 connections) — `src/core/Shifter.hpp`
-- **lineStart** (1 connections) — `src/core/Shifter.hpp`
-- **mask** (1 connections) — `src/core/Shifter.hpp`
-- **start** (1 connections) — `src/core/Shifter.hpp`
+- **archive_total_logic.cpp** (13 connections) — `tests/archive_total_logic.cpp`
+- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
+- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
+- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
+- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
+- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
+- **size_t** (1 connections)
+- **string** (1 connections)
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 5](Community_5.md) (4 shared connections)
-- [Community 138](Community_138.md) (1 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
+- [Community 223](Community_223.md) (3 shared connections)
+- [Community 129](Community_129.md) (3 shared connections)
+- [Community 452](Community_452.md) (2 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
-- `src/core/VideoGlue.cpp`
+- `tests/archive_total_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 23 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

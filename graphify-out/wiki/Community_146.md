@@ -1,47 +1,51 @@
 # Community 146
 
-> 21 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.dma()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.command()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.finish()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_written_marks_logic.cpp`
+- **Rig** (27 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.data()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.select()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
 - **Bus** (1 connections)
 - **Fdc** (1 connections)
 - **Mfp** (1 connections)
 - **Scheduler** (1 connections)
 - **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **indexes** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **live** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **bus** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **live** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **psg** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **sched** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
 
 ## Relationships
 
-- [Community 98](Community_98.md) (4 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 435](Community_435.md) (5 shared connections)
+- [Community 39](Community_39.md) (5 shared connections)
+- [Community 225](Community_225.md) (2 shared connections)
 - [Community 41](Community_41.md) (1 shared connections)
-- [Community 185](Community_185.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_written_marks_logic.cpp`
+- `tests/stx_read_address_crc_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (84%)
-- INFERRED: 6 (16%)
+- EXTRACTED: 36 (77%)
+- INFERRED: 11 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

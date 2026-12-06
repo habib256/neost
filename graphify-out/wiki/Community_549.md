@@ -1,31 +1,29 @@
 # Community 549
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **make_disk()** (8 connections) — `tools/make_doublerez_test.py`
-- **lines()** (5 connections) — `tools/make_doublerez_test.py`
-- **relative()** (4 connections) — `tools/make_doublerez_test.py`
-- **w()** (4 connections) — `tools/make_doublerez_test.py`
-- **delay()** (3 connections) — `tools/make_doublerez_test.py`
-- **label()** (3 connections) — `tools/make_doublerez_test.py`
-- **Path** (1 connections)
+- **assemble()** (7 connections) — `tools/run_falcon_dsp.py`
+- **emit()** (3 connections) — `tools/run_falcon_dsp.py`
+- **pcrel()** (3 connections) — `tools/run_falcon_dsp.py`
+- **xbios()** (2 connections) — `tools/run_falcon_dsp.py`
+- **Texte du PRG (mots 68000), adresses PC-relatives résolues ici.** (1 connections) — `tools/run_falcon_dsp.py`
 
 ## Relationships
 
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 152](Community_152.md) (2 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_doublerez_test.py`
+- `tools/run_falcon_dsp.py`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (88%)
-- INFERRED: 2 (12%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

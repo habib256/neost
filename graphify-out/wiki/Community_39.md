@@ -1,73 +1,78 @@
 # Community 39
 
-> 87 nodes
+> 213 nodes
 
 ## Key Concepts
 
-- **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
-- **.cancel()** (48 connections) — `src/core/Scheduler.hpp`
-- **Machine::installSchedulerCallbacks()** (46 connections) — `src/core/Machine.cpp`
-- **.retargetTimerB()** (18 connections) — `src/core/Machine.hpp`
-- **Modèle d'horloge (`Machine::runFrame`)** (17 connections) — `DEV.md`
-- **.scheduleFrameEvents()** (15 connections) — `src/core/Machine.hpp`
-- **Machine::retimeVidelLine_()** (10 connections) — `src/core/Machine.cpp`
-- **.runMfpTimersTo()** (10 connections) — `src/core/Scheduler.hpp`
-- **.armTbiEdge()** (9 connections) — `src/core/Machine.hpp`
-- **.onTbiPulseMode()** (9 connections) — `src/core/Machine.hpp`
-- **Machine::onTbiEdge()** (9 connections) — `src/core/Machine.cpp`
-- **.scanNextDue()** (9 connections) — `src/core/Scheduler.hpp`
-- **Machine::armDspSlice()** (8 connections) — `src/core/Machine.cpp`
-- **.syncTo()** (8 connections) — `src/core/Scheduler.hpp`
-- **kHblOff()** (8 connections) — `src/core/Machine.cpp`
-- **.tbiLevelAt()** (7 connections) — `src/core/Machine.hpp`
-- **.timerBEdgeCycle()** (7 connections) — `src/core/Machine.hpp`
-- **.setXsintLine()** (7 connections) — `src/io/Mfp.hpp`
-- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **.armCrossbar()** (6 connections) — `src/core/Machine.hpp`
-- **.addStolenCycles()** (6 connections) — `src/core/Scheduler.hpp`
-- **P2 — Datation d'événements localisée** (6 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Prochains travaux de précision** (6 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Instruction garée (coroutine de `runFrame`)** (6 connections) — `docs/CPU_SWAP_GATE.md`
-- **3. MFP 68901 (mfp.c)** (6 connections) — `docs/HATARI_MAPPING.md`
-- *... and 62 more nodes in this community*
+- **.saver()** (127 connections) — `src/core/StateArchive.hpp`
+- **.loader()** (126 connections) — `src/core/StateArchive.hpp`
+- **.runTo()** (101 connections) — `src/core/Scheduler.hpp`
+- **.read8()** (69 connections) — `src/io/Mfp.hpp`
+- **.nextDue()** (57 connections) — `src/core/Scheduler.hpp`
+- **.rawCyclesUntil()** (48 connections) — `src/core/Scheduler.hpp`
+- **.serialize()** (40 connections) — `src/core/Scheduler.hpp`
+- **.now()** (31 connections) — `src/core/Scheduler.hpp`
+- **.setScheduler()** (23 connections) — `src/io/Mfp.hpp`
+- **testMfpGpipLines()** (22 connections) — `tests/mfp_gpip_lines_logic.cpp`
+- **.cyclesUntil()** (21 connections) — `src/core/Scheduler.hpp`
+- **testMfpAsyncBreak()** (21 connections) — `tests/mfp_async_break_logic.cpp`
+- **.serialize()** (20 connections) — `src/io/Mfp.hpp`
+- **testDmaSoundMono()** (20 connections) — `tests/dmasound_mono_logic.cpp`
+- **Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15)** (19 connections) — `CHANGELOG.md`
+- **testMfpTurnaround()** (18 connections) — `tests/mfp_turnaround_logic.cpp`
+- **testMfpRxTiming()** (17 connections) — `tests/mfp_rx_timing_logic.cpp`
+- **testMfpTx()** (17 connections) — `tests/mfp_tx_logic.cpp`
+- **.receiveByte()** (16 connections) — `src/io/Mfp.hpp`
+- **testMfpBreak()** (16 connections) — `tests/mfp_break_logic.cpp`
+- **testMfpRxEnable()** (16 connections) — `tests/mfp_rx_enable_logic.cpp`
+- **testMfpRxFormat()** (16 connections) — `tests/mfp_rx_format_logic.cpp`
+- **testMfpUnderrunClear()** (16 connections) — `tests/mfp_underrun_clear_logic.cpp`
+- **testMfpUnderrun()** (16 connections) — `tests/mfp_underrun_logic.cpp`
+- **testMfpClock()** (15 connections) — `tests/mfp_clock_logic.cpp`
+- *... and 188 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (44 shared connections)
-- [Community 10](Community_10.md) (31 shared connections)
-- [Community 142](Community_142.md) (24 shared connections)
-- [Community 7](Community_7.md) (19 shared connections)
-- [Community 41](Community_41.md) (11 shared connections)
-- [Community 62](Community_62.md) (9 shared connections)
+- [Community 452](Community_452.md) (121 shared connections)
+- [Community 142](Community_142.md) (87 shared connections)
+- [Community 6](Community_6.md) (83 shared connections)
+- [Community 41](Community_41.md) (72 shared connections)
+- [Community 116](Community_116.md) (38 shared connections)
+- [Community 88](Community_88.md) (36 shared connections)
+- [Community 327](Community_327.md) (26 shared connections)
+- [Community 10](Community_10.md) (22 shared connections)
+- [Community 155](Community_155.md) (15 shared connections)
+- [Community 230](Community_230.md) (11 shared connections)
+- [Community 435](Community_435.md) (9 shared connections)
 - [Community 37](Community_37.md) (9 shared connections)
-- [Community 116](Community_116.md) (8 shared connections)
-- [Community 13](Community_13.md) (8 shared connections)
-- [Community 5](Community_5.md) (6 shared connections)
-- [Community 19](Community_19.md) (6 shared connections)
-- [Community 27](Community_27.md) (5 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `DEV.md`
-- `docs/CPU_SWAP_GATE.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
+- `docs/PERFORMANCE.md`
 - `src/core/Scheduler.hpp`
-- `src/core/Shifter.hpp`
-- `src/core/VideoGlue.cpp`
-- `src/io/FalconIde.cpp`
+- `src/core/StateArchive.hpp`
 - `src/io/Fdc.hpp`
-- `src/io/Ikbd.hpp`
 - `src/io/Mfp.hpp`
-- `src/io/Ncr5380.hpp`
+- `src/net/HayesModem.cpp`
+- `tests/acsi_write_destination_logic.cpp`
+- `tests/blitter_reset_instruction_logic.cpp`
+- `tests/blitter_reset_retention_logic.cpp`
+- `tests/blitter_rmw_logic.cpp`
+- `tests/crossbar_logic.cpp`
+- `tests/dmasound_microwire_byte_logic.cpp`
+- `tests/dmasound_microwire_timing_logic.cpp`
+- `tests/dmasound_mono_logic.cpp`
+- `tests/dmasound_state_bounds_logic.cpp`
+- `tests/fdc_acsi_logic.cpp`
+- `tests/fdc_media_change_logic.cpp`
+- `tests/fdc_mount_guard_logic.cpp`
+- `tests/fdc_register_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 173 (47%)
-- INFERRED: 194 (53%)
+- EXTRACTED: 582 (48%)
+- INFERRED: 638 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

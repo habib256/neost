@@ -1,32 +1,29 @@
 # Community 552
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **HeatMapWindow.hpp** (8 connections) — `src/gui/HeatMapWindow.hpp`
-- **HeatMapWindow.hpp** (5 connections) — `src/gui/HeatMapWindow.hpp`
-- **HeatWindowDeleter** (4 connections) — `src/gui/HeatMapWindow.hpp`
-- **App** (2 connections) — `src/gui/HeatMapWindow.hpp`
-- **HeatWindow** (2 connections) — `src/gui/HeatMapWindow.hpp`
-- **Machine** (2 connections) — `src/gui/HeatMapWindow.hpp`
+- **.resume()** (5 connections) — `src/core/EmuFiber.hpp`
+- **.switchToFiber()** (3 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::abort()** (2 connections) — `src/core/EmuFiber.cpp`
+- **function** (1 connections)
 
 ## Relationships
 
-- [Community 121](Community_121.md) (2 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 216](Community_216.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 59](Community_59.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/HeatMapWindow.hpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (62%)
+- INFERRED: 3 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

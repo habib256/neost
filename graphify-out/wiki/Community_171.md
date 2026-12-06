@@ -1,6 +1,6 @@
 # Community 171
 
-> 27 nodes
+> 28 nodes
 
 ## Key Concepts
 
@@ -17,6 +17,7 @@
 - **dimUsedCases()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **stImage()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **stxReadOnlyCase()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **DiskImageCodec.hpp** (6 connections) — `src/io/DiskImageCodec.hpp`
 - **TempDir** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **readFile()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **stxImage()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
@@ -28,28 +29,31 @@
 - **.TempDir()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **.equal()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **unique_ptr** (1 connections)
-- **count** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- *... and 2 more nodes in this community*
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 452](Community_452.md) (7 shared connections)
+- [Community 452](Community_452.md) (5 shared connections)
+- [Community 228](Community_228.md) (5 shared connections)
 - [Community 23](Community_23.md) (4 shared connections)
-- [Community 228](Community_228.md) (4 shared connections)
 - [Community 223](Community_223.md) (3 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 117](Community_117.md) (2 shared connections)
+- [Community 129](Community_129.md) (2 shared connections)
 - [Community 116](Community_116.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
 - [Community 195](Community_195.md) (1 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
+- [Community 302](Community_302.md) (1 shared connections)
 
 ## Source Files
 
+- `src/io/DiskImageCodec.hpp`
 - `tests/fdc_mount_guard_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 93 (97%)
+- EXTRACTED: 98 (97%)
 - INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 

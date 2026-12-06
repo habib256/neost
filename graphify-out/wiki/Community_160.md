@@ -1,57 +1,62 @@
 # Community 160
 
-> 38 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **run_falcon_dsp.py** (40 connections) — `tools/run_falcon_dsp.py`
-- **D56** (28 connections) — `tools/run_falcon_dsp.py`
-- **main()** (20 connections) — `tools/run_falcon_dsp.py`
-- **dsp_misc()** (13 connections) — `tools/run_falcon_dsp.py`
-- **.label()** (12 connections) — `tools/run_falcon_dsp.py`
-- **dsp_ssi()** (12 connections) — `tools/run_falcon_sound.py`
-- **.alu()** (11 connections) — `tools/run_falcon_dsp.py`
-- **.jmp()** (11 connections) — `tools/run_falcon_dsp.py`
-- **.wait()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_burst()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_emit()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p1()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p2()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p3()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p4()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_sum()** (11 connections) — `tools/run_falcon_dsp.py`
-- **.to_htx()** (10 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p5()** (10 connections) — `tools/run_falcon_dsp.py`
-- **.from_hrx()** (8 connections) — `tools/run_falcon_dsp.py`
-- **.movei()** (7 connections) — `tools/run_falcon_dsp.py`
-- **.do()** (6 connections) — `tools/run_falcon_dsp.py`
-- **check_load()** (5 connections) — `tools/run_falcon_dsp.py`
-- **check_streams()** (4 connections) — `tools/run_falcon_dsp.py`
-- **.here()** (4 connections) — `tools/run_falcon_dsp.py`
-- **run_case()** (4 connections) — `tools/run_falcon_dsp.py`
-- *... and 13 more nodes in this community*
+- **.slotDmaPlay()** (15 connections) — `src/core/Crossbar.hpp`
+- **.dspRecvStart()** (14 connections) — `src/core/Crossbar.hpp`
+- **.deliver()** (13 connections) — `src/core/Crossbar.hpp`
+- **.processSlot()** (12 connections) — `src/core/Crossbar.hpp`
+- **.sourceNeedsClock()** (11 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::reconfigure()** (10 connections) — `src/core/Crossbar.cpp`
+- **.slotDspXmit()** (9 connections) — `src/core/Crossbar.hpp`
+- **.sourceWords()** (9 connections) — `src/core/Crossbar.hpp`
+- **.dspXmitLoad()** (8 connections) — `src/core/Crossbar.hpp`
+- **.rate()** (8 connections) — `src/core/Crossbar.hpp`
+- **.sourceClock()** (8 connections) — `src/core/Crossbar.hpp`
+- **.toDspRecv()** (8 connections) — `src/core/Crossbar.hpp`
+- **.destSource()** (7 connections) — `src/core/Crossbar.hpp`
+- **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **.recordHandshakeFromDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **.slotAdc()** (6 connections) — `src/core/Crossbar.hpp`
+- **.dspRecvConnected()** (6 connections) — `src/core/Crossbar.hpp`
+- **.hsDspShift()** (6 connections) — `src/core/Crossbar.hpp`
+- **Source** (6 connections)
+- **dspSync_** (6 connections) — `src/core/Crossbar.hpp`
+- **.divisorFor()** (5 connections) — `src/core/Crossbar.hpp`
+- **.slotExtIn()** (5 connections) — `src/core/Crossbar.hpp`
+- **.ssiRxWordStart()** (5 connections) — `src/io/Dsp56001.hpp`
+- **Crossbar::dspSlots()** (5 connections) — `src/core/Crossbar.cpp`
+- **.dspXmitConnected()** (4 connections) — `src/core/Crossbar.hpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 128](Community_128.md) (15 shared connections)
-- [Community 54](Community_54.md) (11 shared connections)
-- [Community 313](Community_313.md) (6 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 26](Community_26.md) (4 shared connections)
-- [Community 247](Community_247.md) (3 shared connections)
-- [Community 620](Community_620.md) (2 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
+- [Community 133](Community_133.md) (32 shared connections)
+- [Community 96](Community_96.md) (25 shared connections)
+- [Community 201](Community_201.md) (6 shared connections)
+- [Community 545](Community_545.md) (4 shared connections)
+- [Community 74](Community_74.md) (4 shared connections)
+- [Community 449](Community_449.md) (2 shared connections)
+- [Community 630](Community_630.md) (1 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
+- [Community 632](Community_632.md) (1 shared connections)
+- [Community 77](Community_77.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 473](Community_473.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_falcon_dsp.py`
-- `tools/run_falcon_sound.py`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/Crossbar.cpp`
+- `src/core/Crossbar.hpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 97 (53%)
-- INFERRED: 86 (47%)
+- EXTRACTED: 73 (49%)
+- INFERRED: 77 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

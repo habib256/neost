@@ -1,58 +1,58 @@
 # Community 236
 
-> 28 nodes
+> 47 nodes
 
 ## Key Concepts
 
 - **HotList** (23 connections) — `src/core/HeatMapView.hpp`
-- **testHotList()** (15 connections) — `tests/heatmapview_logic.cpp`
+- **NavHistory** (17 connections) — `src/core/HeatMapView.hpp`
+- **NavSpot** (13 connections) — `src/core/HeatMapView.hpp`
 - **HotCell** (10 connections) — `src/core/HeatMapView.hpp`
-- **.step()** (10 connections) — `src/core/HeatMapView.hpp`
+- **Axis** (9 connections) — `src/core/HeatMapView.hpp`
+- **vector** (9 connections)
+- **.back()** (4 connections) — `src/core/HeatMapView.hpp`
+- **.forward()** (4 connections) — `src/core/HeatMapView.hpp`
+- **.jumped()** (4 connections) — `src/core/HeatMapView.hpp`
+- **.count()** (4 connections) — `src/core/HeatMapView.hpp`
 - **.top()** (4 connections) — `src/core/HeatMapView.hpp`
-- **lumaRun()** (4 connections) — `src/core/HeatMapView.cpp`
+- **heatGoSpot()** (4 connections) — `src/gui/HeatMapCanvas.cpp`
+- **size_t** (4 connections)
 - **.pagesScanned()** (3 connections) — `src/core/HeatMapView.hpp`
-- **hotterThan()** (3 connections) — `src/core/HeatMapView.cpp`
-- **wordLuma()** (3 connections) — `src/core/HeatMapView.cpp`
+- **.backSize()** (3 connections) — `src/core/HeatMapView.hpp`
+- **.clear()** (3 connections) — `src/core/HeatMapView.hpp`
 - **.passes()** (2 connections) — `src/core/HeatMapView.hpp`
 - **.ready()** (2 connections) — `src/core/HeatMapView.hpp`
 - **HotList::restart()** (2 connections) — `src/core/HeatMapView.cpp`
-- **size_t** (2 connections)
-- **R** (2 connections) — `tests/heatmapview_logic.cpp`
+- **.canBack()** (2 connections) — `src/core/HeatMapView.hpp`
+- **.canForward()** (2 connections) — `src/core/HeatMapView.hpp`
 - **.restart()** (1 connections) — `src/core/HeatMapView.hpp`
 - **.restart()** (1 connections) — `src/core/HeatMapView.hpp`
 - **.HotList()** (1 connections) — `src/core/HeatMapView.hpp`
-- **cell** (1 connections) — `src/core/HeatMapView.hpp`
-- **count** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **epoch_** (1 connections) — `src/core/HeatMapView.hpp`
-- **heap_** (1 connections) — `src/core/HeatMapView.hpp`
-- **kDefault** (1 connections) — `src/core/HeatMapView.hpp`
-- **n_** (1 connections) — `src/core/HeatMapView.hpp`
-- **pub_** (1 connections) — `src/core/HeatMapView.hpp`
-- *... and 3 more nodes in this community*
+- **.NavHistory()** (1 connections) — `src/core/HeatMapView.hpp`
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 141](Community_141.md) (9 shared connections)
-- [Community 114](Community_114.md) (8 shared connections)
-- [Community 221](Community_221.md) (5 shared connections)
-- [Community 4](Community_4.md) (4 shared connections)
-- [Community 273](Community_273.md) (2 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 60](Community_60.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
+- [Community 141](Community_141.md) (20 shared connections)
+- [Community 114](Community_114.md) (7 shared connections)
+- [Community 4](Community_4.md) (6 shared connections)
+- [Community 121](Community_121.md) (3 shared connections)
+- [Community 71](Community_71.md) (3 shared connections)
+- [Community 60](Community_60.md) (2 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
+- [Community 222](Community_222.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/HeatMapView.cpp`
 - `src/core/HeatMapView.hpp`
-- `tests/heatmapview_logic.cpp`
+- `src/gui/HeatMapCanvas.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 51 (77%)
-- INFERRED: 15 (23%)
+- EXTRACTED: 85 (86%)
+- INFERRED: 14 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

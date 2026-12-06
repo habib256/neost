@@ -1,10 +1,11 @@
 # Community 392
 
-> 19 nodes
+> 20 nodes
 
 ## Key Concepts
 
 - **Dev** (23 connections) — `src/io/Acsi.hpp`
+- **string** (2 connections)
 - **map** (1 connections)
 - **base** (1 connections) — `src/io/Acsi.hpp`
 - **blockSize** (1 connections) — `src/io/Acsi.hpp`
@@ -26,7 +27,8 @@
 
 ## Relationships
 
-- [Community 103](Community_103.md) (5 shared connections)
+- [Community 103](Community_103.md) (4 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
 
 ## Source Files
 
@@ -34,7 +36,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
+- EXTRACTED: 24 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

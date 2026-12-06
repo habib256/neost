@@ -1,33 +1,30 @@
 # Community 492
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **GlScreen** (10 connections) — `src/gui/StScreenView.hpp`
-- **.blitTexFullscreen()** (5 connections) — `src/gui/StScreenView.hpp`
-- **.drawFullscreen()** (2 connections) — `src/gui/StScreenView.hpp`
-- **GLuint** (2 connections)
-- **.init()** (1 connections) — `src/gui/StScreenView.hpp`
-- **h** (1 connections) — `src/gui/StScreenView.hpp`
-- **tex** (1 connections) — `src/gui/StScreenView.hpp`
-- **w** (1 connections) — `src/gui/StScreenView.hpp`
+- **RuntimeOptions** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **driveSound** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **driveVolume** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **fastFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **midiIn** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mouseSpeed** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mouseStick** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 416](Community_416.md) (1 shared connections)
-- [Community 43](Community_43.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StScreenView.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

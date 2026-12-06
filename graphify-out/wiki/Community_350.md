@@ -1,43 +1,42 @@
 # Community 350
 
-> 15 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **GemdosContent** (26 connections) — `src/io/GemdosContent.hpp`
-- **GuestEdit** (5 connections) — `src/io/GemdosContent.hpp`
-- **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
-- **string** (3 connections)
-- **.bytesRead()** (2 connections) — `src/io/GemdosContent.hpp`
-- **.replacedAll()** (1 connections) — `src/io/GemdosContent.hpp`
-- **.GuestEdit()** (1 connections) — `src/io/GemdosContent.hpp`
-- **.operator=()** (1 connections) — `src/io/GemdosContent.hpp`
-- **map** (1 connections)
-- **size_t** (1 connections)
-- **clock_** (1 connections) — `src/io/GemdosContent.hpp`
-- **files_** (1 connections) — `src/io/GemdosContent.hpp`
-- **path_** (1 connections) — `src/io/GemdosContent.hpp`
-- **kMaxContents** (1 connections) — `src/io/GemdosContent.hpp`
-- **kMaxFiles** (1 connections) — `src/io/GemdosContent.hpp`
+- **7. Bus, mémoire, bus error — `Bus.cpp` ↔ `ioMem*.c`, `cpu/memory.c`, `stMemory.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.rdMfp()** (7 connections) — `src/core/Bus.hpp`
+- **.wrMfp()** (6 connections) — `src/core/Bus.hpp`
+- **Faux positifs** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.addMfpWaitCycles()** (2 connections) — `src/core/Cpu68k.hpp`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 242](Community_242.md) (10 shared connections)
-- [Community 184](Community_184.md) (2 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 497](Community_497.md) (1 shared connections)
-- [Community 228](Community_228.md) (1 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
+- [Community 644](Community_644.md) (4 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 11 (42%)
+- INFERRED: 15 (58%)
 - AMBIGUOUS: 0 (0%)
 
 ---

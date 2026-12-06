@@ -1,63 +1,60 @@
 # Community 4
 
-> 47 nodes
+> 70 nodes
 
 ## Key Concepts
 
-- **HeatMapView.hpp** (49 connections) — `src/core/HeatMapView.hpp`
 - **HeatMapView.hpp** (45 connections) — `src/core/HeatMapView.hpp`
-- **HeatMapWindowState.hpp** (24 connections) — `src/gui/HeatMapWindowState.hpp`
-- **HeatReport.hpp** (18 connections) — `src/headless/HeatReport.hpp`
-- **HeatMap.hpp** (13 connections) — `src/core/HeatMap.hpp`
+- **ComposeScratch** (16 connections) — `src/core/HeatMapView.hpp`
+- **CellRange** (14 connections) — `src/core/HeatMapView.hpp`
+- **RegionSpan** (11 connections) — `src/core/HeatMapView.hpp`
 - **AxisLabel** (9 connections) — `src/core/HeatMapView.hpp`
 - **ComposeStats** (9 connections) — `src/core/HeatMapView.hpp`
-- **HeatMap.hpp** (9 connections) — `src/core/HeatMap.hpp`
-- **MapKey** (8 connections) — `src/core/HeatMapView.hpp`
-- **HeatSession.hpp** (8 connections) — `src/core/HeatSession.hpp`
+- **SystemVariable** (8 connections) — `src/core/HeatMapView.hpp`
+- **RangeSummary** (8 connections) — `src/core/HeatMapView.hpp`
+- **summarizeRange()** (8 connections) — `src/core/HeatMapView.cpp`
+- **ExportType** (7 connections) — `src/core/HeatMapView.hpp`
 - **ComposeTap** (5 connections) — `src/core/HeatMapView.hpp`
 - **Rgb** (5 connections) — `src/core/HeatMapView.hpp`
 - **CellSpan** (5 connections) — `src/core/HeatMapView.hpp`
 - **WatchSpan** (5 connections) — `src/core/HeatMapView.hpp`
-- **CanvasPoint** (5 connections) — `src/core/HeatMapView.hpp`
-- **Scheduler** (4 connections) — `src/core/HeatMap.hpp`
+- **.cells()** (3 connections) — `src/core/HeatMapView.hpp`
 - **Bus** (2 connections) — `src/core/HeatMapView.hpp`
-- **App** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **Machine** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **.operator[]()** (2 connections) — `src/core/HeatMapView.hpp`
 - **focus** (1 connections) — `src/core/HeatMapView.hpp`
 - **moved** (1 connections) — `src/core/HeatMapView.hpp`
 - **row** (1 connections) — `src/core/HeatMapView.hpp`
 - **seg** (1 connections) — `src/core/HeatMapView.hpp`
 - **tick** (1 connections) — `src/core/HeatMapView.hpp`
 - **y** (1 connections) — `src/core/HeatMapView.hpp`
-- *... and 22 more nodes in this community*
+- **hi** (1 connections) — `src/core/HeatMapView.hpp`
+- **lo** (1 connections) — `src/core/HeatMapView.hpp`
+- *... and 45 more nodes in this community*
 
 ## Relationships
 
-- [Community 228](Community_228.md) (21 shared connections)
-- [Community 114](Community_114.md) (17 shared connections)
-- [Community 71](Community_71.md) (13 shared connections)
-- [Community 452](Community_452.md) (11 shared connections)
-- [Community 141](Community_141.md) (10 shared connections)
-- [Community 273](Community_273.md) (8 shared connections)
-- [Community 221](Community_221.md) (6 shared connections)
-- [Community 129](Community_129.md) (6 shared connections)
-- [Community 223](Community_223.md) (6 shared connections)
-- [Community 222](Community_222.md) (6 shared connections)
-- [Community 362](Community_362.md) (4 shared connections)
-- [Community 270](Community_270.md) (4 shared connections)
+- [Community 114](Community_114.md) (23 shared connections)
+- [Community 141](Community_141.md) (17 shared connections)
+- [Community 236](Community_236.md) (6 shared connections)
+- [Community 189](Community_189.md) (4 shared connections)
+- [Community 71](Community_71.md) (4 shared connections)
+- [Community 222](Community_222.md) (2 shared connections)
+- [Community 60](Community_60.md) (2 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
+- [Community 129](Community_129.md) (2 shared connections)
+- [Community 228](Community_228.md) (2 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
+- [Community 272](Community_272.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMap.hpp`
+- `src/core/HeatMapView.cpp`
 - `src/core/HeatMapView.hpp`
-- `src/core/HeatSession.hpp`
-- `src/gui/HeatMapWindowState.hpp`
-- `src/headless/HeatReport.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 193 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 138 (97%)
+- INFERRED: 5 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

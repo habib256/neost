@@ -1,64 +1,71 @@
 # Community 14
 
-> 160 nodes
+> 210 nodes
 
 ## Key Concepts
 
 - **Bus** (316 connections) — `src/core/Bus.hpp`
 - **.videl()** (22 connections) — `src/core/Bus.hpp`
 - **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
+- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
+- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
+- **.ioAccessWidth()** (10 connections) — `src/core/Bus.hpp`
 - **.megaSteCacheFlushIfEnabled()** (10 connections) — `src/core/Bus.hpp`
 - **.ttVideoMode()** (9 connections) — `src/core/Bus.hpp`
 - **.aciaOddByteIsChipCycle()** (8 connections) — `src/core/Bus.hpp`
-- **.dmaFixtureTransfer()** (8 connections) — `src/io/Fdc.hpp`
+- **.mmioSlotFor()** (8 connections) — `src/core/Bus.hpp`
+- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
+- **FalconMonitor** (7 connections) — `src/core/Bus.hpp`
+- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **IoBlock** (6 connections) — `src/core/Bus.hpp`
 - **.steVpaVoidWait()** (6 connections) — `src/core/Bus.hpp`
+- **.renderTtLine()** (6 connections) — `src/core/Shifter.hpp`
+- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
 - **.megaSteReset()** (6 connections) — `src/core/Bus.hpp`
+- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
+- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
+- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
 - **HeatPause** (5 connections) — `src/core/Bus.hpp`
-- **.megaSteCacheable()** (5 connections) — `src/core/Bus.hpp`
-- **.rdDsp()** (5 connections) — `src/core/Bus.hpp`
-- **.rdIkbd()** (5 connections) — `src/core/Bus.hpp`
-- **.rdMidi()** (5 connections) — `src/core/Bus.hpp`
-- **.rdScc()** (5 connections) — `src/core/Bus.hpp`
-- **.syncTtPaletteToSt()** (5 connections) — `src/core/Bus.hpp`
-- **.wrDsp()** (5 connections) — `src/core/Bus.hpp`
-- **.wrIkbd()** (5 connections) — `src/core/Bus.hpp`
-- **.wrMidi()** (5 connections) — `src/core/Bus.hpp`
-- **.wrMsteCtl()** (5 connections) — `src/core/Bus.hpp`
-- **.wrScc()** (5 connections) — `src/core/Bus.hpp`
-- **.wrShifter()** (5 connections) — `src/core/Bus.hpp`
-- **.hostRead8()** (5 connections) — `src/io/Dsp56001.hpp`
-- **GemdosHd::flushCache()** (5 connections) — `src/io/GemdosHd.cpp`
-- **HeatHostScope** (4 connections) — `src/core/Bus.hpp`
-- *... and 135 more nodes in this community*
+- **MmioRange** (5 connections) — `src/core/Bus.hpp`
+- **.loadCart()** (5 connections) — `src/core/Bus.hpp`
+- *... and 185 more nodes in this community*
 
 ## Relationships
 
-- [Community 644](Community_644.md) (53 shared connections)
-- [Community 452](Community_452.md) (49 shared connections)
-- [Community 67](Community_67.md) (17 shared connections)
-- [Community 116](Community_116.md) (14 shared connections)
-- [Community 376](Community_376.md) (13 shared connections)
-- [Community 27](Community_27.md) (12 shared connections)
-- [Community 230](Community_230.md) (11 shared connections)
-- [Community 200](Community_200.md) (6 shared connections)
-- [Community 37](Community_37.md) (5 shared connections)
-- [Community 246](Community_246.md) (5 shared connections)
-- [Community 102](Community_102.md) (4 shared connections)
-- [Community 442](Community_442.md) (4 shared connections)
+- [Community 644](Community_644.md) (103 shared connections)
+- [Community 228](Community_228.md) (19 shared connections)
+- [Community 67](Community_67.md) (19 shared connections)
+- [Community 27](Community_27.md) (13 shared connections)
+- [Community 10](Community_10.md) (11 shared connections)
+- [Community 230](Community_230.md) (10 shared connections)
+- [Community 214](Community_214.md) (8 shared connections)
+- [Community 200](Community_200.md) (7 shared connections)
+- [Community 116](Community_116.md) (7 shared connections)
+- [Community 5](Community_5.md) (7 shared connections)
+- [Community 37](Community_37.md) (6 shared connections)
+- [Community 91](Community_91.md) (5 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `DEV.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/BitmapView.cpp`
 - `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
+- `src/core/CartDevice.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/Shifter.hpp`
 - `src/io/Dsp56001.hpp`
-- `src/io/Fdc.hpp`
 - `src/io/GemdosHd.cpp`
-- `src/io/TtRtc.hpp`
+- `src/io/MidiAcia.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 362 (76%)
-- INFERRED: 114 (24%)
+- EXTRACTED: 425 (73%)
+- INFERRED: 156 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

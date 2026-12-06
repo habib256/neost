@@ -1631,3 +1631,30 @@ vingtaine de fois à froid sur un Falcon (une sur dix environ doit se figer au m
 en noir juste après l'écran 800 × 240 du début), ou la durée d'un `andi.b` sur le MFP mesurée
 à l'analyseur logique.
 
+## Conseils de compatibilité affichés dans Floppies
+
+Chaque conseil décrit une édition précise et le résultat des essais. NeoST
+associe les entrées au nom, à la taille et au CRC-32 de l'image. Le montage
+seul garde la configuration active. Le redémarrage avec le profil testé
+applique les réglages indiqués et démarre avec la disquette dans le lecteur A.
+
+| Édition | Configuration et comportement observé | Conseil et résultat vérifié |
+|---|---|---|
+| The Secret of Monkey Island, Automation 483A | STE, TOS 1.62 UK. Double faute de bus après Espace dans `M_LOADER.TOS`. | ST, TOS 1.04 UK, 1 Mo. L'intro passe et Entrée conduit à l'écran de protection. |
+| The New Zealand Story, D-Bug/Vapour | Le dépaqueteur échoue en 1 ou 2 Mo. | 4 Mo. Le niveau 1 est jouable. |
+| Closure, Sync | Refuse de démarrer en 512 Ko. | 1 Mo minimum. La démo démarre. [Journal d'enquête](CLOSURE_CHANTIER.md#cycle-6-2026-08-12--le-hachis-cerné--motifs-de-transitoires-hors-répertoire) |
+| No Cooper, 1984 | Mega ST. Le passage de l'intro peut arrêter le 68000. | ST, TOS 1.02 UK, 1 Mo. La démo continue après l'intro. |
+| Stardust, Hardcore, disque 1 | ST. Le programme utilise le son DMA du STE. | STE, TOS 1.62 FR, 1 Mo. Intro et présentation vérifiées. |
+| Blood Money, Delight/Superior | Écran noir après l'intro en 512 Ko. | 1 Mo. La partie démarre. |
+| Cubase Lite, `cubase_lite.st` | Sous EmuTOS 192 FR, plantage MROS. Sous TOS 1.04 FR en couleur, boîte de choix du pilote d'écran. | Mega ST, TOS 1.04 FR, 1 Mo, monochrome. La fenêtre Arrange s'ouvre. |
+| Bolo, édition EMT | Le jeu utilise des graphismes conçus pour la haute résolution. Des éditions disposent aussi d'un mode couleur. | Monochrome 640 × 400 conseillé. La partie n'a pas été vérifiée sur l'image EMT. [Comparaison des modes](https://www.mobygames.com/game/13151/bolo/screenshots/atari-st/620321/) |
+
+Pour Monkey Island, SHA-256 de `A_483_A.ST` :
+`b3d238cb0b9f613c3677e1efca765ea4bcee9d5c65820a6db462e63c16106ee4`.
+Un démarrage direct de `M_LOADER.TOS` depuis une copie de la disquette (menu
+`AUTO` désactivé) reproduit l'arrêt après Espace dans NeoST `43c5f3dd` et dans
+Hatari `36a8acf0`. La dernière écriture faute à `$FEFFFE` sur le bus 24 bits.
+NeoST indique le PC de début d'instruction `$E09608`, Hatari `$E0960C`. Les
+essais comparent les deux profils complets. La cause n'a pas été isolée entre
+le modèle STE et la version du TOS, et le comportement sur le fer reste à
+vérifier.

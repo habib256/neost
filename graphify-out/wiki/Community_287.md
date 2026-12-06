@@ -1,42 +1,40 @@
 # Community 287
 
-> 12 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **hog_rig.hpp** (14 connections) — `tests/hog_rig.hpp`
-- **follow()** (8 connections) — `tests/hog_rig.hpp`
-- **unpark()** (7 connections) — `tests/hog_rig.hpp`
-- **park()** (6 connections) — `tests/hog_rig.hpp`
-- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
-- **bare()** (5 connections) — `tests/hog_rig.hpp`
-- **boot()** (5 connections) — `tests/hog_rig.hpp`
-- **Machine** (5 connections)
-- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
-- **resign()** (3 connections) — `tests/hog_rig.hpp`
-- **vector** (3 connections)
-- **unique_ptr** (2 connections)
+- **Rig** (10 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **mfp_rx_overrun_logic.cpp** (6 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **testMfpRxOverrun()** (5 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **Checks** (4 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **.clearPending()** (2 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **main()** (2 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **.equal()** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **count** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **failures** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **live** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **mfp** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **route** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **scheduler** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
 
 ## Relationships
 
-- [Community 223](Community_223.md) (5 shared connections)
-- [Community 116](Community_116.md) (4 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 360](Community_360.md) (2 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 228](Community_228.md) (1 shared connections)
+- [Community 39](Community_39.md) (3 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 452](Community_452.md) (2 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/hog_rig.hpp`
-- `tests/state_refusal_logic.cpp`
+- `tests/mfp_rx_overrun_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (65%)
-- INFERRED: 15 (35%)
+- EXTRACTED: 21 (91%)
+- INFERRED: 2 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

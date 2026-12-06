@@ -1,32 +1,31 @@
 # Community 491
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **testFdcTrackIdLocation()** (6 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **trackImage()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.equal()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **main()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **vector** (1 connections)
-- **count** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **Labels** (10 connections) — `src/io/Ncr5380.hpp`
+- **bounds** (1 connections) — `src/io/Ncr5380.hpp`
+- **changed** (1 connections) — `src/io/Ncr5380.hpp`
+- **media** (1 connections) — `src/io/Ncr5380.hpp`
+- **protocol** (1 connections) — `src/io/Ncr5380.hpp`
+- **size** (1 connections) — `src/io/Ncr5380.hpp`
+- **writeMode** (1 connections) — `src/io/Ncr5380.hpp`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (4 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 116](Community_116.md) (2 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_track_id_location_logic.cpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

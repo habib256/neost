@@ -1,26 +1,26 @@
 # Community 568
 
-> 4 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/ikbd_keycode_logic.cpp`
-- **.equal()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **count** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **failures** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **.yield()** (2 connections) — `src/core/EmuFiber.hpp`
+- **Blit HOG long sur le web et Android (2026-11-12)** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_keycode_logic.cpp`
+- `CHANGELOG.md`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 2 (67%)
+- INFERRED: 1 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

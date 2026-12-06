@@ -1,47 +1,41 @@
 # Community 241
 
-> 20 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **CompDiskCatalog** (23 connections) — `src/io/CompDisks.hpp`
-- **CompDiskInfo** (8 connections) — `src/io/CompDisks.hpp`
-- **.size()** (5 connections) — `src/io/CompDisks.hpp`
-- **Key** (4 connections) — `src/io/CompDisks.hpp`
-- **string** (3 connections)
-- **size_t** (2 connections)
+- **File** (20 connections) — `src/io/GemdosContent.hpp`
+- **deque** (1 connections)
 - **vector** (1 connections)
-- **unordered_map** (1 connections)
-- **byNormalizedStem_** (1 connections) — `src/io/CompDisks.hpp`
-- **byNumber_** (1 connections) — `src/io/CompDisks.hpp`
-- **byStem_** (1 connections) — `src/io/CompDisks.hpp`
-- **entries_** (1 connections) — `src/io/CompDisks.hpp`
-- **fileKeys_** (1 connections) — `src/io/CompDisks.hpp`
-- **letters** (1 connections) — `src/io/CompDisks.hpp`
-- **number** (1 connections) — `src/io/CompDisks.hpp`
-- **lgdByPath_** (1 connections) — `src/io/CompDisks.hpp`
-- **teamKeys_** (1 connections) — `src/io/CompDisks.hpp`
-- **games** (1 connections) — `src/io/CompDisks.hpp`
-- **name** (1 connections) — `src/io/CompDisks.hpp`
-- **team** (1 connections) — `src/io/CompDisks.hpp`
+- **unordered_set** (1 connections)
+- **File** (1 connections)
+- **anyDirty** (1 connections) — `src/io/GemdosContent.hpp`
+- **blocks** (1 connections) — `src/io/GemdosContent.hpp`
+- **dirty** (1 connections) — `src/io/GemdosContent.hpp`
+- **known** (1 connections) — `src/io/GemdosContent.hpp`
+- **last** (1 connections) — `src/io/GemdosContent.hpp`
+- **meta** (1 connections) — `src/io/GemdosContent.hpp`
+- **noticed** (1 connections) — `src/io/GemdosContent.hpp`
+- **order** (1 connections) — `src/io/GemdosContent.hpp`
+- **seen** (1 connections) — `src/io/GemdosContent.hpp`
+- **size** (1 connections) — `src/io/GemdosContent.hpp`
+- **sum** (1 connections) — `src/io/GemdosContent.hpp`
+- **used** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 303](Community_303.md) (7 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 11](Community_11.md) (1 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
+- [Community 273](Community_273.md) (2 shared connections)
+- [Community 446](Community_446.md) (1 shared connections)
+- [Community 242](Community_242.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.hpp`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 19 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

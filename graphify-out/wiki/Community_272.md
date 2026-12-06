@@ -1,54 +1,40 @@
 # Community 272
 
-> 18 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **.reset()** (51 connections) — `src/core/Machine.hpp`
-- **bus030_logic.cpp** (13 connections) — `tests/bus030_logic.cpp`
-- **stepTimes()** (11 connections) — `tests/bus030_logic.cpp`
-- **testBus030Cycles()** (10 connections) — `tests/bus030_logic.cpp`
-- **romWith()** (9 connections) — `tests/bus030_logic.cpp`
-- **testFalconFieaCache()** (9 connections) — `tests/bus030_logic.cpp`
-- **testFalconFullFormatCache()** (9 connections) — `tests/bus030_logic.cpp`
-- **testFalconOperands()** (9 connections) — `tests/bus030_logic.cpp`
-- **testFalcon()** (8 connections) — `tests/bus030_logic.cpp`
-- **testFalconCacheCase()** (8 connections) — `tests/bus030_logic.cpp`
-- **testTt()** (8 connections) — `tests/bus030_logic.cpp`
-- **expect()** (7 connections) — `tests/bus030_logic.cpp`
-- **.setSpeakerGate()** (3 connections) — `src/core/Crossbar.hpp`
-- **.applyDspReset()** (2 connections) — `src/core/Machine.hpp`
-- **vector** (2 connections)
-- **2026-12-04 — Cycles de bus du 68030 sur le Falcon et le TT** (2 connections) — `CHANGELOG.md`
-- **initializer_list** (1 connections)
-- **Machine** (1 connections)
+- **ScreenGeometry** (12 connections) — `src/core/HeatMapView.hpp`
+- **ScreenSpot** (10 connections) — `src/core/HeatMapView.hpp`
+- **spotCell()** (3 connections) — `src/core/HeatMapView.cpp`
+- **base** (1 connections) — `src/core/HeatMapView.hpp`
+- **fetchBytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **lines** (1 connections) — `src/core/HeatMapView.hpp`
+- **planes** (1 connections) — `src/core/HeatMapView.hpp`
+- **shiftPx** (1 connections) — `src/core/HeatMapView.hpp`
+- **strideBytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **block** (1 connections) — `src/core/HeatMapView.hpp`
+- **line** (1 connections) — `src/core/HeatMapView.hpp`
+- **plane** (1 connections) — `src/core/HeatMapView.hpp`
+- **shown** (1 connections) — `src/core/HeatMapView.hpp`
+- **skipped** (1 connections) — `src/core/HeatMapView.hpp`
+- **x0** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (12 shared connections)
-- [Community 230](Community_230.md) (5 shared connections)
-- [Community 27](Community_27.md) (5 shared connections)
-- [Community 116](Community_116.md) (4 shared connections)
-- [Community 32](Community_32.md) (3 shared connections)
-- [Community 133](Community_133.md) (2 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 509](Community_509.md) (2 shared connections)
+- [Community 141](Community_141.md) (5 shared connections)
+- [Community 4](Community_4.md) (2 shared connections)
+- [Community 114](Community_114.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Crossbar.hpp`
-- `src/core/Machine.hpp`
-- `tests/bus030_logic.cpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (42%)
-- INFERRED: 67 (58%)
+- EXTRACTED: 22 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

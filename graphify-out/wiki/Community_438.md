@@ -1,32 +1,30 @@
 # Community 438
 
-> 9 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Timecode** (9 connections) — `src/audio/MidiTimecode.hpp`
-- **fullFrame()** (4 connections) — `src/audio/MidiTimecode.hpp`
-- **quarterFrameData()** (4 connections) — `src/audio/MidiTimecode.hpp`
-- **rateCode()** (3 connections) — `src/audio/MidiTimecode.hpp`
-- **.operator==()** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **f** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **h** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **m** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **s** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **1. Feuille de route du TT030** (6 connections) — `TODO.md`
+- **.gatedLevel()** (2 connections) — `src/io/Scu.hpp`
+- **Autres travaux du projet** (1 connections) — `TODO.md`
+- **Règles de tenue de ce fichier** (1 connections) — `TODO.md`
+- **Références du projet** (1 connections) — `TODO.md`
 
 ## Relationships
 
-- [Community 228](Community_228.md) (4 shared connections)
-- [Community 105](Community_105.md) (3 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiTimecode.hpp`
+- `TODO.md`
+- `src/io/Scu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (71%)
+- INFERRED: 2 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

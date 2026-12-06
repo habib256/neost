@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Cas tranchés — diagnostics de terrain** (28 connections) — `docs/CASE_STUDIES.md`
-- **.runFrame()** (10 connections) — `src/core/Machine.hpp`
+- **Cas tranchés — diagnostics de terrain** (29 connections) — `docs/CASE_STUDIES.md`
 - **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
+- **.runFrame()** (4 connections) — `src/core/Machine.hpp`
 - **Démos Falcon et TT (2026-12-04)** (4 connections) — `docs/CASE_STUDIES.md`
 - **TOS 2.06 : la VBL écrase le contexte sur la pile temporaire (2026-11-04)** (4 connections) — `docs/CASE_STUDIES.md`
-- **.earliestEligible()** (3 connections) — `src/io/Mfp.hpp`
 - **.stepInstruction()** (2 connections) — `src/core/Machine.hpp`
 - **.iack()** (2 connections) — `src/io/Mfp.hpp`
-- **Fuzion CD Menus 77, 78, 84 : la priorité fixe du MFP suffit (2026-11-10)** (2 connections) — `docs/CASE_STUDIES.md`
+- **Punish Your Machine : ST Connexion sauve le MFP par impulsions de Timer A (2026-12-05)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Switchblade : une VBL du TOS acquitte le READ TRACK du chargeur (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Vroom sous TOS 2.06 : la VBL désélectionne le lecteur pendant le chargement (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Autre échec : une interruption audio relance le timer arrêté** (1 connections) — `docs/CASE_STUDIES.md`
+- **Conseils de compatibilité affichés dans Floppies** (1 connections) — `docs/CASE_STUDIES.md`
 - **Contre-épreuve des phases audio** (1 connections) — `docs/CASE_STUDIES.md`
 - **Croisement des deux images et des deux TOS (2026-11-05)** (1 connections) — `docs/CASE_STUDIES.md`
 - **Elite sous TOS 2.06 : intro qualifiée et course rejouée (2026-11-05)** (1 connections) — `docs/CASE_STUDIES.md`
@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 39](Community_39.md) (3 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
-- [Community 408](Community_408.md) (2 shared connections)
-- [Community 506](Community_506.md) (1 shared connections)
-- [Community 254](Community_254.md) (1 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 360](Community_360.md) (1 shared connections)
+- [Community 314](Community_314.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
+- [Community 396](Community_396.md) (1 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
+- [Community 204](Community_204.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
+- [Community 160](Community_160.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 30 (57%)
-- INFERRED: 23 (43%)
+- EXTRACTED: 30 (65%)
+- INFERRED: 16 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

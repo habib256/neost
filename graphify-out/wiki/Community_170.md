@@ -1,52 +1,43 @@
 # Community 170
 
-> 36 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **trace_diff.py** (18 connections) — `tools/trace_diff.py`
-- **parse()** (12 connections) — `tools/trace_diff.py`
-- **TraceRegisters** (11 connections) — `tools/test_timing_oracle.py`
-- **Insn** (10 connections) — `tools/trace_diff.py`
-- **parse_hatari()** (10 connections) — `tools/trace_diff.py`
-- **main()** (9 connections) — `tools/trace_diff.py`
-- **report_periods()** (9 connections) — `tools/trace_diff.py`
-- **cycle_periods()** (5 connections) — `tools/trace_diff.py`
-- **detect_format()** (5 connections) — `tools/trace_diff.py`
-- **color()** (4 connections) — `tools/trace_diff.py`
-- **show_window()** (4 connections) — `tools/trace_diff.py`
-- **.test_absent_pc_fails_periods()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_cycle_trace_can_start_after_disassembly()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_hatari_old_disassembly()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_missing_timestamp_breaks_consecutive_passages()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_neost_operand_does_not_consume_register_dump()** (3 connections) — `tools/test_timing_oracle.py`
-- **hatari_instruction()** (3 connections) — `tools/trace_diff.py`
-- **histo()** (3 connections) — `tools/trace_diff.py`
-- **trim_to_pc()** (3 connections) — `tools/trace_diff.py`
-- **.test_detect_format_after_long_preamble()** (2 connections) — `tools/test_timing_oracle.py`
-- **.test_dump_preview_is_not_an_executed_instruction()** (2 connections) — `tools/test_timing_oracle.py`
-- **.test_hatari_mmu_keeps_logical_pc_registers_and_clock()** (2 connections) — `tools/test_timing_oracle.py`
-- **.test_intervening_exception_cannot_reuse_stale_registers()** (2 connections) — `tools/test_timing_oracle.py`
-- **.test_period_verdict_starts_at_alignment_pc()** (2 connections) — `tools/test_timing_oracle.py`
-- **.test_registers_only_and_unclocked_disassembly()** (2 connections) — `tools/test_timing_oracle.py`
-- *... and 11 more nodes in this community*
+- **Rig** (20 connections) — `tests/ipf_image_logic.cpp`
+- **.reg()** (5 connections) — `tests/ipf_image_logic.cpp`
+- **.readSector()** (5 connections) — `tests/ipf_image_logic.cpp`
+- **.mode()** (4 connections) — `tests/ipf_image_logic.cpp`
+- **.data()** (4 connections) — `tests/ipf_image_logic.cpp`
+- **.select()** (2 connections) — `tests/ipf_image_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/ipf_image_logic.cpp`
+- **fdc** (1 connections) — `tests/ipf_image_logic.cpp`
+- **live** (1 connections) — `tests/ipf_image_logic.cpp`
+- **mfp** (1 connections) — `tests/ipf_image_logic.cpp`
+- **psg** (1 connections) — `tests/ipf_image_logic.cpp`
+- **sched** (1 connections) — `tests/ipf_image_logic.cpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (9 shared connections)
-- [Community 151](Community_151.md) (6 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
-- [Community 70](Community_70.md) (2 shared connections)
+- [Community 435](Community_435.md) (4 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 78](Community_78.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/test_timing_oracle.py`
-- `tools/trace_diff.py`
+- `tests/ipf_image_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 81 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 25 (83%)
+- INFERRED: 5 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

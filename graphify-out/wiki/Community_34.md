@@ -28,22 +28,22 @@
 - **AddressError** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **Moira::jumpToVector()** (6 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **Moira::execTrapv()** (5 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::shiftPendingCCR()** (5 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **Moira::writeStackFrame0000()** (5 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
 - *... and 69 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (37 shared connections)
-- [Community 16](Community_16.md) (19 shared connections)
-- [Community 166](Community_166.md) (15 shared connections)
+- [Community 2](Community_2.md) (36 shared connections)
+- [Community 16](Community_16.md) (20 shared connections)
+- [Community 166](Community_166.md) (11 shared connections)
+- [Community 57](Community_57.md) (10 shared connections)
 - [Community 9](Community_9.md) (8 shared connections)
-- [Community 57](Community_57.md) (8 shared connections)
-- [Community 112](Community_112.md) (8 shared connections)
 - [Community 284](Community_284.md) (7 shared connections)
+- [Community 112](Community_112.md) (7 shared connections)
 - [Community 391](Community_391.md) (4 shared connections)
 - [Community 134](Community_134.md) (3 shared connections)
-- [Community 0](Community_0.md) (3 shared connections)
-- [Community 401](Community_401.md) (1 shared connections)
+- [Community 125](Community_125.md) (3 shared connections)
+- [Community 0](Community_0.md) (2 shared connections)
 - [Community 200](Community_200.md) (1 shared connections)
 
 ## Source Files
@@ -58,8 +58,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 192 (72%)
-- INFERRED: 74 (28%)
+- EXTRACTED: 189 (72%)
+- INFERRED: 75 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

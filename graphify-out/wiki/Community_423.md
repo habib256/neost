@@ -1,14 +1,12 @@
 # Community 423
 
-> 72 nodes
+> 63 nodes
 
 ## Key Concepts
 
-- **cstring** (98 connections)
 - **cstdlib** (66 connections)
 - **Log.hpp** (53 connections) — `src/util/Log.hpp`
 - **Shifter.cpp** (50 connections) — `src/core/Shifter.cpp`
-- **StxImage.cpp** (37 connections) — `src/io/StxImage.cpp`
 - **VideoGlue.cpp** (37 connections) — `src/core/VideoGlue.cpp`
 - **Cpu68k.hpp** (32 connections) — `src/core/Cpu68k.hpp`
 - **Blitter.cpp** (31 connections) — `src/core/Blitter.cpp`
@@ -16,63 +14,60 @@
 - **Isp1160.cpp** (24 connections) — `src/io/Isp1160.cpp`
 - **Unknowns.hpp** (24 connections) — `src/util/Unknowns.hpp`
 - **VideoCounter.cpp** (23 connections) — `src/core/VideoCounter.cpp`
-- **Shifter.hpp** (21 connections) — `src/core/Shifter.hpp`
 - **Cpu68k.hpp** (17 connections) — `src/core/Cpu68k.hpp`
-- **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
-- **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
-- **crossbar_diff.cpp** (10 connections) — `tools/crossbar_diff/crossbar_diff.cpp`
+- **blitter_rmw_logic.cpp** (11 connections) — `tests/blitter_rmw_logic.cpp`
 - **VideoGlue.hpp** (9 connections) — `src/core/VideoGlue.hpp`
-- **moira_bare_bench.cpp** (9 connections) — `tools/moira_bare_bench.cpp`
 - **ShifterInternal.hpp** (9 connections) — `src/core/ShifterInternal.hpp`
-- **glue_bare_bench.cpp** (8 connections) — `tools/glue_bare_bench.cpp`
-- **dsp_lockstep_neost.cpp** (8 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
+- **BitmapView.hpp** (9 connections) — `src/core/BitmapView.hpp`
+- **cstdarg** (9 connections)
 - **Site** (7 connections) — `src/util/Unknowns.hpp`
-- **snap.hpp** (6 connections) — `tools/dsp_lockstep/snap.hpp`
+- **ste_cmap_slot_logic.cpp** (7 connections) — `tests/ste_cmap_slot_logic.cpp`
+- **Log.cpp** (7 connections) — `src/util/Log.cpp`
+- **BitmapView.hpp** (6 connections) — `src/core/BitmapView.hpp`
 - **registry()** (5 connections) — `src/util/Unknowns.hpp`
-- *... and 47 more nodes in this community*
+- **Registrar** (4 connections) — `src/util/Unknowns.hpp`
+- **Checks** (4 connections) — `tests/blitter_rmw_logic.cpp`
+- **verboseFlag()** (4 connections) — `src/util/Log.hpp`
+- **SpreadTable** (3 connections) — `src/core/ShifterInternal.hpp`
+- *... and 38 more nodes in this community*
 
 ## Relationships
 
-- [Community 452](Community_452.md) (75 shared connections)
-- [Community 228](Community_228.md) (42 shared connections)
-- [Community 117](Community_117.md) (24 shared connections)
-- [Community 37](Community_37.md) (22 shared connections)
-- [Community 223](Community_223.md) (20 shared connections)
-- [Community 62](Community_62.md) (17 shared connections)
-- [Community 289](Community_289.md) (17 shared connections)
-- [Community 5](Community_5.md) (14 shared connections)
-- [Community 45](Community_45.md) (13 shared connections)
-- [Community 129](Community_129.md) (12 shared connections)
-- [Community 138](Community_138.md) (12 shared connections)
-- [Community 27](Community_27.md) (8 shared connections)
+- [Community 452](Community_452.md) (33 shared connections)
+- [Community 129](Community_129.md) (31 shared connections)
+- [Community 228](Community_228.md) (25 shared connections)
+- [Community 37](Community_37.md) (24 shared connections)
+- [Community 62](Community_62.md) (18 shared connections)
+- [Community 223](Community_223.md) (17 shared connections)
+- [Community 5](Community_5.md) (15 shared connections)
+- [Community 45](Community_45.md) (14 shared connections)
+- [Community 138](Community_138.md) (11 shared connections)
+- [Community 289](Community_289.md) (10 shared connections)
+- [Community 644](Community_644.md) (9 shared connections)
+- [Community 193](Community_193.md) (6 shared connections)
 
 ## Source Files
 
+- `src/core/BitmapView.hpp`
 - `src/core/Blitter.cpp`
 - `src/core/Cpu68k.hpp`
 - `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
 - `src/core/ShifterInternal.hpp`
 - `src/core/VideoCounter.cpp`
 - `src/core/VideoGlue.cpp`
 - `src/core/VideoGlue.hpp`
 - `src/io/Isp1160.cpp`
-- `src/io/StxImage.cpp`
+- `src/util/Log.cpp`
 - `src/util/Log.hpp`
 - `src/util/Unknowns.hpp`
-- `tools/crossbar_diff/crossbar_diff.cpp`
+- `tests/blitter_rmw_logic.cpp`
+- `tests/ste_cmap_slot_logic.cpp`
 - `tools/dsp_lockstep/dsp_lockstep.cpp`
-- `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- `tools/dsp_lockstep/snap.hpp`
-- `tools/glue_bare_bench.cpp`
-- `tools/moira_bare_bench.cpp`
-- `tools/stblitter_bench.cpp`
-- `tools/stcpu_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 594 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 441 (100%)
+- INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---
