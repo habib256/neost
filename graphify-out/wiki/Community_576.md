@@ -1,27 +1,33 @@
 # Community 576
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **JoystickMode** (6 connections) — `src/io/Ikbd.hpp`
-- **JOY_AUTO** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_FIRE** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_KEYCODE** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_MONITOR** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_OFF** (1 connections) — `src/io/Ikbd.hpp`
+- **7zBuf.c** (5 connections) — `extern/lzma/7zBuf.c`
+- **7zBuf.h** (4 connections) — `extern/lzma/7zBuf.h`
+- **Buf_Create()** (3 connections) — `extern/lzma/7zBuf.c`
+- **Buf_Free()** (3 connections) — `extern/lzma/7zBuf.c`
+- **CBuf** (3 connections)
+- **Buf_Init()** (2 connections) — `extern/lzma/7zBuf.c`
+- **typedef()** (2 connections) — `extern/lzma/7zBuf.h`
+- **EXTERN_C_BEGIN** (1 connections)
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 349](Community_349.md) (2 shared connections)
+- [Community 353](Community_353.md) (1 shared connections)
+- [Community 285](Community_285.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
+- `extern/lzma/7zBuf.c`
+- `extern/lzma/7zBuf.h`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

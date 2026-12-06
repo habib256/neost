@@ -27,11 +27,11 @@
 - [Community 426](Community_426.md) (3 shared connections)
 - [Community 377](Community_377.md) (3 shared connections)
 - [Community 223](Community_223.md) (3 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
+- [Community 129](Community_129.md) (3 shared connections)
 - [Community 444](Community_444.md) (1 shared connections)
 - [Community 466](Community_466.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 317](Community_317.md) (1 shared connections)
 
 ## Source Files
 

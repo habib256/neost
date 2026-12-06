@@ -43,6 +43,10 @@ std::string floppySearchKey(std::string text) {
 // Constatations par image, pas de réglage implicite. Sources et périmètre des
 // essais dans CASE_STUDIES.md et CLOSURE_CHANTIER.md.
 constexpr FloppyCompatibility floppyProfiles[] = {
+    {"a_069_2.st", 819200, 0xac67b8a2, "Barbarian II (Palace, Automation 69 Part 2)",
+     MachineType::Ste, 0x0162, 3, 0, "Selecting Barbarian II returns to the desktop on STE with TOS 1.62 UK.",
+     0, 0, MachineType::St, "1m", "tos104uk.img", 0x0104, 3, "ST, TOS 1.04 UK, 1 MB RAM",
+     "Press 1 in the Automation menu. Level 1 appeared about 35 seconds after selection."},
     {"a_483_a.st", 829440, 0x745ebf88, "The Secret of Monkey Island (Automation 483A)",
      MachineType::Ste, 0x0162, 3, 0, "This edition's loader freezes on STE with TOS 1.62 UK.",
      0x00fefffe, 0x00e09608,

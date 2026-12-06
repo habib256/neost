@@ -1,6 +1,6 @@
 # Community 298
 
-> 36 nodes
+> 39 nodes
 
 ## Key Concepts
 
@@ -28,23 +28,23 @@
 - **testRates()** (8 connections) — `tests/crossbar_logic.cpp`
 - **testSerialize()** (7 connections) — `tests/crossbar_logic.cpp`
 - **jclrPp()** (5 connections) — `tests/crossbar_logic.cpp`
-- **checkNear()** (4 connections) — `tests/crossbar_logic.cpp`
-- *... and 11 more nodes in this community*
+- **Fresh** (4 connections) — `tests/dsp56001_logic.cpp`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 163](Community_163.md) (18 shared connections)
-- [Community 170](Community_170.md) (14 shared connections)
-- [Community 74](Community_74.md) (7 shared connections)
+- [Community 163](Community_163.md) (35 shared connections)
+- [Community 74](Community_74.md) (5 shared connections)
 - [Community 10](Community_10.md) (5 shared connections)
-- [Community 223](Community_223.md) (4 shared connections)
-- [Community 452](Community_452.md) (4 shared connections)
+- [Community 133](Community_133.md) (5 shared connections)
+- [Community 223](Community_223.md) (5 shared connections)
+- [Community 452](Community_452.md) (5 shared connections)
 - [Community 289](Community_289.md) (3 shared connections)
-- [Community 39](Community_39.md) (3 shared connections)
-- [Community 605](Community_605.md) (3 shared connections)
 - [Community 77](Community_77.md) (2 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 61](Community_61.md) (2 shared connections)
+- [Community 644](Community_644.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 287](Community_287.md) (2 shared connections)
 
 ## Source Files
 
@@ -53,10 +53,11 @@
 - `src/core/Cpu68k.cpp`
 - `src/io/Dsp56001.hpp`
 - `tests/crossbar_logic.cpp`
+- `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 126 (57%)
+- EXTRACTED: 130 (57%)
 - INFERRED: 97 (43%)
 - AMBIGUOUS: 0 (0%)
 

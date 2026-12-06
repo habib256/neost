@@ -1,11 +1,19 @@
 # Community 197
 
-> 17 nodes
+> 25 nodes
 
 ## Key Concepts
 
 - **LineTiming** (29 connections) — `src/core/Videl.hpp`
+- **.startLine()** (9 connections) — `src/core/Videl.hpp`
+- **.verticalFlags()** (7 connections) — `src/core/Videl.hpp`
+- **.visibleWindow()** (7 connections) — `src/core/Videl.hpp`
+- **.lineIsFrame()** (6 connections) — `src/core/Videl.hpp`
+- **.lineBordersAsFrame()** (5 connections) — `src/core/Videl.hpp`
+- **.unitToCycle()** (4 connections) — `src/core/Videl.hpp`
+- **VIDEL** (4 connections) — `docs/FALCON_BRINGUP.md`
 - **.linePixel()** (3 connections) — `src/core/Videl.hpp`
+- **.linePixels()** (2 connections) — `src/core/Videl.hpp`
 - **clk25** (1 connections) — `src/core/Videl.hpp`
 - **cycles** (1 connections) — `src/core/Videl.hpp`
 - **deEnd** (1 connections) — `src/core/Videl.hpp`
@@ -24,20 +32,23 @@
 
 ## Relationships
 
-- [Community 252](Community_252.md) (7 shared connections)
-- [Community 205](Community_205.md) (2 shared connections)
-- [Community 162](Community_162.md) (2 shared connections)
-- [Community 115](Community_115.md) (1 shared connections)
+- [Community 252](Community_252.md) (14 shared connections)
+- [Community 162](Community_162.md) (9 shared connections)
+- [Community 246](Community_246.md) (4 shared connections)
+- [Community 205](Community_205.md) (3 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
 - [Community 179](Community_179.md) (1 shared connections)
+- [Community 399](Community_399.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/FALCON_BRINGUP.md`
 - `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (93%)
-- INFERRED: 2 (7%)
+- EXTRACTED: 44 (71%)
+- INFERRED: 18 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

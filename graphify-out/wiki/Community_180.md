@@ -1,44 +1,49 @@
 # Community 180
 
-> 17 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **AvTracker** (17 connections) — `src/core/Pacing.hpp`
-- **Av** (6 connections) — `src/core/Pacing.hpp`
-- **Change** (4 connections) — `src/core/Pacing.hpp`
-- **.onFrame()** (3 connections) — `src/core/Pacing.hpp`
-- **.same()** (3 connections) — `src/core/Pacing.hpp`
-- **.announced()** (2 connections) — `src/core/Pacing.hpp`
-- **.reset()** (1 connections) — `src/core/Pacing.hpp`
-- **armed_** (1 connections) — `src/core/Pacing.hpp`
-- **frameCycles** (1 connections) — `src/core/Pacing.hpp`
-- **height** (1 connections) — `src/core/Pacing.hpp`
-- **width** (1 connections) — `src/core/Pacing.hpp`
-- **candidate_** (1 connections) — `src/core/Pacing.hpp`
-- **Geometry** (1 connections) — `src/core/Pacing.hpp`
-- **None** (1 connections) — `src/core/Pacing.hpp`
-- **Timing** (1 connections) — `src/core/Pacing.hpp`
-- **kStable** (1 connections) — `src/core/Pacing.hpp`
-- **streak_** (1 connections) — `src/core/Pacing.hpp`
+- **Rig** (26 connections) — `tests/fdc_media_change_logic.cpp`
+- **.reg()** (6 connections) — `tests/fdc_media_change_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_media_change_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_media_change_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_media_change_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/fdc_media_change_logic.cpp`
+- **.select()** (3 connections) — `tests/fdc_media_change_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_media_change_logic.cpp`
+- **.pending()** (2 connections) — `tests/fdc_media_change_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_media_change_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_media_change_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **live** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **pulses** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_media_change_logic.cpp`
 
 ## Relationships
 
-- [Community 480](Community_480.md) (3 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
+- [Community 39](Community_39.md) (5 shared connections)
+- [Community 99](Community_99.md) (5 shared connections)
 - [Community 452](Community_452.md) (1 shared connections)
-- [Community 158](Community_158.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 106](Community_106.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 352](Community_352.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Pacing.hpp`
+- `tests/fdc_media_change_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (81%)
-- INFERRED: 5 (19%)
+- EXTRACTED: 34 (79%)
+- INFERRED: 9 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

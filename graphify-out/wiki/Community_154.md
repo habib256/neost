@@ -1,54 +1,61 @@
 # Community 154
 
-> 20 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **.write8()** (16 connections) — `src/core/Crossbar.hpp`
-- **.frameLines()** (10 connections) — `src/core/Crossbar.hpp`
-- **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
-- **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.endOfFrame()** (6 connections) — `src/core/Crossbar.hpp`
-- **.playRefill()** (6 connections) — `src/core/Crossbar.hpp`
-- **.recordFlush()** (6 connections) — `src/core/Crossbar.hpp`
-- **.hsDspShift()** (6 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::reset()** (6 connections) — `src/core/Crossbar.cpp`
-- **.stopRecord()** (5 connections) — `src/core/Crossbar.hpp`
-- **.wrCrossbar()** (4 connections) — `src/core/Bus.hpp`
-- **.startRecord()** (4 connections) — `src/core/Crossbar.hpp`
-- **.stopPlay()** (4 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::codecReset()** (3 connections) — `src/core/Crossbar.cpp`
-- **onSndint** (3 connections) — `src/core/Crossbar.hpp`
-- **onSoundint** (3 connections) — `src/core/Crossbar.hpp`
-- **.codecReset()** (2 connections) — `src/core/Crossbar.hpp`
-- **.reconfigure()** (2 connections) — `src/core/Crossbar.hpp`
-- **readByte** (2 connections) — `src/core/Crossbar.hpp`
-- **writeByte** (2 connections) — `src/core/Crossbar.hpp`
+- **Audio.hpp** (15 connections) — `src/audio/Audio.hpp`
+- **Audio.hpp** (14 connections) — `src/audio/Audio.hpp`
+- **AudioMix.hpp** (14 connections) — `src/core/AudioMix.hpp`
+- **AudioMix.hpp** (13 connections) — `src/core/AudioMix.hpp`
+- **HostFile.cpp** (11 connections) — `src/util/HostFile.cpp`
+- **atomic** (10 connections)
+- **FrameMixBuffers** (8 connections) — `src/core/AudioMix.hpp`
+- **SampleRing.hpp** (8 connections) — `src/audio/SampleRing.hpp`
+- **reserveStage()** (5 connections) — `src/util/HostFile.cpp`
+- **replaceContents()** (4 connections) — `src/util/HostFile.cpp`
+- **string** (4 connections)
+- **Crossbar** (3 connections) — `src/core/AudioMix.hpp`
+- **DmaSound** (3 connections) — `src/audio/Audio.hpp`
+- **DriveSound** (3 connections) — `src/audio/Audio.hpp`
+- **YM2149** (3 connections) — `src/audio/Audio.hpp`
+- **probeWritableDirectory()** (3 connections) — `src/util/HostFile.cpp`
+- **DmaSound** (2 connections) — `src/core/AudioMix.hpp`
+- **YM2149** (2 connections) — `src/core/AudioMix.hpp`
+- **ownerWritable()** (2 connections) — `src/util/HostFile.cpp`
+- **sameFile()** (2 connections) — `src/util/HostFile.cpp`
+- **size_t** (2 connections)
+- **vector** (1 connections)
+- **error_code** (1 connections)
+- **st** (1 connections) — `src/core/AudioMix.hpp`
+- **ym** (1 connections) — `src/core/AudioMix.hpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (19 shared connections)
-- [Community 61](Community_61.md) (18 shared connections)
-- [Community 448](Community_448.md) (2 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 282](Community_282.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 218](Community_218.md) (1 shared connections)
+- [Community 129](Community_129.md) (18 shared connections)
+- [Community 452](Community_452.md) (11 shared connections)
+- [Community 94](Community_94.md) (10 shared connections)
+- [Community 223](Community_223.md) (6 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 184](Community_184.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
+- `src/audio/Audio.hpp`
+- `src/audio/SampleRing.hpp`
+- `src/core/AudioMix.hpp`
+- `src/util/HostFile.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (50%)
-- INFERRED: 38 (50%)
+- EXTRACTED: 97 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

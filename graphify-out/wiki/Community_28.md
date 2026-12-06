@@ -1,12 +1,15 @@
 # Community 28
 
-> 57 nodes
+> 60 nodes
 
 ## Key Concepts
 
 - **YM2149** (106 connections) — `src/core/YM2149.hpp`
 - **.rdPsg()** (4 connections) — `src/core/Bus.hpp`
 - **.read8()** (4 connections) — `src/core/YM2149.hpp`
+- **YM2149::tick250()** (4 connections) — `src/core/YM2149.cpp`
+- **.envWaves()** (2 connections) — `src/core/YM2149.hpp`
+- **rndCompute()** (2 connections) — `src/core/YM2149.cpp`
 - **portReadHook_** (2 connections) — `src/core/YM2149.hpp`
 - **.envWaves()** (1 connections) — `src/core/YM2149.hpp`
 - **.tapApplyRegs()** (1 connections) — `src/core/YM2149.hpp`
@@ -26,35 +29,33 @@
 - **dacHpY0_** (1 connections) — `src/core/YM2149.hpp`
 - **dacLevel_** (1 connections) — `src/core/YM2149.hpp`
 - **envCnt_** (1 connections) — `src/core/YM2149.hpp`
-- **envMask3_** (1 connections) — `src/core/YM2149.hpp`
-- **envPer_** (1 connections) — `src/core/YM2149.hpp`
-- **envPos_** (1 connections) — `src/core/YM2149.hpp`
-- *... and 32 more nodes in this community*
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
-- [Community 229](Community_229.md) (19 shared connections)
-- [Community 352](Community_352.md) (7 shared connections)
+- [Community 229](Community_229.md) (11 shared connections)
+- [Community 352](Community_352.md) (9 shared connections)
 - [Community 537](Community_537.md) (6 shared connections)
+- [Community 456](Community_456.md) (5 shared connections)
+- [Community 223](Community_223.md) (4 shared connections)
 - [Community 13](Community_13.md) (4 shared connections)
-- [Community 605](Community_605.md) (2 shared connections)
+- [Community 452](Community_452.md) (2 shared connections)
 - [Community 41](Community_41.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 150](Community_150.md) (2 shared connections)
-- [Community 116](Community_116.md) (2 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 374](Community_374.md) (1 shared connections)
 - [Community 546](Community_546.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/Bus.hpp`
+- `src/core/YM2149.cpp`
 - `src/core/YM2149.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 108 (96%)
-- INFERRED: 4 (4%)
+- EXTRACTED: 112 (97%)
+- INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

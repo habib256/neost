@@ -1,71 +1,53 @@
 # Community 374
 
-> 64 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **cstdlib** (66 connections)
-- **Log.hpp** (53 connections) — `src/util/Log.hpp`
-- **Shifter.cpp** (50 connections) — `src/core/Shifter.cpp`
-- **VideoGlue.cpp** (37 connections) — `src/core/VideoGlue.cpp`
 - **Unknowns.hpp** (24 connections) — `src/util/Unknowns.hpp`
-- **VideoCounter.cpp** (23 connections) — `src/core/VideoCounter.cpp`
-- **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
-- **PlayerOptions.cpp** (12 connections) — `src/libretro/PlayerOptions.cpp`
-- **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
-- **PlayerOptions.hpp** (9 connections) — `src/libretro/PlayerOptions.hpp`
-- **VideoGlue.hpp** (9 connections) — `src/core/VideoGlue.hpp`
-- **ShifterInternal.hpp** (9 connections) — `src/core/ShifterInternal.hpp`
-- **cstdarg** (9 connections)
+- **YM2149.hpp** (17 connections) — `src/core/YM2149.hpp`
 - **Site** (7 connections) — `src/util/Unknowns.hpp`
-- **Log.cpp** (7 connections) — `src/util/Log.cpp`
-- **.renderTtLine()** (6 connections) — `src/core/Shifter.hpp`
 - **registry()** (5 connections) — `src/util/Unknowns.hpp`
 - **Registrar** (4 connections) — `src/util/Unknowns.hpp`
-- **Shifter::beforeTtPaletteChange()** (4 connections) — `src/core/Shifter.cpp`
-- **verboseFlag()** (4 connections) — `src/util/Log.hpp`
-- **verilated** (4 connections)
-- **SpreadTable** (3 connections) — `src/core/ShifterInternal.hpp`
-- **L()** (3 connections) — `src/libretro/PlayerOptions.hpp`
-- **percent()** (3 connections) — `src/libretro/PlayerOptions.cpp`
-- **readPlayerOptions()** (3 connections) — `src/libretro/PlayerOptions.cpp`
-- *... and 39 more nodes in this community*
+- **writeReport()** (3 connections) — `src/util/Unknowns.hpp`
+- **.Registrar()** (2 connections) — `src/util/Unknowns.hpp`
+- **repoPath()** (2 connections) — `src/util/Unknowns.hpp`
+- **vector** (1 connections)
+- **ENV_DOWN** (1 connections) — `src/core/YM2149.cpp`
+- **ENV_GODOWN** (1 connections) — `src/core/YM2149.cpp`
+- **ENV_GOUP** (1 connections) — `src/core/YM2149.cpp`
+- **ENV_UP** (1 connections) — `src/core/YM2149.cpp`
+- **site** (1 connections) — `src/util/Unknowns.hpp`
+- **file** (1 connections) — `src/util/Unknowns.hpp`
+- **hits** (1 connections) — `src/util/Unknowns.hpp`
+- **id** (1 connections) — `src/util/Unknowns.hpp`
+- **line** (1 connections) — `src/util/Unknowns.hpp`
 
 ## Relationships
 
-- [Community 605](Community_605.md) (25 shared connections)
-- [Community 62](Community_62.md) (20 shared connections)
-- [Community 452](Community_452.md) (20 shared connections)
-- [Community 138](Community_138.md) (18 shared connections)
-- [Community 223](Community_223.md) (16 shared connections)
-- [Community 5](Community_5.md) (13 shared connections)
-- [Community 129](Community_129.md) (12 shared connections)
-- [Community 161](Community_161.md) (7 shared connections)
-- [Community 396](Community_396.md) (5 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 246](Community_246.md) (4 shared connections)
-- [Community 77](Community_77.md) (4 shared connections)
+- [Community 452](Community_452.md) (7 shared connections)
+- [Community 129](Community_129.md) (6 shared connections)
+- [Community 223](Community_223.md) (6 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
+- [Community 171](Community_171.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
+- [Community 77](Community_77.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/ShifterInternal.hpp`
-- `src/core/VideoCounter.cpp`
-- `src/core/VideoGlue.cpp`
-- `src/core/VideoGlue.hpp`
-- `src/libretro/PlayerOptions.cpp`
-- `src/libretro/PlayerOptions.hpp`
-- `src/util/Log.cpp`
-- `src/util/Log.hpp`
+- `src/core/YM2149.cpp`
+- `src/core/YM2149.hpp`
 - `src/util/Unknowns.hpp`
-- `tools/stblitter_bench.cpp`
-- `tools/stcpu_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 342 (99%)
-- INFERRED: 5 (1%)
+- EXTRACTED: 52 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

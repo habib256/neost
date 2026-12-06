@@ -1,6 +1,6 @@
 # Community 145
 
-> 26 nodes
+> 27 nodes
 
 ## Key Concepts
 
@@ -15,6 +15,7 @@
 - **vector** (6 connections)
 - **le32()** (5 connections) — `tests/fuzz_state.cpp`
 - **set32()** (5 connections) — `tests/fuzz_state.cpp`
+- **.saveSize()** (4 connections) — `src/core/StateArchive.hpp`
 - **fail()** (4 connections) — `tests/fuzz_state.cpp`
 - **readAll()** (4 connections) — `tests/fuzz_state.cpp`
 - **writeAll()** (4 connections) — `tests/fuzz_state.cpp`
@@ -28,27 +29,29 @@
 - **.next()** (1 connections) — `tests/fuzz_state.cpp`
 - **string** (1 connections)
 - **unique_ptr** (1 connections)
-- **Machine** (1 connections)
-- *... and 1 more nodes in this community*
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
 - [Community 223](Community_223.md) (7 shared connections)
 - [Community 67](Community_67.md) (2 shared connections)
-- [Community 116](Community_116.md) (2 shared connections)
+- [Community 129](Community_129.md) (2 shared connections)
 - [Community 452](Community_452.md) (2 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
-- [Community 374](Community_374.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
+- [Community 301](Community_301.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
+- [Community 445](Community_445.md) (1 shared connections)
 
 ## Source Files
 
+- `src/core/StateArchive.hpp`
 - `tests/fuzz_state.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 74 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 75 (95%)
+- INFERRED: 4 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

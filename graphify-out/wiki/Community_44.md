@@ -1,65 +1,58 @@
 # Community 44
 
-> 71 nodes
+> 41 nodes
 
 ## Key Concepts
 
-- **Asm** (41 connections) — `tools/make_usatan_test.py`
-- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
-- **make_usatan_test.py** (17 connections) — `tools/make_usatan_test.py`
-- **build_floppy()** (15 connections) — `tools/make_usatan_test.py`
-- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
-- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
-- **make_netusbee_test.py** (11 connections) — `tools/make_netusbee_test.py`
-- **run_netusbee_boot.py** (11 connections) — `tools/run_netusbee_boot.py`
-- **main()** (10 connections) — `tools/check_server_media.py`
-- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
-- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
-- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
-- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
-- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
-- **.w()** (8 connections) — `tools/make_usatan_test.py`
-- **main()** (8 connections) — `tools/run_netusbee_boot.py`
-- **build()** (7 connections) — `tools/make_netusbee_test.py`
-- **build()** (7 connections) — `tools/make_usatan_hd.py`
-- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
-- **.l32()** (6 connections) — `tools/make_usatan_test.py`
-- **Session** (5 connections) — `tools/check_server_media.py`
-- **cartridge()** (5 connections) — `tools/make_mfp_iack_probe.py`
-- **prg()** (5 connections) — `tools/make_mfp_iack_probe.py`
-- **build_prg()** (5 connections) — `tools/make_net_test.py`
-- **write_fs()** (5 connections) — `tools/make_usatan_test.py`
-- *... and 46 more nodes in this community*
+- **Fdc::updateReadTrack()** (16 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateWriteTrack()** (16 connections) — `src/io/Fdc.cpp`
+- **.nextSectorID()** (15 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
+- **.updateStr()** (14 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
+- **.cmdComplete()** (13 connections) — `src/io/Fdc.hpp`
+- **.readTrackStx()** (13 connections) — `src/io/Fdc.hpp`
+- **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
+- **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
+- **.readTrackST()** (12 connections) — `src/io/Fdc.hpp`
+- **Fdc::writeTrackBuffer()** (12 connections) — `src/io/Fdc.cpp`
+- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
+- **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
+- **.spinWaitDelay()** (10 connections) — `src/io/Fdc.hpp`
+- **.bufferSize()** (9 connections) — `src/io/Fdc.hpp`
+- **.parseWrittenTrack()** (8 connections) — `src/io/Fdc.hpp`
+- **.stOverrideFromBuffer()** (8 connections) — `src/io/Fdc.hpp`
+- **.bytesPerTrack()** (7 connections) — `src/io/Fdc.hpp`
+- **.bufferReset()** (7 connections) — `src/io/Fdc.hpp`
+- **.wprt()** (7 connections) — `src/io/Fdc.hpp`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (20 shared connections)
-- [Community 26](Community_26.md) (12 shared connections)
-- [Community 32](Community_32.md) (10 shared connections)
-- [Community 151](Community_151.md) (6 shared connections)
-- [Community 372](Community_372.md) (5 shared connections)
-- [Community 147](Community_147.md) (4 shared connections)
-- [Community 24](Community_24.md) (4 shared connections)
-- [Community 18](Community_18.md) (4 shared connections)
-- [Community 30](Community_30.md) (3 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 23](Community_23.md) (50 shared connections)
+- [Community 12](Community_12.md) (50 shared connections)
+- [Community 317](Community_317.md) (5 shared connections)
+- [Community 99](Community_99.md) (4 shared connections)
+- [Community 332](Community_332.md) (3 shared connections)
+- [Community 117](Community_117.md) (2 shared connections)
+- [Community 95](Community_95.md) (2 shared connections)
+- [Community 644](Community_644.md) (1 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_server_media.py`
-- `tools/make_gemdos_irq_test.py`
-- `tools/make_mfp_iack_probe.py`
-- `tools/make_net_test.py`
-- `tools/make_netusbee_test.py`
-- `tools/make_reloc_probe.py`
-- `tools/make_usatan_hd.py`
-- `tools/make_usatan_test.py`
-- `tools/run_netusbee_boot.py`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 210 (95%)
-- INFERRED: 11 (5%)
+- EXTRACTED: 183 (78%)
+- INFERRED: 52 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

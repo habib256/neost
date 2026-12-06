@@ -1,45 +1,46 @@
 # Community 333
 
-> 16 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **ArchiveDisks.cpp** (22 connections) — `src/util/ArchiveDisks.cpp`
-- **unpackFloppies()** (17 connections) — `src/util/ArchiveDisks.cpp`
-- **string** (8 connections)
-- **cacheGroup()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **extOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **lowerOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **unpackedFloppies()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **cachedUnpackDir()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **isMacMetadata()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **readAll()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **writeIfAbsent()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **vector** (4 connections)
-- **isArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
-- **isFloppyArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
-- **path** (3 connections)
-- **uintmax_t** (1 connections)
+- **Parser** (15 connections) — `src/audio/MidiMessageParser.hpp`
+- **.byte()** (8 connections) — `src/audio/MidiMessageParser.hpp`
+- **.byteAt()** (4 connections) — `src/audio/GmSynth.hpp`
+- **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
+- **dataBytesFor()** (3 connections) — `src/audio/MidiMessageParser.hpp`
+- **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **data_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **got_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **inSysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **kMaxSysex** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **needed_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **status_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **sysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
 
 ## Relationships
 
-- [Community 223](Community_223.md) (6 shared connections)
-- [Community 376](Community_376.md) (5 shared connections)
-- [Community 206](Community_206.md) (4 shared connections)
+- [Community 370](Community_370.md) (5 shared connections)
 - [Community 129](Community_129.md) (2 shared connections)
-- [Community 169](Community_169.md) (1 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 369](Community_369.md) (1 shared connections)
+- [Community 220](Community_220.md) (2 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
+- [Community 509](Community_509.md) (1 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/ArchiveDisks.cpp`
+- `src/audio/GmSynth.cpp`
+- `src/audio/GmSynth.hpp`
+- `src/audio/MidiMessageParser.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (83%)
-- INFERRED: 10 (17%)
+- EXTRACTED: 23 (79%)
+- INFERRED: 6 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

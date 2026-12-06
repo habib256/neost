@@ -1,6 +1,6 @@
 # Community 291
 
-> 54 nodes
+> 63 nodes
 
 ## Key Concepts
 
@@ -9,8 +9,12 @@
 - **hayes_modem_logic.cpp** (22 connections) — `tests/hayes_modem_logic.cpp`
 - **TtLan** (18 connections) — `src/headless/TtLan.hpp`
 - **SocketHandle** (17 connections) — `src/net/Socket.hpp`
+- **gemdos_process_logic.cpp** (16 connections) — `tests/gemdos_process_logic.cpp`
 - **TtLan.cpp** (14 connections) — `src/headless/TtLan.cpp`
+- **unistd** (13 connections)
+- **acsi_partitions_logic.cpp** (12 connections) — `tests/acsi_partitions_logic.cpp`
 - **tcpConnect()** (8 connections) — `src/net/Socket.cpp`
+- **cerrno** (8 connections)
 - **Listener** (7 connections) — `tests/hayes_modem_logic.cpp`
 - **socketValid()** (7 connections) — `src/net/Socket.hpp`
 - **tcpListen()** (7 connections) — `src/net/Socket.cpp`
@@ -25,26 +29,22 @@
 - **winsock2** (5 connections)
 - **.accept()** (4 connections) — `tests/hayes_modem_logic.cpp`
 - **TtLan::poll()** (4 connections) — `src/headless/TtLan.cpp`
-- **sockAcceptPending()** (4 connections) — `src/net/Socket.cpp`
-- **sockShutdown()** (4 connections) — `src/net/Socket.cpp`
-- **FujiNet retiré : NeoST n'émule plus que du matériel qui a existé (2026-08-22)** (4 connections) — `CHANGELOG.md`
-- **fcntl** (4 connections)
-- *... and 29 more nodes in this community*
+- *... and 38 more nodes in this community*
 
 ## Relationships
 
-- [Community 129](Community_129.md) (17 shared connections)
-- [Community 452](Community_452.md) (10 shared connections)
-- [Community 223](Community_223.md) (10 shared connections)
+- [Community 129](Community_129.md) (28 shared connections)
+- [Community 223](Community_223.md) (14 shared connections)
+- [Community 452](Community_452.md) (13 shared connections)
 - [Community 181](Community_181.md) (9 shared connections)
-- [Community 56](Community_56.md) (5 shared connections)
 - [Community 147](Community_147.md) (4 shared connections)
-- [Community 605](Community_605.md) (3 shared connections)
+- [Community 48](Community_48.md) (4 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
-- [Community 175](Community_175.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 88](Community_88.md) (2 shared connections)
 - [Community 167](Community_167.md) (2 shared connections)
 - [Community 227](Community_227.md) (2 shared connections)
-- [Community 374](Community_374.md) (2 shared connections)
+- [Community 103](Community_103.md) (2 shared connections)
 
 ## Source Files
 
@@ -54,12 +54,14 @@
 - `src/net/MidiRing.cpp`
 - `src/net/Socket.cpp`
 - `src/net/Socket.hpp`
+- `tests/acsi_partitions_logic.cpp`
+- `tests/gemdos_process_logic.cpp`
 - `tests/hayes_modem_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 162 (90%)
-- INFERRED: 18 (10%)
+- EXTRACTED: 205 (92%)
+- INFERRED: 19 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

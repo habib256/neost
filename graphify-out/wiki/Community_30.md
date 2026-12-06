@@ -1,6 +1,6 @@
 # Community 30
 
-> 64 nodes
+> 63 nodes
 
 ## Key Concepts
 
@@ -29,17 +29,15 @@
 - **make_icon.py** (6 connections) — `packaging/make_icon.py`
 - **cases_main.py** (6 connections) — `tools/gemdos_ab/cases_main.py`
 - **main()** (5 connections) — `packaging/make_icon.py`
-- *... and 39 more nodes in this community*
+- *... and 38 more nodes in this community*
 
 ## Relationships
 
+- [Community 3](Community_3.md) (13 shared connections)
 - [Community 26](Community_26.md) (8 shared connections)
-- [Community 32](Community_32.md) (7 shared connections)
+- [Community 18](Community_18.md) (7 shared connections)
 - [Community 372](Community_372.md) (7 shared connections)
-- [Community 3](Community_3.md) (5 shared connections)
-- [Community 18](Community_18.md) (5 shared connections)
-- [Community 24](Community_24.md) (4 shared connections)
-- [Community 44](Community_44.md) (3 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
 - [Community 36](Community_36.md) (3 shared connections)
 - [Community 147](Community_147.md) (1 shared connections)
 - [Community 149](Community_149.md) (1 shared connections)
@@ -56,7 +54,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 151 (81%)
+- EXTRACTED: 149 (81%)
 - INFERRED: 36 (19%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,10 +1,11 @@
 # Community 355
 
-> 14 nodes
+> 16 nodes
 
 ## Key Concepts
 
 - **Paquet Android** (14 connections) — `packaging/android/README.md`
+- **Le menu, décalqué de la borne** (3 connections) — `packaging/android/README.md`
 - **La ROM système** (2 connections) — `packaging/android/README.md`
 - **Ce que c'est (et ce que ce n'est pas)** (1 connections) — `packaging/android/README.md`
 - **Construire** (1 connections) — `packaging/android/README.md`
@@ -17,12 +18,13 @@
 - **Réglages du TT030 et du Falcon030** (1 connections) — `packaging/android/README.md`
 - **Signature** (1 connections) — `packaging/android/README.md`
 - **Trois pièges rencontrés** (1 connections) — `packaging/android/README.md`
+- **Voir le menu sans téléphone** (1 connections) — `packaging/android/README.md`
 - **Vérifier sans appareil** (1 connections) — `packaging/android/README.md`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
 - [Community 150](Community_150.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
@@ -30,8 +32,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

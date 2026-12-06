@@ -1,63 +1,56 @@
 # Community 61
 
-> 44 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **Crossbar.cpp** (59 connections) — `src/core/Crossbar.cpp`
-- **.slotDmaPlay()** (15 connections) — `src/core/Crossbar.hpp`
-- **.dspRecvStart()** (14 connections) — `src/core/Crossbar.hpp`
-- **.deliver()** (13 connections) — `src/core/Crossbar.hpp`
-- **.processSlot()** (12 connections) — `src/core/Crossbar.hpp`
-- **.sourceNeedsClock()** (11 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::reconfigure()** (10 connections) — `src/core/Crossbar.cpp`
-- **.slotDspXmit()** (9 connections) — `src/core/Crossbar.hpp`
-- **.sourceWords()** (9 connections) — `src/core/Crossbar.hpp`
-- **.dspXmitLoad()** (8 connections) — `src/core/Crossbar.hpp`
-- **.rate()** (8 connections) — `src/core/Crossbar.hpp`
-- **.sourceClock()** (8 connections) — `src/core/Crossbar.hpp`
-- **.toDspRecv()** (8 connections) — `src/core/Crossbar.hpp`
-- **.destSource()** (7 connections) — `src/core/Crossbar.hpp`
-- **.recordHandshakeFromDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.recordWord()** (6 connections) — `src/core/Crossbar.hpp`
-- **.slotAdc()** (6 connections) — `src/core/Crossbar.hpp`
-- **.toDac()** (6 connections) — `src/core/Crossbar.hpp`
-- **.toRecord()** (6 connections) — `src/core/Crossbar.hpp`
-- **.dspRecvConnected()** (6 connections) — `src/core/Crossbar.hpp`
-- **Source** (6 connections)
-- **dspSync_** (6 connections) — `src/core/Crossbar.hpp`
-- **.divisorFor()** (5 connections) — `src/core/Crossbar.hpp`
-- **.slotExtIn()** (5 connections) — `src/core/Crossbar.hpp`
-- **.ssiRxWordStart()** (5 connections) — `src/io/Dsp56001.hpp`
-- *... and 19 more nodes in this community*
+- **trace_diff.py** (18 connections) — `tools/trace_diff.py`
+- **parse()** (12 connections) — `tools/trace_diff.py`
+- **TraceRegisters** (11 connections) — `tools/test_timing_oracle.py`
+- **Insn** (10 connections) — `tools/trace_diff.py`
+- **parse_hatari()** (10 connections) — `tools/trace_diff.py`
+- **main()** (9 connections) — `tools/trace_diff.py`
+- **report_periods()** (9 connections) — `tools/trace_diff.py`
+- **run_cyclebench.py** (9 connections) — `tools/run_cyclebench.py`
+- **measure()** (7 connections) — `tools/run_cyclebench.py`
+- **collections** (7 connections)
+- **cycle_periods()** (5 connections) — `tools/trace_diff.py`
+- **detect_format()** (5 connections) — `tools/trace_diff.py`
+- **run_timed()** (4 connections) — `tools/run_cyclebench.py`
+- **color()** (4 connections) — `tools/trace_diff.py`
+- **show_window()** (4 connections) — `tools/trace_diff.py`
+- **main()** (3 connections) — `tools/run_cyclebench.py`
+- **.test_absent_pc_fails_periods()** (3 connections) — `tools/test_timing_oracle.py`
+- **.test_cycle_trace_can_start_after_disassembly()** (3 connections) — `tools/test_timing_oracle.py`
+- **.test_hatari_old_disassembly()** (3 connections) — `tools/test_timing_oracle.py`
+- **.test_missing_timestamp_breaks_consecutive_passages()** (3 connections) — `tools/test_timing_oracle.py`
+- **.test_neost_operand_does_not_consume_register_dump()** (3 connections) — `tools/test_timing_oracle.py`
+- **hatari_instruction()** (3 connections) — `tools/trace_diff.py`
+- **trim_to_pc()** (3 connections) — `tools/trace_diff.py`
+- **.test_detect_format_after_long_preamble()** (2 connections) — `tools/test_timing_oracle.py`
+- **.test_dump_preview_is_not_an_executed_instruction()** (2 connections) — `tools/test_timing_oracle.py`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 133](Community_133.md) (43 shared connections)
-- [Community 154](Community_154.md) (18 shared connections)
-- [Community 319](Community_319.md) (7 shared connections)
-- [Community 170](Community_170.md) (6 shared connections)
-- [Community 449](Community_449.md) (5 shared connections)
-- [Community 605](Community_605.md) (4 shared connections)
-- [Community 74](Community_74.md) (4 shared connections)
-- [Community 448](Community_448.md) (3 shared connections)
-- [Community 298](Community_298.md) (2 shared connections)
-- [Community 116](Community_116.md) (2 shared connections)
-- [Community 223](Community_223.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 32](Community_32.md) (7 shared connections)
+- [Community 151](Community_151.md) (7 shared connections)
+- [Community 3](Community_3.md) (6 shared connections)
+- [Community 18](Community_18.md) (4 shared connections)
+- [Community 36](Community_36.md) (3 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 80](Community_80.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/core/Bus.hpp`
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
-- `src/io/Dsp56001.hpp`
+- `tools/run_cyclebench.py`
+- `tools/test_timing_oracle.py`
+- `tools/trace_diff.py`
 
 ## Audit Trail
 
-- EXTRACTED: 128 (61%)
-- INFERRED: 81 (39%)
+- EXTRACTED: 100 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

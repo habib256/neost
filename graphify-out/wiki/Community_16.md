@@ -1,6 +1,6 @@
 # Community 16
 
-> 200 nodes
+> 199 nodes
 
 ## Key Concepts
 
@@ -21,7 +21,6 @@
 - **.createJumpTable()** (8 connections) — `extern/moira/Moira/Moira.h`
 - **.setCPModel()** (7 connections) — `extern/moira/Moira/Moira.h`
 - **MoiraConfig.h** (7 connections) — `extern/moira/Moira/MoiraConfig.h`
-- **cassert** (7 connections)
 - **.instrLength()** (6 connections) — `extern/moira/Moira/Moira.h`
 - **LetterCase** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **.copyState()** (5 connections) — `extern/moira/Moira/Moira.h`
@@ -29,22 +28,23 @@
 - **.executeUntil()** (5 connections) — `extern/moira/Moira/Moira.h`
 - **.peekInstrLength()** (5 connections) — `extern/moira/Moira/Moira.h`
 - **.setDasmStyle()** (5 connections) — `extern/moira/Moira/Moira.h`
-- *... and 175 more nodes in this community*
+- **.setIplDelay()** (5 connections) — `extern/moira/Moira/Moira.h`
+- *... and 174 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (36 shared connections)
-- [Community 57](Community_57.md) (24 shared connections)
-- [Community 284](Community_284.md) (22 shared connections)
-- [Community 34](Community_34.md) (20 shared connections)
-- [Community 391](Community_391.md) (19 shared connections)
-- [Community 112](Community_112.md) (17 shared connections)
-- [Community 166](Community_166.md) (11 shared connections)
-- [Community 134](Community_134.md) (11 shared connections)
+- [Community 2](Community_2.md) (37 shared connections)
+- [Community 34](Community_34.md) (36 shared connections)
+- [Community 57](Community_57.md) (23 shared connections)
+- [Community 112](Community_112.md) (19 shared connections)
+- [Community 391](Community_391.md) (18 shared connections)
+- [Community 166](Community_166.md) (13 shared connections)
+- [Community 134](Community_134.md) (10 shared connections)
+- [Community 284](Community_284.md) (8 shared connections)
 - [Community 9](Community_9.md) (8 shared connections)
 - [Community 125](Community_125.md) (7 shared connections)
-- [Community 223](Community_223.md) (6 shared connections)
-- [Community 452](Community_452.md) (5 shared connections)
+- [Community 452](Community_452.md) (7 shared connections)
+- [Community 223](Community_223.md) (7 shared connections)
 
 ## Source Files
 
@@ -68,7 +68,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 424 (86%)
+- EXTRACTED: 419 (86%)
 - INFERRED: 69 (14%)
 - AMBIGUOUS: 0 (0%)
 

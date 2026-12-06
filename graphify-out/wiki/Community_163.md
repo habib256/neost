@@ -1,6 +1,6 @@
 # Community 163
 
-> 66 nodes
+> 82 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,11 @@
 - **check()** (29 connections) — `tests/dsp56001_logic.cpp`
 - **.reg()** (25 connections) — `src/io/Dsp56001.hpp`
 - **load()** (25 connections) — `tests/dsp56001_logic.cpp`
+- **testSsiErrors()** (24 connections) — `tests/dsp56001_logic.cpp`
+- **.peek()** (23 connections) — `src/io/Dsp56001.hpp`
 - **testHostPort()** (23 connections) — `tests/dsp56001_logic.cpp`
+- **testFalconSsiOrder()** (22 connections) — `tests/dsp56001_logic.cpp`
+- **testSsiPccAndClock()** (22 connections) — `tests/dsp56001_logic.cpp`
 - **.step()** (21 connections) — `src/io/Dsp56001.hpp`
 - **jmp()** (21 connections) — `tests/dsp56001_logic.cpp`
 - **testInterrupts()** (21 connections) — `tests/dsp56001_logic.cpp`
@@ -17,44 +21,42 @@
 - **testSerialize()** (19 connections) — `tests/dsp56001_logic.cpp`
 - **testResetAndBootstrap()** (18 connections) — `tests/dsp56001_logic.cpp`
 - **testControl()** (17 connections) — `tests/dsp56001_logic.cpp`
+- **testFalconWiring()** (17 connections) — `tests/dsp56001_logic.cpp`
 - **testSciTimer()** (17 connections) — `tests/dsp56001_logic.cpp`
 - **.setReg()** (16 connections) — `src/io/Dsp56001.hpp`
+- **dspView()** (16 connections) — `src/core/DebugReport.cpp`
 - **testSciTransfer()** (16 connections) — `tests/dsp56001_logic.cpp`
 - **testSpinSkip()** (16 connections) — `tests/dsp56001_logic.cpp`
+- **testSsi()** (16 connections) — `tests/dsp56001_logic.cpp`
 - **testHostileStates()** (15 connections) — `tests/dsp56001_logic.cpp`
-- **testNormLua()** (14 connections) — `tests/dsp56001_logic.cpp`
-- **.cycles()** (13 connections) — `src/io/Dsp56001.hpp`
-- **testFalconHostBusCycles()** (13 connections) — `tests/dsp56001_logic.cpp`
-- **.pc()** (12 connections) — `src/io/Dsp56001.hpp`
-- **testSciIdleLine()** (12 connections) — `tests/dsp56001_logic.cpp`
-- **testSciRegisters()** (12 connections) — `tests/dsp56001_logic.cpp`
-- **runToPc()** (11 connections) — `tests/dsp56001_logic.cpp`
-- *... and 41 more nodes in this community*
+- *... and 57 more nodes in this community*
 
 ## Relationships
 
-- [Community 170](Community_170.md) (56 shared connections)
-- [Community 74](Community_74.md) (29 shared connections)
-- [Community 298](Community_298.md) (18 shared connections)
-- [Community 289](Community_289.md) (9 shared connections)
-- [Community 39](Community_39.md) (7 shared connections)
-- [Community 116](Community_116.md) (6 shared connections)
-- [Community 77](Community_77.md) (5 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 234](Community_234.md) (3 shared connections)
-- [Community 452](Community_452.md) (3 shared connections)
-- [Community 223](Community_223.md) (3 shared connections)
-- [Community 605](Community_605.md) (3 shared connections)
+- [Community 298](Community_298.md) (35 shared connections)
+- [Community 74](Community_74.md) (30 shared connections)
+- [Community 289](Community_289.md) (15 shared connections)
+- [Community 287](Community_287.md) (10 shared connections)
+- [Community 77](Community_77.md) (9 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 142](Community_142.md) (7 shared connections)
+- [Community 644](Community_644.md) (7 shared connections)
+- [Community 133](Community_133.md) (5 shared connections)
+- [Community 234](Community_234.md) (5 shared connections)
+- [Community 39](Community_39.md) (5 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
 
 ## Source Files
 
+- `src/core/DebugReport.cpp`
+- `src/core/StateArchive.hpp`
 - `src/io/Dsp56001.hpp`
 - `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 281 (63%)
-- INFERRED: 164 (37%)
+- EXTRACTED: 312 (56%)
+- INFERRED: 244 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---
