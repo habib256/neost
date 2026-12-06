@@ -1,46 +1,39 @@
 # Community 245
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
-- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::requestAbort()** (3 connections) — `src/core/EmuFiber.cpp`
-- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
-- **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **emscripten** (2 connections)
-- **mman** (1 connections)
-- **pthread** (1 connections)
-- **ucontext** (1 connections)
+- **Sector** (17 connections) — `src/io/StxImage.hpp`
+- **bitPosition** (1 connections) — `src/io/StxImage.hpp`
+- **dataOffset** (1 connections) — `src/io/StxImage.hpp`
+- **fdcStatus** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **pData** (1 connections) — `src/io/StxImage.hpp`
+- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
+- **pTiming** (1 connections) — `src/io/StxImage.hpp`
+- **readTime** (1 connections) — `src/io/StxImage.hpp`
+- **saveIndex** (1 connections) — `src/io/StxImage.hpp`
+- **sectorSize** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 59](Community_59.md) (7 shared connections)
-- [Community 129](Community_129.md) (4 shared connections)
-- [Community 452](Community_452.md) (3 shared connections)
-- [Community 85](Community_85.md) (2 shared connections)
-- [Community 552](Community_552.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 126](Community_126.md) (1 shared connections)
-- [Community 255](Community_255.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
+- [Community 389](Community_389.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (95%)
-- INFERRED: 2 (5%)
+- EXTRACTED: 17 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

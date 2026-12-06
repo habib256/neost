@@ -1,62 +1,63 @@
 # Community 61
 
-> 56 nodes
+> 44 nodes
 
 ## Key Concepts
 
-- **run_gstmcu_bench.py** (19 connections) — `tools/run_gstmcu_bench.py`
-- **P** (18 connections) — `tools/make_stcpu_rom.py`
-- **audit_vbl_witness.py** (16 connections) — `tools/audit_vbl_witness.py`
-- **run_vbl_entry_probe.py** (14 connections) — `tools/run_vbl_entry_probe.py`
-- **make_stcpu_rom.py** (13 connections) — `tools/make_stcpu_rom.py`
-- **main()** (11 connections) — `tools/audit_vbl_witness.py`
-- **make_stcpu_raster.py** (10 connections) — `tools/make_stcpu_raster.py`
-- **test_stcpu_driver.py** (9 connections) — `tools/test_stcpu_driver.py`
-- **DriverChecks** (8 connections) — `tools/test_stcpu_driver.py`
-- **movebi()** (8 connections) — `tools/make_stcpu_rom.py`
-- **build()** (7 connections) — `tools/make_stcpu_raster.py`
-- **make_stcpu_snd.py** (7 connections) — `tools/make_stcpu_snd.py`
-- **main()** (6 connections) — `tools/run_gstmcu_bench.py`
-- **write_ref()** (6 connections) — `tools/run_gstmcu_bench.py`
-- **main()** (6 connections) — `tools/run_vbl_entry_probe.py`
-- **program()** (6 connections) — `tools/run_vbl_entry_probe.py`
-- **make_rtl_screen.py** (6 connections) — `tools/make_rtl_screen.py`
-- **screen_words()** (5 connections) — `tools/make_rtl_screen.py`
-- **build()** (5 connections) — `tools/make_stcpu_rom.py`
-- **build()** (5 connections) — `tools/make_stcpu_snd.py`
-- **analyse()** (5 connections) — `tools/run_gstmcu_bench.py`
-- **make_screen()** (5 connections) — `tools/run_gstmcu_bench.py`
-- **execute()** (4 connections) — `tools/audit_vbl_witness.py`
-- **build_variant()** (4 connections) — `tools/audit_vbl_witness.py`
-- **.run_case()** (4 connections) — `tools/test_stcpu_driver.py`
-- *... and 31 more nodes in this community*
+- **Crossbar.cpp** (59 connections) — `src/core/Crossbar.cpp`
+- **.slotDmaPlay()** (15 connections) — `src/core/Crossbar.hpp`
+- **.dspRecvStart()** (14 connections) — `src/core/Crossbar.hpp`
+- **.deliver()** (13 connections) — `src/core/Crossbar.hpp`
+- **.processSlot()** (12 connections) — `src/core/Crossbar.hpp`
+- **.sourceNeedsClock()** (11 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::reconfigure()** (10 connections) — `src/core/Crossbar.cpp`
+- **.slotDspXmit()** (9 connections) — `src/core/Crossbar.hpp`
+- **.sourceWords()** (9 connections) — `src/core/Crossbar.hpp`
+- **.dspXmitLoad()** (8 connections) — `src/core/Crossbar.hpp`
+- **.rate()** (8 connections) — `src/core/Crossbar.hpp`
+- **.sourceClock()** (8 connections) — `src/core/Crossbar.hpp`
+- **.toDspRecv()** (8 connections) — `src/core/Crossbar.hpp`
+- **.destSource()** (7 connections) — `src/core/Crossbar.hpp`
+- **.recordHandshakeFromDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **.recordWord()** (6 connections) — `src/core/Crossbar.hpp`
+- **.slotAdc()** (6 connections) — `src/core/Crossbar.hpp`
+- **.toDac()** (6 connections) — `src/core/Crossbar.hpp`
+- **.toRecord()** (6 connections) — `src/core/Crossbar.hpp`
+- **.dspRecvConnected()** (6 connections) — `src/core/Crossbar.hpp`
+- **Source** (6 connections)
+- **dspSync_** (6 connections) — `src/core/Crossbar.hpp`
+- **.divisorFor()** (5 connections) — `src/core/Crossbar.hpp`
+- **.slotExtIn()** (5 connections) — `src/core/Crossbar.hpp`
+- **.ssiRxWordStart()** (5 connections) — `src/io/Dsp56001.hpp`
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 26](Community_26.md) (29 shared connections)
-- [Community 3](Community_3.md) (10 shared connections)
-- [Community 151](Community_151.md) (5 shared connections)
-- [Community 32](Community_32.md) (5 shared connections)
-- [Community 359](Community_359.md) (5 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
-- [Community 372](Community_372.md) (3 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
+- [Community 133](Community_133.md) (43 shared connections)
+- [Community 154](Community_154.md) (18 shared connections)
+- [Community 319](Community_319.md) (7 shared connections)
+- [Community 170](Community_170.md) (6 shared connections)
+- [Community 449](Community_449.md) (5 shared connections)
+- [Community 605](Community_605.md) (4 shared connections)
+- [Community 74](Community_74.md) (4 shared connections)
+- [Community 448](Community_448.md) (3 shared connections)
+- [Community 298](Community_298.md) (2 shared connections)
+- [Community 116](Community_116.md) (2 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/audit_vbl_witness.py`
-- `tools/make_rtl_screen.py`
-- `tools/make_stcpu_raster.py`
-- `tools/make_stcpu_rom.py`
-- `tools/make_stcpu_snd.py`
-- `tools/run_gstmcu_bench.py`
-- `tools/run_vbl_entry_probe.py`
-- `tools/test_stcpu_driver.py`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/Bus.hpp`
+- `src/core/Crossbar.cpp`
+- `src/core/Crossbar.hpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 159 (99%)
-- INFERRED: 2 (1%)
+- EXTRACTED: 128 (61%)
+- INFERRED: 81 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

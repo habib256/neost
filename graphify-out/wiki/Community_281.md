@@ -1,35 +1,39 @@
 # Community 281
 
-> 10 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
-- **.save()** (5 connections) — `tests/dmasound_mono_logic.cpp`
-- **.load()** (4 connections) — `tests/dmasound_mono_logic.cpp`
-- **vector** (2 connections)
-- **Bus** (1 connections)
-- **DmaSound** (1 connections)
+- **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **testSccEchoBrgControl()** (8 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.available()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **vector** (1 connections)
+- **channel** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **Scc** (1 connections)
 - **Scheduler** (1 connections)
-- **bus** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **sched** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **snd** (1 connections) — `tests/dmasound_mono_logic.cpp`
 
 ## Relationships
 
-- [Community 39](Community_39.md) (3 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
-- [Community 116](Community_116.md) (2 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
+- [Community 306](Community_306.md) (3 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/dmasound_mono_logic.cpp`
+- `tests/scc_echo_brg_control_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (89%)
-- INFERRED: 2 (11%)
+- EXTRACTED: 21 (84%)
+- INFERRED: 4 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

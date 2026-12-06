@@ -1,6 +1,6 @@
 # Community 17
 
-> 126 nodes
+> 125 nodes
 
 ## Key Concepts
 
@@ -14,7 +14,6 @@
 - **.areg()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.dreg()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.setAutoStartFilter()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.setWriteProtect()** (2 connections) — `src/io/GemdosHd.hpp`
 - **partitionCountProvider_** (2 connections) — `src/io/GemdosHd.hpp`
 - **.boot()** (1 connections) — `src/io/GemdosHd.hpp`
 - **.captureBios()** (1 connections) — `src/io/GemdosHd.hpp`
@@ -29,22 +28,23 @@
 - **.currentDrive()** (1 connections) — `src/io/GemdosHd.hpp`
 - **.driveMask()** (1 connections) — `src/io/GemdosHd.hpp`
 - **.findFreeFileHandle()** (1 connections) — `src/io/GemdosHd.hpp`
-- *... and 101 more nodes in this community*
+- **.findFreeFileHandle()** (1 connections) — `src/io/GemdosHd.hpp`
+- *... and 100 more nodes in this community*
 
 ## Relationships
 
-- [Community 47](Community_47.md) (37 shared connections)
-- [Community 159](Community_159.md) (27 shared connections)
+- [Community 47](Community_47.md) (36 shared connections)
+- [Community 79](Community_79.md) (27 shared connections)
 - [Community 447](Community_447.md) (8 shared connections)
 - [Community 123](Community_123.md) (7 shared connections)
 - [Community 230](Community_230.md) (6 shared connections)
-- [Community 214](Community_214.md) (5 shared connections)
+- [Community 314](Community_314.md) (5 shared connections)
 - [Community 129](Community_129.md) (4 shared connections)
-- [Community 412](Community_412.md) (4 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
 - [Community 234](Community_234.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
+- [Community 115](Community_115.md) (2 shared connections)
 - [Community 242](Community_242.md) (1 shared connections)
-- [Community 576](Community_576.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,7 +54,7 @@
 ## Audit Trail
 
 - EXTRACTED: 229 (95%)
-- INFERRED: 12 (5%)
+- INFERRED: 11 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

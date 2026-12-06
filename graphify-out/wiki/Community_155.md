@@ -1,51 +1,55 @@
 # Community 155
 
-> 21 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **CrtParams** (22 connections) — `src/gui/CrtParams.h`
-- **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
-- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
-- **.getParams()** (2 connections) — `src/gui/CrtEffectStack.h`
-- **string** (1 connections)
-- **barrel** (1 connections) — `src/gui/CrtParams.h`
-- **brightness** (1 connections) — `src/gui/CrtParams.h`
-- **centerLighting** (1 connections) — `src/gui/CrtParams.h`
-- **contrast** (1 connections) — `src/gui/CrtParams.h`
-- **hue** (1 connections) — `src/gui/CrtParams.h`
-- **luminanceGain** (1 connections) — `src/gui/CrtParams.h`
-- **persistence** (1 connections) — `src/gui/CrtParams.h`
-- **phosphorGamma** (1 connections) — `src/gui/CrtParams.h`
-- **saturation** (1 connections) — `src/gui/CrtParams.h`
-- **scanlines** (1 connections) — `src/gui/CrtParams.h`
-- **Aperture** (1 connections) — `src/gui/CrtParams.h`
-- **Dot** (1 connections) — `src/gui/CrtParams.h`
-- **Off** (1 connections) — `src/gui/CrtParams.h`
-- **Triad** (1 connections) — `src/gui/CrtParams.h`
-- **shadowMaskStrength** (1 connections) — `src/gui/CrtParams.h`
-- **sharpness** (1 connections) — `src/gui/CrtParams.h`
+- **ColumnImage** (21 connections) — `src/core/HeatMapView.hpp`
+- **HeatCell** (10 connections) — `src/core/HeatMapView.hpp`
+- **Palette** (8 connections) — `src/core/HeatMapView.cpp`
+- **testPalette()** (7 connections) — `tests/heatmapview_logic.cpp`
+- **glowImage()** (6 connections) — `src/core/HeatMapView.cpp`
+- **glowColor()** (5 connections) — `src/core/HeatMapView.cpp`
+- **kindColor()** (4 connections) — `src/core/HeatMapView.cpp`
+- **lumaRun()** (4 connections) — `src/core/HeatMapView.cpp`
+- **.Palette()** (3 connections) — `src/core/HeatMapView.cpp`
+- **wordLuma()** (3 connections) — `src/core/HeatMapView.cpp`
+- **.pack()** (2 connections) — `src/core/HeatMapView.cpp`
+- **size_t** (2 connections)
+- **Rgb** (1 connections)
+- **cells** (1 connections) — `src/core/HeatMapView.hpp`
+- **column** (1 connections) — `src/core/HeatMapView.hpp`
+- **dirty0** (1 connections) — `src/core/HeatMapView.hpp`
+- **dirty1** (1 connections) — `src/core/HeatMapView.hpp`
+- **h** (1 connections) — `src/core/HeatMapView.hpp`
+- **pooledX** (1 connections) — `src/core/HeatMapView.hpp`
+- **pooledY** (1 connections) — `src/core/HeatMapView.hpp`
+- **px** (1 connections) — `src/core/HeatMapView.hpp`
+- **w** (1 connections) — `src/core/HeatMapView.hpp`
+- **x0** (1 connections) — `src/core/HeatMapView.hpp`
+- **x1** (1 connections) — `src/core/HeatMapView.hpp`
+- **y0** (1 connections) — `src/core/HeatMapView.hpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 43](Community_43.md) (4 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
-- [Community 122](Community_122.md) (1 shared connections)
-- [Community 480](Community_480.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 114](Community_114.md) (13 shared connections)
+- [Community 141](Community_141.md) (6 shared connections)
+- [Community 223](Community_223.md) (4 shared connections)
+- [Community 236](Community_236.md) (1 shared connections)
+- [Community 222](Community_222.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/CrtEffectStack.h`
-- `src/gui/CrtParams.h`
-- `src/gui/CrtUi.cpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
+- `tests/heatmapview_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (90%)
-- INFERRED: 3 (10%)
+- EXTRACTED: 56 (92%)
+- INFERRED: 5 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,15 +1,16 @@
 # Community 205
 
-> 35 nodes
+> 36 nodes
 
 ## Key Concepts
 
 - **HLine** (21 connections) — `src/core/Videl.hpp`
 - **Timing** (21 connections) — `src/core/Videl.hpp`
+- **.visibleWindow()** (7 connections) — `src/core/Videl.hpp`
 - **.divider()** (5 connections) — `src/core/Videl.hpp`
 - **.baseHz()** (4 connections) — `src/core/Videl.hpp`
 - **.cyclesPerPixel()** (4 connections) — `src/core/Videl.hpp`
-- **Videl::divider()** (4 connections) — `src/core/Videl.cpp`
+- **.unitToCycle()** (4 connections) — `src/core/Videl.hpp`
 - **Videl::layout()** (4 connections) — `src/core/Videl.cpp`
 - **Layout** (1 connections)
 - **clk25** (1 connections) — `src/core/Videl.hpp`
@@ -28,15 +29,16 @@
 - **dbl** (1 connections) — `src/core/Videl.hpp`
 - **displayLines** (1 connections) — `src/core/Videl.hpp`
 - **dispStartLine** (1 connections) — `src/core/Videl.hpp`
-- **fieldHz** (1 connections) — `src/core/Videl.hpp`
-- *... and 10 more nodes in this community*
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 252](Community_252.md) (8 shared connections)
-- [Community 162](Community_162.md) (7 shared connections)
+- [Community 162](Community_162.md) (8 shared connections)
+- [Community 252](Community_252.md) (6 shared connections)
+- [Community 246](Community_246.md) (2 shared connections)
+- [Community 197](Community_197.md) (2 shared connections)
 - [Community 316](Community_316.md) (1 shared connections)
-- [Community 246](Community_246.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 46 (85%)
-- INFERRED: 8 (15%)
+- EXTRACTED: 48 (81%)
+- INFERRED: 11 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

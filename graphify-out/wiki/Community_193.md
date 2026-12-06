@@ -1,59 +1,63 @@
 # Community 193
 
-> 35 nodes
+> 34 nodes
 
 ## Key Concepts
 
 - **VideoCounter** (30 connections) — `src/core/Shifter.hpp`
-- **.resizeFor()** (10 connections) — `src/core/Shifter.hpp`
-- **Shifter::beginFrame()** (10 connections) — `src/core/Shifter.cpp`
-- **.syncGlueFrame()** (8 connections) — `src/core/Shifter.hpp`
+- **mmioNeedsBetterMachine()** (11 connections) — `src/core/MachineType.hpp`
+- **Hypothèses ST dans le code — ce que le TT et le Falcon remettent en cause** (10 connections) — `docs/HYPOTHESES_ST.md`
 - **Shifter::reset()** (8 connections) — `src/core/Shifter.cpp`
-- **Shifter::glueBenchReplay()** (7 connections) — `src/core/VideoGlue.cpp`
 - **WriteMode** (5 connections) — `src/core/Shifter.hpp`
-- **Shifter::Shifter()** (5 connections) — `src/core/Shifter.cpp`
+- **MissingHw** (4 connections) — `src/core/MachineType.hpp`
+- **3. Types de machine** (4 connections) — `docs/HYPOTHESES_ST.md`
+- **5. Vidéo, par classe** (4 connections) — `docs/HYPOTHESES_ST.md`
 - **Shifter::restartVideoCounter()** (3 connections) — `src/core/VideoCounter.cpp`
 - **.applyWrite()** (3 connections) — `src/core/Shifter.hpp`
-- **.beginTtFrame()** (2 connections) — `src/core/Shifter.hpp`
-- **.beginVidelFrame()** (2 connections) — `src/core/Shifter.hpp`
-- **.lineBorder336()** (2 connections) — `src/core/Shifter.hpp`
-- **.beginFrame()** (2 connections) — `src/core/Shifter.hpp`
+- **1. Masques d'adresse 24 bits** (3 connections) — `docs/HYPOTHESES_ST.md`
+- **.advanceLine()** (2 connections) — `src/core/Shifter.hpp`
 - **.clearPendingWrites()** (2 connections) — `src/core/Shifter.hpp`
 - **.clearStopInc()** (2 connections) — `src/core/Shifter.hpp`
 - **.resetAll()** (2 connections) — `src/core/Shifter.hpp`
 - **.restart()** (2 connections) — `src/core/Shifter.hpp`
-- **Mode** (2 connections)
+- **Chiffrage** (2 connections) — `docs/HYPOTHESES_ST.md`
 - **.read()** (1 connections) — `src/core/Shifter.hpp`
-- **array** (1 connections)
-- **vector** (1 connections)
-- **Bus** (1 connections)
+- **chip** (1 connections) — `src/core/MachineType.hpp`
+- **needs** (1 connections) — `src/core/MachineType.hpp`
 - **delayedAddr** (1 connections) — `src/core/Shifter.hpp`
 - **delayedOffset** (1 connections) — `src/core/Shifter.hpp`
-- *... and 10 more nodes in this community*
+- **frameBase** (1 connections) — `src/core/Shifter.hpp`
+- **kAddrMask** (1 connections) — `src/core/Shifter.hpp`
+- **lineBase** (1 connections) — `src/core/Shifter.hpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (10 shared connections)
-- [Community 62](Community_62.md) (10 shared connections)
-- [Community 452](Community_452.md) (7 shared connections)
-- [Community 138](Community_138.md) (6 shared connections)
+- [Community 62](Community_62.md) (7 shared connections)
+- [Community 605](Community_605.md) (4 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 138](Community_138.md) (3 shared connections)
+- [Community 5](Community_5.md) (3 shared connections)
+- [Community 161](Community_161.md) (3 shared connections)
 - [Community 396](Community_396.md) (3 shared connections)
-- [Community 161](Community_161.md) (2 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
-- [Community 219](Community_219.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
+- [Community 219](Community_219.md) (2 shared connections)
+- [Community 374](Community_374.md) (2 shared connections)
+- [Community 644](Community_644.md) (2 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/HYPOTHESES_ST.md`
+- `src/core/MachineType.hpp`
 - `src/core/Shifter.cpp`
 - `src/core/Shifter.hpp`
 - `src/core/VideoCounter.cpp`
-- `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 66 (80%)
-- INFERRED: 16 (20%)
+- EXTRACTED: 53 (69%)
+- INFERRED: 24 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

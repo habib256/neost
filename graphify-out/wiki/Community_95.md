@@ -1,16 +1,24 @@
 # Community 95
 
-> 40 nodes
+> 48 nodes
 
 ## Key Concepts
 
 - **FloppyDisk** (37 connections) — `src/io/Fdc.hpp`
 - **StOverrideTrack** (9 connections) — `src/io/Fdc.hpp`
+- **string** (9 connections)
+- **.setMediaPathResolver()** (5 connections) — `src/io/Fdc.hpp`
 - **ImgFormat** (4 connections) — `src/io/Fdc.hpp`
 - **TransitionPhase** (4 connections) — `src/io/Fdc.hpp`
+- **.mountAcsi()** (4 connections) — `src/io/Fdc.hpp`
+- **function** (4 connections)
+- **2026-11-25 — Libretro : disques durs, toucher, un invité rejoint l'hôte** (4 connections) — `CHANGELOG.md`
 - **ImgType** (3 connections) — `src/io/Fdc.hpp`
+- **.setMediaRecreateFilter()** (3 connections) — `src/io/Fdc.hpp`
 - **Fdc::stOverrideHere()** (3 connections) — `src/io/Fdc.cpp`
 - **vector** (3 connections)
+- **.mountedCompanionPath()** (2 connections) — `src/io/Fdc.hpp`
+- **2026-11-27 — Fuzz du chargement des états (A44) ; le web ne recrée plus hors de ses dossiers** (2 connections) — `CHANGELOG.md`
 - **map** (1 connections)
 - **unique_ptr** (1 connections)
 - **density** (1 connections) — `src/io/Fdc.hpp`
@@ -21,32 +29,33 @@
 - **image** (1 connections) — `src/io/Fdc.hpp`
 - **FMT_DIM** (1 connections) — `src/io/Fdc.hpp`
 - **FMT_MSA** (1 connections) — `src/io/Fdc.hpp`
-- **FMT_ST** (1 connections) — `src/io/Fdc.hpp`
-- **IMG_ST** (1 connections) — `src/io/Fdc.hpp`
-- **IMG_STX** (1 connections) — `src/io/Fdc.hpp`
-- **msaSides** (1 connections) — `src/io/Fdc.hpp`
-- **msaSpt** (1 connections) — `src/io/Fdc.hpp`
-- **path** (1 connections) — `src/io/Fdc.hpp`
-- **raw** (1 connections) — `src/io/Fdc.hpp`
-- **sides** (1 connections) — `src/io/Fdc.hpp`
-- *... and 15 more nodes in this community*
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 36](Community_36.md) (6 shared connections)
+- [Community 12](Community_12.md) (15 shared connections)
 - [Community 23](Community_23.md) (5 shared connections)
-- [Community 12](Community_12.md) (4 shared connections)
+- [Community 103](Community_103.md) (2 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
 - [Community 117](Community_117.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 480](Community_480.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 56 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 74 (91%)
+- INFERRED: 7 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

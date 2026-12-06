@@ -1,67 +1,58 @@
 # Community 46
 
-> 68 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **GmSynth** (40 connections) — `src/audio/GmSynth.hpp`
-- **.produceFrame()** (25 connections) — `src/audio/Audio.hpp`
-- **App::midiOutApply()** (21 connections) — `src/gui/App.cpp`
-- **GmSynth.cpp** (17 connections) — `src/audio/GmSynth.cpp`
-- **Parser** (15 connections) — `src/audio/MidiMessageParser.hpp`
-- **.byte()** (8 connections) — `src/audio/MidiMessageParser.hpp`
-- **.addStateMsg()** (5 connections) — `src/gui/App.hpp`
-- **.open()** (5 connections) — `src/audio/GmSynth.hpp`
-- **MidiOutHost::synthAvailable()** (5 connections) — `src/audio/MidiOutHost.cpp`
-- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
-- **Event** (4 connections) — `src/audio/GmSynth.hpp`
-- **.apply()** (4 connections) — `src/audio/GmSynth.hpp`
-- **.byteAt()** (4 connections) — `src/audio/GmSynth.hpp`
-- **.render()** (4 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth::available()** (4 connections) — `src/audio/GmSynth.cpp`
-- **.isOpen()** (4 connections) — `src/audio/GmSynth.hpp`
-- **.lastError()** (4 connections) — `src/audio/GmSynth.hpp`
-- **.isOpen()** (4 connections) — `src/audio/Mt32Synth.hpp`
-- **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
-- **.byteAt()** (3 connections) — `src/audio/Mt32Synth.hpp`
-- **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
-- **GmSynth::panic()** (3 connections) — `src/audio/GmSynth.cpp`
-- **.soundFont()** (3 connections) — `src/audio/GmSynth.hpp`
-- **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
-- **string** (3 connections)
-- *... and 43 more nodes in this community*
+- **CdRom.cpp** (59 connections) — `src/io/CdRom.cpp`
+- **.executeCommand()** (27 connections) — `src/io/CdRom.hpp`
+- **.cmdReadSubChannel()** (18 connections) — `src/io/CdRom.hpp`
+- **.fail()** (18 connections) — `src/io/CdRom.hpp`
+- **.cmdReadCd()** (14 connections) — `src/io/CdRom.hpp`
+- **.cmdReadToc()** (13 connections) — `src/io/CdRom.hpp`
+- **.cmdReadHeader()** (12 connections) — `src/io/CdRom.hpp`
+- **.trackAt()** (11 connections) — `src/io/CdImage.hpp`
+- **.cmdPlay()** (11 connections) — `src/io/CdRom.hpp`
+- **.serialize()** (11 connections) — `src/io/CdRom.hpp`
+- **.cmdModeSense()** (10 connections) — `src/io/CdRom.hpp`
+- **.cmdRead()** (10 connections) — `src/io/CdRom.hpp`
+- **.ready()** (10 connections) — `src/io/CdRom.hpp`
+- **.reply()** (10 connections) — `src/io/CdRom.hpp`
+- **.blocks()** (10 connections) — `src/io/CdRom.hpp`
+- **be16()** (9 connections) — `src/io/CdRom.cpp`
+- **.advanceAudio()** (8 connections) — `src/io/CdRom.hpp`
+- **.cmdMechanismStatus()** (8 connections) — `src/io/CdRom.hpp`
+- **.cmdPlayTrackIndex()** (8 connections) — `src/io/CdRom.hpp`
+- **.stopAudio()** (8 connections) — `src/io/CdRom.hpp`
+- **.tracks()** (8 connections) — `src/io/CdImage.hpp`
+- **.audioLbaAt()** (7 connections) — `src/io/CdRom.hpp`
+- **.failIllegalMode()** (7 connections) — `src/io/CdRom.hpp`
+- **.putAddress()** (7 connections) — `src/io/CdRom.hpp`
+- **.audioFrame()** (6 connections) — `src/io/CdRom.hpp`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (12 shared connections)
-- [Community 129](Community_129.md) (9 shared connections)
-- [Community 38](Community_38.md) (9 shared connections)
-- [Community 42](Community_42.md) (7 shared connections)
-- [Community 94](Community_94.md) (5 shared connections)
-- [Community 142](Community_142.md) (3 shared connections)
-- [Community 1](Community_1.md) (2 shared connections)
-- [Community 508](Community_508.md) (2 shared connections)
-- [Community 150](Community_150.md) (2 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
+- [Community 53](Community_53.md) (48 shared connections)
+- [Community 131](Community_131.md) (27 shared connections)
+- [Community 116](Community_116.md) (7 shared connections)
+- [Community 223](Community_223.md) (3 shared connections)
+- [Community 605](Community_605.md) (3 shared connections)
+- [Community 159](Community_159.md) (2 shared connections)
+- [Community 374](Community_374.md) (2 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/audio/Audio.hpp`
-- `src/audio/GmSynth.cpp`
-- `src/audio/GmSynth.hpp`
-- `src/audio/MidiMessageParser.hpp`
-- `src/audio/MidiOutHost.cpp`
-- `src/audio/Mt32Synth.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
+- `src/io/CdImage.hpp`
+- `src/io/CdRom.cpp`
+- `src/io/CdRom.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 105 (66%)
-- INFERRED: 54 (34%)
+- EXTRACTED: 140 (54%)
+- INFERRED: 119 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

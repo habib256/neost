@@ -1,32 +1,39 @@
 # Community 460
 
-> 8 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **make_respulse_test.py** (9 connections) — `tools/make_respulse_test.py`
-- **w()** (4 connections) — `tools/make_respulse_test.py`
-- **dbra()** (3 connections) — `tools/make_respulse_test.py`
-- **lea_pc()** (3 connections) — `tools/make_respulse_test.py`
-- **bra_s()** (2 connections) — `tools/make_respulse_test.py`
-- **l()** (2 connections) — `tools/make_respulse_test.py`
-- **label()** (2 connections) — `tools/make_respulse_test.py`
-- **wsum()** (2 connections) — `tools/make_respulse_test.py`
+- **ResetRig** (11 connections) — `tests/scc_channel_reset_logic.cpp`
+- **testSccChannelReset()** (7 connections) — `tests/scc_channel_reset_logic.cpp`
+- **scc_channel_reset_logic.cpp** (6 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.write()** (5 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.control()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.configure()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.resetChannel()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.ResetRig()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.pending()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.pop()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
+- **main()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_channel_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 19](Community_19.md) (4 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 306](Community_306.md) (3 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_respulse_test.py`
+- `tests/scc_channel_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 28 (88%)
+- INFERRED: 4 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

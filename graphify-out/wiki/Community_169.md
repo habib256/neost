@@ -1,45 +1,49 @@
 # Community 169
 
-> 20 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **midi_simplify.py** (13 connections) — `tools/midi_simplify.py`
-- **build()** (7 connections) — `tools/midi_simplify.py`
-- **build_per_channel()** (7 connections) — `tools/midi_simplify.py`
-- **detach_repeats()** (7 connections) — `tools/midi_simplify.py`
-- **main()** (7 connections) — `tools/midi_simplify.py`
-- **parse()** (6 connections) — `tools/midi_simplify.py`
-- **clamp_tempo()** (4 connections) — `tools/midi_simplify.py`
-- **wr_vlq()** (4 connections) — `tools/midi_simplify.py`
-- **short_name()** (3 connections) — `tools/midi_simplify.py`
-- **mtrk()** (2 connections) — `tools/midi_simplify.py`
-- **is_off()** (2 connections) — `tools/midi_simplify.py`
-- **rank()** (2 connections) — `tools/midi_simplify.py`
-- **rd_vlq()** (2 connections) — `tools/midi_simplify.py`
-- **is_on()** (1 connections) — `tools/midi_simplify.py`
-- **Rend le flux de notes « monophonique par hauteur », comme le jouait un…** (1 connections) — `tools/midi_simplify.py`
-- **Ramène tout tempo > MAX_BPM dans la plage du séquenceur en doublant les durées.…** (1 connections) — `tools/midi_simplify.py`
-- **SMF format 0, division `ppqn`, statut courant, une seule piste.** (1 connections) — `tools/midi_simplify.py`
-- **SMF format 1, une piste PAR CANAL MIDI (+ une piste de tempo). Pourquoi cette…** (1 connections) — `tools/midi_simplify.py`
-- **Nom 8.3 majuscule, unique — le GEMDOS ne montre rien d'autre. Un « préfixe…** (1 connections) — `tools/midi_simplify.py`
-- **(division, [(temps_absolu, ordre, octets_de_l_événement)]) — SysEx exclus.** (1 connections) — `tools/midi_simplify.py`
+- **Reader** (15 connections) — `src/util/Archive.hpp`
+- **ZipMember** (12 connections) — `src/util/Archive.hpp`
+- **Member** (7 connections) — `src/util/Archive.hpp`
+- **.members()** (5 connections) — `src/util/Archive.hpp`
+- **string** (2 connections)
+- **vector** (2 connections)
+- **.Reader()** (1 connections) — `src/util/Archive.hpp`
+- **.operator=()** (1 connections) — `src/util/Archive.hpp`
+- **.directory()** (1 connections) — `src/util/Archive.hpp`
+- **unique_ptr** (1 connections)
+- **SevenZip** (1 connections)
+- **directory** (1 connections) — `src/util/Archive.hpp`
+- **name** (1 connections) — `src/util/Archive.hpp`
+- **size** (1 connections) — `src/util/Archive.hpp`
+- **data_** (1 connections) — `src/util/Archive.hpp`
+- **kMaxUnpacked** (1 connections) — `src/util/Archive.hpp`
+- **sz_** (1 connections) — `src/util/Archive.hpp`
+- **zip_** (1 connections) — `src/util/Archive.hpp`
+- **compressedSize** (1 connections) — `src/util/Archive.hpp`
+- **crc** (1 connections) — `src/util/Archive.hpp`
+- **localHeader** (1 connections) — `src/util/Archive.hpp`
+- **method** (1 connections) — `src/util/Archive.hpp`
+- **name** (1 connections) — `src/util/Archive.hpp`
+- **size** (1 connections) — `src/util/Archive.hpp`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
-- [Community 372](Community_372.md) (2 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 376](Community_376.md) (4 shared connections)
+- [Community 369](Community_369.md) (3 shared connections)
+- [Community 333](Community_333.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/midi_simplify.py`
+- `src/util/Archive.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 33 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

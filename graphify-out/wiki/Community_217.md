@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **Unit** (35 connections) — `src/io/FalconIde.hpp`
+- **Unit** (36 connections) — `src/io/FalconIde.hpp`
 - **Action** (12 connections) — `src/io/FalconIde.hpp`
 - **Phase** (7 connections) — `src/io/FalconIde.hpp`
 - **array** (2 connections)
@@ -35,6 +35,7 @@
 
 - [Community 85](Community_85.md) (4 shared connections)
 - [Community 290](Community_290.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
 
 ## Source Files
 
@@ -42,8 +43,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 52 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 52 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

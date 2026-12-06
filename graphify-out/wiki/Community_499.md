@@ -1,31 +1,30 @@
 # Community 499
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **make_disk()** (8 connections) — `tools/make_doublerez_test.py`
-- **lines()** (5 connections) — `tools/make_doublerez_test.py`
-- **relative()** (4 connections) — `tools/make_doublerez_test.py`
-- **w()** (4 connections) — `tools/make_doublerez_test.py`
-- **delay()** (3 connections) — `tools/make_doublerez_test.py`
-- **label()** (3 connections) — `tools/make_doublerez_test.py`
-- **Path** (1 connections)
+- **Run** (6 connections) — `src/io/Dsp56001.hpp`
+- **Dsp56001::runState()** (2 connections) — `src/io/Dsp56001.cpp`
+- **Normal** (1 connections) — `src/io/Dsp56001.hpp`
+- **Reset** (1 connections) — `src/io/Dsp56001.hpp`
+- **Stop** (1 connections) — `src/io/Dsp56001.hpp`
+- **Wait** (1 connections) — `src/io/Dsp56001.hpp`
 
 ## Relationships
 
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 74](Community_74.md) (1 shared connections)
+- [Community 77](Community_77.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_doublerez_test.py`
+- `src/io/Dsp56001.cpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (88%)
-- INFERRED: 2 (12%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

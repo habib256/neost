@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **retro_vfs_volume** (4 connections) — `src/libretro/libretro.h`
-- **flags** (1 connections) — `src/libretro/libretro.h`
-- **kind** (1 connections) — `src/libretro/libretro.h`
-- **mount** (1 connections) — `src/libretro/libretro.h`
+- **DtaResult** (4 connections) — `src/io/GemdosHd.hpp`
+- **Error** (1 connections) — `src/io/GemdosHd.hpp`
+- **Ok** (1 connections) — `src/io/GemdosHd.hpp`
+- **Skip** (1 connections) — `src/io/GemdosHd.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 

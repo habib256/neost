@@ -1,6 +1,6 @@
 # Community 300
 
-> 52 nodes
+> 50 nodes
 
 ## Key Concepts
 
@@ -23,35 +23,35 @@
 - **alsaBusAddress()** (5 connections) — `src/audio/MidiEndpoint.hpp`
 - **sameEndpoint()** (5 connections) — `src/audio/MidiEndpoint.hpp`
 - **vector** (5 connections)
-- **MidiInHost::openEndpoints()** (4 connections) — `src/audio/MidiInHost.cpp`
 - **endpoints()** (4 connections) — `src/audio/MidiAlsa.hpp`
 - **MenuInputGate** (3 connections) — `src/gui/NavRepeat.hpp`
 - **.filter()** (3 connections) — `src/gui/NavRepeat.hpp`
 - **.release()** (3 connections) — `src/gui/StKeys.hpp`
 - **cardLongname()** (3 connections) — `src/audio/MidiAlsa.hpp`
-- *... and 27 more nodes in this community*
+- **Bug hunt sur les travaux du 27-30 août : quatre bugs, quatre correctifs, quatre tests (2026-08-30)** (3 connections) — `CHANGELOG.md`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 129](Community_129.md) (18 shared connections)
+- [Community 129](Community_129.md) (19 shared connections)
 - [Community 142](Community_142.md) (6 shared connections)
-- [Community 220](Community_220.md) (5 shared connections)
-- [Community 42](Community_42.md) (3 shared connections)
+- [Community 220](Community_220.md) (3 shared connections)
+- [Community 509](Community_509.md) (3 shared connections)
 - [Community 11](Community_11.md) (2 shared connections)
 - [Community 126](Community_126.md) (2 shared connections)
-- [Community 582](Community_582.md) (1 shared connections)
+- [Community 288](Community_288.md) (1 shared connections)
+- [Community 134](Community_134.md) (1 shared connections)
 - [Community 214](Community_214.md) (1 shared connections)
 - [Community 330](Community_330.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 - [Community 25](Community_25.md) (1 shared connections)
-- [Community 487](Community_487.md) (1 shared connections)
-- [Community 122](Community_122.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `docs/EXTENSIONS.md`
 - `src/audio/MidiAlsa.hpp`
 - `src/audio/MidiEndpoint.hpp`
-- `src/audio/MidiInHost.cpp`
 - `src/gui/NavRepeat.hpp`
 - `src/gui/StKeys.hpp`
 - `tests/host_frontend_logic.cpp`
@@ -59,8 +59,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 99 (80%)
-- INFERRED: 25 (20%)
+- EXTRACTED: 97 (79%)
+- INFERRED: 26 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

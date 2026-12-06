@@ -108,6 +108,10 @@ const char* hostKeyName(int key, int scancode) {
 }
 
 uint8_t scancodeFor(int key, int scancode) {
+    // Les menus de jeux lisent les scancodes de la rangée numérique. Sur un
+    // AZERTY, glfwGetKeyName nomme 4 « ' » et 5 « ( » sans Maj, ce qui ferait
+    // partir un scancode d'une autre rangée ou du pavé numérique.
+    if (key >= GLFW_KEY_0 && key <= GLFW_KEY_9) return positionalScancode(key);
 #ifdef __EMSCRIPTEN__
     (void)scancode;
     if (key >= GLFW_KEY_A && key <= GLFW_KEY_Z) {

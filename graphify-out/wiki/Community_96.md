@@ -1,55 +1,65 @@
 # Community 96
 
-> 15 nodes
+> 83 nodes
 
 ## Key Concepts
 
-- **.runTo()** (11 connections) — `src/core/Crossbar.hpp`
-- **Machine::onTimerB()** (11 connections) — `src/core/Machine.cpp`
-- **.nativeTiming()** (11 connections) — `src/core/Shifter.hpp`
-- **.lineStartAt_()** (8 connections) — `src/core/Machine.hpp`
-- **Machine::finalizeFrame_()** (8 connections) — `src/core/Machine.cpp`
-- **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
-- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
-- **.videlGrid()** (7 connections) — `src/core/Shifter.hpp`
-- **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
-- **.timerBStartOfLine()** (6 connections) — `src/io/Mfp.hpp`
-- **.rasterLines()** (6 connections) — `src/core/Shifter.hpp`
-- **Shifter::timerBPosForLine()** (6 connections) — `src/core/VideoGlue.cpp`
-- **.timerBPosLine()** (5 connections) — `src/core/Machine.hpp`
-- **Shifter::beamLineActive()** (5 connections) — `src/core/VideoCounter.cpp`
-- **.run()** (2 connections) — `tests/crossbar_logic.cpp`
+- **Fdc.hpp** (51 connections) — `src/io/Fdc.hpp`
+- **Fdc.hpp** (49 connections) — `src/io/Fdc.hpp`
+- **DriveSoundMix** (21 connections) — `src/audio/DriveSoundMix.hpp`
+- **stx_sector_rewrite_logic.cpp** (16 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **FdcSound** (13 connections) — `src/io/Fdc.hpp`
+- **DriveSoundMix.cpp** (12 connections) — `src/audio/DriveSoundMix.cpp`
+- **WrittenTrack.hpp** (8 connections) — `src/io/WrittenTrack.hpp`
+- **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
+- **DriveSoundMix.hpp** (7 connections) — `src/audio/DriveSoundMix.hpp`
+- **Voice** (6 connections) — `src/audio/DriveSoundMix.hpp`
+- **Checks** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **.load()** (5 connections) — `src/audio/DriveSoundMix.hpp`
+- **verifyTrack()** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **Bus** (4 connections) — `src/io/Fdc.hpp`
+- **Mfp** (4 connections) — `src/io/Fdc.hpp`
+- **YM2149** (4 connections) — `src/io/Fdc.hpp`
+- **.Fdc()** (4 connections) — `src/io/Fdc.hpp`
+- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
+- **WrittenTrack.cpp** (4 connections) — `src/io/WrittenTrack.cpp`
+- **.onEvent()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **.mix()** (2 connections) — `src/audio/DriveSoundMix.hpp`
+- **.setMotor()** (2 connections) — `src/audio/DriveSoundMix.hpp`
+- **.loaded()** (2 connections) — `src/audio/DriveSoundMix.hpp`
+- **DriveSoundMix::reset()** (2 connections) — `src/audio/DriveSoundMix.cpp`
+- **le16()** (2 connections) — `src/audio/DriveSoundMix.cpp`
+- *... and 58 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (14 shared connections)
-- [Community 5](Community_5.md) (10 shared connections)
-- [Community 6](Community_6.md) (7 shared connections)
-- [Community 88](Community_88.md) (7 shared connections)
-- [Community 133](Community_133.md) (5 shared connections)
-- [Community 62](Community_62.md) (4 shared connections)
-- [Community 138](Community_138.md) (3 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 399](Community_399.md) (2 shared connections)
-- [Community 218](Community_218.md) (1 shared connections)
+- [Community 452](Community_452.md) (18 shared connections)
+- [Community 605](Community_605.md) (17 shared connections)
+- [Community 12](Community_12.md) (12 shared connections)
+- [Community 129](Community_129.md) (12 shared connections)
+- [Community 223](Community_223.md) (9 shared connections)
+- [Community 39](Community_39.md) (4 shared connections)
+- [Community 239](Community_239.md) (2 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 72](Community_72.md) (2 shared connections)
+- [Community 122](Community_122.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/Shifter.hpp`
-- `src/core/VideoCounter.cpp`
-- `src/core/VideoGlue.cpp`
-- `src/io/Mfp.hpp`
-- `tests/crossbar_logic.cpp`
+- `src/audio/DriveSoundMix.cpp`
+- `src/audio/DriveSoundMix.hpp`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/WrittenTrack.cpp`
+- `src/io/WrittenTrack.hpp`
+- `tests/stx_sector_rewrite_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (53%)
-- INFERRED: 41 (47%)
+- EXTRACTED: 197 (98%)
+- INFERRED: 4 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

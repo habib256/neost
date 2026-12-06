@@ -1,29 +1,38 @@
 # Community 398
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **CPpmd7_Context_** (7 connections) — `extern/lzma/Ppmd7.h`
-- **CPpmd7_Context_Ref** (1 connections)
-- **NumStats** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Suffix** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Union2** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Union4** (1 connections) — `extern/lzma/Ppmd7.h`
-- **UInt16** (1 connections)
+- **.saveWd1772()** (8 connections) — `src/io/StxImage.hpp`
+- **.replaceWd1772()** (7 connections) — `src/io/StxImage.hpp`
+- **string** (7 connections)
+- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
+- **.overlayBytes()** (6 connections) — `src/io/StxImage.hpp`
+- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
+- **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
+- **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
+- **2026-11-25 — Écritures des disquettes protégées dans l'état** (4 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 305](Community_305.md) (1 shared connections)
+- [Community 137](Community_137.md) (9 shared connections)
+- [Community 117](Community_117.md) (8 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
+- [Community 480](Community_480.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 171](Community_171.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/Ppmd7.h`
+- `CHANGELOG.md`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 23 (61%)
+- INFERRED: 15 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,41 +1,43 @@
 # Community 201
 
-> 13 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **ConfigPath.cpp** (10 connections) — `src/util/ConfigPath.cpp`
-- **Probe** (9 connections) — `src/util/ConfigPath.hpp`
-- **resolve()** (6 connections) — `src/util/ConfigPath.cpp`
-- **userConfigDir()** (5 connections) — `src/util/ConfigPath.cpp`
-- **profilesDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
-- **string** (4 connections)
-- **insideAppBundle()** (3 connections) — `src/util/ConfigPath.cpp`
-- **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
-- **function** (2 connections)
-- **string** (1 connections)
-- **dirWritable** (1 connections) — `src/util/ConfigPath.hpp`
-- **env** (1 connections) — `src/util/ConfigPath.hpp`
-- **exists** (1 connections) — `src/util/ConfigPath.hpp`
+- **Rig** (20 connections) — `tests/ipf_image_logic.cpp`
+- **.reg()** (5 connections) — `tests/ipf_image_logic.cpp`
+- **.readSector()** (5 connections) — `tests/ipf_image_logic.cpp`
+- **.mode()** (4 connections) — `tests/ipf_image_logic.cpp`
+- **.data()** (4 connections) — `tests/ipf_image_logic.cpp`
+- **.select()** (2 connections) — `tests/ipf_image_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/ipf_image_logic.cpp`
+- **fdc** (1 connections) — `tests/ipf_image_logic.cpp`
+- **live** (1 connections) — `tests/ipf_image_logic.cpp`
+- **mfp** (1 connections) — `tests/ipf_image_logic.cpp`
+- **psg** (1 connections) — `tests/ipf_image_logic.cpp`
+- **sched** (1 connections) — `tests/ipf_image_logic.cpp`
 
 ## Relationships
 
-- [Community 129](Community_129.md) (4 shared connections)
-- [Community 75](Community_75.md) (3 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 288](Community_288.md) (1 shared connections)
+- [Community 99](Community_99.md) (4 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 78](Community_78.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 352](Community_352.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/ConfigPath.cpp`
-- `src/util/ConfigPath.hpp`
+- `tests/ipf_image_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 25 (83%)
+- INFERRED: 5 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -119,7 +119,8 @@ it also available **headless and deterministic** — which is how you find out w
 one demo hangs.
 
 💾 **Save-states that really restore.** The complete machine — CPU, RAM, every chip — to
-the byte. <kbd>F5</kbd> saves, <kbd>F7</kbd> loads, and the restored run is
+the byte. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F5</kbd> saves,
+<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F7</kbd> loads, and the restored run is
 bit-for-bit identical.
 
 🔊 **Sound all the way down.** YM2149 with noise and envelopes, STE DMA sound,
@@ -205,7 +206,7 @@ you are actually running.
 
 | Key | Action |
 |-----|--------|
-| <kbd>F5</kbd> / <kbd>F7</kbd> | Save / load state |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F5</kbd> / <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F7</kbd> | Save / load state |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> | Rewind one second, when enabled in Configuration (also restores floppy files). The web page has a *Rewind* switch and a *Back* button; the Android menu has *REWIND* |
 | <kbd>Alt</kbd>+<kbd>Enter</kbd> | Resume Atari from the kiosk menu; otherwise toggle full screen and mouse capture |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> | Toggle kiosk (cabinet) mode |

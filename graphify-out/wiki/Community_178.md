@@ -1,48 +1,48 @@
 # Community 178
 
-> 23 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Rig** (26 connections) — `tests/fdc_media_change_logic.cpp`
-- **.reg()** (6 connections) — `tests/fdc_media_change_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_media_change_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_media_change_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_media_change_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/fdc_media_change_logic.cpp`
-- **.select()** (3 connections) — `tests/fdc_media_change_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_media_change_logic.cpp`
-- **.pending()** (2 connections) — `tests/fdc_media_change_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_media_change_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_media_change_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **live** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **pulses** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **EnvOverrides** (9 connections) — `src/gui/AppConfig.hpp`
+- **MidiInDev** (9 connections) — `src/gui/AppConfig.hpp`
+- **MidiOutDev** (6 connections) — `src/gui/AppConfig.hpp`
+- **persistableConfig()** (6 connections) — `src/gui/AppConfig.cpp`
+- **string** (4 connections)
+- **vector** (2 connections)
+- **channel** (1 connections) — `src/gui/AppConfig.hpp`
+- **name** (1 connections) — `src/gui/AppConfig.hpp`
+- **uid** (1 connections) — `src/gui/AppConfig.hpp`
+- **zones** (1 connections) — `src/gui/AppConfig.hpp`
+- **channels** (1 connections) — `src/gui/AppConfig.hpp`
+- **name** (1 connections) — `src/gui/AppConfig.hpp`
+- **uid** (1 connections) — `src/gui/AppConfig.hpp`
+- **acsi** (1 connections) — `src/gui/AppConfig.hpp`
+- **gemdos** (1 connections) — `src/gui/AppConfig.hpp`
+- **savedAcsi** (1 connections) — `src/gui/AppConfig.hpp`
+- **savedCart** (1 connections) — `src/gui/AppConfig.hpp`
+- **savedGemdos** (1 connections) — `src/gui/AppConfig.hpp`
 
 ## Relationships
 
-- [Community 39](Community_39.md) (6 shared connections)
-- [Community 435](Community_435.md) (5 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 21](Community_21.md) (5 shared connections)
+- [Community 11](Community_11.md) (2 shared connections)
+- [Community 122](Community_122.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 492](Community_492.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_media_change_logic.cpp`
+- `src/gui/AppConfig.cpp`
+- `src/gui/AppConfig.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (79%)
-- INFERRED: 9 (21%)
+- EXTRACTED: 28 (90%)
+- INFERRED: 3 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,35 +1,34 @@
 # Community 412
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.createInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.gemChDir()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.jokerTaken()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.setAutoStart()** (2 connections) — `src/io/GemdosHd.hpp`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
+- **RETRO_CALLCONV diskReplace()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_load_game_special()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **data** (1 connections) — `src/libretro/libretro.h`
+- **meta** (1 connections) — `src/libretro/libretro.h`
+- **path** (1 connections) — `src/libretro/libretro.h`
+- **size** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 17](Community_17.md) (4 shared connections)
-- [Community 47](Community_47.md) (3 shared connections)
-- [Community 483](Community_483.md) (1 shared connections)
-- [Community 159](Community_159.md) (1 shared connections)
+- [Community 248](Community_248.md) (2 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 480](Community_480.md) (1 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/GemdosHd.hpp`
+- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (53%)
-- INFERRED: 8 (47%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

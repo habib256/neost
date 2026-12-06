@@ -1097,9 +1097,9 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         ImGui::TextDisabled("frame numbers no longer match between the two.");
         ImGui::Separator();
         ImGui::TextDisabled("Machine state (save-state)");
-        if (ImGui::Button(ICON_FA_SAVE " Save state (F5)"))   ui.reqSaveState = true;
+        if (ImGui::Button(ICON_FA_SAVE " Save state (Ctrl+Alt+F5)"))   ui.reqSaveState = true;
         ImGui::SameLine();
-        if (ImGui::Button(ICON_FA_FOLDER_OPEN " Load (F7)"))  ui.reqLoadState = true;
+        if (ImGui::Button(ICON_FA_FOLDER_OPEN " Load (Ctrl+Alt+F7)"))  ui.reqLoadState = true;
         ImGui::TextDisabled("A state carries a fingerprint of the config: one taken on");
         ImGui::TextDisabled("another machine/ROM is refused rather than applied.");
         ImGui::Separator();

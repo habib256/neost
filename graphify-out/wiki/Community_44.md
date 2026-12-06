@@ -1,51 +1,65 @@
 # Community 44
 
-> 45 nodes
+> 71 nodes
 
 ## Key Concepts
 
-- **FdcRig** (16 connections) — `tests/selftest_logic.cpp`
-- **BlitRig** (11 connections) — `tests/selftest_logic.cpp`
-- **SndRig** (11 connections) — `tests/selftest_logic.cpp`
-- **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
-- **Bus** (4 connections)
-- **Scheduler** (4 connections)
-- **.send()** (3 connections) — `tests/selftest_logic.cpp`
-- **.run()** (3 connections) — `tests/selftest_logic.cpp`
-- **vector** (3 connections)
-- **Blitter** (3 connections)
-- **DmaSound** (3 connections)
-- **Fdc** (3 connections)
-- **Ikbd** (3 connections)
-- **Mfp** (3 connections)
-- **YM2149** (3 connections)
-- **.drain()** (2 connections) — `tests/selftest_logic.cpp`
-- **initializer_list** (2 connections)
-- **.BlitRig()** (1 connections) — `tests/selftest_logic.cpp`
-- **.poke16()** (1 connections) — `tests/selftest_logic.cpp`
-- **.peek16()** (1 connections) — `tests/selftest_logic.cpp`
-- **.program()** (1 connections) — `tests/selftest_logic.cpp`
-- **.SndRig()** (1 connections) — `tests/selftest_logic.cpp`
-- **.setStart()** (1 connections) — `tests/selftest_logic.cpp`
-- **.setEnd()** (1 connections) — `tests/selftest_logic.cpp`
-- **.FdcRig()** (1 connections) — `tests/selftest_logic.cpp`
-- *... and 20 more nodes in this community*
+- **Asm** (41 connections) — `tools/make_usatan_test.py`
+- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
+- **make_usatan_test.py** (17 connections) — `tools/make_usatan_test.py`
+- **build_floppy()** (15 connections) — `tools/make_usatan_test.py`
+- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
+- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
+- **make_netusbee_test.py** (11 connections) — `tools/make_netusbee_test.py`
+- **run_netusbee_boot.py** (11 connections) — `tools/run_netusbee_boot.py`
+- **main()** (10 connections) — `tools/check_server_media.py`
+- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
+- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
+- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
+- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
+- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
+- **.w()** (8 connections) — `tools/make_usatan_test.py`
+- **main()** (8 connections) — `tools/run_netusbee_boot.py`
+- **build()** (7 connections) — `tools/make_netusbee_test.py`
+- **build()** (7 connections) — `tools/make_usatan_hd.py`
+- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
+- **.l32()** (6 connections) — `tools/make_usatan_test.py`
+- **Session** (5 connections) — `tools/check_server_media.py`
+- **cartridge()** (5 connections) — `tools/make_mfp_iack_probe.py`
+- **prg()** (5 connections) — `tools/make_mfp_iack_probe.py`
+- **build_prg()** (5 connections) — `tools/make_net_test.py`
+- **write_fs()** (5 connections) — `tools/make_usatan_test.py`
+- *... and 46 more nodes in this community*
 
 ## Relationships
 
-- [Community 142](Community_142.md) (13 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 104](Community_104.md) (1 shared connections)
+- [Community 3](Community_3.md) (20 shared connections)
+- [Community 26](Community_26.md) (12 shared connections)
+- [Community 32](Community_32.md) (10 shared connections)
+- [Community 151](Community_151.md) (6 shared connections)
+- [Community 372](Community_372.md) (5 shared connections)
+- [Community 147](Community_147.md) (4 shared connections)
+- [Community 24](Community_24.md) (4 shared connections)
+- [Community 18](Community_18.md) (4 shared connections)
+- [Community 30](Community_30.md) (3 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/selftest_logic.cpp`
+- `tools/check_server_media.py`
+- `tools/make_gemdos_irq_test.py`
+- `tools/make_mfp_iack_probe.py`
+- `tools/make_net_test.py`
+- `tools/make_netusbee_test.py`
+- `tools/make_reloc_probe.py`
+- `tools/make_usatan_hd.py`
+- `tools/make_usatan_test.py`
+- `tools/run_netusbee_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 68 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 210 (95%)
+- INFERRED: 11 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

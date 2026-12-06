@@ -1,31 +1,27 @@
 # Community 533
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
-- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
-- **Machine** (2 connections)
-- **unique_ptr** (1 connections)
+- **retro_frame_time_callback** (5 connections) — `src/libretro/libretro.h`
+- **retro_frame_time_callback_t** (1 connections)
+- **retro_usec_t** (1 connections)
+- **callback** (1 connections) — `src/libretro/libretro.h`
+- **reference** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (4 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/cpu_glue_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (76%)
-- INFERRED: 4 (24%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

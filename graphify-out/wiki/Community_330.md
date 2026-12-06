@@ -10,9 +10,9 @@
 - **.onScreen()** (2 connections) — `src/gui/StKeys.hpp`
 - **.physical()** (2 connections) — `src/gui/StKeys.hpp`
 - **.press()** (2 connections) — `src/gui/StKeys.hpp`
+- **array** (2 connections)
 - **.held()** (1 connections) — `src/gui/StKeys.hpp`
 - **.release()** (1 connections) — `src/gui/StKeys.hpp`
-- **array** (1 connections)
 - **KeyCount** (1 connections)
 - **held_** (1 connections) — `src/gui/StKeys.hpp`
 
@@ -21,6 +21,7 @@
 - [Community 129](Community_129.md) (2 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
 - [Community 300](Community_300.md) (1 shared connections)
+- [Community 21](Community_21.md) (1 shared connections)
 
 ## Source Files
 
@@ -28,7 +29,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
+- EXTRACTED: 18 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

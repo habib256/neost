@@ -1,43 +1,51 @@
 # Community 189
 
-> 16 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Rig** (17 connections) — `tests/ikbd_response_logic.cpp`
-- **.save()** (5 connections) — `tests/ikbd_response_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **.ready()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **.due()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **.froggies()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **vector** (2 connections)
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **InputMap.cpp** (63 connections) — `src/libretro/InputMap.cpp`
+- **step()** (8 connections) — `src/libretro/InputMap.cpp`
+- **readOptions()** (4 connections) — `src/libretro/InputMap.cpp`
+- **resolvedPortsSwapped()** (4 connections) — `src/libretro/InputMap.cpp`
+- **applyTurbo()** (2 connections) — `src/libretro/InputMap.cpp`
+- **dpadBits()** (2 connections) — `src/libretro/InputMap.cpp`
+- **get32()** (2 connections) — `src/libretro/InputMap.cpp`
+- **loadState()** (2 connections) — `src/libretro/InputMap.cpp`
+- **put32()** (2 connections) — `src/libretro/InputMap.cpp`
+- **resetRuntime()** (2 connections) — `src/libretro/InputMap.cpp`
+- **saveState()** (2 connections) — `src/libretro/InputMap.cpp`
+- **stickToMouse()** (2 connections) — `src/libretro/InputMap.cpp`
+- **retro_environment_t** (2 connections)
+- **portsSwapped()** (1 connections) — `src/libretro/InputMap.cpp`
+- **setPortDevice()** (1 connections) — `src/libretro/InputMap.cpp`
+- **Frame** (1 connections)
+- **OptionGetter** (1 connections)
+- **J** (1 connections) — `src/libretro/InputMap.cpp`
 
 ## Relationships
 
-- [Community 39](Community_39.md) (5 shared connections)
-- [Community 142](Community_142.md) (3 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
+- [Community 596](Community_596.md) (17 shared connections)
+- [Community 425](Community_425.md) (13 shared connections)
+- [Community 538](Community_538.md) (6 shared connections)
+- [Community 223](Community_223.md) (6 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
+- [Community 662](Community_662.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
+- [Community 362](Community_362.md) (1 shared connections)
+- [Community 139](Community_139.md) (1 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
+- [Community 616](Community_616.md) (1 shared connections)
+- [Community 680](Community_680.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_response_logic.cpp`
+- `src/libretro/InputMap.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (75%)
-- INFERRED: 7 (25%)
+- EXTRACTED: 79 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

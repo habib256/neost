@@ -1,6 +1,6 @@
 # Community 9
 
-> 87 nodes
+> 81 nodes
 
 ## Key Concepts
 
@@ -29,39 +29,37 @@
 - **.raiseBusError()** (8 connections) — `src/core/Cpu68k.cpp`
 - **.readIrqVector()** (8 connections) — `src/core/Cpu68k.cpp`
 - **.readMste16Mhz()** (8 connections) — `src/core/Cpu68k.cpp`
-- *... and 62 more nodes in this community*
+- *... and 56 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (47 shared connections)
-- [Community 27](Community_27.md) (12 shared connections)
-- [Community 284](Community_284.md) (10 shared connections)
-- [Community 16](Community_16.md) (9 shared connections)
+- [Community 2](Community_2.md) (46 shared connections)
+- [Community 27](Community_27.md) (11 shared connections)
+- [Community 284](Community_284.md) (9 shared connections)
 - [Community 34](Community_34.md) (8 shared connections)
+- [Community 16](Community_16.md) (8 shared connections)
 - [Community 166](Community_166.md) (7 shared connections)
 - [Community 116](Community_116.md) (7 shared connections)
 - [Community 644](Community_644.md) (4 shared connections)
 - [Community 391](Community_391.md) (3 shared connections)
 - [Community 112](Community_112.md) (3 shared connections)
-- [Community 37](Community_37.md) (3 shared connections)
 - [Community 66](Community_66.md) (2 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
 
 ## Source Files
 
-- `TODO.md`
+- `CHANGELOG.md`
 - `docs/PERFORMANCE.md`
 - `extern/moira/Moira/Moira.cpp`
 - `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraSerialization.h`
 - `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
 - `src/core/Crossbar.hpp`
 - `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 279 (77%)
-- INFERRED: 84 (23%)
+- EXTRACTED: 271 (77%)
+- INFERRED: 79 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

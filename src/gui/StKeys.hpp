@@ -10,12 +10,12 @@
 //  core/AudioMix et util/HostPath, pour la même raison.
 //
 //  Deux étages, port de Hatari sdl/keymap.c :
-//   · SYMBOLIQUE d'abord (touches imprimables) : le CARACTÈRE produit par la
-//     disposition HÔTE (glfwGetKeyName) → scancode ST, à travers une table par
+//   · SYMBOLIQUE pour les touches imprimables hors rangée numérique : le CARACTÈRE
+//     de la disposition HÔTE (glfwGetKeyName) → scancode ST, à travers une table par
 //     défaut + des surcharges selon le PAYS du TOS chargé (setCountryFromTos,
 //     pays lu dans l'en-tête ROM, mot os_conf à $1C >> 1).
-//   · POSITIONNEL sinon (fonctions, flèches, pavé, modificateurs — et sur les
-//     hôtes où glfwGetKeyName ne répond pas, dont certains navigateurs).
+//   · POSITIONNEL pour la rangée numérique, les fonctions, les flèches, le pavé,
+//     les modificateurs et si glfwGetKeyName ne répond pas.
 //
 //  L'AUTOREPEAT n'est PAS l'affaire de ce module : l'appelant ignore les
 //  GLFW_REPEAT (sur un vrai ST c'est le TOS qui répète, l'IKBD n'émet qu'un
@@ -111,9 +111,9 @@ private:
 // un hôte QWERTY US ; préférer scancodeFor() qui tente d'abord le symbolique.
 uint8_t positionalScancode(int glfwKey);
 
-// Scancode ST d'une touche GLFW : symbolique (layout hôte + pays TOS chargé)
-// avec repli positionnel. `scancode` est le scancode GLFW natif (2e paramètre
-// du callback clavier), transmis à glfwGetKeyName.
+// Scancode ST d'une touche GLFW : positionnel pour la rangée numérique,
+// symbolique avec repli positionnel ailleurs. Le scancode GLFW natif (2e paramètre
+// du callback clavier) est transmis à glfwGetKeyName.
 uint8_t scancodeFor(int glfwKey, int glfwScancode);
 
 // Caractère que la disposition hôte donne à une touche imprimable (glfwGetKeyName,

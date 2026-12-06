@@ -1,78 +1,78 @@
 # Community 26
 
-> 160 nodes
+> 192 nodes
 
 ## Key Concepts
 
 - **subprocess** (203 connections)
-- **argparse** (146 connections)
-- **tempfile** (138 connections)
 - **pathlib** (113 connections)
+- **shutil** (88 connections)
 - **check_headless_options.py** (29 connections) — `tools/check_headless_options.py`
-- **time** (19 connections)
+- **P** (18 connections) — `tools/make_stcpu_rom.py`
 - **main()** (17 connections) — `tools/check_headless_options.py`
-- **run_tt_serial.py** (17 connections) — `tools/run_tt_serial.py`
+- **rank_unknowns.py** (17 connections) — `tools/rank_unknowns.py`
 - **rc_of()** (16 connections) — `tools/check_headless_options.py`
+- **audit_vbl_witness.py** (16 connections) — `tools/audit_vbl_witness.py`
+- **run_stblitter_bench.py** (16 connections) — `tools/run_stblitter_bench.py`
+- **sensitivity_unknown.py** (16 connections) — `tools/sensitivity_unknown.py`
 - **check()** (15 connections) — `tools/check_headless_options.py`
 - **run_stcpu_raster.py** (15 connections) — `tools/run_stcpu_raster.py`
-- **run_tt_lan.py** (15 connections) — `tools/run_tt_lan.py`
-- **run_tt_probes.py** (15 connections) — `tools/run_tt_probes.py`
-- **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
-- **socket** (15 connections)
-- **run_falcon_boot.py** (14 connections) — `tools/run_falcon_boot.py`
+- **run_selftests.py** (14 connections) — `tools/run_selftests.py`
 - **run_stcpu_bench.py** (14 connections) — `tools/run_stcpu_bench.py`
-- **run_closure_intro_guard.py** (13 connections) — `tools/run_closure_intro_guard.py`
+- **run_vbl_entry_probe.py** (14 connections) — `tools/run_vbl_entry_probe.py`
+- **make_stcpu_rom.py** (13 connections) — `tools/make_stcpu_rom.py`
 - **zipfile** (12 connections)
+- **main()** (11 connections) — `tools/audit_vbl_witness.py`
 - **lot_2026_11_12()** (11 connections) — `tools/check_headless_options.py`
+- **main()** (11 connections) — `tools/drive_oracle.py`
+- **main()** (11 connections) — `tools/run_stblitter_bench.py`
 - **test_fpu_transcendental_oracle.py** (11 connections) — `tools/test_fpu_transcendental_oracle.py`
-- **modem_check()** (10 connections) — `tools/run_tt_serial.py`
-- **audit_tos_patches.py** (10 connections) — `tools/audit_tos_patches.py`
-- **check_hog_park.py** (10 connections) — `tools/check_hog_park.py`
-- **run_determinism.py** (10 connections) — `tools/run_determinism.py`
-- *... and 135 more nodes in this community*
+- **drive_oracle.py** (10 connections) — `tools/drive_oracle.py`
+- **make_stcpu_raster.py** (10 connections) — `tools/make_stcpu_raster.py`
+- *... and 167 more nodes in this community*
 
 ## Relationships
 
-- [Community 32](Community_32.md) (64 shared connections)
-- [Community 359](Community_359.md) (61 shared connections)
-- [Community 372](Community_372.md) (54 shared connections)
-- [Community 70](Community_70.md) (53 shared connections)
-- [Community 18](Community_18.md) (49 shared connections)
-- [Community 3](Community_3.md) (41 shared connections)
-- [Community 247](Community_247.md) (41 shared connections)
-- [Community 151](Community_151.md) (38 shared connections)
-- [Community 204](Community_204.md) (37 shared connections)
-- [Community 61](Community_61.md) (29 shared connections)
-- [Community 191](Community_191.md) (28 shared connections)
-- [Community 8](Community_8.md) (27 shared connections)
+- [Community 32](Community_32.md) (90 shared connections)
+- [Community 24](Community_24.md) (63 shared connections)
+- [Community 18](Community_18.md) (60 shared connections)
+- [Community 36](Community_36.md) (45 shared connections)
+- [Community 372](Community_372.md) (31 shared connections)
+- [Community 151](Community_151.md) (22 shared connections)
+- [Community 3](Community_3.md) (21 shared connections)
+- [Community 191](Community_191.md) (17 shared connections)
+- [Community 44](Community_44.md) (12 shared connections)
+- [Community 8](Community_8.md) (12 shared connections)
+- [Community 247](Community_247.md) (10 shared connections)
+- [Community 147](Community_147.md) (10 shared connections)
 
 ## Source Files
 
-- `tools/audit_citations.py`
-- `tools/audit_tos_patches.py`
+- `CHANGELOG.md`
+- `tools/audit_vbl_witness.py`
 - `tools/build_stcpu_bench.py`
-- `tools/check_disk_assets.py`
-- `tools/check_fmovecr_oracle.py`
+- `tools/check_doc_anchors.py`
 - `tools/check_frame_grid.py`
 - `tools/check_gui_captures.py`
 - `tools/check_headless_options.py`
-- `tools/check_hog_park.py`
-- `tools/make_selftest_cart.py`
-- `tools/net_gateway80.py`
+- `tools/drive.py`
+- `tools/drive_oracle.py`
+- `tools/make_blankline_test.py`
+- `tools/make_doublerez_test.py`
+- `tools/make_stcpu_raster.py`
+- `tools/make_stcpu_rom.py`
+- `tools/make_stcpu_snd.py`
 - `tools/probe_video_load.py`
-- `tools/run_closure_intro_guard.py`
+- `tools/rank_unknowns.py`
 - `tools/run_determinism.py`
-- `tools/run_falcon_boot.py`
 - `tools/run_fpu_oracles.py`
 - `tools/run_megaste_diag.py`
 - `tools/run_midi_sequencer.py`
-- `tools/run_stcpu_bench.py`
-- `tools/run_stcpu_raster.py`
 
 ## Audit Trail
 
-- EXTRACTED: 1005 (99%)
-- INFERRED: 8 (1%)
+- EXTRACTED: 894 (99%)
+- INFERRED: 10 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

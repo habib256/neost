@@ -1,31 +1,48 @@
 # Community 292
 
-> 7 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **fileImageKey()** (10 connections) — `src/util/ImageKey.hpp`
-- **hashImageBytes()** (6 connections) — `src/util/ImageKey.hpp`
-- **imageKey()** (5 connections) — `src/util/ImageKey.hpp`
-- **imageNameHash()** (5 connections) — `src/util/ImageKey.hpp`
-- **path** (2 connections)
-- **string** (2 connections)
-- **size_t** (1 connections)
+- **CompDiskCatalog** (23 connections) — `src/io/CompDisks.hpp`
+- **CompDiskInfo** (8 connections) — `src/io/CompDisks.hpp`
+- **.size()** (5 connections) — `src/io/CompDisks.hpp`
+- **Key** (4 connections) — `src/io/CompDisks.hpp`
+- **string** (3 connections)
+- **size_t** (2 connections)
+- **unordered_map** (2 connections)
+- **vector** (1 connections)
+- **byNormalizedStem_** (1 connections) — `src/io/CompDisks.hpp`
+- **byNumber_** (1 connections) — `src/io/CompDisks.hpp`
+- **byStem_** (1 connections) — `src/io/CompDisks.hpp`
+- **entries_** (1 connections) — `src/io/CompDisks.hpp`
+- **fileKeys_** (1 connections) — `src/io/CompDisks.hpp`
+- **letters** (1 connections) — `src/io/CompDisks.hpp`
+- **number** (1 connections) — `src/io/CompDisks.hpp`
+- **lgdByPath_** (1 connections) — `src/io/CompDisks.hpp`
+- **teamKeys_** (1 connections) — `src/io/CompDisks.hpp`
+- **games** (1 connections) — `src/io/CompDisks.hpp`
+- **name** (1 connections) — `src/io/CompDisks.hpp`
+- **team** (1 connections) — `src/io/CompDisks.hpp`
 
 ## Relationships
 
-- [Community 206](Community_206.md) (5 shared connections)
-- [Community 129](Community_129.md) (4 shared connections)
-- [Community 93](Community_93.md) (4 shared connections)
+- [Community 303](Community_303.md) (7 shared connections)
+- [Community 129](Community_129.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 11](Community_11.md) (1 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
+- [Community 134](Community_134.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/ImageKey.hpp`
+- `src/io/CompDisks.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (59%)
-- INFERRED: 9 (41%)
+- EXTRACTED: 36 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

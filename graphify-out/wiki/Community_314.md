@@ -1,60 +1,43 @@
 # Community 314
 
-> 22 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **.write8()** (23 connections) — `src/core/DmaSound.hpp`
-- **.read8()** (9 connections) — `src/core/DmaSound.hpp`
-- **.armFrameEnd()** (6 connections) — `src/core/DmaSound.hpp`
-- **.updateDac()** (6 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::resbReset()** (6 connections) — `src/core/DmaSound.cpp`
-- **.fifoRefill()** (5 connections) — `src/core/DmaSound.hpp`
-- **.recordEvent()** (5 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::liveCounter()** (5 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::onHbl()** (5 connections) — `src/core/DmaSound.cpp`
-- **.liveCounter()** (4 connections) — `src/core/DmaSound.hpp`
-- **.rdDmaSnd()** (3 connections) — `src/core/Bus.hpp`
-- **.wrDmaSnd()** (3 connections) — `src/core/Bus.hpp`
-- **.catchUpMicrowire()** (3 connections) — `src/core/DmaSound.hpp`
-- **.decodeMicrowire()** (3 connections) — `src/core/DmaSound.hpp`
-- **.startNewFrame()** (3 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::fifoPull()** (3 connections) — `src/core/DmaSound.cpp`
-- **Le compteur du son DMA** (3 connections) — `docs/STCPU_BENCH.md`
-- **.fifoSetStereo()** (2 connections) — `src/core/DmaSound.hpp`
-- **.mwMaskRead()** (2 connections) — `src/core/DmaSound.hpp`
-- **fetchWindowOpen** (2 connections) — `src/core/DmaSound.hpp`
-- **Systematic Error : le masque Microwire écrit en plein décalage (2026-11-11)** (2 connections) — `docs/CASE_STUDIES.md`
-- **P2 — Son DMA STE (`dmaSnd.c:737`)** (2 connections) — `docs/CYCLE_ACCURACY.md`
+- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
+- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **filenameInvalidChar()** (5 connections) — `src/io/GemdosHd.cpp`
+- **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **fsfirst_match()** (4 connections) — `src/io/GemdosHd.cpp`
+- **Refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.createInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.gemChDir()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.jokerTaken()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.setAutoStart()** (2 connections) — `src/io/GemdosHd.hpp`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 13](Community_13.md) (17 shared connections)
-- [Community 54](Community_54.md) (7 shared connections)
-- [Community 88](Community_88.md) (5 shared connections)
-- [Community 39](Community_39.md) (5 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 352](Community_352.md) (3 shared connections)
-- [Community 644](Community_644.md) (3 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 508](Community_508.md) (2 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 632](Community_632.md) (1 shared connections)
+- [Community 47](Community_47.md) (6 shared connections)
+- [Community 17](Community_17.md) (5 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/CASE_STUDIES.md`
-- `docs/CYCLE_ACCURACY.md`
-- `docs/STCPU_BENCH.md`
-- `src/core/Bus.hpp`
-- `src/core/DmaSound.cpp`
-- `src/core/DmaSound.hpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (58%)
-- INFERRED: 33 (42%)
+- EXTRACTED: 15 (52%)
+- INFERRED: 14 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

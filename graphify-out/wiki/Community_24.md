@@ -1,60 +1,65 @@
 # Community 24
 
-> 58 nodes
+> 97 nodes
 
 ## Key Concepts
 
-- **FpuEnv** (135 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **Scope** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **Precision** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.setPrecision()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.toInt64()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **FpuEnv::asin()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::atan()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::atanh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::cos()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::cosh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::etox()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::etoxm1()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::log10()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::log2()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::logn()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::lognp1()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **.precision()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.serialize()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **FpuEnv::sin()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::sincos()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::sinh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::tan()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::tanh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::tentox()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::twotox()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- *... and 33 more nodes in this community*
+- **tempfile** (138 connections)
+- **write_prg()** (59 connections) — `tools/run_libretro.py`
+- **write_floppy()** (31 connections) — `tools/run_libretro.py`
+- **run_falcon_demos.py** (31 connections) — `tools/run_falcon_demos.py`
+- **run_falcon_state.py** (24 connections) — `tools/run_falcon_state.py`
+- **run_tt_boot.py** (19 connections) — `tools/run_tt_boot.py`
+- **run_falcon040.py** (17 connections) — `tools/run_falcon040.py`
+- **run_falcon_boot.py** (14 connections) — `tools/run_falcon_boot.py`
+- **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
+- **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
+- **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
+- **scenarios()** (10 connections) — `tools/run_falcon_state.py`
+- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
+- **main()** (9 connections) — `tools/run_falcon040.py`
+- **main()** (9 connections) — `tools/run_tt_boot.py`
+- **run_auto()** (8 connections) — `tools/run_hatari_suite.py`
+- **case_fread_all()** (8 connections) — `tools/run_falcon_demos.py`
+- **main()** (7 connections) — `tools/run_falcon_boot.py`
+- **case_auto_desktop()** (7 connections) — `tools/run_falcon_demos.py`
+- **case_relative_open()** (7 connections) — `tools/run_falcon_demos.py`
+- **run()** (7 connections) — `tools/run_falcon_demos.py`
+- **check_emutos()** (7 connections) — `tools/run_tt_boot.py`
+- **headless_failed()** (6 connections) — `tools/run_hatari_suite.py`
+- **run_case()** (6 connections) — `tools/run_hatari_suite.py`
+- **run_console_case()** (6 connections) — `tools/run_hatari_suite.py`
+- *... and 72 more nodes in this community*
 
 ## Relationships
 
-- [Community 202](Community_202.md) (58 shared connections)
-- [Community 63](Community_63.md) (51 shared connections)
-- [Community 64](Community_64.md) (32 shared connections)
-- [Community 136](Community_136.md) (9 shared connections)
-- [Community 284](Community_284.md) (2 shared connections)
-- [Community 186](Community_186.md) (2 shared connections)
-- [Community 58](Community_58.md) (2 shared connections)
-- [Community 299](Community_299.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
+- [Community 26](Community_26.md) (63 shared connections)
+- [Community 247](Community_247.md) (58 shared connections)
+- [Community 36](Community_36.md) (18 shared connections)
+- [Community 32](Community_32.md) (17 shared connections)
+- [Community 151](Community_151.md) (16 shared connections)
+- [Community 18](Community_18.md) (14 shared connections)
+- [Community 149](Community_149.md) (14 shared connections)
+- [Community 8](Community_8.md) (14 shared connections)
+- [Community 372](Community_372.md) (9 shared connections)
+- [Community 204](Community_204.md) (7 shared connections)
+- [Community 191](Community_191.md) (7 shared connections)
+- [Community 267](Community_267.md) (7 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.h`
-- `extern/moira/Moira/FPU/FpuEnv.cpp`
-- `extern/moira/Moira/FPU/FpuEnv.h`
-- `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- `tools/run_falcon040.py`
+- `tools/run_falcon_boot.py`
+- `tools/run_falcon_demos.py`
+- `tools/run_falcon_state.py`
+- `tools/run_hatari_suite.py`
+- `tools/run_libretro.py`
+- `tools/run_tt_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 195 (89%)
-- INFERRED: 25 (11%)
+- EXTRACTED: 461 (99%)
+- INFERRED: 6 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

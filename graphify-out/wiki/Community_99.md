@@ -1,50 +1,67 @@
 # Community 99
 
-> 25 nodes
+> 142 nodes
 
 ## Key Concepts
 
-- **Rig** (28 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **live** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **psg** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **sched** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.write8()** (88 connections) — `src/io/Fdc.hpp`
+- **.read8()** (63 connections) — `src/io/Fdc.hpp`
+- **Rig** (26 connections) — `tests/fdc_media_change_logic.cpp`
+- **Rig** (26 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **Rig** (23 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **Rig** (22 connections) — `tests/acsi_transfer_logic.cpp`
+- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
+- **Rig** (19 connections) — `tests/fdc_register_logic.cpp`
+- **FDC WD1772 et DMA** (14 connections) — `docs/MAME_DIVERGENCES.md`
+- **.falconScsiWrite()** (6 connections) — `src/io/Fdc.hpp`
+- **.reg()** (6 connections) — `tests/fdc_media_change_logic.cpp`
+- **.reg()** (6 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.wrFdc()** (5 connections) — `src/core/Bus.hpp`
+- **.falconScsiRead()** (5 connections) — `src/io/Fdc.hpp`
+- **.registerWait()** (5 connections) — `src/io/Fdc.hpp`
+- **.syncFalconScsiIrq()** (5 connections) — `src/io/Fdc.hpp`
+- **.mode()** (5 connections) — `tests/acsi_transfer_logic.cpp`
+- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_media_change_logic.cpp`
+- **.rdFdc()** (4 connections) — `src/core/Bus.hpp`
+- **.dmaResetFifo()** (4 connections) — `src/io/Fdc.hpp`
+- **.transitionForceWprt()** (4 connections) — `src/io/Fdc.hpp`
+- *... and 117 more nodes in this community*
 
 ## Relationships
 
-- [Community 39](Community_39.md) (6 shared connections)
+- [Community 12](Community_12.md) (32 shared connections)
+- [Community 39](Community_39.md) (19 shared connections)
+- [Community 41](Community_41.md) (13 shared connections)
+- [Community 548](Community_548.md) (7 shared connections)
+- [Community 164](Community_164.md) (5 shared connections)
+- [Community 97](Community_97.md) (5 shared connections)
+- [Community 127](Community_127.md) (5 shared connections)
+- [Community 81](Community_81.md) (5 shared connections)
+- [Community 182](Community_182.md) (5 shared connections)
 - [Community 435](Community_435.md) (5 shared connections)
-- [Community 135](Community_135.md) (3 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 98](Community_98.md) (5 shared connections)
+- [Community 135](Community_135.md) (5 shared connections)
 
 ## Source Files
 
-- `tests/stx_raw_track_wrap_logic.cpp`
+- `docs/MAME_DIVERGENCES.md`
+- `src/core/Bus.hpp`
+- `src/io/Fdc.hpp`
+- `tests/acsi_transfer_logic.cpp`
+- `tests/acsi_write_destination_logic.cpp`
+- `tests/fdc_force_interrupt_logic.cpp`
+- `tests/fdc_media_change_logic.cpp`
+- `tests/fdc_register_logic.cpp`
+- `tests/fdc_track_id_location_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (77%)
-- INFERRED: 11 (23%)
+- EXTRACTED: 197 (51%)
+- INFERRED: 189 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

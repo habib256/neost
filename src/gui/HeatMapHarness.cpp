@@ -197,6 +197,13 @@ bool keyByName(const std::string& n, int& glfw, ImGuiKey& imgui) {
         imgui = ImGuiKey(ImGuiKey_0 + (n[0] - '0'));
         return true;
     }
+    for (int i = 0; i < 10; ++i) {
+        if (n == "f" + std::to_string(i + 1)) {
+            glfw = GLFW_KEY_F1 + i;
+            imgui = ImGuiKey(ImGuiKey_F1 + i);
+            return true;
+        }
+    }
     for (const KeyName& k : kKeys)
         if (n == k.name) { glfw = k.glfw; imgui = k.imgui; return true; }
     return false;

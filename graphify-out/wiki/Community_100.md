@@ -4,63 +4,57 @@
 
 ## Key Concepts
 
-- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
-- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
-- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
-- **.setSecondCycles()** (10 connections) — `src/io/Rtc.hpp`
-- **.setClock()** (9 connections) — `src/io/Rtc.hpp`
-- **.read8()** (7 connections) — `src/io/Rtc.hpp`
-- **Machine::beginFrame_()** (7 connections) — `src/core/Machine.cpp`
-- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
-- **rtc_elapsed_differential_logic.cpp** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
-- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
-- **.RtcPhaseRig()** (4 connections) — `tests/rtc_long_phase_logic.cpp`
-- **rtc_bank_logic.cpp** (4 connections) — `tests/rtc_bank_logic.cpp`
-- **rtc_timer_logic.cpp** (4 connections) — `tests/rtc_timer_logic.cpp`
-- **.rdRtc()** (3 connections) — `src/core/Bus.hpp`
-- **.rtcSecondCycles_()** (3 connections) — `src/core/Machine.hpp`
-- **address()** (3 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_bank_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_timer_logic.cpp`
-- **address()** (2 connections) — `tests/rtc_write_only_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_write_only_logic.cpp`
-- **function** (2 connections)
+- **loadContent()** (41 connections) — `src/libretro/neost_libretro.cpp`
+- **notify()** (20 connections) — `src/libretro/neost_libretro.cpp`
+- **logf()** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **mountHardDisk()** (14 connections) — `src/libretro/neost_libretro.cpp`
+- **chooseTos()** (13 connections) — `src/libretro/neost_libretro.cpp`
+- **optionValue()** (13 connections) — `src/libretro/neost_libretro.cpp`
+- **adoptStateMachine()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_unserialize()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **checkMissingHardware()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **checkBootFailed()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **systemNeostDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **checkMissingMemory()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **mountDisk()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **tosLabel()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **machineLabel()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **mountCd()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **publishMemoryMap()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **size_t** (7 connections)
+- **applyLiveOptions()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_init()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **undoRestartFor()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **2026-11-27 — Trois passes adversariales de chasse aux défauts : cinq corrigés** (6 connections) — `CHANGELOG.md`
+- **changeCd()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **falconOutputOption()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **isCdExt()** (5 connections) — `src/libretro/neost_libretro.cpp`
 - *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 52](Community_52.md) (21 shared connections)
-- [Community 142](Community_142.md) (15 shared connections)
-- [Community 129](Community_129.md) (6 shared connections)
-- [Community 452](Community_452.md) (5 shared connections)
-- [Community 116](Community_116.md) (4 shared connections)
-- [Community 39](Community_39.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 383](Community_383.md) (3 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 96](Community_96.md) (1 shared connections)
+- [Community 248](Community_248.md) (51 shared connections)
+- [Community 206](Community_206.md) (40 shared connections)
+- [Community 480](Community_480.md) (8 shared connections)
+- [Community 67](Community_67.md) (7 shared connections)
+- [Community 103](Community_103.md) (3 shared connections)
+- [Community 644](Community_644.md) (2 shared connections)
+- [Community 469](Community_469.md) (2 shared connections)
+- [Community 193](Community_193.md) (1 shared connections)
+- [Community 449](Community_449.md) (1 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
+- [Community 138](Community_138.md) (1 shared connections)
+- [Community 122](Community_122.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/io/Rtc.hpp`
-- `tests/rtc_bank_logic.cpp`
-- `tests/rtc_elapsed_differential_logic.cpp`
-- `tests/rtc_long_phase_logic.cpp`
-- `tests/rtc_timer_logic.cpp`
-- `tests/rtc_write_only_logic.cpp`
+- `CHANGELOG.md`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 62 (57%)
-- INFERRED: 47 (43%)
+- EXTRACTED: 196 (92%)
+- INFERRED: 17 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

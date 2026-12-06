@@ -6,7 +6,7 @@
 
 - **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
 - **testSccEchoBrgConfig()** (8 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **scc_echo_brg_config_logic.cpp** (6 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_echo_brg_config_logic.cpp`
 - **.available()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
 - **.pop()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
 - **main()** (2 connections) — `tests/scc_echo_brg_config_logic.cpp`
@@ -20,11 +20,11 @@
 
 ## Relationships
 
-- [Community 88](Community_88.md) (3 shared connections)
-- [Community 142](Community_142.md) (3 shared connections)
-- [Community 306](Community_306.md) (2 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
+- [Community 306](Community_306.md) (3 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
 
 ## Source Files
 
@@ -32,8 +32,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 23 (88%)
-- INFERRED: 3 (12%)
+- EXTRACTED: 21 (84%)
+- INFERRED: 4 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---
