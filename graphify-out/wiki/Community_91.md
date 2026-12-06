@@ -1,70 +1,66 @@
 # Community 91
 
-> 56 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **TtScsi** (38 connections) — `src/io/TtScsi.hpp`
-- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
-- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
-- **string** (12 connections)
-- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
-- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
-- **.mount()** (10 connections) — `src/io/TtScsi.hpp`
-- **CdAudioRoute** (7 connections) — `src/core/Machine.hpp`
-- **.write()** (7 connections) — `src/io/TtScsi.hpp`
-- **.cdRom()** (7 connections) — `src/io/FalconIde.hpp`
-- **.isCdRom()** (7 connections) — `src/io/FalconIde.hpp`
-- **.connectScsiCdRom()** (7 connections) — `src/core/Machine.hpp`
-- **Machine::wireCdRoms()** (7 connections) — `src/core/Machine.cpp`
-- **.cdRomId()** (7 connections) — `src/io/Ncr5380.hpp`
-- **.unmount()** (7 connections) — `src/io/TtScsi.hpp`
-- **.falconAudioIn()** (6 connections) — `src/core/Machine.hpp`
-- **.read()** (6 connections) — `src/io/TtScsi.hpp`
-- **Machine::cdAudioPlaying()** (6 connections) — `src/core/Machine.cpp`
-- **.cdAudioRouteNamed()** (6 connections) — `src/core/Machine.hpp`
-- **.connectIdeCdRom()** (6 connections) — `src/core/Machine.hpp`
-- **Bus::resetTtIo()** (5 connections) — `src/core/Bus.cpp`
-- **.disconnectScsiCdRom()** (5 connections) — `src/core/Machine.hpp`
-- **.loadDisk()** (5 connections) — `src/core/Machine.hpp`
-- **.reset()** (5 connections) — `src/io/TtScsi.hpp`
-- *... and 31 more nodes in this community*
+- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
+- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
+- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
+- **.write8()** (10 connections) — `src/io/Rtc.hpp`
+- **.serialize()** (10 connections) — `src/io/Rtc.hpp`
+- **.setClock()** (9 connections) — `src/io/Rtc.hpp`
+- **.read8()** (7 connections) — `src/io/Rtc.hpp`
+- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
+- **rtc_elapsed_differential_logic.cpp** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
+- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
+- **.RtcPhaseRig()** (4 connections) — `tests/rtc_long_phase_logic.cpp`
+- **rtc_bank_logic.cpp** (4 connections) — `tests/rtc_bank_logic.cpp`
+- **rtc_timer_logic.cpp** (4 connections) — `tests/rtc_timer_logic.cpp`
+- **.rdRtc()** (3 connections) — `src/core/Bus.hpp`
+- **.wrRtc()** (3 connections) — `src/core/Bus.hpp`
+- **.now()** (3 connections) — `src/io/CdRom.hpp`
+- **address()** (3 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **now_** (3 connections) — `src/io/Rtc.hpp`
+- **main()** (2 connections) — `tests/rtc_bank_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_timer_logic.cpp`
+- **address()** (2 connections) — `tests/rtc_write_only_logic.cpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (26 shared connections)
-- [Community 214](Community_214.md) (15 shared connections)
-- [Community 605](Community_605.md) (8 shared connections)
-- [Community 102](Community_102.md) (8 shared connections)
-- [Community 548](Community_548.md) (7 shared connections)
-- [Community 85](Community_85.md) (6 shared connections)
-- [Community 53](Community_53.md) (5 shared connections)
-- [Community 67](Community_67.md) (5 shared connections)
-- [Community 174](Community_174.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 68](Community_68.md) (4 shared connections)
-- [Community 41](Community_41.md) (3 shared connections)
+- [Community 52](Community_52.md) (20 shared connections)
+- [Community 452](Community_452.md) (8 shared connections)
+- [Community 287](Community_287.md) (8 shared connections)
+- [Community 129](Community_129.md) (5 shared connections)
+- [Community 172](Community_172.md) (5 shared connections)
+- [Community 142](Community_142.md) (5 shared connections)
+- [Community 552](Community_552.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 53](Community_53.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/core/DebugReport.cpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/gui/App.cpp`
 - `src/io/CdRom.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Ncr5380.hpp`
-- `src/io/TtScsi.cpp`
-- `src/io/TtScsi.hpp`
+- `src/io/Rtc.hpp`
+- `tests/rtc_bank_logic.cpp`
+- `tests/rtc_elapsed_differential_logic.cpp`
+- `tests/rtc_long_phase_logic.cpp`
+- `tests/rtc_timer_logic.cpp`
+- `tests/rtc_write_only_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 112 (56%)
-- INFERRED: 88 (44%)
+- EXTRACTED: 65 (58%)
+- INFERRED: 48 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

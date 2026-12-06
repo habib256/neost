@@ -1,43 +1,39 @@
 # Community 446
 
-> 15 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **mainLoopBody()** (6 connections) — `src/web/main_web.cpp`
-- **produceAudioFrame()** (6 connections) — `src/web/main_web.cpp`
-- **neost_touch_tap()** (5 connections) — `src/web/main_web.cpp`
-- **neost_web_parked_frame()** (5 connections) — `src/web/main_web.cpp`
-- **runDueFrames()** (5 connections) — `src/web/main_web.cpp`
-- **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
-- **touchLeft()** (5 connections) — `src/web/main_web.cpp`
-- **touchRight()** (5 connections) — `src/web/main_web.cpp`
-- **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
-- **neost_touch_buttons()** (4 connections) — `src/web/main_web.cpp`
-- **neost_touch_mouse()** (4 connections) — `src/web/main_web.cpp`
-- **neost_web_tick()** (4 connections) — `src/web/main_web.cpp`
-- **neost_web_park_due()** (3 connections) — `src/web/main_web.cpp`
-- **pollHostInput()** (3 connections) — `src/web/main_web.cpp`
-- **mainLoop()** (2 connections) — `src/web/main_web.cpp`
+- **SdlcRig** (16 connections) — `tests/tt_sdlc_logic.cpp`
+- **.cmd()** (5 connections) — `tests/tt_sdlc_logic.cpp`
+- **.send()** (5 connections) — `tests/tt_sdlc_logic.cpp`
+- **.drain()** (5 connections) — `tests/tt_sdlc_logic.cpp`
+- **.rr()** (4 connections) — `tests/tt_sdlc_logic.cpp`
+- **.wr()** (3 connections) — `tests/tt_sdlc_logic.cpp`
+- **.tx()** (3 connections) — `tests/tt_sdlc_logic.cpp`
+- **.pop()** (3 connections) — `tests/tt_sdlc_logic.cpp`
+- **vector** (3 connections)
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **scc** (1 connections) — `tests/tt_sdlc_logic.cpp`
+- **sched** (1 connections) — `tests/tt_sdlc_logic.cpp`
+- **wire** (1 connections) — `tests/tt_sdlc_logic.cpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (21 shared connections)
-- [Community 545](Community_545.md) (2 shared connections)
-- [Community 636](Community_636.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 306](Community_306.md) (4 shared connections)
+- [Community 39](Community_39.md) (3 shared connections)
+- [Community 88](Community_88.md) (2 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `tests/tt_sdlc_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (91%)
-- INFERRED: 4 (9%)
+- EXTRACTED: 27 (87%)
+- INFERRED: 4 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

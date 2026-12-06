@@ -1,57 +1,54 @@
 # Community 137
 
-> 23 nodes
+> 47 nodes
 
 ## Key Concepts
 
-- **StxImage.cpp** (37 connections) — `src/io/StxImage.cpp`
-- **.loadOverlayBytes()** (11 connections) — `src/io/StxImage.hpp`
-- **.parse()** (9 connections) — `src/io/StxImage.hpp`
-- **.addTrack()** (8 connections) — `src/io/StxImage.hpp`
-- **.reinterpretSaveTrack()** (8 connections) — `src/io/StxImage.hpp`
-- **.findTrack()** (6 connections) — `src/io/StxImage.hpp`
-- **Track** (6 connections)
+- **FdcRig** (16 connections) — `tests/selftest_logic.cpp`
+- **BlitRig** (11 connections) — `tests/selftest_logic.cpp`
+- **SndRig** (11 connections) — `tests/selftest_logic.cpp`
+- **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
 - **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
-- **.findSectorByPosition()** (5 connections) — `src/io/StxImage.hpp`
-- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
-- **vector** (5 connections)
-- **wr32be()** (4 connections) — `src/io/StxImage.cpp`
+- **Bus** (4 connections)
+- **Scheduler** (4 connections)
+- **.send()** (3 connections) — `tests/selftest_logic.cpp`
+- **.run()** (3 connections) — `tests/selftest_logic.cpp`
 - **crc16()** (3 connections) — `src/io/StxImage.cpp`
-- **originalTrackBytes()** (3 connections) — `src/io/StxImage.cpp`
-- **wr16be()** (3 connections) — `src/io/StxImage.cpp`
-- **.adoptCompanion()** (2 connections) — `src/io/StxImage.hpp`
-- **rd16be()** (2 connections) — `src/io/StxImage.cpp`
-- **rd16le()** (2 connections) — `src/io/StxImage.cpp`
-- **rd32be()** (2 connections) — `src/io/StxImage.cpp`
-- **rd32le()** (2 connections) — `src/io/StxImage.cpp`
-- **Sector** (2 connections)
-- **StxImage::sides()** (1 connections) — `src/io/StxImage.cpp`
-- **StxImage::tracksPerSide()** (1 connections) — `src/io/StxImage.cpp`
+- **vector** (3 connections)
+- **Blitter** (3 connections)
+- **DmaSound** (3 connections)
+- **Fdc** (3 connections)
+- **Ikbd** (3 connections)
+- **Mfp** (3 connections)
+- **YM2149** (3 connections)
+- **.drain()** (2 connections) — `tests/selftest_logic.cpp`
+- **initializer_list** (2 connections)
+- **.BlitRig()** (1 connections) — `tests/selftest_logic.cpp`
+- **.poke16()** (1 connections) — `tests/selftest_logic.cpp`
+- **.peek16()** (1 connections) — `tests/selftest_logic.cpp`
+- **.program()** (1 connections) — `tests/selftest_logic.cpp`
+- **.SndRig()** (1 connections) — `tests/selftest_logic.cpp`
+- **.setStart()** (1 connections) — `tests/selftest_logic.cpp`
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 398](Community_398.md) (9 shared connections)
-- [Community 117](Community_117.md) (8 shared connections)
-- [Community 12](Community_12.md) (6 shared connections)
-- [Community 223](Community_223.md) (4 shared connections)
-- [Community 142](Community_142.md) (3 shared connections)
-- [Community 129](Community_129.md) (3 shared connections)
-- [Community 374](Community_374.md) (2 shared connections)
-- [Community 546](Community_546.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 96](Community_96.md) (1 shared connections)
+- [Community 142](Community_142.md) (13 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 117](Community_117.md) (3 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/StxImage.cpp`
 - `src/io/StxImage.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 69 (79%)
-- INFERRED: 18 (21%)
+- EXTRACTED: 73 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

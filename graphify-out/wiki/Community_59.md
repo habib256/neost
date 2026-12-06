@@ -1,13 +1,15 @@
 # Community 59
 
-> 41 nodes
+> 60 nodes
 
 ## Key Concepts
 
 - **EmuFiber** (40 connections) — `src/core/EmuFiber.hpp`
 - **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
+- **impl_** (16 connections) — `src/core/EmuFiber.hpp`
 - **.resume()** (5 connections) — `src/core/EmuFiber.hpp`
 - **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
+- **EM_JS()** (4 connections) — `src/core/EmuFiber.cpp`
 - **.switchToFiber()** (3 connections) — `src/core/EmuFiber.hpp`
 - **.switchToHost()** (3 connections) — `src/core/EmuFiber.hpp`
 - **EmuFiber::requestAbort()** (3 connections) — `src/core/EmuFiber.cpp`
@@ -27,24 +29,21 @@
 - **.requestAbort()** (1 connections) — `src/core/EmuFiber.hpp`
 - **.runJobs()** (1 connections) — `src/core/EmuFiber.hpp`
 - **.supported()** (1 connections) — `src/core/EmuFiber.hpp`
-- **.synchronous()** (1 connections) — `src/core/EmuFiber.hpp`
-- **.EmuFiber()** (1 connections) — `src/core/EmuFiber.hpp`
-- *... and 16 more nodes in this community*
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
-- [Community 234](Community_234.md) (4 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 255](Community_255.md) (2 shared connections)
-- [Community 605](Community_605.md) (2 shared connections)
+- [Community 10](Community_10.md) (10 shared connections)
+- [Community 129](Community_129.md) (4 shared connections)
 - [Community 67](Community_67.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
 - [Community 85](Community_85.md) (2 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 374](Community_374.md) (2 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
 - [Community 166](Community_166.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
 - [Community 452](Community_452.md) (1 shared connections)
+- [Community 291](Community_291.md) (1 shared connections)
+- [Community 126](Community_126.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 74 (89%)
-- INFERRED: 9 (11%)
+- EXTRACTED: 91 (91%)
+- INFERRED: 9 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

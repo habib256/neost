@@ -1,58 +1,56 @@
 # Community 152
 
-> 23 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **InputCallbacks.cpp** (21 connections) — `src/gui/InputCallbacks.cpp`
-- **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
-- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **hostCursorPos()** (7 connections) — `src/gui/InputCallbacks.cpp`
-- **GLFWwindow** (7 connections)
-- **onKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **onMouseButton()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **hostButtonDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
-- **hostKeyDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
-- **releaseSticky()** (5 connections) — `src/gui/KeyboardWindow.cpp`
-- **hostSetCursorMode()** (4 connections) — `src/gui/InputCallbacks.cpp`
-- **hostWindowFocused()** (3 connections) — `src/gui/InputCallbacks.cpp`
-- **mouseReachesSt()** (3 connections) — `src/gui/InputCallbacks.cpp`
-- **loadTexture()** (3 connections) — `src/gui/KeyboardWindow.cpp`
-- **Machine** (3 connections)
-- **holdKeys()** (2 connections) — `src/gui/InputCallbacks.cpp`
-- **releaseHeldKeys()** (2 connections) — `src/gui/InputCallbacks.cpp`
-- **sendKey()** (2 connections) — `src/gui/InputCallbacks.cpp`
-- **string** (2 connections)
-- **onGlfwError()** (1 connections) — `src/gui/InputCallbacks.cpp`
-- **Machine** (1 connections)
+- **Tracer** (25 connections) — `src/core/Tracer.hpp`
+- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
+- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
+- **.open()** (5 connections) — `src/core/Tracer.hpp`
+- **.setTracer()** (4 connections) — `src/core/Cpu68k.hpp`
+- **.close()** (3 connections) — `src/core/Tracer.hpp`
+- **.setCpu()** (3 connections) — `src/core/Tracer.hpp`
+- **.~Tracer()** (3 connections) — `src/core/Tracer.hpp`
+- **.close()** (2 connections) — `src/core/Tracer.hpp`
+- **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
+- **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
+- **.instructionCount()** (2 connections) — `src/core/Tracer.hpp`
+- **.setLogInterrupts()** (2 connections) — `src/core/Tracer.hpp`
+- **.setLogRegs()** (2 connections) — `src/core/Tracer.hpp`
+- **.setLogRegs030()** (2 connections) — `src/core/Tracer.hpp`
+- **Tracer** (2 connections)
+- **.isOpen()** (1 connections) — `src/core/Tracer.hpp`
+- **string** (1 connections)
+- **FILE** (1 connections)
+- **count_** (1 connections) — `src/core/Tracer.hpp`
+- **cpu_** (1 connections) — `src/core/Tracer.hpp`
+- **f_** (1 connections) — `src/core/Tracer.hpp`
+- **logIrq_** (1 connections) — `src/core/Tracer.hpp`
+- **logRegs_** (1 connections) — `src/core/Tracer.hpp`
+- **logRegs030_** (1 connections) — `src/core/Tracer.hpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (14 shared connections)
-- [Community 452](Community_452.md) (5 shared connections)
-- [Community 129](Community_129.md) (4 shared connections)
-- [Community 114](Community_114.md) (3 shared connections)
-- [Community 216](Community_216.md) (3 shared connections)
-- [Community 644](Community_644.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
-- [Community 481](Community_481.md) (1 shared connections)
+- [Community 67](Community_67.md) (6 shared connections)
+- [Community 129](Community_129.md) (5 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
 - [Community 223](Community_223.md) (1 shared connections)
-- [Community 139](Community_139.md) (1 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/AppLoop.cpp`
-- `src/gui/InputCallbacks.cpp`
-- `src/gui/KeyboardWindow.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Tracer.cpp`
+- `src/core/Tracer.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (63%)
-- INFERRED: 29 (37%)
+- EXTRACTED: 39 (78%)
+- INFERRED: 11 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

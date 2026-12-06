@@ -18,9 +18,7 @@
 
 ## Relationships
 
-- [Community 605](Community_605.md) (2 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 129](Community_129.md) (5 shared connections)
 - [Community 223](Community_223.md) (1 shared connections)
 - [Community 315](Community_315.md) (1 shared connections)
 

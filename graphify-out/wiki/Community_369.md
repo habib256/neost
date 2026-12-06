@@ -1,42 +1,51 @@
 # Community 369
 
-> 10 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Archive.hpp** (14 connections) — `src/util/Archive.hpp`
-- **archive_total_logic.cpp** (13 connections) — `tests/archive_total_logic.cpp`
-- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
-- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
-- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
-- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
-- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
-- **size_t** (1 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
+- **.check()** (45 connections) — `src/core/StateArchive.hpp`
+- **.serialize()** (11 connections) — `src/core/Cpu68k.hpp`
+- **.serializeState()** (11 connections) — `src/core/Cpu68k.cpp`
+- **.serializeFpu()** (7 connections) — `src/core/Cpu68k.cpp`
+- **.serialize030()** (6 connections) — `src/core/Cpu68k.cpp`
+- **StateArchive** (6 connections)
+- **.serialize040()** (5 connections) — `src/core/Cpu68k.cpp`
+- **.serializeRegisters()** (5 connections) — `src/core/Cpu68k.cpp`
+- **.serialize()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **.serializeGenerator()** (4 connections) — `src/core/YM2149.hpp`
+- **.irqDeliverable()** (2 connections) — `src/core/Cpu68k.cpp`
+- **.is040()** (2 connections) — `src/core/Cpu68k.cpp`
+- **StateArchive** (2 connections)
+- **StateArchive** (1 connections)
 
 ## Relationships
 
-- [Community 223](Community_223.md) (4 shared connections)
-- [Community 452](Community_452.md) (3 shared connections)
-- [Community 129](Community_129.md) (3 shared connections)
-- [Community 169](Community_169.md) (3 shared connections)
+- [Community 9](Community_9.md) (9 shared connections)
+- [Community 224](Community_224.md) (7 shared connections)
+- [Community 116](Community_116.md) (5 shared connections)
+- [Community 39](Community_39.md) (4 shared connections)
+- [Community 301](Community_301.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 - [Community 142](Community_142.md) (2 shared connections)
-- [Community 605](Community_605.md) (2 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
-- [Community 333](Community_333.md) (1 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 34](Community_34.md) (2 shared connections)
+- [Community 246](Community_246.md) (2 shared connections)
+- [Community 46](Community_46.md) (2 shared connections)
 
 ## Source Files
 
-- `src/util/Archive.hpp`
-- `tests/archive_total_logic.cpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/PsgAdcTap.hpp`
+- `src/core/StateArchive.hpp`
+- `src/core/YM2149.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 31 (35%)
+- INFERRED: 57 (65%)
 - AMBIGUOUS: 0 (0%)
 
 ---

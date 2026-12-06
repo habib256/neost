@@ -1,26 +1,28 @@
 # Community 627
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Checks** (5 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **.equal()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **count** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **failures** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **DateTime** (7 connections) — `src/io/UltraSatan.hpp`
+- **day** (1 connections) — `src/io/UltraSatan.hpp`
+- **hour** (1 connections) — `src/io/UltraSatan.hpp`
+- **min** (1 connections) — `src/io/UltraSatan.hpp`
+- **month** (1 connections) — `src/io/UltraSatan.hpp`
+- **sec** (1 connections) — `src/io/UltraSatan.hpp`
+- **year** (1 connections) — `src/io/UltraSatan.hpp`
 
 ## Relationships
 
-- [Community 39](Community_39.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 29](Community_29.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_sci_reset_logic.cpp`
+- `src/io/UltraSatan.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

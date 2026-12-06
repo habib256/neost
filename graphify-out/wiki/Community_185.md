@@ -1,52 +1,55 @@
 # Community 185
 
-> 24 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **.isValidExtMMU()** (11 connections) — `extern/moira/Moira/Moira.h`
-- **MmuReg** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **Moira::execPMove()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPTest()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::isValidExtMMU()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **.mmuFC()** (4 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::execPFlush()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPLoad()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPFlush40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPFlusha()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPTest40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::mmuFC()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::translate()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **isExecutablePMove()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPGen()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::isValidMovecReg()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **CRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **MMUSR** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **SRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TC** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TT0** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TT1** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **Mode** (1 connections)
+- **SRes** (44 connections) — `extern/lzma/7zTypes.h`
+- **7zStream.c** (19 connections) — `extern/lzma/7zStream.c`
+- **ILookInStreamPtr** (9 connections)
+- **LookInStream_SeekTo()** (5 connections) — `extern/lzma/7zStream.c`
+- **LookToRead2_Seek()** (5 connections) — `extern/lzma/7zStream.c`
+- **memSeek()** (5 connections) — `src/util/Archive.cpp`
+- **LookInStream_LookRead()** (4 connections) — `extern/lzma/7zStream.c`
+- **LookInStream_Read()** (4 connections) — `extern/lzma/7zStream.c`
+- **LookInStream_Read2()** (4 connections) — `extern/lzma/7zStream.c`
+- **SecToLook_Read()** (4 connections) — `extern/lzma/7zStream.c`
+- **SeqInStream_ReadByte()** (4 connections) — `extern/lzma/7zStream.c`
+- **ISeqInStreamPtr** (4 connections)
+- **LookToRead2_Look_Exact()** (3 connections) — `extern/lzma/7zStream.c`
+- **LookToRead2_Look_Lookahead()** (3 connections) — `extern/lzma/7zStream.c`
+- **LookToRead2_Read()** (3 connections) — `extern/lzma/7zStream.c`
+- **LookToRead2_Skip()** (3 connections) — `extern/lzma/7zStream.c`
+- **SecToRead_Read()** (3 connections) — `extern/lzma/7zStream.c`
+- **SeqInStream_ReadMax()** (3 connections) — `extern/lzma/7zStream.c`
+- **memRead()** (3 connections) — `src/util/Archive.cpp`
+- **ESzSeek** (3 connections) — `extern/lzma/7zTypes.h`
+- **Int64** (3 connections) — `extern/lzma/7zTypes.h`
+- **ISeekInStreamPtr** (2 connections)
 
 ## Relationships
 
-- [Community 2](Community_2.md) (19 shared connections)
-- [Community 112](Community_112.md) (4 shared connections)
-- [Community 284](Community_284.md) (3 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 0](Community_0.md) (1 shared connections)
+- [Community 349](Community_349.md) (14 shared connections)
+- [Community 285](Community_285.md) (8 shared connections)
+- [Community 233](Community_233.md) (7 shared connections)
+- [Community 113](Community_113.md) (6 shared connections)
+- [Community 445](Community_445.md) (2 shared connections)
+- [Community 353](Community_353.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
+- [Community 487](Community_487.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
+- [Community 305](Community_305.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MMU/MMU030.h`
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- `extern/lzma/7zStream.c`
+- `extern/lzma/7zTypes.h`
+- `src/util/Archive.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (73%)
-- INFERRED: 16 (27%)
+- EXTRACTED: 90 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

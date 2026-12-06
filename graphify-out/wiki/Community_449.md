@@ -1,44 +1,40 @@
 # Community 449
 
-> 12 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **.render()** (11 connections) — `src/core/Crossbar.hpp`
-- **Output** (7 connections) — `src/core/Crossbar.hpp`
-- **.adcConvert()** (5 connections) — `src/core/Crossbar.hpp`
-- **.discardAudio()** (5 connections) — `src/core/Crossbar.hpp`
-- **micLevel** (3 connections) — `src/core/Crossbar.hpp`
-- **.codecMuted()** (2 connections) — `src/core/Crossbar.hpp`
-- **psgLevel** (2 connections) — `src/core/Crossbar.hpp`
-- **2026-12-04 — Falcon030 : socle, disquette HD, COMBEL, DSP56001 et Crossbar dans la machine** (2 connections) — `CHANGELOG.md`
-- **Matériel et limites du jalon** (2 connections) — `docs/FALCON_BRINGUP.md`
-- **Headphone** (1 connections) — `src/core/Crossbar.hpp`
-- **Monitor** (1 connections) — `src/core/Crossbar.hpp`
-- **Speaker** (1 connections) — `src/core/Crossbar.hpp`
+- **midi_compare.py** (15 connections) — `tools/midi_compare.py`
+- **compare()** (7 connections) — `tools/midi_compare.py`
+- **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
+- **main()** (5 connections) — `tools/midi_compare.py`
+- **read_log()** (5 connections) — `tools/midi_compare.py`
+- **read_smf()** (5 connections) — `tools/midi_compare.py`
+- **to_smf()** (4 connections) — `tools/midi_compare.py`
+- **notes_of()** (3 connections) — `tools/midi_compare.py`
+- **linfit()** (2 connections) — `tools/midi_compare.py`
+- **rd_vlq()** (2 connections) — `tools/midi_compare.py`
+- **wr_vlq()** (2 connections) — `tools/midi_compare.py`
+- **[(t_on, canal, note, vel, durée)] dans l'ordre des note-on ; CC64 à part.** (1 connections) — `tools/midi_compare.py`
+- **Compare ce qu'un séquenceur ST a RÉELLEMENT émis (journal `neost-headless…** (1 connections) — `tools/midi_compare.py`
+- **[(secondes, octets du message)] — canal, SysEx complets, temps réel.** (1 connections) — `tools/midi_compare.py`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (7 shared connections)
-- [Community 61](Community_61.md) (5 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 179](Community_179.md) (1 shared connections)
+- [Community 3](Community_3.md) (5 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/FALCON_BRINGUP.md`
-- `src/core/Crossbar.hpp`
+- `tools/check_compare_titles.py`
+- `tools/midi_compare.py`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (58%)
-- INFERRED: 13 (42%)
+- EXTRACTED: 36 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

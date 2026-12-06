@@ -1,44 +1,51 @@
 # Community 159
 
-> 20 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Track** (21 connections) — `src/io/CdImage.hpp`
-- **Mode** (5 connections) — `src/io/CdImage.hpp`
-- **.rawStored()** (3 connections) — `src/io/CdImage.hpp`
-- **Audio** (1 connections) — `src/io/CdImage.hpp`
-- **Mode1** (1 connections) — `src/io/CdImage.hpp`
-- **Mode2** (1 connections) — `src/io/CdImage.hpp`
-- **bigEndianAudio** (1 connections) — `src/io/CdImage.hpp`
-- **control** (1 connections) — `src/io/CdImage.hpp`
-- **end** (1 connections) — `src/io/CdImage.hpp`
-- **fileLba** (1 connections) — `src/io/CdImage.hpp`
-- **fileOffset** (1 connections) — `src/io/CdImage.hpp`
-- **fileSectors** (1 connections) — `src/io/CdImage.hpp`
-- **indexes** (1 connections) — `src/io/CdImage.hpp`
-- **isrc** (1 connections) — `src/io/CdImage.hpp`
-- **mode** (1 connections) — `src/io/CdImage.hpp`
-- **number** (1 connections) — `src/io/CdImage.hpp`
-- **region** (1 connections) — `src/io/CdImage.hpp`
-- **sectorSize** (1 connections) — `src/io/CdImage.hpp`
-- **session** (1 connections) — `src/io/CdImage.hpp`
-- **start** (1 connections) — `src/io/CdImage.hpp`
+- **Rig** (26 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.reg()** (6 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.select()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.pending()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **live** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **pulses** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
 
 ## Relationships
 
-- [Community 131](Community_131.md) (5 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
-- [Community 242](Community_242.md) (1 shared connections)
+- [Community 99](Community_99.md) (5 shared connections)
+- [Community 39](Community_39.md) (5 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 352](Community_352.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CdImage.hpp`
+- `tests/fdc_force_interrupt_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 35 (76%)
+- INFERRED: 11 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

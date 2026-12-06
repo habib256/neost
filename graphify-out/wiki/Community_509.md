@@ -1,6 +1,6 @@
 # Community 509
 
-> 50 nodes
+> 46 nodes
 
 ## Key Concepts
 
@@ -24,26 +24,26 @@
 - **MidiOutHost::openDestinations()** (4 connections) — `src/audio/MidiOutHost.cpp`
 - **MidiOutHost::openEndpoints()** (4 connections) — `src/audio/MidiOutHost.cpp`
 - **MidiOutHost::openVirtualPort()** (4 connections) — `src/audio/MidiOutHost.cpp`
-- **MidiOutHost::portAvailable()** (4 connections) — `src/audio/MidiOutHost.cpp`
 - **MidiOutHost::workerLoop()** (4 connections) — `src/audio/MidiOutHost.cpp`
-- **hostAttrWrite()** (4 connections) — `src/io/GemdosHd.cpp`
 - **.ensurePort_()** (3 connections) — `src/audio/MidiOutHost.hpp`
 - **.updateTimerRes_()** (3 connections) — `src/audio/MidiOutHost.hpp`
-- *... and 25 more nodes in this community*
+- **MidiOutHost::closeVirtualPort()** (3 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::destinationsAvailable()** (3 connections) — `src/audio/MidiOutHost.cpp`
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [Community 42](Community_42.md) (33 shared connections)
-- [Community 214](Community_214.md) (5 shared connections)
-- [Community 105](Community_105.md) (5 shared connections)
+- [Community 42](Community_42.md) (32 shared connections)
+- [Community 214](Community_214.md) (6 shared connections)
 - [Community 220](Community_220.md) (4 shared connections)
+- [Community 223](Community_223.md) (4 shared connections)
+- [Community 105](Community_105.md) (4 shared connections)
 - [Community 101](Community_101.md) (3 shared connections)
 - [Community 300](Community_300.md) (3 shared connections)
-- [Community 47](Community_47.md) (3 shared connections)
-- [Community 223](Community_223.md) (3 shared connections)
-- [Community 129](Community_129.md) (3 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
+- [Community 129](Community_129.md) (2 shared connections)
+- [Community 333](Community_333.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 - [Community 452](Community_452.md) (1 shared connections)
 
 ## Source Files
@@ -51,12 +51,11 @@
 - `extern/lzma/7zTypes.h`
 - `src/audio/MidiOutHost.cpp`
 - `src/audio/MidiOutHost.hpp`
-- `src/io/GemdosHd.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 127 (85%)
-- INFERRED: 23 (15%)
+- EXTRACTED: 118 (84%)
+- INFERRED: 23 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

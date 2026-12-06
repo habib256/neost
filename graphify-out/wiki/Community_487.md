@@ -1,38 +1,41 @@
 # Community 487
 
-> 9 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Les extensions, une par une** (10 connections) — `docs/EXTENSIONS.md`
-- **Clé Steinberg — dongle Cubase sur le port cartouche (`--dongle`, GUI Dongles)** (3 connections) — `docs/EXTENSIONS.md`
-- **EtherNEC — NE2000 sur le port cartouche (`--ethernec`, GUI Network)** (2 connections) — `docs/EXTENSIONS.md`
-- **Modem Hayes sur RS-232 (`--modem`, GUI Network)** (2 connections) — `docs/EXTENSIONS.md`
-- **Recette de capture matérielle (à faire quand une clé et un logiciel sont réunis)** (2 connections) — `docs/EXTENSIONS.md`
-- **UltraSatan — interface SD/MMC sur le bus ACSI (`--ultrasatan`, GUI Hard disks)** (2 connections) — `docs/EXTENSIONS.md`
-- **NetUSBee — NE2000 + hôte USB ISP1160 sur le port cartouche (`--netusbee`, GUI Network)** (1 connections) — `docs/EXTENSIONS.md`
-- **Oracle : trace de référence et rejeu (`--key-log`, `--key-replay`)** (1 connections) — `docs/EXTENSIONS.md`
-- **Tests UltraSatan + NetUSBee** (1 connections) — `docs/EXTENSIONS.md`
+- **Reader::SevenZip** (16 connections) — `src/util/Archive.cpp`
+- **LookToRead2_CreateVTable()** (3 connections) — `extern/lzma/7zStream.c`
+- **CLookToRead2** (3 connections) — `extern/lzma/7zTypes.h`
+- **CSzArEx** (1 connections)
+- **UInt32** (1 connections)
+- **blockIndex** (1 connections) — `src/util/Archive.cpp`
+- **db** (1 connections) — `src/util/Archive.cpp`
+- **look** (1 connections) — `src/util/Archive.cpp`
+- **lookBuf** (1 connections) — `src/util/Archive.cpp`
+- **mem** (1 connections) — `src/util/Archive.cpp`
+- **outBuffer** (1 connections) — `src/util/Archive.cpp`
+- **outBufferSize** (1 connections) — `src/util/Archive.cpp`
 
 ## Relationships
 
-- [Community 644](Community_644.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 300](Community_300.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
-- [Community 150](Community_150.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
-- [Community 140](Community_140.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
+- [Community 376](Community_376.md) (3 shared connections)
+- [Community 285](Community_285.md) (2 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
+- [Community 445](Community_445.md) (1 shared connections)
+- [Community 185](Community_185.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/EXTENSIONS.md`
+- `extern/lzma/7zStream.c`
+- `extern/lzma/7zTypes.h`
+- `src/util/Archive.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (75%)
-- INFERRED: 4 (25%)
+- EXTRACTED: 19 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

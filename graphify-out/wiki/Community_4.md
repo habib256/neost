@@ -1,12 +1,11 @@
 # Community 4
 
-> 15 nodes
+> 14 nodes
 
 ## Key Concepts
 
 - **ScreenGeometry** (12 connections) — `src/core/HeatMapView.hpp`
 - **ScreenSpot** (10 connections) — `src/core/HeatMapView.hpp`
-- **spotCell()** (3 connections) — `src/core/HeatMapView.cpp`
 - **base** (1 connections) — `src/core/HeatMapView.hpp`
 - **fetchBytes** (1 connections) — `src/core/HeatMapView.hpp`
 - **lines** (1 connections) — `src/core/HeatMapView.hpp`
@@ -22,19 +21,17 @@
 
 ## Relationships
 
-- [Community 223](Community_223.md) (4 shared connections)
-- [Community 141](Community_141.md) (3 shared connections)
-- [Community 114](Community_114.md) (2 shared connections)
+- [Community 141](Community_141.md) (4 shared connections)
+- [Community 129](Community_129.md) (4 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
 - `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 21 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

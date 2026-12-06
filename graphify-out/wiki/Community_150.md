@@ -1,11 +1,12 @@
 # Community 150
 
-> 115 nodes
+> 125 nodes
 
 ## Key Concepts
 
 - **PortDevices** (60 connections) — `src/io/PortDevices.hpp`
 - **PortDevices.cpp** (25 connections) — `src/io/PortDevices.cpp`
+- **.gpipSetLine()** (21 connections) — `src/io/Mfp.hpp`
 - **Model** (17 connections) — `src/io/CartridgeKey.hpp`
 - **DongleTable.cpp** (17 connections) — `src/io/DongleTable.cpp`
 - **autoDongleSync()** (16 connections) — `src/gui/App.cpp`
@@ -26,31 +27,29 @@
 - **Périphériques des ports — un par port : clés joystick / série, DAC Pro Sound, boutons (`--plug`, GUI Dongles)** (8 connections) — `docs/EXTENSIONS.md`
 - **.defaultPort()** (7 connections) — `src/io/PortDevices.hpp`
 - **.fromId()** (7 connections) — `src/io/PortDevices.hpp`
+- **.pressButton()** (7 connections) — `src/io/PortDevices.hpp`
 - **.installGpipHook()** (7 connections) — `src/core/Machine.hpp`
-- **string** (7 connections)
-- **.plug()** (6 connections) — `src/io/PortDevices.hpp`
-- *... and 90 more nodes in this community*
+- *... and 100 more nodes in this community*
 
 ## Relationships
 
-- [Community 140](Community_140.md) (14 shared connections)
-- [Community 6](Community_6.md) (10 shared connections)
-- [Community 67](Community_67.md) (9 shared connections)
-- [Community 102](Community_102.md) (8 shared connections)
-- [Community 234](Community_234.md) (7 shared connections)
-- [Community 175](Community_175.md) (7 shared connections)
-- [Community 68](Community_68.md) (7 shared connections)
-- [Community 129](Community_129.md) (6 shared connections)
+- [Community 6](Community_6.md) (19 shared connections)
+- [Community 67](Community_67.md) (15 shared connections)
+- [Community 10](Community_10.md) (12 shared connections)
+- [Community 19](Community_19.md) (11 shared connections)
+- [Community 129](Community_129.md) (9 shared connections)
+- [Community 102](Community_102.md) (9 shared connections)
+- [Community 140](Community_140.md) (9 shared connections)
+- [Community 68](Community_68.md) (6 shared connections)
 - [Community 214](Community_214.md) (5 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 605](Community_605.md) (4 shared connections)
-- [Community 116](Community_116.md) (4 shared connections)
+- [Community 1](Community_1.md) (3 shared connections)
+- [Community 413](Community_413.md) (3 shared connections)
+- [Community 39](Community_39.md) (3 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/EXTENSIONS.md`
-- `packaging/android/README.md`
 - `src/core/Machine.hpp`
 - `src/core/YM2149.hpp`
 - `src/gui/App.cpp`
@@ -60,11 +59,12 @@
 - `src/io/Mfp.hpp`
 - `src/io/PortDevices.cpp`
 - `src/io/PortDevices.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 256 (82%)
-- INFERRED: 55 (18%)
+- EXTRACTED: 279 (78%)
+- INFERRED: 79 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,36 +1,38 @@
 # Community 482
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Mode borne (kiosk)** (10 connections) — `docs/KIOSK.md`
-- **.state()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **Dossiers ROM** (2 connections) — `docs/KIOSK.md`
-- **Raccourcis** (2 connections) — `docs/KIOSK.md`
-- **Borne Raspberry Pi** (1 connections) — `docs/KIOSK.md`
-- **Clavier & souris (SELECT manette, ou F12)** (1 connections) — `docs/KIOSK.md`
-- **Démarrage direct sur un jeu (attract)** (1 connections) — `docs/KIOSK.md`
-- **Joysticks** (1 connections) — `docs/KIOSK.md`
-- **Menu in-game (START manette, ou Ctrl+Alt+F9)** (1 connections) — `docs/KIOSK.md`
-- **TT030 et Falcon030** (1 connections) — `docs/KIOSK.md`
-- **Zoom adaptatif (défaut, bascule Ctrl+Alt+F10)** (1 connections) — `docs/KIOSK.md`
+- **run_server_equiv.py** (14 connections) — `tools/run_server_equiv.py`
+- **main()** (6 connections) — `tools/run_server_equiv.py`
+- **EmulatorFailed** (5 connections) — `tools/run_server_equiv.py`
+- **run_bin()** (5 connections) — `tools/run_server_equiv.py`
+- **run_cli()** (5 connections) — `tools/run_server_equiv.py`
+- **run_server()** (4 connections) — `tools/run_server_equiv.py`
+- **check()** (2 connections) — `tools/run_server_equiv.py`
+- **md5()** (2 connections) — `tools/run_server_equiv.py`
+- **Exception** (1 connections)
+- **Session serveur : rend la liste des réponses.** (1 connections) — `tools/run_server_equiv.py`
+- **Le binaire est sorti ≠ 0 : le message du binaire DOIT remonter, sinon le…** (1 connections) — `tools/run_server_equiv.py`
+- **Boucle --frames : la référence.** (1 connections) — `tools/run_server_equiv.py`
 
 ## Relationships
 
-- [Community 140](Community_140.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 372](Community_372.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/KIOSK.md`
-- `src/io/CartridgeKey.hpp`
+- `tools/run_server_equiv.py`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 27 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

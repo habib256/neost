@@ -1,54 +1,71 @@
 # Community 19
 
-> 23 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **Isp1160.cpp** (24 connections) — `src/io/Isp1160.cpp`
+- **.restartLostSession_()** (36 connections) — `src/core/Machine.hpp`
+- **.mouseEvent()** (20 connections) — `src/core/Machine.hpp`
+- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
+- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
+- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
+- **.keyEvent()** (15 connections) — `src/core/Machine.hpp`
+- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
+- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
+- **consumeUsbNatRequests()** (12 connections) — `src/gui/AppLoop.cpp`
+- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
+- **.attached()** (11 connections) — `src/io/CartridgeKey.hpp`
+- **.enabled()** (11 connections) — `src/io/Ne2000.hpp`
+- **.etherApply()** (10 connections) — `src/gui/App.hpp`
+- **.natApply()** (10 connections) — `src/gui/App.hpp`
+- **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
 - **.attach()** (8 connections) — `src/io/Isp1160.hpp`
-- **.cartRead()** (6 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::dataPortRead()** (6 connections) — `src/io/Isp1160.cpp`
-- **.dataPortWrite()** (5 connections) — `src/io/Isp1160.hpp`
-- **.finishFifo()** (4 connections) — `src/io/Isp1160.hpp`
-- **.trace()** (4 connections) — `src/io/Isp1160.hpp`
-- **.writeReg()** (4 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::poll()** (4 connections) — `src/io/Isp1160.cpp`
-- **.keyEvent()** (3 connections) — `src/io/Isp1160.hpp`
-- **.mouseEvent()** (3 connections) — `src/io/Isp1160.hpp`
-- **.portPower()** (3 connections) — `src/io/Isp1160.hpp`
-- **.readReg()** (3 connections) — `src/io/Isp1160.hpp`
-- **.softReset()** (3 connections) — `src/io/Isp1160.hpp`
-- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
-- **.is32()** (3 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::reset()** (3 connections) — `src/io/Isp1160.cpp`
-- **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
-- **.updateIrq()** (2 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::softReset()** (2 connections) — `src/io/Isp1160.cpp`
-- **Isp1160::updateIrq()** (2 connections) — `src/io/Isp1160.cpp`
-- **string** (1 connections)
-- **Kind** (1 connections)
+- **App::hardwareOptionsApply()** (8 connections) — `src/gui/App.cpp`
+- **.enableEtherNec()** (8 connections) — `src/core/Machine.hpp`
+- **.enableNetUsbee()** (8 connections) — `src/core/Machine.hpp`
+- **.netUsbeeEnabled()** (8 connections) — `src/core/Machine.hpp`
+- **.setColorMonitor()** (8 connections) — `src/io/Mfp.hpp`
+- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
+- **consumeSerialNetRequests()** (8 connections) — `src/gui/AppLoop.cpp`
+- **.open()** (7 connections) — `src/net/NatBackend.hpp`
+- **.disableNetUsbee()** (7 connections) — `src/core/Machine.hpp`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 45](Community_45.md) (21 shared connections)
-- [Community 140](Community_140.md) (3 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 223](Community_223.md) (2 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 374](Community_374.md) (2 shared connections)
-- [Community 644](Community_644.md) (1 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
+- [Community 10](Community_10.md) (28 shared connections)
+- [Community 214](Community_214.md) (28 shared connections)
+- [Community 67](Community_67.md) (17 shared connections)
+- [Community 129](Community_129.md) (12 shared connections)
+- [Community 40](Community_40.md) (11 shared connections)
+- [Community 45](Community_45.md) (11 shared connections)
+- [Community 150](Community_150.md) (11 shared connections)
+- [Community 1](Community_1.md) (8 shared connections)
+- [Community 89](Community_89.md) (8 shared connections)
+- [Community 102](Community_102.md) (6 shared connections)
+- [Community 140](Community_140.md) (6 shared connections)
+- [Community 644](Community_644.md) (5 shared connections)
 
 ## Source Files
 
-- `src/io/Isp1160.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/headless/main_headless.cpp`
+- `src/io/CartridgeKey.hpp`
 - `src/io/Isp1160.hpp`
+- `src/io/Mfp.hpp`
+- `src/io/Ne2000.hpp`
+- `src/net/NatBackend.cpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 53 (79%)
-- INFERRED: 14 (21%)
+- EXTRACTED: 95 (34%)
+- INFERRED: 187 (66%)
 - AMBIGUOUS: 0 (0%)
 
 ---

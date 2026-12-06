@@ -1,6 +1,6 @@
 # Community 292
 
-> 20 nodes
+> 19 nodes
 
 ## Key Concepts
 
@@ -10,7 +10,6 @@
 - **Key** (4 connections) — `src/io/CompDisks.hpp`
 - **string** (3 connections)
 - **size_t** (2 connections)
-- **unordered_map** (2 connections)
 - **vector** (1 connections)
 - **byNormalizedStem_** (1 connections) — `src/io/CompDisks.hpp`
 - **byNumber_** (1 connections) — `src/io/CompDisks.hpp`
@@ -29,11 +28,11 @@
 
 - [Community 303](Community_303.md) (7 shared connections)
 - [Community 129](Community_129.md) (2 shared connections)
+- [Community 134](Community_134.md) (1 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
 - [Community 11](Community_11.md) (1 shared connections)
 - [Community 69](Community_69.md) (1 shared connections)
 - [Community 142](Community_142.md) (1 shared connections)
-- [Community 134](Community_134.md) (1 shared connections)
 
 ## Source Files
 
@@ -41,7 +40,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 36 (97%)
+- EXTRACTED: 35 (97%)
 - INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 

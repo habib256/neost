@@ -1,15 +1,14 @@
 # Community 537
 
-> 18 nodes
+> 17 nodes
 
 ## Key Concepts
 
 - **PsgBusRig** (10 connections) — `tests/psg_odd_write_logic.cpp`
 - **function** (8 connections)
-- **testTtAudioLevel()** (7 connections) — `tests/tt_audio_level_logic.cpp`
 - **.PsgBusRig()** (5 connections) — `tests/psg_odd_write_logic.cpp`
 - **.PsgResetRig()** (5 connections) — `tests/psg_reset_logic.cpp`
-- **.setCycleClock()** (4 connections) — `src/core/YM2149.hpp`
+- **.setPortALineSink()** (4 connections) — `src/core/YM2149.hpp`
 - **.setPortBSink()** (4 connections) — `src/core/YM2149.hpp`
 - **.setPrinterSink()** (4 connections) — `src/core/YM2149.hpp`
 - **.setRegWriteHook()** (3 connections) — `src/core/YM2149.hpp`
@@ -30,25 +29,19 @@
 - [Community 10](Community_10.md) (2 shared connections)
 - [Community 452](Community_452.md) (1 shared connections)
 - [Community 394](Community_394.md) (1 shared connections)
-- [Community 480](Community_480.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
 - [Community 352](Community_352.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/YM2149.hpp`
 - `tests/psg_odd_write_logic.cpp`
 - `tests/psg_reset_logic.cpp`
-- `tests/tt_audio_level_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (61%)
-- INFERRED: 16 (39%)
+- EXTRACTED: 24 (69%)
+- INFERRED: 11 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

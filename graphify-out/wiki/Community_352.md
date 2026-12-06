@@ -1,54 +1,60 @@
 # Community 352
 
-> 17 nodes
+> 19 nodes
 
 ## Key Concepts
 
 - **.write8()** (37 connections) — `src/core/YM2149.hpp`
-- **render()** (8 connections) — `tests/ym_c10_noise_logic.cpp`
-- **ym_c10_noise_logic.cpp** (8 connections) — `tests/ym_c10_noise_logic.cpp`
-- **serialLoopbackSelfTest()** (7 connections) — `src/headless/main_headless.cpp`
-- **setReg()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
-- **testYmC10Noise()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
-- **swing()** (3 connections) — `tests/ym_c10_noise_logic.cpp`
+- **Audio** (11 connections) — `docs/IMPLEMENTED.md`
+- **.Rig()** (7 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.armAudioClocks()** (7 connections) — `src/core/Machine.hpp`
+- **testTtAudioLevel()** (7 connections) — `tests/tt_audio_level_logic.cpp`
+- **.render()** (5 connections) — `src/audio/Audio.hpp`
+- **.setCycleClock()** (5 connections) — `src/core/DmaSound.hpp`
+- **.frameRelCycle()** (5 connections) — `src/core/Machine.hpp`
+- **.setCycleClock()** (4 connections) — `src/core/YM2149.hpp`
+- **.setOutputScale()** (3 connections) — `src/core/YM2149.hpp`
 - **portALineSink_** (3 connections) — `src/core/YM2149.hpp`
-- **.select()** (2 connections) — `tests/fdc_written_marks_logic.cpp`
 - **.select()** (2 connections) — `tests/stx_absent_track_logic.cpp`
-- **vector** (2 connections)
+- **.pull()** (2 connections) — `src/audio/SampleRing.hpp`
+- **function** (2 connections)
 - **cycleClock_** (2 connections) — `src/core/YM2149.hpp`
 - **portAsink_** (2 connections) — `src/core/YM2149.hpp`
 - **portBsink_** (2 connections) — `src/core/YM2149.hpp`
 - **printerSink_** (2 connections) — `src/core/YM2149.hpp`
 - **regWriteHook_** (2 connections) — `src/core/YM2149.hpp`
-- **YM2149** (1 connections)
 
 ## Relationships
 
-- [Community 28](Community_28.md) (7 shared connections)
+- [Community 28](Community_28.md) (9 shared connections)
 - [Community 41](Community_41.md) (5 shared connections)
-- [Community 99](Community_99.md) (3 shared connections)
-- [Community 452](Community_452.md) (3 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 184](Community_184.md) (3 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
 - [Community 13](Community_13.md) (2 shared connections)
-- [Community 194](Community_194.md) (1 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
-- [Community 213](Community_213.md) (1 shared connections)
-- [Community 97](Community_97.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
+- [Community 480](Community_480.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 99](Community_99.md) (2 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 304](Community_304.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/IMPLEMENTED.md`
+- `src/audio/Audio.hpp`
+- `src/audio/SampleRing.hpp`
+- `src/core/DmaSound.hpp`
+- `src/core/Machine.hpp`
 - `src/core/YM2149.hpp`
-- `src/headless/main_headless.cpp`
-- `tests/fdc_written_marks_logic.cpp`
+- `tests/machine_timer_b_aer_logic.cpp`
 - `tests/stx_absent_track_logic.cpp`
-- `tests/ym_c10_noise_logic.cpp`
+- `tests/tt_audio_level_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (46%)
-- INFERRED: 38 (54%)
+- EXTRACTED: 30 (33%)
+- INFERRED: 60 (67%)
 - AMBIGUOUS: 0 (0%)
 
 ---

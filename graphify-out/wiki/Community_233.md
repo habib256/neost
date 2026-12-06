@@ -1,6 +1,6 @@
 # Community 233
 
-> 31 nodes
+> 30 nodes
 
 ## Key Concepts
 
@@ -17,7 +17,6 @@
 - **Lzma2Dec.h** (5 connections) — `extern/lzma/Lzma2Dec.h`
 - **CheckSupportedFolder()** (4 connections) — `extern/lzma/7zDec.c`
 - **LzmaDec.h** (4 connections) — `extern/lzma/LzmaDec.h`
-- **7z.h** (4 connections) — `extern/lzma/7z.h`
 - **Bcj2.c** (4 connections) — `extern/lzma/Bcj2.c`
 - **ReadByte()** (3 connections) — `extern/lzma/7zDec.c`
 - **Bcj2Dec_Init()** (3 connections) — `extern/lzma/Bcj2.c`
@@ -29,22 +28,23 @@
 - **CSzCoderInfo** (1 connections)
 - **CSzAr** (1 connections)
 - **CBcj2Enc** (1 connections) — `extern/lzma/Bcj2.h`
-- *... and 6 more nodes in this community*
+- **CBcj2Enc_ip_signed** (1 connections) — `extern/lzma/Bcj2.h`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 349](Community_349.md) (17 shared connections)
-- [Community 113](Community_113.md) (11 shared connections)
-- [Community 353](Community_353.md) (7 shared connections)
-- [Community 285](Community_285.md) (6 shared connections)
+- [Community 349](Community_349.md) (20 shared connections)
+- [Community 185](Community_185.md) (7 shared connections)
+- [Community 353](Community_353.md) (5 shared connections)
+- [Community 113](Community_113.md) (4 shared connections)
 - [Community 305](Community_305.md) (4 shared connections)
 - [Community 263](Community_263.md) (2 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
+- [Community 285](Community_285.md) (2 shared connections)
+- [Community 364](Community_364.md) (2 shared connections)
 - [Community 129](Community_129.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7z.h`
 - `extern/lzma/7zDec.c`
 - `extern/lzma/7zTypes.h`
 - `extern/lzma/Bcj2.c`
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 89 (93%)
-- INFERRED: 7 (7%)
+- EXTRACTED: 86 (92%)
+- INFERRED: 7 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

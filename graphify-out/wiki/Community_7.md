@@ -1,6 +1,6 @@
 # Community 7
 
-> 271 nodes
+> 262 nodes
 
 ## Key Concepts
 
@@ -14,10 +14,9 @@
 - **.catchUpCpuTx()** (11 connections) — `src/io/Ikbd.hpp`
 - **Ikbd::onJoystickMonitor()** (11 connections) — `src/io/Ikbd.cpp`
 - **.keyEvent()** (10 connections) — `src/io/Ikbd.hpp`
+- **.onVbl()** (10 connections) — `src/io/Ikbd.hpp`
 - **.trace()** (10 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::bootRom()** (10 connections) — `src/io/Ikbd.cpp`
 - **Ikbd::sendAutoInput()** (10 connections) — `src/io/Ikbd.cpp`
-- **Écarts voulus — ne pas réaligner** (10 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.pushRxDelayed()** (9 connections) — `src/io/Ikbd.hpp`
 - **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
 - **Ikbd::resetHw()** (9 connections) — `src/io/Ikbd.cpp`
@@ -26,25 +25,26 @@
 - **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
 - **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
 - **Ikbd::onRxDeliver()** (8 connections) — `src/io/Ikbd.cpp`
-- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
 - **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
 - **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
-- *... and 246 more nodes in this community*
+- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
+- *... and 237 more nodes in this community*
 
 ## Relationships
 
-- [Community 41](Community_41.md) (30 shared connections)
-- [Community 115](Community_115.md) (20 shared connections)
-- [Community 6](Community_6.md) (13 shared connections)
-- [Community 327](Community_327.md) (12 shared connections)
-- [Community 25](Community_25.md) (7 shared connections)
-- [Community 39](Community_39.md) (6 shared connections)
-- [Community 452](Community_452.md) (5 shared connections)
+- [Community 6](Community_6.md) (38 shared connections)
+- [Community 41](Community_41.md) (27 shared connections)
+- [Community 452](Community_452.md) (8 shared connections)
+- [Community 25](Community_25.md) (8 shared connections)
+- [Community 327](Community_327.md) (6 shared connections)
 - [Community 187](Community_187.md) (4 shared connections)
-- [Community 374](Community_374.md) (4 shared connections)
-- [Community 605](Community_605.md) (3 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
+- [Community 39](Community_39.md) (3 shared connections)
+- [Community 223](Community_223.md) (3 shared connections)
+- [Community 640](Community_640.md) (2 shared connections)
+- [Community 234](Community_234.md) (2 shared connections)
+- [Community 442](Community_442.md) (2 shared connections)
+- [Community 19](Community_19.md) (2 shared connections)
 
 ## Source Files
 
@@ -52,13 +52,15 @@
 - `docs/HATARI_DIVERGENCES.md`
 - `src/io/Ikbd.cpp`
 - `src/io/Ikbd.hpp`
+- `tests/ikbd_autosend_logic.cpp`
+- `tests/ikbd_monitor_logic.cpp`
 - `tests/ikbd_output_capacity_logic.cpp`
 - `tests/ikbd_pause_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 459 (74%)
-- INFERRED: 164 (26%)
+- EXTRACTED: 455 (76%)
+- INFERRED: 143 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---
