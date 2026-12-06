@@ -1,75 +1,50 @@
 # Community 128
 
-> 68 nodes
+> 41 nodes
 
 ## Key Concepts
 
-- **consumeMediaRequests()** (43 connections) — `src/gui/AppLoop.cpp`
-- **TtScsi** (38 connections) — `src/io/TtScsi.hpp`
-- **Bus::peripheralReset()** (14 connections) — `src/core/Bus.cpp`
-- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
-- **string** (12 connections)
-- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
-- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
-- **.mount()** (11 connections) — `src/io/TtScsi.hpp`
-- **applyDrives()** (11 connections) — `src/android/main_android.cpp`
-- **usatanSelfTest()** (11 connections) — `src/headless/main_headless.cpp`
-- **.unmount()** (10 connections) — `src/io/FalconIde.hpp`
-- **.mountedPath()** (10 connections) — `src/io/Acsi.hpp`
-- **App::usatanApply()** (9 connections) — `src/gui/App.cpp`
-- **string** (9 connections)
-- **.unmountAcsi()** (8 connections) — `src/io/Fdc.hpp`
-- **.changeScsiCdRom()** (8 connections) — `src/core/Machine.hpp`
-- **CdAudioRoute** (7 connections) — `src/core/Machine.hpp`
-- **.write()** (7 connections) — `src/io/TtScsi.hpp`
-- **.cdRom()** (7 connections) — `src/io/FalconIde.hpp`
-- **.isCdRom()** (7 connections) — `src/io/FalconIde.hpp`
-- **.replaceAcsiImage()** (7 connections) — `src/io/Fdc.hpp`
-- **.connectScsiCdRom()** (7 connections) — `src/core/Machine.hpp`
-- **Machine::wireCdRoms()** (7 connections) — `src/core/Machine.cpp`
-- **.cdRomId()** (7 connections) — `src/io/Ncr5380.hpp`
-- *... and 43 more nodes in this community*
+- **program_load()** (23 connections) — `tools/run_falcon_dsp.py`
+- **program_streams()** (18 connections) — `tools/run_falcon_dsp.py`
+- **M68** (17 connections) — `tools/run_falcon_dsp.py`
+- **program_misc()** (17 connections) — `tools/run_falcon_dsp.py`
+- **program_adc()** (14 connections) — `tools/run_falcon_sound.py`
+- **program_ssi()** (13 connections) — `tools/run_falcon_sound.py`
+- **.emit()** (11 connections) — `tools/run_falcon_dsp.py`
+- **program_burst()** (9 connections) — `tools/run_falcon_dsp.py`
+- **m68_epilogue()** (8 connections) — `tools/run_falcon_dsp.py`
+- **m68_prologue()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.rel()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.label()** (7 connections) — `tools/run_falcon_dsp.py`
+- **.push_l()** (7 connections) — `tools/run_falcon_dsp.py`
+- **.xbios()** (7 connections) — `tools/run_falcon_dsp.py`
+- **m68_exec_lod()** (6 connections) — `tools/run_falcon_dsp.py`
+- **.l()** (6 connections) — `tools/run_falcon_dsp.py`
+- **m68_name()** (6 connections) — `tools/run_falcon_dsp.py`
+- **m68_wait_until()** (6 connections) — `tools/run_falcon_dsp.py`
+- **.words()** (2 connections) — `tools/run_falcon_dsp.py`
+- **exec_lod()** (2 connections) — `tools/run_falcon_dsp.py`
+- **wait_until()** (2 connections) — `tools/run_falcon_dsp.py`
+- **.__init__()** (1 connections) — `tools/run_falcon_dsp.py`
+- **cond3()** (1 connections) — `tools/run_falcon_dsp.py`
+- **cond4()** (1 connections) — `tools/run_falcon_dsp.py`
+- **cond5()** (1 connections) — `tools/run_falcon_dsp.py`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (33 shared connections)
-- [Community 69](Community_69.md) (22 shared connections)
-- [Community 214](Community_214.md) (16 shared connections)
-- [Community 85](Community_85.md) (14 shared connections)
-- [Community 548](Community_548.md) (12 shared connections)
-- [Community 14](Community_14.md) (10 shared connections)
-- [Community 103](Community_103.md) (10 shared connections)
-- [Community 102](Community_102.md) (9 shared connections)
-- [Community 12](Community_12.md) (9 shared connections)
-- [Community 68](Community_68.md) (7 shared connections)
-- [Community 228](Community_228.md) (6 shared connections)
-- [Community 174](Community_174.md) (6 shared connections)
+- [Community 160](Community_160.md) (15 shared connections)
+- [Community 313](Community_313.md) (10 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/android/main_android.cpp`
-- `src/core/Bus.cpp`
-- `src/core/DebugReport.cpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/Shifter.hpp`
-- `src/gui/App.cpp`
-- `src/gui/AppLoop.cpp`
-- `src/headless/main_headless.cpp`
-- `src/io/Acsi.hpp`
-- `src/io/CdRom.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/Ncr5380.hpp`
-- `src/io/TtScsi.cpp`
-- `src/io/TtScsi.hpp`
+- `tools/run_falcon_dsp.py`
+- `tools/run_falcon_sound.py`
 
 ## Audit Trail
 
-- EXTRACTED: 142 (43%)
-- INFERRED: 187 (57%)
+- EXTRACTED: 84 (69%)
+- INFERRED: 37 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,10 +1,25 @@
 # Community 389
 
-> 26 nodes
+> 41 nodes
 
 ## Key Concepts
 
 - **Track** (30 connections) — `src/io/StxImage.hpp`
+- **Sector** (17 connections) — `src/io/StxImage.hpp`
+- **bitPosition** (1 connections) — `src/io/StxImage.hpp`
+- **dataOffset** (1 connections) — `src/io/StxImage.hpp`
+- **fdcStatus** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **pData** (1 connections) — `src/io/StxImage.hpp`
+- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
+- **pTiming** (1 connections) — `src/io/StxImage.hpp`
+- **readTime** (1 connections) — `src/io/StxImage.hpp`
+- **saveIndex** (1 connections) — `src/io/StxImage.hpp`
+- **sectorSize** (1 connections) — `src/io/StxImage.hpp`
 - **added** (1 connections) — `src/io/StxImage.hpp`
 - **blockSize** (1 connections) — `src/io/StxImage.hpp`
 - **flags** (1 connections) — `src/io/StxImage.hpp`
@@ -14,29 +29,12 @@
 - **pSectorsImage** (1 connections) — `src/io/StxImage.hpp`
 - **pTiming** (1 connections) — `src/io/StxImage.hpp`
 - **pTimingData** (1 connections) — `src/io/StxImage.hpp`
-- **pTrackData** (1 connections) — `src/io/StxImage.hpp`
-- **pTrackImage** (1 connections) — `src/io/StxImage.hpp`
-- **recordType** (1 connections) — `src/io/StxImage.hpp`
-- **revolutionBytes** (1 connections) — `src/io/StxImage.hpp`
-- **saveTrackIndex** (1 connections) — `src/io/StxImage.hpp`
-- **sectors** (1 connections) — `src/io/StxImage.hpp`
-- **sectorsCount** (1 connections) — `src/io/StxImage.hpp`
-- **timingFlags** (1 connections) — `src/io/StxImage.hpp`
-- **timingSize** (1 connections) — `src/io/StxImage.hpp`
-- **trackImageSize** (1 connections) — `src/io/StxImage.hpp`
-- **trackImageSyncPos** (1 connections) — `src/io/StxImage.hpp`
-- **trackNumber** (1 connections) — `src/io/StxImage.hpp`
-- **writeData** (1 connections) — `src/io/StxImage.hpp`
-- **writeMfmSize** (1 connections) — `src/io/StxImage.hpp`
-- **writeReinterpreted** (1 connections) — `src/io/StxImage.hpp`
-- *... and 1 more nodes in this community*
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 23](Community_23.md) (2 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
-- [Community 267](Community_267.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
+- [Community 117](Community_117.md) (3 shared connections)
+- [Community 23](Community_23.md) (3 shared connections)
 
 ## Source Files
 
@@ -44,7 +42,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 30 (100%)
+- EXTRACTED: 46 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

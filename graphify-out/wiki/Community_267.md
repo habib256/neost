@@ -1,39 +1,45 @@
 # Community 267
 
-> 15 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **Sector** (17 connections) — `src/io/StxImage.hpp`
-- **bitPosition** (1 connections) — `src/io/StxImage.hpp`
-- **dataOffset** (1 connections) — `src/io/StxImage.hpp`
-- **fdcStatus** (1 connections) — `src/io/StxImage.hpp`
-- **idCrc** (1 connections) — `src/io/StxImage.hpp`
-- **idHead** (1 connections) — `src/io/StxImage.hpp`
-- **idSector** (1 connections) — `src/io/StxImage.hpp`
-- **idSize** (1 connections) — `src/io/StxImage.hpp`
-- **idTrack** (1 connections) — `src/io/StxImage.hpp`
-- **pData** (1 connections) — `src/io/StxImage.hpp`
-- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
-- **pTiming** (1 connections) — `src/io/StxImage.hpp`
-- **readTime** (1 connections) — `src/io/StxImage.hpp`
-- **saveIndex** (1 connections) — `src/io/StxImage.hpp`
-- **sectorSize** (1 connections) — `src/io/StxImage.hpp`
+- **Rig** (22 connections) — `tests/acsi_transfer_logic.cpp`
+- **.mode()** (5 connections) — `tests/acsi_transfer_logic.cpp`
+- **.prepare()** (4 connections) — `tests/acsi_transfer_logic.cpp`
+- **.data()** (3 connections) — `tests/acsi_transfer_logic.cpp`
+- **.ack()** (3 connections) — `tests/acsi_transfer_logic.cpp`
+- **.advance()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **.start()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **.irq()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **.address()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **fdc** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **live** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **mfp** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **psg** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **sched** (1 connections) — `tests/acsi_transfer_logic.cpp`
 
 ## Relationships
 
-- [Community 389](Community_389.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
+- [Community 98](Community_98.md) (5 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `tests/acsi_transfer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

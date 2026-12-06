@@ -1,30 +1,45 @@
 # Community 435
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Phase** (8 connections) — `src/io/Ncr5380.hpp`
-- **Command** (1 connections) — `src/io/Ncr5380.hpp`
-- **DataIn** (1 connections) — `src/io/Ncr5380.hpp`
-- **DataOut** (1 connections) — `src/io/Ncr5380.hpp`
-- **Free** (1 connections) — `src/io/Ncr5380.hpp`
-- **MessageIn** (1 connections) — `src/io/Ncr5380.hpp`
-- **MessageOut** (1 connections) — `src/io/Ncr5380.hpp`
-- **Status** (1 connections) — `src/io/Ncr5380.hpp`
+- **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
+- **.triggerBusError()** (7 connections) — `src/core/Cpu68k.hpp`
+- **.rdStePads()** (5 connections) — `src/core/Bus.hpp`
+- **.wrStePads()** (5 connections) — `src/core/Bus.hpp`
+- **Bus errors et décodage IO** (5 connections) — `docs/MAME_DIVERGENCES.md`
+- **Socle matériel (2026-12-04)** (3 connections) — `docs/FALCON_BRINGUP.md`
+- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Blitter** (1 connections) — `docs/MAME_DIVERGENCES.md`
+- **Écarts qu'une source de rang supérieur tranche** (1 connections) — `docs/MAME_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 548](Community_548.md) (1 shared connections)
+- [Community 98](Community_98.md) (4 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 452](Community_452.md) (2 shared connections)
+- [Community 644](Community_644.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
+- [Community 229](Community_229.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ncr5380.hpp`
+- `docs/FALCON_BRINGUP.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/MAME_DIVERGENCES.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (57%)
+- INFERRED: 12 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

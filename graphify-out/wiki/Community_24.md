@@ -1,63 +1,61 @@
 # Community 24
 
-> 68 nodes
+> 62 nodes
 
 ## Key Concepts
 
-- **Asm** (41 connections) — `tools/make_usatan_test.py`
-- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
-- **make_usatan_test.py** (17 connections) — `tools/make_usatan_test.py`
-- **build_floppy()** (15 connections) — `tools/make_usatan_test.py`
-- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
-- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
-- **make_netusbee_test.py** (11 connections) — `tools/make_netusbee_test.py`
-- **main()** (10 connections) — `tools/check_server_media.py`
-- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
-- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
-- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
-- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
-- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
-- **.w()** (8 connections) — `tools/make_usatan_test.py`
-- **build()** (7 connections) — `tools/make_netusbee_test.py`
-- **build()** (7 connections) — `tools/make_usatan_hd.py`
-- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
-- **.l32()** (6 connections) — `tools/make_usatan_test.py`
-- **Session** (5 connections) — `tools/check_server_media.py`
-- **cartridge()** (5 connections) — `tools/make_mfp_iack_probe.py`
-- **prg()** (5 connections) — `tools/make_mfp_iack_probe.py`
-- **build_prg()** (5 connections) — `tools/make_net_test.py`
-- **write_fs()** (5 connections) — `tools/make_usatan_test.py`
-- **build_code()** (4 connections) — `tools/make_net_test.py`
-- **.cmd()** (4 connections) — `tools/check_server_media.py`
-- *... and 43 more nodes in this community*
+- **FpuEnv** (135 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.toInteger()** (15 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **Scope** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **Precision** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.flags()** (6 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.collectFlags()** (5 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **.toInt64Truncated()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.setPrecision()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.toInt64()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **FpuEnv::asin()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **FpuEnv::atan()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **FpuEnv::atanh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **.clearFlags()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **FpuEnv::cos()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **FpuEnv::cosh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **FpuEnv::etox()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **FpuEnv::etoxm1()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **FpuEnv::log10()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **FpuEnv::log2()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **FpuEnv::logn()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **FpuEnv::lognp1()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **.serialize()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **FpuEnv::sin()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **FpuEnv::sincos()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **FpuEnv::sinh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- *... and 37 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (18 shared connections)
-- [Community 18](Community_18.md) (15 shared connections)
-- [Community 359](Community_359.md) (11 shared connections)
-- [Community 96](Community_96.md) (5 shared connections)
-- [Community 224](Community_224.md) (4 shared connections)
-- [Community 30](Community_30.md) (3 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
-- [Community 151](Community_151.md) (2 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 202](Community_202.md) (61 shared connections)
+- [Community 63](Community_63.md) (58 shared connections)
+- [Community 64](Community_64.md) (28 shared connections)
+- [Community 136](Community_136.md) (17 shared connections)
+- [Community 284](Community_284.md) (3 shared connections)
+- [Community 186](Community_186.md) (2 shared connections)
+- [Community 299](Community_299.md) (2 shared connections)
+- [Community 58](Community_58.md) (2 shared connections)
+- [Community 152](Community_152.md) (2 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_server_media.py`
-- `tools/make_gemdos_irq_test.py`
-- `tools/make_mfp_iack_probe.py`
-- `tools/make_net_test.py`
-- `tools/make_netusbee_test.py`
-- `tools/make_reloc_probe.py`
-- `tools/make_usatan_hd.py`
-- `tools/make_usatan_test.py`
+- `extern/moira/Moira/FPU/FPU.h`
+- `extern/moira/Moira/FPU/FpuEnv.cpp`
+- `extern/moira/Moira/FPU/FpuEnv.h`
+- `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- `extern/moira/Moira/FPU/FpuFormats.h`
 
 ## Audit Trail
 
-- EXTRACTED: 196 (95%)
-- INFERRED: 11 (5%)
+- EXTRACTED: 206 (84%)
+- INFERRED: 38 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

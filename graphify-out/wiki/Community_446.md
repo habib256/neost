@@ -1,26 +1,36 @@
 # Community 446
 
-> 4 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **WatchKind** (4 connections) — `src/core/Cpu68k.hpp`
-- **WatchRead** (1 connections) — `src/core/Cpu68k.hpp`
-- **WatchReadWrite** (1 connections) — `src/core/Cpu68k.hpp`
-- **WatchWrite** (1 connections) — `src/core/Cpu68k.hpp`
+- **Rig** (15 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.at()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.send()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.status()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **k** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **m** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **s** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 142](Community_142.md) (4 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `tests/ikbd_cpu_serial_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 15 (83%)
+- INFERRED: 3 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

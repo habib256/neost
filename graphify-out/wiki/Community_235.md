@@ -1,45 +1,44 @@
 # Community 235
 
-> 19 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **Rig** (20 connections) — `tests/ipf_image_logic.cpp`
-- **.reg()** (5 connections) — `tests/ipf_image_logic.cpp`
-- **.readSector()** (5 connections) — `tests/ipf_image_logic.cpp`
-- **.mode()** (4 connections) — `tests/ipf_image_logic.cpp`
-- **.data()** (4 connections) — `tests/ipf_image_logic.cpp`
-- **.finish()** (4 connections) — `tests/ipf_image_logic.cpp`
-- **.irq()** (3 connections) — `tests/ipf_image_logic.cpp`
-- **.select()** (2 connections) — `tests/ipf_image_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/ipf_image_logic.cpp`
-- **fdc** (1 connections) — `tests/ipf_image_logic.cpp`
-- **live** (1 connections) — `tests/ipf_image_logic.cpp`
-- **mfp** (1 connections) — `tests/ipf_image_logic.cpp`
-- **psg** (1 connections) — `tests/ipf_image_logic.cpp`
-- **sched** (1 connections) — `tests/ipf_image_logic.cpp`
+- **Stats** (23 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **map** (1 connections)
+- **classes** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **cycleMatch** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devCrbRearm** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devIllegalCycles** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devOriOmr** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devShfd** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devSsiNormalFs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **hostEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **insns** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **interrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **longInterrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **mismatchClasses** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **mismatching** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **runs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **ssiEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedMode1** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedSwiWaitStop** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedUndefined** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stuck** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 
 ## Relationships
 
-- [Community 98](Community_98.md) (4 shared connections)
-- [Community 142](Community_142.md) (3 shared connections)
-- [Community 78](Community_78.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 289](Community_289.md) (2 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ipf_image_logic.cpp`
+- `tools/dsp_lockstep/dsp_lockstep.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (76%)
-- INFERRED: 8 (24%)
+- EXTRACTED: 23 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

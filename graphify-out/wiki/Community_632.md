@@ -1,6 +1,6 @@
 # Community 632
 
-> 27 nodes
+> 26 nodes
 
 ## Key Concepts
 
@@ -9,12 +9,11 @@
 - **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
 - **Démos Falcon et TT (2026-12-04)** (4 connections) — `docs/CASE_STUDIES.md`
 - **TOS 2.06 : la VBL écrase le contexte sur la pile temporaire (2026-11-04)** (4 connections) — `docs/CASE_STUDIES.md`
+- **.earliestEligible()** (3 connections) — `src/io/Mfp.hpp`
 - **.stepInstruction()** (2 connections) — `src/core/Machine.hpp`
 - **.iack()** (2 connections) — `src/io/Mfp.hpp`
-- **Cubase Lite « figé » au chargement d'un morceau : le câble MIDI de bouclage (2026-08-21)** (2 connections) — `docs/CASE_STUDIES.md`
-- **Punish Your Machine : ST Connexion sauve le MFP par impulsions de Timer A (2026-12-05)** (2 connections) — `docs/CASE_STUDIES.md`
+- **Fuzion CD Menus 77, 78, 84 : la priorité fixe du MFP suffit (2026-11-10)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Switchblade : une VBL du TOS acquitte le READ TRACK du chargeur (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
-- **Systematic Error : le masque Microwire écrit en plein décalage (2026-11-11)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Vroom sous TOS 2.06 : la VBL désélectionne le lecteur pendant le chargement (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Autre échec : une interruption audio relance le timer arrêté** (1 connections) — `docs/CASE_STUDIES.md`
 - **Contre-épreuve des phases audio** (1 connections) — `docs/CASE_STUDIES.md`
@@ -29,22 +28,23 @@
 - **Obnoxious : la démo programme son Timer D sans l'arrêter (2026-12-05, lot fin)** (1 connections) — `docs/CASE_STUDIES.md`
 - **Premiers parcours souris : Bubble Ghost et Lemmings (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
 - **shforstv : flash après Espace en STF (2026-11-15)** (1 connections) — `docs/CASE_STUDIES.md`
-- *... and 2 more nodes in this community*
+- **shforstv : ligne suivante invalidée** (1 connections) — `docs/CASE_STUDIES.md`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
 - [Community 6](Community_6.md) (4 shared connections)
+- [Community 39](Community_39.md) (3 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
-- [Community 159](Community_159.md) (2 shared connections)
-- [Community 111](Community_111.md) (1 shared connections)
-- [Community 212](Community_212.md) (1 shared connections)
+- [Community 408](Community_408.md) (2 shared connections)
+- [Community 506](Community_506.md) (1 shared connections)
 - [Community 254](Community_254.md) (1 shared connections)
 - [Community 200](Community_200.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 360](Community_360.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
-- [Community 396](Community_396.md) (1 shared connections)
-- [Community 281](Community_281.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 29 (55%)
-- INFERRED: 24 (45%)
+- EXTRACTED: 30 (57%)
+- INFERRED: 23 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

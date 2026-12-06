@@ -1,37 +1,47 @@
 # Community 241
 
-> 14 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **Rig** (16 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **.cr()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **.send()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **.count()** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **pair** (1 connections)
+- **CompDiskCatalog** (23 connections) — `src/io/CompDisks.hpp`
+- **CompDiskInfo** (8 connections) — `src/io/CompDisks.hpp`
+- **.size()** (5 connections) — `src/io/CompDisks.hpp`
+- **Key** (4 connections) — `src/io/CompDisks.hpp`
+- **string** (3 connections)
+- **size_t** (2 connections)
 - **vector** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **got** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **k** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **m** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **s** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **unordered_map** (1 connections)
+- **byNormalizedStem_** (1 connections) — `src/io/CompDisks.hpp`
+- **byNumber_** (1 connections) — `src/io/CompDisks.hpp`
+- **byStem_** (1 connections) — `src/io/CompDisks.hpp`
+- **entries_** (1 connections) — `src/io/CompDisks.hpp`
+- **fileKeys_** (1 connections) — `src/io/CompDisks.hpp`
+- **letters** (1 connections) — `src/io/CompDisks.hpp`
+- **number** (1 connections) — `src/io/CompDisks.hpp`
+- **lgdByPath_** (1 connections) — `src/io/CompDisks.hpp`
+- **teamKeys_** (1 connections) — `src/io/CompDisks.hpp`
+- **games** (1 connections) — `src/io/CompDisks.hpp`
+- **name** (1 connections) — `src/io/CompDisks.hpp`
+- **team** (1 connections) — `src/io/CompDisks.hpp`
 
 ## Relationships
 
-- [Community 142](Community_142.md) (4 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 303](Community_303.md) (7 shared connections)
+- [Community 129](Community_129.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 11](Community_11.md) (1 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_sci_framing_logic.cpp`
+- `src/io/CompDisks.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (89%)
-- INFERRED: 2 (11%)
+- EXTRACTED: 35 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,24 +1,25 @@
 # Community 607
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **ScrollWrite** (3 connections) — `src/core/Shifter.hpp`
-- **count** (1 connections) — `src/core/Shifter.hpp`
-- **frameCycle** (1 connections) — `src/core/Shifter.hpp`
+- **Checks** (4 connections) — `tests/fdc_live_media_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **count** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_live_media_logic.cpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `tests/fdc_live_media_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -13,3 +13,7 @@ les jeux qu'elle contient (`Games`) et la clé de sa capture de menu (`Screensho
 
 Lu par `src/io/CompDisks.cpp` (2026-11-11) : la page Floppy et la borne affichent l'équipe, le numéro
 et les jeux d'une disquette reconnue. Embarqué dans les paquets avec sa licence.
+
+Au démarrage, NeoST lit aussi `disks/LGD/index.tsv` s'il existe. Pour une image LGD
+sans correspondance dans le catalogue, il reprend les titres ou les noms de
+programmes de la ligne qui correspond à son chemin relatif dans la collection.

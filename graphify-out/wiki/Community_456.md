@@ -1,31 +1,44 @@
 # Community 456
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **build()** (10 connections) — `tools/make_selftest_cart.py`
-- **raw()** (3 connections) — `tools/make_selftest_cart.py`
-- **stritem()** (3 connections) — `tools/make_selftest_cart.py`
-- **lbl()** (2 connections) — `tools/make_selftest_cart.py`
-- **raw32()** (2 connections) — `tools/make_selftest_cart.py`
-- **br()** (1 connections) — `tools/make_selftest_cart.py`
-- **imm_addr()** (1 connections) — `tools/make_selftest_cart.py`
-- **vec()** (1 connections) — `tools/make_selftest_cart.py`
+- **App::modemApply()** (13 connections) — `src/gui/App.cpp`
+- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
+- **makeMfpModemPort()** (6 connections) — `src/net/HayesModem.cpp`
+- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
+- **Mfp** (3 connections)
+- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
+- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
+- **unique_ptr** (2 connections)
+- **lines_** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
+- [Community 100](Community_100.md) (5 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 150](Community_150.md) (2 shared connections)
+- [Community 175](Community_175.md) (2 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 495](Community_495.md) (2 shared connections)
+- [Community 56](Community_56.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_selftest_cart.py`
+- `src/gui/App.cpp`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 20 (57%)
+- INFERRED: 15 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

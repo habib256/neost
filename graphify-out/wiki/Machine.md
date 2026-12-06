@@ -1,6 +1,6 @@
 # Machine
 
-> God node · 335 connections · `src/core/Machine.hpp`
+> God node · 340 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
@@ -38,8 +38,8 @@
 ### method
 - .serializeState() `EXTRACTED`
 - .hardReset() `EXTRACTED`
-- .reset() `EXTRACTED`
 - .reconfigure() `EXTRACTED`
+- .reset() `EXTRACTED`
 - Machine::installSchedulerCallbacks() `EXTRACTED`
 - .machineType() `EXTRACTED`
 - .restartLostSession_() `EXTRACTED`
@@ -79,7 +79,7 @@
 - testTtCiin() `INFERRED`
 - testFalconFieaCache() `INFERRED`
 - testFalconFullFormatCache() `INFERRED`
-- *…and 42 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 47 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

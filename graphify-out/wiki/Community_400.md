@@ -1,31 +1,38 @@
 # Community 400
 
-> 6 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
-- **retro_load_game_special()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **data** (1 connections) — `src/libretro/libretro.h`
-- **meta** (1 connections) — `src/libretro/libretro.h`
-- **path** (1 connections) — `src/libretro/libretro.h`
-- **size** (1 connections) — `src/libretro/libretro.h`
+- **run_server_equiv.py** (14 connections) — `tools/run_server_equiv.py`
+- **main()** (6 connections) — `tools/run_server_equiv.py`
+- **EmulatorFailed** (5 connections) — `tools/run_server_equiv.py`
+- **run_bin()** (5 connections) — `tools/run_server_equiv.py`
+- **run_cli()** (5 connections) — `tools/run_server_equiv.py`
+- **run_server()** (4 connections) — `tools/run_server_equiv.py`
+- **check()** (2 connections) — `tools/run_server_equiv.py`
+- **md5()** (2 connections) — `tools/run_server_equiv.py`
+- **Exception** (1 connections)
+- **Session serveur : rend la liste des réponses.** (1 connections) — `tools/run_server_equiv.py`
+- **Le binaire est sorti ≠ 0 : le message du binaire DOIT remonter, sinon le…** (1 connections) — `tools/run_server_equiv.py`
+- **Boucle --frames : la référence.** (1 connections) — `tools/run_server_equiv.py`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
-- [Community 480](Community_480.md) (1 shared connections)
-- [Community 571](Community_571.md) (1 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 191](Community_191.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
-- `src/libretro/neost_libretro.cpp`
+- `tools/run_server_equiv.py`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 27 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

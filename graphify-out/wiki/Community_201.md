@@ -1,44 +1,52 @@
 # Community 201
 
-> 16 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **ArchiveDisks.cpp** (22 connections) — `src/util/ArchiveDisks.cpp`
-- **unpackFloppies()** (17 connections) — `src/util/ArchiveDisks.cpp`
-- **string** (8 connections)
-- **cacheGroup()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **extOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **lowerOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **unpackedFloppies()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **cachedUnpackDir()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **isMacMetadata()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **readAll()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **writeIfAbsent()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **vector** (4 connections)
-- **isArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
-- **isFloppyArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
-- **path** (3 connections)
-- **uintmax_t** (1 connections)
+- **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **.isValidExtMMU()** (11 connections) — `extern/moira/Moira/Moira.h`
+- **MmuReg** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **Moira::execPMove()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPTest()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::isValidExtMMU()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **.mmuFC()** (4 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::execPFlush()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPLoad()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPFlush40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPFlusha()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPTest40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::mmuFC()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::translate()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **isExecutablePMove()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPGen()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::isValidMovecReg()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **CRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **MMUSR** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **SRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **TC** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **TT0** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **TT1** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **Mode** (1 connections)
 
 ## Relationships
 
-- [Community 93](Community_93.md) (5 shared connections)
-- [Community 223](Community_223.md) (5 shared connections)
-- [Community 206](Community_206.md) (4 shared connections)
-- [Community 228](Community_228.md) (3 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 180](Community_180.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 2](Community_2.md) (19 shared connections)
+- [Community 112](Community_112.md) (4 shared connections)
+- [Community 284](Community_284.md) (3 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 0](Community_0.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/ArchiveDisks.cpp`
+- `extern/moira/Moira/MMU/MMU030.h`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraExecMMU_cpp.h`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (83%)
-- INFERRED: 10 (17%)
+- EXTRACTED: 43 (73%)
+- INFERRED: 16 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

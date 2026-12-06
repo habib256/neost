@@ -1,36 +1,30 @@
 # Community 486
 
-> 11 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **KeyZone** (14 connections) — `src/audio/MidiZones.hpp`
-- **formatZones()** (5 connections) — `src/audio/MidiZones.hpp`
-- **parseZones()** (5 connections) — `src/audio/MidiZones.hpp`
-- **routeVoice()** (3 connections) — `src/audio/MidiZones.hpp`
-- **vector** (3 connections)
-- **string** (2 connections)
-- **.operator==()** (1 connections) — `src/audio/MidiZones.hpp`
-- **channel** (1 connections) — `src/audio/MidiZones.hpp`
-- **hi** (1 connections) — `src/audio/MidiZones.hpp`
-- **lo** (1 connections) — `src/audio/MidiZones.hpp`
-- **transpose** (1 connections) — `src/audio/MidiZones.hpp`
+- **Key** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **name** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **sc** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **sticky** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **x0** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **x1** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **y0** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **y1** (1 connections) — `src/gui/KeyboardWindow.cpp`
 
 ## Relationships
 
-- [Community 129](Community_129.md) (4 shared connections)
-- [Community 220](Community_220.md) (3 shared connections)
-- [Community 46](Community_46.md) (3 shared connections)
-- [Community 485](Community_485.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiZones.hpp`
+- `src/gui/KeyboardWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (92%)
-- INFERRED: 2 (8%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,61 +1,38 @@
 # Community 422
 
-> 25 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **FpuFormats** (15 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **MFloat80.cpp** (11 connections) — `extern/moira/Moira/FPU/MFloat80.cpp`
-- **FloatFlags** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **bit** (9 connections)
-- **.fromInt()** (8 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **.exponent()** (8 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **FpuEnv.h** (8 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.fromExtended()** (6 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **.toLongDouble()** (5 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **MFloat80.h** (5 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **.fromInteger()** (4 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **FpuFormats.h** (4 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **.str()** (3 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **string** (1 connections)
-- **ALL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **DIV_BY_ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **INEXACT** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **OVFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **SIG_NAN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **UNFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **sizeOfDouble** (1 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **sizeOfExtended** (1 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **sizeOfPacked** (1 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **sizeOfSingle** (1 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
+- **.send()** (3 connections) — `tests/selftest_logic.cpp`
+- **.run()** (3 connections) — `tests/selftest_logic.cpp`
+- **Ikbd** (3 connections)
+- **Mfp** (3 connections)
+- **.drain()** (2 connections) — `tests/selftest_logic.cpp`
+- **initializer_list** (2 connections)
+- **.IkbdRig()** (1 connections) — `tests/selftest_logic.cpp`
+- **ikbd** (1 connections) — `tests/selftest_logic.cpp`
+- **mfp** (1 connections) — `tests/selftest_logic.cpp`
+- **sched** (1 connections) — `tests/selftest_logic.cpp`
 
 ## Relationships
 
-- [Community 63](Community_63.md) (15 shared connections)
-- [Community 64](Community_64.md) (9 shared connections)
-- [Community 136](Community_136.md) (8 shared connections)
-- [Community 202](Community_202.md) (8 shared connections)
-- [Community 2](Community_2.md) (3 shared connections)
-- [Community 16](Community_16.md) (3 shared connections)
-- [Community 57](Community_57.md) (2 shared connections)
-- [Community 223](Community_223.md) (2 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 166](Community_166.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
+- [Community 46](Community_46.md) (4 shared connections)
+- [Community 158](Community_158.md) (1 shared connections)
+- [Community 288](Community_288.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 334](Community_334.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FpuEnv.h`
-- `extern/moira/Moira/FPU/FpuFormats.h`
-- `extern/moira/Moira/FPU/MFloat80.cpp`
-- `extern/moira/Moira/FPU/MFloat80.h`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 75 (91%)
-- INFERRED: 7 (9%)
+- EXTRACTED: 20 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

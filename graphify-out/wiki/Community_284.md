@@ -1,6 +1,6 @@
 # Community 284
 
-> 160 nodes
+> 168 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **.test()** (6 connections) — `extern/moira/Moira/MMU/MMU030.h`
 - **.peek()** (6 connections) — `extern/moira/Moira/MMU/MMU040.h`
 - **.translate()** (6 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- *... and 135 more nodes in this community*
+- *... and 143 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (48 shared connections)
-- [Community 16](Community_16.md) (21 shared connections)
-- [Community 9](Community_9.md) (9 shared connections)
-- [Community 166](Community_166.md) (8 shared connections)
+- [Community 2](Community_2.md) (47 shared connections)
+- [Community 16](Community_16.md) (16 shared connections)
+- [Community 9](Community_9.md) (10 shared connections)
+- [Community 134](Community_134.md) (8 shared connections)
+- [Community 32](Community_32.md) (8 shared connections)
 - [Community 34](Community_34.md) (7 shared connections)
-- [Community 134](Community_134.md) (7 shared connections)
-- [Community 32](Community_32.md) (6 shared connections)
-- [Community 391](Community_391.md) (4 shared connections)
+- [Community 391](Community_391.md) (6 shared connections)
+- [Community 183](Community_183.md) (5 shared connections)
+- [Community 166](Community_166.md) (5 shared connections)
 - [Community 57](Community_57.md) (4 shared connections)
-- [Community 164](Community_164.md) (4 shared connections)
-- [Community 112](Community_112.md) (3 shared connections)
-- [Community 64](Community_64.md) (3 shared connections)
+- [Community 186](Community_186.md) (3 shared connections)
+- [Community 201](Community_201.md) (3 shared connections)
 
 ## Source Files
 
@@ -54,15 +54,18 @@
 - `extern/moira/Moira/MMU/MMU040.cpp`
 - `extern/moira/Moira/MMU/MMU040.h`
 - `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraALU_cpp.h`
-- `extern/moira/Moira/MoiraExceptions_cpp.h`
+- `extern/moira/Moira/MoiraDataflow_cpp.h`
+- `extern/moira/Moira/MoiraMacros.h`
 - `extern/moira/Moira/MoiraTypes.h`
 - `extern/moira/Moira/StrWriter.h`
+- `extern/moira/NEOST_VENDOR.md`
+- `src/core/Cpu68k.cpp`
+- `tools/moira_bare_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 378 (89%)
-- INFERRED: 45 (11%)
+- EXTRACTED: 387 (88%)
+- INFERRED: 52 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

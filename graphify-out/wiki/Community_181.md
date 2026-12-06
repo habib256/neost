@@ -1,6 +1,6 @@
 # Community 181
 
-> 52 nodes
+> 51 nodes
 
 ## Key Concepts
 
@@ -8,15 +8,14 @@
 - **main()** (11 connections) — `tests/midi_ring_logic.cpp`
 - **Stats** (7 connections) — `src/net/MidiRing.hpp`
 - **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
-- **App::midiInApply()** (7 connections) — `src/gui/App.cpp`
 - **.ingest()** (6 connections) — `src/net/MidiRing.hpp`
 - **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
 - **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
 - **.encode()** (5 connections) — `src/net/MidiRing.hpp`
 - **.tryPop()** (5 connections) — `src/net/MidiRing.hpp`
+- **App::midiRingApply()** (5 connections) — `src/gui/App.cpp`
 - **.flush()** (4 connections) — `src/net/MidiRing.hpp`
 - **.poll()** (4 connections) — `src/net/MidiRing.hpp`
-- **.isOpen()** (4 connections) — `src/audio/MidiInHost.hpp`
 - **.open()** (3 connections) — `src/net/MidiRing.hpp`
 - **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
 - **rtrace()** (3 connections) — `src/net/MidiRing.cpp`
@@ -29,26 +28,25 @@
 - **.ok()** (1 connections) — `src/net/MidiRing.hpp`
 - **vector** (1 connections)
 - **deque** (1 connections)
-- *... and 27 more nodes in this community*
+- **string** (1 connections)
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 48](Community_48.md) (9 shared connections)
-- [Community 69](Community_69.md) (6 shared connections)
-- [Community 214](Community_214.md) (3 shared connections)
+- [Community 291](Community_291.md) (9 shared connections)
+- [Community 175](Community_175.md) (5 shared connections)
+- [Community 228](Community_228.md) (3 shared connections)
+- [Community 38](Community_38.md) (3 shared connections)
+- [Community 25](Community_25.md) (3 shared connections)
 - [Community 452](Community_452.md) (3 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 118](Community_118.md) (2 shared connections)
-- [Community 220](Community_220.md) (2 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 140](Community_140.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiInHost.hpp`
 - `src/gui/App.cpp`
 - `src/net/MidiRing.cpp`
 - `src/net/MidiRing.hpp`
@@ -56,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 72 (72%)
-- INFERRED: 28 (28%)
+- EXTRACTED: 71 (75%)
+- INFERRED: 24 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

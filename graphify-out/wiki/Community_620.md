@@ -1,31 +1,29 @@
 # Community 620
 
-> 9 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Domain** (10 connections) — `src/core/Crossbar.hpp`
-- **clock** (1 connections) — `src/core/Crossbar.hpp`
-- **den** (1 connections) — `src/core/Crossbar.hpp`
-- **epoch** (1 connections) — `src/core/Crossbar.hpp`
-- **n** (1 connections) — `src/core/Crossbar.hpp`
-- **num** (1 connections) — `src/core/Crossbar.hpp`
-- **slot** (1 connections) — `src/core/Crossbar.hpp`
-- **ticks** (1 connections) — `src/core/Crossbar.hpp`
-- **words** (1 connections) — `src/core/Crossbar.hpp`
+- **assemble()** (7 connections) — `tools/run_falcon_dsp.py`
+- **emit()** (3 connections) — `tools/run_falcon_dsp.py`
+- **pcrel()** (3 connections) — `tools/run_falcon_dsp.py`
+- **xbios()** (2 connections) — `tools/run_falcon_dsp.py`
+- **Texte du PRG (mots 68000), adresses PC-relatives résolues ici.** (1 connections) — `tools/run_falcon_dsp.py`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
+- [Community 160](Community_160.md) (2 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `tools/run_falcon_dsp.py`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

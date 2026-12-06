@@ -1,15 +1,10 @@
 # Community 166
 
-> 109 nodes
+> 70 nodes
 
 ## Key Concepts
 
 - **MoiraDataflow_cpp.h** (69 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **MoiraALU_cpp.h** (42 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **i64** (27 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **NBIT()** (18 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **ZERO()** (16 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **CLIP()** (15 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
 - **.getFC()** (14 connections) — `extern/moira/Moira/Moira.h`
 - **.addrMask()** (12 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::readInstr()** (12 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
@@ -20,38 +15,42 @@
 - **willAccessBus()** (9 connections) — `extern/moira/Moira/MoiraInterface.h`
 - **portSize()** (9 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **Moira::makeFrame()** (8 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **Moira::shift()** (8 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
 - **.setFC()** (7 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::completeBusError()** (7 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **Moira::execBitFieldEa()** (7 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::addsub()** (6 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::execMoveDisp()** (6 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
 - **Moira::write()** (6 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **.didReachWatchpoint()** (6 connections) — `src/core/Cpu68k.cpp`
 - **didAccessBus()** (6 connections) — `extern/moira/Moira/MoiraInterface.h`
-- *... and 84 more nodes in this community*
+- **Mode** (6 connections)
+- **i8** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Moira::read()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **Moira::writeLongSplit()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **Moira::writeOp()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **WRITE()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **.translate()** (4 connections) — `extern/moira/Moira/Moira.h`
+- **.getIRD()** (4 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::completesDataCycle()** (4 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- *... and 45 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (79 shared connections)
-- [Community 112](Community_112.md) (16 shared connections)
-- [Community 16](Community_16.md) (14 shared connections)
-- [Community 34](Community_34.md) (14 shared connections)
-- [Community 136](Community_136.md) (11 shared connections)
-- [Community 57](Community_57.md) (10 shared connections)
-- [Community 9](Community_9.md) (8 shared connections)
-- [Community 64](Community_64.md) (8 shared connections)
-- [Community 284](Community_284.md) (8 shared connections)
-- [Community 391](Community_391.md) (7 shared connections)
+- [Community 2](Community_2.md) (50 shared connections)
+- [Community 34](Community_34.md) (15 shared connections)
+- [Community 152](Community_152.md) (8 shared connections)
+- [Community 112](Community_112.md) (8 shared connections)
+- [Community 57](Community_57.md) (7 shared connections)
+- [Community 16](Community_16.md) (6 shared connections)
+- [Community 391](Community_391.md) (5 shared connections)
 - [Community 32](Community_32.md) (5 shared connections)
-- [Community 58](Community_58.md) (4 shared connections)
+- [Community 9](Community_9.md) (5 shared connections)
+- [Community 284](Community_284.md) (5 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 299](Community_299.md) (1 shared connections)
 
 ## Source Files
 
 - `extern/moira/Moira/Moira.h`
 - `extern/moira/Moira/MoiraALU_cpp.h`
 - `extern/moira/Moira/MoiraDataflow_cpp.h`
-- `extern/moira/Moira/MoiraExec_cpp.h`
 - `extern/moira/Moira/MoiraInterface.h`
 - `extern/moira/Moira/MoiraTypes.h`
 - `extern/moira/NEOST_VENDOR.md`
@@ -59,8 +58,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 292 (74%)
-- INFERRED: 102 (26%)
+- EXTRACTED: 149 (63%)
+- INFERRED: 88 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

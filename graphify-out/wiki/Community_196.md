@@ -1,49 +1,48 @@
 # Community 196
 
-> 15 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **retro_run()** (21 connections) — `src/libretro/neost_libretro.cpp`
-- **Machine** (21 connections)
-- **hasBatteryNvram()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **presentAudio()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **applyCheats()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **ttNvramAttach()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **ttNvramFromMachine()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **Cœur libretro** (4 connections) — `TODO.md`
-- **bootPhase()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **drainAudio()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_memory_data()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **ttNvramToMachine()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **updateDriveLeds()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **presentMidi()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_memory_size()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **Rig** (23 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **live** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
 
 ## Relationships
 
-- [Community 571](Community_571.md) (17 shared connections)
-- [Community 480](Community_480.md) (9 shared connections)
-- [Community 248](Community_248.md) (5 shared connections)
-- [Community 214](Community_214.md) (3 shared connections)
-- [Community 69](Community_69.md) (2 shared connections)
-- [Community 442](Community_442.md) (2 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 380](Community_380.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
+- [Community 98](Community_98.md) (5 shared connections)
+- [Community 142](Community_142.md) (3 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 185](Community_185.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `src/libretro/neost_libretro.cpp`
+- `tests/fdc_track_id_location_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 57 (86%)
-- INFERRED: 9 (14%)
+- EXTRACTED: 30 (77%)
+- INFERRED: 9 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

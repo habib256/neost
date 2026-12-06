@@ -7,10 +7,12 @@
 #include "core/Machine.hpp"
 
 #include <algorithm>
+#include <cctype>
 #include <cstdio>
 #include <cstring>
 #include <filesystem>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "imgui.h"
@@ -26,6 +28,34 @@ namespace fs = std::filesystem;
 // resynchronise » — mais ils y étaient dans un namespace ANONYME, donc à liaison
 // interne, et plus personne ne les touchait ailleurs. Ils suivent donc leurs pages.
 char g_gdBuf[512] = {0}, g_hdBuf[512] = {0};
+
+namespace {
+
+std::string floppySearchKey(std::string text) {
+    for (char& ch : text) ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+    return text;
+}
+
+// Le catalogue sépare les titres par « , ». Utiliser les séparateurs autour de
+// la correspondance garde aussi une recherche qui contient elle-même une virgule.
+std::string matchingFloppyGames(const std::string& games, const std::string& query) {
+    const std::string key = floppySearchKey(games);
+    std::string matches;
+    for (std::size_t next = 0;;) {
+        const auto hit = key.find(query, next);
+        if (hit == std::string::npos) break;
+        const auto before = hit == 0 ? std::string::npos : games.rfind(", ", hit - 1);
+        const auto start = before == std::string::npos ? 0 : before + 2;
+        const auto end = games.find(", ", hit + query.size());
+        if (!matches.empty()) matches += ", ";
+        matches.append(games, start, end == std::string::npos ? end : end - start);
+        if (end == std::string::npos) break;
+        next = end + 2;
+    }
+    return matches;
+}
+
+}  // namespace
 
 void drawFloppyPage(const std::string& disksDir,
                     const std::string& mountedA, const std::string& mountedB,
@@ -66,18 +96,43 @@ void drawFloppyPage(const std::string& disksDir,
     // 0,9 trame/s sur une ludothèque de 3000 images, la fenêtre étant ouverte par défaut.
     // Le chemin relatif est ici purement lexical : lexically_relative() ne touche pas le
     // disque. On calcule la clé UNE fois par image (décorer-trier-dévorer).
-    struct Entry { std::string path, rel, key; };
+    struct Entry {
+        std::string path, rel, key;
+        const neost::CompDiskInfo* compilation;
+    };
+    struct Result {
+        std::size_t index;
+        std::string games;
+    };
     static std::vector<Entry> cache;
+    static std::vector<Result> results;
     static std::string  cacheDir;
+    static std::string  cachedArchiveRoot;
+    static const neost::CompDiskCatalog* cachedCatalog = nullptr;
     static double       cacheTime = -1.0;
+    static char         search[256] = {};
     const double now = ImGui::GetTime();
-    bool refresh = (cacheDir != disksDir) || cacheTime < 0.0 || (now - cacheTime) > 2.0;
-    if (ImGui::SmallButton("Refresh")) refresh = true;
+    bool refresh = cacheDir != disksDir || cachedArchiveRoot != archiveCache
+        || cachedCatalog != catalog || cacheTime < 0.0 || (now - cacheTime) > 2.0;
+
+    const auto& style = ImGui::GetStyle();
+    const float clearWidth = ImGui::CalcTextSize("Clear").x + 2 * style.FramePadding.x;
+    ImGui::SetNextItemWidth(std::max(1.0f, ImGui::GetContentRegionAvail().x - clearWidth - style.ItemSpacing.x));
+    bool searchChanged = ImGui::InputTextWithHint("##floppySearch", "Search games, compilations or files",
+                                                 search, sizeof search, ImGuiInputTextFlags_EscapeClearsAll);
     ImGui::SameLine();
-    ImGui::TextDisabled("(%zu images)", cache.size());
+    ImGui::BeginDisabled(search[0] == '\0');
+    if (ImGui::Button("Clear")) {
+        search[0] = '\0';
+        searchChanged = true;
+    }
+    ImGui::EndDisabled();
+    if (ImGui::SmallButton("Refresh")) refresh = true;
     if (refresh) {
         cache.clear();
         cacheDir  = disksDir;
+        cachedArchiveRoot = archiveCache;
+        cachedCatalog = catalog;
         cacheTime = now;
         // Itération manuelle : le range-for lancerait filesystem_error sur un
         // sous-dossier/symlink illisible.
@@ -88,26 +143,28 @@ void drawFloppyPage(const std::string& disksDir,
             if (e.is_regular_file(ec2)) {
                 std::string ext = e.path().extension().string();
                 for (auto& ch : ext) ch = (char)std::tolower((unsigned char)ch);
-                auto add = [&](const std::string& path, std::string rel) {
-                    Entry en;
-                    en.path = path;
-                    en.rel  = std::move(rel);
-                    en.key  = en.rel;
-                    for (auto& ch : en.key) ch = (char)std::tolower((unsigned char)ch);
-                    cache.push_back(std::move(en));
+                auto add = [&](const std::string& path, std::string rel, const neost::CompDiskInfo* info) {
+                    std::string key = floppySearchKey(rel);
+                    cache.push_back({path, std::move(rel), std::move(key), info});
                 };
+                const std::string path = e.path().string();
                 const std::string rel = e.path().lexically_relative(base).generic_string();
                 if (ext == ".st" || ext == ".msa" || ext == ".dim" || ext == ".stx" || ext == ".ipf") {
-                    add(e.path().string(), rel);
-                } else if (!archiveCache.empty() && neost::archive::isFloppyArchiveName(e.path().string())) {
+                    add(path, rel, catalog ? catalog->find(path) : nullptr);
+                } else if (!archiveCache.empty() && neost::archive::isFloppyArchiveName(path)) {
                     // Archive : ses disquettes une fois extraites (« Jeu.zip > DISK2.ST »,
                     // chacune montable dans l'un ou l'autre lecteur), sinon l'archive
                     // elle-même, que le montage extrait.
-                    const std::string dir = neost::archive::cachedUnpackDir(e.path().string(), archiveCache);
+                    const std::string dir = neost::archive::cachedUnpackDir(path, archiveCache);
                     const std::vector<std::string> disks = neost::archive::unpackedFloppies(dir);
-                    for (const std::string& d : disks)
-                        add(d, rel + " > " + fs::path(d).lexically_relative(dir).generic_string());
-                    if (disks.empty()) add(e.path().string(), rel);
+                    const auto* archiveInfo = catalog ? catalog->find(ext == ".gz" ? e.path().stem().string() : path)
+                                                      : nullptr;
+                    if (disks.empty()) add(path, rel, archiveInfo);
+                    for (const std::string& d : disks) {
+                        const auto* info = catalog ? catalog->find(d) : nullptr;
+                        if (!info && disks.size() == 1) info = archiveInfo;
+                        add(d, rel + " > " + fs::path(d).lexically_relative(dir).generic_string(), info);
+                    }
                 }
             }
             dit.increment(ec);
@@ -117,7 +174,41 @@ void drawFloppyPage(const std::string& disksDir,
                   [](const Entry& a, const Entry& b) { return a.key < b.key; });
     }
 
-    for (const auto& en : cache) {
+    std::string_view term(search);
+    const auto first = term.find_first_not_of(" \t");
+    const bool searching = first != std::string_view::npos;
+    if (refresh || searchChanged) {
+        results.clear();
+        const std::string query = searching
+            ? floppySearchKey(std::string(term.substr(first, term.find_last_not_of(" \t") - first + 1)))
+            : std::string();
+        for (std::size_t i = 0; i < cache.size(); ++i) {
+            const auto& entry = cache[i];
+            std::string games;
+            if (searching && entry.compilation) games = matchingFloppyGames(entry.compilation->games, query);
+            if (searching && games.empty() && entry.key.find(query) == std::string::npos) {
+                const auto* info = entry.compilation;
+                if (!info || (floppySearchKey(info->name).find(query) == std::string::npos
+                           && floppySearchKey(info->team).find(query) == std::string::npos)) continue;
+            }
+            results.push_back({i, std::move(games)});
+        }
+        if (searching) {
+            // Les titres de jeux passent devant les correspondances de noms de
+            // fichiers. Chaque groupe conserve l'ordre des chemins.
+            std::stable_partition(results.begin(), results.end(), [](const Result& r) { return !r.games.empty(); });
+        }
+    }
+    ImGui::SameLine();
+    if (searching) ImGui::TextDisabled("(%zu of %zu images)", results.size(), cache.size());
+    else           ImGui::TextDisabled("(%zu images)", cache.size());
+    if (results.empty()) {
+        ImGui::TextDisabled("%s", searching ? "No matching images in this folder." : "No floppy images found.");
+        return;
+    }
+
+    auto drawImage = [&](const Result& result) {
+        const auto& en = cache[result.index];
         ImGui::PushID(en.path.c_str());
         // Chemin COMPLET et non nom de fichier : le scan est récursif, et deux
         // dumps homonymes dans deux sous-dossiers (« Xenon/DISK1.ST », « Gods/
@@ -143,18 +234,37 @@ void drawFloppyPage(const std::string& disksDir,
         else if (inA) otherDriveButton("B", "A");
         else if (ImGui::SmallButton("B")) reqMountB = en.path;
         ImGui::SameLine();
-        ImGui::TextUnformatted(en.rel.c_str());        // affiché (montre le dossier)
-        // Disquette de compilation reconnue (data/compdisks) : équipe et numéro en clair,
-        // jeux en info-bulle.
-        if (const neost::CompDiskInfo* cd = catalog ? catalog->find(en.path) : nullptr) {
-            const bool hov = ImGui::IsItemHovered();
-            ImGui::SameLine();
-            ImGui::TextDisabled("%s", cd->name.c_str());
-            if ((hov || ImGui::IsItemHovered()) && !cd->games.empty())
-                ImGui::SetTooltip("%s\n%s", cd->name.c_str(), cd->games.c_str());
+        // Les titres trouvés restent visibles à gauche même si le chemin est long.
+        std::string label = en.rel;
+        if (const auto* info = en.compilation) {
+            if (searching) label = info->name + "  |  " + label;
+            else           label += "  |  " + info->name;
+            if (!result.games.empty()) label = result.games + "  |  " + label;
+        }
+        ImGui::TextUnformatted(label.c_str());
+        if (ImGui::IsItemHovered() && ImGui::BeginTooltip()) {
+            ImGui::PushTextWrapPos(ImGui::GetFontSize() * 36.0f);
+            ImGui::TextUnformatted(en.rel.c_str());
+            if (const auto* info = en.compilation) {
+                ImGui::TextUnformatted(info->name.c_str());
+                ImGui::TextUnformatted(info->games.c_str());
+            }
+            ImGui::PopTextWrapPos();
+            ImGui::EndTooltip();
         }
         ImGui::PopID();
+    };
+
+    if (searchChanged) ImGui::SetNextWindowScroll(ImVec2(0, 0));
+    if (ImGui::BeginChild("FloppyImages", ImVec2(0, 0), 0, ImGuiWindowFlags_HorizontalScrollbar)) {
+        ImGuiListClipper clipper;
+        clipper.Begin(static_cast<int>(results.size()));
+        while (clipper.Step()) {
+            for (int i = clipper.DisplayStart; i < clipper.DisplayEnd; ++i)
+                drawImage(results[i]);
+        }
     }
+    ImGui::EndChild();
 }
 
 // Page « Cartouche » : images de carts/ branchées sur le port $FA0000. Un reset

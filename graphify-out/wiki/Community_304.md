@@ -1,38 +1,41 @@
 # Community 304
 
-> 10 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **DmaSound::onFetchEvent()** (7 connections) — `src/core/DmaSound.cpp`
-- **.armFrameEnd()** (6 connections) — `src/core/DmaSound.hpp`
-- **.updateDac()** (6 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::resbReset()** (6 connections) — `src/core/DmaSound.cpp`
-- **.fifoRefill()** (5 connections) — `src/core/DmaSound.hpp`
-- **.recordEvent()** (5 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::liveCounter()** (5 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::onHbl()** (5 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::fifoPull()** (3 connections) — `src/core/DmaSound.cpp`
-- **fetchWindowOpen** (2 connections) — `src/core/DmaSound.hpp`
+- **midi_compare.py** (15 connections) — `tools/midi_compare.py`
+- **compare()** (7 connections) — `tools/midi_compare.py`
+- **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
+- **main()** (5 connections) — `tools/midi_compare.py`
+- **read_log()** (5 connections) — `tools/midi_compare.py`
+- **read_smf()** (5 connections) — `tools/midi_compare.py`
+- **to_smf()** (4 connections) — `tools/midi_compare.py`
+- **notes_of()** (3 connections) — `tools/midi_compare.py`
+- **linfit()** (2 connections) — `tools/midi_compare.py`
+- **rd_vlq()** (2 connections) — `tools/midi_compare.py`
+- **wr_vlq()** (2 connections) — `tools/midi_compare.py`
+- **[(t_on, canal, note, vel, durée)] dans l'ordre des note-on ; CC64 à part.** (1 connections) — `tools/midi_compare.py`
+- **Compare ce qu'un séquenceur ST a RÉELLEMENT émis (journal `neost-headless…** (1 connections) — `tools/midi_compare.py`
+- **[(secondes, octets du message)] — canal, SysEx complets, temps réel.** (1 connections) — `tools/midi_compare.py`
 
 ## Relationships
 
-- [Community 13](Community_13.md) (10 shared connections)
-- [Community 54](Community_54.md) (6 shared connections)
-- [Community 142](Community_142.md) (3 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 359](Community_359.md) (4 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 70](Community_70.md) (2 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DmaSound.cpp`
-- `src/core/DmaSound.hpp`
+- `tools/check_compare_titles.py`
+- `tools/midi_compare.py`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (81%)
-- INFERRED: 7 (19%)
+- EXTRACTED: 36 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,57 +1,41 @@
 # Community 184
 
-> 18 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **.check()** (45 connections) — `src/core/StateArchive.hpp`
-- **.serialize()** (11 connections) — `src/core/Cpu68k.hpp`
-- **.serializeState()** (11 connections) — `src/core/Cpu68k.cpp`
-- **.serialize()** (7 connections) — `src/io/CartridgeKey.hpp`
-- **.serializeFpu()** (7 connections) — `src/core/Cpu68k.cpp`
-- **.serialize()** (6 connections) — `src/io/PortDevices.hpp`
-- **.serialize030()** (6 connections) — `src/core/Cpu68k.cpp`
-- **StateArchive** (6 connections)
-- **.serialize040()** (5 connections) — `src/core/Cpu68k.cpp`
-- **.serializeRegisters()** (5 connections) — `src/core/Cpu68k.cpp`
-- **.serialize()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **.serializeGenerator()** (4 connections) — `src/core/YM2149.hpp`
-- **.irqDeliverable()** (2 connections) — `src/core/Cpu68k.cpp`
-- **.is040()** (2 connections) — `src/core/Cpu68k.cpp`
-- **StateArchive** (2 connections)
-- **StateArchive** (1 connections)
-- **StateArchive** (1 connections)
-- **StateArchive** (1 connections)
+- **File** (20 connections) — `src/io/GemdosContent.hpp`
+- **deque** (1 connections)
+- **vector** (1 connections)
+- **unordered_set** (1 connections)
+- **File** (1 connections)
+- **anyDirty** (1 connections) — `src/io/GemdosContent.hpp`
+- **blocks** (1 connections) — `src/io/GemdosContent.hpp`
+- **dirty** (1 connections) — `src/io/GemdosContent.hpp`
+- **known** (1 connections) — `src/io/GemdosContent.hpp`
+- **last** (1 connections) — `src/io/GemdosContent.hpp`
+- **meta** (1 connections) — `src/io/GemdosContent.hpp`
+- **noticed** (1 connections) — `src/io/GemdosContent.hpp`
+- **order** (1 connections) — `src/io/GemdosContent.hpp`
+- **seen** (1 connections) — `src/io/GemdosContent.hpp`
+- **size** (1 connections) — `src/io/GemdosContent.hpp`
+- **sum** (1 connections) — `src/io/GemdosContent.hpp`
+- **used** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 116](Community_116.md) (13 shared connections)
-- [Community 9](Community_9.md) (9 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
-- [Community 142](Community_142.md) (5 shared connections)
-- [Community 167](Community_167.md) (5 shared connections)
-- [Community 150](Community_150.md) (3 shared connections)
-- [Community 163](Community_163.md) (3 shared connections)
-- [Community 140](Community_140.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 34](Community_34.md) (2 shared connections)
 - [Community 350](Community_350.md) (2 shared connections)
+- [Community 497](Community_497.md) (1 shared connections)
+- [Community 242](Community_242.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/PsgAdcTap.hpp`
-- `src/core/StateArchive.hpp`
-- `src/core/YM2149.hpp`
-- `src/io/CartridgeKey.hpp`
-- `src/io/PortDevices.hpp`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (37%)
-- INFERRED: 62 (63%)
+- EXTRACTED: 19 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

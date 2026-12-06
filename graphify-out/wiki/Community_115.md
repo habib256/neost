@@ -1,51 +1,51 @@
 # Community 115
 
-> 25 nodes
+> 46 nodes
 
 ## Key Concepts
 
-- **Rig** (28 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.data()** (5 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **live** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **psg** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **sched** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **Source** (52 connections) — `src/core/Scheduler.hpp`
+- **ACSI_IRQ** (1 connections) — `src/core/Scheduler.hpp`
+- **BLITTER** (1 connections) — `src/core/Scheduler.hpp`
+- **DMASND** (1 connections) — `src/core/Scheduler.hpp`
+- **DSP** (1 connections) — `src/core/Scheduler.hpp`
+- **FDC** (1 connections) — `src/core/Scheduler.hpp`
+- **FDC_INDEX** (1 connections) — `src/core/Scheduler.hpp`
+- **HBL** (1 connections) — `src/core/Scheduler.hpp`
+- **IDE** (1 connections) — `src/core/Scheduler.hpp`
+- **IKBD** (1 connections) — `src/core/Scheduler.hpp`
+- **IKBD_AUTOSEND** (1 connections) — `src/core/Scheduler.hpp`
+- **IKBD_MONITOR** (1 connections) — `src/core/Scheduler.hpp`
+- **IKBD_RX** (1 connections) — `src/core/Scheduler.hpp`
+- **IKBD_TX** (1 connections) — `src/core/Scheduler.hpp`
+- **MFP_IRQ** (1 connections) — `src/core/Scheduler.hpp`
+- **MICROWIRE** (1 connections) — `src/core/Scheduler.hpp`
+- **MIDI_RX** (1 connections) — `src/core/Scheduler.hpp`
+- **MIDI_TX** (1 connections) — `src/core/Scheduler.hpp`
+- **RENDER** (1 connections) — `src/core/Scheduler.hpp`
+- **SCC_BRG_A** (1 connections) — `src/core/Scheduler.hpp`
+- **SCC_BRG_B** (1 connections) — `src/core/Scheduler.hpp`
+- **SCC_RX_A** (1 connections) — `src/core/Scheduler.hpp`
+- **SCC_RX_B** (1 connections) — `src/core/Scheduler.hpp`
+- **SCC_TX_A** (1 connections) — `src/core/Scheduler.hpp`
+- **SCC_TX_B** (1 connections) — `src/core/Scheduler.hpp`
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [Community 98](Community_98.md) (5 shared connections)
-- [Community 142](Community_142.md) (5 shared connections)
-- [Community 176](Community_176.md) (4 shared connections)
+- [Community 39](Community_39.md) (3 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 - [Community 41](Community_41.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_raw_track_overlay_logic.cpp`
+- `src/core/Scheduler.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (78%)
-- INFERRED: 11 (22%)
+- EXTRACTED: 52 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---
