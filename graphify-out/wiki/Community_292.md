@@ -1,40 +1,40 @@
 # Community 292
 
-> 12 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **png_logic.cpp** (17 connections) — `tests/png_logic.cpp`
-- **testStructure()** (6 connections) — `tests/png_logic.cpp`
-- **testEdges()** (5 connections) — `tests/png_logic.cpp`
-- **testPng()** (5 connections) — `tests/png_logic.cpp`
-- **check()** (4 connections) — `tests/png_logic.cpp`
-- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
-- **sample()** (4 connections) — `tests/png_logic.cpp`
-- **stb_image** (4 connections)
-- **testDeflate()** (3 connections) — `tests/png_logic.cpp`
-- **be32()** (2 connections) — `tests/png_logic.cpp`
-- **vector** (2 connections)
-- **StbImage.cpp** (1 connections) — `src/gui/StbImage.cpp`
+- **.draw()** (12 connections) — `src/android/AndroidMenu.hpp`
+- **AndroidMenu::refreshDrives()** (5 connections) — `src/android/AndroidMenu.cpp`
+- **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
+- **lowerOf()** (4 connections) — `src/android/AndroidMenu.cpp`
+- **main()** (3 connections) — `tests/android_menu_preview.cpp`
+- **.refreshDrives()** (2 connections) — `src/android/AndroidMenu.hpp`
+- **dragScroll()** (2 connections) — `src/android/AndroidMenu.cpp`
+- **string** (1 connections)
+- **ImVec2** (1 connections)
+- **ImVec4** (1 connections)
 
 ## Relationships
 
-- [Community 4](Community_4.md) (4 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 423](Community_423.md) (2 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
+- [Community 223](Community_223.md) (5 shared connections)
+- [Community 92](Community_92.md) (4 shared connections)
+- [Community 150](Community_150.md) (3 shared connections)
+- [Community 370](Community_370.md) (2 shared connections)
+- [Community 140](Community_140.md) (1 shared connections)
+- [Community 329](Community_329.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StbImage.cpp`
-- `tests/png_logic.cpp`
+- `src/android/AndroidMenu.cpp`
+- `src/android/AndroidMenu.hpp`
+- `tests/android_menu_preview.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 19 (73%)
+- INFERRED: 7 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

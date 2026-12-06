@@ -254,6 +254,8 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full);
 uint16_t    parseChannelMask(const std::string& s);
 std::string formatChannelMask(uint16_t m);
 
+// Écrit la configuration. Le repli dans le répertoire courant est réservé à
+// neost.cfg quand la destination principale est absente.
 bool writeConfigAtomic(const std::string& finalPath, const Config& w, bool full,
                        bool cwdFallback, std::string& err);
 

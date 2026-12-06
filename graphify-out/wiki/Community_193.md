@@ -1,34 +1,53 @@
 # Community 193
 
-> 10 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **PsgResetRig** (12 connections) — `tests/psg_reset_logic.cpp`
-- **.write()** (2 connections) — `tests/psg_reset_logic.cpp`
-- **vector** (1 connections)
-- **Bus** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/psg_reset_logic.cpp`
-- **portACalls** (1 connections) — `tests/psg_reset_logic.cpp`
-- **portBCalls** (1 connections) — `tests/psg_reset_logic.cpp`
-- **printed** (1 connections) — `tests/psg_reset_logic.cpp`
-- **psg** (1 connections) — `tests/psg_reset_logic.cpp`
+- **VideoCounter** (30 connections) — `src/core/Shifter.hpp`
+- **Shifter::reset()** (8 connections) — `src/core/Shifter.cpp`
+- **WriteMode** (5 connections) — `src/core/Shifter.hpp`
+- **Shifter::restartVideoCounter()** (3 connections) — `src/core/VideoCounter.cpp`
+- **.applyWrite()** (3 connections) — `src/core/Shifter.hpp`
+- **.advanceLine()** (2 connections) — `src/core/Shifter.hpp`
+- **.clearPendingWrites()** (2 connections) — `src/core/Shifter.hpp`
+- **.clearStopInc()** (2 connections) — `src/core/Shifter.hpp`
+- **.resetAll()** (2 connections) — `src/core/Shifter.hpp`
+- **.restart()** (2 connections) — `src/core/Shifter.hpp`
+- **.read()** (1 connections) — `src/core/Shifter.hpp`
+- **delayedAddr** (1 connections) — `src/core/Shifter.hpp`
+- **delayedOffset** (1 connections) — `src/core/Shifter.hpp`
+- **frameBase** (1 connections) — `src/core/Shifter.hpp`
+- **kAddrMask** (1 connections) — `src/core/Shifter.hpp`
+- **lineBase** (1 connections) — `src/core/Shifter.hpp`
+- **lineY** (1 connections) — `src/core/Shifter.hpp`
+- **restartBase** (1 connections) — `src/core/Shifter.hpp`
+- **restartLine** (1 connections) — `src/core/Shifter.hpp`
+- **stopInc** (1 connections) — `src/core/Shifter.hpp`
+- **DelayedAbsolute** (1 connections) — `src/core/Shifter.hpp`
+- **DelayedRelative** (1 connections) — `src/core/Shifter.hpp`
+- **Immediate** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 369](Community_369.md) (1 shared connections)
+- [Community 62](Community_62.md) (7 shared connections)
+- [Community 138](Community_138.md) (5 shared connections)
+- [Community 5](Community_5.md) (3 shared connections)
+- [Community 228](Community_228.md) (2 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
+- [Community 423](Community_423.md) (2 shared connections)
+- [Community 219](Community_219.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/psg_reset_logic.cpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoCounter.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 37 (79%)
+- INFERRED: 10 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

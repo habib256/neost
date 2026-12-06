@@ -1,41 +1,45 @@
 # Community 186
 
-> 16 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **stx_raw_track_overlay_logic.cpp** (22 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **testStxRawTrackOverlay()** (9 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **Checks** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **checkDump()** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **writeImage()** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **vector** (5 connections)
-- **dumpTrack()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **put16()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **put32()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **writeSector()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **checksum()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.equal()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **main()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **path** (1 connections)
-- **count** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **failures** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **Scope** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **Precision** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.setPrecision()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.precision()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.serialize()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **FPU::Scope::Scope()** (3 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **.serialize()** (2 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **.Scope()** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.operator=()** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **restoreFlags** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **savedFlags** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **savedLimits** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **savedMode** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **savedPrecision** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **DOUBLE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **EXTENDED** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **SINGLE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (8 shared connections)
-- [Community 62](Community_62.md) (4 shared connections)
-- [Community 116](Community_116.md) (3 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 63](Community_63.md) (8 shared connections)
+- [Community 64](Community_64.md) (5 shared connections)
+- [Community 136](Community_136.md) (3 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 422](Community_422.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_raw_track_overlay_logic.cpp`
+- `extern/moira/Moira/FPU/FPU.cpp`
+- `extern/moira/Moira/FPU/FPU.h`
+- `extern/moira/Moira/FPU/FpuEnv.h`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 28 (82%)
+- INFERRED: 6 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -25,6 +25,7 @@
 # =============================================================================
 import os
 import re
+import struct
 import subprocess
 import tempfile
 import sys
@@ -66,6 +67,18 @@ def rc_of(args, stdin=None, timeout=180):
     cp = subprocess.run([str(HEADLESS)] + [str(a) for a in args], cwd=ROOT, input=stdin,
                         capture_output=True, text=True, timeout=timeout)
     return cp.returncode, cp.stdout + cp.stderr
+
+
+def file_size_limit(size):
+    """Limite POSIX appliquée au seul processus enfant."""
+    import resource
+    import signal
+
+    def apply():
+        signal.signal(signal.SIGXFSZ, signal.SIG_IGN)
+        resource.setrlimit(resource.RLIMIT_FSIZE, (size, size))
+
+    return apply
 
 
 def check_input_scripts():
@@ -613,6 +626,348 @@ def lot_2026_12_04() -> None:
               f"sans : {hz0} Hz, avec : {hz1} Hz ; {out[-200:]}")
 
 
+def check_output_errors():
+    with tempfile.TemporaryDirectory() as work:
+        tmp = Path(work)
+        cli = [ROM, "--no-disk"]
+        rc, out = rc_of([*cli, "--frames", "2", "--shot-every", "1", tmp / "empty-",
+                         "--shot-from", "3"])
+        check("Capture périodique hors plage : échec explicite",
+              rc == 1 and "no capture frame reached" in out and not list(tmp.glob("empty-*")),
+              "une demande de captures qui ne produit aucun fichier doit échouer.", out)
+
+        # Point d'arrêt dérivé de la ROM utilisée par le test.
+        trace = tmp / "boot.trace"
+        rc, out = rc_of([*cli, "--frames", "1", "--trace", trace])
+        target = trace.read_text().split(":", 1)[0].strip() if rc == 0 and trace.is_file() else ""
+        check("Trace de démarrage pour le point d'arrêt", bool(re.fullmatch(r"[0-9A-Fa-f]+", target)),
+              "une trame de boot doit fournir une première instruction.", out)
+        if re.fullmatch(r"[0-9A-Fa-f]+", target):
+            disk = ROOT / "disks" / "diskA.st"
+            args = [*cli, "--frames", "3", "--disk-at", "2", disk]
+            rc, out = rc_of([*args, "--break", target])
+            check("Point d'arrêt : échange de disquette manqué signalé",
+                  rc == 0 and "BREAK" in out and "--disk-at at frame 2 is never applied" in out,
+                  "la borne réelle est la trame d'arrêt, même avec --frames 3.", out)
+            rc, out = rc_of(args)
+            check("Échange atteint : montage sans avertissement",
+                  rc == 0 and "diskA.st" in out and "is never applied" not in out,
+                  "la même injection doit être exécutée si le run va jusqu'au bout.", out)
+
+        if os.name == "posix":
+            # La limite Windows des chemins dépend de la configuration de l'hôte.
+            folder = tmp / ("a" * 170) / ("b" * 170)
+            folder.mkdir(parents=True)
+            prefix = folder / ("p" * 180)
+            shots = [Path(f"{prefix}{frame:05d}.ppm") for frame in (1, 2)]
+            rc, out = rc_of([*cli, "--frames", "2", "--shot-every", "1", prefix])
+            check("Capture périodique : deux chemins complets au-delà de 512 octets",
+                  rc == 0 and set(folder.iterdir()) == set(shots),
+                  "la longueur du chemin ne doit pas faire disparaître le numéro de trame.", out)
+
+            output = tmp / "probes.txt"
+            with output.open("wb") as stream:
+                proc = subprocess.run(
+                    [str(HEADLESS), str(ROM), "--no-disk", "--frames", "3", "--probe-every", "1"],
+                    cwd=ROOT, stdout=stream, stderr=subprocess.PIPE, text=True, timeout=15,
+                    preexec_fn=file_size_limit(40))
+            check("Sondes : sortie tronquée signalée et code 1",
+                  output.stat().st_size == 40 and proc.returncode == 1
+                  and "FAILED to write stdout" in proc.stderr,
+                  "un échec d'écriture sur stdout doit faire échouer le run.", proc.stderr)
+
+
+def check_server_hardware_identity():
+    rom = ROOT / "roms" / "etos512us.img"
+    for label, machine, options, expected in (
+        ("TT 68882", "tt", [], "cpu=68030 fpu=1 fpu_model=68882 fast_ram_mib=0"),
+        ("TT 68881 et 4 Mio", "tt", ["--tt-ram", "4m", "--fpu", "68881"],
+         "cpu=68030 fpu=1 fpu_model=68881 fast_ram_mib=4"),
+        ("Falcon 68030", "falcon", [], "cpu=68030 fpu=0 fpu_model=- fast_ram_mib=0"),
+        ("Falcon 68040", "falcon", ["--falcon-cpu", "68040"],
+         "cpu=68040 fpu=1 fpu_model=68040 cpu_mhz=16 fast_ram_mib=0"),
+        ("Falcon 68LC040", "falcon",
+         ["--falcon-cpu", "68lc040", "--falcon-cpu-mhz", "32", "--tt-ram", "4m"],
+         "cpu=68LC040 fpu=0 fpu_model=- cpu_mhz=32 fast_ram_mib=4"),
+    ):
+        rc, out = rc_of([rom, "--machine", machine, "--no-disk", *options, "--server"],
+                        stdin="hello\nquit\n")
+        hello = next((line for line in out.splitlines() if line.startswith("ok neost=")), "")
+        check("hello : " + label, rc == 0 and set(expected.split()) <= set(hello.split()),
+              "la réponse doit identifier la configuration effective.", hello or out)
+
+
+def check_state_file_writes():
+    with tempfile.TemporaryDirectory() as work:
+        tmp = Path(work)
+        cli = [ROM, "--no-disk", "--frames", "2"]
+        state = tmp / "backup.state"
+        rc, out = rc_of([*cli, "--save-state", state])
+        check("État témoin créé", rc == 0 and state.is_file(),
+              "les essais ont besoin d'un état NeoST valide.", out)
+        if rc != 0 or not state.is_file():
+            return
+
+        sibling = tmp / "backup.state.tmp"
+        sibling.write_bytes(b"fichier voisin")
+        rc, out = rc_of([*cli, "--save-state", state])
+        check("Sauvegarde : le fichier voisin .tmp reste intact",
+              rc == 0 and sibling.is_file() and sibling.read_bytes() == b"fichier voisin",
+              "une sauvegarde ne doit pas emprunter un nom déjà occupé.", out)
+        original = state.read_bytes()
+
+        if os.name == "posix":
+            commands = f"run 3\nsave 0\nexport 0 {state}\nload 0\nquit\n"
+            proc = subprocess.run(
+                [str(HEADLESS), str(ROM), "--no-disk", "--server"], cwd=ROOT, input=commands,
+                capture_output=True, text=True, timeout=15, preexec_fn=file_size_limit(4096))
+            responses = proc.stdout.splitlines()
+            check("Export interrompu : ancien fichier et emplacement préservés",
+                  proc.returncode == 0 and len(responses) == 5 and responses[2].startswith("err ")
+                  and responses[3] == responses[0] and state.read_bytes() == original,
+                  "un export signalé en erreur doit laisser l'ancien état lisible.",
+                  proc.stdout + proc.stderr)
+            # L'ancien binaire tronque le fichier : rétablir le témoin pour les autres cas.
+            if state.read_bytes() != original:
+                state.write_bytes(original)
+
+        subdir = tmp / "subdir"
+        subdir.mkdir()
+        alias = subdir / ".." / state.name
+        rc, out = rc_of([*cli, "--load-state", state, "--trace", alias])
+        check("Trace et état d'entrée en conflit : refus avant toute écriture",
+              rc == 2 and "--trace conflicts with --load-state" in out
+              and state.read_bytes() == original,
+              "l'ouverture de la trace ne doit pas tronquer l'état à charger.", out)
+        if state.read_bytes() != original:
+            state.write_bytes(original)
+        rc, out = rc_of([*cli, "--save-state", state, "--screenshot", alias])
+        check("Capture et état de sortie en conflit : refus avant toute écriture",
+              rc == 2 and "--screenshot conflicts with --save-state" in out
+              and state.read_bytes() == original,
+              "une capture ne doit pas remplacer l'état annoncé comme sauvegardé.", out)
+        if state.read_bytes() != original:
+            state.write_bytes(original)
+
+        periodic_state = tmp / "periodic-00001.ppm"
+        periodic_state.write_bytes(original)
+        rc, out = rc_of([*cli, "--load-state", periodic_state,
+                         "--shot-every", "1", tmp / "periodic-"])
+        check("Capture périodique : une destination calculée protège l'état chargé",
+              rc == 1 and "--shot-every conflicts with --load-state" in out
+              and periodic_state.read_bytes() == original and (tmp / "periodic-00002.ppm").is_file(),
+              "la protection doit aussi s'appliquer aux noms qui dépendent de la trame.", out)
+
+        rc, out = rc_of([*cli, "--load-state", state, "--save-state", alias])
+        check("Reprise et sauvegarde au même endroit autorisées",
+              rc == 0 and "state restored" in out and "state saved" in out
+              and state.read_bytes() != original,
+              "la mise à jour en place reste valide après la lecture de l'état.", out)
+
+
+def check_media_destinations():
+    with tempfile.TemporaryDirectory() as work:
+        tmp = Path(work)
+        cli = [ROM, "--no-disk", "--disk-ro"]
+        disk = tmp / "probe.st"
+        image = (ROOT / "disks" / "diskA.st").read_bytes()
+        disk.write_bytes(image)
+        alias_dir = tmp / "alias"
+        alias_dir.mkdir()
+        alias = alias_dir / ".." / disk.name
+        hdd = tmp / "harddisk.img"
+        hdd_bytes = bytes(128 * 512)
+        hdd.write_bytes(hdd_bytes)
+        rom = tmp / "tos.img"
+        rom_bytes = ROM.read_bytes()
+        rom.write_bytes(rom_bytes)
+        for label, args, file, original, conflict in (
+            ("Disquette au boot", [*cli, "--disk", disk, "--frames", "1", "--screenshot", alias],
+             disk, image, "--screenshot conflicts with --disk"),
+            ("Disquette datée", [*cli, "--disk-at", "2", disk, "--frames", "3", "--trace", alias],
+             disk, image, "--trace conflicts with --disk-at"),
+            ("Image ACSI", [*cli, "--acsi", hdd, "--frames", "1", "--screenshot", hdd],
+             hdd, hdd_bytes, "--screenshot conflicts with --acsi"),
+            ("ROM", [rom, "--no-disk", "--frames", "1", "--trace", rom],
+             rom, rom_bytes, "--trace conflicts with TOS ROM"),
+        ):
+            rc, out = rc_of(args)
+            check(f"{label} : sortie en conflit refusée avant écriture",
+                  rc == 2 and conflict in out and file.read_bytes() == original,
+                  "une sortie headless doit préserver le média qu'elle recouvre.", out)
+            if file.read_bytes() != original:
+                file.write_bytes(original)
+
+        periodic = tmp / "periodic-00001.ppm"
+        periodic.write_bytes(image)
+        rc, out = rc_of([*cli, "--disk-at", "0", periodic, "--frames", "2",
+                         "--shot-every", "1", tmp / "periodic-"])
+        check("Capture périodique : une disquette insérée reste intacte",
+              rc == 1 and "--shot-every conflicts with mounted floppy A" in out
+              and periodic.read_bytes() == image and (tmp / "periodic-00002.ppm").is_file(),
+              "les chemins calculés par trame doivent aussi respecter les médias montés.", out)
+
+        shot = tmp / "screen.ppm"
+        state = tmp / "control.state"
+        commands = f"insert B {disk}\nsave 0\nshot {alias}\nexport 0 {disk}\nshot {shot}\nexport 0 {state}\nquit\n"
+        rc, out = rc_of([*cli, "--server"], stdin=commands)
+        check("Serveur : captures et exports protégés sur une disquette insérée à chaud",
+              rc == 0 and "err shot: destination conflicts with mounted floppy B" in out
+              and "err export: destination conflicts with mounted floppy B" in out
+              and disk.read_bytes() == image and shot.is_file() and state.is_file(),
+              "les refus laissent la disquette et la session utilisables.", out)
+
+        archive = tmp / "floppy.zip"
+        with zipfile.ZipFile(archive, "w") as z:
+            z.writestr("disk.st", image)
+        archive_bytes = archive.read_bytes()
+        cfg = tmp / "neost.cfg"
+        cfg.write_text("machine=st\n")
+        archive_cli = [*cli, "--from-cfg", cfg, "--server"]
+        rc, out = rc_of(archive_cli, stdin=f"insert A {archive}\nhello\nquit\n")
+        match = re.search(r"^ok drive=A path=(.+)$", out, re.M)
+        if rc != 0 or match is None:
+            check("Disquette extraite de l'archive", False, "l'archive témoin doit se monter.", out)
+            return
+        extracted = Path(match.group(1))
+        rc, out = rc_of([*cli, "--from-cfg", cfg, "--disk", archive,
+                         "--frames", "1", "--screenshot", extracted])
+        check("CLI : une image déjà extraite et destinée au montage reste intacte",
+              rc == 2 and "--screenshot conflicts with cached floppy image" in out
+              and extracted.read_bytes() == image,
+              "le fichier d'écriture du cache est distinct du ZIP fourni.", out)
+        if extracted.read_bytes() != image:
+            extracted.write_bytes(image)
+        commands = f"insert A {archive}\nshot {archive}\nshot {extracted}\nquit\n"
+        rc, out = rc_of(archive_cli, stdin=commands)
+        check("Serveur : source ZIP et image extraite toutes deux protégées",
+              rc == 0 and out.count("err shot: destination conflicts with mounted floppy A") == 2
+              and archive.read_bytes() == archive_bytes and extracted.read_bytes() == image,
+              "les deux fichiers sont utilisés par le montage et doivent être préservés.", out)
+
+
+def check_floppy_companion_destinations():
+    with tempfile.TemporaryDirectory() as work:
+        tmp = Path(work)
+        cli = [ROM, "--no-disk", "--disk-ro"]
+        disk = tmp / "protected.img"  # STX détectée par son contenu.
+        stx = (struct.pack("<4sHH2xBB4x", b"RSY\0", 3, 1, 1, 2)
+               + struct.pack("<IIHHHBB", 16 + 512, 0, 1, 0, 6250 * 8, 0, 0)
+               + b"\x11" * 512)
+        disk.write_bytes(stx)
+        companion = tmp / "protected.img.wd1772"
+        overlay = struct.pack(">6sBBII", b"WD1772", 1, 0, 1, 0)
+        overlay += struct.pack(">4sIBBHBBBBHH", b"SECT", 16 + 512, 0, 0, (60 + 12 + 4) * 8,
+                               0, 0, 1, 2, 0, 512) + b"\x77" * 512
+        companion.write_bytes(overlay)
+
+        rc, out = rc_of([*cli, "--disk-at", "15", disk,
+                         "--frames", "1", "--trace", companion])
+        check("Trace : compagnon d'une disquette datée préservé avant le boot",
+              rc == 2 and "--trace conflicts with floppy companion" in out
+              and companion.read_bytes() == overlay,
+              "une trace ne doit pas écraser les secteurs sauvegardés.", out)
+        if companion.read_bytes() != overlay:
+            companion.write_bytes(overlay)
+
+        rc, out = rc_of([*cli, "--server"],
+                        stdin=f"insert B {disk}\nsave 0\nshot {companion}\n"
+                              f"export 0 {companion}\nshot {tmp / 'screen.ppm'}\nquit\n")
+        check("Serveur : compagnon d'une disquette insérée à chaud préservé",
+              rc == 0 and " (1 sector(s), 0 track(s))" in out
+              and "err shot: destination conflicts with floppy B companion" in out
+              and "err export: destination conflicts with floppy B companion" in out
+              and companion.read_bytes() == overlay and (tmp / "screen.ppm").is_file(),
+              "les deux sorties doivent épargner le compagnon et laisser la session utilisable.", out)
+
+        archive = tmp / "protected.zip"
+        with zipfile.ZipFile(archive, "w") as z:
+            z.writestr("disk.stx", stx)
+        cfg = tmp / "neost.cfg"
+        cfg.write_text("machine=st\n")
+        archive_cli = [*cli, "--from-cfg", cfg]
+        rc, out = rc_of([*archive_cli, "--server"], stdin=f"insert A {archive}\nquit\n")
+        match = re.search(r"^ok drive=A path=(.+)$", out, re.M)
+        if rc != 0 or match is None:
+            check("Disquette STX extraite de l'archive", False, "l'archive témoin doit se monter.", out)
+            return
+        cached_companion = Path(match.group(1)).with_suffix(".wd1772")
+        cached_companion.write_bytes(overlay)
+        rc, out = rc_of([*archive_cli, "--disk", archive,
+                         "--frames", "1", "--screenshot", cached_companion])
+        check("Capture : compagnon d'une image STX extraite de l'archive préservé",
+              rc == 2 and "--screenshot conflicts with floppy companion" in out
+              and cached_companion.read_bytes() == overlay,
+              "les secteurs sauvegardés dans le cache doivent rester intacts.", out)
+
+
+def check_debugger_completion():
+    with tempfile.TemporaryDirectory() as work:
+        tmp = Path(work)
+        cli = [ROM, "--no-disk"]
+        trace = tmp / "boot.trace"
+        rc, out = rc_of([*cli, "--frames", "1", "--trace", trace])
+        pcs = re.findall(r"^([0-9A-Fa-f]+):", trace.read_text(), re.M) if trace.is_file() else []
+        check("Trace témoin du débogueur", rc == 0 and len(pcs) >= 6,
+              "les premières instructions donnent des points d'arrêt reproductibles.", out)
+        if rc != 0 or len(pcs) < 6:
+            return
+        start, target = pcs[0], pcs[5]
+        target_value = int(target, 16)
+        reached = f"PC=${target_value:06X} reached at frame 0"
+        rc, out = rc_of([*cli, "--frames", "1", "--until-pc", "7FFFFE"])
+        check("--until-pc : cible manquée à la limite du run",
+              rc == 1 and "--until-pc target $7FFFFE not reached (1 frames run)" in out,
+              "la limite de trames ne vaut pas un arrêt sur le PC demandé.", out)
+        rc, out = rc_of([*cli, "--frames", "3", "--until-pc", target, "--break", start])
+        check("--until-pc : arrêt sur un autre PC",
+              rc == 1 and "BREAK" in out and f"target ${target_value:06X} not reached" in out,
+              "un autre point d'arrêt doit être signalé avec la cible manquée.", out)
+        alias = f"{0xFF000000 | target_value:08X}"
+        rc, out = rc_of([*cli, "--frames", "2", "--until-pc", alias])
+        check("--until-pc : adresse repliée comme le point d'arrêt du 68000",
+              rc == 0 and reached in out and "BREAK" not in out,
+              "le rapport doit comparer les adresses après le même masque que le CPU.", out)
+        rc, out = rc_of([*cli, "--frames", "2", "--until-pc", alias, "--break", target])
+        check("Point d'arrêt partagé : atteinte et registres annoncés",
+              rc == 0 and reached in out and "BREAK" in out,
+              "un arrêt explicite à la même adresse conserve son relevé.", out)
+
+        rc, out = rc_of([*cli, "--frames", "0", "--until-pc", target, "--keys", "ab",
+                         "--probe-every", "1"])
+        check("--keys : arrêt au PC pendant la première trame ajoutée",
+              rc == 0 and reached in out and "probe frame=1" in out
+              and "probe frame=2" not in out and "keys injected" not in out,
+              "les trames qui suivent l'arrêt ne doivent être ni jouées ni annoncées.", out)
+        rc, out = rc_of([*cli, "--frames", "0", "--break", target, "--walk-mouse", "--probe-every", "1"])
+        check("--walk-mouse : arrêt pendant la première trame ajoutée",
+              rc == 0 and "BREAK" in out and "probe frame=1" in out
+              and "probe frame=2" not in out and "sequence: click-drag" not in out,
+              "la séquence souris doit s'interrompre sur le point d'arrêt.", out)
+
+        previous = b"ancienne trace\n"
+        trace.write_bytes(previous)
+        rc, out = rc_of([*cli, "--frames", "4", "--break", start, "--trace-from", "2", "--trace", trace])
+        check("Trace différée : arrêt anticipé sans troncature de l'ancien fichier",
+              rc == 1 and "frame 2 never reached (1 frames run)" in out
+              and trace.read_bytes() == previous,
+              "une fenêtre manquée ne doit pas ouvrir la destination.", out)
+        rc, out = rc_of([*cli, "--frames", "0", "--trace-from", "0", "--trace", trace])
+        check("Trace différée : aucune trame et ancienne trace intacte",
+              rc == 1 and "frame 0 never reached (0 frames run)" in out
+              and trace.read_bytes() == previous,
+              "la fenêtre à la trame zéro exige tout de même une trame jouée.", out)
+        rc, out = rc_of([*cli, "--frames", "0", "--keys", "ab",
+                         "--trace-from", "2", "--trace", trace])
+        check("Trace différée : ouverture pendant les trames de --keys",
+              rc == 0 and trace.is_file() and trace.stat().st_size > len(previous),
+              "la fenêtre de trace doit suivre le même compteur que les captures.", out)
+        rc, out = rc_of([*cli, "--frames", "1", "--trace-from", "0"])
+        check("--trace-from sans destination : code 2",
+              rc == 2 and "--trace-from requires --trace" in out,
+              "une fenêtre sans sortie de trace doit être signalée.", out)
+
+
 def main() -> int:
     if not HEADLESS.exists():
         print(f"neost-headless absent ({HEADLESS}) — bâtir d'abord.")
@@ -620,6 +975,12 @@ def main() -> int:
     print("Auto-tests du harnais headless (options de pilotage) :")
 
     check_input_scripts()
+    check_output_errors()
+    check_server_hardware_identity()
+    check_state_file_writes()
+    check_media_destinations()
+    check_floppy_companion_destinations()
+    check_debugger_completion()
     lot_2026_12_04_debug()
 
     # --- OUTIL-1 : les options de pilotage sont RÉPÉTABLES --------------------

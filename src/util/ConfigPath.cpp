@@ -3,10 +3,10 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "util/ConfigPath.hpp"
+#include "util/HostFile.hpp"
 
 #include <cstdlib>
 #include <filesystem>
-#include <fstream>
 #include <system_error>
 
 namespace fs = std::filesystem;
@@ -24,20 +24,11 @@ Probe systemProbe() {
     Probe p;
     p.exists = [](const std::string& f) {
         std::error_code ec;
-        return fs::exists(f, ec) && !fs::is_directory(f, ec);
+        return fs::is_regular_file(f, ec);
     };
-    // Inscriptible = on arrive VRAIMENT à y créer un fichier. Tester les bits de
-    // permission mentirait : montage en lecture seule, ACL, conteneur, sandbox
-    // macOS… Le seul test qui ne ment pas est l'essai, et il est bon marché
-    // (une fois au démarrage).
-    p.dirWritable = [](const std::string& d) {
-        std::error_code ec;
-        if (!fs::is_directory(d, ec)) return false;
-        const std::string probe = d + "/.neost-write-test";
-        { std::ofstream o(probe); if (!o) return false; }
-        fs::remove(probe, ec);
-        return true;
-    };
+    // On essaie de réserver le même type de temporaire que l'écriture atomique.
+    // Les bits de permission seuls ignorent les ACL et montages en lecture seule.
+    p.dirWritable = hostfile::probeWritableDirectory;
     p.env = [](const char* name) {
         const char* v = std::getenv(name);
         return std::string(v ? v : "");

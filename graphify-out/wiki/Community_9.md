@@ -33,22 +33,21 @@
 
 ## Relationships
 
-- [Community 2](Community_2.md) (51 shared connections)
+- [Community 2](Community_2.md) (50 shared connections)
+- [Community 27](Community_27.md) (11 shared connections)
 - [Community 16](Community_16.md) (11 shared connections)
-- [Community 27](Community_27.md) (9 shared connections)
-- [Community 370](Community_370.md) (9 shared connections)
+- [Community 184](Community_184.md) (9 shared connections)
 - [Community 284](Community_284.md) (9 shared connections)
-- [Community 64](Community_64.md) (8 shared connections)
-- [Community 166](Community_166.md) (7 shared connections)
-- [Community 112](Community_112.md) (5 shared connections)
-- [Community 508](Community_508.md) (4 shared connections)
+- [Community 166](Community_166.md) (8 shared connections)
+- [Community 34](Community_34.md) (7 shared connections)
+- [Community 112](Community_112.md) (7 shared connections)
+- [Community 234](Community_234.md) (4 shared connections)
+- [Community 69](Community_69.md) (4 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
 - [Community 57](Community_57.md) (3 shared connections)
-- [Community 66](Community_66.md) (2 shared connections)
-- [Community 391](Community_391.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `docs/PERFORMANCE.md`
 - `extern/moira/Moira/Moira.cpp`
 - `extern/moira/Moira/Moira.h`

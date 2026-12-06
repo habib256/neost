@@ -1,51 +1,59 @@
 # Community 139
 
-> 23 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **MmuReg** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **Moira::execPMove()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPTest()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::isValidExtMMU()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **.mmuFC()** (4 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::execPFlush()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPLoad()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPFlush40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPFlusha()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPTest40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::mmuFC()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::translate()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **isExecutablePMove()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPGen()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::isValidMovecReg()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **CRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **MMUSR** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **SRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TC** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TT0** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TT1** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **Mode** (1 connections)
+- **** (28 connections) — `src/io/JoystickInput.hpp`
+- **** (13 connections) — `src/io/StJoyBits.hpp`
+- **compose()** (7 connections) — `src/io/JoystickInput.hpp`
+- **debug()** (4 connections) — `src/io/JoystickInput.hpp`
+- **readStick()** (4 connections) — `src/io/JoystickInput.hpp`
+- **resolveAssign()** (4 connections) — `src/io/JoystickInput.hpp`
+- **Dongles joystick au bon port ; tir au clavier sur Alt droit (2026-11-13)** (4 connections) — `CHANGELOG.md`
+- **composeAux()** (3 connections) — `src/io/JoystickInput.hpp`
+- **readStickRaw()** (3 connections) — `src/io/JoystickInput.hpp`
+- **kbdBit()** (2 connections) — `src/io/JoystickInput.hpp`
+- **readAux()** (2 connections) — `src/io/JoystickInput.hpp`
+- **analogDirections()** (2 connections) — `src/io/StJoyBits.hpp`
+- **GLFWwindow** (2 connections)
+- **AUX_RETURN** (1 connections) — `src/io/JoystickInput.hpp`
+- **AUX_SPACE** (1 connections) — `src/io/JoystickInput.hpp`
+- **ROLE_AUTO** (1 connections) — `src/io/JoystickInput.hpp`
+- **ROLE_OFF** (1 connections) — `src/io/JoystickInput.hpp`
+- **ROLE_PORT0** (1 connections) — `src/io/JoystickInput.hpp`
+- **ROLE_PORT1** (1 connections) — `src/io/JoystickInput.hpp`
+- **DOWN** (1 connections) — `src/io/StJoyBits.hpp`
+- **FIRE** (1 connections) — `src/io/StJoyBits.hpp`
+- **LEFT** (1 connections) — `src/io/StJoyBits.hpp`
+- **RIGHT** (1 connections) — `src/io/StJoyBits.hpp`
+- **UP** (1 connections) — `src/io/StJoyBits.hpp`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (19 shared connections)
-- [Community 112](Community_112.md) (4 shared connections)
-- [Community 284](Community_284.md) (3 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
-- [Community 0](Community_0.md) (1 shared connections)
+- [Community 129](Community_129.md) (3 shared connections)
+- [Community 228](Community_228.md) (2 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
+- [Community 571](Community_571.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MMU/MMU030.h`
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- `CHANGELOG.md`
+- `src/io/JoystickInput.hpp`
+- `src/io/StJoyBits.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (79%)
-- INFERRED: 11 (21%)
+- EXTRACTED: 48 (89%)
+- INFERRED: 6 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

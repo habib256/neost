@@ -82,6 +82,9 @@ int testCdRom() {
     }
     const fs::path odd = dir / "odd.iso";
     std::ofstream(odd, std::ios::binary).write("x", 1);
+    const fs::path shortIso = dir / "short.iso";
+    const std::string blankBlock(2048, '\0');
+    std::ofstream(shortIso, std::ios::binary).write(blankBlock.data(), std::streamsize(blankBlock.size()));
 
     // --- Le jeu de commandes, sans transport ------------------------------------------------
     {
@@ -672,6 +675,45 @@ int testCdRom() {
             check("état ATAPI : relu", ar.ok(), 1);
         }
         check("état ATAPI : mot suivant", q.rdw(), pat(5, 600) | pat(5, 601) << 8);
+        check("ATAPI : rebranchement avec ISO invalide refusé", q.ide.mountCdRom(0, odd.string()), 0);
+        check("ATAPI : lecteur toujours connecté après refus", q.ide.isCdRom(0), 1);
+        check("ATAPI : lecture inchangée après refus", q.rdw(), pat(5, 602) | pat(5, 603) << 8);
+        check("ATAPI : éjection en plein DRQ", q.ide.changeCdRom(0, ""), 1);
+        check("ATAPI : éjection, IRQ de fin", q.ide.intrqSignalled(), 1);
+        check("ATAPI : éjection, CHK sans DRQ", q.rd(IdeRig::CMD), 0x41);
+        check("ATAPI : éjection, raison de fin", q.rd(IdeRig::CNT) & 7, 3);
+        check("ATAPI : éjection, sense UNIT ATTENTION", q.rd(IdeRig::ERR), 0x60);
+        check("ATAPI : éjection, aucune donnée", q.rdw(), 0xFFFF);
+        std::vector<uint8_t> ejected;
+        {
+            StateArchive ar = StateArchive::saver(ejected);
+            q.ide.serialize(ar);
+            check("ATAPI : état valide après éjection en plein DRQ", ar.ok(), 1);
+        }
+        for (int k = 300; k < 1024; ++k) r.rdw();
+        check("ATAPI : BSY entre les blocs", r.rd(IdeRig::CTL), 0x80);
+        check("ATAPI : insertion entre les blocs", r.ide.changeCdRom(0, shortIso.string()), 1);
+        r.run(100);
+        check("ATAPI : aucun bloc différé après insertion", r.rd(IdeRig::CMD), 0x41);
+        x = packet({0x03, 0, 0, 0, 18, 0}, 18);
+        check("ATAPI : REQUEST SENSE après insertion", x.data.size() == 18 ? x.data[2] << 8 | x.data[12] : -1, 0x0628);
+        x = packet({0x25}, 8);
+        check("ATAPI : capacité du nouveau disque", x.status == 0x40 && x.data.size() == 8 && x.data[3] == 0, 1);
+        r.wr(IdeRig::CYL_LO, 36); r.wr(IdeRig::CYL_HI, 0);
+        r.wr(IdeRig::CMD, 0xA0);
+        r.run(60);
+        for (uint16_t w : {0x0012, 0x0000, 0x0023, 0x0000, 0x0000, 0x0000}) r.wrw(w);   // INQUIRY de 35 octets
+        r.run(100);
+        check("ATAPI : taille impaire du bloc", r.rd(IdeRig::CYL_LO), 35);
+        r.rd(IdeRig::CMD);
+        for (int k = 0; k < 18; ++k) r.rdw();
+        check("ATAPI : BSY entre le bloc impair et le statut", r.rd(IdeRig::CTL), 0x80);
+        std::vector<uint8_t> oddState;
+        {
+            StateArchive ar = StateArchive::saver(oddState);
+            r.ide.serialize(ar);
+            check("ATAPI : état valide entre le bloc impair et le statut", ar.ok(), 1);
+        }
         IdeRig z;
         z.ide.mount(0, iso.string());                          // un disque ATA à la place
         {
@@ -686,6 +728,16 @@ int testCdRom() {
         m.ide.setResetLine(false);
         m.run(3000);
         check("maître ATA : signature 0000h", m.rd(IdeRig::CYL_LO) << 8 | m.rd(IdeRig::CYL_HI), 0);
+        m.wr(IdeRig::CMD, 0xEC);
+        m.run(100);
+        check("ATA : IRQ avant remplacement de l'image", m.ide.intrqSignalled(), 1);
+        check("ATA : remplacement réussi", m.ide.mount(0, iso.string()), 1);
+        check("ATA : ancienne IRQ relâchée aussitôt", m.ide.intrqSignalled(), 0);
+        m.run(3000);
+        m.wr(IdeRig::CMD, 0xEC);
+        m.run(100);
+        check("ATAPI invalide refusé à la place du disque ATA", m.ide.mountCdRom(0, odd.string()), 0);
+        check("disque ATA et IRQ gardés après le refus", m.ide.mountedPath(0) == iso.string() && m.ide.intrq(), 1);
         m.wr(IdeRig::HEAD, 0xB0);
         check("esclave ATAPI : Status 00h", m.rd(IdeRig::CMD), 0x00);
         check("esclave ATAPI : signature 14h/EBh", m.rd(IdeRig::CYL_LO) << 8 | m.rd(IdeRig::CYL_HI), 0x14EB);
@@ -743,6 +795,38 @@ int testCdRom() {
         rdr(7);
         command({0x00, 0, 0, 0, 0, 0});
         check("SCSI : unit attention après RST du bus", finish(), 0x02);
+        command({0x03, 0, 0, 0, 18, 0});
+        collect();
+        finish();
+        // Éjection avec ACK déjà posé sur le dernier octet lu par l'invité.
+        check("SCSI : disque dur sur un autre ID", scsi.mount(iso.string(), 3), 1);
+        command({0x28, 0, 0, 0, 0, 6, 0, 0, 1, 0});
+        check("SCSI : lecture en cours", phase(), 1);
+        check("SCSI : refus du lecteur avec ISO invalide", m->connectScsiCdRom(3, odd.string()), 0);
+        check("SCSI : disque dur conservé", scsi.mountedPath(3) == iso.string(), 1);
+        check("SCSI : lecteur et transfert conservés", scsi.cdRomId() == 2 && phase() == 1, 1);
+        check("SCSI : premier octet avant éjection", rdr(0), pat(6, 0));
+        reg(3, 1); reg(2, 2);    // phase DATA IN attendue en mode DMA
+        reg(1, 0x10);
+        check("SCSI : éjection", m->changeScsiCdRom("", true), 1);
+        check("SCSI : STATUS sans REQ tant qu'ACK est haut", rdr(4) & 0x3C, 0x0C);
+        check("SCSI : aucun octet DMA à servir", scsi.dmaBytesLeft(), 0);
+        check("SCSI : IRQ de phase attend la retombée d'ACK", scsi.irq(), 0);
+        std::vector<uint8_t> ejected;
+        check("SCSI : état sauvable après éjection", m->saveState(ejected), 1);
+        check("SCSI : état rechargeable après éjection", !ejected.empty() && m->loadState(ejected.data(), ejected.size()), 1);
+        reg(1, 0);
+        check("SCSI : le CHECK CONDITION reste à acquitter", phase(), 3);
+        check("SCSI : IRQ de phase propagée au MFP du TT", m->bus.read8(0xFFFA81u) >> 7, 1);
+        reg(2, 0); rdr(7);
+        // BORNE : si la phase reste DATA IN, ne pas acquitter tout le transfert erroné.
+        if (phase() == 3) check("SCSI : fin de commande interrompue", finish(), 0x02);
+        if (phase() == 0 && !scsi.inDataPhase()) {
+            command({0x03, 0, 0, 0, 18, 0});
+            s = collect();
+            finish();
+            check("SCSI : sense MEDIUM CHANGED", s.size() == 18 ? (s[2] << 8 | s[12]) : -1, 0x0628);
+        }
         // Un disque monté sur l'ID du lecteur le débranche.
         check("SCSI : disque sur l'ID du lecteur", scsi.mount(iso.string(), 2), 1);
         check("SCSI : lecteur débranché", scsi.cdRomId(), -1);

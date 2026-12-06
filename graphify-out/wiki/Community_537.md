@@ -1,44 +1,40 @@
 # Community 537
 
-> 18 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **ColumnImage** (20 connections) — `src/core/HeatMapView.hpp`
-- **HeatCell** (9 connections) — `src/core/HeatMapView.hpp`
-- **cells** (1 connections) — `src/core/HeatMapView.hpp`
-- **column** (1 connections) — `src/core/HeatMapView.hpp`
-- **dirty0** (1 connections) — `src/core/HeatMapView.hpp`
-- **dirty1** (1 connections) — `src/core/HeatMapView.hpp`
-- **h** (1 connections) — `src/core/HeatMapView.hpp`
-- **pooledX** (1 connections) — `src/core/HeatMapView.hpp`
-- **pooledY** (1 connections) — `src/core/HeatMapView.hpp`
-- **px** (1 connections) — `src/core/HeatMapView.hpp`
-- **w** (1 connections) — `src/core/HeatMapView.hpp`
-- **x0** (1 connections) — `src/core/HeatMapView.hpp`
-- **x1** (1 connections) — `src/core/HeatMapView.hpp`
-- **y0** (1 connections) — `src/core/HeatMapView.hpp`
-- **y1** (1 connections) — `src/core/HeatMapView.hpp`
-- **bg** (1 connections) — `src/core/HeatMapView.hpp`
-- **flags** (1 connections) — `src/core/HeatMapView.hpp`
-- **k** (1 connections) — `src/core/HeatMapView.hpp`
+- **PsgBusRig** (10 connections) — `tests/psg_odd_write_logic.cpp`
+- **.PsgBusRig()** (5 connections) — `tests/psg_odd_write_logic.cpp`
+- **.PsgResetRig()** (5 connections) — `tests/psg_reset_logic.cpp`
+- **.setPortBSink()** (4 connections) — `src/core/YM2149.hpp`
+- **.setPrinterSink()** (4 connections) — `src/core/YM2149.hpp`
+- **vector** (1 connections)
+- **Bus** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **portA** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **portB** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **printed** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **psg** (1 connections) — `tests/psg_odd_write_logic.cpp`
 
 ## Relationships
 
-- [Community 114](Community_114.md) (4 shared connections)
-- [Community 141](Community_141.md) (3 shared connections)
-- [Community 91](Community_91.md) (2 shared connections)
-- [Community 236](Community_236.md) (1 shared connections)
-- [Community 224](Community_224.md) (1 shared connections)
+- [Community 41](Community_41.md) (4 shared connections)
+- [Community 28](Community_28.md) (4 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 306](Community_306.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/core/YM2149.hpp`
+- `tests/psg_odd_write_logic.cpp`
+- `tests/psg_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 15 (65%)
+- INFERRED: 8 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

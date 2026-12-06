@@ -1,26 +1,25 @@
 # Community 526
 
-> 4 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **retro_vr_reference_space** (4 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_REFERENCE_SPACE_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_REFERENCE_SPACE_LOCAL** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_REFERENCE_SPACE_STAGE** (1 connections) — `src/libretro/libretro.h`
+- **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
+- **StateArchive** (1 connections)
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 106](Community_106.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 2 (67%)
+- INFERRED: 1 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

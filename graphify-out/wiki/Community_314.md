@@ -1,36 +1,33 @@
 # Community 314
 
-> 11 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **KeyZone** (14 connections) — `src/audio/MidiZones.hpp`
-- **formatZones()** (5 connections) — `src/audio/MidiZones.hpp`
-- **parseZones()** (5 connections) — `src/audio/MidiZones.hpp`
-- **routeVoice()** (3 connections) — `src/audio/MidiZones.hpp`
-- **vector** (3 connections)
-- **string** (2 connections)
-- **.operator==()** (1 connections) — `src/audio/MidiZones.hpp`
-- **channel** (1 connections) — `src/audio/MidiZones.hpp`
-- **hi** (1 connections) — `src/audio/MidiZones.hpp`
-- **lo** (1 connections) — `src/audio/MidiZones.hpp`
-- **transpose** (1 connections) — `src/audio/MidiZones.hpp`
+- **FpuFrameType** (9 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **.stateFrameSize()** (6 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **.computeFormatWord()** (5 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **.typeOfFrame()** (5 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **BUSY** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **IDLE** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **NULL_FRAME** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **UNIMP** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
 
 ## Relationships
 
-- [Community 220](Community_220.md) (4 shared connections)
-- [Community 4](Community_4.md) (4 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 555](Community_555.md) (1 shared connections)
+- [Community 63](Community_63.md) (6 shared connections)
+- [Community 2](Community_2.md) (3 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiZones.hpp`
+- `extern/moira/Moira/FPU/FPU.h`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (92%)
-- INFERRED: 2 (8%)
+- EXTRACTED: 18 (90%)
+- INFERRED: 2 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

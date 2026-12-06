@@ -1,40 +1,37 @@
 # Community 241
 
-> 13 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **run_bus030_bench.py** (16 connections) — `tools/run_bus030_bench.py`
-- **main()** (6 connections) — `tools/run_bus030_bench.py`
-- **entracte_prg()** (5 connections) — `tools/run_bus030_bench.py`
-- **bus030_prg()** (4 connections) — `tools/run_bus030_bench.py`
-- **prg()** (4 connections) — `tools/run_bus030_bench.py`
-- **falcon_nvram_hex()** (3 connections) — `tools/run_bus030_bench.py`
-- **run()** (3 connections) — `tools/run_bus030_bench.py`
-- **w()** (3 connections) — `tools/run_bus030_bench.py`
-- **machines()** (2 connections) — `tools/run_bus030_bench.py`
-- **Copie la routine sur une adresse multiple de 16 (comme $1F400), vide les…** (1 connections) — `tools/run_bus030_bench.py`
-- **NVRAM d'usine de NeoST, mode de démarrage `boot_mode` (cf. run_falcon_demos.py).** (1 connections) — `tools/run_bus030_bench.py`
-- **Banc des cycles de bus du 68030 (Falcon, TT) : boucles chronométrées par la…** (1 connections) — `tools/run_bus030_bench.py`
-- **En-tête GEMDOS $601A ; drapeaux 7 (chargement, Malloc et pile en TT-RAM) si…** (1 connections) — `tools/run_bus030_bench.py`
+- **Rig** (16 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.cr()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.send()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.count()** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **pair** (1 connections)
+- **vector** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **got** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **k** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **m** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **s** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
 
 ## Relationships
 
-- [Community 26](Community_26.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 30](Community_30.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
+- [Community 142](Community_142.md) (4 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_bus030_bench.py`
+- `tests/ikbd_sci_framing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 16 (89%)
+- INFERRED: 2 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

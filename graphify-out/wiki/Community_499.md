@@ -1,25 +1,25 @@
 # Community 499
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Key** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **name** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **sc** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **sticky** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **x0** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **x1** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **y0** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **y1** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **RuntimeOptions** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **driveSound** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **driveVolume** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **fastFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **midiIn** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mouseSpeed** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mouseStick** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 223](Community_223.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 571](Community_571.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/KeyboardWindow.cpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 

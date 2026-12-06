@@ -1,54 +1,55 @@
 # Community 71
 
-> 25 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **Rig** (27 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.data()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_sector_dam_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_sector_dam_logic.cpp`
-- **live** (1 connections) — `tests/stx_sector_dam_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_sector_dam_logic.cpp`
-- **psg** (1 connections) — `tests/stx_sector_dam_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_sector_dam_logic.cpp`
-- **sched** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **ComposeParams** (22 connections) — `src/core/HeatMapView.hpp`
+- **MemoryMap** (19 connections) — `src/core/HeatMapView.hpp`
+- **RegionSpan** (11 connections) — `src/core/HeatMapView.hpp`
+- **watchSpans()** (9 connections) — `src/core/HeatMapView.cpp`
+- **cellAddress()** (6 connections) — `src/core/HeatMapView.cpp`
+- **.operator[]()** (2 connections) — `src/core/HeatMapView.hpp`
+- **changed** (1 connections) — `src/core/HeatMapView.hpp`
+- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
+- **heat** (1 connections) — `src/core/HeatMapView.hpp`
+- **layout** (1 connections) — `src/core/HeatMapView.hpp`
+- **levels** (1 connections) — `src/core/HeatMapView.hpp`
+- **map** (1 connections) — `src/core/HeatMapView.hpp`
+- **maxCount** (1 connections) — `src/core/HeatMapView.hpp`
+- **now** (1 connections) — `src/core/HeatMapView.hpp`
+- **show** (1 connections) — `src/core/HeatMapView.hpp`
+- **t** (1 connections) — `src/core/HeatMapView.hpp`
+- **viewH** (1 connections) — `src/core/HeatMapView.hpp`
+- **viewW** (1 connections) — `src/core/HeatMapView.hpp`
+- **HeatMap** (1 connections)
+- **addressDigits** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **base** (1 connections) — `src/core/HeatMapView.hpp`
+- **base2** (1 connections) — `src/core/HeatMapView.hpp`
+- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **data** (1 connections) — `src/core/HeatMapView.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 80](Community_80.md) (5 shared connections)
-- [Community 142](Community_142.md) (3 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 433](Community_433.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
+- [Community 141](Community_141.md) (12 shared connections)
+- [Community 4](Community_4.md) (9 shared connections)
+- [Community 114](Community_114.md) (6 shared connections)
+- [Community 121](Community_121.md) (3 shared connections)
+- [Community 60](Community_60.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
+- [Community 273](Community_273.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_sector_dam_logic.cpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (77%)
-- INFERRED: 11 (23%)
+- EXTRACTED: 57 (92%)
+- INFERRED: 5 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,73 +1,75 @@
 # Community 214
 
-> 127 nodes
+> 116 nodes
 
 ## Key Concepts
 
-- **AppLoop.cpp** (106 connections) — `src/gui/AppLoop.cpp`
 - **Frame** (71 connections) — `src/gui/AppLoop.cpp`
-- **App** (46 connections)
+- **App.cpp** (70 connections) — `src/gui/App.cpp`
 - **saveConfig()** (40 connections) — `src/gui/App.cpp`
-- **appLoop()** (27 connections) — `src/gui/AppLoop.cpp`
-- **drawStatusBar()** (20 connections) — `src/gui/AppLoop.cpp`
-- **runKioskMenu()** (20 connections) — `src/gui/AppLoop.cpp`
-- **.keyEvent()** (17 connections) — `src/core/Machine.hpp`
-- **drawMenuBar()** (17 connections) — `src/gui/AppLoop.cpp`
-- **drawSideWindows()** (17 connections) — `src/gui/AppLoop.cpp`
-- **KioskNav** (16 connections) — `src/gui/AppLoop.cpp`
-- **.mountedPath()** (16 connections) — `src/io/Fdc.hpp`
-- **appShutdown()** (16 connections) — `src/gui/AppLoop.cpp`
-- **drawDesktopChrome()** (16 connections) — `src/gui/AppLoop.cpp`
-- **applyRequests()** (14 connections) — `src/gui/AppLoop.cpp`
+- **consumeProfileRequests()** (29 connections) — `src/gui/AppLoop.cpp`
+- **App::midiOutApply()** (21 connections) — `src/gui/App.cpp`
+- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
+- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
+- **string** (18 connections)
+- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
+- **resolveData()** (15 connections) — `src/gui/App.cpp`
+- **App::modemApply()** (13 connections) — `src/gui/App.cpp`
 - **consumeConfigRequests()** (13 connections) — `src/gui/AppLoop.cpp`
-- **.colorMonitor()** (12 connections) — `src/io/Mfp.hpp`
-- **consumeDongleRequests()** (11 connections) — `src/gui/AppLoop.cpp`
+- **.resolvePath()** (12 connections) — `src/gui/App.hpp`
+- **consumeUsbNatRequests()** (12 connections) — `src/gui/AppLoop.cpp`
+- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
+- **consumeMixMidiRequests()** (11 connections) — `src/gui/AppLoop.cpp`
 - **consumeStorageRequests()** (11 connections) — `src/gui/AppLoop.cpp`
-- **consumeMachineRequests()** (10 connections) — `src/gui/AppLoop.cpp`
-- **loadQuickState()** (10 connections) — `src/gui/AppLoop.cpp`
-- **pollMidiDevices()** (10 connections) — `src/gui/AppLoop.cpp`
-- **kioskScanDisks()** (10 connections) — `src/gui/KioskMenu.cpp`
-- **beginDraw()** (9 connections) — `src/gui/AppLoop.cpp`
+- **.etherApply()** (10 connections) — `src/gui/App.hpp`
+- **.natApply()** (10 connections) — `src/gui/App.hpp`
+- **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
+- **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
+- **App::falconIdeApply()** (9 connections) — `src/gui/App.cpp`
+- **consumeApplyRequests()** (9 connections) — `src/gui/AppLoop.cpp`
 - **consumeSessionRequests()** (9 connections) — `src/gui/AppLoop.cpp`
-- *... and 102 more nodes in this community*
+- **consumeSynthRequests()** (9 connections) — `src/gui/AppLoop.cpp`
+- *... and 91 more nodes in this community*
 
 ## Relationships
 
-- [Community 4](Community_4.md) (51 shared connections)
-- [Community 442](Community_442.md) (32 shared connections)
-- [Community 508](Community_508.md) (28 shared connections)
-- [Community 319](Community_319.md) (22 shared connections)
-- [Community 48](Community_48.md) (17 shared connections)
-- [Community 160](Community_160.md) (13 shared connections)
-- [Community 44](Community_44.md) (12 shared connections)
-- [Community 40](Community_40.md) (10 shared connections)
-- [Community 1](Community_1.md) (10 shared connections)
-- [Community 10](Community_10.md) (8 shared connections)
-- [Community 101](Community_101.md) (8 shared connections)
-- [Community 228](Community_228.md) (7 shared connections)
+- [Community 118](Community_118.md) (42 shared connections)
+- [Community 69](Community_69.md) (40 shared connections)
+- [Community 129](Community_129.md) (31 shared connections)
+- [Community 94](Community_94.md) (22 shared connections)
+- [Community 1](Community_1.md) (22 shared connections)
+- [Community 38](Community_38.md) (17 shared connections)
+- [Community 10](Community_10.md) (17 shared connections)
+- [Community 128](Community_128.md) (16 shared connections)
+- [Community 40](Community_40.md) (12 shared connections)
+- [Community 150](Community_150.md) (11 shared connections)
+- [Community 140](Community_140.md) (8 shared connections)
+- [Community 122](Community_122.md) (8 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/audio/Audio.hpp`
-- `src/core/Bus.hpp`
+- `docs/TT_BRINGUP.md`
+- `src/audio/DriveSound.hpp`
+- `src/audio/MidiOutHost.hpp`
 - `src/core/Machine.hpp`
 - `src/core/Rewind.hpp`
+- `src/core/YM2149.hpp`
 - `src/gui/App.cpp`
 - `src/gui/App.hpp`
 - `src/gui/AppLoop.cpp`
-- `src/gui/ConfigWindow.cpp`
-- `src/gui/JoyMap.cpp`
-- `src/gui/KioskMenu.cpp`
-- `src/gui/StScreenView.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/Mfp.hpp`
-- `src/main.cpp`
+- `src/headless/main_headless.cpp`
+- `src/io/Isp1160.hpp`
+- `src/io/MidiAcia.hpp`
+- `src/io/Ne2000.hpp`
+- `src/io/UsbDevice.hpp`
+- `src/net/NatBackend.cpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 360 (60%)
-- INFERRED: 245 (40%)
+- EXTRACTED: 313 (56%)
+- INFERRED: 246 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

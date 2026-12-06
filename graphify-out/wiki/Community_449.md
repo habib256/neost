@@ -4,22 +4,24 @@
 
 ## Key Concepts
 
-- **AccessWidth** (4 connections) — `src/core/Bus.cpp`
-- **.AccessWidth()** (1 connections) — `src/core/Bus.cpp`
-- **.~AccessWidth()** (1 connections) — `src/core/Bus.cpp`
-- **saved** (1 connections) — `src/core/Bus.cpp`
+- **Output** (7 connections) — `src/core/Crossbar.hpp`
+- **Headphone** (1 connections) — `src/core/Crossbar.hpp`
+- **Monitor** (1 connections) — `src/core/Crossbar.hpp`
+- **Speaker** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,12 +1,13 @@
 # Mfp
 
-> God node · 292 connections · `src/io/Mfp.hpp`
+> God node · 314 connections · `src/io/Mfp.hpp`
 
 **Community:** [Community 6](Community_6.md)
 
 ## Connections by Relation
 
 ### contains
+- Mfp.hpp `EXTRACTED`
 - Mfp.hpp `EXTRACTED`
 
 ### defines
@@ -36,8 +37,8 @@
 - .write8() `EXTRACTED`
 - .read8() `EXTRACTED`
 - .setScheduler() `EXTRACTED`
-- .serialize() `EXTRACTED`
 - .gpipSetLine() `EXTRACTED`
+- .serialize() `EXTRACTED`
 - .raiseAt() `EXTRACTED`
 - .writeTimerCtrl() `EXTRACTED`
 - .receiveByte() `EXTRACTED`
@@ -49,17 +50,16 @@
 - .readTimerData() `EXTRACTED`
 - .timerA_setLineInput() `EXTRACTED`
 - .updateIrq() `EXTRACTED`
-- .gpipInput() `EXTRACTED`
 - .colorMonitor() `EXTRACTED`
-- .setColorMonitor() `EXTRACTED`
 - .advanceSerialTx() `EXTRACTED`
-- *…and 110 more `method` connection(s) not listed (lowest-degree first to go)*
+- .gpipInput() `EXTRACTED`
+- .setSerialSink() `EXTRACTED`
+- *…and 132 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
-- testTosImageLoad() `INFERRED`
-- .reset() `INFERRED`
 - .hardReset() `INFERRED`
 - .reconfigure() `INFERRED`
+- .reset() `INFERRED`
 - Machine::installSchedulerCallbacks() `INFERRED`
 - testMfpGpipLines() `INFERRED`
 - testMfpAsyncBreak() `INFERRED`
@@ -76,7 +76,8 @@
 - Bus::peripheralReset() `INFERRED`
 - .Rig() `INFERRED`
 - .Rig() `INFERRED`
-- *…and 38 more `references` connection(s) not listed (lowest-degree first to go)*
+- .Rig() `INFERRED`
+- *…and 37 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

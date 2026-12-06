@@ -1269,6 +1269,13 @@ constexpr unsigned kKeyboardPort = 2, kMousePort = 3;
 unsigned g_portDevice[4] = {RETRO_DEVICE_JOYPAD, RETRO_DEVICE_JOYPAD, RETRO_DEVICE_NONE, RETRO_DEVICE_NONE};
 bool polledKeyboard() { return (g_portDevice[kKeyboardPort] & RETRO_DEVICE_MASK) == RETRO_DEVICE_KEYBOARD; }
 
+void setKeyboardKey(uint8_t sc, bool down) {
+    if (g_s.keyHeld[sc] == down) return;
+    g_s.keyHeld[sc] = down;
+    if (g_s.machine && !g_s.padKeys[sc] && !neost::lr::oskKeyHeld(sc))
+        g_s.machine->keyEvent(sc, down);
+}
+
 void RETRO_CALLCONV onKeyboard(bool down, unsigned keycode, uint32_t, uint16_t) {
     if (!g_s.machine || polledKeyboard()) return;
     uint8_t sc;
@@ -1280,28 +1287,35 @@ void RETRO_CALLCONV onKeyboard(bool down, unsigned keycode, uint32_t, uint16_t) 
         // Déjà relâchée au ST par une reprise d'état (resyncKeyboard) : rien à relâcher.
         if (!sc || !g_s.keyHeld[sc]) return;
     }
-    g_s.keyHeld[sc] = down;
-    g_s.machine->keyEvent(sc, down);
+    setKeyboardKey(sc, down);
 }
 
 // Clavier relu (port 3) : chaque RETROK de la table, OU par scancode (Ctrl gauche et
-// droit, F11/Help…), fronts seulement.
-void pollKeyboard(Machine& m) {
+// droit, F11/Help…).
+std::array<bool, 128> readKeyboard() {
     std::array<bool, 128> now{};
     for (unsigned k = 1; k < RETROK_LAST; ++k) {
         const uint8_t sc = scancodeFor(k);
         if (sc && sc < now.size() && g_inputState(kKeyboardPort, RETRO_DEVICE_KEYBOARD, 0, k)) now[sc] = true;
     }
-    for (std::size_t sc = 1; sc < now.size(); ++sc)
-        if (now[sc] != g_s.keyHeld[sc]) m.keyEvent(uint8_t(sc), now[sc]);
-    g_s.keyHeld = now;
+    return now;
+}
+
+void applyPolledKeys(Machine& m, const std::array<bool, 128>& pad) {
+    // Clavier relu et manettes sont échantillonnés ensemble : une touche qui passe
+    // d'une source à l'autre dans cette trame reste tenue.
+    const auto keyboard = polledKeyboard() ? readKeyboard() : g_s.keyHeld;
+    for (std::size_t sc = 1; sc < pad.size(); ++sc) {
+        const bool before = g_s.padKeys[sc] || g_s.keyHeld[sc];
+        const bool after = pad[sc] || keyboard[sc];
+        if (after != before && !neost::lr::oskKeyHeld(uint8_t(sc))) m.keyEvent(uint8_t(sc), after);
+    }
+    g_s.padKeys = pad;
+    g_s.keyHeld = keyboard;
 }
 
 void releaseKeyboard() {
-    if (g_s.machine)
-        for (std::size_t sc = 1; sc < g_s.keyHeld.size(); ++sc)
-            if (g_s.keyHeld[sc]) g_s.machine->keyEvent(uint8_t(sc), false);
-    g_s.keyHeld.fill(false);
+    for (std::size_t sc = 1; sc < g_s.keyHeld.size(); ++sc) setKeyboardKey(uint8_t(sc), false);
     g_s.callbackKeys = {};
 }
 
@@ -1309,15 +1323,17 @@ void releaseKeyboard() {
 // tient. Celles que l'hôte ne tient plus sont relâchées (leur relâchement ne viendra
 // jamais : touche F2 de la sauvegarde rapide, répétée sans fin par le TOS). Celles qu'il
 // tient encore n'envoient rien : une reprise par trame (anticipation) ne change pas la
-// partie. Une touche que l'hôte tient et que l'état ignore n'est pas tapée (F4 de la
-// reprise rapide).
+// partie. Si la manette ou le clavier virtuel tient déjà la touche dans l'état,
+// le clavier physique peut la garder lui aussi sans la retaper. Une touche absente
+// de l'état n'est pas tapée (F4 de la reprise rapide).
 void resyncKeyboard(const std::array<bool, 128>& saved) {
     std::array<bool, 128> host{};
     for (unsigned k = 1; k < RETROK_LAST; ++k)
         if (const uint8_t sc = g_s.callbackKeys.held(int(k))) host[sc & 127] = true;
     for (std::size_t sc = 1; sc < saved.size(); ++sc) {
-        g_s.keyHeld[sc] = saved[sc] && host[sc];
-        if (saved[sc] && !host[sc] && !g_s.padKeys[sc]) g_s.machine->keyEvent(uint8_t(sc), false);
+        const bool shared = g_s.padKeys[sc] || neost::lr::oskKeyHeld(uint8_t(sc));
+        g_s.keyHeld[sc] = host[sc] && (saved[sc] || shared);
+        if (saved[sc] && !host[sc] && !shared) g_s.machine->keyEvent(uint8_t(sc), false);
     }
     g_s.keyHeld[0] = false;
 }
@@ -1647,9 +1663,7 @@ bool checkMissingMemory() {
     return true;
 }
 
-// Manettes → Machine (liaisons, périphériques, tir automatique : InputMap). Les touches
-// tapées par les manettes partent sur leurs fronts seulement, pour ne pas écraser le
-// clavier ; g_s.padKeys retient ce qui a été envoyé.
+// Manettes → Machine (liaisons, périphériques, tir automatique : InputMap).
 void applyInput() {
     Machine& m = *g_s.machine;
     if (g_inputPoll) g_inputPoll();
@@ -1679,17 +1693,13 @@ void applyInput() {
     for (int pad = 0; pad < 2; ++pad)
         if (f.steAnalog[pad]) m.bus.setStePadAnalog(pad, f.steAx[pad], f.steAy[pad]);
     m.setParallelJoysticks(f.parallel, f.par[0], f.par[1]);
-    for (std::size_t sc = 1; sc < f.keys.size(); ++sc)
-        if (f.keys[sc] != g_s.padKeys[sc]) m.keyEvent(uint8_t(sc), f.keys[sc]);
-    g_s.padKeys = f.keys;
+    applyPolledKeys(m, f.keys);
     if (f.actions & lrinput::kActNextDisk) insertNextDisk();
     if (f.actions & lrinput::kActPrevDisk) insertPrevDisk();
     if (f.actions & lrinput::kActSwapPorts)
         notify(lrinput::portsSwapped() ? "Joystick ports swapped: player 1 on port 0"
                                        : "Joystick ports normal: player 1 on port 1", 2000);
     lrinput::applyTurbo(g_env, f.turbo);
-
-    if (polledKeyboard()) pollKeyboard(m);
 
     // Souris : celle de l'hôte (ou du port 4 réglé pour le netplay), plus les manettes
     // (stick droit du joueur 1, périphérique « souris Atari », boutons liés).
@@ -2606,9 +2616,11 @@ RETRO_API void retro_init(void) {
         g_env(RETRO_ENVIRONMENT_SET_KEYBOARD_CALLBACK, &kb);
         registerDiskControl();
     }
-    // Clavier virtuel et aide (Osk.hpp) : les touches par le chemin du clavier hôte.
+    // Osk ne signale que les fronts de l'ensemble de ses propres sources.
     neost::lr::OskHost osk;
-    osk.key = [](uint8_t sc, bool down) { if (g_s.machine) g_s.machine->keyEvent(sc, down); };
+    osk.key = [](uint8_t sc, bool down) {
+        if (g_s.machine && !g_s.keyHeld[sc] && !g_s.padKeys[sc]) g_s.machine->keyEvent(sc, down);
+    };
     osk.info = [] {
         neost::lr::OskInfo i;
         if (!g_s.machine) return i;
@@ -2687,6 +2699,7 @@ RETRO_API void retro_reset(void) {
     g_s.latch.reset();
     neost::lr::oskForgetHeld();
     g_s.padKeys.fill(false);   // l'IKBD a tout oublié : un bouton encore tenu retape sa touche
+    g_s.keyHeld.fill(false);
 }
 
 RETRO_API bool retro_load_game(const retro_game_info* game) {

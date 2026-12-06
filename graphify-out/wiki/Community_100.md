@@ -1,70 +1,60 @@
 # Community 100
 
-> 88 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **sys** (150 connections)
-- **trace_diff.py** (18 connections) — `tools/trace_diff.py`
-- **run_spec512_truth.py** (16 connections) — `tools/run_spec512_truth.py`
-- **io** (14 connections)
-- **main()** (13 connections) — `tools/run_spec512_truth.py`
-- **parse()** (12 connections) — `tools/trace_diff.py`
-- **TraceRegisters** (11 connections) — `tools/test_timing_oracle.py`
-- **Insn** (10 connections) — `tools/trace_diff.py`
-- **parse_hatari()** (10 connections) — `tools/trace_diff.py`
-- **check_spec512_verdicts.py** (10 connections) — `tools/check_spec512_verdicts.py`
-- **fetch_etalons.py** (10 connections) — `tools/fetch_etalons.py`
-- **main()** (9 connections) — `tools/trace_diff.py`
-- **report_periods()** (9 connections) — `tools/trace_diff.py`
-- **check_gemdos_ab.py** (9 connections) — `tools/check_gemdos_ab.py`
-- **fetch_disk.py** (9 connections) — `tools/fetch_disk.py`
-- **run_cyclebench.py** (9 connections) — `tools/run_cyclebench.py`
-- **contextlib** (8 connections)
-- **measure()** (7 connections) — `tools/run_cyclebench.py`
-- **collections** (7 connections)
-- **Fat** (6 connections) — `tools/run_spec512_truth.py`
-- **main()** (6 connections) — `tools/check_spec512_verdicts.py`
-- **main()** (5 connections) — `tools/check_gemdos_ab.py`
-- **main()** (5 connections) — `tools/fetch_disk.py`
-- **download_zip_member()** (5 connections) — `tools/fetch_etalons.py`
-- **.walk()** (5 connections) — `tools/run_spec512_truth.py`
-- *... and 63 more nodes in this community*
+- **HayesModem.cpp** (35 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
+- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
+- **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
+- **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
+- **.execute()** (9 connections) — `src/net/HayesModem.hpp`
+- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
+- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
+- **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
+- **.out()** (7 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
+- **string** (7 connections)
+- **dial_** (5 connections) — `src/net/HayesModem.hpp`
+- **.dropIncoming()** (5 connections) — `src/net/HayesModem.hpp`
+- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
+- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
+- **.baud()** (4 connections) — `src/net/HayesModem.cpp`
+- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
+- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
+- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::resetProfile()** (3 connections) — `src/net/HayesModem.cpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 26](Community_26.md) (50 shared connections)
-- [Community 3](Community_3.md) (30 shared connections)
-- [Community 18](Community_18.md) (23 shared connections)
-- [Community 151](Community_151.md) (16 shared connections)
-- [Community 102](Community_102.md) (14 shared connections)
-- [Community 459](Community_459.md) (9 shared connections)
-- [Community 30](Community_30.md) (7 shared connections)
-- [Community 648](Community_648.md) (6 shared connections)
-- [Community 146](Community_146.md) (6 shared connections)
-- [Community 8](Community_8.md) (6 shared connections)
-- [Community 127](Community_127.md) (5 shared connections)
-- [Community 273](Community_273.md) (3 shared connections)
+- [Community 56](Community_56.md) (23 shared connections)
+- [Community 495](Community_495.md) (11 shared connections)
+- [Community 69](Community_69.md) (5 shared connections)
+- [Community 48](Community_48.md) (3 shared connections)
+- [Community 129](Community_129.md) (3 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 19](Community_19.md) (2 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
+- [Community 452](Community_452.md) (2 shared connections)
+- [Community 606](Community_606.md) (2 shared connections)
+- [Community 227](Community_227.md) (1 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_gemdos_ab.py`
-- `tools/check_spec512_verdicts.py`
-- `tools/drive.py`
-- `tools/dsp_lockstep/patch_hatari.py`
-- `tools/fetch_disk.py`
-- `tools/fetch_etalons.py`
-- `tools/make_blankline_test.py`
-- `tools/make_doublerez_test.py`
-- `tools/run_cyclebench.py`
-- `tools/run_spec512_truth.py`
-- `tools/test_timing_oracle.py`
-- `tools/trace_diff.py`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 364 (99%)
-- INFERRED: 4 (1%)
+- EXTRACTED: 92 (72%)
+- INFERRED: 36 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

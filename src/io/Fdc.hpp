@@ -150,6 +150,8 @@ public:
     // « ./ », casse d'un système de fichiers qui l'ignore), lexical en repli quand l'un
     // des deux n'existe pas. Publique : la GUI s'en sert pour son message.
     static bool sameHostFile(const std::string& a, const std::string& b);
+    // Compagnon STX/IPF déduit de la signature de l'image, avant le montage.
+    static std::string imageCompanionPath(const std::string& path);
 
     // Auto-test déterministe du couple encodeMsa/decodeMsa (aucun disque requis) :
     // le ré-encodage .MSA réécrit le fichier de l'utilisateur, un aller-retour non
@@ -210,6 +212,7 @@ public:
     // secteur de boot, secteur trouvé par son champ ID. Faux si absent ou illisible.
     bool readLogicalSector(int drive, int lsn, uint8_t* out512) const;
     const std::string& mountedPath(int drive = 0) const { return drive_[drive & 1].path; }
+    const std::string& mountedCompanionPath(int drive = 0) const { return drive_[drive & 1].wd1772Path; }
 
     // --- Retour arrière (core/Rewind) -------------------------------------------
     // Le save-state ne porte pas le contenu des disquettes (le fichier hôte le porte,
@@ -418,9 +421,12 @@ public:
     void     refreshDriveSide();
 
 private:
+    bool loadImage(const std::string& path, int drive, bool probe);
+
     // Une disquette montée (lecteur A ou B).
     struct FloppyDisk {
         std::vector<uint8_t> image;             // contenu (.st brut, .msa décompressé)
+        std::vector<uint8_t> hostImage;         // contenu logique lu au montage, puis écrit avec succès
         std::string          path;              // chemin monté ("" = vide)
         int  spt = 9, sides = 2;                // géométrie (BPB)
         int  density = 1;                       // densité du média : 1=DD, 2=HD, 4=ED (cf. Hatari FloppyDensity)

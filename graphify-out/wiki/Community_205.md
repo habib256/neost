@@ -1,53 +1,52 @@
 # Community 205
 
-> 21 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **.geometryFor()** (12 connections) — `src/core/Shifter.hpp`
-- **.resizeFor()** (10 connections) — `src/core/Shifter.hpp`
-- **FrameGeometry** (7 connections) — `src/core/Shifter.hpp`
-- **Shifter::glueBenchReplay()** (7 connections) — `src/core/VideoGlue.cpp`
-- **Mode** (5 connections) — `src/core/Shifter.hpp`
-- **.frameTimingChanged()** (5 connections) — `src/core/Shifter.hpp`
-- **Shifter::geometry()** (5 connections) — `src/core/Shifter.cpp`
-- **Shifter::syncGlueFrame()** (3 connections) — `src/core/VideoGlue.cpp`
-- **Mode** (2 connections)
-- **Geometry** (2 connections)
-- **array** (1 connections)
-- **vector** (1 connections)
-- **Geometry** (1 connections)
-- **ah** (1 connections) — `src/core/Shifter.hpp`
-- **h** (1 connections) — `src/core/Shifter.hpp`
-- **w** (1 connections) — `src/core/Shifter.hpp`
-- **x** (1 connections) — `src/core/Shifter.hpp`
-- **y** (1 connections) — `src/core/Shifter.hpp`
-- **High** (1 connections) — `src/core/Shifter.hpp`
-- **Low** (1 connections) — `src/core/Shifter.hpp`
-- **Medium** (1 connections) — `src/core/Shifter.hpp`
+- **HLine** (21 connections) — `src/core/Videl.hpp`
+- **Timing** (21 connections) — `src/core/Videl.hpp`
+- **.divider()** (5 connections) — `src/core/Videl.hpp`
+- **.baseHz()** (4 connections) — `src/core/Videl.hpp`
+- **Videl::layout()** (4 connections) — `src/core/Videl.cpp`
+- **Layout** (1 connections)
+- **clk25** (1 connections) — `src/core/Videl.hpp`
+- **cpp** (1 connections) — `src/core/Videl.hpp`
+- **cycles** (1 connections) — `src/core/Videl.hpp`
+- **div** (1 connections) — `src/core/Videl.hpp`
+- **half** (1 connections) — `src/core/Videl.hpp`
+- **hbb** (1 connections) — `src/core/Videl.hpp`
+- **hbe** (1 connections) — `src/core/Videl.hpp`
+- **len** (1 connections) — `src/core/Videl.hpp`
+- **start** (1 connections) — `src/core/Videl.hpp`
+- **uc** (1 connections) — `src/core/Videl.hpp`
+- **units** (1 connections) — `src/core/Videl.hpp`
+- **valid** (1 connections) — `src/core/Videl.hpp`
+- **cyclesPerLine** (1 connections) — `src/core/Videl.hpp`
+- **dbl** (1 connections) — `src/core/Videl.hpp`
+- **displayLines** (1 connections) — `src/core/Videl.hpp`
+- **dispStartLine** (1 connections) — `src/core/Videl.hpp`
+- **fieldHz** (1 connections) — `src/core/Videl.hpp`
+- **halfLines** (1 connections) — `src/core/Videl.hpp`
+- **interlace** (1 connections) — `src/core/Videl.hpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (9 shared connections)
-- [Community 88](Community_88.md) (5 shared connections)
-- [Community 423](Community_423.md) (5 shared connections)
-- [Community 161](Community_161.md) (2 shared connections)
-- [Community 291](Community_291.md) (2 shared connections)
+- [Community 252](Community_252.md) (7 shared connections)
+- [Community 162](Community_162.md) (6 shared connections)
+- [Community 316](Community_316.md) (1 shared connections)
 - [Community 246](Community_246.md) (1 shared connections)
-- [Community 270](Community_270.md) (1 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/VideoGlue.cpp`
+- `src/core/Videl.cpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 44 (92%)
-- INFERRED: 4 (8%)
+- EXTRACTED: 41 (84%)
+- INFERRED: 8 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

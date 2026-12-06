@@ -1,31 +1,26 @@
 # Community 638
 
-> 9 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Palette** (8 connections) — `src/core/HeatMapView.cpp`
-- **kindColor()** (4 connections) — `src/core/HeatMapView.cpp`
-- **.Palette()** (3 connections) — `src/core/HeatMapView.cpp`
-- **.pack()** (2 connections) — `src/core/HeatMapView.cpp`
-- **Rgb** (1 connections)
-- **bg** (1 connections) — `src/core/HeatMapView.cpp`
-- **bgOnly** (1 connections) — `src/core/HeatMapView.cpp`
-- **flash** (1 connections) — `src/core/HeatMapView.cpp`
-- **kind** (1 connections) — `src/core/HeatMapView.cpp`
+- **Dest** (6 connections) — `src/core/Crossbar.hpp`
+- **Dac** (1 connections) — `src/core/Crossbar.hpp`
+- **DmaRecord** (1 connections) — `src/core/Crossbar.hpp`
+- **DspRecv** (1 connections) — `src/core/Crossbar.hpp`
+- **ExtOut** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 114](Community_114.md) (3 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

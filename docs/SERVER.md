@@ -289,7 +289,7 @@ Arité stricte : un argument de trop est une erreur.
 
 | commande | réponse | sémantique et bornes |
 |---|---|---|
-| `hello` | `ok neost=… machine=… ram=… tos=… disk=… diskb=… driveb=on\|off fastfdc=… mono=0\|1 fpu=0\|1 cart=… gemdos=… acsi=… fdcseed=… quartz=… mfpphase=… commit=… built=…` | informatif : les chemins peuvent contenir des espaces ; `disk`/`diskb` = image montée **à l'instant**, `-` si le lecteur est vide. `cart`/`gemdos`/`acsi` : `-` si absent ; `fdcseed` : `-` sans `--fdc-seed` (depuis le 2026-11-12 : deux sessions de matériel différent ne partagent plus le même `hello`) ; `quartz` (`pal`, `32042`, `32216`) et `mfpphase` (0 à 63) : horloges de session, `--quartz` et `--mfp-phase-seed` (`DEV.md` § Modèle d'horloge). `commit` = hash court de HEAD, suffixé `+xxxxxxxx` si l'arbre de travail diffère de HEAD, `nogit` hors dépôt ; `built` = ISO 8601 sans espace. Un banc compare `commit` à `git rev-parse --short=12 HEAD` et **refuse un binaire périmé** (même valeur en tête de `--version`) |
+| `hello` | `ok neost=… machine=… ram=… tos=… disk=… diskb=… driveb=on\|off fastfdc=… mono=0\|1 fpu=0\|1 fpu_model=… cpu=… fast_ram_mib=… …` | Les chemins peuvent contenir des espaces. `disk` et `diskb` désignent les images montées **à l'instant**, avec `-` si le lecteur est vide. La configuration et l'identité de build sont détaillées ci-dessous. |
 | `run N` | `ok <champs>` | N trames, 0 ≤ N ≤ 10 000 000 ; entrées inchangées |
 | `play SCRIPT` | `ok <champs>` | grammaire § 3 ; un masque **posé avant** chaque trame ; le dernier masque **reste posé** ; le port 0 est **mis à zéro** pendant le script ; total ≤ 10 M trames ; un script fautif ne joue **rien** |
 | `joy P1 [P0]` | `ok` | état tenu jusqu'au prochain `joy`/`play` ; bits haut 01 bas 02 gauche 04 droite 08 feu 80 |
@@ -299,8 +299,8 @@ Arité stricte : un argument de trop est une erreur.
 | `observe` | `ok <champs>` | sans avancer |
 | `save N` | `ok bytes=<taille>` | emplacement 0 ≤ N < `--server-slots` (64 par défaut, max 4096) ; mémorise l'état, la trame **et le joystick tenu**. `err save: <motif>` sinon — notamment pendant un blit HOG à cheval sur la fin de trame (instruction garée, `The CPU is halted by a blitter transfer…`) : réessayer après quelques `run` |
 | `load N` | `ok <champs>` | restaure les trois ; `err load: <motif>` si vide ou refusé (CRC, version, ROM, machine…) — la machine reste intacte. Pendant une instruction garée, l'état entier est validé, puis l'instruction est **abandonnée** (comme un reset) et l'état chargé ; refusé, l'instruction continue |
-| `export N FICHIER` | `ok bytes=<taille>` | le fichier est relisible par `--load-state` et par `import` |
-| `import N FICHIER` | `ok bytes=<taille>` | magie vérifiée à l'import ; la trame de l'emplacement devient **0** (un fichier ne la porte pas). Le joystick tenu n'est pas remis à 0 : le `load` qui suit reprend celui que l'état porte, comme `--load-state FICHIER` (depuis le 2026-10-20) |
+| `export N FICHIER` | `ok bytes=<taille>` | le fichier est relisible par `--load-state` et par `import`. Il remplace l'ancien fichier après écriture et fermeture complètes, comme `--save-state`. |
+| `import N FICHIER` | `ok bytes=<taille>` | magie, version et CRC vérifiés avant de remplacer l'emplacement. La compatibilité avec la session est vérifiée par `load`. La limite de lecture est de 64 Mio plus la RAM rapide configurée, comme pour `--load-state`. La trame devient **0** et le joystick tenu est repris de l'état lors du `load`. |
 | `probe NOM=ADR:LEN` | `ok` | ajoute une sonde (LEN 1, 2 ou 4) ; nom ≤ 64 caractères, unique |
 | `shot FICHIER.ppm` | `ok` | capture PPM (P6) |
 | `slots` | `ok used=<n>/<max> bytes=<total>` | |
@@ -308,11 +308,32 @@ Arité stricte : un argument de trop est une erreur.
 | `eject A\|B` | `ok drive=<A\|B> path=-` | même fenêtre (WPRT forcé), puis lecteur vide (le TOS lit « Drive not ready ») |
 | `quit` | `ok bye` | alias `exit` ; puis le processus sort (code 0) ; une fin de stdin fait pareil |
 
+**Identité de `hello`.** `ram` indique la ST-RAM, `fast_ram_mib` la RAM rapide en Mio et
+`cpu` le modèle du processeur. Le Falcon à 68040 ou 68LC040 ajoute `cpu_mhz`.
+`fpu` indique la présence de l'unité de calcul et `fpu_model` son modèle, ou `-` en
+son absence. `cart`, `gemdos`, `acsi` et `fdcseed` valent `-` en l'absence du
+périphérique ou de la graine correspondante. `quartz` (`pal`, `32042`, `32216`) et
+`mfpphase` (0 à 63) décrivent les horloges de session (voir `DEV.md`, modèle d'horloge).
+`commit` est le hash court de HEAD, suffixé `+xxxxxxxx` si l'arbre diffère de HEAD,
+ou `nogit` hors dépôt. `built` est en ISO 8601 sans espace. Un banc compare `commit`
+à `git rev-parse --short=12 HEAD` pour refuser un binaire périmé.
+
 **Compteur de trames.** Il part de 0 au démarrage (ou après `--load-state`), avance de 1 par
 trame émulée, et **est restauré par `load`** : la trame publiée après un `load` est celle du
 `save`. C'est ce qui rend la datation des cellules comparable d'une branche à l'autre.
 
 **Médias et états.** Un save-state ne contient **pas** la disquette (ni son contenu ni son chemin, comme `--save-state`) : `load` après un `insert` reprend la machine **avec la disquette montée maintenant**. Pour rejouer une cellule, rejouer aussi ses `insert`.
+
+**Destinations des sorties.** Le headless réserve les chemins de la ROM, de la cartouche et
+des images de média déclarées, y compris les disquettes prévues par `--disk-at`. Un conflit
+avec une trace, une capture ou une autre sortie fixe est refusé avec le code 2 avant
+l'ouverture de la sortie. Les captures périodiques vérifient chaque chemin calculé.
+En mode serveur, `shot` et `export` répondent `err` si la destination désigne un média
+réservé ou une disquette montée à chaud. Pour une disquette extraite d'une archive, la
+protection couvre l'archive et l'image montée. Le compagnon `.wd1772` qui contient les
+écritures d'une image STX ou IPF est aussi réservé, y compris si l'image a une autre
+extension. Ces contrôles s'appliquent avec ou sans
+`--disk-ro`, qui garde les écritures invitées de la disquette en RAM.
 
 **Garanties.** Une même séquence de commandes, sur un même binaire et une même configuration
 (§ 1), rend des réponses **identiques octet pour octet** — y compris à travers

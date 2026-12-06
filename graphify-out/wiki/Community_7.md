@@ -1,21 +1,21 @@
 # Community 7
 
-> 240 nodes
+> 262 nodes
 
 ## Key Concepts
 
-- **Ikbd** (259 connections) — `src/io/Ikbd.hpp`
+- **Ikbd** (284 connections) — `src/io/Ikbd.hpp`
 - **Ikbd.cpp** (91 connections) — `src/io/Ikbd.cpp`
 - **.schedule()** (55 connections) — `src/core/Scheduler.hpp`
 - **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
-- **.firingDue()** (23 connections) — `src/core/Scheduler.hpp`
-- **Audit Hatari, 5ᵉ passe : statuts remis en phase, chantiers Super Hang-On et Rick Dangerous (2026-07-07, complétée le 2026-07-08)** (21 connections) — `CHANGELOG.md`
 - **.firmwareEventTime()** (15 connections) — `src/io/Ikbd.hpp`
 - **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
 - **.rxFree()** (14 connections) — `src/io/Ikbd.hpp`
 - **.receiveSerialByte()** (13 connections) — `src/io/Ikbd.hpp`
 - **.catchUpCpuTx()** (11 connections) — `src/io/Ikbd.hpp`
 - **Ikbd::onJoystickMonitor()** (11 connections) — `src/io/Ikbd.cpp`
+- **.keyEvent()** (10 connections) — `src/io/Ikbd.hpp`
+- **.onVbl()** (10 connections) — `src/io/Ikbd.hpp`
 - **.trace()** (10 connections) — `src/io/Ikbd.hpp`
 - **Ikbd::bootRom()** (10 connections) — `src/io/Ikbd.cpp`
 - **Ikbd::sendAutoInput()** (10 connections) — `src/io/Ikbd.cpp`
@@ -27,40 +27,40 @@
 - **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
 - **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
 - **Ikbd::onRxDeliver()** (8 connections) — `src/io/Ikbd.cpp`
-- **.bootRom()** (7 connections) — `src/io/Ikbd.hpp`
 - **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
-- *... and 215 more nodes in this community*
+- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
+- *... and 237 more nodes in this community*
 
 ## Relationships
 
-- [Community 117](Community_117.md) (31 shared connections)
-- [Community 142](Community_142.md) (27 shared connections)
-- [Community 25](Community_25.md) (11 shared connections)
-- [Community 6](Community_6.md) (11 shared connections)
-- [Community 125](Community_125.md) (9 shared connections)
-- [Community 13](Community_13.md) (8 shared connections)
-- [Community 452](Community_452.md) (7 shared connections)
-- [Community 483](Community_483.md) (7 shared connections)
-- [Community 111](Community_111.md) (7 shared connections)
-- [Community 19](Community_19.md) (7 shared connections)
-- [Community 41](Community_41.md) (5 shared connections)
-- [Community 39](Community_39.md) (5 shared connections)
+- [Community 142](Community_142.md) (36 shared connections)
+- [Community 6](Community_6.md) (28 shared connections)
+- [Community 25](Community_25.md) (20 shared connections)
+- [Community 327](Community_327.md) (12 shared connections)
+- [Community 452](Community_452.md) (5 shared connections)
+- [Community 19](Community_19.md) (5 shared connections)
+- [Community 187](Community_187.md) (4 shared connections)
+- [Community 23](Community_23.md) (4 shared connections)
+- [Community 118](Community_118.md) (4 shared connections)
+- [Community 228](Community_228.md) (3 shared connections)
+- [Community 159](Community_159.md) (3 shared connections)
+- [Community 423](Community_423.md) (3 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/HATARI_DIVERGENCES.md`
 - `src/core/Scheduler.hpp`
+- `src/io/Fdc.hpp`
 - `src/io/Ikbd.cpp`
 - `src/io/Ikbd.hpp`
-- `tests/ikbd_monitor_logic.cpp`
+- `tests/ikbd_output_capacity_logic.cpp`
 - `tests/ikbd_pause_logic.cpp`
-- `tests/ikbd_response_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 434 (66%)
-- INFERRED: 227 (34%)
+- EXTRACTED: 456 (69%)
+- INFERRED: 202 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

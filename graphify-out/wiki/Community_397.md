@@ -1,64 +1,38 @@
 # Community 397
 
-> 45 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Divergences NeoST ↔ Hatari — inventaire par sous-système** (21 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
-- **7. Bus, mémoire, bus error — `Bus.cpp` ↔ `ioMem*.c`, `cpu/memory.c`, `stMemory.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
-- **MFP 68901, RTC RP5C15, YM2149 — survol** (8 connections) — `docs/MAME_DIVERGENCES.md`
-- **.rdMfp()** (7 connections) — `src/core/Bus.hpp`
-- **.triggerBusError()** (7 connections) — `src/core/Cpu68k.hpp`
-- **12. CPU 68000 et intégration — `Cpu68k.cpp`, `extern/moira` ↔ `cpu/newcpu.c`, `gencpu.c`, `hatari-glue.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.wrMfp()** (6 connections) — `src/core/Bus.hpp`
-- **.rdStePads()** (5 connections) — `src/core/Bus.hpp`
-- **.wrStePads()** (5 connections) — `src/core/Bus.hpp`
-- **10. RTC RP5C15 (Mega ST, Mega STE) — `Rtc.cpp` ↔ `rtc.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **11. FPU MC68881 (Mega STE) — `Fpu.cpp`, `SoftFloatX80.hpp`, `SoftFloatFpsp.hpp`, `SoftFloatDecimal.hpp` ↔ `fpp.c`, `softfloat/`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **14. TOS et configuration — `Machine.cpp` ↔ `tos.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Bus errors et décodage IO** (5 connections) — `docs/MAME_DIVERGENCES.md`
-- **.rdPsg()** (4 connections) — `src/core/Bus.hpp`
-- **.read8()** (4 connections) — `src/core/YM2149.hpp`
-- **Faux positifs** (4 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.addMfpWaitCycles()** (3 connections) — `src/core/Cpu68k.hpp`
-- **Socle matériel (2026-12-04)** (3 connections) — `docs/FALCON_BRINGUP.md`
-- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **portReadHook_** (2 connections) — `src/core/YM2149.hpp`
-- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Verrous du cœur : verdicts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- *... and 20 more nodes in this community*
+- **fdc_sector_size_switch_logic.cpp** (15 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **testFdcSectorSizeSwitch()** (6 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **saveImage()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **sourceImage()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.equal()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **main()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **vector** (2 connections)
+- **path** (1 connections)
+- **count** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Relationships
 
-- [Community 23](Community_23.md) (10 shared connections)
-- [Community 14](Community_14.md) (7 shared connections)
-- [Community 27](Community_27.md) (7 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 80](Community_80.md) (5 shared connections)
-- [Community 28](Community_28.md) (4 shared connections)
-- [Community 37](Community_37.md) (3 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 275](Community_275.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 175](Community_175.md) (2 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
+- [Community 228](Community_228.md) (3 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/FALCON_BRINGUP.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/MAME_DIVERGENCES.md`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/YM2149.hpp`
+- `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 70 (61%)
-- INFERRED: 45 (39%)
+- EXTRACTED: 25 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

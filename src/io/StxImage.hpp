@@ -18,6 +18,7 @@
 #pragma once
 #include <cstdint>
 #include <deque>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -184,6 +185,14 @@ private:
     bool     valid_ = false;
     std::vector<uint8_t> keptBlocks_;       // blocs du compagnon non rattachés à cette image
     bool     companionUnread_ = false;      // compagnon présent mais pas relu en entier
+    struct CompanionContents {
+        std::vector<uint8_t> bytes;
+        bool present = false;
+    };
+    std::string companionPath_;
+    std::optional<CompanionContents> hostCompanion_;
+    static bool readCompanion(const std::string& path, CompanionContents& contents);
+    bool companionUnchanged(const std::string& path, std::string* err) const;
     bool setCompanionAside(const std::string& path, std::string* err);
 
     void buildSectorsSimple(Track& trk, const uint8_t* p);  // piste = N×512 o sans bloc secteur

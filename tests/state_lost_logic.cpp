@@ -272,6 +272,38 @@ int testStateLost() {
            && m->bus.ttRtc().batteryImage().substr(0, battery.size()) == battery);
     }
 
+    {
+        ctx = "Falcon 68LC040 à 32 MHz";
+        auto make = [] {
+            auto m = std::make_unique<Machine>(4u << 20, CpuCore::Moira, MachineType::Falcon);
+            m->bus.rom.assign(512 * 1024, 0);
+            const uint8_t boot[] = {0, 0x10, 0, 0, 0, 0xE0, 0, 8, 0x60, 0xFE};
+            std::memcpy(m->bus.rom.data(), boot, sizeof boot);
+            m->bus.romBase = 0xE00000;
+            m->freezeHostClocks();
+            m->setFalconCpu(FalconCpu::Mc68LC040, 32);
+            m->setTtRamSize(4u << 20);
+            return m;
+        };
+        auto m = make();
+        m->hardReset();
+        m->runFrame();
+        m->bus.write32(0x01000010u, 0x12345678u);
+        std::vector<uint8_t> st;
+        ok("state taken", m->saveState(st));
+        LogCapture log;
+        m->stateProbe = [&](StateArchive& ar, const char* who) {
+            if (isLoad(ar) && !std::strcmp(who, "fin")) ar.fail("selftest");
+            if (isRollback(ar) && !std::strcmp(who, "sched")) ar.fail("selftest: rollback");
+        };
+        const bool loaded = m->loadState(st.data(), st.size());
+        m->stateProbe = nullptr;
+        ok("68LC040, 32 MHz and fast RAM size kept",
+           m->cpu.falconCpu() == FalconCpu::Mc68LC040 && m->cpu.falconCpuMhz() == 32
+               && m->bus.ttRam.size() == (4u << 20));
+        expectReset(*m, loaded, make);
+    }
+
     // 5. État autonome : les lecteurs restent ceux de la session, fichiers hôtes compris, et
     //    la disquette recréée pour l'état refusé disparaît.
     for (int step = 0; step < 4; ++step) {

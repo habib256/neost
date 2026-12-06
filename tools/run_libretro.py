@@ -1530,9 +1530,8 @@ def case_netplay_keyboard(module, work):
     return f"keyboard port: lowercase a {after}, callback Shift+A {upper}, lowercase a after switch"
 
 
-def case_keyboard_alias(module, work):
-    """Le BIOS doit voir Ctrl tant qu'au moins une des deux touches physiques reste tenue."""
-    c, media = core(module, work)
+def keyboard_modifiers(module, work, options=None):
+    c, media = core(module, work, options)
     # Boucle : Kbshift(-1), puis écriture de l'octet d'état après la signature KBSHFT.
     write_prg(media / "MODS.PRG",
               [0x3F3C, 0xFFFF, 0x3F3C, 0x000B, 0x4E4D, 0x588F, 0x41FA, 0x000C,
@@ -1541,17 +1540,105 @@ def case_keyboard_alias(module, work):
     c.run(900)
     signature = b"KBSHFT"
     addr = c.ram().index(signature + b"\x00\xff") + len(signature)
+    return c, lambda: c.ram()[addr]
+
+
+def case_keyboard_alias(module, work):
+    """Le BIOS doit voir Ctrl tant qu'au moins une des deux touches physiques reste tenue."""
+    c, modifiers = keyboard_modifiers(module, work)
     c.key("LCTRL", True)
     c.key("RCTRL", True)
     c.run(5)
-    assert c.ram()[addr] & 4, "BIOS did not report Ctrl"
+    assert modifiers() & 4, "BIOS did not report Ctrl"
     c.key("LCTRL", False)
     c.run(5)
-    assert c.ram()[addr] & 4, "BIOS lost Ctrl while right Ctrl was still held"
+    assert modifiers() & 4, "BIOS lost Ctrl while right Ctrl was still held"
     c.key("RCTRL", False)
     c.run(5)
-    assert not c.ram()[addr] & 4, "BIOS kept Ctrl after both keys were released"
+    assert not modifiers() & 4, "BIOS kept Ctrl after both keys were released"
     return "Kbshift kept Ctrl until release of the last physical key"
+
+
+def case_keyboard_shared_sources(module, work):
+    """Le clavier et un bouton de manette tiennent la même touche Atari."""
+    c, modifiers = keyboard_modifiers(module, work, {"neost_p1_r": "key_lshift"})
+    def shift(expected, label):
+        c.run(5)
+        assert bool(modifiers() & 2) == expected, label
+
+    c.key("LSHIFT", True)
+    c.pad[0] = {"R"}
+    shift(True, "Shift did not reach the BIOS")
+    saved = c.save_state()
+    c.key("LSHIFT", False)
+    shift(True, "callback release cleared Shift while the pad still held it")
+    assert c.load_state(saved)
+    shift(True, "restore cleared Shift while the saved pad still held it")
+    c.pad[0] = set()
+    shift(False, "Shift stayed down after the last source released it")
+
+    c.pad[0] = {"R"}
+    shift(True, "pad did not hold Shift")
+    pad_only = c.save_state()
+    c.key("LSHIFT", True)
+    assert c.load_state(pad_only)
+    c.pad[0] = set()
+    shift(True, "pad release cleared Shift while the physical key was down")
+    c.pad[0] = {"R"}
+    shift(True, "Shift lost before switching keyboard modes")
+    c.set_port(2, 3)                         # RETRO_DEVICE_KEYBOARD
+    c.key("LSHIFT", False)
+    shift(True, "switching to netplay keyboard cleared a key held by the pad")
+    c.keys = {304}                          # RETROK_LSHIFT
+    c.pad[0] = set()
+    shift(True, "handoff to the polled keyboard lost Shift")
+    c.pad[0] = {"R"}
+    c.keys = set()
+    shift(True, "handoff from the polled keyboard lost Shift")
+    c.pad[0] = set()
+    shift(False, "Shift stayed down after both sources released")
+    return "callback and netplay keyboard share Shift with a mapped pad, including after state load"
+
+
+def case_osk_shared_key(module, work):
+    """Le Shift du clavier virtuel est indépendant de la touche physique."""
+    c, modifiers = keyboard_modifiers(module, work)
+    press(c, 0, {"L3"})
+    assert osk_flags(c) == (True, False)
+    c.key("LSHIFT", True)
+    press(c, 0, {"L"})
+    assert modifiers() & 2, "Shift did not reach the BIOS"
+    saved = c.save_state()
+    c.key("LSHIFT", False)
+    c.run(5)
+    assert modifiers() & 2, "physical key release cleared virtual Shift"
+    assert c.load_state(saved)
+    c.run(5)
+    assert modifiers() & 2, "state load released Shift still held by the virtual keyboard"
+    press(c, 0, {"L"})
+    assert not modifiers() & 2, "virtual Shift stayed down"
+    c.key("LSHIFT", True)
+    press(c, 0, {"L"})
+    press(c, 0, {"SELECT"})
+    assert modifiers() & 2, "closing the virtual keyboard released physical Shift"
+    c.key("LSHIFT", False)
+    c.run(5)
+    assert not modifiers() & 2, "Shift stayed down after both sources released"
+    return "virtual and physical Shift share one make/break pair"
+
+
+def case_keyboard_shared_make(module, work):
+    """Un bouton et la touche hôte qui se recouvrent ne tapent qu'un seul caractère."""
+    c = osk_core(module, work, {"neost_p1_r": "key_a"})
+    c.key("a", True)
+    c.run(3)
+    c.pad[0] = {"R"}
+    c.run(3)
+    c.key("a", False)
+    c.pad[0] = set()
+    c.run(15)
+    assert osk_typed(c) == b"a", osk_typed(c)
+    return "one character for the overlapping host key and mapped pad button"
 
 
 def case_probe_restored(module, work):

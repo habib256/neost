@@ -1,52 +1,66 @@
 # Community 62
 
-> 25 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **Rig** (28 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.data()** (5 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **live** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **psg** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **sched** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **VideoGlue.cpp** (37 connections) — `src/core/VideoGlue.cpp`
+- **.geometry()** (25 connections) — `src/core/Shifter.hpp`
+- **.write8()** (19 connections) — `src/core/Shifter.hpp`
+- **.read8()** (16 connections) — `src/core/Shifter.hpp`
+- **Shifter::endVideoLine()** (13 connections) — `src/core/VideoCounter.cpp`
+- **lineLenAttrEnv()** (12 connections) — `src/core/ShifterInternal.hpp`
+- **.videoCounter()** (10 connections) — `src/core/Shifter.hpp`
+- **liveFrameClock_** (9 connections) — `src/core/Shifter.hpp`
+- **Shifter::videoCounter()** (7 connections) — `src/core/VideoCounter.cpp`
+- **Shifter::writeVideoCounterByte()** (7 connections) — `src/core/VideoCounter.cpp`
+- **envFlag()** (7 connections) — `src/core/ShifterInternal.hpp`
+- **A32 — le Shifter perd 1 586 lignes, le GLUE vidéo retrouve son nom (2026-08-28)** (7 connections) — `CHANGELOG.md`
+- **Bug hunt multi-agents (2026-07-29)** (7 connections) — `CHANGELOG.md`
+- **.recordColorWrite()** (6 connections) — `src/core/Shifter.hpp`
+- **Shifter::recordSyncWrite()** (6 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::timerBFrameCycleForLine()** (6 connections) — `src/core/VideoGlue.cpp`
+- **.realLinePos()** (5 connections) — `src/core/Shifter.hpp`
+- **Shifter::fetchWindowFrom()** (5 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::writeShifterRes()** (5 connections) — `src/core/VideoGlue.cpp`
+- **.beamPos()** (4 connections) — `src/core/Shifter.hpp`
+- **Shifter::beamPos()** (4 connections) — `src/core/VideoCounter.cpp`
+- **Shifter::beforeTtPaletteChange()** (4 connections) — `src/core/Shifter.cpp`
+- **Shifter::datedResWriteCycle()** (4 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::lineLenEnv()** (4 connections) — `src/core/Shifter.cpp`
+- **Shifter::lineStoppedOver()** (4 connections) — `src/core/VideoGlue.cpp`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 80](Community_80.md) (5 shared connections)
-- [Community 186](Community_186.md) (4 shared connections)
-- [Community 142](Community_142.md) (3 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
+- [Community 5](Community_5.md) (30 shared connections)
+- [Community 423](Community_423.md) (16 shared connections)
+- [Community 138](Community_138.md) (14 shared connections)
+- [Community 281](Community_281.md) (9 shared connections)
+- [Community 69](Community_69.md) (9 shared connections)
+- [Community 396](Community_396.md) (8 shared connections)
+- [Community 14](Community_14.md) (7 shared connections)
+- [Community 193](Community_193.md) (7 shared connections)
+- [Community 27](Community_27.md) (7 shared connections)
+- [Community 212](Community_212.md) (7 shared connections)
+- [Community 130](Community_130.md) (4 shared connections)
+- [Community 228](Community_228.md) (3 shared connections)
 
 ## Source Files
 
-- `tests/stx_raw_track_overlay_logic.cpp`
+- `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Bus.hpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/ShifterInternal.hpp`
+- `src/core/VideoCounter.cpp`
+- `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (78%)
-- INFERRED: 11 (22%)
+- EXTRACTED: 132 (61%)
+- INFERRED: 83 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

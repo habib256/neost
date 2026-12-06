@@ -1,48 +1,62 @@
 # Community 174
 
-> 21 nodes
+> 45 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.reg()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.command()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.finish()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.select()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **live** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **psg** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **sched** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **DebugReport.cpp** (33 connections) — `src/core/DebugReport.cpp`
+- **report()** (19 connections) — `src/core/DebugReport.cpp`
+- **Out** (18 connections) — `src/core/DebugReport.cpp`
+- **Machine** (17 connections)
+- **videlView()** (11 connections) — `src/core/DebugReport.cpp`
+- **ideView()** (10 connections) — `src/core/DebugReport.cpp`
+- **mmuView()** (10 connections) — `src/core/DebugReport.cpp`
+- **rtcView()** (10 connections) — `src/core/DebugReport.cpp`
+- **sccView()** (10 connections) — `src/core/DebugReport.cpp`
+- **AtcLine** (9 connections) — `src/core/Cpu68k.hpp`
+- **views()** (9 connections) — `src/core/DebugReport.cpp`
+- **cpuView()** (8 connections) — `src/core/DebugReport.cpp`
+- **nvramLoad()** (8 connections) — `src/core/DebugReport.cpp`
+- **nvramStore()** (8 connections) — `src/core/DebugReport.cpp`
+- **string** (8 connections)
+- **NvramImage** (8 connections) — `src/core/DebugReport.hpp`
+- **mfpView()** (6 connections) — `src/core/DebugReport.cpp`
+- **available()** (5 connections) — `src/core/DebugReport.cpp`
+- **fpuView()** (5 connections) — `src/core/DebugReport.cpp`
+- **scuView()** (5 connections) — `src/core/DebugReport.cpp`
+- **translationLine()** (5 connections) — `src/core/DebugReport.cpp`
+- **.atcLines()** (4 connections) — `src/core/Cpu68k.hpp`
+- **parseHex()** (4 connections) — `src/core/DebugReport.cpp`
+- **toHex()** (4 connections) — `src/core/DebugReport.cpp`
+- **falconModeText()** (3 connections) — `src/core/DebugReport.cpp`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 80](Community_80.md) (5 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 69](Community_69.md) (10 shared connections)
+- [Community 27](Community_27.md) (8 shared connections)
+- [Community 128](Community_128.md) (6 shared connections)
+- [Community 133](Community_133.md) (4 shared connections)
+- [Community 74](Community_74.md) (4 shared connections)
+- [Community 19](Community_19.md) (4 shared connections)
+- [Community 85](Community_85.md) (4 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 246](Community_246.md) (3 shared connections)
+- [Community 228](Community_228.md) (3 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_data_crc_write_logic.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/DebugReport.cpp`
+- `src/core/DebugReport.hpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (76%)
-- INFERRED: 9 (24%)
+- EXTRACTED: 126 (75%)
+- INFERRED: 42 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

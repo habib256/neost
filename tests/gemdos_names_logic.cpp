@@ -12,6 +12,10 @@
 #include <memory>
 #include <string>
 #include <vector>
+#ifndef _WIN32
+#include <sys/stat.h>
+#include <unistd.h>
+#endif
 
 namespace {
 namespace fs = std::filesystem;
@@ -190,6 +194,42 @@ int testGemdosNames() {
         fs::permissions(root / "RO.TXT", fs::perms::owner_all, ec);
         fs::permissions(root / "F1.TXT", fs::perms::owner_all, ec);
     }
+#ifndef _WIN32
+    // Vérifier que le système de fichiers creuse des trous avant d'étendre le témoin.
+    {
+        std::unique_ptr<FILE, decltype(&std::fclose)> f(
+            std::fopen((root / "LARGE.BIN").string().c_str(), "wb+"), &std::fclose);
+        struct stat st{};
+        if (!f || ftruncate(fileno(f.get()), 1 << 20) != 0 || fstat(fileno(f.get()), &st) != 0) {
+            eq("création du fichier creux de test", false, true);
+        } else if (st.st_blocks != 0) {
+            std::fprintf(stderr, "[gemdos-names] SKIP filesystem does not preserve sparse holes\n");
+        } else {
+            eq("fichier de 4 Gio", ftruncate(fileno(f.get()), off_t(uint64_t(1) << 32)), 0);
+            eq("préfixe écrit", std::fwrite("abc", 1, 3, f.get()), 3);
+            eq("fichier témoin fermé", std::fclose(f.release()), 0);
+            Rig r(root);
+            const int h = r.open("LARGE.BIN");
+            eq("ouverture du fichier de 4 Gio", h >= 88, true);
+            auto read = [&](uint32_t count) {
+                return r.call(0x3F, {Rig::w(h), Rig::l(count), Rig::l(0x4000)});
+            };
+            auto seek = [&](int32_t offset, int mode) {
+                return r.call(0x42, {Rig::l(uint32_t(offset)), Rig::w(h), Rig::w(mode)});
+            };
+            eq("Fread à exactement 4 Gio restants", read(2), 2);
+            eq("octets du début du fichier", r.bus.read16(0x4000), 0x6162);
+            eq("Fseek fin au-delà du résultat signé", seek(0, 2), -64);
+            eq("Fseek refusé garde la position", seek(0, 1), 2);
+            eq("Fread après Fseek refusé", read(1), 1);
+            eq("octet après Fseek refusé", r.bus.read8(0x4000), 'c');
+            eq("Fseek à la plus grande position représentable", seek(INT32_MAX, 0), INT32_MAX);
+            eq("Fseek relatif au-delà du résultat signé", seek(1, 1), -64);
+            eq("position limite conservée", seek(0, 1), INT32_MAX);
+            eq("Fclose du fichier de 4 Gio", r.close(h), 0);
+        }
+    }
+#endif
     std::printf("[gemdos-names] %d checks, %d FAIL\n", checks, failures);
     return failures;
 }

@@ -1,60 +1,69 @@
 # Community 136
 
-> 23 nodes
+> 63 nodes
 
 ## Key Concepts
 
-- **Machine::wireCrossbar()** (23 connections) — `src/core/Machine.cpp`
-- **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
-- **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
-- **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **.serialize()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
-- **.serializeGenerator()** (4 connections) — `src/core/YM2149.hpp`
-- **.adcSamplesPsg()** (3 connections) — `src/core/Crossbar.hpp`
-- **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
-- **StateArchive** (2 connections)
-- **2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants** (2 connections) — `CHANGELOG.md`
-- **StateArchive** (1 connections)
-- **YM2149** (1 connections)
-- **acc_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **accN_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **dc_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **kHpfPerStep** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **kMaxStepsPerSample** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **last_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **primed_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **step_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **ym_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **u64** (54 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **FpuFormats.cpp** (27 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
+- **u128** (25 connections) — `extern/moira/Moira/FPU/Wide.h`
+- **.toPacked()** (23 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **.fromPacked()** (20 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **Wide.h** (20 connections) — `extern/moira/Moira/FPU/Wide.h`
+- **RoundingMode** (19 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.addSub()** (15 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **hi64()** (12 connections) — `extern/moira/Moira/FPU/Wide.h`
+- **lo64()** (12 connections) — `extern/moira/Moira/FPU/Wide.h`
+- **makeU128()** (12 connections) — `extern/moira/Moira/FPU/Wide.h`
+- **BinFloat** (10 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
+- **.u128()** (9 connections) — `extern/moira/Moira/FPU/Wide.h`
+- **round64()** (9 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
+- **roundMagnitude()** (9 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
+- **mul128To256()** (9 connections) — `extern/moira/Moira/FPU/Wide.h`
+- **estimateDecimalExponent()** (8 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
+- **powerOfTen()** (8 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
+- **.toInteger()** (7 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **Checksummer** (6 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.roundingMode()** (6 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **increment()** (6 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **split()** (6 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **mul()** (6 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
+- **roundInteger()** (6 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
+- *... and 38 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 28](Community_28.md) (3 shared connections)
-- [Community 117](Community_117.md) (2 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 481](Community_481.md) (2 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 175](Community_175.md) (2 shared connections)
-- [Community 283](Community_283.md) (2 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 508](Community_508.md) (1 shared connections)
+- [Community 63](Community_63.md) (37 shared connections)
+- [Community 64](Community_64.md) (35 shared connections)
+- [Community 166](Community_166.md) (11 shared connections)
+- [Community 202](Community_202.md) (9 shared connections)
+- [Community 422](Community_422.md) (8 shared connections)
+- [Community 2](Community_2.md) (6 shared connections)
+- [Community 58](Community_58.md) (6 shared connections)
+- [Community 228](Community_228.md) (3 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
+- [Community 186](Community_186.md) (3 shared connections)
+- [Community 299](Community_299.md) (2 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Crossbar.hpp`
-- `src/core/Machine.cpp`
-- `src/core/PsgAdcTap.hpp`
-- `src/core/YM2149.hpp`
+- `extern/moira/Moira/FPU/FPU.h`
+- `extern/moira/Moira/FPU/FpuEnv.cpp`
+- `extern/moira/Moira/FPU/FpuEnv.h`
+- `extern/moira/Moira/FPU/FpuFormats.cpp`
+- `extern/moira/Moira/FPU/FpuFormats.h`
+- `extern/moira/Moira/FPU/MFloat80.h`
+- `extern/moira/Moira/FPU/Wide.h`
+- `extern/moira/Moira/Moira.cpp`
+- `extern/moira/Moira/MoiraDataflow_cpp.h`
+- `extern/moira/Moira/MoiraSerialization.h`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (55%)
-- INFERRED: 30 (45%)
+- EXTRACTED: 239 (81%)
+- INFERRED: 55 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

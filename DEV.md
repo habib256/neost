@@ -433,9 +433,17 @@ trame ~900 (~400 avec la disquette).
 `--keys` et `--walk-mouse` tournent **après** les `--frames` trames (`--keys` : 4 trames par
 caractère, puis encore `--frames` trames), mais **avant** tous les instruments de fin de
 run : `--save-state`, `--sound-dump`, la sonde finale et `--screenshot` décrivent le même
-instant, et les empreintes périodiques continuent de compter pendant ces trames. Un arrêt
-sur `--break`/`--watch`/`--until-pc` (CPU figé) les **saute** et le dit ; `--until-pc` est
-un point d'arrêt temporaire, à l'instruction près (il comparait le PC en fin de trame).
+instant, et les empreintes périodiques continuent de compter pendant ces trames. Les
+points d'arrêt CPU, mémoire et DSP s'appliquent aussi pendant les séquences clavier
+et souris. Les sorties de fin de run décrivent la trame où survient l'arrêt.
+`--until-pc HEX` s'arrête avant l'instruction cible et rend le code 1 si la cible
+reste manquée à la fin du run, y compris si un autre point d'arrêt est atteint.
+La comparaison suit le masque d'adresses du processeur émulé.
+
+`--trace-from N` exige `--trace FILE`. La trace s'ouvre au début de la trame N,
+en comptant à partir de zéro, y compris pendant les trames ajoutées par `--keys`
+et `--walk-mouse`. Si la trame n'est jamais atteinte, le run rend le code 1 et
+préserve la trace éventuellement présente à cet emplacement.
 **Valeurs d'options strictes** (2026-11-12) : trames et compteurs en décimal, adresses en
 hexa (`FC0052`, `$FC0052`, `0xFC0052`), `--machine`/`--mem` dans leur liste ; une valeur
 illisible sort en code 2 au lieu de valoir 0. Un média demandé et introuvable (`--disk`,

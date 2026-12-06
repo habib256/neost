@@ -1,60 +1,46 @@
 # Community 161
 
-> 21 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Machine::onHbl()** (20 connections) — `src/core/Machine.cpp`
-- **Machine::onTimerB()** (11 connections) — `src/core/Machine.cpp`
-- **.nativeTiming()** (11 connections) — `src/core/Shifter.hpp`
-- **.lineStartAt_()** (8 connections) — `src/core/Machine.hpp`
-- **Machine::finalizeFrame_()** (8 connections) — `src/core/Machine.cpp`
-- **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
-- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
-- **.videlGrid()** (7 connections) — `src/core/Shifter.hpp`
-- **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
-- **.timerBStartOfLine()** (6 connections) — `src/io/Mfp.hpp`
-- **.rasterLines()** (6 connections) — `src/core/Shifter.hpp`
-- **Shifter::timerBFrameCycleForLine()** (6 connections) — `src/core/VideoGlue.cpp`
-- **Shifter::timerBPosForLine()** (6 connections) — `src/core/VideoGlue.cpp`
-- **.timerBPosLine()** (5 connections) — `src/core/Machine.hpp`
-- **Shifter::beamLineActive()** (5 connections) — `src/core/VideoCounter.cpp`
-- **.liveLineLength()** (5 connections) — `src/core/Shifter.hpp`
-- **Closure (Sync) boote : datation des écritures freq/res par parité d'accès (2026-08-12)** (5 connections) — `CHANGELOG.md`
-- **.timerBPosForLine()** (4 connections) — `src/core/Shifter.hpp`
-- **.videlLiveLines()** (3 connections) — `src/core/Shifter.hpp`
-- **.videlStartLine()** (3 connections) — `src/core/Shifter.hpp`
-- **.retimeVidelLine_()** (2 connections) — `src/core/Machine.hpp`
+- **.geometryFor()** (13 connections) — `src/core/Shifter.hpp`
+- **FrameGeometry** (7 connections) — `src/core/Shifter.hpp`
+- **Mode** (5 connections) — `src/core/Shifter.hpp`
+- **Shifter::geometry()** (5 connections) — `src/core/Shifter.cpp`
+- **Shifter::syncGlueFrame()** (3 connections) — `src/core/VideoGlue.cpp`
+- **Geometry** (2 connections)
+- **Geometry** (2 connections)
+- **Geometry** (1 connections)
+- **ah** (1 connections) — `src/core/Shifter.hpp`
+- **h** (1 connections) — `src/core/Shifter.hpp`
+- **w** (1 connections) — `src/core/Shifter.hpp`
+- **x** (1 connections) — `src/core/Shifter.hpp`
+- **y** (1 connections) — `src/core/Shifter.hpp`
+- **High** (1 connections) — `src/core/Shifter.hpp`
+- **Low** (1 connections) — `src/core/Shifter.hpp`
+- **Medium** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (16 shared connections)
-- [Community 10](Community_10.md) (15 shared connections)
-- [Community 117](Community_117.md) (11 shared connections)
-- [Community 52](Community_52.md) (4 shared connections)
-- [Community 246](Community_246.md) (4 shared connections)
-- [Community 88](Community_88.md) (3 shared connections)
-- [Community 7](Community_7.md) (3 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 291](Community_291.md) (3 shared connections)
-- [Community 423](Community_423.md) (3 shared connections)
-- [Community 508](Community_508.md) (2 shared connections)
+- [Community 5](Community_5.md) (7 shared connections)
+- [Community 281](Community_281.md) (2 shared connections)
+- [Community 138](Community_138.md) (2 shared connections)
+- [Community 423](Community_423.md) (2 shared connections)
+- [Community 246](Community_246.md) (1 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
+- `src/core/Shifter.cpp`
 - `src/core/Shifter.hpp`
-- `src/core/VideoCounter.cpp`
 - `src/core/VideoGlue.cpp`
-- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 59 (51%)
-- INFERRED: 56 (49%)
+- EXTRACTED: 30 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

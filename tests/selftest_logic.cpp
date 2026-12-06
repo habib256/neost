@@ -5068,8 +5068,9 @@ static void testRomProbe() {
 }
 
 static void testConfigWriteCreatesDir() {
-    std::printf("neost.cfg — l'écriture CRÉE son dossier (A12)\n");
+    std::printf("neost.cfg — écriture atomique et dossier de destination\n");
     namespace fs = std::filesystem;
+    using namespace neost::appconfig;
 
     const fs::path base = fs::temp_directory_path() / "neost-selftest-cfg";
     std::error_code ec;
@@ -5080,18 +5081,79 @@ static void testConfigWriteCreatesDir() {
     checkBool("le dossier de destination n'existe pas encore",
               fs::exists(base, ec), false);
 
-    neost::appconfig::Config w{};
+    Config w{};
     std::string err;
     // cwdFallback=false À DESSEIN : le repli sur le répertoire courant masquerait
     // le défaut en écrivant ailleurs — et c'est lui qui rendait le message d'erreur
     // trompeur (il nommait « neost.cfg.tmp », pas le chemin voulu).
-    const bool ok = neost::appconfig::writeConfigAtomic(
+    const bool ok = writeConfigAtomic(
         target.string(), w, /*full=*/true, /*cwdFallback=*/false, err);
     if (!ok) std::printf("  (err = %s)\n", err.c_str());
     checkBool("écrire dans un dossier absent RÉUSSIT", ok, true);
     checkBool("le fichier est bien là", fs::exists(target, ec), true);
     checkBool("aucun temporaire laissé derrière",
               fs::exists(fs::path(target.string() + ".tmp"), ec), false);
+
+    auto content = [](const fs::path& path) {
+        std::ifstream f(path, std::ios::binary);
+        return std::string(std::istreambuf_iterator<char>(f), {});
+    };
+    const fs::path oldTemp = target.string() + ".tmp";
+    fs::create_directory(oldTemp);
+    w.disk = "nouvelle.st";
+    checkBool("un temporaire homonyme ne bloque pas la sauvegarde",
+              writeConfigAtomic(target.string(), w, true, false, err), true);
+    checkBool("le dossier homonyme reste en place", fs::is_directory(oldTemp), true);
+    checkBool("le nouveau réglage a été écrit", content(target).find("disk=nouvelle.st") != std::string::npos, true);
+
+    const auto probeName = base / ".neost-write-test";
+    std::ofstream(probeName) << "témoin";
+    checkBool("le dossier de configuration est inscriptible", neost::cfgpath::systemProbe().dirWritable(base.string()), true);
+    checkStr("la sonde laisse les fichiers du dossier en place", content(probeName), "témoin");
+
+#ifndef _WIN32
+    const fs::path actual = base / "real.cfg";
+    const fs::path linked = base / "linked.cfg";
+    std::ofstream(actual) << "disk=ancienne.st\n";
+    fs::permissions(actual, fs::perms::owner_read | fs::perms::owner_write, fs::perm_options::replace);
+    fs::create_symlink(actual.filename(), linked);
+    checkBool("sauvegarde via un lien symbolique", writeConfigAtomic(linked.string(), w, true, false, err), true);
+    checkBool("le lien reste en place", fs::is_symlink(linked), true);
+    checkBool("le fichier lié est mis à jour", content(actual).find("disk=nouvelle.st") != std::string::npos, true);
+    checkBool("les droits privés du fichier lié sont conservés",
+              fs::status(actual).permissions() == (fs::perms::owner_read | fs::perms::owner_write), true);
+    fs::permissions(actual, fs::perms::owner_read, fs::perm_options::replace);
+    const auto previous = content(actual);
+    w.disk = "interdite.st";
+    checkBool("fichier de configuration en lecture seule : écriture refusée",
+              writeConfigAtomic(actual.string(), w, true, false, err), false);
+    checkStr("le fichier en lecture seule conserve son contenu", content(actual), previous);
+#endif
+
+    // Un profil disparu entre la liste et le chargement peut avoir cédé son nom à un dossier.
+    fs::create_directory(base / "profil.cfg");
+    Config live;
+    live.disk = "session.st";
+    checkBool("un dossier ne peut pas être chargé comme profil", loadProfileInto(base.string(), "profil", live), false);
+    checkStr("config courante préservée", live.disk, "session.st");
+    std::ofstream(base / "partiel.cfg") << "disk=profil.st";
+    checkBool("profil partiel, dernière ligne sans LF", loadProfileInto(base.string(), "partiel", live), true);
+    checkStr("le profil valide est appliqué", live.disk, "profil.st");
+
+    // Tester le repli avec un répertoire courant isolé de l'arbre de travail.
+    {
+        struct RestoreCwd { fs::path old; ~RestoreCwd() { fs::current_path(old); } } restore{fs::current_path()};
+        fs::current_path(base);
+        const auto fallback = base / "neost.cfg";
+        const auto unavailable = base / "partiel.cfg" / "neost.cfg";
+        checkBool("repli historique si le chemin principal est indisponible et absent",
+                  writeConfigAtomic(unavailable.string(), w, true, true, err), true);
+        checkBool("le fichier de repli existe", fs::is_regular_file(fallback), true);
+        const auto previousFallback = content(fallback);
+        checkBool("une destination déjà présente et invalide est signalée",
+                  writeConfigAtomic((base / "profil.cfg").string(), Config{}, true, true, err), false);
+        checkStr("un échec sur un chemin existant ne modifie pas le repli", content(fallback), previousFallback);
+    }
 
     fs::remove_all(base, ec);
 }
@@ -6400,6 +6462,27 @@ static void testFalcon040Profile() {
     checkBool("retour au 68030", f.setFalconCpu(FalconCpu::Mc68030), true);
     checkHex("Falcon à 68030 : masque de 24 bits", f.bus.addressMask(), 0x00FFFFFFu);
     checkBool("Falcon à 68030 : RAM rapide retirée", f.bus.ttRam.empty(), true);
+
+    f.setFalconCpu(FalconCpu::Mc68LC040, 32);
+    f.setTtRamSize(4u << 20);
+    f.bus.write32(0x01000010u, 0x12345678u);
+    f.reset();
+    checkHex("Falcon à 68040 : reset chaud conserve la RAM rapide", f.bus.read32(0x01000010u), 0x12345678u);
+    f.hardReset();
+    checkHex("Falcon à 68040 : reset froid efface la RAM rapide", f.bus.read32(0x01000010u), 0);
+    f.bus.write32(0x01000010u, 0x12345678u);
+    f.reconfigure(1u << 20, CpuCore::Moira, MachineType::Falcon);
+    checkBool("Falcon à 68040 : reconfiguration conserve le processeur et la taille de RAM rapide",
+              f.cpu.falconCpu() == FalconCpu::Mc68LC040 && f.cpu.falconCpuMhz() == 32
+                  && f.bus.ttRam.size() == (4u << 20), true);
+    checkHex("Falcon à 68040 : reconfiguration efface la RAM rapide", f.bus.read32(0x01000010u), 0);
+    f.setTtRamSize(4u << 20);
+    f.reconfigure(2u << 20, CpuCore::Moira, MachineType::Tt);
+    checkBool("La RAM rapide du Falcon ne devient pas de la TT-RAM", f.bus.ttRam.empty(), true);
+    f.reconfigure(4u << 20, CpuCore::Moira, MachineType::Falcon);
+    f.reset();
+    checkBool("Retour au Falcon : 68030 par défaut", f.cpu.falconCpu() == FalconCpu::Mc68030 && !f.cpu.is040(), true);
+    checkHex("Retour au Falcon : masque de 24 bits", f.bus.addressMask(), 0x00FFFFFFu);
 }
 
 int main() {

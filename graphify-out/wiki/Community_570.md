@@ -4,31 +4,33 @@
 
 ## Key Concepts
 
-- **Legends** (7 connections) — `src/libretro/Osk.cpp`
+- **drawKeyboard()** (12 connections) — `src/libretro/Osk.cpp`
+- **drawHelp()** (7 connections) — `src/libretro/Osk.cpp`
+- **drawText()** (7 connections) — `src/libretro/Osk.cpp`
 - **keyLabel()** (7 connections) — `src/libretro/Osk.cpp`
 - **vector** (6 connections)
-- **oskSetHelpControls()** (5 connections) — `src/libretro/Osk.cpp`
 - **readLegends()** (5 connections) — `src/libretro/Osk.cpp`
 - **ascii()** (4 connections) — `src/libretro/Osk.cpp`
 - **decodeUtf8()** (4 connections) — `src/libretro/Osk.cpp`
 - **looksLikeKeytbl()** (4 connections) — `src/libretro/Osk.cpp`
-- **move()** (4 connections) — `src/libretro/Osk.cpp`
+- **oskCompose()** (4 connections) — `src/libretro/Osk.cpp`
+- **oskReset()** (4 connections) — `src/libretro/Osk.cpp`
+- **textWidth()** (4 connections) — `src/libretro/Osk.cpp`
 - **string** (4 connections)
-- **usTable()** (3 connections) — `src/libretro/Osk.cpp`
+- **rgb()** (3 connections) — `src/libretro/Osk.cpp`
+- **size_t** (3 connections)
 - **atariToUnicode()** (2 connections) — `src/libretro/Osk.cpp`
-- **array** (2 connections)
-- **pair** (1 connections)
-- **fromRom** (1 connections) — `src/libretro/Osk.cpp`
-- **iso** (1 connections) — `src/libretro/Osk.cpp`
-- **norm** (1 connections) — `src/libretro/Osk.cpp`
+- **oskPaused()** (2 connections) — `src/libretro/Osk.cpp`
 
 ## Relationships
 
-- [Community 470](Community_470.md) (13 shared connections)
-- [Community 578](Community_578.md) (5 shared connections)
-- [Community 112](Community_112.md) (1 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
+- [Community 470](Community_470.md) (15 shared connections)
+- [Community 646](Community_646.md) (4 shared connections)
+- [Community 578](Community_578.md) (3 shared connections)
+- [Community 613](Community_613.md) (2 shared connections)
+- [Community 409](Community_409.md) (2 shared connections)
 - [Community 586](Community_586.md) (1 shared connections)
+- [Community 631](Community_631.md) (1 shared connections)
 
 ## Source Files
 
@@ -36,7 +38,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 41 (100%)
+- EXTRACTED: 55 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,30 +1,40 @@
 # Community 658
 
-> 6 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Run** (6 connections) — `src/io/Dsp56001.hpp`
-- **Dsp56001::runState()** (2 connections) — `src/io/Dsp56001.cpp`
-- **Normal** (1 connections) — `src/io/Dsp56001.hpp`
-- **Reset** (1 connections) — `src/io/Dsp56001.hpp`
-- **Stop** (1 connections) — `src/io/Dsp56001.hpp`
-- **Wait** (1 connections) — `src/io/Dsp56001.hpp`
+- **Rig** (10 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **mfp_rx_overrun_logic.cpp** (6 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **testMfpRxOverrun()** (5 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **Checks** (4 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **.clearPending()** (2 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **main()** (2 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **.equal()** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **count** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **failures** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **live** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **mfp** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **route** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **scheduler** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
 
 ## Relationships
 
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 77](Community_77.md) (1 shared connections)
+- [Community 142](Community_142.md) (4 shared connections)
+- [Community 452](Community_452.md) (2 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.cpp`
-- `src/io/Dsp56001.hpp`
+- `tests/mfp_rx_overrun_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 21 (91%)
+- INFERRED: 2 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

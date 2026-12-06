@@ -20,6 +20,13 @@ namespace neost::hostfile {
 // Via std::filesystem : sous Windows, l'attribut « lecture seule ».
 bool ownerWritable(const std::string& path);
 
+// Compare aussi les alias (liens et composants relatifs), y compris deux chemins
+// qui désignent une même destination encore inexistante.
+bool sameFile(const std::string& a, const std::string& b);
+
+// Vérifie si le dossier peut accueillir un temporaire de replaceContents.
+bool probeWritableDirectory(const std::string& directory);
+
 // Remplace tout le contenu de `path`, ou le crée. Les liens sont suivis, les droits du
 // fichier gardés ; un fichier en lecture seule ou un lien pendant est REFUSÉ. Sur échec le
 // fichier est intact et `err` (en anglais, pour le journal) dit pourquoi.

@@ -1,61 +1,66 @@
 # Community 140
 
-> 28 nodes
+> 65 nodes
 
 ## Key Concepts
 
-- **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
-- **.synthesizeFrame()** (12 connections) — `src/core/YM2149.hpp`
-- **.doSamples250()** (8 connections) — `src/core/YM2149.hpp`
-- **.ym250Hz()** (7 connections) — `src/core/YM2149.hpp`
-- **.applyRegs()** (6 connections) — `src/core/YM2149.hpp`
-- **.nextResampleWeightedN()** (6 connections) — `src/core/YM2149.hpp`
-- **.renderHost()** (6 connections) — `src/core/YM2149.hpp`
-- **.ensureMargin()** (5 connections) — `src/core/YM2149.hpp`
-- **.synthBlock()** (5 connections) — `src/core/YM2149.hpp`
-- **.synthesize()** (5 connections) — `src/core/YM2149.hpp`
-- **.tapRaw()** (5 connections) — `src/core/YM2149.hpp`
-- **.updateFromRegs()** (5 connections) — `src/core/YM2149.hpp`
-- **.dacTable()** (4 connections) — `src/core/YM2149.hpp`
-- **YM2149::envWaves()** (4 connections) — `src/core/YM2149.cpp`
-- **YM2149::tick250()** (4 connections) — `src/core/YM2149.cpp`
-- **.applyPwm250()** (3 connections) — `src/core/YM2149.hpp`
-- **.tick250()** (3 connections) — `src/core/YM2149.hpp`
-- **.dacRaw()** (3 connections) — `src/core/YM2149.hpp`
-- **YM2149::dacTable()** (3 connections) — `src/core/YM2149.cpp`
-- **YM2149::tapApplyRegs()** (3 connections) — `src/core/YM2149.cpp`
-- **.envWaves()** (2 connections) — `src/core/YM2149.hpp`
-- **fixedToSample()** (2 connections) — `src/core/YM2149.cpp`
-- **mergeVoice()** (2 connections) — `src/core/YM2149.cpp`
-- **rndCompute()** (2 connections) — `src/core/YM2149.cpp`
-- **sampleToFixed()** (2 connections) — `src/core/YM2149.cpp`
-- *... and 3 more nodes in this community*
+- **CartridgeKey** (57 connections) — `src/io/CartridgeKey.hpp`
+- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
+- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
+- **CartridgeKey.cpp** (12 connections) — `src/io/CartridgeKey.cpp`
+- **.attached()** (11 connections) — `src/io/CartridgeKey.hpp`
+- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
+- **Les extensions, une par une** (10 connections) — `docs/EXTENSIONS.md`
+- **Types de machine & mémoire** (8 connections) — `docs/IMPLEMENTED.md`
+- **.cartRead()** (6 connections) — `src/io/CartridgeKey.hpp`
+- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
+- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.setModel()** (6 connections) — `src/io/CartridgeKey.hpp`
+- **.clockN()** (5 connections) — `src/io/CartridgeKey.hpp`
+- **.replay()** (5 connections) — `src/io/CartridgeKey.hpp`
+- **.rom4Listen()** (5 connections) — `src/io/CartridgeKey.hpp`
+- **.udsCycle()** (5 connections) — `src/io/CartridgeKey.hpp`
+- **.setMidiSink()** (4 connections) — `src/io/MidiAcia.hpp`
+- **.clock2()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **.clock3()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **.rom3Read()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **.ster()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **function** (3 connections)
+- **Anneau MIDI réseau — MIDIMaze en ligne (`--midi-net H:P[:L]`)** (3 connections) — `docs/EXTENSIONS.md`
+- **Clé Steinberg — dongle Cubase sur le port cartouche (`--dongle`, GUI Dongles)** (3 connections) — `docs/EXTENSIONS.md`
+- *... and 40 more nodes in this community*
 
 ## Relationships
 
-- [Community 28](Community_28.md) (20 shared connections)
-- [Community 13](Community_13.md) (5 shared connections)
-- [Community 452](Community_452.md) (4 shared connections)
-- [Community 41](Community_41.md) (3 shared connections)
-- [Community 423](Community_423.md) (3 shared connections)
-- [Community 668](Community_668.md) (1 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
-- [Community 416](Community_416.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 150](Community_150.md) (12 shared connections)
+- [Community 10](Community_10.md) (11 shared connections)
+- [Community 214](Community_214.md) (8 shared connections)
+- [Community 14](Community_14.md) (7 shared connections)
+- [Community 234](Community_234.md) (5 shared connections)
+- [Community 102](Community_102.md) (4 shared connections)
+- [Community 129](Community_129.md) (4 shared connections)
+- [Community 69](Community_69.md) (4 shared connections)
+- [Community 68](Community_68.md) (2 shared connections)
+- [Community 184](Community_184.md) (2 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/YM2149.cpp`
-- `src/core/YM2149.hpp`
+- `docs/EXTENSIONS.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Bus.hpp`
+- `src/core/CartDevice.hpp`
+- `src/core/Machine.hpp`
+- `src/io/CartridgeKey.cpp`
+- `src/io/CartridgeKey.hpp`
+- `src/io/MidiAcia.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 63 (66%)
-- INFERRED: 32 (34%)
+- EXTRACTED: 119 (65%)
+- INFERRED: 63 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

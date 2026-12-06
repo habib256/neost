@@ -1,52 +1,64 @@
 # Community 74
 
-> 25 nodes
+> 77 nodes
 
 ## Key Concepts
 
-- **Rig** (27 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **live** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **psg** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **sched** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **Dsp56001** (74 connections) — `src/io/Dsp56001.hpp`
+- **dspTab()** (19 connections) — `src/gui/ChipWindows.cpp`
+- **dspView()** (16 connections) — `src/core/DebugReport.cpp`
+- **HostReg** (11 connections) — `src/io/Dsp56001.hpp`
+- **drawChipsWindow()** (9 connections) — `src/gui/ChipWindows.cpp`
+- **.attachDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **Run** (6 connections) — `src/io/Dsp56001.hpp`
+- **Space** (6 connections) — `src/io/Dsp56001.hpp`
+- **nvramTab()** (6 connections) — `src/gui/ChipWindows.cpp`
+- **reportText()** (6 connections) — `src/gui/ChipWindows.cpp`
+- **.attachSsi()** (5 connections) — `src/io/Dsp56001.hpp`
+- **.breakHit()** (5 connections) — `src/io/Dsp56001.hpp`
+- **.disassemble()** (5 connections) — `src/io/Dsp56001.hpp`
+- **.ssiRxWordStart()** (5 connections) — `src/io/Dsp56001.hpp`
+- **.resumeFromBreak()** (4 connections) — `src/io/Dsp56001.hpp`
+- **.ssiMatrixDrives()** (4 connections) — `src/io/Dsp56001.hpp`
+- **.ssiNetworkSlots()** (4 connections) — `src/io/Dsp56001.hpp`
+- **hexField()** (4 connections) — `src/gui/ChipWindows.cpp`
+- **Machine** (4 connections)
+- **.breakHitPc()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.breakpoints()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.cycles()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.hasBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.runState()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.setBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
+- *... and 52 more nodes in this community*
 
 ## Relationships
 
-- [Community 80](Community_80.md) (5 shared connections)
-- [Community 142](Community_142.md) (3 shared connections)
-- [Community 190](Community_190.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
+- [Community 163](Community_163.md) (33 shared connections)
+- [Community 133](Community_133.md) (9 shared connections)
+- [Community 77](Community_77.md) (7 shared connections)
+- [Community 69](Community_69.md) (6 shared connections)
+- [Community 223](Community_223.md) (6 shared connections)
+- [Community 298](Community_298.md) (5 shared connections)
+- [Community 289](Community_289.md) (4 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 174](Community_174.md) (4 shared connections)
+- [Community 228](Community_228.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 118](Community_118.md) (3 shared connections)
 
 ## Source Files
 
-- `tests/stx_read_address_crc_logic.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/Crossbar.hpp`
+- `src/core/DebugReport.cpp`
+- `src/gui/ChipWindows.cpp`
+- `src/io/Dsp56001.cpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (77%)
-- INFERRED: 11 (23%)
+- EXTRACTED: 134 (71%)
+- INFERRED: 55 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

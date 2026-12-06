@@ -1,50 +1,50 @@
 # Community 230
 
-> 131 nodes
+> 134 nodes
 
 ## Key Concepts
 
-- **.write16()** (65 connections) — `src/core/Bus.hpp`
-- **.write32()** (55 connections) — `src/core/Bus.hpp`
-- **.write8()** (47 connections) — `src/core/Bus.hpp`
-- **.read8()** (37 connections) — `src/core/Bus.hpp`
+- **.write16()** (62 connections) — `src/core/Bus.hpp`
+- **.write32()** (52 connections) — `src/core/Bus.hpp`
+- **.write8()** (44 connections) — `src/core/Bus.hpp`
+- **.read8()** (36 connections) — `src/core/Bus.hpp`
 - **Rig** (27 connections) — `tests/gemdos_process_logic.cpp`
-- **.read16()** (26 connections) — `src/core/Bus.hpp`
 - **testMmuMapping()** (26 connections) — `tests/mmu_logic.cpp`
+- **.read16()** (23 connections) — `src/core/Bus.hpp`
 - **Rig** (19 connections) — `tests/gemdos_snapshot_logic.cpp`
 - **.setReg()** (19 connections) — `src/core/Cpu68k.hpp`
-- **.setSr()** (18 connections) — `src/core/Cpu68k.hpp`
 - **testFalconScsi()** (18 connections) — `tests/falcon_scsi_logic.cpp`
+- **.setSr()** (17 connections) — `src/core/Cpu68k.hpp`
 - **.trap()** (17 connections) — `tests/gemdos_process_logic.cpp`
-- **.setDirectory()** (16 connections) — `src/io/GemdosHd.hpp`
 - **Rig** (15 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **.reg()** (15 connections) — `src/core/Cpu68k.hpp`
 - **.handleOpcode()** (15 connections) — `src/io/GemdosHd.hpp`
+- **.setDirectory()** (15 connections) — `src/io/GemdosHd.hpp`
+- **.reg()** (14 connections) — `src/core/Cpu68k.hpp`
 - **.trap()** (14 connections) — `tests/gemdos_snapshot_logic.cpp`
 - **Rig** (13 connections) — `tests/gemdos_drive_mapping_logic.cpp`
 - **testMmioFidelity()** (13 connections) — `tests/mmio_fidelity_logic.cpp`
+- **testTtCback()** (13 connections) — `tests/tt_ciin_logic.cpp`
+- **.read32()** (12 connections) — `src/core/Bus.hpp`
 - **.MegaSteRig()** (12 connections) — `tests/blitter_rmw_logic.cpp`
 - **testMfpMmioDecode()** (12 connections) — `tests/mfp_mmio_decode_logic.cpp`
 - **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **testBusMmioMirror()** (11 connections) — `tests/bus_mmio_mirror_logic.cpp`
-- **.ioAccessWidth()** (10 connections) — `src/core/Bus.hpp`
-- **cpuFastLimit()** (10 connections) — `src/core/Bus.hpp`
-- *... and 106 more nodes in this community*
+- **cpuFastLimit()** (11 connections) — `src/core/Bus.hpp`
+- *... and 109 more nodes in this community*
 
 ## Relationships
 
-- [Community 41](Community_41.md) (43 shared connections)
-- [Community 23](Community_23.md) (30 shared connections)
-- [Community 27](Community_27.md) (14 shared connections)
-- [Community 452](Community_452.md) (13 shared connections)
-- [Community 14](Community_14.md) (12 shared connections)
-- [Community 37](Community_37.md) (12 shared connections)
-- [Community 116](Community_116.md) (10 shared connections)
-- [Community 430](Community_430.md) (10 shared connections)
+- [Community 14](Community_14.md) (46 shared connections)
+- [Community 27](Community_27.md) (24 shared connections)
+- [Community 142](Community_142.md) (21 shared connections)
+- [Community 430](Community_430.md) (11 shared connections)
+- [Community 203](Community_203.md) (10 shared connections)
 - [Community 380](Community_380.md) (10 shared connections)
-- [Community 508](Community_508.md) (8 shared connections)
-- [Community 221](Community_221.md) (8 shared connections)
-- [Community 142](Community_142.md) (7 shared connections)
+- [Community 10](Community_10.md) (10 shared connections)
+- [Community 46](Community_46.md) (10 shared connections)
+- [Community 223](Community_223.md) (9 shared connections)
+- [Community 221](Community_221.md) (9 shared connections)
+- [Community 37](Community_37.md) (9 shared connections)
+- [Community 452](Community_452.md) (9 shared connections)
 
 ## Source Files
 
@@ -71,8 +71,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 220 (38%)
-- INFERRED: 364 (62%)
+- EXTRACTED: 227 (38%)
+- INFERRED: 372 (62%)
 - AMBIGUOUS: 0 (0%)
 
 ---

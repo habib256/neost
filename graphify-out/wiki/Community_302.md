@@ -1,49 +1,50 @@
 # Community 302
 
-> 37 nodes
+> 45 nodes
 
 ## Key Concepts
 
-- **media_writeback_logic.cpp** (24 connections) — `tests/media_writeback_logic.cpp`
+- **media_writeback_logic.cpp** (32 connections) — `tests/media_writeback_logic.cpp`
+- **path** (17 connections)
+- **Checks** (16 connections) — `tests/media_writeback_logic.cpp`
 - **Rig** (16 connections) — `tests/media_writeback_logic.cpp`
+- **writeFile()** (15 connections) — `tests/media_writeback_logic.cpp`
+- **readFile()** (14 connections) — `tests/media_writeback_logic.cpp`
+- **testMediaWriteback()** (14 connections) — `tests/media_writeback_logic.cpp`
+- **stImage()** (11 connections) — `tests/media_writeback_logic.cpp`
 - **testAtomicRewrite()** (11 connections) — `tests/media_writeback_logic.cpp`
 - **.mount()** (9 connections) — `tests/media_writeback_logic.cpp`
-- **path** (9 connections)
-- **Checks** (8 connections) — `tests/media_writeback_logic.cpp`
+- **testChangedCompanion()** (9 connections) — `tests/media_writeback_logic.cpp`
+- **.writeSector()** (8 connections) — `tests/media_writeback_logic.cpp`
 - **.mode()** (8 connections) — `tests/media_writeback_logic.cpp`
-- **.writeSector()** (7 connections) — `tests/media_writeback_logic.cpp`
+- **stxImage()** (8 connections) — `tests/media_writeback_logic.cpp`
+- **testStateCompanionAliasedToImage()** (8 connections) — `tests/media_writeback_logic.cpp`
+- **testStateHostContents()** (8 connections) — `tests/media_writeback_logic.cpp`
+- **testStateMountedFile()** (8 connections) — `tests/media_writeback_logic.cpp`
+- **testStateSharedFile()** (8 connections) — `tests/media_writeback_logic.cpp`
 - **.data()** (7 connections) — `tests/media_writeback_logic.cpp`
+- **msaImage()** (7 connections) — `tests/media_writeback_logic.cpp`
 - **testCompanion()** (7 connections) — `tests/media_writeback_logic.cpp`
+- **testProtectedCompanion()** (7 connections) — `tests/media_writeback_logic.cpp`
+- **testStateRecreateGeometry()** (7 connections) — `tests/media_writeback_logic.cpp`
 - **testStateSize()** (7 connections) — `tests/media_writeback_logic.cpp`
-- **writeFile()** (7 connections) — `tests/media_writeback_logic.cpp`
-- **.startRead()** (6 connections) — `tests/media_writeback_logic.cpp`
-- **.dma()** (6 connections) — `tests/media_writeback_logic.cpp`
-- **.status()** (6 connections) — `tests/media_writeback_logic.cpp`
-- **readFile()** (6 connections) — `tests/media_writeback_logic.cpp`
-- **stImage()** (6 connections) — `tests/media_writeback_logic.cpp`
-- **testMediaWriteback()** (6 connections) — `tests/media_writeback_logic.cpp`
-- **testWrittenTrackState()** (6 connections) — `tests/media_writeback_logic.cpp`
-- **Bytes** (6 connections) — `tests/media_writeback_logic.cpp`
-- **TempDir** (5 connections) — `tests/media_writeback_logic.cpp`
-- **.frames()** (5 connections) — `tests/media_writeback_logic.cpp`
-- **.Rig()** (5 connections) — `tests/media_writeback_logic.cpp`
-- **.reg()** (5 connections) — `tests/media_writeback_logic.cpp`
-- **.readSector()** (4 connections) — `tests/media_writeback_logic.cpp`
-- *... and 12 more nodes in this community*
+- **testStateWriteBackRange()** (7 connections) — `tests/media_writeback_logic.cpp`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
+- [Community 223](Community_223.md) (5 shared connections)
 - [Community 230](Community_230.md) (4 shared connections)
-- [Community 116](Community_116.md) (4 shared connections)
-- [Community 452](Community_452.md) (3 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 228](Community_228.md) (1 shared connections)
+- [Community 452](Community_452.md) (2 shared connections)
+- [Community 234](Community_234.md) (1 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
 - [Community 28](Community_28.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 106 (91%)
-- INFERRED: 11 (9%)
+- EXTRACTED: 168 (94%)
+- INFERRED: 11 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

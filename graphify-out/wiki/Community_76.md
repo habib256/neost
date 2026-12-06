@@ -1,57 +1,43 @@
 # Community 76
 
-> 39 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **FdcRig** (16 connections) — `tests/selftest_logic.cpp`
-- **BlitRig** (11 connections) — `tests/selftest_logic.cpp`
-- **SndRig** (11 connections) — `tests/selftest_logic.cpp`
-- **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
-- **.run()** (6 connections) — `tests/selftest_logic.cpp`
-- **.drain()** (5 connections) — `tests/selftest_logic.cpp`
-- **.send()** (4 connections) — `tests/selftest_logic.cpp`
-- **Scheduler** (4 connections)
-- **.settle()** (3 connections) — `tests/selftest_logic.cpp`
-- **vector** (3 connections)
-- **Bus** (3 connections)
-- **.poke16()** (2 connections) — `tests/selftest_logic.cpp`
-- **.peek16()** (2 connections) — `tests/selftest_logic.cpp`
-- **.setStart()** (2 connections) — `tests/selftest_logic.cpp`
-- **.setEnd()** (2 connections) — `tests/selftest_logic.cpp`
-- **.setMode()** (2 connections) — `tests/selftest_logic.cpp`
-- **.setDmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
-- **.dmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
-- **Mfp** (2 connections)
-- **initializer_list** (1 connections)
-- **blit** (1 connections) — `tests/selftest_logic.cpp`
-- **bus** (1 connections) — `tests/selftest_logic.cpp`
-- **sched** (1 connections) — `tests/selftest_logic.cpp`
-- **Blitter** (1 connections)
-- **DmaSound** (1 connections)
-- *... and 14 more nodes in this community*
+- **Automatiser Hatari (oracle de référence)** (18 connections) — `docs/HATARI_AUTOMATION.md`
+- **Autres signaux (sans image)** (2 connections) — `docs/HATARI_AUTOMATION.md`
+- **Comparaison temporelle des IRQ** (2 connections) — `docs/HATARI_AUTOMATION.md`
+- **⚠ Hatari n'est PAS déterministe d'un run à l'autre (et ça change la méthode)** (2 connections) — `docs/HATARI_AUTOMATION.md`
+- **Contrôler les références SANS les écraser (`--oracle-check`, A11)** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **CPU et cache MegaSTE à 16 MHz** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Injection d'entrée headless — l'oracle appuie sur les touches TOUT SEUL (A11, 2026-09-01)** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **⚠ L'oracle local est PATCHÉ (et le patch, lui, est versionné)** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Options machine utiles** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Oracle en TT et en Falcon (EmuTOS 512 Ko, 2026-11-11)** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Piloter l'oracle au JOYSTICK (et pas seulement au clavier)** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Pièges vérifiés** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Recette headless : boot → image PNG** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Rejouer la souris et vérifier les étapes (2026-11-05)** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Récupérer un EmuTOS récent (libre, GPL)** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Se procurer l'oracle (rien ne le fait à votre place)** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Suite de tests d'Hatari rejouée sous NeoST** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Traces de référence pour `trace_diff` (2026-11-12)** (1 connections) — `docs/HATARI_AUTOMATION.md`
 
 ## Relationships
 
-- [Community 41](Community_41.md) (6 shared connections)
-- [Community 142](Community_142.md) (5 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 52](Community_52.md) (3 shared connections)
-- [Community 125](Community_125.md) (3 shared connections)
-- [Community 80](Community_80.md) (3 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 111](Community_111.md) (1 shared connections)
-- [Community 104](Community_104.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/selftest_logic.cpp`
+- `docs/HATARI_AUTOMATION.md`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (77%)
-- INFERRED: 16 (23%)
+- EXTRACTED: 19 (90%)
+- INFERRED: 2 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

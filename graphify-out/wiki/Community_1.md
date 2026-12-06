@@ -1,60 +1,60 @@
 # Community 1
 
-> 200 nodes
+> 219 nodes
 
 ## Key Concepts
 
-- **App** (261 connections) — `src/gui/App.hpp`
+- **App** (278 connections) — `src/gui/App.hpp`
 - **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
-- **.midiLearnUids()** (3 connections) — `src/gui/App.hpp`
-- **Et les trois avertissements que personne ne voyait plus** (2 connections) — `CHANGELOG.md`
+- **App::neBackend()** (4 connections) — `src/gui/App.cpp`
+- **.applyConfig()** (1 connections) — `src/gui/App.hpp`
 - **.applyConfig()** (1 connections) — `src/gui/App.hpp`
 - **.applyPeripherals()** (1 connections) — `src/gui/App.hpp`
+- **.applyPeripherals()** (1 connections) — `src/gui/App.hpp`
+- **.cdRomApply()** (1 connections) — `src/gui/App.hpp`
 - **.cdRomApply()** (1 connections) — `src/gui/App.hpp`
 - **.falconIdeApply()** (1 connections) — `src/gui/App.hpp`
+- **.falconIdeApply()** (1 connections) — `src/gui/App.hpp`
+- **.hardwareOptionsApply()** (1 connections) — `src/gui/App.hpp`
 - **.hardwareOptionsApply()** (1 connections) — `src/gui/App.hpp`
 - **.loadDongleTable()** (1 connections) — `src/gui/App.hpp`
+- **.loadDongleTable()** (1 connections) — `src/gui/App.hpp`
 - **.midiInApply()** (1 connections) — `src/gui/App.hpp`
+- **.midiInApply()** (1 connections) — `src/gui/App.hpp`
+- **.midiLearnUids()** (1 connections) — `src/gui/App.hpp`
+- **.midiLearnUids()** (1 connections) — `src/gui/App.hpp`
+- **.midiOutApply()** (1 connections) — `src/gui/App.hpp`
 - **.midiOutApply()** (1 connections) — `src/gui/App.hpp`
 - **.midiRingApply()** (1 connections) — `src/gui/App.hpp`
-- **.toggleFullscreen()** (1 connections) — `src/gui/App.hpp`
-- **.App()** (1 connections) — `src/gui/App.hpp`
-- **.operator=()** (1 connections) — `src/gui/App.hpp`
-- **map** (1 connections)
-- **pair** (1 connections)
-- **string** (1 connections)
-- **time_point** (1 connections)
-- **unique_ptr** (1 connections)
-- **vector** (1 connections)
-- **audio** (1 connections) — `src/gui/App.hpp`
-- **audioRate** (1 connections) — `src/gui/App.hpp`
-- **autoCartKey** (1 connections) — `src/gui/App.hpp`
-- *... and 175 more nodes in this community*
+- **.midiRingApply()** (1 connections) — `src/gui/App.hpp`
+- **.neBackend()** (1 connections) — `src/gui/App.hpp`
+- **.neBackend()** (1 connections) — `src/gui/App.hpp`
+- *... and 194 more nodes in this community*
 
 ## Relationships
 
-- [Community 4](Community_4.md) (15 shared connections)
-- [Community 442](Community_442.md) (12 shared connections)
-- [Community 214](Community_214.md) (10 shared connections)
-- [Community 40](Community_40.md) (7 shared connections)
-- [Community 48](Community_48.md) (3 shared connections)
-- [Community 319](Community_319.md) (3 shared connections)
-- [Community 160](Community_160.md) (2 shared connections)
-- [Community 51](Community_51.md) (2 shared connections)
-- [Community 508](Community_508.md) (2 shared connections)
+- [Community 214](Community_214.md) (22 shared connections)
+- [Community 129](Community_129.md) (16 shared connections)
+- [Community 118](Community_118.md) (6 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 43](Community_43.md) (2 shared connections)
+- [Community 150](Community_150.md) (2 shared connections)
+- [Community 128](Community_128.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 69](Community_69.md) (2 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
 - [Community 21](Community_21.md) (1 shared connections)
-- [Community 555](Community_555.md) (1 shared connections)
-- [Community 90](Community_90.md) (1 shared connections)
+- [Community 122](Community_122.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
+- `src/gui/App.cpp`
 - `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 254 (95%)
-- INFERRED: 14 (5%)
+- EXTRACTED: 272 (95%)
+- INFERRED: 13 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

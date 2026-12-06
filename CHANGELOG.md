@@ -18,6 +18,36 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-06 — Touches partagées entre entrées libretro
+
+- Une manette, le clavier physique et le clavier virtuel peuvent tenir la même
+  touche Atari. La touche reste active jusqu'au dernier relâchement, y compris au
+  changement de mode clavier et après une reprise d'état avec une source encore active.
+
+## 2026-12-06 — Sauvegarde de la configuration et des profils
+
+- `neost.cfg` et les profils utilisent le remplacement atomique de NeoST. Chaque
+  écriture a son propre temporaire et conserve les liens symboliques et les droits du fichier.
+  Une configuration existante qui ne peut être écrite provoque un message d'erreur.
+- La sonde de démarrage réserve son propre temporaire. Un chargement de profil
+  applique les réglages une fois le fichier lu en entier.
+
+## 2026-12-06 — Changement de CD sur TT et Falcon
+
+- Une image CD refusée au branchement conserve le disque dur ou le lecteur en place.
+- Une éjection ou un remplacement pendant un transfert signale CHECK CONDITION à
+  l'invité. Le 5380 termine la phase de données et l'ATAPI annule son bloc différé.
+  Un état ATAPI peut aussi être pris entre le dernier bloc impair et le statut.
+
+## 2026-12-06 — RAM rapide du Falcon à 68040 et gros fichiers GEMDOS
+
+- **Falcon à 68040** : effacement de la RAM rapide au démarrage à froid, retrait de la
+  RAM rapide en quittant le profil et remise en route avec le processeur et la fréquence
+  configurés si un chargement d'état et son retour arrière échouent.
+- **GEMDOS hôte** : `Fread` ne confond plus 4 Gio restants avec une fin de fichier.
+  `Fseek` rend `ERANGE` avant tout déplacement qui dépasserait la position maximale
+  représentable par un résultat signé sur 32 bits.
+
 ## 2026-12-05 — Falcon030 à 68040 générique, expérimental
 
 `--falcon-cpu 68040|68lc040` (et `falcon_cpu=` de `neost.cfg`) pose un 68040 nu à la place du

@@ -61,14 +61,15 @@ void CdRom::resetAudioPage() {
     portVol_ = {{0xFF, 0xFF, 0, 0}};
 }
 
-bool CdRom::insert(const std::string& path) {
+bool CdRom::insert(const std::string& path, const std::function<bool()>& retirePrevious) {
     CdImage next;
     if (!next.open(path)) {
         neost::log::err("[cdrom] %s: %s\n", path.c_str(), next.error().c_str());
         return false;
     }
+    if (retirePrevious && !retirePrevious()) return false;
     disc_.swap(next);
-    next.close();
+    clearTransfer();
     cacheLba_ = audioCacheLba_ = -1;
     trayOpen_ = false;
     stopAudio();
@@ -77,7 +78,7 @@ bool CdRom::insert(const std::string& path) {
     if (ua_ != ASC_POWER_ON_RESET) ua_ = ASC_MEDIUM_CHANGED;
     unsigned audio = 0;
     for (const CdImage::Track& t : disc_.tracks()) audio += t.mode == CdImage::Mode::Audio;
-    neost::log::err("[cdrom] %s (%u blocks, %zu tracks of which %u audio, %zu session%s)\n", path.c_str(),
+    neost::log::err("[cdrom] %s (%u blocks, %zu tracks of which %u audio, %zu session%s)\n", disc_.path().c_str(),
                     blocks(), disc_.tracks().size(), audio, disc_.sessions().size(),
                     disc_.sessions().size() > 1 ? "s" : "");
     return true;
@@ -88,7 +89,7 @@ bool CdRom::eject(bool force) {
     disc_.close();
     cacheLba_ = audioCacheLba_ = -1;
     trayOpen_ = false;
-    abortCommand();
+    clearTransfer();
     stopAudio();
     return true;
 }
@@ -115,6 +116,18 @@ void CdRom::powerOn() {
 
 void CdRom::abortCommand() {
     status_ = kGood;
+    clearTransfer();
+}
+
+void CdRom::interruptMediaTransfer() {
+    // Changement de fichier côté hôte. La commande interrompue signale le changement
+    // elle-même, avec le code de l'unit attention d'une insertion (cf. insert).
+    const uint8_t asc = ua_ ? ua_ : ASC_MEDIUM_CHANGED;
+    ua_ = 0;
+    fail(kUnitAttention, asc);
+}
+
+void CdRom::clearTransfer() {
     dataLen_ = 0;
     dataOut_ = false;
     streaming_ = false;

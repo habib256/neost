@@ -1,67 +1,60 @@
 # Community 117
 
-> 29 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **.liveNow()** (97 connections) — `src/core/Scheduler.hpp`
-- **.cancel()** (48 connections) — `src/core/Scheduler.hpp`
-- **Machine::installSchedulerCallbacks()** (46 connections) — `src/core/Machine.cpp`
-- **.retargetTimerB()** (18 connections) — `src/core/Machine.hpp`
-- **.scheduleFrameEvents()** (15 connections) — `src/core/Machine.hpp`
-- **.onTimerExpire()** (10 connections) — `src/io/Mfp.hpp`
-- **Machine::retimeVidelLine_()** (10 connections) — `src/core/Machine.cpp`
-- **.armTbiEdge()** (9 connections) — `src/core/Machine.hpp`
-- **.onTbiPulseMode()** (9 connections) — `src/core/Machine.hpp`
-- **.hblankAt()** (9 connections) — `src/io/Mfp.hpp`
-- **.setTbiLine()** (9 connections) — `src/io/Mfp.hpp`
-- **Machine::onTbiEdge()** (9 connections) — `src/core/Machine.cpp`
-- **Machine::armDspSlice()** (8 connections) — `src/core/Machine.cpp`
-- **.tbiLevelAt()** (7 connections) — `src/core/Machine.hpp`
-- **.timerBEdgeCycle()** (7 connections) — `src/core/Machine.hpp`
-- **.scheduleSerialRx()** (7 connections) — `src/io/Mfp.hpp`
-- **.scheduleSerialTxHalfBits()** (7 connections) — `src/io/Mfp.hpp`
-- **.Rig()** (7 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **Mfp::onSerialRxEvent()** (7 connections) — `src/io/Mfp.cpp`
-- **.armCrossbar()** (6 connections) — `src/core/Machine.hpp`
-- **.onTimerB()** (5 connections) — `src/core/Machine.hpp`
-- **.frameRelCycle()** (5 connections) — `src/core/Machine.hpp`
-- **Mfp::hblank()** (5 connections) — `src/io/Mfp.cpp`
-- **.tbiTracked()** (5 connections) — `src/io/Mfp.hpp`
-- **MidiAcia::armRxPace()** (5 connections) — `src/io/MidiAcia.cpp`
-- *... and 4 more nodes in this community*
+- **StxImage** (57 connections) — `src/io/StxImage.hpp`
+- **.copyBaseTo()** (4 connections) — `src/io/StxImage.hpp`
+- **.adoptCompanion()** (2 connections) — `src/io/StxImage.hpp`
+- **Positionnement : un cœur ST qui n'est pas Hatari** (2 connections) — `docs/LIBRETRO.md`
+- **.sides()** (1 connections) — `src/io/StxImage.hpp`
+- **.tracksPerSide()** (1 connections) — `src/io/StxImage.hpp`
+- **.revision()** (1 connections) — `src/io/StxImage.hpp`
+- **.tracksCount()** (1 connections) — `src/io/StxImage.hpp`
+- **.valid()** (1 connections) — `src/io/StxImage.hpp`
+- **string** (1 connections)
+- **deque** (1 connections)
+- **optional** (1 connections)
+- **buf_** (1 connections) — `src/io/StxImage.hpp`
+- **companionPath_** (1 connections) — `src/io/StxImage.hpp`
+- **companionUnread_** (1 connections) — `src/io/StxImage.hpp`
+- **FLAG_CRC** (1 connections) — `src/io/StxImage.hpp`
+- **FLAG_FUZZY** (1 connections) — `src/io/StxImage.hpp`
+- **FLAG_LOST_DATA** (1 connections) — `src/io/StxImage.hpp`
+- **FLAG_RECORD_TYPE** (1 connections) — `src/io/StxImage.hpp`
+- **FLAG_RNF** (1 connections) — `src/io/StxImage.hpp`
+- **FLAG_VARIABLE_TIME** (1 connections) — `src/io/StxImage.hpp`
+- **hostCompanion_** (1 connections) — `src/io/StxImage.hpp`
+- **imagingTool_** (1 connections) — `src/io/StxImage.hpp`
+- **keptBlocks_** (1 connections) — `src/io/StxImage.hpp`
+- **saveSectors** (1 connections) — `src/io/StxImage.hpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (57 shared connections)
-- [Community 10](Community_10.md) (33 shared connections)
-- [Community 7](Community_7.md) (31 shared connections)
-- [Community 13](Community_13.md) (16 shared connections)
-- [Community 142](Community_142.md) (15 shared connections)
-- [Community 19](Community_19.md) (12 shared connections)
-- [Community 161](Community_161.md) (11 shared connections)
-- [Community 25](Community_25.md) (11 shared connections)
-- [Community 125](Community_125.md) (10 shared connections)
-- [Community 37](Community_37.md) (7 shared connections)
-- [Community 5](Community_5.md) (6 shared connections)
-- [Community 27](Community_27.md) (6 shared connections)
+- [Community 412](Community_412.md) (7 shared connections)
+- [Community 87](Community_87.md) (5 shared connections)
+- [Community 275](Community_275.md) (5 shared connections)
+- [Community 451](Community_451.md) (3 shared connections)
+- [Community 200](Community_200.md) (2 shared connections)
+- [Community 46](Community_46.md) (2 shared connections)
+- [Community 480](Community_480.md) (2 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
+- [Community 99](Community_99.md) (1 shared connections)
+- [Community 267](Community_267.md) (1 shared connections)
+- [Community 389](Community_389.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/Scheduler.hpp`
-- `src/io/FalconIde.cpp`
-- `src/io/Ikbd.hpp`
-- `src/io/Mfp.cpp`
-- `src/io/Mfp.hpp`
-- `src/io/MidiAcia.cpp`
-- `tests/machine_timer_b_aer_logic.cpp`
+- `docs/LIBRETRO.md`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 83 (25%)
-- INFERRED: 249 (75%)
+- EXTRACTED: 56 (90%)
+- INFERRED: 6 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

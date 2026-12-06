@@ -726,14 +726,7 @@ bool Fdc::msaSelfTest() {
 }
 
 bool Fdc::sameHostFile(const std::string& a, const std::string& b) {
-    namespace fs = std::filesystem;
-    if (a.empty() || b.empty()) return false;
-    std::error_code ec;
-    if (fs::equivalent(a, b, ec) && !ec) return true;
-    std::error_code e1, e2;
-    const fs::path ca = fs::weakly_canonical(a, e1), cb = fs::weakly_canonical(b, e2);
-    if (!e1 && !e2) return ca == cb;
-    return fs::path(a).lexically_normal() == fs::path(b).lexically_normal();
+    return neost::hostfile::sameFile(a, b);
 }
 
 // Fichier compagnon des écritures STX/IPF (cf. Hatari STX_FileNameToSave) : extension
@@ -745,7 +738,33 @@ static std::string wd1772Companion(const std::string& path) {
     return out + ".wd1772";
 }
 
+static bool hasStxSignature(const uint8_t* data, std::size_t size) {
+    return size > 4 && std::memcmp(data, "RSY\0", 4) == 0;
+}
+
+static bool shareFloppyCompanion(const std::string& image, const std::string& companion,
+                                const std::string& otherImage, const std::string& otherCompanion) {
+    return Fdc::sameHostFile(companion, otherCompanion)
+        || Fdc::sameHostFile(companion, otherImage)
+        || Fdc::sameHostFile(otherCompanion, image);
+}
+
+std::string Fdc::imageCompanionPath(const std::string& path) {
+    std::error_code ec;
+    if (!std::filesystem::is_regular_file(path, ec)) return {};
+    std::ifstream file(path, std::ios::binary);
+    uint8_t header[12];
+    file.read(reinterpret_cast<char*>(header), sizeof header);
+    const auto size = static_cast<std::size_t>(file.gcount());
+    if (hasStxSignature(header, size) || ipf::isIpf(header, size)) return wd1772Companion(path);
+    return {};
+}
+
 bool Fdc::loadImage(const std::string& path, int drive) {
+    return loadImage(path, drive, false);
+}
+
+bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
     FloppyDisk& dk = drive_[drive & 1];
     // UNE image, UN lecteur. Le même fichier dans A et dans B donnait deux copies en
     // mémoire réécrivant chacune le même fichier hôte : en .msa, chaque écriture
@@ -755,19 +774,13 @@ bool Fdc::loadImage(const std::string& path, int drive) {
     // to multiple drives »). La garde est ICI, avant tout effet, pour que chaque frontal
     // en profite : elle ne vivait que dans la GUI, si bien que --disk X --diskb X, la
     // commande « insert » du serveur, diskb= au démarrage ou le web passaient. Un
-    // compagnon .wd1772 commun (jeu.stx en A, jeu.ipf en B) est refusé pour la même raison.
-    {
-        const FloppyDisk& other = drive_[(drive & 1) ^ 1];
-        const bool clash = other.present() && (sameHostFile(path, other.path)
-            || (other.imgType == FloppyDisk::IMG_STX && !other.wd1772Path.empty()
-                && (hasExtension(path, ".stx") || hasExtension(path, ".ipf"))
-                && sameHostFile(wd1772Companion(path), other.wd1772Path)));
-        if (clash) {
-            neost::log::err("[FDC] refused: %s is already in drive %c "
-                                    "(one image cannot be in both drives)\n",
-                            path.c_str(), (drive & 1) ? 'A' : 'B');
-            return false;
-        }
+    // compagnon .wd1772 commun est refusé plus bas, après identification du format.
+    const FloppyDisk& other = drive_[(drive & 1) ^ 1];
+    if (sameHostFile(path, other.path)) {
+        neost::log::err("[FDC] refused: %s is already in drive %c "
+                                "(one image cannot be in both drives)\n",
+                        path.c_str(), (drive & 1) ? 'A' : 'B');
+        return false;
     }
     const bool wasPresent = dk.present();   // disque déjà monté → échange à chaud
     std::ifstream f(path, std::ios::binary | std::ios::ate);
@@ -795,6 +808,17 @@ bool Fdc::loadImage(const std::string& path, int drive) {
         return false;
     }
 
+    const bool isIpf = ipf::isIpf(raw.data(), raw.size());
+    const bool isStx = hasStxSignature(raw.data(), raw.size());
+    if (probe && (isIpf || isStx)) return false;
+    std::string companion = (isIpf || isStx) ? wd1772Companion(path) : std::string();
+    if (sameHostFile(path, companion)
+        || shareFloppyCompanion(path, companion, other.path, other.wd1772Path)) {
+        neost::log::err("[FDC] refused: %s would share a companion file with another floppy file\n",
+                        path.c_str());
+        return false;
+    }
+
     // Format IPF (SPS/CAPS, bloc « CAPS » en tête) : disquette décrite au niveau du
     // FLUX DE CELLULES MFM (protections : pistes longues, densité variable, weak
     // bits). On régénère ce flux (ipf::decode), on le LIT comme le ferait le
@@ -802,7 +826,7 @@ bool Fdc::loadImage(const std::string& path, int drive) {
     // TRACK) et on monte le résultat sur le chemin _STX. Cf. io/IpfImage.hpp.
     const char* fmt = nullptr;
     std::vector<ipf::TrackRev> ipfRevs;
-    if (ipf::isIpf(raw.data(), raw.size())) {
+    if (isIpf) {
         std::vector<ipf::CellTrack> cells;
         ipf::Info info;
         std::string err;
@@ -826,7 +850,7 @@ bool Fdc::loadImage(const std::string& path, int drive) {
                         st.noData, st.dataCrcErrors, st.deleted, st.fuzzySectors, st.timedSectors);
         raw = std::move(blob);
         fmt = "IPF";
-    } else if (raw.size() > 4 && raw[0] == 'R' && raw[1] == 'S' && raw[2] == 'Y' && raw[3] == 0) {
+    } else if (isStx) {
         fmt = "STX";
     }
 
@@ -847,11 +871,11 @@ bool Fdc::loadImage(const std::string& path, int drive) {
                 t->revolutionBytes = uint16_t(r.bytes);
     }
 
-    // Le montage est accepté : la persistance et la génération appartiennent au nouveau média.
-    dk.hostWriteBack = true;
-    touchMedia(dk);
     if (stx) {
+        dk.hostWriteBack = true;
+        touchMedia(dk);
         dk.image.clear();
+        dk.hostImage.clear();
         dk.imgType = FloppyDisk::IMG_STX;
         dk.sides   = stx->sides();
         const int tps = stx->tracksPerSide();
@@ -873,7 +897,7 @@ bool Fdc::loadImage(const std::string& path, int drive) {
         // remplace l'extension .stx (ou .ipf) par .wd1772 et on recharge les
         // overlays d'une session précédente s'il existe. L'IPF elle-même n'est
         // JAMAIS réécrite.
-        dk.wd1772Path = wd1772Companion(path);
+        dk.wd1772Path = std::move(companion);
         if (dk.stx->loadWd1772(dk.wd1772Path))
             neost::log::err("[FDC] writes restored: %s (%zu sector(s), %zu track(s))\n",
                             dk.wd1772Path.c_str(), dk.stx->saveSectors.size(), dk.stx->saveTracks.size());
@@ -892,35 +916,21 @@ bool Fdc::loadImage(const std::string& path, int drive) {
         return true;
     }
 
-    // Image .ST/.msa/.dim → on (re)bascule en modèle logique (annule un éventuel STX).
-    dk.imgType = FloppyDisk::IMG_ST;
-    dk.stx.reset();
-    dk.stOverride.clear();
-    // Remise à l'état « conteneur .ST inscriptible » : `dk` est RÉUTILISÉ d'un montage
-    // à l'autre, et sans ça un précédent STX (raw=false) ou .dim (imgFormat=FMT_DIM)
-    // laissait son format à l'image suivante — écriture décalée de 32 o, ou disquette
-    // muette en écriture sans raison.
-    dk.raw       = true;
-    dk.imgFormat = FloppyDisk::FMT_ST;
-
-    // .msa (compressé) ou .dim (en-tête 32 o) → conversion en .st brut ; sinon image
-    // .st telle quelle. Les trois conteneurs sont INSCRIPTIBLES : writeBack sait
-    // ré-encoder le .msa (MSA_WriteDisk) et décaler l'écriture .dim de l'en-tête.
+    // Décoder dans un tampon avant de remplacer la disquette montée. Un conteneur
+    // MSA compressé peut tenir dans moins de 512 octets sur l'hôte.
     std::vector<uint8_t> conv;
+    auto logicalFormat = FloppyDisk::FMT_ST;
+    bool fixedLayout = true;
     if (decodeMsa(raw, conv)) {
-        dk.image = std::move(conv);
-        dk.imgFormat = FloppyDisk::FMT_MSA;
-        dk.msaSpt = (raw[2] << 8) | raw[3];
-        dk.msaSides = ((raw[4] << 8) | raw[5]) + 1;
-        if (neost::log::verbose()) neost::log::err("[FDC] .msa image decompressed: %s\n", path.c_str());
+        logicalFormat = FloppyDisk::FMT_MSA;
+        if (!probe && neost::log::verbose())
+            neost::log::err("[FDC] .msa image decompressed: %s\n", path.c_str());
     } else if (decodeDim(raw, conv)) {
-        dk.image = std::move(conv);
-        dk.imgFormat = FloppyDisk::FMT_DIM;
-        neost::log::err("[FDC] .dim image (32 B header stripped): %s\n", path.c_str());
+        logicalFormat = FloppyDisk::FMT_DIM;
+        if (!probe) neost::log::err("[FDC] .dim image (32 B header stripped): %s\n", path.c_str());
     } else if (decodeDimUsed(raw, conv)) {
-        dk.image = std::move(conv);
-        dk.imgFormat = FloppyDisk::FMT_DIM;
-        dk.raw = false;                          // pas d'offset fixe : writeBack neutralisé, WPRT
+        logicalFormat = FloppyDisk::FMT_DIM;
+        fixedLayout = false;
         neost::log::err("[FDC] .dim image with used sectors only (FastCopy), rebuilt from "
                         "its FAT, mounted READ-ONLY: %s\n", path.c_str());
     } else if (decodeDimLax(path, raw, conv)) {
@@ -928,12 +938,16 @@ bool Fdc::loadImage(const std::string& path, int drive) {
         // neutralise writeBack et force WPRT plus bas). Un en-tête qui ne rend pas
         // compte de la taille ne garantit pas que la queue du fichier soit de la piste :
         // on ne réécrit pas un fichier qu'on ne comprend qu'à moitié.
-        dk.image = std::move(conv);
-        dk.imgFormat = FloppyDisk::FMT_DIM;
-        dk.raw = false;
+        logicalFormat = FloppyDisk::FMT_DIM;
+        fixedLayout = false;
         neost::log::err("[FDC] %s: .dim header with inconsistent geometry — 32 B header "
                                 "stripped, mounted READ-ONLY\n", path.c_str());
     } else {
+        if (raw.size() < 512) {
+            neost::log::err("[FDC] image has no complete sector: %s — not mounted.\n",
+                            path.c_str());
+            return false;
+        }
         // Un en-tête .msa PLAUSIBLE (mêmes contrôles que decodeMsa) qui ne se décode
         // pas ne doit surtout pas repartir en « .st brut inscriptible » : dk.raw
         // réactiverait writeBack, qui recopierait des secteurs bruts par-dessus le
@@ -955,14 +969,30 @@ bool Fdc::loadImage(const std::string& path, int drive) {
         const bool dimLike = dimSignature(raw)
             || (raw.size() >= 32u + 512u && raw[0] == 0x42 && raw[1] == 0x42
                 && raw[0x02] == 1 && raw[0x03] == 1 && raw[0x0A] == 0);
-        dk.image = std::move(raw);               // .st brut
-        dk.raw   = !msaLike && !dimLike;
+        conv = std::move(raw);
+        fixedLayout = !msaLike && !dimLike;
         if (msaLike)
             neost::log::err("[FDC] %s: .msa header but decompression failed — "
                                     "mounted RAW and READ-ONLY (dubious image)\n", path.c_str());
         else if (dimLike)
             neost::log::err("[FDC] %s: .dim header but inconsistent geometry — "
                                     "mounted RAW and READ-ONLY (dubious image)\n", path.c_str());
+    }
+
+    dk.hostWriteBack = true;
+    touchMedia(dk);
+    dk.imgType = FloppyDisk::IMG_ST;
+    dk.stx.reset();
+    dk.wd1772Path.clear();
+    dk.stOverride.clear();
+    dk.raw = fixedLayout;
+    dk.imgFormat = logicalFormat;
+    dk.image = std::move(conv);
+    if (dk.raw && !probe) dk.hostImage = dk.image;
+    else dk.hostImage.clear();
+    if (logicalFormat == FloppyDisk::FMT_MSA) {
+        dk.msaSpt = (raw[2] << 8) | raw[3];
+        dk.msaSides = ((raw[4] << 8) | raw[5]) + 1;
     }
 
     // Géométrie : BPB recoupé avec la taille réelle de l'image (cf. Hatari
@@ -1001,6 +1031,7 @@ bool Fdc::loadImage(const std::string& path, int drive) {
         indexTime_ = 0;
         if (str_ & STR_MOTOR) indexInit();
     }
+    if (probe) return true;
     if (!neost::log::verbose())
         neost::log::err("[disk] %c: %s\n", drive & 1 ? 'B' : 'A', neost::log::baseName(path).c_str());
     else neost::log::err("[FDC] drive %c: %s (%zu KB, %d sectors/track, %d sides%s%s)\n",
@@ -1015,10 +1046,12 @@ void Fdc::eject(int drive) {
     touchMedia(dk);
     const bool wasPresent = dk.present();
     dk.image.clear();
+    dk.hostImage.clear();
     dk.stx.reset();
     dk.stOverride.clear();
     dk.imgType = FloppyDisk::IMG_ST;
     dk.path.clear();
+    dk.wd1772Path.clear();
     // FDC_EjectFloppy coupe immédiatement l'index du lecteur éjecté.
     // Sans cela, STR expose encore le créneau de la dernière impulsion.
     if ((drive & 1) == driveSel_) indexTime_ = 0;
@@ -1987,7 +2020,9 @@ void Fdc::writeBack(FloppyDisk& dk, uint64_t off, uint64_t len) {
         // en lecture seule est refusé, comme l'ouverture d'une .st le serait : une reprise
         // d'état arrive ici sans que WPRT ait été consulté.
         std::string why;
-        if (!neost::hostfile::replaceContents(dk.path, enc.data(), enc.size(), why))
+        if (neost::hostfile::replaceContents(dk.path, enc.data(), enc.size(), why))
+            dk.hostImage = dk.image;
+        else
             neost::log::err("[FDC] %s: %s — write NOT persisted\n", dk.path.c_str(), why.c_str());
         return;
     }
@@ -2006,12 +2041,14 @@ void Fdc::writeBack(FloppyDisk& dk, uint64_t off, uint64_t len) {
     }
     f.seekp(static_cast<std::streamoff>(fileOff));
     f.write(reinterpret_cast<const char*>(dk.image.data() + off), static_cast<std::streamsize>(len));
-    f.flush();   // sans quoi l'erreur d'E/S ne sort qu'à la fermeture, en silence
+    f.close();   // vérifier aussi les erreurs d'E/S à la fermeture
     // Écriture in situ (pas d'atomicité possible sans réécrire tout le fichier) : on
     // ne peut plus annuler un secteur déchiré, mais on PRÉVIENT au lieu d'échouer en
     // silence — un disque plein laissait sinon une sauvegarde à moitié écrite sans
     // aucun signe (le .msa, lui, est atomique tmp+rename ci-dessus).
-    if (!f.good())
+    if (f.good())
+        std::copy_n(dk.image.data() + off, len, dk.hostImage.data() + off);
+    else
         neost::log::err("[FDC] %s: incomplete sector write at offset %llu "
                                 "(disk full?) — image possibly corrupt\n",
                         dk.path.c_str(), static_cast<unsigned long long>(fileOff));
@@ -2244,7 +2281,7 @@ void Fdc::persistDisk(int drive) {
     FloppyDisk& dk = drive_[drive & 1];
     if (!dk.present() || !hostWriteBack_ || !dk.hostWriteBack) return;
     if (!dk.stx) { writeBack(dk, 0, dk.image.size()); return; }
-    if (dk.wd1772Path.empty()) return;
+    if (dk.wd1772Path.empty() || !hostFileWritable(dk.path)) return;
     std::string why;   // replaceWd1772 garde les blocs d'un autre dump du même nom
     if (!dk.stx->replaceWd1772(dk.wd1772Path, &why))
         neost::log::err("[FDC] STX writes NOT persisted (%s: %s)\n", dk.wd1772Path.c_str(), why.c_str());
@@ -2259,6 +2296,7 @@ void Fdc::stxPersist(FloppyDisk& dk) {
     touchMedia(dk);
     if (dk.wd1772Path.empty()) return;
     if (!hostWriteBack_ || !dk.hostWriteBack) return;   // A14 (--disk-ro) : pas de fichier compagnon .wd1772
+    if (!hostFileWritable(dk.path)) return;  // l'image a pu être protégée depuis le montage
     std::string why;
     if (!dk.stx->saveWd1772(dk.wd1772Path, &why)) {
         static bool warned = false;
@@ -4013,6 +4051,9 @@ bool Fdc::restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
         std::vector<uint8_t> image;
         std::map<int, FloppyDisk::StOverrideTrack> overrides;
         bool setImage = false;
+        bool hostWriteBack = false;
+        bool hostAlreadyRestored = false;
+        bool persistOverlay = false;
         std::size_t first = 0, end = 0;             // plage à persister
     };
     Pending pending[2]{};
@@ -4045,12 +4086,15 @@ bool Fdc::restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
             src = next.mount.get();
             if ((src->stx != nullptr) != copy->stx) return false;
         }
+        next.hostWriteBack = copy->hostWriteBack && (copy->gen != kForeignGen || src->hostWriteBack);
+        const bool mayWriteHost = hostWriteBack_ && next.hostWriteBack;
         if (copy->stx) {
             if (copy->overlayKnown && src->stx->overlayBytes() != copy->image) {
                 next.overlay = std::make_unique<StxImage>();
                 if (!src->stx->copyBaseTo(*next.overlay)
                     || (!copy->image.empty() && !next.overlay->loadOverlayBytes(copy->image, path)))
                     return false;
+                next.persistOverlay = mayWriteHost && !src->wd1772Path.empty() && hostFileWritable(src->path);
             }
         } else {
             const std::size_t n = copy->image.size();
@@ -4063,27 +4107,68 @@ bool Fdc::restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
                 return false;
             }
             const bool sameBytes = src->image == copy->image;
-            if (sameBytes && src->stOverride.empty() && copy->stOverride.empty()) continue;
-            next.setImage = true;
-            next.image = copy->image;
-            next.overrides = copy->stOverride;
-            if (!sameBytes) {
+            const bool checkHost = src->raw && mayWriteHost
+                                && (!sameBytes || src->hostImage != copy->image);
+            if (checkHost && !next.mount) {
+                // Comparer avec le dernier contenu connu sur l'hôte : l'image de
+                // l'invité peut aussi contenir des écritures gardées en mémoire seule.
+                Fdc reader(bus_, psg_, mfp_);
+                const FloppyDisk& live = reader.drive_[d];
+                if (!std::filesystem::is_regular_file(path, ec) ||
+                    !reader.loadImage(path, d, true) || !live.raw ||
+                    live.imgFormat != src->imgFormat || live.image.size() != n) {
+                    neost::log::err("[FDC] state refused: backing image missing or changed layout: %s\n",
+                                    path.c_str());
+                    return false;
+                }
+                next.hostAlreadyRestored = live.image == copy->image;
+                if (!next.hostAlreadyRestored && live.image != src->hostImage) {
+                    neost::log::err("[FDC] state refused: backing image contents changed: %s\n",
+                                    path.c_str());
+                    return false;
+                }
+            }
+            if (checkHost && !next.hostAlreadyRestored) {
+                // La plage à réécrire dépend de l'hôte, y compris si l'invité a
+                // déjà rétabli certains secteurs en mémoire seule.
+                const auto& wanted = copy->image;
+                const auto& host = src->hostImage;
                 next.end = n;
-                while (src->image[next.first] == next.image[next.first]) ++next.first;
-                while (src->image[next.end - 1] == next.image[next.end - 1]) --next.end;
+                while (next.first < next.end && host[next.first] == wanted[next.first]) ++next.first;
+                while (next.first < next.end && host[next.end - 1] == wanted[next.end - 1]) --next.end;
+            }
+            if (!sameBytes || !src->stOverride.empty() || !copy->stOverride.empty()) {
+                next.setImage = true;
+                next.image = copy->image;
+                next.overrides = copy->stOverride;
             }
         }
     }
 
-    if (pending[0].mount || pending[1].mount) {
+    const bool remount = pending[0].mount || pending[1].mount;
+    const auto writesHost = [](const Pending& next) {
+        return next.persistOverlay || next.first < next.end;
+    };
+    if (remount || writesHost(pending[0]) || writesHost(pending[1])) {
         const auto& x = pending[0].mount ? *pending[0].mount : drive_[0];
         const auto& y = pending[1].mount ? *pending[1].mount : drive_[1];
-        if (x.present() && y.present()) {
-            if (sameHostFile(x.path, y.path)) {
-                // Restauration d'un seul lecteur : la disquette peut se trouver dans l'autre.
-                if (a && b) return false;
-                pending[a ? 1 : 0].mount = std::make_unique<FloppyDisk>();
-            } else if (x.stx && y.stx && sameHostFile(x.wd1772Path, y.wd1772Path)) {
+        if (sameHostFile(x.path, y.path)) {
+            if (!remount || (a && b)) {
+                neost::log::err("[FDC] state refused: both drives would share image %s\n", x.path.c_str());
+                return false;
+            }
+            // Remontage demandé sur un seul lecteur : la disquette peut se trouver dans l'autre.
+            pending[a ? 1 : 0].mount = std::make_unique<FloppyDisk>();
+        } else if (shareFloppyCompanion(x.path, x.wd1772Path, y.path, y.wd1772Path)) {
+            neost::log::err("[FDC] state refused: %s and %s would share a companion file\n",
+                            x.path.c_str(), y.path.c_str());
+            return false;
+        }
+        for (int d = 0; d < 2; ++d) {
+            const auto& disk = pending[d].mount ? *pending[d].mount : drive_[d];
+            if (sameHostFile(disk.path, disk.wd1772Path)) {
+                neost::log::err("[FDC] state refused: %s would share its companion file\n",
+                                disk.path.c_str());
                 return false;
             }
         }
@@ -4119,15 +4204,13 @@ bool Fdc::restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
         if (!next.copy) continue;
         const MediaCopy& copy = *next.copy;
         if (copy.gen != kForeignGen && copy.gen == dk.gen && !next.mount) continue;
-        if (!copy.path.empty())
-            dk.hostWriteBack = copy.gen == kForeignGen ? dk.hostWriteBack && copy.hostWriteBack
-                                                       : copy.hostWriteBack;
+        if (!copy.path.empty()) dk.hostWriteBack = next.hostWriteBack;
         if (next.overlay) {
             // L'état porte l'overlay de cette image ; ce que le compagnon tient d'autre reste.
             next.overlay->adoptCompanion(*dk.stx);
             dk.stx = std::move(next.overlay);
             dk.sides = dk.stx->sides();
-            if (!dk.wd1772Path.empty() && hostWriteBack_ && dk.hostWriteBack) {
+            if (next.persistOverlay) {
                 std::string why;
                 if (!dk.stx->replaceWd1772(dk.wd1772Path, &why))
                     neost::log::err("[FDC] STX writes NOT persisted (%s: %s)\n",
@@ -4138,8 +4221,9 @@ bool Fdc::restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
             dk.image = std::move(next.image);
             dk.stOverride = std::move(next.overrides);
             refreshImageGeometry(dk);
-            if (next.first < next.end) writeBack(dk, next.first, next.end - next.first);
         }
+        if (next.hostAlreadyRestored) dk.hostImage = dk.image;
+        else if (next.first < next.end) writeBack(dk, next.first, next.end - next.first);
         if (next.mount || next.setImage || copy.stx) updateFloppyDensity(d);
         dk.gen = copy.gen == kForeignGen ? ++mediaSerial_ : copy.gen;
     }
@@ -4252,26 +4336,56 @@ bool Fdc::recreateMediaFile(const MediaCopy& copy, std::string* created) {
         if (part == "..") return false;
     // Le fichier dans SON conteneur, que l'extension annonce : la page exporte ce
     // fichier tel quel (« Download A: »), et une .msa brute serait un mensonge pour
-    // Hatari ou un autre outil. Géométrie relue dans le BPB, comme writeBack.
+    // Hatari ou un autre outil.
     const auto& img = copy.image;
-    const int spt   = img.size() > 0x1B ? img[0x18] | (img[0x19] << 8) : 0;
-    const int sides = img.size() > 0x1B ? img[0x1A] | (img[0x1B] << 8) : 0;
+    const bool msa = hasExtension(copy.path, ".msa");
+    const bool dim = hasExtension(copy.path, ".dim");
     std::vector<uint8_t> file;
-    if (hasExtension(copy.path, ".msa")) {
-        if (!encodeMsa(img, spt, sides, file)) return false;
-    } else if (hasExtension(copy.path, ".dim")) {
-        // [D] En-tête lu par decodeDim (plus haut), d'après Hatari floppies/dim.c § « .DIM
-        // FILE FORMAT » @ f0736b24 : 'BB', non compressée, faces−1 en $06, secteurs par
-        // piste en $08, pistes de début ($0A) et de fin ($0C).
-        const std::size_t track = std::size_t(spt) * std::size_t(sides) * 512u;
-        if (spt < 1 || spt > 48 || sides < 1 || sides > 2 || img.size() % track
-            || img.size() / track < 1 || img.size() / track > 86) return false;
-        file.assign(32, 0);
-        file[0] = file[1] = 0x42;
-        file[0x06] = uint8_t(sides - 1);
-        file[0x08] = uint8_t(spt);
-        file[0x0C] = uint8_t(img.size() / track - 1);
-        file.insert(file.end(), img.begin(), img.end());
+    if (msa || dim) {
+        if (img.size() < 512 || img.size() % 512 != 0) return false;
+        const int maxSpt = msa ? 56 : 48;
+        const int maxTracks = msa ? 87 : 86;
+        const auto trackCount = [&](int sectors, int faces) {
+            if (sectors < 1 || sectors > maxSpt || faces < 1 || faces > 2) return 0;
+            const std::size_t cylinder = std::size_t(sectors) * faces * 512u;
+            const std::size_t tracks = img.size() / cylinder;
+            return img.size() % cylinder == 0 && tracks <= std::size_t(maxTracks) ? int(tracks) : 0;
+        };
+        int spt = img[0x18] | (img[0x19] << 8);
+        int sides = img[0x1A] | (img[0x1B] << 8);
+        if (trackCount(spt, sides) == 0) findDiskDetails(img, spt, sides);
+        int tracks = trackCount(spt, sides);
+        if (tracks == 0) {
+            // L'état porte les secteurs, sans l'en-tête du conteneur. Si le BPB et
+            // la géométrie usuelle échouent, chercher un découpage exact, au plus
+            // près de 80 pistes et en préférant le nombre de faces détecté à égalité.
+            constexpr int nominalTracks = 80;
+            int bestDistance = nominalTracks;
+            for (const int faces : {sides, 3 - sides}) {
+                for (int sectors = 1; sectors <= maxSpt; ++sectors) {
+                    const int count = trackCount(sectors, faces);
+                    if (count == 0) continue;
+                    const int distance = std::abs(count - nominalTracks);
+                    if (distance >= bestDistance) continue;
+                    bestDistance = distance;
+                    tracks = count;
+                    spt = sectors;
+                    sides = faces;
+                }
+            }
+        }
+        if (tracks == 0) return false;
+        if (msa) {
+            if (!encodeMsa(img, spt, sides, file)) return false;
+        } else {
+            // En-tête .DIM complet lu par decodeDim.
+            file.assign(32, 0);
+            file[0] = file[1] = 0x42;
+            file[0x06] = uint8_t(sides - 1);
+            file[0x08] = uint8_t(spt);
+            file[0x0C] = uint8_t(tracks - 1);
+            file.insert(file.end(), img.begin(), img.end());
+        }
     } else {
         file = img;
     }

@@ -1,53 +1,43 @@
 # Community 350
 
-> 22 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **SRes** (44 connections) — `extern/lzma/7zTypes.h`
-- **7zStream.c** (19 connections) — `extern/lzma/7zStream.c`
-- **ILookInStreamPtr** (9 connections)
-- **LookInStream_SeekTo()** (5 connections) — `extern/lzma/7zStream.c`
-- **LookToRead2_Seek()** (5 connections) — `extern/lzma/7zStream.c`
-- **memSeek()** (5 connections) — `src/util/Archive.cpp`
-- **LookInStream_LookRead()** (4 connections) — `extern/lzma/7zStream.c`
-- **LookInStream_Read()** (4 connections) — `extern/lzma/7zStream.c`
-- **LookInStream_Read2()** (4 connections) — `extern/lzma/7zStream.c`
-- **SecToLook_Read()** (4 connections) — `extern/lzma/7zStream.c`
-- **SeqInStream_ReadByte()** (4 connections) — `extern/lzma/7zStream.c`
-- **ISeqInStreamPtr** (4 connections)
-- **LookToRead2_Look_Exact()** (3 connections) — `extern/lzma/7zStream.c`
-- **LookToRead2_Look_Lookahead()** (3 connections) — `extern/lzma/7zStream.c`
-- **LookToRead2_Read()** (3 connections) — `extern/lzma/7zStream.c`
-- **LookToRead2_Skip()** (3 connections) — `extern/lzma/7zStream.c`
-- **SecToRead_Read()** (3 connections) — `extern/lzma/7zStream.c`
-- **SeqInStream_ReadMax()** (3 connections) — `extern/lzma/7zStream.c`
-- **memRead()** (3 connections) — `src/util/Archive.cpp`
-- **ESzSeek** (3 connections) — `extern/lzma/7zTypes.h`
-- **Int64** (3 connections) — `extern/lzma/7zTypes.h`
-- **ISeekInStreamPtr** (2 connections)
+- **.serialize()** (14 connections) — `src/core/Bus.hpp`
+- **.serialize()** (8 connections) — `src/io/FalconNvram.hpp`
+- **.serializeFalcon()** (7 connections) — `src/core/Bus.hpp`
+- **.backup()** (5 connections) — `src/core/StateArchive.hpp`
+- **.stateValid()** (2 connections) — `src/io/Fpu.hpp`
+- **StateArchive** (2 connections)
+- **StateArchive** (1 connections)
 
 ## Relationships
 
-- [Community 349](Community_349.md) (14 shared connections)
-- [Community 285](Community_285.md) (8 shared connections)
-- [Community 353](Community_353.md) (7 shared connections)
-- [Community 113](Community_113.md) (6 shared connections)
-- [Community 93](Community_93.md) (4 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 305](Community_305.md) (1 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 116](Community_116.md) (3 shared connections)
+- [Community 167](Community_167.md) (3 shared connections)
+- [Community 283](Community_283.md) (3 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 184](Community_184.md) (2 shared connections)
+- [Community 165](Community_165.md) (2 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zStream.c`
-- `extern/lzma/7zTypes.h`
-- `src/util/Archive.cpp`
+- `src/core/Bus.hpp`
+- `src/core/StateArchive.hpp`
+- `src/io/FalconNvram.hpp`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 90 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 11 (33%)
+- INFERRED: 22 (67%)
 - AMBIGUOUS: 0 (0%)
 
 ---

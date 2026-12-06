@@ -1,48 +1,42 @@
 # Community 187
 
-> 15 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **StateArchive** (30 connections) — `src/core/StateArchive.hpp`
-- **.objVec()** (8 connections) — `src/core/StateArchive.hpp`
-- **vector** (7 connections)
-- **.backupSaver()** (5 connections) — `src/core/StateArchive.hpp`
-- **.backupLoader()** (4 connections) — `src/core/StateArchive.hpp`
-- **.blankSaver()** (4 connections) — `src/core/StateArchive.hpp`
-- **.trialLoader()** (4 connections) — `src/core/StateArchive.hpp`
-- **.blank()** (3 connections) — `src/core/StateArchive.hpp`
-- **.blankLoader()** (3 connections) — `src/core/StateArchive.hpp`
-- **.operator()()** (2 connections) — `src/core/StateArchive.hpp`
-- **.rejected()** (2 connections) — `src/core/StateArchive.hpp`
-- **checked_** (1 connections) — `src/core/StateArchive.hpp`
-- **in_** (1 connections) — `src/core/StateArchive.hpp`
-- **inEnd_** (1 connections) — `src/core/StateArchive.hpp`
-- **out_** (1 connections) — `src/core/StateArchive.hpp`
+- **Rig** (19 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.advance()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.next()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.due()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.cmd()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.data()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.fullRdr()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.drainKeys()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.froggies()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **initializer_list** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
 
 ## Relationships
 
-- [Community 283](Community_283.md) (9 shared connections)
-- [Community 41](Community_41.md) (8 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 503](Community_503.md) (4 shared connections)
-- [Community 246](Community_246.md) (2 shared connections)
-- [Community 40](Community_40.md) (2 shared connections)
+- [Community 142](Community_142.md) (4 shared connections)
+- [Community 7](Community_7.md) (4 shared connections)
 - [Community 452](Community_452.md) (1 shared connections)
-- [Community 713](Community_713.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 145](Community_145.md) (1 shared connections)
-- [Community 233](Community_233.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/StateArchive.hpp`
+- `tests/ikbd_output_capacity_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 48 (84%)
-- INFERRED: 9 (16%)
+- EXTRACTED: 25 (81%)
+- INFERRED: 6 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

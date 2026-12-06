@@ -1,55 +1,65 @@
 # Community 224
 
-> 48 nodes
+> 59 nodes
 
 ## Key Concepts
 
-- **HeatColumnCache** (22 connections) — `src/gui/HeatMapWindowState.hpp`
-- **HeatViewKey** (18 connections) — `src/gui/HeatMapWindowState.hpp`
-- **ComposeScratch** (15 connections) — `src/core/HeatMapView.hpp`
-- **ComposeTap** (4 connections) — `src/core/HeatMapView.hpp`
-- **vector** (2 connections)
-- **.operator==()** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **acc** (1 connections) — `src/core/HeatMapView.hpp`
-- **lumaRows** (1 connections) — `src/core/HeatMapView.hpp`
-- **need** (1 connections) — `src/core/HeatMapView.hpp`
-- **rowY** (1 connections) — `src/core/HeatMapView.hpp`
-- **tx** (1 connections) — `src/core/HeatMapView.hpp`
-- **vacc** (1 connections) — `src/core/HeatMapView.hpp`
-- **xt** (1 connections) — `src/core/HeatMapView.hpp`
-- **xt0** (1 connections) — `src/core/HeatMapView.hpp`
-- **yt** (1 connections) — `src/core/HeatMapView.hpp`
-- **yt0** (1 connections) — `src/core/HeatMapView.hpp`
-- **at** (1 connections) — `src/core/HeatMapView.hpp`
-- **w** (1 connections) — `src/core/HeatMapView.hpp`
-- **gh** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **glowH** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **glowPx** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **glowTex** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **glowValid** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **glowW** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **gw** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- *... and 23 more nodes in this community*
+- **cpu_swap_gate.py** (29 connections) — `tools/cpu_swap_gate.py`
+- **run_tt_serial.py** (17 connections) — `tools/run_tt_serial.py`
+- **socket** (15 connections)
+- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
+- **main()** (11 connections) — `tools/cpu_swap_gate.py`
+- **modem_check()** (10 connections) — `tools/run_tt_serial.py`
+- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
+- **main()** (9 connections) — `tools/run_nat_sting.py`
+- **threading** (9 connections)
+- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
+- **write_boot_rom()** (8 connections) — `tools/run_tt_probes.py`
+- **Scenario** (7 connections) — `tools/cpu_swap_gate.py`
+- **scenarios()** (7 connections) — `tools/cpu_swap_gate.py`
+- **build_floppy()** (7 connections) — `tools/make_sting_test.py`
+- **main()** (7 connections) — `tools/run_tt_serial.py`
+- **megaste_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
+- **replay_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
+- **build_prg()** (6 connections) — `tools/make_sting_test.py`
+- **build_code()** (5 connections) — `tools/make_sting_test.py`
+- **collection_scenarios()** (5 connections) — `tools/cpu_swap_gate.py`
+- **run()** (5 connections) — `tools/cpu_swap_gate.py`
+- **main()** (5 connections) — `tools/make_sting_test.py`
+- **handle()** (5 connections) — `tools/net_gateway80.py`
+- **net_gateway80.py** (5 connections) — `tools/net_gateway80.py`
+- **assemble_at_speed()** (4 connections) — `tools/cpu_swap_gate.py`
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
-- [Community 91](Community_91.md) (2 shared connections)
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 60](Community_60.md) (2 shared connections)
-- [Community 236](Community_236.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 537](Community_537.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
+- [Community 18](Community_18.md) (30 shared connections)
+- [Community 359](Community_359.md) (9 shared connections)
+- [Community 204](Community_204.md) (8 shared connections)
+- [Community 3](Community_3.md) (6 shared connections)
+- [Community 70](Community_70.md) (5 shared connections)
+- [Community 24](Community_24.md) (4 shared connections)
+- [Community 96](Community_96.md) (4 shared connections)
+- [Community 48](Community_48.md) (4 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
-- `src/gui/HeatMapWindowState.hpp`
+- `tools/cpu_swap_gate.py`
+- `tools/make_sting_test.py`
+- `tools/net_gateway80.py`
+- `tools/net_localdns.py`
+- `tools/run_nat_sting.py`
+- `tools/run_tt_probes.py`
+- `tools/run_tt_serial.py`
 
 ## Audit Trail
 
-- EXTRACTED: 57 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 163 (92%)
+- INFERRED: 14 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

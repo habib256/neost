@@ -1,12 +1,13 @@
 # Machine
 
-> God node · 311 connections · `src/core/Machine.hpp`
+> God node · 335 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
 ## Connections by Relation
 
 ### contains
+- Machine.hpp `EXTRACTED`
 - Machine.hpp `EXTRACTED`
 - SessionConfig `EXTRACTED`
 - StateBases `EXTRACTED`
@@ -36,49 +37,49 @@
 
 ### method
 - .serializeState() `EXTRACTED`
-- .reset() `EXTRACTED`
 - .hardReset() `EXTRACTED`
+- .reset() `EXTRACTED`
 - .reconfigure() `EXTRACTED`
-- .machineType() `EXTRACTED`
 - Machine::installSchedulerCallbacks() `EXTRACTED`
+- .machineType() `EXTRACTED`
 - .restartLostSession_() `EXTRACTED`
-- .stateHeaderOk() `EXTRACTED`
 - Machine::wireCrossbar() `EXTRACTED`
 - .saveStateWithMedia() `EXTRACTED`
-- .mouseEvent() `EXTRACTED`
-- Machine::onHbl() `EXTRACTED`
-- .saveState() `EXTRACTED`
-- .loadState() `EXTRACTED`
-- .loadStateWithMedia() `EXTRACTED`
+- .stateMatchesSession_() `EXTRACTED`
 - .loadStateBody_() `EXTRACTED`
-- .runFrame() `EXTRACTED`
+- Machine::onHbl() `EXTRACTED`
+- .mouseEvent() `EXTRACTED`
+- .loadStateWithMedia() `EXTRACTED`
 - .parkedInInstruction() `EXTRACTED`
 - .retargetTimerB() `EXTRACTED`
+- .saveState() `EXTRACTED`
+- .loadState() `EXTRACTED`
+- .setDongle() `EXTRACTED`
 - .keyEvent() `EXTRACTED`
-- *…and 141 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 173 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - FalconIde `EXTRACTED`
 - MachineType `EXTRACTED`
-- loadContent() `INFERRED`
-- testTosImageLoad() `INFERRED`
 - PortDevices `EXTRACTED`
 - CartridgeKey `EXTRACTED`
 - main() `INFERRED`
 - EmuFiber `EXTRACTED`
 - runDueFrames() `INFERRED`
-- retro_run() `INFERRED`
 - testStateLost() `INFERRED`
-- run() `INFERRED`
 - PsgAdcTap `EXTRACTED`
-- adoptStateMachine() `INFERRED`
-- testHostileStates() `INFERRED`
-- testDataCycle030() `INFERRED`
-- testDataCycleNested030() `INFERRED`
+- run() `INFERRED`
 - FalconAudio `EXTRACTED`
+- testHostileStates() `INFERRED`
 - testFalconHostBusCycles() `INFERRED`
 - testTtCback() `INFERRED`
-- *…and 51 more `references` connection(s) not listed (lowest-degree first to go)*
+- string `EXTRACTED`
+- stepTimes() `INFERRED`
+- runStops() `INFERRED`
+- testTtCiin() `INFERRED`
+- testFalconFieaCache() `INFERRED`
+- testFalconFullFormatCache() `INFERRED`
+- *…and 42 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

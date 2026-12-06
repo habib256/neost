@@ -1,60 +1,34 @@
 # Community 404
 
-> 24 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **.write8()** (16 connections) — `src/core/Crossbar.hpp`
-- **.slotDmaPlay()** (15 connections) — `src/core/Crossbar.hpp`
-- **.frameLines()** (10 connections) — `src/core/Crossbar.hpp`
-- **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
-- **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.endOfFrame()** (6 connections) — `src/core/Crossbar.hpp`
-- **.playRefill()** (6 connections) — `src/core/Crossbar.hpp`
-- **.recordFlush()** (6 connections) — `src/core/Crossbar.hpp`
-- **.recordWord()** (6 connections) — `src/core/Crossbar.hpp`
-- **.toRecord()** (6 connections) — `src/core/Crossbar.hpp`
-- **.hsDspShift()** (6 connections) — `src/core/Crossbar.hpp`
-- **.stopRecord()** (5 connections) — `src/core/Crossbar.hpp`
-- **.startRecord()** (4 connections) — `src/core/Crossbar.hpp`
-- **.stopPlay()** (4 connections) — `src/core/Crossbar.hpp`
-- **.mode16()** (4 connections) — `src/core/Crossbar.hpp`
-- **.modeMono()** (4 connections) — `src/core/Crossbar.hpp`
-- **10. Suites du Falcon expérimental et travaux communs** (4 connections) — `TODO.md`
-- **.playPull()** (3 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::codecReset()** (3 connections) — `src/core/Crossbar.cpp`
-- **.codecReset()** (2 connections) — `src/core/Crossbar.hpp`
-- **.ssiPlayRequestHeld()** (2 connections) — `src/io/Dsp56001.hpp`
-- **.recTracks()** (2 connections) — `src/core/Crossbar.hpp`
-- **readByte** (2 connections) — `src/core/Crossbar.hpp`
-- **writeByte** (2 connections) — `src/core/Crossbar.hpp`
+- **Rig** (11 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **.start()** (2 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **.due()** (2 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **Bus** (1 connections)
+- **DmaSound** (1 connections)
+- **Scheduler** (1 connections)
+- **bus** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **live** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **scheduler** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **sound** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 272](Community_272.md) (23 shared connections)
-- [Community 133](Community_133.md) (22 shared connections)
-- [Community 481](Community_481.md) (3 shared connections)
-- [Community 448](Community_448.md) (2 shared connections)
-- [Community 282](Community_282.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 218](Community_218.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 508](Community_508.md) (1 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
-- `src/io/Dsp56001.hpp`
+- `tests/dmasound_microwire_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (45%)
-- INFERRED: 52 (55%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---
