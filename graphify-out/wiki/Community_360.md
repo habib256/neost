@@ -1,31 +1,36 @@
 # Community 360
 
-> 7 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **make_disk()** (8 connections) — `tools/make_doublerez_test.py`
-- **lines()** (5 connections) — `tools/make_doublerez_test.py`
-- **relative()** (4 connections) — `tools/make_doublerez_test.py`
-- **w()** (4 connections) — `tools/make_doublerez_test.py`
-- **delay()** (3 connections) — `tools/make_doublerez_test.py`
-- **label()** (3 connections) — `tools/make_doublerez_test.py`
-- **Path** (1 connections)
+- **MidiTimecode.hpp** (17 connections) — `src/audio/MidiTimecode.hpp`
+- **Timecode** (9 connections) — `src/audio/MidiTimecode.hpp`
+- **fullFrame()** (4 connections) — `src/audio/MidiTimecode.hpp`
+- **quarterFrameData()** (4 connections) — `src/audio/MidiTimecode.hpp`
+- **rateCode()** (3 connections) — `src/audio/MidiTimecode.hpp`
+- **.operator==()** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **f** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **h** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **m** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **s** (1 connections) — `src/audio/MidiTimecode.hpp`
 
 ## Relationships
 
-- [Community 648](Community_648.md) (2 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
+- [Community 105](Community_105.md) (7 shared connections)
+- [Community 129](Community_129.md) (4 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
+- [Community 228](Community_228.md) (2 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_doublerez_test.py`
+- `src/audio/MidiTimecode.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (88%)
-- INFERRED: 2 (12%)
+- EXTRACTED: 29 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

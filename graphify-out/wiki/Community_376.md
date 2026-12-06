@@ -1,38 +1,36 @@
 # Community 376
 
-> 14 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Rig** (16 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **.cr()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **.send()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **.count()** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **pair** (1 connections)
-- **vector** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **got** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **k** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **m** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **s** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **IoBlock** (6 connections) — `src/core/Bus.hpp`
+- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
+- **MmioRange** (5 connections) — `src/core/Bus.hpp`
+- **Bus::machineIoBlocks()** (4 connections) — `src/core/Bus.cpp`
+- **vector** (2 connections)
+- **hi** (1 connections) — `src/core/Bus.hpp`
+- **lo** (1 connections) — `src/core/Bus.hpp`
+- **longName** (1 connections) — `src/core/Bus.hpp`
+- **name** (1 connections) — `src/core/Bus.hpp`
+- **hi** (1 connections) — `src/core/Bus.hpp`
+- **lo** (1 connections) — `src/core/Bus.hpp`
+- **name** (1 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 142](Community_142.md) (3 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
+- [Community 14](Community_14.md) (7 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_sci_framing_logic.cpp`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (89%)
-- INFERRED: 2 (11%)
+- EXTRACTED: 19 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

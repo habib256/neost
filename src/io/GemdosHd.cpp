@@ -1994,10 +1994,12 @@ bool GemdosHd::gemRead(uint32_t p) {
     off_t cur = ftello(fp);
     if (cur == -1 || fseeko(fp, 0, SEEK_END) != 0) { setD0(cpu_, GEMDOS_E_SEEK); return true; }
     off_t fsize = ftello(fp);
-    if (fsize == -1 || fseeko(fp, cur, SEEK_SET) != 0) { setD0(cpu_, GEMDOS_E_SEEK); return true; }
+    if (fseeko(fp, cur, SEEK_SET) != 0 || fsize == -1) { setD0(cpu_, GEMDOS_E_SEEK); return true; }
     off_t left = fsize - cur;
     if (size == 0 || (signedSize && (int32_t)size < 0) || left <= 0) { setD0(cpu_, 0); return true; }
-    if (size > (uint32_t)left) size = (uint32_t)left;
+    // Réduire la demande avant de convertir : 4 Gio restants ne valent pas 0 octet.
+    // [D] Hatari src/gemdos.c:2392-2404 @ 36a8acf0 tronque le reste avant la comparaison.
+    if (uint64_t(left) < size) size = uint32_t(left);
     if (!checkArea(addr, size, false)) { setD0(cpu_, GEMDOS_ERANGE); return true; }
 
     long nread;
@@ -2122,28 +2124,24 @@ bool GemdosHd::gemLSeek(uint32_t p) {
     int mode = readWord(p + 6);
     if ((handle = getValidFileHandle(handle)) < 0) return false;
     if (fileHandles_[handle].deleted) { setD0(cpu_, GEMDOS_EINTRN); return true; }   // [F] cf. gemRead
+    // Mode inconnu : EINVFN (−32), pas ERANGE (même source [C]).
+    if (mode > 2) { setD0(cpu_, GEMDOS_EINVFN); return true; }
     FILE* fp = fileHandles_[handle].fp;
-    off_t oldPos = ftello(fp);
-    if (fseeko(fp, 0, SEEK_END) != 0 || oldPos < 0) { setD0(cpu_, GEMDOS_E_SEEK); return true; }
-    off_t fileSize = ftello(fp);
-    off_t dest;
-    switch (mode) {
-    case 0: dest = offset; break;
-    case 1: dest = oldPos + offset; break;
-    case 2: dest = fileSize + offset; break;
-    default:
-        // Mode inconnu : EINVFN (−32), pas ERANGE (même source [C]).
-        fseeko(fp, oldPos, SEEK_SET);
-        setD0(cpu_, GEMDOS_EINVFN);
-        return true;
-    }
-    if (dest < 0 || dest > fileSize) {
-        fseeko(fp, oldPos, SEEK_SET);
+    const off_t oldPos = ftello(fp);
+    if (oldPos < 0 || fseeko(fp, 0, SEEK_END) != 0) { setD0(cpu_, GEMDOS_E_SEEK); return true; }
+    const off_t fileSize = ftello(fp);
+    if (fseeko(fp, oldPos, SEEK_SET) != 0 || fileSize < 0) { setD0(cpu_, GEMDOS_E_SEEK); return true; }
+    const off_t base = mode == 0 ? 0 : (mode == 1 ? oldPos : fileSize);
+    // Le résultat est une position signée dans D0. Borner avant l'addition évite
+    // aussi de déborder si le fichier hôte approche la limite de off_t.
+    const off_t limit = std::min<off_t>(fileSize, INT32_MAX);
+    if (offset < -base || offset > limit - base) {
         setD0(cpu_, GEMDOS_ERANGE);
         return true;
     }
-    fseeko(fp, dest, SEEK_SET);
-    setD0(cpu_, (int32_t)ftello(fp));
+    const off_t dest = base + offset;
+    if (fseeko(fp, dest, SEEK_SET) != 0) { setD0(cpu_, GEMDOS_E_SEEK); return true; }
+    setD0(cpu_, int32_t(dest));
     return true;
 }
 

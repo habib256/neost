@@ -1,77 +1,63 @@
 # Community 319
 
-> 82 nodes
+> 42 nodes
 
 ## Key Concepts
 
-- **.machineType()** (46 connections) — `src/core/Machine.hpp`
-- **consumeMediaRequests()** (43 connections) — `src/gui/AppLoop.cpp`
-- **TtScsi** (39 connections) — `src/io/TtScsi.hpp`
-- **.mount()** (14 connections) — `src/io/FalconIde.hpp`
-- **Bus::peripheralReset()** (14 connections) — `src/core/Bus.cpp`
-- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **machineHasDmaScsi()** (13 connections) — `src/core/MachineType.hpp`
-- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
-- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
-- **string** (12 connections)
-- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
-- **.mount()** (11 connections) — `src/io/TtScsi.hpp`
-- **applyDrives()** (11 connections) — `src/android/main_android.cpp`
-- **usatanSelfTest()** (11 connections) — `src/headless/main_headless.cpp`
-- **.unmount()** (10 connections) — `src/io/FalconIde.hpp`
-- **.syncIrq()** (10 connections) — `src/io/TtScsi.hpp`
-- **.mountedPath()** (10 connections) — `src/io/Acsi.hpp`
-- **App::falconIdeApply()** (9 connections) — `src/gui/App.cpp`
-- **App::usatanApply()** (9 connections) — `src/gui/App.cpp`
-- **.cdRom()** (9 connections) — `src/io/FalconIde.hpp`
-- **.cdRomId()** (9 connections) — `src/io/Ncr5380.hpp`
-- **.unmountAcsi()** (8 connections) — `src/io/Fdc.hpp`
-- **.connectScsiCdRom()** (8 connections) — `src/core/Machine.hpp`
-- **neost_insert_cd()** (8 connections) — `src/web/main_web.cpp`
-- **neost_mount_hd()** (8 connections) — `src/web/main_web.cpp`
-- *... and 57 more nodes in this community*
+- **Divergences NeoST ↔ Hatari — inventaire par sous-système** (21 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.writeAcsi()** (18 connections) — `src/io/Fdc.hpp`
+- **Fdc::acsiDmaTransfer()** (17 connections) — `src/io/Fdc.cpp`
+- **17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
+- **4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **10. RTC RP5C15 (Mega ST, Mega STE) — `Rtc.cpp` ↔ `rtc.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **11. FPU MC68881 (Mega STE) — `Fpu.cpp`, `SoftFloatX80.hpp`, `SoftFloatFpsp.hpp`, `SoftFloatDecimal.hpp` ↔ `fpp.c`, `softfloat/`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **14. TOS et configuration — `Machine.cpp` ↔ `tos.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.clearHdcIrq()** (4 connections) — `src/io/Fdc.hpp`
+- **.acsiDmaTransfer()** (3 connections) — `src/io/Fdc.hpp`
+- **.dmaError()** (3 connections) — `src/io/Acsi.hpp`
+- **.markDmaRangeError()** (3 connections) — `src/io/Acsi.hpp`
+- **Patchs TOS : ce qu'ils contournent (audit du 2026-11-04)** (3 connections) — `docs/HATARI_AUTOMATION.md`
+- **SCSI du TT** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.acsiDmaTransfer()** (2 connections) — `src/io/Fdc.hpp`
+- **.onAcsiIrq()** (2 connections) — `src/io/Fdc.hpp`
+- **.onAcsiIrq()** (2 connections) — `src/io/Fdc.hpp`
+- **.onFalconScsiEvent()** (2 connections) — `src/io/Fdc.hpp`
+- **.byteCount()** (2 connections) — `src/io/Acsi.hpp`
+- **.setIcdOk()** (2 connections) — `src/io/Acsi.hpp`
+- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **SCSI du Falcon — `Fdc.cpp` (mode HDC), `Ncr5380.cpp` ↔ `ncr5380.c`, `hdc.c`, `fdc.c` (ne pas réaligner)** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (33 shared connections)
-- [Community 508](Community_508.md) (25 shared connections)
-- [Community 85](Community_85.md) (23 shared connections)
-- [Community 214](Community_214.md) (22 shared connections)
-- [Community 248](Community_248.md) (19 shared connections)
-- [Community 548](Community_548.md) (13 shared connections)
-- [Community 334](Community_334.md) (13 shared connections)
-- [Community 103](Community_103.md) (11 shared connections)
-- [Community 442](Community_442.md) (10 shared connections)
-- [Community 14](Community_14.md) (7 shared connections)
-- [Community 228](Community_228.md) (7 shared connections)
-- [Community 40](Community_40.md) (7 shared connections)
+- [Community 12](Community_12.md) (10 shared connections)
+- [Community 103](Community_103.md) (10 shared connections)
+- [Community 23](Community_23.md) (7 shared connections)
+- [Community 548](Community_548.md) (6 shared connections)
+- [Community 98](Community_98.md) (4 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 15](Community_15.md) (1 shared connections)
+- [Community 74](Community_74.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/android/main_android.cpp`
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
-- `src/core/DebugReport.cpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/gui/App.cpp`
-- `src/gui/AppLoop.cpp`
-- `src/headless/main_headless.cpp`
+- `docs/HATARI_AUTOMATION.md`
+- `docs/HATARI_DIVERGENCES.md`
 - `src/io/Acsi.hpp`
-- `src/io/CdRom.hpp`
-- `src/io/FalconIde.hpp`
+- `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
-- `src/io/Ncr5380.hpp`
-- `src/io/TtScsi.cpp`
-- `src/io/TtScsi.hpp`
-- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 169 (40%)
-- INFERRED: 252 (60%)
+- EXTRACTED: 65 (63%)
+- INFERRED: 38 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

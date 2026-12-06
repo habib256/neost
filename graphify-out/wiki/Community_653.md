@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **CdRequest** (9 connections) — `src/gui/ConfigWindow.hpp`
+- **CdRequest** (10 connections) — `src/gui/ConfigWindow.hpp`
 - **.pending()** (2 connections) — `src/gui/ConfigWindow.hpp`
 - **string** (2 connections)
 - **drive** (1 connections) — `src/gui/ConfigWindow.hpp`
@@ -16,7 +16,7 @@
 
 - [Community 214](Community_214.md) (2 shared connections)
 - [Community 11](Community_11.md) (2 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
+- [Community 129](Community_129.md) (2 shared connections)
 
 ## Source Files
 
@@ -24,8 +24,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 10 (91%)
-- INFERRED: 1 (9%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

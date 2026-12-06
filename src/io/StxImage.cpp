@@ -89,6 +89,8 @@ bool StxImage::parse(std::vector<uint8_t> raw) {
     buf_ = std::move(raw);
     valid_ = false;
     tracks_.clear();
+    companionPath_.clear();
+    hostCompanion_.reset();
     if (buf_.size() < 16) return false;
 
     const uint8_t* const base = buf_.data();
@@ -550,6 +552,7 @@ bool StxImage::setCompanionAside(const std::string& path, std::string* err) {
 bool StxImage::saveWd1772(const std::string& path, std::string* err) {
     std::vector<uint8_t> out = overlayBytes();
     if (out.empty() && keptBlocks_.empty()) return true;  // rien à sauver → pas de fichier
+    if (!companionUnchanged(path, err)) return false;
     if (out.empty()) {                                    // en-tête seul : aucun SECT ni TRCK
         out = {'W','D','1','7','7','2', 1, 0};
         wr32be(out, 0); wr32be(out, 0);
@@ -561,51 +564,93 @@ bool StxImage::saveWd1772(const std::string& path, std::string* err) {
     // faites sur la STX, et une erreur au milieu d'une réécriture en place (disque
     // plein, support retiré) les perdait d'un coup.
     std::string why;
-    if (neost::hostfile::replaceContents(path, out.data(), out.size(), why)) return true;
-    if (err) *err = why;
-    return false;
+    if (!neost::hostfile::replaceContents(path, out.data(), out.size(), why)) {
+        if (err) *err = why;
+        return false;
+    }
+    companionPath_ = path;
+    hostCompanion_ = CompanionContents{std::move(out), true};
+    return true;
 }
 
 void StxImage::adoptCompanion(const StxImage& current) {
     keptBlocks_ = current.keptBlocks_;
     companionUnread_ = current.companionUnread_;
+    companionPath_ = current.companionPath_;
+    hostCompanion_ = current.hostCompanion_;
 }
 
 bool StxImage::replaceWd1772(const std::string& path, std::string* err) {
     if (!keptBlocks_.empty() || !overlayBytes().empty()) return saveWd1772(path, err);
-    if (!setCompanionAside(path, err)) return false;
+    if (!companionUnchanged(path, err)) return false;
+    namespace fs = std::filesystem;
     std::error_code ec;
-    std::filesystem::remove(path, ec);
-    if (ec && err) *err = ec.message();
-    return !ec;
+    auto status = fs::symlink_status(path, ec);
+    if (status.type() != fs::file_type::not_found) {
+        if (!ec && fs::is_symlink(status)) status = fs::status(path, ec);
+        // Supprimer dépend des droits du dossier, pas de ceux du fichier.
+        if (ec || !fs::is_regular_file(status)) {
+            if (err) *err = ec ? ec.message() : "not a regular file";
+            return false;
+        }
+        if ((status.permissions() & fs::perms::owner_write) == fs::perms::none) {
+            if (err) *err = "read-only file";
+            return false;
+        }
+        if (!setCompanionAside(path, err)) return false;
+        fs::remove(path, ec);
+        if (ec) {
+            if (err) *err = ec.message();
+            return false;
+        }
+    }
+    companionUnread_ = false;
+    companionPath_ = path;
+    hostCompanion_ = CompanionContents{};
+    return true;
 }
 
-bool StxImage::loadWd1772(const std::string& path) {
-    // ⚠ Ce fichier n'est JAMAIS nommé par l'utilisateur : Fdc::loadImage le déduit du
-    // .stx monté (« .stx » → « .wd1772 »). Il doit donc être le plus défensif du lot.
-    // Il manquait les deux garde-fous que les cinq autres chargeurs ont déjà :
-    //  - refus des non-fichiers : sous Linux, ifstream OUVRE un répertoire et tellg()
-    //    rend 2^63−1 → vector géant → std::bad_alloc non rattrapé → l'émulateur entier
-    //    mourait au simple montage de la disquette (Hatari, lui, refuse les répertoires
-    //    dans File_Exists et se contente d'un message d'erreur) ;
-    //  - borne HAUTE de taille : un .wd1772 creux de 200 Go faisait la même fin.
-    keptBlocks_.clear();
-    companionUnread_ = false;
-    std::error_code fec;
-    if (!std::filesystem::is_regular_file(path, fec)) return false;   // pas de compagnon : normal
-    companionUnread_ = true;                              // jusqu'à preuve de sa lecture entière
+bool StxImage::readCompanion(const std::string& path, CompanionContents& contents) {
+    namespace fs = std::filesystem;
+    std::error_code ec;
+    const auto entry = fs::symlink_status(path, ec);
+    if (entry.type() == fs::file_type::not_found) return true;
+    // Stat avant ouverture : un répertoire ou un tube ne se lit pas comme un fichier.
+    if (ec || !fs::is_regular_file(path, ec)) return false;
+    contents.present = true;
     std::ifstream f(path, std::ios::binary | std::ios::ate);
     if (!f) return false;
     const std::streamsize n = f.tellg();
-    if (n == 0) { companionUnread_ = false; return false; }           // vide : rien à perdre
-    constexpr std::streamsize kMaxWd1772 = 8 * 1024 * 1024;   // overlays d'écriture : quelques dizaines de Ko
-    if (n < 16 || n > kMaxWd1772) return false;
+    constexpr std::streamsize kMaxWd1772 = 8 * 1024 * 1024;
+    if (n < 0 || n > kMaxWd1772) return false;
+    if (n == 0) return true;
     f.seekg(0);
-    std::vector<uint8_t> in(static_cast<std::size_t>(n));
-    f.read(reinterpret_cast<char*>(in.data()), n);
-    if (!f || f.gcount() != n) return false;              // lecture courte : image douteuse
+    contents.bytes.resize(static_cast<std::size_t>(n));
+    f.read(reinterpret_cast<char*>(contents.bytes.data()), n);
+    return f && f.gcount() == n;
+}
+
+bool StxImage::companionUnchanged(const std::string& path, std::string* err) const {
+    if (companionPath_ != path) return true;
+    CompanionContents live;
+    if (hostCompanion_ && readCompanion(path, live) && live.present == hostCompanion_->present &&
+        live.bytes == hostCompanion_->bytes) return true;
+    if (err) *err = "companion changed or could not be read; remount the image";
+    return false;
+}
+
+bool StxImage::loadWd1772(const std::string& path) {
+    keptBlocks_.clear();
+    companionUnread_ = false;
+    companionPath_ = path;
+    hostCompanion_.emplace();
+    if (!readCompanion(path, *hostCompanion_)) {
+        hostCompanion_.reset();
+        return false;
+    }
+    if (hostCompanion_->bytes.empty()) return false;
     bool whole = false;
-    const bool loaded = loadOverlayBytes(in, path, &keptBlocks_, &whole);
+    const bool loaded = loadOverlayBytes(hostCompanion_->bytes, path, &keptBlocks_, &whole);
     companionUnread_ = !whole;
     return loaded;
 }

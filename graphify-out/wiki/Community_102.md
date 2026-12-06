@@ -1,70 +1,67 @@
 # Community 102
 
-> 91 nodes
+> 98 nodes
 
 ## Key Concepts
 
-- **re** (94 connections)
-- **render_shaders.py** (25 connections) — `tools/render_shaders.py`
-- **slang_to_glsl.py** (15 connections) — `tools/slang_to_glsl.py`
-- **check_doc_claims.py** (13 connections) — `tools/check_doc_claims.py`
-- **check_glsl.py** (13 connections) — `tools/check_glsl.py`
-- **main()** (11 connections) — `tools/render_shaders.py`
-- **main()** (10 connections) — `tools/check_glsl.py`
-- **check_slang.py** (10 connections) — `tools/check_slang.py`
-- **check_fmovecr_oracle.py** (9 connections) — `tools/check_fmovecr_oracle.py`
-- **expand()** (8 connections) — `tools/slang_to_glsl.py`
-- **run_wsdetect.py** (8 connections) — `tools/run_wsdetect.py`
-- **main()** (7 connections) — `tools/check_slang.py`
-- **generate()** (7 connections) — `tools/slang_to_glsl.py`
-- **check_icon_glyphs.py** (7 connections) — `tools/check_icon_glyphs.py`
-- **Pass** (6 connections) — `tools/slang_to_glsl.py`
-- **read_preset()** (6 connections) — `tools/render_shaders.py`
-- **render_glsl()** (6 connections) — `tools/render_shaders.py`
-- **slang_program()** (6 connections) — `tools/render_shaders.py`
-- **parse_slangp()** (6 connections) — `tools/slang_to_glsl.py`
-- **translate_pass()** (6 connections) — `tools/slang_to_glsl.py`
-- **check_licenses.py** (6 connections) — `tools/check_licenses.py`
-- **classify_selftests.py** (6 connections) — `tools/classify_selftests.py`
-- **compile_pass()** (5 connections) — `tools/check_glsl.py`
-- **cmap_codepoints()** (5 connections) — `tools/check_icon_glyphs.py`
-- **expand()** (5 connections) — `tools/check_slang.py`
-- *... and 66 more nodes in this community*
+- **main_android.cpp** (55 connections) — `src/android/main_android.cpp`
+- **main()** (54 connections) — `src/android/main_android.cpp`
+- **Rewind** (33 connections) — `src/core/Rewind.hpp`
+- **.onFrame()** (16 connections) — `src/core/Rewind.hpp`
+- **.stepBack()** (16 connections) — `src/core/Rewind.hpp`
+- **switchRom()** (16 connections) — `src/android/main_android.cpp`
+- **.blocker()** (15 connections) — `src/core/Rewind.hpp`
+- **2026-12-04 — TT030 et Falcon030 : restes des lots** (15 connections) — `CHANGELOG.md`
+- **testMediaState()** (12 connections) — `tests/libretro_frontier_logic.cpp`
+- **string** (12 connections)
+- **Rewind.cpp** (11 connections) — `src/core/Rewind.cpp`
+- **.setClocks()** (9 connections) — `src/core/Machine.hpp`
+- **prepareData()** (9 connections) — `src/android/main_android.cpp`
+- **Snap** (8 connections) — `src/core/Rewind.hpp`
+- **.setEnabled()** (8 connections) — `src/core/Rewind.hpp`
+- **applyOutput()** (8 connections) — `src/android/main_android.cpp`
+- **loadDongles()** (8 connections) — `src/android/main_android.cpp`
+- **writeFileAtomic()** (8 connections) — `src/android/main_android.cpp`
+- **.count()** (7 connections) — `src/core/Rewind.hpp`
+- **currentDongles()** (7 connections) — `src/android/main_android.cpp`
+- **Machine** (7 connections)
+- **.setUnitsPerSecond()** (6 connections) — `src/core/Crossbar.hpp`
+- **.setFalconOutput()** (6 connections) — `src/core/Machine.hpp`
+- **.setBudget()** (6 connections) — `src/core/Rewind.hpp`
+- **saveDongles()** (6 connections) — `src/android/main_android.cpp`
+- *... and 73 more nodes in this community*
 
 ## Relationships
 
-- [Community 26](Community_26.md) (40 shared connections)
-- [Community 18](Community_18.md) (36 shared connections)
-- [Community 100](Community_100.md) (14 shared connections)
-- [Community 459](Community_459.md) (6 shared connections)
-- [Community 8](Community_8.md) (6 shared connections)
-- [Community 151](Community_151.md) (6 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 30](Community_30.md) (3 shared connections)
-- [Community 604](Community_604.md) (2 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 244](Community_244.md) (2 shared connections)
-- [Community 185](Community_185.md) (1 shared connections)
+- [Community 69](Community_69.md) (24 shared connections)
+- [Community 10](Community_10.md) (18 shared connections)
+- [Community 223](Community_223.md) (12 shared connections)
+- [Community 118](Community_118.md) (12 shared connections)
+- [Community 128](Community_128.md) (9 shared connections)
+- [Community 150](Community_150.md) (9 shared connections)
+- [Community 129](Community_129.md) (8 shared connections)
+- [Community 214](Community_214.md) (5 shared connections)
+- [Community 452](Community_452.md) (5 shared connections)
+- [Community 23](Community_23.md) (5 shared connections)
+- [Community 133](Community_133.md) (4 shared connections)
+- [Community 12](Community_12.md) (4 shared connections)
 
 ## Source Files
 
-- `tools/check_doc_anchors.py`
-- `tools/check_doc_claims.py`
-- `tools/check_fmovecr_oracle.py`
-- `tools/check_glsl.py`
-- `tools/check_icon_glyphs.py`
-- `tools/check_licenses.py`
-- `tools/check_release.py`
-- `tools/check_slang.py`
-- `tools/classify_selftests.py`
-- `tools/render_shaders.py`
-- `tools/run_wsdetect.py`
-- `tools/slang_to_glsl.py`
+- `CHANGELOG.md`
+- `src/android/main_android.cpp`
+- `src/core/Crossbar.hpp`
+- `src/core/Machine.hpp`
+- `src/core/Rewind.cpp`
+- `src/core/Rewind.hpp`
+- `src/gui/App.cpp`
+- `src/io/Fdc.hpp`
+- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 284 (99%)
-- INFERRED: 4 (1%)
+- EXTRACTED: 221 (64%)
+- INFERRED: 124 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,31 +1,36 @@
 # Community 364
 
-> 9 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **ParentDirTime** (9 connections) — `src/io/GemdosHd.cpp`
-- **.ParentDirTime()** (2 connections) — `src/io/GemdosHd.cpp`
-- **.~ParentDirTime()** (1 connections) — `src/io/GemdosHd.cpp`
-- **.operator=()** (1 connections) — `src/io/GemdosHd.cpp`
-- **path** (1 connections)
-- **file_time_type** (1 connections)
-- **dir_** (1 connections) — `src/io/GemdosHd.cpp`
-- **ok_** (1 connections) — `src/io/GemdosHd.cpp`
-- **time_** (1 connections) — `src/io/GemdosHd.cpp`
+- **Rig** (12 connections) — `tests/ikbd_autosend_logic.cpp`
+- **.due()** (3 connections) — `tests/ikbd_autosend_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_autosend_logic.cpp`
+- **.warm()** (2 connections) — `tests/ikbd_autosend_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **Source** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_autosend_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_autosend_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_autosend_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_autosend_logic.cpp`
 
 ## Relationships
 
-- [Community 152](Community_152.md) (2 shared connections)
+- [Community 142](Community_142.md) (3 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosHd.cpp`
+- `tests/ikbd_autosend_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (81%)
+- INFERRED: 3 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

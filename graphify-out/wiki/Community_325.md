@@ -1,40 +1,39 @@
 # Community 325
 
-> 12 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **stx_absent_track_logic.cpp** (23 connections) — `tests/stx_absent_track_logic.cpp`
-- **testStxAbsentTrack()** (8 connections) — `tests/stx_absent_track_logic.cpp`
-- **Checks** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **formatFlux()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **hatariCompatibleExtraBlocks()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **sectorIs()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **pattern()** (3 connections) — `tests/stx_absent_track_logic.cpp`
-- **vector** (3 connections)
-- **main()** (2 connections) — `tests/stx_absent_track_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_absent_track_logic.cpp`
-- **count** (1 connections) — `tests/stx_absent_track_logic.cpp`
-- **failures** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **stx_sector_rewrite_logic.cpp** (16 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **testStxSectorRewrite()** (7 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **formattedTrack()** (3 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **main()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **failures** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (9 shared connections)
-- [Community 155](Community_155.md) (3 shared connections)
-- [Community 41](Community_41.md) (3 shared connections)
-- [Community 116](Community_116.md) (3 shared connections)
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 201](Community_201.md) (1 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
+- [Community 228](Community_228.md) (3 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 72](Community_72.md) (2 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_absent_track_logic.cpp`
+- `tests/stx_sector_rewrite_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 39 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

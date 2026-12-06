@@ -1,47 +1,42 @@
 # Community 233
 
-> 13 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **.serialize()** (13 connections) — `src/core/DmaSound.hpp`
-- **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
-- **.stop()** (6 connections) — `tests/dmasound_mono_logic.cpp`
-- **.save()** (5 connections) — `tests/dmasound_mono_logic.cpp`
-- **.load()** (4 connections) — `tests/dmasound_mono_logic.cpp`
-- **vector** (2 connections)
-- **StateArchive** (1 connections)
-- **Bus** (1 connections)
-- **DmaSound** (1 connections)
-- **Scheduler** (1 connections)
-- **bus** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **sched** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **snd** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **CdImage.cpp** (30 connections) — `src/io/CdImage.cpp`
+- **.openCue()** (9 connections) — `src/io/CdImage.hpp`
+- **.open()** (8 connections) — `src/io/CdImage.hpp`
+- **string** (8 connections)
+- **.close()** (4 connections) — `src/io/CdImage.hpp`
+- **.fail()** (4 connections) — `src/io/CdImage.hpp`
+- **.openIso()** (4 connections) — `src/io/CdImage.hpp`
+- **words()** (4 connections) — `src/io/CdImage.cpp`
+- **lower()** (3 connections) — `src/io/CdImage.cpp`
+- **parseMsf()** (3 connections) — `src/io/CdImage.cpp`
+- **upper()** (3 connections) — `src/io/CdImage.cpp`
+- **CdImage::~CdImage()** (2 connections) — `src/io/CdImage.cpp`
+- **le16()** (2 connections) — `src/io/CdImage.cpp`
+- **le32()** (2 connections) — `src/io/CdImage.cpp`
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 13](Community_13.md) (4 shared connections)
-- [Community 142](Community_142.md) (3 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 52](Community_52.md) (2 shared connections)
-- [Community 283](Community_283.md) (2 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
-- [Community 246](Community_246.md) (1 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 53](Community_53.md) (9 shared connections)
+- [Community 131](Community_131.md) (8 shared connections)
+- [Community 223](Community_223.md) (6 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DmaSound.hpp`
-- `tests/dmasound_mono_logic.cpp`
+- `src/io/CdImage.cpp`
+- `src/io/CdImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (56%)
-- INFERRED: 15 (44%)
+- EXTRACTED: 50 (89%)
+- INFERRED: 6 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

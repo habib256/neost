@@ -1,27 +1,28 @@
 # Community 413
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **JoystickMode** (6 connections) — `src/io/Ikbd.hpp`
-- **JOY_AUTO** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_FIRE** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_KEYCODE** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_MONITOR** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_OFF** (1 connections) — `src/io/Ikbd.hpp`
+- **Mc146818.hpp** (7 connections) — `src/io/Mc146818.hpp`
+- **encode()** (2 connections) — `src/io/Mc146818.hpp`
+- **encodeHour()** (2 connections) — `src/io/Mc146818.hpp`
+- **alarmMatches()** (1 connections) — `src/io/Mc146818.hpp`
+- **periodicTicks()** (1 connections) — `src/io/Mc146818.hpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
+- [Community 124](Community_124.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
+- `src/io/Mc146818.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

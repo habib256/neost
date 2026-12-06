@@ -1,13 +1,11 @@
 # Community 239
 
-> 70 nodes
+> 68 nodes
 
 ## Key Concepts
 
 - **Session** (80 connections) — `src/libretro/neost_libretro.cpp`
 - **PointerAction** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **resyncKeyboard()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **array** (2 connections)
 - **RETROK_LAST** (2 connections) — `src/libretro/libretro.h`
 - **pair** (1 connections)
 - **unique_ptr** (1 connections)
@@ -29,22 +27,24 @@
 - **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **framesSinceLoad** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **hdBases** (1 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 45 more nodes in this community*
+- **inputHeld** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ioFaultsSeen** (1 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 43 more nodes in this community*
 
 ## Relationships
 
-- [Community 248](Community_248.md) (4 shared connections)
-- [Community 487](Community_487.md) (3 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 508](Community_508.md) (1 shared connections)
-- [Community 417](Community_417.md) (1 shared connections)
-- [Community 288](Community_288.md) (1 shared connections)
-- [Community 304](Community_304.md) (1 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
-- [Community 619](Community_619.md) (1 shared connections)
-- [Community 506](Community_506.md) (1 shared connections)
-- [Community 617](Community_617.md) (1 shared connections)
-- [Community 55](Community_55.md) (1 shared connections)
+- [Community 248](Community_248.md) (3 shared connections)
+- [Community 571](Community_571.md) (2 shared connections)
+- [Community 207](Community_207.md) (2 shared connections)
+- [Community 480](Community_480.md) (1 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
+- [Community 111](Community_111.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 330](Community_330.md) (1 shared connections)
+- [Community 158](Community_158.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
+- [Community 469](Community_469.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 87 (100%)
+- EXTRACTED: 84 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -4,24 +4,26 @@
 
 ## Key Concepts
 
-- **Source** (6 connections) — `src/core/HeatMap.hpp`
-- **Blitter** (1 connections) — `src/core/HeatMap.hpp`
-- **Disk** (1 connections) — `src/core/HeatMap.hpp`
-- **Host** (1 connections) — `src/core/HeatMap.hpp`
-- **None** (1 connections) — `src/core/HeatMap.hpp`
-- **Sound** (1 connections) — `src/core/HeatMap.hpp`
+- **Legends** (7 connections) — `src/libretro/Osk.cpp`
+- **usTable()** (3 connections) — `src/libretro/Osk.cpp`
+- **array** (2 connections)
+- **fromRom** (1 connections) — `src/libretro/Osk.cpp`
+- **iso** (1 connections) — `src/libretro/Osk.cpp`
+- **norm** (1 connections) — `src/libretro/Osk.cpp`
 
 ## Relationships
 
-- [Community 221](Community_221.md) (1 shared connections)
+- [Community 570](Community_570.md) (2 shared connections)
+- [Community 470](Community_470.md) (2 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMap.hpp`
+- `src/libretro/Osk.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

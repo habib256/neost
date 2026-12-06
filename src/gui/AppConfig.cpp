@@ -4,6 +4,7 @@
 // =============================================================================
 #include "core/MachineType.hpp"  // parseTtRamMiB
 #include "util/ConfigPath.hpp"
+#include "util/HostFile.hpp"
 #include "util/Log.hpp"
 #include "util/MouseScale.hpp"   // bornes partagées avec le curseur
 #include "gui/AppConfig.hpp"
@@ -16,6 +17,7 @@
 #include <filesystem>
 #include <fstream>
 #include <ostream>
+#include <sstream>
 
 namespace fs = std::filesystem;
 
@@ -485,8 +487,11 @@ void parseConfigLine(Config& c, std::string line) {
 }
 Config loadConfig(const std::string& exeDir) {
     Config c;
-    std::ifstream f(cfgPath(exeDir));
-    if (!f) f.open("neost.cfg");
+    const std::string path = cfgPath(exeDir);
+    std::error_code ec;
+    std::ifstream f;
+    if (fs::is_regular_file(path, ec)) f.open(path);
+    if (!f.is_open() && fs::is_regular_file("neost.cfg", ec)) f.open("neost.cfg");
     std::string line;
     while (std::getline(f, line)) parseConfigLine(c, line);
     return c;
@@ -649,67 +654,36 @@ Config persistableConfig(const Config& c, const EnvOverrides& o) {
     return w;
 }
 
-// Écriture ATOMIQUE : on rédige un fichier temporaire à côté, on vérifie que tout
-// s'est bien écrit, PUIS on renomme par-dessus. Auparavant, ouvrir le flux tronquait
-// (O_TRUNC) le fichier AVANT de savoir si on saurait le réécrire, et aucun retour
-// n'était testé : disque plein, quota atteint ou coupure au mauvais moment laissaient
-// un neost.cfg amputé — réglages CRT, horloge, joymap et TOUS les kiosk_romdir perdus,
-// sans le moindre message. L'échec survenait dans le destructeur du flux, hors de
-// portée de tout point de contrôle.
-// `cwdFallback` autorise le repli historique du neost.cfg vers le répertoire courant
-// quand le dossier du dépôt n'est pas inscriptible ; un profil, lui, échoue franchement
-// (le message remonte dans l'interface). false ⇒ RIEN n'a été écrit, l'ancien fichier
-// est intact, et `err` porte le motif.
+// A12 : créer le dossier utilisateur au premier enregistrement. L'écriture et le
+// remplacement partagent le temporaire exclusif des images et des états NeoST.
 bool writeConfigAtomic(const std::string& finalPath, const Config& w, bool full,
-                              bool cwdFallback, std::string& err) {
-    std::string tmpPath = finalPath + ".tmp";
-    // A36 choisit le chemin, mais RIEN ne créait son dossier : quand la règle retient
-    // la config utilisateur (~/.config/neost/), ce dossier n'existe pas encore chez un
-    // utilisateur neuf et l'ouverture échoue. Mesuré le 2026-09-01 sur le .dmg 0.6
-    // MONTÉ (chantier A12) : le bundle est en lecture seule, la règle retombe donc sur
-    // la config utilisateur, et le paquet livré annonçait « configuration NOT saved » à
-    // CHAQUE lancement — donc aucun réglage conservé, pour tout premier utilisateur.
-    // Créer le dossier ici et pas dans `resolve()` : celle-ci est une fonction PURE,
-    // c'est ce qui la rend testable (cf. le bandeau de ConfigPath.hpp).
-    const std::size_t slash = finalPath.find_last_of("/\\");
-    if (slash != std::string::npos) {
-        std::error_code mkec;
-        fs::create_directories(finalPath.substr(0, slash), mkec);
-        // Une erreur ici ne décide de rien : l'ouverture qui suit tranche, et son
-        // échec porte déjà le repli puis le message.
+                       bool cwdFallback, std::string& err) {
+    err.clear();
+    const fs::path parent = fs::path(finalPath).parent_path();
+    std::error_code ec;
+    if (!parent.empty()) fs::create_directories(parent, ec);
+    std::ostringstream stream;
+    writeConfigKeys(stream, w, full);
+    if (!stream) { err = "cannot encode (" + finalPath + ")"; return false; }
+    const std::string contents = stream.str();
+    const auto* data = reinterpret_cast<const uint8_t*>(contents.data());
+    if (hostfile::replaceContents(finalPath, data, contents.size(), err)) return true;
+    err = "cannot save (" + finalPath + "): " + err;
+
+    // Un fichier déjà présent serait relu en priorité au prochain lancement.
+    // Garder le repli historique uniquement en l'absence de la destination.
+    if (cwdFallback && !hostfile::sameFile(finalPath, "neost.cfg")) {
+        const auto status = fs::symlink_status(finalPath, ec);
+        if (status.type() == fs::file_type::not_found || ec == std::errc::not_a_directory) {
+            std::string fallbackError;
+            if (hostfile::replaceContents("neost.cfg", data, contents.size(), fallbackError)) {
+                err.clear();
+                return true;
+            }
+            err += "; cannot save (neost.cfg): " + fallbackError;
+        }
     }
-    std::ofstream f(tmpPath);
-    // Le repli écrase `tmpPath` : sans garder le chemin VOULU, le message d'erreur
-    // nomme « neost.cfg.tmp » et cache l'emplacement qui a réellement échoué — c'est
-    // ce qui a rendu le défaut ci-dessus illisible depuis le journal.
-    const std::string wanted = tmpPath;
-    if (!f && cwdFallback) { tmpPath = "neost.cfg.tmp"; f.open(tmpPath); }
-    if (!f) {
-        err = "cannot write (" + wanted + ")";
-        if (tmpPath != wanted) err += " nor (" + tmpPath + ")";
-        f.close(); std::error_code rmec; fs::remove(tmpPath, rmec);
-        return false;
-    }
-    writeConfigKeys(f, w, full);
-    f.flush();
-    const bool ok = f.good();
-    f.close();
-    if (!ok) {   // le flush a échoué : on garde l'ANCIEN fichier intact
-        err = "incomplete write (" + tmpPath + ") — previous file kept";
-        std::error_code rmec; fs::remove(tmpPath, rmec);
-        return false;
-    }
-    // Le nom de destination est celui du .tmp amputé de son suffixe : si l'ouverture est
-    // retombée sur le dossier courant, le rename doit y rester aussi.
-    const std::string dest = tmpPath.substr(0, tmpPath.size() - 4);
-    std::error_code mvec;
-    fs::rename(tmpPath, dest, mvec);
-    if (mvec) {
-        err = "cannot replace (" + tmpPath + " → " + dest + "): " + mvec.message();
-        std::error_code rmec; fs::remove(tmpPath, rmec);
-        return false;
-    }
-    return true;
+    return false;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -722,12 +696,8 @@ bool writeConfigAtomic(const std::string& finalPath, const Config& w, bool full,
 // headless n'a pas de notion de profil) → sous garde ImGui pour ne pas laisser de
 // fonctions inutilisées dans une compilation sans GUI.
 // ─────────────────────────────────────────────────────────────────────────────
-// Dossier des profils : à côté de neost.cfg. Quand ce dossier-là n'est pas inscriptible
-// (installation en lecture seule), writeConfigAtomic replie neost.cfg sur le répertoire
-// COURANT — on suit le même repli, sinon les profils seraient la seule chose cassée là où
-// la configuration, elle, fonctionne. Résolu UNE fois, après la première écriture de
-// neost.cfg (c'est elle qui tranche l'emplacement) : cf. l'appelant. Ne CRÉE rien ; seul
-// l'enregistrement d'un profil crée le dossier.
+// Dossier des profils : à côté du chemin de configuration choisi au démarrage.
+// Seul l'enregistrement d'un profil crée le dossier.
 std::string profilesDir(const std::string& exeDir) {
     // A36 : les profils suivent le neost.cfg RETENU — sinon on écrirait des profils
     // que la config ne retrouverait pas (config utilisateur d'un côté, profils à
@@ -798,10 +768,16 @@ bool saveProfile(const std::string& dir, const std::string& name,
 // Applique le profil PAR-DESSUS `c` (déjà rempli avec la config courante) : les clés
 // qu'un profil n'écrit pas (horloge, disposition de l'interface) restent telles quelles.
 bool loadProfileInto(const std::string& dir, const std::string& name, Config& c) {
-    std::ifstream f(dir + "/" + name + ".cfg");
+    const fs::path path = dir + "/" + name + ".cfg";
+    std::error_code ec;
+    if (!fs::is_regular_file(path, ec)) return false;
+    std::ifstream f(path);
     if (!f) return false;
+    Config next = c;
     std::string line;
-    while (std::getline(f, line)) parseConfigLine(c, line);
+    while (std::getline(f, line)) parseConfigLine(next, line);
+    if (!f.eof() || f.bad()) return false;
+    c = std::move(next);
     return true;
 }
 

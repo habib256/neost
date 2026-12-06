@@ -4,22 +4,22 @@
 
 ## Key Concepts
 
-- **retro_vr_eye** (4 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_EYE_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_EYE_LEFT** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_EYE_RIGHT** (1 connections) — `src/libretro/libretro.h`
+- **.connect()** (5 connections) — `src/io/TtRtc.hpp`
+- **Mfp** (1 connections)
+- **Rtc** (1 connections)
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 124](Community_124.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

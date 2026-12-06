@@ -4,37 +4,39 @@
 
 ## Key Concepts
 
-- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
-- **.hostRxPending()** (5 connections) — `src/io/Mfp.hpp`
-- **.serialBaud()** (3 connections) — `src/io/Mfp.hpp`
-- **Mfp** (3 connections)
-- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
-- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
-- **.rxRoom()** (2 connections) — `src/net/HayesModem.cpp`
-- **.baud()** (2 connections) — `src/net/HayesModem.cpp`
-- **.setDcd()** (2 connections) — `src/net/HayesModem.cpp`
-- **.setRi()** (2 connections) — `src/net/HayesModem.cpp`
-- **size_t** (2 connections)
-- **lines_** (1 connections) — `src/net/HayesModem.cpp`
+- **stx_absent_track_logic.cpp** (23 connections) — `tests/stx_absent_track_logic.cpp`
+- **testStxAbsentTrack()** (8 connections) — `tests/stx_absent_track_logic.cpp`
+- **Checks** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **formatFlux()** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **hatariCompatibleExtraBlocks()** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **sectorIs()** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **pattern()** (3 connections) — `tests/stx_absent_track_logic.cpp`
+- **vector** (3 connections)
+- **main()** (2 connections) — `tests/stx_absent_track_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **count** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **failures** (1 connections) — `tests/stx_absent_track_logic.cpp`
 
 ## Relationships
 
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 142](Community_142.md) (3 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
-- [Community 333](Community_333.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
+- [Community 223](Community_223.md) (5 shared connections)
+- [Community 228](Community_228.md) (4 shared connections)
+- [Community 86](Community_86.md) (3 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Mfp.hpp`
-- `src/net/HayesModem.cpp`
+- `tests/stx_absent_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (67%)
-- INFERRED: 8 (33%)
+- EXTRACTED: 39 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

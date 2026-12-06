@@ -1,6 +1,6 @@
 # Community 380
 
-> 30 nodes
+> 29 nodes
 
 ## Key Concepts
 
@@ -29,14 +29,15 @@
 - **initializer_list** (1 connections)
 - **unique_ptr** (1 connections)
 - **Bus** (1 connections)
-- *... and 5 more nodes in this community*
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
 - [Community 230](Community_230.md) (10 shared connections)
-- [Community 116](Community_116.md) (3 shared connections)
+- [Community 223](Community_223.md) (3 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
 
 ## Source Files
 

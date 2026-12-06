@@ -1,41 +1,28 @@
 # Community 520
 
-> 19 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **DebugView** (19 connections) — `src/io/Ncr5380.hpp`
-- **array** (2 connections)
-- **arbitration** (1 connections) — `src/io/Ncr5380.hpp`
-- **busyError** (1 connections) — `src/io/Ncr5380.hpp`
-- **cdb** (1 connections) — `src/io/Ncr5380.hpp`
-- **endOfDma** (1 connections) — `src/io/Ncr5380.hpp`
-- **icr** (1 connections) — `src/io/Ncr5380.hpp`
-- **initiatorMask** (1 connections) — `src/io/Ncr5380.hpp`
-- **input** (1 connections) — `src/io/Ncr5380.hpp`
-- **irq** (1 connections) — `src/io/Ncr5380.hpp`
-- **mode** (1 connections) — `src/io/Ncr5380.hpp`
-- **offset** (1 connections) — `src/io/Ncr5380.hpp`
-- **opcode** (1 connections) — `src/io/Ncr5380.hpp`
-- **output** (1 connections) — `src/io/Ncr5380.hpp`
-- **phase** (1 connections) — `src/io/Ncr5380.hpp`
-- **selectEnable** (1 connections) — `src/io/Ncr5380.hpp`
-- **selecting** (1 connections) — `src/io/Ncr5380.hpp`
-- **target** (1 connections) — `src/io/Ncr5380.hpp`
-- **tcr** (1 connections) — `src/io/Ncr5380.hpp`
+- **.floppyCommandActive()** (3 connections) — `src/io/Fdc.hpp`
+- **2026-11-25 — Libretro : archives, options en français, netplay au clavier** (3 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 548](Community_548.md) (2 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 480](Community_480.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ncr5380.hpp`
+- `CHANGELOG.md`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 2 (40%)
+- INFERRED: 3 (60%)
 - AMBIGUOUS: 0 (0%)
 
 ---

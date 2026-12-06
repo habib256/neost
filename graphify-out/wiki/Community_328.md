@@ -1,35 +1,33 @@
 # Community 328
 
-> 12 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **VideoGeometry** (9 connections) — `src/core/Shifter.hpp`
-- **Frame** (6 connections) — `src/core/Shifter.hpp`
-- **cyclesPerLine** (1 connections) — `src/core/Shifter.hpp`
-- **displayLines** (1 connections) — `src/core/Shifter.hpp`
-- **dispStartLine** (1 connections) — `src/core/Shifter.hpp`
-- **lineEndCycle** (1 connections) — `src/core/Shifter.hpp`
-- **linesPerFrame** (1 connections) — `src/core/Shifter.hpp`
-- **lineStartCycle** (1 connections) — `src/core/Shifter.hpp`
-- **geo** (1 connections) — `src/core/Shifter.hpp`
-- **mode** (1 connections) — `src/core/Shifter.hpp`
-- **startRes** (1 connections) — `src/core/Shifter.hpp`
-- **sync** (1 connections) — `src/core/Shifter.hpp`
+- **Rig** (10 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **.run()** (3 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **scheduler** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 396](Community_396.md) (2 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
 - [Community 452](Community_452.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `tests/ikbd_irq_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 10 (83%)
+- INFERRED: 2 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

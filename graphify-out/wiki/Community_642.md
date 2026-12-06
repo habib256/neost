@@ -1,31 +1,25 @@
 # Community 642
 
-> 8 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Meta** (10 connections) — `src/io/GemdosContent.hpp`
-- **.operator==()** (1 connections) — `src/io/GemdosContent.hpp`
-- **ctime** (1 connections) — `src/io/GemdosContent.hpp`
-- **dev** (1 connections) — `src/io/GemdosContent.hpp`
-- **ino** (1 connections) — `src/io/GemdosContent.hpp`
-- **mtime** (1 connections) — `src/io/GemdosContent.hpp`
-- **ok** (1 connections) — `src/io/GemdosContent.hpp`
-- **size** (1 connections) — `src/io/GemdosContent.hpp`
+- **retro_message_target** (4 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TARGET_ALL** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TARGET_LOG** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TARGET_OSD** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 568](Community_568.md) (1 shared connections)
-- [Community 407](Community_407.md) (1 shared connections)
-- [Community 585](Community_585.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

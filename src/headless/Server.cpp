@@ -40,13 +40,13 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "headless/Server.hpp"
+#include "util/HostFile.hpp"
 #include "util/JoyScript.hpp"
 
 #include <cerrno>
 #include <csignal>
 #include <cstdio>
 #include <cstdlib>
-#include <fstream>
 #include <iostream>
 #include <string>
 #include <vector>
@@ -363,15 +363,16 @@ int run(Machine& machine, const Options& opts) {
                 continue;
             }
             if (!slots[s].used) { if (!reply("err slot " + head + " is empty")) return 1; continue; }
-            std::ofstream f(path, std::ios::binary);
-            if (!f) { if (!reply("err cannot write " + path)) return 1; continue; }
-            f.write(reinterpret_cast<const char*>(slots[s].data.data()),
-                    std::streamsize(slots[s].data.size()));
-            // Fermeture EXPLICITE avant le verdict : un disque plein ne se manifeste
-            // parfois qu'au vidage final, et l'échec serait passé pour un « ok » —
-            // le piège que writePpm garde déjà côté captures.
-            f.close();
-            if (!f) { if (!reply("err write failed for " + path)) return 1; continue; }
+            if (const char* conflict = opts.destinationConflict(path, true)) {
+                if (!reply("err export: destination conflicts with " + std::string(conflict))) return 1;
+                continue;
+            }
+            const auto& data = slots[s].data;
+            std::string error;
+            if (!hostfile::replaceContents(path, data.data(), data.size(), error)) {
+                if (!reply("err export: " + error + " (" + path + ")")) return 1;
+                continue;
+            }
             if (!reply("ok bytes=" + std::to_string(slots[s].data.size()))) return 1;
             continue;
         }
@@ -384,29 +385,11 @@ int run(Machine& machine, const Options& opts) {
                 if (!reply("err import expects 'SLOT FILE'")) return 1;
                 continue;
             }
-            std::ifstream f(path, std::ios::binary | std::ios::ate);
-            if (!f) { if (!reply("err cannot read " + path)) return 1; continue; }
-            // Même borne que Machine::loadStateFile : un état légitime, c'est la
-            // RAM (≤ 4 Mo) plus les puces. Sans ce garde-fou, un chemin erroné
-            // (une image disque, une vidéo) se ferait avaler tout entier en RAM.
-            const std::streamoff n = f.tellg();
-            if (n <= 0 || n > 64 * 1024 * 1024) {
-                if (!reply("err " + path + " is empty or too large to be a state")) return 1;
-                continue;
-            }
-            f.seekg(0);
-            // Lu dans un tampon À PART, et l'emplacement n'est touché QUE si le
-            // fichier est valide : un import raté écrasait la cellule déjà archivée
-            // là (données vidées, `used` resté vrai) et le `load` suivant accusait
-            // une « config différente ».
-            std::vector<uint8_t> buf{std::istreambuf_iterator<char>(f),
-                                     std::istreambuf_iterator<char>()};
-            if (buf.empty()) { if (!reply("err " + path + " is empty")) return 1; continue; }
-            // Magie 'NSTS' vérifiée DÈS l'import : sans ça, un chemin erroné ne se
-            // trahissait qu'au « load », plusieurs commandes plus loin, et le client
-            // croyait tenir une cellule.
-            if (buf.size() < 4 || buf[0] != 'S' || buf[1] != 'T' || buf[2] != 'S' || buf[3] != 'N') {
-                if (!reply("err " + path + " is not a NeoST save-state")) return 1;
+            // Vérifier le fichier avant de remplacer la cellule. La configuration
+            // (dont les médias montés) reste confrontée au moment du « load ».
+            std::vector<uint8_t> buf;
+            if (!machine.readStateFile(path, buf)) {
+                if (!reply("err import: " + machine.lastStateError() + " (" + path + ")")) return 1;
                 continue;
             }
             slots[s].data  = std::move(buf);
@@ -432,6 +415,10 @@ int run(Machine& machine, const Options& opts) {
 
         if (cmd == "shot") {
             if (rest.empty()) { if (!reply("err shot expects a file name")) return 1; continue; }
+            if (const char* conflict = opts.destinationConflict(rest, false)) {
+                if (!reply("err shot: destination conflicts with " + std::string(conflict))) return 1;
+                continue;
+            }
             if (!observe::writePpm(rest.c_str(), machine.shifter.pixels(),
                                    machine.shifter.width(), machine.shifter.height())) {
                 if (!reply("err cannot write " + rest)) return 1;

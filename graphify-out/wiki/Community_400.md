@@ -1,33 +1,32 @@
 # Community 400
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **run()** (10 connections) — `tests/blitter_share_gap_logic.cpp`
-- **Slice** (5 connections) — `tests/blitter_share_gap_logic.cpp`
-- **testBlitterShareGap()** (3 connections) — `tests/blitter_share_gap_logic.cpp`
-- **vector** (1 connections)
-- **accesses** (1 connections) — `tests/blitter_share_gap_logic.cpp`
-- **last** (1 connections) — `tests/blitter_share_gap_logic.cpp`
-- **start** (1 connections) — `tests/blitter_share_gap_logic.cpp`
+- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
+- **retro_load_game_special()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **data** (1 connections) — `src/libretro/libretro.h`
+- **meta** (1 connections) — `src/libretro/libretro.h`
+- **path** (1 connections) — `src/libretro/libretro.h`
+- **size** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (3 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
+- [Community 480](Community_480.md) (1 shared connections)
+- [Community 571](Community_571.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/blitter_share_gap_logic.cpp`
+- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (67%)
-- INFERRED: 5 (33%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

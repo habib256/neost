@@ -75,8 +75,9 @@ public:
     // Image `.iso` (une piste de données de 2 048 octets) ou feuille `.cue` (cf. CdImage),
     // ouverte en lecture seule. Insérer (le tiroir se ferme) pose l'unit attention « medium
     // may have changed » ([B] SCSI-2 § 7.9 a, SFF-8020i § 10.6) et arrête la lecture audio.
-    // Faux : image refusée, l'ancienne reste.
-    bool insert(const std::string& path);
+    // Au branchement, retirePrevious retire un éventuel disque dur après ouverture de
+    // l'image. Si l'ouverture ou le retrait échoue, l'ancien support reste en place.
+    bool insert(const std::string& path, const std::function<bool()>& retirePrevious = {});
     // Éjection par l'hôte (bouton du lecteur) : refusée si l'invité a empêché le retrait
     // ([B] SCSI-2 § 9.2.4 : « the target shall inhibit mechanisms that normally allow removal
     // of the medium by an operator »), sauf `force`. L'image est rendue.
@@ -101,6 +102,9 @@ public:
     // cours est abandonnée, le reste de l'état est gardé ([B] ATA/ATAPI-4 § 9.4 e, i). La
     // lecture audio continue : elle n'est pas une commande en cours (Immed toujours 1).
     void abortCommand();
+    // Le transport termine la commande avec ce sense si l'hôte change le support
+    // pendant son transfert de données.
+    void interruptMediaTransfer();
 
     // --- Commande ----------------------------------------------------------------------
     // Exécute un bloc de commande de `len` octets (≤ 16, complétés de zéros jusqu'à 12).
@@ -139,6 +143,7 @@ public:
     static void lbaToMsf(uint32_t lba, uint8_t* msf3) { CdImage::lbaToMsf(lba, msf3); }
 
 private:
+    void clearTransfer();
     void executeCommand(const uint8_t* cdb, unsigned len);
     bool ready();                                      // faux : CHECK CONDITION posé
     void fail(uint8_t key, uint8_t asc, uint8_t ascq = 0, bool info = false, uint32_t lba = 0);

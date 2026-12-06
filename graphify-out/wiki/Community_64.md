@@ -1,67 +1,66 @@
 # Community 64
 
-> 97 nodes
+> 71 nodes
 
 ## Key Concepts
 
-- **Registers** (31 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **MoiraExceptions_cpp.h** (27 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **StackFrame** (25 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **M68kException** (23 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **BusError** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **.didExecute()** (15 connections) — `src/core/Cpu68k.cpp`
-- **.willExecute()** (14 connections) — `src/core/Cpu68k.cpp`
-- **Moira::execBusError()** (13 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **Moira::execInterrupt()** (13 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **Moira::execAddressError()** (11 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **.peekInstr()** (9 connections) — `extern/moira/Moira/Moira.h`
-- **.clearTraceFlags()** (9 connections) — `extern/moira/Moira/Moira.h`
-- **.setSupervisorMode()** (8 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::execException()** (8 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **Moira::execFpuTrap()** (8 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **DoubleFault** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **.getIrqVector()** (7 connections) — `extern/moira/Moira/Moira.h`
-- **.getSR()** (7 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::processException()** (7 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **MoiraInterface.h** (7 connections) — `extern/moira/Moira/MoiraInterface.h`
-- **write** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **AddressError** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **.peripheralReset()** (6 connections) — `src/core/Bus.hpp`
-- **Moira::jumpToVector()** (6 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **9. CPU / cycles / ordonnanceur (cycInt.c, cycles.c, clocks_timings.c, hatari-glue.c, newcpu.c)** (6 connections) — `docs/HATARI_MAPPING.md`
-- *... and 72 more nodes in this community*
+- **FpuEnv** (135 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **FpuEnv.cpp** (37 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **i32** (32 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **.raiseFlags()** (30 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.scale()** (17 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.toInteger()** (15 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **Num** (13 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **.toIeee()** (12 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.toDouble()** (11 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **.toSingle()** (11 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **.Num()** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **.add()** (8 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.eq()** (8 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.isSignalingNaN()** (8 connections) — `extern/moira/Moira/FPU/MFloat80.h`
+- **.le()** (7 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.lt()** (7 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **Ims** (6 connections) — `extern/moira/Moira/StrWriter.h`
+- **.toFloat()** (6 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.flags()** (6 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **Kind** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **.collectFlags()** (5 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **.sub()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.toDouble()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.toInt32Truncated()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.toInt64Truncated()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- *... and 46 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (36 shared connections)
-- [Community 16](Community_16.md) (19 shared connections)
-- [Community 166](Community_166.md) (12 shared connections)
-- [Community 9](Community_9.md) (8 shared connections)
-- [Community 57](Community_57.md) (8 shared connections)
-- [Community 284](Community_284.md) (8 shared connections)
-- [Community 112](Community_112.md) (7 shared connections)
-- [Community 391](Community_391.md) (5 shared connections)
-- [Community 134](Community_134.md) (3 shared connections)
-- [Community 32](Community_32.md) (3 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 0](Community_0.md) (2 shared connections)
+- [Community 63](Community_63.md) (101 shared connections)
+- [Community 202](Community_202.md) (65 shared connections)
+- [Community 136](Community_136.md) (35 shared connections)
+- [Community 422](Community_422.md) (9 shared connections)
+- [Community 166](Community_166.md) (8 shared connections)
+- [Community 186](Community_186.md) (5 shared connections)
+- [Community 58](Community_58.md) (5 shared connections)
+- [Community 284](Community_284.md) (3 shared connections)
+- [Community 109](Community_109.md) (3 shared connections)
+- [Community 2](Community_2.md) (3 shared connections)
+- [Community 112](Community_112.md) (2 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraDataflow_cpp.h`
-- `extern/moira/Moira/MoiraExceptions_cpp.h`
-- `extern/moira/Moira/MoiraExec_cpp.h`
-- `extern/moira/Moira/MoiraInterface.h`
+- `extern/moira/Moira/FPU/FPU.h`
+- `extern/moira/Moira/FPU/FpuEnv.cpp`
+- `extern/moira/Moira/FPU/FpuEnv.h`
+- `extern/moira/Moira/FPU/FpuFormats.h`
+- `extern/moira/Moira/FPU/MFloat80.h`
+- `extern/moira/Moira/MoiraALU_cpp.h`
 - `extern/moira/Moira/MoiraTypes.h`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.cpp`
+- `extern/moira/Moira/StrWriter.h`
 
 ## Audit Trail
 
-- EXTRACTED: 193 (70%)
-- INFERRED: 83 (30%)
+- EXTRACTED: 258 (71%)
+- INFERRED: 105 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,71 +1,61 @@
 # Community 52
 
-> 101 nodes
+> 41 nodes
 
 ## Key Concepts
 
-- **Rtc** (58 connections) — `src/io/Rtc.hpp`
-- **.now()** (36 connections) — `src/core/Scheduler.hpp`
+- **Rtc** (63 connections) — `src/io/Rtc.hpp`
 - **Rtc.cpp** (20 connections) — `src/io/Rtc.cpp`
-- **Rtc.hpp** (19 connections) — `src/io/Rtc.hpp`
-- **.setDateTime()** (18 connections) — `src/io/Rtc.hpp`
-- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **Machine::onVbl()** (13 connections) — `src/core/Machine.cpp`
-- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
-- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
-- **.setSecondCycles()** (12 connections) — `src/io/Rtc.hpp`
-- **.write8()** (11 connections) — `src/io/Rtc.hpp`
-- **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
-- **.serialize()** (10 connections) — `src/io/Rtc.hpp`
-- **.setClock()** (10 connections) — `src/io/Rtc.hpp`
 - **.advanceSeconds()** (9 connections) — `src/io/Rtc.hpp`
-- **rtc_long_phase_logic.cpp** (9 connections) — `tests/rtc_long_phase_logic.cpp`
-- **DateTime** (8 connections) — `src/io/Rtc.hpp`
 - **.advanceWholeSeconds()** (8 connections) — `src/io/Rtc.hpp`
-- **limits** (8 connections)
-- **.read8()** (7 connections) — `src/io/Rtc.hpp`
-- **Machine::beginFrame_()** (7 connections) — `src/core/Machine.cpp`
-- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **rtc_long_elapsed_logic.cpp** (7 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
-- *... and 76 more nodes in this community*
+- **.loadDateTime()** (6 connections) — `src/io/Rtc.hpp`
+- **.setDigits()** (6 connections) — `src/io/Rtc.hpp`
+- **.setHour24()** (6 connections) — `src/io/Rtc.hpp`
+- **.catchUp()** (5 connections) — `src/io/Rtc.hpp`
+- **Rtc::getDateTime()** (5 connections) — `src/io/Rtc.cpp`
+- **TtRtc::advanceCalendar()** (5 connections) — `src/io/TtRtc.cpp`
+- **.hour24()** (4 connections) — `src/io/Rtc.hpp`
+- **.rebaseClock()** (4 connections) — `src/io/Rtc.hpp`
+- **.setFalconCalendar()** (4 connections) — `src/io/Rtc.hpp`
+- **Rtc::tickOneSecond()** (4 connections) — `src/io/Rtc.cpp`
+- **DateTime** (4 connections)
+- **.advanceDays()** (3 connections) — `src/io/Rtc.hpp`
+- **.catchUp()** (3 connections) — `src/io/Rtc.hpp`
+- **.tickOneSecond()** (3 connections) — `src/io/Rtc.hpp`
+- **Rtc::catchUp()** (3 connections) — `src/io/Rtc.cpp`
+- **Rtc::initFromHostTime()** (3 connections) — `src/io/Rtc.cpp`
+- **Rtc::subsecondTicks()** (3 connections) — `src/io/Rtc.cpp`
+- **Rtc::hour24()** (2 connections) — `src/io/Rtc.cpp`
+- **function** (2 connections)
+- **.getDateTime()** (1 connections) — `src/io/Rtc.hpp`
+- **.getDateTime()** (1 connections) — `src/io/Rtc.hpp`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 41](Community_41.md) (32 shared connections)
-- [Community 452](Community_452.md) (14 shared connections)
+- [Community 44](Community_44.md) (22 shared connections)
 - [Community 165](Community_165.md) (9 shared connections)
-- [Community 124](Community_124.md) (7 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
-- [Community 142](Community_142.md) (7 shared connections)
-- [Community 175](Community_175.md) (6 shared connections)
-- [Community 125](Community_125.md) (5 shared connections)
-- [Community 4](Community_4.md) (5 shared connections)
-- [Community 161](Community_161.md) (4 shared connections)
-- [Community 39](Community_39.md) (4 shared connections)
-- [Community 117](Community_117.md) (3 shared connections)
+- [Community 124](Community_124.md) (5 shared connections)
+- [Community 228](Community_228.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 69](Community_69.md) (2 shared connections)
+- [Community 53](Community_53.md) (1 shared connections)
+- [Community 438](Community_438.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 334](Community_334.md) (1 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/Scheduler.hpp`
 - `src/io/Rtc.cpp`
 - `src/io/Rtc.hpp`
 - `src/io/TtRtc.cpp`
-- `tests/fdc_register_logic.cpp`
-- `tests/rtc_bank_logic.cpp`
-- `tests/rtc_elapsed_differential_logic.cpp`
-- `tests/rtc_long_elapsed_logic.cpp`
-- `tests/rtc_long_phase_logic.cpp`
-- `tests/rtc_timer_logic.cpp`
-- `tests/rtc_write_only_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 193 (58%)
-- INFERRED: 142 (42%)
+- EXTRACTED: 86 (71%)
+- INFERRED: 35 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -363,24 +363,33 @@ void emit(uint8_t sc, bool down) {
     if (g_host.key && sc) g_host.key(sc, down);
 }
 
+void setHeld(uint8_t& holder, uint8_t sc) {
+    const uint8_t previous = holder;
+    if (previous == sc) return;
+    const bool alreadyHeld = oskKeyHeld(sc);
+    holder = sc;
+    if (previous && !oskKeyHeld(previous)) emit(previous, false);
+    if (sc && !alreadyHeld) emit(sc, true);
+}
+
 void releaseStickies() {
-    for (int i = 0; i < 4; ++i)
-        if (g.sticky & (1 << i)) emit(kStickySc[i], false);
+    const uint8_t previous = g.sticky;
     g.sticky = 0;
+    for (int i = 0; i < 4; ++i)
+        if ((previous & (1 << i)) && !oskKeyHeld(kStickySc[i])) emit(kStickySc[i], false);
 }
 
 // Une touche non collante relâchée fait retomber les collants (comme le GUI).
 void releaseHeld(uint8_t& holder) {
     if (!holder) return;
-    emit(holder, false);
-    holder = 0;
+    setHeld(holder, 0);
     releaseStickies();
 }
 
 void releaseAll() {
-    if (g.padKey) { emit(g.padKey, false); g.padKey = 0; }
+    setHeld(g.padKey, 0);
     g.padBtn = 0;
-    if (g.ptrKey) { emit(g.ptrKey, false); g.ptrKey = 0; }
+    setHeld(g.ptrKey, 0);
     releaseStickies();
 }
 
@@ -388,13 +397,13 @@ void releaseAll() {
 // tenu par `holder` jusqu'au relâchement de ce qui l'a frappé.
 void pressScancode(uint8_t sc, uint8_t& holder) {
     if (const int b = stickyBit(sc)) {
+        const bool previous = oskKeyHeld(sc);
         g.sticky ^= uint8_t(b);
-        emit(sc, (g.sticky & b) != 0);
+        const bool down = oskKeyHeld(sc);
+        if (down != previous) emit(sc, down);
         return;
     }
-    if (holder) { emit(holder, false); holder = 0; }
-    emit(sc, true);
-    holder = sc;
+    setHeld(holder, sc);
 }
 
 // --- Navigation ----------------------------------------------------------------------
@@ -656,6 +665,10 @@ void oskForgetHeld() {
     g.padKey = g.padBtn = g.ptrKey = g.sticky = 0;
 }
 
+bool oskKeyHeld(uint8_t sc) {
+    return sc && (sc == g.padKey || sc == g.ptrKey || (g.sticky & stickyBit(sc)));
+}
+
 OskFilter oskInput(uint32_t pad, retro_input_state_t input) {
     OskFilter out;
     const uint32_t pressed = pad & ~g.prev;
@@ -748,11 +761,7 @@ OskFilter oskInput(uint32_t pad, retro_input_state_t input) {
             pressScancode(sc, g.padKey);
             if (!stickyBit(sc)) g.padBtn = uint8_t(b + 1);
         }
-        if (pressed & bit(RETRO_DEVICE_ID_JOYPAD_L)) {
-            const int b = stickyBit(0x2A);
-            g.sticky ^= uint8_t(b);
-            emit(0x2A, (g.sticky & b) != 0);
-        }
+        if (pressed & bit(RETRO_DEVICE_ID_JOYPAD_L)) pressScancode(0x2A, g.padKey);
         if (pressed & bit(RETRO_DEVICE_ID_JOYPAD_R)) g.bottom ^= 1;
         if (pressed & bit(RETRO_DEVICE_ID_JOYPAD_START)) openHelp(true);
         if (pressed & bit(RETRO_DEVICE_ID_JOYPAD_SELECT)) closeKeyboard();

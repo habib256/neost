@@ -191,16 +191,16 @@ public:
         frameStartInit_ = false;   // FIX1 : ré-ancre frameStart_ sur sched.now() à la 1re trame post-reset
         frameInProgress_ = false;  // débogueur : un reset repart sur une trame neuve
     }
-    // Reset à FROID (power-cycle) : efface toute la ST-RAM, ce qui invalide le
+    // Reset à FROID (power-cycle) : efface la ST-RAM et la RAM rapide, ce qui invalide le
     // « memvalid » de TOS — il refait alors un boot COMPLET (re-détection mémoire,
     // re-init OS) au lieu du boot à chaud d'un simple reset. Puis reset matériel.
     void hardReset() {
         abortParked_();
         cpu.heatNewEpoch();
         bus.ram.assign(bus.ram.size(), 0);
+        bus.ttRam.assign(bus.ttRam.size(), 0);
         if (machineType_ == MachineType::Falcon) bus.resetFalconIo();
         if (machineType_ == MachineType::Tt) {
-            bus.ttRam.assign(bus.ttRam.size(), 0);
             bus.resetTtIo();
             bus.ttRtc().powerOn();
             mfpTt.reset();
@@ -260,9 +260,15 @@ public:
             bus.ttRtc().disconnect();
         }
         bus.mfpTt = machine == MachineType::Tt ? &mfpTt : nullptr;
-        if (machine != MachineType::Tt) bus.ttRam.clear();
-        if (machine == MachineType::Tt) {
+        if (machine != machineType_) {
+            // La RAM rapide et le 68040 appartiennent au profil quitté.
+            bus.ttRam.clear();
+            cpu.setFalconCpu(FalconCpu::Mc68030, 16);
+            bus.setFalcon040(false);
+        } else {
             bus.ttRam.assign(bus.ttRam.size(), 0);
+        }
+        if (machine == MachineType::Tt) {
             bus.resetTtIo();
             bus.ttRtc().powerOn();
         }
@@ -415,9 +421,10 @@ public:
     // `machine` hache l'archive du save-state privée de son en-tête (version de format)
     // et de la section CPU ; `cpu` hache Cpu68k::archState(). FNV-1a 64 bits.
     bool archHash(uint64_t& machine, uint64_t& cpu);
-    // Variantes fichier (wrappers I/O). saveStateFile écrit le buffer ; loadStateFile lit
-    // le fichier puis loadState. Renvoient false sur erreur d'I/O ou en-tête invalide.
+    // Variantes fichier. readStateFile contrôle l'intégrité avant de rendre le
+    // tampon ; la configuration et le corps sont confrontés lors du chargement.
     bool saveStateFile(const std::string& path);
+    bool readStateFile(const std::string& path, std::vector<uint8_t>& out);
     bool loadStateFile(const std::string& path);
 
     // --- États AUTONOMES : le save-state ET le contenu des disquettes --------------------
@@ -576,7 +583,12 @@ public:
         return (machineType_ == MachineType::Tt || machineType_ == MachineType::Falcon)
                && bus.ttScsi.mountCdRom(id, iso);
     }
-    bool changeScsiCdRom(const std::string& iso, bool force = false) { return bus.ttScsi.changeCdRom(iso, force); }
+    bool changeScsiCdRom(const std::string& iso, bool force = false) {
+        if (!bus.ttScsi.changeCdRom(iso, force)) return false;
+        if (machineType_ == MachineType::Tt) bus.ttScsi.syncIrq(bus);
+        if (machineType_ == MachineType::Falcon) fdc.syncFalconScsiIrq();
+        return true;
+    }
     bool disconnectScsiCdRom() { return bus.ttScsi.unmountCdRom(); }
 
     // --- Son des lecteurs de CD (PLAY AUDIO) -----------------------------------------------
@@ -806,6 +818,8 @@ private:
     int  rolledFrames_  = 0;  // trames closes en cours d'instruction pendant ce runFrame (hors état)
     int  lastRunFrames_ = 0;  // cf. lastRunFrames() (hors état)
     void serializeState(StateArchive& ar, bool hostFiles = true);
+    bool stateFormatOk_(const uint8_t* data, std::size_t n);
+    bool stateMatchesSession_(const uint8_t* data, std::size_t n);
     bool loadStateBody_(const uint8_t* data, std::size_t n);   // en-tête déjà validé
     // saveState à la suite de `out` (offsets de l'état comptés depuis sa taille d'entrée) :
     // saveStateWithMedia y écrit l'état intérieur en place, sans le recopier.

@@ -1,26 +1,29 @@
 # Community 435
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Kind** (5 connections) — `src/core/HeatMap.hpp`
-- **Exec** (1 connections) — `src/core/HeatMap.hpp`
-- **Master** (1 connections) — `src/core/HeatMap.hpp`
-- **Read** (1 connections) — `src/core/HeatMap.hpp`
-- **Write** (1 connections) — `src/core/HeatMap.hpp`
+- **Phase** (8 connections) — `src/io/Ncr5380.hpp`
+- **Command** (1 connections) — `src/io/Ncr5380.hpp`
+- **DataIn** (1 connections) — `src/io/Ncr5380.hpp`
+- **DataOut** (1 connections) — `src/io/Ncr5380.hpp`
+- **Free** (1 connections) — `src/io/Ncr5380.hpp`
+- **MessageIn** (1 connections) — `src/io/Ncr5380.hpp`
+- **MessageOut** (1 connections) — `src/io/Ncr5380.hpp`
+- **Status** (1 connections) — `src/io/Ncr5380.hpp`
 
 ## Relationships
 
-- [Community 221](Community_221.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMap.hpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

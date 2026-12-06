@@ -1,13 +1,13 @@
-# Community 572
+# Community 643
 
 > 4 nodes
 
 ## Key Concepts
 
-- **retro_calendar_time** (4 connections) — `src/libretro/libretro.h`
-- **nsec** (1 connections) — `src/libretro/libretro.h`
-- **sec** (1 connections) — `src/libretro/libretro.h`
-- **utc_offset** (1 connections) — `src/libretro/libretro.h`
+- **retro_system_content_info_override** (4 connections) — `src/libretro/libretro.h`
+- **extensions** (1 connections) — `src/libretro/libretro.h`
+- **need_fullpath** (1 connections) — `src/libretro/libretro.h`
+- **persistent_data** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 

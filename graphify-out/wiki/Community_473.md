@@ -1,33 +1,26 @@
 # Community 473
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **7zBuf.c** (5 connections) — `extern/lzma/7zBuf.c`
-- **7zBuf.h** (4 connections) — `extern/lzma/7zBuf.h`
-- **Buf_Create()** (3 connections) — `extern/lzma/7zBuf.c`
-- **Buf_Free()** (3 connections) — `extern/lzma/7zBuf.c`
-- **CBuf** (3 connections)
-- **Buf_Init()** (2 connections) — `extern/lzma/7zBuf.c`
-- **typedef()** (2 connections) — `extern/lzma/7zBuf.h`
-- **EXTERN_C_BEGIN** (1 connections)
+- **Source** (6 connections) — `src/core/Crossbar.hpp`
+- **Adc** (1 connections) — `src/core/Crossbar.hpp`
+- **DmaPlay** (1 connections) — `src/core/Crossbar.hpp`
+- **DspXmit** (1 connections) — `src/core/Crossbar.hpp`
+- **ExtIn** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 349](Community_349.md) (2 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 285](Community_285.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zBuf.c`
-- `extern/lzma/7zBuf.h`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

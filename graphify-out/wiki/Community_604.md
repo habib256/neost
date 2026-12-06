@@ -1,40 +1,38 @@
 # Community 604
 
-> 14 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **midi_compare.py** (15 connections) — `tools/midi_compare.py`
-- **compare()** (7 connections) — `tools/midi_compare.py`
-- **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
-- **main()** (5 connections) — `tools/midi_compare.py`
-- **read_log()** (5 connections) — `tools/midi_compare.py`
-- **read_smf()** (5 connections) — `tools/midi_compare.py`
-- **to_smf()** (4 connections) — `tools/midi_compare.py`
-- **notes_of()** (3 connections) — `tools/midi_compare.py`
-- **linfit()** (2 connections) — `tools/midi_compare.py`
-- **rd_vlq()** (2 connections) — `tools/midi_compare.py`
-- **wr_vlq()** (2 connections) — `tools/midi_compare.py`
-- **[(t_on, canal, note, vel, durée)] dans l'ordre des note-on ; CC64 à part.** (1 connections) — `tools/midi_compare.py`
-- **Compare ce qu'un séquenceur ST a RÉELLEMENT émis (journal `neost-headless…** (1 connections) — `tools/midi_compare.py`
-- **[(secondes, octets du message)] — canal, SysEx complets, temps réel.** (1 connections) — `tools/midi_compare.py`
+- **testMfpGpipComposite()** (10 connections) — `tests/mfp_gpip_composite_logic.cpp`
+- **.setMfp()** (5 connections) — `src/core/DmaSound.hpp`
+- **.setHasDmaSound()** (4 connections) — `src/io/Mfp.hpp`
+- **mfp_gpip_composite_logic.cpp** (4 connections) — `tests/mfp_gpip_composite_logic.cpp`
+- **main()** (2 connections) — `tests/mfp_gpip_composite_logic.cpp`
+- **Mfp** (1 connections)
 
 ## Relationships
 
-- [Community 26](Community_26.md) (5 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 100](Community_100.md) (2 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
+- [Community 142](Community_142.md) (3 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 452](Community_452.md) (2 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 150](Community_150.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_compare_titles.py`
-- `tools/midi_compare.py`
+- `src/core/DmaSound.hpp`
+- `src/io/Mfp.hpp`
+- `tests/mfp_gpip_composite_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (45%)
+- INFERRED: 11 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

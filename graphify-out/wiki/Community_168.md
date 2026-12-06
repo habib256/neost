@@ -1,46 +1,51 @@
 # Community 168
 
-> 20 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
-- **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
-- **.prepare()** (4 connections) — `tests/fdc_acsi_logic.cpp`
-- **.data()** (3 connections) — `tests/fdc_acsi_logic.cpp`
-- **.ack()** (3 connections) — `tests/fdc_acsi_logic.cpp`
-- **.advance()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.start()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.irq()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **Rig** (27 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.data()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.select()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
 - **Bus** (1 connections)
 - **Fdc** (1 connections)
 - **Mfp** (1 connections)
 - **Scheduler** (1 connections)
 - **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **live** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **bus** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **live** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **psg** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **sched** (1 connections) — `tests/stx_sector_dam_logic.cpp`
 
 ## Relationships
 
-- [Community 80](Community_80.md) (5 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 142](Community_142.md) (6 shared connections)
+- [Community 98](Community_98.md) (5 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_acsi_logic.cpp`
+- `tests/stx_sector_dam_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 37 (77%)
+- INFERRED: 11 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

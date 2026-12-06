@@ -1,29 +1,56 @@
 # Community 242
 
-> 7 nodes
+> 66 nodes
 
 ## Key Concepts
 
-- **DeviceProfile** (6 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **profileFor()** (3 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **string** (1 connections)
-- **channels** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **detail** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **label** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **match** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **GemdosContent** (26 connections) — `src/io/GemdosContent.hpp`
+- **File** (20 connections) — `src/io/GemdosContent.hpp`
+- **.hash()** (12 connections) — `src/io/GemdosContent.hpp`
+- **Meta** (10 connections) — `src/io/GemdosContent.hpp`
+- **string** (10 connections)
+- **Reader** (9 connections) — `src/io/GemdosContent.cpp`
+- **.readAll()** (9 connections) — `src/io/GemdosContent.hpp`
+- **.metaOf()** (7 connections) — `src/io/GemdosContent.hpp`
+- **GuestEdit** (5 connections) — `src/io/GemdosContent.hpp`
+- **.saw()** (5 connections) — `src/io/GemdosContent.hpp`
+- **.wrote()** (5 connections) — `src/io/GemdosContent.hpp`
+- **blockHash()** (5 connections) — `src/io/GemdosContent.cpp`
+- **.firstNotice()** (4 connections) — `src/io/GemdosContent.hpp`
+- **.seen()** (4 connections) — `src/io/GemdosContent.hpp`
+- **.at()** (4 connections) — `src/io/GemdosContent.cpp`
+- **GemdosContent::GuestEdit::GuestEdit()** (4 connections) — `src/io/GemdosContent.cpp`
+- **FILE** (4 connections)
+- **file** (4 connections) — `src/io/CdImage.hpp`
+- **.replaced()** (3 connections) — `src/io/GemdosContent.hpp`
+- **.Reader()** (3 connections) — `src/io/GemdosContent.cpp`
+- **.ok()** (3 connections) — `src/io/GemdosContent.cpp`
+- **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
+- **blocksFor()** (3 connections) — `src/io/GemdosContent.cpp`
+- **mix()** (3 connections) — `src/io/GemdosContent.cpp`
+- **size_t** (3 connections)
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
-- [Community 4](Community_4.md) (2 shared connections)
+- [Community 223](Community_223.md) (15 shared connections)
+- [Community 430](Community_430.md) (5 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiDeviceProfiles.hpp`
+- `src/io/CdImage.hpp`
+- `src/io/GemdosContent.cpp`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 106 (89%)
+- INFERRED: 13 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

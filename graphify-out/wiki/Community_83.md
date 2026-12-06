@@ -5,11 +5,10 @@
 ## Key Concepts
 
 - **libretro.h** (125 connections) — `src/libretro/libretro.h`
-- **retro_audio_sample_multi_callback** (5 connections) — `src/libretro/libretro.h`
-- **retro_execution_phase** (5 connections) — `src/libretro/libretro.h`
+- **retro_exec_mem_alloc** (6 connections) — `src/libretro/libretro.h`
 - **retro_vr_hand** (5 connections) — `src/libretro/libretro.h`
-- **retro_system_content_info_override** (4 connections) — `src/libretro/libretro.h`
-- **retro_message_target** (4 connections) — `src/libretro/libretro.h`
+- **retro_device_power** (4 connections) — `src/libretro/libretro.h`
+- **retro_vr_eye** (4 connections) — `src/libretro/libretro.h`
 - **retro_audio_sample_float_callback** (3 connections) — `src/libretro/libretro.h`
 - **retro_audio_buffer_status_callback** (3 connections) — `src/libretro/libretro.h`
 - **retro_keyboard_callback** (3 connections) — `src/libretro/libretro.h`
@@ -19,32 +18,33 @@
 - **retro_controller_description** (3 connections) — `src/libretro/libretro.h`
 - **retro_memory_map** (3 connections) — `src/libretro/libretro.h`
 - **retro_subsystem_memory_info** (3 connections) — `src/libretro/libretro.h`
-- **retro_vr_frame_state** (3 connections) — `src/libretro/libretro.h`
 - **retro_system_timing** (3 connections) — `src/libretro/libretro.h`
 - **retro_message** (3 connections) — `src/libretro/libretro.h`
-- **retro_memory_status** (3 connections) — `src/libretro/libretro.h`
+- **retro_get_proc_address_interface** (3 connections) — `src/libretro/libretro.h`
 - **retro_hw_render_upscaler_interface** (3 connections) — `src/libretro/libretro.h`
+- **retro_vfs_interface_info** (3 connections) — `src/libretro/libretro.h`
 - **retro_hw_render_interface** (3 connections) — `src/libretro/libretro.h`
 - **retro_hw_render_context_negotiation_interface** (3 connections) — `src/libretro/libretro.h`
 - **retro_variable** (3 connections) — `src/libretro/libretro.h`
 - **retro_core_option_display** (3 connections) — `src/libretro/libretro.h`
 - **retro_core_options_intl** (3 connections) — `src/libretro/libretro.h`
+- **retro_core_options_v2_intl** (3 connections) — `src/libretro/libretro.h`
 - *... and 91 more nodes in this community*
 
 ## Relationships
 
 - [Community 531](Community_531.md) (3 shared connections)
-- [Community 248](Community_248.md) (2 shared connections)
+- [Community 228](Community_228.md) (2 shared connections)
 - [Community 326](Community_326.md) (2 shared connections)
 - [Community 505](Community_505.md) (2 shared connections)
-- [Community 572](Community_572.md) (1 shared connections)
+- [Community 400](Community_400.md) (1 shared connections)
+- [Community 464](Community_464.md) (1 shared connections)
 - [Community 479](Community_479.md) (1 shared connections)
 - [Community 575](Community_575.md) (1 shared connections)
 - [Community 551](Community_551.md) (1 shared connections)
 - [Community 521](Community_521.md) (1 shared connections)
 - [Community 517](Community_517.md) (1 shared connections)
 - [Community 512](Community_512.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 200 (100%)
+- EXTRACTED: 199 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

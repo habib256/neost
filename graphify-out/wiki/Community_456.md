@@ -1,29 +1,30 @@
 # Community 456
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **HayesModem::DialJob** (9 connections) — `src/net/HayesModem.cpp`
-- **mutex** (1 connections)
-- **cancelled** (1 connections) — `src/net/HayesModem.cpp`
-- **done** (1 connections) — `src/net/HayesModem.cpp`
-- **err** (1 connections) — `src/net/HayesModem.cpp`
-- **fd** (1 connections) — `src/net/HayesModem.cpp`
-- **m** (1 connections) — `src/net/HayesModem.cpp`
+- **build()** (10 connections) — `tools/make_selftest_cart.py`
+- **raw()** (3 connections) — `tools/make_selftest_cart.py`
+- **stritem()** (3 connections) — `tools/make_selftest_cart.py`
+- **lbl()** (2 connections) — `tools/make_selftest_cart.py`
+- **raw32()** (2 connections) — `tools/make_selftest_cart.py`
+- **br()** (1 connections) — `tools/make_selftest_cart.py`
+- **imm_addr()** (1 connections) — `tools/make_selftest_cart.py`
+- **vec()** (1 connections) — `tools/make_selftest_cart.py`
 
 ## Relationships
 
-- [Community 167](Community_167.md) (2 shared connections)
-- [Community 253](Community_253.md) (1 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.cpp`
+- `tools/make_selftest_cart.py`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

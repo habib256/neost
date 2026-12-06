@@ -1,40 +1,45 @@
 # Community 190
 
-> 15 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **stx_read_address_crc_logic.cpp** (21 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **testStxReadAddressCrc()** (7 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **writeImage()** (6 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **idBytes()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **put16()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **put32()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **readAddress()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **checksum()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **vector** (3 connections)
-- **.equal()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **main()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **path** (1 connections)
-- **count** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **failures** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **midi_simplify.py** (13 connections) — `tools/midi_simplify.py`
+- **build()** (7 connections) — `tools/midi_simplify.py`
+- **build_per_channel()** (7 connections) — `tools/midi_simplify.py`
+- **detach_repeats()** (7 connections) — `tools/midi_simplify.py`
+- **main()** (7 connections) — `tools/midi_simplify.py`
+- **parse()** (6 connections) — `tools/midi_simplify.py`
+- **clamp_tempo()** (4 connections) — `tools/midi_simplify.py`
+- **wr_vlq()** (4 connections) — `tools/midi_simplify.py`
+- **short_name()** (3 connections) — `tools/midi_simplify.py`
+- **mtrk()** (2 connections) — `tools/midi_simplify.py`
+- **is_off()** (2 connections) — `tools/midi_simplify.py`
+- **rank()** (2 connections) — `tools/midi_simplify.py`
+- **rd_vlq()** (2 connections) — `tools/midi_simplify.py`
+- **is_on()** (1 connections) — `tools/midi_simplify.py`
+- **Rend le flux de notes « monophonique par hauteur », comme le jouait un…** (1 connections) — `tools/midi_simplify.py`
+- **Ramène tout tempo > MAX_BPM dans la plage du séquenceur en doublant les durées.…** (1 connections) — `tools/midi_simplify.py`
+- **SMF format 0, division `ppqn`, statut courant, une seule piste.** (1 connections) — `tools/midi_simplify.py`
+- **SMF format 1, une piste PAR CANAL MIDI (+ une piste de tempo). Pourquoi cette…** (1 connections) — `tools/midi_simplify.py`
+- **Nom 8.3 majuscule, unique — le GEMDOS ne montre rien d'autre. Un « préfixe…** (1 connections) — `tools/midi_simplify.py`
+- **(division, [(temps_absolu, ordre, octets_de_l_événement)]) — SysEx exclus.** (1 connections) — `tools/midi_simplify.py`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (8 shared connections)
-- [Community 116](Community_116.md) (3 shared connections)
-- [Community 74](Community_74.md) (2 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 96](Community_96.md) (2 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_read_address_crc_logic.cpp`
+- `tools/midi_simplify.py`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 41 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

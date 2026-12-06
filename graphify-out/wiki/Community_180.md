@@ -1,40 +1,49 @@
 # Community 180
 
-> 14 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **EchoClockRig** (13 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.EchoClockRig()** (6 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.receiveSource()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **vector** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **Reader** (15 connections) — `src/util/Archive.hpp`
+- **ZipMember** (12 connections) — `src/util/Archive.hpp`
+- **Member** (7 connections) — `src/util/Archive.hpp`
+- **.members()** (5 connections) — `src/util/Archive.hpp`
+- **string** (2 connections)
+- **vector** (2 connections)
+- **.Reader()** (1 connections) — `src/util/Archive.hpp`
+- **.operator=()** (1 connections) — `src/util/Archive.hpp`
+- **.directory()** (1 connections) — `src/util/Archive.hpp`
+- **unique_ptr** (1 connections)
+- **SevenZip** (1 connections)
+- **directory** (1 connections) — `src/util/Archive.hpp`
+- **name** (1 connections) — `src/util/Archive.hpp`
+- **size** (1 connections) — `src/util/Archive.hpp`
+- **data_** (1 connections) — `src/util/Archive.hpp`
+- **kMaxUnpacked** (1 connections) — `src/util/Archive.hpp`
+- **sz_** (1 connections) — `src/util/Archive.hpp`
+- **zip_** (1 connections) — `src/util/Archive.hpp`
+- **compressedSize** (1 connections) — `src/util/Archive.hpp`
+- **crc** (1 connections) — `src/util/Archive.hpp`
+- **localHeader** (1 connections) — `src/util/Archive.hpp`
+- **method** (1 connections) — `src/util/Archive.hpp`
+- **name** (1 connections) — `src/util/Archive.hpp`
+- **size** (1 connections) — `src/util/Archive.hpp`
 
 ## Relationships
 
-- [Community 41](Community_41.md) (4 shared connections)
-- [Community 19](Community_19.md) (3 shared connections)
-- [Community 147](Community_147.md) (3 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
+- [Community 93](Community_93.md) (4 shared connections)
+- [Community 228](Community_228.md) (3 shared connections)
+- [Community 201](Community_201.md) (1 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_tx_clock_logic.cpp`
+- `src/util/Archive.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (73%)
-- INFERRED: 7 (27%)
+- EXTRACTED: 33 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -5,6 +5,8 @@
 // =============================================================================
 #include "util/HostFile.hpp"
 
+#include <atomic>
+#include <chrono>
 #include <filesystem>
 #include <fstream>
 #include <system_error>
@@ -17,6 +19,42 @@ bool ownerWritable(const std::string& path) {
     std::error_code ec;
     const fs::perms pm = fs::status(path, ec).permissions();
     return !ec && (pm & fs::perms::owner_write) != fs::perms::none;
+}
+
+bool sameFile(const std::string& a, const std::string& b) {
+    if (a.empty() || b.empty()) return false;
+    std::error_code ec;
+    if (fs::equivalent(a, b, ec)) return true;
+    auto normalize = [](const fs::path& path) {
+        std::error_code error;
+        const auto absolute = fs::absolute(path, error);
+        if (error) return path.lexically_normal();
+        const auto canonical = fs::weakly_canonical(absolute, error);
+        return error ? absolute.lexically_normal() : canonical;
+    };
+    return normalize(a) == normalize(b);
+}
+
+namespace {
+fs::path reserveStage(const fs::path& directory, std::error_code& ec) {
+    // Réserver un répertoire propre à cette opération, sur le même volume que
+    // la destination. create_directory départage aussi deux processus concurrents.
+    static std::atomic<unsigned> sequence{0};
+    const auto stamp = std::chrono::steady_clock::now().time_since_epoch().count();
+    const std::string prefix = ".neost-write-" + std::to_string(stamp) + "-";
+    for (int attempt = 0; attempt < 16; ++attempt) {
+        const auto candidate = directory / (prefix + std::to_string(sequence++));
+        if (fs::create_directory(candidate, ec)) return candidate;
+        if (ec && ec != std::errc::file_exists) break;
+    }
+    return {};
+}
+}  // namespace
+
+bool probeWritableDirectory(const std::string& directory) {
+    std::error_code ec;
+    const fs::path stage = reserveStage(directory, ec);
+    return !stage.empty() && fs::remove(stage, ec);
 }
 
 bool replaceContents(const std::string& path, const uint8_t* data, std::size_t size, std::string& err) {
@@ -32,32 +70,48 @@ bool replaceContents(const std::string& path, const uint8_t* data, std::size_t s
             target = fs::canonical(target, ec);
             if (ec) { err = ec.message(); return false; }
         }
-        if (!ownerWritable(target.string())) { err = "read-only file"; return false; }
-        perms = fs::status(target, ec).permissions();
-    }
-    fs::path tmp = target;
-    tmp += ".tmp";
-    {
-        std::ofstream o(tmp, std::ios::binary | std::ios::trunc);
-        if (!o) { err = "cannot create tmp file"; return false; }
-        // Avant le contenu : un fichier privé ne devient pas lisible le temps de l'écrire.
-        // Sans effet, et sans gravité, là où le système de fichiers n'a pas de droits.
-        if (exists) fs::permissions(tmp, perms, ec);
-        if (size) o.write(reinterpret_cast<const char*>(data), std::streamsize(size));
-        o.flush();   // sans quoi l'erreur d'E/S ne sort qu'à la fermeture, en silence
-        if (!o.good()) {
-            o.close();
-            fs::remove(tmp, ec);
-            err = "tmp write failed (disk full?)";
+        const auto status = fs::status(target, ec);
+        if (ec) { err = ec.message(); return false; }
+        if (!fs::is_regular_file(status)) { err = "not a regular file"; return false; }
+        perms = status.permissions();
+        if ((perms & fs::perms::owner_write) == fs::perms::none) {
+            err = "read-only file";
             return false;
         }
+    }
+
+    const fs::path stage = reserveStage(target.parent_path(), ec);
+    if (stage.empty()) {
+        err = ec ? "cannot create temporary directory (" + ec.message() + ")"
+                 : "cannot reserve temporary directory";
+        return false;
+    }
+    const fs::path tmp = stage / "data";
+    auto cleanup = [&] {
+        std::error_code ignored;
+        fs::remove(tmp, ignored);
+        fs::remove(stage, ignored);
+    };
+
+    std::ofstream o(tmp, std::ios::binary);
+    if (o) {
+        // Avant le contenu : un fichier privé ne devient pas lisible le temps de l'écrire.
+        if (exists) fs::permissions(tmp, perms, ec);
+        if (!ec && size) o.write(reinterpret_cast<const char*>(data), std::streamsize(size));
+        o.close();   // le dernier vidage peut être le premier à signaler une erreur
+    }
+    if (!o || ec) {
+        err = ec ? "cannot preserve file permissions (" + ec.message() + ")"
+                 : "temporary write failed (disk full?)";
+        cleanup();
+        return false;
     }
     // fs::rename et PAS std::rename : le rename C de la CRT Windows échoue quand la
     // destination existe ; celui-ci remplace atomiquement sur les deux OS.
     fs::rename(tmp, target, ec);
+    cleanup();
     if (ec) {
         err = "cannot replace (" + ec.message() + ")";
-        fs::remove(tmp, ec);
         return false;
     }
     return true;

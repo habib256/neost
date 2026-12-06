@@ -4,10 +4,11 @@
 //    se relit pas en entier est mis de côté avant d'être récrit ;
 //  · .msa : un lien symbolique reste un lien, les droits sont gardés, un fichier en lecture
 //    seule n'est pas récrit par une reprise d'état (la .st l'a toujours été) ;
-//  · reprise d'état avec médias : image d'une autre taille refusée (elle laissait un mélange
-//    des deux), secteur en cours de lecture sur une piste réécrite en mémoire gardé.
+//  · reprise d'état avec médias : une image remplacée par une autre taille ou un autre format
+//    est refusée avant écriture ; la lecture en cours sur une piste réécrite est conservée.
 // Chaque cas échoue sans son correctif.
 #include "core/Machine.hpp"
+#include "io/DiskImageCodec.hpp"
 #include "io/StxImage.hpp"
 #include <algorithm>
 #include <cstdio>
@@ -236,6 +237,75 @@ void testAtomicRewrite(Checks& c, const fs::path& dir) {
     }
 }
 
+void testProtectedCompanion(Checks& c, const fs::path& dir) {
+    for (const std::string protection : {"base", "companion", "directory"}) {
+        const auto disk = dir / (protection + ".stx");
+        const auto companion = dir / (protection + ".wd1772");
+        writeFile(disk, stxImage(9));
+        Rig r(disk);
+        Bytes state;
+        c.equal("état sans écriture STX", r.m.saveStateWithMedia(state), true);
+        c.equal("écriture STX persistée", r.writeSector(5, 0x77), 0x80);
+        const Bytes written = readFile(companion);
+        c.equal("compagnon créé", !written.empty(), true);
+
+        const auto protectedFile = protection == "base" ? disk : companion;
+        if (protection == "directory") {
+            fs::rename(companion, dir / "moved.wd1772");
+            fs::create_directory(companion);
+        } else {
+            fs::permissions(protectedFile, fs::perms::owner_write | fs::perms::group_write |
+                            fs::perms::others_write, fs::perm_options::remove);
+        }
+        if (protection == "base") {
+            r.writeSector(6, 0x55);
+            c.equal("écriture en cours de session gardée en mémoire", readFile(companion) == written, true);
+        }
+        c.equal("reprise de l'overlay en mémoire", r.m.loadStateWithMedia(state.data(), state.size()), true);
+        c.equal("ancien secteur visible dans la session", r.readSector(5), 0x11);
+        if (protection == "directory") {
+            c.equal("répertoire au chemin du compagnon conservé", fs::is_directory(companion), true);
+        } else {
+            c.equal("compagnon protégé préservé", readFile(companion) == written, true);
+            r.m.fdc.persistDisk(0);
+            c.equal("persistance explicite respecte la protection", readFile(companion) == written, true);
+            if (fs::exists(protectedFile))
+                fs::permissions(protectedFile, fs::perms::owner_write, fs::perm_options::add);
+            r.m.fdc.persistDisk(0);
+            c.equal("compagnon effacé après remise en écriture", fs::exists(companion), false);
+        }
+    }
+}
+
+void testChangedCompanion(Checks& c, const fs::path& dir) {
+    const auto disk = dir / "external.stx";
+    const auto companion = dir / "external.wd1772";
+    writeFile(disk, stxImage(9));
+    Rig active(disk);
+    Bytes state;
+    c.equal("état sans écriture de la session active", active.m.saveStateWithMedia(state), true);
+    c.equal("écriture de la session active", active.writeSector(5, 0x77), 0x80);
+    const Bytes own = readFile(companion);
+    {
+        Rig other(disk);
+        c.equal("écriture d'une autre session", other.writeSector(6, 0x66), 0x80);
+    }
+    const Bytes external = readFile(companion);
+    c.equal("compagnon modifié par l'autre session", !external.empty() && external != own, true);
+    c.equal("reprise de l'overlay en mémoire", active.m.loadStateWithMedia(state.data(), state.size()), true);
+    c.equal("secteur d'origine dans la session active", active.readSector(5), 0x11);
+    c.equal("compagnon modifié préservé à la reprise", readFile(companion) == external, true);
+    active.m.fdc.persistDisk(0);
+    c.equal("compagnon modifié préservé à la persistance explicite", readFile(companion) == external, true);
+    c.equal("écriture suivante dans la session active", active.writeSector(7, 0x55), 0x80);
+    c.equal("compagnon modifié préservé après l'écriture suivante", readFile(companion) == external, true);
+
+    Rig fresh(disk);
+    c.equal("écriture de l'autre session retrouvée", fresh.readSector(6), 0x66);
+    c.equal("écriture après remontage", fresh.writeSector(7, 0x88), 0x80);
+    c.equal("compagnon mis à jour après remontage", readFile(companion) != external, true);
+}
+
 void testStateSize(Checks& c, const fs::path& dir) {
     writeFile(dir / "s.st", stImage(9));
     Rig r(dir / "s.st");
@@ -251,6 +321,226 @@ void testStateSize(Checks& c, const fs::path& dir) {
     writeFile(dir / "s.st", stImage(9));
     r.mount(dir / "s.st");
     c.equal("même taille : reprise", r.m.loadStateWithMedia(state.data(), state.size()), true);
+}
+
+void testStateMountedFile(Checks& c, const fs::path& dir) {
+    const auto path = dir / "mounted.st";
+    const Bytes original = stImage();
+    writeFile(path, original);
+    Rig r(path);
+    Bytes state;
+    c.equal("état avec image montée", r.m.saveStateWithMedia(state), true);
+    c.equal("secteur modifié par l'invité", r.writeSector(5, 0x77), 0x80);
+    Bytes written = original;
+    std::fill_n(written.begin() + 4 * 512, 512, uint8_t(0x77));
+    c.equal("secteur effectivement persisté", readFile(path) == written, true);
+
+    Bytes replacement = stImage(10);
+    std::fill_n(replacement.begin() + 4 * 512, 512, uint8_t(0xBB));
+    writeFile(path, replacement);
+    c.equal("image montée remplacée : état refusé",
+            r.m.loadStateWithMedia(state.data(), state.size()), false);
+    c.equal("image de remplacement intacte", readFile(path) == replacement, true);
+    c.equal("secteur de la session intact", r.readSector(5), 0x77);
+
+    const Bytes differentFormat = msaImage();
+    writeFile(path, differentFormat);
+    c.equal("conteneur différent de même taille logique : état refusé",
+            r.m.loadStateWithMedia(state.data(), state.size()), false);
+    c.equal("nouveau conteneur intact", readFile(path) == differentFormat, true);
+
+    fs::rename(path, dir / "moved.msa");
+    c.equal("image montée déplacée : état refusé",
+            r.m.loadStateWithMedia(state.data(), state.size()), false);
+    c.equal("image déplacée intacte", readFile(dir / "moved.msa") == differentFormat, true);
+    c.equal("ancien chemin toujours absent", fs::exists(path), false);
+
+    writeFile(path, written);
+    c.equal("image d'origine remise : reprise",
+            r.m.loadStateWithMedia(state.data(), state.size()), true);
+    c.equal("secteur restauré sur l'hôte", readFile(path) == original, true);
+
+    c.equal("nouvelle écriture de l'invité", r.writeSector(5, 0x77), 0x80);
+    writeFile(path, replacement);
+    r.m.fdc.setHostWriteBack(false);
+    c.equal("sans écriture hôte : reprise en mémoire",
+            r.m.loadStateWithMedia(state.data(), state.size()), true);
+    c.equal("sans écriture hôte : image de remplacement intacte", readFile(path) == replacement, true);
+    c.equal("sans écriture hôte : secteur restauré", r.readSector(5), 0);
+}
+
+void testStateHostContents(Checks& c, const fs::path& dir) {
+    for (const bool msa : {false, true}) {
+        const auto path = dir / (msa ? "contents.msa" : "contents.st");
+        const Bytes original = msa ? msaImage() : stImage();
+        writeFile(path, original);
+        Rig r(path);
+        Bytes state;
+        c.equal("état avec image d'origine", r.m.saveStateWithMedia(state), true);
+        c.equal("écriture persistée", r.writeSector(5, 0x77), 0x80);
+        const Bytes persisted = readFile(path);
+        Bytes replacement = original;
+        const auto first = replacement.begin() + 4 * 512 + (msa ? 12 : 0);
+        std::fill_n(first, 512, uint8_t(0xBB));
+        writeFile(path, replacement);
+        c.equal("autre contenu de même format et taille logique : état refusé",
+                r.m.loadStateWithMedia(state.data(), state.size()), false);
+        c.equal("contenu de remplacement intact", readFile(path) == replacement, true);
+        c.equal("contenu de la session intact", r.readSector(5), 0x77);
+
+        writeFile(path, persisted);
+        r.m.fdc.setHostWriteBack(false);
+        c.equal("écriture en mémoire seule", r.writeSector(5, 0x44), 0x80);
+        c.equal("dernière écriture persistée intacte", readFile(path) == persisted, true);
+        r.m.fdc.setHostWriteBack(true);
+        c.equal("reprise après réactivation des écritures",
+                r.m.loadStateWithMedia(state.data(), state.size()), true);
+        Rig fresh(path);
+        c.equal("secteur d'origine persisté", fresh.readSector(5), 0);
+
+        c.equal("nouvelle écriture de l'invité", r.writeSector(5, 0x77), 0x80);
+        writeFile(path, original);
+        c.equal("fichier déjà revenu au contenu de l'état",
+                r.m.loadStateWithMedia(state.data(), state.size()), true);
+        c.equal("conteneur d'origine intact", readFile(path) == original, true);
+        c.equal("secteur de la session restauré", r.readSector(5), 0);
+    }
+}
+
+void testStateWriteBackRange(Checks& c, const fs::path& dir) {
+    const auto path = dir / "write-back-range.st";
+    const Bytes original = stImage();
+    writeFile(path, original);
+    Rig r(path);
+    Bytes state;
+    c.equal("état avant divergence entre invité et hôte", r.m.saveStateWithMedia(state), true);
+    c.equal("écriture persistée au secteur 5", r.writeSector(5, 0x77), 0x80);
+    Bytes persisted = original;
+    std::fill_n(persisted.begin() + 4 * 512, 512, uint8_t(0x77));
+    c.equal("secteur 5 différent de l'état sur l'hôte", readFile(path) == persisted, true);
+
+    r.m.fdc.setHostWriteBack(false);
+    c.equal("secteur 5 rétabli en mémoire seule", r.writeSector(5, 0), 0x80);
+    c.equal("secteur 7 modifié en mémoire seule", r.writeSector(7, 0x44), 0x80);
+    c.equal("fichier inchangé sans persistance", readFile(path) == persisted, true);
+    r.m.fdc.setHostWriteBack(true);
+
+    c.equal("reprise après divergence sur deux secteurs distincts",
+            r.m.loadStateWithMedia(state.data(), state.size()), true);
+    c.equal("secteur 7 restauré en mémoire", r.readSector(7), 0);
+    c.equal("secteur 5 restauré sur l'hôte", readFile(path) == original, true);
+
+    c.equal("nouvelle écriture persistée au secteur 5", r.writeSector(5, 0x77), 0x80);
+    r.m.fdc.setHostWriteBack(false);
+    c.equal("image invitée déjà identique à l'état", r.writeSector(5, 0), 0x80);
+    c.equal("image hôte encore différente", readFile(path) == persisted, true);
+    r.m.fdc.setHostWriteBack(true);
+    c.equal("reprise avec image invitée déjà identique à l'état",
+            r.m.loadStateWithMedia(state.data(), state.size()), true);
+    c.equal("secteur 5 restauré même sans changement en mémoire", readFile(path) == original, true);
+}
+
+void testStateSharedFile(Checks& c, const fs::path& dir) {
+    for (const bool stx : {false, true}) {
+        const auto left = dir / (stx ? "left.stx" : "left.st");
+        const auto right = dir / (stx ? "right.stx" : "right.st");
+        const auto writtenPath = stx ? dir / "left.wd1772" : left;
+        const auto aliasPath = stx ? dir / "right.wd1772" : right;
+        const auto backup = dir / "right-original.st";
+        const Bytes original = stx ? stxImage(9) : stImage();
+        writeFile(left, original);
+        writeFile(right, original);
+        Rig r(left);
+        c.equal("montage des deux images distinctes", r.m.fdc.loadImage(right.string(), 1), true);
+        Bytes state;
+        c.equal("état avec deux lecteurs", r.m.saveStateWithMedia(state), true);
+        const auto media = r.m.fdc.copyMedia(0);
+        c.equal("écriture sur le lecteur A", r.writeSector(5, 0x77), 0x80);
+        const Bytes written = readFile(writtenPath);
+        c.equal("écriture reçue par l'hôte", !written.empty() && written != original, true);
+
+        if (!stx) fs::rename(aliasPath, backup);
+        std::error_code ec;
+        fs::create_hard_link(writtenPath, aliasPath, ec);
+        if (ec == std::errc::operation_not_supported) {
+            std::fprintf(stderr, "[media-writeback] hard link unavailable: %s\n", ec.message().c_str());
+            continue;
+        }
+        c.equal("deux chemins pour un fichier", !ec && fs::equivalent(writtenPath, aliasPath), true);
+        if (ec) continue;
+
+        c.equal("reprise avec fichier partagé refusée",
+                r.m.loadStateWithMedia(state.data(), state.size()), false);
+        c.equal("reprise isolée avec fichier partagé refusée", r.m.fdc.restoreMedia(0, *media), false);
+        c.equal("fichier partagé intact", readFile(writtenPath) == written, true);
+        c.equal("second chemin intact", readFile(aliasPath) == written, true);
+        c.equal("écriture encore présente dans la session", r.readSector(5), 0x77);
+        c.equal("lecteur B toujours monté", r.m.fdc.mountedPath(1) == right.string(), true);
+
+        fs::remove(aliasPath);
+        if (!stx) fs::rename(backup, aliasPath);
+        c.equal("reprise avec chemins de nouveau distincts",
+                r.m.loadStateWithMedia(state.data(), state.size()), true);
+        c.equal("secteur d'origine restauré", r.readSector(5), stx ? 0x11 : 0);
+    }
+}
+
+void testStateCompanionAliasedToImage(Checks& c, const fs::path& dir) {
+    const auto stx = dir / "cross.stx";
+    const auto companion = dir / "cross.wd1772";
+    const auto raw = dir / "cross.st";
+    writeFile(stx, stxImage(9));
+    writeFile(raw, stImage());
+    Rig r(stx);
+    c.equal("montage de l'image brute en B", r.m.fdc.loadImage(raw.string(), 1), true);
+    Bytes state;
+    c.equal("état avec les deux médias indépendants", r.m.saveStateWithMedia(state), true);
+    c.equal("écriture sur le lecteur STX", r.writeSector(5, 0x77), 0x80);
+    const Bytes written = readFile(companion);
+    c.equal("compagnon créé sur l'hôte", !written.empty(), true);
+
+    fs::rename(raw, dir / "cross-original.st");
+    std::error_code ec;
+    fs::create_hard_link(companion, raw, ec);
+    if (ec == std::errc::operation_not_supported) return;
+    c.equal("image brute et compagnon désormais aliasés", !ec, true);
+    if (ec) return;
+    c.equal("reprise avec alias croisé refusée", r.m.loadStateWithMedia(state.data(), state.size()), false);
+    c.equal("compagnon préservé", readFile(companion) == written, true);
+    c.equal("écriture toujours visible dans la session", r.readSector(5), 0x77);
+}
+
+void testStateRecreateGeometry(Checks& c, const fs::path& dir) {
+    for (const bool msa : {false, true}) {
+        const auto path = dir / (msa ? "recreate.msa" : "recreate.dim");
+        Bytes image;
+        if (msa) {
+            image = msaImage();
+            image[12 + 0x1A] = 1;    // Le BPB demande 160 pistes sur une face.
+        } else {
+            image.resize(32 + 86 * 17 * 512);  // Format valide, sans BPB exploitable.
+            image[0] = image[1] = 0x42;
+            image[0x08] = 17;
+            image[0x0C] = 85;
+        }
+        image.back() = 0xA5;
+        Bytes expected;
+        c.equal("conteneur d'origine décodable", diskimg::decodeContainer(image, expected), true);
+        writeFile(path, image);
+        Rig source;
+        c.equal("image d'origine montée", source.m.loadDisk(path.string()), true);
+        Bytes state;
+        c.equal("état sauvegardé", source.m.saveStateWithMedia(state), true);
+        fs::rename(path, dir / (msa ? "original.msa" : "original.dim"));
+
+        Rig fresh;
+        c.equal("reprise dans une nouvelle session",
+                fresh.m.loadStateWithMedia(state.data(), state.size(), true), true);
+        c.equal("image recréée montée", fresh.m.fdc.mountedPath() == path.string(), true);
+        Bytes decoded;
+        c.equal("conteneur recréé décodable", diskimg::decodeContainer(readFile(path), decoded), true);
+        c.equal("secteurs recréés à l'octet près", decoded == expected, true);
+    }
 }
 
 // Piste 0 formatée en secteurs 10 à 18 : une .st ne sait pas la garder, elle vit en mémoire.
@@ -294,7 +584,15 @@ int testMediaWriteback() {
     if (tmp.path.empty()) { std::fprintf(stderr, "[media-writeback] FAIL temporary directory\n"); return 1; }
     testCompanion(c, tmp.path);
     testAtomicRewrite(c, tmp.path);
+    testProtectedCompanion(c, tmp.path);
+    testChangedCompanion(c, tmp.path);
     testStateSize(c, tmp.path);
+    testStateMountedFile(c, tmp.path);
+    testStateHostContents(c, tmp.path);
+    testStateWriteBackRange(c, tmp.path);
+    testStateSharedFile(c, tmp.path);
+    testStateCompanionAliasedToImage(c, tmp.path);
+    testStateRecreateGeometry(c, tmp.path);
     testWrittenTrackState(c, tmp.path);
     std::printf("[media-writeback] %d checks, %d FAIL\n", c.count, c.failures);
     return c.failures;

@@ -1,46 +1,51 @@
 # Community 97
 
-> 20 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.prepare()** (4 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.data()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.ack()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.advance()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.start()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.irq()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.address()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **Rig** (26 connections) — `tests/fdc_live_media_logic.cpp`
+- **.reg()** (6 connections) — `tests/fdc_live_media_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_live_media_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_live_media_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_live_media_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/fdc_live_media_logic.cpp`
+- **.select()** (3 connections) — `tests/fdc_live_media_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_live_media_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_live_media_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_live_media_logic.cpp`
+- **.pending()** (2 connections) — `tests/fdc_live_media_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_live_media_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_live_media_logic.cpp`
 - **Bus** (1 connections)
 - **Fdc** (1 connections)
 - **Mfp** (1 connections)
 - **Scheduler** (1 connections)
 - **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **fdc** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **live** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **mfp** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **psg** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **sched** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **bus** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **live** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **pulses** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_live_media_logic.cpp`
 
 ## Relationships
 
-- [Community 80](Community_80.md) (5 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 98](Community_98.md) (5 shared connections)
+- [Community 142](Community_142.md) (5 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_write_destination_logic.cpp`
+- `tests/fdc_live_media_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 35 (76%)
+- INFERRED: 11 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

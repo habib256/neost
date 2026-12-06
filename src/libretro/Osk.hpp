@@ -74,6 +74,9 @@ void oskReset(const std::string& tosPath);
 // Remise sous tension : l'IKBD a tout oublié, le clavier virtuel aussi (sans événement).
 void oskForgetHeld();
 
+// Une touche tenue par le pointeur, la manette ou un modificateur collant.
+bool oskKeyHeld(uint8_t scancode);
+
 // --- Par trame ----------------------------------------------------------------------
 struct OskFilter {
     uint32_t pad = 0;          // boutons du joueur 1 laissés au jeu

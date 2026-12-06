@@ -112,7 +112,7 @@ bool Rewind::stepBack(Machine& m, std::string* why) {
     if (!m.fdc.restoreMediaPair(target.disk[0].get(), target.disk[1].get(), [&] {
             return m.loadState(target.state.data(), target.state.size());
         }))
-        return fail(m.lastStateError().empty() ? "Floppy image is gone"
+        return fail(m.lastStateError().empty() ? "Floppy image is unavailable or incompatible"
                     : m.lastLoadReset() ? "State refused; the machine was reset" : "State refused");
     if (skipLast) ring_.pop_back();
     since_ = 0;

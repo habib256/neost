@@ -1,15 +1,10 @@
 # Community 106
 
-> 49 nodes
+> 44 nodes
 
 ## Key Concepts
 
 - **StePads** (56 connections) — `src/io/StePads.hpp`
-- **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
-- **.sel()** (4 connections) — `src/io/StePads.hpp`
-- **.readDirections()** (3 connections) — `src/io/StePads.hpp`
-- **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
-- **.stickData()** (2 connections) — `src/io/StePads.hpp`
 - **.noteLowByteRead()** (1 connections) — `src/io/StePads.hpp`
 - **.readLightpen()** (1 connections) — `src/io/StePads.hpp`
 - **.resetSelect()** (1 connections) — `src/io/StePads.hpp`
@@ -29,18 +24,23 @@
 - **JAG_0** (1 connections) — `src/io/StePads.hpp`
 - **JAG_1** (1 connections) — `src/io/StePads.hpp`
 - **JAG_2** (1 connections) — `src/io/StePads.hpp`
-- *... and 24 more nodes in this community*
+- **JAG_3** (1 connections) — `src/io/StePads.hpp`
+- **JAG_4** (1 connections) — `src/io/StePads.hpp`
+- **JAG_5** (1 connections) — `src/io/StePads.hpp`
+- **JAG_6** (1 connections) — `src/io/StePads.hpp`
+- **JAG_7** (1 connections) — `src/io/StePads.hpp`
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 508](Community_508.md) (2 shared connections)
-- [Community 713](Community_713.md) (2 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 415](Community_415.md) (5 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
+- [Community 526](Community_526.md) (1 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 56 (90%)
-- INFERRED: 6 (10%)
+- EXTRACTED: 52 (93%)
+- INFERRED: 4 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

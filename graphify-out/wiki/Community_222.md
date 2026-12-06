@@ -1,28 +1,53 @@
 # Community 222
 
-> 7 nodes
+> 52 nodes
 
 ## Key Concepts
 
-- **CPpmd7_Context_** (7 connections) — `extern/lzma/Ppmd7.h`
-- **CPpmd7_Context_Ref** (1 connections)
-- **NumStats** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Suffix** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Union2** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Union4** (1 connections) — `extern/lzma/Ppmd7.h`
-- **UInt16** (1 connections)
+- **HeatColumnCache** (22 connections) — `src/gui/HeatMapWindowState.hpp`
+- **ColumnImage** (21 connections) — `src/core/HeatMapView.hpp`
+- **HeatViewKey** (18 connections) — `src/gui/HeatMapWindowState.hpp`
+- **HeatCell** (10 connections) — `src/core/HeatMapView.hpp`
+- **vector** (2 connections)
+- **.operator==()** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **cells** (1 connections) — `src/core/HeatMapView.hpp`
+- **column** (1 connections) — `src/core/HeatMapView.hpp`
+- **dirty0** (1 connections) — `src/core/HeatMapView.hpp`
+- **dirty1** (1 connections) — `src/core/HeatMapView.hpp`
+- **h** (1 connections) — `src/core/HeatMapView.hpp`
+- **pooledX** (1 connections) — `src/core/HeatMapView.hpp`
+- **pooledY** (1 connections) — `src/core/HeatMapView.hpp`
+- **px** (1 connections) — `src/core/HeatMapView.hpp`
+- **w** (1 connections) — `src/core/HeatMapView.hpp`
+- **x0** (1 connections) — `src/core/HeatMapView.hpp`
+- **x1** (1 connections) — `src/core/HeatMapView.hpp`
+- **y0** (1 connections) — `src/core/HeatMapView.hpp`
+- **y1** (1 connections) — `src/core/HeatMapView.hpp`
+- **bg** (1 connections) — `src/core/HeatMapView.hpp`
+- **flags** (1 connections) — `src/core/HeatMapView.hpp`
+- **k** (1 connections) — `src/core/HeatMapView.hpp`
+- **gh** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **glowH** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **glowPx** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 305](Community_305.md) (1 shared connections)
+- [Community 4](Community_4.md) (6 shared connections)
+- [Community 114](Community_114.md) (4 shared connections)
+- [Community 141](Community_141.md) (3 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
+- [Community 60](Community_60.md) (2 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/Ppmd7.h`
+- `src/core/HeatMapView.hpp`
+- `src/gui/HeatMapWindowState.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 69 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,10 +1,9 @@
 # Community 300
 
-> 41 nodes
+> 39 nodes
 
 ## Key Concepts
 
-- **MidiEndpoint.hpp** (25 connections) — `src/audio/MidiEndpoint.hpp`
 - **Endpoint** (18 connections) — `src/audio/MidiEndpoint.hpp`
 - **OpenEndpoint** (15 connections) — `src/audio/MidiEndpoint.hpp`
 - **testMidiHomonymes()** (11 connections) — `tests/selftest_logic.cpp`
@@ -17,47 +16,45 @@
 - **enumerate()** (6 connections) — `src/audio/MidiAlsa.hpp`
 - **alsaUid()** (6 connections) — `src/audio/MidiEndpoint.hpp`
 - **displayLabel()** (6 connections) — `src/audio/MidiEndpoint.hpp`
+- **learnUids()** (6 connections) — `src/audio/MidiEndpoint.hpp`
 - **string** (6 connections)
 - **alsaBusAddress()** (5 connections) — `src/audio/MidiEndpoint.hpp`
-- **learnUids()** (5 connections) — `src/audio/MidiEndpoint.hpp`
 - **sameEndpoint()** (5 connections) — `src/audio/MidiEndpoint.hpp`
 - **vector** (5 connections)
-- **MidiOutHost::openEndpoints()** (4 connections) — `src/audio/MidiOutHost.cpp`
 - **endpoints()** (4 connections) — `src/audio/MidiAlsa.hpp`
 - **cardLongname()** (3 connections) — `src/audio/MidiAlsa.hpp`
 - **vector** (2 connections)
 - **size_t** (2 connections)
 - **uintptr_t** (2 connections)
 - **string** (1 connections)
-- *... and 16 more nodes in this community*
+- **snd_seq_t** (1 connections)
+- **client** (1 connections) — `src/audio/MidiAlsa.hpp`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 4](Community_4.md) (8 shared connections)
-- [Community 42](Community_42.md) (5 shared connections)
-- [Community 423](Community_423.md) (5 shared connections)
-- [Community 41](Community_41.md) (5 shared connections)
-- [Community 126](Community_126.md) (3 shared connections)
-- [Community 619](Community_619.md) (3 shared connections)
+- [Community 129](Community_129.md) (16 shared connections)
+- [Community 46](Community_46.md) (4 shared connections)
+- [Community 101](Community_101.md) (3 shared connections)
+- [Community 330](Community_330.md) (3 shared connections)
 - [Community 11](Community_11.md) (2 shared connections)
 - [Community 220](Community_220.md) (2 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 229](Community_229.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 416](Community_416.md) (1 shared connections)
+- [Community 126](Community_126.md) (2 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 140](Community_140.md) (1 shared connections)
+- [Community 122](Community_122.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/EXTENSIONS.md`
 - `src/audio/MidiAlsa.hpp`
 - `src/audio/MidiEndpoint.hpp`
-- `src/audio/MidiOutHost.cpp`
 - `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 100 (86%)
-- INFERRED: 16 (14%)
+- EXTRACTED: 83 (83%)
+- INFERRED: 17 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

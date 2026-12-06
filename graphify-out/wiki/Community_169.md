@@ -1,49 +1,50 @@
 # Community 169
 
-> 19 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **main_android.cpp** (55 connections) — `src/android/main_android.cpp`
-- **compile()** (4 connections) — `src/android/main_android.cpp`
-- **stScancodeForSdl()** (4 connections) — `src/android/main_android.cpp`
-- **drawScreen()** (3 connections) — `src/android/main_android.cpp`
-- **initGl()** (3 connections) — `src/android/main_android.cpp`
-- **positionalForSdl()** (3 connections) — `src/android/main_android.cpp`
-- **audioCallback()** (2 connections) — `src/android/main_android.cpp`
-- **displaySize()** (2 connections) — `src/android/main_android.cpp`
-- **openAudio()** (2 connections) — `src/android/main_android.cpp`
-- **uploadFrame()** (2 connections) — `src/android/main_android.cpp`
-- **SDL_Keysym** (1 connections)
-- **SDL_Scancode** (1 connections)
-- **GLenum** (1 connections)
-- **GLuint** (1 connections)
-- **Uint8** (1 connections)
-- **imgui_impl_opengl3** (1 connections)
-- **imgui_impl_sdl2** (1 connections)
-- **sdl** (1 connections)
-- **sdl_opengles2** (1 connections)
+- **.closeFileHandle()** (12 connections) — `src/io/GemdosHd.hpp`
+- **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
+- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
+- **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
+- **.replaceForcedTarget()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.unforceFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
+- **time_t** (3 connections)
+- **.closeInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.createInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.forgetInfHandles()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.gemChDir()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.jokerTaken()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.setAutoStart()** (2 connections) — `src/io/GemdosHd.hpp`
+- **dateTime2Tos()** (2 connections) — `src/io/GemdosHd.cpp`
+- **errno2gemdos()** (2 connections) — `src/io/GemdosHd.cpp`
+- **clockProvider_** (2 connections) — `src/io/GemdosHd.hpp`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 228](Community_228.md) (24 shared connections)
-- [Community 4](Community_4.md) (8 shared connections)
-- [Community 452](Community_452.md) (4 shared connections)
-- [Community 116](Community_116.md) (4 shared connections)
-- [Community 508](Community_508.md) (2 shared connections)
-- [Community 412](Community_412.md) (2 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
+- [Community 17](Community_17.md) (13 shared connections)
+- [Community 203](Community_203.md) (10 shared connections)
+- [Community 47](Community_47.md) (4 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 480](Community_480.md) (1 shared connections)
 - [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/main_android.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 68 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 36 (71%)
+- INFERRED: 15 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

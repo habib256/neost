@@ -34,9 +34,10 @@ bool Ncr5380::mount(const std::string& path, int target) {
 }
 
 bool Ncr5380::mountCdRom(int id, const std::string& iso) {
-    if (id < 0 || id >= kInitiatorId || !disks_.unmountTarget(id)) return false;
+    if (id < 0 || id >= kInitiatorId) return false;
+    const auto retire = [&] { return disks_.unmountTarget(id); };
+    if (iso.empty() ? !retire() : !cd_.insert(iso, retire)) return false;
     if (iso.empty()) cd_.eject(true);
-    else if (!cd_.insert(iso)) return false;
     cdId_ = int8_t(id);
     cd_.powerOn();
     resetChip();
@@ -53,9 +54,17 @@ bool Ncr5380::unmountCdRom() {
 
 bool Ncr5380::changeCdRom(const std::string& iso, bool force) {
     if (cdId_ < 0) return false;
-    if (iso.empty()) return cd_.eject(force);
     if (cd_.hasImage() && cd_.removalPrevented() && !force) return false;
-    return cd_.insert(iso);
+    if (iso.empty() && !cd_.hasImage()) return force || !cd_.removalPrevented();
+    if (iso.empty() ? !cd_.eject(force) : !cd_.insert(iso)) return false;
+    if (isCd() && inDataPhase()) {
+        cd_.interruptMediaTransfer();
+        // Un ACK tenu appartenait à la phase de données. Sa retombée ne doit
+        // pas acquitter le statut que la cible vient de poser.
+        acknowledged_ = false;
+        changePhase(Phase::Status);
+    }
+    return true;
 }
 
 bool Ncr5380::unmount(int target) {
@@ -89,7 +98,7 @@ bool Ncr5380::phaseMatch() const {
 // en mode DMA initiateur, y compris quand le mode est activé après le CDB.
 void Ncr5380::checkPhaseInterrupt() {
     if ((mode_ & (kModeDma | kModeTarget)) == kModeDma && phase_ != Phase::Free &&
-        !acknowledged_ && !phaseMatch())
+        !(icr_ & kIcrAck) && !phaseMatch())
         irq_ = true;
 }
 
@@ -273,7 +282,7 @@ uint8_t Ncr5380::readReg(unsigned reg) {
     case 4: {
         uint8_t status = (icr_ & kIcrRst) | ((icr_ & kIcrSel) ? 0x02 : 0) |
                          ((icr_ & kIcrBsy) || arbitration_ || selecting_ ? 0x40 : 0);
-        if (phase_ != Phase::Free) status |= uint8_t(0x40 | (!acknowledged_ ? 0x20 : 0) | (uint8_t(phase_) << 2));
+        if (phase_ != Phase::Free) status |= uint8_t(0x40 | (!(icr_ & kIcrAck) ? 0x20 : 0) | (uint8_t(phase_) << 2));
         return status;
     }
     case 5:
@@ -319,9 +328,14 @@ void Ncr5380::writeReg(unsigned reg, uint8_t value) {
         if (!(previous & kIcrAck) && (icr_ & kIcrAck) && phase_ != Phase::Free) {
             input_ = data();
             acknowledged_ = true;
-        } else if ((previous & kIcrAck) && !(icr_ & kIcrAck) && acknowledged_) {
-            acknowledged_ = false;
-            transferByte(input_);
+        } else if ((previous & kIcrAck) && !(icr_ & kIcrAck)) {
+            if (acknowledged_) {
+                acknowledged_ = false;
+                transferByte(input_);
+            } else {
+                // Une éjection hôte a pu terminer la phase pendant qu'ACK était haut.
+                checkPhaseInterrupt();
+            }
         }
         break;
     }

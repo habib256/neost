@@ -1,45 +1,37 @@
 # Community 496
 
-> 10 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **kHblOff()** (8 connections) — `src/core/Machine.cpp`
-- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Shifter::wakestate()** (4 connections) — `src/core/VideoGlue.cpp`
-- **Audit de cartographie Hatari ↔ NeoST — tables du 2026-07-08 (archive)** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **docs/HATARI_DIVERGENCES.md** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Commentaires code (signalés au passage)** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **DEV.md** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **CHANGELOG.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **docs/CYCLE_ACCURACY.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **TODO.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **FdcSound** (13 connections) — `src/io/Fdc.hpp`
+- **.onEvent()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **Index** (1 connections) — `src/io/Fdc.hpp`
+- **MotorOff** (1 connections) — `src/io/Fdc.hpp`
+- **MotorOn** (1 connections) — `src/io/Fdc.hpp`
+- **Seek** (1 connections) — `src/io/Fdc.hpp`
+- **Step** (1 connections) — `src/io/Fdc.hpp`
 
 ## Relationships
 
-- [Community 117](Community_117.md) (2 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 508](Community_508.md) (1 shared connections)
-- [Community 161](Community_161.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 275](Community_275.md) (1 shared connections)
-- [Community 485](Community_485.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 147](Community_147.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 122](Community_122.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 372](Community_372.md) (1 shared connections)
+- [Community 158](Community_158.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `src/core/Machine.cpp`
-- `src/core/VideoGlue.cpp`
+- `src/audio/DriveSoundMix.hpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (74%)
-- INFERRED: 6 (26%)
+- EXTRACTED: 13 (87%)
+- INFERRED: 2 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

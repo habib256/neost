@@ -1,56 +1,43 @@
 # Community 176
 
-> 27 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **fdc_mount_guard_logic.cpp** (32 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **Checks** (12 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **stxOverlayStateCases()** (12 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **testFdcMountGuards()** (10 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **writeFile()** (10 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **path** (10 connections)
-- **refusedSwapCases()** (8 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **sameFileCases()** (8 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **acsiStateCases()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **dimCases()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **dimUsedCases()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **stImage()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **stxReadOnlyCase()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **TempDir** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **stxImage()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **bareMachine()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **readFile()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **vector** (4 connections)
-- **noDiskCases()** (3 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.~TempDir()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **path** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.TempDir()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **unique_ptr** (1 connections)
-- **count** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- *... and 2 more nodes in this community*
+- **stx_raw_track_overlay_logic.cpp** (22 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **testStxRawTrackOverlay()** (9 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **Checks** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **checkDump()** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **writeImage()** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **vector** (5 connections)
+- **dumpTrack()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **put16()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **put32()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **writeSector()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **checksum()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.equal()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **main()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **path** (1 connections)
+- **count** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **failures** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (9 shared connections)
-- [Community 95](Community_95.md) (4 shared connections)
-- [Community 116](Community_116.md) (4 shared connections)
-- [Community 41](Community_41.md) (3 shared connections)
-- [Community 283](Community_283.md) (1 shared connections)
-- [Community 201](Community_201.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
-- [Community 138](Community_138.md) (1 shared connections)
+- [Community 115](Community_115.md) (4 shared connections)
+- [Community 223](Community_223.md) (4 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
+- [Community 228](Community_228.md) (3 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_mount_guard_logic.cpp`
+- `tests/stx_raw_track_overlay_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 93 (97%)
-- INFERRED: 3 (3%)
+- EXTRACTED: 47 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

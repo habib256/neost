@@ -1,66 +1,61 @@
 # Community 8
 
-> 45 nodes
+> 57 nodes
 
 ## Key Concepts
 
-- **run_tt_serial.py** (17 connections) — `tools/run_tt_serial.py`
-- **run_tt_lan.py** (15 connections) — `tools/run_tt_lan.py`
-- **socket** (15 connections)
-- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
-- **run_closure_intro_guard.py** (13 connections) — `tools/run_closure_intro_guard.py`
-- **modem_check()** (10 connections) — `tools/run_tt_serial.py`
-- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
-- **main()** (9 connections) — `tools/run_closure_intro_guard.py`
-- **main()** (9 connections) — `tools/run_nat_sting.py`
-- **threading** (9 connections)
-- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
-- **main()** (8 connections) — `tools/run_tt_lan.py`
-- **write_boot_rom()** (8 connections) — `tools/run_tt_probes.py`
-- **build_floppy()** (7 connections) — `tools/make_sting_test.py`
-- **main()** (7 connections) — `tools/run_tt_serial.py`
-- **build_prg()** (6 connections) — `tools/make_sting_test.py`
-- **build_code()** (5 connections) — `tools/make_sting_test.py`
-- **main()** (5 connections) — `tools/make_sting_test.py`
-- **handle()** (5 connections) — `tools/net_gateway80.py`
-- **features()** (5 connections) — `tools/run_closure_intro_guard.py`
-- **net_gateway80.py** (5 connections) — `tools/net_gateway80.py`
-- **ports()** (4 connections) — `tools/run_tt_lan.py`
-- **free_port()** (3 connections) — `tools/run_tt_serial.py`
-- **net_localdns.py** (3 connections) — `tools/net_localdns.py`
-- **alloc()** (2 connections) — `tools/make_sting_test.py`
-- *... and 20 more nodes in this community*
+- **run_falcon_state.py** (24 connections) — `tools/run_falcon_state.py`
+- **make_hd_image.py** (23 connections) — `tools/make_hd_image.py`
+- **run_falcon_ide.py** (23 connections) — `tools/run_falcon_ide.py`
+- **run_falcon_scsi.py** (22 connections) — `tools/run_falcon_scsi.py`
+- **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
+- **root_sector()** (11 connections) — `tools/make_hd_image.py`
+- **main()** (10 connections) — `tools/run_falcon_ide.py`
+- **scenarios()** (10 connections) — `tools/run_falcon_state.py`
+- **main()** (9 connections) — `tools/make_hd_image.py`
+- **fat16_volume()** (9 connections) — `tools/run_falcon_ide.py`
+- **main()** (9 connections) — `tools/run_falcon_scsi.py`
+- **part_type()** (8 connections) — `tools/make_hd_image.py`
+- **ide_disk()** (8 connections) — `tools/run_falcon_ide.py`
+- **scsi_disk()** (7 connections) — `tools/run_falcon_scsi.py`
+- **probe_donor()** (6 connections) — `tools/make_hd_image.py`
+- **run()** (6 connections) — `tools/make_hd_image.py`
+- **main()** (6 connections) — `tools/run_tt_scsi.py`
+- **native_boot()** (6 connections) — `tools/run_tt_scsi.py`
+- **probed()** (5 connections) — `tools/run_falcon_ide.py`
+- **judge()** (5 connections) — `tools/run_falcon_state.py`
+- **main()** (5 connections) — `tools/run_falcon_state.py`
+- **find_donor()** (4 connections) — `tools/make_hd_image.py`
+- **run_batched()** (4 connections) — `tools/make_hd_image.py`
+- **word_sum()** (4 connections) — `tools/make_hd_image.py`
+- **swap_pairs()** (4 connections) — `tools/run_falcon_ide.py`
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [Community 18](Community_18.md) (17 shared connections)
-- [Community 26](Community_26.md) (14 shared connections)
-- [Community 204](Community_204.md) (12 shared connections)
-- [Community 3](Community_3.md) (10 shared connections)
-- [Community 102](Community_102.md) (6 shared connections)
-- [Community 100](Community_100.md) (6 shared connections)
-- [Community 253](Community_253.md) (4 shared connections)
-- [Community 273](Community_273.md) (2 shared connections)
-- [Community 459](Community_459.md) (2 shared connections)
-- [Community 151](Community_151.md) (2 shared connections)
-- [Community 30](Community_30.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
+- [Community 18](Community_18.md) (32 shared connections)
+- [Community 3](Community_3.md) (12 shared connections)
+- [Community 247](Community_247.md) (11 shared connections)
+- [Community 204](Community_204.md) (9 shared connections)
+- [Community 96](Community_96.md) (5 shared connections)
+- [Community 359](Community_359.md) (5 shared connections)
+- [Community 26](Community_26.md) (3 shared connections)
+- [Community 151](Community_151.md) (3 shared connections)
+- [Community 70](Community_70.md) (2 shared connections)
+- [Community 149](Community_149.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/make_sting_test.py`
-- `tools/net_gateway80.py`
-- `tools/net_localdns.py`
-- `tools/run_closure_intro_guard.py`
-- `tools/run_nat_sting.py`
-- `tools/run_tt_lan.py`
-- `tools/run_tt_probes.py`
-- `tools/run_tt_serial.py`
+- `tools/make_hd_image.py`
+- `tools/run_falcon_ide.py`
+- `tools/run_falcon_scsi.py`
+- `tools/run_falcon_state.py`
+- `tools/run_tt_scsi.py`
 
 ## Audit Trail
 
-- EXTRACTED: 147 (96%)
-- INFERRED: 6 (4%)
+- EXTRACTED: 191 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -2089,6 +2089,12 @@ montage sont suivis, même modèle de confiance qu'Hatari (2026-07-12).
 Tranchés par le vrai TOS exécuté (banc `tools/run_gemdos_ab.py`, TOS 1.04, 2.06, EmuTOS) et
 [C] EmuTOS `proc.c @ 5679730f` ; Hatari [D] `gemdos.c`.
 
+- **Gros fichiers hôtes** · contrat de la redirection · 2026-12-06 —
+  [D] Hatari `src/gemdos.c:2392-2404,2581-2637 @ 36a8acf0` tronque le reste d'un fichier
+  dans `Fread` et laisse `Fseek` placer dans D0 une position qui dépasse un résultat
+  signé sur 32 bits. NeoST compare les longueurs avant conversion et refuse par `ERANGE`
+  un déplacement dont la position ne peut pas être représentée. Le test porte sur le
+  dossier hôte redirigé.
 - **Détection des lecteurs d'un dossier hôte** · convention de montage · 2026-11-23 —
   NeoST réserve le montage multilettres aux sous-dossiers C..Z. Un fichier
   ordinaire d'une lettre fait partie d'un lecteur simple, comme un dossier à

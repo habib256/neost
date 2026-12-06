@@ -1,6 +1,6 @@
 # Community 204
 
-> 140 nodes
+> 147 nodes
 
 ## Key Concepts
 
@@ -28,22 +28,21 @@
 - **iso_image()** (12 connections) — `tools/run_cdrom.py`
 - **program()** (12 connections) — `tools/run_falcon040.py`
 - **program()** (12 connections) — `tools/run_tt_serial.py`
-- **build_clock()** (11 connections) — `tools/run_hwtst_loop.py`
-- *... and 115 more nodes in this community*
+- **run_hwtst_loop.py** (12 connections) — `tools/run_hwtst_loop.py`
+- *... and 122 more nodes in this community*
 
 ## Relationships
 
-- [Community 151](Community_151.md) (20 shared connections)
-- [Community 3](Community_3.md) (14 shared connections)
-- [Community 8](Community_8.md) (12 shared connections)
-- [Community 26](Community_26.md) (11 shared connections)
+- [Community 18](Community_18.md) (26 shared connections)
+- [Community 151](Community_151.md) (19 shared connections)
+- [Community 3](Community_3.md) (15 shared connections)
 - [Community 247](Community_247.md) (10 shared connections)
-- [Community 18](Community_18.md) (10 shared connections)
-- [Community 127](Community_127.md) (9 shared connections)
-- [Community 100](Community_100.md) (3 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
+- [Community 8](Community_8.md) (9 shared connections)
+- [Community 224](Community_224.md) (8 shared connections)
+- [Community 359](Community_359.md) (4 shared connections)
+- [Community 96](Community_96.md) (2 shared connections)
+- [Community 632](Community_632.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
@@ -64,8 +63,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 303 (73%)
-- INFERRED: 113 (27%)
+- EXTRACTED: 320 (74%)
+- INFERRED: 113 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

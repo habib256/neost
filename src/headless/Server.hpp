@@ -18,6 +18,8 @@ namespace neost::server {
 
 struct Options {
     std::function<bool(int, const std::string&)> mountFloppy;
+    // Nom de la ressource réservée, ou nullptr si la destination est libre.
+    std::function<const char*(const std::string&, bool replacesState)> destinationConflict;
     observe::ProbeSet probes;        // sondes déclarées en ligne de commande
     // Réponse à « hello » : identityHead + « disk=… diskb=… » (médias montés À
     // L'INSTANT, insert/eject les changent) + identityTail.

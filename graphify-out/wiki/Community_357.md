@@ -1,20 +1,17 @@
 # Community 357
 
-> 25 nodes
+> 22 nodes
 
 ## Key Concepts
 
 - **BitmapView.cpp** (16 connections) — `src/core/BitmapView.cpp`
-- **BitmapLayout** (10 connections) — `src/core/BitmapView.hpp`
+- **BitmapLayout** (11 connections) — `src/core/BitmapView.hpp`
 - **videlBitmapPalette()** (10 connections) — `src/core/BitmapView.cpp`
 - **bitmapPlanes()** (8 connections) — `src/core/BitmapView.cpp`
 - **videlBitmapLayout()** (8 connections) — `src/core/BitmapView.cpp`
-- **.reg16()** (6 connections) — `src/core/Videl.hpp`
 - **screenBitmapLayout()** (6 connections) — `src/core/BitmapView.cpp`
-- **.stCompatible()** (5 connections) — `src/core/Videl.hpp`
 - **decodeBitmap()** (5 connections) — `src/core/BitmapView.cpp`
 - **2026-12-04 — GUI, configuration et paquets du TT et du Falcon** (5 connections) — `CHANGELOG.md`
-- **.read8Const()** (4 connections) — `src/core/Videl.hpp`
 - **bitmapPalette()** (4 connections) — `src/core/BitmapView.cpp`
 - **bitmapWidthPx()** (4 connections) — `src/core/BitmapView.cpp`
 - **.falconPaletteByte()** (3 connections) — `src/core/Videl.hpp`
@@ -32,16 +29,14 @@
 
 ## Relationships
 
-- [Community 162](Community_162.md) (6 shared connections)
-- [Community 246](Community_246.md) (3 shared connections)
-- [Community 485](Community_485.md) (3 shared connections)
-- [Community 452](Community_452.md) (3 shared connections)
-- [Community 4](Community_4.md) (2 shared connections)
+- [Community 228](Community_228.md) (6 shared connections)
+- [Community 162](Community_162.md) (3 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 138](Community_138.md) (2 shared connections)
 - [Community 252](Community_252.md) (2 shared connections)
-- [Community 334](Community_334.md) (2 shared connections)
-- [Community 88](Community_88.md) (2 shared connections)
+- [Community 246](Community_246.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
-- [Community 228](Community_228.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
 - [Community 179](Community_179.md) (1 shared connections)
 
 ## Source Files
@@ -54,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 52 (73%)
-- INFERRED: 19 (27%)
+- EXTRACTED: 48 (79%)
+- INFERRED: 13 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

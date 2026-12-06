@@ -1,60 +1,75 @@
 # Community 128
 
-> 28 nodes
+> 68 nodes
 
 ## Key Concepts
 
-- **Tracer** (23 connections) — `src/core/Tracer.hpp`
-- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
-- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
-- **.open()** (5 connections) — `src/core/Tracer.hpp`
-- **.setTracer()** (4 connections) — `src/core/Cpu68k.hpp`
-- **.close()** (4 connections) — `src/core/Tracer.hpp`
-- **Cpu68k** (3 connections) — `src/core/Tracer.hpp`
-- **.setCpu()** (3 connections) — `src/core/Tracer.hpp`
-- **Chasse round 5 : le save-state acceptait une AUTRE ROM, et le harnais annonçait des écritures tronquées comme réussies (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
-- **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
-- **.instructionCount()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogInterrupts()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs030()** (2 connections) — `src/core/Tracer.hpp`
-- **.~Tracer()** (2 connections) — `src/core/Tracer.hpp`
-- **writePpm()** (2 connections) — `src/headless/Observe.hpp`
-- **Tracer** (2 connections)
-- **.isOpen()** (1 connections) — `src/core/Tracer.hpp`
-- **string** (1 connections)
-- **FILE** (1 connections)
-- **count_** (1 connections) — `src/core/Tracer.hpp`
-- **cpu_** (1 connections) — `src/core/Tracer.hpp`
-- **f_** (1 connections) — `src/core/Tracer.hpp`
-- **logIrq_** (1 connections) — `src/core/Tracer.hpp`
-- *... and 3 more nodes in this community*
+- **consumeMediaRequests()** (43 connections) — `src/gui/AppLoop.cpp`
+- **TtScsi** (38 connections) — `src/io/TtScsi.hpp`
+- **Bus::peripheralReset()** (14 connections) — `src/core/Bus.cpp`
+- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
+- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
+- **string** (12 connections)
+- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
+- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
+- **.mount()** (11 connections) — `src/io/TtScsi.hpp`
+- **applyDrives()** (11 connections) — `src/android/main_android.cpp`
+- **usatanSelfTest()** (11 connections) — `src/headless/main_headless.cpp`
+- **.unmount()** (10 connections) — `src/io/FalconIde.hpp`
+- **.mountedPath()** (10 connections) — `src/io/Acsi.hpp`
+- **App::usatanApply()** (9 connections) — `src/gui/App.cpp`
+- **string** (9 connections)
+- **.unmountAcsi()** (8 connections) — `src/io/Fdc.hpp`
+- **.changeScsiCdRom()** (8 connections) — `src/core/Machine.hpp`
+- **CdAudioRoute** (7 connections) — `src/core/Machine.hpp`
+- **.write()** (7 connections) — `src/io/TtScsi.hpp`
+- **.cdRom()** (7 connections) — `src/io/FalconIde.hpp`
+- **.isCdRom()** (7 connections) — `src/io/FalconIde.hpp`
+- **.replaceAcsiImage()** (7 connections) — `src/io/Fdc.hpp`
+- **.connectScsiCdRom()** (7 connections) — `src/core/Machine.hpp`
+- **Machine::wireCdRoms()** (7 connections) — `src/core/Machine.cpp`
+- **.cdRomId()** (7 connections) — `src/io/Ncr5380.hpp`
+- *... and 43 more nodes in this community*
 
 ## Relationships
 
-- [Community 160](Community_160.md) (6 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 171](Community_171.md) (1 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 66](Community_66.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 10](Community_10.md) (33 shared connections)
+- [Community 69](Community_69.md) (22 shared connections)
+- [Community 214](Community_214.md) (16 shared connections)
+- [Community 85](Community_85.md) (14 shared connections)
+- [Community 548](Community_548.md) (12 shared connections)
+- [Community 14](Community_14.md) (10 shared connections)
+- [Community 103](Community_103.md) (10 shared connections)
+- [Community 102](Community_102.md) (9 shared connections)
+- [Community 12](Community_12.md) (9 shared connections)
+- [Community 68](Community_68.md) (7 shared connections)
+- [Community 228](Community_228.md) (6 shared connections)
+- [Community 174](Community_174.md) (6 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/core/Cpu68k.hpp`
-- `src/core/Tracer.cpp`
-- `src/core/Tracer.hpp`
-- `src/headless/Observe.hpp`
+- `src/android/main_android.cpp`
+- `src/core/Bus.cpp`
+- `src/core/DebugReport.cpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
+- `src/gui/App.cpp`
+- `src/gui/AppLoop.cpp`
+- `src/headless/main_headless.cpp`
+- `src/io/Acsi.hpp`
+- `src/io/CdRom.hpp`
+- `src/io/FalconIde.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ncr5380.hpp`
+- `src/io/TtScsi.cpp`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 39 (75%)
-- INFERRED: 13 (25%)
+- EXTRACTED: 142 (43%)
+- INFERRED: 187 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

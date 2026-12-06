@@ -128,6 +128,7 @@ bool FalconIde::mount(int unit, const std::string& path) {
                         order == ByteOrder::Auto ? "" : " (forced)");
     powerOnUnit(unit);
     if (!hardReset_) schedule(unit, Action::ResetDone, cycles(powerOnResetUs(unit)));
+    updateIntrq();
     return true;
 }
 
@@ -171,11 +172,11 @@ int FalconIde::partitionCount() const {
 }
 
 bool FalconIde::mountCdRom(int unit, const std::string& iso) {
-    if (unit < 0 || unit >= kUnits || !disks_.unmountTarget(unit)) return false;
-    cpuOrder_[size_t(unit)] = false;
-    atapi_[size_t(unit)] = false;
+    if (unit < 0 || unit >= kUnits) return false;
+    const auto retire = [&] { return disks_.unmountTarget(unit); };
+    if (iso.empty() ? !retire() : !cd_[unit].insert(iso, retire)) return false;
     if (iso.empty()) cd_[unit].eject(true);
-    else if (!cd_[unit].insert(iso)) { powerOnUnit(unit); updateIntrq(); return false; }
+    cpuOrder_[size_t(unit)] = false;
     atapi_[size_t(unit)] = true;
     powerOnUnit(unit);
     if (!hardReset_) schedule(unit, Action::ResetDone, cycles(powerOnResetUs(unit)));
@@ -186,9 +187,20 @@ bool FalconIde::mountCdRom(int unit, const std::string& iso) {
 bool FalconIde::changeCdRom(int unit, const std::string& iso, bool force) {
     if (!isCdRom(unit)) return false;
     CdRom& cd = cd_[unit];
-    if (iso.empty()) return cd.eject(force);
     if (cd.hasImage() && cd.removalPrevented() && !force) return false;
-    return cd.insert(iso);
+    if (iso.empty() && !cd.hasImage()) return force || !cd.removalPrevented();
+    if (iso.empty() ? !cd.eject(force) : !cd.insert(iso)) return false;
+    Unit& u = dev_[unit];
+    if (u.command == 0xA0 && (u.phase == Phase::DataIn || u.phase == Phase::DataOut
+                            || u.action == Action::PacketChunk || u.action == Action::PacketDone)) {
+        u.action = Action::None;
+        u.due = -1;
+        cd.interruptMediaTransfer();
+        packetComplete(unit);
+        reschedule();
+        updateIntrq();
+    }
+    return true;
 }
 
 bool FalconIde::unmount(int unit) {
@@ -501,6 +513,8 @@ void FalconIde::packetComplete(int unit) {
     u.status = uint8_t(ST_DRDY | (check ? ST_ERR : 0));
     u.count = uint8_t((u.count & 0xF8) | IR_IO | IR_COD);
     u.phase = Phase::Idle;
+    u.pos = u.len = 0;
+    u.xfer = 0;
     u.irq = true;
 }
 
@@ -893,6 +907,7 @@ uint16_t FalconIde::readData() {
         if (u.pos >= u.len) {
             // [B] § 9.11, fig. 16 (E) p. 238 : BSY, DRQ retombe, puis bloc suivant ou statut.
             u.xfer += u.len;
+            u.pos = u.len = 0;
             u.status = ST_BSY;
             u.phase = Phase::Busy;
             if (u.xfer < cd.dataLength()) schedule(r, Action::PacketChunk, cycles(kBlockUs));
@@ -948,6 +963,7 @@ void FalconIde::writeData(uint16_t v) {
         u.pos = uint16_t(std::min<uint32_t>(u.pos + 2u, u.len));
         if (u.pos >= u.len) {
             u.xfer += u.len;
+            u.pos = u.len = 0;
             u.status = ST_BSY;
             u.phase = Phase::Busy;
             if (u.xfer < cd.dataLength()) schedule(r, Action::PacketChunk, cycles(kBlockUs));

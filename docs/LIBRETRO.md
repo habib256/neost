@@ -149,6 +149,12 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
 - **Les options en français** (`SET_CORE_OPTIONS_V2_INTL`) quand RetroArch l'est.
 - **Les ports du netplay** : port 3 « Keyboard (for netplay) », clavier relu à chaque trame
   et rappels ignorés ; port 4 « Mouse (for netplay) ».
+- **Touche tenue par plusieurs entrées** : le clavier physique (par rappel ou relu),
+  les touches liées aux manettes et le clavier virtuel partagent les mêmes
+  scancodes. Une touche Atari reçoit un seul appui et reste tenue jusqu'au dernier
+  relâchement. En reprise d'état, une touche encore tenue par une source restaurée
+  reste active si la touche physique a été relâchée. Cas `keyboard_shared_*` et
+  `osk_shared_key`.
 - Le menu des disquettes retrouve le support monté après une reprise. Les nouveaux états
   gardent aussi la position du tiroir et la sélection en attente. Pour un ancien état
   dont le lecteur est vide, le menu reprend tiroir ouvert et sans sélection.

@@ -1,46 +1,49 @@
 # Community 178
 
-> 17 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **run_all.py** (19 connections) — `tools/run_all.py`
-- **main()** (7 connections) — `tools/run_all.py`
-- **run_tier()** (5 connections) — `tools/run_all.py`
-- **git_hooks_dir()** (4 connections) — `tools/run_all.py`
-- **gui_available()** (4 connections) — `tools/run_all.py`
-- **report_guards()** (4 connections) — `tools/run_all.py`
-- **run_step()** (4 connections) — `tools/run_all.py`
-- **check_guard_registry()** (3 connections) — `tools/run_all.py`
-- **install_hook()** (3 connections) — `tools/run_all.py`
-- **selftest_ids()** (3 connections) — `tools/run_all.py`
-- **Quatre bugs d'outillage que Windows a mis au jour** (3 connections) — `CHANGELOG.md`
-- **fast_tier_proprietary()** (2 connections) — `tools/run_all.py`
-- **Path** (1 connections)
-- **None si le boot GUI peut tourner, sinon la raison du SKIP (recensée).** (1 connections) — `tools/run_all.py`
-- **Mur du palier, puis les contrôles à rejustifier (information, jamais un échec).** (1 connections) — `tools/run_all.py`
-- **Lance une étape en recopiant sa sortie ; rend (code, couverture partielle…** (1 connections) — `tools/run_all.py`
-- **datetime** (1 connections)
+- **Rig** (26 connections) — `tests/fdc_media_change_logic.cpp`
+- **.reg()** (6 connections) — `tests/fdc_media_change_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_media_change_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_media_change_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_media_change_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/fdc_media_change_logic.cpp`
+- **.select()** (3 connections) — `tests/fdc_media_change_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_media_change_logic.cpp`
+- **.pending()** (2 connections) — `tests/fdc_media_change_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_media_change_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_media_change_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **live** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **pulses** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_media_change_logic.cpp`
 
 ## Relationships
 
-- [Community 26](Community_26.md) (9 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
-- [Community 100](Community_100.md) (2 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 142](Community_142.md) (5 shared connections)
+- [Community 98](Community_98.md) (5 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `tools/run_all.py`
+- `tests/fdc_media_change_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (95%)
-- INFERRED: 2 (5%)
+- EXTRACTED: 34 (79%)
+- INFERRED: 9 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

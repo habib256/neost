@@ -14,6 +14,7 @@
 #include "core/Machine.hpp"
 #include "util/Log.hpp"
 #include "util/Crc32.hpp"
+#include "util/HostFile.hpp"
 #include "core/StateArchive.hpp"
 #include <cstdio>
 #include <cstdint>
@@ -23,6 +24,7 @@
 #include <cstring>
 #include <filesystem>
 #include <fstream>
+#include <new>
 
 // Modèle de dispatch BLOC = DÉFAUT (le sync-driven mid-instruction est RÉFUTÉ : il
 // deadlockait Enchanted Land sans corriger le jitter). CPU borné à l'événement suivant
@@ -2078,12 +2080,12 @@ void Machine::acsiFingerprints(uint32_t out[kAcsiTargets]) const {
 // hôte, ce qui ne se défait pas si l'état est ensuite refusé (périphérique branché ou
 // cartouche changée depuis la capture).
 bool Machine::stateHeaderOk(const uint8_t* data, std::size_t n) {
-    // Valide l'en-tête (magic + version + empreinte de config + CRC du payload)
-    // AVANT de restaurer quoi que ce soit : un état d'une autre machine/RAM/TOS est
-    // REFUSÉ (sinon machine hybride ST/STE ou RAM invitée incohérente avec la ROM
-    // présente), un payload corrompu aussi.
+    return stateFormatOk_(data, n) && stateMatchesSession_(data, n);
+}
+
+bool Machine::stateFormatOk_(const uint8_t* data, std::size_t n) {
     lastStateError_.clear();
-    if (n < kStateHeaderSize) { lastStateError_ = "Not a NeoST state file"; return false; }
+    if (n <= kStateHeaderSize) { lastStateError_ = "Not a NeoST state file"; return false; }
     uint32_t magic;   std::memcpy(&magic, data, 4);
     uint16_t version; std::memcpy(&version, data + 4, 2);
     if (magic != 0x4E535453u) { lastStateError_ = "Not a NeoST state file"; return false; }
@@ -2094,6 +2096,16 @@ bool Machine::stateHeaderOk(const uint8_t* data, std::size_t n) {
         lastStateError_ = "State from another NeoST version";
         return false;
     }
+    uint32_t crc; std::memcpy(&crc, data + kStateCrcOffset, 4);
+    if (crc != stateCrc32(data + kStateHeaderSize, n - kStateHeaderSize)) {
+        neost::log::err("[state] rejected: invalid payload CRC (corrupt file)\n");
+        lastStateError_ = "State file is corrupt";
+        return false;
+    }
+    return true;
+}
+
+bool Machine::stateMatchesSession_(const uint8_t* data, std::size_t n) {
     uint8_t  mt    = data[6];
     uint32_t ramSz; std::memcpy(&ramSz, data + 7, 4);
     uint16_t tosV;  std::memcpy(&tosV, data + 11, 2);
@@ -2229,12 +2241,6 @@ bool Machine::stateHeaderOk(const uint8_t* data, std::size_t n) {
         lastStateError_ = "State needs the same dongle, port devices, fast-FDC and clock settings";
         return false;
     }
-    uint32_t crc; std::memcpy(&crc, data + kStateCrcOffset, 4);
-    if (crc != stateCrc32(data + kStateHeaderSize, n - kStateHeaderSize)) {
-        neost::log::err("[state] rejected: invalid payload CRC (corrupt file)\n");
-        lastStateError_ = "State file is corrupt";
-        return false;
-    }
     return true;
 }
 
@@ -2357,6 +2363,8 @@ void Machine::restartLostSession_(const SessionConfig& keep) {
             blank.bus.cart = keep.cart;
             blank.bus.setFpuPresent(keep.fpu);
             blank.bus.setTtHdFloppy(bus.ttHdFloppy());
+            if (machineType_ == MachineType::Falcon)
+                blank.setFalconCpu(cpu.falconCpu(), cpu.falconCpuMhz());
             blank.bus.ttRam.assign(bus.ttRam.size(), 0);
             blank.mfp.setColorMonitor(keep.colorMonitor);
             blank.mfp.setClock(neost::pacing::cpuHzInt(), mfp.clockPhase64());
@@ -2625,7 +2633,7 @@ bool Machine::loadStateWithMedia(const uint8_t* data, std::size_t n, bool recrea
     }
     if (ok) {
         ok = fdc.restoreMediaPair(a.get(), b.get(), [&] { return loadStateBody_(st, len); });
-        if (!ok && lastStateError_.empty()) lastStateError_ = "Floppy image is gone";
+        if (!ok && lastStateError_.empty()) lastStateError_ = "Floppy image is unavailable or incompatible";
     }
     if (!ok) {
         std::error_code ec;
@@ -2668,34 +2676,44 @@ bool Machine::archHash(uint64_t& machine, uint64_t& cpuHash) {
 }
 
 bool Machine::saveStateFile(const std::string& path) {
+    lastStateError_.clear();
     std::vector<uint8_t> buf;
     if (!saveState(buf)) return false;
-    // Écriture ATOMIQUE (tmp + rename) : le slot est unique — un crash/disque plein
-    // en cours d'écriture ne doit pas détruire le seul état existant.
-    const std::string tmp = path + ".tmp";
-    {
-        std::ofstream f(tmp, std::ios::binary | std::ios::trunc);
-        if (!f) return false;
-        f.write(reinterpret_cast<const char*>(buf.data()), std::streamsize(buf.size()));
-        if (!f) { std::remove(tmp.c_str()); return false; }
+    return neost::hostfile::replaceContents(path, buf.data(), buf.size(), lastStateError_);
+}
+
+bool Machine::readStateFile(const std::string& path, std::vector<uint8_t>& out) {
+    lastStateError_.clear();
+    std::ifstream f(path, std::ios::binary | std::ios::ate);
+    if (!f) { lastStateError_ = "Cannot open state file"; return false; }
+    const std::streamoff n = f.tellg();
+    // La marge historique couvre la ST-RAM et les puces. La RAM rapide du TT
+    // et du Falcon 040 est sérialisée en plus, jusqu'à la capacité configurée.
+    const auto limit = std::streamoff(64 * 1024 * 1024 + bus.ttRam.size());
+    if (n <= 0 || n > limit) {
+        lastStateError_ = "State file is empty or too large for this machine";
+        return false;
     }
-    // fs::rename et non std::rename : la CRT Windows refuse d'écraser une
-    // destination existante — le slot unique neost.state ne se réécrivait jamais.
-    std::error_code rnec;
-    std::filesystem::rename(tmp, path, rnec);
-    if (rnec) { std::remove(tmp.c_str()); return false; }
+    f.seekg(0);
+    std::vector<uint8_t> buf;
+    try {
+        buf.resize(static_cast<std::size_t>(n));
+    } catch (const std::bad_alloc&) {
+        lastStateError_ = "Not enough memory to read state file";
+        return false;
+    }
+    if (!f.read(reinterpret_cast<char*>(buf.data()), n)) {
+        lastStateError_ = "Cannot read complete state file";
+        return false;
+    }
+    if (!stateFormatOk_(buf.data(), buf.size())) return false;
+    out = std::move(buf);
     return true;
 }
 
 bool Machine::loadStateFile(const std::string& path) {
-    std::ifstream f(path, std::ios::binary | std::ios::ate);
-    if (!f) return false;
-    const std::streamoff n = f.tellg();
-    // tellg() sur un répertoire renvoie 2^63-1 sous Linux (pas -1) → borne haute.
-    // Un état légitime = RAM (≤ 4 Mo) + puces + marges ; 64 Mo est très large.
-    if (n <= 0 || n > 64 * 1024 * 1024) return false;
-    f.seekg(0);
-    std::vector<uint8_t> buf(static_cast<size_t>(n));
-    f.read(reinterpret_cast<char*>(buf.data()), n);
-    return loadState(buf.data(), buf.size());
+    std::vector<uint8_t> buf;
+    if (!readStateFile(path, buf) || !stateMatchesSession_(buf.data(), buf.size())
+        || !canLoadNow_()) return false;
+    return loadStateBody_(buf.data(), buf.size());
 }

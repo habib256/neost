@@ -1,61 +1,63 @@
 # Community 67
 
-> 27 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **Cas tranchés — diagnostics de terrain** (28 connections) — `docs/CASE_STUDIES.md`
-- **.runFrame()** (18 connections) — `src/core/Machine.hpp`
-- **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
-- **Démos Falcon et TT (2026-12-04)** (4 connections) — `docs/CASE_STUDIES.md`
-- **TOS 2.06 : la VBL écrase le contexte sur la pile temporaire (2026-11-04)** (4 connections) — `docs/CASE_STUDIES.md`
-- **.stepInstruction()** (3 connections) — `src/core/Machine.hpp`
-- **A34 — un seul modèle d'exécution, et les 83 verrous du cœur sont enfin classés (2026-08-28)** (3 connections) — `CHANGELOG.md`
-- **Les bandes de Super Hang-On : UNE trame de transitoire faisait sauter le cadre pendant 0,6 s (2026-09-02)** (2 connections) — `CHANGELOG.md`
-- **Cubase Lite « figé » au chargement d'un morceau : le câble MIDI de bouclage (2026-08-21)** (2 connections) — `docs/CASE_STUDIES.md`
-- **Switchblade : une VBL du TOS acquitte le READ TRACK du chargeur (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
-- **Systematic Error : le masque Microwire écrit en plein décalage (2026-11-11)** (2 connections) — `docs/CASE_STUDIES.md`
-- **Vroom sous TOS 2.06 : la VBL désélectionne le lecteur pendant le chargement (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
-- **Autre échec : une interruption audio relance le timer arrêté** (1 connections) — `docs/CASE_STUDIES.md`
-- **Contre-épreuve des phases audio** (1 connections) — `docs/CASE_STUDIES.md`
-- **Croisement des deux images et des deux TOS (2026-11-05)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Elite sous TOS 2.06 : intro qualifiée et course rejouée (2026-11-05)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Ika : affichage du bus CPU** (1 connections) — `docs/CASE_STUDIES.md`
-- **Infinite Live : comparaison temporelle du scroll** (1 connections) — `docs/CASE_STUDIES.md`
-- **Le réflexe qui tranche le plus de cas : la RAM (puis la ROM)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Lemmings : aligner le menu sur son entrée effective (2026-11-04)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Lethal Xcess STE : la bordure haute calibrée sur la gigue du MFP (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Magic Pockets STX sur STE : retour à gauche sensible à l’alignement (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Obnoxious : la démo programme son Timer D sans l'arrêter (2026-12-05, lot fin)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Premiers parcours souris : Bubble Ghost et Lemmings (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
-- **shforstv : flash après Espace en STF (2026-11-15)** (1 connections) — `docs/CASE_STUDIES.md`
-- *... and 2 more nodes in this community*
+- **Audio.hpp** (17 connections) — `src/audio/Audio.hpp`
+- **AudioMix.hpp** (15 connections) — `src/core/AudioMix.hpp`
+- **Audio.hpp** (13 connections) — `src/audio/Audio.hpp`
+- **AudioMix.hpp** (12 connections) — `src/core/AudioMix.hpp`
+- **HostFile.cpp** (11 connections) — `src/util/HostFile.cpp`
+- **ConfigPath.cpp** (10 connections) — `src/util/ConfigPath.cpp`
+- **atomic** (10 connections)
+- **FrameMixBuffers** (8 connections) — `src/core/AudioMix.hpp`
+- **SampleRing.hpp** (8 connections) — `src/audio/SampleRing.hpp`
+- **reserveStage()** (5 connections) — `src/util/HostFile.cpp`
+- **system_error** (5 connections)
+- **GmSynth** (4 connections) — `src/audio/Audio.hpp`
+- **Mt32Synth** (4 connections) — `src/audio/Audio.hpp`
+- **replaceContents()** (4 connections) — `src/util/HostFile.cpp`
+- **string** (4 connections)
+- **Crossbar** (3 connections) — `src/core/AudioMix.hpp`
+- **DmaSound** (3 connections) — `src/audio/Audio.hpp`
+- **DriveSound** (3 connections) — `src/audio/Audio.hpp`
+- **YM2149** (3 connections) — `src/audio/Audio.hpp`
+- **probeWritableDirectory()** (3 connections) — `src/util/HostFile.cpp`
+- **DmaSound** (2 connections) — `src/core/AudioMix.hpp`
+- **YM2149** (2 connections) — `src/core/AudioMix.hpp`
+- **ownerWritable()** (2 connections) — `src/util/HostFile.cpp`
+- **sameFile()** (2 connections) — `src/util/HostFile.cpp`
+- **vector** (1 connections)
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 99](Community_99.md) (2 shared connections)
-- [Community 417](Community_417.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 178](Community_178.md) (1 shared connections)
-- [Community 275](Community_275.md) (1 shared connections)
+- [Community 94](Community_94.md) (14 shared connections)
+- [Community 228](Community_228.md) (14 shared connections)
+- [Community 129](Community_129.md) (9 shared connections)
+- [Community 452](Community_452.md) (8 shared connections)
+- [Community 223](Community_223.md) (6 shared connections)
+- [Community 75](Community_75.md) (5 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
+- [Community 423](Community_423.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/CASE_STUDIES.md`
-- `src/core/Machine.hpp`
+- `src/audio/Audio.hpp`
+- `src/audio/SampleRing.hpp`
+- `src/core/AudioMix.hpp`
+- `src/util/ConfigPath.cpp`
+- `src/util/HostFile.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (48%)
-- INFERRED: 33 (52%)
+- EXTRACTED: 114 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

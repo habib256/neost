@@ -1,51 +1,63 @@
 # Community 327
 
-> 16 nodes
+> 109 nodes
 
 ## Key Concepts
 
-- **i32** (32 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Division** (11 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **Ims** (6 connections) — `extern/moira/Moira/StrWriter.h`
-- **.toInt32Truncated()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **Int** (4 connections) — `extern/moira/Moira/StrWriter.h`
-- **.toInt32()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.Ims()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **.Int()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **divisor** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **quotient** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **rem** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **small** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **unit** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **sz** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **.read8()** (24 connections) — `src/io/Ikbd.hpp`
+- **Rig** (17 connections) — `tests/ikbd_response_logic.cpp`
+- **Rig** (16 connections) — `tests/ikbd_monitor_logic.cpp`
+- **Rig** (15 connections) — `tests/ikbd_pause_logic.cpp`
+- **Rig** (15 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **Rig** (13 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **Rig** (12 connections) — `tests/ikbd_acia_init_logic.cpp`
+- **Rig** (12 connections) — `tests/ikbd_acia_reset_logic.cpp`
+- **Rig** (12 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **testIkbdMonitor()** (7 connections) — `tests/ikbd_monitor_logic.cpp`
+- **testIkbdResponses()** (7 connections) — `tests/ikbd_response_logic.cpp`
+- **.cmd()** (3 connections) — `tests/ikbd_pause_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **.due()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.data()** (3 connections) — `tests/ikbd_response_logic.cpp`
+- **.data()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.at()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.send()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.at()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_acia_reset_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_pause_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- *... and 84 more nodes in this community*
 
 ## Relationships
 
-- [Community 197](Community_197.md) (9 shared connections)
-- [Community 422](Community_422.md) (7 shared connections)
-- [Community 183](Community_183.md) (5 shared connections)
-- [Community 32](Community_32.md) (4 shared connections)
-- [Community 109](Community_109.md) (3 shared connections)
-- [Community 202](Community_202.md) (3 shared connections)
-- [Community 57](Community_57.md) (3 shared connections)
-- [Community 112](Community_112.md) (2 shared connections)
-- [Community 58](Community_58.md) (2 shared connections)
-- [Community 2](Community_2.md) (1 shared connections)
-- [Community 63](Community_63.md) (1 shared connections)
+- [Community 142](Community_142.md) (35 shared connections)
+- [Community 452](Community_452.md) (13 shared connections)
+- [Community 7](Community_7.md) (12 shared connections)
+- [Community 46](Community_46.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.cpp`
-- `extern/moira/Moira/FPU/FpuEnv.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/Moira/StrWriter.h`
+- `src/io/Ikbd.hpp`
+- `tests/ikbd_acia_format_logic.cpp`
+- `tests/ikbd_acia_init_logic.cpp`
+- `tests/ikbd_acia_reset_logic.cpp`
+- `tests/ikbd_cpu_serial_logic.cpp`
+- `tests/ikbd_monitor_logic.cpp`
+- `tests/ikbd_mouse_monitor_logic.cpp`
+- `tests/ikbd_pause_logic.cpp`
+- `tests/ikbd_response_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (95%)
-- INFERRED: 3 (5%)
+- EXTRACTED: 134 (75%)
+- INFERRED: 45 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -20,6 +20,7 @@
 import hashlib
 import os
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -224,6 +225,46 @@ def main():
     # La datation repart de 0 après --load-state : on compare tout sauf « frame= ».
     check("état exporté relu par --load-state",
           after.split(" ", 1)[1], ref.split(" ", 1)[1])
+
+    # Un état incomplet garde l'en-tête et la magie du fichier original.
+    truncated_state = os.path.join(tmp, "truncated.state")
+    with open(exported, "rb") as src, open(truncated_state, "wb") as dst:
+        dst.write(src.read(4096))
+    rsp = run_server(["run 8", "save 0", "slots", "run 1", "import 0 " + truncated_state,
+                      "slots", "observe", "load 0"])
+    check("import tronqué : CRC refusé", rsp[4].startswith("err import: State file is corrupt"), True)
+    check("import tronqué : taille de la cellule préservée", rsp[5], rsp[2])
+    check("import tronqué : machine courante préservée", rsp[6], rsp[3])
+    check("import tronqué : ancienne cellule toujours lisible", rsp[7], rsp[0])
+
+    # Une configuration TT acceptée dont l'état dépasse l'ancienne borne de 64 Mio.
+    tt_state = os.path.join(tmp, "tt.state")
+    tt = [HEADLESS, os.path.join(ROOT, "roms", "etos512us.img"),
+          "--machine", "tt", "--tt-ram", "64m", "--no-disk"]
+    run_bin(tt + ["--frames", "1", "--save-state", tt_state])
+    check("état TT au-delà de 64 Mio", os.path.getsize(tt_state) > 64 * 1024 * 1024, True)
+    run_bin(tt + ["--frames", "1", "--load-state", tt_state])
+    rsp = run_bin(tt + ["--server"], stdin=(
+        f"run 1\nsave 0\nexport 0 {tt_state}\nimport 1 {tt_state}\nload 1\nquit\n"
+    )).splitlines()
+    check("état TT : export puis import sans perte", rsp[3], rsp[2])
+    check("état TT : import relu avec la même empreinte",
+          rsp[4], rsp[0].replace("frame=1 ", "frame=0 ", 1))
+
+    # Un secteur incomplet ne suffit pas pour le modèle ST brut ; un petit MSA
+    # RLE reste lisible même si le fichier hôte fait moins de 512 octets.
+    truncated_disk = os.path.join(tmp, "truncated.st")
+    with open(DISK, "rb") as src, open(truncated_disk, "wb") as dst:
+        dst.write(src.read(511))
+    compressed_disk = os.path.join(tmp, "compressed.msa")
+    with open(compressed_disk, "wb") as f:
+        f.write(struct.pack(">6HBBH", 0x0E0F, 1, 0, 0, 0, 4, 0xE5, 0, 512))
+    rsp = run_server(["hello", "insert A " + truncated_disk, "hello",
+                      "insert A " + compressed_disk])
+    check("image brute sans secteur complet refusée", rsp[1].startswith("err cannot mount "), True)
+    check("montage refusé : disquette précédente préservée", rsp[2], rsp[0])
+    check("image MSA compressée de moins de 512 octets acceptée",
+          rsp[3], "ok drive=A path=" + compressed_disk)
 
     # 4. Erreurs : un emplacement vide, une commande inconnue et un script fautif
     #    doivent répondre « err », pas mourir ni mentir.

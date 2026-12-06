@@ -1,17 +1,15 @@
 # Community 303
 
-> 22 nodes
+> 20 nodes
 
 ## Key Concepts
 
 - **Reader** (13 connections) — `src/io/CompDisks.cpp`
 - **.loadFromText()** (13 connections) — `src/io/CompDisks.hpp`
-- **CompDisks.cpp** (13 connections) — `src/io/CompDisks.cpp`
 - **string** (11 connections)
 - **.find()** (9 connections) — `src/io/CompDisks.hpp`
 - **.load()** (6 connections) — `src/io/CompDisks.hpp`
 - **.skipValue()** (6 connections) — `src/io/CompDisks.cpp`
-- **sstream** (6 connections)
 - **.eat()** (5 connections) — `src/io/CompDisks.cpp`
 - **.str()** (5 connections) — `src/io/CompDisks.cpp`
 - **splitDiskName()** (5 connections) — `src/io/CompDisks.cpp`
@@ -29,18 +27,12 @@
 
 ## Relationships
 
+- [Community 223](Community_223.md) (8 shared connections)
 - [Community 170](Community_170.md) (4 shared connections)
-- [Community 41](Community_41.md) (4 shared connections)
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 633](Community_633.md) (1 shared connections)
-- [Community 508](Community_508.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 362](Community_362.md) (1 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 425](Community_425.md) (1 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,8 +41,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 64 (90%)
-- INFERRED: 7 (10%)
+- EXTRACTED: 54 (89%)
+- INFERRED: 7 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -51,6 +51,7 @@
 #include "core/EmuFiber.hpp"
 #include "core/Rewind.hpp"
 #include "util/HostPath.hpp"   // chemins hôte : UNE définition d'« absolu »
+#include "util/HostFile.hpp"
 #include "util/ArchiveDisks.hpp"
 #include "util/ConfigPath.hpp"
 #include "gui/AppConfig.hpp"   // neost.cfg : UNE définition du rognage de ligne
@@ -96,7 +97,8 @@ void usage() {
         "                    the MAME-comparable prefix is unchanged\n"
         "  --irq             also trace the interrupts taken\n"
         "  --until-pc HEX    stop as soon as PC reaches this address (hex; instruction-exact,\n"
-        "                    BEFORE executing it - a temporary --break without the dump)\n"
+        "                    BEFORE executing it - a temporary --break without the dump).\n"
+        "                    Exits with code 1 if the address is not reached\n"
         "  --break HEX       PC breakpoint (instruction-exact, repeatable): stops BEFORE\n"
         "                    executing the instruction, dumps the registers, exits\n"
         "  --symbols FILE    symbol table (nm-style .sym OR a TOS $601A executable)\n"
@@ -384,7 +386,8 @@ void usage() {
         "  --unknowns JSON   write the [F] unknown sites reached (NEOST_F) and their hit counts\n"
         "  --shot-every N P  dump a PPM every N frames, named P<frame>.ppm (P00060.ppm,\n"
         "                    P00120.ppm... for N=60); P<F>.ppm shows the screen after F\n"
-        "                    frames, i.e. exactly what --frames F --screenshot shows\n"
+        "                    frames, i.e. exactly what --frames F --screenshot shows.\n"
+        "                    For N > 0, fails if no capture frame is reached\n"
         "  --shot-from N     only start the --shot-every dumps at frame N (P<N> onwards)\n"
         "  --version         print the build version and exit\n"
         "  rom               TOS image (default roms/etos192us.img)\n");
@@ -1665,7 +1668,7 @@ uint32_t argU32(const char* opt, const char* txt) {
 int main(int argc, char** argv) {
     int         frames     = 200;
     std::string tracePath;
-    int         traceFrom  = 0;       // --trace-from N : n'active la trace qu'à la trame N
+    int         traceFrom  = -1;      // --trace-from N : ouvre et branche la trace à la trame N
                                       // (fenêtrer un diff oracle sur une scène tardive — menu
                                       // de démo — sans traîner des Go de boot)
     std::string shotPath;
@@ -2639,6 +2642,11 @@ int main(int argc, char** argv) {
         if (ins.empty()) std::printf("  (none plugged in)\n");
         return 0;
     }
+    if (traceFrom >= 0 && tracePath.empty()) {
+        std::fprintf(stderr, "[headless] --trace-from requires --trace FILE\n");
+        return 2;
+    }
+
     // Sondes et trace partagent stdout : trois lignes « probe » au milieu de 21 000
     // lignes de trace, c'est un diff d'oracle faux. Le serveur refuse déjà ; ici aussi.
     if (probeEvery > 0 && tracePath == "-") {
@@ -2801,6 +2809,93 @@ int main(int argc, char** argv) {
 
     // Abaisse la machine si le TOS ne la supporte pas (TOS <= 1.04 → ST), comme Hatari.
     machType = Machine::adjustMachineForTos(machType, romPath);
+    // Résoudre les images SCSI du profil avant de vérifier les chemins hôte.
+    const bool scsiPort = machType == MachineType::Tt || machineHasDmaScsi(machType);
+    if (scsiPort && scsiImg.empty()) scsiImg = configuredScsi;
+    for (int id = 1; id < TtScsi::kInitiatorId; ++id)
+        if (scsiPort && scsiMore[id].empty()) scsiMore[id] = configuredScsiMore[id];
+    scsiMore[0] = scsiImg;
+
+    // Vérifier les destinations avant que la trace ou un autre fichier ne soit
+    // ouvert en troncature. Le rechargement suivi d'une sauvegarde au même endroit
+    // reste permis : la lecture de l'état précède le remplacement atomique.
+    std::vector<std::pair<const char*, std::string>> outputs = {
+        {"--printer", printerPath}, {"--console-log", consoleLogPath}, {"--key-log", keyLogPath},
+    };
+    if (tracePath != "-") outputs.emplace_back("--trace", tracePath);
+    if (!serverMode)
+        outputs.insert(outputs.end(), {
+            {"--save-state", saveStatePath}, {"--screenshot", shotPath},
+            {"--heatmap", heatmapPath}, {"--unknowns", unknownsPath}, {"--dump-at", dumpPath},
+            {"--sound-dump", soundDumpPath}, {"--serial-dump", serialDumpPath},
+            {"--serial1-dump", serial1DumpPath}, {"--scc-dump", sccDumpPath},
+            {"--scc-a-dump", sccADumpPath}, {"--midi-dump", midiDumpPath},
+        });
+    auto archiveCache = [&] {
+        namespace fs = std::filesystem;
+        if (configFile.empty()) {
+            const auto exeDir = fs::path(neost::hostpath::makeAbsolute(argv[0])).parent_path();
+            configFile = neost::cfgpath::resolve(exeDir.string(), neost::cfgpath::systemProbe());
+        }
+        return (fs::path(configFile).parent_path() / "archives").string();
+    };
+    std::vector<std::pair<const char*, std::string>> media = {
+        {"TOS ROM", romPath}, {"--cart", cartPath},
+        {"--acsi", acsiImg}, {"--sd1", sd1Img}, {"--sd2", sd2Img},
+        {"--ide", ideImg[0]}, {"--ide2", ideImg[1]},
+        {"--ide-cd", ideCd[0]}, {"--ide-cd", ideCd[1]}, {"--scsi-cd", scsiCdIso},
+    };
+    auto declareFloppyImage = [&](const char* source, const std::string& image) {
+        media.emplace_back(source, image);
+        const auto companion = Fdc::imageCompanionPath(image);
+        if (!companion.empty()) media.emplace_back("floppy companion", companion);
+    };
+    auto declareFloppy = [&](const char* opt, const std::string& path) {
+        namespace ar = neost::archive;
+        if (!ar::isArchiveName(path)) {
+            declareFloppyImage(opt, path);
+            return;
+        }
+        media.emplace_back(opt, path);
+        const auto directory = ar::cachedUnpackDir(path, archiveCache());
+        for (const auto& image : ar::unpackedFloppies(directory))
+            declareFloppyImage("cached floppy image", image);
+    };
+    declareFloppy("--disk", diskPath);
+    if (driveB) declareFloppy("--diskb", diskBPath);
+    for (const auto& entry : diskAtList) declareFloppy("--disk-at", entry.second);
+    for (const auto& image : scsiMore) media.emplace_back("--scsi", image);
+    for (const auto& spec : usbSpecs) {
+        UsbDevice::Kind kind;
+        std::string image;
+        bool readOnly;
+        if (UsbDevice::parseSpec(spec, kind, image, readOnly) && kind == UsbDevice::Kind::Storage)
+            media.emplace_back("USB disk image", std::move(image));
+    }
+
+    auto reservedOutput = [&](const std::string& path, std::size_t prior) -> const char* {
+        for (std::size_t i = 0; i < prior; ++i) {
+            const auto& [otherOpt, otherPath] = outputs[i];
+            if (neost::hostfile::sameFile(path, otherPath)) return otherOpt;
+        }
+        return nullptr;
+    };
+    auto destinationConflict = [&](const std::string& path, std::size_t prior, bool replacesState)
+        -> const char* {
+        if (path.empty()) return nullptr;
+        for (const auto& [source, image] : media)
+            if (neost::hostfile::sameFile(path, image)) return source;
+        if (!replacesState && neost::hostfile::sameFile(path, loadStatePath)) return "--load-state";
+        return reservedOutput(path, prior);
+    };
+    for (std::size_t i = 0; i < outputs.size(); ++i) {
+        const auto& [opt, path] = outputs[i];
+        if (const char* conflict = destinationConflict(path, i, std::strcmp(opt, "--save-state") == 0)) {
+            std::fprintf(stderr, "[headless] %s conflicts with %s: %s\n", opt, conflict, path.c_str());
+            return 2;
+        }
+    }
+
     // Horloges de session AVANT la construction : tout ce qui convertit du temps réel en
     // cycles (IKBD, RTC, USB, son) part ainsi du bon quartz dès le premier événement.
     neost::pacing::Quartz quartz = neost::pacing::Quartz::Pal;
@@ -3039,22 +3134,47 @@ int main(int argc, char** argv) {
     }
     // Le cache voisin de neost.cfg contient aussi les sauvegardes écrites
     // dans les disquettes extraites par le GUI. Le ZIP reste le support source.
+    std::array<std::string, 2> floppySources;
+    bool floppyOutputConflict = false;
     auto mountFloppy = [&](int drive, const std::string& path) {
         namespace ar = neost::archive;
-        namespace fs = std::filesystem;
-        if (!ar::isArchiveName(path)) return machine.fdc.loadImage(path, drive);
-        if (configFile.empty()) {
-            const auto exeDir = fs::path(neost::hostpath::makeAbsolute(argv[0])).parent_path();
-            configFile = neost::cfgpath::resolve(exeDir.string(), neost::cfgpath::systemProbe());
+        auto checkPath = [&](const char* role, const std::string& image) {
+            if (const char* conflict = reservedOutput(image, outputs.size())) {
+                floppyOutputConflict = true;
+                std::fprintf(stderr, "[headless] %s conflicts with %s: %s\n",
+                             role, conflict, image.c_str());
+                return false;
+            }
+            return true;
+        };
+        if (!checkPath("floppy image", path)) return false;
+        std::string image = path;
+        if (ar::isArchiveName(path)) {
+            std::vector<std::string> images;
+            std::string error = "cannot read the archive";
+            if (!ar::unpackFloppies(path, archiveCache(), images, &error)) {
+                std::fprintf(stderr, "[headless] %s: %s\n", path.c_str(), error.c_str());
+                return false;
+            }
+            image = std::move(images.front());
+            if (!checkPath("floppy image", image)) return false;
         }
-        const auto cache = fs::path(configFile).parent_path() / "archives";
-        std::vector<std::string> images;
-        std::string error = "cannot read the archive";
-        if (!ar::unpackFloppies(path, cache.string(), images, &error)) {
-            std::fprintf(stderr, "[headless] %s: %s\n", path.c_str(), error.c_str());
-            return false;
+        if (!checkPath("floppy companion", Fdc::imageCompanionPath(image))) return false;
+        if (!machine.fdc.loadImage(image, drive)) return false;
+        floppySources[drive] = path;
+        return true;
+    };
+    auto mountedFloppyConflict = [&](const std::string& path) -> const char* {
+        for (int drive = 0; drive < 2; ++drive) {
+            const auto& image = machine.fdc.mountedPath(drive);
+            if (image.empty()) continue;
+            if (neost::hostfile::sameFile(path, image)
+                || (floppySources[drive] != image && neost::hostfile::sameFile(path, floppySources[drive])))
+                return drive == 0 ? "mounted floppy A" : "mounted floppy B";
+            if (neost::hostfile::sameFile(path, machine.fdc.mountedCompanionPath(drive)))
+                return drive == 0 ? "floppy A companion" : "floppy B companion";
         }
-        return machine.fdc.loadImage(images.front(), drive);
+        return nullptr;
     };
     const bool diskAOk = diskPath.empty() || mountFloppy(0, diskPath);
     // La disquette par défaut est suivie par git (issue #38 : écrasée par un test
@@ -3065,6 +3185,7 @@ int main(int argc, char** argv) {
         std::fprintf(stderr, "[headless] drive A: default %s, writes stay in RAM\n", diskPath.c_str());
     }
     const bool diskBOk = diskBPath.empty() || mountFloppy(1, diskBPath);
+    if (floppyOutputConflict) return 2;
     // Un média DEMANDÉ et introuvable fait échouer le run dans TOUS les modes : sinon la
     // machine démarrait sans lui et rendait une capture « valide », code 0 — faux vert
     // pour tout outil qui ne vérifie pas le fichier avant de lancer.
@@ -3137,12 +3258,6 @@ int main(int argc, char** argv) {
         }
         return rc;
     };
-    // Le 5380 du TT ou celui du Falcon : mêmes clés scsi= que le GUI (App::applyConfig).
-    const bool scsiPort = machine.machineType() == MachineType::Tt || machineHasDmaScsi(machine.machineType());
-    if (scsiPort && scsiImg.empty()) scsiImg = configuredScsi;
-    for (int id = 1; id < TtScsi::kInitiatorId; ++id)
-        if (scsiPort && scsiMore[id].empty()) scsiMore[id] = configuredScsiMore[id];
-    scsiMore[0] = scsiImg;
     bool scsiMounted = false;
     for (int id = 0; id < TtScsi::kInitiatorId; ++id) {
         if (scsiMore[id].empty()) continue;
@@ -3591,18 +3706,19 @@ int main(int argc, char** argv) {
     }
 
     Tracer tracer;
-    if (!tracePath.empty()) {
+    auto attachTrace = [&] {
         if (!tracer.open(tracePath)) {
             std::fprintf(stderr, "[headless] cannot open the trace %s\n", tracePath.c_str());
-            return 1;
+            return false;
         }
         tracer.setLogRegs(regs);
         tracer.setLogRegs030(regs030);
         tracer.setLogInterrupts(irq);
-        if (traceFrom <= 0)
-            machine.cpu.setTracer(&tracer);    // active le hook d'instruction
-        // --trace-from N > 0 : le hook n'est branché qu'à la trame N (boucle principale).
-    }
+        machine.cpu.setTracer(&tracer);
+        return true;
+    };
+    if (!tracePath.empty() && (traceFrom < 0 || serverMode || rewindTest || saveStateTest)
+        && !attachTrace()) return finishPrinter(1);
 
     // --heatmap / --heatmap-top : carte attachée avant le reset, pour voir le boot
     // entier. Le garde la détache avant sa destruction (sorties anticipées comprises).
@@ -3913,13 +4029,11 @@ int main(int argc, char** argv) {
             outFail = true;
         }
     }
-    // --until-pc : point d'arrêt TEMPORAIRE, à l'instruction près. Le PC n'était
-    // comparé qu'en FIN DE TRAME : l'adresse n'était « atteinte » que si une trame s'y
-    // terminait par hasard, et la trace courait jusqu'au bout. Posé seulement s'il
-    // n'est pas déjà un --break (même arrêt, mais rapport de --break).
-    const bool untilIsBreak = haveUntil
-        && std::find(breakAddrs.begin(), breakAddrs.end(), untilPc) != breakAddrs.end();
-    if (haveUntil && !untilIsBreak) machine.cpu.setBreakpoint(untilPc);
+    // La comparaison doit utiliser le même masque que Cpu68k::setBreakpoint,
+    // y compris si un point numérique ou symbolique était déjà posé à cette adresse.
+    const uint32_t untilTarget = untilPc & machine.bus.addressMask();
+    const bool untilIsBreak = haveUntil && machine.cpu.hasBreakpoint(untilTarget);
+    if (haveUntil && !untilIsBreak) machine.cpu.setBreakpoint(untilTarget);
     // Mode serveur : la boucle de commandes REMPLACE la boucle --frames. Tout ce qui
     // précède — machine, médias, éventuel --load-state — est le point de départ commun
     // aux deux modes, et c'est ce qui garantit qu'un rejeu au tuyau vaut le rejeu en
@@ -3941,6 +4055,10 @@ int main(int argc, char** argv) {
                                  "shot/save/observe commands\n");
         server::Options so;
         so.mountFloppy = mountFloppy;
+        so.destinationConflict = [&](const std::string& path, bool replacesState) {
+            if (const char* conflict = mountedFloppyConflict(path)) return conflict;
+            return destinationConflict(path, outputs.size(), replacesState);
+        };
         so.probes = probeSet;
         so.slots  = serverSlots;
         // Les médias (disk=, diskb=) sont composés par le serveur À CHAQUE « hello » :
@@ -3953,16 +4071,27 @@ int main(int argc, char** argv) {
 #endif
                       + " machine=" + machineName(machType) + " ram=" + ramLabel(ramBytes)
                       + " tos=" + romPath;
-        // Tout ce qui change ce que la machine exécute est annoncé : un client qui
-        // rejoue une archive compare cette ligne, et --mono/--fpu/--cart/--gemdos/
-        // --acsi/--fdc-seed en étaient absents (deux sessions différentes, même hello).
+        // Décrire le matériel effectivement configuré, y compris les FPU du TT
+        // et du 68040 qui ne dépendent pas de l'option --fpu.
         auto orDash = [](const std::string& s) { return s.empty() ? std::string("-") : s; };
-        const bool fpuOn = fpuPresent && (machType == MachineType::MegaSte || machType == MachineType::Falcon);
+        const bool cpu040 = machine.cpu.is040();
+        const bool fpuOn = cpu040 ? machine.cpu.falconCpu() == FalconCpu::Mc68040
+                                  : machType == MachineType::Tt || machine.bus.fpu.present;
+        const char* fpuModelName = "-";
+        if (fpuOn) {
+            if (cpu040) fpuModelName = "68040";
+            else if (machType == MachineType::MegaSte) fpuModelName = "68881";
+            else fpuModelName = machine.cpu.fpu68881() ? "68881" : "68882";
+        }
         so.identityTail = std::string(" driveb=") + (driveB ? "on" : "off")
                       + " fastfdc=" + (fastFdc ? "1" : "0")    // plus de tampon fixe : un chemin
                                                               // long coupait la ligne au milieu
                       + " mono=" + (machineMono ? "1" : "0")
                       + " fpu=" + (fpuOn ? "1" : "0")
+                      + " fpu_model=" + fpuModelName
+                      + " cpu=" + machine.cpu.modelName()
+                      + " fast_ram_mib=" + std::to_string(machine.bus.ttRam.size() >> 20)
+                      + (cpu040 ? " cpu_mhz=" + std::to_string(machine.cpu.falconCpuMhz()) : std::string())
                       + (machType == MachineType::Falcon
                              ? std::string(" monitor=") + (machineMono ? "mono" : falconMonitorArg == 1 ? "rgb"
                                                            : falconMonitorArg == 3 ? "tv" : "vga")
@@ -3995,7 +4124,12 @@ int main(int argc, char** argv) {
         return finishPrinter(rc);
     }
 
-    bool traceAttached = false;   // --trace-from réellement atteint ? (cf. garde de fin)
+    bool traceWindowReached = false;
+    auto startTraceWindow = [&](int frame) {
+        if (frame != traceFrom) return;
+        traceWindowReached = true;
+        if (!attachTrace()) outFail = true;
+    };
     // --loopback × injections DATÉES (--keys-at / --scancode-at / --key-down) : le
     // branchement du connecteur ne vivait que dans le chemin --keys (post-boucle) —
     // avec les formes datées, --loopback était IGNORÉ en silence et les tests S/M/P
@@ -4015,30 +4149,6 @@ int main(int argc, char** argv) {
         loopbackAtFrame = (last < 0) ? 0 : last + 8;
     }
     if (loopbackAt >= 0) loopbackAtFrame = loopbackAt;   // --loopback-at N : la recette décide
-    // Injection datée au-delà du run : elle n'aura jamais lieu. Avant, rien ne le disait —
-    // un bouclage jamais branché faisait conclure « No loopback connector » à un test série.
-    if (!serverMode) {
-        auto late = [&](const char* opt, int f) {
-            if (f >= frames)
-                std::fprintf(stderr, "[headless] WARNING: %s at frame %d is never applied "
-                                     "(--frames %d)\n", opt, f, frames);
-        };
-        for (const auto& e : keysAtList)  late("--keys-at", e.first);
-        for (const auto& e : scanAtList)  late("--scancode-at", e.first);
-        for (const auto& e : joyAtList)   late("--joy-at", e.first);
-        for (const auto& e : mouseAtList) late("--mouse-at", e.first);
-        for (const auto& e : diskAtList)  late("--disk-at", e.first);
-        // Oubliées jusqu'au 2026-11-12 : un reset, un bouton ou une touche tenue datés
-        // au-delà du run n'avaient pas lieu, sans un mot.
-        for (const auto& e : keyDownList) late("--key-down", e.first);
-        for (const auto& e : keyUpList)   late("--key-up", e.first);
-        for (const auto& e : joyScrList)  late("--joy-script", e.first);
-        if (resetAt >= 0)       late("--reset-at", resetAt);
-        if (buttonAtFrame >= 0) late("--button-at", buttonAtFrame);
-        if (loopback && loopbackAtFrame >= frames)
-            std::fprintf(stderr, "[headless] WARNING: --loopback would plug at frame %d, never "
-                                 "reached (--frames %d)\n", loopbackAtFrame, frames);
-    }
     int  framesRun = 0;           // trames RÉELLEMENT exécutées (un break peut écourter)
     bool stoppedEarly = false;    // arrêt sur --break/--watch/--until-pc (CPU figé)
     // Instruments de fin de trame, partagés par la boucle principale et par les
@@ -4070,19 +4180,95 @@ int main(int argc, char** argv) {
     // --shot-every : P<done>.ppm est l'écran après `done` trames, soit exactement ce
     // que « --frames <done> --screenshot » écrit. Jusqu'au 2026-11-11 l'index valait
     // `done - 1` (P00000.ppm après une trame) : une trame d'écart avec --screenshot.
+    bool periodicShotAttempted = false;
     auto periodicShot = [&](int done) {
         if (shotEvery <= 0 || done < shotFrom || (done % shotEvery) != 0) return;
-        char path[512];
-        std::snprintf(path, sizeof(path), "%s%05d.ppm", shotPrefix.c_str(), done);
-        if (!observe::writePpm(path, machine.shifter.pixels(),
+        periodicShotAttempted = true;
+        char suffix[16];
+        std::snprintf(suffix, sizeof suffix, "%05d.ppm", done);
+        const std::string path = shotPrefix + suffix;
+        const char* conflict = mountedFloppyConflict(path);
+        if (!conflict) conflict = destinationConflict(path, outputs.size(), false);
+        if (conflict) {
+            std::fprintf(stderr, "[headless] --shot-every conflicts with %s: %s\n",
+                         conflict, path.c_str());
+            outFail = true;
+            return;
+        }
+        if (!observe::writePpm(path.c_str(), machine.shifter.pixels(),
                       machine.shifter.width(), machine.shifter.height())) {
-            std::fprintf(stderr, "[headless] FAILED periodic screenshot %s\n", path);
+            std::fprintf(stderr, "[headless] FAILED periodic screenshot %s\n", path.c_str());
             outFail = true;
         }
     };
+    bool untilReached = false;
+    auto reportStop = [&](int frame) {
+        // Point d'arrêt du DSP56001 (--dsp-break) : le DSP est figé AVANT l'instruction, le
+        // 68030 là où le DSP a été rattrapé (cf. Dsp56001.hpp). Les deux états, puis sortie.
+        if (machine.bus.dsp && machine.dsp.breakHit() && !machine.cpu.breakpointHit()) {
+            std::fprintf(stderr, "[headless] DSP BREAK P:%04X (frame %d)\n%s", machine.dsp.breakHitPc(), frame,
+                         neost::debugreport::report(machine, "dsp").c_str());
+            std::fprintf(stderr, "68030:\n%s", neost::debugreport::report(machine, "cpu").c_str());
+            return true;
+        }
+        if (!machine.cpu.breakpointHit()) return false;
+        const uint32_t bpa = machine.cpu.breakpointHitAddr();
+        const bool     isW = machine.cpu.breakpointHitIsWatch();
+        if (!isW && haveUntil && (bpa & machine.bus.addressMask()) == untilTarget) {
+            untilReached = true;
+            std::fprintf(stderr, "[headless] PC=$%06X reached at frame %d\n", untilTarget, frame);
+            if (!untilIsBreak) return true;
+        }
+        const uint32_t pc  = machine.cpu.pc();
+        char dis[256]; machine.cpu.disassemble(dis, pc);   // toujours l'instruction au PC
+        uint32_t off = 0;
+        const std::string sym = symbols.nameFor(bpa, &off);
+        char label[128] = "";
+        if (!sym.empty()) std::snprintf(label, sizeof label, " <%s+%u>", sym.c_str(), off);
+        uint32_t wLo = 0, wHi = 0;
+        uint8_t wKind = 0, wAccess = 0;
+        if (isW && machine.cpu.watchRangeHit(wLo, wHi, wKind, &wAccess))   // plage typée
+            std::fprintf(stderr, "[headless] WATCH %s $%06X%s in $%06X-$%06X:%s (frame %d) \xe2\x80\x94 PC=$%06X: %s\n",
+                         wAccess == Cpu68k::WatchWrite ? "write" : "read", bpa, label, wLo, wHi,
+                         wKind == 1 ? "r" : wKind == 2 ? "w" : "rw", frame, pc, dis);
+        else if (isW)   // break-after : bpa = adresse DONNÉE accédée, PC = instruction suivante
+            std::fprintf(stderr, "[headless] WATCH access $%06X%s (frame %d) \xe2\x80\x94 PC=$%06X: %s\n",
+                         bpa, label, frame, pc, dis);
+        else
+            std::fprintf(stderr, "[headless] BREAK $%06X%s (frame %d): %s\n", bpa, label, frame, dis);
+        std::fprintf(stderr, "  PC=%06X SR=%04X\n", pc, machine.cpu.sr());
+        for (int r = 0; r < 8; ++r) std::fprintf(stderr, "  D%d=%08X A%d=%08X\n",
+                                                 r, machine.cpu.reg(r), r, machine.cpu.reg(8 + r));
+        // 68030 : piles, registres de contrôle et PMMU (le détail : --inspect-at N cpu,mmu,fpu).
+        if (const Cpu68k::Regs030 r3 = machine.cpu.regs030(); r3.cpu030) {
+            std::fprintf(stderr, "  USP=%08X ISP=%08X MSP=%08X VBR=%08X CACR=%08X SFC=%u DFC=%u\n",
+                         r3.usp, r3.isp, r3.msp, r3.vbr, r3.cacr, r3.sfc, r3.dfc);
+            std::fprintf(stderr, "  TC=%08X TT0=%08X TT1=%08X MMUSR=%04X%s\n", r3.tc, r3.tt0, r3.tt1,
+                         r3.mmusr & 0xFFFF, r3.fpu ? "" : " (no FPU)");
+            if (r3.fpu)
+                std::fprintf(stderr, "  FPCR=%08X FPSR=%08X FPIAR=%08X\n", r3.fpcr, r3.fpsr, r3.fpiar);
+        }
+        // Falcon : où en est le DSP à l'arrêt (attente d'un drapeau hôte côté 68030).
+        if (machine.bus.dsp) {
+            const Dsp56001& d = *machine.bus.dsp;
+            std::fprintf(stderr, "  DSP run=%d PC=%04X SR=%06X HCR=%02X HSR=%02X cycles=%llu warnings=%u\n",
+                         int(d.runState()), d.pc(), d.reg(0x39), d.peek(Dsp56001::X, 0xFFE8) & 0xFF,
+                         d.peek(Dsp56001::X, 0xFFE9) & 0xFF, (unsigned long long)d.cycles(), d.warnings());
+            uint16_t p = d.pc();
+            for (int i = 0; i < 8; ++i) {
+                unsigned w = 1;
+                const std::string s = d.disassemble(p, &w);
+                std::fprintf(stderr, "    p:%04X  %s\n", p, s.c_str());
+                p = uint16_t(p + w);
+            }
+        }
+        return true;
+    };
+
     // Une trame des séquences post-boucle, avec les mêmes instruments que la boucle :
     // sonde avant, puis empreintes, son et capture périodique après.
     auto extraFrame = [&]() {
+        startTraceWindow(framesRun);
         // Mêmes pompes hôte que la boucle : le réseau ne s'arrête pas aux touches.
         if (machine.ne2000.enabled()) machine.ne2000.poll();
 #ifdef NEOST_WITH_NET
@@ -4097,6 +4283,7 @@ int main(int argc, char** argv) {
         hashLines(framesRun);
         if (soundDump) dumpFrame(); else drainFalconAudio();
         periodicShot(framesRun);
+        stoppedEarly = reportStop(framesRun - 1);
     };
     bool mouseButtonHeld = false;
     bool joyScriptWasActive = false;
@@ -4118,11 +4305,7 @@ int main(int argc, char** argv) {
             machine.mfp.setLoopback(true); machine.midi.setLoopback(true); machine.scc.setLoopback(true);
             std::fprintf(stderr, "[headless] loopback connectors plugged at frame %d\n", frame);
         }
-        // Trace fenêtrée (--trace-from N) : branche le hook d'instruction à la trame N.
-        if (traceFrom > 0 && frame == traceFrom && !tracePath.empty()) {
-            machine.cpu.setTracer(&tracer);
-            traceAttached = true;
-        }
+        startTraceWindow(frame);
 #ifdef NEOST_WITH_NET
         if (modem) { modem->poll(); machine.cpu.updateIpl(); }   // TCP entrant, DCD, RI
 #endif
@@ -4134,6 +4317,7 @@ int main(int argc, char** argv) {
         for (const auto& [df, dp] : diskAtList)
             if (frame == df && !mountFloppy(0, dp)) {
                 std::fprintf(stderr, "[headless] --disk-at: cannot load %s\n", dp.c_str());
+                if (floppyOutputConflict) return finishPrinter(1);
                 outFail = true;
             }
         // Injections datées (--keys-at / --joy-at) : pilotage d'un menu de démo en
@@ -4363,70 +4547,28 @@ int main(int argc, char** argv) {
         // s'arrêtant une trame avant l'arrêt annoncé.
         if (soundDump) dumpFrame(); else drainFalconAudio();
         periodicShot(frame + 1);
-        // Point d'arrêt du DSP56001 (--dsp-break) : le DSP est figé AVANT l'instruction, le
-        // 68030 là où le DSP a été rattrapé (cf. Dsp56001.hpp). Les deux états, puis sortie.
-        if (machine.bus.dsp && machine.dsp.breakHit() && !machine.cpu.breakpointHit()) {
-            stoppedEarly = true;
-            std::fprintf(stderr, "[headless] DSP BREAK P:%04X (frame %d)\n%s", machine.dsp.breakHitPc(), frame,
-                         neost::debugreport::report(machine, "dsp").c_str());
-            std::fprintf(stderr, "68030:\n%s", neost::debugreport::report(machine, "cpu").c_str());
-            break;
-        }
-        if (machine.cpu.breakpointHit()) {
-            const uint32_t bpa = machine.cpu.breakpointHitAddr();
-            const bool     isW = machine.cpu.breakpointHitIsWatch();
-            stoppedEarly = true;
-            // --until-pc : point d'arrêt temporaire, rapport à part (pas un BREAK).
-            if (!isW && haveUntil && !untilIsBreak && bpa == untilPc) {
-                std::fprintf(stderr, "[headless] PC=$%06X reached at frame %d\n", untilPc, frame);
-                break;
-            }
-            const uint32_t pc  = machine.cpu.pc();
-            char dis[256]; machine.cpu.disassemble(dis, pc);   // toujours l'instruction au PC
-            uint32_t off = 0;
-            const std::string sym = symbols.nameFor(bpa, &off);
-            char label[128] = "";
-            if (!sym.empty()) std::snprintf(label, sizeof label, " <%s+%u>", sym.c_str(), off);
-            uint32_t wLo = 0, wHi = 0;
-            uint8_t wKind = 0, wAccess = 0;
-            if (isW && machine.cpu.watchRangeHit(wLo, wHi, wKind, &wAccess))   // plage typée
-                std::fprintf(stderr, "[headless] WATCH %s $%06X%s in $%06X-$%06X:%s (frame %d) \xe2\x80\x94 PC=$%06X: %s\n",
-                             wAccess == Cpu68k::WatchWrite ? "write" : "read", bpa, label, wLo, wHi,
-                             wKind == 1 ? "r" : wKind == 2 ? "w" : "rw", frame, pc, dis);
-            else if (isW)   // break-after : bpa = adresse DONNÉE accédée, PC = instruction suivante
-                std::fprintf(stderr, "[headless] WATCH access $%06X%s (frame %d) \xe2\x80\x94 PC=$%06X: %s\n",
-                             bpa, label, frame, pc, dis);
-            else
-                std::fprintf(stderr, "[headless] BREAK $%06X%s (frame %d): %s\n", bpa, label, frame, dis);
-            std::fprintf(stderr, "  PC=%06X SR=%04X\n", pc, machine.cpu.sr());
-            for (int r = 0; r < 8; ++r) std::fprintf(stderr, "  D%d=%08X A%d=%08X\n",
-                                                     r, machine.cpu.reg(r), r, machine.cpu.reg(8 + r));
-            // 68030 : piles, registres de contrôle et PMMU (le détail : --inspect-at N cpu,mmu,fpu).
-            if (const Cpu68k::Regs030 r3 = machine.cpu.regs030(); r3.cpu030) {
-                std::fprintf(stderr, "  USP=%08X ISP=%08X MSP=%08X VBR=%08X CACR=%08X SFC=%u DFC=%u\n",
-                             r3.usp, r3.isp, r3.msp, r3.vbr, r3.cacr, r3.sfc, r3.dfc);
-                std::fprintf(stderr, "  TC=%08X TT0=%08X TT1=%08X MMUSR=%04X%s\n", r3.tc, r3.tt0, r3.tt1,
-                             r3.mmusr & 0xFFFF, r3.fpu ? "" : " (no FPU)");
-                if (r3.fpu)
-                    std::fprintf(stderr, "  FPCR=%08X FPSR=%08X FPIAR=%08X\n", r3.fpcr, r3.fpsr, r3.fpiar);
-            }
-            // Falcon : où en est le DSP à l'arrêt (attente d'un drapeau hôte côté 68030).
-            if (machine.bus.dsp) {
-                const Dsp56001& d = *machine.bus.dsp;
-                std::fprintf(stderr, "  DSP run=%d PC=%04X SR=%06X HCR=%02X HSR=%02X cycles=%llu warnings=%u\n",
-                             int(d.runState()), d.pc(), d.reg(0x39), d.peek(Dsp56001::X, 0xFFE8) & 0xFF,
-                             d.peek(Dsp56001::X, 0xFFE9) & 0xFF, (unsigned long long)d.cycles(), d.warnings());
-                uint16_t p = d.pc();
-                for (int i = 0; i < 8; ++i) {
-                    unsigned w = 1;
-                    const std::string s = d.disassemble(p, &w);
-                    std::fprintf(stderr, "    p:%04X  %s\n", p, s.c_str());
-                    p = uint16_t(p + w);
-                }
-            }
-            break;
-        }
+        stoppedEarly = reportStop(frame);
+        if (stoppedEarly) break;
     }
+    // Les événements datés ne passent que dans la boucle principale. Le seuil
+    // observé est le nombre de trames jouées, même après un arrêt anticipé.
+    auto late = [&](const char* opt, int f) {
+        if (f >= framesRun)
+            std::fprintf(stderr, "[headless] WARNING: %s at frame %d is never applied "
+                                 "(%d main-loop frames ran, --frames %d)\n", opt, f, framesRun, frames);
+    };
+    for (const auto& e : keysAtList)  late("--keys-at", e.first);
+    for (const auto& e : scanAtList)  late("--scancode-at", e.first);
+    for (const auto& e : joyAtList)   late("--joy-at", e.first);
+    for (const auto& e : mouseAtList) late("--mouse-at", e.first);
+    for (const auto& e : diskAtList)  late("--disk-at", e.first);
+    for (const auto& e : keyDownList) late("--key-down", e.first);
+    for (const auto& e : keyUpList)   late("--key-up", e.first);
+    for (const auto& e : joyScrList)  late("--joy-script", e.first);
+    late("--reset-at", resetAt);
+    late("--button-at", buttonAtFrame);
+    late(loopbackAt >= 0 ? "--loopback-at" : "--loopback", loopbackAtFrame);
+
     // Arrêt sur --break / --watch / --until-pc : le CPU est FIGÉ sur le point d'arrêt.
     // --walk-mouse et --keys tournaient quand même — des trames sur un CPU gelé, puis
     // « keys injected » — et l'état final n'était plus celui de l'arrêt. On les saute,
@@ -4442,11 +4584,14 @@ int main(int argc, char** argv) {
     // sonde finale, --save-state et --sound-dump décrivaient l'instant d'avant les
     // touches, la capture celui d'après. Leurs trames passent par extraFrame(),
     // donc par les mêmes empreintes, le même son et les mêmes captures périodiques.
+    auto idle = [&](int n) {
+        for (int i = 0; i < n && !stoppedEarly; ++i) extraFrame();
+    };
     // Diagnostic souris : après boot, on déplace le pointeur en diagonale et on
     // clique au milieu du parcours, pour voir si le curseur GEM apparaît/bouge.
     if (walkMouse) {
-        auto idle   = [&](int n) { for (int i = 0; i < n; ++i) extraFrame(); };
         auto packet = [&](int dx, int dy, bool l) {
+            if (stoppedEarly) return;
             machine.mouseEvent(dx, dy, l, false);
             machine.cpu.updateIpl();
             extraFrame();
@@ -4460,27 +4605,43 @@ int main(int argc, char** argv) {
         idle(3);
         packet(0, 0, false);                                 // 4) relâcher
         idle(40);
-        std::fprintf(stderr, "[headless] sequence: click-drag from Disk A to the centre\n");
+        if (!stoppedEarly)
+            std::fprintf(stderr, "[headless] sequence: click-drag from Disk A to the centre\n");
     }
 
     // Injection de touches (pilotage des menus de diagnostic). Table de scancodes
     // ST (jeu « PC/AT » du clavier ST) pour A-Z, 0-9 et Entrée ; on envoie make
     // puis break, avec quelques trames de battement, puis on laisse tourner.
-    if (!keys.empty()) {
-        auto idle = [&](int n) { for (int i = 0; i < n; ++i) extraFrame(); };
+    if (!stoppedEarly && !keys.empty()) {
         for (char c : keys) {
+            if (stoppedEarly) break;
             const uint8_t sc = stScancode(c);
             if (!sc) continue;
             machine.keyEvent(sc, true);  machine.cpu.updateIpl(); idle(2);
+            if (stoppedEarly) break;
             machine.keyEvent(sc, false); machine.cpu.updateIpl(); idle(2);
         }
         // « Branche » le connecteur de bouclage RS232 APRÈS la navigation clavier :
         // s'il était branché plus tôt, l'écho du rapport série imprimé en console au
         // boot reviendrait en réception et serait lu comme entrée terminal → le test
         // clavier échouerait. Le technicien le branche juste avant de lancer le test S.
-        if (loopback) { machine.mfp.setLoopback(true); machine.midi.setLoopback(true); machine.scc.setLoopback(true); }
+        if (loopback && !stoppedEarly) {
+            machine.mfp.setLoopback(true); machine.midi.setLoopback(true); machine.scc.setLoopback(true);
+        }
         idle(frames);   // laisse les tests déclenchés s'exécuter
-        std::fprintf(stderr, "[headless] keys injected: \"%s\"\n", keys.c_str());
+        if (!stoppedEarly) std::fprintf(stderr, "[headless] keys injected: \"%s\"\n", keys.c_str());
+    }
+
+    if (haveUntil && !untilReached) {
+        std::fprintf(stderr, "[headless] --until-pc target $%06X not reached (%d frames run)\n",
+                     untilTarget, framesRun);
+        outFail = true;
+    }
+
+    if (shotEvery > 0 && !periodicShotAttempted) {
+        std::fprintf(stderr, "[headless] --shot-every: no capture frame reached "
+                             "(%d frames run, period %d, start %d)\n", framesRun, shotEvery, shotFrom);
+        outFail = true;
     }
 
     // Dernier échantillon : sans lui, l'état FINAL — celui que --save-state grave et
@@ -4689,12 +4850,10 @@ int main(int argc, char** argv) {
                      "no dump written\n", dumpAtFrame, dumpLen);
         outFail = true;
     }
-    // Même garde pour --trace-from : trame jamais atteinte (>= --frames, ou sortie
-    // anticipée sur --break/--until-pc) → le fichier de trace existe mais est VIDE,
-    // et le diff oracle en aval croirait re-lire une trace fraîche.
-    if (traceFrom > 0 && !tracePath.empty() && !traceAttached) {
+    // Une fenêtre non atteinte n'a jamais ouvert sa destination.
+    if (traceFrom >= 0 && !traceWindowReached) {
         std::fprintf(stderr, "[headless] --trace-from frame %d never reached "
-                     "(%d frames run) — trace is empty\n", traceFrom, frames);
+                     "(%d frames run) — no trace written\n", traceFrom, framesRun);
         outFail = true;
     }
 
@@ -4716,6 +4875,10 @@ int main(int argc, char** argv) {
             outFail = true;
         }
         consoleLog = nullptr;
+    }
+    if (std::fflush(stdout) != 0 || std::ferror(stdout)) {
+        std::fprintf(stderr, "[headless] FAILED to write stdout — output is incomplete\n");
+        outFail = true;
     }
     return finishPrinter(outFail ? 1 : 0);   // une sortie fichier a échoué → visible du runner
 }

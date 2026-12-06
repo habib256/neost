@@ -1,6 +1,6 @@
 # Community 49
 
-> 34 nodes
+> 33 nodes
 
 ## Key Concepts
 
@@ -29,26 +29,25 @@
 - **_run_one_buffered()** (3 connections) — `tools/run_etalons.py`
 - **run_selftest()** (3 connections) — `tools/run_etalons.py`
 - **ladder_summary()** (2 connections) — `tools/run_etalons.py`
-- *... and 9 more nodes in this community*
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 26](Community_26.md) (10 shared connections)
-- [Community 459](Community_459.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 100](Community_100.md) (2 shared connections)
-- [Community 313](Community_313.md) (1 shared connections)
-- [Community 185](Community_185.md) (1 shared connections)
+- [Community 359](Community_359.md) (5 shared connections)
+- [Community 18](Community_18.md) (5 shared connections)
+- [Community 26](Community_26.md) (4 shared connections)
+- [Community 96](Community_96.md) (2 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 224](Community_224.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `tools/run_etalons.py`
 
 ## Audit Trail
 
-- EXTRACTED: 91 (97%)
+- EXTRACTED: 90 (97%)
 - INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 

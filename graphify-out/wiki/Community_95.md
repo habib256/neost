@@ -1,61 +1,53 @@
 # Community 95
 
-> 49 nodes
+> 41 nodes
 
 ## Key Concepts
 
-- **.loadImage()** (33 connections) — `src/io/Fdc.hpp`
-- **.restoreMediaPair()** (16 connections) — `src/io/Fdc.hpp`
-- **.writeBack()** (14 connections) — `src/io/Fdc.hpp`
-- **Fdc::MediaCopy** (12 connections) — `src/io/Fdc.cpp`
-- **vector** (12 connections)
-- **.present()** (11 connections) — `src/io/Fdc.hpp`
-- **.eject()** (10 connections) — `src/io/Fdc.hpp`
-- **string** (10 connections)
-- **.recreateMediaFile()** (9 connections) — `src/io/Fdc.hpp`
-- **.sameHostFile()** (9 connections) — `src/io/Fdc.hpp`
-- **Fdc::mediaSelfTest()** (9 connections) — `src/io/Fdc.cpp`
-- **.copyMedia()** (8 connections) — `src/io/Fdc.hpp`
-- **decodeMsa()** (8 connections) — `src/io/Fdc.cpp`
-- **encodeMsa()** (8 connections) — `src/io/Fdc.cpp`
-- **MediaCopy** (8 connections)
-- **.recreateMediaIfAllowed()** (7 connections) — `src/io/Fdc.hpp`
-- **.restoreMedia()** (7 connections) — `src/io/Fdc.hpp`
-- **.transitionSetState()** (7 connections) — `src/io/Fdc.hpp`
-- **Fdc::msaSelfTest()** (7 connections) — `src/io/Fdc.cpp`
-- **decodeContainer()** (7 connections) — `src/io/Fdc.cpp`
-- **decodeDim()** (7 connections) — `src/io/Fdc.cpp`
-- **A30 — les parseurs d'images disquette passent au fuzzer, et la CI ne bâtissait pas ce qu'elle lance (2026-08-28)** (7 connections) — `CHANGELOG.md`
-- **.mediaCopyBytes()** (6 connections) — `src/io/Fdc.hpp`
-- **decodeDimLax()** (6 connections) — `src/io/Fdc.cpp`
-- **hasExtension()** (6 connections) — `src/io/Fdc.cpp`
-- *... and 24 more nodes in this community*
+- **FloppyDisk** (37 connections) — `src/io/Fdc.hpp`
+- **StOverrideTrack** (9 connections) — `src/io/Fdc.hpp`
+- **ImgFormat** (4 connections) — `src/io/Fdc.hpp`
+- **TransitionPhase** (4 connections) — `src/io/Fdc.hpp`
+- **.computeFloppyDensity()** (4 connections) — `src/io/Fdc.hpp`
+- **ImgType** (3 connections) — `src/io/Fdc.hpp`
+- **Fdc::stOverrideHere()** (3 connections) — `src/io/Fdc.cpp`
+- **vector** (3 connections)
+- **map** (1 connections)
+- **unique_ptr** (1 connections)
+- **density** (1 connections) — `src/io/Fdc.hpp`
+- **gen** (1 connections) — `src/io/Fdc.hpp`
+- **headTrack** (1 connections) — `src/io/Fdc.hpp`
+- **hostImage** (1 connections) — `src/io/Fdc.hpp`
+- **hostWriteBack** (1 connections) — `src/io/Fdc.hpp`
+- **image** (1 connections) — `src/io/Fdc.hpp`
+- **FMT_DIM** (1 connections) — `src/io/Fdc.hpp`
+- **FMT_MSA** (1 connections) — `src/io/Fdc.hpp`
+- **FMT_ST** (1 connections) — `src/io/Fdc.hpp`
+- **IMG_ST** (1 connections) — `src/io/Fdc.hpp`
+- **IMG_STX** (1 connections) — `src/io/Fdc.hpp`
+- **msaSides** (1 connections) — `src/io/Fdc.hpp`
+- **msaSpt** (1 connections) — `src/io/Fdc.hpp`
+- **path** (1 connections) — `src/io/Fdc.hpp`
+- **raw** (1 connections) — `src/io/Fdc.hpp`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (70 shared connections)
-- [Community 248](Community_248.md) (5 shared connections)
-- [Community 130](Community_130.md) (5 shared connections)
-- [Community 283](Community_283.md) (4 shared connections)
-- [Community 160](Community_160.md) (4 shared connections)
-- [Community 201](Community_201.md) (4 shared connections)
-- [Community 176](Community_176.md) (4 shared connections)
-- [Community 34](Community_34.md) (3 shared connections)
-- [Community 319](Community_319.md) (3 shared connections)
-- [Community 508](Community_508.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 228](Community_228.md) (2 shared connections)
+- [Community 23](Community_23.md) (10 shared connections)
+- [Community 12](Community_12.md) (4 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 135 (63%)
-- INFERRED: 80 (37%)
+- EXTRACTED: 58 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

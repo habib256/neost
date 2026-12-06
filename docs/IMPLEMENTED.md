@@ -220,7 +220,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
 
 - **Falcon030** (2026-11-28). Profil 68030, ST-RAM de 1, 4 ou 14 Mio, straps et contrôle de bus. Quatre balayages de lectures MMIO confrontés aux relevés matériels. NVRAM conservée dans la configuration de bureau, RTC et VIDEL. GPIP2 = IRQ de l'ACIA MIDI, blitter à 16 MHz selon le bit 2 de `$FF8007` (2026-12-04, [B]). TOS 4.02 et 4.04 atteignent le bureau GEM sans disque et réagissent à la souris. [Configuration et relevés](FALCON_BRINGUP.md)
   - Cycles de bus du 68030 (2026-12-04) : port de 16 bits, cycle asynchrone de 4 horloges en ST-RAM ([B] Service Guide § 2.1.4), ROM et E/S en 4 ([F]) ; BRA en 6 horloges et remise du cache de données dans la table de Moira ([B] MC68030 UM § 11.6.15, § 11.4), sauf aux queues nulles des tableaux fea et fiea (format complet de l'extension ; `#,(d16,An)`, `#.L,(An)`, `#.L,-(An)` derrière un immédiat, 2026-12-05, § 11.6.1-11.6.2) ; chaque opérande compte pour lui-même, MOVEM et CMPM compris (2026-12-05, § 7.2.3) ; la boucle de calibrage d'Entracte (EXA) passe, forgée dans `tools/run_bus030_bench.py`. [Modèle et banc](FALCON_BRINGUP.md#cycles-de-bus-du-68030)
-- **Falcon030 + 68040 générique, expérimental** (2026-12-05) : `--falcon-cpu 68040|68lc040`, `--falcon-cpu-mhz 16|32`, `falcon_cpu=` et `falcon_cpu_mhz=` de `neost.cfg` (GUI sans contrôle). Processeur nu, **pas une carte réelle** (ni Afterburner040 ni CT60) : 68040 de Moira (non cycle-exact), DSACK 32 bits et découpe vers le bus de 16 bits ([B] M68040UM § 7.2, durées [F]), espace de 32 bits avec RAM rapide en `$01000000` (`--tt-ram`) et image `$FFxxxxxx`, access error format `$7` reprise par relance, MMU 040, FPU intégrée (FSIN au vecteur 11), caches absents (cohérence parfaite, [F]), état v87. EmuTOS 512k démarre jusqu'au bureau (`_CPU` 40, `_FPU` `$00080000`, RAM rapide dans `ramtop` et `Mxalloc`, même jarre qu'Hatari `--cpulevel 4`) ; TOS 4.04 s'arrête sur son premier `PMOVE`. Juge : `tools/run_falcon040.py`. [Guide et limites](FALCON_BRINGUP.md#falcon-à-68040-générique-expérimental)
+- **Falcon030 + 68040 générique, expérimental** (2026-12-05) : `--falcon-cpu 68040|68lc040`, `--falcon-cpu-mhz 16|32`, `falcon_cpu=` et `falcon_cpu_mhz=` de `neost.cfg` (GUI sans contrôle). Processeur nu, **pas une carte réelle** (ni Afterburner040 ni CT60) : 68040 de Moira (non cycle-exact), DSACK 32 bits et découpe vers le bus de 16 bits ([B] M68040UM § 7.2, durées [F]), espace de 32 bits avec RAM rapide en `$01000000` (`--tt-ram`) et image `$FFxxxxxx`, access error format `$7` reprise par relance, MMU 040, FPU intégrée (FSIN au vecteur 11), caches absents (cohérence parfaite, [F]), état v88. EmuTOS 512k démarre jusqu'au bureau (`_CPU` 40, `_FPU` `$00080000`, RAM rapide dans `ramtop` et `Mxalloc`, même jarre qu'Hatari `--cpulevel 4`) ; TOS 4.04 s'arrête sur son premier `PMOVE`. Juge : `tools/run_falcon040.py`. [Guide et limites](FALCON_BRINGUP.md#falcon-à-68040-générique-expérimental)
 - **Falcon030, VIDEL** (2026-12-04) :
   - Puce par instance (`core/Videl.cpp`) sur toute la plage `$FF8200-$FF82FF` et la palette `$FF9800` : base et compteur vidéo lisible et inscriptible, `$FF820A`, LOF, LWD, palette ST 12 bits (octet répliqué, [B] MC68030 UM table 7-5), `$FF8260` qui recharge LWD et VMD, défilement fin `$FF8264/65`, SPSHIFT, HHT…HEE, VFT…VSS, VCO, VMD, HHC et VFC suivant le faisceau.
   - Image : 1, 2, 4, 8 plans, 16 bits RGB565 et overlay RGB555 + X ([B] Toolkit Video.1), palette ST ou Falcon selon le dernier registre écrit, banque de 16 couleurs (bordure à l'entrée 0, [D] Falcon_MiSTer), lignes doublées, entrelacé, bordures d'après HBE/HBB/HDB, VCO bit 8 et VBE/VBB/VDB (aucune en mono), moniteurs VGA, RGB, TV et mono (bit 5 d'overlay en true color, [B] Toolkit Hardware.12) ; synchro externe relue (`$FF820A` bit 0, SPSHIFT bits 5-6), horloge externe sans genlock = image noire. True color sur VGA : pixel de 2 horloges, 1 si VMD bit 3 ([D] Falcon_MiSTer, « 124 Beers Later »).
@@ -255,6 +255,9 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   - Jeu de commandes MMC commun (`io/CdRom`) sur image ISO 9660 en lecture seule : TEST UNIT READY, REQUEST SENSE, INQUIRY, READ CAPACITY, READ(10/12), READ CD, SEEK, READ TOC (formats 0, 1, 2), READ SUB-CHANNEL, READ HEADER, MODE SENSE/SELECT, PREVENT, START STOP, MECHANISM STATUS ; unit attention à la mise sous tension, au RST du bus SCSI et au changement de disque ([B] SCSI-2 10L, SFF-8020i 2.6, MMC 10A).
   - Audio CD (2026-12-04) : feuilles `.cue` (`io/CdImage` : pistes audio et données, MODE1/2048, MODE1/2352, MODE2, index, pré-gap, sessions), PLAY AUDIO(10)/(12)/MSF, PLAY AUDIO TRACK INDEX (SCSI), PAUSE/RESUME, STOP, READ SUB-CHANNEL (statut 11h-15h, MCN, ISRC), READ TOC multipiste et multisession, READ CD par tranches du secteur brut, page 0Eh. Son : sortie ligne mêlée côté hôte (TT, Falcon) ou prise micro du Falcon par l'ADC ([B] Toolkit Hardware.33), ou entrée « Audio In » mêlée au PSG (2026-12-05 : `cd_audio=audioin` et la liste du GUI aussi), `--cd-audio`, `cd_audio=`. Juge : `run_cdrom.py` (sinus au dump son, sous-canal, reprise en pleine lecture). [Détail](FALCON_BRINGUP.md#audio-cd)
   - ATAPI sur l'IDE du Falcon (`--ide-cd ID=ISO`) : signature 14h/EBh, IDENTIFY PACKET DEVICE, PACKET et blocs DRQ bornés par le compte d'octets, raison d'interruption, DEVICE RESET ([B] ATA/ATAPI-4 r18).
+  - Changement de CD à chaud (2026-12-06) : un transfert ATAPI ou SCSI interrompu
+    rend CHECK CONDITION. Un branchement avec une image CD refusée conserve le
+    disque dur ou le lecteur en place. [Détail](FALCON_BRINGUP.md#lecteur-de-cd-rom)
   - Cible SCSI de type 5 sur le 5380 du TT et du Falcon (`--scsi-cd ID=ISO`), formes de 6 octets et descripteur de bloc en plus.
   - Juges : `tools/run_cdrom.py` (ISO forgée parcourue par une cartouche 68030 sur les quatre branchements, reprise d'état en pleine commande), `tests/cdrom_logic.cpp`. Pilotes réels : MetaDOS 2.3 + `FALCON.BOS` (Falcon, TOS 4.04 et EmuTOS) et MetaDOS 2.60 + `CDARGEN.BOS` (TT, EmuTOS) lisent le fichier témoin à l'octet.
   - Setters `Machine::connectIdeCdRom`, `changeIdeCdRom`, `connectScsiCdRom`, `changeScsiCdRom`, `disconnectScsiCdRom`. Page Hard disks du GUI (brancher, insérer, éjecter, forcer), clés `ide_cd=`, `ide2_cd=`, `scsi_cd=ID:ISO` relues par `--from-cfg`, contenu `.iso` ou `.cue` du cœur libretro (SCSI ID 6 ou ATAPI, disques suivants dans Disc Control), disque dur, CD et TT-RAM depuis les menus Android et web. MetaDOS 2.60 + `CDARGEN.BOS` lit aussi le témoin exact sous TOS 3.06 depuis la rafale de cache réservée à la TT-RAM. [Détail](FALCON_BRINGUP.md#lecteur-de-cd-rom)
@@ -1060,7 +1063,11 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   disques durs et écritures STX, comme le `.state`. Gardé par `neost-selftest`
   (`tests/libretro_frontier_logic.cpp`). Sur le web, le bouton *Save state* écrit cet
   état, et la reprise recrée une disquette déposée disparue avec la page
-  (`Fdc::recreateMediaFile`, dans son conteneur .st/.msa/.dim) ; banc `--only statedisk`.
+  (`Fdc::recreateMediaFile`, dans son conteneur .st/.msa/.dim). Si le secteur de démarrage
+  ne décrit pas une géométrie utilisable par le conteneur MSA ou DIM, NeoST choisit une
+  géométrie qui couvre exactement l'image et conserve tous les secteurs à l'octet près,
+  secteur de démarrage compris. Banc `--only statedisk` et
+  `tests/media_writeback_logic.cpp`.
 - **Frontière libretro** (2026-11-24, `docs/LIBRETRO.md`) : `Machine::switchTos`,
   `armAudioClocks`, `freezeHostClocks`, `setJoysticks` (recettes que les frontends
   recopiaient) ; journaux du cœur détournables (`neost::log::setSink`) ; verrous du cadrage
@@ -1260,16 +1267,34 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   le `.msa` et le `.dim` (ré-encodés) ; `.stx`/`.ipf` en overlay `.wd1772`, protégées si le
   fichier hôte est en lecture seule. Un `.dim` à en-tête non standard (extension `.dim`,
   signature `BB`) perd son en-tête et se monte en lecture seule. Une image n'entre que dans
-  un lecteur à la fois (`Fdc::loadImage`, `.wd1772` partagé compris).
+  un lecteur à la fois. Au montage, NeoST détermine par le contenu si l'image a un compagnon.
+  Un compagnon `.wd1772` doit être distinct des deux images et de l'autre compagnon, même
+  si les chemins sont différents mais désignent le même fichier.
 - **Écritures STX/IPF dans les copies de média et l'état autonome** (2026-11-25, état v2) :
   `StxImage::overlayBytes`/`loadOverlayBytes` (le format `.wd1772` en mémoire),
   `copyBaseTo` (retour à l'image d'origine, durées de tour d'IPF conservées) ;
   `Fdc::copyMedia`/`writeMedia` portent l'overlay, `restoreMedia` le rejoue et réécrit ou
   efface le compagnon `.wd1772`. Un état v1 se relit, overlay du lecteur laissé tel quel.
-  Depuis le 2026-12-03, une image `.st`/`.msa`/`.dim` dont la TAILLE a changé depuis l'état est
-  refusée (elle finissait en mélange des deux). Le compagnon garde les blocs d'un autre dump du
-  même nom, et celui qui ne se relit pas en entier est copié en `.wd1772.bak` avant d'être
-  récrit. Réécritures entières (`.msa`, `.wd1772`) par `util/HostFile` : liens suivis, droits
+  La persistance vérifie les droits actuels de l'image STX/IPF. Si elle est en lecture
+  seule, l'overlay reste en mémoire. Pour supprimer un compagnon devenu vide, NeoST exige
+  un fichier ordinaire inscriptible, y compris si le chemin passe par un lien symbolique.
+  Avant une écriture ou une suppression, NeoST compare le compagnon au dernier contenu lu
+  ou persisté. Si le fichier est apparu, a disparu, a changé ou ne peut pas être relu, les
+  écritures restent en mémoire. Un remontage recharge le compagnon présent sur l'hôte.
+  La reprise refuse une image `.st`/`.msa`/`.dim` remontée dont la taille logique diffère de
+  celle de l'état. Avant de réécrire une image déjà montée (état ou retour arrière), NeoST
+  relit le fichier hôte et vérifie son format, sa taille logique et ses secteurs. La comparaison
+  porte sur le contenu lu au montage, mis à jour à chaque écriture réussie sur l'hôte. Une
+  modification externe est refusée avant de toucher à la session. Si les secteurs sur l'hôte
+  correspondent déjà à l'état demandé, NeoST reprend la session sans réécrire le fichier.
+  Après des écritures en mémoire seule, une reprise avec persistance activée restaure les
+  secteurs qui diffèrent sur l'hôte, même si l'invité a déjà retrouvé leur contenu sauvegardé.
+  La reprise en mémoire seule ne relit pas ce fichier. Avant toute réécriture lors d'une
+  reprise, NeoST vérifie aussi que les images et les compagnons restent distincts, même si
+  un lien créé depuis le montage fait désormais désigner le même fichier à deux chemins. Le compagnon
+  garde les blocs d'un autre dump du même nom. Un compagnon lu mais partiellement décodable
+  est copié en `.wd1772.bak` avant d'être récrit. Réécritures entières (`.msa`, `.wd1772`) par
+  `util/HostFile` : liens suivis, droits
   gardés, lecture seule respectée. Tests : `tests/media_writeback_logic.cpp`.
   Test `stxOverlayStateCases` (`tests/fdc_mount_guard_logic.cpp`). Le retour arrière garde
   sa barrière `stxWrites` (TODO § 7).
@@ -1594,6 +1619,10 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   le mauvais fichier hôte quand un nom contient `: ? \ /` ou des points en trop.
 - **GEMDOS** (2026-10-20) : tampons et noms de fichiers lus aussi dans le port cartouche
   (`$FA0000-$FBFFFF`), comme le TOS ; codes d'erreur confrontés à `gemdos.c`.
+- **Gros fichiers hôtes** (2026-12-06) : `Fread` borne la demande à la longueur restante
+  avant toute conversion sur 32 bits. `Fseek` rend `ERANGE` et garde la position si le
+  résultat dépasse le maximum signé de D0 (2 Gio − 1 octet). Test sur un fichier creux de
+  4 Gio dans `tests/gemdos_names_logic.cpp`.
 
 ## Audio
 
@@ -2755,6 +2784,13 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   et ce qu'un profil ne dit pas reste inchangé au chargement. Charger = `reqRebuild`
   (`applyConfig`) + requêtes de montage pour les lecteurs. Nom de fichier assaini
   (anti-traversée de chemin). **Écriture interdite en kiosk** (config figée), lecture OK.
+- **Écriture de `neost.cfg` et des profils (2026-12-06)** : chaque sauvegarde réserve
+  son propre temporaire à côté de la destination. Elle conserve le lien symbolique
+  éventuel et les droits du fichier existant. Une destination en lecture seule est
+  signalée. Le repli historique sur `neost.cfg` dans le répertoire courant est réservé
+  au cas où la destination principale est absente. La sonde de démarrage réserve
+  aussi son propre temporaire. Un profil est appliqué après lecture complète d'un
+  fichier ordinaire.
 - **Son du lecteur mémorisé** (`drivesound=`, 2026-08-10) : la case « Floppy drive sound »
   ne survivait pas au relancement. Le câblage `DriveSound`→`Audio` suit désormais la
   DISPONIBILITÉ des échantillons (`roms/drivesound/`) et non le réglage — qui reste

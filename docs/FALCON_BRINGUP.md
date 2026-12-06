@@ -976,9 +976,18 @@ Il se branche de deux façons, sur le même jeu de commandes MMC (`io/CdRom`) :
 - en SCSI sur le 5380 : `--scsi-cd N=disque.iso`, N de 0 à 6, sur un ID libre.
 
 `Machine` offre `connectIdeCdRom`, `changeIdeCdRom`, `connectScsiCdRom`,
-`changeScsiCdRom` et `disconnectScsiCdRom`. Changer de disque se fait à chaud et lève
-l’unit attention ; l’éjection est refusée si l’invité a posé PREVENT, sauf si elle est
-forcée.
+`changeScsiCdRom` et `disconnectScsiCdRom`. Le branchement valide l'image CD avant de
+retirer le disque dur ou le lecteur déjà en place. Changer de disque se fait à chaud
+et lève l’unit attention ; l’éjection est refusée si l’invité a posé PREVENT, sauf si
+elle est forcée.
+
+Si l'hôte remplace ou éjecte le CD pendant une phase de données, NeoST termine la
+commande par CHECK CONDITION avec le sense UNIT ATTENTION (support changé, `28h`,
+sauf unit attention de mise sous tension en attente). L'ATAPI retire DRQ et annule
+le bloc différé ; le SCSI passe en STATUS, avec REQ tenu bas tant que l'ACK de
+l'ancienne phase est encore haut. Le changement de fichier côté hôte est une
+convention de NeoST. `tests/cdrom_logic.cpp` vérifie les refus, l'éjection pendant
+une lecture, l'insertion entre deux blocs ATAPI et la sauvegarde dans ces transitions.
 
 Dans le GUI, page Hard disks : la case *ATAPI CD-ROM drive* fait d’une unité IDE du
 Falcon un lecteur, la liste *SCSI CD-ROM drive* en branche un sur un ID SCSI libre du TT
@@ -1119,6 +1128,13 @@ python3 tools/run_falcon040.py [--cpu 68lc040]      # banc, palier complet
 Clés `falcon_cpu=68030|68040|68lc040` et `falcon_cpu_mhz=16|32` de `neost.cfg`, lues par le
 GUI et `--from-cfg` ; `--falcon-cpu-mhz 32` en headless. La page Machine du GUI n'a pas encore
 de contrôle. `--fpu` est ignoré (pas d'interface coprocesseur sur le 68040).
+
+Un reset à chaud conserve le contenu de la RAM rapide. Un reset à froid ou une
+reconfiguration du même profil efface son contenu et conserve sa taille. Le changement de
+type de machine retire la RAM rapide du profil quitté. En revenant au Falcon, le GUI
+réapplique le processeur, la fréquence et la taille configurés. Si un chargement d'état
+échoue et que le retour à l'état précédent échoue aussi, NeoST redémarre avec le même
+processeur, la même fréquence et la même taille de RAM rapide.
 
 | Point | Modèle | Grade et source |
 |---|---|---|

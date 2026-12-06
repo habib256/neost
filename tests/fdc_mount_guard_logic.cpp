@@ -260,6 +260,36 @@ void sameFileCases(Checks& c, const fs::path& dir) {
     Rig s;
     c.equal("STX en A", s.fdc.loadImage(stx.string(), 0), true);
     c.equal("même compagnon .wd1772 : refusé en B", s.fdc.loadImage(ipfName.string(), 1), false);
+    writeFile(ipfName, stImage());
+    c.equal("image brute nommée .ipf : pas de compagnon", s.fdc.loadImage(ipfName.string(), 1), true);
+
+    const auto custom = dir / "custom.img";
+    const auto suffixed = dir / "custom.img.stx";
+    writeFile(custom, stxImage());
+    writeFile(suffixed, stxImage());
+    c.equal("STX avec suffixe standard en A", s.fdc.loadImage(suffixed.string(), 0), true);
+    c.equal("STX avec suffixe libre : même compagnon refusé", s.fdc.loadImage(custom.string(), 1), false);
+    c.equal("lecteur B gardé après refus", s.fdc.mountedPath(1) == ipfName.string(), true);
+
+    const auto companion = dir / "custom.img.wd1772";
+    writeFile(companion, stImage());
+    c.equal("compagnon utilisé comme image en B : refus", s.fdc.loadImage(companion.string(), 1), false);
+    s.fdc.eject(0);
+    c.equal("média brut en B après éjection de A", s.fdc.loadImage(companion.string(), 1), true);
+    c.equal("image en B utilisée comme compagnon de A : refus", s.fdc.loadImage(custom.string(), 0), false);
+
+    s.fdc.eject(1);
+    const auto aliasedBase = dir / "aliased.stx";
+    const auto aliasedCompanion = dir / "aliased.wd1772";
+    const auto original = stxImage();
+    writeFile(aliasedBase, original);
+    std::error_code ec;
+    fs::create_hard_link(aliasedBase, aliasedCompanion, ec);
+    if (ec == std::errc::operation_not_supported) return;
+    c.equal("lien entre image et propre compagnon", !ec, true);
+    if (ec) return;
+    c.equal("image et propre compagnon aliasés : refus", s.fdc.loadImage(aliasedBase.string(), 0), false);
+    c.equal("image d'origine intacte", readFile(aliasedBase) == original, true);
 }
 
 void noDiskCases(Checks& c) {
