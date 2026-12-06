@@ -1,15 +1,11 @@
 # Community 87
 
-> 40 nodes
+> 36 nodes
 
 ## Key Concepts
 
 - **Fdc.hpp** (51 connections) — `src/io/Fdc.hpp`
 - **WrittenTrack.hpp** (8 connections) — `src/io/WrittenTrack.hpp`
-- **Bus** (4 connections) — `src/io/Fdc.hpp`
-- **Mfp** (4 connections) — `src/io/Fdc.hpp`
-- **YM2149** (4 connections) — `src/io/Fdc.hpp`
-- **.Fdc()** (4 connections) — `src/io/Fdc.hpp`
 - **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
 - **WrittenTrack.cpp** (4 connections) — `src/io/WrittenTrack.cpp`
 - **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
@@ -29,17 +25,25 @@
 - **INT_COND_IP** (1 connections) — `src/io/Fdc.cpp`
 - **IRQ_COMPLETE** (1 connections) — `src/io/Fdc.cpp`
 - **IRQ_FORCED** (1 connections) — `src/io/Fdc.cpp`
-- *... and 15 more nodes in this community*
+- **IRQ_HDC** (1 connections) — `src/io/Fdc.cpp`
+- **IRQ_INDEX** (1 connections) — `src/io/Fdc.cpp`
+- **IRQ_OTHER** (1 connections) — `src/io/Fdc.cpp`
+- **STR_BUSY** (1 connections) — `src/io/Fdc.cpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 228](Community_228.md) (10 shared connections)
-- [Community 452](Community_452.md) (9 shared connections)
-- [Community 12](Community_12.md) (6 shared connections)
+- [Community 452](Community_452.md) (7 shared connections)
+- [Community 228](Community_228.md) (6 shared connections)
+- [Community 129](Community_129.md) (3 shared connections)
 - [Community 23](Community_23.md) (2 shared connections)
 - [Community 223](Community_223.md) (2 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
+- [Community 213](Community_213.md) (1 shared connections)
+- [Community 158](Community_158.md) (1 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
+- [Community 122](Community_122.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
 - [Community 436](Community_436.md) (1 shared connections)
 
 ## Source Files
@@ -51,7 +55,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 74 (100%)
+- EXTRACTED: 64 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,34 +1,39 @@
 # Community 306
 
-> 10 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **PsgResetRig** (12 connections) — `tests/psg_reset_logic.cpp`
-- **.write()** (2 connections) — `tests/psg_reset_logic.cpp`
-- **vector** (1 connections)
-- **Bus** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/psg_reset_logic.cpp`
-- **portACalls** (1 connections) — `tests/psg_reset_logic.cpp`
-- **portBCalls** (1 connections) — `tests/psg_reset_logic.cpp`
-- **printed** (1 connections) — `tests/psg_reset_logic.cpp`
-- **psg** (1 connections) — `tests/psg_reset_logic.cpp`
+- **ResetRig** (11 connections) — `tests/scc_channel_reset_logic.cpp`
+- **testSccChannelReset()** (7 connections) — `tests/scc_channel_reset_logic.cpp`
+- **scc_channel_reset_logic.cpp** (6 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.write()** (5 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.control()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.configure()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.resetChannel()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.ResetRig()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.pending()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.pop()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
+- **main()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_channel_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 88](Community_88.md) (3 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/psg_reset_logic.cpp`
+- `tests/scc_channel_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 28 (88%)
+- INFERRED: 4 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

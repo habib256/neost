@@ -1,53 +1,55 @@
 # Community 159
 
-> 26 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **Touch** (18 connections) — `src/android/main_android.cpp`
-- **handleTouch()** (9 connections) — `src/android/main_android.cpp`
-- **Finger** (6 connections) — `src/android/main_android.cpp`
-- **2026-11-18 — Web : commandes tactiles et plein écran sur iPhone** (4 connections) — `CHANGELOG.md`
-- **.slotOf()** (3 connections) — `src/android/main_android.cpp`
-- **SDL_FingerID** (3 connections)
-- **.freeSlot()** (2 connections) — `src/android/main_android.cpp`
-- **.promote()** (2 connections) — `src/android/main_android.cpp`
-- **Chasse round 3 : trois axes rendent ZÉRO, et la lentille de régression démolit deux de mes correctifs (2026-09-01)** (2 connections) — `CHANGELOG.md`
-- **SDL_Event** (1 connections)
-- **Uint64** (1 connections)
-- **active** (1 connections) — `src/android/main_android.cpp`
-- **count** (1 connections) — `src/android/main_android.cpp`
-- **f** (1 connections) — `src/android/main_android.cpp`
-- **id** (1 connections) — `src/android/main_android.cpp`
-- **used** (1 connections) — `src/android/main_android.cpp`
-- **x** (1 connections) — `src/android/main_android.cpp`
-- **y** (1 connections) — `src/android/main_android.cpp`
-- **kMax** (1 connections) — `src/android/main_android.cpp`
-- **mover** (1 connections) — `src/android/main_android.cpp`
-- **moverOk** (1 connections) — `src/android/main_android.cpp`
-- **peak** (1 connections) — `src/android/main_android.cpp`
-- **remX** (1 connections) — `src/android/main_android.cpp`
-- **remY** (1 connections) — `src/android/main_android.cpp`
-- **startMs** (1 connections) — `src/android/main_android.cpp`
-- *... and 1 more nodes in this community*
+- **.checkArea()** (19 connections) — `src/io/GemdosHd.hpp`
+- **ProcPaths** (11 connections) — `src/io/GemdosHd.hpp`
+- **.readLong()** (11 connections) — `src/io/GemdosHd.hpp`
+- **.ensureEntry()** (10 connections) — `src/io/GemdosHd.hpp`
+- **.chainEntry()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.currentBasepage()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.procEntry()** (7 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::reapDead()** (7 connections) — `src/io/GemdosHd.cpp`
+- **ForcedHandle** (6 connections) — `src/io/GemdosHd.hpp`
+- **.effectiveState()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.freezeChildren()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.readByte()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.setCurrentPath()** (6 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::currentDrive()** (6 connections) — `src/io/GemdosHd.cpp`
+- **.backingHandle()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.currentPath()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.getString()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.openByOther()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.setForcedHandle()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.readWord()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeByte()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeLong()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeWord()** (4 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::currentBasepage()** (4 connections) — `src/io/GemdosHd.cpp`
+- **.getValidFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 588](Community_588.md) (2 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
+- [Community 47](Community_47.md) (29 shared connections)
+- [Community 17](Community_17.md) (27 shared connections)
+- [Community 230](Community_230.md) (5 shared connections)
+- [Community 644](Community_644.md) (3 shared connections)
+- [Community 123](Community_123.md) (1 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/android/main_android.cpp`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (89%)
-- INFERRED: 4 (11%)
+- EXTRACTED: 79 (65%)
+- INFERRED: 43 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

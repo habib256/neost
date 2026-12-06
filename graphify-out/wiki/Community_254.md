@@ -1,13 +1,12 @@
 # Community 254
 
-> 30 nodes
+> 28 nodes
 
 ## Key Concepts
 
 - **Logiciels étalons — cas limites d'émulation** (18 connections) — `docs/TEST_SOFTWARE.md`
 - **Suite headless NeoST (`tools/run_etalons.py`)** (7 connections) — `docs/TEST_SOFTWARE.md`
 - **⚠ Configuration : PAL/NTSC et couverture de la suite** (4 connections) — `docs/TEST_SOFTWARE.md`
-- **1. Shifter / synchro CPU-vidéo** (3 connections) — `docs/TEST_SOFTWARE.md`
 - **4 quater. Réseau — installer STinG (EtherNEC + NAT, modem)** (3 connections) — `docs/TEST_SOFTWARE.md`
 - **Lignes masquées ST/STE (2026-10-19)** (2 connections) — `docs/TEST_SOFTWARE.md`
 - **2. MFP 68901 / interruptions** (1 connections) — `docs/TEST_SOFTWARE.md`
@@ -28,13 +27,13 @@
 - **Par le modem Hayes en SLIP (banc à poser)** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **Pont config GUI↔headless (P3)** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **Provenance des références & diff par ligne (P2)** (1 connections) — `docs/TEST_SOFTWARE.md`
-- **Quirk connu — PAS un bug d'émulation** (1 connections) — `docs/TEST_SOFTWARE.md`
-- *... and 5 more nodes in this community*
+- **Reprise FDC du 2026-11-04** (1 connections) — `docs/TEST_SOFTWARE.md`
+- **ROM libres vs ROM propriétaires (depuis le 2026-08-19)** (1 connections) — `docs/TEST_SOFTWARE.md`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 632](Community_632.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
@@ -43,8 +42,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 30 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 29 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

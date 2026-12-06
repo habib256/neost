@@ -1,29 +1,29 @@
 # Community 533
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Fault** (7 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::lastFault()** (3 connections) — `src/core/Cpu68k.cpp`
-- **addr** (1 connections) — `src/core/Cpu68k.hpp`
-- **pc** (1 connections) — `src/core/Cpu68k.hpp`
-- **valid** (1 connections) — `src/core/Cpu68k.hpp`
-- **vector** (1 connections) — `src/core/Cpu68k.hpp`
-- **write** (1 connections) — `src/core/Cpu68k.hpp`
+- **Run** (6 connections) — `src/io/Dsp56001.hpp`
+- **Dsp56001::runState()** (2 connections) — `src/io/Dsp56001.cpp`
+- **Normal** (1 connections) — `src/io/Dsp56001.hpp`
+- **Reset** (1 connections) — `src/io/Dsp56001.hpp`
+- **Stop** (1 connections) — `src/io/Dsp56001.hpp`
+- **Wait** (1 connections) — `src/io/Dsp56001.hpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (3 shared connections)
+- [Community 74](Community_74.md) (1 shared connections)
+- [Community 77](Community_77.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
+- `src/io/Dsp56001.cpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

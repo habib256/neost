@@ -1,39 +1,41 @@
 # Community 370
 
-> 13 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **testSccEchoBrgConfig()** (8 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **vector** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
+- **7zCrc.c** (12 connections) — `extern/lzma/7zCrc.c`
+- **Z7_FASTCALL()** (6 connections) — `extern/lzma/7zCrc.c`
+- **7zCrc.h** (5 connections) — `extern/lzma/7zCrc.h`
+- **CrcCalc()** (4 connections) — `extern/lzma/7zCrc.c`
+- **CrcUpdate()** (4 connections) — `extern/lzma/7zCrc.c`
+- **UInt32** (4 connections)
+- **Z7_CRC_UPDATE_T1_FUNC_NAME()** (3 connections) — `extern/lzma/7zCrc.c`
+- **z7_GetFunc_CrcUpdate()** (2 connections) — `extern/lzma/7zCrc.c`
+- **arm_acle** (2 connections)
+- **Z7_CRC_UPDATE_FUNC** (1 connections)
+- **7zcrcemu** (1 connections)
+- **intrin** (1 connections)
 
 ## Relationships
 
-- [Community 19](Community_19.md) (4 shared connections)
-- [Community 452](Community_452.md) (3 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
+- [Community 263](Community_263.md) (3 shared connections)
+- [Community 233](Community_233.md) (2 shared connections)
+- [Community 353](Community_353.md) (2 shared connections)
+- [Community 285](Community_285.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
+- [Community 264](Community_264.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_brg_config_logic.cpp`
+- `extern/lzma/7zCrc.c`
+- `extern/lzma/7zCrc.h`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (84%)
-- INFERRED: 4 (16%)
+- EXTRACTED: 27 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

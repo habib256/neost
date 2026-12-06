@@ -220,7 +220,10 @@ you are actually running.
 last two for copy-protected games — onto the window, or mount it from the **Floppies**
 window. Search the local disk library by game title, compilation, team, or filename,
 then click **A** or **B** to insert the image in that drive. Game titles come from the
-built-in catalogue of compilation disks. Writes are persisted back to the image (to a `.wd1772` side file for `.stx` and
+built-in catalogue of compilation disks. **Compatibility** appears for known
+editions when the current settings match a documented problem or display recommendation. You can mount
+the image as usual or restart with the tested settings. Writes are persisted
+back to the image (to a `.wd1772` side file for `.stx` and
 `.ipf`, which are never modified). IPF support uses NeoST's own decoder, no libcapsimage.
 A `.zip`, `.7z` or `.st.gz` works too: its floppy images are unpacked once next to
 `neost.cfg` (in `archives/`) and mounted from there — the first in drive A, a second

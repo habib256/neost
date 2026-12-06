@@ -5,12 +5,15 @@
 #include "gui/MediaPages.hpp"
 #include "gui/ConfigWindow.hpp"
 #include "core/Machine.hpp"
+#include "core/TosChoice.hpp"
+#include "gui/App.hpp"
 
 #include <algorithm>
 #include <cctype>
 #include <cstdio>
 #include <cstring>
 #include <filesystem>
+#include <fstream>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -20,6 +23,7 @@
 #include "gui/UiCommon.hpp"
 #include "io/MediaScan.hpp"
 #include "util/ArchiveDisks.hpp"
+#include "util/Crc32.hpp"
 
 namespace fs = std::filesystem;
 
@@ -35,6 +39,43 @@ std::string floppySearchKey(std::string text) {
     for (char& ch : text) ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
     return text;
 }
+
+// Constatations par image, pas de réglage implicite. Sources et périmètre des
+// essais dans CASE_STUDIES.md et CLOSURE_CHANTIER.md.
+constexpr FloppyCompatibility floppyProfiles[] = {
+    {"a_483_a.st", 829440, 0x745ebf88, "The Secret of Monkey Island (Automation 483A)",
+     MachineType::Ste, 0x0162, 3, 0, "This edition's loader freezes on STE with TOS 1.62 UK.",
+     0x00fefffe, 0x00e09608,
+     MachineType::St, "1m", "tos104uk.img", 0x0104, 3, "ST, TOS 1.04 UK, 1 MB RAM",
+     "Reached the game's protection screen."},
+    {"new zealand story.st", 737280, 0x8a2ec06e, "The New Zealand Story (D-Bug/Vapour)",
+     {}, 0, -1, 4u << 20, "This edition crashes while unpacking with 1 or 2 MB of RAM.",
+     0, 0, {}, "4m", nullptr, 0, -1, "4 MB RAM", "Reached level 1."},
+    {"closure.msa", 298538, 0xc4e5ad0, "Closure (Sync)",
+     {}, 0, -1, 1u << 20, "The demo refuses to start with 512 KB of RAM.",
+     0, 0, {}, "1m", nullptr, 0, -1, "At least 1 MB RAM", "The demo starts."},
+    {"nocooper.msa", 791623, 0x2ffd7a5c, "No Cooper (1984)",
+     MachineType::MegaSt, 0, -1, 0, "The demo freezes after the intro on Mega ST.",
+     0, 0, MachineType::St, "1m", "tos102uk.img", 0x0102, 3,
+     "ST, TOS 1.02 UK, 1 MB RAM", "The demo continues past the intro."},
+    {"stardust (1994)(daze marketing ltd.)(disk 1 of 3)[cr hardcore][t].st",
+     839680, 0xeb96b35c, "Stardust (Hardcore, disk 1)",
+     MachineType::St, 0, -1, 0, "This edition uses STE sound hardware and freezes on ST.",
+     0, 0, MachineType::Ste, "1m", "tos162fr.img", 0x0162, 2,
+     "STE, TOS 1.62 FR, 1 MB RAM", "Reached the intro and presentation screen."},
+    {"blood money (1989)(psygnosis)[cr delight][m superior][t].st",
+     737280, 0x2febf862, "Blood Money (Delight/Superior)",
+     {}, 0, -1, 1u << 20, "This edition stays on a black screen after the intro with 512 KB of RAM.",
+     0, 0, {}, "1m", nullptr, 0, -1, "1 MB RAM", "Reached gameplay."},
+    {"cubase_lite.st", 737280, 0x873ddef8, "Cubase Lite (Steinberg)",
+     {}, 0, -1, 0, "MROS fails under EmuTOS. In color, Cubase asks you to choose a screen driver.",
+     0, 0, MachineType::MegaSt, "1m", "tos104fr.img", 0x0104, 2,
+     "Mega ST, TOS 1.04 FR, 1 MB RAM, monochrome", "Reached the Arrange window.", true, true},
+    {"bolo (1987)(application systems heidelberg)(en-de)[m emt].st",
+     746496, 0x5f1b975f, "Bolo (EMT edition)",
+     {}, 0, -1, 0, "Use a monochrome monitor for the game's original high-resolution graphics.",
+     0, 0, {}, nullptr, nullptr, 0, -1, "ST High (640 x 400)", "", false, true}
+};
 
 // Le catalogue sépare les titres par « , ». Utiliser les séparateurs autour de
 // la correspondance garde aussi une recherche qui contient elle-même une virgule.
@@ -57,12 +98,67 @@ std::string matchingFloppyGames(const std::string& games, const std::string& que
 
 }  // namespace
 
+const FloppyCompatibility* findFloppyCompatibility(const std::string& path) {
+    const std::string filename = floppySearchKey(fs::path(path).filename().string());
+    for (const auto& profile : floppyProfiles) {
+        if (filename != profile.filename) continue;
+        std::error_code ec;
+        if (fs::file_size(path, ec) != profile.size || ec) continue;
+        std::vector<uint8_t> bytes(profile.size);
+        std::ifstream file(fs::path(path), std::ios::binary);
+        if (file.read(reinterpret_cast<char*>(bytes.data()), bytes.size())
+            && neost::crc32(bytes.data(), bytes.size()) == profile.crc) return &profile;
+    }
+    return nullptr;
+}
+
+bool floppyProfileAffected(const FloppyCompatibility& profile, const Machine& machine) {
+    const auto& rom = machine.bus.rom;
+    return (!profile.problemMachine || machine.machineType() == *profile.problemMachine)
+        && (!profile.problemTos || machine.bus.tosVersion == profile.problemTos)
+        && (profile.problemCountry < 0 ||
+            (rom.size() >= 30 && ((unsigned(rom[28]) << 8 | rom[29]) >> 1) == unsigned(profile.problemCountry)))
+        && (!profile.minimumRam || machine.bus.ram.size() < profile.minimumRam)
+        && ((!profile.problemEmuTos && !profile.testedMono)
+            || (profile.problemEmuTos && tosHeaderIsEmuTos(rom.data(), rom.size()))
+            || (profile.testedMono && machine.mfp.colorMonitor()));
+}
+
+std::string floppyProfileRom(const FloppyCompatibility& profile, const std::string& romsDir) {
+    if (!profile.testedRomFile) return {};
+    const auto path = (fs::path(romsDir) / profile.testedRomFile).string();
+    neost::TosInfo info;
+    if (!neost::readTosInfo(path, info) || info.ver != profile.testedTos
+        || info.country != profile.testedCountry || info.emuTos || info.ntsc
+        || !romLoadable(path, *profile.testedMachine)) return {};
+    return path;
+}
+
+bool drawFloppyCompatibility(const FloppyCompatibility& profile, const std::string& romsDir,
+                             bool allowRestart) {
+    ImGui::TextWrapped("%s", profile.title);
+    ImGui::TextWrapped("%s", profile.symptom);
+    if (*profile.verifiedUntil) {
+        ImGui::TextWrapped("Tested with %s. %s", profile.testedDescription, profile.verifiedUntil);
+    } else {
+        ImGui::TextWrapped("Recommended display mode: %s.", profile.testedDescription);
+    }
+    if (!allowRestart) return false;
+    if (profile.testedRomFile && floppyProfileRom(profile, romsDir).empty()) {
+        ImGui::TextWrapped("Add %s to the ROMs folder to use this profile.", profile.testedRomFile);
+        return false;
+    }
+    const char* restart = *profile.verifiedUntil ? "Restart with tested profile" : "Restart in monochrome";
+    return ImGui::Button(restart);
+}
+
 void drawFloppyPage(const std::string& disksDir,
                     const std::string& mountedA, const std::string& mountedB,
                     std::string& reqMountA, std::string& reqMountB,
                     bool& reqEjectA, bool& reqEjectB,
                     const neost::CompDiskCatalog* catalog,
-                    const std::string& archiveCache) {
+                    const std::string& archiveCache,
+                    ConfigUi* ui) {
     auto driveRow = [](const char* letter, const std::string& mounted, bool& reqEject) {
         if (!mounted.empty()) {
             ImGui::PushID(letter);
@@ -99,6 +195,7 @@ void drawFloppyPage(const std::string& disksDir,
     struct Entry {
         std::string path, rel, key;
         const neost::CompDiskInfo* compilation;
+        const FloppyCompatibility* compatibility;
     };
     struct Result {
         std::size_t index;
@@ -111,6 +208,8 @@ void drawFloppyPage(const std::string& disksDir,
     static const neost::CompDiskCatalog* cachedCatalog = nullptr;
     static double       cacheTime = -1.0;
     static char         search[256] = {};
+    static std::string  profileDisk;
+    static const FloppyCompatibility* selectedProfile = nullptr;
     const double now = ImGui::GetTime();
     bool refresh = cacheDir != disksDir || cachedArchiveRoot != archiveCache
         || cachedCatalog != catalog || cacheTime < 0.0 || (now - cacheTime) > 2.0;
@@ -145,7 +244,7 @@ void drawFloppyPage(const std::string& disksDir,
                 for (auto& ch : ext) ch = (char)std::tolower((unsigned char)ch);
                 auto add = [&](const std::string& path, std::string rel, const neost::CompDiskInfo* info) {
                     std::string key = floppySearchKey(rel);
-                    cache.push_back({path, std::move(rel), std::move(key), info});
+                    cache.push_back({path, std::move(rel), std::move(key), info, findFloppyCompatibility(path)});
                 };
                 const std::string path = e.path().string();
                 const std::string rel = e.path().lexically_relative(base).generic_string();
@@ -204,11 +303,18 @@ void drawFloppyPage(const std::string& disksDir,
     else           ImGui::TextDisabled("(%zu images)", cache.size());
     if (results.empty()) {
         ImGui::TextDisabled("%s", searching ? "No matching images in this folder." : "No floppy images found.");
-        return;
     }
 
+    bool openProfile = false;
     auto drawImage = [&](const Result& result) {
         const auto& en = cache[result.index];
+        const bool hasAdvice = ui && ui->machine && en.compatibility
+            && floppyProfileAffected(*en.compatibility, *ui->machine);
+        auto showAdvice = [&] {
+            profileDisk = en.path;
+            selectedProfile = en.compatibility;
+            openProfile = true;
+        };
         ImGui::PushID(en.path.c_str());
         // Chemin COMPLET et non nom de fichier : le scan est récursif, et deux
         // dumps homonymes dans deux sous-dossiers (« Xenon/DISK1.ST », « Gods/
@@ -228,12 +334,19 @@ void drawFloppyPage(const std::string& disksDir,
         };
         if (inA)      ImGui::TextDisabled("●A");
         else if (inB) otherDriveButton("A", "B");
-        else if (ImGui::SmallButton("A")) reqMountA = en.path;
+        else if (ImGui::SmallButton("A")) {
+            if (hasAdvice) showAdvice();
+            else           reqMountA = en.path;
+        }
         ImGui::SameLine(0.0f, 4.0f);
         if (inB)      ImGui::TextDisabled("●B");
         else if (inA) otherDriveButton("B", "A");
         else if (ImGui::SmallButton("B")) reqMountB = en.path;
         ImGui::SameLine();
+        if (hasAdvice) {
+            if (ImGui::SmallButton("Compatibility")) showAdvice();
+            ImGui::SameLine();
+        }
         // Les titres trouvés restent visibles à gauche même si le chemin est long.
         std::string label = en.rel;
         if (const auto* info = en.compilation) {
@@ -265,6 +378,27 @@ void drawFloppyPage(const std::string& disksDir,
         }
     }
     ImGui::EndChild();
+    if (openProfile) ImGui::OpenPopup("Floppy compatibility");
+    if (ImGui::BeginPopupModal("Floppy compatibility", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+        if (selectedProfile && ui) {
+            const bool inDriveB = profileDisk == mountedB;
+            if (drawFloppyCompatibility(*selectedProfile, ui->romsDir, !inDriveB)) {
+                ui->reqFloppyProfile = profileDisk;
+                ImGui::CloseCurrentPopup();
+            }
+            if (inDriveB) ImGui::TextDisabled("Eject this disk from drive B to start it from A.");
+            else ImGui::TextDisabled("Restarting changes the active machine settings.");
+            ImGui::BeginDisabled(inDriveB);
+            if (ImGui::Button("Mount in A only")) {
+                reqMountA = profileDisk;
+                ImGui::CloseCurrentPopup();
+            }
+            ImGui::EndDisabled();
+            ImGui::SameLine();
+        }
+        if (ImGui::Button("Cancel")) ImGui::CloseCurrentPopup();
+        ImGui::EndPopup();
+    }
 }
 
 // Page « Cartouche » : images de carts/ branchées sur le port $FA0000. Un reset

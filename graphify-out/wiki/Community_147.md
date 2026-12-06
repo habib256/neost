@@ -1,54 +1,53 @@
 # Community 147
 
-> 28 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **DriveSoundMix** (21 connections) — `src/audio/DriveSoundMix.hpp`
-- **DriveSoundMix.cpp** (12 connections) — `src/audio/DriveSoundMix.cpp`
-- **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
-- **Voice** (6 connections) — `src/audio/DriveSoundMix.hpp`
-- **.load()** (5 connections) — `src/audio/DriveSoundMix.hpp`
-- **.onEvent()** (3 connections) — `src/audio/DriveSoundMix.hpp`
-- **.mix()** (2 connections) — `src/audio/DriveSoundMix.hpp`
-- **.setMotor()** (2 connections) — `src/audio/DriveSoundMix.hpp`
-- **.loaded()** (2 connections) — `src/audio/DriveSoundMix.hpp`
-- **DriveSoundMix::reset()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **le16()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **le32()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **string** (2 connections)
-- **size_t** (2 connections)
-- **vector** (2 connections)
-- **.reset()** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **vector** (1 connections)
-- **click_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **motor_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **motorLevel_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **seek_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **spin_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **spinPos_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **startup_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **gain** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- *... and 3 more nodes in this community*
+- **Tracer** (25 connections) — `src/core/Tracer.hpp`
+- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
+- **.open()** (5 connections) — `src/core/Tracer.hpp`
+- **.setTracer()** (4 connections) — `src/core/Cpu68k.hpp`
+- **.close()** (3 connections) — `src/core/Tracer.hpp`
+- **.setCpu()** (3 connections) — `src/core/Tracer.hpp`
+- **.~Tracer()** (3 connections) — `src/core/Tracer.hpp`
+- **.close()** (2 connections) — `src/core/Tracer.hpp`
+- **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
+- **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
+- **.instructionCount()** (2 connections) — `src/core/Tracer.hpp`
+- **.setLogInterrupts()** (2 connections) — `src/core/Tracer.hpp`
+- **.setLogRegs()** (2 connections) — `src/core/Tracer.hpp`
+- **.setLogRegs030()** (2 connections) — `src/core/Tracer.hpp`
+- **Tracer** (2 connections)
+- **.isOpen()** (1 connections) — `src/core/Tracer.hpp`
+- **string** (1 connections)
+- **FILE** (1 connections)
+- **count_** (1 connections) — `src/core/Tracer.hpp`
+- **cpu_** (1 connections) — `src/core/Tracer.hpp`
+- **f_** (1 connections) — `src/core/Tracer.hpp`
+- **logIrq_** (1 connections) — `src/core/Tracer.hpp`
+- **logRegs_** (1 connections) — `src/core/Tracer.hpp`
+- **logRegs030_** (1 connections) — `src/core/Tracer.hpp`
+- **ownsFile_** (1 connections) — `src/core/Tracer.hpp`
 
 ## Relationships
 
-- [Community 228](Community_228.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 296](Community_296.md) (1 shared connections)
+- [Community 175](Community_175.md) (6 shared connections)
+- [Community 129](Community_129.md) (5 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 423](Community_423.md) (2 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSoundMix.cpp`
-- `src/audio/DriveSoundMix.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Tracer.cpp`
+- `src/core/Tracer.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 44 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 39 (83%)
+- INFERRED: 8 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

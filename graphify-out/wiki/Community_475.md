@@ -1,34 +1,32 @@
 # Community 475
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
-- **.load()** (4 connections) — `tests/dmasound_mono_logic.cpp`
-- **vector** (2 connections)
-- **Bus** (1 connections)
-- **DmaSound** (1 connections)
-- **Scheduler** (1 connections)
-- **bus** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **sched** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **snd** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **DebugWindows.hpp** (10 connections) — `src/gui/DebugWindows.hpp`
+- **DebugWindows.hpp** (7 connections) — `src/gui/DebugWindows.hpp`
+- **App** (2 connections) — `src/gui/DebugWindows.hpp`
+- **Bus** (2 connections) — `src/gui/DebugWindows.hpp`
+- **Cpu68k** (2 connections) — `src/gui/DebugWindows.hpp`
+- **GLFWwindow** (2 connections) — `src/gui/DebugWindows.hpp`
+- **Machine** (2 connections) — `src/gui/DebugWindows.hpp`
 
 ## Relationships
 
-- [Community 142](Community_142.md) (4 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
+- [Community 129](Community_129.md) (3 shared connections)
+- [Community 228](Community_228.md) (2 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/dmasound_mono_logic.cpp`
+- `src/gui/DebugWindows.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 17 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

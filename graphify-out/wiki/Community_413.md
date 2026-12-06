@@ -1,37 +1,38 @@
 # Community 413
 
-> 12 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **applyPolledKeys()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **readHostBlock()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **polledKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **readKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **RETRO_CALLCONV onKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **array** (4 connections)
-- **releaseKeyboard()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **resyncKeyboard()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **scancodeFor()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **setKeyboardKey()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **get32le()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_set_controller_port_device()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **.draw()** (12 connections) — `src/android/AndroidMenu.hpp`
+- **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
+- **lowerOf()** (4 connections) — `src/android/AndroidMenu.cpp`
+- **main()** (3 connections) — `tests/android_menu_preview.cpp`
+- **.refreshDrives()** (2 connections) — `src/android/AndroidMenu.hpp`
+- **dragScroll()** (2 connections) — `src/android/AndroidMenu.cpp`
+- **string** (1 connections)
+- **ImVec2** (1 connections)
+- **ImVec4** (1 connections)
 
 ## Relationships
 
-- [Community 248](Community_248.md) (11 shared connections)
-- [Community 154](Community_154.md) (2 shared connections)
-- [Community 520](Community_520.md) (1 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
+- [Community 129](Community_129.md) (5 shared connections)
+- [Community 150](Community_150.md) (3 shared connections)
+- [Community 92](Community_92.md) (3 shared connections)
+- [Community 140](Community_140.md) (1 shared connections)
+- [Community 329](Community_329.md) (1 shared connections)
+- [Community 262](Community_262.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/android/AndroidMenu.cpp`
+- `src/android/AndroidMenu.hpp`
+- `tests/android_menu_preview.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (77%)
+- INFERRED: 5 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

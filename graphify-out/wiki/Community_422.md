@@ -1,37 +1,30 @@
 # Community 422
 
-> 11 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
-- **.send()** (3 connections) — `tests/selftest_logic.cpp`
-- **.run()** (3 connections) — `tests/selftest_logic.cpp`
-- **Ikbd** (3 connections)
-- **Mfp** (3 connections)
-- **.drain()** (2 connections) — `tests/selftest_logic.cpp`
-- **initializer_list** (2 connections)
-- **.IkbdRig()** (1 connections) — `tests/selftest_logic.cpp`
-- **ikbd** (1 connections) — `tests/selftest_logic.cpp`
-- **mfp** (1 connections) — `tests/selftest_logic.cpp`
-- **sched** (1 connections) — `tests/selftest_logic.cpp`
+- **ParentDirTime** (9 connections) — `src/io/GemdosHd.cpp`
+- **.ParentDirTime()** (2 connections) — `src/io/GemdosHd.cpp`
+- **.~ParentDirTime()** (1 connections) — `src/io/GemdosHd.cpp`
+- **.operator=()** (1 connections) — `src/io/GemdosHd.cpp`
+- **file_time_type** (1 connections)
+- **path** (1 connections)
+- **dir_** (1 connections) — `src/io/GemdosHd.cpp`
+- **ok_** (1 connections) — `src/io/GemdosHd.cpp`
+- **time_** (1 connections) — `src/io/GemdosHd.cpp`
 
 ## Relationships
 
-- [Community 46](Community_46.md) (4 shared connections)
-- [Community 158](Community_158.md) (1 shared connections)
-- [Community 288](Community_288.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 334](Community_334.md) (1 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/selftest_logic.cpp`
+- `src/io/GemdosHd.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,61 +1,65 @@
 # Community 154
 
-> 30 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **notify()** (20 connections) — `src/libretro/neost_libretro.cpp`
 - **logf()** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **Où en est le cœur** (16 connections) — `docs/LIBRETRO.md`
+- **optionValue()** (13 connections) — `src/libretro/neost_libretro.cpp`
 - **adoptStateMachine()** (12 connections) — `src/libretro/neost_libretro.cpp`
 - **retro_unserialize()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **mmioNeedsBetterMachine()** (11 connections) — `src/core/MachineType.hpp`
 - **checkMissingHardware()** (11 connections) — `src/libretro/neost_libretro.cpp`
 - **retro_serialize()** (11 connections) — `src/libretro/neost_libretro.cpp`
 - **checkBootFailed()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **applyInput()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **.setOverlayOrigin()** (8 connections) — `src/io/Acsi.hpp`
 - **checkMissingMemory()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **machineLabel()** (7 connections) — `src/libretro/neost_libretro.cpp`
 - **publishMemoryMap()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_load_game()** (7 connections) — `src/libretro/neost_libretro.cpp`
 - **size_t** (7 connections)
+- **applyLiveOptions()** (6 connections) — `src/libretro/neost_libretro.cpp`
 - **undoRestartFor()** (6 connections) — `src/libretro/neost_libretro.cpp`
 - **Mesures : coût d'un état face à une trame** (6 connections) — `docs/LIBRETRO.md`
-- **changeCd()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **loadContentOrDrop()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **falconOutputOption()** (5 connections) — `src/libretro/neost_libretro.cpp`
 - **parseRam()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **readRuntimeOptions()** (5 connections) — `src/libretro/neost_libretro.cpp`
 - **restartSnapshot()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **insertNextDisk()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **insertPrevDisk()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_cheat_set()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **MissingHw** (4 connections) — `src/core/MachineType.hpp`
 - **loadWithListedCd()** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **tosAvailableFor()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **Cœur libretro** (4 connections) — `TODO.md`
-- **applyPointer()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **readPad()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 5 more nodes in this community*
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 248](Community_248.md) (59 shared connections)
-- [Community 520](Community_520.md) (10 shared connections)
-- [Community 480](Community_480.md) (6 shared connections)
+- [Community 248](Community_248.md) (34 shared connections)
+- [Community 206](Community_206.md) (31 shared connections)
+- [Community 480](Community_480.md) (7 shared connections)
+- [Community 292](Community_292.md) (5 shared connections)
+- [Community 103](Community_103.md) (4 shared connections)
 - [Community 67](Community_67.md) (4 shared connections)
-- [Community 206](Community_206.md) (4 shared connections)
-- [Community 413](Community_413.md) (2 shared connections)
-- [Community 633](Community_633.md) (2 shared connections)
+- [Community 12](Community_12.md) (3 shared connections)
+- [Community 129](Community_129.md) (2 shared connections)
+- [Community 454](Community_454.md) (2 shared connections)
 - [Community 469](Community_469.md) (2 shared connections)
-- [Community 551](Community_551.md) (1 shared connections)
-- [Community 585](Community_585.md) (1 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 329](Community_329.md) (2 shared connections)
+- [Community 117](Community_117.md) (2 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `TODO.md`
 - `docs/LIBRETRO.md`
+- `src/core/MachineType.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/Fdc.hpp`
 - `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 130 (88%)
-- INFERRED: 17 (12%)
+- EXTRACTED: 128 (77%)
+- INFERRED: 38 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

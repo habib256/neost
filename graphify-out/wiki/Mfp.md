@@ -47,10 +47,10 @@
 - .storeStoppedCounter() `EXTRACTED`
 - .updatePulseGate() `EXTRACTED`
 - .timerCtrl() `EXTRACTED`
+- .colorMonitor() `EXTRACTED`
 - .readTimerData() `EXTRACTED`
 - .timerA_setLineInput() `EXTRACTED`
 - .updateIrq() `EXTRACTED`
-- .colorMonitor() `EXTRACTED`
 - .advanceSerialTx() `EXTRACTED`
 - .gpipInput() `EXTRACTED`
 - .setSerialSink() `EXTRACTED`

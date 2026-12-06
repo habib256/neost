@@ -16,7 +16,7 @@
 - **.clock3()** (3 connections) — `src/io/CartridgeKey.hpp`
 - **.rom3Read()** (3 connections) — `src/io/CartridgeKey.hpp`
 - **.ster()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **neost_cart_key_label()** (3 connections) — `src/web/main_web.cpp`
+- **Dongles, 2e passe : oracle de rejeu, un périphérique par port, port cartouche abstrait (2026-08-23)** (3 connections) — `CHANGELOG.md`
 - **.outputByte()** (2 connections) — `src/io/CartridgeKey.hpp`
 - **.reset()** (2 connections) — `src/io/CartridgeKey.hpp`
 - **.reset()** (2 connections) — `src/io/CartridgeKey.hpp`
@@ -33,29 +33,29 @@
 
 ## Relationships
 
-- [Community 40](Community_40.md) (6 shared connections)
-- [Community 116](Community_116.md) (5 shared connections)
-- [Community 125](Community_125.md) (4 shared connections)
-- [Community 68](Community_68.md) (3 shared connections)
-- [Community 129](Community_129.md) (3 shared connections)
+- [Community 150](Community_150.md) (6 shared connections)
+- [Community 40](Community_40.md) (5 shared connections)
+- [Community 228](Community_228.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
 - [Community 102](Community_102.md) (2 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
+- [Community 68](Community_68.md) (2 shared connections)
+- [Community 116](Community_116.md) (2 shared connections)
+- [Community 413](Community_413.md) (1 shared connections)
 - [Community 214](Community_214.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 442](Community_442.md) (1 shared connections)
-- [Community 150](Community_150.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 - [Community 487](Community_487.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `src/io/CartridgeKey.cpp`
 - `src/io/CartridgeKey.hpp`
-- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 70 (78%)
-- INFERRED: 20 (22%)
+- EXTRACTED: 69 (77%)
+- INFERRED: 21 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

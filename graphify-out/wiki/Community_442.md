@@ -4,35 +4,31 @@
 
 ## Key Concepts
 
-- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
-- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
-- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
-- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
-- **.rom3Read()** (1 connections) — `src/core/CartDevice.hpp`
-- **.rom4Read()** (1 connections) — `src/core/CartDevice.hpp`
-- **.udsCycle()** (1 connections) — `src/core/CartDevice.hpp`
-- **.wantsUds()** (1 connections) — `src/core/CartDevice.hpp`
-- **.~CartDevice()** (1 connections) — `src/core/CartDevice.hpp`
+- **Profile** (16 connections) — `src/libretro/InputMap.cpp`
+- **binds** (1 connections) — `src/libretro/InputMap.cpp`
+- **crcs** (1 connections) — `src/libretro/InputMap.cpp`
+- **device** (1 connections) — `src/libretro/InputMap.cpp`
+- **hasDevice** (1 connections) — `src/libretro/InputMap.cpp`
+- **labels** (1 connections) — `src/libretro/InputMap.cpp`
+- **names** (1 connections) — `src/libretro/InputMap.cpp`
+- **ports** (1 connections) — `src/libretro/InputMap.cpp`
+- **title** (1 connections) — `src/libretro/InputMap.cpp`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 40](Community_40.md) (2 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 116](Community_116.md) (2 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
-- [Community 140](Community_140.md) (1 shared connections)
-- [Community 272](Community_272.md) (1 shared connections)
+- [Community 425](Community_425.md) (4 shared connections)
+- [Community 596](Community_596.md) (2 shared connections)
+- [Community 616](Community_616.md) (1 shared connections)
+- [Community 471](Community_471.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/CartDevice.hpp`
+- `src/libretro/InputMap.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (70%)
-- INFERRED: 7 (30%)
+- EXTRACTED: 16 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,52 +1,52 @@
 # Community 201
 
-> 24 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **.isValidExtMMU()** (11 connections) — `extern/moira/Moira/Moira.h`
-- **MmuReg** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **Moira::execPMove()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPTest()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::isValidExtMMU()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **.mmuFC()** (4 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::execPFlush()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPLoad()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPFlush40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPFlusha()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPTest40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::mmuFC()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::translate()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **isExecutablePMove()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPGen()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::isValidMovecReg()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **CRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **MMUSR** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **SRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TC** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TT0** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TT1** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **Mode** (1 connections)
+- **testSsiErrors()** (24 connections) — `tests/dsp56001_logic.cpp`
+- **.peek()** (23 connections) — `src/io/Dsp56001.hpp`
+- **testFalconSsiOrder()** (22 connections) — `tests/dsp56001_logic.cpp`
+- **testSsiPccAndClock()** (22 connections) — `tests/dsp56001_logic.cpp`
+- **testSsi()** (16 connections) — `tests/dsp56001_logic.cpp`
+- **.serialize()** (11 connections) — `src/io/Dsp56001.hpp`
+- **movepImm()** (9 connections) — `tests/dsp56001_logic.cpp`
+- **andi()** (8 connections) — `tests/dsp56001_logic.cpp`
+- **.ssiTransmit()** (7 connections) — `src/io/Dsp56001.hpp`
+- **.ssiTxFrameSync()** (7 connections) — `src/io/Dsp56001.hpp`
+- **Space** (6 connections) — `src/io/Dsp56001.hpp`
+- **.ssiReceive()** (6 connections) — `src/io/Dsp56001.hpp`
+- **.ssiRxFrameSync()** (6 connections) — `src/io/Dsp56001.hpp`
+- **movepReg()** (6 connections) — `tests/dsp56001_logic.cpp`
+- **StateArchive** (1 connections)
+- **P** (1 connections) — `src/io/Dsp56001.hpp`
+- **X** (1 connections) — `src/io/Dsp56001.hpp`
+- **Y** (1 connections) — `src/io/Dsp56001.hpp`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (19 shared connections)
-- [Community 112](Community_112.md) (4 shared connections)
-- [Community 284](Community_284.md) (3 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 0](Community_0.md) (1 shared connections)
+- [Community 163](Community_163.md) (53 shared connections)
+- [Community 298](Community_298.md) (12 shared connections)
+- [Community 74](Community_74.md) (11 shared connections)
+- [Community 116](Community_116.md) (6 shared connections)
+- [Community 160](Community_160.md) (6 shared connections)
+- [Community 77](Community_77.md) (5 shared connections)
+- [Community 39](Community_39.md) (5 shared connections)
+- [Community 289](Community_289.md) (4 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 490](Community_490.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MMU/MMU030.h`
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- `src/io/Dsp56001.hpp`
+- `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (73%)
-- INFERRED: 16 (27%)
+- EXTRACTED: 66 (45%)
+- INFERRED: 80 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

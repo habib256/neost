@@ -1,70 +1,59 @@
 # Community 46
 
-> 79 nodes
+> 55 nodes
 
 ## Key Concepts
 
-- **main()** (239 connections) — `tests/selftest_logic.cpp`
-- **selftest_logic.cpp** (120 connections) — `tests/selftest_logic.cpp`
-- **checkBool()** (50 connections) — `tests/selftest_logic.cpp`
-- **checkStr()** (25 connections) — `tests/selftest_logic.cpp`
-- **checkHex()** (22 connections) — `tests/selftest_logic.cpp`
-- **checkInt()** (20 connections) — `tests/selftest_logic.cpp`
-- **testAndroidRoms()** (19 connections) — `tests/selftest_logic.cpp`
-- **testDebuggerSymbols()** (10 connections) — `tests/selftest_logic.cpp`
-- **testMidiZones()** (10 connections) — `tests/selftest_logic.cpp`
-- **testCompDisks()** (9 connections) — `tests/selftest_logic.cpp`
-- **testMidiInJitter()** (9 connections) — `tests/selftest_logic.cpp`
-- **testFalcon040Profile()** (8 connections) — `tests/selftest_logic.cpp`
-- **testArchives()** (7 connections) — `tests/selftest_logic.cpp`
-- **testCartridgeKey()** (7 connections) — `tests/selftest_logic.cpp`
-- **testTosImageLoad()** (7 connections) — `tests/selftest_logic.cpp`
-- **testArchiveDisks()** (6 connections) — `tests/selftest_logic.cpp`
-- **testChannelMask()** (6 connections) — `tests/selftest_logic.cpp`
-- **testConfigWriteCreatesDir()** (6 connections) — `tests/selftest_logic.cpp`
-- **testFixBools()** (6 connections) — `tests/selftest_logic.cpp`
-- **testFloppyCatalog()** (6 connections) — `tests/selftest_logic.cpp`
-- **testJoyScript()** (6 connections) — `tests/selftest_logic.cpp`
-- **testMfpTimerLiveRead()** (6 connections) — `tests/selftest_logic.cpp`
-- **testMidiTimecode()** (6 connections) — `tests/selftest_logic.cpp`
-- **testNavRepeat()** (6 connections) — `tests/selftest_logic.cpp`
-- **testPortDevices()** (6 connections) — `tests/selftest_logic.cpp`
-- *... and 54 more nodes in this community*
+- **GmSynth** (40 connections) — `src/audio/GmSynth.hpp`
+- **GmSynth.cpp** (17 connections) — `src/audio/GmSynth.cpp`
+- **Parser** (15 connections) — `src/audio/MidiMessageParser.hpp`
+- **.byte()** (8 connections) — `src/audio/MidiMessageParser.hpp`
+- **.open()** (5 connections) — `src/audio/GmSynth.hpp`
+- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
+- **Event** (4 connections) — `src/audio/GmSynth.hpp`
+- **.apply()** (4 connections) — `src/audio/GmSynth.hpp`
+- **.byteAt()** (4 connections) — `src/audio/GmSynth.hpp`
+- **.render()** (4 connections) — `src/audio/GmSynth.hpp`
+- **GmSynth::available()** (4 connections) — `src/audio/GmSynth.cpp`
+- **.lastError()** (4 connections) — `src/audio/GmSynth.hpp`
+- **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
+- **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
+- **GmSynth::panic()** (3 connections) — `src/audio/GmSynth.cpp`
+- **.soundFont()** (3 connections) — `src/audio/GmSynth.hpp`
+- **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
+- **string** (3 connections)
+- **GmSynth::clearEvents()** (2 connections) — `src/audio/GmSynth.cpp`
+- **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
+- **path** (2 connections)
+- **tsf** (2 connections)
+- **.available()** (1 connections) — `src/audio/GmSynth.hpp`
+- **.available()** (1 connections) — `src/audio/GmSynth.hpp`
+- **.clearEvents()** (1 connections) — `src/audio/GmSynth.hpp`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 142](Community_142.md) (86 shared connections)
-- [Community 452](Community_452.md) (21 shared connections)
-- [Community 223](Community_223.md) (16 shared connections)
-- [Community 122](Community_122.md) (15 shared connections)
-- [Community 228](Community_228.md) (15 shared connections)
-- [Community 262](Community_262.md) (11 shared connections)
-- [Community 116](Community_116.md) (9 shared connections)
-- [Community 230](Community_230.md) (9 shared connections)
-- [Community 129](Community_129.md) (9 shared connections)
-- [Community 67](Community_67.md) (8 shared connections)
-- [Community 19](Community_19.md) (6 shared connections)
-- [Community 300](Community_300.md) (5 shared connections)
+- [Community 129](Community_129.md) (6 shared connections)
+- [Community 214](Community_214.md) (6 shared connections)
+- [Community 38](Community_38.md) (5 shared connections)
+- [Community 94](Community_94.md) (3 shared connections)
+- [Community 220](Community_220.md) (2 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `tests/ikbd_clock_rate_logic.cpp`
-- `tests/ikbd_cpu_serial_logic.cpp`
-- `tests/libretro_frontier_logic.cpp`
-- `tests/machine_mfp_tx_logic.cpp`
-- `tests/machine_midi_logic.cpp`
-- `tests/mfp_mode_change_logic.cpp`
-- `tests/mfp_pulse_logic.cpp`
-- `tests/scc_async_logic.cpp`
-- `tests/selftest_logic.cpp`
-- `tests/tt_fpu_model_logic.cpp`
-- `tests/tt_ring_indicator_logic.cpp`
+- `src/audio/GmSynth.cpp`
+- `src/audio/GmSynth.hpp`
+- `src/audio/MidiMessageParser.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 327 (57%)
-- INFERRED: 242 (43%)
+- EXTRACTED: 84 (83%)
+- INFERRED: 17 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 47
 
-> 71 nodes
+> 77 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,10 @@
 - **.matchHostDirEntry()** (8 connections) — `src/io/GemdosHd.hpp`
 - **.addPathComponent()** (7 connections) — `src/io/GemdosHd.hpp`
 - **stat** (7 connections) — `src/libretro/libretro.h`
+- **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
 - **.setExtraAttr()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.peek16()** (6 connections) — `src/core/Bus.hpp`
 - **makeAbsoluteName()** (6 connections) — `src/io/GemdosHd.cpp`
 - **physicalCanon()** (6 connections) — `src/io/GemdosHd.cpp`
 - **.extraAttrOf()** (5 connections) — `src/io/GemdosHd.hpp`
@@ -26,30 +29,26 @@
 - **cleanFileName()** (4 connections) — `src/io/GemdosHd.cpp`
 - **convertAttribute()** (4 connections) — `src/io/GemdosHd.cpp`
 - **fsfirst_match()** (4 connections) — `src/io/GemdosHd.cpp`
-- **hostAttrWrite()** (4 connections) — `src/io/GemdosHd.cpp`
-- **hostFileReadOnly()** (4 connections) — `src/io/GemdosHd.cpp`
-- **closedir** (4 connections) — `src/libretro/libretro.h`
-- *... and 46 more nodes in this community*
+- *... and 52 more nodes in this community*
 
 ## Relationships
 
-- [Community 17](Community_17.md) (34 shared connections)
-- [Community 203](Community_203.md) (30 shared connections)
+- [Community 17](Community_17.md) (37 shared connections)
+- [Community 159](Community_159.md) (29 shared connections)
 - [Community 447](Community_447.md) (10 shared connections)
 - [Community 230](Community_230.md) (7 shared connections)
-- [Community 169](Community_169.md) (6 shared connections)
-- [Community 423](Community_423.md) (4 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 223](Community_223.md) (4 shared connections)
 - [Community 211](Community_211.md) (4 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 142](Community_142.md) (3 shared connections)
-- [Community 452](Community_452.md) (3 shared connections)
-- [Community 228](Community_228.md) (3 shared connections)
-- [Community 223](Community_223.md) (3 shared connections)
+- [Community 412](Community_412.md) (3 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 39](Community_39.md) (3 shared connections)
+- [Community 129](Community_129.md) (3 shared connections)
+- [Community 291](Community_291.md) (3 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
 - `src/core/Bus.hpp`
 - `src/io/GemdosHd.cpp`
 - `src/io/GemdosHd.hpp`
@@ -58,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 206 (80%)
-- INFERRED: 53 (20%)
+- EXTRACTED: 214 (78%)
+- INFERRED: 60 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,51 +1,57 @@
 # Community 189
 
-> 18 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **InputMap.cpp** (63 connections) — `src/libretro/InputMap.cpp`
-- **step()** (8 connections) — `src/libretro/InputMap.cpp`
-- **readOptions()** (4 connections) — `src/libretro/InputMap.cpp`
-- **resolvedPortsSwapped()** (4 connections) — `src/libretro/InputMap.cpp`
-- **applyTurbo()** (2 connections) — `src/libretro/InputMap.cpp`
-- **dpadBits()** (2 connections) — `src/libretro/InputMap.cpp`
-- **get32()** (2 connections) — `src/libretro/InputMap.cpp`
-- **loadState()** (2 connections) — `src/libretro/InputMap.cpp`
-- **put32()** (2 connections) — `src/libretro/InputMap.cpp`
-- **resetRuntime()** (2 connections) — `src/libretro/InputMap.cpp`
-- **saveState()** (2 connections) — `src/libretro/InputMap.cpp`
-- **stickToMouse()** (2 connections) — `src/libretro/InputMap.cpp`
-- **retro_environment_t** (2 connections)
-- **portsSwapped()** (1 connections) — `src/libretro/InputMap.cpp`
-- **setPortDevice()** (1 connections) — `src/libretro/InputMap.cpp`
-- **Frame** (1 connections)
-- **OptionGetter** (1 connections)
-- **J** (1 connections) — `src/libretro/InputMap.cpp`
+- **Region** (38 connections) — `src/core/HeatMap.hpp`
+- **NamedRange** (11 connections) — `src/core/HeatMapView.hpp`
+- **Segment** (10 connections) — `src/core/HeatMapView.hpp`
+- **PageSpan** (7 connections) — `src/core/HeatMapView.hpp`
+- **segmentOf()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
+- **Cart** (1 connections) — `src/core/HeatMap.hpp`
+- **Io** (1 connections) — `src/core/HeatMap.hpp`
+- **Rom** (1 connections) — `src/core/HeatMap.hpp`
+- **StRam** (1 connections) — `src/core/HeatMap.hpp`
+- **TtRam** (1 connections) — `src/core/HeatMap.hpp`
+- **hi** (1 connections) — `src/core/HeatMapView.hpp`
+- **lo** (1 connections) — `src/core/HeatMapView.hpp`
+- **name** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **tag** (1 connections) — `src/core/HeatMapView.hpp`
+- **end** (1 connections) — `src/core/HeatMapView.hpp`
+- **first** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **cells** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **row0** (1 connections) — `src/core/HeatMapView.hpp`
+- **rows** (1 connections) — `src/core/HeatMapView.hpp`
+- **Layout** (1 connections)
 
 ## Relationships
 
-- [Community 596](Community_596.md) (17 shared connections)
-- [Community 425](Community_425.md) (13 shared connections)
-- [Community 471](Community_471.md) (6 shared connections)
-- [Community 452](Community_452.md) (3 shared connections)
-- [Community 228](Community_228.md) (3 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 662](Community_662.md) (1 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 296](Community_296.md) (1 shared connections)
+- [Community 141](Community_141.md) (14 shared connections)
+- [Community 121](Community_121.md) (9 shared connections)
+- [Community 114](Community_114.md) (7 shared connections)
+- [Community 4](Community_4.md) (4 shared connections)
+- [Community 221](Community_221.md) (3 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 60](Community_60.md) (1 shared connections)
+- [Community 236](Community_236.md) (1 shared connections)
+- [Community 644](Community_644.md) (1 shared connections)
 - [Community 362](Community_362.md) (1 shared connections)
-- [Community 139](Community_139.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/InputMap.cpp`
+- `src/core/HeatMap.hpp`
+- `src/core/HeatMapView.hpp`
+- `src/gui/HeatMapCanvas.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 79 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 63 (95%)
+- INFERRED: 3 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

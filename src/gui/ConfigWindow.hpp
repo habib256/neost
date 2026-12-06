@@ -90,6 +90,7 @@ struct ConfigUi {
 
     // Requêtes sortantes (toutes consommées puis remises à zéro par l'appelant).
     std::string reqMountA, reqMountB, reqMountCart, reqMountGemdos, reqMountAcsi, reqMountScsi;
+    std::string reqFloppyProfile;  // image à insérer en A avant le redémarrage conseillé
     bool reqEjectA = false, reqEjectB = false, reqEjectCart = false;
     bool reqEjectGemdos = false, reqEjectAcsi = false, reqEjectScsi = false;
     std::array<std::string, 7> reqMountScsiIds;   // cibles SCSI 1 à 6 du TT ([0] inutilisé)

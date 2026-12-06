@@ -67,6 +67,7 @@
 #include "gui/InputCallbacks.hpp" // callbacks GLFW clavier/souris
 #include "gui/JoyMap.hpp"         // manettes hôte → ports ST, par GUID
 #include "gui/KioskMenu.hpp"      // menu plein écran de la borne
+#include "gui/MediaPages.hpp"
 #include "gui/StScreenView.hpp"   // texture de l'écran ST + cadrages borne/bureau
 #include "gui/NavRepeat.hpp"
 #include "gui/AppConfig.hpp"
@@ -2210,7 +2211,7 @@ static void runKioskMenu(App& A, Frame& F) {
 }
 
 // Dessin : bandeau « machine gelée » et message transitoire du save-state.
-static void drawOverlays(App& A) {
+static void drawOverlays(App& A, Frame& F) {
     Machine& machine = *A.machine;
     // A42 (2026-08-30) — BANDEAU PERMANENT « machine gelée ». Un CPU halté ne se
     // VOIT pas : l'écran garde sa dernière image, le son se tait, et plus rien ne
@@ -2218,11 +2219,25 @@ static void drawOverlays(App& A) {
     // touche. Sans ce bandeau, l'utilisateur ne peut que rapporter « ça plante »,
     // ce qui s'est produit sur No Cooper en Mega ST : double faute de bus, et
     // FIDÈLE (Hatari halte sur la MÊME instruction, cf. docs/CASE_STUDIES.md).
-    // On dit donc les trois choses utiles : l'état, l'adresse fautive, et la seule
-    // sortie possible (reset). Affiché AUSSI en borne — un visiteur devant un écran
-    // figé mérite au moins de savoir que la machine est morte, pas lente.
+    // Affiché aussi en borne. Au bureau, les détails techniques restent repliés
+    // sous le conseil et les actions immédiates.
+    static std::string faultDisk;
+    static const FloppyCompatibility* profile = nullptr;
+    if (!machine.cpu.halted()) {
+        faultDisk.clear();
+        profile = nullptr;
+    }
     if (machine.cpu.halted()) {
         const Cpu68k::Fault f = machine.cpu.lastFault();
+        const auto& mounted = machine.fdc.mountedPath(0);
+        if (faultDisk != mounted) {
+            faultDisk = mounted;
+            profile = findFloppyCompatibility(mounted);
+        }
+        const bool advised = profile && floppyProfileAffected(*profile, machine)
+            && (!profile->faultPc || (f.valid && f.write && f.pc == profile->faultPc
+                                     && (f.addr & 0xFFFFFFu) == profile->faultAddress));
+        const bool interactive = !A.kiosk && !A.fullscreen;
         const ImGuiIO& io = ImGui::GetIO();
         // Centré sur l'ÉCRAN ST, pas sur la fenêtre : au bureau l'écran n'occupe
         // qu'une partie de celle-ci, et un bandeau centré sur la fenêtre recouvrait
@@ -2233,25 +2248,25 @@ static void drawOverlays(App& A) {
             : ImVec2(io.DisplaySize.x * 0.5f, io.DisplaySize.y * 0.5f);
         ImGui::SetNextWindowPos(c, ImGuiCond_Always, ImVec2(0.5f, 0.5f));
         ImGui::SetNextWindowBgAlpha(0.85f);
-        ImGui::Begin("##haltmsg", nullptr,
-                     ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoInputs |
-                     ImGuiWindowFlags_NoNav | ImGuiWindowFlags_NoSavedSettings |
-                     ImGuiWindowFlags_AlwaysAutoResize);
+        ImGuiWindowFlags flags = ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoSavedSettings
+            | ImGuiWindowFlags_AlwaysAutoResize;
+        if (!interactive) flags |= ImGuiWindowFlags_NoInputs;
+        ImGui::Begin("##haltmsg", nullptr, flags);
+        ImGui::PushTextWrapPos(ImGui::GetFontSize() * 33.0f);
         ImGui::TextColored(ImVec4(1.0f, 0.35f, 0.30f, 1.0f),
-                           ICON_FA_WARNING " Machine frozen - 68000 halted (double bus/address error)");
-        if (f.valid)
-            ImGui::TextColored(ImVec4(1.0f, 0.55f, 0.35f, 1.0f),
-                               "last fault: %s at $%08X, PC=$%06X",
-                               f.write ? "writing" : "reading", f.addr, f.pc);
+                           ICON_FA_WARNING " The Atari program stopped responding.");
         // Diagnostic CIBLÉ quand l'adresse fautive est un périphérique absent du
         // profil courant : dire QUOI manquait et QUOI choisir, au lieu du conseil
         // générique. C'est ce qui manquait au rapport Stardust du 2026-09-02 —
         // l'utilisateur a conclu à un bug de NeoST là où le halt était fidèle.
         MissingHw miss{};
-        if (f.valid && mmioNeedsBetterMachine(f.addr, machine.machineType(), miss)) {
+        if (advised) {
+            if (drawFloppyCompatibility(*profile, A.romsDir, interactive && !A.kioskLaunched))
+                F.cfgUi->reqFloppyProfile = mounted;
+        } else if (f.valid && mmioNeedsBetterMachine(f.addr, machine.machineType(), miss)) {
             ImGui::TextColored(ImVec4(1.0f, 0.85f, 0.40f, 1.0f),
-                               "$%06X is %s - absent from the \"%s\" profile.",
-                               f.addr & 0xFFFFFFu, miss.chip, machineName(machine.machineType()));
+                               "This program tried to use %s, which is unavailable on %s.",
+                               miss.chip, machineLabel(machine.machineType()));
             // Le modèle DEMANDÉ porte-t-il déjà la puce ? Alors c'est la ROM qui a
             // abaissé la machine, et conseiller « choisissez STE » à qui l'a déjà
             // choisi tournait en rond : on parle de la ROM.
@@ -2273,9 +2288,18 @@ static void drawOverlays(App& A) {
                 ImGui::TextDisabled("This program needs machine = %s. Set it in Configuration "
                                     "> Machine, then reset.", miss.needs);
             }
-        } else {
-            ImGui::TextDisabled("Reset to restart. If a demo does this, check the machine profile first.");
         }
+        if (interactive) {
+            if (ImGui::Button("Restart Atari")) F.reqHardReset = F.userHardReset = true;
+            if (ImGui::CollapsingHeader("Technical details")) {
+                ImGui::TextUnformatted("68000 halted after a double bus/address error.");
+                if (f.valid)
+                    ImGui::Text("%s at $%08X, PC $%06X", f.write ? "Write" : "Read", f.addr, f.pc);
+            }
+        } else {
+            ImGui::TextDisabled("Use Reset to restart the Atari.");
+        }
+        ImGui::PopTextWrapPos();
         ImGui::End();
     }
 
@@ -2460,6 +2484,24 @@ static void consumeMediaRequests(App& A, Frame& F) {
     std::string& reqMountAcsi = F.reqMountAcsi;
     bool& reqEjectGemdos = F.reqEjectGemdos;
     bool& reqEjectAcsi = F.reqEjectAcsi;
+    const FloppyCompatibility* profile = nullptr;
+    std::string profileRom;
+    std::string profileDisk;
+    profileDisk.swap(F.cfgUi->reqFloppyProfile);
+    if (!profileDisk.empty() && !A.kiosk && !A.kioskLaunched) {
+        profile = findFloppyCompatibility(profileDisk);
+        if (profile) profileRom = floppyProfileRom(*profile, A.romsDir);
+        if (!profile || !floppyProfileAffected(*profile, machine)
+            || (profile->testedRomFile ? profileRom.empty()
+                : !romLoadable(resolveData(cfg.rom, exeDir), machine.machineType()))) {
+            A.stateMsg = "The tested profile is no longer available for this disk.";
+            A.stateMsgFrames = 300;
+            profile = nullptr;
+        } else {
+            reqMount = profileDisk;
+            reqEject = false;
+        }
+    }
     // Une archive (ludothèque, borne, profil) se monte par sa première disquette,
     // extraite une fois : c'est ce chemin qui entre dans le lecteur et dans `cfg`.
     if (!reqMount.empty())  reqMount  = mountableFloppy(A, reqMount);
@@ -2513,7 +2555,16 @@ static void consumeMediaRequests(App& A, Frame& F) {
             // joysticks), qui réécrit TOUT le fichier — et la borne ne repartirait
             // plus sur son jeu d'origine (invariant « config figée », cf. DEV.md).
             if (!A.kiosk && !A.kioskLaunched) {
-                cfg.disk = reqMount; saveConfig(A, exeDir, cfg, &machine);
+                cfg.disk = reqMount;
+                if (profile) {
+                    if (profile->testedMachine) cfg.machine = machineName(*profile->testedMachine);
+                    if (!profileRom.empty()) cfg.rom = profileRom;
+                    if (profile->testedRam) cfg.mem = profile->testedRam;
+                    if (profile->testedMono) cfg.mono = true;
+                    F.reqRebuild = true;
+                    A.cfgUiResync = true;
+                }
+                saveConfig(A, exeDir, cfg, &machine);
             }
         } else {
             A.stateMsg = "Unreadable floppy image"; A.stateMsgFrames = 120;
@@ -2992,7 +3043,7 @@ void appLoop(App& A) {
         // reset) → reboot sur la disquette insérée ; (Y) quitte avec confirmation.
         if (A.kiosk) runKioskMenu(A, F);
 
-        drawOverlays(A);
+        drawOverlays(A, F);
         // Carte de chaleur : attachée seulement si sa fenêtre vient d'être dessinée —
         // ici, quel que soit le mode (bureau, borne, plein écran), on constate le
         // contraire et on la détache.

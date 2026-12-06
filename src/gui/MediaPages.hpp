@@ -13,10 +13,43 @@
 // =============================================================================
 #pragma once
 
+#include "core/MachineType.hpp"
 #include "io/CompDisks.hpp"
 #include <cstdint>
+#include <optional>
 #include <string>
 
+struct ConfigUi;
+class Machine;
+
+struct FloppyCompatibility {
+    const char* filename;
+    std::size_t size;
+    uint32_t crc;
+    const char* title;
+    std::optional<MachineType> problemMachine;  // vide : le constat porte sur la RAM
+    uint16_t problemTos;                       // 0 : aucune condition TOS
+    int problemCountry;                        // -1 : tous les pays
+    std::size_t minimumRam;                    // 0 : aucune condition RAM
+    const char* symptom;
+    uint32_t faultAddress;
+    uint32_t faultPc;
+    std::optional<MachineType> testedMachine;
+    const char* testedRam;
+    const char* testedRomFile;
+    uint16_t testedTos;
+    int testedCountry;
+    const char* testedDescription;
+    const char* verifiedUntil;
+    bool problemEmuTos = false;
+    bool testedMono = false;  // en couleur, proposer le moniteur du profil testé
+};
+
+const FloppyCompatibility* findFloppyCompatibility(const std::string& path);
+bool floppyProfileAffected(const FloppyCompatibility& profile, const Machine& machine);
+std::string floppyProfileRom(const FloppyCompatibility& profile, const std::string& romsDir);
+bool drawFloppyCompatibility(const FloppyCompatibility& profile, const std::string& romsDir,
+                             bool allowRestart);
 
 void drawFloppyPage(const std::string& disksDir,
                     const std::string& mountedA, const std::string& mountedB,
@@ -25,7 +58,8 @@ void drawFloppyPage(const std::string& disksDir,
                     const neost::CompDiskCatalog* catalog = nullptr,
                     // Dossier où les archives sont extraites (archiveCacheRoot) ; vide :
                     // les archives ne sont pas listées.
-                    const std::string& archiveCache = std::string());
+                    const std::string& archiveCache = std::string(),
+                    ConfigUi* ui = nullptr);
 
 void drawCartPage(const std::string& cartsDir, const std::string& mounted,
                   std::string& reqMount, bool& reqEject);
@@ -33,7 +67,6 @@ void drawCartPage(const std::string& cartsDir, const std::string& mounted,
 // Lettres effectives du bureau, regroupées en plages contiguës.
 std::string hardDiskDriveLetters(uint32_t mask);
 
-struct ConfigUi;
 void drawHardDiskPage(ConfigUi& ui);
 void drawNetworkPage(bool modemOn, bool etherOn,
                      bool netusbeeOn, bool cartMounted,
