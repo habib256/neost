@@ -1,47 +1,40 @@
 # Community 235
 
-> 16 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
-- **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
-- **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
-- **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
-- **2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants** (2 connections) — `CHANGELOG.md`
-- **YM2149** (1 connections)
-- **acc_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **accN_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **dc_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **kHpfPerStep** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **kMaxStepsPerSample** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **last_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **primed_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **step_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **ym_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **areSiblingImages()** (9 connections) — `src/io/MediaScan.cpp`
+- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
+- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
+- **string** (4 connections)
+- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
+- **lowerOf()** (3 connections) — `src/io/MediaScan.cpp`
+- **Passe de cohérence doc ↔ code (2026-08-19)** (3 connections) — `CHANGELOG.md`
+- **size_t** (1 connections)
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 28](Community_28.md) (3 shared connections)
-- [Community 234](Community_234.md) (2 shared connections)
-- [Community 262](Community_262.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 281](Community_281.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 397](Community_397.md) (4 shared connections)
+- [Community 92](Community_92.md) (2 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 43](Community_43.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/core/PsgAdcTap.hpp`
+- `src/android/AndroidMenu.cpp`
+- `src/io/MediaScan.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (75%)
-- INFERRED: 8 (25%)
+- EXTRACTED: 17 (68%)
+- INFERRED: 8 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

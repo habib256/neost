@@ -1,43 +1,44 @@
 # Community 248
 
-> 18 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Rig** (21 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.mode()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.data()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.cmd()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.dma()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **live** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **EnvOverrides** (9 connections) — `src/gui/AppConfig.hpp`
+- **Référence d’implémentation : composant NeoST ↔ Hatari** (7 connections) — `DEV.md`
+- **persistableConfig()** (6 connections) — `src/gui/AppConfig.cpp`
+- **Disque dur GEMDOS (`GemdosHd`)** (4 connections) — `DEV.md`
+- **acsi** (1 connections) — `src/gui/AppConfig.hpp`
+- **gemdos** (1 connections) — `src/gui/AppConfig.hpp`
+- **savedAcsi** (1 connections) — `src/gui/AppConfig.hpp`
+- **savedCart** (1 connections) — `src/gui/AppConfig.hpp`
+- **savedGemdos** (1 connections) — `src/gui/AppConfig.hpp`
 
 ## Relationships
 
-- [Community 39](Community_39.md) (4 shared connections)
-- [Community 281](Community_281.md) (4 shared connections)
-- [Community 171](Community_171.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 21](Community_21.md) (2 shared connections)
+- [Community 137](Community_137.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
+- [Community 478](Community_478.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 74](Community_74.md) (1 shared connections)
+- [Community 491](Community_491.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_mount_guard_logic.cpp`
+- `DEV.md`
+- `src/gui/AppConfig.cpp`
+- `src/gui/AppConfig.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (85%)
-- INFERRED: 5 (15%)
+- EXTRACTED: 13 (57%)
+- INFERRED: 10 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

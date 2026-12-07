@@ -1,44 +1,52 @@
 # Community 229
 
-> 18 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **ScreenGeometry** (12 connections) — `src/core/HeatMapView.hpp`
-- **ScreenSpot** (10 connections) — `src/core/HeatMapView.hpp`
-- **testScreenSpot()** (6 connections) — `tests/heatmapview_logic.cpp`
-- **screenCells()** (5 connections) — `src/core/HeatMapView.cpp`
-- **stScreenGeometry()** (4 connections) — `src/core/HeatMapView.cpp`
-- **spotCell()** (3 connections) — `src/core/HeatMapView.cpp`
-- **base** (1 connections) — `src/core/HeatMapView.hpp`
-- **fetchBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **lines** (1 connections) — `src/core/HeatMapView.hpp`
-- **planes** (1 connections) — `src/core/HeatMapView.hpp`
-- **shiftPx** (1 connections) — `src/core/HeatMapView.hpp`
-- **strideBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **block** (1 connections) — `src/core/HeatMapView.hpp`
-- **line** (1 connections) — `src/core/HeatMapView.hpp`
-- **plane** (1 connections) — `src/core/HeatMapView.hpp`
-- **shown** (1 connections) — `src/core/HeatMapView.hpp`
-- **skipped** (1 connections) — `src/core/HeatMapView.hpp`
-- **x0** (1 connections) — `src/core/HeatMapView.hpp`
+- **Png.cpp** (21 connections) — `src/util/Png.cpp`
+- **Crc32.cpp** (12 connections) — `src/util/Crc32.cpp`
+- **BitWriter** (9 connections) — `src/util/Png.cpp`
+- **encode()** (8 connections) — `src/util/Png.cpp`
+- **crc32()** (7 connections) — `src/util/Crc32.cpp`
+- **deflateFixed()** (7 connections) — `src/util/Png.cpp`
+- **vector** (7 connections)
+- **chunk()** (6 connections) — `src/util/Png.cpp`
+- **deflate()** (6 connections) — `src/util/Png.cpp`
+- **crc32Sliced()** (5 connections) — `src/util/Crc32.cpp`
+- **size_t** (5 connections)
+- **size_t** (5 connections)
+- **crc32Bytewise()** (4 connections) — `src/util/Crc32.cpp`
+- **tables()** (4 connections) — `src/util/Crc32.cpp`
+- **xPow8n()** (4 connections) — `src/util/Crc32.cpp`
+- **deflateStored()** (4 connections) — `src/util/Png.cpp`
+- **literal()** (4 connections) — `src/util/Png.cpp`
+- **match()** (4 connections) — `src/util/Png.cpp`
+- **put32()** (4 connections) — `src/util/Png.cpp`
+- **Tables** (3 connections) — `src/util/Crc32.cpp`
+- **hwRun()** (3 connections) — `src/util/Crc32.cpp`
+- **multModP()** (3 connections) — `src/util/Crc32.cpp`
+- **adler32()** (3 connections) — `src/util/Png.cpp`
+- **.bits()** (2 connections) — `src/util/Png.cpp`
+- **.huff()** (2 connections) — `src/util/Png.cpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 118](Community_118.md) (5 shared connections)
-- [Community 141](Community_141.md) (5 shared connections)
-- [Community 114](Community_114.md) (4 shared connections)
+- [Community 359](Community_359.md) (4 shared connections)
+- [Community 397](Community_397.md) (4 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
-- `tests/heatmapview_logic.cpp`
+- `src/util/Crc32.cpp`
+- `src/util/Png.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (85%)
-- INFERRED: 5 (15%)
+- EXTRACTED: 81 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

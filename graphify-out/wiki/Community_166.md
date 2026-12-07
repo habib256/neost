@@ -1,6 +1,6 @@
 # Community 166
 
-> 169 nodes
+> 166 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **.setSupervisorMode()** (8 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::execException()** (8 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
 - **Moira::execFpuTrap()** (8 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- *... and 144 more nodes in this community*
+- *... and 141 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (88 shared connections)
-- [Community 16](Community_16.md) (41 shared connections)
+- [Community 2](Community_2.md) (85 shared connections)
+- [Community 16](Community_16.md) (21 shared connections)
+- [Community 9](Community_9.md) (14 shared connections)
+- [Community 370](Community_370.md) (14 shared connections)
 - [Community 112](Community_112.md) (14 shared connections)
-- [Community 9](Community_9.md) (13 shared connections)
 - [Community 284](Community_284.md) (13 shared connections)
 - [Community 391](Community_391.md) (8 shared connections)
 - [Community 67](Community_67.md) (8 shared connections)
-- [Community 8](Community_8.md) (6 shared connections)
+- [Community 46](Community_46.md) (6 shared connections)
+- [Community 359](Community_359.md) (5 shared connections)
 - [Community 134](Community_134.md) (3 shared connections)
 - [Community 58](Community_58.md) (3 shared connections)
-- [Community 116](Community_116.md) (2 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
 
 ## Source Files
 
@@ -62,8 +62,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 338 (68%)
-- INFERRED: 162 (32%)
+- EXTRACTED: 335 (68%)
+- INFERRED: 159 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

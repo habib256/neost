@@ -1,31 +1,32 @@
 # Community 412
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **ExportType** (7 connections) — `src/core/HeatMapView.hpp`
-- **ageText()** (3 connections) — `src/core/HeatMapView.cpp`
-- **string** (3 connections)
-- **Png** (1 connections) — `src/core/HeatMapView.hpp`
-- **Ppm** (1 connections) — `src/core/HeatMapView.hpp`
-- **Unknown** (1 connections) — `src/core/HeatMapView.hpp`
+- **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
+- **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
+- **.floppy()** (2 connections) — `tests/state_lost_logic.cpp`
+- **string** (2 connections)
+- **.Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
+- **.~Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
+- **vector** (1 connections)
+- **path** (1 connections)
+- **dir** (1 connections) — `tests/state_lost_logic.cpp`
 
 ## Relationships
 
-- [Community 118](Community_118.md) (2 shared connections)
-- [Community 114](Community_114.md) (2 shared connections)
-- [Community 141](Community_141.md) (2 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 568](Community_568.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `tests/state_lost_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (91%)
-- INFERRED: 1 (9%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

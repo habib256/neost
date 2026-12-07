@@ -1,78 +1,61 @@
 # Community 116
 
-> 115 nodes
+> 44 nodes
 
 ## Key Concepts
 
-- **.serializeState()** (68 connections) — `src/core/Machine.hpp`
-- **.check()** (45 connections) — `src/core/StateArchive.hpp`
-- **StateArchive** (37 connections) — `src/core/StateArchive.hpp`
-- **.loading()** (35 connections) — `src/core/StateArchive.hpp`
-- **testStateLost()** (25 connections) — `tests/state_lost_logic.cpp`
-- **.vec()** (21 connections) — `src/core/StateArchive.hpp`
-- **state_lost_logic.cpp** (18 connections) — `tests/state_lost_logic.cpp`
-- **.serialize()** (15 connections) — `src/core/Shifter.hpp`
-- **.raw()** (15 connections) — `src/core/StateArchive.hpp`
-- **.serialize()** (14 connections) — `src/core/Bus.hpp`
-- **.arr()** (14 connections) — `src/core/StateArchive.hpp`
-- **.serialize()** (13 connections) — `src/core/DmaSound.hpp`
-- **.readMediaCopy()** (12 connections) — `src/io/Fdc.hpp`
-- **.serialize()** (12 connections) — `src/io/Ikbd.hpp`
-- **.serialize()** (11 connections) — `src/core/Cpu68k.hpp`
-- **.serialize()** (11 connections) — `src/core/Crossbar.hpp`
-- **.serializeState()** (11 connections) — `src/core/Cpu68k.cpp`
-- **.serialize()** (10 connections) — `src/io/Fdc.hpp`
-- **.podVec()** (10 connections) — `src/core/StateArchive.hpp`
-- **.writeMedia()** (9 connections) — `src/io/Fdc.hpp`
-- **.serialize()** (9 connections) — `src/io/Isp1160.hpp`
-- **.serializeTtVideo()** (9 connections) — `src/core/Shifter.hpp`
-- **.serialize()** (9 connections) — `src/io/Acsi.hpp`
-- **archOverrides()** (9 connections) — `src/io/Fdc.cpp`
-- **.serialize()** (8 connections) — `src/io/FalconNvram.hpp`
-- *... and 90 more nodes in this community*
+- **MidiRing** (42 connections) — `src/net/MidiRing.hpp`
+- **main()** (11 connections) — `tests/midi_ring_logic.cpp`
+- **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
+- **.ingest()** (6 connections) — `src/net/MidiRing.hpp`
+- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
+- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
+- **.encode()** (5 connections) — `src/net/MidiRing.hpp`
+- **.tryPop()** (5 connections) — `src/net/MidiRing.hpp`
+- **App::midiRingApply()** (5 connections) — `src/gui/App.cpp`
+- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
+- **.poll()** (4 connections) — `src/net/MidiRing.hpp`
+- **.open()** (3 connections) — `src/net/MidiRing.hpp`
+- **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
+- **rtrace()** (3 connections) — `src/net/MidiRing.cpp`
+- **specChecks()** (3 connections) — `tests/midi_ring_logic.cpp`
+- **string** (3 connections)
+- **be32()** (2 connections) — `src/net/MidiRing.cpp`
+- **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
+- **.close()** (1 connections) — `src/net/MidiRing.hpp`
+- **.close()** (1 connections) — `src/net/MidiRing.hpp`
+- **.ok()** (1 connections) — `src/net/MidiRing.hpp`
+- **vector** (1 connections)
+- **deque** (1 connections)
+- **string** (1 connections)
+- **vector** (1 connections)
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 99](Community_99.md) (20 shared connections)
-- [Community 39](Community_39.md) (17 shared connections)
-- [Community 12](Community_12.md) (12 shared connections)
-- [Community 10](Community_10.md) (10 shared connections)
-- [Community 24](Community_24.md) (9 shared connections)
-- [Community 9](Community_9.md) (9 shared connections)
-- [Community 14](Community_14.md) (8 shared connections)
-- [Community 234](Community_234.md) (8 shared connections)
-- [Community 85](Community_85.md) (8 shared connections)
-- [Community 246](Community_246.md) (8 shared connections)
-- [Community 548](Community_548.md) (7 shared connections)
-- [Community 88](Community_88.md) (7 shared connections)
+- [Community 291](Community_291.md) (9 shared connections)
+- [Community 397](Community_397.md) (6 shared connections)
+- [Community 101](Community_101.md) (5 shared connections)
+- [Community 25](Community_25.md) (3 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 369](Community_369.md) (2 shared connections)
+- [Community 480](Community_480.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Blitter.hpp`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Crossbar.hpp`
-- `src/core/DmaSound.hpp`
-- `src/core/Machine.hpp`
-- `src/core/PsgAdcTap.hpp`
-- `src/core/Shifter.hpp`
-- `src/core/StateArchive.hpp`
-- `src/core/YM2149.hpp`
-- `src/io/Acsi.hpp`
-- `src/io/CartridgeKey.hpp`
-- `src/io/Dsp56001.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/FalconNvram.hpp`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/Fpu.hpp`
+- `src/gui/App.cpp`
+- `src/net/MidiRing.cpp`
+- `src/net/MidiRing.hpp`
+- `tests/midi_ring_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 221 (45%)
-- INFERRED: 268 (55%)
+- EXTRACTED: 65 (73%)
+- INFERRED: 24 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

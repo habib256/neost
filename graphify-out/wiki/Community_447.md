@@ -1,43 +1,34 @@
 # Community 447
 
-> 13 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **.initDrives()** (12 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::reset()** (7 connections) — `src/io/GemdosHd.cpp`
-- **GemdosHd::unmount()** (7 connections) — `src/io/GemdosHd.cpp`
-- **.clearAllFileHandles()** (5 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::GemdosHd()** (5 connections) — `src/io/GemdosHd.cpp`
-- **.clear()** (4 connections) — `src/io/GemdosContent.hpp`
-- **.clearAllInternalDTAs()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.clearInfOverride()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.initCurPaths()** (3 connections) — `src/io/GemdosHd.hpp`
-- **setD0()** (3 connections) — `src/io/GemdosHd.cpp`
-- **.driveMask()** (2 connections) — `src/io/GemdosHd.hpp`
-- **Cpu68k** (2 connections)
-- **Bus** (1 connections)
+- **build()** (10 connections) — `tools/make_selftest_cart.py`
+- **make_selftest_cart.py** (5 connections) — `tools/make_selftest_cart.py`
+- **raw()** (3 connections) — `tools/make_selftest_cart.py`
+- **stritem()** (3 connections) — `tools/make_selftest_cart.py`
+- **main()** (3 connections) — `tools/make_selftest_cart.py`
+- **lbl()** (2 connections) — `tools/make_selftest_cart.py`
+- **raw32()** (2 connections) — `tools/make_selftest_cart.py`
+- **br()** (1 connections) — `tools/make_selftest_cart.py`
+- **imm_addr()** (1 connections) — `tools/make_selftest_cart.py`
+- **vec()** (1 connections) — `tools/make_selftest_cart.py`
 
 ## Relationships
 
-- [Community 17](Community_17.md) (8 shared connections)
-- [Community 422](Community_422.md) (5 shared connections)
-- [Community 47](Community_47.md) (5 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 270](Community_270.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 333](Community_333.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `tools/make_selftest_cart.py`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (75%)
-- INFERRED: 10 (25%)
+- EXTRACTED: 18 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

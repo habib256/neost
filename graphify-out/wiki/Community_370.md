@@ -1,58 +1,63 @@
 # Community 370
 
-> 55 nodes
+> 112 nodes
 
 ## Key Concepts
 
-- **GmSynth** (40 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth.cpp** (17 connections) — `src/audio/GmSynth.cpp`
-- **Parser** (15 connections) — `src/audio/MidiMessageParser.hpp`
-- **.byte()** (8 connections) — `src/audio/MidiMessageParser.hpp`
-- **.open()** (5 connections) — `src/audio/GmSynth.hpp`
-- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
-- **Event** (4 connections) — `src/audio/GmSynth.hpp`
-- **.apply()** (4 connections) — `src/audio/GmSynth.hpp`
-- **.byteAt()** (4 connections) — `src/audio/GmSynth.hpp`
-- **.render()** (4 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth::available()** (4 connections) — `src/audio/GmSynth.cpp`
-- **.lastError()** (4 connections) — `src/audio/GmSynth.hpp`
-- **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
-- **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
-- **GmSynth::panic()** (3 connections) — `src/audio/GmSynth.cpp`
-- **.soundFont()** (3 connections) — `src/audio/GmSynth.hpp`
-- **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
-- **string** (3 connections)
-- **GmSynth::clearEvents()** (2 connections) — `src/audio/GmSynth.cpp`
-- **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
-- **path** (2 connections)
-- **tsf** (2 connections)
-- **.available()** (1 connections) — `src/audio/GmSynth.hpp`
-- **.available()** (1 connections) — `src/audio/GmSynth.hpp`
-- **.clearEvents()** (1 connections) — `src/audio/GmSynth.hpp`
-- *... and 30 more nodes in this community*
+- **MoiraTypes.h** (70 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **CPUModel** (37 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Mode** (23 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **parse()** (16 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **MoiraInit_cpp.h** (16 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **StatusRegister** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Restart** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **InstrInfo** (9 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **CIR** (9 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **PrefetchQueue** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Moira::readOp()** (6 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **CycleBudget** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Compatibility** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **supportsFrameFormat()** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Core** (4 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **CpuSpaceType** (4 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **.getInstrInfo()** (4 connections) — `extern/moira/Moira/Moira.h`
+- **AddrSpace** (3 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Moira::createJumpTable1()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable10()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable11()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable12()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable2()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable3()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable4()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- *... and 87 more nodes in this community*
 
 ## Relationships
 
-- [Community 38](Community_38.md) (8 shared connections)
-- [Community 214](Community_214.md) (6 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 359](Community_359.md) (3 shared connections)
-- [Community 42](Community_42.md) (2 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 16](Community_16.md) (19 shared connections)
+- [Community 166](Community_166.md) (14 shared connections)
+- [Community 2](Community_2.md) (12 shared connections)
+- [Community 112](Community_112.md) (12 shared connections)
+- [Community 137](Community_137.md) (5 shared connections)
+- [Community 397](Community_397.md) (5 shared connections)
+- [Community 284](Community_284.md) (4 shared connections)
+- [Community 391](Community_391.md) (3 shared connections)
+- [Community 58](Community_58.md) (3 shared connections)
+- [Community 207](Community_207.md) (3 shared connections)
+- [Community 0](Community_0.md) (2 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
 
 ## Source Files
 
-- `src/audio/GmSynth.cpp`
-- `src/audio/GmSynth.hpp`
-- `src/audio/MidiMessageParser.hpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraDasm_cpp.h`
+- `extern/moira/Moira/MoiraDataflow_cpp.h`
+- `extern/moira/Moira/MoiraInit_cpp.h`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 84 (83%)
-- INFERRED: 17 (17%)
+- EXTRACTED: 230 (95%)
+- INFERRED: 11 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

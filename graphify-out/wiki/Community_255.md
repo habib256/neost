@@ -1,45 +1,37 @@
 # Community 255
 
-> 20 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **midi_simplify.py** (13 connections) — `tools/midi_simplify.py`
-- **build()** (7 connections) — `tools/midi_simplify.py`
-- **build_per_channel()** (7 connections) — `tools/midi_simplify.py`
-- **detach_repeats()** (7 connections) — `tools/midi_simplify.py`
-- **main()** (7 connections) — `tools/midi_simplify.py`
-- **parse()** (6 connections) — `tools/midi_simplify.py`
-- **clamp_tempo()** (4 connections) — `tools/midi_simplify.py`
-- **wr_vlq()** (4 connections) — `tools/midi_simplify.py`
-- **short_name()** (3 connections) — `tools/midi_simplify.py`
-- **mtrk()** (2 connections) — `tools/midi_simplify.py`
-- **is_off()** (2 connections) — `tools/midi_simplify.py`
-- **rank()** (2 connections) — `tools/midi_simplify.py`
-- **rd_vlq()** (2 connections) — `tools/midi_simplify.py`
-- **is_on()** (1 connections) — `tools/midi_simplify.py`
-- **Rend le flux de notes « monophonique par hauteur », comme le jouait un…** (1 connections) — `tools/midi_simplify.py`
-- **Ramène tout tempo > MAX_BPM dans la plage du séquenceur en doublant les durées.…** (1 connections) — `tools/midi_simplify.py`
-- **SMF format 0, division `ppqn`, statut courant, une seule piste.** (1 connections) — `tools/midi_simplify.py`
-- **SMF format 1, une piste PAR CANAL MIDI (+ une piste de tempo). Pourquoi cette…** (1 connections) — `tools/midi_simplify.py`
-- **Nom 8.3 majuscule, unique — le GEMDOS ne montre rien d'autre. Un « préfixe…** (1 connections) — `tools/midi_simplify.py`
-- **(division, [(temps_absolu, ordre, octets_de_l_événement)]) — SysEx exclus.** (1 connections) — `tools/midi_simplify.py`
+- **FirstResetRig** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **testSccFirstErrorReset()** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **scc_first_error_reset_logic.cpp** (6 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.FirstResetRig()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **main()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **Scc** (1 connections)
+- **channel** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **scc** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 61](Community_61.md) (2 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
+- [Community 415](Community_415.md) (3 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 190](Community_190.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/midi_simplify.py`
+- `tests/scc_first_error_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (86%)
+- INFERRED: 4 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

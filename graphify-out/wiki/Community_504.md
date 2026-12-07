@@ -4,27 +4,29 @@
 
 ## Key Concepts
 
-- **After** (9 connections) — `src/io/Fpu.hpp`
-- **CtrlIn** (1 connections) — `src/io/Fpu.hpp`
-- **GenOp** (1 connections) — `src/io/Fpu.hpp`
-- **MovemIn** (1 connections) — `src/io/Fpu.hpp`
-- **MoveOutDone** (1 connections) — `src/io/Fpu.hpp`
-- **None** (1 connections) — `src/io/Fpu.hpp`
-- **RestoreIn** (1 connections) — `src/io/Fpu.hpp`
+- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
+- **string** (7 connections)
+- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
+- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
+- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
+- **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
+- **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 196](Community_196.md) (2 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
+- [Community 129](Community_129.md) (6 shared connections)
+- [Community 117](Community_117.md) (6 shared connections)
+- [Community 314](Community_314.md) (3 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 21 (72%)
+- INFERRED: 8 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

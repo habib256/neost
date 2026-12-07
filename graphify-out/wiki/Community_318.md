@@ -1,30 +1,32 @@
 # Community 318
 
-> 8 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **HeatDockState** (9 connections) — `src/gui/HeatMapWindowState.hpp`
-- **.operator==()** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **docked** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **h** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **node** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **w** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **x** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **y** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **HeatExecState** (11 connections) — `src/core/Cpu68k.cpp`
+- **epoch** (1 connections) — `src/core/Cpu68k.cpp`
+- **kLenSlots** (1 connections) — `src/core/Cpu68k.cpp`
+- **len** (1 connections) — `src/core/Cpu68k.cpp`
+- **pc** (1 connections) — `src/core/Cpu68k.cpp`
+- **pending** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotExt** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotLen** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotOp** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotPc** (1 connections) — `src/core/Cpu68k.cpp`
 
 ## Relationships
 
-- [Community 60](Community_60.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/HeatMapWindowState.hpp`
+- `src/core/Cpu68k.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

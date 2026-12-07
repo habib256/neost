@@ -1,17 +1,13 @@
 # Community 362
 
-> 29 nodes
+> 25 nodes
 
 ## Key Concepts
 
 - **SymbolTable** (23 connections) — `src/core/Symbols.hpp`
-- **Symbols.cpp** (18 connections) — `src/core/Symbols.cpp`
-- **.nameFor()** (9 connections) — `src/core/Symbols.hpp`
 - **.load()** (8 connections) — `src/core/Symbols.hpp`
 - **.lookup()** (8 connections) — `src/core/Symbols.hpp`
 - **.loadTosProgram()** (7 connections) — `src/core/Symbols.hpp`
-- **sstream** (7 connections)
-- **.count()** (6 connections) — `src/core/Symbols.hpp`
 - **string** (6 connections)
 - **Sym** (5 connections) — `src/core/Symbols.hpp`
 - **.loadSymText()** (5 connections) — `src/core/Symbols.hpp`
@@ -29,22 +25,22 @@
 - **unordered_map** (1 connections)
 - **string** (1 connections)
 - **addressMask_** (1 connections) — `src/core/Symbols.hpp`
-- *... and 4 more nodes in this community*
+- **byName_** (1 connections) — `src/core/Symbols.hpp`
+- **addr** (1 connections) — `src/core/Symbols.hpp`
+- **name** (1 connections) — `src/core/Symbols.hpp`
+- **syms_** (1 connections) — `src/core/Symbols.hpp`
 
 ## Relationships
 
+- [Community 359](Community_359.md) (9 shared connections)
 - [Community 121](Community_121.md) (6 shared connections)
-- [Community 24](Community_24.md) (5 shared connections)
-- [Community 129](Community_129.md) (4 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 175](Community_175.md) (4 shared connections)
 - [Community 221](Community_221.md) (2 shared connections)
-- [Community 140](Community_140.md) (2 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
+- [Community 397](Community_397.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 101](Community_101.md) (2 shared connections)
+- [Community 415](Community_415.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 165](Community_165.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 43](Community_43.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 64 (73%)
-- INFERRED: 24 (27%)
+- EXTRACTED: 49 (78%)
+- INFERRED: 14 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

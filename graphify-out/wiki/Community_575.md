@@ -4,22 +4,22 @@
 
 ## Key Concepts
 
-- **DtaResult** (4 connections) — `src/io/GemdosHd.hpp`
-- **Error** (1 connections) — `src/io/GemdosHd.hpp`
-- **Ok** (1 connections) — `src/io/GemdosHd.hpp`
-- **Skip** (1 connections) — `src/io/GemdosHd.hpp`
+- **HeatAccess** (7 connections) — `src/core/Cpu68k.hpp`
+- **Data** (1 connections) — `src/core/Cpu68k.hpp`
+- **Fetch** (1 connections) — `src/core/Cpu68k.hpp`
+- **Outside** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 17](Community_17.md) (1 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosHd.hpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

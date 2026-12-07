@@ -4,22 +4,24 @@
 
 ## Key Concepts
 
-- **retro_vr_eye_state** (4 connections) — `src/libretro/libretro.h`
-- **fov_tan** (1 connections) — `src/libretro/libretro.h`
-- **orientation** (1 connections) — `src/libretro/libretro.h`
-- **position** (1 connections) — `src/libretro/libretro.h`
+- **Output** (7 connections) — `src/core/Crossbar.hpp`
+- **Headphone** (1 connections) — `src/core/Crossbar.hpp`
+- **Monitor** (1 connections) — `src/core/Crossbar.hpp`
+- **Speaker** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
+- [Community 150](Community_150.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

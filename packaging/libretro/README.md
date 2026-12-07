@@ -70,7 +70,7 @@ empty, and with run-ahead each step is heard once.
 | File | What happens |
 |---|---|
 | `.st`, `.msa`, `.dim`, `.stx` (Pasti), `.ipf`, `.ctr` (CT Raw) | Inserted in drive A. Other disks of the same game in the same folder (`Disk 1 of 3`, `_a`/`_b`) join a playlist. |
-| `.m3u`, `.m3u8` | A playlist, one disk per line. Use `disk.st | Label` to name a floppy or CD in Disc Control. Hard disks mount on successive targets of their bus. |
+| `.m3u`, `.m3u8` | A playlist, one media entry per line. Use `disk.st | Label` to name a floppy or CD in Disc Control. Hard disks mount on successive targets of their bus. |
 | `.prg`, `.tos`, `.app`, `.gtp`, `.ttp` | Its folder becomes drive C:, and the program starts by itself. |
 | `.hd`, `.vhd`, `.raw`, `.acsi`, `.scsi`, `.ide` | A raw sector image. TT and Falcon use SCSI by default, and the ST models use ACSI. The extensions `.acsi`, `.scsi` and `.ide` select the bus explicitly. Automatic machine selection chooses a TT for `.scsi` and a Falcon for `.ide`. Writes stay in save states and reach the private copy in `saves/neost/harddisks/` when you close the content. |
 | `.iso`, `.cue` | A CD on SCSI ID 6 of the TT or Falcon. **System → Falcon030 CD-ROM drive** can use ATAPI instead. A standalone CD selects the Falcon automatically. Disc Control ejects and inserts CDs unless the Atari has locked the drive. |
@@ -82,6 +82,16 @@ An existing hatariB playlist can use `#BOOTA:2` and `#BOOTB:1` to select
 the second and first floppy images, or `0` to leave a drive empty.
 `#AUTO:C:\GAMES\START.PRG` selects a boot program and `#RES:med` selects
 the desktop resolution. The boot directives work inside ZIP and ZST files.
+
+Add one `.stc` or `.cart` line to a playlist to insert a cartridge alongside
+the disks. You can package the playlist and its files in a ZIP. For example,
+a list containing `diagnostic.stc` and `tests.st` boots with both devices
+connected. Only the floppy appears in Disc Control. A cartridge also takes
+the port used by host-directory GEMDOS, `#AUTO`, and `#RES`.
+
+Put `#NEOST-READONLY` immediately before a floppy entry to protect that disk
+in either drive. For example, put the directive before `Original.st` and leave
+`Scores.st` unmarked to let the game write only to the score disk.
 NeoST also accepts `.ahd` for ACSI images and `.shd` for SCSI images.
 **Media → Disc Control drive** selects A or B for the Quick Menu and the
 next/previous disk buttons. Bind **Select drive A/B** to a controller button
@@ -119,7 +129,13 @@ copy to start afresh from its original.
 - **Adaptive framing.** The picture shows the active screen, without the
   borders a game never draws in, and opens to the borders as soon as a demo
   draws there. The aspect ratio stays the same when the resolution changes.
-  **Video → Framing** also offers the active area alone, or the full frame.
+  **Video → Framing** also offers the active area alone, the full frame, or a
+  crop to 240 or 270 native ST lines. **Minimum adaptive borders** keeps a
+  visible margin even before a demo opens the borders.
+- **ST pixel doubling.** **Video → ST pixel doubling** can double medium
+  resolution's scanlines or also double both axes in low resolution. The low
+  and medium active pictures then both use 640 × 400. This is a presentation
+  setting and is off by default.
 - **The right machine.** With **System → Machine** on *Automatic*, content
   whose name says STE (`(STE)`, `_ste_`) starts on an STE. A program that touches STE or Mega STE
   hardware on an ST without expecting it to be missing restarts on the machine
@@ -156,14 +172,34 @@ copy to start afresh from its original.
   swap) or disconnects it. **Write-protect floppies** slides the tab of every
   disk; **Disk writes → Discarded** lets a program write and forgets it at the
   end. Your original files are never written either way.
+- **Heads and write protection per drive.** Choose single-sided or double-sided
+  under **Drive A/B heads**, then reload. Use **Write-protect drive A/B** to
+  protect whichever disk is in that drive. This applies immediately and combines
+  with the global option and with any protection declared in the playlist.
+- **Personal save floppy.** Enable it under **Media** and reload your floppy
+  game. Select **Save floppy** under **Disc Control** when the game requests a
+  save disk. NeoST creates a formatted 720 KiB disk and stores it in
+  `saves/neost/savefloppies/`. Leave **Disk writes** on **Saved** to keep it.
+- **Installed cartridge.** Put the ROM in `system/neost/cartridges/`, choose it
+  under **Media**, then reload. A cartridge supplied by the content takes
+  precedence over your installed selection.
+- **Machine options.** **System → Memory** includes 256 KiB and mixed-bank
+  2 MiB + 128 KiB and 2.5 MiB ST configurations. **Mega STE coprocessor** fits
+  a Motorola MC68881 in the optional socket.
 - **PAL or NTSC.** **System → Video standard** forces 50 or 60 Hz on an ST, STE
   or Mega machine whatever the TOS says (after a restart; a state only loads
   under the standard it was made with).
 - **A TV or a monitor.** **Video → Aspect ratio**: *Monitor* shows every
   resolution at 16:10, as an Atari monitor is usually set; *Television* shows
   the 4:3 picture of a TV set, wider pixels at 50 Hz than at 60 Hz.
+  *Square pixels* follow the dimensions supplied by the core. *Fixed 4:3*
+  keeps the same aspect through all resolutions.
 - **Sound.** **Audio** sets the volume of the YM2149 and of the STE's DMA sound
   separately, and the stereo separation of the STE (lower it for headphones).
+  **Audio sample rate** offers 11.025, 16, 22.05, 32, 44.1, 48 and 96 kHz.
+  Reload the content to apply it. The default is 48 kHz.
+  **Output low-pass filter** and **Output high-pass filter** each have three
+  cutoff frequencies and can be changed while playing.
 - **Drive lights.** RetroArch's LED interface gets the lights of drives A and B.
 - **Exact states.** A save state weighs 2 to 4 MB with its floppies, takes
   under a millisecond on a recent computer, and replays exactly: run-ahead,
@@ -206,6 +242,11 @@ in netplay.
 Bind **Virtual keyboard (one key)** under **Player 1 buttons** or **Player 2
 buttons** to pause while choosing a key. Confirm to type once and resume or
 press Select to cancel. You can use sticky Shift before typing.
+Use **Virtual keyboard minimum press** to hold short gamepad taps for more
+frames. The directional repeat delay and interval can be set independently.
+**Virtual keyboard legends** can follow the running TOS or use labels from
+another installed ROM or built-in French or US EmuTOS. Reload the content to
+apply the choice. Choose the labels that match the key table used by the guest.
 
 **Devices.** Each port can be set in **Quick Menu → Controls**: joystick, Atari
 mouse, the STE's enhanced joypad (Jaguar pad: A/B/C, Pause, Option and the
@@ -224,6 +265,10 @@ too; turn on **Game Focus** (Scroll Lock) if RetroArch's hotkeys take your keys.
 Help is F11 or Print Screen, Undo is F12 or End. Keys follow their position, as on a real ST:
 pick the TOS of your keyboard's country (EmuTOS FR for an AZERTY keyboard) and the
 letters and digits type what they show.
+Disable **Input → Host mouse** if your touch overlay also sends relative mouse
+events. **Input → Host keyboard** controls physical keyboard callbacks. The
+virtual keyboard, gamepad bindings, GEM touch pointer and dedicated netplay
+ports remain available.
 
 **Netplay.** RetroArch's netplay sends the state of controller ports, never
 typed keys. Set **Port 3 → Keyboard (for netplay)** for games played at the

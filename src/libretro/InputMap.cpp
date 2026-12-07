@@ -81,6 +81,8 @@ const ActionDef kActions[] = {
     {"prev_disk", "Previous disk", "Disquette précédente", Act::PrevDisk, 0},
     {"swap_disk_drives", "Select drive A/B", "Sélectionner le lecteur A/B", Act::SwapDiskDrives, 0},
     {"swap_ports", "Swap joystick ports", "Échanger les ports joystick", Act::SwapPorts, 0},
+    {"reset_warm", "Warm reset", "Reset à chaud", Act::WarmReset, 0},
+    {"reset_cold", "Cold boot", "Démarrage à froid", Act::ColdReset, 0},
     {"turbo", "Fast forward (hold)", "Avance rapide (tenir)", Act::Turbo, 0},
     {"key_space", "Space", "Espace", Act::Key, 0x39},
     {"key_return", "Return", "Retour", Act::Key, 0x1C},
@@ -699,6 +701,8 @@ Frame step(const PadState pads[kPorts]) {
             case Act::PrevDisk: f.actions |= kActPrevDisk; break;
             case Act::SwapDiskDrives: f.actions |= kActSwapDiskDrives; break;
             case Act::SwapPorts: f.actions |= kActSwapPorts; break;
+            case Act::WarmReset: f.actions |= kActWarmReset; break;
+            case Act::ColdReset: f.actions |= kActColdReset; break;
             default: break;
             }
         }

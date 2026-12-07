@@ -1,70 +1,51 @@
 # Community 24
 
-> 81 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **main()** (239 connections) — `tests/selftest_logic.cpp`
-- **selftest_logic.cpp** (120 connections) — `tests/selftest_logic.cpp`
-- **checkBool()** (50 connections) — `tests/selftest_logic.cpp`
-- **.ok()** (32 connections) — `src/core/StateArchive.hpp`
-- **checkStr()** (25 connections) — `tests/selftest_logic.cpp`
-- **checkHex()** (22 connections) — `tests/selftest_logic.cpp`
-- **checkInt()** (20 connections) — `tests/selftest_logic.cpp`
-- **testAndroidRoms()** (19 connections) — `tests/selftest_logic.cpp`
-- **testMidiHomonymes()** (11 connections) — `tests/selftest_logic.cpp`
-- **testDebuggerSymbols()** (10 connections) — `tests/selftest_logic.cpp`
-- **testMidiZones()** (10 connections) — `tests/selftest_logic.cpp`
-- **testCompDisks()** (9 connections) — `tests/selftest_logic.cpp`
-- **testMidiInJitter()** (9 connections) — `tests/selftest_logic.cpp`
-- **testFalcon040Profile()** (8 connections) — `tests/selftest_logic.cpp`
-- **.tryPop()** (7 connections) — `src/audio/MidiInHost.hpp`
-- **testArchives()** (7 connections) — `tests/selftest_logic.cpp`
-- **testCartridgeKey()** (7 connections) — `tests/selftest_logic.cpp`
-- **testTosImageLoad()** (7 connections) — `tests/selftest_logic.cpp`
-- **testArchiveDisks()** (6 connections) — `tests/selftest_logic.cpp`
-- **testChannelMask()** (6 connections) — `tests/selftest_logic.cpp`
-- **testConfigWriteCreatesDir()** (6 connections) — `tests/selftest_logic.cpp`
-- **testFixBools()** (6 connections) — `tests/selftest_logic.cpp`
-- **testFloppyCatalog()** (6 connections) — `tests/selftest_logic.cpp`
-- **testJoyScript()** (6 connections) — `tests/selftest_logic.cpp`
-- **testMfpTimerLiveRead()** (6 connections) — `tests/selftest_logic.cpp`
-- *... and 56 more nodes in this community*
+- **worker()** (17 connections) — `tools/libretro_bench.py`
+- **Bench** (15 connections) — `tools/libretro_bench.py`
+- **light_core_class()** (11 connections) — `tools/libretro_bench.py`
+- **.states()** (10 connections) — `tools/libretro_bench.py`
+- **.run()** (7 connections) — `tools/libretro_bench.py`
+- **.wait_drive_quiet()** (6 connections) — `tools/libretro_bench.py`
+- **timed()** (6 connections) — `tools/libretro_bench.py`
+- **.frames()** (5 connections) — `tools/libretro_bench.py`
+- **.put()** (5 connections) — `tools/libretro_bench.py`
+- **.serialize()** (5 connections) — `tools/libretro_bench.py`
+- **.wait_title()** (5 connections) — `tools/libretro_bench.py`
+- **.runahead()** (4 connections) — `tools/libretro_bench.py`
+- **.wait_desktop()** (4 connections) — `tools/libretro_bench.py`
+- **.ensure_buffer()** (3 connections) — `tools/libretro_bench.py`
+- **.led()** (3 connections) — `tools/libretro_bench.py`
+- **.unserialize()** (3 connections) — `tools/libretro_bench.py`
+- **_env()** (3 connections) — `tools/libretro_bench.py`
+- **.__init__()** (2 connections) — `tools/libretro_bench.py`
+- **__init__()** (2 connections) — `tools/libretro_bench.py`
+- **rss_peak()** (2 connections) — `tools/libretro_bench.py`
+- **_audio()** (1 connections) — `tools/libretro_bench.py`
+- **frame_digest()** (1 connections) — `tools/libretro_bench.py`
+- **_input()** (1 connections) — `tools/libretro_bench.py`
+- **pixels()** (1 connections) — `tools/libretro_bench.py`
+- **_video()** (1 connections) — `tools/libretro_bench.py`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 415](Community_415.md) (63 shared connections)
-- [Community 550](Community_550.md) (30 shared connections)
-- [Community 39](Community_39.md) (26 shared connections)
-- [Community 359](Community_359.md) (22 shared connections)
-- [Community 140](Community_140.md) (16 shared connections)
-- [Community 44](Community_44.md) (13 shared connections)
-- [Community 92](Community_92.md) (11 shared connections)
-- [Community 230](Community_230.md) (10 shared connections)
-- [Community 116](Community_116.md) (9 shared connections)
-- [Community 300](Community_300.md) (8 shared connections)
-- [Community 129](Community_129.md) (8 shared connections)
-- [Community 52](Community_52.md) (7 shared connections)
+- [Community 71](Community_71.md) (8 shared connections)
+- [Community 80](Community_80.md) (3 shared connections)
+- [Community 204](Community_204.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiInHost.hpp`
-- `src/core/StateArchive.hpp`
-- `tests/ikbd_clock_rate_logic.cpp`
-- `tests/ikbd_cpu_serial_logic.cpp`
-- `tests/libretro_frontier_logic.cpp`
-- `tests/machine_mfp_tx_logic.cpp`
-- `tests/machine_midi_logic.cpp`
-- `tests/mfp_mode_change_logic.cpp`
-- `tests/mfp_pulse_logic.cpp`
-- `tests/selftest_logic.cpp`
-- `tests/tt_fpu_model_logic.cpp`
-- `tests/tt_ring_indicator_logic.cpp`
+- `tools/libretro_bench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 324 (53%)
-- INFERRED: 286 (47%)
+- EXTRACTED: 63 (88%)
+- INFERRED: 9 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

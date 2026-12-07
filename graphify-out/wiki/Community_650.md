@@ -1,26 +1,25 @@
 # Community 650
 
-> 2 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **.neBackend()** (2 connections) — `src/gui/App.hpp`
-- **Slirp : le « dernier pas » est clos — 5/5, le coupable était Little Snitch (2026-08-27)** (2 connections) — `CHANGELOG.md`
+- **retro_vr_frame_state** (3 connections) — `src/libretro/libretro.h`
+- **eyes** (1 connections) — `src/libretro/libretro.h`
+- **flags** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/gui/App.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (67%)
-- INFERRED: 1 (33%)
+- EXTRACTED: 3 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

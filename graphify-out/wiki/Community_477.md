@@ -1,37 +1,30 @@
 # Community 477
 
-> 12 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Rig** (12 connections) — `tests/midi_irq_timing_logic.cpp`
-- **.due()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
-- **.run()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
-- **Mfp** (1 connections)
-- **MidiAcia** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **live** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **mfp** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **midi** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **scheduler** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **sourceAvailable** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **After** (9 connections) — `src/io/Fpu.hpp`
+- **CtrlIn** (1 connections) — `src/io/Fpu.hpp`
+- **GenOp** (1 connections) — `src/io/Fpu.hpp`
+- **MovemIn** (1 connections) — `src/io/Fpu.hpp`
+- **MoveOutDone** (1 connections) — `src/io/Fpu.hpp`
+- **None** (1 connections) — `src/io/Fpu.hpp`
+- **RestoreIn** (1 connections) — `src/io/Fpu.hpp`
 
 ## Relationships
 
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 383](Community_383.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 180](Community_180.md) (2 shared connections)
+- [Community 74](Community_74.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/midi_irq_timing_logic.cpp`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (81%)
-- INFERRED: 3 (19%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

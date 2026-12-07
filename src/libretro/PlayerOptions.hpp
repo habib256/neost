@@ -28,6 +28,7 @@ struct PlayerOptions {
     bool  fastBoot = true;
     enum class DriveB { Empty, Off, Next } driveB = DriveB::Empty;
     bool  writeProtect = false;
+    bool  writeProtectDrive[2] = {false, false};
     bool  discardWrites = false;
 };
 

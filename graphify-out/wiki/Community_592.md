@@ -1,31 +1,26 @@
 # Community 592
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **neost_touch_tap()** (5 connections) — `src/web/main_web.cpp`
-- **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
-- **touchLeft()** (5 connections) — `src/web/main_web.cpp`
-- **touchRight()** (5 connections) — `src/web/main_web.cpp`
-- **neost_touch_buttons()** (4 connections) — `src/web/main_web.cpp`
-- **neost_touch_mouse()** (4 connections) — `src/web/main_web.cpp`
+- **Checks** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **count** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **failures** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (9 shared connections)
-- [Community 122](Community_122.md) (1 shared connections)
-- [Community 418](Community_418.md) (1 shared connections)
-- [Community 552](Community_552.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `tests/stx_data_crc_write_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

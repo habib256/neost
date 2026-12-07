@@ -1,42 +1,47 @@
 # Community 313
 
-> 11 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **filenameInvalidChar()** (5 connections) — `src/io/GemdosHd.cpp`
-- **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **fsfirst_match()** (4 connections) — `src/io/GemdosHd.cpp`
-- **Refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.setAutoStart()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.createInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.gemChDir()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.jokerTaken()** (2 connections) — `src/io/GemdosHd.hpp`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **RuntimeOptions** (16 connections) — `src/libretro/neost_libretro.cpp`
+- **Framing** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **VideoDouble** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **driveSound** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **driveVolume** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **fastFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Active** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Adaptive** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Crop240** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Crop270** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Full** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **haltResetRepeat** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **haltResetSeconds** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **highPass** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **hostKeyboard** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **hostMouse** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **lowPass** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **midiIn** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mouseSpeed** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mouseStick** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **overscanMargin** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Both** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Medium** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Off** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 17](Community_17.md) (4 shared connections)
-- [Community 47](Community_47.md) (3 shared connections)
-- [Community 234](Community_234.md) (2 shared connections)
-- [Community 422](Community_422.md) (2 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)
-- [Community 495](Community_495.md) (1 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 478](Community_478.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (52%)
-- INFERRED: 12 (48%)
+- EXTRACTED: 24 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

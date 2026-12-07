@@ -20,7 +20,7 @@ fuzz joue l'API comme un frontend maladroit, un réseau lent ou un fichier abîm
   chaos     options changées à chaud (toutes celles que le module déclare, plus des
             valeurs absurdes), entrées extrêmes, périphériques par port (Jagpad,
             palettes, adaptateur parallèle…), appels hors séquence.
-  tails     fin du tampon d'état écrite par l'adaptateur ([LRHOST1][LRINPT1][LROSK1]
+  tails     fin du tampon d'état écrite par l'adaptateur ([LRHOST1][LRINPT1][LROSK2]
             [LRPACE1][LRTRAY1]) : blocs absents (anciens états), tronqués, corrompus,
             valeurs absurdes. Un état accepté se rejoue à l'identique quelle que soit la
             session qui le reprend (rien de l'hôte ne fuit dans la reprise).
@@ -278,9 +278,9 @@ def stage_rollback(c, media, rng, steps, log, work, content="two.m3u", frames=No
 
 
 # Fin du tampon d'état écrite par l'adaptateur (neost_libretro.cpp), du premier bloc au
-# dernier : hôte (« LRHOST1 »), InputMap (« LRINPT1 »), clavier virtuel (« LROSK1 »),
+# dernier : hôte (« LRHOST1 »), InputMap (« LRINPT1 »), clavier virtuel (« LROSK2 »),
 # fraction d'échantillon (« LRPACE1 »), tiroir (« LRTRAY1 », sans zéro final).
-TAGS = [b"LRHOST1\0", b"LRINPT1\0", b"LROSK1\0\0", b"LRPACE1\0", b"LRTRAY1"]
+TAGS = [b"LRHOST1\0", b"LRINPT1\0", b"LROSK2\0\0", b"LRPACE1\0", b"LRTRAY1"]
 
 
 def tail_blocks(blob):
@@ -666,7 +666,7 @@ def stage_tails(c, media, rng, steps, log, work):
     absurd = bytearray(good)
     o0 = blocks[TAGS[2]][0]
     absurd[o0 + 8:blocks[TAGS[2]][1]] = b"\xff" * (blocks[TAGS[2]][1] - o0 - 8)
-    variants.append(("LROSK1 all ones", bytes(absurd)))
+    variants.append(("LROSK2 all ones", bytes(absurd)))
     absurd = bytearray(good)
     p0 = blocks[TAGS[3]][0]
     absurd[p0 + 8:p0 + 16] = struct.pack("<d", float("inf"))

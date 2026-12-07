@@ -1,67 +1,67 @@
 # Community 151
 
-> 120 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **hashlib** (47 connections)
-- **run_timing_oracle.py** (32 connections) — `tools/run_timing_oracle.py`
-- **trace_diff.py** (18 connections) — `tools/trace_diff.py`
-- **run_megaste_blitter_checks.py** (17 connections) — `tools/run_megaste_blitter_checks.py`
-- **TimingComparison** (16 connections) — `tools/test_timing_oracle.py`
-- **run_megaste_bus_oracle.py** (16 connections) — `tools/run_megaste_bus_oracle.py`
-- **run_server_equiv.py** (14 connections) — `tools/run_server_equiv.py`
-- **parse()** (12 connections) — `tools/trace_diff.py`
-- **analyze_megaste_blitter_gap.py** (12 connections) — `tools/analyze_megaste_blitter_gap.py`
-- **MegaSteTransferChecks** (11 connections) — `tools/test_timing_oracle.py`
-- **TraceRegisters** (11 connections) — `tools/test_timing_oracle.py`
-- **read_transfer_trace()** (11 connections) — `tools/run_timing_oracle.py`
-- **Insn** (10 connections) — `tools/trace_diff.py`
-- **build()** (10 connections) — `tools/make_timing_probe.py`
-- **main()** (10 connections) — `tools/run_megaste_blitter_checks.py`
-- **capture()** (10 connections) — `tools/run_timing_oracle.py`
-- **parse_hatari()** (10 connections) — `tools/trace_diff.py`
-- **compare()** (9 connections) — `tools/run_timing_oracle.py`
-- **main()** (9 connections) — `tools/trace_diff.py`
-- **report_periods()** (9 connections) — `tools/trace_diff.py`
-- **main()** (8 connections) — `tools/analyze_megaste_blitter_gap.py`
-- **identity()** (8 connections) — `tools/run_timing_oracle.py`
-- **.check()** (8 connections) — `tools/test_timing_oracle.py`
-- **main()** (7 connections) — `tools/run_megaste_bus_oracle.py`
-- **main()** (7 connections) — `tools/run_timing_oracle.py`
-- *... and 95 more nodes in this community*
+- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **Machine::onVbl()** (13 connections) — `src/core/Machine.cpp`
+- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
+- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
+- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
+- **.write8()** (10 connections) — `src/io/Rtc.hpp`
+- **.setSecondCycles()** (10 connections) — `src/io/Rtc.hpp`
+- **.setClock()** (9 connections) — `src/io/Rtc.hpp`
+- **.read8()** (7 connections) — `src/io/Rtc.hpp`
+- **Machine::beginFrame_()** (7 connections) — `src/core/Machine.cpp`
+- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
+- **rtc_elapsed_differential_logic.cpp** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
+- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
+- **.RtcPhaseRig()** (4 connections) — `tests/rtc_long_phase_logic.cpp`
+- **rtc_bank_logic.cpp** (4 connections) — `tests/rtc_bank_logic.cpp`
+- **rtc_timer_logic.cpp** (4 connections) — `tests/rtc_timer_logic.cpp`
+- **.rdRtc()** (3 connections) — `src/core/Bus.hpp`
+- **.wrRtc()** (3 connections) — `src/core/Bus.hpp`
+- **.rtcSecondCycles_()** (3 connections) — `src/core/Machine.hpp`
+- **.tickOneSecond()** (3 connections) — `src/io/Rtc.hpp`
+- **address()** (3 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_bank_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 26](Community_26.md) (28 shared connections)
-- [Community 79](Community_79.md) (20 shared connections)
-- [Community 204](Community_204.md) (20 shared connections)
-- [Community 61](Community_61.md) (18 shared connections)
-- [Community 275](Community_275.md) (15 shared connections)
-- [Community 36](Community_36.md) (7 shared connections)
-- [Community 247](Community_247.md) (7 shared connections)
-- [Community 3](Community_3.md) (5 shared connections)
-- [Community 19](Community_19.md) (4 shared connections)
-- [Community 149](Community_149.md) (2 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
-- [Community 80](Community_80.md) (2 shared connections)
+- [Community 52](Community_52.md) (20 shared connections)
+- [Community 415](Community_415.md) (15 shared connections)
+- [Community 359](Community_359.md) (12 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 433](Community_433.md) (4 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 176](Community_176.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 88](Community_88.md) (2 shared connections)
+- [Community 161](Community_161.md) (2 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/analyze_megaste_blitter_gap.py`
-- `tools/make_timing_probe.py`
-- `tools/run_megaste_blitter_checks.py`
-- `tools/run_megaste_bus_oracle.py`
-- `tools/run_server_equiv.py`
-- `tools/run_timing_oracle.py`
-- `tools/test_timing_oracle.py`
-- `tools/timing_extended.py`
-- `tools/trace_diff.py`
+- `src/core/Bus.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/io/Rtc.hpp`
+- `tests/rtc_bank_logic.cpp`
+- `tests/rtc_elapsed_differential_logic.cpp`
+- `tests/rtc_long_phase_logic.cpp`
+- `tests/rtc_timer_logic.cpp`
+- `tests/rtc_write_only_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 354 (99%)
-- INFERRED: 2 (1%)
+- EXTRACTED: 71 (55%)
+- INFERRED: 58 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

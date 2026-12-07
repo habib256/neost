@@ -1,61 +1,34 @@
 # Community 299
 
-> 22 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **i32** (32 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Division** (11 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **MFloat80.cpp** (11 connections) — `extern/moira/Moira/FPU/MFloat80.cpp`
-- **bit** (9 connections)
-- **.fromInt()** (8 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **Ims** (6 connections) — `extern/moira/Moira/StrWriter.h`
-- **MFloat80.h** (5 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **Int** (4 connections) — `extern/moira/Moira/StrWriter.h`
-- **.toInt32()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.fromInteger()** (4 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **.str()** (3 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **.Ims()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **.Int()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **string** (1 connections)
-- **divisor** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **quotient** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **rem** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **small** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **unit** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **sz** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **Action** (12 connections) — `src/io/FalconIde.hpp`
+- **BlockIn** (1 connections) — `src/io/FalconIde.hpp`
+- **BlockOut** (1 connections) — `src/io/FalconIde.hpp`
+- **BlockWritten** (1 connections) — `src/io/FalconIde.hpp`
+- **Complete** (1 connections) — `src/io/FalconIde.hpp`
+- **None** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketChunk** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketDone** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketExec** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketReady** (1 connections) — `src/io/FalconIde.hpp`
+- **ResetDone** (1 connections) — `src/io/FalconIde.hpp`
 
 ## Relationships
 
-- [Community 63](Community_63.md) (11 shared connections)
-- [Community 64](Community_64.md) (9 shared connections)
-- [Community 202](Community_202.md) (7 shared connections)
-- [Community 136](Community_136.md) (6 shared connections)
-- [Community 67](Community_67.md) (6 shared connections)
-- [Community 16](Community_16.md) (5 shared connections)
-- [Community 58](Community_58.md) (4 shared connections)
-- [Community 109](Community_109.md) (3 shared connections)
-- [Community 2](Community_2.md) (2 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 112](Community_112.md) (2 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
+- [Community 217](Community_217.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.cpp`
-- `extern/moira/Moira/FPU/FpuEnv.h`
-- `extern/moira/Moira/FPU/FpuFormats.h`
-- `extern/moira/Moira/FPU/MFloat80.cpp`
-- `extern/moira/Moira/FPU/MFloat80.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/Moira/StrWriter.h`
+- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 83 (95%)
-- INFERRED: 4 (5%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

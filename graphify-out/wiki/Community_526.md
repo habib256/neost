@@ -1,28 +1,33 @@
 # Community 526
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Rig** (7 connections) — `tests/blitter_reset_retention_logic.cpp`
-- **.Rig()** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
-- **Blitter** (1 connections)
-- **Bus** (1 connections)
-- **blitter** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
+- **7zBuf.c** (5 connections) — `extern/lzma/7zBuf.c`
+- **7zBuf.h** (4 connections) — `extern/lzma/7zBuf.h`
+- **Buf_Create()** (3 connections) — `extern/lzma/7zBuf.c`
+- **Buf_Free()** (3 connections) — `extern/lzma/7zBuf.c`
+- **CBuf** (3 connections)
+- **Buf_Init()** (2 connections) — `extern/lzma/7zBuf.c`
+- **typedef()** (2 connections) — `extern/lzma/7zBuf.h`
+- **EXTERN_C_BEGIN** (1 connections)
 
 ## Relationships
 
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 349](Community_349.md) (2 shared connections)
+- [Community 400](Community_400.md) (1 shared connections)
+- [Community 285](Community_285.md) (1 shared connections)
+- [Community 538](Community_538.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/blitter_reset_retention_logic.cpp`
+- `extern/lzma/7zBuf.c`
+- `extern/lzma/7zBuf.h`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

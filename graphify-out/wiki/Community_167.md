@@ -1,54 +1,63 @@
 # Community 167
 
-> 25 nodes
+> 39 nodes
 
 ## Key Concepts
 
-- **cpu_swap_gate.py** (29 connections) — `tools/cpu_swap_gate.py`
-- **main()** (11 connections) — `tools/cpu_swap_gate.py`
-- **Scenario** (7 connections) — `tools/cpu_swap_gate.py`
-- **scenarios()** (7 connections) — `tools/cpu_swap_gate.py`
-- **megaste_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
-- **replay_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
-- **collection_scenarios()** (5 connections) — `tools/cpu_swap_gate.py`
-- **run()** (5 connections) — `tools/cpu_swap_gate.py`
-- **assemble_at_speed()** (4 connections) — `tools/cpu_swap_gate.py`
-- **etalon_scenarios()** (4 connections) — `tools/cpu_swap_gate.py`
-- **build()** (4 connections) — `tools/cpu_swap_gate.py`
-- **build()** (4 connections) — `tools/cpu_swap_gate.py`
-- **__init__()** (3 connections) — `tools/cpu_swap_gate.py`
-- **compare()** (3 connections) — `tools/cpu_swap_gate.py`
-- **self_blit()** (3 connections) — `tools/cpu_swap_gate.py`
-- **suite_of()** (2 connections) — `tools/cpu_swap_gate.py`
-- **build()** (1 connections) — `tools/cpu_swap_gate.py`
-- **diag()** (1 connections) — `tools/cpu_swap_gate.py`
-- **build()** (1 connections) — `tools/cpu_swap_gate.py`
-- **Assemble une sonde pour le Mega STE : `move.b #$40,$FF8E0D` (SCU : MFP…** (1 connections) — `tools/cpu_swap_gate.py`
-- **Le blitter écrit sa RAM de demi-teinte ($FF8A00), le CPU la relit, puis le…** (1 connections) — `tools/cpu_swap_gate.py`
-- **(id, statut, empreintes). Statut : 'ok', ou 'skip: …', ou 'error: …'.** (1 connections) — `tools/cpu_swap_gate.py`
-- **None si accord ; sinon la description de la première divergence.** (1 connections) — `tools/cpu_swap_gate.py`
-- **dataclasses** (1 connections)
-- **typing** (1 connections)
+- **Model** (17 connections) — `src/io/CartridgeKey.hpp`
+- **DongleTable.cpp** (17 connections) — `src/io/DongleTable.cpp`
+- **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
+- **parseDongleSetup()** (9 connections) — `src/io/DongleTable.cpp`
+- **parseDongleTable()** (9 connections) — `src/io/DongleTable.cpp`
+- **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
+- **formatDongleSetup()** (8 connections) — `src/io/DongleTable.cpp`
+- **.fromId()** (7 connections) — `src/io/PortDevices.hpp`
+- **string** (7 connections)
+- **.portFromId()** (6 connections) — `src/io/PortDevices.hpp`
+- **dongleFromId()** (5 connections) — `src/gui/App.cpp`
+- **cartKeyFromId()** (5 connections) — `src/io/DongleTable.cpp`
+- **ki()** (5 connections) — `src/io/DongleTable.cpp`
+- **lower()** (5 connections) — `src/io/DongleTable.cpp`
+- **matchDongleRules()** (5 connections) — `src/io/DongleTable.cpp`
+- **cartKeyId()** (4 connections) — `src/io/DongleTable.cpp`
+- **cartKeyLabel()** (4 connections) — `src/io/DongleTable.cpp`
+- **trim()** (4 connections) — `src/io/DongleTable.cpp`
+- **KeyEntry** (3 connections) — `src/io/DongleTable.cpp`
+- **vector** (2 connections)
+- **Device** (2 connections)
+- **defaultDongleTable()** (1 connections) — `src/io/DongleTable.cpp`
+- **size_t** (1 connections)
+- **string** (1 connections)
+- **Auto** (1 connections) — `src/io/CartridgeKey.hpp`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 26](Community_26.md) (11 shared connections)
-- [Community 61](Community_61.md) (3 shared connections)
-- [Community 275](Community_275.md) (3 shared connections)
-- [Community 74](Community_74.md) (2 shared connections)
-- [Community 79](Community_79.md) (2 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 204](Community_204.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
+- [Community 93](Community_93.md) (11 shared connections)
+- [Community 397](Community_397.md) (5 shared connections)
+- [Community 587](Community_587.md) (4 shared connections)
+- [Community 369](Community_369.md) (3 shared connections)
+- [Community 1](Community_1.md) (2 shared connections)
+- [Community 101](Community_101.md) (2 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 150](Community_150.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
+- [Community 355](Community_355.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/cpu_swap_gate.py`
+- `src/gui/App.cpp`
+- `src/io/CartridgeKey.hpp`
+- `src/io/DongleTable.cpp`
+- `src/io/DongleTable.hpp`
+- `src/io/PortDevices.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 58 (85%)
-- INFERRED: 10 (15%)
+- EXTRACTED: 96 (97%)
+- INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,58 +1,60 @@
 # Community 183
 
-> 24 nodes
+> 69 nodes
 
 ## Key Concepts
 
-- **StxImage.cpp** (44 connections) — `src/io/StxImage.cpp`
-- **.loadOverlayBytes()** (12 connections) — `src/io/StxImage.hpp`
-- **.parse()** (9 connections) — `src/io/StxImage.hpp`
-- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
-- **string** (7 connections)
-- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
-- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
-- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
-- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
-- **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
-- **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
-- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
-- **vector** (5 connections)
-- **.copyBaseTo()** (4 connections) — `src/io/StxImage.hpp`
-- **wr32be()** (4 connections) — `src/io/StxImage.cpp`
-- **crc16()** (3 connections) — `src/io/StxImage.cpp`
-- **wr16be()** (3 connections) — `src/io/StxImage.cpp`
-- **.adoptCompanion()** (2 connections) — `src/io/StxImage.hpp`
-- **rd16be()** (2 connections) — `src/io/StxImage.cpp`
-- **rd16le()** (2 connections) — `src/io/StxImage.cpp`
-- **rd32be()** (2 connections) — `src/io/StxImage.cpp`
-- **rd32le()** (2 connections) — `src/io/StxImage.cpp`
-- **StxImage::sides()** (1 connections) — `src/io/StxImage.cpp`
-- **StxImage::tracksPerSide()** (1 connections) — `src/io/StxImage.cpp`
+- **Videl.cpp** (60 connections) — `src/core/Videl.cpp`
+- **LineTiming** (29 connections) — `src/core/Videl.hpp`
+- **LineMode** (14 connections) — `src/core/Videl.hpp`
+- **.renderRow()** (12 connections) — `src/core/Videl.hpp`
+- **.renderPixels()** (11 connections) — `src/core/Videl.hpp`
+- **.borderColor()** (9 connections) — `src/core/Videl.hpp`
+- **.currentMode()** (9 connections) — `src/core/Videl.hpp`
+- **.startLine()** (9 connections) — `src/core/Videl.hpp`
+- **Videl::counter()** (8 connections) — `src/core/Videl.cpp`
+- **Videl::paintBorders()** (8 connections) — `src/core/Videl.cpp`
+- **.bppOf()** (7 connections) — `src/core/Videl.hpp`
+- **.lineFetch()** (7 connections) — `src/core/Videl.hpp`
+- **.lineSpan()** (7 connections) — `src/core/Videl.hpp`
+- **.verticalFlags()** (7 connections) — `src/core/Videl.hpp`
+- **.visibleWindow()** (7 connections) — `src/core/Videl.hpp`
+- **fill()** (7 connections) — `src/core/Videl.cpp`
+- **.lineAdvance()** (6 connections) — `src/core/Videl.hpp`
+- **.renderAll()** (6 connections) — `src/core/Videl.hpp`
+- **.lineIsFrame()** (6 connections) — `src/core/Videl.hpp`
+- **.beamInDe()** (5 connections) — `src/core/Videl.hpp`
+- **.lineAddress()** (5 connections) — `src/core/Videl.hpp`
+- **.lineBordersAsFrame()** (5 connections) — `src/core/Videl.hpp`
+- **.lineDisplayed()** (5 connections) — `src/core/Videl.hpp`
+- **.locate()** (5 connections) — `src/core/Videl.hpp`
+- **.paintBorderSpan()** (5 connections) — `src/core/Videl.hpp`
+- *... and 44 more nodes in this community*
 
 ## Relationships
 
-- [Community 276](Community_276.md) (17 shared connections)
-- [Community 117](Community_117.md) (11 shared connections)
-- [Community 23](Community_23.md) (4 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
+- [Community 162](Community_162.md) (42 shared connections)
+- [Community 155](Community_155.md) (22 shared connections)
+- [Community 205](Community_205.md) (7 shared connections)
 - [Community 359](Community_359.md) (3 shared connections)
 - [Community 129](Community_129.md) (2 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
-- [Community 408](Community_408.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 413](Community_413.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
+- [Community 357](Community_357.md) (2 shared connections)
+- [Community 161](Community_161.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
+- `docs/FALCON_BRINGUP.md`
+- `src/core/Videl.cpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 78 (80%)
-- INFERRED: 20 (20%)
+- EXTRACTED: 172 (78%)
+- INFERRED: 48 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

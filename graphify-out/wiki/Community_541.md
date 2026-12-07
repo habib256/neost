@@ -1,41 +1,33 @@
 # Community 541
 
-> 13 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **.closeFileHandle()** (12 connections) — `src/io/GemdosHd.hpp`
-- **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
-- **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
-- **.replaceForcedTarget()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.unforceFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
-- **time_t** (3 connections)
-- **.closeInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.forgetInfHandles()** (2 connections) — `src/io/GemdosHd.hpp`
-- **dateTime2Tos()** (2 connections) — `src/io/GemdosHd.cpp`
-- **errno2gemdos()** (2 connections) — `src/io/GemdosHd.cpp`
-- **clockProvider_** (2 connections) — `src/io/GemdosHd.hpp`
+- **Key** (11 connections) — `src/libretro/Osk.cpp`
+- **flags** (1 connections) — `src/libretro/Osk.cpp`
+- **h** (1 connections) — `src/libretro/Osk.cpp`
+- **label** (1 connections) — `src/libretro/Osk.cpp`
+- **row** (1 connections) — `src/libretro/Osk.cpp`
+- **sc** (1 connections) — `src/libretro/Osk.cpp`
+- **w** (1 connections) — `src/libretro/Osk.cpp`
+- **x** (1 connections) — `src/libretro/Osk.cpp`
 
 ## Relationships
 
-- [Community 47](Community_47.md) (10 shared connections)
-- [Community 17](Community_17.md) (9 shared connections)
-- [Community 422](Community_422.md) (3 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 313](Community_313.md) (1 shared connections)
+- [Community 385](Community_385.md) (1 shared connections)
+- [Community 492](Community_492.md) (1 shared connections)
+- [Community 404](Community_404.md) (1 shared connections)
+- [Community 470](Community_470.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `src/libretro/Osk.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (71%)
-- INFERRED: 11 (29%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

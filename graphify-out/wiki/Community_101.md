@@ -1,46 +1,66 @@
 # Community 101
 
-> 11 nodes
+> 79 nodes
 
 ## Key Concepts
 
-- **App::modemApply()** (13 connections) — `src/gui/App.cpp`
-- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
-- **makeSccModemPort()** (8 connections) — `src/net/HayesModem.cpp`
-- **makeMfpModemPort()** (6 connections) — `src/net/HayesModem.cpp`
-- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
-- **Mfp** (3 connections)
-- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
-- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
-- **.setRi()** (2 connections) — `src/net/HayesModem.cpp`
-- **unique_ptr** (2 connections)
-- **lines_** (1 connections) — `src/net/HayesModem.cpp`
+- **main()** (98 connections) — `src/headless/main_headless.cpp`
+- **Rewind** (33 connections) — `src/core/Rewind.hpp`
+- **Tracer** (25 connections) — `src/core/Tracer.hpp`
+- **.onFrame()** (16 connections) — `src/core/Rewind.hpp`
+- **.stepBack()** (16 connections) — `src/core/Rewind.hpp`
+- **.blocker()** (15 connections) — `src/core/Rewind.hpp`
+- **testMediaState()** (12 connections) — `tests/libretro_frontier_logic.cpp`
+- **Rewind.cpp** (11 connections) — `src/core/Rewind.cpp`
+- **Snap** (8 connections) — `src/core/Rewind.hpp`
+- **.setEnabled()** (7 connections) — `src/core/Rewind.hpp`
+- **.count()** (7 connections) — `src/core/Rewind.hpp`
+- **serialLoopbackSelfTest()** (7 connections) — `src/headless/main_headless.cpp`
+- **.setBudget()** (6 connections) — `src/core/Rewind.hpp`
+- **.open()** (5 connections) — `src/core/Tracer.hpp`
+- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
+- **.acsiActive()** (4 connections) — `src/io/Fdc.hpp`
+- **Rewind::bytes()** (4 connections) — `src/core/Rewind.cpp`
+- **argHex()** (4 connections) — `src/headless/main_headless.cpp`
+- **argU32()** (4 connections) — `src/headless/main_headless.cpp`
+- **badArg()** (4 connections) — `src/headless/main_headless.cpp`
+- **readFile()** (4 connections) — `tests/libretro_frontier_logic.cpp`
+- **writeFile()** (4 connections) — `tests/libretro_frontier_logic.cpp`
+- **.mfpPhaseForSeed()** (3 connections) — `src/core/Machine.hpp`
+- **.trim()** (3 connections) — `src/core/Rewind.hpp`
+- **.close()** (3 connections) — `src/core/Tracer.hpp`
+- *... and 54 more nodes in this community*
 
 ## Relationships
 
-- [Community 100](Community_100.md) (6 shared connections)
-- [Community 354](Community_354.md) (3 shared connections)
-- [Community 175](Community_175.md) (3 shared connections)
-- [Community 150](Community_150.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 48](Community_48.md) (2 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 383](Community_383.md) (1 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 100](Community_100.md) (17 shared connections)
+- [Community 397](Community_397.md) (15 shared connections)
+- [Community 214](Community_214.md) (12 shared connections)
+- [Community 10](Community_10.md) (11 shared connections)
+- [Community 150](Community_150.md) (9 shared connections)
+- [Community 369](Community_369.md) (8 shared connections)
+- [Community 359](Community_359.md) (7 shared connections)
+- [Community 129](Community_129.md) (5 shared connections)
+- [Community 18](Community_18.md) (5 shared connections)
+- [Community 116](Community_116.md) (5 shared connections)
+- [Community 93](Community_93.md) (5 shared connections)
+- [Community 32](Community_32.md) (5 shared connections)
 
 ## Source Files
 
-- `src/gui/App.cpp`
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
+- `src/core/Machine.hpp`
+- `src/core/Rewind.cpp`
+- `src/core/Rewind.hpp`
+- `src/core/Tracer.cpp`
+- `src/core/Tracer.hpp`
+- `src/headless/main_headless.cpp`
+- `src/io/Fdc.hpp`
+- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (57%)
-- INFERRED: 18 (43%)
+- EXTRACTED: 159 (58%)
+- INFERRED: 114 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

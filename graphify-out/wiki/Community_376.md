@@ -1,6 +1,6 @@
 # Community 376
 
-> 41 nodes
+> 42 nodes
 
 ## Key Concepts
 
@@ -23,31 +23,32 @@
 - **le32()** (4 connections) — `src/util/Archive.cpp`
 - **safeMemberPath()** (4 connections) — `src/util/Archive.cpp`
 - **szError()** (4 connections) — `src/util/Archive.cpp`
+- **2026-11-27 — Restes de la chasse : TAI au RESET, états forgés, web, fuzz des archives** (4 connections) — `CHANGELOG.md`
 - **LookToRead2_CreateVTable()** (3 connections) — `extern/lzma/7zStream.c`
 - **is7z()** (3 connections) — `src/util/Archive.cpp`
 - **isZip()** (3 connections) — `src/util/Archive.cpp`
 - **size_t** (3 connections)
 - **CLookToRead2** (3 connections) — `extern/lzma/7zTypes.h`
-- **size** (2 connections) — `src/util/Archive.cpp`
-- *... and 16 more nodes in this community*
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 325](Community_325.md) (5 shared connections)
-- [Community 113](Community_113.md) (5 shared connections)
-- [Community 169](Community_169.md) (4 shared connections)
+- [Community 175](Community_175.md) (5 shared connections)
+- [Community 538](Community_538.md) (5 shared connections)
+- [Community 70](Community_70.md) (4 shared connections)
+- [Community 397](Community_397.md) (4 shared connections)
 - [Community 285](Community_285.md) (2 shared connections)
-- [Community 93](Community_93.md) (2 shared connections)
+- [Community 122](Community_122.md) (2 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
 - [Community 129](Community_129.md) (2 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 449](Community_449.md) (2 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
 - [Community 349](Community_349.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 400](Community_400.md) (1 shared connections)
+- [Community 531](Community_531.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `DEV.md`
 - `extern/lzma/7zStream.c`
 - `extern/lzma/7zTypes.h`
@@ -56,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 105 (87%)
-- INFERRED: 16 (13%)
+- EXTRACTED: 106 (85%)
+- INFERRED: 18 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

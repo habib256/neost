@@ -1,6 +1,6 @@
 # Community 291
 
-> 63 nodes
+> 55 nodes
 
 ## Key Concepts
 
@@ -9,12 +9,8 @@
 - **hayes_modem_logic.cpp** (22 connections) — `tests/hayes_modem_logic.cpp`
 - **TtLan** (18 connections) — `src/headless/TtLan.hpp`
 - **SocketHandle** (17 connections) — `src/net/Socket.hpp`
-- **gemdos_process_logic.cpp** (16 connections) — `tests/gemdos_process_logic.cpp`
 - **TtLan.cpp** (14 connections) — `src/headless/TtLan.cpp`
-- **unistd** (13 connections)
-- **acsi_partitions_logic.cpp** (12 connections) — `tests/acsi_partitions_logic.cpp`
 - **tcpConnect()** (8 connections) — `src/net/Socket.cpp`
-- **cerrno** (8 connections)
 - **Listener** (7 connections) — `tests/hayes_modem_logic.cpp`
 - **socketValid()** (7 connections) — `src/net/Socket.hpp`
 - **tcpListen()** (7 connections) — `src/net/Socket.cpp`
@@ -23,45 +19,48 @@
 - **Scc** (5 connections) — `src/headless/TtLan.hpp`
 - **YM2149** (5 connections) — `src/headless/TtLan.hpp`
 - **.send()** (5 connections) — `src/headless/TtLan.hpp`
+- **.portALines()** (5 connections) — `src/core/YM2149.hpp`
 - **sockClose()** (5 connections) — `src/net/Socket.cpp`
 - **in** (5 connections)
 - **winsock2** (5 connections)
 - **.accept()** (4 connections) — `tests/hayes_modem_logic.cpp`
 - **TtLan::poll()** (4 connections) — `src/headless/TtLan.cpp`
 - **sockAcceptPending()** (4 connections) — `src/net/Socket.cpp`
-- *... and 38 more nodes in this community*
+- **sockShutdown()** (4 connections) — `src/net/Socket.cpp`
+- **FujiNet retiré : NeoST n'émule plus que du matériel qui a existé (2026-08-22)** (4 connections) — `CHANGELOG.md`
+- **fcntl** (4 connections)
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (33 shared connections)
-- [Community 359](Community_359.md) (13 shared connections)
-- [Community 41](Community_41.md) (9 shared connections)
-- [Community 129](Community_129.md) (6 shared connections)
-- [Community 400](Community_400.md) (5 shared connections)
+- [Community 397](Community_397.md) (23 shared connections)
+- [Community 359](Community_359.md) (15 shared connections)
+- [Community 116](Community_116.md) (9 shared connections)
+- [Community 56](Community_56.md) (5 shared connections)
 - [Community 204](Community_204.md) (4 shared connections)
-- [Community 241](Community_241.md) (2 shared connections)
-- [Community 175](Community_175.md) (2 shared connections)
-- [Community 88](Community_88.md) (2 shared connections)
-- [Community 100](Community_100.md) (2 shared connections)
-- [Community 103](Community_103.md) (2 shared connections)
-- [Community 415](Community_415.md) (2 shared connections)
+- [Community 101](Community_101.md) (2 shared connections)
+- [Community 200](Community_200.md) (2 shared connections)
+- [Community 227](Community_227.md) (2 shared connections)
+- [Community 129](Community_129.md) (2 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `src/core/YM2149.hpp`
 - `src/headless/TtLan.cpp`
 - `src/headless/TtLan.hpp`
 - `src/net/MidiRing.cpp`
 - `src/net/Socket.cpp`
 - `src/net/Socket.hpp`
-- `tests/acsi_partitions_logic.cpp`
-- `tests/gemdos_process_logic.cpp`
 - `tests/hayes_modem_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 202 (91%)
-- INFERRED: 19 (9%)
+- EXTRACTED: 159 (88%)
+- INFERRED: 22 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

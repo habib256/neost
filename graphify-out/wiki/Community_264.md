@@ -1,46 +1,36 @@
 # Community 264
 
-> 20 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **FdcRig** (22 connections) — `tests/fuzz_diskimage.cpp`
-- **.data()** (6 connections) — `tests/fuzz_diskimage.cpp`
-- **.finish()** (6 connections) — `tests/fuzz_diskimage.cpp`
-- **.mode()** (5 connections) — `tests/fuzz_diskimage.cpp`
-- **.reg()** (4 connections) — `tests/fuzz_diskimage.cpp`
-- **.dma()** (4 connections) — `tests/fuzz_diskimage.cpp`
-- **.cmd()** (4 connections) — `tests/fuzz_diskimage.cpp`
-- **.irq()** (3 connections) — `tests/fuzz_diskimage.cpp`
-- **.select()** (2 connections) — `tests/fuzz_diskimage.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **fdc** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **live** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **mfp** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **psg** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **sched** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **Device** (15 connections) — `src/io/PortDevices.hpp`
+- **Bat2** (1 connections) — `src/io/PortDevices.hpp`
+- **Count** (1 connections) — `src/io/PortDevices.hpp`
+- **Cricket** (1 connections) — `src/io/PortDevices.hpp`
+- **JeanneDArc** (1 connections) — `src/io/PortDevices.hpp`
+- **LeaderBoard** (1 connections) — `src/io/PortDevices.hpp`
+- **Multiface** (1 connections) — `src/io/PortDevices.hpp`
+- **MusicMaster** (1 connections) — `src/io/PortDevices.hpp`
+- **None** (1 connections) — `src/io/PortDevices.hpp`
+- **ProSound** (1 connections) — `src/io/PortDevices.hpp`
+- **Rugby** (1 connections) — `src/io/PortDevices.hpp`
+- **Soccer** (1 connections) — `src/io/PortDevices.hpp`
+- **TenthFrame** (1 connections) — `src/io/PortDevices.hpp`
+- **Urc** (1 connections) — `src/io/PortDevices.hpp`
 
 ## Relationships
 
-- [Community 39](Community_39.md) (4 shared connections)
-- [Community 281](Community_281.md) (4 shared connections)
-- [Community 93](Community_93.md) (3 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 180](Community_180.md) (1 shared connections)
+- [Community 93](Community_93.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/fuzz_diskimage.cpp`
+- `src/io/PortDevices.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (78%)
-- INFERRED: 9 (22%)
+- EXTRACTED: 15 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

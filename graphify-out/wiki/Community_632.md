@@ -1,13 +1,13 @@
 # Community 632
 
-> 22 nodes
+> 21 nodes
 
 ## Key Concepts
 
 - **Cas tranchés — diagnostics de terrain** (29 connections) — `docs/CASE_STUDIES.md`
 - **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
-- **Démos Falcon et TT (2026-12-04)** (4 connections) — `docs/CASE_STUDIES.md`
-- **Systematic Error : le masque Microwire écrit en plein décalage (2026-11-11)** (2 connections) — `docs/CASE_STUDIES.md`
+- **.iack()** (2 connections) — `src/io/Mfp.hpp`
+- **Punish Your Machine : ST Connexion sauve le MFP par impulsions de Timer A (2026-12-05)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Autre échec : une interruption audio relance le timer arrêté** (1 connections) — `docs/CASE_STUDIES.md`
 - **Conseils de compatibilité affichés dans Floppies** (1 connections) — `docs/CASE_STUDIES.md`
 - **Contre-épreuve des phases audio** (1 connections) — `docs/CASE_STUDIES.md`
@@ -19,7 +19,6 @@
 - **Lemmings : aligner le menu sur son entrée effective (2026-11-04)** (1 connections) — `docs/CASE_STUDIES.md`
 - **Lethal Xcess STE : la bordure haute calibrée sur la gigue du MFP (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
 - **Magic Pockets STX sur STE : retour à gauche sensible à l’alignement (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Obnoxious : la démo programme son Timer D sans l'arrêter (2026-12-05, lot fin)** (1 connections) — `docs/CASE_STUDIES.md`
 - **Premiers parcours souris : Bubble Ghost et Lemmings (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
 - **shforstv : flash après Espace en STF (2026-11-15)** (1 connections) — `docs/CASE_STUDIES.md`
 - **shforstv : ligne suivante invalidée** (1 connections) — `docs/CASE_STUDIES.md`
@@ -29,27 +28,28 @@
 
 ## Relationships
 
-- [Community 6](Community_6.md) (2 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 115](Community_115.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 97](Community_97.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 256](Community_256.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
 - [Community 396](Community_396.md) (1 shared connections)
-- [Community 203](Community_203.md) (1 shared connections)
-- [Community 204](Community_204.md) (1 shared connections)
-- [Community 410](Community_410.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 138](Community_138.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/CASE_STUDIES.md`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (71%)
-- INFERRED: 11 (29%)
+- EXTRACTED: 27 (75%)
+- INFERRED: 9 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

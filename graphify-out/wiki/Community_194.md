@@ -1,46 +1,37 @@
 # Community 194
 
-> 21 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.dma()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.command()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.finish()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_written_marks_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **indexes** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **live** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **SaveSector** (17 connections) — `src/io/StxImage.hpp`
+- **bitPos** (1 connections) — `src/io/StxImage.hpp`
+- **data** (1 connections) — `src/io/StxImage.hpp`
+- **dataMark** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **side** (1 connections) — `src/io/StxImage.hpp`
+- **track** (1 connections) — `src/io/StxImage.hpp`
+- **used** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 281](Community_281.md) (4 shared connections)
-- [Community 39](Community_39.md) (3 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
+- [Community 314](Community_314.md) (2 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_written_marks_logic.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (84%)
-- INFERRED: 6 (16%)
+- EXTRACTED: 16 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

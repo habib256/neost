@@ -1,25 +1,26 @@
 # Community 499
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **count** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **failures** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **Banc du blitter — NeoST contre `stBlitter.sv` et fx68k** (5 connections) — `docs/STBLITTER_BENCH.md`
+- **Ce que le banc a trouvé (2026-11-04)** (1 connections) — `docs/STBLITTER_BENCH.md`
+- **Ce qui manque** (1 connections) — `docs/STBLITTER_BENCH.md`
+- **Comment** (1 connections) — `docs/STBLITTER_BENCH.md`
+- **Pourquoi** (1 connections) — `docs/STBLITTER_BENCH.md`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_data_crc_write_logic.cpp`
+- `docs/STBLITTER_BENCH.md`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

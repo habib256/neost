@@ -1,28 +1,29 @@
 # Community 480
 
-> 2 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **.beginFrame_()** (3 connections) — `src/core/Machine.hpp`
-- **Reset à chaud : la trame reste sur la grille du bus (2026-11-13)** (3 connections) — `CHANGELOG.md`
+- **Stats** (7 connections) — `src/net/MidiRing.hpp`
+- **accepted** (1 connections) — `src/net/MidiRing.hpp`
+- **duplicate** (1 connections) — `src/net/MidiRing.hpp`
+- **foreign** (1 connections) — `src/net/MidiRing.hpp`
+- **lost** (1 connections) — `src/net/MidiRing.hpp`
+- **malformed** (1 connections) — `src/net/MidiRing.hpp`
+- **overflow** (1 connections) — `src/net/MidiRing.hpp`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 234](Community_234.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Machine.hpp`
+- `src/net/MidiRing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (40%)
-- INFERRED: 3 (60%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

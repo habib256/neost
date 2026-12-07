@@ -1,69 +1,60 @@
 # Community 97
 
-> 31 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **.reconfigure()** (52 connections) — `src/core/Machine.hpp`
-- **Machine::Machine()** (26 connections) — `src/core/Machine.cpp`
-- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
-- **.frameCycles()** (12 connections) — `src/core/Machine.hpp`
-- **machineHasBlitter()** (10 connections) — `src/core/MachineType.hpp`
-- **machineHasScc()** (9 connections) — `src/core/MachineType.hpp`
-- **.applyAudioPath()** (8 connections) — `src/core/Machine.hpp`
-- **presentAudio()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **Audit Hatari, 10ᵉ passe : le banc Super Hang-On, la chaîne son STE et sa chasse, en détail (2026-08-06/07)** (7 connections) — `CHANGELOG.md`
-- **.falconAudio()** (6 connections) — `src/core/Machine.hpp`
-- **produceAudioFrame()** (6 connections) — `src/web/main_web.cpp`
-- **.setHpfBypass()** (5 connections) — `src/core/YM2149.hpp`
-- **produceAudioFrame()** (5 connections) — `src/android/main_android.cpp`
-- **machineHasCrossbar()** (5 connections) — `src/core/MachineType.hpp`
-- **machineHasDsp()** (5 connections) — `src/core/MachineType.hpp`
-- **drainAudio()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **.powerOnDsp()** (4 connections) — `src/core/Machine.hpp`
-- **.iack()** (4 connections) — `src/io/Mfp.hpp`
-- **.wireDmaFetchWindow()** (4 connections) — `src/core/Machine.hpp`
-- **machineHasFalconIde()** (4 connections) — `src/core/MachineType.hpp`
-- **.powerOnDsp()** (3 connections) — `src/core/Machine.hpp`
-- **.setFalcon040()** (3 connections) — `src/core/Bus.hpp`
-- **.setTaiDelay()** (3 connections) — `src/core/DmaSound.hpp`
-- **Passe de cohérence doc ↔ code (2026-08-19)** (3 connections) — `CHANGELOG.md`
-- **.installSchedulerCallbacks()** (2 connections) — `src/core/Machine.hpp`
-- *... and 6 more nodes in this community*
+- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
+- **testMfpGpipComposite()** (10 connections) — `tests/mfp_gpip_composite_logic.cpp`
+- **.pressButton()** (7 connections) — `src/io/PortDevices.hpp`
+- **.onVbl()** (6 connections) — `src/io/PortDevices.hpp`
+- **.setMonitorButton()** (6 connections) — `src/io/Mfp.hpp`
+- **.setRs232Ri()** (6 connections) — `src/io/Mfp.hpp`
+- **.pressPortButton()** (5 connections) — `src/core/Machine.hpp`
+- **.hostRxPending()** (5 connections) — `src/io/Mfp.hpp`
+- **.setRs232Dcd()** (5 connections) — `src/io/Mfp.hpp`
+- **.onPortA()** (4 connections) — `src/io/PortDevices.hpp`
+- **mfp_gpip_composite_logic.cpp** (4 connections) — `tests/mfp_gpip_composite_logic.cpp`
+- **.serialBaud()** (3 connections) — `src/io/Mfp.hpp`
+- **Mfp** (3 connections)
+- **Mfp** (3 connections)
+- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
+- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
+- **.rxRoom()** (2 connections) — `src/net/HayesModem.cpp`
+- **.baud()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setDcd()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setRi()** (2 connections) — `src/net/HayesModem.cpp`
+- **main()** (2 connections) — `tests/mfp_gpip_composite_logic.cpp`
+- **size_t** (2 connections)
+- **lines_** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (19 shared connections)
-- [Community 54](Community_54.md) (13 shared connections)
-- [Community 234](Community_234.md) (11 shared connections)
-- [Community 14](Community_14.md) (11 shared connections)
-- [Community 550](Community_550.md) (6 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 139](Community_139.md) (4 shared connections)
-- [Community 122](Community_122.md) (4 shared connections)
-- [Community 121](Community_121.md) (4 shared connections)
-- [Community 383](Community_383.md) (3 shared connections)
-- [Community 214](Community_214.md) (3 shared connections)
+- [Community 6](Community_6.md) (11 shared connections)
+- [Community 93](Community_93.md) (9 shared connections)
+- [Community 176](Community_176.md) (4 shared connections)
+- [Community 23](Community_23.md) (3 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 354](Community_354.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 150](Community_150.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/android/main_android.cpp`
-- `src/core/Bus.hpp`
-- `src/core/DmaSound.hpp`
-- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/core/YM2149.hpp`
 - `src/io/Mfp.hpp`
-- `src/libretro/neost_libretro.cpp`
-- `src/web/main_web.cpp`
+- `src/io/PortDevices.hpp`
+- `src/net/HayesModem.cpp`
+- `tests/mfp_gpip_composite_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (34%)
-- INFERRED: 119 (66%)
+- EXTRACTED: 37 (55%)
+- INFERRED: 30 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

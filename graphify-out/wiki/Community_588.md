@@ -1,25 +1,30 @@
 # Community 588
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **retro_vr_reference_space** (4 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_REFERENCE_SPACE_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_REFERENCE_SPACE_LOCAL** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_REFERENCE_SPACE_STAGE** (1 connections) — `src/libretro/libretro.h`
+- **Rig** (9 connections) — `tests/mfp_pulse_logic.cpp`
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **expiredA** (1 connections) — `tests/mfp_pulse_logic.cpp`
+- **expiredB** (1 connections) — `tests/mfp_pulse_logic.cpp`
+- **mfp** (1 connections) — `tests/mfp_pulse_logic.cpp`
+- **sched** (1 connections) — `tests/mfp_pulse_logic.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tests/mfp_pulse_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

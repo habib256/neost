@@ -234,7 +234,37 @@ def case_framing(module, work):
     c.set_option("neost_framing", "active")
     c.run(10)
     assert c.frame[:2] == (320, 200) and c.geometries[-1][:2] == (320, 200), c.geometries
-    return f"active 320x200 @ 1.6, full {full[0]}x{full[1]} @ {full[2]}"
+    c.set_option("neost_framing", "adaptive")
+    for margin, shape in (("25", (344, 218)), ("50", (368, 237)), ("75", (392, 256))):
+        c.set_option("neost_overscan_margin", margin)
+        c.run(10)
+        assert c.frame[:2] == c.geometries[-1][:2] == shape, (margin, c.geometries)
+    for crop in (240, 270):
+        c.set_option("neost_framing", crop)
+        c.run(10)
+        assert c.frame[:2] == c.geometries[-1][:2] == (416, crop), (crop, c.geometries)
+    c.set_option("neost_video_double", "both")
+    c.run(10)
+    assert c.frame[:2] == c.geometries[-1][:2] == (832, 540), c.geometries
+    c.lib.retro_unload_game()
+
+    c.set_option("neost_framing", "adaptive")
+    c.set_option("neost_overscan_margin", "0")
+    c.set_option("neost_video_double", "off")
+    c.set_option("neost_fast_boot", "disabled")
+    c.set_option("neost_fast_floppy", "disabled")
+    assert c.load(ROOT / "disks/etalons/overscan_top.st")
+    c.run(100)
+    assert c.frame[:2] == (320, 200), c.frame[:2]
+    c.run(300)
+    assert c.frame[:2] == c.geometries[-1][:2]
+    assert c.frame[0] == 320 and 200 < c.frame[1] < 240, c.geometries
+    c.set_option("neost_overscan_margin", "25")
+    c.set_option("neost_video_double", "both")
+    c.run(10)
+    assert c.frame[:2] == c.geometries[-1][:2] == (688, 480), c.geometries
+    c.close()
+    return f"full {full[0]}×{full[1]}, three adaptive margins, fixed 240p/270p crops, live overscan expands past margin"
 
 
 def case_mono(module, work):
@@ -488,8 +518,29 @@ def case_reset_modes(module, work):
     c.set_option("neost_reset", "cold")
     c.lib.retro_reset()
     assert c.ram()[addr] == 0
+    c.set_option("neost_p1_r2", "reset_warm")
+    c.set_option("neost_p2_r3", "reset_cold")
+    c.set_port(1, 1)
+    ptr = c.lib.retro_get_memory_data(2)
+    C.c_uint8.from_address(ptr + addr).value = 0xA5
+    c.pad[0] = {"R2"}
+    c.run()
+    assert c.ram()[addr] == 0xA5
+    c.pad[0].clear()
+    c.pad[1] = {"R3"}
+    c.run()
+    assert c.ram()[addr] == 0
+    C.c_uint8.from_address(ptr + addr).value = 0xA5
+    c.run(3)
+    assert c.ram()[addr] == 0xA5, "held button reset again"
+    c.set_option("neost_reset", "warm")
+    c.pad[1].clear()
+    c.run()
+    c.pad[0], c.pad[1] = {"R2"}, {"R3"}
+    c.run()
+    assert c.ram()[addr] == 0, "simultaneous resets did not give cold boot priority"
     c.close()
-    return "achievements get the ST-RAM map; warm boot retained RAM and cold boot cleared it"
+    return "ST-RAM map, warm/cold resets from frontend and both pads, cold precedence and held-button debounce"
 
 
 def case_playlist_empty_slot(module, work):
@@ -606,6 +657,62 @@ def case_audio_sample_callback(module, work):
     return f"{len(samples) // 2} stereo frames identical through either audio callback"
 
 
+def case_audio_output_filter(module, work):
+    """Les filtres agissent sur le PCM et conservent leur phase à la reprise."""
+    import ctypes
+    from array import array
+    from libretro_frontend import AUDIO_BATCH
+
+    c, media = core(module, work, {"neost_clock": "fixed"})
+    # Voie A seule, 2 MHz / (16 × 16) ; elle produit aussi une composante continue.
+    program = SUPER[:]
+    for register, value in ((0, 16), (1, 0), (7, 0x3E), (8, 15)):
+        program += [0x11FC, register, 0x8800, 0x11FC, value, 0x8802]
+    write_prg(media / "TONE.PRG", program + LOOP)
+    assert c.load(media / "TONE.PRG")
+    c.run(900)
+    dry_state = c.save_state()
+    pcm = array("h")
+
+    @AUDIO_BATCH
+    def batch(data, frames):
+        pcm.frombytes(ctypes.string_at(data, frames * 4))
+        return frames
+
+    c.lib.retro_set_audio_sample_batch(batch)
+
+    def capture(hidden=0):
+        c.av_enable = 0
+        c.run(hidden)
+        c.av_enable = 3
+        del pcm[:]
+        c.run(3)
+        return pcm.tolist()
+
+    dry = capture()
+    c.set_option("neost_audio_lowpass", "3000")
+    c.set_option("neost_audio_highpass", "120")
+    assert c.load_state(dry_state)
+    c.run(12)
+    wet_state = c.save_state()
+    wet = capture(2)
+    assert len(dry) == len(wet) or abs(len(dry) - len(wet)) <= 2
+    def swing(samples):
+        return sum(abs(b - a) for a, b in zip(samples[::2], samples[2::2]))
+
+    assert 0 < swing(wet) < swing(dry) * 0.65, (swing(wet), swing(dry))
+    assert c.load_state(wet_state) and capture(2) == wet, "filtered samples changed after rollback"
+    assert c.load_state(wet_state)
+    c.run(2)
+    assert capture() == wet, "hidden frames changed the filter history"
+    assert c.load_state(dry_state)
+    legacy = capture()
+    c.run(2)
+    assert c.load_state(dry_state) and capture() == legacy, "state without filter depends on previous output"
+    c.close()
+    return "filtered PCM replayed exactly across save/load and suppressed audio frames"
+
+
 def case_video_formats(module, work):
     """Frontends 16 bits : pixels, pas de ligne et clavier virtuel, y compris sans duplication."""
     import ctypes as C
@@ -631,8 +738,9 @@ def case_video_formats(module, work):
     system, saves, media = sandbox(work)
     c = VideoCore(module, system, str(saves), {"neost_clock": "fixed"})
 
-    def frames(fmt):
+    def frames(fmt, doubling):
         c.accepted = fmt
+        c.set_option("neost_video_double", doubling)
         assert c.load(media / "diskA.st")
         c.av_enable = 3
         c.pad[0].clear()
@@ -648,18 +756,65 @@ def case_video_formats(module, work):
         c.lib.retro_unload_game()
         return visible, hidden
 
-    normal = frames(1)
-    for fmt in (2, None):
-        fallback = frames(fmt)    # None : le frontend refuse les deux négociations
-        for (w, h, raw), (fw, fh, actual) in zip(normal, fallback):
-            assert (fw, fh) == (w, h)
-            green_bits = 6 if fmt == 2 else 5
-            pixels = array("I", raw)
-            expected = array("H", (((p >> 19) & 31) << (green_bits + 5)
-                                   | ((p >> (16 - green_bits)) & ((1 << green_bits) - 1)) << 5
-                                   | (p >> 3) & 31 for p in pixels))
-            assert actual == expected.tobytes()
-    return "RGB565 and default 0RGB1555 match quantized XRGB8888 on shown and hidden frames"
+    for doubling in ("off", "both"):
+        normal = frames(1, doubling)
+        for fmt in (2, None):
+            fallback = frames(fmt, doubling)    # None : le frontend refuse les deux négociations
+            for (w, h, raw), (fw, fh, actual) in zip(normal, fallback):
+                assert (fw, fh) == (w, h)
+                green_bits = 6 if fmt == 2 else 5
+                pixels = array("I", raw)
+                expected = array("H", (((p >> 19) & 31) << (green_bits + 5)
+                                       | ((p >> (16 - green_bits)) & ((1 << green_bits) - 1)) << 5
+                                       | (p >> 3) & 31 for p in pixels))
+                assert actual == expected.tobytes()
+    c.close()
+    return "RGB565 and 0RGB1555 match XRGB8888, with native and doubled shown/hidden frames and OSK"
+
+
+def case_video_doubling(module, work):
+    """Les pixels doublés suivent le tampon affiché. La sortie ne modifie aucun état invité."""
+    from array import array
+    c, media = core(module, work, {"neost_clock": "fixed", "neost_framing": "active",
+                                  "neost_aspect": "square"})
+    medium = media / "medium.m3u"
+    medium.write_text("#RES:med\ndiskA.st\n")
+    for content, source_width, doublings in (
+            (None, 320, ("medium", "both")), (medium, 640, ("medium", "both"))):
+        c.set_option("neost_video_double", "off")
+        assert c.load(content)
+        c.run(1200)
+        state = c.save_state()
+        assert state
+        c.run(8)
+        w, h, raw = c.frame
+        assert (w, h) == (source_width, 200)
+        assert len(set(array("I", raw))) >= 3, "missing desktop pixels"
+        guest = c.save_state()
+        for mode in doublings:
+            c.set_option("neost_video_double", mode)
+            assert c.load_state(state)
+            c.run(8)
+            if w == 320 and mode == "medium":
+                assert c.frame == (w, h, raw)
+            else:
+                assert c.frame[:2] == (640, 400)
+                assert c.geometries[-1] == (640, 400, 1.6), c.geometries
+                output = c.frame[2]
+                for y in range(h):
+                    src = raw[y * w * 4:(y + 1) * w * 4]
+                    if w == 320:
+                        src = b"".join(src[i:i + 4] * 2 for i in range(0, len(src), 4))
+                    assert output[y * 5120:(y + 1) * 5120] == src * 2, (mode, w, y)
+            assert c.save_state() == guest, (content, mode)
+        c.lib.retro_unload_game()
+
+    c.set_option("neost_monitor", "mono")
+    assert c.load(None)
+    c.run(300)
+    assert c.frame[:2] == (640, 400)
+    c.close()
+    return "low and medium both yield 640×400, pixel-exact repetition, unchanged mono and guest state"
 
 
 def case_state_bounded_output(module, work):
@@ -965,6 +1120,30 @@ def case_runahead_hidden(module, work):
     return "hidden frames: no audio, no picture; shown frames as usual"
 
 
+def case_audio_sample_rate(module, work):
+    """Le débit déclaré reste le débit livré, y compris après une reprise d'état."""
+    c, _ = core(module, work, {"neost_clock": "fixed", "neost_fast_boot": "disabled"})
+    for rate in (11025, 16000, 22050, 32000, 44100, 48000, 96000):
+        c.set_option("neost_audio_rate", rate)
+        assert c.load(), c.messages
+        c.run(1100)
+        fps, announced = c.av[3:]
+        assert announced == rate and all(a[4] == rate for a in c.av_infos)
+        state = c.save_state()
+        start = c.audio_frames
+        c.run(100)
+        samples = c.audio_frames - start
+        assert abs(samples - 100 * rate / fps) <= 2, (rate, fps, samples)
+        assert c.load_state(state)
+        start = c.audio_frames
+        c.run(100)
+        assert c.audio_frames - start == samples, rate
+        c.lib.retro_unload_game()
+        c.av_infos.clear()
+    c.close()
+    return "seven rates from 11.025 to 96 kHz announced and delivered at the emulated rate"
+
+
 def case_needs_ste(module, work):
     """Machine automatique : un programme qui lit le son DMA du STE sans gestionnaire
     de bus error redémarre seul en STE (docs/LIBRETRO.md)."""
@@ -1090,6 +1269,25 @@ def case_blitter_megast_fallback(module, work):
     c.run(1500)
     assert any("Blitter: restarted as Mega ST" in m for m in c.messages), c.messages
     return c.messages[-1]
+
+
+def case_ram_sizes(module, work):
+    """Les tailles physiques du ST et les banques mixtes se publient et se reprennent."""
+    c, _ = core(module, work, {"neost_machine": "st", "neost_tos": "etos192fr.img",
+                               "neost_clock": "fixed"})
+    for key, kib, first_kib in (("256k", 256, 256), ("2176k", 2176, 2048), ("2560k", 2560, 2048)):
+        c.set_option("neost_ram", key)
+        assert c.load(), c.messages
+        assert c.lib.retro_get_memory_size(2) == kib * 1024
+        assert c.memory_maps[-1] == (c.lib.retro_get_memory_data(2), first_kib * 1024)
+        c.run(1200)
+        assert _be32(c.ram(), 0x42E) == kib * 1024, key  # phystop, déterminé par EmuTOS
+        state = c.save_state()
+        c.run()
+        assert c.load_state(state) and c.save_state() == state
+        c.lib.retro_unload_game()
+    c.close()
+    return "EmuTOS detected 256, 2176 and 2560 KiB; memory maps and rollback verified"
 
 
 def case_ram_auto(module, work):
@@ -1918,6 +2116,48 @@ def case_state_line_a_lookup(module, work):
     return "duplicate Line-A table: same answer in the session and after a load"
 
 
+def case_host_input(module, work):
+    """Les entrées locales se coupent sans désactiver la manette ni le clavier relu."""
+    c, media = core(module, work, {"neost_clock": "fixed", "neost_fast_boot": "disabled"})
+    disk = media / "diskA.st"
+    assert c.load(disk)
+    c.run(4)
+    initial = c.save_state()
+    assert initial
+
+    def replay(enabled, mouse, stick):
+        assert c.load_state(initial)
+        c.set_option("neost_host_mouse", "enabled" if enabled else "disabled")
+        c.mouse = mouse
+        c.right_stick = [stick, 0]
+        c.run(3)
+        return c.save_state()
+
+    idle = replay(False, [0, 0, False, False], 0)
+    event = [9, -5, True, False]
+    assert replay(False, event, 0) == idle
+    assert replay(True, event, 0) != idle
+    assert replay(False, event, 20000) != idle
+
+    c.mouse = [0, 0, False, False]
+    c.right_stick = [0, 0]
+    c.set_option("neost_host_keyboard", "disabled")
+    assert c.load_state(initial)
+    c.run()
+    c.key("SPACE", True)
+    c.run(2)
+    assert c.save_state() == idle
+
+    from libretro_frontend import RETROK
+    c.set_port(2, 3)                          # RETRO_DEVICE_KEYBOARD
+    assert c.load_state(initial)
+    c.keys.add(RETROK["SPACE"])
+    c.run(3)
+    assert c.save_state() != idle
+    c.close()
+    return "local keyboard and mouse filtered, gamepad mouse and polled keyboard active"
+
+
 def case_touch_mouse_handoff(module, work):
     """La souris relative reste disponible avant GEM et reprend le bouton au changement d'option."""
     # Démarrage accéléré coupé pour la fenêtre, pas pour le déterminisme : EmuTOS pose son
@@ -2214,7 +2454,7 @@ def case_sibling_disks(module, work):
 #   bra.s loop ; « OSKBUF » ; buf: 64 octets nuls
 OSK_TYPE_PRG = [0x47FA, 0x0014, 0x3F3C, 0x0001, 0x4E41, 0x548F, 0x16C0, 0x60F4,
                 0x4F53, 0x4B42, 0x5546] + [0] * 32
-OSK_BLOCK = 32          # « LROSK1\0 » + 24 octets, juste avant la fraction d'échantillon
+OSK_BLOCK = 32          # « LROSK2\0 » + 24 octets, juste avant la fraction d'échantillon
 
 
 def osk_typed(c):
@@ -2275,6 +2515,96 @@ def case_osk_one_shot(module, work):
     assert not osk_flags(c)[0] and osk_typed(c) == b"", "cancel sent a key"
     c.close()
     return "a single key during a paused selection, deterministic release, and cancel leaves the program untouched"
+
+
+def case_osk_timing(module, work):
+    """Durée minimale de frappe et cadence du curseur, y compris au retour arrière."""
+    c = osk_core(module, work, {"neost_osk_press": "4", "neost_osk_repeat_delay": "3",
+                                "neost_osk_repeat_period": "2"})
+
+    def block():
+        return osk_parts(c.save_state())[1]
+
+    c.pad[0] = {"L3"}
+    c.run()
+    c.pad[0].clear()
+    c.run()
+    c.pad[0] = {"A"}
+    c.run()
+    pulse = c.save_state()
+    assert block()[20] == 0x1E and block()[25] >> 1 == 3
+    c.pad[0].clear()
+    c.run(3)
+    assert block()[20] == 0x1E
+    c.run()
+    assert block()[20] == 0 and osk_typed(c) == b"a"
+    direct = osk_parts(c.save_state())
+    assert c.load_state(pulse)
+    c.run(4)
+    assert osk_parts(c.save_state()) == direct
+
+    # Une sauvegarde de la version précédente n'a pas de délai d'appui restant.
+    old = pulse.replace(b"LROSK2\0\0", b"LROSK1\0\0", 1)
+    assert c.load_state(old)
+    c.run()
+    assert block()[20] == 0
+
+    c.pad[0] = {"RIGHT"}
+    cursors = []
+    for _ in range(7):
+        c.run()
+        cursors.append(block()[11])
+    assert cursors[0] == cursors[1] == cursors[2]
+    assert cursors[3] != cursors[2] and cursors[4] == cursors[3]
+    assert cursors[5] != cursors[4] and cursors[6] == cursors[5]
+    legacy_repeat = bytearray(c.save_state())
+    offset = len(legacy_repeat) - TRAY_BYTES - PACER_BYTES - OSK_BLOCK
+    legacy_repeat[offset + 5] = ord("1")
+    count = int.from_bytes(legacy_repeat[offset + 28:offset + 30], "little")
+    legacy_repeat[offset + 28:offset + 30] = (count + 20).to_bytes(2, "little")
+    c.run()
+    expected = block()[11]
+    assert expected != cursors[6]
+    assert c.load_state(bytes(legacy_repeat))
+    c.run()
+    assert block()[11] == expected, "legacy repeat phase changed"
+    c.set_option("neost_osk_repeat_delay", "0")
+    c.run(12)
+    assert block()[11] == expected
+    c.close()
+    return "minimum hold, custom direction repeat and legacy keyboard state verified"
+
+
+def case_osk_layout(module, work):
+    """Les légendes peuvent venir d'une autre ROM, les scancodes restent stables."""
+    c = osk_core(module, work)
+    assert "etos192fr.img" in c.option_defs["neost_osk_layout"]
+
+    def show_and_type():
+        play(c, osk_script()[:6])
+        picture = c.frame_hash()
+        c.pad[0] = {"A"}
+        c.run()
+        c.pad[0].clear()
+        c.run(8)
+        assert osk_typed(c) == b"a", "layout changed the guest key code"
+        return picture
+
+    us = show_and_type()
+    c.lib.retro_unload_game()
+    program = work / "media" / "OSKTYPE.PRG"
+    c.set_option("neost_osk_layout", "builtin:st")
+    assert c.load(program)
+    c.run(900)
+    fr = show_and_type()
+    assert fr != us, "French override did not change the keyboard image"
+    c.lib.retro_unload_game()
+    c.set_option("neost_osk_layout", "etos192fr.img")
+    assert c.load(program)
+    c.run(900)
+    assert show_and_type() == fr, "installed and built-in copies of the same ROM drew different layouts"
+    c.close()
+    return "French legends from built-in or installed ROM, unchanged Atari key codes"
 
 
 def osk_script():
@@ -2359,7 +2689,7 @@ def case_osk_runahead(module, work):
 
 def case_osk_state(module, work):
     """État sauvé clavier ouvert, curseur déplacé, Shift armé : la reprise rejoue les mêmes
-    touches et les mêmes images ; le bloc LROSK1 est à sa place ; un état sans bloc se
+    touches et les mêmes images ; le bloc LROSK2 est à sa place ; un état sans bloc se
     reprend clavier fermé."""
     c = osk_core(module, work)
     play(c, osk_script()[:6])                                  # ouvert
@@ -2368,7 +2698,7 @@ def case_osk_state(module, work):
     blob = c.save_state()
     assert blob
     tail = blob[-TRAY_BYTES - PACER_BYTES - OSK_BLOCK:-TRAY_BYTES - PACER_BYTES]
-    assert tail[:7] == b"LROSK1\0"[:7] and tail[8] == 1, f"keyboard block {tail[:12]!r}"
+    assert tail[:7] == b"LROSK2\0"[:7] and tail[8] == 1, f"keyboard block {tail[:12]!r}"
 
     def after():
         hashes = []
@@ -2575,10 +2905,10 @@ def case_input_autofire(module, work):
 
 
 def osk_flags(c):
-    """(clavier ouvert, aide ouverte) lus dans le bloc LROSK1 d'un état."""
+    """(clavier ouvert, aide ouverte) lus dans le bloc LROSK2 d'un état."""
     blob = c.save_state()
     block = blob[-TRAY_BYTES - PACER_BYTES - OSK_BLOCK:-TRAY_BYTES - PACER_BYTES]
-    assert block[:6] == b"LROSK1"
+    assert block[:6] == b"LROSK2"
     return bool(block[8]), bool(block[9])
 
 
@@ -2759,7 +3089,7 @@ def case_video_standard(module, work):
 def case_aspect_tv(module, work):
     """Rapport d'aspect « Téléviseur » : 320 x 200 plus large à 50 Hz qu'à 60 Hz ;
     retour au moniteur (1,6) à chaud, par SET_GEOMETRY."""
-    c, _ = core(module, work, {"neost_aspect": "tv"})
+    c, media = core(module, work, {"neost_aspect": "tv"})
     assert c.load(None)
     pal = c.av[2]
     assert 1.40 < pal < 1.55, pal
@@ -2773,7 +3103,22 @@ def case_aspect_tv(module, work):
     assert c.load(None)
     ntsc = c.av[2]
     assert 1.15 < ntsc < 1.30 and ntsc < pal, (pal, ntsc)
-    return f"TV 50 Hz {pal}, TV 60 Hz {ntsc}, monitor 1.6 live"
+    c.lib.retro_unload_game()
+
+    playlist = media / "medium.m3u"
+    playlist.write_text("#RES:med\ndiskA.st\n")
+    c.set_option("neost_aspect", "square")
+    c.set_option("neost_framing", "active")
+    assert c.load(playlist)
+    c.run(1200)
+    assert c.frame[:2] == (640, 200) and c.geometries[-1] == (640, 200, 3.2)
+    picture = c.frame_hash()
+    c.set_option("neost_aspect", "4:3")
+    c.run(5)
+    assert c.geometries[-1] == (640, 200, 1.3333)
+    assert c.frame_hash() == picture, "aspect option changed the core's pixels"
+    c.close()
+    return f"TV 50 Hz {pal}, TV 60 Hz {ntsc}; 640 × 200 with square pixels and fixed 4:3"
 
 
 def _nflops_after_boot(c, path, frames=600):
@@ -2797,16 +3142,103 @@ def case_drive_b(module, work):
     return f"{first} | _nflops 2, then 1 disconnected"
 
 
-def _flopwr_prg(pattern):
-    """Super, puis Flopwr (XBIOS 9) du dernier secteur (piste 79, face 1, secteur 9) de A:,
-    d0 rangé à $600 et « DONE » à $604."""
-    head = SUPER + [0x3F3C, 0x0001, 0x3F3C, 0x0001, 0x3F3C, 79, 0x3F3C, 9, 0x3F3C, 0x0000, 0x42A7, 0x487A]
-    tail = [0x3F3C, 0x0009, 0x4E4E, 0x4FEF, 0x0014, 0x21C0, 0x0600, 0x21FC, 0x444F, 0x4E45, 0x0604] + LOOP
+def _floppy_io_prg(pattern, *, drive=0, side=1, function=9):
+    """Super, puis XBIOS 8 (lecture) ou 9 (écriture), piste 79, secteur 9.
+    D0 est rangé à $600 et « DONE » à $604."""
+    head = SUPER + [0x3F3C, 1, 0x3F3C, side, 0x3F3C, 79, 0x3F3C, 9, 0x3F3C, drive, 0x42A7, 0x487A]
+    tail = [0x3F3C, function, 0x4E4E, 0x4FEF, 0x0014, 0x21C0, 0x0600, 0x21FC, 0x444F, 0x4E45, 0x0604] + LOOP
     ext = len(head) * 2                             # position du déplacement de pea d16(pc)
     data = (len(head) + 1 + len(tail)) * 2
     words = head + [data - ext] + tail
     words += [int.from_bytes(pattern[i:i + 2], "big") for i in range(0, 512, 2)]
     return words
+
+
+def _floppy_probe_result(c):
+    for _ in range(60):
+        c.run(50)
+        ram = c.ram()
+        if ram[0x604:0x608] == b"DONE":
+            return int.from_bytes(ram[0x600:0x604], "big", signed=True)
+    raise AssertionError("floppy probe did not finish")
+
+
+def case_floppy_drive_heads(module, work):
+    """Un SF354 ignore la seconde face, indépendamment de la géométrie du média."""
+    c, media = core(module, work, {"neost_clock": "fixed", "neost_drive_a_heads": "1"})
+    folder = media / "probe"
+    folder.mkdir()
+    (media / "probe.gem").touch()
+    write_floppy(media / "diskB.st", {})
+    playlist = media / "heads.m3u"
+    playlist.write_text("#BOOTA:1\n#BOOTB:2\n#AUTO:C:\\PROBE.PRG\ndiskA.st\ndiskB.st\nprobe.gem\n")
+    for drive, side, operation, expected in ((0, 0, 8, 0), (0, 1, 8, -8), (0, 1, 9, -8), (1, 1, 8, 0)):
+        write_prg(folder / "PROBE.PRG", _floppy_io_prg(bytes(512), drive=drive, side=side, function=operation))
+        assert c.load(playlist), c.messages
+        result = _floppy_probe_result(c)
+        assert result == expected, (drive, side, operation, result, expected)
+        c.lib.retro_unload_game()
+    # L'entrée du programme se trouve au-delà des deux premiers secteurs
+    # racine, sur la face sans tête de A:.
+    dual = media / "Dual.st"
+    files = {f"FILE{i:02}.TXT": b"data" for i in range(32)}
+    files["GAME.PRG"] = (folder / "PROBE.PRG").read_bytes()
+    write_floppy(dual, files)
+    assert c.load(dual), c.messages
+    assert "starts" not in c.messages[-1], "autorun read a directory entry on the inaccessible side"
+    c.lib.retro_unload_game()
+    c.set_option("neost_drive_a_heads", "2")
+    assert c.load(dual) and "starts A:\\GAME.PRG" in c.messages[-1]
+    c.close()
+    return "side 1 readable on B, absent for sector read/write on single-sided A; side 0 still works"
+
+
+def case_floppy_selective_protection(module, work):
+    """La languette déclarée suit le média après échange et reprise de l'état."""
+    from ctypes import create_string_buffer
+    c, media = core(module, work, {"neost_clock": "fixed"})
+    folder = media / "probe"
+    folder.mkdir()
+    (media / "probe.gem").touch()
+    pattern = (b"Protected disk probe!" * 32)[:512]
+    write_prg(folder / "PROBE.PRG", _floppy_io_prg(pattern))
+    protected = media / "Protected.st"
+    writable = media / "Writable.st"
+    write_floppy(protected, {})
+    write_floppy(writable, {})
+    playlist = media / "protect.m3u"
+    entries = "#AUTO:C:\\PROBE.PRG\n#NEOST-READONLY\nProtected.st|Original\nWritable.st|Scores\nprobe.gem\n"
+    playlist.write_text("#BOOTB:0\n" + entries)
+    assert c.load(playlist), c.messages
+    label = create_string_buffer(100)
+    assert c.disk.get_image_label(0, label, len(label)) and b"write-protected" in label.value
+    protected_state = c.save_state()
+    assert _floppy_probe_result(c) == -13
+    assert c.load_state(protected_state)
+    disk = c.disk
+    assert disk.set_eject_state(True) and disk.set_image_index(1) and disk.set_eject_state(False)
+    assert _floppy_probe_result(c) == 0
+    copy_root = work / "saves" / "neost" / "disks"
+    score_copy, = copy_root.glob("img-*/Writable.st")
+    assert score_copy.read_bytes()[-512:] == pattern and writable.read_bytes()[-512:] != pattern
+    assert c.load_state(protected_state) and disk.get_image_index() == 0
+    assert _floppy_probe_result(c) == -13, "protected flag lost on rollback"
+    c.lib.retro_unload_game()
+
+    playlist.write_text("#BOOTA:2\n#BOOTB:1\n" + entries)
+    write_prg(folder / "PROBE.PRG", _floppy_io_prg(pattern, drive=1))
+    assert c.load(playlist), c.messages
+    assert _floppy_probe_result(c) == -13, "protected flag did not follow the floppy to drive B"
+    c.lib.retro_unload_game()
+
+    playlist.write_text("#BOOTA:1\n#BOOTB:2\n" + entries)
+    assert c.load(playlist)
+    c.set_option("neost_write_protect_b", "enabled")
+    assert _floppy_probe_result(c) == -13, "live drive B write protection ineffective"
+    copy, = copy_root.glob("img-*/Protected.st")
+    assert copy.read_bytes() == protected.read_bytes()
+    c.close()
+    return "manifest protection survived drive changes and rollback, writable neighbor persisted; live B protection verified"
 
 
 def case_floppy_write_options(module, work):
@@ -2816,7 +3248,7 @@ def case_floppy_write_options(module, work):
     c, media = core(module, work)
     pattern = (b"NeoST-lot-C-" * 50)[:512]
     prg = media / "WRITE.PRG"
-    write_prg(prg, _flopwr_prg(pattern))
+    write_prg(prg, _floppy_io_prg(pattern))
     last = 1439 * 512
     out = []
     for name, opts, want_d0, want_copy in (("Saved", {}, 0, True),
@@ -2845,6 +3277,200 @@ def case_floppy_write_options(module, work):
         assert disk.read_bytes() == original, f"{name}: original written"
         out.append(f"{name} d0={d0 - (1 << 32) if d0 >> 31 else d0} copy {'written' if written else 'intact'}")
     return ", ".join(out)
+
+
+def diagnostic_cartridge(path, words):
+    """ROM de diagnostic Atari, code superviseur à $FA0004."""
+    words = [0xFA52, 0x235F, 0x46FC, 0x2700] + words
+    path.write_bytes(struct.pack(f">{len(words)}H", *words))
+
+
+def case_halt_recovery(module, work):
+    """Un double bus fault arrête le MPU. STOP reste une instruction d'attente normale."""
+    opts = {"neost_machine": "st", "neost_tos": "etos192fr.img", "neost_ram": "1m",
+            "neost_clock": "fixed", "neost_fast_boot": "disabled", "neost_fast_floppy": "disabled"}
+    c, media = core(module, work, opts)
+    fault, stop = media / "fault.stc", media / "stop.stc"
+    mark = [0x21FC, 0x4D41, 0x524B, 0x0604]
+    # MOVEA.L #$2,SP puis ILLEGAL : la construction du cadre d'exception
+    # écrit hors de la RAM au sommet de l'espace 24 bits.
+    diagnostic_cartridge(fault, mark + [0x2E7C, 0, 0x0002, 0x4AFC] + LOOP)
+    diagnostic_cartridge(stop, mark + [0x4E72, 0x2700] + LOOP)
+
+    def restarts():
+        return [s for s in c.messages if "Restarted after CPU halt at $" in s]
+
+    assert c.load(fault), c.messages
+    c.run(120)
+    assert c.ram()[0x604:0x608] == b"MARK" and not restarts()
+    c.set_option("neost_halt_reset_delay", "1")
+    c.run(18)
+    before = c.save_state()
+    assert before and not restarts()
+    start = len(restarts())
+    for remaining in range(1, 61):
+        c.run()
+        if len(restarts()) > start:
+            break
+    assert 41 <= remaining <= 44 and len(restarts()) == start + 1, (remaining, c.messages)
+    period = remaining + 18
+    assert c.load_state(before)
+    c.run(remaining - 1)
+    assert len(restarts()) == start + 1
+    c.run()
+    assert len(restarts()) == start + 2, c.messages
+    after = c.save_state()
+    assert after and c.load_state(after)
+    c.run(120)
+    assert len(restarts()) == start + 2, "one-shot recovery repeated"
+    c.lib.retro_reset()
+    c.run(period + 2)
+    assert len(restarts()) == start + 3, "manual reset did not re-arm recovery"
+    c.set_option("neost_halt_reset_policy", "repeat")
+    c.run(2 * period + 2)
+    assert len(restarts()) == start + 5, c.messages
+    assert c.load_state(before)
+    c.av_enable = 0
+    c.run(remaining)
+    assert len(restarts()) == start + 5, "hidden frame published a restart message"
+    c.av_enable = 3
+    c.run(period + 2)
+    assert len(restarts()) == start + 6, "hidden frame failed to advance recovery state"
+    c.lib.retro_unload_game()
+
+    assert c.load(stop), c.messages
+    c.run(120)
+    assert c.ram()[0x604:0x608] == b"MARK"
+    assert len(restarts()) == start + 6, "ordinary STOP triggered crash recovery"
+    c.close()
+    return "double fault recovered after one emulated second, replayed at same frame; once, repeat, hidden frames and STOP checked"
+
+
+def case_cartridge_with_media(module, work):
+    """Une cartouche installée et une cartouche de M3U pilotent le même port réel."""
+    from libretro_frontend import Core
+    system, saves, media = sandbox(work)
+    folder = system / "neost" / "cartridges"
+    folder.mkdir()
+    diagnostic_cartridge(folder / "installed.rom", [0x21FC, 0x494E, 0x5354, 0x0604] + LOOP)
+    diagnostic_cartridge(media / "local.stc", [0x21FC, 0x4C4F, 0x434C, 0x0604] + LOOP)
+    c = Core(module, system, saves, {"neost_system_cartridge": "installed.rom", "neost_clock": "fixed"})
+    assert "installed.rom" in c.option_defs["neost_system_cartridge"]
+    # La présence d'un PRG candidat à l'autorun ne doit pas écraser la cartouche.
+    program = media / "GAME.PRG"
+    write_prg(program, LOOP)
+    write_floppy(media / "Game.st", {"GAME.PRG": program.read_bytes()})
+    assert c.load(media / "Game.st"), c.messages
+    c.run(30)
+    assert c.ram()[0x604:0x608] == b"INST", c.messages
+    first = c.save_state()
+    assert first and c.disk.get_num_images() == 1
+    c.lib.retro_unload_game()
+
+    playlist = media / "combo.m3u8"
+    playlist.write_text("local.stc\nGame.st\n")
+    bundle = media / "combo.zip"
+    from zipfile import ZipFile
+    with ZipFile(bundle, "w") as archive:
+        for path in (playlist, media / "Game.st", media / "local.stc"):
+            archive.write(path, path.name)
+    assert c.load(bundle), c.messages
+    c.run(30)
+    assert c.ram()[0x604:0x608] == b"LOCL", c.messages
+    assert c.disk.get_num_images() == 1
+    second = c.save_state()
+    assert not c.load_state(first), "state from another cartridge accepted"
+    assert c.load_state(second) and c.save_state() == second
+    c.lib.retro_unload_game()
+
+    playlist.write_text("local.stc\nlocal.stc\nGame.st\n")
+    assert not c.load(playlist) and "Only one cartridge" in c.messages[-1]
+    playlist.write_text("#AUTO:A:\\GAME.PRG\nlocal.stc\nGame.st\n")
+    assert not c.load(playlist) and "cartridge port" in c.messages[-1]
+    c.close()
+    return "installed and zipped M3U cartridges boot with a floppy; port conflicts and foreign states refused"
+
+
+def case_megaste_coprocessor(module, work):
+    """Le CIR du 68881 répond à l'invité uniquement avec le socket peuplé."""
+    c, media = core(module, work, {"neost_machine": "megaste", "neost_tos": "etos256fr.img",
+                                    "neost_megaste_fpu": "enabled", "neost_clock": "fixed"})
+    # Pile et vecteur de bus préparés avant move.w $FFFA40,d0.
+    # Les deux chemins écrivent un témoin distinct, sans retour d'exception.
+    probe = media / "FPUPROBE.stc"
+    diagnostic_cartridge(probe, [0x2E7C, 0, 0x8000, 0x21FC, 0x00FA, 0x0024, 8,
+                                 0x3038, 0xFA40, 0x21FC, 0x4650, 0x5521, 0x0604] + LOOP
+                         + [0x21FC, 0x4D49, 0x5353, 0x0604] + LOOP)
+    assert c.load(probe), c.messages
+    c.run(40)
+    assert c.ram()[0x604:0x608] == b"FPU!", c.messages
+    assert any("Mega STE" in m for m in c.messages), c.messages
+    state = c.save_state()
+    c.run(2)
+    assert c.load_state(state) and c.save_state() == state
+    c.lib.retro_unload_game()
+    c.set_option("neost_megaste_fpu", "disabled")
+    assert c.load(probe)
+    c.run(40)
+    assert c.ram()[0x604:0x608] == b"MISS", "empty socket must cause a bus error"
+    assert c.load_state(state), "the state must restore the installed FPU"
+    c.lib.retro_reset()
+    c.run(40)
+    assert c.ram()[0x604:0x608] == b"FPU!", "FPU disappeared after restoring and restarting"
+    c.close()
+    return "MC68881 CIR read by guest code; empty socket caused a bus error; state refitted the FPU"
+
+
+def case_personal_save_floppy(module, work):
+    """Une disquette de sauvegarde formatée et persistante, isolée par contenu."""
+    from ctypes import create_string_buffer
+    c, media = core(module, work, {"neost_save_floppy": "enabled", "neost_drive_b": "empty",
+                                  "neost_clock": "fixed"})
+    game = media / "diskA.st"
+    original = game.read_bytes()
+    folder = media / "guest"
+    folder.mkdir()
+    (media / "guest.gem").touch()
+    pattern = (b"NeoST save floppy " * 32)[:512]
+    write_prg(folder / "WRITE.PRG", _floppy_io_prg(pattern))
+    playlist = media / "game.m3u"
+    playlist.write_text("#BOOTA:0\n#BOOTB:0\n#AUTO:C:\\WRITE.PRG\ndiskA.st\nguest.gem\n")
+
+    assert c.load(playlist), c.messages
+    disk = c.disk
+    assert disk.get_num_images() == 2 and disk.get_image_index() == 2
+    path_buf = create_string_buffer(4096)
+    assert disk.get_image_path(1, path_buf, len(path_buf))
+    save = Path(path_buf.value.decode())
+    base = save.read_bytes()
+    assert len(base) == 720 * 1024 and base[11:13] == b"\x00\x02"
+    assert base[512:515] == base[2048:2051] == b"\xf9\xff\xff"
+    assert sum(int.from_bytes(base[i:i + 2], "big") for i in range(0, 512, 2)) & 0xFFFF != 0x1234
+    assert disk.set_eject_state(True) and disk.set_image_index(1) and disk.set_eject_state(False)
+    for _ in range(60):
+        c.run(50)
+        if c.ram()[0x604:0x608] == b"DONE":
+            break
+    assert c.ram()[0x600:0x608] == b"\0\0\0\0DONE", "guest write failed"
+    assert save.read_bytes()[-512:] == pattern and game.read_bytes() == original, "writeback"
+    after_write = c.save_state()
+    assert disk.set_eject_state(True) and disk.set_image_index(0) and disk.set_eject_state(False)
+    assert c.load_state(after_write), "state with the save floppy"
+    assert disk.get_image_index() == 1 and not disk.get_eject_state(), "restored tray"
+    c.lib.retro_unload_game()
+
+    assert c.load(playlist)
+    assert save.read_bytes()[-512:] == pattern and disk.get_num_images() == 2, "persistence after reload"
+    c.lib.retro_unload_game()
+    assert c.load(game)
+    assert disk.get_image_path(1, path_buf, len(path_buf))
+    other = Path(path_buf.value.decode())
+    assert other != save and other.read_bytes()[-512:] == bytes(512)
+    c.lib.retro_unload_game()
+    c.set_option("neost_save_floppy", "disabled")
+    assert c.load(game) and disk.get_num_images() == 1
+    c.close()
+    return "formatted FAT12, guest write persisted, original intact, state and per-game isolation"
 
 
 def case_fast_boot(module, work):

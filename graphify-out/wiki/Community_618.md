@@ -1,28 +1,25 @@
 # Community 618
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **MegaSteBusComparison** (7 connections) — `tools/test_timing_oracle.py`
-- **.check()** (5 connections) — `tools/test_timing_oracle.py`
-- **.test_changed_program_rejected()** (2 connections) — `tools/test_timing_oracle.py`
-- **.test_exact_reference_and_probe_identity()** (2 connections) — `tools/test_timing_oracle.py`
-- **.test_missing_sample_rejected()** (2 connections) — `tools/test_timing_oracle.py`
-- **.test_one_cycle_and_clock_domain_errors_rejected()** (2 connections) — `tools/test_timing_oracle.py`
-- **.setUpClass()** (1 connections) — `tools/test_timing_oracle.py`
+- **Checks** (4 connections) — `tests/fdc_live_media_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **count** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_live_media_logic.cpp`
 
 ## Relationships
 
-- [Community 79](Community_79.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/test_timing_oracle.py`
+- `tests/fdc_live_media_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

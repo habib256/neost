@@ -1,49 +1,49 @@
 # Community 146
 
-> 24 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Profile** (16 connections) — `src/libretro/InputMap.cpp`
-- **string** (13 connections)
-- **parseProfiles()** (10 connections) — `src/libretro/InputMap.cpp`
-- **appendOptions()** (6 connections) — `src/libretro/InputMap.cpp`
-- **selectProfile()** (6 connections) — `src/libretro/InputMap.cpp`
-- **Dev** (6 connections)
-- **vector** (5 connections)
-- **devFromName()** (4 connections) — `src/libretro/InputMap.cpp`
-- **normalizeName()** (4 connections) — `src/libretro/InputMap.cpp`
-- **crc32File()** (3 connections) — `src/libretro/InputMap.cpp`
-- **keep()** (3 connections) — `src/libretro/InputMap.cpp`
-- **loadProfiles()** (3 connections) — `src/libretro/InputMap.cpp`
-- **stemOf()** (3 connections) — `src/libretro/InputMap.cpp`
-- **trim()** (3 connections) — `src/libretro/InputMap.cpp`
-- **validOn()** (3 connections) — `src/libretro/InputMap.cpp`
-- **profileTitle()** (2 connections) — `src/libretro/InputMap.cpp`
-- **binds** (1 connections) — `src/libretro/InputMap.cpp`
-- **crcs** (1 connections) — `src/libretro/InputMap.cpp`
-- **device** (1 connections) — `src/libretro/InputMap.cpp`
-- **hasDevice** (1 connections) — `src/libretro/InputMap.cpp`
-- **labels** (1 connections) — `src/libretro/InputMap.cpp`
-- **names** (1 connections) — `src/libretro/InputMap.cpp`
-- **ports** (1 connections) — `src/libretro/InputMap.cpp`
-- **title** (1 connections) — `src/libretro/InputMap.cpp`
+- **Ne2000.cpp** (34 connections) — `src/io/Ne2000.cpp`
+- **.readReg()** (7 connections) — `src/io/Ne2000.hpp`
+- **.writeReg()** (7 connections) — `src/io/Ne2000.hpp`
+- **.page3Write()** (4 connections) — `src/io/Ne2000.hpp`
+- **.cartRead()** (3 connections) — `src/io/Ne2000.hpp`
+- **.loadConfig()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page0Read()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page0Write()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page1Read()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page1Write()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page2Read()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page3Read()** (3 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::powerUpConfig()** (3 connections) — `src/io/Ne2000.cpp`
+- **.remoteDmaReadByte()** (2 connections) — `src/io/Ne2000.hpp`
+- **.transmit()** (2 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::advanceRemoteDma()** (2 connections) — `src/io/Ne2000.cpp`
+- **Ne2000::loadConfig()** (2 connections) — `src/io/Ne2000.cpp`
+- **Ne2000::loadProm()** (2 connections) — `src/io/Ne2000.cpp`
 
 ## Relationships
 
-- [Community 425](Community_425.md) (18 shared connections)
-- [Community 487](Community_487.md) (6 shared connections)
-- [Community 616](Community_616.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
+- [Community 89](Community_89.md) (17 shared connections)
+- [Community 276](Community_276.md) (9 shared connections)
+- [Community 359](Community_359.md) (4 shared connections)
+- [Community 398](Community_398.md) (3 shared connections)
+- [Community 129](Community_129.md) (2 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 157](Community_157.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/InputMap.cpp`
+- `src/io/Ne2000.cpp`
+- `src/io/Ne2000.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 62 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 52 (81%)
+- INFERRED: 12 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

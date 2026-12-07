@@ -1,12 +1,12 @@
 # Community 368
 
-> 32 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **PlayerOptions** (12 connections) — `src/libretro/PlayerOptions.hpp`
+- **PlayerOptions** (13 connections) — `src/libretro/PlayerOptions.hpp`
 - **AspectInput** (9 connections) — `src/libretro/Aspect.hpp`
-- **AspectMode** (5 connections) — `src/libretro/Aspect.hpp`
+- **AspectMode** (7 connections) — `src/libretro/Aspect.hpp`
 - **DriveB** (4 connections) — `src/libretro/PlayerOptions.hpp`
 - **VideoStd** (4 connections) — `src/libretro/PlayerOptions.hpp`
 - **stAspect()** (4 connections) — `src/libretro/Aspect.cpp`
@@ -20,20 +20,20 @@
 - **rectW** (1 connections) — `src/libretro/Aspect.hpp`
 - **sixtyHz** (1 connections) — `src/libretro/Aspect.hpp`
 - **stFamily** (1 connections) — `src/libretro/Aspect.hpp`
+- **FourThree** (1 connections) — `src/libretro/Aspect.hpp`
 - **Monitor** (1 connections) — `src/libretro/Aspect.hpp`
+- **Square** (1 connections) — `src/libretro/Aspect.hpp`
 - **Tv** (1 connections) — `src/libretro/Aspect.hpp`
 - **aspect** (1 connections) — `src/libretro/PlayerOptions.hpp`
 - **discardWrites** (1 connections) — `src/libretro/PlayerOptions.hpp`
 - **dmaGain** (1 connections) — `src/libretro/PlayerOptions.hpp`
 - **Empty** (1 connections) — `src/libretro/PlayerOptions.hpp`
 - **Next** (1 connections) — `src/libretro/PlayerOptions.hpp`
-- **Off** (1 connections) — `src/libretro/PlayerOptions.hpp`
-- **fastBoot** (1 connections) — `src/libretro/PlayerOptions.hpp`
-- *... and 7 more nodes in this community*
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (2 shared connections)
+- [Community 294](Community_294.md) (2 shared connections)
 
 ## Source Files
 
@@ -43,7 +43,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 36 (100%)
+- EXTRACTED: 39 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

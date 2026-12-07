@@ -4,38 +4,40 @@
 
 ## Key Concepts
 
-- **testSciTransfer()** (16 connections) — `tests/dsp56001_logic.cpp`
-- **.cycles()** (13 connections) — `src/io/Dsp56001.hpp`
-- **testSciRegisters()** (12 connections) — `tests/dsp56001_logic.cpp`
-- **.core()** (11 connections) — `src/io/Dsp56001.hpp`
-- **w()** (8 connections) — `tests/dsp56001_logic.cpp`
-- **Dsp56001** (8 connections)
-- **writeWord()** (6 connections) — `tests/dsp56001_logic.cpp`
-- **r()** (5 connections) — `tests/dsp56001_logic.cpp`
-- **Fresh** (4 connections) — `tests/dsp56001_logic.cpp`
-- **.Fresh()** (2 connections) — `tests/dsp56001_logic.cpp`
-- **Core** (2 connections)
-- **d** (1 connections) — `tests/dsp56001_logic.cpp`
+- **PlayerOptions.cpp** (12 connections) — `src/libretro/PlayerOptions.cpp`
+- **PlayerOptions.hpp** (9 connections) — `src/libretro/PlayerOptions.hpp`
+- **L()** (3 connections) — `src/libretro/PlayerOptions.hpp`
+- **percent()** (3 connections) — `src/libretro/PlayerOptions.cpp`
+- **readPlayerOptions()** (3 connections) — `src/libretro/PlayerOptions.cpp`
+- **french()** (2 connections) — `src/libretro/PlayerOptions.cpp`
+- **OptionGetter** (2 connections)
+- **applyStereoSeparation()** (1 connections) — `src/libretro/PlayerOptions.cpp`
+- **setFrench()** (1 connections) — `src/libretro/PlayerOptions.cpp`
+- **string** (1 connections)
+- **string** (1 connections)
+- **OptionGetter** (1 connections) — `src/libretro/PlayerOptions.hpp`
 
 ## Relationships
 
-- [Community 163](Community_163.md) (30 shared connections)
-- [Community 289](Community_289.md) (6 shared connections)
-- [Community 185](Community_185.md) (5 shared connections)
-- [Community 32](Community_32.md) (4 shared connections)
-- [Community 298](Community_298.md) (4 shared connections)
-- [Community 415](Community_415.md) (2 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
+- [Community 368](Community_368.md) (2 shared connections)
+- [Community 329](Community_329.md) (2 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
+- [Community 551](Community_551.md) (1 shared connections)
+- [Community 425](Community_425.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.hpp`
-- `tests/dsp56001_logic.cpp`
+- `src/libretro/PlayerOptions.cpp`
+- `src/libretro/PlayerOptions.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (54%)
-- INFERRED: 32 (46%)
+- EXTRACTED: 25 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

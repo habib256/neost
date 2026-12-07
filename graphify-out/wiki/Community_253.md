@@ -1,47 +1,39 @@
 # Community 253
 
-> 17 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **SampleRing** (15 connections) — `src/audio/SampleRing.hpp`
-- **.render()** (5 connections) — `src/audio/Audio.hpp`
-- **Audio::start()** (4 connections) — `src/audio/Audio.cpp`
-- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
-- **.clear()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.pull()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.push()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.space()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.reset()** (2 connections) — `src/core/Pacing.hpp`
-- **.SampleRing()** (1 connections) — `src/audio/SampleRing.hpp`
-- **.capacity()** (1 connections) — `src/audio/SampleRing.hpp`
-- **atomic** (1 connections)
+- **Parser** (15 connections) — `src/audio/MidiMessageParser.hpp`
+- **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
+- **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
+- **size_t** (1 connections)
 - **vector** (1 connections)
-- **buf_** (1 connections) — `src/audio/SampleRing.hpp`
-- **mask_** (1 connections) — `src/audio/SampleRing.hpp`
-- **r_** (1 connections) — `src/audio/SampleRing.hpp`
-- **w_** (1 connections) — `src/audio/SampleRing.hpp`
+- **data_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **got_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **inSysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **kMaxSysex** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **needed_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **status_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **sysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
 
 ## Relationships
 
-- [Community 94](Community_94.md) (3 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 139](Community_139.md) (1 shared connections)
-- [Community 158](Community_158.md) (1 shared connections)
+- [Community 38](Community_38.md) (3 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 334](Community_334.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.cpp`
-- `src/audio/Audio.hpp`
-- `src/audio/SampleRing.hpp`
-- `src/core/Pacing.hpp`
+- `src/audio/GmSynth.cpp`
+- `src/audio/MidiMessageParser.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (75%)
-- INFERRED: 7 (25%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

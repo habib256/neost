@@ -1,26 +1,25 @@
 # Community 556
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_audio_callback** (5 connections) — `src/libretro/libretro.h`
-- **retro_audio_callback_t** (1 connections)
-- **retro_audio_set_state_callback_t** (1 connections)
-- **callback** (1 connections) — `src/libretro/libretro.h`
-- **set_state** (1 connections) — `src/libretro/libretro.h`
+- **DtaResult** (4 connections) — `src/io/GemdosHd.hpp`
+- **Error** (1 connections) — `src/io/GemdosHd.hpp`
+- **Ok** (1 connections) — `src/io/GemdosHd.hpp`
+- **Skip** (1 connections) — `src/io/GemdosHd.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

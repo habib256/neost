@@ -1,33 +1,29 @@
 # Community 407
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **GlueProbe** (7 connections) — `src/core/Shifter.hpp`
-- **.glueLineBytes()** (6 connections) — `src/core/Shifter.hpp`
-- **Shifter::glueBenchLine()** (4 connections) — `src/core/VideoGlue.cpp`
-- **.lineBytes()** (2 connections) — `src/core/Shifter.hpp`
-- **bytes** (1 connections) — `src/core/Shifter.hpp`
-- **end** (1 connections) — `src/core/Shifter.hpp`
-- **lineStart** (1 connections) — `src/core/Shifter.hpp`
-- **mask** (1 connections) — `src/core/Shifter.hpp`
-- **start** (1 connections) — `src/core/Shifter.hpp`
+- **Key** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **name** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **sc** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **sticky** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **x0** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **x1** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **y0** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **y1** (1 connections) — `src/gui/KeyboardWindow.cpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (4 shared connections)
-- [Community 138](Community_138.md) (2 shared connections)
-- [Community 62](Community_62.md) (2 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
-- `src/core/VideoGlue.cpp`
+- `src/gui/KeyboardWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

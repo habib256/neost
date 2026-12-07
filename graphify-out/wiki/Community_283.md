@@ -1,44 +1,36 @@
 # Community 283
 
-> 12 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **.render()** (11 connections) — `src/core/Crossbar.hpp`
-- **Output** (7 connections) — `src/core/Crossbar.hpp`
-- **.adcConvert()** (5 connections) — `src/core/Crossbar.hpp`
-- **.discardAudio()** (5 connections) — `src/core/Crossbar.hpp`
-- **micLevel** (3 connections) — `src/core/Crossbar.hpp`
-- **.codecMuted()** (2 connections) — `src/core/Crossbar.hpp`
-- **psgLevel** (2 connections) — `src/core/Crossbar.hpp`
-- **2026-12-04 — Falcon030 : socle, disquette HD, COMBEL, DSP56001 et Crossbar dans la machine** (2 connections) — `CHANGELOG.md`
-- **Matériel et limites du jalon** (2 connections) — `docs/FALCON_BRINGUP.md`
-- **Headphone** (1 connections) — `src/core/Crossbar.hpp`
-- **Monitor** (1 connections) — `src/core/Crossbar.hpp`
-- **Speaker** (1 connections) — `src/core/Crossbar.hpp`
+- **Mode borne (kiosk)** (10 connections) — `docs/KIOSK.md`
+- **.state()** (2 connections) — `src/io/CartridgeKey.hpp`
+- **Dossiers ROM** (2 connections) — `docs/KIOSK.md`
+- **Raccourcis** (2 connections) — `docs/KIOSK.md`
+- **Borne Raspberry Pi** (1 connections) — `docs/KIOSK.md`
+- **Clavier & souris (SELECT manette, ou F12)** (1 connections) — `docs/KIOSK.md`
+- **Démarrage direct sur un jeu (attract)** (1 connections) — `docs/KIOSK.md`
+- **Joysticks** (1 connections) — `docs/KIOSK.md`
+- **Menu in-game (START manette, ou Ctrl+Alt+F9)** (1 connections) — `docs/KIOSK.md`
+- **TT030 et Falcon030** (1 connections) — `docs/KIOSK.md`
+- **Zoom adaptatif (défaut, bascule Ctrl+Alt+F10)** (1 connections) — `docs/KIOSK.md`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (7 shared connections)
-- [Community 137](Community_137.md) (5 shared connections)
-- [Community 241](Community_241.md) (2 shared connections)
-- [Community 398](Community_398.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 179](Community_179.md) (1 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/FALCON_BRINGUP.md`
-- `src/core/Crossbar.hpp`
+- `docs/KIOSK.md`
+- `src/io/CartridgeKey.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (58%)
-- INFERRED: 13 (42%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

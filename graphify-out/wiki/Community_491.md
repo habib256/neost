@@ -1,42 +1,51 @@
 # Community 491
 
-> 12 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **RuntimeOptions** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **Architecture** (8 connections) — `DEV.md`
-- **Framing** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **driveSound** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **driveVolume** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **fastFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Active** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Adaptive** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Full** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **midiIn** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **mouseSpeed** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **mouseStick** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Scu** (17 connections) — `src/io/Scu.hpp`
+- **1. Feuille de route du TT030** (6 connections) — `TODO.md`
+- **.wrScu()** (4 connections) — `src/core/Bus.hpp`
+- **.rdScu()** (3 connections) — `src/core/Bus.hpp`
+- **.read8()** (3 connections) — `src/io/Scu.hpp`
+- **.gatedLevel()** (2 connections) — `src/io/Scu.hpp`
+- **.write8()** (2 connections) — `src/io/Scu.hpp`
+- **gpr1** (1 connections) — `src/io/Scu.hpp`
+- **gpr2** (1 connections) — `src/io/Scu.hpp`
+- **sysInterrupter** (1 connections) — `src/io/Scu.hpp`
+- **sysIntMask** (1 connections) — `src/io/Scu.hpp`
+- **sysIntState** (1 connections) — `src/io/Scu.hpp`
+- **vmeInterrupter** (1 connections) — `src/io/Scu.hpp`
+- **vmeIntMask** (1 connections) — `src/io/Scu.hpp`
+- **vmeIntState** (1 connections) — `src/io/Scu.hpp`
+- **Autres travaux du projet** (1 connections) — `TODO.md`
+- **Règles de tenue de ce fichier** (1 connections) — `TODO.md`
+- **Références du projet** (1 connections) — `TODO.md`
 
 ## Relationships
 
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 492](Community_492.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 396](Community_396.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 160](Community_160.md) (2 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
 
 ## Source Files
 
-- `DEV.md`
-- `src/libretro/neost_libretro.cpp`
+- `TODO.md`
+- `src/core/Bus.hpp`
+- `src/io/Scu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (63%)
-- INFERRED: 7 (37%)
+- EXTRACTED: 23 (74%)
+- INFERRED: 8 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

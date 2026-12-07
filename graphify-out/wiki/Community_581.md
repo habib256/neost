@@ -1,10 +1,10 @@
 # Community 581
 
-> 20 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **State** (17 connections) — `src/libretro/Osk.cpp`
+- **State** (18 connections) — `src/libretro/Osk.cpp`
 - **Shot** (4 connections) — `src/libretro/Osk.cpp`
 - **bottom** (1 connections) — `src/libretro/Osk.cpp`
 - **cursor** (1 connections) — `src/libretro/Osk.cpp`
@@ -13,6 +13,7 @@
 - **l3Used** (1 connections) — `src/libretro/Osk.cpp`
 - **open** (1 connections) — `src/libretro/Osk.cpp`
 - **padBtn** (1 connections) — `src/libretro/Osk.cpp`
+- **padHold** (1 connections) — `src/libretro/Osk.cpp`
 - **padKey** (1 connections) — `src/libretro/Osk.cpp`
 - **prev** (1 connections) — `src/libretro/Osk.cpp`
 - **ptrFlags** (1 connections) — `src/libretro/Osk.cpp`
@@ -35,7 +36,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
+- EXTRACTED: 21 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

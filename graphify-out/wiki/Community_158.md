@@ -1,25 +1,22 @@
 # Community 158
 
-> 28 nodes
+> 25 nodes
 
 ## Key Concepts
 
 - **testPacing()** (15 connections) — `tests/selftest_logic.cpp`
 - **AudioPacer** (14 connections) — `src/core/Pacing.hpp`
 - **FramePacer** (10 connections) — `src/core/Pacing.hpp`
-- **Chasse aux P3 ; format d'état v67 (2026-11-12)** (8 connections) — `CHANGELOG.md`
 - **cpuHz()** (7 connections) — `src/core/Pacing.hpp`
 - **.resync()** (6 connections) — `src/core/Pacing.hpp`
 - **.runDue()** (6 connections) — `src/core/Pacing.hpp`
 - **frameMillis()** (6 connections) — `src/core/Pacing.hpp`
 - **.samplesForFrame()** (5 connections) — `src/core/Pacing.hpp`
 - **.due()** (5 connections) — `src/core/Pacing.hpp`
-- **cpuHzInt()** (4 connections) — `src/core/Pacing.hpp`
 - **A28 — le servo audio et la cadence rentrent dans le cœur (2026-08-28)** (4 connections) — `CHANGELOG.md`
 - **.applyMasterVolume()** (3 connections) — `src/core/Pacing.hpp`
 - **.fps()** (3 connections) — `src/core/Pacing.hpp`
 - **.advance()** (3 connections) — `src/core/Pacing.hpp`
-- **busHzExact()** (3 connections) — `src/core/Pacing.hpp`
 - **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
 - **.clampStereo()** (2 connections) — `src/core/Pacing.hpp`
 - **.volumeSmoothed()** (2 connections) — `src/core/Pacing.hpp`
@@ -29,22 +26,21 @@
 - **kMaxAdjust** (1 connections) — `src/core/Pacing.hpp`
 - **kServoDivisor** (1 connections) — `src/core/Pacing.hpp`
 - **volSmooth_** (1 connections) — `src/core/Pacing.hpp`
-- *... and 3 more nodes in this community*
+- **armed_** (1 connections) — `src/core/Pacing.hpp`
+- **kMaxCatchUp** (1 connections) — `src/core/Pacing.hpp`
+- **nextMs_** (1 connections) — `src/core/Pacing.hpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (7 shared connections)
-- [Community 24](Community_24.md) (4 shared connections)
-- [Community 82](Community_82.md) (3 shared connections)
+- [Community 359](Community_359.md) (5 shared connections)
+- [Community 82](Community_82.md) (4 shared connections)
+- [Community 415](Community_415.md) (4 shared connections)
+- [Community 98](Community_98.md) (3 shared connections)
 - [Community 10](Community_10.md) (3 shared connections)
-- [Community 130](Community_130.md) (3 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
-- [Community 122](Community_122.md) (2 shared connections)
+- [Community 150](Community_150.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
 - [Community 94](Community_94.md) (1 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
-- [Community 253](Community_253.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 45 (59%)
-- INFERRED: 31 (41%)
+- EXTRACTED: 42 (65%)
+- INFERRED: 23 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 330
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
@@ -10,7 +10,6 @@
 - **.onScreen()** (2 connections) — `src/gui/StKeys.hpp`
 - **.physical()** (2 connections) — `src/gui/StKeys.hpp`
 - **.press()** (2 connections) — `src/gui/StKeys.hpp`
-- **array** (2 connections)
 - **.held()** (1 connections) — `src/gui/StKeys.hpp`
 - **.release()** (1 connections) — `src/gui/StKeys.hpp`
 - **KeyCount** (1 connections)
@@ -18,10 +17,10 @@
 
 ## Relationships
 
-- [Community 550](Community_550.md) (2 shared connections)
+- [Community 397](Community_397.md) (2 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
 - [Community 300](Community_300.md) (1 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
 
 ## Source Files
 
@@ -29,7 +28,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
+- EXTRACTED: 17 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

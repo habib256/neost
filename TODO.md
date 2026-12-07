@@ -589,6 +589,14 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
   Le déclenchement local par rcheevos est validé. Un essai connecté attend un
   ensemble de succès Atari ST publié. Comparer les démos contre le matériel pour la fidélité.
   [Comparatif libretro](docs/LIBRETRO.md#comparaison-des-cœurs-libretro)
+- **Bancs libretro Mega STE, TT et Falcon** · P3 ⭘ — le relevé au bureau couvre
+  NeoST et hatariB. Sur le cœur Hatari historique, aligner la géométrie du
+  Falcon et mesurer le moment de l'arrivée au bureau sur TT et Falcon.
+  Ajouter des séquences jouées et des mesures des sorties audio par machine.
+  [Mesures au bureau](docs/LIBRETRO.md#bureau-sur-mega-ste-tt-et-falcon)
+- **Réglages fins de hatariB** · P3 ⭘ — vérifier les configurations à 8 Mio de
+  ST-RAM et les choix de fréquence CPU par carte mère ou carte d'extension avant
+  de les proposer dans les options. [Options de hatariB](https://docs.libretro.com/library/hatarib/#core-options)
 - **RetroArch : options TT et Falcon avec médias réels** · P3 ⭘ — le frontend
   de test libretro monte deux disques SCSI et un CD sur TT, puis un disque IDE
   et un CD ATAPI sur Falcon. EmuTOS voit les partitions et reprend les états.

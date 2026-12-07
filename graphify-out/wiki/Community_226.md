@@ -1,33 +1,39 @@
 # Community 226
 
-> 10 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Banc CPU + GSTMCU — ce que le 68000 voit du faisceau** (9 connections) — `docs/STCPU_BENCH.md`
-- **Audit contradictoire de la chaîne VBL (2026-11-05)** (3 connections) — `docs/STCPU_BENCH.md`
-- **Audit du témoin VBL (2026-11-04)** (1 connections) — `docs/STCPU_BENCH.md`
-- **Ce que ça ne dit pas** (1 connections) — `docs/STCPU_BENCH.md`
-- **Comment** (1 connections) — `docs/STCPU_BENCH.md`
-- **Contre-épreuves séparées** (1 connections) — `docs/STCPU_BENCH.md`
-- **Le pixel : une écriture du CPU, la trame qui sort** (1 connections) — `docs/STCPU_BENCH.md`
-- **Pourquoi** (1 connections) — `docs/STCPU_BENCH.md`
-- **Résultat (2026-11-04)** (1 connections) — `docs/STCPU_BENCH.md`
-- **Sources relues** (1 connections) — `docs/STCPU_BENCH.md`
+- **Ext** (14 connections) — `src/io/Fpu.hpp`
+- **.genOp()** (14 connections) — `src/io/Fpu.hpp`
+- **.dToExt()** (5 connections) — `src/io/Fpu.hpp`
+- **.romConstant()** (5 connections) — `src/io/Fpu.hpp`
+- **.setCC()** (5 connections) — `src/io/Fpu.hpp`
+- **.toE()** (5 connections) — `src/io/Fpu.hpp`
+- **.toF()** (4 connections) — `src/io/Fpu.hpp`
+- **11. FPU 68881 — opérations et conversions (actualisé le 2026-10-18)** (4 connections) — `docs/HATARI_MAPPING.md`
+- **.extToD()** (3 connections) — `src/io/Fpu.hpp`
+- **.Ext()** (1 connections) — `src/io/Fpu.hpp`
+- **man** (1 connections) — `src/io/Fpu.hpp`
+- **pad_** (1 connections) — `src/io/Fpu.hpp`
+- **se** (1 connections) — `src/io/Fpu.hpp`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 139](Community_139.md) (1 shared connections)
+- [Community 180](Community_180.md) (18 shared connections)
+- [Community 74](Community_74.md) (8 shared connections)
+- [Community 15](Community_15.md) (2 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/STCPU_BENCH.md`
+- `docs/HATARI_MAPPING.md`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 30 (65%)
+- INFERRED: 16 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

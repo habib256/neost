@@ -236,13 +236,16 @@ Lots du 2026-12-02 et du 2026-12-03 (banc `tools/run_libretro.py` : 86 cas) :
   bloc principal, Help/Undo et curseur, pavé à parenthèses) est dessiné dans une **copie**
   de la trame. Le tampon du Shifter, le cadrage et la géométrie annoncée n'en savent rien ;
   fermé, la trame part sans copie. Les légendes viennent des tables Keytbl de la ROM du TOS
-  chargé (US, UK, DE, FR, ES vérifiés), avec une police 3×5 intégrée à l'échelle entière de
+  chargé (US, UK, DE, FR, ES vérifiés), ou d'une ROM choisie pour les légendes
+  avec `neost_osk_layout`. Ce choix conserve les scancodes physiques et ne modifie
+  pas la table clavier de l'invité. Le clavier utilise une police 3×5 intégrée à l'échelle entière de
   la trame. L3 bref ouvre le clavier, L3 tenu l'aide, deux doigts le clavier. Manette : croix
-  répétée, A/B tapent (touche tenue tant que le bouton l'est), Y Espace, X Return, L Shift
+  répétée (délai, intervalle et désactivation réglables), A/B tapent, Y Espace, X Return, L Shift
   collant, R haut ou bas ; le toucher et la souris tapent aussi. Clavier ouvert, la manette
   du joueur 1 ne va plus au joystick. L'aide donne les commandes en vigueur, la machine, le
   TOS et les supports ; l'option « Pause while help is shown » suspend l'émulation.
-  **L'état qui décide d'une touche est sérialisé** (bloc `LROSK1`, 32 octets) :
+  La durée minimale d'une frappe à la manette est réglable, y compris en frappe unique.
+  **L'état qui décide d'une touche est sérialisé** (bloc `LROSK2`, 32 octets, lecture de `LROSK1`) :
   l'anticipation à une ou deux instances, le retour arrière et le netplay tapent les mêmes
   touches à la même trame. Seuls le dessin, le toucher et la souris restent locaux. La
   géométrie du clavier est de grade E (dessinée de mémoire). Cas `osk_*`.
@@ -251,11 +254,22 @@ Lots du 2026-12-02 et du 2026-12-03 (banc `tools/run_libretro.py` : 86 cas) :
   puis profil du jeu, puis défaut du périphérique (la liaison d'avant). Valeurs : tir, tir
   automatique (cadence réglable, comptée en trames émulées), haut, touches du ST, boutons
   de souris, clavier virtuel, aide, disquette suivante ou précédente, échange des ports,
-  avance rapide tenue (`SET_FASTFORWARDING_OVERRIDE`). Options « Joystick ports »,
+  redémarrages à chaud et à froid, avance rapide tenue (`SET_FASTFORWARDING_OVERRIDE`).
+  Les deux redémarrages réagissent à l'appui. Sur un appui simultané, le démarrage
+  à froid a priorité. Options « Joystick ports »,
   « Autofire rate », « Left stick moves the joystick », « Analog dead zone », « Stick mouse
   acceleration », « Game input profiles ». L'état d'entrée (échange des ports, boutons de
   la trame précédente, compteurs du tir automatique) voyage dans le bloc `LRINPT1`
   (48 octets). Cas `input_*`.
+- **Récupération après arrêt du processeur** : dans les options Système,
+  `neost_halt_reset_delay` règle un redémarrage à froid après un arrêt fatal du
+  processeur, par exemple une double faute de bus. Désactivé par défaut. Le délai
+  est de 1 à 60 secondes émulées. L'instruction `STOP` laisse le processeur en attente
+  d'interruption et ne déclenche pas la récupération. Le mode « Une fois » évite
+  une boucle si le contenu reproduit la faute. Le mode « À chaque arrêt » retente
+  le démarrage. Le message indique le compteur programme observé à l'arrêt.
+  Le bloc d'état `LRHALT1` conserve le délai écoulé et l'essai déjà consommé.
+  Cas `halt_recovery` et `reset_modes`.
 - **Les périphériques par port** (`SET_CONTROLLER_INFO`) : joystick, souris Atari, manette
   améliorée du STE (Jagpad), palettes du STE, joysticks de l'adaptateur parallèle pour les
   joueurs 3 et 4. ⚠ Jagpad, palettes et adaptateur compilent et se règlent, mais **aucun
@@ -290,7 +304,10 @@ Lots du 2026-12-02 et du 2026-12-03 (banc `tools/run_libretro.py` : 86 cas) :
   sélection du lecteur). Messages en français si RetroArch l'est. Cas `video_standard`,
   `aspect_tv`, `drive_b`, `floppy_write_options`, `fast_boot`, `drive_leds`,
   `french_messages`, `osd_errors_only`.
-- **La fin du blob d'état** : `[NSTM][zéros][LRHOST1][LRINPT1][LROSK1][LRPACE1][LRTRAY1]`.
+- **La fin du blob d'état** : `[NSTM][zéros][LRAUD1][LRB2][LRHOST1][LRINPT1][LROSK2][LRPACE1][LRTRAY1]`.
+  Le bloc audio conserve l'état des filtres lorsque les coupures et le débit concordent.
+  Le bloc conserve les offsets historiques des champs suivants, les états précédents
+  redémarrent avec une phase de filtre nulle.
   `LRHOST1` porte ce que l'hôte tenait hors de l'état et qui décide d'une trame : touches
   relues (port 3) ou reçues par rappel (celles que l'hôte ne tient plus à la reprise sont
   relâchées, les autres n'envoient rien ; cas `state_callback_key`), boutons et fractions de souris, pointeur tactile (appui, file d'actions, dernière
@@ -516,10 +533,19 @@ Les règles qui en découlent :
   cadrer différemment sans diverger.
 - **Le latch repart à froid au chargement d'un jeu**, pas à la reprise d'un état : un retour
   arrière sur une démo à bordures ouvertes ne doit pas refaire l'attaque de l'hystérésis.
-- **Une option « Cadrage »** : *Adaptatif* (défaut, la règle de `Framing.cpp`), *Zone active
-  fixe*, *Cadre entier* (l'équivalent de F10). Limite : la moyenne résolution et la mono n'ont
-  pas encore de bordures dans le tampon, si bien que le cadre entier change d'aspect avec
-  la résolution.
+- **Une option « Cadrage »** : *Adaptatif* (défaut, la règle de `Framing.cpp`), *Zone
+  active*, *Cadre entier* (l'équivalent de F10) et recadrages fixes de 240 ou 270 lignes
+  natives sur ST couleur, autour de la zone active sur toute la largeur du tampon.
+  En cadrage adaptatif, une marge de 25, 50 ou 75 % peut conserver une fraction des
+  bordures et s'ouvrir davantage quand la GLUE le demande. La moyenne résolution ST
+  et la mono ont un tampon limité à leur zone active.
+- **Doublement des pixels ST** : duplique les lignes en moyenne résolution et, sur
+  demande, les lignes et les colonnes en basse résolution. Les deux modes peuvent alors
+  fournir une zone active de 640 × 400. Le réglage agit sur la sortie vidéo et compose
+  le clavier virtuel à la résolution de sortie. L'aspect « Pixels carrés » suit cette
+  résolution. Les états, la position du pointeur dans l'Atari et les modes mono, TT et
+  Falcon gardent leurs coordonnées natives. Cas `video_doubling`, `video_formats` et
+  `framing`.
 - **L'échelle entière de RetroArch** porte sur la base annoncée : une zone active de 200
   lignes passe en ×5 sur un écran de 1080 lignes, une démo à bordures ouvertes (276 lignes)
   en ×3. L'écart vient du contenu, le cœur n'y peut rien.
@@ -683,14 +709,31 @@ Les colonnes concurrentes décrivent les fonctions annoncées et les essais ci-d
 |---|---|---|---|
 | Premier démarrage | TOS dans le dossier système | EmuTOS embarqué et TOS externe | EmuTOS embarqué adapté à la machine, TOS externes prioritaires en automatique |
 | Choix de la machine, RAM et démarrage | Options et menu Hatari | Options et directives M3U | Options, M3U, autorun automatique et repli de matériel, RAM ou TOS |
+| Redémarrages et arrêt fatal du CPU | Redémarrage manuel dans le menu Hatari | Redémarrages assignables et redémarrage à froid après arrêt CPU réglable de 1 à 60 s | Redémarrages à chaud et à froid assignables, réglage de 1 à 60 s avec pas d'une seconde jusqu'à 25 s, choix d'un essai unique ou répété, adresse d'arrêt et reprise du délai avec l'état |
+| ST-RAM et coprocesseur Mega STE | Réglages du menu Hatari | 256 Kio à 14 Mio selon le profil. Le MC68881 sélectionné en Mega STE ne répond pas au CIR dans le banc | 256 Kio, 2 Mio + 128 Kio et 2,5 Mio exposés en plus des autres tailles existantes. MC68881 périphérique du Mega STE, lecture du CIR et reprise vérifiées |
 | Lecteurs A et B | Menu Hatari | M3U et bascule du lecteur par un bouton | M3U/M3U8 avec directives de démarrage, sélection A/B à chaud par option ou bouton assignable, états des deux tiroirs |
+| Têtes des lecteurs | Nombre de têtes par lecteur | Réglage simple ou double face commun aux deux lecteurs | Réglage indépendant A/B. Un lecteur simple face ne lit que la face 0, même avec une image double face |
+| Protection des disquettes | Réglage global avec détection des droits du fichier | Réglage global | Réglage global ou par lecteur à chaud, et languette par disquette dans une liste M3U |
+| Cartouche | Menu Hatari | Cartouche installée dans le dossier système | Cartouche installée, contenu autonome, ou une cartouche et des images disque sur une même M3U, y compris dans un ZIP |
+| Disquette de sauvegarde | Image à fournir dans le menu | Image vierge à télécharger ou image existante à fournir | Disquette FAT12 de 720 Kio créée par jeu et ajoutée à Disc Control sur demande |
 | Images et archives | ST, MSA, DIM, STX, ZIP et IPF annoncés | ST/MSA/DIM/STX, ZIP/ZST/GZ, IPF et CTR via CAPSImg | ST/MSA/DIM/STX, ZIP/ZST/7z/GZ, IPF et CTR intégrés. CTR rejoue jusqu'à cinq tours par piste |
 | Disques durs et CD | Disques durs via le menu | ACSI, SCSI, IDE et GEMDOS, un stockage permanent configurable | Deux emplacements permanents ACSI, SCSI, IDE ou GEMDOS, calques de disques dans les états, CD SCSI et ATAPI avec CD audio |
 | États, anticipation et netplay | Anticipation refusée dans l'essai | Pris en charge | Reprises déterministes testées, y compris les disquettes protégées et les calques des disques durs |
-| Entrées et clavier virtuel | Manette, souris et clavier | Clavier virtuel, mode à frappe unique et remappage | Clavier virtuel tactile et à frappe unique, partage des touches entre sources, profils par jeu et remappage |
-| Image et audio | Réglages du menu Hatari | Bordures, rapport d'image, taux audio et filtres réglables | Cadrage adaptatif, shaders CRT et RF, bruits de lecteur et routage CD |
+| Entrées et clavier virtuel | Manette, souris et clavier | Clavier virtuel, mise en page manuelle, temporisations réglables, mode à frappe unique, remappage et coupure des entrées hôte | Clavier virtuel tactile, légendes du TOS courant, intégré ou installé, temporisations réglables et frappe unique, partage des touches entre sources, profils par jeu et remappage. Clavier et souris hôte désactivables indépendamment des ports netplay |
+| Géométrie vidéo ST | Bordures activables, rapport d'image configurable | Niveaux de bordures, recadrages 240/270 lignes, doublement basse et moyenne, rapport d'image configurable | Recadrages fixes et doublement, plus cadrage adaptatif qui peut conserver une marge et l'élargir à l'overscan. Pixels carrés, 4:3 fixe, shaders CRT et RF |
+| Audio | Réglages du menu Hatari | Six débits entre 11,025 et 48 kHz et filtres réglables | Six débits plus 96 kHz, passe-bas et passe-haut à coupures indépendantes, bruits de lecteur et routage CD |
 | Triches et succès | Intégration non annoncée | Intégrés | Triches et carte mémoire. Déclenchement local vérifié avec rcheevos. Aucun ensemble Atari ST publié dans le catalogue RetroAchievements |
 | Livraison | Buildbot Libretro | Paquets Android, Pi, macOS, Linux et Windows | Paquets Android ARM64, macOS, Linux x86_64 et ARM64, et Windows x86_64 via les builds du projet. Essais RetroArch par plateforme au TODO |
+
+#### Récupération après arrêt du CPU
+
+Cartouche de diagnostic sur Mega STE, 1 Mio, EmuTOS 256 Kio FR. La cartouche
+provoque une double faute de bus à chaque démarrage. Avec le délai réglé à
+une seconde, hatariB 1.1 et NeoST en mode répété annoncent un redémarrage
+aux appels libretro 62, 123 et 184 sur les 220 appels du banc. En mode
+« Une fois », NeoST redémarre à l'appel 62 et affiche le PC `$FA0016`.
+Le test automatisé sur ST vérifie aussi la reprise en cours de délai et le
+comportement après `STOP`.
 
 #### Mesure sur Atari ST
 
@@ -703,19 +746,58 @@ après 1 200 trames, 400 appels de trame, 120 appels par opération d'état et
 180 itérations d'anticipation à une instance. Les valeurs sont des médianes
 d'une passe, susceptibles de varier selon la charge de l'hôte.
 
+Le relevé vidéo sur la même disquette et le même EmuTOS donne 640 × 400 en
+zone active basse et moyenne avec le doublement complet dans NeoST et
+hatariB 1.1. Avec les recadrages fixes en basse résolution, les deux cœurs
+donnent 832 × 480 et 832 × 540. Hatari avec ses réglages d'affichage par
+défaut donne 320 × 200 sur cette disquette. Le banc NeoST de la bordure haute
+passe de 688 × 436 à 688 × 480 avec la marge adaptative de 25 % et le
+doublement complet, en conservant la marge latérale.
+
 | Opération | NeoST | hatariB 1.1 | Hatari 2.6.1-devel |
 |---|---:|---:|---:|
-| Trame seule | 0,88 ms | 1,10 ms | 1,33 ms |
+| Trame seule | 0,81 ms | 0,91 ms | 0,99 ms |
 | Borne d'état demandée par le frontend | 3,67 Mo | 8,39 Mo | 0,14 Mo à l'instant de l'appel |
-| Mesure de la borne | 0,012 ms | 0,0002 ms | 37 ms |
-| Sauvegarde d'état | 0,21 ms | 0,44 ms | 35 ms |
-| Reprise d'état | 0,32 ms | 8,21 ms | Rejeu non vérifié |
-| Trame avec une trame d'anticipation | 2,39 ms | 14,07 ms | Refusée pendant l'enchaînement |
+| Mesure de la borne | 0,013 ms | 0,0002 ms | 17,34 ms |
+| Sauvegarde d'état | 0,19 ms | 0,30 ms | 17,66 ms |
+| Reprise d'état | 0,29 ms | 4,19 ms | Rejeu non vérifié |
+| Trame avec une trame d'anticipation | 2,10 ms | 6,48 ms | Refusée pendant l'enchaînement |
 
 Dans NeoST, la même borne demandait 0,216 ms avec copie et CRC, contre
 0,012 ms avec le compteur d'octets. Ce banc mesure le coût de l'interface et
 de l'émulation sur un contenu au repos. Il n'établit ni la compatibilité des
 collections de jeux, ni l'exactitude du matériel émulé.
+
+#### Bureau sur Mega STE, TT et Falcon
+
+Même Apple M1, même ROM pour les deux cœurs et démarrage à froid sans
+disquette montée. Mega STE en 1 Mio sous EmuTOS 256 Kio FR, TT et Falcon en
+4 Mio sous EmuTOS 512 Kio US, avec VGA. Pour le Falcon, une liste M3U commune
+impose le bureau 640 × 480 (`#BOOTA:0`, `#BOOTB:0`, `#RES:ttmed`). NeoST
+emploie les profils machine et hatariB les fréquences CPU 16, 32 et 16 MHz,
+avec prélecture et mode cycle-exact. Les accélérations de démarrage et le
+doublement de résolution sont coupés. Le bureau est détecté par une image
+d'au moins trois couleurs, stable pendant 200 trames. Les temps sont les
+médianes de 240 trames, 60 opérations d'état et 100 trames avec anticipation.
+Chaque cellule donne **NeoST / hatariB 1.1**.
+
+| Profil | Trames avant le bureau | Trame seule (ms) | Sauvegarde (ms) | Reprise (ms) | Anticipation (ms) |
+|---|---:|---:|---:|---:|---:|
+| Mega STE, 320 × 200 | 1325 / 900 | 1,80 / 1,66 | 0,15 / 0,28 | 0,19 / 5,65 | 3,96 / 8,07 |
+| TT030, 640 × 480 | 1315 / 1285 | 2,65 / 3,74 | 0,46 / 0,41 | 0,68 / 5,78 | 6,60 / 13,99 |
+| Falcon030, 640 × 480 | 1095 / 1350 | 2,75 / 4,94 | 0,66 / 0,46 | 0,79 / 8,36 | 7,31 / 19,33 |
+
+Une passe par profil. Le test vérifie les retours libretro de l'enchaînement
+d'anticipation. Les séquences jouées, les configurations d'extension et
+les autres frontends restent hors du banc.
+
+Le module Hatari historique du 6 décembre a aussi été lancé sans contenu
+sur ces trois profils. La séquence d'anticipation au tampon de taille fixe
+a été refusée sur les trois. Les captures à la trame 1 800 montrent le
+bureau GEM sur TT et Falcon. Le détecteur d'image stable a produit un
+verdict de bureau trop précoce sur ces deux machines, et le Falcon a passé
+la sortie à 640 × 400 et 71 Hz. Les temps de bureau de ces deux lancements
+restent à mesurer avec un critère commun.
 
 Sur le même Mac, le bureau Falcon030 sous EmuTOS avec 4 Mio de ST-RAM
 annonce une borne d'état de 14 279 946 octets. Sur 60 mesures par opération
@@ -739,6 +821,50 @@ Les anciens états retrouvent le disque B à partir du FDC. Le clavier à frappe
 unique ouvre le clavier en pause et tient la touche choisie pendant une trame
 émulée. Le relâchement est rejoué après une éventuelle reprise d'état.
 
+`neost_drive_a_heads` et `neost_drive_b_heads` choisissent un lecteur simple ou
+double face au chargement du contenu. La tête absente ne livre pas de champ ID
+au WD1772 sur la face 1. Le banc `floppy_drive_heads` lit la face 0 sur A, puis
+obtient une erreur de secteur en lecture et en écriture de la face 1. Le lecteur
+B double face lit la face 1 dans la même configuration.
+[Atari SF354 Owner's Manual](https://info-coach.fr/atari/hardware/_fd-hard/SF354-Manual.pdf#page=4)
+
+Sur hatariB 1.1, une sonde au démarrage sous EmuTOS FR rend `-8` sur la
+face 1 de A et B quand le réglage commun est simple face. En double face,
+les deux lectures réussissent. Dans NeoST, la combinaison A simple face et
+B double face peut être choisie pour la même partie. Une sonde de démarrage
+équivalente, qui indique le résultat par la couleur du fond, confirme cette
+combinaison dans le module Hatari historique du 6 décembre 2026.
+
+`neost_write_protect_a` et `neost_write_protect_b` protègent chaque lecteur à
+chaud. Dans la liste M3U principale, `#NEOST-READONLY` juste avant une disquette
+protège cette entrée, quel que soit le lecteur qui la reçoit. Un réglage du
+lecteur peut ajouter une protection, et la languette du support reste active.
+`floppy_selective_protection` vérifie le refus XBIOS, l'écriture sur une autre
+disquette et le retour à l'entrée protégée après une reprise d'état.
+
+L'option `neost_save_floppy` ajoute une disquette de sauvegarde en fin de liste
+au rechargement d'un jeu sur disquette. Le cœur conserve la sélection initiale
+des deux lecteurs. La FAT12 est créée sous `saves/neost/savefloppies/` dans un
+dossier identifié par le contenu chargé. Pour une liste M3U externe, l'empreinte
+inclut aussi sa première disquette. Les options de protection et d'écriture
+s'appliquent comme pour les copies privées des disquettes de jeu. Le banc
+`personal_save_floppy` exécute une écriture XBIOS, vérifie la reprise du tiroir
+et relance le contenu pour vérifier la persistance.
+
+Le débit de sortie se choisit au chargement du contenu, avec 48 kHz par défaut.
+Le mixeur, le compte d'échantillons et les bruits du lecteur utilisent le débit
+annoncé au frontend. Les options de clavier et souris hôte s'appliquent à chaud.
+Les ports clavier et souris réservés au netplay restent indépendants. Cas
+`audio_sample_rate` et `host_input`.
+
+Les options audio de sortie règlent le passe-bas (3, 6 ou 10 kHz) et le passe-haut
+(20, 60 ou 120 Hz) séparément, à chaud. La coupure du passe-bas est limitée selon
+le débit audio sélectionné. Les filtres traitent le mix émulé avant
+l'ajout des bruits synthétisés du lecteur. Leur état évolue même quand le frontend
+supprime l'envoi du son. `audio_output_filter` compare le PCM après une reprise et
+des trames muettes avec le PCM obtenu en lecture continue. `osk_timing` vérifie la
+durée de frappe et le déplacement répété, `aspect_tv` vérifie les quatre modes d'aspect.
+
 Les options `neost_system_disk_1` et `neost_system_disk_2` proposent les images
 et dossiers de `system/neost/harddisks/`. Elles montent jusqu'à deux images ou
 une image et un dossier GEMDOS. Un dossier peut exposer plusieurs lettres de
@@ -747,6 +873,24 @@ disquette ou sur CD. Un contenu qui définit son propre disque dur ou dossier
 GEMDOS a priorité. Par défaut, les images reçoivent leurs écritures dans une
 copie privée et les dossiers sont protégés. `neost_system_disk_access` peut
 protéger aussi les images ou autoriser les écritures dans le dossier hôte.
+
+`neost_system_cartridge` propose les ROM de `system/neost/cartridges/`. En
+contenu autonome et dans une liste, utiliser `.stc` ou `.cart`. Une liste peut
+réunir une cartouche et des images de disquette ou de disque dur. Le port
+accepte une seule cartouche. La cartouche du contenu est prioritaire sur
+celle du dossier système. Le pilote de dossier GEMDOS et les directives
+`#AUTO` et `#RES` occupent aussi le port. Le cœur refuse une demande explicite
+qui combine ces usages et désactive l'autorun automatique de disquette avec
+une cartouche. `cartridge_with_media` vérifie le démarrage et le contrôle
+d'identité de la cartouche lors d'une reprise.
+
+`neost_megaste_fpu` peuple le socket MC68881. La ROM du banc
+`megaste_coprocessor` lit le registre de réponse à `$FFFA40` sur Mega STE,
+puis écrit un témoin dans la RAM. Sur le même EmuTOS 256 Kio FR et avec
+le 68881 sélectionné, le module hatariB 1.1 testé prend le vecteur d'erreur
+de bus. NeoST prend aussi ce vecteur lorsque le socket est vide.
+`ram_sizes` vérifie les tailles de 256, 2 176 et 2 560 Kio côté EmuTOS,
+les descripteurs de RAM et la reprise.
 
 Le module Android ARM64 a été chargé par un frontend libretro de test dans
 l'émulateur Android 16 (API 36). Il a démarré sans BIOS externe, fourni 162 trames

@@ -1,59 +1,28 @@
 # Community 546
 
-> 27 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Passes d'audit et chasses aux bugs** (10 connections) — `docs/IMPLEMENTED.md`
-- **DmaEvent** (9 connections) — `src/core/DmaSound.hpp`
-- **GlueLine** (6 connections) — `src/core/Shifter.hpp`
-- **ColorWrite** (6 connections) — `src/core/Shifter.hpp`
-- **RegEvent** (5 connections) — `src/core/YM2149.hpp`
-- **SyncWrite** (5 connections) — `src/core/Shifter.hpp`
-- **capW** (1 connections) — `src/core/DmaSound.hpp`
-- **cycle** (1 connections) — `src/core/DmaSound.hpp`
-- **end** (1 connections) — `src/core/DmaSound.hpp`
-- **kind** (1 connections) — `src/core/DmaSound.hpp`
-- **mode** (1 connections) — `src/core/DmaSound.hpp`
-- **repeat** (1 connections) — `src/core/DmaSound.hpp`
-- **start** (1 connections) — `src/core/DmaSound.hpp`
-- **colour** (1 connections) — `src/core/Shifter.hpp`
-- **frameCycle** (1 connections) — `src/core/Shifter.hpp`
-- **index** (1 connections) — `src/core/Shifter.hpp`
-- **pc** (1 connections) — `src/core/Shifter.hpp`
-- **borderMask** (1 connections) — `src/core/Shifter.hpp`
-- **displayEndCycle** (1 connections) — `src/core/Shifter.hpp`
-- **displayPixelShift** (1 connections) — `src/core/Shifter.hpp`
-- **displayStartCycle** (1 connections) — `src/core/Shifter.hpp`
-- **frameCycle** (1 connections) — `src/core/Shifter.hpp`
-- **isRes** (1 connections) — `src/core/Shifter.hpp`
-- **val** (1 connections) — `src/core/Shifter.hpp`
-- **cycle** (1 connections) — `src/core/YM2149.hpp`
-- *... and 2 more nodes in this community*
+- **retro_controller_info** (4 connections) — `src/libretro/libretro.h`
+- **controllerInfo()** (2 connections) — `src/libretro/InputMap.cpp`
+- **num_types** (1 connections) — `src/libretro/libretro.h`
+- **types** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 396](Community_396.md) (2 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 492](Community_492.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 276](Community_276.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 425](Community_425.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/IMPLEMENTED.md`
-- `src/core/DmaSound.hpp`
-- `src/core/Shifter.hpp`
-- `src/core/YM2149.hpp`
+- `src/libretro/InputMap.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (75%)
-- INFERRED: 9 (25%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

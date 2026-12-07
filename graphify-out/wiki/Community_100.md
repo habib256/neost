@@ -1,60 +1,78 @@
 # Community 100
 
-> 27 nodes
+> 141 nodes
 
 ## Key Concepts
 
-- **HayesModem.cpp** (35 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
-- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
-- **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
-- **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
-- **.execute()** (9 connections) — `src/net/HayesModem.hpp`
-- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
-- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
-- **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
-- **.out()** (7 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
-- **string** (7 connections)
-- **dial_** (5 connections) — `src/net/HayesModem.hpp`
-- **.dropIncoming()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
-- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
-- **.baud()** (4 connections) — `src/net/HayesModem.cpp`
-- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
-- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
-- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
-- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::resetProfile()** (3 connections) — `src/net/HayesModem.cpp`
-- *... and 2 more nodes in this community*
+- **MachineType** (78 connections) — `src/core/MachineType.hpp`
+- **.reconfigure()** (52 connections) — `src/core/Machine.hpp`
+- **MachineType.hpp** (51 connections) — `src/core/MachineType.hpp`
+- **machineHas68030()** (46 connections) — `src/core/MachineType.hpp`
+- **App::applyConfig()** (42 connections) — `src/gui/App.cpp`
+- **.restartLostSession_()** (36 connections) — `src/core/Machine.hpp`
+- **machineIsSte()** (27 connections) — `src/core/MachineType.hpp`
+- **Machine::Machine()** (26 connections) — `src/core/Machine.cpp`
+- **machineName()** (16 connections) — `src/core/MachineType.hpp`
+- **parseRamBytes()** (15 connections) — `src/core/MachineType.hpp`
+- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
+- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
+- **parseTtRamMiB()** (14 connections) — `src/core/MachineType.hpp`
+- **main()** (14 connections) — `src/web/main_web.cpp`
+- **TosInfo** (13 connections) — `src/core/TosChoice.hpp`
+- **.adjustMachineForTos()** (13 connections) — `src/core/Machine.hpp`
+- **.ttRtc()** (13 connections) — `src/core/Bus.hpp`
+- **machineHasDmaScsi()** (13 connections) — `src/core/MachineType.hpp`
+- **machineRamBytes()** (13 connections) — `src/core/MachineType.hpp`
+- **CpuCore** (11 connections) — `src/core/Cpu68k.hpp`
+- **FalconCpu** (11 connections) — `src/core/MachineType.hpp`
+- **Quartz** (11 connections) — `src/core/Pacing.hpp`
+- **.loadTos()** (11 connections) — `src/core/Bus.hpp`
+- **mmioNeedsBetterMachine()** (11 connections) — `src/core/MachineType.hpp`
+- **ramLabel()** (11 connections) — `src/core/MachineType.hpp`
+- *... and 116 more nodes in this community*
 
 ## Relationships
 
-- [Community 56](Community_56.md) (22 shared connections)
-- [Community 48](Community_48.md) (7 shared connections)
-- [Community 101](Community_101.md) (6 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 175](Community_175.md) (3 shared connections)
-- [Community 400](Community_400.md) (3 shared connections)
-- [Community 88](Community_88.md) (3 shared connections)
-- [Community 291](Community_291.md) (2 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
+- [Community 10](Community_10.md) (71 shared connections)
+- [Community 214](Community_214.md) (48 shared connections)
+- [Community 54](Community_54.md) (24 shared connections)
+- [Community 397](Community_397.md) (23 shared connections)
+- [Community 14](Community_14.md) (23 shared connections)
+- [Community 27](Community_27.md) (21 shared connections)
+- [Community 101](Community_101.md) (17 shared connections)
+- [Community 19](Community_19.md) (15 shared connections)
+- [Community 150](Community_150.md) (15 shared connections)
+- [Community 359](Community_359.md) (11 shared connections)
+- [Community 186](Community_186.md) (10 shared connections)
+- [Community 160](Community_160.md) (10 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
+- `CHANGELOG.md`
+- `docs/HATARI_MAPPING.md`
+- `docs/HYPOTHESES_ST.md`
+- `docs/IMPLEMENTED.md`
+- `src/android/AndroidRoms.hpp`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/Pacing.hpp`
+- `src/core/TosChoice.cpp`
+- `src/core/TosChoice.hpp`
+- `src/core/VideoGlue.cpp`
+- `src/core/YM2149.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 93 (73%)
-- INFERRED: 35 (27%)
+- EXTRACTED: 377 (47%)
+- INFERRED: 426 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

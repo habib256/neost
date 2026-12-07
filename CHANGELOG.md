@@ -20,6 +20,26 @@ créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 
 ## 2026-12-07 — Médias, sorties et états libretro
 
+- Le cœur double les pixels en basse et moyenne résolution ST sur demande.
+  Le cadrage propose deux hauteurs fixes et une marge de bordure qui s'ouvre
+  davantage lors des effets d'overscan.
+- Les redémarrages à chaud et à froid sont assignables aux deux manettes. Le
+  cœur peut redémarrer à froid après un arrêt fatal du processeur, une fois ou
+  à chaque arrêt. Le délai se conserve dans les états.
+- Le cœur libretro sélectionne un lecteur simple ou double face pour chaque
+  lecteur. La protection en écriture peut viser un lecteur ou suivre une
+  disquette déclarée dans une liste M3U.
+- Une cartouche installée ou déclarée dans une liste M3U peut accompagner les
+  images disque. Le cœur expose le MC68881 du Mega STE et trois tailles de
+  ST-RAM supplémentaires déjà prises en charge par le bus.
+- Le clavier virtuel peut afficher les légendes d'une autre ROM TOS intégrée
+  ou installée, avec les scancodes physiques de l'Atari.
+- Le cœur libretro ajoute deux filtres de sortie audio, le cadrage en pixels
+  carrés ou en 4:3 fixe, et les temporisations du clavier virtuel configurables.
+- Une disquette FAT12 de sauvegarde de 720 Kio par jeu peut être créée depuis
+  les options et insérée dans Disc Control. L'image est conservée entre sessions.
+- Le clavier et la souris hôte peuvent être désactivés séparément. Le débit
+  audio de sortie propose sept valeurs entre 11,025 et 96 kHz.
 - Le WD1772 recalcule le CRC sur les octets faibles lus en IPF et CTR. `READ TRACK`
   restitue les variations des cellules faibles explicites de l'IPF. Les courtes
   zones faibles CT Raw sont reconnues dans les champs de données au CRC erroné.

@@ -1,41 +1,28 @@
 # Community 522
 
-> 14 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **tt_mmu030_logic.cpp** (12 connections) — `tests/tt_mmu030_logic.cpp`
-- **Prog** (8 connections) — `tests/tt_mmu030_logic.cpp`
-- **testTtMmu030()** (5 connections) — `tests/tt_mmu030_logic.cpp`
-- **image()** (4 connections) — `tests/tt_mmu030_logic.cpp`
-- **targetImage()** (4 connections) — `tests/tt_mmu030_logic.cpp`
-- **.put()** (3 connections) — `tests/tt_mmu030_logic.cpp`
-- **.store()** (3 connections) — `tests/tt_mmu030_logic.cpp`
-- **testTtMmu030Targets()** (3 connections) — `tests/tt_mmu030_logic.cpp`
-- **vector** (3 connections)
-- **.putLong()** (2 connections) — `tests/tt_mmu030_logic.cpp`
-- **initializer_list** (2 connections)
-- **Relevé d’amorçage** (2 connections) — `docs/TT_BRINGUP.md`
-- **.pc()** (1 connections) — `tests/tt_mmu030_logic.cpp`
-- **w** (1 connections) — `tests/tt_mmu030_logic.cpp`
+- **retro_subsystem_info** (6 connections) — `src/libretro/libretro.h`
+- **desc** (1 connections) — `src/libretro/libretro.h`
+- **id** (1 connections) — `src/libretro/libretro.h`
+- **ident** (1 connections) — `src/libretro/libretro.h`
+- **num_roms** (1 connections) — `src/libretro/libretro.h`
+- **roms** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (3 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
-- [Community 286](Community_286.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/TT_BRINGUP.md`
-- `tests/tt_mmu030_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

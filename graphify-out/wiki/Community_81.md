@@ -1,50 +1,68 @@
 # Community 81
 
-> 25 nodes
+> 117 nodes
 
 ## Key Concepts
 
-- **Rig** (26 connections) — `tests/fdc_selection_logic.cpp`
-- **.reg()** (6 connections) — `tests/fdc_selection_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_selection_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_selection_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_selection_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/fdc_selection_logic.cpp`
-- **.select()** (3 connections) — `tests/fdc_selection_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_selection_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_selection_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_selection_logic.cpp`
-- **.pending()** (2 connections) — `tests/fdc_selection_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_selection_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_selection_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **live** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **pulses** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **.write8()** (88 connections) — `src/io/Fdc.hpp`
+- **.read8()** (63 connections) — `src/io/Fdc.hpp`
+- **Rig** (22 connections) — `tests/acsi_transfer_logic.cpp`
+- **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
+- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
+- **Rig** (21 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **Rig** (19 connections) — `tests/fdc_register_logic.cpp`
+- **FDC WD1772 et DMA** (14 connections) — `docs/MAME_DIVERGENCES.md`
+- **.refreshDriveSide()** (8 connections) — `src/io/Fdc.hpp`
+- **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
+- **.triggerBusError()** (7 connections) — `src/core/Cpu68k.hpp`
+- **.falconScsiWrite()** (6 connections) — `src/io/Fdc.hpp`
+- **.registerWait()** (6 connections) — `src/io/Fdc.hpp`
+- **.rdStePads()** (5 connections) — `src/core/Bus.hpp`
+- **.wrFdc()** (5 connections) — `src/core/Bus.hpp`
+- **.wrStePads()** (5 connections) — `src/core/Bus.hpp`
+- **.syncFalconScsiIrq()** (5 connections) — `src/io/Fdc.hpp`
+- **.mode()** (5 connections) — `tests/acsi_transfer_logic.cpp`
+- **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
+- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.mode()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.data()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.cmd()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **Bus errors et décodage IO** (5 connections) — `docs/MAME_DIVERGENCES.md`
+- *... and 92 more nodes in this community*
 
 ## Relationships
 
-- [Community 39](Community_39.md) (6 shared connections)
-- [Community 281](Community_281.md) (5 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 12](Community_12.md) (28 shared connections)
+- [Community 23](Community_23.md) (14 shared connections)
+- [Community 176](Community_176.md) (13 shared connections)
+- [Community 359](Community_359.md) (8 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 159](Community_159.md) (5 shared connections)
+- [Community 125](Community_125.md) (5 shared connections)
+- [Community 233](Community_233.md) (5 shared connections)
+- [Community 99](Community_99.md) (5 shared connections)
+- [Community 191](Community_191.md) (5 shared connections)
+- [Community 127](Community_127.md) (5 shared connections)
+- [Community 195](Community_195.md) (5 shared connections)
 
 ## Source Files
 
-- `tests/fdc_selection_logic.cpp`
+- `CHANGELOG.md`
+- `docs/MAME_DIVERGENCES.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/io/Fdc.hpp`
+- `tests/acsi_transfer_logic.cpp`
+- `tests/acsi_write_destination_logic.cpp`
+- `tests/fdc_acsi_logic.cpp`
+- `tests/fdc_mount_guard_logic.cpp`
+- `tests/fdc_register_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (76%)
-- INFERRED: 11 (24%)
+- EXTRACTED: 166 (47%)
+- INFERRED: 188 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

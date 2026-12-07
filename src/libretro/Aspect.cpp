@@ -25,6 +25,8 @@ double tvPixelAspect(double pixelHz, bool sixtyHz) {
 
 float stAspect(const AspectInput& in, AspectMode mode) {
     if (in.rectW <= 0 || in.rectH <= 0) return 4.0f / 3.0f;
+    if (mode == AspectMode::Square) return float(in.rectW) / float(in.rectH);
+    if (mode == AspectMode::FourThree) return 4.0f / 3.0f;
     // Mono 71 Hz (tampon de plus de 300 lignes : SM124 seulement, jamais un téléviseur),
     // TT et Falcon : règle moniteur.
     const bool tv = mode == AspectMode::Tv && in.stFamily && in.bufferH <= 300;

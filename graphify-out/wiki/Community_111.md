@@ -1,54 +1,57 @@
 # Community 111
 
-> 33 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **ComposeParams** (22 connections) — `src/core/HeatMapView.hpp`
-- **MemoryMap** (19 connections) — `src/core/HeatMapView.hpp`
-- **RegionSpan** (11 connections) — `src/core/HeatMapView.hpp`
-- **Layout** (11 connections) — `src/core/HeatMapView.hpp`
-- **.operator[]()** (2 connections) — `src/core/HeatMapView.hpp`
-- **changed** (1 connections) — `src/core/HeatMapView.hpp`
-- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
-- **heat** (1 connections) — `src/core/HeatMapView.hpp`
-- **layout** (1 connections) — `src/core/HeatMapView.hpp`
-- **levels** (1 connections) — `src/core/HeatMapView.hpp`
-- **map** (1 connections) — `src/core/HeatMapView.hpp`
-- **maxCount** (1 connections) — `src/core/HeatMapView.hpp`
-- **now** (1 connections) — `src/core/HeatMapView.hpp`
-- **show** (1 connections) — `src/core/HeatMapView.hpp`
-- **t** (1 connections) — `src/core/HeatMapView.hpp`
-- **viewH** (1 connections) — `src/core/HeatMapView.hpp`
-- **viewW** (1 connections) — `src/core/HeatMapView.hpp`
-- **HeatMap** (1 connections)
-- **bottomUp** (1 connections) — `src/core/HeatMapView.hpp`
-- **columns** (1 connections) — `src/core/HeatMapView.hpp`
-- **gutter** (1 connections) — `src/core/HeatMapView.hpp`
-- **height** (1 connections) — `src/core/HeatMapView.hpp`
-- **rowCells** (1 connections) — `src/core/HeatMapView.hpp`
-- **width** (1 connections) — `src/core/HeatMapView.hpp`
-- **addressDigits** (1 connections) — `src/core/HeatMapView.hpp`
-- *... and 8 more nodes in this community*
+- **Server.cpp** (18 connections) — `src/headless/Server.cpp`
+- **gemdos_process_logic.cpp** (16 connections) — `tests/gemdos_process_logic.cpp`
+- **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
+- **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
+- **cerrno** (8 connections)
+- **verilated** (4 connections)
+- **testGemdosProcess()** (3 connections) — `tests/gemdos_process_logic.cpp`
+- **halfCycle()** (3 connections) — `tools/stblitter_bench.cpp`
+- **observe()** (3 connections) — `tools/stblitter_bench.cpp`
+- **main()** (3 connections) — `tools/stcpu_bench.cpp`
+- **csignal** (3 connections)
+- **main()** (2 connections) — `tests/gemdos_process_logic.cpp`
+- **main()** (2 connections) — `tools/stblitter_bench.cpp`
+- **ramWord()** (2 connections) — `tools/stblitter_bench.cpp`
+- **tick()** (2 connections) — `tools/stcpu_bench.cpp`
+- **unsignedArg()** (2 connections) — `tools/stcpu_bench.cpp`
+- **resource** (2 connections)
+- **wait** (2 connections)
+- **iostream** (1 connections)
+- **vstblitter_bench_top** (1 connections)
+- **vstcpu_bench_top** (1 connections)
 
 ## Relationships
 
-- [Community 141](Community_141.md) (8 shared connections)
-- [Community 118](Community_118.md) (8 shared connections)
-- [Community 114](Community_114.md) (4 shared connections)
-- [Community 121](Community_121.md) (3 shared connections)
-- [Community 236](Community_236.md) (2 shared connections)
-- [Community 60](Community_60.md) (1 shared connections)
-- [Community 287](Community_287.md) (1 shared connections)
+- [Community 359](Community_359.md) (17 shared connections)
+- [Community 397](Community_397.md) (10 shared connections)
+- [Community 288](Community_288.md) (8 shared connections)
+- [Community 129](Community_129.md) (4 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
+- [Community 291](Community_291.md) (1 shared connections)
+- [Community 65](Community_65.md) (1 shared connections)
+- [Community 132](Community_132.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/headless/Server.cpp`
+- `tests/gemdos_process_logic.cpp`
+- `tools/stblitter_bench.cpp`
+- `tools/stcpu_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 73 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

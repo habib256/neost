@@ -1,59 +1,71 @@
 # Community 160
 
-> 29 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **Divergences NeoST ↔ Hatari — inventaire par sous-système** (21 connections) — `docs/HATARI_DIVERGENCES.md`
-- **17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
-- **4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **10. RTC RP5C15 (Mega ST, Mega STE) — `Rtc.cpp` ↔ `rtc.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **11. FPU MC68881 (Mega STE) — `Fpu.cpp`, `SoftFloatX80.hpp`, `SoftFloatFpsp.hpp`, `SoftFloatDecimal.hpp` ↔ `fpp.c`, `softfloat/`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **14. TOS et configuration — `Machine.cpp` ↔ `tos.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **SCSI du TT** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Annexe — où sont passées les anciennes sections** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Bilan par sous-système** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Falcon à 68040 générique — `Cpu68k.cpp`, `Bus.hpp` ↔ `tos.c`, `cpu/memory.c`, `ioMemTabFalcon.c` @ `36a8acf0`** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Mode d'emploi** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Refermés** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Refermés** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **SCSI du Falcon — `Fdc.cpp` (mode HDC), `Ncr5380.cpp` ↔ `ncr5380.c`, `hdc.c`, `fdc.c` (ne pas réaligner)** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- *... and 4 more nodes in this community*
+- **.hardReset()** (53 connections) — `src/core/Machine.hpp`
+- **.reset()** (51 connections) — `src/core/Machine.hpp`
+- **Machine::wireCrossbar()** (23 connections) — `src/core/Machine.cpp`
+- **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
+- **bus030_logic.cpp** (13 connections) — `tests/bus030_logic.cpp`
+- **stepTimes()** (11 connections) — `tests/bus030_logic.cpp`
+- **testBus030Cycles()** (10 connections) — `tests/bus030_logic.cpp`
+- **romWith()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconFieaCache()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconFullFormatCache()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconOperands()** (9 connections) — `tests/bus030_logic.cpp`
+- **Mega ST / Mega STE — RTC, SCU, cache, SCC** (9 connections) — `docs/IMPLEMENTED.md`
+- **testFalcon()** (8 connections) — `tests/bus030_logic.cpp`
+- **testFalconCacheCase()** (8 connections) — `tests/bus030_logic.cpp`
+- **testTt()** (8 connections) — `tests/bus030_logic.cpp`
+- **expect()** (7 connections) — `tests/bus030_logic.cpp`
+- **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
+- **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **9. SCC Z85C30 et SCU (Mega STE) — `Scc.cpp`, `Scu.hpp` ↔ `scc.c`, `scu_vme.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Refermés** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
+- **.reset()** (4 connections) — `src/io/Scu.hpp`
+- **.powerOnDsp()** (3 connections) — `src/core/Machine.hpp`
+- **.adcSamplesPsg()** (3 connections) — `src/core/Crossbar.hpp`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 281](Community_281.md) (2 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 15](Community_15.md) (1 shared connections)
-- [Community 137](Community_137.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 162](Community_162.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 139](Community_139.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 184](Community_184.md) (1 shared connections)
-- [Community 234](Community_234.md) (1 shared connections)
-- [Community 313](Community_313.md) (1 shared connections)
+- [Community 10](Community_10.md) (22 shared connections)
+- [Community 100](Community_100.md) (10 shared connections)
+- [Community 27](Community_27.md) (8 shared connections)
+- [Community 133](Community_133.md) (6 shared connections)
+- [Community 23](Community_23.md) (6 shared connections)
+- [Community 176](Community_176.md) (6 shared connections)
+- [Community 88](Community_88.md) (5 shared connections)
+- [Community 163](Community_163.md) (5 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 359](Community_359.md) (4 shared connections)
+- [Community 423](Community_423.md) (4 shared connections)
+- [Community 150](Community_150.md) (4 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `docs/HATARI_DIVERGENCES.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Crossbar.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/PsgAdcTap.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/Mfp.hpp`
+- `src/io/Ncr5380.hpp`
+- `src/io/Scc.hpp`
+- `src/io/Scu.hpp`
+- `tests/bus030_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (90%)
-- INFERRED: 5 (10%)
+- EXTRACTED: 102 (41%)
+- INFERRED: 148 (59%)
 - AMBIGUOUS: 0 (0%)
 
 ---

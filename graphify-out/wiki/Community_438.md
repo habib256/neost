@@ -1,10 +1,9 @@
 # Community 438
 
-> 17 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **RomProbe.hpp** (14 connections) — `src/util/RomProbe.hpp`
 - **RomProbe.cpp** (12 connections) — `src/util/RomProbe.cpp`
 - **classifyPositional()** (6 connections) — `src/util/RomProbe.cpp`
 - **looksLikeTosHeader()** (6 connections) — `src/util/RomProbe.cpp`
@@ -24,17 +23,10 @@
 
 ## Relationships
 
-- [Community 550](Community_550.md) (6 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
-- [Community 129](Community_129.md) (3 shared connections)
+- [Community 397](Community_397.md) (5 shared connections)
 - [Community 214](Community_214.md) (2 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
-- [Community 325](Community_325.md) (1 shared connections)
+- [Community 415](Community_415.md) (2 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
 
 ## Source Files
 
@@ -44,8 +36,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 45 (94%)
-- INFERRED: 3 (6%)
+- EXTRACTED: 33 (92%)
+- INFERRED: 3 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

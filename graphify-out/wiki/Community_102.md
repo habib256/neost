@@ -1,70 +1,53 @@
 # Community 102
 
-> 59 nodes
+> 45 nodes
 
 ## Key Concepts
 
-- **drawConfigWindow()** (43 connections) — `src/gui/ConfigWindow.cpp`
-- **appInit()** (23 connections) — `src/gui/AppInit.cpp`
-- **string** (18 connections)
-- **machineName()** (16 connections) — `src/core/MachineType.hpp`
-- **resolveData()** (16 connections) — `src/gui/App.cpp`
-- **main()** (14 connections) — `src/web/main_web.cpp`
-- **machineRamBytes()** (13 connections) — `src/core/MachineType.hpp`
-- **parseRamBytes()** (13 connections) — `src/core/MachineType.hpp`
-- **ramLabel()** (10 connections) — `src/core/MachineType.hpp`
-- **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
-- **tosUnsupportedMachine()** (9 connections) — `src/core/MachineType.hpp`
-- **romLoadable()** (9 connections) — `src/gui/App.cpp`
-- **parseCommandLine()** (9 connections) — `src/gui/AppInit.cpp`
-- **consumeApplyRequests()** (9 connections) — `src/gui/AppLoop.cpp`
-- **joyResolveRoles()** (9 connections) — `src/gui/JoyMap.cpp`
-- **machineSummary()** (9 connections) — `src/gui/MachineSummary.hpp`
-- **size_t** (9 connections)
-- **parseFalconCpu()** (8 connections) — `src/core/MachineType.hpp`
-- **readTosInfo()** (8 connections) — `src/core/TosChoice.cpp`
-- **romUnloadableReason()** (8 connections) — `src/gui/App.cpp`
-- **pickMachineForRom()** (8 connections) — `src/gui/ConfigWindow.cpp`
-- **tosHeaderIsEmuTos()** (7 connections) — `src/core/MachineType.hpp`
-- **archiveCacheRoot()** (7 connections) — `src/gui/App.cpp`
-- **archiveFloppies()** (7 connections) — `src/gui/App.cpp`
-- **fileExists()** (7 connections) — `src/gui/App.cpp`
-- *... and 34 more nodes in this community*
+- **FdcRig** (16 connections) — `tests/selftest_logic.cpp`
+- **BlitRig** (11 connections) — `tests/selftest_logic.cpp`
+- **SndRig** (11 connections) — `tests/selftest_logic.cpp`
+- **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
+- **Bus** (4 connections)
+- **Fdc** (4 connections)
+- **Scheduler** (4 connections)
+- **.send()** (3 connections) — `tests/selftest_logic.cpp`
+- **.run()** (3 connections) — `tests/selftest_logic.cpp`
+- **initializer_list** (3 connections)
+- **vector** (3 connections)
+- **Blitter** (3 connections)
+- **DmaSound** (3 connections)
+- **Ikbd** (3 connections)
+- **Mfp** (3 connections)
+- **YM2149** (3 connections)
+- **.drain()** (2 connections) — `tests/selftest_logic.cpp`
+- **.BlitRig()** (1 connections) — `tests/selftest_logic.cpp`
+- **.poke16()** (1 connections) — `tests/selftest_logic.cpp`
+- **.peek16()** (1 connections) — `tests/selftest_logic.cpp`
+- **.program()** (1 connections) — `tests/selftest_logic.cpp`
+- **.SndRig()** (1 connections) — `tests/selftest_logic.cpp`
+- **.setStart()** (1 connections) — `tests/selftest_logic.cpp`
+- **.setEnd()** (1 connections) — `tests/selftest_logic.cpp`
+- **.FdcRig()** (1 connections) — `tests/selftest_logic.cpp`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (52 shared connections)
-- [Community 550](Community_550.md) (22 shared connections)
-- [Community 14](Community_14.md) (17 shared connections)
-- [Community 129](Community_129.md) (16 shared connections)
-- [Community 54](Community_54.md) (15 shared connections)
-- [Community 234](Community_234.md) (9 shared connections)
-- [Community 140](Community_140.md) (8 shared connections)
-- [Community 150](Community_150.md) (7 shared connections)
-- [Community 24](Community_24.md) (6 shared connections)
-- [Community 175](Community_175.md) (5 shared connections)
-- [Community 40](Community_40.md) (5 shared connections)
-- [Community 91](Community_91.md) (5 shared connections)
+- [Community 415](Community_415.md) (13 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
+- [Community 329](Community_329.md) (1 shared connections)
+- [Community 104](Community_104.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/MachineType.hpp`
-- `src/core/TosChoice.cpp`
-- `src/gui/App.cpp`
-- `src/gui/AppConfig.hpp`
-- `src/gui/AppInit.cpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/ConfigWindow.cpp`
-- `src/gui/DockLayout.cpp`
-- `src/gui/HeatMapHarness.cpp`
-- `src/gui/JoyMap.cpp`
-- `src/gui/MachineSummary.hpp`
-- `src/web/main_web.cpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 164 (51%)
-- INFERRED: 156 (49%)
+- EXTRACTED: 70 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

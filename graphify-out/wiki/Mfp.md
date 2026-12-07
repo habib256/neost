@@ -46,8 +46,8 @@
 - .scheduleTimerAt() `EXTRACTED`
 - .storeStoppedCounter() `EXTRACTED`
 - .updatePulseGate() `EXTRACTED`
-- .colorMonitor() `EXTRACTED`
 - .timerCtrl() `EXTRACTED`
+- .colorMonitor() `EXTRACTED`
 - .readTimerData() `EXTRACTED`
 - .timerA_setLineInput() `EXTRACTED`
 - .updateIrq() `EXTRACTED`

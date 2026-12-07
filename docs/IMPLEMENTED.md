@@ -1080,9 +1080,21 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   `system/neost/` ; machine automatique (redémarrage sur le matériel qu'un programme lit sans
   gestionnaire) ; copies privées des disquettes, `.m3u`, disquettes sœurs, R3 ; chargement
   accéléré moteur allumé ; autorun des disquettes non amorçables ; programmes sur C: ;
-  états autonomes complétés à une borne ; souris au stick droit ; options v2. Shaders slang
+  états autonomes complétés à une borne ; souris au stick droit ; options v2. Disquette
+  de sauvegarde FAT12 par jeu, 11,025 à 96 kHz, filtres de sortie et activation indépendante
+  des entrées hôte. Légendes et temporisations du clavier virtuel, pixels carrés et 4:3 fixe. Shaders slang
   dans `packaging/libretro/shaders/`. Bancs `tools/run_libretro.py`, `tools/check_slang.py`
   (CI « Cœur libretro »). Détail et limites → `docs/LIBRETRO.md`, « Où en est le cœur ».
+- **Options matérielles libretro** (2026-12-07) : cartouche installée ou dans une M3U
+  avec des disquettes, MC68881 du Mega STE et banques ST de 256, 2 176 et 2 560 Kio.
+- **Lecteurs libretro** (2026-12-07) : simple ou double face indépendamment sur A et B,
+  protection en écriture par lecteur ou par disquette dans une liste M3U.
+- **Redémarrages libretro** (2026-12-07) : actions à chaud et à froid pour les deux
+  manettes, récupération facultative sur arrêt fatal du CPU, avec délai sérialisé,
+  tentative unique ou répétée et adresse d'arrêt à l'écran.
+- **Cadrage libretro** (2026-12-07) : doublement entier en basse et moyenne
+  résolution ST, recadrages fixes 240/270 lignes, marge des bordures avec ouverture
+  adaptative à l'overscan.
 - **Oracle différentiel NeoST↔Hatari** (`tools/drive_oracle.py`) : le même script
   d'entrées rejoué des deux côtés, images comparées, décalage de boot mesuré en deux
   passes. Repose sur `tools/hatari_neost_oracle.patch` (script joystick daté par VBL +
