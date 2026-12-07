@@ -1,61 +1,51 @@
 # Community 137
 
-> 42 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **test_timing_oracle.py** (23 connections) — `tools/test_timing_oracle.py`
-- **TimingComparison** (16 connections) — `tools/test_timing_oracle.py`
-- **MegaSteTransferChecks** (11 connections) — `tools/test_timing_oracle.py`
-- **build()** (10 connections) — `tools/make_timing_probe.py`
-- **compare()** (9 connections) — `tools/run_timing_oracle.py`
-- **.check()** (8 connections) — `tools/test_timing_oracle.py`
-- **check_output()** (7 connections) — `tools/run_mfp_iack_probe.py`
-- **fdc_fixture()** (5 connections) — `tools/test_timing_oracle.py`
-- **HardwareProbeProtocol** (4 connections) — `tools/test_timing_oracle.py`
-- **.valid()** (4 connections) — `tools/test_timing_oracle.py`
-- **.validate()** (4 connections) — `tools/test_timing_oracle.py`
-- **.test_trace_requires_clock_samples_and_single_arming()** (4 connections) — `tools/test_timing_oracle.py`
-- **.test_transfer_trace_integrity()** (4 connections) — `tools/test_timing_oracle.py`
-- **.test_extra_or_early_irq_never_filtered()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_lower_bounds_keep_blitter_at_bus_frequency()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_missing_sample_rejected()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_one_impossible_completion_or_irq_rejected()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_fdc_write_preserves_cpu_stall_independently_of_disk_cadence()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_transfer_mutations_and_strict_blitter()** (3 connections) — `tools/test_timing_oracle.py`
-- **byte()** (2 connections) — `tools/make_timing_probe.py`
-- **w()** (2 connections) — `tools/make_timing_probe.py`
-- **.test_completion_requires_all_counts_and_single_record()** (2 connections) — `tools/test_timing_oracle.py`
-- **.test_halt_cannot_pass_with_old_completion_record()** (2 connections) — `tools/test_timing_oracle.py`
-- **.test_unsupported_machine_must_really_execute_skip_path()** (2 connections) — `tools/test_timing_oracle.py`
-- **.test_irq_while_busy_rejected_even_with_valid_counts_and_durations()** (2 connections) — `tools/test_timing_oracle.py`
-- *... and 17 more nodes in this community*
+- **case_drive_overlay()** (12 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_a_disconnect()** (8 connections) — `tools/run_libretro.py`
+- **_floppy_io_prg()** (8 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_heads()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_selective_protection()** (7 connections) — `tools/run_libretro.py`
+- **case_video_formats()** (7 connections) — `tools/run_libretro.py`
+- **case_personal_save_floppy()** (5 connections) — `tools/run_libretro.py`
+- **_floppy_probe_result()** (5 connections) — `tools/run_libretro.py`
+- **_env()** (4 connections) — `tools/run_libretro.py`
+- **badge()** (2 connections) — `tools/run_libretro.py`
+- **_env()** (2 connections) — `tools/run_libretro.py`
+- **pixels()** (2 connections) — `tools/run_libretro.py`
+- **color()** (1 connections) — `tools/run_libretro.py`
+- **frames()** (1 connections) — `tools/run_libretro.py`
+- **_video()** (1 connections) — `tools/run_libretro.py`
+- **Super, puis XBIOS 8 (lecture) ou 9 (écriture), piste 79, secteur 9. D0 est…** (1 connections) — `tools/run_libretro.py`
+- **Un SF354 ignore la seconde face, indépendamment de la géométrie du média.** (1 connections) — `tools/run_libretro.py`
+- **Une M3U débranche A. Disc Control pilote B et la reprise conserve le tiroir.** (1 connections) — `tools/run_libretro.py`
+- **La languette déclarée suit le média après échange et reprise de l'état.** (1 connections) — `tools/run_libretro.py`
+- **Une disquette de sauvegarde formatée et persistante, isolée par contenu.** (1 connections) — `tools/run_libretro.py`
+- **Les témoins vidéo suivent un accès réel et le tiroir, sans interface LED.** (1 connections) — `tools/run_libretro.py`
+- **Frontends 16 bits : pixels, pas de ligne et clavier virtuel, y compris sans…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 226](Community_226.md) (14 shared connections)
-- [Community 350](Community_350.md) (5 shared connections)
-- [Community 204](Community_204.md) (3 shared connections)
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 333](Community_333.md) (2 shared connections)
-- [Community 244](Community_244.md) (1 shared connections)
-- [Community 471](Community_471.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 169](Community_169.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 611](Community_611.md) (1 shared connections)
+- [Community 81](Community_81.md) (8 shared connections)
+- [Community 69](Community_69.md) (5 shared connections)
+- [Community 8](Community_8.md) (4 shared connections)
+- [Community 247](Community_247.md) (4 shared connections)
+- [Community 80](Community_80.md) (2 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_timing_probe.py`
-- `tools/run_mfp_iack_probe.py`
-- `tools/run_timing_oracle.py`
-- `tools/test_timing_oracle.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 99 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 51 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

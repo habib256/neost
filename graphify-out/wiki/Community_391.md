@@ -1,6 +1,6 @@
 # Community 391
 
-> 82 nodes
+> 81 nodes
 
 ## Key Concepts
 
@@ -25,24 +25,24 @@
 - **.burstEnabled()** (6 connections) — `extern/moira/Moira/Cache/Cache.h`
 - **.burstEnabled()** (6 connections) — `extern/moira/Moira/Cache/Cache.h`
 - **.first()** (6 connections) — `extern/moira/Moira/Cache/Cache.h`
-- **Moira::jumpToVector()** (6 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **Moira::readRteFrame68010()** (6 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
 - **.externallyInhibited()** (5 connections) — `extern/moira/Moira/Cache/Cache.h`
 - **.fetch()** (5 connections) — `extern/moira/Moira/Cache/Cache.h`
-- *... and 57 more nodes in this community*
+- **.longword()** (5 connections) — `extern/moira/Moira/Cache/Cache.h`
+- *... and 56 more nodes in this community*
 
 ## Relationships
 
 - [Community 2](Community_2.md) (32 shared connections)
-- [Community 16](Community_16.md) (8 shared connections)
-- [Community 112](Community_112.md) (8 shared connections)
-- [Community 166](Community_166.md) (7 shared connections)
-- [Community 270](Community_270.md) (6 shared connections)
-- [Community 370](Community_370.md) (5 shared connections)
-- [Community 23](Community_23.md) (5 shared connections)
-- [Community 284](Community_284.md) (4 shared connections)
+- [Community 16](Community_16.md) (14 shared connections)
+- [Community 166](Community_166.md) (6 shared connections)
+- [Community 112](Community_112.md) (4 shared connections)
+- [Community 23](Community_23.md) (4 shared connections)
+- [Community 270](Community_270.md) (4 shared connections)
+- [Community 370](Community_370.md) (3 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
 - [Community 63](Community_63.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
 - [Community 402](Community_402.md) (1 shared connections)
 - [Community 58](Community_58.md) (1 shared connections)
 
@@ -59,8 +59,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 163 (67%)
-- INFERRED: 81 (33%)
+- EXTRACTED: 162 (68%)
+- INFERRED: 77 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

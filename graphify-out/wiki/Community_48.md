@@ -1,71 +1,64 @@
 # Community 48
 
-> 57 nodes
+> 46 nodes
 
 ## Key Concepts
 
-- **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
-- **InputCallbacks.cpp** (21 connections) — `src/gui/InputCallbacks.cpp`
-- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
-- **.switchKioskMode()** (18 connections) — `src/gui/App.hpp`
-- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
-- **.keyEvent()** (16 connections) — `src/core/Machine.hpp`
-- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
-- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
-- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
-- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
-- **.attached()** (11 connections) — `src/io/CartridgeKey.hpp`
-- **.enabled()** (11 connections) — `src/io/Ne2000.hpp`
-- **.etherApply()** (10 connections) — `src/gui/App.hpp`
-- **.natApply()** (10 connections) — `src/gui/App.hpp`
-- **applyHostRequests()** (10 connections) — `src/gui/AppLoop.cpp`
-- **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
-- **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
-- **.enableEtherNec()** (8 connections) — `src/core/Machine.hpp`
-- **.enableNetUsbee()** (8 connections) — `src/core/Machine.hpp`
-- **.netUsbeeEnabled()** (8 connections) — `src/core/Machine.hpp`
-- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
-- **.reset()** (8 connections) — `src/util/DesktopPointer.hpp`
-- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **App::toggleFullscreen()** (7 connections) — `src/gui/App.cpp`
-- *... and 32 more nodes in this community*
+- **Rewind** (29 connections) — `src/core/Rewind.hpp`
+- **.onFrame()** (16 connections) — `src/core/Rewind.hpp`
+- **.stepBack()** (16 connections) — `src/core/Rewind.hpp`
+- **.blocker()** (15 connections) — `src/core/Rewind.hpp`
+- **testMediaState()** (12 connections) — `tests/libretro_frontier_logic.cpp`
+- **Rewind.cpp** (11 connections) — `src/core/Rewind.cpp`
+- **Snap** (7 connections) — `src/core/Rewind.hpp`
+- **.active()** (7 connections) — `src/io/GemdosHd.hpp`
+- **.count()** (7 connections) — `src/core/Rewind.hpp`
+- **.setBudget()** (5 connections) — `src/core/Rewind.hpp`
+- **.acsiActive()** (4 connections) — `src/io/Fdc.hpp`
+- **.lastLoadReset()** (4 connections) — `src/core/Machine.hpp`
+- **Rewind::bytes()** (4 connections) — `src/core/Rewind.cpp`
+- **readFile()** (4 connections) — `tests/libretro_frontier_logic.cpp`
+- **writeFile()** (4 connections) — `tests/libretro_frontier_logic.cpp`
+- **.trim()** (3 connections) — `src/core/Rewind.hpp`
+- **.stxWrites()** (3 connections) — `src/io/Fdc.hpp`
+- **.setInterval()** (3 connections) — `src/core/Rewind.hpp`
+- **makeImage()** (3 connections) — `tests/libretro_frontier_logic.cpp`
+- **size_t** (3 connections)
+- **vector** (3 connections)
+- **Machine** (3 connections)
+- **.mediaGeneration()** (2 connections) — `src/io/Fdc.hpp`
+- **.stxCommandActive()** (2 connections) — `src/io/Fdc.hpp`
+- **Rewind::clear()** (2 connections) — `src/core/Rewind.cpp`
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (29 shared connections)
-- [Community 550](Community_550.md) (21 shared connections)
-- [Community 10](Community_10.md) (16 shared connections)
-- [Community 93](Community_93.md) (12 shared connections)
-- [Community 172](Community_172.md) (9 shared connections)
-- [Community 40](Community_40.md) (8 shared connections)
-- [Community 41](Community_41.md) (8 shared connections)
-- [Community 101](Community_101.md) (8 shared connections)
-- [Community 89](Community_89.md) (8 shared connections)
-- [Community 1](Community_1.md) (7 shared connections)
-- [Community 45](Community_45.md) (7 shared connections)
-- [Community 587](Community_587.md) (5 shared connections)
+- [Community 41](Community_41.md) (13 shared connections)
+- [Community 214](Community_214.md) (11 shared connections)
+- [Community 10](Community_10.md) (9 shared connections)
+- [Community 359](Community_359.md) (7 shared connections)
+- [Community 172](Community_172.md) (5 shared connections)
+- [Community 189](Community_189.md) (4 shared connections)
+- [Community 12](Community_12.md) (4 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 115](Community_115.md) (1 shared connections)
 
 ## Source Files
 
-- `DEV.md`
-- `src/core/Bus.hpp`
 - `src/core/Machine.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/InputCallbacks.cpp`
-- `src/gui/KeyboardWindow.cpp`
-- `src/headless/main_headless.cpp`
-- `src/io/CartridgeKey.hpp`
-- `src/io/Isp1160.hpp`
-- `src/io/Ne2000.hpp`
-- `src/util/DesktopPointer.hpp`
+- `src/core/Rewind.cpp`
+- `src/core/Rewind.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/GemdosHd.hpp`
+- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 124 (39%)
-- INFERRED: 192 (61%)
+- EXTRACTED: 75 (57%)
+- INFERRED: 57 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

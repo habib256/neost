@@ -1,6 +1,6 @@
 # Community 362
 
-> 28 nodes
+> 29 nodes
 
 ## Key Concepts
 
@@ -11,6 +11,7 @@
 - **.lookup()** (8 connections) — `src/core/Symbols.hpp`
 - **.loadTosProgram()** (7 connections) — `src/core/Symbols.hpp`
 - **sstream** (7 connections)
+- **.count()** (6 connections) — `src/core/Symbols.hpp`
 - **string** (6 connections)
 - **Sym** (5 connections) — `src/core/Symbols.hpp`
 - **.loadSymText()** (5 connections) — `src/core/Symbols.hpp`
@@ -28,23 +29,22 @@
 - **unordered_map** (1 connections)
 - **string** (1 connections)
 - **addressMask_** (1 connections) — `src/core/Symbols.hpp`
-- **byName_** (1 connections) — `src/core/Symbols.hpp`
-- *... and 3 more nodes in this community*
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 121](Community_121.md) (5 shared connections)
+- [Community 121](Community_121.md) (6 shared connections)
+- [Community 44](Community_44.md) (5 shared connections)
 - [Community 550](Community_550.md) (4 shared connections)
-- [Community 44](Community_44.md) (4 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 101](Community_101.md) (3 shared connections)
-- [Community 359](Community_359.md) (3 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 41](Community_41.md) (4 shared connections)
+- [Community 359](Community_359.md) (4 shared connections)
 - [Community 221](Community_221.md) (2 shared connections)
+- [Community 540](Community_540.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
-- [Community 165](Community_165.md) (1 shared connections)
-- [Community 413](Community_413.md) (1 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
+- [Community 124](Community_124.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
+- [Community 235](Community_235.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 64 (77%)
-- INFERRED: 19 (23%)
+- EXTRACTED: 64 (73%)
+- INFERRED: 24 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

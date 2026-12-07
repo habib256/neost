@@ -1,63 +1,58 @@
 # Community 36
 
-> 32 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **string** (29 connections)
-- **Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06)** (12 connections) — `CHANGELOG.md`
-- **.atariNames()** (10 connections) — `src/io/GemdosHd.hpp`
-- **determineMaxPartitions()** (9 connections) — `src/io/GemdosHd.cpp`
-- **.matchHostDirEntry()** (8 connections) — `src/io/GemdosHd.hpp`
-- **.addPathComponent()** (7 connections) — `src/io/GemdosHd.hpp`
-- **stat** (7 connections) — `src/libretro/libretro.h`
-- **.setExtraAttr()** (6 connections) — `src/io/GemdosHd.hpp`
-- **makeAbsoluteName()** (6 connections) — `src/io/GemdosHd.cpp`
-- **physicalCanon()** (6 connections) — `src/io/GemdosHd.cpp`
-- **.extraAttrOf()** (5 connections) — `src/io/GemdosHd.hpp`
-- **dirExists()** (5 connections) — `src/io/GemdosHd.cpp`
-- **hostDriveFolderExists()** (5 connections) — `src/io/GemdosHd.cpp`
-- **.renameHostEntry()** (4 connections) — `src/io/GemdosHd.hpp`
-- **cleanFileName()** (4 connections) — `src/io/GemdosHd.cpp`
-- **convertAttribute()** (4 connections) — `src/io/GemdosHd.cpp`
-- **hostFileReadOnly()** (4 connections) — `src/io/GemdosHd.cpp`
-- **closedir** (4 connections) — `src/libretro/libretro.h`
-- **opendir** (4 connections) — `src/libretro/libretro.h`
-- **readdir** (4 connections) — `src/libretro/libretro.h`
-- **A39 — le disque dur GEMDOS passe son premier audit, et reçoit son premier test (2026-08-28)** (4 connections) — `CHANGELOG.md`
-- **Retours 0.5.2 : HD GEMDOS sous Windows, disquette livrée (2026-08-16)** (4 connections) — `CHANGELOG.md`
-- **.addRemainingPath()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.markDeleted()** (3 connections) — `src/io/GemdosHd.hpp`
-- **clip_to_83()** (3 connections) — `src/io/GemdosHd.cpp`
-- *... and 7 more nodes in this community*
+- **run_falcon_demos.py** (32 connections) — `tools/run_falcon_demos.py`
+- **import_atari_legend.py** (16 connections) — `tools/import_atari_legend.py`
+- **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
+- **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
+- **import_demozoo.py** (10 connections) — `tools/import_demozoo.py`
+- **case_fread_all()** (8 connections) — `tools/run_falcon_demos.py`
+- **main()** (7 connections) — `tools/import_atari_legend.py`
+- **case_auto_desktop()** (7 connections) — `tools/run_falcon_demos.py`
+- **case_relative_open()** (7 connections) — `tools/run_falcon_demos.py`
+- **run()** (7 connections) — `tools/run_falcon_demos.py`
+- **csv** (7 connections)
+- **gzip** (6 connections)
+- **make_catalogue()** (5 connections) — `tools/import_atari_legend.py`
+- **read_export()** (5 connections) — `tools/import_atari_legend.py`
+- **falcon_nvram_hex()** (5 connections) — `tools/run_falcon_demos.py`
+- **frame_hash()** (5 connections) — `tools/run_falcon_demos.py`
+- **run_title()** (5 connections) — `tools/run_falcon_demos.py`
+- **recognise()** (4 connections) — `tools/import_atari_legend.py`
+- **main()** (4 connections) — `tools/import_demozoo.py`
+- **read_export()** (4 connections) — `tools/import_demozoo.py`
+- **dominant_share()** (4 connections) — `tools/run_falcon_demos.py`
+- **fread_all_program()** (4 connections) — `tools/run_falcon_demos.py`
+- **main()** (4 connections) — `tools/run_falcon_demos.py`
+- **game_label()** (3 connections) — `tools/import_atari_legend.py`
+- **label()** (3 connections) — `tools/import_atari_legend.py`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 118](Community_118.md) (24 shared connections)
-- [Community 17](Community_17.md) (10 shared connections)
-- [Community 466](Community_466.md) (5 shared connections)
-- [Community 230](Community_230.md) (4 shared connections)
-- [Community 211](Community_211.md) (4 shared connections)
-- [Community 130](Community_130.md) (4 shared connections)
-- [Community 482](Community_482.md) (3 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 281](Community_281.md) (2 shared connections)
-- [Community 42](Community_42.md) (2 shared connections)
-- [Community 189](Community_189.md) (2 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
+- [Community 471](Community_471.md) (15 shared connections)
+- [Community 226](Community_226.md) (11 shared connections)
+- [Community 20](Community_20.md) (9 shared connections)
+- [Community 207](Community_207.md) (6 shared connections)
+- [Community 69](Community_69.md) (6 shared connections)
+- [Community 169](Community_169.md) (3 shared connections)
+- [Community 8](Community_8.md) (2 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
-- `src/io/Ncr5380.hpp`
-- `src/libretro/libretro.h`
+- `tools/import_atari_legend.py`
+- `tools/import_demozoo.py`
+- `tools/run_falcon_demos.py`
 
 ## Audit Trail
 
-- EXTRACTED: 81 (65%)
-- INFERRED: 43 (35%)
+- EXTRACTED: 132 (96%)
+- INFERRED: 5 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

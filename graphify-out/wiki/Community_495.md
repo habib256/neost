@@ -1,28 +1,34 @@
 # Community 495
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **MediaAction** (6 connections) — `src/libretro/Osk.hpp`
-- **Next** (1 connections) — `src/libretro/Osk.hpp`
-- **Previous** (1 connections) — `src/libretro/Osk.hpp`
-- **ToggleDrive** (1 connections) — `src/libretro/Osk.hpp`
-- **ToggleTray** (1 connections) — `src/libretro/Osk.hpp`
+- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
+- **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
+- **.reset()** (6 connections) — `src/io/Fpu.hpp`
+- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
+- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
+- **Machine** (2 connections)
+- **unique_ptr** (1 connections)
 
 ## Relationships
 
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 111](Community_111.md) (4 shared connections)
+- [Community 359](Community_359.md) (4 shared connections)
+- [Community 44](Community_44.md) (3 shared connections)
+- [Community 180](Community_180.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/Osk.hpp`
+- `src/io/Fpu.hpp`
+- `tests/cpu_glue_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (73%)
+- INFERRED: 6 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

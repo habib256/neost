@@ -1,27 +1,28 @@
 # Community 588
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **case_mouse_source_tuning()** (5 connections) — `tools/run_libretro.py`
-- **move()** (3 connections) — `tools/run_libretro.py`
-- **cursor()** (2 connections) — `tools/run_libretro.py`
-- **Mesure le mouvement reçu par GEM sur les deux manettes et la souris hôte.** (1 connections) — `tools/run_libretro.py`
+- **Pending** (6 connections) — `src/audio/MidiOutHost.hpp`
+- **time_point** (2 connections)
+- **b** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **len** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **msg** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **when** (1 connections) — `src/audio/MidiOutHost.hpp`
 
 ## Relationships
 
-- [Community 247](Community_247.md) (2 shared connections)
-- [Community 73](Community_73.md) (1 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (86%)
-- INFERRED: 1 (14%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

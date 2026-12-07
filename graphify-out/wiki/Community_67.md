@@ -1,66 +1,67 @@
 # Community 67
 
-> 36 nodes
+> 42 nodes
 
 ## Key Concepts
 
-- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
-- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
-- **.setSecondCycles()** (12 connections) — `src/io/Rtc.hpp`
-- **.write8()** (11 connections) — `src/io/Rtc.hpp`
-- **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
-- **.serialize()** (10 connections) — `src/io/Rtc.hpp`
-- **.setClock()** (10 connections) — `src/io/Rtc.hpp`
-- **testRtcSecond()** (8 connections) — `tests/selftest_logic.cpp`
-- **.read8()** (7 connections) — `src/io/Rtc.hpp`
-- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
-- **rtc_elapsed_differential_logic.cpp** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
-- **.RtcPhaseRig()** (4 connections) — `tests/rtc_long_phase_logic.cpp`
-- **rtc_bank_logic.cpp** (4 connections) — `tests/rtc_bank_logic.cpp`
-- **rtc_timer_logic.cpp** (4 connections) — `tests/rtc_timer_logic.cpp`
-- **.rdRtc()** (3 connections) — `src/core/Bus.hpp`
-- **.wrRtc()** (3 connections) — `src/core/Bus.hpp`
-- **.tickOneSecond()** (3 connections) — `src/io/Rtc.hpp`
-- **address()** (3 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_bank_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- *... and 11 more nodes in this community*
+- **.write8()** (39 connections) — `src/io/Scc.hpp`
+- **.onSerialEvent()** (28 connections) — `src/io/Scc.hpp`
+- **testSccSerial()** (19 connections) — `tests/scc_serial_logic.cpp`
+- **.receiveByte()** (18 connections) — `src/io/Scc.hpp`
+- **testSccAutoEcho()** (17 connections) — `tests/scc_auto_echo_logic.cpp`
+- **.setLoopback()** (15 connections) — `src/io/Scc.hpp`
+- **testSccRxParity()** (15 connections) — `tests/scc_rx_parity_logic.cpp`
+- **testSccExtStatus()** (14 connections) — `tests/scc_ext_status_logic.cpp`
+- **.serialize()** (13 connections) — `src/io/Scc.hpp`
+- **.sdlcMode()** (12 connections) — `src/io/Scc.hpp`
+- **.setScheduler()** (12 connections) — `src/io/Scc.hpp`
+- **Rig** (11 connections) — `tests/scc_serial_logic.cpp`
+- **.deliverByte()** (11 connections) — `src/io/Scc.hpp`
+- **testSccBreakStatus()** (10 connections) — `tests/scc_break_status_logic.cpp`
+- **testSccEomReset()** (10 connections) — `tests/scc_eom_reset_logic.cpp`
+- **.setSerialSink()** (9 connections) — `src/io/Scc.hpp`
+- **.irqActive()** (8 connections) — `src/io/Scc.hpp`
+- **testSccStatusModes()** (7 connections) — `tests/scc_status_modes_logic.cpp`
+- **.serialWriteByte()** (6 connections) — `src/io/Scc.hpp`
+- **.Rig()** (6 connections) — `tests/scc_serial_logic.cpp`
+- **.Rig()** (4 connections) — `tests/selftest_scc.cpp`
+- **.rr()** (4 connections) — `tests/scc_serial_logic.cpp`
+- **.wr()** (4 connections) — `tests/scc_serial_logic.cpp`
+- **scc_status_modes_logic.cpp** (4 connections) — `tests/scc_status_modes_logic.cpp`
+- **dmaRequestSink_** (4 connections) — `src/io/Scc.hpp`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 52](Community_52.md) (27 shared connections)
-- [Community 359](Community_359.md) (13 shared connections)
-- [Community 176](Community_176.md) (9 shared connections)
-- [Community 44](Community_44.md) (9 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 402](Community_402.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 165](Community_165.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 445](Community_445.md) (1 shared connections)
-- [Community 691](Community_691.md) (1 shared connections)
+- [Community 212](Community_212.md) (58 shared connections)
+- [Community 44](Community_44.md) (20 shared connections)
+- [Community 4](Community_4.md) (17 shared connections)
+- [Community 359](Community_359.md) (15 shared connections)
+- [Community 46](Community_46.md) (10 shared connections)
+- [Community 234](Community_234.md) (5 shared connections)
+- [Community 228](Community_228.md) (5 shared connections)
+- [Community 281](Community_281.md) (5 shared connections)
+- [Community 275](Community_275.md) (4 shared connections)
+- [Community 242](Community_242.md) (4 shared connections)
+- [Community 224](Community_224.md) (4 shared connections)
+- [Community 406](Community_406.md) (4 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/io/Rtc.hpp`
-- `tests/rtc_bank_logic.cpp`
-- `tests/rtc_elapsed_differential_logic.cpp`
-- `tests/rtc_long_elapsed_logic.cpp`
-- `tests/rtc_long_phase_logic.cpp`
-- `tests/rtc_timer_logic.cpp`
-- `tests/rtc_write_only_logic.cpp`
-- `tests/selftest_logic.cpp`
+- `src/io/Scc.hpp`
+- `tests/scc_auto_echo_logic.cpp`
+- `tests/scc_break_status_logic.cpp`
+- `tests/scc_eom_reset_logic.cpp`
+- `tests/scc_ext_status_logic.cpp`
+- `tests/scc_rx_parity_logic.cpp`
+- `tests/scc_serial_logic.cpp`
+- `tests/scc_status_modes_logic.cpp`
+- `tests/selftest_scc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 69 (53%)
-- INFERRED: 62 (47%)
+- EXTRACTED: 76 (30%)
+- INFERRED: 176 (70%)
 - AMBIGUOUS: 0 (0%)
 
 ---

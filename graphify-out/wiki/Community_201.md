@@ -1,55 +1,38 @@
 # Community 201
 
-> 33 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **heatmap_logic.cpp** (20 connections) — `tests/heatmap_logic.cpp`
-- **testHuntFixes()** (14 connections) — `tests/heatmap_logic.cpp`
-- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
-- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
-- **testCpuProgram()** (9 connections) — `tests/heatmap_logic.cpp`
-- **lit()** (8 connections) — `tests/heatmap_logic.cpp`
-- **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
-- **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
-- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
-- **testHeatMap()** (5 connections) — `tests/heatmap_logic.cpp`
-- **bootRom()** (4 connections) — `tests/heatmap_logic.cpp`
-- **check()** (4 connections) — `tests/heatmap_logic.cpp`
-- **program()** (3 connections) — `tests/heatmap_logic.cpp`
-- **vector** (3 connections)
-- **R** (3 connections) — `tests/heatmap_logic.cpp`
-- **.w()** (2 connections) — `tests/heatmap_logic.cpp`
-- **.l()** (2 connections) — `tests/heatmap_logic.cpp`
-- **.patchLong()** (2 connections) — `tests/heatmap_logic.cpp`
-- **size_t** (2 connections)
-- **unique_ptr** (2 connections)
-- **HeatMap** (2 connections)
-- **Kind** (2 connections)
-- **Machine** (2 connections)
-- **.Asm()** (1 connections) — `tests/heatmap_logic.cpp`
-- **.here()** (1 connections) — `tests/heatmap_logic.cpp`
-- *... and 8 more nodes in this community*
+- **impl_** (16 connections) — `src/core/EmuFiber.hpp`
+- **condition_variable** (1 connections)
+- **mutex** (1 connections)
+- **size_t** (1 connections)
+- **pthread_t** (1 connections)
+- **cv** (1 connections) — `src/core/EmuFiber.cpp`
+- **fiber** (1 connections) — `src/core/EmuFiber.cpp`
+- **fiberTurn** (1 connections) — `src/core/EmuFiber.cpp`
+- **host** (1 connections) — `src/core/EmuFiber.cpp`
+- **m** (1 connections) — `src/core/EmuFiber.cpp`
+- **map** (1 connections) — `src/core/EmuFiber.cpp`
+- **mapBytes** (1 connections) — `src/core/EmuFiber.cpp`
+- **quit** (1 connections) — `src/core/EmuFiber.cpp`
+- **thread** (1 connections) — `src/core/EmuFiber.cpp`
+- **ucontext_t** (1 connections)
 
 ## Relationships
 
-- [Community 221](Community_221.md) (13 shared connections)
-- [Community 141](Community_141.md) (3 shared connections)
-- [Community 359](Community_359.md) (3 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 413](Community_413.md) (2 shared connections)
-- [Community 468](Community_468.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 59](Community_59.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/heatmap_logic.cpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 67 (81%)
-- INFERRED: 16 (19%)
+- EXTRACTED: 16 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,29 +1,25 @@
 # Community 636
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
-- **3.1 GLUE, MMU, Shifter — vidéo et bus** (1 connections) — `TODO.md`
-- **3.2 MFP 68901** (1 connections) — `TODO.md`
-- **3.3 Blitter** (1 connections) — `TODO.md`
-- **3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI** (1 connections) — `TODO.md`
-- **3.7 Mega STE — SCC Z85C30, RTC RP5C15, cache** (1 connections) — `TODO.md`
-- **3.8 TOS, GEMDOS, cartouche** (1 connections) — `TODO.md`
+- **.connect()** (5 connections) — `src/io/TtRtc.hpp`
+- **Mfp** (1 connections)
+- **Rtc** (1 connections)
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 241](Community_241.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
+- [Community 124](Community_124.md) (2 shared connections)
 
 ## Source Files
 
-- `TODO.md`
+- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

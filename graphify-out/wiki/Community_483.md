@@ -1,41 +1,36 @@
 # Community 483
 
-> 13 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **ConfigPath.cpp** (10 connections) — `src/util/ConfigPath.cpp`
-- **Probe** (9 connections) — `src/util/ConfigPath.hpp`
-- **resolve()** (6 connections) — `src/util/ConfigPath.cpp`
-- **userConfigDir()** (5 connections) — `src/util/ConfigPath.cpp`
-- **profilesDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
-- **string** (4 connections)
-- **insideAppBundle()** (3 connections) — `src/util/ConfigPath.cpp`
-- **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
-- **function** (1 connections)
+- **drawCrtControls()** (8 connections) — `src/gui/CrtUi.cpp`
+- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
+- **drawCrtSettings()** (4 connections) — `src/gui/CrtUi.cpp`
+- **.lastError()** (3 connections) — `src/gui/CrtEffectStack.h`
+- **string** (2 connections)
+- **App** (2 connections)
 - **string** (1 connections)
-- **dirWritable** (1 connections) — `src/util/ConfigPath.hpp`
-- **env** (1 connections) — `src/util/ConfigPath.hpp`
-- **exists** (1 connections) — `src/util/ConfigPath.hpp`
 
 ## Relationships
 
+- [Community 43](Community_43.md) (3 shared connections)
 - [Community 550](Community_550.md) (3 shared connections)
-- [Community 75](Community_75.md) (3 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 413](Community_413.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 299](Community_299.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
+- [Community 314](Community_314.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/ConfigPath.cpp`
-- `src/util/ConfigPath.hpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/CrtUi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 12 (67%)
+- INFERRED: 6 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

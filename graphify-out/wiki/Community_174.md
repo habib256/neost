@@ -1,6 +1,6 @@
 # Community 174
 
-> 38 nodes
+> 37 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **report()** (19 connections) — `src/core/DebugReport.cpp`
 - **Out** (18 connections) — `src/core/DebugReport.cpp`
 - **Machine** (17 connections)
-- **videlView()** (11 connections) — `src/core/DebugReport.cpp`
 - **ideView()** (10 connections) — `src/core/DebugReport.cpp`
 - **mmuView()** (10 connections) — `src/core/DebugReport.cpp`
 - **rtcView()** (10 connections) — `src/core/DebugReport.cpp`
@@ -29,22 +28,23 @@
 - **falconModeText()** (3 connections) — `src/core/DebugReport.cpp`
 - **nvramChecksumOk()** (3 connections) — `src/core/DebugReport.cpp`
 - **nvramFixChecksum()** (3 connections) — `src/core/DebugReport.cpp`
-- *... and 13 more nodes in this community*
+- **onOff()** (3 connections) — `src/core/DebugReport.cpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 172](Community_172.md) (12 shared connections)
+- [Community 27](Community_27.md) (6 shared connections)
+- [Community 115](Community_115.md) (5 shared connections)
 - [Community 85](Community_85.md) (5 shared connections)
-- [Community 212](Community_212.md) (5 shared connections)
-- [Community 27](Community_27.md) (5 shared connections)
+- [Community 214](Community_214.md) (5 shared connections)
 - [Community 133](Community_133.md) (4 shared connections)
 - [Community 32](Community_32.md) (4 shared connections)
-- [Community 93](Community_93.md) (4 shared connections)
-- [Community 155](Community_155.md) (3 shared connections)
+- [Community 155](Community_155.md) (4 shared connections)
+- [Community 212](Community_212.md) (4 shared connections)
+- [Community 52](Community_52.md) (4 shared connections)
+- [Community 41](Community_41.md) (3 shared connections)
 - [Community 550](Community_550.md) (3 shared connections)
 - [Community 6](Community_6.md) (2 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 357](Community_357.md) (2 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 116 (73%)
-- INFERRED: 42 (27%)
+- EXTRACTED: 116 (77%)
+- INFERRED: 35 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

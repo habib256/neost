@@ -1,18 +1,16 @@
 # Community 241
 
-> 26 nodes
+> 24 nodes
 
 ## Key Concepts
 
 - **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
 - **Écarts voulus — socle, bus, FDC (ne pas réaligner)** (11 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.resetFalconIo()** (10 connections) — `src/core/Bus.hpp`
 - **.fdcToBusChained()** (7 connections) — `src/io/Fdc.hpp`
 - **.fdcToBusCycles()** (7 connections) — `src/io/Fdc.hpp`
 - **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
 - **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
 - **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
 - **3.4 Son — YM2149, DMA STE, Microwire** (5 connections) — `TODO.md`
 - **.rdFalconNvram()** (4 connections) — `src/core/Bus.hpp`
 - **.setFalconWiring()** (4 connections) — `src/io/Mfp.hpp`
@@ -29,22 +27,22 @@
 - **last_** (1 connections) — `src/core/PsgAdcTap.hpp`
 - **primed_** (1 connections) — `src/core/PsgAdcTap.hpp`
 - **step_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- *... and 1 more nodes in this community*
+- **ym_** (1 connections) — `src/core/PsgAdcTap.hpp`
 
 ## Relationships
 
-- [Community 12](Community_12.md) (9 shared connections)
-- [Community 44](Community_44.md) (4 shared connections)
+- [Community 12](Community_12.md) (6 shared connections)
+- [Community 44](Community_44.md) (5 shared connections)
 - [Community 28](Community_28.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 402](Community_402.md) (3 shared connections)
-- [Community 165](Community_165.md) (3 shared connections)
-- [Community 41](Community_41.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 176](Community_176.md) (2 shared connections)
+- [Community 189](Community_189.md) (3 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 613](Community_613.md) (2 shared connections)
 - [Community 13](Community_13.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 - [Community 359](Community_359.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
+- [Community 402](Community_402.md) (1 shared connections)
 
 ## Source Files
 
@@ -60,8 +58,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 43 (54%)
-- INFERRED: 37 (46%)
+- EXTRACTED: 41 (60%)
+- INFERRED: 27 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

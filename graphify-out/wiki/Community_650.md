@@ -1,33 +1,28 @@
 # Community 650
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **WrittenTrack.hpp** (7 connections) — `src/io/WrittenTrack.hpp`
-- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
-- **WrittenTrack.cpp** (4 connections) — `src/io/WrittenTrack.cpp`
-- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
-- **vector** (1 connections)
-- **Sector** (1 connections)
+- **makeMachine()** (5 connections) — `tests/libretro_frontier_logic.cpp`
+- **testMachineReconstruct()** (3 connections) — `tests/libretro_frontier_logic.cpp`
+- **unique_ptr** (1 connections)
+- **Machine** (1 connections)
 
 ## Relationships
 
-- [Community 359](Community_359.md) (3 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 203](Community_203.md) (1 shared connections)
-- [Community 436](Community_436.md) (1 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/WrittenTrack.cpp`
-- `src/io/WrittenTrack.hpp`
+- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (86%)
+- INFERRED: 1 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

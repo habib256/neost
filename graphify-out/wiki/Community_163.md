@@ -1,6 +1,6 @@
 # Community 163
 
-> 79 nodes
+> 80 nodes
 
 ## Key Concepts
 
@@ -28,23 +28,23 @@
 - **testSpinSkip()** (16 connections) — `tests/dsp56001_logic.cpp`
 - **testSsi()** (16 connections) — `tests/dsp56001_logic.cpp`
 - **.cycles()** (15 connections) — `src/io/Dsp56001.hpp`
-- **testHostileStates()** (15 connections) — `tests/dsp56001_logic.cpp`
-- *... and 54 more nodes in this community*
+- **testNormLua()** (14 connections) — `tests/dsp56001_logic.cpp`
+- *... and 55 more nodes in this community*
 
 ## Relationships
 
-- [Community 298](Community_298.md) (40 shared connections)
-- [Community 32](Community_32.md) (35 shared connections)
-- [Community 176](Community_176.md) (14 shared connections)
-- [Community 292](Community_292.md) (13 shared connections)
-- [Community 289](Community_289.md) (12 shared connections)
+- [Community 32](Community_32.md) (33 shared connections)
+- [Community 298](Community_298.md) (32 shared connections)
+- [Community 44](Community_44.md) (22 shared connections)
+- [Community 289](Community_289.md) (15 shared connections)
+- [Community 292](Community_292.md) (14 shared connections)
 - [Community 77](Community_77.md) (9 shared connections)
-- [Community 230](Community_230.md) (7 shared connections)
-- [Community 44](Community_44.md) (7 shared connections)
-- [Community 359](Community_359.md) (6 shared connections)
-- [Community 133](Community_133.md) (5 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 101](Community_101.md) (4 shared connections)
+- [Community 359](Community_359.md) (7 shared connections)
+- [Community 133](Community_133.md) (6 shared connections)
+- [Community 71](Community_71.md) (5 shared connections)
+- [Community 41](Community_41.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 306 (56%)
-- INFERRED: 240 (44%)
+- EXTRACTED: 306 (57%)
+- INFERRED: 231 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

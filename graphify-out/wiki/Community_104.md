@@ -1,53 +1,55 @@
 # Community 104
 
-> 18 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **MidiInHost.cpp** (34 connections) — `src/audio/MidiInHost.cpp`
-- **MidiAlsa.hpp** (12 connections) — `src/audio/MidiAlsa.hpp`
-- **.feed()** (8 connections) — `src/audio/MidiInHost.hpp`
-- **.deviceForTest()** (6 connections) — `src/audio/MidiInHost.hpp`
-- **.emitMessage()** (5 connections) — `src/audio/MidiInHost.hpp`
-- **MidiInHost::readerLoop()** (4 connections) — `src/audio/MidiInHost.cpp`
-- **Device** (4 connections)
-- **.enqueue()** (3 connections) — `src/audio/MidiInHost.hpp`
-- **MidiInHost::available()** (3 connections) — `src/audio/MidiInHost.cpp`
-- **asoundlib** (3 connections)
-- **MIDIPacketList** (2 connections) — `src/audio/MidiInHost.hpp`
-- **MidiInHost::closeBackend()** (2 connections) — `src/audio/MidiInHost.cpp`
-- **MidiInHost::closeWinmm_()** (2 connections) — `src/audio/MidiInHost.cpp`
-- **MidiInHost::coreMidiRead()** (2 connections) — `src/audio/MidiInHost.cpp`
-- **MidiInHost::sortDevices()** (2 connections) — `src/audio/MidiInHost.cpp`
-- **coremidi** (2 connections)
-- **MidiInHost::~MidiInHost()** (1 connections) — `src/audio/MidiInHost.cpp`
-- **InBuffers** (1 connections) — `src/audio/MidiInHost.cpp`
+- **Asm** (41 connections) — `tools/make_usatan_test.py`
+- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
+- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
+- **main()** (10 connections) — `tools/check_server_media.py`
+- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
+- **.w()** (8 connections) — `tools/make_usatan_test.py`
+- **.l32()** (6 connections) — `tools/make_usatan_test.py`
+- **Session** (5 connections) — `tools/check_server_media.py`
+- **.cmd()** (4 connections) — `tools/check_server_media.py`
+- **build_prg()** (4 connections) — `tools/make_gemdos_irq_test.py`
+- **check_rw_pos()** (4 connections) — `tools/make_gemdos_irq_test.py`
+- **media_prg()** (3 connections) — `tools/check_server_media.py`
+- **.close()** (3 connections) — `tools/check_server_media.py`
+- **check_record()** (3 connections) — `tools/make_gemdos_irq_test.py`
+- **clear_record()** (3 connections) — `tools/make_gemdos_irq_test.py`
+- **ftell()** (3 connections) — `tools/make_gemdos_irq_test.py`
+- **gemdos_rw()** (3 connections) — `tools/make_gemdos_irq_test.py`
+- **main()** (3 connections) — `tools/make_gemdos_irq_test.py`
+- **verdict()** (3 connections) — `tools/make_gemdos_irq_test.py`
+- **.lea_lbl()** (3 connections) — `tools/make_usatan_test.py`
+- **.movel_imm()** (3 connections) — `tools/make_usatan_test.py`
+- **.movel_imm_a()** (3 connections) — `tools/make_usatan_test.py`
+- **.string()** (3 connections) — `tools/make_usatan_test.py`
+- **.tst_b_abs()** (3 connections) — `tools/make_usatan_test.py`
+- **.tst_w_abs()** (3 connections) — `tools/make_usatan_test.py`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 220](Community_220.md) (19 shared connections)
-- [Community 359](Community_359.md) (5 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 44](Community_44.md) (4 shared connections)
-- [Community 42](Community_42.md) (4 shared connections)
-- [Community 300](Community_300.md) (4 shared connections)
-- [Community 413](Community_413.md) (2 shared connections)
-- [Community 416](Community_416.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
-- [Community 126](Community_126.md) (1 shared connections)
+- [Community 3](Community_3.md) (17 shared connections)
+- [Community 471](Community_471.md) (5 shared connections)
+- [Community 226](Community_226.md) (4 shared connections)
+- [Community 215](Community_215.md) (3 shared connections)
+- [Community 169](Community_169.md) (3 shared connections)
+- [Community 30](Community_30.md) (2 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiAlsa.hpp`
-- `src/audio/MidiInHost.cpp`
-- `src/audio/MidiInHost.hpp`
+- `tools/check_server_media.py`
+- `tools/make_gemdos_irq_test.py`
+- `tools/make_usatan_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 66 (92%)
-- INFERRED: 6 (8%)
+- EXTRACTED: 92 (90%)
+- INFERRED: 10 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

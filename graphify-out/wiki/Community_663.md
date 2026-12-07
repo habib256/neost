@@ -1,22 +1,22 @@
 # Community 663
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **** (5 connections) — `src/io/Ikbd.cpp`
-- **ACIA_IRQ** (1 connections) — `src/io/Ikbd.cpp`
-- **ACIA_OVRN** (1 connections) — `src/io/Ikbd.cpp`
-- **ACIA_RDRF** (1 connections) — `src/io/Ikbd.cpp`
-- **ACIA_TDRE** (1 connections) — `src/io/Ikbd.cpp`
+- **case_touch_mouse_handoff()** (5 connections) — `tools/run_libretro.py`
+- **early_frame()** (1 connections) — `tools/run_libretro.py`
+- **left_down()** (1 connections) — `tools/run_libretro.py`
+- **La souris relative reste disponible avant GEM et reprend le bouton au…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 167](Community_167.md) (1 shared connections)
+- [Community 247](Community_247.md) (1 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 

@@ -1,57 +1,45 @@
 # Community 187
 
-> 22 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **retro_run()** (30 connections) — `src/libretro/neost_libretro.cpp`
-- **Machine** (15 connections)
-- **size** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **.inserted()** (8 connections) — `src/io/Fdc.hpp`
-- **ttNvramFromMachine()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **.motorOn()** (5 connections) — `src/io/Fdc.hpp`
-- **.setForceWriteProtect()** (5 connections) — `src/io/Fdc.hpp`
-- **cheatBanks()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **hasBatteryNvram()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_cheat_set()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **ttNvramToMachine()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **updateDriveLeds()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **applyCheats()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **ttNvramAttach()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **unsignedOption()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **buildOptions()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **performanceEnabled()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_memory_data()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_memory_size()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **2026-12-03 — Cœur libretro : clavier virtuel, manettes, triches, options, shaders** (3 connections) — `CHANGELOG.md`
-- **.add()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **presentMidi()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
+- **main()** (8 connections) — `tools/run_glue_sweep.py`
+- **probe_vroom_intro_glue.py** (8 connections) — `tools/probe_vroom_intro_glue.py`
+- **main()** (7 connections) — `tools/probe_vroom_intro_glue.py`
+- **run_neost()** (5 connections) — `tools/run_glue_sweep.py`
+- **run_rtl()** (5 connections) — `tools/run_glue_sweep.py`
+- **one()** (4 connections) — `tools/run_glue_sweep.py`
+- **writes_of()** (4 connections) — `tools/run_glue_sweep.py`
+- **as_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
+- **logical_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
+- **line_pieces()** (3 connections) — `tools/run_glue_sweep.py`
+- **compare()** (2 connections) — `tools/run_glue_sweep.py`
+- **experiments()** (2 connections) — `tools/run_glue_sweep.py`
+- **rtl_plan_line()** (2 connections) — `tools/run_glue_sweep.py`
+- **Path** (1 connections)
+- **Sonde des deux séquences horizontales de l'intro Elite : NeoST et GSTMCU. Les…** (1 connections) — `tools/probe_vroom_intro_glue.py`
+- **Écritures en coordonnées de la GLUE : ligne, cycle, résolution ?, valeur.** (1 connections) — `tools/run_glue_sweep.py`
+- **Morceaux de DE (début, fin, octets) des deux lignes qui suivent, en cycles…** (1 connections) — `tools/run_glue_sweep.py`
 
 ## Relationships
 
-- [Community 54](Community_54.md) (26 shared connections)
-- [Community 57](Community_57.md) (20 shared connections)
-- [Community 79](Community_79.md) (7 shared connections)
-- [Community 93](Community_93.md) (4 shared connections)
-- [Community 12](Community_12.md) (3 shared connections)
-- [Community 98](Community_98.md) (3 shared connections)
-- [Community 631](Community_631.md) (2 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 283](Community_283.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 560](Community_560.md) (1 shared connections)
-- [Community 395](Community_395.md) (1 shared connections)
+- [Community 226](Community_226.md) (7 shared connections)
+- [Community 471](Community_471.md) (5 shared connections)
+- [Community 207](Community_207.md) (4 shared connections)
+- [Community 169](Community_169.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Fdc.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `tools/probe_vroom_intro_glue.py`
+- `tools/run_glue_sweep.py`
 
 ## Audit Trail
 
-- EXTRACTED: 77 (73%)
-- INFERRED: 29 (27%)
+- EXTRACTED: 47 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

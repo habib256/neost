@@ -1,6 +1,6 @@
 # Community 100
 
-> 26 nodes
+> 28 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
 - **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
 - **.open()** (5 connections) — `src/core/Tracer.hpp`
+- **.setTracer()** (4 connections) — `src/core/Cpu68k.hpp`
 - **.close()** (4 connections) — `src/core/Tracer.hpp`
 - **Cpu68k** (3 connections) — `src/core/Tracer.hpp`
 - **.setCpu()** (3 connections) — `src/core/Tracer.hpp`
@@ -20,6 +21,7 @@
 - **.setLogRegs030()** (2 connections) — `src/core/Tracer.hpp`
 - **.~Tracer()** (2 connections) — `src/core/Tracer.hpp`
 - **writePpm()** (2 connections) — `src/headless/Observe.hpp`
+- **Tracer** (2 connections)
 - **.isOpen()** (1 connections) — `src/core/Tracer.hpp`
 - **string** (1 connections)
 - **FILE** (1 connections)
@@ -27,32 +29,32 @@
 - **cpu_** (1 connections) — `src/core/Tracer.hpp`
 - **f_** (1 connections) — `src/core/Tracer.hpp`
 - **logIrq_** (1 connections) — `src/core/Tracer.hpp`
-- **logRegs_** (1 connections) — `src/core/Tracer.hpp`
-- **logRegs030_** (1 connections) — `src/core/Tracer.hpp`
-- *... and 1 more nodes in this community*
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 101](Community_101.md) (6 shared connections)
+- [Community 41](Community_41.md) (6 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
 - [Community 550](Community_550.md) (3 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
 - [Community 230](Community_230.md) (1 shared connections)
 - [Community 182](Community_182.md) (1 shared connections)
 - [Community 293](Community_293.md) (1 shared connections)
 - [Community 359](Community_359.md) (1 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `src/core/Cpu68k.hpp`
 - `src/core/Tracer.cpp`
 - `src/core/Tracer.hpp`
 - `src/headless/Observe.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (73%)
-- INFERRED: 13 (27%)
+- EXTRACTED: 39 (75%)
+- INFERRED: 13 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

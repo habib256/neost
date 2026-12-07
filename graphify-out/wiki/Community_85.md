@@ -1,6 +1,6 @@
 # Community 85
 
-> 99 nodes
+> 100 nodes
 
 ## Key Concepts
 
@@ -15,6 +15,7 @@
 - **.powerOnUnit()** (10 connections) — `src/io/FalconIde.hpp`
 - **.unmount()** (10 connections) — `src/io/FalconIde.hpp`
 - **.mountCdRom()** (9 connections) — `src/io/FalconIde.hpp`
+- **.serializeIdentity()** (9 connections) — `src/io/FalconIde.hpp`
 - **App::falconIdeApply()** (9 connections) — `src/gui/App.cpp`
 - **.dataLength()** (9 connections) — `src/io/CdRom.hpp`
 - **.present()** (9 connections) — `src/io/FalconIde.hpp`
@@ -28,23 +29,22 @@
 - **.abort()** (7 connections) — `src/io/FalconIde.hpp`
 - **.currentGeometry()** (7 connections) — `src/io/FalconIde.hpp`
 - **.readCycle()** (7 connections) — `src/io/FalconIde.hpp`
-- **.reschedule()** (7 connections) — `src/io/FalconIde.hpp`
-- *... and 74 more nodes in this community*
+- *... and 75 more nodes in this community*
 
 ## Relationships
 
-- [Community 103](Community_103.md) (12 shared connections)
-- [Community 172](Community_172.md) (12 shared connections)
+- [Community 103](Community_103.md) (15 shared connections)
+- [Community 548](Community_548.md) (12 shared connections)
+- [Community 41](Community_41.md) (10 shared connections)
 - [Community 147](Community_147.md) (9 shared connections)
-- [Community 548](Community_548.md) (9 shared connections)
-- [Community 53](Community_53.md) (8 shared connections)
-- [Community 292](Community_292.md) (8 shared connections)
-- [Community 6](Community_6.md) (8 shared connections)
-- [Community 359](Community_359.md) (7 shared connections)
+- [Community 292](Community_292.md) (9 shared connections)
+- [Community 359](Community_359.md) (8 shared connections)
+- [Community 53](Community_53.md) (6 shared connections)
 - [Community 174](Community_174.md) (5 shared connections)
-- [Community 413](Community_413.md) (4 shared connections)
+- [Community 217](Community_217.md) (4 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 613](Community_613.md) (4 shared connections)
 - [Community 46](Community_46.md) (4 shared connections)
-- [Community 57](Community_57.md) (4 shared connections)
 
 ## Source Files
 
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 230 (63%)
-- INFERRED: 136 (37%)
+- EXTRACTED: 231 (62%)
+- INFERRED: 142 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

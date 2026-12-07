@@ -1,51 +1,50 @@
 # Community 178
 
-> 25 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Rig** (26 connections) — `tests/stx_written_track_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_written_track_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_written_track_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_written_track_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_written_track_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_written_track_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_written_track_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_written_track_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_written_track_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_written_track_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_written_track_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_written_track_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_written_track_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **live** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **psg** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **sched** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **FalconNvram.cpp** (27 connections) — `src/io/FalconNvram.cpp`
+- **.write()** (11 connections) — `src/io/FalconNvram.hpp`
+- **.daylightSaving()** (10 connections) — `src/io/FalconNvram.hpp`
+- **.read()** (8 connections) — `src/io/FalconNvram.hpp`
+- **.internal()** (7 connections) — `src/io/FalconNvram.hpp`
+- **.userCopy()** (7 connections) — `src/io/FalconNvram.hpp`
+- **Rtc** (7 connections)
+- **.catchUp()** (6 connections) — `src/io/FalconNvram.hpp`
+- **.setInternal()** (6 connections) — `src/io/FalconNvram.hpp`
+- **DateTime** (5 connections)
+- **daysFromCivil()** (4 connections) — `src/io/FalconNvram.cpp`
+- **fromLinear()** (4 connections) — `src/io/FalconNvram.cpp`
+- **linearSecond()** (4 connections) — `src/io/FalconNvram.cpp`
+- **.restartSecond()** (3 connections) — `src/io/Rtc.hpp`
+- **civilFromDays()** (3 connections) — `src/io/FalconNvram.cpp`
+- **sunday()** (3 connections) — `src/io/FalconNvram.cpp`
+- **.running()** (2 connections) — `src/io/FalconNvram.hpp`
+- **.setBootVideoMode()** (2 connections) — `src/io/FalconNvram.hpp`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (5 shared connections)
-- [Community 176](Community_176.md) (5 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 165](Community_165.md) (18 shared connections)
+- [Community 52](Community_52.md) (10 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 241](Community_241.md) (1 shared connections)
+- [Community 124](Community_124.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 481](Community_481.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_written_track_logic.cpp`
+- `src/io/FalconNvram.cpp`
+- `src/io/FalconNvram.hpp`
+- `src/io/Rtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (76%)
-- INFERRED: 11 (24%)
+- EXTRACTED: 58 (74%)
+- INFERRED: 20 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

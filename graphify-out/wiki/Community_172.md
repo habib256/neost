@@ -1,70 +1,61 @@
 # Community 172
 
-> 87 nodes
+> 71 nodes
 
 ## Key Concepts
 
 - **main_android.cpp** (55 connections) — `src/android/main_android.cpp`
 - **main()** (54 connections) — `src/android/main_android.cpp`
-- **consumeMediaRequests()** (49 connections) — `src/gui/AppLoop.cpp`
-- **.machineType()** (48 connections) — `src/core/Machine.hpp`
-- **TtScsi** (39 connections) — `src/io/TtScsi.hpp`
+- **Touch** (18 connections) — `src/android/main_android.cpp`
 - **switchRom()** (16 connections) — `src/android/main_android.cpp`
-- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **machineHasDmaScsi()** (13 connections) — `src/core/MachineType.hpp`
-- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
+- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
 - **string** (12 connections)
-- **string** (12 connections)
-- **.mount()** (11 connections) — `src/io/TtScsi.hpp`
 - **applyDrives()** (11 connections) — `src/android/main_android.cpp`
-- **.changeScsiCdRom()** (9 connections) — `src/core/Machine.hpp`
-- **.cdRomId()** (9 connections) — `src/io/Ncr5380.hpp`
+- **handleTouch()** (9 connections) — `src/android/main_android.cpp`
 - **prepareData()** (9 connections) — `src/android/main_android.cpp`
-- **.connectScsiCdRom()** (8 connections) — `src/core/Machine.hpp`
 - **applyOutput()** (8 connections) — `src/android/main_android.cpp`
 - **loadDongles()** (8 connections) — `src/android/main_android.cpp`
 - **writeFileAtomic()** (8 connections) — `src/android/main_android.cpp`
-- **CdAudioRoute** (7 connections) — `src/core/Machine.hpp`
-- **.isCdRom()** (7 connections) — `src/io/FalconIde.hpp`
-- **.cdAudioRouteNamed()** (7 connections) — `src/core/Machine.hpp`
-- **.connectIdeCdRom()** (7 connections) — `src/core/Machine.hpp`
-- **.loadCart()** (7 connections) — `src/core/Machine.hpp`
-- *... and 62 more nodes in this community*
+- **currentDongles()** (7 connections) — `src/android/main_android.cpp`
+- **Machine** (7 connections)
+- **Finger** (6 connections) — `src/android/main_android.cpp`
+- **saveDongles()** (6 connections) — `src/android/main_android.cpp`
+- **copyAsset()** (5 connections) — `src/android/main_android.cpp`
+- **injectClick()** (5 connections) — `src/android/main_android.cpp`
+- **readAsset()** (5 connections) — `src/android/main_android.cpp`
+- **readSmallFile()** (5 connections) — `src/android/main_android.cpp`
+- **compile()** (4 connections) — `src/android/main_android.cpp`
+- **saveHw()** (4 connections) — `src/android/main_android.cpp`
+- **saveRomChoice()** (4 connections) — `src/android/main_android.cpp`
+- **stScancodeForSdl()** (4 connections) — `src/android/main_android.cpp`
+- **2026-11-18 — Web : commandes tactiles et plein écran sur iPhone** (4 connections) — `CHANGELOG.md`
+- *... and 46 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (32 shared connections)
-- [Community 41](Community_41.md) (18 shared connections)
-- [Community 214](Community_214.md) (16 shared connections)
-- [Community 57](Community_57.md) (14 shared connections)
-- [Community 550](Community_550.md) (13 shared connections)
-- [Community 93](Community_93.md) (13 shared connections)
-- [Community 85](Community_85.md) (12 shared connections)
-- [Community 174](Community_174.md) (12 shared connections)
-- [Community 101](Community_101.md) (11 shared connections)
-- [Community 548](Community_548.md) (10 shared connections)
-- [Community 48](Community_48.md) (9 shared connections)
-- [Community 359](Community_359.md) (8 shared connections)
+- [Community 214](Community_214.md) (13 shared connections)
+- [Community 93](Community_93.md) (10 shared connections)
+- [Community 550](Community_550.md) (10 shared connections)
+- [Community 41](Community_41.md) (7 shared connections)
+- [Community 359](Community_359.md) (7 shared connections)
+- [Community 587](Community_587.md) (6 shared connections)
+- [Community 115](Community_115.md) (5 shared connections)
+- [Community 48](Community_48.md) (5 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 44](Community_44.md) (4 shared connections)
+- [Community 79](Community_79.md) (3 shared connections)
+- [Community 167](Community_167.md) (3 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `src/android/main_android.cpp`
-- `src/core/DebugReport.cpp`
-- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/gui/App.cpp`
-- `src/gui/AppLoop.cpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Ncr5380.hpp`
-- `src/io/TtScsi.cpp`
-- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 217 (49%)
-- INFERRED: 222 (51%)
+- EXTRACTED: 160 (69%)
+- INFERRED: 71 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

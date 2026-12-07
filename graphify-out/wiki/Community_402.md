@@ -1,6 +1,6 @@
 # Community 402
 
-> 98 nodes
+> 92 nodes
 
 ## Key Concepts
 
@@ -26,25 +26,25 @@
 - **.busFaultNSlow()** (10 connections) — `src/core/Bus.hpp`
 - **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
 - **cpuFastLimit()** (10 connections) — `src/core/Bus.hpp`
-- **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
 - **drawBitmapExplorer()** (10 connections) — `src/gui/DebugWindows.cpp`
 - **.heatNoteHostRange()** (9 connections) — `src/core/Bus.hpp`
-- *... and 73 more nodes in this community*
+- **.protectedBusCycle()** (9 connections) — `src/core/Bus.hpp`
+- *... and 67 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (81 shared connections)
-- [Community 230](Community_230.md) (28 shared connections)
-- [Community 571](Community_571.md) (25 shared connections)
-- [Community 359](Community_359.md) (22 shared connections)
-- [Community 41](Community_41.md) (16 shared connections)
-- [Community 44](Community_44.md) (14 shared connections)
-- [Community 27](Community_27.md) (13 shared connections)
+- [Community 14](Community_14.md) (78 shared connections)
+- [Community 44](Community_44.md) (36 shared connections)
+- [Community 359](Community_359.md) (27 shared connections)
+- [Community 571](Community_571.md) (20 shared connections)
+- [Community 41](Community_41.md) (14 shared connections)
+- [Community 230](Community_230.md) (12 shared connections)
+- [Community 27](Community_27.md) (10 shared connections)
 - [Community 369](Community_369.md) (10 shared connections)
+- [Community 18](Community_18.md) (8 shared connections)
 - [Community 13](Community_13.md) (8 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
-- [Community 12](Community_12.md) (7 shared connections)
-- [Community 130](Community_130.md) (6 shared connections)
+- [Community 221](Community_221.md) (6 shared connections)
+- [Community 9](Community_9.md) (6 shared connections)
 
 ## Source Files
 
@@ -56,6 +56,7 @@
 - `docs/PERFORMANCE.md`
 - `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
 - `src/core/DmaSound.cpp`
 - `src/core/MachineType.hpp`
 - `src/gui/DebugWindows.cpp`
@@ -64,8 +65,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 294 (48%)
-- INFERRED: 318 (52%)
+- EXTRACTED: 284 (48%)
+- INFERRED: 308 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

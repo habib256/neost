@@ -4,31 +4,31 @@
 
 ## Key Concepts
 
-- **PsgResetRig** (12 connections) — `tests/psg_reset_logic.cpp`
-- **.write()** (2 connections) — `tests/psg_reset_logic.cpp`
-- **vector** (1 connections)
-- **Bus** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/psg_reset_logic.cpp`
-- **portACalls** (1 connections) — `tests/psg_reset_logic.cpp`
-- **portBCalls** (1 connections) — `tests/psg_reset_logic.cpp`
-- **printed** (1 connections) — `tests/psg_reset_logic.cpp`
-- **psg** (1 connections) — `tests/psg_reset_logic.cpp`
+- **Rig** (11 connections) — `tests/selftest_scc.cpp`
+- **.wr()** (3 connections) — `tests/selftest_scc.cpp`
+- **.rr()** (3 connections) — `tests/selftest_scc.cpp`
+- **.command()** (2 connections) — `tests/selftest_scc.cpp`
+- **.arm()** (2 connections) — `tests/selftest_scc.cpp`
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **events** (1 connections) — `tests/selftest_scc.cpp`
+- **scc** (1 connections) — `tests/selftest_scc.cpp`
+- **sched** (1 connections) — `tests/selftest_scc.cpp`
 
 ## Relationships
 
-- [Community 230](Community_230.md) (2 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
 - [Community 359](Community_359.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/psg_reset_logic.cpp`
+- `tests/selftest_scc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 12 (75%)
+- INFERRED: 4 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

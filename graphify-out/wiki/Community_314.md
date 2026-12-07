@@ -1,39 +1,46 @@
 # Community 314
 
-> 12 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **png_logic.cpp** (17 connections) — `tests/png_logic.cpp`
-- **testStructure()** (6 connections) — `tests/png_logic.cpp`
-- **testEdges()** (5 connections) — `tests/png_logic.cpp`
-- **testPng()** (5 connections) — `tests/png_logic.cpp`
-- **check()** (4 connections) — `tests/png_logic.cpp`
-- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
-- **sample()** (4 connections) — `tests/png_logic.cpp`
-- **stb_image** (4 connections)
-- **testDeflate()** (3 connections) — `tests/png_logic.cpp`
-- **be32()** (2 connections) — `tests/png_logic.cpp`
-- **vector** (2 connections)
-- **StbImage.cpp** (1 connections) — `src/gui/StbImage.cpp`
+- **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
+- **drawStScreen()** (10 connections) — `src/gui/StScreenView.cpp`
+- **drawStKiosk()** (8 connections) — `src/gui/StScreenView.cpp`
+- **.process()** (5 connections) — `src/gui/CrtEffectStack.h`
+- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
+- **.createTextures()** (3 connections) — `src/gui/CrtEffectStack.h`
+- **.activeLeft()** (3 connections) — `src/core/Shifter.hpp`
+- **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
+- **App** (3 connections)
+- **GlScreen** (3 connections)
+- **GLuint** (1 connections)
 
 ## Relationships
 
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 359](Community_359.md) (3 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
+- [Community 43](Community_43.md) (5 shared connections)
+- [Community 98](Community_98.md) (4 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 177](Community_177.md) (2 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 540](Community_540.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
+- [Community 299](Community_299.md) (1 shared connections)
+- [Community 422](Community_422.md) (1 shared connections)
+- [Community 321](Community_321.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StbImage.cpp`
-- `tests/png_logic.cpp`
+- `src/core/Shifter.hpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/StScreenView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 22 (58%)
+- INFERRED: 16 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

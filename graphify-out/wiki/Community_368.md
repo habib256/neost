@@ -1,10 +1,10 @@
 # Community 368
 
-> 39 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **PlayerOptions** (14 connections) — `src/libretro/PlayerOptions.hpp`
+- **PlayerOptions** (15 connections) — `src/libretro/PlayerOptions.hpp`
 - **AspectInput** (10 connections) — `src/libretro/Aspect.hpp`
 - **AspectMode** (9 connections) — `src/libretro/Aspect.hpp`
 - **DriveB** (4 connections) — `src/libretro/PlayerOptions.hpp`
@@ -28,12 +28,12 @@
 - **TvNtsc** (1 connections) — `src/libretro/Aspect.hpp`
 - **TvPal** (1 connections) — `src/libretro/Aspect.hpp`
 - **aspect** (1 connections) — `src/libretro/PlayerOptions.hpp`
-- **crtWidth** (1 connections) — `src/libretro/PlayerOptions.hpp`
-- *... and 14 more nodes in this community*
+- **autoInsertB** (1 connections) — `src/libretro/PlayerOptions.hpp`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 293](Community_293.md) (2 shared connections)
+- [Community 301](Community_301.md) (2 shared connections)
 
 ## Source Files
 
@@ -43,7 +43,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 43 (100%)
+- EXTRACTED: 44 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

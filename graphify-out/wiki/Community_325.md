@@ -19,13 +19,11 @@
 
 ## Relationships
 
-- [Community 359](Community_359.md) (10 shared connections)
+- [Community 359](Community_359.md) (13 shared connections)
 - [Community 86](Community_86.md) (3 shared connections)
-- [Community 413](Community_413.md) (3 shared connections)
-- [Community 176](Community_176.md) (2 shared connections)
+- [Community 44](Community_44.md) (3 shared connections)
 - [Community 550](Community_550.md) (2 shared connections)
 - [Community 117](Community_117.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
 
 ## Source Files
 

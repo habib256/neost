@@ -1,78 +1,78 @@
 # Community 44
 
-> 103 nodes
+> 202 nodes
 
 ## Key Concepts
 
 - **main()** (239 connections) — `tests/selftest_logic.cpp`
+- **.saver()** (128 connections) — `src/core/StateArchive.hpp`
+- **.loader()** (127 connections) — `src/core/StateArchive.hpp`
 - **selftest_logic.cpp** (120 connections) — `tests/selftest_logic.cpp`
 - **testTosImageLoad()** (64 connections) — `tests/selftest_logic.cpp`
 - **.reset()** (56 connections) — `src/core/Machine.hpp`
 - **.hardReset()** (55 connections) — `src/core/Machine.hpp`
+- **.reconfigure()** (52 connections) — `src/core/Machine.hpp`
 - **checkBool()** (50 connections) — `tests/selftest_logic.cpp`
+- **.write8()** (47 connections) — `src/core/Bus.hpp`
+- **.read8()** (37 connections) — `src/core/Bus.hpp`
 - **.run()** (33 connections) — `src/core/Cpu68k.hpp`
+- **.read16()** (27 connections) — `src/core/Bus.hpp`
 - **checkStr()** (25 connections) — `tests/selftest_logic.cpp`
 - **Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15)** (23 connections) — `CHANGELOG.md`
+- **Disquette (FDC WD1772 + DMA)** (23 connections) — `docs/IMPLEMENTED.md`
 - **checkHex()** (22 connections) — `tests/selftest_logic.cpp`
-- **.saveState()** (21 connections) — `src/core/Machine.hpp`
 - **checkInt()** (20 connections) — `tests/selftest_logic.cpp`
+- **testFalconNvram()** (19 connections) — `tests/falcon_nvram_logic.cpp`
 - **testFalcon040Profile()** (19 connections) — `tests/selftest_logic.cpp`
+- **testFalconScsi()** (18 connections) — `tests/falcon_scsi_logic.cpp`
+- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
 - **.read32()** (17 connections) — `src/core/Bus.hpp`
 - **testMidiZones()** (17 connections) — `tests/selftest_logic.cpp`
 - **testDataCycle030()** (15 connections) — `tests/selftest_logic.cpp`
-- **testDataCycleNested030()** (15 connections) — `tests/selftest_logic.cpp`
-- **testMfpTimerLiveRead()** (15 connections) — `tests/selftest_logic.cpp`
-- **testTtCback()** (13 connections) — `tests/tt_ciin_logic.cpp`
-- **testAciaResetHoldsTx()** (12 connections) — `tests/selftest_logic.cpp`
-- **testCoreChecksumWitness()** (12 connections) — `tests/selftest_logic.cpp`
-- **testMidiInJitter()** (12 connections) — `tests/selftest_logic.cpp`
-- **testYmDacContinuity()** (11 connections) — `tests/selftest_logic.cpp`
-- **testYmEventDomain()** (11 connections) — `tests/selftest_logic.cpp`
-- **Mega ST / Mega STE — RTC, SCU, cache, SCC** (11 connections) — `docs/IMPLEMENTED.md`
-- *... and 78 more nodes in this community*
+- *... and 177 more nodes in this community*
 
 ## Relationships
 
-- [Community 176](Community_176.md) (99 shared connections)
-- [Community 359](Community_359.md) (37 shared connections)
-- [Community 230](Community_230.md) (32 shared connections)
-- [Community 10](Community_10.md) (28 shared connections)
-- [Community 27](Community_27.md) (26 shared connections)
-- [Community 550](Community_550.md) (26 shared connections)
-- [Community 46](Community_46.md) (21 shared connections)
-- [Community 413](Community_413.md) (20 shared connections)
-- [Community 212](Community_212.md) (19 shared connections)
-- [Community 6](Community_6.md) (17 shared connections)
-- [Community 402](Community_402.md) (14 shared connections)
-- [Community 21](Community_21.md) (14 shared connections)
+- [Community 359](Community_359.md) (144 shared connections)
+- [Community 6](Community_6.md) (72 shared connections)
+- [Community 46](Community_46.md) (48 shared connections)
+- [Community 230](Community_230.md) (46 shared connections)
+- [Community 10](Community_10.md) (43 shared connections)
+- [Community 402](Community_402.md) (36 shared connections)
+- [Community 52](Community_52.md) (31 shared connections)
+- [Community 27](Community_27.md) (29 shared connections)
+- [Community 550](Community_550.md) (29 shared connections)
+- [Community 292](Community_292.md) (27 shared connections)
+- [Community 71](Community_71.md) (26 shared connections)
+- [Community 41](Community_41.md) (24 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/CYCLE_ACCURACY.md`
 - `docs/HATARI_DIVERGENCES.md`
 - `docs/IMPLEMENTED.md`
+- `docs/TT_BRINGUP.md`
+- `extern/moira/Moira/Moira.h`
 - `src/audio/MidiInHost.hpp`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
 - `src/core/Crossbar.hpp`
+- `src/core/DmaSound.hpp`
 - `src/core/Machine.hpp`
+- `src/core/PsgAdcTap.hpp`
 - `src/core/StateArchive.hpp`
 - `src/core/YM2149.hpp`
 - `src/gui/KioskMenu.hpp`
-- `src/gui/StKeysSymbolic.cpp`
-- `src/io/Ncr5380.hpp`
 - `src/io/Scc.hpp`
 - `src/io/Scu.hpp`
-- `tests/blitter_rmw_logic.cpp`
-- `tests/ikbd_clock_rate_logic.cpp`
-- `tests/ikbd_cpu_serial_logic.cpp`
-- `tests/libretro_frontier_logic.cpp`
-- `tests/machine_mfp_tx_logic.cpp`
+- `tests/acia_odd_byte_logic.cpp`
+- `tests/acsi_write_destination_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 379 (39%)
-- INFERRED: 583 (61%)
+- EXTRACTED: 807 (50%)
+- INFERRED: 803 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

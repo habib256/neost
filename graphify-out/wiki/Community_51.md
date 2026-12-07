@@ -1,6 +1,6 @@
 # Community 51
 
-> 138 nodes
+> 112 nodes
 
 ## Key Concepts
 
@@ -29,36 +29,33 @@
 - **dsp_p3()** (11 connections) — `tools/run_falcon_dsp.py`
 - **dsp_p4()** (11 connections) — `tools/run_falcon_dsp.py`
 - **dsp_sum()** (11 connections) — `tools/run_falcon_dsp.py`
-- *... and 113 more nodes in this community*
+- *... and 87 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (61 shared connections)
+- [Community 3](Community_3.md) (66 shared connections)
 - [Community 471](Community_471.md) (7 shared connections)
-- [Community 350](Community_350.md) (7 shared connections)
-- [Community 8](Community_8.md) (6 shared connections)
 - [Community 34](Community_34.md) (4 shared connections)
 - [Community 108](Community_108.md) (4 shared connections)
-- [Community 226](Community_226.md) (3 shared connections)
-- [Community 627](Community_627.md) (2 shared connections)
+- [Community 8](Community_8.md) (4 shared connections)
 - [Community 561](Community_561.md) (2 shared connections)
-- [Community 247](Community_247.md) (2 shared connections)
+- [Community 69](Community_69.md) (2 shared connections)
+- [Community 226](Community_226.md) (2 shared connections)
+- [Community 81](Community_81.md) (2 shared connections)
 - [Community 47](Community_47.md) (1 shared connections)
+- [Community 207](Community_207.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_freqswitch_test.py`
-- `tools/make_overscan_lr.py`
-- `tools/make_poll_test.py`
-- `tools/make_respulse_test.py`
+- `tools/make_blankline_test.py`
 - `tools/make_vblank_test.py`
 - `tools/run_falcon_dsp.py`
 - `tools/run_falcon_sound.py`
 
 ## Audit Trail
 
-- EXTRACTED: 278 (60%)
-- INFERRED: 187 (40%)
+- EXTRACTED: 234 (56%)
+- INFERRED: 187 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

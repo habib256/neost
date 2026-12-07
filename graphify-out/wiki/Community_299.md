@@ -1,14 +1,11 @@
 # Community 299
 
-> 21 nodes
+> 14 nodes
 
 ## Key Concepts
 
 - **CrtParams** (22 connections) — `src/gui/CrtParams.h`
-- **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
-- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
 - **.getParams()** (2 connections) — `src/gui/CrtEffectStack.h`
-- **string** (1 connections)
 - **barrel** (1 connections) — `src/gui/CrtParams.h`
 - **brightness** (1 connections) — `src/gui/CrtParams.h`
 - **centerLighting** (1 connections) — `src/gui/CrtParams.h`
@@ -19,33 +16,30 @@
 - **phosphorGamma** (1 connections) — `src/gui/CrtParams.h`
 - **saturation** (1 connections) — `src/gui/CrtParams.h`
 - **scanlines** (1 connections) — `src/gui/CrtParams.h`
-- **Aperture** (1 connections) — `src/gui/CrtParams.h`
-- **Dot** (1 connections) — `src/gui/CrtParams.h`
-- **Off** (1 connections) — `src/gui/CrtParams.h`
-- **Triad** (1 connections) — `src/gui/CrtParams.h`
 - **shadowMaskStrength** (1 connections) — `src/gui/CrtParams.h`
 - **sharpness** (1 connections) — `src/gui/CrtParams.h`
 
 ## Relationships
 
-- [Community 43](Community_43.md) (4 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
+- [Community 43](Community_43.md) (2 shared connections)
+- [Community 619](Community_619.md) (1 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
 - [Community 21](Community_21.md) (1 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
+- [Community 314](Community_314.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 540](Community_540.md) (1 shared connections)
+- [Community 400](Community_400.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/CrtEffectStack.h`
 - `src/gui/CrtParams.h`
-- `src/gui/CrtUi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (90%)
-- INFERRED: 3 (10%)
+- EXTRACTED: 21 (91%)
+- INFERRED: 2 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---
