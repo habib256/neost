@@ -826,10 +826,11 @@ def case_state_bounded_output(module, work):
     small = 64 * 1024
     sentinel = b"\x91" * 64
     buf = C.create_string_buffer(bytes(small) + sentinel)
-    assert not c.lib.retro_serialize(buf, small)
-    assert buf.raw[small:small + len(sentinel)] == sentinel
+    assert not c.lib.retro_serialize(buf, small), "serializer accepted the undersized buffer"
+    assert buf.raw[small:small + len(sentinel)] == sentinel, "serializer overwrote the guard bytes"
     state = c.save_state()
-    assert state and c.load_state(state)
+    assert state, "serializer refused the full-sized buffer"
+    assert c.load_state(state), "core refused a valid state after short-buffer rejection"
     return "short frontend buffer rejected, guard bytes intact, full state reloaded"
 
 

@@ -197,9 +197,15 @@ class Core:
         L.retro_set_input_poll(self._cb[4])
         L.retro_set_input_state(self._cb[5])
         L.retro_init()
+        # bool C : seule la partie basse du registre de retour est définie,
+        # notamment dans le module MinGW. Le type ctypes implicite lit un int.
+        L.retro_load_game.argtypes = [C.POINTER(Game)]
+        L.retro_load_game.restype = C.c_bool
         L.retro_serialize_size.restype = C.c_size_t
         L.retro_serialize.argtypes = [C.c_void_p, C.c_size_t]
+        L.retro_serialize.restype = C.c_bool
         L.retro_unserialize.argtypes = [C.c_void_p, C.c_size_t]
+        L.retro_unserialize.restype = C.c_bool
         L.retro_get_memory_data.restype = C.c_void_p
         L.retro_get_memory_size.restype = C.c_size_t
 

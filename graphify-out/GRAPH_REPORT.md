@@ -1,17 +1,17 @@
 # Graph Report - neost  (2026-12-07)
 
 ## Corpus Check
-- 832 files · ~2,210,331 words
+- 832 files · ~2,210,393 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 78 file(s) not represented in the graph (top: .ppm 12, (none) 8, .glslp 6)
 
 ## Summary
-- 22577 nodes · 52513 edges · 671 communities (611 shown, 60 thin omitted)
-- Extraction: 82% EXTRACTED · 18% INFERRED · 0% AMBIGUOUS · INFERRED: 9341 edges (avg confidence: 0.86)
+- 22577 nodes · 52514 edges · 670 communities (610 shown, 60 thin omitted)
+- Extraction: 82% EXTRACTED · 18% INFERRED · 0% AMBIGUOUS · INFERRED: 9342 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `94afe160`
+- Built from commit: `612c26d9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -360,7 +360,6 @@
 - AtcLine
 - Domain
 - setMouseCaptured
-- drive_memdiff.py
 - ModemPort
 - Paquet Android
 - Kind
@@ -697,7 +696,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (671 total, 60 thin omitted)
+## Communities (670 total, 60 thin omitted)
 
 ### Community 0 - "Instr"
 Cohesion: 0.01
@@ -716,8 +715,8 @@ Cohesion: 0.02
 Nodes (165): bpb(), entries(), main(), next_cluster(), read_file(), scan(), make_disk(), delay() (+157 more)
 
 ### Community 4 - "re"
-Cohesion: 0.04
-Nodes (59): check_midi_performance(), free_etalons(), func_line_count(), fx68k_ref(), git_count(), machine_etalons(), main(), rung_count() (+51 more)
+Cohesion: 0.03
+Nodes (61): free_etalons(), func_line_count(), fx68k_ref(), git_count(), machine_etalons(), main(), rung_count(), function() (+53 more)
 
 ### Community 5 - "Shifter"
 Cohesion: 0.02
@@ -805,7 +804,7 @@ Nodes (34): Audit Hatari, 6ᵉ passe : chasse avant release (2026-07-12), MIDI I
 
 ### Community 26 - "argparse"
 Cohesion: 0.03
-Nodes (102): Parcours de conduite, changes(), main(), execute(), main(), build_variant(), pcs(), replace_once() (+94 more)
+Nodes (99): Parcours de conduite, changes(), main(), execute(), main(), build_variant(), pcs(), replace_once() (+91 more)
 
 ### Community 27 - "Cpu68k"
 Cohesion: 0.02
@@ -1016,12 +1015,12 @@ Cohesion: 0.15
 Nodes (16): be32(), buildCtr(), buildIpf(), Checks, count, failures, main(), pack() (+8 more)
 
 ### Community 79 - "hashlib"
-Cohesion: 0.05
-Nodes (30): main(), phases(), build(), byte(), w(), main(), minimum_bus_cycles(), read_iack_cycles() (+22 more)
+Cohesion: 0.03
+Nodes (46): main(), phases(), build(), byte(), w(), main(), measure(), run_timed() (+38 more)
 
 ### Community 80 - "libretro_fuzz.py"
 Cohesion: 0.03
-Nodes (65): classify(), contact_sheet(), main(), run_one(), AvInfo, Core, DiskControlExt, Game (+57 more)
+Nodes (58): classify(), contact_sheet(), main(), run_one(), AvInfo, Core, DiskControlExt, Game (+50 more)
 
 ### Community 81 - ".write8"
 Cohesion: 0.02
@@ -1685,7 +1684,7 @@ Nodes (3): Dsp56001::Core::read_memory(), Dsp56001::Core::write_memory(), Dsp560
 
 ### Community 247 - "run_libretro.py"
 Cohesion: 0.01
-Nodes (150): main(), inputs(), main(), play(), asan_env(), asan_python(), bconout_midi(), _be32() (+142 more)
+Nodes (148): main(), inputs(), main(), play(), asan_env(), asan_python(), bconout_midi(), _be32() (+140 more)
 
 ### Community 248 - "EnvOverrides"
 Cohesion: 0.22
@@ -1992,8 +1991,8 @@ Cohesion: 0.11
 Nodes (10): stContentRegion(), beginDraw(), crtApply(), drawStKiosk(), drawStScreen(), GlScreen, h, tex (+2 more)
 
 ### Community 333 - "sys"
-Cohesion: 0.03
-Nodes (48): lexemes(), main(), main(), main(), main(), menu(), download(), find_download_links() (+40 more)
+Cohesion: 0.04
+Nodes (47): check_midi_performance(), lexemes(), main(), main(), main(), main(), main(), parse_hex() (+39 more)
 
 ### Community 334 - "GmSynth.cpp"
 Cohesion: 0.33
@@ -2018,10 +2017,6 @@ Nodes (9): Domain, clock, den, epoch, n, num, slot, ticks (+1 more)
 ### Community 352 - "setMouseCaptured"
 Cohesion: 0.38
 Nodes (4): onKey(), onMouseButton(), onPointerLockChange(), setMouseCaptured()
-
-### Community 353 - "drive_memdiff.py"
-Cohesion: 0.26
-Nodes (5): main(), parse_hex(), read_word(), runs(), Server
 
 ### Community 355 - "Paquet Android"
 Cohesion: 0.12
@@ -3152,16 +3147,16 @@ Nodes (4): libretro, name, runs-on, timeout-minutes
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Dsp56001::Core` connect `Dsp56001::Core` to `Dsp56001Ops.cpp`, `Dsp56001Sci.cpp`, `runSeed`, `SpinKey`, `Ssi`, `Dsp56001.cpp`, `string`, `Dsp56001::Core::write_memory`, `.read_memory`, `State`, `.dsp_sub56`?**
-  _High betweenness centrality (0.051) - this node is a cross-community bridge._
+  _High betweenness centrality (0.050) - this node is a cross-community bridge._
 - **Are the 29 inferred relationships involving `Machine` (e.g. with `main()` and `runDueFrames()`) actually correct?**
   _`Machine` has 29 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `setup_`, `ABCD`, `ABCD_LOOP` to the rest of the system?**
   _6433 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Instr` be split into smaller, more focused modules?**
   _Cohesion score 0.006734006734006734 - nodes in this community are weakly interconnected._
-- **Why does `Bus` connect `Bus` to `Crossbar`, `Mfp`, `Machine`, `IoBlock`, `Fdc`, `DmaSound`, `HeatMapView.cpp`, `.mmuTranslate`, `main`, `.setDateTime`, `CartDevice`, `.setCallback`, `Cpu68k`, `YM2149`, `.hardReset`, `Machine.cpp`, `Blitter`, `Bus.hpp`, `FalconNvram`, `Divergences NeoST ↔ Hatari — inventaire par sous-système`, `.read8`, `MoiraDataflow_cpp.h`, `.write8`, `Fpu.cpp`, `Ce qui est implémenté — par sous-système`, `Fpu`, `.write8`, `.initDrives`, `Frame`, `FalconMonitor`, `HeatMap`, `DEV.md — Guide développeur NeoST`, `MachineType`, `main`, `.write16`, `StePads`, `Scu`, `.checkArea`, `runDueFrames`, `Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)`, `TtRtc`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+- **Why does `Machine` connect `Machine` to `Mfp`, `SccModemPort`, `Shifter::glueSelfTest`, `Fdc`, `main`, `.setDateTime`, `Chantier CLOSURE (Sync) — état de l'enquête`, `Cpu68k`, `.hardReset`, `Machine::onHbl`, `run`, `dsp56001_logic.cpp`, `Machine.cpp`, `media_writeback_logic.cpp`, `.runTo`, `.write8`, `neostUpdateIpl`, `Rtc`, `testStateLost`, `EmuFiber`, `watchrange_logic.cpp`, `Ce qui est implémenté — par sous-système`, `CartridgeKey`, `AvTracker`, `Rig`, `Session`, `FalconIde`, `Frame`, `Scc`, `PortDevices`, `DEV.md — Guide développeur NeoST`, `MfpModemPort`, `MachineType`, `main`, `FdcRig`, `cstdio`, `.write16`, `runDueFrames`, `HeatMapWindow.cpp`, `FalconAudio`?**
+  _High betweenness centrality (0.036) - this node is a cross-community bridge._
 - **Should `App` be split into smaller, more focused modules?**
   _Cohesion score 0.00904977375565611 - nodes in this community are weakly interconnected._
-- **Why does `Ikbd` connect `Ikbd` to `.hardReset`, `Machine.cpp`, `cstdio`, `JoystickMode`, `.read8`, `Machine`, `CustomW`, `MouseMode`, `runDueFrames`, `.setCallback`, `Scc`, `MidiAcia`, `Rig`, `CustomR`?**
-  _High betweenness centrality (0.029) - this node is a cross-community bridge._
+- **Why does `Shifter` connect `Shifter` to `algorithm`, `Shifter::glueSelfTest`, `Machine`, `VideoGlue`, `Bus`, `Chantier CLOSURE (Sync) — état de l'enquête`, `videl_logic.cpp`, `Passes d'audit et chasses aux bugs`, `.hardReset`, `Machine::onHbl`, `Videl`, `Machine.cpp`, `CrtEffectStack`, `.runTo`, `.write8`, `Ce qui est implémenté — par sous-système`, `VideoCounter`, `.geometryFor`, `stContentRegion`, `Scc`, `ScrollWrite`, `GlueView`, `MachineType`, `cstdio`, `GlueProbe`?**
+  _High betweenness centrality (0.033) - this node is a cross-community bridge._

@@ -1,6 +1,6 @@
 # Community 247
 
-> 306 nodes
+> 302 nodes
 
 ## Key Concepts
 
@@ -11,7 +11,6 @@
 - **osk_typed()** (16 connections) — `tools/run_libretro.py`
 - **libretro_netplay.py** (14 connections) — `tools/libretro_netplay.py`
 - **joy_core()** (13 connections) — `tools/run_libretro.py`
-- **emutos512_core()** (11 connections) — `tools/run_libretro.py`
 - **hd_writer_prg()** (11 connections) — `tools/run_libretro.py`
 - **play()** (10 connections) — `tools/run_libretro.py`
 - **case_hard_disk_old_state()** (9 connections) — `tools/run_libretro.py`
@@ -29,14 +28,15 @@
 - **case_input_autofire()** (7 connections) — `tools/run_libretro.py`
 - **case_input_devices()** (7 connections) — `tools/run_libretro.py`
 - **case_input_keys()** (7 connections) — `tools/run_libretro.py`
-- *... and 281 more nodes in this community*
+- **osk_script()** (7 connections) — `tools/run_libretro.py`
+- *... and 277 more nodes in this community*
 
 ## Relationships
 
 - [Community 36](Community_36.md) (74 shared connections)
-- [Community 80](Community_80.md) (47 shared connections)
+- [Community 80](Community_80.md) (51 shared connections)
 - [Community 26](Community_26.md) (13 shared connections)
-- [Community 20](Community_20.md) (10 shared connections)
+- [Community 20](Community_20.md) (8 shared connections)
 - [Community 204](Community_204.md) (4 shared connections)
 - [Community 3](Community_3.md) (3 shared connections)
 - [Community 333](Community_333.md) (2 shared connections)
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 673 (99%)
+- EXTRACTED: 666 (99%)
 - INFERRED: 7 (1%)
 - AMBIGUOUS: 0 (0%)
 

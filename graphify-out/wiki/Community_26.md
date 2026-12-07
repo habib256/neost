@@ -1,6 +1,6 @@
 # Community 26
 
-> 184 nodes
+> 175 nodes
 
 ## Key Concepts
 
@@ -10,13 +10,12 @@
 - **hashlib** (47 connections)
 - **compare_titles.py** (35 connections) — `tools/compare_titles.py`
 - **compare_sound.py** (25 connections) — `tools/compare_sound.py`
+- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
 - **title_cmd.py** (20 connections) — `tools/title_cmd.py`
 - **check_compare_titles.py** (19 connections) — `tools/check_compare_titles.py`
 - **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
-- **rank_unknowns.py** (17 connections) — `tools/rank_unknowns.py`
 - **audit_vbl_witness.py** (16 connections) — `tools/audit_vbl_witness.py`
 - **run_stblitter_bench.py** (16 connections) — `tools/run_stblitter_bench.py`
-- **sensitivity_unknown.py** (16 connections) — `tools/sensitivity_unknown.py`
 - **run_game_replay.py** (15 connections) — `tools/run_game_replay.py`
 - **run_stcpu_raster.py** (15 connections) — `tools/run_stcpu_raster.py`
 - **make_ref_traces.py** (14 connections) — `tools/make_ref_traces.py`
@@ -29,17 +28,18 @@
 - **one()** (11 connections) — `tools/compare_titles.py`
 - **main()** (11 connections) — `tools/run_stblitter_bench.py`
 - **run_mfp_iack_probe.py** (11 connections) — `tools/run_mfp_iack_probe.py`
-- *... and 159 more nodes in this community*
+- **hatari_shots()** (10 connections) — `tools/compare_titles.py`
+- *... and 150 more nodes in this community*
 
 ## Relationships
 
-- [Community 36](Community_36.md) (104 shared connections)
-- [Community 333](Community_333.md) (49 shared connections)
+- [Community 36](Community_36.md) (99 shared connections)
+- [Community 333](Community_333.md) (46 shared connections)
 - [Community 204](Community_204.md) (38 shared connections)
-- [Community 471](Community_471.md) (33 shared connections)
-- [Community 4](Community_4.md) (30 shared connections)
-- [Community 79](Community_79.md) (25 shared connections)
-- [Community 80](Community_80.md) (22 shared connections)
+- [Community 4](Community_4.md) (37 shared connections)
+- [Community 79](Community_79.md) (32 shared connections)
+- [Community 471](Community_471.md) (31 shared connections)
+- [Community 80](Community_80.md) (16 shared connections)
 - [Community 8](Community_8.md) (14 shared connections)
 - [Community 47](Community_47.md) (14 shared connections)
 - [Community 247](Community_247.md) (13 shared connections)
@@ -57,9 +57,9 @@
 - `tools/check_game_replays.py`
 - `tools/compare_sound.py`
 - `tools/compare_titles.py`
+- `tools/libretro_sync_campaign.py`
 - `tools/make_ref_traces.py`
 - `tools/probe_vroom_intro_glue.py`
-- `tools/rank_unknowns.py`
 - `tools/run_game_replay.py`
 - `tools/run_glue_sweep.py`
 - `tools/run_megaste_diag.py`
@@ -71,7 +71,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 854 (98%)
+- EXTRACTED: 834 (98%)
 - INFERRED: 15 (2%)
 - AMBIGUOUS: 0 (0%)
 
