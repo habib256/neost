@@ -108,11 +108,13 @@ def light_core_class():
             self.callbacks += 1
             return 0
 
-        def pixels(self, step):
+        def pixels(self, step, *, without_footer=False):
             """Un pixel sur `step` de la dernière image (XRGB, 24 bits utiles)."""
             if not self.vid:
                 return []
             ptr, w, h, pitch = self.vid
+            if without_footer:
+                h -= h // 8
             raw = C.string_at(ptr, pitch * (h - 1) + w * 4)
             words = memoryview(raw).cast("I")
             per_row = pitch // 4
@@ -121,10 +123,12 @@ def light_core_class():
                 out.extend(v & 0xFFFFFF for v in words[y * per_row:y * per_row + w:step])
             return out
 
-        def frame_digest(self):
+        def frame_digest(self, *, without_footer=False):
             if not self.vid:
                 return None
             ptr, w, h, pitch = self.vid
+            if without_footer:
+                h -= h // 8
             return hashlib.blake2b(C.string_at(ptr, pitch * (h - 1) + w * 4), digest_size=8).digest() + \
                 bytes([w & 255, w >> 8, h & 255, h >> 8])
 
@@ -212,20 +216,21 @@ class Bench:
         """Trames jusqu'au bureau : une image d'au moins trois couleurs (ni l'écran uni du
         démarrage, ni le sablier), inchangée pendant `stable` trames — l'écran d'accueil
         d'EmuTOS reste ~150 trames. Rend (trames, temps de cœur en ms) au début de la
-        plage stable, ou (None, temps) faute de bureau."""
+        plage stable, ou (None, temps) faute de bureau. Ignore le bas de l'image :
+        une barre d'état colorée sur un fond de démarrage uni imite sinon le bureau."""
         times, last, since, ok = [], None, 0, False
         for n in range(1, limit + 1):
             times.append(self.run())
             if n % 5:
                 continue
-            d = self.c.frame_digest()
+            d = self.c.frame_digest(without_footer=True)
             if d == last and ok:
                 since += 5
                 if since >= stable:
                     k = n - since
                     return k, sum(times[:k])
             else:
-                px = self.c.pixels(29)
+                px = self.c.pixels(29, without_footer=True)
                 ok = len(set(px)) >= 3
                 since, last = 0, d
         return None, sum(times)
@@ -240,7 +245,7 @@ class Bench:
             times.append(ms)
             if n > 300 and self.led():
                 loading.append(ms)
-            if n % 10 == 0 and len(set(self.c.pixels(13))) > 8:
+            if n % 10 == 0 and len(set(self.c.pixels(13, without_footer=True))) > 8:
                 return n, times, loading
         return None, times, loading
 
@@ -379,7 +384,8 @@ def worker(module, machine, work, params, result_path):
         assert c.load(media / "ChuChu.st"), "load ChuChu.st failed"
         k, times, loading = b.wait_title()
         out["title_host_frames"] = k
-        out["title_core_ms"] = sum(times)
+        if k is not None:
+            out["title_core_ms"] = sum(times)
         b.put("loading_fast_frame_ms", loading)
         b.wait_drive_quiet()
         b.states("disk_", it)
@@ -388,16 +394,18 @@ def worker(module, machine, work, params, result_path):
         # 4. Programme actif : le même ChuChu Rocket lancé depuis C: (GEMDOS), à son
         #    écran titre. Pas de disquette : en démonstration, le jeu relit la sienne
         #    par moments, et chaque retro_run ferait alors jusqu'à huit trames.
-        assert c.load(media / "CHUCHU_L" / "CHUCHU.TOS"), "load CHUCHU.TOS failed"
-        k, _, _ = b.wait_title()
-        out["program_title_frames"] = k
-        b.frames(100)
-        b.put("program_frame_ms", b.frames(fr))
-        b.states("program_", it)
-        b.runahead("program_", 1, fr)
-        b.runahead("program_", 2, fr)
-        out["rss_after_program"] = rss_now()
-        c.lib.retro_unload_game()
+        if is_neost:
+            assert c.load(media / "CHUCHU_L" / "CHUCHU.TOS"), "load CHUCHU.TOS failed"
+            k, _, _ = b.wait_title()
+            out["program_title_frames"] = k
+            if k is not None:
+                b.frames(100)
+                b.put("program_frame_ms", b.frames(fr))
+                b.states("program_", it)
+                b.runahead("program_", 1, fr)
+                b.runahead("program_", 2, fr)
+                out["rss_after_program"] = rss_now()
+            c.lib.retro_unload_game()
 
         # 5. Le chargement à vitesse exacte : une trame émulée par retro_run, FDC actif.
         if is_neost:
@@ -406,7 +414,8 @@ def worker(module, machine, work, params, result_path):
             assert c.load(media / "ChuChu.st")
             k, times, loading = b.wait_title(limit=8000)
             out["title_exact_frames"] = k
-            out["title_exact_core_ms"] = sum(times)
+            if k is not None:
+                out["title_exact_core_ms"] = sum(times)
             b.put("loading_exact_frame_ms", loading)
             c.lib.retro_unload_game()
         out["rss_peak"] = rss_peak()
@@ -444,7 +453,7 @@ ROWS = [
     ("desktop_disk_frames", "Trames jusqu'au bureau, disks/diskA.st", "trames", "v"),
     ("desktop_disk_core_ms", "Temps de cœur jusqu'au bureau, diskA.st", "ms", "v"),
     ("idle_frame_ms", "Trame émulée, bureau au repos", "ms", "t"),
-    ("program_frame_ms", "Trame émulée, programme actif (ChuChu Rocket, C:)", "ms", "t"),
+    ("program_frame_ms", "Trame émulée après le lancement de ChuChu Rocket (NeoST, C:)", "ms", "t"),
     ("loading_exact_frame_ms", "Trame émulée, chargement disquette (vitesse exacte)", "ms", "t"),
     ("loading_fast_frame_ms", "retro_run, chargement disquette accéléré (≤ 8 trames)", "ms", "t"),
     ("title_host_frames", "Trames de l'hôte jusqu'au titre (ChuChu.st, accéléré)", "trames", "v"),

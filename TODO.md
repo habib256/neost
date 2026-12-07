@@ -658,11 +658,12 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
   d'IPF fourni par l'auteur au boot et au premier écran de jeu, noter ce que l'absence de
   DPLL pendant l'émulation fait tomber. Préalable à toute annonce « IPF sans capsimg ».
 - **Trame émulée : l'écart avec hatariB** · P2 ⭘ — le relevé du 2026-12-07
-  (`docs/LIBRETRO.md`, « Face à hatariB ») rapproche les réglages sur ST 1 Mio et
-  confirme que hatariB émule plus vite une trame nue et que NeoST est plus rapide
-  sous anticipation. À faire : profiler la trame sous programme actif, comprendre
-  le démarrage sans disquette (875 appels pour NeoST, 280 pour hatariB) et mesurer
-  le cœur `hatari`, qui n'a pas su rendre un état au banc.
+  (`docs/LIBRETRO.md`, « Nouveau relevé au bureau GEM ») donne l'avantage à NeoST
+  PGO+LTO sur le bureau stabilisé du ST 1 Mio. En course dans *Vector Rally* sur STE,
+  le raccourci de lecture RAM ramène NeoST PGO+LTO à 1,044 ms face à 0,746 ms
+  pour hatariB (même disquette). À faire : examiner la fin de trame du Shifter
+  et la synchronisation CPU sur d'autres jeux, comparer l'anticipation au
+  bureau stabilisé et mesurer le cœur `hatari`.
 - **Module PGO+LTO : Linux et Windows** · P3 ⭘ — le paquet macOS sort de
   `tools/build_libretro_pgo.sh` depuis le 2026-12-03 (14 à 24 % par trame émulée, états
   identiques au module -O3 ; le job n'a pas encore tourné en CI). Linux (GCC :

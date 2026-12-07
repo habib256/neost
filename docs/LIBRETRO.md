@@ -476,7 +476,7 @@ hatariB les annonce déjà. Les arguments tiennent si chacun porte sa preuve :
 | **IPF sans bibliothèque à fournir** | Décodeur libre dans le cœur (`src/io/IpfImage.*`, adapté de MAME, BSD-3) : rien à déposer dans le dossier système, Android compris | **Un seul titre IPF validé** (*Hammerfist*) — « Campagne IPF » ; pas de DPLL pendant l'émulation (`docs/IMPLEMENTED.md`, « Images IPF ») |
 | **Netplay fiable sur IPF** | Les bits faibles tirent d'un générateur xorshift **sérialisé** (`Fdc::rng_`) : deux pairs relisent les mêmes octets ; les **écritures** sur IPF et STX voyagent dans l'état (v2, 2026-11-25) | — |
 | **Déterminisme démontré** | Contrat écrit (`docs/SERVER.md` § 1), horloges hôte figées (`freezeHostClocks`), `--state-hash-every` et `tools/run_determinism.py` au palier `fast`, reprise d'état comprise | Le déclarer au frontend : `savestate_features = "deterministic"` dans le `.info` |
-| **États bon marché** | 0,41 / 0,52 ms par sauvegarde / reprise pour une trame ≈ 1 ms (mesures plus bas) : avec une trame d'anticipation, chaque trame affichée coûte deux trames émulées, une sauvegarde et une reprise, ≈ 2,9 ms | Mesuré face à hatariB le 2026-12-03 (« Face à hatariB », plus bas) : la reprise et l'anticipation sont à NeoST, la trame émulée nue à hatariB |
+| **États bon marché** | 0,41 / 0,52 ms par sauvegarde / reprise pour une trame ≈ 1 ms (mesures plus bas) : avec une trame d'anticipation, chaque trame affichée coûte deux trames émulées, une sauvegarde et une reprise, ≈ 2,9 ms | Comparatif historique « Face à hatariB » et mesure révisée « Nouveau relevé au bureau GEM », ci-dessous |
 
 Rien de cette section ne parle du futur cœur 68000 ni du TT et du Falcon : le cœur libretro se
 présente sur ce qu'il fait le jour où il paraît.
@@ -730,25 +730,24 @@ chargée (charge moyenne 5 à 6) : ordres de grandeur, pas des écarts fins.
 | Grandeur | NeoST | hatariB 1.1 |
 |---|---|---|
 | Trame émulée, bureau au repos | 1,00 ms | **0,76 ms** |
-| Trame émulée, programme actif | 2,01 ms | **1,11 ms** |
+| Trame émulée après le lancement de ChuChu Rocket | 2,01 ms | — |
 | `retro_serialize`, bureau | **0,26 ms** | 0,30 ms |
 | `retro_unserialize`, bureau | **0,26 ms** | 5,85 ms |
 | `retro_unserialize`, disquette montée | **0,40 ms** | 6,00 ms |
 | Trame affichée, 1 trame d'anticipation, bureau | **2,56 ms** | 7,99 ms |
 | Trame affichée, 2 trames d'anticipation, bureau | **3,50 ms** | 8,74 ms |
-| Trame affichée, 1 trame d'anticipation, programme | **5,04 ms** | 8,59 ms |
-| Trame affichée, 2 trames d'anticipation, programme | **6,98 ms** | 9,71 ms |
+| Trame affichée, 1 trame d'anticipation, programme | 5,04 ms | — |
+| Trame affichée, 2 trames d'anticipation, programme | 6,98 ms | — |
 | État, borne annoncée (bureau) | **2,9 Mo** | 8,0 Mo |
 | Trames jusqu'au bureau, lecteur vide | 875 | **280** |
 | Mémoire résidente due au module, bureau | **30 Mo** | 70 Mo |
 | Module | **15,8 Mo** (universel) | 32,8 Mo (universel) |
 | Rappels du frontend par trame | **21** | 87 |
 
-Ce que les chiffres disent : **hatariB émule une trame plus vite** (de 24 % au bureau à
-45 % sous un programme, à ses réglages par défaut) ; **NeoST reprend un état vingt fois
-plus vite**, si bien que chaque trame affichée sous anticipation lui coûte de 1,4 à 3 fois
-moins. hatariB atteint le bureau en trois fois moins de trames lecteur vide. Rien ici ne
-mesure la fidélité.
+Les lignes hatariB au bureau sont historiques. Le détecteur incluait la barre
+d'état et s'arrêtait sur un fond de démarrage uni. Le chargement direct de
+`CHUCHU.TOS` depuis C: est propre à NeoST dans ce banc. Le relevé hatariB
+a enregistré des temps malgré l'expiration de l'attente de l'écran du jeu.
 
 #### Mesure avec réglages rapprochés (2026-12-07)
 
@@ -764,16 +763,80 @@ démarrage des deux cœurs restent propres à chaque implémentation.
 | Médiane | NeoST avant les compteurs | NeoST avec les compteurs désactivés | hatariB 1.1 |
 |---|---:|---:|---:|
 | Trame au bureau | 0,813 ms | 0,810 ms | 0,624 ms |
-| Trame sous ChuChu Rocket sur C: | 1,701 ms | 1,720 ms | 1,038 ms |
+| Trame après le lancement de ChuChu Rocket sur C: | 1,701 ms | 1,720 ms | — |
 | Restauration du dernier état au bureau | 0,185 ms | 0,181 ms | 4,131 ms |
 | Trame affichée avec anticipation d'une trame, au bureau | 1,936 ms | 1,934 ms | 5,681 ms |
 | Appels jusqu'au bureau, lecteur vide | 875 | 875 | 280 |
 
+Les valeurs hatariB au bureau de ce tableau décrivent la fenêtre repérée par
+l'ancien détecteur. Le gain sous anticipation indiqué pour cette fenêtre
+est à remesurer au bureau stabilisé.
+
 Le relevé situe le coût des compteurs désactivés. L'écart entre les deux
 binaires NeoST varie de −0,4 % au bureau à +1,1 % sous ChuChu Rocket.
-Les mesures incluent les callbacks du frontend de test. L'écart de vitesse
-par trame reste en faveur de hatariB et celui sous anticipation en faveur de
-NeoST. La charge moyenne sur une minute variait de 2,2 à 4,5.
+Les mesures incluent les callbacks du frontend de test.
+La charge moyenne sur une minute variait de 2,2 à 4,5.
+
+Sur le même ST 1 Mio au bureau, sept passes alternées de 600 trames donnent
+**0,8460 ms** pour la compilation Release standard et **0,6840 ms** avec
+PGO+LTO (min–max des médianes de passe : 0,8343–0,8734 ms et 0,6738–0,7073 ms).
+Les compteurs et l'insertion automatique de B sont désactivés dans les deux
+binaires. Les images du bureau et les états sont identiques aux points comparés.
+Le binaire optimisé utilise la recette `tools/build_libretro_pgo.sh` des paquets
+macOS.
+
+#### Nouveau relevé au bureau GEM
+
+Sept passes alternées de 800 trames au bureau stabilisé, même EmuTOS FR,
+ST 1 Mio, vidéo 320 × 200 et audio 48 kHz. La barre d'état de hatariB est
+coupée (`hatarib_statusbar=0`). Les formats vidéo et la cadence sont vérifiés
+après le chargement (50,0527 Hz pour NeoST, 50 Hz annoncés par hatariB).
+
+| Mesure | NeoST PGO+LTO | hatariB 1.1 |
+|---|---:|---:|
+| Médiane au bureau | **0,6722 ms** | 1,0480 ms |
+| Min–max des médianes de passe | 0,6714–0,6837 ms | 1,0381–1,0661 ms |
+| Début de la plage de bureau détectée | 875 appels | 895 appels |
+
+Avec la barre d'état activée, l'ancien détecteur indique 280 appels et la
+première fenêtre de 200 trames mesure 0,630 ms. La capture montre le fond
+uni du démarrage avec la barre d'état. Plus tard, le bureau visible donne
+environ 1,04 ms. Le détecteur ignore désormais le huitième inférieur de
+l'image dans le test de couleur et dans la comparaison de stabilité.
+
+#### Jeu actif sur STE
+
+Sept passes alternées de 120 trames de *Vector Rally* v1.0, sur un Mac M1
+avec 1 Mio, EmuTOS 256 Kio FR et une sortie de 320 × 200 à 50 Hz,
+avec audio à 48 kHz. Les deux cœurs démarrent le même programme par
+`#AUTO:A:\VRALLY.PRG` depuis la même image de disquette. Le banc reprend le
+début de la première course avant chaque passe, maintient Espace pour
+accélérer et vérifie que le HUD affiche un score qui progresse.
+
+| Module | Médiane par trame | Min–max des médianes de passe |
+|---|---:|---:|
+| NeoST Release | 1,3074 ms | 1,3056–1,3253 ms |
+| NeoST PGO+LTO avant le raccourci RAM | 1,0944 ms | 1,0792–1,1161 ms |
+| NeoST PGO+LTO avec le raccourci RAM | 1,0441 ms | 1,0383–1,0599 ms |
+| hatariB 1.1 en cycle exact | **0,7456 ms** | 0,7413–0,7467 ms |
+
+Le raccourci coûte 4,6 % de moins sur cette course avec PGO+LTO. Il traite les
+mots lus en ST-RAM ordinaire, dont les deux octets sont déjà validés par le
+décodage rapide du bus. Le 68000 met toujours à jour le bus de données et
+termine le cycle /UDS. Le profil de la course place la lecture de mots, la
+fin de trame du Shifter et la synchronisation CPU en tête.
+Les trois binaires NeoST donnent la même vidéo et le même PCM sur 150
+trames de la course ainsi que des états identiques avant et après. Au
+bureau GEM du ST, le même changement fait passer NeoST PGO+LTO de
+0,6724 à 0,6670 ms sur sept passes de 600 trames.
+
+Le disque du dépôt permet de rejouer le banc.
+
+```sh
+media=$(mktemp -d)
+bsdtar -xf disks/VECRALLY-V.1.7z -C "$media"
+python3 tools/libretro_game_bench.py "$media/VECRALLY/VECRALLY.ST" ./build-libretro/neost_libretro.dylib /chemin/vers/hatarib.dylib
+```
 
 ### Comparaison des cœurs libretro
 

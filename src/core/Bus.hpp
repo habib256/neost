@@ -228,10 +228,17 @@ public:
     // ⚠ ioAccessWidth_ n'est PAS posé ici : il n'est consulté que par les
     // gestionnaires MMIO et par la zone RAM « void », deux chemins que ce raccourci
     // ne peut pas atteindre par construction.
+    bool read16FastRam(uint32_t addr, uint16_t& word) {
+        const uint32_t limit = cpuFastLimit();
+        if (addr < 8 || addr >= limit || addr + 1 >= limit) return false;
+        word = uint16_t((ram[addr] << 8) | ram[addr + 1]);
+        return true;
+    }
+
     uint16_t read16(uint32_t address) {
         const uint32_t addr = normalizeAddress(address);
-        if (addr + 1 < cpuFastLimit() && addr >= 8)       // $0-$7 : ROM, cf. read8
-            return uint16_t((ram[addr] << 8) | ram[addr + 1]);
+        uint16_t word;
+        if (read16FastRam(addr, word)) return word;
         const uint32_t off = addr - romBase;             // cf. read8 : non signé
         // ⚠ `off + 1` seul déborderait à 0 quand off == 0xFFFFFFFF (addr == romBase-1,
         // p.ex. $DFFFFF sous un TOS 256 Ko) → `0 < rom.size()` vrai → rom[0xFFFFFFFF]
