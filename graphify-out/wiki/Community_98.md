@@ -1,61 +1,50 @@
 # Community 98
 
-> 38 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **MoiraALU_cpp.h** (42 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **i64** (27 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **NBIT()** (18 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **CLIP()** (15 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **ZERO()** (14 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::shift()** (8 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::addsub()** (6 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::bitfield()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::cmp()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::mulls()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::mullu()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::bcd()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divlu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divs()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::logic()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::muls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::mulu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::setMoveFlags()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::setUndefinedDIVS()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::setUndefinedDIVSL()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::setUndefinedDIVUL()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **CARRY()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **MSBIT()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- *... and 13 more nodes in this community*
+- **Rect** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_get_system_av_info()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **frameScale()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **geometryFor()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **presentVideo()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **fillAvInfo()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **frameRect()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **sendFrame()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_system_av_info** (5 connections) — `src/libretro/libretro.h`
+- **aspectFor()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **presentPaused()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **FrameScale** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **geometry** (1 connections) — `src/libretro/libretro.h`
+- **timing** (1 connections) — `src/libretro/libretro.h`
+- **x** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **y** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **h** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **w** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **x** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **y** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (24 shared connections)
-- [Community 58](Community_58.md) (12 shared connections)
-- [Community 112](Community_112.md) (8 shared connections)
-- [Community 16](Community_16.md) (6 shared connections)
-- [Community 207](Community_207.md) (6 shared connections)
-- [Community 18](Community_18.md) (6 shared connections)
-- [Community 166](Community_166.md) (2 shared connections)
-- [Community 284](Community_284.md) (2 shared connections)
-- [Community 370](Community_370.md) (2 shared connections)
-- [Community 134](Community_134.md) (2 shared connections)
-- [Community 184](Community_184.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
+- [Community 54](Community_54.md) (13 shared connections)
+- [Community 402](Community_402.md) (4 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 508](Community_508.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 255](Community_255.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraALU_cpp.h`
-- `extern/moira/Moira/MoiraTypes.h`
+- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 142 (92%)
-- INFERRED: 12 (8%)
+- EXTRACTED: 50 (91%)
+- INFERRED: 5 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

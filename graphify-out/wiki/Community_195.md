@@ -1,47 +1,43 @@
 # Community 195
 
-> 21 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.reg()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.command()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.finish()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.select()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **live** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **psg** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **sched** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **mainLoopBody()** (6 connections) — `src/web/main_web.cpp`
+- **produceAudioFrame()** (6 connections) — `src/web/main_web.cpp`
+- **neost_touch_tap()** (5 connections) — `src/web/main_web.cpp`
+- **neost_web_parked_frame()** (5 connections) — `src/web/main_web.cpp`
+- **runDueFrames()** (5 connections) — `src/web/main_web.cpp`
+- **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
+- **touchLeft()** (5 connections) — `src/web/main_web.cpp`
+- **touchRight()** (5 connections) — `src/web/main_web.cpp`
+- **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
+- **neost_touch_buttons()** (4 connections) — `src/web/main_web.cpp`
+- **neost_touch_mouse()** (4 connections) — `src/web/main_web.cpp`
+- **neost_web_tick()** (4 connections) — `src/web/main_web.cpp`
+- **neost_web_park_due()** (3 connections) — `src/web/main_web.cpp`
+- **pollHostInput()** (3 connections) — `src/web/main_web.cpp`
+- **mainLoop()** (2 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 81](Community_81.md) (5 shared connections)
-- [Community 176](Community_176.md) (3 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 68](Community_68.md) (21 shared connections)
+- [Community 410](Community_410.md) (2 shared connections)
+- [Community 446](Community_446.md) (1 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_data_crc_write_logic.cpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (76%)
-- INFERRED: 9 (24%)
+- EXTRACTED: 43 (91%)
+- INFERRED: 4 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

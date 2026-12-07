@@ -8,7 +8,7 @@
 //
 //  Ce module ne connaît ni Machine ni la session de l'adaptateur : l'adaptateur lui
 //  donne un rappel de touche et un rappel d'informations (oskSetHost), lui passe la
-//  manette brute à chaque trame (oskInput) et lui confie l'image (oskCompose).
+//  manette brute à chaque trame (oskInput) et lui confie l'image (composeOverlay).
 //
 //  ⚠ Déterminisme — choix documenté dans Osk.cpp, « Pourquoi l'état est sérialisé ».
 //  En bref : TOUT ce qui décide d'une touche du ST (ouvert/fermé, curseur, touches
@@ -22,8 +22,11 @@
 // =============================================================================
 #pragma once
 
+#include <array>
+
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
@@ -55,9 +58,29 @@ struct OskInfo {
     std::string media;     // « A: Bubble Ghost (1/2) »
     bool paused = false;   // rempli par le module
 };
+enum class MediaAction { Previous, Next, ToggleTray, ToggleDrive };
+struct MediaMenu {
+    char drive = 'A';
+    bool available = false;
+    bool open = false;
+    std::size_t selected = 0;
+    std::vector<std::string> labels;
+};
+struct PerformanceInfo {
+    struct Window {
+        std::size_t count = 0;
+        int64_t mean = 0, peak = 0;   // µs
+    };
+    bool enabled = false;
+    Window displayed, hidden;
+    std::optional<int64_t> reset, save, restore;
+};
 struct OskHost {
     void (*key)(uint8_t scancode, bool down) = nullptr;   // → Machine::keyEvent
     OskInfo (*info)() = nullptr;                          // lu seulement aide ouverte
+    MediaMenu (*mediaMenu)(unsigned rows) = nullptr;
+    void (*mediaAction)(MediaAction action) = nullptr;
+    PerformanceInfo (*performance)() = nullptr;
 };
 void oskSetHost(const OskHost& host);
 
@@ -96,9 +119,11 @@ OskFilter oskInput(uint32_t pad, retro_input_state_t input);
 bool oskPaused();
 
 // Image : `src` pointe le premier pixel du cadre (XRGB8888), `pitchPixels` la largeur du
-// tampon. Rend une copie avec le clavier ou l'aide par-dessus (pitch = w pixels), ou
+// tampon. Rend une copie avec le clavier, l'aide ou les témoins A/B (pitch = w pixels), ou
 // nullptr quand rien n'est à dessiner — l'adaptateur envoie alors le tampon tel quel.
-const uint32_t* oskCompose(const uint32_t* src, std::size_t pitchPixels, int w, int h);
+// Un caractère nul dans driveBadges masque le lecteur correspondant.
+const uint32_t* composeOverlay(const uint32_t* src, std::size_t pitchPixels, int w, int h,
+                               const std::array<char, 2>& driveBadges, const std::string& timing);
 
 // --- État (fin du tampon de retro_serialize) ---------------------------------------
 constexpr std::size_t kOskStateBytes = 32;    // « LROSK2\0 » + 24 octets

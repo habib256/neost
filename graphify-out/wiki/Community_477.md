@@ -4,25 +4,26 @@
 
 ## Key Concepts
 
-- **JoystickMode** (6 connections) — `src/io/Ikbd.hpp`
-- **JOY_AUTO** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_FIRE** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_KEYCODE** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_MONITOR** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_OFF** (1 connections) — `src/io/Ikbd.hpp`
+- **ExtendedRig** (7 connections) — `tests/scc_extended_read_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_extended_read_logic.cpp`
+- **.extended()** (2 connections) — `tests/scc_extended_read_logic.cpp`
+- **.ExtendedRig()** (2 connections) — `tests/scc_extended_read_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_extended_read_logic.cpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 212](Community_212.md) (2 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
+- `tests/scc_extended_read_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

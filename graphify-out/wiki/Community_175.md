@@ -1,27 +1,49 @@
 # Community 175
 
-> 4 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **HardDiskSlots** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **acsi** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ide** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **scsi** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Rig** (23 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **live** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
 
 ## Relationships
 
-- [Community 150](Community_150.md) (2 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Community 190](Community_190.md) (3 shared connections)
+- [Community 176](Community_176.md) (3 shared connections)
+- [Community 189](Community_189.md) (2 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `tests/fdc_track_id_location_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 30 (77%)
+- INFERRED: 9 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,31 +1,45 @@
 # Community 460
 
-> 7 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
-- **string** (7 connections)
-- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
-- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
-- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
-- **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
-- **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
+- **FalconCpu** (11 connections) — `src/core/MachineType.hpp`
+- **.setFalconCpu()** (9 connections) — `src/core/Machine.hpp`
+- **.setFalconCpu()** (5 connections) — `src/core/Cpu68k.hpp`
+- **falconCpuIs040()** (5 connections) — `src/core/MachineType.hpp`
+- **falconCpuName()** (4 connections) — `src/core/MachineType.hpp`
+- **.setFalcon040()** (3 connections) — `src/core/Bus.hpp`
+- **Cpu68k::falconCpu()** (3 connections) — `src/core/Cpu68k.cpp`
+- **Mc68030** (1 connections) — `src/core/MachineType.hpp`
+- **Mc68040** (1 connections) — `src/core/MachineType.hpp`
+- **Mc68LC040** (1 connections) — `src/core/MachineType.hpp`
 
 ## Relationships
 
-- [Community 129](Community_129.md) (9 shared connections)
-- [Community 117](Community_117.md) (6 shared connections)
-- [Community 294](Community_294.md) (1 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 62](Community_62.md) (3 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 101](Community_101.md) (2 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 270](Community_270.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (72%)
-- INFERRED: 8 (28%)
+- EXTRACTED: 20 (62%)
+- INFERRED: 12 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

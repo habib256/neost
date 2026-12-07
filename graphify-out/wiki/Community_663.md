@@ -1,36 +1,28 @@
 # Community 663
 
-> 4 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **7. IKBD / ACIA / MIDI (acia.c, ikbd.c, midi.c)** (11 connections) — `docs/HATARI_MAPPING.md`
-- **.peripheralReset()** (4 connections) — `src/core/Bus.hpp`
-- **.resbReset()** (2 connections) — `src/core/DmaSound.hpp`
-- **.resetHw()** (2 connections) — `src/io/Ikbd.hpp`
+- **.floppyCommandActive()** (3 connections) — `src/io/Fdc.hpp`
+- **2026-11-25 — Libretro : archives, options en français, netplay au clavier** (3 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 166](Community_166.md) (2 shared connections)
-- [Community 81](Community_81.md) (2 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 560](Community_560.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
-- `src/core/Bus.hpp`
-- `src/core/DmaSound.hpp`
-- `src/io/Ikbd.hpp`
+- `CHANGELOG.md`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (25%)
-- INFERRED: 12 (75%)
+- EXTRACTED: 2 (40%)
+- INFERRED: 3 (60%)
 - AMBIGUOUS: 0 (0%)
 
 ---

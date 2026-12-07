@@ -1,39 +1,45 @@
 # Community 213
 
-> 8 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Écarts voulus — ne pas réaligner** (10 connections) — `docs/HATARI_DIVERGENCES.md`
-- **6. ACIA 6850, IKBD HD6301, MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.bootRom()** (2 connections) — `src/io/Ikbd.hpp`
-- **.resetHw()** (2 connections) — `src/io/Ikbd.hpp`
-- **.sciFramingError()** (2 connections) — `src/io/Ikbd.hpp`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Rig** (19 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.advance()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.next()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.due()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.cmd()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.data()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.queued()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.fullRdr()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.drainKeys()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.froggies()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **initializer_list** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
 
 ## Relationships
 
-- [Community 25](Community_25.md) (4 shared connections)
-- [Community 7](Community_7.md) (3 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
+- [Community 7](Community_7.md) (4 shared connections)
+- [Community 176](Community_176.md) (3 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 - [Community 46](Community_46.md) (1 shared connections)
 - [Community 327](Community_327.md) (1 shared connections)
-- [Community 264](Community_264.md) (1 shared connections)
-- [Community 283](Community_283.md) (1 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Ikbd.hpp`
+- `tests/ikbd_output_capacity_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (38%)
-- INFERRED: 13 (62%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

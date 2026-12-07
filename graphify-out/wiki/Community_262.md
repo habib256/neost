@@ -1,42 +1,38 @@
 # Community 262
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **SccModemPort** (14 connections) — `src/net/HayesModem.cpp`
-- **makeSccModemPort()** (8 connections) — `src/net/HayesModem.cpp`
-- **.setRi()** (4 connections) — `src/net/HayesModem.cpp`
-- **.SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
-- **.~SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
-- **.dtr()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::dropIncoming()** (3 connections) — `src/net/HayesModem.cpp`
-- **.dtrAsserted()** (3 connections) — `src/io/Scc.hpp`
-- **function** (3 connections)
-- **Scc** (3 connections)
-- **ring_** (3 connections) — `src/net/HayesModem.cpp`
-- **ch_** (1 connections) — `src/net/HayesModem.cpp`
+- **InterruptRig** (10 connections) — `tests/scc_mie_ius_logic.cpp`
+- **testSccMieIus()** (8 connections) — `tests/scc_mie_ius_logic.cpp`
+- **scc_mie_ius_logic.cpp** (6 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.write()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.control()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.master()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.receive()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.InterruptRig()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
+- **main()** (2 connections) — `tests/scc_mie_ius_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_mie_ius_logic.cpp`
 
 ## Relationships
 
-- [Community 200](Community_200.md) (8 shared connections)
-- [Community 354](Community_354.md) (2 shared connections)
-- [Community 608](Community_608.md) (2 shared connections)
-- [Community 88](Community_88.md) (2 shared connections)
-- [Community 168](Community_168.md) (2 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
-- [Community 101](Community_101.md) (1 shared connections)
+- [Community 212](Community_212.md) (4 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
+- [Community 176](Community_176.md) (2 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
-- `src/net/HayesModem.cpp`
+- `tests/scc_mie_ius_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (83%)
-- INFERRED: 6 (17%)
+- EXTRACTED: 28 (85%)
+- INFERRED: 5 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

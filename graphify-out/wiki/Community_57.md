@@ -1,63 +1,61 @@
 # Community 57
 
-> 25 nodes
+> 66 nodes
 
 ## Key Concepts
 
-- **TtScsi** (38 connections) — `src/io/TtScsi.hpp`
-- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
-- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
-- **.mount()** (10 connections) — `src/io/TtScsi.hpp`
-- **.write()** (7 connections) — `src/io/TtScsi.hpp`
-- **.unmount()** (7 connections) — `src/io/TtScsi.hpp`
-- **.read()** (6 connections) — `src/io/TtScsi.hpp`
-- **Bus::resetTtIo()** (5 connections) — `src/core/Bus.cpp`
-- **.reset()** (5 connections) — `src/io/TtScsi.hpp`
-- **.resetDmac()** (4 connections) — `src/io/TtScsi.hpp`
-- **.resetDmac()** (4 connections) — `src/io/TtScsi.hpp`
-- **Bus** (4 connections)
-- **.resetTtSccDma()** (3 connections) — `src/core/Bus.hpp`
-- **.dmaControlReg()** (2 connections) — `src/io/TtScsi.hpp`
-- **.dmaCount()** (2 connections) — `src/io/TtScsi.hpp`
-- **.dmaPointer()** (2 connections) — `src/io/TtScsi.hpp`
-- **TtScsi::resetDmac()** (2 connections) — `src/io/TtScsi.cpp`
-- **2026-12-04 — Falcon030 : SCSI 5380 par le DMA ST ; TT : MC68881 au choix** (2 connections) — `CHANGELOG.md`
-- **array** (1 connections)
-- **string** (1 connections)
-- **Ncr5380** (1 connections)
-- **count_** (1 connections) — `src/io/TtScsi.hpp`
-- **dmaControl_** (1 connections) — `src/io/TtScsi.hpp`
-- **pointer_** (1 connections) — `src/io/TtScsi.hpp`
-- **residue_** (1 connections) — `src/io/TtScsi.hpp`
+- **loadContent()** (60 connections) — `src/libretro/neost_libretro.cpp`
+- **string** (48 connections)
+- **unpackArchive()** (21 connections) — `src/libretro/neost_libretro.cpp`
+- **mountHardDisk()** (18 connections) — `src/libretro/neost_libretro.cpp`
+- **Disk** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **extOf()** (16 connections) — `src/libretro/neost_libretro.cpp`
+- **floppyFile()** (13 connections) — `src/libretro/neost_libretro.cpp`
+- **readM3u()** (13 connections) — `src/libretro/neost_libretro.cpp`
+- **vector** (12 connections)
+- **mountInstalledDisks()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **privateCopy()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
+- **lower()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **neostSaveDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **resolveForeignDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **selectCartridge()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **siblingDisks()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **systemNeostDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **size** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **contentHasHardDisk()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **isFloppyExt()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **insideSaveDir()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **mountGemDirectory()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **parseMachine()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_set_environment()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
-- [Community 548](Community_548.md) (8 shared connections)
-- [Community 359](Community_359.md) (5 shared connections)
-- [Community 174](Community_174.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 137](Community_137.md) (4 shared connections)
-- [Community 100](Community_100.md) (4 shared connections)
-- [Community 172](Community_172.md) (3 shared connections)
-- [Community 19](Community_19.md) (3 shared connections)
-- [Community 23](Community_23.md) (3 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 402](Community_402.md) (2 shared connections)
-- [Community 454](Community_454.md) (2 shared connections)
+- [Community 54](Community_54.md) (73 shared connections)
+- [Community 187](Community_187.md) (52 shared connections)
+- [Community 18](Community_18.md) (6 shared connections)
+- [Community 103](Community_103.md) (5 shared connections)
+- [Community 41](Community_41.md) (4 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 239](Community_239.md) (3 shared connections)
+- [Community 376](Community_376.md) (3 shared connections)
+- [Community 560](Community_560.md) (2 shared connections)
+- [Community 462](Community_462.md) (2 shared connections)
+- [Community 255](Community_255.md) (2 shared connections)
+- [Community 321](Community_321.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
-- `src/core/DebugReport.cpp`
-- `src/io/TtScsi.cpp`
-- `src/io/TtScsi.hpp`
+- `src/libretro/neost_libretro.cpp`
+- `src/util/ImageKey.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 51 (54%)
-- INFERRED: 44 (46%)
+- EXTRACTED: 310 (91%)
+- INFERRED: 29 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

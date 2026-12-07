@@ -1,33 +1,27 @@
 # Community 526
 
-> 8 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **7zBuf.c** (5 connections) — `extern/lzma/7zBuf.c`
-- **7zBuf.h** (4 connections) — `extern/lzma/7zBuf.h`
-- **Buf_Create()** (3 connections) — `extern/lzma/7zBuf.c`
-- **Buf_Free()** (3 connections) — `extern/lzma/7zBuf.c`
-- **CBuf** (3 connections)
-- **Buf_Init()** (2 connections) — `extern/lzma/7zBuf.c`
-- **typedef()** (2 connections) — `extern/lzma/7zBuf.h`
-- **EXTERN_C_BEGIN** (1 connections)
+- **Space** (6 connections) — `src/io/Dsp56001.hpp`
+- **P** (1 connections) — `src/io/Dsp56001.hpp`
+- **X** (1 connections) — `src/io/Dsp56001.hpp`
+- **Y** (1 connections) — `src/io/Dsp56001.hpp`
 
 ## Relationships
 
-- [Community 349](Community_349.md) (2 shared connections)
-- [Community 400](Community_400.md) (1 shared connections)
-- [Community 285](Community_285.md) (1 shared connections)
-- [Community 538](Community_538.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zBuf.c`
-- `extern/lzma/7zBuf.h`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -82,7 +82,7 @@ constexpr uint32_t VO_NO_DE        = 0x10;
 // A32 : `inline` — la table est passée d'une unité de compilation à un en-tête
 // partagé par trois. Sans lui, chaque .cpp en emportait sa copie et le lien
 // refusait le doublon.
-inline int wakestate() {
+inline int defaultWakeState() {
     static const int v = [] {
         const char* s = std::getenv("NEOST_WS");
         const int n = s ? std::atoi(s) : 3;
@@ -90,9 +90,6 @@ inline int wakestate() {
     }();
     return v;
 }
-inline const int kWsInc    = (wakestate() == 1) ? 0 : (wakestate() == 3) ? 1
-                           : (wakestate() == 4) ? 2 : 3;   // WS2 = +3
-inline const int kWsHblAdj = (wakestate() == 1) ? -4 : 0;  // IRQ HBL : cpl−4 en WS1, cpl sinon
 constexpr int LINE_END_FULL      = 512;        // FIXE (LINE_END_CYCLE_FULL, hors table wakestate)
 
 // Table de timings de la Glue PAR MACHINE — port de VideoTimings[] ([D] video.c:927-1057 @ f0736b24).
@@ -120,22 +117,27 @@ struct Timing {
     int RemoveTopBorder_Pos, RemoveBottomBorder_Pos;   // 502 STF / 500 STE
     int Hbl_Pos_Hi, Hbl_Pos_Low_60, Hbl_Pos_Low_50;    // 224/508/512 (−4 en WS1)
 };
-inline const Timing kStf = {
-    kWsInc,
-    0,                    // Preload_Start_Hi (inutilisé en STF)
-    4 + kWsInc,
-    24 + kWsInc, 28 + kWsInc,
-    0,                    // Preload_Start_Low_60 (inutilisé en STF)
-    52 + kWsInc,
-    54 + kWsInc,
-    0,                    // Preload_Start_Low_50 (inutilisé en STF)
-    56 + kWsInc,
-    164 + kWsInc,
-    372 + kWsInc, 376 + kWsInc,
-    -50 + kWsInc, -10 + kWsInc,
-    502 + kWsInc, 502 + kWsInc,
-    224 + kWsHblAdj, 508 + kWsHblAdj, 512 + kWsHblAdj,
-};
+constexpr Timing stTiming(int ws) {
+    const int kWsInc = ws == 1 ? 0 : ws == 3 ? 1 : ws == 4 ? 2 : 3;
+    const int kWsHblAdj = ws == 1 ? -4 : 0;
+    return {
+        kWsInc,
+        0,                    // Preload_Start_Hi (inutilisé en STF)
+        4 + kWsInc,
+        24 + kWsInc, 28 + kWsInc,
+        0,                    // Preload_Start_Low_60 (inutilisé en STF)
+        52 + kWsInc,
+        54 + kWsInc,
+        0,                    // Preload_Start_Low_50 (inutilisé en STF)
+        56 + kWsInc,
+        164 + kWsInc,
+        372 + kWsInc, 376 + kWsInc,
+        -50 + kWsInc, -10 + kWsInc,
+        502 + kWsInc, 502 + kWsInc,
+        224 + kWsHblAdj, 508 + kWsHblAdj, 512 + kWsHblAdj,
+    };
+}
+inline constexpr Timing kStf[] = {stTiming(1), stTiming(2), stTiming(3), stTiming(4)};
 // [D] Valeurs STE recoupées par simulation de gstmcu @ 4a6db7cc (tools/run_gstmcu_bench.py) :
 //     HSync, fin de HBlank, HDE On/Off et longueurs de ligne, à 50 et 60 Hz.
 //     Détail : docs/REFERENCE_LADDER.md.
@@ -162,7 +164,9 @@ inline const Timing kSte = {
 // Config_IsMachineST()/STE().
 // A32 : prend le MODÈLE, plus un `Bus&`. Le GLUE vidéo n'a que faire du bus —
 // et cette dépendance-là interdisait de sortir la table de Shifter.cpp.
-inline const Timing& timing(MachineType m) { return machineIsSte(m) ? kSte : kStf; }
+inline const Timing& timing(MachineType m, int wake) {
+    return machineIsSte(m) ? kSte : kStf[machineHasWakeState(m) ? wake - 1 : 2];
+}
 constexpr int CyclesLine_Hi  = 224;
 constexpr int CyclesLine_60  = 508;
 constexpr int CyclesLine_50  = 512;

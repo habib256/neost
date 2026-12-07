@@ -1402,6 +1402,22 @@ void Fdc::refreshDriveSide() {
     if (driveSel_ >= 0) updateFloppyDensity(driveSel_);
 }
 
+Fdc::FloppyActivity Fdc::floppyActivity(int drive) const {
+    if (drive != driveSel_ || drive < 0 || !inserted(drive) || !motorOn())
+        return FloppyActivity::Idle;
+    switch (command_) {
+    case CMD_READSECTORS:
+    case CMD_READADDRESS:
+    case CMD_READTRACK:
+        return FloppyActivity::Read;
+    case CMD_WRITESECTORS:
+    case CMD_WRITETRACK:
+        return FloppyActivity::Write;
+    default:
+        return FloppyActivity::Motor;
+    }
+}
+
 // =============================================================================
 //  Modèle rotationnel : impulsions d'index.
 // =============================================================================

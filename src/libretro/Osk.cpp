@@ -69,7 +69,7 @@
 //  propre au clavier virtuel dans l'IKBD.
 //  Restent locaux (et le disent) : le toucher et la souris (RETRO_DEVICE_POINTER n'est
 //  pas transmis par le netplay — en réseau, piloter le clavier à la manette), et le
-//  DESSIN (oskCompose : jamais appelé sur une trame cachée, ne lit que l'état).
+//  DESSIN (composeOverlay : jamais appelé sur une trame cachée, ne lit que l'état).
 //  Conséquence voulue : une sauvegarde prise clavier ouvert se recharge clavier ouvert,
 //  avec ses touches tenues — l'Atari de l'état les tient aussi.
 //  L'option de pause est une option du cœur : en netplay, les deux pairs doivent avoir
@@ -314,7 +314,8 @@ unsigned g_repeatPeriod = 4;              // puis toutes les 4 trames
 constexpr uint32_t bit(unsigned id) { return 1u << id; }
 
 struct State {
-    uint8_t open = 0, help = 0, bottom = 1, cursor = 0;
+    uint8_t open = 0, bottom = 1, cursor = 0;
+    enum class Help : uint8_t { Off, Controls, Media, Performance } help = Help::Off;
     uint32_t prev = 0;        // manette brute de la trame précédente (fronts)
     uint32_t swallow = 0;     // boutons cachés au jeu jusqu'à leur relâchement
     uint8_t padKey = 0;       // scancode tenu par la manette
@@ -471,8 +472,8 @@ void closeKeyboard() {
 }
 
 void openHelp(bool on) {
-    if (!on && g.help) g.swallow |= g.prev;
-    g.help = on ? 1 : 0;
+    if (!on && helpOpen()) g.swallow |= g.prev;
+    g.help = on ? State::Help::Controls : State::Help::Off;
 }
 
 // =============================================================================
@@ -517,6 +518,22 @@ void drawGlyph(Canvas& cv, int x, int y, int sx, int sy, uint32_t cp, uint32_t c
         const uint8_t bits = rowBits(r);
         for (int col = 0; col < 3; ++col)
             if (bits & (4 >> col)) cv.fill(x + col * sx, y + r * sy, x + (col + 1) * sx, y + (r + 1) * sy, c, 256);
+    }
+}
+
+void drawDriveBadges(Canvas& cv, const std::array<char, 2>& drives) {
+    const int scale = std::clamp(std::min(cv.w / 96, cv.h / 200), 1, 3);
+    if (cv.w < 28 * scale || cv.h < 14 * scale) return;
+    for (int drive = 0; drive < 2; ++drive) {
+        const char status = drives[drive];
+        if (!status) continue;
+        const int x = cv.w - (26 - 12 * drive) * scale, y = 2 * scale;
+        const uint32_t color = status == 'R' ? rgb(110, 230, 160)
+                             : status == 'W' ? rgb(255, 115, 115)
+                             : status == 'M' ? rgb(255, 210, 115) : rgb(195, 205, 215);
+        cv.fill(x, y, x + 11 * scale, y + 10 * scale, rgb(16, 20, 28), 256);
+        drawGlyph(cv, x + 2 * scale, y + 2 * scale, scale, scale, 'A' + drive, rgb(240, 244, 250));
+        drawGlyph(cv, x + 6 * scale, y + 2 * scale, scale, scale, status, color);
     }
 }
 
@@ -628,8 +645,8 @@ void drawHelp(Canvas& cv) {
     lines.push_back({"Select, L3", "Close", body});
     lines.push_back({"Touch, click", "Type the key; two fingers open the keyboard", body});
     lines.push_back({"", "", body});
-    lines.push_back({oskPaused() ? "Emulation paused. B, A or Start: back"
-                                 : "Emulation running. B, A or Start: back", "", dim});
+    lines.push_back({oskPaused() ? "Paused. X: media, Y: performance, B: back"
+                                 : "Running. X: media, Y: performance, B: back", "", dim});
     const int pitch = std::max(7, std::min(8, (cv.h / sy - 4) / int(lines.size())));
     const int x = 6 * sx, col2 = x + 15 * 4 * sx;
     int y = 2 * sy;
@@ -639,6 +656,65 @@ void drawHelp(Canvas& cv) {
         if (!l.b.empty()) drawText(cv, col2, y, sx, sy, decodeUtf8(l.b), dim, cv.w - col2 - x);
         y += pitch * sy;
     }
+}
+
+void drawMediaMenu(Canvas& cv) {
+    const int sx = std::max(1, cv.w / 320), sy = std::max(1, cv.h / 200);
+    const int x = 6 * sx, width = cv.w - 2 * x;
+    constexpr int rowHeight = 10;
+    cv.fill(0, 0, cv.w, cv.h, rgb(8, 10, 22), 238);
+    auto label = [&](int row, const std::string& value, uint32_t color) {
+        drawText(cv, x, row * sy, sx, sy, decodeUtf8(value), color, width);
+    };
+    const unsigned rows = unsigned(std::max(0, (cv.h / sy - 52) / rowHeight));
+    const MediaMenu menu = g_host.mediaMenu ? g_host.mediaMenu(rows) : MediaMenu{};
+    const uint32_t title = rgb(255, 205, 60), normal = rgb(228, 230, 236);
+    label(3, std::string("Media - Drive ") + menu.drive, title);
+    label(15, !menu.available ? "Paused. No drive available" :
+              menu.open ? "Paused. Tray open" : "Paused. Tray closed", normal);
+    label(27, "Up/Down: select (tray open)  A: open/close", normal);
+    label(37, "Y: drive A/B  X: help  B: resume", normal);
+    for (std::size_t i = 0; i < menu.labels.size(); ++i)
+        label(49 + int(i) * rowHeight, (i == menu.selected ? "> " : "  ") + menu.labels[i],
+              i == menu.selected ? title : normal);
+}
+
+void drawPerformance(Canvas& cv) {
+    const int sx = std::max(1, cv.w / 320), sy = std::max(1, cv.h / 200);
+    const int x = 6 * sx, width = cv.w - 2 * x;
+    cv.fill(0, 0, cv.w, cv.h, rgb(8, 10, 22), 238);
+    auto label = [&](int row, const std::string& value, uint32_t color = rgb(228, 230, 236)) {
+        drawText(cv, x, row * sy, sx, sy, decodeUtf8(value), color, width);
+    };
+    label(3, "Performance - host time", rgb(255, 205, 60));
+    label(15, "Paused. Y: help  B: resume");
+    const auto stats = g_host.performance ? g_host.performance() : PerformanceInfo{};
+    if (!stats.enabled) {
+        label(32, "Enable Performance counters in Video.");
+        return;
+    }
+    auto window = [](PerformanceInfo::Window w) {
+        if (!w.count) return std::string("no samples");
+        return std::to_string(w.mean) + " us avg, " + std::to_string(w.peak) + " us peak ("
+             + std::to_string(w.count) + " calls)";
+    };
+    auto latest = [](std::optional<int64_t> us) {
+        return us ? std::to_string(*us) + " us" : std::string("-");
+    };
+    label(32, "Displayed: " + window(stats.displayed));
+    label(44, "Hidden: " + window(stats.hidden));
+    label(66, "Last reset: " + latest(stats.reset));
+    label(78, "Last state save: " + latest(stats.save));
+    label(90, "Last state restore: " + latest(stats.restore));
+}
+
+void drawTiming(Canvas& cv, const std::string& timing) {
+    const int scale = cv.h >= 400 ? 2 : 1;
+    const int width = textWidth(timing.size(), scale);
+    if (width + 8 * scale > cv.w || cv.h < 14 * scale) return;
+    const int y = cv.h - 12 * scale;
+    cv.fill(2 * scale, y, width + 6 * scale, y + 10 * scale, rgb(16, 20, 28), 256);
+    drawText(cv, 4 * scale, y + 2 * scale, scale, scale, ascii(timing.c_str()), rgb(240, 244, 250));
 }
 
 }  // namespace
@@ -665,9 +741,9 @@ void oskOneShotToggle() {
     validateCursor();
 }
 
-void helpToggle() { openHelp(!g.help); }
+void helpToggle() { openHelp(!helpOpen()); }
 bool oskOpen() { return g.open != 0; }
-bool helpOpen() { return g.help != 0; }
+bool helpOpen() { return g.help != State::Help::Off; }
 void oskUseDefaultBinding(bool on) { g_defaultBinding = on; }
 void oskSetHost(const OskHost& host) { g_host = host; }
 void oskSetHelpControls(std::vector<std::pair<std::string, std::string>> lines) { g_controls = std::move(lines); }
@@ -677,7 +753,10 @@ void oskSetTiming(unsigned pressFrames, unsigned repeatDelay, unsigned repeatPer
     g_repeatDelay = std::min(repeatDelay, 180u);
     g_repeatPeriod = std::clamp(repeatPeriod, 1u, 180u);
 }
-bool oskPaused() { return (g.help && g_pauseOnHelp) || g.shot == State::Shot::Selecting; }
+bool oskPaused() {
+    return g.help == State::Help::Media || g.help == State::Help::Performance
+        || (helpOpen() && g_pauseOnHelp) || g.shot == State::Shot::Selecting;
+}
 
 void oskReset(const std::vector<uint8_t>& rom) {
     g = State{};
@@ -718,11 +797,11 @@ OskFilter oskInput(uint32_t pad, retro_input_state_t input) {
         constexpr uint32_t l3 = bit(RETRO_DEVICE_ID_JOYPAD_L3);
         if (pad & l3) {
             if (g.l3Count < 0xFFFF) ++g.l3Count;
-            if (g.l3Count == kLongPressFrames && !g.l3Used) { g.l3Used = 1; openHelp(!g.help); }
+            if (g.l3Count == kLongPressFrames && !g.l3Used) { g.l3Used = 1; openHelp(!helpOpen()); }
         }
         if (released & l3) {
             if (!g.l3Used) {
-                if (g.help) openHelp(false);
+                if (helpOpen()) openHelp(false);
                 else oskToggle();
             }
             g.l3Count = 0;
@@ -738,7 +817,7 @@ OskFilter oskInput(uint32_t pad, retro_input_state_t input) {
         bool capture = g.ptrFlags & 4;
         if (g_defaultBinding && two && !wasTwo) { oskToggle(); capture = true; }
         else if (down && !was) {
-            if (g.help) { openHelp(false); capture = true; }
+            if (helpOpen()) { openHelp(false); capture = true; }
             else if (g.open && g_lastW > 0 && g_lastH > 0) {
                 const int px = input(0, RETRO_DEVICE_POINTER, 0, RETRO_DEVICE_ID_POINTER_X);
                 const int py = input(0, RETRO_DEVICE_POINTER, 0, RETRO_DEVICE_ID_POINTER_Y);
@@ -763,7 +842,7 @@ OskFilter oskInput(uint32_t pad, retro_input_state_t input) {
         }
         // Le front du toucher ne sert que clavier ou aide ouverts : fermés, un doigt sur le
         // GEM ne laisse rien dans l'état (même état qu'un cœur sans clavier virtuel).
-        const bool track = g.open || g.help;
+        const bool track = g.open || helpOpen();
         g.ptrFlags = uint8_t((track && down ? 1 : 0) | (two ? 2 : 0) | (capture ? 4 : 0));
         out.pointerOwned = capture;
     }
@@ -774,10 +853,24 @@ OskFilter oskInput(uint32_t pad, retro_input_state_t input) {
         releaseHeld(g.padKey);
         g.padBtn = 0;
     }
-    if (g.help) {
-        constexpr uint32_t back = bit(RETRO_DEVICE_ID_JOYPAD_A) | bit(RETRO_DEVICE_ID_JOYPAD_B) |
-                                  bit(RETRO_DEVICE_ID_JOYPAD_START) | bit(RETRO_DEVICE_ID_JOYPAD_SELECT);
+    if (helpOpen()) {
+        constexpr uint32_t back = bit(RETRO_DEVICE_ID_JOYPAD_B) | bit(RETRO_DEVICE_ID_JOYPAD_START) |
+                                  bit(RETRO_DEVICE_ID_JOYPAD_SELECT);
         if (pressed & back) openHelp(false);
+        else if (g.help == State::Help::Performance) {
+            if (pressed & bit(RETRO_DEVICE_ID_JOYPAD_Y)) openHelp(true);
+        } else if (g.help == State::Help::Controls && (pressed & bit(RETRO_DEVICE_ID_JOYPAD_Y))) {
+            g.help = State::Help::Performance;
+        } else if (pressed & bit(RETRO_DEVICE_ID_JOYPAD_X))
+            g.help = g.help == State::Help::Controls ? State::Help::Media : State::Help::Controls;
+        else if (g.help == State::Help::Controls && (pressed & bit(RETRO_DEVICE_ID_JOYPAD_A)))
+            openHelp(false);
+        else if (g.help == State::Help::Media && g_host.mediaAction) {
+            if (pressed & bit(RETRO_DEVICE_ID_JOYPAD_A)) g_host.mediaAction(MediaAction::ToggleTray);
+            else if (pressed & bit(RETRO_DEVICE_ID_JOYPAD_Y)) g_host.mediaAction(MediaAction::ToggleDrive);
+            else if (pressed & bit(RETRO_DEVICE_ID_JOYPAD_UP)) g_host.mediaAction(MediaAction::Previous);
+            else if (pressed & bit(RETRO_DEVICE_ID_JOYPAD_DOWN)) g_host.mediaAction(MediaAction::Next);
+        }
         out.pad = 0;
     } else if (g.open) {
         // Croix : un pas au front, puis répétition tant qu'elle est tenue.
@@ -819,24 +912,31 @@ OskFilter oskInput(uint32_t pad, retro_input_state_t input) {
         if (g_defaultBinding) out.pad &= ~bit(RETRO_DEVICE_ID_JOYPAD_L3);
     }
     g.swallow &= pad;      // un bouton relâché redevient au jeu
-    if (g.open || g.help) out.pad = 0;
+    if (g.open || helpOpen()) out.pad = 0;
     out.busy = g.padKey || g.ptrKey || g.sticky;
     if (g.padHold) --g.padHold;
     return out;
 }
 
-const uint32_t* oskCompose(const uint32_t* src, std::size_t pitchPixels, int w, int h) {
+const uint32_t* composeOverlay(const uint32_t* src, std::size_t pitchPixels, int w, int h,
+                               const std::array<char, 2>& driveBadges, const std::string& timing) {
     if (w <= 0 || h <= 0) return nullptr;
     g_lastW = w;
     g_lastH = h;
-    if (!g.open && !g.help) return nullptr;
+    if (!g.open && !helpOpen() && !driveBadges[0] && !driveBadges[1] && timing.empty()) return nullptr;
     g_frame.resize(std::size_t(w) * std::size_t(h));
     for (int y = 0; y < h; ++y)
         std::memcpy(g_frame.data() + std::size_t(y) * std::size_t(w), src + std::size_t(y) * pitchPixels,
                     std::size_t(w) * sizeof(uint32_t));
     Canvas cv{g_frame.data(), w, h};
-    if (g.help) drawHelp(cv);          // l'aide couvre tout : le clavier dessous n'est pas dessiné
-    else drawKeyboard(cv);
+    if (g.help == State::Help::Media) drawMediaMenu(cv);
+    else if (g.help == State::Help::Performance) drawPerformance(cv);
+    else if (helpOpen()) drawHelp(cv);
+    else {
+        if (g.open) drawKeyboard(cv);
+        else if (!timing.empty()) drawTiming(cv, timing);
+        drawDriveBadges(cv, driveBadges);
+    }
     return g_frame.data();
 }
 
@@ -853,7 +953,7 @@ uint32_t get32(const uint8_t* p) { return uint32_t(p[0]) | uint32_t(p[1]) << 8 |
 void oskSave(uint8_t* out) {
     std::memcpy(out, kTag, 8);
     uint8_t* p = out + 8;
-    p[0] = g.open; p[1] = g.help; p[2] = g.bottom; p[3] = g.cursor;
+    p[0] = g.open; p[1] = uint8_t(g.help); p[2] = g.bottom; p[3] = g.cursor;
     put32(p + 4, g.prev);
     put32(p + 8, g.swallow);
     p[12] = g.padKey; p[13] = g.padBtn; p[14] = g.ptrKey; p[15] = g.sticky;
@@ -876,7 +976,11 @@ bool oskLoad(const uint8_t* in) {
         return false;
     }
     const uint8_t* p = in + 8;
-    g.open = p[0] ? 1 : 0; g.help = p[1] ? 1 : 0; g.bottom = p[2] ? 1 : 0; g.cursor = p[3];
+    g.open = p[0] ? 1 : 0;
+    g.help = current && p[1] == uint8_t(State::Help::Media) ? State::Help::Media
+           : current && p[1] == uint8_t(State::Help::Performance) ? State::Help::Performance
+           : p[1] ? State::Help::Controls : State::Help::Off;
+    g.bottom = p[2] ? 1 : 0; g.cursor = p[3];
     g.prev = get32(p + 4);
     g.swallow = get32(p + 8);
     g.padKey = p[12] & 0x7F; g.padBtn = p[13]; g.ptrKey = p[14] & 0x7F; g.sticky = p[15] & 0x0F;

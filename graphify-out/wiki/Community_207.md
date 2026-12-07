@@ -1,61 +1,40 @@
 # Community 207
 
-> 22 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **i32** (32 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Division** (11 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **MFloat80.cpp** (11 connections) — `extern/moira/Moira/FPU/MFloat80.cpp`
-- **bit** (9 connections)
-- **.fromInt()** (8 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **Ims** (6 connections) — `extern/moira/Moira/StrWriter.h`
-- **MFloat80.h** (5 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **Int** (4 connections) — `extern/moira/Moira/StrWriter.h`
-- **.toInt32()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.fromInteger()** (4 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **.str()** (3 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **.Ims()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **.Int()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **string** (1 connections)
-- **divisor** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **quotient** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **rem** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **small** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **unit** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **sz** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **midi_compare.py** (15 connections) — `tools/midi_compare.py`
+- **compare()** (7 connections) — `tools/midi_compare.py`
+- **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
+- **main()** (5 connections) — `tools/midi_compare.py`
+- **read_log()** (5 connections) — `tools/midi_compare.py`
+- **read_smf()** (5 connections) — `tools/midi_compare.py`
+- **to_smf()** (4 connections) — `tools/midi_compare.py`
+- **notes_of()** (3 connections) — `tools/midi_compare.py`
+- **linfit()** (2 connections) — `tools/midi_compare.py`
+- **rd_vlq()** (2 connections) — `tools/midi_compare.py`
+- **wr_vlq()** (2 connections) — `tools/midi_compare.py`
+- **[(t_on, canal, note, vel, durée)] dans l'ordre des note-on ; CC64 à part.** (1 connections) — `tools/midi_compare.py`
+- **Compare ce qu'un séquenceur ST a RÉELLEMENT émis (journal `neost-headless…** (1 connections) — `tools/midi_compare.py`
+- **[(secondes, octets du message)] — canal, SysEx complets, temps réel.** (1 connections) — `tools/midi_compare.py`
 
 ## Relationships
 
-- [Community 63](Community_63.md) (11 shared connections)
-- [Community 64](Community_64.md) (9 shared connections)
-- [Community 202](Community_202.md) (7 shared connections)
-- [Community 136](Community_136.md) (6 shared connections)
-- [Community 98](Community_98.md) (6 shared connections)
-- [Community 58](Community_58.md) (4 shared connections)
-- [Community 109](Community_109.md) (3 shared connections)
-- [Community 370](Community_370.md) (3 shared connections)
-- [Community 397](Community_397.md) (3 shared connections)
-- [Community 2](Community_2.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 112](Community_112.md) (2 shared connections)
+- [Community 471](Community_471.md) (5 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 333](Community_333.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.cpp`
-- `extern/moira/Moira/FPU/FpuEnv.h`
-- `extern/moira/Moira/FPU/FpuFormats.h`
-- `extern/moira/Moira/FPU/MFloat80.cpp`
-- `extern/moira/Moira/FPU/MFloat80.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/Moira/StrWriter.h`
+- `tools/check_compare_titles.py`
+- `tools/midi_compare.py`
 
 ## Audit Trail
 
-- EXTRACTED: 83 (95%)
-- INFERRED: 4 (5%)
+- EXTRACTED: 36 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

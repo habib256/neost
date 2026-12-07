@@ -1,59 +1,53 @@
 # Community 150
 
-> 64 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **loadContent()** (58 connections) — `src/libretro/neost_libretro.cpp`
-- **string** (48 connections)
-- **notify()** (25 connections) — `src/libretro/neost_libretro.cpp`
-- **optionValue()** (23 connections) — `src/libretro/neost_libretro.cpp`
-- **unpackArchive()** (20 connections) — `src/libretro/neost_libretro.cpp`
-- **mountHardDisk()** (18 connections) — `src/libretro/neost_libretro.cpp`
-- **Disk** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **chooseTos()** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **extOf()** (16 connections) — `src/libretro/neost_libretro.cpp`
-- **vector** (16 connections)
-- **adoptStateMachine()** (15 connections) — `src/libretro/neost_libretro.cpp`
-- **logf()** (15 connections) — `src/libretro/neost_libretro.cpp`
-- **floppyFile()** (13 connections) — `src/libretro/neost_libretro.cpp`
-- **readM3u()** (13 connections) — `src/libretro/neost_libretro.cpp`
-- **checkBootFailed()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **checkMissingHardware()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **mountInstalledDisks()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **tosLabel()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **fallbackFirmware()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **firmwareInfo()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **firmwarePath()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **lower()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **machineLabel()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **selectCartridge()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **siblingDisks()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 39 more nodes in this community*
+- **Isp1160.cpp** (24 connections) — `src/io/Isp1160.cpp`
+- **.attach()** (8 connections) — `src/io/Isp1160.hpp`
+- **.cartRead()** (6 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::dataPortRead()** (6 connections) — `src/io/Isp1160.cpp`
+- **.dataPortWrite()** (5 connections) — `src/io/Isp1160.hpp`
+- **.finishFifo()** (4 connections) — `src/io/Isp1160.hpp`
+- **.trace()** (4 connections) — `src/io/Isp1160.hpp`
+- **.writeReg()** (4 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::poll()** (4 connections) — `src/io/Isp1160.cpp`
+- **.keyEvent()** (3 connections) — `src/io/Isp1160.hpp`
+- **.mouseEvent()** (3 connections) — `src/io/Isp1160.hpp`
+- **.portPower()** (3 connections) — `src/io/Isp1160.hpp`
+- **.readReg()** (3 connections) — `src/io/Isp1160.hpp`
+- **.softReset()** (3 connections) — `src/io/Isp1160.hpp`
+- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
+- **.is32()** (3 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::reset()** (3 connections) — `src/io/Isp1160.cpp`
+- **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
+- **.updateIrq()** (2 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::softReset()** (2 connections) — `src/io/Isp1160.cpp`
+- **Isp1160::updateIrq()** (2 connections) — `src/io/Isp1160.cpp`
+- **string** (1 connections)
+- **Kind** (1 connections)
 
 ## Relationships
 
-- [Community 54](Community_54.md) (88 shared connections)
-- [Community 255](Community_255.md) (16 shared connections)
-- [Community 287](Community_287.md) (15 shared connections)
-- [Community 100](Community_100.md) (12 shared connections)
-- [Community 246](Community_246.md) (12 shared connections)
-- [Community 116](Community_116.md) (12 shared connections)
-- [Community 82](Community_82.md) (9 shared connections)
-- [Community 239](Community_239.md) (3 shared connections)
-- [Community 103](Community_103.md) (3 shared connections)
-- [Community 410](Community_410.md) (3 shared connections)
-- [Community 402](Community_402.md) (2 shared connections)
-- [Community 175](Community_175.md) (2 shared connections)
+- [Community 45](Community_45.md) (21 shared connections)
+- [Community 8](Community_8.md) (5 shared connections)
+- [Community 359](Community_359.md) (4 shared connections)
+- [Community 402](Community_402.md) (1 shared connections)
+- [Community 291](Community_291.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/io/Isp1160.cpp`
+- `src/io/Isp1160.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 367 (93%)
-- INFERRED: 26 (7%)
+- EXTRACTED: 53 (79%)
+- INFERRED: 14 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,44 +1,43 @@
 # Community 275
 
-> 17 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **EnvOverrides** (9 connections) — `src/gui/AppConfig.hpp`
-- **MidiInDev** (9 connections) — `src/gui/AppConfig.hpp`
-- **MidiOutDev** (6 connections) — `src/gui/AppConfig.hpp`
-- **string** (4 connections)
-- **vector** (2 connections)
-- **channel** (1 connections) — `src/gui/AppConfig.hpp`
-- **name** (1 connections) — `src/gui/AppConfig.hpp`
-- **uid** (1 connections) — `src/gui/AppConfig.hpp`
-- **zones** (1 connections) — `src/gui/AppConfig.hpp`
-- **channels** (1 connections) — `src/gui/AppConfig.hpp`
-- **name** (1 connections) — `src/gui/AppConfig.hpp`
-- **uid** (1 connections) — `src/gui/AppConfig.hpp`
-- **acsi** (1 connections) — `src/gui/AppConfig.hpp`
-- **gemdos** (1 connections) — `src/gui/AppConfig.hpp`
-- **savedAcsi** (1 connections) — `src/gui/AppConfig.hpp`
-- **savedCart** (1 connections) — `src/gui/AppConfig.hpp`
-- **savedGemdos** (1 connections) — `src/gui/AppConfig.hpp`
+- **PlayerOptions.cpp** (12 connections) — `src/libretro/PlayerOptions.cpp`
+- **PlayerOptions.hpp** (9 connections) — `src/libretro/PlayerOptions.hpp`
+- **L()** (3 connections) — `src/libretro/PlayerOptions.hpp`
+- **percent()** (3 connections) — `src/libretro/PlayerOptions.cpp`
+- **readPlayerOptions()** (3 connections) — `src/libretro/PlayerOptions.cpp`
+- **french()** (2 connections) — `src/libretro/PlayerOptions.cpp`
+- **OptionGetter** (2 connections)
+- **applyStereoSeparation()** (1 connections) — `src/libretro/PlayerOptions.cpp`
+- **setFrench()** (1 connections) — `src/libretro/PlayerOptions.cpp`
+- **string** (1 connections)
+- **string** (1 connections)
+- **OptionGetter** (1 connections) — `src/libretro/PlayerOptions.hpp`
 
 ## Relationships
 
-- [Community 21](Community_21.md) (4 shared connections)
-- [Community 11](Community_11.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 636](Community_636.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 416](Community_416.md) (1 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
+- [Community 368](Community_368.md) (2 shared connections)
+- [Community 329](Community_329.md) (2 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 291](Community_291.md) (1 shared connections)
+- [Community 638](Community_638.md) (1 shared connections)
+- [Community 425](Community_425.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/AppConfig.hpp`
+- `src/libretro/PlayerOptions.cpp`
+- `src/libretro/PlayerOptions.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 25 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

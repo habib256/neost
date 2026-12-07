@@ -89,6 +89,11 @@ Each directive applies while its matching **System** option is on
 **Automatic**. The selected computer determines the supported ST-RAM sizes.
 TT-RAM accepts `0` or multiples of 4 MiB up to 1024 MiB on the TT030.
 
+On ST and Mega ST, `#NEOST-WAKESTATE:2` selects video wake state 2 for a
+demo when **Video → ST video wake state** is on **Automatic**. Choose a fixed
+state in the menu to override the playlist. **Random** draws once per content
+load and restores the saved timing when you load a state.
+
 Add one `.stc` or `.cart` line to a playlist to insert a cartridge alongside
 the disks. You can package the playlist and its files in a ZIP. For example,
 a list containing `diagnostic.stc` and `tests.st` boots with both devices
@@ -98,11 +103,34 @@ the port used by host-directory GEMDOS, `#AUTO`, and `#RES`.
 Put `#NEOST-READONLY` immediately before a floppy entry to protect that disk
 in either drive. For example, put the directive before `Original.st` and leave
 `Scores.st` unmarked to let the game write only to the score disk.
+Use **Media → Drive A** to connect or disconnect the first floppy drive.
+When the option is on **Automatic**, `#NEOST-DRIVE-A:off` disconnects A for
+that playlist. The initial floppy goes to B if it is connected.
+`#BOOTB` can select a different floppy or leave B empty. Disc Control
+falls back to B when A is disconnected and the playlist has no CDs.
 NeoST also accepts `.ahd` for ACSI images and `.shd` for SCSI images.
 **Media → Disc Control drive** selects A or B for the Quick Menu and the
 next/previous disk buttons. Bind **Select drive A/B** to a controller button
 to toggle that target during play. A also gives access to CDs. Save states
 retain both drive selections and the target chosen with the controller.
+
+To change media with the controller, hold **L3** for help and press **X**.
+The emulation pauses on the media page. Use **Y** to choose a drive,
+**A** to open or close its tray, and **Up/Down** to select a disc or the
+empty tray while it is open. **X** returns to help. **B** resumes the game.
+The page uses playlist labels and lists CD images only on drive A.
+
+**Video → Floppy indicators** shows A and B in the top-right corner.
+*Activity only* shows motor (`M`), read (`R`) and write (`W`).
+*Drive status* also shows a mounted disk (`+`), an empty drive (`-`) or a
+disconnected drive (`X`). The indicators are off by default and can be
+enabled while playing.
+
+**Video → Performance counters** measures host time. Hold **L3** and press
+**Y** from help to view separate averages and peaks for displayed and hidden
+calls, plus the latest reset, state save and state restore times. Choose
+**Overlay and help** to see the displayed-call average during play. The
+counters are off by default.
 
 For storage that follows you between games, place hard disk images or a
 GEMDOS folder in `system/neost/harddisks/`. Restart RetroArch to scan the
@@ -150,10 +178,12 @@ copy to start afresh from its original.
 - **Enough memory.** With **System → Memory** on *Automatic*, the ST has 1 MB,
   and a program that crashes after writing beyond it restarts with 2 or 4 MB
   (New Zealand Story needs 4 MB).
-- **MIDI.** Pick a MIDI output in RetroArch (**Settings → Audio → MIDI**) and
-  what the ST plays on its MIDI OUT goes there, each byte at its time. **Media →
-  MIDI IN** also feeds RetroArch's MIDI input to the ST, for live playing: run-ahead,
-  rewind and netplay cannot replay it.
+- **MIDI.** Pick a device in RetroArch (**Settings → Audio → MIDI**). In **Media**,
+  you can mute MIDI OUT at any time. Set **MIDI IN** to **Frontend (live)** for
+  live input, or **Internal loopback** to connect MIDI OUT to MIDI IN inside the
+  Atari and disconnect both host routes. Reload the content after changing MIDI IN.
+  Internal loopback can replay from a save state with the same wiring. Live host
+  input is for sessions without run-ahead, rewind or netplay.
 - **Programs on floppies start by themselves.** Many game disks do not boot a
   game: you double-click it on the desktop, sometimes after a cracker's boot
   screen. When a disk holds a single game program (at its root, or alone in a
@@ -195,9 +225,11 @@ copy to start afresh from its original.
 - **PAL or NTSC.** **System → Video standard** forces 50 or 60 Hz on an ST, STE
   or Mega machine whatever the TOS says (after a restart; a state only loads
   under the standard it was made with).
-- **A TV or a monitor.** **Video → Aspect ratio**: *Monitor* shows every
-  resolution at 16:10, as an Atari monitor is usually set; *Television* shows
-  the 4:3 picture of a TV set, wider pixels at 50 Hz than at 60 Hz.
+- **A TV or a monitor.** In **Video → Aspect ratio**, *Monitor* shows the active
+  ST image at 16:10. *Television (automatic)* follows the emulated refresh rate.
+  *PAL television* and *NTSC television* select a display shape independently of
+  that rate. **CRT width** fine-tunes the monitor or television modes from
+  80% to 120% while playing, including with adaptive framing.
   *Square pixels* follow the dimensions supplied by the core. *Fixed 4:3*
   keeps the same aspect through all resolutions.
 - **Sound.** **Audio** sets the volume of the YM2149 and of the STE's DMA sound
@@ -332,7 +364,7 @@ monochrome. Other presets in `shaders_slang/neost`:
 **`neost-rf`** encodes the picture as PAL composite and decodes it again: luma
 and colour share one signal, so medium resolution goes soft, thin lines grow
 colour fringes and colour is averaged over two lines by the PAL delay line. Use
-it with **Aspect ratio: Television**. Settings: `NeoST RF luma bandwidth`
+it with **Aspect ratio: Television (automatic)**. Settings: `NeoST RF luma bandwidth`
 (5 MHz, PAL B/G), `NeoST PAL chroma bandwidth` (1.3 MHz), `NeoST PAL delay
 line`. It needs a GPU with full-precision fragment shaders.
 

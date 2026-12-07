@@ -1,64 +1,78 @@
 # Community 471
 
-> 70 nodes
+> 286 nodes
 
 ## Key Concepts
 
+- **subprocess** (203 connections)
+- **argparse** (146 connections)
+- **tempfile** (138 connections)
+- **pathlib** (113 connections)
+- **json** (91 connections)
+- **shutil** (88 connections)
 - **os** (80 connections)
-- **run_os_judges.py** (28 connections) — `tools/run_os_judges.py`
-- **run_server_equiv.py** (14 connections) — `tools/run_server_equiv.py`
-- **midi_simplify.py** (13 connections) — `tools/midi_simplify.py`
-- **case_netbsd()** (12 connections) — `tools/run_os_judges.py`
-- **case_mint()** (9 connections) — `tools/run_os_judges.py`
-- **Server** (8 connections) — `tools/drive_explore.py`
-- **main()** (8 connections) — `tools/drive_explore.py`
-- **build()** (7 connections) — `tools/midi_simplify.py`
-- **build_per_channel()** (7 connections) — `tools/midi_simplify.py`
-- **detach_repeats()** (7 connections) — `tools/midi_simplify.py`
-- **main()** (7 connections) — `tools/midi_simplify.py`
-- **case_hddriver()** (7 connections) — `tools/run_os_judges.py`
-- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
-- **random** (7 connections)
-- **parse()** (6 connections) — `tools/midi_simplify.py`
-- **mint_tree()** (6 connections) — `tools/run_os_judges.py`
-- **rom()** (6 connections) — `tools/run_os_judges.py`
-- **main()** (6 connections) — `tools/run_server_equiv.py`
-- **audit_citations.py** (6 connections) — `tools/audit_citations.py`
-- **EmulatorFailed** (5 connections) — `tools/run_server_equiv.py`
-- **build()** (5 connections) — `tools/make_blitter_programs.py`
-- **headless()** (5 connections) — `tools/run_os_judges.py`
-- **judge_mint()** (5 connections) — `tools/run_os_judges.py`
-- **launcher()** (5 connections) — `tools/run_os_judges.py`
-- *... and 45 more nodes in this community*
+- **hashlib** (47 connections)
+- **compare_titles.py** (35 connections) — `tools/compare_titles.py`
+- **compare_sound.py** (25 connections) — `tools/compare_sound.py`
+- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
+- **title_cmd.py** (20 connections) — `tools/title_cmd.py`
+- **check_compare_titles.py** (19 connections) — `tools/check_compare_titles.py`
+- **run_tt_boot.py** (19 connections) — `tools/run_tt_boot.py`
+- **time** (19 connections)
+- **rank_unknowns.py** (17 connections) — `tools/rank_unknowns.py`
+- **audit_vbl_witness.py** (16 connections) — `tools/audit_vbl_witness.py`
+- **run_megaste_bus_oracle.py** (16 connections) — `tools/run_megaste_bus_oracle.py`
+- **run_stblitter_bench.py** (16 connections) — `tools/run_stblitter_bench.py`
+- **sensitivity_unknown.py** (16 connections) — `tools/sensitivity_unknown.py`
+- **libretro_corpus.py** (15 connections) — `tools/libretro_corpus.py`
+- **run_heatmap_gestures.py** (15 connections) — `tools/run_heatmap_gestures.py`
+- **run_stcpu_raster.py** (15 connections) — `tools/run_stcpu_raster.py`
+- **run_tt_lan.py** (15 connections) — `tools/run_tt_lan.py`
+- **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
+- *... and 261 more nodes in this community*
 
 ## Relationships
 
-- [Community 71](Community_71.md) (42 shared connections)
-- [Community 3](Community_3.md) (15 shared connections)
-- [Community 36](Community_36.md) (13 shared connections)
-- [Community 333](Community_333.md) (11 shared connections)
-- [Community 79](Community_79.md) (8 shared connections)
-- [Community 30](Community_30.md) (7 shared connections)
-- [Community 61](Community_61.md) (5 shared connections)
-- [Community 34](Community_34.md) (5 shared connections)
-- [Community 149](Community_149.md) (4 shared connections)
-- [Community 73](Community_73.md) (3 shared connections)
-- [Community 169](Community_169.md) (3 shared connections)
-- [Community 49](Community_49.md) (2 shared connections)
+- [Community 333](Community_333.md) (97 shared connections)
+- [Community 20](Community_20.md) (71 shared connections)
+- [Community 226](Community_226.md) (57 shared connections)
+- [Community 3](Community_3.md) (51 shared connections)
+- [Community 204](Community_204.md) (45 shared connections)
+- [Community 76](Community_76.md) (40 shared connections)
+- [Community 34](Community_34.md) (33 shared connections)
+- [Community 247](Community_247.md) (32 shared connections)
+- [Community 30](Community_30.md) (26 shared connections)
+- [Community 149](Community_149.md) (25 shared connections)
+- [Community 69](Community_69.md) (23 shared connections)
+- [Community 47](Community_47.md) (22 shared connections)
 
 ## Source Files
 
+- `docs/CASE_STUDIES.md`
 - `tools/audit_citations.py`
+- `tools/audit_tos_patches.py`
+- `tools/audit_vbl_witness.py`
+- `tools/build_stcpu_bench.py`
+- `tools/check_compare_titles.py`
+- `tools/check_disk_assets.py`
+- `tools/check_fmovecr_oracle.py`
+- `tools/check_frame_grid.py`
+- `tools/check_gui_captures.py`
+- `tools/check_hog_park.py`
+- `tools/compare_sound.py`
+- `tools/compare_titles.py`
 - `tools/drive_explore.py`
-- `tools/make_blitter_programs.py`
-- `tools/midi_simplify.py`
-- `tools/run_os_judges.py`
-- `tools/run_server_equiv.py`
+- `tools/drive_oracle.py`
+- `tools/libretro_bench.py`
+- `tools/libretro_corpus.py`
+- `tools/libretro_netplay.py`
+- `tools/libretro_sync_campaign.py`
+- `tools/make_ref_traces.py`
 
 ## Audit Trail
 
-- EXTRACTED: 252 (99%)
-- INFERRED: 2 (1%)
+- EXTRACTED: 1527 (99%)
+- INFERRED: 18 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

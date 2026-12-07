@@ -1,42 +1,30 @@
 # Community 478
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)** (8 connections) — `docs/HATARI_MAPPING.md`
-- **Référence d’implémentation : composant NeoST ↔ Hatari** (7 connections) — `DEV.md`
-- **.trap()** (4 connections) — `src/io/GemdosHd.hpp`
-- **Disque dur GEMDOS (`GemdosHd`)** (4 connections) — `DEV.md`
-- **.serialize()** (3 connections) — `src/io/GemdosHd.hpp`
-- **IKBD — cadence commune et monitoring (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
-- **IKBD — PAUSE et octet SCI engagé (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
+- **Checks** (5 connections) — `tests/stx_deleted_track_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_deleted_track_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **count** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **failures** (1 connections) — `tests/stx_deleted_track_logic.cpp`
 
 ## Relationships
 
-- [Community 17](Community_17.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 636](Community_636.md) (1 shared connections)
-- [Community 224](Community_224.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 194](Community_194.md) (1 shared connections)
-- [Community 491](Community_491.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
 
 ## Source Files
 
-- `DEV.md`
-- `docs/HATARI_MAPPING.md`
-- `src/io/GemdosHd.hpp`
+- `tests/stx_deleted_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (41%)
-- INFERRED: 13 (59%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

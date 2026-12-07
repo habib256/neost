@@ -1,14 +1,18 @@
 # Community 581
 
-> 21 nodes
+> 25 nodes
 
 ## Key Concepts
 
 - **State** (18 connections) — `src/libretro/Osk.cpp`
+- **Help** (5 connections) — `src/libretro/Osk.cpp`
 - **Shot** (4 connections) — `src/libretro/Osk.cpp`
 - **bottom** (1 connections) — `src/libretro/Osk.cpp`
 - **cursor** (1 connections) — `src/libretro/Osk.cpp`
-- **help** (1 connections) — `src/libretro/Osk.cpp`
+- **Controls** (1 connections) — `src/libretro/Osk.cpp`
+- **Media** (1 connections) — `src/libretro/Osk.cpp`
+- **Off** (1 connections) — `src/libretro/Osk.cpp`
+- **Performance** (1 connections) — `src/libretro/Osk.cpp`
 - **l3Count** (1 connections) — `src/libretro/Osk.cpp`
 - **l3Used** (1 connections) — `src/libretro/Osk.cpp`
 - **open** (1 connections) — `src/libretro/Osk.cpp`
@@ -28,7 +32,7 @@
 
 ## Relationships
 
-- [Community 470](Community_470.md) (1 shared connections)
+- [Community 586](Community_586.md) (1 shared connections)
 
 ## Source Files
 
@@ -36,7 +40,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
+- EXTRACTED: 25 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,37 +1,32 @@
 # Community 434
 
-> 12 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **InterruptRig** (10 connections) — `tests/scc_mie_ius_logic.cpp`
-- **testSccMieIus()** (8 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.write()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.control()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.master()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.receive()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.InterruptRig()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
-- **main()** (2 connections) — `tests/scc_mie_ius_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_mie_ius_logic.cpp`
+- **testFdcTrackIdLocation()** (6 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **trackImage()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.equal()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **main()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
 
 ## Relationships
 
-- [Community 88](Community_88.md) (4 shared connections)
-- [Community 438](Community_438.md) (3 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
+- [Community 359](Community_359.md) (4 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_mie_ius_logic.cpp`
+- `tests/fdc_track_id_location_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (83%)
-- INFERRED: 5 (17%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,78 +1,62 @@
 # Community 39
 
-> 91 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **cstring** (98 connections)
-- **cstdlib** (67 connections)
-- **Log.hpp** (53 connections) — `src/util/Log.hpp`
-- **Shifter.cpp** (50 connections) — `src/core/Shifter.cpp`
-- **VideoGlue.cpp** (37 connections) — `src/core/VideoGlue.cpp`
-- **Cpu68k.hpp** (31 connections) — `src/core/Cpu68k.hpp`
-- **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
-- **dsp_lockstep.cpp** (28 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **Isp1160.cpp** (24 connections) — `src/io/Isp1160.cpp`
-- **Unknowns.hpp** (24 connections) — `src/util/Unknowns.hpp`
-- **VideoCounter.cpp** (23 connections) — `src/core/VideoCounter.cpp`
-- **Shifter.hpp** (20 connections) — `src/core/Shifter.hpp`
-- **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
-- **Cpu68k.hpp** (18 connections) — `src/core/Cpu68k.hpp`
-- **Moira.h** (17 connections) — `extern/moira/Moira/Moira.h`
-- **blitter_bare_bench.cpp** (12 connections) — `tools/blitter_bare_bench.cpp`
-- **Dsp56001Core.hpp** (10 connections) — `src/io/Dsp56001Core.hpp`
-- **crossbar_diff.cpp** (10 connections) — `tools/crossbar_diff/crossbar_diff.cpp`
-- **VideoGlue.hpp** (9 connections) — `src/core/VideoGlue.hpp`
-- **moira_bare_bench.cpp** (9 connections) — `tools/moira_bare_bench.cpp`
-- **shifter_state_geometry_logic.cpp** (9 connections) — `tests/shifter_state_geometry_logic.cpp`
-- **ShifterInternal.hpp** (9 connections) — `src/core/ShifterInternal.hpp`
-- **cstdarg** (9 connections)
-- **render()** (8 connections) — `tests/ym_c10_noise_logic.cpp`
-- **glue_bare_bench.cpp** (8 connections) — `tools/glue_bare_bench.cpp`
-- *... and 66 more nodes in this community*
+- **.slotDmaPlay()** (15 connections) — `src/core/Crossbar.hpp`
+- **.dspRecvStart()** (14 connections) — `src/core/Crossbar.hpp`
+- **.deliver()** (13 connections) — `src/core/Crossbar.hpp`
+- **.processSlot()** (12 connections) — `src/core/Crossbar.hpp`
+- **.sourceNeedsClock()** (11 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::reconfigure()** (10 connections) — `src/core/Crossbar.cpp`
+- **.slotDspXmit()** (9 connections) — `src/core/Crossbar.hpp`
+- **.sourceWords()** (9 connections) — `src/core/Crossbar.hpp`
+- **.dspXmitLoad()** (8 connections) — `src/core/Crossbar.hpp`
+- **.rate()** (8 connections) — `src/core/Crossbar.hpp`
+- **.sourceClock()** (8 connections) — `src/core/Crossbar.hpp`
+- **.toDspRecv()** (8 connections) — `src/core/Crossbar.hpp`
+- **.destSource()** (7 connections) — `src/core/Crossbar.hpp`
+- **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **.recordHandshakeFromDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **.recordWord()** (6 connections) — `src/core/Crossbar.hpp`
+- **.toRecord()** (6 connections) — `src/core/Crossbar.hpp`
+- **.dspRecvConnected()** (6 connections) — `src/core/Crossbar.hpp`
+- **Source** (6 connections)
+- **dspSync_** (6 connections) — `src/core/Crossbar.hpp`
+- **.divisorFor()** (5 connections) — `src/core/Crossbar.hpp`
+- **.slotExtIn()** (5 connections) — `src/core/Crossbar.hpp`
+- **.ssiRxWordStart()** (5 connections) — `src/io/Dsp56001.hpp`
+- **Crossbar::dspSlots()** (5 connections) — `src/core/Crossbar.cpp`
+- **.dspXmitConnected()** (4 connections) — `src/core/Crossbar.hpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 359](Community_359.md) (56 shared connections)
-- [Community 438](Community_438.md) (52 shared connections)
-- [Community 397](Community_397.md) (48 shared connections)
-- [Community 28](Community_28.md) (22 shared connections)
-- [Community 161](Community_161.md) (21 shared connections)
-- [Community 289](Community_289.md) (18 shared connections)
-- [Community 138](Community_138.md) (14 shared connections)
-- [Community 45](Community_45.md) (14 shared connections)
-- [Community 5](Community_5.md) (12 shared connections)
-- [Community 27](Community_27.md) (8 shared connections)
-- [Community 193](Community_193.md) (7 shared connections)
-- [Community 19](Community_19.md) (6 shared connections)
+- [Community 133](Community_133.md) (33 shared connections)
+- [Community 38](Community_38.md) (28 shared connections)
+- [Community 163](Community_163.md) (4 shared connections)
+- [Community 32](Community_32.md) (4 shared connections)
+- [Community 621](Community_621.md) (3 shared connections)
+- [Community 289](Community_289.md) (2 shared connections)
+- [Community 449](Community_449.md) (1 shared connections)
+- [Community 630](Community_630.md) (1 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
+- [Community 632](Community_632.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 201](Community_201.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraCore68000.cpp`
-- `extern/moira/Moira/MoiraCore68010.cpp`
-- `extern/moira/Moira/MoiraCore68020.cpp`
-- `extern/moira/Moira/MoiraCore_cpp.h`
-- `src/core/Cpu68k.hpp`
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/ShifterInternal.hpp`
-- `src/core/VideoCounter.cpp`
-- `src/core/VideoGlue.cpp`
-- `src/core/VideoGlue.hpp`
-- `src/core/YM2149.cpp`
-- `src/core/YM2149.hpp`
-- `src/io/Dsp56001Core.hpp`
-- `src/io/Dsp56001Disasm.cpp`
-- `src/io/Isp1160.cpp`
-- `src/util/Log.cpp`
-- `src/util/Log.hpp`
-- `src/util/Unknowns.hpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/Crossbar.cpp`
+- `src/core/Crossbar.hpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 639 (98%)
-- INFERRED: 12 (2%)
+- EXTRACTED: 80 (51%)
+- INFERRED: 77 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

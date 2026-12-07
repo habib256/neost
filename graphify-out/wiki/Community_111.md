@@ -1,50 +1,60 @@
 # Community 111
 
-> 33 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **FdcRig** (16 connections) — `tests/selftest_logic.cpp`
-- **BlitRig** (11 connections) — `tests/selftest_logic.cpp`
-- **SndRig** (11 connections) — `tests/selftest_logic.cpp`
-- **Bus** (4 connections)
-- **Fdc** (4 connections)
-- **Scheduler** (4 connections)
-- **Blitter** (3 connections)
-- **DmaSound** (3 connections)
-- **YM2149** (3 connections)
-- **.BlitRig()** (1 connections) — `tests/selftest_logic.cpp`
-- **.poke16()** (1 connections) — `tests/selftest_logic.cpp`
-- **.peek16()** (1 connections) — `tests/selftest_logic.cpp`
-- **.program()** (1 connections) — `tests/selftest_logic.cpp`
-- **.SndRig()** (1 connections) — `tests/selftest_logic.cpp`
-- **.setStart()** (1 connections) — `tests/selftest_logic.cpp`
-- **.setEnd()** (1 connections) — `tests/selftest_logic.cpp`
-- **.FdcRig()** (1 connections) — `tests/selftest_logic.cpp`
-- **.settle()** (1 connections) — `tests/selftest_logic.cpp`
-- **.setMode()** (1 connections) — `tests/selftest_logic.cpp`
-- **.setDmaAddr()** (1 connections) — `tests/selftest_logic.cpp`
-- **.counter()** (1 connections) — `tests/selftest_logic.cpp`
-- **.dmaAddr()** (1 connections) — `tests/selftest_logic.cpp`
-- **blit** (1 connections) — `tests/selftest_logic.cpp`
-- **bus** (1 connections) — `tests/selftest_logic.cpp`
-- **sched** (1 connections) — `tests/selftest_logic.cpp`
-- *... and 8 more nodes in this community*
+- **HayesModem.cpp** (35 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
+- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
+- **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
+- **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
+- **.execute()** (9 connections) — `src/net/HayesModem.hpp`
+- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
+- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
+- **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
+- **.out()** (7 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
+- **string** (7 connections)
+- **dial_** (5 connections) — `src/net/HayesModem.hpp`
+- **.dropIncoming()** (5 connections) — `src/net/HayesModem.hpp`
+- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
+- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
+- **.baud()** (4 connections) — `src/net/HayesModem.cpp`
+- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
+- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
+- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::resetProfile()** (3 connections) — `src/net/HayesModem.cpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 44](Community_44.md) (10 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Community 56](Community_56.md) (25 shared connections)
+- [Community 299](Community_299.md) (8 shared connections)
+- [Community 291](Community_291.md) (5 shared connections)
+- [Community 354](Community_354.md) (5 shared connections)
+- [Community 101](Community_101.md) (4 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 212](Community_212.md) (2 shared connections)
+- [Community 461](Community_461.md) (2 shared connections)
+- [Community 227](Community_227.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/selftest_logic.cpp`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 92 (72%)
+- INFERRED: 36 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

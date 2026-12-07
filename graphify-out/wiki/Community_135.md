@@ -1,46 +1,43 @@
 # Community 135
 
-> 51 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **Rig** (28 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 - **stx_raw_track_wrap_logic.cpp** (26 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 - **Scenario** (11 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 - **testStxRawTrackWrap()** (8 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 - **writeImage()** (8 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 - **vector** (7 connections)
 - **Checks** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 - **checkDump()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 - **rotatedDump()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 - **updateExpected()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 - **position()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 - **dumpTrack()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 - **put16()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 - **put32()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 - **writeSector()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 - **checksum()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- *... and 26 more nodes in this community*
+- **.equal()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **main()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **path** (1 connections)
+- **count** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **failures** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **ambiguousDam** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **badCrc** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **name** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **nonzeroSync** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **rotation** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 359](Community_359.md) (8 shared connections)
-- [Community 81](Community_81.md) (5 shared connections)
-- [Community 176](Community_176.md) (5 shared connections)
-- [Community 438](Community_438.md) (2 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 359](Community_359.md) (7 shared connections)
+- [Community 139](Community_139.md) (3 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
 - [Community 44](Community_44.md) (1 shared connections)
-- [Community 360](Community_360.md) (1 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 101 (89%)
-- INFERRED: 12 (11%)
+- EXTRACTED: 67 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

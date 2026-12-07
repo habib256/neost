@@ -1,12 +1,12 @@
-# Community 650
+# Community 690
 
 > 3 nodes
 
 ## Key Concepts
 
-- **retro_vr_frame_state** (3 connections) — `src/libretro/libretro.h`
-- **eyes** (1 connections) — `src/libretro/libretro.h`
-- **flags** (1 connections) — `src/libretro/libretro.h`
+- **retro_vfs_authorized_locations** (3 connections) — `src/libretro/libretro.h`
+- **count** (1 connections) — `src/libretro/libretro.h`
+- **locations** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 

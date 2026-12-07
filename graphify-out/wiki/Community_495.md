@@ -1,30 +1,28 @@
 # Community 495
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **NavRepeat** (6 connections) — `src/gui/NavRepeat.hpp`
-- **.tick()** (3 connections) — `src/gui/NavRepeat.hpp`
-- **kFirstDelayMs** (1 connections) — `src/gui/NavRepeat.hpp`
-- **kRepeatMs** (1 connections) — `src/gui/NavRepeat.hpp`
-- **next_** (1 connections) — `src/gui/NavRepeat.hpp`
-- **previous_** (1 connections) — `src/gui/NavRepeat.hpp`
+- **MediaAction** (6 connections) — `src/libretro/Osk.hpp`
+- **Next** (1 connections) — `src/libretro/Osk.hpp`
+- **Previous** (1 connections) — `src/libretro/Osk.hpp`
+- **ToggleDrive** (1 connections) — `src/libretro/Osk.hpp`
+- **ToggleTray** (1 connections) — `src/libretro/Osk.hpp`
 
 ## Relationships
 
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/NavRepeat.hpp`
+- `src/libretro/Osk.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (75%)
-- INFERRED: 2 (25%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

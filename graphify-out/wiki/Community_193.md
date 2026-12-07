@@ -1,60 +1,44 @@
 # Community 193
 
-> 37 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **VideoCounter** (30 connections) — `src/core/Shifter.hpp`
-- **.resizeFor()** (10 connections) — `src/core/Shifter.hpp`
-- **Shifter::beginFrame()** (10 connections) — `src/core/Shifter.cpp`
-- **.syncGlueFrame()** (8 connections) — `src/core/Shifter.hpp`
-- **Shifter::reset()** (8 connections) — `src/core/Shifter.cpp`
-- **Shifter::glueBenchReplay()** (7 connections) — `src/core/VideoGlue.cpp`
-- **WriteMode** (5 connections) — `src/core/Shifter.hpp`
-- **Shifter::Shifter()** (5 connections) — `src/core/Shifter.cpp`
-- **Shifter::restartVideoCounter()** (3 connections) — `src/core/VideoCounter.cpp`
-- **.applyWrite()** (3 connections) — `src/core/Shifter.hpp`
-- **.beginTtFrame()** (2 connections) — `src/core/Shifter.hpp`
-- **.beginVidelFrame()** (2 connections) — `src/core/Shifter.hpp`
-- **.lineBorder336()** (2 connections) — `src/core/Shifter.hpp`
-- **.advanceLine()** (2 connections) — `src/core/Shifter.hpp`
-- **.beginFrame()** (2 connections) — `src/core/Shifter.hpp`
-- **.clearPendingWrites()** (2 connections) — `src/core/Shifter.hpp`
-- **.clearStopInc()** (2 connections) — `src/core/Shifter.hpp`
-- **.resetAll()** (2 connections) — `src/core/Shifter.hpp`
-- **.restart()** (2 connections) — `src/core/Shifter.hpp`
-- **.setLineForTest()** (2 connections) — `src/core/Shifter.hpp`
-- **Mode** (2 connections)
-- **.read()** (1 connections) — `src/core/Shifter.hpp`
-- **array** (1 connections)
-- **vector** (1 connections)
-- **Bus** (1 connections)
-- *... and 12 more nodes in this community*
+- **DockLayout.cpp** (15 connections) — `src/gui/DockLayout.cpp`
+- **renderDockSpace()** (6 connections) — `src/gui/DockLayout.cpp`
+- **keepOffStScreen()** (4 connections) — `src/gui/DockLayout.cpp`
+- **WinSettings_WriteAll()** (4 connections) — `src/gui/DockLayout.cpp`
+- **ImGuiSettingsHandler** (4 connections)
+- **App** (4 connections)
+- **ImGuiContext** (4 connections)
+- **applyDockLayout()** (3 connections) — `src/gui/DockLayout.cpp`
+- **registerWindowSettings()** (3 connections) — `src/gui/DockLayout.cpp`
+- **WinSettings_ApplyAll()** (3 connections) — `src/gui/DockLayout.cpp`
+- **WinSettings_ReadLine()** (3 connections) — `src/gui/DockLayout.cpp`
+- **WinSettings_ReadOpen()** (3 connections) — `src/gui/DockLayout.cpp`
+- **App** (2 connections) — `src/gui/DockLayout.hpp`
+- **DockLayout.hpp** (2 connections) — `src/gui/DockLayout.hpp`
+- **DockLayout.hpp** (2 connections) — `src/gui/DockLayout.hpp`
+- **ImGuiTextBuffer** (1 connections)
 
 ## Relationships
 
-- [Community 5](Community_5.md) (10 shared connections)
-- [Community 161](Community_161.md) (10 shared connections)
-- [Community 39](Community_39.md) (7 shared connections)
-- [Community 138](Community_138.md) (3 shared connections)
-- [Community 396](Community_396.md) (3 shared connections)
-- [Community 402](Community_402.md) (3 shared connections)
-- [Community 69](Community_69.md) (2 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
 - [Community 359](Community_359.md) (1 shared connections)
-- [Community 219](Community_219.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/VideoCounter.cpp`
-- `src/core/VideoGlue.cpp`
+- `src/gui/DockLayout.cpp`
+- `src/gui/DockLayout.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 66 (79%)
-- INFERRED: 18 (21%)
+- EXTRACTED: 33 (89%)
+- INFERRED: 4 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

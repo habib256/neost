@@ -1,73 +1,64 @@
 # Community 36
 
-> 164 nodes
+> 48 nodes
 
 ## Key Concepts
 
-- **tempfile** (138 connections)
-- **re** (98 connections)
-- **run_falcon_demos.py** (31 connections) — `tools/run_falcon_demos.py`
-- **check_headless_options.py** (29 connections) — `tools/check_headless_options.py`
-- **render_shaders.py** (25 connections) — `tools/render_shaders.py`
-- **main()** (17 connections) — `tools/check_headless_options.py`
-- **rc_of()** (16 connections) — `tools/check_headless_options.py`
-- **check()** (15 connections) — `tools/check_headless_options.py`
-- **slang_to_glsl.py** (15 connections) — `tools/slang_to_glsl.py`
-- **check_glsl.py** (13 connections) — `tools/check_glsl.py`
-- **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
-- **zipfile** (12 connections)
-- **lot_2026_11_12()** (11 connections) — `tools/check_headless_options.py`
-- **main()** (11 connections) — `tools/render_shaders.py`
-- **main()** (10 connections) — `tools/check_glsl.py`
-- **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
-- **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
-- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
-- **check_slang.py** (10 connections) — `tools/check_slang.py`
-- **run_determinism.py** (10 connections) — `tools/run_determinism.py`
-- **run_auto()** (8 connections) — `tools/run_hatari_suite.py`
-- **check_floppy_companion_destinations()** (8 connections) — `tools/check_headless_options.py`
-- **check_output_errors()** (8 connections) — `tools/check_headless_options.py`
-- **case_fread_all()** (8 connections) — `tools/run_falcon_demos.py`
-- **expand()** (8 connections) — `tools/slang_to_glsl.py`
-- *... and 139 more nodes in this community*
+- **string** (29 connections)
+- **Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15)** (21 connections) — `CHANGELOG.md`
+- **.closeFileHandle()** (12 connections) — `src/io/GemdosHd.hpp`
+- **.atariNames()** (10 connections) — `src/io/GemdosHd.hpp`
+- **ParentDirTime** (9 connections) — `src/io/GemdosHd.cpp`
+- **determineMaxPartitions()** (9 connections) — `src/io/GemdosHd.cpp`
+- **.matchHostDirEntry()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.addPathComponent()** (7 connections) — `src/io/GemdosHd.hpp`
+- **stat** (7 connections) — `src/libretro/libretro.h`
+- **.setExtraAttr()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.extraAttrOf()** (5 connections) — `src/io/GemdosHd.hpp`
+- **dirExists()** (5 connections) — `src/io/GemdosHd.cpp`
+- **filenameInvalidChar()** (5 connections) — `src/io/GemdosHd.cpp`
+- **hostDriveFolderExists()** (5 connections) — `src/io/GemdosHd.cpp`
+- **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.renameHostEntry()** (4 connections) — `src/io/GemdosHd.hpp`
+- **convertAttribute()** (4 connections) — `src/io/GemdosHd.cpp`
+- **fsfirst_match()** (4 connections) — `src/io/GemdosHd.cpp`
+- **hostAttrWrite()** (4 connections) — `src/io/GemdosHd.cpp`
+- **hostFileReadOnly()** (4 connections) — `src/io/GemdosHd.cpp`
+- **closedir** (4 connections) — `src/libretro/libretro.h`
+- **opendir** (4 connections) — `src/libretro/libretro.h`
+- **readdir** (4 connections) — `src/libretro/libretro.h`
+- **Refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.addRemainingPath()** (3 connections) — `src/io/GemdosHd.hpp`
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 71](Community_71.md) (120 shared connections)
-- [Community 333](Community_333.md) (27 shared connections)
-- [Community 79](Community_79.md) (17 shared connections)
-- [Community 247](Community_247.md) (13 shared connections)
-- [Community 471](Community_471.md) (13 shared connections)
-- [Community 149](Community_149.md) (11 shared connections)
-- [Community 3](Community_3.md) (10 shared connections)
-- [Community 8](Community_8.md) (10 shared connections)
-- [Community 34](Community_34.md) (10 shared connections)
-- [Community 30](Community_30.md) (9 shared connections)
-- [Community 204](Community_204.md) (8 shared connections)
-- [Community 80](Community_80.md) (4 shared connections)
+- [Community 118](Community_118.md) (31 shared connections)
+- [Community 17](Community_17.md) (14 shared connections)
+- [Community 466](Community_466.md) (6 shared connections)
+- [Community 211](Community_211.md) (4 shared connections)
+- [Community 230](Community_230.md) (3 shared connections)
+- [Community 281](Community_281.md) (2 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 160](Community_160.md) (2 shared connections)
+- [Community 176](Community_176.md) (2 shared connections)
+- [Community 75](Community_75.md) (2 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_disk_assets.py`
-- `tools/check_doc_anchors.py`
-- `tools/check_glsl.py`
-- `tools/check_gui_captures.py`
-- `tools/check_headless_options.py`
-- `tools/check_licenses.py`
-- `tools/check_release.py`
-- `tools/check_slang.py`
-- `tools/render_shaders.py`
-- `tools/run_determinism.py`
-- `tools/run_falcon_demos.py`
-- `tools/run_hatari_suite.py`
-- `tools/run_libretro.py`
-- `tools/run_sting_boot.py`
-- `tools/slang_to_glsl.py`
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
+- `src/io/Ncr5380.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 615 (98%)
-- INFERRED: 11 (2%)
+- EXTRACTED: 102 (66%)
+- INFERRED: 52 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

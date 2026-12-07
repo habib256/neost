@@ -1,19 +1,39 @@
 # Community 584
 
-> 6 nodes
+> 26 nodes
 
 ## Key Concepts
 
+- **MediaMenu** (9 connections) — `src/libretro/Osk.hpp`
+- **PerformanceInfo** (9 connections) — `src/libretro/Osk.hpp`
 - **OskInfo** (6 connections) — `src/libretro/Osk.hpp`
-- **string** (1 connections)
+- **Window** (5 connections) — `src/libretro/Osk.hpp`
+- **size_t** (2 connections)
+- **string** (2 connections)
+- **optional** (1 connections)
+- **vector** (1 connections)
+- **available** (1 connections) — `src/libretro/Osk.hpp`
+- **drive** (1 connections) — `src/libretro/Osk.hpp`
+- **labels** (1 connections) — `src/libretro/Osk.hpp`
+- **open** (1 connections) — `src/libretro/Osk.hpp`
+- **selected** (1 connections) — `src/libretro/Osk.hpp`
 - **machine** (1 connections) — `src/libretro/Osk.hpp`
 - **media** (1 connections) — `src/libretro/Osk.hpp`
 - **paused** (1 connections) — `src/libretro/Osk.hpp`
 - **tos** (1 connections) — `src/libretro/Osk.hpp`
+- **displayed** (1 connections) — `src/libretro/Osk.hpp`
+- **enabled** (1 connections) — `src/libretro/Osk.hpp`
+- **hidden** (1 connections) — `src/libretro/Osk.hpp`
+- **reset** (1 connections) — `src/libretro/Osk.hpp`
+- **restore** (1 connections) — `src/libretro/Osk.hpp`
+- **save** (1 connections) — `src/libretro/Osk.hpp`
+- **count** (1 connections) — `src/libretro/Osk.hpp`
+- **mean** (1 connections) — `src/libretro/Osk.hpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 397](Community_397.md) (1 shared connections)
+- [Community 62](Community_62.md) (3 shared connections)
 
 ## Source Files
 
@@ -21,7 +41,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 28 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -31,6 +31,7 @@
 #include <array>
 #include <cctype>
 #include <charconv>
+#include <chrono>
 #include <cmath>
 #include <cstdarg>
 #include <cstdint>
@@ -41,6 +42,7 @@
 #include <iterator>
 #include <memory>
 #include <optional>
+#include <random>
 #include <string>
 #include <system_error>
 #include <vector>
@@ -83,7 +85,6 @@ retro_log_printf_t         g_log = nullptr;
 retro_set_led_state_t      g_led = nullptr;
 // Interface MIDI de RetroArch (Paramètres → Audio → MIDI) : nulle si absente.
 retro_midi_interface       g_midi{};
-bool                       g_haveMidi = false;
 bool                       g_canDupe = false;
 retro_pixel_format         g_pixelFormat = RETRO_PIXEL_FORMAT_0RGB1555;
 
@@ -430,6 +431,13 @@ void buildOptions(int lang) {
                   {"240", T("Crop to 240 lines", "Recadrer à 240 lignes")},
                   {"270", T("Crop to 270 lines", "Recadrer à 270 lignes")},
                   {"full", T("Full frame", "Cadre entier")}}, "adaptive"));
+    defs.push_back(def("neost_st_wake", T("ST video wake state (reload)", "État de réveil vidéo ST (recharger)"),
+        T("ST and Mega ST only. Automatic uses the playlist or the default WS3. Random draws once "
+          "per content load. Use a fixed state to reproduce a demo on the same timing.",
+          "ST et Mega ST. Automatique suit la liste de lecture ou le défaut WS3. Aléatoire tire un "
+          "état par chargement. Fixez cet état pour rejouer une démo avec les mêmes timings."),
+        "video", {{"auto", T("Automatic", "Automatique")}, {"random", T("Random", "Aléatoire")},
+                  {"1", "WS1"}, {"2", "WS2"}, {"3", "WS3"}, {"4", "WS4"}}, "auto"));
     defs.push_back(def("neost_overscan_margin", T("Minimum adaptive borders", "Bordures adaptatives minimales"),
         T("Keep a fraction of the available border at all times in Adaptive mode. "
           "The picture still opens farther when a demo draws outside that margin.",
@@ -443,6 +451,20 @@ void buildOptions(int lang) {
           "La zone active des deux modes fait alors 640 × 400. La mono, le TT030 et le Falcon030 gardent leur définition."),
         "video", {{"off", off}, {"medium", T("Medium resolution", "Moyenne résolution")},
                   {"both", T("Low and medium resolution", "Basse et moyenne résolution")}}, "off"));
+    defs.push_back(def("neost_floppy_indicators", T("Floppy indicators", "Témoins de disquette"),
+        T("Show A and B in the top-right corner. M = motor, R = read, W = write. "
+          "Drive status also shows + for a mounted disk, - for an empty drive and X for a disconnected drive.",
+          "Affiche A et B en haut à droite. M = moteur, R = lecture, W = écriture. "
+          "État des lecteurs affiche aussi + pour une disquette montée, - pour un lecteur vide et X pour un lecteur débranché."),
+        "video", {{"off", off}, {"activity", T("Activity only", "Activité seule")},
+                  {"status", T("Drive status", "État des lecteurs")}}, "off"));
+    defs.push_back(def("neost_performance_counters", T("Performance counters", "Compteurs de performance"),
+        T("Measure host time. Open help and press Y for details. Overlay also shows the average time "
+          "of displayed calls while playing.",
+          "Mesure le temps côté hôte. Dans l'aide, appuyez sur Y pour les détails. Incrustation affiche "
+          "aussi la durée moyenne des appels avec image pendant la partie."),
+        "video", {{"off", off}, {"details", T("In help", "Dans l'aide")},
+                  {"overlay", T("Overlay and help", "Incrustation et aide")}}, "off"));
     defs.push_back(def("neost_mouse_stick", T("Mouse on the right stick", "Souris au stick droit"),
         T("The right analog stick moves the Atari mouse; L2 and R2 are its buttons.",
           "Le stick analogique droit déplace la souris de l'Atari ; L2 et R2 sont ses boutons."),
@@ -547,11 +569,16 @@ void buildOptions(int lang) {
           "bureau, comme un double-clic."),
         "media", {{"enabled", on}, {"disabled", off}}, "enabled"));
     defs.push_back(def("neost_midi_in", T("MIDI IN (restart)", "MIDI IN (redémarrage)"),
-        T("Feed the ST's MIDI IN from RetroArch's MIDI input (Settings > Audio > MIDI). Live playing only: "
-          "run-ahead, rewind and netplay cannot replay what came in.",
-          "Le MIDI IN du ST reçoit l'entrée MIDI de RetroArch (Réglages > Audio > MIDI). Pour jouer en direct "
-          "seulement : l'anticipation, le retour arrière et le netplay ne rejouent pas ce qui est entré."),
-        "media", {{"disabled", off}, {"enabled", on}}, "disabled"));
+        T("Frontend reads RetroArch's MIDI input for live playing. Loopback connects the Atari's "
+          "MIDI OUT to its MIDI IN and disconnects both host routes.",
+          "Frontend lit l'entrée MIDI de RetroArch pour jouer en direct. Le bouclage relie le MIDI OUT "
+          "de l'Atari à son MIDI IN et déconnecte les deux routes hôte."),
+        "media", {{"disabled", off}, {"enabled", T("Frontend (live)", "Frontend (direct)")},
+                  {"loopback", T("Internal loopback", "Bouclage interne")}}, "disabled"));
+    defs.push_back(def("neost_midi_out", T("MIDI OUT to frontend", "MIDI OUT vers le frontend"),
+        T("Send MIDI to the output selected in RetroArch (Settings > Audio > MIDI). Ignored in internal loopback mode.",
+          "Envoie le MIDI à la sortie choisie dans RetroArch (Réglages > Audio > MIDI). Ignoré en mode bouclage interne."),
+        "media", {{"enabled", on}, {"disabled", off}}, "enabled"));
     defs.push_back(def("neost_fast_floppy", T("Fast floppy loading", "Chargement accéléré"),
         T("While the drive motor turns, run up to 8 Atari frames per host frame. The emulation stays exact: "
           "only the waiting is shorter.",
@@ -618,6 +645,8 @@ unsigned unsignedOption(const char* key, const char* fallback) {
 struct RuntimeOptions {
     enum class Framing { Adaptive, Active, Crop240, Crop270, Full } framing = Framing::Adaptive;
     enum class VideoDouble { Off, Medium, Both } videoDouble = VideoDouble::Off;
+    enum class FloppyIndicators { Off, Activity, Status } floppyIndicators = FloppyIndicators::Off;
+    enum class Performance { Off, Details, Overlay } performance = Performance::Off;
     unsigned overscanMargin = 0;
     bool mouseStick = true;
     bool hostMouse = true;
@@ -629,7 +658,7 @@ struct RuntimeOptions {
 #endif
     double mouseHostGain = 1.0, mousePadGain = 1.0;
     bool fastFloppy = true;
-    bool midiIn = false;
+    bool midiOut = true;
     bool driveSound = true;
     unsigned lowPass = 0, highPass = 0;
     unsigned haltResetSeconds = 0;
@@ -663,6 +692,14 @@ void readRuntimeOptions() {
                            : doubling == "medium" ? RuntimeOptions::VideoDouble::Medium : RuntimeOptions::VideoDouble::Off;
     if (videoDouble != g_opt.videoDouble) g_aspectDirty = true;
     g_opt.videoDouble = videoDouble;
+    const auto floppyIndicators = optionValue("neost_floppy_indicators", "off");
+    g_opt.floppyIndicators = floppyIndicators == "status" ? RuntimeOptions::FloppyIndicators::Status
+                          : floppyIndicators == "activity" ? RuntimeOptions::FloppyIndicators::Activity
+                                                          : RuntimeOptions::FloppyIndicators::Off;
+    const auto performance = optionValue("neost_performance_counters", "off");
+    g_opt.performance = performance == "overlay" ? RuntimeOptions::Performance::Overlay
+                      : performance == "details" ? RuntimeOptions::Performance::Details
+                                                  : RuntimeOptions::Performance::Off;
     g_opt.overscanMargin = std::min(unsignedOption("neost_overscan_margin", "0"), 75u);
     g_opt.mouseStick = optionValue("neost_mouse_stick", "enabled") != "disabled";
     g_opt.hostMouse = optionValue("neost_host_mouse", "enabled") != "disabled";
@@ -682,7 +719,7 @@ void readRuntimeOptions() {
     g_opt.mouseHostGain = mouseGain("neost_mouse_host_speed");
     g_opt.mousePadGain = mouseGain("neost_mouse_pad_speed");
     g_opt.fastFloppy = optionValue("neost_fast_floppy", "enabled") != "disabled";
-    g_opt.midiIn = optionValue("neost_midi_in", "disabled") == "enabled";
+    g_opt.midiOut = optionValue("neost_midi_out", "enabled") != "disabled";
     g_opt.driveSound = optionValue("neost_drive_sound", "enabled") != "disabled";
     g_opt.lowPass = std::min(unsignedOption("neost_audio_lowpass", "0"), 10000u);
     g_opt.highPass = std::min(unsignedOption("neost_audio_highpass", "0"), 120u);
@@ -710,14 +747,54 @@ struct Disk {
     bool readOnly = false;       // languette déclarée dans la liste
 };
 
+// Chronométrage local : aucune mesure ne participe aux décisions de la machine ou à ses états.
+using PerfClock = std::chrono::steady_clock;
+using Microseconds = std::chrono::microseconds;
+
+bool performanceEnabled() { return g_opt.performance != RuntimeOptions::Performance::Off; }
+
+struct PerfWindow {
+    std::array<int64_t, 120> samples{};
+    std::size_t next = 0, count = 0;
+    int64_t total = 0;
+
+    void add(int64_t us) {
+        total += us - samples[next];
+        samples[next] = us;
+        next = (next + 1) % samples.size();
+        count = std::min(count + 1, samples.size());
+    }
+
+    int64_t mean() const { return count ? total / int64_t(count) : 0; }
+    int64_t peak() const { return *std::max_element(samples.begin(), samples.end()); }
+};
+
+struct PerfCounters {
+    PerfWindow displayed, hidden;
+    std::optional<int64_t> reset, save, restore;
+};
+
+struct MeasureCall {
+    explicit MeasureCall(std::optional<int64_t>& result)
+        : target(performanceEnabled() ? &result : nullptr), start(target ? PerfClock::now() : PerfClock::time_point{}) {}
+    ~MeasureCall() {
+        if (target) *target = std::chrono::duration_cast<Microseconds>(PerfClock::now() - start).count();
+    }
+    std::optional<int64_t>* const target;
+    const PerfClock::time_point start;
+};
+
 struct Session {
     std::unique_ptr<Machine> machine;
+    int stWake = -1;     // -1 : à choisir au chargement ; 0 : défaut du Shifter
+    bool randomWake = false;
     uint32_t haltCycles = 0;
     bool haltRestarted = false;
     neost::FramingLatch latch;
     neost::pacing::AvTracker av;
     neost::pacing::AudioPacer pacer;
     uint32_t audioRate = kDefaultSampleRate;
+    PerfCounters perf;
     struct OutputFilter {
         unsigned lowHz = 0, highHz = 0;
         std::array<float, 2> low{}, dc{};
@@ -966,6 +1043,8 @@ struct PlaylistBoot {
     std::optional<unsigned> driveA, driveB;  // 1 = première disquette, 0 = lecteur vide
     std::string program, resolution;
     std::optional<std::string> machine, ram, ttRam;
+    std::optional<std::string> wake;
+    std::optional<std::string> driveAConnection;
 };
 std::vector<Disk> readM3u(const std::string& path, const fs::path& archiveRoot, PlaylistBoot* boot = nullptr);
 bool isFloppyExt(const std::string& e);
@@ -1003,6 +1082,7 @@ bool changeCd(const std::string& path, bool quiet = false);
 bool mountDisk(Disk& disk, int drive = 0) {
     Machine& m = *g_s.machine;
     if (disk.cd) return drive == 0 && changeCd(disk.path);
+    if (!m.fdc.driveEnabled(drive)) return false;
     disk.noFloppy = false;
     const std::string file = floppyFile(disk);
     if (file.empty()) {
@@ -1041,15 +1121,19 @@ bool setupDriveB(unsigned indexA, unsigned floppies, std::optional<unsigned> boo
     m.fdc.setDriveEnabled(1, bootB.has_value() || mode != neost::lr::PlayerOptions::DriveB::Off);
     g_s.diskIndexB = emptyTrayIndex();
     g_s.ejectedB = true;
-    if (bootB == 0) return true;
-    if (!bootB && (mode != neost::lr::PlayerOptions::DriveB::Next || floppies < 2 || indexA >= floppies))
-        return true;
-    const unsigned i = bootB ? *bootB - 1 : (indexA + 1) % floppies;
+    if (!m.fdc.driveEnabled(1) || bootB == 0) return true;
+    unsigned i = floppies;
+    if (bootB) i = *bootB - 1;
+    else if (!m.fdc.driveEnabled(0)) i = indexA;
+    else if (mode == neost::lr::PlayerOptions::DriveB::Next && floppies >= 2 && indexA < floppies)
+        i = (indexA + 1) % floppies;
+    if (i >= floppies) return true;
     const std::string file = floppyFile(g_s.playlist[i]);
     const std::string copy = file.empty() ? file : privateCopy(file);
     if (file.empty() || !m.fdc.loadImage(copy.empty() ? file : copy, 1)) {
-        if (bootB) notify("Cannot mount drive B: " + diskLabel(i), 5000, RETRO_LOG_ERROR);
-        return !bootB;
+        const bool required = bootB.has_value() || !m.fdc.driveEnabled(0);
+        if (required) notify("Cannot mount drive B: " + diskLabel(i), 5000, RETRO_LOG_ERROR);
+        return !required;
     }
     m.fdc.setDiskHostWriteBack(1, !copy.empty());   // écritures jetées : réglage global (applyLiveOptions)
     protectDrive(m.fdc, 1, g_s.playlist[i].readOnly);
@@ -1301,6 +1385,14 @@ std::vector<Disk> readM3u(const std::string& path, const fs::path& archiveRoot, 
             if (colon == std::string::npos) continue;
             const std::string key = lower(line.substr(start + 1, colon - start - 1));
             const auto val = line.find_first_not_of(" \t", colon + 1);
+            if (key == "neost-drive-a") {
+                boot->driveAConnection = val == std::string::npos ? std::string() : lower(line.substr(val));
+                continue;
+            }
+            if (key == "neost-wakestate") {
+                boot->wake = val == std::string::npos ? std::string() : line.substr(val);
+                continue;
+            }
             if (key == "neost-machine" || key == "neost-st-ram" || key == "neost-tt-ram") {
                 auto& setting = key == "neost-machine" ? boot->machine : key == "neost-st-ram" ? boot->ram : boot->ttRam;
                 setting = val == std::string::npos ? std::string() : lower(line.substr(val));
@@ -1595,7 +1687,7 @@ FrameScale frameScale() {
 // Aspect du cadre (option « Aspect ratio », libretro/Aspect.hpp) : « moniteur », la règle
 // du bureau (src/gui/StScreenView.cpp, un pixel de basse résolution vaut 2 × 2 pixels
 // mono, zone active basse, moyenne et mono au même 1,6) ; « téléviseur », la géométrie
-// 4:3 de la norme PAL ou NTSC, qui suit la cadence (50 ou 60 Hz).
+// 4:3 de la norme PAL ou NTSC, choisie ou pilotée par la cadence (50 ou 60 Hz).
 float aspectFor(const Rect& r) {
     const Shifter& sh = g_s.machine->shifter;
     neost::lr::AspectInput in;
@@ -1609,6 +1701,7 @@ float aspectFor(const Rect& r) {
     in.sixtyHz = fc < 150000;
     in.stFamily = !machineHas68030(g_s.machine->machineType());
     in.cpuHz = neost::pacing::cpuHz();
+    in.crtWidth = neost::lr::g_player.crtWidth;
     const auto mode = neost::lr::g_player.aspect;
     const FrameScale scale = frameScale();
     const float aspect = neost::lr::stAspect(in, mode);
@@ -1632,8 +1725,27 @@ void fillAvInfo(retro_system_av_info* info, const Rect& r) {
     info->timing.sample_rate = double(g_s.audioRate);
 }
 
+std::array<char, 2> floppyBadges(const Fdc& fdc) {
+    using Mode = RuntimeOptions::FloppyIndicators;
+    using Activity = Fdc::FloppyActivity;
+    std::array<char, 2> badges{};
+    if (g_opt.floppyIndicators == Mode::Off) return badges;
+    for (int drive = 0; drive < 2; ++drive) {
+        switch (fdc.floppyActivity(drive)) {
+        case Activity::Read:  badges[drive] = 'R'; break;
+        case Activity::Write: badges[drive] = 'W'; break;
+        case Activity::Motor: badges[drive] = 'M'; break;
+        case Activity::Idle:
+            if (g_opt.floppyIndicators == Mode::Status)
+                badges[drive] = !fdc.driveEnabled(drive) ? 'X' : fdc.inserted(drive) ? '+' : '-';
+            break;
+        }
+    }
+    return badges;
+}
+
 // Sans copie : pointeur dans le tampon du Shifter, pitch du tampon entier. Clavier
-// virtuel ou aide ouverts : une copie du cadre avec eux par-dessus (Osk.hpp) ; le
+// virtuel, aide ou témoins : une copie du cadre avec eux par-dessus (Osk.hpp) ; le
 // tampon du Shifter, le cadrage et la géométrie annoncée n'en savent rien.
 void sendFrame(const Rect& r, bool overlay = true) {
     const Shifter& sh = g_s.machine->shifter;
@@ -1656,9 +1768,15 @@ void sendFrame(const Rect& r, bool overlay = true) {
         px = g_s.videoDouble.data();
         stride = w;
     }
-    if (const uint32_t* o = overlay ? neost::lr::oskCompose(px, stride, w, h) : nullptr) {
-        px = o;
-        stride = w;
+    if (overlay) {
+        std::string timing;
+        if (g_opt.performance == RuntimeOptions::Performance::Overlay && g_s.perf.displayed.count)
+            timing = std::to_string(g_s.perf.displayed.mean()) + " us / shown call";
+        const auto badges = floppyBadges(g_s.machine->fdc);
+        if (const auto* composed = neost::lr::composeOverlay(px, stride, w, h, badges, timing)) {
+            px = composed;
+            stride = w;
+        }
     }
     if (g_pixelFormat == RETRO_PIXEL_FORMAT_XRGB8888) {
         g_video(px, w, h, stride * sizeof(*px));
@@ -1720,9 +1838,10 @@ void presentPaused() {
     int av = 3;
     const Rect r = frameRect(false);
     const FrameScale scale = frameScale();
-    if (g_canDupe && g_env(RETRO_ENVIRONMENT_GET_AUDIO_VIDEO_ENABLE, &av) && !(av & 1))
+    const bool shown = !g_env(RETRO_ENVIRONMENT_GET_AUDIO_VIDEO_ENABLE, &av) || (av & 1);
+    if (g_canDupe && !shown)
         g_video(nullptr, unsigned(r.w) * scale.x, unsigned(r.h) * scale.y, 0);
-    else sendFrame(r);
+    else sendFrame(r, shown);
 }
 
 // =============================================================================
@@ -2002,7 +2121,8 @@ bool readFile(const std::string& path, std::vector<uint8_t>& out);
 // microsecondes, pris au cycle 68000 où l'ACIA l'a émis. Un écart négatif (état repris)
 // ou énorme (pause) vaut 0.
 void presentMidi(bool heard) {
-    if (heard && g_haveMidi && !g_s.midiOut.empty() && g_midi.output_enabled()) {
+    if (!g_opt.midiOut) g_s.midiLastCycle = -1;
+    if (heard && !g_s.midiOut.empty() && g_midi.output_enabled()) {
         const double usPerCycle = 1e6 / double(neost::pacing::cpuHzInt());
         for (const auto& [b, cyc] : g_s.midiOut) {
             int64_t us = g_s.midiLastCycle < 0 ? 0 : int64_t(double(cyc - g_s.midiLastCycle) * usPerCycle);
@@ -2260,6 +2380,7 @@ bool checkMissingMemory() {
 }
 
 void resetAtari(bool warm) {
+    const MeasureCall measure(g_s.perf.reset);
     if (warm) g_s.machine->reset();
     else g_s.machine->hardReset();
     g_s.haltCycles = 0;
@@ -2357,18 +2478,30 @@ void setInputDescriptors() { lrinput::publishDescriptors(g_env); }
 // Disques compacts dans la même liste que les disquettes (Disk::cd), après elles. Un seul
 // tiroir pour le frontend, deux lecteurs dans la machine. Ouvrir retire le support du
 // lecteur sélectionné. Un lecteur de CD-ROM verrouillé par l'invité refuse l'ouverture.
+bool diskControlAvailable(int drive) {
+    if (!g_s.machine) return false;
+    return g_s.machine->fdc.driveEnabled(drive) ||
+        (drive == 0 && std::any_of(g_s.playlist.begin(), g_s.playlist.end(), [](const Disk& d) { return d.cd; }));
+}
+
+bool diskFits(unsigned index, int drive) {
+    if (index >= emptyTrayIndex()) return true;
+    return g_s.playlist[index].cd ? drive == 0 : g_s.machine && g_s.machine->fdc.driveEnabled(drive);
+}
+
 int diskControlDrive() {
     const bool configured = optionValue("neost_disk_control_drive", "a") == "b";
     if (configured != g_s.diskControlOptionB) {
         g_s.diskControlOptionB = configured;
         g_s.diskControlOverride = -1;
     }
-    if (!g_s.machine || !g_s.machine->fdc.driveEnabled(1)) return 0;
-    return g_s.diskControlOverride < 0 ? int(configured) : g_s.diskControlOverride;
+    const int chosen = g_s.diskControlOverride < 0 ? int(configured) : g_s.diskControlOverride;
+    if (diskControlAvailable(chosen)) return chosen;
+    return diskControlAvailable(1) ? 1 : 0;
 }
 
 void toggleDiskControlDrive() {
-    if (!g_s.machine->fdc.driveEnabled(1)) return;
+    if (!diskControlAvailable(0) || !diskControlAvailable(1)) return;
     g_s.diskControlOverride = 1 - diskControlDrive();
     notify(g_s.diskControlOverride
         ? neost::lr::L("Disc Control: drive B", "Disc Control : lecteur B")
@@ -2376,8 +2509,8 @@ void toggleDiskControlDrive() {
 }
 
 bool RETRO_CALLCONV diskSetEject(bool ejected) {
-    if (!g_s.machine) return false;
     const int drive = diskControlDrive();
+    if (!diskControlAvailable(drive)) return false;
     auto& open = trayOpen(drive);
     const unsigned i = trayIndex(drive);
     if (ejected == open) return true;
@@ -2399,7 +2532,7 @@ bool RETRO_CALLCONV diskGetEject() { return trayOpen(diskControlDrive()); }
 unsigned RETRO_CALLCONV diskGetIndex() { return trayIndex(diskControlDrive()); }
 bool RETRO_CALLCONV diskSetIndex(unsigned i) {
     const int drive = diskControlDrive();
-    if (!trayOpen(drive) || (drive && i < emptyTrayIndex() && g_s.playlist[i].cd)) return false;
+    if (!diskControlAvailable(drive) || !trayOpen(drive) || !diskFits(i, drive)) return false;
     trayIndex(drive) = std::min(i, emptyTrayIndex());   // tout indice hors liste = lecteur vide
     return true;
 }
@@ -2416,7 +2549,7 @@ bool RETRO_CALLCONV diskReplace(unsigned i, const retro_game_info* info) {
     }
     if (!info->path || !*info->path) return false;
     const std::string ext = extOf(info->path);
-    if (drive && isCdExt(ext)) return false;
+    if (isCdExt(ext) ? drive != 0 : !g_s.machine || !g_s.machine->fdc.driveEnabled(drive)) return false;
     if (!isFloppyExt(ext) && !isArchiveExt(ext) && !isCdExt(ext)) return false;
     g_s.playlist[i] = Disk{info->path, std::string()};
     g_s.playlist[i].cd = isCdExt(ext);
@@ -2466,9 +2599,9 @@ void skipDisk(bool next) {
     for (unsigned tried = 0; tried < count; ++tried) {
         i = next ? (i + 1) % count : (i + count - 1) % count;
         if (i == current) return;
-        if (!drive || !g_s.playlist[i].cd) break;
+        if (diskFits(i, drive)) break;
     }
-    if (drive && g_s.playlist[i].cd) return;
+    if (!diskFits(i, drive)) return;
     if (diskSetEject(true) && diskSetIndex(i) && diskSetEject(false)) {
         const std::string label = g_s.playlist[i].cd ? "CD-ROM: "
             : drive ? neost::lr::L("Drive B: ", "Lecteur B : ") : neost::lr::L("Drive A: ", "Lecteur A : ");
@@ -2477,6 +2610,56 @@ void skipDisk(bool next) {
 }
 void insertNextDisk() { skipDisk(true); }
 void insertPrevDisk() { skipDisk(false); }
+
+// La page Médias sélectionne à tiroir ouvert. Le dernier choix ferme un tiroir vide.
+std::optional<unsigned> stepMediaMenu(unsigned current, int drive, bool forward) {
+    const unsigned empty = emptyTrayIndex();
+    for (unsigned i = current; forward ? i < empty : i > 0;) {
+        i = forward ? i + 1 : i - 1;
+        if (i == empty || (diskFits(i, drive) && !g_s.playlist[i].path.empty())) return i;
+    }
+    return std::nullopt;
+}
+
+neost::lr::MediaMenu mediaMenu(unsigned rows) {
+    const int drive = diskControlDrive();
+    neost::lr::MediaMenu menu;
+    menu.drive = char('A' + drive);
+    menu.available = diskControlAvailable(drive);
+    if (!menu.available) return menu;
+    menu.open = trayOpen(drive);
+    const unsigned empty = emptyTrayIndex();
+    const unsigned selected = std::min(trayIndex(drive), empty);
+    unsigned first = selected;
+    for (unsigned i = 0; i < rows / 2; ++i) {
+        const auto prev = stepMediaMenu(first, drive, false);
+        if (!prev) break;
+        first = *prev;
+    }
+    for (auto index = std::optional<unsigned>(first); index && menu.labels.size() < rows;
+         index = stepMediaMenu(*index, drive, true)) {
+        if (*index == selected) menu.selected = menu.labels.size();
+        if (*index == empty) menu.labels.emplace_back("Empty tray");
+        else menu.labels.push_back((g_s.playlist[*index].cd ? "CD-ROM: " : "") + diskLabel(*index));
+    }
+    return menu;
+}
+
+void mediaMenuAction(neost::lr::MediaAction action) {
+    using Action = neost::lr::MediaAction;
+    const int drive = diskControlDrive();
+    if (!diskControlAvailable(drive)) return;
+    if (action == Action::ToggleDrive) {
+        toggleDiskControlDrive();
+    } else if (action == Action::ToggleTray) {
+        if (!diskSetEject(!trayOpen(drive)))
+            notify(neost::lr::L("Could not change the tray state", "Impossible de changer l'état du tiroir"),
+                   3000, RETRO_LOG_WARN);
+    } else if (trayOpen(drive)) {
+        const auto next = stepMediaMenu(std::min(trayIndex(drive), emptyTrayIndex()), drive, action == Action::Next);
+        if (next) diskSetIndex(*next);
+    }
+}
 
 // =============================================================================
 //  Chargement d'un contenu
@@ -2930,6 +3113,15 @@ bool loadContent(const char* path) {
         notify("Empty playlist", 4000, RETRO_LOG_ERROR);
         return false;
     }
+    auto driveA = optionValue("neost_drive_a", "auto");
+    if (driveA == "auto" && boot.driveAConnection) {
+        driveA = *boot.driveAConnection;
+        if (driveA != "on" && driveA != "off") {
+            notify(neost::lr::L("#NEOST-DRIVE-A expects on or off", "#NEOST-DRIVE-A attend on ou off"),
+                   5000, RETRO_LOG_ERROR);
+            return false;
+        }
+    }
     std::vector<const InstalledDisk*> installed;
     if (!contentHasHardDisk(ext, playlist) && !selectInstalledDisks(installed)) return false;
     std::string cartridge;
@@ -2985,6 +3177,24 @@ bool loadContent(const char* path) {
                5000, RETRO_LOG_ERROR);
         return false;
     }
+    if (machineHasWakeState(machine) && g_s.stWake < 0) {
+        std::string wake = optionValue("neost_st_wake", "auto");
+        if (wake == "auto" && boot.wake) {
+            wake = *boot.wake;
+            if (wake.size() != 1 || wake[0] < '1' || wake[0] > '4') {
+                notify(neost::lr::L("#NEOST-WAKESTATE expects 1 to 4",
+                                   "#NEOST-WAKESTATE attend une valeur de 1 à 4"), 5000, RETRO_LOG_ERROR);
+                return false;
+            }
+        }
+        g_s.randomWake = wake == "random";
+        if (g_s.randomWake) {
+            std::random_device random;
+            g_s.stWake = std::uniform_int_distribution<int>(1, 4)(random);
+        } else {
+            g_s.stWake = wake.size() == 1 && wake[0] >= '1' && wake[0] <= '4' ? wake[0] - '0' : 0;
+        }
+    }
     g_s.playlistMachine = playlistMachine;
     g_s.playlistRam = playlistRam;
 
@@ -3009,6 +3219,8 @@ bool loadContent(const char* path) {
     g_s.machine = std::make_unique<Machine>(ram, CpuCore::Moira, machine);
     g_s.haltCycles = 0;
     Machine& m = *g_s.machine;
+    m.fdc.setDriveEnabled(0, driveA != "off");
+    if (machineHasWakeState(machine) && g_s.stWake > 0) m.shifter.setWakeState(g_s.stWake);
     // Trame d'un seul tenant, sans coroutine (comme Android, le web et les builds ASan) :
     // un blit HOG à cheval sur la fin de trame finit son instruction avant que runFrame
     // rende la main. Garée, l'instruction rendait l'état impossible à prendre : RetroArch
@@ -3071,16 +3283,18 @@ bool loadContent(const char* path) {
     // redémarrage sur une autre machine). Cf. Acsi::setWriteOverlay.
     applyLiveOptions();
     m.fdc.setForceWriteProtect(neost::lr::g_player.writeProtect);
-    // MIDI : la sortie, toujours branchée quand RetroArch a l'interface (sans périphérique
-    // choisi, les octets se perdent, comme une prise MIDI OUT libre) ; l'entrée, sur option,
-    // à la cadence d'un câble 31 250 bauds (MidiAcia::setRxSource).
+    // Le câble de bouclage relie exclusivement les deux prises de l'Atari.
     g_s.midiOut.clear();
     g_s.midiLastCycle = -1;
-    if (g_haveMidi) {
-        m.midi.setMidiSinkTimed([](uint8_t b, int64_t cyc) {
-            if (g_s.midiOut.size() < 4096) g_s.midiOut.push_back({b, cyc});
-        });
-        if (g_opt.midiIn)
+    const auto midiIn = optionValue("neost_midi_in", "disabled");
+    if (midiIn == "loopback") {
+        m.midi.setLoopback(true);
+    } else {
+        if (g_midi.output_enabled && g_midi.write && g_midi.flush)
+            m.midi.setMidiSinkTimed([](uint8_t b, int64_t cyc) {
+                if (g_opt.midiOut && g_s.midiOut.size() < 4096) g_s.midiOut.push_back({b, cyc});
+            });
+        if (midiIn == "enabled" && g_midi.input_enabled && g_midi.read)
             m.midi.setRxSource([](uint8_t& b) { return g_midi.input_enabled() && g_midi.read(&b); });
     }
     m.fdc.setSoundSink([](FdcSound e) { if (g_s.fdcEvents.size() < 256) g_s.fdcEvents.push_back(e); });
@@ -3195,7 +3409,12 @@ bool loadContent(const char* path) {
         notify("Unknown content type " + ext, 5000, RETRO_LOG_ERROR);
         return false;
     }
-    if (g_s.diskIndex < floppyCount) {
+    const unsigned startupFloppy = g_s.diskIndex;
+    if (!m.fdc.driveEnabled(0)) {
+        // Le même tiroir libretro dessert aussi le CD-ROM, indépendant du WD1772.
+        g_s.diskIndex = floppyCount;
+        g_s.ejected = g_s.diskIndex == emptyTrayIndex();
+    } else if (g_s.diskIndex < floppyCount) {
         const unsigned i = g_s.diskIndex;
         if (!mountDisk(g_s.playlist[i])) return false;
         g_s.ejected = false;
@@ -3242,7 +3461,7 @@ bool loadContent(const char* path) {
             g_s.bootExpected = i == 0 && prg.empty() && (cat.bootable || autoPrg) && !rootHasProgram(cat);
         }
     }
-    if (!setupDriveB(g_s.diskIndex, floppyCount, boot.driveB)) return false;
+    if (!setupDriveB(startupFloppy, floppyCount, boot.driveB)) return false;
     if (!g_s.driveBLabel.empty()) what += (what.empty() ? "B: " : " · B: ") + g_s.driveBLabel;
     if (g_s.saveFloppy && floppyCount) {
         const bool externalList = isPlaylistExt(ext) && archiveRoot.empty();
@@ -3311,6 +3530,8 @@ bool loadContent(const char* path) {
                        std::to_string(m.bus.ram.size() / 1024) + " KB";
     if (m.machineType() == MachineType::Tt)
         head += " ST + " + std::to_string(m.bus.ttRam.size() >> 20) + " MB TT";
+    if (machineHasWakeState(m.machineType()) && g_s.stWake > 0)
+        head += " · WS" + std::to_string(m.shifter.wakestate());
     notify(what.empty() ? head : head + " · " + what, 5000);
     return true;
 }
@@ -3442,6 +3663,7 @@ void applyCheats(Machine&) {
 //     EmuTOS. Ne lit que l'état émulé : rejoué à l'identique (anticipation, netplay).
 bool bootPhase(Machine& m) {
     if (m.cpu.halted() || m.bus.ram.size() < 0x4A8) return false;
+    if (!m.fdc.driveEnabled(0)) return false;  // _nflops peut rester nul sans lecteur A
     if (m.bus.ram[0x4A6] | m.bus.ram[0x4A7]) return false;
     const uint32_t pc = m.cpu.pc() & 0xFFFFFFu;
     // _nflops suffit : le bureau vient après. (Machine::desktopMousePosition, écarté le
@@ -3538,9 +3760,8 @@ RETRO_API void retro_init(void) {
     }
     retro_led_interface led{};
     if (g_env && g_env(RETRO_ENVIRONMENT_GET_LED_INTERFACE, &led)) g_led = led.set_led_state;
-    g_midi = retro_midi_interface{};
-    g_haveMidi = g_env && g_env(RETRO_ENVIRONMENT_GET_MIDI_INTERFACE, &g_midi) && g_midi.write && g_midi.read
-                 && g_midi.output_enabled && g_midi.input_enabled;
+    retro_midi_interface midi{};
+    g_midi = g_env && g_env(RETRO_ENVIRONMENT_GET_MIDI_INTERFACE, &midi) ? midi : retro_midi_interface{};
     g_canDupe = false;
     if (g_env) g_env(RETRO_ENVIRONMENT_GET_CAN_DUPE, &g_canDupe);
     if (g_env) {
@@ -3560,14 +3781,29 @@ RETRO_API void retro_init(void) {
         i.tos = tosLabel(g_s.tosPath, g_s.machine->machineType());
         if (!g_s.playlist.empty()) {
             const bool cd = g_s.diskIndex < g_s.playlist.size() && g_s.playlist[g_s.diskIndex].cd;
-            i.media = g_s.ejected || g_s.diskIndex >= g_s.playlist.size() ? std::string(cd ? "CD-ROM: tray open" : "A: empty")
-                      : (cd ? "CD-ROM: " : "A: ") + diskLabel(g_s.diskIndex);
+            if (g_s.ejected || g_s.diskIndex >= g_s.playlist.size())
+                i.media = cd ? "CD-ROM: tray open" : g_s.machine->fdc.driveEnabled(0) ? "A: empty" : "A: disconnected";
+            else i.media = (cd ? "CD-ROM: " : "A: ") + diskLabel(g_s.diskIndex);
             if (g_s.playlist.size() > 1)
                 i.media += " (" + std::to_string(std::min<std::size_t>(g_s.diskIndex + 1, g_s.playlist.size())) + "/" +
                            std::to_string(g_s.playlist.size()) + ")";
             if (!g_s.driveBLabel.empty() && g_s.machine->fdc.inserted(1)) i.media += " · B: " + g_s.driveBLabel;
         } else if (!g_s.content.empty()) i.media = fs::path(g_s.content).filename().string();
         return i;
+    };
+    osk.mediaMenu = mediaMenu;
+    osk.mediaAction = mediaMenuAction;
+    osk.performance = [] {
+        neost::lr::PerformanceInfo stats;
+        stats.enabled = performanceEnabled();
+        if (!stats.enabled) return stats;
+        const auto& perf = g_s.perf;
+        stats.displayed = {perf.displayed.count, perf.displayed.mean(), perf.displayed.peak()};
+        stats.hidden = {perf.hidden.count, perf.hidden.mean(), perf.hidden.peak()};
+        stats.reset = perf.reset;
+        stats.save = perf.save;
+        stats.restore = perf.restore;
+        return stats;
     };
     neost::lr::oskSetHost(osk);
 }
@@ -3577,7 +3813,7 @@ RETRO_API void retro_deinit(void) {
     neost::log::setSink(nullptr, nullptr);
     g_log = nullptr;
     g_led = nullptr;
-    g_haveMidi = false;
+    g_midi = {};
 }
 
 RETRO_API void retro_get_system_info(retro_system_info* info) {
@@ -3649,6 +3885,9 @@ RETRO_API bool retro_load_game(const retro_game_info* game) {
     uint64_t quirks = RETRO_SERIALIZATION_QUIRK_CORE_VARIABLE_SIZE;
     g_env(RETRO_ENVIRONMENT_SET_SERIALIZATION_QUIRKS, &quirks);
     g_s.stateBound = 0;
+    g_s.perf = {};
+    g_s.stWake = -1;
+    g_s.randomWake = false;
     g_s.haltRestarted = false;
     g_s.audioRate = audioRateOption();
     g_s.saveFloppy = optionValue("neost_save_floppy", "disabled") == "enabled";
@@ -3691,6 +3930,8 @@ RETRO_API void retro_run(void) {
     if (!g_s.machine) return;
     bool updated = false;
     if (g_env(RETRO_ENVIRONMENT_GET_VARIABLE_UPDATE, &updated) && updated) readRuntimeOptions();
+    const bool measure = performanceEnabled();
+    const auto started = measure ? PerfClock::now() : PerfClock::time_point{};
     Machine& m = *g_s.machine;
     if (g_ttNvramPending && hasBatteryNvram(m)) { ttNvramToMachine(m); g_ttNvramPending = false; }
     applyInput();
@@ -3777,6 +4018,8 @@ RETRO_API void retro_run(void) {
     presentAudio(heard);
     updateDriveLeds(*g_s.machine);
     if (hasBatteryNvram(*g_s.machine) && !g_ttNvramPending) ttNvramFromMachine(*g_s.machine);
+    if (measure) (shown ? g_s.perf.displayed : g_s.perf.hidden)
+        .add(std::chrono::duration_cast<Microseconds>(PerfClock::now() - started).count());
 }
 
 // --- États (règle 3) -----------------------------------------------------------------
@@ -3820,6 +4063,11 @@ constexpr std::size_t kHostBytes = sizeof(kHostTag) + kHostPayload;
 constexpr char kDriveBTag[] = "LRB2";
 constexpr char kLegacyDriveBTag[] = "LRB1";
 constexpr std::size_t kDriveBBytes = sizeof(kDriveBTag) + 1 + 4;
+constexpr uint8_t kDriveAWiringMask = 0x18;
+// Le câblage A est neuf. Les anciens états correspondent à A branché, B au choix.
+uint8_t driveAWiring(const Fdc& fdc) {
+    return fdc.driveEnabled(0) ? 0 : fdc.driveEnabled(1) ? 0x08 : kDriveAWiringMask;
+}
 
 void put32le(uint8_t* p, uint32_t v) { for (int i = 0; i < 4; ++i) p[i] = uint8_t(v >> (8 * i)); }
 uint32_t get32le(const uint8_t* p) { return uint32_t(p[0]) | uint32_t(p[1]) << 8 | uint32_t(p[2]) << 16 | uint32_t(p[3]) << 24; }
@@ -3915,7 +4163,7 @@ void readHostBlock(const uint8_t* p) {
 void restoreTray(int drive, unsigned selected, bool open) {
     const unsigned count = emptyTrayIndex();
     selected = std::min(selected, count);
-    if (drive && selected < count && g_s.playlist[selected].cd) selected = count;
+    if (!diskFits(selected, drive)) selected = count;
     auto& index = trayIndex(drive);
     auto& ejected = trayOpen(drive);
     // Disque compact choisi : il est dans le lecteur de CD-ROM (identité vérifiée par l'état).
@@ -4066,6 +4314,7 @@ RETRO_API size_t retro_serialize_size(void) {
 RETRO_API bool retro_serialize(void* data, size_t size) {
     constexpr auto hostBytes = kAdapterBytes;
     if (!g_s.machine || !data || size <= hostBytes) return false;
+    const MeasureCall measure(g_s.perf.save);
     // Anticipation à une instance : l'état ne quitte pas la session, la base du disque dur
     // (ce que les sessions d'avant y ont installé) n'y est que nommée. Ailleurs (retour
     // arrière, emplacements, netplay) elle suit, copiée droit dans le tampon du frontend.
@@ -4098,7 +4347,8 @@ RETRO_API bool retro_serialize(void* data, size_t size) {
     writeHostBlock(pacer - kOskBytes - kInputBytes - kHostBytes);
     auto* b = bytes + size - kFrontendStateBytes;
     std::memcpy(b, kDriveBTag, sizeof(kDriveBTag));
-    b[sizeof(kDriveBTag)] = uint8_t(g_s.ejectedB) | (g_s.diskControlOverride < 0 ? 0 : g_s.diskControlOverride ? 6 : 2);
+    b[sizeof(kDriveBTag)] = uint8_t(g_s.ejectedB) | (g_s.diskControlOverride < 0 ? 0 : g_s.diskControlOverride ? 6 : 2)
+        | driveAWiring(g_s.machine->fdc);
     put32le(b + sizeof(kDriveBTag) + 1, g_s.diskIndexB < diskCount() ? g_s.diskIndexB : UINT32_MAX);
     const double carry = g_s.pacer.carry();
     std::memcpy(pacer, kPacerTag, sizeof(kPacerTag));
@@ -4133,10 +4383,42 @@ bool loadWithListedCd(const uint8_t* raw, std::size_t size) {
     return false;
 }
 
+bool loadWithSavedWakeState(const uint8_t* data, std::size_t size) {
+    if (!g_s.randomWake || !g_s.machine || !machineHasWakeState(g_s.machine->machineType())) return false;
+    Machine& m = *g_s.machine;
+    const int before = m.shifter.wakestate();
+    int wake;
+    uint8_t machine;
+    uint32_t ram, rom;
+    uint16_t tos;
+    if (!Machine::stateWithMediaConfig(data, size, machine, ram, tos, rom, &wake) || wake == before
+        || machine != uint8_t(m.machineType()) || ram != m.bus.ram.size() || tos != m.bus.tosVersion
+        || rom != m.romFingerprint()) return false;
+    m.shifter.setWakeState(wake);
+    if (m.loadStateWithMedia(data, size)) {
+        g_s.stWake = wake;
+        return true;
+    }
+    m.shifter.setWakeState(before);
+    return false;
+}
+
 RETRO_API bool retro_unserialize(const void* data, size_t size) {
     if (!g_s.machine || !data) return false;
+    const MeasureCall measure(g_s.perf.restore);
     const auto* raw = static_cast<const uint8_t*>(data);
+    uint8_t wiring = 0;
+    if (size >= kFrontendStateBytes) {
+        const auto* b = raw + size - kFrontendStateBytes;
+        if (std::memcmp(b, kDriveBTag, sizeof(kDriveBTag)) == 0)
+            wiring = b[sizeof(kDriveBTag)] & kDriveAWiringMask;
+    }
+    if (wiring != driveAWiring(g_s.machine->fdc)) {
+        logf(RETRO_LOG_WARN, "state refused: different floppy drive connections\n");
+        return false;
+    }
     if (!g_s.machine->loadStateWithMedia(raw, size)
+        && !loadWithSavedWakeState(raw, size)
         && !(undoRestartFor(raw, size) && g_s.machine->loadStateWithMedia(raw, size))
         && !loadWithListedCd(raw, size)
         && !adoptStateMachine(raw, size)) {

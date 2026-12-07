@@ -1,6 +1,6 @@
 # Community 172
 
-> 75 nodes
+> 74 nodes
 
 ## Key Concepts
 
@@ -10,7 +10,6 @@
 - **switchRom()** (16 connections) — `src/android/main_android.cpp`
 - **2026-12-04 — TT030 et Falcon030 : restes des lots** (15 connections) — `CHANGELOG.md`
 - **string** (12 connections)
-- **applyDrives()** (11 connections) — `src/android/main_android.cpp`
 - **handleTouch()** (9 connections) — `src/android/main_android.cpp`
 - **prepareData()** (9 connections) — `src/android/main_android.cpp`
 - **applyOutput()** (8 connections) — `src/android/main_android.cpp`
@@ -29,22 +28,23 @@
 - **App::soundOutputApply()** (4 connections) — `src/gui/App.cpp`
 - **.setTtSpeaker()** (4 connections) — `src/core/Machine.hpp`
 - **compile()** (4 connections) — `src/android/main_android.cpp`
-- *... and 50 more nodes in this community*
+- **saveHw()** (4 connections) — `src/android/main_android.cpp`
+- *... and 49 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (10 shared connections)
 - [Community 93](Community_93.md) (9 shared connections)
-- [Community 397](Community_397.md) (8 shared connections)
-- [Community 101](Community_101.md) (7 shared connections)
-- [Community 100](Community_100.md) (5 shared connections)
-- [Community 174](Community_174.md) (4 shared connections)
-- [Community 19](Community_19.md) (4 shared connections)
-- [Community 438](Community_438.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 57](Community_57.md) (3 shared connections)
-- [Community 160](Community_160.md) (3 shared connections)
-- [Community 185](Community_185.md) (3 shared connections)
+- [Community 550](Community_550.md) (7 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 101](Community_101.md) (6 shared connections)
+- [Community 571](Community_571.md) (6 shared connections)
+- [Community 214](Community_214.md) (5 shared connections)
+- [Community 359](Community_359.md) (5 shared connections)
+- [Community 8](Community_8.md) (4 shared connections)
+- [Community 160](Community_160.md) (4 shared connections)
+- [Community 174](Community_174.md) (3 shared connections)
+- [Community 283](Community_283.md) (3 shared connections)
+- [Community 41](Community_41.md) (3 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 164 (67%)
-- INFERRED: 80 (33%)
+- EXTRACTED: 164 (69%)
+- INFERRED: 72 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

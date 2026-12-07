@@ -1,48 +1,62 @@
 # Community 127
 
-> 22 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **live** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **VideoCounter** (30 connections) — `src/core/Shifter.hpp`
+- **VideoCounter.cpp** (23 connections) — `src/core/VideoCounter.cpp`
+- **ShifterInternal.hpp** (9 connections) — `src/core/ShifterInternal.hpp`
+- **Shifter::reset()** (8 connections) — `src/core/Shifter.cpp`
+- **Shifter::videoCounter()** (7 connections) — `src/core/VideoCounter.cpp`
+- **WriteMode** (5 connections) — `src/core/Shifter.hpp`
+- **Shifter::beamPos()** (4 connections) — `src/core/VideoCounter.cpp`
+- **beamClock_** (4 connections) — `src/core/Shifter.hpp`
+- **SpreadTable** (3 connections) — `src/core/ShifterInternal.hpp`
+- **Shifter::restartVideoCounter()** (3 connections) — `src/core/VideoCounter.cpp`
+- **.applyWrite()** (3 connections) — `src/core/Shifter.hpp`
+- **.ttVideoCounter()** (2 connections) — `src/core/Shifter.hpp`
+- **Shifter::commitAnchor()** (2 connections) — `src/core/VideoCounter.cpp`
+- **Shifter::lineState()** (2 connections) — `src/core/VideoCounter.cpp`
+- **Shifter::traceSyncWrites()** (2 connections) — `src/core/VideoCounter.cpp`
+- **Shifter::ttVideoCounter()** (2 connections) — `src/core/VideoCounter.cpp`
+- **.advanceLine()** (2 connections) — `src/core/Shifter.hpp`
+- **.clearPendingWrites()** (2 connections) — `src/core/Shifter.hpp`
+- **.clearStopInc()** (2 connections) — `src/core/Shifter.hpp`
+- **.resetAll()** (2 connections) — `src/core/Shifter.hpp`
+- **.restart()** (2 connections) — `src/core/Shifter.hpp`
+- **.setLineForTest()** (2 connections) — `src/core/Shifter.hpp`
+- **.read()** (1 connections) — `src/core/Shifter.hpp`
+- **.SpreadTable()** (1 connections) — `src/core/ShifterInternal.hpp`
+- **delayedAddr** (1 connections) — `src/core/Shifter.hpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 81](Community_81.md) (5 shared connections)
-- [Community 176](Community_176.md) (3 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 161](Community_161.md) (15 shared connections)
+- [Community 5](Community_5.md) (11 shared connections)
+- [Community 138](Community_138.md) (6 shared connections)
+- [Community 62](Community_62.md) (4 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
+- [Community 113](Community_113.md) (3 shared connections)
+- [Community 219](Community_219.md) (2 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
+- [Community 291](Community_291.md) (2 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 224](Community_224.md) (1 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_track_id_location_logic.cpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/ShifterInternal.hpp`
+- `src/core/VideoCounter.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (77%)
-- INFERRED: 9 (23%)
+- EXTRACTED: 79 (83%)
+- INFERRED: 16 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

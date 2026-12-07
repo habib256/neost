@@ -657,13 +657,12 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
 - **Campagne IPF** · P2 ⏸ médias — un seul titre IPF validé (*Hammerfist*). Passer un lot
   d'IPF fourni par l'auteur au boot et au premier écran de jeu, noter ce que l'absence de
   DPLL pendant l'émulation fait tomber. Préalable à toute annonce « IPF sans capsimg ».
-- **Trame émulée : l'écart avec hatariB** · P2 ⭘ — mesuré le 2026-12-03
-  (`docs/LIBRETRO.md`, « Face à hatariB ») : NeoST reprend un état vingt fois plus vite et
-  gagne sous anticipation, mais hatariB 1.1 émule une trame nue 24 à 45 % plus vite à ses
-  réglages par défaut, et atteint le bureau en 280 trames contre 875 lecteur vide. À faire :
-  refaire la mesure à réglages alignés (précision du 68000 de hatariB, machine au repos),
-  profiler la trame sous programme actif, comprendre les 875 trames du démarrage sans
-  disquette ; mesurer le cœur `hatari`, qui n'a pas su rendre un état au banc.
+- **Trame émulée : l'écart avec hatariB** · P2 ⭘ — le relevé du 2026-12-07
+  (`docs/LIBRETRO.md`, « Face à hatariB ») rapproche les réglages sur ST 1 Mio et
+  confirme que hatariB émule plus vite une trame nue et que NeoST est plus rapide
+  sous anticipation. À faire : profiler la trame sous programme actif, comprendre
+  le démarrage sans disquette (875 appels pour NeoST, 280 pour hatariB) et mesurer
+  le cœur `hatari`, qui n'a pas su rendre un état au banc.
 - **Module PGO+LTO : Linux et Windows** · P3 ⭘ — le paquet macOS sort de
   `tools/build_libretro_pgo.sh` depuis le 2026-12-03 (14 à 24 % par trame émulée, états
   identiques au module -O3 ; le job n'a pas encore tourné en CI). Linux (GCC :

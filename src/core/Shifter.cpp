@@ -150,6 +150,7 @@ Shifter::Shifter(Bus& bus) : bus_(bus) {
     resizeFor(mode);
     glue_.border336At = [this](int line) { return lineBorder336(line); };
     glue_.machine = &bus_.machine;
+    glue_.wakeState = glue::defaultWakeState();
     syncGlueFrame();
 }
 
@@ -1293,7 +1294,7 @@ void Shifter::renderGlueFrame() {
     // scroll, que le reste de la ligne relit au nouveau décalage.
     uint8_t idxRaw[1072];
     std::size_t scrollNext = 0;
-    const int wsInc = glue::timing(bus_.machine).inc;              // re-normalisation des DE stockés (cf. plus bas)
+    const int wsInc = glue::timing(bus_.machine, wakestate()).inc;  // re-normalisation des DE stockés (cf. plus bas)
     // Résolution au début de la ligne, relue au fil des écritures datées (lignes croissantes).
     std::size_t resWrite = 0;
     int lineStartRes = frameStartRes_ == 3 ? 0 : frameStartRes_;

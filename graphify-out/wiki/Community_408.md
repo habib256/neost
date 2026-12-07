@@ -1,40 +1,58 @@
 # Community 408
 
-> 12 nodes
+> 54 nodes
 
 ## Key Concepts
 
-- **CellRange** (14 connections) — `src/core/HeatMapView.hpp`
-- **RangeSummary** (8 connections) — `src/core/HeatMapView.hpp`
-- **summarizeRange()** (8 connections) — `src/core/HeatMapView.cpp`
-- **.cells()** (3 connections) — `src/core/HeatMapView.hpp`
-- **hi** (1 connections) — `src/core/HeatMapView.hpp`
-- **lo** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **valid** (1 connections) — `src/core/HeatMapView.hpp`
-- **anyTouched** (1 connections) — `src/core/HeatMapView.hpp`
-- **cells** (1 connections) — `src/core/HeatMapView.hpp`
-- **counts** (1 connections) — `src/core/HeatMapView.hpp`
-- **touched** (1 connections) — `src/core/HeatMapView.hpp`
+- **GmSynth** (40 connections) — `src/audio/GmSynth.hpp`
+- **GmSynth.cpp** (17 connections) — `src/audio/GmSynth.cpp`
+- **Parser** (15 connections) — `src/audio/MidiMessageParser.hpp`
+- **.byte()** (8 connections) — `src/audio/MidiMessageParser.hpp`
+- **.open()** (5 connections) — `src/audio/GmSynth.hpp`
+- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
+- **Event** (4 connections) — `src/audio/GmSynth.hpp`
+- **.apply()** (4 connections) — `src/audio/GmSynth.hpp`
+- **.byteAt()** (4 connections) — `src/audio/GmSynth.hpp`
+- **.render()** (4 connections) — `src/audio/GmSynth.hpp`
+- **.lastError()** (4 connections) — `src/audio/GmSynth.hpp`
+- **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
+- **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
+- **GmSynth::panic()** (3 connections) — `src/audio/GmSynth.cpp`
+- **.soundFont()** (3 connections) — `src/audio/GmSynth.hpp`
+- **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
+- **string** (3 connections)
+- **GmSynth::clearEvents()** (2 connections) — `src/audio/GmSynth.cpp`
+- **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
+- **path** (2 connections)
+- **tsf** (2 connections)
+- **.available()** (1 connections) — `src/audio/GmSynth.hpp`
+- **.available()** (1 connections) — `src/audio/GmSynth.hpp`
+- **.clearEvents()** (1 connections) — `src/audio/GmSynth.hpp`
+- **.clearEvents()** (1 connections) — `src/audio/GmSynth.hpp`
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 399](Community_399.md) (4 shared connections)
-- [Community 114](Community_114.md) (4 shared connections)
-- [Community 141](Community_141.md) (3 shared connections)
-- [Community 60](Community_60.md) (2 shared connections)
-- [Community 221](Community_221.md) (2 shared connections)
-- [Community 121](Community_121.md) (2 shared connections)
+- [Community 214](Community_214.md) (7 shared connections)
+- [Community 550](Community_550.md) (6 shared connections)
+- [Community 41](Community_41.md) (5 shared connections)
+- [Community 128](Community_128.md) (3 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 416](Community_416.md) (1 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `src/audio/GmSynth.cpp`
+- `src/audio/GmSynth.hpp`
+- `src/audio/MidiMessageParser.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (83%)
-- INFERRED: 5 (17%)
+- EXTRACTED: 82 (83%)
+- INFERRED: 17 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

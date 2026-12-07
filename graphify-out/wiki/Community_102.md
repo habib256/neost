@@ -1,54 +1,41 @@
 # Community 102
 
-> 24 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **DriveSound** (23 connections) — `src/audio/DriveSound.hpp`
-- **DriveSound.cpp** (11 connections) — `src/audio/DriveSound.cpp`
-- **.init()** (4 connections) — `src/audio/DriveSound.hpp`
-- **.onEvent()** (4 connections) — `src/audio/DriveSound.hpp`
-- **.shutdown()** (4 connections) — `src/audio/DriveSound.hpp`
-- **.mix()** (3 connections) — `src/audio/DriveSound.hpp`
-- **.motorStop()** (3 connections) — `src/audio/DriveSound.hpp`
-- **.~DriveSound()** (3 connections) — `src/audio/DriveSound.hpp`
-- **.shutdown()** (2 connections) — `src/audio/DriveSound.hpp`
-- **DriveSound::motorStop()** (2 connections) — `src/audio/DriveSound.cpp`
-- **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
-- **miniaudio** (2 connections)
-- **.motorStop()** (1 connections) — `src/audio/DriveSound.hpp`
-- **.enabled()** (1 connections) — `src/audio/DriveSound.hpp`
-- **.ok()** (1 connections) — `src/audio/DriveSound.hpp`
-- **string** (1 connections)
-- **string** (1 connections)
-- **clickPath_** (1 connections) — `src/audio/DriveSound.hpp`
-- **engine_** (1 connections) — `src/audio/DriveSound.hpp`
-- **motor_** (1 connections) — `src/audio/DriveSound.hpp`
-- **motorPlaying_** (1 connections) — `src/audio/DriveSound.hpp`
-- **seekPath_** (1 connections) — `src/audio/DriveSound.hpp`
-- **startupPath_** (1 connections) — `src/audio/DriveSound.hpp`
-- **tick_** (1 connections) — `src/audio/DriveSound.hpp`
+- **ArchiveDisks.cpp** (22 connections) — `src/util/ArchiveDisks.cpp`
+- **string** (8 connections)
+- **cacheGroup()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **extOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **lowerOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackedFloppies()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **cachedUnpackDir()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **isMacMetadata()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **readAll()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **writeIfAbsent()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **vector** (4 connections)
+- **isArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
+- **isFloppyArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
+- **path** (3 connections)
+- **uintmax_t** (1 connections)
 
 ## Relationships
 
-- [Community 397](Community_397.md) (4 shared connections)
-- [Community 214](Community_214.md) (3 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 438](Community_438.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
+- [Community 376](Community_376.md) (8 shared connections)
+- [Community 550](Community_550.md) (7 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 62](Community_62.md) (2 shared connections)
+- [Community 57](Community_57.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSound.cpp`
-- `src/audio/DriveSound.hpp`
+- `src/util/ArchiveDisks.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 39 (89%)
-- INFERRED: 5 (11%)
+- EXTRACTED: 49 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

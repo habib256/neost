@@ -1,54 +1,43 @@
 # Community 97
 
-> 45 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **Frame** (72 connections) — `src/gui/AppLoop.cpp`
-- **sameHostFile()** (5 connections) — `src/gui/AppLoop.cpp`
-- **string** (2 connections)
-- **array** (1 connections)
-- **ConfigUi** (1 connections)
-- **cfgUi** (1 connections) — `src/gui/AppLoop.cpp`
-- **cH** (1 connections) — `src/gui/AppLoop.cpp`
-- **color** (1 connections) — `src/gui/AppLoop.cpp`
-- **cTop** (1 connections) — `src/gui/AppLoop.cpp`
-- **cW** (1 connections) — `src/gui/AppLoop.cpp`
-- **fbh** (1 connections) — `src/gui/AppLoop.cpp`
-- **fbw** (1 connections) — `src/gui/AppLoop.cpp`
-- **kH** (1 connections) — `src/gui/AppLoop.cpp`
-- **kTop** (1 connections) — `src/gui/AppLoop.cpp`
-- **kW** (1 connections) — `src/gui/AppLoop.cpp`
-- **menuH** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqCdAudio** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEject** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEjectAcsi** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEjectB** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEjectCart** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEjectGemdos** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEjectIde** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEjectScsi** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEjectScsiIds** (1 connections) — `src/gui/AppLoop.cpp`
-- *... and 20 more nodes in this community*
+- **Stats** (23 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **map** (1 connections)
+- **classes** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **cycleMatch** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devCrbRearm** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devIllegalCycles** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devOriOmr** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devShfd** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devSsiNormalFs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **hostEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **insns** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **interrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **longInterrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **mismatchClasses** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **mismatching** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **runs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **ssiEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedMode1** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedSwiWaitStop** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedUndefined** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stuck** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 
 ## Relationships
 
-- [Community 214](Community_214.md) (15 shared connections)
-- [Community 100](Community_100.md) (7 shared connections)
-- [Community 40](Community_40.md) (4 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 397](Community_397.md) (2 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
+- [Community 289](Community_289.md) (2 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/AppLoop.cpp`
+- `tools/dsp_lockstep/dsp_lockstep.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 77 (100%)
+- EXTRACTED: 23 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

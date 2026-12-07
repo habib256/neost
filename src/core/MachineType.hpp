@@ -273,6 +273,9 @@ inline bool machineHasBlitter(MachineType t) {
 inline bool machineIsSte(MachineType t) {
     return t == MachineType::Ste || t == MachineType::MegaSte;
 }
+inline bool machineHasWakeState(MachineType t) {
+    return t == MachineType::St || t == MachineType::MegaSt;
+}
 inline bool machineIsMega(MachineType t) {
     return t == MachineType::MegaSt || t == MachineType::MegaSte;
 }

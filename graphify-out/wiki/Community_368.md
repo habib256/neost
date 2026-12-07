@@ -1,12 +1,12 @@
 # Community 368
 
-> 35 nodes
+> 39 nodes
 
 ## Key Concepts
 
-- **PlayerOptions** (13 connections) — `src/libretro/PlayerOptions.hpp`
-- **AspectInput** (9 connections) — `src/libretro/Aspect.hpp`
-- **AspectMode** (7 connections) — `src/libretro/Aspect.hpp`
+- **PlayerOptions** (14 connections) — `src/libretro/PlayerOptions.hpp`
+- **AspectInput** (10 connections) — `src/libretro/Aspect.hpp`
+- **AspectMode** (9 connections) — `src/libretro/Aspect.hpp`
 - **DriveB** (4 connections) — `src/libretro/PlayerOptions.hpp`
 - **VideoStd** (4 connections) — `src/libretro/PlayerOptions.hpp`
 - **stAspect()** (4 connections) — `src/libretro/Aspect.cpp`
@@ -16,6 +16,7 @@
 - **bufferH** (1 connections) — `src/libretro/Aspect.hpp`
 - **bufferW** (1 connections) — `src/libretro/Aspect.hpp`
 - **cpuHz** (1 connections) — `src/libretro/Aspect.hpp`
+- **crtWidth** (1 connections) — `src/libretro/Aspect.hpp`
 - **rectH** (1 connections) — `src/libretro/Aspect.hpp`
 - **rectW** (1 connections) — `src/libretro/Aspect.hpp`
 - **sixtyHz** (1 connections) — `src/libretro/Aspect.hpp`
@@ -24,16 +25,15 @@
 - **Monitor** (1 connections) — `src/libretro/Aspect.hpp`
 - **Square** (1 connections) — `src/libretro/Aspect.hpp`
 - **Tv** (1 connections) — `src/libretro/Aspect.hpp`
+- **TvNtsc** (1 connections) — `src/libretro/Aspect.hpp`
+- **TvPal** (1 connections) — `src/libretro/Aspect.hpp`
 - **aspect** (1 connections) — `src/libretro/PlayerOptions.hpp`
-- **discardWrites** (1 connections) — `src/libretro/PlayerOptions.hpp`
-- **dmaGain** (1 connections) — `src/libretro/PlayerOptions.hpp`
-- **Empty** (1 connections) — `src/libretro/PlayerOptions.hpp`
-- **Next** (1 connections) — `src/libretro/PlayerOptions.hpp`
-- *... and 10 more nodes in this community*
+- **crtWidth** (1 connections) — `src/libretro/PlayerOptions.hpp`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 422](Community_422.md) (2 shared connections)
+- [Community 275](Community_275.md) (2 shared connections)
 
 ## Source Files
 
@@ -43,7 +43,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 39 (100%)
+- EXTRACTED: 43 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

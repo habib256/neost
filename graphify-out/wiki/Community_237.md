@@ -1,16 +1,23 @@
 # Community 237
 
-> 15 nodes
+> 22 nodes
 
 ## Key Concepts
 
 - **TODO — NeoST** (12 connections) — `TODO.md`
-- **7. 📦 Livraison et interface** (5 connections) — `TODO.md`
+- **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
+- **10. Suites du Falcon expérimental et travaux communs** (4 connections) — `TODO.md`
 - **4. 🕹️ Logithèque — ce qui doit tourner comme sur la machine** (3 connections) — `TODO.md`
 - **5. 🪜 Harnais et preuve** (3 connections) — `TODO.md`
 - **6. 🔌 Extensions — matériel réel, OFF par défaut** (3 connections) — `TODO.md`
 - **8. 🧱 Dette d'architecture et de documentation** (2 connections) — `TODO.md`
 - **2. 🥅 Le filet de l'échange** (1 connections) — `TODO.md`
+- **3.1 GLUE, MMU, Shifter — vidéo et bus** (1 connections) — `TODO.md`
+- **3.2 MFP 68901** (1 connections) — `TODO.md`
+- **3.3 Blitter** (1 connections) — `TODO.md`
+- **3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI** (1 connections) — `TODO.md`
+- **3.7 Mega STE — SCC Z85C30, RTC RP5C15, cache** (1 connections) — `TODO.md`
+- **3.8 TOS, GEMDOS, cartouche** (1 connections) — `TODO.md`
 - **Bugs ouverts** (1 connections) — `TODO.md`
 - **Campagnes à mener** (1 connections) — `TODO.md`
 - **Garde-fous (à NE PAS faire)** (1 connections) — `TODO.md`
@@ -22,15 +29,14 @@
 
 ## Relationships
 
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 235](Community_235.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
+- [Community 270](Community_270.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 491](Community_491.md) (1 shared connections)
-- [Community 241](Community_241.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 560](Community_560.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
@@ -38,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 20 (87%)
-- INFERRED: 3 (13%)
+- EXTRACTED: 26 (90%)
+- INFERRED: 3 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

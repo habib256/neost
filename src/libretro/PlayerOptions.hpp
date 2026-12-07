@@ -21,6 +21,7 @@ namespace neost::lr {
 
 struct PlayerOptions {
     AspectMode aspect = AspectMode::Monitor;
+    float crtWidth = 1.0f;
     bool  osdAll = true;            // faux : seulement avertissements et erreurs à l'écran
     float ymGain = 1.0f, dmaGain = 1.0f;
     float stereo = 1.0f;            // séparation : 1 = stéréo intacte, 0 = mono

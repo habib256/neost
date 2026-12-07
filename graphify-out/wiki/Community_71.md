@@ -1,78 +1,69 @@
 # Community 71
 
-> 279 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **subprocess** (203 connections)
-- **argparse** (146 connections)
-- **pathlib** (113 connections)
-- **json** (91 connections)
-- **shutil** (88 connections)
-- **compare_titles.py** (35 connections) — `tools/compare_titles.py`
-- **compare_sound.py** (25 connections) — `tools/compare_sound.py`
-- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
-- **title_cmd.py** (20 connections) — `tools/title_cmd.py`
-- **check_compare_titles.py** (19 connections) — `tools/check_compare_titles.py`
-- **run_all.py** (19 connections) — `tools/run_all.py`
-- **time** (19 connections)
-- **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
-- **rank_unknowns.py** (17 connections) — `tools/rank_unknowns.py`
-- **audit_vbl_witness.py** (16 connections) — `tools/audit_vbl_witness.py`
-- **run_stblitter_bench.py** (16 connections) — `tools/run_stblitter_bench.py`
-- **sensitivity_unknown.py** (16 connections) — `tools/sensitivity_unknown.py`
-- **libretro_corpus.py** (15 connections) — `tools/libretro_corpus.py`
-- **run_stcpu_raster.py** (15 connections) — `tools/run_stcpu_raster.py`
-- **libretro_netplay.py** (14 connections) — `tools/libretro_netplay.py`
-- **make_ref_traces.py** (14 connections) — `tools/make_ref_traces.py`
-- **run_stcpu_bench.py** (14 connections) — `tools/run_stcpu_bench.py`
-- **run_vbl_entry_probe.py** (14 connections) — `tools/run_vbl_entry_probe.py`
-- **check_doc_claims.py** (13 connections) — `tools/check_doc_claims.py`
-- **trace_tos206_boot.py** (12 connections) — `tools/trace_tos206_boot.py`
-- *... and 254 more nodes in this community*
+- **.write8()** (23 connections) — `src/core/DmaSound.hpp`
+- **.read8()** (9 connections) — `src/core/DmaSound.hpp`
+- **played()** (8 connections) — `tests/tt_dmasound_clock_logic.cpp`
+- **.applyHpfStereo()** (7 connections) — `src/core/DmaSound.hpp`
+- **5. Son (YM2149, DMA STE, Microwire/LMC1992) — `YM2149.cpp`, `DmaSound.cpp` ↔ `psg.c`, `sound.c`, `dmaSnd.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.armFrameEnd()** (6 connections) — `src/core/DmaSound.hpp`
+- **Prochains travaux de précision** (6 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **5. PSG / YM2149 (psg.c, sound.c)** (6 connections) — `docs/HATARI_MAPPING.md`
+- **6. Son DMA STE / Microwire / LMC1992 (dmaSnd.c)** (6 connections) — `docs/HATARI_MAPPING.md`
+- **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
+- **.liveCounter()** (4 connections) — `src/core/DmaSound.hpp`
+- **testTtDmaSoundClock()** (4 connections) — `tests/tt_dmasound_clock_logic.cpp`
+- **.rdDmaSnd()** (3 connections) — `src/core/Bus.hpp`
+- **.wrDmaSnd()** (3 connections) — `src/core/Bus.hpp`
+- **.catchUpMicrowire()** (3 connections) — `src/core/DmaSound.hpp`
+- **.decodeMicrowire()** (3 connections) — `src/core/DmaSound.hpp`
+- **.startNewFrame()** (3 connections) — `src/core/DmaSound.hpp`
+- **.reset()** (3 connections) — `src/io/Mfp.hpp`
+- **Audit de cartographie Hatari ↔ NeoST — tables du 2026-07-08 (archive)** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **P4 — Audio (registre-exactitude et chaîne STE)** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Le compteur du son DMA** (3 connections) — `docs/STCPU_BENCH.md`
+- **.armFrameEnd()** (2 connections) — `src/core/DmaSound.hpp`
+- **.fifoSetStereo()** (2 connections) — `src/core/DmaSound.hpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 36](Community_36.md) (120 shared connections)
-- [Community 333](Community_333.md) (74 shared connections)
-- [Community 79](Community_79.md) (62 shared connections)
-- [Community 471](Community_471.md) (42 shared connections)
-- [Community 204](Community_204.md) (30 shared connections)
-- [Community 3](Community_3.md) (28 shared connections)
-- [Community 61](Community_61.md) (28 shared connections)
-- [Community 34](Community_34.md) (27 shared connections)
-- [Community 149](Community_149.md) (25 shared connections)
-- [Community 47](Community_47.md) (22 shared connections)
-- [Community 30](Community_30.md) (16 shared connections)
-- [Community 80](Community_80.md) (15 shared connections)
+- [Community 13](Community_13.md) (27 shared connections)
+- [Community 6](Community_6.md) (9 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 28](Community_28.md) (4 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 402](Community_402.md) (3 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 176](Community_176.md) (3 shared connections)
+- [Community 360](Community_360.md) (3 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 447](Community_447.md) (2 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `docs/CASE_STUDIES.md`
-- `tools/audit_tos_patches.py`
-- `tools/audit_vbl_witness.py`
-- `tools/build_stcpu_bench.py`
-- `tools/check_compare_titles.py`
-- `tools/check_doc_claims.py`
-- `tools/check_env_locks.py`
-- `tools/check_fmovecr_oracle.py`
-- `tools/check_frame_grid.py`
-- `tools/classify_selftests.py`
-- `tools/compare_sound.py`
-- `tools/compare_titles.py`
-- `tools/drive_oracle.py`
-- `tools/libretro_corpus.py`
-- `tools/libretro_netplay.py`
-- `tools/libretro_sync_campaign.py`
-- `tools/make_netusbee_test.py`
-- `tools/make_ref_traces.py`
-- `tools/probe_video_load.py`
+- `docs/CYCLE_ACCURACY.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HATARI_MAPPING.md`
+- `docs/STCPU_BENCH.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Bus.hpp`
+- `src/core/DmaSound.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/Mfp.hpp`
+- `tests/tt_dmasound_clock_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1287 (99%)
-- INFERRED: 18 (1%)
+- EXTRACTED: 50 (45%)
+- INFERRED: 60 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

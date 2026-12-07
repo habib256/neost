@@ -29,11 +29,11 @@ float stAspect(const AspectInput& in, AspectMode mode) {
     if (mode == AspectMode::FourThree) return 4.0f / 3.0f;
     // Mono 71 Hz (tampon de plus de 300 lignes : SM124 seulement, jamais un téléviseur),
     // TT et Falcon : règle moniteur.
-    const bool tv = mode == AspectMode::Tv && in.stFamily && in.bufferH <= 300;
+    const bool tv = mode != AspectMode::Monitor && in.stFamily && in.bufferH <= 300;
     if (!tv) {
         const float sx = in.bufferW <= 480 ? 2.0f : 1.0f;
         const float sy = in.bufferH <= 300 ? 2.0f : 1.0f;
-        return (float(in.rectW) * sx) / (float(in.rectH) * sy);
+        return (float(in.rectW) * sx * in.crtWidth) / (float(in.rectH) * sy);
     }
     // Horloge des pixels du tampon : basse résolution 8 MHz, moyenne 16 MHz (tampon de
     // 640 de large). Le tampon de NeoST garde un point par pixel de la résolution
@@ -43,7 +43,8 @@ float stAspect(const AspectInput& in, AspectMode mode) {
     // d'après le modèle du Shifter, sans fiche relue. Tranché par : la documentation
     // Atari du Shifter (horloge pixel) ou une capture du signal vidéo.
     const double pixelHz = in.cpuHz * (in.bufferW > 480 ? 2.0 : 1.0);
-    return float(double(in.rectW) * tvPixelAspect(pixelHz, in.sixtyHz) / double(in.rectH));
+    const bool ntsc = mode == AspectMode::TvNtsc || (mode == AspectMode::Tv && in.sixtyHz);
+    return float(double(in.rectW) * tvPixelAspect(pixelHz, ntsc) * in.crtWidth / double(in.rectH));
 }
 
 }  // namespace neost::lr

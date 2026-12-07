@@ -1,48 +1,50 @@
 # Community 203
 
-> 22 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **live** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **DEV.md — Guide développeur NeoST** (14 connections) — `DEV.md`
+- **Architecture** (8 connections) — `DEV.md`
+- **.runFrame()** (6 connections) — `src/core/Machine.hpp`
+- **Mode kiosk — invariants d'implémentation (`gui/AppInit.cpp`, `gui/AppLoop.cpp`, `gui/KioskMenu.cpp`)** (5 connections) — `DEV.md`
+- **.setLatencyMs()** (4 connections) — `src/audio/Audio.hpp`
+- **1. Shifter / synchro CPU-vidéo** (3 connections) — `docs/TEST_SOFTWARE.md`
+- **Borne Raspberry Pi : démarrage direct + latence audio réglable (2026-08-02)** (2 connections) — `CHANGELOG.md`
+- **Ajouter / modifier un composant** (1 connections) — `DEV.md`
+- **Bisect** (1 connections) — `DEV.md`
+- **Builds spécialisés** (1 connections) — `DEV.md`
+- **Chaîne d'interruption (subtile)** (1 connections) — `DEV.md`
+- **Pièges matériels (vérifiés en debug)** (1 connections) — `DEV.md`
+- **Quirk connu — PAS un bug d'émulation** (1 connections) — `docs/TEST_SOFTWARE.md`
 
 ## Relationships
 
-- [Community 81](Community_81.md) (5 shared connections)
-- [Community 176](Community_176.md) (3 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 161](Community_161.md) (1 shared connections)
+- [Community 170](Community_170.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 235](Community_235.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 180](Community_180.md) (1 shared connections)
+- [Community 313](Community_313.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 396](Community_396.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_sector_size_switch_logic.cpp`
+- `CHANGELOG.md`
+- `DEV.md`
+- `docs/TEST_SOFTWARE.md`
+- `src/audio/Audio.hpp`
+- `src/core/Machine.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (77%)
-- INFERRED: 9 (23%)
+- EXTRACTED: 19 (53%)
+- INFERRED: 17 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

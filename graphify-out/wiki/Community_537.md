@@ -1,32 +1,25 @@
 # Community 537
 
-> 9 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **PlaylistBoot** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **optional** (3 connections)
-- **driveA** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **driveB** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **program** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ram** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **resolution** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ttRam** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Checks** (4 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **.equal()** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **count** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **failures** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
 
 ## Relationships
 
-- [Community 150](Community_150.md) (2 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `tests/acsi_capacity_limit_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -135,6 +135,7 @@ public:
     };
     Frame frame;
     const MachineType* machine = nullptr;               // profil du bus, lu EN DIRECT (pas un instantané)
+    int wakeState = 3;                                  // configuration STF/Mega ST de cette instance
     std::function<int64_t()>          liveFrameClock;   // cycle live dans la trame
     std::function<void(int, int, int)> lineGeom;        // (ligne, hblPos, cyclesLine), Timer B
     std::function<bool(int)>          border336At;      // latch 336 px du STE sur la ligne (Shifter)
@@ -485,7 +486,9 @@ public:
     // A/B). Détermine les positions horizontales de la Glue (+0/+3/+1/+2), la
     // position de l'IRQ HBL (cpl−4 en WS1, cpl sinon) et la VBL STF (60/64).
     // Machine s'en sert pour HBL/VBL ; le détail vit dans glue:: (Shifter.cpp).
-    static int wakestate();
+    int wakestate() const { return machineHasWakeState(bus_.machine) ? glue_.wakeState : 3; }
+    // Au changement de configuration, avant le reset ou la reprise de l'état.
+    void setWakeState(int ws);
 
 
     // Position (cycle DANS la ligne) du tic Timer B en mode event-count, portée de

@@ -1,6 +1,6 @@
 # Community 93
 
-> 121 nodes
+> 122 nodes
 
 ## Key Concepts
 
@@ -29,29 +29,28 @@
 - **.pressButton()** (7 connections) — `src/io/PortDevices.hpp`
 - **.installGpipHook()** (7 connections) — `src/core/Machine.hpp`
 - **string** (7 connections)
-- *... and 96 more nodes in this community*
+- *... and 97 more nodes in this community*
 
 ## Relationships
 
-- [Community 100](Community_100.md) (13 shared connections)
-- [Community 40](Community_40.md) (11 shared connections)
+- [Community 10](Community_10.md) (11 shared connections)
 - [Community 6](Community_6.md) (10 shared connections)
-- [Community 397](Community_397.md) (9 shared connections)
+- [Community 550](Community_550.md) (9 shared connections)
 - [Community 172](Community_172.md) (9 shared connections)
+- [Community 41](Community_41.md) (9 shared connections)
 - [Community 101](Community_101.md) (7 shared connections)
-- [Community 292](Community_292.md) (6 shared connections)
+- [Community 587](Community_587.md) (7 shared connections)
 - [Community 68](Community_68.md) (6 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 587](Community_587.md) (5 shared connections)
-- [Community 359](Community_359.md) (4 shared connections)
-- [Community 1](Community_1.md) (3 shared connections)
+- [Community 8](Community_8.md) (5 shared connections)
+- [Community 214](Community_214.md) (5 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 160](Community_160.md) (4 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/EXTENSIONS.md`
 - `src/core/Machine.hpp`
-- `src/core/YM2149.hpp`
 - `src/gui/App.cpp`
 - `src/io/CartridgeKey.hpp`
 - `src/io/DongleTable.cpp`
@@ -64,7 +63,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 262 (80%)
+- EXTRACTED: 270 (80%)
 - INFERRED: 67 (20%)
 - AMBIGUOUS: 0 (0%)
 

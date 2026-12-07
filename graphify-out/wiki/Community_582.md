@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **retro_rumble_effect** (4 connections) — `src/libretro/libretro.h`
-- **RETRO_RUMBLE_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_RUMBLE_STRONG** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_RUMBLE_WEAK** (1 connections) — `src/libretro/libretro.h`
+- **Checks** (4 connections) — `tests/fdc_timing_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_timing_logic.cpp`
+- **count** (1 connections) — `tests/fdc_timing_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tests/fdc_timing_logic.cpp`
 
 ## Audit Trail
 

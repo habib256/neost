@@ -1,66 +1,70 @@
 # Community 20
 
-> 60 nodes
+> 96 nodes
 
 ## Key Concepts
 
-- **.mmuTranslate()** (26 connections) — `src/core/Bus.hpp`
-- **.normalizeAddress()** (24 connections) — `src/core/Bus.hpp`
-- **.read8Slow()** (20 connections) — `src/core/Bus.hpp`
-- **.busFault()** (17 connections) — `src/core/Bus.hpp`
-- **.wide32()** (17 connections) — `src/core/Bus.hpp`
-- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.dmaWrite8()** (15 connections) — `src/core/Bus.hpp`
-- **.peek8()** (15 connections) — `src/core/Bus.hpp`
-- **.dmaRead8()** (14 connections) — `src/core/Bus.hpp`
-- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
-- **.write8Slow()** (13 connections) — `src/core/Bus.hpp`
-- **.hostRamPtr()** (12 connections) — `src/core/Bus.hpp`
-- **.peekMapped8()** (12 connections) — `src/core/Bus.hpp`
-- **.busFaultN()** (12 connections) — `src/core/Bus.hpp`
-- **.stRamWindowEnd()** (12 connections) — `src/core/Bus.hpp`
-- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
-- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
-- **.busFaultNSlow()** (10 connections) — `src/core/Bus.hpp`
-- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
-- **.heatNoteHostRange()** (9 connections) — `src/core/Bus.hpp`
-- **.protectedBusCycle()** (9 connections) — `src/core/Bus.hpp`
-- **.cartPortSelect()** (9 connections) — `src/core/Bus.hpp`
-- **.ramCycleMask()** (9 connections) — `src/core/Bus.hpp`
-- **DmaSound::fifoRefill()** (9 connections) — `src/core/DmaSound.cpp`
-- **Fdc::onFalconScsiEvent()** (9 connections) — `src/io/Fdc.cpp`
-- *... and 35 more nodes in this community*
+- **re** (98 connections)
+- **render_shaders.py** (25 connections) — `tools/render_shaders.py`
+- **slang_to_glsl.py** (15 connections) — `tools/slang_to_glsl.py`
+- **check_doc_claims.py** (13 connections) — `tools/check_doc_claims.py`
+- **check_glsl.py** (13 connections) — `tools/check_glsl.py`
+- **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
+- **main()** (11 connections) — `tools/render_shaders.py`
+- **main()** (10 connections) — `tools/check_glsl.py`
+- **check_slang.py** (10 connections) — `tools/check_slang.py`
+- **run_auto()** (8 connections) — `tools/run_hatari_suite.py`
+- **expand()** (8 connections) — `tools/slang_to_glsl.py`
+- **main()** (7 connections) — `tools/check_slang.py`
+- **generate()** (7 connections) — `tools/slang_to_glsl.py`
+- **check_icon_glyphs.py** (7 connections) — `tools/check_icon_glyphs.py`
+- **Pass** (6 connections) — `tools/slang_to_glsl.py`
+- **read_preset()** (6 connections) — `tools/render_shaders.py`
+- **render_glsl()** (6 connections) — `tools/render_shaders.py`
+- **slang_program()** (6 connections) — `tools/render_shaders.py`
+- **headless_failed()** (6 connections) — `tools/run_hatari_suite.py`
+- **run_case()** (6 connections) — `tools/run_hatari_suite.py`
+- **run_console_case()** (6 connections) — `tools/run_hatari_suite.py`
+- **run_serial_case()** (6 connections) — `tools/run_hatari_suite.py`
+- **parse_slangp()** (6 connections) — `tools/slang_to_glsl.py`
+- **translate_pass()** (6 connections) — `tools/slang_to_glsl.py`
+- **check_licenses.py** (6 connections) — `tools/check_licenses.py`
+- *... and 71 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (46 shared connections)
-- [Community 359](Community_359.md) (31 shared connections)
-- [Community 402](Community_402.md) (23 shared connections)
-- [Community 100](Community_100.md) (11 shared connections)
-- [Community 27](Community_27.md) (7 shared connections)
-- [Community 230](Community_230.md) (7 shared connections)
-- [Community 130](Community_130.md) (6 shared connections)
-- [Community 548](Community_548.md) (4 shared connections)
-- [Community 113](Community_113.md) (4 shared connections)
-- [Community 423](Community_423.md) (4 shared connections)
-- [Community 540](Community_540.md) (4 shared connections)
-- [Community 81](Community_81.md) (3 shared connections)
+- [Community 471](Community_471.md) (71 shared connections)
+- [Community 333](Community_333.md) (13 shared connections)
+- [Community 226](Community_226.md) (9 shared connections)
+- [Community 69](Community_69.md) (7 shared connections)
+- [Community 3](Community_3.md) (6 shared connections)
+- [Community 48](Community_48.md) (5 shared connections)
+- [Community 30](Community_30.md) (3 shared connections)
+- [Community 169](Community_169.md) (3 shared connections)
+- [Community 207](Community_207.md) (2 shared connections)
+- [Community 204](Community_204.md) (2 shared connections)
+- [Community 34](Community_34.md) (2 shared connections)
+- [Community 244](Community_244.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/MAME_DIVERGENCES.md`
-- `docs/PERFORMANCE.md`
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
-- `src/core/DmaSound.cpp`
-- `src/io/Fdc.cpp`
+- `tools/check_doc_anchors.py`
+- `tools/check_doc_claims.py`
+- `tools/check_fmovecr_oracle.py`
+- `tools/check_glsl.py`
+- `tools/check_icon_glyphs.py`
+- `tools/check_licenses.py`
+- `tools/check_release.py`
+- `tools/check_slang.py`
+- `tools/classify_selftests.py`
+- `tools/render_shaders.py`
+- `tools/run_hatari_suite.py`
+- `tools/slang_to_glsl.py`
 
 ## Audit Trail
 
-- EXTRACTED: 134 (38%)
-- INFERRED: 222 (62%)
+- EXTRACTED: 303 (99%)
+- INFERRED: 3 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

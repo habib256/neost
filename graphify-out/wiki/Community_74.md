@@ -1,58 +1,55 @@
 # Community 74
 
-> 51 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **MidiRing** (42 connections) — `src/net/MidiRing.hpp`
-- **main()** (11 connections) — `tests/midi_ring_logic.cpp`
-- **Stats** (7 connections) — `src/net/MidiRing.hpp`
-- **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
-- **.ingest()** (6 connections) — `src/net/MidiRing.hpp`
-- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
-- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
-- **.encode()** (5 connections) — `src/net/MidiRing.hpp`
-- **.tryPop()** (5 connections) — `src/net/MidiRing.hpp`
-- **App::midiRingApply()** (5 connections) — `src/gui/App.cpp`
-- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
-- **.poll()** (4 connections) — `src/net/MidiRing.hpp`
-- **.open()** (3 connections) — `src/net/MidiRing.hpp`
-- **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
-- **rtrace()** (3 connections) — `src/net/MidiRing.cpp`
-- **specChecks()** (3 connections) — `tests/midi_ring_logic.cpp`
-- **string** (3 connections)
-- **be32()** (2 connections) — `src/net/MidiRing.cpp`
-- **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
-- **.close()** (1 connections) — `src/net/MidiRing.hpp`
-- **.close()** (1 connections) — `src/net/MidiRing.hpp`
-- **.ok()** (1 connections) — `src/net/MidiRing.hpp`
-- **vector** (1 connections)
-- **deque** (1 connections)
-- **string** (1 connections)
-- *... and 26 more nodes in this community*
+- **ComposeParams** (22 connections) — `src/core/HeatMapView.hpp`
+- **Layout** (11 connections) — `src/core/HeatMapView.hpp`
+- **Segment** (10 connections) — `src/core/HeatMapView.hpp`
+- **Column** (9 connections) — `src/core/HeatMapView.hpp`
+- **segmentOf()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
+- **rows** (1 connections) — `src/core/HeatMapView.hpp`
+- **seg** (1 connections) — `src/core/HeatMapView.hpp`
+- **segs** (1 connections) — `src/core/HeatMapView.hpp`
+- **x** (1 connections) — `src/core/HeatMapView.hpp`
+- **changed** (1 connections) — `src/core/HeatMapView.hpp`
+- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
+- **heat** (1 connections) — `src/core/HeatMapView.hpp`
+- **layout** (1 connections) — `src/core/HeatMapView.hpp`
+- **levels** (1 connections) — `src/core/HeatMapView.hpp`
+- **map** (1 connections) — `src/core/HeatMapView.hpp`
+- **maxCount** (1 connections) — `src/core/HeatMapView.hpp`
+- **now** (1 connections) — `src/core/HeatMapView.hpp`
+- **show** (1 connections) — `src/core/HeatMapView.hpp`
+- **t** (1 connections) — `src/core/HeatMapView.hpp`
+- **viewH** (1 connections) — `src/core/HeatMapView.hpp`
+- **viewW** (1 connections) — `src/core/HeatMapView.hpp`
+- **HeatMap** (1 connections)
+- **bottomUp** (1 connections) — `src/core/HeatMapView.hpp`
+- **columns** (1 connections) — `src/core/HeatMapView.hpp`
+- **gutter** (1 connections) — `src/core/HeatMapView.hpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 291](Community_291.md) (9 shared connections)
-- [Community 397](Community_397.md) (6 shared connections)
-- [Community 101](Community_101.md) (6 shared connections)
-- [Community 25](Community_25.md) (3 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 176](Community_176.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
+- [Community 288](Community_288.md) (5 shared connections)
+- [Community 62](Community_62.md) (4 shared connections)
+- [Community 141](Community_141.md) (4 shared connections)
+- [Community 114](Community_114.md) (3 shared connections)
+- [Community 236](Community_236.md) (2 shared connections)
+- [Community 221](Community_221.md) (2 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.cpp`
-- `src/net/MidiRing.cpp`
-- `src/net/MidiRing.hpp`
-- `tests/midi_ring_logic.cpp`
+- `src/core/HeatMapView.hpp`
+- `src/gui/HeatMapCanvas.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 71 (75%)
-- INFERRED: 24 (25%)
+- EXTRACTED: 53 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

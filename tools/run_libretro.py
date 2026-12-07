@@ -81,11 +81,12 @@ def sandbox(work):
     return work / "system", work / "saves", media
 
 
-def core(module, work, options=None, av_enable=3, language=0, saves_as=str):
+def core(module, work, options=None, av_enable=3, language=0, saves_as=str, *, midi_ports="io"):
     """`saves_as` : forme sous laquelle le frontend donne le dossier des sauvegardes."""
     from libretro_frontend import Core
     system, saves, media = sandbox(work)
-    return Core(module, system, saves_as(saves), options or {}, av_enable, language), media
+    return Core(module, system, saves_as(saves), options or {}, av_enable, language,
+                midi_ports=midi_ports), media
 
 
 def write_prg(path, words):
@@ -251,20 +252,24 @@ def case_framing(module, work):
     c.set_option("neost_framing", "adaptive")
     c.set_option("neost_overscan_margin", "0")
     c.set_option("neost_video_double", "off")
+    c.set_option("neost_aspect", "tv_pal")
+    c.set_option("neost_crt_width", "110")
     c.set_option("neost_fast_boot", "disabled")
     c.set_option("neost_fast_floppy", "disabled")
     assert c.load(ROOT / "disks/etalons/overscan_top.st")
     c.run(100)
     assert c.frame[:2] == (320, 200), c.frame[:2]
+    aspect_before = c.geometries[-1][2]
     c.run(300)
     assert c.frame[:2] == c.geometries[-1][:2]
     assert c.frame[0] == 320 and 200 < c.frame[1] < 240, c.geometries
+    assert abs(c.geometries[-1][2] * c.frame[1] / 200 - aspect_before) < 1e-3, c.geometries
     c.set_option("neost_overscan_margin", "25")
     c.set_option("neost_video_double", "both")
     c.run(10)
     assert c.frame[:2] == c.geometries[-1][:2] == (688, 480), c.geometries
     c.close()
-    return f"full {full[0]}×{full[1]}, three adaptive margins, fixed 240p/270p crops, live overscan expands past margin"
+    return f"full {full[0]}×{full[1]}, adaptive margins, fixed crops and live overscan with CRT correction"
 
 
 def case_mono(module, work):
@@ -736,7 +741,9 @@ def case_video_formats(module, work):
                 C.string_at(data + y * pitch, width * step) for y in range(height)))
 
     system, saves, media = sandbox(work)
-    c = VideoCore(module, system, str(saves), {"neost_clock": "fixed"})
+    c = VideoCore(module, system, str(saves), {
+        "neost_clock": "fixed", "neost_floppy_indicators": "status",
+    })
 
     def frames(fmt, doubling):
         c.accepted = fmt
@@ -769,7 +776,7 @@ def case_video_formats(module, work):
                                        | (p >> 3) & 31 for p in pixels))
                 assert actual == expected.tobytes()
     c.close()
-    return "RGB565 and 0RGB1555 match XRGB8888, with native and doubled shown/hidden frames and OSK"
+    return "RGB565 and 0RGB1555 match XRGB8888 with native/doubled video, OSK and drive indicators"
 
 
 def case_video_doubling(module, work):
@@ -1357,6 +1364,66 @@ def case_playlist_hardware(module, work):
     return "zipped playlist booted TT with 10 MiB ST and 12 MiB TT; 8 MiB TT override, rollback, invalid mixes and isolation checked"
 
 
+def case_video_wake_state(module, work):
+    """WSDETECT mesure la ligne composée dans le vrai chemin vidéo du cœur libretro."""
+    opts = {"neost_machine": "st", "neost_tos": "etos192fr.img", "neost_clock": "fixed",
+            "neost_fast_boot": "disabled", "neost_fast_floppy": "disabled"}
+    c, media = core(module, work, opts)
+    disk = media / "Probe.st"
+    # Remplacer la première comparaison de D4 par MOVE.W D4,$0604.W ; BRA.S *.
+    # La sonde de Troed reste intacte jusqu'à la mesure, y compris toutes les bascules GLUE.
+    pattern = bytes.fromhex("b87c00366722b87c00ce")
+    image = (ROOT / "disks/wsdetect.st").read_bytes()
+    assert pattern in image
+    disk.write_bytes(image.replace(pattern, bytes.fromhex("31c4060460fe") + pattern[6:]))
+    playlist = media / "Probe.m3u"
+    playlist.write_text("#AUTO:A:\\WSDETECT.PRG\n#NEOST-WAKESTATE:2\nProbe.st\n")
+
+    def measured(expected):
+        for _ in range(20):
+            c.run(80)
+            raw = c.ram()
+            got = int.from_bytes(raw[0x604:0x606], "big")
+            if got:
+                break
+        assert got == expected, (got, expected, c.messages)
+
+    states = {}
+    for ws, expected in ((1, 162), (2, 54), (3, 206), (4, 204)):
+        c.set_option("neost_st_wake", "auto" if ws == 2 else ws)
+        assert c.load(playlist), c.messages
+        measured(expected)
+        state = c.save_state()
+        assert state
+        if states:
+            assert not c.load_state(states[1]), "a fixed wake state accepted a different timing"
+            assert c.save_state() == state, "rejecting the state changed the session"
+        states[ws] = state
+        c.lib.retro_unload_game()
+
+    c.set_option("neost_st_wake", "random")
+    assert c.load(playlist), c.messages
+    picked = next(ws for ws in states if f"· WS{ws} ·" in c.messages[-1])
+    other = next(ws for ws in states if ws != picked)
+    assert c.load_state(states[other]), c.messages
+    c.run(3)
+    result = c.save_state()
+    assert c.load_state(states[other])
+    c.run(3)
+    assert c.save_state() == result, "adopted wake state did not replay"
+    c.lib.retro_reset()
+    measured({1: 162, 2: 54, 3: 206, 4: 204}[other])
+    c.lib.retro_unload_game()
+
+    c.set_option("neost_st_wake", "1")
+    c.set_option("neost_machine", "ste")
+    c.set_option("neost_tos", "etos256fr.img")
+    assert c.load(playlist), c.messages
+    measured(180)
+    c.close()
+    return "WS1–4 measured 162/54/206/204 bytes, STE 180; playlist, fixed state rejection and random-mode replay checked"
+
+
 def case_ram_auto(module, work):
     """Mémoire automatique : un programme écrit au-delà de 1 Mo ($180000, perdu) puis
     plante (instruction illégale, bombes du TOS) → redémarrage avec 2 Mo, une fois."""
@@ -1392,14 +1459,21 @@ def case_midi_out(module, work):
     """MIDI OUT vers l'interface MIDI de RetroArch : note on envoyée par Bconout(3),
     reçue par le frontend avec des écarts en µs plausibles (31 250 bauds : 320 µs par
     octet au plus serré, 319,6 à 8,0106 MHz), une seule fois."""
-    c, media = core(module, work)
+    c, media = core(module, work, midi_ports="o")
     write_prg(media / "NOTE.PRG", bconout_midi(0x90) + bconout_midi(0x3C) + bconout_midi(0x64) + LOOP)
     assert c.load(media / "NOTE.PRG")
+    boot = c.save_state()
+    assert boot is not None
+    c.set_option("neost_midi_out", "disabled")
+    c.run(900)
+    assert not c.midi_out and not c.midi_flushes
+    assert c.load_state(boot)
+    c.set_option("neost_midi_out", "enabled")
     c.run(900)
     assert [b for b, _ in c.midi_out] == [0x90, 0x3C, 0x64], c.midi_out
     assert all(300 <= d < 100000 for _, d in c.midi_out[1:]), c.midi_out
     assert c.midi_flushes >= 1
-    return f"note on received, deltas {[d for _, d in c.midi_out]} us"
+    return f"output-only frontend, live mute verified, deltas {[d for _, d in c.midi_out]} us"
 
 
 def case_midi_hidden(module, work):
@@ -1415,7 +1489,8 @@ def case_midi_hidden(module, work):
 def case_midi_in(module, work):
     """Option MIDI IN : un octet de l'entrée MIDI de RetroArch arrive au ST par Bconin(3),
     qui le pose dans la couleur 0 ($041 : vert)."""
-    c, media = core(module, work, options={"neost_midi_in": "enabled"})
+    c, media = core(module, work, options={"neost_midi_in": "enabled", "neost_midi_out": "disabled"},
+                    midi_ports="i")
     # Bconin(3) ; move.w d0,$FFFF8240.w
     write_prg(media / "MIDIIN.PRG", SUPER + [0x3F3C, 0x0003, 0x3F3C, 0x0002, 0x4E4D, 0x588F,
                                              0x31C0, 0x8240] + LOOP)
@@ -1428,6 +1503,30 @@ def case_midi_in(module, work):
     r, g, b = raw[i + 2], raw[i + 1], raw[i]
     assert c.midi_in == [] and r < 40 and g > 100 and g > b, (c.midi_in, (r, g, b))
     return f"byte $41 read by Bconin(3): background ({r}, {g}, {b})"
+
+
+def case_midi_loopback(module, work):
+    """Un octet fait le tour de l'ACIA, y compris en trame cachée."""
+    for ports in ("io", ""):
+        c, media = core(module, work / (ports or "no-host"), av_enable=1,
+                        options={"neost_midi_in": "loopback"}, midi_ports=ports)
+        # Bconout(3, $41) ; Bconin(3) ; move.w d0,$600.w.
+        read_back = [0x3F3C, 0x0003, 0x3F3C, 0x0002, 0x4E4D, 0x588F, 0x31C0, 0x0600]
+        write_prg(media / "LOOPBACK.PRG", SUPER + bconout_midi(0x41) + read_back + LOOP)
+        assert c.load(media / "LOOPBACK.PRG")
+        boot = c.save_state()
+        assert boot is not None
+        c.midi_in.append(0x7F)
+        c.run(900)
+        received = c.ram()[0x600:0x602]
+        assert received == b"\x00\x41", received.hex()
+        assert c.load_state(boot)
+        c.av_enable = 3
+        c.run(900)
+        assert c.ram()[0x600:0x602] == received
+        assert c.midi_in == [0x7F] and not c.midi_out and not c.midi_flushes
+        c.close()
+    return "internal cable replays with or without a frontend MIDI interface"
 
 
 def case_probe_kept(module, work):
@@ -2049,6 +2148,16 @@ def case_cdrom_disc_control(module, work):
         assert d.get_eject_state() and d.get_image_index() == 0
         assert c.load_state(first), "state taken with the first disc refused after the change"
         assert d.get_image_index() == 0, f"index {d.get_image_index()} after the reload"
+        press(c, 0, {"L3"}, hold=40)
+        press(c, 0, {"X"})
+        press(c, 0, {"Y"})   # B n'accepte aucun CD de la liste.
+        press(c, 0, {"DOWN"})
+        assert d.get_image_index() == d.get_num_images() and d.get_eject_state()
+        press(c, 0, {"Y"})
+        press(c, 0, {"A"})
+        press(c, 0, {"DOWN"})
+        press(c, 0, {"A"})
+        assert d.get_image_index() == 1 and not d.get_eject_state(), "media menu did not change the CD"
         c.close()
         seen.append(f"{name}: {msg}")
     return " | ".join(seen) + " | disc changed, earlier state reloaded with its disc"
@@ -2930,6 +3039,95 @@ def case_osk_help_pause(module, work):
     c.run(20)
     assert c.audio_frames > audio, "paused despite the option"
     return "help pauses the machine and audio, B resumes; the option keeps it running"
+
+
+def case_osk_media_menu(module, work):
+    """Gestion des deux tiroirs à la manette pendant une pause sérialisée."""
+    c, media = core(module, work, {"neost_help_pause": "disabled", "neost_clock": "fixed"})
+    assert c.load(media / "two.m3u")
+    d = c.disk
+    c.run(120)
+    press(c, 0, {"L3"}, hold=40)
+    help_image = c.frame_hash()
+    press(c, 0, {"X"})
+    assert c.frame_hash() != help_image
+    before, audio = c.save_state(), c.audio_frames
+    c.run(10)
+    assert osk_parts(c.save_state())[0] == osk_parts(before)[0] and c.audio_frames == audio
+    press(c, 0, {"DOWN"})
+    assert d.get_image_index() == 0 and not d.get_eject_state()
+
+    press(c, 0, {"Y"})
+    assert d.get_image_index() == 2 and d.get_eject_state()
+    press(c, 0, {"UP"})
+    assert d.get_image_index() == 1 and d.get_eject_state()
+    pending = c.save_state()
+    pending_image = c.frame_hash()
+    press(c, 0, {"A"})
+    assert d.get_image_index() == 1 and not d.get_eject_state()
+    mounted = c.save_state()
+    press(c, 0, {"B"})
+    assert c.audio_frames > audio
+    assert c.load_state(pending)
+    c.run(1)
+    assert d.get_image_index() == 1 and d.get_eject_state() and c.frame_hash() == pending_image
+    press(c, 0, {"A"})
+    assert c.save_state() == mounted
+    press(c, 0, {"Y"})
+    assert d.get_image_index() == 0 and not d.get_eject_state()
+    press(c, 0, {"A"})
+    press(c, 0, {"DOWN"})
+    press(c, 0, {"DOWN"})
+    press(c, 0, {"A"})
+    assert d.get_image_index() == d.get_num_images() and not d.get_eject_state()
+    c.close()
+    return "A and B controlled while paused, pending B insertion restored and replayed, A closed empty"
+
+
+def case_performance_counters(module, work):
+    """Les mesures du frontend restent hors des états et séparent les appels cachés."""
+    c, _ = core(module, work, {"neost_clock": "fixed"})
+    assert c.load(None)
+    c.run(300)
+    boot = c.save_state()
+    c.run(4)
+    plain, expected = c.frame, c.save_state()
+    assert boot and expected and c.load_state(boot)
+    c.set_option("neost_performance_counters", "overlay")
+    c.run(4)
+    assert c.frame[:2] == plain[:2] and c.frame != plain
+    assert c.save_state() == expected
+
+    def show_performance():
+        press(c, 0, {"L3"}, hold=40)
+        press(c, 0, {"Y"})
+
+    def text_mask(y):
+        w, h, raw = c.frame
+        assert (w, h) == (320, 200), (w, h)
+        row = raw[y * w * 4:(y + 7) * w * 4]
+        return tuple(i for i in range(0, len(row), 4) if row[i:i + 3] == b"\xec\xe6\xe4")
+
+    show_performance()
+    hidden_before, reset_before, restore_before = text_mask(44), text_mask(66), text_mask(90)
+    paused = c.save_state()
+    assert paused and c.load_state(paused)
+    c.run(1)
+    assert text_mask(90) != restore_before
+    audio = c.audio_frames
+    c.run(5)
+    assert c.audio_frames == audio
+    press(c, 0, {"B"})
+    c.av_enable = 2
+    c.run(10)
+    c.av_enable = 3
+    show_performance()
+    assert text_mask(44) != hidden_before
+    c.lib.retro_reset()
+    c.run(1)
+    assert text_mask(66) != reset_before
+    c.close()
+    return "overlay visible, same guest state with counters on/off, hidden calls, restore and reset measured"
 # --- fin du lot A ---------------------------------------------------------------------
 
 
@@ -3300,27 +3498,45 @@ def case_video_standard(module, work):
 
 
 def case_aspect_tv(module, work):
-    """Rapport d'aspect « Téléviseur » : 320 x 200 plus large à 50 Hz qu'à 60 Hz ;
-    retour au moniteur (1,6) à chaud, par SET_GEOMETRY."""
+    """Les modes TV et le réglage de largeur changent la géométrie à chaud."""
     c, media = core(module, work, {"neost_aspect": "tv"})
     assert c.load(None)
     pal = c.av[2]
     assert 1.40 < pal < 1.55, pal
     c.run(300)
+    geometry = c.frame[:2]
+    c.av_infos.clear()
+    c.set_option("neost_aspect", "tv_ntsc")
+    c.run(5)
+    assert c.geometries[-1][:2] == geometry and 1.15 < c.geometries[-1][2] < 1.30, c.geometries[-1]
+    c.set_option("neost_aspect", "tv_pal")
+    c.run(5)
+    assert abs(c.geometries[-1][2] - pal) < 1e-3, c.geometries[-1]
+    c.set_option("neost_crt_width", "110")
+    c.run(5)
+    assert abs(c.geometries[-1][2] - pal * 1.10) < 1e-3, c.geometries[-1]
+    assert not c.av_infos, f"presentation changed emulated timing: {c.av_infos}"
+    c.set_option("neost_crt_width", "100")
     c.set_option("neost_aspect", "monitor")
     c.run(5)
     assert c.geometries and abs(c.geometries[-1][2] - 1.6) < 1e-3, c.geometries
-    c.close()
+    c.lib.retro_unload_game()
     c.set_option("neost_aspect", "tv")
     c.set_option("neost_tos", "etos192us.img")
     assert c.load(None)
     ntsc = c.av[2]
     assert 1.15 < ntsc < 1.30 and ntsc < pal, (pal, ntsc)
+    c.run(300)
+    c.av_infos.clear()
+    c.set_option("neost_aspect", "tv_pal")
+    c.run(5)
+    assert abs(c.geometries[-1][2] - pal) < 0.02 and not c.av_infos, (c.geometries[-1], c.av_infos)
     c.lib.retro_unload_game()
 
     playlist = media / "medium.m3u"
     playlist.write_text("#RES:med\ndiskA.st\n")
     c.set_option("neost_aspect", "square")
+    c.set_option("neost_crt_width", "80")
     c.set_option("neost_framing", "active")
     assert c.load(playlist)
     c.run(1200)
@@ -3331,7 +3547,7 @@ def case_aspect_tv(module, work):
     assert c.geometries[-1] == (640, 200, 1.3333)
     assert c.frame_hash() == picture, "aspect option changed the core's pixels"
     c.close()
-    return f"TV 50 Hz {pal}, TV 60 Hz {ntsc}; 640 × 200 with square pixels and fixed 4:3"
+    return f"TV 50 Hz {pal}, TV 60 Hz {ntsc}; fixed TV presets and CRT width tested live"
 
 
 def _nflops_after_boot(c, path, frames=600):
@@ -3404,6 +3620,69 @@ def case_floppy_drive_heads(module, work):
     assert c.load(dual) and "starts A:\\GAME.PRG" in c.messages[-1]
     c.close()
     return "side 1 readable on B, absent for sector read/write on single-sided A; side 0 still works"
+
+
+def case_floppy_drive_a_disconnect(module, work):
+    """Une M3U débranche A. Disc Control pilote B et la reprise conserve le tiroir."""
+    c, media = core(module, work, {"neost_clock": "fixed"})
+    folder = media / "probe"
+    folder.mkdir()
+    (media / "probe.gem").touch()
+    write_prg(folder / "PROBE.PRG", _floppy_io_prg(bytes(512), drive=1, side=0, function=8))
+    for disk in ("First.st", "Second.st"):
+        write_floppy(media / disk, {})
+    playlist = media / "B only.m3u"
+    lines = "#AUTO:C:\\PROBE.PRG\nFirst.st | First\nSecond.st | Second\nprobe.gem\n"
+    playlist.write_text("#NEOST-DRIVE-A:off\n" + lines)
+    assert c.load(playlist), c.messages
+    assert "B: First" in c.messages[-1], c.messages
+    d = c.disk
+    assert d.get_num_images() == 2 and d.get_image_index() == 0 and not d.get_eject_state()
+    initial = c.save_state()
+    assert _floppy_probe_result(c) == 0, c.messages
+    assert d.set_eject_state(True) and d.set_image_index(1)
+    pending = c.save_state()
+    assert d.set_eject_state(False)
+    assert c.load_state(pending) and d.get_eject_state() and d.get_image_index() == 1
+    assert c.load_state(initial) and not d.get_eject_state() and d.get_image_index() == 0
+    c.run()
+    c.pad[0] = {"R3"}
+    c.run()
+    assert d.get_image_index() == 1
+    c.pad[0].clear()
+    c.lib.retro_unload_game()
+
+    playlist.write_text("#NEOST-DRIVE-A:off\n#BOOTB:0\n" + lines)
+    assert c.load(playlist)
+    assert d.get_eject_state() and d.get_image_index() == d.get_num_images(), "explicit empty B ignored"
+    c.lib.retro_unload_game()
+    c.set_option("neost_drive_a", "on")
+    assert c.load(playlist) and "A: First" in c.messages[-1]
+    state_with_a = c.save_state()
+    assert not c.load_state(initial), "B-only state restored with drive A connected"
+    assert c.save_state() == state_with_a
+    c.lib.retro_unload_game()
+
+    c.set_option("neost_drive_a", "off")
+    c.set_option("neost_drive_b", "off")
+    assert c.load(media / "First.st"), c.messages
+    assert d.get_eject_state()
+    assert not d.set_image_index(0) and not d.set_eject_state(False)
+    assert not c.load_state(initial), "B-only state restored with neither drive connected"
+    c.lib.retro_unload_game()
+
+    from run_cdrom import iso_image, WITNESS
+    cd = media / "Optical.iso"
+    cd.write_bytes(iso_image(WITNESS + bytes(2000))[0])
+    playlist.write_text("First.st\nOptical.iso\n")
+    assert c.load(playlist), c.messages
+    assert d.get_num_images() == 2 and d.get_image_index() == 1 and not d.get_eject_state()
+    optical = c.save_state()
+    assert d.set_eject_state(True) and not d.set_image_index(0)
+    assert d.set_image_index(1) and d.set_eject_state(False)
+    assert c.load_state(optical) and not d.get_eject_state() and d.get_image_index() == 1
+    c.close()
+    return "B reads the startup floppy and keeps its tray on rollback; CD-ROM works with both floppy drives disconnected"
 
 
 def case_floppy_selective_protection(module, work):
@@ -3726,6 +4005,86 @@ def case_drive_leds(module, work):
     c.close()
     assert c.led.get(0) == 0 and c.led.get(1, 0) == 0, c.led
     return f"drive A lit {seen[0]} frames, drive B never"
+
+
+def case_drive_overlay(module, work):
+    """Les témoins vidéo suivent un accès réel et le tiroir, sans interface LED."""
+    from libretro_frontend import Core, ENV
+
+    class VideoOnlyIndicators(Core):
+        def _env(self, cmd, data):
+            if cmd in (ENV["GET_LED_INTERFACE"], ENV["GET_CAN_DUPE"]):
+                return False
+            return super()._env(cmd, data)
+
+    system, saves, media = sandbox(work)
+    c = VideoOnlyIndicators(module, system, saves, {
+        "neost_floppy_indicators": "activity",
+        "neost_fast_floppy": "disabled",
+        "neost_fast_boot": "disabled",
+        "neost_clock": "fixed",
+    })
+    folder = media / "probe"
+    folder.mkdir()
+    (media / "probe.gem").touch()
+    write_floppy(media / "diskB.st", {})
+    playlist = media / "lights.m3u"
+    playlist.write_text("#BOOTA:1\n#BOOTB:2\n#AUTO:C:\\PROBE.PRG\ndiskA.st\ndiskB.st\nprobe.gem\n")
+
+    def badge(drive):
+        w, h, raw = c.frame
+        assert (w, h) == (320, 200), (w, h)
+        x = w - (26 - 12 * drive)
+        return b"".join(raw[(y * w + x) * 4:(y * w + x + 11) * 4] for y in range(2, 12))
+
+    def pixels(drive):
+        raw = badge(drive)
+        return {raw[i:i + 3] for i in range(0, len(raw), 4)}
+
+    def color(r, g, b):
+        return bytes((b, g, r))
+
+    for drive, operation, mark in ((0, 8, color(110, 230, 160)), (1, 9, color(255, 115, 115))):
+        write_prg(folder / "PROBE.PRG", _floppy_io_prg(bytes(512), drive=drive, function=operation))
+        assert c.load(playlist)
+        for _ in range(1600):
+            c.run(1)
+            if mark in pixels(drive):
+                break
+        else:
+            raise AssertionError(f"missing operation {operation} on drive {drive}")
+        assert mark not in pixels(1 - drive)
+        assert _floppy_probe_result(c) == 0
+        if drive == 0:
+            c.lib.retro_unload_game()
+    c.run(200)
+    boot = c.save_state()
+    assert boot is not None
+    c.set_option("neost_floppy_indicators", "status")
+    c.run(1)
+    shown, mounted_a, mounted_b = c.frame, badge(0), badge(1)
+    assert color(16, 20, 28) in pixels(0) and color(16, 20, 28) in pixels(1)
+    after = c.save_state()
+    assert c.load_state(boot)
+    c.av_enable = 2
+    c.run(1)
+    assert c.frame != shown and color(16, 20, 28) not in pixels(0)
+    assert c.save_state() == after
+    c.av_enable = 3
+    assert c.disk.set_eject_state(True)
+    c.run(1)
+    assert badge(0) != mounted_a and color(16, 20, 28) in pixels(0)
+    c.set_option("neost_floppy_indicators", "off")
+    c.run(1)
+    assert color(16, 20, 28) not in pixels(0) and not c.led
+    c.lib.retro_unload_game()
+    c.set_option("neost_floppy_indicators", "status")
+    c.set_option("neost_drive_b", "off")
+    assert c.load(None)
+    c.run(1)
+    assert badge(1) != mounted_b and color(16, 20, 28) in pixels(1)
+    c.close()
+    return "A read, B write, ejected disk and hidden frame verified without a frontend LED interface"
 # --- fin du lot C ---------------------------------------------------------------------
 
 

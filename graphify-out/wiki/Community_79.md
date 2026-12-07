@@ -1,68 +1,61 @@
 # Community 79
 
-> 128 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **hashlib** (47 connections)
-- **run_timing_oracle.py** (32 connections) — `tools/run_timing_oracle.py`
-- **test_timing_oracle.py** (23 connections) — `tools/test_timing_oracle.py`
-- **timing_extended.py** (21 connections) — `tools/timing_extended.py`
-- **trace_diff.py** (18 connections) — `tools/trace_diff.py`
-- **run_megaste_blitter_checks.py** (17 connections) — `tools/run_megaste_blitter_checks.py`
-- **TimingComparison** (16 connections) — `tools/test_timing_oracle.py`
-- **run_megaste_bus_oracle.py** (16 connections) — `tools/run_megaste_bus_oracle.py`
-- **parse()** (12 connections) — `tools/trace_diff.py`
-- **analyze_megaste_blitter_gap.py** (12 connections) — `tools/analyze_megaste_blitter_gap.py`
-- **run_hwtst_loop.py** (12 connections) — `tools/run_hwtst_loop.py`
-- **MegaSteTransferChecks** (11 connections) — `tools/test_timing_oracle.py`
-- **TraceRegisters** (11 connections) — `tools/test_timing_oracle.py`
-- **read_transfer_trace()** (11 connections) — `tools/run_timing_oracle.py`
-- **run_mfp_iack_probe.py** (11 connections) — `tools/run_mfp_iack_probe.py`
-- **Insn** (10 connections) — `tools/trace_diff.py`
-- **build()** (10 connections) — `tools/make_timing_probe.py`
-- **main()** (10 connections) — `tools/run_megaste_blitter_checks.py`
-- **capture()** (10 connections) — `tools/run_timing_oracle.py`
-- **parse_hatari()** (10 connections) — `tools/trace_diff.py`
-- **compare()** (9 connections) — `tools/run_timing_oracle.py`
-- **main()** (9 connections) — `tools/trace_diff.py`
-- **report_periods()** (9 connections) — `tools/trace_diff.py`
-- **main()** (8 connections) — `tools/analyze_megaste_blitter_gap.py`
-- **identity()** (8 connections) — `tools/run_timing_oracle.py`
-- *... and 103 more nodes in this community*
+- **AvTracker** (17 connections) — `src/core/Pacing.hpp`
+- **FramingLatch** (15 connections) — `src/core/Framing.hpp`
+- **Règles de l'adaptateur** (8 connections) — `docs/LIBRETRO.md`
+- **Av** (6 connections) — `src/core/Pacing.hpp`
+- **L'image : zoom adaptatif et shaders** (5 connections) — `docs/LIBRETRO.md`
+- **Change** (4 connections) — `src/core/Pacing.hpp`
+- **Zoom adaptatif : ce que libretro permet** (4 connections) — `docs/LIBRETRO.md`
+- **.onFrame()** (3 connections) — `src/core/Pacing.hpp`
+- **.same()** (3 connections) — `src/core/Pacing.hpp`
+- **.reset()** (2 connections) — `src/core/Framing.hpp`
+- **.announced()** (2 connections) — `src/core/Pacing.hpp`
+- **.reset()** (1 connections) — `src/core/Pacing.hpp`
+- **latchBot** (1 connections) — `src/core/Framing.hpp`
+- **latchTop** (1 connections) — `src/core/Framing.hpp`
+- **latchWide** (1 connections) — `src/core/Framing.hpp`
+- **openStreak** (1 connections) — `src/core/Framing.hpp`
+- **overscanLatch** (1 connections) — `src/core/Framing.hpp`
+- **armed_** (1 connections) — `src/core/Pacing.hpp`
+- **frameCycles** (1 connections) — `src/core/Pacing.hpp`
+- **height** (1 connections) — `src/core/Pacing.hpp`
+- **width** (1 connections) — `src/core/Pacing.hpp`
+- **candidate_** (1 connections) — `src/core/Pacing.hpp`
+- **Geometry** (1 connections) — `src/core/Pacing.hpp`
+- **None** (1 connections) — `src/core/Pacing.hpp`
+- **Timing** (1 connections) — `src/core/Pacing.hpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 71](Community_71.md) (62 shared connections)
-- [Community 204](Community_204.md) (22 shared connections)
-- [Community 36](Community_36.md) (17 shared connections)
-- [Community 333](Community_333.md) (14 shared connections)
-- [Community 3](Community_3.md) (12 shared connections)
-- [Community 471](Community_471.md) (8 shared connections)
-- [Community 149](Community_149.md) (4 shared connections)
-- [Community 34](Community_34.md) (3 shared connections)
-- [Community 80](Community_80.md) (2 shared connections)
-- [Community 244](Community_244.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 485](Community_485.md) (1 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 168](Community_168.md) (3 shared connections)
+- [Community 560](Community_560.md) (3 shared connections)
+- [Community 239](Community_239.md) (2 shared connections)
+- [Community 283](Community_283.md) (2 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 288](Community_288.md) (1 shared connections)
+- [Community 43](Community_43.md) (1 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
+- [Community 160](Community_160.md) (1 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/analyze_megaste_blitter_gap.py`
-- `tools/make_timing_probe.py`
-- `tools/run_hwtst_loop.py`
-- `tools/run_megaste_blitter_checks.py`
-- `tools/run_megaste_bus_oracle.py`
-- `tools/run_mfp_iack_probe.py`
-- `tools/run_timing_oracle.py`
-- `tools/test_timing_oracle.py`
-- `tools/timing_extended.py`
-- `tools/trace_diff.py`
+- `docs/LIBRETRO.md`
+- `src/core/Framing.hpp`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 399 (100%)
-- INFERRED: 2 (0%)
+- EXTRACTED: 37 (67%)
+- INFERRED: 18 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

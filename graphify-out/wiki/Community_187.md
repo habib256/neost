@@ -1,54 +1,60 @@
 # Community 187
 
-> 22 nodes
+> 44 nodes
 
 ## Key Concepts
 
-- **Rig** (19 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.keyEvent()** (10 connections) — `src/io/Ikbd.hpp`
-- **.advance()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.next()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.due()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.customReadDispatch()** (3 connections) — `src/io/Ikbd.hpp`
-- **.cmd()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.data()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.fullRdr()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.keys()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.drainKeys()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.keys()** (2 connections) — `tests/ikbd_pause_logic.cpp`
-- **.froggies()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **Fenêtre « Keyboard » : le clavier ST en photo, toutes ses touches cliquables (2026-08-21)** (2 connections) — `CHANGELOG.md`
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **notify()** (26 connections) — `src/libretro/neost_libretro.cpp`
+- **optionValue()** (23 connections) — `src/libretro/neost_libretro.cpp`
+- **applyLiveOptions()** (20 connections) — `src/libretro/neost_libretro.cpp`
+- **chooseTos()** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_unserialize()** (16 connections) — `src/libretro/neost_libretro.cpp`
+- **adoptStateMachine()** (15 connections) — `src/libretro/neost_libretro.cpp`
+- **logf()** (15 connections) — `src/libretro/neost_libretro.cpp`
+- **checkBootFailed()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **checkMissingHardware()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **tosLabel()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **size_t** (10 connections)
+- **fallbackFirmware()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **firmwareInfo()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **firmwarePath()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **machineLabel()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **InstalledDisk** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **checkMissingMemory()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **readRuntimeOptions()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **embeddedTos()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **publishMemoryMap()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **restoreDiskControl()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **selectInstalledDisks()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **undoRestartFor()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **falconOutputOption()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 176](Community_176.md) (5 shared connections)
-- [Community 7](Community_7.md) (3 shared connections)
-- [Community 283](Community_283.md) (2 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 438](Community_438.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 54](Community_54.md) (61 shared connections)
+- [Community 57](Community_57.md) (52 shared connections)
+- [Community 18](Community_18.md) (10 shared connections)
+- [Community 560](Community_560.md) (8 shared connections)
+- [Community 255](Community_255.md) (5 shared connections)
+- [Community 41](Community_41.md) (3 shared connections)
+- [Community 462](Community_462.md) (3 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 4](Community_4.md) (2 shared connections)
+- [Community 402](Community_402.md) (2 shared connections)
+- [Community 321](Community_321.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Ikbd.hpp`
-- `tests/ikbd_output_capacity_logic.cpp`
-- `tests/ikbd_pause_logic.cpp`
+- `src/io/Fdc.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (70%)
-- INFERRED: 13 (30%)
+- EXTRACTED: 227 (91%)
+- INFERRED: 23 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

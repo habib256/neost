@@ -1,6 +1,6 @@
 # Cpu68k
 
-> God node · 300 connections · `src/core/Cpu68k.hpp`
+> God node · 298 connections · `src/core/Cpu68k.hpp`
 
 **Community:** [Community 27](Community_27.md)
 
@@ -64,8 +64,8 @@
 - .trap() `INFERRED`
 - .mmioWrite8() `INFERRED`
 - .read8() `INFERRED`
-- logState() `INFERRED`
-- *…and 80 more `references` connection(s) not listed (lowest-degree first to go)*
+- Shifter::endVideoLine() `INFERRED`
+- *…and 78 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

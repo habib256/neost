@@ -1,69 +1,65 @@
 # Community 18
 
-> 81 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **MoiraDataflow_cpp.h** (69 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **.getFC()** (14 connections) — `extern/moira/Moira/Moira.h`
-- **.addrMask()** (12 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::readInstr()** (12 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **Moira::readBus()** (11 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **Moira::writeBus()** (11 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **.instrStreamRead()** (10 connections) — `extern/moira/Moira/Moira.h`
-- **.dsack()** (10 connections) — `src/core/Cpu68k.cpp`
-- **willAccessBus()** (9 connections) — `extern/moira/Moira/MoiraInterface.h`
-- **portSize()** (9 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Moira::makeFrame()** (8 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **.setFC()** (7 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::completeBusError()** (7 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **.watchAccessRead()** (6 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::write()** (6 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **.didReachWatchpoint()** (6 connections) — `src/core/Cpu68k.cpp`
-- **didAccessBus()** (6 connections) — `extern/moira/Moira/MoiraInterface.h`
-- **Mode** (6 connections)
-- **i8** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Ce que NeoST attend du cœur** (6 connections) — `docs/CPU_SWAP_GATE.md`
-- **Watchpoints sur adresses normalisées, flux d'instructions strict (2026-11-30, chasse)** (6 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Moira::read()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **Moira::writeLongSplit()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **WRITE()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **.translate()** (4 connections) — `extern/moira/Moira/Moira.h`
-- *... and 56 more nodes in this community*
+- **MachineType** (79 connections) — `src/core/MachineType.hpp`
+- **TosInfo** (13 connections) — `src/core/TosChoice.hpp`
+- **TosChoice.cpp** (9 connections) — `src/core/TosChoice.cpp`
+- **readTosInfo()** (8 connections) — `src/core/TosChoice.cpp`
+- **tosRunsMachine()** (7 connections) — `src/core/TosChoice.cpp`
+- **mountCd()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **machineHasWakeState()** (6 connections) — `src/core/MachineType.hpp`
+- **pickTosForMachine()** (6 connections) — `src/core/TosChoice.cpp`
+- **AndroidRom** (5 connections) — `src/android/AndroidRoms.hpp`
+- **pickMachineForTos()** (5 connections) — `src/core/TosChoice.cpp`
+- **system_error** (5 connections)
+- **machineIsMega()** (4 connections) — `src/core/MachineType.hpp`
+- **effectiveNtsc()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **versionRank()** (3 connections) — `src/core/TosChoice.cpp`
+- **.claimsRtc()** (2 connections) — `src/core/Bus.hpp`
+- **Inventaire des hypothèses ST dans le code (2026-11-10)** (2 connections) — `CHANGELOG.md`
+- **size_t** (1 connections)
+- **string** (1 connections)
+- **vector** (1 connections)
+- **size_t** (1 connections)
+- **file** (1 connections) — `src/android/AndroidRoms.hpp`
+- **label** (1 connections) — `src/android/AndroidRoms.hpp`
+- **machine** (1 connections) — `src/android/AndroidRoms.hpp`
+- **Falcon** (1 connections) — `src/core/MachineType.hpp`
+- **MegaSt** (1 connections) — `src/core/MachineType.hpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (49 shared connections)
-- [Community 166](Community_166.md) (16 shared connections)
-- [Community 16](Community_16.md) (10 shared connections)
-- [Community 391](Community_391.md) (8 shared connections)
-- [Community 370](Community_370.md) (7 shared connections)
-- [Community 9](Community_9.md) (7 shared connections)
-- [Community 284](Community_284.md) (6 shared connections)
-- [Community 98](Community_98.md) (6 shared connections)
-- [Community 112](Community_112.md) (6 shared connections)
-- [Community 134](Community_134.md) (3 shared connections)
-- [Community 58](Community_58.md) (2 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
+- [Community 41](Community_41.md) (19 shared connections)
+- [Community 187](Community_187.md) (10 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 57](Community_57.md) (6 shared connections)
+- [Community 62](Community_62.md) (5 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 402](Community_402.md) (4 shared connections)
+- [Community 161](Community_161.md) (4 shared connections)
+- [Community 54](Community_54.md) (4 shared connections)
+- [Community 186](Community_186.md) (3 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/CPU_SWAP_GATE.md`
-- `docs/FALCON_BRINGUP.md`
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraALU_cpp.h`
-- `extern/moira/Moira/MoiraDataflow_cpp.h`
-- `extern/moira/Moira/MoiraInterface.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/NEOST_VENDOR.md`
-- `src/core/Cpu68k.cpp`
-- `src/core/EmuFiber.hpp`
+- `src/android/AndroidRoms.hpp`
+- `src/core/Bus.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/TosChoice.cpp`
+- `src/core/TosChoice.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 161 (62%)
-- INFERRED: 100 (38%)
+- EXTRACTED: 124 (89%)
+- INFERRED: 16 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

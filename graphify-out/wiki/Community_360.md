@@ -1,64 +1,66 @@
 # Community 360
 
-> 38 nodes
+> 54 nodes
 
 ## Key Concepts
 
-- **ArchiveDisks.cpp** (22 connections) — `src/util/ArchiveDisks.cpp`
-- **libretro_frontier_logic.cpp** (20 connections) — `tests/libretro_frontier_logic.cpp`
-- **iterator** (20 connections)
-- **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
-- **KioskMenu.hpp** (8 connections) — `src/gui/KioskMenu.hpp`
-- **KioskMenu.hpp** (8 connections) — `src/gui/KioskMenu.hpp`
-- **string** (8 connections)
-- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
-- **KioskKey** (5 connections) — `src/gui/KioskMenu.hpp`
-- **cacheGroup()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **extOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **lowerOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **unpackedFloppies()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **makeMachine()** (5 connections) — `tests/libretro_frontier_logic.cpp`
-- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
-- **shared_probe.cpp** (5 connections) — `tests/shared_probe.cpp`
-- **.sectorsCountView()** (4 connections) — `src/io/StxImage.hpp`
-- **kioskMoveKey()** (4 connections) — `src/gui/KioskMenu.hpp`
-- **cachedUnpackDir()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **isMacMetadata()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **readAll()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **writeIfAbsent()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
-- **vector** (4 connections)
-- **isArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
-- *... and 13 more nodes in this community*
+- **Divergences NeoST ↔ Hatari — inventaire par sous-système** (21 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
+- **17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
+- **7. Bus, mémoire, bus error — `Bus.cpp` ↔ `ioMem*.c`, `cpu/memory.c`, `stMemory.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
+- **MFP 68901, RTC RP5C15, YM2149 — survol** (8 connections) — `docs/MAME_DIVERGENCES.md`
+- **.triggerBusError()** (7 connections) — `src/core/Cpu68k.hpp`
+- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **12. CPU 68000 et intégration — `Cpu68k.cpp`, `extern/moira` ↔ `cpu/newcpu.c`, `gencpu.c`, `hatari-glue.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **10. RTC RP5C15 (Mega ST, Mega STE) — `Rtc.cpp` ↔ `rtc.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **11. FPU MC68881 (Mega STE) — `Fpu.cpp`, `SoftFloatX80.hpp`, `SoftFloatFpsp.hpp`, `SoftFloatDecimal.hpp` ↔ `fpp.c`, `softfloat/`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **14. TOS et configuration — `Machine.cpp` ↔ `tos.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **9. SCC Z85C30 et SCU (Mega STE) — `Scc.cpp`, `Scu.hpp` ↔ `scc.c`, `scu_vme.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.rdPsg()** (4 connections) — `src/core/Bus.hpp`
+- **.read8()** (4 connections) — `src/core/YM2149.hpp`
+- **.checkPendingInterrupts()** (3 connections) — `src/io/Mfp.hpp`
+- **.syncState()** (3 connections) — `src/io/Scu.hpp`
+- **docs/HATARI_DIVERGENCES.md** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.addMfpWaitCycles()** (2 connections) — `src/core/Cpu68k.hpp`
+- **portReadHook_** (2 connections) — `src/core/YM2149.hpp`
+- **Commentaires code (signalés au passage)** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **DEV.md** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Verrous du cœur : verdicts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 397](Community_397.md) (18 shared connections)
-- [Community 359](Community_359.md) (16 shared connections)
-- [Community 438](Community_438.md) (10 shared connections)
-- [Community 376](Community_376.md) (8 shared connections)
-- [Community 101](Community_101.md) (5 shared connections)
-- [Community 44](Community_44.md) (4 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 255](Community_255.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
+- [Community 14](Community_14.md) (10 shared connections)
+- [Community 27](Community_27.md) (6 shared connections)
+- [Community 402](Community_402.md) (4 shared connections)
+- [Community 28](Community_28.md) (4 shared connections)
+- [Community 189](Community_189.md) (4 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 71](Community_71.md) (3 shared connections)
+- [Community 160](Community_160.md) (3 shared connections)
+- [Community 37](Community_37.md) (3 shared connections)
+- [Community 154](Community_154.md) (2 shared connections)
+- [Community 212](Community_212.md) (2 shared connections)
+- [Community 232](Community_232.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/KioskMenu.hpp`
-- `src/io/StxImage.hpp`
-- `src/util/ArchiveDisks.cpp`
-- `tests/libretro_frontier_logic.cpp`
-- `tests/shared_probe.cpp`
-- `tests/stx_writetrack_test.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/MAME_DIVERGENCES.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/Mfp.hpp`
+- `src/io/Scu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 135 (94%)
-- INFERRED: 8 (6%)
+- EXTRACTED: 81 (70%)
+- INFERRED: 34 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

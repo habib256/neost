@@ -6,60 +6,58 @@
 
 - **YM2149** (106 connections) — `src/core/YM2149.hpp`
 - **.write8()** (37 connections) — `src/core/YM2149.hpp`
+- **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
 - **.synthesizeFrame()** (11 connections) — `src/core/YM2149.hpp`
-- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
+- **Audio** (11 connections) — `docs/IMPLEMENTED.md`
 - **.doSamples250()** (8 connections) — `src/core/YM2149.hpp`
-- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **serialLoopbackSelfTest()** (7 connections) — `src/headless/main_headless.cpp`
+- **.applyRegs()** (6 connections) — `src/core/YM2149.hpp`
 - **.nextResampleWeightedN()** (6 connections) — `src/core/YM2149.hpp`
 - **.renderHost()** (6 connections) — `src/core/YM2149.hpp`
 - **.ym250Hz()** (6 connections) — `src/core/YM2149.hpp`
-- **5. PSG / YM2149 (psg.c, sound.c)** (6 connections) — `docs/HATARI_MAPPING.md`
-- **.rdStePads()** (5 connections) — `src/core/Bus.hpp`
-- **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
 - **.ensureMargin()** (5 connections) — `src/core/YM2149.hpp`
+- **.synthBlock()** (5 connections) — `src/core/YM2149.hpp`
 - **.tapRaw()** (5 connections) — `src/core/YM2149.hpp`
-- **.rdPsg()** (4 connections) — `src/core/Bus.hpp`
-- **.read8()** (4 connections) — `src/core/YM2149.hpp`
+- **.updateFromRegs()** (5 connections) — `src/core/YM2149.hpp`
+- **.setPortBDac()** (5 connections) — `src/core/YM2149.hpp`
+- **.synthesize()** (4 connections) — `src/core/YM2149.hpp`
+- **YM2149::envWaves()** (4 connections) — `src/core/YM2149.cpp`
 - **YM2149::tick250()** (4 connections) — `src/core/YM2149.cpp`
 - **.applyPwm250()** (3 connections) — `src/core/YM2149.hpp`
 - **.dacTable()** (3 connections) — `src/core/YM2149.hpp`
 - **.tick250()** (3 connections) — `src/core/YM2149.hpp`
 - **.dacRaw()** (3 connections) — `src/core/YM2149.hpp`
-- **portALineSink_** (3 connections) — `src/core/YM2149.hpp`
-- **Audit de cartographie Hatari ↔ NeoST — tables du 2026-07-08 (archive)** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **docs/HATARI_DIVERGENCES.md** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Socle matériel (2026-12-04)** (3 connections) — `docs/FALCON_BRINGUP.md`
+- **YM2149::dacTable()** (3 connections) — `src/core/YM2149.cpp`
+- **.setOutputScale()** (3 connections) — `src/core/YM2149.hpp`
 - *... and 69 more nodes in this community*
 
 ## Relationships
 
-- [Community 39](Community_39.md) (22 shared connections)
-- [Community 23](Community_23.md) (12 shared connections)
+- [Community 46](Community_46.md) (11 shared connections)
 - [Community 359](Community_359.md) (5 shared connections)
-- [Community 461](Community_461.md) (4 shared connections)
-- [Community 137](Community_137.md) (4 shared connections)
-- [Community 94](Community_94.md) (3 shared connections)
-- [Community 296](Community_296.md) (3 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 423](Community_423.md) (3 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 93](Community_93.md) (2 shared connections)
+- [Community 540](Community_540.md) (5 shared connections)
+- [Community 360](Community_360.md) (4 shared connections)
+- [Community 128](Community_128.md) (4 shared connections)
+- [Community 201](Community_201.md) (4 shared connections)
+- [Community 71](Community_71.md) (4 shared connections)
+- [Community 418](Community_418.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 93](Community_93.md) (3 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/FALCON_BRINGUP.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `src/core/Bus.hpp`
+- `docs/IMPLEMENTED.md`
 - `src/core/YM2149.cpp`
 - `src/core/YM2149.hpp`
+- `src/headless/main_headless.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 149 (67%)
-- INFERRED: 75 (33%)
+- EXTRACTED: 160 (68%)
+- INFERRED: 74 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

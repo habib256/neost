@@ -1,33 +1,40 @@
 # Community 328
 
-> 15 nodes
+> 23 nodes
 
 ## Key Concepts
 
+- **Canvas** (14 connections) — `src/libretro/Osk.cpp`
 - **drawKeyboard()** (12 connections) — `src/libretro/Osk.cpp`
-- **Canvas** (10 connections) — `src/libretro/Osk.cpp`
+- **composeOverlay()** (11 connections) — `src/libretro/Osk.cpp`
+- **drawText()** (10 connections) — `src/libretro/Osk.cpp`
+- **drawTiming()** (8 connections) — `src/libretro/Osk.cpp`
 - **drawHelp()** (7 connections) — `src/libretro/Osk.cpp`
-- **drawText()** (7 connections) — `src/libretro/Osk.cpp`
+- **rgb()** (7 connections) — `src/libretro/Osk.cpp`
+- **decodeUtf8()** (6 connections) — `src/libretro/Osk.cpp`
+- **drawDriveBadges()** (6 connections) — `src/libretro/Osk.cpp`
+- **drawMediaMenu()** (6 connections) — `src/libretro/Osk.cpp`
+- **drawPerformance()** (6 connections) — `src/libretro/Osk.cpp`
 - **.fill()** (5 connections) — `src/libretro/Osk.cpp`
-- **oskCompose()** (4 connections) — `src/libretro/Osk.cpp`
-- **textWidth()** (4 connections) — `src/libretro/Osk.cpp`
-- **rgb()** (3 connections) — `src/libretro/Osk.cpp`
+- **ascii()** (5 connections) — `src/libretro/Osk.cpp`
+- **drawGlyph()** (5 connections) — `src/libretro/Osk.cpp`
+- **textWidth()** (5 connections) — `src/libretro/Osk.cpp`
+- **array** (4 connections)
+- **string** (4 connections)
 - **size_t** (3 connections)
 - **.frame()** (2 connections) — `src/libretro/Osk.cpp`
 - **mix()** (2 connections) — `src/libretro/Osk.cpp`
-- **oskPaused()** (2 connections) — `src/libretro/Osk.cpp`
 - **h** (1 connections) — `src/libretro/Osk.cpp`
 - **px** (1 connections) — `src/libretro/Osk.cpp`
 - **w** (1 connections) — `src/libretro/Osk.cpp`
 
 ## Relationships
 
-- [Community 470](Community_470.md) (9 shared connections)
-- [Community 404](Community_404.md) (4 shared connections)
-- [Community 456](Community_456.md) (2 shared connections)
+- [Community 586](Community_586.md) (18 shared connections)
+- [Community 404](Community_404.md) (7 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
 - [Community 385](Community_385.md) (2 shared connections)
-- [Community 492](Community_492.md) (2 shared connections)
-- [Community 586](Community_586.md) (1 shared connections)
+- [Community 456](Community_456.md) (1 shared connections)
 
 ## Source Files
 
@@ -35,7 +42,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 42 (100%)
+- EXTRACTED: 81 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

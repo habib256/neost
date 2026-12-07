@@ -203,6 +203,9 @@ public:
     // Register », bit S7 Motor On). Sert au témoin du lecteur et au chargement accéléré
     // du cœur libretro.
     bool motorOn() const { return (str_ & 0x80) != 0; }
+    enum class FloppyActivity { Idle, Motor, Read, Write };
+    // Vue en lecture seule de la commande et du moteur du lecteur sélectionné.
+    FloppyActivity floppyActivity(int drive) const;
     // Une commande disquette en cours sur un lecteur qui porte un média : la machine
     // ATTEND le disque. Le moteur seul ne le dit pas — sans disquette, le WD1772 ne voit
     // aucune impulsion d'index et ne coupe jamais le moteur. Sert le chargement accéléré

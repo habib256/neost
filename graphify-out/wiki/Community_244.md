@@ -1,10 +1,9 @@
 # Community 244
 
-> 20 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **run_heatmap_gestures.py** (15 connections) — `tools/run_heatmap_gestures.py`
 - **checks()** (7 connections) — `tools/run_heatmap_gestures.py`
 - **checks_more()** (7 connections) — `tools/run_heatmap_gestures.py`
 - **fnum()** (6 connections) — `tools/run_heatmap_gestures.py`
@@ -27,11 +26,9 @@
 
 ## Relationships
 
-- [Community 36](Community_36.md) (3 shared connections)
-- [Community 71](Community_71.md) (3 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
-- [Community 471](Community_471.md) (1 shared connections)
-- [Community 333](Community_333.md) (1 shared connections)
+- [Community 471](Community_471.md) (8 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
 
 ## Source Files
 
@@ -40,7 +37,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 38 (97%)
+- EXTRACTED: 31 (97%)
 - INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 

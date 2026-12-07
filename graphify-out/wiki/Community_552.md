@@ -1,26 +1,27 @@
 # Community 552
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **retro_calendar_time** (4 connections) — `src/libretro/libretro.h`
-- **nsec** (1 connections) — `src/libretro/libretro.h`
-- **sec** (1 connections) — `src/libretro/libretro.h`
-- **utc_offset** (1 connections) — `src/libretro/libretro.h`
+- **EM_JS()** (3 connections) — `src/web/main_web.cpp`
+- **r** (2 connections) — `src/core/HeatMapView.hpp`
+- **neost_jspi_start_loop** (1 connections)
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
+- [Community 288](Community_288.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/HeatMapView.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 3 (75%)
+- INFERRED: 1 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

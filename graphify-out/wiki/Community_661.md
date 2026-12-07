@@ -1,26 +1,25 @@
 # Community 661
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **DirectionSource** (6 connections) — `src/libretro/InputMap.cpp`
-- **DirectionSourceCount** (1 connections) — `src/libretro/InputMap.cpp`
-- **Dpad** (1 connections) — `src/libretro/InputMap.cpp`
-- **LeftStick** (1 connections) — `src/libretro/InputMap.cpp`
-- **RightStick** (1 connections) — `src/libretro/InputMap.cpp`
+- **retro_rumble_effect** (4 connections) — `src/libretro/libretro.h`
+- **RETRO_RUMBLE_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_RUMBLE_STRONG** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_RUMBLE_WEAK** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 425](Community_425.md) (2 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/InputMap.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

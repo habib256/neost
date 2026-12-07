@@ -1,49 +1,62 @@
 # Community 168
 
-> 12 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **App::modemApply()** (13 connections) — `src/gui/App.cpp`
-- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
-- **makeMfpModemPort()** (6 connections) — `src/net/HayesModem.cpp`
-- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setRs232LineSink()** (5 connections) — `src/core/Machine.hpp`
-- **.setPortALineSink()** (4 connections) — `src/core/YM2149.hpp`
-- **Mfp** (3 connections)
-- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
-- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
-- **function** (2 connections)
-- **unique_ptr** (2 connections)
-- **lines_** (1 connections) — `src/net/HayesModem.cpp`
+- **La carte, point par point** (20 connections) — `docs/LIBRETRO.md`
+- **testPacing()** (15 connections) — `tests/selftest_logic.cpp`
+- **AudioPacer** (14 connections) — `src/core/Pacing.hpp`
+- **FramePacer** (10 connections) — `src/core/Pacing.hpp`
+- **cpuHz()** (7 connections) — `src/core/Pacing.hpp`
+- **.resync()** (6 connections) — `src/core/Pacing.hpp`
+- **.runDue()** (6 connections) — `src/core/Pacing.hpp`
+- **frameMillis()** (6 connections) — `src/core/Pacing.hpp`
+- **.samplesForFrame()** (5 connections) — `src/core/Pacing.hpp`
+- **.due()** (5 connections) — `src/core/Pacing.hpp`
+- **A28 — le servo audio et la cadence rentrent dans le cœur (2026-08-28)** (4 connections) — `CHANGELOG.md`
+- **.applyMasterVolume()** (3 connections) — `src/core/Pacing.hpp`
+- **.fps()** (3 connections) — `src/core/Pacing.hpp`
+- **.advance()** (3 connections) — `src/core/Pacing.hpp`
+- **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
+- **.clampStereo()** (2 connections) — `src/core/Pacing.hpp`
+- **.volumeSmoothed()** (2 connections) — `src/core/Pacing.hpp`
+- **.nextDueMs()** (2 connections) — `src/core/Pacing.hpp`
+- **Restes de la chasse : fiches, horloge GEMDOS, STX, Android ; format d'état v65 (2026-11-12)** (2 connections) — `CHANGELOG.md`
+- **.carry()** (1 connections) — `src/core/Pacing.hpp`
+- **kMaxAdjust** (1 connections) — `src/core/Pacing.hpp`
+- **kServoDivisor** (1 connections) — `src/core/Pacing.hpp`
+- **volSmooth_** (1 connections) — `src/core/Pacing.hpp`
+- **armed_** (1 connections) — `src/core/Pacing.hpp`
+- **kMaxCatchUp** (1 connections) — `src/core/Pacing.hpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 200](Community_200.md) (5 shared connections)
-- [Community 354](Community_354.md) (2 shared connections)
-- [Community 93](Community_93.md) (2 shared connections)
-- [Community 101](Community_101.md) (2 shared connections)
-- [Community 176](Community_176.md) (2 shared connections)
-- [Community 262](Community_262.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
+- [Community 359](Community_359.md) (5 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 128](Community_128.md) (4 shared connections)
+- [Community 560](Community_560.md) (4 shared connections)
+- [Community 44](Community_44.md) (4 shared connections)
+- [Community 79](Community_79.md) (3 shared connections)
+- [Community 172](Community_172.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 462](Community_462.md) (2 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/core/YM2149.hpp`
-- `src/gui/App.cpp`
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
+- `CHANGELOG.md`
+- `docs/LIBRETRO.md`
+- `src/core/Pacing.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (58%)
-- INFERRED: 18 (42%)
+- EXTRACTED: 43 (52%)
+- INFERRED: 40 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

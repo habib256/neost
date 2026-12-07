@@ -1092,12 +1092,27 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   l'emporte. Option de 8 Mio de TT-RAM dans le menu Système.
 - **Lecteurs libretro** (2026-12-07) : simple ou double face indépendamment sur A et B,
   protection en écriture par lecteur ou par disquette dans une liste M3U.
+- **Lecteur A libretro débranchable** (2026-12-07) : option et directive M3U,
+  disquette initiale et Disc Control sur B quand seul B est branché. Le CD-ROM
+  reste accessible sans lecteur de disquettes.
+- **Disc Control en pause** (2026-12-07) : depuis l'aide libretro, la manette
+  choisit le tiroir, la disquette ou le CD. La page et le changement en cours
+  se reprennent avec l'état.
 - **Redémarrages libretro** (2026-12-07) : actions à chaud et à froid pour les deux
   manettes, récupération facultative sur arrêt fatal du CPU, avec délai sérialisé,
   tentative unique ou répétée et adresse d'arrêt à l'écran.
 - **Cadrage libretro** (2026-12-07) : doublement entier en basse et moyenne
   résolution ST, recadrages fixes 240/270 lignes, marge des bordures avec ouverture
-  adaptative à l'overscan.
+  adaptative à l'overscan. Géométrie TV automatique ou fixée sur PAL/NTSC, largeur
+  CRT réglable à chaud séparément du cadrage et de la cadence émulée.
+- **Témoins de disquette libretro** (2026-12-07) : voyants A/B via le frontend et
+  incrustation facultative séparant moteur, lecture, écriture et état du tiroir.
+- **Compteurs de performance libretro** (2026-12-07) : fenêtre glissante
+  séparée pour les appels avec image ou masqués et durée des dernières
+  opérations de sauvegarde, reprise et reset, dans l'aide et en incrustation.
+- **État de réveil vidéo libretro** (2026-12-07) : WS1–WS4 sur ST et Mega ST,
+  tirage à l'ouverture, choix par liste M3U et vérification de la phase à la reprise.
+  Mesure avec la sonde de Troed/SYNC, comme dans le banc headless.
 - **Souris relative libretro** (2026-12-07) : sensibilités séparées de la souris
   physique et des manettes, zone morte dédiée, réponse radiale optionnelle et
   boutons de vitesse propres à chaque manette.

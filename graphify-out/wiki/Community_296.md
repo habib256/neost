@@ -1,48 +1,39 @@
 # Community 296
 
-> 14 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Refermés** (15 connections) — `docs/HATARI_DIVERGENCES.md`
-- **5. Son (YM2149, DMA STE, Microwire/LMC1992) — `YM2149.cpp`, `DmaSound.cpp` ↔ `psg.c`, `sound.c`, `dmaSnd.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.setStfLowPass()** (4 connections) — `src/core/YM2149.hpp`
-- **.reset()** (3 connections) — `src/io/Mfp.hpp`
-- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.fifoRefill()** (2 connections) — `src/core/DmaSound.hpp`
-- **.fifoSetStereo()** (2 connections) — `src/core/DmaSound.hpp`
-- **.liveCounter()** (2 connections) — `src/core/DmaSound.hpp`
-- **.lmcYmFactor()** (2 connections) — `src/core/DmaSound.hpp`
-- **.onHbl()** (2 connections) — `src/core/DmaSound.hpp`
-- **.startNewFrame()** (2 connections) — `src/core/DmaSound.hpp`
-- **.updateDac()** (2 connections) — `src/core/DmaSound.hpp`
-- **.dacTable()** (2 connections) — `src/core/YM2149.hpp`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **run_bus030_bench.py** (16 connections) — `tools/run_bus030_bench.py`
+- **main()** (6 connections) — `tools/run_bus030_bench.py`
+- **entracte_prg()** (5 connections) — `tools/run_bus030_bench.py`
+- **bus030_prg()** (4 connections) — `tools/run_bus030_bench.py`
+- **prg()** (4 connections) — `tools/run_bus030_bench.py`
+- **falcon_nvram_hex()** (3 connections) — `tools/run_bus030_bench.py`
+- **run()** (3 connections) — `tools/run_bus030_bench.py`
+- **w()** (3 connections) — `tools/run_bus030_bench.py`
+- **machines()** (2 connections) — `tools/run_bus030_bench.py`
+- **Copie la routine sur une adresse multiple de 16 (comme $1F400), vide les…** (1 connections) — `tools/run_bus030_bench.py`
+- **NVRAM d'usine de NeoST, mode de démarrage `boot_mode` (cf. run_falcon_demos.py).** (1 connections) — `tools/run_bus030_bench.py`
+- **Banc des cycles de bus du 68030 (Falcon, TT) : boucles chronométrées par la…** (1 connections) — `tools/run_bus030_bench.py`
+- **En-tête GEMDOS $601A ; drapeaux 7 (chargement, Malloc et pile en TT-RAM) si…** (1 connections) — `tools/run_bus030_bench.py`
 
 ## Relationships
 
-- [Community 13](Community_13.md) (7 shared connections)
-- [Community 28](Community_28.md) (3 shared connections)
-- [Community 99](Community_99.md) (3 shared connections)
-- [Community 243](Community_243.md) (3 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
-- [Community 461](Community_461.md) (1 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
-- [Community 159](Community_159.md) (1 shared connections)
+- [Community 471](Community_471.md) (4 shared connections)
+- [Community 30](Community_30.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 333](Community_333.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/core/DmaSound.hpp`
-- `src/core/YM2149.hpp`
-- `src/io/Mfp.hpp`
+- `tools/run_bus030_bench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (42%)
-- INFERRED: 21 (58%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

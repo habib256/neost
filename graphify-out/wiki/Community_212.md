@@ -1,56 +1,78 @@
 # Community 212
 
-> 20 nodes
+> 241 nodes
 
 ## Key Concepts
 
-- **gemdos_process_logic.cpp** (16 connections) — `tests/gemdos_process_logic.cpp`
-- **acsi_partitions_logic.cpp** (12 connections) — `tests/acsi_partitions_logic.cpp`
-- **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
-- **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
-- **cerrno** (8 connections)
-- **verilated** (4 connections)
-- **testGemdosProcess()** (3 connections) — `tests/gemdos_process_logic.cpp`
-- **halfCycle()** (3 connections) — `tools/stblitter_bench.cpp`
-- **observe()** (3 connections) — `tools/stblitter_bench.cpp`
-- **main()** (3 connections) — `tools/stcpu_bench.cpp`
-- **csignal** (3 connections)
-- **main()** (2 connections) — `tests/gemdos_process_logic.cpp`
-- **main()** (2 connections) — `tools/stblitter_bench.cpp`
-- **ramWord()** (2 connections) — `tools/stblitter_bench.cpp`
-- **tick()** (2 connections) — `tools/stcpu_bench.cpp`
-- **unsignedArg()** (2 connections) — `tools/stcpu_bench.cpp`
-- **resource** (2 connections)
-- **wait** (2 connections)
-- **vstblitter_bench_top** (1 connections)
-- **vstcpu_bench_top** (1 connections)
+- **Scc** (117 connections) — `src/io/Scc.hpp`
+- **Scc.cpp** (68 connections) — `src/io/Scc.cpp`
+- **.read8()** (43 connections) — `src/io/Scc.hpp`
+- **.write8()** (39 connections) — `src/io/Scc.hpp`
+- **.writeControl()** (33 connections) — `src/io/Scc.hpp`
+- **.onSerialEvent()** (28 connections) — `src/io/Scc.hpp`
+- **.updateSerial()** (22 connections) — `src/io/Scc.hpp`
+- **testSccSerial()** (19 connections) — `tests/scc_serial_logic.cpp`
+- **.receiveByte()** (18 connections) — `src/io/Scc.hpp`
+- **.updateRR0()** (18 connections) — `src/io/Scc.hpp`
+- **.queueSdlcFrame()** (17 connections) — `src/io/Scc.hpp`
+- **testSccAutoEcho()** (17 connections) — `tests/scc_auto_echo_logic.cpp`
+- **.onBrgEvent()** (15 connections) — `src/io/Scc.hpp`
+- **.setLoopback()** (15 connections) — `src/io/Scc.hpp`
+- **testSccRxParity()** (15 connections) — `tests/scc_rx_parity_logic.cpp`
+- **.processTX()** (14 connections) — `src/io/Scc.hpp`
+- **testSccExtStatus()** (14 connections) — `tests/scc_ext_status_logic.cpp`
+- **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.serialize()** (13 connections) — `src/io/Scc.hpp`
+- **ErrorIrqRig** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.sdlcMode()** (12 connections) — `src/io/Scc.hpp`
+- **.updateBrg()** (12 connections) — `src/io/Scc.hpp`
+- **.updateIRQ()** (12 connections) — `src/io/Scc.hpp`
+- *... and 216 more nodes in this community*
 
 ## Relationships
 
-- [Community 438](Community_438.md) (9 shared connections)
-- [Community 397](Community_397.md) (6 shared connections)
-- [Community 359](Community_359.md) (5 shared connections)
-- [Community 39](Community_39.md) (5 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 103](Community_103.md) (2 shared connections)
-- [Community 182](Community_182.md) (2 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 216](Community_216.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
+- [Community 359](Community_359.md) (39 shared connections)
+- [Community 176](Community_176.md) (36 shared connections)
+- [Community 6](Community_6.md) (21 shared connections)
+- [Community 44](Community_44.md) (13 shared connections)
+- [Community 46](Community_46.md) (12 shared connections)
+- [Community 292](Community_292.md) (7 shared connections)
+- [Community 228](Community_228.md) (6 shared connections)
+- [Community 174](Community_174.md) (5 shared connections)
+- [Community 242](Community_242.md) (5 shared connections)
+- [Community 299](Community_299.md) (4 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 262](Community_262.md) (4 shared connections)
 
 ## Source Files
 
-- `tests/acsi_partitions_logic.cpp`
-- `tests/gemdos_process_logic.cpp`
-- `tools/stblitter_bench.cpp`
-- `tools/stcpu_bench.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HATARI_MAPPING.md`
+- `docs/MAME_DIVERGENCES.md`
+- `src/io/Scc.cpp`
+- `src/io/Scc.hpp`
+- `tests/scc_ack_priority_logic.cpp`
+- `tests/scc_auto_echo_logic.cpp`
+- `tests/scc_break_status_logic.cpp`
+- `tests/scc_echo_brg_config_logic.cpp`
+- `tests/scc_echo_brg_control_logic.cpp`
+- `tests/scc_echo_tx_clock_logic.cpp`
+- `tests/scc_eom_reset_logic.cpp`
+- `tests/scc_ext_status_logic.cpp`
+- `tests/scc_extended_read_logic.cpp`
+- `tests/scc_rx_error_irq_logic.cpp`
+- `tests/scc_rx_error_mode_logic.cpp`
+- `tests/scc_rx_parity_logic.cpp`
+- `tests/scc_rx_stop_logic.cpp`
+- `tests/scc_serial_logic.cpp`
+- `tests/scc_status_modes_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 65 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 441 (54%)
+- INFERRED: 374 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---
