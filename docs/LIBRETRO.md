@@ -885,6 +885,91 @@ des 150 trames, l'empreinte PCM et les états avant et après concordent
 headless avant/après sont identiques à l'octet (Spectrum 512, overscan haut,
 scroll STE et trois variantes de Closure).
 
+#### Synchronisation CPU dans Vector Rally et Obsession
+
+Module macOS ARM64 PGO+LTO de `84a9a60a`, sur M1. Deux échantillonnages
+de 12 s par titre, à 1 ms et dans l'ordre *Vector Rally*, *Obsession*,
+*Obsession*, *Vector Rally*. Le frontend libretro de banc accélère dans
+la même course de *Vector Rally* et vérifie que le score progresse.
+*Obsession* (démo v1.1, TOS 1.62 UK, STE 1 Mio) rejoue 640 trames sur la
+table Aquatic Adventure depuis la même sauvegarde. Flèche bas arme le
+lance-bille aux trames 0 à 59, puis les touches Maj actionnent les batteurs.
+L'image après le tir diffère d'une reprise sans touches au même instant.
+
+| Part des échantillons sous `retro_run` | Vector Rally | Obsession |
+|---|---:|---:|
+| `NeostMoira::sync`, temps propre | 11,82–12,35 % | 8,97–9,24 % |
+| `NeostMoira::sync`, appels descendants inclus | 21,61–21,76 % | 18,47–19,04 % |
+| `Blitter::onSlice` sous `sync`, appels descendants inclus | 8,97–9,38 % | 9,06–9,36 % |
+| `Shifter::finishFrame`, appels descendants inclus | 10,17–11,46 % | 22,68–22,85 % |
+
+Chaque passe a produit environ 10 000 échantillons sous `retro_run`.
+Le coût propre de `sync` se retrouve dans les deux jeux. Le temps inclus
+du blitter fait déjà partie de celui de `sync`. L'échantillonnage distingue
+ces fonctions mais agrège trop d'adresses pour chiffrer isolément le coût
+de la conversion d'échéance HBL/VBL.
+
+#### Coût du chemin courant de synchronisation
+
+Sur M1, trois variantes ont été comparées au module de `84a9a60a`. Deux
+séries alternées de douze reprises mesurent le temps CPU du thread hôte
+pendant `retro_run`, sur les mêmes séquences de 120 trames de *Vector Rally*
+et de 640 trames d'*Obsession*. Le tableau donne la médiane des écarts
+appariés sur la moyenne d'une reprise. Les modules PGO+LTO réemploient le
+profil existant. Clang a écarté les compteurs dont la structure avait changé.
+
+| Variante | Vector Rally | Obsession |
+|---|---:|---:|
+| Échéance HBL/VBL calculée à l'avance en cycles CPU | −0,77 % | −1,32 % |
+| Décalage de conversion exprimé directement à partir du multiplicateur | −0,42 % | +0,15 % |
+| Boucle d'arbitrage blitter sortie de `sync` | −2,95 à −1,64 % | −1,84 à −1,27 % |
+
+La troisième variante est retenue. Sur ARM64, le prologue de `sync`
+empile deux paires de registres au lieu de six. La boucle déplacée
+conserve ses pas et ses appels, et le traitement HBL/VBL reste après
+l'avance de l'horloge. Les deux modules concordent sur les pixels, le PCM
+et les états avant et après les séquences jouées (150 trames avec l'amorce
+de *Vector Rally*, 640 pour *Obsession*). Les traces datées concordent
+aussi sur STE, TT et Falcon, ainsi que sur une cartouche Mega STE qui
+bascule de 8 à 16 MHz, puis revient à 8 MHz deux fois.
+
+#### Coût des accès du blitter après entraînement PGO
+
+Sur M1, le module comprenant la séparation de l'arbitrage dans `sync` a été
+recompilé avec PGO+LTO. L'entraînement de ce banc combine les 16 premiers
+cas libretro validés avant interruption du lot, le banc standard ST/STE et
+9 600 trames jouées par titre. Deux échantillonnages de 12 s à 1 ms par jeu
+reprennent les séquences précédentes.
+
+| Échantillons sous `retro_run` | Vector Rally | Obsession |
+|---|---:|---:|
+| `Blitter::onSlice`, appels descendants inclus | 8,25–8,72 % | 8,49–8,63 % |
+| Facturation des cycles ou événement d'ordonnanceur identifiable sous `onSlice` | 2,22–2,42 % | 2,63–2,76 % |
+| Accès mémoire identifiable sous `onSlice` | 1,06–1,07 % | 0,78–0,83 % |
+| Reste de `onSlice` et de ses appels descendants | 4,95–5,24 % | 4,95–5,17 % |
+
+Clang intègre les lectures et une partie de la facturation dans
+`onSlice`. Les deux postes identifiables donnent des bornes basses.
+Deux séries A/B de douze reprises alternées mesurent le temps CPU moyen
+par trame, avec la même convention d'écart apparié que ci-dessus. La
+seconde inverse l'ordre des variantes et passe de 120 à 480 trames
+mesurées par reprise de *Vector Rally*. *Obsession* garde 640 trames.
+
+| Variante | Vector Rally (séries 1 et 2) | Obsession (séries 1 et 2) |
+|---|---:|---:|
+| Lectures de mots par le raccourci ST-RAM existant | +0,20 %, +0,21 % | +0,61 %, −0,84 % |
+| Test de faute évité sous 4 Mio sur ST/STE | −0,75 %, +0,03 % | +1,09 %, −0,10 % |
+
+Les signes changent entre les séries pour *Obsession*, et les écarts de
+la seconde série pour *Vector Rally* sont inférieurs aux variations entre
+passes. Les deux variantes restent des essais locaux. En modes HOG,
+partagé et HOG déclenché par TAS, les empreintes et les traces datées
+CPU/IRQ concordent avec le module de référence sur STE et Mega STE.
+Les pixels, le PCM et les sauvegardes avant/après concordent sur
+150 trames de *Vector Rally* et 640 trames d'*Obsession*.
+Les 78 sondes directes reproduisent aussi à l'octet les données et le
+cycle des 147 218 accès du blitter.
+
 ### Comparaison des cœurs libretro
 
 Périmètre du relevé du 2026-12-07 : la gamme Atari ST, STE, TT et Falcon.

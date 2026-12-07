@@ -661,9 +661,12 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
   (`docs/LIBRETRO.md`, « Nouveau relevé au bureau GEM ») donne l'avantage à NeoST
   PGO+LTO sur le bureau stabilisé du ST 1 Mio. En course dans *Vector Rally* sur STE,
   le raccourci de lecture RAM ramène NeoST PGO+LTO à 1,044 ms face à 0,746 ms
-  pour hatariB (même disquette). À faire : examiner la fin de trame du Shifter
-  et la synchronisation CPU sur d'autres jeux, comparer l'anticipation au
-  bureau stabilisé et mesurer le cœur `hatari`.
+  pour hatariB (même disquette). Après optimisation du Shifter, `NeostMoira::sync`
+  cumulait 12 % de temps propre dans *Vector Rally* et 9 % dans *Obsession*.
+  La boucle d'arbitrage blitter sortie de `sync` fait gagner de 1 à 3 % sur
+  les deux jeux. Reste à comparer l'anticipation au bureau stabilisé et à
+  mesurer le cœur `hatari`.
+  [Profils](docs/LIBRETRO.md#synchronisation-cpu-dans-vector-rally-et-obsession)
 - **Module PGO+LTO : Linux et Windows** · P3 ⭘ — le paquet macOS sort de
   `tools/build_libretro_pgo.sh` depuis le 2026-12-03 (14 à 24 % par trame émulée, états
   identiques au module -O3 ; le job n'a pas encore tourné en CI). Linux (GCC :
