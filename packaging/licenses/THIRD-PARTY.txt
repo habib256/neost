@@ -131,6 +131,29 @@ them in the disk library and the kiosk menu. No disk image is included. MIT Lice
 Copyright (c) 2026 Dimitris Filios — full text in `data/compdisks/LICENSE`. Source:
 https://github.com/dimfilhub/Atari-Compilation-Disks (commit d70d6193e197).
 
+SuperGAU catalogue (`data/compdisks/SuperGAU.json`)
+--------------------------------------------------
+Compilation numbers from the Atari-PD Arcade STE fallback list (Hadley B.
+Jones), and title-to-disk associations from Atari ST Games on Menu disks
+(Bruno). The catalogue contains factual metadata. Sources and coverage are
+documented in `data/compdisks/README.md`.
+
+Atari-PD and SidecarTridge catalogues (`data/compdisks/AtariPD.json`, `SidecarTridge.json`)
+-------------------------------------------------------------------------------------
+File names and program titles from the Atari-PD Falcon and GFA-Club disk
+catalogues (Hadley B. Jones). File names, titles and categories from the
+SidecarTridge Public Floppy Database project (GPL-3.0, text in GPL-3.0.txt).
+Sources are listed in `data/compdisks/README.md`. These catalogues contain
+metadata only.
+
+FaST-Club, Floppyshop, ST Format, TOSEC and No-Intro metadata
+------------------------------------------------------------
+FaST-Club file names and contents from Atari-PD (Hadley B. Jones),
+Floppyshop Gold and ST Format file names and titles from the exxos archive,
+and floppy fingerprints and titles from TOSEC and No-Intro. The public
+sources and versions are listed in `data/compdisks/README.md`. These indexes
+contain metadata only.
+
 Reference emulators
 -------------------
 Hatari (GPLv2+, https://framagit.org/hatari/hatari) and MAME are used as behavioural

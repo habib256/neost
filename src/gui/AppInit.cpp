@@ -442,7 +442,15 @@ int appInit(App& A, int argc, char** argv) {
     const std::string cartPath = cfg.cart.empty() ? std::string() : resolveData(cfg.cart, exeDir);
     A.disksDir = resolveData("disks", exeDir);   // dossier pour la Disk Library
     A.compDisks.load(resolveData("data/compdisks/CompDisks.json", exeDir));
+    A.compDisks.loadSupplement(resolveData("data/compdisks/SuperGAU.json", exeDir));
+    A.compDisks.loadSupplement(resolveData("data/compdisks/AtariPD.json", exeDir));
+    A.compDisks.loadSupplement(resolveData("data/compdisks/SidecarTridge.json", exeDir));
+    A.compDisks.loadSupplement(resolveData("data/compdisks/FaSTClub.json", exeDir));
+    A.compDisks.loadSupplement(resolveData("data/compdisks/Floppyshop.json", exeDir));
+    A.compDisks.loadSupplement(resolveData("data/compdisks/STFormat.json", exeDir));
+    A.compDisks.loadFingerprints(resolveData("data/compdisks/Fingerprints.tsv", exeDir));
     A.compDisks.loadLgdIndex((std::filesystem::path(A.disksDir) / "LGD" / "index.tsv").string());
+    A.compDisks.loadLegendIndex((std::filesystem::path(A.disksDir) / "atari-legend.tsv").string());
     A.loadDongleTable();   // crée disks/dongles.txt (titres connus) dès le premier lancement
     A.cartsDir  = resolveData("carts", exeDir);   // dossier pour la Cart Library
     A.hdDir     = resolveData("hd", exeDir);      // dossier pour la fenêtre Hard Disks

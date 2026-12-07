@@ -472,6 +472,62 @@ faux. Verdicts titre par titre : `docs/CASE_STUDIES.md` § *Démos Falcon et TT*
 | Time Out | Mystic Bytes, 1998 | Falcon | <http://falcdemos.atari.org/archive/mystic_bytes/1998.time_out/time_out.zip> | `a6fc5aa28ad17fefee5a07a7266b727e1a2b58718363b5b3cead49455c1c05ee` |
 | Terrorise Your Soul | tSCc | Falcon (MMU selon Hatari) | <https://ftp.untergrund.net/users/ltk_tscc/fujiology/FALCON/TSCC/TERRORF.ZIP> | `0bc2e09265df9828196829ca204f178a3264c6fa546daf4a62ee09cdfcbe0c13` |
 
+### Catalogue Demozoo TT et Falcon
+
+Le relevé local du 2026-12-07 contient **79 entrées TT et 1 392 entrées
+Falcon**. Il conserve les identifiants, titres, types et dates tels qu'affichés
+par Demozoo. Une même production peut figurer sur les deux plates-formes.
+Chaque lien affiché par le harnais ouvre la fiche de la production.
+[TT](https://demozoo.org/productions/?platform=58) ·
+[Falcon](https://demozoo.org/productions/?platform=17)
+
+Le catalogue **ST/E** recense **25 008 productions** issues de l'export
+public Demozoo. Il inclut les démos, intros, jeux et utilitaires associés à
+la plate-forme. Le relevé local se régénère avec `tools/import_demozoo.py`
+à partir de `demozoo-export.sql.gz`. [Index ST/E](https://demozoo.org/productions/?platform=9)
+
+```sh
+python3 tools/run_falcon_demos.py --list-demozoo ste --only 'Super Scaler'
+python3 tools/run_falcon_demos.py --list-demozoo tt
+python3 tools/run_falcon_demos.py --list-demozoo falcon --only Beams
+```
+
+**Super Scaler Scrolly Thing**, intro de RetroHQ, est testée sur STE, TOS
+1.62 UK, 1 Mio. Extraire `4KSSST.PRG` de la disquette `4kssst.msa` dans
+`ste/super-scaler` sous le corpus. Le cas `super-scaler` vérifie deux
+captures du défilement. SHA-256 de l'archive
+`bc5d9444208097da24d89e11a923ddc597b4a6b2204d79e703f2d6320152f972`.
+[Fiche Demozoo](https://demozoo.org/productions/400817/) ·
+[Archive](https://files.dhs.nu/party/sillyventure2026/4kssst.zip)
+
+Trois productions trouvées par ce catalogue ont été ajoutées aux tests par
+empreinte. Les archives se décompressent dans le corpus local, à côté des
+autres démos. Les captures fixent le rendu observé dans NeoST.
+
+| Production | Archive et SHA-256 | Dossier et cas |
+|---|---|---|
+| [bRagG 256](https://demozoo.org/productions/9632/), ray | [BRAGG256.ZIP](https://fujiology.org/TT/TSCC/BRAGG256.ZIP), `0d5e32ac679cfe8f66685ff23ea3891a05398b123ad17f0f6e719a124f59c506` | Décompresser dans `tt/bragg`. Cas `bragg`, TOS 3.06 UK, VGA. |
+| [Beams](https://demozoo.org/productions/9631/), The Sirius Cybernetics Corporation | [BEAMS_V01.ZIP](https://fujiology.org/FALCON/TSCC/BEAMS_V01.ZIP), `966aed1c4fe32357d2373734199dd7db1908bbbcd102b5af171f31842d080e24` | Décompresser dans `falcon` pour obtenir `falcon/beams`. Cas `beams-falcon`, TOS 4.04, RGB, 4 Mio. |
+| [Falkenflug](https://demozoo.org/productions/396102/), Mrnother | [falkenflug_030.zip](https://files.scene.org/view/parties/2026/breakout26/wild/falkenflug_030.zip), `fe8a7cfce14f365c04c8f9c1dccf535553004aeedce6f4538d31c9f84a5e3669` | Décompresser dans `falcon/falkenflug`. Cas `falkenflug`, TOS 4.04, RGB, 14 Mio et MC68882. |
+
+```sh
+python3 tools/run_falcon_demos.py --corpus /chemin/du/corpus --only bragg --only beams-falcon --only falkenflug
+```
+
+**Falkenflug.** Sans coprocesseur, l'instruction `$F227 $E07C` de
+`DEMO.TOS` déclenche le gestionnaire de l'exception ligne F de TOS 4.04
+(`$E00FB6`), puis le TOS termine le processus. Le Falcon possède un socket
+optionnel ([B] *Atari Falcon030 Service Guide*, C303062-001, § 2.1.2).
+Avec le MC68882 activé, la démo affiche `RESULT: OK` et `3D: DSP AKTIV`.
+Appuyer sur Espace à `Press a key...` pour poursuivre. La recette vérifie
+des captures du jeu spatial et du plasma. Un rejeu à 60 Hz jusqu'à la
+trame 16750 montre aussi les balles, le ruban, le nœud 3D et les crédits.
+Le signal audio est présent après le départ.
+
+Dans l'interface, choisir Falcon030, TOS 4.04, 14 Mio, RGB et le MC68882
+dans la page Machine. Monter le dossier extrait en lecteur GEMDOS, ouvrir
+`DEMO.TOS` et appuyer sur Espace après l'autotest.
+
 ## Falcon — DSP56001 et Crossbar
 
 Juges réels libres du DSP, jamais versionnés (dossier neuf du scratch à chaque essai).
@@ -489,6 +545,31 @@ basse (INF de la ROM, [C]), et l'INF virtuel de `--auto` aussi : une disquette A
 2026-12-04, 1ee68297, au correctif de la même journée, l'INF virtuel prenait le mode de la
 NVRAM, ce que le TOS ne fait pas.) Hatari : `--harddrive C --disk-a inf.st --sound 48000`, piste son de l'AVI. Le son
 commence vers 26 s chez NeoST, 48 s chez Hatari.
+
+### Fraktal (Mandelbrot)
+
+[Archive Atari-PD FA_009](https://www.atari-pd.de/public-domain/index.php?rubrik=falcon&q=DSP),
+SHA-256 `071f1a8d00a930a531730319b74db28daf1a3b2f0d71d63138320f2d4103bc56`.
+Le dossier `FA_009/FRACTAL` contient `MANDELBR.PRG`, `MANDELBR.LOD` et
+`COL64.PAL`, à garder ensemble. Le README identifie le programme comme PD et
+crédite Andreas Binner et Harald Schönfeld. Il cite NeXT pour le code DSP
+original, adapté au Falcon par Andreas Binner.
+
+Essai NeoST du 2026-12-07 avec TOS 4.04, 4 Mio, RGB et bureau True Color.
+Le mode ST basse affiche une demande de passer en True Color. Le bouton
+Start génère un Mandelbrot 128 × 128 avec une profondeur de 64. Un clic
+dans l'image en mode Fly change le centre. Un clic droit restaure la vue
+initiale. Avec `--dsp-break 0088`, le DSP s'arrête sur le symbole
+`no_break` du LOD à la trame 1967, sur une multiplication de la boucle.
+Ce relevé porte sur NeoST.
+
+```sh
+./build/neost-headless roms/tos404.img --machine falcon --mem 4m --monitor rgb \
+  --no-disk --gemdos /tmp/fraktal --gemdos-ro --auto 'C:\MANDELBR.PRG' \
+  --desk-mode 0004 --mouse-at 1900 'RRRRRRRRRRRRDDDDDD..12' \
+  --mouse-at 2950 'LLLLLLLLLLLLLLLLLLLLLLUUUUUUUU..1' \
+  --mouse-at 3800 '2RRRRRRRRRRRR' --frames 4500 --shot-every 900 /tmp/fraktal-
+```
 
 ## TT et Falcon — systèmes et pilotes réels
 

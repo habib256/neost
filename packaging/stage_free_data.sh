@@ -59,7 +59,11 @@ cp "$SRC/disks/sting_ethernec.st" "$DEST/disks/"
 # la scène dans la ludothèque et la borne (resolveData cherche exeDir/../data). Sa licence
 # l'accompagne, comme l'exige la MIT.
 mkdir -p "$DEST/data/compdisks"
-cp "$SRC/data/compdisks/CompDisks.json" "$SRC/data/compdisks/LICENSE" "$SRC/data/compdisks/README.md" "$DEST/data/compdisks/"
+cp "$SRC/data/compdisks/CompDisks.json" "$SRC/data/compdisks/SuperGAU.json" \
+   "$SRC/data/compdisks/AtariPD.json" "$SRC/data/compdisks/SidecarTridge.json" \
+   "$SRC/data/compdisks/FaSTClub.json" "$SRC/data/compdisks/Floppyshop.json" \
+   "$SRC/data/compdisks/STFormat.json" "$SRC/data/compdisks/Fingerprints.tsv" \
+   "$SRC/data/compdisks/LICENSE" "$SRC/data/compdisks/README.md" "$DEST/data/compdisks/"
 
 # Polices de l'interface (resolveData cherche exeDir/../fonts) : DejaVu Sans et
 # Font Awesome Free, toutes deux librement redistribuables. SANS elles, le GUI
