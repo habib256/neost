@@ -1,50 +1,49 @@
 # Community 139
 
-> 25 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **Rig** (28 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **live** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **psg** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **sched** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **AvTracker** (17 connections) — `src/core/Pacing.hpp`
+- **Av** (6 connections) — `src/core/Pacing.hpp`
+- **L'image : zoom adaptatif et shaders** (5 connections) — `docs/LIBRETRO.md`
+- **Change** (4 connections) — `src/core/Pacing.hpp`
+- **Zoom adaptatif : ce que libretro permet** (4 connections) — `docs/LIBRETRO.md`
+- **.onFrame()** (3 connections) — `src/core/Pacing.hpp`
+- **.same()** (3 connections) — `src/core/Pacing.hpp`
+- **.announced()** (2 connections) — `src/core/Pacing.hpp`
+- **.reset()** (1 connections) — `src/core/Pacing.hpp`
+- **armed_** (1 connections) — `src/core/Pacing.hpp`
+- **frameCycles** (1 connections) — `src/core/Pacing.hpp`
+- **height** (1 connections) — `src/core/Pacing.hpp`
+- **width** (1 connections) — `src/core/Pacing.hpp`
+- **candidate_** (1 connections) — `src/core/Pacing.hpp`
+- **Geometry** (1 connections) — `src/core/Pacing.hpp`
+- **None** (1 connections) — `src/core/Pacing.hpp`
+- **Timing** (1 connections) — `src/core/Pacing.hpp`
+- **kStable** (1 connections) — `src/core/Pacing.hpp`
+- **streak_** (1 connections) — `src/core/Pacing.hpp`
+- **Le reste du métier, à hauteur de POM2** (1 connections) — `docs/LIBRETRO.md`
+- **Shaders : ce qu'un shader slang peut savoir** (1 connections) — `docs/LIBRETRO.md`
 
 ## Relationships
 
-- [Community 46](Community_46.md) (6 shared connections)
-- [Community 82](Community_82.md) (5 shared connections)
-- [Community 135](Community_135.md) (3 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 79](Community_79.md) (6 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
+- [Community 503](Community_503.md) (1 shared connections)
+- [Community 43](Community_43.md) (1 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_raw_track_wrap_logic.cpp`
+- `docs/LIBRETRO.md`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (77%)
-- INFERRED: 11 (23%)
+- EXTRACTED: 26 (76%)
+- INFERRED: 8 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,32 +1,35 @@
 # Community 442
 
-> 9 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **RegionSpan** (10 connections) — `src/core/HeatMapView.hpp`
-- **.operator[]()** (2 connections) — `src/core/HeatMapView.hpp`
-- **base** (1 connections) — `src/core/HeatMapView.hpp`
-- **base2** (1 connections) — `src/core/HeatMapView.hpp`
-- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **data** (1 connections) — `src/core/HeatMapView.hpp`
-- **dataBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **half** (1 connections) — `src/core/HeatMapView.hpp`
-- **window** (1 connections) — `src/core/HeatMapView.hpp`
+- **parseCommandLine()** (9 connections) — `src/gui/AppInit.cpp`
+- **clampAudioLatencyMs()** (3 connections) — `src/gui/AppConfig.hpp`
+- **heatMapScriptCommandValid()** (2 connections) — `src/gui/HeatMapHarness.cpp`
+- **App** (2 connections)
+- **string** (1 connections)
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 141](Community_141.md) (2 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 43](Community_43.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/gui/AppConfig.hpp`
+- `src/gui/AppInit.cpp`
+- `src/gui/HeatMapHarness.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 8 (62%)
+- INFERRED: 5 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

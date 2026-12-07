@@ -1,16 +1,22 @@
 # Community 448
 
-> 18 nodes
+> 24 nodes
 
 ## Key Concepts
 
 - **Bench** (16 connections) — `tests/crossbar_logic.cpp`
+- **.read8()** (6 connections) — `src/core/Crossbar.hpp`
+- **.peek8()** (5 connections) — `src/core/Crossbar.hpp`
 - **Edge** (4 connections) — `tests/crossbar_logic.cpp`
+- **.rdCrossbar()** (4 connections) — `src/core/Bus.hpp`
+- **.regRead()** (4 connections) — `src/core/Crossbar.hpp`
 - **.w8()** (4 connections) — `tests/crossbar_logic.cpp`
 - **.r8()** (4 connections) — `tests/crossbar_logic.cpp`
+- **.liveDate()** (3 connections) — `src/core/Crossbar.hpp`
 - **.setFrame()** (3 connections) — `tests/crossbar_logic.cpp`
 - **.Bench()** (2 connections) — `tests/crossbar_logic.cpp`
 - **.w16()** (2 connections) — `tests/crossbar_logic.cpp`
+- **.run()** (2 connections) — `tests/crossbar_logic.cpp`
 - **.counter()** (2 connections) — `tests/crossbar_logic.cpp`
 - **vector** (1 connections)
 - **armed** (1 connections) — `tests/crossbar_logic.cpp`
@@ -25,20 +31,26 @@
 
 ## Relationships
 
+- [Community 133](Community_133.md) (5 shared connections)
+- [Community 36](Community_36.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 234](Community_234.md) (2 shared connections)
 - [Community 298](Community_298.md) (1 shared connections)
-- [Community 617](Community_617.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 218](Community_218.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
-- [Community 234](Community_234.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
+- `src/core/Bus.hpp`
+- `src/core/Crossbar.hpp`
 - `tests/crossbar_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (88%)
-- INFERRED: 3 (12%)
+- EXTRACTED: 32 (73%)
+- INFERRED: 12 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

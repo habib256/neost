@@ -1,39 +1,43 @@
 # Community 242
 
-> 14 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **EchoClockRig** (13 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **testSccEchoTxClock()** (9 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.receiveSource()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **vector** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **LineTiming** (29 connections) — `src/core/Videl.hpp`
+- **.linePixel()** (3 connections) — `src/core/Videl.hpp`
+- **clk25** (1 connections) — `src/core/Videl.hpp`
+- **cycles** (1 connections) — `src/core/Videl.hpp`
+- **deEnd** (1 connections) — `src/core/Videl.hpp`
+- **deStart** (1 connections) — `src/core/Videl.hpp`
+- **div** (1 connections) — `src/core/Videl.hpp`
+- **flags** (1 connections) — `src/core/Videl.hpp`
+- **hEnd** (1 connections) — `src/core/Videl.hpp`
+- **hStart** (1 connections) — `src/core/Videl.hpp`
+- **pixDen** (1 connections) — `src/core/Videl.hpp`
+- **pixels** (1 connections) — `src/core/Videl.hpp`
+- **pixNum** (1 connections) — `src/core/Videl.hpp`
+- **start** (1 connections) — `src/core/Videl.hpp`
+- **units** (1 connections) — `src/core/Videl.hpp`
+- **visEnd** (1 connections) — `src/core/Videl.hpp`
+- **visStart** (1 connections) — `src/core/Videl.hpp`
 
 ## Relationships
 
-- [Community 212](Community_212.md) (5 shared connections)
-- [Community 359](Community_359.md) (3 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
+- [Community 183](Community_183.md) (7 shared connections)
+- [Community 205](Community_205.md) (2 shared connections)
+- [Community 162](Community_162.md) (2 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_tx_clock_logic.cpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (88%)
-- INFERRED: 3 (12%)
+- EXTRACTED: 28 (93%)
+- INFERRED: 2 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

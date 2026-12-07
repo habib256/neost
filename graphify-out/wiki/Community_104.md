@@ -1,65 +1,61 @@
 # Community 104
 
-> 71 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **Asm** (41 connections) — `tools/make_usatan_test.py`
-- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
-- **make_usatan_test.py** (17 connections) — `tools/make_usatan_test.py`
-- **build_floppy()** (15 connections) — `tools/make_usatan_test.py`
-- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
-- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
-- **make_netusbee_test.py** (11 connections) — `tools/make_netusbee_test.py`
-- **run_netusbee_boot.py** (11 connections) — `tools/run_netusbee_boot.py`
-- **main()** (10 connections) — `tools/check_server_media.py`
-- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
-- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
-- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
-- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
-- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
-- **.w()** (8 connections) — `tools/make_usatan_test.py`
-- **main()** (8 connections) — `tools/run_netusbee_boot.py`
-- **build()** (7 connections) — `tools/make_netusbee_test.py`
-- **build()** (7 connections) — `tools/make_usatan_hd.py`
-- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
-- **.l32()** (6 connections) — `tools/make_usatan_test.py`
-- **Session** (5 connections) — `tools/check_server_media.py`
-- **cartridge()** (5 connections) — `tools/make_mfp_iack_probe.py`
-- **prg()** (5 connections) — `tools/make_mfp_iack_probe.py`
-- **build_prg()** (5 connections) — `tools/make_net_test.py`
-- **write_fs()** (5 connections) — `tools/make_usatan_test.py`
-- *... and 46 more nodes in this community*
+- **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
+- **.synthesizeFrame()** (12 connections) — `src/core/YM2149.hpp`
+- **.doSamples250()** (8 connections) — `src/core/YM2149.hpp`
+- **.ym250Hz()** (7 connections) — `src/core/YM2149.hpp`
+- **.applyRegs()** (6 connections) — `src/core/YM2149.hpp`
+- **.nextResampleWeightedN()** (6 connections) — `src/core/YM2149.hpp`
+- **.renderHost()** (6 connections) — `src/core/YM2149.hpp`
+- **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
+- **.ensureMargin()** (5 connections) — `src/core/YM2149.hpp`
+- **.synthBlock()** (5 connections) — `src/core/YM2149.hpp`
+- **.synthesize()** (5 connections) — `src/core/YM2149.hpp`
+- **.tapRaw()** (5 connections) — `src/core/YM2149.hpp`
+- **.updateFromRegs()** (5 connections) — `src/core/YM2149.hpp`
+- **.dacTable()** (4 connections) — `src/core/YM2149.hpp`
+- **YM2149::envWaves()** (4 connections) — `src/core/YM2149.cpp`
+- **YM2149::tick250()** (4 connections) — `src/core/YM2149.cpp`
+- **.applyPwm250()** (3 connections) — `src/core/YM2149.hpp`
+- **.tick250()** (3 connections) — `src/core/YM2149.hpp`
+- **.dacRaw()** (3 connections) — `src/core/YM2149.hpp`
+- **YM2149::dacTable()** (3 connections) — `src/core/YM2149.cpp`
+- **YM2149::tapApplyRegs()** (3 connections) — `src/core/YM2149.cpp`
+- **.envWaves()** (2 connections) — `src/core/YM2149.hpp`
+- **fixedToSample()** (2 connections) — `src/core/YM2149.cpp`
+- **mergeVoice()** (2 connections) — `src/core/YM2149.cpp`
+- **rndCompute()** (2 connections) — `src/core/YM2149.cpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (20 shared connections)
-- [Community 226](Community_226.md) (10 shared connections)
-- [Community 471](Community_471.md) (9 shared connections)
-- [Community 207](Community_207.md) (6 shared connections)
-- [Community 350](Community_350.md) (6 shared connections)
-- [Community 169](Community_169.md) (5 shared connections)
-- [Community 204](Community_204.md) (5 shared connections)
-- [Community 8](Community_8.md) (4 shared connections)
-- [Community 30](Community_30.md) (3 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 28](Community_28.md) (21 shared connections)
+- [Community 13](Community_13.md) (5 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 248](Community_248.md) (2 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
+- [Community 433](Community_433.md) (1 shared connections)
+- [Community 621](Community_621.md) (1 shared connections)
+- [Community 212](Community_212.md) (1 shared connections)
+- [Community 241](Community_241.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_server_media.py`
-- `tools/make_gemdos_irq_test.py`
-- `tools/make_mfp_iack_probe.py`
-- `tools/make_net_test.py`
-- `tools/make_netusbee_test.py`
-- `tools/make_reloc_probe.py`
-- `tools/make_usatan_hd.py`
-- `tools/make_usatan_test.py`
-- `tools/run_netusbee_boot.py`
+- `CHANGELOG.md`
+- `src/core/YM2149.cpp`
+- `src/core/YM2149.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 210 (95%)
-- INFERRED: 11 (5%)
+- EXTRACTED: 64 (65%)
+- INFERRED: 34 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 298
 
-> 35 nodes
+> 33 nodes
 
 ## Key Concepts
 
@@ -14,7 +14,6 @@
 - **testDspHandshakeFirstWord()** (12 connections) — `tests/crossbar_logic.cpp`
 - **testSsiTightSlot()** (12 connections) — `tests/crossbar_logic.cpp`
 - **testDspHandshakeHeld()** (11 connections) — `tests/crossbar_logic.cpp`
-- **testAdcPsgRecord()** (10 connections) — `tests/crossbar_logic.cpp`
 - **testDspHandshakeLazy()** (10 connections) — `tests/crossbar_logic.cpp`
 - **testSsiEightSlots()** (10 connections) — `tests/crossbar_logic.cpp`
 - **jmp()** (9 connections) — `tests/crossbar_logic.cpp`
@@ -25,26 +24,27 @@
 - **loadCopyProgram()** (8 connections) — `tests/crossbar_logic.cpp`
 - **movepReg()** (8 connections) — `tests/crossbar_logic.cpp`
 - **testRates()** (8 connections) — `tests/crossbar_logic.cpp`
-- **testSerialize()** (7 connections) — `tests/crossbar_logic.cpp`
 - **jclrPp()** (5 connections) — `tests/crossbar_logic.cpp`
 - **checkNear()** (4 connections) — `tests/crossbar_logic.cpp`
 - **testEvenBytes()** (4 connections) — `tests/crossbar_logic.cpp`
-- *... and 10 more nodes in this community*
+- **testRegisters()** (4 connections) — `tests/crossbar_logic.cpp`
+- **testRender()** (4 connections) — `tests/crossbar_logic.cpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 163](Community_163.md) (26 shared connections)
-- [Community 32](Community_32.md) (10 shared connections)
-- [Community 359](Community_359.md) (8 shared connections)
-- [Community 289](Community_289.md) (5 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 46](Community_46.md) (3 shared connections)
-- [Community 234](Community_234.md) (3 shared connections)
+- [Community 163](Community_163.md) (25 shared connections)
+- [Community 212](Community_212.md) (8 shared connections)
+- [Community 32](Community_32.md) (6 shared connections)
+- [Community 359](Community_359.md) (6 shared connections)
+- [Community 289](Community_289.md) (4 shared connections)
+- [Community 549](Community_549.md) (4 shared connections)
+- [Community 248](Community_248.md) (3 shared connections)
 - [Community 293](Community_293.md) (3 shared connections)
 - [Community 77](Community_77.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
+- [Community 357](Community_357.md) (2 shared connections)
+- [Community 234](Community_234.md) (2 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 123 (59%)
-- INFERRED: 87 (41%)
+- EXTRACTED: 121 (61%)
+- INFERRED: 78 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

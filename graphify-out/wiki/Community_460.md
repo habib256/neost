@@ -1,6 +1,6 @@
 # Community 460
 
-> 15 nodes
+> 16 nodes
 
 ## Key Concepts
 
@@ -18,16 +18,20 @@
 - **function** (3 connections)
 - **Scc** (3 connections)
 - **ring_** (3 connections) — `src/net/HayesModem.cpp`
+- **unique_ptr** (2 connections)
 - **ch_** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
 - [Community 264](Community_264.md) (9 shared connections)
-- [Community 354](Community_354.md) (4 shared connections)
-- [Community 212](Community_212.md) (4 shared connections)
 - [Community 56](Community_56.md) (3 shared connections)
+- [Community 354](Community_354.md) (2 shared connections)
+- [Community 81](Community_81.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
 - [Community 174](Community_174.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
@@ -36,8 +40,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 32 (78%)
-- INFERRED: 9 (22%)
+- EXTRACTED: 33 (79%)
+- INFERRED: 9 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

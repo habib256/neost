@@ -1,10 +1,11 @@
 # Community 228
 
-> 16 nodes
+> 17 nodes
 
 ## Key Concepts
 
 - **SdlcRig** (16 connections) — `tests/tt_sdlc_logic.cpp`
+- **.SdlcRig()** (7 connections) — `tests/tt_sdlc_logic.cpp`
 - **.event()** (7 connections) — `tests/tt_sdlc_logic.cpp`
 - **.cmd()** (5 connections) — `tests/tt_sdlc_logic.cpp`
 - **.send()** (5 connections) — `tests/tt_sdlc_logic.cpp`
@@ -23,10 +24,14 @@
 
 ## Relationships
 
-- [Community 212](Community_212.md) (6 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 212](Community_212.md) (5 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
+- [Community 255](Community_255.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
@@ -34,8 +39,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 28 (80%)
-- INFERRED: 7 (20%)
+- EXTRACTED: 28 (70%)
+- INFERRED: 12 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

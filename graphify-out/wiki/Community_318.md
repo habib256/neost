@@ -1,10 +1,10 @@
 # Community 318
 
-> 17 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Options** (17 connections) — `src/core/HeatMapView.hpp`
+- **Options** (18 connections) — `src/core/HeatMapView.hpp`
 - **bottomUp** (1 connections) — `src/core/HeatMapView.hpp`
 - **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
 - **fadeFrames** (1 connections) — `src/core/HeatMapView.hpp`
@@ -18,13 +18,14 @@
 - **showCartIo** (1 connections) — `src/core/HeatMapView.hpp`
 - **showRom** (1 connections) — `src/core/HeatMapView.hpp`
 - **showTtRam** (1 connections) — `src/core/HeatMapView.hpp`
+- **stRamBanks** (1 connections) — `src/core/HeatMapView.hpp`
 - **symbols** (1 connections) — `src/core/HeatMapView.hpp`
 - **trail** (1 connections) — `src/core/HeatMapView.hpp`
 - **video** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 74](Community_74.md) (1 shared connections)
 
 ## Source Files
 
@@ -32,7 +33,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
+- EXTRACTED: 18 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

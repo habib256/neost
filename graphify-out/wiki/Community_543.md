@@ -1,28 +1,27 @@
 # Community 543
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Stats** (7 connections) — `src/net/MidiRing.hpp`
-- **accepted** (1 connections) — `src/net/MidiRing.hpp`
-- **duplicate** (1 connections) — `src/net/MidiRing.hpp`
-- **foreign** (1 connections) — `src/net/MidiRing.hpp`
-- **lost** (1 connections) — `src/net/MidiRing.hpp`
-- **malformed** (1 connections) — `src/net/MidiRing.hpp`
-- **overflow** (1 connections) — `src/net/MidiRing.hpp`
+- **Space** (6 connections) — `src/io/Dsp56001.hpp`
+- **P** (1 connections) — `src/io/Dsp56001.hpp`
+- **X** (1 connections) — `src/io/Dsp56001.hpp`
+- **Y** (1 connections) — `src/io/Dsp56001.hpp`
 
 ## Relationships
 
-- [Community 61](Community_61.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/MidiRing.hpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

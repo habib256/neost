@@ -1,32 +1,30 @@
 # Community 447
 
-> 9 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Rig** (12 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **.bootDue()** (2 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **scheduler** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **Run** (6 connections) — `src/io/Dsp56001.hpp`
+- **Dsp56001::runState()** (2 connections) — `src/io/Dsp56001.cpp`
+- **Normal** (1 connections) — `src/io/Dsp56001.hpp`
+- **Reset** (1 connections) — `src/io/Dsp56001.hpp`
+- **Stop** (1 connections) — `src/io/Dsp56001.hpp`
+- **Wait** (1 connections) — `src/io/Dsp56001.hpp`
 
 ## Relationships
 
-- [Community 46](Community_46.md) (4 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
+- [Community 77](Community_77.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_sci_reset_logic.cpp`
+- `src/io/Dsp56001.cpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

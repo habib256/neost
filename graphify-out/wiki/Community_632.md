@@ -1,6 +1,6 @@
 # Community 632
 
-> 30 nodes
+> 28 nodes
 
 ## Key Concepts
 
@@ -12,8 +12,6 @@
 - **.stepInstruction()** (3 connections) — `src/core/Machine.hpp`
 - **A34 — un seul modèle d'exécution, et les 83 verrous du cœur sont enfin classés (2026-08-28)** (3 connections) — `CHANGELOG.md`
 - **Les bandes de Super Hang-On : UNE trame de transitoire faisait sauter le cadre pendant 0,6 s (2026-09-02)** (2 connections) — `CHANGELOG.md`
-- **Cubase Lite « figé » au chargement d'un morceau : le câble MIDI de bouclage (2026-08-21)** (2 connections) — `docs/CASE_STUDIES.md`
-- **Fuzion CD Menus 77, 78, 84 : la priorité fixe du MFP suffit (2026-11-10)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Punish Your Machine : ST Connexion sauve le MFP par impulsions de Timer A (2026-12-05)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Switchblade : une VBL du TOS acquitte le READ TRACK du chargeur (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Systematic Error : le masque Microwire écrit en plein décalage (2026-11-11)** (2 connections) — `docs/CASE_STUDIES.md`
@@ -29,22 +27,24 @@
 - **Lemmings : aligner le menu sur son entrée effective (2026-11-04)** (1 connections) — `docs/CASE_STUDIES.md`
 - **Lethal Xcess STE : la bordure haute calibrée sur la gigue du MFP (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
 - **Magic Pockets STX sur STE : retour à gauche sensible à l’alignement (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
-- *... and 5 more nodes in this community*
+- **Obnoxious : la démo programme son Timer D sans l'arrêter (2026-12-05, lot fin)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Premiers parcours souris : Bubble Ghost et Lemmings (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (4 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
 - [Community 37](Community_37.md) (2 shared connections)
-- [Community 161](Community_161.md) (2 shared connections)
 - [Community 79](Community_79.md) (2 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
 - [Community 130](Community_130.md) (2 shared connections)
 - [Community 9](Community_9.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
 - [Community 44](Community_44.md) (2 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 - [Community 226](Community_226.md) (1 shared connections)
-- [Community 254](Community_254.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 154](Community_154.md) (1 shared connections)
+- [Community 160](Community_160.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 31 (47%)
-- INFERRED: 35 (53%)
+- EXTRACTED: 31 (48%)
+- INFERRED: 33 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

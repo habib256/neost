@@ -4,31 +4,34 @@
 
 ## Key Concepts
 
-- **Reader** (13 connections) — `src/io/CompDisks.cpp`
-- **.skipValue()** (6 connections) — `src/io/CompDisks.cpp`
-- **.eat()** (5 connections) — `src/io/CompDisks.cpp`
-- **.str()** (5 connections) — `src/io/CompDisks.cpp`
-- **.peek()** (4 connections) — `src/io/CompDisks.cpp`
-- **.ws()** (4 connections) — `src/io/CompDisks.cpp`
-- **.utf8()** (3 connections) — `src/io/CompDisks.cpp`
-- **.Reader()** (2 connections) — `src/io/CompDisks.cpp`
-- **.fail()** (2 connections) — `src/io/CompDisks.cpp`
-- **.hex4()** (2 connections) — `src/io/CompDisks.cpp`
-- **size_t** (1 connections)
-- **i_** (1 connections) — `src/io/CompDisks.cpp`
+- **Rig** (12 connections) — `tests/midi_irq_timing_logic.cpp`
+- **.due()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
+- **.run()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
+- **Mfp** (1 connections)
+- **MidiAcia** (1 connections)
+- **Scheduler** (1 connections)
+- **Source** (1 connections)
+- **live** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **mfp** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **midi** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **scheduler** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **sourceAvailable** (1 connections) — `tests/midi_irq_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 115](Community_115.md) (10 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.cpp`
+- `tests/midi_irq_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (81%)
+- INFERRED: 3 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

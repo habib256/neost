@@ -1,41 +1,47 @@
 # Community 150
 
-> 17 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **File** (20 connections) — `src/io/GemdosContent.hpp`
-- **deque** (1 connections)
-- **vector** (1 connections)
-- **unordered_set** (1 connections)
-- **File** (1 connections)
-- **anyDirty** (1 connections) — `src/io/GemdosContent.hpp`
-- **blocks** (1 connections) — `src/io/GemdosContent.hpp`
-- **dirty** (1 connections) — `src/io/GemdosContent.hpp`
-- **known** (1 connections) — `src/io/GemdosContent.hpp`
-- **last** (1 connections) — `src/io/GemdosContent.hpp`
-- **meta** (1 connections) — `src/io/GemdosContent.hpp`
-- **noticed** (1 connections) — `src/io/GemdosContent.hpp`
-- **order** (1 connections) — `src/io/GemdosContent.hpp`
-- **seen** (1 connections) — `src/io/GemdosContent.hpp`
-- **size** (1 connections) — `src/io/GemdosContent.hpp`
-- **sum** (1 connections) — `src/io/GemdosContent.hpp`
-- **used** (1 connections) — `src/io/GemdosContent.hpp`
+- **Rig** (23 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **live** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Relationships
 
-- [Community 287](Community_287.md) (2 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
+- [Community 82](Community_82.md) (5 shared connections)
+- [Community 327](Community_327.md) (3 shared connections)
 - [Community 359](Community_359.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
+- `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 30 (79%)
+- INFERRED: 8 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

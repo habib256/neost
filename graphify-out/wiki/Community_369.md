@@ -1,67 +1,47 @@
 # Community 369
 
-> 45 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
 - **DEV.md — Guide développeur NeoST** (14 connections) — `DEV.md`
-- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
-- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
-- **.ttVideoMode()** (9 connections) — `src/core/Bus.hpp`
-- **.mmioSlotFor()** (8 connections) — `src/core/Bus.hpp`
 - **Architecture** (8 connections) — `DEV.md`
-- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
-- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
-- **.write()** (7 connections) — `src/io/TtScsi.hpp`
-- **Référence d’implémentation : composant NeoST ↔ Hatari** (7 connections) — `DEV.md`
-- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
-- **.steVpaVoidWait()** (6 connections) — `src/core/Bus.hpp`
-- **.read()** (6 connections) — `src/io/TtScsi.hpp`
-- **persistableConfig()** (6 connections) — `src/gui/AppConfig.cpp`
-- **.syncTtPaletteToSt()** (5 connections) — `src/core/Bus.hpp`
-- **.wrShifter()** (5 connections) — `src/core/Bus.hpp`
-- **Bus::mmioTableSize()** (5 connections) — `src/core/Bus.cpp`
-- **A31 — le dispatch MMIO devient une table, et sa cohérence est PROUVÉE (2026-08-28)** (5 connections) — `CHANGELOG.md`
-- **.mbit()** (4 connections) — `src/core/Bus.hpp`
-- **.mmioChipAt()** (4 connections) — `src/core/Bus.hpp`
-- **size_t** (4 connections)
-- **Bus** (4 connections)
-- **Disque dur GEMDOS (`GemdosHd`)** (4 connections) — `DEV.md`
-- *... and 20 more nodes in this community*
+- **Framing** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **Active** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Adaptive** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Crop240** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Crop270** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Full** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Ajouter / modifier un composant** (1 connections) — `DEV.md`
+- **Bisect** (1 connections) — `DEV.md`
+- **Builds spécialisés** (1 connections) — `DEV.md`
+- **Chaîne d'interruption (subtile)** (1 connections) — `DEV.md`
+- **Pièges matériels (vérifiés en debug)** (1 connections) — `DEV.md`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (16 shared connections)
-- [Community 359](Community_359.md) (12 shared connections)
-- [Community 402](Community_402.md) (9 shared connections)
-- [Community 44](Community_44.md) (4 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 161](Community_161.md) (3 shared connections)
-- [Community 5](Community_5.md) (3 shared connections)
-- [Community 172](Community_172.md) (3 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
-- [Community 357](Community_357.md) (3 shared connections)
-- [Community 124](Community_124.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 313](Community_313.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 180](Community_180.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 396](Community_396.md) (1 shared connections)
+- [Community 632](Community_632.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 137](Community_137.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `DEV.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
-- `src/core/MmuGlue.hpp`
-- `src/gui/AppConfig.cpp`
-- `src/io/TtRtc.hpp`
-- `src/io/TtScsi.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 80 (52%)
-- INFERRED: 73 (48%)
+- EXTRACTED: 20 (74%)
+- INFERRED: 7 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

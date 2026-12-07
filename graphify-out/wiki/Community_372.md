@@ -1,36 +1,36 @@
 # Community 372
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **FirstResetRig** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **testSccFirstErrorReset()** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.command()** (5 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.FirstResetRig()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **main()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **Scc** (1 connections)
-- **channel** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **scc** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **After** (9 connections) — `src/io/Fpu.hpp`
+- **.read8()** (7 connections) — `src/io/Fpu.hpp`
+- **.armOut()** (6 connections) — `src/io/Fpu.hpp`
+- **.rdFpu()** (3 connections) — `src/core/Bus.hpp`
+- **CtrlIn** (1 connections) — `src/io/Fpu.hpp`
+- **GenOp** (1 connections) — `src/io/Fpu.hpp`
+- **MovemIn** (1 connections) — `src/io/Fpu.hpp`
+- **MoveOutDone** (1 connections) — `src/io/Fpu.hpp`
+- **None** (1 connections) — `src/io/Fpu.hpp`
+- **RestoreIn** (1 connections) — `src/io/Fpu.hpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (3 shared connections)
-- [Community 212](Community_212.md) (3 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
+- [Community 158](Community_158.md) (5 shared connections)
+- [Community 180](Community_180.md) (3 shared connections)
+- [Community 296](Community_296.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/scc_first_error_reset_logic.cpp`
+- `src/core/Bus.hpp`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (84%)
-- INFERRED: 4 (16%)
+- EXTRACTED: 15 (68%)
+- INFERRED: 7 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

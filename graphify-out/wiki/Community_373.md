@@ -1,37 +1,34 @@
 # Community 373
 
-> 12 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Reader::SevenZip** (16 connections) — `src/util/Archive.cpp`
-- **.SevenZip()** (2 connections) — `src/util/Archive.cpp`
-- **.~SevenZip()** (2 connections) — `src/util/Archive.cpp`
-- **CSzArEx** (1 connections)
-- **UInt32** (1 connections)
-- **blockIndex** (1 connections) — `src/util/Archive.cpp`
-- **db** (1 connections) — `src/util/Archive.cpp`
-- **look** (1 connections) — `src/util/Archive.cpp`
-- **lookBuf** (1 connections) — `src/util/Archive.cpp`
-- **mem** (1 connections) — `src/util/Archive.cpp`
-- **outBuffer** (1 connections) — `src/util/Archive.cpp`
-- **outBufferSize** (1 connections) — `src/util/Archive.cpp`
+- **Rig** (10 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **.run()** (3 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **scheduler** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 376](Community_376.md) (3 shared connections)
-- [Community 285](Community_285.md) (2 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
-- [Community 538](Community_538.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Archive.cpp`
+- `tests/ikbd_irq_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (89%)
-- INFERRED: 2 (11%)
+- EXTRACTED: 10 (83%)
+- INFERRED: 2 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

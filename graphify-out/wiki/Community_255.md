@@ -4,40 +4,42 @@
 
 ## Key Concepts
 
-- **mainLoopBody()** (6 connections) — `src/web/main_web.cpp`
-- **produceAudioFrame()** (6 connections) — `src/web/main_web.cpp`
-- **neost_touch_tap()** (5 connections) — `src/web/main_web.cpp`
-- **neost_web_parked_frame()** (5 connections) — `src/web/main_web.cpp`
-- **runDueFrames()** (5 connections) — `src/web/main_web.cpp`
-- **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
-- **touchLeft()** (5 connections) — `src/web/main_web.cpp`
-- **touchRight()** (5 connections) — `src/web/main_web.cpp`
-- **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
-- **neost_touch_buttons()** (4 connections) — `src/web/main_web.cpp`
-- **neost_touch_mouse()** (4 connections) — `src/web/main_web.cpp`
-- **neost_web_tick()** (4 connections) — `src/web/main_web.cpp`
-- **neost_web_park_due()** (3 connections) — `src/web/main_web.cpp`
-- **pollHostInput()** (3 connections) — `src/web/main_web.cpp`
-- **mainLoop()** (2 connections) — `src/web/main_web.cpp`
+- **TtLan** (14 connections) — `src/headless/TtLan.hpp`
+- **.open()** (6 connections) — `src/headless/TtLan.hpp`
+- **.send()** (5 connections) — `src/headless/TtLan.hpp`
+- **.setSdlcSink()** (4 connections) — `src/io/Scc.hpp`
+- **TtLan::poll()** (4 connections) — `src/headless/TtLan.cpp`
+- **Scc** (3 connections) — `src/headless/TtLan.hpp`
+- **YM2149** (3 connections) — `src/headless/TtLan.hpp`
+- **.lanSelected()** (3 connections) — `src/headless/TtLan.hpp`
+- **.TtLan()** (3 connections) — `src/headless/TtLan.hpp`
+- **endpoint()** (3 connections) — `src/headless/TtLan.cpp`
+- **.poll()** (1 connections) — `src/headless/TtLan.hpp`
+- **.operator=()** (1 connections) — `src/headless/TtLan.hpp`
+- **vector** (1 connections)
+- **sockaddr_in** (1 connections)
+- **socket_** (1 connections) — `src/headless/TtLan.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (21 shared connections)
-- [Community 428](Community_428.md) (2 shared connections)
-- [Community 495](Community_495.md) (1 shared connections)
-- [Community 190](Community_190.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 291](Community_291.md) (5 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 81](Community_81.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `src/headless/TtLan.cpp`
+- `src/headless/TtLan.hpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (91%)
-- INFERRED: 4 (9%)
+- EXTRACTED: 27 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

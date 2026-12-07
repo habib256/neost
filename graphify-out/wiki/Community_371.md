@@ -1,6 +1,6 @@
 # Community 371
 
-> 32 nodes
+> 35 nodes
 
 ## Key Concepts
 
@@ -11,10 +11,13 @@
 - **glowImage()** (6 connections) — `src/core/HeatMapView.cpp`
 - **glowColor()** (5 connections) — `src/core/HeatMapView.cpp`
 - **kindColor()** (4 connections) — `src/core/HeatMapView.cpp`
+- **lumaRun()** (4 connections) — `src/core/HeatMapView.cpp`
 - **.Palette()** (3 connections) — `src/core/HeatMapView.cpp`
 - **glowBounds()** (3 connections) — `src/core/HeatMapView.cpp`
 - **palette()** (3 connections) — `src/core/HeatMapView.cpp`
+- **wordLuma()** (3 connections) — `src/core/HeatMapView.cpp`
 - **.pack()** (2 connections) — `src/core/HeatMapView.cpp`
+- **size_t** (2 connections)
 - **Rgb** (1 connections)
 - **cells** (1 connections) — `src/core/HeatMapView.hpp`
 - **column** (1 connections) — `src/core/HeatMapView.hpp`
@@ -26,19 +29,15 @@
 - **px** (1 connections) — `src/core/HeatMapView.hpp`
 - **w** (1 connections) — `src/core/HeatMapView.hpp`
 - **x0** (1 connections) — `src/core/HeatMapView.hpp`
-- **x1** (1 connections) — `src/core/HeatMapView.hpp`
-- **y0** (1 connections) — `src/core/HeatMapView.hpp`
-- **y1** (1 connections) — `src/core/HeatMapView.hpp`
-- *... and 7 more nodes in this community*
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 114](Community_114.md) (12 shared connections)
-- [Community 141](Community_141.md) (6 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 74](Community_74.md) (1 shared connections)
+- [Community 114](Community_114.md) (14 shared connections)
+- [Community 141](Community_141.md) (7 shared connections)
+- [Community 74](Community_74.md) (3 shared connections)
 - [Community 222](Community_222.md) (1 shared connections)
-- [Community 236](Community_236.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 51 (89%)
-- INFERRED: 6 (11%)
+- EXTRACTED: 57 (90%)
+- INFERRED: 6 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

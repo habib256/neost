@@ -1,78 +1,78 @@
 # Community 212
 
-> 229 nodes
+> 243 nodes
 
 ## Key Concepts
 
-- **Scc** (109 connections) — `src/io/Scc.hpp`
-- **Scc.cpp** (68 connections) — `src/io/Scc.cpp`
+- **main()** (239 connections) — `tests/selftest_logic.cpp`
+- **.saver()** (128 connections) — `src/core/StateArchive.hpp`
+- **.loader()** (127 connections) — `src/core/StateArchive.hpp`
+- **.write8()** (47 connections) — `src/core/Bus.hpp`
 - **.read8()** (43 connections) — `src/io/Scc.hpp`
 - **.write8()** (39 connections) — `src/io/Scc.hpp`
-- **.writeControl()** (33 connections) — `src/io/Scc.hpp`
-- **.onSerialEvent()** (28 connections) — `src/io/Scc.hpp`
-- **.updateSerial()** (22 connections) — `src/io/Scc.hpp`
+- **.read8()** (38 connections) — `src/core/Bus.hpp`
+- **.ok()** (32 connections) — `src/core/StateArchive.hpp`
+- **.read16()** (27 connections) — `src/core/Bus.hpp`
+- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
+- **testFalconNvram()** (19 connections) — `tests/falcon_nvram_logic.cpp`
 - **testSccSerial()** (19 connections) — `tests/scc_serial_logic.cpp`
-- **.receiveByte()** (18 connections) — `src/io/Scc.hpp`
-- **.updateRR0()** (18 connections) — `src/io/Scc.hpp`
-- **.queueSdlcFrame()** (17 connections) — `src/io/Scc.hpp`
+- **.setDateTime()** (18 connections) — `src/io/Rtc.hpp`
+- **testFalconScsi()** (18 connections) — `tests/falcon_scsi_logic.cpp`
+- **testCartridgeKey()** (18 connections) — `tests/selftest_logic.cpp`
 - **testSccAutoEcho()** (17 connections) — `tests/scc_auto_echo_logic.cpp`
-- **.onBrgEvent()** (15 connections) — `src/io/Scc.hpp`
-- **.setLoopback()** (15 connections) — `src/io/Scc.hpp`
+- **testHostileStates()** (15 connections) — `tests/dsp56001_logic.cpp`
 - **testSccRxParity()** (15 connections) — `tests/scc_rx_parity_logic.cpp`
-- **.processTX()** (14 connections) — `src/io/Scc.hpp`
+- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
 - **testSccExtStatus()** (14 connections) — `tests/scc_ext_status_logic.cpp`
+- **EchoClockRig** (13 connections) — `tests/scc_echo_tx_clock_logic.cpp`
 - **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
 - **.serialize()** (13 connections) — `src/io/Scc.hpp`
-- **ErrorIrqRig** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.sdlcMode()** (12 connections) — `src/io/Scc.hpp`
-- **.updateBrg()** (12 connections) — `src/io/Scc.hpp`
-- **.updateIRQ()** (12 connections) — `src/io/Scc.hpp`
-- *... and 204 more nodes in this community*
+- **testMmioFidelity()** (13 connections) — `tests/mmio_fidelity_logic.cpp`
+- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
+- *... and 218 more nodes in this community*
 
 ## Relationships
 
-- [Community 46](Community_46.md) (46 shared connections)
-- [Community 359](Community_359.md) (38 shared connections)
-- [Community 6](Community_6.md) (21 shared connections)
-- [Community 44](Community_44.md) (17 shared connections)
-- [Community 292](Community_292.md) (6 shared connections)
-- [Community 228](Community_228.md) (6 shared connections)
-- [Community 174](Community_174.md) (5 shared connections)
-- [Community 242](Community_242.md) (5 shared connections)
-- [Community 291](Community_291.md) (4 shared connections)
-- [Community 460](Community_460.md) (4 shared connections)
-- [Community 399](Community_399.md) (4 shared connections)
-- [Community 319](Community_319.md) (4 shared connections)
+- [Community 248](Community_248.md) (123 shared connections)
+- [Community 327](Community_327.md) (98 shared connections)
+- [Community 44](Community_44.md) (72 shared connections)
+- [Community 359](Community_359.md) (67 shared connections)
+- [Community 292](Community_292.md) (39 shared connections)
+- [Community 14](Community_14.md) (35 shared connections)
+- [Community 10](Community_10.md) (30 shared connections)
+- [Community 230](Community_230.md) (29 shared connections)
+- [Community 52](Community_52.md) (23 shared connections)
+- [Community 163](Community_163.md) (21 shared connections)
+- [Community 587](Community_587.md) (18 shared connections)
+- [Community 18](Community_18.md) (16 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/MAME_DIVERGENCES.md`
-- `src/io/Scc.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/core/StateArchive.hpp`
+- `src/core/YM2149.hpp`
+- `src/headless/main_headless.cpp`
+- `src/io/Isp1160.hpp`
+- `src/io/Rtc.hpp`
 - `src/io/Scc.hpp`
-- `tests/scc_auto_echo_logic.cpp`
-- `tests/scc_break_status_logic.cpp`
-- `tests/scc_echo_brg_config_logic.cpp`
-- `tests/scc_echo_brg_control_logic.cpp`
-- `tests/scc_echo_tx_clock_logic.cpp`
-- `tests/scc_eom_reset_logic.cpp`
-- `tests/scc_ext_status_logic.cpp`
-- `tests/scc_extended_read_logic.cpp`
-- `tests/scc_rx_error_irq_logic.cpp`
-- `tests/scc_rx_error_mode_logic.cpp`
-- `tests/scc_rx_parity_logic.cpp`
-- `tests/scc_rx_stop_logic.cpp`
-- `tests/scc_serial_logic.cpp`
-- `tests/scc_status_modes_logic.cpp`
-- `tests/scc_sync_logic.cpp`
+- `tests/acia_odd_byte_logic.cpp`
+- `tests/acsi_write_destination_logic.cpp`
+- `tests/blitter_reset_instruction_logic.cpp`
+- `tests/bus_mmio_mirror_logic.cpp`
+- `tests/cdrom_logic.cpp`
+- `tests/crossbar_logic.cpp`
+- `tests/dmasound_microwire_byte_logic.cpp`
+- `tests/dmasound_microwire_timing_logic.cpp`
+- `tests/dmasound_mmio_state_logic.cpp`
+- `tests/dmasound_state_bounds_logic.cpp`
+- `tests/dsp56001_logic.cpp`
+- `tests/falcon_ide_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 423 (53%)
-- INFERRED: 374 (47%)
+- EXTRACTED: 745 (52%)
+- INFERRED: 677 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

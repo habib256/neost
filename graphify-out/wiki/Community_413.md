@@ -1,27 +1,18 @@
 # Community 413
 
-> 26 nodes
+> 20 nodes
 
 ## Key Concepts
 
 - **state_lost_logic.cpp** (18 connections) — `tests/state_lost_logic.cpp`
-- **hog_rig.hpp** (14 connections) — `tests/hog_rig.hpp`
-- **follow()** (8 connections) — `tests/hog_rig.hpp`
-- **unpark()** (7 connections) — `tests/hog_rig.hpp`
 - **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
-- **park()** (6 connections) — `tests/hog_rig.hpp`
-- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
-- **bare()** (5 connections) — `tests/hog_rig.hpp`
-- **boot()** (5 connections) — `tests/hog_rig.hpp`
-- **Machine** (5 connections)
+- **How** (5 connections) — `tests/state_lost_logic.cpp`
 - **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
 - **LogCapture** (3 connections) — `tests/state_lost_logic.cpp`
-- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
-- **resign()** (3 connections) — `tests/hog_rig.hpp`
-- **vector** (3 connections)
 - **.floppy()** (2 connections) — `tests/state_lost_logic.cpp`
-- **unique_ptr** (2 connections)
+- **logged()** (2 connections) — `tests/state_lost_logic.cpp`
 - **string** (2 connections)
+- **new** (2 connections)
 - **.LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
 - **.~LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
 - **.Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
@@ -29,29 +20,28 @@
 - **capture()** (1 connections) — `tests/state_lost_logic.cpp`
 - **vector** (1 connections)
 - **path** (1 connections)
-- *... and 1 more nodes in this community*
+- **Eat** (1 connections) — `tests/state_lost_logic.cpp`
+- **Fail** (1 connections) — `tests/state_lost_logic.cpp`
+- **Throw** (1 connections) — `tests/state_lost_logic.cpp`
+- **dir** (1 connections) — `tests/state_lost_logic.cpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (9 shared connections)
-- [Community 230](Community_230.md) (7 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 671](Community_671.md) (1 shared connections)
+- [Community 292](Community_292.md) (8 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/hog_rig.hpp`
 - `tests/state_lost_logic.cpp`
-- `tests/state_refusal_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 56 (79%)
-- INFERRED: 15 (21%)
+- EXTRACTED: 35 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

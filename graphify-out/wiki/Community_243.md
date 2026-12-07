@@ -1,44 +1,43 @@
 # Community 243
 
-> 19 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **ScreenGeometry** (11 connections) — `src/core/HeatMapView.hpp`
-- **ScreenSpot** (9 connections) — `src/core/HeatMapView.hpp`
-- **screenCells()** (5 connections) — `src/core/HeatMapView.cpp`
-- **CellSpan** (4 connections) — `src/core/HeatMapView.hpp`
-- **spotCell()** (3 connections) — `src/core/HeatMapView.cpp`
-- **end** (1 connections) — `src/core/HeatMapView.hpp`
-- **first** (1 connections) — `src/core/HeatMapView.hpp`
-- **base** (1 connections) — `src/core/HeatMapView.hpp`
-- **fetchBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **lines** (1 connections) — `src/core/HeatMapView.hpp`
-- **planes** (1 connections) — `src/core/HeatMapView.hpp`
-- **shiftPx** (1 connections) — `src/core/HeatMapView.hpp`
-- **strideBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **block** (1 connections) — `src/core/HeatMapView.hpp`
-- **line** (1 connections) — `src/core/HeatMapView.hpp`
-- **plane** (1 connections) — `src/core/HeatMapView.hpp`
-- **shown** (1 connections) — `src/core/HeatMapView.hpp`
-- **skipped** (1 connections) — `src/core/HeatMapView.hpp`
-- **x0** (1 connections) — `src/core/HeatMapView.hpp`
+- **Scope** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **Precision** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.setPrecision()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.precision()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.serialize()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.serialize()** (2 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **.Scope()** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.operator=()** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **restoreFlags** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **savedFlags** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **savedLimits** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **savedMode** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **savedPrecision** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **DOUBLE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **EXTENDED** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **SINGLE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 
 ## Relationships
 
-- [Community 141](Community_141.md) (4 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 114](Community_114.md) (3 shared connections)
+- [Community 63](Community_63.md) (7 shared connections)
+- [Community 64](Community_64.md) (5 shared connections)
+- [Community 136](Community_136.md) (3 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `extern/moira/Moira/FPU/FPU.h`
+- `extern/moira/Moira/FPU/FpuEnv.h`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (89%)
-- INFERRED: 3 (11%)
+- EXTRACTED: 26 (81%)
+- INFERRED: 6 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

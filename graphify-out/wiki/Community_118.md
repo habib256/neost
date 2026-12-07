@@ -1,63 +1,54 @@
 # Community 118
 
-> 30 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **string** (29 connections)
-- **.atariNames()** (10 connections) — `src/io/GemdosHd.hpp`
-- **determineMaxPartitions()** (9 connections) — `src/io/GemdosHd.cpp`
-- **.matchHostDirEntry()** (8 connections) — `src/io/GemdosHd.hpp`
-- **.addPathComponent()** (7 connections) — `src/io/GemdosHd.hpp`
-- **stat** (7 connections) — `src/libretro/libretro.h`
-- **.setExtraAttr()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.extraAttrOf()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.fileName2HardDriveID()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.findDriveNumber()** (5 connections) — `src/io/GemdosHd.hpp`
-- **dirExists()** (5 connections) — `src/io/GemdosHd.cpp`
-- **hostDriveFolderExists()** (5 connections) — `src/io/GemdosHd.cpp`
-- **.renameHostEntry()** (4 connections) — `src/io/GemdosHd.hpp`
-- **convertAttribute()** (4 connections) — `src/io/GemdosHd.cpp`
-- **hostFileReadOnly()** (4 connections) — `src/io/GemdosHd.cpp`
-- **closedir** (4 connections) — `src/libretro/libretro.h`
-- **opendir** (4 connections) — `src/libretro/libretro.h`
-- **readdir** (4 connections) — `src/libretro/libretro.h`
-- **.addRemainingPath()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.isDriveEmulated()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.markDeleted()** (3 connections) — `src/io/GemdosHd.hpp`
-- **clip_to_83()** (3 connections) — `src/io/GemdosHd.cpp`
-- **host2atari()** (3 connections) — `src/io/GemdosHd.cpp`
-- **hostAttrRead()** (3 connections) — `src/io/GemdosHd.cpp`
-- **access** (3 connections) — `src/io/Ncr5380.hpp`
-- *... and 5 more nodes in this community*
+- **cpu_swap_gate.py** (29 connections) — `tools/cpu_swap_gate.py`
+- **main()** (11 connections) — `tools/cpu_swap_gate.py`
+- **Scenario** (7 connections) — `tools/cpu_swap_gate.py`
+- **scenarios()** (7 connections) — `tools/cpu_swap_gate.py`
+- **megaste_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
+- **replay_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
+- **collection_scenarios()** (5 connections) — `tools/cpu_swap_gate.py`
+- **run()** (5 connections) — `tools/cpu_swap_gate.py`
+- **assemble_at_speed()** (4 connections) — `tools/cpu_swap_gate.py`
+- **etalon_scenarios()** (4 connections) — `tools/cpu_swap_gate.py`
+- **build()** (4 connections) — `tools/cpu_swap_gate.py`
+- **build()** (4 connections) — `tools/cpu_swap_gate.py`
+- **__init__()** (3 connections) — `tools/cpu_swap_gate.py`
+- **compare()** (3 connections) — `tools/cpu_swap_gate.py`
+- **self_blit()** (3 connections) — `tools/cpu_swap_gate.py`
+- **suite_of()** (2 connections) — `tools/cpu_swap_gate.py`
+- **build()** (1 connections) — `tools/cpu_swap_gate.py`
+- **diag()** (1 connections) — `tools/cpu_swap_gate.py`
+- **build()** (1 connections) — `tools/cpu_swap_gate.py`
+- **Assemble une sonde pour le Mega STE : `move.b #$40,$FF8E0D` (SCU : MFP…** (1 connections) — `tools/cpu_swap_gate.py`
+- **Le blitter écrit sa RAM de demi-teinte ($FF8A00), le CPU la relit, puis le…** (1 connections) — `tools/cpu_swap_gate.py`
+- **(id, statut, empreintes). Statut : 'ok', ou 'skip: …', ou 'error: …'.** (1 connections) — `tools/cpu_swap_gate.py`
+- **None si accord ; sinon la description de la première divergence.** (1 connections) — `tools/cpu_swap_gate.py`
+- **dataclasses** (1 connections)
+- **typing** (1 connections)
 
 ## Relationships
 
-- [Community 128](Community_128.md) (24 shared connections)
-- [Community 17](Community_17.md) (12 shared connections)
-- [Community 466](Community_466.md) (6 shared connections)
-- [Community 211](Community_211.md) (4 shared connections)
-- [Community 360](Community_360.md) (3 shared connections)
-- [Community 275](Community_275.md) (2 shared connections)
-- [Community 42](Community_42.md) (2 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
-- [Community 287](Community_287.md) (1 shared connections)
+- [Community 471](Community_471.md) (7 shared connections)
+- [Community 226](Community_226.md) (4 shared connections)
+- [Community 8](Community_8.md) (4 shared connections)
+- [Community 169](Community_169.md) (3 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 207](Community_207.md) (2 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
-- `src/io/Ncr5380.hpp`
-- `src/libretro/libretro.h`
+- `tools/cpu_swap_gate.py`
 
 ## Audit Trail
 
-- EXTRACTED: 79 (73%)
-- INFERRED: 29 (27%)
+- EXTRACTED: 58 (85%)
+- INFERRED: 10 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

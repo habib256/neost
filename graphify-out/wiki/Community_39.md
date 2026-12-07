@@ -1,56 +1,62 @@
 # Community 39
 
-> 50 nodes
+> 51 nodes
 
 ## Key Concepts
 
-- **run_cdrom.py** (31 connections) — `tools/run_cdrom.py`
-- **main()** (15 connections) — `tools/run_cdrom.py`
-- **scsi_cart()** (15 connections) — `tools/run_cdrom.py`
-- **iso_image()** (14 connections) — `tools/run_cdrom.py`
-- **case_falcon_cd_audio_in()** (12 connections) — `tools/run_libretro.py`
-- **atapi_cart()** (10 connections) — `tools/run_cdrom.py`
-- **Cart** (9 connections) — `tools/run_cdrom.py`
-- **.copy()** (8 connections) — `tools/run_cdrom.py`
-- **audio_track()** (7 connections) — `tools/run_cdrom.py`
-- **.lea()** (7 connections) — `tools/run_cdrom.py`
-- **audio_body()** (6 connections) — `tools/run_cdrom.py`
-- **iso_walk()** (6 connections) — `tools/run_cdrom.py`
-- **judge()** (6 connections) — `tools/run_cdrom.py`
-- **judge_audio()** (6 connections) — `tools/run_cdrom.py`
-- **.mark()** (5 connections) — `tools/run_cdrom.py`
-- **default_body()** (5 connections) — `tools/run_cdrom.py`
-- **judge_sound()** (5 connections) — `tools/run_cdrom.py`
-- **read_wav()** (5 connections) — `tools/run_cdrom.py`
-- **audio_commands()** (4 connections) — `tools/run_cdrom.py`
-- **both16()** (4 connections) — `tools/run_cdrom.py`
-- **both32()** (4 connections) — `tools/run_cdrom.py`
-- **.data()** (4 connections) — `tools/run_cdrom.py`
-- **dir_record()** (4 connections) — `tools/run_cdrom.py`
-- **commands()** (3 connections) — `tools/run_cdrom.py`
-- **body()** (3 connections) — `tools/run_cdrom.py`
-- *... and 25 more nodes in this community*
+- **.loadImage()** (33 connections) — `src/io/Fdc.hpp`
+- **.restoreMediaPair()** (18 connections) — `src/io/Fdc.hpp`
+- **.writeBack()** (14 connections) — `src/io/Fdc.hpp`
+- **string** (12 connections)
+- **vector** (12 connections)
+- **.present()** (11 connections) — `src/io/Fdc.hpp`
+- **.eject()** (10 connections) — `src/io/Fdc.hpp`
+- **.recreateMediaFile()** (10 connections) — `src/io/Fdc.hpp`
+- **.sameHostFile()** (10 connections) — `src/io/Fdc.hpp`
+- **.touchMedia()** (10 connections) — `src/io/Fdc.hpp`
+- **dmaAddressMask()** (10 connections) — `src/io/Fdc.cpp`
+- **Fdc::mediaSelfTest()** (9 connections) — `src/io/Fdc.cpp`
+- **.copyMedia()** (8 connections) — `src/io/Fdc.hpp`
+- **.stxPersist()** (8 connections) — `src/io/Fdc.hpp`
+- **decodeMsa()** (8 connections) — `src/io/Fdc.cpp`
+- **encodeMsa()** (8 connections) — `src/io/Fdc.cpp`
+- **MediaCopy** (8 connections)
+- **.recreateMediaIfAllowed()** (7 connections) — `src/io/Fdc.hpp`
+- **.restoreMedia()** (7 connections) — `src/io/Fdc.hpp`
+- **.transitionSetState()** (7 connections) — `src/io/Fdc.hpp`
+- **Fdc::msaSelfTest()** (7 connections) — `src/io/Fdc.cpp`
+- **decodeContainer()** (7 connections) — `src/io/Fdc.cpp`
+- **decodeDim()** (7 connections) — `src/io/Fdc.cpp`
+- **A30 — les parseurs d'images disquette passent au fuzzer, et la CI ne bâtissait pas ce qu'elle lance (2026-08-28)** (7 connections) — `CHANGELOG.md`
+- **.imageCompanionPath()** (6 connections) — `src/io/Fdc.hpp`
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 247](Community_247.md) (14 shared connections)
-- [Community 204](Community_204.md) (13 shared connections)
-- [Community 3](Community_3.md) (9 shared connections)
-- [Community 471](Community_471.md) (3 shared connections)
-- [Community 632](Community_632.md) (1 shared connections)
-- [Community 207](Community_207.md) (1 shared connections)
-- [Community 226](Community_226.md) (1 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
+- [Community 12](Community_12.md) (79 shared connections)
+- [Community 57](Community_57.md) (7 shared connections)
+- [Community 95](Community_95.md) (6 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 130](Community_130.md) (5 shared connections)
+- [Community 48](Community_48.md) (4 shared connections)
+- [Community 171](Community_171.md) (4 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 79](Community_79.md) (3 shared connections)
+- [Community 82](Community_82.md) (3 shared connections)
+- [Community 117](Community_117.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/run_cdrom.py`
-- `tools/run_libretro.py`
+- `CHANGELOG.md`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 121 (88%)
-- INFERRED: 17 (12%)
+- EXTRACTED: 164 (66%)
+- INFERRED: 86 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

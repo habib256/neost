@@ -1,6 +1,6 @@
 # Community 179
 
-> 21 nodes
+> 22 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **Cycles de bus du 68030** (4 connections) — `docs/FALCON_BRINGUP.md`
 - **Falcon à 68040, générique, expérimental** (4 connections) — `docs/FALCON_BRINGUP.md`
 - **VIDEL** (4 connections) — `docs/FALCON_BRINGUP.md`
+- **Socle matériel (2026-12-04)** (3 connections) — `docs/FALCON_BRINGUP.md`
 - **.linePixels()** (2 connections) — `src/core/Videl.hpp`
 - **Audio CD** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Démarrer jusqu’au bureau** (2 connections) — `docs/FALCON_BRINGUP.md`
@@ -28,10 +29,11 @@
 
 ## Relationships
 
-- [Community 183](Community_183.md) (5 shared connections)
+- [Community 183](Community_183.md) (4 shared connections)
 - [Community 162](Community_162.md) (3 shared connections)
 - [Community 155](Community_155.md) (3 shared connections)
 - [Community 205](Community_205.md) (1 shared connections)
+- [Community 242](Community_242.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
 - [Community 160](Community_160.md) (1 shared connections)
@@ -39,7 +41,6 @@
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 298](Community_298.md) (1 shared connections)
 - [Community 357](Community_357.md) (1 shared connections)
-- [Community 552](Community_552.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 26 (59%)
-- INFERRED: 18 (41%)
+- EXTRACTED: 26 (57%)
+- INFERRED: 20 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

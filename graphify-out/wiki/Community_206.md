@@ -1,25 +1,20 @@
 # Community 206
 
-> 23 nodes
+> 18 nodes
 
 ## Key Concepts
 
 - **PsgResetRig** (12 connections) — `tests/psg_reset_logic.cpp`
-- **PsgBusRig** (10 connections) — `tests/psg_odd_write_logic.cpp`
+- **function** (8 connections)
 - **.PsgBusRig()** (5 connections) — `tests/psg_odd_write_logic.cpp`
 - **.PsgResetRig()** (5 connections) — `tests/psg_reset_logic.cpp`
+- **.setPortALineSink()** (4 connections) — `src/core/YM2149.hpp`
 - **.setPortBSink()** (4 connections) — `src/core/YM2149.hpp`
 - **.setPrinterSink()** (4 connections) — `src/core/YM2149.hpp`
+- **.setRegWriteHook()** (3 connections) — `src/core/YM2149.hpp`
 - **.write()** (2 connections) — `tests/psg_reset_logic.cpp`
+- **.setPortReadHook()** (2 connections) — `src/core/YM2149.hpp`
 - **vector** (1 connections)
-- **vector** (1 connections)
-- **Bus** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **portA** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **portB** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **printed** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **psg** (1 connections) — `tests/psg_odd_write_logic.cpp`
 - **Bus** (1 connections)
 - **YM2149** (1 connections)
 - **bus** (1 connections) — `tests/psg_reset_logic.cpp`
@@ -30,10 +25,14 @@
 
 ## Relationships
 
-- [Community 46](Community_46.md) (4 shared connections)
-- [Community 28](Community_28.md) (4 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
+- [Community 28](Community_28.md) (6 shared connections)
+- [Community 46](Community_46.md) (5 shared connections)
+- [Community 212](Community_212.md) (3 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 389](Community_389.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 56](Community_56.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,8 +42,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 26 (74%)
-- INFERRED: 9 (26%)
+- EXTRACTED: 26 (68%)
+- INFERRED: 12 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

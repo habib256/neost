@@ -47,8 +47,8 @@
 - .normalizeAddress() `EXTRACTED`
 - .videl() `EXTRACTED`
 - .read8Slow() `EXTRACTED`
-- .busFault() `EXTRACTED`
 - .wide32() `EXTRACTED`
+- .busFault() `EXTRACTED`
 - .read32() `EXTRACTED`
 - .dmaWrite8() `EXTRACTED`
 - .mmioWrite8() `EXTRACTED`

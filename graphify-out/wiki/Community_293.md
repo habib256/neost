@@ -1,78 +1,76 @@
 # Community 293
 
-> 73 nodes
+> 67 nodes
 
 ## Key Concepts
 
 - **cstring** (98 connections)
 - **cstdlib** (67 connections)
-- **Log.hpp** (53 connections) — `src/util/Log.hpp`
 - **Shifter.cpp** (50 connections) — `src/core/Shifter.cpp`
-- **AppConfig.cpp** (40 connections) — `src/gui/AppConfig.cpp`
+- **StxImage.cpp** (44 connections) — `src/io/StxImage.cpp`
 - **VideoGlue.cpp** (37 connections) — `src/core/VideoGlue.cpp`
-- **dsp_lockstep.cpp** (28 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **Isp1160.cpp** (24 connections) — `src/io/Isp1160.cpp`
 - **VideoCounter.cpp** (23 connections) — `src/core/VideoCounter.cpp`
 - **Unknowns.hpp** (23 connections) — `src/util/Unknowns.hpp`
-- **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
+- **StxImage.hpp** (15 connections) — `src/io/StxImage.hpp`
 - **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
 - **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
 - **Dsp56001Core.hpp** (10 connections) — `src/io/Dsp56001Core.hpp`
 - **crossbar_diff.cpp** (10 connections) — `tools/crossbar_diff/crossbar_diff.cpp`
 - **VideoGlue.hpp** (10 connections) — `src/core/VideoGlue.hpp`
+- **machine_timer_b_aer_logic.cpp** (9 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **moira_bare_bench.cpp** (9 connections) — `tools/moira_bare_bench.cpp`
 - **ShifterInternal.hpp** (9 connections) — `src/core/ShifterInternal.hpp`
-- **cstdarg** (9 connections)
 - **glue_bare_bench.cpp** (8 connections) — `tools/glue_bare_bench.cpp`
 - **Site** (7 connections) — `src/util/Unknowns.hpp`
-- **Log.cpp** (7 connections) — `src/util/Log.cpp`
+- **WrittenTrack.hpp** (7 connections) — `src/io/WrittenTrack.hpp`
 - **Dsp56001Disasm.cpp** (6 connections) — `src/io/Dsp56001Disasm.cpp`
-- **snap.hpp** (6 connections) — `tools/dsp_lockstep/snap.hpp`
 - **registry()** (5 connections) — `src/util/Unknowns.hpp`
 - **Registrar** (4 connections) — `src/util/Unknowns.hpp`
-- *... and 48 more nodes in this community*
+- **Checks** (4 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
+- **WrittenTrack.cpp** (4 connections) — `src/io/WrittenTrack.cpp`
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [Community 359](Community_359.md) (83 shared connections)
-- [Community 550](Community_550.md) (41 shared connections)
-- [Community 540](Community_540.md) (24 shared connections)
-- [Community 138](Community_138.md) (23 shared connections)
-- [Community 5](Community_5.md) (21 shared connections)
-- [Community 45](Community_45.md) (15 shared connections)
-- [Community 289](Community_289.md) (15 shared connections)
-- [Community 161](Community_161.md) (7 shared connections)
+- [Community 359](Community_359.md) (45 shared connections)
+- [Community 550](Community_550.md) (33 shared connections)
+- [Community 117](Community_117.md) (30 shared connections)
+- [Community 248](Community_248.md) (29 shared connections)
+- [Community 5](Community_5.md) (20 shared connections)
+- [Community 138](Community_138.md) (14 shared connections)
+- [Community 161](Community_161.md) (12 shared connections)
 - [Community 127](Community_127.md) (6 shared connections)
-- [Community 77](Community_77.md) (6 shared connections)
-- [Community 291](Community_291.md) (6 shared connections)
-- [Community 16](Community_16.md) (6 shared connections)
+- [Community 177](Community_177.md) (5 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 155](Community_155.md) (5 shared connections)
+- [Community 396](Community_396.md) (5 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraCore68000.cpp`
-- `extern/moira/Moira/MoiraCore68010.cpp`
-- `extern/moira/Moira/MoiraCore68020.cpp`
-- `extern/moira/Moira/MoiraCore_cpp.h`
 - `src/core/Shifter.cpp`
 - `src/core/ShifterInternal.hpp`
 - `src/core/VideoCounter.cpp`
 - `src/core/VideoGlue.cpp`
 - `src/core/VideoGlue.hpp`
-- `src/gui/AppConfig.cpp`
 - `src/io/Dsp56001Core.hpp`
 - `src/io/Dsp56001Disasm.cpp`
-- `src/io/Isp1160.cpp`
-- `src/util/Log.cpp`
-- `src/util/Log.hpp`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
+- `src/io/WrittenTrack.cpp`
+- `src/io/WrittenTrack.hpp`
 - `src/util/Unknowns.hpp`
+- `tests/machine_timer_b_aer_logic.cpp`
 - `tools/crossbar_diff/crossbar_diff.cpp`
-- `tools/dsp_lockstep/dsp_lockstep.cpp`
-- `tools/dsp_lockstep/snap.hpp`
 - `tools/glue_bare_bench.cpp`
+- `tools/moira_bare_bench.cpp`
+- `tools/stblitter_bench.cpp`
+- `tools/stcpu_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 547 (100%)
-- INFERRED: 1 (0%)
+- EXTRACTED: 457 (100%)
+- INFERRED: 2 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

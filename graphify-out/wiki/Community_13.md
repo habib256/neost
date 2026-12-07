@@ -1,55 +1,55 @@
 # Community 13
 
-> 189 nodes
+> 188 nodes
 
 ## Key Concepts
 
 - **DmaSound** (158 connections) — `src/core/DmaSound.hpp`
 - **DmaSound.cpp** (51 connections) — `src/core/DmaSound.cpp`
 - **.write8()** (25 connections) — `src/core/DmaSound.hpp`
-- **testDmaSoundMono()** (20 connections) — `tests/dmasound_mono_logic.cpp`
 - **Audio** (18 connections) — `docs/IMPLEMENTED.md`
 - **Refermés** (15 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Cartographie Hatari ↔ NeoST — audit de correspondance** (13 connections) — `docs/HATARI_MAPPING.md`
+- **Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06)** (12 connections) — `CHANGELOG.md`
 - **SndRig** (11 connections) — `tests/selftest_logic.cpp`
-- **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
-- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
 - **.read8()** (10 connections) — `src/core/DmaSound.hpp`
 - **.onHbl()** (10 connections) — `src/core/Machine.hpp`
 - **.fifoRefill()** (9 connections) — `src/core/DmaSound.hpp`
 - **.mixSegment()** (9 connections) — `src/core/DmaSound.hpp`
+- **.reset()** (9 connections) — `src/core/DmaSound.hpp`
 - **.liveCounter()** (8 connections) — `src/core/DmaSound.hpp`
 - **.mix()** (8 connections) — `src/core/DmaSound.hpp`
 - **.mixStereo()** (8 connections) — `src/core/DmaSound.hpp`
-- **.setPrinterFile()** (8 connections) — `src/core/Machine.hpp`
 - **.setScheduler()** (8 connections) — `src/core/DmaSound.hpp`
 - **played()** (8 connections) — `tests/tt_dmasound_clock_logic.cpp`
 - **Chasse aux P3 ; format d'état v67 (2026-11-12)** (8 connections) — `CHANGELOG.md`
+- **10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)** (8 connections) — `docs/HATARI_MAPPING.md`
 - **.applyHpfStereo()** (7 connections) — `src/core/DmaSound.hpp`
 - **.armFrameEnd()** (7 connections) — `src/core/DmaSound.hpp`
 - **.resbReset()** (7 connections) — `src/core/DmaSound.hpp`
 - **.updateDac()** (7 connections) — `src/core/DmaSound.hpp`
-- *... and 164 more nodes in this community*
+- **.Rig()** (7 connections) — `tests/dmasound_mono_logic.cpp`
+- *... and 163 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (45 shared connections)
-- [Community 46](Community_46.md) (21 shared connections)
-- [Community 359](Community_359.md) (16 shared connections)
-- [Community 28](Community_28.md) (10 shared connections)
-- [Community 37](Community_37.md) (7 shared connections)
-- [Community 402](Community_402.md) (6 shared connections)
-- [Community 18](Community_18.md) (6 shared connections)
-- [Community 44](Community_44.md) (6 shared connections)
-- [Community 292](Community_292.md) (5 shared connections)
-- [Community 230](Community_230.md) (5 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
+- [Community 23](Community_23.md) (28 shared connections)
+- [Community 327](Community_327.md) (15 shared connections)
+- [Community 14](Community_14.md) (14 shared connections)
+- [Community 359](Community_359.md) (9 shared connections)
+- [Community 18](Community_18.md) (8 shared connections)
+- [Community 46](Community_46.md) (7 shared connections)
+- [Community 160](Community_160.md) (6 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 104](Community_104.md) (5 shared connections)
 - [Community 621](Community_621.md) (4 shared connections)
+- [Community 130](Community_130.md) (4 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/CYCLE_ACCURACY.md`
+- `DEV.md`
 - `docs/HATARI_DIVERGENCES.md`
 - `docs/HATARI_MAPPING.md`
 - `docs/IMPLEMENTED.md`
@@ -60,15 +60,16 @@
 - `src/core/DmaSound.hpp`
 - `src/core/Machine.hpp`
 - `src/core/Pacing.hpp`
-- `src/io/Mfp.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/GemdosHd.hpp`
 - `tests/dmasound_mono_logic.cpp`
 - `tests/selftest_logic.cpp`
 - `tests/tt_dmasound_clock_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 306 (62%)
-- INFERRED: 185 (38%)
+- EXTRACTED: 293 (60%)
+- INFERRED: 194 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

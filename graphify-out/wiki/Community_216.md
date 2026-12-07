@@ -1,6 +1,6 @@
 # Community 216
 
-> 54 nodes
+> 53 nodes
 
 ## Key Concepts
 
@@ -13,7 +13,6 @@
 - **injKey()** (8 connections) — `src/gui/HeatMapHarness.cpp`
 - **GLFWwindow** (7 connections)
 - **injButton()** (6 connections) — `src/gui/HeatMapHarness.cpp`
-- **onKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
 - **KeyName** (5 connections) — `src/gui/HeatMapHarness.cpp`
 - **heatHarnessFrame()** (5 connections) — `src/gui/HeatMapHarness.cpp`
 - **injModKeys()** (5 connections) — `src/gui/HeatMapHarness.cpp`
@@ -29,29 +28,31 @@
 - **buttonByName()** (3 connections) — `src/gui/HeatMapHarness.cpp`
 - **cellPoint()** (3 connections) — `src/gui/HeatMapHarness.cpp`
 - **heatHarnessInstall()** (3 connections) — `src/gui/HeatMapHarness.cpp`
-- *... and 29 more nodes in this community*
+- **hexOr()** (3 connections) — `src/gui/HeatMapHarness.cpp`
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (11 shared connections)
-- [Community 121](Community_121.md) (6 shared connections)
-- [Community 214](Community_214.md) (4 shared connections)
+- [Community 550](Community_550.md) (10 shared connections)
+- [Community 26](Community_26.md) (4 shared connections)
 - [Community 359](Community_359.md) (4 shared connections)
-- [Community 221](Community_221.md) (2 shared connections)
+- [Community 121](Community_121.md) (3 shared connections)
+- [Community 221](Community_221.md) (3 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
 - [Community 293](Community_293.md) (2 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
-- [Community 321](Community_321.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
+- [Community 442](Community_442.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/HeatMapHarness.cpp`
-- `src/gui/InputCallbacks.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 139 (91%)
-- INFERRED: 13 (9%)
+- EXTRACTED: 137 (92%)
+- INFERRED: 12 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

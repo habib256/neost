@@ -1,30 +1,29 @@
 # Community 470
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **ComposeStats** (8 connections) — `src/core/HeatMapView.hpp`
-- **missingDetail** (1 connections) — `src/core/HeatMapView.hpp`
-- **pagesSkipped** (1 connections) — `src/core/HeatMapView.hpp`
-- **pageVisits** (1 connections) — `src/core/HeatMapView.hpp`
-- **rowsComposed** (1 connections) — `src/core/HeatMapView.hpp`
-- **stampCells** (1 connections) — `src/core/HeatMapView.hpp`
-- **valueCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **.recordWord()** (6 connections) — `src/core/Crossbar.hpp`
+- **.toRecord()** (6 connections) — `src/core/Crossbar.hpp`
+- **.mode16()** (4 connections) — `src/core/Crossbar.hpp`
+- **.modeMono()** (4 connections) — `src/core/Crossbar.hpp`
+- **.recTracks()** (2 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 36](Community_36.md) (6 shared connections)
+- [Community 133](Community_133.md) (5 shared connections)
+- [Community 234](Community_234.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 8 (47%)
+- INFERRED: 9 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

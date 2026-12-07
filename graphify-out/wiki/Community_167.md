@@ -1,44 +1,52 @@
 # Community 167
 
-> 17 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **Dsp56001::Core::write_memory()** (13 connections) — `src/io/Dsp56001.cpp`
-- **Dsp56001::Core::read_memory()** (8 connections) — `src/io/Dsp56001.cpp`
-- **Dsp56001::Core::sciIrq()** (4 connections) — `src/io/Dsp56001Sci.cpp`
-- **.dsp_set_interrupt_mask()** (3 connections) — `src/io/Dsp56001Core.hpp`
-- **.ssiClearSeqAccess()** (3 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_hostport_dspread()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_hostport_dspwrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_setPortCDataRegister()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_ssi_readRX()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_ssi_writeTSR()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_ssi_writeTX()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_setInterruptIPL()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.sciPccChanged()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.sciRead()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.sciWrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.ssiPccChanged()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.ssiReadSr()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.onSerialEvent()** (28 connections) — `src/io/Scc.hpp`
+- **.receiveByte()** (18 connections) — `src/io/Scc.hpp`
+- **.queueSdlcFrame()** (17 connections) — `src/io/Scc.hpp`
+- **.sdlcMode()** (12 connections) — `src/io/Scc.hpp`
+- **.deliverByte()** (11 connections) — `src/io/Scc.hpp`
+- **.receiveAllowed()** (10 connections) — `src/io/Scc.hpp`
+- **Scc::advanceSdlcRx()** (10 connections) — `src/io/Scc.cpp`
+- **.serialWriteByte()** (6 connections) — `src/io/Scc.hpp`
+- **.startRxFrame()** (6 connections) — `src/io/Scc.hpp`
+- **.localLoopbackOnly()** (5 connections) — `src/io/Scc.hpp`
+- **.receiveSdlcFrame()** (5 connections) — `src/io/Scc.hpp`
+- **.sdlcRxPending()** (5 connections) — `src/io/Scc.hpp`
+- **.echoByteAllowed()** (4 connections) — `src/io/Scc.hpp`
+- **.getDCD()** (4 connections) — `src/io/Scc.hpp`
+- **vector** (4 connections)
+- **dmaRequestSink_** (4 connections) — `src/io/Scc.hpp`
+- **sink_** (4 connections) — `src/io/Scc.hpp`
+- **.advanceSdlcRx()** (3 connections) — `src/io/Scc.hpp`
+- **.finishSdlcRxCount()** (3 connections) — `src/io/Scc.hpp`
+- **hasFlag()** (3 connections) — `src/io/Scc.cpp`
 
 ## Relationships
 
-- [Community 31](Community_31.md) (17 shared connections)
-- [Community 77](Community_77.md) (4 shared connections)
-- [Community 119](Community_119.md) (1 shared connections)
-- [Community 386](Community_386.md) (1 shared connections)
+- [Community 116](Community_116.md) (24 shared connections)
+- [Community 81](Community_81.md) (22 shared connections)
+- [Community 187](Community_187.md) (19 shared connections)
+- [Community 212](Community_212.md) (13 shared connections)
+- [Community 23](Community_23.md) (3 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 255](Community_255.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.cpp`
-- `src/io/Dsp56001Core.hpp`
-- `src/io/Dsp56001Sci.cpp`
+- `src/io/Scc.cpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 39 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 48 (39%)
+- INFERRED: 76 (61%)
 - AMBIGUOUS: 0 (0%)
 
 ---

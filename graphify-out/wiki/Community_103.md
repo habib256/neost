@@ -1,6 +1,6 @@
 # Community 103
 
-> 152 nodes
+> 155 nodes
 
 ## Key Concepts
 
@@ -23,28 +23,28 @@
 - **.replaceImage()** (9 connections) — `src/io/Acsi.hpp`
 - **.dataLen()** (9 connections) — `src/io/Acsi.hpp`
 - **.status()** (9 connections) — `src/io/Acsi.hpp`
+- **.setOverlayOrigin()** (8 connections) — `src/io/Acsi.hpp`
 - **.attachUltraSatan()** (7 connections) — `src/io/Acsi.hpp`
 - **.count()** (7 connections) — `src/io/Acsi.hpp`
+- **.imageFingerprint()** (7 connections) — `src/io/Acsi.hpp`
 - **.rebase()** (7 connections) — `src/io/Acsi.hpp`
 - **Acsi::cmdInquiry()** (7 connections) — `src/io/Acsi.cpp`
-- **Acsi::cmdReadSector()** (7 connections) — `src/io/Acsi.cpp`
-- **.readBuffer()** (7 connections) — `src/io/Acsi.hpp`
-- *... and 127 more nodes in this community*
+- *... and 130 more nodes in this community*
 
 ## Relationships
 
-- [Community 548](Community_548.md) (27 shared connections)
-- [Community 359](Community_359.md) (16 shared connections)
-- [Community 189](Community_189.md) (14 shared connections)
-- [Community 292](Community_292.md) (11 shared connections)
-- [Community 85](Community_85.md) (10 shared connections)
-- [Community 214](Community_214.md) (10 shared connections)
+- [Community 548](Community_548.md) (28 shared connections)
+- [Community 359](Community_359.md) (18 shared connections)
+- [Community 292](Community_292.md) (14 shared connections)
+- [Community 189](Community_189.md) (12 shared connections)
+- [Community 85](Community_85.md) (12 shared connections)
 - [Community 12](Community_12.md) (8 shared connections)
-- [Community 79](Community_79.md) (7 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
 - [Community 29](Community_29.md) (6 shared connections)
+- [Community 24](Community_24.md) (5 shared connections)
+- [Community 212](Community_212.md) (5 shared connections)
 - [Community 392](Community_392.md) (4 shared connections)
-- [Community 57](Community_57.md) (4 shared connections)
-- [Community 44](Community_44.md) (4 shared connections)
+- [Community 214](Community_214.md) (4 shared connections)
 
 ## Source Files
 
@@ -53,6 +53,7 @@
 - `src/gui/App.hpp`
 - `src/io/Acsi.cpp`
 - `src/io/Acsi.hpp`
+- `src/io/FalconIde.hpp`
 - `src/io/Fdc.hpp`
 - `src/io/Ncr5380.cpp`
 - `src/io/Ncr5380.hpp`
@@ -64,8 +65,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 322 (70%)
-- INFERRED: 140 (30%)
+- EXTRACTED: 324 (69%)
+- INFERRED: 148 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---
