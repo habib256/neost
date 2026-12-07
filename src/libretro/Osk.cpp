@@ -39,8 +39,6 @@
 #include <array>
 #include <cstdlib>
 #include <cstring>
-#include <fstream>
-#include <iterator>
 
 #ifndef NEOST_VERSION_STR
 #define NEOST_VERSION_STR "dev"
@@ -291,11 +289,8 @@ bool looksLikeKeytbl(const std::vector<uint8_t>& b, std::size_t o) {
            b[o + 0x1C] == 0x0D && b[o + 0x39] == 0x20;
 }
 
-Legends readLegends(const std::string& tosPath) {
+Legends readLegends(const std::vector<uint8_t>& rom) {
     Legends l;
-    std::ifstream f(tosPath, std::ios::binary);
-    if (!f) return l;
-    std::vector<uint8_t> rom((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
     for (std::size_t o = 0; o + 256 <= rom.size(); ++o) {
         if (!looksLikeKeytbl(rom, o) || !looksLikeKeytbl(rom, o + 128)) continue;
         if (rom[o + 0x02] == rom[o + 128 + 0x02]) continue;   // pas une paire normal/shift
@@ -328,6 +323,7 @@ struct State {
     uint8_t repDir = 0;       // direction tenue (RETRO_DEVICE_ID_JOYPAD_* + 1)
     uint8_t l3Used = 0;       // appui long déjà servi
     uint8_t ptrFlags = 0;     // bit 0 : pressé, bit 1 : deux doigts, bit 2 : capturé
+    enum class Shot : uint8_t { Off, Selecting, Release } shot = Shot::Off;
     uint16_t repCount = 0, l3Count = 0;
 };
 
@@ -404,6 +400,13 @@ void pressScancode(uint8_t sc, uint8_t& holder) {
         return;
     }
     setHeld(holder, sc);
+    if (sc && g.shot == State::Shot::Selecting) {
+        g.open = 0;
+        g.repDir = 0;
+        g.swallow |= g.prev;
+        // L'IKBD reçoit le break après une trame émulée, pas en même temps que le make.
+        g.shot = State::Shot::Release;
+    }
 }
 
 // --- Navigation ----------------------------------------------------------------------
@@ -460,6 +463,7 @@ void validateCursor() {
 void closeKeyboard() {
     releaseAll();
     g.open = 0;
+    g.shot = State::Shot::Off;
     g.repDir = 0;
     g.swallow |= g.prev;
 }
@@ -641,8 +645,22 @@ void drawHelp(Canvas& cv) {
 //  API
 // =============================================================================
 void oskToggle() {
+    if (g.shot == State::Shot::Release) return;
     if (g.open) closeKeyboard();
     else { g.open = 1; validateCursor(); }
+}
+
+void oskOneShotToggle() {
+    if (g.shot == State::Shot::Release) return;
+    if (g.open && g.shot == State::Shot::Selecting) {
+        closeKeyboard();
+        return;
+    }
+    releaseAll();
+    openHelp(false);
+    g.open = 1;
+    g.shot = State::Shot::Selecting;
+    validateCursor();
 }
 
 void helpToggle() { openHelp(!g.help); }
@@ -652,17 +670,18 @@ void oskUseDefaultBinding(bool on) { g_defaultBinding = on; }
 void oskSetHost(const OskHost& host) { g_host = host; }
 void oskSetHelpControls(std::vector<std::pair<std::string, std::string>> lines) { g_controls = std::move(lines); }
 void oskSetPauseOnHelp(bool on) { g_pauseOnHelp = on; }
-bool oskPaused() { return g.help && g_pauseOnHelp; }
+bool oskPaused() { return (g.help && g_pauseOnHelp) || g.shot == State::Shot::Selecting; }
 
-void oskReset(const std::string& tosPath) {
+void oskReset(const std::vector<uint8_t>& rom) {
     g = State{};
     g.cursor = uint8_t(kInitialCursor);
-    g_leg = readLegends(tosPath);
+    g_leg = readLegends(rom);
     validateCursor();
 }
 
 void oskForgetHeld() {
     g.padKey = g.padBtn = g.ptrKey = g.sticky = 0;
+    if (g.shot == State::Shot::Release) g.shot = State::Shot::Off;
 }
 
 bool oskKeyHeld(uint8_t sc) {
@@ -671,6 +690,10 @@ bool oskKeyHeld(uint8_t sc) {
 
 OskFilter oskInput(uint32_t pad, retro_input_state_t input) {
     OskFilter out;
+    if (g.shot == State::Shot::Release) {
+        releaseAll();
+        g.shot = State::Shot::Off;
+    }
     const uint32_t pressed = pad & ~g.prev;
     const uint32_t released = g.prev & ~pad;
     g.prev = pad;   // avant les bascules : closeKeyboard masque ce qui est tenu MAINTENANT
@@ -760,11 +783,14 @@ OskFilter oskInput(uint32_t pad, retro_input_state_t input) {
                                                                     : kKeys[g.cursor].sc;
             pressScancode(sc, g.padKey);
             if (!stickyBit(sc)) g.padBtn = uint8_t(b + 1);
+            if (!g.open) break;
         }
-        if (pressed & bit(RETRO_DEVICE_ID_JOYPAD_L)) pressScancode(0x2A, g.padKey);
-        if (pressed & bit(RETRO_DEVICE_ID_JOYPAD_R)) g.bottom ^= 1;
-        if (pressed & bit(RETRO_DEVICE_ID_JOYPAD_START)) openHelp(true);
-        if (pressed & bit(RETRO_DEVICE_ID_JOYPAD_SELECT)) closeKeyboard();
+        if (g.open) {
+            if (pressed & bit(RETRO_DEVICE_ID_JOYPAD_L)) pressScancode(0x2A, g.padKey);
+            if (pressed & bit(RETRO_DEVICE_ID_JOYPAD_R)) g.bottom ^= 1;
+            if (pressed & bit(RETRO_DEVICE_ID_JOYPAD_START)) openHelp(true);
+            if (pressed & bit(RETRO_DEVICE_ID_JOYPAD_SELECT)) closeKeyboard();
+        }
         out.pad = 0;
     } else {
         out.pad = pad & ~g.swallow;
@@ -807,7 +833,7 @@ void oskSave(uint8_t* out) {
     put32(p + 4, g.prev);
     put32(p + 8, g.swallow);
     p[12] = g.padKey; p[13] = g.padBtn; p[14] = g.ptrKey; p[15] = g.sticky;
-    p[16] = g.repDir; p[17] = g.l3Used; p[18] = g.ptrFlags; p[19] = 0;
+    p[16] = g.repDir; p[17] = g.l3Used; p[18] = g.ptrFlags; p[19] = uint8_t(g.shot);
     put16(p + 20, g.repCount);
     put16(p + 22, g.l3Count);
 }
@@ -829,6 +855,9 @@ bool oskLoad(const uint8_t* in) {
     g.swallow = get32(p + 8);
     g.padKey = p[12] & 0x7F; g.padBtn = p[13]; g.ptrKey = p[14] & 0x7F; g.sticky = p[15] & 0x0F;
     g.repDir = p[16]; g.l3Used = p[17]; g.ptrFlags = p[18] & 7;
+    g.shot = (p[19] == uint8_t(State::Shot::Selecting) && g.open) ||
+             (p[19] == uint8_t(State::Shot::Release) && !g.open)
+             ? State::Shot(p[19]) : State::Shot::Off;
     g.repCount = get16(p + 20);
     g.l3Count = get16(p + 22);
     if (g.padBtn > RETRO_DEVICE_ID_JOYPAD_R3 + 1) g.padBtn = 0;

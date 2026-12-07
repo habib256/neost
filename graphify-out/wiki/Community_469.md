@@ -1,35 +1,42 @@
 # Community 469
 
-> 12 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **machineForced** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ram** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ramForced** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **restarts** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **rom** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **tosOverride** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **triedTos** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **valid** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **run** (13 connections) — `.github/workflows/release.yml`
+- **steps** (6 connections) — `.github/workflows/release.yml`
+- **raspberry** (5 connections) — `.github/workflows/release.yml`
+- **version** (4 connections) — `.github/workflows/release.yml`
+- **steps** (4 connections) — `.github/workflows/release.yml`
+- **outputs** (2 connections) — `.github/workflows/release.yml`
+- **neost_version** (1 connections) — `.github/workflows/release.yml`
+- **needs** (1 connections) — `.github/workflows/release.yml`
+- **runs-on** (1 connections) — `.github/workflows/release.yml`
+- **timeout-minutes** (1 connections) — `.github/workflows/release.yml`
+- **runs-on** (1 connections) — `.github/workflows/release.yml`
 
 ## Relationships
 
-- [Community 100](Community_100.md) (4 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
+- [Community 269](Community_269.md) (3 shared connections)
+- [Community 381](Community_381.md) (3 shared connections)
+- [Community 144](Community_144.md) (3 shared connections)
+- [Community 148](Community_148.md) (3 shared connections)
+- [Community 210](Community_210.md) (1 shared connections)
+- [Community 637](Community_637.md) (1 shared connections)
+- [Community 615](Community_615.md) (1 shared connections)
+- [Community 520](Community_520.md) (1 shared connections)
+- [Community 209](Community_209.md) (1 shared connections)
+- [Community 641](Community_641.md) (1 shared connections)
+- [Community 265](Community_265.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `.github/workflows/release.yml`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
+- EXTRACTED: 29 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

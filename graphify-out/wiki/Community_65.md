@@ -1,6 +1,6 @@
 # Community 65
 
-> 36 nodes
+> 35 nodes
 
 ## Key Concepts
 
@@ -11,7 +11,6 @@
 - **cpuCycle()** (6 connections) — `tools/fx68k_bench.cpp`
 - **main()** (6 connections) — `tools/fx68k_bench.cpp`
 - **observe()** (6 connections) — `tools/fx68k_bench.cpp`
-- **climits** (5 connections)
 - **halfCycle()** (4 connections) — `tools/fx68k_bench.cpp`
 - **setIpl()** (4 connections) — `tools/fx68k_bench.cpp`
 - **verilated** (4 connections)
@@ -29,16 +28,15 @@
 - **tick()** (2 connections) — `tools/stcpu_bench.cpp`
 - **unsignedArg()** (2 connections) — `tools/stcpu_bench.cpp`
 - **data** (2 connections) — `tools/fx68k_bench.cpp`
-- *... and 11 more nodes in this community*
+- **addr** (1 connections) — `tools/fx68k_bench.cpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 452](Community_452.md) (7 shared connections)
-- [Community 129](Community_129.md) (6 shared connections)
-- [Community 223](Community_223.md) (5 shared connections)
+- [Community 550](Community_550.md) (9 shared connections)
+- [Community 129](Community_129.md) (5 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
 - [Community 291](Community_291.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
 - [Community 132](Community_132.md) (1 shared connections)
 
 ## Source Files
@@ -49,7 +47,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 77 (100%)
+- EXTRACTED: 73 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

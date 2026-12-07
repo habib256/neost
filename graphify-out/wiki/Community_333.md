@@ -1,46 +1,41 @@
 # Community 333
 
-> 15 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Parser** (15 connections) — `src/audio/MidiMessageParser.hpp`
-- **.byte()** (8 connections) — `src/audio/MidiMessageParser.hpp`
-- **.byteAt()** (4 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
-- **dataBytesFor()** (3 connections) — `src/audio/MidiMessageParser.hpp`
-- **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
-- **size_t** (1 connections)
+- **StKeysSymbolic.cpp** (7 connections) — `src/gui/StKeysSymbolic.cpp`
+- **StKeys.cpp** (6 connections) — `src/gui/StKeys.cpp`
+- **scancodeFor()** (5 connections) — `src/gui/StKeys.cpp`
+- **symbolicForCountry()** (4 connections) — `src/gui/StKeysSymbolic.cpp`
+- **hostKeyName()** (3 connections) — `src/gui/StKeys.cpp`
+- **setCountryFromTos()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
+- **utf8First()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
+- **positionalScancode()** (2 connections) — `src/gui/StKeys.cpp`
+- **setKeyNameHook()** (2 connections) — `src/gui/StKeys.cpp`
+- **symbolicDefault()** (2 connections) — `src/gui/StKeysSymbolic.cpp`
+- **KeyNameHook** (2 connections) — `src/gui/StKeys.hpp`
 - **vector** (1 connections)
-- **data_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **got_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **inSysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **kMaxSysex** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **needed_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **status_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **sysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
 
 ## Relationships
 
-- [Community 370](Community_370.md) (5 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 220](Community_220.md) (2 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 509](Community_509.md) (1 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/GmSynth.cpp`
-- `src/audio/GmSynth.hpp`
-- `src/audio/MidiMessageParser.hpp`
+- `src/gui/StKeys.cpp`
+- `src/gui/StKeys.hpp`
+- `src/gui/StKeysSymbolic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (79%)
-- INFERRED: 6 (21%)
+- EXTRACTED: 19 (76%)
+- INFERRED: 6 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,60 +1,46 @@
 # Community 191
 
-> 72 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **libretro_bench.py** (34 connections) — `tools/libretro_bench.py`
-- **run_perfbench.py** (18 connections) — `tools/run_perfbench.py`
-- **worker()** (17 connections) — `tools/libretro_bench.py`
-- **Bench** (15 connections) — `tools/libretro_bench.py`
-- **light_core_class()** (11 connections) — `tools/libretro_bench.py`
-- **.states()** (10 connections) — `tools/libretro_bench.py`
-- **host_info()** (9 connections) — `tools/run_perfbench.py`
-- **main()** (8 connections) — `tools/libretro_bench.py`
-- **.run()** (7 connections) — `tools/libretro_bench.py`
-- **.wait_drive_quiet()** (6 connections) — `tools/libretro_bench.py`
-- **run_pass()** (6 connections) — `tools/libretro_bench.py`
-- **timed()** (6 connections) — `tools/libretro_bench.py`
-- **budget()** (6 connections) — `tools/run_perfbench.py`
-- **_cpu_name()** (6 connections) — `tools/run_perfbench.py`
-- **measure_load()** (6 connections) — `tools/run_perfbench.py`
-- **.frames()** (5 connections) — `tools/libretro_bench.py`
-- **.put()** (5 connections) — `tools/libretro_bench.py`
-- **.serialize()** (5 connections) — `tools/libretro_bench.py`
-- **.wait_title()** (5 connections) — `tools/libretro_bench.py`
-- **host_label()** (5 connections) — `tools/libretro_bench.py`
-- **markdown()** (5 connections) — `tools/libretro_bench.py`
-- **module_sizes()** (5 connections) — `tools/libretro_bench.py`
-- **rss_now()** (5 connections) — `tools/libretro_bench.py`
-- **sandbox()** (5 connections) — `tools/libretro_bench.py`
-- **main()** (5 connections) — `tools/run_perfbench.py`
-- *... and 47 more nodes in this community*
+- **Rig** (22 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.reg()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.command()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.data()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.finish()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.select()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **live** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **psg** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **sched** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
 
 ## Relationships
 
-- [Community 26](Community_26.md) (12 shared connections)
-- [Community 80](Community_80.md) (8 shared connections)
-- [Community 32](Community_32.md) (8 shared connections)
-- [Community 147](Community_147.md) (7 shared connections)
-- [Community 372](Community_372.md) (5 shared connections)
-- [Community 18](Community_18.md) (4 shared connections)
-- [Community 3](Community_3.md) (3 shared connections)
-- [Community 247](Community_247.md) (2 shared connections)
-- [Community 484](Community_484.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
+- [Community 281](Community_281.md) (5 shared connections)
+- [Community 39](Community_39.md) (4 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/libretro_bench.py`
-- `tools/libretro_frontend.py`
-- `tools/run_perfbench.py`
+- `tests/stx_data_crc_write_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 172 (95%)
-- INFERRED: 10 (5%)
+- EXTRACTED: 29 (76%)
+- INFERRED: 9 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,35 +1,34 @@
 # Community 433
 
-> 11 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **WatchSpec.hpp** (12 connections) — `src/core/WatchSpec.hpp`
-- **Spec** (6 connections) — `src/core/WatchSpec.hpp`
-- **parse()** (4 connections) — `src/core/WatchSpec.hpp`
-- **parseHex()** (4 connections) — `src/core/WatchSpec.hpp`
-- **parseAddressOrSymbol()** (3 connections) — `src/core/WatchSpec.hpp`
-- **string_view** (3 connections)
-- **kindText()** (1 connections) — `src/core/WatchSpec.hpp`
-- **hi** (1 connections) — `src/core/WatchSpec.hpp`
-- **kind** (1 connections) — `src/core/WatchSpec.hpp`
-- **lo** (1 connections) — `src/core/WatchSpec.hpp`
-- **range** (1 connections) — `src/core/WatchSpec.hpp`
+- **GlScreen** (10 connections) — `src/gui/StScreenView.hpp`
+- **.blitTexFullscreen()** (5 connections) — `src/gui/StScreenView.hpp`
+- **.drawFullscreen()** (2 connections) — `src/gui/StScreenView.hpp`
+- **.update()** (2 connections) — `src/gui/StScreenView.hpp`
+- **GLuint** (2 connections)
+- **.init()** (1 connections) — `src/gui/StScreenView.hpp`
+- **h** (1 connections) — `src/gui/StScreenView.hpp`
+- **tex** (1 connections) — `src/gui/StScreenView.hpp`
+- **w** (1 connections) — `src/gui/StScreenView.hpp`
 
 ## Relationships
 
-- [Community 129](Community_129.md) (5 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 315](Community_315.md) (1 shared connections)
+- [Community 129](Community_129.md) (2 shared connections)
+- [Community 43](Community_43.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 332](Community_332.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/WatchSpec.hpp`
+- `src/gui/StScreenView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (87%)
+- INFERRED: 2 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

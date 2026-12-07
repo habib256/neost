@@ -1,35 +1,25 @@
 # Community 499
 
-> 12 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **applyPolledKeys()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **readHostBlock()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **polledKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **readKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **RETRO_CALLCONV onKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **array** (4 connections)
-- **releaseKeyboard()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **resyncKeyboard()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **scancodeFor()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **setKeyboardKey()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **get32le()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_set_controller_port_device()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **Checks** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **count** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **failures** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
 
 ## Relationships
 
-- [Community 100](Community_100.md) (12 shared connections)
-- [Community 248](Community_248.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `tests/stx_data_crc_write_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,38 +1,30 @@
 # Community 460
 
-> 13 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **ResetRig** (11 connections) — `tests/scc_channel_reset_logic.cpp`
-- **testSccChannelReset()** (7 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.write()** (5 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.control()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.configure()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.resetChannel()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.ResetRig()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.pending()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.pop()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
-- **main()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_channel_reset_logic.cpp`
+- **HayesModem::DialJob** (9 connections) — `src/net/HayesModem.cpp`
+- **mutex** (1 connections)
+- **cancelled** (1 connections) — `src/net/HayesModem.cpp`
+- **done** (1 connections) — `src/net/HayesModem.cpp`
+- **err** (1 connections) — `src/net/HayesModem.cpp`
+- **fd** (1 connections) — `src/net/HayesModem.cpp`
+- **m** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (3 shared connections)
-- [Community 306](Community_306.md) (3 shared connections)
-- [Community 287](Community_287.md) (2 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
+- [Community 291](Community_291.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_channel_reset_logic.cpp`
+- `src/net/HayesModem.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (86%)
-- INFERRED: 4 (14%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

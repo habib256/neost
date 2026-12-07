@@ -1,28 +1,25 @@
 # Community 633
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Stats** (7 connections) — `src/net/MidiRing.hpp`
-- **accepted** (1 connections) — `src/net/MidiRing.hpp`
-- **duplicate** (1 connections) — `src/net/MidiRing.hpp`
-- **foreign** (1 connections) — `src/net/MidiRing.hpp`
-- **lost** (1 connections) — `src/net/MidiRing.hpp`
-- **malformed** (1 connections) — `src/net/MidiRing.hpp`
-- **overflow** (1 connections) — `src/net/MidiRing.hpp`
+- **Checks** (4 connections) — `tests/acsi_transfer_logic.cpp`
+- **.expect()** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **count** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **failures** (1 connections) — `tests/acsi_transfer_logic.cpp`
 
 ## Relationships
 
-- [Community 181](Community_181.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/MidiRing.hpp`
+- `tests/acsi_transfer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

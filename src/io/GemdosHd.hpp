@@ -84,6 +84,8 @@ public:
     // #E de l'INF virtuel (5ᵉ et 6ᵉ valeurs) ; -1 = l'INF tel quel. Configuration, non
     // sérialisée (l'INF préparé, lui, voyage dans l'état).
     void setDeskModeOverride(int mode) { deskMode_ = mode; }
+    // Code de résolution du DESKTOP.INF Atari (1 à 6), converti selon le TOS.
+    bool setDeskResolution(unsigned resolution);
     // Le programme de démarrage automatique est-il là ? Consulté au boot, quand l'INF se
     // prépare ; faux : pas d'INF (le bureau afficherait une alerte). Absent : toujours oui.
     void setAutoStartFilter(std::function<bool(const std::string&)> filter) { autoFilter_ = std::move(filter); }
@@ -395,6 +397,7 @@ private:
     bool romGemdosClock(uint16_t& tw, uint16_t& dw);      // date/heure tenues par le GEMDOS de la ROM
     // INF virtuel d'autostart (TosOverride d'inffile.c).
     int deskMode_ = -1;                                   // --desk-mode (TOS 4), -1 = aucun
+    unsigned deskResolution_ = 0;
     std::string autoPrg_;                                 // « A:\EMAIL.PRG » ; vide = inactif
     std::function<bool(const std::string&)> autoFilter_;  // cf. setAutoStartFilter
     FILE*       infFile_   = nullptr;                     // contenu virtuel (fichier temporaire)

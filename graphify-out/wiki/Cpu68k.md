@@ -1,6 +1,6 @@
 # Cpu68k
 
-> God node · 300 connections · `src/core/Cpu68k.hpp`
+> God node · 304 connections · `src/core/Cpu68k.hpp`
 
 **Community:** [Community 27](Community_27.md)
 
@@ -55,17 +55,17 @@
 - runDueFrames() `INFERRED`
 - drawHeatMapWindow() `INFERRED`
 - drawDebugger() `INFERRED`
+- retro_run() `INFERRED`
 - Machine::wireCrossbar() `INFERRED`
 - .loadStateBody_() `INFERRED`
 - Machine::onHbl() `INFERRED`
 - dspTab() `INFERRED`
 - .retargetTimerB() `INFERRED`
+- checkMissingHardware() `INFERRED`
 - testFalconWiring() `INFERRED`
 - .trap() `INFERRED`
 - .mmioWrite8() `INFERRED`
-- .read8() `INFERRED`
-- logState() `INFERRED`
-- *…and 80 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 84 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

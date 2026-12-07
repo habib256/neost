@@ -18,12 +18,14 @@
 #pragma once
 #include <cstdint>
 #include <deque>
+#include <memory>
 #include <optional>
 #include <string>
 #include <vector>
 
 class StxImage {
 public:
+    static constexpr unsigned kMaxCaptureTurns = 5;
     // Drapeaux du statut FDC par secteur (bits 3/4/5 = registre de statut WD1772).
     enum : uint8_t {
         FLAG_VARIABLE_TIME = 1u << 0,   // timing variable (bloc de 16 o)
@@ -48,6 +50,9 @@ public:
         const uint8_t* pFuzzy  = nullptr;  // masque fuzzy ou null
         const uint8_t* pTiming = nullptr;  // table de timing (2 o / 16 o) ou null
         int      saveIndex = -1;        // index dans saveSectors (overlay d'écriture) ou -1
+        // IPF/CTR : le CRC du champ faible est évalué sur les octets livrés au DMA.
+        bool     checkWeakCrc = false;
+        uint16_t weakCrcSeed = 0, weakCrcSuffix = 0, weakCrcStable = 0xffff;
     };
 
     // Une piste (bloc 16 o de l'STX + variables internes).
@@ -65,11 +70,15 @@ public:
         uint16_t timingFlags = 0, timingSize = 0;
         const uint8_t* pTimingData   = nullptr;
         int saveTrackIndex = -1;        // index dans saveTracks (WRITE TRACK) ou -1
-        // Durée RÉELLE d'un tour en octets MFM DD (32 µs), quand elle est connue
-        // indépendamment du dump READ TRACK : pistes issues d'une IPF, dont le flux
-        // de cellules donne le temps exact (densité variable comprise). 0 = déduite
-        // du dump / de MFMSize comme pour une STX Pasti.
+        // Durée d'un tour en octets MFM à la densité de la piste (IPF/CTR).
+        // 0 = déduite du dump READ TRACK ou de MFMSize, comme pour une STX Pasti.
         uint16_t revolutionBytes = 0;
+        // Une conversion CTR garde les positions en bits DD (unité de temps)
+        // même si le nombre d'octets par tour correspond à une densité élevée.
+        unsigned capturedDensity = 0;
+        unsigned captureTurns = 1;
+        std::vector<uint16_t> capturedTrackCycles;
+        std::vector<uint8_t> capturedTrackStable;
         // Piste ABSENTE de l'image d'origine, créée par un WRITE TRACK (addTrack) ou
         // relue d'un bloc NTRK/TRCK du .wd1772. Elle n'a aucun secteur d'origine :
         // seule sa vue réinterprétée existe. Ses blocs .wd1772 portent des
@@ -110,6 +119,8 @@ public:
     int  tracksPerSide() const;         // nombre de pistes par face
     Track* findTrack(int track, int side);
     const Track* findTrack(int track, int side) const;
+    void appendCapture(std::unique_ptr<StxImage> capture);
+    Track* capturedTrack(Track& base, unsigned turn);
 
     // Crée la piste (track, side) absente de l'image — WRITE TRACK sur une piste que
     // la STX ne décrit pas (au-delà de la dernière piste, face 1 d'une image simple
@@ -169,6 +180,8 @@ public:
     // Reconstitue dans out l'image d'origine, sans écriture et avec les durées de tour IPF.
     bool copyBaseTo(StxImage& out) const;
     Sector* findSectorByPosition(int track, int side, uint16_t bitPos);
+    void bindCapturedWrite(int index);
+    void clearTrackWrites(Track& track);
 
     // Réinterprète le flux WRITE TRACK associé à `t` (saveTracks[t.saveTrackIndex])
     // en secteurs lisibles (cf. Track::writeSectors). Appelé juste après un WRITE
@@ -180,6 +193,7 @@ private:
     // deque et non vector : addTrack ajoute des pistes en cours de session, et les
     // pointeurs Track* / writeSectors[i].pData doivent survivre à l'ajout.
     std::deque<Track>    tracks_;
+    std::vector<std::unique_ptr<StxImage>> captures_;
     uint16_t version_ = 0, imagingTool_ = 0;
     uint8_t  tracksCountHdr_ = 0, revision_ = 0;
     bool     valid_ = false;
@@ -196,4 +210,5 @@ private:
     bool setCompanionAside(const std::string& path, std::string* err);
 
     void buildSectorsSimple(Track& trk, const uint8_t* p);  // piste = N×512 o sans bloc secteur
+    Sector* findOverlaySector(const SaveSector& write);
 };

@@ -1,27 +1,29 @@
 # Community 473
 
-> 5 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Dest** (6 connections) — `src/core/Crossbar.hpp`
-- **Dac** (1 connections) — `src/core/Crossbar.hpp`
-- **DmaRecord** (1 connections) — `src/core/Crossbar.hpp`
-- **DspRecv** (1 connections) — `src/core/Crossbar.hpp`
-- **ExtOut** (1 connections) — `src/core/Crossbar.hpp`
+- **function** (4 connections)
+- **.setMediaRecreateFilter()** (3 connections) — `src/io/Fdc.hpp`
+- **2026-11-27 — Fuzz du chargement des états (A44) ; le web ne recrée plus hors de ses dossiers** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `CHANGELOG.md`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (86%)
+- INFERRED: 1 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

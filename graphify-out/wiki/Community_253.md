@@ -1,38 +1,47 @@
 # Community 253
 
-> 11 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **stx_sector_dam_logic.cpp** (18 connections) — `tests/stx_sector_dam_logic.cpp`
-- **testStxSectorDam()** (9 connections) — `tests/stx_sector_dam_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_sector_dam_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
-- **formattedTrack()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.equal()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
-- **crc16()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
-- **main()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **SampleRing** (15 connections) — `src/audio/SampleRing.hpp`
+- **.render()** (5 connections) — `src/audio/Audio.hpp`
+- **Audio::start()** (4 connections) — `src/audio/Audio.cpp`
+- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
+- **.clear()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.pull()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.push()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.space()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.reset()** (2 connections) — `src/core/Pacing.hpp`
+- **.SampleRing()** (1 connections) — `src/audio/SampleRing.hpp`
+- **.capacity()** (1 connections) — `src/audio/SampleRing.hpp`
+- **atomic** (1 connections)
 - **vector** (1 connections)
-- **count** (1 connections) — `tests/stx_sector_dam_logic.cpp`
-- **failures** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **buf_** (1 connections) — `src/audio/SampleRing.hpp`
+- **mask_** (1 connections) — `src/audio/SampleRing.hpp`
+- **r_** (1 connections) — `src/audio/SampleRing.hpp`
+- **w_** (1 connections) — `src/audio/SampleRing.hpp`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (6 shared connections)
-- [Community 223](Community_223.md) (4 shared connections)
-- [Community 168](Community_168.md) (3 shared connections)
-- [Community 287](Community_287.md) (2 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
+- [Community 94](Community_94.md) (3 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 139](Community_139.md) (1 shared connections)
+- [Community 158](Community_158.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_sector_dam_logic.cpp`
+- `src/audio/Audio.cpp`
+- `src/audio/Audio.hpp`
+- `src/audio/SampleRing.hpp`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 21 (75%)
+- INFERRED: 7 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

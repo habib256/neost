@@ -1,6 +1,6 @@
 # Machine
 
-> God node · 340 connections · `src/core/Machine.hpp`
+> God node · 350 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
@@ -38,37 +38,40 @@
 ### method
 - .serializeState() `EXTRACTED`
 - .hardReset() `EXTRACTED`
-- .reconfigure() `EXTRACTED`
 - .reset() `EXTRACTED`
+- .reconfigure() `EXTRACTED`
 - Machine::installSchedulerCallbacks() `EXTRACTED`
 - .machineType() `EXTRACTED`
 - .restartLostSession_() `EXTRACTED`
 - Machine::wireCrossbar() `EXTRACTED`
-- .saveStateWithMedia() `EXTRACTED`
 - .stateMatchesSession_() `EXTRACTED`
 - .loadStateBody_() `EXTRACTED`
-- Machine::onHbl() `EXTRACTED`
 - .mouseEvent() `EXTRACTED`
+- Machine::onHbl() `EXTRACTED`
 - .loadStateWithMedia() `EXTRACTED`
+- .appendMediaState_() `EXTRACTED`
 - .parkedInInstruction() `EXTRACTED`
 - .retargetTimerB() `EXTRACTED`
 - .saveState() `EXTRACTED`
+- .saveStateWithMedia() `EXTRACTED`
 - .loadState() `EXTRACTED`
-- .setDongle() `EXTRACTED`
 - .keyEvent() `EXTRACTED`
-- *…and 173 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 181 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - FalconIde `EXTRACTED`
+- loadContent() `INFERRED`
 - MachineType `EXTRACTED`
 - PortDevices `EXTRACTED`
 - CartridgeKey `EXTRACTED`
 - main() `INFERRED`
 - EmuFiber `EXTRACTED`
 - runDueFrames() `INFERRED`
+- retro_run() `INFERRED`
 - testStateLost() `INFERRED`
 - PsgAdcTap `EXTRACTED`
 - run() `INFERRED`
+- adoptStateMachine() `INFERRED`
 - FalconAudio `EXTRACTED`
 - testHostileStates() `INFERRED`
 - testFalconHostBusCycles() `INFERRED`
@@ -76,10 +79,7 @@
 - string `EXTRACTED`
 - stepTimes() `INFERRED`
 - runStops() `INFERRED`
-- testTtCiin() `INFERRED`
-- testFalconFieaCache() `INFERRED`
-- testFalconFullFormatCache() `INFERRED`
-- *…and 47 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 49 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

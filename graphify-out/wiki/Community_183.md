@@ -1,54 +1,58 @@
 # Community 183
 
-> 32 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **BareMoira** (28 connections) — `tools/moira_bare_bench.cpp`
-- **.read16()** (9 connections) — `tools/moira_bare_bench.cpp`
-- **.write16()** (8 connections) — `tools/moira_bare_bench.cpp`
-- **.emit()** (8 connections) — `tools/moira_bare_bench.cpp`
-- **IrqMode** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **.read8()** (7 connections) — `tools/moira_bare_bench.cpp`
-- **.write8()** (7 connections) — `tools/moira_bare_bench.cpp`
-- **.berrWindow()** (6 connections) — `tools/moira_bare_bench.cpp`
-- **.busError()** (6 connections) — `tools/moira_bare_bench.cpp`
-- **.fc()** (5 connections) — `tools/moira_bare_bench.cpp`
-- **IrqEv** (4 connections) — `tools/moira_bare_bench.cpp`
-- **.readIrqVector()** (4 connections) — `tools/moira_bare_bench.cpp`
-- **.read16OnReset()** (4 connections) — `tools/moira_bare_bench.cpp`
-- **.read32()** (3 connections) — `tools/moira_bare_bench.cpp`
-- **.write32()** (3 connections) — `tools/moira_bare_bench.cpp`
-- **.BareMoira()** (1 connections) — `tools/moira_bare_bench.cpp`
-- **vector** (1 connections)
-- **AUTO** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **SPURIOUS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **UNINITIALIZED** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **USER** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **done** (1 connections) — `tools/moira_bare_bench.cpp`
-- **level** (1 connections) — `tools/moira_bare_bench.cpp`
-- **t** (1 connections) — `tools/moira_bare_bench.cpp`
-- **irqIdx** (1 connections) — `tools/moira_bare_bench.cpp`
-- *... and 7 more nodes in this community*
+- **StxImage.cpp** (44 connections) — `src/io/StxImage.cpp`
+- **.loadOverlayBytes()** (12 connections) — `src/io/StxImage.hpp`
+- **.parse()** (9 connections) — `src/io/StxImage.hpp`
+- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
+- **string** (7 connections)
+- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
+- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
+- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
+- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
+- **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
+- **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
+- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
+- **vector** (5 connections)
+- **.copyBaseTo()** (4 connections) — `src/io/StxImage.hpp`
+- **wr32be()** (4 connections) — `src/io/StxImage.cpp`
+- **crc16()** (3 connections) — `src/io/StxImage.cpp`
+- **wr16be()** (3 connections) — `src/io/StxImage.cpp`
+- **.adoptCompanion()** (2 connections) — `src/io/StxImage.hpp`
+- **rd16be()** (2 connections) — `src/io/StxImage.cpp`
+- **rd16le()** (2 connections) — `src/io/StxImage.cpp`
+- **rd32be()** (2 connections) — `src/io/StxImage.cpp`
+- **rd32le()** (2 connections) — `src/io/StxImage.cpp`
+- **StxImage::sides()** (1 connections) — `src/io/StxImage.cpp`
+- **StxImage::tracksPerSide()** (1 connections) — `src/io/StxImage.cpp`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (14 shared connections)
-- [Community 34](Community_34.md) (5 shared connections)
-- [Community 125](Community_125.md) (2 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 57](Community_57.md) (1 shared connections)
+- [Community 276](Community_276.md) (17 shared connections)
+- [Community 117](Community_117.md) (11 shared connections)
+- [Community 23](Community_23.md) (4 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
+- [Community 129](Community_129.md) (2 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
+- [Community 408](Community_408.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 413](Community_413.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraTypes.h`
-- `tools/moira_bare_bench.cpp`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 75 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 78 (80%)
+- INFERRED: 20 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

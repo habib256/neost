@@ -1,72 +1,60 @@
 # Community 34
 
-> 133 nodes
+> 53 nodes
 
 ## Key Concepts
 
-- **u8** (91 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Registers** (31 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **MoiraExceptions_cpp.h** (27 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **StackFrame** (25 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **M68kException** (23 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **BusError** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **StatusRegister** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **.didExecute()** (15 connections) — `src/core/Cpu68k.cpp`
-- **.willExecute()** (14 connections) — `src/core/Cpu68k.cpp`
-- **Moira::execBusError()** (13 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **Moira::execInterrupt()** (13 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **Moira::execAddressError()** (11 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **ByteReader** (9 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.peekInstr()** (9 connections) — `extern/moira/Moira/Moira.h`
-- **.clearTraceFlags()** (9 connections) — `extern/moira/Moira/Moira.h`
-- **ByteWriter** (8 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.setSupervisorMode()** (8 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::execException()** (8 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **Moira::execFpuTrap()** (8 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **DoubleFault** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **.getIrqVector()** (7 connections) — `extern/moira/Moira/Moira.h`
-- **.getSR()** (7 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::processException()** (7 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **MoiraInterface.h** (7 connections) — `extern/moira/Moira/MoiraInterface.h`
-- **AddressError** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
-- *... and 108 more nodes in this community*
+- **run_falcon_state.py** (24 connections) — `tools/run_falcon_state.py`
+- **make_hd_image.py** (23 connections) — `tools/make_hd_image.py`
+- **run_falcon_ide.py** (23 connections) — `tools/run_falcon_ide.py`
+- **run_falcon_scsi.py** (22 connections) — `tools/run_falcon_scsi.py`
+- **root_sector()** (11 connections) — `tools/make_hd_image.py`
+- **main()** (10 connections) — `tools/run_falcon_ide.py`
+- **scenarios()** (10 connections) — `tools/run_falcon_state.py`
+- **main()** (9 connections) — `tools/make_hd_image.py`
+- **fat16_volume()** (9 connections) — `tools/run_falcon_ide.py`
+- **main()** (9 connections) — `tools/run_falcon_scsi.py`
+- **part_type()** (8 connections) — `tools/make_hd_image.py`
+- **ide_disk()** (8 connections) — `tools/run_falcon_ide.py`
+- **scsi_disk()** (7 connections) — `tools/run_falcon_scsi.py`
+- **probe_donor()** (6 connections) — `tools/make_hd_image.py`
+- **run()** (6 connections) — `tools/make_hd_image.py`
+- **probed()** (5 connections) — `tools/run_falcon_ide.py`
+- **judge()** (5 connections) — `tools/run_falcon_state.py`
+- **main()** (5 connections) — `tools/run_falcon_state.py`
+- **find_donor()** (4 connections) — `tools/make_hd_image.py`
+- **run_batched()** (4 connections) — `tools/make_hd_image.py`
+- **word_sum()** (4 connections) — `tools/make_hd_image.py`
+- **swap_pairs()** (4 connections) — `tools/run_falcon_ide.py`
+- **media_args()** (4 connections) — `tools/run_falcon_state.py`
+- **Scenario** (3 connections) — `tools/run_falcon_state.py`
+- **_cmd_str()** (3 connections) — `tools/make_hd_image.py`
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (39 shared connections)
-- [Community 16](Community_16.md) (36 shared connections)
-- [Community 166](Community_166.md) (23 shared connections)
-- [Community 284](Community_284.md) (21 shared connections)
-- [Community 9](Community_9.md) (18 shared connections)
-- [Community 112](Community_112.md) (10 shared connections)
-- [Community 134](Community_134.md) (10 shared connections)
-- [Community 57](Community_57.md) (9 shared connections)
-- [Community 391](Community_391.md) (5 shared connections)
-- [Community 183](Community_183.md) (5 shared connections)
-- [Community 129](Community_129.md) (3 shared connections)
-- [Community 0](Community_0.md) (3 shared connections)
+- [Community 26](Community_26.md) (25 shared connections)
+- [Community 247](Community_247.md) (11 shared connections)
+- [Community 3](Community_3.md) (9 shared connections)
+- [Community 204](Community_204.md) (8 shared connections)
+- [Community 61](Community_61.md) (7 shared connections)
+- [Community 79](Community_79.md) (4 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
+- [Community 149](Community_149.md) (2 shared connections)
+- [Community 74](Community_74.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraALU_cpp.h`
-- `extern/moira/Moira/MoiraDasm_cpp.h`
-- `extern/moira/Moira/MoiraDataflow_cpp.h`
-- `extern/moira/Moira/MoiraExceptions_cpp.h`
-- `extern/moira/Moira/MoiraExec_cpp.h`
-- `extern/moira/Moira/MoiraInterface.h`
-- `extern/moira/Moira/MoiraSerialization.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/Moira/StrWriter.h`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.cpp`
-- `tools/moira_bare_bench.cpp`
+- `tools/make_hd_image.py`
+- `tools/run_falcon_ide.py`
+- `tools/run_falcon_scsi.py`
+- `tools/run_falcon_state.py`
 
 ## Audit Trail
 
-- EXTRACTED: 320 (79%)
-- INFERRED: 84 (21%)
+- EXTRACTED: 170 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

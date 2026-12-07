@@ -1,76 +1,78 @@
 # Community 26
 
-> 153 nodes
+> 209 nodes
 
 ## Key Concepts
 
 - **subprocess** (203 connections)
 - **tempfile** (138 connections)
-- **run_falcon_demos.py** (31 connections) — `tools/run_falcon_demos.py`
+- **pathlib** (113 connections)
+- **shutil** (88 connections)
+- **os** (80 connections)
 - **check_headless_options.py** (29 connections) — `tools/check_headless_options.py`
+- **run_os_judges.py** (28 connections) — `tools/run_os_judges.py`
+- **run_tt_boot.py** (19 connections) — `tools/run_tt_boot.py`
 - **main()** (17 connections) — `tools/check_headless_options.py`
 - **rc_of()** (16 connections) — `tools/check_headless_options.py`
+- **audit_vbl_witness.py** (16 connections) — `tools/audit_vbl_witness.py`
+- **run_stblitter_bench.py** (16 connections) — `tools/run_stblitter_bench.py`
+- **sensitivity_unknown.py** (16 connections) — `tools/sensitivity_unknown.py`
 - **check()** (15 connections) — `tools/check_headless_options.py`
-- **run_selftests.py** (14 connections) — `tools/run_selftests.py`
+- **run_stcpu_raster.py** (15 connections) — `tools/run_stcpu_raster.py`
+- **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
+- **run_stcpu_bench.py** (14 connections) — `tools/run_stcpu_bench.py`
 - **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
+- **case_netbsd()** (12 connections) — `tools/run_os_judges.py`
 - **zipfile** (12 connections)
+- **main()** (11 connections) — `tools/audit_vbl_witness.py`
 - **lot_2026_11_12()** (11 connections) — `tools/check_headless_options.py`
+- **main()** (11 connections) — `tools/drive_oracle.py`
+- **main()** (11 connections) — `tools/run_stblitter_bench.py`
 - **test_fpu_transcendental_oracle.py** (11 connections) — `tools/test_fpu_transcendental_oracle.py`
-- **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
-- **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
-- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
-- **check_hog_park.py** (10 connections) — `tools/check_hog_park.py`
-- **run_determinism.py** (10 connections) — `tools/run_determinism.py`
-- **test_fpu_arithmetic_oracle.py** (9 connections) — `tools/test_fpu_arithmetic_oracle.py`
-- **test_fpu_decimal_oracle.py** (9 connections) — `tools/test_fpu_decimal_oracle.py`
-- **test_fpu_next_oracle.py** (9 connections) — `tools/test_fpu_next_oracle.py`
-- **test_fpu_unary_oracle.py** (9 connections) — `tools/test_fpu_unary_oracle.py`
-- **run_auto()** (8 connections) — `tools/run_hatari_suite.py`
-- **check_floppy_companion_destinations()** (8 connections) — `tools/check_headless_options.py`
-- **check_output_errors()** (8 connections) — `tools/check_headless_options.py`
-- **hog_prg()** (8 connections) — `tools/check_hog_park.py`
-- *... and 128 more nodes in this community*
+- *... and 184 more nodes in this community*
 
 ## Relationships
 
-- [Community 18](Community_18.md) (76 shared connections)
-- [Community 32](Community_32.md) (48 shared connections)
-- [Community 36](Community_36.md) (36 shared connections)
-- [Community 3](Community_3.md) (33 shared connections)
-- [Community 372](Community_372.md) (27 shared connections)
-- [Community 247](Community_247.md) (26 shared connections)
-- [Community 147](Community_147.md) (20 shared connections)
-- [Community 8](Community_8.md) (18 shared connections)
-- [Community 80](Community_80.md) (15 shared connections)
-- [Community 151](Community_151.md) (14 shared connections)
-- [Community 191](Community_191.md) (12 shared connections)
-- [Community 149](Community_149.md) (9 shared connections)
+- [Community 61](Community_61.md) (70 shared connections)
+- [Community 79](Community_79.md) (69 shared connections)
+- [Community 275](Community_275.md) (59 shared connections)
+- [Community 36](Community_36.md) (55 shared connections)
+- [Community 247](Community_247.md) (39 shared connections)
+- [Community 204](Community_204.md) (29 shared connections)
+- [Community 151](Community_151.md) (28 shared connections)
+- [Community 74](Community_74.md) (28 shared connections)
+- [Community 19](Community_19.md) (27 shared connections)
+- [Community 34](Community_34.md) (25 shared connections)
+- [Community 46](Community_46.md) (24 shared connections)
+- [Community 149](Community_149.md) (23 shared connections)
 
 ## Source Files
 
+- `tools/audit_citations.py`
+- `tools/audit_tos_patches.py`
+- `tools/audit_vbl_witness.py`
+- `tools/build_stcpu_bench.py`
+- `tools/check_disk_assets.py`
+- `tools/check_fmovecr_oracle.py`
 - `tools/check_frame_grid.py`
 - `tools/check_gui_captures.py`
 - `tools/check_headless_options.py`
 - `tools/check_hog_park.py`
-- `tools/drive.py`
+- `tools/check_slang.py`
+- `tools/drive_oracle.py`
+- `tools/probe_video_load.py`
 - `tools/run_determinism.py`
-- `tools/run_falcon_demos.py`
 - `tools/run_fpu_oracles.py`
 - `tools/run_hatari_suite.py`
-- `tools/run_libretro.py`
+- `tools/run_megaste_diag.py`
 - `tools/run_midi_sequencer.py`
-- `tools/run_selftests.py`
-- `tools/run_sting_boot.py`
-- `tools/test_fpu_arithmetic_oracle.py`
-- `tools/test_fpu_decimal_oracle.py`
-- `tools/test_fpu_next_oracle.py`
-- `tools/test_fpu_transcendental_oracle.py`
-- `tools/test_fpu_unary_oracle.py`
+- `tools/run_os_judges.py`
+- `tools/run_stblitter_bench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 698 (99%)
-- INFERRED: 10 (1%)
+- EXTRACTED: 1115 (99%)
+- INFERRED: 7 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

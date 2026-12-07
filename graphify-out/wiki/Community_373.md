@@ -1,33 +1,40 @@
 # Community 373
 
-> 8 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **.scanAll()** (7 connections) — `src/io/IpfImage.cpp`
-- **.track()** (7 connections) — `src/io/IpfImage.cpp`
-- **be32()** (7 connections) — `src/io/IpfImage.cpp`
-- **.timings()** (6 connections) — `src/io/IpfImage.cpp`
-- **.fail()** (5 connections) — `src/io/IpfImage.cpp`
-- **.parseInfo()** (4 connections) — `src/io/IpfImage.cpp`
-- **.parseImge()** (4 connections) — `src/io/IpfImage.cpp`
-- **.timingSet()** (3 connections) — `src/io/IpfImage.cpp`
+- **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **testSccEchoBrgControl()** (8 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **scc_echo_brg_control_logic.cpp** (6 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.available()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **vector** (1 connections)
+- **channel** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 361](Community_361.md) (10 shared connections)
-- [Community 610](Community_610.md) (4 shared connections)
-- [Community 238](Community_238.md) (2 shared connections)
-- [Community 426](Community_426.md) (1 shared connections)
+- [Community 496](Community_496.md) (4 shared connections)
+- [Community 415](Community_415.md) (3 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/IpfImage.cpp`
+- `tests/scc_echo_brg_control_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 23 (88%)
+- INFERRED: 3 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

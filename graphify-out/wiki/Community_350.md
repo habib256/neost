@@ -1,35 +1,32 @@
 # Community 350
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Rig** (12 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **.bootDue()** (2 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **scheduler** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **MidiDeviceProfiles.hpp** (7 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **DeviceProfile** (6 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **profileFor()** (3 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **string** (1 connections)
+- **channels** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **detail** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **label** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **match** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
 
 ## Relationships
 
-- [Community 287](Community_287.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 129](Community_129.md) (2 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_sci_reset_logic.cpp`
+- `src/audio/MidiDeviceProfiles.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

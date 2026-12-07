@@ -1,41 +1,50 @@
 # Community 425
 
-> 24 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **Profile** (16 connections) — `src/libretro/InputMap.cpp`
-- **string** (13 connections)
-- **parseProfiles()** (10 connections) — `src/libretro/InputMap.cpp`
-- **appendOptions()** (6 connections) — `src/libretro/InputMap.cpp`
-- **selectProfile()** (6 connections) — `src/libretro/InputMap.cpp`
-- **Dev** (6 connections)
-- **vector** (5 connections)
-- **devFromName()** (4 connections) — `src/libretro/InputMap.cpp`
-- **normalizeName()** (4 connections) — `src/libretro/InputMap.cpp`
-- **crc32File()** (3 connections) — `src/libretro/InputMap.cpp`
-- **keep()** (3 connections) — `src/libretro/InputMap.cpp`
-- **loadProfiles()** (3 connections) — `src/libretro/InputMap.cpp`
-- **stemOf()** (3 connections) — `src/libretro/InputMap.cpp`
-- **trim()** (3 connections) — `src/libretro/InputMap.cpp`
-- **validOn()** (3 connections) — `src/libretro/InputMap.cpp`
-- **profileTitle()** (2 connections) — `src/libretro/InputMap.cpp`
-- **binds** (1 connections) — `src/libretro/InputMap.cpp`
-- **crcs** (1 connections) — `src/libretro/InputMap.cpp`
-- **device** (1 connections) — `src/libretro/InputMap.cpp`
-- **hasDevice** (1 connections) — `src/libretro/InputMap.cpp`
-- **labels** (1 connections) — `src/libretro/InputMap.cpp`
-- **names** (1 connections) — `src/libretro/InputMap.cpp`
-- **ports** (1 connections) — `src/libretro/InputMap.cpp`
-- **title** (1 connections) — `src/libretro/InputMap.cpp`
+- **InputMap.cpp** (63 connections) — `src/libretro/InputMap.cpp`
+- **helpLines()** (11 connections) — `src/libretro/InputMap.cpp`
+- **resolvedBind()** (11 connections) — `src/libretro/InputMap.cpp`
+- **effectiveDevice()** (10 connections) — `src/libretro/InputMap.cpp`
+- **publishDescriptors()** (9 connections) — `src/libretro/InputMap.cpp`
+- **padDevice()** (8 connections) — `src/libretro/InputMap.cpp`
+- **step()** (8 connections) — `src/libretro/InputMap.cpp`
+- **activeProfile()** (7 connections) — `src/libretro/InputMap.cpp`
+- **keysFor()** (6 connections) — `src/libretro/InputMap.cpp`
+- **actionLabel()** (5 connections) — `src/libretro/InputMap.cpp`
+- **l3IsDefaultOsk()** (5 connections) — `src/libretro/InputMap.cpp`
+- **oskBindings()** (5 connections) — `src/libretro/InputMap.cpp`
+- **readOptions()** (4 connections) — `src/libretro/InputMap.cpp`
+- **resolvedPortsSwapped()** (4 connections) — `src/libretro/InputMap.cpp`
+- **keysBefore()** (3 connections) — `src/libretro/InputMap.cpp`
+- **readsPad()** (3 connections) — `src/libretro/InputMap.cpp`
+- **applyTurbo()** (2 connections) — `src/libretro/InputMap.cpp`
+- **dpadBits()** (2 connections) — `src/libretro/InputMap.cpp`
+- **get32()** (2 connections) — `src/libretro/InputMap.cpp`
+- **loadState()** (2 connections) — `src/libretro/InputMap.cpp`
+- **put32()** (2 connections) — `src/libretro/InputMap.cpp`
+- **resetRuntime()** (2 connections) — `src/libretro/InputMap.cpp`
+- **saveState()** (2 connections) — `src/libretro/InputMap.cpp`
+- **stickToMouse()** (2 connections) — `src/libretro/InputMap.cpp`
+- **array** (2 connections)
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 189](Community_189.md) (13 shared connections)
-- [Community 538](Community_538.md) (6 shared connections)
-- [Community 596](Community_596.md) (5 shared connections)
+- [Community 146](Community_146.md) (18 shared connections)
+- [Community 487](Community_487.md) (10 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
+- [Community 129](Community_129.md) (3 shared connections)
+- [Community 662](Community_662.md) (1 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
+- [Community 225](Community_225.md) (1 shared connections)
+- [Community 362](Community_362.md) (1 shared connections)
+- [Community 164](Community_164.md) (1 shared connections)
 - [Community 616](Community_616.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
+- [Community 680](Community_680.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 62 (100%)
+- EXTRACTED: 118 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

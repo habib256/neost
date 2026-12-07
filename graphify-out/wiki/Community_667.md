@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **count** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **Checks** (4 connections) — `tests/selftest_scc.cpp`
+- **.equal()** (1 connections) — `tests/selftest_scc.cpp`
+- **failed** (1 connections) — `tests/selftest_scc.cpp`
+- **passed** (1 connections) — `tests/selftest_scc.cpp`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_force_interrupt_logic.cpp`
+- `tests/selftest_scc.cpp`
 
 ## Audit Trail
 

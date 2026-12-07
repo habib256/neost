@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **.equal()** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **count** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **failures** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_timing_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_timing_logic.cpp`
+- **count** (1 connections) — `tests/fdc_timing_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_internal_loopback_logic.cpp`
+- `tests/fdc_timing_logic.cpp`
 
 ## Audit Trail
 

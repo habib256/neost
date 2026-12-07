@@ -14,7 +14,7 @@
 - **IMPLEMENTED.md** (12 connections) — `docs/IMPLEMENTED.md`
 - **REFERENCE_LADDER.md** (12 connections) — `docs/REFERENCE_LADDER.md`
 - **CYCLE_ACCURACY.md** (11 connections) — `docs/CYCLE_ACCURACY.md`
-- **DEV.md** (9 connections) — `DEV.md`
+- **Dev** (9 connections)
 - **CASE_STUDIES.md** (9 connections) — `docs/CASE_STUDIES.md`
 - **EXTENSIONS.md** (9 connections) — `docs/EXTENSIONS.md`
 - **FX68K_BENCH.md** (9 connections) — `docs/FX68K_BENCH.md`
@@ -33,24 +33,23 @@
 
 ## Relationships
 
-- [Community 354](Community_354.md) (4 shared connections)
-- [Community 140](Community_140.md) (3 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 461](Community_461.md) (2 shared connections)
+- [Community 545](Community_545.md) (4 shared connections)
+- [Community 492](Community_492.md) (2 shared connections)
+- [Community 587](Community_587.md) (2 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 411](Community_411.md) (1 shared connections)
 - [Community 567](Community_567.md) (1 shared connections)
-- [Community 492](Community_492.md) (1 shared connections)
+- [Community 184](Community_184.md) (1 shared connections)
 - [Community 632](Community_632.md) (1 shared connections)
-- [Community 212](Community_212.md) (1 shared connections)
-- [Community 638](Community_638.md) (1 shared connections)
-- [Community 399](Community_399.md) (1 shared connections)
+- [Community 154](Community_154.md) (1 shared connections)
+- [Community 509](Community_509.md) (1 shared connections)
+- [Community 203](Community_203.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `CLAUDE.md`
-- `DEV.md`
 - `README.md`
 - `TODO.md`
 - `docs/CASE_STUDIES.md`
@@ -68,6 +67,7 @@
 - `docs/HW_VALIDATION.md`
 - `docs/HYPOTHESES_ST.md`
 - `docs/IMPLEMENTED.md`
+- `docs/KIOSK.md`
 
 ## Audit Trail
 

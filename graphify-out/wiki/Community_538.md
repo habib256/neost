@@ -1,36 +1,29 @@
 # Community 538
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Bind** (13 connections) — `src/libretro/InputMap.hpp`
-- **findAction()** (9 connections) — `src/libretro/InputMap.cpp`
-- **defaultBind()** (7 connections) — `src/libretro/InputMap.cpp`
-- **bindOf()** (4 connections) — `src/libretro/InputMap.cpp`
-- **actionValue()** (3 connections) — `src/libretro/InputMap.cpp`
-- **keyBind()** (3 connections) — `src/libretro/InputMap.cpp`
-- **act** (1 connections) — `src/libretro/InputMap.hpp`
-- **arg** (1 connections) — `src/libretro/InputMap.hpp`
+- **DacSample** (5 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::pendingDac()** (4 connections) — `src/core/Crossbar.cpp`
+- **vector** (1 connections)
+- **date** (1 connections) — `src/core/Crossbar.hpp`
+- **left** (1 connections) — `src/core/Crossbar.hpp`
+- **right** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 425](Community_425.md) (6 shared connections)
-- [Community 189](Community_189.md) (6 shared connections)
-- [Community 596](Community_596.md) (4 shared connections)
-- [Community 529](Community_529.md) (2 shared connections)
-- [Community 616](Community_616.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
-- [Community 502](Community_502.md) (1 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
+- [Community 137](Community_137.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/InputMap.cpp`
-- `src/libretro/InputMap.hpp`
+- `src/core/Crossbar.cpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

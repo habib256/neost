@@ -1,10 +1,11 @@
 # Community 123
 
-> 29 nodes
+> 35 nodes
 
 ## Key Concepts
 
 - **FileHandle** (14 connections) — `src/io/GemdosHd.hpp`
+- **ProcPaths** (11 connections) — `src/io/GemdosHd.hpp`
 - **InternalDta** (10 connections) — `src/io/GemdosHd.hpp`
 - **EmuDrive** (6 connections) — `src/io/GemdosHd.hpp`
 - **string** (6 connections)
@@ -28,13 +29,12 @@
 - **written** (1 connections) — `src/io/GemdosHd.hpp`
 - **addr** (1 connections) — `src/io/GemdosHd.hpp`
 - **atari** (1 connections) — `src/io/GemdosHd.hpp`
-- **centry** (1 connections) — `src/io/GemdosHd.hpp`
-- *... and 4 more nodes in this community*
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 17](Community_17.md) (7 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
+- [Community 17](Community_17.md) (8 shared connections)
+- [Community 47](Community_47.md) (4 shared connections)
 
 ## Source Files
 
@@ -42,7 +42,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 36 (100%)
+- EXTRACTED: 46 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

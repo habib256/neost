@@ -1,15 +1,17 @@
 # Community 179
 
-> 15 nodes
+> 17 nodes
 
 ## Key Concepts
 
 - **Falcon030 expérimental** (16 connections) — `docs/FALCON_BRINGUP.md`
+- **.restoreFalconLines()** (4 connections) — `src/io/Mfp.hpp`
 - **Cycles de bus du 68030** (4 connections) — `docs/FALCON_BRINGUP.md`
 - **Falcon à 68040, générique, expérimental** (4 connections) — `docs/FALCON_BRINGUP.md`
 - **Audio CD** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Démarrer jusqu’au bureau** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Lecteur de CD-ROM** (2 connections) — `docs/FALCON_BRINGUP.md`
+- **Sauvegardes d’état** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Ce que montre le banc (2026-12-05)** (1 connections) — `docs/FALCON_BRINGUP.md`
 - **Critères de clôture du profil expérimental** (1 connections) — `docs/FALCON_BRINGUP.md`
 - **Disque IDE** (1 connections) — `docs/FALCON_BRINGUP.md`
@@ -22,26 +24,28 @@
 
 ## Relationships
 
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
 - [Community 234](Community_234.md) (1 shared connections)
 - [Community 163](Community_163.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 298](Community_298.md) (1 shared connections)
-- [Community 197](Community_197.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
+- [Community 283](Community_283.md) (1 shared connections)
 - [Community 357](Community_357.md) (1 shared connections)
-- [Community 229](Community_229.md) (1 shared connections)
+- [Community 334](Community_334.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/FALCON_BRINGUP.md`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (84%)
-- INFERRED: 4 (16%)
+- EXTRACTED: 22 (76%)
+- INFERRED: 7 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

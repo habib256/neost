@@ -46,10 +46,14 @@ bool looksLikeTosRom(const std::string& path) {
     return looksLikeTosHeader(path, sz) && tosRomSize(sz);
 }
 
+bool isFloppyImageExtension(std::string_view ext) {
+    return ext == ".st" || ext == ".msa" || ext == ".dim" || ext == ".stx" || ext == ".ipf" || ext == ".ctr";
+}
+
 bool isFloppyImageName(const std::string& path) {
     std::string ext = fs::path(path).extension().string();
     for (auto& ch : ext) ch = char(std::tolower(static_cast<unsigned char>(ch)));
-    return ext == ".st" || ext == ".msa" || ext == ".dim" || ext == ".stx" || ext == ".ipf";
+    return isFloppyImageExtension(ext);
 }
 
 // L'en-tête prime sur l'extension : un TOS nommé « .st » reste un TOS. Une

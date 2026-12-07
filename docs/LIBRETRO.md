@@ -55,11 +55,11 @@ alors un pilote ATAPI. Seule, l'image demande le Falcon030 en machine automatiqu
 des titres sur CD-ROM. Dans une liste `.m3u`, la machine suit les disques durs (`.scsi` : TT,
 `.ide` : Falcon), montés avant le lecteur. Le premier disque compact de la liste est dans le
 lecteur ; tous sont des entrées « CD-ROM: » de Disc Control, après les disquettes. Ouvrir le
-tiroir sur un disque compact ne l'éjecte pas. Le refermer sur un autre le change, avec
-l'unit attention ; un tiroir verrouillé par l'Atari refuse. L'état porte l'identité du
-disque. Un état pris avec un autre disque de la liste se reprend : le core remet ce disque.
-Le son du lecteur suit l'option `neost_cd_audio` (sortie ligne mêlée, prise micro du Falcon,
-rien). Un ST imposé refuse l'image. Cas `cdrom_iso` et `cdrom_disc_control` de
+tiroir sur un CD retire le support du lecteur SCSI ou ATAPI. L'invité peut verrouiller le
+lecteur. L'état porte l'identité du disque ou l'absence de support. Le core remet le disque
+de l'état lorsqu'il figure dans la liste. Le son suit l'option `neost_cd_audio` (sortie ligne
+mêlée, Audio In du Falcon avec sélection PSG, prise micro, rien). Un ST imposé refuse l'image.
+Cas `cdrom_iso`, `cdrom_disc_control` et `falcon_cd_audio_in` de
 `tools/run_libretro.py`.
 
 Le Falcon030 se choisit par l'option de machine, ou par un contenu `.ide`. Ses options
@@ -146,6 +146,13 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   Chaque fichier est publié par un renommage : une extraction interrompue ne laisse rien.
   Une archive nommée par une liste `.m3u` ou choisie dans Disc Control donne sa (première)
   disquette ; sans disquette, l'insertion est refusée (cas `archive_as_disk`).
+- **Les ZIP et 7z de médias mixtes** chargés comme contenu acceptent les disques durs et les
+  CD. Une liste dans l'archive garde ses chemins relatifs et ses libellés, y compris les
+  pistes d'une feuille CUE. Sans liste, les feuilles CUE désignent les CD et les ISO à
+  côté servent de pistes. Le lot extrait de médias est borné à 256 Mio.
+- **Les formats de sortie libretro** préfèrent XRGB8888 sans copie. Le cœur convertit en
+  RGB565 si le frontend le demande et utilise 0RGB1555 quand il ne négocie aucun des deux.
+  Le son peut passer par le rappel par blocs ou par celui d'une paire stéréo.
 - **Les options en français** (`SET_CORE_OPTIONS_V2_INTL`) quand RetroArch l'est.
 - **Les ports du netplay** : port 3 « Keyboard (for netplay) », clavier relu à chaque trame
   et rappels ignorés ; port 4 « Mouse (for netplay) ».
@@ -443,7 +450,8 @@ présente sur ce qu'il fait le jour où il paraît.
 2. **Chaque trame** : entrées (`keyEvent`, `mouseEvent`, `setJoysticks`), puis
    `cpu.updateIpl()` une fois, `runFrame()`, `mixEmulatedFrame` (même sans sortie : c'est
    le drainage exigé par `armAudioClocks`), `AvTracker::onFrame`.
-3. **États** : `saveStateWithMedia`, complété par des zéros jusqu'à la borne annoncée par
+3. **États** : `saveStateWithMedia` écrit dans le tampon fourni par libretro, complété
+   par des zéros jusqu'à la borne annoncée par
    `retro_serialize_size` (la taille d'un premier état plus une marge pour GEMDOS) ;
    `loadStateWithMedia` ignore le remplissage. Le module utilise sa fin pour
    enregistrer la fraction d’échantillon audio à reporter sur la prochaine
@@ -616,9 +624,14 @@ Le gain des états vient du CRC-32 d'ARMv8 mené en trois flux au-delà de 48 Ko
 l'état à sa place sans tampon intermédiaire. États identiques à l'octet entre l'ancien et
 le nouveau module, reprises croisées comprises. `tools/build_libretro_pgo.sh` bâtit un
 module PGO+LTO (clang seulement, entraîné par le banc, états identiques au module -O3) ;
-il n'est pas branché sur les paquets. Une sauvegarde se partage aujourd'hui entre le CRC
+il n'est pas branché sur les paquets. Lors de ce relevé, une sauvegarde se partageait entre le CRC
 (47 %), la copie de la RAM et de la disquette (27 %) et le `memcpy` vers le tampon du
-frontend (20 %).
+frontend (20 %). Depuis le 2026-12-07, le sérialiseur écrit directement dans le
+tampon libretro et vérifie sa capacité. Le format reste identique.
+Comparaison sur Apple M1 en Release, en sauvant le même état après reprise, médiane
+de trois séries de 300 appels à `retro_serialize` : 0,241 → 0,187 ms sur ST
+avec disquette et 0,617 → 0,489 ms sur Falcon sans disque. Les états se reprennent
+dans les deux sens et se réécrivent à l'octet.
 
 Profil (`sample` macOS) avant correction : le CRC-32 pesait ~80 % des deux opérations. Après,
 l'instruction CRC32 d'ARMv8 le calcule en 0,29 ms sur 1,87 Mo ; le chemin portable (x86,
@@ -657,9 +670,116 @@ plus vite**, si bien que chaque trame affichée sous anticipation lui coûte de 
 moins. hatariB atteint le bureau en trois fois moins de trames lecteur vide. Rien ici ne
 mesure la fidélité.
 
-Le cœur `hatari` de libretro (buildbot nightly, macOS arm64, sha256 `e4b7efa9…`) n'a pas
-pu être mesuré : dans ce frontend il échoue à capturer un état (« failed to capture save
-state », il passe par un fichier temporaire) et le banc s'arrête là.
+### Comparaison des cœurs libretro
+
+Périmètre du relevé du 2026-12-07 : la gamme Atari ST, STE, TT et Falcon.
+Les cœurs Hatari et hatariB figurent dans le [catalogue Libretro](https://docs.libretro.com/guides/core-list/).
+Les colonnes concurrentes décrivent les fonctions annoncées et les essais ci-dessous.
+[Guide Hatari](https://docs.libretro.com/library/hatari/) ·
+[Guide hatariB](https://docs.libretro.com/library/hatarib/) ·
+[Notes de hatariB 1.1](https://github.com/bbbradsmith/hatariB/releases/tag/1.1)
+
+| Fonction | Hatari libretro | hatariB 1.1 | NeoST |
+|---|---|---|---|
+| Premier démarrage | TOS dans le dossier système | EmuTOS embarqué et TOS externe | EmuTOS embarqué adapté à la machine, TOS externes prioritaires en automatique |
+| Choix de la machine, RAM et démarrage | Options et menu Hatari | Options et directives M3U | Options, M3U, autorun automatique et repli de matériel, RAM ou TOS |
+| Lecteurs A et B | Menu Hatari | M3U et bascule du lecteur par un bouton | M3U/M3U8 avec directives de démarrage, sélection A/B à chaud par option ou bouton assignable, états des deux tiroirs |
+| Images et archives | ST, MSA, DIM, STX, ZIP et IPF annoncés | ST/MSA/DIM/STX, ZIP/ZST/GZ, IPF et CTR via CAPSImg | ST/MSA/DIM/STX, ZIP/ZST/7z/GZ, IPF et CTR intégrés. CTR rejoue jusqu'à cinq tours par piste |
+| Disques durs et CD | Disques durs via le menu | ACSI, SCSI, IDE et GEMDOS, un stockage permanent configurable | Deux emplacements permanents ACSI, SCSI, IDE ou GEMDOS, calques de disques dans les états, CD SCSI et ATAPI avec CD audio |
+| États, anticipation et netplay | Anticipation refusée dans l'essai | Pris en charge | Reprises déterministes testées, y compris les disquettes protégées et les calques des disques durs |
+| Entrées et clavier virtuel | Manette, souris et clavier | Clavier virtuel, mode à frappe unique et remappage | Clavier virtuel tactile et à frappe unique, partage des touches entre sources, profils par jeu et remappage |
+| Image et audio | Réglages du menu Hatari | Bordures, rapport d'image, taux audio et filtres réglables | Cadrage adaptatif, shaders CRT et RF, bruits de lecteur et routage CD |
+| Triches et succès | Intégration non annoncée | Intégrés | Triches et carte mémoire. Déclenchement local vérifié avec rcheevos. Aucun ensemble Atari ST publié dans le catalogue RetroAchievements |
+| Livraison | Buildbot Libretro | Paquets Android, Pi, macOS, Linux et Windows | Paquets Android ARM64, macOS, Linux x86_64 et ARM64, et Windows x86_64 via les builds du projet. Essais RetroArch par plateforme au TODO |
+
+#### Mesure sur Atari ST
+
+Apple M1, une disquette `diskA.st`, le même EmuTOS FR 192 Kio, 320 × 200,
+50 Hz stabilisés. NeoST et hatariB en ST 1 Mio, accélérations de boot et de
+disquette désactivées. hatariB en 68000 à 8 MHz, prélecture et mode cycle-exact
+activés. Hatari est le module macOS ARM64 du Buildbot daté du 2026-12-06, avec
+ses réglages par défaut et une sortie à 44,1 kHz. Mesures du frontend ctypes
+après 1 200 trames, 400 appels de trame, 120 appels par opération d'état et
+180 itérations d'anticipation à une instance. Les valeurs sont des médianes
+d'une passe, susceptibles de varier selon la charge de l'hôte.
+
+| Opération | NeoST | hatariB 1.1 | Hatari 2.6.1-devel |
+|---|---:|---:|---:|
+| Trame seule | 0,88 ms | 1,10 ms | 1,33 ms |
+| Borne d'état demandée par le frontend | 3,67 Mo | 8,39 Mo | 0,14 Mo à l'instant de l'appel |
+| Mesure de la borne | 0,012 ms | 0,0002 ms | 37 ms |
+| Sauvegarde d'état | 0,21 ms | 0,44 ms | 35 ms |
+| Reprise d'état | 0,32 ms | 8,21 ms | Rejeu non vérifié |
+| Trame avec une trame d'anticipation | 2,39 ms | 14,07 ms | Refusée pendant l'enchaînement |
+
+Dans NeoST, la même borne demandait 0,216 ms avec copie et CRC, contre
+0,012 ms avec le compteur d'octets. Ce banc mesure le coût de l'interface et
+de l'émulation sur un contenu au repos. Il n'établit ni la compatibilité des
+collections de jeux, ni l'exactitude du matériel émulé.
+
+Sur le même Mac, le bureau Falcon030 sous EmuTOS avec 4 Mio de ST-RAM
+annonce une borne d'état de 14 279 946 octets. Sur 60 mesures par opération
+après 900 trames de démarrage, les médianes sont 4,69 ms par trame, 0,74 ms
+par sauvegarde, 0,91 ms par reprise et 13,75 ms avec une trame d'anticipation.
+L'essai utilise le frontend de banc, avec image et audio actifs, pendant une
+compilation locale. Le coût d'un jeu et celui de l'interface RetroArch restent
+à mesurer sur le Falcon.
+
+Le firmware embarqué est construit par CMake à partir des images EmuTOS du
+dépôt, 192 Kio FR pour ST/Mega ST, 256 Kio FR pour STE/Mega STE et 512 Kio US
+pour TT/Falcon. Le module lit leur en-tête et les légendes du clavier dans la
+ROM en mémoire. Les états identifient la ROM par ses octets, ce qui permet des
+reprises entre une installation avec le BIOS embarqué et la même ROM en fichier.
+
+L'option `neost_disk_control_drive` choisit A ou B pendant la session. L'action
+assignable `swap_disk_drives` change la cible de Disc Control et des boutons
+disque précédent/suivant. Le bloc `LRB2` garde la sélection en attente de B et
+la cible choisie à la manette. Les états `LRB1` gardent leur sélection de B.
+Les anciens états retrouvent le disque B à partir du FDC. Le clavier à frappe
+unique ouvre le clavier en pause et tient la touche choisie pendant une trame
+émulée. Le relâchement est rejoué après une éventuelle reprise d'état.
+
+Les options `neost_system_disk_1` et `neost_system_disk_2` proposent les images
+et dossiers de `system/neost/harddisks/`. Elles montent jusqu'à deux images ou
+une image et un dossier GEMDOS. Un dossier peut exposer plusieurs lettres de
+lecteur. Les médias installés accompagnent un démarrage sans contenu, sur
+disquette ou sur CD. Un contenu qui définit son propre disque dur ou dossier
+GEMDOS a priorité. Par défaut, les images reçoivent leurs écritures dans une
+copie privée et les dossiers sont protégés. `neost_system_disk_access` peut
+protéger aussi les images ou autoriser les écritures dans le dossier hôte.
+
+Le module Android ARM64 a été chargé par un frontend libretro de test dans
+l'émulateur Android 16 (API 36). Il a démarré sans BIOS externe, fourni 162 trames
+vidéo et 155 356 trames audio, puis sauvegardé et repris un état de 2 934 943
+octets. Les segments ELF du module sont alignés sur 16 Kio.
+
+Le lecteur CTR accepte les captures seules et dans les archives reconnues.
+Le banc libretro vérifie l'échange à chaud et la reprise d'état. Le banc FDC
+vérifie les variations de données et de CRC entre tours, `READ TRACK`, un
+état pris entre le champ ID et les données, et le calque d'écriture après
+remontage. `UZIX280.ctr` fournit cinq tours sur chacune de ses 168 pistes.
+Les 1 760 secteurs sont identiques à la conversion `.img` de KryoFlux sur
+chacun des cinq tours, soit 8 800 comparaisons de secteurs.
+[Capture et image de comparaison](https://hxc2001.com/floppy/forum/viewtopic.php?t=3906)
+
+Le banc IPF vérifie que le CRC d'un secteur faible peut réussir ou échouer
+selon l'octet transmis au DMA et que deux `READ TRACK` peuvent différer.
+En CTR, la convention CAPSImg des courtes zones faibles ne s'applique que
+dans les champs de données au CRC déjà faux et où tous les tours concordent.
+Les longues zones sans flux sont conservées.
+[Analyse matérielle des protections Atari ST](https://info-coach.fr/atari/documents/_mydoc/Atari-Copy-Protection.pdf#page=37)
+
+Le comparatif des démos `cuddly_demos`, `blue_period` et `overscan_demos` donne
+zéro pixel différent sur les captures retenues, avec la même ROM, la même
+machine et la même RAM dans NeoST et Hatari. Le banc aligne la phase de la
+démo par une fenêtre de trames. La campagne NeoST de 81 images sous EmuTOS
+produit 49 écrans classés jeu ou titre, 10 bureaux GEM, 5 écrans noirs et
+17 autres écrans après 3 000 trames. Le classement porte sur l'écran final.
+
+Un programme 68000 écrit un témoin dans la RAM publiée par NeoST. Le moteur
+rcheevos `5a109c7`, lancé avec l'identifiant Atari ST, émet `ACHIEVEMENT_TRIGGERED` à la
+trame 239. Le [catalogue Atari ST](https://retroachievements.org/system/36-atari-st/games)
+n'affichait aucun ensemble de succès publié le 2026-12-07.
 
 ## Ce qui ne change pas
 

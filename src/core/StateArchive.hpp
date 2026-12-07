@@ -21,6 +21,18 @@ public:
     static StateArchive saver(std::vector<uint8_t>& out) {
         StateArchive a; a.loading_ = false; a.out_ = &out; return a;
     }
+    static StateArchive saver(uint8_t* out, size_t capacity) {
+        StateArchive a;
+        a.fixed_ = out;
+        a.capacity_ = capacity;
+        return a;
+    }
+    // Même parcours et mêmes invariants qu'une sauvegarde, sans toucher aux octets.
+    static StateArchive sizer() {
+        StateArchive a;
+        a.sizing_ = true;
+        return a;
+    }
     static StateArchive loader(const uint8_t* p, size_t n) {
         StateArchive a; a.loading_ = true; a.in_ = p; a.inEnd_ = p + n; return a;
     }
@@ -51,6 +63,7 @@ public:
     }
 
     bool loading() const { return loading_; }
+    bool sizing() const { return sizing_; }
     bool ok()      const { return ok_; }
     bool trial()   const { return trial_; }
     bool backup()  const { return !checked_; }
@@ -84,18 +97,36 @@ public:
     }
 
     // Taille écrite jusqu'ici (mode save uniquement — diagnostic NEOST_STATE_MAP).
-    size_t saveSize() const { return out_ ? out_->size() : 0; }
+    size_t saveSize() const { return out_ ? out_->size() : written_; }
+    uint8_t* saveData() const { return out_ ? out_->data() : fixed_; }
+
+    // Réserve une portion du flux à remplir directement (bases des disques durs).
+    uint8_t* appendBytes(size_t n) {
+        if (!ok_) return nullptr;
+        const size_t start = saveSize();
+        if (out_) {
+            out_->resize(start + n);
+        } else {
+            if (n > capacity_ - written_) { ok_ = false; return nullptr; }
+            written_ += n;
+        }
+        return saveData() + start;
+    }
 
     // Transfère n octets bruts (save : append ; load : lit, borne vérifiée).
     void raw(void* p, size_t n) {
         if (n == 0) return;
         if (loading_) {
-            if (in_ + n > inEnd_) { ok_ = false; return; }
+            if (n > static_cast<size_t>(inEnd_ - in_)) { ok_ = false; return; }
             std::memcpy(p, in_, n);
             in_ += n;
-        } else {
+        } else if (sizing_) {
+            written_ += n;
+        } else if (out_) {
             const uint8_t* c = static_cast<const uint8_t*>(p);
             out_->insert(out_->end(), c, c + n);
+        } else if (uint8_t* dst = appendBytes(n)) {
+            std::memcpy(dst, p, n);
         }
     }
 
@@ -209,12 +240,15 @@ public:
 
 private:
     bool loading_ = false;
+    bool sizing_  = false;
     bool ok_      = true;
     bool checked_ = true;                    // faux : copie de secours, sans contrôle
     bool trial_   = false;                   // cf. trialLoader
     bool blank_   = false;                   // cf. blankSaver
     const char* rejected_ = nullptr;
     std::vector<uint8_t>* out_ = nullptr;   // mode save
+    uint8_t* fixed_ = nullptr;             // mode save dans un tampon fourni par l'appelant
+    size_t capacity_ = 0, written_ = 0;
     const uint8_t* in_    = nullptr;         // mode load
     const uint8_t* inEnd_ = nullptr;
 };

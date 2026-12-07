@@ -729,12 +729,12 @@ bool Fdc::sameHostFile(const std::string& a, const std::string& b) {
     return neost::hostfile::sameFile(a, b);
 }
 
-// Fichier compagnon des écritures STX/IPF (cf. Hatari STX_FileNameToSave) : extension
-// .stx ou .ipf remplacée par .wd1772. Deux images distinctes « jeu.stx » et « jeu.ipf »
+// Fichier compagnon des écritures STX/IPF/CTR (cf. Hatari STX_FileNameToSave) : extension
+// .stx, .ipf ou .ctr remplacée par .wd1772. Deux versions du même nom de base
 // partagent donc le même compagnon.
 static std::string wd1772Companion(const std::string& path) {
     std::string out = path;
-    if (hasExtension(out, ".stx") || hasExtension(out, ".ipf")) out.resize(out.size() - 4);
+    if (hasExtension(out, ".stx") || hasExtension(out, ".ipf") || hasExtension(out, ".ctr")) out.resize(out.size() - 4);
     return out + ".wd1772";
 }
 
@@ -756,7 +756,7 @@ std::string Fdc::imageCompanionPath(const std::string& path) {
     uint8_t header[12];
     file.read(reinterpret_cast<char*>(header), sizeof header);
     const auto size = static_cast<std::size_t>(file.gcount());
-    if (hasStxSignature(header, size) || ipf::isIpf(header, size)) return wd1772Companion(path);
+    if (hasStxSignature(header, size) || ipf::hasCapsHeader(header, size)) return wd1772Companion(path);
     return {};
 }
 
@@ -787,12 +787,20 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
     if (!f) { neost::log::err("[FDC] image not found: %s\n", path.c_str()); return false; }
     const std::streamsize n = f.tellg();
     // tellg() peut renvoyer -1 (taille indéterminable) OU 2^63-1 (répertoire sous
-    // Linux, qui N'EST PAS -1) → allocation géante. Borne haute large : les plus
-    // grosses images légitimes (STX multi-révolutions) font ~3 Mo.
+    // Linux, qui N'EST PAS -1) → allocation géante. Seul un conteneur CAPS peut
+    // dépasser la borne usuelle : le CTR peut stocker cinq tours par piste.
     constexpr std::streamsize kMaxImage = 8 * 1024 * 1024;
-    if (n <= 0 || n > kMaxImage) {
+    constexpr std::streamsize kMaxCaps = 64 * 1024 * 1024;
+    std::streamsize limit = kMaxImage;
+    if (n > kMaxImage && n <= kMaxCaps) {
+        uint8_t header[12];
+        f.seekg(0);
+        if (f.read(reinterpret_cast<char*>(header), sizeof header) && ipf::hasCapsHeader(header, sizeof header))
+            limit = kMaxCaps;
+    }
+    if (n <= 0 || n > limit) {
         neost::log::err("[FDC] invalid image (%lld B, max %lld B): %s\n",
-                        static_cast<long long>(n), static_cast<long long>(kMaxImage), path.c_str());
+                        static_cast<long long>(n), static_cast<long long>(limit), path.c_str());
         return false;
     }
     f.seekg(0);
@@ -808,10 +816,10 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
         return false;
     }
 
-    const bool isIpf = ipf::isIpf(raw.data(), raw.size());
+    const bool isCaps = ipf::hasCapsHeader(raw.data(), raw.size());
     const bool isStx = hasStxSignature(raw.data(), raw.size());
-    if (probe && (isIpf || isStx)) return false;
-    std::string companion = (isIpf || isStx) ? wd1772Companion(path) : std::string();
+    if (probe && (isCaps || isStx)) return false;
+    std::string companion = (isCaps || isStx) ? wd1772Companion(path) : std::string();
     if (sameHostFile(path, companion)
         || shareFloppyCompanion(path, companion, other.path, other.wd1772Path)) {
         neost::log::err("[FDC] refused: %s would share a companion file with another floppy file\n",
@@ -819,56 +827,63 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
         return false;
     }
 
-    // Format IPF (SPS/CAPS, bloc « CAPS » en tête) : disquette décrite au niveau du
-    // FLUX DE CELLULES MFM (protections : pistes longues, densité variable, weak
-    // bits). On régénère ce flux (ipf::decode), on le LIT comme le ferait le
-    // WD1772 (ipf::toStx : IDs, champs données, CRC, fuzzy, timing, dump READ
-    // TRACK) et on monte le résultat sur le chemin _STX. Cf. io/IpfImage.hpp.
+    // IPF décrit des cellules MFM, CTR les échantillonne. Les deux passent
+    // par le lecteur WD1772 d'ipf::toStx avant le montage sur le chemin STX.
     const char* fmt = nullptr;
-    std::vector<ipf::TrackRev> ipfRevs;
-    if (isIpf) {
+    std::unique_ptr<StxImage> stx;
+    if (isCaps) {
         std::vector<ipf::CellTrack> cells;
         ipf::Info info;
         std::string err;
         if (!ipf::decode(raw, cells, &info, &err)) {
-            neost::log::err("[FDC] unreadable IPF image (%s): %s — not mounted.\n",
+            neost::log::err("[FDC] unreadable CAPS image (%s): %s — not mounted.\n",
                             err.c_str(), path.c_str());
             return false;
         }
-        std::vector<uint8_t> blob;
+        fmt = info.ctRaw ? "CTR" : "IPF";
         ipf::StxStats st;
-        if (!ipf::toStx(cells, blob, &ipfRevs, &st)) {
-            neost::log::err("[FDC] IPF image has no usable track: %s — not mounted.\n",
-                            path.c_str());
-            return false;
+        unsigned turns = 1;
+        for (const auto& track : cells) turns = std::max(turns, unsigned(track.otherTurns.size() + 1));
+        for (unsigned turn = 0; turn < turns; ++turn) {
+            std::vector<uint8_t> blob;
+            std::vector<ipf::TrackRev> revs;
+            auto image = std::make_unique<StxImage>();
+            if (!ipf::toStx(cells, blob, &revs, turn == 0 ? &st : nullptr, turn)
+                || !image->parse(std::move(blob))) {
+                neost::log::err("[FDC] unreadable %s track in revolution %u: %s — not mounted.\n",
+                                fmt, turn + 1, path.c_str());
+                return false;
+            }
+            for (auto& r : revs)
+                if (auto* t = image->findTrack(r.cylinder, r.head)) {
+                    t->revolutionBytes = uint16_t(r.bytes);
+                    t->capturedDensity = r.capturedDensity;
+                    t->capturedTrackCycles = std::move(r.readTrackCycles);
+                    t->capturedTrackStable = std::move(r.readTrackStable);
+                    for (const auto& weak : r.weakFields) {
+                        if (weak.sector >= t->sectors.size()) continue;
+                        auto& sector = t->sectors[weak.sector];
+                        sector.checkWeakCrc = true;
+                        sector.weakCrcSeed = weak.seed;
+                        sector.weakCrcSuffix = weak.suffix;
+                        sector.weakCrcStable = weak.stable;
+                    }
+                }
+            if (turn == 0) stx = std::move(image);
+            else stx->appendCapture(std::move(image));
         }
-        neost::log::err("[FDC] IPF (%s rel. %u rev. %u): %d tracks, %d sector IDs"
+        neost::log::err("[FDC] %s: %d tracks, %u sampled revolutions max, %d sector IDs on the first"
                                 " (%d bad ID CRC, %d no data, %d bad data CRC, %d deleted,"
                                 " %d weak, %d timed)\n",
-                        info.encoder == 1 ? "CAPS" : "SPS", unsigned(info.release),
-                        unsigned(info.revision), st.tracks, st.sectors, st.idCrcErrors,
+                        fmt, st.tracks, turns, st.sectors, st.idCrcErrors,
                         st.noData, st.dataCrcErrors, st.deleted, st.fuzzySectors, st.timedSectors);
-        raw = std::move(blob);
-        fmt = "IPF";
     } else if (isStx) {
         fmt = "STX";
-    }
-
-    // Format STX (Pasti, en-tête « RSY\0 ») : image disque BAS NIVEAU (pistes/secteurs
-    // bruts, IDs réels, CRC, bits fuzzy, timing) qui préserve les PROTECTIONS. On la
-    // PARSE (StxImage) et le FDC dispatche vers le chemin _STX (champ ID véritable,
-    // statut par secteur, fuzzy/timing) au lieu du modèle .ST « secteur = offset ».
-    // Une IPF arrive ici déjà convertie en STX.
-    std::unique_ptr<StxImage> stx;
-    if (fmt) {
         stx = std::make_unique<StxImage>();
         if (!stx->parse(std::move(raw))) {
             neost::log::err("[FDC] unreadable %s image: %s — not mounted.\n", fmt, path.c_str());
             return false;
         }
-        for (const ipf::TrackRev& r : ipfRevs)      // IPF : durée réelle de chaque tour
-            if (StxImage::Track* t = stx->findTrack(r.cylinder, r.head))
-                t->revolutionBytes = uint16_t(r.bytes);
     }
 
     if (stx) {
@@ -1203,6 +1218,7 @@ int Fdc::computeFloppyDensity(const FloppyDisk& dk, int track, int side) const {
         StxImage::Track* t = dk.stx->findTrack(track, side);
         if (!t)                       trackSize = BYTES_PER_TRACK;
         else if (t->writeReinterpreted) trackSize = t->writeMfmSize;   // piste réécrite (WRITE TRACK)
+        else if (t->capturedDensity) return int(t->capturedDensity);
         else if (t->revolutionBytes)  trackSize = t->revolutionBytes;  // IPF : durée réelle du tour
         else if (t->pTrackImage)      trackSize = t->trackImageSize;
         else if ((t->flags & StxImage::TRACK_FLAG_SECTOR_BLOCK) == 0) trackSize = t->mfmSize / 8;
@@ -1966,11 +1982,9 @@ bool Fdc::foundIdHasNoData() {
     if (driveSel_ < 0) return false;
     FloppyDisk& dk = drive_[driveSel_];
     if (dk.imgType == FloppyDisk::IMG_STX) {
-        StxImage::Track* t = dk.stx->findTrack(dk.headTrack, side_);
-        if (!t || stxNextSector_ < 0 || stxNextSector_ >= t->sectorsCountView()) return false;
-        const StxImage::Sector& sec = t->sectorsView()[stxNextSector_];
-        return (sec.fdcStatus & StxImage::FLAG_RNF) && !(sec.fdcStatus & StxImage::FLAG_CRC)
-            && sec.saveIndex < 0;
+        const auto* sec = foundStxSector();
+        return sec && (sec->fdcStatus & StxImage::FLAG_RNF) && !(sec->fdcStatus & StxImage::FLAG_CRC)
+            && sec->saveIndex < 0;
     }
     if (auto* ov = stOverrideHere())
         if (const auto* s = stOverrideFound(ov)) return !s->hasData;
@@ -2071,41 +2085,61 @@ static constexpr int MFM_BIT = 32;   // 4 µs/bit × 8 MHz = 32 cycles FDC (FDC_
 // octet→cycles à la densité courante (MFM_BIT/dens, MFM_BYTE/dens). En DD (dens=1)
 // les valeurs sont inchangées (32, 256) — aucune régression. Hatari multiplie par la
 // constante DD brute, ce qui désaligne ses positions sur les images HD.
+unsigned Fdc::captureTurn(unsigned turns) const {
+    // L'horloge de l'index appartient à l'état FDC. Elle progresse d'une
+    // période à chaque tour, indépendamment du compteur de délais des commandes.
+    return turns > 1 ? unsigned((indexTime_ / cyclesPerRev()) % turns) : 0;
+}
+
+StxImage::Sector* Fdc::foundStxSector() {
+    auto& dk = drive_[driveSel_];
+    auto* base = dk.stx->findTrack(dk.headTrack, side_);
+    if (!base) return nullptr;
+    auto* track = dk.stx->capturedTrack(*base, unsigned(stxNextSector_) >> 8);
+    const unsigned i = unsigned(stxNextSector_) & 255;
+    return track && i < track->sectorsView().size() ? &track->sectorsView()[i] : nullptr;
+}
+
 int Fdc::nextSectorIDStx(int* pFdcCycles) {
     const int curPos = indexCurrentPosCycles();
     if (curPos < 0) return RET_NO_DRIVE;
     FloppyDisk& dk = drive_[driveSel_];
     StxImage::Track* t = dk.stx->findTrack(dk.headTrack, side_);
-    if (!t || t->sectorsCountView() == 0) return RET_NO_DRIVE;
-    const std::vector<StxImage::Sector>& secs = t->sectorsView();
-    const int nsec = int(secs.size());
+    if (!t) return RET_NO_DRIVE;
 
     const int dens    = densityFactor();
-    const int mfmBit  = MFM_BIT      / dens;     // cellule bit à la densité du média
+    const int mfmBit  = t->capturedDensity && !t->writeReinterpreted ? MFM_BIT : MFM_BIT / dens;
     const int mfmByte = int(MFM_BYTE) / dens;    // octet MFM à la densité du média
-
-    int i;
-    for (i = 0; i < nsec; ++i)
-        if (curPos < int(secs[i].bitPosition) * mfmBit - 4 * mfmByte) break;
-
-    int delay;
-    if (i == nsec) {                            // après le dernier ID → 1er secteur du tour suivant
-        const int trackSize = bytesPerTrackStx(dk.headTrack, side_);
-        delay = trackSize * mfmByte - curPos + int(secs[0].bitPosition) * mfmBit;
-        stxNextSector_ = 0;
-    } else {
-        delay = int(secs[i].bitPosition) * mfmBit - curPos;
-        stxNextSector_ = i;
+    const int period = bytesPerTrackStx(dk.headTrack, side_) * mfmByte;
+    const unsigned turns = t->writeReinterpreted ? 1 : t->captureTurns;
+    const unsigned current = captureTurn(turns);
+    const StxImage::Sector* next = nullptr;
+    int delay = 0;
+    // Un ID absent ce tour-ci peut être lisible au suivant. Garder la référence
+    // au secteur du tour retenu même si le DMA démarre après un nouvel index.
+    for (unsigned ahead = 0; ahead <= turns && !next; ++ahead) {
+        const unsigned turn = (current + ahead) % turns;
+        const auto* capture = dk.stx->capturedTrack(*t, turn);
+        if (!capture) continue;
+        const auto& secs = capture->sectorsView();
+        for (std::size_t i = 0; i < secs.size(); ++i) {
+            delay = int(ahead) * period + int(secs[i].bitPosition) * mfmBit - 4 * mfmByte - curPos;
+            if (delay <= 0 && (turns > 1 || ahead == 0)) continue;
+            if (turns > 1 && ahead && indexCounter_ >= IP_ADDRESS_ID - int(ahead)) return RET_NO_DRIVE;
+            stxNextSector_ = int(turn * 256 + i);
+            next = &secs[i];
+            break;
+        }
     }
-
-    const StxImage::Sector& sec = secs[stxNextSector_];
+    if (!next) return RET_NO_DRIVE;
+    const StxImage::Sector& sec = *next;
     nextID_TR_  = sec.idTrack;
     nextID_SR_  = sec.idSector;
     nextID_LEN_ = sec.idSize;
     // RNF + CRC tous deux posés ⇒ champ ID à CRC erroné ([B] WD177X-00 p. 1-18, S3).
     nextID_CRCOK_ = ((sec.fdcStatus & StxImage::FLAG_RNF) && (sec.fdcStatus & StxImage::FLAG_CRC)) ? 0 : 1;
 
-    delay -= 4 * mfmByte;                        // BitPosition pointe après l'IDAM → reculer aux 3×$A1
+    if (turns > 1) delayIndexPaced_ = true;
     *pFdcCycles = delay;
     return RET_OK;
 }
@@ -2114,9 +2148,9 @@ int Fdc::nextSectorIDStx(int* pFdcCycles) {
 // (aléatoire à chaque lecture) et TIMING variable. Cf. FDC_ReadSector_STX.
 uint8_t Fdc::readSectorStx(int* pSize) {
     FloppyDisk& dk = drive_[driveSel_];
-    StxImage::Track* t = dk.stx->findTrack(dk.headTrack, side_);
-    if (!t || stxNextSector_ < 0 || stxNextSector_ >= t->sectorsCountView()) return STR_RNF;
-    StxImage::Sector& sec = t->sectorsView()[stxNextSector_];
+    auto* found = foundStxSector();
+    if (!found) return STR_RNF;
+    auto& sec = *found;
     // RNF sans overlay : ID sans champ de données (Pasti). Un Write Sector lui en a écrit un.
     if ((sec.fdcStatus & StxImage::FLAG_RNF) && sec.saveIndex < 0) return STR_RNF;
 
@@ -2139,6 +2173,8 @@ uint8_t Fdc::readSectorStx(int* pSize) {
     if (readTime == 0) readTime = 32u * sec.sectorSize / uint32_t(densityFactor());
     readTime *= 8;                                        // µs → cycles FDC à 8 MHz
 
+    const bool liveCrc = !writeData && sec.checkWeakCrc;
+    uint16_t crc = sec.weakCrcSeed;
     double totalPrev = 0;
     for (int i = 0; i < sec.sectorSize; ++i) {
         uint8_t byte;
@@ -2166,11 +2202,19 @@ uint8_t Fdc::readSectorStx(int* pSize) {
             timing = uint16_t(std::rint(totalCur - totalPrev));
             totalPrev += timing;
         }
+        if (liveCrc) crc = ipf::crc16Ccitt(&byte, 1, crc);
         bufferAddTiming(byte, timing);
     }
     // Un secteur réécrit porte un champ données neuf au CRC juste : l'erreur CRC
     // d'origine (champ données) ne survit pas à l'écriture.
     if (writeData) return recordType;
+    if (liveCrc) {
+        uint16_t suffix = sec.weakCrcSuffix;
+        if (sec.weakCrcStable != 0xffff)
+            suffix = uint16_t((suffix & sec.weakCrcStable) | (rngNext() & uint16_t(~sec.weakCrcStable)));
+        const uint8_t bytes[] = {uint8_t(suffix >> 8), uint8_t(suffix)};
+        return (ipf::crc16Ccitt(bytes, sizeof bytes, crc) ? STR_CRC : 0) | recordType;
+    }
     return (sec.fdcStatus & StxImage::FLAG_CRC) | recordType;
 }
 
@@ -2179,9 +2223,9 @@ uint8_t Fdc::readSectorStx(int* pSize) {
 // prochain montage de la STX, les écritures sont restaurées. Cf. FDC_WriteSector_STX.
 uint8_t Fdc::writeSectorStx(int size) {
     FloppyDisk& dk = drive_[driveSel_];
-    StxImage::Track* t = dk.stx->findTrack(dk.headTrack, side_);
-    if (!t || stxNextSector_ < 0 || stxNextSector_ >= t->sectorsCountView()) return STR_RNF;
-    StxImage::Sector& sec = t->sectorsView()[stxNextSector_];
+    auto* found = foundStxSector();
+    if (!found) return STR_RNF;
+    auto& sec = *found;
     // RNF + CRC = CRC d'ID faux (Pasti) : jamais retenu par WS_CHECK, refusé par sûreté.
     // RNF seul = ID sans champ de données : le WD1772 ne cherche pas de marque avant
     // d'écrire, il écrit la sienne 22 octets après le CRC d'ID ([B] WD177X-00 p. 1-9,
@@ -2211,6 +2255,7 @@ uint8_t Fdc::writeSectorStx(int size) {
         ss.data.resize(sec.sectorSize, 0);
         dk.stx->saveSectors.push_back(std::move(ss));
         sec.saveIndex = int(dk.stx->saveSectors.size()) - 1;
+        dk.stx->bindCapturedWrite(sec.saveIndex);
     }
     auto& save = dk.stx->saveSectors[sec.saveIndex];
     save.used = true;
@@ -2262,16 +2307,7 @@ uint8_t Fdc::writeTrackStx() {
     st.side  = side_;
     st.data.assign(buf_.begin(), buf_.end());
 
-    // sectorsView() : sur une piste DÉJÀ réinterprétée, les overlays vivent sur
-    // writeSectors — que reinterpretSaveTrack va effacer juste après. Ne parcourir que
-    // t->sectors laissait donc des entrées « used » devenues inatteignables, réécrites
-    // dans le .wd1772 à chaque sauvegarde (fichier qui grossit sans fin) et rejetées
-    // au chargement suivant.
-    for (StxImage::Sector& sec : t->sectorsView())   // invalide les 'write sector' précédents
-        if (sec.saveIndex >= 0) {
-            dk.stx->saveSectors[sec.saveIndex].used = false;
-            sec.saveIndex = -1;
-        }
+    dk.stx->clearTrackWrites(*t);                  // efface aussi les calques des tours CTR
     dk.stx->reinterpretSaveTrack(*t);              // flux → secteurs relus à la place de l'original
     stxPersist(dk);
     return 0;
@@ -2310,10 +2346,9 @@ void Fdc::stxPersist(FloppyDisk& dk) {
 
 // READ ADDRESS sur STX : renvoie le VRAI champ ID du secteur. Cf. FDC_ReadAddress_STX.
 uint8_t Fdc::readAddressStx() {
-    FloppyDisk& dk = drive_[driveSel_];
-    StxImage::Track* t = dk.stx->findTrack(dk.headTrack, side_);
-    if (!t || stxNextSector_ < 0 || stxNextSector_ >= t->sectorsCountView()) return STR_RNF;
-    const StxImage::Sector& sec = t->sectorsView()[stxNextSector_];
+    const auto* found = foundStxSector();
+    if (!found) return STR_RNF;
+    const auto& sec = *found;
     bufferAdd(sec.idTrack);
     bufferAdd(sec.idHead);
     bufferAdd(sec.idSector);
@@ -2429,8 +2464,18 @@ uint8_t Fdc::readTrackStx(int track, int side) {
         for (int i = 0; i < bytesPerTrackStx(track, side); ++i) bufferAdd(uint8_t(rngNext()));
         return 0;
     }
+    if (auto* capture = dk.stx->capturedTrack(*t, captureTurn(t->captureTurns))) t = capture;
     if (t->pTrackImage && !t->writeReinterpreted) {     // conserver la disposition originale
-        const auto bytes = stxTrackWithSectorWrites(*t, dk.stx->saveSectors);
+        auto bytes = stxTrackWithSectorWrites(*t, dk.stx->saveSectors);
+        if (t->capturedTrackStable.size() == bytes.size())
+            for (std::size_t i = 0; i < bytes.size(); ++i) {
+                const auto mask = t->capturedTrackStable[i];
+                if (mask != 0xff) bytes[i] = uint8_t((bytes[i] & mask) | (rngNext() & uint8_t(~mask)));
+            }
+        if (t->capturedTrackCycles.size() == bytes.size()) {
+            for (std::size_t i = 0; i < bytes.size(); ++i) bufferAddTiming(bytes[i], t->capturedTrackCycles[i]);
+            return 0;
+        }
         const double readTime = 8000000.0 / 5.0;        // 1 tour à 300 tr/min
         double totalPrev = 0;
         for (int i = 0; i < t->trackImageSize; ++i) {

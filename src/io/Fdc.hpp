@@ -360,7 +360,7 @@ public:
         // ÉCRITURE pour writeSectorStx (sec.saveIndex). Chez Hatari le champ
         // homologue est un uint8_t, donc structurellement positif ; NeoST l'a
         // élargi en int sans reposer la borne.
-        ar.check(stxNextSector_ >= 0 && stxNextSector_ < 256);
+        ar.check(stxNextSector_ >= 0 && unsigned(stxNextSector_) < 256 * StxImage::kMaxCaptureTurns);
 
         // --- Modèle rotationnel (impulsion d'index + PRNG de phase) ---
         ar(indexTime_);
@@ -566,6 +566,8 @@ private:
     uint8_t  writeSectorStx(int size);
     uint8_t  readAddressStx();
     uint8_t  readTrackStx(int track, int side);
+    unsigned captureTurn(unsigned turns) const;
+    StxImage::Sector* foundStxSector();
     uint8_t  writeTrackStx();                   // WRITE TRACK sur STX (flux brut conservé)
     void     stxPersist(FloppyDisk& dk);        // recopie les overlays dans le .wd1772
 
@@ -726,7 +728,7 @@ private:
 
     // Champ ID du prochain secteur (rempli par nextSectorID()).
     uint8_t  nextID_TR_ = 0, nextID_SR_ = 1, nextID_LEN_ = 2, nextID_CRCOK_ = 1;
-    int      stxNextSector_ = 0;     // index du secteur STX trouvé (cf. nextSectorIDStx)
+    int      stxNextSector_ = 0;     // secteur STX (octet bas), tour CTR (octet suivant)
 
     // Position rotationnelle : cycle CPU de la dernière impulsion d'index (0 =
     // inconnue) et PRNG déterministe pour la phase initiale (reproductible →

@@ -1,47 +1,40 @@
 # Community 292
 
-> 19 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **CompDiskCatalog** (23 connections) — `src/io/CompDisks.hpp`
-- **CompDiskInfo** (8 connections) — `src/io/CompDisks.hpp`
-- **.size()** (5 connections) — `src/io/CompDisks.hpp`
-- **Key** (4 connections) — `src/io/CompDisks.hpp`
-- **string** (3 connections)
-- **size_t** (2 connections)
+- **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **testSccEchoBrgConfig()** (8 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **scc_echo_brg_config_logic.cpp** (6 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.available()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_brg_config_logic.cpp`
 - **vector** (1 connections)
-- **byNormalizedStem_** (1 connections) — `src/io/CompDisks.hpp`
-- **byNumber_** (1 connections) — `src/io/CompDisks.hpp`
-- **byStem_** (1 connections) — `src/io/CompDisks.hpp`
-- **entries_** (1 connections) — `src/io/CompDisks.hpp`
-- **fileKeys_** (1 connections) — `src/io/CompDisks.hpp`
-- **letters** (1 connections) — `src/io/CompDisks.hpp`
-- **number** (1 connections) — `src/io/CompDisks.hpp`
-- **lgdByPath_** (1 connections) — `src/io/CompDisks.hpp`
-- **teamKeys_** (1 connections) — `src/io/CompDisks.hpp`
-- **games** (1 connections) — `src/io/CompDisks.hpp`
-- **name** (1 connections) — `src/io/CompDisks.hpp`
-- **team** (1 connections) — `src/io/CompDisks.hpp`
+- **channel** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 303](Community_303.md) (7 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 134](Community_134.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 11](Community_11.md) (1 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
+- [Community 496](Community_496.md) (4 shared connections)
+- [Community 415](Community_415.md) (3 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.hpp`
+- `tests/scc_echo_brg_config_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 23 (88%)
+- INFERRED: 3 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

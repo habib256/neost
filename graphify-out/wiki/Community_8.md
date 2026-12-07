@@ -1,63 +1,65 @@
 # Community 8
 
-> 57 nodes
+> 48 nodes
 
 ## Key Concepts
 
-- **run_falcon_state.py** (24 connections) — `tools/run_falcon_state.py`
-- **make_hd_image.py** (23 connections) — `tools/make_hd_image.py`
-- **run_falcon_ide.py** (23 connections) — `tools/run_falcon_ide.py`
-- **run_falcon_scsi.py** (22 connections) — `tools/run_falcon_scsi.py`
-- **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
-- **root_sector()** (11 connections) — `tools/make_hd_image.py`
-- **main()** (10 connections) — `tools/run_falcon_ide.py`
-- **scenarios()** (10 connections) — `tools/run_falcon_state.py`
-- **main()** (9 connections) — `tools/make_hd_image.py`
-- **fat16_volume()** (9 connections) — `tools/run_falcon_ide.py`
-- **main()** (9 connections) — `tools/run_falcon_scsi.py`
-- **part_type()** (8 connections) — `tools/make_hd_image.py`
-- **ide_disk()** (8 connections) — `tools/run_falcon_ide.py`
-- **scsi_disk()** (7 connections) — `tools/run_falcon_scsi.py`
-- **probe_donor()** (6 connections) — `tools/make_hd_image.py`
-- **run()** (6 connections) — `tools/make_hd_image.py`
-- **main()** (6 connections) — `tools/run_tt_scsi.py`
-- **native_boot()** (6 connections) — `tools/run_tt_scsi.py`
-- **probed()** (5 connections) — `tools/run_falcon_ide.py`
-- **judge()** (5 connections) — `tools/run_falcon_state.py`
-- **main()** (5 connections) — `tools/run_falcon_state.py`
-- **find_donor()** (4 connections) — `tools/make_hd_image.py`
-- **run_batched()** (4 connections) — `tools/make_hd_image.py`
-- **word_sum()** (4 connections) — `tools/make_hd_image.py`
-- **swap_pairs()** (4 connections) — `tools/run_falcon_ide.py`
-- *... and 32 more nodes in this community*
+- **Moira — copie vendorisée (fork NeoST)** (35 connections) — `extern/moira/NEOST_VENDOR.md`
+- **DataCycle** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **.instrStreamRead()** (10 connections) — `extern/moira/Moira/Moira.h`
+- **.watchAccessRead()** (6 connections) — `extern/moira/Moira/Moira.h`
+- **Ce que NeoST attend du cœur** (6 connections) — `docs/CPU_SWAP_GATE.md`
+- **Watchpoints sur adresses normalisées, flux d'instructions strict (2026-11-30, chasse)** (6 connections) — `extern/moira/NEOST_VENDOR.md`
+- **.execute()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **.executeUntil()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **.halt()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **Mise à jour amont du 2026-11-30 (2) : `67e7a468` → `57a7035f`** (5 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Watchpoints de plage typés (2026-11-30)** (5 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Abort** (3 connections) — `src/core/EmuFiber.hpp`
+- **.checkForIrq()** (3 connections) — `extern/moira/Moira/Moira.h`
+- **.heatFetching()** (3 connections) — `src/core/Cpu68k.cpp`
+- **Blit HOG : la trame continue, l'hôte reprend la main (2026-11-11)** (3 connections) — `CHANGELOG.md`
+- **Instruction garée (coroutine de `runFrame`)** (3 connections) — `docs/CPU_SWAP_GATE.md`
+- **Membres internes touchés** (3 connections) — `docs/CPU_SWAP_GATE.md`
+- **Patches de NeoST à vérifier à chaque import** (3 connections) — `docs/CPU_SWAP_GATE.md`
+- **MC68030 : trame de bus error autoportante et bit RM (2026-11-30)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Patch local : STOP niveau-sensible (2026-07-03)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Méthodes surchargées** (2 connections) — `docs/CPU_SWAP_GATE.md`
+- **MC68030 : interruption en attente au RTE d'un cycle complété (2026-12-03)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030 : remise du cache de données selon la forme fiea (2026-12-05, lot fin)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Patch local : instruction illégale délégable (`illegalOpcodeHook`) (2026-10-01)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Patch local : reset gardé (2026-07-08)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 26](Community_26.md) (18 shared connections)
-- [Community 3](Community_3.md) (13 shared connections)
-- [Community 18](Community_18.md) (12 shared connections)
-- [Community 247](Community_247.md) (11 shared connections)
-- [Community 204](Community_204.md) (9 shared connections)
-- [Community 372](Community_372.md) (5 shared connections)
-- [Community 32](Community_32.md) (4 shared connections)
-- [Community 151](Community_151.md) (3 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 70](Community_70.md) (2 shared connections)
-- [Community 149](Community_149.md) (2 shared connections)
-- [Community 564](Community_564.md) (1 shared connections)
+- [Community 16](Community_16.md) (10 shared connections)
+- [Community 166](Community_166.md) (6 shared connections)
+- [Community 284](Community_284.md) (5 shared connections)
+- [Community 134](Community_134.md) (5 shared connections)
+- [Community 391](Community_391.md) (5 shared connections)
+- [Community 9](Community_9.md) (3 shared connections)
+- [Community 2](Community_2.md) (2 shared connections)
+- [Community 59](Community_59.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_hd_image.py`
-- `tools/run_falcon_ide.py`
-- `tools/run_falcon_scsi.py`
-- `tools/run_falcon_state.py`
-- `tools/run_tt_scsi.py`
+- `CHANGELOG.md`
+- `docs/CPU_SWAP_GATE.md`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/NEOST_VENDOR.md`
+- `src/core/Cpu68k.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 191 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 68 (65%)
+- INFERRED: 37 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

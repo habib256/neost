@@ -1,63 +1,65 @@
 # Community 140
 
-> 61 nodes
+> 43 nodes
 
 ## Key Concepts
 
-- **CartridgeKey** (56 connections) — `src/io/CartridgeKey.hpp`
-- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
-- **CartridgeKey.cpp** (12 connections) — `src/io/CartridgeKey.cpp`
-- **Les extensions, une par une** (10 connections) — `docs/EXTENSIONS.md`
-- **Mode borne (kiosk)** (10 connections) — `docs/KIOSK.md`
-- **.serialize()** (7 connections) — `src/io/CartridgeKey.hpp`
-- **.cartRead()** (6 connections) — `src/io/CartridgeKey.hpp`
-- **.setModel()** (6 connections) — `src/io/CartridgeKey.hpp`
-- **.clockN()** (5 connections) — `src/io/CartridgeKey.hpp`
-- **.replay()** (5 connections) — `src/io/CartridgeKey.hpp`
-- **.rom4Listen()** (5 connections) — `src/io/CartridgeKey.hpp`
-- **.udsCycle()** (5 connections) — `src/io/CartridgeKey.hpp`
-- **.clock2()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **.clock3()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **.rom3Read()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **.ster()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **Clé Steinberg — dongle Cubase sur le port cartouche (`--dongle`, GUI Dongles)** (3 connections) — `docs/EXTENSIONS.md`
-- **Bus, bus error & cartouches de diagnostic** (3 connections) — `docs/IMPLEMENTED.md`
-- **Ports, cartouches et clés** (3 connections) — `docs/IMPLEMENTED.md`
-- **.outputByte()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **.reset()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **.reset()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **CartridgeKey::outputByte()** (2 connections) — `src/io/CartridgeKey.cpp`
-- **CartridgeKey::reset()** (2 connections) — `src/io/CartridgeKey.cpp`
-- **.rom4Read()** (2 connections) — `src/io/CartridgeKey.hpp`
-- *... and 36 more nodes in this community*
+- **AppConfig.cpp** (40 connections) — `src/gui/AppConfig.cpp`
+- **parseConfigLine()** (26 connections) — `src/gui/AppConfig.cpp`
+- **string** (23 connections)
+- **Frontend & outillage** (16 connections) — `docs/IMPLEMENTED.md`
+- **parseTtRamMiB()** (14 connections) — `src/core/MachineType.hpp`
+- **testConfigParser()** (14 connections) — `tests/selftest_logic.cpp`
+- **writeConfigKeys()** (13 connections) — `src/gui/AppConfig.cpp`
+- **writeConfigAtomic()** (11 connections) — `src/gui/AppConfig.cpp`
+- **cfgPath()** (10 connections) — `src/gui/AppConfig.cpp`
+- **loadProfileInto()** (7 connections) — `src/gui/AppConfig.cpp`
+- **persistableConfig()** (6 connections) — `src/gui/AppConfig.cpp`
+- **trimConfigLine()** (6 connections) — `src/gui/AppConfig.cpp`
+- **Profils de réglages nommés (2026-08-10)** (6 connections) — `CHANGELOG.md`
+- **loadConfig()** (5 connections) — `src/gui/AppConfig.cpp`
+- **parseChannelMask()** (5 connections) — `src/gui/AppConfig.cpp`
+- **parseRtcConfig()** (5 connections) — `src/gui/AppConfig.cpp`
+- **saveProfile()** (5 connections) — `src/gui/AppConfig.cpp`
+- **stateFilePath()** (5 connections) — `src/gui/AppConfig.cpp`
+- **MouseScale.hpp** (5 connections) — `src/util/MouseScale.hpp`
+- **decodeRecords()** (4 connections) — `src/gui/AppConfig.cpp`
+- **formatChannelMask()** (4 connections) — `src/gui/AppConfig.cpp`
+- **listProfiles()** (4 connections) — `src/gui/AppConfig.cpp`
+- **mixGain()** (4 connections) — `src/gui/AppConfig.cpp`
+- **parseModemListen()** (4 connections) — `src/gui/AppConfig.cpp`
+- **profileFileName()** (4 connections) — `src/gui/AppConfig.cpp`
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 150](Community_150.md) (9 shared connections)
-- [Community 19](Community_19.md) (6 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 129](Community_129.md) (3 shared connections)
-- [Community 232](Community_232.md) (3 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 68](Community_68.md) (2 shared connections)
-- [Community 234](Community_234.md) (2 shared connections)
-- [Community 644](Community_644.md) (2 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
+- [Community 24](Community_24.md) (16 shared connections)
+- [Community 214](Community_214.md) (11 shared connections)
+- [Community 21](Community_21.md) (9 shared connections)
+- [Community 102](Community_102.md) (8 shared connections)
+- [Community 130](Community_130.md) (8 shared connections)
+- [Community 550](Community_550.md) (6 shared connections)
+- [Community 129](Community_129.md) (5 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
+- [Community 92](Community_92.md) (2 shared connections)
+- [Community 99](Community_99.md) (2 shared connections)
+- [Community 492](Community_492.md) (2 shared connections)
+- [Community 134](Community_134.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/EXTENSIONS.md`
+- `CHANGELOG.md`
 - `docs/IMPLEMENTED.md`
-- `docs/KIOSK.md`
-- `src/io/CartridgeKey.cpp`
-- `src/io/CartridgeKey.hpp`
+- `docs/TT_BRINGUP.md`
+- `src/core/MachineType.hpp`
+- `src/gui/AppConfig.cpp`
+- `src/util/MouseScale.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 109 (77%)
-- INFERRED: 33 (23%)
+- EXTRACTED: 115 (58%)
+- INFERRED: 83 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

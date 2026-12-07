@@ -1,6 +1,6 @@
 # Community 349
 
-> 51 nodes
+> 52 nodes
 
 ## Key Concepts
 
@@ -11,6 +11,7 @@
 - **Lzma2Dec.c** (14 connections) — `extern/lzma/Lzma2Dec.c`
 - **Lzma2Dec_DecodeToDic()** (13 connections) — `extern/lzma/Lzma2Dec.c`
 - **CLzmaDec** (13 connections)
+- **SzDecodeLzma()** (11 connections) — `extern/lzma/7zDec.c`
 - **SzDecodeLzma2()** (10 connections) — `extern/lzma/7zDec.c`
 - **Lzma2Decode()** (10 connections) — `extern/lzma/Lzma2Dec.c`
 - **LzmaDec_Allocate()** (10 connections) — `extern/lzma/LzmaDec.c`
@@ -28,22 +29,20 @@
 - **LzmaProps_Decode()** (6 connections) — `extern/lzma/LzmaDec.c`
 - **Lzma2Dec_Init()** (5 connections) — `extern/lzma/Lzma2Dec.c`
 - **Lzma2Dec_UpdateState()** (5 connections) — `extern/lzma/Lzma2Dec.c`
-- **LzmaDec_UpdateWithUncompressed()** (5 connections) — `extern/lzma/Lzma2Dec.c`
-- *... and 26 more nodes in this community*
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 233](Community_233.md) (20 shared connections)
-- [Community 185](Community_185.md) (14 shared connections)
+- [Community 113](Community_113.md) (19 shared connections)
+- [Community 233](Community_233.md) (18 shared connections)
 - [Community 285](Community_285.md) (13 shared connections)
-- [Community 353](Community_353.md) (9 shared connections)
+- [Community 353](Community_353.md) (5 shared connections)
 - [Community 305](Community_305.md) (5 shared connections)
-- [Community 113](Community_113.md) (4 shared connections)
-- [Community 576](Community_576.md) (2 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
+- [Community 531](Community_531.md) (5 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
 - [Community 263](Community_263.md) (1 shared connections)
-- [Community 487](Community_487.md) (1 shared connections)
-- [Community 531](Community_531.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
 
 ## Source Files
 
@@ -58,7 +57,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 206 (95%)
+- EXTRACTED: 211 (95%)
 - INFERRED: 10 (5%)
 - AMBIGUOUS: 0 (0%)
 

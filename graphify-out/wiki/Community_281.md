@@ -1,41 +1,69 @@
 # Community 281
 
-> 14 nodes
+> 68 nodes
 
 ## Key Concepts
 
-- **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **testSccEchoBrgControl()** (8 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.BrgControlRig()** (6 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **vector** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
+- **.write8()** (88 connections) — `src/io/Fdc.hpp`
+- **.read8()** (63 connections) — `src/io/Fdc.hpp`
+- **Rig** (23 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **Rig** (19 connections) — `tests/fdc_register_logic.cpp`
+- **.writeAcsi()** (18 connections) — `src/io/Fdc.hpp`
+- **Fdc::acsiDmaTransfer()** (17 connections) — `src/io/Fdc.cpp`
+- **FDC WD1772 et DMA** (14 connections) — `docs/MAME_DIVERGENCES.md`
+- **Écarts voulus — socle, bus, FDC (ne pas réaligner)** (11 connections) — `docs/HATARI_DIVERGENCES.md`
+- **testAcsiTransfer()** (10 connections) — `tests/acsi_transfer_logic.cpp`
+- **.dataLen()** (9 connections) — `src/io/Acsi.hpp`
+- **.status()** (9 connections) — `src/io/Acsi.hpp`
+- **.refreshDriveSide()** (8 connections) — `src/io/Fdc.hpp`
+- **.fdcToBusChained()** (7 connections) — `src/io/Fdc.hpp`
+- **.fdcToBusCycles()** (7 connections) — `src/io/Fdc.hpp`
+- **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
+- **.falconScsiWrite()** (6 connections) — `src/io/Fdc.hpp`
+- **.registerWait()** (6 connections) — `src/io/Fdc.hpp`
+- **.reg()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **3.4 Son — YM2149, DMA STE, Microwire** (5 connections) — `TODO.md`
+- **.clearHdcIrq()** (4 connections) — `src/io/Fdc.hpp`
+- **.dmaResetFifo()** (4 connections) — `src/io/Fdc.hpp`
+- **.mode()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.setFalconWiring()** (4 connections) — `src/io/Mfp.hpp`
+- *... and 43 more nodes in this community*
 
 ## Relationships
 
-- [Community 452](Community_452.md) (3 shared connections)
-- [Community 88](Community_88.md) (3 shared connections)
-- [Community 306](Community_306.md) (3 shared connections)
-- [Community 287](Community_287.md) (2 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
+- [Community 12](Community_12.md) (53 shared connections)
+- [Community 103](Community_103.md) (12 shared connections)
+- [Community 39](Community_39.md) (11 shared connections)
+- [Community 548](Community_548.md) (9 shared connections)
+- [Community 178](Community_178.md) (8 shared connections)
+- [Community 14](Community_14.md) (7 shared connections)
+- [Community 207](Community_207.md) (5 shared connections)
+- [Community 245](Community_245.md) (5 shared connections)
+- [Community 200](Community_200.md) (5 shared connections)
+- [Community 159](Community_159.md) (5 shared connections)
+- [Community 125](Community_125.md) (5 shared connections)
+- [Community 180](Community_180.md) (5 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_brg_control_logic.cpp`
+- `TODO.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/MAME_DIVERGENCES.md`
+- `src/io/Acsi.hpp`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/Mfp.hpp`
+- `src/io/Scc.hpp`
+- `tests/acsi_transfer_logic.cpp`
+- `tests/fdc_register_logic.cpp`
+- `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (72%)
-- INFERRED: 8 (28%)
+- EXTRACTED: 102 (30%)
+- INFERRED: 234 (70%)
 - AMBIGUOUS: 0 (0%)
 
 ---

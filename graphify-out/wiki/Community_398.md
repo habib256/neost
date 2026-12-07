@@ -1,51 +1,48 @@
 # Community 398
 
-> 14 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **App::modemApply()** (13 connections) — `src/gui/App.cpp`
-- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
-- **.validDomains()** (6 connections) — `src/net/NatBackend.hpp`
-- **makeMfpModemPort()** (6 connections) — `src/net/HayesModem.cpp`
-- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
-- **.serialBaud()** (3 connections) — `src/io/Mfp.hpp`
-- **Mfp** (3 connections)
-- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
-- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
-- **.baud()** (2 connections) — `src/net/HayesModem.cpp`
-- **.setDcd()** (2 connections) — `src/net/HayesModem.cpp`
-- **.setRi()** (2 connections) — `src/net/HayesModem.cpp`
-- **unique_ptr** (2 connections)
-- **lines_** (1 connections) — `src/net/HayesModem.cpp`
+- **2026-12-04 — TT030 et Falcon030 : restes des lots** (18 connections) — `CHANGELOG.md`
+- **.setFalconOutput()** (7 connections) — `src/core/Machine.hpp`
+- **.setTtSpeaker()** (5 connections) — `src/core/Machine.hpp`
+- **2026-12-04 — GUI, configuration et paquets du TT et du Falcon** (5 connections) — `CHANGELOG.md`
+- **App::soundOutputApply()** (4 connections) — `src/gui/App.cpp`
+- **.ciin()** (3 connections) — `src/core/Cpu68k.cpp`
+- **.falconPaletteByte()** (3 connections) — `src/core/Videl.hpp`
+- **.sleeping()** (2 connections) — `src/core/Cpu68k.hpp`
+- **.stepInstruction()** (2 connections) — `src/core/Machine.hpp`
+- **.syncDsp()** (2 connections) — `src/core/Machine.hpp`
 
 ## Relationships
 
-- [Community 167](Community_167.md) (5 shared connections)
-- [Community 39](Community_39.md) (3 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
-- [Community 40](Community_40.md) (2 shared connections)
-- [Community 150](Community_150.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 48](Community_48.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 357](Community_357.md) (3 shared connections)
+- [Community 122](Community_122.md) (2 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 162](Community_162.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 298](Community_298.md) (2 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 283](Community_283.md) (1 shared connections)
+- [Community 2](Community_2.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
+- `src/core/Videl.hpp`
 - `src/gui/App.cpp`
-- `src/io/Mfp.hpp`
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
-- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (58%)
-- INFERRED: 19 (42%)
+- EXTRACTED: 13 (32%)
+- INFERRED: 28 (68%)
 - AMBIGUOUS: 0 (0%)
 
 ---

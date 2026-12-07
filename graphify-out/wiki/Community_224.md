@@ -1,59 +1,54 @@
 # Community 224
 
-> 20 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **.vec()** (21 connections) — `src/core/StateArchive.hpp`
-- **.arr()** (14 connections) — `src/core/StateArchive.hpp`
-- **.readMediaCopy()** (12 connections) — `src/io/Fdc.hpp`
-- **.serialize()** (10 connections) — `src/io/Fdc.hpp`
-- **.podVec()** (10 connections) — `src/core/StateArchive.hpp`
-- **.writeMedia()** (9 connections) — `src/io/Fdc.hpp`
-- **.serialize()** (9 connections) — `src/io/Isp1160.hpp`
-- **.serialize()** (9 connections) — `src/io/Acsi.hpp`
-- **archOverrides()** (9 connections) — `src/io/Fdc.cpp`
-- **.serialize()** (8 connections) — `src/io/Ne2000.hpp`
-- **archString()** (7 connections) — `src/io/Fdc.cpp`
-- **.serialize()** (6 connections) — `src/io/UsbDevice.hpp`
-- **archSector()** (5 connections) — `src/io/Fdc.cpp`
-- **StateArchive** (5 connections)
-- **shared_ptr** (2 connections)
-- **StateArchive** (1 connections)
-- **StateArchive** (1 connections)
-- **StateArchive** (1 connections)
-- **StateArchive** (1 connections)
-- **StateArchive** (1 connections)
+- **Isp1160.cpp** (24 connections) — `src/io/Isp1160.cpp`
+- **.attach()** (8 connections) — `src/io/Isp1160.hpp`
+- **.cartRead()** (6 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::dataPortRead()** (6 connections) — `src/io/Isp1160.cpp`
+- **.dataPortWrite()** (5 connections) — `src/io/Isp1160.hpp`
+- **.finishFifo()** (4 connections) — `src/io/Isp1160.hpp`
+- **.trace()** (4 connections) — `src/io/Isp1160.hpp`
+- **.writeReg()** (4 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::poll()** (4 connections) — `src/io/Isp1160.cpp`
+- **.keyEvent()** (3 connections) — `src/io/Isp1160.hpp`
+- **.mouseEvent()** (3 connections) — `src/io/Isp1160.hpp`
+- **.portPower()** (3 connections) — `src/io/Isp1160.hpp`
+- **.readReg()** (3 connections) — `src/io/Isp1160.hpp`
+- **.softReset()** (3 connections) — `src/io/Isp1160.hpp`
+- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
+- **.is32()** (3 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::reset()** (3 connections) — `src/io/Isp1160.cpp`
+- **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
+- **.updateIrq()** (2 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::softReset()** (2 connections) — `src/io/Isp1160.cpp`
+- **Isp1160::updateIrq()** (2 connections) — `src/io/Isp1160.cpp`
+- **string** (1 connections)
+- **Kind** (1 connections)
 
 ## Relationships
 
-- [Community 116](Community_116.md) (12 shared connections)
-- [Community 23](Community_23.md) (10 shared connections)
-- [Community 369](Community_369.md) (7 shared connections)
-- [Community 301](Community_301.md) (7 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 103](Community_103.md) (4 shared connections)
-- [Community 12](Community_12.md) (3 shared connections)
-- [Community 88](Community_88.md) (3 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 138](Community_138.md) (2 shared connections)
+- [Community 45](Community_45.md) (21 shared connections)
+- [Community 40](Community_40.md) (3 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 129](Community_129.md) (2 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/StateArchive.hpp`
-- `src/io/Acsi.hpp`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
+- `src/io/Isp1160.cpp`
 - `src/io/Isp1160.hpp`
-- `src/io/Ne2000.hpp`
-- `src/io/UsbDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (42%)
-- INFERRED: 63 (58%)
+- EXTRACTED: 53 (79%)
+- INFERRED: 14 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

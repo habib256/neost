@@ -1,43 +1,44 @@
 # Community 283
 
-> 16 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **EchoClockRig** (13 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **testSccEchoTxClock()** (9 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.EchoClockRig()** (6 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.receiveSource()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **vector** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.render()** (11 connections) — `src/core/Crossbar.hpp`
+- **Output** (7 connections) — `src/core/Crossbar.hpp`
+- **.adcConvert()** (5 connections) — `src/core/Crossbar.hpp`
+- **.discardAudio()** (5 connections) — `src/core/Crossbar.hpp`
+- **micLevel** (3 connections) — `src/core/Crossbar.hpp`
+- **.codecMuted()** (2 connections) — `src/core/Crossbar.hpp`
+- **psgLevel** (2 connections) — `src/core/Crossbar.hpp`
+- **2026-12-04 — Falcon030 : socle, disquette HD, COMBEL, DSP56001 et Crossbar dans la machine** (2 connections) — `CHANGELOG.md`
+- **Matériel et limites du jalon** (2 connections) — `docs/FALCON_BRINGUP.md`
+- **Headphone** (1 connections) — `src/core/Crossbar.hpp`
+- **Monitor** (1 connections) — `src/core/Crossbar.hpp`
+- **Speaker** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (3 shared connections)
-- [Community 88](Community_88.md) (3 shared connections)
-- [Community 306](Community_306.md) (3 shared connections)
-- [Community 287](Community_287.md) (2 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
+- [Community 133](Community_133.md) (7 shared connections)
+- [Community 137](Community_137.md) (5 shared connections)
+- [Community 241](Community_241.md) (2 shared connections)
+- [Community 398](Community_398.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_tx_clock_logic.cpp`
+- `CHANGELOG.md`
+- `docs/FALCON_BRINGUP.md`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (75%)
-- INFERRED: 8 (25%)
+- EXTRACTED: 18 (58%)
+- INFERRED: 13 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

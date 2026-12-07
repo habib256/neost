@@ -4,49 +4,49 @@
 
 ## Key Concepts
 
-- **Mt32Synth.cpp** (21 connections) — `src/audio/Mt32Synth.cpp`
-- **NeostReport** (8 connections) — `src/audio/Mt32Synth.cpp`
-- **.open()** (7 connections) — `src/audio/Mt32Synth.hpp`
-- **loadRom()** (5 connections) — `src/audio/Mt32Synth.cpp`
-- **freeRom()** (4 connections) — `src/audio/Mt32Synth.cpp`
-- **.parse()** (3 connections) — `src/audio/Mt32Synth.hpp`
-- **.render()** (3 connections) — `src/audio/Mt32Synth.hpp`
-- **Mt32Synth::close()** (3 connections) — `src/audio/Mt32Synth.cpp`
-- **report()** (3 connections) — `src/audio/Mt32Synth.cpp`
-- **.printDebug()** (2 connections) — `src/audio/Mt32Synth.cpp`
-- **Mt32Synth::clearEvents()** (2 connections) — `src/audio/Mt32Synth.cpp`
-- **Mt32Synth::panic()** (2 connections) — `src/audio/Mt32Synth.cpp`
-- **dataBytesFor()** (2 connections) — `src/audio/Mt32Synth.cpp`
-- **string** (2 connections)
-- **ROMImage** (2 connections)
-- **.showLCDMessage()** (1 connections) — `src/audio/Mt32Synth.cpp`
-- **Mt32Synth::Mt32Synth()** (1 connections) — `src/audio/Mt32Synth.cpp`
-- **path** (1 connections)
-- **ReportHandler** (1 connections)
-- **va_list** (1 connections)
-- **foreignSysexSeen_** (1 connections) — `src/audio/Mt32Synth.cpp`
-- **last_** (1 connections) — `src/audio/Mt32Synth.cpp`
-- **repeats_** (1 connections) — `src/audio/Mt32Synth.cpp`
-- **mt32emu** (1 connections)
+- **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **.isValidExtMMU()** (11 connections) — `extern/moira/Moira/Moira.h`
+- **MmuReg** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **Moira::execPMove()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPTest()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::isValidExtMMU()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **.mmuFC()** (4 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::execPFlush()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPLoad()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPFlush40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPFlusha()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPTest40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::mmuFC()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::translate()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **isExecutablePMove()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPGen()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::isValidMovecReg()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **CRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **MMUSR** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **SRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **TC** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **TT0** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **TT1** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **Mode** (1 connections)
 
 ## Relationships
 
-- [Community 38](Community_38.md) (8 shared connections)
-- [Community 223](Community_223.md) (3 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 184](Community_184.md) (1 shared connections)
-- [Community 173](Community_173.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 2](Community_2.md) (19 shared connections)
+- [Community 112](Community_112.md) (4 shared connections)
+- [Community 284](Community_284.md) (3 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 0](Community_0.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Mt32Synth.cpp`
-- `src/audio/Mt32Synth.hpp`
+- `extern/moira/Moira/MMU/MMU030.h`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraExecMMU_cpp.h`
 
 ## Audit Trail
 
-- EXTRACTED: 45 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 43 (73%)
+- INFERRED: 16 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

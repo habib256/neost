@@ -39,6 +39,7 @@ namespace neost::lr {
 // Osk.cpp. Les boutons tenus au moment de la fermeture sont masqués au jeu jusqu'à
 // leur relâchement (pas d'Échap fantôme en refermant le clavier avec Select).
 void oskToggle();
+void oskOneShotToggle();
 void helpToggle();
 bool oskOpen();
 bool helpOpen();
@@ -69,7 +70,7 @@ void oskSetPauseOnHelp(bool on);
 
 // Nouveau contenu (ou nouvelle Machine) : clavier fermé, rien de tenu, légendes relues
 // dans la ROM du TOS (tables Keytbl, cf. Osk.cpp). Aucun événement envoyé.
-void oskReset(const std::string& tosPath);
+void oskReset(const std::vector<uint8_t>& rom);
 
 // Remise sous tension : l'IKBD a tout oublié, le clavier virtuel aussi (sans événement).
 void oskForgetHeld();

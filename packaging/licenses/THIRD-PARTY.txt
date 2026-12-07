@@ -49,8 +49,8 @@ references Casso @ 2d899adf (MIT), as recorded in the imported sources.
 
 EmuTOS source: https://emutos.sourceforge.io/ — the exact version shipped here is the
 one named in the ROM's own banner (Options ▸ ROM in the interface, or `--version`).
-Its sources are available from that site; NeoST redistributes the unmodified binary
-images only.
+Its sources are available from that site. The libretro module embeds the
+unmodified `etos192fr.img`, `etos256fr.img` and `etos512us.img` images as firmware.
 
 Atari TOS images
 ----------------

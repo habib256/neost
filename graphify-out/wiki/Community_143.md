@@ -1,32 +1,51 @@
 # Community 143
 
-> 9 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Stream** (15 connections) — `src/io/IpfImage.cpp`
-- **.wrap()** (4 connections) — `src/io/IpfImage.cpp`
-- **.cell()** (4 connections) — `src/io/IpfImage.cpp`
-- **.weak()** (3 connections) — `src/io/IpfImage.cpp`
-- **.byte()** (3 connections) — `src/io/IpfImage.cpp`
-- **.raw16()** (2 connections) — `src/io/IpfImage.cpp`
-- **.timeAt()** (2 connections) — `src/io/IpfImage.cpp`
-- **n** (1 connections) — `src/io/IpfImage.cpp`
-- **start** (1 connections) — `src/io/IpfImage.cpp`
+- **Rig** (27 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.data()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.select()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **live** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **psg** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **sched** (1 connections) — `tests/stx_sector_dam_logic.cpp`
 
 ## Relationships
 
-- [Community 610](Community_610.md) (5 shared connections)
-- [Community 426](Community_426.md) (2 shared connections)
+- [Community 39](Community_39.md) (6 shared connections)
+- [Community 281](Community_281.md) (5 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/IpfImage.cpp`
+- `tests/stx_sector_dam_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 37 (77%)
+- INFERRED: 11 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

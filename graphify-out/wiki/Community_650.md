@@ -1,29 +1,26 @@
 # Community 650
 
-> 5 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **BitmapView.hpp** (9 connections) — `src/core/BitmapView.hpp`
-- **BitmapView.hpp** (6 connections) — `src/core/BitmapView.hpp`
-- **Bus** (2 connections) — `src/core/BitmapView.hpp`
-- **Shifter** (2 connections) — `src/core/BitmapView.hpp`
-- **Videl** (2 connections) — `src/core/BitmapView.hpp`
+- **.neBackend()** (2 connections) — `src/gui/App.hpp`
+- **Slirp : le « dernier pas » est clos — 5/5, le coupable était Little Snitch (2026-08-27)** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 129](Community_129.md) (4 shared connections)
-- [Community 357](Community_357.md) (3 shared connections)
-- [Community 223](Community_223.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BitmapView.hpp`
+- `CHANGELOG.md`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 2 (67%)
+- INFERRED: 1 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

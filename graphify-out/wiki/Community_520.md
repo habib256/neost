@@ -1,28 +1,38 @@
 # Community 520
 
-> 2 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **.floppyCommandActive()** (3 connections) — `src/io/Fdc.hpp`
-- **2026-11-25 — Libretro : archives, options en français, netplay au clavier** (3 connections) — `CHANGELOG.md`
+- **libretro-android** (6 connections) — `.github/workflows/release.yml`
+- **steps** (5 connections) — `.github/workflows/release.yml`
+- **NEOST_VERSION** (4 connections) — `.github/workflows/release.yml`
+- **env** (3 connections) — `.github/workflows/release.yml`
+- **env** (2 connections) — `.github/workflows/release.yml`
+- **NEOST_ANDROID_NDK** (1 connections) — `.github/workflows/release.yml`
+- **needs** (1 connections) — `.github/workflows/release.yml`
+- **runs-on** (1 connections) — `.github/workflows/release.yml`
+- **timeout-minutes** (1 connections) — `.github/workflows/release.yml`
 
 ## Relationships
 
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 480](Community_480.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
+- [Community 148](Community_148.md) (1 shared connections)
+- [Community 615](Community_615.md) (1 shared connections)
+- [Community 269](Community_269.md) (1 shared connections)
+- [Community 381](Community_381.md) (1 shared connections)
+- [Community 144](Community_144.md) (1 shared connections)
+- [Community 469](Community_469.md) (1 shared connections)
+- [Community 210](Community_210.md) (1 shared connections)
+- [Community 637](Community_637.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Fdc.hpp`
+- `.github/workflows/release.yml`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (40%)
-- INFERRED: 3 (60%)
+- EXTRACTED: 16 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

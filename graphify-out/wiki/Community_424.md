@@ -31,11 +31,13 @@
 ## Relationships
 
 - [Community 22](Community_22.md) (12 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 223](Community_223.md) (2 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 224](Community_224.md) (1 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
+- [Community 406](Community_406.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
 
 ## Source Files
 

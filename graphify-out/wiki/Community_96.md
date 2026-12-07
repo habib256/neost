@@ -1,19 +1,10 @@
 # Community 96
 
-> 40 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **Fdc.hpp** (51 connections) — `src/io/Fdc.hpp`
-- **WrittenTrack.hpp** (8 connections) — `src/io/WrittenTrack.hpp`
-- **Bus** (4 connections) — `src/io/Fdc.hpp`
-- **Mfp** (4 connections) — `src/io/Fdc.hpp`
-- **YM2149** (4 connections) — `src/io/Fdc.hpp`
-- **.Fdc()** (4 connections) — `src/io/Fdc.hpp`
-- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
-- **WrittenTrack.cpp** (4 connections) — `src/io/WrittenTrack.cpp`
-- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
-- **vector** (1 connections)
+- **** (34 connections) — `src/io/Fdc.cpp`
 - **CMD_BIT_HEADLOAD** (1 connections) — `src/io/Fdc.cpp`
 - **CMD_BIT_MULTI** (1 connections) — `src/io/Fdc.cpp`
 - **CMD_BIT_SPINUP** (1 connections) — `src/io/Fdc.cpp`
@@ -29,28 +20,30 @@
 - **INT_COND_IP** (1 connections) — `src/io/Fdc.cpp`
 - **IRQ_COMPLETE** (1 connections) — `src/io/Fdc.cpp`
 - **IRQ_FORCED** (1 connections) — `src/io/Fdc.cpp`
-- *... and 15 more nodes in this community*
+- **IRQ_HDC** (1 connections) — `src/io/Fdc.cpp`
+- **IRQ_INDEX** (1 connections) — `src/io/Fdc.cpp`
+- **IRQ_OTHER** (1 connections) — `src/io/Fdc.cpp`
+- **STR_BUSY** (1 connections) — `src/io/Fdc.cpp`
+- **STR_CRC** (1 connections) — `src/io/Fdc.cpp`
+- **STR_DRQ** (1 connections) — `src/io/Fdc.cpp`
+- **STR_INDEX** (1 connections) — `src/io/Fdc.cpp`
+- **STR_LOST** (1 connections) — `src/io/Fdc.cpp`
+- **STR_MOTOR** (1 connections) — `src/io/Fdc.cpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 129](Community_129.md) (10 shared connections)
-- [Community 452](Community_452.md) (8 shared connections)
-- [Community 12](Community_12.md) (6 shared connections)
-- [Community 223](Community_223.md) (4 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 436](Community_436.md) (1 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/WrittenTrack.cpp`
-- `src/io/WrittenTrack.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 74 (100%)
+- EXTRACTED: 34 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

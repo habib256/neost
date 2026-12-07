@@ -1,63 +1,62 @@
 # Community 74
 
-> 61 nodes
+> 80 nodes
 
 ## Key Concepts
 
-- **Dsp56001** (74 connections) — `src/io/Dsp56001.hpp`
-- **dspTab()** (19 connections) — `src/gui/ChipWindows.cpp`
-- **drawChipsWindow()** (9 connections) — `src/gui/ChipWindows.cpp`
-- **.attachDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **Run** (6 connections) — `src/io/Dsp56001.hpp`
-- **Space** (6 connections) — `src/io/Dsp56001.hpp`
-- **nvramTab()** (6 connections) — `src/gui/ChipWindows.cpp`
-- **reportText()** (6 connections) — `src/gui/ChipWindows.cpp`
-- **.attachSsi()** (5 connections) — `src/io/Dsp56001.hpp`
-- **.disassemble()** (5 connections) — `src/io/Dsp56001.hpp`
-- **.ssiRxWordStart()** (5 connections) — `src/io/Dsp56001.hpp`
-- **.ssiMatrixDrives()** (4 connections) — `src/io/Dsp56001.hpp`
-- **.ssiNetworkSlots()** (4 connections) — `src/io/Dsp56001.hpp`
-- **hexField()** (4 connections) — `src/gui/ChipWindows.cpp`
-- **Machine** (4 connections)
-- **.breakpoints()** (3 connections) — `src/io/Dsp56001.hpp`
-- **.hasBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
-- **.runState()** (3 connections) — `src/io/Dsp56001.hpp`
-- **.setBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
-- **.setHreqListener()** (3 connections) — `src/io/Dsp56001.hpp`
-- **viewLabel()** (3 connections) — `src/gui/ChipWindows.cpp`
-- **DSP56001 — écarts de `dsp_cpu.c`/`dsp_core.c` corrigés d'après le manuel** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.clearBreakpoints()** (2 connections) — `src/io/Dsp56001.hpp`
-- **.interruptVector()** (2 connections) — `src/io/Dsp56001.hpp`
-- **.pc()** (2 connections) — `src/io/Dsp56001.hpp`
-- *... and 36 more nodes in this community*
+- **libretro_bench.py** (34 connections) — `tools/libretro_bench.py`
+- **time** (19 connections)
+- **run_perfbench.py** (18 connections) — `tools/run_perfbench.py`
+- **worker()** (17 connections) — `tools/libretro_bench.py`
+- **Bench** (15 connections) — `tools/libretro_bench.py`
+- **run_closure_intro_guard.py** (13 connections) — `tools/run_closure_intro_guard.py`
+- **light_core_class()** (11 connections) — `tools/libretro_bench.py`
+- **.states()** (10 connections) — `tools/libretro_bench.py`
+- **main()** (9 connections) — `tools/run_closure_intro_guard.py`
+- **host_info()** (9 connections) — `tools/run_perfbench.py`
+- **main()** (8 connections) — `tools/libretro_bench.py`
+- **.run()** (7 connections) — `tools/libretro_bench.py`
+- **.wait_drive_quiet()** (6 connections) — `tools/libretro_bench.py`
+- **run_pass()** (6 connections) — `tools/libretro_bench.py`
+- **timed()** (6 connections) — `tools/libretro_bench.py`
+- **budget()** (6 connections) — `tools/run_perfbench.py`
+- **_cpu_name()** (6 connections) — `tools/run_perfbench.py`
+- **measure_load()** (6 connections) — `tools/run_perfbench.py`
+- **.frames()** (5 connections) — `tools/libretro_bench.py`
+- **.put()** (5 connections) — `tools/libretro_bench.py`
+- **.serialize()** (5 connections) — `tools/libretro_bench.py`
+- **.wait_title()** (5 connections) — `tools/libretro_bench.py`
+- **host_label()** (5 connections) — `tools/libretro_bench.py`
+- **markdown()** (5 connections) — `tools/libretro_bench.py`
+- **module_sizes()** (5 connections) — `tools/libretro_bench.py`
+- *... and 55 more nodes in this community*
 
 ## Relationships
 
-- [Community 163](Community_163.md) (30 shared connections)
-- [Community 133](Community_133.md) (9 shared connections)
-- [Community 129](Community_129.md) (7 shared connections)
-- [Community 27](Community_27.md) (7 shared connections)
-- [Community 77](Community_77.md) (7 shared connections)
-- [Community 289](Community_289.md) (5 shared connections)
-- [Community 298](Community_298.md) (5 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 432](Community_432.md) (1 shared connections)
+- [Community 26](Community_26.md) (28 shared connections)
+- [Community 275](Community_275.md) (12 shared connections)
+- [Community 80](Community_80.md) (6 shared connections)
+- [Community 61](Community_61.md) (6 shared connections)
+- [Community 204](Community_204.md) (4 shared connections)
+- [Community 79](Community_79.md) (4 shared connections)
+- [Community 36](Community_36.md) (3 shared connections)
+- [Community 247](Community_247.md) (2 shared connections)
+- [Community 167](Community_167.md) (2 shared connections)
+- [Community 484](Community_484.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 34](Community_34.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/core/Crossbar.hpp`
-- `src/gui/ChipWindows.cpp`
-- `src/io/Dsp56001.cpp`
-- `src/io/Dsp56001.hpp`
+- `tools/libretro_bench.py`
+- `tools/libretro_frontend.py`
+- `tools/run_closure_intro_guard.py`
+- `tools/run_perfbench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 120 (75%)
-- INFERRED: 41 (25%)
+- EXTRACTED: 206 (95%)
+- INFERRED: 11 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

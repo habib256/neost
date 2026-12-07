@@ -48,18 +48,18 @@
 - .read16() `EXTRACTED`
 - .videl() `EXTRACTED`
 - .read8Slow() `EXTRACTED`
-- .loadTos() `EXTRACTED`
 - .wide32() `EXTRACTED`
 - .busFault() `EXTRACTED`
 - .mmioWrite8() `EXTRACTED`
+- .ttRtc() `EXTRACTED`
 - .dmaWrite8() `EXTRACTED`
 - .peek8() `EXTRACTED`
 - Bus::peripheralReset() `EXTRACTED`
 - .serialize() `EXTRACTED`
+- .loadTosImage() `EXTRACTED`
 - .dmaRead8() `EXTRACTED`
-- .ttRtc() `EXTRACTED`
-- .write8Slow() `EXTRACTED`
-- *…and 177 more `method` connection(s) not listed (lowest-degree first to go)*
+- .read32() `EXTRACTED`
+- *…and 178 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - main() `EXTRACTED`
@@ -82,7 +82,7 @@
 - CartDevice `EXTRACTED`
 - machineSummary() `INFERRED`
 - MmuGlue `EXTRACTED`
-- *…and 27 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 26 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

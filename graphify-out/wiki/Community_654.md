@@ -1,27 +1,26 @@
 # Community 654
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Pending** (6 connections) — `src/io/UltraSatan.hpp`
-- **Clock** (1 connections) — `src/io/UltraSatan.hpp`
-- **Name** (1 connections) — `src/io/UltraSatan.hpp`
-- **None** (1 connections) — `src/io/UltraSatan.hpp`
-- **Settings** (1 connections) — `src/io/UltraSatan.hpp`
+- **Checks** (4 connections) — `tests/ikbd_keycode_logic.cpp`
+- **.equal()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **count** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **failures** (1 connections) — `tests/ikbd_keycode_logic.cpp`
 
 ## Relationships
 
-- [Community 29](Community_29.md) (2 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/UltraSatan.hpp`
+- `tests/ikbd_keycode_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (83%)
-- INFERRED: 1 (17%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,65 +1,67 @@
 # Community 99
 
-> 98 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **.write8()** (88 connections) — `src/io/Fdc.hpp`
-- **.read8()** (63 connections) — `src/io/Fdc.hpp`
-- **Rig** (27 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **Rig** (26 connections) — `tests/stx_written_track_logic.cpp`
-- **Rig** (22 connections) — `tests/acsi_transfer_logic.cpp`
-- **Rig** (19 connections) — `tests/fdc_register_logic.cpp`
-- **FDC WD1772 et DMA** (14 connections) — `docs/MAME_DIVERGENCES.md`
-- **.falconScsiWrite()** (6 connections) — `src/io/Fdc.hpp`
-- **.reg()** (6 connections) — `tests/stx_written_track_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.wrFdc()** (5 connections) — `src/core/Bus.hpp`
-- **.registerWait()** (5 connections) — `src/io/Fdc.hpp`
-- **.mode()** (5 connections) — `tests/acsi_transfer_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_written_track_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.rdFdc()** (4 connections) — `src/core/Bus.hpp`
-- **.dmaResetFifo()** (4 connections) — `src/io/Fdc.hpp`
-- **.mode()** (4 connections) — `tests/stx_written_track_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.prepare()** (4 connections) — `tests/acsi_transfer_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_written_track_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_written_track_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.dmaStatusWord()** (3 connections) — `src/io/Fdc.hpp`
-- *... and 73 more nodes in this community*
+- **.loadStateBody_()** (22 connections) — `src/core/Machine.hpp`
+- **.appendMediaState_()** (20 connections) — `src/core/Machine.hpp`
+- **.loadStateWithMedia()** (20 connections) — `src/core/Machine.hpp`
+- **.loadState()** (16 connections) — `src/core/Machine.hpp`
+- **size_t** (16 connections)
+- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
+- **.appendState_()** (13 connections) — `src/core/Machine.hpp`
+- **.falconNvram()** (12 connections) — `src/core/Bus.hpp`
+- **stateCrc32()** (11 connections) — `src/core/Machine.cpp`
+- **.stateHeaderOk()** (9 connections) — `src/core/Machine.hpp`
+- **.saveSize()** (9 connections) — `src/core/StateArchive.hpp`
+- **loadRtcFromConfig()** (9 connections) — `src/gui/App.cpp`
+- **snapshotRtc()** (9 connections) — `src/gui/App.cpp`
+- **.disks()** (8 connections) — `src/io/FalconIde.hpp`
+- **.stateWithMediaConfig()** (7 connections) — `src/core/Machine.hpp`
+- **.acsi()** (7 connections) — `src/io/Fdc.hpp`
+- **Machine::measureStateWithMedia()** (7 connections) — `src/core/Machine.cpp`
+- **ttNvramFromMachine()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **.stateFormatOk_()** (6 connections) — `src/core/Machine.hpp`
+- **.stateWithMediaHeaderOk()** (6 connections) — `src/core/Machine.hpp`
+- **.writeStateBases()** (6 connections) — `src/core/Machine.hpp`
+- **Machine::stateBasesBytes()** (6 connections) — `src/core/Machine.cpp`
+- **splitMediaState()** (6 connections) — `src/core/Machine.cpp`
+- **.appendBytes()** (5 connections) — `src/core/StateArchive.hpp`
+- **ttNvramToMachine()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (19 shared connections)
-- [Community 39](Community_39.md) (14 shared connections)
-- [Community 41](Community_41.md) (9 shared connections)
-- [Community 317](Community_317.md) (7 shared connections)
-- [Community 452](Community_452.md) (5 shared connections)
-- [Community 23](Community_23.md) (5 shared connections)
-- [Community 245](Community_245.md) (5 shared connections)
-- [Community 164](Community_164.md) (5 shared connections)
-- [Community 159](Community_159.md) (5 shared connections)
-- [Community 97](Community_97.md) (5 shared connections)
-- [Community 180](Community_180.md) (5 shared connections)
-- [Community 127](Community_127.md) (5 shared connections)
+- [Community 10](Community_10.md) (34 shared connections)
+- [Community 116](Community_116.md) (20 shared connections)
+- [Community 54](Community_54.md) (14 shared connections)
+- [Community 214](Community_214.md) (10 shared connections)
+- [Community 234](Community_234.md) (9 shared connections)
+- [Community 82](Community_82.md) (5 shared connections)
+- [Community 24](Community_24.md) (4 shared connections)
+- [Community 69](Community_69.md) (4 shared connections)
+- [Community 174](Community_174.md) (4 shared connections)
+- [Community 52](Community_52.md) (4 shared connections)
+- [Community 175](Community_175.md) (3 shared connections)
+- [Community 415](Community_415.md) (3 shared connections)
 
 ## Source Files
 
-- `docs/MAME_DIVERGENCES.md`
 - `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/StateArchive.hpp`
+- `src/gui/App.cpp`
+- `src/io/FalconIde.hpp`
 - `src/io/Fdc.hpp`
-- `tests/acsi_transfer_logic.cpp`
-- `tests/fdc_register_logic.cpp`
-- `tests/stx_read_address_crc_logic.cpp`
-- `tests/stx_written_track_logic.cpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 136 (43%)
-- INFERRED: 180 (57%)
+- EXTRACTED: 114 (51%)
+- INFERRED: 108 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -71,13 +71,19 @@ bool Machine::resolveQuartz(const std::string& spec, MachineType machine,
         f.read(reinterpret_cast<char*>(b), 2);
         ntsc = f.gcount() == 2 && (b[1] & 1) == 0;
     }
-    out = !ntsc ? Quartz::Pal
-        : (machineIsSte(machine) || machine == MachineType::Falcon) ? Quartz::Q32216
-        : Quartz::Q32042;
+    out = quartzForRegion(machine, ntsc);
     return true;
 }
 
-static MachineType adjustMachineForVersion(MachineType requested, uint16_t tosVer) {
+neost::pacing::Quartz Machine::quartzForRegion(MachineType machine, bool ntsc) {
+    using neost::pacing::Quartz;
+    if (machine == MachineType::Tt) return Quartz::Q32216;
+    return !ntsc ? Quartz::Pal
+        : (machineIsSte(machine) || machine == MachineType::Falcon) ? Quartz::Q32216
+        : Quartz::Q32042;
+}
+
+MachineType Machine::adjustMachineForTosVersion(MachineType requested, uint16_t tosVer) {
     // Le profil 68030 est explicite. Le Bus vérifie la famille de ROM demandée.
     if (machineHas68030(requested)) return requested;
     // TOS <= 1.04 (TOS 1.0x ; EmuTOS 192 Ko se présente en « Atari ST » 1.4) ne gère ni
@@ -136,7 +142,7 @@ MachineType Machine::adjustMachineForTos(MachineType requested, const std::strin
     f.seekg(2);                               // version TOS : mot big-endian à l'offset 2
     f.read(reinterpret_cast<char*>(b), 2);
     if (f.gcount() != 2) return requested;    // fichier tronqué/illisible → loadTos signalera
-    return adjustMachineForVersion(requested, uint16_t((b[0] << 8) | b[1]));
+    return adjustMachineForTosVersion(requested, uint16_t((b[0] << 8) | b[1]));
 }
 
 namespace { // Décalage de la position d'IRQ HBL dans la ligne, relatif à cpl.
@@ -1999,19 +2005,19 @@ void Machine::mouseEvent(int dx, int dy, bool left, bool right) {
 
 bool Machine::saveState(std::vector<uint8_t>& out) {
     out.clear();
-    return appendState_(out);
+    // Taille du dernier état : une allocation pour un vecteur neuf.
+    out.reserve(lastStateBytes_);
+    StateArchive ar = StateArchive::saver(out);
+    if (appendState_(ar)) return true;
+    out.clear();
+    return false;
 }
 
-bool Machine::appendState_(std::vector<uint8_t>& out) {
-    const std::size_t base = out.size();
-    // Taille du dernier état : un appelant qui passe un vecteur neuf à chaque trame
-    // n'en paie qu'une allocation, au lieu d'une croissance géométrique sur ~1,9 Mo.
-    out.reserve(base + lastStateBytes_);
+bool Machine::appendState_(StateArchive& ar) {
+    const std::size_t base = ar.saveSize();
     if (parkedInInstruction()) { lastStateError_ = kParkedReason; return false; }
-    StateArchive ar = StateArchive::saver(out);
     serializeState(ar);
     if (!ar.ok()) {
-        out.resize(base);
         if (const char* what = ar.rejected()) {
             // Un état que le chargement refuserait n'est pas écrit. Le journal une fois
             // par cause : l'anticipation et le retour arrière sauvent en continu.
@@ -2025,9 +2031,9 @@ bool Machine::appendState_(std::vector<uint8_t>& out) {
     cpuSectionBegin_ -= base;   // relevés par serializeState sur la taille totale de `out`
     cpuSectionEnd_ -= base;
     // Patch du CRC32 du payload à son offset fixe (le flux symétrique a écrit 0).
-    uint8_t* st = out.data() + base;
-    const std::size_t n = out.size() - base;
-    if (n >= kStateHeaderSize) {
+    const std::size_t n = ar.saveSize() - base;
+    if (!ar.sizing() && n >= kStateHeaderSize) {
+        uint8_t* st = ar.saveData() + base;
         const uint32_t crc = stateCrc32(st + kStateHeaderSize, n - kStateHeaderSize);
         std::memcpy(st + kStateCrcOffset, &crc, 4);
     }
@@ -2423,9 +2429,19 @@ bool Machine::setPrinterFile(const std::string& path) {
 bool Machine::switchTos(const std::string& path, MachineType requested) {
     // Vérifier contre la destination avant d'effacer la RAM ou de remplacer le profil.
     if (!bus.loadTos(path, requested)) return false;
-    const MachineType adj = bus.rom.size() >= 4 ? adjustMachineForVersion(requested, bus.tosVersion) : requested;
-    if (adj != machineType_) reconfigure(bus.ram.size(), cpu.core(), adj);
+    finishTosSwitch_(requested);
     return true;
+}
+
+bool Machine::switchTosImage(std::vector<uint8_t> image, MachineType requested, const std::string& label) {
+    if (!bus.loadTosImage(std::move(image), requested, label)) return false;
+    finishTosSwitch_(requested);
+    return true;
+}
+
+void Machine::finishTosSwitch_(MachineType requested) {
+    const MachineType adj = bus.rom.size() >= 4 ? adjustMachineForTosVersion(requested, bus.tosVersion) : requested;
+    if (adj != machineType_) reconfigure(bus.ram.size(), cpu.core(), adj);
 }
 
 void Machine::freezeHostClocks() {
@@ -2465,14 +2481,29 @@ bool Machine::saveStateWithMedia(std::vector<uint8_t>& out, StateBases bases) {
     // L'état intérieur s'écrit directement à sa place, derrière l'en-tête : le recopier
     // depuis un tampon à part coûtait ~7 % d'un retro_serialize (1,9 Mo, 2026-12-02).
     out.reserve(kMediaStateHead + lastStateBytes_ + 2 * 1024 * 1024);
-    out.resize(kMediaStateHead);
-    if (!appendState_(out)) { out.clear(); return false; }
-    std::memcpy(out.data(), &kMediaStateMagic, 4);
-    std::memcpy(out.data() + 4, &kMediaStateVersion, 2);
-    const uint32_t len = uint32_t(out.size() - kMediaStateHead);
-    std::memcpy(out.data() + 6, &len, 4);
-    const std::size_t mediaAt = out.size();
     StateArchive ar = StateArchive::saver(out);
+    if (appendMediaState_(ar, bases)) return true;
+    out.clear();
+    return false;
+}
+
+std::size_t Machine::saveStateWithMedia(uint8_t* out, std::size_t capacity, StateBases bases) {
+    if (!out) return 0;
+    StateArchive ar = StateArchive::saver(out, capacity);
+    return appendMediaState_(ar, bases) ? ar.saveSize() : 0;
+}
+
+std::size_t Machine::measureStateWithMedia() {
+    StateArchive ar = StateArchive::sizer();
+    return appendMediaState_(ar, StateBases::Deferred) ? ar.saveSize() + stateBasesBytes() : 0;
+}
+
+bool Machine::appendMediaState_(StateArchive& ar, StateBases bases) {
+    if (ar.sizing()) ar.raw(nullptr, kMediaStateHead);
+    else if (!ar.appendBytes(kMediaStateHead)) return false;
+    if (!appendState_(ar)) return false;
+    const std::size_t mediaAt = ar.saveSize();
+    const uint32_t len = uint32_t(mediaAt - kMediaStateHead);
     fdc.writeMedia(ar, 0);
     fdc.writeMedia(ar, 1);
     fdc.acsi().writeOverlays(ar);
@@ -2481,18 +2512,25 @@ bool Machine::saveStateWithMedia(std::vector<uint8_t>& out, StateBases bases) {
     // profils n'en a pas : son format ne bouge pas ; la machine est confrontée par
     // l'en-tête de l'état intérieur avant toute lecture des calques).
     if (machineType_ == MachineType::Falcon) ide.disks().writeOverlays(ar);
-    if (!ar.ok()) { out.clear(); return false; }
-    const uint32_t crc = stateCrc32(out.data() + mediaAt, out.size() - mediaAt);
-    const uint8_t* c = reinterpret_cast<const uint8_t*>(&crc);
-    out.insert(out.end(), c, c + 4);
-    const std::size_t end = out.size();
+    if (!ar.ok()) return false;
+    uint32_t crc = ar.sizing() ? 0 : stateCrc32(ar.saveData() + mediaAt, ar.saveSize() - mediaAt);
+    ar(crc);
+    if (!ar.ok()) return false;
     const std::size_t tail = bases == StateBases::Reference ? 4 : stateBasesBytes();
-    if (tail > (1u << 30)) { lastStateError_ = "Too much hard disk data for a save state"; out.clear(); return false; }
-    const uint32_t total = uint32_t(end + tail);
-    std::memcpy(out.data() + 10, &total, 4);
-    if (bases == StateBases::Deferred) return true;
-    out.resize(end + tail, 0);
-    if (bases == StateBases::Inline) writeStateBases(out.data() + end);
+    if (tail > (1u << 30)) { lastStateError_ = "Too much hard disk data for a save state"; return false; }
+    if (ar.sizing()) return true;
+    const uint32_t total = uint32_t(ar.saveSize() + tail);
+    if (bases != StateBases::Deferred) {
+        uint8_t* tailData = ar.appendBytes(tail);
+        if (!tailData) return false;
+        if (bases == StateBases::Inline) writeStateBases(tailData);
+        else std::memset(tailData, 0, tail);
+    }
+    uint8_t* header = ar.saveData();
+    std::memcpy(header, &kMediaStateMagic, 4);
+    std::memcpy(header + 4, &kMediaStateVersion, 2);
+    std::memcpy(header + 6, &len, 4);
+    std::memcpy(header + 10, &total, 4);
     return true;
 }
 
