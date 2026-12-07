@@ -1,29 +1,34 @@
 # Community 568
 
-> 4 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **.resume()** (5 connections) — `src/core/EmuFiber.hpp`
-- **.switchToFiber()** (3 connections) — `src/core/EmuFiber.hpp`
-- **EmuFiber::abort()** (2 connections) — `src/core/EmuFiber.cpp`
-- **function** (1 connections)
+- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
+- **string** (7 connections)
+- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
+- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
+- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
+- **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
+- **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
+- **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
+- **bytes** (1 connections) — `src/io/StxImage.hpp`
+- **present** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 272](Community_272.md) (2 shared connections)
-- [Community 59](Community_59.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 203](Community_203.md) (9 shared connections)
+- [Community 117](Community_117.md) (7 shared connections)
+- [Community 408](Community_408.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (62%)
-- INFERRED: 3 (38%)
+- EXTRACTED: 25 (76%)
+- INFERRED: 8 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

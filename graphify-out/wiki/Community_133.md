@@ -1,6 +1,6 @@
 # Community 133
 
-> 160 nodes
+> 163 nodes
 
 ## Key Concepts
 
@@ -13,7 +13,7 @@
 - **crossbarView()** (13 connections) — `src/core/DebugReport.cpp`
 - **.processSlot()** (12 connections) — `src/core/Crossbar.hpp`
 - **.render()** (11 connections) — `src/core/Crossbar.hpp`
-- **.serialize()** (11 connections) — `src/core/Crossbar.hpp`
+- **.runTo()** (11 connections) — `src/core/Crossbar.hpp`
 - **.sourceNeedsClock()** (11 connections) — `src/core/Crossbar.hpp`
 - **.frameLines()** (10 connections) — `src/core/Crossbar.hpp`
 - **Crossbar::reconfigure()** (10 connections) — `src/core/Crossbar.cpp`
@@ -29,22 +29,22 @@
 - **.destSource()** (7 connections) — `src/core/Crossbar.hpp`
 - **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
 - **.recordHandshakeFromDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- *... and 135 more nodes in this community*
+- *... and 138 more nodes in this community*
 
 ## Relationships
 
-- [Community 448](Community_448.md) (13 shared connections)
-- [Community 32](Community_32.md) (8 shared connections)
+- [Community 32](Community_32.md) (9 shared connections)
 - [Community 298](Community_298.md) (6 shared connections)
-- [Community 163](Community_163.md) (6 shared connections)
-- [Community 292](Community_292.md) (5 shared connections)
 - [Community 359](Community_359.md) (5 shared connections)
 - [Community 10](Community_10.md) (5 shared connections)
-- [Community 160](Community_160.md) (4 shared connections)
+- [Community 292](Community_292.md) (5 shared connections)
+- [Community 163](Community_163.md) (5 shared connections)
+- [Community 44](Community_44.md) (4 shared connections)
+- [Community 41](Community_41.md) (4 shared connections)
+- [Community 218](Community_218.md) (4 shared connections)
+- [Community 402](Community_402.md) (4 shared connections)
 - [Community 174](Community_174.md) (4 shared connections)
-- [Community 94](Community_94.md) (3 shared connections)
-- [Community 630](Community_630.md) (3 shared connections)
-- [Community 502](Community_502.md) (3 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
 
 ## Source Files
 
@@ -59,8 +59,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 278 (63%)
-- INFERRED: 161 (37%)
+- EXTRACTED: 280 (63%)
+- INFERRED: 166 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

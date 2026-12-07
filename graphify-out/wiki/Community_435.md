@@ -1,31 +1,39 @@
 # Community 435
 
-> 9 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
-- **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
-- **.floppy()** (2 connections) — `tests/state_lost_logic.cpp`
-- **string** (2 connections)
-- **.Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
-- **.~Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
-- **vector** (1 connections)
-- **path** (1 connections)
-- **dir** (1 connections) — `tests/state_lost_logic.cpp`
+- **FatImage** (16 connections) — `tests/selftest_logic.cpp`
+- **.fat()** (4 connections) — `tests/selftest_logic.cpp`
+- **.folder()** (4 connections) — `tests/selftest_logic.cpp`
+- **.entry()** (3 connections) — `tests/selftest_logic.cpp`
+- **.file()** (3 connections) — `tests/selftest_logic.cpp`
+- **.catalog()** (3 connections) — `tests/selftest_logic.cpp`
+- **.pick()** (3 connections) — `tests/selftest_logic.cpp`
+- **vector** (3 connections)
+- **.FatImage()** (2 connections) — `tests/selftest_logic.cpp`
+- **.autoFolder()** (2 connections) — `tests/selftest_logic.cpp`
+- **.bootable()** (1 connections) — `tests/selftest_logic.cpp`
+- **img** (1 connections) — `tests/selftest_logic.cpp`
+- **kData** (1 connections) — `tests/selftest_logic.cpp`
+- **kRoot** (1 connections) — `tests/selftest_logic.cpp`
+- **next** (1 connections) — `tests/selftest_logic.cpp`
+- **slot** (1 connections) — `tests/selftest_logic.cpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 44](Community_44.md) (3 shared connections)
+- [Community 246](Community_246.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/state_lost_logic.cpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 27 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

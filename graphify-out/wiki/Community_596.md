@@ -1,26 +1,32 @@
 # Community 596
 
-> 4 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.equal()** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **count** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **failed** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **AtcLine** (9 connections) — `src/core/Cpu68k.hpp`
+- **.atcLines()** (4 connections) — `src/core/Cpu68k.hpp`
+- **busError** (1 connections) — `src/core/Cpu68k.hpp`
+- **ci** (1 connections) — `src/core/Cpu68k.hpp`
+- **fc** (1 connections) — `src/core/Cpu68k.hpp`
+- **logical** (1 connections) — `src/core/Cpu68k.hpp`
+- **modified** (1 connections) — `src/core/Cpu68k.hpp`
+- **physical** (1 connections) — `src/core/Cpu68k.hpp`
+- **wp** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_monitor_logic.cpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

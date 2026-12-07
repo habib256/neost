@@ -1,37 +1,43 @@
 # Community 451
 
-> 7 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **FdcSound** (12 connections) — `src/io/Fdc.hpp`
-- **.onEvent()** (3 connections) — `src/audio/DriveSoundMix.hpp`
-- **Index** (1 connections) — `src/io/Fdc.hpp`
-- **MotorOff** (1 connections) — `src/io/Fdc.hpp`
-- **MotorOn** (1 connections) — `src/io/Fdc.hpp`
-- **Seek** (1 connections) — `src/io/Fdc.hpp`
-- **Step** (1 connections) — `src/io/Fdc.hpp`
+- **GemdosContent** (26 connections) — `src/io/GemdosContent.hpp`
+- **GuestEdit** (5 connections) — `src/io/GemdosContent.hpp`
+- **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
+- **string** (3 connections)
+- **.bytesRead()** (2 connections) — `src/io/GemdosContent.hpp`
+- **.replacedAll()** (1 connections) — `src/io/GemdosContent.hpp`
+- **.GuestEdit()** (1 connections) — `src/io/GemdosContent.hpp`
+- **.operator=()** (1 connections) — `src/io/GemdosContent.hpp`
+- **map** (1 connections)
+- **size_t** (1 connections)
+- **clock_** (1 connections) — `src/io/GemdosContent.hpp`
+- **files_** (1 connections) — `src/io/GemdosContent.hpp`
+- **path_** (1 connections) — `src/io/GemdosContent.hpp`
+- **kMaxContents** (1 connections) — `src/io/GemdosContent.hpp`
+- **kMaxFiles** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 135](Community_135.md) (1 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 394](Community_394.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
+- [Community 287](Community_287.md) (10 shared connections)
+- [Community 184](Community_184.md) (2 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 620](Community_620.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
+- [Community 485](Community_485.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSoundMix.hpp`
-- `src/io/Fdc.hpp`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (86%)
-- INFERRED: 2 (14%)
+- EXTRACTED: 31 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

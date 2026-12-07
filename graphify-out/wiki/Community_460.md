@@ -1,30 +1,43 @@
 # Community 460
 
-> 7 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **AxisLabel** (8 connections) — `src/core/HeatMapView.hpp`
-- **focus** (1 connections) — `src/core/HeatMapView.hpp`
-- **moved** (1 connections) — `src/core/HeatMapView.hpp`
-- **row** (1 connections) — `src/core/HeatMapView.hpp`
-- **seg** (1 connections) — `src/core/HeatMapView.hpp`
-- **tick** (1 connections) — `src/core/HeatMapView.hpp`
-- **y** (1 connections) — `src/core/HeatMapView.hpp`
+- **SccModemPort** (14 connections) — `src/net/HayesModem.cpp`
+- **makeSccModemPort()** (8 connections) — `src/net/HayesModem.cpp`
+- **.setRi()** (4 connections) — `src/net/HayesModem.cpp`
+- **.SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
+- **.~SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
+- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
+- **.rxRoom()** (3 connections) — `src/net/HayesModem.cpp`
+- **.dtr()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::dropIncoming()** (3 connections) — `src/net/HayesModem.cpp`
+- **.dtrAsserted()** (3 connections) — `src/io/Scc.hpp`
+- **.hostRxRoom()** (3 connections) — `src/io/Scc.hpp`
+- **function** (3 connections)
+- **Scc** (3 connections)
+- **ring_** (3 connections) — `src/net/HayesModem.cpp`
+- **ch_** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 264](Community_264.md) (9 shared connections)
+- [Community 354](Community_354.md) (4 shared connections)
+- [Community 212](Community_212.md) (4 shared connections)
+- [Community 56](Community_56.md) (3 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/io/Scc.hpp`
+- `src/net/HayesModem.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 32 (78%)
+- INFERRED: 9 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

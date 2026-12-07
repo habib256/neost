@@ -1,6 +1,6 @@
 # Community 415
 
-> 13 nodes
+> 12 nodes
 
 ## Key Concepts
 
@@ -14,16 +14,15 @@
 - **Tables** (3 connections) — `src/util/Crc32.cpp`
 - **hwRun()** (3 connections) — `src/util/Crc32.cpp`
 - **multModP()** (3 connections) — `src/util/Crc32.cpp`
-- **arm_acle** (2 connections)
 - **crc32Hardware()** (1 connections) — `src/util/Crc32.cpp`
 - **t** (1 connections) — `src/util/Crc32.cpp`
 
 ## Relationships
 
 - [Community 229](Community_229.md) (1 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
 - [Community 359](Community_359.md) (1 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
-- [Community 412](Community_412.md) (1 shared connections)
 
 ## Source Files
 
@@ -31,8 +30,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 27 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

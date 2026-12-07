@@ -1,24 +1,33 @@
 # Community 592
 
-> 3 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **LogCapture** (3 connections) — `tests/state_lost_logic.cpp`
-- **.LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
-- **.~LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
+- **build()** (10 connections) — `tools/make_selftest_cart.py`
+- **make_selftest_cart.py** (5 connections) — `tools/make_selftest_cart.py`
+- **raw()** (3 connections) — `tools/make_selftest_cart.py`
+- **stritem()** (3 connections) — `tools/make_selftest_cart.py`
+- **main()** (3 connections) — `tools/make_selftest_cart.py`
+- **lbl()** (2 connections) — `tools/make_selftest_cart.py`
+- **raw32()** (2 connections) — `tools/make_selftest_cart.py`
+- **br()** (1 connections) — `tools/make_selftest_cart.py`
+- **imm_addr()** (1 connections) — `tools/make_selftest_cart.py`
+- **vec()** (1 connections) — `tools/make_selftest_cart.py`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 226](Community_226.md) (2 shared connections)
+- [Community 350](Community_350.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/state_lost_logic.cpp`
+- `tools/make_selftest_cart.py`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 18 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

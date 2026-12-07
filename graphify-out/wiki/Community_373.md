@@ -1,41 +1,43 @@
 # Community 373
 
-> 12 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **.serialize()** (13 connections) — `src/core/DmaSound.hpp`
-- **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
-- **.save()** (5 connections) — `tests/dmasound_mono_logic.cpp`
-- **.load()** (4 connections) — `tests/dmasound_mono_logic.cpp`
-- **vector** (2 connections)
-- **StateArchive** (1 connections)
-- **Bus** (1 connections)
-- **DmaSound** (1 connections)
-- **Scheduler** (1 connections)
-- **bus** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **sched** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **snd** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **Sector** (21 connections) — `src/io/StxImage.hpp`
+- **bitPosition** (1 connections) — `src/io/StxImage.hpp`
+- **checkWeakCrc** (1 connections) — `src/io/StxImage.hpp`
+- **dataOffset** (1 connections) — `src/io/StxImage.hpp`
+- **fdcStatus** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **pData** (1 connections) — `src/io/StxImage.hpp`
+- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
+- **pTiming** (1 connections) — `src/io/StxImage.hpp`
+- **readTime** (1 connections) — `src/io/StxImage.hpp`
+- **saveIndex** (1 connections) — `src/io/StxImage.hpp`
+- **sectorSize** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcSeed** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcStable** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcSuffix** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 176](Community_176.md) (5 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 135](Community_135.md) (1 shared connections)
-- [Community 480](Community_480.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 613](Community_613.md) (1 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DmaSound.hpp`
-- `tests/dmasound_mono_logic.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (62%)
-- INFERRED: 11 (38%)
+- EXTRACTED: 21 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

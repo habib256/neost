@@ -1,6 +1,6 @@
 # Community 254
 
-> 30 nodes
+> 32 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,8 @@
 - **⚠ Configuration : PAL/NTSC et couverture de la suite** (4 connections) — `docs/TEST_SOFTWARE.md`
 - **1. Shifter / synchro CPU-vidéo** (3 connections) — `docs/TEST_SOFTWARE.md`
 - **4 quater. Réseau — installer STinG (EtherNEC + NAT, modem)** (3 connections) — `docs/TEST_SOFTWARE.md`
+- **Démos Falcon et TT (2026-12-04)** (2 connections) — `docs/TEST_SOFTWARE.md`
+- **Falcon — DSP56001 et Crossbar** (2 connections) — `docs/TEST_SOFTWARE.md`
 - **Lignes masquées ST/STE (2026-10-19)** (2 connections) — `docs/TEST_SOFTWARE.md`
 - **2. MFP 68901 / interruptions** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **3. YM2149 PSG / digidrums (PCM)** (1 connections) — `docs/TEST_SOFTWARE.md`
@@ -18,18 +20,16 @@
 - **5. Suites de test automatisées** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **Auto-tests logique pure (P0 — ms, sans boot ni oracle)** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **Auto-tests à verdict série (P1 — s, déterministe, sans oracle)** (1 connections) — `docs/TEST_SOFTWARE.md`
+- **Catalogue Demozoo TT et Falcon** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **Démos ajoutées le 15 novembre 2026** (1 connections) — `docs/TEST_SOFTWARE.md`
-- **Démos Falcon et TT (2026-12-04)** (1 connections) — `docs/TEST_SOFTWARE.md`
-- **Falcon — DSP56001 et Crossbar** (1 connections) — `docs/TEST_SOFTWARE.md`
+- **Fraktal (Mandelbrot)** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **Les images disquette ne sont plus modifiées par les runs (A14, 2026-08-28)** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **Orchestration par paliers + hook pre-push** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **Ordre de débogage affichage conseillé** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **Par l'EtherNEC et le NAT (chemin livré)** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **Par le modem Hayes en SLIP (banc à poser)** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **Pont config GUI↔headless (P3)** (1 connections) — `docs/TEST_SOFTWARE.md`
-- **Provenance des références & diff par ligne (P2)** (1 connections) — `docs/TEST_SOFTWARE.md`
-- **Quirk connu — PAS un bug d'émulation** (1 connections) — `docs/TEST_SOFTWARE.md`
-- *... and 5 more nodes in this community*
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
@@ -43,7 +43,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 30 (94%)
+- EXTRACTED: 32 (94%)
 - INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 

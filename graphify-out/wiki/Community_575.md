@@ -1,25 +1,32 @@
 # Community 575
 
-> 4 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **.connect()** (5 connections) — `src/io/TtRtc.hpp`
-- **Mfp** (1 connections)
-- **Rtc** (1 connections)
-- **Scheduler** (1 connections)
+- **WireTrace** (10 connections) — `src/net/NatBackend.cpp`
+- **.frame()** (4 connections) — `src/net/NatBackend.cpp`
+- **.dotted()** (3 connections) — `src/net/NatBackend.cpp`
+- **.qname()** (3 connections) — `src/net/NatBackend.cpp`
+- **string** (3 connections)
+- **.rd16()** (2 connections) — `src/net/NatBackend.cpp`
+- **map** (1 connections)
+- **time_point** (1 connections)
+- **asked** (1 connections) — `src/net/NatBackend.cpp`
+- **on** (1 connections) — `src/net/NatBackend.cpp`
 
 ## Relationships
 
-- [Community 124](Community_124.md) (2 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
+- [Community 354](Community_354.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/TtRtc.hpp`
+- `src/net/NatBackend.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,62 +1,64 @@
 # Community 71
 
-> 41 nodes
+> 48 nodes
 
 ## Key Concepts
 
-- **MoiraALU_cpp.h** (42 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **i64** (27 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **NBIT()** (18 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **ZERO()** (16 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **CLIP()** (15 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **READ()** (11 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::shift()** (8 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::execBitFieldEa()** (7 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::addsub()** (6 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::execMoveDisp()** (6 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::bitfield()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::cmp()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::mulls()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::mullu()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::bcd()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divlu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divs()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::logic()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::muls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::mulu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::setMoveFlags()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::setUndefinedDIVS()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::setUndefinedDIVSL()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- *... and 16 more nodes in this community*
+- **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
+- **Machine::stepInstruction()** (12 connections) — `src/core/Machine.cpp`
+- **Machine::runFrameBody_()** (11 connections) — `src/core/Machine.cpp`
+- **.runMfpTimersTo()** (10 connections) — `src/core/Scheduler.hpp`
+- **.scanNextDue()** (9 connections) — `src/core/Scheduler.hpp`
+- **.beginFrame_()** (6 connections) — `src/core/Machine.hpp`
+- **StateSources** (5 connections) — `src/core/Scheduler.hpp`
+- **.endRun()** (5 connections) — `src/core/Scheduler.hpp`
+- **.setDispatchHooks()** (5 connections) — `src/core/Scheduler.hpp`
+- **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
+- **function** (5 connections)
+- **P1 — Timing systémique (dérives d'horloge, phase CPU↔faisceau)** (5 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **.finalizeFrame_()** (4 connections) — `src/core/Machine.hpp`
+- **.ctz64()** (4 connections) — `src/core/Scheduler.hpp`
+- **3.1 Ordonnanceur — du balayage linéaire au minimum tenu à jour** (4 connections) — `docs/PERFORMANCE.md`
+- **.beginRun()** (3 connections) — `src/core/Scheduler.hpp`
+- **.setFrameRollover()** (3 connections) — `src/core/Scheduler.hpp`
+- **Super Hang-On : le vrai coupable était `MFP_UpdateTimers` — que j'avais porté puis retiré le matin même (2026-09-02)** (3 connections) — `CHANGELOG.md`
+- **.armedInvariant()** (2 connections) — `src/core/Scheduler.hpp`
+- **.isMfpTimer()** (2 connections) — `src/core/Scheduler.hpp`
+- **.peekNextDue()** (2 connections) — `src/core/Scheduler.hpp`
+- **.setEndSlice()** (2 connections) — `src/core/Scheduler.hpp`
+- **Callback** (2 connections)
+- **endSlice_** (2 connections) — `src/core/Scheduler.hpp`
+- **liveClock_** (2 connections) — `src/core/Scheduler.hpp`
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (27 shared connections)
-- [Community 112](Community_112.md) (13 shared connections)
-- [Community 166](Community_166.md) (9 shared connections)
-- [Community 136](Community_136.md) (8 shared connections)
-- [Community 16](Community_16.md) (7 shared connections)
-- [Community 241](Community_241.md) (6 shared connections)
-- [Community 58](Community_58.md) (4 shared connections)
-- [Community 284](Community_284.md) (3 shared connections)
-- [Community 26](Community_26.md) (3 shared connections)
-- [Community 370](Community_370.md) (2 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
+- [Community 176](Community_176.md) (21 shared connections)
+- [Community 6](Community_6.md) (16 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 46](Community_46.md) (5 shared connections)
+- [Community 37](Community_37.md) (5 shared connections)
+- [Community 44](Community_44.md) (5 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 59](Community_59.md) (3 shared connections)
+- [Community 170](Community_170.md) (2 shared connections)
+- [Community 298](Community_298.md) (2 shared connections)
+- [Community 632](Community_632.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraALU_cpp.h`
-- `extern/moira/Moira/MoiraExec_cpp.h`
-- `extern/moira/Moira/MoiraTypes.h`
+- `CHANGELOG.md`
+- `docs/PERFORMANCE.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Scheduler.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 147 (85%)
-- INFERRED: 26 (15%)
+- EXTRACTED: 97 (72%)
+- INFERRED: 38 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

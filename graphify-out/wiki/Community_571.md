@@ -1,45 +1,71 @@
 # Community 571
 
-> 9 nodes
+> 54 nodes
 
 ## Key Concepts
 
+- **machineIsSte()** (26 connections) — `src/core/MachineType.hpp`
+- **.write8()** (19 connections) — `src/core/Shifter.hpp`
+- **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
 - **Bus::peripheralReset()** (14 connections) — `src/core/Bus.cpp`
+- **DEV.md — Guide développeur NeoST** (14 connections) — `DEV.md`
+- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
+- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
 - **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
+- **.ttVideoMode()** (9 connections) — `src/core/Bus.hpp`
+- **.mmioSlotFor()** (8 connections) — `src/core/Bus.hpp`
+- **.setTtGpipLine()** (8 connections) — `src/io/Mfp.hpp`
+- **Architecture** (8 connections) — `DEV.md`
+- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
+- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
 - **.write()** (7 connections) — `src/io/TtScsi.hpp`
+- **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
+- **.steVpaVoidWait()** (6 connections) — `src/core/Bus.hpp`
+- **.renderTtLine()** (6 connections) — `src/core/Shifter.hpp`
 - **.read()** (6 connections) — `src/io/TtScsi.hpp`
+- **.syncTtPaletteToSt()** (5 connections) — `src/core/Bus.hpp`
+- **.wrShifter()** (5 connections) — `src/core/Bus.hpp`
 - **.resetGlue()** (5 connections) — `src/core/Shifter.hpp`
+- **Bus::buildIoFault()** (5 connections) — `src/core/Bus.cpp`
+- **Bus::mmioTableSize()** (5 connections) — `src/core/Bus.cpp`
 - **Bus::resetTtIo()** (5 connections) — `src/core/Bus.cpp`
-- **.reset()** (4 connections) — `src/io/TtScsi.hpp`
-- **Bus** (4 connections)
-- **.resetTtSccDma()** (3 connections) — `src/core/Bus.hpp`
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 172](Community_172.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 135](Community_135.md) (3 shared connections)
-- [Community 185](Community_185.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 548](Community_548.md) (2 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
-- [Community 138](Community_138.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 402](Community_402.md) (25 shared connections)
+- [Community 14](Community_14.md) (23 shared connections)
+- [Community 5](Community_5.md) (9 shared connections)
+- [Community 6](Community_6.md) (8 shared connections)
+- [Community 27](Community_27.md) (7 shared connections)
+- [Community 359](Community_359.md) (6 shared connections)
+- [Community 172](Community_172.md) (6 shared connections)
+- [Community 124](Community_124.md) (5 shared connections)
+- [Community 138](Community_138.md) (5 shared connections)
+- [Community 161](Community_161.md) (5 shared connections)
+- [Community 18](Community_18.md) (4 shared connections)
+- [Community 41](Community_41.md) (4 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `DEV.md`
+- `src/core/BitmapView.cpp`
 - `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/MmuGlue.hpp`
 - `src/core/Shifter.hpp`
+- `src/core/VideoGlue.cpp`
+- `src/io/Mfp.hpp`
+- `src/io/TtRtc.cpp`
 - `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (47%)
-- INFERRED: 25 (53%)
+- EXTRACTED: 105 (45%)
+- INFERRED: 130 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

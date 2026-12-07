@@ -1,57 +1,53 @@
 # Community 283
 
-> 21 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **.hasNativeFrame()** (16 connections) — `src/core/Shifter.hpp`
-- **stContentRegion()** (15 connections) — `src/core/Framing.cpp`
-- **.pixels()** (12 connections) — `src/core/Shifter.hpp`
-- **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
-- **drawStScreen()** (10 connections) — `src/gui/StScreenView.cpp`
-- **.activeWidth()** (8 connections) — `src/core/Shifter.hpp`
-- **drawStKiosk()** (8 connections) — `src/gui/StScreenView.cpp`
-- **.activeHeight()** (7 connections) — `src/core/Shifter.hpp`
-- **.activeTop()** (6 connections) — `src/core/Shifter.hpp`
-- **.snapLiveTop()** (5 connections) — `src/core/Shifter.hpp`
-- **.snapLiveHeight()** (4 connections) — `src/core/Shifter.hpp`
-- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
-- **.activeLeft()** (3 connections) — `src/core/Shifter.hpp`
-- **.snapBordersOpen()** (3 connections) — `src/core/Shifter.hpp`
-- **.snapSideTrickLines()** (3 connections) — `src/core/Shifter.hpp`
-- **App** (3 connections)
-- **GlScreen** (3 connections)
-- **.snapSideBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
-- **.snapVertBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
-- **Shifter** (1 connections)
-- **GLuint** (1 connections)
+- **PerfWindow** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **PerfCounters** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_load_game()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
+- **reset** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **audioRateOption()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_cheat_reset()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_load_game_special()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **setInputDescriptors()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **count** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **.mean()** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **.peak()** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **data** (1 connections) — `src/libretro/libretro.h`
+- **meta** (1 connections) — `src/libretro/libretro.h`
+- **path** (1 connections) — `src/libretro/libretro.h`
+- **size** (1 connections) — `src/libretro/libretro.h`
+- **displayed** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **hidden** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **restore** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **save** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **next** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **samples** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **total** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (12 shared connections)
-- [Community 98](Community_98.md) (9 shared connections)
-- [Community 43](Community_43.md) (4 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
+- [Community 54](Community_54.md) (9 shared connections)
+- [Community 57](Community_57.md) (4 shared connections)
 - [Community 79](Community_79.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 187](Community_187.md) (2 shared connections)
-- [Community 138](Community_138.md) (2 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 182](Community_182.md) (2 shared connections)
-- [Community 68](Community_68.md) (2 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
+- [Community 321](Community_321.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 462](Community_462.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Framing.cpp`
-- `src/core/Shifter.hpp`
-- `src/gui/CrtEffectStack.h`
-- `src/gui/StScreenView.cpp`
+- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 45 (51%)
-- INFERRED: 44 (49%)
+- EXTRACTED: 41 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,14 +1,16 @@
 # Community 362
 
-> 26 nodes
+> 28 nodes
 
 ## Key Concepts
 
 - **SymbolTable** (23 connections) — `src/core/Symbols.hpp`
 - **Symbols.cpp** (18 connections) — `src/core/Symbols.cpp`
+- **.nameFor()** (9 connections) — `src/core/Symbols.hpp`
 - **.load()** (8 connections) — `src/core/Symbols.hpp`
 - **.lookup()** (8 connections) — `src/core/Symbols.hpp`
 - **.loadTosProgram()** (7 connections) — `src/core/Symbols.hpp`
+- **sstream** (7 connections)
 - **string** (6 connections)
 - **Sym** (5 connections) — `src/core/Symbols.hpp`
 - **.loadSymText()** (5 connections) — `src/core/Symbols.hpp`
@@ -27,24 +29,22 @@
 - **string** (1 connections)
 - **addressMask_** (1 connections) — `src/core/Symbols.hpp`
 - **byName_** (1 connections) — `src/core/Symbols.hpp`
-- **addr** (1 connections) — `src/core/Symbols.hpp`
-- **name** (1 connections) — `src/core/Symbols.hpp`
-- *... and 1 more nodes in this community*
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 121](Community_121.md) (7 shared connections)
+- [Community 121](Community_121.md) (5 shared connections)
 - [Community 550](Community_550.md) (4 shared connections)
+- [Community 44](Community_44.md) (4 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 101](Community_101.md) (3 shared connections)
 - [Community 359](Community_359.md) (3 shared connections)
 - [Community 221](Community_221.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 101](Community_101.md) (2 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
 - [Community 164](Community_164.md) (1 shared connections)
-- [Community 135](Community_135.md) (1 shared connections)
 - [Community 165](Community_165.md) (1 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
+- [Community 413](Community_413.md) (1 shared connections)
+- [Community 21](Community_21.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 58 (81%)
-- INFERRED: 14 (19%)
+- EXTRACTED: 64 (77%)
+- INFERRED: 19 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

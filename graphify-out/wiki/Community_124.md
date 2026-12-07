@@ -1,6 +1,6 @@
 # Community 124
 
-> 51 nodes
+> 54 nodes
 
 ## Key Concepts
 
@@ -13,7 +13,7 @@
 - **.write()** (6 connections) — `src/io/TtRtc.hpp`
 - **.updateEnabled()** (6 connections) — `src/io/TtRtc.hpp`
 - **.calendarByte()** (5 connections) — `src/io/TtRtc.hpp`
-- **.serialize()** (5 connections) — `src/io/TtRtc.hpp`
+- **.connect()** (5 connections) — `src/io/TtRtc.hpp`
 - **.updating()** (5 connections) — `src/io/TtRtc.hpp`
 - **.writeCalendar()** (5 connections) — `src/io/TtRtc.hpp`
 - **TtRtc::powerOn()** (5 connections) — `src/io/TtRtc.cpp`
@@ -29,22 +29,19 @@
 - **.advanceCalendar()** (2 connections) — `src/io/TtRtc.hpp`
 - **.decode()** (2 connections) — `src/io/TtRtc.hpp`
 - **.encode()** (2 connections) — `src/io/TtRtc.hpp`
-- *... and 26 more nodes in this community*
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (6 shared connections)
-- [Community 52](Community_52.md) (5 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 135](Community_135.md) (3 shared connections)
-- [Community 575](Community_575.md) (2 shared connections)
+- [Community 359](Community_359.md) (7 shared connections)
+- [Community 52](Community_52.md) (6 shared connections)
+- [Community 571](Community_571.md) (5 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
 - [Community 165](Community_165.md) (1 shared connections)
+- [Community 481](Community_481.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 103 (84%)
-- INFERRED: 20 (16%)
+- EXTRACTED: 105 (85%)
+- INFERRED: 19 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,48 +1,55 @@
 # Community 272
 
-> 14 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
-- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::requestAbort()** (3 connections) — `src/core/EmuFiber.cpp`
-- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
-- **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **emscripten** (2 connections)
-- **mman** (1 connections)
-- **pthread** (1 connections)
-- **ucontext** (1 connections)
+- **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
+- **render()** (8 connections) — `tests/ym_c10_noise_logic.cpp`
+- **ym_c10_noise_logic.cpp** (8 connections) — `tests/ym_c10_noise_logic.cpp`
+- **.applyRegs()** (6 connections) — `src/core/YM2149.hpp`
+- **** (5 connections) — `src/core/YM2149.cpp`
+- **.synthBlock()** (5 connections) — `src/core/YM2149.hpp`
+- **.synthesize()** (5 connections) — `src/core/YM2149.hpp`
+- **.updateFromRegs()** (5 connections) — `src/core/YM2149.hpp`
+- **YM2149::envWaves()** (4 connections) — `src/core/YM2149.cpp`
+- **setReg()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
+- **testYmC10Noise()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
+- **YM2149::dacTable()** (3 connections) — `src/core/YM2149.cpp`
+- **YM2149::tapApplyRegs()** (3 connections) — `src/core/YM2149.cpp`
+- **swing()** (3 connections) — `tests/ym_c10_noise_logic.cpp`
+- **mergeVoice()** (2 connections) — `src/core/YM2149.cpp`
+- **tonePeriod()** (2 connections) — `src/core/YM2149.cpp`
+- **array** (2 connections)
+- **vector** (2 connections)
+- **ENV_DOWN** (1 connections) — `src/core/YM2149.cpp`
+- **ENV_GODOWN** (1 connections) — `src/core/YM2149.cpp`
+- **ENV_GOUP** (1 connections) — `src/core/YM2149.cpp`
+- **ENV_UP** (1 connections) — `src/core/YM2149.cpp`
+- **YM2149** (1 connections)
 
 ## Relationships
 
-- [Community 59](Community_59.md) (7 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 85](Community_85.md) (2 shared connections)
-- [Community 568](Community_568.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
-- [Community 562](Community_562.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
-- [Community 126](Community_126.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
+- [Community 28](Community_28.md) (22 shared connections)
+- [Community 359](Community_359.md) (9 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
+- [Community 46](Community_46.md) (2 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 413](Community_413.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `src/core/YM2149.cpp`
+- `src/core/YM2149.hpp`
+- `tests/ym_c10_noise_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (95%)
-- INFERRED: 2 (5%)
+- EXTRACTED: 62 (84%)
+- INFERRED: 12 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

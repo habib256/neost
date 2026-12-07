@@ -1,58 +1,71 @@
 # Community 48
 
-> 34 nodes
+> 57 nodes
 
 ## Key Concepts
 
-- **run_falcon_demos.py** (31 connections) — `tools/run_falcon_demos.py`
-- **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
-- **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
-- **case_fread_all()** (8 connections) — `tools/run_falcon_demos.py`
-- **case_auto_desktop()** (7 connections) — `tools/run_falcon_demos.py`
-- **case_relative_open()** (7 connections) — `tools/run_falcon_demos.py`
-- **run()** (7 connections) — `tools/run_falcon_demos.py`
-- **falcon_nvram_hex()** (5 connections) — `tools/run_falcon_demos.py`
-- **frame_hash()** (5 connections) — `tools/run_falcon_demos.py`
-- **run_title()** (5 connections) — `tools/run_falcon_demos.py`
-- **dominant_share()** (4 connections) — `tools/run_falcon_demos.py`
-- **fread_all_program()** (4 connections) — `tools/run_falcon_demos.py`
-- **case_desk_mode()** (3 connections) — `tools/run_falcon_demos.py`
-- **case_user_inf()** (3 connections) — `tools/run_falcon_demos.py`
-- **launcher_program()** (3 connections) — `tools/run_falcon_demos.py`
-- **main()** (3 connections) — `tools/run_falcon_demos.py`
-- **mode_program()** (3 connections) — `tools/run_falcon_demos.py`
-- **relative_open_program()** (3 connections) — `tools/run_falcon_demos.py`
-- **Path** (2 connections)
-- **one()** (1 connections) — `tools/run_falcon_demos.py`
-- **TOS 4.0x : Fread avec une longueur de -1 lit jusqu'à la fin du fichier. [C] TOS…** (1 connections) — `tools/run_falcon_demos.py`
-- **TOS 4.0x : le bureau de --auto s'ouvre en ST basse, quel que soit le mode de…** (1 connections) — `tools/run_falcon_demos.py`
-- **Vsetmode(-1) relu par un programme lancé du bureau : mot en $600, « MODE » en…** (1 connections) — `tools/run_falcon_demos.py`
-- **Mode Vsetmode du bureau de --auto (RGB, NVRAM $00A2) ; None si le programme n'a…** (1 connections) — `tools/run_falcon_demos.py`
-- **Démos de la scène sur le Falcon030 et le TT030 : lancement par le disque GEMDOS…** (1 connections) — `tools/run_falcon_demos.py`
-- *... and 9 more nodes in this community*
+- **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
+- **InputCallbacks.cpp** (21 connections) — `src/gui/InputCallbacks.cpp`
+- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
+- **.switchKioskMode()** (18 connections) — `src/gui/App.hpp`
+- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
+- **.keyEvent()** (16 connections) — `src/core/Machine.hpp`
+- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
+- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
+- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
+- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
+- **.attached()** (11 connections) — `src/io/CartridgeKey.hpp`
+- **.enabled()** (11 connections) — `src/io/Ne2000.hpp`
+- **.etherApply()** (10 connections) — `src/gui/App.hpp`
+- **.natApply()** (10 connections) — `src/gui/App.hpp`
+- **applyHostRequests()** (10 connections) — `src/gui/AppLoop.cpp`
+- **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
+- **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
+- **.enableEtherNec()** (8 connections) — `src/core/Machine.hpp`
+- **.enableNetUsbee()** (8 connections) — `src/core/Machine.hpp`
+- **.netUsbeeEnabled()** (8 connections) — `src/core/Machine.hpp`
+- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
+- **.reset()** (8 connections) — `src/util/DesktopPointer.hpp`
+- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **App::toggleFullscreen()** (7 connections) — `src/gui/App.cpp`
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [Community 471](Community_471.md) (9 shared connections)
-- [Community 8](Community_8.md) (6 shared connections)
-- [Community 20](Community_20.md) (5 shared connections)
-- [Community 226](Community_226.md) (4 shared connections)
-- [Community 69](Community_69.md) (2 shared connections)
-- [Community 207](Community_207.md) (2 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 247](Community_247.md) (1 shared connections)
+- [Community 214](Community_214.md) (29 shared connections)
+- [Community 550](Community_550.md) (21 shared connections)
+- [Community 10](Community_10.md) (16 shared connections)
+- [Community 93](Community_93.md) (12 shared connections)
+- [Community 172](Community_172.md) (9 shared connections)
+- [Community 40](Community_40.md) (8 shared connections)
+- [Community 41](Community_41.md) (8 shared connections)
+- [Community 101](Community_101.md) (8 shared connections)
+- [Community 89](Community_89.md) (8 shared connections)
+- [Community 1](Community_1.md) (7 shared connections)
+- [Community 45](Community_45.md) (7 shared connections)
+- [Community 587](Community_587.md) (5 shared connections)
 
 ## Source Files
 
-- `tools/run_falcon_demos.py`
+- `DEV.md`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/InputCallbacks.cpp`
+- `src/gui/KeyboardWindow.cpp`
+- `src/headless/main_headless.cpp`
+- `src/io/CartridgeKey.hpp`
+- `src/io/Isp1160.hpp`
+- `src/io/Ne2000.hpp`
+- `src/util/DesktopPointer.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 81 (94%)
-- INFERRED: 5 (6%)
+- EXTRACTED: 124 (39%)
+- INFERRED: 192 (61%)
 - AMBIGUOUS: 0 (0%)
 
 ---

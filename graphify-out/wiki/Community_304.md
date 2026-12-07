@@ -1,43 +1,47 @@
 # Community 304
 
-> 13 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
-- **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
-- **climits** (4 connections)
-- **verilated** (4 connections)
-- **halfCycle()** (3 connections) — `tools/stblitter_bench.cpp`
-- **observe()** (3 connections) — `tools/stblitter_bench.cpp`
-- **main()** (3 connections) — `tools/stcpu_bench.cpp`
-- **main()** (2 connections) — `tools/stblitter_bench.cpp`
-- **ramWord()** (2 connections) — `tools/stblitter_bench.cpp`
-- **tick()** (2 connections) — `tools/stcpu_bench.cpp`
-- **unsignedArg()** (2 connections) — `tools/stcpu_bench.cpp`
-- **vstblitter_bench_top** (1 connections)
-- **vstcpu_bench_top** (1 connections)
+- **Rig** (22 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.reg()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.command()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.data()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.finish()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.select()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **live** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **psg** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **sched** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (6 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
-- [Community 132](Community_132.md) (1 shared connections)
+- [Community 82](Community_82.md) (5 shared connections)
+- [Community 176](Community_176.md) (3 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/stblitter_bench.cpp`
-- `tools/stcpu_bench.cpp`
+- `tests/stx_data_crc_write_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 29 (76%)
+- INFERRED: 9 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

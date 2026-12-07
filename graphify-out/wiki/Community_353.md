@@ -1,43 +1,54 @@
 # Community 353
 
-> 13 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **StKeysSymbolic.cpp** (7 connections) — `src/gui/StKeysSymbolic.cpp`
-- **testStKeysCountries()** (6 connections) — `tests/selftest_logic.cpp`
-- **StKeys.cpp** (6 connections) — `src/gui/StKeys.cpp`
-- **scancodeFor()** (5 connections) — `src/gui/StKeys.cpp`
-- **symbolicForCountry()** (4 connections) — `src/gui/StKeysSymbolic.cpp`
-- **hostKeyName()** (3 connections) — `src/gui/StKeys.cpp`
-- **setCountryFromTos()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
-- **utf8First()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
-- **positionalScancode()** (2 connections) — `src/gui/StKeys.cpp`
-- **setKeyNameHook()** (2 connections) — `src/gui/StKeys.cpp`
-- **symbolicDefault()** (2 connections) — `src/gui/StKeysSymbolic.cpp`
-- **KeyNameHook** (2 connections) — `src/gui/StKeys.hpp`
-- **vector** (1 connections)
+- **Ikbd::onJoystickMonitor()** (11 connections) — `src/io/Ikbd.cpp`
+- **Écarts voulus — ne pas réaligner** (10 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
+- **.bootRom()** (7 connections) — `src/io/Ikbd.hpp`
+- **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
+- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
+- **.clockSciRx()** (6 connections) — `src/io/Ikbd.hpp`
+- **.scheduleKeycodePoll()** (6 connections) — `src/io/Ikbd.hpp`
+- **.ocfTick()** (5 connections) — `src/io/Ikbd.hpp`
+- **.sendAutoInput()** (5 connections) — `src/io/Ikbd.hpp`
+- **6. ACIA 6850, IKBD HD6301, MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.keycodeTenths()** (4 connections) — `src/io/Ikbd.hpp`
+- **.addOcfDelay()** (3 connections) — `src/io/Ikbd.hpp`
+- **.resetHw()** (3 connections) — `src/io/Ikbd.hpp`
+- **.sciFramingError()** (3 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::exitExeMode()** (3 connections) — `src/io/Ikbd.cpp`
+- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
+- [Community 7](Community_7.md) (14 shared connections)
+- [Community 167](Community_167.md) (12 shared connections)
+- [Community 224](Community_224.md) (7 shared connections)
+- [Community 6](Community_6.md) (6 shared connections)
+- [Community 25](Community_25.md) (3 shared connections)
+- [Community 622](Community_622.md) (2 shared connections)
+- [Community 540](Community_540.md) (2 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 360](Community_360.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StKeys.cpp`
-- `src/gui/StKeys.hpp`
-- `src/gui/StKeysSymbolic.cpp`
-- `tests/selftest_logic.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (79%)
-- INFERRED: 6 (21%)
+- EXTRACTED: 40 (53%)
+- INFERRED: 36 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

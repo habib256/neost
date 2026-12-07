@@ -1,43 +1,53 @@
 # Community 275
 
-> 12 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **PlayerOptions.cpp** (12 connections) — `src/libretro/PlayerOptions.cpp`
-- **PlayerOptions.hpp** (9 connections) — `src/libretro/PlayerOptions.hpp`
-- **L()** (3 connections) — `src/libretro/PlayerOptions.hpp`
-- **percent()** (3 connections) — `src/libretro/PlayerOptions.cpp`
-- **readPlayerOptions()** (3 connections) — `src/libretro/PlayerOptions.cpp`
-- **french()** (2 connections) — `src/libretro/PlayerOptions.cpp`
-- **applyStereoSeparation()** (1 connections) — `src/libretro/PlayerOptions.cpp`
-- **setFrench()** (1 connections) — `src/libretro/PlayerOptions.cpp`
+- **Isp1160.cpp** (24 connections) — `src/io/Isp1160.cpp`
+- **.attach()** (8 connections) — `src/io/Isp1160.hpp`
+- **.cartRead()** (6 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::dataPortRead()** (6 connections) — `src/io/Isp1160.cpp`
+- **.dataPortWrite()** (5 connections) — `src/io/Isp1160.hpp`
+- **.finishFifo()** (4 connections) — `src/io/Isp1160.hpp`
+- **.trace()** (4 connections) — `src/io/Isp1160.hpp`
+- **.writeReg()** (4 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::poll()** (4 connections) — `src/io/Isp1160.cpp`
+- **.keyEvent()** (3 connections) — `src/io/Isp1160.hpp`
+- **.mouseEvent()** (3 connections) — `src/io/Isp1160.hpp`
+- **.portPower()** (3 connections) — `src/io/Isp1160.hpp`
+- **.readReg()** (3 connections) — `src/io/Isp1160.hpp`
+- **.softReset()** (3 connections) — `src/io/Isp1160.hpp`
+- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
+- **.is32()** (3 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::reset()** (3 connections) — `src/io/Isp1160.cpp`
+- **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
+- **.updateIrq()** (2 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::softReset()** (2 connections) — `src/io/Isp1160.cpp`
+- **Isp1160::updateIrq()** (2 connections) — `src/io/Isp1160.cpp`
 - **string** (1 connections)
-- **string** (1 connections)
-- **OptionGetter** (1 connections)
-- **OptionGetter** (1 connections) — `src/libretro/PlayerOptions.hpp`
+- **Kind** (1 connections)
 
 ## Relationships
 
-- [Community 359](Community_359.md) (2 shared connections)
-- [Community 368](Community_368.md) (2 shared connections)
-- [Community 329](Community_329.md) (2 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 135](Community_135.md) (1 shared connections)
+- [Community 45](Community_45.md) (21 shared connections)
+- [Community 359](Community_359.md) (5 shared connections)
+- [Community 48](Community_48.md) (4 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 402](Community_402.md) (1 shared connections)
 - [Community 293](Community_293.md) (1 shared connections)
-- [Community 638](Community_638.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/PlayerOptions.cpp`
-- `src/libretro/PlayerOptions.hpp`
+- `src/io/Isp1160.cpp`
+- `src/io/Isp1160.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 53 (79%)
+- INFERRED: 14 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

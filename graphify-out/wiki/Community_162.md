@@ -5,11 +5,11 @@
 ## Key Concepts
 
 - **Videl** (143 connections) — `src/core/Videl.hpp`
-- **.write8()** (14 connections) — `src/core/Videl.hpp`
+- **.cyclesPerPixel()** (5 connections) — `src/core/Videl.hpp`
 - **.bpp()** (4 connections) — `src/core/Videl.hpp`
+- **Videl::divider()** (4 connections) — `src/core/Videl.cpp`
 - **Videl::finishFrame()** (4 connections) — `src/core/Videl.cpp`
 - **BorderChange** (3 connections) — `src/core/Videl.hpp`
-- **.writeSt8260()** (3 connections) — `src/core/Videl.hpp`
 - **Videl::cyclesPerPixel()** (3 connections) — `src/core/Videl.cpp`
 - **Videl::linePixels()** (3 connections) — `src/core/Videl.cpp`
 - **.latchMode()** (2 connections) — `src/core/Videl.hpp`
@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [Community 183](Community_183.md) (34 shared connections)
-- [Community 155](Community_155.md) (30 shared connections)
-- [Community 205](Community_205.md) (11 shared connections)
-- [Community 137](Community_137.md) (8 shared connections)
+- [Community 183](Community_183.md) (42 shared connections)
+- [Community 155](Community_155.md) (29 shared connections)
+- [Community 205](Community_205.md) (6 shared connections)
 - [Community 357](Community_357.md) (6 shared connections)
 - [Community 316](Community_316.md) (2 shared connections)
 - [Community 505](Community_505.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 - [Community 624](Community_624.md) (1 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
+- [Community 241](Community_241.md) (1 shared connections)
 - [Community 174](Community_174.md) (1 shared connections)
 - [Community 402](Community_402.md) (1 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 143 (84%)
-- INFERRED: 27 (16%)
+- EXTRACTED: 143 (88%)
+- INFERRED: 20 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

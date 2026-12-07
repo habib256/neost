@@ -1,44 +1,60 @@
 # Community 203
 
-> 17 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **firmwarePath()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_init()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **systemNeostDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **size** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **machineLabel()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_set_environment()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanCartridgeFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanInstalledDisks()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanTosFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **buildOptions()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **performanceEnabled()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **registerDiskControl()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_environment_t** (1 connections)
-- **bytes** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **key** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **StxImage.cpp** (44 connections) — `src/io/StxImage.cpp`
+- **.loadOverlayBytes()** (12 connections) — `src/io/StxImage.hpp`
+- **.findOverlaySector()** (9 connections) — `src/io/StxImage.hpp`
+- **.findTrack()** (9 connections) — `src/io/StxImage.hpp`
+- **.parse()** (9 connections) — `src/io/StxImage.hpp`
+- **.addTrack()** (8 connections) — `src/io/StxImage.hpp`
+- **.reinterpretSaveTrack()** (8 connections) — `src/io/StxImage.hpp`
+- **Track** (8 connections)
+- **matchCaptureSector()** (7 connections) — `src/io/StxImage.cpp`
+- **.bindCapturedWrite()** (6 connections) — `src/io/StxImage.hpp`
+- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
+- **.capturedTrack()** (5 connections) — `src/io/StxImage.hpp`
+- **.findSectorByPosition()** (5 connections) — `src/io/StxImage.hpp`
+- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
+- **vector** (5 connections)
+- **.appendCapture()** (4 connections) — `src/io/StxImage.hpp`
+- **wr32be()** (4 connections) — `src/io/StxImage.cpp`
+- **.clearTrackWrites()** (3 connections) — `src/io/StxImage.hpp`
+- **crc16()** (3 connections) — `src/io/StxImage.cpp`
+- **originalTrackBytes()** (3 connections) — `src/io/StxImage.cpp`
+- **wr16be()** (3 connections) — `src/io/StxImage.cpp`
+- **Sector** (3 connections)
+- **.adoptCompanion()** (2 connections) — `src/io/StxImage.hpp`
+- **rd16be()** (2 connections) — `src/io/StxImage.cpp`
+- **rd16le()** (2 connections) — `src/io/StxImage.cpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 57](Community_57.md) (15 shared connections)
-- [Community 54](Community_54.md) (14 shared connections)
-- [Community 187](Community_187.md) (5 shared connections)
-- [Community 321](Community_321.md) (3 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
-- [Community 462](Community_462.md) (1 shared connections)
+- [Community 117](Community_117.md) (13 shared connections)
+- [Community 568](Community_568.md) (9 shared connections)
+- [Community 12](Community_12.md) (5 shared connections)
+- [Community 613](Community_613.md) (4 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 408](Community_408.md) (2 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
+- [Community 413](Community_413.md) (2 shared connections)
+- [Community 480](Community_480.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 66 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 89 (77%)
+- INFERRED: 26 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

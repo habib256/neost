@@ -1,21 +1,18 @@
 # Community 113
 
-> 33 nodes
+> 29 nodes
 
 ## Key Concepts
 
 - **Machine::onHbl()** (21 connections) — `src/core/Machine.cpp`
 - **.geometryFor()** (12 connections) — `src/core/Shifter.hpp`
 - **.nativeTiming()** (11 connections) — `src/core/Shifter.hpp`
-- **.resizeFor()** (10 connections) — `src/core/Shifter.hpp`
 - **.lineStartAt_()** (8 connections) — `src/core/Machine.hpp`
-- **Machine::finalizeFrame_()** (8 connections) — `src/core/Machine.cpp`
 - **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
 - **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
 - **FrameGeometry** (7 connections) — `src/core/Shifter.hpp`
 - **.videlGrid()** (7 connections) — `src/core/Shifter.hpp`
 - **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
-- **.rasterLines()** (6 connections) — `src/core/Shifter.hpp`
 - **Shifter::timerBPosForLine()** (6 connections) — `src/core/VideoGlue.cpp`
 - **Mode** (5 connections) — `src/core/Shifter.hpp`
 - **Shifter::beamLineActive()** (5 connections) — `src/core/VideoCounter.cpp`
@@ -26,25 +23,28 @@
 - **.videlLiveLines()** (3 connections) — `src/core/Shifter.hpp`
 - **.videlStartLine()** (3 connections) — `src/core/Shifter.hpp`
 - **.retimeVidelLine_()** (2 connections) — `src/core/Machine.hpp`
-- **Mode** (2 connections)
 - **Geometry** (2 connections)
 - **Geometry** (1 connections)
-- *... and 8 more nodes in this community*
+- **ah** (1 connections) — `src/core/Shifter.hpp`
+- **h** (1 connections) — `src/core/Shifter.hpp`
+- **w** (1 connections) — `src/core/Shifter.hpp`
+- **x** (1 connections) — `src/core/Shifter.hpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (20 shared connections)
-- [Community 138](Community_138.md) (13 shared connections)
-- [Community 10](Community_10.md) (11 shared connections)
-- [Community 6](Community_6.md) (9 shared connections)
-- [Community 293](Community_293.md) (6 shared connections)
+- [Community 5](Community_5.md) (17 shared connections)
+- [Community 6](Community_6.md) (13 shared connections)
+- [Community 10](Community_10.md) (8 shared connections)
 - [Community 155](Community_155.md) (5 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
+- [Community 161](Community_161.md) (5 shared connections)
+- [Community 293](Community_293.md) (3 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
 - [Community 447](Community_447.md) (2 shared connections)
 - [Community 176](Community_176.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
+- [Community 298](Community_298.md) (2 shared connections)
 
 ## Source Files
 
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 82 (65%)
-- INFERRED: 45 (35%)
+- EXTRACTED: 71 (66%)
+- INFERRED: 36 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 168
 
-> 27 nodes
+> 28 nodes
 
 ## Key Concepts
 
@@ -17,6 +17,7 @@
 - **cpuHzInt()** (4 connections) — `src/core/Pacing.hpp`
 - **A28 — le servo audio et la cadence rentrent dans le cœur (2026-08-28)** (4 connections) — `CHANGELOG.md`
 - **.applyMasterVolume()** (3 connections) — `src/core/Pacing.hpp`
+- **.fps()** (3 connections) — `src/core/Pacing.hpp`
 - **.advance()** (3 connections) — `src/core/Pacing.hpp`
 - **busHzExact()** (3 connections) — `src/core/Pacing.hpp`
 - **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
@@ -28,23 +29,22 @@
 - **kMaxAdjust** (1 connections) — `src/core/Pacing.hpp`
 - **kServoDivisor** (1 connections) — `src/core/Pacing.hpp`
 - **volSmooth_** (1 connections) — `src/core/Pacing.hpp`
-- **armed_** (1 connections) — `src/core/Pacing.hpp`
-- *... and 2 more nodes in this community*
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 248](Community_248.md) (7 shared connections)
-- [Community 94](Community_94.md) (4 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 44](Community_44.md) (3 shared connections)
+- [Community 359](Community_359.md) (7 shared connections)
+- [Community 44](Community_44.md) (5 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
 - [Community 130](Community_130.md) (3 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
 - [Community 79](Community_79.md) (2 shared connections)
 - [Community 172](Community_172.md) (2 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
 - [Community 560](Community_560.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 400](Community_400.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 45 (60%)
-- INFERRED: 30 (40%)
+- EXTRACTED: 46 (60%)
+- INFERRED: 31 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

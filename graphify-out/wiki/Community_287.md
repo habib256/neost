@@ -1,10 +1,9 @@
 # Community 287
 
-> 36 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **GemdosContent** (26 connections) — `src/io/GemdosContent.hpp`
 - **GemdosContent.cpp** (21 connections) — `src/io/GemdosContent.cpp`
 - **.hash()** (12 connections) — `src/io/GemdosContent.hpp`
 - **string** (10 connections)
@@ -26,22 +25,22 @@
 - **blocksFor()** (3 connections) — `src/io/GemdosContent.cpp`
 - **mix()** (3 connections) — `src/io/GemdosContent.cpp`
 - **size_t** (3 connections)
-- **.bytesRead()** (2 connections) — `src/io/GemdosContent.hpp`
 - **GemdosContent::replacedAll()** (2 connections) — `src/io/GemdosContent.cpp`
-- **.replacedAll()** (1 connections) — `src/io/GemdosContent.hpp`
-- *... and 11 more nodes in this community*
+- **.~Reader()** (1 connections) — `src/io/GemdosContent.cpp`
+- **.operator=()** (1 connections) — `src/io/GemdosContent.cpp`
+- **vector** (1 connections)
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 184](Community_184.md) (7 shared connections)
-- [Community 430](Community_430.md) (5 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 135](Community_135.md) (2 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
+- [Community 451](Community_451.md) (10 shared connections)
+- [Community 485](Community_485.md) (4 shared connections)
+- [Community 359](Community_359.md) (4 shared connections)
+- [Community 620](Community_620.md) (1 shared connections)
 - [Community 36](Community_36.md) (1 shared connections)
+- [Community 413](Community_413.md) (1 shared connections)
 - [Community 291](Community_291.md) (1 shared connections)
+- [Community 184](Community_184.md) (1 shared connections)
 - [Community 131](Community_131.md) (1 shared connections)
 
 ## Source Files
@@ -52,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 83 (87%)
-- INFERRED: 12 (13%)
+- EXTRACTED: 67 (86%)
+- INFERRED: 11 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

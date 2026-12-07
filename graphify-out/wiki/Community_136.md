@@ -1,6 +1,6 @@
 # Community 136
 
-> 71 nodes
+> 67 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **Checksummer** (6 connections) — `extern/moira/Moira/MoiraSerialization.h`
 - **.toFloat()** (6 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **.fromExtended()** (6 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- *... and 46 more nodes in this community*
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [Community 64](Community_64.md) (37 shared connections)
-- [Community 63](Community_63.md) (26 shared connections)
-- [Community 38](Community_38.md) (17 shared connections)
-- [Community 202](Community_202.md) (13 shared connections)
+- [Community 64](Community_64.md) (40 shared connections)
+- [Community 63](Community_63.md) (27 shared connections)
+- [Community 202](Community_202.md) (24 shared connections)
+- [Community 570](Community_570.md) (12 shared connections)
 - [Community 2](Community_2.md) (11 shared connections)
-- [Community 241](Community_241.md) (9 shared connections)
-- [Community 71](Community_71.md) (8 shared connections)
+- [Community 166](Community_166.md) (11 shared connections)
 - [Community 58](Community_58.md) (6 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 570](Community_570.md) (3 shared connections)
 - [Community 23](Community_23.md) (3 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
+- [Community 270](Community_270.md) (2 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
+- [Community 370](Community_370.md) (2 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
 
 ## Source Files
 
@@ -60,8 +60,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 254 (78%)
-- INFERRED: 73 (22%)
+- EXTRACTED: 246 (77%)
+- INFERRED: 73 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

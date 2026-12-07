@@ -1,6 +1,6 @@
 # Community 69
 
-> 46 nodes
+> 48 nodes
 
 ## Key Concepts
 
@@ -13,6 +13,7 @@
 - **case_falcon_ide()** (8 connections) — `tools/run_libretro.py`
 - **case_hard_disk_runahead()** (7 connections) — `tools/run_libretro.py`
 - **case_hard_disk_state()** (7 connections) — `tools/run_libretro.py`
+- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
 - **case_falcon_ide_order()** (6 connections) — `tools/run_libretro.py`
 - **case_hard_disk_restart_runahead()** (6 connections) — `tools/run_libretro.py`
 - **case_hard_disk_standalone()** (6 connections) — `tools/run_libretro.py`
@@ -28,16 +29,16 @@
 - **swap_pairs()** (2 connections) — `tools/run_libretro.py`
 - **copy_of()** (1 connections) — `tools/run_libretro.py`
 - **disk_copy()** (1 connections) — `tools/run_libretro.py`
-- **install()** (1 connections) — `tools/run_libretro.py`
-- *... and 21 more nodes in this community*
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 247](Community_247.md) (30 shared connections)
+- [Community 247](Community_247.md) (31 shared connections)
 - [Community 8](Community_8.md) (14 shared connections)
+- [Community 39](Community_39.md) (4 shared connections)
 - [Community 61](Community_61.md) (4 shared connections)
-- [Community 39](Community_39.md) (3 shared connections)
-- [Community 48](Community_48.md) (2 shared connections)
+- [Community 471](Community_471.md) (2 shared connections)
+- [Community 99](Community_99.md) (1 shared connections)
 - [Community 81](Community_81.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
 
@@ -47,7 +48,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 112 (99%)
+- EXTRACTED: 117 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,12 +1,11 @@
 # Community 477
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
 - **ExtendedRig** (7 connections) — `tests/scc_extended_read_logic.cpp`
 - **.write()** (4 connections) — `tests/scc_extended_read_logic.cpp`
-- **.read()** (3 connections) — `tests/scc_extended_read_logic.cpp`
 - **.extended()** (2 connections) — `tests/scc_extended_read_logic.cpp`
 - **.ExtendedRig()** (2 connections) — `tests/scc_extended_read_logic.cpp`
 - **Scc** (1 connections)
@@ -14,7 +13,7 @@
 
 ## Relationships
 
-- [Community 4](Community_4.md) (3 shared connections)
+- [Community 212](Community_212.md) (2 shared connections)
 - [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
@@ -23,8 +22,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 9 (75%)
-- INFERRED: 3 (25%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 46
 
-> 81 nodes
+> 85 nodes
 
 ## Key Concepts
 
@@ -29,26 +29,25 @@
 - **.Rig()** (12 connections) — `tests/fdc_written_marks_logic.cpp`
 - **.Rig()** (12 connections) — `tests/stx_raw_track_overlay_logic.cpp`
 - **.Rig()** (12 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- *... and 56 more nodes in this community*
+- *... and 60 more nodes in this community*
 
 ## Relationships
 
-- [Community 176](Community_176.md) (75 shared connections)
+- [Community 176](Community_176.md) (69 shared connections)
 - [Community 6](Community_6.md) (63 shared connections)
-- [Community 12](Community_12.md) (38 shared connections)
-- [Community 7](Community_7.md) (29 shared connections)
-- [Community 44](Community_44.md) (11 shared connections)
-- [Community 28](Community_28.md) (11 shared connections)
-- [Community 327](Community_327.md) (10 shared connections)
+- [Community 12](Community_12.md) (36 shared connections)
+- [Community 44](Community_44.md) (21 shared connections)
+- [Community 7](Community_7.md) (20 shared connections)
+- [Community 212](Community_212.md) (11 shared connections)
 - [Community 82](Community_82.md) (10 shared connections)
+- [Community 327](Community_327.md) (10 shared connections)
+- [Community 28](Community_28.md) (10 shared connections)
 - [Community 13](Community_13.md) (8 shared connections)
 - [Community 37](Community_37.md) (7 shared connections)
-- [Community 4](Community_4.md) (7 shared connections)
-- [Community 160](Community_160.md) (6 shared connections)
+- [Community 359](Community_359.md) (6 shared connections)
 
 ## Source Files
 
-- `src/core/Blitter.hpp`
 - `src/core/Cpu68k.hpp`
 - `src/core/Scheduler.hpp`
 - `src/core/YM2149.hpp`
@@ -58,6 +57,7 @@
 - `tests/acsi_transfer_logic.cpp`
 - `tests/acsi_write_destination_logic.cpp`
 - `tests/blitter_rmw_logic.cpp`
+- `tests/blitter_share_gap_logic.cpp`
 - `tests/cdrom_logic.cpp`
 - `tests/dmasound_microwire_byte_logic.cpp`
 - `tests/dmasound_microwire_timing_logic.cpp`
@@ -71,8 +71,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 114 (17%)
-- INFERRED: 576 (83%)
+- EXTRACTED: 116 (17%)
+- INFERRED: 577 (83%)
 - AMBIGUOUS: 0 (0%)
 
 ---

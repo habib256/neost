@@ -1,6 +1,6 @@
 # Community 64
 
-> 39 nodes
+> 46 nodes
 
 ## Key Concepts
 
@@ -12,6 +12,7 @@
 - **.scale()** (17 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **.addSub()** (15 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **.propagateNaN()** (15 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.toInteger()** (15 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
 - **.mul()** (14 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **Num** (13 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
 - **.div()** (13 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
@@ -28,26 +29,24 @@
 - **.fromSingle()** (8 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
 - **.le()** (7 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **.lt()** (7 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.toInteger()** (7 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- *... and 14 more nodes in this community*
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [Community 63](Community_63.md) (66 shared connections)
-- [Community 136](Community_136.md) (37 shared connections)
-- [Community 38](Community_38.md) (28 shared connections)
-- [Community 202](Community_202.md) (28 shared connections)
+- [Community 63](Community_63.md) (74 shared connections)
+- [Community 202](Community_202.md) (57 shared connections)
+- [Community 136](Community_136.md) (40 shared connections)
+- [Community 570](Community_570.md) (10 shared connections)
 - [Community 2](Community_2.md) (9 shared connections)
-- [Community 241](Community_241.md) (7 shared connections)
+- [Community 166](Community_166.md) (3 shared connections)
+- [Community 284](Community_284.md) (2 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
 - [Community 642](Community_642.md) (1 shared connections)
 - [Community 58](Community_58.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 570](Community_570.md) (1 shared connections)
-- [Community 135](Community_135.md) (1 shared connections)
 
 ## Source Files
 
+- `extern/moira/Moira/FPU/FPU.h`
 - `extern/moira/Moira/FPU/FpuEnv.cpp`
 - `extern/moira/Moira/FPU/FpuEnv.h`
 - `extern/moira/Moira/FPU/FpuFormats.h`
@@ -55,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 187 (65%)
-- INFERRED: 102 (35%)
+- EXTRACTED: 205 (64%)
+- INFERRED: 113 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,29 +1,44 @@
 # Community 540
 
-> 5 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
-- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
-- **Machine** (2 connections)
-- **unique_ptr** (1 connections)
+- **Ikbd::sendAutoInput()** (10 connections) — `src/io/Ikbd.cpp`
+- **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
+- **.mouseEvent()** (8 connections) — `src/io/Ikbd.hpp`
+- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
+- **.emitButtonKeys()** (6 connections) — `src/io/Ikbd.hpp`
+- **.sendOnMouseAction()** (5 connections) — `src/io/Ikbd.hpp`
+- **.effectiveButtons()** (4 connections) — `src/io/Ikbd.hpp`
+- **.lineFree()** (4 connections) — `src/io/Ikbd.hpp`
+- **.sendAutoJoysticksMonitoring()** (4 connections) — `src/io/Ikbd.hpp`
+- **.updateInternalAbsPos()** (3 connections) — `src/io/Ikbd.hpp`
+- **Un réglage de sensibilité pour la souris émulée (2026-09-02)** (3 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (3 shared connections)
-- [Community 180](Community_180.md) (2 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 7](Community_7.md) (11 shared connections)
+- [Community 167](Community_167.md) (10 shared connections)
+- [Community 224](Community_224.md) (8 shared connections)
+- [Community 353](Community_353.md) (2 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 491](Community_491.md) (1 shared connections)
+- [Community 213](Community_213.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 21](Community_21.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/cpu_glue_logic.cpp`
+- `CHANGELOG.md`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 35 (66%)
+- INFERRED: 18 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

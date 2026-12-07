@@ -1,37 +1,41 @@
 # Community 483
 
-> 6 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31)** (6 connections) — `CHANGELOG.md`
-- **.destinations()** (4 connections) — `src/audio/MidiOutHost.hpp`
-- **MIDI — NeoST choisit son appareil, dans les deux sens (2026-08-29)** (4 connections) — `CHANGELOG.md`
-- **.sources()** (3 connections) — `src/audio/MidiInHost.hpp`
-- **.portAvailable()** (3 connections) — `src/audio/MidiOutHost.hpp`
-- **.rxCanAccept()** (2 connections) — `src/io/MidiAcia.hpp`
+- **ConfigPath.cpp** (10 connections) — `src/util/ConfigPath.cpp`
+- **Probe** (9 connections) — `src/util/ConfigPath.hpp`
+- **resolve()** (6 connections) — `src/util/ConfigPath.cpp`
+- **userConfigDir()** (5 connections) — `src/util/ConfigPath.cpp`
+- **profilesDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
+- **string** (4 connections)
+- **insideAppBundle()** (3 connections) — `src/util/ConfigPath.cpp`
+- **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
+- **function** (1 connections)
+- **string** (1 connections)
+- **dirWritable** (1 connections) — `src/util/ConfigPath.hpp`
+- **env** (1 connections) — `src/util/ConfigPath.hpp`
+- **exists** (1 connections) — `src/util/ConfigPath.hpp`
 
 ## Relationships
 
-- [Community 42](Community_42.md) (4 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
-- [Community 104](Community_104.md) (1 shared connections)
-- [Community 215](Community_215.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 75](Community_75.md) (3 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 413](Community_413.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/audio/MidiInHost.hpp`
-- `src/audio/MidiOutHost.hpp`
-- `src/io/MidiAcia.hpp`
+- `src/util/ConfigPath.cpp`
+- `src/util/ConfigPath.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (47%)
-- INFERRED: 9 (53%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

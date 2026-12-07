@@ -1,6 +1,6 @@
 # Community 39
 
-> 52 nodes
+> 50 nodes
 
 ## Key Concepts
 
@@ -18,7 +18,6 @@
 - **iso_walk()** (6 connections) — `tools/run_cdrom.py`
 - **judge()** (6 connections) — `tools/run_cdrom.py`
 - **judge_audio()** (6 connections) — `tools/run_cdrom.py`
-- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
 - **.mark()** (5 connections) — `tools/run_cdrom.py`
 - **default_body()** (5 connections) — `tools/run_cdrom.py`
 - **judge_sound()** (5 connections) — `tools/run_cdrom.py`
@@ -29,22 +28,20 @@
 - **.data()** (4 connections) — `tools/run_cdrom.py`
 - **dir_record()** (4 connections) — `tools/run_cdrom.py`
 - **commands()** (3 connections) — `tools/run_cdrom.py`
-- *... and 27 more nodes in this community*
+- **body()** (3 connections) — `tools/run_cdrom.py`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 204](Community_204.md) (12 shared connections)
+- [Community 204](Community_204.md) (13 shared connections)
 - [Community 3](Community_3.md) (9 shared connections)
-- [Community 247](Community_247.md) (8 shared connections)
-- [Community 69](Community_69.md) (3 shared connections)
+- [Community 247](Community_247.md) (7 shared connections)
+- [Community 69](Community_69.md) (4 shared connections)
 - [Community 8](Community_8.md) (3 shared connections)
 - [Community 471](Community_471.md) (3 shared connections)
+- [Community 226](Community_226.md) (2 shared connections)
 - [Community 632](Community_632.md) (1 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
-- [Community 207](Community_207.md) (1 shared connections)
 - [Community 350](Community_350.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 226](Community_226.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,7 +50,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 125 (88%)
+- EXTRACTED: 121 (88%)
 - INFERRED: 17 (12%)
 - AMBIGUOUS: 0 (0%)
 

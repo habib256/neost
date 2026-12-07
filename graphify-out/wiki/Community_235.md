@@ -1,14 +1,19 @@
 # Community 235
 
-> 16 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **CompDiskCatalog** (23 connections) — `src/io/CompDisks.hpp`
-- **.size()** (5 connections) — `src/io/CompDisks.hpp`
+- **CompDiskCatalog** (33 connections) — `src/io/CompDisks.hpp`
+- **CompDiskInfo** (9 connections) — `src/io/CompDisks.hpp`
+- **FingerprintCache** (6 connections) — `src/io/CompDisks.hpp`
 - **Key** (4 connections) — `src/io/CompDisks.hpp`
+- **.size()** (4 connections) — `src/io/CompDisks.hpp`
 - **string** (3 connections)
 - **size_t** (2 connections)
+- **size** (2 connections) — `src/io/CompDisks.hpp`
+- **file_time_type** (1 connections)
+- **uintmax_t** (1 connections)
 - **unordered_map** (1 connections)
 - **vector** (1 connections)
 - **byNormalizedStem_** (1 connections) — `src/io/CompDisks.hpp`
@@ -16,19 +21,23 @@
 - **byStem_** (1 connections) — `src/io/CompDisks.hpp`
 - **entries_** (1 connections) — `src/io/CompDisks.hpp`
 - **fileKeys_** (1 connections) — `src/io/CompDisks.hpp`
+- **checksum** (1 connections) — `src/io/CompDisks.hpp`
+- **modified** (1 connections) — `src/io/CompDisks.hpp`
+- **fingerprints_** (1 connections) — `src/io/CompDisks.hpp`
 - **letters** (1 connections) — `src/io/CompDisks.hpp`
 - **number** (1 connections) — `src/io/CompDisks.hpp`
+- **legendByPath_** (1 connections) — `src/io/CompDisks.hpp`
 - **lgdByPath_** (1 connections) — `src/io/CompDisks.hpp`
 - **teamKeys_** (1 connections) — `src/io/CompDisks.hpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 303](Community_303.md) (7 shared connections)
+- [Community 303](Community_303.md) (15 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
 - [Community 11](Community_11.md) (1 shared connections)
 - [Community 91](Community_91.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
 
 ## Source Files
 
@@ -36,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 29 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 51 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

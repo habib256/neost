@@ -8,15 +8,16 @@
 - **.ParentDirTime()** (2 connections) — `src/io/GemdosHd.cpp`
 - **.~ParentDirTime()** (1 connections) — `src/io/GemdosHd.cpp`
 - **.operator=()** (1 connections) — `src/io/GemdosHd.cpp`
-- **path** (1 connections)
 - **file_time_type** (1 connections)
+- **path** (1 connections)
 - **dir_** (1 connections) — `src/io/GemdosHd.cpp`
 - **ok_** (1 connections) — `src/io/GemdosHd.cpp`
 - **time_** (1 connections) — `src/io/GemdosHd.cpp`
 
 ## Relationships
 
-- [Community 36](Community_36.md) (2 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
 
 ## Source Files
 

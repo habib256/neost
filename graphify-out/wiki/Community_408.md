@@ -1,60 +1,44 @@
 # Community 408
 
-> 51 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **GmSynth** (37 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth.cpp** (17 connections) — `src/audio/GmSynth.cpp`
-- **Parser** (15 connections) — `src/audio/MidiMessageParser.hpp`
-- **.byte()** (8 connections) — `src/audio/MidiMessageParser.hpp`
-- **.open()** (6 connections) — `src/audio/GmSynth.hpp`
-- **.byteAt()** (5 connections) — `src/audio/GmSynth.hpp`
-- **.render()** (5 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth::available()** (5 connections) — `src/audio/GmSynth.cpp`
-- **.lastError()** (5 connections) — `src/audio/GmSynth.hpp`
-- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
-- **Event** (4 connections) — `src/audio/GmSynth.hpp`
-- **.apply()** (4 connections) — `src/audio/GmSynth.hpp`
-- **.soundFont()** (4 connections) — `src/audio/GmSynth.hpp`
-- **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
-- **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
-- **GmSynth::panic()** (3 connections) — `src/audio/GmSynth.cpp`
-- **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
-- **string** (3 connections)
-- **GmSynth::clearEvents()** (2 connections) — `src/audio/GmSynth.cpp`
-- **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
-- **path** (2 connections)
-- **tsf** (2 connections)
-- **.available()** (1 connections) — `src/audio/GmSynth.hpp`
-- **.clearEvents()** (1 connections) — `src/audio/GmSynth.hpp`
-- **.close()** (1 connections) — `src/audio/GmSynth.hpp`
-- *... and 26 more nodes in this community*
+- **SaveSector** (17 connections) — `src/io/StxImage.hpp`
+- **vector** (6 connections)
+- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
+- **bitPos** (1 connections) — `src/io/StxImage.hpp`
+- **data** (1 connections) — `src/io/StxImage.hpp`
+- **dataMark** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **side** (1 connections) — `src/io/StxImage.hpp`
+- **track** (1 connections) — `src/io/StxImage.hpp`
+- **used** (1 connections) — `src/io/StxImage.hpp`
+- **data** (1 connections) — `src/io/StxImage.hpp`
+- **side** (1 connections) — `src/io/StxImage.hpp`
+- **track** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 214](Community_214.md) (8 shared connections)
-- [Community 44](Community_44.md) (7 shared connections)
-- [Community 41](Community_41.md) (5 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 94](Community_94.md) (3 shared connections)
-- [Community 42](Community_42.md) (2 shared connections)
-- [Community 135](Community_135.md) (2 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
-- [Community 104](Community_104.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 117](Community_117.md) (3 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
+- [Community 203](Community_203.md) (2 shared connections)
+- [Community 613](Community_613.md) (1 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
+- [Community 568](Community_568.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/GmSynth.cpp`
-- `src/audio/GmSynth.hpp`
-- `src/audio/MidiMessageParser.hpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 80 (77%)
-- INFERRED: 24 (23%)
+- EXTRACTED: 25 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---
