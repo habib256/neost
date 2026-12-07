@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Démos de la scène sur le Falcon030 et le TT030 : lancement par le disque GEMDOS hôte,
+"""Démos de la scène sur le STE, le Falcon030 et le TT030 : lancement par le disque GEMDOS hôte,
 empreintes d'images à des trames fixes, et cas forgés qui ne dépendent d'aucun média.
 
 Deux parties :
@@ -17,6 +17,7 @@ Deux parties :
   python3 tools/run_falcon_demos.py --corpus DIR --record # relève les empreintes du corpus
 """
 import argparse
+import csv
 import hashlib
 import math
 import os
@@ -388,7 +389,16 @@ TITLES = {
     "knockout": dict(machine="falcon", rom="tos404.img", dir="falcon2/knockout/knockout", prg="KNOCKOUT.PRG",
                      opts=["--desk-mode", "0022", "--key-hold", "10", "--scancode-at", "2000", "39"],
                      frames={4400: "73a8ad5b68e6f9b2", 9600: "8836865411216e62"}),
+    "beams-falcon": dict(machine="falcon", rom="tos404.img", dir="falcon/beams", prg="BEAMS.PRG",
+                        frames={2500: "488736303bb314ba", 3500: "bf85de0417a6daa7", 4500: "b2416e1faec59d79"}),
+    # Falkenflug utilise le coprocesseur dès son initialisation, puis attend une touche
+    # après l'autotest DSP. Les deux captures jugent le jeu spatial et le plasma.
+    "falkenflug": dict(machine="falcon", rom="tos404.img", dir="falcon/falkenflug", prg="DEMO.TOS",
+                       mem="14m", opts=["--fpu", "68882", "--key-hold", "10", "--keys-at", "3000", " "],
+                       frames={4000: "905186ebe9f7007c", 6500: "930a6ef18dd43878"}),
     # TT030, TOS 3.06 UK, VGA
+    "bragg":    dict(machine="tt", rom="tos306uk.img", dir="tt/bragg", prg="BRAGG256.TOS",
+                     frames={2500: "0488b9cebe8618d7", 3500: "2570445df4adbfb7"}),
     "ttnoise":  dict(machine="tt", rom="tos306uk.img", dir="tt/ttnoise", prg="TTNOISE.PRG",
                      frames={2500: "a4f321d6347951d2"}),
     "tthires":  dict(machine="tt", rom="tos306uk.img", dir="tt/tt_hires", prg="TT_HIRES.PRG",
@@ -402,6 +412,9 @@ TITLES = {
     # Elegant Machinery : piste de 24,5 Mio en TT-RAM, 32 Mio (24a80f49).
     "elegant":  dict(machine="tt", rom="tos306uk.img", dir="tt/elegant/elegant", prg="MACHINE.TOS",
                      ttram="32m", frames={3000: "94e93b9bff62bd75", 4800: "dd9650d37f05fa9c"}),
+    "super-scaler": dict(machine="ste", rom="tos162uk.img", dir="ste/super-scaler",
+                         prg="4KSSST.PRG", mem="1m",
+                         frames={2000: "97c3a7c96e68cf10", 2600: "62fc77691b9ec925"}),
 }
 
 
@@ -506,7 +519,7 @@ def falcon_nvram_hex(boot_mode):
 
 
 def run_title_args(corpus, tid, spec, keep, d, args, machine):
-    if machine != "falcon":
+    if machine == "tt":
         # TOS 3.06 : Espace saute le test de la TT-RAM (cf. run_tt_boot.py).
         args += ["--tt-ram", spec.get("ttram", "4m"), "--scancode-at", "800", "39"]   # $39 = Espace
     frames = sorted(spec["frames"])
@@ -553,7 +566,26 @@ def main() -> int:
     ap.add_argument("--only", action="append", help="cas forgé ou titre")
     ap.add_argument("--record", action="store_true", help="imprime les empreintes du corpus")
     ap.add_argument("--keep", type=Path, help="garder les captures du corpus dans ce dossier")
+    ap.add_argument("--list-demozoo", choices=("ste", "tt", "falcon", "all"),
+                    help="liste le catalogue Demozoo local, avec --only comme filtre de titre ou d'identifiant")
     a = ap.parse_args()
+    if a.list_demozoo:
+        terms = [term.casefold() for term in a.only or []]
+        catalogues = {
+            "ste": ("ST-E.tsv",), "tt": ("TT-Falcon.tsv",), "falcon": ("TT-Falcon.tsv",),
+            "all": ("ST-E.tsv", "TT-Falcon.tsv"),
+        }
+        for filename in catalogues[a.list_demozoo]:
+            with (ROOT / "data/demozoo" / filename).open(encoding="utf-8", newline="") as catalogue:
+                for row in csv.DictReader(catalogue, delimiter="\t"):
+                    machine, title, production = row["machine"], row["titre"], row["id"]
+                    if a.list_demozoo != "all" and machine != a.list_demozoo:
+                        continue
+                    if terms and not any(term == production or term in title.casefold() for term in terms):
+                        continue
+                    url = f"https://demozoo.org/productions/{production}/"
+                    print("\t".join((machine, title, row["type"], row["sortie"], url)))
+        return 0
     if not HEADLESS.exists():
         print(f"missing {HEADLESS}")
         return 2

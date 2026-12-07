@@ -365,7 +365,7 @@ void drawFloppyPage(const std::string& disksDir,
             ImGui::TextUnformatted(en.rel.c_str());
             if (const auto* info = en.compilation) {
                 ImGui::TextUnformatted(info->name.c_str());
-                ImGui::TextUnformatted(info->games.c_str());
+                if (!info->games.empty()) ImGui::TextUnformatted(info->games.c_str());
             }
             ImGui::PopTextWrapPos();
             ImGui::EndTooltip();

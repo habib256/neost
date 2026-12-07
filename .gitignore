@@ -111,6 +111,7 @@ wasm/
 /disks/stx/
 # Disquettes des CD LGD (Automation, Pompey Pirates, Medway Boys, FoF) : médias privés.
 /disks/LGD/
+/disks/atari-legend.tsv
 /carts/
 /disks/midi/CUBLITE/
 # Notator / Creator (C-Lab) : copie locale du disque dur, commerciale, clé

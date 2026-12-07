@@ -6158,7 +6158,83 @@ static void testCompDisks() {
         checkStr("compdisks: fichier LGD avec séparateur", fof ? fof->name : "", "Flame of Finland Disk 25");
         checkBool("compdisks: le disque FoF 25 contient Defenders of the Earth",
                   fof && fof->games.find("Defenders of the Earth") != std::string::npos, true);
+        checkBool("compdisks: ajoute SuperGAU", real.loadSupplement("data/compdisks/SuperGAU.json"), true);
+        checkInt("compdisks: 939 compilations SuperGAU ajoutées", real.size(), 4515 + 939);
+        checkBool("compdisks: les entrées CompDisks survivent au chargement du supplément",
+                  real.find("fuzcd077.msa") && real.find("fuzcd077.msa")->team == "Fuzion", true);
+        const auto* gau = real.find("disks/SuperGAU/GAU_001.MSA");
+        checkBool("compdisks: GAU_001 contient Crystal Castles",
+                  gau && gau->team == "SuperGAU" && gau->games.find("Crystal Castles") != std::string::npos, true);
+        checkBool("compdisks: ZIP SuperGAU TOSEC", gau && gau ==
+                  real.find("SuperGAU Compilation 001 (19xx)(SuperGAU).zip"), true);
+        const auto* variant = real.find("SuperGAU Compilation 022 (19xx)(SuperGAU)[a].zip");
+        checkBool("compdisks: une variante TOSEC retrouve le numéro de compilation",
+                  variant && variant == real.find("gau22.st"), true);
+        checkBool("compdisks: SuperGAU User Disk est une autre série",
+                  real.find("SuperGAU User Disk 001 (19xx)(SuperGAU).st") == nullptr, true);
+        checkBool("compdisks: numéro SuperGAU absent du catalogue",
+                  real.find("SuperGAU Compilation 145 (19xx)(SuperGAU).zip") == nullptr, true);
+        checkBool("compdisks: ajoute Atari-PD", real.loadSupplement("data/compdisks/AtariPD.json"), true);
+        checkBool("compdisks: ajoute SidecarTridge", real.loadSupplement("data/compdisks/SidecarTridge.json"), true);
+        checkInt("compdisks: 273 entrées Atari-PD et 130 SidecarTridge ajoutées",
+                 real.size(), 4515 + 939 + 273 + 130);
+        const auto* fraktal = real.find("disks/Falcon/fa009.zip");
+        checkBool("compdisks: Fraktal indexé dans Atari-PD Falcon",
+                  fraktal && fraktal->team == "Atari-PD Falcon"
+                  && fraktal->games.find("Fraktal") != std::string::npos, true);
+        const auto* gfa = real.find("GFA Club 091 (19xx)(GFA Club).zip");
+        const auto* gfaAlt = real.find("GFA Club 091 (19xx)(GFA Club)[a].zip");
+        checkBool("compdisks: GFA-Club reconnaît l'image sans suffixe TOSEC",
+                  gfa && gfa == real.find("GFA_Club-91.st"), true);
+        checkBool("compdisks: l'archive GFA-Club variante a son entrée",
+                  gfaAlt && gfaAlt != gfa && gfaAlt->team == "Atari-PD GFA-Club", true);
+        const auto* sidecar = real.find("disks/SidecarTridge/4kspread_svse_2026.st");
+        checkStr("compdisks: titre SidecarTridge d'un fichier ST", sidecar ? sidecar->name : "",
+                 "4K Mega Spreadpoint Intro - Silly Venture SE 2026");
+        checkBool("compdisks: ajoute FaST-Club", real.loadSupplement("data/compdisks/FaSTClub.json"), true);
+        checkBool("compdisks: ajoute Floppyshop", real.loadSupplement("data/compdisks/Floppyshop.json"), true);
+        checkBool("compdisks: ajoute ST Format", real.loadSupplement("data/compdisks/STFormat.json"), true);
+        checkBool("compdisks: charge les empreintes Atari ST",
+                  real.loadFingerprints("data/compdisks/Fingerprints.tsv"), true);
+        const auto* fast = real.find("FaST Club Programming 463.st");
+        checkBool("compdisks: FaST-Club indexe les outils STOS",
+                  fast && fast->games.find("STOS EXTENSIONS") != std::string::npos, true);
+        const auto* midi = real.find("mid-0011.st");
+        checkBool("compdisks: Floppyshop reconnaît les disques MIDI",
+                  midi && midi->games.find("Accompanist") != std::string::npos, true);
+        const auto* stf = real.find("stf52b.zip");
+        checkBool("compdisks: ST Format distingue le second disque du numéro 52",
+                  stf && stf->games == "Wordflair", true);
     }
+
+    namespace fs = std::filesystem;
+    fs::path directory;
+    for (int n = 0; n < 1000; ++n) {
+        const auto candidate = fs::temp_directory_path() / ("neost-compdisks-" + std::to_string(n));
+        if (fs::create_directory(candidate)) { directory = candidate; break; }
+    }
+    checkBool("compdisks: dossier de test", !directory.empty(), true);
+    if (directory.empty()) return;
+    const auto dat = directory / "Fingerprints.tsv";
+    const auto renamed = directory / "renommee.stx";
+    std::ofstream(dat) << "extension\ttaille\tcrc32\tsource\tnom\tlogiciels\n"
+                      << ".stx\t9\tcbf43926\tTOSEC\tÉdition identifiée\n";
+    std::ofstream(renamed, std::ios::binary) << "123456789";
+    checkBool("compdisks: charge le DAT minimal", c.loadFingerprints(dat.string()), true);
+    const auto* matched = c.find(renamed.string());
+    checkStr("compdisks: reconnaît le contenu d'une image renommée",
+             matched ? matched->name : "", "Édition identifiée");
+    const auto modified = fs::last_write_time(renamed);
+    std::ofstream(renamed, std::ios::binary) << "987654321";
+    fs::last_write_time(renamed, modified + std::chrono::seconds(2));
+    checkBool("compdisks: une image modifiée perd son identification", c.find(renamed.string()) != nullptr, false);
+    const auto legend = directory / "atari-legend.tsv";
+    std::ofstream(legend) << "disque\tgroupe\tnom (CompDisks)\tlogiciels\tsource\tremarque\n"
+                         << "renommee.stx\tAtari Legend\tÉdition locale\tJeu\tAtari Legend\tTest\n";
+    checkBool("compdisks: charge l'index Atari Legend local", c.loadLegendIndex(legend.string()), true);
+    const auto* local = c.find(renamed.string());
+    checkStr("compdisks: utilise le chemin vérifié par Atari Legend", local ? local->name : "", "Édition locale");
+    fs::remove_all(directory);
 }
 
 // -----------------------------------------------------------------------------
