@@ -16,6 +16,7 @@
 #define ICON_FA_MUSIC         "\xef\x80\x81"   // U+F001 — page MIDI
 #define ICON_FA_STAR          "\xef\x80\x85"
 #define ICON_FA_POWER_OFF     "\xef\x80\x91"
+#define ICON_FA_HISTORY       "\xef\x87\x9a"   // U+F1DA — retour dans le temps
 #define ICON_FA_REDO          "\xef\x80\x9e"
 #define ICON_FA_VOLUME_OFF    "\xef\x80\xa6"
 #define ICON_FA_VOLUME_DOWN   "\xef\x80\xa7"

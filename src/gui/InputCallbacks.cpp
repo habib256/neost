@@ -137,6 +137,10 @@ void onKey(GLFWwindow*, int key, int scancode, int action, int mods) {
     // dès le callback pour recevoir aussi un appui bref entre deux trames.
     if (ctrlAlt) {
         switch (key) {
+            case GLFW_KEY_P: A.pauseToggleReq = true; return;
+            case GLFW_KEY_N:
+                if (A.dbgPaused) A.dbgStepInstr = true;
+                return;
             case GLFW_KEY_G:
                 if (!A.kiosk) A.mouseCaptureToggleReq = true;
                 return;

@@ -235,7 +235,17 @@ static void feedMouse(App& A) {
 }
 
 // Entrées (3/5) : raccourcis de sortie, de zoom et de joystick clavier.
+// Même reprise que dans le débogueur, y compris après un arrêt CPU ou DSP.
+static void toggleDesktopPause(App& A) {
+    if (A.dbgPaused) {
+        A.machine->cpu.clearBreakpointHit();
+        if (A.machine->bus.dsp) A.machine->dsp.resumeFromBreak();
+    }
+    A.dbgPaused = !A.dbgPaused;
+}
+
 static void pollHotkeys(App& A) {
+    if (std::exchange(A.pauseToggleReq, false)) toggleDesktopPause(A);
     Config& cfg = A.cfg;
     GLFWwindow* const window = A.window;
     // Sortie KIOSK. Deux moyens, toujours disponibles (sans menu ni bordure) :
@@ -706,69 +716,94 @@ static void drawMenuBar(App& A, Frame& F) {
     int& reqMonitor = F.reqMonitor;
     const bool& color = F.color;
     // --- Menu (haut) -----------------------------------------------------
-    // Court par construction : la barre de menus ne contient que ce qu'on fait EN
-    // JOUANT. Tout ce qui se RÈGLE vit dans la fenêtre Configuration.
+    // Menus par tâche ; les réglages détaillés ouvrent leur page de Configuration.
     float menuH = 0.0f;
     if (ImGui::BeginMainMenuBar()) {
         menuH = ImGui::GetWindowSize().y;
-        if (ImGui::BeginMenu(ICON_FA_MICROCHIP " Machine")) {
-            // Fiche de bouclage MIDI OUT→IN : débranchée par défaut (un vrai ST n'a
-            // rien de branché ; branchée, Cubase/MROS avec MIDI Thru part en larsen).
-            if (ImGui::MenuItem("MIDI loopback cable (OUT" "\xe2\x86\x92" "IN)", nullptr, &cfg.midiLoopback)) {
-                machine.midi.setLoopback(cfg.midiLoopback);
-                saveConfig(A, exeDir, cfg, &machine);
-            }
-            // Synthé GM : DLSMusicDevice (macOS) ou TinySoundFont (partout) — la case
-            // vit donc sur toutes les plateformes ; le port virtuel suit son backend.
-            if (MidiOutHost::synthAvailable() || GmSynth::available()) {
-                if (ImGui::MenuItem("MIDI OUT " "\xe2\x86\x92" " built-in General MIDI synth", nullptr, &cfg.midiOutGm)) {
-                    A.midiOutApply(); saveConfig(A, exeDir, cfg, &machine);
-                }
-            }
-            if (MidiOutHost::portAvailable()) {
-                // « CoreMIDI » ou « ALSA » selon l'hôte — le libellé en dur mentait sous Linux.
-                const std::string portLabel = std::string("MIDI OUT " "\xe2\x86\x92" " ")
-                    + MidiOutHost::portKindName() + " port \"NeoST MIDI OUT\"";
-                if (ImGui::MenuItem(portLabel.c_str(), nullptr, &cfg.midiOutPort)) {
-                    A.midiOutApply(); saveConfig(A, exeDir, cfg, &machine);
-                }
-            }
-            if (Mt32Synth::available()) {
-                if (ImGui::MenuItem("MIDI OUT " "\xe2\x86\x92" " Roland MT-32 / CM-32L (Munt, roms/mt32/)", nullptr, &cfg.midiOutMt32)) {
-                    A.midiOutApply(); saveConfig(A, exeDir, cfg, &machine);
-                }
-            } else {
-                ImGui::MenuItem("MIDI OUT " "\xe2\x86\x92" " Roland MT-32 (needs libmt32emu at build)", nullptr, false, false);
-            }
-            if (ImGui::MenuItem(ICON_FA_REDO " Reset"))            reqReset = true;
-            if (ImGui::MenuItem(ICON_FA_POWER_OFF " Hard Reset"))  reqHardReset = F.userHardReset = true;
-            ImGui::Separator();
-            ImGui::MenuItem(ICON_FA_SAVE " Floppies…", nullptr, &A.showFloppy);
-            ImGui::MenuItem(ICON_FA_COG " Configuration…", nullptr, &A.showCfg);
-            // Raccourci vers la page des profils : sans lui, « enregistrer mes
-            // réglages » n'était visible qu'en descendant la colonne de la fenêtre.
-            if (ImGui::MenuItem(ICON_FA_STAR " Settings profiles…")) {
-                A.showCfg = true; A.cfgPage = kCfgProfiles;
-            }
+        auto settings = [&](const char* label, int page) {
+            if (ImGui::MenuItem(label)) { A.showCfg = true; A.cfgPage = page; }
+        };
+        if (ImGui::BeginMenu("File")) {
+            ImGui::MenuItem(ICON_FA_SAVE " Floppy disks...", nullptr, &A.showFloppy);
+            settings("Hard disks & folders...", kCfgHd);
             ImGui::Separator();
             if (ImGui::MenuItem(ICON_FA_SAVE " Save state", "Ctrl+Alt+F5"))
-                saveQuickState(A, "\xef\x83\x87 State saved");
+                saveQuickState(A, "State saved");
             if (ImGui::MenuItem(ICON_FA_FOLDER_OPEN " Load state", "Ctrl+Alt+F7"))
-                loadQuickState(A, "\xef\x80\x9e State restored");
-            if (ImGui::MenuItem(ICON_FA_REDO " Rewind", "Ctrl+Alt+R", false, A.rewind.count() > 0))
-                A.rewindReq = true;
+                loadQuickState(A, "State restored");
             ImGui::Separator();
-            // Bascule borne : plein écran sans chrome, config figée, navigation à
-            // la manette. La machine traverse la bascule par instantané → le jeu
-            // en cours continue. Alt+Entrée revient au bureau.
-            if (ImGui::MenuItem(ICON_FA_DESKTOP " Kiosk mode", "Ctrl+Alt+F"))
-                A.kioskSwitchReq = 1;
+            settings(ICON_FA_STAR " Settings profiles...", kCfgProfiles);
             ImGui::Separator();
             if (ImGui::MenuItem(ICON_FA_SIGN_OUT_ALT " Quit")) glfwSetWindowShouldClose(window, 1);
             ImGui::EndMenu();
         }
-        // Affichage : ce qui change la façon de REGARDER, pas la machine émulée.
-        if (ImGui::BeginMenu(ICON_FA_DESKTOP " Display")) {
+        if (ImGui::BeginMenu("Machine")) {
+            if (ImGui::MenuItem(A.dbgPaused ? ICON_FA_PLAY " Resume" : ICON_FA_PAUSE " Pause", "Ctrl+Alt+P"))
+                toggleDesktopPause(A);
+            if (ImGui::MenuItem(ICON_FA_STEP_FORWARD " Step instruction", "Ctrl+Alt+N", false, A.dbgPaused))
+                A.dbgStepInstr = true;
+            if (ImGui::MenuItem("Step frame", nullptr, false, A.dbgPaused)) A.dbgStepFrame = true;
+            if (ImGui::MenuItem(ICON_FA_REDO " Rewind", "Ctrl+Alt+R", false, A.rewind.count() > 0))
+                A.rewindReq = true;
+            ImGui::Separator();
+            if (ImGui::MenuItem(ICON_FA_REDO " Reset")) reqReset = true;
+            if (ImGui::MenuItem(ICON_FA_POWER_OFF " Cold reset (clear RAM)"))
+                reqHardReset = F.userHardReset = true;
+            ImGui::Separator();
+            settings("Model...", kCfgMachine);
+            settings("Memory...", kCfgMem);
+            settings("TOS / ROM...", kCfgRom);
+            settings("Emulation & rewind...", kCfgEmul);
+            ImGui::Separator();
+            ImGui::MenuItem(ICON_FA_COG " Configuration...", nullptr, &A.showCfg);
+            ImGui::EndMenu();
+        }
+        if (ImGui::BeginMenu("Devices")) {
+            ImGui::MenuItem(ICON_FA_KEYBOARD " Keyboard", nullptr, &A.showKbd);
+            ImGui::MenuItem(ICON_FA_GAMEPAD " Joysticks", nullptr, &A.showJoy);
+            settings("Input settings...", kCfgInput);
+            ImGui::Separator();
+            settings("Sound...", kCfgSound);
+            if (ImGui::BeginMenu("MIDI")) {
+                // Fiche de bouclage MIDI OUT→IN : débranchée par défaut (un vrai ST n'a
+                // rien de branché ; branchée, Cubase/MROS avec MIDI Thru part en larsen).
+                if (ImGui::MenuItem("MIDI loopback cable (OUT" "\xe2\x86\x92" "IN)", nullptr, &cfg.midiLoopback)) {
+                    machine.midi.setLoopback(cfg.midiLoopback);
+                    saveConfig(A, exeDir, cfg, &machine);
+                }
+                // Synthé GM : DLSMusicDevice (macOS) ou TinySoundFont (partout) — la case
+                // vit donc sur toutes les plateformes ; le port virtuel suit son backend.
+                if (MidiOutHost::synthAvailable() || GmSynth::available()) {
+                    if (ImGui::MenuItem("MIDI OUT " "\xe2\x86\x92" " built-in General MIDI synth", nullptr, &cfg.midiOutGm)) {
+                        A.midiOutApply(); saveConfig(A, exeDir, cfg, &machine);
+                    }
+                }
+                if (MidiOutHost::portAvailable()) {
+                    // « CoreMIDI » ou « ALSA » selon l'hôte — le libellé en dur mentait sous Linux.
+                    const std::string portLabel = std::string("MIDI OUT " "\xe2\x86\x92" " ")
+                        + MidiOutHost::portKindName() + " port \"NeoST MIDI OUT\"";
+                    if (ImGui::MenuItem(portLabel.c_str(), nullptr, &cfg.midiOutPort)) {
+                        A.midiOutApply(); saveConfig(A, exeDir, cfg, &machine);
+                    }
+                }
+                if (Mt32Synth::available()) {
+                    if (ImGui::MenuItem("MIDI OUT " "\xe2\x86\x92" " Roland MT-32 / CM-32L (Munt, roms/mt32/)", nullptr, &cfg.midiOutMt32)) {
+                        A.midiOutApply(); saveConfig(A, exeDir, cfg, &machine);
+                    }
+                } else {
+                    ImGui::MenuItem("MIDI OUT " "\xe2\x86\x92" " Roland MT-32 (needs libmt32emu at build)", nullptr, false, false);
+                }
+                ImGui::Separator();
+                settings("MIDI settings...", kCfgMidi);
+                ImGui::EndMenu();
+            }
+            ImGui::Separator();
+            settings("Cartridge...", kCfgCart);
+            settings("Network & extensions...", kCfgNet);
+            settings("Dongles & port adapters...", kCfgDongle);
+            ImGui::EndMenu();
+        }
+        if (ImGui::BeginMenu("Display")) {
             const bool tt = A.machine->machineType() == MachineType::Tt;
             if (ImGui::MenuItem(tt ? ICON_FA_PALETTE " VGA (color)" : ICON_FA_PALETTE " Color (low res)",
                                 nullptr, color)) reqMonitor = 1;
@@ -784,6 +819,17 @@ static void drawMenuBar(App& A, Frame& F) {
                 cfg.autoZoom = A.autoZoom; saveConfig(A, exeDir, cfg, &machine);
             }
             ImGui::MenuItem(ICON_FA_DESKTOP " CRT effects (window)", nullptr, &A.showCrt);
+            settings("Display settings...", kCfgScreen);
+            ImGui::EndMenu();
+        }
+        if (ImGui::BeginMenu("View")) {
+            if (ImGui::MenuItem(ICON_FA_EXPAND " Full screen", "Alt+Enter", A.fullscreen))
+                A.fullscreenToggleReq = true;
+            if (ImGui::MenuItem(ICON_FA_DESKTOP " Kiosk mode", "Ctrl+Alt+F")) A.kioskSwitchReq = 1;
+            settings("Kiosk settings...", kCfgKiosk);
+            ImGui::Separator();
+            if (ImGui::MenuItem("Capture mouse", "Ctrl+Alt+G", A.mouseCaptured))
+                A.mouseCaptureToggleReq = true;
 #ifdef IMGUI_HAS_DOCK
             ImGui::Separator();
             // Mode ancré : les fenêtres deviennent des onglets d'une disposition
@@ -801,28 +847,17 @@ static void drawMenuBar(App& A, Frame& F) {
 #endif
             ImGui::EndMenu();
         }
-        // Fenêtres indépendantes et outils d'inspection.
-        if (ImGui::BeginMenu(ICON_FA_CLONE " Windows")) {
-            ImGui::MenuItem(ICON_FA_SAVE " Floppies",       nullptr, &A.showFloppy);
-            ImGui::MenuItem(ICON_FA_MEMORY " Memory (hex)", nullptr, &A.showHex);
-            ImGui::MenuItem(machineHas68030(A.machine->machineType()) ? ICON_FA_MICROCHIP " CPU 68030"
-                                                                      : ICON_FA_MICROCHIP " CPU 68000",
-                            nullptr, &A.showCpu);
-            ImGui::MenuItem(ICON_FA_GAMEPAD " Joystick",     nullptr, &A.showJoy);
-            ImGui::MenuItem(ICON_FA_KEYBOARD " Keyboard",     nullptr, &A.showKbd);
-            ImGui::MenuItem(ICON_FA_BUG " Debugger",        nullptr, &A.showDbg);
-            ImGui::MenuItem(ICON_FA_PALETTE " Bitmap explorer", nullptr, &A.showBitmap);
-            ImGui::MenuItem(ICON_FA_MICROCHIP " Chips", nullptr, &A.showChips);
-            ImGui::MenuItem(ICON_FA_FIRE " Memory Heatmap", nullptr, &A.showHeat);
-            ImGui::EndMenu();
-        }
         if (ImGui::BeginMenu("Help")) {
-            ImGui::TextDisabled("Keyboard shortcuts");
+            ImGui::TextDisabled("F1-F10 are sent to the Atari");
+            ImGui::TextDisabled("Emulator shortcuts");
             ImGui::Separator();
             struct Key { const char* k; const char* w; };
             static const Key keys[] = {
                 { "Ctrl+Alt+F5",  "save the machine state" },
                 { "Ctrl+Alt+F7",  "reload the state" },
+                { "Ctrl+Alt+R", "rewind" },
+                { "Ctrl+Alt+P", "pause / resume" },
+                { "Ctrl+Alt+N", "next instruction (paused)" },
                 { "Alt+Enter", "resume Atari from kiosk menu; otherwise toggle full screen" },
                 { "Ctrl+Alt+F", "toggle kiosk mode" },
                 { "Ctrl+Alt+F9", "kiosk: open or close the game menu" },
@@ -853,42 +888,52 @@ static void drawToolbar(App& A, Frame& F) {
     const std::string& exeDir = A.exeDir;
     Audio& audio = *A.audio;
     bool& reqReset = F.reqReset;
-    bool& reqHardReset = F.reqHardReset;
-    int& reqMonitor = F.reqMonitor;
-    const bool& color = F.color;
     // --- Barre de boutons (sous le menu) ---------------------------------
     // Barre latérale de VIEWPORT (et non fenêtre positionnée à la main, depuis
     // l'arrivée de l'ancrage) : BeginViewportSideBar RÉSERVE sa hauteur dans la
     // zone de travail, donc le dockspace posé juste après commence dessous —
     // aucun décalage codé en dur, et la réservation suit la hauteur réelle.
-    // Elle ne porte plus que des VERBES : les bascules de fenêtres faisaient
-    // doublon avec le menu Fenêtres.
+    // Deux rangées : transport et son, puis outils nommés à accès direct.
     const float toolPadY = ImGui::GetStyle().WindowPadding.y;
-    const float toolH    = ImGui::GetFrameHeight() + toolPadY * 2.0f;
+    // Retour à la ligne des outils si la fenêtre ou la police change de taille.
+    const char* labels[] = { "Floppies", "Keyboard", "Joystick", "Debugger", "CPU", "Memory", "Bitmap", "Chips", "Heatmap", "Settings" };
+    bool* panels[] = { &A.showFloppy, &A.showKbd, &A.showJoy, &A.showDbg, &A.showCpu,
+                       &A.showHex, &A.showBitmap, &A.showChips, &A.showHeat, &A.showCfg };
+    const auto& style = ImGui::GetStyle();
+    const float available = ImGui::GetMainViewport()->Size.x - style.WindowPadding.x * 2;
+    int rows = 1;
+    float used = 0;
+    for (const char* label : labels) {
+        const float width = ImGui::CalcTextSize(label).x + style.FramePadding.x * 2;
+        if (used > 0 && used + width > available) { ++rows; used = 0; }
+        used += width + style.ItemSpacing.x;
+    }
+    const float toolH = (rows + 1) * ImGui::GetFrameHeight() + rows * style.ItemSpacing.y + toolPadY * 2;
     ImGui::BeginViewportSideBar("##toolbar", ImGui::GetMainViewport(), ImGuiDir_Up, toolH,
                  ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize |
                  ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoScrollbar |
                  ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoDocking |
                  ImGuiWindowFlags_NoBringToFrontOnFocus);
-    if (IconButton(ICON_FA_SAVE, "Floppies")) A.showFloppy = !A.showFloppy;
+    auto separator = [] { ImGui::SameLine(); ImGui::TextDisabled("|"); ImGui::SameLine(); };
+    if (IconButton(A.dbgPaused ? ICON_FA_PLAY : ICON_FA_PAUSE, A.dbgPaused ? "Resume (Ctrl+Alt+P)" : "Pause (Ctrl+Alt+P)"))
+        toggleDesktopPause(A);
     ImGui::SameLine();
-    if (IconButton(ICON_FA_COG, "Configuration")) A.showCfg = !A.showCfg;
+    ImGui::BeginDisabled(!A.dbgPaused);
+    if (IconButton(ICON_FA_STEP_FORWARD, "Step one instruction (Ctrl+Alt+N, paused)")) A.dbgStepInstr = true;
+    ImGui::EndDisabled();
     ImGui::SameLine();
-    // Accès direct à la borne : le menu Machine et Ctrl+Alt+F restent disponibles, mais
-    // la bascule principale ne doit pas être enfouie dans un sous-menu.
-    if (IconButton(ICON_FA_DESKTOP, "Switch to kiosk mode (Ctrl+Alt+F)"))
-        A.kioskSwitchReq = 1;
+    ImGui::BeginDisabled(A.rewind.count() == 0);
+    if (IconButton(ICON_FA_HISTORY, "Rewind (Ctrl+Alt+R)")) A.rewindReq = true;
+    ImGui::EndDisabled();
+    separator();
+    if (IconButton(ICON_FA_SAVE, "Save state (Ctrl+Alt+F5)")) saveQuickState(A, "State saved");
     ImGui::SameLine();
+    if (IconButton(ICON_FA_FOLDER_OPEN, "Load state (Ctrl+Alt+F7)")) loadQuickState(A, "State restored");
+    separator();
     if (IconButton(ICON_FA_REDO, "Reset")) reqReset = true;
-    ImGui::SameLine();
-    // Reset à froid : efface la ST-RAM → EmuTOS/TOS refait un boot complet.
-    if (IconButton(ICON_FA_POWER_OFF, "Hard Reset")) reqHardReset = F.userHardReset = true;
-    ImGui::SameLine(); ImGui::TextDisabled("|"); ImGui::SameLine();
-    if (IconButton(color ? ICON_FA_ADJUST : ICON_FA_PALETTE, color ? "Switch to Mono" : "Switch to Color"))
-        reqMonitor = color ? 0 : 1;
+    separator();
     // Volume : le seul réglage qu'on touche EN JOUANT, donc il reste ici (le
     // reste du son est dans la page Son).
-    ImGui::SameLine(); ImGui::TextDisabled("|"); ImGui::SameLine();
     {
         static float volBeforeMute = 1.0f;         // niveau restauré au dé-mute
         const float  vol   = audio.masterVolume();
@@ -909,6 +954,21 @@ static void drawToolbar(App& A, Frame& F) {
             cfg.volume = audio.masterVolume();
             saveConfig(A, exeDir, cfg, &machine);
         }
+    }
+    separator();
+    if (IconButton(ICON_FA_EXPAND, "Full screen (Alt+Enter)")) A.fullscreenToggleReq = true;
+    ImGui::SameLine();
+    if (IconButton(ICON_FA_DESKTOP, "Kiosk mode (Ctrl+Alt+F)")) A.kioskSwitchReq = 1;
+    used = 0;
+    for (int i = 0; i < IM_ARRAYSIZE(labels); ++i) {
+        const float width = ImGui::CalcTextSize(labels[i]).x + style.FramePadding.x * 2;
+        if (used > 0 && used + width > available) used = 0;
+        if (used > 0) ImGui::SameLine();
+        if (*panels[i]) ImGui::PushStyleColor(ImGuiCol_Button, style.Colors[ImGuiCol_ButtonActive]);
+        const bool clicked = ImGui::Button(labels[i]);
+        if (*panels[i]) ImGui::PopStyleColor();
+        if (clicked) *panels[i] = !*panels[i];
+        used += width + style.ItemSpacing.x;
     }
     ImGui::End();
     F.toolPadY = toolPadY; F.toolH = toolH;
@@ -2315,13 +2375,13 @@ static void drawOverlays(App& A, Frame& F) {
                      ImGuiWindowFlags_NoNav | ImGuiWindowFlags_NoSavedSettings |
                      ImGuiWindowFlags_AlwaysAutoResize);
         ImGui::TextColored(ImVec4(1.0f, 0.6f, 0.2f, 1.0f),
-                           ICON_FA_PAUSE " Paused (debugger) - PC=$%06X", machine.cpu.pc());
+                           ICON_FA_PAUSE " Paused - PC=$%06X", machine.cpu.pc());
         if (A.fullscreen)
-            ImGui::TextDisabled("Alt+Enter leaves full screen; Continue in the Debugger window.");
+            ImGui::TextDisabled("Ctrl+Alt+P resumes; Alt+Enter leaves full screen.");
         else if (A.showDbg)
             ImGui::TextDisabled("Continue or step in the Debugger window.");
         else
-            ImGui::TextDisabled("Windows > Debugger, then Continue.");
+            ImGui::TextDisabled("Ctrl+Alt+P or the Play button resumes.");
         ImGui::End();
     }
 

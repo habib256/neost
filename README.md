@@ -204,14 +204,23 @@ machine model, memory, ROM, floppies, hard disks, sound, MIDI, CRT look — live
 **Configuration** window, and the status bar at the bottom always tells you what machine
 you are actually running.
 
+The menu bar groups **File** (media and saved states), **Machine** (execution and
+hardware), **Devices** (input, sound and extensions), **Display** (Atari image),
+**View** (full screen and workspace), and **Help**. The toolbar puts transport and
+volume first, followed by named buttons for windows and inspectors; highlighted
+buttons indicate open windows. **F1–F10 belong to the Atari** when its screen has
+keyboard focus or the mouse is captured.
+
 | Key | Action |
 |-----|--------|
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd> | Pause / resume |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd> | Step one instruction while paused |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F5</kbd> / <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F7</kbd> | Save / load state |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> | Rewind one second, when enabled in Configuration (also restores floppy files). The web page has a *Rewind* switch and a *Back* button; the Android menu has *REWIND* |
 | <kbd>Alt</kbd>+<kbd>Enter</kbd> | Resume Atari from the kiosk menu; otherwise toggle full screen and mouse capture |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> | Toggle kiosk (cabinet) mode |
-| *Windows → Keyboard* | On-screen ST keyboard (photo): click any key, sticky Shift/Control/Alternate |
-| *Machine → MIDI* | Real MIDI devices in and out, built-in GM synth, Roland MT-32/CM-32L (Munt, ROMs in `roms/mt32/`), or a virtual port (macOS/Linux; on Windows install loopMIDI) |
+| *Devices → Keyboard* | On-screen ST keyboard (photo): click any key, sticky Shift/Control/Alternate |
+| *Devices → MIDI* | Real MIDI devices in and out, built-in GM synth, Roland MT-32/CM-32L (Munt, ROMs in `roms/mt32/`), or a virtual port (macOS/Linux; on Windows install loopMIDI) |
 | <kbd>F11</kbd> | Keyboard joystick (arrows + right Alt/Option = fire) |
 | <kbd>F12</kbd> | Kiosk: keyboard & mouse overlay |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd> | Capture / release the mouse |

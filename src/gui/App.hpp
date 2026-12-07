@@ -261,6 +261,7 @@ struct App {
     // et titre) et d'aucune fenêtre posée par-dessus : le bouton central y capture la
     // souris (onMouseButton). desktopPointer.hovered ne couvre que l'image.
     bool  stWindowHovered = false;
+    bool  pauseToggleReq = false;          // Ctrl+Alt+P, appliqué entre deux trames
     bool  mouseCaptureToggleReq = false;   // molette / Ctrl+Alt+G → bascule dans la boucle
     bool  dbgMouse = false;                // NEOST_DEBUG_MOUSE=1 → trace les paquets souris
     bool  dbgJoy   = false;                // NEOST_DEBUG_JOY=1 → trace l'état brut des manettes

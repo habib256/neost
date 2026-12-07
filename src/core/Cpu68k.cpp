@@ -1492,24 +1492,29 @@ public:
                                   ? 0 : getClock() - before;
         }
     }
+    // Garder les registres de la boucle d'arbitrage hors du chemin courant de sync().
+    [[gnu::noinline]] void syncWithBlitter(int n) {
+        while (n > 0) {
+            // Port de Blitter_Check_Simultaneous_CPU : consommer aussi le
+            // crédit créé PENDANT ce SYNC (p.ex. les cycles internes MULU).
+            const int overlap = int(std::min<moira::i64>(n, g_cur->blitterOverlap));
+            g_cur->blitterOverlap -= overlap;
+            n -= overlap;
+            if (!n) break;
+            const bool pending = !g_cur->inReset && !g_cur->blitterRmw
+                              && g_cur->sched && g_cur->bus->blitterWinEnd >= 0;
+            const int step = pending ? std::min(n, 2) : n;
+            setClock(getClock() + step);
+            n -= step;
+            if (pending) runBlitter();
+        }
+    }
+
     void sync(int n) override {
         if (g_cur->bus->blitterWinEnd < 0 && g_cur->blitterOverlap == 0) {
             setClock(getClock() + n); // chemin chaud sans arbitrage blitter
         } else {
-            while (n > 0) {
-                // Port de Blitter_Check_Simultaneous_CPU : consommer aussi le
-                // crédit créé PENDANT ce SYNC (p.ex. les cycles internes MULU).
-                const int overlap = int(std::min<moira::i64>(n, g_cur->blitterOverlap));
-                g_cur->blitterOverlap -= overlap;
-                n -= overlap;
-                if (!n) break;
-                const bool pending = !g_cur->inReset && !g_cur->blitterRmw
-                                  && g_cur->sched && g_cur->bus->blitterWinEnd >= 0;
-                const int step = pending ? std::min(n, 2) : n;
-                setClock(getClock() + step);
-                n -= step;
-                if (pending) runBlitter();
-            }
+            syncWithBlitter(n);
         }
         // Broches IRQ vidéo PRÉ-ARMÉES (HBL/VBL) : montée au cycle bus EXACT, en
         // cours d'instruction — l'instruction qui ENJAMBE l'événement la voit à son
