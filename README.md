@@ -206,9 +206,9 @@ you are actually running.
 
 The menu bar groups **File** (media and saved states), **Machine** (execution and
 hardware), **Devices** (input, sound and extensions), **Display** (Atari image),
-**View** (full screen and workspace), and **Help**. The toolbar puts transport and
-volume first, followed by named buttons for windows and inspectors; highlighted
-buttons indicate open windows. **F1–F10 belong to the Atari** when its screen has
+**View** (full screen and workspace), **Tools** (debugger and inspectors), and **Help**. The compact toolbar groups the machine and media on the left, transport and
+sound in the middle, and settings on the right. Hover an icon for its label.
+Highlighted icons indicate open windows. **F1–F10 belong to the Atari** when its screen has
 keyboard focus or the mouse is captured.
 
 | Key | Action |
