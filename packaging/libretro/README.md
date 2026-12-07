@@ -108,6 +108,11 @@ When the option is on **Automatic**, `#NEOST-DRIVE-A:off` disconnects A for
 that playlist. The initial floppy goes to B if it is connected.
 `#BOOTB` can select a different floppy or leave B empty. Disc Control
 falls back to B when A is disconnected and the playlist has no CDs.
+**Media → Auto-insert companion disk in B** finds the unique successor of
+the floppy inserted in A, such as `game_a` → `game_b` or `Disk 1` → `Disk 2`,
+among the loaded images. B must be empty and have no pending selection.
+An explicit `#BOOTB` or the **Second disk of the list** option takes priority
+at startup.
 NeoST also accepts `.ahd` for ACSI images and `.shd` for SCSI images.
 **Media → Disc Control drive** selects A or B for the Quick Menu and the
 next/previous disk buttons. Bind **Select drive A/B** to a controller button

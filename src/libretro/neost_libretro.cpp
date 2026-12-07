@@ -1079,7 +1079,7 @@ void protectDrive(Fdc& fdc, int drive, bool readOnly) {
 }
 
 bool changeCd(const std::string& path, bool quiet = false);
-bool mountDisk(Disk& disk, int drive = 0) {
+bool mountDisk(Disk& disk, int drive = 0, bool allowMove = true) {
     Machine& m = *g_s.machine;
     if (disk.cd) return drive == 0 && changeCd(disk.path);
     if (!m.fdc.driveEnabled(drive)) return false;
@@ -1094,6 +1094,7 @@ bool mountDisk(Disk& disk, int drive = 0) {
     // Un support physique se déplace d'un lecteur à l'autre.
     const int other = 1 - drive;
     if (m.fdc.inserted(other) && Fdc::sameHostFile(m.fdc.mountedPath(other), path)) {
+        if (!allowMove) return false;
         m.fdc.eject(other);
         if (other || trayIndex(other) >= emptyTrayIndex() || !g_s.playlist[trayIndex(other)].cd)
             trayIndex(other) = emptyTrayIndex();
@@ -1115,6 +1116,7 @@ bool mountDisk(Disk& disk, int drive = 0) {
 // Lecteur B (option « Drive B », au chargement) : débranché, ou la disquette qui suit
 // celle de A dans la liste, en copie privée comme A. Rend le libellé monté, vide sinon.
 std::string diskLabel(unsigned i);
+void insertCompanionDisk(unsigned indexA);
 bool setupDriveB(unsigned indexA, unsigned floppies, std::optional<unsigned> bootB) {
     Machine& m = *g_s.machine;
     const auto mode = neost::lr::g_player.driveB;
@@ -1127,7 +1129,10 @@ bool setupDriveB(unsigned indexA, unsigned floppies, std::optional<unsigned> boo
     else if (!m.fdc.driveEnabled(0)) i = indexA;
     else if (mode == neost::lr::PlayerOptions::DriveB::Next && floppies >= 2 && indexA < floppies)
         i = (indexA + 1) % floppies;
-    if (i >= floppies) return true;
+    if (i >= floppies) {
+        insertCompanionDisk(indexA);
+        return true;
+    }
     const std::string file = floppyFile(g_s.playlist[i]);
     const std::string copy = file.empty() ? file : privateCopy(file);
     if (file.empty() || !m.fdc.loadImage(copy.empty() ? file : copy, 1)) {
@@ -1322,6 +1327,40 @@ bool sameGameOtherDisk(const std::string& a, const std::string& b) {
         return s.substr(lo, hi - lo);
     };
     return diskIndexToken(token(a)) && diskIndexToken(token(b));
+}
+
+// Une seule lettre ou un seul chiffre avance d'un cran. Les marques d'édition
+// qui précèdent ou suivent l'indice doivent coïncider exactement.
+bool nextCompanionName(const std::string& a, const std::string& b) {
+    if (a.size() != b.size()) return false;
+    const auto [it, other] = std::mismatch(a.begin(), a.end(), b.begin());
+    if (it == a.end() || *other != *it + 1) return false;
+    const char digit = *it;
+    if (!((digit >= '0' && digit < '9') || (digit >= 'a' && digit < 'h'))) return false;
+    return std::equal(it + 1, a.end(), other + 1) && sameGameOtherDisk(a, b);
+}
+
+void insertCompanionDisk(unsigned indexA) {
+    Fdc& fdc = g_s.machine->fdc;
+    if (!neost::lr::g_player.autoInsertB || !fdc.driveEnabled(1) || fdc.inserted(1)
+        || trayIndex(1) < emptyTrayIndex() || indexA >= emptyTrayIndex() || !fdc.inserted(0))
+        return;
+    const auto stem = [](const Disk& disk) { return lower(fs::path(disk.path).stem().string()); };
+    const std::string name = stem(g_s.playlist[indexA]);
+    unsigned match = emptyTrayIndex();
+    for (unsigned i = 0; i < emptyTrayIndex(); ++i) {
+        const auto& disk = g_s.playlist[i];
+        if (disk.cd || disk.noFloppy || !nextCompanionName(name, stem(disk))) continue;
+        if (match != emptyTrayIndex()) return;   // deux éditions au même indice : choix manuel
+        match = i;
+    }
+    if (match == emptyTrayIndex()) return;
+    const std::string source = floppyFile(g_s.playlist[match]);
+    if (source.empty() || Fdc::sameHostFile(source, floppyFile(g_s.playlist[indexA]))
+        || !mountDisk(g_s.playlist[match], 1, false)) return;
+    trayIndex(1) = match;
+    trayOpen(1) = false;
+    g_s.driveBLabel = diskLabel(match);
 }
 
 // Les autres disquettes du même jeu, dans le même dossier (sameGameOtherDisk), triées par
@@ -2515,6 +2554,8 @@ bool RETRO_CALLCONV diskSetEject(bool ejected) {
     const unsigned i = trayIndex(drive);
     if (ejected == open) return true;
     const bool cd = drive == 0 && i < emptyTrayIndex() && g_s.playlist[i].cd;
+    const bool autoB = !ejected && drive == 0 && !cd && neost::lr::g_player.autoInsertB
+        && !g_s.machine->fdc.inserted(1);
     if (ejected) {
         if (cd) {
             if (!changeCd({})) return false;
@@ -2526,6 +2567,7 @@ bool RETRO_CALLCONV diskSetEject(bool ejected) {
     }
     open = ejected;
     if (drive) g_s.driveBLabel = !open && i < emptyTrayIndex() ? diskLabel(i) : std::string();
+    if (autoB) insertCompanionDisk(i);
     return true;
 }
 bool RETRO_CALLCONV diskGetEject() { return trayOpen(diskControlDrive()); }

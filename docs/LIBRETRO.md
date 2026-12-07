@@ -351,6 +351,13 @@ Lots du 2026-12-02 et du 2026-12-03 (banc `tools/run_libretro.py` : 86 cas) :
   sélection du lecteur). Messages en français si RetroArch l'est. Cas `video_standard`,
   `aspect_tv`, `drive_b`, `floppy_write_options`, `fast_boot`, `drive_leds`,
   `french_messages`, `osd_errors_only`.
+- **Disquette suivante en B**. Dans **Médias**, l'option facultative
+  **Insérer la disquette suivante en B** cherche le successeur de la
+  disquette montée dans A parmi les images de Disc Control. Elle comprend
+  `jeu_a` vers `jeu_b` et `Disk 1` vers `Disk 2`, même si les entrées M3U sont
+  dans un autre ordre. Le choix exige un seul candidat, un lecteur B libre
+  et aucune sélection en attente. Au démarrage, `#BOOTB` et le choix
+  **Deuxième disquette de la liste** ont priorité. Cas `auto_insert_b`.
 - **Témoins de disquette**. Dans **Vidéo**, choisissez **Activité seule** ou
   **État des lecteurs**. Les deux modes marquent A et B en haut à droite.
   `M` indique le moteur, `R` une commande de lecture et `W` une commande
@@ -854,6 +861,7 @@ Les colonnes concurrentes décrivent les fonctions annoncées et les essais ci-d
 | Redémarrages et arrêt fatal du CPU | Redémarrage manuel dans le menu Hatari | Redémarrages assignables et redémarrage à froid après arrêt CPU réglable de 1 à 60 s | Redémarrages à chaud et à froid assignables, réglage de 1 à 60 s avec pas d'une seconde jusqu'à 25 s, choix d'un essai unique ou répété, adresse d'arrêt et reprise du délai avec l'état |
 | ST-RAM et coprocesseur Mega STE | Réglages du menu Hatari | 256 Kio à 14 Mio selon le profil. Le MC68881 sélectionné en Mega STE ne répond pas au CIR dans le banc | 256 Kio, 2 Mio + 128 Kio et 2,5 Mio exposés en plus des autres tailles existantes. MC68881 périphérique du Mega STE, lecture du CIR et reprise vérifiées |
 | Lecteurs A et B | A et B débranchables indépendamment dans les options | B débranchable, M3U et bascule du lecteur par un bouton | A et B débranchables indépendamment, choix de A par M3U, démarrage avec la disquette dans B si A est absent, sélection à chaud et états des deux tiroirs |
+| Disquette suivante en B | Recherche d'une image sœur à l'insertion en A | Première paire d'une M3U au démarrage | Recherche à l'insertion et au démarrage parmi les médias chargés, séries lettrées et numérotées, protection de la sélection manuelle de B |
 | Changement de média en pause | Navigateur de disquettes dans le menu Hatari | Liste de disquettes dans l'écran de pause | Page Disc Control à la manette avec libellés M3U, tiroirs A/B, sélection des CD SCSI ou ATAPI et reprise de la page avec l'état |
 | Têtes des lecteurs | Nombre de têtes par lecteur | Réglage simple ou double face commun aux deux lecteurs | Réglage indépendant A/B. Un lecteur simple face ne lit que la face 0, même avec une image double face |
 | Protection des disquettes | Réglage global avec détection des droits du fichier | Réglage global | Réglage global ou par lecteur à chaud, et languette par disquette dans une liste M3U |

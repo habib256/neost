@@ -1098,6 +1098,9 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
 - **Disc Control en pause** (2026-12-07) : depuis l'aide libretro, la manette
   choisit le tiroir, la disquette ou le CD. La page et le changement en cours
   se reprennent avec l'état.
+- **Disquette suivante en B** (2026-12-07) : recherche facultative au démarrage
+  et à l'insertion en A parmi les images chargées. Le nom doit désigner un
+  unique successeur et la sélection manuelle de B est prioritaire.
 - **Redémarrages libretro** (2026-12-07) : actions à chaud et à froid pour les deux
   manettes, récupération facultative sur arrêt fatal du CPU, avec délai sérialisé,
   tentative unique ou répétée et adresse d'arrêt à l'écran.

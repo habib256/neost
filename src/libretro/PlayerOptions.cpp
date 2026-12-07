@@ -136,6 +136,12 @@ void appendPlayerOptions(std::vector<retro_core_option_v2_definition>& defs, boo
           "sans échange (s'il connaît le lecteur B). Débranché retire le lecteur."),
         "media", {{"empty", T("Empty", "Vide")}, {"next", T("Second disk of the list", "Deuxième disquette de la liste")},
                   {"off", T("Disconnected", "Débranché")}}, "empty"));
+    defs.push_back(def("neost_auto_insert_b", T("Auto-insert companion disk in B", "Insérer la disquette suivante en B"),
+        T("When a disk is inserted in A, look for its immediate successor among the loaded images "
+          "(game_a to game_b, or Disk 1 to Disk 2). B must be empty and have no pending selection.",
+          "Quand une disquette est insérée dans A, cherche la suivante parmi les images chargées "
+          "(game_a vers game_b ou Disk 1 vers Disk 2). B doit être vide et sans sélection en attente."),
+        "media", {{"disabled", off}, {"enabled", on}}, "disabled"));
     defs.push_back(def("neost_write_protect", T("Write-protect floppies", "Disquettes protégées en écriture"),
         T("Slide the write-protect tab of every floppy: the program sees it and cannot write (some protections "
           "check it; high scores are not saved).",
@@ -187,6 +193,7 @@ bool readPlayerOptions(OptionGetter get) {
     const std::string b = get("neost_drive_b", "empty");
     o.driveB = b == "off" ? PlayerOptions::DriveB::Off : b == "next" ? PlayerOptions::DriveB::Next
                                                                      : PlayerOptions::DriveB::Empty;
+    o.autoInsertB = get("neost_auto_insert_b", "disabled") == "enabled";
     o.writeProtect = get("neost_write_protect", "disabled") == "enabled";
     o.writeProtectDrive[0] = get("neost_write_protect_a", "disabled") == "enabled";
     o.writeProtectDrive[1] = get("neost_write_protect_b", "disabled") == "enabled";
