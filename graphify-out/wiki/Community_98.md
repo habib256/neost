@@ -1,61 +1,61 @@
 # Community 98
 
-> 22 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **.produceFrame()** (25 connections) — `src/audio/Audio.hpp`
-- **SampleRing** (15 connections) — `src/audio/SampleRing.hpp`
-- **Audio::start()** (4 connections) — `src/audio/Audio.cpp`
-- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
-- **.setGain()** (2 connections) — `src/audio/GmSynth.hpp`
-- **.setGain()** (2 connections) — `src/audio/Mt32Synth.hpp`
-- **.clear()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.push()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.space()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.reset()** (2 connections) — `src/core/Pacing.hpp`
-- **dmaGate_** (2 connections) — `src/audio/Audio.hpp`
-- **falconSource_** (2 connections) — `src/audio/Audio.hpp`
-- **Le synthé GM intégré cesse d'être un privilège macOS (2026-08-30)** (2 connections) — `CHANGELOG.md`
-- **Son de la démo WASM : les samples redeviennent audibles (2026-08-11)** (2 connections) — `CHANGELOG.md`
-- **.SampleRing()** (1 connections) — `src/audio/SampleRing.hpp`
-- **.capacity()** (1 connections) — `src/audio/SampleRing.hpp`
-- **atomic** (1 connections)
-- **vector** (1 connections)
-- **buf_** (1 connections) — `src/audio/SampleRing.hpp`
-- **mask_** (1 connections) — `src/audio/SampleRing.hpp`
-- **r_** (1 connections) — `src/audio/SampleRing.hpp`
-- **w_** (1 connections) — `src/audio/SampleRing.hpp`
+- **MoiraALU_cpp.h** (42 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **i64** (27 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **NBIT()** (18 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **CLIP()** (15 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **ZERO()** (14 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::shift()** (8 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::addsub()** (6 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::bitfield()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::cmp()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::mulls()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::mullu()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::bcd()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divlu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divs()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::logic()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::muls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::mulu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::setMoveFlags()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::setUndefinedDIVS()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::setUndefinedDIVSL()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::setUndefinedDIVUL()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **CARRY()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **MSBIT()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 94](Community_94.md) (5 shared connections)
-- [Community 185](Community_185.md) (4 shared connections)
-- [Community 38](Community_38.md) (4 shared connections)
-- [Community 28](Community_28.md) (3 shared connections)
-- [Community 158](Community_158.md) (3 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
-- [Community 369](Community_369.md) (1 shared connections)
-- [Community 43](Community_43.md) (1 shared connections)
+- [Community 2](Community_2.md) (24 shared connections)
+- [Community 58](Community_58.md) (12 shared connections)
+- [Community 112](Community_112.md) (8 shared connections)
+- [Community 16](Community_16.md) (6 shared connections)
+- [Community 207](Community_207.md) (6 shared connections)
+- [Community 18](Community_18.md) (6 shared connections)
+- [Community 166](Community_166.md) (2 shared connections)
+- [Community 284](Community_284.md) (2 shared connections)
+- [Community 370](Community_370.md) (2 shared connections)
+- [Community 134](Community_134.md) (2 shared connections)
+- [Community 184](Community_184.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/audio/Audio.cpp`
-- `src/audio/Audio.hpp`
-- `src/audio/GmSynth.hpp`
-- `src/audio/Mt32Synth.hpp`
-- `src/audio/SampleRing.hpp`
-- `src/core/Pacing.hpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraALU_cpp.h`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (51%)
-- INFERRED: 26 (49%)
+- EXTRACTED: 142 (92%)
+- INFERRED: 12 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

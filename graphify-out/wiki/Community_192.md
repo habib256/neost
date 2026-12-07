@@ -28,8 +28,8 @@
 
 - [Community 359](Community_359.md) (2 shared connections)
 - [Community 23](Community_23.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 256](Community_256.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
 
 ## Source Files
 

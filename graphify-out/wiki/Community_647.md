@@ -1,26 +1,34 @@
 # Community 647
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/ikbd_response_logic.cpp`
-- **.equal()** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **count** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **failures** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **gemdos_drive_mapping_logic.cpp** (11 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **Checks** (4 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **testGemdosDriveMapping()** (3 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **main()** (2 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **.equal()** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **count** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **failures** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
+- [Community 438](Community_438.md) (2 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_response_logic.cpp`
+- `tests/gemdos_drive_mapping_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 15 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

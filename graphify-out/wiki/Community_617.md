@@ -1,24 +1,31 @@
 # Community 617
 
-> 3 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **IoSpan** (3 connections) — `src/core/Bus.cpp`
-- **addr** (1 connections) — `src/core/Bus.cpp`
-- **span** (1 connections) — `src/core/Bus.cpp`
+- **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
+- **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
+- **.floppy()** (2 connections) — `tests/state_lost_logic.cpp`
+- **string** (2 connections)
+- **.Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
+- **.~Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
+- **vector** (1 connections)
+- **path** (1 connections)
+- **dir** (1 connections) — `tests/state_lost_logic.cpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
+- `tests/state_lost_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

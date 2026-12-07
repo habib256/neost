@@ -261,6 +261,28 @@ Lots du 2026-12-02 et du 2026-12-03 (banc `tools/run_libretro.py` : 86 cas) :
   acceleration », « Game input profiles ». L'état d'entrée (échange des ports, boutons de
   la trame précédente, compteurs du tir automatique) voyage dans le bloc `LRINPT1`
   (48 octets). Cas `input_*`.
+- **Directions des manettes** : la croix, le stick gauche et le stick droit
+  se règlent séparément pour les quatre RetroPads. Chaque commande peut piloter
+  le joystick, la souris, les flèches, les positions physiques WASD ou le pavé
+  numérique. Le mode « Automatique » reprend le profil du jeu puis les commandes
+  habituelles. Par exemple, `p1.dpad = cursor` et `p1.left_stick = joystick`
+  permettent de garder deux commandes distinctes dans un fichier de profil.
+  Les positions WASD donnent ZQSD sous un TOS AZERTY. Les touches directionnelles
+  passent par l'IKBD et partagent leurs appuis avec les boutons et le clavier
+  virtuel. L'état conserve les directions clavier tenues dans les anciens octets
+  de remplissage de `LRINPT1`. Pour les joueurs 3 et 4, sélectionner la manette
+  de l'adaptateur parallèle dans Commandes, ou la déclarer dans le profil.
+  Les ports clavier et souris netplay gardent leur fonction quand ces périphériques
+  sont sélectionnés. Cas `input_direction_routes`.
+- **Souris relative** : les sensibilités de la souris physique et de la manette se règlent
+  séparément de 25 à 400 %. Par défaut, elles suivent toutes deux l'ancienne option
+  « Vitesse de la souris ». La zone morte du stick souris peut suivre celle du joystick
+  ou disposer d'un réglage indépendant. La réponse radiale préserve l'angle du stick et
+  plafonne la vitesse à la même valeur sur un axe et en diagonale. Le réglage par axe
+  reste le défaut. Les boutons « Souris de précision » (×0,5) et « Souris rapide » (×2)
+  agissent tant qu'ils sont tenus sur la seule manette qui les porte. Tenir les deux
+  rétablit sa vitesse normale. Le toucher absolu conserve sa propre gestion.
+  Cas `mouse_source_tuning`.
 - **Récupération après arrêt du processeur** : dans les options Système,
   `neost_halt_reset_delay` règle un redémarrage à froid après un arrêt fatal du
   processeur, par exemple une double faute de bus. Désactivé par défaut. Le délai
@@ -708,7 +730,7 @@ Les colonnes concurrentes décrivent les fonctions annoncées et les essais ci-d
 | Fonction | Hatari libretro | hatariB 1.1 | NeoST |
 |---|---|---|---|
 | Premier démarrage | TOS dans le dossier système | EmuTOS embarqué et TOS externe | EmuTOS embarqué adapté à la machine, TOS externes prioritaires en automatique |
-| Choix de la machine, RAM et démarrage | Options et menu Hatari | Options et directives M3U | Options, M3U, autorun automatique et repli de matériel, RAM ou TOS |
+| Choix de la machine, RAM et démarrage | Options et menu Hatari | Options de machine et RAM, directives M3U de démarrage | Modèle, ST-RAM et TT-RAM dans les options ou la M3U, autorun et repli de matériel, RAM ou TOS |
 | Redémarrages et arrêt fatal du CPU | Redémarrage manuel dans le menu Hatari | Redémarrages assignables et redémarrage à froid après arrêt CPU réglable de 1 à 60 s | Redémarrages à chaud et à froid assignables, réglage de 1 à 60 s avec pas d'une seconde jusqu'à 25 s, choix d'un essai unique ou répété, adresse d'arrêt et reprise du délai avec l'état |
 | ST-RAM et coprocesseur Mega STE | Réglages du menu Hatari | 256 Kio à 14 Mio selon le profil. Le MC68881 sélectionné en Mega STE ne répond pas au CIR dans le banc | 256 Kio, 2 Mio + 128 Kio et 2,5 Mio exposés en plus des autres tailles existantes. MC68881 périphérique du Mega STE, lecture du CIR et reprise vérifiées |
 | Lecteurs A et B | Menu Hatari | M3U et bascule du lecteur par un bouton | M3U/M3U8 avec directives de démarrage, sélection A/B à chaud par option ou bouton assignable, états des deux tiroirs |
@@ -720,6 +742,8 @@ Les colonnes concurrentes décrivent les fonctions annoncées et les essais ci-d
 | Disques durs et CD | Disques durs via le menu | ACSI, SCSI, IDE et GEMDOS, un stockage permanent configurable | Deux emplacements permanents ACSI, SCSI, IDE ou GEMDOS, calques de disques dans les états, CD SCSI et ATAPI avec CD audio |
 | États, anticipation et netplay | Anticipation refusée dans l'essai | Pris en charge | Reprises déterministes testées, y compris les disquettes protégées et les calques des disques durs |
 | Entrées et clavier virtuel | Manette, souris et clavier | Clavier virtuel, mise en page manuelle, temporisations réglables, mode à frappe unique, remappage et coupure des entrées hôte | Clavier virtuel tactile, légendes du TOS courant, intégré ou installé, temporisations réglables et frappe unique, partage des touches entre sources, profils par jeu et remappage. Clavier et souris hôte désactivables indépendamment des ports netplay |
+| Croix et sticks | Bascule joystick/souris sur la manette | Trois sources indépendantes sur quatre manettes, assignables au joystick, à la souris ou aux flèches | Trois sources indépendantes sur quatre manettes, plus positions WASD, pavé numérique et affectations par profil de jeu |
+| Souris relative | Changement de vitesse à la manette | Vitesses hôte et stick séparées, zone morte dédiée, boutons de vitesse appliqués au mouvement cumulé | Sensibilités et zone morte indépendantes, trois courbes, réponse par axe ou radiale, boutons de vitesse limités à leur manette |
 | Géométrie vidéo ST | Bordures activables, rapport d'image configurable | Niveaux de bordures, recadrages 240/270 lignes, doublement basse et moyenne, rapport d'image configurable | Recadrages fixes et doublement, plus cadrage adaptatif qui peut conserver une marge et l'élargir à l'overscan. Pixels carrés, 4:3 fixe, shaders CRT et RF |
 | Audio | Réglages du menu Hatari | Six débits entre 11,025 et 48 kHz et filtres réglables | Six débits plus 96 kHz, passe-bas et passe-haut à coupures indépendantes, bruits de lecteur et routage CD |
 | Triches et succès | Intégration non annoncée | Intégrés | Triches et carte mémoire. Déclenchement local vérifié avec rcheevos. Aucun ensemble Atari ST publié dans le catalogue RetroAchievements |
@@ -734,6 +758,26 @@ aux appels libretro 62, 123 et 184 sur les 220 appels du banc. En mode
 « Une fois », NeoST redémarre à l'appel 62 et affiche le PC `$FA0016`.
 Le test automatisé sur ST vérifie aussi la reprise en cours de délai et le
 comportement après `STOP`.
+
+#### Réglages de la souris relative
+
+Sur ST avec EmuTOS 192 Kio FR, le banc relève le déplacement du curseur GEM sur
+quatre trames. Zone morte à 0 %, stick droit à fond pour les deux premiers cas.
+La souris physique reçoit quatre unités par trame pour les deux derniers cas.
+Chaque essai commence avec le curseur au centre de l'écran.
+
+| Entrée | hatariB 1.1 | NeoST avec réponse radiale |
+|---|---:|---:|
+| Stick à gauche | −39, 0 | −32, 0 |
+| Stick en haut à gauche | −39, −39 | −22, −22 |
+| Souris physique seule | +16, 0 | +16, 0 |
+| Souris physique, bouton lent tenu sur la manette | +5, 0 | +16, 0 |
+
+hatariB applique le bouton lent après la somme des mouvements. NeoST le fait
+avant de sommer les sources. Le banc NeoST vérifie aussi le gain individuel des
+deux manettes et la reprise exacte d'un mouvement fractionnaire après
+chargement d'un état.
+[Source hatariB 1.1](https://github.com/bbbradsmith/hatariB/blob/578dd54/core/core_input.c)
 
 #### Mesure sur Atari ST
 
@@ -790,6 +834,43 @@ Chaque cellule donne **NeoST / hatariB 1.1**.
 Une passe par profil. Le test vérifie les retours libretro de l'enchaînement
 d'anticipation. Les séquences jouées, les configurations d'extension et
 les autres frontends restent hors du banc.
+
+#### Configuration matérielle par liste
+
+Une liste M3U ou M3U8 peut définir le modèle et les deux types de mémoire, y
+compris dans un ZIP. Exemple pour un TT030 qui démarre lecteur A vide.
+
+```m3u
+#NEOST-MACHINE:tt
+#NEOST-ST-RAM:10m
+#NEOST-TT-RAM:12m
+#BOOTA:0
+Utilitaires.st
+```
+
+Le modèle prend les valeurs `st`, `megast`, `ste`, `megaste`, `tt` ou
+`falcon`. La ST-RAM doit correspondre aux tailles que NeoST gère sur la
+machine choisie. Sur TT, `#NEOST-TT-RAM` accepte `0` ou un multiple de 4 Mio
+jusqu'à 1024 Mio, selon la grammaire commune au headless et à `neost.cfg`.
+Chaque directive s'applique quand son option dans le menu Système est sur
+« Automatique ». Les choix explicites du menu ont priorité. Une déclaration
+de machine ou de ST-RAM empêche le repli automatique de ce réglage pour ce
+contenu. Le cœur affiche une erreur si une directive active est incompatible.
+Le banc `playlist_hardware` vérifie le démarrage et le rejeu sous EmuTOS avec
+10 Mio de ST-RAM et 12 Mio de TT-RAM, puis avec la priorité du menu à 4 et 8 Mio.
+Le même ZIP lancé dans hatariB 1.1 réglé sur ST 1 Mio démarre avec ce réglage
+et laisse `ramtop` à zéro.
+
+Hatari et hatariB proposent 8 Mio de ST-RAM dans leurs options. Le banc
+hatariB 1.1 mesure `phystop = $00800000` sous EmuTOS sur ST, STE, TT et
+Falcon. Le MMU ST/STE d'origine gère jusqu'à 4 Mio. Certaines cartes
+d'extension ajoutent de la mémoire, avec leur propre décodage. Sur le TT,
+Atari documente une carte de 8 Mio de ST-RAM qui complète les 2 Mio de la
+carte mère, soit 10 Mio au total. La nouvelle option NeoST de 8 Mio concerne
+la **TT-RAM** à `$01000000`. [Options Hatari](https://docs.libretro.com/library/hatari/#memory) ·
+[Options hatariB](https://docs.libretro.com/library/hatarib/#system) ·
+[Manuel de maintenance du STE](https://www.manualslib.com/manual/2170364/Atari-520ste.html) ·
+[Documentation du TT](TT_BRINGUP.md)
 
 Le module Hatari historique du 6 décembre a aussi été lancé sans contenu
 sur ces trois profils. La séquence d'anticipation au tampon de taille fixe

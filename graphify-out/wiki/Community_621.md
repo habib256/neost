@@ -1,26 +1,30 @@
 # Community 621
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **compileShader()** (4 connections) — `src/web/main_web.cpp`
-- **initGl()** (3 connections) — `src/web/main_web.cpp`
-- **GLenum** (1 connections)
-- **GLuint** (1 connections)
+- **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **Bus** (1 connections)
+- **Cpu68k** (1 connections)
+- **GemdosHd** (1 connections)
+- **bus** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **cpu** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **gemdos** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **intercepted** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (2 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
+- [Community 230](Community_230.md) (3 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `tests/gemdos_directory_entries_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

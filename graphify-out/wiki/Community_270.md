@@ -1,42 +1,38 @@
 # Community 270
 
-> 19 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Sector** (21 connections) — `src/io/StxImage.hpp`
-- **bitPosition** (1 connections) — `src/io/StxImage.hpp`
-- **checkWeakCrc** (1 connections) — `src/io/StxImage.hpp`
-- **dataOffset** (1 connections) — `src/io/StxImage.hpp`
-- **fdcStatus** (1 connections) — `src/io/StxImage.hpp`
-- **idCrc** (1 connections) — `src/io/StxImage.hpp`
-- **idHead** (1 connections) — `src/io/StxImage.hpp`
-- **idSector** (1 connections) — `src/io/StxImage.hpp`
-- **idSize** (1 connections) — `src/io/StxImage.hpp`
-- **idTrack** (1 connections) — `src/io/StxImage.hpp`
-- **pData** (1 connections) — `src/io/StxImage.hpp`
-- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
-- **pTiming** (1 connections) — `src/io/StxImage.hpp`
-- **readTime** (1 connections) — `src/io/StxImage.hpp`
-- **saveIndex** (1 connections) — `src/io/StxImage.hpp`
-- **sectorSize** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcSeed** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcStable** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcSuffix** (1 connections) — `src/io/StxImage.hpp`
+- **Options** (18 connections) — `src/core/HeatMapView.hpp`
+- **bottomUp** (1 connections) — `src/core/HeatMapView.hpp`
+- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
+- **fadeFrames** (1 connections) — `src/core/HeatMapView.hpp`
+- **fill** (1 connections) — `src/core/HeatMapView.hpp`
+- **glow** (1 connections) — `src/core/HeatMapView.hpp`
+- **inspector** (1 connections) — `src/core/HeatMapView.hpp`
+- **minimap** (1 connections) — `src/core/HeatMapView.hpp`
+- **regions** (1 connections) — `src/core/HeatMapView.hpp`
+- **rowCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **show** (1 connections) — `src/core/HeatMapView.hpp`
+- **showCartIo** (1 connections) — `src/core/HeatMapView.hpp`
+- **showRom** (1 connections) — `src/core/HeatMapView.hpp`
+- **showTtRam** (1 connections) — `src/core/HeatMapView.hpp`
+- **symbols** (1 connections) — `src/core/HeatMapView.hpp`
+- **trail** (1 connections) — `src/core/HeatMapView.hpp`
+- **video** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
+- [Community 399](Community_399.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
+- EXTRACTED: 18 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

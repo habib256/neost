@@ -1,32 +1,34 @@
 # Community 464
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
-- **Relecture adversariale pré-release (2026-08-01)** (4 connections) — `CHANGELOG.md`
-- **ABS** (1 connections) — `src/io/Ikbd.hpp`
-- **CURSOR** (1 connections) — `src/io/Ikbd.hpp`
-- **OFF** (1 connections) — `src/io/Ikbd.hpp`
-- **REL** (1 connections) — `src/io/Ikbd.hpp`
+- **archive_total_logic.cpp** (13 connections) — `tests/archive_total_logic.cpp`
+- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
+- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
+- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
+- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
+- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
+- **size_t** (1 connections)
+- **string** (1 connections)
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 397](Community_397.md) (4 shared connections)
+- [Community 438](Community_438.md) (2 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Ikbd.hpp`
+- `tests/archive_total_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (70%)
-- INFERRED: 3 (30%)
+- EXTRACTED: 23 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

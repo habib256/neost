@@ -1,13 +1,11 @@
 # Community 1
 
-> 221 nodes
+> 219 nodes
 
 ## Key Concepts
 
 - **App** (279 connections) — `src/gui/App.hpp`
 - **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
-- **App::loadDongleTable()** (4 connections) — `src/gui/App.cpp`
-- **vector** (2 connections)
 - **.applyConfig()** (1 connections) — `src/gui/App.hpp`
 - **.applyConfig()** (1 connections) — `src/gui/App.hpp`
 - **.applyPeripherals()** (1 connections) — `src/gui/App.hpp`
@@ -29,31 +27,32 @@
 - **.midiRingApply()** (1 connections) — `src/gui/App.hpp`
 - **.midiRingApply()** (1 connections) — `src/gui/App.hpp`
 - **.neBackend()** (1 connections) — `src/gui/App.hpp`
-- *... and 196 more nodes in this community*
+- **.neBackend()** (1 connections) — `src/gui/App.hpp`
+- **.soundOutputApply()** (1 connections) — `src/gui/App.hpp`
+- *... and 194 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (19 shared connections)
-- [Community 397](Community_397.md) (18 shared connections)
-- [Community 369](Community_369.md) (8 shared connections)
-- [Community 100](Community_100.md) (3 shared connections)
-- [Community 43](Community_43.md) (2 shared connections)
-- [Community 167](Community_167.md) (2 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
+- [Community 397](Community_397.md) (17 shared connections)
+- [Community 100](Community_100.md) (10 shared connections)
+- [Community 214](Community_214.md) (10 shared connections)
+- [Community 40](Community_40.md) (8 shared connections)
+- [Community 93](Community_93.md) (3 shared connections)
+- [Community 87](Community_87.md) (3 shared connections)
+- [Community 101](Community_101.md) (2 shared connections)
 - [Community 21](Community_21.md) (1 shared connections)
-- [Community 101](Community_101.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
+- [Community 275](Community_275.md) (1 shared connections)
 - [Community 90](Community_90.md) (1 shared connections)
-- [Community 362](Community_362.md) (1 shared connections)
+- [Community 43](Community_43.md) (1 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.cpp`
 - `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 276 (96%)
+- EXTRACTED: 272 (96%)
 - INFERRED: 11 (4%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1087,6 +1087,9 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   (CI « Cœur libretro »). Détail et limites → `docs/LIBRETRO.md`, « Où en est le cœur ».
 - **Options matérielles libretro** (2026-12-07) : cartouche installée ou dans une M3U
   avec des disquettes, MC68881 du Mega STE et banques ST de 256, 2 176 et 2 560 Kio.
+- **Configuration de liste libretro** (2026-12-07) : modèle, ST-RAM et TT-RAM
+  déclarables dans les listes M3U/M3U8, y compris dans un ZIP. Le réglage manuel
+  l'emporte. Option de 8 Mio de TT-RAM dans le menu Système.
 - **Lecteurs libretro** (2026-12-07) : simple ou double face indépendamment sur A et B,
   protection en écriture par lecteur ou par disquette dans une liste M3U.
 - **Redémarrages libretro** (2026-12-07) : actions à chaud et à froid pour les deux
@@ -1095,6 +1098,12 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
 - **Cadrage libretro** (2026-12-07) : doublement entier en basse et moyenne
   résolution ST, recadrages fixes 240/270 lignes, marge des bordures avec ouverture
   adaptative à l'overscan.
+- **Souris relative libretro** (2026-12-07) : sensibilités séparées de la souris
+  physique et des manettes, zone morte dédiée, réponse radiale optionnelle et
+  boutons de vitesse propres à chaque manette.
+- **Directions libretro** (2026-12-07) : croix et sticks indépendants sur les
+  quatre manettes, affectations par jeu, joystick, souris, flèches, WASD et pavé
+  numérique. Les touches directionnelles tenues reprennent avec l'état.
 - **Oracle différentiel NeoST↔Hatari** (`tools/drive_oracle.py`) : le même script
   d'entrées rejoué des deux côtés, images comparées, décalage de boot mesuré en deux
   passes. Repose sur `tools/hatari_neost_oracle.patch` (script joystick daté par VBL +

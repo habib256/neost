@@ -50,6 +50,7 @@ enum class Act : uint8_t {
     OskOneShot,
     SwapDiskDrives,
     WarmReset, ColdReset,
+    MouseSlow, MouseFast,
 };
 
 struct Bind {
@@ -146,15 +147,16 @@ void applyTurbo(retro_environment_t env, bool held);
 
 // --- État sérialisé (queue du tampon de retro_serialize) ---------------------------
 // « LRINPT1\0 », échange des ports, boutons de la trame précédente, compteurs du tir
-// automatique, manette brute du joueur 1. Taille fixe. Placé avant le bloc « LROSK2 » :
+// automatique, manette brute du joueur 1 et touches directionnelles tenues. Taille fixe.
+// Placé avant le bloc « LROSK2 » :
 // un lecteur qui ne connaît que celui-ci (et LRPACE1, LRTRAY1) l'ignore.
 constexpr std::size_t kStateBytes = 8 + 4 + 4 * kPorts + 4 * kPorts + 4;
-void saveState(uint8_t* out);
+void saveState(uint8_t* out, const std::array<bool, 128>& heldKeys);
 // Faux si le bloc n'en est pas un (ancien état, ou nul) : l'état d'entrée est remis à
 // zéro, sauf l'échange des ports.
 bool loadState(const uint8_t* in);
 
-// Touches que tiennent les boutons de la trame précédente (état restauré compris) :
+// Touches que tiennent les manettes à la trame précédente (état restauré compris) :
 // l'adaptateur s'en sert après loadState pour savoir ce que l'IKBD restauré tient déjà.
 std::array<bool, 128> keysBefore();
 

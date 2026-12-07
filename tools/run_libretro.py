@@ -1291,6 +1291,72 @@ def case_ram_sizes(module, work):
     return "EmuTOS detected 256, 2176 and 2560 KiB; memory maps and rollback verified"
 
 
+def case_playlist_hardware(module, work):
+    """Le profil matériel d'une M3U voyage dans une archive et reste local au contenu."""
+    from zipfile import ZipFile
+    c, media = core(module, work, {"neost_clock": "fixed"})
+    archive = media / "Workstation.zip"
+    with ZipFile(archive, "w") as z:
+        z.write(media / "diskA.st", "diskA.st")
+        z.writestr("Boot.m3u", "\ufeff#NEOST-MACHINE: TT\r\n#NEOST-ST-RAM: 10m\r\n"
+                              "#NEOST-TT-RAM: 12m\r\n#BOOTA:0\r\ndiskA.st\r\n")
+    assert "8m" in c.option_defs["neost_tt_ram"]
+    assert c.load(archive), c.messages
+    assert c.lib.retro_get_memory_size(2) == 10 << 20 and c.disk.get_eject_state()
+    c.run(1200)
+    assert _be32(c.ram(), 0x5A4) == 0x01C00000, c.messages
+    assert _be32(c.ram(), 0x5A8) == 0x1357BD13
+    start = c.save_state()
+    c.run(4)
+    after = c.save_state()
+    assert c.load_state(start)
+    c.run(4)
+    assert c.save_state() == after
+    c.lib.retro_unload_game()
+
+    c.set_option("neost_ram", "4m")
+    c.set_option("neost_tt_ram", "8m")
+    assert c.load(archive), c.messages
+    c.run(1200)
+    assert c.lib.retro_get_memory_size(2) == 4 << 20
+    assert _be32(c.ram(), 0x5A4) == 0x01800000, c.messages
+    assert not c.load_state(start), "state from different RAM configuration accepted"
+    c.lib.retro_unload_game()
+
+    c.set_option("neost_tt_ram", "auto")
+    c.set_option("neost_ram", "auto")
+    playlist = media / "Hardware.m3u"
+    for settings, expected in (
+            ("#NEOST-MACHINE:unknown", "#NEOST-MACHINE"),
+            ("#NEOST-MACHINE:", "#NEOST-MACHINE"),
+            ("#NEOST-MACHINE:st\n#NEOST-ST-RAM:8m", "#NEOST-ST-RAM"),
+            ("#NEOST-MACHINE:st\n#NEOST-TT-RAM:8m", "#NEOST-TT-RAM"),
+            ("#NEOST-MACHINE:tt\n#NEOST-TT-RAM:7m", "#NEOST-TT-RAM")):
+        playlist.write_text(settings + "\ndiskA.st\n")
+        assert not c.load(playlist) and expected in c.messages[-1], c.messages[-1]
+    playlist.write_text("#NEOST-MACHINE:megaste\n#NEOST-ST-RAM:2m\ndiskA.st\n")
+    c.set_option("neost_machine", "st")
+    assert c.load(playlist) and c.messages[-1].startswith("Atari ST"), c.messages[-1]
+    assert c.lib.retro_get_memory_size(2) == 2 << 20
+    c.lib.retro_unload_game()
+    c.set_option("neost_machine", "auto")
+    assert c.load(media / "diskA.st"), c.messages
+    assert c.lib.retro_get_memory_size(2) == 1 << 20 and c.messages[-1].startswith("Atari ST")
+    c.lib.retro_unload_game()
+
+    program = media / "NEEDSTE.PRG"
+    write_prg(program, SUPER + READ_DMA_SOUND + LOOP)
+    write_floppy(media / "Needs hardware.st", {"NEEDSTE.PRG": program.read_bytes()})
+    playlist.write_text("#NEOST-MACHINE:st\n#AUTO:A:\\NEEDSTE.PRG\nNeeds hardware.st\n")
+    c.messages.clear()
+    assert c.load(playlist)
+    c.run(1500)
+    assert any("program needs the" in msg for msg in c.messages), c.messages
+    assert not any("restarted as" in msg for msg in c.messages), c.messages
+    c.close()
+    return "zipped playlist booted TT with 10 MiB ST and 12 MiB TT; 8 MiB TT override, rollback, invalid mixes and isolation checked"
+
+
 def case_ram_auto(module, work):
     """Mémoire automatique : un programme écrit au-delà de 1 Mo ($180000, perdu) puis
     plante (instruction illégale, bombes du TOS) → redémarrage avec 2 Mo, une fois."""
@@ -2159,6 +2225,86 @@ def case_host_input(module, work):
     return "local keyboard and mouse filtered, gamepad mouse and polled keyboard active"
 
 
+def case_mouse_source_tuning(module, work):
+    """Mesure le mouvement reçu par GEM sur les deux manettes et la souris hôte."""
+    opts = {"neost_clock": "fixed", "neost_fast_boot": "disabled", "neost_fast_floppy": "disabled",
+            "neost_deadzone": "50", "neost_mouse_accel": "1", "neost_mouse_speed": "150",
+            "neost_p1_l2": "mouse_slow", "neost_p1_r2": "mouse_fast", "neost_p2_l2": "mouse_slow"}
+    c, media = core(module, work, opts)
+    mouse_device = next(dev for label, dev in c.controller_types[1] if label.startswith("Atari mouse"))
+    c.set_port(1, mouse_device)
+    assert c.load(media / "diskA.st")
+    c.run(1200)
+    ram = c.ram()
+    marker = bytes.fromhex("013f 00c7")
+    pos = ram.find(marker)
+    while pos >= 0 and ram[pos + 692:pos + 696] != bytes.fromhex("0004 00a0"):
+        pos = ram.find(marker, pos + 1)
+    assert pos >= 0, "missing GEM Line-A table"
+    x_addr = pos + 90    # GCURX = VPLANES - 602, DEV_TAB = VPLANES - 692
+
+    def cursor(offset=0):
+        return int.from_bytes(c.ram()[x_addr + offset:x_addr + offset + 2], "big")
+
+    start = c.save_state()
+    assert start
+    initial_x = cursor()
+
+    def move(host=0, stick=0, pad1=(), pad2=()):
+        assert c.load_state(start)
+        c.mouse = [host, 0, False, False]
+        c.right_stick = [stick, 0]
+        c.pad[0], c.pad[1] = set(pad1), set(pad2)
+        c.run(4)
+        return cursor() - initial_x
+
+    assert move(host=4, stick=-32768) == -24, "linked speeds changed an existing configuration"
+    c.set_option("neost_mouse_host_speed", "200")
+    c.set_option("neost_mouse_pad_speed", "100")
+    assert move(host=4, stick=-32768) == 0
+    assert move(host=4, stick=-32768, pad1=("L2",)) == 16
+    assert move(host=4, stick=-32768, pad1=("R2",)) == -32
+    assert move(host=4, stick=-32768, pad1=("L2", "R2")) == 0
+    assert move(host=4, stick=-32768, pad1=("L2",), pad2=("LEFT",)) == 0
+    assert move(host=4, stick=-32768, pad1=("L2",), pad2=("LEFT", "L2")) == 8
+    assert move(stick=8192) == 0, "linked dead zone did not follow the joystick setting"
+    c.set_option("neost_mouse_deadzone", "0")
+    assert move(stick=8192) == 8
+    c.set_option("neost_mouse_stick_shape", "radial")
+    assert move(stick=-32768) == -32
+    assert c.load_state(start)
+    initial_y = cursor(2)
+    c.right_stick = [-32768, -32768]
+    c.run(4)
+    assert (cursor() - initial_x, cursor(2) - initial_y) == (-22, -22)
+
+    c.set_option("neost_mouse_pad_speed", "125")
+    assert c.load_state(start)
+    c.mouse = [0, 0, False, False]
+    c.right_stick = [8192, 0]
+    c.pad[0], c.pad[1] = {"L2"}, set()
+    c.run()
+    fractional = c.save_state()
+    c.run(7)
+    expected = c.save_state()
+    assert c.load_state(fractional)
+    c.av_enable = 0
+    c.run(7)
+    assert c.save_state() == expected, "fractional motion did not replay"
+    c.av_enable = 3
+    c.set_option("neost_p1_dpad", "mouse")
+    c.set_option("neost_p1_left_stick", "mouse")
+    c.set_option("neost_p1_right_stick", "none")
+    c.set_option("neost_p2_right_stick", "mouse")
+    c.set_option("neost_mouse_pad_speed", "100")
+    assert move(stick=-32768, pad1=("RIGHT",)) == 16, "only the D-pad should move the mouse"
+    c.left_stick[0] = [-32768, 0]
+    c.right_sticks[1] = [8192, 0]
+    assert move(stick=-32768, pad1=("RIGHT",)) == -8, "three assigned sources did not combine"
+    c.close()
+    return "independent mouse gains and dead zone, per-pad precision, fast movement and exact fractional replay"
+
+
 def case_touch_mouse_handoff(module, work):
     """La souris relative reste disponible avant GEM et reprend le bouton au changement d'option."""
     # Démarrage accéléré coupé pour la fenêtre, pas pour le déterminisme : EmuTOS pose son
@@ -2951,6 +3097,61 @@ def case_input_keys(module, work):
     return f"typed {got!r}: Start, R→Q, L3→Z, keyboard opened and closed by Select"
 
 
+def case_input_direction_routes(module, work):
+    """Les routes des quatre joueurs atteignent le clavier invité et tiennent sous reprise."""
+    # Cconin du témoin OSK, avec SWAP D0 pour enregistrer le scancode.
+    scancodes = OSK_TYPE_PRG[:]
+    scancodes[1] = 0x0016
+    scancodes.insert(6, 0x4840)
+    scancodes[8] = 0x60F2
+    profile = ("[Directions]\nmatch = osk type\n"
+               "device3 = parallel\ndevice4 = parallel\n"
+               "p1.dpad = wasd\np1.left_stick = cursor\np3.dpad = wasd\np4.left_stick = keypad\n")
+    c = joy_core(module, work, {"neost_p2_right_stick": "keypad"},
+                 name="OSKTYPE.PRG", prg=scancodes, profile=profile)
+    c.set_port(2, 1)
+    c.set_port(3, 1)
+    assert descriptor(c, 0, "UP") == "WASD up"
+    assert descriptor(c, 2, "DOWN") == "WASD down"
+    press(c, 0, {"UP"})
+    c.left_stick[0] = [32767, 0]
+    c.run(4)
+    c.left_stick.clear()
+    c.run(6)
+    c.right_sticks[1] = [32767, 0]
+    c.run(4)
+    c.right_sticks.clear()
+    c.run(6)
+    press(c, 2, {"DOWN"})
+    c.left_stick[3] = [0, -32768]
+    c.run(4)
+    c.left_stick.clear()
+    c.run(6)
+    assert osk_typed(c) == bytes([0x11, 0x4D, 0x6C, 0x1F, 0x68]), osk_typed(c)
+
+    c.set_option("neost_p1_dpad", "cursor")
+    c.set_option("neost_p1_a", "key_up")
+    c.run()
+    assert descriptor(c, 0, "UP") == "Cursor keys up"
+    c.pad[0] = {"UP", "A"}
+    c.run(4)
+    held = c.save_state()
+    c.pad[0] = {"UP"}
+    c.run(4)
+    c.pad[0].clear()
+    c.run(4)
+    released = c.save_state()
+    assert osk_typed(c)[-1:] == b"\x48" and len(osk_typed(c)) == 6
+    assert c.load_state(held)
+    c.pad[0] = {"UP"}
+    c.run(4)
+    c.pad[0].clear()
+    c.run(4)
+    assert c.save_state() == released, "directional key duplicated or stuck after reload"
+    c.close()
+    return "profiles and overrides routed four pads to cursor, WASD and keypad scancodes; shared keys replay exactly"
+
+
 PROFILE_TEST = """\
 [Witness]
 match = osk type
@@ -2999,6 +3200,17 @@ def case_input_devices(module, work):
     assert joy_log(c)[n:] == fire(1), joy_log(c)
     press(c, 0, {"R2"})
     assert [f for _, f in c.fastforward] == [True, False], c.fastforward
+    c.set_option("neost_p1_dpad", "none")
+    c.set_option("neost_p1_right_stick", "joystick")
+    c.run()
+    n = len(joy_log(c))
+    press(c, 0, {"UP"})
+    assert len(joy_log(c)) == n, "disabled D-pad moved the joystick"
+    c.right_stick = [-32768, 0]
+    c.run(4)
+    c.right_stick = [0, 0]
+    c.run(6)
+    assert joy_log(c)[n:] == [(1, 0x04), (1, 0x00)], joy_log(c)[n:]
     return "mouse device moves no joystick; joystick back; held turbo toggles fast-forward"
 # --- fin du lot B ---------------------------------------------------------------------
 

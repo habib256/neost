@@ -1,10 +1,10 @@
 # Community 529
 
-> 29 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **Act** (26 connections) — `src/libretro/InputMap.hpp`
+- **Act** (28 connections) — `src/libretro/InputMap.hpp`
 - **ActionDef** (8 connections) — `src/libretro/InputMap.cpp`
 - **Auto** (1 connections) — `src/libretro/InputMap.hpp`
 - **AutoFire** (1 connections) — `src/libretro/InputMap.hpp`
@@ -15,8 +15,10 @@
 - **Jag** (1 connections) — `src/libretro/InputMap.hpp`
 - **Key** (1 connections) — `src/libretro/InputMap.hpp`
 - **Left** (1 connections) — `src/libretro/InputMap.hpp`
+- **MouseFast** (1 connections) — `src/libretro/InputMap.hpp`
 - **MouseL** (1 connections) — `src/libretro/InputMap.hpp`
 - **MouseR** (1 connections) — `src/libretro/InputMap.hpp`
+- **MouseSlow** (1 connections) — `src/libretro/InputMap.hpp`
 - **NextDisk** (1 connections) — `src/libretro/InputMap.hpp`
 - **None** (1 connections) — `src/libretro/InputMap.hpp`
 - **Osk** (1 connections) — `src/libretro/InputMap.hpp`
@@ -27,9 +29,7 @@
 - **SwapPorts** (1 connections) — `src/libretro/InputMap.hpp`
 - **Turbo** (1 connections) — `src/libretro/InputMap.hpp`
 - **Up** (1 connections) — `src/libretro/InputMap.hpp`
-- **WarmReset** (1 connections) — `src/libretro/InputMap.hpp`
-- **act** (1 connections) — `src/libretro/InputMap.cpp`
-- *... and 4 more nodes in this community*
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
@@ -43,7 +43,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 33 (100%)
+- EXTRACTED: 35 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

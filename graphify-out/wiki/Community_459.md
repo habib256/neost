@@ -1,30 +1,32 @@
 # Community 459
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **writeStx()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **testStxDataCrcWrite()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **crc16()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **main()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **initializer_list** (1 connections)
-- **path** (1 connections)
-- **vector** (1 connections)
+- **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **afterEpoch()** (3 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.equal()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **DateTime** (2 connections)
+- **count** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **failures** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **Rtc** (1 connections)
 
 ## Relationships
 
-- [Community 359](Community_359.md) (4 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_data_crc_write_logic.cpp`
+- `tests/rtc_long_elapsed_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (91%)
-- INFERRED: 1 (9%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

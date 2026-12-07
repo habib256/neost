@@ -1,6 +1,6 @@
 # Community 232
 
-> 41 nodes
+> 39 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **TODO.md** (28 connections) — `TODO.md`
 - **CHANGELOG.md** (21 connections) — `CHANGELOG.md`
 - **README.md** (16 connections) — `README.md`
-- **Dev** (15 connections)
 - **FALCON_BRINGUP.md** (15 connections) — `docs/FALCON_BRINGUP.md`
 - **TT_BRINGUP.md** (15 connections) — `docs/TT_BRINGUP.md`
 - **HATARI_DIVERGENCES.md** (13 connections) — `docs/HATARI_DIVERGENCES.md`
@@ -29,22 +28,23 @@
 - **STCPU_BENCH.md** (6 connections) — `docs/STCPU_BENCH.md`
 - **HATARI_AUTOMATION.md** (5 connections) — `docs/HATARI_AUTOMATION.md`
 - **HW_VALIDATION.md** (5 connections) — `docs/HW_VALIDATION.md`
-- *... and 16 more nodes in this community*
+- **HYPOTHESES_ST.md** (5 connections) — `docs/HYPOTHESES_ST.md`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 425](Community_425.md) (6 shared connections)
-- [Community 545](Community_545.md) (3 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 62](Community_62.md) (2 shared connections)
+- [Community 425](Community_425.md) (8 shared connections)
+- [Community 496](Community_496.md) (4 shared connections)
 - [Community 396](Community_396.md) (2 shared connections)
-- [Community 478](Community_478.md) (1 shared connections)
+- [Community 423](Community_423.md) (2 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 411](Community_411.md) (1 shared connections)
 - [Community 567](Community_567.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 - [Community 632](Community_632.md) (1 shared connections)
 - [Community 154](Community_154.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
 
 ## Source Files
 
@@ -71,7 +71,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 203 (100%)
+- EXTRACTED: 194 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

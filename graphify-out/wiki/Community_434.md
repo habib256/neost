@@ -1,35 +1,37 @@
 # Community 434
 
-> 8 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
-- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
-- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
-- **.sectorsCountView()** (4 connections) — `src/io/StxImage.hpp`
-- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
-- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **vector** (3 connections)
+- **InterruptRig** (10 connections) — `tests/scc_mie_ius_logic.cpp`
+- **testSccMieIus()** (8 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.write()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.control()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.master()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.receive()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.InterruptRig()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
+- **main()** (2 connections) — `tests/scc_mie_ius_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_mie_ius_logic.cpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (5 shared connections)
-- [Community 397](Community_397.md) (4 shared connections)
-- [Community 12](Community_12.md) (2 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 88](Community_88.md) (4 shared connections)
+- [Community 438](Community_438.md) (3 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
-- `tests/stx_writetrack_test.cpp`
+- `tests/scc_mie_ius_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (86%)
-- INFERRED: 4 (14%)
+- EXTRACTED: 25 (83%)
+- INFERRED: 5 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

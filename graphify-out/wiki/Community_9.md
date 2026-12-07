@@ -33,32 +33,32 @@
 
 ## Relationships
 
-- [Community 2](Community_2.md) (46 shared connections)
-- [Community 166](Community_166.md) (14 shared connections)
+- [Community 2](Community_2.md) (47 shared connections)
+- [Community 27](Community_27.md) (9 shared connections)
+- [Community 166](Community_166.md) (9 shared connections)
 - [Community 284](Community_284.md) (9 shared connections)
-- [Community 16](Community_16.md) (7 shared connections)
-- [Community 292](Community_292.md) (7 shared connections)
-- [Community 27](Community_27.md) (5 shared connections)
+- [Community 16](Community_16.md) (8 shared connections)
+- [Community 18](Community_18.md) (7 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
 - [Community 112](Community_112.md) (4 shared connections)
-- [Community 100](Community_100.md) (4 shared connections)
-- [Community 51](Community_51.md) (4 shared connections)
-- [Community 46](Community_46.md) (3 shared connections)
 - [Community 66](Community_66.md) (2 shared connections)
+- [Community 391](Community_391.md) (2 shared connections)
 - [Community 133](Community_133.md) (2 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `docs/PERFORMANCE.md`
 - `extern/moira/Moira/Moira.cpp`
 - `extern/moira/Moira/Moira.h`
 - `src/core/Cpu68k.cpp`
 - `src/core/Crossbar.hpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
 - EXTRACTED: 270 (77%)
-- INFERRED: 79 (23%)
+- INFERRED: 80 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,51 +1,49 @@
 # Community 168
 
-> 25 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Rig** (26 connections) — `tests/stx_written_track_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_written_track_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_written_track_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_written_track_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_written_track_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_written_track_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_written_track_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_written_track_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_written_track_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_written_track_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_written_track_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_written_track_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_written_track_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **live** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **psg** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **sched** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **App::modemApply()** (13 connections) — `src/gui/App.cpp`
+- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
+- **makeMfpModemPort()** (6 connections) — `src/net/HayesModem.cpp`
+- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setRs232LineSink()** (5 connections) — `src/core/Machine.hpp`
+- **.setPortALineSink()** (4 connections) — `src/core/YM2149.hpp`
+- **Mfp** (3 connections)
+- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
+- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
+- **function** (2 connections)
+- **unique_ptr** (2 connections)
+- **lines_** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 81](Community_81.md) (5 shared connections)
-- [Community 176](Community_176.md) (5 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 200](Community_200.md) (5 shared connections)
+- [Community 354](Community_354.md) (2 shared connections)
+- [Community 93](Community_93.md) (2 shared connections)
+- [Community 101](Community_101.md) (2 shared connections)
+- [Community 176](Community_176.md) (2 shared connections)
+- [Community 262](Community_262.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 56](Community_56.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_written_track_logic.cpp`
+- `src/core/Machine.hpp`
+- `src/core/YM2149.hpp`
+- `src/gui/App.cpp`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (76%)
-- INFERRED: 11 (24%)
+- EXTRACTED: 25 (58%)
+- INFERRED: 18 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

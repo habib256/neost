@@ -1,28 +1,34 @@
 # Community 487
 
-> 6 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **GlueProbe** (7 connections) — `src/core/Shifter.hpp`
-- **bytes** (1 connections) — `src/core/Shifter.hpp`
-- **end** (1 connections) — `src/core/Shifter.hpp`
-- **lineStart** (1 connections) — `src/core/Shifter.hpp`
-- **mask** (1 connections) — `src/core/Shifter.hpp`
-- **start** (1 connections) — `src/core/Shifter.hpp`
+- **HeldKeys** (8 connections) — `src/gui/StKeys.hpp`
+- **DesktopKeyboard** (6 connections) — `src/gui/StKeys.hpp`
+- **.event()** (5 connections) — `src/gui/StKeys.hpp`
+- **.onScreen()** (2 connections) — `src/gui/StKeys.hpp`
+- **.physical()** (2 connections) — `src/gui/StKeys.hpp`
+- **.press()** (2 connections) — `src/gui/StKeys.hpp`
+- **.held()** (1 connections) — `src/gui/StKeys.hpp`
+- **.release()** (1 connections) — `src/gui/StKeys.hpp`
+- **KeyCount** (1 connections)
+- **held_** (1 connections) — `src/gui/StKeys.hpp`
 
 ## Relationships
 
-- [Community 138](Community_138.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
+- [Community 397](Community_397.md) (2 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 330](Community_330.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `src/gui/StKeys.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 17 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

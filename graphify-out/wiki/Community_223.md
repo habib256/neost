@@ -1,32 +1,45 @@
 # Community 223
 
-> 9 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **QuartzInfo** (7 connections) — `src/core/Pacing.hpp`
-- **quartzInfo()** (4 connections) — `src/core/Pacing.hpp`
-- **parseQuartz()** (3 connections) — `src/core/Pacing.hpp`
-- **setQuartzGlobal()** (3 connections) — `src/core/Pacing.hpp`
-- **busHz** (1 connections) — `src/core/Pacing.hpp`
-- **cpuHz** (1 connections) — `src/core/Pacing.hpp`
-- **label** (1 connections) — `src/core/Pacing.hpp`
-- **mclkHz** (1 connections) — `src/core/Pacing.hpp`
-- **name** (1 connections) — `src/core/Pacing.hpp`
+- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.prepare()** (4 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.data()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.ack()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.advance()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.start()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.irq()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.address()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **fdc** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **live** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **mfp** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **psg** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **sched** (1 connections) — `tests/acsi_write_destination_logic.cpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (4 shared connections)
-- [Community 100](Community_100.md) (2 shared connections)
+- [Community 81](Community_81.md) (5 shared connections)
+- [Community 176](Community_176.md) (3 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Pacing.hpp`
+- `tests/acsi_write_destination_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

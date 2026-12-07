@@ -1,69 +1,73 @@
 # Community 19
 
-> 62 nodes
+> 65 nodes
 
 ## Key Concepts
 
-- **.mmuTranslate()** (26 connections) — `src/core/Bus.hpp`
-- **.normalizeAddress()** (24 connections) — `src/core/Bus.hpp`
-- **.read8Slow()** (20 connections) — `src/core/Bus.hpp`
-- **.busFault()** (17 connections) — `src/core/Bus.hpp`
-- **.wide32()** (17 connections) — `src/core/Bus.hpp`
-- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.dmaWrite8()** (15 connections) — `src/core/Bus.hpp`
-- **.peek8()** (15 connections) — `src/core/Bus.hpp`
-- **.dmaRead8()** (14 connections) — `src/core/Bus.hpp`
-- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
-- **.write8Slow()** (13 connections) — `src/core/Bus.hpp`
-- **.hostRamPtr()** (12 connections) — `src/core/Bus.hpp`
-- **.peekMapped8()** (12 connections) — `src/core/Bus.hpp`
-- **.busFaultN()** (12 connections) — `src/core/Bus.hpp`
-- **.stRamWindowEnd()** (12 connections) — `src/core/Bus.hpp`
-- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
-- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
-- **.busFaultNSlow()** (10 connections) — `src/core/Bus.hpp`
-- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
-- **drawBitmapExplorer()** (10 connections) — `src/gui/DebugWindows.cpp`
-- **.heatNoteHostRange()** (9 connections) — `src/core/Bus.hpp`
-- **.protectedBusCycle()** (9 connections) — `src/core/Bus.hpp`
-- **.cartPortSelect()** (9 connections) — `src/core/Bus.hpp`
-- **.ramCycleMask()** (9 connections) — `src/core/Bus.hpp`
-- **DmaSound::fifoRefill()** (9 connections) — `src/core/DmaSound.cpp`
-- *... and 37 more nodes in this community*
+- **Machine.cpp** (104 connections) — `src/core/Machine.cpp`
+- **.loadStateBody_()** (22 connections) — `src/core/Machine.hpp`
+- **.loadStateWithMedia()** (19 connections) — `src/core/Machine.hpp`
+- **.saveState()** (17 connections) — `src/core/Machine.hpp`
+- **.loadState()** (16 connections) — `src/core/Machine.hpp`
+- **.saveStateWithMedia()** (16 connections) — `src/core/Machine.hpp`
+- **size_t** (16 connections)
+- **.adjustMachineForTos()** (13 connections) — `src/core/Machine.hpp`
+- **Quartz** (11 connections) — `src/core/Pacing.hpp`
+- **stateCrc32()** (11 connections) — `src/core/Machine.cpp`
+- **Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)** (11 connections) — `docs/IMPLEMENTED.md`
+- **.resolveQuartz()** (10 connections) — `src/core/Machine.hpp`
+- **.desktopMouseMove()** (9 connections) — `src/core/Machine.hpp`
+- **.setClocks()** (9 connections) — `src/core/Machine.hpp`
+- **.stateHeaderOk()** (9 connections) — `src/core/Machine.hpp`
+- **.switchTos()** (9 connections) — `src/core/Machine.hpp`
+- **string** (9 connections)
+- **2026-11-24 — Frontière libretro : ce qu'un cinquième frontend exige du cœur** (9 connections) — `CHANGELOG.md`
+- **.adjustMachineForTosVersion()** (8 connections) — `src/core/Machine.hpp`
+- **.desktopMouse_()** (8 connections) — `src/core/Machine.hpp`
+- **.loadStateFile()** (8 connections) — `src/core/Machine.hpp`
+- **.finishTosSwitch_()** (7 connections) — `src/core/Machine.hpp`
+- **.readStateFile()** (7 connections) — `src/core/Machine.hpp`
+- **.setPrinterFile()** (7 connections) — `src/core/Machine.hpp`
+- **.setTtRingIndicator()** (7 connections) — `src/core/Machine.hpp`
+- *... and 40 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (47 shared connections)
-- [Community 359](Community_359.md) (26 shared connections)
-- [Community 304](Community_304.md) (22 shared connections)
-- [Community 100](Community_100.md) (15 shared connections)
-- [Community 27](Community_27.md) (7 shared connections)
-- [Community 230](Community_230.md) (7 shared connections)
-- [Community 13](Community_13.md) (7 shared connections)
-- [Community 478](Community_478.md) (6 shared connections)
-- [Community 130](Community_130.md) (6 shared connections)
-- [Community 548](Community_548.md) (5 shared connections)
-- [Community 138](Community_138.md) (5 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
+- [Community 10](Community_10.md) (39 shared connections)
+- [Community 38](Community_38.md) (19 shared connections)
+- [Community 100](Community_100.md) (17 shared connections)
+- [Community 292](Community_292.md) (14 shared connections)
+- [Community 41](Community_41.md) (13 shared connections)
+- [Community 359](Community_359.md) (10 shared connections)
+- [Community 82](Community_82.md) (10 shared connections)
+- [Community 101](Community_101.md) (8 shared connections)
+- [Community 214](Community_214.md) (8 shared connections)
+- [Community 116](Community_116.md) (7 shared connections)
+- [Community 99](Community_99.md) (7 shared connections)
+- [Community 137](Community_137.md) (7 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HYPOTHESES_ST.md`
-- `docs/MAME_DIVERGENCES.md`
-- `docs/PERFORMANCE.md`
-- `src/core/Bus.cpp`
+- `docs/IMPLEMENTED.md`
+- `docs/TT_BRINGUP.md`
 - `src/core/Bus.hpp`
-- `src/core/DmaSound.cpp`
-- `src/core/DmaSound.hpp`
-- `src/gui/DebugWindows.cpp`
-- `src/io/Fdc.cpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Pacing.hpp`
+- `src/core/Shifter.hpp`
+- `src/io/FalconIde.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ikbd.hpp`
+- `src/util/Log.cpp`
+- `src/util/Log.hpp`
+- `tests/shared_probe.cpp`
+- `tests/shared_probe_run.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 137 (37%)
-- INFERRED: 238 (63%)
+- EXTRACTED: 244 (60%)
+- INFERRED: 164 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

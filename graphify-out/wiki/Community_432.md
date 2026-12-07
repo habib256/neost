@@ -1,40 +1,37 @@
 # Community 432
 
-> 15 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Rig** (16 connections) — `tests/ikbd_keycode_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_keycode_logic.cpp`
-- **.count()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **.first()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **initializer_list** (1 connections)
-- **pair** (1 connections)
-- **vector** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **got** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **ikbd** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **Crc32.cpp** (12 connections) — `src/util/Crc32.cpp`
+- **crc32()** (7 connections) — `src/util/Crc32.cpp`
+- **crc32Sliced()** (5 connections) — `src/util/Crc32.cpp`
+- **size_t** (5 connections)
+- **crc32Bytewise()** (4 connections) — `src/util/Crc32.cpp`
+- **tables()** (4 connections) — `src/util/Crc32.cpp`
+- **xPow8n()** (4 connections) — `src/util/Crc32.cpp`
+- **Tables** (3 connections) — `src/util/Crc32.cpp`
+- **hwRun()** (3 connections) — `src/util/Crc32.cpp`
+- **multModP()** (3 connections) — `src/util/Crc32.cpp`
+- **crc32Hardware()** (1 connections) — `src/util/Crc32.cpp`
+- **t** (1 connections) — `src/util/Crc32.cpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 229](Community_229.md) (1 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_keycode_logic.cpp`
+- `src/util/Crc32.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 27 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

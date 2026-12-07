@@ -1,29 +1,47 @@
 # Community 542
 
-> 4 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
-- **HeatMap** (2 connections)
-- **Machine** (1 connections)
-- **Options** (1 connections)
+- **FalconCpu** (11 connections) — `src/core/MachineType.hpp`
+- **.setFalconCpu()** (9 connections) — `src/core/Machine.hpp`
+- **.setFalconCpu()** (5 connections) — `src/core/Cpu68k.hpp`
+- **falconCpuIs040()** (5 connections) — `src/core/MachineType.hpp`
+- **falconCpuName()** (4 connections) — `src/core/MachineType.hpp`
+- **.setFalcon040()** (3 connections) — `src/core/Bus.hpp`
+- **Cpu68k::falconCpu()** (3 connections) — `src/core/Cpu68k.cpp`
+- **Mc68030** (1 connections) — `src/core/MachineType.hpp`
+- **Mc68040** (1 connections) — `src/core/MachineType.hpp`
+- **Mc68LC040** (1 connections) — `src/core/MachineType.hpp`
 
 ## Relationships
 
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 221](Community_221.md) (1 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 100](Community_100.md) (3 shared connections)
+- [Community 397](Community_397.md) (3 shared connections)
+- [Community 99](Community_99.md) (2 shared connections)
+- [Community 101](Community_101.md) (2 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 160](Community_160.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 636](Community_636.md) (1 shared connections)
 
 ## Source Files
 
-- `src/headless/HeatReport.hpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (71%)
-- INFERRED: 2 (29%)
+- EXTRACTED: 20 (62%)
+- INFERRED: 12 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,67 +1,65 @@
 # Community 151
 
-> 37 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **Machine::onVbl()** (13 connections) — `src/core/Machine.cpp`
-- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
-- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
-- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
-- **.write8()** (10 connections) — `src/io/Rtc.hpp`
-- **.setSecondCycles()** (10 connections) — `src/io/Rtc.hpp`
-- **.setClock()** (9 connections) — `src/io/Rtc.hpp`
-- **.read8()** (7 connections) — `src/io/Rtc.hpp`
-- **Machine::beginFrame_()** (7 connections) — `src/core/Machine.cpp`
-- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
-- **rtc_elapsed_differential_logic.cpp** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
-- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
-- **.RtcPhaseRig()** (4 connections) — `tests/rtc_long_phase_logic.cpp`
-- **rtc_bank_logic.cpp** (4 connections) — `tests/rtc_bank_logic.cpp`
-- **rtc_timer_logic.cpp** (4 connections) — `tests/rtc_timer_logic.cpp`
-- **.rdRtc()** (3 connections) — `src/core/Bus.hpp`
-- **.wrRtc()** (3 connections) — `src/core/Bus.hpp`
-- **.rtcSecondCycles_()** (3 connections) — `src/core/Machine.hpp`
-- **.tickOneSecond()** (3 connections) — `src/io/Rtc.hpp`
-- **address()** (3 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_bank_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- *... and 12 more nodes in this community*
+- **Refermés** (12 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.writeShifterRes()** (8 connections) — `src/core/Shifter.hpp`
+- **2. Vidéo (GLUE, MMU, Shifter) — `Shifter.cpp`, `VideoGlue.cpp`, `VideoCounter.cpp` ↔ `video.c`, `spec512.c`** (8 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.updateGlueRes()** (7 connections) — `src/core/Shifter.hpp`
+- **VideoGlue::replayGlue()** (7 connections) — `src/core/VideoGlue.cpp`
+- **.recordSyncWrite()** (6 connections) — `src/core/Shifter.hpp`
+- **.updateGlueState()** (6 connections) — `src/core/Shifter.hpp`
+- **VideoGlue::liveGlueCatchUp()** (6 connections) — `src/core/VideoGlue.cpp`
+- **P3 — Comportement / protocole (IRQ, registres, resets)** (5 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Cycle 5 (2026-08-12) — LE FIX : datation par parité d'`into` ; la démo VIT** (5 connections) — `docs/CLOSURE_CHANTIER.md`
+- **2. Vidéo / Shifter / Glue (video.c, spec512.c, conv_st.c)** (5 connections) — `docs/HATARI_MAPPING.md`
+- **.finishFrame()** (4 connections) — `src/core/Shifter.hpp`
+- **.timerBPosForLine()** (4 connections) — `src/core/Shifter.hpp`
+- **.startHBL()** (4 connections) — `src/core/Shifter.hpp`
+- **glueLineLenFor()** (4 connections) — `src/core/VideoGlue.cpp`
+- **Écarts voulus — ne pas réaligner** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.lineStoppedOver()** (3 connections) — `src/core/Shifter.hpp`
+- **.renderGlueFrame()** (3 connections) — `src/core/Shifter.hpp`
+- **.writeVideoCounterByte()** (3 connections) — `src/core/Shifter.hpp`
+- **Closure (Sync) boote : datation des écritures freq/res par parité d'accès (2026-08-12)** (3 connections) — `CHANGELOG.md`
+- **Cycle 8 (2026-12-05) — STE, Mega STE et WS2 : la ligne stabilisée en haute résolution seule** (3 connections) — `docs/CLOSURE_CHANTIER.md`
+- **.finishFrame()** (2 connections) — `src/core/Shifter.hpp`
+- **.renderGlueFrame()** (2 connections) — `src/core/Shifter.hpp`
+- **.restartVideoCounter()** (2 connections) — `src/core/Shifter.hpp`
+- **lineGeom** (2 connections) — `src/core/Shifter.hpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 52](Community_52.md) (20 shared connections)
-- [Community 415](Community_415.md) (15 shared connections)
-- [Community 359](Community_359.md) (12 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 433](Community_433.md) (4 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 176](Community_176.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 88](Community_88.md) (2 shared connections)
-- [Community 161](Community_161.md) (2 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 161](Community_161.md) (11 shared connections)
+- [Community 5](Community_5.md) (10 shared connections)
+- [Community 396](Community_396.md) (7 shared connections)
+- [Community 62](Community_62.md) (4 shared connections)
+- [Community 138](Community_138.md) (3 shared connections)
+- [Community 39](Community_39.md) (3 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 154](Community_154.md) (2 shared connections)
+- [Community 402](Community_402.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
+- [Community 461](Community_461.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/io/Rtc.hpp`
-- `tests/rtc_bank_logic.cpp`
-- `tests/rtc_elapsed_differential_logic.cpp`
-- `tests/rtc_long_phase_logic.cpp`
-- `tests/rtc_timer_logic.cpp`
-- `tests/rtc_write_only_logic.cpp`
+- `CHANGELOG.md`
+- `docs/CLOSURE_CHANTIER.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HATARI_MAPPING.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Shifter.hpp`
+- `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 71 (55%)
-- INFERRED: 58 (45%)
+- EXTRACTED: 38 (43%)
+- INFERRED: 51 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

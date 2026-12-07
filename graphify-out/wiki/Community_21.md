@@ -1,14 +1,10 @@
 # Community 21
 
-> 116 nodes
+> 105 nodes
 
 ## Key Concepts
 
 - **Config** (126 connections) — `src/gui/AppConfig.hpp`
-- **MidiInDev** (9 connections) — `src/gui/AppConfig.hpp`
-- **MidiOutDev** (6 connections) — `src/gui/AppConfig.hpp`
-- **string** (4 connections)
-- **vector** (2 connections)
 - **time_t** (1 connections)
 - **acsi** (1 connections) — `src/gui/AppConfig.hpp`
 - **audioLatencyMs** (1 connections) — `src/gui/AppConfig.hpp`
@@ -29,21 +25,24 @@
 - **ethernec** (1 connections) — `src/gui/AppConfig.hpp`
 - **falconCpu** (1 connections) — `src/gui/AppConfig.hpp`
 - **falconCpuMhz** (1 connections) — `src/gui/AppConfig.hpp`
-- *... and 91 more nodes in this community*
+- **falconMonitor** (1 connections) — `src/gui/AppConfig.hpp`
+- **falconNvram** (1 connections) — `src/gui/AppConfig.hpp`
+- **falconOutput** (1 connections) — `src/gui/AppConfig.hpp`
+- **fastfdc** (1 connections) — `src/gui/AppConfig.hpp`
+- *... and 80 more nodes in this community*
 
 ## Relationships
 
-- [Community 137](Community_137.md) (8 shared connections)
-- [Community 11](Community_11.md) (3 shared connections)
-- [Community 100](Community_100.md) (2 shared connections)
-- [Community 248](Community_248.md) (2 shared connections)
+- [Community 636](Community_636.md) (9 shared connections)
+- [Community 275](Community_275.md) (4 shared connections)
+- [Community 174](Community_174.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)
-- [Community 43](Community_43.md) (1 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
+- [Community 11](Community_11.md) (1 shared connections)
 - [Community 93](Community_93.md) (1 shared connections)
 - [Community 214](Community_214.md) (1 shared connections)
 - [Community 397](Community_397.md) (1 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 138 (99%)
-- INFERRED: 2 (1%)
+- EXTRACTED: 124 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

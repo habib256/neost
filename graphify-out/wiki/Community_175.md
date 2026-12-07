@@ -1,42 +1,27 @@
 # Community 175
 
-> 16 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **ArchiveDisks.cpp** (22 connections) — `src/util/ArchiveDisks.cpp`
-- **unpackFloppies()** (17 connections) — `src/util/ArchiveDisks.cpp`
-- **string** (8 connections)
-- **cacheGroup()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **extOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **lowerOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **unpackedFloppies()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **cachedUnpackDir()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **isMacMetadata()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **readAll()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **writeIfAbsent()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **vector** (4 connections)
-- **isArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
-- **isFloppyArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
-- **path** (3 connections)
-- **uintmax_t** (1 connections)
+- **HardDiskSlots** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **acsi** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ide** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **scsi** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 397](Community_397.md) (6 shared connections)
-- [Community 376](Community_376.md) (5 shared connections)
-- [Community 359](Community_359.md) (5 shared connections)
-- [Community 54](Community_54.md) (4 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
+- [Community 150](Community_150.md) (2 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/ArchiveDisks.cpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (83%)
-- INFERRED: 10 (17%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

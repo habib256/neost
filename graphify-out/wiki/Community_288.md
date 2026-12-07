@@ -1,49 +1,42 @@
 # Community 288
 
-> 18 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **run()** (21 connections) — `src/headless/Server.cpp`
-- **Slot** (8 connections) — `src/headless/Server.cpp`
-- **arity()** (5 connections) — `src/headless/Server.cpp`
-- **string** (5 connections)
-- **words()** (4 connections) — `src/headless/Server.cpp`
-- **applyJoy()** (3 connections) — `src/headless/Server.cpp`
-- **parseLong()** (3 connections) — `src/headless/Server.cpp`
-- **reply()** (3 connections) — `src/headless/Server.cpp`
-- **splitFirst()** (3 connections) — `src/headless/Server.cpp`
-- **.driveEnabled()** (2 connections) — `src/io/Fdc.hpp`
-- **Options** (2 connections)
-- **Machine** (2 connections)
-- **data** (2 connections) — `src/headless/Server.cpp`
-- **frame** (1 connections) — `src/headless/Server.cpp`
-- **joy0** (1 connections) — `src/headless/Server.cpp`
-- **joy1** (1 connections) — `src/headless/Server.cpp`
-- **joyKnown** (1 connections) — `src/headless/Server.cpp`
-- **used** (1 connections) — `src/headless/Server.cpp`
+- **TtRtc::onEvent()** (11 connections) — `src/io/TtRtc.cpp`
+- **.schedule()** (10 connections) — `src/io/TtRtc.hpp`
+- **TtRtc::read()** (10 connections) — `src/io/TtRtc.cpp`
+- **.ticksAt()** (6 connections) — `src/io/TtRtc.hpp`
+- **.write()** (6 connections) — `src/io/TtRtc.hpp`
+- **.updateEnabled()** (6 connections) — `src/io/TtRtc.hpp`
+- **.calendarByte()** (5 connections) — `src/io/TtRtc.hpp`
+- **.updating()** (5 connections) — `src/io/TtRtc.hpp`
+- **TtRtc::powerOn()** (5 connections) — `src/io/TtRtc.cpp`
+- **.updateIrq()** (4 connections) — `src/io/TtRtc.hpp`
+- **.now()** (3 connections) — `src/io/TtRtc.hpp`
+- **.advanceCalendar()** (2 connections) — `src/io/TtRtc.hpp`
+- **.periodicTicks()** (2 connections) — `src/io/TtRtc.hpp`
+- **.dividerRunning()** (2 connections) — `src/io/TtRtc.hpp`
+- **DateTime** (1 connections)
 
 ## Relationships
 
-- [Community 111](Community_111.md) (8 shared connections)
-- [Community 54](Community_54.md) (4 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 369](Community_369.md) (2 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
-- [Community 60](Community_60.md) (1 shared connections)
+- [Community 124](Community_124.md) (14 shared connections)
+- [Community 428](Community_428.md) (10 shared connections)
+- [Community 41](Community_41.md) (3 shared connections)
+- [Community 52](Community_52.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `src/headless/Server.cpp`
-- `src/io/Fdc.hpp`
+- `src/io/TtRtc.cpp`
+- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (76%)
-- INFERRED: 11 (24%)
+- EXTRACTED: 41 (76%)
+- INFERRED: 13 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

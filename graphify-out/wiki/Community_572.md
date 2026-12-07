@@ -4,30 +4,34 @@
 
 ## Key Concepts
 
-- **cpu_stop_irq_logic.cpp** (10 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **Result** (5 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **runProbe()** (4 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **probeRom()** (3 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **testCpuStopIrq()** (3 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **array** (1 connections)
-- **vector** (1 connections)
-- **data** (1 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **halted** (1 connections) — `tests/cpu_stop_irq_logic.cpp`
+- **.armFrameEnd()** (6 connections) — `src/core/DmaSound.hpp`
+- **.updateDac()** (6 connections) — `src/core/DmaSound.hpp`
+- **DmaSound::resbReset()** (6 connections) — `src/core/DmaSound.cpp`
+- **.fifoRefill()** (5 connections) — `src/core/DmaSound.hpp`
+- **.recordEvent()** (5 connections) — `src/core/DmaSound.hpp`
+- **DmaSound::liveCounter()** (5 connections) — `src/core/DmaSound.cpp`
+- **DmaSound::onHbl()** (5 connections) — `src/core/DmaSound.cpp`
+- **DmaSound::fifoPull()** (3 connections) — `src/core/DmaSound.cpp`
+- **fetchWindowOpen** (2 connections) — `src/core/DmaSound.hpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (5 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 13](Community_13.md) (9 shared connections)
+- [Community 159](Community_159.md) (5 shared connections)
+- [Community 41](Community_41.md) (4 shared connections)
+- [Community 243](Community_243.md) (3 shared connections)
+- [Community 455](Community_455.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/cpu_stop_irq_logic.cpp`
+- `src/core/DmaSound.cpp`
+- `src/core/DmaSound.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 28 (85%)
+- INFERRED: 5 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

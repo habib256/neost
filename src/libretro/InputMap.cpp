@@ -74,6 +74,8 @@ const ActionDef kActions[] = {
     {"right", "Joystick right", "Manche à droite", Act::Right, 0},
     {"mouse_l", "Mouse left button", "Bouton gauche de la souris", Act::MouseL, 0},
     {"mouse_r", "Mouse right button", "Bouton droit de la souris", Act::MouseR, 0},
+    {"mouse_slow", "Mouse precision (hold)", "Souris de précision (tenir)", Act::MouseSlow, 0},
+    {"mouse_fast", "Mouse fast (hold)", "Souris rapide (tenir)", Act::MouseFast, 0},
     {"osk", "Virtual keyboard", "Clavier virtuel", Act::Osk, 0},
     {"osk_one_shot", "Virtual keyboard (one key)", "Clavier virtuel (une touche)", Act::OskOneShot, 0},
     {"help", "Help screen", "Écran d'aide", Act::Help, 0},
@@ -164,12 +166,37 @@ Bind bindOf(Act act, uint32_t arg = 0) { return Bind{act, arg}; }
 Bind keyBind(uint8_t sc) { return Bind{Act::Key, sc}; }
 
 // --- Configuration (options, profil, périphériques) ---------------------------------
+enum class Route : uint8_t { Auto, None, Joystick, Mouse, Cursor, Wasd, Keypad, Paddle };
+enum DirectionSource { Dpad, LeftStick, RightStick, DirectionSourceCount };
+constexpr const char* kDirectionNames[] = {"dpad", "left_stick", "right_stick"};
+struct RouteDef { Route route; const char* value; const char* en; const char* fr; };
+constexpr RouteDef kRoutes[] = {
+    {Route::Auto, "auto", "Automatic", "Automatique"},
+    {Route::None, "none", "Disabled", "Désactivé"},
+    {Route::Joystick, "joystick", "Joystick", "Joystick"},
+    {Route::Mouse, "mouse", "Mouse", "Souris"},
+    {Route::Cursor, "cursor", "Cursor keys", "Touches fléchées"},
+    {Route::Wasd, "wasd", "WASD", "Positions WASD"},
+    {Route::Keypad, "keypad", "Numeric keypad", "Pavé numérique"},
+};
+// Ordre du masque stjoy : haut, bas, gauche, droite.
+constexpr uint8_t kDirectionKeys[] = {0x48, 0x50, 0x4B, 0x4D, 0x11, 0x1F, 0x1E, 0x20, 0x68, 0x6E, 0x6A, 0x6C};
+
+const RouteDef* findRoute(const std::string& value) {
+    for (const auto& route : kRoutes)
+        if (value == route.value) return &route;
+    return nullptr;
+}
+
 struct Options {
     Bind binds[kBindPorts][kBindButtons];     // Auto = non réglé
+    Route routes[kPorts][DirectionSourceCount]{};
     enum class Ports { Auto, Normal, Swapped } ports = Ports::Auto;
     int autofirePeriod = 4;                   // trames par cycle (appuyé puis relâché)
     bool leftStick = true;
     double deadzone = 0.15;
+    double mouseDeadzone = 0.15;
+    bool mouseRadial = false;
     int accel = 2;                            // exposant de la courbe stick → souris
     bool profiles = true;
     bool mouseStick = true;
@@ -184,6 +211,7 @@ struct Profile {
     Dev device[kPorts] = {Dev::None, Dev::None, Dev::None, Dev::None};
     bool hasDevice[kPorts] = {false, false, false, false};
     Bind binds[kBindPorts][kBindButtons];
+    Route routes[kPorts][DirectionSourceCount]{};
     std::string labels[kBindPorts][kBindButtons];
 };
 std::vector<Profile> g_profiles;
@@ -206,6 +234,7 @@ struct Runtime {
     uint32_t prev[kPorts] = {0, 0, 0, 0};     // boutons de la trame précédente
     uint32_t autofire[kPorts] = {0, 0, 0, 0}; // trames depuis l'appui du tir automatique
     uint32_t raw0 = 0;                        // manette brute du joueur 1 (bascules, oskBindings)
+    uint16_t directionKeys = 0;               // scancodes de kDirectionKeys tenus à la trame précédente
 };
 Runtime g_rt;
 bool g_lastPortsResolved = false;            // dernière valeur posée par option/profil
@@ -334,16 +363,22 @@ void parseProfiles(const std::string& text, const char* origin, std::vector<Prof
             const Dev d = devFromName(val, ok);
             if (ok && validOn(port, d)) { cur->device[port] = d; cur->hasDevice[port] = true; }
             else std::fprintf(stderr, "[NeoST] %s:%d: device %s not available on player %u\n", origin, n, val.c_str(), port + 1);
-        } else if (key.size() > 3 && key[0] == 'p' && (key[1] == '1' || key[1] == '2') && key[2] == '.') {
+        } else if (key.size() > 3 && key[0] == 'p' && key[1] >= '1' && key[1] <= '4' && key[2] == '.') {
             const unsigned port = unsigned(key[1] - '1');
             const std::string bname = key.substr(3);
+            const auto* source = std::find(std::begin(kDirectionNames), std::end(kDirectionNames), bname);
+            if (source != std::end(kDirectionNames)) {
+                if (const auto* route = findRoute(val)) cur->routes[port][source - kDirectionNames] = route->route;
+                else std::fprintf(stderr, "[NeoST] %s:%d: unknown direction mapping %s\n", origin, n, val.c_str());
+                continue;
+            }
             unsigned btn = kBindButtons;
             for (unsigned i = 0; i < kBindButtons; ++i)
                 if (bname == kButtons[i].key) btn = i;
             const auto sp = val.find_first_of(" \t");
             const std::string act = val.substr(0, sp);
             const ActionDef* a = findAction(act);
-            if (btn == kBindButtons || !a) {
+            if (port >= kBindPorts || btn == kBindButtons || !a) {
                 std::fprintf(stderr, "[NeoST] %s:%d: unknown binding %s = %s\n", origin, n, key.c_str(), act.c_str());
                 continue;
             }
@@ -411,13 +446,55 @@ uint8_t dpadBits(uint32_t b) {
     return j;
 }
 
-// Stick → déplacement de souris : zone morte, puis courbe |a|^accel, au plus 8 px par trame.
-double stickToMouse(int v) {
-    const double a = double(v) / 32768.0;
-    const double dead = g_opt.deadzone;
-    if (std::fabs(a) < dead) return 0.0;
-    const double s = std::min(1.0, (std::fabs(a) - dead) / (1.0 - dead));
-    return (a < 0 ? -1.0 : 1.0) * std::pow(s, double(g_opt.accel)) * 8.0;
+Route directionRoute(unsigned port, DirectionSource source, Dev device) {
+    Route route = g_opt.routes[port][source];
+    if (route != Route::Auto) return route;
+    if (const auto* profile = activeProfile()) route = profile->routes[port][source];
+    if (route != Route::Auto) return route;
+    if (source == Dpad) return device == Dev::Mouse ? Route::Mouse : Route::Joystick;
+    if (source == RightStick) return port == 0 && g_opt.mouseStick ? Route::Mouse : Route::None;
+    if (device == Dev::Mouse) return Route::Mouse;
+    if (device == Dev::Paddles) return Route::Paddle;
+    return g_opt.leftStick ? Route::Joystick : Route::None;
+}
+
+const char* directionLabel(Route route, Dev device) {
+    if (route == Route::Paddle) return "Paddle";
+    if (route == Route::Joystick) {
+        if (device == Dev::Jagpad) return "Jagpad";
+        if (device == Dev::Paddles) return "Paddles";
+        if (device == Dev::Parallel) return "Adapter joystick";
+    }
+    for (const auto& def : kRoutes)
+        if (route == def.route) return def.en;
+    return "";
+}
+
+void addDirectionKeys(uint16_t held, std::array<bool, 128>& keys) {
+    for (unsigned i = 0; i < std::size(kDirectionKeys); ++i)
+        if (held & (1u << i)) keys[kDirectionKeys[i]] = true;
+}
+
+double mouseStickSpeed(double magnitude) {
+    const double dead = g_opt.mouseDeadzone;
+    if (magnitude <= dead) return 0.0;
+    const double s = std::min(1.0, (magnitude - dead) / (1.0 - dead));
+    return std::pow(s, double(g_opt.accel)) * 8.0;
+}
+
+void addMouseStick(double& dx, double& dy, int x, int y) {
+    const double nx = double(x) / 32768.0, ny = double(y) / 32768.0;
+    if (g_opt.mouseRadial) {
+        const double magnitude = std::hypot(nx, ny);
+        if (magnitude != 0.0) {
+            const double scale = mouseStickSpeed(magnitude) / magnitude;
+            dx += nx * scale;
+            dy += ny * scale;
+        }
+    } else {
+        dx += std::copysign(mouseStickSpeed(std::fabs(nx)), nx);
+        dy += std::copysign(mouseStickSpeed(std::fabs(ny)), ny);
+    }
 }
 
 bool padDevice(Dev d) {
@@ -481,6 +558,20 @@ void appendOptions(std::vector<retro_core_option_v2_definition>& defs, bool fr) 
             def(key, desc, fr ? kButtons[i].fr : kButtons[i].en, info, p == 0 ? "pad1" : "pad2", values, "auto");
         }
     }
+    std::vector<retro_core_option_value> routeValues;
+    for (const auto& route : kRoutes) routeValues.push_back({route.value, fr ? route.fr : route.en});
+    const char* directionLabels[] = {T("D-pad", "Croix"), T("Left stick", "Stick gauche"),
+                                    T("Right stick", "Stick droit")};
+    for (unsigned p = 0; p < kPorts; ++p) {
+        const auto player = std::to_string(p + 1);
+        for (unsigned source = 0; source < DirectionSourceCount; ++source) {
+            const char* key = keep("neost_p" + player + "_" + kDirectionNames[source]);
+            const char* desc = keep(T("Player ", "Joueur ") + player + " — " + directionLabels[source]);
+            def(key, desc, nullptr, T("Automatic uses the game profile or the controller's default.",
+                                        "Automatique utilise le profil du jeu ou le réglage par défaut de la manette."),
+                "directions", routeValues, "auto");
+        }
+    }
     const char* on = T("Enabled", "Activé");
     const char* off = T("Disabled", "Désactivé");
     def("neost_ports", T("Joystick ports", "Ports joystick"), nullptr,
@@ -506,10 +597,25 @@ void appendOptions(std::vector<retro_core_option_v2_definition>& defs, bool fr) 
           "Le stick analogique gauche donne les directions du joystick, au-delà de la zone morte."),
         "input", {{"enabled", on}, {"disabled", off}}, "enabled");
     def("neost_deadzone", T("Analog dead zone", "Zone morte des sticks"), nullptr,
-        T("How far a stick must lean before it moves the joystick or the mouse.",
-          "Inclinaison d'un stick avant qu'il ne déplace le joystick ou la souris."),
+        T("How far a stick must lean before it moves the joystick. Also used for the mouse when its dead zone is linked.",
+          "Inclinaison d'un stick avant qu'il ne déplace le joystick. Sert aussi à la souris quand sa zone morte est liée."),
         "input", {{"5", "5 %"}, {"10", "10 %"}, {"15", "15 %"}, {"20", "20 %"}, {"25", "25 %"}, {"30", "30 %"},
                   {"40", "40 %"}, {"50", "50 %"}}, "15");
+    def("neost_mouse_deadzone", T("Mouse stick dead zone", "Zone morte du stick souris"), nullptr,
+        T("Ignore stick drift without changing the Atari joystick's threshold.",
+          "Ignore la dérive du stick souris sans changer le seuil du joystick Atari."),
+        "input", {{"linked", T("Follow analog dead zone", "Suivre la zone morte des sticks")},
+                  {"0", "0 %"}, {"1", "1 %"}, {"2", "2 %"}, {"3", "3 %"}, {"4", "4 %"},
+                  {"5", "5 %"}, {"6", "6 %"}, {"7", "7 %"}, {"8", "8 %"}, {"9", "9 %"},
+                  {"10", "10 %"}, {"11", "11 %"}, {"12", "12 %"}, {"13", "13 %"}, {"14", "14 %"},
+                  {"15", "15 %"}, {"20", "20 %"}, {"25", "25 %"}, {"30", "30 %"},
+                  {"35", "35 %"}, {"40", "40 %"}, {"45", "45 %"}, {"50", "50 %"}}, "linked");
+    def("neost_mouse_stick_shape", T("Mouse stick response", "Réponse du stick souris"), nullptr,
+        T("Per-axis keeps the classic response. Radial preserves the stick angle and gives diagonal "
+          "movement the same maximum speed as a single axis.",
+          "Par axe conserve la réponse classique. Radiale préserve l'angle du stick et donne aux "
+          "diagonales la même vitesse maximale qu'à un seul axe."),
+        "input", {{"axes", T("Per-axis", "Par axe")}, {"radial", T("Radial", "Radiale")}}, "axes");
     def("neost_mouse_accel", T("Stick mouse acceleration", "Accélération de la souris au stick"), nullptr,
         T("How the mouse speed grows with the stick: linear, soft (slow near the centre) or strong.",
           "Comment la vitesse de la souris croît avec le stick : linéaire, douce (lente près du centre) ou forte."),
@@ -524,6 +630,13 @@ void appendOptions(std::vector<retro_core_option_v2_definition>& defs, bool fr) 
 
 void readOptions(OptionGetter get, bool mouseStick) {
     g_opt.mouseStick = mouseStick;
+    for (unsigned p = 0; p < kPorts; ++p) {
+        const auto prefix = "neost_p" + std::to_string(p + 1) + "_";
+        for (unsigned source = 0; source < DirectionSourceCount; ++source) {
+            const auto* route = findRoute(get((prefix + kDirectionNames[source]).c_str(), "auto"));
+            g_opt.routes[p][source] = route ? route->route : Route::Auto;
+        }
+    }
     for (unsigned p = 0; p < kBindPorts; ++p)
         for (unsigned i = 0; i < kBindButtons; ++i) {
             const std::string key = "neost_p" + std::to_string(p + 1) + "_" + kButtons[i].key;
@@ -536,6 +649,10 @@ void readOptions(OptionGetter get, bool mouseStick) {
     g_opt.autofirePeriod = std::max(2, std::min(60, std::atoi(get("neost_autofire_rate", "4").c_str())));
     g_opt.leftStick = get("neost_left_stick", "enabled") != "disabled";
     g_opt.deadzone = std::max(0.0, std::min(0.9, std::atoi(get("neost_deadzone", "15").c_str()) / 100.0));
+    const std::string mouseDeadzone = get("neost_mouse_deadzone", "linked");
+    g_opt.mouseDeadzone = mouseDeadzone == "linked" ? g_opt.deadzone
+        : std::clamp(std::atoi(mouseDeadzone.c_str()), 0, 50) / 100.0;
+    g_opt.mouseRadial = get("neost_mouse_stick_shape", "axes") == "radial";
     g_opt.accel = std::max(1, std::min(3, std::atoi(get("neost_mouse_accel", "2").c_str())));
     g_opt.profiles = get("neost_input_profiles", "enabled") != "disabled";
     // L'option des ports (ou le profil) a changé : elle reprend la main sur l'échange à chaud.
@@ -679,6 +796,7 @@ bool portsSwapped() { return g_rt.swap; }
 
 Frame step(const PadState pads[kPorts]) {
     Frame f;
+    g_rt.directionKeys = 0;
     uint32_t now[kPorts] = {0, 0, 0, 0};
     Dev dev[kPorts];
     for (unsigned p = 0; p < kPorts; ++p) {
@@ -713,14 +831,37 @@ Frame step(const PadState pads[kPorts]) {
         if (!padDevice(dev[p])) { g_rt.prev[p] = 0; g_rt.autofire[p] = 0; continue; }
         const uint32_t b = now[p];
         const PadState& s = pads[p];
-        uint8_t dirs = dpadBits(b);
-        const bool stickJoy = g_opt.leftStick &&
-                              (dev[p] == Dev::Joystick || dev[p] == Dev::Jagpad || dev[p] == Dev::Parallel);
-        if (stickJoy)
-            dirs |= stjoy::analogDirections(float(s.lx) / 32768.0f, float(s.ly) / 32768.0f, float(g_opt.deadzone));
-        const double dz = g_opt.deadzone * 32768.0;
-        f.held |= b != 0 || std::abs(int(s.lx)) > dz || std::abs(int(s.ly)) > dz;
-        bool fire = false, autoHeld = false;
+        uint8_t dirs = 0, mouseDirs = 0;
+        uint8_t& buttonDirs = dev[p] == Dev::Mouse ? mouseDirs : dirs;
+        bool fire = false, autoHeld = false, mouseSlow = false, mouseFast = false;
+        double mouseX = 0.0, mouseY = 0.0;
+        const Route left = directionRoute(p, LeftStick, dev[p]);
+        const auto routeDirections = [&](Route route, bool digital, int x, int y) {
+            if (route == Route::None || route == Route::Paddle) return;
+            if (route == Route::Mouse && !digital) {
+                addMouseStick(mouseX, mouseY, x, y);
+                return;
+            }
+            const uint8_t bits = digital ? dpadBits(b)
+                : stjoy::analogDirections(float(x) / 32768.0f, float(y) / 32768.0f, float(g_opt.deadzone));
+            f.held |= bits != 0;
+            switch (route) {
+            case Route::Joystick: dirs |= bits; break;
+            case Route::Mouse: mouseDirs |= bits; break;
+            case Route::Cursor:
+            case Route::Wasd:
+            case Route::Keypad:
+                // Quatre bits par groupe, dans le même ordre que kDirectionKeys.
+                g_rt.directionKeys |= uint16_t(bits << (4 * (unsigned(route) - unsigned(Route::Cursor))));
+                break;
+            default: break;
+            }
+        };
+        routeDirections(directionRoute(p, Dpad, dev[p]), true, 0, 0);
+        routeDirections(left, false, s.lx, s.ly);
+        routeDirections(directionRoute(p, RightStick, dev[p]), false, s.rx, s.ry);
+        f.held |= b != 0 || (left == Route::Paddle &&
+            (std::abs(int(s.lx)) > g_opt.deadzone * 32768.0 || std::abs(int(s.ly)) > g_opt.deadzone * 32768.0));
         uint32_t jag = 0;
         for (unsigned i = 0; i < kBindButtons; ++i) {
             if (!(b & (1u << kButtons[i].id))) continue;
@@ -728,13 +869,15 @@ Frame step(const PadState pads[kPorts]) {
             switch (bd.act) {
             case Act::Fire: fire = true; break;
             case Act::AutoFire: autoHeld = true; break;
-            case Act::Up: dirs |= stjoy::UP; break;
-            case Act::Down: dirs |= stjoy::DOWN; break;
-            case Act::Left: dirs |= stjoy::LEFT; break;
-            case Act::Right: dirs |= stjoy::RIGHT; break;
+            case Act::Up: buttonDirs |= stjoy::UP; break;
+            case Act::Down: buttonDirs |= stjoy::DOWN; break;
+            case Act::Left: buttonDirs |= stjoy::LEFT; break;
+            case Act::Right: buttonDirs |= stjoy::RIGHT; break;
             case Act::Key: if (bd.arg < f.keys.size()) f.keys[bd.arg] = true; break;
             case Act::MouseL: f.mouseL = true; break;
             case Act::MouseR: f.mouseR = true; break;
+            case Act::MouseSlow: mouseSlow = true; break;
+            case Act::MouseFast: mouseFast = true; break;
             case Act::Turbo: f.turbo = true; break;
             case Act::Jag: jag |= bd.arg; break;
             default: break;
@@ -766,33 +909,30 @@ Frame step(const PadState pads[kPorts]) {
             f.steWired = true;
             f.steDir[pad] |= joy;
             f.steAnalog[pad] = true;
-            f.steAx[pad] = float(s.lx) / 32767.0f;
-            f.steAy[pad] = float(s.ly) / 32767.0f;
+            f.steAx[pad] = left == Route::Paddle ? float(s.lx) / 32767.0f : 0.0f;
+            f.steAy[pad] = left == Route::Paddle ? float(s.ly) / 32767.0f : 0.0f;
             break;
-        case Dev::Mouse: {
-            constexpr double kDpadSpeed = 4.0;   // pixels par trame, croix tenue
-            if (dirs & stjoy::LEFT) f.mouseDx -= kDpadSpeed;
-            if (dirs & stjoy::RIGHT) f.mouseDx += kDpadSpeed;
-            if (dirs & stjoy::UP) f.mouseDy -= kDpadSpeed;
-            if (dirs & stjoy::DOWN) f.mouseDy += kDpadSpeed;
-            f.mouseDx += stickToMouse(s.lx);
-            f.mouseDy += stickToMouse(s.ly);
+        case Dev::Mouse:
+            f.ikbd[db9] |= dirs;    // une direction peut viser le joystick de ce port
             f.mouseL |= fire;
             break;
-        }
         case Dev::Parallel:
             f.parallel = true;
             f.par[p - 2] |= joy;
             break;
         default: break;
         }
+        constexpr double kDpadSpeed = 4.0;
+        mouseX += kDpadSpeed * (bool(mouseDirs & stjoy::RIGHT) - bool(mouseDirs & stjoy::LEFT));
+        if (mouseDirs & stjoy::UP) mouseY -= kDpadSpeed;
+        else if (mouseDirs & stjoy::DOWN) mouseY += kDpadSpeed;
+        const double speed = mouseSlow == mouseFast ? 1.0 : mouseSlow ? 0.5 : 2.0;
+        f.mouseDx += mouseX * speed;
+        f.mouseDy += mouseY * speed;
+        f.held |= mouseX != 0.0 || mouseY != 0.0;
         g_rt.prev[p] = b;
     }
-    // Stick droit du joueur 1 : la souris du ST (option « Mouse on the right stick »).
-    if (g_opt.mouseStick && padDevice(dev[0])) {
-        f.mouseDx += stickToMouse(pads[0].rx);
-        f.mouseDy += stickToMouse(pads[0].ry);
-    }
+    addDirectionKeys(g_rt.directionKeys, f.keys);
     if (f.actions & kActOsk) neost::lr::oskToggle();
     if (f.actions & kActOskOneShot) neost::lr::oskOneShotToggle();
     if (f.actions & kActHelp) neost::lr::helpToggle();
@@ -833,10 +973,9 @@ bool l3IsDefaultOsk() { return resolvedBind(0, kL3).act == Act::Osk; }
 std::vector<std::pair<std::string, std::string>> helpLines() {
     std::vector<std::pair<std::string, std::string>> lines;
     const Dev d = effectiveDevice(0);
-    const char* what = d == Dev::Mouse ? "Mouse" : d == Dev::Jagpad ? "Jagpad" : d == Dev::Paddles ? "Paddles"
-                     : "Joystick";
-    const bool db9 = d == Dev::Joystick;
-    std::string pad = std::string(what) + (db9 ? (g_rt.swap ? " (port 0)" : " (port 1)") : "");
+    const Route cross = directionRoute(0, Dpad, d);
+    const bool db9 = cross == Route::Joystick && (d == Dev::Joystick || d == Dev::Mouse);
+    std::string pad = std::string(directionLabel(cross, d)) + (db9 ? (g_rt.swap ? " (port 0)" : " (port 1)") : "");
     if (!g_profileTitle.empty() && activeProfile()) pad += " - profile: " + g_profileTitle;
     if (padDevice(d)) lines.push_back({"D-pad", pad});
     // Boutons du joueur 1 regroupés par effet, dans l'ordre des options.
@@ -872,7 +1011,12 @@ std::vector<std::pair<std::string, std::string>> helpLines() {
         groups.erase(ib);
     }
     std::vector<std::pair<std::string, std::string>> tail;   // gardées quoi qu'il arrive
-    if (g_opt.mouseStick && padDevice(d)) tail.push_back({"Right stick", "Mouse"});
+    if (padDevice(d)) {
+        const Route left = directionRoute(0, LeftStick, d);
+        const Route right = directionRoute(0, RightStick, d);
+        if (left != Route::None && left != cross) tail.push_back({"Left stick", directionLabel(left, d)});
+        if (right != Route::None) tail.push_back({"Right stick", directionLabel(right, d)});
+    }
     if (l3IsDefaultOsk()) tail.push_back({"L3 / hold L3", "On-screen keyboard / this help"});
     // L'écran d'aide garde la place de douze lignes (Osk.cpp, drawHelp) : au-delà, les
     // derniers boutons cèdent la place à un renvoi.
@@ -905,12 +1049,14 @@ void publishDescriptors(retro_environment_t env) {
     for (unsigned p = 0; p < kPorts; ++p) {
         const Dev d = effectiveDevice(p);
         if (!padDevice(d)) continue;
-        const char* what = d == Dev::Mouse ? "Mouse" : d == Dev::Jagpad ? "Jagpad" : d == Dev::Paddles ? "Paddles"
-                         : d == Dev::Parallel ? "Adapter joystick" : "Joystick";
-        add(p, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_LEFT, std::string(what) + " left");
-        add(p, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_UP, std::string(what) + " up");
-        add(p, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_DOWN, std::string(what) + " down");
-        add(p, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_RIGHT, std::string(what) + " right");
+        const Route cross = directionRoute(p, Dpad, d);
+        if (cross != Route::None) {
+            const std::string what = directionLabel(cross, d);
+            add(p, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_LEFT, what + " left");
+            add(p, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_UP, what + " up");
+            add(p, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_DOWN, what + " down");
+            add(p, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_RIGHT, what + " right");
+        }
         for (unsigned i = 0; i < kBindButtons; ++i) {
             const Bind b = resolvedBind(p, i);
             if (b.act == Act::None || (b.act == Act::Jag && d != Dev::Jagpad)) continue;
@@ -924,14 +1070,13 @@ void publishDescriptors(retro_environment_t env) {
                 label = prof->labels[p][i] + " (" + label + ")";
             add(p, RETRO_DEVICE_JOYPAD, 0, kButtons[i].id, label);
         }
-        if (g_opt.leftStick || d == Dev::Mouse || d == Dev::Paddles) {
-            const std::string s = d == Dev::Mouse ? "Mouse" : d == Dev::Paddles ? "Paddle" : std::string(what);
-            add(p, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_LEFT, RETRO_DEVICE_ID_ANALOG_X, s + " X");
-            add(p, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_LEFT, RETRO_DEVICE_ID_ANALOG_Y, s + " Y");
-        }
-        if (p == 0 && g_opt.mouseStick) {
-            add(p, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_RIGHT, RETRO_DEVICE_ID_ANALOG_X, "Mouse X");
-            add(p, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_RIGHT, RETRO_DEVICE_ID_ANALOG_Y, "Mouse Y");
+        for (auto source : {LeftStick, RightStick}) {
+            const Route route = directionRoute(p, source, d);
+            if (route == Route::None) continue;
+            const unsigned index = source == LeftStick ? RETRO_DEVICE_INDEX_ANALOG_LEFT : RETRO_DEVICE_INDEX_ANALOG_RIGHT;
+            const std::string what = directionLabel(route, d);
+            add(p, RETRO_DEVICE_ANALOG, index, RETRO_DEVICE_ID_ANALOG_X, what + " X");
+            add(p, RETRO_DEVICE_ANALOG, index, RETRO_DEVICE_ID_ANALOG_Y, what + " Y");
         }
     }
     desc.push_back({0, 0, 0, 0, nullptr});
@@ -949,10 +1094,16 @@ void applyTurbo(retro_environment_t env, bool held) {
     env(RETRO_ENVIRONMENT_SET_FASTFORWARDING_OVERRIDE, &ff);
 }
 
-void saveState(uint8_t* out) {
+void saveState(uint8_t* out, const std::array<bool, 128>& heldKeys) {
     std::memcpy(out, kStateTag, sizeof kStateTag);
     out[8] = g_rt.swap ? 1 : 0;
-    out[9] = out[10] = out[11] = 0;
+    // Deux octets de remplissage PRÉCÉDEMMENT nuls. Les offsets des anciens états restent valides.
+    uint16_t directional = 0;
+    for (unsigned i = 0; i < std::size(kDirectionKeys); ++i)
+        if (heldKeys[kDirectionKeys[i]]) directional |= uint16_t(g_rt.directionKeys & (1u << i));
+    out[9] = uint8_t(directional);
+    out[10] = uint8_t(directional >> 8);
+    out[11] = 0;
     for (unsigned p = 0; p < kPorts; ++p) {
         put32(out + 12 + 4 * p, g_rt.prev[p]);
         put32(out + 12 + 4 * kPorts + 4 * p, g_rt.autofire[p]);
@@ -968,6 +1119,7 @@ bool loadState(const uint8_t* in) {
         return false;
     }
     g_rt.swap = in[8] != 0;
+    g_rt.directionKeys = uint16_t(in[9] | (uint16_t(in[10]) << 8)) & 0x0FFFu;
     for (unsigned p = 0; p < kPorts; ++p) {
         g_rt.prev[p] = get32(in + 12 + 4 * p);
         g_rt.autofire[p] = get32(in + 12 + 4 * kPorts + 4 * p);
@@ -979,6 +1131,7 @@ bool loadState(const uint8_t* in) {
 std::array<bool, 128> keysBefore() {
     std::array<bool, 128> k;
     keysFor(g_rt.prev, k);
+    addDirectionKeys(g_rt.directionKeys, k);
     return k;
 }
 

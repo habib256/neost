@@ -252,7 +252,7 @@ void scanCartridgeFiles() {
 // Deux jeux de libellés : l'anglais est la référence (interface en anglais, CLAUDE.md),
 // le français s'affiche quand RetroArch est en français (SET_CORE_OPTIONS_V2_INTL), comme
 // le cœur de POM2. Clés et valeurs ne changent pas avec la langue.
-retro_core_option_v2_category g_categories[2][8] = {
+retro_core_option_v2_category g_categories[2][9] = {
     {
         {"system", "System", "Machine, operating system and memory. Changes apply at the next restart."},
         {"video", "Video", "Framing of the Atari picture."},
@@ -260,6 +260,7 @@ retro_core_option_v2_category g_categories[2][8] = {
         {"input", "Input", "Joypad, mouse and keyboard."},
         {"pad1", "Player 1 buttons", "What each button of player 1's pad does."},
         {"pad2", "Player 2 buttons", "What each button of player 2's pad does."},
+        {"directions", "Directional controls", "D-pad and stick mappings for all four players."},
         {"media", "Media", "Floppy disks and archives."},
         {nullptr, nullptr, nullptr},
     },
@@ -270,6 +271,7 @@ retro_core_option_v2_category g_categories[2][8] = {
         {"input", "Commandes", "Manette, souris et clavier."},
         {"pad1", "Boutons du joueur 1", "Ce que fait chaque bouton de la manette du joueur 1."},
         {"pad2", "Boutons du joueur 2", "Ce que fait chaque bouton de la manette du joueur 2."},
+        {"directions", "Directions des manettes", "Affectation de la croix et des sticks des quatre joueurs."},
         {"media", "Supports", "Disquettes et archives."},
         {nullptr, nullptr, nullptr},
     },
@@ -345,12 +347,13 @@ void buildOptions(int lang) {
           "Installe un Motorola MC68881 dans le support de périphérique facultatif du Mega STE."),
         "system", {{"disabled", off}, {"enabled", "MC68881"}}, "disabled"));
     defs.push_back(def("neost_tt_ram", T("TT-RAM (restart)", "TT-RAM (redémarrage)"),
-        T("Fast RAM installed on the TT030. Atari boards: 4 or 16 MiB; beyond, third-party boards. "
-          "Save states carry the whole TT-RAM.",
-          "Mémoire rapide installée sur le TT030. Cartes d'Atari : 4 ou 16 Mio ; au-delà, cartes de tiers. "
-          "Les sauvegardes d'état emportent toute la TT-RAM."),
-        "system", {{"0", off}, {"4m", "4 MiB"}, {"16m", "16 MiB"}, {"32m", "32 MiB"}, {"64m", "64 MiB"},
-                   {"128m", "128 MiB"}, {"256m", "256 MiB"}, {"512m", "512 MiB"}, {"1024m", "1024 MiB"}}, "0"));
+        T("Fast RAM on the TT030. Automatic follows the playlist, or leaves the slot empty. "
+          "Atari boards: 4 or 16 MiB. Other capacities model third-party boards.",
+          "Mémoire rapide du TT030. Automatique suit la liste de lecture, ou laisse le logement vide. "
+          "Cartes Atari de 4 ou 16 Mio. Les autres capacités modélisent des cartes de tiers."),
+        "system", {{"auto", T("Automatic", "Automatique")}, {"0", off}, {"4m", "4 MiB"}, {"8m", "8 MiB"},
+                   {"16m", "16 MiB"}, {"32m", "32 MiB"}, {"64m", "64 MiB"}, {"128m", "128 MiB"},
+                   {"256m", "256 MiB"}, {"512m", "512 MiB"}, {"1024m", "1024 MiB"}}, "auto"));
     defs.push_back(def("neost_tt_floppy", T("TT floppy drive (restart)", "Lecteur de disquette du TT (redémarrage)"),
         T("1.44 MB HD drive with the AJAX controller, or the 720 KB DD drive of the first TT030.",
           "Lecteur HD 1,44 Mo avec le contrôleur AJAX, ou le lecteur DD 720 Ko des premiers TT030."),
@@ -501,6 +504,18 @@ void buildOptions(int lang) {
     defs.push_back(def("neost_mouse_speed", T("Mouse speed", "Vitesse de la souris"), nullptr, "input",
         {{"50", "50 %"}, {"75", "75 %"}, {"100", "100 %"}, {"150", "150 %"}, {"200", "200 %"}, {"300", "300 %"}},
         "100"));
+    const std::initializer_list<retro_core_option_value> mouseSpeeds = {
+        {"linked", T("Follow mouse speed", "Suivre la vitesse de la souris")},
+        {"25", "25 %"}, {"50", "50 %"}, {"75", "75 %"}, {"100", "100 %"}, {"125", "125 %"},
+        {"150", "150 %"}, {"175", "175 %"}, {"200", "200 %"}, {"250", "250 %"}, {"300", "300 %"}, {"400", "400 %"}};
+    defs.push_back(def("neost_mouse_host_speed", T("Physical mouse sensitivity", "Sensibilité de la souris physique"),
+        T("Applies to relative mouse input from the frontend, including the dedicated netplay mouse port.",
+          "S'applique aux déplacements relatifs de la souris du frontend, y compris au port souris du netplay."),
+        "input", mouseSpeeds, "linked"));
+    defs.push_back(def("neost_mouse_pad_speed", T("Gamepad mouse sensitivity", "Sensibilité de la souris à la manette"),
+        T("Applies to stick and D-pad mouse movement. Bind Mouse precision or Mouse fast to a button for temporary control.",
+          "S'applique à la souris au stick ou à la croix. Assignez Souris de précision ou Souris rapide pour un réglage temporaire."),
+        "input", mouseSpeeds, "linked"));
     defs.push_back(def("neost_drive_sound", T("Drive sounds", "Bruits du lecteur"),
         T("The motor, the head steps and the seeks of a real Epson drive (samples by Stefan jL, from STeem SSE), "
           "in system/neost/drivesound. Silent while the drive is empty.",
@@ -612,7 +627,7 @@ struct RuntimeOptions {
 #else
     bool pointer = false;
 #endif
-    int mouseSpeed = 100;
+    double mouseHostGain = 1.0, mousePadGain = 1.0;
     bool fastFloppy = true;
     bool midiIn = false;
     bool driveSound = true;
@@ -659,7 +674,13 @@ void readRuntimeOptions() {
 #else
     g_opt.pointer = optionValue("neost_pointer", "disabled") == "enabled";
 #endif
-    g_opt.mouseSpeed = std::max(25, std::min(400, std::atoi(optionValue("neost_mouse_speed", "100").c_str())));
+    const auto commonSpeed = optionValue("neost_mouse_speed", "100");
+    auto mouseGain = [&](const char* key) {
+        const auto speed = optionValue(key, "linked");
+        return std::clamp(std::atoi((speed == "linked" ? commonSpeed : speed).c_str()), 25, 400) / 100.0;
+    };
+    g_opt.mouseHostGain = mouseGain("neost_mouse_host_speed");
+    g_opt.mousePadGain = mouseGain("neost_mouse_pad_speed");
     g_opt.fastFloppy = optionValue("neost_fast_floppy", "enabled") != "disabled";
     g_opt.midiIn = optionValue("neost_midi_in", "disabled") == "enabled";
     g_opt.driveSound = optionValue("neost_drive_sound", "enabled") != "disabled";
@@ -769,6 +790,7 @@ struct Session {
     bool machineForced = false;
     MachineType forcedMachine = MachineType::St;
     std::size_t ramForced = 0;                     // mémoire automatique : RAM imposée, 0 sinon
+    bool playlistMachine = false, playlistRam = false;  // réglages explicites du contenu chargé
     // Dernier redémarrage automatique (autre machine, plus de RAM, autre TOS) : réglages
     // d'avant, et la configuration de la Machine d'alors. Une reprise d'état de cette
     // Machine-là le défait (cf. undoRestartFor).
@@ -943,6 +965,7 @@ std::string unpackArchive(const std::string& archive, std::string& note, fs::pat
 struct PlaylistBoot {
     std::optional<unsigned> driveA, driveB;  // 1 = première disquette, 0 = lecteur vide
     std::string program, resolution;
+    std::optional<std::string> machine, ram, ttRam;
 };
 std::vector<Disk> readM3u(const std::string& path, const fs::path& archiveRoot, PlaylistBoot* boot = nullptr);
 bool isFloppyExt(const std::string& e);
@@ -1278,6 +1301,11 @@ std::vector<Disk> readM3u(const std::string& path, const fs::path& archiveRoot, 
             if (colon == std::string::npos) continue;
             const std::string key = lower(line.substr(start + 1, colon - start - 1));
             const auto val = line.find_first_not_of(" \t", colon + 1);
+            if (key == "neost-machine" || key == "neost-st-ram" || key == "neost-tt-ram") {
+                auto& setting = key == "neost-machine" ? boot->machine : key == "neost-st-ram" ? boot->ram : boot->ttRam;
+                setting = val == std::string::npos ? std::string() : lower(line.substr(val));
+                continue;
+            }
             if (val == std::string::npos) continue;
             if (key == "auto") boot->program = line.substr(val);
             else if (key == "res") boot->resolution = lower(line.substr(val));
@@ -1394,7 +1422,8 @@ bool tosAvailableFor(MachineType m) {
 }
 
 bool chooseTos(const std::string& contentPath, bool wantsSte, const std::vector<Disk>& playlist,
-               const std::vector<const InstalledDisk*>& installed, std::string& tosPath, MachineType& machine) {
+               const std::vector<const InstalledDisk*>& installed, const std::string& mOpt,
+               std::string& tosPath, MachineType& machine) {
     std::vector<std::string> files;
     std::vector<neost::TosInfo> infos;
     for (const auto& f : g_tosFiles) {
@@ -1402,7 +1431,6 @@ bool chooseTos(const std::string& contentPath, bool wantsSte, const std::vector<
         const std::string p = firmwarePath(f);
         if (neost::readTosInfo(p, t)) { files.push_back(p); infos.push_back(t); }
     }
-    const std::string mOpt = optionValue("neost_machine", "auto");
     const std::string tOpt = optionValue("neost_tos", "auto");
     // Un disque `.scsi` demande le TT, un disque `.ide` le Falcon, seuls ou dans une liste .m3u.
     // Un disque compact `.iso` ou `.cue` va au lecteur de l'une ou l'autre (mountCd) : avec un
@@ -2071,7 +2099,9 @@ bool adoptStateMachine(const uint8_t* data, std::size_t size) {
     // sait donner à une machine (parseRam).
     if (parseRamBytes(ramLabel(ram)) != ram)
         return false;
-    if (mt > uint8_t(MachineType::Falcon) || machineRamBytes(MachineType(mt), ram) != ram || optionValue("neost_machine", "auto") != "auto"
+    if ((g_s.playlistMachine && mt != uint8_t(cur.machineType())) ||
+        (g_s.playlistRam && ram != cur.bus.ram.size()) ||
+        mt > uint8_t(MachineType::Falcon) || machineRamBytes(MachineType(mt), ram) != ram || optionValue("neost_machine", "auto") != "auto"
         || optionValue("neost_tos", "auto") != "auto" || optionValue("neost_ram", "auto") != "auto")
         return false;
     const MachineType want = MachineType(mt);
@@ -2146,7 +2176,7 @@ bool checkMissingHardware() {
     logf(RETRO_LOG_DEBUG, "fault on the %s at $%06X, PC=$%06X, handler $%06X%s%s\n", miss.chip, unsigned(addr),
          unsigned(pc), unsigned(vec2), m.cpu.halted() ? ", 68000 halted" : "", unhandled ? ", unhandled" : "");
     if (!m.cpu.halted() && !unhandled) return false;
-    const bool autoMachine = optionValue("neost_machine", "auto") == "auto";
+    const bool autoMachine = !g_s.playlistMachine && optionValue("neost_machine", "auto") == "auto";
     MachineType want;
     const std::string needs = miss.needs;
     if (needs == "ste") want = MachineType::Ste;
@@ -2196,7 +2226,7 @@ bool checkMissingMemory() {
     Machine& m = *g_s.machine;
     // Appelé à chaque trame : les tests sur l'état d'abord, l'option (un appel au
     // frontend, une chaîne) seulement quand un programme a écrit au-delà de la RAM.
-    if (g_s.ramForced) return false;
+    if (g_s.ramForced || g_s.playlistRam) return false;
     // Le compte et l'adresse des écritures perdues sont des diagnostics du Bus, hors de
     // l'état : une Machine reconstruite (reprise d'un état d'avant un redémarrage, cf.
     // undoRestartFor) les reprend à zéro. Le relevé et la dernière adresse voyagent donc
@@ -2288,18 +2318,23 @@ void applyInput() {
     // Souris : celle de l'hôte (ou du port 4 réglé pour le netplay), plus les manettes
     // (stick droit du joueur 1, périphérique « souris Atari », boutons liés).
     const unsigned mp = (g_portDevice[kMousePort] & RETRO_DEVICE_MASK) == RETRO_DEVICE_MOUSE ? kMousePort : 0;
-    double dx = f.mouseDx, dy = f.mouseDy;
+    double hostX = 0, hostY = 0;
     bool l = f.mouseL, r = f.mouseR;
     if (g_opt.hostMouse || mp == kMousePort) {
-        dx += g_inputState(mp, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_X);
-        dy += g_inputState(mp, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_Y);
+        hostX = g_inputState(mp, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_X);
+        hostY = g_inputState(mp, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_Y);
         l |= g_inputState(mp, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_LEFT) != 0;
         r |= g_inputState(mp, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_RIGHT) != 0;
     }
-    if (osk.pointerOwned) { l = r = false; dx = dy = 0; }
-    const double k = g_opt.mouseSpeed / 100.0;
-    g_s.mouseFracX += dx * k;
-    g_s.mouseFracY += dy * k;
+    if (osk.pointerOwned) {
+        l = r = false;
+    } else if (g_opt.mouseHostGain == g_opt.mousePadGain) {
+        g_s.mouseFracX += (f.mouseDx + hostX) * g_opt.mousePadGain;
+        g_s.mouseFracY += (f.mouseDy + hostY) * g_opt.mousePadGain;
+    } else {
+        g_s.mouseFracX += f.mouseDx * g_opt.mousePadGain + hostX * g_opt.mouseHostGain;
+        g_s.mouseFracY += f.mouseDy * g_opt.mousePadGain + hostY * g_opt.mouseHostGain;
+    }
     const int ix = int(g_s.mouseFracX), iy = int(g_s.mouseFracY);
     g_s.mouseFracX -= ix;
     g_s.mouseFracY -= iy;
@@ -2910,15 +2945,48 @@ bool loadContent(const char* path) {
             return false;
         }
     }
-    // Le nom TOSEC de l'archive est un indice. Le contenu détermine les ports requis.
-    if (!chooseTos(content, contentWantsSte(original) || contentWantsSte(content), playlist, installed, tos, machine))
+    // Le réglage du joueur l'emporte. En automatique, la liste fixe les choix déclarés.
+    const auto machineOption = optionValue("neost_machine", "auto");
+    const auto ramOption = optionValue("neost_ram", "auto");
+    const auto fastOption = optionValue("neost_tt_ram", "auto");
+    const bool playlistMachine = machineOption == "auto" && boot.machine.has_value();
+    const bool playlistRam = ramOption == "auto" && boot.ram.has_value();
+    const bool playlistFast = fastOption == "auto" && boot.ttRam.has_value();
+    if (playlistMachine && !parseMachine(*boot.machine, machine)) {
+        notify(neost::lr::L("Invalid #NEOST-MACHINE in playlist", "#NEOST-MACHINE invalide dans la liste"), 5000, RETRO_LOG_ERROR);
+        return false;
+    }
+    if (!chooseTos(content, contentWantsSte(original) || contentWantsSte(content), playlist, installed,
+                   playlistMachine ? *boot.machine : machineOption, tos, machine))
         return false;
     neost::TosInfo firmware;
     if (!firmwareInfo(tos, firmware)) {
         notify("Cannot read TOS " + fs::path(tos).filename().string(), 6000, RETRO_LOG_ERROR);
         return false;
     }
-    machine = Machine::adjustMachineForTosVersion(machine, firmware.ver);
+    const auto romMachine = Machine::adjustMachineForTosVersion(machine, firmware.ver);
+    if (playlistMachine && romMachine != machine) {
+        notify(neost::lr::L("The selected TOS changes the machine requested by #NEOST-MACHINE",
+                           "Le TOS choisi change la machine demandée par #NEOST-MACHINE"), 5000, RETRO_LOG_ERROR);
+        return false;
+    }
+    machine = romMachine;
+    const std::size_t ram = playlistRam ? parseRamBytesOrZero(*boot.ram) : parseRam(ramOption);
+    if (playlistRam && (!ram || machineRamBytes(machine, ram) != ram)) {
+        notify(neost::lr::L("Invalid #NEOST-ST-RAM for the selected machine",
+                           "#NEOST-ST-RAM invalide pour la machine choisie"), 5000, RETRO_LOG_ERROR);
+        return false;
+    }
+    const int fastMiB = playlistFast ? parseTtRamMiB(*boot.ttRam)
+                       : fastOption == "auto" ? 0 : parseTtRamMiB(fastOption);
+    if (playlistFast && (fastMiB < 0 || (fastMiB > 0 && machine != MachineType::Tt))) {
+        notify(neost::lr::L("#NEOST-TT-RAM requires a TT030 and a supported memory size",
+                           "#NEOST-TT-RAM requiert un TT030 et une taille de mémoire prise en charge"),
+               5000, RETRO_LOG_ERROR);
+        return false;
+    }
+    g_s.playlistMachine = playlistMachine;
+    g_s.playlistRam = playlistRam;
 
     // Règle 1 : quartz process-global AVANT la construction, puis horloges de session.
     auto quartz = Machine::quartzForRegion(machine, firmware.ntsc);
@@ -2938,7 +3006,7 @@ bool loadContent(const char* path) {
         for (auto& b : g_s.machine->bus.ttScsi.disks().bases()) g_s.hdBases.push_back(std::move(b));
         for (auto& b : g_s.machine->ide.disks().bases()) g_s.hdBases.push_back(std::move(b));
     }
-    g_s.machine = std::make_unique<Machine>(parseRam(optionValue("neost_ram", "auto")), CpuCore::Moira, machine);
+    g_s.machine = std::make_unique<Machine>(ram, CpuCore::Moira, machine);
     g_s.haltCycles = 0;
     Machine& m = *g_s.machine;
     // Trame d'un seul tenant, sans coroutine (comme Android, le web et les builds ASan) :
@@ -2973,7 +3041,6 @@ bool loadContent(const char* path) {
     if (machine == MachineType::Tt) {
         // 4m, 16m : cartes d'Atari ; au-delà, cartes de tiers jusqu'à 1024m
         // (Machine::setTtRamSize) ; grammaire commune avec neost.cfg (parseTtRamMiB).
-        const int fastMiB = parseTtRamMiB(optionValue("neost_tt_ram", "0"));
         m.setTtRamSize(fastMiB > 0 ? std::size_t(fastMiB) << 20 : 0);
         m.bus.setTtHdFloppy(optionValue("neost_tt_floppy", "hd") != "dd");
         m.setTtSpeaker(optionValue("neost_tt_output", "line") == "speaker");
@@ -3607,6 +3674,7 @@ RETRO_API void retro_unload_game(void) {
     g_s.machine.reset();
     g_s.machineForced = false;
     g_s.ramForced = 0;
+    g_s.playlistMachine = g_s.playlistRam = false;
     g_s.crashRecord.clear();
     g_s.restarts = 0;
     g_s.playlist.clear();
@@ -4026,7 +4094,7 @@ RETRO_API bool retro_serialize(void* data, size_t size) {
     halt[sizeof(kHaltTag) + sizeof(uint32_t)] = g_s.haltRestarted;
     writeAudioFilter(bytes + size - kAudioOffset);
     neost::lr::oskSave(pacer - kOskBytes);
-    lrinput::saveState(pacer - kOskBytes - kInputBytes);
+    lrinput::saveState(pacer - kOskBytes - kInputBytes, g_s.padKeys);
     writeHostBlock(pacer - kOskBytes - kInputBytes - kHostBytes);
     auto* b = bytes + size - kFrontendStateBytes;
     std::memcpy(b, kDriveBTag, sizeof(kDriveBTag));

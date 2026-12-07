@@ -1,66 +1,63 @@
 # Community 51
 
-> 26 nodes
+> 151 nodes
 
 ## Key Concepts
 
-- **neostUpdateIpl()** (14 connections) — `src/core/Cpu68k.cpp`
-- **.activate()** (12 connections) — `src/core/Cpu68k.hpp`
-- **.disassemble()** (10 connections) — `src/core/Cpu68k.hpp`
-- **Machine::rollFrameInInstruction_()** (8 connections) — `src/core/Machine.cpp`
-- **Cpu68k::raiseHbl()** (7 connections) — `src/core/Cpu68k.cpp`
-- **Cpu68k::raiseVbl()** (7 connections) — `src/core/Cpu68k.cpp`
-- **recomputePinNextDue()** (7 connections) — `src/core/Cpu68k.cpp`
-- **.armHblPinAt()** (6 connections) — `src/core/Cpu68k.hpp`
-- **pinsAtCycle()** (6 connections) — `src/core/Cpu68k.cpp`
-- **.armVblPinAt()** (5 connections) — `src/core/Cpu68k.hpp`
-- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
-- **Cpu68k::Cpu68k()** (5 connections) — `src/core/Cpu68k.cpp`
-- **Cpu68k::updateIplNow()** (5 connections) — `src/core/Cpu68k.cpp`
-- **Le CPU (Moira, cycle-exact)** (5 connections) — `DEV.md`
-- **.resumeFromHost()** (4 connections) — `src/core/Cpu68k.hpp`
-- **.translate()** (4 connections) — `src/core/Cpu68k.hpp`
-- **.disassemble()** (4 connections) — `extern/moira/Moira/Moira.h`
-- **Cpu68k::updateIpl()** (4 connections) — `src/core/Cpu68k.cpp`
-- **raiseWindowDefers()** (4 connections) — `src/core/Cpu68k.cpp`
-- **.initCore()** (3 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::initCore()** (3 connections) — `src/core/Cpu68k.cpp`
-- **Cpu68k::reset()** (3 connections) — `src/core/Cpu68k.cpp`
-- **L'élection de l'exception MFP : la règle chronologique existait mais ne pouvait jamais s'appliquer (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **.onFiber()** (2 connections) — `src/core/EmuFiber.hpp`
-- **Bus** (2 connections)
-- *... and 1 more nodes in this community*
+- **.code()** (75 connections) — `tools/run_falcon_dsp.py`
+- **run_falcon_dsp.py** (40 connections) — `tools/run_falcon_dsp.py`
+- **D56** (28 connections) — `tools/run_falcon_dsp.py`
+- **run_falcon_sound.py** (28 connections) — `tools/run_falcon_sound.py`
+- **program_load()** (23 connections) — `tools/run_falcon_dsp.py`
+- **main()** (20 connections) — `tools/run_falcon_dsp.py`
+- **program_streams()** (18 connections) — `tools/run_falcon_dsp.py`
+- **M68** (17 connections) — `tools/run_falcon_dsp.py`
+- **program_misc()** (17 connections) — `tools/run_falcon_dsp.py`
+- **main()** (15 connections) — `tools/run_falcon_sound.py`
+- **program_adc()** (14 connections) — `tools/run_falcon_sound.py`
+- **dsp_misc()** (13 connections) — `tools/run_falcon_dsp.py`
+- **program_ssi()** (13 connections) — `tools/run_falcon_sound.py`
+- **.label()** (12 connections) — `tools/run_falcon_dsp.py`
+- **dsp_ssi()** (12 connections) — `tools/run_falcon_sound.py`
+- **.alu()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.jmp()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.wait()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_burst()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_emit()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p1()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p2()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p3()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p4()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_sum()** (11 connections) — `tools/run_falcon_dsp.py`
+- *... and 126 more nodes in this community*
 
 ## Relationships
 
-- [Community 27](Community_27.md) (32 shared connections)
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 100](Community_100.md) (4 shared connections)
-- [Community 66](Community_66.md) (3 shared connections)
-- [Community 256](Community_256.md) (2 shared connections)
-- [Community 88](Community_88.md) (2 shared connections)
-- [Community 174](Community_174.md) (2 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 59](Community_59.md) (2 shared connections)
-- [Community 176](Community_176.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
+- [Community 3](Community_3.md) (63 shared connections)
+- [Community 333](Community_333.md) (9 shared connections)
+- [Community 247](Community_247.md) (8 shared connections)
+- [Community 71](Community_71.md) (7 shared connections)
+- [Community 34](Community_34.md) (4 shared connections)
+- [Community 108](Community_108.md) (4 shared connections)
+- [Community 36](Community_36.md) (3 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `DEV.md`
-- `extern/moira/Moira/Moira.h`
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/EmuFiber.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Tracer.hpp`
+- `tools/make_blankline_test.py`
+- `tools/make_doublerez_test.py`
+- `tools/make_overscan_lr.py`
+- `tools/make_poll_entry_test.py`
+- `tools/make_poll_test.py`
+- `tools/make_respulse_test.py`
+- `tools/make_vblank_test.py`
+- `tools/run_falcon_dsp.py`
+- `tools/run_falcon_sound.py`
 
 ## Audit Trail
 
-- EXTRACTED: 70 (67%)
-- INFERRED: 35 (33%)
+- EXTRACTED: 304 (62%)
+- INFERRED: 187 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

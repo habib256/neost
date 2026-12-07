@@ -1,51 +1,56 @@
 # Community 314
 
-> 21 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **.loadOverlayBytes()** (12 connections) — `src/io/StxImage.hpp`
-- **.findOverlaySector()** (9 connections) — `src/io/StxImage.hpp`
-- **.findTrack()** (9 connections) — `src/io/StxImage.hpp`
-- **.addTrack()** (8 connections) — `src/io/StxImage.hpp`
-- **.reinterpretSaveTrack()** (8 connections) — `src/io/StxImage.hpp`
-- **Track** (8 connections)
-- **matchCaptureSector()** (7 connections) — `src/io/StxImage.cpp`
-- **.bindCapturedWrite()** (6 connections) — `src/io/StxImage.hpp`
-- **.capturedTrack()** (5 connections) — `src/io/StxImage.hpp`
-- **.findSectorByPosition()** (5 connections) — `src/io/StxImage.hpp`
-- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
-- **vector** (5 connections)
-- **.appendCapture()** (4 connections) — `src/io/StxImage.hpp`
-- **wr32be()** (4 connections) — `src/io/StxImage.cpp`
-- **.clearTrackWrites()** (3 connections) — `src/io/StxImage.hpp`
-- **originalTrackBytes()** (3 connections) — `src/io/StxImage.cpp`
-- **wr16be()** (3 connections) — `src/io/StxImage.cpp`
-- **Sector** (3 connections)
-- **rd16be()** (2 connections) — `src/io/StxImage.cpp`
-- **rd32be()** (2 connections) — `src/io/StxImage.cpp`
-- **unique_ptr** (1 connections)
+- **Checks** (4 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **Checks** (4 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **Checks** (4 connections) — `tests/stx_written_track_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_live_media_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_media_change_logic.cpp`
+- **Checks** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **Checks** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **AccessWidth** (4 connections) — `src/core/Bus.cpp`
+- **.AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **.~AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **.equal()** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **.equal()** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **saved** (1 connections) — `src/core/Bus.cpp`
+- **count** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **failures** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **count** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **failures** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **count** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **count** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 129](Community_129.md) (19 shared connections)
-- [Community 117](Community_117.md) (10 shared connections)
-- [Community 12](Community_12.md) (3 shared connections)
-- [Community 504](Community_504.md) (3 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 194](Community_194.md) (2 shared connections)
-- [Community 415](Community_415.md) (2 shared connections)
-- [Community 413](Community_413.md) (1 shared connections)
+- [Community 359](Community_359.md) (6 shared connections)
+- [Community 438](Community_438.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
+- `src/core/Bus.cpp`
+- `tests/acsi_capacity_limit_logic.cpp`
+- `tests/acsi_large_bounds_logic.cpp`
+- `tests/fdc_live_media_logic.cpp`
+- `tests/fdc_media_change_logic.cpp`
+- `tests/stx_absent_track_logic.cpp`
+- `tests/stx_data_crc_write_logic.cpp`
+- `tests/stx_written_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (71%)
-- INFERRED: 22 (29%)
+- EXTRACTED: 32 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

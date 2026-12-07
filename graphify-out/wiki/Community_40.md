@@ -1,61 +1,69 @@
 # Community 40
 
-> 56 nodes
+> 95 nodes
 
 ## Key Concepts
 
 - **NatBackend** (49 connections) — `src/net/NatBackend.hpp`
 - **NatBackend.cpp** (22 connections) — `src/net/NatBackend.cpp`
+- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
+- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
+- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
+- **consumeConfigRequests()** (13 connections) — `src/gui/AppLoop.cpp`
+- **consumeUsbNatRequests()** (12 connections) — `src/gui/AppLoop.cpp`
+- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
+- **.attached()** (11 connections) — `src/io/CartridgeKey.hpp`
+- **.enabled()** (11 connections) — `src/io/Ne2000.hpp`
+- **consumeDongleRequests()** (11 connections) — `src/gui/AppLoop.cpp`
+- **WireTrace** (10 connections) — `src/net/NatBackend.cpp`
+- **.etherApply()** (10 connections) — `src/gui/App.hpp`
+- **.natApply()** (10 connections) — `src/gui/App.hpp`
+- **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
+- **.enableEtherNec()** (8 connections) — `src/core/Machine.hpp`
+- **.enableNetUsbee()** (8 connections) — `src/core/Machine.hpp`
+- **.netUsbeeEnabled()** (8 connections) — `src/core/Machine.hpp`
+- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
+- **consumeSerialNetRequests()** (8 connections) — `src/gui/AppLoop.cpp`
 - **main()** (8 connections) — `tests/nat_backend_test.cpp`
 - **.open()** (7 connections) — `src/net/NatBackend.hpp`
-- **NatBackend::available()** (6 connections) — `src/net/NatBackend.cpp`
-- **.lastError()** (6 connections) — `src/net/NatBackend.hpp`
-- **nat_backend_test.cpp** (6 connections) — `tests/nat_backend_test.cpp`
-- **.recv()** (4 connections) — `src/net/NatBackend.hpp`
-- **App::neBackend()** (4 connections) — `src/gui/App.cpp`
-- **impl_** (4 connections) — `src/net/NatBackend.hpp`
-- **.send()** (3 connections) — `src/net/NatBackend.hpp`
-- **string** (3 connections)
-- **NatBackend::close()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::isOpen()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::nicReset()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::poll()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::rxFrames()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::txFrames()** (2 connections) — `src/net/NatBackend.cpp`
-- **check()** (2 connections) — `tests/nat_backend_test.cpp`
-- **natallowlist** (2 connections)
-- **.available()** (1 connections) — `src/net/NatBackend.hpp`
-- **.available()** (1 connections) — `src/net/NatBackend.hpp`
-- **.close()** (1 connections) — `src/net/NatBackend.hpp`
-- **.close()** (1 connections) — `src/net/NatBackend.hpp`
-- **.isOpen()** (1 connections) — `src/net/NatBackend.hpp`
-- *... and 31 more nodes in this community*
+- **.disableNetUsbee()** (7 connections) — `src/core/Machine.hpp`
+- **Options** (6 connections) — `src/net/NatBackend.hpp`
+- **.persistedDomains()** (6 connections) — `src/gui/App.hpp`
+- *... and 70 more nodes in this community*
 
 ## Relationships
 
-- [Community 397](Community_397.md) (8 shared connections)
-- [Community 369](Community_369.md) (8 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
-- [Community 262](Community_262.md) (2 shared connections)
-- [Community 101](Community_101.md) (2 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
+- [Community 397](Community_397.md) (19 shared connections)
+- [Community 100](Community_100.md) (18 shared connections)
+- [Community 214](Community_214.md) (17 shared connections)
+- [Community 93](Community_93.md) (11 shared connections)
+- [Community 1](Community_1.md) (8 shared connections)
+- [Community 89](Community_89.md) (8 shared connections)
+- [Community 402](Community_402.md) (7 shared connections)
+- [Community 587](Community_587.md) (6 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 101](Community_101.md) (4 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 97](Community_97.md) (4 shared connections)
 
 ## Source Files
 
+- `src/core/Machine.hpp`
 - `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/headless/main_headless.cpp`
+- `src/io/CartridgeKey.hpp`
+- `src/io/Isp1160.hpp`
+- `src/io/Ne2000.hpp`
 - `src/net/NatBackend.cpp`
 - `src/net/NatBackend.hpp`
 - `tests/nat_backend_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 88 (86%)
-- INFERRED: 14 (14%)
+- EXTRACTED: 175 (62%)
+- INFERRED: 108 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

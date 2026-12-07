@@ -1,18 +1,13 @@
 # Community 545
 
-> 21 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **RELEASES_PASSEES.md** (7 connections) — `docs/archive/RELEASES_PASSEES.md`
 - **Dossiers des releases passées (archive)** (7 connections) — `docs/archive/RELEASES_PASSEES.md`
 - **Le JOUR J 0.6.1 — dossier de la release précédente (préparé le 2026-09-01)** (6 connections) — `docs/archive/RELEASES_PASSEES.md`
 - **Ce que la 0.6.1 emporte, déjà dans `main`** (2 connections) — `docs/archive/RELEASES_PASSEES.md`
 - **Le JOUR J 0.6.2 — dossier préparé le 2026-10-20** (2 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **0.6.3.md** (2 connections) — `docs/release-notes/0.6.3.md`
-- **0.6.4.md** (2 connections) — `docs/release-notes/0.6.4.md`
-- **0.6.5.md** (2 connections) — `docs/release-notes/0.6.5.md`
-- **0.7.0.md** (2 connections) — `docs/release-notes/0.7.0.md`
 - **Dossier 0.6.3 — préparé le 2026-11-10** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
 - **Dossier 0.6.4 — 2026-11-11** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
 - **Dossier 0.6.5 — 2026-11-13** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
@@ -22,27 +17,20 @@
 - **Les trois pas qu'on saute, dans l'ordre** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
 - **Notes de release, EN ANGLAIS, prêtes à coller** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
 - **Notes de release, EN ANGLAIS, prêtes à coller** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **NeoST 0.6.3 — NetUSBee USB and built-in networking** (1 connections) — `docs/release-notes/0.6.3.md`
-- **NeoST 0.6.4** (1 connections) — `docs/release-notes/0.6.4.md`
-- **NeoST 0.6.5** (1 connections) — `docs/release-notes/0.6.5.md`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (3 shared connections)
-- [Community 137](Community_137.md) (1 shared connections)
+- [Community 636](Community_636.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/archive/RELEASES_PASSEES.md`
-- `docs/release-notes/0.6.3.md`
-- `docs/release-notes/0.6.4.md`
-- `docs/release-notes/0.6.5.md`
-- `docs/release-notes/0.7.0.md`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 13 (93%)
+- INFERRED: 1 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

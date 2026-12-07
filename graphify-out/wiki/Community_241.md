@@ -1,39 +1,48 @@
 # Community 241
 
-> 13 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **ErrorModeRig** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **testSccRxErrorMode()** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.write()** (5 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.lockError()** (5 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.pending()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.pop()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.resetError()** (3 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.ErrorModeRig()** (2 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **main()** (2 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **Scc** (1 connections)
-- **channel** (1 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **scc** (1 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **ByteReader** (9 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **ByteWriter** (8 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **SnapshotError** (5 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.ByteReader()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.data()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.size()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **size_t** (4 connections)
+- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **vector** (3 connections)
+- **9. 🔁 Validation du port et questions du 68000** (3 connections) — `TODO.md`
+- **Questions du 68000** (3 connections) — `TODO.md`
+- **.consumed()** (2 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **Dette de l'adaptateur CPU** (2 connections) — `TODO.md`
+- **buffer** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **length** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **position** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **buffer** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **runtime_error** (1 connections)
 
 ## Relationships
 
-- [Community 190](Community_190.md) (4 shared connections)
-- [Community 359](Community_359.md) (3 shared connections)
-- [Community 41](Community_41.md) (3 shared connections)
-- [Community 415](Community_415.md) (3 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
+- [Community 284](Community_284.md) (4 shared connections)
+- [Community 397](Community_397.md) (3 shared connections)
+- [Community 58](Community_58.md) (2 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 391](Community_391.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_rx_error_mode_logic.cpp`
+- `TODO.md`
+- `extern/moira/Moira/MoiraSerialization.h`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (74%)
-- INFERRED: 9 (26%)
+- EXTRACTED: 31 (84%)
+- INFERRED: 6 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

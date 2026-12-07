@@ -1,12 +1,13 @@
 # Community 131
 
-> 66 nodes
+> 70 nodes
 
 ## Key Concepts
 
 - **CdImage** (42 connections) — `src/io/CdImage.hpp`
 - **CdImage.cpp** (30 connections) — `src/io/CdImage.cpp`
 - **Track** (21 connections) — `src/io/CdImage.hpp`
+- **.insert()** (16 connections) — `src/io/CdRom.hpp`
 - **.openCue()** (9 connections) — `src/io/CdImage.hpp`
 - **.open()** (8 connections) — `src/io/CdImage.hpp`
 - **string** (8 connections)
@@ -26,22 +27,23 @@
 - **.catalog()** (3 connections) — `src/io/CdImage.hpp`
 - **.error()** (3 connections) — `src/io/CdImage.hpp`
 - **.rawStored()** (3 connections) — `src/io/CdImage.hpp`
+- **.totalBytes()** (3 connections) — `src/io/CdImage.hpp`
 - **lower()** (3 connections) — `src/io/CdImage.cpp`
-- **parseMsf()** (3 connections) — `src/io/CdImage.cpp`
-- **upper()** (3 connections) — `src/io/CdImage.cpp`
-- *... and 41 more nodes in this community*
+- *... and 45 more nodes in this community*
 
 ## Relationships
 
-- [Community 53](Community_53.md) (36 shared connections)
-- [Community 359](Community_359.md) (4 shared connections)
+- [Community 53](Community_53.md) (38 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
 - [Community 550](Community_550.md) (2 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
 - [Community 228](Community_228.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 - [Community 91](Community_91.md) (1 shared connections)
 - [Community 397](Community_397.md) (1 shared connections)
-- [Community 137](Community_137.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
+- [Community 362](Community_362.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 130 (88%)
-- INFERRED: 17 (12%)
+- EXTRACTED: 134 (84%)
+- INFERRED: 26 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

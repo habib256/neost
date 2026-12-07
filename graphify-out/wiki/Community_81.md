@@ -1,68 +1,70 @@
 # Community 81
 
-> 117 nodes
+> 97 nodes
 
 ## Key Concepts
 
 - **.write8()** (88 connections) — `src/io/Fdc.hpp`
 - **.read8()** (63 connections) — `src/io/Fdc.hpp`
-- **Rig** (22 connections) — `tests/acsi_transfer_logic.cpp`
+- **Rig** (26 connections) — `tests/fdc_force_interrupt_logic.cpp`
 - **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
-- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
-- **Rig** (21 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **Rig** (19 connections) — `tests/fdc_register_logic.cpp`
+- **.writeAcsi()** (18 connections) — `src/io/Fdc.hpp`
+- **Fdc::acsiDmaTransfer()** (17 connections) — `src/io/Fdc.cpp`
 - **FDC WD1772 et DMA** (14 connections) — `docs/MAME_DIVERGENCES.md`
-- **.refreshDriveSide()** (8 connections) — `src/io/Fdc.hpp`
-- **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
-- **.triggerBusError()** (7 connections) — `src/core/Cpu68k.hpp`
-- **.falconScsiWrite()** (6 connections) — `src/io/Fdc.hpp`
+- **4. FDC / DMA disque / ACSI (fdc.c, floppy.c, floppies/*, hdc.c)** (13 connections) — `docs/HATARI_MAPPING.md`
+- **Cartographie Hatari ↔ NeoST — audit de correspondance** (13 connections) — `docs/HATARI_MAPPING.md`
 - **.registerWait()** (6 connections) — `src/io/Fdc.hpp`
-- **.rdStePads()** (5 connections) — `src/core/Bus.hpp`
+- **.writeDmaAddressByte()** (6 connections) — `src/io/Fdc.hpp`
+- **.reg()** (6 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.wrFdc()** (5 connections) — `src/core/Bus.hpp`
-- **.wrStePads()** (5 connections) — `src/core/Bus.hpp`
-- **.syncFalconScsiIrq()** (5 connections) — `src/io/Fdc.hpp`
-- **.mode()** (5 connections) — `tests/acsi_transfer_logic.cpp`
 - **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
-- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.mode()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.data()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.cmd()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **Bus errors et décodage IO** (5 connections) — `docs/MAME_DIVERGENCES.md`
-- *... and 92 more nodes in this community*
+- **.read()** (5 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.rdFdc()** (4 connections) — `src/core/Bus.hpp`
+- **.clearHdcIrq()** (4 connections) — `src/io/Fdc.hpp`
+- **.dmaResetFifo()** (4 connections) — `src/io/Fdc.hpp`
+- **.mode()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.prepare()** (4 connections) — `tests/fdc_acsi_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.isWrite()** (4 connections) — `src/io/Acsi.hpp`
+- *... and 72 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (28 shared connections)
-- [Community 23](Community_23.md) (14 shared connections)
-- [Community 176](Community_176.md) (13 shared connections)
-- [Community 359](Community_359.md) (8 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 159](Community_159.md) (5 shared connections)
+- [Community 12](Community_12.md) (29 shared connections)
+- [Community 103](Community_103.md) (16 shared connections)
+- [Community 4](Community_4.md) (12 shared connections)
+- [Community 176](Community_176.md) (10 shared connections)
+- [Community 23](Community_23.md) (7 shared connections)
+- [Community 24](Community_24.md) (7 shared connections)
+- [Community 359](Community_359.md) (5 shared connections)
+- [Community 423](Community_423.md) (5 shared connections)
+- [Community 215](Community_215.md) (5 shared connections)
+- [Community 223](Community_223.md) (5 shared connections)
 - [Community 125](Community_125.md) (5 shared connections)
 - [Community 233](Community_233.md) (5 shared connections)
-- [Community 99](Community_99.md) (5 shared connections)
-- [Community 191](Community_191.md) (5 shared connections)
-- [Community 127](Community_127.md) (5 shared connections)
-- [Community 195](Community_195.md) (5 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
+- `docs/HATARI_AUTOMATION.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HATARI_MAPPING.md`
 - `docs/MAME_DIVERGENCES.md`
 - `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
-- `tests/acsi_transfer_logic.cpp`
-- `tests/acsi_write_destination_logic.cpp`
 - `tests/fdc_acsi_logic.cpp`
-- `tests/fdc_mount_guard_logic.cpp`
+- `tests/fdc_force_interrupt_logic.cpp`
 - `tests/fdc_register_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 166 (47%)
-- INFERRED: 188 (53%)
+- EXTRACTED: 144 (40%)
+- INFERRED: 217 (60%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,10 +1,10 @@
 # Community 313
 
-> 24 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **RuntimeOptions** (16 connections) — `src/libretro/neost_libretro.cpp`
+- **RuntimeOptions** (17 connections) — `src/libretro/neost_libretro.cpp`
 - **Framing** (7 connections) — `src/libretro/neost_libretro.cpp`
 - **VideoDouble** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **driveSound** (1 connections) — `src/libretro/neost_libretro.cpp`
@@ -22,7 +22,8 @@
 - **hostMouse** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **lowPass** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **midiIn** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **mouseSpeed** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mouseHostGain** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mousePadGain** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **mouseStick** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **overscanMargin** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **Both** (1 connections) — `src/libretro/neost_libretro.cpp`
@@ -32,7 +33,7 @@
 ## Relationships
 
 - [Community 54](Community_54.md) (1 shared connections)
-- [Community 478](Community_478.md) (1 shared connections)
+- [Community 224](Community_224.md) (1 shared connections)
 
 ## Source Files
 
@@ -40,7 +41,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 24 (96%)
+- EXTRACTED: 25 (96%)
 - INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 

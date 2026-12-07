@@ -1,15 +1,20 @@
 # Community 413
 
-> 27 nodes
+> 34 nodes
 
 ## Key Concepts
 
+- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
 - **Passes d'audit et chasses aux bugs** (10 connections) — `docs/IMPLEMENTED.md`
 - **DmaEvent** (9 connections) — `src/core/DmaSound.hpp`
 - **GlueLine** (6 connections) — `src/core/Shifter.hpp`
 - **ColorWrite** (6 connections) — `src/core/Shifter.hpp`
 - **RegEvent** (5 connections) — `src/core/YM2149.hpp`
 - **SyncWrite** (5 connections) — `src/core/Shifter.hpp`
+- **Validé** (4 connections) — `docs/IMPLEMENTED.md`
+- **Bus, bus error & cartouches de diagnostic** (3 connections) — `docs/IMPLEMENTED.md`
+- **Ports, cartouches et clés** (3 connections) — `docs/IMPLEMENTED.md`
+- **FPU MC68881** (2 connections) — `docs/IMPLEMENTED.md`
 - **capW** (1 connections) — `src/core/DmaSound.hpp`
 - **cycle** (1 connections) — `src/core/DmaSound.hpp`
 - **end** (1 connections) — `src/core/DmaSound.hpp`
@@ -24,24 +29,22 @@
 - **borderMask** (1 connections) — `src/core/Shifter.hpp`
 - **displayEndCycle** (1 connections) — `src/core/Shifter.hpp`
 - **displayPixelShift** (1 connections) — `src/core/Shifter.hpp`
-- **displayStartCycle** (1 connections) — `src/core/Shifter.hpp`
-- **frameCycle** (1 connections) — `src/core/Shifter.hpp`
-- **isRes** (1 connections) — `src/core/Shifter.hpp`
-- **val** (1 connections) — `src/core/Shifter.hpp`
-- **cycle** (1 connections) — `src/core/YM2149.hpp`
-- *... and 2 more nodes in this community*
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
 - [Community 396](Community_396.md) (2 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
 - [Community 13](Community_13.md) (1 shared connections)
 - [Community 5](Community_5.md) (1 shared connections)
 - [Community 28](Community_28.md) (1 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 314](Community_314.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 166](Community_166.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 27 (75%)
-- INFERRED: 9 (25%)
+- EXTRACTED: 46 (75%)
+- INFERRED: 15 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

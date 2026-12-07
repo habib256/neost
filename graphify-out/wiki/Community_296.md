@@ -1,53 +1,48 @@
 # Community 296
 
-> 18 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
-- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Disque dur GEMDOS (émulation HD façon Hatari)** (6 connections) — `docs/IMPLEMENTED.md`
-- **filenameInvalidChar()** (5 connections) — `src/io/GemdosHd.cpp`
-- **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **fsfirst_match()** (4 connections) — `src/io/GemdosHd.cpp`
-- **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
-- **Refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
-- **time_t** (3 connections)
-- **.createInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.gemChDir()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.jokerTaken()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.setAutoStart()** (2 connections) — `src/io/GemdosHd.hpp`
-- **dateTime2Tos()** (2 connections) — `src/io/GemdosHd.cpp`
-- **clockProvider_** (2 connections) — `src/io/GemdosHd.hpp`
+- **Refermés** (15 connections) — `docs/HATARI_DIVERGENCES.md`
+- **5. Son (YM2149, DMA STE, Microwire/LMC1992) — `YM2149.cpp`, `DmaSound.cpp` ↔ `psg.c`, `sound.c`, `dmaSnd.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.setStfLowPass()** (4 connections) — `src/core/YM2149.hpp`
+- **.reset()** (3 connections) — `src/io/Mfp.hpp`
+- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.fifoRefill()** (2 connections) — `src/core/DmaSound.hpp`
+- **.fifoSetStereo()** (2 connections) — `src/core/DmaSound.hpp`
+- **.liveCounter()** (2 connections) — `src/core/DmaSound.hpp`
+- **.lmcYmFactor()** (2 connections) — `src/core/DmaSound.hpp`
+- **.onHbl()** (2 connections) — `src/core/DmaSound.hpp`
+- **.startNewFrame()** (2 connections) — `src/core/DmaSound.hpp`
+- **.updateDac()** (2 connections) — `src/core/DmaSound.hpp`
+- **.dacTable()** (2 connections) — `src/core/YM2149.hpp`
 - **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 17](Community_17.md) (7 shared connections)
-- [Community 113](Community_113.md) (7 shared connections)
-- [Community 422](Community_422.md) (3 shared connections)
-- [Community 176](Community_176.md) (2 shared connections)
-- [Community 68](Community_68.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Community 13](Community_13.md) (7 shared connections)
+- [Community 28](Community_28.md) (3 shared connections)
+- [Community 99](Community_99.md) (3 shared connections)
+- [Community 243](Community_243.md) (3 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
 - [Community 423](Community_423.md) (1 shared connections)
+- [Community 461](Community_461.md) (1 shared connections)
 - [Community 62](Community_62.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 256](Community_256.md) (1 shared connections)
+- [Community 159](Community_159.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `src/core/DmaSound.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (58%)
-- INFERRED: 19 (42%)
+- EXTRACTED: 15 (42%)
+- INFERRED: 21 (58%)
 - AMBIGUOUS: 0 (0%)
 
 ---

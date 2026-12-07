@@ -1,55 +1,58 @@
 # Community 74
 
-> 24 nodes
+> 51 nodes
 
 ## Key Concepts
 
-- **Fpu** (56 connections) — `src/io/Fpu.hpp`
-- **.roundMode()** (2 connections) — `src/io/Fpu.hpp`
-- **.trace()** (2 connections) — `src/io/Fpu.hpp`
-- **.stateValid()** (2 connections) — `src/io/Fpu.hpp`
-- **BASE** (1 connections) — `src/io/Fpu.hpp`
-- **buf_** (1 connections) — `src/io/Fpu.hpp`
-- **bufIn_** (1 connections) — `src/io/Fpu.hpp`
-- **bufLen_** (1 connections) — `src/io/Fpu.hpp`
-- **bufPos_** (1 connections) — `src/io/Fpu.hpp`
-- **cmd_** (1 connections) — `src/io/Fpu.hpp`
-- **END** (1 connections) — `src/io/Fpu.hpp`
-- **excVector_** (1 connections) — `src/io/Fpu.hpp`
-- **fp_** (1 connections) — `src/io/Fpu.hpp`
-- **fpcr_** (1 connections) — `src/io/Fpu.hpp`
-- **fpiar_** (1 connections) — `src/io/Fpu.hpp`
-- **fpsr_** (1 connections) — `src/io/Fpu.hpp`
-- **latch_** (1 connections) — `src/io/Fpu.hpp`
-- **pad0_** (1 connections) — `src/io/Fpu.hpp`
-- **pad1_** (1 connections) — `src/io/Fpu.hpp`
-- **pad2_** (1 connections) — `src/io/Fpu.hpp`
-- **pad3_** (1 connections) — `src/io/Fpu.hpp`
-- **present** (1 connections) — `src/io/Fpu.hpp`
-- **response_** (1 connections) — `src/io/Fpu.hpp`
-- **traceCount_** (1 connections) — `src/io/Fpu.hpp`
+- **MidiRing** (42 connections) — `src/net/MidiRing.hpp`
+- **main()** (11 connections) — `tests/midi_ring_logic.cpp`
+- **Stats** (7 connections) — `src/net/MidiRing.hpp`
+- **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
+- **.ingest()** (6 connections) — `src/net/MidiRing.hpp`
+- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
+- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
+- **.encode()** (5 connections) — `src/net/MidiRing.hpp`
+- **.tryPop()** (5 connections) — `src/net/MidiRing.hpp`
+- **App::midiRingApply()** (5 connections) — `src/gui/App.cpp`
+- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
+- **.poll()** (4 connections) — `src/net/MidiRing.hpp`
+- **.open()** (3 connections) — `src/net/MidiRing.hpp`
+- **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
+- **rtrace()** (3 connections) — `src/net/MidiRing.cpp`
+- **specChecks()** (3 connections) — `tests/midi_ring_logic.cpp`
+- **string** (3 connections)
+- **be32()** (2 connections) — `src/net/MidiRing.cpp`
+- **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
+- **.close()** (1 connections) — `src/net/MidiRing.hpp`
+- **.close()** (1 connections) — `src/net/MidiRing.hpp`
+- **.ok()** (1 connections) — `src/net/MidiRing.hpp`
+- **vector** (1 connections)
+- **deque** (1 connections)
+- **string** (1 connections)
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 180](Community_180.md) (19 shared connections)
-- [Community 226](Community_226.md) (8 shared connections)
-- [Community 627](Community_627.md) (2 shared connections)
-- [Community 477](Community_477.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 478](Community_478.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 291](Community_291.md) (9 shared connections)
+- [Community 397](Community_397.md) (6 shared connections)
+- [Community 101](Community_101.md) (6 shared connections)
+- [Community 25](Community_25.md) (3 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 176](Community_176.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
+- `src/gui/App.cpp`
+- `src/net/MidiRing.cpp`
+- `src/net/MidiRing.hpp`
+- `tests/midi_ring_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (92%)
-- INFERRED: 5 (8%)
+- EXTRACTED: 71 (75%)
+- INFERRED: 24 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,35 +1,39 @@
 # Community 334
 
-> 9 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **GmSynth.cpp** (17 connections) — `src/audio/GmSynth.cpp`
-- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
-- **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
-- **GmSynth::panic()** (3 connections) — `src/audio/GmSynth.cpp`
-- **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
-- **path** (2 connections)
-- **tsf** (2 connections)
-- **GmSynth::GmSynth()** (1 connections) — `src/audio/GmSynth.cpp`
+- **EchoClockRig** (13 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **testSccEchoTxClock()** (9 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.receiveSource()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.available()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_tx_clock_logic.cpp`
 - **vector** (1 connections)
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **Source** (1 connections)
+- **channel** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
 
 ## Relationships
 
-- [Community 38](Community_38.md) (8 shared connections)
-- [Community 359](Community_359.md) (3 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 253](Community_253.md) (1 shared connections)
+- [Community 88](Community_88.md) (5 shared connections)
+- [Community 438](Community_438.md) (3 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/GmSynth.cpp`
+- `tests/scc_echo_tx_clock_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 23 (88%)
+- INFERRED: 3 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

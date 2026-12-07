@@ -1,25 +1,27 @@
 # Community 654
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/ikbd_keycode_logic.cpp`
-- **.equal()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **count** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **failures** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **retro_input_descriptor** (6 connections) — `src/libretro/libretro.h`
+- **description** (1 connections) — `src/libretro/libretro.h`
+- **device** (1 connections) — `src/libretro/libretro.h`
+- **id** (1 connections) — `src/libretro/libretro.h`
+- **index** (1 connections) — `src/libretro/libretro.h`
+- **port** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_keycode_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

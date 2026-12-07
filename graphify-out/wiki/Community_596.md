@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.expect()** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **count** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **Checks** (4 connections) — `tests/ikbd_keycode_logic.cpp`
+- **.equal()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **count** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **failures** (1 connections) — `tests/ikbd_keycode_logic.cpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 438](Community_438.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_write_destination_logic.cpp`
+- `tests/ikbd_keycode_logic.cpp`
 
 ## Audit Trail
 

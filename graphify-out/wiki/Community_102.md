@@ -1,53 +1,54 @@
 # Community 102
 
-> 45 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **FdcRig** (16 connections) — `tests/selftest_logic.cpp`
-- **BlitRig** (11 connections) — `tests/selftest_logic.cpp`
-- **SndRig** (11 connections) — `tests/selftest_logic.cpp`
-- **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
-- **Bus** (4 connections)
-- **Fdc** (4 connections)
-- **Scheduler** (4 connections)
-- **.send()** (3 connections) — `tests/selftest_logic.cpp`
-- **.run()** (3 connections) — `tests/selftest_logic.cpp`
-- **initializer_list** (3 connections)
-- **vector** (3 connections)
-- **Blitter** (3 connections)
-- **DmaSound** (3 connections)
-- **Ikbd** (3 connections)
-- **Mfp** (3 connections)
-- **YM2149** (3 connections)
-- **.drain()** (2 connections) — `tests/selftest_logic.cpp`
-- **.BlitRig()** (1 connections) — `tests/selftest_logic.cpp`
-- **.poke16()** (1 connections) — `tests/selftest_logic.cpp`
-- **.peek16()** (1 connections) — `tests/selftest_logic.cpp`
-- **.program()** (1 connections) — `tests/selftest_logic.cpp`
-- **.SndRig()** (1 connections) — `tests/selftest_logic.cpp`
-- **.setStart()** (1 connections) — `tests/selftest_logic.cpp`
-- **.setEnd()** (1 connections) — `tests/selftest_logic.cpp`
-- **.FdcRig()** (1 connections) — `tests/selftest_logic.cpp`
-- *... and 20 more nodes in this community*
+- **DriveSound** (23 connections) — `src/audio/DriveSound.hpp`
+- **DriveSound.cpp** (11 connections) — `src/audio/DriveSound.cpp`
+- **.init()** (4 connections) — `src/audio/DriveSound.hpp`
+- **.onEvent()** (4 connections) — `src/audio/DriveSound.hpp`
+- **.shutdown()** (4 connections) — `src/audio/DriveSound.hpp`
+- **.mix()** (3 connections) — `src/audio/DriveSound.hpp`
+- **.motorStop()** (3 connections) — `src/audio/DriveSound.hpp`
+- **.~DriveSound()** (3 connections) — `src/audio/DriveSound.hpp`
+- **.shutdown()** (2 connections) — `src/audio/DriveSound.hpp`
+- **DriveSound::motorStop()** (2 connections) — `src/audio/DriveSound.cpp`
+- **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
+- **miniaudio** (2 connections)
+- **.motorStop()** (1 connections) — `src/audio/DriveSound.hpp`
+- **.enabled()** (1 connections) — `src/audio/DriveSound.hpp`
+- **.ok()** (1 connections) — `src/audio/DriveSound.hpp`
+- **string** (1 connections)
+- **string** (1 connections)
+- **clickPath_** (1 connections) — `src/audio/DriveSound.hpp`
+- **engine_** (1 connections) — `src/audio/DriveSound.hpp`
+- **motor_** (1 connections) — `src/audio/DriveSound.hpp`
+- **motorPlaying_** (1 connections) — `src/audio/DriveSound.hpp`
+- **seekPath_** (1 connections) — `src/audio/DriveSound.hpp`
+- **startupPath_** (1 connections) — `src/audio/DriveSound.hpp`
+- **tick_** (1 connections) — `src/audio/DriveSound.hpp`
 
 ## Relationships
 
-- [Community 415](Community_415.md) (13 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
-- [Community 329](Community_329.md) (1 shared connections)
-- [Community 104](Community_104.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Community 397](Community_397.md) (4 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 291](Community_291.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 438](Community_438.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/selftest_logic.cpp`
+- `src/audio/DriveSound.cpp`
+- `src/audio/DriveSound.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 70 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 39 (89%)
+- INFERRED: 5 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

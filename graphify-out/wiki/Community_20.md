@@ -1,56 +1,66 @@
 # Community 20
 
-> 36 nodes
+> 60 nodes
 
 ## Key Concepts
 
-- **run_cdrom.py** (31 connections) — `tools/run_cdrom.py`
-- **main()** (15 connections) — `tools/run_cdrom.py`
-- **iso_image()** (13 connections) — `tools/run_cdrom.py`
-- **case_falcon_cd_audio_in()** (12 connections) — `tools/run_libretro.py`
-- **audio_track()** (7 connections) — `tools/run_cdrom.py`
-- **audio_body()** (6 connections) — `tools/run_cdrom.py`
-- **judge()** (6 connections) — `tools/run_cdrom.py`
-- **judge_audio()** (6 connections) — `tools/run_cdrom.py`
-- **judge_sound()** (5 connections) — `tools/run_cdrom.py`
-- **read_wav()** (5 connections) — `tools/run_cdrom.py`
-- **case_cdrom_disc_control()** (5 connections) — `tools/run_libretro.py`
-- **audio_commands()** (4 connections) — `tools/run_cdrom.py`
-- **both16()** (4 connections) — `tools/run_cdrom.py`
-- **both32()** (4 connections) — `tools/run_cdrom.py`
-- **dir_record()** (4 connections) — `tools/run_cdrom.py`
-- **commands()** (3 connections) — `tools/run_cdrom.py`
-- **falcon_mic_preamble()** (3 connections) — `tools/run_cdrom.py`
-- **falcon_unmute_preamble()** (3 connections) — `tools/run_cdrom.py`
-- **run()** (3 connections) — `tools/run_cdrom.py`
-- **send()** (2 connections) — `tools/run_cdrom.py`
-- **scsi_length()** (2 connections) — `tools/run_cdrom.py`
-- **Path** (2 connections)
-- **body()** (1 connections) — `tools/run_cdrom.py`
-- **put()** (1 connections) — `tools/run_cdrom.py`
-- **want()** (1 connections) — `tools/run_cdrom.py`
-- *... and 11 more nodes in this community*
+- **.mmuTranslate()** (26 connections) — `src/core/Bus.hpp`
+- **.normalizeAddress()** (24 connections) — `src/core/Bus.hpp`
+- **.read8Slow()** (20 connections) — `src/core/Bus.hpp`
+- **.busFault()** (17 connections) — `src/core/Bus.hpp`
+- **.wide32()** (17 connections) — `src/core/Bus.hpp`
+- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.dmaWrite8()** (15 connections) — `src/core/Bus.hpp`
+- **.peek8()** (15 connections) — `src/core/Bus.hpp`
+- **.dmaRead8()** (14 connections) — `src/core/Bus.hpp`
+- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
+- **.write8Slow()** (13 connections) — `src/core/Bus.hpp`
+- **.hostRamPtr()** (12 connections) — `src/core/Bus.hpp`
+- **.peekMapped8()** (12 connections) — `src/core/Bus.hpp`
+- **.busFaultN()** (12 connections) — `src/core/Bus.hpp`
+- **.stRamWindowEnd()** (12 connections) — `src/core/Bus.hpp`
+- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
+- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
+- **.busFaultNSlow()** (10 connections) — `src/core/Bus.hpp`
+- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
+- **.heatNoteHostRange()** (9 connections) — `src/core/Bus.hpp`
+- **.protectedBusCycle()** (9 connections) — `src/core/Bus.hpp`
+- **.cartPortSelect()** (9 connections) — `src/core/Bus.hpp`
+- **.ramCycleMask()** (9 connections) — `src/core/Bus.hpp`
+- **DmaSound::fifoRefill()** (9 connections) — `src/core/DmaSound.cpp`
+- **Fdc::onFalconScsiEvent()** (9 connections) — `src/io/Fdc.cpp`
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
-- [Community 204](Community_204.md) (13 shared connections)
-- [Community 247](Community_247.md) (8 shared connections)
-- [Community 3](Community_3.md) (8 shared connections)
-- [Community 36](Community_36.md) (5 shared connections)
-- [Community 80](Community_80.md) (2 shared connections)
-- [Community 632](Community_632.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
-- [Community 333](Community_333.md) (1 shared connections)
+- [Community 14](Community_14.md) (46 shared connections)
+- [Community 359](Community_359.md) (31 shared connections)
+- [Community 402](Community_402.md) (23 shared connections)
+- [Community 100](Community_100.md) (11 shared connections)
+- [Community 27](Community_27.md) (7 shared connections)
+- [Community 230](Community_230.md) (7 shared connections)
+- [Community 130](Community_130.md) (6 shared connections)
+- [Community 548](Community_548.md) (4 shared connections)
+- [Community 113](Community_113.md) (4 shared connections)
+- [Community 423](Community_423.md) (4 shared connections)
+- [Community 540](Community_540.md) (4 shared connections)
+- [Community 81](Community_81.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/run_cdrom.py`
-- `tools/run_libretro.py`
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/MAME_DIVERGENCES.md`
+- `docs/PERFORMANCE.md`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/DmaSound.cpp`
+- `src/io/Fdc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 94 (95%)
-- INFERRED: 5 (5%)
+- EXTRACTED: 134 (38%)
+- INFERRED: 222 (62%)
 - AMBIGUOUS: 0 (0%)
 
 ---

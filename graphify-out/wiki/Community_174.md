@@ -1,19 +1,23 @@
 # Community 174
 
-> 36 nodes
+> 41 nodes
 
 ## Key Concepts
 
+- **.machineType()** (39 connections) — `src/core/Machine.hpp`
 - **DebugReport.cpp** (33 connections) — `src/core/DebugReport.cpp`
 - **report()** (19 connections) — `src/core/DebugReport.cpp`
 - **Out** (18 connections) — `src/core/DebugReport.cpp`
 - **Machine** (17 connections)
+- **.ttRtc()** (13 connections) — `src/core/Bus.hpp`
 - **videlView()** (11 connections) — `src/core/DebugReport.cpp`
-- **ideView()** (10 connections) — `src/core/DebugReport.cpp`
+- **.falconNvram()** (10 connections) — `src/core/Bus.hpp`
 - **mmuView()** (10 connections) — `src/core/DebugReport.cpp`
 - **rtcView()** (10 connections) — `src/core/DebugReport.cpp`
 - **sccView()** (10 connections) — `src/core/DebugReport.cpp`
 - **views()** (9 connections) — `src/core/DebugReport.cpp`
+- **loadRtcFromConfig()** (9 connections) — `src/gui/App.cpp`
+- **snapshotRtc()** (9 connections) — `src/gui/App.cpp`
 - **cpuView()** (8 connections) — `src/core/DebugReport.cpp`
 - **nvramLoad()** (8 connections) — `src/core/DebugReport.cpp`
 - **nvramStore()** (8 connections) — `src/core/DebugReport.cpp`
@@ -25,37 +29,36 @@
 - **scuView()** (5 connections) — `src/core/DebugReport.cpp`
 - **translationLine()** (5 connections) — `src/core/DebugReport.cpp`
 - **parseHex()** (4 connections) — `src/core/DebugReport.cpp`
-- **toHex()** (4 connections) — `src/core/DebugReport.cpp`
-- **falconModeText()** (3 connections) — `src/core/DebugReport.cpp`
-- **nvramChecksumOk()** (3 connections) — `src/core/DebugReport.cpp`
-- **nvramFixChecksum()** (3 connections) — `src/core/DebugReport.cpp`
-- *... and 11 more nodes in this community*
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 150](Community_150.md) (11 shared connections)
-- [Community 100](Community_100.md) (8 shared connections)
+- [Community 100](Community_100.md) (15 shared connections)
+- [Community 397](Community_397.md) (6 shared connections)
+- [Community 85](Community_85.md) (5 shared connections)
+- [Community 57](Community_57.md) (5 shared connections)
+- [Community 214](Community_214.md) (5 shared connections)
+- [Community 88](Community_88.md) (5 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
 - [Community 133](Community_133.md) (4 shared connections)
-- [Community 32](Community_32.md) (4 shared connections)
-- [Community 85](Community_85.md) (4 shared connections)
-- [Community 88](Community_88.md) (3 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 51](Community_51.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 357](Community_357.md) (2 shared connections)
-- [Community 155](Community_155.md) (2 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
+- [Community 163](Community_163.md) (4 shared connections)
+- [Community 172](Community_172.md) (4 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 91](Community_91.md) (3 shared connections)
 
 ## Source Files
 
+- `src/core/Bus.hpp`
 - `src/core/DebugReport.cpp`
 - `src/core/DebugReport.hpp`
+- `src/core/Machine.hpp`
+- `src/gui/App.cpp`
 - `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 115 (73%)
-- INFERRED: 42 (27%)
+- EXTRACTED: 130 (60%)
+- INFERRED: 88 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

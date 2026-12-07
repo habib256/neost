@@ -1,53 +1,70 @@
 # Community 87
 
-> 32 nodes
+> 117 nodes
 
 ## Key Concepts
 
 - **Mt32Synth** (45 connections) — `src/audio/Mt32Synth.hpp`
+- **GmSynth** (40 connections) — `src/audio/GmSynth.hpp`
+- **.produceFrame()** (25 connections) — `src/audio/Audio.hpp`
+- **App::midiOutApply()** (21 connections) — `src/gui/App.cpp`
+- **Mt32Synth.cpp** (21 connections) — `src/audio/Mt32Synth.cpp`
+- **syncConfigUi()** (19 connections) — `src/gui/AppLoop.cpp`
+- **Parser** (15 connections) — `src/audio/MidiMessageParser.hpp`
+- **consumeSynthRequests()** (9 connections) — `src/gui/AppLoop.cpp`
+- **NeostReport** (8 connections) — `src/audio/Mt32Synth.cpp`
+- **.byte()** (8 connections) — `src/audio/MidiMessageParser.hpp`
+- **.open()** (7 connections) — `src/audio/Mt32Synth.hpp`
 - **Event** (5 connections) — `src/audio/Mt32Synth.hpp`
+- **.addStateMsg()** (5 connections) — `src/gui/App.hpp`
+- **.open()** (5 connections) — `src/audio/GmSynth.hpp`
+- **loadRom()** (5 connections) — `src/audio/Mt32Synth.cpp`
+- **Event** (4 connections) — `src/audio/GmSynth.hpp`
+- **.apply()** (4 connections) — `src/audio/GmSynth.hpp`
+- **.byteAt()** (4 connections) — `src/audio/GmSynth.hpp`
+- **.render()** (4 connections) — `src/audio/GmSynth.hpp`
+- **.isOpen()** (4 connections) — `src/audio/GmSynth.hpp`
+- **.lastError()** (4 connections) — `src/audio/GmSynth.hpp`
+- **.delivered()** (4 connections) — `src/audio/MidiInHost.hpp`
+- **.isOpen()** (4 connections) — `src/audio/Mt32Synth.hpp`
 - **.lastError()** (4 connections) — `src/audio/Mt32Synth.hpp`
-- **.model()** (3 connections) — `src/audio/Mt32Synth.hpp`
-- **string** (3 connections)
-- **vector** (2 connections)
-- **.available()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **.available()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **.clearEvents()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **.clearEvents()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **.close()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **.close()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **.panic()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **.panic()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **data_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **error_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **cycle** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **msg** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **sysex** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **gain_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **got_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **inSysex_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **needed_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **outputRate_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **pending_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- *... and 7 more nodes in this community*
+- **freeRom()** (4 connections) — `src/audio/Mt32Synth.cpp`
+- *... and 92 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (7 shared connections)
-- [Community 129](Community_129.md) (4 shared connections)
-- [Community 38](Community_38.md) (3 shared connections)
-- [Community 397](Community_397.md) (2 shared connections)
-- [Community 169](Community_169.md) (2 shared connections)
-- [Community 98](Community_98.md) (2 shared connections)
+- [Community 397](Community_397.md) (12 shared connections)
+- [Community 214](Community_214.md) (12 shared connections)
+- [Community 234](Community_234.md) (9 shared connections)
+- [Community 100](Community_100.md) (8 shared connections)
+- [Community 94](Community_94.md) (8 shared connections)
+- [Community 42](Community_42.md) (6 shared connections)
+- [Community 1](Community_1.md) (3 shared connections)
+- [Community 220](Community_220.md) (3 shared connections)
+- [Community 461](Community_461.md) (2 shared connections)
+- [Community 48](Community_48.md) (2 shared connections)
+- [Community 74](Community_74.md) (2 shared connections)
+- [Community 97](Community_97.md) (2 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `src/audio/Audio.hpp`
+- `src/audio/GmSynth.cpp`
+- `src/audio/GmSynth.hpp`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiMessageParser.hpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/audio/Mt32Synth.cpp`
 - `src/audio/Mt32Synth.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppLoop.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (85%)
-- INFERRED: 8 (15%)
+- EXTRACTED: 173 (70%)
+- INFERRED: 74 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

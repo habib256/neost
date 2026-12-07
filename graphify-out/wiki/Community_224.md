@@ -1,51 +1,58 @@
 # Community 224
 
-> 22 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **Isp1160.cpp** (24 connections) — `src/io/Isp1160.cpp`
-- **.attach()** (8 connections) — `src/io/Isp1160.hpp`
-- **.cartRead()** (6 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::dataPortRead()** (6 connections) — `src/io/Isp1160.cpp`
-- **.dataPortWrite()** (5 connections) — `src/io/Isp1160.hpp`
-- **.finishFifo()** (4 connections) — `src/io/Isp1160.hpp`
-- **.trace()** (4 connections) — `src/io/Isp1160.hpp`
-- **.writeReg()** (4 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::poll()** (4 connections) — `src/io/Isp1160.cpp`
-- **.mouseEvent()** (3 connections) — `src/io/Isp1160.hpp`
-- **.portPower()** (3 connections) — `src/io/Isp1160.hpp`
-- **.readReg()** (3 connections) — `src/io/Isp1160.hpp`
-- **.softReset()** (3 connections) — `src/io/Isp1160.hpp`
-- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
-- **.is32()** (3 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::reset()** (3 connections) — `src/io/Isp1160.cpp`
-- **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
-- **.updateIrq()** (2 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::softReset()** (2 connections) — `src/io/Isp1160.cpp`
-- **Isp1160::updateIrq()** (2 connections) — `src/io/Isp1160.cpp`
-- **string** (1 connections)
-- **Kind** (1 connections)
+- **Modèle d'horloge (`Machine::runFrame`)** (17 connections) — `DEV.md`
+- **DEV.md — Guide développeur NeoST** (14 connections) — `DEV.md`
+- **Architecture** (8 connections) — `DEV.md`
+- **cpuHz()** (7 connections) — `src/core/Pacing.hpp`
+- **Chasse aux P3 ; format d'état v67 (2026-11-12)** (7 connections) — `CHANGELOG.md`
+- **.runFrame()** (6 connections) — `src/core/Machine.hpp`
+- **.samplesForFrame()** (5 connections) — `src/core/Pacing.hpp`
+- **.rollFrameInInstruction_()** (4 connections) — `src/core/Machine.hpp`
+- **cpuHzInt()** (4 connections) — `src/core/Pacing.hpp`
+- **.fps()** (3 connections) — `src/core/Pacing.hpp`
+- **busHzExact()** (3 connections) — `src/core/Pacing.hpp`
+- **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
+- **1. Shifter / synchro CPU-vidéo** (3 connections) — `docs/TEST_SOFTWARE.md`
+- **.requestParkedAbort()** (2 connections) — `src/core/Machine.hpp`
+- **.lastRunFrames()** (2 connections) — `src/core/Machine.hpp`
+- **Ajouter / modifier un composant** (1 connections) — `DEV.md`
+- **Bisect** (1 connections) — `DEV.md`
+- **Builds spécialisés** (1 connections) — `DEV.md`
+- **Chaîne d'interruption (subtile)** (1 connections) — `DEV.md`
+- **Pièges matériels (vérifiés en debug)** (1 connections) — `DEV.md`
+- **Quirk connu — PAS un bug d'émulation** (1 connections) — `docs/TEST_SOFTWARE.md`
 
 ## Relationships
 
-- [Community 45](Community_45.md) (20 shared connections)
-- [Community 359](Community_359.md) (5 shared connections)
-- [Community 369](Community_369.md) (4 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 41](Community_41.md) (5 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 158](Community_158.md) (4 shared connections)
+- [Community 359](Community_359.md) (4 shared connections)
+- [Community 82](Community_82.md) (3 shared connections)
+- [Community 114](Community_114.md) (2 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 138](Community_138.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Isp1160.cpp`
-- `src/io/Isp1160.hpp`
+- `CHANGELOG.md`
+- `DEV.md`
+- `docs/TEST_SOFTWARE.md`
+- `src/core/Machine.hpp`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (80%)
-- INFERRED: 13 (20%)
+- EXTRACTED: 33 (46%)
+- INFERRED: 38 (54%)
 - AMBIGUOUS: 0 (0%)
 
 ---

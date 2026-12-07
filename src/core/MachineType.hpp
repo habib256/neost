@@ -172,7 +172,7 @@ inline MachineType parseMachine(const std::string& s) {
 // 2176k = 2M + 128K et 2560k = 2M + 512K (extensions courantes à barrettes mixtes).
 // Choisie avant le boot ; EmuTOS la détecte en sondant la mémoire (la RAM répond
 // jusqu'à sa taille, échoue au-delà → phystop correct, validé en headless).
-inline std::size_t parseRamBytes(const std::string& s) {
+inline std::size_t parseRamBytesOrZero(const std::string& s) {
     if (s == "256k") return 256u * 1024;
     if (s == "512k") return 512u * 1024;
     if (s == "1m")   return 1024u * 1024;
@@ -182,6 +182,10 @@ inline std::size_t parseRamBytes(const std::string& s) {
     if (s == "4m")   return 4096u * 1024;
     if (s == "10m")  return 10u << 20;
     if (s == "14m")  return 14u << 20;
+    return 0;
+}
+inline std::size_t parseRamBytes(const std::string& s) {
+    if (const auto bytes = parseRamBytesOrZero(s)) return bytes;
     if (!s.empty())                              // même politique que parseMachine : défaut ANNONCÉ
         neost::log::err("[config] unknown mem \"%s\" → 512k (valid: 256k, 512k, 1m, 2m, 2176k, 2560k, 4m, 10m, 14m)\n", s.c_str());
     return 512u * 1024;                          // défaut : 512 Ko
