@@ -1,23 +1,32 @@
 # Community 588
 
-> 2 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **retro_set_input_state()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_input_state_t** (1 connections)
+- **WrittenTrack.hpp** (7 connections) — `src/io/WrittenTrack.hpp`
+- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
+- **WrittenTrack.cpp** (4 connections) — `src/io/WrittenTrack.cpp`
+- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
+- **vector** (1 connections)
+- **Sector** (1 connections)
 
 ## Relationships
 
-- [Community 57](Community_57.md) (1 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
+- [Community 436](Community_436.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/io/WrittenTrack.cpp`
+- `src/io/WrittenTrack.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

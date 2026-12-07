@@ -1,61 +1,52 @@
 # Community 168
 
-> 28 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **testPacing()** (16 connections) — `tests/selftest_logic.cpp`
-- **AudioPacer** (14 connections) — `src/core/Pacing.hpp`
-- **FramePacer** (10 connections) — `src/core/Pacing.hpp`
-- **Chasse aux P3 ; format d'état v67 (2026-11-12)** (8 connections) — `CHANGELOG.md`
-- **cpuHz()** (7 connections) — `src/core/Pacing.hpp`
-- **.resync()** (6 connections) — `src/core/Pacing.hpp`
-- **.runDue()** (6 connections) — `src/core/Pacing.hpp`
-- **frameMillis()** (6 connections) — `src/core/Pacing.hpp`
-- **.samplesForFrame()** (5 connections) — `src/core/Pacing.hpp`
-- **.due()** (5 connections) — `src/core/Pacing.hpp`
-- **cpuHzInt()** (4 connections) — `src/core/Pacing.hpp`
-- **A28 — le servo audio et la cadence rentrent dans le cœur (2026-08-28)** (4 connections) — `CHANGELOG.md`
-- **.applyMasterVolume()** (3 connections) — `src/core/Pacing.hpp`
-- **.fps()** (3 connections) — `src/core/Pacing.hpp`
-- **.advance()** (3 connections) — `src/core/Pacing.hpp`
-- **busHzExact()** (3 connections) — `src/core/Pacing.hpp`
-- **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
-- **.clampStereo()** (2 connections) — `src/core/Pacing.hpp`
-- **.volumeSmoothed()** (2 connections) — `src/core/Pacing.hpp`
-- **.nextDueMs()** (2 connections) — `src/core/Pacing.hpp`
-- **Restes de la chasse : fiches, horloge GEMDOS, STX, Android ; format d'état v65 (2026-11-12)** (2 connections) — `CHANGELOG.md`
-- **.carry()** (1 connections) — `src/core/Pacing.hpp`
-- **kMaxAdjust** (1 connections) — `src/core/Pacing.hpp`
-- **kServoDivisor** (1 connections) — `src/core/Pacing.hpp`
-- **volSmooth_** (1 connections) — `src/core/Pacing.hpp`
-- *... and 3 more nodes in this community*
+- **i32** (32 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Division** (11 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **Ims** (6 connections) — `extern/moira/Moira/StrWriter.h`
+- **.toInt32Truncated()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **Int** (4 connections) — `extern/moira/Moira/StrWriter.h`
+- **.toInt32()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.Ims()** (2 connections) — `extern/moira/Moira/StrWriter.h`
+- **.Int()** (2 connections) — `extern/moira/Moira/StrWriter.h`
+- **divisor** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **quotient** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **rem** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **small** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **unit** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **sz** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (7 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 44](Community_44.md) (4 shared connections)
-- [Community 79](Community_79.md) (3 shared connections)
-- [Community 130](Community_130.md) (3 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 172](Community_172.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 560](Community_560.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 64](Community_64.md) (9 shared connections)
+- [Community 63](Community_63.md) (6 shared connections)
+- [Community 99](Community_99.md) (5 shared connections)
+- [Community 136](Community_136.md) (4 shared connections)
+- [Community 202](Community_202.md) (4 shared connections)
+- [Community 109](Community_109.md) (3 shared connections)
+- [Community 58](Community_58.md) (3 shared connections)
+- [Community 112](Community_112.md) (2 shared connections)
+- [Community 2](Community_2.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
+- [Community 166](Community_166.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Pacing.hpp`
-- `tests/selftest_logic.cpp`
+- `extern/moira/Moira/FPU/FPU.cpp`
+- `extern/moira/Moira/FPU/FpuEnv.h`
+- `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/Moira/StrWriter.h`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (60%)
-- INFERRED: 31 (40%)
+- EXTRACTED: 54 (95%)
+- INFERRED: 3 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

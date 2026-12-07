@@ -1,51 +1,43 @@
 # Community 255
 
-> 22 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **DriveSound** (20 connections) — `src/audio/DriveSound.hpp`
-- **DriveSound.cpp** (11 connections) — `src/audio/DriveSound.cpp`
-- **.init()** (5 connections) — `src/audio/DriveSound.hpp`
-- **.onEvent()** (5 connections) — `src/audio/DriveSound.hpp`
-- **.shutdown()** (5 connections) — `src/audio/DriveSound.hpp`
-- **.mix()** (3 connections) — `src/audio/DriveSound.hpp`
-- **.motorStop()** (3 connections) — `src/audio/DriveSound.hpp`
-- **DriveSound::motorStop()** (2 connections) — `src/audio/DriveSound.cpp`
-- **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
-- **.~DriveSound()** (2 connections) — `src/audio/DriveSound.hpp`
-- **miniaudio** (2 connections)
-- **.enabled()** (1 connections) — `src/audio/DriveSound.hpp`
-- **.ok()** (1 connections) — `src/audio/DriveSound.hpp`
-- **string** (1 connections)
-- **string** (1 connections)
-- **clickPath_** (1 connections) — `src/audio/DriveSound.hpp`
-- **engine_** (1 connections) — `src/audio/DriveSound.hpp`
-- **motor_** (1 connections) — `src/audio/DriveSound.hpp`
-- **motorPlaying_** (1 connections) — `src/audio/DriveSound.hpp`
-- **seekPath_** (1 connections) — `src/audio/DriveSound.hpp`
-- **startupPath_** (1 connections) — `src/audio/DriveSound.hpp`
-- **tick_** (1 connections) — `src/audio/DriveSound.hpp`
+- **mainLoopBody()** (6 connections) — `src/web/main_web.cpp`
+- **produceAudioFrame()** (6 connections) — `src/web/main_web.cpp`
+- **neost_touch_tap()** (5 connections) — `src/web/main_web.cpp`
+- **neost_web_parked_frame()** (5 connections) — `src/web/main_web.cpp`
+- **runDueFrames()** (5 connections) — `src/web/main_web.cpp`
+- **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
+- **touchLeft()** (5 connections) — `src/web/main_web.cpp`
+- **touchRight()** (5 connections) — `src/web/main_web.cpp`
+- **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
+- **neost_touch_buttons()** (4 connections) — `src/web/main_web.cpp`
+- **neost_touch_mouse()** (4 connections) — `src/web/main_web.cpp`
+- **neost_web_tick()** (4 connections) — `src/web/main_web.cpp`
+- **neost_web_park_due()** (3 connections) — `src/web/main_web.cpp`
+- **pollHostInput()** (3 connections) — `src/web/main_web.cpp`
+- **mainLoop()** (2 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 214](Community_214.md) (5 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
+- [Community 68](Community_68.md) (21 shared connections)
+- [Community 428](Community_428.md) (2 shared connections)
+- [Community 495](Community_495.md) (1 shared connections)
+- [Community 190](Community_190.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSound.cpp`
-- `src/audio/DriveSound.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (81%)
-- INFERRED: 8 (19%)
+- EXTRACTED: 43 (91%)
+- INFERRED: 4 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

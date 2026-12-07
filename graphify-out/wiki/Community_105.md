@@ -1,10 +1,11 @@
 # Community 105
 
-> 46 nodes
+> 55 nodes
 
 ## Key Concepts
 
 - **Generator** (38 connections) — `src/audio/MidiTimecode.hpp`
+- **Timecode** (9 connections) — `src/audio/MidiTimecode.hpp`
 - **.advance()** (9 connections) — `src/audio/MidiTimecode.hpp`
 - **.realtime()** (8 connections) — `src/audio/MidiTimecode.hpp`
 - **.anchor()** (7 connections) — `src/audio/MidiOutHost.hpp`
@@ -16,6 +17,8 @@
 - **.whenFor_()** (4 connections) — `src/audio/MidiOutHost.hpp`
 - **.setRate()** (4 connections) — `src/audio/MidiTimecode.hpp`
 - **fromFrames()** (4 connections) — `src/audio/MidiTimecode.hpp`
+- **fullFrame()** (4 connections) — `src/audio/MidiTimecode.hpp`
+- **quarterFrameData()** (4 connections) — `src/audio/MidiTimecode.hpp`
 - **realFps()** (4 connections) — `src/audio/MidiTimecode.hpp`
 - **.clockSeconds()** (3 connections) — `src/audio/MidiTimecode.hpp`
 - **.freewheel()** (3 connections) — `src/audio/MidiTimecode.hpp`
@@ -26,15 +29,12 @@
 - **.slack()** (3 connections) — `src/audio/MidiTimecode.hpp`
 - **.songAt()** (3 connections) — `src/audio/MidiTimecode.hpp`
 - **.songTimeForClock()** (3 connections) — `src/audio/MidiTimecode.hpp`
-- **validRate()** (2 connections) — `src/audio/MidiTimecode.hpp`
-- **time_point** (2 connections)
-- **.Generator()** (1 connections) — `src/audio/MidiTimecode.hpp`
-- *... and 21 more nodes in this community*
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
 - [Community 42](Community_42.md) (9 shared connections)
-- [Community 399](Community_399.md) (7 shared connections)
+- [Community 550](Community_550.md) (8 shared connections)
 - [Community 87](Community_87.md) (2 shared connections)
 - [Community 214](Community_214.md) (1 shared connections)
 
@@ -45,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 79 (88%)
-- INFERRED: 11 (12%)
+- EXTRACTED: 92 (89%)
+- INFERRED: 11 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

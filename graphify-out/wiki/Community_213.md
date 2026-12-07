@@ -1,19 +1,23 @@
 # Community 213
 
-> 17 nodes
+> 21 nodes
 
 ## Key Concepts
 
 - **Rig** (19 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.keyEvent()** (10 connections) — `src/io/Ikbd.hpp`
 - **.advance()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
 - **.next()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
 - **.due()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.cmd()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.customReadDispatch()** (3 connections) — `src/io/Ikbd.hpp`
 - **.data()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.queued()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
 - **.fullRdr()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.keys()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
 - **.drainKeys()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.keys()** (2 connections) — `tests/ikbd_pause_logic.cpp`
 - **.froggies()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **initializer_list** (1 connections)
+- **Fenêtre « Keyboard » : le clavier ST en photo, toutes ses touches cliquables (2026-08-21)** (2 connections) — `CHANGELOG.md`
 - **Ikbd** (1 connections)
 - **Mfp** (1 connections)
 - **Scheduler** (1 connections)
@@ -24,21 +28,28 @@
 
 ## Relationships
 
-- [Community 7](Community_7.md) (4 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
+- [Community 46](Community_46.md) (4 shared connections)
+- [Community 327](Community_327.md) (3 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
+- [Community 281](Community_281.md) (2 shared connections)
 - [Community 359](Community_359.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
+- [Community 299](Community_299.md) (1 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `src/io/Ikbd.hpp`
 - `tests/ikbd_output_capacity_logic.cpp`
+- `tests/ikbd_pause_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (81%)
-- INFERRED: 6 (19%)
+- EXTRACTED: 31 (70%)
+- INFERRED: 13 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

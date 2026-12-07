@@ -1,42 +1,39 @@
 # Community 333
 
-> 16 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **run_spec512_truth.py** (16 connections) — `tools/run_spec512_truth.py`
-- **main()** (13 connections) — `tools/run_spec512_truth.py`
-- **Fat** (6 connections) — `tools/run_spec512_truth.py`
-- **.walk()** (5 connections) — `tools/run_spec512_truth.py`
-- **finish_results()** (5 connections) — `tools/run_spec512_truth.py`
-- **screen_area()** (4 connections) — `tools/run_spec512_truth.py`
-- **decode_spc()** (3 connections) — `tools/run_spec512_truth.py`
-- **decode_spu()** (3 connections) — `tools/run_spec512_truth.py`
-- **.read()** (3 connections) — `tools/run_spec512_truth.py`
-- **read_ppm()** (3 connections) — `tools/run_spec512_truth.py`
-- **render()** (3 connections) — `tools/run_spec512_truth.py`
-- **Path** (2 connections)
-- **.__init__()** (1 connections) — `tools/run_spec512_truth.py`
-- **Couleur RVB 3 bits par pixel (une valeur par composante), décalée de `shift`…** (1 connections) — `tools/run_spec512_truth.py`
-- **Comparer uniquement les machines exécutées, sans masquer leurs régressions.** (1 connections) — `tools/run_spec512_truth.py`
-- **FAT12 d'une disquette .ST, en lecture.** (1 connections) — `tools/run_spec512_truth.py`
+- **png_logic.cpp** (17 connections) — `tests/png_logic.cpp`
+- **testStructure()** (6 connections) — `tests/png_logic.cpp`
+- **testEdges()** (5 connections) — `tests/png_logic.cpp`
+- **testPng()** (5 connections) — `tests/png_logic.cpp`
+- **check()** (4 connections) — `tests/png_logic.cpp`
+- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
+- **sample()** (4 connections) — `tests/png_logic.cpp`
+- **stb_image** (4 connections)
+- **testDeflate()** (3 connections) — `tests/png_logic.cpp`
+- **be32()** (2 connections) — `tests/png_logic.cpp`
+- **vector** (2 connections)
+- **StbImage.cpp** (1 connections) — `src/gui/StbImage.cpp`
 
 ## Relationships
 
-- [Community 226](Community_226.md) (6 shared connections)
-- [Community 471](Community_471.md) (4 shared connections)
-- [Community 3](Community_3.md) (3 shared connections)
-- [Community 207](Community_207.md) (2 shared connections)
-- [Community 204](Community_204.md) (1 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_spec512_truth.py`
+- `src/gui/StbImage.cpp`
+- `tests/png_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (95%)
-- INFERRED: 2 (5%)
+- EXTRACTED: 33 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

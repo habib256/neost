@@ -1,6 +1,6 @@
 # Community 73
 
-> 34 nodes
+> 38 nodes
 
 ## Key Concepts
 
@@ -25,28 +25,29 @@
 - **gen()** (5 connections) — `tools/make_blitter_programs.py`
 - **two_blits()** (5 connections) — `tools/make_blitter_programs.py`
 - **write_hop_byte()** (5 connections) — `tools/make_blitter_programs.py`
+- **case_mouse_source_tuning()** (5 connections) — `tools/run_libretro.py`
 - **gap()** (4 connections) — `tools/make_blitter_programs.py`
 - **start_then()** (4 connections) — `tools/make_blitter_programs.py`
 - **pause_at()** (3 connections) — `tools/make_blitter_programs.py`
-- **.mark()** (2 connections) — `tools/make_blitter_programs.py`
-- *... and 9 more nodes in this community*
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
 - [Community 169](Community_169.md) (3 shared connections)
-- [Community 504](Community_504.md) (1 shared connections)
+- [Community 247](Community_247.md) (2 shared connections)
 - [Community 3](Community_3.md) (1 shared connections)
 - [Community 226](Community_226.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 207](Community_207.md) (1 shared connections)
 - [Community 204](Community_204.md) (1 shared connections)
 
 ## Source Files
 
 - `tools/make_blitter_programs.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 90 (86%)
+- EXTRACTED: 96 (86%)
 - INFERRED: 15 (14%)
 - AMBIGUOUS: 0 (0%)
 

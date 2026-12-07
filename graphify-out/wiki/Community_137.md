@@ -1,66 +1,43 @@
 # Community 137
 
-> 31 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **App::applyConfig()** (42 connections) — `src/gui/App.cpp`
-- **.restartLostSession_()** (36 connections) — `src/core/Machine.hpp`
-- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
-- **.setColorMonitor()** (12 connections) — `src/io/Mfp.hpp`
-- **usatanSelfTest()** (11 connections) — `src/headless/main_headless.cpp`
-- **.sessionConfig()** (10 connections) — `src/core/Machine.hpp`
-- **App::usatanApply()** (9 connections) — `src/gui/App.cpp`
-- **string** (9 connections)
-- **.setFastFdc()** (8 connections) — `src/io/Fdc.hpp`
-- **.unmountAcsi()** (8 connections) — `src/io/Fdc.hpp`
-- **.replaceAcsiImage()** (7 connections) — `src/io/Fdc.hpp`
-- **.setTtHdFloppy()** (6 connections) — `src/core/Bus.hpp`
-- **.core()** (6 connections) — `src/core/Cpu68k.hpp`
-- **.mountAcsi()** (6 connections) — `src/io/Fdc.hpp`
-- **.loadTos()** (6 connections) — `src/core/Machine.hpp`
-- **.acsiMountedPath()** (5 connections) — `src/io/Fdc.hpp`
-- **.setWriteProtect()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.disableUltraSatan()** (4 connections) — `src/core/Machine.hpp`
-- **.ejectCart()** (4 connections) — `src/core/Machine.hpp`
-- **.enableUltraSatan()** (4 connections) — `src/core/Machine.hpp`
-- **.clockPhase64()** (4 connections) — `src/io/Mfp.hpp`
-- **.fastFdc()** (3 connections) — `src/io/Fdc.hpp`
-- **.setAcsiOverlayOrigin()** (3 connections) — `src/io/Fdc.hpp`
-- **.mountedCompanionPath()** (2 connections) — `src/io/Fdc.hpp`
-- **cart** (1 connections) — `src/core/Machine.hpp`
-- *... and 6 more nodes in this community*
+- **Sector** (21 connections) — `src/io/StxImage.hpp`
+- **bitPosition** (1 connections) — `src/io/StxImage.hpp`
+- **checkWeakCrc** (1 connections) — `src/io/StxImage.hpp`
+- **dataOffset** (1 connections) — `src/io/StxImage.hpp`
+- **fdcStatus** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **pData** (1 connections) — `src/io/StxImage.hpp`
+- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
+- **pTiming** (1 connections) — `src/io/StxImage.hpp`
+- **readTime** (1 connections) — `src/io/StxImage.hpp`
+- **saveIndex** (1 connections) — `src/io/StxImage.hpp`
+- **sectorSize** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcSeed** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcStable** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcSuffix** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (19 shared connections)
-- [Community 214](Community_214.md) (19 shared connections)
-- [Community 292](Community_292.md) (9 shared connections)
-- [Community 12](Community_12.md) (9 shared connections)
-- [Community 27](Community_27.md) (7 shared connections)
-- [Community 115](Community_115.md) (6 shared connections)
-- [Community 93](Community_93.md) (6 shared connections)
-- [Community 48](Community_48.md) (6 shared connections)
-- [Community 26](Community_26.md) (6 shared connections)
-- [Community 174](Community_174.md) (6 shared connections)
-- [Community 44](Community_44.md) (6 shared connections)
-- [Community 103](Community_103.md) (6 shared connections)
+- [Community 111](Community_111.md) (1 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Machine.hpp`
-- `src/gui/App.cpp`
-- `src/headless/main_headless.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/GemdosHd.hpp`
-- `src/io/Mfp.hpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 63 (34%)
-- INFERRED: 124 (66%)
+- EXTRACTED: 21 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

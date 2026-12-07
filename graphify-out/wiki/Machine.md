@@ -66,8 +66,8 @@
 - CartridgeKey `EXTRACTED`
 - main() `INFERRED`
 - EmuFiber `EXTRACTED`
-- runDueFrames() `INFERRED`
 - retro_run() `INFERRED`
+- runDueFrames() `INFERRED`
 - run() `INFERRED`
 - testStateLost() `INFERRED`
 - PsgAdcTap `EXTRACTED`

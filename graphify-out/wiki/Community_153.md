@@ -1,6 +1,6 @@
 # Community 153
 
-> 10 nodes
+> 12 nodes
 
 ## Key Concepts
 
@@ -9,18 +9,21 @@
 - **scancodeFor()** (5 connections) — `src/gui/StKeys.cpp`
 - **symbolicForCountry()** (4 connections) — `src/gui/StKeysSymbolic.cpp`
 - **hostKeyName()** (3 connections) — `src/gui/StKeys.cpp`
+- **setCountryFromTos()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
 - **utf8First()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
 - **positionalScancode()** (2 connections) — `src/gui/StKeys.cpp`
 - **setKeyNameHook()** (2 connections) — `src/gui/StKeys.cpp`
 - **symbolicDefault()** (2 connections) — `src/gui/StKeysSymbolic.cpp`
 - **KeyNameHook** (2 connections) — `src/gui/StKeys.hpp`
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 550](Community_550.md) (5 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
 - [Community 44](Community_44.md) (3 shared connections)
 - [Community 114](Community_114.md) (1 shared connections)
 - [Community 359](Community_359.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
 
 ## Source Files
 
@@ -30,8 +33,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 18 (78%)
-- INFERRED: 5 (22%)
+- EXTRACTED: 19 (76%)
+- INFERRED: 6 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,61 +1,50 @@
 # Community 149
 
-> 72 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **run_falcon_video.py** (34 connections) — `tools/run_falcon_video.py`
 - **compare_screenshot.py** (23 connections) — `tools/compare_screenshot.py`
-- **main()** (15 connections) — `tools/run_falcon_video.py`
-- **_read_ppm()** (14 connections) — `tools/compare_screenshot.py`
-- **run_falcon_boot.py** (14 connections) — `tools/run_falcon_boot.py`
-- **check_vscan()** (9 connections) — `tools/run_falcon_video.py`
 - **_load_image()** (8 connections) — `tools/compare_screenshot.py`
-- **check_scan()** (8 connections) — `tools/run_falcon_video.py`
-- **program()** (8 connections) — `tools/run_falcon_video.py`
-- **raster_program()** (8 connections) — `tools/run_falcon_video.py`
-- **scan_program()** (8 connections) — `tools/run_falcon_video.py`
 - **compare()** (7 connections) — `tools/compare_screenshot.py`
-- **main()** (7 connections) — `tools/run_falcon_boot.py`
-- **check_raster()** (7 connections) — `tools/run_falcon_video.py`
-- **expected()** (7 connections) — `tools/run_falcon_video.py`
-- **image_bytes()** (7 connections) — `tools/run_falcon_video.py`
-- **palette_rgb()** (7 connections) — `tools/run_falcon_video.py`
-- **raster_color()** (7 connections) — `tools/run_falcon_video.py`
-- **vscan_program()** (7 connections) — `tools/run_falcon_video.py`
-- **find_active()** (6 connections) — `tools/run_falcon_video.py`
-- **index_at()** (6 connections) — `tools/run_falcon_video.py`
 - **parse_p6()** (5 connections) — `tools/check_ppm_nonuniform.py`
 - **_align_buffer()** (5 connections) — `tools/compare_screenshot.py`
 - **main()** (5 connections) — `tools/compare_screenshot.py`
 - **check_ppm_nonuniform.py** (5 connections) — `tools/check_ppm_nonuniform.py`
-- *... and 47 more nodes in this community*
+- **_read_png()** (4 connections) — `tools/compare_screenshot.py`
+- **Path** (4 connections)
+- **_crop()** (3 connections) — `tools/compare_screenshot.py`
+- **_downscale2()** (3 connections) — `tools/compare_screenshot.py`
+- **parse_zone()** (3 connections) — `tools/compare_screenshot.py`
+- **_print_report()** (3 connections) — `tools/compare_screenshot.py`
+- **main()** (2 connections) — `tools/check_ppm_nonuniform.py`
+- **_region()** (2 connections) — `tools/compare_screenshot.py`
+- **_rgb()** (2 connections) — `tools/compare_screenshot.py`
+- **Décode une image P6 à composantes d'un octet et ramène les couleurs à 0…255.** (1 connections) — `tools/check_ppm_nonuniform.py`
+- **Moyenne 2×2 — oracle Hatari plein écran → résolution NeoST.** (1 connections) — `tools/compare_screenshot.py`
+- **Recadre un plein écran Hatari 2× sur le buffer NeoST 416×276.** (1 connections) — `tools/compare_screenshot.py`
+- **« X,Y,W,H » → rectangle ; refuse une zone vide ou négative.** (1 connections) — `tools/compare_screenshot.py`
+- **Décodeur PNG en Python pur (zlib seulement) : 8 bits, gris/RGB/RGBA (± alpha),…** (1 connections) — `tools/compare_screenshot.py`
 
 ## Relationships
 
-- [Community 471](Community_471.md) (16 shared connections)
-- [Community 3](Community_3.md) (7 shared connections)
-- [Community 207](Community_207.md) (6 shared connections)
-- [Community 204](Community_204.md) (6 shared connections)
-- [Community 8](Community_8.md) (4 shared connections)
-- [Community 226](Community_226.md) (4 shared connections)
-- [Community 169](Community_169.md) (3 shared connections)
-- [Community 350](Community_350.md) (2 shared connections)
-- [Community 101](Community_101.md) (2 shared connections)
-- [Community 247](Community_247.md) (2 shared connections)
-- [Community 30](Community_30.md) (1 shared connections)
+- [Community 3](Community_3.md) (5 shared connections)
+- [Community 471](Community_471.md) (5 shared connections)
+- [Community 169](Community_169.md) (2 shared connections)
+- [Community 207](Community_207.md) (2 shared connections)
+- [Community 226](Community_226.md) (2 shared connections)
+- [Community 204](Community_204.md) (2 shared connections)
+- [Community 350](Community_350.md) (1 shared connections)
 
 ## Source Files
 
 - `tools/check_ppm_nonuniform.py`
 - `tools/compare_screenshot.py`
-- `tools/run_falcon_boot.py`
-- `tools/run_falcon_video.py`
 
 ## Audit Trail
 
-- EXTRACTED: 193 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 54 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,63 +1,64 @@
 # Community 34
 
-> 43 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **testBareBus()** (24 connections) — `tests/heatmap_logic.cpp`
-- **heatmap_logic.cpp** (20 connections) — `tests/heatmap_logic.cpp`
-- **testHuntFixes()** (14 connections) — `tests/heatmap_logic.cpp`
-- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
-- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
-- **.step()** (10 connections) — `src/core/HeatMapView.hpp`
-- **.epoch()** (10 connections) — `src/core/HeatMap.hpp`
-- **.pageSlots()** (10 connections) — `src/core/HeatMap.hpp`
-- **testCpuProgram()** (9 connections) — `tests/heatmap_logic.cpp`
-- **lit()** (8 connections) — `tests/heatmap_logic.cpp`
-- **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
-- **.setHeatSink()** (7 connections) — `src/core/Bus.hpp`
-- **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
-- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
-- **testHeatMap()** (5 connections) — `tests/heatmap_logic.cpp`
-- **.cpuFastLimitNow()** (4 connections) — `src/core/Bus.hpp`
-- **lumaRun()** (4 connections) — `src/core/HeatMapView.cpp`
-- **bootRom()** (4 connections) — `tests/heatmap_logic.cpp`
-- **check()** (4 connections) — `tests/heatmap_logic.cpp`
-- **wordLuma()** (3 connections) — `src/core/HeatMapView.cpp`
-- **program()** (3 connections) — `tests/heatmap_logic.cpp`
-- **vector** (3 connections)
-- **R** (3 connections) — `tests/heatmap_logic.cpp`
-- **.w()** (2 connections) — `tests/heatmap_logic.cpp`
-- **.l()** (2 connections) — `tests/heatmap_logic.cpp`
-- *... and 18 more nodes in this community*
+- **.code()** (75 connections) — `tools/run_falcon_dsp.py`
+- **make_freqswitch_test.py** (9 connections) — `tools/make_freqswitch_test.py`
+- **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
+- **make_poll_test.py** (9 connections) — `tools/make_poll_test.py`
+- **make_spec512_test.py** (9 connections) — `tools/make_spec512_test.py`
+- **make_vblank_test.py** (8 connections) — `tools/make_vblank_test.py`
+- **make_disk()** (7 connections) — `tools/make_blankline_test.py`
+- **boot_disk()** (5 connections) — `tools/make_rtl_screen.py`
+- **w()** (5 connections) — `tools/make_vblank_test.py`
+- **delay()** (4 connections) — `tools/make_blankline_test.py`
+- **relative()** (4 connections) — `tools/make_blankline_test.py`
+- **w()** (4 connections) — `tools/make_poll_entry_test.py`
+- **w()** (4 connections) — `tools/make_poll_test.py`
+- **delay()** (4 connections) — `tools/make_vblank_test.py`
+- **relative()** (4 connections) — `tools/make_vblank_test.py`
+- **label()** (3 connections) — `tools/make_blankline_test.py`
+- **w()** (3 connections) — `tools/make_blankline_test.py`
+- **dbra()** (3 connections) — `tools/make_freqswitch_test.py`
+- **w()** (3 connections) — `tools/make_freqswitch_test.py`
+- **dbra()** (3 connections) — `tools/make_poll_entry_test.py`
+- **lea_pc()** (3 connections) — `tools/make_poll_entry_test.py`
+- **dbra()** (3 connections) — `tools/make_poll_test.py`
+- **lea_pc()** (3 connections) — `tools/make_poll_test.py`
+- **delay()** (3 connections) — `tools/make_rtl_screen.py`
+- **w()** (3 connections) — `tools/make_rtl_screen.py`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 141](Community_141.md) (13 shared connections)
-- [Community 121](Community_121.md) (9 shared connections)
-- [Community 14](Community_14.md) (8 shared connections)
-- [Community 221](Community_221.md) (8 shared connections)
-- [Community 359](Community_359.md) (6 shared connections)
-- [Community 114](Community_114.md) (5 shared connections)
-- [Community 230](Community_230.md) (5 shared connections)
-- [Community 44](Community_44.md) (3 shared connections)
-- [Community 236](Community_236.md) (2 shared connections)
-- [Community 194](Community_194.md) (2 shared connections)
-- [Community 468](Community_468.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 3](Community_3.md) (47 shared connections)
+- [Community 69](Community_69.md) (11 shared connections)
+- [Community 226](Community_226.md) (5 shared connections)
+- [Community 108](Community_108.md) (4 shared connections)
+- [Community 483](Community_483.md) (4 shared connections)
+- [Community 485](Community_485.md) (4 shared connections)
+- [Community 546](Community_546.md) (2 shared connections)
+- [Community 204](Community_204.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/HeatMap.hpp`
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
-- `tests/heatmap_logic.cpp`
+- `tools/make_blankline_test.py`
+- `tools/make_freqswitch_test.py`
+- `tools/make_poll_entry_test.py`
+- `tools/make_poll_test.py`
+- `tools/make_rtl_screen.py`
+- `tools/make_spec512_test.py`
+- `tools/make_vblank_test.py`
+- `tools/run_falcon_dsp.py`
 
 ## Audit Trail
 
-- EXTRACTED: 86 (61%)
-- INFERRED: 54 (39%)
+- EXTRACTED: 87 (54%)
+- INFERRED: 74 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

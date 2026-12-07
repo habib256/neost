@@ -1,24 +1,32 @@
 # Community 562
 
-> 2 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **retro_set_audio_sample_batch()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_audio_sample_batch_t** (1 connections)
+- **FalconMonitor** (7 connections) — `src/core/Bus.hpp`
+- **Bus::falconMonitorType()** (4 connections) — `src/core/Bus.cpp`
+- **Mono** (1 connections) — `src/core/Bus.hpp`
+- **Rgb** (1 connections) — `src/core/Bus.hpp`
+- **Tv** (1 connections) — `src/core/Bus.hpp`
+- **Vga** (1 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 57](Community_57.md) (1 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

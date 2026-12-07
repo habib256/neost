@@ -4,22 +4,22 @@
 
 ## Key Concepts
 
-- **case_touch_mouse_handoff()** (5 connections) — `tools/run_libretro.py`
-- **early_frame()** (1 connections) — `tools/run_libretro.py`
-- **left_down()** (1 connections) — `tools/run_libretro.py`
-- **La souris relative reste disponible avant GEM et reprend le bouton au…** (1 connections) — `tools/run_libretro.py`
+- **Checks** (4 connections) — `tests/fdc_register_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_register_logic.cpp`
+- **count** (1 connections) — `tests/fdc_register_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_register_logic.cpp`
 
 ## Relationships
 
-- [Community 247](Community_247.md) (2 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `tests/fdc_register_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

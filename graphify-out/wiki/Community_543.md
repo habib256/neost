@@ -1,27 +1,28 @@
 # Community 543
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Dest** (6 connections) — `src/core/Crossbar.hpp`
-- **Dac** (1 connections) — `src/core/Crossbar.hpp`
-- **DmaRecord** (1 connections) — `src/core/Crossbar.hpp`
-- **DspRecv** (1 connections) — `src/core/Crossbar.hpp`
-- **ExtOut** (1 connections) — `src/core/Crossbar.hpp`
+- **Stats** (7 connections) — `src/net/MidiRing.hpp`
+- **accepted** (1 connections) — `src/net/MidiRing.hpp`
+- **duplicate** (1 connections) — `src/net/MidiRing.hpp`
+- **foreign** (1 connections) — `src/net/MidiRing.hpp`
+- **lost** (1 connections) — `src/net/MidiRing.hpp`
+- **malformed** (1 connections) — `src/net/MidiRing.hpp`
+- **overflow** (1 connections) — `src/net/MidiRing.hpp`
 
 ## Relationships
 
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `src/net/MidiRing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,23 +1,27 @@
 # Community 565
 
-> 2 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **retro_set_audio_sample()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_audio_sample_t** (1 connections)
+- **Source** (6 connections) — `src/core/HeatMap.hpp`
+- **Blitter** (1 connections) — `src/core/HeatMap.hpp`
+- **Disk** (1 connections) — `src/core/HeatMap.hpp`
+- **Host** (1 connections) — `src/core/HeatMap.hpp`
+- **None** (1 connections) — `src/core/HeatMap.hpp`
+- **Sound** (1 connections) — `src/core/HeatMap.hpp`
 
 ## Relationships
 
-- [Community 57](Community_57.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/core/HeatMap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,6 +1,6 @@
 # Community 412
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
@@ -12,6 +12,7 @@
 - **UInt32** (4 connections)
 - **Z7_CRC_UPDATE_T1_FUNC_NAME()** (3 connections) — `extern/lzma/7zCrc.c`
 - **z7_GetFunc_CrcUpdate()** (2 connections) — `extern/lzma/7zCrc.c`
+- **arm_acle** (2 connections)
 - **Z7_CRC_UPDATE_FUNC** (1 connections)
 - **7zcrcemu** (1 connections)
 - **intrin** (1 connections)
@@ -21,10 +22,10 @@
 - [Community 263](Community_263.md) (3 shared connections)
 - [Community 223](Community_223.md) (2 shared connections)
 - [Community 351](Community_351.md) (2 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
 - [Community 285](Community_285.md) (1 shared connections)
 - [Community 538](Community_538.md) (1 shared connections)
 - [Community 376](Community_376.md) (1 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
 
 ## Source Files
 
@@ -33,7 +34,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 26 (96%)
+- EXTRACTED: 27 (96%)
 - INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 

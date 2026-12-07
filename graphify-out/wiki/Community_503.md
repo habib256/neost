@@ -1,25 +1,28 @@
 # Community 503
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **case_ctr_floppy()** (5 connections) — `tools/run_libretro.py`
-- **pack()** (1 connections) — `tools/run_libretro.py`
-- **record()** (1 connections) — `tools/run_libretro.py`
-- **La disquette CT Raw passe par le chargement, Disc Control et les états.** (1 connections) — `tools/run_libretro.py`
+- **Comparaison des cœurs libretro** (7 connections) — `docs/LIBRETRO.md`
+- **Bureau sur Mega STE, TT et Falcon** (1 connections) — `docs/LIBRETRO.md`
+- **Configuration matérielle par liste** (1 connections) — `docs/LIBRETRO.md`
+- **Mesure sur Atari ST** (1 connections) — `docs/LIBRETRO.md`
+- **Récupération après arrêt du CPU** (1 connections) — `docs/LIBRETRO.md`
+- **Réglages de la souris relative** (1 connections) — `docs/LIBRETRO.md`
+- **État de réveil vidéo ST** (1 connections) — `docs/LIBRETRO.md`
 
 ## Relationships
 
-- [Community 247](Community_247.md) (2 shared connections)
+- [Community 57](Community_57.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `docs/LIBRETRO.md`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,12 +1,12 @@
-# Community 700
+# Community 690
 
 > 3 nodes
 
 ## Key Concepts
 
-- **retro_vfs_interface_info** (3 connections) — `src/libretro/libretro.h`
-- **iface** (1 connections) — `src/libretro/libretro.h`
-- **required_interface_version** (1 connections) — `src/libretro/libretro.h`
+- **retro_vr_frame_state** (3 connections) — `src/libretro/libretro.h`
+- **eyes** (1 connections) — `src/libretro/libretro.h`
+- **flags** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 

@@ -1,36 +1,33 @@
 # Community 400
 
-> 8 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Game** (9 connections) — `tools/libretro_frontend.py`
-- **case_archive_as_disk()** (4 connections) — `tools/run_libretro.py`
-- **setup()** (4 connections) — `tools/run_libretro.py`
-- **case_playlist_edit()** (4 connections) — `tools/run_libretro.py`
-- **case_playlist_empty_slot()** (4 connections) — `tools/run_libretro.py`
-- **Le retrait d'une disquette exige l'éjection préalable du tiroir.** (1 connections) — `tools/run_libretro.py`
-- **Archive dans une liste .m3u ou choisie dans Disc Control : sa disquette est…** (1 connections) — `tools/run_libretro.py`
-- **Retirer le dernier disque sélectionné laisse le lecteur sans sélection.** (1 connections) — `tools/run_libretro.py`
+- **HeatExecState** (11 connections) — `src/core/Cpu68k.cpp`
+- **epoch** (1 connections) — `src/core/Cpu68k.cpp`
+- **kLenSlots** (1 connections) — `src/core/Cpu68k.cpp`
+- **len** (1 connections) — `src/core/Cpu68k.cpp`
+- **pc** (1 connections) — `src/core/Cpu68k.cpp`
+- **pending** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotExt** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotLen** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotOp** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotPc** (1 connections) — `src/core/Cpu68k.cpp`
 
 ## Relationships
 
-- [Community 247](Community_247.md) (7 shared connections)
-- [Community 80](Community_80.md) (3 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 101](Community_101.md) (1 shared connections)
-- [Community 8](Community_8.md) (1 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/libretro_frontend.py`
-- `tools/run_libretro.py`
+- `src/core/Cpu68k.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

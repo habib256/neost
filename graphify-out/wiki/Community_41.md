@@ -1,66 +1,57 @@
 # Community 41
 
-> 31 nodes
+> 49 nodes
 
 ## Key Concepts
 
-- **drawConfigWindow()** (43 connections) — `src/gui/ConfigWindow.cpp`
-- **parseRamBytes()** (16 connections) — `src/core/MachineType.hpp`
-- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
-- **machineRamBytes()** (14 connections) — `src/core/MachineType.hpp`
-- **ramLabel()** (11 connections) — `src/core/MachineType.hpp`
-- **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
-- **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
-- **size_t** (10 connections)
-- **tosUnsupportedMachine()** (9 connections) — `src/core/MachineType.hpp`
-- **machineSummary()** (9 connections) — `src/gui/MachineSummary.hpp`
-- **pickMachineForRom()** (8 connections) — `src/gui/ConfigWindow.cpp`
-- **2. Plan mémoire figé** (8 connections) — `docs/HYPOTHESES_ST.md`
-- **tosHeaderIsEmuTos()** (7 connections) — `src/core/MachineType.hpp`
-- **drawFloppyWindow()** (7 connections) — `src/gui/ConfigWindow.cpp`
-- **tosHeaderVersion()** (6 connections) — `src/core/MachineType.hpp`
-- **machineLabel()** (6 connections) — `src/gui/ConfigWindow.cpp`
-- **testRamDisplay()** (6 connections) — `tests/selftest_logic.cpp`
-- **string** (6 connections)
-- **parseRamBytesOrZero()** (5 connections) — `src/core/MachineType.hpp`
-- **ramDisplayName()** (5 connections) — `src/core/MachineType.hpp`
-- **pickRomForMachine()** (5 connections) — `src/gui/ConfigWindow.cpp`
-- **tosImageBase()** (4 connections) — `src/core/MachineType.hpp`
-- **sameRom()** (4 connections) — `src/gui/ConfigWindow.cpp`
-- **ConfigUi** (4 connections)
-- **1. Bus & mémoire (ioMem.c, cpu/memory.c, stMemory.c)** (4 connections) — `docs/HATARI_MAPPING.md`
-- *... and 6 more nodes in this community*
+- **GmSynth** (37 connections) — `src/audio/GmSynth.hpp`
+- **GmSynth.cpp** (17 connections) — `src/audio/GmSynth.cpp`
+- **Parser** (15 connections) — `src/audio/MidiMessageParser.hpp`
+- **.byte()** (8 connections) — `src/audio/MidiMessageParser.hpp`
+- **.open()** (6 connections) — `src/audio/GmSynth.hpp`
+- **.byteAt()** (5 connections) — `src/audio/GmSynth.hpp`
+- **.render()** (5 connections) — `src/audio/GmSynth.hpp`
+- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
+- **Event** (4 connections) — `src/audio/GmSynth.hpp`
+- **.apply()** (4 connections) — `src/audio/GmSynth.hpp`
+- **.soundFont()** (4 connections) — `src/audio/GmSynth.hpp`
+- **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
+- **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
+- **GmSynth::panic()** (3 connections) — `src/audio/GmSynth.cpp`
+- **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
+- **string** (3 connections)
+- **GmSynth::clearEvents()** (2 connections) — `src/audio/GmSynth.cpp`
+- **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
+- **path** (2 connections)
+- **tsf** (2 connections)
+- **.available()** (1 connections) — `src/audio/GmSynth.hpp`
+- **.clearEvents()** (1 connections) — `src/audio/GmSynth.hpp`
+- **.close()** (1 connections) — `src/audio/GmSynth.hpp`
+- **.panic()** (1 connections) — `src/audio/GmSynth.hpp`
+- **GmSynth::GmSynth()** (1 connections) — `src/audio/GmSynth.cpp`
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (23 shared connections)
-- [Community 550](Community_550.md) (19 shared connections)
-- [Community 14](Community_14.md) (17 shared connections)
-- [Community 18](Community_18.md) (8 shared connections)
-- [Community 57](Community_57.md) (6 shared connections)
-- [Community 93](Community_93.md) (6 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 44](Community_44.md) (5 shared connections)
-- [Community 26](Community_26.md) (5 shared connections)
-- [Community 48](Community_48.md) (4 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 137](Community_137.md) (3 shared connections)
+- [Community 87](Community_87.md) (10 shared connections)
+- [Community 214](Community_214.md) (6 shared connections)
+- [Community 44](Community_44.md) (6 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
+- [Community 416](Community_416.md) (1 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
-- `docs/HYPOTHESES_ST.md`
-- `src/core/Bus.hpp`
-- `src/core/MachineType.hpp`
-- `src/gui/App.cpp`
-- `src/gui/ConfigWindow.cpp`
-- `src/gui/MachineSummary.hpp`
-- `tests/selftest_logic.cpp`
+- `src/audio/GmSynth.cpp`
+- `src/audio/GmSynth.hpp`
+- `src/audio/MidiMessageParser.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 82 (44%)
-- INFERRED: 104 (56%)
+- EXTRACTED: 77 (79%)
+- INFERRED: 21 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

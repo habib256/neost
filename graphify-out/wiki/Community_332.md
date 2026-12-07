@@ -1,41 +1,44 @@
 # Community 332
 
-> 13 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **run_bus030_bench.py** (16 connections) — `tools/run_bus030_bench.py`
-- **main()** (6 connections) — `tools/run_bus030_bench.py`
-- **entracte_prg()** (5 connections) — `tools/run_bus030_bench.py`
-- **bus030_prg()** (4 connections) — `tools/run_bus030_bench.py`
-- **prg()** (4 connections) — `tools/run_bus030_bench.py`
-- **falcon_nvram_hex()** (3 connections) — `tools/run_bus030_bench.py`
-- **run()** (3 connections) — `tools/run_bus030_bench.py`
-- **w()** (3 connections) — `tools/run_bus030_bench.py`
-- **machines()** (2 connections) — `tools/run_bus030_bench.py`
-- **Copie la routine sur une adresse multiple de 16 (comme $1F400), vide les…** (1 connections) — `tools/run_bus030_bench.py`
-- **NVRAM d'usine de NeoST, mode de démarrage `boot_mode` (cf. run_falcon_demos.py).** (1 connections) — `tools/run_bus030_bench.py`
-- **Banc des cycles de bus du 68030 (Falcon, TT) : boucles chronométrées par la…** (1 connections) — `tools/run_bus030_bench.py`
-- **En-tête GEMDOS $601A ; drapeaux 7 (chargement, Malloc et pile en TT-RAM) si…** (1 connections) — `tools/run_bus030_bench.py`
+- **Fdc::onFdcEvent()** (17 connections) — `src/io/Fdc.cpp`
+- **Refermés** (11 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.indexCheckUpdate()** (5 connections) — `src/io/Fdc.hpp`
+- **.sectorsCountView()** (4 connections) — `src/io/StxImage.hpp`
+- **.updateMotorStop()** (3 connections) — `src/io/Fdc.hpp`
+- **.updateWriteSectors()** (3 connections) — `src/io/Fdc.hpp`
+- **.updateWriteTrack()** (3 connections) — `src/io/Fdc.hpp`
+- **.updateReadSectors()** (2 connections) — `src/io/Fdc.hpp`
+- **.updateReadTrack()** (2 connections) — `src/io/Fdc.hpp`
+- **.updateRestore()** (2 connections) — `src/io/Fdc.hpp`
+- **.updateSeek()** (2 connections) — `src/io/Fdc.hpp`
+- **.updateStep()** (2 connections) — `src/io/Fdc.hpp`
 
 ## Relationships
 
-- [Community 471](Community_471.md) (2 shared connections)
-- [Community 30](Community_30.md) (1 shared connections)
-- [Community 207](Community_207.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 226](Community_226.md) (1 shared connections)
-- [Community 204](Community_204.md) (1 shared connections)
+- [Community 12](Community_12.md) (17 shared connections)
+- [Community 82](Community_82.md) (4 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
+- [Community 241](Community_241.md) (1 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
+- [Community 111](Community_111.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_bus030_bench.py`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 26 (60%)
+- INFERRED: 17 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,67 +1,64 @@
 # Community 48
 
-> 85 nodes
+> 54 nodes
 
 ## Key Concepts
 
 - **main()** (98 connections) — `src/headless/main_headless.cpp`
 - **Rewind** (29 connections) — `src/core/Rewind.hpp`
-- **Tracer** (23 connections) — `src/core/Tracer.hpp`
 - **.onFrame()** (16 connections) — `src/core/Rewind.hpp`
 - **.stepBack()** (16 connections) — `src/core/Rewind.hpp`
 - **.blocker()** (15 connections) — `src/core/Rewind.hpp`
 - **testMediaState()** (12 connections) — `tests/libretro_frontier_logic.cpp`
-- **FalconCpu** (11 connections) — `src/core/MachineType.hpp`
-- **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
 - **Rewind.cpp** (11 connections) — `src/core/Rewind.cpp`
-- **parseFalconCpu()** (8 connections) — `src/core/MachineType.hpp`
 - **Snap** (7 connections) — `src/core/Rewind.hpp`
-- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
-- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
-- **.open()** (5 connections) — `src/core/Tracer.hpp`
+- **argKeys()** (6 connections) — `src/headless/main_headless.cpp`
+- **stScancode()** (6 connections) — `src/headless/main_headless.cpp`
 - **.setBudget()** (5 connections) — `src/core/Rewind.hpp`
-- **falconCpuIs040()** (5 connections) — `src/core/MachineType.hpp`
 - **argInt()** (5 connections) — `src/headless/main_headless.cpp`
-- **.close()** (4 connections) — `src/core/Tracer.hpp`
 - **.acsiActive()** (4 connections) — `src/io/Fdc.hpp`
 - **.lastLoadReset()** (4 connections) — `src/core/Machine.hpp`
-- **.ultraSatanEnabled()** (4 connections) — `src/core/Machine.hpp`
 - **Rewind::bytes()** (4 connections) — `src/core/Rewind.cpp`
-- **falconCpuName()** (4 connections) — `src/core/MachineType.hpp`
 - **argHex()** (4 connections) — `src/headless/main_headless.cpp`
-- *... and 60 more nodes in this community*
+- **argU32()** (4 connections) — `src/headless/main_headless.cpp`
+- **badArg()** (4 connections) — `src/headless/main_headless.cpp`
+- **readFile()** (4 connections) — `tests/libretro_frontier_logic.cpp`
+- **writeFile()** (4 connections) — `tests/libretro_frontier_logic.cpp`
+- **.mfpPhaseForSeed()** (3 connections) — `src/core/Machine.hpp`
+- **.trim()** (3 connections) — `src/core/Rewind.hpp`
+- **.stxWrites()** (3 connections) — `src/io/Fdc.hpp`
+- **.setInterval()** (3 connections) — `src/core/Rewind.hpp`
+- **argFrame()** (3 connections) — `src/headless/main_headless.cpp`
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (24 shared connections)
-- [Community 10](Community_10.md) (17 shared connections)
-- [Community 214](Community_214.md) (15 shared connections)
-- [Community 27](Community_27.md) (9 shared connections)
-- [Community 291](Community_291.md) (7 shared connections)
+- [Community 214](Community_214.md) (20 shared connections)
+- [Community 550](Community_550.md) (13 shared connections)
+- [Community 10](Community_10.md) (13 shared connections)
+- [Community 18](Community_18.md) (13 shared connections)
+- [Community 12](Community_12.md) (9 shared connections)
+- [Community 87](Community_87.md) (8 shared connections)
+- [Community 359](Community_359.md) (7 shared connections)
 - [Community 93](Community_93.md) (7 shared connections)
-- [Community 137](Community_137.md) (6 shared connections)
-- [Community 26](Community_26.md) (6 shared connections)
-- [Community 189](Community_189.md) (5 shared connections)
-- [Community 220](Community_220.md) (5 shared connections)
-- [Community 87](Community_87.md) (4 shared connections)
-- [Community 172](Community_172.md) (4 shared connections)
+- [Community 172](Community_172.md) (6 shared connections)
+- [Community 100](Community_100.md) (6 shared connections)
+- [Community 362](Community_362.md) (4 shared connections)
+- [Community 32](Community_32.md) (4 shared connections)
 
 ## Source Files
 
 - `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
 - `src/core/Rewind.cpp`
 - `src/core/Rewind.hpp`
-- `src/core/Tracer.cpp`
-- `src/core/Tracer.hpp`
 - `src/headless/main_headless.cpp`
 - `src/io/Fdc.hpp`
 - `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 173 (58%)
-- INFERRED: 127 (42%)
+- EXTRACTED: 127 (54%)
+- INFERRED: 108 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

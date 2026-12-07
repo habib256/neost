@@ -1,9 +1,12 @@
 # Community 98
 
-> 29 nodes
+> 52 nodes
 
 ## Key Concepts
 
+- **machineHas68030()** (45 connections) — `src/core/MachineType.hpp`
+- **run()** (26 connections) — `src/headless/Server.cpp`
+- **Server.cpp** (18 connections) — `src/headless/Server.cpp`
 - **.width()** (14 connections) — `src/core/Shifter.hpp`
 - **.height()** (12 connections) — `src/core/Shifter.hpp`
 - **.pixels()** (12 connections) — `src/core/Shifter.hpp`
@@ -12,54 +15,54 @@
 - **frameScale()** (10 connections) — `src/libretro/neost_libretro.cpp`
 - **beginDraw()** (9 connections) — `src/gui/AppLoop.cpp`
 - **retro_get_system_av_info()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **applyPointer()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **Slot** (8 connections) — `src/headless/Server.cpp`
 - **geometryFor()** (8 connections) — `src/libretro/neost_libretro.cpp`
 - **presentVideo()** (8 connections) — `src/libretro/neost_libretro.cpp`
 - **sendFrame()** (8 connections) — `src/libretro/neost_libretro.cpp`
 - **aspectFor()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **.desktopMousePosition()** (6 connections) — `src/core/Machine.hpp`
-- **screenHash()** (6 connections) — `src/headless/Observe.hpp`
+- **.setStePadInput()** (6 connections) — `src/core/Bus.hpp`
+- **.setJoysticks()** (6 connections) — `src/core/Machine.hpp`
+- **applyJoy()** (6 connections) — `src/headless/Server.cpp`
 - **fillAvInfo()** (6 connections) — `src/libretro/neost_libretro.cpp`
 - **retro_system_av_info** (5 connections) — `src/libretro/libretro.h`
 - **stContentRegion()** (5 connections) — `src/gui/StScreenView.cpp`
+- **arity()** (5 connections) — `src/headless/Server.cpp`
 - **presentPaused()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **FrameScale** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **Machine** (1 connections)
-- **geometry** (1 connections) — `src/libretro/libretro.h`
-- **timing** (1 connections) — `src/libretro/libretro.h`
-- **x** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **y** (1 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 4 more nodes in this community*
+- **string** (5 connections)
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 57](Community_57.md) (14 shared connections)
-- [Community 5](Community_5.md) (14 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
+- [Community 57](Community_57.md) (22 shared connections)
+- [Community 214](Community_214.md) (13 shared connections)
+- [Community 18](Community_18.md) (12 shared connections)
+- [Community 314](Community_314.md) (9 shared connections)
+- [Community 402](Community_402.md) (7 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 182](Community_182.md) (6 shared connections)
 - [Community 14](Community_14.md) (4 shared connections)
-- [Community 79](Community_79.md) (3 shared connections)
-- [Community 172](Community_172.md) (3 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
-- [Community 319](Community_319.md) (3 shared connections)
-- [Community 68](Community_68.md) (3 shared connections)
-- [Community 214](Community_214.md) (3 shared connections)
-- [Community 182](Community_182.md) (3 shared connections)
-- [Community 167](Community_167.md) (3 shared connections)
+- [Community 87](Community_87.md) (4 shared connections)
+- [Community 172](Community_172.md) (4 shared connections)
+- [Community 44](Community_44.md) (4 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
 
 ## Source Files
 
+- `src/core/Bus.hpp`
 - `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
 - `src/core/Shifter.hpp`
 - `src/gui/AppLoop.cpp`
 - `src/gui/StScreenView.cpp`
-- `src/headless/Observe.hpp`
+- `src/headless/Server.cpp`
+- `src/io/Ikbd.hpp`
 - `src/libretro/libretro.h`
 - `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 71 (59%)
-- INFERRED: 50 (41%)
+- EXTRACTED: 114 (52%)
+- INFERRED: 106 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

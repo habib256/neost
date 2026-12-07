@@ -1,68 +1,54 @@
 # Community 115
 
-> 34 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **consumeMediaRequests()** (49 connections) — `src/gui/AppLoop.cpp`
-- **.changeCdRom()** (13 connections) — `src/io/FalconIde.hpp`
-- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **.changeCdRom()** (12 connections) — `src/io/Ncr5380.hpp`
-- **string** (12 connections)
-- **.mount()** (11 connections) — `src/io/TtScsi.hpp`
-- **applyDrives()** (11 connections) — `src/android/main_android.cpp`
-- **.unmount()** (10 connections) — `src/io/FalconIde.hpp`
-- **.eject()** (9 connections) — `src/io/CdRom.hpp`
-- **.changeScsiCdRom()** (9 connections) — `src/core/Machine.hpp`
-- **drawHardDiskPage()** (9 connections) — `src/gui/MediaPages.cpp`
-- **.mountCdRom()** (8 connections) — `src/io/Ncr5380.hpp`
-- **.connectScsiCdRom()** (8 connections) — `src/core/Machine.hpp`
-- **neost_mount_hd()** (8 connections) — `src/web/main_web.cpp`
-- **CdAudioRoute** (7 connections) — `src/core/Machine.hpp`
-- **.isCdRom()** (7 connections) — `src/io/FalconIde.hpp`
-- **.cdAudioRouteNamed()** (7 connections) — `src/core/Machine.hpp`
-- **.connectIdeCdRom()** (7 connections) — `src/core/Machine.hpp`
-- **.loadCart()** (7 connections) — `src/core/Machine.hpp`
-- **.hasImage()** (6 connections) — `src/io/CdRom.hpp`
-- **.removalPrevented()** (6 connections) — `src/io/CdRom.hpp`
-- **.unmount()** (6 connections) — `src/io/TtScsi.hpp`
-- **.changeIdeCdRom()** (5 connections) — `src/core/Machine.hpp`
-- **.disconnectScsiCdRom()** (5 connections) — `src/core/Machine.hpp`
-- **.resetDmac()** (4 connections) — `src/io/TtScsi.hpp`
-- *... and 9 more nodes in this community*
+- **CompDisks.cpp** (27 connections) — `src/io/CompDisks.cpp`
+- **string** (22 connections)
+- **.readCatalogue()** (14 connections) — `src/io/CompDisks.hpp`
+- **testCompDisks()** (12 connections) — `tests/selftest_logic.cpp`
+- **.find()** (9 connections) — `src/io/CompDisks.hpp`
+- **.findCatalogue()** (9 connections) — `src/io/CompDisks.hpp`
+- **.findFingerprint()** (7 connections) — `src/io/CompDisks.hpp`
+- **.load()** (7 connections) — `src/io/CompDisks.hpp`
+- **.loadSupplement()** (7 connections) — `src/io/CompDisks.hpp`
+- **.loadFromText()** (6 connections) — `src/io/CompDisks.hpp`
+- **.loadLegendIndex()** (6 connections) — `src/io/CompDisks.hpp`
+- **.loadLocalIndex()** (6 connections) — `src/io/CompDisks.hpp`
+- **.loadFingerprints()** (5 connections) — `src/io/CompDisks.hpp`
+- **.loadLgdIndex()** (5 connections) — `src/io/CompDisks.hpp`
+- **lowerAscii()** (5 connections) — `src/io/CompDisks.cpp`
+- **normalizedStem()** (5 connections) — `src/io/CompDisks.cpp`
+- **splitDiskName()** (5 connections) — `src/io/CompDisks.cpp`
+- **stemOf()** (5 connections) — `src/io/CompDisks.cpp`
+- **diskLetters()** (4 connections) — `src/io/CompDisks.cpp`
+- **normalizedSuperGauStem()** (4 connections) — `src/io/CompDisks.cpp`
+- **readText()** (4 connections) — `src/io/CompDisks.cpp`
+- **LocalIndex** (1 connections)
 
 ## Relationships
 
-- [Community 85](Community_85.md) (19 shared connections)
-- [Community 214](Community_214.md) (17 shared connections)
-- [Community 10](Community_10.md) (16 shared connections)
-- [Community 548](Community_548.md) (12 shared connections)
-- [Community 174](Community_174.md) (12 shared connections)
-- [Community 53](Community_53.md) (10 shared connections)
-- [Community 137](Community_137.md) (6 shared connections)
-- [Community 131](Community_131.md) (5 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 68](Community_68.md) (5 shared connections)
-- [Community 57](Community_57.md) (4 shared connections)
-- [Community 91](Community_91.md) (4 shared connections)
+- [Community 235](Community_235.md) (15 shared connections)
+- [Community 334](Community_334.md) (10 shared connections)
+- [Community 214](Community_214.md) (6 shared connections)
+- [Community 44](Community_44.md) (5 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/main_android.cpp`
-- `src/core/Machine.hpp`
-- `src/gui/App.cpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/MediaPages.cpp`
-- `src/io/CdRom.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Ncr5380.hpp`
-- `src/io/TtScsi.hpp`
-- `src/web/main_web.cpp`
+- `src/io/CompDisks.cpp`
+- `src/io/CompDisks.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 77 (38%)
-- INFERRED: 127 (62%)
+- EXTRACTED: 89 (81%)
+- INFERRED: 21 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

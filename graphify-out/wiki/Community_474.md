@@ -1,32 +1,30 @@
 # Community 474
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
-- **hashImageBytes()** (7 connections) — `src/util/ImageKey.hpp`
-- **imageKey()** (5 connections) — `src/util/ImageKey.hpp`
-- **imageNameHash()** (5 connections) — `src/util/ImageKey.hpp`
-- **path** (2 connections)
-- **string** (2 connections)
-- **size_t** (1 connections)
+- **DateTime** (8 connections) — `src/io/Rtc.hpp`
+- **day** (1 connections) — `src/io/Rtc.hpp`
+- **hour** (1 connections) — `src/io/Rtc.hpp`
+- **min** (1 connections) — `src/io/Rtc.hpp`
+- **month** (1 connections) — `src/io/Rtc.hpp`
+- **sec** (1 connections) — `src/io/Rtc.hpp`
+- **wday** (1 connections) — `src/io/Rtc.hpp`
+- **year** (1 connections) — `src/io/Rtc.hpp`
 
 ## Relationships
 
-- [Community 57](Community_57.md) (6 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 102](Community_102.md) (4 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/ImageKey.hpp`
+- `src/io/Rtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (54%)
-- INFERRED: 11 (46%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

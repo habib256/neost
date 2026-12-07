@@ -1,11 +1,10 @@
 # Community 239
 
-> 88 nodes
+> 84 nodes
 
 ## Key Concepts
 
 - **Session** (102 connections) — `src/libretro/neost_libretro.cpp`
-- **PointerAction** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **RETROK_LAST** (2 connections) — `src/libretro/libretro.h`
 - **pair** (1 connections)
 - **unique_ptr** (1 connections)
@@ -29,22 +28,22 @@
 - **driveAudioRate** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **driveBLabel** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **driveDoubleSided** (1 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 63 more nodes in this community*
+- **ejected** (1 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 59 more nodes in this community*
 
 ## Relationships
 
-- [Community 57](Community_57.md) (3 shared connections)
-- [Community 195](Community_195.md) (2 shared connections)
-- [Community 283](Community_283.md) (2 shared connections)
-- [Community 79](Community_79.md) (2 shared connections)
+- [Community 57](Community_57.md) (7 shared connections)
+- [Community 79](Community_79.md) (3 shared connections)
 - [Community 196](Community_196.md) (2 shared connections)
 - [Community 18](Community_18.md) (1 shared connections)
-- [Community 168](Community_168.md) (1 shared connections)
 - [Community 462](Community_462.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
+- [Community 629](Community_629.md) (1 shared connections)
 - [Community 487](Community_487.md) (1 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
+- [Community 283](Community_283.md) (1 shared connections)
+- [Community 649](Community_649.md) (1 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
+- [Community 55](Community_55.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 106 (100%)
+- EXTRACTED: 103 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

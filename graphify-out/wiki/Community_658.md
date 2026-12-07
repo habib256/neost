@@ -1,27 +1,25 @@
 # Community 658
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Source** (6 connections) — `src/core/Crossbar.hpp`
-- **Adc** (1 connections) — `src/core/Crossbar.hpp`
-- **DmaPlay** (1 connections) — `src/core/Crossbar.hpp`
-- **DspXmit** (1 connections) — `src/core/Crossbar.hpp`
-- **ExtIn** (1 connections) — `src/core/Crossbar.hpp`
+- **Checks** (4 connections) — `tests/fdc_acsi_logic.cpp`
+- **.expect()** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **count** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_acsi_logic.cpp`
 
 ## Relationships
 
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `tests/fdc_acsi_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

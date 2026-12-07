@@ -1,6 +1,6 @@
 # Community 171
 
-> 28 nodes
+> 27 nodes
 
 ## Key Concepts
 
@@ -17,7 +17,6 @@
 - **dimUsedCases()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **stImage()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **stxReadOnlyCase()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **DiskImageCodec.hpp** (6 connections) — `src/io/DiskImageCodec.hpp`
 - **TempDir** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **readFile()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **stxImage()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
@@ -29,29 +28,28 @@
 - **.TempDir()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **.equal()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **unique_ptr** (1 connections)
-- *... and 3 more nodes in this community*
+- **count** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
 - [Community 359](Community_359.md) (13 shared connections)
-- [Community 189](Community_189.md) (4 shared connections)
-- [Community 44](Community_44.md) (3 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
+- [Community 12](Community_12.md) (3 shared connections)
+- [Community 46](Community_46.md) (2 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
 - [Community 117](Community_117.md) (1 shared connections)
-- [Community 394](Community_394.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 - [Community 122](Community_122.md) (1 shared connections)
-- [Community 302](Community_302.md) (1 shared connections)
+- [Community 394](Community_394.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/DiskImageCodec.hpp`
 - `tests/fdc_mount_guard_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 99 (97%)
+- EXTRACTED: 94 (97%)
 - INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 

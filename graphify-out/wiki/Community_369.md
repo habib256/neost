@@ -1,65 +1,67 @@
 # Community 369
 
-> 34 nodes
+> 45 nodes
 
 ## Key Concepts
 
-- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
-- **7. Bus, mémoire, bus error — `Bus.cpp` ↔ `ioMem*.c`, `cpu/memory.c`, `stMemory.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
-- **MFP 68901, RTC RP5C15, YM2149 — survol** (8 connections) — `docs/MAME_DIVERGENCES.md`
-- **.rdMfp()** (7 connections) — `src/core/Bus.hpp`
-- **.triggerBusError()** (7 connections) — `src/core/Cpu68k.hpp`
+- **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **DEV.md — Guide développeur NeoST** (14 connections) — `DEV.md`
+- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
+- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
+- **.ttVideoMode()** (9 connections) — `src/core/Bus.hpp`
+- **.mmioSlotFor()** (8 connections) — `src/core/Bus.hpp`
+- **Architecture** (8 connections) — `DEV.md`
+- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
+- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
+- **.write()** (7 connections) — `src/io/TtScsi.hpp`
+- **Référence d’implémentation : composant NeoST ↔ Hatari** (7 connections) — `DEV.md`
 - **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **12. CPU 68000 et intégration — `Cpu68k.cpp`, `extern/moira` ↔ `cpu/newcpu.c`, `gencpu.c`, `hatari-glue.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.wrMfp()** (6 connections) — `src/core/Bus.hpp`
-- **.rdStePads()** (5 connections) — `src/core/Bus.hpp`
-- **.wrStePads()** (5 connections) — `src/core/Bus.hpp`
-- **Bus errors et décodage IO** (5 connections) — `docs/MAME_DIVERGENCES.md`
-- **.rdPsg()** (4 connections) — `src/core/Bus.hpp`
-- **.read8()** (4 connections) — `src/core/YM2149.hpp`
-- **Faux positifs** (4 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.addMfpWaitCycles()** (3 connections) — `src/core/Cpu68k.hpp`
-- **docs/HATARI_DIVERGENCES.md** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Socle matériel (2026-12-04)** (3 connections) — `docs/FALCON_BRINGUP.md`
-- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **portReadHook_** (2 connections) — `src/core/YM2149.hpp`
-- **Commentaires code (signalés au passage)** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **DEV.md** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Verrous du cœur : verdicts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- *... and 9 more nodes in this community*
+- **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
+- **.steVpaVoidWait()** (6 connections) — `src/core/Bus.hpp`
+- **.read()** (6 connections) — `src/io/TtScsi.hpp`
+- **persistableConfig()** (6 connections) — `src/gui/AppConfig.cpp`
+- **.syncTtPaletteToSt()** (5 connections) — `src/core/Bus.hpp`
+- **.wrShifter()** (5 connections) — `src/core/Bus.hpp`
+- **Bus::mmioTableSize()** (5 connections) — `src/core/Bus.cpp`
+- **A31 — le dispatch MMIO devient une table, et sa cohérence est PROUVÉE (2026-08-28)** (5 connections) — `CHANGELOG.md`
+- **.mbit()** (4 connections) — `src/core/Bus.hpp`
+- **.mmioChipAt()** (4 connections) — `src/core/Bus.hpp`
+- **size_t** (4 connections)
+- **Bus** (4 connections)
+- **Disque dur GEMDOS (`GemdosHd`)** (4 connections) — `DEV.md`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (19 shared connections)
-- [Community 27](Community_27.md) (8 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 28](Community_28.md) (5 shared connections)
-- [Community 82](Community_82.md) (4 shared connections)
-- [Community 212](Community_212.md) (2 shared connections)
-- [Community 154](Community_154.md) (2 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
-- [Community 435](Community_435.md) (2 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
+- [Community 14](Community_14.md) (16 shared connections)
+- [Community 359](Community_359.md) (12 shared connections)
+- [Community 402](Community_402.md) (9 shared connections)
+- [Community 44](Community_44.md) (4 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 161](Community_161.md) (3 shared connections)
+- [Community 5](Community_5.md) (3 shared connections)
+- [Community 172](Community_172.md) (3 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 357](Community_357.md) (3 shared connections)
+- [Community 124](Community_124.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/FALCON_BRINGUP.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/MAME_DIVERGENCES.md`
+- `CHANGELOG.md`
+- `DEV.md`
 - `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/YM2149.hpp`
+- `src/core/MmuGlue.hpp`
+- `src/gui/AppConfig.cpp`
+- `src/io/TtRtc.hpp`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (49%)
-- INFERRED: 47 (51%)
+- EXTRACTED: 80 (52%)
+- INFERRED: 73 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

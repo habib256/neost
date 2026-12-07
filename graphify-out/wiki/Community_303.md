@@ -1,48 +1,44 @@
 # Community 303
 
-> 17 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **testHostPort()** (23 connections) — `tests/dsp56001_logic.cpp`
-- **testInterrupts()** (21 connections) — `tests/dsp56001_logic.cpp`
-- **testResetAndBootstrap()** (18 connections) — `tests/dsp56001_logic.cpp`
-- **testSpinSkip()** (16 connections) — `tests/dsp56001_logic.cpp`
-- **.cycles()** (15 connections) — `src/io/Dsp56001.hpp`
-- **.pc()** (13 connections) — `src/io/Dsp56001.hpp`
-- **.hostPeek8()** (9 connections) — `src/io/Dsp56001.hpp`
-- **.hostWrite8()** (9 connections) — `src/io/Dsp56001.hpp`
-- **movepImm()** (9 connections) — `tests/dsp56001_logic.cpp`
-- **writeWord()** (6 connections) — `tests/dsp56001_logic.cpp`
-- **.hostRead8()** (5 connections) — `src/io/Dsp56001.hpp`
-- **imm8()** (5 connections) — `tests/dsp56001_logic.cpp`
-- **.setHreqListener()** (3 connections) — `src/io/Dsp56001.hpp`
-- **bsetPp()** (3 connections) — `tests/dsp56001_logic.cpp`
-- **movecImm()** (3 connections) — `tests/dsp56001_logic.cpp`
-- **.interruptVector()** (2 connections) — `src/io/Dsp56001.hpp`
-- **jclrPp()** (2 connections) — `tests/dsp56001_logic.cpp`
+- **run_falcon_sound.py** (28 connections) — `tools/run_falcon_sound.py`
+- **main()** (15 connections) — `tools/run_falcon_sound.py`
+- **lod()** (5 connections) — `tools/run_falcon_dsp.py`
+- **write_audio_in()** (5 connections) — `tools/run_falcon_sound.py`
+- **judge_adc()** (4 connections) — `tools/run_falcon_sound.py`
+- **judge_ramp()** (3 connections) — `tools/run_falcon_sound.py`
+- **sine_hz()** (3 connections) — `tools/run_falcon_sound.py`
+- **wave** (3 connections)
+- **Fichier .LOD (ASCII de Motorola) : P:0 = jmp $40, le programme en P:$40 ;…** (1 connections) — `tools/run_falcon_dsp.py`
+- **Sinus de AIN_HZ à mi-échelle, WAV mono 16 bits à AIN_RATE Hz.** (1 connections) — `tools/run_falcon_sound.py`
+- **Fréquence par passages à zéro (montants) et crête d'une voie.** (1 connections) — `tools/run_falcon_sound.py`
+- **Carré du PSG sur les deux voies du tampon enregistré : rend (erreur, résumé).** (1 connections) — `tools/run_falcon_sound.py`
+- **Rampe en dent de scie sur une voie, l'opposé sur l'autre ; `period` en…** (1 connections) — `tools/run_falcon_sound.py`
+- **Falcon030 : un programme AUTO joue une rampe 16 bits stéréo par le DMA son du…** (1 connections) — `tools/run_falcon_sound.py`
 
 ## Relationships
 
-- [Community 163](Community_163.md) (61 shared connections)
-- [Community 32](Community_32.md) (17 shared connections)
-- [Community 298](Community_298.md) (9 shared connections)
-- [Community 77](Community_77.md) (4 shared connections)
-- [Community 289](Community_289.md) (3 shared connections)
-- [Community 48](Community_48.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 51](Community_51.md) (10 shared connections)
+- [Community 69](Community_69.md) (6 shared connections)
+- [Community 247](Community_247.md) (5 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 471](Community_471.md) (4 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 204](Community_204.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.hpp`
-- `tests/dsp56001_logic.cpp`
+- `tools/run_falcon_dsp.py`
+- `tools/run_falcon_sound.py`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (49%)
-- INFERRED: 67 (51%)
+- EXTRACTED: 52 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

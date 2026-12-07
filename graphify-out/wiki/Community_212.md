@@ -1,6 +1,6 @@
 # Community 212
 
-> 254 nodes
+> 229 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **.sdlcMode()** (12 connections) — `src/io/Scc.hpp`
 - **.updateBrg()** (12 connections) — `src/io/Scc.hpp`
 - **.updateIRQ()** (12 connections) — `src/io/Scc.hpp`
-- *... and 229 more nodes in this community*
+- *... and 204 more nodes in this community*
 
 ## Relationships
 
-- [Community 44](Community_44.md) (45 shared connections)
-- [Community 359](Community_359.md) (44 shared connections)
-- [Community 46](Community_46.md) (17 shared connections)
-- [Community 6](Community_6.md) (15 shared connections)
-- [Community 7](Community_7.md) (7 shared connections)
-- [Community 292](Community_292.md) (7 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
+- [Community 46](Community_46.md) (46 shared connections)
+- [Community 359](Community_359.md) (38 shared connections)
+- [Community 6](Community_6.md) (21 shared connections)
+- [Community 44](Community_44.md) (17 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
 - [Community 228](Community_228.md) (6 shared connections)
 - [Community 174](Community_174.md) (5 shared connections)
 - [Community 242](Community_242.md) (5 shared connections)
-- [Community 13](Community_13.md) (5 shared connections)
+- [Community 291](Community_291.md) (4 shared connections)
 - [Community 460](Community_460.md) (4 shared connections)
+- [Community 399](Community_399.md) (4 shared connections)
+- [Community 319](Community_319.md) (4 shared connections)
 
 ## Source Files
 
@@ -53,7 +53,6 @@
 - `docs/MAME_DIVERGENCES.md`
 - `src/io/Scc.cpp`
 - `src/io/Scc.hpp`
-- `tests/scc_ack_priority_logic.cpp`
 - `tests/scc_auto_echo_logic.cpp`
 - `tests/scc_break_status_logic.cpp`
 - `tests/scc_echo_brg_config_logic.cpp`
@@ -62,17 +61,18 @@
 - `tests/scc_eom_reset_logic.cpp`
 - `tests/scc_ext_status_logic.cpp`
 - `tests/scc_extended_read_logic.cpp`
-- `tests/scc_mie_ius_logic.cpp`
 - `tests/scc_rx_error_irq_logic.cpp`
 - `tests/scc_rx_error_mode_logic.cpp`
 - `tests/scc_rx_parity_logic.cpp`
 - `tests/scc_rx_stop_logic.cpp`
 - `tests/scc_serial_logic.cpp`
+- `tests/scc_status_modes_logic.cpp`
+- `tests/scc_sync_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 466 (55%)
-- INFERRED: 381 (45%)
+- EXTRACTED: 423 (53%)
+- INFERRED: 374 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

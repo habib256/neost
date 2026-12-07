@@ -4,31 +4,34 @@
 
 ## Key Concepts
 
-- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **.reset()** (6 connections) — `src/io/Fpu.hpp`
-- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
-- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
-- **Machine** (2 connections)
-- **unique_ptr** (1 connections)
+- **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
+- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
+- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
+- **.normalizeAutoStartProgram()** (3 connections) — `src/io/GemdosHd.hpp`
+- **coldBoot()** (3 connections) — `src/web/main_web.cpp`
+- **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
+- **function** (2 connections)
 
 ## Relationships
 
-- [Community 111](Community_111.md) (4 shared connections)
-- [Community 359](Community_359.md) (4 shared connections)
-- [Community 44](Community_44.md) (3 shared connections)
-- [Community 180](Community_180.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 68](Community_68.md) (9 shared connections)
+- [Community 275](Community_275.md) (2 shared connections)
+- [Community 57](Community_57.md) (1 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 255](Community_255.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
-- `tests/cpu_glue_logic.cpp`
+- `CHANGELOG.md`
+- `src/io/GemdosHd.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (73%)
-- INFERRED: 6 (27%)
+- EXTRACTED: 17 (77%)
+- INFERRED: 5 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

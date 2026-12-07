@@ -1,45 +1,40 @@
 # Community 253
 
-> 19 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Automatiser Hatari (oracle de référence)** (18 connections) — `docs/HATARI_AUTOMATION.md`
-- **Patchs TOS : ce qu'ils contournent (audit du 2026-11-04)** (3 connections) — `docs/HATARI_AUTOMATION.md`
-- **Autres signaux (sans image)** (2 connections) — `docs/HATARI_AUTOMATION.md`
-- **Comparaison temporelle des IRQ** (2 connections) — `docs/HATARI_AUTOMATION.md`
-- **⚠ Hatari n'est PAS déterministe d'un run à l'autre (et ça change la méthode)** (2 connections) — `docs/HATARI_AUTOMATION.md`
-- **Contrôler les références SANS les écraser (`--oracle-check`, A11)** (1 connections) — `docs/HATARI_AUTOMATION.md`
-- **CPU et cache MegaSTE à 16 MHz** (1 connections) — `docs/HATARI_AUTOMATION.md`
-- **Injection d'entrée headless — l'oracle appuie sur les touches TOUT SEUL (A11, 2026-09-01)** (1 connections) — `docs/HATARI_AUTOMATION.md`
-- **⚠ L'oracle local est PATCHÉ (et le patch, lui, est versionné)** (1 connections) — `docs/HATARI_AUTOMATION.md`
-- **Options machine utiles** (1 connections) — `docs/HATARI_AUTOMATION.md`
-- **Oracle en TT et en Falcon (EmuTOS 512 Ko, 2026-11-11)** (1 connections) — `docs/HATARI_AUTOMATION.md`
-- **Piloter l'oracle au JOYSTICK (et pas seulement au clavier)** (1 connections) — `docs/HATARI_AUTOMATION.md`
-- **Pièges vérifiés** (1 connections) — `docs/HATARI_AUTOMATION.md`
-- **Recette headless : boot → image PNG** (1 connections) — `docs/HATARI_AUTOMATION.md`
-- **Rejouer la souris et vérifier les étapes (2026-11-05)** (1 connections) — `docs/HATARI_AUTOMATION.md`
-- **Récupérer un EmuTOS récent (libre, GPL)** (1 connections) — `docs/HATARI_AUTOMATION.md`
-- **Se procurer l'oracle (rien ne le fait à votre place)** (1 connections) — `docs/HATARI_AUTOMATION.md`
-- **Suite de tests d'Hatari rejouée sous NeoST** (1 connections) — `docs/HATARI_AUTOMATION.md`
-- **Traces de référence pour `trace_diff` (2026-11-12)** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **.hash()** (12 connections) — `src/io/GemdosContent.hpp`
+- **Reader** (9 connections) — `src/io/GemdosContent.cpp`
+- **.readAll()** (9 connections) — `src/io/GemdosContent.hpp`
+- **blockHash()** (5 connections) — `src/io/GemdosContent.cpp`
+- **.at()** (4 connections) — `src/io/GemdosContent.cpp`
+- **FILE** (4 connections)
+- **.Reader()** (3 connections) — `src/io/GemdosContent.cpp`
+- **.ok()** (3 connections) — `src/io/GemdosContent.cpp`
+- **mix()** (3 connections) — `src/io/GemdosContent.cpp`
+- **size_t** (3 connections)
+- **.~Reader()** (1 connections) — `src/io/GemdosContent.cpp`
+- **.operator=()** (1 connections) — `src/io/GemdosContent.cpp`
+- **vector** (1 connections)
+- **fd_** (1 connections) — `src/io/GemdosContent.cpp`
+- **own_** (1 connections) — `src/io/GemdosContent.cpp`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 287](Community_287.md) (8 shared connections)
+- [Community 359](Community_359.md) (5 shared connections)
+- [Community 272](Community_272.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_AUTOMATION.md`
+- `src/io/GemdosContent.cpp`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (83%)
-- INFERRED: 4 (17%)
+- EXTRACTED: 33 (89%)
+- INFERRED: 4 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---
