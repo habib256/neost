@@ -845,6 +845,46 @@ bsdtar -xf disks/VECRALLY-V.1.7z -C "$media"
 python3 tools/libretro_game_bench.py "$media/VECRALLY/VECRALLY.ST" ./build-libretro/neost_libretro.dylib /chemin/vers/hatarib.dylib
 ```
 
+#### Fin de trame du Shifter dans Vector Rally
+
+Sur M1, à la révision `45805eb5`, le même parcours donne **1,063 ms par
+`retro_run`** (médiane de 7 reprises de 120 trames, PGO+LTO avec réemploi du
+profil du banc précédent). Un échantillonnage
+macOS de 14 s à 1 ms dans le module sans sondes attribue à
+`Shifter::finishFrame` 1 718 des 11 730 échantillons sous `retro_run` (14,6 %).
+La boucle par pixel de `renderGlueFrame`, intégrée à `finishFrame` par le
+compilateur, en concentre 1 510.
+
+Les chronomètres ajoutés dans une compilation temporaire distinguent deux cas.
+Dans chacune des sept reprises, **55 trames sur 120** portent neuf écritures
+de palette. Elles déclenchent toutes le re-rendu de 114 816 pixels, alors
+qu'aucune des neuf écritures ne tombe à l'intérieur de la fenêtre active
+d'une ligne. Les 65 autres trames n'ont aucune écriture de palette et
+`finishFrame` prend 1,6 µs en médiane.
+
+| Étape | Médiane sur les trames re-rendues |
+|---|---:|
+| `finishFrame` | 417 µs |
+| Rejeu des événements GLUE | 1,1 µs |
+| `renderGlueFrame` | 416 µs |
+| └ Décodage planaire | 29 µs |
+| └ Boucle de production des pixels ARGB | 370 µs |
+
+Les chronomètres par ligne ajoutent un coût aux deux dernières mesures.
+Sur 150 trames, les deux modules produisent les mêmes pixels et la même
+empreinte PCM, avec les mêmes états avant et après.
+
+La palette du re-rendu est désormais convertie en ARGB à l'initialisation et
+mise à jour à chaque écriture datée. Sur neuf passes alternées sans sondes,
+la médiane des appels avec re-rendu passe de **1,3664 à 1,2655 ms** (−7,4 %).
+La moyenne sur les 120 trames de chaque passe, puis la médiane des neuf
+passes, passe de **1,1728 à 1,1257 ms** (−4,0 %). La position des 55 trames
+avec re-rendu vient du relevé instrumenté des mêmes reprises. Les pixels
+des 150 trames, l'empreinte PCM et les états avant et après concordent
+également entre les modules avant et après cette optimisation. Sept captures
+headless avant/après sont identiques à l'octet (Spectrum 512, overscan haut,
+scroll STE et trois variantes de Closure).
+
 ### Comparaison des cœurs libretro
 
 Périmètre du relevé du 2026-12-07 : la gamme Atari ST, STE, TT et Falcon.

@@ -1266,7 +1266,10 @@ void Shifter::renderGlueFrame() {
         }
     }
 
-    std::array<uint16_t, 16> pal = frameStartPalette_;
+    // Convertir au chargement de la palette et à chaque écriture datée.
+    std::array<uint32_t, 16> paletteArgb;
+    std::transform(frameStartPalette_.begin(), frameStartPalette_.end(),
+                   paletteArgb.begin(), stColorToArgb);
     const std::size_t n = colorWrites_.size();
     std::size_t cur = 0;
     uint32_t addr = vc_.frameBase & kVideoAddrMask;         // compteur vidéo latché au VBL (≙ Video_ClearOnVBL)
@@ -1645,7 +1648,8 @@ void Shifter::renderGlueFrame() {
                 // on le re-teste ici car c'est ICI que l'écriture a lieu, sur un
                 // tableau de PILE de 16 entrées.
                 const uint8_t ci = colorWrites_[cur].index;
-                if (ci < pal.size()) pal[ci] = colorWrites_[cur].colour;
+                if (ci < paletteArgb.size())
+                    paletteArgb[ci] = stColorToArgb(colorWrites_[cur].colour);
                 ++cur;
             }
             if (lineHasDE && lineStopped && cyc >= ds && cyc < de) {
@@ -1664,7 +1668,7 @@ void Shifter::renderGlueFrame() {
                 // hi (−4) ne s'applique pas au chemin med (Hatari rend ces
                 // lignes via VideoOffset seul, [D] video.c:3993-3998 @ f0736b24).
                 if (x >= blankTailFrom) {                  // queue sans source (cf. plus haut)
-                    dst[x] = stColorToArgb(pal[0]);
+                    dst[x] = paletteArgb[0];
                     continue;
                 }
                 const int64_t pixT = static_cast<int64_t>(sl) * cpl + cyc - kSpec512AlignCyc;
@@ -1678,20 +1682,20 @@ void Shifter::renderGlueFrame() {
                 if (s < 0) s = 0; else if (s >= nDec) s = nDec - 1;
                 if (lineMed) {
                     const int s2 = (s + 1 < nDec) ? s + 1 : s;
-                    const uint32_t a = stColorToArgb(pal[idx[s]]);
-                    const uint32_t b = stColorToArgb(pal[idx[s2]]);
+                    const uint32_t a = paletteArgb[idx[s]];
+                    const uint32_t b = paletteArgb[idx[s2]];
                     // Moyenne exacte par composante, arrondie vers le bas comme la réduction 2×
                     // de compare_screenshot.py (_downscale2).
                     dst[x] = 0xFF000000u | (((a & b) + (((a ^ b) & 0x00FEFEFE) >> 1)) & 0x00FFFFFF);
                 } else if (scrollSplit && swCount >= 0) {
                     const int r = (cyc - ds) * ppc + (x % ppc) - shSeg
                                 + (linePrefetched ? 16 : 0) + (swCount ? swCount - 16 : 0);
-                    dst[x] = stColorToArgb(pal[(r >= 0 && r < nRaw) ? idxRaw[r] : 0]);
+                    dst[x] = paletteArgb[(r >= 0 && r < nRaw) ? idxRaw[r] : 0];
                 } else {
-                    dst[x] = stColorToArgb(pal[idxSeg[s]]);   // dans la fenêtre → contenu
+                    dst[x] = paletteArgb[idxSeg[s]];        // dans la fenêtre → contenu
                 }
             } else {
-                dst[x] = stColorToArgb(pal[0]);            // hors fenêtre / bordure / blank → registre 0
+                dst[x] = paletteArgb[0];                    // hors fenêtre / bordure / blank → registre 0
             }
         }
         // Adresse vidéo ACCUMULÉE : avance par NOMBRES D'OCTETS FIXES selon les
