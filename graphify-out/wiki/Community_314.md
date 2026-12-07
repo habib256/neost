@@ -1,56 +1,40 @@
 # Community 314
 
-> 32 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **Checks** (4 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **Checks** (4 connections) — `tests/stx_written_track_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_live_media_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_media_change_logic.cpp`
-- **Checks** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **Checks** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **AccessWidth** (4 connections) — `src/core/Bus.cpp`
-- **.AccessWidth()** (1 connections) — `src/core/Bus.cpp`
-- **.~AccessWidth()** (1 connections) — `src/core/Bus.cpp`
-- **.equal()** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **.equal()** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_absent_track_logic.cpp`
-- **saved** (1 connections) — `src/core/Bus.cpp`
-- **count** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **count** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **count** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **count** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- *... and 7 more nodes in this community*
+- **png_logic.cpp** (17 connections) — `tests/png_logic.cpp`
+- **testStructure()** (6 connections) — `tests/png_logic.cpp`
+- **testEdges()** (5 connections) — `tests/png_logic.cpp`
+- **testPng()** (5 connections) — `tests/png_logic.cpp`
+- **check()** (4 connections) — `tests/png_logic.cpp`
+- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
+- **sample()** (4 connections) — `tests/png_logic.cpp`
+- **stb_image** (4 connections)
+- **testDeflate()** (3 connections) — `tests/png_logic.cpp`
+- **be32()** (2 connections) — `tests/png_logic.cpp`
+- **vector** (2 connections)
+- **StbImage.cpp** (1 connections) — `src/gui/StbImage.cpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (6 shared connections)
-- [Community 438](Community_438.md) (2 shared connections)
+- [Community 62](Community_62.md) (3 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 291](Community_291.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
-- `tests/acsi_capacity_limit_logic.cpp`
-- `tests/acsi_large_bounds_logic.cpp`
-- `tests/fdc_live_media_logic.cpp`
-- `tests/fdc_media_change_logic.cpp`
-- `tests/stx_absent_track_logic.cpp`
-- `tests/stx_data_crc_write_logic.cpp`
-- `tests/stx_written_track_logic.cpp`
+- `src/gui/StbImage.cpp`
+- `tests/png_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 33 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,32 +4,34 @@
 
 ## Key Concepts
 
-- **Rig** (12 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **.at()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **.status()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **.response()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **k** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **m** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **s** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **fdc_sector_size_switch_logic.cpp** (15 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **testFdcSectorSizeSwitch()** (6 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **saveImage()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **sourceImage()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.equal()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **main()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **vector** (2 connections)
+- **path** (1 connections)
+- **count** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Relationships
 
-- [Community 176](Community_176.md) (3 shared connections)
-- [Community 438](Community_438.md) (1 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
+- [Community 359](Community_359.md) (7 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_acia_format_logic.cpp`
+- `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (80%)
-- INFERRED: 3 (20%)
+- EXTRACTED: 25 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

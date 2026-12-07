@@ -1,29 +1,28 @@
 # Community 480
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Oracle** (7 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **.bit()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **.raw()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **left** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **state** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **value** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **ColorWrite** (6 connections) — `src/core/Shifter.hpp`
+- **colour** (1 connections) — `src/core/Shifter.hpp`
+- **frameCycle** (1 connections) — `src/core/Shifter.hpp`
+- **index** (1 connections) — `src/core/Shifter.hpp`
+- **pc** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 438](Community_438.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_sci_reset_logic.cpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (83%)
+- INFERRED: 1 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

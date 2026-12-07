@@ -134,7 +134,8 @@ def read_controller_info(data):
 
 
 class Core:
-    def __init__(self, module, system_dir, save_dir, options=None, av_enable=3, language=0):
+    def __init__(self, module, system_dir, save_dir, options=None, av_enable=3, language=0,
+                 *, midi_ports="io"):
         self.lib = C.CDLL(str(module))
         self.system = str(system_dir).encode()
         self.saves = str(save_dir).encode()
@@ -188,8 +189,14 @@ class Core:
         def midi_flush():
             self.midi_flushes += 1
             return True
-        self._midi = MidiInterface(MIDI_ENABLED(lambda: True), MIDI_ENABLED(lambda: True),
-                                   MIDI_READ(midi_read), MIDI_WRITE(midi_write), MIDI_FLUSH(midi_flush))
+        self._midi = MidiInterface()
+        if "i" in midi_ports:
+            self._midi.input_enabled = MIDI_ENABLED(lambda: True)
+            self._midi.read = MIDI_READ(midi_read)
+        if "o" in midi_ports:
+            self._midi.output_enabled = MIDI_ENABLED(lambda: True)
+            self._midi.write = MIDI_WRITE(midi_write)
+            self._midi.flush = MIDI_FLUSH(midi_flush)
         L = self.lib
         L.retro_set_environment(self._cb[0])
         L.retro_set_video_refresh(self._cb[1])
@@ -315,6 +322,8 @@ class Core:
             self.disk = C.cast(data, C.POINTER(DiskControlExt))[0]
             return True
         if name == "GET_MIDI_INTERFACE":
+            if not (self._midi.read or self._midi.write):
+                return False
             if data:
                 C.memmove(data, C.addressof(self._midi), C.sizeof(MidiInterface))
             return True

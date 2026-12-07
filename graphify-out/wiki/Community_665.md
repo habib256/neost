@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **MenuKey** (4 connections) — `src/android/AndroidMenu.hpp`
-- **click** (1 connections) — `src/android/AndroidMenu.hpp`
-- **label** (1 connections) — `src/android/AndroidMenu.hpp`
-- **scancode** (1 connections) — `src/android/AndroidMenu.hpp`
+- **retro_vr_reference_space** (4 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_REFERENCE_SPACE_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_REFERENCE_SPACE_LOCAL** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_REFERENCE_SPACE_STAGE** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 397](Community_397.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidMenu.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 

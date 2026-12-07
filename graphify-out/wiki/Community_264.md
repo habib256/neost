@@ -1,50 +1,58 @@
 # Community 264
 
-> 20 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **.catchUpCpuTx()** (11 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::resetHw()** (9 connections) — `src/io/Ikbd.cpp`
-- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
-- **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
-- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
-- **.clockSciRx()** (6 connections) — `src/io/Ikbd.hpp`
-- **.raiseIfReady()** (6 connections) — `src/io/Ikbd.hpp`
-- **.scheduleKeycodePoll()** (6 connections) — `src/io/Ikbd.hpp`
-- **.bootRom()** (5 connections) — `src/io/Ikbd.hpp`
-- **.ocfTick()** (5 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onTxEmpty()** (5 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::scheduleCpuTx()** (5 connections) — `src/io/Ikbd.cpp`
-- **.advanceTx()** (4 connections) — `src/io/Ikbd.hpp`
-- **.keycodeTenths()** (4 connections) — `src/io/Ikbd.hpp`
-- **.nextTxClock()** (4 connections) — `src/io/Ikbd.hpp`
-- **.scheduleCpuTx()** (4 connections) — `src/io/Ikbd.hpp`
-- **.aciaFrameBit()** (3 connections) — `src/io/Ikbd.hpp`
-- **.aciaFrameBits()** (3 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::exitExeMode()** (3 connections) — `src/io/Ikbd.cpp`
-- **.sciFramingError()** (2 connections) — `src/io/Ikbd.hpp`
+- **Observe.hpp** (20 connections) — `src/headless/Observe.hpp`
+- **JoyScript.hpp** (14 connections) — `src/util/JoyScript.hpp`
+- **ProbeSet** (11 connections) — `src/headless/Observe.hpp`
+- **ProbeSpec** (9 connections) — `src/headless/Observe.hpp`
+- **probeFields()** (8 connections) — `src/headless/Observe.hpp`
+- **Machine** (6 connections)
+- **probeValue()** (5 connections) — `src/headless/Observe.hpp`
+- **read8()** (5 connections) — `src/headless/Observe.hpp`
+- **parse()** (5 connections) — `src/util/JoyScript.hpp`
+- **parseHexU32()** (5 connections) — `src/util/JoyScript.hpp`
+- **addProbe()** (4 connections) — `src/headless/Observe.hpp`
+- **emitProbeLine()** (4 connections) — `src/headless/Observe.hpp`
+- **ramHash()** (4 connections) — `src/headless/Observe.hpp`
+- **string** (4 connections)
+- **parseProbeSpec()** (3 connections) — `src/headless/Observe.hpp`
+- **bitFor()** (2 connections) — `src/util/JoyScript.hpp`
+- **hexDigit()** (2 connections) — `src/util/JoyScript.hpp`
+- **string** (2 connections)
+- **vector** (1 connections)
+- **vector** (1 connections)
+- **hashRam** (1 connections) — `src/headless/Observe.hpp`
+- **hashRamAddr** (1 connections) — `src/headless/Observe.hpp`
+- **hashRamLen** (1 connections) — `src/headless/Observe.hpp`
+- **probes** (1 connections) — `src/headless/Observe.hpp`
+- **addr** (1 connections) — `src/headless/Observe.hpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 46](Community_46.md) (22 shared connections)
-- [Community 7](Community_7.md) (20 shared connections)
-- [Community 41](Community_41.md) (9 shared connections)
-- [Community 176](Community_176.md) (3 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
-- [Community 283](Community_283.md) (1 shared connections)
-- [Community 213](Community_213.md) (1 shared connections)
+- [Community 550](Community_550.md) (6 shared connections)
+- [Community 283](Community_283.md) (3 shared connections)
+- [Community 62](Community_62.md) (3 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
+- [Community 182](Community_182.md) (2 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
+- [Community 288](Community_288.md) (2 shared connections)
+- [Community 402](Community_402.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `src/headless/Observe.hpp`
+- `src/util/JoyScript.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 48 (58%)
-- INFERRED: 35 (42%)
+- EXTRACTED: 71 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

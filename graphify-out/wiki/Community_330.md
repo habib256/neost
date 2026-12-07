@@ -4,40 +4,33 @@
 
 ## Key Concepts
 
-- **testHostFrontend()** (11 connections) — `tests/host_frontend_logic.cpp`
-- **KeyGate** (8 connections) — `src/gui/StKeys.hpp`
-- **MenuInputGate** (3 connections) — `src/gui/NavRepeat.hpp`
-- **.filter()** (3 connections) — `src/gui/NavRepeat.hpp`
-- **.release()** (3 connections) — `src/gui/StKeys.hpp`
-- **pair** (3 connections)
-- **.hold()** (2 connections) — `src/gui/StKeys.hpp`
-- **.keep()** (2 connections) — `src/gui/StKeys.hpp`
-- **blocked_** (1 connections) — `src/gui/NavRepeat.hpp`
-- **holding_** (1 connections) — `src/gui/StKeys.hpp`
-- **kept_** (1 connections) — `src/gui/StKeys.hpp`
+- **Mode borne (kiosk)** (10 connections) — `docs/KIOSK.md`
+- **.state()** (2 connections) — `src/io/CartridgeKey.hpp`
+- **Dossiers ROM** (2 connections) — `docs/KIOSK.md`
+- **Raccourcis** (2 connections) — `docs/KIOSK.md`
+- **Borne Raspberry Pi** (1 connections) — `docs/KIOSK.md`
+- **Clavier & souris (SELECT manette, ou F12)** (1 connections) — `docs/KIOSK.md`
+- **Démarrage direct sur un jeu (attract)** (1 connections) — `docs/KIOSK.md`
+- **Joysticks** (1 connections) — `docs/KIOSK.md`
+- **Menu in-game (START manette, ou Ctrl+Alt+F9)** (1 connections) — `docs/KIOSK.md`
+- **TT030 et Falcon030** (1 connections) — `docs/KIOSK.md`
+- **Zoom adaptatif (défaut, bascule Ctrl+Alt+F10)** (1 connections) — `docs/KIOSK.md`
 
 ## Relationships
 
-- [Community 397](Community_397.md) (3 shared connections)
-- [Community 300](Community_300.md) (3 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
-- [Community 150](Community_150.md) (1 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
 - [Community 214](Community_214.md) (1 shared connections)
-- [Community 487](Community_487.md) (1 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 134](Community_134.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/NavRepeat.hpp`
-- `src/gui/StKeys.hpp`
-- `tests/host_frontend_logic.cpp`
+- `docs/KIOSK.md`
+- `src/io/CartridgeKey.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (58%)
-- INFERRED: 11 (42%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

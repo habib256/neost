@@ -1,24 +1,27 @@
 # Community 677
 
-> 2 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **stContentRegion()** (4 connections) — `src/gui/StScreenView.cpp`
-- **Machine** (1 connections)
+- **La porte** (3 connections) — `docs/CPU_SWAP_GATE.md`
+- **Porte d'échange du cœur 68000 (Moira de NeoST → Moira officiel)** (3 connections) — `docs/CPU_SWAP_GATE.md`
+- **Ce que la porte ne couvre pas, à rejouer à part** (1 connections) — `docs/CPU_SWAP_GATE.md`
 
 ## Relationships
 
-- [Community 397](Community_397.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StScreenView.cpp`
+- `docs/CPU_SWAP_GATE.md`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 4 (80%)
+- INFERRED: 1 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

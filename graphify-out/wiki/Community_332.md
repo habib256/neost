@@ -1,45 +1,36 @@
 # Community 332
 
-> 13 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **.hasNativeFrame()** (15 connections) — `src/core/Shifter.hpp`
-- **stContentRegion()** (15 connections) — `src/core/Framing.cpp`
-- **drawStScreen()** (10 connections) — `src/gui/StScreenView.cpp`
-- **.activeWidth()** (6 connections) — `src/core/Shifter.hpp`
-- **.snapLiveTop()** (6 connections) — `src/core/Shifter.hpp`
-- **.activeTop()** (4 connections) — `src/core/Shifter.hpp`
-- **.snapLiveHeight()** (4 connections) — `src/core/Shifter.hpp`
-- **.activeLeft()** (3 connections) — `src/core/Shifter.hpp`
-- **.snapBordersOpen()** (3 connections) — `src/core/Shifter.hpp`
-- **.snapSideTrickLines()** (3 connections) — `src/core/Shifter.hpp`
-- **.snapSideBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
-- **.snapVertBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
-- **Shifter** (1 connections)
+- **WatchSpec.hpp** (12 connections) — `src/core/WatchSpec.hpp`
+- **Spec** (6 connections) — `src/core/WatchSpec.hpp`
+- **parse()** (4 connections) — `src/core/WatchSpec.hpp`
+- **parseHex()** (4 connections) — `src/core/WatchSpec.hpp`
+- **parseAddressOrSymbol()** (3 connections) — `src/core/WatchSpec.hpp`
+- **string_view** (3 connections)
+- **kindText()** (1 connections) — `src/core/WatchSpec.hpp`
+- **hi** (1 connections) — `src/core/WatchSpec.hpp`
+- **kind** (1 connections) — `src/core/WatchSpec.hpp`
+- **lo** (1 connections) — `src/core/WatchSpec.hpp`
+- **range** (1 connections) — `src/core/WatchSpec.hpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (10 shared connections)
-- [Community 214](Community_214.md) (6 shared connections)
-- [Community 19](Community_19.md) (4 shared connections)
-- [Community 43](Community_43.md) (4 shared connections)
-- [Community 161](Community_161.md) (2 shared connections)
-- [Community 82](Community_82.md) (2 shared connections)
-- [Community 397](Community_397.md) (2 shared connections)
-- [Community 138](Community_138.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 62](Community_62.md) (2 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 315](Community_315.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Framing.cpp`
-- `src/core/Shifter.hpp`
-- `src/gui/StScreenView.cpp`
+- `src/core/WatchSpec.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (64%)
-- INFERRED: 19 (36%)
+- EXTRACTED: 22 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

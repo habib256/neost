@@ -154,11 +154,11 @@ namespace { // Décalage de la position d'IRQ HBL dans la ligne, relatif à cpl.
 // Historique : l'ancien défaut −4 citait la table WS1 ; l'A/B à 0 avait été
 // écarté à l'époque car il compensait une broche IPL levée en retard au dispatch
 // de bloc — corrigé depuis par le pré-armement (Cpu68k::armHblPinAt).
-int kHblOff(bool isSte) {
+int kHblOff(int ws) {
     static const bool envSet = std::getenv("NEOST_HBL_OFF") != nullptr;
     static const int  envVal = envSet ? std::atoi(std::getenv("NEOST_HBL_OFF")) : 0;
     if (envSet) return envVal;                             // A/B explicite : prime partout
-    return (!isSte && Shifter::wakestate() == 1) ? -4 : 0;
+    return ws == 1 ? -4 : 0;
 } }
 
 Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
@@ -289,7 +289,7 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
         const int64_t lineCyc   = (sched.liveNow() - frameStart_) - lineStart;
         if (lineCyc < 0 || lineCyc > 56) return;
         v2ShortLine_ = hblLine_;
-        const int kHblPosHi = 224 + kHblOff(machineIsSte(machineType_));            // Hbl_Int_Pos_Hi = cpl_71 + offset HBL (224 WS3, 220 WS1)
+        const int kHblPosHi = 224 + kHblOff(shifter.wakestate());                    // Hbl_Int_Pos_Hi = cpl_71 + offset HBL (224 WS3, 220 WS1)
         constexpr int kLineLenHi = 224;                   // CYCLES_PER_LINE_71HZ
         sched.schedule(Scheduler::HBL, frameStart_ + lineStart + kHblPosHi);
         lineCarry_ += cpl_ - kLineLenHi;                  // lignes suivantes décalées plus tôt
@@ -822,11 +822,11 @@ void Machine::scheduleFrameEvents(bool scheduleVbl) {
     // l'interruption tombe à la FRONTIÈRE de ligne (cycle 512 = 0 de la suivante).
     // L'ancien −4 était une calibration d'avant la refonte IACK (2026-07-02) ;
     // NEOST_HBL_OFF le rétablit pour A/B (valeur = décalage vs cpl, ex. -4).
-    sched.schedule(Scheduler::HBL,     frameStart_ + (cpl_ + kHblOff(machineIsSte(machineType_))));   // HBL niveau 2 (frontière ligne 0)
+    sched.schedule(Scheduler::HBL,     frameStart_ + (cpl_ + kHblOff(shifter.wakestate())));   // HBL niveau 2 (frontière ligne 0)
     // Broche IPL pré-armée au cycle EXACT (montée mid-instruction via sync(), cf.
     // Cpu68k::armHblPinAt) — le dispatch de l'événement (frontière de bloc) arrive
     // 0..24 cyc plus tard et ne fait que re-poser la broche (idempotent).
-    cpu.armHblPinAt(frameStart_ + (cpl_ + kHblOff(machineIsSte(machineType_))));
+    cpu.armHblPinAt(frameStart_ + (cpl_ + kHblOff(shifter.wakestate())));
     // VBL niveau 4 — port fidèle de Hatari (Video_InterruptHandler_VBL) : l'IRQ VBL
     // est générée VBL_VIDEO_CYCLE_OFFSET cycles APRÈS la fin de la DERNIÈRE ligne de
     // la trame (313×512 + 64 en 50 Hz STF), donc au tout début du vblank = ~SOMMET de
@@ -836,7 +836,7 @@ void Machine::scheduleFrameEvents(bool scheduleVbl) {
     // la trame qui VA s'afficher, comme sur le vrai matériel. Offset STF=64, STE=68.
     // VBL_VIDEO_CYCLE_OFFSET : STE = 68 ; STF = 64 en WS2/3/4 (tranché WS3), 60 en WS1.
     const int vblOffset = machineIsSte(machineType_) ? 68
-                        : (Shifter::wakestate() == 1 ? 60 : 64);
+                        : (shifter.wakestate() == 1 ? 60 : 64);
     if (scheduleVbl) {
         sched.schedule(Scheduler::VBL, frameStart_ + vblOffset);
         cpu.armVblPinAt(frameStart_ + vblOffset);
@@ -1112,7 +1112,7 @@ void Machine::onHbl() {
         }
         else if (lineLenOn_) { curLineLen_ = shifter.liveLineLength(); syncFrameEnd_(); }
         const int64_t next = frameStart_ + static_cast<int64_t>(hblLine_) * cpl_
-                           + (curLineLen_ + kHblOff(machineIsSte(machineType_))) - lineCarry_;
+                           + (curLineLen_ + kHblOff(shifter.wakestate())) - lineCarry_;
         sched.schedule(Scheduler::HBL, next);
         cpu.armHblPinAt(next);                 // broche au cycle exact (cf. armHblPinAt)
         if (videlGrid) retimeVidelLine_();
@@ -1447,6 +1447,14 @@ static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
 // contrôle dans loadStateFile) — et ils s'étaient déjà désynchronisés : le message de
 // rejet annonçait « writes v16 » alors que le build écrivait v17. Constante unique.
 static constexpr uint16_t kStateVersion = 88;
+// Deux bits libres dans les flags de configuration. L'ancien état par défaut
+// (WS3 = 0) garde le même format et la même empreinte.
+constexpr uint8_t kWakeStateMask = 0xC0;
+static uint8_t wakeStateFlags(int ws) { return uint8_t((ws == 3 ? 0 : ws == 4 ? 3 : ws) << 6); }
+static int wakeStateFromFlags(uint8_t flags) {
+    constexpr int states[] = {3, 1, 2, 4};
+    return states[flags >> 6];
+}
 // v88 : Falcon à 68040 générique : processeur et fréquence dans l'octet de configuration,
 // taille et contenu de la RAM rapide, MMU et FPU du 68040 dans la section CPU.
 // v87 : horloge interne du SSI du DSP56001 (SCKD, prochaine frontière de mot, créneau, broches pilotées par la matrice) ; reset individuel par PCC ; v86 : réception du SSI du DSP56001 échantillonnée au début du mot (RE, Dsp56001::Core::Ssi::rxLatch) ; v85 : drapeaux d'erreur du SSI du DSP56001 (séquences d'effacement de ROE et TUE, créneau en cours désactivé par TSR) ; v84 : diviseur de la source du BRG du SCC (Scc::Chn::brgSourceDiv : /RTxCB du TT = TCCLK, sortie du Timer C du MFP-TT) ; v83 : reste de la conversion FCCLK → bus porté entre événements du FDC du Falcon (Fdc), pas de la sonde du PSG du Falcon sur la grille de CLK2, 250 000 Hz (PsgAdcTap) ; v82 : PCLK du SCC du Falcon à 8 000 000 Hz (source du BRG et diviseurs série sauvés : un état v81 du Falcon au BRG sur PCLK serait refusé) ; v81 : premier mot de la liaison DMA → DSP en handshake à 32 MHz (Crossbar), créneau du SSI désactivé par TSR (Dsp56001), lignes du VIDEL à fenêtre visible, LWD et drapeaux verticaux, registres verticaux de la trame (Videl) ; v80 : grille ligne à ligne du VIDEL (lignes latchées et référence de la trame) ; v79 : lecture audio des lecteurs de CD (statut, position datée, page 0Eh) et tranche de READ CD (CdRom) ; v78 : sonde du PSG pour l'ADC du codec du Falcon (PsgAdcTap), SCI du DSP56001 ; v77 : émission du SSI chargée au début du créneau (Crossbar : frontières de mots, mot émis en attente) ; v76 : lecteurs de CD-ROM (ATAPI de l'IDE du Falcon, cible SCSI du 5380 du TT et du Falcon : identité et état), réglages gardés par SET FEATURES 66h (IDE) ; v75 : DS1287 du Falcon, copie interne arrêtée et heure écrite sous SET (FalconNvram) ; bordures datées du VIDEL et horloge externe, image affichée en pleine trame, tampon ST du Shifter hors de l'état du Falcon ; v74 : balayage du VIDEL en cours de trame (lignes rendues, mode latché, palette datée du DE) ; v73 : champ ID d'une piste .st réécrite (Fdc), disques durs à calque : le calque et sa base dans l'état autonome v4, ceux du TT compris (Acsi::DiskBase) ; v72 : INF virtuel du démarrage automatique (GemdosHd) ; v71 : trame de bus error autoportante du 68030 (complétion seule, fautes imbriquées, RM) ; v70 : cycle de donnée fautif du 68030 (DataCycle) ; v69 : Moira 6, prélecture EDB et registres CPU par champ.
@@ -1569,7 +1577,8 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
                             | (ne2000.enabled() ? 2u : 0u) | (usatanOn_ ? 4u : 0u)
                             | (isp1160.enabled() ? 8u : 0u)
                             | (dongle.attached() ? 16u : 0u)     // clé Cubase (v14)
-                            | (fdc.acsiAnyImage() ? 32u : 0u));  // image(s) ACSI (v64)
+                            | (fdc.acsiAnyImage() ? 32u : 0u)    // image(s) ACSI (v64)
+                            | wakeStateFlags(shifter.wakestate()));
     // Au chargement, ar() écrase les deux empreintes par celles du fichier (déjà
     // confrontées par stateHeaderOk) : les calculer ne servait à rien.
     uint32_t cartFp = ar.loading() ? 0u : cartFingerprint(bus.cart);
@@ -2168,7 +2177,11 @@ bool Machine::stateMatchesSession_(const uint8_t* data, std::size_t n) {
         bus.ttScsi.serializeIdentity(media, Ncr5380::kFalconLabels);
         if (!media.ok()) { lastStateError_ = "Falcon SCSI media mismatch or changed since save"; return false; }
     }
-    const uint8_t  flags  = data[13];
+    if ((data[13] & kWakeStateMask) != wakeStateFlags(shifter.wakestate())) {
+        lastStateError_ = "State needs the same ST video wake state";
+        return false;
+    }
+    const uint8_t flags = uint8_t(data[13] & ~kWakeStateMask);
     uint32_t cartFp; std::memcpy(&cartFp, data + 14, 4);
     uint32_t romFp;  std::memcpy(&romFp,  data + 18, 4);
     const uint32_t curRomFp = romFingerprint();
@@ -2588,7 +2601,7 @@ bool Machine::isStateWithMedia(const uint8_t* data, std::size_t n) {
 }
 
 bool Machine::stateWithMediaConfig(const uint8_t* data, std::size_t n, uint8_t& machine,
-                                   uint32_t& ram, uint16_t& tos, uint32_t& rom) {
+                                   uint32_t& ram, uint16_t& tos, uint32_t& rom, int* wakeState) {
     const uint8_t* st; const uint8_t* media; uint32_t len; std::size_t mediaLen;
     std::string why;
     if (!splitMediaState(data, n, st, len, media, mediaLen, why) || len < kStateHeaderSize) return false;
@@ -2605,6 +2618,7 @@ bool Machine::stateWithMediaConfig(const uint8_t* data, std::size_t n, uint8_t& 
     std::memcpy(&ram, st + 7, 4);
     std::memcpy(&tos, st + 11, 2);
     std::memcpy(&rom, st + 18, 4);
+    if (wakeState) *wakeState = wakeStateFromFlags(st[13]);
     return true;
 }
 

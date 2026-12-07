@@ -1,48 +1,33 @@
 # Community 454
 
-> 22 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Tt** (15 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **testTtScsiOverlay()** (9 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.reg()** (8 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **Bytes** (8 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.read()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.command()** (6 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.write()** (5 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.finish()** (5 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.out()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.save()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.load()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.in()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **readAll()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **writeAll()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **sector()** (3 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **path** (3 connections)
-- **check()** (2 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **initializer_list** (1 connections)
-- **unique_ptr** (1 connections)
-- **Machine** (1 connections)
-- **based** (1 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **m** (1 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **HostReg** (11 connections) — `src/io/Dsp56001.hpp`
+- **CVR** (1 connections) — `src/io/Dsp56001.hpp`
+- **ICR** (1 connections) — `src/io/Dsp56001.hpp`
+- **ISR** (1 connections) — `src/io/Dsp56001.hpp`
+- **IVR** (1 connections) — `src/io/Dsp56001.hpp`
+- **RXH** (1 connections) — `src/io/Dsp56001.hpp`
+- **RXL** (1 connections) — `src/io/Dsp56001.hpp`
+- **RXM** (1 connections) — `src/io/Dsp56001.hpp`
+- **TXH** (1 connections) — `src/io/Dsp56001.hpp`
+- **TXL** (1 connections) — `src/io/Dsp56001.hpp`
+- **TXM** (1 connections) — `src/io/Dsp56001.hpp`
 
 ## Relationships
 
-- [Community 438](Community_438.md) (7 shared connections)
-- [Community 392](Community_392.md) (2 shared connections)
-- [Community 57](Community_57.md) (2 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/tt_scsi_overlay_logic.cpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (91%)
-- INFERRED: 5 (9%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

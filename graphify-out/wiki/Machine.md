@@ -1,6 +1,6 @@
 # Machine
 
-> God node · 345 connections · `src/core/Machine.hpp`
+> God node · 343 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
@@ -43,8 +43,8 @@
 - Machine::installSchedulerCallbacks() `EXTRACTED`
 - .machineType() `EXTRACTED`
 - .restartLostSession_() `EXTRACTED`
-- Machine::wireCrossbar() `EXTRACTED`
 - .stateMatchesSession_() `EXTRACTED`
+- Machine::wireCrossbar() `EXTRACTED`
 - .loadStateBody_() `EXTRACTED`
 - Machine::onHbl() `EXTRACTED`
 - .mouseEvent() `EXTRACTED`
@@ -79,7 +79,7 @@
 - testTtCiin() `INFERRED`
 - testFalconFieaCache() `INFERRED`
 - testFalconFullFormatCache() `INFERRED`
-- *…and 44 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 42 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

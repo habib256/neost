@@ -1,26 +1,25 @@
 # Community 574
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_message_type** (5 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TYPE_NOTIFICATION** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TYPE_NOTIFICATION_ALT** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TYPE_PROGRESS** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TYPE_STATUS** (1 connections) — `src/libretro/libretro.h`
+- **Checks** (4 connections) — `tests/fdc_live_media_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **count** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_live_media_logic.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tests/fdc_live_media_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

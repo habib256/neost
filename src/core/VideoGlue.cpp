@@ -30,7 +30,9 @@
 
 // Wakeup state STF tranché (WS3, NEOST_WS pour A/B) — exposé à Machine pour la
 // position de l'IRQ HBL (cpl−4 en WS1, cpl sinon) et la VBL STF (60/64).
-int Shifter::wakestate() { return glue::wakestate(); }
+void Shifter::setWakeState(int ws) {
+    if (ws >= 1 && ws <= 4) glue_.wakeState = ws;
+}
 
 // Avance la machine Glue LIVE jusqu'à la ligne `targetLine` incluse : startHBL sur
 // les lignes nouvellement atteintes + consommation des écritures freq/res déjà
@@ -313,7 +315,7 @@ int Shifter::glueLineBytes(int scanline) const {
     // LEFT_PLUS_2 et RIGHT_MINUS_2 posés ensemble : un aller-retour par 50 Hz y laisse un masque seul, compté 2 octets.
     const bool whole60 = glue_.screenRefreshRate == 60
                       && (bus_.machine == MachineType::Ste || bus_.machine == MachineType::MegaSte);
-    const auto& T60 = glue::timing(bus_.machine);
+    const auto& T60 = glue::timing(bus_.machine, wakestate());
     if (whole60) {
         if (!leftOff && !leftOff2 && L.displayStartCycle == T60.HDE_On_Low_50) bytes -= 2;
     } else if (bm & glue::LEFT_PLUS_2) bytes += 2;
@@ -600,7 +602,7 @@ void VideoGlue::startHBL(int line, int curRes, int freqHz) {
     // « L.borderMask |= … » ci-dessous est un read-modify-write à un offset
     // arbitraire du tas (12 octets par unité), répété sur toute la plage rattrapée.
     if (line < 0 || static_cast<std::size_t>(line) >= lines.size()) return;
-    const glue::Timing& T = glue::timing(*machine);
+    const glue::Timing& T = glue::timing(*machine, wakeState);
     GlueLine& L = lines[line];
     if (curRes == 2) {                                   // haute résolution (71 Hz)
         if (L.displayStartCycle == -1) L.displayStartCycle = T.HDE_On_Hi;   // 4 (+inc)
@@ -629,7 +631,7 @@ void VideoGlue::startHBL(int line, int curRes, int freqHz) {
 void VideoGlue::updateGlueState(int line, int lineCycles, bool writeToRes, int freqHz) {
     using namespace glue;
     const bool  ste = machineIsSte(*machine);
-    const Timing& T = timing(*machine);
+    const Timing& T = timing(*machine, wakeState);
     // Positions de la table machine (shadowent les noms du namespace : le corps
     // reste la transcription ligne-à-ligne de video.c).
     const int HDE_On_Hi         = T.HDE_On_Hi;
@@ -936,7 +938,7 @@ void VideoGlue::updateGlueState(int line, int lineCycles, bool writeToRes, int f
 // Le hardscroll 4 px plein écran de Paulo Simoes est porté à part (detectPhaseScroll).
 void VideoGlue::updateGlueRes(int line, int lineCycles, int prevRes, int newRes) {
     using namespace glue;
-    const Timing& T = timing(*machine);
+    const Timing& T = timing(*machine, wakeState);
     GlueLine& GL = lines[line];
     static const bool medDiag = std::getenv("NEOST_MED_DIAG") != nullptr;
     if (medDiag && newRes == 1) {
@@ -1199,8 +1201,9 @@ void VideoGlue::replayGlue() {
     const bool vertMoved = (vdeOn != baseStart || vdeOff != baseEnd);
     // Les DE stockés par la Glue sont sur la table WS-décalée → les nominaux de
     // comparaison aussi (g.lineStart/EndCycle sont les ancres FIXES du rendu).
-    const int nomStart = g.lineStartCycle + glue::timing(*machine).inc;
-    const int nomEnd   = g.lineEndCycle   + glue::timing(*machine).inc;
+    const int nominalOffset = glue::timing(*machine, wakeState).inc;
+    const int nomStart = g.lineStartCycle + nominalOffset;
+    const int nomEnd   = g.lineEndCycle + nominalOffset;
     // ⚠ Ce balayage n'est plus conditionné à `!bordersTrick`. Il l'était, et c'est
     // ce qui rendait le trick LATÉRAL indétectable dès qu'un trick VERTICAL avait
     // mordu : un titre qui ouvre seulement la bordure HAUTE (Enchanted Land) sortait
@@ -1305,7 +1308,7 @@ bool Shifter::outsideHorizontalDe() {
     if (fc < 0) return true;
     int line = 0, cyc = 0;
     realLinePos(fc, line, cyc);
-    const glue::Timing& T = glue::timing(bus_.machine);
+    const glue::Timing& T = glue::timing(bus_.machine, wakestate());
     const bool ntsc = (sync & 0x02) == 0;
     const int on = ntsc ? T.HDE_On_Low_60 : T.HDE_On_Low_50, off = ntsc ? T.HDE_Off_Low_60 : T.HDE_Off_Low_50;
     return cyc < on || cyc >= off;
@@ -1319,7 +1322,7 @@ int64_t Shifter::fetchWindowFrom(int64_t fc) {
     realLinePos(now, line, cyc);
     const int cpl = geometry().cyclesPerLine;
     if (cpl <= 0) return fc;
-    const glue::Timing& T = glue::timing(bus_.machine);
+    const glue::Timing& T = glue::timing(bus_.machine, wakestate());
     const bool ntsc = (sync & 0x02) == 0;
     const int on = ntsc ? T.HDE_On_Low_60 : T.HDE_On_Low_50, off = ntsc ? T.HDE_Off_Low_60 : T.HDE_Off_Low_50;
     const int64_t lineStart = now - cyc;
@@ -1374,7 +1377,7 @@ bool Shifter::glueSelfTest() {
     // Attentes sur la table de la MACHINE COURANTE (STF WS3 ou STE) : les stimuli
     // ci-dessous tombent dans les fenêtres des deux machines, les positions
     // attendues suivent la table.
-    const glue::Timing& T = glue::timing(bus_.machine);
+    const glue::Timing& T = glue::timing(bus_.machine, wakestate());
 
     // 1. Bordure DROITE : 60 Hz @ cyc 374 puis 50 Hz @ 380, ligne 100.
     run({ {100,374,0,0x00}, {100,380,0,0x02} });
@@ -1934,7 +1937,7 @@ bool Shifter::glueSelfTest() {
         put(101, 28, false, 0); put(101, 36, false, 2);
         put(101, 376, false, 0); put(101, 384, false, 2);
         fc = 102 * cpl; glue_.liveGlueCatchUp(102);
-        chk("late border live start", glue_.lines[101].displayStartCycle, glue::kStf.HDE_On_Low_50);
+        chk("late border live start", glue_.lines[101].displayStartCycle, glue::timing(bus_.machine, wakestate()).HDE_On_Low_50);
         chk("late border live bytes", glueLineBytes(101), 204);
         const int liveBytes = glueLineBytes(101);
         glue_.replayGlue();

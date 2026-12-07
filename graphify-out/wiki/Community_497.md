@@ -1,29 +1,30 @@
 # Community 497
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **setMouseCaptured()** (5 connections) — `src/web/main_web.cpp`
-- **onKey()** (4 connections) — `src/web/main_web.cpp`
-- **onPointerLockChange()** (4 connections) — `src/web/main_web.cpp`
-- **onMouseButton()** (3 connections) — `src/web/main_web.cpp`
-- **GLFWwindow** (3 connections)
-- **EM_BOOL** (1 connections)
-- **EmscriptenPointerlockChangeEvent** (1 connections)
+- **HeatDockState** (9 connections) — `src/gui/HeatMapWindowState.hpp`
+- **.operator==()** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **docked** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **h** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **node** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **w** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **x** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **y** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (4 shared connections)
-- [Community 622](Community_622.md) (1 shared connections)
+- [Community 60](Community_60.md) (1 shared connections)
+- [Community 288](Community_288.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `src/gui/HeatMapWindowState.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,38 +1,37 @@
 # Community 415
 
-> 13 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **testSccEchoBrgConfig()** (8 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **scc_echo_brg_config_logic.cpp** (6 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **vector** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
+- **Crc32.cpp** (12 connections) — `src/util/Crc32.cpp`
+- **crc32()** (7 connections) — `src/util/Crc32.cpp`
+- **crc32Sliced()** (5 connections) — `src/util/Crc32.cpp`
+- **size_t** (5 connections)
+- **crc32Bytewise()** (4 connections) — `src/util/Crc32.cpp`
+- **tables()** (4 connections) — `src/util/Crc32.cpp`
+- **xPow8n()** (4 connections) — `src/util/Crc32.cpp`
+- **Tables** (3 connections) — `src/util/Crc32.cpp`
+- **hwRun()** (3 connections) — `src/util/Crc32.cpp`
+- **multModP()** (3 connections) — `src/util/Crc32.cpp`
+- **crc32Hardware()** (1 connections) — `src/util/Crc32.cpp`
+- **t** (1 connections) — `src/util/Crc32.cpp`
 
 ## Relationships
 
-- [Community 88](Community_88.md) (5 shared connections)
-- [Community 438](Community_438.md) (3 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
+- [Community 229](Community_229.md) (1 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_brg_config_logic.cpp`
+- `src/util/Crc32.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (88%)
-- INFERRED: 3 (12%)
+- EXTRACTED: 27 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

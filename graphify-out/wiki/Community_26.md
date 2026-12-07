@@ -1,40 +1,65 @@
 # Community 26
 
-> 14 nodes
+> 93 nodes
 
 ## Key Concepts
 
-- **midi_compare.py** (15 connections) — `tools/midi_compare.py`
-- **compare()** (7 connections) — `tools/midi_compare.py`
-- **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
-- **main()** (5 connections) — `tools/midi_compare.py`
-- **read_log()** (5 connections) — `tools/midi_compare.py`
-- **read_smf()** (5 connections) — `tools/midi_compare.py`
-- **to_smf()** (4 connections) — `tools/midi_compare.py`
-- **notes_of()** (3 connections) — `tools/midi_compare.py`
-- **linfit()** (2 connections) — `tools/midi_compare.py`
-- **rd_vlq()** (2 connections) — `tools/midi_compare.py`
-- **wr_vlq()** (2 connections) — `tools/midi_compare.py`
-- **[(t_on, canal, note, vel, durée)] dans l'ordre des note-on ; CC64 à part.** (1 connections) — `tools/midi_compare.py`
-- **Compare ce qu'un séquenceur ST a RÉELLEMENT émis (journal `neost-headless…** (1 connections) — `tools/midi_compare.py`
-- **[(secondes, octets du message)] — canal, SysEx complets, temps réel.** (1 connections) — `tools/midi_compare.py`
+- **Registers** (31 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **MoiraExceptions_cpp.h** (27 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **StackFrame** (25 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **M68kException** (23 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **BusError** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **.didExecute()** (15 connections) — `src/core/Cpu68k.cpp`
+- **.willExecute()** (14 connections) — `src/core/Cpu68k.cpp`
+- **Moira::execBusError()** (13 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **Moira::execInterrupt()** (13 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **Moira::execAddressError()** (11 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **.peekInstr()** (9 connections) — `extern/moira/Moira/Moira.h`
+- **.clearTraceFlags()** (9 connections) — `extern/moira/Moira/Moira.h`
+- **.setSupervisorMode()** (8 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::execException()** (8 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **Moira::execFpuTrap()** (8 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **DoubleFault** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **.getIrqVector()** (7 connections) — `extern/moira/Moira/Moira.h`
+- **.getSR()** (7 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::processException()** (7 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **MoiraInterface.h** (7 connections) — `extern/moira/Moira/MoiraInterface.h`
+- **AddressError** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Moira::jumpToVector()** (6 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **write** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Moira::execTrapv()** (5 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
+- **Moira::writeStackFrame0000()** (5 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- *... and 68 more nodes in this community*
 
 ## Relationships
 
-- [Community 71](Community_71.md) (5 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 333](Community_333.md) (2 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
+- [Community 2](Community_2.md) (35 shared connections)
+- [Community 16](Community_16.md) (16 shared connections)
+- [Community 166](Community_166.md) (15 shared connections)
+- [Community 370](Community_370.md) (10 shared connections)
+- [Community 9](Community_9.md) (9 shared connections)
+- [Community 112](Community_112.md) (7 shared connections)
+- [Community 284](Community_284.md) (7 shared connections)
+- [Community 81](Community_81.md) (4 shared connections)
+- [Community 134](Community_134.md) (3 shared connections)
+- [Community 391](Community_391.md) (2 shared connections)
+- [Community 0](Community_0.md) (2 shared connections)
+- [Community 491](Community_491.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_compare_titles.py`
-- `tools/midi_compare.py`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraDataflow_cpp.h`
+- `extern/moira/Moira/MoiraExceptions_cpp.h`
+- `extern/moira/Moira/MoiraExec_cpp.h`
+- `extern/moira/Moira/MoiraInterface.h`
+- `extern/moira/Moira/MoiraTypes.h`
+- `src/core/Cpu68k.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 188 (72%)
+- INFERRED: 72 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,35 +1,44 @@
 # Community 234
 
-> 9 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **GmSynth.cpp** (17 connections) — `src/audio/GmSynth.cpp`
-- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
-- **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
-- **GmSynth::panic()** (3 connections) — `src/audio/GmSynth.cpp`
-- **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
-- **path** (2 connections)
-- **tsf** (2 connections)
-- **GmSynth::GmSynth()** (1 connections) — `src/audio/GmSynth.cpp`
-- **vector** (1 connections)
+- **otherPaths()** (19 connections) — `tests/gemdos_content_logic.cpp`
+- **sessions()** (13 connections) — `tests/gemdos_content_logic.cpp`
+- **runAhead()** (10 connections) — `tests/gemdos_content_logic.cpp`
+- **tracking()** (10 connections) — `tests/gemdos_content_logic.cpp`
+- **put()** (8 connections) — `tests/gemdos_content_logic.cpp`
+- **path** (8 connections)
+- **.load()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **.save()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **rewriteKeepingDate()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **testGemdosContent()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **eq()** (5 connections) — `tests/gemdos_content_logic.cpp`
+- **get()** (5 connections) — `tests/gemdos_content_logic.cpp`
+- **Bytes** (3 connections) — `tests/gemdos_content_logic.cpp`
 
 ## Relationships
 
-- [Community 87](Community_87.md) (9 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
-- [Community 438](Community_438.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
+- [Community 430](Community_430.md) (20 shared connections)
+- [Community 550](Community_550.md) (10 shared connections)
+- [Community 287](Community_287.md) (4 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 194](Community_194.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/GmSynth.cpp`
+- `tests/gemdos_content_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 64 (86%)
+- INFERRED: 10 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

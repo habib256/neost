@@ -1,12 +1,11 @@
 # Community 52
 
-> 49 nodes
+> 39 nodes
 
 ## Key Concepts
 
 - **Rtc** (63 connections) — `src/io/Rtc.hpp`
 - **Rtc.cpp** (20 connections) — `src/io/Rtc.cpp`
-- **DateTime** (8 connections) — `src/io/Rtc.hpp`
 - **.advanceWholeSeconds()** (8 connections) — `src/io/Rtc.hpp`
 - **.loadDateTime()** (6 connections) — `src/io/Rtc.hpp`
 - **.setDigits()** (6 connections) — `src/io/Rtc.hpp`
@@ -21,41 +20,39 @@
 - **.advanceDays()** (3 connections) — `src/io/Rtc.hpp`
 - **.catchUp()** (3 connections) — `src/io/Rtc.hpp`
 - **.tickOneSecond()** (3 connections) — `src/io/Rtc.hpp`
-- **.now()** (3 connections) — `src/io/CdRom.hpp`
 - **Rtc::catchUp()** (3 connections) — `src/io/Rtc.cpp`
 - **Rtc::initFromHostTime()** (3 connections) — `src/io/Rtc.cpp`
 - **Rtc::subsecondTicks()** (3 connections) — `src/io/Rtc.cpp`
-- **now_** (3 connections) — `src/io/Rtc.hpp`
 - **Rtc::hour24()** (2 connections) — `src/io/Rtc.cpp`
 - **function** (2 connections)
 - **.getDateTime()** (1 connections) — `src/io/Rtc.hpp`
-- *... and 24 more nodes in this community*
+- **.getDateTime()** (1 connections) — `src/io/Rtc.hpp`
+- **.hour24()** (1 connections) — `src/io/Rtc.hpp`
+- **.initFromHostTime()** (1 connections) — `src/io/Rtc.hpp`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 76](Community_76.md) (21 shared connections)
+- [Community 67](Community_67.md) (22 shared connections)
 - [Community 165](Community_165.md) (8 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 288](Community_288.md) (2 shared connections)
-- [Community 53](Community_53.md) (2 shared connections)
-- [Community 99](Community_99.md) (2 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
+- [Community 359](Community_359.md) (4 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 124](Community_124.md) (3 shared connections)
+- [Community 53](Community_53.md) (1 shared connections)
 - [Community 428](Community_428.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
+- [Community 445](Community_445.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CdRom.hpp`
 - `src/io/Rtc.cpp`
 - `src/io/Rtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 94 (76%)
-- INFERRED: 29 (24%)
+- EXTRACTED: 84 (75%)
+- INFERRED: 28 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

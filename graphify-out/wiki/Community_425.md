@@ -5,7 +5,6 @@
 ## Key Concepts
 
 - **InputMap.cpp** (71 connections) — `src/libretro/InputMap.cpp`
-- **Dev** (17 connections)
 - **string** (14 connections)
 - **Bind** (13 connections) — `src/libretro/InputMap.hpp`
 - **helpLines()** (13 connections) — `src/libretro/InputMap.cpp`
@@ -29,22 +28,23 @@
 - **oskBindings()** (5 connections) — `src/libretro/InputMap.cpp`
 - **readOptions()** (5 connections) — `src/libretro/InputMap.cpp`
 - **vector** (5 connections)
+- **addDirectionKeys()** (4 connections) — `src/libretro/InputMap.cpp`
 - *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 616](Community_616.md) (14 shared connections)
-- [Community 232](Community_232.md) (8 shared connections)
-- [Community 397](Community_397.md) (6 shared connections)
+- [Community 616](Community_616.md) (13 shared connections)
+- [Community 232](Community_232.md) (7 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
 - [Community 529](Community_529.md) (4 shared connections)
-- [Community 359](Community_359.md) (3 shared connections)
-- [Community 661](Community_661.md) (2 shared connections)
+- [Community 62](Community_62.md) (4 shared connections)
+- [Community 492](Community_492.md) (2 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
 - [Community 329](Community_329.md) (1 shared connections)
-- [Community 422](Community_422.md) (1 shared connections)
+- [Community 275](Community_275.md) (1 shared connections)
 - [Community 595](Community_595.md) (1 shared connections)
-- [Community 161](Community_161.md) (1 shared connections)
-- [Community 438](Community_438.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
+- [Community 288](Community_288.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 205 (100%)
+- EXTRACTED: 196 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

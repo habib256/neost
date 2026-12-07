@@ -1,6 +1,6 @@
 # Community 220
 
-> 78 nodes
+> 77 nodes
 
 ## Key Concepts
 
@@ -19,7 +19,6 @@
 - **uniqueId()** (5 connections) — `src/audio/MidiInHost.cpp`
 - **.closeDevice()** (4 connections) — `src/audio/MidiInHost.hpp`
 - **App::midiLearnUids()** (4 connections) — `src/gui/App.cpp`
-- **.dropped()** (4 connections) — `src/audio/MidiInHost.hpp`
 - **MidiInHost::openEndpoints()** (4 connections) — `src/audio/MidiInHost.cpp`
 - **MidiInHost::openNames()** (4 connections) — `src/audio/MidiInHost.cpp`
 - **MidiInHost::readerLoop()** (4 connections) — `src/audio/MidiInHost.cpp`
@@ -29,21 +28,22 @@
 - **.enqueue()** (3 connections) — `src/audio/MidiInHost.hpp`
 - **.sources()** (3 connections) — `src/audio/MidiInHost.hpp`
 - **MidiInHost::available()** (3 connections) — `src/audio/MidiInHost.cpp`
-- *... and 53 more nodes in this community*
+- **MidiInHost::close()** (3 connections) — `src/audio/MidiInHost.cpp`
+- *... and 52 more nodes in this community*
 
 ## Relationships
 
+- [Community 550](Community_550.md) (9 shared connections)
 - [Community 416](Community_416.md) (8 shared connections)
-- [Community 397](Community_397.md) (8 shared connections)
-- [Community 101](Community_101.md) (6 shared connections)
-- [Community 44](Community_44.md) (5 shared connections)
-- [Community 214](Community_214.md) (4 shared connections)
-- [Community 48](Community_48.md) (4 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
+- [Community 101](Community_101.md) (8 shared connections)
+- [Community 42](Community_42.md) (5 shared connections)
+- [Community 44](Community_44.md) (4 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
 - [Community 126](Community_126.md) (2 shared connections)
 - [Community 300](Community_300.md) (2 shared connections)
-- [Community 438](Community_438.md) (2 shared connections)
-- [Community 330](Community_330.md) (1 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 408](Community_408.md) (1 shared connections)
+- [Community 487](Community_487.md) (1 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
 
 ## Source Files
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 146 (82%)
-- INFERRED: 31 (18%)
+- EXTRACTED: 146 (84%)
+- INFERRED: 28 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

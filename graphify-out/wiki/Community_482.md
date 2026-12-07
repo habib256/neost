@@ -1,60 +1,29 @@
 # Community 482
 
-> 58 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **FpuEnv** (135 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **Scope** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **Precision** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.setPrecision()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.toInt64()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **FpuEnv::asin()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::atan()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::atanh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::cos()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::cosh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::etox()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::etoxm1()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::log10()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::log2()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::logn()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::lognp1()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **.precision()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.serialize()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **FpuEnv::sin()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::sincos()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::sinh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::tan()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::tanh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::tentox()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::twotox()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- *... and 33 more nodes in this community*
+- **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
+- **.sel()** (4 connections) — `src/io/StePads.hpp`
+- **.readDirections()** (3 connections) — `src/io/StePads.hpp`
+- **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
+- **.stickData()** (2 connections) — `src/io/StePads.hpp`
 
 ## Relationships
 
-- [Community 202](Community_202.md) (58 shared connections)
-- [Community 63](Community_63.md) (51 shared connections)
-- [Community 64](Community_64.md) (32 shared connections)
-- [Community 136](Community_136.md) (9 shared connections)
-- [Community 284](Community_284.md) (2 shared connections)
-- [Community 570](Community_570.md) (2 shared connections)
-- [Community 58](Community_58.md) (2 shared connections)
-- [Community 207](Community_207.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
+- [Community 106](Community_106.md) (5 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 402](Community_402.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.h`
-- `extern/moira/Moira/FPU/FpuEnv.cpp`
-- `extern/moira/Moira/FPU/FpuEnv.h`
-- `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 195 (89%)
-- INFERRED: 25 (11%)
+- EXTRACTED: 9 (82%)
+- INFERRED: 2 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,68 +1,56 @@
 # Community 76
 
-> 38 nodes
+> 85 nodes
 
 ## Key Concepts
 
-- **.setDateTime()** (16 connections) — `src/io/Rtc.hpp`
-- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **Machine::onVbl()** (13 connections) — `src/core/Machine.cpp`
-- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
-- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
-- **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
-- **.write8()** (10 connections) — `src/io/Rtc.hpp`
-- **.setSecondCycles()** (10 connections) — `src/io/Rtc.hpp`
-- **.advanceSeconds()** (9 connections) — `src/io/Rtc.hpp`
-- **.setClock()** (9 connections) — `src/io/Rtc.hpp`
-- **.read8()** (7 connections) — `src/io/Rtc.hpp`
-- **Machine::beginFrame_()** (7 connections) — `src/core/Machine.cpp`
-- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
-- **rtc_elapsed_differential_logic.cpp** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
-- **TtRtc::advanceCalendar()** (5 connections) — `src/io/TtRtc.cpp`
-- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
-- **.RtcPhaseRig()** (4 connections) — `tests/rtc_long_phase_logic.cpp`
-- **rtc_bank_logic.cpp** (4 connections) — `tests/rtc_bank_logic.cpp`
-- **rtc_timer_logic.cpp** (4 connections) — `tests/rtc_timer_logic.cpp`
-- **.rtcSecondCycles_()** (3 connections) — `src/core/Machine.hpp`
-- **address()** (3 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_bank_logic.cpp`
-- *... and 13 more nodes in this community*
+- **libretro_bench.py** (34 connections) — `tools/libretro_bench.py`
+- **run_perfbench.py** (18 connections) — `tools/run_perfbench.py`
+- **worker()** (17 connections) — `tools/libretro_bench.py`
+- **Bench** (15 connections) — `tools/libretro_bench.py`
+- **libretro_frontend.py** (15 connections) — `tools/libretro_frontend.py`
+- **light_core_class()** (11 connections) — `tools/libretro_bench.py`
+- **.states()** (10 connections) — `tools/libretro_bench.py`
+- **host_info()** (9 connections) — `tools/run_perfbench.py`
+- **main()** (8 connections) — `tools/libretro_bench.py`
+- **.run()** (7 connections) — `tools/libretro_bench.py`
+- **.wait_drive_quiet()** (6 connections) — `tools/libretro_bench.py`
+- **run_pass()** (6 connections) — `tools/libretro_bench.py`
+- **timed()** (6 connections) — `tools/libretro_bench.py`
+- **budget()** (6 connections) — `tools/run_perfbench.py`
+- **_cpu_name()** (6 connections) — `tools/run_perfbench.py`
+- **measure_load()** (6 connections) — `tools/run_perfbench.py`
+- **.frames()** (5 connections) — `tools/libretro_bench.py`
+- **.put()** (5 connections) — `tools/libretro_bench.py`
+- **.serialize()** (5 connections) — `tools/libretro_bench.py`
+- **.wait_title()** (5 connections) — `tools/libretro_bench.py`
+- **host_label()** (5 connections) — `tools/libretro_bench.py`
+- **markdown()** (5 connections) — `tools/libretro_bench.py`
+- **sandbox()** (5 connections) — `tools/libretro_bench.py`
+- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
+- **main()** (5 connections) — `tools/run_perfbench.py`
+- *... and 60 more nodes in this community*
 
 ## Relationships
 
-- [Community 52](Community_52.md) (21 shared connections)
-- [Community 44](Community_44.md) (9 shared connections)
-- [Community 176](Community_176.md) (8 shared connections)
-- [Community 550](Community_550.md) (7 shared connections)
-- [Community 438](Community_438.md) (6 shared connections)
-- [Community 402](Community_402.md) (4 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 19](Community_19.md) (3 shared connections)
-- [Community 174](Community_174.md) (2 shared connections)
-- [Community 165](Community_165.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
+- [Community 471](Community_471.md) (40 shared connections)
+- [Community 247](Community_247.md) (9 shared connections)
+- [Community 333](Community_333.md) (3 shared connections)
+- [Community 484](Community_484.md) (1 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
+- [Community 80](Community_80.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/io/Rtc.hpp`
-- `src/io/TtRtc.cpp`
-- `tests/rtc_bank_logic.cpp`
-- `tests/rtc_elapsed_differential_logic.cpp`
-- `tests/rtc_long_elapsed_logic.cpp`
-- `tests/rtc_long_phase_logic.cpp`
-- `tests/rtc_timer_logic.cpp`
-- `tests/rtc_write_only_logic.cpp`
+- `tools/libretro_bench.py`
+- `tools/libretro_frontend.py`
+- `tools/run_perfbench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 76 (51%)
-- INFERRED: 73 (49%)
+- EXTRACTED: 189 (94%)
+- INFERRED: 13 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

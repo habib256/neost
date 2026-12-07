@@ -1,16 +1,13 @@
 # Community 120
 
-> 27 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **Timing** (22 connections) — `src/core/VideoGlue.hpp`
-- **VIDEL — `Videl.cpp` ↔ `falcon/videl.c` @ a03cd7c3 (ne pas réaligner)** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **timing()** (5 connections) — `src/core/VideoGlue.hpp`
-- **.beginVidelFrame()** (2 connections) — `src/core/Shifter.hpp`
-- **.counter()** (2 connections) — `src/core/Videl.hpp`
-- **.cyclesPerPixel()** (2 connections) — `src/core/Videl.hpp`
-- **.divider()** (2 connections) — `src/core/Videl.hpp`
+- **Timing** (23 connections) — `src/core/VideoGlue.hpp`
+- **VideoGlue.hpp** (10 connections) — `src/core/VideoGlue.hpp`
+- **stTiming()** (2 connections) — `src/core/VideoGlue.hpp`
+- **defaultWakeState()** (1 connections) — `src/core/VideoGlue.hpp`
 - **Hbl_Pos_Hi** (1 connections) — `src/core/VideoGlue.hpp`
 - **Hbl_Pos_Low_50** (1 connections) — `src/core/VideoGlue.hpp`
 - **Hbl_Pos_Low_60** (1 connections) — `src/core/VideoGlue.hpp`
@@ -29,29 +26,25 @@
 - **Preload_Start_Hi** (1 connections) — `src/core/VideoGlue.hpp`
 - **Preload_Start_Low_50** (1 connections) — `src/core/VideoGlue.hpp`
 - **Preload_Start_Low_60** (1 connections) — `src/core/VideoGlue.hpp`
-- *... and 2 more nodes in this community*
+- **RemoveBottomBorder_Pos** (1 connections) — `src/core/VideoGlue.hpp`
+- **RemoveTopBorder_Pos** (1 connections) — `src/core/VideoGlue.hpp`
 
 ## Relationships
 
-- [Community 162](Community_162.md) (3 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
-- [Community 155](Community_155.md) (1 shared connections)
+- [Community 161](Community_161.md) (3 shared connections)
+- [Community 62](Community_62.md) (2 shared connections)
+- [Community 291](Community_291.md) (1 shared connections)
+- [Community 138](Community_138.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/core/Shifter.hpp`
-- `src/core/Videl.hpp`
 - `src/core/VideoGlue.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (78%)
-- INFERRED: 8 (22%)
+- EXTRACTED: 32 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

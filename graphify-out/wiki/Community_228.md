@@ -1,56 +1,38 @@
 # Community 228
 
-> 66 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **GemdosContent** (26 connections) — `src/io/GemdosContent.hpp`
-- **File** (20 connections) — `src/io/GemdosContent.hpp`
-- **.hash()** (12 connections) — `src/io/GemdosContent.hpp`
-- **Meta** (10 connections) — `src/io/GemdosContent.hpp`
-- **string** (10 connections)
-- **Reader** (9 connections) — `src/io/GemdosContent.cpp`
-- **.readAll()** (9 connections) — `src/io/GemdosContent.hpp`
-- **.metaOf()** (7 connections) — `src/io/GemdosContent.hpp`
-- **GuestEdit** (5 connections) — `src/io/GemdosContent.hpp`
-- **.saw()** (5 connections) — `src/io/GemdosContent.hpp`
-- **.wrote()** (5 connections) — `src/io/GemdosContent.hpp`
-- **blockHash()** (5 connections) — `src/io/GemdosContent.cpp`
-- **.firstNotice()** (4 connections) — `src/io/GemdosContent.hpp`
-- **.seen()** (4 connections) — `src/io/GemdosContent.hpp`
-- **.at()** (4 connections) — `src/io/GemdosContent.cpp`
-- **GemdosContent::GuestEdit::GuestEdit()** (4 connections) — `src/io/GemdosContent.cpp`
-- **FILE** (4 connections)
-- **file** (4 connections) — `src/io/CdImage.hpp`
-- **.replaced()** (3 connections) — `src/io/GemdosContent.hpp`
-- **.Reader()** (3 connections) — `src/io/GemdosContent.cpp`
-- **.ok()** (3 connections) — `src/io/GemdosContent.cpp`
-- **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
-- **blocksFor()** (3 connections) — `src/io/GemdosContent.cpp`
-- **mix()** (3 connections) — `src/io/GemdosContent.cpp`
-- **size_t** (3 connections)
-- *... and 41 more nodes in this community*
+- **SdlcRig** (16 connections) — `tests/tt_sdlc_logic.cpp`
+- **.cmd()** (5 connections) — `tests/tt_sdlc_logic.cpp`
+- **.send()** (5 connections) — `tests/tt_sdlc_logic.cpp`
+- **.drain()** (5 connections) — `tests/tt_sdlc_logic.cpp`
+- **.rr()** (4 connections) — `tests/tt_sdlc_logic.cpp`
+- **.wr()** (3 connections) — `tests/tt_sdlc_logic.cpp`
+- **.tx()** (3 connections) — `tests/tt_sdlc_logic.cpp`
+- **.pop()** (3 connections) — `tests/tt_sdlc_logic.cpp`
+- **vector** (3 connections)
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **scc** (1 connections) — `tests/tt_sdlc_logic.cpp`
+- **sched** (1 connections) — `tests/tt_sdlc_logic.cpp`
+- **wire** (1 connections) — `tests/tt_sdlc_logic.cpp`
 
 ## Relationships
 
-- [Community 438](Community_438.md) (15 shared connections)
-- [Community 430](Community_430.md) (5 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
+- [Community 212](Community_212.md) (6 shared connections)
+- [Community 176](Community_176.md) (3 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CdImage.hpp`
-- `src/io/GemdosContent.cpp`
-- `src/io/GemdosContent.hpp`
+- `tests/tt_sdlc_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 106 (89%)
-- INFERRED: 13 (11%)
+- EXTRACTED: 27 (87%)
+- INFERRED: 4 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,45 +1,45 @@
 # Community 215
 
-> 20 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/acsi_transfer_logic.cpp`
-- **.mode()** (5 connections) — `tests/acsi_transfer_logic.cpp`
-- **.prepare()** (4 connections) — `tests/acsi_transfer_logic.cpp`
-- **.data()** (3 connections) — `tests/acsi_transfer_logic.cpp`
-- **.ack()** (3 connections) — `tests/acsi_transfer_logic.cpp`
-- **.advance()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.start()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.irq()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.address()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **fdc** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **live** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **mfp** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **psg** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **sched** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **run_all.py** (19 connections) — `tools/run_all.py`
+- **main()** (7 connections) — `tools/run_all.py`
+- **run_tier()** (5 connections) — `tools/run_all.py`
+- **git_hooks_dir()** (4 connections) — `tools/run_all.py`
+- **gui_available()** (4 connections) — `tools/run_all.py`
+- **report_guards()** (4 connections) — `tools/run_all.py`
+- **run_step()** (4 connections) — `tools/run_all.py`
+- **check_guard_registry()** (3 connections) — `tools/run_all.py`
+- **install_hook()** (3 connections) — `tools/run_all.py`
+- **selftest_ids()** (3 connections) — `tools/run_all.py`
+- **DateTime** (3 connections)
+- **fast_tier_proprietary()** (2 connections) — `tools/run_all.py`
+- **Quatre bugs d'outillage que Windows a mis au jour** (2 connections) — `CHANGELOG.md`
+- **Path** (1 connections)
+- **None si le boot GUI peut tourner, sinon la raison du SKIP (recensée).** (1 connections) — `tools/run_all.py`
+- **Mur du palier, puis les contrôles à rejustifier (information, jamais un échec).** (1 connections) — `tools/run_all.py`
+- **Lance une étape en recopiant sa sortie ; rend (code, couverture partielle…** (1 connections) — `tools/run_all.py`
 
 ## Relationships
 
-- [Community 81](Community_81.md) (5 shared connections)
-- [Community 176](Community_176.md) (3 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 471](Community_471.md) (13 shared connections)
+- [Community 333](Community_333.md) (2 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
+- [Community 270](Community_270.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_transfer_logic.cpp`
+- `CHANGELOG.md`
+- `tools/run_all.py`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 42 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

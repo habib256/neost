@@ -1,48 +1,66 @@
 # Community 283
 
-> 15 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **.rxFree()** (14 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::sendAutoInput()** (10 connections) — `src/io/Ikbd.cpp`
-- **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
-- **.mouseEvent()** (8 connections) — `src/io/Ikbd.hpp`
-- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
-- **.emitButtonKeys()** (6 connections) — `src/io/Ikbd.hpp`
-- **.sendAutoJoysticks()** (5 connections) — `src/io/Ikbd.hpp`
-- **.sendOnMouseAction()** (5 connections) — `src/io/Ikbd.hpp`
-- **.effectiveButtons()** (4 connections) — `src/io/Ikbd.hpp`
-- **.lineFree()** (4 connections) — `src/io/Ikbd.hpp`
-- **.sendAutoJoysticksMonitoring()** (4 connections) — `src/io/Ikbd.hpp`
-- **.updateInternalAbsPos()** (3 connections) — `src/io/Ikbd.hpp`
-- **Un réglage de sensibilité pour la souris émulée (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **size_t** (2 connections)
+- **.hasNativeFrame()** (15 connections) — `src/core/Shifter.hpp`
+- **stContentRegion()** (15 connections) — `src/core/Framing.cpp`
+- **GlScreen** (10 connections) — `src/gui/StScreenView.hpp`
+- **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
+- **drawStScreen()** (10 connections) — `src/gui/StScreenView.cpp`
+- **.pixels()** (9 connections) — `src/core/Shifter.hpp`
+- **.desktopMouse_()** (8 connections) — `src/core/Machine.hpp`
+- **.height()** (8 connections) — `src/core/Shifter.hpp`
+- **.width()** (8 connections) — `src/core/Shifter.hpp`
+- **beginDraw()** (8 connections) — `src/gui/AppLoop.cpp`
+- **drawStKiosk()** (8 connections) — `src/gui/StScreenView.cpp`
+- **.activeHeight()** (6 connections) — `src/core/Shifter.hpp`
+- **.activeWidth()** (6 connections) — `src/core/Shifter.hpp`
+- **.snapLiveTop()** (6 connections) — `src/core/Shifter.hpp`
+- **screenHash()** (6 connections) — `src/headless/Observe.hpp`
+- **.blitTexFullscreen()** (5 connections) — `src/gui/StScreenView.hpp`
+- **.activeTop()** (4 connections) — `src/core/Shifter.hpp`
+- **.snapLiveHeight()** (4 connections) — `src/core/Shifter.hpp`
+- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
+- **.activeLeft()** (3 connections) — `src/core/Shifter.hpp`
+- **.snapBordersOpen()** (3 connections) — `src/core/Shifter.hpp`
+- **.snapSideTrickLines()** (3 connections) — `src/core/Shifter.hpp`
+- **App** (3 connections)
+- **GlScreen** (3 connections)
+- **.drawFullscreen()** (2 connections) — `src/gui/StScreenView.hpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 46](Community_46.md) (21 shared connections)
-- [Community 7](Community_7.md) (13 shared connections)
-- [Community 187](Community_187.md) (2 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 648](Community_648.md) (1 shared connections)
-- [Community 264](Community_264.md) (1 shared connections)
-- [Community 213](Community_213.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 636](Community_636.md) (1 shared connections)
+- [Community 5](Community_5.md) (14 shared connections)
+- [Community 43](Community_43.md) (5 shared connections)
+- [Community 214](Community_214.md) (5 shared connections)
+- [Community 410](Community_410.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 172](Community_172.md) (3 shared connections)
+- [Community 101](Community_101.md) (3 shared connections)
+- [Community 288](Community_288.md) (3 shared connections)
+- [Community 264](Community_264.md) (3 shared connections)
+- [Community 177](Community_177.md) (2 shared connections)
+- [Community 113](Community_113.md) (2 shared connections)
+- [Community 79](Community_79.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `src/core/Framing.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/StScreenView.cpp`
+- `src/gui/StScreenView.hpp`
+- `src/headless/Observe.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (64%)
-- INFERRED: 24 (36%)
+- EXTRACTED: 69 (57%)
+- INFERRED: 51 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,78 +1,45 @@
 # Community 397
 
-> 183 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **cstdint** (186 connections)
-- **string** (169 connections)
-- **AppLoop.cpp** (106 connections) — `src/gui/AppLoop.cpp`
-- **App.cpp** (69 connections) — `src/gui/App.cpp`
-- **main_headless.cpp** (68 connections) — `src/headless/main_headless.cpp`
-- **AppInit.cpp** (64 connections) — `src/gui/AppInit.cpp`
-- **MachineType.hpp** (52 connections) — `src/core/MachineType.hpp`
-- **App.hpp** (49 connections) — `src/gui/App.hpp`
-- **cstddef** (42 connections)
-- **cmath** (40 connections)
-- **App.hpp** (37 connections) — `src/gui/App.hpp`
-- **MediaPages.cpp** (32 connections) — `src/gui/MediaPages.cpp`
-- **chrono** (29 connections)
-- **ConfigWindow.cpp** (27 connections) — `src/gui/ConfigWindow.cpp`
-- **MidiEndpoint.hpp** (27 connections) — `src/audio/MidiEndpoint.hpp`
-- **cctype** (25 connections)
-- **StKeys.hpp** (23 connections) — `src/gui/StKeys.hpp`
-- **AppConfig.hpp** (22 connections) — `src/gui/AppConfig.hpp`
-- **MidiInHost.hpp** (22 connections) — `src/audio/MidiInHost.hpp`
-- **KioskMenu.cpp** (19 connections) — `src/gui/KioskMenu.cpp`
-- **imgui** (19 connections)
-- **HeatReport.hpp** (18 connections) — `src/headless/HeatReport.hpp`
-- **Audio.cpp** (18 connections) — `src/audio/Audio.cpp`
-- **GemdosHd.hpp** (18 connections) — `src/io/GemdosHd.hpp`
-- **MidiOutHost.hpp** (18 connections) — `src/audio/MidiOutHost.hpp`
-- *... and 158 more nodes in this community*
+- **RomProbe.cpp** (12 connections) — `src/util/RomProbe.cpp`
+- **classifyPositional()** (6 connections) — `src/util/RomProbe.cpp`
+- **looksLikeTosHeader()** (6 connections) — `src/util/RomProbe.cpp`
+- **Positional** (5 connections) — `src/util/RomProbe.hpp`
+- **looksLikeTosRom()** (5 connections) — `src/util/RomProbe.cpp`
+- **testRomProbe()** (5 connections) — `tests/selftest_logic.cpp`
+- **isFloppyImageName()** (4 connections) — `src/util/RomProbe.cpp`
+- **tosRomSize()** (4 connections) — `src/util/RomProbe.cpp`
+- **string** (4 connections)
+- **looksLikeTosHeader()** (3 connections) — `src/gui/App.cpp`
+- **isFloppyImageExtension()** (3 connections) — `src/util/RomProbe.cpp`
+- **uintmax_t** (3 connections)
+- **tosHeader()** (2 connections) — `src/util/RomProbe.cpp`
+- **string_view** (1 connections)
+- **Floppy** (1 connections) — `src/util/RomProbe.hpp`
+- **Invalid** (1 connections) — `src/util/RomProbe.hpp`
+- **Rom** (1 connections) — `src/util/RomProbe.hpp`
 
 ## Relationships
 
-- [Community 438](Community_438.md) (154 shared connections)
-- [Community 359](Community_359.md) (131 shared connections)
-- [Community 214](Community_214.md) (54 shared connections)
-- [Community 39](Community_39.md) (48 shared connections)
-- [Community 100](Community_100.md) (46 shared connections)
-- [Community 550](Community_550.md) (45 shared connections)
-- [Community 44](Community_44.md) (25 shared connections)
-- [Community 164](Community_164.md) (24 shared connections)
-- [Community 40](Community_40.md) (19 shared connections)
-- [Community 54](Community_54.md) (19 shared connections)
-- [Community 101](Community_101.md) (18 shared connections)
-- [Community 360](Community_360.md) (18 shared connections)
+- [Community 550](Community_550.md) (7 shared connections)
+- [Community 44](Community_44.md) (3 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `extern/moira/Moira/MoiraSerialization.h`
-- `src/BuildInfo.hpp`
-- `src/android/AndroidMenu.cpp`
-- `src/android/AndroidMenu.hpp`
-- `src/audio/Audio.cpp`
-- `src/audio/DriveSound.hpp`
-- `src/audio/DriveSoundMix.hpp`
-- `src/audio/GmSynth.hpp`
-- `src/audio/MidiAlsa.hpp`
-- `src/audio/MidiDeviceProfiles.hpp`
-- `src/audio/MidiEndpoint.hpp`
-- `src/audio/MidiInHost.hpp`
-- `src/audio/MidiMessageParser.hpp`
-- `src/audio/MidiOutHost.hpp`
-- `src/audio/MidiTimecode.hpp`
-- `src/audio/MidiZones.hpp`
-- `src/audio/Mt32Synth.hpp`
-- `src/core/CartDevice.hpp`
-- `src/core/DebugReport.hpp`
+- `src/gui/App.cpp`
+- `src/util/RomProbe.cpp`
+- `src/util/RomProbe.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1689 (100%)
-- INFERRED: 5 (0%)
+- EXTRACTED: 36 (92%)
+- INFERRED: 3 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

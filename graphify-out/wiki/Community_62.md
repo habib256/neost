@@ -1,60 +1,78 @@
 # Community 62
 
-> 21 nodes
+> 103 nodes
 
 ## Key Concepts
 
-- **Machine::onHbl()** (20 connections) — `src/core/Machine.cpp`
-- **Vidéo (Shifter)** (13 connections) — `docs/IMPLEMENTED.md`
-- **kHblOff()** (8 connections) — `src/core/Machine.cpp`
-- **4. Ce qui RESTE — l'angle « précision cycle »** (8 connections) — `docs/CYCLE_ACCURACY.md`
-- **.onHbl()** (7 connections) — `src/core/Machine.hpp`
-- **.syncFrameEnd_()** (5 connections) — `src/core/Machine.hpp`
-- **.commitScanline()** (4 connections) — `src/core/Shifter.hpp`
-- **Shifter::wakestate()** (4 connections) — `src/core/VideoGlue.cpp`
-- **.detectPhaseScroll()** (3 connections) — `src/core/Shifter.hpp`
-- **.videlLiveLines()** (3 connections) — `src/core/Shifter.hpp`
-- **.videlStartLine()** (3 connections) — `src/core/Shifter.hpp`
-- **P1 — Registres vidéo STE : 2 restes** (3 connections) — `docs/CYCLE_ACCURACY.md`
-- **.retimeVidelLine_()** (2 connections) — `src/core/Machine.hpp`
-- **.glueSelfTest()** (2 connections) — `src/core/Shifter.hpp`
-- **Commentaires code (signalés au passage)** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **P2 — Restes vidéo « plan »** (2 connections) — `docs/CYCLE_ACCURACY.md`
-- **P2 — Son DMA STE (`dmaSnd.c:737`)** (2 connections) — `docs/CYCLE_ACCURACY.md`
-- **✅ Beam-sync : CLOS (2026-07-09, complété 2026-08-06) — ex-P1 de tête** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **P2 — Blitter non-hog (`blitter.c:251,395`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **P3 — Horloges & divers** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **P3 — Précision « démos extrêmes »** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **cstdint** (186 connections)
+- **Bus.hpp** (95 connections) — `src/core/Bus.hpp`
+- **MachineType.hpp** (53 connections) — `src/core/MachineType.hpp`
+- **Bus.hpp** (50 connections) — `src/core/Bus.hpp`
+- **HeatMapView.hpp** (45 connections) — `src/core/HeatMapView.hpp`
+- **array** (45 connections)
+- **cstddef** (42 connections)
+- **AppConfig.hpp** (22 connections) — `src/gui/AppConfig.hpp`
+- **Shifter.hpp** (21 connections) — `src/core/Shifter.hpp`
+- **Acsi.hpp** (19 connections) — `src/io/Acsi.hpp`
+- **Osk.hpp** (17 connections) — `src/libretro/Osk.hpp`
+- **FalconIde.hpp** (17 connections) — `src/io/FalconIde.hpp`
+- **ConfigWindow.hpp** (16 connections) — `src/gui/ConfigWindow.hpp`
+- **InputMap.hpp** (16 connections) — `src/libretro/InputMap.hpp`
+- **ConfigWindow.hpp** (15 connections) — `src/gui/ConfigWindow.hpp`
+- **Crc32.hpp** (15 connections) — `src/util/Crc32.hpp`
+- **Archive.hpp** (14 connections) — `src/util/Archive.hpp`
+- **CompDisks.hpp** (13 connections) — `src/io/CompDisks.hpp`
+- **IpfImage.hpp** (13 connections) — `src/io/IpfImage.hpp`
+- **TosChoice.hpp** (12 connections) — `src/core/TosChoice.hpp`
+- **CdRom.hpp** (12 connections) — `src/io/CdRom.hpp`
+- **FalconIde.hpp** (12 connections) — `src/io/FalconIde.hpp`
+- **HostFile.hpp** (12 connections) — `src/util/HostFile.hpp`
+- **MediaPages.hpp** (11 connections) — `src/gui/MediaPages.hpp`
+- **Ncr5380.hpp** (10 connections) — `src/io/Ncr5380.hpp`
+- *... and 78 more nodes in this community*
 
 ## Relationships
 
-- [Community 41](Community_41.md) (7 shared connections)
-- [Community 5](Community_5.md) (6 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 151](Community_151.md) (4 shared connections)
-- [Community 19](Community_19.md) (4 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 402](Community_402.md) (2 shared connections)
-- [Community 138](Community_138.md) (2 shared connections)
-- [Community 161](Community_161.md) (2 shared connections)
-- [Community 99](Community_99.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
+- [Community 359](Community_359.md) (152 shared connections)
+- [Community 550](Community_550.md) (130 shared connections)
+- [Community 288](Community_288.md) (41 shared connections)
+- [Community 14](Community_14.md) (21 shared connections)
+- [Community 402](Community_402.md) (13 shared connections)
+- [Community 41](Community_41.md) (13 shared connections)
+- [Community 54](Community_54.md) (12 shared connections)
+- [Community 224](Community_224.md) (10 shared connections)
+- [Community 153](Community_153.md) (9 shared connections)
+- [Community 114](Community_114.md) (7 shared connections)
+- [Community 44](Community_44.md) (7 shared connections)
+- [Community 177](Community_177.md) (7 shared connections)
 
 ## Source Files
 
-- `docs/CYCLE_ACCURACY.md`
-- `docs/IMPLEMENTED.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
+- `src/audio/DriveSoundMix.hpp`
+- `src/audio/MidiZones.hpp`
+- `src/core/BitmapView.hpp`
+- `src/core/Bus.hpp`
+- `src/core/CartDevice.hpp`
+- `src/core/DebugReport.hpp`
+- `src/core/Framing.cpp`
+- `src/core/HeatMap.hpp`
+- `src/core/HeatMapView.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/MmuGlue.hpp`
 - `src/core/Shifter.hpp`
-- `src/core/VideoGlue.cpp`
+- `src/core/TosChoice.hpp`
+- `src/core/Videl.hpp`
+- `src/gui/AppConfig.hpp`
+- `src/gui/ConfigWindow.hpp`
+- `src/gui/MediaPages.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/CartridgeKey.hpp`
+- `src/io/CdImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (43%)
-- INFERRED: 42 (57%)
+- EXTRACTED: 922 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

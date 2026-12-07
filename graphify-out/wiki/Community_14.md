@@ -1,67 +1,73 @@
 # Community 14
 
-> 179 nodes
+> 222 nodes
 
 ## Key Concepts
 
 - **Bus** (316 connections) — `src/core/Bus.hpp`
-- **.videl()** (21 connections) — `src/core/Bus.hpp`
+- **Bus.cpp** (132 connections) — `src/core/Bus.cpp`
 - **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
-- **.megaSteCacheFlushIfEnabled()** (10 connections) — `src/core/Bus.hpp`
+- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
+- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
+- **.resetFalconIo()** (10 connections) — `src/core/Bus.hpp`
+- **.setMegaSteSpeed()** (9 connections) — `src/core/Cpu68k.hpp`
 - **.ttVideoMode()** (9 connections) — `src/core/Bus.hpp`
 - **.aciaOddByteIsChipCycle()** (8 connections) — `src/core/Bus.hpp`
-- **.dmaFixtureTransfer()** (8 connections) — `src/io/Fdc.hpp`
+- **.mmioSlotFor()** (8 connections) — `src/core/Bus.hpp`
 - **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
+- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
 - **FalconMonitor** (7 connections) — `src/core/Bus.hpp`
+- **.rdMfp()** (7 connections) — `src/core/Bus.hpp`
+- **IoBlock** (6 connections) — `src/core/Bus.hpp`
 - **.steVpaVoidWait()** (6 connections) — `src/core/Bus.hpp`
+- **.wrMfp()** (6 connections) — `src/core/Bus.hpp`
+- **.setBusSpeed()** (6 connections) — `src/core/Cpu68k.hpp`
 - **.megaSteReset()** (6 connections) — `src/core/Bus.hpp`
+- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
 - **HeatPause** (5 connections) — `src/core/Bus.hpp`
+- **MmioRange** (5 connections) — `src/core/Bus.hpp`
 - **.megaSteCacheable()** (5 connections) — `src/core/Bus.hpp`
+- **.mmioTableDisjoint()** (5 connections) — `src/core/Bus.hpp`
 - **.rdDsp()** (5 connections) — `src/core/Bus.hpp`
-- **.rdIkbd()** (5 connections) — `src/core/Bus.hpp`
-- **.rdScc()** (5 connections) — `src/core/Bus.hpp`
-- **.syncTtPaletteToSt()** (5 connections) — `src/core/Bus.hpp`
-- **.wrDsp()** (5 connections) — `src/core/Bus.hpp`
-- **.wrIkbd()** (5 connections) — `src/core/Bus.hpp`
-- **.wrMidi()** (5 connections) — `src/core/Bus.hpp`
-- **.wrMsteCtl()** (5 connections) — `src/core/Bus.hpp`
-- **.wrScc()** (5 connections) — `src/core/Bus.hpp`
-- **.wrShifter()** (5 connections) — `src/core/Bus.hpp`
-- **.hostRead8()** (5 connections) — `src/io/Dsp56001.hpp`
-- **.heatSink()** (5 connections) — `src/core/Bus.hpp`
-- *... and 154 more nodes in this community*
+- *... and 197 more nodes in this community*
 
 ## Relationships
 
-- [Community 359](Community_359.md) (50 shared connections)
-- [Community 20](Community_20.md) (46 shared connections)
-- [Community 100](Community_100.md) (14 shared connections)
-- [Community 402](Community_402.md) (14 shared connections)
-- [Community 293](Community_293.md) (13 shared connections)
-- [Community 27](Community_27.md) (10 shared connections)
-- [Community 292](Community_292.md) (6 shared connections)
-- [Community 4](Community_4.md) (6 shared connections)
-- [Community 161](Community_161.md) (5 shared connections)
-- [Community 155](Community_155.md) (5 shared connections)
-- [Community 37](Community_37.md) (4 shared connections)
-- [Community 57](Community_57.md) (4 shared connections)
+- [Community 402](Community_402.md) (92 shared connections)
+- [Community 62](Community_62.md) (21 shared connections)
+- [Community 27](Community_27.md) (18 shared connections)
+- [Community 359](Community_359.md) (15 shared connections)
+- [Community 41](Community_41.md) (13 shared connections)
+- [Community 160](Community_160.md) (12 shared connections)
+- [Community 491](Community_491.md) (10 shared connections)
+- [Community 360](Community_360.md) (10 shared connections)
+- [Community 189](Community_189.md) (9 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 37](Community_37.md) (7 shared connections)
+- [Community 113](Community_113.md) (6 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `DEV.md`
+- `docs/FALCON_BRINGUP.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/MAME_DIVERGENCES.md`
+- `src/core/BitmapView.cpp`
 - `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
+- `src/core/Cpu68k.hpp`
 - `src/core/MmuGlue.hpp`
 - `src/io/Dsp56001.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/GemdosHd.cpp`
+- `src/io/MidiAcia.hpp`
+- `src/io/Scu.hpp`
 - `src/io/TtRtc.hpp`
+- `tests/fdc_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 380 (75%)
-- INFERRED: 127 (25%)
+- EXTRACTED: 520 (77%)
+- INFERRED: 157 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

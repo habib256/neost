@@ -1,28 +1,29 @@
 # Community 664
 
-> 2 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **.floppyCommandActive()** (3 connections) — `src/io/Fdc.hpp`
-- **2026-11-25 — Libretro : archives, options en français, netplay au clavier** (3 connections) — `CHANGELOG.md`
+- **mfp_mmio_decode_logic.cpp** (6 connections) — `tests/mfp_mmio_decode_logic.cpp`
+- **Checks** (4 connections) — `tests/mfp_mmio_decode_logic.cpp`
+- **.equal()** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
+- **count** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
+- **failures** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
 
 ## Relationships
 
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 402](Community_402.md) (2 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Fdc.hpp`
+- `tests/mfp_mmio_decode_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (40%)
-- INFERRED: 3 (60%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

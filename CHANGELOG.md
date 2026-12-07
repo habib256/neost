@@ -20,6 +20,23 @@ créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 
 ## 2026-12-07 — Médias, sorties et états libretro
 
+- Compteurs de performance facultatifs dans l'aide et dans l'image, avec
+  mesures distinctes des appels affichés et masqués.
+- L'aide du cœur libretro ouvre une page Disc Control à la manette, avec
+  les tiroirs A/B, les libellés M3U, les CD et la reprise de la sélection.
+- Les témoins A et B peuvent s'afficher dans l'image pour distinguer moteur,
+  lectures, écritures et état des tiroirs.
+- Les modes d'affichage TV PAL et NTSC se choisissent indépendamment de la
+  cadence émulée. La largeur CRT se corrige à chaud de 80 à 120 % dans les
+  modes moniteur et TV, avec le cadrage adaptatif.
+- L'entrée et la sortie MIDI de RetroArch se règlent indépendamment. Le bouclage
+  interne relie le MIDI OUT et le MIDI IN de l'Atari et isole les prises du frontend.
+- Le lecteur A peut être débranché via les options libretro ou une liste M3U.
+  Si seul B reste branché, la disquette sélectionnée au chargement va dans B
+  et Disc Control peut le piloter.
+- Le cœur libretro expose les quatre états de réveil GLUE/MMU du ST et du
+  Mega ST. Une liste M3U peut fixer la phase. En mode aléatoire, le chargement
+  d'un état reprend la phase enregistrée.
 - Une liste M3U peut déclarer le modèle Atari, la ST-RAM et la TT-RAM de la
   partie. Le menu Système propose aussi 8 Mio de TT-RAM.
 - La croix et les deux sticks des quatre manettes se règlent séparément, depuis

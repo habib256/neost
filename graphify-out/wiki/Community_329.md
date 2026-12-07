@@ -1,6 +1,6 @@
 # Community 329
 
-> 16 nodes
+> 15 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **def()** (5 connections) — `src/libretro/PlayerOptions.cpp`
 - **retro_core_option_value** (4 connections) — `src/libretro/libretro.h`
 - **appendPlayerOptions()** (4 connections) — `src/libretro/PlayerOptions.cpp`
-- **initializer_list** (3 connections)
 - **vector** (1 connections)
 - **category_key** (1 connections) — `src/libretro/libretro.h`
 - **default_value** (1 connections) — `src/libretro/libretro.h`
@@ -24,9 +23,8 @@
 ## Relationships
 
 - [Community 83](Community_83.md) (2 shared connections)
-- [Community 422](Community_422.md) (2 shared connections)
+- [Community 275](Community_275.md) (2 shared connections)
 - [Community 425](Community_425.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
 - [Community 44](Community_44.md) (1 shared connections)
 
 ## Source Files
@@ -36,7 +34,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
+- EXTRACTED: 21 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

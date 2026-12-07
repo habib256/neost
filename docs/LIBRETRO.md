@@ -218,11 +218,15 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   EmuTOS, relevé sur New Zealand Story), ou un 68000 arrêté. Un programme qui sonde et vit
   avec la réponse ne plante pas et reste tel quel (cas `ram_auto`, `ram_probe_kept`).
   Campagne : seul New Zealand Story change (redémarré en 4 Mo, en jeu), 54 écrans de jeu.
-- **Le MIDI** (2026-11-26) : MIDI OUT vers l'interface MIDI de RetroArch, chaque octet avec
-  son écart en µs pris au cycle 68000 de l'ACIA, seulement pour une trame entendue (une
-  fois sous anticipation) ; MIDI IN sur option (*MIDI IN*, désactivée), lu à la cadence
-  d'un câble 31 250 bauds. L'entrée ne se rejoue pas : ni anticipation, ni retour arrière,
-  ni netplay avec elle (l'option le dit). Cas `midi_out`, `midi_hidden`, `midi_in`.
+- **MIDI**. Dans **Médias**, la sortie hôte est activée par défaut et se coupe à chaud.
+  Elle envoie les octets horodatés au cycle de l'ACIA pendant les trames entendues.
+  L'entrée, désactivée par défaut, peut lire le périphérique choisi dans RetroArch à
+  31 250 bauds. Activez cette entrée pour le jeu en direct, hors anticipation,
+  retour arrière et netplay. Le mode **Bouclage interne** relie les prises MIDI OUT et
+  MIDI IN de l'Atari et isole les deux prises du frontend. Il fonctionne aussi sur un
+  frontend sans MIDI et se rejoue à la reprise d'un état avec le même câblage.
+  Rechargez le contenu après un changement de mode MIDI IN.
+  Cas `midi_out`, `midi_hidden`, `midi_in`, `midi_loopback`.
 - **Le toucher** : option « Touch moves the GEM pointer » (active sur Android) —
   `RETRO_DEVICE_POINTER` → `Machine::desktopMouseMove`, actions en file pour qu'un tap plus
   court que le trajet du curseur garde son clic. Un double tap ouvre le lecteur A.
@@ -249,6 +253,23 @@ Lots du 2026-12-02 et du 2026-12-03 (banc `tools/run_libretro.py` : 86 cas) :
   l'anticipation à une ou deux instances, le retour arrière et le netplay tapent les mêmes
   touches à la même trame. Seuls le dessin, le toucher et la souris restent locaux. La
   géométrie du clavier est de grade E (dessinée de mémoire). Cas `osk_*`.
+- **Médias à la manette**. Maintenir **L3** pour ouvrir l'aide, puis **X** pour
+  afficher la liste de Disc Control en pause. **Y** choisit A ou B. **A**
+  ouvre ou ferme le tiroir. Tiroir ouvert, **Haut/Bas** choisit une image ou
+  l'entrée *Empty tray*. Les noms des listes M3U sont affichés, et le lecteur B
+  masque les CD-ROM. **X** retourne à l'aide et **B** reprend la partie.
+  La page, le lecteur sélectionné et l'état des tiroirs se retrouvent à la
+  reprise d'un état. Cas `osk_media_menu` et `cdrom_disc_control`.
+- **Compteurs de performance**. Dans **Vidéo**, choisissez **Dans l'aide** ou
+  **Incrustation et aide**. Depuis l'aide (**L3** tenu), **Y** ouvre le relevé
+  en pause. Il indique la moyenne et le maximum des 120 derniers appels actifs
+  à `retro_run` de chaque type (avec image ou masqués), et la durée du dernier
+  reset, de la dernière sauvegarde et de la dernière restauration d'état.
+  Les durées sont mesurées sur l'hôte en microsecondes. Les appels actifs
+  incluent le coût de la présentation et peuvent émuler plusieurs trames
+  lors d'un chargement accéléré. L'incrustation affiche la moyenne des appels
+  avec image. Les mesures sont locales à la session, hors états sauvegardés.
+  Cas `performance_counters`.
 - **Le mappage des manettes** (`src/libretro/InputMap.cpp`) : vingt-quatre options
   « Player 1/2 : bouton », à *Automatic* par défaut. Priorité : option réglée à la main,
   puis profil du jeu, puis défaut du périphérique (la liaison d'avant). Valeurs : tir, tir
@@ -313,8 +334,12 @@ Lots du 2026-12-02 et du 2026-12-03 (banc `tools/run_libretro.py` : 86 cas) :
   réécrit les triches. Rien pendant la pause de l'aide (machine figée). Oubliées au
   déchargement du contenu. Cas `cheats`, `cheats_unload`.
 - **Les options du joueur** (`src/libretro/PlayerOptions.cpp`) : *Aspect ratio* (Monitor
-  1,6 ; Television 4:3, soit 1,47 à 50 Hz et 1,23 à 60 Hz — `src/libretro/Aspect.cpp`, le
-  1,6 du moniteur est de grade F), *On-screen messages*, volumes du YM2149 et du son DMA,
+  1,6 sur la zone active du ST, convention de grade F. Téléviseur automatique, PAL ou
+  NTSC, environ 1,47 en PAL et 1,23 en NTSC sur l'image couleur de 320 × 200 du ST.
+  Les préréglages PAL et NTSC s'appliquent à l'affichage seul). *Largeur CRT* ajuste
+  à chaud la largeur du moniteur ou du téléviseur de 80 à 120 % par pas de 5 %.
+  Le cadrage (adaptatif par défaut), les dimensions du tampon et la cadence gardent
+  leur propre réglage. Voir `src/libretro/Aspect.cpp`. *On-screen messages*, volumes du YM2149 et du son DMA,
   séparation stéréo, *Video standard* (Auto, PAL, NTSC : quartz et bit PAL de l'en-tête du
   TOS, au redémarrage, ST/STE/Mega seulement ; un état ne se recharge que sous sa norme),
   *Fast boot* (jusqu'à huit trames par trame de l'hôte tant que `_nflops` est nul et le PC
@@ -326,6 +351,13 @@ Lots du 2026-12-02 et du 2026-12-03 (banc `tools/run_libretro.py` : 86 cas) :
   sélection du lecteur). Messages en français si RetroArch l'est. Cas `video_standard`,
   `aspect_tv`, `drive_b`, `floppy_write_options`, `fast_boot`, `drive_leds`,
   `french_messages`, `osd_errors_only`.
+- **Témoins de disquette**. Dans **Vidéo**, choisissez **Activité seule** ou
+  **État des lecteurs**. Les deux modes marquent A et B en haut à droite.
+  `M` indique le moteur, `R` une commande de lecture et `W` une commande
+  d'écriture. Le mode État des lecteurs affiche aussi `+` avec une disquette,
+  `-` pour un tiroir vide et `X` pour un lecteur débranché. L'incrustation
+  s'applique après le cadrage et reste visible sur les frontends sans
+  `GET_LED_INTERFACE`. Elle est désactivée par défaut. Cas `drive_overlay`.
 - **La fin du blob d'état** : `[NSTM][zéros][LRAUD1][LRB2][LRHOST1][LRINPT1][LROSK2][LRPACE1][LRTRAY1]`.
   Le bloc audio conserve l'état des filtres lorsque les coupures et le débit concordent.
   Le bloc conserve les offsets historiques des champs suivants, les états précédents
@@ -470,7 +502,7 @@ présente sur ce qu'il fait le jour où il paraît.
 | Clavier (`retro_keyboard_event`, `RETROK_*`) | `Machine::keyEvent(scancode ST, appui)` ; tables de position GLFW et Android, tables par pays sans GLFW (`src/gui/StKeysSymbolic.cpp`) | **Ouvert** — « Clavier : une table de position neutre » |
 | Manettes (`RETRO_DEVICE_JOYPAD`) | `Machine::setJoysticks(joy0, joy1)` (IKBD + ports manette STE), bits `stjoy::` sans GLFW (`src/io/StJoyBits.hpp`) | **Prêt** |
 | Souris (`RETRO_DEVICE_MOUSE`, relative) | `Machine::mouseEvent(dx, dy, gauche, droit)` | **Prêt** |
-| MIDI (`RETRO_ENVIRONMENT_GET_MIDI_INTERFACE`) | ACIA MIDI : `setMidiSinkTimed` (octets datés au cycle) et `setRxSource` (cadence d'un câble) | **Fait** (2026-11-26) : sortie par trame entendue, entrée sur option |
+| MIDI (`RETRO_ENVIRONMENT_GET_MIDI_INTERFACE`) | ACIA MIDI : `setMidiSinkTimed` (octets datés au cycle), `setRxSource` (cadence d'un câble) et `setLoopback` | **Fait**. Entrée et sortie hôte indépendantes, sortie par trame entendue, câble interne sans périphérique hôte |
 | Contenu | `.st/.msa/.dim/.stx/.ipf` par chemin (`Fdc::loadImage`) ; `.prg` par le GEMDOS et le démarrage automatique (`neost_set_autostart` du web) ; cartouche brute ou `.stc` (`Bus::loadCart`) | **Prêt** avec `need_fullpath = true` |
 | Interface de changement de disque (`.m3u`) | `Fdc::loadImage(path, drive)` et l'éjection | **Fait** : interface étendue, `.m3u` à libellés, disquettes sœurs, R3 |
 | BIOS dans le dossier système | `Machine::switchTos(path, machine demandée)` | **Prêt** (seul EmuTOS peut accompagner le cœur) |
@@ -718,6 +750,31 @@ plus vite**, si bien que chaque trame affichée sous anticipation lui coûte de 
 moins. hatariB atteint le bureau en trois fois moins de trames lecteur vide. Rien ici ne
 mesure la fidélité.
 
+#### Mesure avec réglages rapprochés (2026-12-07)
+
+Sur le même Mac M1, trois passes de 200 trames mesurées et 25 opérations
+d'état par passe. Les deux cœurs utilisent le ST avec 1 Mio, le même
+EmuTOS 192 Kio FR et 48 kHz. Pour hatariB 1.1, le banc choisit
+`hatarib_tos=<tos.img>`, `hatarib_machine=0`, `hatarib_memory=1024`,
+`hatarib_borders=0`, `hatarib_samplerate=48000` et active le préchargement
+et le cache cycle-exact avec `hatarib_prefetch=1` et `hatarib_cycle_exact=1`.
+Le patch TOS de hatariB est désactivé (`hatarib_patchtos=0`). Les choix de
+démarrage des deux cœurs restent propres à chaque implémentation.
+
+| Médiane | NeoST avant les compteurs | NeoST avec les compteurs désactivés | hatariB 1.1 |
+|---|---:|---:|---:|
+| Trame au bureau | 0,813 ms | 0,810 ms | 0,624 ms |
+| Trame sous ChuChu Rocket sur C: | 1,701 ms | 1,720 ms | 1,038 ms |
+| Restauration du dernier état au bureau | 0,185 ms | 0,181 ms | 4,131 ms |
+| Trame affichée avec anticipation d'une trame, au bureau | 1,936 ms | 1,934 ms | 5,681 ms |
+| Appels jusqu'au bureau, lecteur vide | 875 | 875 | 280 |
+
+Le relevé situe le coût des compteurs désactivés. L'écart entre les deux
+binaires NeoST varie de −0,4 % au bureau à +1,1 % sous ChuChu Rocket.
+Les mesures incluent les callbacks du frontend de test. L'écart de vitesse
+par trame reste en faveur de hatariB et celui sous anticipation en faveur de
+NeoST. La charge moyenne sur une minute variait de 2,2 à 4,5.
+
 ### Comparaison des cœurs libretro
 
 Périmètre du relevé du 2026-12-07 : la gamme Atari ST, STE, TT et Falcon.
@@ -733,7 +790,8 @@ Les colonnes concurrentes décrivent les fonctions annoncées et les essais ci-d
 | Choix de la machine, RAM et démarrage | Options et menu Hatari | Options de machine et RAM, directives M3U de démarrage | Modèle, ST-RAM et TT-RAM dans les options ou la M3U, autorun et repli de matériel, RAM ou TOS |
 | Redémarrages et arrêt fatal du CPU | Redémarrage manuel dans le menu Hatari | Redémarrages assignables et redémarrage à froid après arrêt CPU réglable de 1 à 60 s | Redémarrages à chaud et à froid assignables, réglage de 1 à 60 s avec pas d'une seconde jusqu'à 25 s, choix d'un essai unique ou répété, adresse d'arrêt et reprise du délai avec l'état |
 | ST-RAM et coprocesseur Mega STE | Réglages du menu Hatari | 256 Kio à 14 Mio selon le profil. Le MC68881 sélectionné en Mega STE ne répond pas au CIR dans le banc | 256 Kio, 2 Mio + 128 Kio et 2,5 Mio exposés en plus des autres tailles existantes. MC68881 périphérique du Mega STE, lecture du CIR et reprise vérifiées |
-| Lecteurs A et B | Menu Hatari | M3U et bascule du lecteur par un bouton | M3U/M3U8 avec directives de démarrage, sélection A/B à chaud par option ou bouton assignable, états des deux tiroirs |
+| Lecteurs A et B | A et B débranchables indépendamment dans les options | B débranchable, M3U et bascule du lecteur par un bouton | A et B débranchables indépendamment, choix de A par M3U, démarrage avec la disquette dans B si A est absent, sélection à chaud et états des deux tiroirs |
+| Changement de média en pause | Navigateur de disquettes dans le menu Hatari | Liste de disquettes dans l'écran de pause | Page Disc Control à la manette avec libellés M3U, tiroirs A/B, sélection des CD SCSI ou ATAPI et reprise de la page avec l'état |
 | Têtes des lecteurs | Nombre de têtes par lecteur | Réglage simple ou double face commun aux deux lecteurs | Réglage indépendant A/B. Un lecteur simple face ne lit que la face 0, même avec une image double face |
 | Protection des disquettes | Réglage global avec détection des droits du fichier | Réglage global | Réglage global ou par lecteur à chaud, et languette par disquette dans une liste M3U |
 | Cartouche | Menu Hatari | Cartouche installée dans le dossier système | Cartouche installée, contenu autonome, ou une cartouche et des images disque sur une même M3U, y compris dans un ZIP |
@@ -744,10 +802,21 @@ Les colonnes concurrentes décrivent les fonctions annoncées et les essais ci-d
 | Entrées et clavier virtuel | Manette, souris et clavier | Clavier virtuel, mise en page manuelle, temporisations réglables, mode à frappe unique, remappage et coupure des entrées hôte | Clavier virtuel tactile, légendes du TOS courant, intégré ou installé, temporisations réglables et frappe unique, partage des touches entre sources, profils par jeu et remappage. Clavier et souris hôte désactivables indépendamment des ports netplay |
 | Croix et sticks | Bascule joystick/souris sur la manette | Trois sources indépendantes sur quatre manettes, assignables au joystick, à la souris ou aux flèches | Trois sources indépendantes sur quatre manettes, plus positions WASD, pavé numérique et affectations par profil de jeu |
 | Souris relative | Changement de vitesse à la manette | Vitesses hôte et stick séparées, zone morte dédiée, boutons de vitesse appliqués au mouvement cumulé | Sensibilités et zone morte indépendantes, trois courbes, réponse par axe ou radiale, boutons de vitesse limités à leur manette |
-| Géométrie vidéo ST | Bordures activables, rapport d'image configurable | Niveaux de bordures, recadrages 240/270 lignes, doublement basse et moyenne, rapport d'image configurable | Recadrages fixes et doublement, plus cadrage adaptatif qui peut conserver une marge et l'élargir à l'overscan. Pixels carrés, 4:3 fixe, shaders CRT et RF |
+| Géométrie vidéo ST | Bordures activables. Correction d'aspect annoncée pour TT/Falcon | Niveaux de bordures, recadrages 240/270 lignes et doublement. Pixels carrés, moniteur Atari, téléviseurs NTSC et PAL, 4:3 | Recadrages fixes et doublement, plus cadrage adaptatif qui peut conserver une marge et l'élargir à l'overscan. Pixels carrés, moniteur, 4:3 fixe, téléviseurs NTSC/PAL fixes ou selon la cadence, correction de largeur CRT à chaud et shaders CRT/RF |
+| Témoins de disquette | Option équivalente non annoncée dans le guide du cœur | Barre d'état ou témoin de disquette dans un coin | Voyants A et B via l'interface libretro et incrustation facultative qui distingue moteur, lecture, écriture et état des tiroirs |
+| Compteurs de performance | Option équivalente non annoncée dans le guide du cœur | Barre d'état avec moyenne par trame et durée du dernier reset, de la sauvegarde et de la restauration | Incrustation facultative et page détaillée, moyenne et maximum des appels affichés et masqués séparés sur deux fenêtres glissantes, durées du reset et des opérations d'état |
+| État de réveil vidéo ST | WS1 à WS4 ou aléatoire | WS1 à WS4 ou aléatoire | WS1 à WS4 ou aléatoire, valeur par liste M3U et contrôle de l'état à la reprise |
 | Audio | Réglages du menu Hatari | Six débits entre 11,025 et 48 kHz et filtres réglables | Six débits plus 96 kHz, passe-bas et passe-haut à coupures indépendantes, bruits de lecteur et routage CD |
+| MIDI | Interface MIDI frontend non annoncée dans le guide du cœur | Entrée et sortie frontend avec un interrupteur commun | Entrée et sortie frontend indépendantes, coupure de la sortie à chaud et câble interne MIDI OUT → IN isolé du frontend |
 | Triches et succès | Intégration non annoncée | Intégrés | Triches et carte mémoire. Déclenchement local vérifié avec rcheevos. Aucun ensemble Atari ST publié dans le catalogue RetroAchievements |
 | Livraison | Buildbot Libretro | Paquets Android, Pi, macOS, Linux et Windows | Paquets Android ARM64, macOS, Linux x86_64 et ARM64, et Windows x86_64 via les builds du projet. Essais RetroArch par plateforme au TODO |
+
+Dans le frontend de test macOS, Hatari (build du 2026-12-06) ne demande pas
+l'interface MIDI à l'initialisation ni pendant les 350 premières trames avec
+`diskA.st`. hatariB 1.1 la demande à l'initialisation et expose `hatarib_midi`.
+NeoST la demande à l'initialisation et expose `neost_midi_in` et `neost_midi_out`.
+Un PRG écrit et relit un octet avec le BIOS MIDI de l'Atari pour vérifier le
+bouclage après restauration d'un état, avec et sans interface MIDI du frontend.
 
 #### Récupération après arrêt du CPU
 
@@ -834,6 +903,29 @@ Chaque cellule donne **NeoST / hatariB 1.1**.
 Une passe par profil. Le test vérifie les retours libretro de l'enchaînement
 d'anticipation. Les séquences jouées, les configurations d'extension et
 les autres frontends restent hors du banc.
+
+#### État de réveil vidéo ST
+
+L'option `neost_st_wake` règle la phase de la GLUE et du MMU pour le ST et
+le Mega ST. « Automatique » choisit WS3 par défaut ou suit une directive
+`#NEOST-WAKESTATE:2` dans une liste M3U. En mode aléatoire, le cœur tire un
+état par chargement de contenu et le conserve lors des redémarrages de la
+session. Le résumé de démarrage indique la valeur sélectionnée.
+Le cadrage adaptatif garde son fonctionnement habituel.
+
+La sonde WSDETECT de Troed/SYNC lit le compteur vidéo après des bascules de
+résolution et de fréquence sur une ligne. Sur ST sous EmuTOS FR 192 Kio, NeoST
+et hatariB 1.1 mesurent respectivement 162, 54, 206 et 204 octets pour WS1,
+WS2, WS3 et WS4. Le banc NeoST relève aussi 180 octets sur STE avec le timing
+propre à son GST MCU. Ces mesures vérifient le chemin libretro contre les
+résultats attendus par la sonde, avec la portée décrite dans le banc headless.
+[Test WSDETECT](TEST_SOFTWARE.md) · [Option de Hatari](https://docs.libretro.com/library/hatari/#atari-screen) ·
+[Option de hatariB](https://docs.libretro.com/library/hatarib/#advanced)
+
+Les nouveaux états enregistrent le réglage sans changer la taille de l'en-tête.
+Les anciens états pris avec le réglage par défaut restent lisibles. Un état avec
+un réglage différent est refusé si la session a un état de réveil fixe. En mode
+aléatoire, la reprise adopte la valeur sauvegardée. Cas `video_wake_state`.
 
 #### Configuration matérielle par liste
 
@@ -923,6 +1015,27 @@ lecteur peut ajouter une protection, et la languette du support reste active.
 `floppy_selective_protection` vérifie le refus XBIOS, l'écriture sur une autre
 disquette et le retour à l'entrée protégée après une reprise d'état.
 
+`neost_drive_a` laisse A branché, le débranche, ou suit la liste chargée
+au rechargement. Une liste M3U peut déclarer `#NEOST-DRIVE-A:off` ou
+`#NEOST-DRIVE-A:on`. Le réglage explicite du menu est prioritaire.
+Si seul B est branché, il reçoit la disquette initialement sélectionnée
+par le contenu. `#BOOTB` choisit une autre disquette ou laisse B vide avec
+`#BOOTB:0`. La disquette est disponible sur B pour le système invité,
+qui décide de ses propres règles d'amorçage. Disc Control passe à B si A
+est absent et qu'aucun CD-ROM ne figure dans la liste. Le CD-ROM conserve
+son tiroir logique même quand les deux lecteurs de disquettes sont
+débranchés.
+
+Le banc `floppy_drive_a_disconnect` lit un secteur sur B depuis un programme
+invité, change la disquette à la manette et rejoue la sélection après
+reprise d'un état. Il vérifie aussi le refus d'une reprise sous un autre
+câblage de A et le changement de CD-ROM avec les deux lecteurs retirés.
+Avec la même M3U portant `#NEOST-DRIVE-A:off`, EmuTOS 192 Kio FR enregistre
+un lecteur dans `_nflops` sous NeoST et deux sous hatariB 1.1 réglé avec B
+branché.
+[Options de Hatari](https://docs.libretro.com/library/hatari/#floppy-disks) ·
+[Options de hatariB](https://docs.libretro.com/library/hatarib/#advanced)
+
 L'option `neost_save_floppy` ajoute une disquette de sauvegarde en fin de liste
 au rechargement d'un jeu sur disquette. Le cœur conserve la sélection initiale
 des deux lecteurs. La FAT12 est créée sous `saves/neost/savefloppies/` dans un
@@ -944,7 +1057,8 @@ le débit audio sélectionné. Les filtres traitent le mix émulé avant
 l'ajout des bruits synthétisés du lecteur. Leur état évolue même quand le frontend
 supprime l'envoi du son. `audio_output_filter` compare le PCM après une reprise et
 des trames muettes avec le PCM obtenu en lecture continue. `osk_timing` vérifie la
-durée de frappe et le déplacement répété, `aspect_tv` vérifie les quatre modes d'aspect.
+durée de frappe et le déplacement répété, `aspect_tv` vérifie les six modes d'aspect,
+le réglage de largeur et l'indépendance entre géométrie TV et cadence.
 
 Les options `neost_system_disk_1` et `neost_system_disk_2` proposent les images
 et dossiers de `system/neost/harddisks/`. Elles montent jusqu'à deux images ou

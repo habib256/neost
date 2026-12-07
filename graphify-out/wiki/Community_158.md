@@ -1,42 +1,44 @@
 # Community 158
 
-> 13 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **testPacing()** (15 connections) — `tests/selftest_logic.cpp`
-- **FramePacer** (10 connections) — `src/core/Pacing.hpp`
-- **.resync()** (6 connections) — `src/core/Pacing.hpp`
-- **.runDue()** (6 connections) — `src/core/Pacing.hpp`
-- **frameMillis()** (6 connections) — `src/core/Pacing.hpp`
-- **.due()** (5 connections) — `src/core/Pacing.hpp`
-- **A28 — le servo audio et la cadence rentrent dans le cœur (2026-08-28)** (4 connections) — `CHANGELOG.md`
-- **.advance()** (3 connections) — `src/core/Pacing.hpp`
-- **.nextDueMs()** (2 connections) — `src/core/Pacing.hpp`
-- **Restes de la chasse : fiches, horloge GEMDOS, STX, Android ; format d'état v65 (2026-11-12)** (2 connections) — `CHANGELOG.md`
-- **armed_** (1 connections) — `src/core/Pacing.hpp`
-- **kMaxCatchUp** (1 connections) — `src/core/Pacing.hpp`
-- **nextMs_** (1 connections) — `src/core/Pacing.hpp`
+- **midi_simplify.py** (13 connections) — `tools/midi_simplify.py`
+- **build()** (7 connections) — `tools/midi_simplify.py`
+- **build_per_channel()** (7 connections) — `tools/midi_simplify.py`
+- **detach_repeats()** (7 connections) — `tools/midi_simplify.py`
+- **main()** (7 connections) — `tools/midi_simplify.py`
+- **parse()** (6 connections) — `tools/midi_simplify.py`
+- **clamp_tempo()** (4 connections) — `tools/midi_simplify.py`
+- **wr_vlq()** (4 connections) — `tools/midi_simplify.py`
+- **short_name()** (3 connections) — `tools/midi_simplify.py`
+- **mtrk()** (2 connections) — `tools/midi_simplify.py`
+- **is_off()** (2 connections) — `tools/midi_simplify.py`
+- **rank()** (2 connections) — `tools/midi_simplify.py`
+- **rd_vlq()** (2 connections) — `tools/midi_simplify.py`
+- **is_on()** (1 connections) — `tools/midi_simplify.py`
+- **Rend le flux de notes « monophonique par hauteur », comme le jouait un…** (1 connections) — `tools/midi_simplify.py`
+- **Ramène tout tempo > MAX_BPM dans la plage du séquenceur en doublant les durées.…** (1 connections) — `tools/midi_simplify.py`
+- **SMF format 0, division `ppqn`, statut courant, une seule piste.** (1 connections) — `tools/midi_simplify.py`
+- **SMF format 1, une piste PAR CANAL MIDI (+ une piste de tempo). Pourquoi cette…** (1 connections) — `tools/midi_simplify.py`
+- **Nom 8.3 majuscule, unique — le GEMDOS ne montre rien d'autre. Un « préfixe…** (1 connections) — `tools/midi_simplify.py`
+- **(division, [(temps_absolu, ordre, octets_de_l_événement)]) — SysEx exclus.** (1 connections) — `tools/midi_simplify.py`
 
 ## Relationships
 
-- [Community 224](Community_224.md) (4 shared connections)
-- [Community 44](Community_44.md) (4 shared connections)
-- [Community 94](Community_94.md) (4 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
-- [Community 172](Community_172.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 471](Community_471.md) (4 shared connections)
+- [Community 333](Community_333.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Pacing.hpp`
-- `tests/selftest_logic.cpp`
+- `tools/midi_simplify.py`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (57%)
-- INFERRED: 17 (42%)
+- EXTRACTED: 41 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

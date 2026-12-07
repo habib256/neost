@@ -1,15 +1,21 @@
 # Community 6
 
-> 249 nodes
+> 304 nodes
 
 ## Key Concepts
 
 - **Mfp** (314 connections) — `src/io/Mfp.hpp`
+- **.liveNow()** (97 connections) — `src/core/Scheduler.hpp`
 - **Mfp.cpp** (73 connections) — `src/io/Mfp.cpp`
-- **testMfpGpipLines()** (22 connections) — `tests/mfp_gpip_lines_logic.cpp`
+- **.schedule()** (55 connections) — `src/core/Scheduler.hpp`
+- **.reconfigure()** (52 connections) — `src/core/Machine.hpp`
+- **.cancel()** (48 connections) — `src/core/Scheduler.hpp`
+- **Machine::installSchedulerCallbacks()** (46 connections) — `src/core/Machine.cpp`
+- **.firingDue()** (23 connections) — `src/core/Scheduler.hpp`
 - **.gpipSetLine()** (21 connections) — `src/io/Mfp.hpp`
 - **Refermés** (20 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.raiseAt()** (19 connections) — `src/io/Mfp.hpp`
+- **.retargetTimerB()** (18 connections) — `src/core/Machine.hpp`
 - **Écarts voulus — ne pas réaligner** (18 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.writeTimerCtrl()** (16 connections) — `src/io/Mfp.hpp`
 - **.scheduleTimerAt()** (15 connections) — `src/io/Mfp.hpp`
@@ -17,58 +23,56 @@
 - **.updatePulseGate()** (15 connections) — `src/io/Mfp.hpp`
 - **Mfp::mfpSelfTest()** (15 connections) — `src/io/Mfp.cpp`
 - **.timerCtrl()** (14 connections) — `src/io/Mfp.hpp`
+- **.reset()** (13 connections) — `src/core/Blitter.hpp`
+- **.setXsint()** (13 connections) — `src/core/DmaSound.hpp`
 - **.readTimerData()** (13 connections) — `src/io/Mfp.hpp`
 - **.timerA_setLineInput()** (13 connections) — `src/io/Mfp.hpp`
 - **.updateIrq()** (13 connections) — `src/io/Mfp.hpp`
 - **.advanceSerialTx()** (12 connections) — `src/io/Mfp.hpp`
-- **.gpipInput()** (11 connections) — `src/io/Mfp.hpp`
-- **Machine::onTimerB()** (11 connections) — `src/core/Machine.cpp`
-- **testMfpGpipComposite()** (10 connections) — `tests/mfp_gpip_composite_logic.cpp`
-- **.hblankAt()** (9 connections) — `src/io/Mfp.hpp`
-- **.onTimerExpire()** (9 connections) — `src/io/Mfp.hpp`
-- **.setTbiLine()** (9 connections) — `src/io/Mfp.hpp`
-- **.timerPulseMode()** (9 connections) — `src/io/Mfp.hpp`
-- **.gpipEdges()** (8 connections) — `src/io/Mfp.hpp`
-- *... and 224 more nodes in this community*
+- *... and 279 more nodes in this community*
 
 ## Relationships
 
-- [Community 41](Community_41.md) (68 shared connections)
-- [Community 176](Community_176.md) (61 shared connections)
-- [Community 23](Community_23.md) (55 shared connections)
-- [Community 93](Community_93.md) (10 shared connections)
-- [Community 359](Community_359.md) (9 shared connections)
-- [Community 100](Community_100.md) (6 shared connections)
-- [Community 4](Community_4.md) (6 shared connections)
-- [Community 37](Community_37.md) (5 shared connections)
-- [Community 44](Community_44.md) (5 shared connections)
-- [Community 99](Community_99.md) (4 shared connections)
-- [Community 137](Community_137.md) (3 shared connections)
-- [Community 632](Community_632.md) (3 shared connections)
+- [Community 176](Community_176.md) (79 shared connections)
+- [Community 46](Community_46.md) (68 shared connections)
+- [Community 10](Community_10.md) (45 shared connections)
+- [Community 7](Community_7.md) (44 shared connections)
+- [Community 13](Community_13.md) (27 shared connections)
+- [Community 212](Community_212.md) (21 shared connections)
+- [Community 113](Community_113.md) (20 shared connections)
+- [Community 37](Community_37.md) (20 shared connections)
+- [Community 359](Community_359.md) (15 shared connections)
+- [Community 170](Community_170.md) (15 shared connections)
+- [Community 12](Community_12.md) (14 shared connections)
+- [Community 25](Community_25.md) (14 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/CASE_STUDIES.md`
-- `docs/FALCON_BRINGUP.md`
+- `docs/CLOSURE_CHANTIER.md`
 - `docs/HATARI_DIVERGENCES.md`
 - `docs/HATARI_MAPPING.md`
-- `docs/MAME_DIVERGENCES.md`
-- `src/core/Cpu68k.hpp`
+- `docs/IMPLEMENTED.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Blitter.cpp`
+- `src/core/Blitter.hpp`
+- `src/core/DmaSound.cpp`
 - `src/core/DmaSound.hpp`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
+- `src/core/Scheduler.hpp`
+- `src/io/FalconIde.cpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 - `src/io/Mfp.cpp`
 - `src/io/Mfp.hpp`
-- `src/net/HayesModem.cpp`
-- `tests/blitter_reset_retention_logic.cpp`
-- `tests/mfp_gpip_composite_logic.cpp`
-- `tests/mfp_gpip_lines_logic.cpp`
+- `src/io/MidiAcia.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 439 (58%)
-- INFERRED: 319 (42%)
+- EXTRACTED: 560 (47%)
+- INFERRED: 632 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

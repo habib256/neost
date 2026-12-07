@@ -32,7 +32,7 @@
 ## Relationships
 
 - [Community 376](Community_376.md) (5 shared connections)
-- [Community 397](Community_397.md) (3 shared connections)
+- [Community 62](Community_62.md) (3 shared connections)
 - [Community 122](Community_122.md) (1 shared connections)
 
 ## Source Files

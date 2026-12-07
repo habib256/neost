@@ -1,73 +1,78 @@
 # Community 550
 
-> 46 nodes
+> 163 nodes
 
 ## Key Concepts
 
-- **array** (44 connections)
-- **Acsi.hpp** (19 connections) — `src/io/Acsi.hpp`
-- **FalconIde.hpp** (17 connections) — `src/io/FalconIde.hpp`
-- **Rtc.hpp** (15 connections) — `src/io/Rtc.hpp`
-- **Crossbar.hpp** (12 connections) — `src/core/Crossbar.hpp`
-- **CdRom.hpp** (12 connections) — `src/io/CdRom.hpp`
-- **FalconIde.hpp** (12 connections) — `src/io/FalconIde.hpp`
-- **Crossbar.hpp** (11 connections) — `src/core/Crossbar.hpp`
-- **Ncr5380.hpp** (10 connections) — `src/io/Ncr5380.hpp`
-- **cpu_stop_irq_logic.cpp** (10 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **CdRom.hpp** (10 connections) — `src/io/CdRom.hpp`
-- **CdImage.hpp** (10 connections) — `src/io/CdImage.hpp`
-- **Videl.hpp** (10 connections) — `src/core/Videl.hpp`
-- **FalconNvram.hpp** (9 connections) — `src/io/FalconNvram.hpp`
-- **FalconNvram.hpp** (9 connections) — `src/io/FalconNvram.hpp`
-- **rtc_long_phase_logic.cpp** (9 connections) — `tests/rtc_long_phase_logic.cpp`
-- **Ncr5380.hpp** (9 connections) — `src/io/Ncr5380.hpp`
-- **TtScsi.hpp** (9 connections) — `src/io/TtScsi.hpp`
-- **TtRtc.hpp** (9 connections) — `src/io/TtRtc.hpp`
-- **Videl.hpp** (9 connections) — `src/core/Videl.hpp`
-- **string_view** (9 connections)
-- **TtRtc.hpp** (8 connections) — `src/io/TtRtc.hpp`
-- **limits** (8 connections)
-- **rtc_long_elapsed_logic.cpp** (7 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **TtScsi.hpp** (7 connections) — `src/io/TtScsi.hpp`
-- *... and 21 more nodes in this community*
+- **string** (169 connections)
+- **AppLoop.cpp** (105 connections) — `src/gui/AppLoop.cpp`
+- **cstring** (98 connections)
+- **filesystem** (83 connections)
+- **App.cpp** (69 connections) — `src/gui/App.cpp`
+- **main_headless.cpp** (68 connections) — `src/headless/main_headless.cpp`
+- **AppInit.cpp** (64 connections) — `src/gui/AppInit.cpp`
+- **fstream** (51 connections)
+- **App.hpp** (49 connections) — `src/gui/App.hpp`
+- **App.hpp** (37 connections) — `src/gui/App.hpp`
+- **DebugWindows.cpp** (31 connections) — `src/gui/DebugWindows.cpp`
+- **MediaPages.cpp** (31 connections) — `src/gui/MediaPages.cpp`
+- **chrono** (30 connections)
+- **ipf_image_logic.cpp** (28 connections) — `tests/ipf_image_logic.cpp`
+- **ConfigWindow.cpp** (27 connections) — `src/gui/ConfigWindow.cpp`
+- **MidiEndpoint.hpp** (27 connections) — `src/audio/MidiEndpoint.hpp`
+- **cctype** (25 connections)
+- **gemdos_content_logic.cpp** (24 connections) — `tests/gemdos_content_logic.cpp`
+- **StKeys.hpp** (23 connections) — `src/gui/StKeys.hpp`
+- **MidiInHost.hpp** (22 connections) — `src/audio/MidiInHost.hpp`
+- **iterator** (20 connections)
+- **KioskMenu.cpp** (19 connections) — `src/gui/KioskMenu.cpp`
+- **imgui** (19 connections)
+- **tt_scsi_overlay_logic.cpp** (18 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **GemdosHd.hpp** (18 connections) — `src/io/GemdosHd.hpp`
+- *... and 138 more nodes in this community*
 
 ## Relationships
 
-- [Community 397](Community_397.md) (45 shared connections)
-- [Community 359](Community_359.md) (44 shared connections)
-- [Community 438](Community_438.md) (30 shared connections)
-- [Community 76](Community_76.md) (7 shared connections)
-- [Community 548](Community_548.md) (5 shared connections)
-- [Community 124](Community_124.md) (4 shared connections)
-- [Community 85](Community_85.md) (4 shared connections)
-- [Community 44](Community_44.md) (4 shared connections)
-- [Community 133](Community_133.md) (4 shared connections)
-- [Community 53](Community_53.md) (4 shared connections)
-- [Community 165](Community_165.md) (3 shared connections)
-- [Community 103](Community_103.md) (3 shared connections)
+- [Community 359](Community_359.md) (180 shared connections)
+- [Community 62](Community_62.md) (130 shared connections)
+- [Community 288](Community_288.md) (74 shared connections)
+- [Community 214](Community_214.md) (50 shared connections)
+- [Community 291](Community_291.md) (33 shared connections)
+- [Community 177](Community_177.md) (28 shared connections)
+- [Community 44](Community_44.md) (25 shared connections)
+- [Community 41](Community_41.md) (24 shared connections)
+- [Community 1](Community_1.md) (18 shared connections)
+- [Community 8](Community_8.md) (17 shared connections)
+- [Community 300](Community_300.md) (16 shared connections)
+- [Community 153](Community_153.md) (15 shared connections)
 
 ## Source Files
 
-- `src/core/AudioMix.cpp`
-- `src/core/Crossbar.hpp`
-- `src/core/Videl.hpp`
-- `src/io/Acsi.hpp`
-- `src/io/CdImage.hpp`
-- `src/io/CdRom.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/FalconNvram.hpp`
-- `src/io/Ncr5380.hpp`
-- `src/io/Rtc.hpp`
-- `src/io/TtRtc.hpp`
-- `src/io/TtScsi.hpp`
-- `tests/cpu_stop_irq_logic.cpp`
-- `tests/rtc_long_elapsed_logic.cpp`
-- `tests/rtc_long_phase_logic.cpp`
+- `CHANGELOG.md`
+- `src/BuildInfo.hpp`
+- `src/android/AndroidMenu.cpp`
+- `src/android/AndroidMenu.hpp`
+- `src/audio/DriveSound.hpp`
+- `src/audio/GmSynth.hpp`
+- `src/audio/MidiAlsa.hpp`
+- `src/audio/MidiDeviceProfiles.hpp`
+- `src/audio/MidiEndpoint.hpp`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiMessageParser.hpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/audio/Mt32Synth.hpp`
+- `src/core/DebugReport.hpp`
+- `src/core/Framing.hpp`
+- `src/core/Rewind.hpp`
+- `src/core/Symbols.hpp`
+- `src/core/Tracer.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 272 (100%)
-- INFERRED: 1 (0%)
+- EXTRACTED: 1549 (99%)
+- INFERRED: 10 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

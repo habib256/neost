@@ -1,26 +1,27 @@
 # Community 660
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Source** (6 connections) — `src/core/Crossbar.hpp`
-- **Adc** (1 connections) — `src/core/Crossbar.hpp`
-- **DmaPlay** (1 connections) — `src/core/Crossbar.hpp`
-- **DspXmit** (1 connections) — `src/core/Crossbar.hpp`
-- **ExtIn** (1 connections) — `src/core/Crossbar.hpp`
+- **retro_controller_info** (4 connections) — `src/libretro/libretro.h`
+- **controllerInfo()** (2 connections) — `src/libretro/InputMap.cpp`
+- **num_types** (1 connections) — `src/libretro/libretro.h`
+- **types** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 425](Community_425.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `src/libretro/InputMap.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

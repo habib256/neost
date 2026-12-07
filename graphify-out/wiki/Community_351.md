@@ -1,55 +1,67 @@
 # Community 351
 
-> 21 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **7zDec.c** (21 connections) — `extern/lzma/7zDec.c`
-- **SzFolder_Decode2()** (14 connections) — `extern/lzma/7zDec.c`
-- **SzAr_DecodeFolder()** (11 connections) — `extern/lzma/7zDec.c`
-- **UInt64** (9 connections) — `extern/lzma/7zTypes.h`
-- **SzDecodeCopy()** (6 connections) — `extern/lzma/7zDec.c`
-- **ILookInStreamPtr** (6 connections)
-- **IS_MAIN_METHOD()** (5 connections) — `extern/lzma/7zDec.c`
-- **IS_SUPPORTED_CODER()** (5 connections) — `extern/lzma/7zDec.c`
-- **Lzma2Dec.h** (5 connections) — `extern/lzma/Lzma2Dec.h`
-- **CheckSupportedFolder()** (4 connections) — `extern/lzma/7zDec.c`
-- **LzmaDec.h** (4 connections) — `extern/lzma/LzmaDec.h`
-- **7z.h** (4 connections) — `extern/lzma/7z.h`
-- **ReadByte()** (3 connections) — `extern/lzma/7zDec.c`
-- **typedef()** (2 connections) — `extern/lzma/Lzma2Dec.h`
-- **CSzFolder** (2 connections)
-- **UInt32** (2 connections)
-- **ELzma2ParseStatus** (2 connections) — `extern/lzma/Lzma2Dec.h`
-- **CSzCoderInfo** (1 connections)
-- **CSzAr** (1 connections)
-- **EXTERN_C_BEGIN** (1 connections)
-- **IByteInPtr** (1 connections)
+- **Precomp.h** (18 connections) — `extern/lzma/Precomp.h`
+- **CpuArch.h** (11 connections) — `extern/lzma/CpuArch.h`
+- **Bcj2.h** (9 connections) — `extern/lzma/Bcj2.h`
+- **Bra.c** (8 connections) — `extern/lzma/Bra.c`
+- **Z7_BRANCH_FUNC_MAIN()** (7 connections) — `extern/lzma/Bra.c`
+- **Bcj2.c** (4 connections) — `extern/lzma/Bcj2.c`
+- **Bra86.c** (4 connections) — `extern/lzma/Bra86.c`
+- **Bra.h** (4 connections) — `extern/lzma/Bra.h`
+- **stdlib** (4 connections)
+- **Z7_CRC_NUM_TABLES_USE()** (3 connections) — `extern/lzma/7zCrcOpt.c`
+- **Bcj2Dec_Init()** (3 connections) — `extern/lzma/Bcj2.c`
+- **7zCrcOpt.c** (3 connections) — `extern/lzma/7zCrcOpt.c`
+- **Ppmd.h** (3 connections) — `extern/lzma/Ppmd.h`
+- **BranchConv_ARM64()** (2 connections) — `extern/lzma/Bra.c`
+- **BranchConv_SPARC()** (2 connections) — `extern/lzma/Bra.c`
+- **typedef()** (2 connections) — `extern/lzma/Ppmd.h`
+- **CBcj2Dec** (2 connections) — `extern/lzma/Bcj2.h`
+- **RotateDefs.h** (2 connections) — `extern/lzma/RotateDefs.h`
+- **BranchConv_ARM** (1 connections)
+- **BranchConv_ARMT** (1 connections)
+- **BranchConv_IA64** (1 connections)
+- **BranchConv_PPC** (1 connections)
+- **CRC_FUNC_PRE_BE** (1 connections)
+- **CRC_FUNC_PRE_LE** (1 connections)
+- **CBcj2Enc** (1 connections) — `extern/lzma/Bcj2.h`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 349](Community_349.md) (18 shared connections)
-- [Community 538](Community_538.md) (9 shared connections)
-- [Community 400](Community_400.md) (5 shared connections)
-- [Community 305](Community_305.md) (4 shared connections)
-- [Community 285](Community_285.md) (3 shared connections)
-- [Community 263](Community_263.md) (2 shared connections)
+- [Community 223](Community_223.md) (5 shared connections)
+- [Community 349](Community_349.md) (5 shared connections)
+- [Community 538](Community_538.md) (4 shared connections)
+- [Community 531](Community_531.md) (3 shared connections)
+- [Community 305](Community_305.md) (3 shared connections)
+- [Community 285](Community_285.md) (2 shared connections)
 - [Community 412](Community_412.md) (2 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
+- [Community 263](Community_263.md) (2 shared connections)
+- [Community 438](Community_438.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7z.h`
-- `extern/lzma/7zDec.c`
-- `extern/lzma/7zTypes.h`
-- `extern/lzma/Lzma2Dec.h`
-- `extern/lzma/LzmaDec.h`
+- `extern/lzma/7zCrcOpt.c`
+- `extern/lzma/Bcj2.c`
+- `extern/lzma/Bcj2.h`
+- `extern/lzma/Bra.c`
+- `extern/lzma/Bra.h`
+- `extern/lzma/Bra86.c`
+- `extern/lzma/BraIA64.c`
+- `extern/lzma/Compiler.h`
+- `extern/lzma/CpuArch.h`
+- `extern/lzma/Ppmd.h`
+- `extern/lzma/Precomp.h`
+- `extern/lzma/RotateDefs.h`
 
 ## Audit Trail
 
-- EXTRACTED: 73 (95%)
-- INFERRED: 4 (5%)
+- EXTRACTED: 65 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

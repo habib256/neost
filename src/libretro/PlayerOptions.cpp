@@ -59,17 +59,23 @@ void appendPlayerOptions(std::vector<retro_core_option_v2_definition>& defs, boo
     const char* off = T("Disabled", "Désactivé");
     // --- Image ------------------------------------------------------------------------
     defs.push_back(def("neost_aspect", T("Aspect ratio", "Rapport d'aspect"),
-        T("Monitor: an Atari colour or mono monitor, every resolution at the same 16:10 (low resolution pixels "
-          "twice as wide and tall as mono ones). Television: a 4:3 PAL or NTSC set, whose shape follows the "
-          "refresh rate: the same 320 x 200 picture is wider at 50 Hz (about 1.47) than at 60 Hz (about 1.23). "
+        T("Monitor shows the active ST image at 16:10. Television (automatic) follows the ST's refresh rate. "
+          "PAL and NTSC choose a TV shape independently of the refresh rate. "
           "Square pixels follow the cropped image dimensions. Fixed 4:3 always fills a 4:3 frame.",
-          "Moniteur : un moniteur Atari couleur ou mono, toutes les résolutions au même 16:10 (pixels de basse "
-          "résolution deux fois plus larges et hauts que ceux de la mono). Téléviseur : un poste 4:3 PAL ou NTSC, "
-          "dont la forme suit la fréquence : la même image 320 x 200 est plus large à 50 Hz (1,47 environ) qu'à "
-          "60 Hz (1,23 environ). En pixels carrés, le rapport suit les dimensions de l'image cadrée. "
+          "Moniteur affiche la zone active du ST en 16:10. Téléviseur (automatique) suit la fréquence du ST. "
+          "PAL et NTSC choisissent une géométrie de téléviseur indépendamment de la fréquence. "
+          "En pixels carrés, le rapport suit les dimensions de l'image cadrée. "
           "Le mode 4:3 fixe conserve ce rapport quel que soit le cadrage."),
-        "video", {{"monitor", T("Monitor", "Moniteur")}, {"tv", T("Television", "Téléviseur")},
+        "video", {{"monitor", T("Monitor", "Moniteur")},
+                  {"tv", T("Television (automatic)", "Téléviseur (automatique)")},
+                  {"tv_pal", T("PAL television", "Téléviseur PAL")},
+                  {"tv_ntsc", T("NTSC television", "Téléviseur NTSC")},
                   {"square", T("Square pixels", "Pixels carrés")}, {"4:3", T("Fixed 4:3", "4:3 fixe")}}, "monitor"));
+    defs.push_back(def("neost_crt_width", T("CRT width", "Largeur CRT"),
+        T("Adjust the displayed width in monitor and television modes. 100% uses the selected preset's proportions.",
+          "Règle la largeur affichée dans les modes moniteur et téléviseur. À 100 %, les proportions suivent le préréglage."),
+        "video", {{"80", "80 %"}, {"85", "85 %"}, {"90", "90 %"}, {"95", "95 %"}, {"100", "100 %"},
+                  {"105", "105 %"}, {"110", "110 %"}, {"115", "115 %"}, {"120", "120 %"}}, "100"));
     defs.push_back(def("neost_osd", T("On-screen messages", "Messages à l'écran"),
         T("Start-up summary, disk changes and automatic restarts. Errors and warnings are always shown; "
           "everything stays in the log.",
@@ -116,11 +122,18 @@ void appendPlayerOptions(std::vector<retro_core_option_v2_definition>& defs, boo
           "jusqu'à 8 trames de l'Atari par trame de l'ordinateur. L'émulation reste exacte : seule l'attente "
           "raccourcit."),
         "media", {{"enabled", on}, {"disabled", off}}, "enabled"));
+    defs.push_back(def("neost_drive_a", T("Drive A (reload)", "Lecteur A (recharger)"),
+        T("Automatic follows the playlist, or connects drive A. If A is disconnected and B is connected, "
+          "the startup floppy goes to B unless the playlist selects a disk or an empty drive for B.",
+          "Automatique suit la liste de lecture, ou branche A. Si A est débranché et B branché, "
+          "la disquette de démarrage passe en B sauf si la liste choisit une disquette ou demande B vide."),
+        "media", {{"auto", T("Automatic", "Automatique")}, {"on", T("Connected", "Branché")},
+                  {"off", T("Disconnected", "Débranché")}}, "auto"));
     defs.push_back(def("neost_drive_b", T("Drive B (restart)", "Lecteur B (redémarrage)"),
         T("Empty: connected, no disk. Second disk of the list: a game with two disks reads both without "
-          "swapping (when it knows drive B). Disconnected: the TOS sees a single drive.",
+          "swapping (when it knows drive B). Disconnected removes the drive.",
           "Vide : branché, sans disquette. Deuxième disquette de la liste : un jeu en deux disquettes les lit "
-          "sans échange (s'il connaît le lecteur B). Débranché : le TOS ne voit qu'un lecteur."),
+          "sans échange (s'il connaît le lecteur B). Débranché retire le lecteur."),
         "media", {{"empty", T("Empty", "Vide")}, {"next", T("Second disk of the list", "Deuxième disquette de la liste")},
                   {"off", T("Disconnected", "Débranché")}}, "empty"));
     defs.push_back(def("neost_write_protect", T("Write-protect floppies", "Disquettes protégées en écriture"),
@@ -155,9 +168,14 @@ void appendPlayerOptions(std::vector<retro_core_option_v2_definition>& defs, boo
 bool readPlayerOptions(OptionGetter get) {
     PlayerOptions& o = g_player;
     const AspectMode before = o.aspect;
+    const float previousWidth = o.crtWidth;
     const auto aspect = get("neost_aspect", "monitor");
-    o.aspect = aspect == "tv" ? AspectMode::Tv : aspect == "square" ? AspectMode::Square
-                              : aspect == "4:3" ? AspectMode::FourThree : AspectMode::Monitor;
+    o.aspect = aspect == "tv"      ? AspectMode::Tv
+             : aspect == "tv_pal"  ? AspectMode::TvPal
+             : aspect == "tv_ntsc" ? AspectMode::TvNtsc
+             : aspect == "square"  ? AspectMode::Square
+             : aspect == "4:3"     ? AspectMode::FourThree : AspectMode::Monitor;
+    o.crtWidth = std::clamp(percent(get("neost_crt_width", "100"), 1.0f), 0.8f, 1.2f);
     o.osdAll = get("neost_osd", "all") != "errors";
     o.ymGain = percent(get("neost_ym_volume", "100"), 1.0f);
     o.dmaGain = percent(get("neost_dma_volume", "100"), 1.0f);
@@ -173,7 +191,7 @@ bool readPlayerOptions(OptionGetter get) {
     o.writeProtectDrive[0] = get("neost_write_protect_a", "disabled") == "enabled";
     o.writeProtectDrive[1] = get("neost_write_protect_b", "disabled") == "enabled";
     o.discardWrites = get("neost_floppy_writes", "save") == "discard";
-    return o.aspect != before;
+    return o.aspect != before || o.crtWidth != previousWidth;
 }
 
 }  // namespace neost::lr

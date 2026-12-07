@@ -99,7 +99,7 @@ void Shifter::endVideoLine() {
             ? glue_.lineStart[sl] : int64_t(sl) * geometry().cyclesPerLine;
         int fetchStart = geometry().lineStartCycle;
         if (glue_.lines[sl].displayStartCycle >= 0)
-            fetchStart = glue_.lines[sl].displayStartCycle - glue::timing(bus_.machine).inc;
+            fetchStart = glue_.lines[sl].displayStartCycle - glue::timing(bus_.machine, wakestate()).inc;
         if (hwScrollCount && hwScrollPrefetch) fetchStart -= 16;
         // [D] GSTMCU mcucontrol.v:190-195 @ 4a6db7cc (MiSTery a00deb5b) :
         // le premier front montant LOAD est à DE+6 cycles, puis tous les 4 cycles.

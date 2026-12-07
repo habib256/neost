@@ -1,64 +1,62 @@
 # Community 38
 
-> 56 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **StateArchive** (37 connections) — `src/core/StateArchive.hpp`
-- **testStateLost()** (25 connections) — `tests/state_lost_logic.cpp`
-- **.appendMediaState_()** (20 connections) — `src/core/Machine.hpp`
-- **.appendState_()** (13 connections) — `src/core/Machine.hpp`
-- **.saveSize()** (9 connections) — `src/core/StateArchive.hpp`
-- **follow()** (8 connections) — `tests/hog_rig.hpp`
-- **Machine::measureStateWithMedia()** (7 connections) — `src/core/Machine.cpp`
-- **unpark()** (7 connections) — `tests/hog_rig.hpp`
-- **vector** (7 connections)
-- **StateBases** (6 connections) — `src/core/Machine.hpp`
-- **park()** (6 connections) — `tests/hog_rig.hpp`
-- **isLoad()** (6 connections) — `tests/state_lost_logic.cpp`
-- **isRollback()** (6 connections) — `tests/state_lost_logic.cpp`
-- **provoke()** (6 connections) — `tests/state_lost_logic.cpp`
-- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
-- **How** (5 connections) — `tests/state_lost_logic.cpp`
-- **.appendBytes()** (5 connections) — `src/core/StateArchive.hpp`
-- **.backup()** (5 connections) — `src/core/StateArchive.hpp`
-- **.backupSaver()** (5 connections) — `src/core/StateArchive.hpp`
-- **bare()** (5 connections) — `tests/hog_rig.hpp`
-- **boot()** (5 connections) — `tests/hog_rig.hpp`
-- **Machine** (5 connections)
-- **.lastLoadReset()** (4 connections) — `src/core/Machine.hpp`
-- **.backupLoader()** (4 connections) — `src/core/StateArchive.hpp`
-- **.blankSaver()** (4 connections) — `src/core/StateArchive.hpp`
-- *... and 31 more nodes in this community*
+- **Crossbar.cpp** (59 connections) — `src/core/Crossbar.cpp`
+- **.write8()** (16 connections) — `src/core/Crossbar.hpp`
+- **.frameLines()** (10 connections) — `src/core/Crossbar.hpp`
+- **.notifyNext()** (7 connections) — `src/core/Crossbar.hpp`
+- **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
+- **.endOfFrame()** (6 connections) — `src/core/Crossbar.hpp`
+- **.playRefill()** (6 connections) — `src/core/Crossbar.hpp`
+- **.read8()** (6 connections) — `src/core/Crossbar.hpp`
+- **.recordFlush()** (6 connections) — `src/core/Crossbar.hpp`
+- **.setUnitsPerSecond()** (6 connections) — `src/core/Crossbar.hpp`
+- **.toDac()** (6 connections) — `src/core/Crossbar.hpp`
+- **.hsDspShift()** (6 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::reset()** (6 connections) — `src/core/Crossbar.cpp`
+- **.peek8()** (5 connections) — `src/core/Crossbar.hpp`
+- **.stopRecord()** (5 connections) — `src/core/Crossbar.hpp`
+- **machineHasCrossbar()** (5 connections) — `src/core/MachineType.hpp`
+- **.claimsCrossbar()** (4 connections) — `src/core/Bus.hpp`
+- **.rdCrossbar()** (4 connections) — `src/core/Bus.hpp`
+- **.wrCrossbar()** (4 connections) — `src/core/Bus.hpp`
+- **.decodes()** (4 connections) — `src/core/Crossbar.hpp`
+- **.regRead()** (4 connections) — `src/core/Crossbar.hpp`
+- **.setExternalClockHz()** (4 connections) — `src/core/Crossbar.hpp`
+- **.startRecord()** (4 connections) — `src/core/Crossbar.hpp`
+- **.stopPlay()** (4 connections) — `src/core/Crossbar.hpp`
+- **.dacPush()** (3 connections) — `src/core/Crossbar.hpp`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 292](Community_292.md) (23 shared connections)
-- [Community 19](Community_19.md) (19 shared connections)
-- [Community 10](Community_10.md) (10 shared connections)
-- [Community 44](Community_44.md) (8 shared connections)
-- [Community 438](Community_438.md) (8 shared connections)
-- [Community 359](Community_359.md) (7 shared connections)
-- [Community 59](Community_59.md) (4 shared connections)
-- [Community 176](Community_176.md) (3 shared connections)
-- [Community 163](Community_163.md) (2 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 100](Community_100.md) (2 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
+- [Community 133](Community_133.md) (35 shared connections)
+- [Community 39](Community_39.md) (28 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 449](Community_449.md) (4 shared connections)
+- [Community 359](Community_359.md) (4 shared connections)
+- [Community 621](Community_621.md) (4 shared connections)
+- [Community 298](Community_298.md) (3 shared connections)
+- [Community 201](Community_201.md) (3 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 218](Community_218.md) (2 shared connections)
+- [Community 448](Community_448.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/StateArchive.hpp`
-- `tests/hog_rig.hpp`
-- `tests/state_lost_logic.cpp`
-- `tests/state_refusal_logic.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Crossbar.cpp`
+- `src/core/Crossbar.hpp`
+- `src/core/MachineType.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 120 (63%)
-- INFERRED: 69 (37%)
+- EXTRACTED: 109 (66%)
+- INFERRED: 57 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---
